@@ -5,6 +5,7 @@
     python3 scripts/fetch-words.py fetch     # открытая разметка Танаха и словарь → .cache/oshb (без них build не работает)
     python3 scripts/fetch-words.py build     # → src/tanakh/words.json, public/tanakh/words/<дата>.json и примеры стихов
     python3 scripts/fetch-words.py todo ru   # слова без перевода на этом языке (по порядку частоты)
+    python3 scripts/fetch-words.py plurals   # перевод существительного во множественном числе (должен быть в единственном)
     python3 scripts/fetch-words.py stems     # глаголы почти без каль — проверить FORM_FIX (настоящая форма вместо Стронга)
 
 `build` пишет и разбор каждого слова стиха для окошка над словом на странице дня (WordPop.tsx): в файле дня
@@ -302,6 +303,30 @@ FORM_FIX.update({
     '3791': 'כְּתָב', '2678': 'חֵצִי', '523': 'אֻמָּה',
 })
 
+# Существительное — в единственном числе (владелец, 28.11.2026: «иврит и перевод существительного — в единственном числе,
+# не смихут»): раньше слово, которое в Танахе встречается только во множественном, стояло во множественном (גִּלּוּלִים,
+# בֵּיצִים); теперь — словарная форма единственного числа (как у Стронга; есть в Танахе — оттуда: תִּמֹרָה, שְׁפִי).
+# Во множественном остаются только слова, у которых единственного нет или оно значит другое (PLURAL_HEAD); перевод — тоже
+# в единственном числе (проверка — `python3 scripts/fetch-words.py plurals`, `check-words.ts`).
+FORM_FIX.update({
+    '1544': 'גִּלּוּל', '4975': 'מֹתֶן', '4578': 'מֵעֶה', '6490': 'פִּקּוּד', '8561': 'תִּמֹרָה', '4999': 'נָאָה',
+    '8201': 'שֶׁפֶט', '6631': 'צֶאֱצָא', '4147': 'מוֹסֵר', '4146': 'מוֹסָדָה', '2504': 'חָלָץ', '8205': 'שְׁפִי',
+    '1057': 'בָּכָא', '1356': 'גֵּב', '7713': 'שְׂדֵרָה', '8333': 'שַׁרְשְׁרָה', '1000': 'בֵּיצָה', '6155': 'עָרָב',
+    '8663': 'תְּשֻׁאָה', '529': 'אֵמוּן', '8463': 'תַּחֲלוּא', '2519': 'חֲלַקְלַקָּה', '1871': 'דַּרְכְּמוֹן', '5350': 'נִקֻּד',
+    '7720': 'שַׂהֲרֹן', '3834': 'לְבִיבָה', '723': 'אֻרְוָה', '4717': 'מַקָּבָה', '6497': 'פֶּקַע', '3773': 'כָּרֻתָה',
+    '3914': 'לֹיָה', '5189': 'נְטִישָׁה', '7499': 'רְפֻאָה', '6519': 'פְּרָזָה', '4973': 'מְתַלְּעָה', '6579': 'פַּרְתַּם',
+    '4030': 'מִגְדָּנָה', '7948': 'שָׁלָב', '5587': 'סָעִף', '624': 'אָסֻף', '6079': 'עַפְעַף', '2487': 'חֲלִיפָה',
+    '8324': 'שׁוֹרֵר',  # у Стронга — глагол שָׁרַר; в Танахе — существительное «недруг» (שׁוֹרְרַי, Теґилим 5:9)
+})
+# Множественное (или двойственное) число — словарная форма: единственного нет, или оно — другое слово
+# (רַחַם «утроба», צֹהַר «окно», מִדְיָן — Мидьян, חֹר «нора»); абстрактные множественные (נְעוּרִים, רַחֲמִים)
+PLURAL_HEAD = {'430', '6440', '8064', '4325', '835', '5271', '7356', '8002', '6672', '4339', '5411', '4962', '3976',
+               '2715', '8655', '2183', '5713', '8435', '8191', '8419', '7496', '1331', '7659', '5934', '1947', '224',
+               '4457', '484', '5150', '8563', '174', '418', '1143', '2185', '8143', '891', '246', '1161', '979', '7923',
+               '900', '987', '4079', '338', '6593', '5742', '4700', '1266', '2378', '5389',
+               # числа 2, 20, 30 … 90 — форма множественного (двойственного) числа
+               '8147', '6242', '7970', '2572', '705', '7657', '8346', '8673'}
+
 def cmd_fetch():
     (CACHE / 'wlc').mkdir(parents=True, exist_ok=True)
     for b in (*TORAH_BOOKS, *BOOKS):
@@ -500,6 +525,7 @@ def cmd_build():
             w.pop('root', None)
             if ROOT_FIX[l]: w['root'] = ROOT_FIX[l]
         if l in FORM_FIX: w['he'] = FORM_FIX[l]
+        if l in PLURAL_HEAD: w['pl'] = 1  # словарная форма — множественное (двойственное) число
         # арамейское слово (Даниэль, Эзра): чаще всего встречается в арамейских главах
         if aram[l] * 2 > count[l]: w['aram'] = 1
         words.append(w)
@@ -751,6 +777,46 @@ def cmd_nouns():
             if absolute and absolute[0] != k(w['he']): print(l, w['he'], w['n'], 'абсолютное:', ' '.join(absolute[:3]), sep='\t')
 
 
+# слова, которые по-русски и по-английски бывают только во множественном (или так говорят о собирательном)
+RU_PLURAL_OK = {'деньги', 'весы', 'щипцы', 'чресла', 'узы', 'путы', 'оковы', 'штаны', 'лохмотья', 'развалины', 'поножи',
+                'пожитки', 'козни', 'отбросы', 'внутренности', 'сливки', 'ножны', 'сумерки', 'кандалы', 'плеяды', 'небеса',
+                # не множественное: имена народов, слово в родительном, термин
+                'хити', 'йевуси', 'хивви', 'кесита', 'противостояния', 'стакти'}
+EN_PLURAL_OK = {'cattle', 'people', 'scales', 'tongs', 'loins', 'bellows', 'riches', 'wages', 'dregs', 'lees', 'innards',
+                'goods', 'stocks', 'trousers', 'breeches', 'clothes', 'news', 'tidings', 'belongings', 'groats', 'alms',
+                'thanks', 'pleiades', 'crossroads', 'species', 'jewelry', 'livestock', 'offspring', 'deer', 'fish', 'sheep',
+                'folk', 'spirits', 'towns', 'feet', 'events', 'ruins', 'rows', 'pledges', 'thousands', 'heavens',
+                'besides', 'chaos', 'butter', 'abdomen', 'courses'}
+
+
+def cmd_plurals():
+    """перевод существительного — в единственном числе: ищет множественное в каждом значении (ru — pymorphy3, en — inflect;
+    pip install pymorphy3 pymorphy3-dicts-ru inflect). Слова из PLURAL_HEAD (иврит во множественном) пропускаются."""
+    import pymorphy3, inflect
+    m, p = pymorphy3.MorphAnalyzer(), inflect.engine()
+    words = json.loads(OUT.read_text(encoding='utf-8'))['words']
+    tr = {l: json.loads((ROOT / 'src' / 'tanakh' / 'words' / f'{l}.json').read_text(encoding='utf-8')) for l in ('ru', 'en')}
+    meanings = lambda s: [x.strip() for x in re.split(r'[,;]', re.sub(r'\([^)]*\)', '', s)) if x.strip()]
+    def ru_plural(ph):
+        for t in re.findall(r'[а-яё-]+', ph.lower()):
+            ps = m.parse(t)
+            nn = [q for q in ps if 'NOUN' in q.tag and 'nomn' in q.tag]
+            if nn: return t not in RU_PLURAL_OK and all('plur' in q.tag for q in nn) and not any('Pltm' in q.tag for q in ps)
+        return False
+    def en_plural(ph):
+        t = (re.findall(r"[a-z']+", ph.lower().split(' of ')[0].split(' as ')[0]) or [''])[-1]
+        return bool(t) and t not in EN_PLURAL_OK and bool(p.singular_noun(t)) and not t.endswith(('ss', 'us', 'is', 'ness', 'ics', "'s"))
+    bad = 0
+    for w in words:
+        pos = w['pos'].split()
+        if w['id'] in PLURAL_HEAD or 'v' in pos or not any(x in ('n-m', 'n-f', 'n') for x in pos): continue
+        hits = [x for x in meanings(tr['ru'].get(w['id'], '')) if ru_plural(x)] + [x for x in meanings(tr['en'].get(w['id'], '')) if en_plural(x)]
+        if hits:
+            bad += 1
+            print(w['id'], w['he'], tr['ru'].get(w['id']), tr['en'].get(w['id']), '→', ', '.join(hits), sep='\t')
+    print(f'{bad} nouns with a plural translation')
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a == ['fetch']: cmd_fetch()
@@ -759,4 +825,5 @@ if __name__ == '__main__':
     elif a[:1] == ['todo'] and len(a) == 2: cmd_todo(a[1])
     elif a == ['stems']: cmd_stems()
     elif a == ['nouns']: cmd_nouns()
+    elif a == ['plurals']: cmd_plurals()
     else: sys.exit(__doc__)
