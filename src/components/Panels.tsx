@@ -16,6 +16,8 @@ import { canInstall, install, subscribeInstall } from '../core/install';
 import { useToday } from '../core/useToday';
 import { isAdmin } from '../admin/github';
 import { todayChapter } from '../core/rambam';
+import { currentSicha } from '../sichot';
+import { localToday } from '../core/tanakh';
 
 /** «Маахалот асурот 13» — today's chapter of the Rambam cycle, the menu line under «Мишне Тора» */
 const rambamToday = (locale: string) => {
@@ -271,7 +273,7 @@ export function Panels() {
             <Icon name="home" />
             <span>{t('menu.home')}</span>
           </a>
-          {group(<Icon name="spark" />, t('menu.chassidut'), t('menu.chassidutSub'), inRebbe || starts('#/hemshech', '#/tanya'), (
+          {group(<Icon name="spark" />, t('menu.chassidut'), t('menu.chassidutSub'), inRebbe || starts('#/hemshech', '#/tanya', '#/sicha'), (
             <>
               {rebbeGroups.length > 0 && (
                 <details className="menu-group" open={inRebbe}>
@@ -285,6 +287,7 @@ export function Panels() {
                   <div className="menu-sub">{sichot}</div>
                 </details>
               )}
+              {!kids && link('#/sicha', num('ש', true), t('sicha.menu'), currentSicha(localToday()).title.ru)}
               {link('#/hemshech', <Icon name="book" />, t('menu.hemshech'), today && 'title' in today.hs ? today.hs.title : t('hs.short'), !!today && 'title' in today.hs && today.hs.done)}
               <a href="#/tanya" onClick={close} className="menu-item" aria-current={starts('#/tanya') ? 'page' : undefined}><Icon name="book" /><span>Тания<small>Заключительный трактат · глава 6</small></span></a>
             </>

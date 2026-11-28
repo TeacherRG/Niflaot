@@ -4228,6 +4228,11 @@ html:has(.clk2) body{background:#0B1532 url(./assets/clock-bg.webp) center/cover
 .rm-h p.he{margin:0;font-size:21px;line-height:1.75;text-align:justify}
 .rm-n{display:inline-grid;place-items:center;min-width:1.7em;height:1.5em;padding:0 .2em;border:1px solid var(--gold);border-radius:8px;background:var(--surface);color:var(--gold-deep);font:inherit;font-size:.8em;font-weight:700;cursor:pointer;vertical-align:.1em}
 .rm-n:hover{background:var(--gold-soft)}
+.sc-sec{margin:0 0 14px;padding:6px 14px}
+.sc-src{margin:2px 0 10px;font-size:15px;color:var(--ink-2)}
+.sc-sec p.he{margin:0 0 .55em}
+.sc-title{margin:6px 0 8px;font-size:22px;line-height:1.4;color:var(--gold-deep);font-weight:700}
+.sc-note{margin:4px 0 14px;font-size:16px;color:var(--ink-2);text-align:left}
 .rm-w{cursor:pointer;border-radius:4px}
 .rm-w:hover{background:var(--tchelet-soft)}
 .rm-en{margin:4px 0 6px;font-size:14.5px;line-height:1.5;color:var(--ink-2)}

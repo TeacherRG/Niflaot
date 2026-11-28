@@ -3,6 +3,7 @@
  * the dictionary of the words. Also exports `rambamAhead` — till when chapters with text / words / slides are ready (ahead.ts).
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { SICHOT } from '../src/sichot';
 import { BOOKS, addDays, chapterOn, heNum, wordKey, type RambamText, type Slide } from '../src/core/rambam';
 
 const PUB = new URL('../public/rambam/', import.meta.url);
@@ -63,6 +64,28 @@ if (existsSync(new URL('slides/', PUB)))
     const missed = t && covered.size ? t.he.map((_, i) => i + 1).filter((n) => !covered.has(n)) : [];
     if (missed.length) errors.push(`slides ${id}: no slide for halachot ${missed.join(', ')}`);
   }
+// «Сиха Ребе — текст и слайды» (src/sichot): each talk of the list has its text; its slides cover every section; the images are there
+const SICHOT_DIR = new URL('../sichot/', PUB);
+for (const { id } of SICHOT) {
+  const t = existsSync(new URL(`${id}/text.json`, SICHOT_DIR)) ? (JSON.parse(readFileSync(new URL(`${id}/text.json`, SICHOT_DIR), 'utf8')) as { sections: { paras: string[] }[] }) : null;
+  if (!t || !t.sections.length || t.sections.some((x) => !x.paras.length)) {
+    errors.push(`sicha ${id}: no text (public/sichot/${id}/text.json)`);
+    continue;
+  }
+  if (!existsSync(new URL(`${id}/slides.json`, SICHOT_DIR))) continue; // slides may come later
+  const s = (JSON.parse(readFileSync(new URL(`${id}/slides.json`, SICHOT_DIR), 'utf8')) as { slides: Slide[] }).slides;
+  const covered = new Set<number>();
+  s.forEach((x, k) => {
+    const at = `sicha ${id} slide ${k + 1}`;
+    if (!x.title || !x.text) errors.push(`${at}: no title / text`);
+    if (!existsSync(new URL(`../../rambam-slides/sicha-${id}/${x.img}`, PUB))) errors.push(`${at}: no image rambam-slides/sicha-${id}/${x.img}`);
+    if (!x.hl) return;
+    if (!(x.hl[0] >= 1 && x.hl[1] >= x.hl[0] && x.hl[1] <= t.sections.length)) errors.push(`${at}: sections ${x.hl.join('–')} outside the talk`);
+    for (let n = x.hl[0]; n <= x.hl[1]; n++) covered.add(n);
+  });
+  const missed = t.sections.map((_, i) => i + 1).filter((n) => !covered.has(n));
+  if (missed.length) errors.push(`sicha ${id}: no slide for sections ${missed.join(', ')}`);
+}
 if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);
