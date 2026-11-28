@@ -6,6 +6,7 @@ import { Icon, Sheet, useDismiss } from './ui';
 import { CityPicker } from './ShabbatCalendar';
 import { BigFace, COLOR, loadMarks, loadTziruf, MARKS_KEY, TZIRUF_KEY, type FaceEvent, type FaceId } from './ClockFace';
 import { KabbalahMiniDial } from './KabbalahMiniDial';
+import { HOUR_SIGNS, hourNames, KMINI_KEY, loadKmini } from '../core/kabbalahHours';
 import { dayTimes, hebrewDateText, hebrewDayMonth, isErevPesach } from '../core/hebcal';
 import { currentPlace, PLACE_EVENT } from '../core/places';
 import { addDays, BEFORE, cleanMarks, DEADLINES, halfOf, halfTimes, hourOf, isoIn, nextRing, restAt, ringOn, shabbatSpan, shownDay, TIME_IDS, type Alarm, type AlarmKind, type Rest, type Spot, type TimeId } from '../core/clock';
@@ -181,7 +182,7 @@ function shabbatOf(now: Date, spot: Spot) {
  * how long until it, «label on the face»); the city — a chip above; Shabbat, the two alarms, the list of all times and
  * «how we count» — buttons below that open sheets. Rules — src/core/clock.ts, the ring — src/core/alarm.ts.
  */
-type Panel = 'shabbat' | 'wake' | 'study' | 'times' | 'info' | 'city' | null;
+type Panel = 'shabbat' | 'wake' | 'study' | 'times' | 'info' | 'kabbalah' | 'city' | null;
 
 export function ClockPage() {
   const { t, locale, ui } = useI18n();
@@ -203,6 +204,13 @@ export function ClockPage() {
     setTziruf(!tziruf);
     try {
       localStorage.setItem(TZIRUF_KEY, tziruf ? '0' : '1');
+    } catch {}
+  };
+  const [kmini, setKmini] = useState(loadKmini);
+  const toggleKmini = () => {
+    setKmini(!kmini);
+    try {
+      localStorage.setItem(KMINI_KEY, kmini ? '0' : '1');
     } catch {}
   };
   const [, redraw] = useState(0);
@@ -343,7 +351,7 @@ export function ClockPage() {
                 onPick={(id, fx, fy) => setPop(pop?.id === id && pop.pinned ? null : { id, fx, fy, pinned: true })}
                 onHover={(id, fx, fy) => setPop((p) => (p?.pinned ? p : id ? { id, fx, fy, pinned: false } : null))}
               />
-              {half && <KabbalahMiniDial hour={hourOf(now, half)} day={half.day} />}
+              {half && kmini && <KabbalahMiniDial hour={hourOf(now, half)} day={half.day} onOpen={() => { window.location.hash = '/kabbalah'; }} />}
             </>
           ) : (
             <div className="clk2-nocity">
@@ -495,6 +503,11 @@ export function ClockPage() {
               {t('clock.tziruf')}
             </label>
             {tziruf && <p className="clk-note">{t('clock.tzirufNote')}</p>}
+            <label className="clk2-pop-toggle clk2-tz">
+              <input type="checkbox" checked={kmini} onChange={toggleKmini} />
+              {t('clock.km.toggle')}
+            </label>
+            {kmini && <p className="clk-note">{t('clock.km.note')}</p>}
             <TzirufMore />
           </div>
         ) : (
@@ -508,15 +521,43 @@ export function ClockPage() {
         <p className="clk-note">{t('clock.limits')}</p>
         <TzirufMore />
       </Sheet>
+
+      <Sheet open={panel === 'kabbalah'} onClose={() => setPanel(null)} title={t('clock.km.title')} closeLabel={t('menu.close')}>
+        {half ? (
+          <div className="clk-times">
+            <p className="clk-note">{t(half.day ? 'clock.km.day' : 'clock.km.night')} · {t(half.day ? 'clock.hourDay' : 'clock.hourNight', { n: hourOf(now, half) })}</p>
+            <p className="clk-note">{t('clock.km.note')}</p>
+            <ul>
+              {HOUR_SIGNS.map((h, i) => {
+                const names = hourNames(i + 1, ui);
+                const active = i + 1 === hourOf(now, half);
+                return (
+                  <li key={h.month} className={active ? 'next' : ''}>
+                    <i style={{ background: active ? 'var(--gold)' : 'var(--muted)' }} aria-hidden="true" />
+                    <span>
+                      <b>{i + 1}. {names.month}</b>
+                      <small>{names.tribe} · {h.sign} · {h.tziruf}</small>
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="clk-note">{t('clock.tzirufNote')}</p>
+            <TzirufMore open />
+          </div>
+        ) : (
+          <p className="clk-note">{t('clock.noCity')}</p>
+        )}
+      </Sheet>
     </>
   );
 }
 
 /** «Что такое сочетание Имени?» — свёрнутое объяснение: число сочетаний, источники, порядок на часах, как смотреть. */
-function TzirufMore() {
+function TzirufMore({ open = false }: { open?: boolean } = {}) {
   const { t } = useI18n();
   return (
-    <details className="clk-tz-more">
+    <details className="clk-tz-more" open={open}>
       <summary>{t('clock.tzirufMore')}</summary>
       {t('clock.tzirufMoreBody').split('\n\n').map((p, i) => (
         <p key={i}>{p}</p>

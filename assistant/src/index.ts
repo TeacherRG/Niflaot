@@ -26,11 +26,14 @@ import { Accounts, type MailEnv } from './accounts';
 import { QuizRoom, quizRoute, type QuizEnv } from './quiz';
 import { DreidelRoom, dreidelRoute, type DreidelEnv } from './dreidel';
 import { GeminiGate, Narrator, ttsRoute, type TtsEnv } from './tts';
+import { analyticsRoute } from './analytics';
 
 export { PushHub, Accounts, QuizRoom, DreidelRoom, Narrator, GeminiGate };
 
 interface Env extends MailEnv, QuizEnv, DreidelEnv, TtsEnv {
   ANTHROPIC_API_KEY: string;
+  /** GoatCounter read-only API key; set as a Cloudflare Worker secret. */
+  GOATCOUNTER_API_KEY?: string;
   /** comma-separated list of allowed page origins */
   ALLOWED_ORIGINS?: string;
   /** optional Cloudflare rate limiter (wrangler.toml [[ratelimits]]), keyed by client IP */
@@ -208,6 +211,11 @@ export default {
     const headers = cors(req.headers.get('Origin'), env);
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers });
     const path = new URL(req.url).pathname;
+    if (path === '/admin/analytics') {
+      if (!originOk(req.headers.get('Origin'), env)) return new Response('Forbidden', { status: 403, headers });
+      const r = await analyticsRoute(req, env);
+      return new Response(r.body, { status: r.status, headers: { ...headers, 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...Object.fromEntries(r.headers) } });
+    }
     if (path.startsWith('/push/')) return pushRoute(req, env, path.slice(5), headers);
     if (path.startsWith('/account/')) return accountRoute(req, env, path.slice(8), headers);
     if (path.startsWith('/tts/'))
