@@ -214,9 +214,11 @@ export function LashonPage() {
       );
     });
   };
+  /** the way of a part — a staircase from the bottom up (owner, 28.11.2026: «не кружочками-тропинкой, а снизу вверх ступеньками»):
+   *  the first unit is the lowest step; the reading order of the list stays the same */
   const path = (list: Unit[], all: Unit[] = list) => (
     <ol className="ln-path">
-      {list.map((u) => {
+      {list.map((u, k) => {
         const i = units.indexOf(u);
         const open = isOpen(units, i, store, knownOf(u));
         const p = progressOf(u, store, knownOf(u));
@@ -224,7 +226,7 @@ export function LashonPage() {
         const cur = open && !full && nextUnit(all, store, knownOf(u)) === u;
         const met = metOutside(u);
         return (
-          <li key={u.id} className={`ln-node${cur ? ' cur' : ''}${full ? ' full' : ''}${open ? '' : ' locked'}`} style={{ ['--off' as string]: [0, 1, 2, 1, 0, -1, -2, -1][i % 8] }}>
+          <li key={u.id} className={`ln-node${cur ? ' cur' : ''}${full ? ' full' : ''}${open ? '' : ' locked'}`} style={{ ['--k' as string]: k, ['--n' as string]: Math.max(1, list.length - 1) }}>
             <button type="button" className="ln-dot" disabled={!open} onClick={() => start(u)} aria-label={`${unitTitle(u)} · ${stepLabel(u)}`}>
               <span className={`he${u.track === 'abc' || (u.track === 'read' && readKind(u) !== 'rw') ? '' : ' w'}`} lang="he" data-len={Math.min(6, sym(u).length)}>
                 {sym(u)}

@@ -1735,9 +1735,13 @@ a.tk-step:hover{background:var(--tchelet-soft)}
 .ln-stage h3{margin:18px 0 6px;font-size:17px}
 .ln-stage h3 small{display:block;font-size:13px;font-weight:500;color:var(--muted)}
 .ln-group{margin:0 0 6px;color:var(--muted);font-size:14px;text-align:center}
-.ln-path{display:grid;gap:30px;margin:8px 0 6px;padding:34px 0 8px;list-style:none;justify-items:center}
-.ln-node{display:grid;justify-items:center;gap:4px;position:relative;transform:translateX(calc(var(--off,0) * 34px))}
-.ln-dot{position:relative;display:grid;place-items:center;width:72px;height:66px;border:0;border-radius:50%;background:var(--gold-2);color:var(--on-gold);box-shadow:0 7px 0 var(--gold-deep);transition:transform .1s,box-shadow .1s}
+.ln-path{--tread:min(80%,330px);display:flex;flex-direction:column-reverse;gap:0;margin:8px 0 6px;padding:30px 0 8px;list-style:none}
+.ln-node{position:relative;display:flex;align-items:center;gap:12px;width:var(--tread);margin-inline-start:min(calc((100% - var(--tread)) * var(--k,0) / var(--n,1)),calc(var(--k,0) * 44px));padding:12px 14px 10px;border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0;background:var(--surface);box-shadow:0 8px 0 var(--gold-line),inset 0 -1px 0 var(--line)}
+.ln-node+.ln-node{margin-bottom:-2px}
+.ln-node.full{box-shadow:0 8px 0 var(--ok-soft),inset 0 -1px 0 var(--line)}
+.ln-node.locked{background:var(--paper)}
+.ln-node.cur{z-index:2;border-color:var(--gold-line)}
+.ln-dot{position:relative;flex:none;display:grid;place-items:center;width:60px;height:54px;border:0;border-radius:12px;background:var(--gold-2);color:var(--on-gold);box-shadow:0 7px 0 var(--gold-deep);transition:transform .1s,box-shadow .1s}
 .ln-dot .he{font-family:var(--f-he);font-size:30px;line-height:1}
 .ln-dot .he.w{font-size:22px}
 .ln-dot .he.w[data-len="5"],.ln-dot .he.w[data-len="6"]{font-size:17px}
@@ -1746,13 +1750,13 @@ a.tk-step:hover{background:var(--tchelet-soft)}
 .ln-node.locked .ln-dot{background:var(--line);color:var(--muted-2);box-shadow:0 7px 0 var(--ring);cursor:default}
 .ln-node.cur .ln-dot{outline:4px solid var(--gold-soft);outline-offset:4px}
 .ln-crown{position:absolute;inset-inline-end:-4px;top:-4px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ok-deep);color:#fff;font-size:13px;font-style:normal;font-weight:800}
-.ln-go{position:absolute;top:-30px;padding:3px 10px;border:2px solid var(--gold-line);border-radius:10px;background:var(--surface);color:var(--gold);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;animation:ln-bob 1.6s ease-in-out infinite}
+.ln-go{position:absolute;z-index:3;top:-13px;inset-inline-end:12px;padding:3px 10px;border:2px solid var(--gold-line);border-radius:10px;background:var(--surface);color:var(--gold);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;animation:ln-bob 1.6s ease-in-out infinite}
 @keyframes ln-bob{50%{transform:translateY(-4px)}}
-.ln-lbl{display:grid;justify-items:center;gap:1px;margin-top:6px;max-width:180px;text-align:center}
+.ln-lbl{display:grid;justify-items:start;gap:1px;min-width:0;text-align:start}
 .ln-lbl b{font-size:14px}
 .ln-lbl b.he{font-family:var(--f-he);font-size:18px;font-weight:400;letter-spacing:.06em}
 .ln-lbl small{color:var(--muted);font-size:12px}
-.ln-ubar{width:110px;margin-top:3px}
+.ln-ubar{width:min(130px,100%);margin-top:3px}
 .ln-lbl small.ln-met{color:var(--ok)}
 .ln-exam-btn{margin-top:4px;padding:4px 12px;border:1px dashed var(--ring);border-radius:99px;background:transparent;color:var(--tchelet);font-size:12px;font-weight:700}
 .ln-exam-btn:hover{background:var(--tchelet-soft)}
@@ -1861,7 +1865,7 @@ p.ln-hint .he{font-family:var(--f-he);font-size:18px;color:var(--ink)}
 .ln-missed small{color:var(--muted)}
 .ln-weak{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin:0 0 10px;padding:10px 14px;border-radius:12px;background:var(--gold-soft);border:1px solid var(--gold-line);font-weight:700}
 .ln-end .ln-ubar{width:200px}
-@media (max-width:400px){.ln-node{transform:translateX(calc(var(--off,0) * 24px))}.ln-ask{font-size:22px}.ln-he.big{font-size:46px}}
+@media (max-width:400px){.ln-path{--tread:86%}.ln-dot{width:52px;height:48px}.ln-ask{font-size:22px}.ln-he.big{font-size:46px}}
 /* the feedback, as in the language apps: the answer pops, the footer slides up, the combo pulses, the end screen bounces in */
 .ln-x.off{opacity:.4}
 .ln-bar.hot span{background:linear-gradient(90deg,var(--ok),var(--gold-2));box-shadow:0 0 10px var(--gold-soft)}
