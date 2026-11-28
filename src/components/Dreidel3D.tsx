@@ -1,4 +1,6 @@
+import { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
+import type { DreidelScene } from './dreidelScene';
 import './dreidel3d.css';
 
 export type DreidelFace = 'נ' | 'ג' | 'ה' | 'ש';
@@ -12,8 +14,8 @@ type Dreidel3DProps = {
   className?: string;
 };
 
-/** Lightweight CSS/SVG dreidel: no canvas, WebGL, textures or 3D dependency. */
-export function Dreidel3D({ face, spinning = false, onSpinEnd, className = '' }: Dreidel3DProps) {
+/** The flat CSS/SVG dreidel — where WebGL is not available (old phones, some in-app browsers). */
+function DreidelSvg({ face, spinning = false, onSpinEnd, className = '' }: Dreidel3DProps) {
   const { t } = useI18n();
   return (
     <div className={'dreidel3d-stage ' + className} aria-label={t('dr.stage')}>
@@ -87,5 +89,58 @@ export function Dreidel3D({ face, spinning = false, onSpinEnd, className = '' }:
       </svg>
       <span className="dreidel3d-base" aria-hidden="true" />
     </div>
+  );
+}
+
+/**
+ * The dreidel of «Дрейдл»: the Three.js scene (`dreidelScene.ts`, loaded only here), or the flat SVG dreidel where there is no
+ * WebGL. `spinning` with `face` — spin and land on that letter, then `onSpinEnd`; otherwise it lies on `face` (or stands).
+ */
+export function Dreidel3D(props: Dreidel3DProps) {
+  const { face, spinning = false, onSpinEnd, className = '' } = props;
+  const { t } = useI18n();
+  const box = useRef<HTMLDivElement>(null);
+  const scene = useRef<DreidelScene | null>(null);
+  const done = useRef(onSpinEnd);
+  done.current = onSpinEnd;
+  const [mode, setMode] = useState<'loading' | '3d' | 'flat'>('loading');
+  useEffect(() => {
+    let off = false;
+    import('./dreidelScene')
+      .then((m) => {
+        if (off || !box.current) return;
+        if (!m.webglOk()) return setMode('flat');
+        const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+        scene.current = m.createDreidelScene(box.current, reduced);
+        setMode('3d');
+      })
+      .catch(() => !off && setMode('flat'));
+    return () => {
+      off = true;
+      scene.current?.dispose();
+      scene.current = null;
+    };
+  }, []);
+  useEffect(() => {
+    const s = scene.current;
+    if (mode !== '3d' || !s) return;
+    if (spinning && face) s.spin(face, () => done.current?.());
+    else if (!spinning) s.show(face);
+  }, [mode, spinning, face]);
+  // still loading and asked to spin — don't keep the game waiting
+  useEffect(() => {
+    if (mode === 'loading' && spinning) {
+      const id = setTimeout(() => done.current?.(), 1500);
+      return () => clearTimeout(id);
+    }
+  }, [mode, spinning]);
+  if (mode === 'flat') return <DreidelSvg {...props} />;
+  return (
+    <div
+      ref={box}
+      className={'dreidel3d-scene ' + className}
+      role="img"
+      aria-label={face && !spinning ? t('dr.faceAria', { face }) : t('dr.stage')}
+    />
   );
 }

@@ -8,3 +8,5 @@
 @keyframes dreidel3d-spin{0%{transform:rotateX(13deg) rotateY(0) rotateZ(-5deg) scale(1)}18%{transform:rotateX(24deg) rotateY(520deg) rotateZ(26deg) scale(1.04)}48%{transform:rotateX(-12deg) rotateY(1320deg) rotateZ(-19deg) scale(1.02)}76%{transform:rotateX(18deg) rotateY(2200deg) rotateZ(9deg) scale(1.01)}100%{transform:rotateX(10deg) rotateY(2880deg) rotateZ(0) scale(1)}}
 @keyframes dreidel3d-shadow{0%,100%{transform:scaleX(1);opacity:.8}25%,55%{transform:scaleX(.72);opacity:.48}80%{transform:scaleX(.9);opacity:.65}}
 @media(prefers-reduced-motion:reduce){.dreidel3d-object.is-spinning,.dreidel3d-shadow.is-spinning{animation-duration:.01ms;animation-iteration-count:1}}
+.dreidel3d-scene{position:relative;width:100%;max-width:420px;aspect-ratio:1/1.05;margin-inline:auto;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#162347 0%,#090e1f 65%,#04060e 100%);touch-action:pan-y;cursor:grab}
+.dreidel3d-scene:active{cursor:grabbing}.dreidel3d-scene canvas{display:block;width:100%!important;height:100%!important}
