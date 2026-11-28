@@ -5,23 +5,10 @@
 import { DurableObject } from 'cloudflare:workers';
 import { CODE_CHARS, cleanName, validCode, validPid, ROOM_TTL } from '../../src/core/quizGame';
 import type { Accounts } from './accounts';
+import { DREIDEL_MAX_PLAYERS, DREIDEL_START, finishGame, spinTurn, startGame, type DreidelPlayer, type DreidelRoomState } from '../../src/core/dreidelRules';
 
-const FACES = ['נ', 'ג', 'ה', 'ש'] as const;
-type Face = (typeof FACES)[number];
-type Player = { pid: string; name: string; coins: number; accountId?: string; escrowed?: boolean };
-type Spin = { id: number; pid: string; name: string; face: Face; delta: number; at: number };
-type Room = {
-  code: string;
-  hostKey: string;
-  created: number;
-  phase: 'lobby' | 'playing' | 'final';
-  players: Player[];
-  turn: number;
-  pot: number;
-  spinId: number;
-  last?: Spin;
-  settled?: boolean;
-};
+type Player = DreidelPlayer;
+type Room = DreidelRoomState & { code: string; hostKey: string; created: number };
 type Tag = { role: 'host' } | { role: 'player'; pid: string; account?: boolean; name?: string };
 
 export interface DreidelEnv {
@@ -52,66 +39,6 @@ function publicView(room: Room, now: number, pid?: string) {
     now,
     me: me ? { name: me.name, coins: me.coins, canSpin: room.phase === 'playing' && current?.pid === me.pid } : null,
   };
-}
-
-function finish(room: Room) {
-  const solvent = room.players.filter((p) => p.coins > 0);
-  const recipients = solvent.length === 1 ? solvent : room.players;
-  if (recipients.length && room.pot > 0) {
-    const share = Math.floor(room.pot / recipients.length);
-    let remainder = room.pot % recipients.length;
-    for (const p of recipients) {
-      const extra = remainder > 0 ? 1 : 0;
-      p.coins += share + extra;
-      remainder -= extra;
-    }
-  }
-  room.pot = 0;
-  room.phase = 'final';
-  room.settled = false;
-}
-
-function advance(room: Room) {
-  room.turn = (room.turn + 1) % room.players.length;
-  const solvent = room.players.filter((p) => p.coins > 0).length;
-  if (solvent <= 1) {
-    finish(room);
-    return;
-  }
-  if (room.pot === 0) {
-    for (const p of room.players) {
-      if (p.coins > 0) {
-        p.coins -= 1;
-        room.pot += 1;
-      }
-    }
-    if (room.pot === 0) finish(room);
-  }
-}
-
-function spin(room: Room, pid: string, now: number) {
-  if (room.phase !== 'playing' || room.players[room.turn]?.pid !== pid) return false;
-  const player = room.players[room.turn];
-  const random = new Uint32Array(1);
-  crypto.getRandomValues(random);
-  const face = FACES[random[0] % FACES.length];
-  let delta = 0;
-  if (face === 'ג') {
-    delta = room.pot;
-    player.coins += room.pot;
-    room.pot = 0;
-  } else if (face === 'ה') {
-    delta = Math.ceil(room.pot / 2);
-    player.coins += delta;
-    room.pot -= delta;
-  } else if (face === 'ש' && player.coins > 0) {
-    player.coins -= 1;
-    room.pot += 1;
-    delta = -1;
-  }
-  room.last = { id: ++room.spinId, pid, name: player.name, face, delta, at: now };
-  advance(room);
-  return true;
 }
 
 export class DreidelRoom extends DurableObject<DreidelEnv> {
@@ -145,7 +72,7 @@ export class DreidelRoom extends DurableObject<DreidelEnv> {
 
   private async wipe(): Promise<boolean> {
     const room = await this.load();
-    if (room?.phase === 'playing') finish(room);
+    if (room?.phase === 'playing') finishGame(room);
     if (room?.phase === 'final' && !(await this.settleRoom(room))) {
       await this.save();
       return false;
@@ -183,11 +110,11 @@ export class DreidelRoom extends DurableObject<DreidelEnv> {
         let pending = false;
         // A response may be lost after a successful reserve; settle all account players idempotently.
         for (const player of accounts) {
-          const release = await this.accountCall('settle', { userId: player.accountId, room: roomRef(room), payout: 10 });
+          const release = await this.accountCall('settle', { userId: player.accountId, room: roomRef(room), payout: DREIDEL_START });
           if (!release?.ok) { player.escrowed = true; pending = true; }
           else player.escrowed = false;
         }
-        room.players.forEach((player) => { player.coins = 10; });
+        room.players.forEach((player) => { player.coins = DREIDEL_START; });
         room.pot = 0;
         // A failed start closes this room so a later retry cannot collide with already-settled reservations.
         room.phase = 'final';
@@ -197,14 +124,7 @@ export class DreidelRoom extends DurableObject<DreidelEnv> {
       }
       p.escrowed = true;
     }
-    room.players.forEach((p) => (p.coins = 10));
-    room.players.forEach((p) => (p.coins -= 1));
-    room.pot = room.players.length;
-    room.turn = 0;
-    room.last = undefined;
-    room.spinId = 0;
-    room.phase = 'playing';
-    room.settled = false;
+    startGame(room);
     return true;
   }
 
@@ -274,7 +194,7 @@ export class DreidelRoom extends DurableObject<DreidelEnv> {
           if (room.phase === 'final') changed = true;
         }
       }
-      if (m.t === 'end' && room.phase === 'playing') { finish(room); changed = true; }
+      if (m.t === 'end' && room.phase === 'playing') { finishGame(room); changed = true; }
     } else if (tag?.role === 'player' && (tag.account ? /^[A-Za-z0-9_-]{8,32}$/.test(tag.pid) : validPid(tag.pid))) {
       if (m.t === 'hello') {
         const name = cleanName(tag.account ? tag.name : m.name);
@@ -283,19 +203,23 @@ export class DreidelRoom extends DurableObject<DreidelEnv> {
         if (existing) {
           if (room.phase === 'lobby') existing.name = name;
           changed = true;
-        } else if (room.phase === 'lobby' && room.players.length < 30) {
+        } else if (room.phase === 'lobby' && room.players.length < DREIDEL_MAX_PLAYERS) {
           const existingAccountMode = room.players.some((p) => !!p.accountId);
           if (room.players.length && existingAccountMode !== !!tag.account) {
             ws.send(JSON.stringify({ error: 'mode' }));
             return;
           }
-          room.players.push({ pid: tag.pid, name, coins: 10, ...(tag.account ? { accountId: tag.pid } : {}) });
+          room.players.push({ pid: tag.pid, name, coins: DREIDEL_START, ...(tag.account ? { accountId: tag.pid } : {}) });
           changed = true;
         } else {
           ws.send(JSON.stringify({ error: room.phase === 'lobby' ? 'full' : 'started' }));
           return;
         }
-      } else if (m.t === 'spin') changed = spin(room, tag.pid, now);
+      } else if (m.t === 'spin') {
+        const random = new Uint32Array(1);
+        crypto.getRandomValues(random);
+        changed = spinTurn(room, tag.pid, random[0], now);
+      }
     }
     if (changed) {
       if (room.phase === 'final') await this.settleRoom(room);
@@ -320,7 +244,7 @@ export class DreidelRoom extends DurableObject<DreidelEnv> {
       return;
     }
     if (!expired) return;
-    if (room.phase === 'playing') finish(room);
+    if (room.phase === 'playing') finishGame(room);
     if (room.phase === 'final' && !(await this.settleRoom(room))) {
       await this.save();
       return;

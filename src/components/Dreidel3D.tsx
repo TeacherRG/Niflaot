@@ -1,3 +1,4 @@
+import { useI18n } from '../i18n';
 import './dreidel3d.css';
 
 export type DreidelFace = 'נ' | 'ג' | 'ה' | 'ש';
@@ -13,14 +14,15 @@ type Dreidel3DProps = {
 
 /** Lightweight CSS/SVG dreidel: no canvas, WebGL, textures or 3D dependency. */
 export function Dreidel3D({ face, spinning = false, onSpinEnd, className = '' }: Dreidel3DProps) {
+  const { t } = useI18n();
   return (
-    <div className={'dreidel3d-stage ' + className} aria-label="Вращающийся дрейдл">
+    <div className={'dreidel3d-stage ' + className} aria-label={t('dr.stage')}>
       <div className={'dreidel3d-shadow' + (spinning ? ' is-spinning' : '')} />
       <svg
         className={'dreidel3d-object' + (spinning ? ' is-spinning' : '')}
         viewBox="0 0 320 410"
         role="img"
-        aria-label={face ? 'Дрейдл, выпала буква ' + face : 'Объёмный дрейдл с четырьмя гранями'}
+        aria-label={face ? t('dr.faceAria', { face }) : t('dr.idleAria')}
         onAnimationEnd={(event) => {
           if (event.currentTarget === event.target) onSpinEnd?.();
         }}

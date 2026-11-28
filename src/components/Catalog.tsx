@@ -44,7 +44,7 @@ function GamesTile({ adults = false }: { adults?: boolean }) {
   const games = [
     { href: '#/zip', name: 'Zip', he: 'פָּסוּק', icon: '🧩', sub: t(z.today ? 'home.zipDone' : 'home.zipNew', { n: z.l }), done: z.today },
     { href: '#/patches', name: t('patches.short'), he: 'טְלָאִים', icon: '🟩', sub: t(p.today ? 'home.patchesDone' : 'home.patchesNew', { n: p.l }), done: p.today },
-    { href: '#/dreidel', name: 'Дрейдл', he: 'סְבִיבוֹן', icon: '🪙', sub: 'Онлайн · игра с друзьями', done: false },
+    { href: '#/dreidel', name: t('dr.title'), he: 'סְבִיבוֹן', icon: '🪙', sub: t('dr.tileSub'), done: false },
   ];
   const start = Math.max(0, games.findIndex((g) => !g.done));
   const [page, setPage] = useState(start);

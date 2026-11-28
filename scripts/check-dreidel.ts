@@ -1,0 +1,72 @@
+/**
+ * «Дрейдл» (src/core/dreidelRules.ts): the rules of a room — start, spins, the turn skips players without coins,
+ * an empty pot is refilled, coins are never created or lost, every game ends.
+ */
+import { advanceTurn, DREIDEL_FACES, DREIDEL_START, finishGame, spinTurn, startGame, totalCoins, type DreidelRoomState } from '../src/core/dreidelRules';
+
+const errors: string[] = [];
+const err = (m: string) => errors.push(m);
+const room = (n: number): DreidelRoomState => ({
+  phase: 'lobby', players: Array.from({ length: n }, (_, i) => ({ pid: `p${i}`, name: `P${i}`, coins: DREIDEL_START })), turn: 0, pot: 0, spinId: 0,
+});
+const face = (f: string) => DREIDEL_FACES.indexOf(f as never);
+
+// start: 9 coins each, the pot — one from everyone
+{
+  const r = room(3); startGame(r);
+  if (r.pot !== 3 || r.players.some((p) => p.coins !== 9) || r.phase !== 'playing') err('start: 10 coins each, one into the pot');
+  if (spinTurn(r, 'p1', 0, 0)) err('spin out of turn accepted');
+  spinTurn(r, 'p0', face('ג'), 0);
+  if (r.players[0].coins !== 11) err(`gimel: takes the whole pot, then antes again (${r.players[0].coins})`);
+  if (r.pot !== 3) err(`after gimel the pot is refilled by everyone (${r.pot})`);
+  spinTurn(r, 'p1', face('ה'), 0);
+  if (r.players[1].coins !== 10 || r.pot !== 1) err('hei: half, rounded up');
+  spinTurn(r, 'p2', face('ש'), 0);
+  if (r.players[2].coins !== 7 || r.pot !== 2) err('shin: one coin into the pot');
+  if (r.turn !== 0) err('the turn goes round');
+}
+// a player without coins is skipped
+{
+  const r = room(3); startGame(r);
+  r.players[1].coins = 0;
+  spinTurn(r, 'p0', face('נ'), 0);
+  if (r.turn !== 2) err(`the turn skips a player without coins (turn ${r.turn})`);
+}
+// every game ends, coins are conserved, the winner holds all
+let seed = 7;
+const rnd = () => { // mulberry32
+  seed = (seed + 0x6d2b79f5) | 0;
+  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return (t ^ (t >>> 14)) >>> 0;
+};
+for (let g = 0; g < 400; g++) {
+  const n = 2 + (g % 7);
+  const r = room(n); startGame(r);
+  const total = totalCoins(r);
+  let k = 0;
+  while (r.phase === 'playing' && k < 100_000) {
+    const p = r.players[r.turn];
+    if (p.coins <= 0) { err(`game ${g}: a player without coins has the turn`); break; }
+    if (!spinTurn(r, p.pid, rnd(), k)) { err(`game ${g}: the current player could not spin`); break; }
+    if (totalCoins(r) !== total) { err(`game ${g}: coins ${totalCoins(r)} ≠ ${total}`); break; }
+    if (r.pot < 0 || r.players.some((x) => x.coins < 0)) { err(`game ${g}: negative coins`); break; }
+    k++;
+  }
+  if (r.phase !== 'final') err(`game ${g}: did not end in ${k} spins`);
+  else if (r.pot !== 0 || totalCoins(r) !== total) err(`game ${g}: the pot is not shared out at the end`);
+  else if (r.players.filter((p) => p.coins > 0).length !== 1) err(`game ${g}: ${r.players.filter((p) => p.coins > 0).length} players with coins at the end`);
+}
+// the host ends the game: the pot is shared out
+{
+  const r = room(3); startGame(r); r.pot = 7; r.players.forEach((p) => (p.coins = 1));
+  finishGame(r);
+  if (r.pot !== 0 || r.players.map((p) => p.coins).join() !== '4,3,3') err('end: the pot is shared out, the remainder one by one');
+  void advanceTurn;
+}
+
+if (errors.length) {
+  for (const e of errors) console.error('✗ ' + e);
+  process.exit(1);
+}
+console.log('✓ Дрейдл: правила комнаты — старт, грани, очередь без игроков без монет, банк, монеты не теряются, каждая игра кончается');
