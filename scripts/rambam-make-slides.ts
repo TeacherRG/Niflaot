@@ -45,7 +45,9 @@ if (!id) {
 }
 const only = rest.includes('--only') ? Number(rest[rest.indexOf('--only') + 1]) : 0;
 const png = rest.includes('--png');
-const deckFile = `${root}src/rambam/decks/${id}.json`;
+// a talk of the Rebbe (src/sichot/decks/<id>.json): «סעיף א» in the corner instead of «הלכה», the talk's title on the first slide
+const sicha = existsSync(`${root}src/sichot/decks/${id}.json`);
+const deckFile = sicha ? `${root}src/sichot/decks/${id}.json` : `${root}src/rambam/decks/${id}.json`;
 if (!existsSync(deckFile)) {
   console.error(`no ${deckFile}`);
   process.exit(1);
@@ -64,13 +66,15 @@ type Block = {
   terms?: [string, string][];
 };
 type Slide = { kind?: 'title' | 'summary'; hl?: [number, number] | number[]; title?: string; subtitle?: string; lead?: string; parts?: { he: string; ru: string }[]; blocks?: Block[]; text?: string };
-type Deck = { book: { he: string; ru: string }; slides: Slide[] };
+type Deck = { book: { he: string; ru: string }; title?: { he: string; ru: string }; slides: Slide[] };
 const deck: Deck = JSON.parse(readFileSync(deckFile, 'utf8'));
 const chapter = Number(id.match(/-(\d+)$/)?.[1] ?? 0);
 
 // ---- text
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const HE = /[א-ת][֑-ׇא-ת׳״"'׳״־\-]*(?:[ ]+[א-ת][֑-ׇא-ת׳״"'׳״־\-]*)*/g;
+const W = `[\u05D0-\u05EA][\u0591-\u05C7\u05D0-\u05EA\u05F3\u05F4"'׳״־\\-]*`;
+// a Hebrew phrase is one right-to-left run, with its commas, dots and «…» between the words — else its parts change places
+const HE = new RegExp(`(?:…\\s*)?${W}(?:[\\s,;:.…?!–—]+${W})*[?!…]?`, 'g');
 function rich(s = '') {
   return esc(s)
     .replace(HE, (m) => `<span class="he" dir="rtl">${m}</span>`)
@@ -83,7 +87,7 @@ const geresh = (n: number) => {
   const h = heNum(n);
   return h.length === 1 ? `${h}׳` : `${h.slice(0, -1)}״${h.slice(-1)}`;
 };
-const label = (hl?: number[]) => (hl ? `הלכה ${hl[0] === hl[1] || hl.length === 1 ? heNum(hl[0]) : `${heNum(hl[0])}-${heNum(hl[1])}`}` : '');
+const label = (hl?: number[]) => (hl ? `${sicha ? 'סעיף' : 'הלכה'} ${hl[0] === hl[1] || hl.length === 1 ? heNum(hl[0]) : `${heNum(hl[0])}-${heNum(hl[1])}`}` : '');
 
 // ---- blocks
 const mark = (ok?: boolean) => (ok === undefined ? '' : `<span class="mk big ${ok ? 'ok' : 'no'}">${ok ? '✔' : '✘'}</span>`);
@@ -149,11 +153,11 @@ const slideText = (s: Slide) =>
 // ---- the page
 const year = new Intl.DateTimeFormat('en-u-ca-hebrew', { year: 'numeric' }).format(new Date()).replace(/\D/g, '');
 function slideHtml(s: Slide, n: number) {
-  const corner = s.kind === 'title' ? `פרק ${geresh(chapter)}` : label(s.hl);
+  const corner = s.kind === 'title' ? (sicha ? 'שיחה' : `פרק ${geresh(chapter)}`) : s.kind === 'summary' ? 'סיכום' : label(s.hl);
   let body: string;
   if (s.kind === 'title')
     body = `<div class="tbook"><div class="he" dir="rtl">${esc(deck.book.he)}</div><div>(${esc(deck.book.ru)})</div></div>
-      <h1 class="big">Глава ${chapter} <span class="he" dir="rtl">(פרק ${geresh(chapter)})</span></h1>
+      ${sicha && deck.title ? `<h1 class="big stitle">${rich(deck.title.ru)}</h1><div class="he stitle-he" dir="rtl">${esc(deck.title.he)}</div>` : `<h1 class="big">Глава ${chapter} <span class="he" dir="rtl">(פרק ${geresh(chapter)})</span></h1>`}
       <div class="orn"><b>◆</b></div><div class="sub">${rich(s.subtitle)}</div>
       <div class="parts n${s.parts?.length ?? 0}">${(s.parts ?? []).map((p, i) => `<div class="part"><div><span class="he" dir="rtl">${esc(p.he)}</span><span class="num">${i + 1}</span></div><div>${rich(p.ru)}</div></div>`).join('')}</div>`;
   else
@@ -287,6 +291,7 @@ h1.big .he{font-family:'HebTitle';font-weight:700}
 .parts.n3{grid-template-columns:repeat(3,1fr);width:1100px}
 .part{border:1.5px solid var(--gold2);border-radius:14px;background:linear-gradient(160deg,#fffcf4,#f2e6cc);padding:16px 14px;font-size:28px;line-height:1.3;box-shadow:0 4px 12px rgba(90,60,20,.12)}
 .part .he{font-size:34px;font-weight:600}
+.title h1.big.stitle{font-size:60px;line-height:1.15;margin:14px 80px 0}.stitle-he{font-size:32px;font-weight:600;margin-top:6px}
 .part .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#fffaf0;font-family:'Serif';font-weight:700;font-size:19px;margin-left:10px;vertical-align:4px}
 `;
 
@@ -316,7 +321,7 @@ const shrunk: { n: number; k: number }[] = await page.evaluate(`(() => {
   }
   return out;
 })()`);
-const outDir = `${root}rambam-slides/${id}`;
+const outDir = `${root}rambam-slides/${sicha ? `sicha-${id}` : id}`;
 mkdirSync(outDir, { recursive: true });
 const pngs: string[] = [];
 for (let i = 0; i < slides.length; i++) {
@@ -333,7 +338,7 @@ const conv = spawnSync(
 );
 if (conv.status) process.exit(conv.status);
 
-const jsonDir = `${root}public/rambam/slides/${id}`;
+const jsonDir = sicha ? `${root}public/sichot/${id}` : `${root}public/rambam/slides/${id}`;
 mkdirSync(jsonDir, { recursive: true });
 const json = {
   slides: slides.map((s, i) => ({
@@ -341,7 +346,7 @@ const json = {
     w: 1376,
     h: 768,
     hl: s.kind ? null : s.hl ? [s.hl[0], s.hl[1] ?? s.hl[0]] : null,
-    title: s.kind === 'title' ? `Глава ${chapter}. ${plain(s.subtitle ?? '').replace(/\.$/, '')}` : plain(s.title ?? ''),
+    title: s.kind === 'title' ? `${sicha ? (deck.title?.ru ?? '') : `Глава ${chapter}`}. ${plain(s.subtitle ?? '').replace(/\.$/, '')}` : plain(s.title ?? ''),
     text: slideText(s),
   })),
 };
