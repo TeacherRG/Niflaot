@@ -268,6 +268,9 @@ export function KabbalahWindow({ hour, day: nowDay }: { hour: number; day: boole
         </table>
       </div>
       <p className="clk-note">{t('clock.km.source')}</p>
+      <p className="clk-note">
+        <a href="#/kabbalah">{t('clock.km.full')} →</a>
+      </p>
     </div>
   );
 }

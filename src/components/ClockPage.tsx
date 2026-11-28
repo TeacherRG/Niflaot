@@ -526,15 +526,16 @@ export function ClockPage() {
         <p className="clk-note">{t('clock.limits')}</p>
         <TzirufMore />
       </Sheet>
+
     </>
   );
 }
 
 /** «Что такое сочетание Имени?» — свёрнутое объяснение: число сочетаний, источники, порядок на часах, как смотреть. */
-function TzirufMore() {
+function TzirufMore({ open = false }: { open?: boolean } = {}) {
   const { t } = useI18n();
   return (
-    <details className="clk-tz-more">
+    <details className="clk-tz-more" open={open}>
       <summary>{t('clock.tzirufMore')}</summary>
       {t('clock.tzirufMoreBody').split('\n\n').map((p, i) => (
         <p key={i}>{p}</p>
