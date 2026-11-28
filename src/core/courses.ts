@@ -1,7 +1,7 @@
 /**
  * «Что вы хотите учить?» — the courses the player chose (the third question of the onboarding, ModePicker.tsx; changed in
  * the account window). The weekly Torah portion — the Baal HaTurim and «Нифлаот Ребе» — is the same for everyone and is not
- * a course to choose; the courses are the rest: the Prophets, the Writings, Chassidut («Ґемшех»), the Holy Tongue, the
+ * a course to choose; the courses are the rest: the Prophets, the Writings, Chassidut («Ґемшех»), the Holy Language, the
  * niggunim and «Тайна Коэлета» (the adventure on the Book of Kohelet, src/core/koelet.ts). The home page shows the chosen ones in the tile «Мои курсы» (CoursesCard.tsx) and the adults' plan of the day
  * only these.
  * The Prophets and the Writings go either at the player's own pace (`own`: from the beginning of the chosen one- or

@@ -181,7 +181,7 @@ const shots: [string, string][] = [
   [
     'learn-hebrew',
     page({
-      eyebrow: 'Niflaot · the holy tongue',
+      eyebrow: 'Niflaot · the holy language',
       he: 'לשון הקודש',
       title: 'Learn Hebrew — the language of the Torah',
       sub: 'Letters, words of the Torah and 3000 words of Tanakh · 5-minute lessons',

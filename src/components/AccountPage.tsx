@@ -460,7 +460,7 @@ function CoursesPicker() {
 }
 
 /**
- * «Какой язык вы будете учить?» (src/core/learnLang.ts): the Holy Tongue or, through Tanakh, a foreign language (the course
+ * «Какой язык вы будете учить?» (src/core/learnLang.ts): the Holy Language or, through Tanakh, a foreign language (the course
  * is in Hebrew); the site's own interface language is not offered. One line with the answer, the choices under «Изменить».
  */
 function LearnLangPicker() {

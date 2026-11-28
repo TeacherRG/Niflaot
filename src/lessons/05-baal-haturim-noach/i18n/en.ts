@@ -65,7 +65,7 @@ const en: LessonText = {
     'שפה': 'language (lit. “lip”)',
     'אחת': 'one',
     'שפה אחת': '“one language”',
-    'לשון הקדש': 'the holy tongue — the Hebrew of the Torah',
+    'לשון הקדש': 'the holy language — the Hebrew of the Torah',
     'שפה ברורה': '“a clear language”',
     'לשון זהב': '“a golden tongue”',
     'שפת עבר': '“the language of Ever”',
@@ -335,7 +335,7 @@ const en: LessonText = {
         },
         {
           q: 'Which expression equals this number — and tells <b>which</b> language it was?',
-          opts: ['“the holy tongue”', '“a clear language”', '“a golden tongue”', '“the language of Ever”'],
+          opts: ['“the holy language”', '“a clear language”', '“a golden tongue”', '“the language of Ever”'],
         },
         {
           q: 'Write the name <span class="he">שרה</span> (Sarah) in atbash: instead of <span class="he">ש</span> write <span class="he">ב</span>, instead of <span class="he">ר</span> — <span class="he">ג</span>, instead of <span class="he">ה</span> — <span class="he">צ</span>. What is the value of the new word?',
@@ -347,12 +347,12 @@ const en: LessonText = {
         },
       ],
       reveal: {
-        h: 'The holy tongue and Sarah the prophetess',
-        p: '“Safah achat” is 794, and with the kolel 795, like “lashon ha-kodesh”, the holy tongue: before the tower everyone spoke the holy tongue. The name “Sarah” in atbash becomes “bgtz” — 95, like “Yiskah”: the Sages say that Yiskah is Sarah.',
+        h: 'The holy language and Sarah the prophetess',
+        p: '“Safah achat” is 794, and with the kolel 795, like “lashon ha-kodesh”, the holy language: before the tower everyone spoke the holy language. The name “Sarah” in atbash becomes “bgtz” — 95, like “Yiskah”: the Sages say that Yiskah is Sarah.',
       },
       lessons: [
         {
-          h: 'The holy tongue',
+          h: 'The holy language',
           b: `<p>Before the tower all people spoke one language — the language of the Torah.<sup data-src="bht-11-1-2"></sup></p><p class="expl"><b>Explanation.</b> Let’s count: <span class="he">שפה</span> = 385, <span class="he">אחת</span> = 409, together 794; <span class="he">לשון הקדש</span> = 386 + 409 = 795. The difference is one. The Baal HaTurim simply writes “gematria”, and the numbers match by the rule “<b>with the kolel</b>”: 1 is added for the whole expression. 794 + 1 = 795.</p>`,
         },
         {
@@ -363,7 +363,7 @@ const en: LessonText = {
       reflection: 'Before the tower everyone spoke one holy language. With which words can I make my speech “holy” today — kind, truthful, without rudeness?',
       takeaways: [
         'Besides the usual gematria there are small, ordinal and great numbers, full spelling, the kolel, atbash, albam; letter devices — rashei/sofei teivot and notarikon.',
-        'שפה אחת = 794, with the kolel 795 = לשון הקדש: before the tower everyone spoke the holy tongue.',
+        'שפה אחת = 794, with the kolel 795 = לשון הקדש: before the tower everyone spoke the holy language.',
         'שרה in atbash is בגץ = 95 = יסכה: Yiskah is Sarah.',
         'Sarah is a prophetess: “whatever Sarah tells you, listen to her voice”.',
       ],
@@ -475,12 +475,12 @@ const en: LessonText = {
         moral: 'A good thing in measure is joy; without measure it can become trouble. We ourselves decide where to stop.',
       },
       {
-        title: 'One language — the holy tongue',
+        title: 'One language — the holy language',
         caption: 'Everyone reads one scroll together',
         verse: '“one language”',
-        quote: '“One language” has the value of “the holy tongue”.',
+        quote: '“One language” has the value of “the holy language”.',
         explain:
-          'Before the Tower of Bavel all people had “one language”. Which one? שפה אחת = 794, and לשון הקדש, “the holy tongue”, is 795. The difference of 1 is the “kolel” — one for the whole expression. So the Baal HaTurim teaches: everyone spoke the holy tongue, the language of the Torah.',
+          'Before the Tower of Bavel all people had “one language”. Which one? שפה אחת = 794, and לשון הקדש, “the holy language”, is 795. The difference of 1 is the “kolel” — one for the whole expression. So the Baal HaTurim teaches: everyone spoke the holy language, the language of the Torah.',
         moral: 'The language of the Torah once united all people. Every word of it we learn is a step toward unity.',
       },
     ],
@@ -501,7 +501,7 @@ I’m playing a gematria game on the Baal HaTurim’s commentary on the portion 
 ✦ ${score} of ${max} points · ⏱ ${time}
 ${grid}
 
-Five riddles: about Noach the tzaddik and “the waters of Noach”, the ark and the shining stone, the Flood, Og the giant and the covenant, the wine and the tower, the holy tongue and Sarah’s name. Can you do better?
+Five riddles: about Noach the tzaddik and “the waters of Noach”, the ark and the shining stone, the Flood, Og the giant and the covenant, the wine and the tower, the holy language and Sarah’s name. Can you do better?
 Play 👉 ${site}`,
   source:
     'After the commentary of the Baal HaTurim (Rabbi Yaakov ben Asher, 14th century) on the portion of Noach (Genesis 6:9–11:32), short version (“Kitzur Baal HaTurim”). Hebrew text — Sefaria.',
