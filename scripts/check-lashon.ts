@@ -14,6 +14,7 @@ import { abcUnits, alike, clusters, core, isRight, nearlyRight, finishLesson, is
 import { exampleOf, type Dict, type Word } from '../src/core/words';
 import { readWordUnits, syllableUnits, syllables, vowelUnits, TRANSLIT_WORDS } from '../src/core/lashonRead';
 import { readFileSync } from 'node:fs';
+import { formUnits } from '../src/core/lashonForms';
 import { mergeSnapshots } from '../src/core/sync';
 import { SOURCES, translation } from '../src/sources';
 import wordsJson from '../src/tanakh/words.json';
@@ -67,6 +68,27 @@ function checkEx(u: Unit, ex: Exercise, where: string) {
       if (ex.parts.join('') !== ex.item.he) err(`${where}: «пропуск» ${ex.item.he} — части не те`);
       if (ex.options.length !== 4 || new Set(ex.options).size !== 4 || ex.options.filter((o) => o === right).length !== 1) err(`${where}: «пропуск» ${ex.item.he} — варианты ${ex.options.join(' ')}`);
       if (ex.options.some((o) => clusters(o).length !== 1)) err(`${where}: «пропуск» ${ex.item.he} — вариант не одна буква`);
+      return;
+    }
+    case 'find': {
+      const v = ex.verse;
+      if (!ex.right.length || ex.right.length >= v.words.length || ex.right.some((i) => i < 0 || i >= v.words.length)) err(`${where}: «найди в стихе» ${ex.item.he} — ответы ${ex.right.join(',')} в ${v.ref}`);
+      if (!v.tr.trim() || /</.test(v.tr)) err(`${where}: «найди в стихе» ${v.ref} — нет перевода`);
+      if (v.words.some((x) => /יהוה|ה׳|׳/.test(x.replace(/[\u0591-\u05C7]/g, '')))) err(`${where}: «найди в стихе» ${v.ref} — Имя на поле`);
+      if (!isRight(ex, String(ex.right[0])) || isRight(ex, String(v.words.findIndex((_, i) => !ex.right.includes(i))))) err(`${where}: «найди в стихе» ${v.ref} — проверка ответа`);
+      return;
+    }
+    case 'prefix': {
+      const keys = ex.options.map((o) => o.key);
+      if (ex.options.length < 3 || new Set(keys).size !== keys.length || new Set(ex.options.map((o) => o.tr)).size !== keys.length || keys.filter((k) => k === ex.item.key).length !== 1 || !isRight(ex, ex.item.key))
+        err(`${where}: «приставка» ${ex.form.he} — варианты ${keys.join(' ')}`);
+      if (ex.form.pre !== ex.item.key.length - 3) err(`${where}: «приставка» ${ex.form.he} — длина приставки ${ex.form.pre}`);
+      return;
+    }
+    case 'base': {
+      const ns = ex.options.map((o) => o.n);
+      if (ex.options.length < 3 || new Set(ns).size !== ns.length || new Set(ex.options.map((o) => o.base)).size !== ns.length || ns.filter((n) => n === ex.form.n).length !== 1 || !isRight(ex, ex.form.n))
+        err(`${where}: «без приставки» ${ex.form.he} — варианты ${ex.options.map((o) => o.base).join(' ')}`);
       return;
     }
     case 'root':
@@ -156,6 +178,14 @@ for (const locale of ['ru', 'en', 'de'] as const) {
       err(`слова Танаха ${locale}: стих ${v.ref} к ${it.he} — не тот`);
     const word = exampleOf(ex, it.key)!.he[1];
     if (!v.words.join(' ').includes(word)) err(`слова Танаха ${locale}: в стихе ${v.ref} нет слова ${word}`);
+  }
+  // «Формы → Приставки»: public/lashon/forms.json (scripts/lashon-forms.py) — юниты, у каждой приставки ≥ 2 настоящих формы, задания
+  {
+    const fu = formUnits(JSON.parse(readFileSync('public/lashon/forms.json', 'utf8')), locale);
+    if (fu.length < 3) err(`формы ${locale}: юнитов ${fu.length}`);
+    for (const it of fu.flatMap((u) => u.items))
+      for (const f of it.forms ?? []) if (!f.tr || !f.base || /יהוה|ה׳/.test(f.he)) err(`формы ${locale}: ${f.he} — нет перевода основы или Имя`);
+    checkUnits(fu, `формы ${locale}`);
   }
   // The difficult verse-building task is replaced by a visual word-recognition question.
   const sample = makeLesson(tu[0], null, true);

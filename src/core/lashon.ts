@@ -32,6 +32,7 @@ import { markStudied } from './habit';
 import { earn } from './coins';
 import { localToday } from './tanakh';
 import { syllables, TRANSLIT_WORDS, wordTranslit } from './lashonRead';
+import { codeOf, hasPrefix, type PForm } from './lashonForms';
 import { LASHON_EVENT as EVENT, dayNo, readCourse, remember, writeCourse, type Answers, type CourseStore } from './lashonStore';
 
 /** Одно, что учим: буква или слово (фраза). */
@@ -54,6 +55,8 @@ export interface Item {
   examples?: [string, string];
   /** словарный инфинитив построен по грамматике — такой формы в Танахе нет (значок перечёркнутой книги) */
   noTanakh?: boolean;
+  /** «Формы» → «Приставки» (src/core/lashonForms.ts): настоящие формы с этой приставкой */
+  forms?: PForm[];
 }
 export interface Verse {
   /** слова стиха на иврите (слова через макаф — одна плитка), без ׃ */
@@ -62,6 +65,12 @@ export interface Verse {
   tr: string;
   /** где — «Теґилим 2:5», «Берешит 1:3» (текстом: ссылка увела бы из урока) */
   ref: string;
+  /** «Найди в стихе»: какое слово стиха — слово урока (в той форме, в какой стоит в стихе) */
+  at?: number;
+  /** the word of the lesson as the verse has it (without the word joined to it by maqaf) */
+  form?: string;
+  /** «Формы»: приставки каждого слова стиха ('' — нет) */
+  codes?: string[];
 }
 /** «Составьте стих» — только короткие стихи */
 export const VERSE_MAX = 8;
@@ -69,14 +78,20 @@ export const VERSE_MAX = 8;
 export const VERSE_MAX_KIDS = 10;
 export const VERSE_MIN = 3;
 /** a verse for a word (scripts/fetch-words.py, examples-<lang>.json): short enough and translated into the site's language */
-export function verseOf(ex: Example | undefined, lang: string): Verse | undefined {
+export function verseOf(ex: Example | undefined, lang: string, max = VERSE_MAX): Verse | undefined {
   if (!ex || (ex.en && lang !== 'en')) return undefined;
-  const words = ex.he.join('').replace(/[׃׀]/g, ' ').split(/\s+/).filter(Boolean);
+  const split = (x: string) => x.replace(/[׃׀]/g, ' ').split(/\s+/).filter(Boolean);
+  const words = split(ex.he.join(''));
+  // the word of the lesson in the verse: the words before it (the last one joined to it by maqaf — the same tile)
+  const before = split(ex.he[0]);
+  const at = ex.he[0] && !/\s$/.test(ex.he[0]) ? before.length - 1 : before.length;
   const [slug, cv] = ex.ref.split(' ');
   const book = BOOKS.find((b) => b.slug === slug);
   const ref = `${book ? book.name[lang === 'en' || lang === 'de' ? lang : 'ru'] : slug} ${cv}`;
-  return words.length >= VERSE_MIN && words.length <= VERSE_MAX ? { words, tr: ex.tr, ref } : undefined;
+  return words.length >= VERSE_MIN && words.length <= max ? { words, tr: ex.tr, ref, at: Math.max(0, at), form: ex.he[1] } : undefined;
 }
+/** «Найди в стихе» — стих подлиннее, чем для «Составьте стих» */
+export const VERSE_FIND_MAX = 14;
 
 /** a primary source of a lesson (src/sources/sefaria.json), as the page hands it: Torah or not, verses, translation lines */
 export interface TorahSource {
@@ -115,7 +130,7 @@ export function torahVerses(lessons: Lesson[], source: (id: string) => TorahSour
   return out;
 }
 /** abc — буквы, read — огласовки, слоги, чтение слов (src/core/lashonRead.ts), words — слова */
-export type Track = 'abc' | 'read' | 'words';
+export type Track = 'abc' | 'read' | 'forms' | 'words';
 export interface Unit {
   id: string;
   track: Track;
@@ -179,7 +194,7 @@ export function torahUnits(words: TorahWord[], verses: Map<string, Verse[]> = ne
     const inVerse = (it: Item, v: Verse) => ` ${v.words.join(' ')} `.includes(` ${it.he} `);
     for (const v of verses.get(p) ?? []) {
       const it = [...ws].sort((a, b) => b.he.length - a.he.length).find((x) => !x.verse && inVerse(x, v));
-      if (it) it.verse = v;
+      if (it) it.verse = { ...v, at: v.words.indexOf(it.he) };
     }
     const all = verses.get(p) ?? [];
     return { id: `tw-${p}`, track: 'words', n: i + 1, parsha: p, items: ws, size: 6, pool: [...ws, ...items], verses: all };
@@ -270,7 +285,16 @@ export type Exercise =
   /** one letter of the word hidden — pick it */
   | { t: 'gap'; item: Item; at: number; parts: string[]; options: string[] }
   /** adults: the root of the word */
-  | { t: 'root'; item: Item; options: string[] };
+  | { t: 'root'; item: Item; options: string[] }
+  /**
+   * «Найди в стихе»: tap the word of the lesson in a real verse, in the form it stands there (owner, 28.11.2026: the card shows
+   * לָבוֹא, the verse — יָבֹאוּ); «Формы» — a word with this prefix. `right` — the words that count.
+   */
+  | { t: 'find'; item: Item; verse: Verse; right: number[]; prefix?: boolean }
+  /** «Формы»: a real form with a prefix — what the prefix means */
+  | { t: 'prefix'; item: Item; form: PForm; options: Item[] }
+  /** «Формы»: a real form with a prefix — which word is it without the prefix */
+  | { t: 'base'; item: Item; form: PForm; options: PForm[] };
 
 /** the letters of a word with their vowel points: «בְּרֵאשִׁית» → בְּ רֵ א שִׁ י ת */
 export const clusters = (he: string) => he.match(/[\u05D0-\u05EA][\u0591-\u05C7]*/g) ?? [];
@@ -358,6 +382,75 @@ function root(item: Item, unit: Unit): Exercise | null {
   return roots.length === 3 ? { t: 'root', item, options: shuffle([item.root, ...roots]) } : null;
 }
 
+/** a Hebrew word without its vowel points and cantillation, for comparing forms */
+const letters = (x: string) => x.replace(/[\u0591-\u05C7]/g, '');
+
+/** a Name of the Al-mighty (full or as the project writes it): a verse with one is not a game board */
+const isName = (w: string) => /יהוה|יהו?ה|ה׳|[׳]|^[ובלכמה]*א-?ל(ה|ק)(ים|י|ינו|יך|יכם|יהם)?$|צב-?אות/.test(letters(w));
+
+/** «Найди в стихе»: the word of the lesson in its example verse — only where it stands in another form than the card shows */
+function find(item: Item, always = false): Exercise | null {
+  const v = item.verse;
+  if (!v || v.at == null || v.at < 0 || v.words.length < 3 || v.words.length > VERSE_FIND_MAX || v.words.some(isName)) return null;
+  if (!always && letters(item.he) === letters(v.form ?? v.words[v.at])) return null;
+  const tile = letters(v.words[v.at]);
+  const right = v.words.map((w, i) => (letters(w) === tile ? i : -1)).filter((i) => i >= 0);
+  return { t: 'find', item, verse: v, right };
+}
+
+/** «Формы»: a verse with a word that carries this prefix — tap it */
+function findPrefix(item: Item, unit: Unit): Exercise | null {
+  const code = codeOf(item);
+  const vs = shuffle((unit.verses ?? []).filter((v) => v.codes?.some((c) => hasPrefix(c, code))));
+  const v = vs[0];
+  if (!v?.codes) return null;
+  // the other prefixes of the unit must not be the only answer: a verse where the right words are not all the words
+  const right = v.codes.map((c, i) => (hasPrefix(c, code) ? i : -1)).filter((i) => i >= 0);
+  return right.length < v.words.length ? { t: 'find', item, verse: v, right, prefix: true } : null;
+}
+
+const formOf = (item: Item) => (item.forms?.length ? shuffle(item.forms)[0] : undefined);
+
+/** «Формы»: what the prefix of this form means — four prefixes of the step */
+function prefixEx(item: Item, unit: Unit): Exercise | null {
+  const form = formOf(item);
+  if (!form) return null;
+  const others = shuffle(unit.pool.filter((x) => x.key !== item.key && core(x.tr) !== core(item.tr))).slice(0, 3);
+  return others.length === 3 ? { t: 'prefix', item, form, options: shuffle([item, ...others]) } : null;
+}
+
+/** «Формы»: which word is this form without its prefix — four bases (other words, or the same base with another prefix taken off) */
+function baseEx(item: Item, unit: Unit): Exercise | null {
+  const form = formOf(item);
+  if (!form) return null;
+  const bases = new Map<string, PForm>();
+  for (const it of shuffle(unit.pool)) for (const f of shuffle(it.forms ?? [])) if (f.n !== form.n && !bases.has(f.n)) bases.set(f.n, f);
+  const others = [...bases.values()].filter((f) => !alike({ tr: f.tr, he: f.base }, { tr: form.tr, he: form.base })).slice(0, 3);
+  return others.length === 3 ? { t: 'base', item, form, options: shuffle([form, ...others]) } : null;
+}
+
+/** «Формы»: the lesson — each prefix shown, its meaning in a real form, the word without it, a verse; then the pairs */
+function formsDrill(unit: Unit, level: number): Exercise[] {
+  const out: (Exercise | null)[] = [];
+  if (level <= 1) {
+    unit.items.forEach((it) => out.push({ t: 'intro', item: it }, prefixEx(it, unit) ?? pick(it, unit, 'tr'), baseEx(it, unit)));
+    out.push(match(unit));
+    for (const it of shuffle(unit.items).slice(0, 2)) out.push(findPrefix(it, unit));
+    return out.filter((x): x is Exercise => !!x);
+  }
+  const kinds: ((it: Item) => Exercise | null)[] = [(it) => prefixEx(it, unit), (it) => baseEx(it, unit), (it) => findPrefix(it, unit), (it) => pick(it, unit, 'he')];
+  let k = level >= 3 ? 1 : 0;
+  for (const it of shuffle(unit.items)) out.push(kinds[k++ % kinds.length](it) ?? pick(it, unit, 'tr'));
+  for (const it of shuffle(unit.items)) {
+    if (out.length >= 10) break;
+    out.push(kinds[k++ % kinds.length](it) ?? pick(it, unit, 'tr'));
+  }
+  const ex = out.filter((x): x is Exercise => !!x);
+  const m = match(unit);
+  if (m) ex.splice(Math.floor(ex.length / 2), 0, m);
+  return ex;
+}
+
 /** the next lesson of a unit: the new items (`size`, in the order of the unit) or none — then a review */
 export function nextPart(unit: Unit, s: CourseStore, known: Known): Item[] {
   const left = newItems(unit, s, known);
@@ -413,6 +506,7 @@ export function makeExam(unit: Unit): Exercise[] {
 
 /** the exercises over `unit.items`: level 1 — introduce and ask each, the pairs; 2 and 3 — every kind mixed (3 — harder) */
 function drill(unit: Unit, level: number): Exercise[] {
+  if (unit.track === 'forms') return formsDrill(unit, level);
   const items = unit.items;
   const out: (Exercise | null)[] = [];
   const abc = unit.track === 'abc' || unit.track === 'read';
@@ -421,6 +515,8 @@ function drill(unit: Unit, level: number): Exercise[] {
   if (level <= 1) {
     items.forEach((it, i) => {
       out.push({ t: 'intro', item: it }, pick(it, unit, 'tr'));
+      // the card shows the dictionary form, the verse — the word as it stands there: find it (owner, 28.11.2026)
+      if (!abc) out.push(find(it));
       if (kind === 'rw' && i % 2) out.push(build(it, unit));
       if (i === 2) out.push(match(unit));
       // One gentle word-recognition question replaces the former verse-order puzzle.
@@ -446,6 +542,7 @@ function drill(unit: Unit, level: number): Exercise[] {
         (it) => (hard ? gap(it) ?? root(it, unit) : pick(it, unit, 'tr')),
         (it) => pick(it, unit, 'look'),
         (it) => (hard ? root(it, unit) ?? pick(it, unit, 'he') : pick(it, unit, 'he')),
+        (it) => find(it, true) ?? pick(it, unit, 'tr'),
       ];
   let k = hard ? 1 : 0;
   for (const it of shuffle(items)) out.push(kinds[k++ % kinds.length](it) ?? pick(it, unit, 'tr'));
@@ -495,6 +592,12 @@ export function isRight(ex: Exercise, answer: string[] | string): boolean {
       return answer === ex.parts[ex.at];
     case 'root':
       return answer === ex.item.root;
+    case 'find':
+      return typeof answer === 'string' && ex.right.includes(Number(answer));
+    case 'prefix':
+      return answer === ex.item.key;
+    case 'base':
+      return answer === ex.form.n;
   }
 }
 

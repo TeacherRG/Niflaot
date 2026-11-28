@@ -14,8 +14,10 @@ import { memoImages } from '../core/memo';
 import { FINALS, letterName } from '../core/letterNames';
 import { answerWord, torahWords, useStars } from '../core/torahWords';
 import { readKind, readWordUnits, syllableUnits, syllables, vowelUnits } from '../core/lashonRead';
-import { exampleOf, inDeck, loadDict, loadExamples, markKnown, markLearn, readWordStore, reviewFromCourse, useWordStore, type WordLang } from '../core/words';
+import { type Dict, exampleOf, inDeck, loadDict, loadExamples, markKnown, markLearn, readWordStore, reviewFromCourse, useWordStore, type WordLang } from '../core/words';
 import { NoTanakh } from './NoTanakh';
+import { formUnits, loadForms, type PForm } from '../core/lashonForms';
+import { ReadYourself } from './ReadYourself';
 import {
   GOAL,
   TANAKH_GROUP,
@@ -43,6 +45,7 @@ import {
   nextUnit,
   tanakhUnits,
   torahUnits,
+  VERSE_FIND_MAX,
   torahVerses,
   verseOf,
   type Verse,
@@ -107,13 +110,20 @@ export function LashonPage() {
   const [tanakh, setTanakh] = useState<Unit[] | null>(adults ? null : []);
   // «Читаем слова» — the frequent words of Tanakh read by syllables (both modes)
   const [readWords, setReadWords] = useState<Unit[]>([]);
+  const [wordDict, setWordDict] = useState<Dict | null>(null);
+  // «Прочитай сам» — open in place of the path
+  const [reading, setReading] = useState(false);
   useEffect(() => {
     let live = true;
     const lang = (locale === 'en' || locale === 'de' ? locale : 'ru') as WordLang;
-    loadDict(lang).then((d) => live && setReadWords(readWordUnits(d, locale)));
+    loadDict(lang).then((d) => {
+      if (!live) return;
+      setReadWords(readWordUnits(d, locale));
+      setWordDict(d);
+    });
     if (adults)
       // the words and their example verses (for «Составьте стих»); the first 500 — with how they are read
-      Promise.all([loadDict(lang), loadExamples(lang)]).then(([d, ex]) => live && setTanakh(tanakhUnits(d, (id) => verseOf(exampleOf(ex, id), lang), locale)));
+      Promise.all([loadDict(lang), loadExamples(lang)]).then(([d, ex]) => live && setTanakh(tanakhUnits(d, (id) => verseOf(exampleOf(ex, id), lang, VERSE_FIND_MAX), locale)));
     return () => {
       live = false;
     };
@@ -123,7 +133,16 @@ export function LashonPage() {
   // «Чтение»: the vowel points, the syllables, the words read by syllables — not for a player who reads Hebrew
   const read = useMemo(() => (reads ? [] : [...vowels, ...syls, ...readWords]), [reads, vowels, syls, readWords]);
   const words = adults ? tanakh ?? [] : torah;
-  const units = useMemo(() => [...abc, ...read, ...words], [abc, read, words]);
+  // «Формы» → «Приставки»: real forms of the Prophets and Writings (public/lashon/forms.json, loaded apart)
+  const [forms, setForms] = useState<Unit[]>([]);
+  useEffect(() => {
+    let live = true;
+    loadForms().then((d) => live && d && setForms(formUnits(d, locale)));
+    return () => {
+      live = false;
+    };
+  }, [locale]);
+  const units = useMemo(() => [...abc, ...read, ...forms, ...words], [abc, read, forms, words]);
   const [run, setRun] = useState<{ unit: Unit; part: Item[] | null; hard?: boolean; exam?: boolean; warm?: Item[] } | null>(null);
   /** «Словарь урока»: the words of a unit (and the one found by the search — marked) */
   const [dict, setDict] = useState<{ unit: Unit; mark?: string } | null>(null);
@@ -142,7 +161,7 @@ export function LashonPage() {
   // before it — «Повторим»: the hard and the longest not seen of the earlier lessons of the track (spaced, mixed retrieval);
   // a review starts with the hard and the old ones of the unit itself
   // «Чтение»: only the same kind — the vowel points, the syllables or the words (a name of a sign is not «how it is read»)
-  const trackItems = (u: Unit) => (u.track === 'abc' ? abc : u.track === 'read' ? read.filter((x) => readKind(x) === readKind(u)) : words).flatMap((x) => x.items);
+  const trackItems = (u: Unit) => (u.track === 'abc' ? abc : u.track === 'read' ? read.filter((x) => readKind(x) === readKind(u)) : u.track === 'forms' ? forms : words).flatMap((x) => x.items);
   const start = (unit: Unit) => {
     const part = nextPart(unit, store, knownOf(unit));
     const warm = dueItems(trackItems(unit), store, WARM, part.length ? part : unit.items);
@@ -155,7 +174,7 @@ export function LashonPage() {
     if (items.length < 3 || !list.length) return null;
     return (
       <p className="ln-weak">
-        <span>{t(list[0].track === 'abc' ? 'ln.weakLetters' : list[0].track === 'read' ? 'ln.weakRead' : 'ln.weakWords', { n: items.length })}</span>
+        <span>{t(list[0].track === 'abc' ? 'ln.weakLetters' : list[0].track === 'read' ? 'ln.weakRead' : list[0].track === 'forms' ? 'ln.weakForms' : 'ln.weakWords', { n: items.length })}</span>
         <button type="button" className="btn ghost" onClick={() => setRun({ unit: weakUnit(list[0].track, items, list.flatMap((u) => u.items)), part: null })}>
           {t('ln.weakBtn')}
         </button>
@@ -169,6 +188,8 @@ export function LashonPage() {
         : readKind(u) === 'sy'
           ? u.items.filter((_, k) => k % 5 === 0).map((x) => x.he.slice(0, -1)).join(' ')
           : t('ln.rwUnit', { n: u.n })
+      : u.track === 'forms'
+      ? u.items.map((x) => x.he).join(' · ')
       : u.track === 'abc'
       ? `${u.items[0].he}–${u.items.filter((x) => !FINALS[x.key]).at(-1)!.he}${u.items.some((x) => FINALS[x.key]) ? ' · ךםןףץ' : ''}`
       : adults
@@ -180,14 +201,14 @@ export function LashonPage() {
     return isDone(u, store, knownOf(u))
       ? t('ln.unitDone')
       : left
-        ? t(u.track === 'abc' ? 'ln.newLetters' : u.track === 'read' ? 'ln.newRead' : 'ln.newWords', { n: left, k: Math.ceil(left / u.size) })
+        ? t(u.track === 'abc' ? 'ln.newLetters' : u.track === 'read' ? 'ln.newRead' : u.track === 'forms' ? 'ln.newForms' : 'ln.newWords', { n: left, k: Math.ceil(left / u.size) })
         : t('ln.review');
   };
   /** «Уже знакомо по «Моим словам»: 12» */
   const metOutside = (u: Unit) => (u.track !== 'words' ? 0 : u.items.filter((it) => !store.s[it.key] && known(it.key)).length);
 
   // on the circle: the first letter, or the shortest word of the unit
-  const sym = (u: Unit) => (u.track === 'abc' || (u.track === 'read' && readKind(u) !== 'rw') ? u.items[0].he : [...u.items.flatMap((x) => x.he.split(' '))].sort((a, b) => a.length - b.length)[0]);
+  const sym = (u: Unit) => (u.track === 'abc' || u.track === 'forms' || (u.track === 'read' && readKind(u) !== 'rw') ? u.items[0].he : [...u.items.flatMap((x) => x.he.split(' '))].sort((a, b) => a.length - b.length)[0]);
   /** a long path in blocks of 10 units, folded; the block with the unit to go on with is open */
   // the unit being learnt: the last one begun and not finished, else the first to go on with — only its block is unfolded
   const active = (() => {
@@ -228,7 +249,7 @@ export function LashonPage() {
         return (
           <li key={u.id} className={`ln-node${cur ? ' cur' : ''}${full ? ' full' : ''}${open ? '' : ' locked'}`} style={{ ['--k' as string]: k, ['--n' as string]: Math.max(1, list.length - 1) }}>
             <button type="button" className="ln-dot" disabled={!open} onClick={() => start(u)} aria-label={`${unitTitle(u)} · ${stepLabel(u)}`}>
-              <span className={`he${u.track === 'abc' || (u.track === 'read' && readKind(u) !== 'rw') ? '' : ' w'}`} lang="he" data-len={Math.min(6, sym(u).length)}>
+              <span className={`he${u.track === 'abc' || u.track === 'forms' || (u.track === 'read' && readKind(u) !== 'rw') ? '' : ' w'}`} lang="he" data-len={Math.min(6, sym(u).length)}>
                 {sym(u)}
               </span>
               {full && <i className="ln-crown">✓</i>}
@@ -326,6 +347,38 @@ export function LashonPage() {
                 </div>
               ) : null;
             })}
+          </section>
+        )}
+
+        {forms.length > 0 && (
+          <section className="ln-track">
+            <h2 className="tw-h2">
+              {t('ln.forms')}
+            </h2>
+            <p className="ws-lead">{t('ln.formsSub')}</p>
+            <div className="ln-stage">
+              <h3>
+                {t('ln.pfH')} <small>{t('ln.pfSub')}</small>
+              </h3>
+              {weak(forms)}
+              {path(forms)}
+            </div>
+          </section>
+        )}
+
+        {adults && wordDict && (
+          <section className="ln-track ry-track">
+            <h2 className="tw-h2">
+              {t('ry.title')}
+            </h2>
+            <p className="ws-lead">{t('ry.sub')}</p>
+            {reading ? (
+              <ReadYourself dict={wordDict} known={(id) => inDeck(deck, id) || !!store.s[id]} onClose={() => setReading(false)} />
+            ) : (
+              <button type="button" className="btn" onClick={() => setReading(true)}>
+                {t('ry.start')}
+              </button>
+            )}
           </section>
         )}
 
@@ -764,12 +817,15 @@ function Lesson({ unit, part, hard, exam, warm, known, adults, onClose }: { unit
       </div>
 
       <div className="ln-body" aria-live="polite">
-        {ex.t === 'intro' && <Intro item={ex.item} letter={unit.track === 'abc'} read={unit.track === 'read' ? readKind(unit) : undefined} />}
+        {ex.t === 'intro' && (unit.track === 'forms' ? <FormIntro item={ex.item} /> : <Intro item={ex.item} letter={unit.track === 'abc'} read={unit.track === 'read' ? readKind(unit) : undefined} />)}
         {ex.t === 'pick' && <Pick ex={ex} letter={unit.track === 'abc'} read={unit.track === 'read' ? readKind(unit) : undefined} sel={sel} state={state} onPick={setSel} />}
         {ex.t === 'match' && <Match key={i} pairs={ex.pairs} onMiss={() => (!exam && setMistakes((n) => n + 1), feedback('wrong'))} onPair={() => feedback('pair')} onDone={(miss) => (pairsAnswered(ex.pairs, miss), answer(true))} />}
         {ex.t === 'build' && <Build ex={ex} built={built} state={state} onBuilt={setBuilt} />}
         {ex.t === 'gap' && <Gap ex={ex} sel={sel} state={state} onPick={setSel} />}
         {ex.t === 'root' && <Root ex={ex} sel={sel} state={state} onPick={setSel} />}
+        {ex.t === 'find' && <Find ex={ex} sel={sel} state={state} onPick={setSel} />}
+        {ex.t === 'prefix' && <PrefixQ ex={ex} sel={sel} state={state} onPick={setSel} />}
+        {ex.t === 'base' && <BaseQ ex={ex} sel={sel} state={state} onPick={setSel} />}
       </div>
 
       <div className={`ln-foot ${state}`}>
@@ -823,6 +879,22 @@ function CountUp({ n }: { n: number }) {
 /** the right answer under a wrong one */
 function Solution({ ex, t }: { ex: Exercise; t: T }) {
   if (ex.t === 'intro' || ex.t === 'match') return null;
+  if (ex.t === 'find')
+    return (
+      <span className="ln-sol">
+        {ex.prefix ? t('ln.findPrefixIs') : t('ln.findIs')}{' '}
+        <span className="he" lang="he">
+          {ex.right.map((i) => ex.verse.words[i]).join(', ')}
+        </span>
+        {!ex.prefix && <> — {ex.item.tr}</>}
+      </span>
+    );
+  if (ex.t === 'prefix' || ex.t === 'base')
+    return (
+      <span className="ln-sol">
+        <FormSplit form={ex.form} /> — {ex.item.tr} + {ex.form.tr}
+      </span>
+    );
   const he = ex.t === 'gap' ? ex.item.he : ex.t === 'root' ? ex.item.root! : ex.item.he;
   const tail = ex.t === 'pick' && ex.ask === 'value' ? ` = ${ex.item.value}` : ex.t === 'pick' && ex.ask === 'sound' ? ` — ${ex.item.sound}` : ` — ${ex.item.tr}`;
   return (
@@ -1123,6 +1195,162 @@ function Root({ ex, sel, state, onPick }: { ex: Extract<Exercise, { t: 'root' }>
               <span className="he" lang="he">
                 {o}
               </span>
+            </button>
+          );
+        })}
+      </div>
+    </>
+  );
+}
+
+/** a form with its prefix letters lit: «וּבַ|יּוֹם» — the first `pre` letters (with their points) gold */
+function FormSplit({ form }: { form: PForm }) {
+  const parts = form.he.match(/[א-ת][֑-ׇ]*/g) ?? [form.he];
+  return (
+    <span className="he ln-form" lang="he">
+      <b>{parts.slice(0, form.pre).join('')}</b>
+      {parts.slice(form.pre).join('')}
+    </span>
+  );
+}
+
+/** «Формы»: a new prefix — the letter, what it means, the note, and real forms from the Prophets and Writings */
+function FormIntro({ item }: { item: Item }) {
+  const { t } = useI18n();
+  return (
+    <>
+      <p className="ln-ask">
+        <span className="ln-new">{t('ln.newPrefix')}</span>
+      </p>
+      <div className="ln-prompt">
+        <span className="he ln-he big" lang="he">
+          {item.he}
+        </span>
+      </div>
+      <p className="ln-intro-tr">{item.tr}</p>
+      {item.note && <p className="ln-hint">{item.note}</p>}
+      {item.forms && (
+        <ul className="ln-form-ex">
+          {item.forms.slice(0, 3).map((f) => (
+            <li key={f.he}>
+              <span dir="rtl" className="ln-form-eq">
+                <FormSplit form={f} /> ={' '}
+                <span className="he" lang="he">
+                  {item.he}
+                </span>{' '}
+                +{' '}
+                <span className="he" lang="he">
+                  {f.base}
+                </span>
+              </span>{' '}
+              <small>
+                ({item.tr} + {f.tr})
+              </small>
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
+}
+
+/**
+ * «Найди в стихе»: the verse as it stands, each word a button. The word of the lesson (in the form the verse has) — or, in «Формы»,
+ * a word with this prefix. After the answer the right word(s) light up.
+ */
+function Find({ ex, sel, state, onPick }: { ex: Extract<Exercise, { t: 'find' }>; sel: string | null; state: State; onPick: (k: string) => void }) {
+  const { t } = useI18n();
+  return (
+    <>
+      <p className="ln-ask">
+        {ex.prefix ? (
+          <>
+            {t('ln.q.findPrefix')}{' '}
+            <span className="he" lang="he">
+              {ex.item.he}
+            </span>{' '}
+            — {ex.item.tr}
+          </>
+        ) : (
+          <>
+            {t('ln.q.findWord')}{' '}
+            <span className="he" lang="he">
+              {ex.item.he}
+            </span>
+            ?
+          </>
+        )}
+      </p>
+      {!ex.prefix && <p className="ln-intro-tr">{ex.item.tr}</p>}
+      <div className="ln-find he" lang="he" dir="rtl">
+        {ex.verse.words.map((w, i) => {
+          const k = String(i);
+          const mark = state === 'answer' ? (sel === k ? ' sel' : '') : ex.right.includes(i) ? ' right' : sel === k ? ' wrong' : '';
+          return (
+            <button key={i} type="button" className={`ln-fw${mark}`} disabled={state !== 'answer'} onClick={() => onPick(k)}>
+              {w}
+            </button>
+          );
+        })}
+      </div>
+      <p className="ln-find-tr">
+        {ex.verse.tr} <small>({ex.verse.ref})</small>
+      </p>
+    </>
+  );
+}
+
+/** «Формы»: a real form — what its prefix means */
+function PrefixQ({ ex, sel, state, onPick }: { ex: Extract<Exercise, { t: 'prefix' }>; sel: string | null; state: State; onPick: (k: string) => void }) {
+  const { t } = useI18n();
+  return (
+    <>
+      <p className="ln-ask">{t('ln.q.prefixMeans')}</p>
+      <div className="ln-prompt">
+        {state === 'answer' ? (
+          <span className="he ln-he big" lang="he">
+            {ex.form.he}
+          </span>
+        ) : (
+          <span className="ln-he big">
+            <FormSplit form={ex.form} />
+          </span>
+        )}
+      </div>
+      <div className="ln-opts">
+        {ex.options.map((o) => {
+          const mark = state === 'answer' ? (sel === o.key ? ' sel' : '') : o.key === ex.item.key ? ' right' : sel === o.key ? ' wrong' : '';
+          return (
+            <button key={o.key} type="button" className={`ln-opt${mark}`} disabled={state !== 'answer'} onClick={() => onPick(o.key)}>
+              {o.tr}
+            </button>
+          );
+        })}
+      </div>
+    </>
+  );
+}
+
+/** «Формы»: a real form — the word without its prefix (the base and its translation) */
+function BaseQ({ ex, sel, state, onPick }: { ex: Extract<Exercise, { t: 'base' }>; sel: string | null; state: State; onPick: (k: string) => void }) {
+  const { t } = useI18n();
+  return (
+    <>
+      <p className="ln-ask">{t('ln.q.baseOf')}</p>
+      <div className="ln-prompt">
+        <span className="he ln-he big" lang="he">
+          {ex.form.he}
+        </span>
+      </div>
+      <div className="ln-opts he-opts">
+        {ex.options.map((o) => {
+          const mark = state === 'answer' ? (sel === o.n ? ' sel' : '') : o.n === ex.form.n ? ' right' : sel === o.n ? ' wrong' : '';
+          return (
+            <button key={o.n} type="button" className={`ln-opt${mark}`} disabled={state !== 'answer'} onClick={() => onPick(o.n)}>
+              <span className="he" lang="he">
+                {o.base}
+              </span>
+              <small className="ln-opt-sub">{o.tr}</small>
             </button>
           );
         })}
