@@ -26,6 +26,7 @@
  *   {"tree": {"root": "…", "branches": [{"q": "…", "items": ["…"]}]}}   a decision tree
  *   {"box": {"h"?: "…", "b": "…"}}                                      a framed idea
  *   {"quote": {"he": "…", "ru": "…", "ref"?: "…"}}
+ *   {"terms": [["שְׁחִיטָה", "что это"]]}                                  terms: the Hebrew word — its meaning
  *   {"conclusion": "…"}                                                  the ornamental frame at the bottom
  * Text: **bold**, *italic*; Hebrew runs (with niqqud) are set right to left in Noto Serif Hebrew by themselves.
  * The type fits the slide: little text — up to 130 %, too much — down to 62 % (the script says so: then shorten).
@@ -60,6 +61,7 @@ type Block = {
   box?: { h?: string; b: string };
   quote?: { he: string; ru: string; ref?: string };
   conclusion?: string;
+  terms?: [string, string][];
 };
 type Slide = { kind?: 'title' | 'summary'; hl?: [number, number] | number[]; title?: string; subtitle?: string; lead?: string; parts?: { he: string; ru: string }[]; blocks?: Block[]; text?: string };
 type Deck = { book: { he: string; ru: string }; slides: Slide[] };
@@ -119,6 +121,8 @@ function block(b: Block): string {
   if (b.box) return `<div class="frame box">${b.box.h ? `<div class="bh">${rich(b.box.h)}</div>` : ''}<div>${rich(b.box.b)}</div></div>`;
   if (b.quote)
     return `<div class="quote"><div class="qhe he" dir="rtl">${esc(b.quote.he)}</div><div class="qru">${rich(b.quote.ru)}${b.quote.ref ? ` <span class="ref">(${rich(b.quote.ref)})</span>` : ''}</div></div>`;
+  if (b.terms)
+    return `<div class="terms">${b.terms.map(([h, d]) => `<div class="tm"><div class="tmh he" dir="rtl">${esc(h)}</div><div class="tmd">${rich(d)}</div></div>`).join('')}</div>`;
   if (b.conclusion) return `<div class="concl"><span class="tag">Вывод</span>${rich(b.conclusion)}</div>`;
   return '';
 }
@@ -131,6 +135,7 @@ function blockText(b: Block): string[] {
   if (b.box) return [[b.box.h, b.box.b].filter(Boolean).map((x) => plain(x)).join(': ')];
   if (b.quote) return [`«${plain(b.quote.ru)}»${b.quote.ref ? ` (${b.quote.ref})` : ''}`];
   if (b.conclusion) return [plain(b.conclusion)];
+  if (b.terms) return b.terms.map(([h, d]) => `${h} — ${plain(d)}`);
   return [];
 }
 const dot = (s: string) => (/[.!?»)]$/.test(s) ? s : `${s}.`);
@@ -147,13 +152,13 @@ function slideHtml(s: Slide, n: number) {
   const corner = s.kind === 'title' ? `פרק ${geresh(chapter)}` : label(s.hl);
   let body: string;
   if (s.kind === 'title')
-    body = `<img class="tseal" src="${seal}" alt=""><div class="tbook"><div class="he" dir="rtl">${esc(deck.book.he)}</div><div>(${esc(deck.book.ru)})</div></div>
+    body = `<div class="tbook"><div class="he" dir="rtl">${esc(deck.book.he)}</div><div>(${esc(deck.book.ru)})</div></div>
       <h1 class="big">Глава ${chapter} <span class="he" dir="rtl">(פרק ${geresh(chapter)})</span></h1>
       <div class="orn"><b>◆</b></div><div class="sub">${rich(s.subtitle)}</div>
       <div class="parts n${s.parts?.length ?? 0}">${(s.parts ?? []).map((p, i) => `<div class="part"><div><span class="he" dir="rtl">${esc(p.he)}</span><span class="num">${i + 1}</span></div><div>${rich(p.ru)}</div></div>`).join('')}</div>`;
   else
     body = `<h1>${rich(s.title)}</h1><div class="orn"><b>◆</b></div>${s.lead ? `<div class="lead">${rich(s.lead)}</div>` : ''}<div class="blocks">${(s.blocks ?? []).map(block).join('')}</div>`;
-  return `<section class="slide${s.kind ? ` ${s.kind}` : ''}" data-n="${n}"><div class="corner he" dir="rtl">${corner}</div><div class="in">${body}</div><div class="frm"><i></i><i></i><i></i><i></i></div><div class="copy"><img src="${seal}" alt="">© niflaot.app ${year}</div></section>`;
+  return `<section class="slide${s.kind ? ` ${s.kind}` : ''}" data-n="${n}"><div class="corner he" dir="rtl">${corner}</div><div class="in">${body}</div><div class="frm"><i></i><i></i><i></i><i></i></div><div class="copy">© niflaot.app ${year}</div></section>`;
 }
 
 const require = createRequire(import.meta.url);
@@ -178,7 +183,6 @@ const fonts = [
 const noise = `url("data:image/svg+xml;utf8,${encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><filter id="f"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .36  0 0 0 0 .22  0 0 0 .09 0"/></filter><rect width="100%" height="100%" filter="url(#f)"/></svg>',
 )}")`;
-const seal = `data:image/webp;base64,${readFileSync(`${root}src/assets/logos/niflaot-light.webp`).toString('base64')}`;
 const css = `${fonts}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#777}
@@ -266,6 +270,11 @@ li::before{content:'';position:absolute;left:-1em;top:.5em;width:8px;height:8px;
 .concl .tag{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--gold);color:#fffaf0;font-family:'Serif';font-weight:700;font-size:17px;letter-spacing:2px;padding:2px 16px;border-radius:12px;text-transform:uppercase}
 .quote{text-align:center;padding:10px 40px}.qhe{font-size:calc(34px * var(--k));font-weight:600;line-height:1.5;color:var(--heb)}
 .qru{font-family:'Serif';font-style:italic;font-size:1.06em;margin-top:6px}.ref{font-style:normal;color:var(--ink2)}
+.terms{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.terms:has(.tm:only-child){grid-template-columns:1fr}
+.tm{display:flex;align-items:center;gap:14px;border:1.5px solid var(--gold3);border-radius:12px;background:rgba(253,249,238,.8);padding:calc(8px * var(--k)) 16px}
+.tmh{flex:0 0 auto;font-size:1.18em;font-weight:700;color:var(--heb);min-width:4.2em;text-align:center;border-left:0}
+.tmd{border-left:2px solid var(--gold2);padding-left:14px}
 /* title */
 .title .in{justify-content:center;align-items:center;text-align:center;padding-bottom:20px}
 .tseal{width:110px;height:110px}
