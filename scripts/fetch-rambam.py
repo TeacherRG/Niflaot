@@ -258,6 +258,7 @@ def cmd_words():
     out, lexicon, missing = {}, {}, []
     for k, e in d.items():
         s = link(e, lemmas)
+        missing_ok = False
         if not s:
             base = e[1] or re.sub(r'[.:,;]', '', e[2])
             lk = key(base)
@@ -273,7 +274,8 @@ def cmd_words():
                 s = 'h:' + lk
             elif not missing_ok:
                 missing.append(base)
-        out[k] = [e[0], e[1], s] if s else ([e[0], e[1]] if e[1] else [e[0]])
+        # a fragment of a reference or a word without vowels: translated in its place, not a dictionary word — '' marks it
+        out[k] = [e[0], e[1], s] if s else ([e[0], e[1], ''] if missing_ok else ([e[0], e[1]] if e[1] else [e[0]]))
     # terms of halachah — one short line (owner, 24.11.2026: «термины ґалахи надо объяснять лаконично»): by the word's
     # dictionary form or the word itself; the window over a word shows «name — what it means»
     terms = {}
@@ -315,7 +317,7 @@ def cmd_words():
             g.append(1)
     print(f'  «Словарь ґалахи»: {sum(len(g) > 2 for g in lexicon.values())} of {len(lexicon)} are in Tanakh in some form', file=sys.stderr)
     (WORDS / f'lexicon-{lang}.json').write_text(json.dumps(lexicon, ensure_ascii=False, separators=(',', ':')) + '\n')
-    tanakh = sum(len(v) == 3 and not v[2].startswith('h:') for v in out.values())
+    tanakh = sum(len(v) == 3 and bool(v[2]) and not v[2].startswith('h:') for v in out.values())
     print(lang, len(out), 'words;', tanakh, 'in the Tanakh dictionary («Мои слова»),', len(out) - tanakh - len(missing), 'in «Словарь ґалахи»',
           f'({len(lexicon)} dictionary forms)')
     if missing:
