@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 /**
- * «Какой язык вы будете учить?» (owner, 11.11.2026) — one question in the account settings: the Holy Tongue (Hebrew — the
+ * «Какой язык вы будете учить?» (owner, 11.11.2026) — one question in the account settings: the Holy Language (Hebrew — the
  * site's own course, `#/lashon`) or, for Hebrew speakers, English, Russian or German through Tanakh (`#/english`…).
  * The «Hebrew» tab of the bottom bar leads to the chosen course. Only on this device (`niflaot:learn-lang`).
  */
