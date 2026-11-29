@@ -10,3 +10,5 @@
 @media(max-width:520px){.dreidel-panel,.dreidel-rules,.dreidel-room{padding:15px;border-radius:14px}.dreidel-join{align-items:stretch;flex-direction:column}.dreidel-join button{width:100%}.dreidel-invite{gap:10px}.dreidel-score{font-size:14px}}
 
 .dreidel-guest-choice{display:flex!important;grid-template-columns:auto 1fr;align-items:center;gap:9px;font-weight:500!important;color:var(--muted)}.dreidel-guest-choice input{width:auto!important;min-width:0;accent-color:var(--tchelet)}.dreidel-coins li.out{opacity:.5;text-decoration:line-through}
+.dreidel-seat{margin:6px 0 18px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}.dreidel-seat h2{margin:0 0 6px}.dreidel-seated{text-align:center;font-weight:650;color:var(--ok-deep);margin:4px 0 14px}
+.dreidel-bots{display:flex;gap:10px;margin:10px 0 16px}.dreidel-bots .btn{flex:1;min-height:48px;font-size:20px}.dreidel-bots .btn.on{background:var(--tchelet-deep);color:#fff;border-color:var(--tchelet-deep)}
