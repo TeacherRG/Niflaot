@@ -11,6 +11,8 @@ import { localToday } from '../core/tanakh';
 import { readHebrew, type ReadLang } from '../core/translit';
 import { setOtherPage } from '../core/assistant';
 import { HalachaButtons } from './HalachaWordsPage';
+import { InTanakh } from './NoTanakh';
+import { loadLexicon, type Lexicon } from '../core/halachaWords';
 import { boxOf, KNOWN_BOX, markKnown, markLearn, unmark, useWordStore } from '../core/words';
 import {
   addDays,
@@ -296,8 +298,10 @@ function RambamWord({ dict, box }: { dict: RambamDict | null; box: React.RefObje
   const [open, setOpen] = useState<Open | null>(null);
   const pop = useRef<HTMLDivElement>(null);
   const [terms, setTerms] = useState<RambamTerms | null>(null);
+  const [lex, setLex] = useState<Lexicon | null>(null);
   useEffect(() => {
     loadTerms().then(setTerms);
+    loadLexicon().then(setLex);
   }, []);
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
@@ -331,12 +335,15 @@ function RambamWord({ dict, box }: { dict: RambamDict | null; box: React.RefObje
   const entry = dict?.[wordKey(open.word)];
   const term = locale === 'ru' && terms ? terms.t[terms.w[wordKey(open.word)]] : undefined;
   const ru = locale === 'ru';
+  // the word is in Tanakh in some form: the Tanakh dictionary, or a halachah word that OSHB finds in Tanakh
+  const tanakh = !!entry?.[2] && (!entry[2].startsWith('h:') || !!lex?.[entry[2].slice(2)]?.[2]);
   return createPortal(
     <div className="wp rm-pop" ref={pop} style={pos} role="dialog" aria-label={open.word}>
       <p className="wp-word">
         <span className="he" lang="he">
           {open.word}
         </span>
+        <InTanakh show={tanakh} />
         <span className="wp-read">{readHebrew(open.word, readLang(locale))}</span>
       </p>
       <div className="wp-main">

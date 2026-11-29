@@ -16,7 +16,7 @@ import { answerWord, torahWords, useStars } from '../core/torahWords';
 import { readKind, readWordUnits, syllableUnits, syllables, vowelUnits } from '../core/lashonRead';
 import { type Dict, exampleOf, inDeck, loadDict, loadExamples, markKnown, markLearn, readWordStore, reviewFromCourse, useWordStore, type WordLang } from '../core/words';
 import { NoTanakh } from './NoTanakh';
-import { formUnits, loadForms, type PForm } from '../core/lashonForms';
+import { formUnits, isSuffix, loadForms, type PForm } from '../core/lashonForms';
 import { ReadYourself } from './ReadYourself';
 import {
   GOAL,
@@ -356,13 +356,21 @@ export function LashonPage() {
               {t('ln.forms')}
             </h2>
             <p className="ws-lead">{t('ln.formsSub')}</p>
-            <div className="ln-stage">
-              <h3>
-                {t('ln.pfH')} <small>{t('ln.pfSub')}</small>
-              </h3>
-              {weak(forms)}
-              {path(forms)}
-            </div>
+            {[
+              ['pf-', t('ln.pfH'), t('ln.pfSub')],
+              ['sf-', t('ln.sfH'), t('ln.sfSub')],
+            ].map(([id, h, sub]) => {
+              const list = forms.filter((u) => u.id.startsWith(id));
+              return list.length ? (
+                <div className="ln-stage" key={id}>
+                  <h3>
+                    {h} <small>{sub}</small>
+                  </h3>
+                  {weak(list)}
+                  {path(list)}
+                </div>
+              ) : null;
+            })}
           </section>
         )}
 
@@ -882,7 +890,7 @@ function Solution({ ex, t }: { ex: Exercise; t: T }) {
   if (ex.t === 'find')
     return (
       <span className="ln-sol">
-        {ex.prefix ? t('ln.findPrefixIs') : t('ln.findIs')}{' '}
+        {ex.prefix ? t(isSuffix(ex.item) ? 'ln.findSuffixIs' : 'ln.findPrefixIs') : t('ln.findIs')}{' '}
         <span className="he" lang="he">
           {ex.right.map((i) => ex.verse.words[i]).join(', ')}
         </span>
@@ -892,7 +900,7 @@ function Solution({ ex, t }: { ex: Exercise; t: T }) {
   if (ex.t === 'prefix' || ex.t === 'base')
     return (
       <span className="ln-sol">
-        <FormSplit form={ex.form} /> — {ex.item.tr} + {ex.form.tr}
+        <FormSplit form={ex.form} /> — {isSuffix(ex.item) ? `${ex.form.tr} + ${ex.item.tr}` : `${ex.item.tr} + ${ex.form.tr}`}
       </span>
     );
   const he = ex.t === 'gap' ? ex.item.he : ex.t === 'root' ? ex.item.root! : ex.item.he;
@@ -1203,13 +1211,15 @@ function Root({ ex, sel, state, onPick }: { ex: Extract<Exercise, { t: 'root' }>
   );
 }
 
-/** a form with its prefix letters lit: «וּבַ|יּוֹם» — the first `pre` letters (with their points) gold */
+/** a form with its prefix letters lit: «וּבַ|יּוֹם» — the first `pre` letters (with their points) gold; an ending — the last `suf` */
 function FormSplit({ form }: { form: PForm }) {
   const parts = form.he.match(/[א-ת][֑-ׇ]*/g) ?? [form.he];
+  const end = parts.length - (form.suf ?? 0);
   return (
     <span className="he ln-form" lang="he">
       <b>{parts.slice(0, form.pre).join('')}</b>
-      {parts.slice(form.pre).join('')}
+      {parts.slice(form.pre, end).join('')}
+      <b>{parts.slice(end).join('')}</b>
     </span>
   );
 }
@@ -1220,7 +1230,7 @@ function FormIntro({ item }: { item: Item }) {
   return (
     <>
       <p className="ln-ask">
-        <span className="ln-new">{t('ln.newPrefix')}</span>
+        <span className="ln-new">{t(isSuffix(item) ? 'ln.newSuffix' : 'ln.newPrefix')}</span>
       </p>
       <div className="ln-prompt">
         <span className="he ln-he big" lang="he">
@@ -1236,16 +1246,14 @@ function FormIntro({ item }: { item: Item }) {
               <span dir="rtl" className="ln-form-eq">
                 <FormSplit form={f} /> ={' '}
                 <span className="he" lang="he">
-                  {item.he}
+                  {isSuffix(item) ? f.base : item.he}
                 </span>{' '}
                 +{' '}
                 <span className="he" lang="he">
-                  {f.base}
+                  {isSuffix(item) ? item.he : f.base}
                 </span>
               </span>{' '}
-              <small>
-                ({item.tr} + {f.tr})
-              </small>
+              <small>({isSuffix(item) ? `${f.tr} + ${item.tr}` : `${item.tr} + ${f.tr}`})</small>
             </li>
           ))}
         </ul>
@@ -1265,7 +1273,7 @@ function Find({ ex, sel, state, onPick }: { ex: Extract<Exercise, { t: 'find' }>
       <p className="ln-ask">
         {ex.prefix ? (
           <>
-            {t('ln.q.findPrefix')}{' '}
+            {t(isSuffix(ex.item) ? 'ln.q.findSuffix' : 'ln.q.findPrefix')}{' '}
             <span className="he" lang="he">
               {ex.item.he}
             </span>{' '}
@@ -1305,7 +1313,7 @@ function PrefixQ({ ex, sel, state, onPick }: { ex: Extract<Exercise, { t: 'prefi
   const { t } = useI18n();
   return (
     <>
-      <p className="ln-ask">{t('ln.q.prefixMeans')}</p>
+      <p className="ln-ask">{t(isSuffix(ex.item) ? 'ln.q.suffixMeans' : 'ln.q.prefixMeans')}</p>
       <div className="ln-prompt">
         {state === 'answer' ? (
           <span className="he ln-he big" lang="he">
@@ -1336,7 +1344,7 @@ function BaseQ({ ex, sel, state, onPick }: { ex: Extract<Exercise, { t: 'base' }
   const { t } = useI18n();
   return (
     <>
-      <p className="ln-ask">{t('ln.q.baseOf')}</p>
+      <p className="ln-ask">{t(isSuffix(ex.item) ? 'ln.q.baseOfSuffix' : 'ln.q.baseOf')}</p>
       <div className="ln-prompt">
         <span className="he ln-he big" lang="he">
           {ex.form.he}

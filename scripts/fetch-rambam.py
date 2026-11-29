@@ -194,6 +194,55 @@ def link(entry, lemmas):
     return '' if key(base) in NO_LINK else voc.get(cant(base), '')
 NO_LINK = {'הן'}  # homographs: הֵן «они» (Рамбам) — הֵן «вот» (Танах)
 
+OSHB = ROOT / '.cache' / 'oshb'
+def spell(s):
+    """a vocalized form compared «in any spelling»: no cantillation, meteg, dagesh, rafe; full and defective spelling alike
+    (כּוֹכָב = כֹּכָב, מִילָה = מִלָה, קוּם = קֻם); final letters = ordinary"""
+    s = unicodedata.normalize('NFD', s)
+    s = re.sub(r'[֑-ּֽֿ֯׀׃-׆]', '', s)
+    s = s.replace('וֹ', 'ֹ').replace('וֻ', 'ֻ').replace('וּ', 'ֻ')
+    s = re.sub('ֹו(?![ְ-ֻ])', 'ֹ', s)
+    s = re.sub('([ִֵ])י(?![ְ-ֻ])', r'\1', s)
+    s = s.replace('ֲ', 'ַ').replace('ֱ', 'ֶ').replace('ֳ', 'ָ')  # hataf = full vowel
+    return s.translate(str.maketrans('ךםןףץ', 'כמנפצ')).replace('־', '')
+
+def tanakh_forms():
+    """every form of the whole Tanakh (OSHB: python3 scripts/fetch-words.py fetch), prefixes cut off, and every Strong
+    headword used in it — compared by `spell`; None without the cache"""
+    if not (OSHB / 'wlc').exists():
+        return None
+    forms = set()
+    used = set()
+    for f in (OSHB / 'wlc').glob('*.xml'):
+        for m in re.finditer(r'<w lemma="([^"]*)"[^>]*>([^<]*)</w>', f.read_text(encoding='utf-8')):
+            lem, segs = m[1].split('/'), m[2].split('/')
+            forms.add(spell(m[2].replace('/', '')))  # the whole word as it stands: לִי, וְאִם, מִפְּנֵי
+            for l, s in zip(lem, segs):
+                n = re.match(r'(\d+)', l.strip())
+                if n:  # the word itself (b, c, d, l… — prefix letters)
+                    forms.add(spell(s))
+                    used.add(n[1])
+    heads = (OSHB / 'HebrewStrong.xml').read_text(encoding='utf-8')
+    for m in re.finditer(r'<entry id="H(\d+)">\s*<w[^>]*>([^<]*)</w>', heads):
+        if m[1] in used:
+            forms.add(spell(m[2]))
+    return forms
+
+def in_tanakh(he, forms):
+    """the dictionary form is in Tanakh in any form: the same form, or a form of the same word (its Strong headword);
+    a phrase (עוֹבֵד כּוֹכָבִים) — a coinage of halachah, not marked"""
+    if len(he.split()) != 1:
+        return False
+    w = spell(re.sub(r'[.:,;]', '', he))
+    # and without one or two prefix letters (וְהַ, בְּ, שֶׁ…): the word itself is in Tanakh
+    cands = [w]
+    for _ in range(2):
+        m = re.match(r'([והבלמכש])([\u05B0-\u05BB]*)(.+)', cands[-1])
+        if not m or len(re.sub(r'[^א-ת]', '', m[3])) < 2:
+            break
+        cands.append(m[3])
+    return any(c in forms for c in cands)
+
 def cmd_words():
     """the project's dictionary → public/rambam/words/<lang>.json (what the page loads)"""
     lang = sys.argv[2] if len(sys.argv) > 2 else 'ru'
@@ -213,10 +262,16 @@ def cmd_words():
             base = e[1] or re.sub(r'[.:,;]', '', e[2])
             lk = key(base)
             g = gloss.get(lk) or ([base, d[lk][0]] if lk in d and not d[lk][1] else None)
+            # not a dictionary form: a fragment of a verse reference «(א», a number «כא)», a word without vowels (וכו׳)
+            if g and (re.search(r'[()]', g[0]) or not re.search('[\u05B0-\u05BC]', g[0])):
+                g = None
+                missing_ok = True
+            else:
+                missing_ok = False
             if g:
                 lexicon[lk] = g
                 s = 'h:' + lk
-            else:
+            elif not missing_ok:
                 missing.append(base)
         out[k] = [e[0], e[1], s] if s else ([e[0], e[1]] if e[1] else [e[0]])
     # terms of halachah — one short line (owner, 24.11.2026: «термины ґалахи надо объяснять лаконично»): by the word's
@@ -245,6 +300,20 @@ def cmd_words():
     (WORDS / f'{lang}.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n')
     (WORDS / f'terms-{lang}.json').write_text(json.dumps({'t': terms, 'w': term_of}, ensure_ascii=False, separators=(',', ':')) + '\n')
     print(f'  terms: {len(terms)}, words that show one: {len(term_of)}', file=sys.stderr)
+    # «есть в Танахе в любой форме» (owner, 29.11.2026: «в словаре возле слова — книжечка, если есть в Танахе в любой форме»):
+    # [he, translation, 1]; without the OSHB cache — the marks of the file as it was
+    forms = tanakh_forms()
+    old = {}
+    if forms is None:
+        print('  no .cache/oshb (python3 scripts/fetch-words.py fetch) — the «in Tanakh» marks are kept as they were', file=sys.stderr)
+        try:
+            old = json.loads((WORDS / f'lexicon-{lang}.json').read_text())
+        except FileNotFoundError:
+            pass
+    for k, g in lexicon.items():
+        if (in_tanakh(g[0], forms) if forms is not None else len(old.get(k, [])) > 2):
+            g.append(1)
+    print(f'  «Словарь ґалахи»: {sum(len(g) > 2 for g in lexicon.values())} of {len(lexicon)} are in Tanakh in some form', file=sys.stderr)
     (WORDS / f'lexicon-{lang}.json').write_text(json.dumps(lexicon, ensure_ascii=False, separators=(',', ':')) + '\n')
     tanakh = sum(len(v) == 3 and not v[2].startswith('h:') for v in out.values())
     print(lang, len(out), 'words;', tanakh, 'in the Tanakh dictionary («Мои слова»),', len(out) - tanakh - len(missing), 'in «Словарь ґалахи»',

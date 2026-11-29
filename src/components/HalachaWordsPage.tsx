@@ -4,6 +4,7 @@ import { TopBar } from './TopBar';
 import { Colophon } from './Colophon';
 import { readHebrew } from '../core/translit';
 import { KNOWN_BOX } from '../core/words';
+import { InTanakh } from './NoTanakh';
 import { loadTerms, type RambamTerms } from '../core/rambam';
 import { hBox, hDue, hMarkKnown, hMarkLearn, hReview, hUnmark, loadLexicon, useHalachaStore, type Lexicon } from '../core/halachaWords';
 
@@ -70,8 +71,11 @@ export function HalachaWordsPage() {
   const row = (id: string) =>
     lex?.[id] && (
       <li key={id} className="hw-row">
-        <span className="he hw-he" lang="he">
-          {lex[id][0]}
+        <span className="hw-head">
+          <span className="he hw-he" lang="he">
+            {lex[id][0]}
+          </span>
+          <InTanakh show={!!lex[id][2]} />
         </span>
         <span className="hw-tr">
           {lex[id][1]}
@@ -103,6 +107,7 @@ export function HalachaWordsPage() {
             <p className="hw-card-k">{t('hw.review', { n: due.length })}</p>
             <p className="he hw-card-he" lang="he">
               {lex[card][0]}
+              <InTanakh show={!!lex[card][2]} />
             </p>
             <p className="hw-card-read">{lex[card][0].split(' ').map((w) => readHebrew(w, readLang(locale))).join(' ')}</p>
             {shown ? (
@@ -146,6 +151,9 @@ export function HalachaWordsPage() {
         {lex && (
           <details className="hw-all">
             <summary>{t('hw.all', { n: ids.length })}</summary>
+            <p className="hw-legend">
+              <InTanakh /> {t('dict.inTanakh')} · <a href="#/dictionary">{t('dict.toAll')} →</a>
+            </p>
             <input className="hw-search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('hw.search')} aria-label={t('hw.search')} />
             <ul className="hw-list">{all.map(([id]) => row(id))}</ul>
           </details>

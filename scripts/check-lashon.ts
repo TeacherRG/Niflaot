@@ -14,7 +14,7 @@ import { abcUnits, alike, clusters, core, isRight, nearlyRight, finishLesson, is
 import { exampleOf, type Dict, type Word } from '../src/core/words';
 import { readWordUnits, syllableUnits, syllables, vowelUnits, TRANSLIT_WORDS } from '../src/core/lashonRead';
 import { readFileSync } from 'node:fs';
-import { formUnits } from '../src/core/lashonForms';
+import { carriers, formUnits, type PVerse } from '../src/core/lashonForms';
 import { mergeSnapshots } from '../src/core/sync';
 import { SOURCES, translation } from '../src/sources';
 import wordsJson from '../src/tanakh/words.json';
@@ -186,6 +186,16 @@ for (const locale of ['ru', 'en', 'de'] as const) {
     for (const it of fu.flatMap((u) => u.items))
       for (const f of it.forms ?? []) if (!f.tr || !f.base || /יהוה|ה׳/.test(f.he)) err(`формы ${locale}: ${f.he} — нет перевода основы или Имя`);
     checkUnits(fu, `формы ${locale}`);
+    // «Окончания»: юниты sf-*, у формы — буквы окончания на конце (их меньше, чем букв слова), стихи с этим окончанием
+    const su = fu.filter((u) => u.id.startsWith('sf-'));
+    if (su.length < 2) err(`окончания ${locale}: юнитов ${su.length}`);
+    for (const it of su.flatMap((u) => u.items)) {
+      for (const f of it.forms ?? []) {
+        const n = (f.he.match(/[א-ת]/g) ?? []).length;
+        if (!f.suf || f.suf >= n - 1 || f.pre) err(`окончания ${locale}: ${f.he} — окончание ${f.suf} из ${n} букв`);
+      }
+      if (!su[0].verses?.some((v) => carriers(v as PVerse, it).length)) err(`окончания ${locale}: нет стиха с ${it.he}`);
+    }
   }
   // The difficult verse-building task is replaced by a visual word-recognition question.
   const sample = makeLesson(tu[0], null, true);

@@ -314,19 +314,21 @@ export function Panels() {
               {link('#/atlas/3d', num('ש', true), t('sno.menu'), t('sno.menuSub'))}
             </>
           ))}
-          {group(<Icon name="book" />, t('menu.halacha'), t('menu.halachaSub'), starts('#/rambam', '#/halacha-words'), (
+          {group(<Icon name="book" />, t('menu.halacha'), t('menu.halachaSub'), starts('#/rambam', '#/halacha-words', '#/dictionary'), (
             <>
               {link('#/rambam', num('ר', true), t('rm.menu'), rambamToday(locale))}
               {link('#/halacha-words', <Icon name="cards" />, t('hw.title'), t('hw.menuSub'))}
+              {link('#/dictionary', <Icon name="book" />, t('dict.title'), t('dict.menuSub'))}
             </>
           ))}
-          {group(<Icon name="chat" />, t('academy.fac.lashon'), t('menu.lashonSub'), starts('#/lashon', '#/pics', '#/torah-words', '#/words', '#/letters', '#/english', '#/russian', '#/german'), (
+          {group(<Icon name="chat" />, t('academy.fac.lashon'), t('menu.lashonSub'), starts('#/lashon', '#/pics', '#/torah-words', '#/words', '#/dictionary', '#/letters', '#/english', '#/russian', '#/german'), (
             <>
               {link('#/lashon', num('ל', true), t('ln.title'), t('ln.menuSub'))}
               {link('#/pics', num('ת', true), t('pic.title'), t('pic.menuSub'))}
               {kids
                 ? link('#/torah-words', <Icon name="cards" />, t('tw.title'), t('tw.menuSub'))
                 : link('#/words', <Icon name="cards" />, t('words.mine'), w?.any ? (w.due ? t('words.homeSub', { d: w.due, k: w.known }) : t('words.homeSubDone', { k: w.known })) : t('words.menuSub'), !!w?.any && !w.due)}
+              {link('#/dictionary', <Icon name="book" />, t('dict.title'), t('dict.menuSub'))}
               {level !== 'reads' && link('#/letters', num('א', true), t('abc.title'), t('abc.menuSub'))}
               {link('#/english', num('E'), t('enc.menu'), t('enc.menuSub'))}
             </>

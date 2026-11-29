@@ -79,6 +79,7 @@ const TanyaPage = page(() => import('./components/TanyaPage'), 'TanyaPage');
 const RambamPage = page(() => import('./components/RambamPage'), 'RambamPage');
 const SichaPage = page(() => import('./components/SichaPage'), 'SichaPage');
 const RambamDeck = page(() => import('./components/RambamDeck'), 'RambamDeck');
+const DictionaryPage = page<'DictionaryPage', object>(() => import('./components/DictionaryPage'), 'DictionaryPage');
 const HalachaWordsPage = page<'HalachaWordsPage', object>(() => import('./components/HalachaWordsPage'), 'HalachaWordsPage');
 const AcademyPage = page(() => import('./components/AcademyPage'), 'AcademyPage');
 const QuizPage = page(() => import('./components/QuizPage'), 'QuizPage');
@@ -259,6 +260,8 @@ function Site() {
             <RambamPage key={route} date={view || undefined} />
           ) : slug === 'sicha' && !variant && (!view || sichaById(view)) ? (
             <SichaPage key={route} id={view || undefined} />
+          ) : slug === 'dictionary' && !view ? (
+            <DictionaryPage />
           ) : slug === 'halacha-words' && !view ? (
             <HalachaWordsPage />
           ) : slug === 'words' ? (

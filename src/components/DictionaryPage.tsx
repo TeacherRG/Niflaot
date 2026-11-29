@@ -1,0 +1,195 @@
+import { useEffect, useMemo, useState } from 'react';
+import { useI18n } from '../i18n';
+import { TopBar } from './TopBar';
+import { Colophon } from './Colophon';
+import { InTanakh, NoTanakh } from './NoTanakh';
+import { HalachaButtons } from './HalachaWordsPage';
+import { boxOf, KNOWN_BOX, loadDict, markKnown, markLearn, notInTanakh, unmark, useWordStore, type Dict, type Word, type WordLang } from '../core/words';
+import { loadLexicon, type Lexicon } from '../core/halachaWords';
+import { loadDict as loadRambamDict } from '../core/rambam';
+
+/** one entry of the common dictionary: a word of the Tanakh dictionary or of «Слова ґалахи» */
+interface Entry {
+  /** Strong number, or `h:<letters>` for a halachah word */
+  id: string;
+  he: string;
+  tr: string;
+  /** the Tanakh word, with its infinitive */
+  w?: Word;
+  /** in Tanakh in some form */
+  tanakh: boolean;
+  /** in the chapters of the Mishneh Torah prepared so far */
+  halacha: boolean;
+  /** letters without vowels, final = ordinary — for sorting and search */
+  key: string;
+}
+type Filter = 'all' | 'tanakh' | 'halacha' | 'only';
+const FILTERS: Filter[] = ['all', 'tanakh', 'halacha', 'only'];
+const LETTERS = 'אבגדהוזחטיכלמנסעפצקרשת'.split('');
+const PAGE = 100;
+const fin = (s: string) => s.replace(/ך/g, 'כ').replace(/ם/g, 'מ').replace(/ן/g, 'נ').replace(/ף/g, 'פ').replace(/ץ/g, 'צ');
+const letters = (s: string) => fin(s.replace(/[֑-ׇ]/g, '').replace(/[^א-ת ]/g, ''));
+
+/**
+ * `#/dictionary` — «Словарь иврита — Танах и ґалаха» (владелец, 29.11.2026: «словарь общий — и Танах, и ґалаха; возле
+ * слова книжечка, если оно есть в Танахе в любой форме»). Все слова словаря Танаха (`src/tanakh/words.json`, перевод на
+ * языке сайта) и «Слова ґалахи» (`public/rambam/words/lexicon-ru.json`, пока по-русски) — по алфавиту или поиском;
+ * книжка — слово есть в Танахе (у ґалахи — по разбору всего Танаха, `in_tanakh` в scripts/fetch-rambam.py), пометка
+ * «Мишне Тора» — слово встречается в подготовленных главах. «Учу» / «Знаю» — в общую колоду `niflaot:words`.
+ */
+export function DictionaryPage() {
+  const { t, locale } = useI18n();
+  const lang: WordLang = locale === 'en' || locale === 'de' ? locale : 'ru';
+  const [data, setData] = useState<{ dict: Dict; lex: Lexicon; inMT: Set<string> } | null>(null);
+  const [q, setQ] = useState('');
+  const [filter, setFilter] = useState<Filter>('all');
+  const [letter, setLetter] = useState('א');
+  const [shown, setShown] = useState(PAGE);
+  const store = useWordStore();
+
+  useEffect(() => {
+    document.title = `${t('dict.title')} · ${t('app.title')}`;
+  }, [t]);
+  useEffect(() => {
+    let live = true;
+    Promise.all([loadDict(lang), loadLexicon(), loadRambamDict()]).then(([dict, lex, rd]) => {
+      if (!live) return;
+      const inMT = new Set<string>();
+      for (const v of Object.values(rd ?? {})) if (v[2] && !v[2].startsWith('h:')) inMT.add(v[2]);
+      setData({ dict, lex: lang === 'ru' ? lex : {}, inMT });
+    });
+    return () => {
+      live = false;
+    };
+  }, [lang]);
+
+  const entries = useMemo<Entry[]>(() => {
+    if (!data) return [];
+    const out: Entry[] = [];
+    for (const w of data.dict.words)
+      if (data.dict.tr[w.id]) out.push({ id: w.id, he: w.he, tr: data.dict.tr[w.id], w, tanakh: true, halacha: data.inMT.has(w.id), key: letters(w.he) });
+    for (const [k, [he, tr, tk]] of Object.entries(data.lex)) out.push({ id: 'h:' + k, he, tr, tanakh: !!tk, halacha: true, key: letters(he) });
+    return out.sort((a, b) => a.key.localeCompare(b.key, 'he') || a.he.localeCompare(b.he, 'he'));
+  }, [data]);
+
+  const count = (f: Filter) => entries.filter((e) => pass(e, f)).length;
+  const list = useMemo(() => {
+    const s = q.trim().toLowerCase();
+    const he = letters(s).replace(/ /g, '');
+    const by = entries.filter((e) => pass(e, filter));
+    if (!s) return by.filter((e) => e.key.startsWith(letter));
+    return by
+      .filter((e) => (he ? e.key.replace(/ /g, '').includes(he) : e.tr.toLowerCase().split(/[\s,;()«»]+/).some((x) => x.startsWith(s))))
+      .sort((a, b) => Number(!a.key.startsWith(he)) - Number(!b.key.startsWith(he)));
+  }, [entries, filter, q, letter]);
+  useEffect(() => setShown(PAGE), [filter, q, letter]);
+
+  return (
+    <>
+      <TopBar title={t('dict.title')} />
+      <div className="wrap dict">
+        <header className="tk-head">
+          <p className="tk-kicker">{t('academy.fac.lashon')}</p>
+          <h1>
+            {t('dict.title')}{' '}
+            <span className="he" lang="he">
+              מִלּוֹן
+            </span>
+          </h1>
+          <p className="tk-day">{t('dict.lead')}</p>
+          <p className="hw-legend">
+            <InTanakh /> {t('dict.inTanakh')} · <span className="dict-mt">{t('dict.mt')}</span> {t('dict.mtLegend')}
+          </p>
+          {lang !== 'ru' && <p className="tk-note">{t('dict.onlyRu')}</p>}
+        </header>
+        {!data ? (
+          <p className="tk-note">{t('rm.loading')}</p>
+        ) : (
+          <>
+            <div className="dict-filters" role="group" aria-label={t('dict.filter')}>
+              {FILTERS.filter((f) => lang === 'ru' || f === 'all' || f === 'tanakh').map((f) => (
+                <button key={f} type="button" className={`chip${filter === f ? ' on' : ''}`} aria-pressed={filter === f} onClick={() => setFilter(f)}>
+                  {t(`dict.f.${f}`)} · {count(f)}
+                </button>
+              ))}
+            </div>
+            <input className="hw-search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('dict.search')} aria-label={t('dict.search')} />
+            {!q.trim() && (
+              <nav className="dict-abc" aria-label={t('dict.abc')}>
+                {LETTERS.map((l) => (
+                  <button key={l} type="button" className={`he${letter === l ? ' on' : ''}`} lang="he" aria-pressed={letter === l} onClick={() => setLetter(l)}>
+                    {l}
+                  </button>
+                ))}
+              </nav>
+            )}
+            {list.length ? (
+              <ul className="hw-list">
+                {list.slice(0, shown).map((e) => (
+                  <Row key={e.id} e={e} box={e.w ? boxOf(store, e.id) : 0} />
+                ))}
+              </ul>
+            ) : (
+              <p className="tk-note">{t('dict.none')}</p>
+            )}
+            {list.length > shown && (
+              <button type="button" className="btn ghost" onClick={() => setShown((n) => n + PAGE)}>
+                {t('dict.more', { n: list.length - shown })}
+              </button>
+            )}
+          </>
+        )}
+        <p className="rm-credit">{t('dict.credit')}</p>
+        <p className="tk-words-more">
+          <a href="#/words">{t('words.mine')} →</a> · <a href="#/halacha-words">{t('hw.title')} →</a>
+        </p>
+      </div>
+      <Colophon />
+    </>
+  );
+}
+
+function pass(e: Entry, f: Filter) {
+  return f === 'all' || (f === 'tanakh' ? !!e.w : f === 'halacha' ? e.halacha : e.halacha && !e.tanakh);
+}
+
+function Row({ e, box }: { e: Entry; box: number }) {
+  const { t } = useI18n();
+  const known = box >= KNOWN_BOX;
+  const learning = box > 0 && !known;
+  const inf = e.w?.infinitive ?? e.w?.inf;
+  return (
+    <li className="hw-row">
+      <span className="hw-head">
+        <span className="he hw-he" lang="he">
+          {e.he}
+        </span>
+        <InTanakh show={e.tanakh} />
+        {inf && (
+          <small className="dict-inf">
+            <span className="he" lang="he">
+              {inf}
+            </span>
+            <NoTanakh show={notInTanakh(e.w!)} />
+          </small>
+        )}
+      </span>
+      <span className="hw-tr">
+        {e.tr}
+        {e.halacha && <span className="dict-mt">{t('dict.mt')}</span>}
+      </span>
+      {e.w ? (
+        <p className="wp-btns tk-w-btns">
+          <button type="button" className="tk-w-learn" aria-pressed={learning} onClick={() => (learning ? unmark(e.id) : markLearn(e.id))}>
+            {learning ? `● ${t('words.learn')}` : t('words.learn')}
+          </button>
+          <button type="button" className="tk-w-know" aria-pressed={known} onClick={() => (known ? unmark(e.id) : markKnown(e.id))}>
+            {known ? `✓ ${t('words.know')}` : t('words.know')}
+          </button>
+        </p>
+      ) : (
+        <HalachaButtons id={e.id.slice(2)} />
+      )}
+    </li>
+  );
+}
