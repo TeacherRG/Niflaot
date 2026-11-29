@@ -1550,7 +1550,8 @@ ${sections}
 /* ───── service worker and the daily message ───── */
 
 // offline: the app's code, styles and fonts, the icons and manifests (the Memo pictures are kept when first seen)
-const assets = readdirSync(`${DIST}/assets`).filter((f) => /\.(js|css|woff2)$/.test(f)).map((f) => `/assets/${f}`);
+// (not the 3D dreidel — Three.js, ≈ 0.5 MB, only for «Дрейдл»: it loads when the page opens)
+const assets = readdirSync(`${DIST}/assets`).filter((f) => /\.(js|css|woff2)$/.test(f) && !/^dreidelScene-/.test(f)).map((f) => `/assets/${f}`);
 const precache = [...assets, '/look.js', '/icons/icon-192.png?v=3', '/manifest.webmanifest', '/manifest-en.webmanifest', '/manifest-de.webmanifest'];
 const version = createHash('sha256').update(assets.join('\n')).update(readFileSync(`${DIST}/index.html`)).digest('hex').slice(0, 12);
 const sw = readFileSync(`${DIST}/sw.js`, 'utf8');

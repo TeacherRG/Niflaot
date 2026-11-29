@@ -360,14 +360,14 @@ export function Panels() {
           {group(<Icon name="award" />, t('menu.courses'), t('menu.coursesSub'), starts('#/koelet'), (
             link('#/koelet', num('ק', true), t('koelet.title'), t('koelet.menuSub'))
           ))}
-          {group(<Icon name="grid" />, t('menu.misc'), t('menu.miscSub'), starts('#/facts', '#/daily', '#/quiz', '#/shabbat-table', '#/digest', '#/zip', '#/patches', '#/coins', '#/clock'), (
+          {group(<Icon name="grid" />, t('menu.misc'), t('menu.miscSub'), starts('#/facts', '#/daily', '#/quiz', '#/shabbat-table', '#/digest', '#/zip', '#/patches', '#/dreidel', '#/coins', '#/clock'), (
             <>
               {lessonSlug && link(`#/${lessonSlug}/print`, <Icon name="print" />, t('print.button'))}
               {link('#/shabbat-table', <Icon name="print" />, t('table.title'), t('table.menuSub'))}
               {link('#/digest', <Icon name="print" />, t('digest.title'), t('digest.menuSub'))}
               {link('#/quiz', <Icon name="phone" />, t('lq.title'), t('lq.menuSub'))}
               {/* «Игры» — the games of the site in one sub-menu (owner, 09.11.2026) */}
-              <details className="menu-group" open={starts('#/zip', '#/patches')}>
+              <details className="menu-group" open={starts('#/zip', '#/patches', '#/dreidel')}>
                 <summary className="menu-item">
                   <Icon name="grid" />
                   <span>
@@ -378,6 +378,7 @@ export function Panels() {
                 <div className="menu-sub">
                   {link('#/zip', num('ז', true), t('zip.title'), t('zip.menuSub'))}
                   {link('#/patches', num('י״ב', true), t('patches.title'), t('patches.menuSub'))}
+                  {link('#/dreidel', num('נ', true), t('dr.title'), t('dr.menuSub'))}
                 </div>
               </details>
               {link('#/facts', <Icon name="hash" />, t('facts.title'), t('facts.menuSub'))}
