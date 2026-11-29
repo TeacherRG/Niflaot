@@ -1,0 +1,216 @@
+{
+ "neviim": [
+  {
+   "ref": "joshua 19:9",
+   "q": {
+    "ru": "Почему сыны Шимона получили удел внутри удела Йеґуды?",
+    "en": "Why did the Simeonites receive a portion inside the portion of Judah?",
+    "de": "Warum bekamen die Söhne Schimons ein Erbe mitten im Erbe Jehudas?"
+   },
+   "o": [
+    {
+     "ru": "Доля Йеґуды была больше, чем ему было нужно",
+     "en": "Judah's share was larger than it needed",
+     "de": "Jehudas Anteil war größer, als es brauchte"
+    },
+    {
+     "ru": "Шимон сам попросил жить рядом с Йеґудой",
+     "en": "Simeon asked to live next to Judah",
+     "de": "Schimon bat selbst, neben Jehuda zu wohnen"
+    },
+    {
+     "ru": "Йеґуда не смог завоевать свои города",
+     "en": "Judah could not conquer its towns",
+     "de": "Jehuda konnte seine Städte nicht erobern"
+    },
+    {
+     "ru": "Так велел Моше перед смертью",
+     "en": "Moshe commanded it before his death",
+     "de": "Mosche hatte es vor seinem Tod befohlen"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 19:10",
+   "q": {
+    "ru": "Какой по счёту жребий вышел сынам Звулуна?",
+    "en": "Which lot came out for the Zebulunites?",
+    "de": "Das wievielte Los kam für die Söhne Sewuluns heraus?"
+   },
+   "o": [
+    {
+     "ru": "Третий",
+     "en": "The third",
+     "de": "Das dritte"
+    },
+    {
+     "ru": "Первый",
+     "en": "The first",
+     "de": "Das erste"
+    },
+    {
+     "ru": "Второй",
+     "en": "The second",
+     "de": "Das zweite"
+    },
+    {
+     "ru": "Пятый",
+     "en": "The fifth",
+     "de": "Das fünfte"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 19:15",
+   "q": {
+    "ru": "Сколько городов было в уделе Звулуна?",
+    "en": "How many towns were in Zebulun's portion?",
+    "de": "Wie viele Städte waren im Erbe Sewuluns?"
+   },
+   "o": [
+    {
+     "ru": "Двенадцать",
+     "en": "Twelve",
+     "de": "Zwölf"
+    },
+    {
+     "ru": "Четыре",
+     "en": "Four",
+     "de": "Vier"
+    },
+    {
+     "ru": "Семь",
+     "en": "Seven",
+     "de": "Sieben"
+    },
+    {
+     "ru": "Двадцать девять",
+     "en": "Twenty-nine",
+     "de": "Neunundzwanzig"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 19:17",
+   "q": {
+    "ru": "Кому вышел четвёртый жребий?",
+    "en": "To whom did the fourth lot fall?",
+    "de": "Für wen kam das vierte Los heraus?"
+   },
+   "o": [
+    {
+     "ru": "Иссахару",
+     "en": "To Issachar",
+     "de": "Für Jissachar"
+    },
+    {
+     "ru": "Ашеру",
+     "en": "To Asher",
+     "de": "Für Ascher"
+    },
+    {
+     "ru": "Нафтали",
+     "en": "To Naphtali",
+     "de": "Für Naftali"
+    },
+    {
+     "ru": "Дану",
+     "en": "To Dan",
+     "de": "Für Dan"
+    }
+   ]
+  }
+ ],
+ "ketuvim": [
+  {
+   "ref": "psalms 31:9",
+   "q": {
+    "ru": "Куда Г-сподь поставил ноги Давида?",
+    "en": "Where did the L-rd set David's feet?",
+    "de": "Wohin stellte der Ewige Davids Füße?"
+   },
+   "o": [
+    {
+     "ru": "На простор",
+     "en": "In a wide place",
+     "de": "Auf weiten Raum"
+    },
+    {
+     "ru": "На скалу",
+     "en": "On a rock",
+     "de": "Auf einen Felsen"
+    },
+    {
+     "ru": "В Храм",
+     "en": "In the Temple",
+     "de": "In den Tempel"
+    },
+    {
+     "ru": "На вершину горы",
+     "en": "On a mountaintop",
+     "de": "Auf einen Berggipfel"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 31:13",
+   "q": {
+    "ru": "С чем сравнивает себя Давид, говоря, что его забыли?",
+    "en": "What does David compare himself to when he says he is forgotten?",
+    "de": "Womit vergleicht sich David, wenn er sagt, dass man ihn vergessen hat?"
+   },
+   "o": [
+    {
+     "ru": "С потерянной вещью",
+     "en": "With a lost object",
+     "de": "Mit einem verlorenen Gegenstand"
+    },
+    {
+     "ru": "С увядшей травой",
+     "en": "With withered grass",
+     "de": "Mit welkem Gras"
+    },
+    {
+     "ru": "С разбитым кувшином",
+     "en": "With a broken jar",
+     "de": "Mit einem zerbrochenen Krug"
+    },
+    {
+     "ru": "С пустым колодцем",
+     "en": "With an empty well",
+     "de": "Mit einem leeren Brunnen"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 31:15",
+   "q": {
+    "ru": "Что говорит Давид, когда враги замышляют против него?",
+    "en": "What does David say while his enemies scheme against him?",
+    "de": "Was sagt David, während seine Feinde gegen ihn planen?"
+   },
+   "o": [
+    {
+     "ru": "«Ты — мой Б-г!»",
+     "en": "“You are my G-d!”",
+     "de": "„Du bist mein G-tt!“"
+    },
+    {
+     "ru": "«Я убегу в пустыню»",
+     "en": "“I will flee to the wilderness”",
+     "de": "„Ich fliehe in die Wüste“"
+    },
+    {
+     "ru": "«Я отомщу им»",
+     "en": "“I will take revenge on them”",
+     "de": "„Ich räche mich an ihnen“"
+    },
+    {
+     "ru": "«Я буду молчать»",
+     "en": "“I will keep silent”",
+     "de": "„Ich werde schweigen“"
+    }
+   ]
+  }
+ ]
+}

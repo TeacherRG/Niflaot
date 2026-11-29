@@ -3,7 +3,7 @@ import { useMode } from '../core/mode';
 import { toggleCourse, useCourses, type Course } from '../core/courses';
 
 /**
- * On a course's page (the Prophets, the Writings, Chassidut, the Holy Tongue, the niggunim): «＋ Добавить в мои курсы» —
+ * On a course's page (the Prophets, the Writings, Chassidut, the Holy Language, the niggunim): «＋ Добавить в мои курсы» —
  * or «✓ В моих курсах» with «убрать». One may try a course first and choose it after the onboarding (src/core/courses.ts).
  */
 export function AddCourse({ course }: { course: Course }) {

@@ -1,0 +1,246 @@
+{
+ "neviim": [
+  {
+   "ref": "joshua 18:28",
+   "q": {
+    "ru": "Какой город назван здесь Йевусом?",
+    "en": "Which city is called Jebus here?",
+    "de": "Welche Stadt wird hier Jewus genannt?"
+   },
+   "o": [
+    {
+     "ru": "Йерушалаим",
+     "en": "Jerusalem",
+     "de": "Jeruschalajim"
+    },
+    {
+     "ru": "Гивон",
+     "en": "Gibeon",
+     "de": "Giwon"
+    },
+    {
+     "ru": "Хеврон",
+     "en": "Hebron",
+     "de": "Chewron"
+    },
+    {
+     "ru": "Шило",
+     "en": "Shiloh",
+     "de": "Schilo"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 19:1",
+   "q": {
+    "ru": "Где лежал удел колена Шимона?",
+    "en": "Where did the portion of the tribe of Simeon lie?",
+    "de": "Wo lag das Erbe des Stammes Schimon?"
+   },
+   "o": [
+    {
+     "ru": "Внутри удела Йеґуды",
+     "en": "Inside the portion of Judah",
+     "de": "Mitten im Erbe Jehudas"
+    },
+    {
+     "ru": "Между Эфраимом и Менаше",
+     "en": "Between Ephraim and Manasseh",
+     "de": "Zwischen Efrajim und Menasche"
+    },
+    {
+     "ru": "За Ярденом, на востоке",
+     "en": "Across the Jordan, in the east",
+     "de": "Östlich vom Jarden"
+    },
+    {
+     "ru": "На севере, рядом с Ашером",
+     "en": "In the north, next to Asher",
+     "de": "Im Norden, neben Ascher"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 19:2",
+   "q": {
+    "ru": "Какое ещё имя было у Беэр-Шевы?",
+    "en": "What other name did Beer-sheba have?",
+    "de": "Welchen anderen Namen hatte Be’er-Scheva?"
+   },
+   "o": [
+    {
+     "ru": "Шева",
+     "en": "Sheba",
+     "de": "Scheva"
+    },
+    {
+     "ru": "Молада",
+     "en": "Moladah",
+     "de": "Molada"
+    },
+    {
+     "ru": "Хорма",
+     "en": "Hormah",
+     "de": "Chorma"
+    },
+    {
+     "ru": "Циклаг",
+     "en": "Ziklag",
+     "de": "Ziklag"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 19:6",
+   "q": {
+    "ru": "Сколько городов с селениями перечислено в уделе Шимона?",
+    "en": "How many towns with their villages are listed in Simeon’s portion?",
+    "de": "Wie viele Städte mit ihren Dörfern werden im Erbe Schimons aufgezählt?"
+   },
+   "o": [
+    {
+     "ru": "Тринадцать",
+     "en": "Thirteen",
+     "de": "Dreizehn"
+    },
+    {
+     "ru": "Четырнадцать",
+     "en": "Fourteen",
+     "de": "Vierzehn"
+    },
+    {
+     "ru": "Семь",
+     "en": "Seven",
+     "de": "Sieben"
+    },
+    {
+     "ru": "Двадцать девять",
+     "en": "Twenty-nine",
+     "de": "Neunundzwanzig"
+    }
+   ]
+  }
+ ],
+ "ketuvim": [
+  {
+   "ref": "psalms 31:3",
+   "q": {
+    "ru": "Кем Давид просит Г-спода быть для него?",
+    "en": "What does David ask the L-rd to be for him?",
+    "de": "Was soll der Ewige für David sein?"
+   },
+   "o": [
+    {
+     "ru": "Скалой и крепостью",
+     "en": "A rock and a citadel",
+     "de": "Ein Fels und eine Burg"
+    },
+    {
+     "ru": "Пастырем в пустыне",
+     "en": "A shepherd in the wilderness",
+     "de": "Ein Hirte in der Wüste"
+    },
+    {
+     "ru": "Светом в темноте",
+     "en": "A light in the darkness",
+     "de": "Ein Licht in der Dunkelheit"
+    },
+    {
+     "ru": "Мечом против врагов",
+     "en": "A sword against enemies",
+     "de": "Ein Schwert gegen die Feinde"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 31:5",
+   "q": {
+    "ru": "Из чего Г-сподь освобождает Давида?",
+    "en": "What does the L-rd free David from?",
+    "de": "Woraus befreit der Ewige David?"
+   },
+   "o": [
+    {
+     "ru": "Из сети, что ему расставили",
+     "en": "From the net laid for him",
+     "de": "Aus dem Netz, das man ihm gelegt hat"
+    },
+    {
+     "ru": "Из глубокой ямы",
+     "en": "From a deep pit",
+     "de": "Aus einer tiefen Grube"
+    },
+    {
+     "ru": "Из бурных вод",
+     "en": "From raging waters",
+     "de": "Aus wilden Wassern"
+    },
+    {
+     "ru": "Из темницы",
+     "en": "From prison",
+     "de": "Aus dem Gefängnis"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 31:6",
+   "q": {
+    "ru": "Что Давид вверяет в руку Г-спода?",
+    "en": "What does David entrust into the L-rd’s hand?",
+    "de": "Was vertraut David der Hand des Ewigen an?"
+   },
+   "o": [
+    {
+     "ru": "Свой дух",
+     "en": "His spirit",
+     "de": "Seinen Geist"
+    },
+    {
+     "ru": "Свой меч",
+     "en": "His sword",
+     "de": "Sein Schwert"
+    },
+    {
+     "ru": "Свою корону",
+     "en": "His crown",
+     "de": "Seine Krone"
+    },
+    {
+     "ru": "Своё богатство",
+     "en": "His wealth",
+     "de": "Seinen Reichtum"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 31:7",
+   "q": {
+    "ru": "Кого ненавидит Давид?",
+    "en": "Whom does David detest?",
+    "de": "Wen hasst David?"
+   },
+   "o": [
+    {
+     "ru": "Тех, кто полагается на пустую тщету",
+     "en": "Those who rely on empty folly",
+     "de": "Die, die sich auf leere Nichtigkeit verlassen"
+    },
+    {
+     "ru": "Тех, кто ищет укрытия у Г-спода",
+     "en": "Those who seek refuge in the L-rd",
+     "de": "Die, die beim Ewigen Zuflucht suchen"
+    },
+    {
+     "ru": "Своих собственных сыновей",
+     "en": "His own sons",
+     "de": "Seine eigenen Söhne"
+    },
+    {
+     "ru": "Всех жителей пустыни",
+     "en": "All the people of the wilderness",
+     "de": "Alle Bewohner der Wüste"
+    }
+   ]
+  }
+ ]
+}

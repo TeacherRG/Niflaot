@@ -1,0 +1,246 @@
+{
+ "neviim": [
+  {
+   "ref": "joshua 19:30",
+   "q": {
+    "ru": "Сколько городов с их селениями было у Ашера?",
+    "en": "How many towns with their villages did Asher have?",
+    "de": "Wie viele Städte mit ihren Dörfern hatte Ascher?"
+   },
+   "o": [
+    {
+     "ru": "Двадцать два",
+     "en": "Twenty-two",
+     "de": "Zweiundzwanzig"
+    },
+    {
+     "ru": "Двенадцать",
+     "en": "Twelve",
+     "de": "Zwölf"
+    },
+    {
+     "ru": "Девятнадцать",
+     "en": "Nineteen",
+     "de": "Neunzehn"
+    },
+    {
+     "ru": "Тридцать",
+     "en": "Thirty",
+     "de": "Dreißig"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 19:32",
+   "q": {
+    "ru": "Какой по счёту жребий вышел сынам Нафтали?",
+    "en": "Which lot fell to the Naphtalites?",
+    "de": "Das wievielte Los kam für die Söhne Naftalis heraus?"
+   },
+   "o": [
+    {
+     "ru": "Шестой",
+     "en": "The sixth",
+     "de": "Das sechste"
+    },
+    {
+     "ru": "Пятый",
+     "en": "The fifth",
+     "de": "Das fünfte"
+    },
+    {
+     "ru": "Седьмой",
+     "en": "The seventh",
+     "de": "Das siebte"
+    },
+    {
+     "ru": "Первый",
+     "en": "The first",
+     "de": "Das erste"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 19:34",
+   "q": {
+    "ru": "Удела какого колена граница Нафтали касалась с запада?",
+    "en": "Which tribe did Naphtali's boundary touch on the west?",
+    "de": "Welchen Stamm berührte Naftalis Grenze im Westen?"
+   },
+   "o": [
+    {
+     "ru": "Ашера",
+     "en": "Asher",
+     "de": "Ascher"
+    },
+    {
+     "ru": "Звулуна",
+     "en": "Zebulun",
+     "de": "Sewulun"
+    },
+    {
+     "ru": "Йеґуды",
+     "en": "Judah",
+     "de": "Jehuda"
+    },
+    {
+     "ru": "Дана",
+     "en": "Dan",
+     "de": "Dan"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 19:28",
+   "q": {
+    "ru": "До какого города доходила граница Ашера в стихе 19:28?",
+    "en": "Up to which city did Asher's boundary reach in verse 19:28?",
+    "de": "Bis zu welcher Stadt reichte Aschers Grenze in Vers 19,28?"
+   },
+   "o": [
+    {
+     "ru": "До Великого Цидона",
+     "en": "Up to Great Sidon",
+     "de": "Bis Groß-Zidon"
+    },
+    {
+     "ru": "До Йерихо",
+     "en": "Up to Jericho",
+     "de": "Bis Jericho"
+    },
+    {
+     "ru": "До Хеврона",
+     "en": "Up to Hebron",
+     "de": "Bis Chewron"
+    },
+    {
+     "ru": "До Шило",
+     "en": "Up to Shiloh",
+     "de": "Bis Schilo"
+    }
+   ]
+  }
+ ],
+ "ketuvim": [
+  {
+   "ref": "psalms 32:1",
+   "q": {
+    "ru": "Кто счастлив, по словам Давида в начале псалма 32?",
+    "en": "Who is happy, according to David at the start of Psalm 32?",
+    "de": "Wer ist glücklich, sagt David am Anfang von Tehillim 32?"
+   },
+   "o": [
+    {
+     "ru": "Тот, чьё преступление прощено",
+     "en": "He whose transgression is forgiven",
+     "de": "Wem sein Vergehen vergeben ist"
+    },
+    {
+     "ru": "Тот, у кого много богатства",
+     "en": "He who has much wealth",
+     "de": "Wer viel Reichtum hat"
+    },
+    {
+     "ru": "Тот, кто победил врагов",
+     "en": "He who has defeated his enemies",
+     "de": "Wer seine Feinde besiegt hat"
+    },
+    {
+     "ru": "Тот, кто живёт долго",
+     "en": "He who lives long",
+     "de": "Wer lange lebt"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 32:5",
+   "q": {
+    "ru": "Что сделал Давид, после чего Г-сподь простил его грех?",
+    "en": "What did David do, after which the L-rd forgave his sin?",
+    "de": "Was tat David, bevor der Ewige seine Sünde vergab?"
+   },
+   "o": [
+    {
+     "ru": "Признался Г-споду в своих преступлениях",
+     "en": "He confessed his transgressions to the L-rd",
+     "de": "Er bekannte dem Ewigen seine Vergehen"
+    },
+    {
+     "ru": "Промолчал о своём грехе",
+     "en": "He kept silent about his sin",
+     "de": "Er schwieg über seine Sünde"
+    },
+    {
+     "ru": "Принёс много жертв",
+     "en": "He brought many offerings",
+     "de": "Er brachte viele Opfergaben"
+    },
+    {
+     "ru": "Ушёл в пустыню",
+     "en": "He went into the wilderness",
+     "de": "Er ging in die Wüste"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 32:9",
+   "q": {
+    "ru": "На кого не надо быть похожим, по стиху 32:9?",
+    "en": "According to verse 32:9, what should we not be like?",
+    "de": "Wem sollen wir nach Vers 32,9 nicht gleichen?"
+   },
+   "o": [
+    {
+     "ru": "На неразумного коня или мула",
+     "en": "A senseless horse or mule",
+     "de": "Einem unverständigen Pferd oder Maultier"
+    },
+    {
+     "ru": "На льва в лесу",
+     "en": "A lion in the forest",
+     "de": "Einem Löwen im Wald"
+    },
+    {
+     "ru": "На птицу в небе",
+     "en": "A bird in the sky",
+     "de": "Einem Vogel am Himmel"
+    },
+    {
+     "ru": "На овцу без пастуха",
+     "en": "A sheep without a shepherd",
+     "de": "Einem Schaf ohne Hirten"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 32:10",
+   "q": {
+    "ru": "Что окружит уповающего на Г-спода?",
+    "en": "What shall surround him who trusts in the L-rd?",
+    "de": "Was umgibt den, der auf den Ewigen vertraut?"
+   },
+   "o": [
+    {
+     "ru": "Милость",
+     "en": "Favor",
+     "de": "Gnade"
+    },
+    {
+     "ru": "Стена",
+     "en": "A wall",
+     "de": "Eine Mauer"
+    },
+    {
+     "ru": "Огонь",
+     "en": "Fire",
+     "de": "Feuer"
+    },
+    {
+     "ru": "Войско",
+     "en": "An army",
+     "de": "Ein Heer"
+    }
+   ]
+  }
+ ]
+}
