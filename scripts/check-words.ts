@@ -39,7 +39,7 @@ const read = (path: string) => JSON.parse(readFileSync(new URL(path, import.meta
 const NAMES: Record<string, string> = { '430': 'אֱלֹקִים', '433': 'אֱלוֹקַּ', '410': 'אֵ-ל', '136': 'אֲדֹ-נָי', '7706': 'שַׁ-דַּי' };
 const dict = read('../src/tanakh/words.json') as {
   all: number;
-  words: { id: string; he: string; n: number; root?: string; cov: number; pos: string; aram?: number; inf?: string; infTanakh?: 0 }[];
+  words: { id: string; he: string; n: number; root?: string; cov: number; pos: string; aram?: number; inf?: string; infTanakh?: 0; pl?: 1 }[];
 };
 const ids = dict.words.map((w) => w.id);
 // «Раввин языка Танаха» — все слова Пророков и Писаний: порог = `all` из words.json
@@ -87,6 +87,20 @@ dict.words.forEach((w, i) => {
   for (const [id, f] of [['1397', 'גֶּבֶר'], ['6212', 'עֵשֶׂב'], ['7810', 'שֹׁחַד'], ['6532', 'פָּרֹכֶת'], ['2146', 'זִכָּרוֹן']] as const) {
     const w = dict.words.find((x) => x.id === id);
     if (w?.he.normalize('NFC') !== f.normalize('NFC')) err(`words.json: ${id} — «${w?.he}», ожидалась начальная форма «${f}»`);
+  }
+  // и в единственном числе (владелец, 28.11.2026): множественное — только у слов без единственного (`pl: 1`, PLURAL_HEAD
+  // в fetch-words.py); перевод — тоже в единственном (проверка по морфологии — `python3 scripts/fetch-words.py plurals`)
+  const plain = (s: string) => s.normalize('NFD').replace(/[\u0591-\u05AF\u05BD]/g, '').normalize('NFC');
+  for (const w of dict.words) {
+    const pos = w.pos.split(' ');
+    if (pos.includes('v') || !pos.some((p) => p === 'n-m' || p === 'n-f' || p === 'n') || w.pl || w.id === '6921' || w.id === '7009') continue; // קָדִים «восток», קִים — не множественное
+    if (/(\u05B4\u05D9\u05DD|\u05B7\u05D9\u05B4\u05DD|\u05B8\u05D9\u05B4\u05DD)$/.test(plain(w.he)) && w.n > 0)
+      err(`words.json: ${w.id} ${w.he} — существительное во множественном числе (нужно единственное или pl: 1)`);
+  }
+  for (const [id, f, t] of [['8324', 'שׁוֹרֵר', 'враг, недруг'], ['1000', 'בֵּיצָה', 'яйцо'], ['1544', 'גִּלּוּל', 'идол'], ['1832', 'דִּמְעָה', 'слеза']] as const) {
+    const w = dict.words.find((x) => x.id === id);
+    if (w?.he.normalize('NFC') !== f.normalize('NFC')) err(`words.json: ${id} — «${w?.he}», ожидалось единственное число «${f}»`);
+    if (ruTr[id] !== t) err(`words/ru.json: ${id} — «${ruTr[id]}», ожидалось «${t}» (единственное число)`);
   }
 }
 
