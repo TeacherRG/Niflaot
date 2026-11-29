@@ -1,0 +1,246 @@
+{
+ "neviim": [
+  {
+   "ref": "joshua 18:14",
+   "q": {
+    "ru": "Какой город назван в стихе «Кирьят-Баал — это Кирьят-Йеарим»?",
+    "en": "Which town is described as “Kiriath-baal—that is, Kiriath-jearim”?",
+    "de": "Welche Stadt wird „Kirjat-Baal – das ist Kirjat-Jearim“ genannt?"
+   },
+   "o": [
+    {
+     "ru": "Город сынов Йеґуды",
+     "en": "A town of the Judites",
+     "de": "Eine Stadt der Söhne Jehudas"
+    },
+    {
+     "ru": "Город сынов Эфраима",
+     "en": "A town of the Ephraimites",
+     "de": "Eine Stadt der Söhne Efrajims"
+    },
+    {
+     "ru": "Город левитов",
+     "en": "A town of the Levites",
+     "de": "Eine Stadt der Lewiten"
+    },
+    {
+     "ru": "Город-убежище",
+     "en": "A city of refuge",
+     "de": "Eine Zufluchtsstadt"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 18:16",
+   "q": {
+    "ru": "Вдоль чего граница шла вниз долиной Ґином?",
+    "en": "Along what did the boundary run down the Valley of Hinnom?",
+    "de": "Woran entlang lief die Grenze das Tal Hinnom hinab?"
+   },
+   "o": [
+    {
+     "ru": "Вдоль южного склона йевусея",
+     "en": "Along the southern flank of the Jebusites",
+     "de": "Am Südhang des Jewusiters"
+    },
+    {
+     "ru": "Вдоль берега Ярдена",
+     "en": "Along the bank of the Jordan",
+     "de": "Am Ufer des Jarden"
+    },
+    {
+     "ru": "Вдоль горы Эфрон",
+     "en": "Along Mount Ephron",
+     "de": "Am Berg Efron"
+    },
+    {
+     "ru": "Вдоль пустыни Бейт-Авена",
+     "en": "Along the wilderness of Beth-aven",
+     "de": "An der Wüste von Bet-Awen"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 18:20",
+   "q": {
+    "ru": "Что было границей Биньямина с восточного края?",
+    "en": "What was Benjamin’s boundary on the eastern rim?",
+    "de": "Was war die Grenze Binjamins an der Ostseite?"
+   },
+   "o": [
+    {
+     "ru": "Ярден",
+     "en": "The Jordan",
+     "de": "Der Jarden"
+    },
+    {
+     "ru": "Великое море",
+     "en": "The Great Sea",
+     "de": "Das Große Meer"
+    },
+    {
+     "ru": "Долина Рефаим",
+     "en": "The Valley of Rephaim",
+     "de": "Das Tal Refaim"
+    },
+    {
+     "ru": "Поток Кана",
+     "en": "The Wadi Kanah",
+     "de": "Der Bach Kana"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 18:24",
+   "q": {
+    "ru": "Сколько городов насчитано в этом перечне городов Биньямина?",
+    "en": "How many towns are counted in this list of Benjamin’s towns?",
+    "de": "Wie viele Städte werden in dieser Liste der Städte Binjamins gezählt?"
+   },
+   "o": [
+    {
+     "ru": "Двенадцать",
+     "en": "Twelve",
+     "de": "Zwölf"
+    },
+    {
+     "ru": "Семь",
+     "en": "Seven",
+     "de": "Sieben"
+    },
+    {
+     "ru": "Десять",
+     "en": "Ten",
+     "de": "Zehn"
+    },
+    {
+     "ru": "Четырнадцать",
+     "en": "Fourteen",
+     "de": "Vierzehn"
+    }
+   ]
+  }
+ ],
+ "ketuvim": [
+  {
+   "ref": "psalms 30:1",
+   "q": {
+    "ru": "Для чего, по надписи, этот псалом?",
+    "en": "According to its heading, what is this psalm for?",
+    "de": "Wofür ist dieses Lied nach seiner Überschrift?"
+   },
+   "o": [
+    {
+     "ru": "На освящение Дома",
+     "en": "For the dedication of the House",
+     "de": "Zur Einweihung des Hauses"
+    },
+    {
+     "ru": "На день Шабата",
+     "en": "For the Shabbat day",
+     "de": "Für den Tag des Schabbat"
+    },
+    {
+     "ru": "На бегство от Авшалома",
+     "en": "For the flight from Absalom",
+     "de": "Für die Flucht vor Awschalom"
+    },
+    {
+     "ru": "На смерть Шауля",
+     "en": "For the death of Saul",
+     "de": "Für den Tod Schauls"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 30:6",
+   "q": {
+    "ru": "Что бывает на рассвете, если вечером легли с плачем?",
+    "en": "If one lies down weeping at nightfall, what comes at dawn?",
+    "de": "Wenn man sich am Abend weinend hinlegt – was ist am Morgen?"
+   },
+   "o": [
+    {
+     "ru": "Ликование",
+     "en": "Shouts of joy",
+     "de": "Jubel"
+    },
+    {
+     "ru": "Новый плач",
+     "en": "More weeping",
+     "de": "Neues Weinen"
+    },
+    {
+     "ru": "Тишина",
+     "en": "Silence",
+     "de": "Stille"
+    },
+    {
+     "ru": "Сон",
+     "en": "Sleep",
+     "de": "Schlaf"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 30:10",
+   "q": {
+    "ru": "Какой вопрос задаёт Давид о прахе?",
+    "en": "What does David ask about dust?",
+    "de": "Was fragt David über den Staub?"
+   },
+   "o": [
+    {
+     "ru": "Восхвалит ли Тебя прах?",
+     "en": "Can dust praise You?",
+     "de": "Kann Staub Dich loben?"
+    },
+    {
+     "ru": "Вернётся ли прах к земле?",
+     "en": "Will dust return to the earth?",
+     "de": "Kehrt Staub zur Erde zurück?"
+    },
+    {
+     "ru": "Сколько праха в яме?",
+     "en": "How much dust is in the Pit?",
+     "de": "Wie viel Staub ist in der Grube?"
+    },
+    {
+     "ru": "Кто сотворил прах?",
+     "en": "Who created the dust?",
+     "de": "Wer hat den Staub erschaffen?"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 30:12",
+   "q": {
+    "ru": "Во что Г-сподь превратил плач Давида?",
+    "en": "Into what did the L-rd turn David’s lament?",
+    "de": "Worin verwandelte der Ewige Davids Klage?"
+   },
+   "o": [
+    {
+     "ru": "В пляску",
+     "en": "Into dancing",
+     "de": "In Tanz"
+    },
+    {
+     "ru": "В тишину",
+     "en": "Into silence",
+     "de": "In Stille"
+    },
+    {
+     "ru": "В сон",
+     "en": "Into sleep",
+     "de": "In Schlaf"
+    },
+    {
+     "ru": "В молитву",
+     "en": "Into prayer",
+     "de": "In Gebet"
+    }
+   ]
+  }
+ ]
+}

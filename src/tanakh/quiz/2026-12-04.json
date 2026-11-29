@@ -1,0 +1,246 @@
+{
+ "neviim": [
+  {
+   "ref": "joshua 19:22",
+   "q": {
+    "ru": "Сколько городов было в уделе Иссахара?",
+    "en": "How many towns were in Issachar's portion?",
+    "de": "Wie viele Städte gehörten zum Erbe Jissachars?"
+   },
+   "o": [
+    {
+     "ru": "Шестнадцать",
+     "en": "Sixteen",
+     "de": "Sechzehn"
+    },
+    {
+     "ru": "Двенадцать",
+     "en": "Twelve",
+     "de": "Zwölf"
+    },
+    {
+     "ru": "Двадцать девять",
+     "en": "Twenty-nine",
+     "de": "Neunundzwanzig"
+    },
+    {
+     "ru": "Семь",
+     "en": "Seven",
+     "de": "Sieben"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 19:24",
+   "q": {
+    "ru": "Какому колену вышел пятый жребий?",
+    "en": "To which tribe did the fifth lot fall?",
+    "de": "Auf welchen Stamm fiel das fünfte Los?"
+   },
+   "o": [
+    {
+     "ru": "Ашеру",
+     "en": "Asher",
+     "de": "Ascher"
+    },
+    {
+     "ru": "Нафтали",
+     "en": "Naphtali",
+     "de": "Naftali"
+    },
+    {
+     "ru": "Дану",
+     "en": "Dan",
+     "de": "Dan"
+    },
+    {
+     "ru": "Звулуну",
+     "en": "Zebulun",
+     "de": "Sewulun"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 19:26",
+   "q": {
+    "ru": "Какой горы касалась граница Ашера на западе?",
+    "en": "Which mountain did Asher's boundary touch on the west?",
+    "de": "Welchen Berg berührte die Grenze Aschers im Westen?"
+   },
+   "o": [
+    {
+     "ru": "Кармеля",
+     "en": "Carmel",
+     "de": "Den Karmel"
+    },
+    {
+     "ru": "Тавора",
+     "en": "Tabor",
+     "de": "Den Tawor"
+    },
+    {
+     "ru": "Хермона",
+     "en": "Hermon",
+     "de": "Den Chermon"
+    },
+    {
+     "ru": "Эйваля",
+     "en": "Ebal",
+     "de": "Den Ewal"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 19:22",
+   "q": {
+    "ru": "К какой реке выходила граница Иссахара?",
+    "en": "To which river did Issachar's boundary run?",
+    "de": "Bis zu welchem Fluss lief die Grenze Jissachars?"
+   },
+   "o": [
+    {
+     "ru": "К Ярдену",
+     "en": "To the Jordan",
+     "de": "Bis zum Jarden"
+    },
+    {
+     "ru": "К Прату",
+     "en": "To the Euphrates",
+     "de": "Bis zum Prat"
+    },
+    {
+     "ru": "К потоку Кана",
+     "en": "To the Wadi Kanah",
+     "de": "Bis zum Bach Kana"
+    },
+    {
+     "ru": "К потоку Кишон",
+     "en": "To the Wadi Kishon",
+     "de": "Bis zum Bach Kischon"
+    }
+   ]
+  }
+ ],
+ "ketuvim": [
+  {
+   "ref": "psalms 31:19",
+   "q": {
+    "ru": "Чьи уста, просит Давид, пусть онемеют?",
+    "en": "Whose lips does David ask to be stilled?",
+    "de": "Wessen Lippen sollen nach Davids Bitte verstummen?"
+   },
+   "o": [
+    {
+     "ru": "Лживые уста",
+     "en": "Lying lips",
+     "de": "Die lügnerischen Lippen"
+    },
+    {
+     "ru": "Уста глупцов",
+     "en": "The lips of fools",
+     "de": "Die Lippen der Toren"
+    },
+    {
+     "ru": "Уста его врагов-филистимлян",
+     "en": "The lips of his Philistine enemies",
+     "de": "Die Lippen seiner Feinde, der Pelischtim"
+    },
+    {
+     "ru": "Уста льстецов при дворе",
+     "en": "The lips of flatterers at court",
+     "de": "Die Lippen der Schmeichler am Hof"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 31:21",
+   "q": {
+    "ru": "От чего Г-сподь прячет ищущих укрытия в Своём шатре?",
+    "en": "From what does the L-rd shelter them in His pavilion?",
+    "de": "Wovor birgt der Ewige sie in Seiner Hütte?"
+   },
+   "o": [
+    {
+     "ru": "От споров языков",
+     "en": "From contentious tongues",
+     "de": "Vor dem Streit der Zungen"
+    },
+    {
+     "ru": "От бури и дождя",
+     "en": "From storm and rain",
+     "de": "Vor Sturm und Regen"
+    },
+    {
+     "ru": "От диких зверей",
+     "en": "From wild beasts",
+     "de": "Vor wilden Tieren"
+    },
+    {
+     "ru": "От голода",
+     "en": "From hunger",
+     "de": "Vor dem Hunger"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 31:23",
+   "q": {
+    "ru": "Что думал Давид в смятении?",
+    "en": "What had David thought when alarmed?",
+    "de": "Was dachte David, als er erschrocken war?"
+   },
+   "o": [
+    {
+     "ru": "«Я отторгнут от Твоих очей»",
+     "en": "“I am thrust out of Your sight”",
+     "de": "„Ich bin aus Deinen Augen verstoßen“"
+    },
+    {
+     "ru": "«Мои враги сильнее меня»",
+     "en": "“My enemies are stronger than I”",
+     "de": "„Meine Feinde sind stärker als ich“"
+    },
+    {
+     "ru": "«Я больше не вернусь домой»",
+     "en": "“I will never return home”",
+     "de": "„Ich komme nie mehr nach Hause“"
+    },
+    {
+     "ru": "«Мои друзья меня оставили»",
+     "en": "“My friends have left me”",
+     "de": "„Meine Freunde haben mich verlassen“"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 31:25",
+   "q": {
+    "ru": "К кому обращён последний стих псалма: «Будьте сильны и мужайтесь сердцем»?",
+    "en": "To whom is the last verse, “Be strong and of good courage”, addressed?",
+    "de": "An wen richtet sich der letzte Vers: „Seid stark, und euer Herz sei mutig“?"
+   },
+   "o": [
+    {
+     "ru": "Ко всем уповающим на Г-спода",
+     "en": "To all who wait for the L-rd",
+     "de": "An alle, die auf den Ewigen hoffen"
+    },
+    {
+     "ru": "К воинам Давида",
+     "en": "To David's warriors",
+     "de": "An Davids Krieger"
+    },
+    {
+     "ru": "К коэнам в Храме",
+     "en": "To the kohanim in the Temple",
+     "de": "An die Kohanim im Tempel"
+    },
+    {
+     "ru": "К царю Шаулю",
+     "en": "To King Saul",
+     "de": "An König Schaul"
+    }
+   ]
+  }
+ ]
+}
