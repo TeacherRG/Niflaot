@@ -82,7 +82,9 @@ function checkEx(u: Unit, ex: Exercise, where: string) {
       const keys = ex.options.map((o) => o.key);
       if (ex.options.length < 3 || new Set(keys).size !== keys.length || new Set(ex.options.map((o) => o.tr)).size !== keys.length || keys.filter((k) => k === ex.item.key).length !== 1 || !isRight(ex, ex.item.key))
         err(`${where}: «приставка» ${ex.form.he} — варианты ${keys.join(' ')}`);
-      if (ex.form.pre !== ex.item.key.length - 3) err(`${where}: «приставка» ${ex.form.he} — длина приставки ${ex.form.pre}`);
+      // приставка: столько букв спереди, сколько в коде; окончание: спереди ничего, на конце — хоть одна буква
+      if (ex.item.key.startsWith('sf:') ? ex.form.pre !== 0 || !ex.form.suf : ex.form.pre !== ex.item.key.length - 3)
+        err(`${where}: «приставка» ${ex.form.he} — длина приставки ${ex.form.pre}, окончания ${ex.form.suf ?? 0}`);
       return;
     }
     case 'base': {
