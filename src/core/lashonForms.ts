@@ -111,8 +111,11 @@ export const SUFFIXES: { code: SuffixCode; he: string; tr: L; note: L }[] = [
     note: T('Как ־ָם, но с конечной ן — о женщинах: בְּנֵיהֶן «их сыновья» (матерей).', 'Like ־ָם, but with final ן — of women: בְּנֵיהֶן “their sons” (of the mothers).', 'Wie ־ָם, aber mit End-ן — von Frauen: בְּנֵיהֶן „ihre Söhne“ (der Mütter).'),
   },
 ];
-/** the units of «Окончания»: my, your, his, her; our, your (many), their; the rare ones */
-const SUFFIX_UNITS: SuffixCode[][] = [['1cs', '2ms', '3ms', '3fs'], ['1cp', '2mp', '3mp', '2fs'], ['2fp', '3fp']];
+/**
+ * the units of «Окончания»: my, your, his, her; our, your (many), their; to a woman and of women.
+ * ־כֶן (2fp) — not taught: two forms in the Prophets and Writings and not one short verse with it
+ */
+const SUFFIX_UNITS: SuffixCode[][] = [['1cs', '2ms', '3ms', '3fs'], ['1cp', '2mp', '3mp'], ['2fs', '3fp']];
 
 /** an item of «Окончания» (the key `sf:<code>`), not of «Приставки» */
 export const isSuffix = (it: Pick<Item, 'key'>) => it.key.startsWith('sf:');

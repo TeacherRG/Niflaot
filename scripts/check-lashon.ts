@@ -192,6 +192,7 @@ for (const locale of ['ru', 'en', 'de'] as const) {
     const su = fu.filter((u) => u.id.startsWith('sf-'));
     if (su.length < 2) err(`окончания ${locale}: юнитов ${su.length}`);
     for (const it of su.flatMap((u) => u.items)) {
+      // ־כֶן в юниты не входит (две формы на весь корпус)
       for (const f of it.forms ?? []) {
         const n = (f.he.match(/[א-ת]/g) ?? []).length;
         if (!f.suf || f.suf >= n - 1 || f.pre) err(`окончания ${locale}: ${f.he} — окончание ${f.suf} из ${n} букв`);
