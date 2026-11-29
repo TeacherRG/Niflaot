@@ -1,0 +1,211 @@
+{
+ "neviim": [
+  {
+   "ref": "joshua 22:7",
+   "q": {
+    "ru": "Где Моше дал удел одной половине колена Менаше?",
+    "en": "Where had Moshe assigned territory to one half-tribe of Manasseh?",
+    "de": "Wo hatte Mosche der einen Hälfte des Stammes Menasche ein Gebiet gegeben?"
+   },
+   "o": [
+    {
+     "ru": "В Башане",
+     "en": "In Bashan",
+     "de": "Im Baschan"
+    },
+    {
+     "ru": "В Шило",
+     "en": "At Shiloh",
+     "de": "In Schilo"
+    },
+    {
+     "ru": "В Йерихо",
+     "en": "In Jericho",
+     "de": "In Jericho"
+    },
+    {
+     "ru": "У Великого моря",
+     "en": "By the Great Sea",
+     "de": "Am Großen Meer"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 22:10",
+   "q": {
+    "ru": "Зачем, по Мецудат Давид, был построен большой жертвенник у Ярдена?",
+    "en": "According to Metzudat David, what was the great altar by the Jordan built for?",
+    "de": "Wozu wurde der große Altar am Jarden nach Mezudat David gebaut?"
+   },
+   "o": [
+    {
+     "ru": "Чтобы на него смотрели, а не для жертв",
+     "en": "To be looked at, not for sacrifices",
+     "de": "Zum Ansehen, nicht für Opfer"
+    },
+    {
+     "ru": "Для всесожжений и жертв",
+     "en": "For burnt offerings and sacrifices",
+     "de": "Für Ganzopfer und Schlachtopfer"
+    },
+    {
+     "ru": "Чтобы отметить границу удела",
+     "en": "To mark the border of the portion",
+     "de": "Um die Grenze des Erbes zu markieren"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 22:12",
+   "q": {
+    "ru": "Почему, по Раши, сыны Израиля собрались пойти на них войной?",
+    "en": "According to Rashi, why did the Israelites assemble to make war on them?",
+    "de": "Warum versammelten sich die Söhne Israels nach Raschi, um gegen sie in den Krieg zu ziehen?"
+   },
+   "o": [
+    {
+     "ru": "Бамот были запрещены с тех пор, как Мишкан стоит в Шило",
+     "en": "Bamot were forbidden once the Mishkan was set up at Shiloh",
+     "de": "Die Bamot waren verboten, seit der Mischkan in Schilo stand"
+    },
+    {
+     "ru": "Те не разделили добычу",
+     "en": "They had not shared the spoil",
+     "de": "Sie hatten die Beute nicht geteilt"
+    },
+    {
+     "ru": "Те не пришли на войну",
+     "en": "They had not come to the war",
+     "de": "Sie waren nicht in den Krieg gezogen"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 22:13",
+   "q": {
+    "ru": "Кого сыны Израиля послали в землю Гилад?",
+    "en": "Whom did the Israelites send to the land of Gilead?",
+    "de": "Wen sandten die Söhne Israels ins Land Gilad?"
+   },
+   "o": [
+    {
+     "ru": "Пинхаса, сына Элазара-коэна",
+     "en": "Phinehas son of Eleazar the priest",
+     "de": "Pinchas, den Sohn Elasars, des Kohen"
+    },
+    {
+     "ru": "Самого Йеґошуа",
+     "en": "Joshua himself",
+     "de": "Jehoschua selbst"
+    },
+    {
+     "ru": "Калева, сына Йефуне",
+     "en": "Caleb son of Jephunneh",
+     "de": "Kalew, den Sohn Jefunnes"
+    }
+   ]
+  }
+ ],
+ "ketuvim": [
+  {
+   "ref": "psalms 35:17",
+   "q": {
+    "ru": "От кого Давид просит вернуть его «единственную»?",
+    "en": "From whom does David ask that his “only one” be rescued?",
+    "de": "Vor wem soll nach Davids Bitte seine „einzige“ gerettet werden?"
+   },
+   "o": [
+    {
+     "ru": "От молодых львов",
+     "en": "From the young lions",
+     "de": "Vor den jungen Löwen"
+    },
+    {
+     "ru": "От волков",
+     "en": "From wolves",
+     "de": "Vor Wölfen"
+    },
+    {
+     "ru": "От морских волн",
+     "en": "From the waves of the sea",
+     "de": "Vor den Wellen des Meeres"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 35:21",
+   "q": {
+    "ru": "Что говорят враги, широко раскрыв рот?",
+    "en": "What do the enemies say, opening wide their mouths?",
+    "de": "Was sagen die Feinde, die ihren Mund aufreißen?"
+   },
+   "o": [
+    {
+     "ru": "«Ага, ага, видели наши глаза!»",
+     "en": "“Aha, aha, we have seen it!”",
+     "de": "„Ha, ha, unsere Augen haben es gesehen!“"
+    },
+    {
+     "ru": "«Мир тебе!»",
+     "en": "“Peace be with you!”",
+     "de": "„Friede sei mit dir!“"
+    },
+    {
+     "ru": "«Велик Г-сподь!»",
+     "en": "“Extolled be the L-rd!”",
+     "de": "„Groß ist der Ewige!“"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 35:24",
+   "q": {
+    "ru": "По чему, по Мецудат Давид, Давид просит судить его?",
+    "en": "According to Metzudat David, by what does David ask to be judged?",
+    "de": "Wonach bittet David nach Mezudat David, gerichtet zu werden?"
+   },
+   "o": [
+    {
+     "ru": "По мере праведности Г-спода, а не по своим делам",
+     "en": "By the measure of the L-rd's righteousness, not by his own deeds",
+     "de": "Nach dem Maß der Gerechtigkeit des Ewigen, nicht nach seinen Taten"
+    },
+    {
+     "ru": "По своим добрым делам",
+     "en": "By his own good deeds",
+     "de": "Nach seinen guten Taten"
+    },
+    {
+     "ru": "По словам свидетелей",
+     "en": "By the words of the witnesses",
+     "de": "Nach den Worten der Zeugen"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 35:27",
+   "q": {
+    "ru": "Что будут всегда говорить желающие правоты Давида?",
+    "en": "What will those who desire David's vindication always say?",
+    "de": "Was werden die, die Davids Recht wünschen, immer sagen?"
+   },
+   "o": [
+    {
+     "ru": "«Велик Г-сподь, желающий мира Своему рабу»",
+     "en": "“Extolled be the L-rd who desires the well-being of His servant”",
+     "de": "„Groß ist der Ewige, der den Frieden Seines Dieners will“"
+    },
+    {
+     "ru": "«Мы поглотили его»",
+     "en": "“We have destroyed him”",
+     "de": "„Wir haben ihn verschlungen“"
+    },
+    {
+     "ru": "«Долго ли Ты будешь смотреть?»",
+     "en": "“How long will You look on?”",
+     "de": "„Wie lange willst Du zusehen?“"
+    }
+   ]
+  }
+ ]
+}

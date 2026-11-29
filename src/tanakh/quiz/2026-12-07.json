@@ -1,0 +1,236 @@
+{
+ "neviim": [
+  {
+   "ref": "joshua 19:40",
+   "q": {
+    "ru": "Какой по счёту жребий вышел сынам Дана?",
+    "en": "Which lot fell to the Danites?",
+    "de": "Das wievielte Los kam für die Söhne Dans heraus?"
+   },
+   "o": [
+    {
+     "ru": "Седьмой",
+     "en": "The seventh",
+     "de": "Das siebte"
+    },
+    {
+     "ru": "Шестой",
+     "en": "The sixth",
+     "de": "Das sechste"
+    },
+    {
+     "ru": "Пятый",
+     "en": "The fifth",
+     "de": "Das fünfte"
+    },
+    {
+     "ru": "Первый",
+     "en": "The first",
+     "de": "Das erste"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 19:47",
+   "q": {
+    "ru": "Как сыны Дана назвали захваченный Лешем?",
+    "en": "What did the Danites name Leshem after they captured it?",
+    "de": "Wie nannten die Söhne Dans Leschem, nachdem sie es erobert hatten?"
+   },
+   "o": [
+    {
+     "ru": "Дан — по имени их отца",
+     "en": "Dan, after their ancestor",
+     "de": "Dan – nach dem Namen ihres Vaters"
+    },
+    {
+     "ru": "Лаиш",
+     "en": "Laish",
+     "de": "Lajisch"
+    },
+    {
+     "ru": "Цора",
+     "en": "Zorah",
+     "de": "Zora"
+    },
+    {
+     "ru": "Шило",
+     "en": "Shiloh",
+     "de": "Schilo"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 19:50",
+   "q": {
+    "ru": "Какой город дали Йеґошуа по слову Г-спода?",
+    "en": "Which town was given to Joshua at the command of the L-rd?",
+    "de": "Welche Stadt bekam Jehoschua nach dem Wort des Ewigen?"
+   },
+   "o": [
+    {
+     "ru": "Тимнат-Серах на горе Эфраим",
+     "en": "Timnath-serah in the hill country of Ephraim",
+     "de": "Timnat-Serach im Gebirge Efrajim"
+    },
+    {
+     "ru": "Хеврон",
+     "en": "Hebron",
+     "de": "Chewron"
+    },
+    {
+     "ru": "Шило",
+     "en": "Shiloh",
+     "de": "Schilo"
+    },
+    {
+     "ru": "Экрон",
+     "en": "Ekron",
+     "de": "Ekron"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 19:51",
+   "q": {
+    "ru": "Где разделили землю по жребию?",
+    "en": "Where was the land divided by lot?",
+    "de": "Wo wurde das Land durch das Los verteilt?"
+   },
+   "o": [
+    {
+     "ru": "В Шило, у входа в Шатёр Откровения",
+     "en": "At Shiloh, at the entrance of the Tent of Meeting",
+     "de": "In Schilo, am Eingang des Zeltes der Begegnung"
+    },
+    {
+     "ru": "В Гилгале",
+     "en": "At Gilgal",
+     "de": "In Gilgal"
+    },
+    {
+     "ru": "В Йерихо",
+     "en": "In Jericho",
+     "de": "In Jericho"
+    },
+    {
+     "ru": "В Хевроне",
+     "en": "In Hebron",
+     "de": "In Chewron"
+    }
+   ]
+  }
+ ],
+ "ketuvim": [
+  {
+   "ref": "psalms 33:1",
+   "q": {
+    "ru": "Кому, по стиху, подобает хвала Г-споду?",
+    "en": "According to the verse, for whom is it fit to acclaim the L-rd?",
+    "de": "Wem steht nach dem Vers das Lob des Ewigen gut an?"
+   },
+   "o": [
+    {
+     "ru": "Честным",
+     "en": "The upright",
+     "de": "Den Aufrichtigen"
+    },
+    {
+     "ru": "Царям",
+     "en": "Kings",
+     "de": "Den Königen"
+    },
+    {
+     "ru": "Мудрецам народов",
+     "en": "The sages of the nations",
+     "de": "Den Weisen der Völker"
+    },
+    {
+     "ru": "Ангелам",
+     "en": "The angels",
+     "de": "Den Engeln"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 33:2",
+   "q": {
+    "ru": "Сколько струн у арфы, на которой пойте Г-споду?",
+    "en": "How many strings does the harp have on which to sing to the L-rd?",
+    "de": "Wie viele Saiten hat die Harfe, mit der man dem Ewigen singt?"
+   },
+   "o": [
+    {
+     "ru": "Десять",
+     "en": "Ten",
+     "de": "Zehn"
+    },
+    {
+     "ru": "Семь",
+     "en": "Seven",
+     "de": "Sieben"
+    },
+    {
+     "ru": "Двенадцать",
+     "en": "Twelve",
+     "de": "Zwölf"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 33:6",
+   "q": {
+    "ru": "Чем, по стиху, созданы небеса?",
+    "en": "According to the verse, by what were the heavens made?",
+    "de": "Wodurch wurden nach dem Vers die Himmel gemacht?"
+   },
+   "o": [
+    {
+     "ru": "Словом Г-спода",
+     "en": "By the word of the L-rd",
+     "de": "Durch das Wort des Ewigen"
+    },
+    {
+     "ru": "Руками ангелов",
+     "en": "By the hands of angels",
+     "de": "Durch die Hände der Engel"
+    },
+    {
+     "ru": "Из вод моря",
+     "en": "From the waters of the sea",
+     "de": "Aus den Wassern des Meeres"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 33:7",
+   "q": {
+    "ru": "Куда Г-сподь кладёт бездны?",
+    "en": "Where does the L-rd store the deep?",
+    "de": "Wohin legt der Ewige die Tiefen?"
+   },
+   "o": [
+    {
+     "ru": "В хранилища",
+     "en": "In vaults",
+     "de": "In Vorratskammern"
+    },
+    {
+     "ru": "На небеса",
+     "en": "In the heavens",
+     "de": "In den Himmel"
+    },
+    {
+     "ru": "В пустыню",
+     "en": "In the wilderness",
+     "de": "In die Wüste"
+    },
+    {
+     "ru": "В горы",
+     "en": "In the mountains",
+     "de": "In die Berge"
+    }
+   ]
+  }
+ ]
+}
