@@ -93,7 +93,7 @@ function DreidelSvg({ face, spinning = false, onSpinEnd, className = '' }: Dreid
 }
 
 /**
- * The dreidel of «Дрейдл»: the Three.js scene (`dreidelScene.ts`, loaded only here), or the flat SVG dreidel where there is no
+ * The dreidel of «Дрейдл»: the plain-WebGL scene without libraries (`dreidelScene.ts`, loaded only here), or the flat SVG dreidel where there is no
  * WebGL. `spinning` with `face` — spin and land on that letter, then `onSpinEnd`; otherwise it lies on `face` (or stands).
  */
 export function Dreidel3D(props: Dreidel3DProps) {
