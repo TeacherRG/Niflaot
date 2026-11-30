@@ -971,7 +971,7 @@ function Intro({ item, letter, read }: { item: Item; letter: boolean; read?: Rea
       <p className="ln-intro-tr">{item.tr}</p>
       {letter && (
         <p className="ln-intro-meta">
-          {t('ln.soundIs', { s: item.sound ?? '' })} · {t('ln.valueIs', { n: item.value ?? 0 })}
+          {t('ln.soundIs', { s: item.sound ?? '' })}
         </p>
       )}
       {item.root && (
