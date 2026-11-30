@@ -12,8 +12,10 @@ export const HALACHA_KEY = 'niflaot:halacha-words';
 const EVENT = 'niflaot:words';
 const PREFIX = 'h:';
 
-/** {key: [vocalized headword, translation, 1 — the word is in Tanakh in some form]} */
-export type Lexicon = Record<string, [string, string, 1?]>;
+/** {key: [vocalized headword, translation, 1 — the word is in Tanakh in some form (0 — not), the infinitive of a verb]} */
+export type Lexicon = Record<string, [string, string, (0 | 1)?, string?]>;
+/** the dictionary form: a verb — its infinitive with ל (as `headOf` of the Tanakh dictionary) */
+export const lexHead = (e: Lexicon[string]) => e[3] ?? e[0];
 let lex: Promise<Lexicon> | undefined;
 export const loadLexicon = () =>
   (lex ??= fetch(`${root()}rambam/words/lexicon-ru.json`)

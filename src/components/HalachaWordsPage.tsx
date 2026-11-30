@@ -6,7 +6,7 @@ import { readHebrew } from '../core/translit';
 import { KNOWN_BOX } from '../core/words';
 import { InTanakh } from './NoTanakh';
 import { loadTerms, type RambamTerms } from '../core/rambam';
-import { hBox, hDue, hMarkKnown, hMarkLearn, hReview, hUnmark, loadLexicon, useHalachaStore, type Lexicon } from '../core/halachaWords';
+import { hBox, hDue, hMarkKnown, hMarkLearn, hReview, hUnmark, lexHead, loadLexicon, useHalachaStore, type Lexicon } from '../core/halachaWords';
 
 const readLang = (l: string) => (l === 'en' || l === 'de' ? l : 'ru');
 
@@ -73,7 +73,7 @@ export function HalachaWordsPage() {
       <li key={id} className="hw-row">
         <span className="hw-head">
           <span className="he hw-he" lang="he">
-            {lex[id][0]}
+            {lexHead(lex[id])}
           </span>
           <InTanakh show={!!lex[id][2]} />
         </span>
@@ -106,10 +106,10 @@ export function HalachaWordsPage() {
           <section className="hw-card" aria-live="polite">
             <p className="hw-card-k">{t('hw.review', { n: due.length })}</p>
             <p className="he hw-card-he" lang="he">
-              {lex[card][0]}
+              {lexHead(lex[card])}
               <InTanakh show={!!lex[card][2]} />
             </p>
-            <p className="hw-card-read">{lex[card][0].split(' ').map((w) => readHebrew(w, readLang(locale))).join(' ')}</p>
+            <p className="hw-card-read">{lexHead(lex[card]).split(' ').map((w) => readHebrew(w, readLang(locale))).join(' ')}</p>
             {shown ? (
               <>
                 <p className="hw-card-tr">{lex[card][1]}</p>

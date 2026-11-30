@@ -16,6 +16,8 @@ interface Entry {
   tr: string;
   /** the Tanakh word, with its infinitive */
   w?: Word;
+  /** a halachah verb — its infinitive */
+  inf?: string;
   /** in Tanakh in some form */
   tanakh: boolean;
   /** in the chapters of the Mishneh Torah prepared so far */
@@ -68,7 +70,7 @@ export function DictionaryPage() {
     const out: Entry[] = [];
     for (const w of data.dict.words)
       if (data.dict.tr[w.id]) out.push({ id: w.id, he: w.he, tr: data.dict.tr[w.id], w, tanakh: true, halacha: data.inMT.has(w.id), key: letters(w.he) });
-    for (const [k, [he, tr, tk]] of Object.entries(data.lex)) out.push({ id: 'h:' + k, he, tr, tanakh: !!tk, halacha: true, key: letters(he) });
+    for (const [k, [he, tr, tk, inf]] of Object.entries(data.lex)) out.push({ id: 'h:' + k, he, tr, inf, tanakh: !!tk, halacha: true, key: letters(he) });
     return out.sort((a, b) => a.key.localeCompare(b.key, 'he') || a.he.localeCompare(b.he, 'he'));
   }, [data]);
 
@@ -157,7 +159,7 @@ function Row({ e, box }: { e: Entry; box: number }) {
   const { t } = useI18n();
   const known = box >= KNOWN_BOX;
   const learning = box > 0 && !known;
-  const inf = e.w?.infinitive ?? e.w?.inf;
+  const inf = e.w?.infinitive ?? e.w?.inf ?? e.inf;
   return (
     <li className="hw-row">
       <span className="hw-head">
@@ -170,7 +172,7 @@ function Row({ e, box }: { e: Entry; box: number }) {
             <span className="he" lang="he">
               {inf}
             </span>
-            <NoTanakh show={notInTanakh(e.w!)} />
+            <NoTanakh show={!!e.w && notInTanakh(e.w)} />
           </small>
         )}
       </span>

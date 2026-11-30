@@ -24,7 +24,7 @@ import {
   loadText,
   slideSrc,
   useRambamDone,
-  wordKey,
+  entryKey,
   type RambamDay,
   type RambamDict,
   type RambamTerms,
@@ -332,8 +332,9 @@ function RambamWord({ dict, box }: { dict: RambamDict | null; box: React.RefObje
     setPos({ left, top: above ? open.top - b.height - 8 : open.bottom + 8 });
   }, [open, dict]);
   if (!open) return null;
-  const entry = dict?.[wordKey(open.word)];
-  const term = locale === 'ru' && terms ? terms.t[terms.w[wordKey(open.word)]] : undefined;
+  const ek = entryKey(dict, open.word);
+  const entry = dict?.[ek];
+  const term = locale === 'ru' && terms ? terms.t[terms.w[ek]] : undefined;
   const ru = locale === 'ru';
   // the word is in Tanakh in some form: the Tanakh dictionary, or a halachah word that OSHB finds in Tanakh
   const tanakh = !!entry?.[2] && (!entry[2].startsWith('h:') || !!lex?.[entry[2].slice(2)]?.[2]);

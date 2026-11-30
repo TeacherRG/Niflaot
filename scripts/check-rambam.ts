@@ -33,6 +33,16 @@ for (const [k, e] of Object.entries(dict as Record<string, string[]>)) {
   if (!e[2] && e[2] !== '') errors.push(`word ${k}: neither in the Tanakh dictionary nor in «Слова ґалахи» (lexicon-ru.txt)`);
   else if (e[2].startsWith('h:') && !lexicon[e[2].slice(2)]?.[1]) errors.push(`word ${k}: «Слова ґалахи» has no ${e[2]}`);
 }
+// a verb — in the infinitive, in Hebrew and in translation (owner, 30.11.2026: וְחָזַר — «возвращаться», основная форма לַחְזֹר, не חָזַר)
+const d = dict as Record<string, string[]>;
+for (const [k, tr, base] of [['וחזר', 'возвращаться', 'לַחְזֹר'], ['נכנס', 'войти', 'לְהִכָּנֵס'], ['ושחט', 'зарезать', 'לִשְׁחֹט']])
+  if (d[k] && (d[k][0] !== tr || d[k][1] !== base)) errors.push(`word ${k}: «${d[k][0]}», ${d[k][1]} — expected «${tr}», ${base}`);
+if (lexicon['חזר'] && (lexicon['חזר'] as string[])[3] !== 'לַחְזֹר') errors.push('«Слова ґалахи» חָזַר: no infinitive לַחְזֹר');
+// homonyms are separate entries (owner, 30.11.2026): by the vowels of the text — חָלָב «молоко» ≠ חֵלֶב «жир», אֵם «мать» ≠ אִם «если»;
+// a Tanakh namesake that is another word is not linked — כָּבֵד «печень» is 3516, not «тяжёлый» 3515
+for (const [w, id] of [['חָלָב', '2461'], ['חלב', '2459'], ['אֵם', '517'], ['אם', '518'], ['הכבד', '3516']] as const)
+  if (d[w]?.[2] !== id) errors.push(`homonym ${w}: ${d[w]?.[2]} — expected ${id}`);
+if (!d['עֻבָר'] || d['עֻבָר'][2] === d['עבר']?.[2]) errors.push('homonym עֻבָּר «плод» shares the entry of עָבַר');
 const terms: { t: Record<string, [string, string]>; w: Record<string, string> } = read('words/terms-ru.json') ?? { t: {}, w: {} };
 for (const [k, [name, what]] of Object.entries(terms.t)) if (!name || !what || what.length > 90) errors.push(`term ${k}: name and one short line (≤ 90)`);
 for (const [w, k] of Object.entries(terms.w)) if (!terms.t[k] || !(w in dict)) errors.push(`term of ${w}: ${k}`);
