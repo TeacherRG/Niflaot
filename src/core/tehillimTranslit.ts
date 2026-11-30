@@ -155,6 +155,7 @@ function shevaIsNa(i: number, cls: Cl[], word: string): boolean {
   const prev = cls[i - 1];
   const next = cls[i + 1];
   if (i === 0) return true;
+  if (i === cls.length - 2 && next.vowel === SHEVA) return false; // две шва в конце слова — обе нах: וַיֵּשְׁתְּ, קֹשְׁטְ
   if (prev.vowel === SHEVA) return true;
   if (prev.ch === 'ו' && prev.dagesh && !prev.vowel && i === 1) return false; // וּבְדֶרֶךְ — «увдерех»
   if (cl.dagesh && (!BEGADKEFAT.includes(cl.ch) || (prev.vowel && prev.vowel !== SHEVA))) return true; // дагеш хазак
@@ -339,11 +340,37 @@ const SIDDUR_ABBR: Record<string, Record<Pron, Record<ReadLang, string>>> = {
 };
 
 /** Слово сидура: יְיָ (так в сидуре пишут Имя) — как יהוה, «Адойной»; сокращения — буквами; дальше — как в Теґилим. */
+/**
+ * Сидур Хабада не пишет холам перед ש: его заменяет точка ש (משֶׁה = מֹשֶׁה, חשֶׁךְ = חֹשֶׁךְ, שְׁלשָׁה = שְׁלֹשָׁה, ישְׁבֵי = יֹשְׁבֵי).
+ * Буква без огласовки (дагеш можно) прямо перед שׁ / שׂ получает холам; кроме א и ו (не читаются / шурук) и י не в начале слова
+ * (буква-подпорка: אִישׁ, בִּישׁוּעָה).
+ */
+export function siddurHolam(part: string): string {
+  return part.replace(/([\u05D0-\u05EA])(\u05BC?)(?=ש[\u0591-\u05C0\u05C7]*[\u05C1\u05C2])/gu, (m, letter: string, dagesh: string, at: number) => {
+    if (letter === 'א' || letter === 'ו' || (letter === 'י' && at > 0)) return m;
+    const prev = part[at - 1];
+    // перед буквой — согласная без огласовки (не подпорка א / ו / י / ה): холама здесь нет
+    if (prev && /[\u05D0-\u05EA]/u.test(prev) && !'אויה'.includes(prev)) return m;
+    return `${letter}${dagesh}\u05B9`;
+  });
+}
+
+/**
+ * ו без огласовки после буквы без гласной — холам малэ, точку забыли в издании (דְּרומִית, אֲשָׁמות); после ֹא — холам уже
+ * стоит на букве перед א, ו только подпорка (חַטֹּאות — «хатойс»).
+ */
+export function siddurBareVav(part: string): string {
+  part = part.replace(/(\u05B9[\u05BC\u05C1\u05C2]*א)ו(?=[\u05D0-\u05EA])/gu, '$1');
+  return part.replace(/([\u05D0-\u05EA][\u05BC\u05C1\u05C2]*)ו(?=[\u05D0-\u05EA])/gu, '$1ו\u05B9');
+}
+
 export function translitSiddurToken(token: string, lang: ReadLang, pron: Pron = 'ash'): string {
   const abbr = SIDDUR_ABBR[token.replace(/["\u05F4]/gu, '\u05F4')];
   if (abbr) return abbr[pron][lang];
   const normalized = token
     .split(MAQAF)
+    .map(siddurHolam)
+    .map(siddurBareVav)
     .map((part) => {
       const consonants = part.replace(/[\u0591-\u05C7]/gu, '');
       if (!/^[והבכלמש]*יי$/u.test(consonants)) return part;
