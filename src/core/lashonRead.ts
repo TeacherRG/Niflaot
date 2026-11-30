@@ -163,6 +163,9 @@ export const RW_UNITS = SY_UNITS.length;
 export const RW_SIZE = 6;
 /** Имена и слова, которые читаются не по буквам (כָּל — коль, Имена) */
 const RW_SKIP = new Set(['430', '3068', '410', '136', '3605', '3478', '3063']);
+/** редкие и непонятные новичку слова, которые попадают в первые группы по частоте (владелец, 30.11.2026: «заменить словами попроще»):
+ *  измерить, умолкнуть, отказываться, скитаться, увядать, чахнуть, «прошу», обеднеть, говорить (редкое), навоз */
+const RW_RARE = new Set(['4058', '1826', '3985', '5074', '5034', '535', '577', '1809', '4448', '1828']);
 const FINAL_BASE: Record<string, string> = { ך: 'כ', ם: 'מ', ן: 'נ', ף: 'פ', ץ: 'צ' };
 /** буква кластера, как в юнитах слогов: конечная — обычная, дагеш — только у ב כ פ, у ש — точка */
 const letterOf = (c: string) => {
@@ -173,7 +176,7 @@ const letterOf = (c: string) => {
 };
 export function readWordUnits(dict: Dict, locale: Locale): Unit[] {
   const ok = dict.words
-    .filter((w) => dict.tr[w.id] && !RW_SKIP.has(w.id) && !w.aram && !notInTanakh(w) && /^[א-תְ-ּׁׂ]+$/.test(headOf(w)))
+    .filter((w) => dict.tr[w.id] && !RW_SKIP.has(w.id) && !RW_RARE.has(w.id) && !w.aram && !notInTanakh(w) && /^[א-תְ-ּׁׂ]+$/.test(headOf(w)))
     .map((w) => {
       const he = headOf(w);
       return { w: { ...w, he }, syl: syllables(he), read: readHebrew(he, lang(locale)) };
