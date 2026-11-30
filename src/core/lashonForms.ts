@@ -198,7 +198,8 @@ export const VERBS: { code: VerbCode; he: string; tr: L; note: L }[] = [
 const VERB_UNITS: VerbCode[][] = [
   ['i3m', 'it', 'i1', 'i1p', 'i3p'],
   ['w3m', 'wt', 'w1', 'w3p', 'w1p'],
-  ['p3f', 'p2m', 'p1', 'p3p', 'p1p', 'p2p'],
+  // …תֶּם «вы …-ли» — не учим пока: ни одного короткого стиха с ним в переведённых днях («Найди в стихе»)
+  ['p3f', 'p2m', 'p1', 'p3p', 'p1p'],
 ];
 /** an item of «Глагол в тексте» (the key `vb:<code>`) */
 export const isVerb = (it: Pick<Item, 'key'>) => it.key.startsWith('vb:');
