@@ -4552,5 +4552,8 @@ html.rm-focus .rm-split:not(.solo) .rm-tools>:not(.rm-focus-btn){display:none}
 .sd-minyan.open .sd-minyan-head{padding:8px 0}
 .sd-minyan-name{font-family:var(--f-body);font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--tchelet-deep);unicode-bidi:plaintext}
 .sd-minyan-when{font-size:.82rem;unicode-bidi:plaintext}
-.sd-minyan-act{margin-inline-start:auto;font-size:.82rem;font-weight:600;color:var(--tchelet-deep)}
+.sd-minyan-act{margin-inline-start:auto;font-size:.85rem;font-weight:700;color:#fff;background:var(--tchelet-deep);border-radius:999px;padding:5px 14px;white-space:nowrap}
+.sd-minyan.open .sd-minyan-act{color:var(--tchelet-deep);background:none;border:1px solid var(--line)}
+.sd-minyan-head{align-items:center}
+.sd-minyan-name{font-size:.95rem;text-transform:none;letter-spacing:0}
 .sd-minyan-head:focus-visible{outline:2px solid var(--tchelet-deep);outline-offset:2px;border-radius:10px}
