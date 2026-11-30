@@ -2213,6 +2213,7 @@ const de: Messages = {
   'ln.pronRow4': "ת|Taw ohne Punkt|t|s",
   'ln.pronSwitch': "In Tehillim und im Siddur kannst du die sefardische Aussprache wählen, wie im Kurs: „⚙ Leseeinstellungen“ → „Aussprache“.",
   'ln.pronLink': "Tehillim öffnen →",
+  'ln.howRead': "Wie liest man das?",
   'ln.say': "Anhören",
   'ln.vbH': "Das Verb im Text",
   'ln.vbSub': "Wer und wann — an den Buchstaben: יֹאמַר „er wird sagen“, וַיֹּאמֶר „und er sagte“, אָמַרְתִּי „ich sagte“. Am besten nach den ersten 200 Wörtern.",

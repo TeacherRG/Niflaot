@@ -2213,6 +2213,7 @@ const en: Messages = {
   'ln.pronRow4': "ת|tav without a dot|t|s",
   'ln.pronSwitch': "In Tehillim and the siddur you can choose the Sephardi pronunciation, as in the course: “⚙ Reading settings” → “Pronunciation”.",
   'ln.pronLink': "Open Tehillim →",
+  'ln.howRead': "How is it read?",
   'ln.say': "Listen",
   'ln.vbH': "The verb in the text",
   'ln.vbSub': "Who and when — by the letters: יֹאמַר “he will say”, וַיֹּאמֶר “and he said”, אָמַרְתִּי “I said”. Best after the first 200 words.",

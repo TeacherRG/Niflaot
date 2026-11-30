@@ -17,7 +17,7 @@ import { readKind, readWordUnits, syllableUnits, syllables, syllablesAndWords, v
 import { type Dict, exampleOf, inDeck, loadDict, loadExamples, markKnown, markLearn, readWordStore, reviewFromCourse, useWordStore, type WordLang } from '../core/words';
 import { NoTanakh } from './NoTanakh';
 import { formUnits, isSuffix, isVerb, loadForms, type PForm } from '../core/lashonForms';
-import { sayOf, speakHe, useHeVoice } from '../core/heSpeech';
+import { sayItem, sayOf, useCanSay } from '../core/heSpeech';
 import { ReadYourself } from './ReadYourself';
 import {
   GOAL,
@@ -597,7 +597,11 @@ function Dictionary({ unit, mark, met }: { unit: Unit; mark?: string; met: (key:
 
 function Lesson({ unit, part, hard, exam, warm, known, adults, onClose }: { unit: Unit; part: Item[] | null; hard?: boolean; exam?: boolean; warm?: Item[]; known: Known; adults: boolean; onClose: () => void }) {
   const { t } = useI18n();
-  const [queue, setQueue] = useState<Exercise[]>(() => (exam ? makeExam(unit) : makeLesson(unit, part, hard, warm)));
+  // what the learner has met (the course, «Мои слова» / «Слова Торы»): the wrong options come only from it and this lesson's cards
+  const [queue, setQueue] = useState<Exercise[]>(() => {
+    const s = readCourse();
+    return exam ? makeExam(unit) : makeLesson(unit, part, hard, warm, (k) => !!s.s[k] || known(k));
+  });
   /** the first answer for each letter / word — remembered after the lesson (spacing, «Трудные»); the missed — shown at the end */
   const answers = useRef<Answers>({});
   const missed = useRef<Item[]>([]);
@@ -963,9 +967,29 @@ function Prompt({ item, letter, big }: { item: Item; letter: boolean; big?: bool
         {item.he}
       </span>
       <NoTanakh show={!!item.noTanakh} />
-      {/* how the word is read: the Torah words and the first 500 words of Tanakh — for everyone who doesn't read Hebrew yet */}
-      {level !== 'reads' && item.translit && <small className="tw-translit">{item.translit}</small>}
+      {/* how the word is read: the Torah words and the first 500 words of Tanakh — for everyone who doesn't read Hebrew yet;
+          faded (the methodologist's note, owner, 30.11.2026: «ученик читает транслит, а не иврит»): only by a tap, and none
+          once `TRANSLIT_FADE` words are met in the course */}
+      {level !== 'reads' && item.translit && <Translit text={item.translit} key={item.key} />}
     </div>
+  );
+}
+
+/** a word met in the course — a word of Tanakh (a number) or of the Torah (Hebrew), not a letter, a sign or a syllable */
+const isWordKey = (k: string) => !k.includes(':') && (/^\d+$/.test(k) || [...k].length > 1);
+/** after so many words met — no transliteration at all */
+const TRANSLIT_FADE = 100;
+function Translit({ text }: { text: string }) {
+  const { t } = useI18n();
+  const store = useCourse();
+  const [open, setOpen] = useState(false);
+  if (Object.keys(store.s).filter(isWordKey).length >= TRANSLIT_FADE) return null;
+  return open ? (
+    <small className="tw-translit">{text}</small>
+  ) : (
+    <button type="button" className="ln-translit-btn" onClick={() => setOpen(true)}>
+      {t('ln.howRead')}
+    </button>
   );
 }
 
@@ -974,14 +998,14 @@ type ReadKind = ReturnType<typeof readKind>;
 /** 🔊 — the card said aloud (the browser's Hebrew voice); a new card speaks by itself when the course's sound is on */
 function Say({ item }: { item: Item }) {
   const { t } = useI18n();
-  const voice = useHeVoice();
+  const can = useCanSay();
   const text = sayOf(item);
   useEffect(() => {
-    if (voice && text && soundOn()) speakHe(text);
-  }, [voice, text]);
-  if (!voice || !text) return null;
+    if (can && text && soundOn()) sayItem(item, true);
+  }, [can, text]);
+  if (!can || !text) return null;
   return (
-    <button type="button" className="btn ghost ln-say" onClick={() => speakHe(text)} aria-label={t('ln.say')} title={t('ln.say')}>
+    <button type="button" className="btn ghost ln-say" onClick={() => sayItem(item)} aria-label={t('ln.say')} title={t('ln.say')}>
       🔊
     </button>
   );

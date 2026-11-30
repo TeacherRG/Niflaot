@@ -29,6 +29,11 @@ import { execFileSync } from 'node:child_process';
 import { NIGUNIM, NIGUN_PUBLIC } from '../src/nigun';
 import { torahWords } from '../src/core/torahWords';
 import { LESSONS, LESSON_GROUPS, type Lesson } from '../src/lessons';
+import { abcUnits, tanakhUnits, type Item } from '../src/core/lashon';
+import { readWordUnits, syllableUnits, vowelUnits } from '../src/core/lashonRead';
+import { lashonSlug, sayOf } from '../src/core/heSpeech';
+import { NARRATION_VERSION } from '../src/core/speech';
+import type { Word } from '../src/core/words';
 import { SITE_URL, staticPath, type StaticPage } from '../src/core/site';
 import { FREE_FEATURES } from '../src/core/freeFeatures';
 import { EXAMPLES, OPS, SIGN, answer, solve } from '../src/core/mentalMath';
@@ -1599,6 +1604,31 @@ for (const l of LESSONS)
     writeFileSync(`${DIST}/tts/${lang}/${l.slug}.json`, JSON.stringify(n));
     narrated++;
   }
+
+/* ───── «Святой язык»: what the course's cards say aloud (src/core/heSpeech.ts) — for the worker's Gemini TTS in Hebrew ───── */
+{
+  const dict = { words: (wordsJson as unknown as { words: Word[] }).words, total: 0, rank: new Map<string, number>(), tr: wordsRu as Record<string, string> };
+  const items: Item[] = [
+    ...abcUnits('ru'),
+    ...vowelUnits('ru'),
+    ...syllableUnits('ru'),
+    ...readWordUnits(dict, 'ru'),
+    ...tanakhUnits(dict),
+  ].flatMap((u) => u.items);
+  for (const w of torahWords(LESSONS, 'ru')) items.push({ key: w.key, he: w.he, tr: w.tr });
+  const files = new Map<string, Map<string, string>>();
+  for (const it of items) {
+    const text = sayOf(it);
+    if (!text) continue;
+    const h = createHash('sha256').update(`${NARRATION_VERSION}\nhe\n${text}`).digest('hex').slice(0, 16);
+    const slug = lashonSlug(it.key);
+    if (!files.has(slug)) files.set(slug, new Map());
+    files.get(slug)!.set(h, text);
+  }
+  mkdirSync(`${DIST}/tts/he`, { recursive: true });
+  for (const [slug, parts] of files) writeFileSync(`${DIST}/tts/he/${slug}.json`, JSON.stringify({ parts: [...parts].map(([h, text]) => ({ h, text })) }));
+  console.log(`lashon voice: ${[...files.values()].reduce((k, m) => k + m.size, 0)} texts in ${files.size} files`);
+}
 
 /* ───── for AI assistants: /llms.txt (a map of the site) and /llms-full.txt (the lessons as plain text) ───── */
 
