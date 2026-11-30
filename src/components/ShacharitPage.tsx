@@ -275,6 +275,8 @@ const PrayerLine = memo(function PrayerLine({ line, tr, lang, pron, taamim, dir,
     () => (tr === 'he' ? [] : line.words.map((w) => (w.start ? cap : (x: string) => x)(translitSiddurToken(stripTaamim(w.he), lang, pron)))),
     [line, tr, lang, pron],
   );
+  const gap = (k: number) => (k === line.words.length - 1 ? line.words[k].gap.replace(/:$/, '.') : line.words[k].gap);
+  const gloss = (w: Word, k: number) => (w.big ? cap : (x: string) => x)(glossOf(glossary, line.words, k));
   const cls = (w: Word) => `rd-w${w.big ? ' sd-big' : ''}${w.i === active ? ' rd-on' : past || (active >= 0 && w.i < active) ? ' rd-past' : ''}`;
   if (tr === 'he' && !translate)
     return (
@@ -299,15 +301,28 @@ const PrayerLine = memo(function PrayerLine({ line, tr, lang, pron, taamim, dir,
         <span key={w.i}>
           {w.notes && <Notes keys={w.notes} />}
           <span data-i={w.i} className={`shacharit-word ${cls(w)}`} onClick={() => onTap(w.i)}>
-            <span className="shacharit-word-tr" dir="ltr">
-              {(w.pre ?? '') + (translate ? (w.big ? cap : (x: string) => x)(glossOf(glossary, line.words, k)) : trs[k]) +
-                (k === line.words.length - 1 ? w.gap.replace(/:$/, '.') : w.gap)}
-            </span>
+            {/* транслит — всегда, когда он выбран; пословный перевод — отдельной строкой под ним, а не вместо него
+                (30.11.2026: с «Deutsch» в Минхе и Маариве пропадал весь транслит) */}
+            {tr !== 'he' && (
+              <span className="shacharit-word-tr" dir="ltr">
+                {(w.pre ?? '') + trs[k] + gap(k)}
+              </span>
+            )}
+            {translate && tr === 'he' && (
+              <span className="shacharit-word-tr" dir="ltr" lang="de">
+                {(w.pre ?? '') + gloss(w, k) + gap(k)}
+              </span>
+            )}
             {(tr === 'duo' || (translate && tr === 'he')) && (
               <span className="shacharit-word-he he" dir="rtl" lang="he">
                 {w.pre}
                 {he(w.he)}
                 {w.gap}
+              </span>
+            )}
+            {translate && tr !== 'he' && (
+              <span className="shacharit-word-gl" dir="ltr" lang="de">
+                {gloss(w, k)}
               </span>
             )}
           </span>{' '}
