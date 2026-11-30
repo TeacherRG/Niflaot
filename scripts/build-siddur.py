@@ -340,7 +340,18 @@ def small_runs(text: str) -> str:
     return ' '.join(runs)
 
 
+# Опечатки выгрузки (владелец, 30.11.2026: «ошибка в Биркат ґа-мазон — לַמְנַצֵּח»): пропущен патах гнува под ח / ע на конце слова
+# после цере / холама. Ищет `check-reading.ts` («патах гнува»).
+TYPOS = [
+    # огласовки в выгрузке бывают в разном порядке (дагеш до цере и после) — поэтому классами
+    (r'(ל\u05b7מ\u05b0נ\u05b7צ[\u05b5\u05bc]{2}ח)(?![\u0591-\u05C7])', '\\1\u05b7'),
+    (r'(שׁוֹמֵֽע)(?![\u0591-\u05C7])', '\\1\u05b7'),
+]
+
+
 def clean_line(text: str) -> str:
+    for bad, good in TYPOS:
+        text = re.sub(bad, good, text)
     text = text.replace('͏', '').replace('‍', '').replace('\xa0', ' ').replace(' ', ' ').replace('|', ' ')
     text = re.sub(r'<[^>]+>', ' ', text)
     words = [w for w in text.split() if not LETTER.search(w) or vocalized(w) or w.strip('()[]') in KEEP_BARE]

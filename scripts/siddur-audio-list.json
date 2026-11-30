@@ -1,0 +1,567 @@
+{
+ "shacharit": [
+  {
+   "title": "מוֹדֶה אֲנִי לְפָנֶיךָ",
+   "file": "Brochos 1 מוֹדֶה אֲנִי לְפָנֶיךָ.mp3"
+  },
+  {
+   "title": "עַל נְטִילַת יָדָיִם",
+   "file": "Brochos 2 עַל נְטִילַת יָדָיִם.mp3"
+  },
+  {
+   "title": "אֲשֶׁר יָצַר",
+   "file": "Brochos 3 אֲשֶׁר יָצַר.mp3"
+  },
+  {
+   "title": "אלקי נשמה",
+   "file": "Brochos 4 אלקי נשמה.mp3"
+  },
+  {
+   "title": "הַנּוֹתֵן לַשֶּׂכְוִי בִינָה",
+   "file": "Brochos 5 הַנּוֹתֵן לַשֶּׂכְוִי בִינָה.mp3"
+  },
+  {
+   "title": "הַמַּעֲבִיר שֵׁנָה מֵעֵינָי",
+   "file": "Brochos 6 הַמַּעֲבִיר שֵׁנָה מֵעֵינָי.mp3"
+  },
+  {
+   "title": "וִיהִי רָצוֹן מִלְּפָנֶיךָ",
+   "file": "Brochos 7 וִיהִי רָצוֹן מִלְּפָנֶיךָ.mp3"
+  },
+  {
+   "title": "צִוָּנוּ עַל דִּבְרֵי תוֹרָה",
+   "file": "Brochos 8 צִוָּנוּ עַל דִּבְרֵי תוֹרָה.mp3"
+  },
+  {
+   "title": "אֲשֶׁר בָּחַר בָּנוּ",
+   "file": "Brochos 9  אֲשֶׁר בָּחַר בָּנוּ.mp3"
+  },
+  {
+   "title": "וַיְדַבֵּר ה",
+   "file": "Brochos 10 וַיְדַבֵּר ה.mp3"
+  },
+  {
+   "title": "אֵלּוּ דְבָרִים",
+   "file": "Brochos 11 אֵלּוּ דְבָרִים.mp3"
+  },
+  {
+   "title": "הֲרֵינִי מְקַבֵּל",
+   "file": "01 Hareini.mp3"
+  },
+  {
+   "title": "אֲדוֹן עוֹלָם",
+   "file": "02 Adon Olam.mp3"
+  },
+  {
+   "title": "אֱלֹהֵינוּ וֵאלֹהֵי אֲבוֹתֵינו",
+   "file": "03 Elokei V'Elokei Avosenu.mp3"
+  },
+  {
+   "title": "וַיְהִי אַחַר",
+   "file": "04 Vayehi Achar.mp3"
+  },
+  {
+   "title": "רִבּוֹנוֹ שֶׁל עוֹלָם",
+   "file": "05 Ribono.mp3"
+  },
+  {
+   "title": "לְעוֹלָם יְהֵא אָדָם",
+   "file": "06 L'olam.mp3"
+  },
+  {
+   "title": "אֲבָל אֲנַחְנוּ",
+   "file": "07 Aval.mp3"
+  },
+  {
+   "title": "לְפִיכָךְ אֲנַחְנוּ",
+   "file": "08 Lefechoch.mp3"
+  },
+  {
+   "title": "שְׁמַע יִשְׂרָאֵל",
+   "file": "09 Shema.mp3"
+  },
+  {
+   "title": "אַתָּה הוּא עַד שֶׁלֹּא",
+   "file": "10 Atah Hu.mp3"
+  },
+  {
+   "title": "אַתָּה הוּא ה",
+   "file": "11 Atah Hu.mp3"
+  },
+  {
+   "title": "ַויְדַבֵּר ה אֶל מֹשֶׁה",
+   "file": "12 Vayadaber.mp3"
+  },
+  {
+   "title": "יְהִי רָצוֹן",
+   "file": "13 Yehi Ratzon.mp3"
+  },
+  {
+   "title": "וַיְדַבֵּר ה אֶל מֹשֶׁה",
+   "file": "14 Vayadaber.mp3"
+  },
+  {
+   "title": "אַתָּה הוּא ה  וַיֹּאמֶר ה אֶל מֹשֶׁה",
+   "file": "15 Atuh Hu.mp3"
+  },
+  {
+   "title": "תָּנוּ רַבָּנָן",
+   "file": "16 Tunuh Rabanon.mp3"
+  },
+  {
+   "title": "רַבָּן שִׁמְעוֹן בֶּן גַּמְלִיאֵל",
+   "file": "17 Rabon Shimon.mp3"
+  },
+  {
+   "title": "ה צְבָקוֹת",
+   "file": "18a Adonei Tzivos.mp3"
+  },
+  {
+   "title": "אַבַּיֵּי הֲוָה מְסַדֵּר",
+   "file": "18b Abbaye.mp3"
+  },
+  {
+   "title": "אָנָּא בְּכֹחַ",
+   "file": "19 Unun.mp3"
+  },
+  {
+   "title": "רִבּוֹן הָעוֹלָמִים",
+   "file": "20 Rabon.mp3"
+  },
+  {
+   "title": "אֵיזֶהוּ מְקוֹמָן",
+   "file": "21 Aizehi.mp3"
+  },
+  {
+   "title": "רַבִּי יִשְׁמָעֵאל",
+   "file": "22 Rabb Yishmael.mp3"
+  },
+  {
+   "title": "הוֹדוּ",
+   "file": "23 Hodu.mp3"
+  },
+  {
+   "title": "מִזְמוֹר שִׁיר",
+   "file": "24 Mizmar.mp3"
+  },
+  {
+   "title": "ה מֶלֶךְ",
+   "file": "25 Adonei Melech.mp3"
+  },
+  {
+   "title": "הוֹשִׁיעֵנוּ",
+   "file": "26 Hosheanu.mp3"
+  },
+  {
+   "title": "לַמְנַצֵּחַ בִּנְגִינוֹת",
+   "file": "27 Lamnatzach.mp3"
+  },
+  {
+   "title": "לְשֵׁם יִחוּד",
+   "file": "28 L'shem.mp3"
+  },
+  {
+   "title": "בָּרוּךְ שֶׁאָמַר",
+   "file": "29 Baruch Sheamar.mp3"
+  },
+  {
+   "title": "מִזְמוֹר לְתוֹדָה",
+   "file": "30 Mizmar L'sodah.mp3"
+  },
+  {
+   "title": "יְהִי כְבוֹד",
+   "file": "31 Yehi Chavod.mp3"
+  },
+  {
+   "title": "אַשְׁרֵי",
+   "file": "32 Ashrei.mp3"
+  },
+  {
+   "title": "הַלְלוּיָהּ, הַלְלִי נַפְשִׁי",
+   "file": "33 Halleluyah.mp3"
+  },
+  {
+   "title": "הַלְלוּיָהּ, כִּי טוֹב",
+   "file": "34 Halleluyah.mp3"
+  },
+  {
+   "title": "הַלְלוּיָהּ, הַלְלוּ אֶת ה מִן הַשָּׁמַיִם",
+   "file": "35 Halleluyah.mp3"
+  },
+  {
+   "title": "הַלְלוּיָהּ, שִׁירוּ להַ שִׁיר חָדָשׁ",
+   "file": "36 Halleluyah.mp3"
+  },
+  {
+   "title": "הַלְלוּיָהּ, הַלְלוּ קל בְּקָדְשׁוֹ",
+   "file": "37 Halleluyah.mp3"
+  },
+  {
+   "title": "בָּרוּךְ ה לְעוֹלָם",
+   "file": "38 Baruch Adonei.mp3"
+  },
+  {
+   "title": "וַיְבָֽרֶךְ דָּוִיד",
+   "file": "39 Vayivorech.mp3"
+  },
+  {
+   "title": "וְכָרוֹת עִמּוֹ הַבְּרִית",
+   "file": "40 Vicharos.mp3"
+  },
+  {
+   "title": "וַיּֽוֹשַׁע ה",
+   "file": "41 Vayisha.mp3"
+  },
+  {
+   "title": "אָז יָשִׁיר",
+   "file": "42 Az Yashir.mp3"
+  },
+  {
+   "title": "יִשְׁתַּבַּח",
+   "file": "43 Yishtabach.mp3"
+  },
+  {
+   "title": "בָּרוּךְ...יוֹצֵר אוֹר",
+   "file": "44 Baruch.mp3"
+  },
+  {
+   "title": "הַמֵּאִיר לָאָרֶץ",
+   "file": "45 Hameir.mp3"
+  },
+  {
+   "title": "תִּתְבָּרֵךְ לָנֶצַח",
+   "file": "46 Tisbaruch.mp3"
+  },
+  {
+   "title": "אֶת שֵׁם הָקל",
+   "file": "47 Es Shem Ha-el.mp3"
+  },
+  {
+   "title": "קָדוֹשׁ | קָדוֹשׁ",
+   "file": "48 Kadosh.mp3"
+  },
+  {
+   "title": "לָאֵל בָּרוּךְ",
+   "file": "49 L'kael.mp3"
+  },
+  {
+   "title": "אַהֲבַת עוֹלָם",
+   "file": "50 Ahavas Olam.mp3"
+  },
+  {
+   "title": "שְׁמַע יִשְׂרָאֵל",
+   "file": "51 Shema.mp3"
+  },
+  {
+   "title": "וְהָיָה אִם שָׁמֹעַ",
+   "file": "52 Vihoya.mp3"
+  },
+  {
+   "title": "וַיֹּאמֶר ה אֶל מֹשֶׁה",
+   "file": "53 Vayomer.mp3"
+  },
+  {
+   "title": "אֱמֶת וְיַצִּיב",
+   "file": "54 Vayatziv.mp3"
+  },
+  {
+   "title": "עַל־הָרִאשׁוֹנִים",
+   "file": "55 Al Harishonim.mp3"
+  },
+  {
+   "title": "עֶזְרַת אֲבוֹתֵינוּ",
+   "file": "56 Ezras.mp3"
+  },
+  {
+   "title": "שִׁירָה חֲדָשָׁה",
+   "file": "57 Shira Chadasha.mp3"
+  },
+  {
+   "title": "שְׁמוֹנָה עֶשְרה",
+   "file": "summer.mp3"
+  },
+  {
+   "title": "יהִיוּ לְרָצוֹן",
+   "file": "63 Yehi L'Ratzon.mp3"
+  },
+  {
+   "title": "אֱלֹקינוּ וֵאלֹקי אֲבוֹתֵינו",
+   "file": "Tachnun 01 אֱלֹקינוּ וֵאלֹקי אֲבוֹתֵינוּ.mp3"
+  },
+  {
+   "title": "אֵל אֶֽרֶךְ אַפַּֽיִם",
+   "file": "Tachnun 02 אֵל אֶֽרֶךְ אַפַּֽיִם.mp3"
+  },
+  {
+   "title": "וַיַּעֲבר ה",
+   "file": "Tachnun 03 וַיַּעֲבר ה.mp3"
+  },
+  {
+   "title": "לְדָוִד אֵלֶיךָ",
+   "file": "Tachnun 04 לְדָוִד אֵלֶיךָ.mp3"
+  },
+  {
+   "title": "וְהוּא רַחוּם",
+   "file": "Tachnun 05 וְהוּא רַחוּם.mp3"
+  },
+  {
+   "title": "הַטֵּה אֱלֹקי",
+   "file": "Tachnun 06 הַטֵּה אֱלֹקי.mp3"
+  },
+  {
+   "title": "הַבֶּט נָא",
+   "file": "Tachnun 07 הַבֶּט נָא.mp3"
+  },
+  {
+   "title": "אָנָּא מֶלֶךְ",
+   "file": "Tachnun 08 אָנָּא מֶלֶךְ.mp3"
+  },
+  {
+   "title": "אֵין כָּמוֹךָ",
+   "file": "Tachnun 09 אֵין כָּמוֹךָ.mp3"
+  },
+  {
+   "title": "הפּוֹתֵחַ יָד בִּתְשׁוּבָה",
+   "file": "Tachnun 10 הפּוֹתֵחַ יָד בִּתְשׁוּבָה.mp3"
+  },
+  {
+   "title": "הַבֵּט מִשָּׁמַיִם",
+   "file": "Tachnun 11 הַבֵּט מִשָּׁמַיִם.mp3"
+  },
+  {
+   "title": "שׁוֹמֵר יִשְׂרָאֵל",
+   "file": "Tachnun 12 שׁוֹמֵר יִשְׂרָאֵל.mp3"
+  },
+  {
+   "title": "אָבִינוּ מַלְכֵּנוּ",
+   "file": "Tachnun 13 אָבִינוּ מַלְכֵּנוּ.mp3"
+  },
+  {
+   "title": "אֵל אֶֽרֶךְ אַפַּֽיִם",
+   "file": "67 El Erech Apayim.mp3"
+  },
+  {
+   "title": "בְּרִיךְ שְׁמֵהּ",
+   "file": "78 Brich Shemei.mp3"
+  },
+  {
+   "title": "אַשְׁרֵי",
+   "file": "68 Ashrei.mp3"
+  },
+  {
+   "title": "לַמְנַצֵּֽחַ מִזְמוֹר",
+   "file": "69 Lamnatzach.mp3"
+  },
+  {
+   "title": "וּבָא לְצִיּוֹן גּוֹאֵל",
+   "file": "70 Uvuh Ltzion.mp3"
+  },
+  {
+   "title": "תְּפִלָּה לְדָוִד",
+   "file": "71 Tefillah L'Dovid.mp3"
+  },
+  {
+   "title": "בֵּית יַעֲקֹב",
+   "file": "72 Bais Yaakov.mp3"
+  },
+  {
+   "title": "הַיּוֹם יוֹם רִאשׁוֹן",
+   "file": "73 1 Sunday Shir Shel Hom.mp3"
+  },
+  {
+   "title": "הַיּוֹם יוֹם שֵׁנִי",
+   "file": "73 2 Monday Shir Shel Yom.mp3"
+  },
+  {
+   "title": "הַיּוֹם יוֹם שְׁלִישִׁי",
+   "file": "73 3 Tuesday Shir Shel Yom.mp3"
+  },
+  {
+   "title": "הַיּוֹם יוֹם רְבִיעִי",
+   "file": "73 4 Wednesday Shir Shel Yom.mp3"
+  },
+  {
+   "title": "הַיּוֹם יוֹם חֲמִישִׁי",
+   "file": "73 5 Thursday Shir Shel Yom.mp3"
+  },
+  {
+   "title": "הַיּוֹם יוֹם שִׁשִּׁי",
+   "file": "73 6 Friday Shir Shel Yom.mp3"
+  },
+  {
+   "title": "הוֹשִׁיעֵֽנוּ",
+   "file": "74 Hoshenu.mp3"
+  },
+  {
+   "title": "קַוֵּה אֶל ה",
+   "file": "75 Kavei.mp3"
+  },
+  {
+   "title": "עָלֵֽינוּ לְשַׁבֵּֽחַ",
+   "file": "17a עָלֵֽינוּ לְשַׁבֵּֽחַ.mp3"
+  },
+  {
+   "title": "אַל תִּירָא",
+   "file": "18 אל תירא.mp3"
+  }
+ ],
+ "mincha": [
+  {
+   "title": "וַיְדַבֵּר ה אֶל מֹשֶׁה",
+   "file": "14 Vayadaber.mp3"
+  },
+  {
+   "title": "אַתָּה הוּא ה  וַיֹּאמֶר ה אֶל מֹשֶׁה",
+   "file": "15 Atuh Hu.mp3"
+  },
+  {
+   "title": "תָּנוּ רַבָּנָן",
+   "file": "16 Tunuh Rabanon.mp3"
+  },
+  {
+   "title": "רַבָּן שִׁמְעוֹן בֶּן גַּמְלִיאֵל",
+   "file": "17 Rabon Shimon.mp3"
+  },
+  {
+   "title": "ה צְבָקוֹת",
+   "file": "18a Adonei Tzivos.mp3"
+  },
+  {
+   "title": "אָנָּא בְּכֹחַ",
+   "file": "19 Unun.mp3"
+  },
+  {
+   "title": "אַשְׁרֵי",
+   "file": "68 Ashrei.mp3"
+  },
+  {
+   "title": "שְׁמוֹנָה עֶשְרה",
+   "file": "summer.mp3"
+  },
+  {
+   "title": "אֱלֹקינוּ וֵאלֹקי אֲבוֹתֵינו",
+   "file": "64 Elokei V'Elokei Avosenu.mp3",
+   "in": "תחנון"
+  },
+  {
+   "title": "עָלֵֽינוּ לְשַׁבֵּֽחַ",
+   "file": "76 Olenu.mp3"
+  }
+ ],
+ "maariv": [
+  {
+   "title": "וְהוּא רַחוּם",
+   "file": "Maariv 01 V'hu Rachum.mp3"
+  },
+  {
+   "title": "יומָם יְצַוֶּה",
+   "file": "Maariv 02 Yomam Y'tzavwh.mp3"
+  },
+  {
+   "title": "אֲשֶׁר בִּדְבָרו",
+   "file": "Maariv 03 Asher Bidvaro.mp3"
+  },
+  {
+   "title": "אַהֲבַת עולָם",
+   "file": "Maariv 04 Ahavas Olam.mp3"
+  },
+  {
+   "title": "שְׁמַע יִשרָאֵל",
+   "file": "Maariv 05 Sh'ma.mp3"
+  },
+  {
+   "title": "וֶאֱמוּנָה כָּל זאת",
+   "file": "Maariv 06 Veemunah.mp3"
+  },
+  {
+   "title": "מִי כָמכָה",
+   "file": "Maariv 07 Mi Chamocha.mp3"
+  },
+  {
+   "title": "הַשְׁכִּיבֵנוּ",
+   "file": "Maariv 08 Hashkiveinu.mp3"
+  },
+  {
+   "title": "שְׁמוֹנָה עֶשְרה",
+   "file": "summer.mp3"
+  },
+  {
+   "title": "וִיהִי נועַם",
+   "file": "Maariv 10 Vihi Noam.mp3"
+  },
+  {
+   "title": "עָלֵֽינוּ לְשַׁבֵּֽחַ",
+   "file": "76 Olenu.mp3"
+  }
+ ],
+ "birkat-hamazon": [
+  {
+   "title": "עַל נַהֲרוֹת בָּבֶל",
+   "file": "Benching 01 al Naharos - Lamenatzeiach.mp3"
+  },
+  {
+   "title": "שִׁיר הַמַּעֲלוֹת",
+   "file": "Benching 02 Shir Hamaalos - Livnei Korach.mp3"
+  },
+  {
+   "title": "אֲבָרְכָה",
+   "file": "Benching 03 Avarcha.mp3"
+  },
+  {
+   "title": "זֶה חֵלֶק",
+   "file": "Benching 04 Zeh Cheilek.mp3"
+  },
+  {
+   "title": "הַזָּן אֶת הָעוֹלָם",
+   "file": "Benching 05 Baruch.mp3"
+  },
+  {
+   "title": "נוֹדֶה לְּךָ",
+   "file": "Benching 06 Nodeh.mp3"
+  },
+  {
+   "title": "רַחֶם",
+   "file": "Benching 07 Racheim.mp3"
+  },
+  {
+   "title": "בָּרוּךְ",
+   "file": "Benching 08 Baruch.mp3"
+  },
+  {
+   "title": "הָרַחֲמָן",
+   "file": "Benching 09 Harachaman.mp3"
+  },
+  {
+   "title": "הָרַחֲמָן",
+   "file": "Benching 10 Harachaman.mp3",
+   "match": "הָרַחֲמָן הוּא יְבָרֵךְ אֶת אָבִי"
+  },
+  {
+   "title": "מִמָּרוֹם",
+   "file": "Benching 11 Mimarom.mp3"
+  },
+  {
+   "title": "הָרַחֲמָן הוּא יְזַכֵּנוּ...מַגְדִּיל",
+   "file": "Benching 12 Harachaman - Magdil.mp3"
+  },
+  {
+   "title": "יְראוּ",
+   "file": "Benching 13 Y'ru.mp3"
+  }
+ ],
+ "beginners": [
+  {
+   "title": "בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו וְצִוָּנוּ עַל דִּבְרֵי תוֹרָה",
+   "file": "Brochos 8 צִוָּנוּ עַל דִּבְרֵי תוֹרָה.mp3"
+  },
+  {
+   "title": "בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם אֲשֶׁר בָּחַר בָּנוּ",
+   "file": "Brochos 9  אֲשֶׁר בָּחַר בָּנוּ.mp3",
+   "until": "לְהָנִיחַ תְּפִלִּין"
+  },
+  {
+   "title": "שְׁמַע יִשְׂרָאֵל",
+   "file": "51 Shema.mp3"
+  }
+ ]
+}
