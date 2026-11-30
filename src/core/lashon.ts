@@ -32,7 +32,7 @@ import { markStudied } from './habit';
 import { earn } from './coins';
 import { localToday } from './tanakh';
 import { syllables, TRANSLIT_WORDS, wordTranslit } from './lashonRead';
-import { codeOf, hasPrefix, type PForm } from './lashonForms';
+import { carriers, type PForm, type PVerse } from './lashonForms';
 import { LASHON_EVENT as EVENT, dayNo, readCourse, remember, writeCourse, type Answers, type CourseStore } from './lashonStore';
 
 /** Одно, что учим: буква или слово (фраза). */
@@ -71,6 +71,8 @@ export interface Verse {
   form?: string;
   /** «Формы»: приставки каждого слова стиха ('' — нет) */
   codes?: string[];
+  /** «Формы» → «Окончания»: окончания слов стиха ('' — нет) */
+  sfx?: string[];
 }
 /** «Составьте стих» — только короткие стихи */
 export const VERSE_MAX = 8;
@@ -400,12 +402,11 @@ function find(item: Item, always = false): Exercise | null {
 
 /** «Формы»: a verse with a word that carries this prefix — tap it */
 function findPrefix(item: Item, unit: Unit): Exercise | null {
-  const code = codeOf(item);
-  const vs = shuffle((unit.verses ?? []).filter((v) => v.codes?.some((c) => hasPrefix(c, code))));
-  const v = vs[0];
+  const vs = shuffle((unit.verses ?? []).filter((v) => carriers(v as PVerse, item).length));
+  const v = vs[0] as PVerse | undefined;
   if (!v?.codes) return null;
-  // the other prefixes of the unit must not be the only answer: a verse where the right words are not all the words
-  const right = v.codes.map((c, i) => (hasPrefix(c, code) ? i : -1)).filter((i) => i >= 0);
+  // the other forms of the unit must not be the only answer: a verse where the right words are not all the words
+  const right = carriers(v, item);
   return right.length < v.words.length ? { t: 'find', item, verse: v, right, prefix: true } : null;
 }
 

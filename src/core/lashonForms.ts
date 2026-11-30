@@ -9,12 +9,16 @@ import { root } from './tanakh';
 import { BOOKS } from './tanakhCycle';
 
 export type PrefixCode = 'c' | 'd' | 'b' | 'l' | 'm' | 'k' | 's' | 'cd' | 'cb' | 'cl' | 'cm' | 'ck';
+/** окончания-местоимения: лицо, род, число (как в разборе Open Scriptures) */
+export type SuffixCode = '1cs' | '2ms' | '2fs' | '3ms' | '3fs' | '1cp' | '2mp' | '2fp' | '3mp' | '3fp';
 
 /** a real form with prefixes: the word as it stands in the verse, its base (dictionary form), the base's translation */
 export interface PForm {
   he: string;
   /** how many letters in front are prefixes */
   pre: number;
+  /** how many letters at the end are the ending («Окончания») */
+  suf?: number;
   /** the base: its number (Strong), dictionary form and translation */
   n: string;
   base: string;
@@ -61,6 +65,61 @@ export const PREFIXES: { code: PrefixCode; he: string; tr: L; note: L }[] = [
   { code: 'ck', he: 'וּכְ', tr: T('«и как»', '“and like”', '„und wie“'), note: T('Две приставки: «и» и «как».', 'Two prefixes: “and” and “like”.', 'Zwei Vorsilben: „und“ und „wie“.') },
 ];
 
+/**
+ * «Окончания» (владелец, 29.11.2026: «продолжи работу над курсом»; следующая ступень линии «Формы»): буквы на конце слова —
+ * «мой, твой, его…». Слово перед окончанием часто меняется (בַּיִת → בֵּיתוֹ), поэтому — настоящие формы Пророков и Писаний.
+ */
+export const SUFFIXES: { code: SuffixCode; he: string; tr: L; note: L }[] = [
+  {
+    code: '1cs', he: '־י', tr: T('«мой, моя»', '“my”', '„mein“'),
+    note: T('Одна буква י на конце: בְּנִי «мой сын». У слова во множественном — ־ַי: יָמַי «мои дни».', 'One letter י at the end: בְּנִי “my son”. With a plural — ־ַי: יָמַי “my days”.', 'Ein Buchstabe י am Ende: בְּנִי „mein Sohn“. Bei der Mehrzahl — ־ַי: יָמַי „meine Tage“.'),
+  },
+  {
+    code: '2ms', he: '־ךָ', tr: T('«твой» (к мужчине)', '“your” (to a man)', '„dein“ (zu einem Mann)'),
+    note: T('Конечная ך с камацем: מַלְכְּךָ «твой царь»; у множественного — ־ֶיךָ: בָּנֶיךָ «твои сыновья».', 'Final ך with kamatz: מַלְכְּךָ “your king”; with a plural — ־ֶיךָ: בָּנֶיךָ “your sons”.', 'End-ך mit Kamaz: מַלְכְּךָ „dein König“; bei der Mehrzahl — ־ֶיךָ: בָּנֶיךָ „deine Söhne“.'),
+  },
+  {
+    code: '2fs', he: '־ךְ', tr: T('«твой» (к женщине)', '“your” (to a woman)', '„dein“ (zu einer Frau)'),
+    note: T('Та же ך, но без гласной под ней: בֵּיתֵךְ «твой дом» — так говорят женщине или городу, Циону.', 'The same ך, but with no vowel under it: בֵּיתֵךְ “your house” — said to a woman, or to a city, to Zion.', 'Dasselbe ך, aber ohne Vokal darunter: בֵּיתֵךְ „dein Haus“ — so spricht man zu einer Frau oder zu einer Stadt, zu Zion.'),
+  },
+  {
+    code: '3ms', he: '־וֹ', tr: T('«его»', '“his”', '„sein“'),
+    note: T('ו с холамом: בֵּיתוֹ «его дом»; у множественного — ־ָיו: בָּנָיו «его сыновья».', 'ו with cholam: בֵּיתוֹ “his house”; with a plural — ־ָיו: בָּנָיו “his sons”.', 'ו mit Cholam: בֵּיתוֹ „sein Haus“; bei der Mehrzahl — ־ָיו: בָּנָיו „seine Söhne“.'),
+  },
+  {
+    code: '3fs', he: '־הּ', tr: T('«её»', '“her”', '„ihr“'),
+    note: T('ה с точкой внутри (мапик) — она читается: אַרְצָהּ «её земля»; у множественного — ־ֶיהָ.', 'ה with a dot inside (mappik) — it is pronounced: אַרְצָהּ “her land”; with a plural — ־ֶיהָ.', 'ה mit Punkt darin (Mappik) — es wird gesprochen: אַרְצָהּ „ihr Land“; bei der Mehrzahl — ־ֶיהָ.'),
+  },
+  {
+    code: '1cp', he: '־נוּ', tr: T('«наш»', '“our”', '„unser“'),
+    note: T('Те же буквы, что в אֲנַחְנוּ «мы»: מַלְכֵּנוּ «наш царь», אֲבוֹתֵינוּ «наши отцы».', 'The same letters as in אֲנַחְנוּ “we”: מַלְכֵּנוּ “our king”, אֲבוֹתֵינוּ “our fathers”.', 'Dieselben Buchstaben wie in אֲנַחְנוּ „wir“: מַלְכֵּנוּ „unser König“, אֲבוֹתֵינוּ „unsere Väter“.'),
+  },
+  {
+    code: '2mp', he: '־כֶם', tr: T('«ваш»', '“your” (to many)', '„euer“'),
+    note: T('Как в אַתֶּם «вы»: אַרְצְכֶם «ваша земля», בְּנֵיכֶם «ваши сыновья».', 'Like אַתֶּם “you”: אַרְצְכֶם “your land”, בְּנֵיכֶם “your sons”.', 'Wie in אַתֶּם „ihr“: אַרְצְכֶם „euer Land“, בְּנֵיכֶם „eure Söhne“.'),
+  },
+  {
+    code: '2fp', he: '־כֶן', tr: T('«ваш» (к женщинам)', '“your” (to women)', '„euer“ (zu Frauen)'),
+    note: T('Редкое: так говорят нескольким женщинам.', 'Rare: said to several women.', 'Selten: so spricht man zu mehreren Frauen.'),
+  },
+  {
+    code: '3mp', he: '־ם / ־הֶם', tr: T('«их»', '“their”', '„ihr“ (von vielen)'),
+    note: T('בֵּיתָם «их дом»; у множественного — ־ֵיהֶם: בְּנֵיהֶם «их сыновья».', 'בֵּיתָם “their house”; with a plural — ־ֵיהֶם: בְּנֵיהֶם “their sons”.', 'בֵּיתָם „ihr Haus“; bei der Mehrzahl — ־ֵיהֶם: בְּנֵיהֶם „ihre Söhne“.'),
+  },
+  {
+    code: '3fp', he: '־ן / ־הֶן', tr: T('«их» (о женщинах)', '“their” (of women)', '„ihr“ (von Frauen)'),
+    note: T('Как ־ָם, но с конечной ן — о женщинах: בְּנֵיהֶן «их сыновья» (матерей).', 'Like ־ָם, but with final ן — of women: בְּנֵיהֶן “their sons” (of the mothers).', 'Wie ־ָם, aber mit End-ן — von Frauen: בְּנֵיהֶן „ihre Söhne“ (der Mütter).'),
+  },
+];
+/**
+ * the units of «Окончания»: my, your, his, her; our, your (many), their; to a woman and of women.
+ * ־כֶן (2fp) — not taught: two forms in the Prophets and Writings and not one short verse with it
+ */
+const SUFFIX_UNITS: SuffixCode[][] = [['1cs', '2ms', '3ms', '3fs'], ['1cp', '2mp', '3mp'], ['2fs', '3fp']];
+
+/** an item of «Окончания» (the key `sf:<code>`), not of «Приставки» */
+export const isSuffix = (it: Pick<Item, 'key'>) => it.key.startsWith('sf:');
+
 /** the units of the step «Приставки»: ו ה ב ל; מ כ ש; the pairs */
 const UNITS: PrefixCode[][] = [['c', 'd', 'b', 'l'], ['m', 'k', 's'], ['cd', 'cb', 'cl', 'cm', 'ck']];
 /** a prefix with fewer real forms than this is left out (ש — when the data is thin) */
@@ -68,8 +127,10 @@ const MIN_FORMS = 2;
 
 interface Raw {
   forms: Record<PrefixCode, [string, string][]>;
+  sforms?: Record<SuffixCode, [string, string, number][]>;
   words: Record<string, [string, string, string, string]>;
-  verses: [string, string, string[], string, string, string][];
+  /** the 7th — the endings of the words ('' — none) */
+  verses: [string, string, string[], string, string, string, string[]?][];
 }
 let raw: Promise<Raw | null> | null = null;
 export function loadForms(): Promise<Raw | null> {
@@ -84,6 +145,8 @@ const VERSE_TR = { ru: 3, en: 4, de: 5 } as const;
 /** a verse of the forms data: words, translation, place; `codes` — the prefixes of each word ('' — none) */
 export interface PVerse extends Verse {
   codes: string[];
+  /** the endings of the words ('' — none) */
+  sfx?: string[];
 }
 
 /** the units of «Приставки» built from the data, in the site's language */
@@ -91,10 +154,10 @@ export function formUnits(data: Raw, locale: Locale): Unit[] {
   const lang = locale === 'en' || locale === 'de' ? locale : 'ru';
   const formOf = (code: PrefixCode) =>
     (data.forms[code] ?? []).map(([he, n]): PForm => ({ he, pre: code.length, n, base: data.words[n][0], tr: data.words[n][LANG_AT[lang]] }));
-  const verses: PVerse[] = data.verses.map(([key, he, codes, ...tr]) => {
+  const verses: PVerse[] = data.verses.map(([key, he, codes, ru, en, de, sfx]) => {
     const [slug, cv] = key.split(' ');
     const book = BOOKS.find((b) => b.slug === slug);
-    return { words: he.split(' '), codes, tr: tr[VERSE_TR[lang] - 3], ref: `${book ? book.name[lang] : slug} ${lang === 'de' ? cv.replace(':', ',') : cv}` };
+    return { words: he.split(' '), codes, sfx, tr: [ru, en, de][VERSE_TR[lang] - 3], ref: `${book ? book.name[lang] : slug} ${lang === 'de' ? cv.replace(':', ',') : cv}` };
   });
   const items = PREFIXES.map((p): Item & { forms: PForm[] } => ({ key: `pf:${p.code}`, he: p.he, tr: p.tr[lang], note: p.note[lang], forms: formOf(p.code) })).filter(
     (it) => it.forms.length >= MIN_FORMS,
@@ -103,10 +166,29 @@ export function formUnits(data: Raw, locale: Locale): Unit[] {
     const its = codes.map((c) => items.find((it) => it.key === `pf:${c}`)).filter((x): x is (typeof items)[number] => !!x);
     return { id: `pf-${i + 1}`, track: 'forms', n: i + 1, items: its, size: its.length, pool: items, verses };
   }).filter((u) => u.items.length);
-  return units;
+  // «Окончания»: the same lesson kinds, on the endings
+  const sitems = SUFFIXES.map((x): Item & { forms: PForm[] } => ({
+    key: `sf:${x.code}`,
+    he: x.he,
+    tr: x.tr[lang],
+    note: x.note[lang],
+    forms: (data.sforms?.[x.code] ?? []).map(([he, n, suf]): PForm => ({ he, pre: 0, suf, n, base: data.words[n][0], tr: data.words[n][LANG_AT[lang]] })),
+  })).filter((it) => it.forms.length >= MIN_FORMS);
+  const sunits = SUFFIX_UNITS.map((codes, i): Unit => {
+    const its = codes.map((c) => sitems.find((it) => it.key === `sf:${c}`)).filter((x): x is (typeof sitems)[number] => !!x);
+    // its own part of the path (`stage`): open at once, not after «Приставки»
+    return { id: `sf-${i + 1}`, track: 'forms', n: i + 1, items: its, size: its.length, pool: sitems, verses, stage: 2 };
+  }).filter((u) => u.items.length >= 2);
+  return [...units, ...sunits];
 }
 
 /** the code of a prefix item ('pf:cd' → 'cd') */
 export const codeOf = (it: Item) => it.key.slice(3) as PrefixCode;
 /** a word of a verse carries this prefix: one letter — anywhere in its prefixes (וּבְ has a ב), a pair — the prefixes begin with it */
 export const hasPrefix = (codes: string, code: PrefixCode) => (code.length > 1 ? codes.startsWith(code) : codes.includes(code));
+/** the words of a verse that carry the item's prefix or ending (indexes) */
+export function carriers(v: PVerse, it: Item): number[] {
+  const code = it.key.slice(3);
+  const marks = isSuffix(it) ? v.sfx ?? [] : v.codes;
+  return marks.map((c, i) => (c && (isSuffix(it) ? c === code : hasPrefix(c, code as PrefixCode)) ? i : -1)).filter((i) => i >= 0);
+}

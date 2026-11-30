@@ -1,0 +1,246 @@
+{
+ "neviim": [
+  {
+   "ref": "joshua 21:21",
+   "q": {
+    "ru": "Какой город убежища получили сыны Кеґата от колена Эфраима?",
+    "en": "Which city of refuge did the Kohathites receive from the tribe of Ephraim?",
+    "de": "Welche Zufluchtsstadt bekamen die Söhne Kehats vom Stamm Efrajim?"
+   },
+   "o": [
+    {
+     "ru": "Шхем",
+     "en": "Shechem",
+     "de": "Schechem"
+    },
+    {
+     "ru": "Хеврон",
+     "en": "Hebron",
+     "de": "Chewron"
+    },
+    {
+     "ru": "Кедеш",
+     "en": "Kedesh",
+     "de": "Kedesch"
+    },
+    {
+     "ru": "Бецер",
+     "en": "Bezer",
+     "de": "Bezer"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 21:26",
+   "q": {
+    "ru": "Сколько всего городов было у остальных семей сынов Кеґата?",
+    "en": "How many towns in all did the remaining Kohathite clans have?",
+    "de": "Wie viele Städte hatten die übrigen Familien der Söhne Kehats insgesamt?"
+   },
+   "o": [
+    {
+     "ru": "Десять",
+     "en": "Ten",
+     "de": "Zehn"
+    },
+    {
+     "ru": "Четыре",
+     "en": "Four",
+     "de": "Vier"
+    },
+    {
+     "ru": "Тринадцать",
+     "en": "Thirteen",
+     "de": "Dreizehn"
+    },
+    {
+     "ru": "Двенадцать",
+     "en": "Twelve",
+     "de": "Zwölf"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 21:27",
+   "q": {
+    "ru": "Где находился город убежища Голан, который получили сыны Гершона?",
+    "en": "Where was Golan, the city of refuge given to the Gershonites?",
+    "de": "Wo lag Golan, die Zufluchtsstadt, die die Söhne Gerschons bekamen?"
+   },
+   "o": [
+    {
+     "ru": "В Башане",
+     "en": "In Bashan",
+     "de": "Im Baschan"
+    },
+    {
+     "ru": "В Гиладе",
+     "en": "In Gilead",
+     "de": "Im Gilad"
+    },
+    {
+     "ru": "В Галиле",
+     "en": "In Galilee",
+     "de": "Im Galil"
+    },
+    {
+     "ru": "На горе Эфраим",
+     "en": "In the hill country of Ephraim",
+     "de": "Im Bergland Efrajim"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 21:28",
+   "q": {
+    "ru": "От какого колена сыны Гершона получили Кишйон и Даврат?",
+    "en": "From which tribe did the Gershonites receive Kishion and Dobrath?",
+    "de": "Von welchem Stamm bekamen die Söhne Gerschons Kischjon und Dawrat?"
+   },
+   "o": [
+    {
+     "ru": "От Иссахара",
+     "en": "From Issachar",
+     "de": "Von Jissachar"
+    },
+    {
+     "ru": "От Дана",
+     "en": "From Dan",
+     "de": "Von Dan"
+    },
+    {
+     "ru": "От Эфраима",
+     "en": "From Ephraim",
+     "de": "Von Efrajim"
+    },
+    {
+     "ru": "От Звулуна",
+     "en": "From Zebulun",
+     "de": "Von Sewulun"
+    }
+   ]
+  }
+ ],
+ "ketuvim": [
+  {
+   "ref": "psalms 34:14",
+   "q": {
+    "ru": "От чего, по словам стиха, нужно беречь свой язык?",
+    "en": "From what does the verse say to guard your tongue?",
+    "de": "Wovor soll man nach dem Vers seine Zunge hüten?"
+   },
+   "o": [
+    {
+     "ru": "От зла",
+     "en": "From evil",
+     "de": "Vor Bösem"
+    },
+    {
+     "ru": "От пустых слов",
+     "en": "From idle words",
+     "de": "Vor leeren Worten"
+    },
+    {
+     "ru": "От молчания",
+     "en": "From silence",
+     "de": "Vor dem Schweigen"
+    },
+    {
+     "ru": "От громких слов",
+     "en": "From loud words",
+     "de": "Vor lauten Worten"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 34:15",
+   "q": {
+    "ru": "Чего, по словам стиха, нужно искать и за чем гнаться?",
+    "en": "What does the verse say to seek and pursue?",
+    "de": "Was soll man nach dem Vers suchen und ihm nachjagen?"
+   },
+   "o": [
+    {
+     "ru": "Мира",
+     "en": "Peace",
+     "de": "Frieden"
+    },
+    {
+     "ru": "Достатка",
+     "en": "Wealth",
+     "de": "Reichtum"
+    },
+    {
+     "ru": "Славы",
+     "en": "Honor",
+     "de": "Ehre"
+    },
+    {
+     "ru": "Мудрости",
+     "en": "Wisdom",
+     "de": "Weisheit"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 34:19",
+   "q": {
+    "ru": "К кому, по словам стиха, близок Г-сподь?",
+    "en": "To whom is the L-rd close, according to the verse?",
+    "de": "Wem ist der Ewige nach dem Vers nahe?"
+   },
+   "o": [
+    {
+     "ru": "К сокрушённым сердцем",
+     "en": "To the brokenhearted",
+     "de": "Denen, die gebrochenen Herzens sind"
+    },
+    {
+     "ru": "К знатным",
+     "en": "To the noble",
+     "de": "Den Vornehmen"
+    },
+    {
+     "ru": "К сильным",
+     "en": "To the mighty",
+     "de": "Den Starken"
+    },
+    {
+     "ru": "К гордым",
+     "en": "To the proud",
+     "de": "Den Stolzen"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 34:21",
+   "q": {
+    "ru": "Что сказано о костях праведника?",
+    "en": "What is said about the bones of the righteous man?",
+    "de": "Was wird über die Knochen des Gerechten gesagt?"
+   },
+   "o": [
+    {
+     "ru": "Ни одна из них не сломана",
+     "en": "Not one of them is broken",
+     "de": "Nicht einer von ihnen wird gebrochen"
+    },
+    {
+     "ru": "Сломана только одна",
+     "en": "Only one is broken",
+     "de": "Nur einer wird gebrochen"
+    },
+    {
+     "ru": "Они истлевают",
+     "en": "They waste away",
+     "de": "Sie zerfallen"
+    },
+    {
+     "ru": "Они дрожат",
+     "en": "They tremble",
+     "de": "Sie zittern"
+    }
+   ]
+  }
+ ]
+}

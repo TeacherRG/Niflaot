@@ -1,0 +1,246 @@
+{
+ "neviim": [
+  {
+   "ref": "joshua 21:32",
+   "q": {
+    "ru": "Какой город убежища сыны Гершона получили от колена Нафтали?",
+    "en": "Which city of refuge did the Gershonites receive from the tribe of Naphtali?",
+    "de": "Welche Zufluchtsstadt bekamen die Söhne Gerschons vom Stamm Naftali?"
+   },
+   "o": [
+    {
+     "ru": "Кедеш в Галиле",
+     "en": "Kedesh in Galilee",
+     "de": "Kedesch im Galil"
+    },
+    {
+     "ru": "Рамот в Гиладе",
+     "en": "Ramoth in Gilead",
+     "de": "Ramot im Gilad"
+    },
+    {
+     "ru": "Голан в Башане",
+     "en": "Golan in Bashan",
+     "de": "Golan im Baschan"
+    },
+    {
+     "ru": "Шхем",
+     "en": "Shechem",
+     "de": "Schechem"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 21:33",
+   "q": {
+    "ru": "Сколько всего городов было у сынов Гершона?",
+    "en": "How many towns in all did the Gershonites have?",
+    "de": "Wie viele Städte hatten die Söhne Gerschons insgesamt?"
+   },
+   "o": [
+    {
+     "ru": "Тринадцать",
+     "en": "Thirteen",
+     "de": "Dreizehn"
+    },
+    {
+     "ru": "Десять",
+     "en": "Ten",
+     "de": "Zehn"
+    },
+    {
+     "ru": "Двенадцать",
+     "en": "Twelve",
+     "de": "Zwölf"
+    },
+    {
+     "ru": "Четыре",
+     "en": "Four",
+     "de": "Vier"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 21:34",
+   "q": {
+    "ru": "От какого колена сыны Мерари получили Йокнеам и Карту?",
+    "en": "From which tribe did the Merarites receive Jokneam and Kartah?",
+    "de": "Von welchem Stamm bekamen die Söhne Meraris Jokneam und Karta?"
+   },
+   "o": [
+    {
+     "ru": "От Звулуна",
+     "en": "From Zebulun",
+     "de": "Von Sewulun"
+    },
+    {
+     "ru": "От Ашера",
+     "en": "From Asher",
+     "de": "Von Ascher"
+    },
+    {
+     "ru": "От Нафтали",
+     "en": "From Naphtali",
+     "de": "Von Naftali"
+    },
+    {
+     "ru": "От Гада",
+     "en": "From Gad",
+     "de": "Von Gad"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 21:38",
+   "q": {
+    "ru": "Какой город убежища был в уделе колена Гада?",
+    "en": "Which city of refuge was in the portion of the tribe of Gad?",
+    "de": "Welche Zufluchtsstadt lag im Erbe des Stammes Gad?"
+   },
+   "o": [
+    {
+     "ru": "Рамот в Гиладе",
+     "en": "Ramoth in Gilead",
+     "de": "Ramot im Gilad"
+    },
+    {
+     "ru": "Кедеш в Галиле",
+     "en": "Kedesh in Galilee",
+     "de": "Kedesch im Galil"
+    },
+    {
+     "ru": "Хешбон",
+     "en": "Heshbon",
+     "de": "Cheschbon"
+    },
+    {
+     "ru": "Маханаим",
+     "en": "Mahanaim",
+     "de": "Machanajim"
+    }
+   ]
+  }
+ ],
+ "ketuvim": [
+  {
+   "ref": "psalms 35:3",
+   "q": {
+    "ru": "Что Давид просит Г-спода сказать ему?",
+    "en": "What does David ask the L-rd to say to him?",
+    "de": "Was bittet David den Ewigen, zu ihm zu sagen?"
+   },
+   "o": [
+    {
+     "ru": "«Я — твоё спасение»",
+     "en": "“I am your deliverance”",
+     "de": "„Ich bin deine Rettung“"
+    },
+    {
+     "ru": "«Я — твой судья»",
+     "en": "“I am your judge”",
+     "de": "„Ich bin dein Richter“"
+    },
+    {
+     "ru": "«Я — твой царь»",
+     "en": "“I am your king”",
+     "de": "„Ich bin dein König“"
+    },
+    {
+     "ru": "«Я — твой пастырь»",
+     "en": "“I am your shepherd”",
+     "de": "„Ich bin dein Hirte“"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 35:5",
+   "q": {
+    "ru": "С чем Давид сравнивает своих врагов?",
+    "en": "To what does David compare his enemies?",
+    "de": "Womit vergleicht David seine Feinde?"
+   },
+   "o": [
+    {
+     "ru": "С мякиной на ветру",
+     "en": "With chaff in the wind",
+     "de": "Mit Spreu vor dem Wind"
+    },
+    {
+     "ru": "С камнями в реке",
+     "en": "With stones in a river",
+     "de": "Mit Steinen im Fluss"
+    },
+    {
+     "ru": "С тенью",
+     "en": "With a shadow",
+     "de": "Mit einem Schatten"
+    },
+    {
+     "ru": "С травой",
+     "en": "With grass",
+     "de": "Mit Gras"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 35:6",
+   "q": {
+    "ru": "Каким Давид просит сделать путь своих врагов?",
+    "en": "What does David ask that the path of his enemies be?",
+    "de": "Wie soll nach Davids Bitte der Weg seiner Feinde sein?"
+   },
+   "o": [
+    {
+     "ru": "Тёмным и скользким",
+     "en": "Dark and slippery",
+     "de": "Finster und glatt"
+    },
+    {
+     "ru": "Длинным и трудным",
+     "en": "Long and hard",
+     "de": "Lang und schwer"
+    },
+    {
+     "ru": "Узким и крутым",
+     "en": "Narrow and steep",
+     "de": "Eng und steil"
+    },
+    {
+     "ru": "Пустым и сухим",
+     "en": "Empty and dry",
+     "de": "Leer und trocken"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 35:7",
+   "q": {
+    "ru": "Что враги, по словам Давида, сделали без причины?",
+    "en": "What, according to David, did his enemies do without cause?",
+    "de": "Was haben die Feinde nach Davids Worten ohne Grund getan?"
+   },
+   "o": [
+    {
+     "ru": "Спрятали сеть и выкопали яму",
+     "en": "Hid a net and dug a pit",
+     "de": "Ein Netz versteckt und eine Grube gegraben"
+    },
+    {
+     "ru": "Сожгли его дом",
+     "en": "Burned his house",
+     "de": "Sein Haus verbrannt"
+    },
+    {
+     "ru": "Украли его стадо",
+     "en": "Stole his flock",
+     "de": "Seine Herde gestohlen"
+    },
+    {
+     "ru": "Разрушили его город",
+     "en": "Destroyed his city",
+     "de": "Seine Stadt zerstört"
+    }
+   ]
+  }
+ ]
+}

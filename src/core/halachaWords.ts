@@ -12,8 +12,8 @@ export const HALACHA_KEY = 'niflaot:halacha-words';
 const EVENT = 'niflaot:words';
 const PREFIX = 'h:';
 
-/** {key: [vocalized headword, translation]} */
-export type Lexicon = Record<string, [string, string]>;
+/** {key: [vocalized headword, translation, 1 — the word is in Tanakh in some form]} */
+export type Lexicon = Record<string, [string, string, 1?]>;
 let lex: Promise<Lexicon> | undefined;
 export const loadLexicon = () =>
   (lex ??= fetch(`${root()}rambam/words/lexicon-ru.json`)

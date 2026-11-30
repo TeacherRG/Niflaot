@@ -567,6 +567,16 @@ SOURCES = {
     'deut-4-35': ('Deuteronomy', 4, 35, 35),
     'rambam-yesodei-1-1': rambam(MT_YESODEI, 'Основы Торы', 'Foundations of the Torah', 'Grundlagen der Tora', 'Mishneh Torah, Foundations of the Torah', 1, 1, MT_KINGS_DE),
     'rambam-yesodei-1-4': rambam(MT_YESODEI, 'Основы Торы', 'Foundations of the Torah', 'Grundlagen der Tora', 'Mishneh Torah, Foundations of the Torah', 1, 4, MT_KINGS_DE),
+    # Бааль ґа-Турим · Ваешев (урок №11)
+    'gen-37-1': ('Genesis', 37, 1, 2),
+    'gen-37-3': ('Genesis', 37, 3, 4),
+    'gen-37-14': ('Genesis', 37, 14, 14),
+    'gen-38-14': ('Genesis', 38, 14, 14),
+    'gen-38-25': ('Genesis', 38, 25, 25),
+    'gen-38-29': ('Genesis', 38, 29, 29),
+    'gen-39-4': ('Genesis', 39, 4, 4),
+    **{f'bht-{c}-{v}': bht(c, v) for c, v in [(38, 29), (39, 4)]},
+    **{f'bht-{c}-{v}-{k + 1}': bht_one(c, v, k) for c, v, k in [(37, 1, 2), (37, 2, 0), (37, 2, 1), (37, 3, 1), (37, 3, 2), (37, 3, 3), (37, 3, 4), (37, 3, 5), (37, 4, 0), (37, 4, 1), (37, 14, 2), (38, 14, 0), (38, 25, 1)]},
 }
 
 # «Бааль ґа-Турим по дням» (src/core/turimDaily.ts): the verse of every Baal HaTurim comment, one verse each — `torah-<ch>-<v>`,
@@ -608,6 +618,7 @@ CUTS = {
     'bht-25-27': [('<b> יושב אוהלים</b> עולה ת"י שכך שרתה שכינה באהל: יעקב', '… <b>יעקב</b>'), (' ובגימטריא [וירחך] לא יאסף', '')],
     'bht-18-19': [('אשר יצוה בגימטריא תורה ובגימטריא ברית', 'אשר יצוה … בגימטריא ברית')],
     'bht-33-4': [(' דור חרבות שני"ו בגימטריא עשו:', ' …')],
+    'bht-37-2-1': [('<b>דבתם רעה</b> בגימטריא שהם אכלו באבר מן החי. דבתם.', '… <b>דבתם</b>')],
 }
 
 # Chapter headings of an English edition that sit inside the quoted paragraph (Friedlander's PdRE 33) are cut

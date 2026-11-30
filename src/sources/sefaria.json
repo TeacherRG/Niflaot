@@ -19785,6 +19785,800 @@
    }
   }
  },
+ "gen-37-1": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Берешит 37:1–2",
+   "en": "Genesis 37:1–2",
+   "de": "Bereschit 37,1–2"
+  },
+  "ref": "Genesis 37:1-2",
+  "url": "https://www.sefaria.org/Genesis_37.1-2",
+  "he": [
+   "וישב יעקב בארץ מגורי אביו בארץ כנען",
+   "אלה תלדות יעקב יוסף בן שבע עשרה שנה היה רעה את אחיו בצאן והוא נער את בני בלהה ואת בני זלפה נשי אביו ויבא יוסף את דבתם רעה אל אביהם"
+  ],
+  "en": [
+   "And Jacob dwelt in the land of his father’s sojournings, in the land of Canaan.",
+   "These are the generations of Jacob. Joseph, being seventeen years old, was feeding the flock with his brethren, being still a lad even with the sons of Bilhah, and with the sons of Zilpah, his father’s wives; and Joseph brought evil report of them unto their father."
+  ],
+  "ru": [
+   "И поселился Йааков в стране, где жил его отец, — в стране Кенаан.",
+   "Вот порождения Йаакова. Йосефу было семнадцать лет; он пас мелкий скот вместе со своими братьями, прислуживая сыновьям Бильхи и Зилпы, жен его отца, и он доносил о них дурное отцу."
+  ],
+  "de": [
+   "Jaakob ließ sich im Lande des Aufenthaltes seines Vaters, im Lande Kenaan, häuslich nieder.",
+   "Dies sind die Nachkommen Jaakobs: Josef, im Alter von siebzehn Jahren, war als Hirte mit seinen Brüdern bei den Schafen, als Jüngling aber war er mit den Söhnen Bilhas und mit den Söhnen Silpas, der Frauen seines Vaters, und Josef brachte ihr Gerede böse zu dem Vater."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Text Only",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "gen-37-3": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Берешит 37:3–4",
+   "en": "Genesis 37:3–4",
+   "de": "Bereschit 37,3–4"
+  },
+  "ref": "Genesis 37:3-4",
+  "url": "https://www.sefaria.org/Genesis_37.3-4",
+  "he": [
+   "וישראל אהב את יוסף מכל בניו כי בן זקנים הוא לו ועשה לו כתנת פסים",
+   "ויראו אחיו כי אתו אהב אביהם מכל אחיו וישנאו אתו ולא יכלו דברו לשלם"
+  ],
+  "en": [
+   "Now Israel loved Joseph more than all his children, because he was the son of his old age; and he made him a coat of many colours.",
+   "And when his brethren saw that their father loved him more than all his brethren, they hated him, and could not speak peaceably unto him."
+  ],
+  "ru": [
+   "А Йисраэль любил Йосефа больше всех сыновей, потому что был то сын его старости, и сделал ему разноцветную одежду.",
+   "И увидели братья, что отец любит его больше всех братьев, и возненавидели его, и не могли с ним мирно разговаривать."
+  ],
+  "de": [
+   "Jisrael aber liebte Josef mehr als alle seine Söhne, denn er war ihm ein Sohn des Alters; und er pflegte ihm einen verbrämten Rock zu machen.",
+   "Als die Brüder sahen, daß gerade ihn ihr Vater mehr als alle seine Brüder liebte, da haßten sie ihn, und sie konnten mit ihm nicht zum Frieden sprechen."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Text Only",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "gen-37-14": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Берешит 37:14",
+   "en": "Genesis 37:14",
+   "de": "Bereschit 37,14"
+  },
+  "ref": "Genesis 37:14",
+  "url": "https://www.sefaria.org/Genesis_37.14",
+  "he": [
+   "ויאמר לו לך נא ראה את שלום אחיך ואת שלום הצאן והשבני דבר וישלחהו מעמק חברון ויבא שכמה"
+  ],
+  "en": [
+   "And he said to him: ‘Go now, see whether it is well with thy brethren, and well with the flock; and bring me back word.’ So he sent him out of the vale of Hebron, and he came to Shechem."
+  ],
+  "ru": [
+   "И сказал ему (Йааков): Иди, взгляни, все ли в порядке у братьев и все ли в порядке со скотом, и принеси мне от них весточку. И отправил его из Хевронской долины, и пришел (Йосеф) в Шехем."
+  ],
+  "de": [
+   "Gehe doch, sagte er ihm darauf, siehe nach dem Wohlbefinden deiner Brüder und dem Wohlbefinden der Schafe, und bringe mir Antwort. So schickte er ihn aus dem Tale Chebrons, und er kam nach Schechem."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Text Only",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "gen-38-14": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Берешит 38:14",
+   "en": "Genesis 38:14",
+   "de": "Bereschit 38,14"
+  },
+  "ref": "Genesis 38:14",
+  "url": "https://www.sefaria.org/Genesis_38.14",
+  "he": [
+   "ותסר בגדי אלמנותה מעליה ותכס בצעיף ותתעלף ותשב בפתח עינים אשר על דרך תמנתה כי ראתה כי גדל שלה והוא לא נתנה לו לאשה"
+  ],
+  "en": [
+   "And she put off from her the garments of her widowhood, and covered herself with her veil, and wrapped herself, and sat in the entrance of Enaim, which is by the way to Timnah; for she saw that Shelah was grown up, and she was not given unto him to wife."
+  ],
+  "ru": [
+   "И сняла она одежду вдовы, и закрыла (лицо) покрывалом, и укуталась, и уселась у входа в Энайим, что по дороге в Тимну, ибо увидела она, что Шела вырос, а ее в жены ему не отдали."
+  ],
+  "de": [
+   "Da legte sie ihre Witwenkleider ab, bedeckte sich mit einem Schleier und verhüllte sich, und setzte sich an eine offene Aussicht, welche am Wege nach Timna lag; denn sie hatte gesehen, Schela war groß geworden und sie war ihm nicht zur Frau gegeben worden."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Text Only",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "gen-38-25": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Берешит 38:25",
+   "en": "Genesis 38:25",
+   "de": "Bereschit 38,25"
+  },
+  "ref": "Genesis 38:25",
+  "url": "https://www.sefaria.org/Genesis_38.25",
+  "he": [
+   "הוא מוצאת והיא שלחה אל חמיה לאמר לאיש אשר אלה לו אנכי הרה ותאמר הכר נא למי החתמת והפתילים והמטה האלה"
+  ],
+  "en": [
+   "When she was brought forth, she sent to her father-in-law, saying: ‘By the man, whose these are, am I with child’; and she said: ‘Discern, I pray thee, whose are these, the signet, and the cords, and the staff.’"
+  ],
+  "ru": [
+   "Когда ее выводили, она послала к своему свекру сказать: Я беременна от того, кому это принадлежит. И сказала: Признай, чья это печать, шнур и посох."
+  ],
+  "de": [
+   "Sie ward hinausgeführt — sie hatte aber zu ihrem Schwiegervater geschickt: Dem Manne, dem diese gehören, habe ich empfangen! Sie ließ ihm sagen: Erkenne doch, wem diese, das Siegel und die Schnüre und der Stab, gehören!"
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Text Only",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "gen-38-29": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Берешит 38:29",
+   "en": "Genesis 38:29",
+   "de": "Bereschit 38,29"
+  },
+  "ref": "Genesis 38:29",
+  "url": "https://www.sefaria.org/Genesis_38.29",
+  "he": [
+   "ויהי כמשיב ידו והנה יצא אחיו ותאמר מה פרצת עליך פרץ ויקרא שמו פרץ"
+  ],
+  "en": [
+   "And it came to pass, as he drew back his hand, that, behold his brother came out; and she said: ‘Wherefore hast thou made a breach for thyself?’ Therefore his name was called Perez."
+  ],
+  "ru": [
+   "Но он тут же втянул руку назад, и вышел брат его, и сказала (Тамар): Как прорвался ты напролом! И назвала его Перец."
+  ],
+  "de": [
+   "Kaum aber wollte er seine Hand zurückziehen, war sein Bruder herausgekommen, da sprach sie: Was hast du deinetwegen für eine Bahn gebrochen! Er nannte ihn Perez."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Text Only",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "gen-39-4": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Берешит 39:4",
+   "en": "Genesis 39:4",
+   "de": "Bereschit 39,4"
+  },
+  "ref": "Genesis 39:4",
+  "url": "https://www.sefaria.org/Genesis_39.4",
+  "he": [
+   "וימצא יוסף חן בעיניו וישרת אתו ויפקדהו על ביתו וכל יש לו נתן בידו"
+  ],
+  "en": [
+   "And Joseph found favour in his sight, and he ministered unto him. And he appointed him overseer over his house, and all that he had he put into his hand."
+  ],
+  "ru": [
+   "И снискал Йосеф милость в очах его, и сделал (тот) его своим слугой, и назначил его (начальником) над своим домом, и все, что у него было, дал ему в руки."
+  ],
+  "de": [
+   "Da fand Josef Gunst in seinen Augen, so daß er ihn selbst bedienen mußte, und endlich setzte er ihn über sein Haus, und gab alles, was er hatte, in seine Hand."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Text Only",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "bht-38-29": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Берешит 38:29",
+   "en": "Ba'al HaTurim, Genesis 38:29",
+   "de": "Baal HaTurim, Bereschit 38,29"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Genesis 38:29",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Genesis_38.29",
+  "he": [
+   "<b>מה פרצת</b> רמז שהמלך פורץ גדר לעשות לו דרך ואין ממחין בידו. פרץ בא\"ת ב\"ש עולה י\"ד והוא בגימטריא דוד:"
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  }
+ },
+ "bht-39-4": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Берешит 39:4",
+   "en": "Ba'al HaTurim, Genesis 39:4",
+   "de": "Baal HaTurim, Bereschit 39,4"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Genesis 39:4",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Genesis_39.4",
+  "he": [
+   "<b>וכל יש לו נתן בידו</b> ס\"ת לשונו מלמד שבא גבריאל ולמד לו שבעים לשון ולכך הצליח בידו:"
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  }
+ },
+ "bht-37-1-3": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Берешит 37:1",
+   "en": "Ba'al HaTurim, Genesis 37:1",
+   "de": "Baal HaTurim, Bereschit 37,1"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Genesis 37:1:3",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Genesis_37.1.3",
+  "he": [
+   "<b> מגורי אביו</b> בגימטריא זה חברון:"
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  }
+ },
+ "bht-37-2-1": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Берешит 37:2",
+   "en": "Ba'al HaTurim, Genesis 37:2",
+   "de": "Baal HaTurim, Bereschit 37,2"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Genesis 37:2:1",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Genesis_37.2.1",
+  "he": [
+   "… <b>דבתם</b> בגימטריא מות מלמד שלשון הרע הורג ג':"
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  }
+ },
+ "bht-37-2-2": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Берешит 37:2",
+   "en": "Ba'al HaTurim, Genesis 37:2",
+   "de": "Baal HaTurim, Bereschit 37,2"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Genesis 37:2:2",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Genesis_37.2.2",
+  "he": [
+   "<b> נער</b> בגימטריא שוטה זה שאמר הכתוב ומוציא דבה הוא כסיל:"
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  }
+ },
+ "bht-37-3-2": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Берешит 37:3",
+   "en": "Ba'al HaTurim, Genesis 37:3",
+   "de": "Baal HaTurim, Bereschit 37,3"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Genesis 37:3:2",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Genesis_37.3.2",
+  "he": [
+   "<b> בן זקנים הוא לו</b> ס\"ת אמון שמסר לו סתרי תורה שנאמר בה ואהיה אצלו אמון ואהיה שעשועים:"
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  }
+ },
+ "bht-37-3-3": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Берешит 37:3",
+   "en": "Ba'al HaTurim, Genesis 37:3",
+   "de": "Baal HaTurim, Bereschit 37,3"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Genesis 37:3:3",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Genesis_37.3.3",
+  "he": [
+   "<b> זקנים</b> בגימטריא עולה ר\"ז שמסר לו רזי תורה ובגימטריא זר על שם עטרת זקנים בני בנים:"
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  }
+ },
+ "bht-37-3-4": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Берешит 37:3",
+   "en": "Ba'al HaTurim, Genesis 37:3",
+   "de": "Baal HaTurim, Bereschit 37,3"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Genesis 37:3:4",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Genesis_37.3.4",
+  "he": [
+   "<b> זקנים</b> נוטריקון זרעים קדשים נשים ישועות מועד:"
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  }
+ },
+ "bht-37-3-5": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Берешит 37:3",
+   "en": "Ba'al HaTurim, Genesis 37:3",
+   "de": "Baal HaTurim, Bereschit 37,3"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Genesis 37:3:5",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Genesis_37.3.5",
+  "he": [
+   "<b> פסים</b> נוטריקון פוטיפר סוחרים ישמעאלים מדינים:"
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  }
+ },
+ "bht-37-3-6": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Берешит 37:3",
+   "en": "Ba'al HaTurim, Genesis 37:3",
+   "de": "Baal HaTurim, Bereschit 37,3"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Genesis 37:3:6",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Genesis_37.3.6",
+  "he": [
+   "<b> פסים</b> עולה כגימטריא קץ רמז לו שעל ידו ירדו למצרים וישתעבדו בניו והקב\"ה יחסר מנין קץ מן השיעבוד ורמז לו שימסור לו הקץ ורמז שימלוך פ' שנים ממנין סי\"ם שהוא מנין שנותיו. ד\"א פסים לשון פסו תמו שעל ידו מת קודם לאחיו. פסים שגרם פיוסים בינו לבין אחיו. פסים בגימטריא פס יד לו:"
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  }
+ },
+ "bht-37-4-1": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Берешит 37:4",
+   "en": "Ba'al HaTurim, Genesis 37:4",
+   "de": "Baal HaTurim, Bereschit 37,4"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Genesis 37:4:1",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Genesis_37.4.1",
+  "he": [
+   "<b>אותו אהב אביהם מכל אחיו</b> בגימטריא שגלה סוד לו בלבד ולא להם:"
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  }
+ },
+ "bht-37-4-2": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Берешит 37:4",
+   "en": "Ba'al HaTurim, Genesis 37:4",
+   "de": "Baal HaTurim, Bereschit 37,4"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Genesis 37:4:2",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Genesis_37.4.2",
+  "he": [
+   "<b> לשלם</b> חסר ו' עולה ת' שגרם לת' של שיעבוד. ד\"א קרי כאן לשלם ששלמו לו גמולו:"
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  }
+ },
+ "bht-37-14-3": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Берешит 37:14",
+   "en": "Ba'al HaTurim, Genesis 37:14",
+   "de": "Baal HaTurim, Bereschit 37,14"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Genesis 37:14:3",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Genesis_37.14.3",
+  "he": [
+   "<b> עמק</b> בגימטריא רד\"ו שעל ידי זה נשתעבדו רד\"ו שנים. וליוהו עד חברון אמר לו אבא חזור בך. אמר לו כתיב ידינו לא שפכה את הדם הזה שלא פטרנוהו בלא לויה ובזה נפטר ממנו ומתוך כך זכרו והיינו דכתיב וירא את העגלות אשר שלח יוסף. וזהו שאמרו אל יפטר אדם מחבירו אלא מתוך דברי תורה שמתוך כך זוכרהו:"
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  }
+ },
+ "bht-38-14-1": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Берешит 38:14",
+   "en": "Ba'al HaTurim, Genesis 38:14",
+   "de": "Baal HaTurim, Bereschit 38,14"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Genesis 38:14:1",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Genesis_38.14.1",
+  "he": [
+   "<b>בפתח עינים אשר</b> ס\"ת רמ\"ח כמנין אברהם שאמרה יהי רצון שאזקק לזדע אברהם:"
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  }
+ },
+ "bht-38-25-2": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Берешит 38:25",
+   "en": "Ba'al HaTurim, Genesis 38:25",
+   "de": "Baal HaTurim, Bereschit 38,25"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Genesis 38:25:2",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Genesis_38.25.2",
+  "he": [
+   "<b> הכר נא למי החותמת</b> ס\"ת תירא שאמרה לו תירא את השם ותודה:"
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  }
+ },
  "torah-26-20-22": {
   "kind": {
    "ru": "Тора",
@@ -25777,6 +26571,438 @@
   ],
   "de": [
    "Übrig blieb Jaakob allein, da rang jemand mit ihm, bis der Morgen heraufzog."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "torah-38-29": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Берешит 38:29",
+   "en": "Genesis 38:29",
+   "de": "Bereschit 38,29"
+  },
+  "ref": "Genesis 38:29",
+  "url": "https://www.sefaria.org/Genesis_38.29",
+  "he": [
+   "וַיְהִי כְּמֵשִׁיב יָדוֹ וְהִנֵּה יָצָא אָחִיו וַתֹּאמֶר מַה־פָּרַצְתָּ עָלֶיךָ פָּרֶץ וַיִּקְרָא שְׁמוֹ פָּרֶץ׃"
+  ],
+  "en": [
+   "And it came to pass, as he drew back his hand, that, behold his brother came out; and she said: ‘Wherefore hast thou made a breach for thyself?’ Therefore his name was called Perez."
+  ],
+  "ru": [
+   "Но он тут же втянул руку назад, и вышел брат его, и сказала (Тамар): Как прорвался ты напролом! И назвала его Перец."
+  ],
+  "de": [
+   "Kaum aber wollte er seine Hand zurückziehen, war sein Bruder herausgekommen, da sprach sie: Was hast du deinetwegen für eine Bahn gebrochen! Er nannte ihn Perez."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "torah-39-4": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Берешит 39:4",
+   "en": "Genesis 39:4",
+   "de": "Bereschit 39,4"
+  },
+  "ref": "Genesis 39:4",
+  "url": "https://www.sefaria.org/Genesis_39.4",
+  "he": [
+   "וַיִּמְצָא יוֹסֵף חֵן בְּעֵינָיו וַיְשָׁרֶת אֹתוֹ וַיַּפְקִדֵהוּ עַל־בֵּיתוֹ וְכָל־יֶשׁ־לוֹ נָתַן בְּיָדוֹ׃"
+  ],
+  "en": [
+   "And Joseph found favour in his sight, and he ministered unto him. And he appointed him overseer over his house, and all that he had he put into his hand."
+  ],
+  "ru": [
+   "И снискал Йосеф милость в очах его, и сделал (тот) его своим слугой, и назначил его (начальником) над своим домом, и все, что у него было, дал ему в руки."
+  ],
+  "de": [
+   "Da fand Josef Gunst in seinen Augen, so daß er ihn selbst bedienen mußte, und endlich setzte er ihn über sein Haus, und gab alles, was er hatte, in seine Hand."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "torah-37-1": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Берешит 37:1",
+   "en": "Genesis 37:1",
+   "de": "Bereschit 37,1"
+  },
+  "ref": "Genesis 37:1",
+  "url": "https://www.sefaria.org/Genesis_37.1",
+  "he": [
+   "וַיֵּשֶׁב יַעֲקֹב בְּאֶרֶץ מְגוּרֵי אָבִיו בְּאֶרֶץ כְּנָעַן׃"
+  ],
+  "en": [
+   "And Jacob dwelt in the land of his father’s sojournings, in the land of Canaan."
+  ],
+  "ru": [
+   "И поселился Йааков в стране, где жил его отец, — в стране Кенаан."
+  ],
+  "de": [
+   "Jaakob ließ sich im Lande des Aufenthaltes seines Vaters, im Lande Kenaan, häuslich nieder."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "torah-37-2": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Берешит 37:2",
+   "en": "Genesis 37:2",
+   "de": "Bereschit 37,2"
+  },
+  "ref": "Genesis 37:2",
+  "url": "https://www.sefaria.org/Genesis_37.2",
+  "he": [
+   "אֵלֶּה תֹּלְדוֹת יַעֲקֹב יוֹסֵף בֶּן־שְׁבַע־עֶשְׂרֵה שָׁנָה הָיָה רֹעֶה אֶת־אֶחָיו בַּצֹּאן וְהוּא נַעַר אֶת־בְּנֵי בִלְהָה וְאֶת־בְּנֵי זִלְפָּה נְשֵׁי אָבִיו וַיָּבֵא יוֹסֵף אֶת־דִּבָּתָם רָעָה אֶל־אֲבִיהֶם׃"
+  ],
+  "en": [
+   "These are the generations of Jacob. Joseph, being seventeen years old, was feeding the flock with his brethren, being still a lad even with the sons of Bilhah, and with the sons of Zilpah, his father’s wives; and Joseph brought evil report of them unto their father."
+  ],
+  "ru": [
+   "Вот порождения Йаакова. Йосефу было семнадцать лет; он пас мелкий скот вместе со своими братьями, прислуживая сыновьям Бильхи и Зилпы, жен его отца, и он доносил о них дурное отцу."
+  ],
+  "de": [
+   "Dies sind die Nachkommen Jaakobs: Josef, im Alter von siebzehn Jahren, war als Hirte mit seinen Brüdern bei den Schafen, als Jüngling aber war er mit den Söhnen Bilhas und mit den Söhnen Silpas, der Frauen seines Vaters, und Josef brachte ihr Gerede böse zu dem Vater."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "torah-37-3": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Берешит 37:3",
+   "en": "Genesis 37:3",
+   "de": "Bereschit 37,3"
+  },
+  "ref": "Genesis 37:3",
+  "url": "https://www.sefaria.org/Genesis_37.3",
+  "he": [
+   "וְיִשְׂרָאֵל אָהַב אֶת־יוֹסֵף מִכָּל־בָּנָיו כִּי־בֶן־זְקֻנִים הוּא לוֹ וְעָשָׂה לוֹ כְּתֹנֶת פַּסִּים׃"
+  ],
+  "en": [
+   "Now Israel loved Joseph more than all his children, because he was the son of his old age; and he made him a coat of many colours."
+  ],
+  "ru": [
+   "А Йисраэль любил Йосефа больше всех сыновей, потому что был то сын его старости, и сделал ему разноцветную одежду."
+  ],
+  "de": [
+   "Jisrael aber liebte Josef mehr als alle seine Söhne, denn er war ihm ein Sohn des Alters; und er pflegte ihm einen verbrämten Rock zu machen."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "torah-37-4": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Берешит 37:4",
+   "en": "Genesis 37:4",
+   "de": "Bereschit 37,4"
+  },
+  "ref": "Genesis 37:4",
+  "url": "https://www.sefaria.org/Genesis_37.4",
+  "he": [
+   "וַיִּרְאוּ אֶחָיו כִּי־אֹתוֹ אָהַב אֲבִיהֶם מִכָּל־אֶחָיו וַיִּשְׂנְאוּ אֹתוֹ וְלֹא יָכְלוּ דַּבְּרוֹ לְשָׁלֹם׃"
+  ],
+  "en": [
+   "And when his brethren saw that their father loved him more than all his brethren, they hated him, and could not speak peaceably unto him."
+  ],
+  "ru": [
+   "И увидели братья, что отец любит его больше всех братьев, и возненавидели его, и не могли с ним мирно разговаривать."
+  ],
+  "de": [
+   "Als die Brüder sahen, daß gerade ihn ihr Vater mehr als alle seine Brüder liebte, da haßten sie ihn, und sie konnten mit ihm nicht zum Frieden sprechen."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "torah-37-14": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Берешит 37:14",
+   "en": "Genesis 37:14",
+   "de": "Bereschit 37,14"
+  },
+  "ref": "Genesis 37:14",
+  "url": "https://www.sefaria.org/Genesis_37.14",
+  "he": [
+   "וַיֹּאמֶר לוֹ לֶךְ־נָא רְאֵה אֶת־שְׁלוֹם אַחֶיךָ וְאֶת־שְׁלוֹם הַצֹּאן וַהֲשִׁבֵנִי דָּבָר וַיִּשְׁלָחֵהוּ מֵעֵמֶק חֶבְרוֹן וַיָּבֹא שְׁכֶמָה׃"
+  ],
+  "en": [
+   "And he said to him: ‘Go now, see whether it is well with thy brethren, and well with the flock; and bring me back word.’ So he sent him out of the vale of Hebron, and he came to Shechem."
+  ],
+  "ru": [
+   "И сказал ему (Йааков): Иди, взгляни, все ли в порядке у братьев и все ли в порядке со скотом, и принеси мне от них весточку. И отправил его из Хевронской долины, и пришел (Йосеф) в Шехем."
+  ],
+  "de": [
+   "Gehe doch, sagte er ihm darauf, siehe nach dem Wohlbefinden deiner Brüder und dem Wohlbefinden der Schafe, und bringe mir Antwort. So schickte er ihn aus dem Tale Chebrons, und er kam nach Schechem."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "torah-38-14": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Берешит 38:14",
+   "en": "Genesis 38:14",
+   "de": "Bereschit 38,14"
+  },
+  "ref": "Genesis 38:14",
+  "url": "https://www.sefaria.org/Genesis_38.14",
+  "he": [
+   "וַתָּסַר בִּגְדֵי אַלְמְנוּתָהּ מֵעָלֶיהָ וַתְּכַס בַּצָּעִיף וַתִּתְעַלָּף וַתֵּשֶׁב בְּפֶתַח עֵינַיִם אֲשֶׁר עַל־דֶּרֶךְ תִּמְנָתָה כִּי רָאֲתָה כִּי־גָדַל שֵׁלָה וְהִוא לֹא־נִתְּנָה לוֹ לְאִשָּׁה׃"
+  ],
+  "en": [
+   "And she put off from her the garments of her widowhood, and covered herself with her veil, and wrapped herself, and sat in the entrance of Enaim, which is by the way to Timnah; for she saw that Shelah was grown up, and she was not given unto him to wife."
+  ],
+  "ru": [
+   "И сняла она одежду вдовы, и закрыла (лицо) покрывалом, и укуталась, и уселась у входа в Энайим, что по дороге в Тимну, ибо увидела она, что Шела вырос, а ее в жены ему не отдали."
+  ],
+  "de": [
+   "Da legte sie ihre Witwenkleider ab, bedeckte sich mit einem Schleier und verhüllte sich, und setzte sich an eine offene Aussicht, welche am Wege nach Timna lag; denn sie hatte gesehen, Schela war groß geworden und sie war ihm nicht zur Frau gegeben worden."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "torah-38-25": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Берешит 38:25",
+   "en": "Genesis 38:25",
+   "de": "Bereschit 38,25"
+  },
+  "ref": "Genesis 38:25",
+  "url": "https://www.sefaria.org/Genesis_38.25",
+  "he": [
+   "הִוא מוּצֵאת וְהִיא שָׁלְחָה אֶל־חָמִיהָ לֵאמֹר לְאִישׁ אֲשֶׁר־אֵלֶּה לּוֹ אָנֹכִי הָרָה וַתֹּאמֶר הַכֶּר־נָא לְמִי הַחֹתֶמֶת וְהַפְּתִילִים וְהַמַּטֶּה הָאֵלֶּה׃"
+  ],
+  "en": [
+   "When she was brought forth, she sent to her father-in-law, saying: ‘By the man, whose these are, am I with child’; and she said: ‘Discern, I pray thee, whose are these, the signet, and the cords, and the staff.’"
+  ],
+  "ru": [
+   "Когда ее выводили, она послала к своему свекру сказать: Я беременна от того, кому это принадлежит. И сказала: Признай, чья это печать, шнур и посох."
+  ],
+  "de": [
+   "Sie ward hinausgeführt — sie hatte aber zu ihrem Schwiegervater geschickt: Dem Manne, dem diese gehören, habe ich empfangen! Sie ließ ihm sagen: Erkenne doch, wem diese, das Siegel und die Schnüre und der Stab, gehören!"
   ],
   "versions": {
    "he": {

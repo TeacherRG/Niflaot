@@ -1,0 +1,226 @@
+{
+ "neviim": [
+  {
+   "ref": "joshua 20:3",
+   "q": {
+    "ru": "Кто может убежать в город-убежище?",
+    "en": "Who may flee to a city of refuge?",
+    "de": "Wer darf in eine Zufluchtsstadt fliehen?"
+   },
+   "o": [
+    {
+     "ru": "Тот, кто убил человека по ошибке",
+     "en": "One who killed a person by mistake",
+     "de": "Wer einen Menschen aus Versehen getötet hat"
+    },
+    {
+     "ru": "Тот, кто украл",
+     "en": "One who stole",
+     "de": "Wer gestohlen hat"
+    },
+    {
+     "ru": "Тот, кто убил намеренно",
+     "en": "One who killed on purpose",
+     "de": "Wer mit Absicht getötet hat"
+    },
+    {
+     "ru": "Любой должник",
+     "en": "Any debtor",
+     "de": "Jeder Schuldner"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 20:4",
+   "q": {
+    "ru": "Где беглец излагает своё дело старейшинам?",
+    "en": "Where does the fugitive plead his case before the elders?",
+    "de": "Wo trägt der Flüchtling den Ältesten seine Sache vor?"
+   },
+   "o": [
+    {
+     "ru": "У входа в городские ворота",
+     "en": "At the entrance to the city gate",
+     "de": "Am Eingang des Stadttores"
+    },
+    {
+     "ru": "В Шатре Откровения",
+     "en": "In the Tent of Meeting",
+     "de": "Im Zelt der Begegnung"
+    },
+    {
+     "ru": "В доме коэна",
+     "en": "In the priest's house",
+     "de": "Im Haus des Kohen"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 20:6",
+   "q": {
+    "ru": "До какого времени убийца остаётся в городе-убежище?",
+    "en": "Until when does the manslayer remain in the city of refuge?",
+    "de": "Bis wann bleibt der Totschläger in der Zufluchtsstadt?"
+   },
+   "o": [
+    {
+     "ru": "До смерти первосвященника",
+     "en": "Until the death of the high priest",
+     "de": "Bis zum Tod des Kohen Gadol"
+    },
+    {
+     "ru": "Семь лет",
+     "en": "Seven years",
+     "de": "Sieben Jahre"
+    },
+    {
+     "ru": "До смерти Йеґошуа",
+     "en": "Until the death of Joshua",
+     "de": "Bis zum Tod Jehoschuas"
+    },
+    {
+     "ru": "До следующего Песаха",
+     "en": "Until the next Pesach",
+     "de": "Bis zum nächsten Pessach"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 20:7",
+   "q": {
+    "ru": "Какой город-убежище назначили на горе Йеґуды?",
+    "en": "Which city of refuge was set aside in the hill country of Judah?",
+    "de": "Welche Zufluchtsstadt wurde im Gebirge Jehuda bestimmt?"
+   },
+   "o": [
+    {
+     "ru": "Кирьят-Арбу — это Хеврон",
+     "en": "Kiriath-arba, that is, Hebron",
+     "de": "Kirjat-Arba – das ist Chewron"
+    },
+    {
+     "ru": "Шхем",
+     "en": "Shechem",
+     "de": "Schechem"
+    },
+    {
+     "ru": "Кедеш",
+     "en": "Kedesh",
+     "de": "Kedesch"
+    },
+    {
+     "ru": "Бецер",
+     "en": "Bezer",
+     "de": "Bezer"
+    }
+   ]
+  }
+ ],
+ "ketuvim": [
+  {
+   "ref": "psalms 33:9",
+   "q": {
+    "ru": "Что было, когда Г-сподь сказал?",
+    "en": "What happened when the L-rd spoke?",
+    "de": "Was geschah, als der Ewige sprach?"
+   },
+   "o": [
+    {
+     "ru": "Так и стало",
+     "en": "It was",
+     "de": "Es geschah"
+    },
+    {
+     "ru": "Ничего не изменилось",
+     "en": "Nothing changed",
+     "de": "Nichts änderte sich"
+    },
+    {
+     "ru": "Народы возмутились",
+     "en": "The nations rebelled",
+     "de": "Die Völker lehnten sich auf"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 33:12",
+   "q": {
+    "ru": "Какой народ назван счастливым?",
+    "en": "Which nation is called happy?",
+    "de": "Welches Volk wird glücklich genannt?"
+   },
+   "o": [
+    {
+     "ru": "Народ, чей Б-г — Г-сподь",
+     "en": "The nation whose G-d is the L-rd",
+     "de": "Das Volk, dessen G-tt der Ewige ist"
+    },
+    {
+     "ru": "Самый многочисленный народ",
+     "en": "The most numerous nation",
+     "de": "Das zahlreichste Volk"
+    },
+    {
+     "ru": "Народ с большим войском",
+     "en": "The nation with a large army",
+     "de": "Das Volk mit einem großen Heer"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 33:13",
+   "q": {
+    "ru": "Откуда Г-сподь смотрит на всех сынов человеческих?",
+    "en": "From where does the L-rd look down on all mankind?",
+    "de": "Von wo blickt der Ewige auf alle Menschenkinder?"
+   },
+   "o": [
+    {
+     "ru": "С небес",
+     "en": "From heaven",
+     "de": "Vom Himmel"
+    },
+    {
+     "ru": "С горы Цион",
+     "en": "From Mount Zion",
+     "de": "Vom Berg Zion"
+    },
+    {
+     "ru": "Из моря",
+     "en": "From the sea",
+     "de": "Aus dem Meer"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 33:16",
+   "q": {
+    "ru": "Чем, по стиху, не спасается царь?",
+    "en": "According to the verse, by what is a king not delivered?",
+    "de": "Wodurch wird ein König nach dem Vers nicht gerettet?"
+   },
+   "o": [
+    {
+     "ru": "Многочисленным войском",
+     "en": "By a large force",
+     "de": "Durch ein großes Heer"
+    },
+    {
+     "ru": "Молитвой",
+     "en": "By prayer",
+     "de": "Durch Gebet"
+    },
+    {
+     "ru": "Правосудием",
+     "en": "By justice",
+     "de": "Durch Recht"
+    },
+    {
+     "ru": "Милостью Г-спода",
+     "en": "By the L-rd's kindness",
+     "de": "Durch die Güte des Ewigen"
+    }
+   ]
+  }
+ ]
+}

@@ -29,7 +29,8 @@ const errors: string[] = [];
 // every word of the dictionary — in the Tanakh dictionary («Мои слова») or in «Слова ґалахи» with its general meaning
 const lexicon: Record<string, [string, string]> = read('words/lexicon-ru.json') ?? {};
 for (const [k, e] of Object.entries(dict as Record<string, string[]>)) {
-  if (!e[2]) errors.push(`word ${k}: neither in the Tanakh dictionary nor in «Слова ґалахи» (lexicon-ru.txt)`);
+  // '' — a fragment of a verse reference «(א», «כא)», or a word without vowels: translated where it stands, not a dictionary word
+  if (!e[2] && e[2] !== '') errors.push(`word ${k}: neither in the Tanakh dictionary nor in «Слова ґалахи» (lexicon-ru.txt)`);
   else if (e[2].startsWith('h:') && !lexicon[e[2].slice(2)]?.[1]) errors.push(`word ${k}: «Слова ґалахи» has no ${e[2]}`);
 }
 const terms: { t: Record<string, [string, string]>; w: Record<string, string> } = read('words/terms-ru.json') ?? { t: {}, w: {} };
