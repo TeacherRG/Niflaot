@@ -214,11 +214,11 @@ for (const locale of ['ru', 'en', 'de'] as const) {
   if (withTr.some((x) => /[\u0590-\u05FF]/.test(x.translit!))) err(`слова Танаха ${locale}: в чтении — иврит`);
   if (tl.slice(TRANSLIT_WORDS).some((x) => x.translit)) err(`слова Танаха ${locale}: чтение дальше ${TRANSLIT_WORDS}-го слова`);
 
-  // «Чтение»: огласовки (2), слоги (5), слова по слогам (3) — у каждого элемента чтение / название
+  // «Чтение»: огласовки (2), слоги (4), слова по слогам (4 — после каждого юнита слогов) — у каждого элемента чтение / название
   const nk = vowelUnits(locale);
   const sy = syllableUnits(locale);
   const rw = readWordUnits(dict, locale);
-  if (nk.length !== 2 || sy.length !== 5 || rw.length !== 3) err(`чтение ${locale}: юнитов ${nk.length} + ${sy.length} + ${rw.length}`);
+  if (nk.length !== 2 || sy.length !== 4 || rw.length !== 4) err(`чтение ${locale}: юнитов ${nk.length} + ${sy.length} + ${rw.length}`);
   for (const it of [...nk, ...sy, ...rw].flatMap((u) => u.items)) if (!it.tr || /[\u0590-\u05FF]/.test(it.tr)) err(`чтение ${locale}: ${it.he} — нет чтения «${it.tr}»`);
   for (const it of nk.flatMap((u) => u.items)) if (!it.sound || !it.examples) err(`чтение ${locale}: огласовка ${it.he} — без звука или примеров`);
   for (const it of rw.flatMap((u) => u.items)) {

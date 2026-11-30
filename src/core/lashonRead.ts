@@ -2,9 +2,10 @@
  * «Святой язык» — часть «Чтение» (`track: 'read'`), между «Буквами» и словами (отзыв ученика, 10.11.2026: «после букв сразу
  * слова, а читать их не учат; уроков на огласовки нет»):
  *  - «Огласовки» — 2 юнита (`nk-1`: а, э, и; `nk-2`: о, у, шва и хатафы): знак под буквой א, его название и звук;
- *  - «Слоги» — 5 юнитов (`sy-N`): буква + огласовка (בָּ — ба), урок — одна буква с пятью огласовками;
- *  - «Читаем слова» — 3 юнита (`rw-N`): частые слова Танаха из 2–3 слогов — как читается, найти слово по чтению,
- *    собрать слово из слогов (`syllables`).
+ *  - «Слоги» — 4 юнита (`sy-N`): буква + огласовка (בָּ — ба), урок — две буквы с пятью огласовками; последний юнит — буквы,
+ *    которые звучат как уже пройденные;
+ *  - «Читаем слова» — после каждого юнита слогов (`rw-N`): 6 частых слов Танаха только из пройденных букв — как читается,
+ *    найти слово по чтению, собрать слово из слогов (`syllables`).
  * Чтение — `readHebrew` (src/core/translit.ts: современное чтение, ru — ґ, х; en — как chabad.org; de — как de.chabad.org).
  * У элемента части: `tr` — название знака / чтение слога или слова, `sound` — звук знака, `mean` — перевод слова.
  */
@@ -91,26 +92,42 @@ export function vowelUnits(locale: Locale): Unit[] {
 
 // ——— слоги ———
 
-/** буквы юнитов слогов: א — просто огласовка; с точкой (дагеш) и без — разные звуки (בּ — б, ב — в) */
+/**
+ * буквы юнитов слогов (владелец, 30.11.2026: «слоги короче, слова раньше»): урок — две буквы с пятью огласовками;
+ * сначала буквы со своим звуком, последним — буквы, которые звучат так же, как уже пройденные («пишутся по-разному,
+ * звучат одинаково»: ט = ת, ק = כּ, ח = כ, שׂ = ס, ע = א, ו = ב). С точкой (дагеш) и без — разные звуки (בּ — б, ב — в).
+ */
 const SY_UNITS = [
-  ['א', 'בּ', 'מ', 'ל'],
-  ['שׁ', 'ד', 'נ', 'ר', 'ת'],
-  ['ג', 'ק', 'ס', 'ז', 'ט'],
-  ['כּ', 'פּ', 'ה', 'י', 'צ'],
-  ['ב', 'כ', 'פ', 'ח', 'שׂ', 'ע'],
+  ['א', 'בּ', 'מ', 'ל', 'ד', 'נ'],
+  ['שׁ', 'ר', 'ת', 'ג', 'ס', 'ז'],
+  ['ה', 'י', 'צ', 'כּ', 'פּ', 'ב', 'כ', 'פ'],
+  ['ט', 'ק', 'ח', 'שׂ', 'ע', 'ו'],
 ];
+/** буква последнего юнита → буква с тем же звуком */
+const TWIN: Record<string, string> = { ט: 'ת', ק: 'כּ', ח: 'כ', שׂ: 'ס', ע: 'א', ו: 'ב' };
+const TWIN_NOTE: Record<Locale, (x: string) => string> = {
+  ru: (x) => `Звучит так же, как ${x}, — только пишется по-другому.`,
+  en: (x) => `Sounds the same as ${x} — only written differently.`,
+  de: (x) => `Klingt genauso wie ${x} — wird nur anders geschrieben.`,
+};
 /** пять звуков: камац, цере, хирик, холам, кубуц */
 const SY_MARKS = ['ָ', 'ֵ', 'ִ', 'ֹ', 'ֻ'];
+/** слогов в уроке — две буквы */
+export const SY_SIZE = 10;
 
 export function syllableUnits(locale: Locale): Unit[] {
-  const units = SY_UNITS.map((ls) => ls.flatMap((c) => SY_MARKS.map((m): Item => ({ key: `sy:${c}${m}`, he: c + m, tr: readHebrew(c + m, lang(locale)) }))));
+  const units = SY_UNITS.map((ls) =>
+    ls.flatMap((c) =>
+      SY_MARKS.map((m): Item => ({ key: `sy:${c}${m}`, he: c + m, tr: readHebrew(c + m, lang(locale)), ...(TWIN[c] ? { note: TWIN_NOTE[locale](TWIN[c] + m) } : {}) })),
+    ),
+  );
   const all = units.flat();
-  return units.map((items, i) => ({ id: `sy-${i + 1}`, track: 'read', n: i + 1, items, size: 5, pool: all }));
+  return units.map((items, i) => ({ id: `sy-${i + 1}`, track: 'read', n: i + 1, items, size: SY_SIZE, pool: all }));
 }
 
 // ——— слова из слогов ———
 
-const POINT = /[ֱ-ׇֻ]/; // огласовка (не шва, не дагеш, не точки ש)
+const POINT = /[ֱ-ׇֻ]/; // огласовка (не шва, не дагеш, не точки ש)
 const isVowelCluster = (c: string) => POINT.test(c) || /^וּ$/.test(c);
 /**
  * Слоги слова: буква с огласовкой начинает слог; буква без огласовки (и с шва в конце слога) закрывает его; шва в начале
@@ -138,11 +155,22 @@ export function syllables(he: string): string[] {
   return out.map((x) => x.c.join(''));
 }
 
-/** «Читаем слова»: 3 юнита по 12 — сначала слова из двух слогов, потом из трёх; по частоте */
-export const RW_UNITS = 3;
-export const RW_SIZE = 12;
+/**
+ * «Читаем слова» — после каждого юнита слогов (владелец, 30.11.2026: «слова раньше»): `RW_SIZE` частых слов Танаха,
+ * в которых только уже пройденные буквы (конечные — как обычные; дагеш различаем только у בּ כּ פּ), по частоте.
+ */
+export const RW_UNITS = SY_UNITS.length;
+export const RW_SIZE = 6;
 /** Имена и слова, которые читаются не по буквам (כָּל — коль, Имена) */
 const RW_SKIP = new Set(['430', '3068', '410', '136', '3605', '3478', '3063']);
+const FINAL_BASE: Record<string, string> = { ך: 'כ', ם: 'מ', ן: 'נ', ף: 'פ', ץ: 'צ' };
+/** буква кластера, как в юнитах слогов: конечная — обычная, дагеш — только у ב כ פ, у ש — точка */
+const letterOf = (c: string) => {
+  let l = FINAL_BASE[c[0]] ?? c[0];
+  if ('בכפ'.includes(l) && c.includes('\u05BC')) l += '\u05BC';
+  if (l === 'ש') l += c.includes('\u05C2') ? '\u05C2' : '\u05C1';
+  return l;
+};
 export function readWordUnits(dict: Dict, locale: Locale): Unit[] {
   const ok = dict.words
     .filter((w) => dict.tr[w.id] && !RW_SKIP.has(w.id) && !w.aram && !notInTanakh(w) && /^[א-תְ-ּׁׂ]+$/.test(headOf(w)))
@@ -151,19 +179,35 @@ export function readWordUnits(dict: Dict, locale: Locale): Unit[] {
       return { w: { ...w, he }, syl: syllables(he), read: readHebrew(he, lang(locale)) };
     })
     // a «furtive» patach at the end (רוּחַ — ruach) is read before its letter: not a word to build by syllables
-    .filter((x) => x.read && x.syl.every((s) => /[ֱ-ֻ]|וּ/.test(s)) && !/[חעה]ּ?ַ$/.test(x.w.he))
+    .filter((x) => x.read && x.syl.length >= 2 && x.syl.length <= 3 && x.syl.every((s) => /[ֱ-ֻ]|וּ/.test(s)) && !/[חעה]ּ?ַ$/.test(x.w.he))
     // one reading — one word (עַיִן and אַיִן are both «ayin»)
     .filter((x, i, a) => a.findIndex((y) => y.read === x.read) === i);
-  const two = ok.filter((x) => x.syl.length === 2);
-  const three = ok.filter((x) => x.syl.length === 3);
-  const take = [...two.slice(0, RW_SIZE * 2), ...three.slice(0, RW_SIZE)];
-  const items = take.map(({ w, read }): Item => ({ key: `rw:${w.id}`, he: w.he, tr: read, mean: dict.tr[w.id] }));
-  const units: Unit[] = [];
-  for (let g = 0; g < RW_UNITS; g++) {
-    const list = items.slice(g * RW_SIZE, (g + 1) * RW_SIZE);
-    if (list.length) units.push({ id: `rw-${g + 1}`, track: 'read', n: g + 1, items: list, size: 4, pool: items });
-  }
-  return units;
+  const learnt = new Set<string>();
+  const used = new Set<string>();
+  const groups = SY_UNITS.map((ls) => {
+    ls.forEach((c) => learnt.add(c));
+    const take = ok.filter((x) => !used.has(x.w.id) && (x.w.he.match(/[\u05D0-\u05EA][\u0591-\u05C7]*/g) ?? []).every((c) => learnt.has(letterOf(c)))).slice(0, RW_SIZE);
+    take.forEach((x) => used.add(x.w.id));
+    return take.map(({ w, read }): Item => ({ key: `rw:${w.id}`, he: w.he, tr: read, mean: dict.tr[w.id] }));
+  });
+  const pool = groups.flat();
+  return groups.flatMap((items, g) => (items.length ? [{ id: `rw-${g + 1}`, track: 'read' as const, n: g + 1, items, size: 3, pool }] : []));
+}
+
+/**
+ * «Буквы»: на карточке буквы — сразу слог с ней (владелец, 30.11.2026: «огласовки вместе с буквами»: בּ — бет, בָּ — ба).
+ * Камац; у ב כ פ — с точкой, у ש — шин; у конечных слога нет.
+ */
+export function letterSyllable(c: string, locale: Locale): [string, string] | undefined {
+  if ('ךםןףץ'.includes(c)) return undefined;
+  const he = ('בכפ'.includes(c) ? c + '\u05BC' : c === 'ש' ? c + '\u05C1' : c) + '\u05B8';
+  const read = readHebrew(he, lang(locale));
+  return read ? [he, read] : undefined;
+}
+
+/** слоги и слова вперемешку: юнит слогов, за ним — слова из его букв */
+export function syllablesAndWords(sy: Unit[], rw: Unit[]): Unit[] {
+  return sy.flatMap((u) => [u, ...rw.filter((w) => w.n === u.n)]);
 }
 
 /** вид юнита части «Чтение» — по его элементам (`nk:`, `sy:`, `rw:`), так и у урока «Трудные» */

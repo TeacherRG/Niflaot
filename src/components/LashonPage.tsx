@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { AddCourse } from './AddCourse';
 import { Sheet } from './ui';
 import { useI18n } from '../i18n';
@@ -13,7 +13,7 @@ import { canVibe, celebrate, feedback, setSound as saveSound, setVibe as saveVib
 import { memoImages } from '../core/memo';
 import { FINALS, letterName } from '../core/letterNames';
 import { answerWord, torahWords, useStars } from '../core/torahWords';
-import { readKind, readWordUnits, syllableUnits, syllables, vowelUnits } from '../core/lashonRead';
+import { readKind, readWordUnits, syllableUnits, syllables, syllablesAndWords, vowelUnits } from '../core/lashonRead';
 import { type Dict, exampleOf, inDeck, loadDict, loadExamples, markKnown, markLearn, readWordStore, reviewFromCourse, useWordStore, type WordLang } from '../core/words';
 import { NoTanakh } from './NoTanakh';
 import { formUnits, isSuffix, loadForms, type PForm } from '../core/lashonForms';
@@ -131,7 +131,7 @@ export function LashonPage() {
   const vowels = useMemo(() => vowelUnits(locale), [locale]);
   const syls = useMemo(() => syllableUnits(locale), [locale]);
   // «Чтение»: the vowel points, the syllables, the words read by syllables — not for a player who reads Hebrew
-  const read = useMemo(() => (reads ? [] : [...vowels, ...syls, ...readWords]), [reads, vowels, syls, readWords]);
+  const read = useMemo(() => (reads ? [] : [...vowels, ...syllablesAndWords(syls, readWords)]), [reads, vowels, syls, readWords]);
   const words = adults ? tanakh ?? [] : torah;
   // «Формы» → «Приставки»: real forms of the Prophets and Writings (public/lashon/forms.json, loaded apart)
   const [forms, setForms] = useState<Unit[]>([]);
@@ -334,15 +334,16 @@ export function LashonPage() {
             <h2 className="tw-h2">
               {t('ln.read')} <small>{t('ln.readSub')}</small>
             </h2>
-            {(['nk', 'sy', 'rw'] as const).map((k) => {
-              const list = read.filter((u) => readKind(u) === k);
+            {/* the vowel points; then the syllables, each unit followed by the words of its letters (owner, 30.11.2026) */}
+            {(['nk', 'sy'] as const).map((k) => {
+              const list = read.filter((u) => (k === 'nk' ? readKind(u) === 'nk' : readKind(u) !== 'nk'));
               return list.length ? (
                 <div key={k} className="ln-stage">
                   <h3>
                     {t(`ln.${k}H`)} <small>{t(`ln.${k}Sub`)}</small>
                   </h3>
                   {/* «Трудные» — of one kind: the signs, the syllables or the words */}
-                  {weak(list)}
+                  {k === 'nk' ? weak(list) : (['sy', 'rw'] as const).map((r) => <Fragment key={r}>{weak(list.filter((u) => readKind(u) === r))}</Fragment>)}
                   {path(list)}
                 </div>
               ) : null;
@@ -972,6 +973,15 @@ function Intro({ item, letter, read }: { item: Item; letter: boolean; read?: Rea
       {letter && (
         <p className="ln-intro-meta">
           {t('ln.soundIs', { s: item.sound ?? '' })}
+        </p>
+      )}
+      {/* the letter with a vowel at once: בָּ — ба */}
+      {letter && item.examples && (
+        <p className="ln-intro-meta">
+          <span className="he" lang="he">
+            {item.examples[0]}
+          </span>{' '}
+          — {item.examples[1]}
         </p>
       )}
       {item.root && (

@@ -31,7 +31,7 @@ import { ALEPH_BET, FINAL_FORMS, FINALS, LOOKALIKES, letterName, letterSound } f
 import { markStudied } from './habit';
 import { earn } from './coins';
 import { localToday } from './tanakh';
-import { syllables, TRANSLIT_WORDS, wordTranslit } from './lashonRead';
+import { letterSyllable, syllables, TRANSLIT_WORDS, wordTranslit } from './lashonRead';
 import { carriers, type PForm, type PVerse } from './lashonForms';
 import { LASHON_EVENT as EVENT, dayNo, readCourse, remember, writeCourse, type Answers, type CourseStore } from './lashonStore';
 
@@ -173,7 +173,10 @@ const shuffle = <T,>(xs: T[]) => {
 
 /** two units: א–כ and ל–ת with the final forms; a lesson — 5–6 new letters */
 const ABC_UNITS = [[...'אבגדהוזחטיכ'], [...'למנסעפצקרשת', ...FINAL_FORMS]];
-const letterItem = (c: string, locale: Locale): Item => ({ key: c, he: c, tr: letterName(c, locale), value: VALUES[c], sound: letterSound(c, locale) });
+const letterItem = (c: string, locale: Locale): Item => {
+  const syl = letterSyllable(c, locale);
+  return { key: c, he: c, tr: letterName(c, locale), value: VALUES[c], sound: letterSound(c, locale), ...(syl ? { examples: syl } : {}) };
+};
 
 export function abcUnits(locale: Locale): Unit[] {
   const all = [...ALEPH_BET, ...FINAL_FORMS].map((c) => letterItem(c, locale));
@@ -517,7 +520,8 @@ function drill(unit: Unit, level: number): Exercise[] {
   const kind = unit.track === 'read' ? unit.items[0]?.key.slice(0, 2) : '';
   if (level <= 1) {
     items.forEach((it, i) => {
-      out.push({ t: 'intro', item: it }, pick(it, unit, 'tr'));
+      // syllables: two letters a lesson (10 cards) — a question after every second card, else the lesson is too long
+      out.push({ t: 'intro', item: it }, kind === 'sy' && i % 2 === 0 ? null : pick(it, unit, 'tr'));
       // the card shows the dictionary form, the verse — the word as it stands there: find it (owner, 28.11.2026)
       if (!abc) out.push(find(it));
       if (kind === 'rw' && i % 2) out.push(build(it, unit));
