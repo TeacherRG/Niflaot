@@ -1,8 +1,9 @@
 import '@fontsource/frank-ruhl-libre/400.css';
 import { useKeepAwake } from '../core/keepAwake';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { loadView, saveView, stripTaamim, type GlossLang, type View } from '../core/reading';
+import { loadView, saveView, stripTaamim, type View } from '../core/reading';
 import { translitSiddurToken, type TrLang as TranslitLang } from '../core/tehillimTranslit';
+import { GLOSS, glossFor, glossWord, hasGloss, normalizeGlossWord } from '../core/siddurGloss';
 import { markStudied } from '../core/habit';
 import type { Prayer } from '../core/siddur';
 import { todaysConds } from '../core/siddurDay';
@@ -228,7 +229,7 @@ interface LineProps {
   onTap: (i: number) => void;
   translate?: boolean;
   glossary?: Record<string, string>;
-  /** язык пословного перевода (атрибут lang строки) */
+  /** язык пословного перевода (атрибут lang) */
   glossLang?: string;
 }
 
@@ -236,32 +237,10 @@ interface LineProps {
  * Строка молитвы. Иврит — справа налево; с транслитом — слово крупно и под ним иврит (или наоборот, `trBig` — классом страницы),
  * направление строки — по выбору (`trDir`). Нажатие на слово — подсветка с него, прочитанные — бледнее.
  */
-const normalizeGlossWord = (x: string) => x.normalize('NFD').replace(/[\u0591-\u05C7]/g, '').replace(/[־]/g, '');
-
-/**
- * Пословный перевод: по языку — файл и разделы молитвы, где он есть. Ключ словаря — слово без огласовок (слова через макаф — одно);
- * ключ «слово следующее» — значение слова перед этим следующим (אל תשיבנו — «nicht», а не «G-tt»). Немецкий — утренние благословения,
- * Минха и Маарив; украинский — Минха, Маарив и Биркат ґа-мазон (владелец, 30.11.2026).
- */
-const GLOSS: Record<GlossLang, Partial<Record<Prayer, { url: string; sections?: string[] }>>> = {
-  de: {
-    shacharit: { url: '/reading/siddur/morning-blessings-de.json', sections: ['Shacharit/Morning Blessings'] },
-    mincha: { url: '/reading/siddur/mincha-de.json' },
-    maariv: { url: '/reading/siddur/maariv-de.json' },
-  },
-  uk: {
-    mincha: { url: '/reading/siddur/mincha-uk.json' },
-    maariv: { url: '/reading/siddur/maariv-uk.json' },
-    'birkat-hamazon': { url: '/reading/siddur/birkat-hamazon-uk.json' },
-  },
-};
-const glossFor = (lang: View['glossLang'], prayer: Prayer) => (lang === 'none' ? undefined : GLOSS[lang][prayer]);
-const glossOf = (glossary: Record<string, string>, words: Word[], k: number) => {
-  const w = normalizeGlossWord(words[k].he);
-  const next = words[k + 1];
-  return (next && glossary[`${w} ${normalizeGlossWord(next.he)}`]) ?? glossary[w] ?? '…';
-};
-
+/** словарь раздела без перевода */
+const EMPTY: Record<string, string> = {};
+const glossOf = (glossary: Record<string, string>, words: Word[], k: number) =>
+  glossWord(glossary, words.map((w) => w.he), k) ?? '…';
 
 /**
  * Пометки сидура: когда говорят вставку (зимой, в пост, в Рош ходеш…) и номер благословения Амиды. Только пояснение —
@@ -280,12 +259,14 @@ function Notes({ keys }: { keys: string[] }) {
   );
 }
 
-const PrayerLine = memo(function PrayerLine({ line, tr, lang, pron, taamim, dir, active, past, onTap, translate = false, glossary = {}, glossLang }: LineProps) {
+const PrayerLine = memo(function PrayerLine({ line, tr, lang, pron, taamim, dir, active, past, onTap, translate = false, glossary = {}, glossLang = 'de' }: LineProps) {
   const he = (x: string) => (taamim ? x : stripTaamim(x));
   const trs = useMemo(
     () => (tr === 'he' ? [] : line.words.map((w) => (w.start ? cap : (x: string) => x)(translitSiddurToken(stripTaamim(w.he), lang, pron)))),
     [line, tr, lang, pron],
   );
+  const gap = (k: number) => (k === line.words.length - 1 ? line.words[k].gap.replace(/:$/, '.') : line.words[k].gap);
+  const gloss = (w: Word, k: number) => (w.big ? cap : (x: string) => x)(glossOf(glossary, line.words, k));
   const cls = (w: Word) => `rd-w${w.big ? ' sd-big' : ''}${w.i === active ? ' rd-on' : past || (active >= 0 && w.i < active) ? ' rd-past' : ''}`;
   if (tr === 'he' && !translate)
     return (
@@ -305,20 +286,33 @@ const PrayerLine = memo(function PrayerLine({ line, tr, lang, pron, taamim, dir,
       </div>
     );
   return (
-    <div className={`shacharit-line shacharit-duo${tr === 'tr' ? ' shacharit-tr' : ''}`} dir={dir} lang={translate && glossLang ? glossLang : lang}>
+    <div className={`shacharit-line shacharit-duo${tr === 'tr' ? ' shacharit-tr' : ''}`} dir={dir} lang={lang}>
       {line.words.map((w, k) => (
         <span key={w.i}>
           {w.notes && <Notes keys={w.notes} />}
           <span data-i={w.i} className={`shacharit-word ${cls(w)}`} onClick={() => onTap(w.i)}>
-            <span className="shacharit-word-tr" dir="ltr">
-              {(w.pre ?? '') + (translate ? (w.big ? cap : (x: string) => x)(glossOf(glossary, line.words, k)) : trs[k]) +
-                (k === line.words.length - 1 ? w.gap.replace(/:$/, '.') : w.gap)}
-            </span>
+            {/* транслит — всегда, когда он выбран; пословный перевод — отдельной строкой под ним, а не вместо него
+                (30.11.2026: с «Deutsch» в Минхе и Маариве пропадал весь транслит) */}
+            {tr !== 'he' && (
+              <span className="shacharit-word-tr" dir="ltr">
+                {(w.pre ?? '') + trs[k] + gap(k)}
+              </span>
+            )}
+            {translate && tr === 'he' && (
+              <span className="shacharit-word-tr" dir="ltr" lang={glossLang}>
+                {(w.pre ?? '') + gloss(w, k) + gap(k)}
+              </span>
+            )}
             {(tr === 'duo' || (translate && tr === 'he')) && (
               <span className="shacharit-word-he he" dir="rtl" lang="he">
                 {w.pre}
                 {he(w.he)}
                 {w.gap}
+              </span>
+            )}
+            {translate && tr !== 'he' && (
+              <span className="shacharit-word-gl" dir="ltr" lang={glossLang}>
+                {gloss(w, k)}
               </span>
             )}
           </span>{' '}
@@ -334,7 +328,7 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
   const { t, locale, ui } = useI18n();
   const [status, setStatus] = useState<TextStatus>('loading');
   const [data, setData] = useState<ShacharitText | null>(null);
-  const [glossary, setGlossary] = useState<Record<string, string>>({});
+  const [glossaries, setGlossaries] = useState<Record<string, Record<string, string>>>({});
   // те же настройки, что у Теґилим (`niflaot:reading-view`); звука пока нет
   const [view, setView] = useState<View>(loadView);
   useReadingLook(view);
@@ -387,13 +381,16 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
 
   useEffect(() => {
     let active = true;
-    const gloss = glossFor(view.glossLang, prayer);
-    if (gloss) {
-      fetch(gloss.url)
-        .then((r) => (r.ok ? r.json() : {}))
-        .then((x: unknown) => { if (active && x && typeof x === 'object') setGlossary(x as Record<string, string>); })
-        .catch(() => { if (active) setGlossary({}); });
-    } else setGlossary({});
+    const glosses = view.glossLang === 'none' ? undefined : GLOSS[view.glossLang][prayer];
+    setGlossaries({});
+    if (glosses)
+      for (const g of glosses)
+        fetch(g.url)
+          .then((r) => (r.ok ? r.json() : {}))
+          .then((x: unknown) => {
+            if (active && x && typeof x === 'object') setGlossaries((all) => ({ ...all, [g.url]: x as Record<string, string> }));
+          })
+          .catch(() => {});
     fetch(textUrl(prayer))
       .then(async (response) => {
         if (response.status === 404) {
@@ -567,7 +564,7 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
   return (
     <>
       <TopBar title={t('reading.title')} />
-      <main ref={readerRef} className={`wrap rd shacharit-page${(view.tr === 'duo' || (view.tr === 'he' && !!glossFor(view.glossLang, prayer))) && view.trBig === 'he' ? ' shacharit-hebig' : ''}${fullscreenFallback ? ' sd-fullscreen-fallback' : ''}`}>
+      <main ref={readerRef} className={`wrap rd shacharit-page${(view.tr === 'duo' || (view.tr === 'he' && hasGloss(view.glossLang, prayer))) && view.trBig === 'he' ? ' shacharit-hebig' : ''}${fullscreenFallback ? ' sd-fullscreen-fallback' : ''}`}>
         {/* «☰ Разделы» и «⚙ Настройки чтения» — сразу под верхней панелью, заголовки ниже (владелец, 26.11.2026) */}
         <div className="rd-corner no-print">
           <ReadingMenu prayer={prayer} sections={sections} onGo={scrollTo} />
@@ -626,8 +623,8 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
                           active={active >= line.first && active <= line.last ? active : -1}
                           past={active > line.last}
                           onTap={onTap}
-                          translate={!!glossFor(view.glossLang, prayer) && (glossFor(view.glossLang, prayer)?.sections?.includes(section.key) ?? true)}
-                          glossary={glossary}
+                          translate={!!glossFor(view.glossLang, prayer, section.key)}
+                          glossary={glossaries[glossFor(view.glossLang, prayer, section.key)?.url ?? ''] ?? EMPTY}
                           glossLang={view.glossLang}
                         />
                       </div>

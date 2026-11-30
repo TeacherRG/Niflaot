@@ -132,9 +132,9 @@ export function ReadingSettings({
             <>
               <div className="tk-view-sep" />
               <div className="tk-view-head">{locale === 'de' ? 'Übersetzungssprache' : locale === 'en' ? 'Translation language' : 'Язык перевода'}</div>
-              {item(view.glossLang === 'none', 'אב', locale === 'de' ? 'Keine Übersetzung' : locale === 'en' ? 'No translation' : 'Без перевода', locale === 'de' ? 'Transliteration anzeigen' : locale === 'en' ? 'Show transliteration' : 'Показывать транслитерацию', () => setV({ ...view, glossLang: 'none' }))}
-              {item(view.glossLang === 'de', 'DE', 'Deutsch', locale === 'de' ? 'Wort-für-Wort-Übersetzung: Morgensegen, Mincha und Maariw' : locale === 'en' ? 'Word-by-word translation: morning blessings, Mincha and Maariv' : 'Пословный перевод: утренние благословения, Минха и Маарив', () => setV({ ...view, glossLang: 'de' }))}
-              {item(view.glossLang === 'uk', 'UA', 'Українська', locale === 'de' ? 'Wort-für-Wort-Übersetzung: Mincha, Maariw und Birkat ha-Mason' : locale === 'en' ? 'Word-by-word translation: Mincha, Maariv and Birkat HaMazon' : 'Пословный перевод: Минха, Маарив и Биркат ґа-мазон', () => setV({ ...view, glossLang: 'uk' }))}
+              {item(view.glossLang === 'none', 'אב', locale === 'de' ? 'Keine Übersetzung' : locale === 'en' ? 'No translation' : 'Без перевода', locale === 'de' ? 'Nur Hebräisch und Transliteration' : locale === 'en' ? 'Hebrew and transliteration only' : 'Только иврит и транслит', () => setV({ ...view, glossLang: 'none' }))}
+              {item(view.glossLang === 'de', 'DE', 'Deutsch', locale === 'de' ? 'Wort für Wort unter dem Text: Morgensegen, Mincha und Maariw' : locale === 'en' ? 'Word by word under the text: morning blessings, Mincha and Maariv' : 'Пословно под текстом (транслит остаётся): утренние благословения, Минха и Маарив', () => setV({ ...view, glossLang: 'de' }))}
+              {item(view.glossLang === 'uk', 'UA', 'Українська', locale === 'de' ? 'Wort für Wort unter dem Text: Mincha, Maariw, Birkat ha-Mason, für Anfänger' : locale === 'en' ? 'Word by word under the text: Mincha, Maariv, Birkat HaMazon, for beginners' : 'Пословно под текстом: Минха, Маарив, Биркат ґа-мазон, для начинающих', () => setV({ ...view, glossLang: 'uk' }))}
             </>
           )}
           {layout && paired && (

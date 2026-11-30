@@ -3244,6 +3244,7 @@ html.koelet-on,html.koelet-on body{overflow:hidden}
 .shacharit-line.he .sd-big::first-letter,.shacharit-word.sd-big .shacharit-word-tr::first-letter,.shacharit-word.sd-big .shacharit-word-he::first-letter{font-size:1.6em;font-weight:700;line-height:1}
 .shacharit-word-tr{font-family:var(--f-body);font-size:1em;font-weight:600;direction:ltr;unicode-bidi:isolate}
 .shacharit-word-he{font-family:"Noto Serif Hebrew",serif;font-size:.8em;color:var(--muted)}
+.shacharit-word-gl{font-family:var(--f-body);font-size:.74em;font-style:italic;color:var(--muted);direction:ltr;unicode-bidi:isolate;line-height:1.2}
 .shacharit-tr .shacharit-word{padding:0 2px;margin-bottom:0}
 .shacharit-tr .shacharit-word-tr{font-weight:500}
 .rd-big .shacharit-line[lang="he"]{font-size:1.8em;line-height:2.05}
