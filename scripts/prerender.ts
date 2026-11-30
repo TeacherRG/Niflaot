@@ -32,6 +32,7 @@ import { LESSONS, LESSON_GROUPS, type Lesson } from '../src/lessons';
 import { abcUnits, tanakhUnits, type Item } from '../src/core/lashon';
 import { readWordUnits, syllableUnits, vowelUnits } from '../src/core/lashonRead';
 import { lashonSlug, sayOf } from '../src/core/heSpeech';
+import { alefBet } from '../src/core/alefBet';
 import { NARRATION_VERSION } from '../src/core/speech';
 import type { Word } from '../src/core/words';
 import { SITE_URL, staticPath, type StaticPage } from '../src/core/site';
@@ -1616,6 +1617,7 @@ for (const l of LESSONS)
     ...tanakhUnits(dict),
   ].flatMap((u) => u.items);
   for (const w of torahWords(LESSONS, 'ru')) items.push({ key: w.key, he: w.he, tr: w.tr });
+  for (const x of alefBet('ru')) items.push({ key: x.key, he: x.he, tr: x.name });
   const files = new Map<string, Map<string, string>>();
   for (const it of items) {
     const text = sayOf(it);

@@ -18,6 +18,7 @@ import { type Dict, exampleOf, inDeck, loadDict, loadExamples, markKnown, markLe
 import { NoTanakh } from './NoTanakh';
 import { formUnits, isSuffix, isVerb, loadForms, type PForm } from '../core/lashonForms';
 import { sayItem, sayOf, useCanSay } from '../core/heSpeech';
+import { AlefBet } from './AlefBet';
 import { ReadYourself } from './ReadYourself';
 import {
   GOAL,
@@ -114,6 +115,8 @@ export function LashonPage() {
   const [wordDict, setWordDict] = useState<Dict | null>(null);
   // «Прочитай сам» — open in place of the path
   const [reading, setReading] = useState(false);
+  // the Alef-bet trainer, open on the whole screen
+  const [ab, setAb] = useState(false);
   useEffect(() => {
     let live = true;
     const lang = (locale === 'en' || locale === 'de' ? locale : 'ru') as WordLang;
@@ -319,6 +322,18 @@ export function LashonPage() {
             <small>{t('ln.total')}</small>
           </span>
         </section>
+
+        {/* the Alef-bet trainer — first: all the letters on one screen, a tap — the card and the voice (owner, 30.11.2026) */}
+        <button type="button" className="ln-ab-open" onClick={() => setAb(true)}>
+          <span className="he" lang="he" aria-hidden="true">
+            אבג
+          </span>
+          <span>
+            <b>{t('ab.open')}</b>
+            <small>{t('ab.openSub')}</small>
+          </span>
+        </button>
+        {ab && <AlefBet onClose={() => setAb(false)} />}
 
         {!reads && (
           <section className="ln-track">

@@ -8,6 +8,10 @@
 import { useEffect, useState } from 'react';
 import type { Item } from './lashon';
 import { partHash } from './speech';
+import { alefBet } from './alefBet';
+
+/** тренажёр «Алеф-бет»: ключ `ab:<буква>` → название и слог */
+const AB = new Map(alefBet('ru').map((x) => [x.key, x.say]));
 
 const BASE = (import.meta.env?.VITE_ASSISTANT_URL ?? '').replace(/\/$/, '');
 
@@ -36,6 +40,7 @@ export function useHeVoice(): boolean {
 
 /** что произнести у элемента урока: у буквы — её название, у огласовки — слоги с ней, иначе — само слово; Имя — ничего */
 export function sayOf(item: Item): string | undefined {
+  if (AB.has(item.key)) return AB.get(item.key);
   if (LETTER_HE[item.key]) return LETTER_HE[item.key];
   if (item.key.startsWith('nk:')) return item.examples?.[0];
   if (/[׳\-…]/.test(item.he) || /יהוה|אלהים|אלקים/.test(item.he.replace(/[֑-ׇ]/g, ''))) return undefined;
@@ -44,7 +49,7 @@ export function sayOf(item: Item): string | undefined {
 
 /** файл записей, где лежит текст элемента (у сервера — один «диктор» на файл): буквы, чтение, слова по номеру, слова Торы */
 export function lashonSlug(key: string): string {
-  if (/^[\u05D0-\u05EA]$/.test(key)) return 'lashon-abc';
+  if (/^[\u05D0-\u05EA]$/.test(key) || key.startsWith('ab:')) return 'lashon-abc';
   if (/^(nk|sy):/.test(key)) return 'lashon-read';
   const n = key.replace(/^rw:/, '');
   if (/^\d+$/.test(n)) return `lashon-w${Number(n) % 16}`;
