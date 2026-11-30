@@ -100,6 +100,15 @@ export function wordKey(w: string) {
   return /[א-ת]׳$/.test(k) ? k : k.replace(/^׳+|׳+$/g, '');
 }
 
+/** a word with its vowels — the key of a homograph (חֵלֶב / חָלָב, אִם / אֵם; as `vkey` in scripts/fetch-rambam.py):
+ *  no cantillation, meteg, dagesh, quotation marks */
+export function vocKey(w: string) {
+  return w.normalize('NFD').replace(/[^א-ת\u05B0-\u05BB\u05C1\u05C2\u05C7]/g, '').normalize('NFC');
+}
+/** the dictionary entry of a word of the text: the homograph by its vowels, otherwise by its letters */
+export const entryKey = <T,>(dict: Record<string, T> | null | undefined, w: string) =>
+  dict && vocKey(w) in dict ? vocKey(w) : wordKey(w);
+
 /** the halacha numbers in Hebrew letters (1 → א, 15 → טו, 16 → טז) */
 export function heNum(n: number) {
   const ones = ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'];

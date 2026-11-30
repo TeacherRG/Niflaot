@@ -151,6 +151,12 @@ def key(word):
     return w.strip('׳') if not re.search('[א-ת]׳$', w) else w
 
 SRC_WORDS = ROOT / 'src' / 'rambam' / 'words'
+def vkey(word):
+    """a word with its vowels — the key of a homograph (owner, 30.11.2026: «омонимы — разные записи»): חֵלֶב «запрещённый жир» ≠
+    חָלָב «молоко», אִם «если» ≠ אֵם «мать»; no cantillation, meteg, dagesh, quotation marks (as `vocKey` in src/core/rambam.ts)"""
+    w = unicodedata.normalize('NFD', word)
+    return unicodedata.normalize('NFC', re.sub(r'[^א-ת\u05B0-\u05BB\u05C1\u05C2\u05C7]', '', w))
+
 def read_words(lang):
     """src/rambam/words/<lang>-*.txt: «слово|перевод|основная форма» → {key: [translation, base form]}"""
     d = {}
@@ -162,6 +168,8 @@ def read_words(lang):
             if len(parts) != 3 or not parts[1].strip():
                 sys.exit(f'{f.name}:{n}: «слово|перевод|основная форма» — {line}')
             k = key(parts[0])
+            if k in d and vkey(parts[0]) != vkey(d[k][2]):
+                k = vkey(parts[0])           # a homograph: its own entry, found by the vowels of the text
             if k in d and d[k][0] != parts[1].strip():
                 print(f'  {f.name}:{n}: {k} — второй перевод, остаётся первый', file=sys.stderr)
                 continue
@@ -191,8 +199,26 @@ def link(entry, lemmas):
     cant, voc, let = lemmas
     base = entry[1] or re.sub(r'[.:,;]', '', entry[2])
     # only the same vowels (the dagesh aside): by letters alone אִסּוּר «запрет» met אֵסוּר «оковы», דָּר «живёт» — דַּר «перламутр»
-    return '' if key(base) in NO_LINK else voc.get(cant(base), '')
+    if key(entry[2]) in WORD_LINK:
+        return WORD_LINK[key(entry[2])]
+    if vkey(base) in LINK_FIX:
+        return LINK_FIX[vkey(base)]
+    return '' if key(base) in NO_LINK or vkey(base) in NO_LINK_V else voc.get(cant(base), '')
 NO_LINK = {'הן'}  # homographs: הֵן «они» (Рамбам) — הֵן «вот» (Танах)
+# homonyms of the Tanakh dictionary — the same vowels, another word (owner, 30.11.2026: «омонимы — разные записи»):
+# כָּבֵד «печень» (3516), not «тяжёлый» (3515); מְעִי «кишки» — מֵעֶה (4578), not «груда развалин»; שְׂעָרָה «волос» (8185), not «буря»
+LINK_FIX = {}
+WORD_LINK = {'ראש': '7219'}  # רֹאשׁ «горькая трава» (7219), not «голова»
+# a Rambam word whose Tanakh namesake is another word — «Слова ґалахи»: אַשְׁפָּה «свалка» ≠ «колчан», צִיר «рассол» ≠ «посланец»,
+# חֶרֶס «глина» ≠ «солнце», כְּרוּב «капуста» ≠ «крув», כַּרְפַּס «сельдерей» ≠ «полотно», גַּף «крыло», חָלָל «полость» ≠ «убитый»,
+# מִנְהָג «обычай» ≠ «езда», פֶּרֶק «срок» ≠ «перекрёсток», סֶלַע «сэла» (монета) ≠ «скала», חֹמֶר (קַל וָחֹמֶר) ≠ «глина»…
+NO_LINK_V = set()
+
+def _link_tables():
+    for he, n in (('כָּבֵד', '3516'), ('מְעִי', '4578'), ('שְׂעָרָה', '8185')):
+        LINK_FIX[vkey(he)] = n
+    NO_LINK_V.update(vkey(w) for w in ('אַשְׁפָּה', 'אֵבֶר', 'צִיר', 'פֶּרֶךְ', 'כְּרוּב', 'כַּרְפַּס', 'חֶרֶס', 'כֶּבֶשׁ', 'שְׁבוּת', 'בִּי',
+        'פֶּרֶץ', 'סֶלַע', 'גַּף', 'חָלָל', 'מִנְהָג', 'פֶּרֶק', 'פְּסִיל', 'מַפֶּלֶת', 'רְעִי', 'חֹמֶר', 'פָּרָשָׁה'))
 
 OSHB = ROOT / '.cache' / 'oshb'
 def spell(s):
@@ -261,7 +287,7 @@ INF_MT = {  # forms the rules can't tell apart: assimilated / doubled roots, hip
 }
 # verb-shaped nouns and particles (their translation has «-ть»: «суть», «смерть», «печь»)
 NOT_VERB = {'וִיהִי', 'אֵלּוּ', 'מִיתָה', 'מִעוּט', 'תִּשְׁעָה', 'מִקְצָת', 'עִקָּר', 'לֵחָה', 'דִּבּוּר', 'הֶקֵּף', 'סִיד', 'פִּיחַ',
-            'כִּבְשָׁן', 'רִחוּק', 'שׁוֹגֵג', 'לַיִל'}
+            'כִּבְשָׁן', 'רִחוּק', 'שׁוֹגֵג', 'לַיִל', 'חָלָל', 'פִּשּׁוּט'}
 NITP = re.compile('^נִ(תְ|שְׁתַּ|שְׂתַּ|סְתַּ|צְטַ|צְטָ|זְדַּ|תּ)')
 
 def mt_infinitive(he):
@@ -307,13 +333,17 @@ def cmd_words():
     lang = sys.argv[2] if len(sys.argv) > 2 else 'ru'
     d = read_words(lang)
     lemmas = tanakh_lemmas()
+    _link_tables()
     # «Словарь ґалахи»: the dictionary forms that the Tanakh dictionary hasn't — their general meaning from lexicon-<lang>.txt,
     # or the translation of the form itself where it stands in the text unchanged
-    gloss = {}
+    gloss, glossv = {}, {}
     for line in (SRC_WORDS / f'lexicon-{lang}.txt').read_text().splitlines():
         if line.strip() and not line.startswith('#'):
             he, t = line.split('|')
-            gloss[key(he)] = [he.strip(), t.strip()]
+            gloss.setdefault(key(he), []).append([he.strip(), t.strip()])
+            glossv[vkey(he)] = [he.strip(), t.strip()]
+    # by the vowels, not the letters: homonyms (אָסוּר «запрещённый» / אִסּוּר «запрет») are different words
+    bases = {}
     out, lexicon, missing, seen_as = {}, {}, [], {}  # seen_as: the forms of the text of each dictionary form
     for k, e in d.items():
         s = link(e, lemmas)
@@ -321,7 +351,10 @@ def cmd_words():
         if not s:
             base = e[1] or re.sub(r'[.:,;]', '', e[2])
             lk = key(base)
-            g = gloss.get(lk) or ([base, d[lk][0]] if lk in d and not d[lk][1] else None)
+            own = d.get(vkey(base)) if vkey(base) in d else (d[lk] if lk in d and vkey(d[lk][2]) == vkey(base) else None)
+            g = glossv.get(vkey(base)) or ([base, own[0]] if own and not own[1] else None)
+            if g and lk in lexicon and vkey(lexicon[lk][0]) != vkey(g[0]):
+                lk = vkey(g[0])              # two dictionary forms of the same letters — two entries of «Слова ґалахи»
             # not a dictionary form: a fragment of a verse reference «(א», a number «כא)», a word without vowels (וכו׳)
             if g and (re.search(r'[()]', g[0]) or not re.search('[\u05B0-\u05BC]', g[0])):
                 g = None
@@ -335,6 +368,7 @@ def cmd_words():
             elif not missing_ok:
                 missing.append(base)
         # a fragment of a reference or a word without vowels: translated in its place, not a dictionary word — '' marks it
+        bases[k] = e[1] or re.sub(r'[.:,;]', '', e[2])
         out[k] = [e[0], e[1], s] if s else ([e[0], e[1], ''] if missing_ok else ([e[0], e[1]] if e[1] else [e[0]]))
     # terms of halachah — one short line (owner, 24.11.2026: «термины ґалахи надо объяснять лаконично»): by the word's
     # dictionary form or the word itself; the window over a word shows «name — what it means»
@@ -375,9 +409,11 @@ def cmd_words():
     # единообразным»): a verb — the infinitive, an adjective — masculine singular, a noun — the nominative; the reader puts it into the
     # form of the text himself. «Слова ґалахи» — always (lexicon-<lang>.txt is written so); a word of the Tanakh dictionary — only a verb:
     # a noun's Tanakh meaning is often not the halachic one (טְהוֹרָה «кошерная», not «чистая»; בָּשָׂר «мясо», not «плоть»)
-    for v in out.values():
+    for wk, v in out.items():
         if len(v) > 2 and v[2]:
-            g = lexicon[v[2][2:]][1] if v[2].startswith('h:') else (ttr.get(v[2]) if v[2] in tinf else None)
+            # a verb of the Tanakh dictionary: its halachic sense, where lexicon-<lang>.txt gives one (אָסַר «запрещать», not «связать»)
+            g = lexicon[v[2][2:]][1] if v[2].startswith('h:') else (
+                ((glossv.get(vkey(bases[wk]), [0, 0])[1] or ttr.get(v[2])) if v[2] in tinf else None))
             if g:
                 v[0] = g
     print(f'  infinitives: {sum(1 for v in out.values() if len(v) > 2 and v[1].startswith("ל") and (v[2] in tinf or v[2][2:] in hinf))} words', file=sys.stderr)
