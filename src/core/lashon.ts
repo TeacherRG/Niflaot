@@ -476,7 +476,8 @@ function lessonBody(unit: Unit, part: Item[] | null, hard: boolean): Exercise[] 
   if (part?.length) {
     const ex = drill({ ...unit, items: part }, 1);
     // one verse with a new word — unless the lesson is already long (a short remainder joined it)
-    const before = shuffle(unit.items.filter((it) => !part.includes(it))).slice(0, 2);
+    // the earlier lessons of the unit only (the parts go in the unit's order) — never a letter / word still to come
+    const before = shuffle(unit.items.slice(0, Math.max(0, unit.items.indexOf(part[0])))).slice(0, 2);
     before.forEach((it, i) => {
       const x = ex.length < 20 ? pick(it, unit, i ? 'he' : 'tr') : null;
       if (x) ex.splice(ex.length - 1, 0, x);
@@ -525,7 +526,8 @@ function drill(unit: Unit, level: number): Exercise[] {
       // the card shows the dictionary form, the verse — the word as it stands there: find it (owner, 28.11.2026)
       if (!abc) out.push(find(it));
       if (kind === 'rw' && i % 2) out.push(build(it, unit));
-      if (i === 2) out.push(match(unit));
+      // the pairs — of the cards already shown, not of the ones still to come
+      if (i === 2) out.push(match({ ...unit, items: items.slice(0, i + 1) }));
       // One gentle word-recognition question replaces the former verse-order puzzle.
       if (!abc && i === items.length - 1) out.push(pick(it, unit, 'look'));
     });
