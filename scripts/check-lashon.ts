@@ -83,7 +83,7 @@ function checkEx(u: Unit, ex: Exercise, where: string) {
       if (ex.options.length < 3 || new Set(keys).size !== keys.length || new Set(ex.options.map((o) => o.tr)).size !== keys.length || keys.filter((k) => k === ex.item.key).length !== 1 || !isRight(ex, ex.item.key))
         err(`${where}: «приставка» ${ex.form.he} — варианты ${keys.join(' ')}`);
       // приставка: столько букв спереди, сколько в коде; окончание: спереди ничего, на конце — хоть одна буква
-      if (ex.item.key.startsWith('sf:') ? ex.form.pre !== 0 || !ex.form.suf : ex.form.pre !== ex.item.key.length - 3)
+      if (ex.item.key.startsWith('vb:') ? !ex.form.pre && !ex.form.suf : ex.item.key.startsWith('sf:') ? ex.form.pre !== 0 || !ex.form.suf : ex.form.pre !== ex.item.key.length - 3)
         err(`${where}: «приставка» ${ex.form.he} — длина приставки ${ex.form.pre}, окончания ${ex.form.suf ?? 0}`);
       return;
     }
@@ -198,6 +198,20 @@ for (const locale of ['ru', 'en', 'de'] as const) {
         if (!f.suf || f.suf >= n - 1 || f.pre) err(`окончания ${locale}: ${f.he} — окончание ${f.suf} из ${n} букв`);
       }
       if (!su[0].verses?.some((v) => carriers(v as PVerse, it).length)) err(`окончания ${locale}: нет стиха с ${it.he}`);
+    }
+    // «Глагол в тексте»: 3 юнита (будущее, вав переводящий, прошедшее); у формы — буквы лица спереди / на конце, как в подписи;
+    // основа — глагол с инфинитивом; у каждой формы есть стих
+    const vu = fu.filter((u) => u.id.startsWith('vb-'));
+    if (vu.length !== 3) err(`глагол ${locale}: юнитов ${vu.length}`);
+    const fin = (x: string) => x.replace(/[^א-ת]/g, '').replace(/ך/g, 'כ').replace(/ם/g, 'מ').replace(/ן/g, 'נ').replace(/ף/g, 'פ').replace(/ץ/g, 'צ');
+    for (const it of vu.flatMap((u) => u.items)) {
+      const [front, back = ''] = it.he.split('…').map(fin);
+      for (const f of it.forms ?? []) {
+        const L = fin(f.he);
+        if (!L.startsWith(front) || !L.endsWith(back) || f.pre !== front.length || (f.suf ?? 0) !== back.length) err(`глагол ${locale}: ${f.he} — не по форме ${it.he} (${f.pre}/${f.suf})`);
+        if (!f.base.startsWith('ל')) err(`глагол ${locale}: ${f.he} — основа ${f.base} не инфинитив`);
+      }
+      if (!vu[0].verses?.some((v) => carriers(v as PVerse, it).length)) err(`глагол ${locale}: нет стиха с ${it.he}`);
     }
   }
   // The difficult verse-building task is replaced by a visual word-recognition question.

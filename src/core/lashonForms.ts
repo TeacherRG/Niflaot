@@ -117,6 +117,92 @@ export const SUFFIXES: { code: SuffixCode; he: string; tr: L; note: L }[] = [
  */
 const SUFFIX_UNITS: SuffixCode[][] = [['1cs', '2ms', '3ms', '3fs'], ['1cp', '2mp', '3mp'], ['2fs', '3fp']];
 
+/**
+ * «Глагол в тексте» (владелец, 30.11.2026, замечание методиста: «курс не учит глагол — ученик знает לֵאמֹר, а в стихе видит
+ * וַיֹּאמֶר»): кто и когда — по буквам формы. Три юнита: будущее (буква спереди), вав переводящий (וַ + будущее = прошлое —
+ * самая частая форма рассказа в Пророках), прошедшее (буквы на конце). Формы — простого биньяна (каль), настоящие, из Пророков
+ * и Писаний; время и лицо — по разбору Open Scriptures (scripts/lashon-forms.py).
+ */
+export type VerbCode = 'i3m' | 'it' | 'i1' | 'i1p' | 'i3p' | 'w3m' | 'wt' | 'w1' | 'w3p' | 'w1p' | 'p3f' | 'p2m' | 'p1' | 'p3p' | 'p1p' | 'p2p';
+export const VERBS: { code: VerbCode; he: string; tr: L; note: L }[] = [
+  {
+    code: 'i3m', he: 'י…', tr: T('«он будет …»', '“he will …”', '„er wird …“'),
+    note: T('Буква י спереди — «он», время — будущее: יֹאמַר «он скажет», יָבוֹא «он придёт».', 'A י in front — “he”, the future: יֹאמַר “he will say”, יָבוֹא “he will come”.', 'Ein י vorne — „er“, Zukunft: יֹאמַר „er wird sagen“, יָבוֹא „er wird kommen“.'),
+  },
+  {
+    code: 'it', he: 'ת…', tr: T('«она будет … / ты будешь …»', '“she will … / you will …”', '„sie wird … / du wirst …“'),
+    note: T('Буква ת спереди — «она» или «ты» (к мужчине); кто — видно из стиха: תֹּאמַר «она скажет / ты скажешь».', 'A ת in front — “she” or “you” (to a man); the verse shows which: תֹּאמַר “she will say / you will say”.', 'Ein ת vorne — „sie“ oder „du“ (zu einem Mann); welches, zeigt der Vers: תֹּאמַר „sie wird sagen / du wirst sagen“.'),
+  },
+  {
+    code: 'i1', he: 'א…', tr: T('«я буду …»', '“I will …”', '„ich werde …“'),
+    note: T('Буква א спереди — «я»: אֹמַר «я скажу», אֶהְיֶה «я буду».', 'An א in front — “I”: אֹמַר “I will say”, אֶהְיֶה “I will be”.', 'Ein א vorne — „ich“: אֹמַר „ich werde sagen“, אֶהְיֶה „ich werde sein“.'),
+  },
+  {
+    code: 'i1p', he: 'נ…', tr: T('«мы будем …»', '“we will …”', '„wir werden …“'),
+    note: T('Буква נ спереди — «мы»: נֵלֵךְ «мы пойдём», נַעֲשֶׂה «мы сделаем».', 'A נ in front — “we”: נֵלֵךְ “we will go”, נַעֲשֶׂה “we will do”.', 'Ein נ vorne — „wir“: נֵלֵךְ „wir werden gehen“, נַעֲשֶׂה „wir werden tun“.'),
+  },
+  {
+    code: 'i3p', he: 'י…וּ', tr: T('«они будут …»', '“they will …”', '„sie werden …“ (viele)'),
+    note: T('י спереди и וּ на конце — «они»: יֹאמְרוּ «они скажут», יָבֹאוּ «они придут».', 'A י in front and וּ at the end — “they”: יֹאמְרוּ “they will say”, יָבֹאוּ “they will come”.', 'Ein י vorne und וּ am Ende — „sie“ (viele): יֹאמְרוּ „sie werden sagen“, יָבֹאוּ „sie werden kommen“.'),
+  },
+  {
+    code: 'w3m', he: 'וַיּ…', tr: T('«и он …» (прошлое в рассказе)', '“and he …” (the past in a story)', '„und er …“ (Vergangenheit in der Erzählung)'),
+    note: T(
+      'Вав переводящий: וַ с патахом и точка в следующей букве. Форма будущего с ним — прошлое: וַיֹּאמֶר «и сказал», וַיֵּלֶךְ «и пошёл». Самая частая форма глагола в рассказах Пророков.',
+      'The “converting vav”: וַ with patach and a dot in the next letter. With it a future form is the past: וַיֹּאמֶר “and he said”, וַיֵּלֶךְ “and he went”. The commonest verb form in the stories of the Prophets.',
+      'Das „umkehrende Waw“: וַ mit Patach und ein Punkt im nächsten Buchstaben. Damit wird eine Zukunftsform zur Vergangenheit: וַיֹּאמֶר „und er sagte“, וַיֵּלֶךְ „und er ging“. Die häufigste Verbform in den Erzählungen der Propheten.',
+    ),
+  },
+  {
+    code: 'wt', he: 'וַתּ…', tr: T('«и она … / и ты …» (прошлое)', '“and she … / and you …” (past)', '„und sie … / und du …“ (Vergangenheit)'),
+    note: T('וַ + ת: וַתֹּאמֶר «и (она) сказала», וַתֵּלֶךְ «и пошла».', 'וַ + ת: וַתֹּאמֶר “and she said”, וַתֵּלֶךְ “and she went”.', 'וַ + ת: וַתֹּאמֶר „und sie sagte“, וַתֵּלֶךְ „und sie ging“.'),
+  },
+  {
+    code: 'w1', he: 'וָא…', tr: T('«и я …» (прошлое)', '“and I …” (past)', '„und ich …“ (Vergangenheit)'),
+    note: T('Перед א вав — с камацем, без точки: וָאֹמַר «и я сказал», וָאֶשְׁמַע «и я услышал».', 'Before א the vav takes kamatz, without a dot: וָאֹמַר “and I said”, וָאֶשְׁמַע “and I heard”.', 'Vor א hat das Waw Kamaz, ohne Punkt: וָאֹמַר „und ich sagte“, וָאֶשְׁמַע „und ich hörte“.'),
+  },
+  {
+    code: 'w3p', he: 'וַיּ…וּ', tr: T('«и они …» (прошлое)', '“and they …” (past)', '„und sie …“ (viele, Vergangenheit)'),
+    note: T('וַיּ спереди и וּ на конце: וַיֹּאמְרוּ «и сказали», וַיָּבֹאוּ «и пришли».', 'וַיּ in front and וּ at the end: וַיֹּאמְרוּ “and they said”, וַיָּבֹאוּ “and they came”.', 'וַיּ vorne und וּ am Ende: וַיֹּאמְרוּ „und sie sagten“, וַיָּבֹאוּ „und sie kamen“.'),
+  },
+  {
+    code: 'w1p', he: 'וַנּ…', tr: T('«и мы …» (прошлое)', '“and we …” (past)', '„und wir …“ (Vergangenheit)'),
+    note: T('וַ + נ: וַנֵּלֶךְ «и мы пошли», וַנָּבוֹא «и мы пришли».', 'וַ + נ: וַנֵּלֶךְ “and we went”, וַנָּבוֹא “and we came”.', 'וַ + נ: וַנֵּלֶךְ „und wir gingen“, וַנָּבוֹא „und wir kamen“.'),
+  },
+  {
+    code: 'p3f', he: '…ָה', tr: T('«она …-ла» (прошедшее)', '“she …-ed”', '„sie hat …“'),
+    note: T('Прошедшее время узнают по концу слова. Основа без окончания — «он …-л» (אָמַר «сказал»); ־ָה на конце — «она»: אָמְרָה «сказала».', 'The past is known by the end of the word. The base with no ending is “he …-ed” (אָמַר “said”); ־ָה at the end — “she”: אָמְרָה “she said”.', 'Die Vergangenheit erkennt man am Wortende. Ohne Endung — „er hat …“ (אָמַר „sagte“); ־ָה am Ende — „sie“: אָמְרָה „sie sagte“.'),
+  },
+  {
+    code: 'p2m', he: '…תָּ', tr: T('«ты …-л»', '“you …-ed”', '„du hast …“'),
+    note: T('־תָּ на конце — «ты» (к мужчине): אָמַרְתָּ «ты сказал», הָלַכְתָּ «ты пошёл».', '־תָּ at the end — “you” (to a man): אָמַרְתָּ “you said”, הָלַכְתָּ “you went”.', '־תָּ am Ende — „du“ (zu einem Mann): אָמַרְתָּ „du sagtest“, הָלַכְתָּ „du gingst“.'),
+  },
+  {
+    code: 'p1', he: '…תִּי', tr: T('«я …-л»', '“I …-ed”', '„ich habe …“'),
+    note: T('־תִּי на конце — «я»: אָמַרְתִּי «я сказал», שָׁמַעְתִּי «я услышал».', '־תִּי at the end — “I”: אָמַרְתִּי “I said”, שָׁמַעְתִּי “I heard”.', '־תִּי am Ende — „ich“: אָמַרְתִּי „ich sagte“, שָׁמַעְתִּי „ich hörte“.'),
+  },
+  {
+    code: 'p3p', he: '…וּ', tr: T('«они …-ли»', '“they …-ed”', '„sie haben …“ (viele)'),
+    note: T('־וּ на конце (без приставки спереди) — «они» в прошедшем: אָמְרוּ «сказали», הָלְכוּ «пошли».', '־וּ at the end (with nothing in front) — “they” in the past: אָמְרוּ “they said”, הָלְכוּ “they went”.', '־וּ am Ende (ohne Vorsilbe) — „sie“ in der Vergangenheit: אָמְרוּ „sie sagten“, הָלְכוּ „sie gingen“.'),
+  },
+  {
+    code: 'p1p', he: '…נוּ', tr: T('«мы …-ли»', '“we …-ed”', '„wir haben …“'),
+    note: T('־נוּ на конце — «мы», как в אֲנַחְנוּ: אָמַרְנוּ «мы сказали», שָׁמַעְנוּ «мы услышали».', '־נוּ at the end — “we”, as in אֲנַחְנוּ: אָמַרְנוּ “we said”, שָׁמַעְנוּ “we heard”.', '־נוּ am Ende — „wir“, wie in אֲנַחְנוּ: אָמַרְנוּ „wir sagten“, שָׁמַעְנוּ „wir hörten“.'),
+  },
+  {
+    code: 'p2p', he: '…תֶּם', tr: T('«вы …-ли»', '“you (many) …-ed”', '„ihr habt …“'),
+    note: T('־תֶּם на конце — «вы», как в אַתֶּם: אֲמַרְתֶּם «вы сказали», עֲשִׂיתֶם «вы сделали».', '־תֶּם at the end — “you” (many), as in אַתֶּם: אֲמַרְתֶּם “you said”, עֲשִׂיתֶם “you did”.', '־תֶּם am Ende — „ihr“, wie in אַתֶּם: אֲמַרְתֶּם „ihr sagtet“, עֲשִׂיתֶם „ihr tatet“.'),
+  },
+];
+/** the units of «Глагол в тексте»: the future (who — a letter in front), the converting vav, the past (who — the ending) */
+const VERB_UNITS: VerbCode[][] = [
+  ['i3m', 'it', 'i1', 'i1p', 'i3p'],
+  ['w3m', 'wt', 'w1', 'w3p', 'w1p'],
+  ['p3f', 'p2m', 'p1', 'p3p', 'p1p', 'p2p'],
+];
+/** an item of «Глагол в тексте» (the key `vb:<code>`) */
+export const isVerb = (it: Pick<Item, 'key'>) => it.key.startsWith('vb:');
+
 /** an item of «Окончания» (the key `sf:<code>`), not of «Приставки» */
 export const isSuffix = (it: Pick<Item, 'key'>) => it.key.startsWith('sf:');
 
@@ -128,9 +214,11 @@ const MIN_FORMS = 2;
 interface Raw {
   forms: Record<PrefixCode, [string, string][]>;
   sforms?: Record<SuffixCode, [string, string, number][]>;
+  /** «Глагол в тексте»: form, verb number, letters in front, letters at the end */
+  vforms?: Record<VerbCode, [string, string, number, number][]>;
   words: Record<string, [string, string, string, string]>;
-  /** the 7th — the endings of the words ('' — none) */
-  verses: [string, string, string[], string, string, string, string[]?][];
+  /** the 7th — the endings of the words ('' — none); the 8th — the verb forms ('' — none) */
+  verses: [string, string, string[], string, string, string, string[]?, string[]?][];
 }
 let raw: Promise<Raw | null> | null = null;
 export function loadForms(): Promise<Raw | null> {
@@ -147,6 +235,8 @@ export interface PVerse extends Verse {
   codes: string[];
   /** the endings of the words ('' — none) */
   sfx?: string[];
+  /** the verb forms of the words ('' — none) */
+  vb?: string[];
 }
 
 /** the units of «Приставки» built from the data, in the site's language */
@@ -154,10 +244,10 @@ export function formUnits(data: Raw, locale: Locale): Unit[] {
   const lang = locale === 'en' || locale === 'de' ? locale : 'ru';
   const formOf = (code: PrefixCode) =>
     (data.forms[code] ?? []).map(([he, n]): PForm => ({ he, pre: code.length, n, base: data.words[n][0], tr: data.words[n][LANG_AT[lang]] }));
-  const verses: PVerse[] = data.verses.map(([key, he, codes, ru, en, de, sfx]) => {
+  const verses: PVerse[] = data.verses.map(([key, he, codes, ru, en, de, sfx, vb]) => {
     const [slug, cv] = key.split(' ');
     const book = BOOKS.find((b) => b.slug === slug);
-    return { words: he.split(' '), codes, sfx, tr: [ru, en, de][VERSE_TR[lang] - 3], ref: `${book ? book.name[lang] : slug} ${lang === 'de' ? cv.replace(':', ',') : cv}` };
+    return { words: he.split(' '), codes, sfx, vb, tr: [ru, en, de][VERSE_TR[lang] - 3], ref: `${book ? book.name[lang] : slug} ${lang === 'de' ? cv.replace(':', ',') : cv}` };
   });
   const items = PREFIXES.map((p): Item & { forms: PForm[] } => ({ key: `pf:${p.code}`, he: p.he, tr: p.tr[lang], note: p.note[lang], forms: formOf(p.code) })).filter(
     (it) => it.forms.length >= MIN_FORMS,
@@ -179,7 +269,19 @@ export function formUnits(data: Raw, locale: Locale): Unit[] {
     // its own part of the path (`stage`): open at once, not after «Приставки»
     return { id: `sf-${i + 1}`, track: 'forms', n: i + 1, items: its, size: its.length, pool: sitems, verses, stage: 2 };
   }).filter((u) => u.items.length >= 2);
-  return [...units, ...sunits];
+  // «Глагол в тексте»: its own part of the path (`stage` 3), open at once
+  const vitems = VERBS.map((x): Item & { forms: PForm[] } => ({
+    key: `vb:${x.code}`,
+    he: x.he,
+    tr: x.tr[lang],
+    note: x.note[lang],
+    forms: (data.vforms?.[x.code] ?? []).map(([he, n, pre, suf]): PForm => ({ he, pre, suf, n, base: data.words[n][0], tr: data.words[n][LANG_AT[lang]] })),
+  })).filter((it) => it.forms.length >= MIN_FORMS);
+  const vunits = VERB_UNITS.map((codes, i): Unit => {
+    const its = codes.map((c) => vitems.find((it) => it.key === `vb:${c}`)).filter((x): x is (typeof vitems)[number] => !!x);
+    return { id: `vb-${i + 1}`, track: 'forms', n: i + 1, items: its, size: its.length, pool: vitems, verses, stage: 3 };
+  }).filter((u) => u.items.length >= 2);
+  return [...units, ...sunits, ...vunits];
 }
 
 /** the code of a prefix item ('pf:cd' → 'cd') */
@@ -189,6 +291,6 @@ export const hasPrefix = (codes: string, code: PrefixCode) => (code.length > 1 ?
 /** the words of a verse that carry the item's prefix or ending (indexes) */
 export function carriers(v: PVerse, it: Item): number[] {
   const code = it.key.slice(3);
-  const marks = isSuffix(it) ? v.sfx ?? [] : v.codes;
-  return marks.map((c, i) => (c && (isSuffix(it) ? c === code : hasPrefix(c, code as PrefixCode)) ? i : -1)).filter((i) => i >= 0);
+  const marks = isVerb(it) ? v.vb ?? [] : isSuffix(it) ? v.sfx ?? [] : v.codes;
+  return marks.map((c, i) => (c && (isSuffix(it) || isVerb(it) ? c === code : hasPrefix(c, code as PrefixCode)) ? i : -1)).filter((i) => i >= 0);
 }

@@ -1773,6 +1773,7 @@ a.tk-step:hover{background:var(--tchelet-soft)}
 .ln-ask{margin:6px 0 0;font-family:var(--f-display);font-size:26px;font-weight:700;line-height:1.2}
 .ln-new{display:inline-block;padding:3px 12px;border-radius:99px;background:var(--tchelet-soft);color:var(--tchelet);font-family:var(--f-body);font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
 .ln-prompt{display:grid;justify-items:center;gap:6px;text-align:center}
+.ln-say{display:block;margin:2px auto 0;font-size:22px;padding:4px 14px;min-height:40px}
 .ln-prompt img{width:min(220px,60vw);aspect-ratio:4/3;object-fit:cover;border-radius:12px}
 .ln-he{font-family:var(--f-he);font-size:34px;line-height:1.35;text-align:center;margin:0}
 .ln-he.big{font-size:54px}
@@ -4548,3 +4549,11 @@ html.rm-focus .rm-split:not(.solo) .rm-tools>:not(.rm-focus-btn){display:none}
 .sd-minyan-when{font-size:.82rem;unicode-bidi:plaintext}
 .sd-minyan-act{margin-inline-start:auto;font-size:.82rem;font-weight:600;color:var(--tchelet-deep)}
 .sd-minyan-head:focus-visible{outline:2px solid var(--tchelet-deep);outline-offset:2px;border-radius:10px}
+
+/* «Святой язык» → «Чтение»: какое произношение учит курс и чем оно отличается от ашкеназского в Теґилим и сидуре */
+.ln-pron{margin:4px 0 14px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper,transparent)}
+.ln-pron summary{cursor:pointer;font-weight:700}
+.ln-pron p{margin:8px 0}
+.ln-pron table{border-collapse:collapse;width:100%;max-width:520px;font-size:15px}
+.ln-pron th,.ln-pron td{border-bottom:1px solid var(--line);padding:4px 8px;text-align:start}
+.ln-pron .he{font-size:1.3em}

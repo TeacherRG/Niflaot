@@ -110,6 +110,12 @@ const TWIN_NOTE: Record<Locale, (x: string) => string> = {
   en: (x) => `Sounds the same as ${x} — only written differently.`,
   de: (x) => `Klingt genauso wie ${x} — wird nur anders geschrieben.`,
 };
+/** ת без точки: в курсе — «т» (израильское чтение), в ашкеназском (Теґилим и сидур на сайте) — «с» */
+const TAV_NOTE: Record<Locale, string> = {
+  ru: 'В ашкеназском чтении (Теґилим и сидур на сайте) ת без точки читается «с».',
+  en: 'In the Ashkenazi reading (Tehillim and the siddur on the site) a ת without a dot is read “s”.',
+  de: 'In der aschkenasischen Lesung (Tehillim und Siddur auf der Seite) liest man ת ohne Punkt als „s“.',
+};
 /** пять звуков: камац, цере, хирик, холам, кубуц */
 const SY_MARKS = ['ָ', 'ֵ', 'ִ', 'ֹ', 'ֻ'];
 /** слогов в уроке — две буквы */
@@ -118,7 +124,7 @@ export const SY_SIZE = 10;
 export function syllableUnits(locale: Locale): Unit[] {
   const units = SY_UNITS.map((ls) =>
     ls.flatMap((c) =>
-      SY_MARKS.map((m): Item => ({ key: `sy:${c}${m}`, he: c + m, tr: readHebrew(c + m, lang(locale)), ...(TWIN[c] ? { note: TWIN_NOTE[locale](TWIN[c] + m) } : {}) })),
+      SY_MARKS.map((m): Item => ({ key: `sy:${c}${m}`, he: c + m, tr: readHebrew(c + m, lang(locale)), ...(TWIN[c] ? { note: TWIN_NOTE[locale](TWIN[c] + m) } : c === 'ת' ? { note: TAV_NOTE[locale] } : {}) })),
     ),
   );
   const all = units.flat();
