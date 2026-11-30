@@ -49,6 +49,8 @@ interface Word {
   i: number;
   he: string;
   gap: string;
+  /** открывающая скобка перед словом — «(הַשָּׁלוֹם)» */
+  pre?: string;
   start: boolean;
   /** пометки перед словом (Амида: «зимой», «в пост»…) — ключи `siddur.note.<ключ>`; не слова, не подсвечиваются */
   notes?: string[];
@@ -66,6 +68,8 @@ interface Line {
   sep?: boolean;
   /** название молитвы над чертой — ключ `siddur.p.<ключ>` (Кадиш, Ашрей, Алейну…) */
   label?: string;
+  /** часть, которую говорят только в миньяне (Кадиш, Кдуша, Бареху…) — ключ `siddur.p.<ключ>`; свёрнута, раскрывается нажатием */
+  minyan?: string;
 }
 
 /**
@@ -131,6 +135,14 @@ function splitLines(sections: ShacharitText['sections'], shown: Shown): Line[][]
         text_(text.slice(pos));
         const clean = (x: string) => x.replace(/\s+/g, ' ').replace(/\(\s+/g, '(').trim();
         for (const w of words) w.gap = clean(w.gap);
+        // «(» в конце промежутка — начало следующего слова, а не хвост предыдущего
+        words.forEach((w, k) => {
+          const open = /\s*([([]+)$/.exec(w.gap);
+          if (open && words[k + 1]) {
+            w.gap = w.gap.slice(0, open.index);
+            words[k + 1].pre = open[1];
+          }
+        });
         return {
           lead: clean(lead),
           words,
@@ -146,6 +158,59 @@ function splitLines(sections: ShacharitText['sections'], shown: Shown): Line[][]
 }
 
 const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
+
+/**
+ * Части, которые говорят только в миньяне (владелец, 30.11.2026: «Кдуша, Модим при повторении, Кадиш — скрытым элементом, при нажатии
+ * раскрываться, чтобы не отвлекали того, кто молится сам»): Кадиш со своими продолжениями, Бареху с ответом, Кдуша, Модим де-рабанан;
+ * целиком — раздел «Чтение Торы» и зимун Биркат ґа-мазон. Строка получает `minyan` — ключ названия (`siddur.p.<ключ>`).
+ */
+const MINYAN_SECTIONS: Record<string, string> = { 'קריאת התורה': 'torah', 'זימון': 'zimun' };
+const MINYAN_NOTES: Record<string, string> = { kedusha: 'kedusha', 'modim-drabbanan': 'modim-drabbanan' };
+const KADDISH_GOES_ON = ['יהא שלמא', 'תתקבל', 'עשה שלום', 'על ישראל'];
+const BARCHU_GOES_ON = ['ברוך יי'];
+const lineStart = (line: Line) => line.words.slice(0, 2).map((w) => normalizeGlossWord(w.he)).join(' ');
+
+function markMinyan(sections: ShacharitText['sections'], lines: Line[][]): Line[][] {
+  return lines.map((section, si) => {
+    const whole = MINYAN_SECTIONS[sections[si].title];
+    let open: { key: string; goesOn: string[] } | null = null;
+    return section.map((line): Line => {
+      if (whole) return { ...line, minyan: whole };
+      const note = line.words[0]?.notes?.find((n) => MINYAN_NOTES[n]);
+      if (note) {
+        open = null;
+        const notes = line.words[0].notes!.filter((n) => n !== note);
+        const words = [{ ...line.words[0], notes: notes.length ? notes : undefined }, ...line.words.slice(1)];
+        return { ...line, words, minyan: MINYAN_NOTES[note] };
+      }
+      if (line.label?.startsWith('kaddish') || line.label === 'barchu') {
+        open = { key: line.label, goesOn: line.label === 'barchu' ? BARCHU_GOES_ON : KADDISH_GOES_ON };
+        return { ...line, minyan: line.label };
+      }
+      if (open && !line.sep && open.goesOn.some((x) => lineStart(line).startsWith(x))) return { ...line, minyan: open.key };
+      open = null;
+      return line;
+    });
+  });
+}
+
+/** Строки раздела — подряд идущие строки одной части миньяна вместе. */
+interface Group {
+  id: string;
+  minyan?: string;
+  items: { line: Line; index: number }[];
+}
+function groupLines(si: number, section: Line[]): Group[] {
+  const out: Group[] = [];
+  section.forEach((line, index) => {
+    const last = out.at(-1);
+    // новая часть миньяна — с собственной строки с названием (Кадиш сразу после Кадиша — отдельно)
+    if (last && line.minyan && last.minyan === line.minyan && !(line.label && line.label === line.minyan)) last.items.push({ line, index });
+    else out.push({ id: `${si}:${index}`, minyan: line.minyan, items: [{ line, index }] });
+  });
+  return out;
+}
+const MINYAN_KEY = 'niflaot:siddur-minyan';
 
 interface LineProps {
   line: Line;
@@ -216,6 +281,7 @@ const PrayerLine = memo(function PrayerLine({ line, tr, lang, pron, taamim, dir,
         {line.words.map((w) => (
           <span key={w.i}>
             {w.notes && <Notes keys={w.notes} />}
+            {w.pre}
             <span data-i={w.i} className={cls(w)} onClick={() => onTap(w.i)}>
               {he(w.he)}
             </span>
@@ -232,12 +298,14 @@ const PrayerLine = memo(function PrayerLine({ line, tr, lang, pron, taamim, dir,
           {w.notes && <Notes keys={w.notes} />}
           <span data-i={w.i} className={`shacharit-word ${cls(w)}`} onClick={() => onTap(w.i)}>
             <span className="shacharit-word-tr" dir="ltr">
-              {(translate ? (w.big ? cap : (x: string) => x)(glossOf(glossary, line.words, k)) : trs[k]) +
+              {(w.pre ?? '') + (translate ? (w.big ? cap : (x: string) => x)(glossOf(glossary, line.words, k)) : trs[k]) +
                 (k === line.words.length - 1 ? w.gap.replace(/:$/, '.') : w.gap)}
             </span>
             {(tr === 'duo' || (translate && tr === 'he')) && (
               <span className="shacharit-word-he he" dir="rtl" lang="he">
+                {w.pre}
                 {he(w.he)}
+                {w.gap}
               </span>
             )}
           </span>{' '}
@@ -359,8 +427,51 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
   // вставки Амиды — по календарю на сегодня; «Показать все вставки» — весь текст сидура с пометками
   const [allInserts, setAllInserts] = useState(false);
   const shown = useMemo<Shown>(() => (allInserts ? null : todaysConds(prayer)), [allInserts, prayer]);
-  const lines = useMemo(() => (data ? splitLines(data.sections, shown) : []), [data, shown]);
+  const lines = useMemo(() => (data ? markMinyan(data.sections, splitLines(data.sections, shown)) : []), [data, shown]);
   const words = useMemo(() => lines.flat().flatMap((l) => l.words), [lines]);
+  const groups = useMemo(() => lines.map((section, si) => groupLines(si, section)), [lines]);
+  // части миньяна: свёрнуты; «Я молюсь в миньяне» — раскрыть все (помнится на устройстве)
+  const [minyanAll, setMinyanAll] = useState(() => {
+    try {
+      return localStorage.getItem(MINYAN_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
+  const [opened, setOpened] = useState<ReadonlySet<string>>(new Set());
+  const toggleAll = () => {
+    const next = !minyanAll;
+    setMinyanAll(next);
+    setOpened(new Set());
+    try {
+      if (next) localStorage.setItem(MINYAN_KEY, '1');
+      else localStorage.removeItem(MINYAN_KEY);
+    } catch {
+      /* нет хранилища */
+    }
+  };
+  const isOpen = (id: string) => minyanAll !== opened.has(id);
+  const toggle = (id: string) =>
+    setOpened((cur) => {
+      const next = new Set(cur);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  // свёрнутые слова подсветка пропускает
+  const folded = useMemo(() => {
+    const out = new Set<number>();
+    for (const section of groups)
+      for (const g of section)
+        if (g.minyan && minyanAll === opened.has(g.id)) for (const { line } of g.items) for (const w of line.words) out.add(w.i);
+    return out;
+  }, [groups, minyanAll, opened]);
+  const nextShown = useCallback((i: number) => {
+    let k = i;
+    while (k < words.length && folded.has(k)) k++;
+    return k;
+  }, [folded, words.length]);
+  const hasMinyan = groups.some((section) => section.some((g) => g.minyan));
   const translitLang: TrLang = locale === 'ru' || locale === 'de' ? locale : 'en';
 
   // подсветка, как в «Шнаим микра»: нажатие на слово — с него; ▶ — дальше сама, по длине слова и скорости
@@ -378,15 +489,16 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
     remainingMs.current = null;
     deadline.current = Date.now() + duration;
     const timer = window.setTimeout(() => {
-      if (active + 1 >= total) {
+      const next = nextShown(active + 1);
+      if (next >= total) {
         setHl('stopped');
         markStudied();
         return;
       }
-      setActive(active + 1);
+      setActive(next);
     }, duration);
     return () => window.clearTimeout(timer);
-  }, [active, hl, rate, total, words]);
+  }, [active, hl, rate, total, words, nextShown]);
   useEffect(() => {
     if (active < 0) return;
     document.querySelector(`.shacharit-text [data-i="${active}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' });
@@ -405,7 +517,7 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
       setHl('paused');
       return;
     }
-    if (hl === 'stopped' && (active < 0 || active >= total - 1)) setActive(0);
+    if (hl === 'stopped' && (active < 0 || active >= total - 1)) setActive(nextShown(0));
     remainingMs.current = hl === 'paused' ? remainingMs.current : null;
     setHl('playing');
   };
@@ -455,6 +567,14 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
                 </button>
               </p>
             )}
+            {hasMinyan && (
+              <p className="sd-auto no-print">
+                <span>{t('siddur.mn.note')}</span>{' '}
+                <button type="button" className="sd-auto-btn" onClick={toggleAll} aria-pressed={minyanAll}>
+                  {t(minyanAll ? 'siddur.mn.closeAll' : 'siddur.mn.openAll')}
+                </button>
+              </p>
+            )}
             <article className="shacharit-text">
               {sections.map((section, si) => (
                 <section className="shacharit-section" id={section.id} key={section.id}>
@@ -464,28 +584,43 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
                       {ui !== 'he' && section.t?.[translitLang] && <small>{section.t[translitLang]}</small>}
                     </h2>
                   )}
-                  {lines[si].map((line, index) => (
-                    <div key={index} className={`shacharit-prayer${line.sep ? ' sd-sep' : ''}`}>
-                      {line.label && (
-                        <div className="sd-bless" dir="auto">
-                          {t(`siddur.p.${line.label}` as MessageKey)}
-                        </div>
-                      )}
-                      <PrayerLine
-                        line={line}
-                        tr={view.tr}
-                        lang={translitLang}
-                        pron={view.pron}
-                        taamim={view.taamim}
-                        dir={view.trDir}
-                        active={active >= line.first && active <= line.last ? active : -1}
-                        past={active > line.last}
-                        onTap={onTap}
-                        translate={view.glossLang === 'de' && !!GLOSS_DE[prayer] && (GLOSS_DE[prayer]?.sections?.includes(section.key) ?? true)}
-                        glossary={germanGlossary}
-                      />
-                    </div>
-                  ))}
+                  {groups[si].map((group) => {
+                    const render = ({ line, index }: Group['items'][number], inBlock: boolean) => (
+                      <div key={index} className={`shacharit-prayer${line.sep && !(inBlock && index === group.items[0].index) ? ' sd-sep' : ''}`}>
+                        {line.label && !(inBlock && line.label === group.minyan) && (
+                          <div className="sd-bless" dir="auto">
+                            {t(`siddur.p.${line.label}` as MessageKey)}
+                          </div>
+                        )}
+                        <PrayerLine
+                          line={line}
+                          tr={view.tr}
+                          lang={translitLang}
+                          pron={view.pron}
+                          taamim={view.taamim}
+                          dir={view.trDir}
+                          active={active >= line.first && active <= line.last ? active : -1}
+                          past={active > line.last}
+                          onTap={onTap}
+                          translate={view.glossLang === 'de' && !!GLOSS_DE[prayer] && (GLOSS_DE[prayer]?.sections?.includes(section.key) ?? true)}
+                          glossary={germanGlossary}
+                        />
+                      </div>
+                    );
+                    if (!group.minyan) return group.items.map((item) => render(item, false));
+                    const open = isOpen(group.id);
+                    const bodyId = `sd-mn-${group.id.replace(':', '-')}`;
+                    return (
+                      <div key={group.id} className={`sd-minyan${open ? ' open' : ''}`}>
+                        <button type="button" className="sd-minyan-head" aria-expanded={open} aria-controls={bodyId} onClick={() => toggle(group.id)}>
+                          <span className="sd-minyan-name" dir="auto">{t(`siddur.p.${group.minyan}` as MessageKey)}</span>
+                          <span className="sd-minyan-when" dir="auto">{t(group.minyan === 'zimun' ? 'siddur.mn.zimun' : 'siddur.mn.only')}</span>
+                          <span className="sd-minyan-act no-print">{t(open ? 'siddur.mn.hide' : 'siddur.mn.show')} {open ? '▴' : '▾'}</span>
+                        </button>
+                        {open && <div id={bodyId}>{group.items.map((item) => render(item, true))}</div>}
+                      </div>
+                    );
+                  })}
                 </section>
               ))}
             </article>
