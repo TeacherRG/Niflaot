@@ -20,6 +20,14 @@
  */
 import type { ReadLang } from './translit';
 
+/**
+ * Язык транслита: языки сайта и украинский (владелец, 30.11.2026: «сделай транслитерацию украинскую — у нас нет украинского»;
+ * выбирается в «⚙ Настройки чтения» — `trLang`). uk: ה — «г» (украинское г — это h), ג — «ґ», хирик — «і»; «йа / йе / йу / йі» —
+ * «я / є / ю / ї» (גּוֹיִם — «гоїм», יַעֲקֹב — «Яакойв»).
+ */
+export type TrLang = ReadLang | 'uk';
+export const TR_LANGS: TrLang[] = ['ru', 'en', 'de', 'uk'];
+
 type Profile = {
   qamats: string;
   /** камац катан (в сефардском — «о», в ашкеназском — как камац) */
@@ -43,17 +51,21 @@ type Profile = {
   apostrophe: boolean;
   /** йуд после цере: в ашкеназском он уже в цере («ей»), в сефардском — «Элоґэйну», «Eloheinu» */
   tsereYod?: string;
-  /** ru, сефардское: ל на конце и перед י — мягкая («гадоль», «Эль», «эльйон»); «йа», «йэ», «йу» после гласной и в начале — «я», «е», «ю» */
-  ruSef?: boolean;
+  /** сефардское (ru, uk): ל на конце и перед י — мягкая («гадоль», «Эль», «эльйон») */
+  softL?: boolean;
+  /** ru: «е» в начале слова и после гласной — «э» */
+  eInit?: boolean;
+  /** окончательная правка слова: ru-сефардское — «йа» → «я»…; uk — «йа» → «я», «йі» → «ї»… */
+  sounds?: (s: string) => string;
   names: { adonai: string; elokim: string; kel: string; keli: string; kah: string; shaddai: string };
 };
 
-const PROFILES: Record<ReadLang, Profile> = {
+const PROFILES: Record<TrLang, Profile> = {
   ru: {
     qamats: 'о', holam: 'ой', tsere: 'ей', segol: 'е', patah: 'а', hiriq: 'и', qubuts: 'у', shuruq: 'у', shevaNa: 'е', namesHolam: 'о', qamatsQatan: 'о',
     cons: { ב: ['б', 'в'], ג: 'г', ד: 'д', ה: 'ґ', ו: 'в', ז: 'з', ח: 'х', ט: 'т', י: 'й', כ: ['к', 'х'], ל: 'л', מ: 'м', נ: 'н',
       ס: 'с', פ: ['п', 'ф'], צ: 'ц', ק: 'к', ר: 'р', שׁ: 'ш', שׂ: 'с', ת: ['т', 'с'] },
-    k: 'к', finalYod: 'й', apostrophe: false,
+    k: 'к', finalYod: 'й', apostrophe: false, eInit: true,
     names: { adonai: 'Адойной', elokim: 'Элоґим', kel: 'Эйл', keli: 'Эйли', kah: 'Йо', shaddai: 'Шадай' },
   },
   en: {
@@ -70,14 +82,21 @@ const PROFILES: Record<ReadLang, Profile> = {
     k: 'k', finalYod: 'j', apostrophe: true,
     names: { adonai: 'Adonoj', elokim: 'Elohim', kel: 'Ejl', keli: 'Ejli', kah: 'Jo', shaddai: 'Schadaj' },
   },
+  uk: {
+    qamats: 'о', holam: 'ой', tsere: 'ей', segol: 'е', patah: 'а', hiriq: 'і', qubuts: 'у', shuruq: 'у', shevaNa: 'е', namesHolam: 'о', qamatsQatan: 'о',
+    cons: { ב: ['б', 'в'], ג: 'ґ', ד: 'д', ה: 'г', ו: 'в', ז: 'з', ח: 'х', ט: 'т', י: 'й', כ: ['к', 'х'], ל: 'л', מ: 'м', נ: 'н',
+      ס: 'с', פ: ['п', 'ф'], צ: 'ц', ק: 'к', ר: 'р', שׁ: 'ш', שׂ: 'с', ת: ['т', 'с'] },
+    k: 'к', finalYod: 'й', apostrophe: false, sounds: (x) => ukSounds(x),
+    names: { adonai: 'Адойной', elokim: 'Елогім', kel: 'Ейл', keli: 'Ейлі', kah: 'Йо', shaddai: 'Шадай' },
+  },
 };
 
 /** Произношение: ашкеназское (как читают Теґилим в Хабаде, по умолчанию) или сефардское. */
 export type Pron = 'ash' | 'sef';
 export const PRONS: Pron[] = ['ash', 'sef'];
 
-const SEF: Record<ReadLang, Profile> = {
-  ru: { ...PROFILES.ru, qamats: 'а', qamatsQatan: 'о', holam: 'о', namesHolam: 'о', tsere: 'э', segol: 'э', shevaNa: 'э', tsereYod: 'й', ruSef: true,
+const SEF: Record<TrLang, Profile> = {
+  ru: { ...PROFILES.ru, qamats: 'а', qamatsQatan: 'о', holam: 'о', namesHolam: 'о', tsere: 'э', segol: 'э', shevaNa: 'э', tsereYod: 'й', softL: true, sounds: (x) => ruSefSounds(x),
     cons: { ...PROFILES.ru.cons, ת: ['т', 'т'] },
     names: { adonai: 'Адонай', elokim: 'Элоґим', kel: 'Эль', keli: 'Эли', kah: 'Йа', shaddai: 'Шадай' } },
   en: { ...PROFILES.en, qamats: 'a', qamatsQatan: 'o', holam: 'o', namesHolam: 'o', tsere: 'e', tsereYod: 'i',
@@ -86,6 +105,9 @@ const SEF: Record<ReadLang, Profile> = {
   de: { ...PROFILES.de, qamats: 'a', qamatsQatan: 'o', holam: 'o', namesHolam: 'o', tsere: 'e', tsereYod: 'j',
     cons: { ...PROFILES.de.cons, ת: ['t', 't'] },
     names: { adonai: 'Adonai', elokim: 'Elohim', kel: 'El', keli: 'Eli', kah: 'Jah', shaddai: 'Schadai' } },
+  uk: { ...PROFILES.uk, qamats: 'а', qamatsQatan: 'о', holam: 'о', namesHolam: 'о', tsere: 'е', tsereYod: 'й', softL: true,
+    cons: { ...PROFILES.uk.cons, ת: ['т', 'т'] },
+    names: { adonai: 'Адонай', elokim: 'Елогім', kel: 'Ель', keli: 'Елі', kah: 'Йа', shaddai: 'Шадай' } },
 };
 
 const SHEVA = 'ְ', HSEGOL = 'ֱ', HPATAH = 'ֲ', HQAMATS = 'ֳ', HIRIQ = 'ִ', TSERE = 'ֵ', SEGOL = 'ֶ',
@@ -221,7 +243,7 @@ function plain(cls: Cl[], o: Profile, word: string, opts: { holam?: string; kol?
       default: return '';
     }
   };
-  const vowelEnd = (x: string) => /([aeiouаеэиоуыяю]|ej)$/.test(x); // de: цере «ej» — тоже гласная
+  const vowelEnd = (x: string) => /([aeiouаеэиоуыяюіїє]|ej)$/.test(x); // de: цере «ej» — тоже гласная
   for (let i = 0; i < cls.length; i++) {
     const cl = cls[i];
     const prev = cls[i - 1];
@@ -263,21 +285,24 @@ function plain(cls: Cl[], o: Profile, word: string, opts: { holam?: string; kol?
       continue;
     }
     let cons = consonant(cl, i, cls, o);
-    if (o.ruSef && cl.ch === 'ל' && ((last && !opts.prefix) || (next?.ch === 'י' && (!cl.vowel || (cl.vowel === SHEVA && !shevaIsNa(i, cls, word)))))) cons = 'ль';
+    if (o.softL && cl.ch === 'ל' && ((last && !opts.prefix) || (next?.ch === 'י' && (!cl.vowel || (cl.vowel === SHEVA && !shevaIsNa(i, cls, word)))))) cons = 'ль';
     if (cons && cons === o.cons['י'] && s.endsWith(cons)) cons = ''; // גּוֹיִם — гойим, не гоййим
     if (cons === 'y' && /[oe]i$/.test(s)) s = s.slice(0, -1);
     let vow = cl.vowel === SHEVA ? (shevaIsNa(i, cls, word) ? o.shevaNa : '') : vowelOf(cl.vowel);
     if (cl.vowel === QAMATS && qatan(i, cls, word, opts.kol)) vow = o.qamatsQatan;
     if (o.apostrophe && !cons && vow && vowelEnd(s)) vow = `'${vow}`;
-    if (!o.apostrophe && !cons && /^е/.test(vow) && (s === '' || vowelEnd(s))) vow = vow.replace(/^е/, 'э');
+    if (o.eInit && !cons && /^е/.test(vow) && (s === '' || vowelEnd(s))) vow = vow.replace(/^е/, 'э');
     s += cons + vow;
   }
-  return o.ruSef ? ruSefSounds(s) : s;
+  return o.sounds ? o.sounds(s) : s;
 }
 
 /** ru, сефардское: «йа», «йэ», «йу», «йи» в начале слова и после гласной — «я», «е», «ю», «и» (Яаков, ешуа, Ицхак, хаим) */
 const ruSefSounds = (s: string) =>
   s.replace(/(^|[аэиоуяею])й([аэуи])/g, (_, a: string, v: string) => a + ({ а: 'я', э: 'е', у: 'ю', и: 'и' } as Record<string, string>)[v]);
+
+/** uk: «йа», «йе», «йу», «йі» — «я», «є», «ю», «ї» (Яаков, єгґу, гоїм, Їсроейл); «і» на месте א / ע — как есть (гоіш, решоім) */
+const ukSounds = (s: string) => s.replace(/й([аеуі])/g, (_, v: string) => ({ а: 'я', е: 'є', у: 'ю', і: 'ї' } as Record<string, string>)[v]);
 
 const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
 
@@ -308,14 +333,14 @@ function divineName(cls: Cl[], o: Profile, word: string): string | null {
   if ((m = sk.match(/^([והבכלמש]{0,2})יה$/)) && cls[cls.length - 1].dagesh) return join(prefix(m[1].length), o.names.kah);
   if (sk === 'הללויה' && cls[cls.length - 1].dagesh) {
     const w = `${plain(cls.slice(0, 4), o, word)}${o.names.kah.toLowerCase()}`;
-    return o.ruSef ? ruSefSounds(w) : w; // «ґалэлуя»
+    return o.sounds ? o.sounds(w) : w; // «ґалэлуя»
   }
   if (sk === 'שדי' && (cls[1].vowel === PATAH || cls[1].vowel === QAMATS)) return o.names.shaddai;
   return null;
 }
 
 /** Кусок текста между пробелами (слова через макаф — через дефис); паcек «׀» и знаки — пустая строка. */
-export function translitToken(token: string, lang: ReadLang, pron: Pron = 'ash'): string {
+export function translitToken(token: string, lang: TrLang, pron: Pron = 'ash'): string {
   const o = pron === 'sef' ? SEF[lang] : PROFILES[lang];
   const parts = token.split(MAQAF);
   return parts
@@ -328,14 +353,14 @@ export function translitToken(token: string, lang: ReadLang, pron: Pron = 'ash')
 }
 
 /** Сокращения сидура, которые произносят буквами («Ле-шем ихуд»: שֵׁם י״ה בו״ה). */
-const SIDDUR_ABBR: Record<string, Record<Pron, Record<ReadLang, string>>> = {
+const SIDDUR_ABBR: Record<string, Record<Pron, Record<TrLang, string>>> = {
   'י״ה': {
-    ash: { ru: 'Йуд-Кей', en: 'Yud-Kei', de: 'Jud-Kej' },
-    sef: { ru: 'Йуд-Хе', en: 'Yud-He', de: 'Jud-He' },
+    ash: { ru: 'Йуд-Кей', en: 'Yud-Kei', de: 'Jud-Kej', uk: 'Йуд-Кей' },
+    sef: { ru: 'Йуд-Хе', en: 'Yud-He', de: 'Jud-He', uk: 'Йуд-Ге' },
   },
   'בו״ה': {
-    ash: { ru: 'бе-Вов-Кей', en: 'be-Vov-Kei', de: 'be-Wow-Kej' },
-    sef: { ru: 'бе-Вав-Хе', en: 'be-Vav-He', de: 'be-Waw-He' },
+    ash: { ru: 'бе-Вов-Кей', en: 'be-Vov-Kei', de: 'be-Wow-Kej', uk: 'бе-Вов-Кей' },
+    sef: { ru: 'бе-Вав-Хе', en: 'be-Vav-He', de: 'be-Waw-He', uk: 'бе-Вав-Ге' },
   },
 };
 
@@ -364,7 +389,7 @@ export function siddurBareVav(part: string): string {
   return part.replace(/([\u05D0-\u05EA][\u05BC\u05C1\u05C2]*)ו(?=[\u05D0-\u05EA])/gu, '$1ו\u05B9');
 }
 
-export function translitSiddurToken(token: string, lang: ReadLang, pron: Pron = 'ash'): string {
+export function translitSiddurToken(token: string, lang: TrLang, pron: Pron = 'ash'): string {
   const abbr = SIDDUR_ABBR[token.replace(/["\u05F4]/gu, '\u05F4')];
   if (abbr) return abbr[pron][lang];
   const normalized = token
@@ -381,7 +406,7 @@ export function translitSiddurToken(token: string, lang: ReadLang, pron: Pron = 
 }
 
 /** Стих по кускам: первое слово — с большой буквы. */
-export function translitTokens(toks: string[], lang: ReadLang, pron: Pron = 'ash'): string[] {
+export function translitTokens(toks: string[], lang: TrLang, pron: Pron = 'ash'): string[] {
   const out = toks.map((x) => translitToken(x, lang, pron));
   const first = out.findIndex(Boolean);
   if (first >= 0) out[first] = cap(out[first]);

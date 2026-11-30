@@ -5,8 +5,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { ALIYOT, SHNAYIM, aliyahOfDay, shnayimParsha, type ShnayimText } from '../src/core/shnayim';
 import { PRAYERS } from '../src/core/siddur';
-import { GLOSS_DE, glossWord } from '../src/core/siddurGloss';
-import { translitSiddurToken, translitToken, translitTokens } from '../src/core/tehillimTranslit';
+import { GLOSS, glossWord } from '../src/core/siddurGloss';
+import { TR_LANGS, translitSiddurToken, translitToken, translitTokens } from '../src/core/tehillimTranslit';
 import { hasLiving, type Living } from '../src/core/living';
 import { CHAPTERS, chapterAudioTracks, weekdayOf, weekdayPortion, dailyPortion, hebrewDayForDate, shortHebrewMonth, stripTaamim, tokens } from '../src/core/reading';
 
@@ -121,13 +121,13 @@ for (const p of SHNAYIM) {
 // Имена — как их произносят, читая Теґилим (Адойной, Элоґим, Йо…): ни заменных форм (Адо-ной, Элоким, Ка), ни чтения יהוה по буквам;
 // образцовые стихи — слово в слово
 const LANGS = ['ru', 'en', 'de'] as const;
-const BAD_NAME = /(^|[^a-zа-яёґ])(ado-no[ij]|адо-ной|elokim|элоким|keil|kejl|кейл|kah|ка(?=$)|sha-dai|scha-daj|ша-дай|yahweh|jahwe|ягве|yehovah?|jehowa|йеґова)([^a-zа-яёґ]|$)/i;
+const BAD_NAME = /(^|[^a-zа-яёґіїє])(ado-no[ij]|адо-ной|elokim|элоким|keil|kejl|кейл|kah|ка(?=$)|sha-dai|scha-daj|ша-дай|yahweh|jahwe|ягве|yehovah?|jehowa|йеґова|єгова)([^a-zа-яёґіїє]|$)/i;
 let trWords = 0;
 const allVerses = [...Array.from({ length: CHAPTERS }, (_, k) => JSON.parse(readFileSync(new URL(`${k + 1}.json`, dir), 'utf8')).v as string[]).flat(), ...haazinu.v];
 for (const verse of allVerses) {
   for (const x of tokens(verse)) {
     if (!x.w) continue;
-    for (const lang of LANGS) for (const pron of ['ash', 'sef'] as const) {
+    for (const lang of TR_LANGS) for (const pron of ['ash', 'sef'] as const) {
       trWords++;
       const r = translitToken(x.s, lang, pron);
       if (!r) errors.push(`транслит (${lang}): пусто у «${x.s}»`);
@@ -240,7 +240,7 @@ for (const prayer of PRAYERS) {
       for (const w of line.match(SIDDUR_WORD) ?? []) {
         siddurWords++;
         if (!/[\u05B0-\u05BC\u05C7]/.test(w) && !['י״ה', 'בו״ה'].includes(w)) errors.push(`${prayer}, ${sec.title}: слово без огласовок (пояснение?): ${w}`);
-        for (const lang of ['ru', 'en', 'de'] as const)
+        for (const lang of TR_LANGS)
           for (const pron of ['ash', 'sef'] as const) {
             const t = translitSiddurToken(w, lang, pron);
             if (!t || /[\u0590-\u05FF]/.test(t)) errors.push(`${prayer}: транслит ${lang}/${pron} слова ${w} — «${t}»`);
@@ -251,6 +251,14 @@ for (const prayer of PRAYERS) {
 const sidSample: [string, string][] = [['בְּשָֹפָה', 'бесофо'], ['שִֹֽיחַ', 'сиах'], ['י״ה', 'Йуд-Кей'], ['בו״ה', 'бе-Вов-Кей'], ['לַייָ', 'ла-Адойной'], ['מֶֽלֶךְ', 'мелех'],
   // сидур Хабада: холам перед ש — точкой ש (משֶׁה), ו без точки, две шва в конце слова (владелец, 30.11.2026: «в Минхе нет транслита»)
   ['אֶל־משֶׁה', 'эл-мойше'], ['חשֶׁךְ', 'хойшех'], ['שְׁלשָׁה', 'шелойшо'], ['ישְׁבֵי', 'йойшевей'], ['חַטֹּאות', 'хатойс'], ['חַטָּאוֹת', 'хатоойс'], ['דְּרומִית', 'дероймис'], ['הַקּשְׁטְ', 'ґакойшт'], ['אִישׁ', 'иш']];
+// украинский транслит (владелец, 30.11.2026): ה — «г», ג — «ґ», хирик — «і», «йі» — «ї»
+const ukSample: [string, string, 'ash' | 'sef'][] = [['מִזְמוֹר לְדָוִד יְהוָה רֹעִי לֹא אֶחְסָר', 'Мізмойр ледовід Адойной рої лой ехсор', 'ash'],
+  ['לָמָּה רָגְשׁוּ גוֹיִם', 'Ломо роґшу ґоїм', 'ash'], ['הַלְלוּיָהּ הַלְלוּ עַבְדֵי יְהוָה', 'Галелуя галелу авдей Адонай', 'sef']];
+for (const [v, want, pron] of ukSample) {
+  const got = translitTokens(v.split(' '), 'uk', pron).join(' ');
+  if (got !== want) errors.push(`транслит uk/${pron}: «${got}», нужно «${want}»`);
+}
+if (translitSiddurToken('יְיָ', 'uk') !== 'Адойной') errors.push(`транслит uk: יְיָ — «${translitSiddurToken('יְיָ', 'uk')}»`);
 for (const [w, want] of sidSample) if (translitSiddurToken(w, 'ru') !== want) errors.push(`Шахарит: ${w} — «${translitSiddurToken(w, 'ru')}», нужно «${want}»`);
 // правила транслита (владелец, 19.11.2026, по образцу сефардской Амиды): ה на конце не читается — и с мапиком, в обоих
 // произношениях; сефардское ru — цере, сеголь, шва-на «э», цере с йудом «эй», ל на конце и перед י — «ль», «я / е / ю / и»
@@ -263,15 +271,15 @@ const sefSample: [string, string, 'ash' | 'sef'][] = [
 ];
 for (const [w, want, pron] of sefSample) if (translitSiddurToken(w, 'ru', pron) !== want) errors.push(`транслит ${pron}: ${w} — «${translitSiddurToken(w, 'ru', pron)}», нужно «${want}»`);
 
-// пословный немецкий перевод сидура (`src/core/siddurGloss.ts`): у каждого слова разделов с переводом — значение, Имена — G-tt
+// пословный перевод сидура (`src/core/siddurGloss.ts`, немецкий и украинский): у каждого слова разделов с переводом — значение, Имена — G-tt / Б-г
 let glossed = 0;
-for (const [prayer, files] of Object.entries(GLOSS_DE)) {
+for (const [prayer, files] of [...Object.entries(GLOSS.de), ...Object.entries(GLOSS.uk)]) {
   const siddur = JSON.parse(readFileSync(new URL(`../public/reading/siddur/${prayer}-he.json`, import.meta.url), 'utf8')) as {
     sections: { key: string; lines: string[] }[];
   };
   for (const file of files ?? []) {
     const glossary = JSON.parse(readFileSync(new URL(`../public${file.url}`, import.meta.url), 'utf8')) as Record<string, string>;
-    for (const [k, v] of Object.entries(glossary)) if (/\bGott\b|Götter/.test(v)) errors.push(`${file.url}: ${k} — «${v}» (Имена — G-tt)`);
+    for (const [k, v] of Object.entries(glossary)) if (/\bGott\b|Götter|(^|[^А-Яа-яІіЇїЄєҐґ'-])(Бог|Господ)/.test(v)) errors.push(`${file.url}: ${k} — «${v}» (Имена — G-tt, Б-г, Г-сподь)`);
     const missing = new Set<string>();
     for (const sec of siddur.sections) {
       if (file.sections && !file.sections.includes(sec.key)) continue;
@@ -290,4 +298,4 @@ if (errors.length) {
   console.error(errors.slice(0, 20).join('\n'));
   process.exit(1);
 }
-console.log(`✓ Святое чтение: Теґилим — ${CHAPTERS} глав, ${total} слов, кери, Имена; Аазину — ${haazinu.v.length} стихов; шнаим микра — ${SHNAYIM.length} гл., ${shnVerses} стихов; транслит — ${trWords} слов; разметка по паузам — ${timed} записей; маячки «Мысль к стиху» — ${beacons}; сидур — ${siddurSections.join(', ')} разделов, ${siddurWords} слов, пословный немецкий — ${glossed} слов`);
+console.log(`✓ Святое чтение: Теґилим — ${CHAPTERS} глав, ${total} слов, кери, Имена; Аазину — ${haazinu.v.length} стихов; шнаим микра — ${SHNAYIM.length} гл., ${shnVerses} стихов; транслит — ${trWords} слов; разметка по паузам — ${timed} записей; маячки «Мысль к стиху» — ${beacons}; сидур — ${siddurSections.join(', ')} разделов, ${siddurWords} слов, пословный перевод — ${glossed} слов`);

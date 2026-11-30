@@ -87,6 +87,10 @@ TITLES = {
     'מים אחרונים': ('Маим ахроним', 'Mayim Acharonim', 'Majim acharonim'),
     'זימון': ('Зимун', 'Zimun', 'Simun'),
     'ברכת המזון': ('Биркат ґа-мазон', 'Birkat Hamazon', 'Birkat ha-Mason'),
+    'מבצע תפילין': ('Мивца тфилин · благословения Торы, тфилин, Шма', 'Mivtza Tefillin · Torah blessings, tefillin, Shema',
+                    'Mivza Tefillin · Segen über die Tora, Tefillin, Schma'),
+    'תפילה קצרה': ('Короткая Амида · «Ґавинейну»', 'Short Amidah · Havinenu', 'Kurze Amida · Hawinenu'),
+    'בריך רחמנא': ('Брих рахамана · коротко после хлеба', 'Brich Rachamana · short blessing after bread', 'Brich Rachamana · kurz nach dem Brot'),
 }
 PRAYERS = {'shacharit': SHACHARIT, 'mincha': MINCHA, 'maariv': MAARIV, 'birkat-hamazon': BIRKAT}
 # сокращения без огласовок, которые произносят
@@ -350,9 +354,63 @@ def clean_line(text: str) -> str:
     return s if LETTER.search(s) else ''
 
 
+# «Для начинающих» (владелец, 30.11.2026: «в конце сидура раздел для начинающих — Мивца тфилин: брохи на Тору, на тфилин, Шма;
+# короткая Амида; Брих рахамана»): строки берутся из готовых молитв (`take` — по началу строки), чего в выгрузке нет — свой текст:
+# «Ґавинейну» — Брахот 29а, Шульхан арух, Орах хаим 110:1; «Брих рахамана» — Брахот 40б (так благословил пастух Биньямин).
+HAVINENU = ('⟦havinenu⟧ ⟦p⟧ הֲבִינֵנוּ יְיָ אֱלֹהֵינוּ לָדַעַת דְּרָכֶיךָ, וּמוֹל אֶת לְבָבֵנוּ לְיִרְאָתֶךָ, וְתִסְלַח לָנוּ לִהְיוֹת גְּאוּלִים, '
+            'וְרַחֲקֵנוּ מִמַּכְאוֹב, וְדַשְּׁנֵנוּ בִּנְאוֹת אַרְצֶךָ, וּנְפוּצוֹתֵינוּ מֵאַרְבַּע תְּקַבֵּץ, וְהַתּוֹעִים עַל דַּעְתְּךָ יִשָּׁפֵטוּ, '
+            'וְעַל הָרְשָׁעִים תָּנִיף יָדֶךָ, וְיִשְׂמְחוּ צַדִּיקִים בְּבִנְיַן עִירֶךָ, וּבְתִקּוּן הֵיכָלֶךָ, וּבִצְמִיחַת קֶרֶן לְדָוִד עַבְדֶּךָ, '
+            'וּבַעֲרִיכַת נֵר לְבֶן יִשַׁי מְשִׁיחֶךָ, טֶרֶם נִקְרָא אַתָּה תַעֲנֶה. בָּרוּךְ אַתָּה יְיָ, שׁוֹמֵעַ תְּפִלָּה:')
+BRICH = '⟦brich⟧ ⟦pr-brich⟧ בְּרִיךְ רַחֲמָנָא אֱלָהָנָא מַלְכָּא דְעָלְמָא מָרֵיהּ דְּהַאי פִּיתָּא:'
+
+
+def beginners(built: dict[str, list]) -> list:
+    def sec(prayer: str, title: str) -> list[str]:
+        return next(x['lines'] for x in built[prayer] if x['title'] == title)
+
+    def take(lines: list[str], start: str, mark: str | None = None) -> str:
+        plain = lambda x: re.sub(r'[\u0591-\u05C7]|⟦[^⟧]*⟧', '', x).strip()
+        line = next(x for x in lines if plain(x).startswith(start))
+        if mark:
+            line = re.sub(r'^(⟦[^⟧]*⟧\s*)+', '', line)
+            line = f'{mark} {line}'
+        return line
+
+    morning = sec('shacharit', 'ברכות השחר')
+    shema = sec('shacharit', 'ברכות קריאת שמע')
+    tefillin = data_tefillin()
+    mivtza = [
+        take(morning, 'ברוך אתה יי אלהינו מלך העולם, אשר קדשנו במצותיו, וצונו על דברי תורה', '⟦pr-torah-blessings⟧'),
+        take(morning, 'והערב נא'),
+        take(morning, 'ברוך אתה יי אלהינו מלך העולם, אשר בחר בנו', '⟦p⟧'),
+        f'⟦tefillin-hand⟧ ⟦pr-tefillin⟧ {tefillin}',
+        take(shema, 'שמע ישראל', '⟦pr-shema⟧'),
+        take(shema, 'ברוך שם כבוד'),
+        take(shema, 'ואהבת', '⟦p⟧'),
+    ]
+    amidah = sec('mincha', AMIDAH)
+    i_b4 = next(i for i, x in enumerate(amidah) if x.startswith('⟦b4⟧'))
+    i_b17 = next(i for i, x in enumerate(amidah) if x.startswith('⟦b17⟧'))
+    # без частей миньяна (Кдуша, Модим де-рабанан) и вставок хазана — молятся сами
+    solo = lambda x: not re.match(r'^(⟦\?chazan⟧|⟦kedusha⟧|⟦modim-drabbanan⟧)', x)
+    short = [x for x in amidah[:i_b4] if solo(x)] + [HAVINENU] + [x for x in amidah[i_b17:] if solo(x)]
+    out = []
+    for title, lines in (('מבצע תפילין', mivtza), ('תפילה קצרה', short), ('בריך רחמנא', [BRICH])):
+        ru, en, de = TITLES[title]
+        out.append({'key': f'Beginners/{title}', 'title': title, 't': {'ru': ru, 'en': en, 'de': de}, 'lines': lines})
+    return out
+
+
+def data_tefillin() -> str:
+    """благословение на тфилин руки (в Хабаде — одно, на руку): выгрузка, Shacharit/Tefillin/5"""
+    raw = json.loads(SRC.read_text(encoding='utf-8'))['text']['Shacharit']['Tefillin'][5]
+    return clean_line(re.sub(r'</?b>', '', raw))
+
+
 def main() -> None:
     data = json.loads(SRC.read_text(encoding='utf-8'))
     index = {}
+    built: dict[str, list] = {}
     for name, plan in PRAYERS.items():
         sections = []
         for path, title, start, end in plan:
@@ -406,6 +464,13 @@ def main() -> None:
         path.write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
         print(f'{path.relative_to(ROOT)}: {len(sections)} sections, {sum(len(s["lines"]) for s in sections)} lines')
         index[name] = [{'title': s['title'], 't': s['t']} for s in sections]
+        built[name] = sections
+    sections = beginners(built)
+    out = {**out, 'sections': sections}
+    path = OUT_DIR / 'beginners-he.json'
+    path.write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    print(f'{path.relative_to(ROOT)}: {len(sections)} sections, {sum(len(s["lines"]) for s in sections)} lines')
+    index['beginners'] = [{'title': s['title'], 't': s['t']} for s in sections]
     # меню «Разделы» — все молитвы сразу, без загрузки их текстов
     (OUT_DIR / 'index.json').write_text(json.dumps(index, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 
