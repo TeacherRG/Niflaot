@@ -75,7 +75,11 @@ VERB_CODES = {
     'w3ms': 'Vqw3ms', 'w3fs': 'Vqw3fs', 'w3mp': 'Vqw3mp', 'w1cs': 'Vqw1cs',
     'p3fs': 'Vqp3fs', 'p3cp': 'Vqp3cp', 'p2ms': 'Vqp2ms', 'p1cs': 'Vqp1cs', 'p1cp': 'Vqp1cp',
     'i3ms': 'Vqi3ms', 'i2ms': 'Vqi2ms', 'i1cs': 'Vqi1cs', 'i1cp': 'Vqi1cp', 'i3mp': 'Vqi3mp',
+    # биньяны — «он сделал» (прошедшее, 3 л. ед. ч.) каждого: פִּעֵל, הִפְעִיל, נִפְעַל, הִתְפַּעֵל (владелец, 30.11.2026: «дальше — биньяны»)
+    'piel': 'Vpp3ms', 'hifil': 'Vhp3ms', 'nifal': 'VNp3ms', 'hitpael': 'Vtp3ms',
 }
+# буквы биньяна спереди: הִ, נִ, הִתְ; у פִּעֵל — точка в средней букве, приставки нет
+B_PRE = {'piel': 0, 'hifil': 1, 'nifal': 1, 'hitpael': 2}
 # буквы окончания прошедшего — длинные первыми
 P_SUF = {'p3fs': ['ה'], 'p3cp': ['ו'], 'p2ms': ['תה', 'ת'], 'p1cs': ['תי'], 'p1cp': ['נו']}
 TORAH = {'Gen', 'Exod', 'Lev', 'Num', 'Deut'}
@@ -101,8 +105,9 @@ def verb_forms(meta, tr, rank):
             # рассказ: ו + глагол; прошедшее и будущее — один глагол, ни приставок, ни окончаний
             if len(segs) == 2 and segs[0] == 'C' and segs[1].startswith('Vqw'):
                 verb, num = segs[1], lems[1]
-            elif len(segs) == 1 and segs[0][:3] in ('Vqp', 'Vqi'):
-                verb, num = segs[0], lems[0]
+            elif len(segs) == 1 and (segs[0][:3] in ('Vqp', 'Vqi') or segs[0] in ('Vpp3ms', 'Vhp3ms', 'VNp3ms') or segs[0].startswith('Vtp')):
+                # הִתְפַּעֵל — every person of the past («он», «они», «я»…): «он сделал» alone is rare in the Prophets and Writings
+                verb, num = ('Vtp3ms' if segs[0].startswith('Vtp') else segs[0]), lems[0]
             else:
                 continue
             code = want.get(verb)
@@ -111,7 +116,17 @@ def verb_forms(meta, tr, rank):
                 continue
             form = clean(text.replace('/', ''))
             letters = CONS.sub('', form).translate(FIN)
-            if code[0] == 'w':
+            if code in B_PRE:
+                pre, suf = B_PRE[code], 0
+                # the binyan's letters must stand in front (הִשְׁלִיךְ, נִלְחַם, הִתְפַּלֵּל) — not a weak root that hid them
+                if code != 'piel' and not letters.startswith({'hifil': 'ה', 'nifal': 'נ', 'hitpael': 'הת'}[code]):
+                    continue
+                # a פִּעֵל of a root with נ in front (נִשָּׂא) looks like a נִפְעַל — not a form to learn the difference on
+                if code == 'piel' and letters.startswith('נ'):
+                    continue
+                if code == 'hitpael' and not letters.startswith('הת'):
+                    continue
+            elif code[0] == 'w':
                 pre, suf = 2, (1 if code == 'w3mp' and letters.endswith('ו') else 0)
             elif code[0] == 'i':
                 pre, suf = 1, (1 if code == 'i3mp' and letters.endswith('ו') else 0)

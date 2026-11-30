@@ -91,7 +91,8 @@ function checkEx(u: Unit, ex: Exercise, where: string) {
       // приставка: столько букв спереди, сколько в коде; окончание: спереди ничего, на конце — хоть одна буква
       // глагол: рассказ — ו и буква будущего (2), будущее — буква (1), прошедшее — спереди ничего, на конце — окончание
       const vb = ex.item.key.startsWith('vb:') ? ex.item.key[3] : '';
-      if (vb ? (vb === 'w' ? ex.form.pre !== 2 : vb === 'i' ? ex.form.pre !== 1 : ex.form.pre !== 0 || !ex.form.suf) : ex.item.key.startsWith('sf:') ? ex.form.pre !== 0 || !ex.form.suf : ex.form.pre !== ex.item.key.length - 3)
+      const binyan = { 'vb:piel': 0, 'vb:hifil': 1, 'vb:nifal': 1, 'vb:hitpael': 2 }[ex.item.key];
+      if (binyan != null ? ex.form.pre !== binyan : vb ? (vb === 'w' ? ex.form.pre !== 2 : vb === 'i' ? ex.form.pre !== 1 : ex.form.pre !== 0 || !ex.form.suf) : ex.item.key.startsWith('sf:') ? ex.form.pre !== 0 || !ex.form.suf : ex.form.pre !== ex.item.key.length - 3)
         err(`${where}: «приставка» ${ex.form.he} — длина приставки ${ex.form.pre}, окончания ${ex.form.suf ?? 0}`);
       return;
     }
@@ -202,7 +203,7 @@ for (const locale of ['ru', 'en', 'de'] as const) {
     checkUnits(fu, `формы ${locale}`);
     // «Глагол» (владелец, 30.11.2026): три юнита — рассказ, прошедшее, будущее; у формы — буквы приставки / окончания, глагол с переводом
     const vu = fu.filter((u) => u.id.startsWith('vb-'));
-    if (vu.length !== 3 || vu.some((u) => u.stage !== 3 || u.items.length < 4)) err(`глагол ${locale}: юниты ${vu.map((u) => `${u.id}:${u.items.length}`).join(' ')}`);
+    if (vu.length !== 4 || vu.some((u) => u.stage !== 3 || u.items.length < 4)) err(`глагол ${locale}: юниты ${vu.map((u) => `${u.id}:${u.items.length}`).join(' ')}`);
     for (const it of vu.flatMap((u) => u.items)) {
       if ((it.forms?.length ?? 0) < 10) err(`глагол ${locale}: ${it.key} — форм ${it.forms?.length}`);
       for (const f of it.forms ?? []) {
@@ -211,6 +212,19 @@ for (const locale of ['ru', 'en', 'de'] as const) {
       }
       if (it.key.startsWith('vb:w') && !it.forms!.every((f) => f.he.startsWith('ו') && f.pre === 2)) err(`глагол ${locale}: ${it.key} — не вав-перевёртыш`);
     }
+    // биньяны: у формы — буквы биньяна спереди (הִ, נִ, הִתְ), у פִּעֵל — точка в средней букве
+    for (const it of vu[3]?.items ?? [])
+      for (const f of it.forms ?? []) {
+        const c = f.he.replace(/[\u0591-\u05C7]/g, '');
+        const okB = it.key === 'vb:hifil' ? c.startsWith('ה') : it.key === 'vb:nifal' ? c.startsWith('נ') : it.key === 'vb:hitpael' ? c.startsWith('הת') : /^[א-ת][\u05B0-\u05BB]*[א-ת][\u05B0-\u05BB\u05C1\u05C2]*\u05BC/.test(f.he.normalize('NFD')) || /^[א-ת]\u05B5/.test(f.he.normalize('NFD'));
+        if (!okB) err(`биньян ${locale}: ${f.he} — не ${it.key}`);
+      }
+    // «Предлоги с окончаниями»: семь предлогов, у каждой формы — перевод на языке сайта, все формы разные
+    const pu = fu.filter((u) => u.id.startsWith('pp-'));
+    const pis = pu.flatMap((u) => u.items);
+    if (pu.length !== 7 || pu.some((u) => u.stage !== 4 || u.items.length < 6) || new Set(pis.map((x) => x.he)).size !== pis.length || pis.some((x) => !x.tr || !x.note))
+      err(`предлоги ${locale}: ${pu.map((u) => `${u.id}:${u.items.length}`).join(' ')}`);
+    for (const u of pu) if (new Set(u.items.map((x) => core(x.tr))).size !== u.items.length) err(`предлоги ${locale}: ${u.id} — два одинаковых перевода`);
     // «Окончания»: юниты sf-*, у формы — буквы окончания на конце (их меньше, чем букв слова), стихи с этим окончанием
     const su = fu.filter((u) => u.id.startsWith('sf-'));
     if (su.length < 2) err(`окончания ${locale}: юнитов ${su.length}`);

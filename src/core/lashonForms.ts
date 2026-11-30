@@ -122,7 +122,7 @@ const SUFFIX_UNITS: SuffixCode[][] = [['1cs', '2ms', '3ms', '3fs'], ['1cp', '2mp
  * рассказ — вав-перевёртыш (וַיֹּאמֶר «и сказал», самая частая форма глагола в повествовании Танаха), прошедшее (окончания),
  * будущее (буквы спереди). Формы — настоящие, каля, из Пророков и Писаний.
  */
-export type VerbCode = 'w3ms' | 'w3fs' | 'w3mp' | 'w1cs' | 'p1cs' | 'p2ms' | 'p3fs' | 'p3cp' | 'p1cp' | 'i3ms' | 'i2ms' | 'i1cs' | 'i1cp' | 'i3mp';
+export type VerbCode = 'w3ms' | 'w3fs' | 'w3mp' | 'w1cs' | 'p1cs' | 'p2ms' | 'p3fs' | 'p3cp' | 'p1cp' | 'i3ms' | 'i2ms' | 'i1cs' | 'i1cp' | 'i3mp' | 'piel' | 'hifil' | 'nifal' | 'hitpael';
 export const VERBS: { code: VerbCode; he: string; tr: L; note: L }[] = [
   { code: 'w3ms', he: 'וַיִּ…', tr: T('«и он …» (рассказ о прошлом)', '“and he …” (telling of the past)', '„und er …“ (Erzählung)'),
     note: T('Вав-перевёртыш: וַ и буква будущего времени, а смысл — прошедший. Так Танах рассказывает: וַיֹּאמֶר — «и сказал».', 'The vav-consecutive: וַ and a letter of the future, yet the sense is past. So the Tanakh tells a story: וַיֹּאמֶר — “and he said”.', 'Das umkehrende Waw: וַ und ein Buchstabe der Zukunft, doch der Sinn ist Vergangenheit. So erzählt der Tanach: וַיֹּאמֶר — „und er sagte“.') },
@@ -152,9 +152,62 @@ export const VERBS: { code: VerbCode; he: string; tr: L; note: L }[] = [
     note: T('נֹאמַר — «мы скажем».', 'נֹאמַר — “we will say”.', 'נֹאמַר — „wir werden sagen“.') },
   { code: 'i3mp', he: 'יִ…וּ', tr: T('«они (сделают)»', '“they (will do)”', '„sie (werden tun)“'),
     note: T('יִ спереди и וּ на конце: יֹאמְרוּ — «они скажут».', 'יִ in front and וּ at the end: יֹאמְרוּ — “they will say”.', 'יִ vorn und וּ am Ende: יֹאמְרוּ — „sie werden sagen“.') },
+  // биньяны (владелец, 30.11.2026: «дальше — биньяны»): тот же корень — другое действие; форма — «он сделал» (у הִתְפַּעֵל — и другие лица)
+  { code: 'piel', he: 'פִּעֵל', tr: T('пиэль — действие усиленное или направленное на другого', 'pi’el — the action intensified or done to another', 'Pi‘el — die Handlung verstärkt oder an einem anderen'),
+    note: T('Точка в средней букве, под первой — хирик: דִּבֶּר — «говорил», שִׁלַּח — «отослал» (от «послать»).', 'A dot in the middle letter, a chirik under the first: דִּבֶּר — “he spoke”, שִׁלַּח — “he sent away” (from “to send”).', 'Ein Punkt im mittleren Buchstaben, Chirik unter dem ersten: דִּבֶּר — „er redete“, שִׁלַּח — „er schickte fort“ (von „schicken“).') },
+  { code: 'hifil', he: 'הִפְעִיל', tr: T('хифиль — «заставить, сделать так, чтобы»', 'hif’il — “to cause, to make (someone) do”', 'Hif‘il — „veranlassen, machen, dass“'),
+    note: T('Спереди הִ / הֵ, внутри часто י: הֵבִיא — «привёл» (заставил прийти), הוֹצִיא — «вывел» (от «выйти»).', 'הִ / הֵ in front, often a י inside: הֵבִיא — “he brought” (made come), הוֹצִיא — “he took out” (from “to go out”).', 'Vorn הִ / הֵ, innen oft ein י: הֵבִיא — „er brachte“ (ließ kommen), הוֹצִיא — „er führte hinaus“ (von „hinausgehen“).') },
+  { code: 'nifal', he: 'נִפְעַל', tr: T('нифаль — «с ним это сделали», страдательный', 'nif’al — “it was done to him”, the passive', 'Nif‘al — „es wurde mit ihm getan“, das Passiv'),
+    note: T('Спереди נִ: נִתַּן — «был дан» (от «дать»), נִשְׁמַע — «был услышан».', 'נִ in front: נִתַּן — “it was given” (from “to give”), נִשְׁמַע — “it was heard”.', 'Vorn נִ: נִתַּן — „es wurde gegeben“ (von „geben“), נִשְׁמַע — „es wurde gehört“.') },
+  { code: 'hitpael', he: 'הִתְפַּעֵל', tr: T('хитпаэль — «себя, сам с собой, друг друга»', 'hitpa’el — “oneself, each other”', 'Hitpa‘el — „sich selbst, einander“'),
+    note: T('Спереди הִתְ: הִתְפַּלֵּל — «молился», הִתְקַבְּצוּ — «собрались», הִתְחַזַּק — «укрепился».', 'הִתְ in front: הִתְפַּלֵּל — “he prayed”, הִתְקַבְּצוּ — “they gathered”, הִתְחַזַּק — “he strengthened himself”.', 'Vorn הִתְ: הִתְפַּלֵּל — „er betete“, הִתְקַבְּצוּ — „sie versammelten sich“, הִתְחַזַּק — „er stärkte sich“.') },
 ];
-/** the units of «Глагол»: the story, the past, the future */
-const VERB_UNITS: VerbCode[][] = [['w3ms', 'w3fs', 'w3mp', 'w1cs'], ['p1cs', 'p2ms', 'p3fs', 'p3cp', 'p1cp'], ['i3ms', 'i2ms', 'i1cs', 'i1cp', 'i3mp']];
+/** the units of «Глагол»: the story, the past, the future, the binyanim */
+const VERB_UNITS: VerbCode[][] = [['w3ms', 'w3fs', 'w3mp', 'w1cs'], ['p1cs', 'p2ms', 'p3fs', 'p3cp', 'p1cp'], ['i3ms', 'i2ms', 'i1cs', 'i1cp', 'i3mp'], ['piel', 'hifil', 'nifal', 'hitpael']];
+/** a binyan item (its prefix letters are the binyan's, the form — of another binyan than the dictionary's) */
+export const isBinyan = (it: Pick<Item, 'key'>) => /^vb:(piel|hifil|nifal|hitpael)$/.test(it.key);
+
+/**
+ * «Предлоги с окончаниями» (владелец, 30.11.2026: «дальше — окончания у предлогов»): לִי «мне», בּוֹ «в нём», אֹתָם «их», עִמָּנוּ «с нами»,
+ * אֵלָיו «к нему», עָלֶיהָ «на ней», מִמֶּנּוּ «от него». Все формы — частые слова Танаха (проверено по Open Scriptures: от 20 до 1036 раз).
+ * Юнит — один предлог в семи лицах (мой, твой — к мужчине, его, её, наш, ваш, их); מִמֶּנּוּ — и «от него», и «от нас», поэтому шесть.
+ */
+type PrepId = 'l' | 'b' | 'et' | 'im' | 'el' | 'al' | 'min';
+const PERSONS = ['1cs', '2ms', '3ms', '3fs', '1cp', '2mp', '3mp'];
+const PREPS: { id: PrepId; he: string; forms: string[]; tr: L; ru: string[]; en: string[]; de: string[] }[] = [
+  { id: 'l', he: 'לְ', forms: ['לִי', 'לְךָ', 'לוֹ', 'לָהּ', 'לָנוּ', 'לָכֶם', 'לָהֶם'], tr: T('לְ «к, для» + окончание', 'לְ “for, to” + an ending', 'לְ „für, zu“ + Endung'),
+    ru: ['мне', 'тебе', 'ему', 'ей', 'нам', 'вам', 'им'], en: ['for me', 'for you', 'for him', 'for her', 'for us', 'for you (pl.)', 'for them'], de: ['mir', 'dir', 'ihm', 'ihr', 'uns', 'euch', 'ihnen'] },
+  { id: 'b', he: 'בְּ', forms: ['בִּי', 'בְּךָ', 'בּוֹ', 'בָּהּ', 'בָּנוּ', 'בָּכֶם', 'בָּהֶם'], tr: T('בְּ «в» + окончание', 'בְּ “in” + an ending', 'בְּ „in“ + Endung'),
+    ru: ['во мне', 'в тебе', 'в нём', 'в ней', 'в нас', 'в вас', 'в них'], en: ['in me', 'in you', 'in him', 'in her', 'in us', 'in you (pl.)', 'in them'], de: ['in mir', 'in dir', 'in ihm', 'in ihr', 'in uns', 'in euch', 'in ihnen'] },
+  { id: 'et', he: 'אֵת', forms: ['אֹתִי', 'אֹתְךָ', 'אֹתוֹ', 'אֹתָהּ', 'אֹתָנוּ', 'אֶתְכֶם', 'אֹתָם'], tr: T('אֵת (кого? что?) + окончание', 'אֵת (whom?) + an ending', 'אֵת (wen?) + Endung'),
+    ru: ['меня', 'тебя', 'его', 'её', 'нас', 'вас', 'их'], en: ['me', 'you', 'him', 'her', 'us', 'you (pl.)', 'them'], de: ['mich', 'dich', 'ihn', 'sie (eine Frau)', 'uns', 'euch', 'sie (viele)'] },
+  { id: 'im', he: 'עִם', forms: ['עִמִּי', 'עִמְּךָ', 'עִמּוֹ', 'עִמָּהּ', 'עִמָּנוּ', 'עִמָּכֶם', 'עִמָּם'], tr: T('עִם «с» + окончание', 'עִם “with” + an ending', 'עִם „mit“ + Endung'),
+    ru: ['со мной', 'с тобой', 'с ним', 'с ней', 'с нами', 'с вами', 'с ними'], en: ['with me', 'with you', 'with him', 'with her', 'with us', 'with you (pl.)', 'with them'], de: ['mit mir', 'mit dir', 'mit ihm', 'mit ihr', 'mit uns', 'mit euch', 'mit ihnen'] },
+  { id: 'el', he: 'אֶל', forms: ['אֵלַי', 'אֵלֶיךָ', 'אֵלָיו', 'אֵלֶיהָ', 'אֵלֵינוּ', 'אֲלֵיכֶם', 'אֲלֵיהֶם'], tr: T('אֶל «к» + окончание', 'אֶל “to, toward” + an ending', 'אֶל „zu“ + Endung'),
+    ru: ['ко мне', 'к тебе', 'к нему', 'к ней', 'к нам', 'к вам', 'к ним'], en: ['to me', 'to you', 'to him', 'to her', 'to us', 'to you (pl.)', 'to them'], de: ['zu mir', 'zu dir', 'zu ihm', 'zu ihr', 'zu uns', 'zu euch', 'zu ihnen'] },
+  { id: 'al', he: 'עַל', forms: ['עָלַי', 'עָלֶיךָ', 'עָלָיו', 'עָלֶיהָ', 'עָלֵינוּ', 'עֲלֵיכֶם', 'עֲלֵיהֶם'], tr: T('עַל «на, о» + окончание', 'עַל “on, about” + an ending', 'עַל „auf, über“ + Endung'),
+    ru: ['на мне', 'на тебе', 'на нём', 'на ней', 'на нас', 'на вас', 'на них'], en: ['on me', 'on you', 'on him', 'on her', 'on us', 'on you (pl.)', 'on them'], de: ['auf mir', 'auf dir', 'auf ihm', 'auf ihr', 'auf uns', 'auf euch', 'auf ihnen'] },
+  { id: 'min', he: 'מִן', forms: ['מִמֶּנִּי', 'מִמְּךָ', 'מִמֶּנּוּ', 'מִמֶּנָּה', '', 'מִכֶּם', 'מֵהֶם'], tr: T('מִן «от, из» + окончание', 'מִן “from” + an ending', 'מִן „von, aus“ + Endung'),
+    ru: ['от меня', 'от тебя', 'от него (и «от нас»)', 'от неё', '', 'от вас', 'от них'], en: ['from me', 'from you', 'from him (also “from us”)', 'from her', '', 'from you (pl.)', 'from them'], de: ['von mir', 'von dir', 'von ihm (auch „von uns“)', 'von ihr', '', 'von euch', 'von ihnen'] },
+];
+/** an item of «Предлоги с окончаниями» (`pp:<предлог>-<лицо>`) */
+export const isPrep = (it: Pick<Item, 'key'>) => it.key.startsWith('pp:');
+/** the units of «Предлоги с окончаниями»: one preposition in all its persons; `stage` 4, its own part of the path */
+export function prepUnits(locale: Locale): Unit[] {
+  const lang = locale === 'en' || locale === 'de' ? locale : 'ru';
+  const all: Item[] = [];
+  const units = PREPS.map((p, i): Unit => {
+    const items = p.forms
+      .map((he, k): Item | null => (he ? { key: `pp:${p.id}-${PERSONS[k]}`, he, tr: p[lang][k], note: p.tr[lang] } : null))
+      .filter((x): x is Item => !!x);
+    all.push(...items);
+    return { id: `pp-${i + 1}`, track: 'forms', n: i + 1, items, size: 4, pool: [], stage: 4 };
+  });
+  units.forEach((u) => (u.pool = [...u.items, ...all.filter((x) => !u.items.includes(x))]));
+  return units;
+}
+/** the title of a preposition unit: its preposition */
+export const prepOf = (u: Unit) => PREPS[u.n - 1]?.he ?? '';
 /** an item of «Глагол» (the key `vb:<code>`) */
 export const isVerb = (it: Pick<Item, 'key'>) => it.key.startsWith('vb:');
 
@@ -234,7 +287,7 @@ export function formUnits(data: Raw, locale: Locale): Unit[] {
     const its = codes.map((c) => vitems.find((it) => it.key === `vb:${c}`)).filter((x): x is (typeof vitems)[number] => !!x);
     return { id: `vb-${i + 1}`, track: 'forms', n: i + 1, items: its, size: its.length, pool: vitems, verses, stage: 3 };
   }).filter((u) => u.items.length >= 2);
-  return [...units, ...sunits, ...vunits];
+  return [...units, ...sunits, ...vunits, ...prepUnits(locale)];
 }
 
 /** the code of a prefix item ('pf:cd' → 'cd') */

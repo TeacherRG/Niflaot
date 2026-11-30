@@ -33,7 +33,7 @@ import { markStudied } from './habit';
 import { earn } from './coins';
 import { localToday } from './tanakh';
 import { syllables, TRANSLIT_WORDS, wordTranslit } from './lashonRead';
-import { carriers, type PForm, type PVerse } from './lashonForms';
+import { carriers, isPrep, type PForm, type PVerse } from './lashonForms';
 import { LASHON_EVENT as EVENT, dayNo, readCourse, remember, writeCourse, type Answers, type CourseStore } from './lashonStore';
 
 /** Одно, что учим: буква или слово (фраза). */
@@ -501,6 +501,8 @@ function baseEx(item: Item, unit: Unit): Exercise | null {
 
 /** «Формы»: the lesson — each prefix shown, its meaning in a real form, the word without it, a verse; then the pairs */
 function formsDrill(unit: Unit, level: number): Exercise[] {
+  // «Предлоги с окончаниями»: whole little words — what it means, which it is, recalled, the pairs
+  if (unit.items.some(isPrep)) return prepDrill(unit, level);
   const out: (Exercise | null)[] = [];
   if (level <= 1) {
     unit.items.forEach((it) => out.push({ t: 'intro', item: it }, prefixEx(it, unit) ?? pick(it, unit, 'tr'), baseEx(it, unit)));
@@ -527,7 +529,30 @@ function formsDrill(unit: Unit, level: number): Exercise[] {
 function recall(item: Item, unit: Unit): Exercise | null {
   // a word of grammar — found in its verse instead
   if (item.fn) return find(item, true);
-  return unit.track === 'words' || unit.track === 'abc' ? { t: 'recall', item } : null;
+  return unit.track === 'words' || unit.track === 'abc' || isPrep(item) ? { t: 'recall', item } : null;
+}
+
+function prepDrill(unit: Unit, level: number): Exercise[] {
+  const out: (Exercise | null)[] = [];
+  if (level <= 1) {
+    unit.items.forEach((it, i) => {
+      out.push({ t: 'intro', item: it }, pick(it, unit, 'tr'));
+      if (i === 2) out.push(match(unit));
+    });
+    out.push(match(unit));
+    return out.filter((x): x is Exercise => !!x);
+  }
+  const kinds: ((it: Item) => Exercise | null)[] = [(it) => recall(it, unit), (it) => pick(it, unit, 'he'), (it) => pick(it, unit, 'tr'), (it) => recall(it, unit)];
+  let k = level >= 3 ? 1 : 0;
+  for (const it of shuffle(unit.items)) out.push(kinds[k++ % kinds.length](it));
+  for (const it of shuffle(unit.items)) {
+    if (out.length >= 10) break;
+    out.push(kinds[k++ % kinds.length](it));
+  }
+  const ex = out.filter((x): x is Exercise => !!x);
+  const m = match(unit);
+  if (m) ex.splice(Math.floor(ex.length / 2), 0, m);
+  return ex;
 }
 
 /** the next lesson of a unit: the new items (`size`, in the order of the unit) or none — then a review */

@@ -19,7 +19,7 @@ import { answerWord, torahWords, useStars } from '../core/torahWords';
 import { readKind, readWordUnits, ruleUnits, syllableUnits, syllables, vowelUnits } from '../core/lashonRead';
 import { type Dict, dueWords, exampleOf, inDeck, todaysReview, loadDict, loadExamples, markKnown, markLearn, readWordStore, reviewFromCourse, useWordStore, type WordLang } from '../core/words';
 import { NoTanakh } from './NoTanakh';
-import { formUnits, isSuffix, isVerb, loadForms, type PForm } from '../core/lashonForms';
+import { formUnits, isBinyan, isPrep, isSuffix, isVerb, loadForms, prepOf, type PForm } from '../core/lashonForms';
 import { ReadYourself } from './ReadYourself';
 import {
   GOAL,
@@ -184,7 +184,9 @@ export function LashonPage() {
   // before it — «Повторим»: the hard and the longest not seen of the earlier lessons of the track (spaced, mixed retrieval);
   // a review starts with the hard and the old ones of the unit itself
   // «Чтение»: only the same kind — the vowel points, the syllables or the words (a name of a sign is not «how it is read»)
-  const trackItems = (u: Unit) => (u.track === 'abc' ? abc : u.track === 'read' ? read.filter((x) => readKind(x) === readKind(u)) : u.track === 'forms' ? forms : words).flatMap((x) => x.items);
+  // «Формы» — only the same step (prefixes, endings, the verb, prepositions): a verb form among the meanings of prepositions is no question
+  const step = (u: Unit) => u.id.replace(/-\d+$/, '');
+  const trackItems = (u: Unit) => (u.track === 'abc' ? abc : u.track === 'read' ? read.filter((x) => readKind(x) === readKind(u)) : u.track === 'forms' ? forms.filter((x) => step(x) === step(u)) : words).flatMap((x) => x.items);
   const start = (unit: Unit) => {
     const part = nextPart(unit, store, knownOf(unit));
     const except = part.length ? part : unit.items;
@@ -220,7 +222,9 @@ export function LashonPage() {
             ? t(`ln.rl${u.n as 1 | 2 | 3 | 4 | 5}`)
             : t('ln.rwUnit', { n: u.n })
       : u.track === 'forms'
-      ? u.items.map((x) => x.he).join(' · ')
+      ? u.id.startsWith('pp-')
+        ? t('ln.ppUnit', { p: prepOf(u) })
+        : u.items.map((x) => x.he).join(' · ')
       : u.track === 'abc'
       ? `${u.items[0].he}–${u.items.filter((x) => !FINALS[x.key]).at(-1)!.he}${u.items.some((x) => FINALS[x.key]) ? ' · ךםןףץ' : ''}`
       : u.id.startsWith('tc-')
@@ -394,6 +398,7 @@ export function LashonPage() {
               ['pf-', t('ln.pfH'), t('ln.pfSub')],
               ['sf-', t('ln.sfH'), t('ln.sfSub')],
               ['vb-', t('ln.vbH'), t('ln.vbSub')],
+              ['pp-', t('ln.ppH'), t('ln.ppSub')],
             ].map(([id, h, sub]) => {
               const list = forms.filter((u) => u.id.startsWith(id));
               return list.length ? (
@@ -1395,7 +1400,7 @@ function FormIntro({ item }: { item: Item }) {
   return (
     <>
       <p className="ln-ask">
-        <span className="ln-new">{t(isVerb(item) ? 'ln.newVerb' : isSuffix(item) ? 'ln.newSuffix' : 'ln.newPrefix')}</span>
+        <span className="ln-new">{t(isPrep(item) ? 'ln.newPrep' : isBinyan(item) ? 'ln.newBinyan' : isVerb(item) ? 'ln.newVerb' : isSuffix(item) ? 'ln.newSuffix' : 'ln.newPrefix')}</span>
       </p>
       <div className="ln-prompt">
         <span className="he ln-he big" lang="he">
@@ -1491,7 +1496,7 @@ function PrefixQ({ ex, sel, state, onPick }: { ex: Extract<Exercise, { t: 'prefi
   const { t } = useI18n();
   return (
     <>
-      <p className="ln-ask">{t(isVerb(ex.item) ? 'ln.q.verbMeans' : isSuffix(ex.item) ? 'ln.q.suffixMeans' : 'ln.q.prefixMeans')}</p>
+      <p className="ln-ask">{t(isBinyan(ex.item) ? 'ln.q.binyan' : isVerb(ex.item) ? 'ln.q.verbMeans' : isSuffix(ex.item) ? 'ln.q.suffixMeans' : 'ln.q.prefixMeans')}</p>
       <div className="ln-prompt">
         {state === 'answer' ? (
           <span className="he ln-he big" lang="he">
