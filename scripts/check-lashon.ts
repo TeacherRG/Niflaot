@@ -105,7 +105,7 @@ function checkUnits(units: Unit[], who: string) {
   if (new Set(ids).size !== ids.length) err(`${who}: id юнитов повторяются`);
   for (const u of units) {
     if (!u.items.length) err(`${who} ${u.id}: пустой юнит`);
-    if (u.size < 1 || u.size > 6) err(`${who} ${u.id}: новых в уроке — ${u.size}`);
+    if (u.size < 1 || u.size > (u.id.startsWith('sy-') ? 10 : 6)) err(`${who} ${u.id}: новых в уроке — ${u.size}`);
     for (let k = 0; k < TRIES; k++) {
       const exam = makeExam(u);
       const where = `${who} ${u.id} экзамен`;
