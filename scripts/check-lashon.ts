@@ -10,12 +10,14 @@
  */
 import { LESSONS } from '../src/lessons';
 import { torahWords } from '../src/core/torahWords';
-import { abcUnits, alike, clusters, core, isRight, nearlyRight, finishLesson, isDone, isOpen, makeExam, makeLesson, newItems, nextPart, passExam, readCourse, EXAM_ITEMS, dueItems, weakItems, weakUnit, dayNo, SPACING, WARM, type CourseStore, torahVerses, verseOf, VERSE_MAX, VERSE_MAX_KIDS, VERSE_MIN, type Item, type Known, tanakhUnits, torahUnits, type Exercise, type Unit } from '../src/core/lashon';
+import { abcUnits, alike, clusters, core, isRight, nearlyRight, finishLesson, isDone, isOpen, itemsOf, migrateUnitKeys, reviewsOf, withHearing, torahCoreUnits, CORE_UNIT, makeExam, makeLesson, newItems, nextPart, passExam, readCourse, EXAM_ITEMS, dueItems, weakItems, weakUnit, dayNo, SPACING, WARM, type CourseStore, torahVerses, verseOf, VERSE_MAX, VERSE_MAX_KIDS, VERSE_MIN, type Item, type Known, tanakhUnits, torahUnits, type Exercise, type Unit } from '../src/core/lashon';
 import { exampleOf, type Dict, type Word } from '../src/core/words';
-import { readWordUnits, syllableUnits, syllables, vowelUnits, TRANSLIT_WORDS } from '../src/core/lashonRead';
+import { readWordUnits, ruleUnits, syllableUnits, syllables, vowelUnits, TRANSLIT_WORDS } from '../src/core/lashonRead';
+import torahCore from '../src/lashon/torah-core.json';
 import { readFileSync } from 'node:fs';
 import { carriers, formUnits, type PVerse } from '../src/core/lashonForms';
 import { mergeSnapshots } from '../src/core/sync';
+import { isDivineName } from '../src/core/heSpeech';
 import { SOURCES, translation } from '../src/sources';
 import wordsJson from '../src/tanakh/words.json';
 import trRu from '../src/tanakh/words/ru.json';
@@ -32,9 +34,13 @@ function checkEx(u: Unit, ex: Exercise, where: string) {
     case 'intro':
       if (!ex.item.he || !ex.item.tr) err(`${where}: знакомство без иврита или перевода (${ex.item.key})`);
       return;
+    case 'recall':
+      if (!ex.item.he || !ex.item.tr || !isRight(ex, 'yes') || isRight(ex, 'no')) err(`${where}: «вспомните сами» ${ex.item.key}`);
+      if (u.track !== 'words' && u.track !== 'abc') err(`${where}: «вспомните сами» в ${u.track}`);
+      return;
     case 'pick': {
       const keys = ex.options.map((o) => o.key);
-      const lbl = ex.options.map((o) => (ex.ask === 'tr' ? core(o.tr) : (ex.ask === 'he' || ex.ask === 'look') ? core(o.he) : ex.ask === 'value' ? String(o.value) : o.sound));
+      const lbl = ex.options.map((o) => (ex.ask === 'tr' ? core(o.tr) : (ex.ask === 'he' || ex.ask === 'look' || ex.ask === 'hear') ? core(o.he) : ex.ask === 'value' ? String(o.value) : o.sound));
       if (ex.options.length !== 4 || new Set(keys).size !== 4 || new Set(lbl).size !== 4) err(`${where}: «выбрать» (${ex.ask}) ${ex.item.he} — не 4 разных варианта: ${lbl.join(' | ')}`);
       if (keys.filter((k) => k === ex.item.key).length !== 1 || !isRight(ex, ex.item.key)) err(`${where}: «выбрать» ${ex.item.he} — верный не один`);
       // reading: no two options read the same (or are called the same) — both would be right
@@ -115,7 +121,7 @@ function checkUnits(units: Unit[], who: string) {
     }
     // the lessons in order: each brings the next new items, until none are left; then the two reviews
     const parts: Item[][] = [];
-    const met: CourseStore = { s: {}, r: {}, xp: {}, w: {} };
+    const met: CourseStore = { s: {}, r: {}, xp: {}, w: {}, x: {} };
     for (let p = nextPart(u, met, () => false); p.length; p = nextPart(u, met, () => false)) {
       if (p.length < 3 && u.items.length >= 3) err(`${who} ${u.id}: урок с новым — ${p.length}`);
       parts.push(p);
@@ -137,7 +143,7 @@ function checkUnits(units: Unit[], who: string) {
       const warm = others.slice(0, WARM);
       const lesson = makeLesson({ ...u, pool: [...u.pool, ...others] }, parts[0] ?? null, false, warm);
       const head = lesson.slice(0, WARM);
-      if (head.some((x) => x.t !== 'pick' || !x.warm) || warm.some((w, k) => head[k]?.t !== 'pick' || (head[k] as { item: Item }).item.key !== w.key)) err(`${who} ${u.id}: «Повторим» — не в начале урока`);
+      if (head.some((x) => (x.t !== 'pick' && x.t !== 'recall') || !x.warm) || warm.some((w, k) => (head[k] as { item?: Item })?.item?.key !== w.key)) err(`${who} ${u.id}: «Повторим» — не в начале урока`);
       for (const ex of head) checkEx(u, ex, `${who} ${u.id} «Повторим»`);
     }
   }
@@ -188,6 +194,17 @@ for (const locale of ['ru', 'en', 'de'] as const) {
     for (const it of fu.flatMap((u) => u.items))
       for (const f of it.forms ?? []) if (!f.tr || !f.base || /יהוה|ה׳/.test(f.he)) err(`формы ${locale}: ${f.he} — нет перевода основы или Имя`);
     checkUnits(fu, `формы ${locale}`);
+    // «Глагол» (владелец, 30.11.2026): три юнита — рассказ, прошедшее, будущее; у формы — буквы приставки / окончания, глагол с переводом
+    const vu = fu.filter((u) => u.id.startsWith('vb-'));
+    if (vu.length !== 3 || vu.some((u) => u.stage !== 3 || u.items.length < 4)) err(`глагол ${locale}: юниты ${vu.map((u) => `${u.id}:${u.items.length}`).join(' ')}`);
+    for (const it of vu.flatMap((u) => u.items)) {
+      if ((it.forms?.length ?? 0) < 10) err(`глагол ${locale}: ${it.key} — форм ${it.forms?.length}`);
+      for (const f of it.forms ?? []) {
+        const n = (f.he.match(/[א-ת]/g) ?? []).length;
+        if (!f.tr || !f.base || f.pre + (f.suf ?? 0) >= n || isDivineName(f.he)) err(`глагол ${locale}: ${f.he} (${it.key})`);
+      }
+      if (it.key.startsWith('vb:w') && !it.forms!.every((f) => f.he.startsWith('ו') && f.pre === 2)) err(`глагол ${locale}: ${it.key} — не вав-перевёртыш`);
+    }
     // «Окончания»: юниты sf-*, у формы — буквы окончания на конце (их меньше, чем букв слова), стихи с этим окончанием
     const su = fu.filter((u) => u.id.startsWith('sf-'));
     if (su.length < 2) err(`окончания ${locale}: юнитов ${su.length}`);
@@ -226,6 +243,17 @@ for (const locale of ['ru', 'en', 'de'] as const) {
     if (syllables(it.he).join('') !== it.he || syllables(it.he).length < 2) err(`чтение ${locale}: слово ${it.he} — слоги ${syllables(it.he).join(' | ')}`);
   }
   checkUnits([...nk, ...sy, ...rw], `чтение ${locale}`);
+  // «Правила чтения» (владелец, 30.11.2026): пять правил, у слова — чтение, перевод и само правило
+  const rl = ruleUnits(dict, locale);
+  if (rl.length !== 5 || rl.some((u) => u.items.length < 6)) err(`правила чтения ${locale}: ${rl.map((u) => `${u.id}:${u.items.length}`).join(' ')}`);
+  for (const it of rl.flatMap((u) => u.items)) if (!it.tr || !it.mean || !it.note || /[\u0590-\u05FF]/.test(it.tr)) err(`правила чтения ${locale}: ${it.he}`);
+  if (rl[3] && !rl[3].items.every((x) => /[חע]\u05B7$/.test(x.he))) err(`правила чтения ${locale}: «вороватый» патах — ${rl[3].items.map((x) => x.he).join(' ')}`);
+  checkUnits(rl, `правила чтения ${locale}`);
+  // детям — «Основа»: частые слова Торы с переводом, без Имён, юниты по CORE_UNIT
+  const cu = torahCoreUnits(dict, (torahCore as { ids: string[] }).ids, undefined, locale);
+  if (cu.length !== Math.ceil(300 / CORE_UNIT) || cu.some((u) => u.stage !== 1)) err(`основа ${locale}: юнитов ${cu.length}`);
+  if (cu.flatMap((u) => u.items).some((x) => isDivineName(x.he) || !x.tr)) err(`основа ${locale}: Имя или слово без перевода`);
+  checkUnits(cu, `основа ${locale}`);
 }
 
 // слоги: шва в начале — к следующему слогу, в конце слога — молчит; холам и шурук на ו — огласовка буквы перед ним
@@ -239,6 +267,26 @@ for (const [w, want] of [
 ] as const)
   if (syllables(w).join('|') !== want) err(`слоги ${w}: ${syllables(w).join('|')}, ожидалось ${want}`);
 
+// «Вспомните сами» (владелец, 30.11.2026: выбор из четырёх — узнавание): в повторениях слов — не меньше четверти заданий
+{
+  const tu0 = tanakhUnits({ words, total: 0, rank: new Map(), tr: trRu as Record<string, string> })[0];
+  for (const hard of [false, true]) {
+    const l = makeLesson(tu0, null, hard);
+    const n = l.filter((x) => x.t === 'recall').length;
+    if (n < l.length / 4) err(`«вспомните сами»: в повторении ${n} из ${l.length}`);
+  }
+  if (!makeExam(tu0).some((x) => x.t === 'recall')) err('«вспомните сами»: нет в экзамене');
+}
+
+// «Что прозвучало?» (голос браузера): только слова, Имени в вариантах нет
+{
+  const tu0 = tanakhUnits({ words, total: 0, rank: new Map(), tr: trRu as Record<string, string> })[0];
+  const l = withHearing(makeLesson(tu0, null, false), tu0);
+  for (const e of l) if (e.t === 'pick' && e.ask === 'hear' && e.options.some((o) => isDivineName(o.he))) err('«что прозвучало»: Имя среди вариантов');
+  if (withHearing(makeLesson(abcUnits('ru')[0], null), abcUnits('ru')[0]).some((e) => e.t === 'pick' && e.ask === 'hear')) err('«что прозвучало»: в буквах');
+  if (!isDivineName('יְהֹוָה') || !isDivineName('אֱלֹהִים') || isDivineName('אֱמֶת')) err('heSpeech: проверка Имён');
+}
+
 // «Экзамен» сдан: юнит пройден целиком — следующий открыт (localStorage и события — заглушки)
 {
   const mem = new Map<string, string>();
@@ -249,8 +297,16 @@ for (const [w, want] of [
   const none: Known = () => false;
   const units = abcUnits('ru');
   if (isOpen(units, 1, readCourse(), none)) err('экзамен: второй юнит букв открыт до экзамена');
-  passExam(units[0]);
-  if (!isOpen(units, 1, readCourse(), none) || !isDone(units[0], readCourse(), none)) err('экзамен: после сдачи следующий юнит не открыт');
+  // засчитываются только буквы, на которые в экзамене ответили верно; остальные — новые (владелец, 30.11.2026)
+  const [e1, e2] = units[0].items;
+  passExam(units[0], { [e1.key]: true, [e2.key]: false });
+  {
+    const s = readCourse();
+    if (!isOpen(units, 1, s, none)) err('экзамен: после сдачи следующий юнит не открыт');
+    if (!s.s[e1.key] || s.s[e2.key] || newItems(units[0], s, none).length !== units[0].items.length - 1) err(`экзамен: встреченными стали не только верно отвеченные ${JSON.stringify(s.s)}`);
+    if (isDone(units[0], s, none)) err('экзамен: юнит с непройденными буквами — «пройден»');
+    if (itemsOf(makeExam(units[0])).length > EXAM_ITEMS + 6) err('экзамен: спрашивает больше, чем EXAM_ITEMS');
+  }
 
   // уроки по порядку: после урока его слова встречались, следующий урок — со следующими
   const tu = tanakhUnits({ words, total: 0, rank: new Map(), tr: trRu as Record<string, string> });
@@ -266,9 +322,22 @@ for (const [w, want] of [
     });
   }
   const first = nextPart(tu[0], readCourse(), none);
-  finishLesson(tu[0], first, 10);
+  // слово, на которое в уроке ни разу не ответили верно, остаётся новым — придёт снова
+  finishLesson(tu[0], first, 10, {}, new Set(first.slice(1).map((x) => x.key)));
+  const again = nextPart(tu[0], readCourse(), none);
+  if (again[0] !== first[0]) err('уроки: слово без верного ответа засчитано как встреченное');
+  finishLesson(tu[0], again, 10, {}, new Set(again.map((x) => x.key)));
   const second = nextPart(tu[0], readCourse(), none);
   if (first.length !== 5 || second.length !== 5 || second.some((x) => first.includes(x))) err('уроки: второй урок повторяет слова первого');
+  // прогресс уровня — по его среднему слову, не по номеру: номер сдвинулся — повторения остаются с теми же словами
+  {
+    const s = readCourse();
+    s.r['t-3'] = 2;
+    migrateUnitKeys(tu, s);
+    if (s.r['t-3'] || reviewsOf(s, tu[2]) !== 2 || !tu[2].rk) err(`уровни: старый ключ t-3 не перенесён ${JSON.stringify(s.r)}`);
+    const shifted = tanakhUnits({ words: words.slice(1), total: 0, rank: new Map(), tr: trRu as Record<string, string> });
+    if (reviewsOf(s, shifted[2]) !== 2) err('уровни: словарь сдвинулся на слово — повторения уровня потерялись');
+  }
 
   // слова из «Моих слов» — не новые: уровень, где знакомы все слова, сразу открывает следующий
   const deck = new Set(tu[0].items.map((x) => x.key));
@@ -285,7 +354,7 @@ const m = mergeSnapshots(
   { 'niflaot:lashon': JSON.stringify({ s: { 'א': 1, 'ב': 20750 }, r: { 'abc-1': 2, 't-1': 1 }, xp: { '2026-10-25': 20 }, w: { 'ב': 1 } }) },
   { 'niflaot:lashon': JSON.stringify({ s: { '559': 1, 'ב': 20752 }, r: { 'abc-1': 1, 't-2': 2 }, xp: { '2026-10-25': 10, '2026-10-24': 15 } }) },
 );
-if (m['niflaot:lashon'] !== JSON.stringify({ s: { 'א': 1, 'ב': 20752, '559': 1 }, r: { 'abc-1': 2, 't-1': 1, 't-2': 2 }, xp: { '2026-10-25': 20, '2026-10-24': 15 }, w: { 'ב': 1 } })) err(`слияние «Святой язык»: ${m['niflaot:lashon']}`);
+if (m['niflaot:lashon'] !== JSON.stringify({ s: { 'א': 1, 'ב': 20752, '559': 1 }, r: { 'abc-1': 2, 't-1': 1, 't-2': 2 }, xp: { '2026-10-25': 20, '2026-10-24': 15 }, w: { 'ב': 1 }, x: {} })) err(`слияние «Святой язык»: ${m['niflaot:lashon']}`);
 
 // повторение с интервалами и «Трудные»: ошибка запоминается, верный ответ её снимает; отвеченное сегодня — не раньше чем через SPACING дня
 {
@@ -296,7 +365,7 @@ if (m['niflaot:lashon'] !== JSON.stringify({ s: { 'א': 1, 'ב': 20752, '559': 1
   });
   const u = abcUnits('ru')[0];
   const [a, b, c] = u.items;
-  finishLesson(u, u.items.slice(0, 6), 10, { [a.key]: false, [b.key]: true });
+  finishLesson(u, u.items.slice(0, 6), 10, { [a.key]: false, [b.key]: true }, new Set(u.items.slice(0, 6).map((x) => x.key)));
   let s = readCourse();
   if (s.w[a.key] !== 1 || s.w[b.key] || s.s[b.key] !== dayNo() || s.s[c.key] !== 1) err(`интервалы: после урока ${JSON.stringify(s)}`);
   if (weakItems(u.items, s)[0]?.key !== a.key) err('«Трудные»: ошибка не попала в трудные');

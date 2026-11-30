@@ -166,8 +166,79 @@ export function readWordUnits(dict: Dict, locale: Locale): Unit[] {
   return units;
 }
 
-/** вид юнита части «Чтение» — по его элементам (`nk:`, `sy:`, `rw:`), так и у урока «Трудные» */
-export const readKind = (u: { items: { key: string }[] }): 'nk' | 'sy' | 'rw' => (u.items[0]?.key.slice(0, 2) ?? 'nk') as 'nk' | 'sy' | 'rw';
+// ——— правила чтения ———
+
+type RuleId = 'shvaStart' | 'shvaSilent' | 'dagesh' | 'furtive' | 'finals';
+/**
+ * «Правила чтения» (владелец, 30.11.2026: «огласовок и слогов мало — нет правил»): по юниту на правило, `RL_SIZE` частых слов
+ * Танаха, где оно есть, — шва в начале слова (звучит), шва в конце слога (молчит), בּ כּ פּ с точкой и без, «вороватый» патах,
+ * конечные буквы. Знакомство — слово, его слоги, чтение и правило; задания — как в «Читаем слова».
+ */
+const RULES: RuleId[] = ['shvaStart', 'shvaSilent', 'dagesh', 'furtive', 'finals'];
+export const RL_SIZE = 8;
+const RULE_NOTE: Record<Locale, Record<RuleId, string>> = {
+  ru: {
+    shvaStart: 'Правило: шва под первой буквой слова звучит — коротким «э» (שְׁמוֹ — шемо).',
+    shvaSilent: 'Правило: шва в конце слога молчит — буква читается без гласной (מִדְבָּר — мид-бар).',
+    dagesh: 'Правило: בּ כּ פּ с точкой — б, к, п; ב כ פ без точки — в, х, ф (כָּתַב — катав).',
+    furtive: 'Правило: патах под ח или ע в конце слова читается перед ней — «вороватый» патах (רוּחַ — руах, не рух-а).',
+    finals: 'Правило: в конце слова — конечная форма буквы ך ם ן ף ץ; звучит так же, как обычная (אֶרֶץ — эрец).',
+  },
+  en: {
+    shvaStart: 'Rule: a sheva under the first letter of a word is sounded — a short «e» (שְׁמוֹ — shemo).',
+    shvaSilent: 'Rule: a sheva at the end of a syllable is silent — the letter has no vowel (מִדְבָּר — mid-bar).',
+    dagesh: 'Rule: בּ כּ פּ with a dot are b, k, p; ב כ פ without it are v, ch, f (כָּתַב — katav).',
+    furtive: 'Rule: a patach under ח or ע at the end of a word is read before it — a «stolen» patach (רוּחַ — ruach).',
+    finals: 'Rule: at the end of a word a letter takes its final form ך ם ן ף ץ; it sounds the same (אֶרֶץ — eretz).',
+  },
+  de: {
+    shvaStart: 'Regel: Schwa unter dem ersten Buchstaben eines Wortes klingt — ein kurzes „e“ (שְׁמוֹ — schemo).',
+    shvaSilent: 'Regel: Schwa am Ende einer Silbe ist stumm — der Buchstabe hat keinen Vokal (מִדְבָּר — mid-bar).',
+    dagesh: 'Regel: בּ כּ פּ mit Punkt sind b, k, p; ב כ פ ohne Punkt sind w, ch, f (כָּתַב — kataw).',
+    furtive: 'Regel: Patach unter ח oder ע am Wortende liest man davor — ein „gestohlenes“ Patach (רוּחַ — ruach).',
+    finals: 'Regel: Am Wortende hat ein Buchstabe seine Endform ך ם ן ף ץ; er klingt gleich (אֶרֶץ — erez).',
+  },
+};
+const cl = (he: string) => he.match(/[\u05D0-\u05EA][\u0591-\u05C7]*/g) ?? [];
+const hasRule: Record<RuleId, (he: string) => boolean> = {
+  shvaStart: (he) => (cl(he)[0] ?? '').includes('\u05B0'),
+  // a sheva inside a syllable (after its vowel) — syllables() closes the syllable there
+  shvaSilent: (he) => syllables(he).slice(0, -1).some((x) => cl(x).slice(1).some((c) => c.includes('\u05B0'))),
+  dagesh: (he) => cl(he).some((c) => /^[בכפ]/.test(c) && c.includes('\u05BC')) && cl(he).some((c) => /^[בכפךף]/.test(c) && !c.includes('\u05BC')),
+  furtive: (he) => {
+    const c = cl(he);
+    return c.length >= 2 && /^[חע]\u05B7$/.test(c[c.length - 1]) && /[\u05B4\u05B5\u05B9\u05BB]|^ו\u05BC$|^[וי]$/.test(c[c.length - 2]);
+  },
+  finals: (he) => /[ךםןףץ][\u0591-\u05C7]*$/.test(he),
+};
+export function ruleUnits(dict: Dict, locale: Locale): Unit[] {
+  // the word as the dictionary gives it (not the infinitive with לְ: then every «sheva at the start» would be the same לְ)
+  const ok = dict.words
+    .filter((w) => dict.tr[w.id] && !RW_SKIP.has(w.id) && !w.aram && /^[א-תְ-ּׁׂ]+$/.test(w.he))
+    .map((w) => ({ w, he: w.he, read: readHebrew(w.he, lang(locale)) }))
+    .filter((x) => x.read && syllables(x.he).length >= 2 && syllables(x.he).length <= 4);
+  const used = new Set<string>();
+  const units: Unit[] = [];
+  RULES.forEach((rule, i) => {
+    const take: typeof ok = [];
+    for (const x of ok) {
+      if (take.length >= RL_SIZE) break;
+      if (used.has(x.w.id) || !hasRule[rule](x.he) || take.some((y) => y.read === x.read)) continue;
+      take.push(x);
+      used.add(x.w.id);
+    }
+    const items = take.map(({ w, he, read }): Item => ({ key: `rl:${w.id}`, he, tr: read, mean: dict.tr[w.id], note: RULE_NOTE[locale][rule] }));
+    if (items.length >= 4) units.push({ id: `rl-${i + 1}`, track: 'read', n: i + 1, items, size: 4, pool: items });
+  });
+  // the options: from all the rule words (a unit of 8 is too few for four different readings each time)
+  const all = units.flatMap((u) => u.items);
+  units.forEach((u) => (u.pool = [...u.items, ...all.filter((x) => !u.items.includes(x))]));
+  return units;
+}
+
+/** вид юнита части «Чтение» — по его элементам (`nk:`, `sy:`, `rw:`, `rl:`), так и у урока «Трудные» */
+export type ReadKind = 'nk' | 'sy' | 'rw' | 'rl';
+export const readKind = (u: { items: { key: string }[] }): ReadKind => (u.items[0]?.key.slice(0, 2) ?? 'nk') as ReadKind;
 
 // ——— транслит первых слов Танаха ———
 

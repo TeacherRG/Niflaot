@@ -117,6 +117,47 @@ export const SUFFIXES: { code: SuffixCode; he: string; tr: L; note: L }[] = [
  */
 const SUFFIX_UNITS: SuffixCode[][] = [['1cs', '2ms', '3ms', '3fs'], ['1cp', '2mp', '3mp'], ['2fs', '3fp']];
 
+/**
+ * «Глагол» (владелец, 30.11.2026: «у курса нет грамматики — без глагола человек узнаёт слово на карточке, но не в тексте»):
+ * рассказ — вав-перевёртыш (וַיֹּאמֶר «и сказал», самая частая форма глагола в повествовании Танаха), прошедшее (окончания),
+ * будущее (буквы спереди). Формы — настоящие, каля, из Пророков и Писаний.
+ */
+export type VerbCode = 'w3ms' | 'w3fs' | 'w3mp' | 'w1cs' | 'p1cs' | 'p2ms' | 'p3fs' | 'p3cp' | 'p1cp' | 'i3ms' | 'i2ms' | 'i1cs' | 'i1cp' | 'i3mp';
+export const VERBS: { code: VerbCode; he: string; tr: L; note: L }[] = [
+  { code: 'w3ms', he: 'וַיִּ…', tr: T('«и он …» (рассказ о прошлом)', '“and he …” (telling of the past)', '„und er …“ (Erzählung)'),
+    note: T('Вав-перевёртыш: וַ и буква будущего времени, а смысл — прошедший. Так Танах рассказывает: וַיֹּאמֶר — «и сказал».', 'The vav-consecutive: וַ and a letter of the future, yet the sense is past. So the Tanakh tells a story: וַיֹּאמֶר — “and he said”.', 'Das umkehrende Waw: וַ und ein Buchstabe der Zukunft, doch der Sinn ist Vergangenheit. So erzählt der Tanach: וַיֹּאמֶר — „und er sagte“.') },
+  { code: 'w3fs', he: 'וַתִּ…', tr: T('«и она …»', '“and she …”', '„und sie …“'),
+    note: T('Та же форма, но с ת — о женщине: וַתֹּאמֶר — «и сказала».', 'The same form with ת — of a woman: וַתֹּאמֶר — “and she said”.', 'Dieselbe Form mit ת — von einer Frau: וַתֹּאמֶר — „und sie sagte“.') },
+  { code: 'w3mp', he: 'וַיִּ…וּ', tr: T('«и они …»', '“and they …”', '„und sie (viele) …“'),
+    note: T('וַיִּ в начале и וּ на конце: וַיֹּאמְרוּ — «и сказали».', 'וַיִּ at the start and וּ at the end: וַיֹּאמְרוּ — “and they said”.', 'וַיִּ am Anfang und וּ am Ende: וַיֹּאמְרוּ — „und sie sagten“.') },
+  { code: 'w1cs', he: 'וָאֶ…', tr: T('«и я …»', '“and I …”', '„und ich …“'),
+    note: T('С א — о себе, ו здесь с камацем: וָאֹמַר — «и я сказал».', 'With א — of oneself, the ו here has a kamatz: וָאֹמַר — “and I said”.', 'Mit א — von sich selbst, das ו hat hier Kamaz: וָאֹמַר — „und ich sagte“.') },
+  { code: 'p1cs', he: '…תִּי', tr: T('«я (сделал)» — прошедшее', '“I (did)” — past', '„ich (tat)“ — Vergangenheit'),
+    note: T('В прошедшем времени «кто» — на конце: אָמַרְתִּי — «я сказал». Без окончания — «он»: אָמַר.', 'In the past “who” is at the end: אָמַרְתִּי — “I said”. With no ending — “he”: אָמַר.', 'In der Vergangenheit steht „wer“ am Ende: אָמַרְתִּי — „ich sagte“. Ohne Endung — „er“: אָמַר.') },
+  { code: 'p2ms', he: '…תָּ', tr: T('«ты (сделал)»', '“you (did)”', '„du (tatest)“'),
+    note: T('К мужчине: אָמַרְתָּ — «ты сказал».', 'To a man: אָמַרְתָּ — “you said”.', 'Zu einem Mann: אָמַרְתָּ — „du sagtest“.') },
+  { code: 'p3fs', he: '…ָה', tr: T('«она (сделала)»', '“she (did)”', '„sie (tat)“'),
+    note: T('אָמְרָה — «она сказала».', 'אָמְרָה — “she said”.', 'אָמְרָה — „sie sagte“.') },
+  { code: 'p3cp', he: '…וּ', tr: T('«они (сделали)»', '“they (did)”', '„sie (taten)“'),
+    note: T('אָמְרוּ — «они сказали».', 'אָמְרוּ — “they said”.', 'אָמְרוּ — „sie sagten“.') },
+  { code: 'p1cp', he: '…נוּ', tr: T('«мы (сделали)»', '“we (did)”', '„wir (taten)“'),
+    note: T('Как в אֲנַחְנוּ «мы»: אָמַרְנוּ — «мы сказали».', 'As in אֲנַחְנוּ “we”: אָמַרְנוּ — “we said”.', 'Wie in אֲנַחְנוּ „wir“: אָמַרְנוּ — „wir sagten“.') },
+  { code: 'i3ms', he: 'יִ…', tr: T('«он (сделает)» — будущее', '“he (will do)” — future', '„er (wird tun)“ — Zukunft'),
+    note: T('В будущем времени «кто» — буква спереди: יֹאמַר — «он скажет».', 'In the future “who” is a letter in front: יֹאמַר — “he will say”.', 'In der Zukunft steht „wer“ als Buchstabe vorn: יֹאמַר — „er wird sagen“.') },
+  { code: 'i2ms', he: 'תִּ…', tr: T('«ты (сделаешь)» или «она (сделает)»', '“you (will do)” or “she (will do)”', '„du (wirst tun)“ oder „sie (wird tun)“'),
+    note: T('תֹּאמַר — «ты скажешь» или «она скажет»: кто — видно по смыслу стиха.', 'תֹּאמַר — “you will say” or “she will say”: who — by the sense of the verse.', 'תֹּאמַר — „du wirst sagen“ oder „sie wird sagen“: wer — nach dem Sinn des Verses.') },
+  { code: 'i1cs', he: 'אֶ…', tr: T('«я (сделаю)»', '“I (will do)”', '„ich (werde tun)“'),
+    note: T('אֹמַר — «я скажу».', 'אֹמַר — “I will say”.', 'אֹמַר — „ich werde sagen“.') },
+  { code: 'i1cp', he: 'נִ…', tr: T('«мы (сделаем)»', '“we (will do)”', '„wir (werden tun)“'),
+    note: T('נֹאמַר — «мы скажем».', 'נֹאמַר — “we will say”.', 'נֹאמַר — „wir werden sagen“.') },
+  { code: 'i3mp', he: 'יִ…וּ', tr: T('«они (сделают)»', '“they (will do)”', '„sie (werden tun)“'),
+    note: T('יִ спереди и וּ на конце: יֹאמְרוּ — «они скажут».', 'יִ in front and וּ at the end: יֹאמְרוּ — “they will say”.', 'יִ vorn und וּ am Ende: יֹאמְרוּ — „sie werden sagen“.') },
+];
+/** the units of «Глагол»: the story, the past, the future */
+const VERB_UNITS: VerbCode[][] = [['w3ms', 'w3fs', 'w3mp', 'w1cs'], ['p1cs', 'p2ms', 'p3fs', 'p3cp', 'p1cp'], ['i3ms', 'i2ms', 'i1cs', 'i1cp', 'i3mp']];
+/** an item of «Глагол» (the key `vb:<code>`) */
+export const isVerb = (it: Pick<Item, 'key'>) => it.key.startsWith('vb:');
+
 /** an item of «Окончания» (the key `sf:<code>`), not of «Приставки» */
 export const isSuffix = (it: Pick<Item, 'key'>) => it.key.startsWith('sf:');
 
@@ -128,6 +169,8 @@ const MIN_FORMS = 2;
 interface Raw {
   forms: Record<PrefixCode, [string, string][]>;
   sforms?: Record<SuffixCode, [string, string, number][]>;
+  /** «Глагол»: [form, verb number, prefix letters, ending letters] */
+  vforms?: Record<VerbCode, [string, string, number, number][]>;
   words: Record<string, [string, string, string, string]>;
   /** the 7th — the endings of the words ('' — none) */
   verses: [string, string, string[], string, string, string, string[]?][];
@@ -179,7 +222,19 @@ export function formUnits(data: Raw, locale: Locale): Unit[] {
     // its own part of the path (`stage`): open at once, not after «Приставки»
     return { id: `sf-${i + 1}`, track: 'forms', n: i + 1, items: its, size: its.length, pool: sitems, verses, stage: 2 };
   }).filter((u) => u.items.length >= 2);
-  return [...units, ...sunits];
+  // «Глагол»: the same lesson kinds — what the form means («и он …», «мы …»), which verb it is
+  const vitems = VERBS.map((x): Item & { forms: PForm[] } => ({
+    key: `vb:${x.code}`,
+    he: x.he,
+    tr: x.tr[lang],
+    note: x.note[lang],
+    forms: (data.vforms?.[x.code] ?? []).map(([he, n, pre, suf]): PForm => ({ he, pre, suf, n, base: data.words[n][0], tr: data.words[n][LANG_AT[lang]] })),
+  })).filter((it) => it.forms.length >= MIN_FORMS);
+  const vunits = VERB_UNITS.map((codes, i): Unit => {
+    const its = codes.map((c) => vitems.find((it) => it.key === `vb:${c}`)).filter((x): x is (typeof vitems)[number] => !!x);
+    return { id: `vb-${i + 1}`, track: 'forms', n: i + 1, items: its, size: its.length, pool: vitems, verses, stage: 3 };
+  }).filter((u) => u.items.length >= 2);
+  return [...units, ...sunits, ...vunits];
 }
 
 /** the code of a prefix item ('pf:cd' → 'cd') */

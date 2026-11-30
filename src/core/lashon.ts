@@ -21,6 +21,7 @@
  * (src/core/sync.ts: всё из обоих, больше из двух).
  */
 import { useEffect, useState } from 'react';
+import { isDivineName } from './heSpeech';
 import type { Locale } from '../i18n/config';
 import type { TorahWord } from './torahWords';
 import { headOf, notInTanakh, type Dict, type Example } from './words';
@@ -57,6 +58,11 @@ export interface Item {
   noTanakh?: boolean;
   /** «Формы» → «Приставки» (src/core/lashonForms.ts): настоящие формы с этой приставкой */
   forms?: PForm[];
+  /**
+   * a word of grammar, not of meaning: its translation is only a note in brackets — אֵת «(указывает на прямое дополнение)».
+   * Not asked by its translation (nothing to choose among four): learnt in its verse — «Найди в стихе» (owner, 30.11.2026)
+   */
+  fn?: boolean;
 }
 export interface Verse {
   /** слова стиха на иврите (слова через макаф — одна плитка), без ׃ */
@@ -148,6 +154,12 @@ export interface Unit {
   verses?: Verse[];
   /** «Повторение»: эти — первыми (трудные и давно не встречавшиеся, `dueItems`) */
   focus?: Item[];
+  /**
+   * the key of the unit's progress (reviews, exam) when its number may shift: a level of Tanakh words — `tk:<its middle word>`.
+   * A word merged or added in the dictionary moves the levels by a word or two, never the middle one out of its level
+   * (the reviews of `t-N` were counted for another set of words after such a change)
+   */
+  rk?: string;
   /** взрослые: часть пути — 1 частые слова (1–1000), 2 более редкие (1001–1500), 3 редкие (1501–2000), 4 очень редкие (2001–2500), 5 самые редкие из частых (2501–3000); первый юнит части открыт сразу */
   stage?: number;
 }
@@ -199,7 +211,7 @@ export function torahUnits(words: TorahWord[], verses: Map<string, Verse[]> = ne
       if (it) it.verse = { ...v, at: v.words.indexOf(it.he) };
     }
     const all = verses.get(p) ?? [];
-    return { id: `tw-${p}`, track: 'words', n: i + 1, parsha: p, items: ws, size: 6, pool: [...ws, ...items], verses: all };
+    return { id: `tw-${p}`, track: 'words', n: i + 1, parsha: p, items: ws, size: 6, stage: 2, pool: [...ws, ...items], verses: all };
   });
 }
 
@@ -224,6 +236,7 @@ export function tanakhUnits(dict: Dict, verse: (id: string) => Verse | undefined
   // the first `TRANSLIT_WORDS` words — with how they are read (shown in the lesson unless the player reads Hebrew)
   // арамейские слова (Даниэль, Эзра) — не в первых уровнях, а последней частью пути (владелец, 26.11.2026)
   const ordered = [...dict.words.filter((w) => !w.aram), ...dict.words.filter((w) => w.aram)];
+  const pos = new Map(ordered.map((w) => [w.id, w.pos]));
   const items = ordered
     .filter((w) => dict.tr[w.id])
     .map((w, i): Item => {
@@ -232,21 +245,69 @@ export function tanakhUnits(dict: Dict, verse: (id: string) => Verse | undefined
         key: w.id, he, tr: dict.tr[w.id], root: w.root, verse: verse(w.id),
         translit: locale && i < TRANSLIT_WORDS ? wordTranslit(he, locale) : undefined,
         ...(notInTanakh(w) ? { noTanakh: true } : {}),
+        ...(isFn(dict.tr[w.id]) ? { fn: true } : {}),
       };
     });
   const aram = new Set(dict.words.filter((w) => w.aram).map((w) => w.id));
   const hebrew = items.filter((it) => !aram.has(it.key));
   const out: Unit[] = [];
   const push = (level: Item[], stage: number) =>
-    out.push({ id: `t-${out.length + 1}`, track: 'words', n: out.length + 1, items: level, size: TANAKH_UNIT, stage, pool: [] });
+    out.push({ id: `t-${out.length + 1}`, rk: `tk:${level[Math.floor(level.length / 2)].key}`, track: 'words', n: out.length + 1, items: level, size: TANAKH_UNIT, stage, pool: [] });
   for (let g = 0; g * TANAKH_GROUP < hebrew.length; g++) {
     const at = g * TANAKH_GROUP;
-    push(hebrew.slice(at, at + TANAKH_GROUP), at < TANAKH_COMMON ? 1 : at < TANAKH_RARER ? 2 : at < TANAKH_RARE ? 3 : at < TANAKH_VERY_RARE ? 4 : 5);
+    push(interleave(hebrew.slice(at, at + TANAKH_GROUP), pos), at < TANAKH_COMMON ? 1 : at < TANAKH_RARER ? 2 : at < TANAKH_RARE ? 3 : at < TANAKH_VERY_RARE ? 4 : 5);
   }
   const arams = items.filter((it) => aram.has(it.key));
   for (let g = 0; g * TANAKH_GROUP < arams.length; g++) push(arams.slice(g * TANAKH_GROUP, (g + 1) * TANAKH_GROUP), TANAKH_ARAM_STAGE);
   // варианты ответов — из своего уровня и всех прошлых (+ следующий)
   out.forEach((u, g) => (u.pool = [...u.items, ...items.slice(0, (g + 2) * TANAKH_GROUP)]));
+  return out;
+}
+
+/** a translation that is only a grammatical note: «(указывает на прямое дополнение)» */
+const isFn = (tr: string) => /^\(.*\)$/.test(tr.trim());
+
+/**
+ * The order of a level's words: the parts of speech in turn (a noun, a verb, a word of grammar…), each by frequency. The words
+ * of one lesson (5 in a row) are then not five little words alike — לֹא and אַל, אֶל and עַל learnt side by side get in each other's
+ * way (interference of similar items); a word, the same level — only the order inside it changes.
+ */
+function interleave(level: Item[], pos: Map<string, string>): Item[] {
+  const kind = (it: Item) => {
+    const p = pos.get(it.key) ?? '';
+    return /^n/.test(p) ? 'n' : /^v/.test(p) ? 'v' : /^a/.test(p) ? 'a' : 'g';
+  };
+  const groups = new Map<string, Item[]>();
+  for (const it of level) groups.set(kind(it), [...(groups.get(kind(it)) ?? []), it]);
+  const lists = [...groups.values()];
+  const out: Item[] = [];
+  for (let k = 0; out.length < level.length; k++) for (const l of lists) if (l[k]) out.push(l[k]);
+  return out;
+}
+
+/** children: «Основа: слова Торы» — a unit of `CORE_UNIT` words, a lesson of 6 */
+export const CORE_UNIT = 30;
+/**
+ * children — the most frequent words of the five books of the Torah (src/lashon/torah-core.json, scripts/lashon-torah-core.py),
+ * before the words of the portions (owner, 30.11.2026: the words of the lessons were chosen for the gematria, not to learn the
+ * language; a child gets the core of the Torah first, the portion's words — a unit of the week). `stage` 1; the portions — 2.
+ */
+export function torahCoreUnits(dict: Dict, ids: string[], verse: (id: string) => Verse | undefined = () => undefined, locale?: Locale): Unit[] {
+  const byId = new Map(dict.words.map((w) => [w.id, w]));
+  const pos = new Map(dict.words.map((w) => [w.id, w.pos]));
+  const items = ids
+    .map((id) => byId.get(id))
+    .filter((w): w is NonNullable<typeof w> => !!w && !!dict.tr[w.id])
+    .map((w): Item => {
+      const he = headOf(w);
+      return { key: w.id, he, tr: dict.tr[w.id], verse: verse(w.id), translit: locale ? wordTranslit(he, locale) : undefined, ...(isFn(dict.tr[w.id]) ? { fn: true } : {}) };
+    });
+  const out: Unit[] = [];
+  for (let g = 0; g * CORE_UNIT < items.length; g++) {
+    const level = interleave(items.slice(g * CORE_UNIT, (g + 1) * CORE_UNIT), pos);
+    out.push({ id: `tc-${g + 1}`, rk: `tk:${level[Math.floor(level.length / 2)].key}`, track: 'words', n: g + 1, items: level, size: 6, stage: 1, pool: [] });
+  }
+  out.forEach((u, g) => (u.pool = [...u.items, ...items.slice(0, (g + 2) * CORE_UNIT)]));
   return out;
 }
 
@@ -274,7 +335,7 @@ export function alike(a: { tr: string; he: string }, b: { tr: string; he: string
   return x.some((m) => y.some((n) => m.includes(n) || n.includes(m)));
 }
 
-export type Ask = 'tr' | 'he' | 'value' | 'sound' | 'look';
+export type Ask = 'tr' | 'he' | 'value' | 'sound' | 'look' | 'hear';
 export type Exercise =
   /** a new word or letter: just look (and «Дальше») */
   | { t: 'intro'; item: Item }
@@ -296,7 +357,12 @@ export type Exercise =
   /** «Формы»: a real form with a prefix — what the prefix means */
   | { t: 'prefix'; item: Item; form: PForm; options: Item[] }
   /** «Формы»: a real form with a prefix — which word is it without the prefix */
-  | { t: 'base'; item: Item; form: PForm; options: PForm[] };
+  | { t: 'base'; item: Item; form: PForm; options: PForm[] }
+  /**
+   * «Вспомните сами»: the Hebrew alone, no options — recall the meaning, show it, say honestly «Помню» / «Не помню» (owner,
+   * 30.11.2026: choosing one of four is recognition, guessed one time in four; a word is known when it is recalled)
+   */
+  | { t: 'recall'; item: Item; warm?: boolean };
 
 /** the letters of a word with their vowel points: «בְּרֵאשִׁית» → בְּ רֵ א שִׁ י ת */
 export const clusters = (he: string) => he.match(/[\u05D0-\u05EA][\u0591-\u05C7]*/g) ?? [];
@@ -304,7 +370,7 @@ export const clusters = (he: string) => he.match(/[\u05D0-\u05EA][\u0591-\u05C7]
 const tileable = (he: string) => /^[\u05D0-\u05EA\u0591-\u05BD\u05BF-\u05C7]+$/.test(he) && clusters(he).length >= 2 && clusters(he).length <= 8;
 const phrase = (he: string) => he.split(' ').filter(Boolean);
 
-const label = (x: Item, ask: Ask) => (ask === 'tr' ? core(x.tr) : ask === 'he' || ask === 'look' ? core(x.he) : ask === 'value' ? String(x.value) : core(x.sound ?? ''));
+const label = (x: Item, ask: Ask) => (ask === 'tr' ? core(x.tr) : ask === 'he' || ask === 'look' || ask === 'hear' ? core(x.he) : ask === 'value' ? String(x.value) : core(x.sound ?? ''));
 
 /** Similar-looking Hebrew words: rank by shared letter pairs, then shared letters. */
 function visualSimilarity(a: string, b: string): number {
@@ -318,6 +384,8 @@ function visualSimilarity(a: string, b: string): number {
 }
 
 function pick(item: Item, unit: Unit, ask: Ask): Exercise | null {
+  // a word of grammar: its «translation» is a note — not a question of meaning, nor an option of one
+  if (item.fn && (ask === 'tr' || ask === 'he')) return null;
   const lbl = label(item, ask);
   const others: Item[] = [];
   // for a letter — the letters that look alike first: the exercise teaches the difference
@@ -327,7 +395,7 @@ function pick(item: Item, unit: Unit, ask: Ask): Exercise | null {
     : [...shuffle(near), ...shuffle(unit.items), ...shuffle(unit.pool)];
   for (const w of candidates) {
     if (others.length === 3) break;
-    if (w.key === item.key || label(w, ask) === lbl || others.some((o) => o.key === w.key || label(o, ask) === label(w, ask))) continue;
+    if (w.key === item.key || w.fn || label(w, ask) === lbl || others.some((o) => o.key === w.key || label(o, ask) === label(w, ask))) continue;
     if (unit.track === 'words' && (alike(w, item) || others.some((o) => alike(o, w)))) continue;
     // reading: two options read the same (תָ and טָ — «та») would both be right
     if (unit.track === 'read' && (core(w.tr) === core(item.tr) || others.some((o) => core(o.tr) === core(w.tr)))) continue;
@@ -340,6 +408,7 @@ function match(unit: Unit): Exercise | null {
   const pairs: Item[] = [];
   for (const w of shuffle(unit.items)) {
     if (pairs.length === 5) break;
+    if (w.fn) continue;
     if (!pairs.some((p) => (unit.track === 'words' ? alike(p, w) : core(p.tr) === core(w.tr)))) pairs.push(w);
   }
   return pairs.length >= 3 ? { t: 'match', pairs } : null;
@@ -454,6 +523,13 @@ function formsDrill(unit: Unit, level: number): Exercise[] {
   return ex;
 }
 
+/** «Вспомните сами» — for words and letters (a letter: its name) */
+function recall(item: Item, unit: Unit): Exercise | null {
+  // a word of grammar — found in its verse instead
+  if (item.fn) return find(item, true);
+  return unit.track === 'words' || unit.track === 'abc' ? { t: 'recall', item } : null;
+}
+
 /** the next lesson of a unit: the new items (`size`, in the order of the unit) or none — then a review */
 export function nextPart(unit: Unit, s: CourseStore, known: Known): Item[] {
   const left = newItems(unit, s, known);
@@ -491,10 +567,21 @@ function lessonBody(unit: Unit, part: Item[] | null, hard: boolean): Exercise[] 
  */
 function warmUp(unit: Unit, warm: Item[]): Exercise[] {
   const pool = [...unit.pool, ...warm.filter((w) => !unit.pool.some((p) => p.key === w.key))];
+  // words met before: recalled without options every other time — the old words are the ones to be retrieved, not recognised
   return warm
-    .map((it, k) => pick(it, { ...unit, items: [], pool }, k % 2 && unit.track === 'words' ? 'he' : 'tr'))
-    .filter((x): x is Exercise & { t: 'pick' } => !!x)
+    .map((it, k) => (k % 2 && unit.track === 'words' ? recall(it, unit) : pick(it, { ...unit, items: [], pool }, 'tr')))
+    .filter((x): x is Exercise & { t: 'pick' | 'recall' } => !!x)
     .map((x) => ({ ...x, warm: true }));
+}
+
+/**
+ * «Что прозвучало?» — where the device has a Hebrew voice (src/core/heSpeech.ts): the words, every «find it among similar-looking
+ * words» but one turns into hearing it among them (the same options: similar letters are similar sounds too). A Name — never.
+ */
+export function withHearing(exs: Exercise[], unit: Unit): Exercise[] {
+  if (unit.track !== 'words') return exs;
+  let k = 0;
+  return exs.map((e) => (e.t === 'pick' && e.ask === 'look' && !e.options.some((o) => isDivineName(o.he)) && k++ % 2 === 0 ? { ...e, ask: 'hear' as const } : e));
 }
 
 /** «Экзамен» за юнит: сразу весь юнит, чтобы открыть следующий — до `EXAM_ITEMS` его букв / слов вперемешку, трудные задания и пары. */
@@ -502,9 +589,21 @@ export const EXAM_ITEMS = 14;
 /** ошибок можно сделать не больше (пары не считаются) */
 export const EXAM_LIVES = 3;
 export const XP_EXAM = 20;
-export function makeExam(unit: Unit): Exercise[] {
-  const items = shuffle(unit.items).slice(0, EXAM_ITEMS);
+export function makeExam(unit: Unit, fresh: Item[] = []): Exercise[] {
+  // the words not met yet first: the exam is there to skip what the player already knows
+  const isNew = new Set(fresh.map((x) => x.key));
+  const items = [...shuffle(unit.items.filter((x) => isNew.has(x.key))), ...shuffle(unit.items.filter((x) => !isNew.has(x.key)))].slice(0, EXAM_ITEMS);
   return drill({ ...unit, items }, 3);
+}
+/** the letters / words an exercise asks about (the exam counts only these) */
+export function itemsOf(exs: Exercise[]): Item[] {
+  const out = new Map<string, Item>();
+  for (const e of exs) {
+    if (e.t === 'match') e.pairs.forEach((x) => out.set(x.key, x));
+    else if (e.t === 'build' && e.verse) { if (e.word) out.set(e.word.key, e.word); }
+    else if (e.t !== 'intro') out.set(e.item.key, e.item);
+  }
+  return [...out.values()];
 }
 
 /** the exercises over `unit.items`: level 1 — introduce and ask each, the pairs; 2 and 3 — every kind mixed (3 — harder) */
@@ -517,10 +616,10 @@ function drill(unit: Unit, level: number): Exercise[] {
   const kind = unit.track === 'read' ? unit.items[0]?.key.slice(0, 2) : '';
   if (level <= 1) {
     items.forEach((it, i) => {
-      out.push({ t: 'intro', item: it }, pick(it, unit, 'tr'));
+      out.push({ t: 'intro', item: it }, it.fn ? find(it, true) : pick(it, unit, 'tr'));
       // the card shows the dictionary form, the verse — the word as it stands there: find it (owner, 28.11.2026)
       if (!abc) out.push(find(it));
-      if (kind === 'rw' && i % 2) out.push(build(it, unit));
+      if ((kind === 'rw' || kind === 'rl') && i % 2) out.push(build(it, unit));
       if (i === 2) out.push(match(unit));
       // One gentle word-recognition question replaces the former verse-order puzzle.
       if (!abc && i === items.length - 1) out.push(pick(it, unit, 'look'));
@@ -534,18 +633,21 @@ function drill(unit: Unit, level: number): Exercise[] {
       ? [(it) => pick(it, unit, 'tr'), (it) => pick(it, unit, 'he'), (it) => pick(it, unit, 'sound')]
       : kind === 'sy'
         ? [(it) => pick(it, unit, 'tr'), (it) => pick(it, unit, 'he')]
-        : kind === 'rw'
+        : kind === 'rw' || kind === 'rl'
           ? [(it) => pick(it, unit, 'tr'), (it) => build(it, unit), (it) => pick(it, unit, 'he')]
           : abc
-    ? [(it) => pick(it, unit, 'tr'), (it) => pick(it, unit, 'he'), (it) => pick(it, unit, 'value'), (it) => pick(it, unit, 'sound')]
+    ? [(it) => pick(it, unit, 'tr'), (it) => pick(it, unit, 'he'), (it) => recall(it, unit), (it) => pick(it, unit, 'value'), (it) => pick(it, unit, 'sound')]
     : [
-        (it) => pick(it, unit, 'tr'),
+        // in the reviews and the exam a third of the questions — recalled without options (production, not recognition)
+        (it) => recall(it, unit),
         (it) => pick(it, unit, 'he'),
         (it) => build(it, unit),
+        (it) => recall(it, unit),
         (it) => (hard ? gap(it) ?? root(it, unit) : pick(it, unit, 'tr')),
+        (it) => find(it, true) ?? pick(it, unit, 'look'),
+        (it) => recall(it, unit),
+        (it) => (hard ? root(it, unit) ?? pick(it, unit, 'he') : pick(it, unit, 'tr')),
         (it) => pick(it, unit, 'look'),
-        (it) => (hard ? root(it, unit) ?? pick(it, unit, 'he') : pick(it, unit, 'he')),
-        (it) => find(it, true) ?? pick(it, unit, 'tr'),
       ];
   let k = hard ? 1 : 0;
   for (const it of shuffle(items)) out.push(kinds[k++ % kinds.length](it) ?? pick(it, unit, 'tr'));
@@ -601,6 +703,8 @@ export function isRight(ex: Exercise, answer: string[] | string): boolean {
       return answer === ex.item.key;
     case 'base':
       return answer === ex.form.n;
+    case 'recall':
+      return answer === 'yes';
   }
 }
 
@@ -609,8 +713,13 @@ export function isRight(ex: Exercise, answer: string[] | string): boolean {
 export { LASHON_KEY, readCourse, type CourseStore } from './lashonStore';
 
 export { dayNo, WEAK_MAX } from './lashonStore';
-/** warm-up questions before a lesson */
+/** warm-up questions before a lesson: at least, and at most when that many are due */
 export const WARM = 2;
+export const WARM_MAX = 5;
+/** a word answered right at once though last met at least this many days ago — «remembered for long»: `KEPT_XP` points each */
+export const KEPT_DAYS = 7;
+export const KEPT_XP = 2;
+export const KEPT_MAX = 5;
 /** a word answered right comes back in a warm-up not earlier than after this many days (spacing) */
 export const SPACING = 2;
 /** the «Трудные» lesson: not more than this many items */
@@ -640,7 +749,31 @@ export const weakItems = (items: Item[], s: CourseStore) =>
 export const weakUnit = (track: Track, items: Item[], pool: Item[]): Unit => ({ id: `${WEAK_ID}-${track}`, track, n: 0, items: items.slice(0, WEAK_LESSON), size: WEAK_LESSON, pool });
 /** the items of a unit not met yet — neither in the course nor outside it */
 export const newItems = (u: Unit, s: CourseStore, known: Known) => u.items.filter((it) => !s.s[it.key] && !known(it.key));
-export const reviewsOf = (s: CourseStore, u: Unit) => Math.min(REVIEWS, Number(s.r[u.id]) || 0);
+/** the unit's own entry of a progress map (reviews `r`, exam `x`): by `rk` — any `tk:` key whose word is in the unit */
+function unitValue(map: Record<string, number>, u: Unit): number {
+  if (!u.rk) return Number(map[u.id]) || 0;
+  const keys = new Set(u.items.map((x) => `tk:${x.key}`));
+  return Object.entries(map).reduce((m, [k, v]) => (keys.has(k) ? Math.max(m, Number(v) || 0) : m), 0);
+}
+const rkOf = (u: Unit) => u.rk ?? u.id;
+export const reviewsOf = (s: CourseStore, u: Unit) => Math.min(REVIEWS, unitValue(s.r, u));
+export const examPassed = (s: CourseStore, u: Unit) => unitValue(s.x ?? {}, u) > 0;
+/**
+ * The old keys of the levels (`t-12`) → their `rk`, once: the reviews done stay with the level shown now under that number.
+ * Returns true when the store changed.
+ */
+export function migrateUnitKeys(units: Unit[], s: CourseStore): boolean {
+  let changed = false;
+  for (const map of [s.r, s.x ?? {}])
+    for (const k of Object.keys(map)) {
+      const u = /^t-\d+$/.test(k) && units.find((x) => x.id === k && x.rk);
+      if (!u) continue;
+      map[u.rk!] = Math.max(Number(map[u.rk!]) || 0, Number(map[k]) || 0);
+      delete map[k];
+      changed = true;
+    }
+  return changed;
+}
 /** progress of a unit, 0–1: the items met (most of it) and the reviews */
 export const progressOf = (u: Unit, s: CourseStore, known: Known) =>
   (0.8 * (u.items.length - newItems(u, s, known).length)) / u.items.length + (0.2 * reviewsOf(s, u)) / REVIEWS;
@@ -652,22 +785,34 @@ export const xpTotal = (s: CourseStore) => Object.values(s.xp).reduce((a, n) => 
 export type { Answers } from './lashonStore';
 
 /** A lesson finished: its new items are met (or the unit has one more review), the answers remembered, today — the points. */
-export function finishLesson(unit: Unit, part: Item[] | null, xp: number, answers: Answers = {}) {
+/**
+ * A lesson finished. A new letter / word is «met» only when it was answered right at least once in the lesson (`right` — also
+ * on the second try at the end): one shown and missed every time stays new and is introduced again (owner, 30.11.2026: the
+ * next level opened after a lesson finished with every answer wrong).
+ */
+export function finishLesson(unit: Unit, part: Item[] | null, xp: number, answers: Answers = {}, right: Set<string> = new Set(Object.keys(answers).filter((k) => answers[k]))) {
   const s = readCourse();
-  if (part?.length) for (const it of part) s.s[it.key] = Math.max(Number(s.s[it.key]) || 0, 1);
-  else if (!unit.id.startsWith(WEAK_ID)) s.r[unit.id] = Math.min(REVIEWS, reviewsOf(s, unit) + 1);
+  const before = new Set(Object.keys(s.s));
+  if (part?.length) for (const it of part) if (right.has(it.key)) s.s[it.key] = Math.max(Number(s.s[it.key]) || 0, 1);
+  if (!part?.length && !unit.id.startsWith(WEAK_ID)) s.r[rkOf(unit)] = Math.min(REVIEWS, reviewsOf(s, unit) + 1);
   remember(s, answers);
+  for (const it of part ?? []) if (!right.has(it.key) && !before.has(it.key)) delete s.s[it.key];
   save(s, xp);
   // a lesson with new letters / words — once
   if (part?.length) earn('answer', `ln:${unit.id}:${part[0].key}`);
 }
 
-/** «Экзамен» сдан: все буквы / слова юнита — встречались, повторения — пройдены (следующий юнит открыт), сегодня — очки. */
+/**
+ * «Экзамен» сдан: следующий юнит открыт, повторения юнита — пройдены; «встречены» — только буквы / слова, на которые в экзамене
+ * ответили верно (owner, 30.11.2026: экзамен из 14 слов засчитывал все 50 — непроверенные остаются новыми и придут в уроках).
+ */
 export function passExam(unit: Unit, answers: Answers = {}) {
   const s = readCourse();
-  for (const it of unit.items) s.s[it.key] = Math.max(Number(s.s[it.key]) || 0, 1);
-  s.r[unit.id] = REVIEWS;
+  const before = new Set(Object.keys(s.s));
+  s.r[rkOf(unit)] = REVIEWS;
+  (s.x ??= {})[rkOf(unit)] = 1;
   remember(s, answers);
+  for (const [k, ok] of Object.entries(answers)) if (!ok && !before.has(k)) delete s.s[k];
   save(s, XP_EXAM);
   earn('answer', `lx:${unit.id}`);
 }
@@ -696,7 +841,7 @@ export function useCourse(): CourseStore {
 /** a unit is open when it's the first of its track (or of its stage) or the one before it (same track) has no new items left */
 export function isOpen(units: Unit[], i: number, s: CourseStore, known: Known) {
   const prev = units[i - 1];
-  return !prev || prev.track !== units[i].track || prev.stage !== units[i].stage || !newItems(prev, s, known).length;
+  return !prev || prev.track !== units[i].track || prev.stage !== units[i].stage || !newItems(prev, s, known).length || examPassed(s, prev);
 }
 
 /** the unit to go on with: the first open one of the track not finished */

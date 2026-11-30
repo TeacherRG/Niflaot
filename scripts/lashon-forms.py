@@ -10,6 +10,9 @@
   sforms — {код окончания: [[форма, номер слова, букв окончания], …]} — ступень «Окончания» (владелец, 29.11.2026: «продолжи
            работу над курсом»): частое существительное с окончанием-местоимением (בֵּיתוֹ «его дом»), без приставок;
   у стиха седьмым — коды окончаний по словам ('' — нет).
+  vforms — {код: [[форма, номер глагола, букв приставки, букв окончания], …]} — ступень «Глагол» (владелец, 30.11.2026: «у курса нет
+           грамматики — вав-перевёртыш, времена»): настоящие формы каля из Пророков и Писаний (весь текст, .cache/oshb/wlc —
+           python3 scripts/fetch-words.py fetch) — рассказ (וַיִּקְטֹל), прошедшее, будущее; без других приставок и окончаний.
 Пишет public/lashon/forms.json. Запуск: python3 scripts/lashon-forms.py (без сети).
 """
 import json
@@ -65,6 +68,66 @@ def clean(w: str) -> str:
 def tokens(text: str) -> list[str]:
     # как HeVerse (src/components/WordPop.tsx): по пробелам и макафу, ׃ в конце — не часть слова
     return [clean(p.rstrip('׃')) for p in re.split(r'[ ־]+', text) if p and not re.fullmatch(r'[ ־]+', p)]
+
+
+# «Глагол»: код урока → морфология Open Scriptures (каль: q; w — вав-перевёртыш, p — прошедшее, i — будущее; лицо, род, число)
+VERB_CODES = {
+    'w3ms': 'Vqw3ms', 'w3fs': 'Vqw3fs', 'w3mp': 'Vqw3mp', 'w1cs': 'Vqw1cs',
+    'p3fs': 'Vqp3fs', 'p3cp': 'Vqp3cp', 'p2ms': 'Vqp2ms', 'p1cs': 'Vqp1cs', 'p1cp': 'Vqp1cp',
+    'i3ms': 'Vqi3ms', 'i2ms': 'Vqi2ms', 'i1cs': 'Vqi1cs', 'i1cp': 'Vqi1cp', 'i3mp': 'Vqi3mp',
+}
+# буквы окончания прошедшего — длинные первыми
+P_SUF = {'p3fs': ['ה'], 'p3cp': ['ו'], 'p2ms': ['תה', 'ת'], 'p1cs': ['תי'], 'p1cp': ['נו']}
+TORAH = {'Gen', 'Exod', 'Lev', 'Num', 'Deut'}
+VTOP = 1500  # глаголы — из 1500 самых частых слов
+
+
+def verb_forms(meta, tr, rank):
+    wlc = ROOT / '.cache' / 'oshb' / 'wlc'
+    if not wlc.exists():
+        print('  no .cache/oshb (python3 scripts/fetch-words.py fetch) — no «Глагол» forms')
+        return {}, {}
+    verbs = {
+        w['id']: w for w in meta['words'][:VTOP]
+        if w.get('pos', '').startswith('v') and not w.get('aram') and w['id'] not in NAMES_OF_G and all(w['id'] in tr[l] for l in tr)
+    }
+    want = {m: c for c, m in VERB_CODES.items()}
+    found: dict[str, dict[str, tuple[str, int, int]]] = {c: {} for c in VERB_CODES}
+    for f in sorted(wlc.glob('*.xml')):
+        if f.stem in TORAH or not f.stem[0].isalnum():
+            continue
+        for lem, morph, text in re.findall(r'<w lemma="([^"]*)" morph="([^"]*)"[^>]*>([^<]*)</w>', f.read_text(encoding='utf-8')):
+            segs, lems = morph.lstrip('H').split('/'), lem.split('/')
+            # рассказ: ו + глагол; прошедшее и будущее — один глагол, ни приставок, ни окончаний
+            if len(segs) == 2 and segs[0] == 'C' and segs[1].startswith('Vqw'):
+                verb, num = segs[1], lems[1]
+            elif len(segs) == 1 and segs[0][:3] in ('Vqp', 'Vqi'):
+                verb, num = segs[0], lems[0]
+            else:
+                continue
+            code = want.get(verb)
+            n = re.match(r'\d+', num.strip())
+            if not code or not n or n[0] not in verbs:
+                continue
+            form = clean(text.replace('/', ''))
+            letters = CONS.sub('', form).translate(FIN)
+            if code[0] == 'w':
+                pre, suf = 2, (1 if code == 'w3mp' and letters.endswith('ו') else 0)
+            elif code[0] == 'i':
+                pre, suf = 1, (1 if code == 'i3mp' and letters.endswith('ו') else 0)
+            else:
+                pre = 0
+                suf = next((len(e) for e in P_SUF[code] if letters.endswith(e)), 0)
+            if (code in P_SUF and not suf) or (code in ('w3mp', 'i3mp') and not suf) or len(letters) - pre - suf < 1:
+                continue
+            found[code].setdefault(n[0], (form, pre, suf))
+    out, used = {}, set()
+    for code, d in found.items():
+        best = sorted(d.items(), key=lambda x: rank[x[0]])[:PER]
+        out[code] = [[form, num, pre, suf] for num, (form, pre, suf) in best]
+        used.update(num for num, _ in best)
+    words = {n: [verbs[n].get('inf') or verbs[n]['he'], tr['ru'][n], tr['en'][n], tr['de'][n]] for n in used}
+    return out, words
 
 
 def main() -> None:
@@ -148,16 +211,20 @@ def main() -> None:
         best = sorted(by_base.items(), key=lambda x: rank[x[0]])[:PER]
         out_sforms[code] = [[w, num, n] for num, (w, n) in best]
         used.update(num for num, _ in best)
+    vforms, vwords = verb_forms(meta, tr, rank)
     out = {
-        'source': 'Open Scriptures Hebrew Bible (CC BY 4.0) — the parse of the daily passages; the project dictionary',
+        'source': 'Open Scriptures Hebrew Bible (CC BY 4.0) — the parse of the daily passages and of the whole Prophets and Writings; the project dictionary',
         'forms': out_forms,
         'sforms': out_sforms,
         'words': {n: [ok_base[n].get('infinitive') or ok_base[n].get('inf') or ok_base[n]['he'], tr['ru'][n], tr['en'][n], tr['de'][n]] for n in sorted(used, key=lambda x: rank[x])},
         'verses': verses,
+        'vforms': vforms,
     }
+    for n, v in vwords.items():
+        out['words'].setdefault(n, v)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
-    print(f'{OUT.relative_to(ROOT)}: ' + ', '.join(f'{k} {len(v)}' for k, v in out_forms.items()) + '; suffixes: ' + ', '.join(f'{k} {len(v)}' for k, v in out_sforms.items()) + f'; words {len(out["words"])}, verses {len(verses)}')
+    print(f'{OUT.relative_to(ROOT)}: ' + ', '.join(f'{k} {len(v)}' for k, v in out_forms.items()) + '; suffixes: ' + ', '.join(f'{k} {len(v)}' for k, v in out_sforms.items()) + '; verbs: ' + ', '.join(f'{k} {len(v)}' for k, v in vforms.items()) + f'; words {len(out["words"])}, verses {len(verses)}')
 
 
 if __name__ == '__main__':

@@ -1883,6 +1883,18 @@ p.ln-hint .he{font-family:var(--f-he);font-size:18px;color:var(--ink)}
 .ln-end-ic{font-size:64px}
 .ln-xp{font-size:24px;font-weight:800;color:var(--gold)}
 .ln-perfect{color:var(--ok);font-weight:700}
+.ln-kept{color:var(--gold-deep);font-weight:700}
+.ln-say{border:0;background:var(--tchelet-soft);border-radius:999px;width:40px;height:40px;font-size:20px;cursor:pointer;margin-inline-start:8px;vertical-align:middle}
+.ln-hear{display:flex;flex-direction:column;align-items:center;gap:8px;margin:12px 0}
+.ln-hear-btn{border:0;background:var(--tchelet-soft);border-radius:999px;width:88px;height:88px;font-size:40px;cursor:pointer}
+.ln-hear small,.ln-voice-note{color:var(--muted)}
+.ln-voice-note{font-size:14px;margin-top:-4px}
+.ln-recall-hint{display:flex;flex-direction:column;align-items:center;gap:12px;margin:16px 0 0;text-align:center;color:var(--muted)}
+.ln-recall-tr{animation:ln-pop .25s ease-out}
+.ln-recall-grade{display:flex;gap:12px;justify-content:center;margin-top:16px}
+.ln-recall-grade .btn{flex:1;max-width:220px}
+.ln-recall-grade .ln-forgot{background:var(--bad-deep)}
+@media (prefers-reduced-motion:reduce){.ln-recall-tr{animation:none}}
 .ln-note{color:var(--muted);font-size:14px}
 .ln-missed{width:100%;padding:12px 16px;border-radius:12px;background:var(--gold-soft);border:1px solid var(--gold-line);text-align:left}
 .ln-missed h3{margin:0 0 6px;font-size:15px;color:var(--gold)}

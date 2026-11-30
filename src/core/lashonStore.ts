@@ -15,14 +15,16 @@ export interface CourseStore {
   xp: Record<string, number>;
   /** «Трудные»: missed lately — 1–3 (a mistake +1, a right first answer −1, 0 — gone) */
   w: Record<string, number>;
+  /** «Экзамен» сдан: юнит → 1 (открывает следующий юнит; непроверенные слова остаются новыми) */
+  x: Record<string, number>;
 }
 const obj = (x: unknown) => (x && typeof x === 'object' ? (x as Record<string, number>) : {});
 export function readCourse(): CourseStore {
   try {
     const raw = JSON.parse(localStorage.getItem(LASHON_KEY) ?? 'null');
-    return { s: obj(raw?.s), r: obj(raw?.r), xp: obj(raw?.xp), w: obj(raw?.w) };
+    return { s: obj(raw?.s), r: obj(raw?.r), xp: obj(raw?.xp), w: obj(raw?.w), x: obj(raw?.x) };
   } catch {
-    return { s: {}, r: {}, xp: {}, w: {} };
+    return { s: {}, r: {}, xp: {}, w: {}, x: {} };
   }
 }
 export function writeCourse(s: CourseStore) {

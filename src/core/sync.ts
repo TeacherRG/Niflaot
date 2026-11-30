@@ -135,7 +135,7 @@ function mergeCourse(a: string, b: string): string {
   const y = parse(b) ?? {};
   const max = (p: Record<string, unknown> = {}, q: Record<string, unknown> = {}) =>
     Object.fromEntries([...new Set([...Object.keys(p), ...Object.keys(q)])].map((k) => [k, Math.max(Number(p[k]) || 0, Number(q[k]) || 0)]));
-  return JSON.stringify({ s: max(x.s, y.s), r: max(x.r, y.r), xp: max(x.xp, y.xp), w: max(x.w, y.w) });
+  return JSON.stringify({ s: max(x.s, y.s), r: max(x.r, y.r), xp: max(x.xp, y.xp), w: max(x.w, y.w), x: max(x.x, y.x) });
 }
 
 /** «Zip — стих Торы» (src/core/zip.ts): every solved verse from both (the higher level), the higher level; the current verse — this device's */
