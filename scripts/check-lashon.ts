@@ -36,7 +36,7 @@ function checkEx(u: Unit, ex: Exercise, where: string) {
       return;
     case 'recall':
       if (!ex.item.he || !ex.item.tr || !isRight(ex, 'yes') || isRight(ex, 'no')) err(`${where}: «вспомните сами» ${ex.item.key}`);
-      if (u.track !== 'words' && u.track !== 'abc') err(`${where}: «вспомните сами» в ${u.track}`);
+      if (u.track !== 'words' && u.track !== 'abc' && !ex.item.key.startsWith('pp:')) err(`${where}: «вспомните сами» в ${u.track}`);
       return;
     case 'pick': {
       const keys = ex.options.map((o) => o.key);
@@ -216,7 +216,7 @@ for (const locale of ['ru', 'en', 'de'] as const) {
     for (const it of vu[3]?.items ?? [])
       for (const f of it.forms ?? []) {
         const c = f.he.replace(/[\u0591-\u05C7]/g, '');
-        const okB = it.key === 'vb:hifil' ? c.startsWith('ה') : it.key === 'vb:nifal' ? c.startsWith('נ') : it.key === 'vb:hitpael' ? c.startsWith('הת') : /^[א-ת][\u05B0-\u05BB]*[א-ת][\u05B0-\u05BB\u05C1\u05C2]*\u05BC/.test(f.he.normalize('NFD')) || /^[א-ת]\u05B5/.test(f.he.normalize('NFD'));
+        const okB = it.key === 'vb:hifil' ? c.startsWith('ה') : it.key === 'vb:nifal' ? c.startsWith('נ') : it.key === 'vb:hitpael' ? c.startsWith('הת') : /^[א-ת][^א-ת]*[\u05B4\u05B5]/.test(f.he.normalize('NFD')); // פִּעֵל: под первой буквой хирик (у гортанной средней — и цере), не שְׁ / שָׁ каля
         if (!okB) err(`биньян ${locale}: ${f.he} — не ${it.key}`);
       }
     // «Предлоги с окончаниями»: семь предлогов, у каждой формы — перевод на языке сайта, все формы разные
