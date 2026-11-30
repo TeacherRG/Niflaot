@@ -4538,3 +4538,13 @@ html.rm-focus .rm-split:not(.solo) .rm-tools>:not(.rm-focus-btn){display:none}
 .in-tanakh{display:inline-flex;align-items:center;vertical-align:middle;margin-inline:.3em;color:var(--tchelet-deep);font-size:.85rem;line-height:1;cursor:help;flex:none}
 .in-tanakh svg{display:block}
 @media print{.no-tanakh,.in-tanakh{color:#666}}
+
+/* Сидур: части, которые говорят только в миньяне (Кадиш, Кдуша, Бареху…) — свёрнуты, раскрываются нажатием (владелец, 30.11.2026) */
+.sd-minyan{margin:10px 0;border:1px dashed var(--line);border-radius:12px;padding:0}
+.sd-minyan.open{border-style:solid;padding:0 12px 10px}
+.sd-minyan-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;width:100%;font:inherit;text-align:start;background:none;border:0;padding:8px 12px;cursor:pointer;color:var(--muted)}
+.sd-minyan.open .sd-minyan-head{padding:8px 0}
+.sd-minyan-name{font-family:var(--f-body);font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--tchelet-deep);unicode-bidi:plaintext}
+.sd-minyan-when{font-size:.82rem;unicode-bidi:plaintext}
+.sd-minyan-act{margin-inline-start:auto;font-size:.82rem;font-weight:600;color:var(--tchelet-deep)}
+.sd-minyan-head:focus-visible{outline:2px solid var(--tchelet-deep);outline-offset:2px;border-radius:10px}
