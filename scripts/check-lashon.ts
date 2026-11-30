@@ -290,7 +290,11 @@ for (const [w, want] of [
   const l = withHearing(makeLesson(tu0, null, false), tu0);
   for (const e of l) if (e.t === 'pick' && e.ask === 'hear' && e.options.some((o) => isDivineName(o.he))) err('«что прозвучало»: Имя среди вариантов');
   if (withHearing(makeLesson(abcUnits('ru')[0], null), abcUnits('ru')[0]).some((e) => e.t === 'pick' && e.ask === 'hear')) err('«что прозвучало»: в буквах');
-  if (!isDivineName('יְהֹוָה') || !isDivineName('אֱלֹהִים') || isDivineName('אֱמֶת')) err('heSpeech: проверка Имён');
+  // Имена — по буквам и, где те же буквы — не Имя, по огласовке (אֲדֹנָי / אֲדֹנִי, שַׁדַּי / שָׂדַי, אֱלוֹהַּ / אֵלֶּה)
+  for (const w of ['יְהֹוָה', 'אֱלֹהִים', 'אֱלֹקִים', 'וֵאלֹהִים', 'אֱלוֹהַּ', 'אֵ-ל', 'שַׁ-דַּי', 'ה׳', 'אֲדֹנָי', 'שַׁדַּי', 'יָהּ'])
+    if (!isDivineName(w)) err(`heSpeech: Имя ${w} не узнано`);
+  for (const w of ['אֵלֶּה', 'וְאֵלֶּה', 'אֱמֶת', 'אֲדֹנִי', 'שָׂדַי', 'אֶל', 'אֵל', 'הָיָה'])
+    if (isDivineName(w)) err(`heSpeech: ${w} — не Имя`);
 }
 
 // «Экзамен» сдан: юнит пройден целиком — следующий открыт (localStorage и события — заглушки)

@@ -17,9 +17,24 @@ function voice(): SpeechSynthesisVoice | undefined {
 }
 const supported = () => typeof window !== 'undefined' && 'speechSynthesis' in window;
 
-/** a Name (or a form of it) — not spoken */
-export const isDivineName = (w: string) =>
-  /יהוה|יהו?ה|ה׳|[׳]|^[ובלכמה]*א-?ל(ה|ק)(ים|י|ינו|יך|יכם|יהם)?$|צב-?אות|^[ובלכמה]*אדנ?י$|^[ובלכמה]*שדי$/.test(w.replace(/[֑-ׇ]/g, ''));
+/**
+ * A Name (or a form of it) — not spoken, not an option of a listening question. By the letters and, where a word of the same
+ * letters is not a Name, by the vowels: אֲדֹנָי (a Name) — אֲדֹנִי «мой господин»; שַׁדַּי — שָׂדַי «мои поля»; אֱלוֹהַּ — אֵלֶּה «эти»;
+ * the project's own spelling with a hyphen or geresh (אֵ-ל, שַׁ-דַּי, ה׳) — always.
+ */
+export function isDivineName(w: string): boolean {
+  const d = w.normalize('NFD');
+  const l = d.replace(/[^\u05D0-\u05EA\-׳'־]/g, '').replace(/־/g, '');
+  const pre = '^[ובלכמה]*';
+  if (/[א-ת][-׳']|[-][א-ת]/.test(l) && /[אה]|ש|צב/.test(l)) return true;
+  if (/יהוה|יהוה/.test(l)) return true;
+  if (new RegExp(`${pre}(אלהים|אלקים|אלהי|אלקי|אלהינו|אלקינו|אלהיך|אלקיך|אלהיכם|אלקיכם|אלהיהם|אלקיהם|אלוה|אלוק)$`).test(l)) return true;
+  if (new RegExp(`${pre}אלה$`).test(l)) return /ֹ/.test(d) && !/ל[\u05B0-\u05BB]*ּ/.test(d);
+  if (new RegExp(`${pre}יה$`).test(l)) return /הּ|ה[\u05B0-\u05BB]*\u05BC/.test(d) && !/[\u05B0-\u05BB]/.test(d.slice(0, d.indexOf('י')));
+  if (new RegExp(`${pre}אדני$`).test(l)) return /נ[\u05BC]*ָ/.test(d);
+  if (new RegExp(`${pre}שדי$`).test(l)) return /ש[\u05B0-\u05BC]*\u05C1/.test(d);
+  return /צבאות$/.test(l);
+}
 
 /** the device has a Hebrew voice (the voices come a moment after the page — the hook updates) */
 export function useHeVoice(): boolean {
