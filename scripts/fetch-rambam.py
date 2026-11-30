@@ -257,11 +257,11 @@ def infinitive_rules():
 INF_MT = {  # forms the rules can't tell apart: assimilated / doubled roots, hiphil that looks like hitpael, Mishnaic niphal
     'נִמַּק': 'לְהִמַּק', 'נִדַּח': 'לְהִדַּח', 'נִדּוֹךְ': 'לְהִדּוֹךְ', 'נִמּוֹחַ': 'לְהִמּוֹחַ', 'נִתּוֹסֵף': 'לְהִתּוֹסֵף',
     'נִדַּלְדֵּל': 'לְהִדַּלְדֵּל', 'הִתְרָה': 'לְהַתְרוֹת', 'נִתְפַּח': 'לְהִתָּפַח', 'הִלֵּךְ': 'לְהַלֵּךְ', 'נוֹדַע': 'לְהִוָּדַע',
-    'צָנַן': 'לִצְנֹן', 'שָׁע': 'לָשׁוּעַ', 'בָּא': 'לָבוֹא', 'נִסְתַּם': 'לְהִסָּתֵם', 'עוֹפֵף': 'לְעוֹפֵף',
+    'צָנַן': 'לִצְנֹן', 'שָׁע': 'לָשׁוּעַ', 'בָּא': 'לָבוֹא', 'נַעֲשָׂה': 'לְהֵעָשׂוֹת', 'נִסְתַּם': 'לְהִסָּתֵם', 'עוֹפֵף': 'לְעוֹפֵף',
 }
 # verb-shaped nouns and particles (their translation has «-ть»: «суть», «смерть», «печь»)
 NOT_VERB = {'וִיהִי', 'אֵלּוּ', 'מִיתָה', 'מִעוּט', 'תִּשְׁעָה', 'מִקְצָת', 'עִקָּר', 'לֵחָה', 'דִּבּוּר', 'הֶקֵּף', 'סִיד', 'פִּיחַ',
-            'כִּבְשָׁן', 'רִחוּק', 'שׁוֹגֵג'}
+            'כִּבְשָׁן', 'רִחוּק', 'שׁוֹגֵג', 'לַיִל'}
 NITP = re.compile('^נִ(תְ|שְׁתַּ|שְׂתַּ|סְתַּ|צְטַ|צְטָ|זְדַּ|תּ)')
 
 def mt_infinitive(he):
@@ -277,6 +277,8 @@ def mt_infinitive(he):
     v0, b0, v1 = hi.vow(cl[0]), hi.base(cl[0]), hi.vow(cl[1])
     if he in NOT_VERB:
         return ''
+    if re.match('^ל[\u05B0-\u05BB]', he) and len(cl) >= 3:                # the dictionary form is the infinitive itself: לָצוּד
+        return he
     if NITP.match(he):
         return hi.from_head('ה' + he[1:], 'hitp')
     if re.match('^הִ(שְׁתַּ|שְׂתַּ|סְתַּ|צְטַ|צְטָ|זְדַּ)', he) or (
@@ -312,7 +314,7 @@ def cmd_words():
         if line.strip() and not line.startswith('#'):
             he, t = line.split('|')
             gloss[key(he)] = [he.strip(), t.strip()]
-    out, lexicon, missing = {}, {}, []
+    out, lexicon, missing, seen_as = {}, {}, [], {}  # seen_as: the forms of the text of each dictionary form
     for k, e in d.items():
         s = link(e, lemmas)
         missing_ok = False
@@ -328,6 +330,7 @@ def cmd_words():
                 missing_ok = False
             if g:
                 lexicon[lk] = g
+                seen_as.setdefault(lk, []).append(re.sub(r'[.:,;]', '', e[2]))
                 s = 'h:' + lk
             elif not missing_ok:
                 missing.append(base)
@@ -368,7 +371,15 @@ def cmd_words():
         f = (hinf.get(v[2][2:]) if h else tinf.get(v[2])) if len(v) > 2 and v[2] else None
         if f:
             v[1] = f
-            v[0] = (lexicon[v[2][2:]][1] if h else ttr.get(v[2])) or v[0]
+    # the translation in the window — the dictionary meaning in its normal form (owner, 30.11.2026: «словарь должен быть правильным и
+    # единообразным»): a verb — the infinitive, an adjective — masculine singular, a noun — the nominative; the reader puts it into the
+    # form of the text himself. «Слова ґалахи» — always (lexicon-<lang>.txt is written so); a word of the Tanakh dictionary — only a verb:
+    # a noun's Tanakh meaning is often not the halachic one (טְהוֹרָה «кошерная», not «чистая»; בָּשָׂר «мясо», not «плоть»)
+    for v in out.values():
+        if len(v) > 2 and v[2]:
+            g = lexicon[v[2][2:]][1] if v[2].startswith('h:') else (ttr.get(v[2]) if v[2] in tinf else None)
+            if g:
+                v[0] = g
     print(f'  infinitives: {sum(1 for v in out.values() if len(v) > 2 and v[1].startswith("ל") and (v[2] in tinf or v[2][2:] in hinf))} words', file=sys.stderr)
     WORDS.mkdir(parents=True, exist_ok=True)
     (WORDS / f'{lang}.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n')
@@ -385,7 +396,8 @@ def cmd_words():
         except FileNotFoundError:
             pass
     for k, g in lexicon.items():
-        if (in_tanakh(g[0], forms) if forms is not None else bool(old.get(k, [0, 0, 0])[2:3] and old[k][2])):
+        # a verb's dictionary form is its infinitive — «in Tanakh in any form» is asked of the forms the text has too
+        if (any(in_tanakh(f, forms) for f in [g[0], *(seen_as.get(k, []) if k in hinf else [])]) if forms is not None else bool(old.get(k, [0, 0, 0])[2:3] and old.get(k, [0, 0, 0])[2])):
             g.append(1)
         if k in hinf:                                     # [headword, translation, in Tanakh 0 / 1, infinitive]
             g[2:] = [g[2] if len(g) > 2 else 0, hinf[k]]
