@@ -211,6 +211,8 @@ function groupLines(si: number, section: Line[]): Group[] {
   return out;
 }
 const MINYAN_KEY = 'niflaot:siddur-minyan';
+/** «Все вставки» вместо «Только на сегодня» — помнится на устройстве */
+const INSERTS_KEY = 'niflaot:siddur-inserts';
 
 interface LineProps {
   line: Line;
@@ -425,7 +427,22 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
 
   const sections = useMemo(() => (data ? data.sections.map((section, index) => ({ ...section, id: sectionId(index) })) : []), [data]);
   // вставки Амиды — по календарю на сегодня; «Показать все вставки» — весь текст сидура с пометками
-  const [allInserts, setAllInserts] = useState(false);
+  const [allInserts, setAllInsertsState] = useState(() => {
+    try {
+      return localStorage.getItem(INSERTS_KEY) === 'all';
+    } catch {
+      return false;
+    }
+  });
+  const setAllInserts = (all: boolean) => {
+    setAllInsertsState(all);
+    try {
+      if (all) localStorage.setItem(INSERTS_KEY, 'all');
+      else localStorage.removeItem(INSERTS_KEY);
+    } catch {
+      /* нет хранилища */
+    }
+  };
   const shown = useMemo<Shown>(() => (allInserts ? null : todaysConds(prayer)), [allInserts, prayer]);
   const lines = useMemo(() => (data ? markMinyan(data.sections, splitLines(data.sections, shown)) : []), [data, shown]);
   const words = useMemo(() => lines.flat().flatMap((l) => l.words), [lines]);
@@ -439,8 +456,7 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
     }
   });
   const [opened, setOpened] = useState<ReadonlySet<string>>(new Set());
-  const toggleAll = () => {
-    const next = !minyanAll;
+  const setMinyan = (next: boolean) => {
     setMinyanAll(next);
     setOpened(new Set());
     try {
@@ -544,7 +560,19 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
         <div className="rd-corner no-print">
           <ReadingMenu prayer={prayer} sections={sections} onGo={scrollTo} />
           <div className="sd-reader-actions">
-            <ReadingSettings view={view} setV={setV} audio={false} living={false} layout />
+            <ReadingSettings
+              view={view}
+              setV={setV}
+              audio={false}
+              living={false}
+              layout
+              siddur={{
+                allInserts: sections.some((x) => x.lines.some((l) => l.includes('⟦?'))) ? allInserts : null,
+                setAllInserts,
+                minyan: hasMinyan ? minyanAll : null,
+                setMinyan,
+              }}
+            />
             <button type="button" className="sd-fullscreen-btn" onClick={() => void toggleFullscreen()} aria-label="Полноэкранный режим" title="Полноэкранный режим" aria-pressed={isFullscreen}>⛶</button>
           </div>
         </div>
@@ -558,23 +586,7 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
         {status === 'ready' && data && (
           <>
             <p className="rd-hint no-print">{t('shn.tap')}</p>
-            {/* вставки по календарю — одна строка на всю молитву (Амида, Таханун, Песнь дня, Биркат ґа-мазон…) */}
-            {sections.some((x) => x.lines.some((l) => l.includes('⟦?'))) && (
-              <p className="sd-auto no-print">
-                <span>{t(allInserts ? 'siddur.allNote' : 'siddur.auto')}</span>{' '}
-                <button type="button" className="sd-auto-btn" onClick={() => setAllInserts((x) => !x)}>
-                  {t(allInserts ? 'siddur.showToday' : 'siddur.showAll')}
-                </button>
-              </p>
-            )}
-            {hasMinyan && (
-              <p className="sd-auto no-print">
-                <span>{t('siddur.mn.note')}</span>{' '}
-                <button type="button" className="sd-auto-btn" onClick={toggleAll} aria-pressed={minyanAll}>
-                  {t(minyanAll ? 'siddur.mn.closeAll' : 'siddur.mn.openAll')}
-                </button>
-              </p>
-            )}
+            {allInserts && <p className="sd-auto no-print">{t('siddur.allNote')}</p>}
             <article className="shacharit-text">
               {sections.map((section, si) => (
                 <section className="shacharit-section" id={section.id} key={section.id}>
@@ -611,11 +623,18 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
                     const open = isOpen(group.id);
                     const bodyId = `sd-mn-${group.id.replace(':', '-')}`;
                     return (
-                      <div key={group.id} className={`sd-minyan${open ? ' open' : ''}`}>
-                        <button type="button" className="sd-minyan-head" aria-expanded={open} aria-controls={bodyId} onClick={() => toggle(group.id)}>
-                          <span className="sd-minyan-name" dir="auto">{t(`siddur.p.${group.minyan}` as MessageKey)}</span>
-                          <span className="sd-minyan-when" dir="auto">{t(group.minyan === 'zimun' ? 'siddur.mn.zimun' : 'siddur.mn.only')}</span>
-                          <span className="sd-minyan-act no-print">{t(open ? 'siddur.mn.hide' : 'siddur.mn.show')} {open ? '▴' : '▾'}</span>
+                      <div key={group.id} className={`shacharit-prayer sd-sep sd-minyan${open ? ' open' : ''}`}>
+                        {/* как подпись молитвы («АШРЕЙ»), рядом — стрелка: нажатие раскрывает на этом месте (владелец, 30.11.2026) */}
+                        <button
+                          type="button"
+                          className="sd-minyan-head"
+                          aria-expanded={open}
+                          aria-controls={bodyId}
+                          title={`${t(group.minyan === 'zimun' ? 'siddur.mn.zimun' : 'siddur.mn.only')} · ${t(open ? 'siddur.mn.hide' : 'siddur.mn.show')}`}
+                          onClick={() => toggle(group.id)}
+                        >
+                          <span className="sd-bless sd-minyan-name" dir="auto">{t(`siddur.p.${group.minyan}` as MessageKey)}</span>
+                          <span className="sd-minyan-arrow no-print" aria-hidden="true" />
                         </button>
                         {open && <div id={bodyId}>{group.items.map((item) => render(item, true))}</div>}
                       </div>
