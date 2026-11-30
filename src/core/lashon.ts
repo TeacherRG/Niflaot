@@ -353,7 +353,7 @@ export type Exercise =
    * «Найди в стихе»: tap the word of the lesson in a real verse, in the form it stands there (owner, 28.11.2026: the card shows
    * לָבוֹא, the verse — יָבֹאוּ); «Формы» — a word with this prefix. `right` — the words that count.
    */
-  | { t: 'find'; item: Item; verse: Verse; right: number[]; prefix?: boolean }
+  | { t: 'find'; item: Item; verse: Verse; right: number[]; prefix?: boolean; warm?: boolean }
   /** «Формы»: a real form with a prefix — what the prefix means */
   | { t: 'prefix'; item: Item; form: PForm; options: Item[] }
   /** «Формы»: a real form with a prefix — which word is it without the prefix */
@@ -568,9 +568,10 @@ function lessonBody(unit: Unit, part: Item[] | null, hard: boolean): Exercise[] 
 function warmUp(unit: Unit, warm: Item[]): Exercise[] {
   const pool = [...unit.pool, ...warm.filter((w) => !unit.pool.some((p) => p.key === w.key))];
   // words met before: recalled without options every other time — the old words are the ones to be retrieved, not recognised
+  // a word of grammar (אֵת) — found in its verse
   return warm
-    .map((it, k) => (k % 2 && unit.track === 'words' ? recall(it, unit) : pick(it, { ...unit, items: [], pool }, 'tr')))
-    .filter((x): x is Exercise & { t: 'pick' | 'recall' } => !!x)
+    .map((it, k) => (it.fn ? find(it, true) : k % 2 && unit.track === 'words' ? recall(it, unit) : pick(it, { ...unit, items: [], pool }, 'tr')))
+    .filter((x): x is Exercise & { t: 'pick' | 'recall' | 'find' } => !!x)
     .map((x) => ({ ...x, warm: true }));
 }
 

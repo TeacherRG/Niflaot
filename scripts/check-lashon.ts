@@ -144,8 +144,12 @@ function checkUnits(units: Unit[], who: string) {
     if (others.length >= WARM) {
       const warm = others.slice(0, WARM);
       const lesson = makeLesson({ ...u, pool: [...u.pool, ...others] }, parts[0] ?? null, false, warm);
-      const head = lesson.slice(0, WARM);
-      if (head.some((x) => (x.t !== 'pick' && x.t !== 'recall') || !x.warm) || warm.some((w, k) => (head[k] as { item?: Item })?.item?.key !== w.key)) err(`${who} ${u.id}: «Повторим» — не в начале урока`);
+      // a word of grammar without a verse (אֵת) has no warm-up question: it is left out
+      const n = lesson.findIndex((x) => !('warm' in x && x.warm));
+      const head = lesson.slice(0, n < 0 ? lesson.length : n);
+      const keys = head.map((x) => (x as { item?: Item }).item?.key);
+      const want = warm.filter((w) => keys.includes(w.key) || !w.fn).map((w) => w.key);
+      if (head.some((x) => x.t !== 'pick' && x.t !== 'recall' && x.t !== 'find') || keys.join() !== want.join()) err(`${who} ${u.id}: «Повторим» — не в начале урока`);
       for (const ex of head) checkEx(u, ex, `${who} ${u.id} «Повторим»`);
     }
   }
