@@ -20579,6 +20579,700 @@
    }
   }
  },
+ "gen-41-45": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Берешит 41:45",
+   "en": "Genesis 41:45",
+   "de": "Bereschit 41,45"
+  },
+  "ref": "Genesis 41:45",
+  "url": "https://www.sefaria.org/Genesis_41.45",
+  "he": [
+   "ויקרא פרעה שם יוסף צפנת פענח ויתן לו את אסנת בת פוטי פרע כהן אן לאשה ויצא יוסף על ארץ מצרים"
+  ],
+  "en": [
+   "And Pharaoh called Joseph’s name Zaphenath-paneah; and he gave him to wife Asenath the daughter of Poti-phera priest of On. And Joseph went out over the land of Egypt.—"
+  ],
+  "ru": [
+   "И дал фараон Йосефу имя Цофнат-Панеах, и дал Асенат, дочь Поти-Феры, онского жреца, ему в жены, и пошел Йосеф управлять землей Египетской."
+  ],
+  "de": [
+   "Pharao nannte Josef Zofnat Paaneach und gab ihm Asnat, die Töchter Potiferas, des Priesters zu On, zur Frau; darauf ging Josef hinaus über das Land Mizrajim."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Text Only",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "gen-41-55": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Берешит 41:55",
+   "en": "Genesis 41:55",
+   "de": "Bereschit 41,55"
+  },
+  "ref": "Genesis 41:55",
+  "url": "https://www.sefaria.org/Genesis_41.55",
+  "he": [
+   "ותרעב כל ארץ מצרים ויצעק העם אל פרעה ללחם ויאמר פרעה לכל מצרים לכו אל יוסף אשר יאמר לכם תעשו"
+  ],
+  "en": [
+   "And when all the land of Egypt was famished, the people cried to Pharaoh for bread; and Pharaoh said unto all the Egyptians: ‘Go unto Joseph; what he saith to you, do.’"
+  ],
+  "ru": [
+   "И стала голодать вся земля Египетская, и воззвал народ к фараону о хлебе, и говорил фараон всему Египту: Идите к Йосефу, что он вам скажет, то и делайте."
+  ],
+  "de": [
+   "Da nun das ganze Land Mizrajim hungerte und das Volk zu Pharao um das Brot aufschrie, sprach Pharao zu ganz Mizrajim: Gehet zu Josef; was er euch sagen wird, tuet."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Text Only",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "gen-42-6": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Берешит 42:6–7",
+   "en": "Genesis 42:6–7",
+   "de": "Bereschit 42,6–7"
+  },
+  "ref": "Genesis 42:6-7",
+  "url": "https://www.sefaria.org/Genesis_42.6-7",
+  "he": [
+   "ויוסף הוא השליט על הארץ הוא המשביר לכל עם הארץ ויבאו אחי יוסף וישתחוו לו אפים ארצה",
+   "וירא יוסף את אחיו ויכרם ויתנכר אליהם וידבר אתם קשות ויאמר אלהם מאין באתם ויאמרו מארץ כנען לשבר אכל"
+  ],
+  "en": [
+   "And Joseph was the governor over the land; he it was that sold to all the people of the land. And Joseph’s brethren came, and bowed down to him with their faces to the earth.",
+   "And Joseph saw his brethren, and he knew them, but made himself strange unto them, and spoke roughly with them; and he said unto them: ‘Whence come ye?’ And they said: ‘From the land of Canaan to buy food.’"
+  ],
+  "ru": [
+   "А Йосеф был правителем (той) земли; он снабжал продовольствием (весь) народ земли. И пришли братья Йосефа, и поклонились земным поклоном.",
+   "И увидел Йосеф своих братьев, и узнал их, но притворился чужим и разговаривал с ними сурово. И сказал им: Откуда пришли? И сказали: Из земли Кенаан запастись продовольствием."
+  ],
+  "de": [
+   "Und Josef war der Gebieter über das Land, und er war zugleich derjenige, der den Verkauf im einzelnen an die ganze Bevölkerung des Landes besorgte. Die Brüder Josefs kamen und beugten sich ihm mit dem Angesichte zur Erde.",
+   "Wie Josef seine Brüder sah, erkannte er sie. Er stellte sich ihnen aber fremd und sprach mit ihnen in harter Weise und sagte zu ihnen: Wo kommt ihr her? Sie sagten: Vom Lande Kenaan, Nahrung im einzelnen einzukaufen."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Text Only",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "gen-42-11": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Берешит 42:11",
+   "en": "Genesis 42:11",
+   "de": "Bereschit 42,11"
+  },
+  "ref": "Genesis 42:11",
+  "url": "https://www.sefaria.org/Genesis_42.11",
+  "he": [
+   "כלנו בני איש אחד נחנו כנים אנחנו לא היו עבדיך מרגלים"
+  ],
+  "en": [
+   "We are all one man’s sons; we are upright men, thy servants are no spies.’"
+  ],
+  "ru": [
+   "Все мы сыновья одного отца, честные мы, (никогда) не были рабы твои лазутчиками!"
+  ],
+  "de": [
+   "Und alle, Söhne eines Mannes sind wir; rechtliche Menschen sind wir; deine Diener waren nie Kundschafter."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Text Only",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "gen-42-15": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Берешит 42:15",
+   "en": "Genesis 42:15",
+   "de": "Bereschit 42,15"
+  },
+  "ref": "Genesis 42:15",
+  "url": "https://www.sefaria.org/Genesis_42.15",
+  "he": [
+   "בזאת תבחנו חי פרעה אם תצאו מזה כי אם בבוא אחיכם הקטן הנה"
+  ],
+  "en": [
+   "Hereby ye shall be proved, as Pharaoh liveth, ye shall not go forth hence, except your youngest brother come hither."
+  ],
+  "ru": [
+   "Клянусь фараоном, я вас проверю так: пока здесь не будет вашего младшего брата, вы отсюда не выберетесь."
+  ],
+  "de": [
+   "Dadurch sollt ihr erprobt werden: bei Pharaos Leben! Ihr kommet nicht fort von hier, wenn nicht euer jüngerer Bruder hierher kommt."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Text Only",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "bht-41-2": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Берешит 41:2",
+   "en": "Ba'al HaTurim, Genesis 41:2",
+   "de": "Baal HaTurim, Bereschit 41,2"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Genesis 41:2",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Genesis_41.2",
+  "he": [
+   "<b>שבע פרות</b> על שם עגלה יפיפיה מצרים ולמה ז' על שם מצרים לודים ענמים להבים נפתוחים פתרוסים כסלוחים שהם ז' וז' עממים מארץ כנען יתפרנסו ממצרים:"
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  }
+ },
+ "bht-41-5": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Берешит 41:5",
+   "en": "Ba'al HaTurim, Genesis 41:5",
+   "de": "Baal HaTurim, Bereschit 41,5"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Genesis 41:5",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Genesis_41.5",
+  "he": [
+   "<b>בקנה א'</b> ג' במסורה הכא ב' ואידך גבי מנורה. שהשובע הוא אור לעולם ולכך ראה בטובות בקנה אחד ובשדופות לא ראה בקנה אחד:"
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  }
+ },
+ "bht-41-40": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Берешит 41:40",
+   "en": "Ba'al HaTurim, Genesis 41:40",
+   "de": "Baal HaTurim, Bereschit 41,40"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Genesis 41:40",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Genesis_41.40",
+  "he": [
+   "<b>ישק</b> ב' על פיך ישק. ואידך שפתים ישק משיב דברים נכוחים. בשביל שהשיב דברים נכוחים זכה לועל פיך ישק כל עמי:"
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  }
+ },
+ "bht-41-45": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Берешит 41:45",
+   "en": "Ba'al HaTurim, Genesis 41:45",
+   "de": "Baal HaTurim, Bereschit 41,45"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Genesis 41:45",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Genesis_41.45",
+  "he": [
+   "<b>צפנת פענח</b> נוטריקון צדיק פטפט נפש תאוה פוטיפר ענה נפשו חנם. ד\"א צופה פודה נביא תומך פותר עניו נביא חוזה:"
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  }
+ },
+ "bht-41-50": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Берешит 41:50",
+   "en": "Ba'al HaTurim, Genesis 41:50",
+   "de": "Baal HaTurim, Bereschit 41,50"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Genesis 41:50",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Genesis_41.50",
+  "he": [
+   "<b>וליוסף</b> ב' במסורה וליוסף יולד שני בנים בטרם וגו'. ואידך וליוסף אמר מבורכת ה' ארצו. כדאמרינן כל המשתף עצמו עם הצבור בצרתם זוכה ורואה בנחמת צבור."
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  }
+ },
+ "bht-41-55": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Берешит 41:55",
+   "en": "Ba'al HaTurim, Genesis 41:55",
+   "de": "Baal HaTurim, Bereschit 41,55"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Genesis 41:55",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Genesis_41.55",
+  "he": [
+   "<b>לכם תעשו</b> בגימטריא המילה תעשו שצוה אותם למול:"
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  }
+ },
+ "bht-42-6": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Берешит 42:6",
+   "en": "Ba'al HaTurim, Genesis 42:6",
+   "de": "Baal HaTurim, Bereschit 42,6"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Genesis 42:6",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Genesis_42.6",
+  "he": [
+   "<b>וישתחוו לו</b> בגימטריא בכאן נתקיים החלום:"
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  }
+ },
+ "bht-42-15": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Берешит 42:15",
+   "en": "Ba'al HaTurim, Genesis 42:15",
+   "de": "Baal HaTurim, Bereschit 42,15"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Genesis 42:15",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Genesis_42.15",
+  "he": [
+   "<b>כי אם בבוא</b> בבוא עולה למנין י\"א שלא תצאו מזה עד שיבאו י\"א אחים:"
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  }
+ },
+ "bht-42-17": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Берешит 42:17",
+   "en": "Ba'al HaTurim, Genesis 42:17",
+   "de": "Baal HaTurim, Bereschit 42,17"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Genesis 42:17",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Genesis_42.17",
+  "he": [
+   "<b>אל משמר שלשת ימים</b> כנגד שלשה דברים שעשו לו ויפשיטו את כתנתו, וישליכו, וימכרו:"
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  }
+ },
+ "bht-43-11": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Берешит 43:11",
+   "en": "Ba'al HaTurim, Genesis 43:11",
+   "de": "Baal HaTurim, Bereschit 43,11"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Genesis 43:11",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Genesis_43.11",
+  "he": [
+   "<b>מעט צרי ומעט דבש וגו'</b> ו' מינים הביאו לו מנחה נגד ו' בני הגבירות כל אחד מין אחד:"
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  }
+ },
+ "bht-42-7-1": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Берешит 42:7",
+   "en": "Ba'al HaTurim, Genesis 42:7",
+   "de": "Baal HaTurim, Bereschit 42,7"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Genesis 42:7:1",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Genesis_42.7.1",
+  "he": [
+   "<b>ויכירם</b> ביקש לקבלם בסבר פנים יפות ובא המלאך שמצאו תועה והזכירו מיד ויתנכר אליהם ולכך כתיב אחר כך ויכר לשון יחיד:"
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  }
+ },
+ "bht-42-7-2": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Берешит 42:7",
+   "en": "Ba'al HaTurim, Genesis 42:7",
+   "de": "Baal HaTurim, Bereschit 42,7"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Genesis 42:7:2",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Genesis_42.7.2",
+  "he": [
+   "<b> ויתנכר</b> בגימטריא על ידי האיש גבריאל:"
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  }
+ },
+ "bht-42-11-1": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Берешит 42:11",
+   "en": "Ba'al HaTurim, Genesis 42:11",
+   "de": "Baal HaTurim, Bereschit 42,11"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Genesis 42:11:1",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Genesis_42.11.1",
+  "he": [
+   "<b>בני איש אחד נחנו</b> ולא אמרו אנחנו רמז שאחד ממנו חסר:"
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  }
+ },
+ "bht-42-11-3": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Берешит 42:11",
+   "en": "Ba'al HaTurim, Genesis 42:11",
+   "de": "Baal HaTurim, Bereschit 42,11"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Genesis 42:11:3",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Genesis_42.11.3",
+  "he": [
+   "<b> מרגלים אתם</b> פירוש ולא אני שיהושע שיצא ממנו לא היה בעצת מרגלים והם אמרו לא היו עבדיך מרגלים פירוש יהודה השיבו כי היה ראש המדברים גם ממני יצא כלב שלא היה בעצת המרגלים:"
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  }
+ },
+ "bht-42-11-4": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Берешит 42:11",
+   "en": "Ba'al HaTurim, Genesis 42:11",
+   "de": "Baal HaTurim, Bereschit 42,11"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Genesis 42:11:4",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Genesis_42.11.4",
+  "he": [
+   "<b> לא היו</b> בגימטריא כלב:"
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  }
+ },
  "torah-26-20-22": {
   "kind": {
    "ru": "Тора",
@@ -27003,6 +27697,582 @@
   ],
   "de": [
    "Sie ward hinausgeführt — sie hatte aber zu ihrem Schwiegervater geschickt: Dem Manne, dem diese gehören, habe ich empfangen! Sie ließ ihm sagen: Erkenne doch, wem diese, das Siegel und die Schnüre und der Stab, gehören!"
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "torah-41-2": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Берешит 41:2",
+   "en": "Genesis 41:2",
+   "de": "Bereschit 41,2"
+  },
+  "ref": "Genesis 41:2",
+  "url": "https://www.sefaria.org/Genesis_41.2",
+  "he": [
+   "וְהִנֵּה מִן־הַיְאֹר עֹלֹת שֶׁבַע פָּרוֹת יְפוֹת מַרְאֶה וּבְרִיאֹת בָּשָׂר וַתִּרְעֶינָה בָּאָחוּ׃"
+  ],
+  "en": [
+   "And, behold, there came up out of the river seven kine, well-favoured and fat-fleshed; and they fed in the reed-grass."
+  ],
+  "ru": [
+   "и выходят из Нила семь коров, прекрасных и тучных, и пасутся на лугу."
+  ],
+  "de": [
+   "Und siehe: aus dem Flusse steigen sieben Kühe, schön von Ansehen und gesund von Fleisch, und sie gingen weiden auf die Wiese."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "torah-41-5": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Берешит 41:5",
+   "en": "Genesis 41:5",
+   "de": "Bereschit 41,5"
+  },
+  "ref": "Genesis 41:5",
+  "url": "https://www.sefaria.org/Genesis_41.5",
+  "he": [
+   "וַיִּישָׁן וַיַּחֲלֹם שֵׁנִית וְהִנֵּה שֶׁבַע שִׁבֳּלִים עֹלוֹת בְּקָנֶה אֶחָד בְּרִיאוֹת וְטֹבוֹת׃"
+  ],
+  "en": [
+   "And he slept and dreamed a second time: and, behold, seven ears of corn came up upon one stalk, rank and good."
+  ],
+  "ru": [
+   "И заснул, и опять увидел сон, будто семь колосьев растут на одном стебле, тучных и добрых."
+  ],
+  "de": [
+   "schlief jedoch wieder ein, und träumte zum zweitenmale: Siehe, sieben Ähren wachsen an einem Halm, gesund und gut;"
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "torah-41-40": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Берешит 41:40",
+   "en": "Genesis 41:40",
+   "de": "Bereschit 41,40"
+  },
+  "ref": "Genesis 41:40",
+  "url": "https://www.sefaria.org/Genesis_41.40",
+  "he": [
+   "אַתָּה תִּהְיֶה עַל־בֵּיתִי וְעַל־פִּיךָ יִשַּׁק כָּל־עַמִּי רַק הַכִּסֵּא אֶגְדַּל מִמֶּךָּ׃"
+  ],
+  "en": [
+   "Thou shalt be over my house, and according unto thy word shall all my people be ruled; only in the throne will I be greater than thou.’"
+  ],
+  "ru": [
+   "Ты будешь над моим домом, и слушаться тебя будет весь народ мой, только престолом буду я выше тебя."
+  ],
+  "de": [
+   "Du sollst über mein Haus gesetzt sein, und nach deinem Ausspruch soll mein ganzes Volk sich rüsten; nur um den Thron werde ich größer sein als du."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "torah-41-45": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Берешит 41:45",
+   "en": "Genesis 41:45",
+   "de": "Bereschit 41,45"
+  },
+  "ref": "Genesis 41:45",
+  "url": "https://www.sefaria.org/Genesis_41.45",
+  "he": [
+   "וַיִּקְרָא פַרְעֹה שֵׁם־יוֹסֵף צָפְנַת פַּעְנֵחַ וַיִּתֶּן־לוֹ אֶת־אָסְנַת בַּת־פּוֹטִי פֶרַע כֹּהֵן אֹן לְאִשָּׁה וַיֵּצֵא יוֹסֵף עַל־אֶרֶץ מִצְרָיִם׃"
+  ],
+  "en": [
+   "And Pharaoh called Joseph’s name Zaphenath-paneah; and he gave him to wife Asenath the daughter of Poti-phera priest of On. And Joseph went out over the land of Egypt.—"
+  ],
+  "ru": [
+   "И дал фараон Йосефу имя Цофнат-Панеах, и дал Асенат, дочь Поти-Феры, онского жреца, ему в жены, и пошел Йосеф управлять землей Египетской."
+  ],
+  "de": [
+   "Pharao nannte Josef Zofnat Paaneach und gab ihm Asnat, die Töchter Potiferas, des Priesters zu On, zur Frau; darauf ging Josef hinaus über das Land Mizrajim."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "torah-41-50": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Берешит 41:50",
+   "en": "Genesis 41:50",
+   "de": "Bereschit 41,50"
+  },
+  "ref": "Genesis 41:50",
+  "url": "https://www.sefaria.org/Genesis_41.50",
+  "he": [
+   "וּלְיוֹסֵף יֻלַּד שְׁנֵי בָנִים בְּטֶרֶם תָּבוֹא שְׁנַת הָרָעָב אֲשֶׁר יָלְדָה־לּוֹ אָסְנַת בַּת־פּוֹטִי פֶרַע כֹּהֵן אוֹן׃"
+  ],
+  "en": [
+   "And unto Joseph were born two sons before the year of famine came, whom Asenath the daughter of Poti-phera priest of On bore unto him."
+  ],
+  "ru": [
+   "И родились у Йосефа два сына еще до наступления голода; родила их ему Асенат, дочь онского жреца."
+  ],
+  "de": [
+   "Josef wurden aber zwei Söhne geboren, bevor ein Jahr der Hungersnot kam, die ihm Asnat, die Tochter Potiferas, des Priesters zu On, geboren hatte."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "torah-41-55": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Берешит 41:55",
+   "en": "Genesis 41:55",
+   "de": "Bereschit 41,55"
+  },
+  "ref": "Genesis 41:55",
+  "url": "https://www.sefaria.org/Genesis_41.55",
+  "he": [
+   "וַתִּרְעַב כָּל־אֶרֶץ מִצְרַיִם וַיִּצְעַק הָעָם אֶל־פַּרְעֹה לַלָּחֶם וַיֹּאמֶר פַּרְעֹה לְכָל־מִצְרַיִם לְכוּ אֶל־יוֹסֵף אֲשֶׁר־יֹאמַר לָכֶם תַּעֲשׂוּ׃"
+  ],
+  "en": [
+   "And when all the land of Egypt was famished, the people cried to Pharaoh for bread; and Pharaoh said unto all the Egyptians: ‘Go unto Joseph; what he saith to you, do.’"
+  ],
+  "ru": [
+   "И стала голодать вся земля Египетская, и воззвал народ к фараону о хлебе, и говорил фараон всему Египту: Идите к Йосефу, что он вам скажет, то и делайте."
+  ],
+  "de": [
+   "Da nun das ganze Land Mizrajim hungerte und das Volk zu Pharao um das Brot aufschrie, sprach Pharao zu ganz Mizrajim: Gehet zu Josef; was er euch sagen wird, tuet."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "torah-42-6": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Берешит 42:6",
+   "en": "Genesis 42:6",
+   "de": "Bereschit 42,6"
+  },
+  "ref": "Genesis 42:6",
+  "url": "https://www.sefaria.org/Genesis_42.6",
+  "he": [
+   "וְיוֹסֵף הוּא הַשַּׁלִּיט עַל־הָאָרֶץ הוּא הַמַּשְׁבִּיר לְכָל־עַם הָאָרֶץ וַיָּבֹאוּ אֲחֵי יוֹסֵף וַיִּשְׁתַּחֲווּ־לוֹ אַפַּיִם אָרְצָה׃"
+  ],
+  "en": [
+   "And Joseph was the governor over the land; he it was that sold to all the people of the land. And Joseph’s brethren came, and bowed down to him with their faces to the earth."
+  ],
+  "ru": [
+   "А Йосеф был правителем (той) земли; он снабжал продовольствием (весь) народ земли. И пришли братья Йосефа, и поклонились земным поклоном."
+  ],
+  "de": [
+   "Und Josef war der Gebieter über das Land, und er war zugleich derjenige, der den Verkauf im einzelnen an die ganze Bevölkerung des Landes besorgte. Die Brüder Josefs kamen und beugten sich ihm mit dem Angesichte zur Erde."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "torah-42-15": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Берешит 42:15",
+   "en": "Genesis 42:15",
+   "de": "Bereschit 42,15"
+  },
+  "ref": "Genesis 42:15",
+  "url": "https://www.sefaria.org/Genesis_42.15",
+  "he": [
+   "בְּזֹאת תִּבָּחֵנוּ חֵי פַרְעֹה אִם־תֵּצְאוּ מִזֶּה כִּי אִם־בְּבוֹא אֲחִיכֶם הַקָּטֹן הֵנָּה׃"
+  ],
+  "en": [
+   "Hereby ye shall be proved, as Pharaoh liveth, ye shall not go forth hence, except your youngest brother come hither."
+  ],
+  "ru": [
+   "Клянусь фараоном, я вас проверю так: пока здесь не будет вашего младшего брата, вы отсюда не выберетесь."
+  ],
+  "de": [
+   "Dadurch sollt ihr erprobt werden: bei Pharaos Leben! Ihr kommet nicht fort von hier, wenn nicht euer jüngerer Bruder hierher kommt."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "torah-42-17": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Берешит 42:17",
+   "en": "Genesis 42:17",
+   "de": "Bereschit 42,17"
+  },
+  "ref": "Genesis 42:17",
+  "url": "https://www.sefaria.org/Genesis_42.17",
+  "he": [
+   "וַיֶּאֱסֹף אֹתָם אֶל־מִשְׁמָר שְׁלֹשֶׁת יָמִים׃"
+  ],
+  "en": [
+   "And he put them all together into ward three days."
+  ],
+  "ru": [
+   "И заключил их под стражу на три дня."
+  ],
+  "de": [
+   "Er nahm sie drei Tage in Gewahrsam."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "torah-43-11": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Берешит 43:11",
+   "en": "Genesis 43:11",
+   "de": "Bereschit 43,11"
+  },
+  "ref": "Genesis 43:11",
+  "url": "https://www.sefaria.org/Genesis_43.11",
+  "he": [
+   "וַיֹּאמֶר אֲלֵהֶם יִשְׂרָאֵל אֲבִיהֶם אִם־כֵּן אֵפוֹא זֹאת עֲשׂוּ קְחוּ מִזִּמְרַת הָאָרֶץ בִּכְלֵיכֶם וְהוֹרִידוּ לָאִישׁ מִנְחָה מְעַט צֳרִי וּמְעַט דְּבַשׁ נְכֹאת וָלֹט בָּטְנִים וּשְׁקֵדִים׃"
+  ],
+  "en": [
+   "And their father Israel said unto them: ‘If it be so now, do this: take of the choice fruits of the land in your vessels, and carry down the man a present, a little balm, and a little honey, spicery and ladanum, nuts, and almonds;"
+  ],
+  "ru": [
+   "И сказал им отец их Йисраэль: Если так, сделайте вот что: возьмите с собой лучших плодов (этой) земли и отвезите (тому) человеку в подарок — немного бальзама и немного меда, благовоний и ладана, фисташек и миндаля."
+  ],
+  "de": [
+   "Da sprach Jisrael, ihr Vater, zu ihnen: Wenn dem so ist, was bleibt übrig! Tuet dies, nehmet von dem, dessen das Land sich rühmt, in euren Geräten und bringet dem Manne ein Geschenk: ein wenig Balsam, ein wenig Honig, Gewürze und Lotus, Pistazien und Mandeln."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "torah-42-7": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Берешит 42:7",
+   "en": "Genesis 42:7",
+   "de": "Bereschit 42,7"
+  },
+  "ref": "Genesis 42:7",
+  "url": "https://www.sefaria.org/Genesis_42.7",
+  "he": [
+   "וַיַּרְא יוֹסֵף אֶת־אֶחָיו וַיַּכִּרֵם וַיִּתְנַכֵּר אֲלֵיהֶם וַיְדַבֵּר אִתָּם קָשׁוֹת וַיֹּאמֶר אֲלֵהֶם מֵאַיִן בָּאתֶם וַיֹּאמְרוּ מֵאֶרֶץ כְּנַעַן לִשְׁבָּר־אֹכֶל׃"
+  ],
+  "en": [
+   "And Joseph saw his brethren, and he knew them, but made himself strange unto them, and spoke roughly with them; and he said unto them: ‘Whence come ye?’ And they said: ‘From the land of Canaan to buy food.’"
+  ],
+  "ru": [
+   "И увидел Йосеф своих братьев, и узнал их, но притворился чужим и разговаривал с ними сурово. И сказал им: Откуда пришли? И сказали: Из земли Кенаан запастись продовольствием."
+  ],
+  "de": [
+   "Wie Josef seine Brüder sah, erkannte er sie. Er stellte sich ihnen aber fremd und sprach mit ihnen in harter Weise und sagte zu ihnen: Wo kommt ihr her? Sie sagten: Vom Lande Kenaan, Nahrung im einzelnen einzukaufen."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "torah-42-11": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Берешит 42:11",
+   "en": "Genesis 42:11",
+   "de": "Bereschit 42,11"
+  },
+  "ref": "Genesis 42:11",
+  "url": "https://www.sefaria.org/Genesis_42.11",
+  "he": [
+   "כֻּלָּנוּ בְּנֵי אִישׁ־אֶחָד נָחְנוּ כֵּנִים אֲנַחְנוּ לֹא־הָיוּ עֲבָדֶיךָ מְרַגְּלִים׃"
+  ],
+  "en": [
+   "We are all one man’s sons; we are upright men, thy servants are no spies.’"
+  ],
+  "ru": [
+   "Все мы сыновья одного отца, честные мы, (никогда) не были рабы твои лазутчиками!"
+  ],
+  "de": [
+   "Und alle, Söhne eines Mannes sind wir; rechtliche Menschen sind wir; deine Diener waren nie Kundschafter."
   ],
   "versions": {
    "he": {
