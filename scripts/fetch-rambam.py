@@ -243,6 +243,62 @@ def in_tanakh(he, forms):
         cands.append(m[3])
     return any(c in forms for c in cands)
 
+_HI = None
+def infinitive_rules():
+    """scripts/hebrew_infinitive.py — the rules of the Tanakh dictionary"""
+    global _HI
+    if _HI is None:
+        sys.path.insert(0, str(ROOT / 'scripts'))
+        import hebrew_infinitive
+        _HI = hebrew_infinitive
+    return _HI
+
+# the dictionary infinitive of a «Мишне Тора» verb (owner, 30.11.2026: «основная форма — в инфинитиве, не прошедшее время»)
+INF_MT = {  # forms the rules can't tell apart: assimilated / doubled roots, hiphil that looks like hitpael, Mishnaic niphal
+    'נִמַּק': 'לְהִמַּק', 'נִדַּח': 'לְהִדַּח', 'נִדּוֹךְ': 'לְהִדּוֹךְ', 'נִמּוֹחַ': 'לְהִמּוֹחַ', 'נִתּוֹסֵף': 'לְהִתּוֹסֵף',
+    'נִדַּלְדֵּל': 'לְהִדַּלְדֵּל', 'הִתְרָה': 'לְהַתְרוֹת', 'נִתְפַּח': 'לְהִתָּפַח', 'הִלֵּךְ': 'לְהַלֵּךְ', 'נוֹדַע': 'לְהִוָּדַע',
+    'צָנַן': 'לִצְנֹן', 'שָׁע': 'לָשׁוּעַ', 'נִסְתַּם': 'לְהִסָּתֵם', 'עוֹפֵף': 'לְעוֹפֵף',
+}
+# verb-shaped nouns and particles (their translation has «-ть»: «суть», «смерть», «печь»)
+NOT_VERB = {'וִיהִי', 'אֵלּוּ', 'מִיתָה', 'מִעוּט', 'תִּשְׁעָה', 'מִקְצָת', 'עִקָּר', 'לֵחָה', 'דִּבּוּר', 'הֶקֵּף', 'סִיד', 'פִּיחַ',
+            'כִּבְשָׁן', 'רִחוּק', 'שׁוֹגֵג'}
+NITP = re.compile('^נִ(תְ|שְׁתַּ|שְׂתַּ|סְתַּ|צְטַ|צְטָ|זְדַּ|תּ)')
+
+def mt_infinitive(he):
+    """הִפְעִיל, הִתְפַּעֵל, פִּעֵל — from the headword; נִתְפַּעֵל (Mishnaic) — as הִתְפַּעֵל; נִפְעַל — לְהִכָּנֵס; קַל — לַחְזֹר,
+    hollow לָשׁוּב, ל"ה לִשְׁהוֹת; הָפְעַל (הֻזְכַּר) — none: its infinitive is not in use"""
+    hi = infinitive_rules()
+    he = hi.nfc(he)
+    if he in INF_MT:
+        return INF_MT[he]
+    cl = hi.clusters(he)
+    if len(cl) < 2 or ' ' in he or he.startswith(('הֻ', 'הוּ')):
+        return ''
+    v0, b0, v1 = hi.vow(cl[0]), hi.base(cl[0]), hi.vow(cl[1])
+    if he in NOT_VERB:
+        return ''
+    if NITP.match(he):
+        return hi.from_head('ה' + he[1:], 'hitp')
+    if re.match('^הִ(שְׁתַּ|שְׂתַּ|סְתַּ|צְטַ|צְטָ|זְדַּ)', he) or (
+            b0 == 'ה' and v0 == hi.HI and hi.base(cl[1]) == 'ת' and hi.SH in cl[1][1] and len(cl) > 2 and hi.vow(cl[2]) != hi.HI):
+        return hi.from_head(he, 'hitp')                                       # הִתְכַּוֵּן; הִתְפִּיס — הִפְעִיל
+    if b0 == 'ה' and (v0 in (hi.HI, hi.SG, hi.TS) or he.startswith('הוֹ')):
+        return hi.from_head(he, 'hiph')
+    if b0 == 'נ' and he.startswith('נוֹ'):                                   # נוֹלַד → לְהִוָּלֵד
+        return hi.niph(['י'] + [hi.base(c) for c in cl[1:] if not (hi.base(c) == 'ו' and hi.vow(c) == hi.HL)], he)
+    if b0 == 'נ' and v0 in (hi.HI, hi.SG) and (not v1 or v1 in (hi.HP, hi.HS) or hi.SH in cl[1][1]):
+        return hi.niph(hi.root_letters({'he': hi.join(cl[1:])}), he)        # נִכְנַס → לְהִכָּנֵס
+    if b0 == 'נ' and v0 == hi.HI and v1 in (hi.PT, hi.QM) and len(cl) == 3:
+        return hi.niph(['נ'] + [hi.base(c) for c in cl[1:]], he)             # נִתַּק → לְהִנָּתֵק, נִחַם → לְהִנָּחֵם
+    if v0 in (hi.HI, hi.TS, hi.PT) and len(cl) >= 3 and v0 != hi.PT:
+        return hi.piel(he)                                                    # דִּבֵּר → לְדַבֵּר
+    if len(cl) == 2 and v0 in (hi.QM, hi.TS):                                 # שָׁב → לָשׁוּב, מֵת → לָמוּת
+        dot = lambda c: c[0] + (hi.SND if hi.SND in c[1] else hi.SHD) if hi.base(c) == 'ש' else hi.base(c)
+        return hi.qal([dot(cl[0]), 'ו', dot(cl[1])], he)
+    if len(cl) == 3 and v0 == hi.QM and v1 in (hi.PT, hi.QM):
+        return hi.qal(hi.root_letters({'he': he}), he)                       # חָזַר → לַחְזֹר, לָקָה → לִלְקוֹת
+    return ''
+
 def cmd_words():
     """the project's dictionary → public/rambam/words/<lang>.json (what the page loads)"""
     lang = sys.argv[2] if len(sys.argv) > 2 else 'ru'
@@ -298,6 +354,16 @@ def cmd_words():
                 term_of[k] = terms[c][0]
                 break
     terms = {v[0]: v[1:] for v in terms.values()}
+    # the dictionary form of a verb — its infinitive with ל, as in the Tanakh dictionary (owner, 30.11.2026: «основная форма —
+    # в инфинитиве, а не глагол прошедшего времени»): the Tanakh word's `inf`, a halachah verb — by `mt_infinitive`
+    hi = infinitive_rules()
+    tinf = {w['id']: w['inf'] for w in json.loads((ROOT / 'src' / 'tanakh' / 'words.json').read_text())['words'] if w.get('inf')}
+    hinf = {lk: f for lk, g in lexicon.items() if hi.is_verb_translation(g[1]) and (f := mt_infinitive(g[0]))}
+    for v in out.values():
+        f = (hinf.get(v[2][2:]) if v[2].startswith('h:') else tinf.get(v[2])) if len(v) > 2 and v[2] else None
+        if f:
+            v[1] = f
+    print(f'  infinitives: {sum(1 for v in out.values() if len(v) > 2 and v[1].startswith("ל") and (v[2] in tinf or v[2][2:] in hinf))} words', file=sys.stderr)
     WORDS.mkdir(parents=True, exist_ok=True)
     (WORDS / f'{lang}.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n')
     (WORDS / f'terms-{lang}.json').write_text(json.dumps({'t': terms, 'w': term_of}, ensure_ascii=False, separators=(',', ':')) + '\n')
@@ -313,9 +379,11 @@ def cmd_words():
         except FileNotFoundError:
             pass
     for k, g in lexicon.items():
-        if (in_tanakh(g[0], forms) if forms is not None else len(old.get(k, [])) > 2):
+        if (in_tanakh(g[0], forms) if forms is not None else bool(old.get(k, [0, 0, 0])[2:3] and old[k][2])):
             g.append(1)
-    print(f'  «Словарь ґалахи»: {sum(len(g) > 2 for g in lexicon.values())} of {len(lexicon)} are in Tanakh in some form', file=sys.stderr)
+        if k in hinf:                                     # [headword, translation, in Tanakh 0 / 1, infinitive]
+            g[2:] = [g[2] if len(g) > 2 else 0, hinf[k]]
+    print(f'  «Словарь ґалахи»: {sum(len(g) > 2 and g[2] == 1 for g in lexicon.values())} of {len(lexicon)} are in Tanakh in some form', file=sys.stderr)
     (WORDS / f'lexicon-{lang}.json').write_text(json.dumps(lexicon, ensure_ascii=False, separators=(',', ':')) + '\n')
     tanakh = sum(len(v) == 3 and bool(v[2]) and not v[2].startswith('h:') for v in out.values())
     print(lang, len(out), 'words;', tanakh, 'in the Tanakh dictionary («Мои слова»),', len(out) - tanakh - len(missing), 'in «Словарь ґалахи»',

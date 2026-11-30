@@ -33,6 +33,11 @@ for (const [k, e] of Object.entries(dict as Record<string, string[]>)) {
   if (!e[2] && e[2] !== '') errors.push(`word ${k}: neither in the Tanakh dictionary nor in «Слова ґалахи» (lexicon-ru.txt)`);
   else if (e[2].startsWith('h:') && !lexicon[e[2].slice(2)]?.[1]) errors.push(`word ${k}: «Слова ґалахи» has no ${e[2]}`);
 }
+// a verb's dictionary form is its infinitive with ל (owner, 30.11.2026: וְחָזַר — «и вернулся», основная форма לַחְזֹר, не חָזַר)
+const d = dict as Record<string, string[]>;
+for (const [k, tr, base] of [['וחזר', 'и вернулся', 'לַחְזֹר'], ['נכנס', 'вошёл', 'לְהִכָּנֵס'], ['ושחט', 'и зарезал', 'לִשְׁחֹט']])
+  if (d[k] && (d[k][0] !== tr || d[k][1] !== base)) errors.push(`word ${k}: «${d[k][0]}», ${d[k][1]} — expected «${tr}», ${base}`);
+if (lexicon['חזר'] && (lexicon['חזר'] as string[])[3] !== 'לַחְזֹר') errors.push('«Слова ґалахи» חָזַר: no infinitive לַחְזֹר');
 const terms: { t: Record<string, [string, string]>; w: Record<string, string> } = read('words/terms-ru.json') ?? { t: {}, w: {} };
 for (const [k, [name, what]] of Object.entries(terms.t)) if (!name || !what || what.length > 90) errors.push(`term ${k}: name and one short line (≤ 90)`);
 for (const [w, k] of Object.entries(terms.w)) if (!terms.t[k] || !(w in dict)) errors.push(`term of ${w}: ${k}`);
