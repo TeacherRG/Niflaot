@@ -270,7 +270,7 @@
   "ידי": "Meine Hand",
   "דבש": "Honig",
   "מָלָךְ": "regiert",
-  "עז": "Kraft",
+  "עז": "mit Kraft",
   "אףתכון": "fest steht auch",
   "בלתמוט": "sie wankt nicht",
   "מעולם": "seit jeher",
@@ -356,7 +356,7 @@
   "אחת": "eins",
   "שאלתי": "erbat ich",
   "מאתיי": "vom Ewigen",
-  "אותה": "sie",
+  "אותה": "das",
   "אבקש": "erstrebe ich",
   "שבתי": "dass ich wohne",
   "בביתיי": "im Haus des Ewigen",
@@ -413,7 +413,7 @@
   "קמובי": "es erheben sich gegen mich",
   "עדישקר": "falsche Zeugen",
   "ויפח": "und schnauben",
-  "חמס": "der Gewalt",
+  "חמס": "Gewalt",
   "לולא": "hätte ich nicht",
   "האמנתי": "geglaubt",
   "לראות": "zu sehen",
@@ -942,5 +942,10 @@
   "אינם": "seien nicht",
   "פָנָי": "Mein Angesicht",
   "עליהם עוףהשמים": "bei ihnen",
-  "יעקב סלה": "Jaakow"
+  "יעקב סלה": "Jaakow",
+  "אֱלֺהַי": "mein G-tt",
+  "זה יסדת": "den",
+  "זה הים": "dieses",
+  "זה יצרת": "den",
+  "מעשיך תשבע": "Deiner Werke"
 }
