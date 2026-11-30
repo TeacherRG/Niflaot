@@ -2,7 +2,7 @@
   "ברוך": "Gesegnet",
   "אתה": "bist Du",
   "יי": "der Ewige",
-  "אלהינו": "unser Gott",
+  "אלהינו": "unser G-tt",
   "מלך": "König",
   "העולם": "der Welt",
   "אשר": "der",
@@ -43,7 +43,7 @@
   "בשר": "Fleisch",
   "ומפליא": "und wunderbar wirkt",
   "לעשות": "zu handeln",
-  "אלהי": "mein Gott",
+  "אלהי": "mein G-tt",
   "נשמה": "Seele",
   "שנתת": "die Du gegeben hast",
   "בי": "mir",
@@ -66,7 +66,7 @@
   "מודה": "danke",
   "אני": "ich",
   "לפניך": "vor Dir",
-  "ואלהי": "und Gott",
+  "ואלהי": "und G-tt",
   "אבותי": "meiner Väter",
   "רבון": "Herr",
   "המעשים": "aller Werke",
@@ -294,5 +294,7 @@
   "לאשתו": "und seiner Frau",
   "כנגד": "wiegt so viel wie",
   "כלם": "sie alle zusammen",
-  "חלאים": "Krankheiten"
+  "חלאים": "Krankheiten",
+  "ולרחמים": "und zu Erbarmen",
+  "מחלים": "von Krankheiten"
 }

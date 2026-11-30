@@ -1,0 +1,49 @@
+/**
+ * Пословный перевод сидура: по языку — файл и разделы молитвы, где он есть. Ключ словаря — слово без огласовок (слова через макаф — одно);
+ * ключ «слово следующее» — значение слова перед этим следующим (אל תשיבנו — «nicht», а не «G-tt»); ключ с огласовками — когда
+ * у одних букв разные слова (מֶלֶךְ / מָלָךְ). Порядок поиска: «слово следующее», с огласовками, без огласовок.
+ * Немецкий — утренние благословения, Псукей де-зимра, Минха и Маарив; Имена — G-tt, der Ewige. Украинский (владелец, 30.11.2026) —
+ * Минха, Маарив, Биркат ґа-мазон и «Для начинающих»; Имена — Г-сподь, Б-г. Полноту словарей проверяет `scripts/check-reading.ts`.
+ */
+import type { GlossLang } from './reading';
+import type { Prayer } from './siddur';
+
+export type GlossFile = { url: string; sections?: string[] };
+
+export const GLOSS: Record<GlossLang, Partial<Record<Prayer, GlossFile[]>>> = {
+  de: {
+    shacharit: [
+      { url: '/reading/siddur/morning-blessings-de.json', sections: ['Shacharit/Morning Blessings'] },
+      // Псукей де-зимра — от «Ґоду» до «Иштабах» (владелец, 30.11.2026)
+      { url: '/reading/siddur/pesukei-dezimra-de.json', sections: ['Shacharit/Hodu', 'Shacharit/Pesukei Dezimra'] },
+    ],
+    mincha: [{ url: '/reading/siddur/mincha-de.json' }],
+    maariv: [{ url: '/reading/siddur/maariv-de.json' }],
+  },
+  uk: {
+    mincha: [{ url: '/reading/siddur/mincha-uk.json' }],
+    maariv: [{ url: '/reading/siddur/maariv-uk.json' }],
+    'birkat-hamazon': [{ url: '/reading/siddur/birkat-hamazon-uk.json' }],
+    beginners: [{ url: '/reading/siddur/beginners-uk.json' }],
+  },
+};
+/** немецкий — как было (для старых ссылок в коде) */
+export const GLOSS_DE = GLOSS.de;
+
+/** словарь раздела молитвы, если для него есть пословный перевод на этом языке */
+export const glossFor = (lang: GlossLang | 'none', prayer: Prayer, section: string) =>
+  lang === 'none' ? undefined : GLOSS[lang][prayer]?.find((g) => !g.sections || g.sections.includes(section));
+/** есть ли у молитвы перевод на этом языке хоть в одном разделе */
+export const hasGloss = (lang: GlossLang | 'none', prayer: Prayer) => lang !== 'none' && !!GLOSS[lang][prayer]?.length;
+
+/** слово без огласовок и макафа */
+export const normalizeGlossWord = (x: string) => x.normalize('NFD').replace(/[֑-ׇ]/g, '').replace(/[־]/g, '');
+/** слово с огласовками (без знаков кантилляции, метега и макафа): מֶלֶךְ «König» и מָלָךְ «regiert» — разные ключи */
+export const vocalGlossWord = (x: string) => x.normalize('NFD').replace(/[֑-ֽ֯-׀׃-׆]/g, '');
+
+/** перевод слова `k` строки (слова — как на странице, без «׃»); нет в словаре — undefined */
+export function glossWord(glossary: Record<string, string>, words: string[], k: number): string | undefined {
+  const w = normalizeGlossWord(words[k]);
+  const next = words[k + 1];
+  return (next !== undefined ? glossary[`${w} ${normalizeGlossWord(next)}`] : undefined) ?? glossary[vocalGlossWord(words[k])] ?? glossary[w];
+}

@@ -152,7 +152,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
   const verses = sections?.flatMap((section) => section.verses) ?? null;
   const toks = useMemo<Tok[]>(() => (verses ?? []).flatMap((v, i) => tokens(v).map((x) => ({ ...x, v: i }))), [verses]);
   // транслит каждого куска — на языке сайта; первое слово стиха — с большой буквы
-  const trLang = locale === 'en' || locale === 'de' ? locale : 'ru';
+  const trLang = view.trLang === 'uk' ? 'uk' : locale === 'en' || locale === 'de' ? locale : 'ru';
   const trs = useMemo(() => {
     if (view.tr === 'he') return [];
     let verse = -1;

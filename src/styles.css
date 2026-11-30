@@ -3245,6 +3245,7 @@ html.koelet-on,html.koelet-on body{overflow:hidden}
 .shacharit-line.he .sd-big::first-letter,.shacharit-word.sd-big .shacharit-word-tr::first-letter,.shacharit-word.sd-big .shacharit-word-he::first-letter{font-size:1.6em;font-weight:700;line-height:1}
 .shacharit-word-tr{font-family:var(--f-body);font-size:1em;font-weight:600;direction:ltr;unicode-bidi:isolate}
 .shacharit-word-he{font-family:"Noto Serif Hebrew",serif;font-size:.8em;color:var(--muted)}
+.shacharit-word-gl{font-family:var(--f-body);font-size:.74em;font-style:italic;color:var(--muted);direction:ltr;unicode-bidi:isolate;line-height:1.2}
 .shacharit-tr .shacharit-word{padding:0 2px;margin-bottom:0}
 .shacharit-tr .shacharit-word-tr{font-weight:500}
 .rd-big .shacharit-line[lang="he"]{font-size:1.8em;line-height:2.05}
@@ -4444,8 +4445,14 @@ html.rm-focus .rm-split:not(.solo) .rm-tools>:not(.rm-focus-btn){display:none}
 .shacharit-page:fullscreen .shacharit-text,.shacharit-page.sd-fullscreen-fallback .shacharit-text{width:100%;max-width:1100px;margin:0 auto;padding-bottom:54px}
 .shacharit-page:fullscreen .shacharit-section,.shacharit-page.sd-fullscreen-fallback .shacharit-section{margin:0 auto 18px;padding:clamp(8px,2vw,22px);border:0;border-radius:0;background:transparent;max-width:100%}
 .shacharit-page:fullscreen .shacharit-section h2,.shacharit-page.sd-fullscreen-fallback .shacharit-section h2{font-size:clamp(1rem,2.2vw,1.35rem);margin-bottom:clamp(8px,1.5vh,16px)}
-.shacharit-page:fullscreen .shacharit-line[lang="he"],.shacharit-page.sd-fullscreen-fallback .shacharit-line[lang="he"]{font-size:clamp(1.25rem,3.2vw,2rem);line-height:1.85}
-.shacharit-page:fullscreen .shacharit-line.shacharit-duo,.shacharit-page.sd-fullscreen-fallback .shacharit-line.shacharit-duo{font-size:clamp(1rem,2.1vw,1.35rem);line-height:1.65}
+/* на весь экран — тот же размер, что на странице (em и --rd-k «Настроек чтения»), не меньше; было в rem — шрифт уменьшался (владелец, 30.11.2026) */
+.shacharit-page:fullscreen .shacharit-line[lang="he"],.shacharit-page.sd-fullscreen-fallback .shacharit-line[lang="he"]{line-height:1.85}
+.shacharit-page:fullscreen .shacharit-line.shacharit-duo,.shacharit-page.sd-fullscreen-fallback .shacharit-line.shacharit-duo{line-height:1.65}
+/* на широком экране и телефоне боком — крупнее, с «Размером текста» (--rd-k), но не меньше, чем на странице */
+@media(min-width:641px){
+ .shacharit-page:fullscreen .shacharit-line[lang="he"],.shacharit-page.sd-fullscreen-fallback .shacharit-line[lang="he"]{font-size:max(1.42em,calc(clamp(1.25rem,3.2vw,2rem) * var(--rd-k,1)))}
+ .shacharit-page:fullscreen .shacharit-line.shacharit-duo,.shacharit-page.sd-fullscreen-fallback .shacharit-line.shacharit-duo{font-size:max(1.08em,calc(clamp(1rem,2.1vw,1.35rem) * var(--rd-k,1)))}
+}
 .shacharit-page:fullscreen .rd-audio-float,.shacharit-page.sd-fullscreen-fallback .rd-audio-float{position:fixed;z-index:100;left:auto;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));transform:none;gap:4px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--surface) 92%,transparent);box-shadow:0 2px 12px #0002}
 .shacharit-page:fullscreen .rd-audio-float button,.shacharit-page.sd-fullscreen-fallback .rd-audio-float button{min-width:30px;min-height:30px;width:30px;height:30px;padding:0;border-radius:50%;font-size:13px;gap:0}
 .shacharit-page:fullscreen .rd-audio-float .rd-lbl,.shacharit-page.sd-fullscreen-fallback .rd-audio-float .rd-lbl{display:none}
@@ -4455,8 +4462,8 @@ html.rm-focus .rm-split:not(.solo) .rm-tools>:not(.rm-focus-btn){display:none}
 @media (orientation:landscape) and (max-height:600px){
  .shacharit-page{max-width:100%;padding-inline:clamp(12px,3vw,36px)}
  .shacharit-section{padding-block:12px;margin-block:16px}
- .shacharit-line[lang="he"]{font-size:clamp(1.2rem,3.6vh,1.7rem);line-height:1.7}
- .shacharit-line.shacharit-duo{font-size:clamp(.95rem,2.6vh,1.15rem);line-height:1.55}
+ .shacharit-line[lang="he"]{line-height:1.7}
+ .shacharit-line.shacharit-duo{line-height:1.55}
  .shacharit-page:fullscreen .shacharit-text,.shacharit-page.sd-fullscreen-fallback .shacharit-text{max-width:1250px;columns:1}
  .shacharit-page:fullscreen .shacharit-section,.shacharit-page.sd-fullscreen-fallback .shacharit-section{padding:4px 12px;margin-bottom:8px}
 }
@@ -4541,14 +4548,15 @@ html.rm-focus .rm-split:not(.solo) .rm-tools>:not(.rm-focus-btn){display:none}
 @media print{.no-tanakh,.in-tanakh{color:#666}}
 
 /* Сидур: части, которые говорят только в миньяне (Кадиш, Кдуша, Бареху…) — свёрнуты, раскрываются нажатием (владелец, 30.11.2026) */
-.sd-minyan{margin:10px 0;border:1px dashed var(--line);border-radius:12px;padding:0}
-.sd-minyan.open{border-style:solid;padding:0 12px 10px}
-.sd-minyan-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;width:100%;font:inherit;text-align:start;background:none;border:0;padding:8px 12px;cursor:pointer;color:var(--muted)}
-.sd-minyan.open .sd-minyan-head{padding:8px 0}
-.sd-minyan-name{font-family:var(--f-body);font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--tchelet-deep);unicode-bidi:plaintext}
-.sd-minyan-when{font-size:.82rem;unicode-bidi:plaintext}
-.sd-minyan-act{margin-inline-start:auto;font-size:.82rem;font-weight:600;color:var(--tchelet-deep)}
+.sd-minyan-head{display:inline-flex;align-items:center;gap:10px;font:inherit;text-align:start;background:none;border:0;padding:2px 0;cursor:pointer;color:inherit}
+.sd-minyan-head .sd-minyan-name{display:inline;margin:0}
+.sd-minyan-arrow{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--tchelet-deep);flex:none}
+.sd-minyan-arrow::before{content:"";width:8px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.sd-minyan.open .sd-minyan-arrow{background:none;border:1px solid var(--line)}
+.sd-minyan.open .sd-minyan-arrow::before{border-color:var(--tchelet-deep);transform:translateY(2px) rotate(-135deg)}
+.sd-minyan.open .sd-minyan-head{margin-bottom:4px}
 .sd-minyan-head:focus-visible{outline:2px solid var(--tchelet-deep);outline-offset:2px;border-radius:10px}
+@media (prefers-reduced-motion:reduce){.sd-minyan-arrow::before{transition:none}}
 
 /* «Святой язык» → «Чтение»: какое произношение учит курс и чем оно отличается от ашкеназского в Теґилим и сидуре */
 .ln-pron{margin:4px 0 14px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper,transparent)}

@@ -254,5 +254,31 @@
     "de": "Birkat ha-Mason"
    }
   }
+ ],
+ "beginners": [
+  {
+   "title": "מבצע תפילין",
+   "t": {
+    "ru": "Мивца тфилин · благословения Торы, тфилин, Шма",
+    "en": "Mivtza Tefillin · Torah blessings, tefillin, Shema",
+    "de": "Mivza Tefillin · Segen über die Tora, Tefillin, Schma"
+   }
+  },
+  {
+   "title": "תפילה קצרה",
+   "t": {
+    "ru": "Короткая Амида · «Ґавинейну»",
+    "en": "Short Amidah · Havinenu",
+    "de": "Kurze Amida · Hawinenu"
+   }
+  },
+  {
+   "title": "בריך רחמנא",
+   "t": {
+    "ru": "Брих рахамана · коротко после хлеба",
+    "en": "Brich Rachamana · short blessing after bread",
+    "de": "Brich Rachamana · kurz nach dem Brot"
+   }
+  }
  ]
 }

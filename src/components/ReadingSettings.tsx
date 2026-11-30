@@ -34,6 +34,7 @@ export function ReadingSettings({
   living = true,
   layout = false,
   translit = true,
+  siddur,
 }: {
   view: View;
   setV: (v: View) => void;
@@ -45,12 +46,14 @@ export function ReadingSettings({
   layout?: boolean;
   /** есть ли у страницы транслит («Шнаим микра» — только иврит и Таргум) */
   translit?: boolean;
+  /** сидур: вставки — по календарю или все; части миньяна — свёрнуты или раскрыты (владелец, 30.11.2026: «показать все вставки — в настройки») */
+  siddur?: { allInserts: boolean | null; setAllInserts: (all: boolean) => void; minyan: boolean | null; setMinyan: (open: boolean) => void };
 }) {
   const { t, locale } = useI18n();
   const [open, setOpen] = useState(false);
   // строки «слово над словом» — транслит или пословный перевод (сидур): им можно выбрать направление (владелец, 25.11.2026: «знающие
   // иврит читают справа налево, начинающие — слева направо»); под словом иврит — ещё и «что крупнее»
-  const gloss = layout && view.glossLang === 'de';
+  const gloss = layout && view.glossLang !== 'none';
   const paired = view.tr !== 'he' || gloss;
   const withHebrew = view.tr === 'duo' || (gloss && view.tr === 'he');
   const root = useRef<HTMLDivElement>(null);
@@ -76,8 +79,8 @@ export function ReadingSettings({
             {' · '}
             {audio && <>{t(`reading.mode.${view.play}`)} · </>}
             {translit ? t(`reading.tr.${view.tr}`) : t('reading.tr.he')}
-            {layout && view.glossLang === 'de' && <> · Deutsch</>}
-            {translit && view.tr !== 'he' && <> · {t(`reading.pron.${view.pron}`)}</>}
+            {layout && view.glossLang !== 'none' && <> · {view.glossLang === 'de' ? 'Deutsch' : 'Українська'}</>}
+            {translit && view.tr !== 'he' && <> · {t(`reading.pron.${view.pron}`)}{view.trLang === 'uk' && ' · UA'}</>}
             {` · ${Math.round(sizeScale(view.size) * 100)} %`}
           </small>
         </span>
@@ -117,12 +120,21 @@ export function ReadingSettings({
               )}
             </>
           )}
+          {translit && view.tr !== 'he' && (
+            <>
+              <div className="tk-view-sep" />
+              <div className="tk-view-head">{locale === 'de' ? 'Sprache der Transliteration' : locale === 'en' ? 'Transliteration language' : 'Язык транслитерации'}</div>
+              {item(view.trLang === 'site', locale.toUpperCase(), locale === 'de' ? 'Deutsch' : locale === 'en' ? 'English' : 'Русский', locale === 'de' ? 'Wie die Sprache der Website' : locale === 'en' ? 'Same as the site language' : 'Как язык сайта', () => setV({ ...view, trLang: 'site' }))}
+              {item(view.trLang === 'uk', 'UA', 'Українська', locale === 'de' ? 'Transliteration mit ukrainischen Buchstaben' : locale === 'en' ? 'Transliteration in Ukrainian letters' : 'Транслитерация украинскими буквами', () => setV({ ...view, trLang: 'uk' }))}
+            </>
+          )}
           {layout && (
             <>
               <div className="tk-view-sep" />
               <div className="tk-view-head">{locale === 'de' ? 'Übersetzungssprache' : locale === 'en' ? 'Translation language' : 'Язык перевода'}</div>
-              {item(view.glossLang === 'none', 'אב', locale === 'de' ? 'Keine Übersetzung' : locale === 'en' ? 'No translation' : 'Без перевода', locale === 'de' ? 'Transliteration anzeigen' : locale === 'en' ? 'Show transliteration' : 'Показывать транслитерацию', () => setV({ ...view, glossLang: 'none' }))}
-              {item(view.glossLang === 'de', 'DE', 'Deutsch', locale === 'de' ? 'Wort-für-Wort-Übersetzung: Morgensegen, Mincha und Maariw' : locale === 'en' ? 'Word-by-word translation: morning blessings, Mincha and Maariv' : 'Пословный перевод: утренние благословения, Минха и Маарив', () => setV({ ...view, glossLang: 'de' }))}
+              {item(view.glossLang === 'none', 'אב', locale === 'de' ? 'Keine Übersetzung' : locale === 'en' ? 'No translation' : 'Без перевода', locale === 'de' ? 'Nur Hebräisch und Transliteration' : locale === 'en' ? 'Hebrew and transliteration only' : 'Только иврит и транслит', () => setV({ ...view, glossLang: 'none' }))}
+              {item(view.glossLang === 'de', 'DE', 'Deutsch', locale === 'de' ? 'Wort für Wort unter dem Text: Morgensegen, Mincha und Maariw' : locale === 'en' ? 'Word by word under the text: morning blessings, Mincha and Maariv' : 'Пословно под текстом (транслит остаётся): утренние благословения, Минха и Маарив', () => setV({ ...view, glossLang: 'de' }))}
+              {item(view.glossLang === 'uk', 'UA', 'Українська', locale === 'de' ? 'Wort für Wort unter dem Text: Mincha, Maariw, Birkat ha-Mason, für Anfänger' : locale === 'en' ? 'Word by word under the text: Mincha, Maariv, Birkat HaMazon, for beginners' : 'Пословно под текстом: Минха, Маарив, Биркат ґа-мазон, для начинающих', () => setV({ ...view, glossLang: 'uk' }))}
             </>
           )}
           {layout && paired && (
@@ -141,6 +153,20 @@ export function ReadingSettings({
                   )}
                 </>
               )}
+            </>
+          )}
+          {siddur && (siddur.allInserts !== null || siddur.minyan !== null) && (
+            <>
+              <div className="tk-view-sep" />
+              <div className="tk-view-head">{t('siddur.set.h')}</div>
+              {siddur.allInserts !== null && (
+                <>
+                  {item(!siddur.allInserts, '📅', t('siddur.showToday'), t('siddur.auto'), () => siddur.setAllInserts(false))}
+                  {item(siddur.allInserts, '＋', t('siddur.showAll'), t('siddur.allNote'), () => siddur.setAllInserts(true))}
+                </>
+              )}
+              {siddur.minyan !== null &&
+                item(siddur.minyan, '10', t('siddur.mn.set'), t('siddur.mn.set.d'), () => siddur.setMinyan(!siddur.minyan), 'menuitemcheckbox')}
             </>
           )}
           {translit && <div className="tk-view-sep" />}

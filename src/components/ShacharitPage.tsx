@@ -2,7 +2,8 @@ import '@fontsource/frank-ruhl-libre/400.css';
 import { useKeepAwake } from '../core/keepAwake';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { loadView, saveView, stripTaamim, type View } from '../core/reading';
-import { translitSiddurToken } from '../core/tehillimTranslit';
+import { translitSiddurToken, type TrLang as TranslitLang } from '../core/tehillimTranslit';
+import { GLOSS, glossFor, glossWord, hasGloss, normalizeGlossWord } from '../core/siddurGloss';
 import { markStudied } from '../core/habit';
 import type { Prayer } from '../core/siddur';
 import { todaysConds } from '../core/siddurDay';
@@ -211,11 +212,13 @@ function groupLines(si: number, section: Line[]): Group[] {
   return out;
 }
 const MINYAN_KEY = 'niflaot:siddur-minyan';
+/** «Все вставки» вместо «Только на сегодня» — помнится на устройстве */
+const INSERTS_KEY = 'niflaot:siddur-inserts';
 
 interface LineProps {
   line: Line;
   tr: View['tr'];
-  lang: TrLang;
+  lang: TranslitLang;
   pron: View['pron'];
   taamim: boolean;
   dir: View['trDir'];
@@ -226,29 +229,18 @@ interface LineProps {
   onTap: (i: number) => void;
   translate?: boolean;
   glossary?: Record<string, string>;
+  /** язык пословного перевода (атрибут lang) */
+  glossLang?: string;
 }
 
 /**
  * Строка молитвы. Иврит — справа налево; с транслитом — слово крупно и под ним иврит (или наоборот, `trBig` — классом страницы),
  * направление строки — по выбору (`trDir`). Нажатие на слово — подсветка с него, прочитанные — бледнее.
  */
-const normalizeGlossWord = (x: string) => x.normalize('NFD').replace(/[\u0591-\u05C7]/g, '').replace(/[־]/g, '');
-
-/**
- * Пословный немецкий перевод: файл и разделы молитвы, где он есть. Ключ словаря — слово без огласовок (слова через макаф — одно);
- * ключ «слово следующее» — значение слова перед этим следующим (אל תשיבנו — «nicht», а не «G-tt»).
- */
-const GLOSS_DE: Partial<Record<Prayer, { url: string; sections?: string[] }>> = {
-  shacharit: { url: '/reading/siddur/morning-blessings-de.json', sections: ['Shacharit/Morning Blessings'] },
-  mincha: { url: '/reading/siddur/mincha-de.json' },
-  maariv: { url: '/reading/siddur/maariv-de.json' },
-};
-const glossOf = (glossary: Record<string, string>, words: Word[], k: number) => {
-  const w = normalizeGlossWord(words[k].he);
-  const next = words[k + 1];
-  return (next && glossary[`${w} ${normalizeGlossWord(next.he)}`]) ?? glossary[w] ?? '…';
-};
-
+/** словарь раздела без перевода */
+const EMPTY: Record<string, string> = {};
+const glossOf = (glossary: Record<string, string>, words: Word[], k: number) =>
+  glossWord(glossary, words.map((w) => w.he), k) ?? '…';
 
 /**
  * Пометки сидура: когда говорят вставку (зимой, в пост, в Рош ходеш…) и номер благословения Амиды. Только пояснение —
@@ -267,12 +259,14 @@ function Notes({ keys }: { keys: string[] }) {
   );
 }
 
-const PrayerLine = memo(function PrayerLine({ line, tr, lang, pron, taamim, dir, active, past, onTap, translate = false, glossary = {} }: LineProps) {
+const PrayerLine = memo(function PrayerLine({ line, tr, lang, pron, taamim, dir, active, past, onTap, translate = false, glossary = {}, glossLang = 'de' }: LineProps) {
   const he = (x: string) => (taamim ? x : stripTaamim(x));
   const trs = useMemo(
     () => (tr === 'he' ? [] : line.words.map((w) => (w.start ? cap : (x: string) => x)(translitSiddurToken(stripTaamim(w.he), lang, pron)))),
     [line, tr, lang, pron],
   );
+  const gap = (k: number) => (k === line.words.length - 1 ? line.words[k].gap.replace(/:$/, '.') : line.words[k].gap);
+  const gloss = (w: Word, k: number) => (w.big ? cap : (x: string) => x)(glossOf(glossary, line.words, k));
   const cls = (w: Word) => `rd-w${w.big ? ' sd-big' : ''}${w.i === active ? ' rd-on' : past || (active >= 0 && w.i < active) ? ' rd-past' : ''}`;
   if (tr === 'he' && !translate)
     return (
@@ -297,15 +291,28 @@ const PrayerLine = memo(function PrayerLine({ line, tr, lang, pron, taamim, dir,
         <span key={w.i}>
           {w.notes && <Notes keys={w.notes} />}
           <span data-i={w.i} className={`shacharit-word ${cls(w)}`} onClick={() => onTap(w.i)}>
-            <span className="shacharit-word-tr" dir="ltr">
-              {(w.pre ?? '') + (translate ? (w.big ? cap : (x: string) => x)(glossOf(glossary, line.words, k)) : trs[k]) +
-                (k === line.words.length - 1 ? w.gap.replace(/:$/, '.') : w.gap)}
-            </span>
+            {/* транслит — всегда, когда он выбран; пословный перевод — отдельной строкой под ним, а не вместо него
+                (30.11.2026: с «Deutsch» в Минхе и Маариве пропадал весь транслит) */}
+            {tr !== 'he' && (
+              <span className="shacharit-word-tr" dir="ltr">
+                {(w.pre ?? '') + trs[k] + gap(k)}
+              </span>
+            )}
+            {translate && tr === 'he' && (
+              <span className="shacharit-word-tr" dir="ltr" lang={glossLang}>
+                {(w.pre ?? '') + gloss(w, k) + gap(k)}
+              </span>
+            )}
             {(tr === 'duo' || (translate && tr === 'he')) && (
               <span className="shacharit-word-he he" dir="rtl" lang="he">
                 {w.pre}
                 {he(w.he)}
                 {w.gap}
+              </span>
+            )}
+            {translate && tr !== 'he' && (
+              <span className="shacharit-word-gl" dir="ltr" lang={glossLang}>
+                {gloss(w, k)}
               </span>
             )}
           </span>{' '}
@@ -321,7 +328,7 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
   const { t, locale, ui } = useI18n();
   const [status, setStatus] = useState<TextStatus>('loading');
   const [data, setData] = useState<ShacharitText | null>(null);
-  const [germanGlossary, setGermanGlossary] = useState<Record<string, string>>({});
+  const [glossaries, setGlossaries] = useState<Record<string, Record<string, string>>>({});
   // те же настройки, что у Теґилим (`niflaot:reading-view`); звука пока нет
   const [view, setView] = useState<View>(loadView);
   useReadingLook(view);
@@ -374,13 +381,16 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
 
   useEffect(() => {
     let active = true;
-    const gloss = GLOSS_DE[prayer];
-    if (gloss && view.glossLang === 'de') {
-      fetch(gloss.url)
-        .then((r) => (r.ok ? r.json() : {}))
-        .then((x: unknown) => { if (active && x && typeof x === 'object') setGermanGlossary(x as Record<string, string>); })
-        .catch(() => { if (active) setGermanGlossary({}); });
-    } else setGermanGlossary({});
+    const glosses = view.glossLang === 'none' ? undefined : GLOSS[view.glossLang][prayer];
+    setGlossaries({});
+    if (glosses)
+      for (const g of glosses)
+        fetch(g.url)
+          .then((r) => (r.ok ? r.json() : {}))
+          .then((x: unknown) => {
+            if (active && x && typeof x === 'object') setGlossaries((all) => ({ ...all, [g.url]: x as Record<string, string> }));
+          })
+          .catch(() => {});
     fetch(textUrl(prayer))
       .then(async (response) => {
         if (response.status === 404) {
@@ -425,7 +435,22 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
 
   const sections = useMemo(() => (data ? data.sections.map((section, index) => ({ ...section, id: sectionId(index) })) : []), [data]);
   // вставки Амиды — по календарю на сегодня; «Показать все вставки» — весь текст сидура с пометками
-  const [allInserts, setAllInserts] = useState(false);
+  const [allInserts, setAllInsertsState] = useState(() => {
+    try {
+      return localStorage.getItem(INSERTS_KEY) === 'all';
+    } catch {
+      return false;
+    }
+  });
+  const setAllInserts = (all: boolean) => {
+    setAllInsertsState(all);
+    try {
+      if (all) localStorage.setItem(INSERTS_KEY, 'all');
+      else localStorage.removeItem(INSERTS_KEY);
+    } catch {
+      /* нет хранилища */
+    }
+  };
   const shown = useMemo<Shown>(() => (allInserts ? null : todaysConds(prayer)), [allInserts, prayer]);
   const lines = useMemo(() => (data ? markMinyan(data.sections, splitLines(data.sections, shown)) : []), [data, shown]);
   const words = useMemo(() => lines.flat().flatMap((l) => l.words), [lines]);
@@ -439,8 +464,7 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
     }
   });
   const [opened, setOpened] = useState<ReadonlySet<string>>(new Set());
-  const toggleAll = () => {
-    const next = !minyanAll;
+  const setMinyan = (next: boolean) => {
     setMinyanAll(next);
     setOpened(new Set());
     try {
@@ -472,7 +496,8 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
     return k;
   }, [folded, words.length]);
   const hasMinyan = groups.some((section) => section.some((g) => g.minyan));
-  const translitLang: TrLang = locale === 'ru' || locale === 'de' ? locale : 'en';
+  const siteLang: TrLang = locale === 'ru' || locale === 'de' ? locale : 'en';
+  const translitLang: TranslitLang = view.trLang === 'uk' ? 'uk' : siteLang;
 
   // подсветка, как в «Шнаим микра»: нажатие на слово — с него; ▶ — дальше сама, по длине слова и скорости
   const [active, setActive] = useState(-1);
@@ -539,12 +564,24 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
   return (
     <>
       <TopBar title={t('reading.title')} />
-      <main ref={readerRef} className={`wrap rd shacharit-page${(view.tr === 'duo' || (view.tr === 'he' && view.glossLang === 'de')) && view.trBig === 'he' ? ' shacharit-hebig' : ''}${fullscreenFallback ? ' sd-fullscreen-fallback' : ''}`}>
+      <main ref={readerRef} className={`wrap rd shacharit-page${(view.tr === 'duo' || (view.tr === 'he' && hasGloss(view.glossLang, prayer))) && view.trBig === 'he' ? ' shacharit-hebig' : ''}${fullscreenFallback ? ' sd-fullscreen-fallback' : ''}`}>
         {/* «☰ Разделы» и «⚙ Настройки чтения» — сразу под верхней панелью, заголовки ниже (владелец, 26.11.2026) */}
         <div className="rd-corner no-print">
           <ReadingMenu prayer={prayer} sections={sections} onGo={scrollTo} />
           <div className="sd-reader-actions">
-            <ReadingSettings view={view} setV={setV} audio={false} living={false} layout />
+            <ReadingSettings
+              view={view}
+              setV={setV}
+              audio={false}
+              living={false}
+              layout
+              siddur={{
+                allInserts: sections.some((x) => x.lines.some((l) => l.includes('⟦?'))) ? allInserts : null,
+                setAllInserts,
+                minyan: hasMinyan ? minyanAll : null,
+                setMinyan,
+              }}
+            />
             <button type="button" className="sd-fullscreen-btn" onClick={() => void toggleFullscreen()} aria-label="Полноэкранный режим" title="Полноэкранный режим" aria-pressed={isFullscreen}>⛶</button>
           </div>
         </div>
@@ -558,30 +595,14 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
         {status === 'ready' && data && (
           <>
             <p className="rd-hint no-print">{t('shn.tap')}</p>
-            {/* вставки по календарю — одна строка на всю молитву (Амида, Таханун, Песнь дня, Биркат ґа-мазон…) */}
-            {sections.some((x) => x.lines.some((l) => l.includes('⟦?'))) && (
-              <p className="sd-auto no-print">
-                <span>{t(allInserts ? 'siddur.allNote' : 'siddur.auto')}</span>{' '}
-                <button type="button" className="sd-auto-btn" onClick={() => setAllInserts((x) => !x)}>
-                  {t(allInserts ? 'siddur.showToday' : 'siddur.showAll')}
-                </button>
-              </p>
-            )}
-            {hasMinyan && (
-              <p className="sd-auto no-print">
-                <span>{t('siddur.mn.note')}</span>{' '}
-                <button type="button" className="sd-auto-btn" onClick={toggleAll} aria-pressed={minyanAll}>
-                  {t(minyanAll ? 'siddur.mn.closeAll' : 'siddur.mn.openAll')}
-                </button>
-              </p>
-            )}
+            {allInserts && <p className="sd-auto no-print">{t('siddur.allNote')}</p>}
             <article className="shacharit-text">
               {sections.map((section, si) => (
                 <section className="shacharit-section" id={section.id} key={section.id}>
                   {lines[si].length > 0 && (
                     <h2 className="shacharit-h">
                       <span dir="rtl" lang="he">{section.title}</span>
-                      {ui !== 'he' && section.t?.[translitLang] && <small>{section.t[translitLang]}</small>}
+                      {ui !== 'he' && section.t?.[siteLang] && <small>{section.t[siteLang]}</small>}
                     </h2>
                   )}
                   {groups[si].map((group) => {
@@ -602,8 +623,9 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
                           active={active >= line.first && active <= line.last ? active : -1}
                           past={active > line.last}
                           onTap={onTap}
-                          translate={view.glossLang === 'de' && !!GLOSS_DE[prayer] && (GLOSS_DE[prayer]?.sections?.includes(section.key) ?? true)}
-                          glossary={germanGlossary}
+                          translate={!!glossFor(view.glossLang, prayer, section.key)}
+                          glossary={glossaries[glossFor(view.glossLang, prayer, section.key)?.url ?? ''] ?? EMPTY}
+                          glossLang={view.glossLang}
                         />
                       </div>
                     );
@@ -611,11 +633,18 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
                     const open = isOpen(group.id);
                     const bodyId = `sd-mn-${group.id.replace(':', '-')}`;
                     return (
-                      <div key={group.id} className={`sd-minyan${open ? ' open' : ''}`}>
-                        <button type="button" className="sd-minyan-head" aria-expanded={open} aria-controls={bodyId} onClick={() => toggle(group.id)}>
-                          <span className="sd-minyan-name" dir="auto">{t(`siddur.p.${group.minyan}` as MessageKey)}</span>
-                          <span className="sd-minyan-when" dir="auto">{t(group.minyan === 'zimun' ? 'siddur.mn.zimun' : 'siddur.mn.only')}</span>
-                          <span className="sd-minyan-act no-print">{t(open ? 'siddur.mn.hide' : 'siddur.mn.show')} {open ? '▴' : '▾'}</span>
+                      <div key={group.id} className={`shacharit-prayer sd-sep sd-minyan${open ? ' open' : ''}`}>
+                        {/* как подпись молитвы («АШРЕЙ»), рядом — стрелка: нажатие раскрывает на этом месте (владелец, 30.11.2026) */}
+                        <button
+                          type="button"
+                          className="sd-minyan-head"
+                          aria-expanded={open}
+                          aria-controls={bodyId}
+                          title={`${t(group.minyan === 'zimun' ? 'siddur.mn.zimun' : 'siddur.mn.only')} · ${t(open ? 'siddur.mn.hide' : 'siddur.mn.show')}`}
+                          onClick={() => toggle(group.id)}
+                        >
+                          <span className="sd-bless sd-minyan-name" dir="auto">{t(`siddur.p.${group.minyan}` as MessageKey)}</span>
+                          <span className="sd-minyan-arrow no-print" aria-hidden="true" />
                         </button>
                         {open && <div id={bodyId}>{group.items.map((item) => render(item, true))}</div>}
                       </div>
