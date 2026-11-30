@@ -43,6 +43,16 @@ if (lexicon['חזר'] && (lexicon['חזר'] as string[])[3] !== 'לַחְזֹר'
 for (const [w, id] of [['חָלָב', '2461'], ['חלב', '2459'], ['אֵם', '517'], ['אם', '518'], ['הכבד', '3516']] as const)
   if (d[w]?.[2] !== id) errors.push(`homonym ${w}: ${d[w]?.[2]} — expected ${id}`);
 if (!d['עֻבָר'] || d['עֻבָר'][2] === d['עבר']?.[2]) errors.push('homonym עֻבָּר «плод» shares the entry of עָבַר');
+// a dictionary form is a word without its prefix letters (30.11.2026: וְאִם, שֶׁאֵין were written as «Слова ґалахи» of their own);
+// the keys they had — in src/rambam/words/renamed-keys.json, each to a key that is there now (the Tanakh dictionary or «Слова ґалахи»)
+const PREFIXED = /^(?:[וּ]|ו[\u05B0\u05B4-\u05B8]|שׁ\u05B6)/;
+const KEEP = new Set(['וֵשֶׁט', "וְגוֹ'", 'וַדַּאי', 'וַדָּאִי', 'וָלָד', 'וָו', 'וַרְדָּא', 'וֶרֶד', 'וָהָלְאָה', 'שֶׁמָּא', 'שֶׁלּוֹ', 'שֶׁלָּנוּ', 'שֶׁלָּהּ', 'שֶׁלָּהֶן', 'שֶׁלְּךָ', 'שֶׁלָּהֶם', 'שֶׁלִּי', 'שֶׁלָּךְ', 'שֶׁלָּכֶם', 'שֶׁלָּן']);
+for (const [k, e] of Object.entries(lexicon))
+  if (PREFIXED.test(e[0].normalize('NFC')) && !KEEP.has(e[0].normalize('NFC'))) errors.push(`«Слова ґалахи» ${k}: ${e[0]} — a dictionary form without the prefix (ו, שֶׁ)`);
+const tanakhIds = new Set((JSON.parse(readFileSync(new URL('../src/tanakh/words.json', import.meta.url), 'utf8')) as { words: { id: string }[] }).words.map((w) => w.id));
+const renamed: Record<string, string> = JSON.parse(readFileSync(new URL('../src/rambam/words/renamed-keys.json', import.meta.url), 'utf8'));
+for (const [a, b] of Object.entries(renamed))
+  if (!a.startsWith('h:') || (b.startsWith('h:') ? !lexicon[b.slice(2)] : !tanakhIds.has(b)) || renamed[b]) errors.push(`renamed-keys.json: ${a} → ${b}`);
 const terms: { t: Record<string, [string, string]>; w: Record<string, string> } = read('words/terms-ru.json') ?? { t: {}, w: {} };
 for (const [k, [name, what]] of Object.entries(terms.t)) if (!name || !what || what.length > 90) errors.push(`term ${k}: name and one short line (≤ 90)`);
 for (const [w, k] of Object.entries(terms.w)) if (!terms.t[k] || !(w in dict)) errors.push(`term of ${w}: ${k}`);

@@ -17,6 +17,7 @@ import { normWord, type WordEntry } from './sync';
 import type { Certificate, Progress } from './academy';
 import { markStudied } from './habit';
 import { noteAnswer } from './lashonStore';
+import renamedKeys from '../rambam/words/renamed-keys.json';
 
 export interface Word {
   /** номер Стронга */
@@ -249,13 +250,18 @@ export const MERGED: Record<string, string> = {
   '5412': '5411', '8200': '8199', '1782': '1781', '1778': '1777', '4193': '4194',
 };
 
+/** «Слова ґалахи», чья основная форма была записана с приставкой (h:ואם, h:שאינו — до 30.11.2026), → ключ словарной формы:
+ * h:אין или номер словаря Танаха (אִם — 518) — так отметки «Учу / Знаю» не теряются. Список составлен один раз, при исправлении;
+ * scripts/check-rambam.ts проверяет, что каждый ключ ведёт к слову, которое есть */
+const HALACHA_RENAMED: Record<string, string> = renamedKeys;
+
 export function readWordStore(): WordStore {
   try {
     const raw = JSON.parse(localStorage.getItem(WORDS_KEY) ?? 'null');
     if (!raw || typeof raw !== 'object') return {};
     const out: WordStore = {};
     for (const [k, v] of Object.entries(raw)) {
-      const id = MERGED[k] ?? k;
+      const id = MERGED[k] ?? HALACHA_RENAMED[k] ?? k;
       const w = normWord(v);
       if (!out[id] || out[id][0] < w[0]) out[id] = w;
     }
