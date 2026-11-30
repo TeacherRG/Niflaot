@@ -24,6 +24,7 @@ export const GLOSS: Record<GlossLang, Partial<Record<Prayer, GlossFile[]>>> = {
     mincha: [{ url: '/reading/siddur/mincha-uk.json' }],
     maariv: [{ url: '/reading/siddur/maariv-uk.json' }],
     'birkat-hamazon': [{ url: '/reading/siddur/birkat-hamazon-uk.json' }],
+    beginners: [{ url: '/reading/siddur/beginners-uk.json' }],
   },
 };
 /** немецкий — как было (для старых ссылок в коде) */

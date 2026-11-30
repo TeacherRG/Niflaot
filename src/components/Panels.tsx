@@ -351,6 +351,7 @@ export function Panels() {
                   {link('#/reading/siddur/mincha', num('מ', true), t('reading.mincha'))}
                   {link('#/reading/siddur/maariv', num('ע', true), t('reading.maariv'))}
                   {link('#/reading/siddur/birkat-hamazon', num('ב', true), t('reading.birkat'))}
+                  {link('#/reading/siddur/beginners', num('א', true), t('reading.beginners'))}
                 </div>
               </details>
               {/* «Шнаим микра» и «Святая музыка» — пока только у администратора (владелец, 01.11.2026) */}
