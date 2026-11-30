@@ -13,9 +13,18 @@ export type GlossFile = { url: string; sections?: string[] };
 export const GLOSS: Record<GlossLang, Partial<Record<Prayer, GlossFile[]>>> = {
   de: {
     shacharit: [
-      { url: '/reading/siddur/morning-blessings-de.json', sections: ['Shacharit/Morning Blessings'] },
+      { url: '/reading/siddur/morning-blessings-de.json', sections: ['Shacharit/Upon Arising', 'Shacharit/Morning Blessings'] },
+      { url: '/reading/siddur/shacharit-korbanot-de.json', sections: ['Shacharit/Morning Prayer', 'Shacharit/Kaddish DeRabbanan'] },
       // Псукей де-зимра — от «Ґоду» до «Иштабах» (владелец, 30.11.2026)
       { url: '/reading/siddur/pesukei-dezimra-de.json', sections: ['Shacharit/Hodu', 'Shacharit/Pesukei Dezimra'] },
+      // остальной Шахарит — весь (владелец, 30.11.2026: «закончи весь немецкий перевод»)
+      { url: '/reading/siddur/shacharit-shema-amidah-de.json', sections: ['Shacharit/Blessings of the Shema', 'Shacharit/The Amidah'] },
+      { url: '/reading/siddur/shacharit-tachanun-de.json', sections: ['Shacharit/Tachnun', 'Shacharit/Torah Reading'] },
+      {
+        url: '/reading/siddur/shacharit-conclusion-de.json',
+        sections: ['Shacharit/Ashrei Uva LeZion', "Shacharit/Mourner's Kaddish", 'Shacharit/Kaveh', 'Shacharit/Aleinu'],
+      },
+      { url: '/reading/siddur/shacharit-song-of-day-de.json', sections: ['Shacharit/Song of the Day'] },
     ],
     mincha: [{ url: '/reading/siddur/mincha-de.json' }],
     maariv: [{ url: '/reading/siddur/maariv-de.json' }],
