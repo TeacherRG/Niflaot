@@ -3,6 +3,7 @@ import { useKeepAwake } from '../core/keepAwake';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { loadView, saveView, stripTaamim, type View } from '../core/reading';
 import { translitSiddurToken } from '../core/tehillimTranslit';
+import { GLOSS_DE, glossFor, glossWord, normalizeGlossWord } from '../core/siddurGloss';
 import { markStudied } from '../core/habit';
 import type { Prayer } from '../core/siddur';
 import { todaysConds } from '../core/siddurDay';
@@ -234,23 +235,10 @@ interface LineProps {
  * Строка молитвы. Иврит — справа налево; с транслитом — слово крупно и под ним иврит (или наоборот, `trBig` — классом страницы),
  * направление строки — по выбору (`trDir`). Нажатие на слово — подсветка с него, прочитанные — бледнее.
  */
-const normalizeGlossWord = (x: string) => x.normalize('NFD').replace(/[\u0591-\u05C7]/g, '').replace(/[־]/g, '');
-
-/**
- * Пословный немецкий перевод: файл и разделы молитвы, где он есть. Ключ словаря — слово без огласовок (слова через макаф — одно);
- * ключ «слово следующее» — значение слова перед этим следующим (אל תשיבנו — «nicht», а не «G-tt»).
- */
-const GLOSS_DE: Partial<Record<Prayer, { url: string; sections?: string[] }>> = {
-  shacharit: { url: '/reading/siddur/morning-blessings-de.json', sections: ['Shacharit/Morning Blessings'] },
-  mincha: { url: '/reading/siddur/mincha-de.json' },
-  maariv: { url: '/reading/siddur/maariv-de.json' },
-};
-const glossOf = (glossary: Record<string, string>, words: Word[], k: number) => {
-  const w = normalizeGlossWord(words[k].he);
-  const next = words[k + 1];
-  return (next && glossary[`${w} ${normalizeGlossWord(next.he)}`]) ?? glossary[w] ?? '…';
-};
-
+/** словарь раздела без перевода */
+const EMPTY: Record<string, string> = {};
+const glossOf = (glossary: Record<string, string>, words: Word[], k: number) =>
+  glossWord(glossary, words.map((w) => w.he), k) ?? '…';
 
 /**
  * Пометки сидура: когда говорят вставку (зимой, в пост, в Рош ходеш…) и номер благословения Амиды. Только пояснение —
@@ -338,7 +326,7 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
   const { t, locale, ui } = useI18n();
   const [status, setStatus] = useState<TextStatus>('loading');
   const [data, setData] = useState<ShacharitText | null>(null);
-  const [germanGlossary, setGermanGlossary] = useState<Record<string, string>>({});
+  const [germanGlossary, setGermanGlossary] = useState<Record<string, Record<string, string>>>({});
   // те же настройки, что у Теґилим (`niflaot:reading-view`); звука пока нет
   const [view, setView] = useState<View>(loadView);
   useReadingLook(view);
@@ -391,13 +379,16 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
 
   useEffect(() => {
     let active = true;
-    const gloss = GLOSS_DE[prayer];
-    if (gloss && view.glossLang === 'de') {
-      fetch(gloss.url)
-        .then((r) => (r.ok ? r.json() : {}))
-        .then((x: unknown) => { if (active && x && typeof x === 'object') setGermanGlossary(x as Record<string, string>); })
-        .catch(() => { if (active) setGermanGlossary({}); });
-    } else setGermanGlossary({});
+    const glosses = GLOSS_DE[prayer];
+    setGermanGlossary({});
+    if (glosses && view.glossLang === 'de')
+      for (const g of glosses)
+        fetch(g.url)
+          .then((r) => (r.ok ? r.json() : {}))
+          .then((x: unknown) => {
+            if (active && x && typeof x === 'object') setGermanGlossary((all) => ({ ...all, [g.url]: x as Record<string, string> }));
+          })
+          .catch(() => {});
     fetch(textUrl(prayer))
       .then(async (response) => {
         if (response.status === 404) {
@@ -629,8 +620,8 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
                           active={active >= line.first && active <= line.last ? active : -1}
                           past={active > line.last}
                           onTap={onTap}
-                          translate={view.glossLang === 'de' && !!GLOSS_DE[prayer] && (GLOSS_DE[prayer]?.sections?.includes(section.key) ?? true)}
-                          glossary={germanGlossary}
+                          translate={view.glossLang === 'de' && !!glossFor(prayer, section.key)}
+                          glossary={germanGlossary[glossFor(prayer, section.key)?.url ?? ''] ?? EMPTY}
                         />
                       </div>
                     );

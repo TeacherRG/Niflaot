@@ -5,6 +5,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { ALIYOT, SHNAYIM, aliyahOfDay, shnayimParsha, type ShnayimText } from '../src/core/shnayim';
 import { PRAYERS } from '../src/core/siddur';
+import { GLOSS_DE, glossWord } from '../src/core/siddurGloss';
 import { translitSiddurToken, translitToken, translitTokens } from '../src/core/tehillimTranslit';
 import { hasLiving, type Living } from '../src/core/living';
 import { CHAPTERS, chapterAudioTracks, weekdayOf, weekdayPortion, dailyPortion, hebrewDayForDate, shortHebrewMonth, stripTaamim, tokens } from '../src/core/reading';
@@ -262,8 +263,31 @@ const sefSample: [string, string, 'ash' | 'sef'][] = [
 ];
 for (const [w, want, pron] of sefSample) if (translitSiddurToken(w, 'ru', pron) !== want) errors.push(`транслит ${pron}: ${w} — «${translitSiddurToken(w, 'ru', pron)}», нужно «${want}»`);
 
+// пословный немецкий перевод сидура (`src/core/siddurGloss.ts`): у каждого слова разделов с переводом — значение, Имена — G-tt
+let glossed = 0;
+for (const [prayer, files] of Object.entries(GLOSS_DE)) {
+  const siddur = JSON.parse(readFileSync(new URL(`../public/reading/siddur/${prayer}-he.json`, import.meta.url), 'utf8')) as {
+    sections: { key: string; lines: string[] }[];
+  };
+  for (const file of files ?? []) {
+    const glossary = JSON.parse(readFileSync(new URL(`../public${file.url}`, import.meta.url), 'utf8')) as Record<string, string>;
+    for (const [k, v] of Object.entries(glossary)) if (/\bGott\b|Götter/.test(v)) errors.push(`${file.url}: ${k} — «${v}» (Имена — G-tt)`);
+    const missing = new Set<string>();
+    for (const sec of siddur.sections) {
+      if (file.sections && !file.sections.includes(sec.key)) continue;
+      for (const line of sec.lines) {
+        const words = (line.replace(/⟦[^⟧]*⟧/g, ' ').match(/[\u05D0-\u05EA\uFB1D-\uFB4F][\u05D0-\u05EA\u05BE\uFB1D-\uFB4F\u0591-\u05C7\u05F0-\u05F4'"]*/gu) ?? []).map((w) => w.replace(/׃$/, ''));
+        words.forEach((w, k) => {
+          glossed++;
+          if (glossWord(glossary, words, k) === undefined) missing.add(w);
+        });
+      }
+    }
+    if (missing.size) errors.push(`${file.url}: нет перевода — ${[...missing].slice(0, 10).join(' ')}${missing.size > 10 ? ` и ещё ${missing.size - 10}` : ''}`);
+  }
+}
 if (errors.length) {
   console.error(errors.slice(0, 20).join('\n'));
   process.exit(1);
 }
-console.log(`✓ Святое чтение: Теґилим — ${CHAPTERS} глав, ${total} слов, кери, Имена; Аазину — ${haazinu.v.length} стихов; шнаим микра — ${SHNAYIM.length} гл., ${shnVerses} стихов; транслит — ${trWords} слов; разметка по паузам — ${timed} записей; маячки «Мысль к стиху» — ${beacons}; сидур — ${siddurSections.join(', ')} разделов, ${siddurWords} слов`);
+console.log(`✓ Святое чтение: Теґилим — ${CHAPTERS} глав, ${total} слов, кери, Имена; Аазину — ${haazinu.v.length} стихов; шнаим микра — ${SHNAYIM.length} гл., ${shnVerses} стихов; транслит — ${trWords} слов; разметка по паузам — ${timed} записей; маячки «Мысль к стиху» — ${beacons}; сидур — ${siddurSections.join(', ')} разделов, ${siddurWords} слов, пословный немецкий — ${glossed} слов`);
