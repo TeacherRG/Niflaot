@@ -240,6 +240,9 @@ for (const prayer of PRAYERS) {
       for (const w of line.match(SIDDUR_WORD) ?? []) {
         siddurWords++;
         if (!/[\u05B0-\u05BC\u05C7]/.test(w) && !['י״ה', 'בו״ה'].includes(w)) errors.push(`${prayer}, ${sec.title}: слово без огласовок (пояснение?): ${w}`);
+        // патах гнува: ח / ע на конце после цере, холама, хирика, шурука — с патахом (לַמְנַצֵּחַ, שׁוֹמֵעַ); владелец, 30.11.2026
+        if (/[\u05B4\u05B5\u05B9\u05BB]\u05BC?\u05BD?[\u05D7\u05E2]$|[וי]\u05BC?\u05B9?\u05BD?[\u05D7\u05E2]$/.test(w.normalize('NFC').replace(/[\u0591-\u05AF]/g, '').replace(/׃$/, '')) && /[\u05B4\u05B5\u05B9\u05BB\u05BC]/.test(w.slice(-3)))
+          errors.push(`${prayer}, ${sec.title}: нет патаха гнува: ${w}`);
         for (const lang of TR_LANGS)
           for (const pron of ['ash', 'sef'] as const) {
             const t = translitSiddurToken(w, lang, pron);
