@@ -34,6 +34,7 @@ export function ReadingSettings({
   living = true,
   layout = false,
   translit = true,
+  siddur,
 }: {
   view: View;
   setV: (v: View) => void;
@@ -45,6 +46,8 @@ export function ReadingSettings({
   layout?: boolean;
   /** есть ли у страницы транслит («Шнаим микра» — только иврит и Таргум) */
   translit?: boolean;
+  /** сидур: вставки — по календарю или все; части миньяна — свёрнуты или раскрыты (владелец, 30.11.2026: «показать все вставки — в настройки») */
+  siddur?: { allInserts: boolean | null; setAllInserts: (all: boolean) => void; minyan: boolean | null; setMinyan: (open: boolean) => void };
 }) {
   const { t, locale } = useI18n();
   const [open, setOpen] = useState(false);
@@ -141,6 +144,20 @@ export function ReadingSettings({
                   )}
                 </>
               )}
+            </>
+          )}
+          {siddur && (siddur.allInserts !== null || siddur.minyan !== null) && (
+            <>
+              <div className="tk-view-sep" />
+              <div className="tk-view-head">{t('siddur.set.h')}</div>
+              {siddur.allInserts !== null && (
+                <>
+                  {item(!siddur.allInserts, '📅', t('siddur.showToday'), t('siddur.auto'), () => siddur.setAllInserts(false))}
+                  {item(siddur.allInserts, '＋', t('siddur.showAll'), t('siddur.allNote'), () => siddur.setAllInserts(true))}
+                </>
+              )}
+              {siddur.minyan !== null &&
+                item(siddur.minyan, '10', t('siddur.mn.set'), t('siddur.mn.set.d'), () => siddur.setMinyan(!siddur.minyan), 'menuitemcheckbox')}
             </>
           )}
           {translit && <div className="tk-view-sep" />}
