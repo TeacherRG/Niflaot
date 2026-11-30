@@ -89,7 +89,9 @@ function checkEx(u: Unit, ex: Exercise, where: string) {
       if (ex.options.length < 3 || new Set(keys).size !== keys.length || new Set(ex.options.map((o) => o.tr)).size !== keys.length || keys.filter((k) => k === ex.item.key).length !== 1 || !isRight(ex, ex.item.key))
         err(`${where}: «приставка» ${ex.form.he} — варианты ${keys.join(' ')}`);
       // приставка: столько букв спереди, сколько в коде; окончание: спереди ничего, на конце — хоть одна буква
-      if (ex.item.key.startsWith('sf:') ? ex.form.pre !== 0 || !ex.form.suf : ex.form.pre !== ex.item.key.length - 3)
+      // глагол: рассказ — ו и буква будущего (2), будущее — буква (1), прошедшее — спереди ничего, на конце — окончание
+      const vb = ex.item.key.startsWith('vb:') ? ex.item.key[3] : '';
+      if (vb ? (vb === 'w' ? ex.form.pre !== 2 : vb === 'i' ? ex.form.pre !== 1 : ex.form.pre !== 0 || !ex.form.suf) : ex.item.key.startsWith('sf:') ? ex.form.pre !== 0 || !ex.form.suf : ex.form.pre !== ex.item.key.length - 3)
         err(`${where}: «приставка» ${ex.form.he} — длина приставки ${ex.form.pre}, окончания ${ex.form.suf ?? 0}`);
       return;
     }
