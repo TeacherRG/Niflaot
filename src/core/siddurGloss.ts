@@ -32,11 +32,19 @@ export const GLOSS: Record<GlossLang, Partial<Record<Prayer, GlossFile[]>>> = {
     beginners: [{ url: '/reading/siddur/beginners-de.json' }],
   },
   uk: {
-    // Шахарит — от «Модэ ани» до благословений Шма (владелец, 30.11.2026)
+    // Шахарит — от «Модэ ани» до благословений Шма (владелец, 30.11.2026), потом — весь
     shacharit: [
       { url: '/reading/siddur/shacharit-morning-uk.json', sections: ['Shacharit/Upon Arising', 'Shacharit/Morning Blessings'] },
       { url: '/reading/siddur/shacharit-korbanot-uk.json', sections: ['Shacharit/Morning Prayer', 'Shacharit/Kaddish DeRabbanan'] },
       { url: '/reading/siddur/pesukei-dezimra-uk.json', sections: ['Shacharit/Hodu', 'Shacharit/Pesukei Dezimra'] },
+      // остальной Шахарит (владелец, 30.11.2026: «доделай украинский»)
+      { url: '/reading/siddur/shacharit-shema-amidah-uk.json', sections: ['Shacharit/Blessings of the Shema', 'Shacharit/The Amidah'] },
+      { url: '/reading/siddur/shacharit-tachanun-uk.json', sections: ['Shacharit/Tachnun', 'Shacharit/Torah Reading'] },
+      {
+        url: '/reading/siddur/shacharit-conclusion-uk.json',
+        sections: ['Shacharit/Ashrei Uva LeZion', "Shacharit/Mourner's Kaddish", 'Shacharit/Kaveh', 'Shacharit/Aleinu'],
+      },
+      { url: '/reading/siddur/shacharit-song-of-day-uk.json', sections: ['Shacharit/Song of the Day'] },
     ],
     mincha: [{ url: '/reading/siddur/mincha-uk.json' }],
     maariv: [{ url: '/reading/siddur/maariv-uk.json' }],
