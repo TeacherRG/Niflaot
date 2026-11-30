@@ -4546,14 +4546,12 @@ html.rm-focus .rm-split:not(.solo) .rm-tools>:not(.rm-focus-btn){display:none}
 @media print{.no-tanakh,.in-tanakh{color:#666}}
 
 /* Сидур: части, которые говорят только в миньяне (Кадиш, Кдуша, Бареху…) — свёрнуты, раскрываются нажатием (владелец, 30.11.2026) */
-.sd-minyan{margin:10px 0;border:1px dashed var(--line);border-radius:12px;padding:0}
-.sd-minyan.open{border-style:solid;padding:0 12px 10px}
-.sd-minyan-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;width:100%;font:inherit;text-align:start;background:none;border:0;padding:8px 12px;cursor:pointer;color:var(--muted)}
-.sd-minyan.open .sd-minyan-head{padding:8px 0}
-.sd-minyan-name{font-family:var(--f-body);font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--tchelet-deep);unicode-bidi:plaintext}
-.sd-minyan-when{font-size:.82rem;unicode-bidi:plaintext}
-.sd-minyan-act{margin-inline-start:auto;font-size:.85rem;font-weight:700;color:#fff;background:var(--tchelet-deep);border-radius:999px;padding:5px 14px;white-space:nowrap}
-.sd-minyan.open .sd-minyan-act{color:var(--tchelet-deep);background:none;border:1px solid var(--line)}
-.sd-minyan-head{align-items:center}
-.sd-minyan-name{font-size:.95rem;text-transform:none;letter-spacing:0}
+.sd-minyan-head{display:inline-flex;align-items:center;gap:10px;font:inherit;text-align:start;background:none;border:0;padding:2px 0;cursor:pointer;color:inherit}
+.sd-minyan-head .sd-minyan-name{display:inline;margin:0}
+.sd-minyan-arrow{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--tchelet-deep);flex:none}
+.sd-minyan-arrow::before{content:"";width:8px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.sd-minyan.open .sd-minyan-arrow{background:none;border:1px solid var(--line)}
+.sd-minyan.open .sd-minyan-arrow::before{border-color:var(--tchelet-deep);transform:translateY(2px) rotate(-135deg)}
+.sd-minyan.open .sd-minyan-head{margin-bottom:4px}
 .sd-minyan-head:focus-visible{outline:2px solid var(--tchelet-deep);outline-offset:2px;border-radius:10px}
+@media (prefers-reduced-motion:reduce){.sd-minyan-arrow::before{transition:none}}

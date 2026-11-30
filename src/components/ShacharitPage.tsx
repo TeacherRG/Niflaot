@@ -623,11 +623,18 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
                     const open = isOpen(group.id);
                     const bodyId = `sd-mn-${group.id.replace(':', '-')}`;
                     return (
-                      <div key={group.id} className={`sd-minyan${open ? ' open' : ''}`}>
-                        <button type="button" className="sd-minyan-head" aria-expanded={open} aria-controls={bodyId} onClick={() => toggle(group.id)}>
-                          <span className="sd-minyan-name" dir="auto">{t(`siddur.p.${group.minyan}` as MessageKey)}</span>
-                          <span className="sd-minyan-when" dir="auto">{t(group.minyan === 'zimun' ? 'siddur.mn.zimun' : 'siddur.mn.only')}</span>
-                          <span className="sd-minyan-act no-print">{t(open ? 'siddur.mn.hide' : 'siddur.mn.show')} {open ? '▴' : '▾'}</span>
+                      <div key={group.id} className={`shacharit-prayer sd-sep sd-minyan${open ? ' open' : ''}`}>
+                        {/* как подпись молитвы («АШРЕЙ»), рядом — стрелка: нажатие раскрывает на этом месте (владелец, 30.11.2026) */}
+                        <button
+                          type="button"
+                          className="sd-minyan-head"
+                          aria-expanded={open}
+                          aria-controls={bodyId}
+                          title={`${t(group.minyan === 'zimun' ? 'siddur.mn.zimun' : 'siddur.mn.only')} · ${t(open ? 'siddur.mn.hide' : 'siddur.mn.show')}`}
+                          onClick={() => toggle(group.id)}
+                        >
+                          <span className="sd-bless sd-minyan-name" dir="auto">{t(`siddur.p.${group.minyan}` as MessageKey)}</span>
+                          <span className="sd-minyan-arrow no-print" aria-hidden="true" />
                         </button>
                         {open && <div id={bodyId}>{group.items.map((item) => render(item, true))}</div>}
                       </div>
