@@ -257,7 +257,7 @@ def infinitive_rules():
 INF_MT = {  # forms the rules can't tell apart: assimilated / doubled roots, hiphil that looks like hitpael, Mishnaic niphal
     'נִמַּק': 'לְהִמַּק', 'נִדַּח': 'לְהִדַּח', 'נִדּוֹךְ': 'לְהִדּוֹךְ', 'נִמּוֹחַ': 'לְהִמּוֹחַ', 'נִתּוֹסֵף': 'לְהִתּוֹסֵף',
     'נִדַּלְדֵּל': 'לְהִדַּלְדֵּל', 'הִתְרָה': 'לְהַתְרוֹת', 'נִתְפַּח': 'לְהִתָּפַח', 'הִלֵּךְ': 'לְהַלֵּךְ', 'נוֹדַע': 'לְהִוָּדַע',
-    'צָנַן': 'לִצְנֹן', 'שָׁע': 'לָשׁוּעַ', 'נִסְתַּם': 'לְהִסָּתֵם', 'עוֹפֵף': 'לְעוֹפֵף',
+    'צָנַן': 'לִצְנֹן', 'שָׁע': 'לָשׁוּעַ', 'בָּא': 'לָבוֹא', 'נִסְתַּם': 'לְהִסָּתֵם', 'עוֹפֵף': 'לְעוֹפֵף',
 }
 # verb-shaped nouns and particles (their translation has «-ть»: «суть», «смерть», «печь»)
 NOT_VERB = {'וִיהִי', 'אֵלּוּ', 'מִיתָה', 'מִעוּט', 'תִּשְׁעָה', 'מִקְצָת', 'עִקָּר', 'לֵחָה', 'דִּבּוּר', 'הֶקֵּף', 'סִיד', 'פִּיחַ',
@@ -287,7 +287,8 @@ def mt_infinitive(he):
     if b0 == 'נ' and he.startswith('נוֹ'):                                   # נוֹלַד → לְהִוָּלֵד
         return hi.niph(['י'] + [hi.base(c) for c in cl[1:] if not (hi.base(c) == 'ו' and hi.vow(c) == hi.HL)], he)
     if b0 == 'נ' and v0 in (hi.HI, hi.SG) and (not v1 or v1 in (hi.HP, hi.HS) or hi.SH in cl[1][1]):
-        return hi.niph(hi.root_letters({'he': hi.join(cl[1:])}), he)        # נִכְנַס → לְהִכָּנֵס
+        r = hi.root_letters({'he': hi.join(cl[1:])})
+        return hi.niph(r, he) if len(r) == 3 else ''                          # נִכְנַס → לְהִכָּנֵס
     if b0 == 'נ' and v0 == hi.HI and v1 in (hi.PT, hi.QM) and len(cl) == 3:
         return hi.niph(['נ'] + [hi.base(c) for c in cl[1:]], he)             # נִתַּק → לְהִנָּתֵק, נִחַם → לְהִנָּחֵם
     if v0 in (hi.HI, hi.TS, hi.PT) and len(cl) >= 3 and v0 != hi.PT:
@@ -359,10 +360,15 @@ def cmd_words():
     hi = infinitive_rules()
     tinf = {w['id']: w['inf'] for w in json.loads((ROOT / 'src' / 'tanakh' / 'words.json').read_text())['words'] if w.get('inf')}
     hinf = {lk: f for lk, g in lexicon.items() if hi.is_verb_translation(g[1]) and (f := mt_infinitive(g[0]))}
+    # and its translation — the dictionary meaning, an infinitive too (owner, 30.11.2026: «все слова и на иврите, и на других языках —
+    # в инфинитиве: не „вернулся“, а „возвращаться“»): a halachah verb — lexicon-<lang>.txt, a Tanakh verb — src/tanakh/words/<lang>.json
+    ttr = json.loads((ROOT / 'src' / 'tanakh' / 'words' / f'{lang}.json').read_text())
     for v in out.values():
-        f = (hinf.get(v[2][2:]) if v[2].startswith('h:') else tinf.get(v[2])) if len(v) > 2 and v[2] else None
+        h = len(v) > 2 and v[2].startswith('h:')
+        f = (hinf.get(v[2][2:]) if h else tinf.get(v[2])) if len(v) > 2 and v[2] else None
         if f:
             v[1] = f
+            v[0] = (lexicon[v[2][2:]][1] if h else ttr.get(v[2])) or v[0]
     print(f'  infinitives: {sum(1 for v in out.values() if len(v) > 2 and v[1].startswith("ל") and (v[2] in tinf or v[2][2:] in hinf))} words', file=sys.stderr)
     WORDS.mkdir(parents=True, exist_ok=True)
     (WORDS / f'{lang}.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n')
