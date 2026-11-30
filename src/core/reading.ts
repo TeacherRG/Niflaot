@@ -287,13 +287,16 @@ export interface View {
   trDir: 'rtl' | 'ltr';
   /** «транслит и иврит»: что крупнее — транслит или иврит */
   trBig: 'tr' | 'he';
-  /** язык пословного перевода сидура; none — показывать транслитерацию */
-  glossLang: 'none' | 'de';
+  /** язык пословного перевода сидура (немецкий, украинский); none — показывать транслитерацию */
+  glossLang: 'none' | GlossLang;
   /** размер текста — шаги от обычного (−3 … +6), иврит и транслит вместе (владелец, 26.11.2026) */
   size: number;
   /** фон страниц «Святого чтения» */
   bg: ReadingBg;
 }
+/** языки пословного перевода сидура (владелец, 30.11.2026: украинский — в Минхе, Маариве и Биркат ґа-мазон, «как на немецком») */
+export const GLOSS_LANGS = ['de', 'uk'] as const;
+export type GlossLang = (typeof GLOSS_LANGS)[number];
 /** фон чтения: как на сайте / белый / бежевый / пергамент / сепия / серый / ночь (владелец, 26.11.2026: «бежевый, пергамент и какие ещё обычно ставят») */
 export type ReadingBg = 'site' | 'white' | 'beige' | 'parchment' | 'sepia' | 'gray' | 'night';
 export const READING_BGS: ReadingBg[] = ['site', 'white', 'beige', 'parchment', 'sepia', 'gray', 'night'];
@@ -309,7 +312,7 @@ export const loadView = (): View => {
   if (!PRONS.includes(v.pron)) v.pron = 'ash';
   if (v.trDir !== 'rtl') v.trDir = 'ltr';
   if (v.trBig !== 'he') v.trBig = 'tr';
-  if (v.glossLang !== 'de') v.glossLang = 'none';
+  if (!(GLOSS_LANGS as readonly string[]).includes(v.glossLang)) v.glossLang = 'none';
   // «Крупный шрифт» (галочка до 26.11.2026) — теперь размер текста
   if (typeof v.size !== 'number' || !Number.isFinite(v.size)) v.size = 0;
   v.size = Math.max(SIZE_MIN, Math.min(SIZE_MAX, Math.round(v.size)));

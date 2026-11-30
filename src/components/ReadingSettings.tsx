@@ -53,7 +53,7 @@ export function ReadingSettings({
   const [open, setOpen] = useState(false);
   // строки «слово над словом» — транслит или пословный перевод (сидур): им можно выбрать направление (владелец, 25.11.2026: «знающие
   // иврит читают справа налево, начинающие — слева направо»); под словом иврит — ещё и «что крупнее»
-  const gloss = layout && view.glossLang === 'de';
+  const gloss = layout && view.glossLang !== 'none';
   const paired = view.tr !== 'he' || gloss;
   const withHebrew = view.tr === 'duo' || (gloss && view.tr === 'he');
   const root = useRef<HTMLDivElement>(null);
@@ -79,7 +79,7 @@ export function ReadingSettings({
             {' · '}
             {audio && <>{t(`reading.mode.${view.play}`)} · </>}
             {translit ? t(`reading.tr.${view.tr}`) : t('reading.tr.he')}
-            {layout && view.glossLang === 'de' && <> · Deutsch</>}
+            {layout && view.glossLang !== 'none' && <> · {view.glossLang === 'de' ? 'Deutsch' : 'Українська'}</>}
             {translit && view.tr !== 'he' && <> · {t(`reading.pron.${view.pron}`)}</>}
             {` · ${Math.round(sizeScale(view.size) * 100)} %`}
           </small>
@@ -126,6 +126,7 @@ export function ReadingSettings({
               <div className="tk-view-head">{locale === 'de' ? 'Übersetzungssprache' : locale === 'en' ? 'Translation language' : 'Язык перевода'}</div>
               {item(view.glossLang === 'none', 'אב', locale === 'de' ? 'Keine Übersetzung' : locale === 'en' ? 'No translation' : 'Без перевода', locale === 'de' ? 'Transliteration anzeigen' : locale === 'en' ? 'Show transliteration' : 'Показывать транслитерацию', () => setV({ ...view, glossLang: 'none' }))}
               {item(view.glossLang === 'de', 'DE', 'Deutsch', locale === 'de' ? 'Wort-für-Wort-Übersetzung: Morgensegen, Mincha und Maariw' : locale === 'en' ? 'Word-by-word translation: morning blessings, Mincha and Maariv' : 'Пословный перевод: утренние благословения, Минха и Маарив', () => setV({ ...view, glossLang: 'de' }))}
+              {item(view.glossLang === 'uk', 'UA', 'Українська', locale === 'de' ? 'Wort-für-Wort-Übersetzung: Mincha, Maariw und Birkat ha-Mason' : locale === 'en' ? 'Word-by-word translation: Mincha, Maariv and Birkat HaMazon' : 'Пословный перевод: Минха, Маарив и Биркат ґа-мазон', () => setV({ ...view, glossLang: 'uk' }))}
             </>
           )}
           {layout && paired && (
