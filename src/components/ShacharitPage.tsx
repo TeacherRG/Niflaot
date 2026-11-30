@@ -2,7 +2,7 @@ import '@fontsource/frank-ruhl-libre/400.css';
 import { useKeepAwake } from '../core/keepAwake';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { loadView, saveView, stripTaamim, type GlossLang, type View } from '../core/reading';
-import { translitSiddurToken } from '../core/tehillimTranslit';
+import { translitSiddurToken, type TrLang as TranslitLang } from '../core/tehillimTranslit';
 import { markStudied } from '../core/habit';
 import type { Prayer } from '../core/siddur';
 import { todaysConds } from '../core/siddurDay';
@@ -217,7 +217,7 @@ const INSERTS_KEY = 'niflaot:siddur-inserts';
 interface LineProps {
   line: Line;
   tr: View['tr'];
-  lang: TrLang;
+  lang: TranslitLang;
   pron: View['pron'];
   taamim: boolean;
   dir: View['trDir'];
@@ -499,7 +499,8 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
     return k;
   }, [folded, words.length]);
   const hasMinyan = groups.some((section) => section.some((g) => g.minyan));
-  const translitLang: TrLang = locale === 'ru' || locale === 'de' ? locale : 'en';
+  const siteLang: TrLang = locale === 'ru' || locale === 'de' ? locale : 'en';
+  const translitLang: TranslitLang = view.trLang === 'uk' ? 'uk' : siteLang;
 
   // подсветка, как в «Шнаим микра»: нажатие на слово — с него; ▶ — дальше сама, по длине слова и скорости
   const [active, setActive] = useState(-1);
@@ -604,7 +605,7 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
                   {lines[si].length > 0 && (
                     <h2 className="shacharit-h">
                       <span dir="rtl" lang="he">{section.title}</span>
-                      {ui !== 'he' && section.t?.[translitLang] && <small>{section.t[translitLang]}</small>}
+                      {ui !== 'he' && section.t?.[siteLang] && <small>{section.t[siteLang]}</small>}
                     </h2>
                   )}
                   {groups[si].map((group) => {
