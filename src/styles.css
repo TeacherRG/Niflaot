@@ -31,6 +31,9 @@ img{max-width:100%}
 body{background:var(--paper);background-image:radial-gradient(1200px 500px at 50% -120px,#E9ECF5 0,transparent 70%);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;padding-inline:16px;padding-block:0 0}
 .wrap{max-width:780px;margin:0 auto}
 .wrap.rd{max-width:1200px}
+/* плеер внизу не закрывает последние строки (владелец, 01.12.2026) */
+.wrap.rd:has(.rd-audio-float){padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+@media (max-width:640px){.wrap.rd:has(.rd-audio-float){padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}}
 .he{font-family:var(--f-he);direction:rtl;unicode-bidi:isolate}
 .num{font-family:var(--f-num);font-variant-numeric:tabular-nums}
 button{font:inherit;cursor:pointer}
@@ -4220,6 +4223,9 @@ html:has(.clk2) body{background:#0B1532 url(./assets/clock-bg.webp) center/cover
 /* «Святое чтение»: меню текста — в левом верхнем углу, «Настройки чтения» — в правом; при прокрутке остаются под верхней панелью (владелец, 18.11.2026) */
 .rd-corner{position:sticky;top:var(--rd-corner-top,calc(62px + env(safe-area-inset-top,0px)));z-index:4;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin:10px 0 12px;pointer-events:none}
 .rd-corner>*{pointer-events:auto}
+/* подложка: текст уходит под кнопки, а не просвечивает между ними (владелец, 01.12.2026) */
+.rd-corner{padding:6px 0 14px;margin-top:4px;background:linear-gradient(var(--paper) 0,var(--paper) 62%,transparent)}
+@media print{.rd-corner{background:none}}
 .rd-corner:has([aria-expanded="true"]){z-index:40}
 .rd-corner .tk-view,.rd-corner .rd-set{margin:0;min-width:0}
 .rd-corner .tk-view-btn,.rd-corner .rd-menu-open{background:var(--surface);box-shadow:0 4px 14px -6px rgba(20,26,51,.35)}
