@@ -22,7 +22,11 @@ This repository holds two kinds of material owned by Roman Grinberg:
    public domain under CC0 1.0 Universal,
    https://creativecommons.org/publicdomain/zero/1.0/ — anyone may use them for any
    purpose, without asking and without attribution (a link to niflaot.app is welcome).
-   CC0 covers only these slides, not the site's design, logo or other materials.
+   CC0 covers only the project's own part of these slides — layout, diagrams and the
+   project's texts — not the site's design, logo or other materials. Where a slide
+   quotes the vocalized Tanya of Kehot Publication Society, that quotation stays under
+   Kehot's licence (CC BY-NC: credit Kehot, not for sale). The words of the Tanya
+   themselves, without that edition's vowels and layout, are in the public domain.
 
 2. EVERYTHING ELSE — all rights reserved.
 
@@ -40,7 +44,16 @@ permitted. Using any of this material to train machine-learning models is not
 permitted.
 
 Third-party texts, recordings, data and libraries in this repository keep their own
-licences and rights holders — see NOTICE. Nothing in this file grants rights in them.
+licences and rights holders — see NOTICE. Nothing in this file grants rights in them,
+and nothing in it restricts what their own licences allow.
+
+Where a project work is built on material under another licence — the project's
+Russian and German verses on JPS 1985 (CC BY-NC), work with Rabbi Touger's English
+Mishneh Torah (CC BY-NC), the Tanya of Kehot (CC BY-NC), the nafshi.org thoughts —
+CC BY-NC-ND above covers only the project's own contribution (as permitted by section
+3.b of those licences, which have no ShareAlike condition). The underlying material
+remains under its own licence, which anyone may use directly from its source; its
+attribution and non-commercial conditions apply to the project work as well.
 
 Permission requests: office@niflaot.app
 
@@ -51,4 +64,7 @@ Permission requests: office@niflaot.app
 источника, не для продажи; переделывать и переводить дальше нельзя. Код, дизайн,
 логотип и иллюстрации — все права защищены. Собрание охраняется и как база данных.
 Слайды к Тании — общественное достояние (CC0 1.0): их можно брать для чего угодно,
-без разрешения. Чужие материалы — под своими лицензиями (NOTICE).
+без разрешения; цитаты огласованного текста «Кеґот» на них — под CC BY-NC «Кеґот».
+Чужие материалы — под своими лицензиями (NOTICE), и мы их не ограничиваем: BY-NC-ND
+относится только к нашему вкладу в работу, построенную на чужом тексте (JPS, Тугер,
+«Кеґот», nafshi.org).
