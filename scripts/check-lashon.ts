@@ -243,7 +243,10 @@ for (const locale of ['ru', 'en', 'de'] as const) {
       for (const it of g?.items ?? []) if (!it.forms?.length || !t.verses.some(([, ws]) => ws.some((w) => it.forms!.some((f) => f.he === w[0])))) err(`сидур ${locale}: ${info.id} — у темы ${it.key} нет примера из самой молитвы`);
       for (const it of xs.filter((u) => u.text === info.id && u.id.endsWith('-t')).flatMap((u) => u.items))
         for (const [he, gl] of it.gloss ?? []) if (!gl) err(`сидур ${locale}: ${info.id} — слово ${he} без перевода (GLOSS)`);
-      if (['w', 't'].some((k) => !xs.some((u) => u.id === `x-${info.id}-${k}`))) err(`сидур ${locale}: ${info.id} — нет юнита слов или текста`);
+      if (!xs.some((u) => u.id === `x-${info.id}-t`)) err(`сидур ${locale}: ${info.id} — нет юнита текста`);
+      // новые слова молитвы — в юните слов, а если их меньше трёх — вместе со спутниками
+      const learn = xs.filter((u) => u.text === info.id && (u.id.endsWith('-w') || u.id.endsWith('-c'))).flatMap((u) => u.items.map((x) => x.key));
+      if (t.words.some((id) => !learn.includes(id) && dict.tr[id])) err(`сидур ${locale}: ${info.id} — не все новые слова в юнитах`);
     }
     // одна дорога: второй юнит закрыт, пока в первом есть новое
     if (isOpen(xs, 1, readCourse(), () => false)) err('сидур: второй юнит открыт раньше первого');

@@ -467,10 +467,11 @@ function formsDrill(unit: Unit, level: number): Exercise[] {
   const kinds: ((it: Item) => Exercise | null)[] = [(it) => prefixEx(it, unit), (it) => baseEx(it, unit), (it) => findPrefix(it, unit), (it) => pick(it, unit, 'he')];
   let k = level >= 3 ? 1 : 0;
   for (const it of shuffle(unit.items)) out.push(kinds[k++ % kinds.length](it) ?? pick(it, unit, 'tr'));
-  // a unit of three prefixes (מ כ ש) — round again until the lesson is long enough
-  for (let round = 0; round < 5 && out.length < 10; round++)
+  // a unit of three prefixes (מ כ ש) — round again until the lesson is long enough (only real exercises count)
+  const real = () => out.filter(Boolean).length;
+  for (let round = 0; round < 8 && real() < 10; round++)
     for (const it of shuffle(unit.items)) {
-      if (out.length >= 10) break;
+      if (real() >= 10) break;
       out.push(kinds[k++ % kinds.length](it) ?? pick(it, unit, 'tr'));
     }
   const ex = out.filter((x): x is Exercise => !!x);

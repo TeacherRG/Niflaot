@@ -128,6 +128,9 @@ export function textUnits({ data, dict, forms, formVerses, example, locale }: Te
         ...(hasName(v.toks) ? { name: true } : {}),
       }),
     );
+    // a prayer with one or two new words (the Torah blessings) — they join the companions: a unit of two makes no lesson
+    const few = words.length < 3;
+    if (few) extra.unshift(...words.splice(0));
     met.push(...words, ...extra);
     verseItems.push(...vitems);
     const unit = (id: string, track: Unit['track'], items: Item[], size: number, pool: Item[], extraFields: Partial<Unit> = {}) =>
