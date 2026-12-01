@@ -11,7 +11,6 @@ import type { AtlasKeys } from './atlasKeys';
  * справочник «Кто и где» (entities / all.json), места вне карты справочника — sno3d.json `places`. Ничего не придумывается:
  * где стих не говорит, где человек, — пунктир (`known: false`).
  */
-export type Sno3DLang = AtlasLang;
 type Txt = Record<AtlasLang, string>;
 
 export interface SnoPlaceRaw {

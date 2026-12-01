@@ -5,7 +5,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { ALIYOT, SHNAYIM, aliyahOfDay, shnayimParsha, type ShnayimText } from '../src/core/shnayim';
 import { PRAYERS } from '../src/core/siddur';
-import { GLOSS, glossWord } from '../src/core/siddurGloss';
+import { GLOSS, glossKey } from '../src/core/siddurGloss';
 import { TR_LANGS, translitSiddurToken, translitToken, translitTokens } from '../src/core/tehillimTranslit';
 import { hasLiving, type Living } from '../src/core/living';
 import { CHAPTERS, chapterAudioTracks, weekdayOf, weekdayPortion, dailyPortion, hebrewDayForDate, shortHebrewMonth, stripTaamim, tokens } from '../src/core/reading';
@@ -317,16 +317,22 @@ for (const [prayer, files] of [...Object.entries(GLOSS.de), ...Object.entries(GL
     const glossary = JSON.parse(readFileSync(new URL(`../public${file.url}`, import.meta.url), 'utf8')) as Record<string, string>;
     for (const [k, v] of Object.entries(glossary)) if (/\bGott\b|Götter|(^|[^А-Яа-яІіЇїЄєҐґ'-])(Бог|Господ)/.test(v)) errors.push(`${file.url}: ${k} — «${v}» (Имена — G-tt, Б-г, Г-сподь)`);
     const missing = new Set<string>();
+    const used = new Set<string>();
     for (const sec of siddur.sections) {
       if (file.sections && !file.sections.includes(sec.key)) continue;
       for (const line of sec.lines) {
         const words = (line.replace(/⟦[^⟧]*⟧/g, ' ').match(/[\u05D0-\u05EA\uFB1D-\uFB4F][\u05D0-\u05EA\u05BE\uFB1D-\uFB4F\u0591-\u05C7\u05F0-\u05F4'"]*/gu) ?? []).map((w) => w.replace(/׃$/, ''));
         words.forEach((w, k) => {
           glossed++;
-          if (glossWord(glossary, words, k) === undefined) missing.add(w);
+          const key = glossKey(glossary, words, k);
+          if (key === undefined) missing.add(w);
+          else used.add(key);
         });
       }
     }
+    // ключ, который ни разу не срабатывает, — мёртвый (слова нет в разделах файла или его перекрывает ключ по соседнему слову)
+    const unused = Object.keys(glossary).filter((k) => !used.has(k));
+    if (unused.length) errors.push(`${file.url}: ключи не используются — ${unused.slice(0, 10).join(' · ')}${unused.length > 10 ? ` и ещё ${unused.length - 10}` : ''}`);
     if (missing.size) errors.push(`${file.url}: нет перевода — ${[...missing].slice(0, 10).join(' ')}${missing.size > 10 ? ` и ещё ${missing.size - 10}` : ''}`);
   }
 }

@@ -20,6 +20,3 @@ export const LETTER_NAMES: Record<string, string> = {
   'י': 'יוד', 'כ': 'כף', 'ך': 'כף', 'ל': 'למד', 'מ': 'מם', 'ם': 'מם', 'נ': 'נון', 'ן': 'נון', 'ס': 'סמך',
   'ע': 'עין', 'פ': 'פא', 'ף': 'פא', 'צ': 'צדי', 'ץ': 'צדי', 'ק': 'קוף', 'ר': 'ריש', 'ש': 'שין', 'ת': 'תו',
 };
-
-/** Gematria of a word with every letter spelled out in full (מילוי). */
-export const gematriaMilui = (s: string) => letters(s).reduce((a, c) => a + gematria(LETTER_NAMES[c]), 0);

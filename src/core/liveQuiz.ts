@@ -6,6 +6,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { View } from './quizGame';
 import type { DeckInfo } from './quizDecks';
+import { readJSON as read, writeJSON as write } from './storage';
 
 const BASE: string = (import.meta.env.VITE_ASSISTANT_URL ?? '').replace(/\/$/, '');
 export const quizAvailable = () => !!BASE;
@@ -14,18 +15,6 @@ const up = '..';
 const HOSTS = 'niflaot:quiz-host';
 const PLAYER = 'niflaot:quiz-player';
 
-const read = <T,>(k: string, d: T): T => {
-  try {
-    return JSON.parse(localStorage.getItem(k) ?? 'null') ?? d;
-  } catch {
-    return d;
-  }
-};
-const write = (k: string, v: unknown) => {
-  try {
-    localStorage.setItem(k, JSON.stringify(v));
-  } catch {}
-};
 
 /** Колоды — список с сайта (`/quiz/index.json`, собирает scripts/prerender.ts). */
 export async function loadDecks(): Promise<DeckInfo[]> {
