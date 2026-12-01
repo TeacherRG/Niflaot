@@ -35,7 +35,7 @@ const STEM_AR_NAME: Record<string, string> = {
   q: 'פְּעַל', Q: 'פְּעִיל', p: 'פַּעֵל', a: 'אַפְעֵל', h: 'הַפְעֵל', H: 'הָפְעַל', u: 'הִתְפְּעֵל', i: 'אִתְפְּעֵל', P: 'אִתְפַּעַל', M: 'הִתְפַּעַל', s: 'שַׁפְעֵל', e: 'שַׁפְעֵל',
 };
 const TYPE_HE_NAME: Record<string, string> = {
-  p: 'עָבָר', q: 'וְקָטַל', i: 'עָתִיד', w: 'וַיִּקְטֹל', h: 'עָתִיד', j: 'עָתִיד', v: 'צִוּוּי', r: 'בֵּינוֹנִי', s: 'בֵּינוֹנִי פָּעוּל', a: 'מָקוֹר מֻחְלָט', c: 'מָקוֹר',
+  p: 'עָבָר', q: 'וְקָטַל', i: 'עָתִיד', w: 'וַיִּקְטֹל', h: 'עָתִיד מֻאֳרָךְ', j: 'עָתִיד מְקֻצָּר', v: 'צִוּוּי', r: 'בֵּינוֹנִי', s: 'בֵּינוֹנִי פָּעוּל', a: 'מָקוֹר מֻחְלָט', c: 'מָקוֹר',
 };
 
 /** биньяны иврита (и арамейские пород) — как их называют в еврейской грамматике */
@@ -63,10 +63,10 @@ const STEM_AR: Record<string, L> = {
 /** вид глагола: время, повеление, причастие, инфинитив */
 const VTYPE: Record<string, L> = {
   p: T('прошедшее', 'past (perfect)', 'Vergangenheit (Perfekt)'),
-  q: T('прошедшее с вав переводящим — будущее или повторяющееся действие («бывало, обычно»)', 'perfect with converting vav — future, or a repeated action', 'Perfekt mit umkehrendem Waw — Zukunft oder wiederholte Handlung'),
+  q: T('прошедшее с вав переводящим — будущее, повторяющееся действие («бывало») или описание («граница идёт…»)', 'perfect with converting vav — future, a repeated action, or a description (“the border runs…”)', 'Perfekt mit umkehrendem Waw — Zukunft, wiederholte Handlung oder Beschreibung („die Grenze verläuft…“)'),
   i: T('будущее', 'future (imperfect)', 'Zukunft (Imperfekt)'),
   w: T('будущее с вав переводящим — прошлое в рассказе', 'imperfect with converting vav — past in a story', 'Imperfekt mit umkehrendem Waw — Vergangenheit in der Erzählung'),
-  h: T('побуждение («давайте…»)', 'cohortative (“let me / let us…”)', 'Kohortativ („lass(t) uns…“)'),
+  h: T('побуждение («давайте…»)', 'cohortative (“let us…”)', 'Kohortativ („lasst uns…“)'),
   j: T('пожелание («пусть…»)', 'jussive (“let him…”)', 'Jussiv („er möge…“)'),
   v: T('повелительное', 'imperative', 'Imperativ'),
   r: T('причастие (настоящее время)', 'participle (present)', 'Partizip (Gegenwart)'),
@@ -74,6 +74,9 @@ const VTYPE: Record<string, L> = {
   a: T('инфинитив абсолютный', 'infinitive absolute', 'Infinitiv absolut'),
   c: T('инфинитив', 'infinitive construct', 'Infinitiv'),
 };
+/** побуждение 1-го лица ед. ч. — не «давайте», а намерение говорящего; краткое будущее 2-го лица — с אַל запрет (замечание филолога, 01.12.2026) */
+const VTYPE_1S_H = T('побуждение к себе («дай-ка я…, хочу…»)', 'cohortative (“let me…, I will…”)', 'Kohortativ („lass mich…, ich will…“)');
+const VTYPE_2_J = T('краткое будущее — с אַל запрет («не…»)', 'jussive — with אַל a prohibition (“do not…”)', 'Jussiv — mit אַל ein Verbot („tu nicht…“)');
 const PERSON: Record<string, L> = { '1': T('1-е лицо', '1st person', '1. Person'), '2': T('2-е лицо', '2nd person', '2. Person'), '3': T('3-е лицо', '3rd person', '3. Person') };
 const GENDER: Record<string, L> = { m: T('м. р.', 'masc.', 'mask.'), f: T('ж. р.', 'fem.', 'fem.'), b: T('м. и ж. р.', 'both genders', 'beide Geschlechter'), c: T('общий род', 'common', 'gemeinsam') };
 const NUMBER: Record<string, L> = { s: T('ед. ч.', 'sing.', 'Sing.'), p: T('мн. ч.', 'plur.', 'Plur.'), d: T('двойств. ч.', 'dual', 'Dual') };
@@ -92,17 +95,30 @@ const PRON: Record<string, L> = {
   r: T('относительное местоимение', 'relative pronoun', 'Relativpronomen'),
 };
 const PART: Record<string, L> = {
-  a: T('частица утверждения', 'affirmation', 'Bekräftigung'), d: T('артикль', 'article', 'Artikel'), e: T('частица побуждения («ну, же»)', 'exhortation', 'Aufforderung'),
-  i: T('вопросительная частица', 'interrogative', 'Fragepartikel'), j: T('междометие', 'interjection', 'Interjektion'), m: T('указательная частица («вот»)', 'demonstrative', 'Hinweis („siehe“)'),
+  a: T('частица (усиления или ограничения)', 'particle (emphasis or restriction)', 'Partikel (Betonung oder Einschränkung)'), d: T('артикль', 'article', 'Artikel'), e: T('частица побуждения («ну, же»)', 'exhortation', 'Aufforderung'),
+  i: T('вопросительная частица', 'interrogative', 'Fragepartikel'), j: T('междометие', 'interjection', 'Interjektion'), m: T('частица', 'particle', 'Partikel'),
   n: T('отрицание', 'negative', 'Verneinung'), o: T('знак прямого дополнения (אֵת)', 'direct object marker (אֵת)', 'Objektzeichen (אֵת)'), r: T('относительная частица («который»)', 'relative', 'Relativpartikel'),
 };
 
+/** частицы по самому слову (OSHB даёт יֵשׁ, כֵּן, הִנֵּה один код «указательная») — буквы без огласовок */
+const PART_WORD: Record<string, L> = {
+  הנה: T('указательная частица («вот»)', 'demonstrative particle (“behold”)', 'Hinweispartikel („siehe“)'),
+  הנ: T('указательная частица («вот»)', 'demonstrative particle (“behold”)', 'Hinweispartikel („siehe“)'),
+  הן: T('указательная частица («вот»)', 'demonstrative particle (“behold”)', 'Hinweispartikel („siehe“)'),
+  יש: T('частица наличия («есть»)', 'particle of existence (“there is”)', 'Existenzpartikel („es gibt“)'),
+  כן: T('наречие («так»)', 'adverb (“so, thus”)', 'Adverb („so“)'),
+  אין: T('отрицание наличия («нет»)', 'negation of existence (“there is not”)', 'Verneinung des Daseins („es gibt nicht“)'),
+  אינ: T('отрицание наличия («нет»)', 'negation of existence (“there is not”)', 'Verneinung des Daseins („es gibt nicht“)'),
+  נא: T('частица просьбы («прошу, же»)', 'particle of entreaty (“please”)', 'Bittpartikel („bitte, doch“)'),
+};
 /** приставки: что значит буква перед словом */
 const PREFIX: Record<string, L> = {
   C: T('«и»', '“and”', '„und“'), Td: T(`определённый артикль (${he('ה הַיְדִיעָה')})`, `definite article (${he('ה הַיְדִיעָה')})`, `bestimmter Artikel (${he('ה הַיְדִיעָה')})`),
   Ti: T(`вопрос «ли?» (${he('ה הַשְּׁאֵלָה')})`, `question “…?” (${he('ה הַשְּׁאֵלָה')})`, `Frage „…?“ (${he('ה הַשְּׁאֵלָה')})`),
   /** вав переводящий: перед וַיִּקְטֹל и וְקָטַל — не просто «и» */
   /** שֶׁ — «который» (שִׁין הַזִּיקָה) */
+  /** ה перед глаголом в личной форме (הַהָלְכוּא) — не артикль, а «который» */
+  Tdv: T('в значении «который»', 'meaning “who, which”', 'im Sinn von „der, welcher“'),
   Tr: T(`«который, что» (${he('שֶׁ')})`, `“who, which, that” (${he('שֶׁ')})`, `„der, welcher, dass“ (${he('שֶׁ')})`),
   Cv: T(`вав переводящий (${he('וָו הַהִפּוּךְ')}) — «и»`, `converting vav (${he('וָו הַהִפּוּךְ')}) — “and”`, `umkehrendes Waw (${he('וָו הַהִפּוּךְ')}) — „und“`),
   /** ל, ב, כ, מ перед инфинитивом */
@@ -138,9 +154,17 @@ const SUFFIX: Record<string, L> = {
   '2mp': T('«ваш»', '“your” (pl.)', '„euer“'), '2fp': T('«ваш» (ж.)', '“your” (f. pl.)', '„euer“ (f.)'),
   '3mp': T('«их»', '“their”', '„ihr“ (pl.)'), '3fp': T('«их» (ж.)', '“their” (f.)', '„ihr“ (f. pl.)'),
 };
+/** окончание у инфинитива — и кто делает, и кого: עָבְרְכֶם «ваш переход», גַּדֶּלְךָ «возвеличить тебя» */
+const SUF_INF: Record<string, L> = Object.fromEntries(
+  Object.keys(SUFFIX).map((k) => [k, T(`${SUFFIX[k].ru} / ${SUF_OBJ[k].ru}`, `${SUFFIX[k].en} / ${SUF_OBJ[k].en}`, `${SUFFIX[k].de} / ${SUF_OBJ[k].de}`)]),
+);
+/** личное местоимение с артиклем (הַהוּא, הַהִיא) — указательное «тот, та» */
+const DEMONSTRATIVE: Record<string, L> = {
+  '3ms': T('тот', 'that', 'jener'), '3fs': T('та', 'that (f.)', 'jene'), '3mp': T('те', 'those', 'jene'), '3fp': T('те (ж.)', 'those (f.)', 'jene (f.)'),
+};
 const SUF_OTHER: Record<string, L> = {
-  d: T(`ה направления (${he('ה הַמְּגַמָּה')}) — «в сторону…»`, `directional ה (${he('ה הַמְּגַמָּה')}) — “towards…”`, `Richtungs-ה (${he('ה הַמְּגַמָּה')}) — „nach…“`),
-  h: T('ה на конце (усиление)', 'paragogic ה', 'angehängtes ה'), n: T('נ на конце (добавочная)', 'paragogic נ', 'angehängtes נ'),
+  d: T(`направления (${he('ה הַמְּגַמָּה')}) — «в сторону…»`, `of direction (${he('ה הַמְּגַמָּה')}) — “towards…”`, `der Richtung (${he('ה הַמְּגַמָּה')}) — „nach…“`),
+  h: T('добавочное (для выразительности)', 'paragogic (for emphasis)', 'angehängt (zur Betonung)'), n: T(`добавочное (${he('נוּן יְתֵרָה')})`, 'paragogic nun', 'angehängtes Nun'),
 };
 
 export interface Analysis {
@@ -183,17 +207,23 @@ export function analyze(raw: string, locale: Locale): Analysis | null {
   // вав переводящий — у וַיִּקְטֹל и וְקָטַל; ל ב כ מ перед инфинитивом — «чтобы», «когда»
   const converting = main[0] === 'V' && (main[2] === 'w' || main[2] === 'q');
   const infinitive = main[0] === 'V' && main[2] === 'c';
+  const finite = main[0] === 'V' && 'pqiwhjv'.includes(main[2]);
   for (let j = 0; j < i; j++) {
     const p = parts[j];
     const lt = letters[j] ?? '';
     const t =
-      p === 'C' ? (converting && j === i - 1 ? PREFIX.Cv : PREFIX.C)
+      p === 'R' && lt === 'ל' && j === i - 1 && letters[i] === 'בלתי' ? T('«чтобы не…»', '“so as not to…”', '„damit nicht…“')
+      : p === 'C' ? (converting && j === i - 1 ? PREFIX.Cv : PREFIX.C)
       : p === 'R' ? (infinitive && j === i - 1 && PREFIX[`Rc:${lt}`]) || PREFIX[`R:${lt}`] || PREFIX.R
       : p === 'Rd' ? PREFIX[`Rd:${lt}`] ?? PREFIX[`R:${lt}`] ?? PREFIX.R
+      : p === 'Td' && finite && j === i - 1 ? PREFIX.Tdv
       : PREFIX[p];
     if (t) prefixes.push({ he: lt, t: t[k] });
   }
   const sufCode = parts.slice(i + 1).find((x) => x.startsWith('S'));
+  // у имени с окончанием-местоимением OSHB пишет «смихут» (основа — в смихуте), но ученик учит это как נְטִיָּה — «смихут» не называем
+  const possessed = !!sufCode && sufCode[1] === 'p';
+  const state = (c: string | undefined) => (possessed && c === 'c' ? '' : STATE[c ?? '']?.[k] ?? '');
   const sufHe = sufCode ? letters[parts.indexOf(sufCode)] ?? '' : '';
   const details: string[] = [];
   let pronoun: string | undefined;
@@ -202,32 +232,43 @@ export function analyze(raw: string, locale: Locale): Analysis | null {
     const stem = (aramaic ? STEM_AR : STEM_HE)[main[1]];
     const stemHe = (aramaic ? STEM_AR_NAME : STEM_HE_NAME)[main[1]];
     if (stem) details.push(stemHe ? `${stem[k]} (${he(stemHe)})` : stem[k]);
-    const type = VTYPE[main[2]];
+    const type = main[2] === 'h' && main[3] === '1' && main[5] === 's' ? VTYPE_1S_H : main[2] === 'j' && main[3] === '2' ? VTYPE_2_J : VTYPE[main[2]];
     if (type) details.push(TYPE_HE_NAME[main[2]] ? `${type[k]} (${he(TYPE_HE_NAME[main[2]])})` : type[k]);
     // причастие: род, число, состояние; остальные — лицо, род, число
-    if (main[2] === 'r' || main[2] === 's') details.push(...pgn('', main[3], main[4], k), STATE[main[5]]?.[k] ?? '');
+    if (main[2] === 'r' || main[2] === 's') details.push(...pgn('', main[3], main[4], k), state(main[5]));
     else if (main.length > 3) details.push(...pgn(main[3], main[4], main[5], k));
   } else if (main[0] === 'N') {
     pos = NOUN[main[1]]?.[k] ?? pos;
-    if (main[1] !== 'p') details.push(...pgn('', main[2], main[3], k), STATE[main[4]]?.[k] ?? '');
+    if (main[1] !== 'p') details.push(...pgn('', main[2], main[3], k), state(main[4]));
   } else if (main[0] === 'A') {
     pos = ADJ[main[1]]?.[k] ?? pos;
-    details.push(...pgn('', main[2], main[3], k), STATE[main[4]]?.[k] ?? '');
+    details.push(...pgn('', main[2], main[3], k), state(main[4]));
   } else if (main[0] === 'P') {
     pos = PRON[main[1]]?.[k] ?? pos;
-    details.push(...pgn(main[2], main[3], main[4], k));
-    if (main[1] === 'p') pronoun = (PRONOUN[main.slice(2, 5)] ?? PRONOUN[`${main[2]}c${main[4]}`])?.[k];
+    const demo = main[1] === 'p' && i > 0 && parts[i - 1] === 'Td' ? DEMONSTRATIVE[main.slice(2, 5)] : undefined;
+    details.push(...pgn(demo ? '' : main[2], main[3], main[4], k));
+    if (demo) {
+      pos = PRON.d[k];
+      pronoun = demo[k];
+      const at = prefixes.length - 1;
+      if (at >= 0) prefixes[at] = { he: prefixes[at].he, t: T('артикль: «тот самый»', 'article: “that very”', 'Artikel: „jener“')[k] };
+    } else if (main[1] === 'p') pronoun = (PRONOUN[main.slice(2, 5)] ?? PRONOUN[`${main[2]}c${main[4]}`])?.[k];
   } else if (main[0] === 'T') {
-    pos = PART[main[1]]?.[k] ?? pos;
+    pos = (PART_WORD[letters[i] ?? ''] && 'mnae'.includes(main[1]) ? PART_WORD[letters[i]][k] : '') || (PART[main[1]]?.[k] ?? pos);
   }
   let suffix: Analysis['suffix'];
   if (sufCode) {
     // у имени, причастия и инфинитива — «чей» (мой, его); у глагола — «кого» (меня, его); у предлога и частицы — «мне, ему…»
     const pg = sufCode.slice(2, 5);
-    const table = main[0] === 'V' && !'rsc'.includes(main[2]) ? SUF_OBJ : main[0] === 'R' || main[0] === 'T' || main[0] === 'C' || main[0] === 'D' ? SUF_PREP : SUFFIX;
+    const table =
+      main[0] === 'V' && main[2] === 'c' ? SUF_INF
+      : (main[0] === 'V' && !'rsc'.includes(main[2])) || main === 'To' ? SUF_OBJ
+      : main[0] === 'R' || main[0] === 'T' || main[0] === 'C' || main[0] === 'D' ? SUF_PREP : SUFFIX;
     // редкие коды (Sp3cs, Sp1ms…) — по лицу и числу
     const row = table[pg] ?? table[`${pg[0]}m${pg[2]}`] ?? table[`${pg[0]}c${pg[2]}`];
-    const t = sufCode[1] === 'p' ? row?.[k] : SUF_OTHER[sufCode[1]]?.[k];
+    // ה «направления» у глагола (לְכָה) и междометия (חָלִילָה) — у OSHB, но это добавочное ה
+    const kind = sufCode[1] === 'd' && (main[0] === 'V' || main === 'Tj') ? 'h' : sufCode[1];
+    const t = kind === 'p' ? row?.[k] : SUF_OTHER[kind]?.[k];
     if (t) suffix = { he: sufHe, t };
   }
   const lt = letters[i] ?? '';
