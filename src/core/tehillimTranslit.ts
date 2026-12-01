@@ -335,12 +335,16 @@ function divineName(cls: Cl[], o: Profile, word: string): string | null {
     const w = `${plain(cls.slice(0, 4), o, word)}${o.names.kah.toLowerCase()}`;
     return o.sounds ? o.sounds(w) : w; // «ґалэлуя»
   }
-  if (sk === 'שדי' && (cls[1].vowel === PATAH || cls[1].vowel === QAMATS)) return o.names.shaddai;
+  // אֱלָהָנָא «наш Б-г» в «Брих рахамана» — Имя (поэтому это благословение и засчитывается, Брахот 40б): с большой буквы
+  if (sk === 'אלהנא') return cap(plain(cls, o, word));
+  // שַׁדַּי — Имя; שָׂדָי «моё поле» (Теґилим 96:12, с син, без дагеша) — не Имя
+  if (sk === 'שדי' && !cls[0].sin && cls[1].dagesh && (cls[1].vowel === PATAH || cls[1].vowel === QAMATS)) return o.names.shaddai;
   return null;
 }
 
 /** Кусок текста между пробелами (слова через макаф — через дефис); паcек «׀» и знаки — пустая строка. */
 export function translitToken(token: string, lang: TrLang, pron: Pron = 'ash'): string {
+  token = token.replace(/\u05BA/gu, '\u05B9'); // холам хасер для вав (לֺא, אֱלֺהִים) — тот же холам
   const o = pron === 'sef' ? SEF[lang] : PROFILES[lang];
   const parts = token.split(MAQAF);
   return parts
