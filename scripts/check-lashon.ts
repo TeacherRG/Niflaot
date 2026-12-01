@@ -83,7 +83,7 @@ function checkEx(u: Unit, ex: Exercise, where: string) {
       if (ex.options.length < 3 || new Set(keys).size !== keys.length || new Set(ex.options.map((o) => o.tr)).size !== keys.length || keys.filter((k) => k === ex.item.key).length !== 1 || !isRight(ex, ex.item.key))
         err(`${where}: «приставка» ${ex.form.he} — варианты ${keys.join(' ')}`);
       // приставка: столько букв спереди, сколько в коде; окончание: спереди ничего, на конце — хоть одна буква
-      if (ex.item.key.startsWith('sf:') ? ex.form.pre !== 0 || !ex.form.suf : ex.form.pre !== ex.item.key.length - 3)
+      if (ex.item.key.startsWith('vb:') ? !ex.form.pre && !ex.form.suf : ex.item.key.startsWith('sf:') ? ex.form.pre !== 0 || !ex.form.suf : ex.form.pre !== ex.item.key.length - 3)
         err(`${where}: «приставка» ${ex.form.he} — длина приставки ${ex.form.pre}, окончания ${ex.form.suf ?? 0}`);
       return;
     }
@@ -105,7 +105,7 @@ function checkUnits(units: Unit[], who: string) {
   if (new Set(ids).size !== ids.length) err(`${who}: id юнитов повторяются`);
   for (const u of units) {
     if (!u.items.length) err(`${who} ${u.id}: пустой юнит`);
-    if (u.size < 1 || u.size > 6) err(`${who} ${u.id}: новых в уроке — ${u.size}`);
+    if (u.size < 1 || u.size > (u.id.startsWith('sy-') ? 10 : 6)) err(`${who} ${u.id}: новых в уроке — ${u.size}`);
     for (let k = 0; k < TRIES; k++) {
       const exam = makeExam(u);
       const where = `${who} ${u.id} экзамен`;
@@ -199,6 +199,20 @@ for (const locale of ['ru', 'en', 'de'] as const) {
       }
       if (!su[0].verses?.some((v) => carriers(v as PVerse, it).length)) err(`окончания ${locale}: нет стиха с ${it.he}`);
     }
+    // «Глагол в тексте»: 3 юнита (будущее, вав переводящий, прошедшее); у формы — буквы лица спереди / на конце, как в подписи;
+    // основа — глагол с инфинитивом; у каждой формы есть стих
+    const vu = fu.filter((u) => u.id.startsWith('vb-'));
+    if (vu.length !== 3) err(`глагол ${locale}: юнитов ${vu.length}`);
+    const fin = (x: string) => x.replace(/[^א-ת]/g, '').replace(/ך/g, 'כ').replace(/ם/g, 'מ').replace(/ן/g, 'נ').replace(/ף/g, 'פ').replace(/ץ/g, 'צ');
+    for (const it of vu.flatMap((u) => u.items)) {
+      const [front, back = ''] = it.he.split('…').map(fin);
+      for (const f of it.forms ?? []) {
+        const L = fin(f.he);
+        if (!L.startsWith(front) || !L.endsWith(back) || f.pre !== front.length || (f.suf ?? 0) !== back.length) err(`глагол ${locale}: ${f.he} — не по форме ${it.he} (${f.pre}/${f.suf})`);
+        if (!f.base.startsWith('ל')) err(`глагол ${locale}: ${f.he} — основа ${f.base} не инфинитив`);
+      }
+      if (!vu[0].verses?.some((v) => carriers(v as PVerse, it).length)) err(`глагол ${locale}: нет стиха с ${it.he}`);
+    }
   }
   // The difficult verse-building task is replaced by a visual word-recognition question.
   const sample = makeLesson(tu[0], null, true);
@@ -214,11 +228,11 @@ for (const locale of ['ru', 'en', 'de'] as const) {
   if (withTr.some((x) => /[\u0590-\u05FF]/.test(x.translit!))) err(`слова Танаха ${locale}: в чтении — иврит`);
   if (tl.slice(TRANSLIT_WORDS).some((x) => x.translit)) err(`слова Танаха ${locale}: чтение дальше ${TRANSLIT_WORDS}-го слова`);
 
-  // «Чтение»: огласовки (2), слоги (5), слова по слогам (3) — у каждого элемента чтение / название
+  // «Чтение»: огласовки (2), слоги (4), слова по слогам (4 — после каждого юнита слогов) — у каждого элемента чтение / название
   const nk = vowelUnits(locale);
   const sy = syllableUnits(locale);
   const rw = readWordUnits(dict, locale);
-  if (nk.length !== 2 || sy.length !== 5 || rw.length !== 3) err(`чтение ${locale}: юнитов ${nk.length} + ${sy.length} + ${rw.length}`);
+  if (nk.length !== 2 || sy.length !== 4 || rw.length !== 4) err(`чтение ${locale}: юнитов ${nk.length} + ${sy.length} + ${rw.length}`);
   for (const it of [...nk, ...sy, ...rw].flatMap((u) => u.items)) if (!it.tr || /[\u0590-\u05FF]/.test(it.tr)) err(`чтение ${locale}: ${it.he} — нет чтения «${it.tr}»`);
   for (const it of nk.flatMap((u) => u.items)) if (!it.sound || !it.examples) err(`чтение ${locale}: огласовка ${it.he} — без звука или примеров`);
   for (const it of rw.flatMap((u) => u.items)) {

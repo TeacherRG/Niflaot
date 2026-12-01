@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { AddCourse } from './AddCourse';
 import { Sheet } from './ui';
 import { useI18n } from '../i18n';
@@ -13,10 +13,12 @@ import { canVibe, celebrate, feedback, setSound as saveSound, setVibe as saveVib
 import { memoImages } from '../core/memo';
 import { FINALS, letterName } from '../core/letterNames';
 import { answerWord, torahWords, useStars } from '../core/torahWords';
-import { readKind, readWordUnits, syllableUnits, syllables, vowelUnits } from '../core/lashonRead';
+import { readKind, readWordUnits, syllableUnits, syllables, syllablesAndWords, vowelUnits } from '../core/lashonRead';
 import { type Dict, exampleOf, inDeck, loadDict, loadExamples, markKnown, markLearn, readWordStore, reviewFromCourse, useWordStore, type WordLang } from '../core/words';
 import { NoTanakh } from './NoTanakh';
-import { formUnits, isSuffix, loadForms, type PForm } from '../core/lashonForms';
+import { formUnits, isSuffix, isVerb, loadForms, type PForm } from '../core/lashonForms';
+import { sayItem, sayOf, useCanSay } from '../core/heSpeech';
+import { AlefBet } from './AlefBet';
 import { ReadYourself } from './ReadYourself';
 import {
   GOAL,
@@ -113,6 +115,8 @@ export function LashonPage() {
   const [wordDict, setWordDict] = useState<Dict | null>(null);
   // «Прочитай сам» — open in place of the path
   const [reading, setReading] = useState(false);
+  // the Alef-bet trainer, open on the whole screen
+  const [ab, setAb] = useState(false);
   useEffect(() => {
     let live = true;
     const lang = (locale === 'en' || locale === 'de' ? locale : 'ru') as WordLang;
@@ -131,7 +135,7 @@ export function LashonPage() {
   const vowels = useMemo(() => vowelUnits(locale), [locale]);
   const syls = useMemo(() => syllableUnits(locale), [locale]);
   // «Чтение»: the vowel points, the syllables, the words read by syllables — not for a player who reads Hebrew
-  const read = useMemo(() => (reads ? [] : [...vowels, ...syls, ...readWords]), [reads, vowels, syls, readWords]);
+  const read = useMemo(() => (reads ? [] : [...vowels, ...syllablesAndWords(syls, readWords)]), [reads, vowels, syls, readWords]);
   const words = adults ? tanakh ?? [] : torah;
   // «Формы» → «Приставки»: real forms of the Prophets and Writings (public/lashon/forms.json, loaded apart)
   const [forms, setForms] = useState<Unit[]>([]);
@@ -235,11 +239,9 @@ export function LashonPage() {
       );
     });
   };
-  /** the way of a part — a staircase from the bottom up (owner, 28.11.2026: «не кружочками-тропинкой, а снизу вверх ступеньками»):
-   *  the first unit is the lowest step; the reading order of the list stays the same */
   const path = (list: Unit[], all: Unit[] = list) => (
     <ol className="ln-path">
-      {list.map((u, k) => {
+      {list.map((u) => {
         const i = units.indexOf(u);
         const open = isOpen(units, i, store, knownOf(u));
         const p = progressOf(u, store, knownOf(u));
@@ -247,7 +249,7 @@ export function LashonPage() {
         const cur = open && !full && nextUnit(all, store, knownOf(u)) === u;
         const met = metOutside(u);
         return (
-          <li key={u.id} className={`ln-node${cur ? ' cur' : ''}${full ? ' full' : ''}${open ? '' : ' locked'}`} style={{ ['--k' as string]: k, ['--n' as string]: Math.max(1, list.length - 1) }}>
+          <li key={u.id} className={`ln-node${cur ? ' cur' : ''}${full ? ' full' : ''}${open ? '' : ' locked'}`}>
             <button type="button" className="ln-dot" disabled={!open} onClick={() => start(u)} aria-label={`${unitTitle(u)} · ${stepLabel(u)}`}>
               <span className={`he${u.track === 'abc' || u.track === 'forms' || (u.track === 'read' && readKind(u) !== 'rw') ? '' : ' w'}`} lang="he" data-len={Math.min(6, sym(u).length)}>
                 {sym(u)}
@@ -319,6 +321,18 @@ export function LashonPage() {
           </span>
         </section>
 
+        {/* the Alef-bet trainer — first: all the letters on one screen, a tap — the card and the voice (owner, 30.11.2026) */}
+        <button type="button" className="ln-ab-open" onClick={() => setAb(true)}>
+          <span className="he" lang="he" aria-hidden="true">
+            אבג
+          </span>
+          <span>
+            <b>{t('ab.open')}</b>
+            <small>{t('ab.openSub')}</small>
+          </span>
+        </button>
+        {ab && <AlefBet onClose={() => setAb(false)} />}
+
         {!reads && (
           <section className="ln-track">
             <h2 className="tw-h2">
@@ -334,15 +348,51 @@ export function LashonPage() {
             <h2 className="tw-h2">
               {t('ln.read')} <small>{t('ln.readSub')}</small>
             </h2>
-            {(['nk', 'sy', 'rw'] as const).map((k) => {
-              const list = read.filter((u) => readKind(u) === k);
+            {/* one pronunciation, said aloud (owner, 30.11.2026, the methodologist's note): the course reads as in Israel, Tehillim and
+                the siddur on the site — as Chabad reads (Ashkenazi) by default; the difference, and where to switch */}
+            <details className="ln-pron">
+              <summary>{t('ln.pronH')}</summary>
+              <p>{t('ln.pronLead')}</p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>{t('ln.pronSign')}</th>
+                    <th>{t('ln.pronCourse')}</th>
+                    <th>{t('ln.pronAsh')}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {(['1', '2', '3', '4'] as const).map((k) => {
+                    const [he, name, il, ash] = t(`ln.pronRow${k}`).split('|');
+                    return (
+                      <tr key={k}>
+                        <td>
+                          <span className="he" lang="he">
+                            {he}
+                          </span>{' '}
+                          {name}
+                        </td>
+                        <td>{il}</td>
+                        <td>{ash}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+              <p>
+                {t('ln.pronSwitch')} <a href="#/reading">{t('ln.pronLink')}</a>
+              </p>
+            </details>
+            {/* the vowel points; then the syllables, each unit followed by the words of its letters (owner, 30.11.2026) */}
+            {(['nk', 'sy'] as const).map((k) => {
+              const list = read.filter((u) => (k === 'nk' ? readKind(u) === 'nk' : readKind(u) !== 'nk'));
               return list.length ? (
                 <div key={k} className="ln-stage">
                   <h3>
                     {t(`ln.${k}H`)} <small>{t(`ln.${k}Sub`)}</small>
                   </h3>
                   {/* «Трудные» — of one kind: the signs, the syllables or the words */}
-                  {weak(list)}
+                  {k === 'nk' ? weak(list) : (['sy', 'rw'] as const).map((r) => <Fragment key={r}>{weak(list.filter((u) => readKind(u) === r))}</Fragment>)}
                   {path(list)}
                 </div>
               ) : null;
@@ -359,6 +409,7 @@ export function LashonPage() {
             {[
               ['pf-', t('ln.pfH'), t('ln.pfSub')],
               ['sf-', t('ln.sfH'), t('ln.sfSub')],
+              ['vb-', t('ln.vbH'), t('ln.vbSub')],
             ].map(([id, h, sub]) => {
               const list = forms.filter((u) => u.id.startsWith(id));
               return list.length ? (
@@ -559,7 +610,11 @@ function Dictionary({ unit, mark, met }: { unit: Unit; mark?: string; met: (key:
 
 function Lesson({ unit, part, hard, exam, warm, known, adults, onClose }: { unit: Unit; part: Item[] | null; hard?: boolean; exam?: boolean; warm?: Item[]; known: Known; adults: boolean; onClose: () => void }) {
   const { t } = useI18n();
-  const [queue, setQueue] = useState<Exercise[]>(() => (exam ? makeExam(unit) : makeLesson(unit, part, hard, warm)));
+  // what the learner has met (the course, «Мои слова» / «Слова Торы»): the wrong options come only from it and this lesson's cards
+  const [queue, setQueue] = useState<Exercise[]>(() => {
+    const s = readCourse();
+    return exam ? makeExam(unit) : makeLesson(unit, part, hard, warm, (k) => !!s.s[k] || known(k));
+  });
   /** the first answer for each letter / word — remembered after the lesson (spacing, «Трудные»); the missed — shown at the end */
   const answers = useRef<Answers>({});
   const missed = useRef<Item[]>([]);
@@ -890,7 +945,7 @@ function Solution({ ex, t }: { ex: Exercise; t: T }) {
   if (ex.t === 'find')
     return (
       <span className="ln-sol">
-        {ex.prefix ? t(isSuffix(ex.item) ? 'ln.findSuffixIs' : 'ln.findPrefixIs') : t('ln.findIs')}{' '}
+        {ex.prefix ? t(isVerb(ex.item) ? 'ln.findVerbIs' : isSuffix(ex.item) ? 'ln.findSuffixIs' : 'ln.findPrefixIs') : t('ln.findIs')}{' '}
         <span className="he" lang="he">
           {ex.right.map((i) => ex.verse.words[i]).join(', ')}
         </span>
@@ -900,7 +955,7 @@ function Solution({ ex, t }: { ex: Exercise; t: T }) {
   if (ex.t === 'prefix' || ex.t === 'base')
     return (
       <span className="ln-sol">
-        <FormSplit form={ex.form} /> — {isSuffix(ex.item) ? `${ex.form.tr} + ${ex.item.tr}` : `${ex.item.tr} + ${ex.form.tr}`}
+        <FormSplit form={ex.form} /> — {formGloss(ex.item, ex.form)}
       </span>
     );
   const he = ex.t === 'gap' ? ex.item.he : ex.t === 'root' ? ex.item.root! : ex.item.he;
@@ -925,13 +980,49 @@ function Prompt({ item, letter, big }: { item: Item; letter: boolean; big?: bool
         {item.he}
       </span>
       <NoTanakh show={!!item.noTanakh} />
-      {/* how the word is read: the Torah words and the first 500 words of Tanakh — for everyone who doesn't read Hebrew yet */}
-      {level !== 'reads' && item.translit && <small className="tw-translit">{item.translit}</small>}
+      {/* how the word is read: the Torah words and the first 500 words of Tanakh — for everyone who doesn't read Hebrew yet;
+          faded (the methodologist's note, owner, 30.11.2026: «ученик читает транслит, а не иврит»): only by a tap, and none
+          once `TRANSLIT_FADE` words are met in the course */}
+      {level !== 'reads' && item.translit && <Translit text={item.translit} key={item.key} />}
     </div>
   );
 }
 
+/** a word met in the course — a word of Tanakh (a number) or of the Torah (Hebrew), not a letter, a sign or a syllable */
+const isWordKey = (k: string) => !k.includes(':') && (/^\d+$/.test(k) || [...k].length > 1);
+/** after so many words met — no transliteration at all */
+const TRANSLIT_FADE = 100;
+function Translit({ text }: { text: string }) {
+  const { t } = useI18n();
+  const store = useCourse();
+  const [open, setOpen] = useState(false);
+  if (Object.keys(store.s).filter(isWordKey).length >= TRANSLIT_FADE) return null;
+  return open ? (
+    <small className="tw-translit">{text}</small>
+  ) : (
+    <button type="button" className="ln-translit-btn" onClick={() => setOpen(true)}>
+      {t('ln.howRead')}
+    </button>
+  );
+}
+
 type ReadKind = ReturnType<typeof readKind>;
+
+/** 🔊 — the card said aloud (the browser's Hebrew voice); a new card speaks by itself when the course's sound is on */
+function Say({ item }: { item: Item }) {
+  const { t } = useI18n();
+  const can = useCanSay();
+  const text = sayOf(item);
+  useEffect(() => {
+    if (can && text && soundOn()) sayItem(item, true);
+  }, [can, text]);
+  if (!can || !text) return null;
+  return (
+    <button type="button" className="btn ghost ln-say" onClick={() => sayItem(item)} aria-label={t('ln.say')} title={t('ln.say')}>
+      🔊
+    </button>
+  );
+}
 
 function Intro({ item, letter, read }: { item: Item; letter: boolean; read?: ReadKind }) {
   const { t } = useI18n();
@@ -942,6 +1033,7 @@ function Intro({ item, letter, read }: { item: Item; letter: boolean; read?: Rea
           <span className="ln-new">{t(read === 'nk' ? 'ln.newVowel' : read === 'sy' ? 'ln.newSyl' : 'ln.newReadWord')}</span>
         </p>
         <Prompt item={item} letter big />
+        <Say item={item} />
         {/* a word: its syllables apart, then the reading */}
         {read === 'rw' && (
           <p className="ln-syl-split he" lang="he">
@@ -968,10 +1060,20 @@ function Intro({ item, letter, read }: { item: Item; letter: boolean; read?: Rea
         <span className="ln-new">{t(letter ? 'ln.newLetter' : 'ln.new')}</span>
       </p>
       <Prompt item={item} letter={letter} big />
+      <Say item={item} />
       <p className="ln-intro-tr">{item.tr}</p>
       {letter && (
         <p className="ln-intro-meta">
-          {t('ln.soundIs', { s: item.sound ?? '' })} · {t('ln.valueIs', { n: item.value ?? 0 })}
+          {t('ln.soundIs', { s: item.sound ?? '' })}
+        </p>
+      )}
+      {/* the letter with a vowel at once: בָּ — ба */}
+      {letter && item.examples && (
+        <p className="ln-intro-meta">
+          <span className="he" lang="he">
+            {item.examples[0]}
+          </span>{' '}
+          — {item.examples[1]}
         </p>
       )}
       {item.root && (
@@ -1224,13 +1326,17 @@ function FormSplit({ form }: { form: PForm }) {
   );
 }
 
+/** what a form is: a prefix + the word, the word + an ending, or — a verb — the verb and who and when */
+const formGloss = (item: Item, f: PForm) => (isVerb(item) ? `${f.tr.split(/[,;]/)[0]}: ${item.tr}` : isSuffix(item) ? `${f.tr} + ${item.tr}` : `${item.tr} + ${f.tr}`);
+
 /** «Формы»: a new prefix — the letter, what it means, the note, and real forms from the Prophets and Writings */
 function FormIntro({ item }: { item: Item }) {
   const { t } = useI18n();
+  const verb = isVerb(item);
   return (
     <>
       <p className="ln-ask">
-        <span className="ln-new">{t(isSuffix(item) ? 'ln.newSuffix' : 'ln.newPrefix')}</span>
+        <span className="ln-new">{t(verb ? 'ln.newVerb' : isSuffix(item) ? 'ln.newSuffix' : 'ln.newPrefix')}</span>
       </p>
       <div className="ln-prompt">
         <span className="he ln-he big" lang="he">
@@ -1243,17 +1349,26 @@ function FormIntro({ item }: { item: Item }) {
         <ul className="ln-form-ex">
           {item.forms.slice(0, 3).map((f) => (
             <li key={f.he}>
-              <span dir="rtl" className="ln-form-eq">
-                <FormSplit form={f} /> ={' '}
-                <span className="he" lang="he">
-                  {isSuffix(item) ? f.base : item.he}
-                </span>{' '}
-                +{' '}
-                <span className="he" lang="he">
-                  {isSuffix(item) ? item.he : f.base}
+              {verb ? (
+                <span dir="rtl" className="ln-form-eq">
+                  <FormSplit form={f} /> ←{' '}
+                  <span className="he" lang="he">
+                    {f.base}
+                  </span>
                 </span>
-              </span>{' '}
-              <small>({isSuffix(item) ? `${f.tr} + ${item.tr}` : `${item.tr} + ${f.tr}`})</small>
+              ) : (
+                <span dir="rtl" className="ln-form-eq">
+                  <FormSplit form={f} /> ={' '}
+                  <span className="he" lang="he">
+                    {isSuffix(item) ? f.base : item.he}
+                  </span>{' '}
+                  +{' '}
+                  <span className="he" lang="he">
+                    {isSuffix(item) ? item.he : f.base}
+                  </span>
+                </span>
+              )}{' '}
+              <small>({formGloss(item, f)})</small>
             </li>
           ))}
         </ul>
@@ -1273,7 +1388,7 @@ function Find({ ex, sel, state, onPick }: { ex: Extract<Exercise, { t: 'find' }>
       <p className="ln-ask">
         {ex.prefix ? (
           <>
-            {t(isSuffix(ex.item) ? 'ln.q.findSuffix' : 'ln.q.findPrefix')}{' '}
+            {t(isVerb(ex.item) ? 'ln.q.findVerb' : isSuffix(ex.item) ? 'ln.q.findSuffix' : 'ln.q.findPrefix')}{' '}
             <span className="he" lang="he">
               {ex.item.he}
             </span>{' '}
@@ -1313,7 +1428,7 @@ function PrefixQ({ ex, sel, state, onPick }: { ex: Extract<Exercise, { t: 'prefi
   const { t } = useI18n();
   return (
     <>
-      <p className="ln-ask">{t(isSuffix(ex.item) ? 'ln.q.suffixMeans' : 'ln.q.prefixMeans')}</p>
+      <p className="ln-ask">{t(isVerb(ex.item) ? 'ln.q.verbMeans' : isSuffix(ex.item) ? 'ln.q.suffixMeans' : 'ln.q.prefixMeans')}</p>
       <div className="ln-prompt">
         {state === 'answer' ? (
           <span className="he ln-he big" lang="he">
@@ -1344,7 +1459,7 @@ function BaseQ({ ex, sel, state, onPick }: { ex: Extract<Exercise, { t: 'base' }
   const { t } = useI18n();
   return (
     <>
-      <p className="ln-ask">{t(isSuffix(ex.item) ? 'ln.q.baseOfSuffix' : 'ln.q.baseOf')}</p>
+      <p className="ln-ask">{t(isVerb(ex.item) ? 'ln.q.baseOfVerb' : isSuffix(ex.item) ? 'ln.q.baseOfSuffix' : 'ln.q.baseOf')}</p>
       <div className="ln-prompt">
         <span className="he ln-he big" lang="he">
           {ex.form.he}

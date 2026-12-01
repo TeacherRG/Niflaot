@@ -1735,13 +1735,12 @@ a.tk-step:hover{background:var(--tchelet-soft)}
 .ln-stage h3{margin:18px 0 6px;font-size:17px}
 .ln-stage h3 small{display:block;font-size:13px;font-weight:500;color:var(--muted)}
 .ln-group{margin:0 0 6px;color:var(--muted);font-size:14px;text-align:center}
-.ln-path{--tread:min(80%,330px);display:flex;flex-direction:column-reverse;gap:0;margin:8px 0 6px;padding:30px 0 8px;list-style:none}
-.ln-node{position:relative;display:flex;align-items:center;gap:12px;width:var(--tread);margin-inline-start:min(calc((100% - var(--tread)) * var(--k,0) / var(--n,1)),calc(var(--k,0) * 44px));padding:12px 14px 10px;border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0;background:var(--surface);box-shadow:0 8px 0 var(--gold-line),inset 0 -1px 0 var(--line)}
-.ln-node+.ln-node{margin-bottom:-2px}
-.ln-node.full{box-shadow:0 8px 0 var(--ok-soft),inset 0 -1px 0 var(--line)}
+/* уровни — простым списком сверху вниз (владелец, 01.12.2026: «убери тропинку, просто уровни») */
+.ln-path{display:grid;gap:10px;margin:8px 0 6px;padding:0;list-style:none}
+.ln-node{display:flex;align-items:center;gap:14px;position:relative;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.ln-node.cur{border-color:var(--gold-line)}
 .ln-node.locked{background:var(--paper)}
-.ln-node.cur{z-index:2;border-color:var(--gold-line)}
-.ln-dot{position:relative;flex:none;display:grid;place-items:center;width:60px;height:54px;border:0;border-radius:12px;background:var(--gold-2);color:var(--on-gold);box-shadow:0 7px 0 var(--gold-deep);transition:transform .1s,box-shadow .1s}
+.ln-dot{position:relative;flex:none;display:grid;place-items:center;width:60px;height:56px;border:0;border-radius:50%;background:var(--gold-2);color:var(--on-gold);box-shadow:0 7px 0 var(--gold-deep);transition:transform .1s,box-shadow .1s}
 .ln-dot .he{font-family:var(--f-he);font-size:30px;line-height:1}
 .ln-dot .he.w{font-size:22px}
 .ln-dot .he.w[data-len="5"],.ln-dot .he.w[data-len="6"]{font-size:17px}
@@ -1750,13 +1749,13 @@ a.tk-step:hover{background:var(--tchelet-soft)}
 .ln-node.locked .ln-dot{background:var(--line);color:var(--muted-2);box-shadow:0 7px 0 var(--ring);cursor:default}
 .ln-node.cur .ln-dot{outline:4px solid var(--gold-soft);outline-offset:4px}
 .ln-crown{position:absolute;inset-inline-end:-4px;top:-4px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ok-deep);color:#fff;font-size:13px;font-style:normal;font-weight:800}
-.ln-go{position:absolute;z-index:3;top:-13px;inset-inline-end:12px;padding:3px 10px;border:2px solid var(--gold-line);border-radius:10px;background:var(--surface);color:var(--gold);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;animation:ln-bob 1.6s ease-in-out infinite}
+.ln-go{position:absolute;top:-11px;inset-inline-end:12px;padding:3px 10px;border:2px solid var(--gold-line);border-radius:10px;background:var(--surface);color:var(--gold);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;animation:ln-bob 1.6s ease-in-out infinite}
 @keyframes ln-bob{50%{transform:translateY(-4px)}}
 .ln-lbl{display:grid;justify-items:start;gap:1px;min-width:0;text-align:start}
 .ln-lbl b{font-size:14px}
 .ln-lbl b.he{font-family:var(--f-he);font-size:18px;font-weight:400;letter-spacing:.06em}
 .ln-lbl small{color:var(--muted);font-size:12px}
-.ln-ubar{width:min(130px,100%);margin-top:3px}
+.ln-ubar{width:110px;margin-top:3px}
 .ln-lbl small.ln-met{color:var(--ok)}
 .ln-exam-btn{margin-top:4px;padding:4px 12px;border:1px dashed var(--ring);border-radius:99px;background:transparent;color:var(--tchelet);font-size:12px;font-weight:700}
 .ln-exam-btn:hover{background:var(--tchelet-soft)}
@@ -1773,6 +1772,7 @@ a.tk-step:hover{background:var(--tchelet-soft)}
 .ln-ask{margin:6px 0 0;font-family:var(--f-display);font-size:26px;font-weight:700;line-height:1.2}
 .ln-new{display:inline-block;padding:3px 12px;border-radius:99px;background:var(--tchelet-soft);color:var(--tchelet);font-family:var(--f-body);font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
 .ln-prompt{display:grid;justify-items:center;gap:6px;text-align:center}
+.ln-say{display:block;margin:2px auto 0;font-size:22px;padding:4px 14px;min-height:40px}
 .ln-prompt img{width:min(220px,60vw);aspect-ratio:4/3;object-fit:cover;border-radius:12px}
 .ln-he{font-family:var(--f-he);font-size:34px;line-height:1.35;text-align:center;margin:0}
 .ln-he.big{font-size:54px}
@@ -1891,7 +1891,7 @@ p.ln-hint .he{font-family:var(--f-he);font-size:18px;color:var(--ink)}
 .ln-missed small{color:var(--muted)}
 .ln-weak{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin:0 0 10px;padding:10px 14px;border-radius:12px;background:var(--gold-soft);border:1px solid var(--gold-line);font-weight:700}
 .ln-end .ln-ubar{width:200px}
-@media (max-width:400px){.ln-path{--tread:86%}.ln-dot{width:52px;height:48px}.ln-ask{font-size:22px}.ln-he.big{font-size:46px}}
+@media (max-width:400px){.ln-ask{font-size:22px}.ln-he.big{font-size:46px}}
 /* the feedback, as in the language apps: the answer pops, the footer slides up, the combo pulses, the end screen bounces in */
 .ln-x.off{opacity:.4}
 .ln-bar.hot span{background:linear-gradient(90deg,var(--ok),var(--gold-2));box-shadow:0 0 10px var(--gold-soft)}
@@ -4556,3 +4556,61 @@ html.rm-focus .rm-split:not(.solo) .rm-tools>:not(.rm-focus-btn){display:none}
 .sd-minyan.open .sd-minyan-head{margin-bottom:4px}
 .sd-minyan-head:focus-visible{outline:2px solid var(--tchelet-deep);outline-offset:2px;border-radius:10px}
 @media (prefers-reduced-motion:reduce){.sd-minyan-arrow::before{transition:none}}
+
+/* «Святой язык» → «Чтение»: какое произношение учит курс и чем оно отличается от ашкеназского в Теґилим и сидуре */
+.ln-pron{margin:4px 0 14px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper,transparent)}
+.ln-pron summary{cursor:pointer;font-weight:700}
+.ln-pron p{margin:8px 0}
+.ln-pron table{border-collapse:collapse;width:100%;max-width:520px;font-size:15px}
+.ln-pron th,.ln-pron td{border-bottom:1px solid var(--line);padding:4px 8px;text-align:start}
+.ln-pron .he{font-size:1.3em}
+.ln-translit-btn{border:1px dashed var(--line);background:none;color:var(--muted,inherit);border-radius:999px;padding:2px 12px;font-size:14px;cursor:pointer}
+
+/* «Святой язык» → тренажёр «Алеф-бет» (src/components/AlefBet.tsx): вся азбука на одном экране, цветные буквы с тенью */
+.ab{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;background:#ffd1d6;color:#1c1b22}
+.ab-top{display:flex;align-items:center;gap:12px;padding:8px 14px;background:#fff6f8;box-shadow:0 1px 4px #0002}
+.ab-top b{font-size:30px}
+.ab-top small{margin-inline-start:auto;font-size:13px;opacity:.7;text-align:end}
+.ab-icon{border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:inherit;min-width:44px;min-height:44px;border-radius:12px}
+.ab-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:1fr;padding:6px}
+@media (min-aspect-ratio:1/1){.ab-grid{grid-template-columns:repeat(8,1fr)}}
+.ab-tile{border:0;background:none;cursor:pointer;display:grid;place-items:center;min-height:0;border-radius:14px;color:var(--c)}
+.ab-tile:active,.ab-tile:focus-visible{background:#fff6}
+.ab-tile .he{font-family:'Frank Ruhl Libre','Noto Serif Hebrew',serif;font-weight:900;font-size:min(11.5svh,19vw);line-height:1;text-shadow:3px 3px 3px #0006}
+@media (min-aspect-ratio:1/1){.ab-tile .he{font-size:min(13svh,8vw)}}
+.ab-shade{position:absolute;inset:0;background:#0007;display:grid;place-items:center;padding:16px}
+.ab-card{position:relative;width:min(420px,100%);max-height:100%;overflow:auto;background:#ffd1d6;border-radius:28px;padding:22px 18px 16px;display:grid;justify-items:center;gap:6px;text-align:center;box-shadow:0 10px 30px #0005}
+.ab-x{position:absolute;top:8px;inset-inline-end:8px}
+.ab-big{font-family:'Frank Ruhl Libre','Noto Serif Hebrew',serif;font-weight:900;font-size:min(34svh,46vw);line-height:1.05;color:#1c1b22;text-shadow:5px 5px 6px #0005}
+.ab-name{margin:0;font-size:28px;font-weight:800;color:var(--c)}
+.ab-sound,.ab-syl{margin:0;font-size:19px}
+.ab-syl .he{font-size:1.5em}
+.ab-nav{display:flex;gap:18px;align-items:center;margin-top:6px}
+.ab-nav .ab-icon{background:#fff8;font-size:30px}
+.ab-say{background:#1e88e5 !important;color:#fff;font-size:24px !important;padding:0 18px}
+.ln-ab-open{display:flex;align-items:center;gap:14px;width:100%;margin:4px 0 16px;padding:12px 16px;border:0;border-radius:16px;background:linear-gradient(135deg,#ffd1d6,#ffe9c7);color:#1c1b22;text-align:start;cursor:pointer;box-shadow:0 2px 8px #0002}
+.ln-ab-open .he{font-size:38px;font-weight:900;color:#d81b60;text-shadow:2px 2px 2px #0004}
+.ln-ab-open span:last-child{display:grid;gap:2px}
+.ln-ab-open small{opacity:.75}
+
+/* Пророки и Писания: «Текст и перевод» | «Грамматический разбор» (src/components/TanakhGrammar.tsx) */
+.tk-mode{display:flex;gap:4px;margin:4px 0 10px;padding:4px;border-radius:12px;background:var(--paper);width:max-content;max-width:100%}
+.tk-mode button{border:0;border-radius:9px;padding:7px 14px;background:transparent;color:var(--muted);font-weight:700;font-size:14px;cursor:pointer}
+.tk-mode button.on{background:var(--surface);color:var(--tchelet-deep);box-shadow:0 1px 3px #0002}
+.gr-verse{margin:0 0 22px}
+.gr-vhead{display:flex;gap:10px;align-items:baseline;justify-content:space-between}
+.gr-vhead b{color:var(--tchelet);font-size:14px}
+.gr-vhead .he{font-size:1.35em;line-height:1.7;text-align:right;flex:1}
+.gr-tr{margin:2px 0 8px;color:var(--muted);font-size:15px}
+.gr-table{width:100%;border-collapse:collapse;font-size:14px}
+.gr-table th{text-align:start;font-size:12px;color:var(--muted);font-weight:600;border-bottom:2px solid var(--line);padding:4px 6px}
+.gr-table td{border-bottom:1px solid var(--line);padding:6px;vertical-align:top}
+.gr-w{font-size:1.35em;white-space:nowrap;text-align:right;width:1%}
+.gr-base{font-size:1.15em}
+.gr-mean{color:var(--ink)}
+.gr-muted{color:var(--muted)}
+.gr-chip{display:inline-block;margin:0 6px 3px 0;padding:1px 8px;border-radius:99px;background:var(--tchelet-soft);font-size:12.5px}
+.gr-chip .he{font-size:1.15em}
+.gr-suf{background:var(--gold-soft)}
+.gr-det{color:var(--ink)}
+@media (max-width:560px){.gr-table thead{display:none}.gr-table tr{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:6px 0;border-bottom:1px solid var(--line)}.gr-table td{border:0;padding:0}.gr-table td.gr-w{grid-row:span 2}}
