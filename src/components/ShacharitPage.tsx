@@ -257,13 +257,19 @@ interface LineProps {
 const EMPTY: Record<string, string> = {};
 const glossOf = (glossary: Record<string, string>, words: Word[], k: number) =>
   glossWord(glossary, words.map((w) => w.he), k) ?? '…';
-/** слова строки блоками: слово с пустым переводом — с предыдущим (первое в строке — со следующим) */
+/** слова без своего перевода, которые относятся к следующему слову: «אֶת ה׳» — «den Ewigen», «שֶׁל עוֹלָם» — «der Welt» */
+const GLOSS_FORWARD = new Set(['את', 'של']);
+/**
+ * Слова строки блоками: слово с пустым переводом — с предыдущим (שִׁשָּׁה עָשָׂר — «sechzehn»); первое в строке, «אֶת» и «שֶׁל» —
+ * со следующим, последнее в строке — всегда с предыдущим.
+ */
 function glossGroups(glossary: Record<string, string>, words: Word[]): number[][] {
   const out: number[][] = [];
   let pending: number[] = [];
   words.forEach((w, k) => {
     const empty = glossOf(glossary, words, k) === '' && !w.notes;
-    if (empty && out.length && !pending.length) out[out.length - 1].push(k);
+    const forward = GLOSS_FORWARD.has(normalizeGlossWord(w.he)) && k < words.length - 1;
+    if (empty && out.length && !pending.length && !forward) out[out.length - 1].push(k);
     else if (empty) pending.push(k);
     else {
       out.push([...pending, k]);
