@@ -89,7 +89,7 @@ export async function refreshWallet(token: string): Promise<CoinStore | null> {
         const entry = g[day] ?? (g[day] = [0, {}]);
         if (!(key in entry[1])) { entry[1][key] = -row.amount; entry[0] += -row.amount; }
       } else if (row.kind === 'buy' && row.ref) i[row.ref] = -row.amount;
-      else if (row.kind === 'reserve' || row.kind === 'settle') x += row.amount;
+      else if (row.kind === 'reserve' || row.kind === 'settle' || row.kind === 'dreidel') x += row.amount;
     }
     const next = normCoins({ d, g, i, x });
     if (balance(next) !== Number(data.balance)) return null;
@@ -127,6 +127,8 @@ export interface CoinNews {
   doubled?: boolean;
   chest?: boolean;
 }
+/** The «+N» pop-up for coins credited elsewhere (the dreidel's winnings). */
+export const announceCoins = (gained: number) => announce({ gained });
 const announce = (news?: CoinNews) => window.dispatchEvent(new CustomEvent<CoinNews | undefined>(COINS_EVENT, { detail: news }));
 
 /** +1 for a passage read, +3 for a right answer — each `id` once; false — nothing given. */

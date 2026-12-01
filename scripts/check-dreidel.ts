@@ -2,7 +2,7 @@
  * «Дрейдл» (src/core/dreidelRules.ts): the rules of a room — start, spins, the turn skips players without coins,
  * an empty pot is refilled, coins are never created or lost, every game ends.
  */
-import { advanceTurn, DREIDEL_FACES, DREIDEL_START, finishGame, spinTurn, startGame, totalCoins, type DreidelRoomState } from '../src/core/dreidelRules';
+import { advanceTurn, DREIDEL_FACES, DREIDEL_ROUNDS, DREIDEL_START, finishGame, spinTurn, startGame, totalCoins, type DreidelRoomState } from '../src/core/dreidelRules';
 
 const errors: string[] = [];
 const err = (m: string) => errors.push(m);
@@ -58,8 +58,10 @@ for (let g = 0; g < 400; g++) {
     k++;
   }
   if (r.phase !== 'final') err(`game ${g}: did not end in ${k} spins`);
+  // at most DREIDEL_ROUNDS rounds: every round, each player spins at most once
+  else if (k > r.players.length * DREIDEL_ROUNDS) err(`game ${g}: ${k} spins — longer than ${DREIDEL_ROUNDS} rounds`);
   else if (r.pot !== 0 || totalCoins(r) !== total) err(`game ${g}: the pot is not shared out at the end`);
-  else if (r.players.filter((p) => p.coins > 0).length !== 1) err(`game ${g}: ${r.players.filter((p) => p.coins > 0).length} players with coins at the end`);
+  else if (r.ended !== 'rounds' && r.players.filter((p) => p.coins > 0).length !== 1) err(`game ${g}: ${r.players.filter((p) => p.coins > 0).length} players with coins at the end`);
 }
 // the host ends the game: the pot is shared out
 {
@@ -74,3 +76,19 @@ if (errors.length) {
   process.exit(1);
 }
 console.log('✓ Дрейдл: правила комнаты — старт, грани, очередь без игроков без монет, банк, монеты не теряются, каждая игра кончается');
+
+// Pelecoin for the winnings: only coins above the start, at most DREIDEL_REWARD_MAX a game.
+{
+  const { dreidelReward, DREIDEL_REWARD_MAX } = await import('../src/core/dreidelRules');
+  const cases: [number, number][] = [[0, 0], [10, 0], [11, 1], [17, 7], [40, DREIDEL_REWARD_MAX]];
+  for (const [coins, want] of cases) if (dreidelReward(coins) !== want) throw new Error(`dreidelReward(${coins}) = ${dreidelReward(coins)}, want ${want}`);
+}
+
+// The letter: the server draws 32 random bits (crypto.getRandomValues) and takes r % 4. 2^32 is divisible by 4, so every letter
+// gets exactly a quarter of all values — no bias; check it on a sample and that each letter maps from a quarter of the residues.
+{
+  if (2 ** 32 % DREIDEL_FACES.length !== 0) throw new Error('r % faces is biased');
+  const n = 200_000, count = [0, 0, 0, 0], buf = new Uint32Array(1);
+  for (let i = 0; i < n; i++) { crypto.getRandomValues(buf); count[buf[0] % 4]++; }
+  for (const c of count) if (Math.abs(c / n - 0.25) > 0.01) throw new Error(`a letter falls ${(100 * c / n).toFixed(1)} % of the time`);
+}

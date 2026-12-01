@@ -701,6 +701,8 @@ export interface WinCardData {
   cta: string;
   link: string;
   site: string;
+  /** bottom right: «Ханука 5787» */
+  season: string;
 }
 
 /** «Поделиться победой» in «Дрейдл» (owner, 01.12.2026): the owner's picture, the words on the dark sky, a QR code to the game. */
@@ -754,7 +756,20 @@ export async function renderWinCard(d: WinCardData): Promise<Blob> {
   ctx.fill();
   ctx.fillStyle = '#000000';
   for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (qr.isDark(r, k)) ctx.fillRect(qx + 10 + k * cell, qy + 10 + r * cell, cell, cell);
-  center(d.site, qy + side + 48, `700 36px ${FONTS.body}`, '#FFFFFF');
+  // the bottom corners: «© niflaot.app» on the left, «Ханука 5787» on the right, over a dark band for contrast
+  const band = ctx.createLinearGradient(0, H - 150, 0, H);
+  band.addColorStop(0, 'rgba(10,14,35,0)');
+  band.addColorStop(1, 'rgba(10,14,35,0.8)');
+  ctx.fillStyle = band;
+  ctx.fillRect(0, H - 150, W, 150);
+  ctx.font = `700 32px ${FONTS.body}`;
+  ctx.fillStyle = '#FFFFFF';
+  ctx.textAlign = 'left';
+  ctx.fillText('© ' + d.site, 56, H - 52);
+  ctx.fillStyle = GOLD;
+  ctx.textAlign = 'right';
+  ctx.fillText(d.season, W - 56, H - 52);
+  ctx.textAlign = 'center';
   return new Promise((resolve, reject) => c.toBlob((b) => (b ? resolve(b) : reject(new Error('toBlob failed'))), 'image/png'));
 }
 
