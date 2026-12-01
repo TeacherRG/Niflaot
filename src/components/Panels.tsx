@@ -289,7 +289,7 @@ export function Panels() {
               )}
               {!kids && link('#/sicha', num('ש', true), t('sicha.menu'), currentSicha(localToday()).title.ru)}
               {link('#/hemshech', <Icon name="book" />, t('menu.hemshech'), today && 'title' in today.hs ? today.hs.title : t('hs.short'), !!today && 'title' in today.hs && today.hs.done)}
-              <a href="#/tanya" onClick={close} className="menu-item" aria-current={starts('#/tanya') ? 'page' : undefined}><Icon name="book" /><span>Тания<small>Заключительный трактат · глава 6</small></span></a>
+              {link('#/tanya', num('ת', true), t('tanya.menu'), t('tanya.menuSub'))}
             </>
           ))}
           {group(<Icon name="book" />, t('menu.tanakh'), t('menu.tanakhSub'), inTorah || starts('#/neviim', '#/ketuvim', '#/atlas', '#/search'), (

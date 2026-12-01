@@ -107,6 +107,25 @@ for (const { id } of SICHOT) {
   const missed = t.sections.map((_, i) => i + 1).filter((n) => !covered.has(n));
   if (missed.length) errors.push(`sicha ${id}: no slide for sections ${missed.join(', ')}`);
 }
+// «Тания — урок в день» (scripts/fetch-tanya.py): every day of both years has its portion, the slides fit the portion
+{
+  const TY = new URL('../tanya/', PUB);
+  const ix = JSON.parse(readFileSync(new URL('index.json', TY), 'utf8')) as { m: Record<string, string>; p: Record<string, string> };
+  if (Object.keys(ix.m).length < 383 || Object.keys(ix.p).length < 353) errors.push('tanya: the index lacks days');
+  for (const id of new Set([...Object.values(ix.m), ...Object.values(ix.p)]))
+    if (!existsSync(new URL(`text/${id}.json`, TY))) errors.push(`tanya: no text ${id}`);
+  const dir = new URL('slides/', TY);
+  for (const id of existsSync(dir) ? readdirSync(dir) : []) {
+    const t = JSON.parse(readFileSync(new URL(`text/${id}.json`, TY), 'utf8')) as { sections: unknown[] };
+    const sl = JSON.parse(readFileSync(new URL(`${id}/slides.json`, dir), 'utf8')).slides as Slide[];
+    sl.forEach((x, k) => {
+      const at = `tanya ${id} slide ${k + 1}`;
+      if (!x.title || !x.text) errors.push(`${at}: no title / text`);
+      if (!existsSync(new URL(`../../rambam-slides/tanya-${id}/${x.img}`, PUB))) errors.push(`${at}: no image`);
+      if (x.hl && !(x.hl[0] >= 1 && x.hl[1] >= x.hl[0] && x.hl[1] <= t.sections.length)) errors.push(`${at}: paragraphs ${x.hl.join('–')} outside the portion`);
+    });
+  }
+}
 if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);
