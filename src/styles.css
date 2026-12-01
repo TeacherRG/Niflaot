@@ -3238,6 +3238,13 @@ html.koelet-on,html.koelet-on body{overflow:hidden}
 .shacharit-word-he{font-family:"Noto Serif Hebrew",serif;font-size:.8em;color:var(--muted)}
 .shacharit-word-gl{font-family:var(--f-body);font-size:.74em;font-style:italic;color:var(--muted);direction:ltr;unicode-bidi:isolate;line-height:1.2}
 .shacharit-tr .shacharit-word{padding:0 2px;margin-bottom:0}
+/* два ивритских слова — одно слово перевода (שִׁשָּׁה עָשָׂר — «sechzehn»): блок, перевод — один над / под обоими */
+.shacharit-pair{display:inline-flex;flex-direction:column;align-items:center;vertical-align:top;line-height:1.25;margin-bottom:6px;border-radius:8px}
+.shacharit-pair-words{display:inline-flex;align-items:flex-start;gap:.3em}
+.shacharit-pair-words>.shacharit-word{margin-bottom:0;padding-bottom:0}
+.shacharit-pair>.shacharit-pair-gl{padding:0 3px;align-self:stretch;text-align:center;border-top:1px solid var(--line-soft)}
+.shacharit-pair>.shacharit-word-tr.shacharit-pair-gl{border-top:0;border-bottom:1px solid var(--line-soft)}
+.shacharit-tr .shacharit-pair{margin-bottom:0}
 .shacharit-tr .shacharit-word-tr{font-weight:500}
 .rd-big .shacharit-line[lang="he"]{font-size:1.8em;line-height:2.05}
 .rd-big .shacharit-line.shacharit-duo{font-size:1.45em}
