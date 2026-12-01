@@ -47,9 +47,14 @@ const STYLE: Record<string, string> = {
 };
 // 3: the parts recorded by a fallback model when the quota ran out (they clicked) are recorded anew
 // 4: a part is recorded in pieces of ≤ MAX_TAKE (≈ 40 s): whole parts (≈ 1.5 min) clicked after the first minute
-const STYLE_VERSION = 4;
+// 5: pieces with clicks no longer taken at once (PIECE_CLEAN), joins — quiet hiss and fades, not digital zero (01.12.2026)
+const STYLE_VERSION = 5;
 /** the pause between the joined pieces of a part, seconds */
 const JOIN_PAUSE = 0.35;
+/** a piece (≈ 35 s) with at most this many dropouts is taken at once; otherwise the best of TAKES */
+const PIECE_CLEAN = 1;
+/** fade in / out at the cut edges of a piece, seconds: a cut on a non-zero sample clicks */
+const EDGE_FADE = 0.008;
 
 interface Part {
   h: string;
@@ -190,24 +195,31 @@ export class Narrator extends DurableObject<TtsEnv> {
     // Gemini's audio goes bad after about a minute (clicks, breaks): the part is recorded in short pieces, joined
     const pieces = await Promise.all(takesOf(part.text).map((t, i) => this.piece(lang, t, voice, `${slug} ${hash} #${i + 1}`)));
     const rate = pieces[0].rate;
-    const gap = new Int16Array(Math.round(rate * JOIN_PAUSE));
-    const all = pieces.flatMap((p, i) => (i ? [gap, trim(p.pcm)] : [trim(p.pcm)]));
+    const gap = roomTone(Math.round(rate * JOIN_PAUSE));
+    const all = pieces.flatMap((p, i) => (i ? [gap, fade(trim(p.pcm), rate)] : [fade(trim(p.pcm), rate)]));
     const out = new Int16Array(all.reduce((n, x) => n + x.length, 0));
     let o = 0;
     for (const x of all) out.set(x, o), (o += x.length);
     return wav(new Uint8Array(out.buffer), rate);
   }
 
-  /** one piece of a part; Gemini's audio is now and then cut by dropouts — only a clean take is used */
+  /**
+   * One piece of a part; Gemini's audio is now and then cut by dropouts. A piece is ≈ 35 s: a clean one has 0–1 holes,
+   * so a take with more is asked again and the best of TAKES is kept (before 01.12.2026 a take with up to 5 holes — 5
+   * audible clicks — was taken at once; with 3 pieces the part then failed the check of the stored file, was deleted and
+   * recorded anew for the next listener: the first listener heard clicks, the next one — a new, cleaner take).
+   */
   private async piece(lang: string, text: string, voice: string, what: string): Promise<Pcm> {
+    let best: Pcm | null = null;
     let fewestHoles = Infinity;
     for (let take = 1; take <= TAKES; take++) {
       const p = await speak(this.env, lang, text, voice);
       const holes = dropouts(p.pcm, p.rate);
-      if (holes <= MAX_DROPOUTS) return p;
+      if (holes <= PIECE_CLEAN) return p;
       console.error('tts', what, 'take', take, 'dropouts', holes);
-      fewestHoles = Math.min(fewestHoles, holes);
+      if (holes < fewestHoles) (best = p), (fewestHoles = holes);
     }
+    if (best && fewestHoles <= MAX_DROPOUTS) return best;
     throw new Error(`gemini audio quality: all ${TAKES} takes exceeded ${MAX_DROPOUTS} dropouts (fewest: ${fewestHoles})`);
   }
 }
@@ -270,6 +282,33 @@ function trim(pcm: Int16Array): Int16Array {
   while (a < b && Math.abs(pcm[a]) <= 3) a++;
   while (b > a && Math.abs(pcm[b - 1]) <= 3) b--;
   return pcm.subarray(a, b);
+}
+
+/** a short fade in and out: the trimmed edges never start or end on a jump */
+function fade(pcm: Int16Array, rate: number): Int16Array {
+  const out = pcm.slice();
+  const n = Math.min(Math.round(rate * EDGE_FADE), out.length >> 1);
+  for (let i = 0; i < n; i++) {
+    const k = i / n;
+    out[i] = Math.round(out[i] * k);
+    out[out.length - 1 - i] = Math.round(out[out.length - 1 - i] * k);
+  }
+  return out;
+}
+
+/**
+ * The pause between pieces: not digital zero but a very quiet hiss (±4…6 of 32768, ≈ −76 dB, inaudible). Exact zero
+ * between pieces was counted by `dropouts` as a hole — every join was one, and the stored file of a part of 3–4 pieces
+ * failed the check (holesOf) and was deleted and recorded again on the next request.
+ */
+function roomTone(n: number): Int16Array {
+  const out = new Int16Array(n);
+  let x = 12345;
+  for (let i = 0; i < n; i++) {
+    x = (x * 1103515245 + 12345) & 0x7fffffff;
+    out[i] = (x & 1 ? 1 : -1) * (4 + ((x >> 8) % 3));
+  }
+  return out;
 }
 
 async function speak(env: TtsEnv, lang: string, text: string, voice: string): Promise<Pcm> {
