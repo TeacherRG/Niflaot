@@ -70,5 +70,12 @@ export const vocalGlossWord = (x: string) => x.normalize('NFD').replace(/[֑-֯�
 export function glossWord(glossary: Record<string, string>, words: string[], k: number): string | undefined {
   const w = normalizeGlossWord(words[k]);
   const next = words[k + 1];
-  return (next !== undefined ? glossary[`${w} ${normalizeGlossWord(next)}`] : undefined) ?? glossary[vocalGlossWord(words[k])] ?? glossary[w];
+  const prev = words[k - 1];
+  return (
+    (next !== undefined ? glossary[`${w} ${normalizeGlossWord(next)}`] : undefined) ??
+    // ключ «предыдущее > слово» — падеж по предлогу или слову перед ним: «לפני > יי» — «dem Ewigen», «Г-сподом»
+    (prev !== undefined ? glossary[`${normalizeGlossWord(prev)} > ${w}`] : undefined) ??
+    glossary[vocalGlossWord(words[k])] ??
+    glossary[w]
+  );
 }
