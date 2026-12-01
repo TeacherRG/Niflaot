@@ -205,7 +205,7 @@ export const nameOfHour = (index: number, day: boolean) => (day ? TZIRUFIM : NIG
 export const hourSign = (hour: number) => HOUR_SIGNS[Math.min(12, Math.max(1, Math.round(hour))) - 1];
 
 /** the text in the content language: Hebrew pages read the English (as the rest of the site's content) */
-export const tr = (l: L, ui: string) => l[(ui in l ? ui : 'en') as Lang];
+export const tr = (l: L, ui: string) => l[(ui in l ? ui : ui === 'uk' ? 'ru' : 'en') as Lang];
 
 /** the words of the verse with the letters of the code marked: [before, letter, after] for each word */
 export function verseCode(h: HourSign): [string, string, string][] {
@@ -214,17 +214,20 @@ export function verseCode(h: HourSign): [string, string, string][] {
     .map((w, i) => (i < (h.skip ?? 0) ? [w, '', ''] : h.code === 'rt' ? ['', w[0], w.slice(1)] : [w.slice(0, -1), w[w.length - 1], '']));
 }
 
-const MONTHS: Record<Lang, string[]> = {
+const MONTHS: Record<Lang | 'uk', string[]> = {
+  uk: ['Нісан', 'Іяр', 'Сіван', 'Тамуз', 'Ав', 'Елул', 'Тішрей', 'Хешван', 'Кіслев', 'Тевет', 'Шват', 'Адар'],
   ru: ['Нисан', 'Ияр', 'Сиван', 'Тамуз', 'Ав', 'Элул', 'Тишрей', 'Хешван', 'Кислев', 'Тевет', 'Шват', 'Адар'],
   en: ['Nisan', 'Iyar', 'Sivan', 'Tammuz', 'Av', 'Elul', 'Tishrei', 'Cheshvan', 'Kislev', 'Tevet', 'Shevat', 'Adar'],
   de: ['Nissan', 'Ijar', 'Siwan', 'Tammus', 'Aw', 'Elul', 'Tischri', 'Cheschwan', 'Kislew', 'Tewet', 'Schwat', 'Adar'],
 };
-const TRIBES: Record<Lang, string[]> = {
+const TRIBES: Record<Lang | 'uk', string[]> = {
+  uk: ['Єгуда', 'Іссахар', 'Звулун', 'Реувен', 'Шимон', 'Гад', 'Ефраїм', 'Менаше', 'Біньямін', 'Дан', 'Ашер', 'Нафталі'],
   ru: ['Йеґуда', 'Иссахар', 'Звулун', 'Реувен', 'Шимон', 'Гад', 'Эфраим', 'Менаше', 'Биньямин', 'Дан', 'Ашер', 'Нафтали'],
   en: ['Yehudah', 'Yissachar', 'Zevulun', 'Reuven', 'Shimon', 'Gad', 'Ephraim', 'Menasheh', 'Binyamin', 'Dan', 'Asher', 'Naftali'],
   de: ['Jehuda', 'Jissachar', 'Swulun', 'Reuwen', 'Schimon', 'Gad', 'Efraim', 'Menasche', 'Binjamin', 'Dan', 'Ascher', 'Naftali'],
 };
-const SIGNS: Record<Lang | 'he', string[]> = {
+const SIGNS: Record<Lang | 'uk' | 'he', string[]> = {
+  uk: ['Овен', 'Телець', 'Близнята', 'Рак', 'Лев', 'Діва', 'Терези', 'Скорпіон', 'Стрілець', 'Козеріг', 'Водолій', 'Риби'],
   ru: ['Овен', 'Телец', 'Близнецы', 'Рак', 'Лев', 'Дева', 'Весы', 'Скорпион', 'Стрелец', 'Козерог', 'Водолей', 'Рыбы'],
   en: ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'],
   de: ['Widder', 'Stier', 'Zwillinge', 'Krebs', 'Löwe', 'Jungfrau', 'Waage', 'Skorpion', 'Schütze', 'Steinbock', 'Wassermann', 'Fische'],
@@ -233,7 +236,7 @@ const SIGNS: Record<Lang | 'he', string[]> = {
 /** the sign of hour 1…12: its name in the language of the page and in Hebrew (Sefer Yetzirah 5) */
 export function signNames(hour: number, ui: string): { name: string; he: string } {
   const i = HOUR_SIGNS.indexOf(hourSign(hour));
-  return { name: (SIGNS[ui as Lang] ?? (ui === 'he' ? SIGNS.he : SIGNS.en))[i], he: SIGNS.he[i] };
+  return { name: (SIGNS[ui as Lang | 'uk'] ?? (ui === 'he' ? SIGNS.he : SIGNS.en))[i], he: SIGNS.he[i] };
 }
 
 /** the month and the tribe of hour 1…12 in the language of the page (`he` — in Hebrew) */
@@ -241,7 +244,7 @@ export function hourNames(hour: number, ui: string): { month: string; tribe: str
   const h = hourSign(hour);
   const i = HOUR_SIGNS.indexOf(h);
   if (!(ui in MONTHS)) return ui === 'he' ? { month: h.monthHe, tribe: h.tribeHe } : { month: MONTHS.en[i], tribe: TRIBES.en[i] };
-  return { month: MONTHS[ui as Lang][i], tribe: TRIBES[ui as Lang][i] };
+  return { month: MONTHS[ui as Lang | 'uk'][i], tribe: TRIBES[ui as Lang | 'uk'][i] };
 }
 
 export const KMINI_KEY = 'niflaot:clock-kmini';

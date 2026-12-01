@@ -1,6 +1,6 @@
 import '@fontsource/frank-ruhl-libre/400.css';
 import { useKeepAwake } from '../core/keepAwake';
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { loadView, saveView, stripTaamim, type View } from '../core/reading';
 import { translitSiddurToken, type TrLang as TranslitLang } from '../core/tehillimTranslit';
 import { GLOSS, glossFor, glossWord, hasGloss, normalizeGlossWord } from '../core/siddurGloss';
@@ -74,6 +74,8 @@ interface Line {
   label?: string;
   /** часть, которую говорят только в миньяне (Кадиш, Кдуша, Бареху…) — ключ `siddur.p.<ключ>`; свёрнута, раскрывается нажатием */
   minyan?: string;
+  /** заголовок раздела — над этой строкой, а не в начале раздела (⟦head⟧: «Песнь дня» — у строки «הַיּוֹם יוֹם …») */
+  head?: boolean;
 }
 
 /**
@@ -105,6 +107,7 @@ function splitLines(sections: ShacharitText['sections'], shown: Shown): Line[][]
         let big = false;
         let sep = false;
         let label: string | undefined;
+        let head = false;
         let start = true;
         let pos = 0;
         const text_ = (raw: string) => {
@@ -119,7 +122,8 @@ function splitLines(sections: ShacharitText['sections'], shown: Shown): Line[][]
           if (m[2] !== undefined) stack.push(shown === null || shown.has(m[2]) !== (m[1] === '!'));
           else if (m[0] === '⟦/⟧') stack.pop();
           else if (m[3] !== undefined) {
-            if (visible()) {
+            if (visible() && m[3] === 'head') head = true;
+            else if (visible()) {
               const name = PRAYER_NAME.exec(m[3]);
               if (BLESSING.test(m[3]) || name) {
                 big = true;
@@ -157,6 +161,7 @@ function splitLines(sections: ShacharitText['sections'], shown: Shown): Line[][]
           ...(pending.length ? { tail: pending } : {}),
           ...(sep ? { sep } : {}),
           ...(label ? { label } : {}),
+          ...(head ? { head } : {}),
         };
       })
       .filter((line) => line.words.length > 0),
@@ -344,17 +349,105 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
   useEffect(() => {
     const sync = () => {
       const active = document.fullscreenElement === readerRef.current;
-      setIsFullscreen(active);
-      if (!document.fullscreenElement) setFullscreenFallback(false);
+      quietUntil.current = Date.now() + 700;
+      // телефон сам закрыл полноэкранный режим (ушли в другое приложение) — остаёмся «на весь экран» без системного режима
+      const system = !active && !userExit.current && (hiddenInFull.current || document.visibilityState === 'hidden');
+      userExit.current = false;
+      hiddenInFull.current = false;
+      setIsFullscreen(active || system);
+      if (!document.fullscreenElement) setFullscreenFallback(system);
     };
     document.addEventListener('fullscreenchange', sync);
     return () => document.removeEventListener('fullscreenchange', sync);
   }, []);
 
+  /**
+   * Место чтения (владелец, 01.12.2026: «нажал полноэкранный режим — показывает с начала „Модэ ани“; вернулся из другого приложения —
+   * опять с начала»): в полноэкранном режиме прокручивается сама страница молитвы, а не окно, — при входе и выходе прокрутка начиналась
+   * заново. Слово у верхнего края запоминается при прокрутке (`niflaot:siddur-pos`, только эта вкладка, 3 часа) и возвращается
+   * при входе в полноэкранный режим и выходе из него, при возвращении в приложение и после перезагрузки вкладки.
+   */
+  const anchorRef = useRef<number>(-1);
+  const quietUntil = useRef(0);
+  const userExit = useRef(false);
+  const hiddenInFull = useRef(false);
+  const fullNow = useRef(false);
+  fullNow.current = isFullscreen;
+  const scroller = (): HTMLElement | null => {
+    const el = readerRef.current;
+    return el && (document.fullscreenElement === el || el.classList.contains('sd-fullscreen-fallback')) ? el : null;
+  };
+  const topWord = useCallback((): number => {
+    const box = scroller();
+    const top = box ? box.getBoundingClientRect().top + 8 : (document.querySelector('.top')?.getBoundingClientRect().bottom ?? 0) + 60;
+    const words = document.querySelectorAll<HTMLElement>('.shacharit-text [data-i]');
+    let lo = 0;
+    let hi = words.length - 1;
+    let found = -1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      const r = words[mid].getBoundingClientRect();
+      if (r.height === 0) { lo = mid + 1; continue; }
+      if (r.bottom >= top) { found = mid; hi = mid - 1; } else lo = mid + 1;
+    }
+    return found < 0 ? -1 : Number(words[found].dataset.i);
+  }, []);
+  const goTo = useCallback((i: number) => {
+    if (i < 0) return;
+    quietUntil.current = Date.now() + 700;
+    const run = () => {
+      const w = document.querySelector<HTMLElement>(`.shacharit-text [data-i="${i}"]`);
+      if (!w) return;
+      const box = scroller();
+      if (box) box.scrollTop += w.getBoundingClientRect().top - box.getBoundingClientRect().top - 24;
+      else w.scrollIntoView({ block: 'start' });
+    };
+    requestAnimationFrame(() => requestAnimationFrame(() => { run(); setTimeout(run, 250); }));
+  }, []);
+  const POS_KEY = `niflaot:siddur-pos:${prayer}`;
+  useEffect(() => {
+    let frame = 0;
+    const save = () => {
+      frame = 0;
+      if (Date.now() < quietUntil.current) return;
+      const i = topWord();
+      if (i < 0) return;
+      anchorRef.current = i;
+      try { sessionStorage.setItem(POS_KEY, JSON.stringify({ i, t: Date.now(), fs: fullNow.current })); } catch { /* нет хранилища */ }
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(save); };
+    const main = readerRef.current;
+    window.addEventListener('scroll', onScroll, { passive: true });
+    main?.addEventListener('scroll', onScroll, { passive: true });
+    const onVis = () => {
+      if (document.visibilityState === 'hidden') { if (fullNow.current) hiddenInFull.current = true; }
+      else goTo(anchorRef.current);
+    };
+    document.addEventListener('visibilitychange', onVis);
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+      main?.removeEventListener('scroll', onScroll);
+      document.removeEventListener('visibilitychange', onVis);
+    };
+  }, [POS_KEY, topWord, goTo]);
+  // вход в полноэкранный режим и выход — на то же место
+  useEffect(() => { goTo(anchorRef.current); }, [isFullscreen, fullscreenFallback, goTo]);
+
   const toggleFullscreen = useCallback(async () => {
     const el = readerRef.current;
     if (!el) return;
+    const here = topWord();
+    if (here >= 0) anchorRef.current = here;
+    quietUntil.current = Date.now() + 700;
+    hiddenInFull.current = false;
+    if (fullscreenFallback && document.fullscreenElement !== el) {
+      setFullscreenFallback(false);
+      setIsFullscreen(false);
+      return;
+    }
     if (document.fullscreenElement === el) {
+      userExit.current = true;
       await document.exitFullscreen?.();
       return;
     }
@@ -428,9 +521,26 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
     } catch {
       /* нет хранилища */
     }
+    // перезагрузка вкладки (телефон выгрузил её в фоне) — на прежнее место и в прежний вид
+    type Saved = { i: number; t: number; fs?: boolean };
+    let saved = null as Saved | null;
+    if (go === null)
+      try {
+        const x = JSON.parse(sessionStorage.getItem(POS_KEY) ?? 'null') as Saved | null;
+        if (x && typeof x.i === 'number' && Date.now() - x.t < 3 * 3600_000) saved = x;
+      } catch {
+        /* нет хранилища */
+      }
     requestAnimationFrame(() => {
       if (go !== null) document.getElementById(sectionId(Number(go)))?.scrollIntoView({ block: 'start' });
-      else window.scrollTo(0, 0);
+      else if (saved) {
+        anchorRef.current = saved.i;
+        if (saved.fs) {
+          setFullscreenFallback(true);
+          setIsFullscreen(true);
+        }
+        goTo(saved.i);
+      } else window.scrollTo(0, 0);
     });
   }, [status]);
 
@@ -480,6 +590,12 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
     }
   };
   const isOpen = (id: string) => minyanAll !== opened.has(id);
+  const heading = (section: { title: string; t?: Partial<Record<string, string>> }) => (
+    <h2 className="shacharit-h">
+      <span dir="rtl" lang="he">{section.title}</span>
+      {ui !== 'he' && section.t?.[siteLang] && <small>{section.t[siteLang]}</small>}
+    </h2>
+  );
   const toggle = (id: string) =>
     setOpened((cur) => {
       const next = new Set(cur);
@@ -502,7 +618,8 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
   }, [folded, words.length]);
   const hasMinyan = groups.some((section) => section.some((g) => g.minyan));
   const siteLang: TrLang = locale === 'ru' || locale === 'de' ? locale : 'en';
-  const translitLang: TranslitLang = view.trLang === 'uk' ? 'uk' : siteLang;
+  // the Ukrainian interface — Ukrainian transliteration (01.12.2026)
+  const translitLang: TranslitLang = view.trLang === 'uk' || ui === 'uk' ? 'uk' : siteLang;
 
   // подсветка, как в «Шнаим микра»: нажатие на слово — с него; ▶ — дальше сама, по длине слова и скорости
   const [active, setActive] = useState(-1);
@@ -696,15 +813,12 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
             <article className="shacharit-text">
               {sections.map((section, si) => (
                 <section className="shacharit-section" id={section.id} key={section.id}>
-                  {lines[si].length > 0 && (
-                    <h2 className="shacharit-h">
-                      <span dir="rtl" lang="he">{section.title}</span>
-                      {ui !== 'he' && section.t?.[siteLang] && <small>{section.t[siteLang]}</small>}
-                    </h2>
-                  )}
+                  {lines[si].length > 0 && !lines[si].some((l) => l.head) && heading(section)}
                   {groups[si].map((group) => {
                     const render = ({ line, index }: Group['items'][number], inBlock: boolean) => (
-                      <div key={index} className={`shacharit-prayer${line.sep && !(inBlock && index === group.items[0].index) ? ' sd-sep' : ''}`}>
+                      <Fragment key={index}>
+                      {line.head && lines[si].findIndex((l) => l.head) === index && heading(section)}
+                      <div className={`shacharit-prayer${line.sep && !(inBlock && index === group.items[0].index) ? ' sd-sep' : ''}`}>
                         {line.label && !(inBlock && line.label === group.minyan) && (
                           <div className="sd-bless" dir="auto">
                             {t(`siddur.p.${line.label}` as MessageKey)}
@@ -725,6 +839,7 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
                           glossLang={view.glossLang}
                         />
                       </div>
+                      </Fragment>
                     );
                     if (!group.minyan) return group.items.map((item) => render(item, false));
                     const open = isOpen(group.id);

@@ -10,6 +10,7 @@
  */
 import { addDays, hebrewParts } from './restDays';
 import { PRONS, TR_MODES, type Pron, type TrMode } from './tehillimTranslit';
+import { readJSON as read, writeJSON as write } from './storage';
 
 export const CHAPTERS = 150;
 
@@ -68,12 +69,6 @@ const WEEKLY_PORTIONS: [number, number][] = [
   [107, 119],
   [120, 150],
 ];
-
-export function weekdayPsalms(iso: string): number[] {
-  const date = new Date(`${iso}T12:00:00`);
-  const [from, to] = WEEKLY_PORTIONS[date.getDay()];
-  return Array.from({ length: to - from + 1 }, (_, i) => from + i);
-}
 
 /** день недели (1 — воскресенье … 7 — Шабат) для даты */
 export const weekdayOf = (iso: string) => new Date(`${iso}T12:00:00`).getDay() + 1;
@@ -226,49 +221,8 @@ export function tokens(verse: string): Token[] {
     .map((s) => ({ s, w: s.split('־').filter((x) => /[א-ת]/.test(x)).length }));
 }
 
-/** words per minute; null — too short to count (under 5 s) */
-export function wpm(words: number, ms: number): number | null {
-  if (ms < 5000 || words <= 0) return null;
-  return Math.round(words / (ms / 60000));
-}
-
-/** faster than this nobody reads aloud — the attempt is not counted */
-export const MAX_WPM = 400;
-
-export interface Record_ {
-  best: number;
-  last: number;
-  n: number;
-}
 export type ReadingId = number | string;
 
-const KEY = 'niflaot:reading';
-const read = <T,>(k: string, d: T): T => {
-  try {
-    return JSON.parse(localStorage.getItem(k) ?? 'null') ?? d;
-  } catch {
-    return d;
-  }
-};
-const write = (k: string, v: unknown) => {
-  try {
-    localStorage.setItem(k, JSON.stringify(v));
-  } catch {
-    /* private mode */
-  }
-};
-
-export const records = (): Record<string, Record_> => read(KEY, {});
-
-/** saves an attempt; true — a new record */
-export function saveAttempt(c: ReadingId, value: number): boolean {
-  const all = records();
-  const r = all[c];
-  const best = !r || value > r.best;
-  all[c] = { best: Math.max(value, r?.best ?? 0), last: value, n: (r?.n ?? 0) + 1 };
-  write(KEY, all);
-  return best;
-}
 
 /** what the player does: voice and highlight, the voice alone (no highlight), or the highlight alone (muted — a pace to read by) */
 export type PlayMode = 'both' | 'voice' | 'light';

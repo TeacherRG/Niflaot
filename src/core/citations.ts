@@ -20,9 +20,6 @@ export interface Cite {
   external: boolean;
 }
 
-/** `[[…]]` в тексте ответа */
-export const CITE = /\[\[([^\]\n]{2,60})\]\]/g;
-
 /** «Joshua 1:8», «Psalms 16:7-9», «I Samuel 3:1», «Genesis 12:1» → ссылка; другое (не стих) — null: показывается текстом */
 export function resolveCite(ref: string, locale: string): Cite | null {
   const m = ref.trim().match(/^(.+?)\s+(\d{1,3}):(\d{1,3})(?:\s*[-–]\s*(\d{1,3}))?$/);

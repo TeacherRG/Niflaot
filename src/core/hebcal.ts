@@ -3,7 +3,7 @@
  * no requests, no dependence on the browser's Intl Hebrew calendar. Date, weekly portion (Torah reading) and
  * astronomical sun times for a place.
  */
-import { flags, HDate, HebrewCalendar, Location, months, Sedra, Zmanim } from '@hebcal/core';
+import { flags, HDate, HebrewCalendar, Location, months, Zmanim } from '@hebcal/core';
 
 const atNoon = (iso: string) => new Date(`${iso}T12:00:00`);
 
@@ -18,10 +18,11 @@ export function hebrewDateParts(iso: string): { year: number; month: string; day
 }
 
 /** Months as hebcal names them (`getMonthName`) → the name to write after the day number, in the language of the page. */
-const MONTH_NAMES: Record<'ru' | 'en' | 'de' | 'he', Record<string, string>> = {
+const MONTH_NAMES: Record<'ru' | 'en' | 'de' | 'uk' | 'he', Record<string, string>> = {
   ru: { Nisan: 'нисана', Iyyar: 'ияра', Sivan: 'сивана', Tamuz: 'тамуза', Av: 'ава', Elul: 'элула', Tishrei: 'тишрея', Cheshvan: 'хешвана', Kislev: 'кислева', Tevet: 'тевета', "Sh'vat": 'швата', Adar: 'адара', 'Adar I': 'адара I', 'Adar II': 'адара II' },
   en: { Nisan: 'Nisan', Iyyar: 'Iyar', Sivan: 'Sivan', Tamuz: 'Tammuz', Av: 'Av', Elul: 'Elul', Tishrei: 'Tishrei', Cheshvan: 'Cheshvan', Kislev: 'Kislev', Tevet: 'Tevet', "Sh'vat": 'Shevat', Adar: 'Adar', 'Adar I': 'Adar I', 'Adar II': 'Adar II' },
   de: { Nisan: 'Nissan', Iyyar: 'Ijar', Sivan: 'Siwan', Tamuz: 'Tammus', Av: 'Aw', Elul: 'Elul', Tishrei: 'Tischri', Cheshvan: 'Cheschwan', Kislev: 'Kislew', Tevet: 'Tewet', "Sh'vat": 'Schwat', Adar: 'Adar', 'Adar I': 'Adar I', 'Adar II': 'Adar II' },
+  uk: { Nisan: 'нісана', Iyyar: 'іяра', Sivan: 'сівана', Tamuz: 'тамуза', Av: 'ава', Elul: 'елула', Tishrei: 'тішрея', Cheshvan: 'хешвана', Kislev: 'кіслева', Tevet: 'тевета', "Sh'vat": 'швата', Adar: 'адара', 'Adar I': 'адара I', 'Adar II': 'адара II' },
   he: { Nisan: 'בניסן', Iyyar: 'באייר', Sivan: 'בסיון', Tamuz: 'בתמוז', Av: 'באב', Elul: 'באלול', Tishrei: 'בתשרי', Cheshvan: 'בחשוון', Kislev: 'בכסלו', Tevet: 'בטבת', "Sh'vat": 'בשבט', Adar: 'באדר', 'Adar I': 'באדר א׳', 'Adar II': 'באדר ב׳' },
 };
 
@@ -33,17 +34,6 @@ export function hebrewDayMonth(iso: string, lang: string): { day: number; month:
   const p = hebrewDateParts(iso);
   const names = MONTH_NAMES[(lang in MONTH_NAMES ? lang : 'en') as keyof typeof MONTH_NAMES];
   return { day: p.day, month: names[p.month] ?? p.month, year: p.year };
-}
-
-/**
- * Weekly portion read on the Shabbat on or after `iso` (hebcal English names, e.g. «Vayera», «Vayakhel-Pekudei»
- * as two entries); null when that Shabbat is a festival with its own reading. `il` — Israel schedule.
- */
-export function parshaOfShabbat(iso: string, il = false): string[] | null {
-  const day = new HDate(atNoon(iso));
-  const sat = day.onOrAfter(6);
-  const r = new Sedra(sat.getFullYear(), il).lookup(sat);
-  return r.chag ? null : r.parsha;
 }
 
 /** Sunrise and sunset (the sun's centre at the horizon, with refraction) on a calendar day for a place; null where the sun does not rise or set. */
