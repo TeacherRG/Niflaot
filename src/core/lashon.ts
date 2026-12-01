@@ -468,7 +468,7 @@ function formsDrill(unit: Unit, level: number): Exercise[] {
   let k = level >= 3 ? 1 : 0;
   for (const it of shuffle(unit.items)) out.push(kinds[k++ % kinds.length](it) ?? pick(it, unit, 'tr'));
   // a unit of three prefixes (מ כ ש) — round again until the lesson is long enough
-  for (let round = 0; round < 3 && out.length < 10; round++)
+  for (let round = 0; round < 5 && out.length < 10; round++)
     for (const it of shuffle(unit.items)) {
       if (out.length >= 10) break;
       out.push(kinds[k++ % kinds.length](it) ?? pick(it, unit, 'tr'));
@@ -602,9 +602,9 @@ function drill(unit: Unit, level: number): Exercise[] {
  */
 export const TEXT_BUILD = 12;
 function textDrill(unit: Unit, level: number): Exercise[] {
-  const out: (Exercise | null)[] = [];
   const items = level <= 1 ? unit.items : shuffle(unit.items);
-  for (const it of items) {
+  const verse = (it: Item): Exercise[] => {
+    const out: (Exercise | null)[] = [];
     if (level <= 1) out.push({ t: 'intro', item: it });
     out.push(pick(it, unit, 'tr'));
     const ws = it.verse?.words ?? [];
@@ -612,8 +612,29 @@ function textDrill(unit: Unit, level: number): Exercise[] {
       const extra = shuffle(unit.pool.filter((x) => x.key !== it.key && !x.name).flatMap((x) => x.verse?.words ?? []).filter((w) => !ws.includes(w))).slice(0, ws.length > 6 ? 1 : 2);
       out.push({ t: 'build', item: it, words: true, answer: ws, tiles: shuffle([...ws, ...new Set(extra)]), verse: it.verse });
     }
+    return out.filter((x): x is Exercise => !!x);
+  };
+  const out = items.map(verse);
+  // «Что значит это слово?» — the words of the lesson's verses with their meaning here, until the lesson is long enough
+  // (a prayer of one line — Модэ ани — is short); the Name — never
+  const words = items.flatMap((it) =>
+    (it.gloss ?? [])
+      .filter(([he, tr]) => tr && !/יי|יהוה/.test(he.replace(/[\u0591-\u05C7]/g, '')))
+      .map(([he, tr]): Item => ({ key: `tg:${he}`, he, tr })),
+  );
+  const pool = words.filter((w, i) => words.findIndex((x) => core(x.tr) === core(w.tr) || x.he === w.he) === i);
+  const want = level <= 1 ? 6 : 8;
+  const flat = out.flat();
+  const asked: Exercise[] = [];
+  for (const w of shuffle(pool)) {
+    if (flat.length + asked.length >= Math.max(want, Math.min(20, flat.length + 3))) break;
+    const x = pick(w, { ...unit, items: [], pool, seen: undefined, track: 'words' }, 'tr');
+    if (x) asked.push(x);
   }
-  return out.filter((x): x is Exercise => !!x);
+  // the word questions after the verse they come from: spread over the lesson
+  const res: Exercise[] = [];
+  out.forEach((ex, k) => res.push(...ex, ...asked.filter((_, j) => j % out.length === k)));
+  return res.slice(0, 20);
 }
 
 /** the longest run of words in the same order (not necessarily side by side) */
