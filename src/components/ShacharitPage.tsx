@@ -7,6 +7,7 @@ import { GLOSS, glossFor, glossWord, hasGloss, normalizeGlossWord } from '../cor
 import { markStudied } from '../core/habit';
 import type { Prayer } from '../core/siddur';
 import { todaysConds } from '../core/siddurDay';
+import { findWord, loadSiddurAudio, textPos, tracksOf, wordAt, type SiddurAudio } from '../core/siddurAudio';
 import { useI18n } from '../i18n';
 import type { MessageKey } from '../i18n/locales/ru';
 import { Colophon } from './Colophon';
@@ -57,6 +58,8 @@ interface Word {
   notes?: string[];
   /** первое слово благословения Амиды — с большой первой буквой */
   big?: boolean;
+  /** место в тексте выгрузки: раздел, строка, номер слова в строке (и скрытые вставки считаются) — `textPos`; по нему — записи (audio.json) */
+  pos: number;
 }
 interface Line {
   lead: string;
@@ -90,9 +93,10 @@ type Shown = ReadonlySet<string> | null;
 /** Строки на слова; начало строки и фразы (после «:» и «.») — с большой буквы в транслите. Вставки не на сегодня — пропускаются. */
 function splitLines(sections: ShacharitText['sections'], shown: Shown): Line[][] {
   let n = 0;
-  return sections.map((section) =>
+  return sections.map((section, si) =>
     section.lines
-      .map((text): Line => {
+      .map((text, li): Line => {
+        let ti = 0;
         const stack: boolean[] = [];
         const visible = () => stack.every(Boolean);
         const words: Word[] = [];
@@ -123,12 +127,13 @@ function splitLines(sections: ShacharitText['sections'], shown: Shown): Line[][]
                 if (name && !words.length) label = name[1];
               } else pending.push(m[3]);
             }
-          } else if (visible()) {
+          } else if (!visible()) ti++;
+          else {
             const prev = words.at(-1);
             if (prev) start = /[:.]/.test(prev.gap);
             // «׃» (соф пасук) — не часть слова, а конец стиха: «:» в иврите, точка в транслите и переводе
             const sof = m[0].endsWith('׃');
-            words.push({ i: n++, he: sof ? m[0].slice(0, -1) : m[0], gap: sof ? ':' : '', start: start || big, ...(pending.length ? { notes: pending } : {}), ...(big ? { big } : {}) });
+            words.push({ i: n++, pos: textPos(si, li, ti++), he: sof ? m[0].slice(0, -1) : m[0], gap: sof ? ':' : '', start: start || big, ...(pending.length ? { notes: pending } : {}), ...(big ? { big } : {}) });
             pending = [];
             big = false;
           }
@@ -507,8 +512,80 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
   const remainingMs = useRef<number | null>(null);
   const deadline = useRef(0);
   const total = words.length;
+  // записи thetalkingsiddur.com (src/core/siddurAudio.ts): ▶ — голос, подсветка идёт за ним; «Только подсветка» — запись без звука;
+  // «Только голос» — без подсветки. Части миньяна в записях нет — их слова пропускаются.
+  const [audioData, setAudioData] = useState<SiddurAudio | null>(null);
   useEffect(() => {
-    if (hl !== 'playing' || active < 0) return;
+    let alive = true;
+    void loadSiddurAudio().then((x) => alive && setAudioData(x));
+    return () => {
+      alive = false;
+    };
+  }, []);
+  const minyanWords = useMemo(() => new Set(lines.flat().filter((l) => l.minyan).flatMap((l) => l.words.map((w) => w.i))), [lines]);
+  const tracks = useMemo(() => (audioData ? tracksOf(audioData, prayer, words, (i) => minyanWords.has(i)) : []), [audioData, prayer, words, minyanWords]);
+  const withAudio = tracks.length > 0;
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const trackRef = useRef(0);
+  const audioEl = () => (audioRef.current ??= new Audio());
+  const startTrack = useCallback(
+    (k: number, time: number) => {
+      const audio = audioEl();
+      const tr = tracks[k];
+      trackRef.current = k;
+      if (!audio.src.endsWith(tr.src.split('/').pop()!)) audio.src = tr.src;
+      const seek = () => {
+        audio.currentTime = time;
+      };
+      if (audio.readyState >= 1) seek();
+      else audio.addEventListener('loadedmetadata', seek, { once: true });
+      audio.playbackRate = rate;
+      audio.muted = view.play === 'light';
+      setActive(wordAt(tr, time));
+      setHl('playing');
+      // смена записи прерывает прошлый play() (AbortError) — это не ошибка
+      audio.play().catch((e: unknown) => {
+        if ((e as { name?: string })?.name !== 'AbortError') setHl('paused');
+      });
+    },
+    [tracks, rate, view.play],
+  );
+  useEffect(() => {
+    if (audioRef.current) audioRef.current.playbackRate = rate;
+  }, [rate]);
+  useEffect(() => {
+    if (audioRef.current) audioRef.current.muted = view.play === 'light';
+  }, [view.play]);
+  useEffect(() => () => audioRef.current?.pause(), []);
+  useEffect(() => {
+    if (!withAudio || hl !== 'playing') return;
+    const audio = audioEl();
+    let frame = 0;
+    const tick = () => {
+      const tr = tracks[trackRef.current];
+      if (tr) {
+        const w = wordAt(tr, audio.currentTime);
+        setActive((cur) => (cur === w ? cur : w));
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    const ended = () => {
+      const next = trackRef.current + 1;
+      if (next < tracks.length) startTrack(next, 0);
+      else {
+        setHl('stopped');
+        markStudied();
+      }
+    };
+    audio.addEventListener('ended', ended);
+    frame = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(frame);
+      audio.removeEventListener('ended', ended);
+    };
+  }, [withAudio, hl, tracks, startTrack]);
+  useEffect(() => {
+    if (hl !== 'playing' || active < 0 || withAudio) return;
     const letters = (words[active]?.he ?? '').replace(/[^א-ת]/g, '').length;
     const duration = remainingMs.current ?? (220 + Math.max(1, letters) * 90) / rate;
     remainingMs.current = null;
@@ -523,7 +600,7 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
       setActive(next);
     }, duration);
     return () => window.clearTimeout(timer);
-  }, [active, hl, rate, total, words, nextShown]);
+  }, [active, hl, rate, total, words, nextShown, withAudio]);
   useEffect(() => {
     if (active < 0) return;
     document.querySelector(`.shacharit-text [data-i="${active}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' });
@@ -533,10 +610,25 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
       remainingMs.current = null;
       setActive(i);
       if (i === total - 1) markStudied();
+      if (withAudio && hl === 'playing') {
+        const at = findWord(tracks, i);
+        if (at) startTrack(at.track, at.time);
+      }
     },
-    [total],
+    [total, withAudio, hl, tracks, startTrack],
   );
   const play = () => {
+    if (withAudio) {
+      if (hl === 'playing') {
+        audioEl().pause();
+        setHl('paused');
+        return;
+      }
+      const from = active >= 0 && active < total - 1 ? active : nextShown(0);
+      const at = findWord(tracks, from) ?? { track: 0, time: 0 };
+      startTrack(at.track, at.time);
+      return;
+    }
     if (hl === 'playing') {
       remainingMs.current = Math.max(0, deadline.current - Date.now());
       setHl('paused');
@@ -547,11 +639,16 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
     setHl('playing');
   };
   const stop = () => {
+    audioRef.current?.pause();
     remainingMs.current = null;
     setHl('stopped');
     setActive(-1);
   };
-  const hlLabel = t(hl === 'playing' ? 'shn.pauseHighlight' : hl === 'paused' ? 'shn.resumeHighlight' : 'shn.startHighlight');
+  const hlLabel = withAudio
+    ? t(hl === 'playing' ? 'reading.pause' : hl === 'paused' ? 'reading.resume' : 'siddur.listen')
+    : t(hl === 'playing' ? 'shn.pauseHighlight' : hl === 'paused' ? 'shn.resumeHighlight' : 'shn.startHighlight');
+  // «Только голос» — без подсветки
+  const shownActive = withAudio && view.play === 'voice' && hl !== 'stopped' ? -1 : active;
   const setV = (next: View) => {
     setView(next);
     saveView(next);
@@ -572,7 +669,7 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
             <ReadingSettings
               view={view}
               setV={setV}
-              audio={false}
+              audio={withAudio}
               living={false}
               layout
               siddur={{
@@ -620,8 +717,8 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
                           pron={view.pron}
                           taamim={view.taamim}
                           dir={view.trDir}
-                          active={active >= line.first && active <= line.last ? active : -1}
-                          past={active > line.last}
+                          active={shownActive >= line.first && shownActive <= line.last ? shownActive : -1}
+                          past={shownActive > line.last}
                           onTap={onTap}
                           translate={!!glossFor(view.glossLang, prayer, section.key)}
                           glossary={glossaries[glossFor(view.glossLang, prayer, section.key)?.url ?? ''] ?? EMPTY}
@@ -688,6 +785,12 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
                   {rate}×
                 </button>
               </div>
+            )}
+            {withAudio && (
+              <p className="shacharit-credit">
+                {t('siddur.audioCredit')}{' '}
+                <a href="https://thetalkingsiddur.com/" target="_blank" rel="noopener noreferrer">The Talking Siddur</a>
+              </p>
             )}
             <p className="shacharit-credit">
               {t('reading.shacharitSource', { source: data.version })}{' '}

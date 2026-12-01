@@ -240,6 +240,9 @@ for (const prayer of PRAYERS) {
       for (const w of line.match(SIDDUR_WORD) ?? []) {
         siddurWords++;
         if (!/[\u05B0-\u05BC\u05C7]/.test(w) && !['י״ה', 'בו״ה'].includes(w)) errors.push(`${prayer}, ${sec.title}: слово без огласовок (пояснение?): ${w}`);
+        // патах гнува: ח / ע на конце после цере, холама, хирика, шурука — с патахом (לַמְנַצֵּחַ, שׁוֹמֵעַ); владелец, 30.11.2026
+        if (/[\u05B4\u05B5\u05B9\u05BB]\u05BC?\u05BD?[\u05D7\u05E2]$|[וי]\u05BC?\u05B9?\u05BD?[\u05D7\u05E2]$/.test(w.normalize('NFC').replace(/[\u0591-\u05AF]/g, '').replace(/׃$/, '')) && /[\u05B4\u05B5\u05B9\u05BB\u05BC]/.test(w.slice(-3)))
+          errors.push(`${prayer}, ${sec.title}: нет патаха гнува: ${w}`);
         for (const lang of TR_LANGS)
           for (const pron of ['ash', 'sef'] as const) {
             const t = translitSiddurToken(w, lang, pron);
@@ -270,6 +273,29 @@ const sefSample: [string, string, 'ash' | 'sef'][] = [
   ['הַלְלוּיָהּ', 'ґалэлуя', 'sef'], ['רוּחַ', 'руах', 'sef'],
 ];
 for (const [w, want, pron] of sefSample) if (translitSiddurToken(w, 'ru', pron) !== want) errors.push(`транслит ${pron}: ${w} — «${translitSiddurToken(w, 'ru', pron)}», нужно «${want}»`);
+
+// сидур со звуком (scripts/siddur-audio.py → public/reading/siddur/audio.json): у каждой записи — файл, начало — настоящее слово текста,
+// конец — после начала, записи молитвы — по порядку текста
+{
+  const audio = JSON.parse(readFileSync(new URL('../public/reading/siddur/audio.json', import.meta.url), 'utf8')) as {
+    base: string; files: Record<string, string>; prayers: Record<string, { id: string; d: number; a: number[]; e: number[] | null; p: number[][] }[]>;
+  };
+  const W = /⟦[^⟧]*⟧|[\u05D0-\u05EA\uFB1D-\uFB4F][\u05D0-\u05EA\u05BE\uFB1D-\uFB4F\u0591-\u05C7\u05F0-\u05F4'"]*/gu;
+  const at = (x: number[]) => x[0] * 1e7 + x[1] * 1e4 + x[2];
+  for (const [prayer, recs] of Object.entries(audio.prayers)) {
+    const t = JSON.parse(readFileSync(new URL(`../public/reading/siddur/${prayer}-he.json`, import.meta.url), 'utf8')) as { sections: { lines: string[] }[] };
+    let prev = -1;
+    for (const r of recs) {
+      if (!audio.files[r.id]) errors.push(`audio.json ${prayer}: нет файла ${r.id}`);
+      const words = (t.sections[r.a[0]]?.lines[r.a[1]]?.match(W) ?? []).filter((x) => !x.startsWith('⟦'));
+      if (!words[r.a[2]]) errors.push(`audio.json ${prayer}: начало записи ${r.id} — не слово текста (${r.a})`);
+      if (r.e && at(r.e) <= at(r.a)) errors.push(`audio.json ${prayer}: запись ${r.id} кончается раньше начала`);
+      if (at(r.a) <= prev) errors.push(`audio.json ${prayer}: запись ${r.id} не по порядку`);
+      prev = at(r.a);
+      if (!(r.d > 0) || r.p.some(([a, b]) => !(b > a) || b > r.d + 0.1)) errors.push(`audio.json ${prayer}: запись ${r.id} — длина или паузы`);
+    }
+  }
+}
 
 // пословный перевод сидура (`src/core/siddurGloss.ts`, немецкий и украинский): у каждого слова разделов с переводом — значение, Имена — G-tt / Б-г
 let glossed = 0;
