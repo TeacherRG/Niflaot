@@ -6,7 +6,7 @@
  * только с теми, что ещё не встречались: ни в курсе, ни в «Моих словах» (взрослые: слово в колоде, `inDeck`), ни в «Словах
  * Торы» (дети: у слова есть запись игры) — `known` на странице; знакомые слова идут в повторения и экзамен.
  * потом два «Повторения» вперемешку: перевод, наоборот, пары, собери из букв, порядок слов фразы, пропущенная буква,
- * число / звучание буквы, у взрослых во втором — корень. Урок — 10–15 заданий; ошибку задание повторяется в конце (один раз).
+ * звучание буквы (без гематрии — владелец, 30.11.2026), у взрослых во втором — корень. Урок — 10–15 заданий; ошибку задание повторяется в конце (один раз).
  * За урок — 10 очков опыта, без ошибок — 15; цель дня — `GOAL` очков. Юнит открыт, если в предыдущем юните той же
  * части не осталось новых (первый юнит части — всегда) — или сдан его «Экзамен» (`makeExam`: весь юнит сразу,
  * не больше `EXAM_LIVES` ошибок; сдан — юнит пройден целиком).
@@ -31,7 +31,7 @@ import { ALEPH_BET, FINAL_FORMS, FINALS, LOOKALIKES, letterName, letterSound } f
 import { markStudied } from './habit';
 import { earn } from './coins';
 import { localToday } from './tanakh';
-import { syllables, TRANSLIT_WORDS, wordTranslit } from './lashonRead';
+import { letterSyllable, syllables, TRANSLIT_WORDS, wordTranslit } from './lashonRead';
 import { carriers, type PForm, type PVerse } from './lashonForms';
 import { LASHON_EVENT as EVENT, dayNo, readCourse, remember, writeCourse, type Answers, type CourseStore } from './lashonStore';
 
@@ -146,6 +146,11 @@ export interface Unit {
   pool: Item[];
   /** дети: все короткие стихи Торы главы — и те, где нет слова колоды (для «Составьте стих» без подсказки) */
   verses?: Verse[];
+  /**
+   * уже показанное ученику (карточки этого урока и всё встреченное раньше): неверные варианты ответа — только отсюда
+   * (замечание методиста, владелец, 30.11.2026: «незнакомые буквы и слова в вариантах — лишняя нагрузка»); нет — из всего юнита
+   */
+  seen?: Set<string>;
   /** «Повторение»: эти — первыми (трудные и давно не встречавшиеся, `dueItems`) */
   focus?: Item[];
   /** взрослые: часть пути — 1 частые слова (1–1000), 2 более редкие (1001–1500), 3 редкие (1501–2000), 4 очень редкие (2001–2500), 5 самые редкие из частых (2501–3000); первый юнит части открыт сразу */
@@ -173,7 +178,10 @@ const shuffle = <T,>(xs: T[]) => {
 
 /** two units: א–כ and ל–ת with the final forms; a lesson — 5–6 new letters */
 const ABC_UNITS = [[...'אבגדהוזחטיכ'], [...'למנסעפצקרשת', ...FINAL_FORMS]];
-const letterItem = (c: string, locale: Locale): Item => ({ key: c, he: c, tr: letterName(c, locale), value: VALUES[c], sound: letterSound(c, locale) });
+const letterItem = (c: string, locale: Locale): Item => {
+  const syl = letterSyllable(c, locale);
+  return { key: c, he: c, tr: letterName(c, locale), value: VALUES[c], sound: letterSound(c, locale), ...(syl ? { examples: syl } : {}) };
+};
 
 export function abcUnits(locale: Locale): Unit[] {
   const all = [...ALEPH_BET, ...FINAL_FORMS].map((c) => letterItem(c, locale));
@@ -325,7 +333,8 @@ function pick(item: Item, unit: Unit, ask: Ask): Exercise | null {
   const candidates = ask === 'look'
     ? shuffle(unit.pool).filter((w) => w.key !== item.key && label(w, ask) !== lbl).sort((a, b) => visualSimilarity(item.he, b.he) - visualSimilarity(item.he, a.he))
     : [...shuffle(near), ...shuffle(unit.items), ...shuffle(unit.pool)];
-  for (const w of candidates) {
+  const known = unit.seen;
+  for (const w of known ? candidates.filter((c) => known.has(c.key)) : candidates) {
     if (others.length === 3) break;
     if (w.key === item.key || label(w, ask) === lbl || others.some((o) => o.key === w.key || label(o, ask) === label(w, ask))) continue;
     if (unit.track === 'words' && (alike(w, item) || others.some((o) => alike(o, w)))) continue;
@@ -333,7 +342,8 @@ function pick(item: Item, unit: Unit, ask: Ask): Exercise | null {
     if (unit.track === 'read' && (core(w.tr) === core(item.tr) || others.some((o) => core(o.tr) === core(w.tr)))) continue;
     others.push(w);
   }
-  return others.length === 3 ? { t: 'pick', item, ask, options: shuffle([item, ...others]) } : null;
+  // from the shown only: two options at least (the first cards of the first lesson); else — four, as always
+  return others.length === 3 || (known && others.length >= 1) ? { t: 'pick', item, ask, options: shuffle([item, ...others]) } : null;
 }
 
 function match(unit: Unit): Exercise | null {
@@ -416,8 +426,9 @@ const formOf = (item: Item) => (item.forms?.length ? shuffle(item.forms)[0] : un
 function prefixEx(item: Item, unit: Unit): Exercise | null {
   const form = formOf(item);
   if (!form) return null;
-  const others = shuffle(unit.pool.filter((x) => x.key !== item.key && core(x.tr) !== core(item.tr))).slice(0, 3);
-  return others.length === 3 ? { t: 'prefix', item, form, options: shuffle([item, ...others]) } : null;
+  const known = unit.seen;
+  const others = shuffle(unit.pool.filter((x) => x.key !== item.key && core(x.tr) !== core(item.tr) && (!known || known.has(x.key)))).slice(0, 3);
+  return others.length === 3 || (known && others.length >= 1) ? { t: 'prefix', item, form, options: shuffle([item, ...others]) } : null;
 }
 
 /** «Формы»: which word is this form without its prefix — four bases (other words, or the same base with another prefix taken off) */
@@ -434,7 +445,11 @@ function baseEx(item: Item, unit: Unit): Exercise | null {
 function formsDrill(unit: Unit, level: number): Exercise[] {
   const out: (Exercise | null)[] = [];
   if (level <= 1) {
-    unit.items.forEach((it) => out.push({ t: 'intro', item: it }, prefixEx(it, unit) ?? pick(it, unit, 'tr'), baseEx(it, unit)));
+    const seen = unit.seen && new Set(unit.seen);
+    unit.items.forEach((it) => {
+      const u = seen ? { ...unit, seen: new Set(seen.add(it.key)) } : unit;
+      out.push({ t: 'intro', item: it }, prefixEx(it, u) ?? pick(it, u, 'tr'), baseEx(it, u));
+    });
     out.push(match(unit));
     for (const it of shuffle(unit.items).slice(0, 2)) out.push(findPrefix(it, unit));
     return out.filter((x): x is Exercise => !!x);
@@ -466,23 +481,27 @@ export function nextPart(unit: Unit, s: CourseStore, known: Known): Item[] {
  * items met before. Without — «Повторение»: 6 items of the whole unit mixed with every kind of exercise (`hard` — the
  * second one, and a finished unit played again).
  */
-export function makeLesson(unit: Unit, part: Item[] | null, hard = false, warm: Item[] = []): Exercise[] {
-  return [...warmUp(unit, warm), ...lessonBody(unit, part, hard)];
+export function makeLesson(unit: Unit, part: Item[] | null, hard = false, warm: Item[] = [], met?: Known): Exercise[] {
+  // `met` — what the learner has met: the wrong options come only from it and from this lesson's cards
+  const u = met ? { ...unit, seen: new Set([...unit.pool, ...unit.items, ...warm].filter((x) => met(x.key)).map((x) => x.key)) } : unit;
+  return [...warmUp(u, warm), ...lessonBody(u, part, hard)];
 }
 function lessonBody(unit: Unit, part: Item[] | null, hard: boolean): Exercise[] {
   if (part?.length) {
     const ex = drill({ ...unit, items: part }, 1);
     // one verse with a new word — unless the lesson is already long (a short remainder joined it)
-    const before = shuffle(unit.items.filter((it) => !part.includes(it))).slice(0, 2);
+    // the earlier lessons of the unit only (the parts go in the unit's order) — never a letter / word still to come
+    const before = shuffle(unit.items.slice(0, Math.max(0, unit.items.indexOf(part[0])))).slice(0, 2);
+    const shown = unit.seen && { ...unit, seen: new Set([...unit.seen, ...part.map((x) => x.key), ...before.map((x) => x.key)]) };
     before.forEach((it, i) => {
-      const x = ex.length < 20 ? pick(it, unit, i ? 'he' : 'tr') : null;
+      const x = ex.length < 20 ? pick(it, shown || unit, i ? 'he' : 'tr') : null;
       if (x) ex.splice(ex.length - 1, 0, x);
     });
     return ex;
   }
   // the review: the weakest and the longest not seen of the unit first (`focus`), then the rest
   const items = (unit.focus?.length ? [...unit.focus, ...shuffle(unit.items.filter((x) => !unit.focus!.includes(x)))] : shuffle(unit.items)).slice(0, 6);
-  return drill({ ...unit, items }, hard ? 3 : 2);
+  return drill({ ...unit, items, ...(unit.seen ? { seen: new Set([...unit.seen, ...unit.items.map((x) => x.key)]) } : {}) }, hard ? 3 : 2);
 }
 
 /**
@@ -516,12 +535,18 @@ function drill(unit: Unit, level: number): Exercise[] {
   // reading: the vowel points (nk), the syllables (sy), the words read by syllables (rw)
   const kind = unit.track === 'read' ? unit.items[0]?.key.slice(0, 2) : '';
   if (level <= 1) {
+    // the cards shown so far join the options' pool one by one
+    const seen = unit.seen && new Set(unit.seen);
+    const base = unit;
     items.forEach((it, i) => {
-      out.push({ t: 'intro', item: it }, pick(it, unit, 'tr'));
+      if (seen) (seen.add(it.key), (unit = { ...base, seen: new Set(seen) }));
+      // syllables: two letters a lesson (10 cards) — a question after every second card, else the lesson is too long
+      out.push({ t: 'intro', item: it }, kind === 'sy' && i % 2 === 0 ? null : pick(it, unit, 'tr'));
       // the card shows the dictionary form, the verse — the word as it stands there: find it (owner, 28.11.2026)
       if (!abc) out.push(find(it));
       if (kind === 'rw' && i % 2) out.push(build(it, unit));
-      if (i === 2) out.push(match(unit));
+      // the pairs — of the cards already shown, not of the ones still to come
+      if (i === 2) out.push(match({ ...unit, items: items.slice(0, i + 1) }));
       // One gentle word-recognition question replaces the former verse-order puzzle.
       if (!abc && i === items.length - 1) out.push(pick(it, unit, 'look'));
     });
@@ -537,7 +562,7 @@ function drill(unit: Unit, level: number): Exercise[] {
         : kind === 'rw'
           ? [(it) => pick(it, unit, 'tr'), (it) => build(it, unit), (it) => pick(it, unit, 'he')]
           : abc
-    ? [(it) => pick(it, unit, 'tr'), (it) => pick(it, unit, 'he'), (it) => pick(it, unit, 'value'), (it) => pick(it, unit, 'sound')]
+    ? [(it) => pick(it, unit, 'tr'), (it) => pick(it, unit, 'he'), (it) => pick(it, unit, 'sound')]
     : [
         (it) => pick(it, unit, 'tr'),
         (it) => pick(it, unit, 'he'),

@@ -42,6 +42,8 @@ const STYLE: Record<string, string> = {
   ru: 'Прочитай вслух по-русски, спокойно и тепло:',
   en: 'Read aloud in English, calmly and warmly:',
   de: 'Lies auf Deutsch vor, ruhig und warm:',
+  // «Святой язык» (src/core/heSpeech.ts): буквы, слоги, слова — израильское произношение, как написано с огласовками
+  he: 'Read aloud in Hebrew, Israeli pronunciation, slowly and clearly, exactly as written with the vowel points:',
 };
 // 3: the parts recorded by a fallback model when the quota ran out (they clicked) are recorded anew
 // 4: a part is recorded in pieces of ≤ MAX_TAKE (≈ 40 s): whole parts (≈ 1.5 min) clicked after the first minute
@@ -61,7 +63,7 @@ export async function ttsRoute(
   headers: Record<string, string>,
   mayGenerate: () => Promise<boolean>,
 ): Promise<Response> {
-  const m = path.match(/^\/(ru|en|de)\/([a-z0-9-]{1,64})\/([0-9a-f]{16})\.(wav|mp3)$/);
+  const m = path.match(/^\/(ru|en|de|he)\/([a-z0-9-]{1,64})\/([0-9a-f]{16})\.(wav|mp3)$/);
   if (!m) return new Response('Not found', { status: 404, headers });
   if (req.method !== 'GET') return new Response('Method not allowed', { status: 405, headers: { ...headers, Allow: 'GET' } });
   if (!env.GEMINI_API_KEY) return new Response('off', { status: 503, headers });
