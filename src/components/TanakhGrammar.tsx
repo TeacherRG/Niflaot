@@ -78,7 +78,18 @@ export function TanakhGrammar({ verses, date, section, parse, tr }: { verses: Da
                   const num = typeof code === 'string' ? code.split('|')[1] ?? '' : '';
                   const entry = byId.get(num);
                   const name = num === 'n';
-                  const holy = num === 'H';
+                  // Имена (замечания раввина, 01.12.2026): ה׳ и Адни — без грамматического разбора, как «мои господа» Имя не разбирают;
+                  // у אֱלֹהִים, אֵל, אֱלוֹהַּ, שַׁדַּי и צְבָאוֹת в «ה׳ צב-אות» — пояснение
+                  const holy = num === 'H' || num === '136';
+                  const prevCode = n > 0 ? codes[n - 1] : 0;
+                  const prevNum = typeof prevCode === 'string' ? prevCode.split('|')[1] ?? '' : '';
+                  const note =
+                    num === 'H' ? 'gr.noteTetra'
+                    : num === '136' ? 'gr.noteAdni'
+                    : num === '430' ? 'gr.noteElokim'
+                    : num === '410' || num === '433' || num === '7706' ? 'gr.noteEl'
+                    : num === '6635' && (prevNum === 'H' || prevNum === '430') ? 'gr.noteTzvaot'
+                    : null;
                   // кетив (без огласовок, за ним — кри в скобках) и кри: что пишется и что читается
                   const qere = w.startsWith('[') || (n > 0 && words[n - 1].startsWith('[') && !words[n - 1].endsWith(']'));
                   const ketiv = !qere && !/[\u05B0-\u05BB]/.test(w) && (words[n + 1] ?? '').startsWith('[');
@@ -89,7 +100,7 @@ export function TanakhGrammar({ verses, date, section, parse, tr }: { verses: Da
                         {(qere || ketiv) && <small className="gr-kq">{t(qere ? 'gr.qere' : 'gr.ketiv')}</small>}
                       </td>
                       <td>
-                        {holy ? (
+                        {num === 'H' ? (
                           <span className="gr-muted">{t('gr.holy')}</span>
                         ) : name ? (
                           <span className="gr-muted">{t('gr.name')}</span>
@@ -124,7 +135,17 @@ export function TanakhGrammar({ verses, date, section, parse, tr }: { verses: Da
                       </td>
                       <td className="gr-an">
                         {holy ? (
-                          <span className="gr-muted">{t('gr.holy')}</span>
+                          <>
+                            {a?.prefixes.map((p, k) => (
+                              <span key={k} className="gr-chip">
+                                <span className="he" lang="he">
+                                  {p.he}
+                                </span>{' '}
+                                {p.t}
+                              </span>
+                            ))}
+                            <b>{t('gr.holy')}</b>
+                          </>
                         ) : a ? (
                           <>
                             {a.prefixes.map((p, k) => (
@@ -151,6 +172,7 @@ export function TanakhGrammar({ verses, date, section, parse, tr }: { verses: Da
                         ) : (
                           <span className="gr-muted">—</span>
                         )}
+                        {note && <small className="gr-note">{t(note)}</small>}
                       </td>
                     </tr>
                   );
