@@ -2570,6 +2570,17 @@ body:has(.a-home){background:var(--plain)}
 .a-tile::after{content:"→";position:absolute;right:20px;bottom:14px;font-size:22px;line-height:1;opacity:.75;transition:transform .15s,opacity .15s}
 .a-tile:hover::after{transform:translateX(3px);opacity:1}
 .a-reading{background:var(--gold-deep)}
+/* «Святое чтение»: вся плитка ведёт в Теґилим, кнопка «Сидур» — поверх */
+.a-tile-main{color:inherit;text-decoration:none}
+.a-tile-main::before{content:"";position:absolute;inset:0;z-index:0}
+.a-tile:has(.a-tile-main:hover) .a-tile-t{text-decoration:underline;text-underline-offset:4px}
+.a-tile-main:focus-visible{outline:none}
+.a-tile:has(.a-tile-main:focus-visible){outline:3px solid #fff;outline-offset:2px}
+.a-tile-sub{position:relative;z-index:1;align-self:flex-start;margin-top:6px;display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;
+  background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);color:#fff;font-weight:700;font-size:14px;text-decoration:none}
+.a-tile-sub:hover,.a-tile-sub:focus-visible{background:rgba(255,255,255,.3)}
+.a-tile-sub::after{content:"→"}
+@media (max-width:640px){.a-tile-sub{font-size:12.5px;padding:4px 10px;gap:5px;margin-top:4px}.a-tile-sub .he{display:none}}
 .a-tile-k{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.9;overflow-wrap:anywhere;hyphens:auto}
 .a-tile-t{font-family:var(--f-display);font-weight:700;font-size:clamp(26px,4.2vh,34px);line-height:1.05}
 .a-tile-he{align-self:flex-start;font-size:clamp(18px,3vh,24px);opacity:.95}

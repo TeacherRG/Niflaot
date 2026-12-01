@@ -643,6 +643,8 @@ const en: Messages = {
   'home.riddle': "riddle {n} of {total}",
   'home.week': "This week’s portion",
   'home.todayParsha': "Today",
+  'home.tehillimT': "Tehillim",
+  'home.siddurT': "Siddur",
   'home.readingK': "Reading",
   'home.gematria': "Gematria",
   'home.tickerChoose': "What runs in the feed",
