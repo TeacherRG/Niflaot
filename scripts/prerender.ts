@@ -29,7 +29,7 @@ import { execFileSync } from 'node:child_process';
 import { NIGUNIM, NIGUN_PUBLIC } from '../src/nigun';
 import { torahWords } from '../src/core/torahWords';
 import { LESSONS, LESSON_GROUPS, type Lesson } from '../src/lessons';
-import { abcUnits, startUnits, tanakhUnits, type Item } from '../src/core/lashon';
+import { abcUnits, tanakhUnits, type Item } from '../src/core/lashon';
 import { readWordUnits, syllableUnits, vowelUnits } from '../src/core/lashonRead';
 import { lashonSlug, sayOf } from '../src/core/heSpeech';
 import { alefBet } from '../src/core/alefBet';
@@ -1620,7 +1620,6 @@ for (const l of LESSONS)
     ...vowelUnits('ru'),
     ...syllableUnits('ru'),
     ...readWordUnits(dict, 'ru'),
-    ...startUnits('ru', dict),
     ...tanakhUnits(dict),
   ].flatMap((u) => u.items);
   for (const w of torahWords(LESSONS, 'ru')) items.push({ key: w.key, he: w.he, tr: w.tr });

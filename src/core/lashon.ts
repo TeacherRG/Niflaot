@@ -31,7 +31,7 @@ import { ALEPH_BET, FINAL_FORMS, FINALS, LOOKALIKES, letterName, letterSound } f
 import { markStudied } from './habit';
 import { earn } from './coins';
 import { localToday } from './tanakh';
-import { letterSyllable, startSyllables, startWords, syllables, vowelItems, START, SY_SIZE, TRANSLIT_WORDS, wordTranslit } from './lashonRead';
+import { letterSyllable, syllables, TRANSLIT_WORDS, wordTranslit } from './lashonRead';
 import { carriers, type PForm, type PVerse } from './lashonForms';
 import { LASHON_EVENT as EVENT, dayNo, readCourse, remember, writeCourse, type Answers, type CourseStore } from './lashonStore';
 
@@ -155,11 +155,6 @@ export interface Unit {
   focus?: Item[];
   /** взрослые: часть пути — 1 частые слова (1–1000), 2 более редкие (1001–1500), 3 редкие (1501–2000), 4 очень редкие (2001–2500), 5 самые редкие из частых (2501–3000); первый юнит части открыт сразу */
   stage?: number;
-  /**
-   * «Начало: буквы → слоги → слова» (`startUnits`): номер шага. Юниты шага — разных частей (буквы, огласовки, слоги, слова),
-   * но идут одной дорогой: следующий открывается, когда в предыдущем не осталось нового (`isOpen`)
-   */
-  step?: number;
 }
 
 /** после уроков с новым — два урока «Повторение» (вперемешку, второй труднее) */
@@ -187,31 +182,6 @@ const letterItem = (c: string, locale: Locale): Item => {
   const syl = letterSyllable(c, locale);
   return { key: c, he: c, tr: letterName(c, locale), value: VALUES[c], sound: letterSound(c, locale), ...(syl ? { examples: syl } : {}) };
 };
-
-/**
- * «Начало» (владелец, 01.12.2026: «заново с чистого листа… буквы, слоги, слова сначала»): шесть шагов, в каждом — несколько букв
- * (с конечными), новая огласовка, слоги из пройденного и настоящие слова Танаха, которые уже можно прочитать (`START`,
- * `startWords` в src/core/lashonRead.ts). Ключи прогресса — те же, что у прежних «Букв» и «Чтения» (буква, `nk:`, `sy:`, `rw:`).
- * `dict` ещё не загружен — шаги без слов.
- */
-export function startUnits(locale: Locale, dict: Dict | null): Unit[] {
-  const letters = [...ALEPH_BET, ...FINAL_FORMS].map((c) => letterItem(c, locale));
-  const vowels = vowelItems(locale);
-  const syl = startSyllables(locale);
-  const words = dict ? startWords(dict, locale) : START.map(() => []);
-  const sylPool = syl.flat();
-  const wordPool = words.flat();
-  const out: Unit[] = [];
-  START.forEach((st, k) => {
-    const step = k + 1;
-    const unit = (id: string, track: Track, items: Item[], size: number, pool: Item[]) => items.length && out.push({ id: `s${step}-${id}`, track, n: step, step, items, size, pool });
-    unit('abc', 'abc', st.letters.map((c) => letters.find((x) => x.key === c)!), 6, letters);
-    unit('nk', 'read', st.vowels.map((v) => vowels.find((x) => x.key === `nk:${v}`)!), 4, vowels);
-    unit('sy', 'read', syl[k], SY_SIZE, sylPool);
-    unit('rw', 'read', words[k], 3, wordPool);
-  });
-  return out;
-}
 
 export function abcUnits(locale: Locale): Unit[] {
   const all = [...ALEPH_BET, ...FINAL_FORMS].map((c) => letterItem(c, locale));
@@ -751,8 +721,6 @@ export function useCourse(): CourseStore {
 /** a unit is open when it's the first of its track (or of its stage) or the one before it (same track) has no new items left */
 export function isOpen(units: Unit[], i: number, s: CourseStore, known: Known) {
   const prev = units[i - 1];
-  // «Начало»: one road across the tracks — letters, vowel points, syllables, words, then the next step
-  if (units[i].step && prev?.step) return !newItems(prev, s, known).length;
   return !prev || prev.track !== units[i].track || prev.stage !== units[i].stage || !newItems(prev, s, known).length;
 }
 

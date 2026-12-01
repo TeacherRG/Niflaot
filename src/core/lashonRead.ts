@@ -85,11 +85,8 @@ function examples(he: string, l: Locale): [string, string] {
   return [s.join(' '), s.map((x) => readHebrew(x, lang(l))).join(', ')];
 }
 
-export const vowelItems = (locale: Locale): Item[] =>
-  VOWELS.map(([id, he, s]): Item => ({ key: `nk:${id}`, he, tr: NAMES[locale][id], sound: SOUND[locale][s], note: NOTE[locale][id], examples: examples(he, locale) }));
-
 export function vowelUnits(locale: Locale): Unit[] {
-  const all = vowelItems(locale);
+  const all = VOWELS.map(([id, he, s]): Item => ({ key: `nk:${id}`, he, tr: NAMES[locale][id], sound: SOUND[locale][s], note: NOTE[locale][id], examples: examples(he, locale) }));
   return NK_UNITS.map((ids, i) => ({ id: `nk-${i + 1}`, track: 'read', n: i + 1, items: ids.map((id) => all.find((x) => x.key === `nk:${id}`)!), size: i ? 4 : 6, pool: all }));
 }
 
@@ -124,15 +121,12 @@ const SY_MARKS = ['ָ', 'ֵ', 'ִ', 'ֹ', 'ֻ'];
 /** слогов в уроке — две буквы */
 export const SY_SIZE = 10;
 
-const sylItem = (c: string, m: string, locale: Locale): Item => ({
-  key: `sy:${c}${m}`,
-  he: c + m,
-  tr: readHebrew(c + m, lang(locale)),
-  ...(TWIN[c] ? { note: TWIN_NOTE[locale](TWIN[c] + m) } : c === 'ת' ? { note: TAV_NOTE[locale] } : {}),
-});
-
 export function syllableUnits(locale: Locale): Unit[] {
-  const units = SY_UNITS.map((ls) => ls.flatMap((c) => SY_MARKS.map((m) => sylItem(c, m, locale))));
+  const units = SY_UNITS.map((ls) =>
+    ls.flatMap((c) =>
+      SY_MARKS.map((m): Item => ({ key: `sy:${c}${m}`, he: c + m, tr: readHebrew(c + m, lang(locale)), ...(TWIN[c] ? { note: TWIN_NOTE[locale](TWIN[c] + m) } : c === 'ת' ? { note: TAV_NOTE[locale] } : {}) })),
+    ),
+  );
   const all = units.flat();
   return units.map((items, i) => ({ id: `sy-${i + 1}`, track: 'read', n: i + 1, items, size: SY_SIZE, pool: all }));
 }
@@ -226,107 +220,6 @@ export function syllablesAndWords(sy: Unit[], rw: Unit[]): Unit[] {
 
 /** вид юнита части «Чтение» — по его элементам (`nk:`, `sy:`, `rw:`), так и у урока «Трудные» */
 export const readKind = (u: { items: { key: string }[] }): 'nk' | 'sy' | 'rw' => (u.items[0]?.key.slice(0, 2) ?? 'nk') as 'nk' | 'sy' | 'rw';
-
-// ——— «Начало»: буквы → огласовка → слоги → слова, шагами ———
-
-/**
- * «Начало» (владелец, 01.12.2026: курс «с чистого листа», «буквы, слоги, слова сначала»; методист: не «сначала все 22 буквы,
- * потом все огласовки, потом слоги», а маленькими шагами, и в конце каждого — настоящие слова, которые уже можно прочитать).
- * Шаг: `letters` — буквы для карточек (ключ — буква, с конечными), `vowels` — новые огласовки, `syl` — те же буквы для слогов
- * (бет / вет, кав / хав, пэй / фэй, шин / син — разные звуки), `marks` — новые звуки слогов (камац «а», хирик «и», цере «э»,
- * холам «о», кубуц «у» — ключи `sy:` прежнего «Чтения»). Порядок букв — чтобы слова появлялись сразу (шаг 1: אָדָם, דָּם,
- * לָמַד; шаг 2: אָמַר, בַּיִת, יָד…) и похожие буквы не стояли рядом (ב / כ, ד / ר, ה / ח / ת, ו / ז / ן). Шва — до холама: без
- * неё не прочитать מֶלֶךְ и מִדְבָּר; хатафы — последними (אֲשֶׁר, אֲנִי).
- */
-export interface StartStep {
-  letters: string[];
-  vowels: VowelId[];
-  syl: string[];
-  marks: string[];
-}
-export const START: StartStep[] = [
-  { letters: ['א', 'ב', 'מ', 'ם', 'ל', 'ד'], vowels: ['kamatz', 'patach'], syl: ['א', 'בּ', 'מ', 'ל', 'ד'], marks: ['ָ'] },
-  { letters: ['ש', 'ר', 'נ', 'ן', 'ת'], vowels: ['chirik'], syl: ['שׁ', 'ר', 'נ', 'ת'], marks: ['ִ'] },
-  { letters: ['ה', 'י', 'ג'], vowels: ['tzere', 'segol', 'chirikMale'], syl: ['ה', 'י', 'ב', 'ג'], marks: ['ֵ'] },
-  { letters: ['כ', 'ך', 'ע', 'ס', 'ז'], vowels: ['sheva'], syl: ['כּ', 'כ', 'ע', 'ס', 'ז'], marks: [] },
-  { letters: ['פ', 'ף', 'צ', 'ץ', 'ק', 'ו'], vowels: ['cholam', 'cholamMale', 'shuruk', 'kubutz'], syl: ['פּ', 'פ', 'צ', 'ק', 'ו'], marks: ['ֹ', 'ֻ'] },
-  { letters: ['ח', 'ט'], vowels: ['chatafPatach', 'chatafSegol', 'chatafKamatz'], syl: ['ח', 'ט', 'שׂ'], marks: [] },
-];
-/** старых букв со звуком нового шага — не больше (иначе юнит слогов шага 5 — 60 слогов) */
-const OLD_WITH_NEW = 6;
-
-/** слоги шагов: новые буквы — со всеми звуками, что уже есть; новый звук — с несколькими уже пройденными буквами */
-export function startSyllables(locale: Locale): Item[][] {
-  const letters: string[] = [];
-  const marks: string[] = [];
-  return START.map((st) => {
-    marks.push(...st.marks);
-    const old = letters.filter((_, i) => i % Math.max(1, Math.ceil(letters.length / OLD_WITH_NEW)) === 0);
-    // ו with a cholam or a kubutz is read as a vowel (וֹ — «о», שׁוּ) — not a syllable to learn
-    const pair = (c: string, m: string) => !(c === 'ו' && (m === 'ֹ' || m === 'ֻ'));
-    const items = [...st.syl.flatMap((c) => marks.filter((m) => pair(c, m)).map((m) => sylItem(c, m, locale))), ...st.marks.flatMap((m) => old.map((c) => sylItem(c, m, locale)))];
-    letters.push(...st.syl);
-    return items;
-  });
-}
-
-/** знак огласовки → какая огласовка нужна, чтобы прочитать букву с ним */
-const MARK_OF: Record<string, VowelId> = {
-  '\u05B8': 'kamatz',
-  '\u05B7': 'patach',
-  '\u05B5': 'tzere',
-  '\u05B6': 'segol',
-  '\u05B4': 'chirik',
-  '\u05B9': 'cholam',
-  '\u05BA': 'cholam',
-  '\u05BB': 'kubutz',
-  '\u05B0': 'sheva',
-  '\u05B2': 'chatafPatach',
-  '\u05B1': 'chatafSegol',
-  '\u05B3': 'chatafKamatz',
-};
-/**
- * можно ли прочитать слово, зная эти буквы (`letterOf`: конечная = обычная, у ב כ פ — с точкой и без, у ש — шин / син) и эти
- * огласовки: וֹ — холам малэ, וּ — шурук (ו тогда не согласная), ִי — хирик малэ.
- */
-export function decodable(he: string, letters: Set<string>, vowels: Set<VowelId>): boolean {
-  const cl = he.match(/[\u05D0-\u05EA][\u0591-\u05C7]*/g) ?? [];
-  return cl.every((c, i) => {
-    const marks = [...c.slice(1)];
-    if (c[0] === 'ו' && marks.length === 1 && (marks[0] === '\u05B9' || marks[0] === '\u05BC') && i > 0) return vowels.has(marks[0] === '\u05BC' ? 'shuruk' : 'cholamMale');
-    if (c[0] === 'י' && !marks.length && cl[i - 1]?.includes('\u05B4')) return vowels.has('chirikMale') && letters.has('י');
-    if (!letters.has(letterOf(c))) return false;
-    return marks.every((m) => !MARK_OF[m] || vowels.has(MARK_OF[m]));
-  });
-}
-
-/** слов в шаге — самые частые из тех, что уже можно прочитать; не реже `START_MIN` раз в Пророках и Писаниях */
-export const START_WORDS = 8;
-export const START_MIN = 30;
-/** частые, но не для первых уроков (дети тоже учат): «грудь», «сосцы», «блудница» */
-const START_SKIP = new Set(['1717', '7699', '2181']);
-/** «Начало»: слова каждого шага — из пройденных букв и огласовок, по частоте, 1–3 слога (одно чтение — одно слово) */
-export function startWords(dict: Dict, locale: Locale): Item[][] {
-  const ok = dict.words
-    .filter((w) => w.n >= START_MIN && dict.tr[w.id] && !RW_SKIP.has(w.id) && !RW_RARE.has(w.id) && !START_SKIP.has(w.id) && !w.aram && !notInTanakh(w) && /^[א-תְ-ּׁׂ]+$/.test(headOf(w)))
-    .map((w) => {
-      const he = headOf(w);
-      return { id: w.id, he, syl: syllables(he), read: readHebrew(he, lang(locale)) };
-    })
-    .filter((x) => x.read && x.syl.length <= 3 && (x.he.match(/[\u05D0-\u05EA]/g) ?? []).length >= 2 && x.syl.every((s) => /[ְ-ֻ]|וּ/.test(s)) && !/[חעה]ּ?ַ$/.test(x.he));
-  const letters = new Set<string>();
-  const vowels = new Set<VowelId>();
-  const used = new Set<string>();
-  return START.map((st) => {
-    st.syl.forEach((c) => letters.add(c));
-    st.vowels.forEach((v) => vowels.add(v));
-    // one reading — one word in a step (אַל and עַל are both «al»: the second waits for the next step)
-    const reads = new Set<string>();
-    const take = ok.filter((x) => !used.has(x.id) && decodable(x.he, letters, vowels) && !reads.has(x.read) && !!reads.add(x.read)).slice(0, START_WORDS);
-    take.forEach((x) => used.add(x.id));
-    return take.map((x): Item => ({ key: `rw:${x.id}`, he: x.he, tr: x.read, mean: dict.tr[x.id] }));
-  });
-}
 
 // ——— транслит первых слов Танаха ———
 

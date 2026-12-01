@@ -10,9 +10,9 @@
  */
 import { LESSONS } from '../src/lessons';
 import { torahWords } from '../src/core/torahWords';
-import { abcUnits, startUnits, alike, clusters, core, isRight, nearlyRight, finishLesson, isDone, isOpen, makeExam, makeLesson, newItems, nextPart, passExam, readCourse, EXAM_ITEMS, dueItems, weakItems, weakUnit, dayNo, SPACING, WARM, type CourseStore, torahVerses, verseOf, VERSE_MAX, VERSE_MAX_KIDS, VERSE_MIN, type Item, type Known, tanakhUnits, torahUnits, type Exercise, type Unit } from '../src/core/lashon';
+import { abcUnits, alike, clusters, core, isRight, nearlyRight, finishLesson, isDone, isOpen, makeExam, makeLesson, newItems, nextPart, passExam, readCourse, EXAM_ITEMS, dueItems, weakItems, weakUnit, dayNo, SPACING, WARM, type CourseStore, torahVerses, verseOf, VERSE_MAX, VERSE_MAX_KIDS, VERSE_MIN, type Item, type Known, tanakhUnits, torahUnits, type Exercise, type Unit } from '../src/core/lashon';
 import { exampleOf, type Dict, type Word } from '../src/core/words';
-import { decodable, readWordUnits, syllableUnits, syllables, vowelUnits, START, START_WORDS, TRANSLIT_WORDS } from '../src/core/lashonRead';
+import { readWordUnits, syllableUnits, syllables, vowelUnits, TRANSLIT_WORDS } from '../src/core/lashonRead';
 import { readFileSync } from 'node:fs';
 import { carriers, formUnits, type PVerse } from '../src/core/lashonForms';
 import { mergeSnapshots } from '../src/core/sync';
@@ -228,33 +228,18 @@ for (const locale of ['ru', 'en', 'de'] as const) {
   if (withTr.some((x) => /[\u0590-\u05FF]/.test(x.translit!))) err(`слова Танаха ${locale}: в чтении — иврит`);
   if (tl.slice(TRANSLIT_WORDS).some((x) => x.translit)) err(`слова Танаха ${locale}: чтение дальше ${TRANSLIT_WORDS}-го слова`);
 
-  // «Начало» (01.12.2026): шесть шагов — буквы, огласовки, слоги, слова; все 22 буквы и 5 конечных, все огласовки, слова читаются
-  // только пройденным, у каждого слова перевод
-  const st = startUnits(locale, dict);
-  if (new Set(st.filter((u) => u.track === 'abc').flatMap((u) => u.items.map((x) => x.key))).size !== 27) err(`начало ${locale}: не все буквы`);
-  if (st.filter((u) => u.id.endsWith('-nk')).flatMap((u) => u.items).length !== vowelUnits(locale).flatMap((u) => u.items).length) err(`начало ${locale}: не все огласовки`);
-  const learnt = new Set<string>();
-  const signs = new Set<Parameters<typeof decodable>[2] extends Set<infer V> ? V : never>();
-  START.forEach((step, k) => {
-    step.syl.forEach((c) => learnt.add(c));
-    step.vowels.forEach((v) => signs.add(v));
-    const ws = st.find((u) => u.id === `s${k + 1}-rw`)?.items ?? [];
-    if (ws.length < 5 || ws.length > START_WORDS) err(`начало ${locale}: шаг ${k + 1} — слов ${ws.length}`);
-    for (const w of ws) {
-      if (!w.mean) err(`начало ${locale}: слово ${w.he} — без перевода`);
-      if (!decodable(w.he, learnt, signs)) err(`начало ${locale}: слово ${w.he} шага ${k + 1} — из непройденного`);
-      if (syllables(w.he).join('') !== w.he) err(`начало ${locale}: слово ${w.he} — слоги ${syllables(w.he).join(' | ')}`);
-    }
-    for (const u of st.filter((x) => x.step === k + 1)) if (u.track === 'read' && u.id.endsWith('-sy') && u.items.some((x) => !learnt.has(x.he.slice(0, -1)))) err(`начало ${locale}: шаг ${k + 1} — слог из непройденной буквы`);
-  });
-  for (const it of st.filter((u) => u.track === 'read').flatMap((u) => u.items)) if (!it.tr || /[\u0590-\u05FF]/.test(it.tr)) err(`начало ${locale}: ${it.he} — нет чтения «${it.tr}»`);
-  checkUnits(st.filter((u) => u.track === 'abc'), `начало: буквы ${locale}`);
-  for (const k of ['nk', 'sy', 'rw']) checkUnits(st.filter((u) => u.id.endsWith(`-${k}`)), `начало: ${k} ${locale}`);
-  // прежние части «Чтения» (их ключи — те же) — по-прежнему собираются
+  // «Чтение»: огласовки (2), слоги (4), слова по слогам (4 — после каждого юнита слогов) — у каждого элемента чтение / название
   const nk = vowelUnits(locale);
   const sy = syllableUnits(locale);
   const rw = readWordUnits(dict, locale);
   if (nk.length !== 2 || sy.length !== 4 || rw.length !== 4) err(`чтение ${locale}: юнитов ${nk.length} + ${sy.length} + ${rw.length}`);
+  for (const it of [...nk, ...sy, ...rw].flatMap((u) => u.items)) if (!it.tr || /[\u0590-\u05FF]/.test(it.tr)) err(`чтение ${locale}: ${it.he} — нет чтения «${it.tr}»`);
+  for (const it of nk.flatMap((u) => u.items)) if (!it.sound || !it.examples) err(`чтение ${locale}: огласовка ${it.he} — без звука или примеров`);
+  for (const it of rw.flatMap((u) => u.items)) {
+    if (!it.mean) err(`чтение ${locale}: слово ${it.he} — без перевода`);
+    if (syllables(it.he).join('') !== it.he || syllables(it.he).length < 2) err(`чтение ${locale}: слово ${it.he} — слоги ${syllables(it.he).join(' | ')}`);
+  }
+  checkUnits([...nk, ...sy, ...rw], `чтение ${locale}`);
 }
 
 // слоги: шва в начале — к следующему слогу, в конце слога — молчит; холам и шурук на ו — огласовка буквы перед ним
@@ -276,9 +261,6 @@ for (const [w, want] of [
     window: { dispatchEvent: () => true },
   });
   const none: Known = () => false;
-  // «Начало» — одна дорога: огласовки шага закрыты, пока в буквах шага есть новое
-  const road = startUnits('ru', null);
-  if (isOpen(road, 1, readCourse(), none) || !isOpen(road, 0, readCourse(), none)) err('начало: дорога шага не по порядку');
   const units = abcUnits('ru');
   if (isOpen(units, 1, readCourse(), none)) err('экзамен: второй юнит букв открыт до экзамена');
   passExam(units[0]);
