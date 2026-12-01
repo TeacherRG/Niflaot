@@ -24,6 +24,27 @@ export function localTime(tz: string, now = new Date()) {
   };
 }
 
+/**
+ * The evening reminder of a streak at risk (src/push.ts): at EVENING_HOUR local (21:00 for those who chose 19:00), only on a day
+ * the site named (`alert` — the ordinary days the streak lives through, src/core/habit.ts streakForReminder) and only if
+ * nothing was learnt that day (`done` — the last day of study the site reported).
+ */
+export const EVENING_HOUR = 20;
+export const eveningHour = (hour: number) => (hour >= EVENING_HOUR - 1 ? EVENING_HOUR + 1 : EVENING_HOUR);
+const ISO = /^\d{4}-\d{2}-\d{2}$/;
+export const validDay = (d: unknown): d is string => typeof d === 'string' && ISO.test(d);
+/** up to 4 days, each YYYY-MM-DD */
+export const validAlert = (a: unknown): a is string[] => Array.isArray(a) && a.length <= 4 && a.every(validDay);
+export const eveningDue = (s: { hour: number; alert: string | null; done: string | null; eve: string | null }, l: { hour: number; date: string; weekday: number }) => {
+  if (l.hour !== eveningHour(s.hour) || restDay(l.weekday, l.hour) || s.done === l.date || s.eve === l.date) return false;
+  try {
+    const a = JSON.parse(s.alert ?? '[]');
+    return Array.isArray(a) && a.includes(l.date);
+  } catch {
+    return false;
+  }
+};
+
 /** Shabbat and the hours before it: no notifications */
 export const restDay = (weekday: number, hour: number) => weekday === 6 || (weekday === 5 && hour >= 12);
 

@@ -143,9 +143,15 @@ const ANCHOR_LINE = {
 // studied today — praise and the streak; a streak still alive — «don't break it»; otherwise — a motto of the day, in turn.
 // The streak comes from src/core/push.ts (`study`: s — days in a row through the day d, keep — the last day that continues it).
 const STREAK_LINE = {
-  ru: { done: '✓ Сегодня вы уже учились · серия {n} 🔥 Ещё минутку?', keep: '🔥 {n} дн. подряд — не прервите серию сегодня!', first: '🔥 Вчера начали — сегодня второй день серии!' },
-  en: { done: '✓ You already learned today · streak {n} 🔥 One more minute?', keep: '🔥 {n} days in a row — keep your streak today!', first: '🔥 You started yesterday — make today day two!' },
-  de: { done: '✓ Heute hast du schon gelernt · Serie {n} 🔥 Noch eine Minute?', keep: '🔥 {n} Tage am Stück — halte deine Serie heute!', first: '🔥 Gestern angefangen — heute ist Tag zwei!' },
+  ru: { done: '✓ Сегодня вы уже учились · серия {n} 🔥 Ещё минутку?', keep: '🔥 {n} дн. подряд — не прервите серию сегодня!', first: '🔥 Вчера начали — сегодня второй день серии!', saved: '🛡 Заслуга сохранила вашу серию ({n} дн.). Осталось заслуг: {z} — загляните сегодня!', last: '🛡 Заслуга сохранила вашу серию ({n} дн.), но заслуг больше нет — сегодня последний шанс!' },
+  en: { done: '✓ You already learned today · streak {n} 🔥 One more minute?', keep: '🔥 {n} days in a row — keep your streak today!', first: '🔥 You started yesterday — make today day two!', saved: '🛡 A merit saved your streak ({n} days). Merits left: {z} — drop in today!', last: '🛡 A merit saved your streak ({n} days), but none are left — today is your last chance!' },
+  de: { done: '✓ Heute hast du schon gelernt · Serie {n} 🔥 Noch eine Minute?', keep: '🔥 {n} Tage am Stück — halte deine Serie heute!', first: '🔥 Gestern angefangen — heute ist Tag zwei!', saved: '🛡 Ein Verdienst hat deine Serie ({n} Tage) gerettet. Noch {z} — schau heute vorbei!', last: '🛡 Ein Verdienst hat deine Serie ({n} Tage) gerettet, aber es ist keiner mehr übrig — heute ist die letzte Chance!' },
+};
+// the evening push (the server sends it only while the streak is at risk and nothing was learnt today — src/push.ts)
+const EVENING = {
+  ru: { title: '🔥 Серия ждёт вас', body: 'Две минуты — «Гематрия дня» — и день засчитан.' },
+  en: { title: '🔥 Your streak is waiting', body: 'Two minutes — the “Gematria of the Day” — and today counts.' },
+  de: { title: '🔥 Deine Serie wartet', body: 'Zwei Minuten — die „Gematria des Tages“ — und der Tag zählt.' },
 };
 const MOTTO = {
   ru: [
@@ -200,6 +206,13 @@ function hookLine(lang, st, today, n) {
       if (st.s >= 2) return L.keep.replace('{n}', st.s);
       if (st.s === 1) return L.first;
     }
+    // ordinary days missed after d: «заслуги» (src/core/habit.ts) kept the streak — k[i]: after i of them are used
+    const k = Array.isArray(st.k) ? st.k : [];
+    const i = k.findIndex((x) => today <= x);
+    if (st.s > 0 && i > 0 && typeof st.z === 'number') {
+      const left = st.z - i;
+      return (left > 0 ? L.saved : L.last).replace('{n}', st.s).replace('{z}', left);
+    }
   }
   const m = MOTTO[lang] || MOTTO.ru;
   return m[n % m.length];
@@ -250,13 +263,27 @@ self.addEventListener('push', (e) => {
     (async () => {
       const p = await prefs();
       const lang = ['ru', 'en', 'de'].includes(p.lang) ? p.lang : 'ru';
+      const hook = hookLine(lang, p.study, localDate(), dayNumber());
+      // from 20:00 with nothing learnt today — the evening push of a streak at risk: short, straight to two minutes
+      const now = new Date();
+      if (now.getHours() >= 20 && p.study?.s > 0 && p.study.d !== localDate()) {
+        const ev = EVENING[lang] || EVENING.ru;
+        await self.registration.showNotification(ev.title, {
+          body: [hook, ev.body].join('\n'),
+          lang,
+          icon: '/icons/icon-192.png?v=3',
+          badge: '/icons/icon-192.png?v=3',
+          tag: 'niflaot-daily',
+          data: { url: `${location.origin}/?lang=${lang}&ref=push#/daily` },
+        });
+        return;
+      }
       const m = await todaysMessage(lang, p.mode);
       // «учу» — все, что пора; «знаю» — не больше 25 в день (DAILY_KNOWN в src/core/words.ts)
       const dueOf = (a) => (Array.isArray(a) ? a.filter((d) => d <= dayNumber()).length : 0);
       const due = p.mode === 'adults' ? dueOf(p.wordsDue) + Math.min(25, dueOf(p.wordsKnownDue)) : 0;
       // already learnt today — no «время учиться»: the praise alone
       const anchor = p.study?.d === localDate() ? undefined : ANCHOR_LINE[lang][p.anchor];
-      const hook = hookLine(lang, p.study, localDate(), dayNumber());
       let body = due ? `${m.body}\n${(WORDS_LINE[lang] || WORDS_LINE.ru).replace('{n}', due)}` : m.body;
       if (p.zip && p.zip.w !== localDate()) body += `\n${(ZIP_LINE[lang] || ZIP_LINE.ru).replace('{n}', p.zip.l)}`;
       await self.registration.showNotification(m.title, {

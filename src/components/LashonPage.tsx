@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { AddCourse } from './AddCourse';
+import { ShareWords } from './ShareWords';
 import { Sheet } from './ui';
 import { useI18n } from '../i18n';
 import type { MessageKey } from '../i18n/locales/ru';
@@ -302,6 +303,7 @@ export function LashonPage() {
           </h1>
           <p className="ws-lead">{t(adults ? (reads ? 'ln.leadAdultsReads' : 'ln.leadAdults') : reads ? 'ln.leadReads' : 'ln.lead')}</p>
           <AddCourse course="lashon" />
+          <ShareWords />
         </header>
 
         <section className="ln-stats" aria-label={t('ln.statsLbl')}>

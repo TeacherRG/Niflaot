@@ -8,20 +8,24 @@
  * (public/sw.js) then shows the message of the day from /daily-message.json. Empty pushes need no payload
  * encryption — only the VAPID signature (ES256, WebCrypto).
  *
+ * The evening reminder: the site reports its streak (`/study`: the last day of study, the days the streak is at risk); at
+ * 20:00 local (21:00 for the 19:00 hour) of such a day, if nothing was learnt, one more empty push — the service worker
+ * shows «Серия ждёт вас». Only dates are kept, nothing else.
+ *
  * Never on Shabbat: nothing on Saturday (local), nothing on Friday from noon. A push service that answers
  * 404 / 410 means the subscription is gone — it is deleted. Sending goes in batches of BATCH per invocation
  * (the free plan allows 50 outgoing requests per invocation); the rest continues by an alarm a second later.
  */
 import { DurableObject } from 'cloudflare:workers';
 import { makeVapidKeys, vapidAuth, type VapidKeys } from './vapid';
-import { LANGS, PUSH_HOURS, localTime, restDay, validEndpoint, validTz } from './rules';
+import { LANGS, PUSH_HOURS, eveningDue, localTime, restDay, validAlert, validDay, validEndpoint, validTz } from './rules';
 
 const BATCH = 40;
 const MAX_SUBS = 100_000;
 const CONTACT = 'mailto:office@niflaot.app';
 
 
-type Sub = { endpoint: string; tz: string; hour: number; lang: string; last: string | null; test: number | null };
+type Sub = { endpoint: string; tz: string; hour: number; lang: string; last: string | null; test: number | null; alert: string | null; done: string | null; eve: string | null };
 
 export class PushHub extends DurableObject {
   private sql = this.ctx.storage.sql;
@@ -32,6 +36,11 @@ export class PushHub extends DurableObject {
       endpoint TEXT PRIMARY KEY, tz TEXT NOT NULL, hour INTEGER NOT NULL, lang TEXT NOT NULL,
       last TEXT, test INTEGER, created TEXT NOT NULL)`);
     this.sql.exec('CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT NOT NULL)');
+    // the evening reminder of a streak at risk: the days it is due, the last day of study, the last evening push
+    for (const col of ['alert', 'done', 'eve'])
+      try {
+        this.sql.exec(`ALTER TABLE subs ADD COLUMN ${col} TEXT`);
+      } catch {}
   }
 
   /* ───── VAPID ───── */
@@ -59,17 +68,18 @@ export class PushHub extends DurableObject {
 
   private async round() {
     const now = new Date();
-    const due: { endpoint: string; date: string }[] = [];
-    for (const s of this.sql.exec<Sub>('SELECT endpoint, tz, hour, last FROM subs')) {
+    const due: { endpoint: string; date: string; col: 'last' | 'eve' }[] = [];
+    for (const s of this.sql.exec<Sub>('SELECT endpoint, tz, hour, last, alert, done, eve FROM subs')) {
       const l = localTime(s.tz, now);
-      if (l.hour === s.hour && s.last !== l.date && !restDay(l.weekday, l.hour)) due.push({ endpoint: s.endpoint, date: l.date });
+      if (l.hour === s.hour && s.last !== l.date && !restDay(l.weekday, l.hour)) due.push({ endpoint: s.endpoint, date: l.date, col: 'last' });
+      else if (eveningDue(s, l)) due.push({ endpoint: s.endpoint, date: l.date, col: 'eve' });
       if (due.length > BATCH) break;
     }
     if (!due.length) return;
     const k = await this.keys();
     for (const d of due.slice(0, BATCH)) {
       // marked first: a failing push service must not get the same push again and again
-      this.sql.exec('UPDATE subs SET last = ? WHERE endpoint = ?', d.date, d.endpoint);
+      this.sql.exec(`UPDATE subs SET ${d.col} = ? WHERE endpoint = ?`, d.date, d.endpoint);
       const ok = await this.send(d.endpoint, k).catch(() => null);
       if (ok === false) this.sql.exec('DELETE FROM subs WHERE endpoint = ?', d.endpoint);
     }
@@ -106,6 +116,13 @@ export class PushHub extends DurableObject {
          ON CONFLICT(endpoint) DO UPDATE SET tz = excluded.tz, hour = excluded.hour, lang = excluded.lang`,
         sub.endpoint, tz, hour, lang, new Date().toISOString(),
       );
+      return Response.json({ ok: true });
+    }
+    if (path === '/study') {
+      // the site reports the streak: the last day of study and the days an evening reminder may save it
+      const { endpoint, done, alert } = body;
+      if (!validEndpoint(endpoint) || !(done === null || validDay(done)) || !validAlert(alert)) return new Response('bad study', { status: 400 });
+      this.sql.exec('UPDATE subs SET done = ?, alert = ? WHERE endpoint = ?', done, JSON.stringify(alert), endpoint);
       return Response.json({ ok: true });
     }
     if (path === '/unsubscribe') {

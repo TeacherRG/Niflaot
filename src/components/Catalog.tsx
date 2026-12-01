@@ -17,7 +17,8 @@ import { lessonArt } from '../core/art';
 import { useMode } from '../core/mode';
 import { CoursesCard } from './CoursesCard';
 import { PATCHES_KEY, ZIP_KEY, patchesTile, zipTile } from '../core/zipReminder';
-import { todayIso, useHabit } from '../core/habit';
+import { todayIso, useHabit, ZECHUT_MAX } from '../core/habit';
+import { track } from '../core/analytics';
 import { Dedication } from './Dedication';
 import { NUMS, collectFacts, type Fact } from '../core/facts';
 import { displayNames } from '../core/names';
@@ -97,7 +98,10 @@ function StreakTile() {
       <a className="a-tile-t kt-main" href={h.today ? '#/account' : '#/daily'}>
         {title}
       </a>
-      <span className="a-zip-s">{h.today ? (h.streak > 1 ? t('home.ktKeep') : t('home.ktMore')) : t('home.ktMin')}</span>
+      <span className="a-zip-s">
+        {h.saved && !h.today ? `🛡 ${t('habit.savedShort')}` : h.today ? (h.streak > 1 ? t('home.ktKeep') : t('home.ktMore')) : t('home.ktMin')}
+        {h.zechut > 0 && !(h.saved && !h.today) && <span title={t('habit.zechutCount', { n: h.zechut, max: ZECHUT_MAX })}> · {'🛡'.repeat(h.zechut)}</span>}
+      </span>
       {h.repair && <Repair day={h.repair.day} streak={h.repair.streak} pending={h.pending === h.repair.day} adults={false} locale={locale} />}
     </div>
   );
@@ -554,8 +558,61 @@ function GematriaTicker({ head }: { head: ReactNode }) {
   );
 }
 
+const HOME_ALL = 'niflaot:home-all';
+
+/**
+ * The first visit (nothing learnt yet on this device): no choice — one big «Начать урок дня» (owner, 01.12.2026: «новички
+ * отваливаются на первом экране»): the adults — the passage of the day `#/neviim`, the children — «Святой язык» `#/lashon`.
+ * «Показать всю главную» — the full home from now on. After the first thing done the full home comes by itself (and
+ * `InstallNudge` offers the app).
+ */
+function Welcome({ adults, onAll }: { adults: boolean; onAll: () => void }) {
+  const { t } = useI18n();
+  useEffect(() => {
+    document.title = t('catalog.seoTitle');
+  }, [t]);
+  return (
+    <>
+      <TopBar title={t('app.title')} wide />
+      <main className={`welcome${adults ? ' adults' : ''}`}>
+        <p className="welcome-k">{t('welcome.k')}</p>
+        <h1>{t(adults ? 'welcome.hAdults' : 'welcome.hKids')}</h1>
+        <p className="welcome-lead">{t(adults ? 'welcome.leadAdults' : 'welcome.leadKids')}</p>
+        <a className="btn welcome-go" href={adults ? '#/neviim' : '#/lashon'} onClick={() => track('start_cta', { once: true })}>
+          ▶ {t('welcome.go')}
+        </a>
+        <p className="welcome-time">{t(adults ? 'welcome.timeAdults' : 'welcome.timeKids')}</p>
+        <button className="welcome-all" onClick={onAll}>
+          {t('welcome.all')}
+        </button>
+      </main>
+    </>
+  );
+}
+
 export function Catalog() {
-  return useMode() === 'adults' ? <AdultsHome /> : <KidsHome />;
+  const adults = useMode() === 'adults';
+  const h = useHabit();
+  const [all, setAll] = useState(() => {
+    try {
+      return localStorage.getItem(HOME_ALL) === '1';
+    } catch {
+      return true;
+    }
+  });
+  if (h.total === 0 && !all)
+    return (
+      <Welcome
+        adults={adults}
+        onAll={() => {
+          setAll(true);
+          try {
+            localStorage.setItem(HOME_ALL, '1');
+          } catch {}
+        }}
+      />
+    );
+  return adults ? <AdultsHome /> : <KidsHome />;
 }
 
 /** A lesson's games in words, for the tiles: «Игра с гематриями · Memo-игра · Читать» (src/components/lessonGames.ts). */

@@ -7,6 +7,11 @@
  * неделю раз в 30 дней можно восполнить — игрок нажимает «Восполнить», и следующее его дело (вчерашний
  * отрывок, «Слова Торы»…) засчитывается за пропущенный день; серия продолжается.
  *
+ * **Заслуга (זְכוּת)** — защита серии (как «заморозка» в приложениях; «Тора защищает и спасает», Сота 21а): за первые
+ * 3 дня подряд — первая заслуга, потом за каждые 7 дней учёбы подряд — ещё одна, держать можно `ZECHUT_MAX` (2).
+ * Пропущен учебный день — заслуга сохраняет серию сама (серия не растёт, но и не сгорает); заслуг нет — восполнить пропуск
+ * ещё можно (выше). Заслуги не хранятся: они **выводятся из журнала дней** (`walk`) — поэтому одинаковы на всех устройствах.
+ *
  * localStorage `niflaot:study-days` = { "YYYY-MM-DD": 1 — учился, 2 — восполнен } (по дате устройства), синхронизируется с аккаунтом
  * (src/core/sync.ts, слияние — все дни обеих копий). Дни до появления журнала берутся из отметок с временем
  * («Я прочитал(а)», слова, «Гематрия дня»), так что серия не начинается с нуля.
@@ -44,6 +49,10 @@ export function markStudied() {
   const repair = fix?.on === today && typeof fix.day === 'string' && !log[fix.day];
   if (log[today] && !repair) return;
   const firstDay = Object.keys(log).sort()[0];
+  const first = !log[today];
+  const ds = studyDates();
+  ds.delete(today);
+  const before = habitStats(ds, today, 1);
   log[today] ||= 1;
   funnel(log, firstDay, today);
   track('study_day', { key: today });
@@ -59,6 +68,21 @@ export function markStudied() {
     localStorage.setItem(STUDY_KEY, JSON.stringify(log));
   } catch {}
   window.dispatchEvent(new Event(EVENT));
+  if (first) {
+    const after = habitStats(studyDates(), today, 1);
+    const news: HabitNews = {
+      milestone: MILESTONES.includes(after.streak) && after.streak > before.streak ? after.streak : undefined,
+      zechut: after.zechut > before.zechut ? after.zechut : undefined,
+    };
+    if (news.milestone || news.zechut) setTimeout(() => window.dispatchEvent(new CustomEvent(HABIT_NEWS, { detail: news })), 900);
+  }
+}
+
+/** a milestone of the streak or a new «заслуга» — for the toast (src/components/HabitToast.tsx) */
+export const HABIT_NEWS = 'niflaot:habit-news';
+export interface HabitNews {
+  milestone?: number;
+  zechut?: number;
 }
 
 /** funnel events (analytics.ts): the first study, the next study after the first day (within 3 days — rest days), a 7-day streak */
@@ -115,35 +139,103 @@ export interface Habit {
   back: boolean;
   /** один пропуск можно восполнить: пропущенный день и серия, которая тогда продолжится */
   repair?: { day: string; streak: number };
+  /** заслуги (защита серии) сейчас: 0…ZECHUT_MAX */
+  zechut: number;
+  /** сколько ещё дней учёбы подряд до следующей заслуги (0 — заслуг уже максимум) */
+  zechutIn: number;
+  /** последний день за неделю, который сохранила заслуга — «Заслуга сохранила вашу серию» */
+  saved?: string;
+  /** следующая веха серии и сколько до неё дней */
+  goal: { n: number; left: number };
+}
+
+/** заслуг — не больше двух; первая — за 3 дня подряд, дальше — за каждые 7 */
+export const ZECHUT_MAX = 2;
+export const ZECHUT_FIRST = 3;
+export const ZECHUT_EVERY = 7;
+/** вехи серии: неделя, «хай», 40 дней, 70 лиц Торы, 100, 180 («десять раз хай»), год — праздник на сайте */
+export const MILESTONES = [3, 7, 18, 40, 70, 100, 180, 250, 365, 500, 770, 1000];
+export const nextGoal = (streak: number) => {
+  const n = MILESTONES.find((m) => m > streak) ?? Math.ceil((streak + 1) / 100) * 100;
+  return { n, left: n - streak };
+};
+
+interface Walk {
+  run: number;
+  best: number;
+  bal: number;
+  /** учебных дней подряд к следующей заслуге */
+  earn: number;
+  gifted: boolean;
+  shields: Set<string>;
+}
+
+/**
+ * Один проход по дням от первого учебного до `today`: серия, лучшая серия, заслуги и дни, которые они закрыли.
+ * Учебный день — серия +1; день отдыха — ничего; пропущенный учебный день (не сегодня) — заслуга, если есть серия и
+ * заслуга; иначе серия обнуляется.
+ */
+function walk(dates: Set<string>, today: string): Walk {
+  const days = [...dates].filter((d) => d <= today).sort();
+  const w: Walk = { run: 0, best: 0, bal: 0, earn: 0, gifted: false, shields: new Set() };
+  if (!days.length) return w;
+  for (let d = days[0]; d <= today; d = addDays(d, 1)) {
+    if (dates.has(d)) {
+      w.best = Math.max(w.best, ++w.run);
+      w.earn++;
+      const need = w.gifted ? ZECHUT_EVERY : ZECHUT_FIRST;
+      if (w.earn >= need) {
+        w.gifted = true;
+        w.earn = 0;
+        w.bal = Math.min(ZECHUT_MAX, w.bal + 1);
+      }
+    } else if (d !== today && !isRest(d)) {
+      if (w.run > 0 && w.bal > 0) {
+        w.bal--;
+        w.shields.add(d);
+      } else {
+        w.run = 0;
+        w.earn = 0;
+      }
+    }
+  }
+  return w;
 }
 
 /** Последний пропущенный учебный день (за неделю), если перед ним была серия и это единственный пропуск после неё. */
-function missedDay(dates: Set<string>, today: string): string | null {
+function missedDay(dates: Set<string>, today: string, covered: Set<string>): string | null {
+  const skip = (d: string) => dates.has(d) || isRest(d) || covered.has(d);
   let d = addDays(today, -1);
-  while (d >= addDays(today, -7) && (dates.has(d) || isRest(d))) d = addDays(d, -1);
+  while (d >= addDays(today, -7) && skip(d)) d = addDays(d, -1);
   if (d < addDays(today, -7)) return null;
   for (let p = addDays(d, -1); p >= addDays(d, -7); p = addDays(p, -1)) {
     if (dates.has(p)) return d;
-    if (!isRest(p)) return null;
+    if (!isRest(p) && !covered.has(p)) return null;
   }
   return null;
 }
 
-/** Серия: учебный день без учёбы рвёт её, день отдыха — нет. */
+/** Серия: учебный день без учёбы рвёт её (если нет заслуги), день отдыха — нет. */
 export function habitStats(dates: Set<string>, today = todayIso(), repairs = 0): Habit {
   const days = [...dates].filter((d) => d <= today).sort();
   const studied = dates.has(today);
-  let best = 0;
-  let run = 0;
-  if (days.length)
-    for (let d = days[0]; d <= today; d = addDays(d, 1)) {
-      if (dates.has(d)) best = Math.max(best, ++run);
-      else if (d !== today && !isRest(d)) run = 0;
-    }
+  const w = walk(dates, today);
   // `run` — серия, дошедшая до сегодня (сегодня без учёбы её ещё не рвёт)
-  const miss = repairs ? null : missedDay(dates, today);
+  const miss = repairs ? null : missedDay(dates, today, w.shields);
   const repair = miss ? { day: miss, streak: habitStats(new Set([...dates, miss]), today, 1).streak } : undefined;
-  return { today: studied, streak: run, best, total: days.length, back: !studied && run === 0 && days.length > 0 && !repair, repair };
+  const saved = [...w.shields].filter((d) => d >= addDays(today, -7)).sort().pop();
+  return {
+    today: studied,
+    streak: w.run,
+    best: w.best,
+    total: days.length,
+    back: !studied && w.run === 0 && days.length > 0 && !repair,
+    repair,
+    zechut: w.bal,
+    zechutIn: w.bal >= ZECHUT_MAX ? 0 : (w.gifted ? ZECHUT_EVERY : ZECHUT_FIRST) - w.earn,
+    saved: w.run > 0 ? saved : undefined,
+    goal: nextGoal(w.run),
+  };
 }
 
 /** Серия и ✓ дня — и обновление, когда игрок что-то сделал (эта вкладка) или прогресс пришёл из аккаунта. */
@@ -169,14 +261,21 @@ export function useHabit(): Habit & { pending: string | null } {
 /**
  * For the daily reminder (src/core/push.ts → public/sw.js, which can't read localStorage nor the rest days): the streak
  * through the last day of study `d`, and `keep` — the last day on which studying still continues it (the first ordinary
- * day after `d`: Shabbat and holidays between don't break it). Nothing studied yet — null.
+ * day after `d`: Shabbat and holidays between don't break it). `z` — «заслуги» left after `d`, `k` — the ordinary days
+ * after `d` the streak lives through: k[0] = keep, k[i] — after i of them are covered by a «заслуга». Nothing studied — null.
  */
-export function streakForReminder(today = todayIso()): { s: number; d: string; keep: string } | null {
+export function streakForReminder(today = todayIso()): { s: number; d: string; keep: string; z: number; k: string[] } | null {
   const dates = studyDates();
   const days = [...dates].filter((x) => x <= today).sort();
   const d = days[days.length - 1];
   if (!d) return null;
-  let keep = addDays(d, 1);
-  while (isRest(keep)) keep = addDays(keep, 1);
-  return { s: habitStats(dates, d).streak, d, keep };
+  const w = walk(dates, d);
+  const k: string[] = [];
+  let next = d;
+  for (let i = 0; i <= w.bal; i++) {
+    next = addDays(next, 1);
+    while (isRest(next)) next = addDays(next, 1);
+    k.push(next);
+  }
+  return { s: w.run, d, keep: k[0], z: w.bal, k };
 }

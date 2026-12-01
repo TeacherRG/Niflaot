@@ -7,7 +7,8 @@
  *
  * The daily reminder of the site (src/push.ts, Durable Object PushHub; cron once an hour):
  * GET /push/key → {key} (VAPID public key) · POST /push/subscribe {subscription, tz, hour, lang}
- * · POST /push/unsubscribe {endpoint} · POST /push/test {endpoint} — one push right away.
+ * · POST /push/unsubscribe {endpoint} · POST /push/test {endpoint} — one push right away
+ * · POST /push/study {endpoint, done, alert} — the streak, for the evening reminder.
  *
  * Accounts of the site (src/accounts.ts, Durable Object Accounts): /account/* — login by a code to the email,
  * profile, parent's consent, synced progress, leaderboards, classes. /chat with `Authorization: Bearer <token>`
@@ -347,7 +348,7 @@ async function accountRoute(req: Request, env: Env, path: string, headers: Recor
 async function pushRoute(req: Request, env: Env, path: string, headers: Record<string, string>): Promise<Response> {
   const json = (r: Response) => new Response(r.body, { status: r.status, headers: { ...headers, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
   if (req.method === 'GET' && path === '/key') return json(await hub(env).fetch('https://hub/key'));
-  if (req.method !== 'POST' || !['/subscribe', '/unsubscribe', '/test'].includes(path)) return new Response('Not found', { status: 404, headers });
+  if (req.method !== 'POST' || !['/subscribe', '/unsubscribe', '/test', '/study'].includes(path)) return new Response('Not found', { status: 404, headers });
   if (!originOk(req.headers.get('Origin'), env)) return new Response('Forbidden', { status: 403, headers });
   if (env.LIMITER) {
     const ip = req.headers.get('CF-Connecting-IP') ?? 'unknown';

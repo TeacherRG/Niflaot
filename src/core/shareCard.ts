@@ -713,3 +713,150 @@ export async function shareOrSave(blob: Blob, filename: string, text: string): P
   setTimeout(() => URL.revokeObjectURL(url), 2000);
   return 'saved';
 }
+
+/* ───── «Поделиться успехом» (the account) and «3 слова недели» (Святой язык) ───── */
+
+const loadFonts = (fonts: string[]) => Promise.all(fonts.map((f) => document.fonts.load(f, 'Aa Ая Ää אבְּ').catch(() => undefined)));
+const loadSeal = () =>
+  new Promise<HTMLImageElement | null>((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = NIFLAOT_SEAL;
+  });
+
+/** the dark page with the double gold frame and the seal on top; returns the canvas and a «center» writer */
+async function frame(w: number, h: number) {
+  const logo = await loadSeal();
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  const ctx = c.getContext('2d')!;
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = INK;
+  ctx.fillRect(0, 0, w, h);
+  const glow = ctx.createRadialGradient(w / 2, h * 0.35, 40, w / 2, h * 0.35, h * 0.6);
+  glow.addColorStop(0, '#2E3870');
+  glow.addColorStop(1, 'rgba(20,26,51,0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = GOLD_DEEP;
+  ctx.lineWidth = 3;
+  ctx.strokeRect(48, 48, w - 96, h - 96);
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(64, 64, w - 128, h - 128);
+  if (logo) ctx.drawImage(logo, (w - 150) / 2, 96, 150, 150 * (logo.naturalHeight / logo.naturalWidth));
+  const center = (text: string, y: number, font: string, color: string, dir: CanvasDirection = 'ltr') => {
+    ctx.font = font;
+    ctx.fillStyle = color;
+    ctx.direction = dir;
+    ctx.textAlign = 'center';
+    ctx.fillText(text, w / 2, y);
+    ctx.direction = 'ltr';
+  };
+  /** the QR code of the link, the site and a call under it — at the bottom */
+  const footer = (link: string, site: string, cta: string) => {
+    const qr = qrcode(0, 'M');
+    qr.addData(link);
+    qr.make();
+    const n = qr.getModuleCount();
+    const cell = Math.floor((190 - 24) / n);
+    const side = cell * n + 24;
+    const qx = Math.round(w / 2 - side / 2);
+    const qy = h - 400;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.beginPath();
+    ctx.roundRect(qx, qy, side, side, 14);
+    ctx.fill();
+    ctx.fillStyle = '#000000';
+    for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (qr.isDark(r, k)) ctx.fillRect(qx + 12 + k * cell, qy + 12 + r * cell, cell, cell);
+    center(site, h - 140, `700 44px ${FONTS.body}`, '#FFFFFF');
+    center(cta, h - 92, `italic 500 32px ${FONTS.display}`, MUTED);
+  };
+  const done = () => new Promise<Blob>((resolve, reject) => c.toBlob((b) => (b ? resolve(b) : reject(new Error('toBlob failed'))), 'image/png'));
+  return { c, ctx, center, footer, done };
+}
+
+export interface SuccessCardData {
+  eyebrow: string;
+  /** the big number and the words under it: «18» — «дней подряд учу Тору» */
+  big: string;
+  bigLabel: string;
+  /** a nickname (never a real name) — or nothing */
+  who?: string;
+  /** up to 4 rows: [value, label] */
+  stats: [string, string][];
+  link: string;
+  site: string;
+  cta: string;
+}
+
+/** «Поделиться успехом» (`#/account`): the streak (or the days in all) big, the certificates, words and books under it. */
+export async function renderSuccessCard(d: SuccessCardData): Promise<Blob> {
+  await loadFonts([`700 260px ${FONTS.display}`, `700 30px ${FONTS.body}`, `600 40px ${FONTS.body}`, `italic 500 44px ${FONTS.display}`]);
+  const { ctx, center, footer, done } = await frame(W, H);
+  ctx.letterSpacing = '5px';
+  center(d.eyebrow.toUpperCase(), 300, `700 26px ${FONTS.body}`, GOLD);
+  ctx.letterSpacing = '0px';
+  if (d.who) center(d.who, 360, `italic 500 44px ${FONTS.display}`, '#FFFFFF');
+  center('🔥', 450, `72px ${FONTS.body}`, '#FFFFFF');
+  center(d.big, 640, `700 220px ${FONTS.display}`, GOLD);
+  center(d.bigLabel, 775, `600 42px ${FONTS.body}`, '#FFFFFF');
+  const rows = d.stats.slice(0, 4);
+  const colW = (W - 200) / Math.max(1, rows.length);
+  rows.forEach(([v, label], i) => {
+    const x = 100 + colW * (i + 0.5);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = `700 64px ${FONTS.display}`;
+    ctx.fillText(v, x, 880);
+    ctx.fillStyle = MUTED;
+    ctx.font = `500 24px ${FONTS.body}`;
+    wrap(ctx, label, colW - 20).slice(0, 2).forEach((line, k) => ctx.fillText(line, x, 916 + k * 30));
+  });
+  footer(d.link, d.site, d.cta);
+  return done();
+}
+
+export interface WordsCardData {
+  eyebrow: string;
+  title: string;
+  words: { he: string; read?: string; tr: string }[];
+  link: string;
+  site: string;
+  cta: string;
+}
+
+/** «3 слова недели» — vertical 1080×1920 (Stories, Reels, Shorts, a Telegram / WhatsApp status): Hebrew, how it reads, the meaning. */
+export async function renderWordsCard(d: WordsCardData): Promise<Blob> {
+  const HV = 1920;
+  await loadFonts([`700 130px ${FONTS.he}`, `600 40px ${FONTS.body}`, `italic 500 64px ${FONTS.display}`, `700 30px ${FONTS.body}`]);
+  const { ctx, center, footer, done } = await frame(W, HV);
+  ctx.letterSpacing = '5px';
+  center(d.eyebrow.toUpperCase(), 310, `700 28px ${FONTS.body}`, GOLD);
+  ctx.letterSpacing = '0px';
+  ctx.font = `italic 500 64px ${FONTS.display}`;
+  const title = wrap(ctx, d.title, W - 220).slice(0, 2);
+  title.forEach((line, i) => center(line, 400 + i * 72, `italic 500 64px ${FONTS.display}`, '#FFFFFF'));
+  const top = 400 + title.length * 72 + 40;
+  const slot = (HV - 460 - top) / Math.max(1, d.words.length);
+  d.words.slice(0, 3).forEach((wd, i) => {
+    const y = top + slot * i;
+    ctx.strokeStyle = 'rgba(216,181,101,.45)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(120, y + 20, W - 240, slot - 40, 28);
+    ctx.stroke();
+    let size = 120;
+    ctx.font = `700 ${size}px ${FONTS.he}`;
+    while (ctx.measureText(wd.he).width > W - 300 && size > 60) ctx.font = `700 ${(size -= 6)}px ${FONTS.he}`;
+    center(wd.he, y + slot * 0.45, `700 ${size}px ${FONTS.he}`, GOLD, 'rtl');
+    if (wd.read) center(wd.read, y + slot * 0.45 + 62, `italic 500 42px ${FONTS.display}`, MUTED);
+    ctx.font = `600 40px ${FONTS.body}`;
+    wrap(ctx, wd.tr, W - 300)
+      .slice(0, 2)
+      .forEach((line, k) => center(line, y + slot * 0.45 + (wd.read ? 122 : 70) + k * 46, `600 40px ${FONTS.body}`, '#FFFFFF'));
+  });
+  footer(d.link, d.site, d.cta);
+  return done();
+}

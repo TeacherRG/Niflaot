@@ -8,7 +8,7 @@ import { loadConfig, useAccount } from '../core/account';
 import { currentLink, noShare, type Ref } from '../core/site';
 import { NIFLAOT_MARK } from '../core/partners';
 import { HebrewDay } from './HebrewDay';
-import { useHabit } from '../core/habit';
+import { useHabit, ZECHUT_MAX } from '../core/habit';
 import { findLesson } from '../lessons';
 
 /** One button showing the current language; opens a list of all languages in their own names. */
@@ -71,7 +71,7 @@ function AccountChip() {
   const h = useHabit();
   // the study streak by the avatar: lit — studied today; dim — the streak still holds, today not yet; out — broken / not started
   const state = h.today ? 'on' : h.streak > 0 ? 'wait' : 'out';
-  const streak = h.streak > 0 ? t('habit.streak', { n: h.streak }) : '';
+  const streak = h.streak > 0 ? `${t('habit.streak', { n: h.streak })}${h.zechut ? ` · 🛡 ${t('habit.zechutCount', { n: h.zechut, max: ZECHUT_MAX })}` : ''}` : '';
   const how = t(h.today ? 'habit.today' : h.streak > 0 ? 'habit.notYet' : h.back ? 'habit.back' : 'habit.first');
   const label = [nick ?? t('acc.chipGuest'), streak, how].filter(Boolean).join(' · ');
   return (

@@ -99,6 +99,9 @@ for (const lang of ['ru', 'en', 'de'])
     [{ s: 1, d: '2026-11-09', keep: '2026-11-10' }, '2026-11-10', /второй день/],
     [{ s: 5, d: '2026-11-08', keep: '2026-11-09' }, '2026-11-10', /^(?!.*подряд)/],
     [null, '2026-11-10', /^(?!.*серия)/],
+    [{ s: 5, d: '2026-11-08', keep: '2026-11-09', z: 2, k: ['2026-11-09', '2026-11-10', '2026-11-11'] }, '2026-11-10', /Заслуга сохранила.*Осталось заслуг: 1/],
+    [{ s: 5, d: '2026-11-08', keep: '2026-11-09', z: 2, k: ['2026-11-09', '2026-11-10', '2026-11-11'] }, '2026-11-11', /последний шанс/],
+    [{ s: 5, d: '2026-11-08', keep: '2026-11-09', z: 2, k: ['2026-11-09', '2026-11-10', '2026-11-11'] }, '2026-11-12', /^(?!.*(подряд|Заслуга))/],
   ];
   for (const [st, today, re] of cases) if (!re.test(hookLine('ru', st, today, 0))) err(`sw.js hook ${JSON.stringify(st)} ${today}: ${hookLine('ru', st, today, 0)}`);
   // the streak for the reminder: learnt Fri 6.11 and Sun 8.11 (Shabbat between) — 2 days, continues on Mon 9.11
@@ -112,7 +115,23 @@ for (const lang of ['ru', 'en', 'de'])
   store['niflaot:study-days'] = JSON.stringify({ '2026-11-05': 1, '2026-11-06': 1 });
   const f = streakForReminder('2026-11-06');
   if (f?.keep !== '2026-11-08') err(`streakForReminder over Shabbat: ${JSON.stringify(f)}`);
+  // with a merit (3 days in a row): the streak lives through Mon 9.11 and, covered, Tue 10.11
+  store['niflaot:study-days'] = JSON.stringify({ '2026-11-04': 1, '2026-11-05': 1, '2026-11-06': 1 });
+  const z = streakForReminder('2026-11-06');
+  if (z?.z !== 1 || z.k.join() !== '2026-11-08,2026-11-09') err(`streakForReminder with a merit: ${JSON.stringify(z)}`);
   g.localStorage = had;
+}
+
+// the evening reminder (assistant/src/rules.ts): only on an «alert» day, at 20:00 (21:00 for the 19:00 hour), nothing learnt, once, not on Friday evening
+{
+  const { eveningDue } = await import('../assistant/src/rules');
+  const sub = { hour: 8, alert: JSON.stringify(['2026-11-10']), done: '2026-11-09', eve: null };
+  const at = (hour: number, date = '2026-11-10', weekday = 2) => ({ hour, date, weekday });
+  if (!eveningDue(sub, at(20))) err('evening: due');
+  if (eveningDue(sub, at(19)) || eveningDue({ ...sub, done: '2026-11-10' }, at(20)) || eveningDue({ ...sub, eve: '2026-11-10' }, at(20))) err('evening: not due');
+  if (eveningDue(sub, at(20, '2026-11-11', 3))) err('evening: only on an alert day');
+  if (eveningDue({ ...sub, alert: JSON.stringify(['2026-11-13']) }, at(20, '2026-11-13', 5))) err('evening: not on Friday evening');
+  if (!eveningDue({ ...sub, hour: 19 }, at(21)) || eveningDue({ ...sub, hour: 19 }, at(20))) err('evening: 21:00 for the 19:00 hour');
 }
 
 // «Учёба каждый день» (src/core/habit.ts): Shabbat doesn't break the streak, a missed weekday does
@@ -129,8 +148,21 @@ if (hs.streak !== 2 || hs.best !== 2) err(`habit: a missed weekday breaks it ${J
 hs = st(['2026-10-19'], '2026-10-22');
 if (hs.streak !== 0 || !hs.back || hs.repair) err(`habit: two missed days break it ${JSON.stringify(hs)}`);
 // «Восполнить»: one missed weekday after a streak — made up, the streak goes on; two missed — not; once in 30 days
+hs = st(['2026-10-16', '2026-10-18'], '2026-10-20');
+if (hs.repair?.day !== '2026-10-19' || hs.repair.streak !== 3) err(`habit: repair over Shabbat ${JSON.stringify(hs)}`);
+// «Заслуга»: the first after 3 days in a row — a missed weekday is covered, the streak stays (doesn't grow), no repair needed
 hs = st(['2026-10-15', '2026-10-16', '2026-10-18'], '2026-10-20');
-if (hs.repair?.day !== '2026-10-19' || hs.repair.streak !== 4) err(`habit: repair over Shabbat ${JSON.stringify(hs)}`);
+if (hs.streak !== 3 || hs.repair || hs.back || hs.zechut !== 0 || hs.saved !== '2026-10-19') err(`habit: a merit covers a missed day ${JSON.stringify(hs)}`);
+// 3 + 7 days in a row — two merits (the most): two missed weekdays are covered, a third breaks the streak
+const run10 = ['2026-11-01', '2026-11-02', '2026-11-03', '2026-11-04', '2026-11-05', '2026-11-06', '2026-11-08', '2026-11-09', '2026-11-10', '2026-11-11'];
+hs = st(run10, '2026-11-11');
+if (hs.streak !== 10 || hs.zechut !== 2 || hs.zechutIn !== 0 || hs.goal.n !== 18 || hs.goal.left !== 8) err(`habit: two merits ${JSON.stringify(hs)}`);
+hs = st([...run10, '2026-11-15'], '2026-11-15');
+if (hs.streak !== 11 || hs.zechut !== 0 || !hs.today) err(`habit: two missed days covered ${JSON.stringify(hs)}`);
+hs = st([...run10, '2026-11-16'], '2026-11-16');
+if (hs.streak !== 1 || hs.best !== 10) err(`habit: three missed days break it ${JSON.stringify(hs)}`);
+hs = st(['2026-11-01', '2026-11-02'], '2026-11-02');
+if (hs.zechut !== 0 || hs.zechutIn !== 1) err(`habit: the first merit after 3 days ${JSON.stringify(hs)}`);
 hs = st(['2026-10-15', '2026-10-16'], '2026-10-21');
 if (hs.repair || !hs.back) err(`habit: two missed days are not made up ${JSON.stringify(hs)}`);
 if (habitStats(new Set(['2026-10-18']), '2026-10-20', 1).repair) err('habit: a second repair within 30 days');
@@ -141,4 +173,4 @@ if (errors.length) {
   console.error(errors.map((e) => '✗ ' + e).join('\n'));
   process.exit(1);
 }
-console.log('✓ daily reminder: VAPID signature, Shabbat rules, push services, hours, anchors, service worker, study streak');
+console.log('✓ daily reminder: VAPID signature, Shabbat rules, push services, hours, anchors, service worker, study streak, merits, evening reminder');

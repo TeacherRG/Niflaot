@@ -127,7 +127,25 @@ async function savePrefs(lang: Locale) {
   // hour, tz, api, key — for «pushsubscriptionchange» in public/sw.js: the browser replaced the subscription → the worker tells the server itself
   const s = saved();
   const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
-  await c.put(PREFS, new Response(JSON.stringify({ lang, hour: s?.hour, tz, api: ASSISTANT_URL, key: serverKey, mode: currentMode(), wordsDue: wordsDue(), wordsKnownDue: wordsDue(true), zip: zipReminder(localStorage.getItem(ZIP_KEY)), anchor: saved()?.anchor, study: streakForReminder() }), { headers: { 'Content-Type': 'application/json' } }));
+  const study = streakForReminder();
+  await c.put(PREFS, new Response(JSON.stringify({ lang, hour: s?.hour, tz, api: ASSISTANT_URL, key: serverKey, mode: currentMode(), wordsDue: wordsDue(), wordsKnownDue: wordsDue(true), zip: zipReminder(localStorage.getItem(ZIP_KEY)), anchor: saved()?.anchor, study }), { headers: { 'Content-Type': 'application/json' } }));
+  if (s?.endpoint) void reportStudy(s.endpoint, study);
+}
+
+const STUDY_SENT = 'niflaot:push-study';
+/**
+ * The evening reminder (assistant/src/push.ts): the server learns only the last day of study and the days the streak
+ * is at risk (the ordinary days it lives through, src/core/habit.ts) — then, at 20:00 of such a day with nothing learnt,
+ * it sends one more push. Sent only when it changed.
+ */
+async function reportStudy(endpoint: string, st: ReturnType<typeof streakForReminder>) {
+  const body = { endpoint, done: st?.d ?? null, alert: st && st.s > 0 ? st.k.slice(0, 4) : [] };
+  const key = JSON.stringify(body);
+  try {
+    if (localStorage.getItem(STUDY_SENT) === key) return;
+    await api('study', body);
+    localStorage.setItem(STUDY_SENT, key);
+  } catch {}
 }
 
 /**
