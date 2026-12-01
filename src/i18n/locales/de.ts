@@ -2218,7 +2218,7 @@ const de: Messages = {
   'ry.done': "Verse gelesen: {m} · Sinn verstanden: {n}",
   'ry.doneSub': "Das sind echte Verse des Tanach — und du hast sie selbst gelesen.",
   'ry.none': "Noch gibt es keinen Vers, in dem du alle Wörter kennst. Lerne die Wörter der Stufen unten oder markiere sie in „Meine Wörter“ — dann öffnen sich Verse.",
-  'ln.weakForms': "Schwierige Vorsilben: {n}",
+  'ln.weakForms': "Schwierige Formen: {n}",
   'ln.newForms': "Neue Formen: {n} · Lektionen: {k}",
   'ln.forms': "Wortformen",
   'ln.formsSub': "Im Tanach steht ein Wort selten allein: Buchstaben wachsen vorn und hinten an. Lerne sie zu sehen — dann erkennst du ein bekanntes Wort in jedem Vers.",

@@ -2218,7 +2218,7 @@ const en: Messages = {
   'ry.done': "Verses read: {m} · meaning understood: {n}",
   'ry.doneSub': "These are real verses of Tanakh — and you read them yourself.",
   'ry.none': "There is no verse yet where you know every word. Learn the words of the levels below or mark them in “My words” — and verses will open.",
-  'ln.weakForms': "Tricky prefixes: {n}",
+  'ln.weakForms': "Tricky forms: {n}",
   'ln.newForms': "New forms: {n} · lessons: {k}",
   'ln.forms': "Word forms",
   'ln.formsSub': "In Tanakh a word seldom stands bare: letters grow onto it in front and behind. Learn to see them — and you will recognise a known word in any verse.",
