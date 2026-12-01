@@ -213,6 +213,25 @@ export function Face({
   );
 }
 
+/** Clock hands: an hour hand and a minute hand, twelve ticks; the halachic time is gold, the ordinary — tchelet. */
+function Hands({ cx, cy, r, h, m, halachic }: { cx: number; cy: number; r: number; h: number; m: number; halachic: boolean }) {
+  const at = (deg: number, len: number) => [cx + len * Math.sin((deg * Math.PI) / 180), cy - len * Math.cos((deg * Math.PI) / 180)] as const;
+  const [hx, hy] = at((h % 12) * 30 + m * 0.5, r * 0.55);
+  const [mx, my] = at(m * 6, r * 0.85);
+  return (
+    <g className={`clk-hands${halachic ? ' hal' : ''}`}>
+      {Array.from({ length: 12 }, (_, i) => {
+        const [x1, y1] = at(i * 30, r * (i % 3 ? 0.9 : 0.8));
+        const [x2, y2] = at(i * 30, r);
+        return <line key={i} className="tick" x1={x1} y1={y1} x2={x2} y2={y2} />;
+      })}
+      <line className="hh" x1={cx} y1={cy} x2={hx} y2={hy} />
+      <line className="mh" x1={cx} y1={cy} x2={mx} y2={my} />
+      <circle cx={cx} cy={cy} r={r * 0.08} />
+    </g>
+  );
+}
+
 /**
  * The face in the «Календарь» window (owner, 15.11.2026: «добавь циферблат в страничку календарь»): the clock of the
  * reader's city with the marks chosen on the page «Часы», and the way there — to choose the marks and to set the alarms.
@@ -272,7 +291,19 @@ export function BigFace({
   hm,
   short = hm,
   name,
+  main = 'civil',
+  analog = false,
+  sub = null,
+  halachic = null,
 }: {
+  /** the big time: the ordinary clock or the halachic one (as «Пеле Шаон»: «два времени на одном циферблате») */
+  main?: 'civil' | 'halachic';
+  /** the big time with hands */
+  analog?: boolean;
+  /** the small dial below — the other time, in digits or with hands; null — none */
+  sub?: 'digital' | 'analog' | null;
+  /** hours and minutes of the half of the day gone by (0:00 … 11:59); null — no half (the sun does not rise or set) */
+  halachic?: { h: number; m: number } | null;
   now: Date;
   zone: string;
   /** the half of the day the rim shows — see `dial` */
@@ -301,7 +332,7 @@ export function BigFace({
   for (const d of dots) for (const o of dots) if (o !== d) d.hit = Math.max(4.5, Math.min(d.hit, Math.hypot(d.x - o.x, d.y - o.y) / 2));
   // the written times: moved apart along the rim so that none covers another
   const labelled = dots.filter((d) => d.label).sort((a, b) => a.turn - b.turn);
-  const GAP = 0.045;
+  const GAP = 0.06;
   const turns = labelled.map((d) => d.turn);
   for (let i = 1; i < turns.length; i++) turns[i] = Math.max(turns[i], turns[i - 1] + GAP);
   const frac = (x: number, y: number) => [(x - BIG_BOX.x) / BIG_BOX.w, (y - BIG_BOX.y) / BIG_BOX.h] as const;
@@ -337,21 +368,51 @@ export function BigFace({
         </g>
       ))}
       {tziruf && ring && (
-        <text className="clk-tziruf he" lang="he" x="100" y="154" textAnchor="middle" dominantBaseline="central" direction="rtl">
+        <text className="clk-tziruf he" lang="he" x="100" y={sub ? 148 : 154} textAnchor="middle" dominantBaseline="central" direction="rtl">
           {nameOfHour(ring.hour, ring.day)}
         </text>
       )}
-      <text className="clk-big" x="100" y="91" textAnchor="middle" dominantBaseline="central">
-        {two(h)}:{two(m)}
-      </text>
-      <text className="clk-bigs" x="100" y="114" textAnchor="middle" dominantBaseline="central">
-        {two(s)}
-      </text>
-      {hourLabel && (
-        <text className="clk-hour" x="100" y="131" textAnchor="middle" dominantBaseline="central">
-          {hourLabel}
-        </text>
-      )}
+      {(() => {
+        const civil = { h, m };
+        const big = main === 'halachic' ? halachic : civil;
+        const other = main === 'halachic' ? civil : halachic;
+        const hal = main === 'halachic';
+        return (
+          <>
+            {analog && big ? (
+              <Hands cx={100} cy={95} r={31} h={big.h} m={big.m} halachic={hal} />
+            ) : (
+              <>
+                <text className={`clk-big${hal ? ' hal' : ''}`} x="100" y="91" textAnchor="middle" dominantBaseline="central">
+                  {big ? `${two(big.h)}:${two(big.m)}` : '--:--'}
+                </text>
+                {!hal && (
+                  <text className="clk-bigs" x="100" y="114" textAnchor="middle" dominantBaseline="central">
+                    {two(s)}
+                  </text>
+                )}
+              </>
+            )}
+            {hourLabel && (
+              <text className="clk-hour" x="100" y={analog ? 133 : sub ? 128 : 131} textAnchor="middle" dominantBaseline="central">
+                {hourLabel}
+              </text>
+            )}
+            {sub && other && (
+              <g className={`clk-sub${hal ? '' : ' hal'}`}>
+                <circle cx="100" cy="168" r="12.5" />
+                {sub === 'analog' ? (
+                  <Hands cx={100} cy={168} r={10} h={other.h} m={other.m} halachic={!hal} />
+                ) : (
+                  <text x="100" y="168" textAnchor="middle" dominantBaseline="central">
+                    {two(other.h)}:{two(other.m)}
+                  </text>
+                )}
+              </g>
+            )}
+          </>
+        );
+      })()}
     </svg>
   );
 }

@@ -520,6 +520,8 @@ const PERMISSION_OK: Record<string, RegExp> = {
   'core/push.ts': /^requestPermission$/,
   'core/singing.ts': /^getUserMedia$/,
   'core/keepAwake.ts': /^wakeLock$/,
+  // the compass of «Часы» (Kiddush Levana, the way to Jerusalem): the orientation sensor, only after «Включить компас»
+  'core/compass.ts': /^(DeviceOrientationEvent|requestPermission)$/,
 };
 const PERMISSION_APIS =
   /\b(getUserMedia|getDisplayMedia|enumerateDevices|geolocation|getCurrentPosition|watchPosition|SpeechRecognition|requestPermission|requestMIDIAccess|DeviceOrientationEvent|DeviceMotionEvent|wakeLock|bluetooth|navigator\.usb|navigator\.serial|navigator\.hid)\b/;

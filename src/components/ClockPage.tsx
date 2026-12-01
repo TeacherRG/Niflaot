@@ -9,8 +9,14 @@ import { KabbalahMiniDial, KabbalahWindow } from './KabbalahMiniDial';
 import { KMINI_KEY, loadKmini } from '../core/kabbalahHours';
 import { dayTimes, hebrewDateText, hebrewDayMonth, isErevPesach } from '../core/hebcal';
 import { currentPlace, PLACE_EVENT } from '../core/places';
-import { addDays, BEFORE, cleanMarks, DEADLINES, halfOf, halfTimes, hourOf, isoIn, nextRing, restAt, ringOn, shabbatSpan, shownDay, TIME_IDS, type Alarm, type AlarmKind, type Rest, type Spot, type TimeId } from '../core/clock';
-import { armSound, currentSpot, loadAlarm, ring, saveAlarm, soundReady } from '../core/alarm';
+import { addDays, BEFORE, cleanMarks, DEADLINES, halfOf, halfTimes, hourOf, isCustom, isoIn, nextRing, restAt, ringOn, shabbatSpan, shownDay, TIME_IDS, type Alarm, type AlarmKind, type Rest, type Spot, type TimeId, type WakeMode } from '../core/clock';
+import { allKinds, armSound, currentSpot, loadAlarm, removeCustom, ring, saveAlarm, soundReady } from '../core/alarm';
+import { ALARM_EVENT, kashrutAt } from '../core/alarmStore';
+import { CLOCK_SETTINGS_EVENT, loadClockSettings } from '../core/clockSettings';
+import { mevarchim } from '../core/jewishCal';
+import { klNow } from '../core/moon';
+import { useKeepAwake } from '../core/keepAwake';
+import { CalendarPanel, ClockLegend, CompassPanel, KashrutCard, MevarchimBlock, MevarchimPill, minhagNote, MoonPill, MoreAlarms, SeventhHour, SettingsPanel } from './ClockSheets';
 
 const MIN = 60_000;
 const DAYS = [0, 1, 2, 3, 4, 5, 6];
@@ -20,7 +26,7 @@ const DAYS = [0, 1, 2, 3, 4, 5, 6];
  * study (at a time; its ring leads to the passage of the day of the Prophets and Writings). Both keep quiet on Shabbat,
  * Yom Tov and Yom Kippur.
  */
-function AlarmCard({ kind, now, spot, zone, onChange }: { kind: AlarmKind; now: Date; spot: Spot | null; zone: string; onChange?: () => void }) {
+function AlarmCard({ kind, now, spot, zone, onChange, onOpen, onDeleted }: { kind: AlarmKind; now: Date; spot: Spot | null; zone: string; onChange?: () => void; onOpen?: (id: `c${number}`) => void; onDeleted?: () => void }) {
   const { t, locale } = useI18n();
   const [alarm, setAlarm] = useState<Alarm>(() => loadAlarm(kind));
   const lang = uiLang(locale);
@@ -68,7 +74,7 @@ function AlarmCard({ kind, now, spot, zone, onChange }: { kind: AlarmKind; now: 
   return (
     <section className={`clk-alarm ${kind}${alarm.on ? ' on' : ''}`} aria-labelledby={`clk-alarm-${kind}`}>
       <div className="clk-alarm-head">
-        <h2 id={`clk-alarm-${kind}`}>{t(study ? 'clock.study' : 'clock.alarm')}</h2>
+        <h2 id={`clk-alarm-${kind}`}>{isCustom(kind) ? t('clock.alarmN', { n: Number(kind.slice(1)) + 1 }) : t(study ? 'clock.study' : 'clock.alarm')}</h2>
         <label className="clk-switch">
           <input type="checkbox" checked={alarm.on} disabled={!spot} onChange={(e) => change({ on: e.target.checked })} />
           <span aria-hidden="true" />
@@ -93,12 +99,12 @@ function AlarmCard({ kind, now, spot, zone, onChange }: { kind: AlarmKind; now: 
         <fieldset className="clk-mode">
           <legend>{t('clock.when')}</legend>
           <label>
-            <input type="radio" name="clk-mode" checked={alarm.mode === 'clock'} onChange={() => change({ mode: 'clock' })} />
+            <input type="radio" name={`clk-mode-${kind}`} checked={alarm.mode === 'clock'} onChange={() => change({ mode: 'clock' })} />
             <span>{t('clock.modeClock')}</span>
             {timeInput}
           </label>
           <label>
-            <input type="radio" name="clk-mode" checked={alarm.mode === 'shma'} onChange={() => change({ mode: 'shma' })} />
+            <input type="radio" name={`clk-mode-${kind}`} checked={alarm.mode === 'shma'} onChange={() => change({ mode: 'shma' })} />
             <span>{t('clock.modeShma')}</span>
             <select aria-label={t('clock.modeShma')} value={alarm.before} onChange={(e) => change({ before: Number(e.target.value), mode: 'shma' })}>
               {BEFORE.map((n) => (
@@ -128,6 +134,16 @@ function AlarmCard({ kind, now, spot, zone, onChange }: { kind: AlarmKind; now: 
         </label>
       </div>
 
+      <p className="clk-set-l">{t('clock.wake.t')}</p>
+      <div className="clk-chips" role="group" aria-label={t('clock.wake.t')}>
+        {(['both', 'sound', 'light'] as WakeMode[]).map((m) => (
+          <button key={m} type="button" className={alarm.wake === m ? 'on' : ''} aria-pressed={alarm.wake === m} onClick={() => change({ wake: m })}>
+            {t(`clock.wake.${m}` as MessageKey)}
+          </button>
+        ))}
+      </div>
+      <p className="clk-note">{t('clock.wake.note')}</p>
+
       {alarm.on && (
         <div className="clk-next" role="status">
           {next ? (
@@ -151,13 +167,24 @@ function AlarmCard({ kind, now, spot, zone, onChange }: { kind: AlarmKind; now: 
           className="btn ghost"
           onClick={() => {
             armSound();
-            ring({ kind, at: new Date(), test: true });
+            ring({ kind, at: new Date(), test: true, mode: alarm.wake });
           }}
         >
           {t('clock.test')}
         </button>
         {alarm.on && !soundReady() && <small>{t('clock.tapSound')}</small>}
       </div>
+      {isCustom(kind) && (
+        <button type="button" className="btn ghost clk-del" onClick={() => (removeCustom(kind), onDeleted?.())}>
+          {t('clock.del')}
+        </button>
+      )}
+      {kind === 'wake' && onOpen && (
+        <>
+          <MoreAlarms spot={spot} now={now} onOpen={onOpen} />
+          <KashrutCard spot={spot} />
+        </>
+      )}
     </section>
   );
 }
@@ -182,7 +209,7 @@ function shabbatOf(now: Date, spot: Spot) {
  * how long until it, «label on the face»); the city — a chip above; Shabbat, the two alarms, the list of all times and
  * «how we count» — buttons below that open sheets. Rules — src/core/clock.ts, the ring — src/core/alarm.ts.
  */
-type Panel = 'shabbat' | 'wake' | 'study' | 'times' | 'info' | 'city' | 'kabbalah' | null;
+type Panel = 'shabbat' | 'wake' | 'study' | 'times' | 'info' | 'city' | 'kabbalah' | 'settings' | 'calendar' | 'compass' | 'moon' | 'night' | `c${number}` | null;
 
 export function ClockPage() {
   const { t, locale, ui } = useI18n();
@@ -206,6 +233,7 @@ export function ClockPage() {
       localStorage.setItem(TZIRUF_KEY, tziruf ? '0' : '1');
     } catch {}
   };
+  const [tzAsk, setTzAsk] = useState(false);
   const [kmini, setKmini] = useState(loadKmini);
   const toggleKmini = () => {
     setKmini(!kmini);
@@ -223,11 +251,17 @@ export function ClockPage() {
     const id = setInterval(() => setNow(new Date()), 1000);
     const on = () => redraw((n) => n + 1);
     window.addEventListener(PLACE_EVENT, on);
-    return () => (clearInterval(id), window.removeEventListener(PLACE_EVENT, on));
+    window.addEventListener(CLOCK_SETTINGS_EVENT, on);
+    window.addEventListener(ALARM_EVENT, on);
+    return () => (clearInterval(id), window.removeEventListener(PLACE_EVENT, on), window.removeEventListener(CLOCK_SETTINGS_EVENT, on), window.removeEventListener(ALARM_EVENT, on));
   }, []);
 
   const { place, zone, auto } = currentPlace();
   const spot: Spot | null = currentSpot();
+  const settings = loadClockSettings();
+  const minhag = settings.minhag;
+  // the times this community has: misheyakir and Mincha Ketana — only the profile of Chabad
+  const timeIds = TIME_IDS.filter((id) => minhag === 'chabad' || (id !== 'misheyakir' && id !== 'minchaKetana'));
   const lang = uiLang(locale);
   const fmt = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(lang, { timeZone: zone, ...o });
   const hm = (d: Date) => fmt({ hour: '2-digit', minute: '2-digit' }).format(d);
@@ -250,7 +284,7 @@ export function ClockPage() {
   const hd = hebrewDayMonth(hebIso, ui);
   const sh = spot && shabbatOf(now, spot);
   // Erev Pesach: the last time to burn chametz (5 hours of the day, by the Alter Rebbe), floored to the minute
-  const chametzAt = shown && spot && isErevPesach(shown.iso) ? dayTimes(shown.iso, spot.lat, spot.lon, spot.zone).biurChametz : null;
+  const chametzAt = shown && spot && minhag === 'chabad' && isErevPesach(shown.iso) ? dayTimes(shown.iso, spot.lat, spot.lon, spot.zone).biurChametz : null;
   const chametz = chametzAt && new Date(Math.floor(chametzAt.getTime() / MIN) * MIN);
   // the half of the day on the rim (day or night, 12 halachic hours) and the times that fall in it
   const half = spot && halfOf(now, spot);
@@ -270,12 +304,21 @@ export function ClockPage() {
 
   // the dots of the face: the times of the day that fall in this half; candle lighting and the end of Shabbat — when they are in it too
   const events: FaceEvent[] = [];
-  for (const id of TIME_IDS) { const at = inHalf[id]; if (at) events.push({ id, at, color: COLOR[id], label: marks.includes(id) }); }
+  for (const id of timeIds) { const at = inHalf[id]; if (at) events.push({ id, at, color: COLOR[id], label: marks.includes(id) }); }
   if (sh && half) for (const id of ['candles', 'havdalah'] as const) {
     const at = sh[id];
     if (at && at > half.start && at <= half.end) events.push({ id, at, color: colorOf(id), label: true });
   }
   const upcoming = events.filter((e) => e.at > now).sort((a, b) => a.at.getTime() - b.at.getTime())[0];
+  // the times written on the face: only the coming ones — the chosen and always the next (owner of «Пеле Шаон», 18.11.2026:
+  // «цифры прошедших зманим не нужны, нужны следующих»)
+  for (const e of events) e.label = e.at > now && (e.label || e === upcoming);
+  // Kiddush Levana tonight, and Shabbat Mevarchim on Friday and Saturday — a pill under the face
+  const kl = spot ? klNow(now, spot) : null;
+  const wd = new Date(`${todayIso}T12:00:00Z`).getUTCDay();
+  const mev = spot && (wd === 5 || wd === 6) ? mevarchim(todayIso, spot.il) : null;
+  // the two times: the ordinary clock and the halachic one (hours and minutes of the half of the day gone by)
+  const halachic = half ? (() => { const x = Math.floor(Math.min(0.99999, Math.max(0, (now.getTime() - half.start.getTime()) / (half.end.getTime() - half.start.getTime()))) * 720); return { h: Math.floor(x / 60), m: x % 60 }; })() : null;
   const next = upcoming ? { id: upcoming.id, at: upcoming.at, left: until(upcoming.at, isDeadline(upcoming.id)) } : null;
   const popEvent = pop && events.find((e) => e.id === pop.id);
 
@@ -304,6 +347,18 @@ export function ClockPage() {
     const r = a.on && spot ? nextRing(a, now, spot) : null;
     return r ? wdTime(r.at) : t('clock.off2');
   };
+  // the dock «Alarm»: the nearest of the alarm clock and one's own; the meat → dairy timer, while it runs
+  const wakeText = () => {
+    const k = kashrutAt();
+    const ats = [k > now.getTime() ? new Date(k) : null, ...allKinds().filter((x) => x !== 'study').map((x) => { const a = loadAlarm(x); return a.on && spot ? nextRing(a, now, spot)?.at ?? null : null; })].filter((d): d is Date => !!d);
+    return ats.length ? wdTime(new Date(Math.min(...ats.map((d) => d.getTime())))) : t('clock.off2');
+  };
+  const friday = (() => {
+    if (wd === 5) return todayIso;
+    if (wd === 6 && Number(fmt({ hour: 'numeric', hourCycle: 'h23' }).format(now)) < 12) return addDays(todayIso, -1);
+    return null;
+  })();
+  const askTziruf = () => (tziruf ? toggleTziruf() : setTzAsk(true));
   const shabbatOn = !!(sh?.candles && now >= sh.candles);
 
   return (
@@ -317,7 +372,7 @@ export function ClockPage() {
             <span>{city || t('calendar.choose')}</span>
             <Icon name="chevron" size={14} />
           </button>
-          <p className="clk2-date">
+          <button type="button" className="clk2-date" onClick={() => setPanel('calendar')} aria-label={t('clock.cal.t')}>
             <b className="clk2-hday">
               <span className="clk2-hnum">{hd.day}</span> {hd.month} <small>{hd.year}</small>
             </b>
@@ -328,11 +383,26 @@ export function ClockPage() {
               · {fmt({ weekday: 'short', day: 'numeric', month: 'long' }).format(now)}
             </span>
             {shown?.tomorrow && <small>{t('calendar.evening')}</small>}
-          </p>
-          <button type="button" className="clk2-chip icon" onClick={() => setPanel('info')} aria-label={t('clock.info')} title={t('clock.info')}>
-            <Icon name="info" size={18} />
           </button>
+          <div className="clk2-tools">
+            {spot && (
+              <button type="button" className="clk2-chip icon" onClick={() => setPanel('compass')} aria-label={t('clock.compass')} title={t('clock.compass')}>
+                <Icon name="compass" size={18} />
+              </button>
+            )}
+            <button type="button" className="clk2-chip icon" onClick={() => setPanel('settings')} aria-label={t('clock.set.title')} title={t('clock.set.title')}>
+              <Icon name="gear" size={18} />
+            </button>
+            <button type="button" className="clk2-chip icon" onClick={() => setPanel('info')} aria-label={t('clock.help')} title={t('clock.help')}>
+              <Icon name="info" size={18} />
+            </button>
+          </div>
         </div>
+        {auto && place && (
+          <button type="button" className="clk2-warn" onClick={() => setPanel('city')}>
+            {t('clock.cityGuess')}
+          </button>
+        )}
 
         <div className="clk2-stage" ref={stage}>
           {shown ? (
@@ -347,11 +417,16 @@ export function ClockPage() {
                 tziruf={tziruf}
                 hm={hm}
                 short={hmShort}
+                main={settings.main}
+                analog={settings.style === 'analog'}
+                sub={settings.sub ? settings.subStyle : null}
+                halachic={halachic}
                 name={nameOf}
                 onPick={(id, fx, fy) => setPop(pop?.id === id && pop.pinned ? null : { id, fx, fy, pinned: true })}
                 onHover={(id, fx, fy) => setPop((p) => (p?.pinned ? p : id ? { id, fx, fy, pinned: false } : null))}
               />
               {half && kmini && <KabbalahMiniDial hour={hourOf(now, half)} day={half.day} onOpen={() => setPanel('kabbalah')} />}
+              {!half && <p className="clk2-polar">{t('clock.polar')}</p>}
             </>
           ) : (
             <div className="clk2-nocity">
@@ -390,7 +465,7 @@ export function ClockPage() {
             </div>
           )}
         </div>
-        {shown && !pop && <p className="clk2-hint">{t('clock.hint')}</p>}
+        {shown && !pop && (kl ? <MoonPill kl={kl} onClick={() => setPanel('moon')} /> : mev ? <MevarchimPill m={mev} onClick={() => setPanel('shabbat')} /> : half && <p className="clk2-hint">{t('clock.hint')}</p>)}
 
         <nav className="clk2-dock" aria-label={t('clock.title')}>
           <button type="button" className={`clk2-tool shabbat${shabbatOn ? ' live' : ''}`} onClick={() => setPanel('shabbat')}>
@@ -401,7 +476,7 @@ export function ClockPage() {
           <button type="button" className="clk2-tool" onClick={() => setPanel('wake')}>
             <Icon name="bell" size={22} />
             <b>{t('clock.dock.alarm')}</b>
-            <small>{alarmText('wake')}</small>
+            <small>{wakeText()}</small>
           </button>
           <button type="button" className="clk2-tool" onClick={() => setPanel('study')}>
             <Icon name="book" size={22} />
@@ -451,15 +526,28 @@ export function ClockPage() {
                 </li>
               ))}
             </ul>
+            {!sh.havdalah && <p className="clk-warn">{t('clock.polarShabbat')}</p>}
+            {spot && <SeventhHour friday={sh.fri} spot={spot} now={now} />}
             <p className="clk-note">{t('clock.shabbatNote')}</p>
+            {(() => {
+              const m = mevarchim(sh.fri, spot?.il);
+              return m && <MevarchimBlock m={m} minhag={minhag} />;
+            })()}
           </div>
         ) : (
           <p className="clk-note">{t('clock.noCity')}</p>
         )}
       </Sheet>
 
-      <Sheet open={panel === 'wake' || panel === 'study'} onClose={() => setPanel(null)} title={t(panel === 'study' ? 'clock.study' : 'clock.alarm')} closeLabel={t('menu.close')}>
-        {(panel === 'wake' || panel === 'study') && <AlarmCard kind={panel} now={now} spot={spot} zone={zone} onChange={() => redraw((n) => n + 1)} />}
+      <Sheet
+        open={panel === 'wake' || panel === 'study' || (!!panel && isCustom(panel))}
+        onClose={() => setPanel(null)}
+        title={panel && isCustom(panel) ? t('clock.alarmN', { n: Number(panel.slice(1)) + 1 }) : t(panel === 'study' ? 'clock.study' : 'clock.alarm')}
+        closeLabel={t('menu.close')}
+      >
+        {(panel === 'wake' || panel === 'study' || (panel && isCustom(panel))) && (
+          <AlarmCard key={panel} kind={panel} now={now} spot={spot} zone={zone} onChange={() => redraw((n) => n + 1)} onOpen={(id) => setPanel(id)} onDeleted={() => setPanel('wake')} />
+        )}
         <p className="clk-note">{t('clock.limits')}</p>
       </Sheet>
 
@@ -467,8 +555,9 @@ export function ClockPage() {
         {shown ? (
           <div className="clk-times">
             {shown.tomorrow && <p className="clk-tomorrow">{t('clock.tomorrow', { date: dayText(new Date(now.getTime() + 24 * 60 * MIN)) })}</p>}
+            {friday && spot && <SeventhHour friday={friday} spot={spot} now={now} />}
             <ul>
-              {TIME_IDS.map((id) => {
+              {timeIds.map((id) => {
                 const at = shown.times[id];
                 const past = !!at && at <= now;
                 const on = marks.includes(id);
@@ -498,8 +587,9 @@ export function ClockPage() {
                 </li>
               )}
             </ul>
+            {!shown.times.tzeit && <p className="clk-warn">{t('clock.polarNight')}</p>}
             <label className="clk2-pop-toggle clk2-tz">
-              <input type="checkbox" checked={tziruf} onChange={toggleTziruf} />
+              <input type="checkbox" checked={tziruf} onChange={askTziruf} />
               {t('clock.tziruf')}
             </label>
             {tziruf && <p className="clk-note">{t('clock.tzirufNote')}</p>}
@@ -520,14 +610,73 @@ export function ClockPage() {
         <TzirufMore />
       </Sheet>
 
-      <Sheet open={panel === 'info'} onClose={() => setPanel(null)} title={t('clock.info')} closeLabel={t('menu.close')}>
-        <p className="clk-note">{t('clock.note')}</p>
+      <Sheet open={panel === 'info'} onClose={() => setPanel(null)} title={t('clock.help')} closeLabel={t('menu.close')}>
+        <ClockLegend />
+        <h3>{t('clock.info')}</h3>
+        <p className="clk-note">{minhagNote(t, minhag)}</p>
         <p className="clk-note">{t('clock.shabbatNote')}</p>
         <p className="clk-note">{t('clock.limits')}</p>
         <TzirufMore />
+        {spot && (
+          <button type="button" className="btn ghost" onClick={() => setPanel('night')}>
+            🌙 {t('clock.night')}
+          </button>
+        )}
       </Sheet>
 
+      <Sheet open={panel === 'settings'} onClose={() => setPanel(null)} title={t('clock.set.title')} closeLabel={t('menu.close')}>
+        {panel === 'settings' && <SettingsPanel onChange={() => redraw((n) => n + 1)} />}
+      </Sheet>
+
+      <Sheet open={panel === 'calendar'} onClose={() => setPanel(null)} title={t('clock.cal.t')} closeLabel={t('menu.close')}>
+        {panel === 'calendar' && <CalendarPanel spot={spot} now={now} />}
+      </Sheet>
+
+      <Sheet open={panel === 'compass' || panel === 'moon'} onClose={() => setPanel(null)} title={t('clock.compass')} closeLabel={t('menu.close')}>
+        {(panel === 'compass' || panel === 'moon') && spot && <CompassPanel spot={spot} startMoon={panel === 'moon'} />}
+      </Sheet>
+
+      <Sheet open={tzAsk} onClose={() => setTzAsk(false)} title={t('clock.tzWarn.t')} closeLabel={t('menu.close')}>
+        <p>{t('clock.tzWarn.body')}</p>
+        <div className="clk-confirm">
+          <button type="button" className="btn" onClick={() => (setTzAsk(false), toggleTziruf())}>
+            {t('clock.tzWarn.on')}
+          </button>
+          <button type="button" className="btn ghost" onClick={() => setTzAsk(false)}>
+            {t('clock.tzWarn.cancel')}
+          </button>
+        </div>
+      </Sheet>
+
+      {panel === 'night' && spot && half !== undefined && (
+        <NightScreen onClose={() => setPanel(null)}>
+          <BigFace now={now} zone={zone} half={half} hourLabel={hourLabel} events={events} active={null} tziruf={tziruf} hm={hm} short={hmShort} name={nameOf} onPick={() => setPanel(null)} main={settings.main} analog={settings.style === 'analog'} sub={null} halachic={halachic} />
+        </NightScreen>
+      )}
+
     </>
+  );
+}
+
+/**
+ * The night screen by the bed (as «Пеле Шаон»): the same face on black, without taps; the screen stays on while it is open
+ * (the browser's wake lock), and the face moves a little every minute so as not to burn the screen. A tap — back.
+ */
+function NightScreen({ onClose, children }: { onClose: () => void; children: React.ReactNode }) {
+  const { t } = useI18n();
+  useKeepAwake(true);
+  const [shift, setShift] = useState([0, 0]);
+  useEffect(() => {
+    const id = setInterval(() => setShift([Math.round(Math.random() * 12 - 6), Math.round(Math.random() * 12 - 6)]), 60_000);
+    const esc = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    document.addEventListener('keydown', esc);
+    return () => (clearInterval(id), document.removeEventListener('keydown', esc));
+  }, [onClose]);
+  return (
+    <div className="clk-night" role="dialog" aria-modal="true" aria-label={t('clock.night')} onClick={onClose}>
+      <div style={{ transform: `translate(${shift[0]}px, ${shift[1]}px)` }}>{children}</div>
+      <small>{t('clock.nightExit')}</small>
+    </div>
   );
 }
 

@@ -48,6 +48,7 @@ export function AlarmRinger() {
   useEffect(() => {
     code?.setRingWords('wake', t('clock.alarm'), t('clock.ringBody'));
     code?.setRingWords('study', t('clock.studyRing'), t('clock.studyBody'));
+    code?.setRingWords('kashrut', t('clock.kash.title'), t('clock.kash.note'));
   }, [code, t]);
 
   // the ring of study leads to the passage of the day of the Prophets and Writings: its verses and its address
@@ -71,14 +72,20 @@ export function AlarmRinger() {
   if (!ringing || !code) return null;
   const time = new Intl.DateTimeFormat(uiLang(locale), { hour: '2-digit', minute: '2-digit' }).format(ringing.test ? new Date() : ringing.at);
   return (
-    <div className="alarm-ring no-print" role="alertdialog" aria-modal="true" aria-labelledby="alarm-ring-t">
+    <div className={`alarm-ring no-print${ringing.mode !== 'sound' ? ' light' : ''}`} role="alertdialog" aria-modal="true" aria-labelledby="alarm-ring-t">
       <div className="alarm-ring-card">
         <div className="alarm-ring-bell" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
             <path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15zM10 20.5a2 2 0 004 0M3.5 7.5A9 9 0 016 4M20.5 7.5A9 9 0 0018 4" />
           </svg>
         </div>
-        <h2 id="alarm-ring-t">{t(study ? 'clock.studyRing' : ringing.test ? 'clock.testing' : 'clock.alarm')}</h2>
+        <h2 id="alarm-ring-t">
+          {ringing.kind === 'kashrut'
+            ? t('clock.kash.title')
+            : /^c\d/.test(ringing.kind) && !ringing.test
+              ? t('clock.alarmN', { n: Number(ringing.kind.slice(1)) + 1 })
+              : t(study ? 'clock.studyRing' : ringing.test ? 'clock.testing' : 'clock.alarm')}
+        </h2>
         <p className="alarm-ring-time">{time}</p>
         {study && ringing.test && <p className="alarm-ring-sub">{t('clock.testing')}</p>}
         <div className="alarm-ring-btns">

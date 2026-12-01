@@ -1,6 +1,11 @@
 /**
  * «Часы» (src/core/clock.ts): the times of the day and the rules of the alarm — run by `npm run check`.
  */
+import { DEFAULT_CUSTOM, isCustom, MAX_CUSTOM } from '../src/core/clock';
+import { cleanClockSettings } from '../src/core/clockSettings';
+import { klNow, klWindow, moonPosition, jerusalemBearing } from '../src/core/moon';
+import { calDay, eventName, mevarchim, monthName, monthOf, seventhHour, upcoming } from '../src/core/jewishCal';
+import { cities, findCities } from '../src/core/places';
 import { addDays, cleanAlarm, cleanMarks, fracOf, halfOf, halfTimes, hourOf, TIME_IDS, dayKind, DEFAULT_ALARM, DEFAULT_STUDY, inIsrael, nextRing, restAt, shabbatSpan, shownDay, timesOf, candleMinutes, wallTime, type Alarm, type Spot } from '../src/core/clock';
 import { dayTimes, hebrewDayMonth, isErevPesach } from '../src/core/hebcal';
 import { HOUR_SIGNS, hourNames, NIGHT_TZIRUFIM, nameOfHour, TZIRUFIM, verseCode } from '../src/core/kabbalahHours';
@@ -62,7 +67,7 @@ ok(wallTime('2026-10-25', 6, 30, 'Europe/Vienna').toISOString() === '2026-10-25T
 ok(wallTime('2027-03-28', 6, 30, 'Europe/Vienna').toISOString() === '2027-03-28T04:30:00.000Z', 'wallTime: the day the clocks go forward');
 
 // the days of 5787: Rosh HaShana 12–13.09.2026 (Sat–Sun), Yom Kippur 21.09, Sukkot 26–27.09, Shmini Atzeret 3.10, Simchat Torah 4.10
-ok(dayKind('2026-09-13', false) === 'chag' && dayKind('2026-09-21', false) === 'chag', 'Rosh HaShana / Yom Kippur are not «chag»');
+ok(dayKind('2026-09-13', false) === 'chag' && dayKind('2026-09-21', false) === 'yomKippur', 'Rosh HaShana is «chag», Yom Kippur — «yomKippur»');
 ok(dayKind('2026-09-27', false) === 'chag' && dayKind('2026-09-27', true) === 'cholHamoed', 'the second day of Sukkot: diaspora / Israel');
 ok(dayKind('2026-09-29', false) === 'cholHamoed' && dayKind('2026-10-04', false) === 'chag' && dayKind('2026-10-04', true) === null, 'Chol HaMoed / Simchat Torah');
 ok(dayKind('2026-11-21', false) === 'shabbat' && dayKind('2026-11-18', false) === null, 'Shabbat / a weekday');
@@ -77,13 +82,14 @@ ok(restAt(at('2026-11-20', 16, 0), vienna) === 'shabbat', 'Friday 16:00 (after c
 ok(restAt(at('2026-11-21', 6, 30), vienna) === 'shabbat', 'Shabbat morning must rest');
 ok(restAt(at('2026-11-21', 16, 50), vienna) === 'shabbat', 'Shabbat, before it is out, must rest');
 ok(restAt(at('2026-11-21', 17, 30), vienna) === null, 'Saturday night must ring');
-ok(restAt(at('2026-09-21', 7, 0), vienna) === 'chag', 'Yom Kippur must rest');
-ok(restAt(at('2026-09-20', 20, 0), vienna) === 'chag', 'the night of Yom Kippur must rest');
+ok(restAt(at('2026-09-21', 7, 0), vienna) === 'yomKippur', 'Yom Kippur must rest');
+ok(restAt(at('2026-09-20', 20, 0), vienna) === 'yomKippur', 'the night of Yom Kippur must rest');
 ok(restAt(at('2026-09-13', 21, 0), vienna) === null, 'the night after Rosh HaShana must ring');
 ok(restAt(at('2026-09-12', 21, 0), vienna) === 'chag', 'Shabbat night into the second day of Rosh HaShana must rest');
 ok(restAt(at('2026-09-29', 7, 0), vienna) === null && restAt(at('2026-09-29', 7, 0), vienna, true) === 'cholHamoed', 'Chol HaMoed — by choice');
 ok(restAt(at('2026-09-27', 7, 0, jerusalem), jerusalem) === null && restAt(at('2026-09-27', 7, 0), vienna) === 'chag', 'the second day of Yom Tov: only in the diaspora');
-ok(restAt(at('2026-12-19', 12, 0, tromso), tromso) === 'shabbat' && restAt(at('2026-12-18', 13, 0, tromso), tromso) === null, 'no sunset: fixed hours');
+// no sunset (as «Пеле Шаон»: no made-up hours): quiet from midnight of the eve to midnight after the day, reason «unknown»
+ok(restAt(at('2026-12-19', 12, 0, tromso), tromso) === 'unknown' && restAt(at('2026-12-18', 13, 0, tromso), tromso) === 'unknown' && restAt(at('2026-12-17', 13, 0, tromso), tromso) === null && restAt(at('2026-12-20', 0, 30, tromso), tromso) === null, 'no sunset: quiet the eve and the day, «unknown»');
 
 // the next ring
 const daily: Alarm = { ...DEFAULT_ALARM, on: true, days: [0, 1, 2, 3, 4, 5, 6] };
@@ -170,7 +176,7 @@ for (const [name, s] of [['Vienna', vienna], ['Jerusalem', jerusalem]] as const)
   const spb: Spot = { lat: 59.94, lon: 30.31, zone: 'Europe/Moscow', il: false };
   const w = dayTimes('2026-06-20', spb.lat, spb.lon, spb.zone);
   ok(w.alot && w.alot < w.sunrise! && !w.shabbatEnd, 'St Petersburg, white night: dawn — solar midnight; no 8.5°');
-  ok(restAt(wallTime('2026-06-20', 23, 30, spb.zone), spb) === 'shabbat' && !restAt(wallTime('2026-06-21', 3, 0, spb.zone), spb), 'St Petersburg, white night: quiet until solar midnight');
+  ok(restAt(wallTime('2026-06-20', 23, 30, spb.zone), spb) === 'unknown' && !restAt(wallTime('2026-06-21', 3, 0, spb.zone), spb), 'St Petersburg, white night: no end of Shabbat — quiet until midnight, «unknown»');
   ok(isErevPesach('2027-04-21') && !isErevPesach('2027-04-22'), 'Erev Pesach 5787');
   const b = dayTimes('2027-04-21', jerusalem.lat, jerusalem.lon, jerusalem.zone).biurChametz!;
   ok(b > timesOf('2027-04-21', jerusalem).tefila! && b < timesOf('2027-04-21', jerusalem).chatzot!, 'the burning of chametz: after the morning prayer, before midday');
@@ -199,6 +205,48 @@ for (const [name, s] of [['Vienna', vienna], ['Jerusalem', jerusalem]] as const)
     const x = hourNames(n, ui);
     ok(x.month && x.tribe, `kabbalistic dial: names of hour ${n} (${ui})`);
   }
+}
+
+{
+  // from the app «Пеле Шаон» (synced 01.12.2026): communities, candle minutes, early quiet, own alarms, Moon, calendar
+  const vt = (m: 'chabad' | 'litvish' | 'sefardi') => dayTimes('2026-12-01', vienna.lat, vienna.lon, vienna.zone, m);
+  for (const m of ['chabad', 'litvish', 'sefardi'] as const) {
+    const x = vt(m);
+    ok(x.alot! < x.sunrise! && x.sunrise! < x.shma! && x.shma! < x.tefila! && x.tefila! < x.chatzot! && x.chatzot! < x.plag! && x.plag! < x.sunset! && x.sunset! < x.tzeit! && x.tzeit! <= x.shabbatEnd!, `${m}: the order of the times`);
+  }
+  ok(!vt('litvish').misheyakir && !vt('sefardi').minchaKetana && !!vt('chabad').misheyakir, 'misheyakir and Mincha Ketana — only Chabad');
+  ok(vt('sefardi').shma! < vt('litvish').shma! && vt('sefardi').alot! > vt('litvish').alot!, 'sefardi: Shma by the Magen Avraham (earlier), dawn 72 proportional minutes');
+  ok(Math.abs(vt('litvish').tzeit!.getTime() - vt('litvish').shabbatEnd!.getTime()) < 1000, 'litvish: nightfall and the end of Shabbat — 8.5°');
+  const fri = wallTime('2026-11-20', 15, 40, vienna.zone); // candles ≈ 15:53
+  ok(restAt(fri, vienna) === null && restAt(fri, { ...vienna, early: 30 }) === 'shabbat', 'early quiet: 30 minutes before candles on Friday');
+  ok(cleanAlarm({ wake: 'light' }).wake === 'light' && cleanAlarm({}).wake === 'both' && cleanAlarm({ wake: 'x' }).wake === 'both', 'the wake mode of an alarm');
+  ok(DEFAULT_CUSTOM.on && DEFAULT_CUSTOM.h === 7 && DEFAULT_CUSTOM.days.length === 7 && MAX_CUSTOM === 10 && isCustom('c3') && !isCustom('study'), 'own alarms: on, 7:00, every day, up to ten');
+  ok(cleanClockSettings({ minhag: 'x', candle: 25, early: 10 }).minhag === 'chabad' && cleanClockSettings({ candle: 25 }).candle === null && cleanClockSettings({ early: 45 }).early === 45, 'clock settings: only the choices of the app');
+  // the Moon: Kiddush Levana — not on the eve of Shabbat, only after nightfall, with the Moon up; the window of the month
+  ok(!!klNow(wallTime('2026-11-18', 19, 30, vienna.zone), vienna) && !klNow(wallTime('2026-11-20', 19, 30, vienna.zone), vienna), 'Kiddush Levana: Wednesday night yes, Friday night no');
+  ok(!klNow(wallTime('2026-11-18', 12, 0, vienna.zone), vienna) && !klNow(wallTime('2026-11-12', 20, 0, vienna.zone), vienna), 'Kiddush Levana: not by day, not before 7 days');
+  const w7 = klWindow('2026-11-20');
+  const w3 = klWindow('2026-11-20', 'litvish');
+  ok(w7.start.getTime() - w3.start.getTime() === 4 * 86_400_000 && klWindow('2026-11-20', 'sefardi').end > w7.end, 'Kiddush Levana: 3 / 7 days, 15 days for Sefardim');
+  const mp = moonPosition(new Date('2026-11-24T19:00:00Z'), 48.21, 16.37);
+  ok(mp.illumination > 0.98 && mp.altitude > 20, 'the Moon of 14 Kislev: full and up');
+  const jb = jerusalemBearing(48.21, 16.37);
+  ok(jb.azimuth > 125 && jb.azimuth < 140 && Math.abs(jb.km - 2420) < 20, 'Vienna → Jerusalem: south-east, ≈ 2420 km');
+  const mv = mevarchim('2026-12-01')!;
+  ok(mv && mv.shabbat === '2026-12-05' && mv.molad.hour === 11 && mv.molad.minutes === 11 && mv.molad.chalakim === 4 && mv.roshChodesh.join() === '2026-12-10,2026-12-11', 'Shabbat Mevarchim Tevet 5787: molad Wed 11:11 and 4 parts, Rosh Chodesh 10–11.12');
+  ok(!mevarchim('2026-09-01'), 'no Mevarchim before Tishrei');
+  ok(seventhHour('2026-12-04', { lon: 16.37 }).from.toISOString() === '2026-12-04T16:55:00.000Z', 'the seventh hour: 18:00 local mean time');
+  const names = new Set<string>();
+  let d2 = '2026-09-12';
+  for (let n = 0; n < 400; n++, d2 = addDays(d2, 1)) for (const e of calDay(d2, false).events) for (const l of ['ru', 'en', 'de', 'he', 'uk']) {
+    const x = eventName(e, l);
+    names.add(e.key);
+    ok(x && !x.includes('_') && !x.includes('parsha:'), `${d2}: the name of «${e.key}» in ${l}: ${x}`);
+  }
+  ok(['rosh_hashana', 'yom_kippur', 'sukkot', 'chanukah', 'purim', 'pesach', 'shavuos', 'tisha_beav', 'chabad_19_kislev', 'mevarchim', 'omer'].every((k) => names.has(k)), 'the calendar of a year: every festival');
+  ok(upcoming('2026-12-01', false)[0][0] === '2026-12-05', 'upcoming: Chanukah first');
+  ok(monthOf('2026-12-01', false).length === 30 && monthName(12, 5786, 'ru') === 'Адар' && monthName(12, 5787, 'ru') === 'Адар I', 'month of Kislev, Adar I in a leap year');
+  ok(cities().filter((c) => c.region).length > 130 && findCities('Бердичів')[0]?.name.ru === 'Бердичев', 'the cities of Ukraine from «Пеле Шаон»');
 }
 
 if (failed) {

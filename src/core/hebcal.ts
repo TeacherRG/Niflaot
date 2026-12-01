@@ -4,6 +4,7 @@
  * astronomical sun times for a place.
  */
 import { flags, HDate, HebrewCalendar, Location, months, Sedra, Zmanim } from '@hebcal/core';
+import type { Minhag } from './clockSettings';
 
 const atNoon = (iso: string) => new Date(`${iso}T12:00:00`);
 
@@ -63,7 +64,8 @@ export function sunTimes(iso: string, lat: number, lon: number, tzid: string): {
  * the night (solar midnight). Misheyakir — 10.2°, nightfall — 6°, the end of Shabbat and Yom Tov — 8.5°.
  * Null where the sun does not rise, set or reach the angle — never a made-up time.
  */
-export function dayTimes(iso: string, lat: number, lon: number, tzid: string) {
+export function dayTimes(iso: string, lat: number, lon: number, tzid: string, minhag: Minhag = 'chabad') {
+  if (minhag !== 'chabad') return otherTimes(iso, lat, lon, tzid, minhag);
   const loc = new Location(lat, lon, false, tzid);
   const z = new Zmanim(loc, atNoon(iso), false);
   const ok = (d: Date) => (Number.isNaN(d.getTime()) ? null : d);
@@ -97,6 +99,38 @@ export function dayTimes(iso: string, lat: number, lon: number, tzid: string) {
   };
 }
 
+export type DayTimes = ReturnType<typeof dayTimes>;
+
+/**
+ * The other communities of «Пеле Шаон» (`ZmanimService`): **litvish** — by the Vilna Gaon: the day from sunrise to sunset,
+ * Shma 3 hours, the prayer 4, Mincha Gedola 6½, Plag 10¾; dawn — the sun 16.1° below; nightfall and the end of Shabbat — 8.5°.
+ * **sefardi** — the app's own profile, pending rabbinic review: dawn 72 proportional minutes before sunrise, Shma by the
+ * Magen Avraham (the day from that dawn to 72 proportional minutes after sunset), the prayer by the Gaon, nightfall 13.5
+ * proportional minutes after sunset, the end of Shabbat by Rabbeinu Tam (72 proportional minutes). Misheyakir, Mincha Ketana
+ * and the burning of chametz are shown only for Chabad (null here). Null — the sun does not rise or set.
+ */
+function otherTimes(iso: string, lat: number, lon: number, tzid: string, minhag: Exclude<Minhag, 'chabad'>): {
+  alot: Date | null; misheyakir: Date | null; sunrise: Date | null; shma: Date | null; tefila: Date | null; biurChametz: Date | null;
+  chatzot: Date | null; minchaGedola: Date | null; minchaKetana: Date | null; plag: Date | null; sunset: Date | null; tzeit: Date | null; shabbatEnd: Date | null;
+} {
+  const z = new Zmanim(new Location(lat, lon, false, tzid), atNoon(iso), false);
+  const ok = (d: Date) => (Number.isNaN(d.getTime()) ? null : d);
+  const sunrise = ok(z.sunrise());
+  const sunset = ok(z.sunset());
+  const hour = sunrise && sunset && sunset > sunrise ? (sunset.getTime() - sunrise.getTime()) / 12 : null;
+  const at = (h: number) => (sunrise && hour ? new Date(sunrise.getTime() + h * hour) : null);
+  const plus = (d: Date | null, h: number) => (d && hour ? new Date(d.getTime() + h * hour) : null);
+  const base = { sunrise, sunset, tefila: at(4), chatzot: at(6), minchaGedola: at(6.5), plag: at(10.75), misheyakir: null, minchaKetana: null, biurChametz: null };
+  if (minhag === 'litvish') {
+    const angle = ok(z.tzeit(8.5));
+    return { ...base, alot: ok(z.alotHaShachar()), shma: at(3), tzeit: angle, shabbatEnd: angle };
+  }
+  const dawn = plus(sunrise, -1.2);
+  const dusk = plus(sunset, 1.2);
+  const mga = dawn && dusk ? new Date(dawn.getTime() + ((dusk.getTime() - dawn.getTime()) / 12) * 3) : null;
+  return { ...base, alot: dawn, shma: mga, tzeit: plus(sunset, 0.225), shabbatEnd: dusk };
+}
+
 /** Is the calendar day `iso` Erev Pesach (14 Nisan) — the day the time of burning chametz is shown. */
 export function isErevPesach(iso: string): boolean {
   const d = new HDate(atNoon(iso));
@@ -107,8 +141,9 @@ export function isErevPesach(iso: string): boolean {
  * A day when no work is done — Yom Tov and Yom Kippur («chag») — or Chol HaMoed, by the Jewish date of the calendar day
  * `iso` (its daytime). `il` — the calendar of the Land of Israel (one day of Yom Tov), else of the diaspora (two).
  */
-export function festivalKind(iso: string, il = false): 'chag' | 'cholHamoed' | null {
+export function festivalKind(iso: string, il = false): 'chag' | 'yomKippur' | 'cholHamoed' | null {
   const events = HebrewCalendar.getHolidaysOnDate(new HDate(atNoon(iso)), il) ?? [];
+  if (events.some((e) => e.getDesc() === 'Yom Kippur')) return 'yomKippur';
   if (events.some((e) => e.getFlags() & flags.CHAG)) return 'chag';
   if (events.some((e) => e.getFlags() & flags.CHOL_HAMOED)) return 'cholHamoed';
   return null;

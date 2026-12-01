@@ -11,6 +11,7 @@
  * «Календарь»; where the sun does not set — from 14:00 of the eve to 23:00 of the day. Chol HaMoed — by the reader's choice.
  */
 import { dayTimes, festivalKind } from './hebcal';
+import type { Minhag } from './clockSettings';
 
 const DAY = 86_400_000;
 const MIN = 60_000;
@@ -29,12 +30,17 @@ export interface Spot {
   il: boolean;
   /** candle lighting: minutes before sunset (`candleMinutes`); none — 18 */
   candle?: number;
+  /** the community whose times are counted (src/core/clockSettings.ts); none — Chabad */
+  minhag?: Minhag;
+  /** the alarms keep quiet so many minutes before candle lighting on Friday (0–60) */
+  early?: number;
 }
+const times = (iso: string, s: Spot) => dayTimes(iso, s.lat, s.lon, s.zone, s.minhag);
 
 /** Candle lighting on the eve `eveIso` and the end of the day of rest `iso` (the sun 8.5° below) for the place; null — not defined there. */
 export function shabbatSpan(eveIso: string, iso: string, s: Spot): { candles: Date | null; end: Date | null } {
-  const eve = dayTimes(eveIso, s.lat, s.lon, s.zone).sunset;
-  return { candles: eve && new Date(eve.getTime() - (s.candle ?? CANDLE_MIN) * MIN), end: dayTimes(iso, s.lat, s.lon, s.zone).shabbatEnd };
+  const eve = times(eveIso, s).sunset;
+  return { candles: eve && new Date(eve.getTime() - (s.candle ?? CANDLE_MIN) * MIN), end: times(iso, s).shabbatEnd };
 }
 
 const IL_ZONES = new Set(['Asia/Jerusalem', 'Asia/Tel_Aviv', 'Asia/Hebron', 'Asia/Gaza', 'Israel']);
@@ -81,7 +87,7 @@ const ceilMin = (d: Date | null) => (d ? new Date(Math.ceil(d.getTime() / MIN) *
 
 /** The times of a calendar day: a «latest» time is rounded down to the minute, an «earliest» one — up. */
 export function timesOf(iso: string, s: Spot): Times {
-  const d = dayTimes(iso, s.lat, s.lon, s.zone);
+  const d = times(iso, s);
   return {
     sunrise: floorMin(d.sunrise), // as the «Календарь» shows it
     shma: floorMin(d.shma),
@@ -127,14 +133,14 @@ export interface Half {
 
 export function halfOf(now: Date, s: Spot): Half | null {
   const today = isoIn(now, s.zone);
-  const t = dayTimes(today, s.lat, s.lon, s.zone);
+  const t = times(today, s);
   if (!t.sunrise || !t.sunset) return null;
   if (now >= t.sunrise && now < t.sunset) return { day: true, start: t.sunrise, end: t.sunset, alot: null, tzeit: null };
   if (now < t.sunrise) {
-    const y = dayTimes(addDays(today, -1), s.lat, s.lon, s.zone);
+    const y = times(addDays(today, -1), s);
     return y.sunset ? { day: false, start: y.sunset, end: t.sunrise, alot: t.alot, tzeit: y.tzeit } : null;
   }
-  const n = dayTimes(addDays(today, 1), s.lat, s.lon, s.zone);
+  const n = times(addDays(today, 1), s);
   return n.sunrise ? { day: false, start: t.sunset, end: n.sunrise, alot: n.alot, tzeit: t.tzeit } : null;
 }
 
@@ -162,40 +168,46 @@ export function halfTimes(h: Half, s: Spot): Partial<Record<TimeId, Date>> {
   return out;
 }
 
-export type Rest = 'shabbat' | 'chag' | 'cholHamoed';
+export type Rest = 'shabbat' | 'chag' | 'yomKippur' | 'cholHamoed' | 'unknown';
 
-/** What kind of day the calendar day is (its daytime): Shabbat, Yom Tov / Yom Kippur, Chol HaMoed — or an ordinary one. */
+/** What kind of day the calendar day is (its daytime): Shabbat, Yom Kippur, Yom Tov, Chol HaMoed — or an ordinary one. */
 export function dayKind(iso: string, il: boolean): Rest | null {
   const f = festivalKind(iso, il);
-  if (f === 'chag') return 'chag';
+  if (f === 'yomKippur' || f === 'chag') return f;
   if (weekdayOf(iso) === 6) return 'shabbat';
   return f;
 }
 
-/** From when to when the Jewish day of the calendar day `iso` keeps the alarm quiet (with the margins of the calendar). */
-function restSpan(iso: string, s: Spot): [number, number] {
-  const { candles, end } = shabbatSpan(addDays(iso, -1), iso, s);
-  // the sun sets, but never gets 8.5° low (a white night): quiet until the darkest moment of the night — solar midnight
-  const noon = !end && dayTimes(iso, s.lat, s.lon, s.zone).sunset ? dayTimes(iso, s.lat, s.lon, s.zone).chatzot : null;
-  return [
-    candles ? candles.getTime() : wallTime(addDays(iso, -1), 14, 0, s.zone).getTime(),
-    end ? end.getTime() : noon ? noon.getTime() + 12 * 3_600_000 : wallTime(iso, 23, 0, s.zone).getTime(),
-  ];
+/**
+ * From when to when the Jewish day of the calendar day `iso` keeps the alarm quiet: from candle lighting of the eve (on Friday —
+ * `early` minutes sooner, the reader's choice) to its end. As «Пеле Шаон» (`ShabbatGuard`): no made-up hours — where the sun gives
+ * no candle lighting or no end (the far north), the quiet starts at midnight of the eve or lasts to midnight after the day, and
+ * the reason is «unknown» (the astronomical bound is not known).
+ */
+function restSpan(iso: string, s: Spot): { from: number; to: number; unknown: boolean } {
+  const eve = addDays(iso, -1);
+  const { candles, end } = shabbatSpan(eve, iso, s);
+  const early = weekdayOf(eve) === 5 ? Math.min(60, Math.max(0, s.early ?? 0)) : 0;
+  return {
+    from: candles ? candles.getTime() - early * MIN : wallTime(eve, 0, 0, s.zone).getTime(),
+    to: end ? end.getTime() : wallTime(addDays(iso, 1), 0, 0, s.zone).getTime(),
+    unknown: !candles || !end,
+  };
 }
 
 /**
- * Why the alarm keeps quiet at this moment — or null (it rings). Shabbat and Yom Tov — always; `chm` — also on Chol HaMoed.
- * A day of rest right after another (Yom Tov after Shabbat) has no gap: each span starts before the other ends.
+ * Why the alarm keeps quiet at this moment — or null (it rings). Shabbat, Yom Tov and Yom Kippur — always; `chm` — also on
+ * Chol HaMoed. A day of rest right after another (Yom Tov after Shabbat) has no gap: each span starts before the other ends.
  */
 export function restAt(at: Date, s: Spot, chm = false): Rest | null {
   const today = isoIn(at, s.zone);
   let found: Rest | null = null;
-  for (const n of [-1, 0, 1]) {
+  for (const n of [-1, 0, 1, 2]) {
     const iso = addDays(today, n);
     const kind = dayKind(iso, s.il);
     if (!kind || (kind === 'cholHamoed' && !chm)) continue;
-    const [from, to] = restSpan(iso, s);
-    if (at.getTime() >= from && at.getTime() < to && (!found || kind !== 'cholHamoed')) found = kind;
+    const { from, to, unknown } = restSpan(iso, s);
+    if (at.getTime() >= from && at.getTime() < to && (!found || found === 'cholHamoed')) found = unknown ? 'unknown' : kind;
   }
   return found;
 }
@@ -211,14 +223,22 @@ export interface Alarm {
   days: number[];
   /** keep quiet on Chol HaMoed too */
   chm: boolean;
+  wake: WakeMode;
 }
 export const BEFORE = [15, 30, 45, 60, 90, 120];
-export const DEFAULT_ALARM: Alarm = { on: false, mode: 'clock', h: 6, m: 30, before: 60, days: [0, 1, 2, 3, 4, 5], chm: false };
+/** how the alarm wakes: sound and a slowly brightening screen (as a dawn), the sound only, the light only */
+export type WakeMode = 'both' | 'sound' | 'light';
+export const DEFAULT_ALARM: Alarm = { on: false, mode: 'clock', h: 6, m: 30, before: 60, days: [0, 1, 2, 3, 4, 5], chm: false, wake: 'both' };
+/** an alarm the reader adds (owner of «Пеле Шаон», 18.11.2026: «возможность добавить будильники»): on, 7:00, every day */
+export const DEFAULT_CUSTOM: Alarm = { ...DEFAULT_ALARM, on: true, h: 7, m: 0, days: [0, 1, 2, 3, 4, 5, 6] };
+/** up to ten alarms of one's own: «c1»… */
+export const MAX_CUSTOM = 10;
 /** the alarm of Torah study — «время учить Тору»: in the evening, always by the clock */
 export const DEFAULT_STUDY: Alarm = { ...DEFAULT_ALARM, h: 20, m: 0 };
 /** `wake` — the alarm clock; `study` — the alarm of Torah study, its ring leads to the passage of the day of the Prophets and Writings */
-export type AlarmKind = 'wake' | 'study';
+export type AlarmKind = 'wake' | 'study' | `c${number}`;
 export const ALARM_KINDS: AlarmKind[] = ['wake', 'study'];
+export const isCustom = (k: string): k is `c${number}` => /^c\d{1,2}$/.test(k);
 
 /** A stored alarm made safe: wrong or missing fields — the defaults. */
 export function cleanAlarm(v: unknown, def: Alarm = DEFAULT_ALARM): Alarm {
@@ -233,6 +253,7 @@ export function cleanAlarm(v: unknown, def: Alarm = DEFAULT_ALARM): Alarm {
     before: BEFORE.includes(a.before as number) ? (a.before as number) : def.before,
     days,
     chm: a.chm === true,
+    wake: a.wake === 'sound' || a.wake === 'light' ? a.wake : 'both',
   };
 }
 

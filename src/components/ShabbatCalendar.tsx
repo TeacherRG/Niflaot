@@ -2,8 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { useI18n, uiLang } from '../i18n';
 import { dayTimes, hebrewDateText, isErevPesach, sunTimes } from '../core/hebcal';
 import { candleMinutes, inIsrael, shabbatSpan } from '../core/clock';
+import { loadClockSettings } from '../core/clockSettings';
 import { CalendarClock } from './ClockFace';
-import { currentPlace, findCities, PLACE_EVENT, setPlace, timeZone, type Place } from '../core/places';
+import { currentPlace, findCities, PLACE_EVENT, setPlace, timeZone, validZone, type Place } from '../core/places';
 
 const DAY = 86_400_000;
 
@@ -17,7 +18,9 @@ function shabbatTimes(now: Date, place: Place, zone: string) {
   let friday = new Date(today.getTime() + untilFriday * DAY);
   let saturday = new Date(friday.getTime() + DAY);
   // candle lighting by the city's custom (Jerusalem 40 min, Haifa 30, Tel Aviv 22, else 18), the end — the sun 8.5° below
-  const spot = { lat: place.lat, lon: place.lon, zone, il: inIsrael(zone), candle: candleMinutes(place.id) };
+  // the settings of «Часы»: the community and the reader's own candle minutes
+  const set = loadClockSettings();
+  const spot = { lat: place.lat, lon: place.lon, zone, il: place.il ?? inIsrael(zone), candle: set.candle ?? candleMinutes(place.id), minhag: set.minhag };
   let span = shabbatSpan(dateIso(friday), dateIso(saturday), spot);
   if (span.end && now >= span.end) {
     friday = new Date(friday.getTime() + 7 * DAY);
@@ -139,10 +142,16 @@ export function CityPicker({ auto, onDone }: { auto: boolean; onDone: () => void
   const [lat, setLat] = useState('');
   const [lon, setLon] = useState('');
   const [name, setName] = useState('');
+  const [zone, setZone] = useState(timeZone());
+  const [il, setIl] = useState(false);
+  const { place: cur } = currentPlace();
+  const [zoneOpen, setZoneOpen] = useState(false);
+  const [curZone, setCurZone] = useState(cur?.tz ?? timeZone());
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => input.current?.focus(), []);
   const found = findCities(q);
-  const nameOf = (p: Place) => p.name[locale as keyof typeof p.name] ?? p.name.en;
+  const { ui } = useI18n();
+  const nameOf = (p: Place) => (ui === 'uk' && p.name.uk) || (p.name[locale as keyof typeof p.name] ?? p.name.en);
   const choose = (p: Place | null) => {
     setPlace(p);
     onDone();
@@ -150,7 +159,7 @@ export function CityPicker({ auto, onDone }: { auto: boolean; onDone: () => void
   const num = (s: string) => Number(s.replace(',', '.').trim());
   const la = num(lat);
   const lo = num(lon);
-  const okCoords = lat.trim() !== '' && lon.trim() !== '' && Number.isFinite(la) && Number.isFinite(lo) && Math.abs(la) <= 90 && Math.abs(lo) <= 180;
+  const okCoords = lat.trim() !== '' && lon.trim() !== '' && Number.isFinite(la) && Number.isFinite(lo) && Math.abs(la) <= 90 && Math.abs(lo) <= 180 && validZone(zone.trim());
   return (
     <div className="sc-pick">
       <label className="sc-pick-l" htmlFor="sc-city">
@@ -179,6 +188,7 @@ export function CityPicker({ auto, onDone }: { auto: boolean; onDone: () => void
             <li key={p.id}>
               <button type="button" onClick={() => choose(p)}>
                 <b>{nameOf(p)}</b>
+                {p.region && <small> · {p.region}</small>}
               </button>
             </li>
           ))}
@@ -202,13 +212,21 @@ export function CityPicker({ auto, onDone }: { auto: boolean; onDone: () => void
             {t('calendar.ownName')}
             <input value={name} maxLength={40} onChange={(e) => setName(e.target.value)} />
           </label>
+          <label>
+            {t('clock.cityZoneField')}
+            <input value={zone} maxLength={40} onChange={(e) => setZone(e.target.value)} placeholder="Europe/Kyiv" />
+          </label>
+          <label className="sc-own-check">
+            <input type="checkbox" checked={il} onChange={(e) => setIl(e.target.checked)} /> {t('clock.cityIsrael')}
+          </label>
+          {!okCoords && (lat || lon) && <small className="sc-own-hint">{t('clock.cityInvalid')}</small>}
           <button
             type="button"
             className="btn sc-own-save"
             disabled={!okCoords}
             onClick={() => {
               const n = name.trim() || `${la.toFixed(2)}, ${lo.toFixed(2)}`;
-              choose({ id: 'custom', lat: la, lon: lo, tz: timeZone(), name: { en: n, ru: n } });
+              choose({ id: 'custom', lat: la, lon: lo, tz: zone.trim(), il, name: { en: n, ru: n } });
             }}
           >
             {t('calendar.save')}
@@ -218,6 +236,26 @@ export function CityPicker({ auto, onDone }: { auto: boolean; onDone: () => void
         <button type="button" className="sc-link" onClick={() => setOwn(true)}>
           {t('calendar.own')}
         </button>
+      )}
+      {!auto && cur && cur.id !== 'custom' && (
+        <div className="sc-own">
+          {zoneOpen ? (
+            <>
+              <label>
+                {t('clock.cityZoneField')}
+                <input value={curZone} maxLength={40} onChange={(e) => setCurZone(e.target.value)} />
+              </label>
+              <small className="sc-own-hint">{t('clock.cityZoneNote')}</small>
+              <button type="button" className="btn sc-own-save" disabled={!validZone(curZone.trim())} onClick={() => choose({ ...cur, tz: curZone.trim() })}>
+                {t('clock.cityZoneApply')}
+              </button>
+            </>
+          ) : (
+            <button type="button" className="sc-link" onClick={() => setZoneOpen(true)}>
+              {t('clock.cityZone')}
+            </button>
+          )}
+        </div>
       )}
       <div className="sc-pick-foot">
         {!auto && (

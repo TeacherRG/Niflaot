@@ -1,3 +1,5 @@
+import { UA_CITIES } from './placesUa';
+
 /**
  * The user's place, guessed from the device time zone (no geolocation prompt): coordinates of the zone's city.
  * Used only for the Shabbat times (src/core/zmanim.ts). A zone not in the list → null (fixed hours are used).
@@ -6,11 +8,27 @@ export interface Place {
   lat: number;
   lon: number;
   /** city name: English (Latin), and Russian / German where it differs */
-  name: { en: string; ru: string; de?: string };
+  name: { en: string; ru: string; de?: string; uk?: string };
   /** the city's time zone (the times are shown in it); none — the device's */
   tz?: string;
   /** id in the list (`CITIES`), or «custom» — the reader's own coordinates */
   id?: string;
+  /** the calendar of the Land of Israel (one day of Yom Tov); none — by the time zone */
+  il?: boolean;
+  /** the region, in Ukrainian (cities of Ukraine — two with one name are told apart by it) */
+  region?: string;
+  /** other names the search finds it by */
+  also?: string[];
+}
+
+/** A valid IANA time zone (the browser knows it). */
+export function validZone(z: string): boolean {
+  try {
+    new Intl.DateTimeFormat('en', { timeZone: z });
+    return /\//.test(z) || z === 'UTC';
+  } catch {
+    return false;
+  }
 }
 
 // [time zone, latitude, longitude, Russian name, German name if different from English]
@@ -238,6 +256,7 @@ const MORE: [string, string, number, number, string, string, string?][] = [
   ['ottawa', 'America/Toronto', 45.42, -75.7, 'Ottawa', 'Оттава'],
   ['cape-town', 'Africa/Johannesburg', -33.92, 18.42, 'Cape Town', 'Кейптаун', 'Kapstadt'],
   ['rio', 'America/Sao_Paulo', -22.91, -43.17, 'Rio de Janeiro', 'Рио-де-Жанейро'],
+  ['kolkata', 'Asia/Kolkata', 22.57, 88.36, 'Kolkata', 'Калькутта', 'Kalkutta'],
 ];
 
 /** Every city to choose from: the time zones' cities and `MORE`. */
@@ -253,6 +272,8 @@ export function cities(): Place[] {
     all.push(p);
   }
   for (const [id, tz, lat, lon, en, ru, de] of MORE) all.push({ id, tz, lat, lon, name: { en, ru, de } });
+  const kyiv = validZone('Europe/Kyiv') ? 'Europe/Kyiv' : 'Europe/Kiev';
+  for (const [id, lat, lon, en, ru, de, uk, region, also] of UA_CITIES) all.push({ id, tz: kyiv, lat, lon, region, name: { en, ru, de, uk }, also });
   return all;
 }
 
@@ -262,7 +283,7 @@ const norm = (s: string) =>
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/ё/g, 'е')
-    .replace(/[^a-zа-я0-9]+/g, ' ')
+    .replace(/[^a-zа-яіїєґ0-9]+/g, ' ')
     .trim();
 
 /** Cities whose name (ru, en, de) has a word starting with the query — word starts first; up to `max`. */
@@ -271,7 +292,7 @@ export function findCities(q: string, max = 8): Place[] {
   if (!n) return [];
   const scored: [number, Place][] = [];
   for (const p of cities()) {
-    const names = [p.name.ru, p.name.en, p.name.de ?? ''].map(norm);
+    const names = [p.name.ru, p.name.en, p.name.de ?? '', p.name.uk ?? '', ...(p.also ?? [])].map(norm);
     let best = 9;
     for (const s of names) {
       if (s.startsWith(n)) best = Math.min(best, 0);
@@ -293,6 +314,10 @@ interface Saved {
   lon?: number;
   name?: string;
   tz?: string;
+  /** custom point: the calendar of Israel */
+  il?: boolean;
+  /** a city of the list in another local time zone (the reader's choice, as «Пеле Шаон») */
+  zone?: string;
 }
 
 export function savedPlace(): Place | null {
@@ -302,9 +327,11 @@ export function savedPlace(): Place | null {
     if (v.id === 'custom') {
       if (typeof v.lat !== 'number' || typeof v.lon !== 'number' || Math.abs(v.lat) > 90 || Math.abs(v.lon) > 180) return null;
       const name = (v.name || `${v.lat.toFixed(2)}, ${v.lon.toFixed(2)}`).slice(0, 40);
-      return { id: 'custom', lat: v.lat, lon: v.lon, tz: v.tz || timeZone(), name: { en: name, ru: name } };
+      return { id: 'custom', lat: v.lat, lon: v.lon, tz: v.tz && validZone(v.tz) ? v.tz : timeZone(), il: v.il === true, name: { en: name, ru: name } };
     }
-    return cities().find((p) => p.id === v.id) ?? null;
+    const c = cities().find((p) => p.id === v.id);
+    if (!c) return null;
+    return v.zone && validZone(v.zone) ? { ...c, tz: v.zone } : c;
   } catch {
     return null;
   }
@@ -317,7 +344,11 @@ export function setPlace(p: Place | null) {
     else
       localStorage.setItem(
         PLACE_KEY,
-        JSON.stringify(p.id === 'custom' ? { id: 'custom', lat: p.lat, lon: p.lon, name: p.name.ru, tz: p.tz } : { id: p.id }),
+        JSON.stringify(
+          p.id === 'custom'
+            ? { id: 'custom', lat: p.lat, lon: p.lon, name: p.name.ru, tz: p.tz, il: p.il === true }
+            : { id: p.id, ...(p.tz && p.tz !== cities().find((c) => c.id === p.id)?.tz ? { zone: p.tz } : {}) },
+        ),
       );
   } catch {}
   try {

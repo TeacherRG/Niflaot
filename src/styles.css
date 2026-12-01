@@ -4633,3 +4633,124 @@ html.rm-focus .rm-split:not(.solo) .rm-tools>:not(.rm-focus-btn){display:none}
 .gr-note{display:block;margin-top:4px;padding:4px 8px;border-inline-start:3px solid var(--gold-line);background:var(--gold-soft);border-radius:6px;font-size:12.5px;line-height:1.4}
 .gr-det{color:var(--ink)}
 @media (max-width:560px){.gr-table thead{display:none}.gr-table tr{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:6px 0;border-bottom:1px solid var(--line)}.gr-table td{border:0;padding:0}.gr-table td.gr-w{grid-row:span 2}}
+
+/* «Часы» — from the app «Пеле Шаон» (01.12.2026): settings, calendar, compass, Mevarchim, one's own alarms, two times */
+button.clk2-date{border:1px solid var(--line-soft);border-radius:16px;background:var(--surface);padding:4px 12px;font:inherit;color:inherit;cursor:pointer;box-shadow:var(--shadow)}
+button.clk2-date:hover{border-color:var(--line)}
+.clk2-tools{display:flex;gap:6px;flex:none}
+.clk2-warn{flex:none;margin:0;padding:4px 10px;border:0;border-radius:10px;background:transparent;color:var(--bad);font:inherit;font-size:12px;text-align:center;cursor:pointer}
+.clk2-polar{position:absolute;inset:auto 0 46% 0;margin:0 auto;max-width:300px;text-align:center;color:var(--ink-2);font-size:14px}
+.clk2-pill{flex:none;width:100%;max-width:420px;display:flex;align-items:center;gap:10px;padding:6px 12px;border:1px solid var(--gold-line);border-radius:16px;background:var(--surface);color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.clk2-pill.moon{border-color:rgba(220,227,240,.5)}
+.clk2-pill > span:first-child{font-size:22px}
+.clk2-pill > span:nth-child(2){flex:1;min-width:0;display:grid}
+.clk2-pill b{font-size:14px;color:var(--gold-deep);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clk2-pill.moon b{color:#DCE3F0}
+.clk2-pill small{font-size:12px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clk-big.hal{fill:var(--gold-deep)}
+.clk-hands line{stroke:var(--tchelet-deep);stroke-linecap:round}
+.clk-hands.hal line{stroke:var(--gold-deep)}
+.clk-hands .tick{stroke-width:.9;opacity:.7}
+.clk-hands .hh{stroke-width:3.4}
+.clk-hands .mh{stroke-width:2}
+.clk-hands circle{fill:var(--gold-deep)}
+.clk-sub circle{fill:var(--surface);stroke:var(--tchelet-deep);stroke-width:1}
+.clk-sub.hal circle{stroke:var(--gold-deep)}
+.clk-sub text{font-family:var(--f-num);font-weight:700;font-size:8.6px;fill:var(--ink);font-variant-numeric:tabular-nums}
+.clk-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.clk-chips button{min-height:34px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.clk-chips button.on{background:var(--gold-deep);border-color:var(--gold-deep);color:var(--on-gold,#1d1405)}
+.clk-set h3,.clk-mev h3,.clk-more h3,.clk-kash h3,.clk-cal h3,.clk-sheet h3{margin:16px 0 6px;font-size:16px}
+.clk-set h3:first-child{margin-top:4px}
+.clk-set-l{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.clk-warn{margin:8px 0;padding:8px 10px;border:1px solid color-mix(in srgb,var(--bad) 45%,transparent);border-radius:10px;background:color-mix(in srgb,var(--bad) 8%,transparent);color:var(--ink);font-size:13px}
+.clk-gold{color:var(--gold-deep);font-weight:700}
+.clk-minhag{display:grid;gap:8px}
+.clk-minhag button{display:grid;gap:3px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.clk-minhag button.on{border:2px solid var(--gold-deep);background:var(--gold-soft)}
+.clk-minhag small{font-size:13px;color:var(--ink-2);line-height:1.4}
+.clk-legend{margin:0 0 8px;padding-inline-start:18px;font-size:14px;line-height:1.45;color:var(--ink-2)}
+.clk-legend li{margin:3px 0}
+.clk-mev p{margin:4px 0}
+.clk-mev-molad{color:var(--gold-deep);font-weight:700}
+.clk-h7{display:flex;align-items:center;gap:10px;margin:10px 0;padding:8px 12px;border:1px solid color-mix(in srgb,var(--bad) 50%,transparent);border-radius:12px;background:color-mix(in srgb,var(--bad) 8%,transparent)}
+.clk-h7 > span:first-child{font-size:20px}
+.clk-h7 > span:nth-child(2){flex:1;display:grid}
+.clk-h7 small{font-size:12px;color:var(--muted)}
+.clk-h7 time{font-weight:700;color:var(--bad);white-space:nowrap;direction:ltr}
+.clk-more,.clk-kash{margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft)}
+.clk-more-row{display:flex;align-items:center;gap:10px;margin:6px 0;padding:6px 12px;border:1px solid var(--line-soft);border-radius:12px;background:var(--surface)}
+.clk-more-row > button{flex:1;display:grid;justify-items:start;border:0;background:none;color:var(--ink);font:inherit;text-align:start;cursor:pointer;padding:0}
+.clk-more-row b{font-size:20px;font-family:var(--f-num);direction:ltr}
+.clk-more-row small{font-size:12px;color:var(--muted)}
+.clk-kash-until{color:var(--gold-deep);font-weight:700}
+.clk-del{margin-top:10px;color:var(--bad);border-color:var(--bad)}
+.clk-confirm{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+/* the Jewish calendar */
+.clk-cal-head{display:flex;align-items:center;gap:8px}
+.clk-cal-head > div{flex:1;display:grid;justify-items:center;text-align:center}
+.clk-cal-head b{font-size:22px;color:var(--gold-deep);font-weight:800}
+.clk-cal-head small{font-size:13px;color:var(--ink-2)}
+.clk-cal-nav{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+.clk-cal-today{display:block;margin:6px auto;border:0;background:none;color:var(--tchelet-deep);font:inherit;font-weight:700;cursor:pointer}
+.clk-cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:8px 0}
+.clk-cal-wd{text-align:center;font-size:12px;font-weight:700;color:var(--muted)}
+.clk-cal-wd.sh{color:var(--gold-deep)}
+.clk-cal-day{position:relative;aspect-ratio:.82;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;padding:3px 2px;border:1px solid var(--line-soft);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;min-width:0}
+.clk-cal-day b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-size:15px;font-weight:800}
+.clk-cal-day small{font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;max-width:100%}
+.clk-cal-day .dots{display:flex;gap:3px;min-height:6px}
+.clk-cal-day .dots i{width:6px;height:6px;border-radius:50%}
+.clk-cal-day.sh{background:color-mix(in srgb,var(--gold) 10%,var(--surface))}
+.clk-cal-day.hol{background:color-mix(in srgb,var(--gold) 22%,var(--surface))}
+.clk-cal-day.sh b,.clk-cal-day.hol b{color:var(--gold-deep)}
+.clk-cal-day.today b{background:var(--gold-deep);color:var(--on-gold,#1d1405)}
+.clk-cal-day.sel{border:2px solid var(--gold-deep)}
+.clk-cal-det{margin:10px 0;padding:14px;border:1px solid var(--line-soft);border-radius:16px;background:var(--surface)}
+.clk-cal-big{margin:0;font-size:18px;font-weight:700;color:var(--gold-deep)}
+.clk-cal-big b{font-size:30px;font-weight:800}
+.clk-cal-sub{margin:2px 0 8px;font-size:13px;color:var(--ink-2)}
+.clk-cal-ev{display:flex;align-items:center;gap:10px;margin:4px 0;font-size:14px}
+.clk-cal-ev.b{font-weight:700}
+.clk-cal-ev i,.clk-cal-list i,.clk-cal-times i{flex:none;width:10px;height:10px;border-radius:50%;display:inline-block}
+.clk-cal-times{list-style:none;margin:10px 0 0;padding:10px 0 0;border-top:1px solid var(--line-soft)}
+.clk-cal-times li{display:flex;align-items:center;gap:8px;min-height:28px;font-size:13px;color:var(--ink-2)}
+.clk-cal-times .ic{width:20px;display:inline-grid;place-items:center}
+.clk-cal-times li > span:nth-child(2){flex:1}
+.clk-cal-times time{font-weight:700;font-size:15px;direction:ltr}
+.clk-cal-list{list-style:none;margin:0;padding:0}
+.clk-cal-list button{width:100%;display:flex;align-items:center;gap:10px;padding:6px 0;border:0;background:none;color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.clk-cal-list span{flex:1;display:grid}
+.clk-cal-list b{font-size:14px}
+.clk-cal-list small{font-size:12px;color:var(--muted)}
+.clk-cal-list em{font-style:normal;font-size:12px;font-weight:700;color:var(--gold-deep);white-space:nowrap}
+/* the compass */
+.clk-compass{display:grid;justify-items:center;text-align:center;gap:6px}
+.clk-compass p{margin:2px 0}
+.clk-compass-big{font-size:19px;font-weight:700}
+.clk-compass-big.ok{color:var(--gold-deep)}
+.clk-rose{width:min(100%,340px);height:auto}
+.clk-rose .rim{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.clk-rose .tick{stroke:var(--muted);stroke-width:1}
+.clk-rose text{font-size:13px;font-weight:700;fill:var(--ink-2)}
+.clk-rose text.n{fill:var(--bad)}
+.clk-rose .arrow{stroke:var(--gold-deep);stroke-width:4;stroke-linecap:round}
+.clk-rose .arrow.moon{stroke:#8E9BB8}
+.clk-rose .tip{fill:var(--gold-deep)}
+.clk-rose .tip.moon{fill:#C9D2E6;stroke:#5B6B8C}
+.clk-rose .top{fill:var(--bad)}
+/* the night screen */
+.clk-night{position:fixed;inset:0;z-index:130;display:grid;place-items:center;padding:24px;background:#000;cursor:pointer;--ink:#C9A35A;--ink-2:#9A7D45;--muted:#7a6640;--surface:#000;--gold:#C9A35A;--gold-deep:#C9A35A;--tchelet:#5d7fb0;--tchelet-deep:#6b8cc0}
+.clk-night > div{width:min(92vw,92vh);transition:transform 2s}
+.clk-night .clk-bigface{width:100%;height:auto;opacity:.85}
+.clk-night small{position:absolute;bottom:14px;inset-inline:0;text-align:center;color:#555;font-size:12px}
+/* the alarm: «only light» and «sound and light» — the window brightens like a dawn */
+.alarm-ring.light{animation:alarm-dawn 90s ease-in forwards}
+@keyframes alarm-dawn{from{background:rgba(5,8,20,.96)}60%{background:rgba(214,150,70,.9)}to{background:rgba(255,236,200,.98)}}
+@media (prefers-reduced-motion:reduce){.alarm-ring.light{animation:none;background:rgba(255,236,200,.95)}}
+.sc-own-check{display:flex;align-items:center;gap:8px;font-size:13px}
+@media (max-width:560px){
+  .clk2-head{flex-wrap:wrap;row-gap:6px}
+  .clk2-head .clk2-date{order:3;flex:1 1 100%;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:8px;padding:3px 10px}
+  .clk2-head .clk2-date .clk2-hday{display:inline}
+}

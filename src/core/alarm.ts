@@ -6,13 +6,16 @@
  * and a system notification if the reader has already allowed the reminders (no new request here). On Shabbat the site
  * itself is closed (ShabbatRest), on Yom Tov and Yom Kippur the watch keeps quiet (restAt).
  */
-import { ALARM_EVENT, ALARM_KEYS } from './alarmStore';
-import { ALARM_KINDS, candleMinutes, cleanAlarm, DEFAULT_ALARM, DEFAULT_STUDY, inIsrael, nextRing, restAt, type Alarm, type AlarmKind, type Spot } from './clock';
+import { ALARM_EVENT, alarmKey, CUSTOM_LIST_KEY, customIds, KASHRUT_KEY, kashrutAt } from './alarmStore';
+import { candleMinutes, cleanAlarm, DEFAULT_ALARM, DEFAULT_CUSTOM, DEFAULT_STUDY, inIsrael, isCustom, MAX_CUSTOM, nextRing, restAt, type Alarm, type AlarmKind, type Spot, type WakeMode } from './clock';
+import { loadClockSettings } from './clockSettings';
 import { currentPlace } from './places';
 
-const sinceKey = (k: AlarmKind) => `${ALARM_KEYS[k]}-since`;
-const doneKey = (k: AlarmKind) => `${ALARM_KEYS[k]}-done`;
-const DEFAULTS: Record<AlarmKind, Alarm> = { wake: DEFAULT_ALARM, study: DEFAULT_STUDY };
+const sinceKey = (k: AlarmKind) => `${alarmKey(k)}-since`;
+const doneKey = (k: AlarmKind) => `${alarmKey(k)}-done`;
+const defaultOf = (k: AlarmKind): Alarm => (k === 'study' ? DEFAULT_STUDY : isCustom(k) ? DEFAULT_CUSTOM : DEFAULT_ALARM);
+/** every alarm: the two of the page and one's own */
+export const allKinds = (): AlarmKind[] => ['wake', 'study', ...customIds()];
 /** the app was opened a little late — the alarm still rings */
 export const LATE_MS = 10 * 60_000;
 export const SNOOZE_MIN = 5;
@@ -36,9 +39,11 @@ const write = (k: string, v: string) => {
 export function loadAlarm(kind: AlarmKind = 'wake'): Alarm {
   let a: Alarm;
   try {
-    a = cleanAlarm(JSON.parse(read(ALARM_KEYS[kind]) ?? 'null'), DEFAULTS[kind]);
+    const v = JSON.parse(read(alarmKey(kind)) ?? 'null');
+    // one's own alarm is created on: a missing «on» is its default
+    a = cleanAlarm(v && isCustom(kind) && v.on === undefined ? { ...v, on: true } : v, defaultOf(kind));
   } catch {
-    a = cleanAlarm(null, DEFAULTS[kind]);
+    a = cleanAlarm(null, defaultOf(kind));
   }
   // the alarm of study is always by the clock
   return kind === 'study' ? { ...a, mode: 'clock' } : a;
@@ -46,17 +51,58 @@ export function loadAlarm(kind: AlarmKind = 'wake'): Alarm {
 
 /** Save the alarm; rings that were due before this moment are not rung (a time set to five minutes ago is tomorrow's). */
 export function saveAlarm(a: Alarm, kind: AlarmKind = 'wake') {
-  write(ALARM_KEYS[kind], JSON.stringify(cleanAlarm(a, DEFAULTS[kind])));
+  write(alarmKey(kind), JSON.stringify(cleanAlarm(a, defaultOf(kind))));
   write(sinceKey(kind), String(Date.now()));
+  changed();
+}
+const changed = () => {
   try {
     window.dispatchEvent(new Event(ALARM_EVENT));
   } catch {}
+};
+
+/** A new alarm of one's own (on, 7:00, every day); null — already ten. */
+export function addCustom(): `c${number}` | null {
+  const list = customIds();
+  if (list.length >= MAX_CUSTOM) return null;
+  let n = 1;
+  while (list.includes(`c${n}`)) n++;
+  const id = `c${n}` as const;
+  write(CUSTOM_LIST_KEY, JSON.stringify([...list, id]));
+  // an id can be used again: every field anew, nothing from the deleted one
+  saveAlarm(DEFAULT_CUSTOM, id);
+  return id;
 }
+export function removeCustom(id: `c${number}`) {
+  write(CUSTOM_LIST_KEY, JSON.stringify(customIds().filter((x) => x !== id)));
+  try {
+    for (const k of [alarmKey(id), sinceKey(id), doneKey(id)]) localStorage.removeItem(k);
+  } catch {}
+  changed();
+}
+
+// ——— meat → dairy: one ring six full hours after meat (as «Пеле Шаон»; not a ruling — ask the rabbi) ———
+export const KASHRUT_HOURS = 6;
+const DEFERRED_KEY = 'niflaot:kashrut-deferred';
+export function startKashrut() {
+  write(KASHRUT_KEY, String(Date.now() + KASHRUT_HOURS * 3_600_000));
+  write(DEFERRED_KEY, '');
+  changed();
+}
+export function stopKashrut() {
+  write(KASHRUT_KEY, '0');
+  changed();
+}
+/** the six hours ended during Shabbat or a festival: the ring was kept quiet — the page says so afterwards */
+export const kashrutDeferred = () => read(DEFERRED_KEY) === '1';
+export const clearKashrutDeferred = () => write(DEFERRED_KEY, '');
 
 /** The reader's city as the clock needs it; null — no city (the calendar offers to choose one). */
 export function currentSpot(): Spot | null {
   const { place, zone } = currentPlace();
-  return place ? { lat: place.lat, lon: place.lon, zone, il: inIsrael(zone), candle: candleMinutes(place.id) } : null;
+  if (!place) return null;
+  const set = loadClockSettings();
+  return { lat: place.lat, lon: place.lon, zone, il: place.il ?? inIsrael(zone), candle: set.candle ?? candleMinutes(place.id), minhag: set.minhag, early: set.early };
 }
 
 // ——— the sound ———
@@ -95,8 +141,10 @@ function phrase() {
     o.stop(at + 0.55);
   });
 }
-function startSound() {
+function startSound(mode: WakeMode) {
   stopSound();
+  // «only the light»: no sound and no buzz — the window brightens like a dawn (AlarmRinger)
+  if (mode === 'light') return;
   armSound();
   const beat = () => {
     phrase();
@@ -118,7 +166,9 @@ function stopSound() {
 // ——— the ring ———
 
 export interface Ring {
-  kind: AlarmKind;
+  kind: AlarmKind | 'kashrut';
+  /** how it wakes */
+  mode?: WakeMode;
   /** when it was due */
   at: Date;
   /** «Проверить звонок» on the clock page */
@@ -126,7 +176,7 @@ export interface Ring {
 }
 
 let ringing: Ring | null = null;
-const snoozeAt: Record<AlarmKind, number> = { wake: 0, study: 0 };
+const snoozeAt: Record<string, number> = {};
 let quiet = 0;
 const listeners = new Set<(r: Ring | null) => void>();
 const tell = () => listeners.forEach((f) => f(ringing));
@@ -137,8 +187,8 @@ export function onRing(f: (r: Ring | null) => void) {
 }
 
 const TAG = 'niflaot-alarm';
-function notify(kind: AlarmKind) {
-  const { title, body } = words[kind];
+function notify(kind: Ring['kind']) {
+  const { title, body } = words[kind === 'wake' || kind === 'study' || kind === 'kashrut' ? kind : 'wake'];
   try {
     if (typeof Notification === 'undefined' || Notification.permission !== 'granted' || !navigator.serviceWorker) return;
     void navigator.serviceWorker.ready
@@ -153,12 +203,12 @@ function unnotify() {
 }
 
 /** the words of the system notification — the page sets them in its language */
-const words: Record<AlarmKind, { title: string; body: string }> = { wake: { title: 'Niflaot', body: '' }, study: { title: 'Niflaot', body: '' } };
-export const setRingWords = (kind: AlarmKind, title: string, body: string) => void (words[kind] = { title, body });
+const words: Record<'wake' | 'study' | 'kashrut', { title: string; body: string }> = { wake: { title: 'Niflaot', body: '' }, study: { title: 'Niflaot', body: '' }, kashrut: { title: 'Niflaot', body: '' } };
+export const setRingWords = (kind: 'wake' | 'study' | 'kashrut', title: string, body: string) => void (words[kind] = { title, body });
 
 export function ring(r: Ring) {
   ringing = r;
-  startSound();
+  startSound(r.mode ?? 'both');
   if (!r.test && document.visibilityState !== 'visible') notify(r.kind);
   clearTimeout(quiet);
   quiet = window.setTimeout(stopRing, RING_MS);
@@ -174,12 +224,25 @@ export function stopRing() {
 export function snooze() {
   const r = ringing;
   stopRing();
-  if (r && !r.test) snoozeAt[r.kind] = Date.now() + SNOOZE_MIN * 60_000;
+  if (r && !r.test) {
+    if (r.kind === 'kashrut') write(KASHRUT_KEY, String(Date.now() + SNOOZE_MIN * 60_000));
+    else snoozeAt[r.kind] = Date.now() + SNOOZE_MIN * 60_000;
+  }
 }
 
 function tick() {
   const s = currentSpot();
-  for (const kind of ALARM_KINDS) {
+  // the six hours after meat: one ring, never on Shabbat or a festival (then — a note on the page afterwards)
+  const k = kashrutAt();
+  if (k && Date.now() >= k && !ringing) {
+    write(KASHRUT_KEY, '0');
+    if (Date.now() - k <= 6 * 3_600_000) {
+      if (s && restAt(new Date(), s, false)) write(DEFERRED_KEY, '1');
+      else ring({ kind: 'kashrut', at: new Date(k) });
+    }
+    changed();
+  }
+  for (const kind of allKinds()) {
     // one ring at a time: the other alarm waits for the next look (its ring is not lost — LATE_MS)
     if (ringing) return;
     const a = loadAlarm(kind);
@@ -190,7 +253,7 @@ function tick() {
     const now = new Date();
     if (snoozeAt[kind] && now.getTime() >= snoozeAt[kind]) {
       snoozeAt[kind] = 0;
-      if (!restAt(now, s, a.chm)) ring({ kind, at: now });
+      if (!restAt(now, s, a.chm)) ring({ kind, at: now, mode: a.wake });
       continue;
     }
     const since = Number(read(sinceKey(kind))) || 0;
@@ -199,7 +262,7 @@ function tick() {
     const id = String(r.at.getTime());
     if (read(doneKey(kind)) === id) continue;
     write(doneKey(kind), id);
-    if (!restAt(now, s, a.chm)) ring({ kind, at: r.at });
+    if (!restAt(now, s, a.chm)) ring({ kind, at: r.at, mode: a.wake });
   }
 }
 
