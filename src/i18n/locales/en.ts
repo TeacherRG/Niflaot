@@ -508,6 +508,7 @@ const en: Messages = {
   'reading.soH': "So — fluent reading.",
   'reading.so': "We invite you to do the mitzvah of reading Tehillim with eagerness: the recording leads you through the text, the highlight shows the word, and you can raise the speed up to 3.5× — then the daily portion takes a few minutes and the whole book 102 minutes.",
   'reading.view': "Reading settings",
+  'reading.sumGloss': "Translation:",
   'reading.help': "Reading help",
   'reading.mode.both.d': "the recording reads, the word lights up",
   'reading.mode.voice.d': "just the recording, no highlighting",
