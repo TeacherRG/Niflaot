@@ -98,7 +98,7 @@ const en: LessonText = {
         },
         {
           h: 'The seal of truth',
-          b: `<p>The last letters of <span class="he">בראשית ברא אלקים</span> — <span class="he">ת</span>, <span class="he">א</span>, <span class="he">ם</span> — form <span class="he">אמת</span>.<sup data-src="bht-1-1"></sup> The verse the Baal HaTurim brings is from Psalms: “The beginning of Your word is truth.”<sup data-src="ps-119-160"></sup></p><p class="expl"><b>Explanation.</b> The beginning of G-d’s word — the first verse of the Torah — carries the seal of truth at its “end”.</p>`,
+          b: `<p>The last letters of <span class="he">בראשית ברא אלקים</span> — <span class="he">ת</span>, <span class="he">א</span>, <span class="he">ם</span> — form <span class="he">אמת</span>.<sup data-src="bht-1-1"></sup> The verse the Baal HaTurim brings is from Tehillim: “The beginning of Your word is truth.”<sup data-src="ps-119-160"></sup></p><p class="expl"><b>Explanation.</b> The beginning of G-d’s word — the first verse of the Torah — carries the seal of truth at its “end”.</p>`,
         },
         {
           h: 'For the sake of Avraham',
@@ -258,7 +258,7 @@ const en: LessonText = {
       lessons: [
         {
           h: 'Creation under the seal of the Name',
-          b: `<p>The first letters of “<b>Y</b>om <b>ha</b>-shishi. <b>Va</b>-yechulu <b>ha</b>-shamayim” form the four-letter Name of the Almighty (Havayah): with it the Work of Creation was sealed.<sup data-src="bht-1-31"></sup> Likewise in the psalm: “<b>Y</b>ismechu <b>ha</b>-shamayim <b>ve</b>-tagel <b>ha</b>-aretz” — “Let the heavens be glad, and let the earth rejoice”<sup data-src="ps-96-11"></sup>: the first letters are the same Name, with which the world was sealed.</p><p>We do not write or pronounce the Name itself — that is why it is not in the riddle.</p>`,
+          b: `<p>The first letters of “<b>Y</b>om <b>ha</b>-shishi. <b>Va</b>-yechulu <b>ha</b>-shamayim” form the four-letter Name of the Almighty (Havayah): with it the Work of Creation was sealed.<sup data-src="bht-1-31"></sup> Likewise in the chapter: “<b>Y</b>ismechu <b>ha</b>-shamayim <b>ve</b>-tagel <b>ha</b>-aretz” — “Let the heavens be glad, and let the earth rejoice”<sup data-src="ps-96-11"></sup>: the first letters are the same Name, with which the world was sealed.</p><p>We do not write or pronounce the Name itself — that is why it is not in the riddle.</p>`,
         },
         {
           h: 'The most desired of days',
@@ -310,7 +310,7 @@ const en: LessonText = {
         verse: '“In the beginning G-d created”',
         quote: '“In the beginning G-d created” — the last letters of the words spell אמת (truth). It teaches that He created the world with truth, as it says: “The beginning of Your word is truth.”',
         explain:
-          'Take the last letter of each word: ת (בראשית), א (ברא), ם (אלקים). Together they spell אמת, “truth”. The Baal HaTurim learns from this that G-d created the world with truth, as Psalms says: “The beginning of Your word is truth.”',
+          'Take the last letter of each word: ת (בראשית), א (ברא), ם (אלקים). Together they spell אמת, “truth”. The Baal HaTurim learns from this that G-d created the world with truth, as Tehillim says: “The beginning of Your word is truth.”',
         moral: 'The world stands on truth — so we tell the truth too, even when it is not easy.',
       },
       {

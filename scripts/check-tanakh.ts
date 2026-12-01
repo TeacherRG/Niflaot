@@ -212,6 +212,20 @@ for (const f of files) {
   for (const c of bookCollisions()) err(`поиск: названия книг совпали — ${c}`);
 }
 
+// терминология проекта (владелец, 01.12.2026: «не псалтирь, а Теґилим»): в своих русских текстах — «Теґилим», «глава», не «псалом»;
+// в английских — «Tehillim», «chapter» (кроме слов стиха в <b> — это перевод JPS)
+{
+  const ruFiles = [...readdirSync('src/tanakh/ru').map((f) => `src/tanakh/ru/${f}`), 'src/tanakh/retell.json', ...readdirSync('src/tanakh/quiz').map((f) => `src/tanakh/quiz/${f}`)];
+  for (const f of ruFiles) {
+    const m = readFileSync(f, 'utf8').match(/[^"]{0,30}(псал[а-яё]*|Псалт[а-яё]*)[^"]{0,20}/i);
+    if (m) err(`${f}: «${m[0]}» — у проекта «Теґилим» / «глава», не «псалом»`);
+  }
+  for (const f of [...readdirSync('src/tanakh/en').map((f) => `src/tanakh/en/${f}`), 'src/tanakh/atlas/en.json']) {
+    const m = readFileSync(f, 'utf8').replace(/<b>.*?<\/b>/g, '').match(/[^"]{0,30}\b[Pp]salm(ist)?\b(?! ?\d+:)[^"]{0,20}/);
+    if (m) err(`${f}: «${m[0]}» — у проекта «Tehillim» / «chapter»`);
+  }
+}
+
 if (errors.length) {
   console.error(`✗ Пророки и Писания: ${errors.length} ошибок\n  ${errors.slice(0, 40).join('\n  ')}`);
   process.exit(1);
