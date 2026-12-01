@@ -18,12 +18,16 @@ const face = (f: string) => DREIDEL_FACES.indexOf(f as never);
   if (spinTurn(r, 'p1', 0, 0)) err('spin out of turn accepted');
   spinTurn(r, 'p0', face('ג'), 0);
   if (r.players[0].coins !== 11) err(`gimel: takes the whole pot, then antes again (${r.players[0].coins})`);
-  if (r.pot !== 3) err(`after gimel the pot is refilled by everyone (${r.pot})`);
+  if (r.pot !== 3 || r.last?.ante !== 'empty') err(`after gimel the pot is refilled by everyone (${r.pot})`);
   spinTurn(r, 'p1', face('ה'), 0);
-  if (r.players[1].coins !== 10 || r.pot !== 1) err('hei: half, rounded up');
+  if (r.last?.delta !== 2) err('hei: half, rounded up');
+  if (r.players[1].coins !== 9 || r.pot !== 4 || r.last?.ante !== 'empty') err('hei: one coin left in the pot — everyone antes');
   spinTurn(r, 'p2', face('ש'), 0);
-  if (r.players[2].coins !== 7 || r.pot !== 2) err('shin: one coin into the pot');
+  if (r.last?.delta !== -1) err('shin: one coin into the pot');
   if (r.turn !== 0) err('the turn goes round');
+  if (r.last?.ante !== 'round' || r.pot !== 8 || r.players.map((p) => p.coins).join() !== '9,8,5') err(`a new round — everyone antes (${r.pot}; ${r.players.map((p) => p.coins)})`);
+  spinTurn(r, 'p0', face('נ'), 0);
+  if (r.last?.ante || r.pot !== 8) err('nun: nothing, no ante in the middle of a round');
 }
 // a player without coins is skipped
 {

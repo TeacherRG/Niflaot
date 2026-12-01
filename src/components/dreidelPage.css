@@ -12,3 +12,30 @@
 .dreidel-guest-choice{display:flex!important;grid-template-columns:auto 1fr;align-items:center;gap:9px;font-weight:500!important;color:var(--muted)}.dreidel-guest-choice input{width:auto!important;min-width:0;accent-color:var(--tchelet)}.dreidel-coins li.out{opacity:.5;text-decoration:line-through}
 .dreidel-seat{margin:6px 0 18px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}.dreidel-seat h2{margin:0 0 6px}.dreidel-seated{text-align:center;font-weight:650;color:var(--ok-deep);margin:4px 0 14px}
 .dreidel-bots{display:flex;gap:10px;margin:10px 0 16px}.dreidel-bots .btn{flex:1;min-height:48px;font-size:20px}.dreidel-bots .btn.on{background:var(--tchelet-deep);color:#fff;border-color:var(--tchelet-deep)}
+/* the game table: the pot on it, the dreidel, the result — one screen on a phone */
+.dreidel-room h1{font-size:clamp(22px,5.6vw,30px);margin:0 0 12px}
+.dreidel-game{gap:10px}
+.dreidel-table{position:relative;width:min(100%,420px,50svh);margin-inline:auto}
+.dreidel-table .dreidel3d-scene,.dreidel-table .dreidel3d-stage{width:100%;max-width:none}
+.dreidel-pot{position:absolute;z-index:2;top:10px;inset-inline-start:10px;display:grid;grid-template-columns:auto auto;align-items:center;column-gap:8px;padding:8px 14px 8px 10px;border-radius:14px;background:rgba(9,14,31,.72);border:1px solid rgba(232,199,121,.55);color:#F8E7B0;box-shadow:0 6px 18px rgba(0,0,0,.25);backdrop-filter:blur(4px)}
+.dreidel-pot-pile{grid-row:span 2;width:64px;height:40px;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}.dreidel-pot-pile.empty{opacity:.3}
+.dreidel-pot-label{font-size:12px;text-transform:uppercase;letter-spacing:.08em;opacity:.85}
+.dreidel-pot-n{font-size:30px;line-height:1;font-variant-numeric:tabular-nums;color:#FFE7A0;animation:dreidel-pop .45s ease-out}
+.dreidel-turn{position:absolute;z-index:2;bottom:10px;left:50%;transform:translateX(-50%);max-width:80%;padding:7px 12px;border-radius:12px;background:rgba(9,14,31,.6);color:#E6ECF8;font-size:13px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dreidel-turn b{color:#fff}
+.dreidel-wait{margin:0;min-height:52px;display:grid;place-items:center;color:var(--muted);text-align:center}
+.dreidel-result{width:100%;box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:10px 14px;border-radius:14px;background:var(--paper);border:1px solid var(--line);animation:dreidel-in .35s ease-out}
+.dreidel-result.win{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--paper))}
+.dreidel-result.lose{border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
+.dreidel-result>strong{font-family:'Frank Ruhl Libre',serif;font-size:44px;line-height:1;color:var(--tchelet-deep);min-width:40px;text-align:center}
+.dreidel-result>div{display:grid;gap:2px}.dreidel-result span{color:var(--muted)}.dreidel-ante{font-size:14px;color:var(--gold-deep)!important;font-weight:600}
+.dreidel-coins{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.dreidel-coins li.turn{outline:2px solid var(--tchelet);font-weight:650}.dreidel-coins li.mine{background:color-mix(in srgb,var(--tchelet) 8%,var(--paper))}
+.dreidel-coins li i{font-style:normal;color:var(--tchelet)}.dreidel-coins small{color:var(--muted);font-weight:400}
+.dreidel-final{width:100%;box-sizing:border-box;display:grid;justify-items:center;gap:6px;padding:16px;border-radius:16px;background:color-mix(in srgb,var(--gold) 14%,var(--paper));border:1px solid var(--gold);text-align:center;animation:dreidel-in .4s ease-out}
+.dreidel-final>span{font-size:40px}.dreidel-final h2{margin:0;color:var(--gold-deep)}.dreidel-final p{margin:0;font-size:18px;font-weight:650}
+@keyframes dreidel-pop{0%{transform:scale(1.6)}100%{transform:scale(1)}}
+@keyframes dreidel-in{0%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.dreidel-pot-n,.dreidel-result,.dreidel-final{animation:none}}
+@media(max-width:520px){.dreidel-pot-pile{width:52px;height:33px}.dreidel-pot{padding:6px 12px 6px 8px}.dreidel-pot-n{font-size:26px}.dreidel-result>strong{font-size:36px}.dreidel-coins{grid-template-columns:1fr 1fr}.dreidel-coins li{padding:8px 10px;font-size:15px}}
+.dreidel-coins li{gap:8px;align-items:center}.dreidel-coins li>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dreidel-coins li>b{white-space:nowrap}
