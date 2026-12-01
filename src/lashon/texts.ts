@@ -211,4 +211,6 @@ export const GLOSS: Record<string, L> = {
   "וּקְשַׁרְתָּם": { ru: "и повяжи их", en: "bind them", de: "binde sie" },
   "וּכְתַבְתָּם": { ru: "и напиши их", en: "write them", de: "schreibe sie" },
   "מְזֻזוֹת": { ru: "дверные косяки", en: "the doorposts of", de: "die Pfosten" },
+  "רַבָּה": { ru: "велика", en: "great", de: "groß" },
+  "וְקַיָּם": { ru: "и вечный (существующий)", en: "and enduring", de: "und beständig" },
 };
