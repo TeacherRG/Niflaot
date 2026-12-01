@@ -11,7 +11,7 @@ import { Colophon } from './Colophon';
 import { QrCode } from './QrCode';
 import { Dreidel3D } from './Dreidel3D';
 import { validCode } from '../core/quizGame';
-import { DREIDEL_MAX_PLAYERS, DREIDEL_ROUNDS, spinTurn, startGame } from '../core/dreidelRules';
+import { DREIDEL_MAX_PLAYERS, DREIDEL_ROUNDS, DREIDEL_TURN_MS, spinTurn, startGame } from '../core/dreidelRules';
 import type { DreidelRoomState } from '../core/dreidelRules';
 import { createDreidelRoom, dreidelAvailable, dreidelHostKey, dreidelPlayer, saveDreidelName, useDreidelRoom } from '../core/liveDreidel';
 import type { DreidelView } from '../core/liveDreidel';
@@ -274,6 +274,9 @@ function GameBoard({ view, me, onSpin, onSettled, solo }: { view: DreidelView; m
     else if (next.last && next.last.delta > 0 && next.me && next.last.name === next.me.name) celebrate('small');
   };
   const left = useTurnLeft(view);
+  // my turn has come — a short buzz (phones that can), so a player who looked away notices
+  const myTurnNow = !!me && !!view.me?.canSpin;
+  useEffect(() => { if (myTurnNow) try { navigator.vibrate?.(120); } catch {} }, [myTurnNow, view.last?.id]);
   const face = spinning ? view.last?.face : shown.last?.face;
   const last = shown.last;
   const rich = shown.players.filter((p) => p.coins > 0);
@@ -297,7 +300,6 @@ function GameBoard({ view, me, onSpin, onSettled, solo }: { view: DreidelView; m
           <div className="dreidel-turn">
             {shown.rounds && <span className="dreidel-round">{t('dr.round', { n: shown.round ?? 1, m: shown.rounds })} · </span>}
             <span>{t('dr.turn')}</span> <b>{(spinning ? view.last?.name : shown.turnName) ?? '—'}</b>
-            {!spinning && left !== null && <span className={'dreidel-clock' + (left <= 5 ? ' low' : '')}> · {left}</span>}
           </div>
         )}
         <Dreidel3D face={face} spinning={spinning} onSpinEnd={landed} />
@@ -305,8 +307,14 @@ function GameBoard({ view, me, onSpin, onSettled, solo }: { view: DreidelView; m
       <p className="dreidel-caption"><span>{t('dr.brand')}</span><span>{t('dr.season')}</span></p>
       {me && shown.phase === 'playing' && (
         myTurn
-          ? <button className="btn dreidel-primary dreidel-spin" onClick={onSpin}>{t('dr.spin')}{left !== null && <small> · {t('dr.secs', { n: left })}</small>}</button>
-          : <p className="dreidel-wait">{spinning ? t('dr.spinning') : t('dr.waitTurn', { name: shown.turnName ?? '—' })}</p>
+          ? <>
+              <button className="btn dreidel-primary dreidel-spin" onClick={onSpin}>{t('dr.spin')}</button>
+              {left !== null && <TurnTimer left={left} text={t(left <= 5 ? 'dr.timerMeLow' : 'dr.timerMe', { n: left })} />}
+            </>
+          : <>
+              <p className="dreidel-wait">{spinning ? t('dr.spinning') : t('dr.waitTurn', { name: shown.turnName ?? '—' })}</p>
+              {!spinning && left !== null && <TurnTimer left={left} text={t('dr.timerOther', { n: left })} />}
+            </>
       )}
       {last && !spinning && (
         <div className={'dreidel-result' + (last.delta > 0 ? ' win' : last.delta < 0 ? ' lose' : '')} key={last.id}>
@@ -314,7 +322,7 @@ function GameBoard({ view, me, onSpin, onSettled, solo }: { view: DreidelView; m
           <div>
             <b>{t(FACE_KEY[last.face])}</b>
             <span>{last.name}: {last.delta > 0 ? '+' + last.delta : last.delta === 0 ? '±0' : last.delta} 🪙{potDelta ? ` · ${t('dr.pot')} ${potDelta > 0 ? '+' : ''}${potDelta}` : ''}</span>
-            {last.auto && <span className="dreidel-ante">{t('dr.auto')}</span>}
+            {last.auto && <span className="dreidel-ante">{last.name === shown.me?.name ? t('dr.autoMe') : t('dr.autoOther', { name: last.name })}</span>}
             {last.ante && <span className="dreidel-ante">{t(last.ante === 'round' ? 'dr.anteRound' : 'dr.anteEmpty')}</span>}
           </div>
         </div>
@@ -386,6 +394,17 @@ function useTurnLeft(view: DreidelView): number | null {
   }, [view.turnEnd]);
   if (!view.turnEnd || view.phase !== 'playing') return null;
   return Math.max(0, Math.ceil((view.turnEnd - (Date.now() - skew)) / 1000));
+}
+
+/** The turn's time: a bar that runs out (red in the last 5 seconds) and a line saying what happens when it does. */
+function TurnTimer({ left, text }: { left: number; text: string }) {
+  const share = Math.max(0, Math.min(1, left / (DREIDEL_TURN_MS / 1000)));
+  return (
+    <div className={'dreidel-timer' + (left <= 5 ? ' low' : '')} role="timer" aria-live={left <= 5 ? 'polite' : 'off'}>
+      <div className="dreidel-timer-bar"><i style={{ width: `${share * 100}%` }} /></div>
+      <span>{text}</span>
+    </div>
+  );
 }
 
 /** «Поделиться победой» — the owner's picture with «חנוכה שמח», the words and a QR code to the game. */

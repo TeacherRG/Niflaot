@@ -51,3 +51,8 @@
 .dreidel-clock{font-variant-numeric:tabular-nums;color:#F8E7B0}.dreidel-clock.low{color:#FF9A8A;font-weight:800}
 .dreidel-round{color:#C9D3EA}
 .dreidel-spin small{font-weight:600;opacity:.85;font-variant-numeric:tabular-nums}
+.dreidel-timer{width:min(100%,420px);margin:8px auto 4px;text-align:center;font-size:14px;color:var(--muted,#5b6478)}
+.dreidel-timer-bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:6px}
+.dreidel-timer-bar i{display:block;height:100%;border-radius:inherit;background:var(--gold);transition:width .5s linear}
+.dreidel-timer.low{color:var(--bad-deep);font-weight:700}.dreidel-timer.low .dreidel-timer-bar i{background:var(--bad-deep)}
+@media (prefers-reduced-motion:reduce){.dreidel-timer-bar i{transition:none}}
