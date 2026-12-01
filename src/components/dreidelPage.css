@@ -18,7 +18,7 @@
 .dreidel-table{position:relative;width:min(100%,420px,50svh);margin-inline:auto}
 .dreidel-table .dreidel3d-scene,.dreidel-table .dreidel3d-stage{width:100%;max-width:none}
 .dreidel-pot{position:absolute;z-index:2;top:10px;inset-inline-start:10px;display:grid;grid-template-columns:auto auto;align-items:center;column-gap:8px;padding:8px 14px 8px 10px;border-radius:14px;background:rgba(9,14,31,.72);border:1px solid rgba(232,199,121,.55);color:#F8E7B0;box-shadow:0 6px 18px rgba(0,0,0,.25);backdrop-filter:blur(4px)}
-.dreidel-pot-coins{grid-row:span 2;font-size:24px;letter-spacing:-8px;padding-inline-end:8px}
+.dreidel-pot-pile{grid-row:span 2;width:64px;height:40px;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}.dreidel-pot-pile.empty{opacity:.3}
 .dreidel-pot-label{font-size:12px;text-transform:uppercase;letter-spacing:.08em;opacity:.85}
 .dreidel-pot-n{font-size:30px;line-height:1;font-variant-numeric:tabular-nums;color:#FFE7A0;animation:dreidel-pop .45s ease-out}
 .dreidel-turn{position:absolute;z-index:2;bottom:10px;left:50%;transform:translateX(-50%);max-width:80%;padding:7px 12px;border-radius:12px;background:rgba(9,14,31,.6);color:#E6ECF8;font-size:13px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -37,5 +37,5 @@
 @keyframes dreidel-pop{0%{transform:scale(1.6)}100%{transform:scale(1)}}
 @keyframes dreidel-in{0%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.dreidel-pot-n,.dreidel-result,.dreidel-final{animation:none}}
-@media(max-width:520px){.dreidel-pot{padding:6px 12px 6px 8px}.dreidel-pot-n{font-size:26px}.dreidel-result>strong{font-size:36px}.dreidel-coins{grid-template-columns:1fr 1fr}.dreidel-coins li{padding:8px 10px;font-size:15px}}
+@media(max-width:520px){.dreidel-pot-pile{width:52px;height:33px}.dreidel-pot{padding:6px 12px 6px 8px}.dreidel-pot-n{font-size:26px}.dreidel-result>strong{font-size:36px}.dreidel-coins{grid-template-columns:1fr 1fr}.dreidel-coins li{padding:8px 10px;font-size:15px}}
 .dreidel-coins li{gap:8px;align-items:center}.dreidel-coins li>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dreidel-coins li>b{white-space:nowrap}

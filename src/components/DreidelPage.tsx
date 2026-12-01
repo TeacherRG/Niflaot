@@ -13,7 +13,13 @@ import { DREIDEL_MAX_PLAYERS, spinTurn, startGame } from '../core/dreidelRules';
 import type { DreidelRoomState } from '../core/dreidelRules';
 import { createDreidelRoom, dreidelAvailable, dreidelHostKey, dreidelPlayer, saveDreidelName, useDreidelRoom } from '../core/liveDreidel';
 import type { DreidelView } from '../core/liveDreidel';
+import pot1 from '../assets/dreidel/pot-1.webp';
+import pot2 from '../assets/dreidel/pot-2.webp';
+import pot3 from '../assets/dreidel/pot-3.webp';
 import './dreidelPage.css';
+
+/** The pot's pile of gelt: a few coins, a heap, a big heap. */
+const potPile = (pot: number) => (pot <= 3 ? pot1 : pot <= 9 ? pot2 : pot3);
 
 /**
  * «Дрейдл» — a live room (`#/dreidel`, `#/dreidel/host/<code>`, `#/dreidel/<code>`): the host creates it and invites by a WhatsApp
@@ -201,7 +207,7 @@ function GameBoard({ view, me, onSpin, onSettled, solo }: { view: DreidelView; m
     <section className="dreidel-game">
       <div className="dreidel-table">
         <div className="dreidel-pot" aria-live="polite">
-          <span className="dreidel-pot-coins" aria-hidden="true">{'🪙'.repeat(Math.min(3, Math.max(1, Math.ceil(shown.pot / 4))))}</span>
+          <img className={'dreidel-pot-pile' + (shown.pot ? '' : ' empty')} src={potPile(shown.pot)} alt="" aria-hidden="true" width={64} height={40} />
           <span className="dreidel-pot-label">{t('dr.pot')}</span>
           <b key={shown.pot} className="dreidel-pot-n">{shown.pot}</b>
         </div>
