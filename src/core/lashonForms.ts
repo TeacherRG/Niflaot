@@ -258,7 +258,9 @@ const PREP_UNITS: PrepCode[][] = [['l', 'b', 'et'], ['el', 'al', 'min'], ['im', 
  * всего: נִ спереди — нифаль, точка во второй букве — пиэль, הִ — ґифиль, הִתְ — ґитпаэль. Формы — настоящие, глаголы, чей
  * заголовок словаря в этом биньяне (перевод словаря — значение этого биньяна).
  */
-export type BinyanCode = 'q' | 'N' | 'p' | 'h' | 't';
+export type BinyanCode = 'q' | 'N' | 'p' | 'h' | 't' | 'P' | 'H';
+/** будущее время в биньянах: «он будет …» и «и он …» (וַ) */
+export type FutureCode = 'N' | 'p' | 'h' | 't';
 export const BINYANS: { code: BinyanCode; he: string; tr: L; note: L }[] = [
   {
     code: 'q', he: 'קַל', tr: T('простое действие', 'the simple action', 'die einfache Handlung'),
@@ -282,10 +284,43 @@ export const BINYANS: { code: BinyanCode; he: string; tr: L; note: L }[] = [
   },
 ];
 /** the units: the simple one, נִפְעַל and פִּעֵל; then הִפְעִיל and הִתְפַּעֵל */
-const BINYAN_UNITS: BinyanCode[][] = [['q', 'N', 'p'], ['h', 't']];
+BINYANS.push(
+  {
+    code: 'P', he: 'פֻּעַל', tr: T('пуаль: «с ним это сделали» (от пиэля)', 'pu’al: “it was done to him” (of pi’el)', 'Pu’al: „es wurde ihm getan“ (vom Pi’el)'),
+    note: T('Страдательный пиэль: кубуц и точка во второй букве — דֻּבַּר «было сказано», יֻלַּד «родился»; причастие с מְ — מְדֻבָּר «сказанное».', 'The passive of pi’el: kubutz and a dot in the second letter — דֻּבַּר “was spoken”, יֻלַּד “was born”; the participle with מְ — מְדֻבָּר “spoken of”.', 'Das Passiv des Pi’el: Kubuz und ein Punkt im zweiten Buchstaben — דֻּבַּר „wurde gesagt“, יֻלַּד „wurde geboren“; das Partizip mit מְ — מְדֻבָּר „das Gesagte“.'),
+  },
+  {
+    code: 'H', he: 'הָפְעַל', tr: T('ґуфаль: «его заставили, с ним так сделали» (от ґифиля)', 'huf’al: “he was made to” (of hif’il)', 'Huf’al: „man ließ ihn …“ (vom Hif’il)'),
+    note: T('Страдательный ґифиль: הֻ или הָ спереди — הֻגַּד «было рассказано», הָשְׁלַךְ «был брошен»; причастие — מֻ: מֻשְׁלָךְ «брошенный».', 'The passive of hif’il: הֻ or הָ in front — הֻגַּד “was told”, הָשְׁלַךְ “was thrown”; the participle — מֻ: מֻשְׁלָךְ “thrown”.', 'Das Passiv des Hif’il: הֻ oder הָ vorne — הֻגַּד „wurde erzählt“, הָשְׁלַךְ „wurde geworfen“; das Partizip — מֻ: מֻשְׁלָךְ „geworfen“.'),
+  },
+);
+const BINYAN_UNITS: BinyanCode[][] = [['q', 'N', 'p'], ['h', 't'], ['P', 'H']];
+
+/**
+ * Биньяны в будущем (владелец, 01.12.2026: «доведи курс до конца»): признак — у буквы лица. יִכָּ… — нифаль (хирик и точка), יְ — пиэль (шва),
+ * יַ — ґифиль (патах), יִתְ — ґитпаэль. Формы — «он будет …» и «и он …» (וַ — вав переводящий).
+ */
+export const FUTURES: { code: FutureCode; he: string; tr: L; note: L }[] = [
+  {
+    code: 'N', he: 'יִפָּעֵל', tr: T('нифаль: «с ним сделают / он сделается»', 'nif’al: “it will be done to him”', 'Nif’al: „es wird ihm getan“'),
+    note: T('Хирик у буквы лица и точка в первой букве корня — на месте «пропавшей» נ: יִשָּׁבַע «поклянётся», וַיִּלָּחֶם «и воевал».', 'Chirik under the letter in front and a dot in the first root letter — where the נ “disappeared”: יִשָּׁבַע “he will swear”, וַיִּלָּחֶם “and he fought”.', 'Chirik unter dem Buchstaben vorne und ein Punkt im ersten Wurzelbuchstaben — dort, wo das נ „verschwunden“ ist: יִשָּׁבַע „er wird schwören“, וַיִּלָּחֶם „und er kämpfte“.'),
+  },
+  {
+    code: 'p', he: 'יְפַעֵל', tr: T('пиэль: «с силой, много раз»', 'pi’el: “strongly, many times”', 'Pi’el: „stark, viele Male“'),
+    note: T('Шва под буквой лица и точка во второй букве корня: יְדַבֵּר «будет говорить», וַיְצַו «и повелел».', 'Sheva under the letter in front and a dot in the second root letter: יְדַבֵּר “he will speak”, וַיְצַו “and he commanded”.', 'Schwa unter dem Buchstaben vorne und ein Punkt im zweiten Wurzelbuchstaben: יְדַבֵּר „er wird reden“, וַיְצַו „und er gebot“.'),
+  },
+  {
+    code: 'h', he: 'יַפְעִיל', tr: T('ґифиль: «заставит, сделает так, чтобы…»', 'hif’il: “he will cause”', 'Hif’il: „er wird veranlassen“'),
+    note: T('Патах под буквой лица, часто י перед последней буквой: יַגִּיד «расскажет», וַיַּשְׁלֵךְ «и бросил».', 'Patach under the letter in front, often a י before the last letter: יַגִּיד “he will tell”, וַיַּשְׁלֵךְ “and he threw”.', 'Patach unter dem Buchstaben vorne, oft ein י vor dem letzten Buchstaben: יַגִּיד „er wird erzählen“, וַיַּשְׁלֵךְ „und er warf“.'),
+  },
+  {
+    code: 't', he: 'יִתְפַּעֵל', tr: T('ґитпаэль: «сам себя»', 'hitpa’el: “himself”', 'Hitpa’el: „sich selbst“'),
+    note: T('ת сразу после буквы лица: יִתְפַּלֵּל «будет молиться»; перед ש, ס, צ буквы меняются местами: וַיִּשְׁתַּחוּ «и поклонились».', 'A ת right after the letter in front: יִתְפַּלֵּל “he will pray”; before ש, ס, צ the letters swap: וַיִּשְׁתַּחוּ “and they bowed”.', 'Ein ת gleich nach dem Buchstaben vorne: יִתְפַּלֵּל „er wird beten“; vor ש, ס, צ tauschen die Buchstaben: וַיִּשְׁתַּחוּ „und sie verneigten sich“.'),
+  },
+];
 
 /** «Повелительное наклонение» (владелец, 01.12.2026): «сделай!» — кому и как сказано */
-export type ImperCode = 'v2m' | 'v2f' | 'v2p' | 'vah';
+export type ImperCode = 'v2m' | 'v2f' | 'v2p' | 'vah' | 'al' | 'lo';
 export const IMPERS: { code: ImperCode; he: string; tr: L; note: L }[] = [
   {
     code: 'v2m', he: 'שְׁמַע', tr: T('«сделай!» (одному)', '“do!” (to one man)', '„tu!“ (zu einem Mann)'),
@@ -304,10 +339,20 @@ export const IMPERS: { code: ImperCode; he: string; tr: L; note: L }[] = [
     note: T('־ָה на конце — мягче и настойчивее: שִׁמְעָה «услышь же!», קוּמָה «встань же!» — так часто обращаются к Всевышнему в Теґилим.', '־ָה at the end — softer and more urgent: שִׁמְעָה “do hear!”, קוּמָה “do arise!” — often how Tehillim turns to G-d.', '־ָה am Ende — sanfter und dringender: שִׁמְעָה „höre doch!“, קוּמָה „steh doch auf!“ — so wendet sich Tehillim oft an G-tt.'),
   },
 ];
-const IMPER_UNITS: ImperCode[][] = [['v2m', 'v2f', 'v2p', 'vah']];
+IMPERS.push(
+  {
+    code: 'al', he: 'אַל תַּעֲשֶׂה', tr: T('«не делай!» (сейчас, просьба)', '“don’t do it!” (now, a plea)', '„tu es nicht!“ (jetzt, eine Bitte)'),
+    note: T('Запрет на этот раз: אַל и будущее 2-го лица — אַל תִּירָא «не бойся», אַל תֹּאמַר «не говори». Повелительного с «не» в иврите нет.', 'A ban for this once: אַל and the future, “you” — אַל תִּירָא “do not fear”, אַל תֹּאמַר “do not say”. Hebrew has no imperative with “not”.', 'Ein Verbot für diesmal: אַל und die Zukunft, „du“ — אַל תִּירָא „fürchte dich nicht“, אַל תֹּאמַר „sag nicht“. Einen Imperativ mit „nicht“ gibt es im Hebräischen nicht.'),
+  },
+  {
+    code: 'lo', he: 'לֹא תַעֲשֶׂה', tr: T('«не будешь делать» (запрет навсегда)', '“you shall not” (a ban for always)', '„du sollst nicht“ (ein Verbot für immer)'),
+    note: T('Запрет навсегда, как в заповедях: לֹא и будущее — לֹא תִגְנֹב «не кради», לֹא תַעֲשׂוּ «не делайте». Тот же вид — и просто «не сделаешь».', 'A ban for always, as in the commandments: לֹא and the future — לֹא תִגְנֹב “you shall not steal”, לֹא תַעֲשׂוּ “you shall not do”. The same form also means simply “you will not do”.', 'Ein Verbot für immer, wie in den Geboten: לֹא und die Zukunft — לֹא תִגְנֹב „du sollst nicht stehlen“, לֹא תַעֲשׂוּ „ihr sollt nicht tun“. Dieselbe Form heißt auch einfach „du wirst nicht tun“.'),
+  },
+);
+const IMPER_UNITS: ImperCode[][] = [['v2m', 'v2f', 'v2p', 'vah'], ['al', 'lo']];
 
 /** the step of an item of «Формы» — by its key: pf приставки, sf окончания, vb глагол, pp предлоги, bn биньяны, im повеление */
-export type FormKind = 'pf' | 'sf' | 'vb' | 'pp' | 'bn' | 'im';
+export type FormKind = 'pf' | 'sf' | 'vb' | 'pp' | 'bn' | 'bf' | 'im';
 export const formKind = (it: Pick<Item, 'key'>): FormKind => it.key.slice(0, 2) as FormKind;
 
 /** the units of «Глагол в тексте»: the future (who — a letter in front), the converting vav, the past (who — the ending) */
@@ -338,11 +383,14 @@ interface Raw {
   pforms?: Record<PrepCode, [string, SuffixCode, number][]>;
   bforms?: Record<BinyanCode, [string, string, number][]>;
   iforms?: Record<ImperCode, [string, string][]>;
+  /** биньяны в будущем: form, verb, letters in front; запрет: «אַל תִּירָא», verb */
+  fforms?: Record<FutureCode, [string, string, number][]>;
+  nforms?: Record<'al' | 'lo', [string, string][]>;
   /** the 7th — the endings of the words ('' — none); the 8th — the verb forms ('' — none); the 9th — the other marks */
   verses: [string, string, string[], string, string, string, string[]?, string[]?, Marks?][];
 }
 /** the marks of a verse's words for the later steps: pp `<предлог>-<лицо>`, bn `<биньян>` (`!` — образец виден), im `<код>` */
-type Marks = Partial<Record<'pp' | 'bn' | 'im', string[]>>;
+type Marks = Partial<Record<'pp' | 'bn' | 'bf' | 'im', string[]>>;
 let raw: Promise<Raw | null> | null = null;
 export function loadForms(): Promise<Raw | null> {
   return (raw ??= fetch(`${root()}lashon/forms.json`)
@@ -430,9 +478,20 @@ export function formUnits(data: Raw, locale: Locale): Unit[] {
   const iitems = IMPERS.map((x): Item & { forms: PForm[] } => ({
     key: `im:${x.code}`, he: x.he, tr: x.tr[lang], note: x.note[lang],
     // ־ָה — the last letter lit
-    forms: (data.iforms?.[x.code] ?? []).map(([he, n]) => ({ ...verbForm(he, n), suf: x.code === 'vah' ? 1 : x.code === 'v2m' ? 0 : 1 })),
+    forms:
+      x.code === 'al' || x.code === 'lo'
+        ? (data.nforms?.[x.code] ?? []).map(([he, n]) => verbForm(he, n, 2))
+        : (data.iforms?.[x.code] ?? []).map(([he, n]) => ({ ...verbForm(he, n), suf: x.code === 'vah' ? 1 : x.code === 'v2m' ? 0 : 1 })),
   })).filter((it) => it.forms.length >= MIN_FORMS);
-  return [...units, ...sunits, ...vunits, ...stepUnits('pp', PREP_UNITS, pitems, 4), ...stepUnits('bn', BINYAN_UNITS, bitems, 5), ...stepUnits('im', IMPER_UNITS, iitems, 6)];
+  const fitems = FUTURES.map((x): Item & { forms: PForm[] } => ({
+    key: `bf:${x.code}`, he: x.he, tr: x.tr[lang], note: x.note[lang],
+    forms: (data.fforms?.[x.code] ?? []).map(([he, n, pre]) => verbForm(he, n, pre)),
+  })).filter((it) => it.forms.length >= MIN_FORMS);
+  // the future goes on the same part of the path as «Биньяны» — after them
+  return [
+    ...units, ...sunits, ...vunits, ...stepUnits('pp', PREP_UNITS, pitems, 4), ...stepUnits('bn', BINYAN_UNITS, bitems, 5),
+    ...stepUnits('bf', [['N', 'p', 'h', 't']], fitems, 5), ...stepUnits('im', IMPER_UNITS, iitems, 6),
+  ];
 }
 
 /** a word of a verse carries this prefix: one letter — anywhere in its prefixes (וּבְ has a ב), a pair — the prefixes begin with it */
@@ -443,9 +502,9 @@ export function carriers(v: PVerse, it: Item): number[] {
   const kind = formKind(it);
   const marks = kind === 'vb' ? v.vb ?? [] : kind === 'sf' ? v.sfx ?? [] : kind === 'pf' ? v.codes : v.mk?.[kind] ?? [];
   const is = (c: string) =>
-    kind === 'pf' ? hasPrefix(c, code as PrefixCode) : kind === 'pp' ? c.startsWith(`${code}-`) : kind === 'bn' ? c.replace('!', '') === code : c === code;
+    kind === 'pf' ? hasPrefix(c, code as PrefixCode) : kind === 'pp' ? c.startsWith(`${code}-`) : kind === 'bn' || kind === 'bf' ? c.replace('!', '') === code : c === code;
   const right = marks.map((c, i) => (c && is(c) ? i : -1)).filter((i) => i >= 0);
   // «Биньяны»: a verse only where one of them shows the pattern plainly (the past «он …-л»); any form of the binyan counts.
   // הִתְפַּעֵל — any verse: its ת after the letter in front shows in every form (הִתְ, יִתְ, וַיִּתְ)
-  return kind === 'bn' && code !== 't' && !right.some((i) => marks[i].endsWith('!')) ? [] : right;
+  return (kind === 'bn' || kind === 'bf') && code !== 't' && !right.some((i) => marks[i].endsWith('!')) ? [] : right;
 }

@@ -113,7 +113,11 @@ def shape_ok(code: str, L: str) -> bool:
 PREPS = {'l': 'l', 'b': 'b', 'm': 'min', 'k': 'k', '853': 'et', '413': 'el', '5921': 'al', '4480': 'min', '5973': 'im', '854': 'it'}
 PGN = ['1cs', '2ms', '2fs', '3ms', '3fs', '1cp', '2mp', '3mp', '3fp']
 # биньяны (буква основы в разборе OSHB) → код
-BINYANS = {'q': 'q', 'N': 'N', 'p': 'p', 'h': 'h', 't': 't'}
+BINYANS = {'q': 'q', 'N': 'N', 'p': 'p', 'h': 'h', 't': 't', 'P': 'P', 'H': 'H'}
+# страдательные пуаль и ґуфаль: заголовок словаря — у их действительного биньяна (דִּבֶּר → דֻּבַּר, הִגִּיד → הֻגַּד)
+HEAD_OF = {'P': 'p', 'H': 'h'}
+# будущее время в биньянах (владелец, 01.12.2026: «доведи курс до конца»)
+FUT_BINYANS = 'Nph t'.replace(' ', '')
 GUTTURAL = set('אהחער')
 # лемма → сколько раз в каждом биньяне ({'Hq': 51, 'Hp': 3}); заголовок словаря — в каком биньяне (hi.binyan)
 STEMS: dict = collections.defaultdict(collections.Counter)
@@ -153,8 +157,36 @@ def binyan_easy(code: str, w: str) -> int:
         return 1 if L[0] == 'ה' and L[2] == 'ת' and L[1] in 'שסצז' else -1
     if code == 'p':
         return 0 if L[1] not in GUTTURAL and DAGESH in cs[1] and L[0] not in 'נה' else -1
+    if code == 'P':  # пуаль: кубуц и точка в следующей букве — דֻּבַּר, причастие מְקֻדָּשׁ
+        at = 1 if L[0] == 'מ' and '\u05B0' in cs[0] else 0
+        return at if '\u05BB' in cs[at] and L[at + 1] not in GUTTURAL and DAGESH in cs[at + 1] else -1
+    if code == 'H':  # ґуфаль: הֻ / הָ спереди — הֻגַּד, הָשְׁלַךְ; причастие מֻשְׁלָךְ
+        return 1 if L[0] in 'המ' and ('\u05BB' in cs[0] or ('\u05B8' in cs[0] and L[0] == 'ה')) else -1
     # каль: ничего спереди, без точки во второй букве — не спутать с נִפְעַל / הִפְעִיל / פִּעֵל
     return 0 if L[0] not in 'נהת' and DAGESH not in cs[1] else -1
+
+
+def future_easy(code: str, w: str, vav: bool) -> int:
+    """будущее «он …» (и וַיּ…): признак биньяна виден у буквы лица — сколько букв спереди его показывают (−1 — не видно)"""
+    w = clean(w)
+    cs = clusters(w)
+    if vav:
+        cs = cs[1:]
+    L = ''.join(c[0] for c in cs)
+    if len(cs) < 3 or L[0] != 'י':
+        return -1
+    lead = 1 if vav else 0
+    if code == 'N':  # יִכָּ… : хирик у буквы лица и точка в первой букве корня
+        return lead + 1 if '\u05B4' in cs[0] and DAGESH in cs[1] and L[1] not in GUTTURAL else -1
+    if code == 'p':  # יְדַבֵּר: шва у буквы лица
+        return lead + 1 if '\u05B0' in cs[0] else -1
+    if code == 'h':  # יַגִּיד: патах у буквы лица
+        return lead + 1 if '\u05B7' in cs[0] else -1
+    if code == 't':  # יִתְפַּלֵּל / יִשְׁתַּחֲוֶה
+        if L[1] == 'ת':
+            return lead + 2
+        return lead + 1 if L[2] == 'ת' and L[1] in 'שסצז' else -1
+    return -1
 
 
 def imperative_code(pgn: str, w: str) -> str:
@@ -179,13 +211,14 @@ def oshb_verbs() -> dict[str, list[tuple[str, str, str, bool, dict]]]:
     STEMS.clear()
     if not OSHB.exists():
         return out
+    prev = ''
     W = re.compile(r'<verse osisID="([^"]+)">|</verse>|<w( type="x-ketiv")?[^>]*? lemma="([^"]*)"[^>]*?morph="([^"]*)"[^>]*>([^<]*)</w>')
     for b, slug in OSHB_BOOKS.items():
         key, ws = None, []
         for m in W.finditer((OSHB / f'{b}.xml').read_text(encoding='utf-8')):
             if m[1]:
                 _, c, v = m[1].split('.')
-                key, ws = f'{slug} {c}:{v}', []
+                key, ws, prev = f'{slug} {c}:{v}', [], ''
                 continue
             if m[0] == '</verse>':
                 out[key] = ws
@@ -213,7 +246,9 @@ def oshb_verbs() -> dict[str, list[tuple[str, str, str, bool, dict]]]:
                 STEMS[num]['H' + verb[0][1]] += 1
             if verb and len(verb[0]) >= 3 and verb[0][1] in BINYANS:
                 bare = segs == verb
-                easy = binyan_easy(verb[0][1], m[5]) if bare and verb[0][2] == 'p' and verb[0][3:6] in ('3ms', '3cp') else -1
+                passive = verb[0][1] in 'PH'
+                shown = (verb[0][2] == 'p' and verb[0][3:6] in ('3ms', '3cp')) or (passive and verb[0][2] in 'rs')
+                easy = binyan_easy(verb[0][1], m[5]) if bare and shown else -1
                 ext['bn'] = (BINYANS[verb[0][1]], easy)
                 if verb[0][2] == 'v' and len(verb[0]) >= 6:
                     after = segs[segs.index(verb[0]) + 1:]
@@ -221,6 +256,16 @@ def oshb_verbs() -> dict[str, list[tuple[str, str, str, bool, dict]]]:
                     ic = 'vah' if verb[0][3:6] == '2ms' and after == ['Sh'] else imperative_code(verb[0][3:6], m[5])
                     if ic:
                         ext['im'] = (ic, (bare or after == ['Sh']) and segs[0] == verb[0] and verb[0][1] == 'q')
+                # будущее в биньяне: «он …» без окончаний; וַ — вав переводящий
+                if verb[0][1] in FUT_BINYANS and verb[0][2] in 'iw' and len(verb[0]) >= 6:
+                    before = segs[: segs.index(verb[0])]
+                    plain_f = not segs[segs.index(verb[0]) + 1:] and before == (['C'] if verb[0][2] == 'w' else [])
+                    easy_f = future_easy(verb[0][1], m[5], verb[0][2] == 'w') if plain_f and verb[0][3:6] == '3ms' else -1
+                    ext['bf'] = (verb[0][1], easy_f)
+                # запрет: אַל / לֹא + будущее 2-го лица — «не делай!» / «не будешь…»
+                if prev in ('408', '3808') and verb[0][2] in 'ij' and verb[0][3:6] in ('2ms', '2mp', '2fs') and segs[0] == verb[0]:
+                    ext['ng'] = ('al' if prev == '408' else 'lo', segs == verb, verb[0][1])
+            prev = num if nums and len(lem) == 1 else ''
             # в примеры — только простой биньян (каль): у других значение другое (וָאָבִיא «и я привёл», не «пришёл»)
             ws.append((letters_of(m[5]), code, num, plain and qal, ext))
     return out
@@ -260,6 +305,14 @@ def main() -> None:
     pcodes: dict[str, set] = {}
     bforms: dict[str, dict[str, tuple[str, int]]] = {c: {} for c in BINYANS.values()}
     iforms: dict[str, dict[str, str]] = {c: {} for c in ('v2m', 'v2f', 'v2p', 'vah')}
+    fforms: dict[str, dict[str, tuple[str, int]]] = {c: {} for c in FUT_BINYANS}
+    nforms: dict[str, dict[str, str]] = {c: {} for c in ('al', 'lo')}
+    head_cache: dict[str, str] = {}
+
+    def head_binyan(n: str) -> str:
+        if n not in head_cache:
+            head_cache[n] = HEAD_BINYAN.get(hi.binyan(ok_verb[n]['he'], STEMS[n]), '')
+        return head_cache[n]
     for f in sorted(TANAKH.glob('2*.json')):
         day = json.loads(f.read_text())
         wf = TANAKH / 'words' / f.name
@@ -299,7 +352,7 @@ def main() -> None:
                         forms[pre].setdefault(w, num)
                 # глаголы стиха: слово нашего текста ↔ слово OSHB по буквам (по порядку, с заглядыванием вперёд)
                 vbs, i = [], 0
-                ext = {'pp': [], 'bn': [], 'im': []}
+                ext = {'pp': [], 'bn': [], 'im': [], 'bf': []}
                 ows = ov.get(key, [])
                 for w in words:
                     L, hit = letters_of(w), ''
@@ -328,8 +381,21 @@ def main() -> None:
                                 code, easy = ex['bn']
                                 ext['bn'][-1] = code + ('!' if easy >= 0 else '')
                                 # перевод словаря — значение заголовка: пример — только если заголовок в том же биньяне (צִוָּה, не עִשּׂוּ «делать»)
-                                if easy >= 0 and pure and onum in ok_verb and HEAD_BINYAN.get(hi.binyan(ok_verb[onum]['he'], STEMS[onum])) == code:
+                                if easy >= 0 and pure and onum in ok_verb and head_binyan(onum) in ((HEAD_OF[code], 'q') if code in HEAD_OF else (code,)):
                                     bforms[code].setdefault(no_lead_dagesh(w), (onum, easy))
+                            if 'bf' in ex:
+                                code, easy = ex['bf']
+                                ext['bf'][-1] = code + ('!' if easy >= 0 else '')
+                                if easy >= 0 and pure and onum in ok_verb and head_binyan(onum) == code:
+                                    fforms[code].setdefault(w, (onum, easy))
+                            if 'ng' in ex:
+                                code, bare, stem = ex['ng']
+                                k = len(ext['im']) - 1
+                                # частица — слово перед глаголом в нашем тексте
+                                if k > 0 and letters_of(words[k - 1]) in ('אל', 'לא'):
+                                    ext['im'][-1] = ext['im'][k - 1] = code
+                                    if bare and pure and onum in ok_verb and head_binyan(onum) == stem and re.fullmatch('[א-ת\u05B0-\u05C7]+', words[k - 1]):
+                                        nforms[code].setdefault(f'{words[k - 1]} {no_lead_dagesh(w)}', onum)
                             if 'im' in ex:
                                 code, qal = ex['im']
                                 ext['im'][-1] = code
@@ -339,7 +405,7 @@ def main() -> None:
                     vbs.append(hit)
                 marks = {k: x for k, x in ext.items() if any(x)}
                 # …תֶּם «вы …-ли» и повелительное — редки в коротких стихах: для них стих может быть длиннее (до VERSE_LONG слов)
-                most = VERSE_P2P if 'p2p' in vbs else VERSE_LONG if 'im' in marks else VERSE_MAX
+                most = VERSE_P2P if 'p2p' in vbs else VERSE_LONG if 'im' in marks or 'bf' in marks else VERSE_MAX
                 # «Найди в стихе»: короткий стих переведённого дня, в нём — слово с приставкой
                 if (
                     VERSE_MIN <= len(words) <= most
@@ -402,6 +468,21 @@ def main() -> None:
         best = sorted(by_base.items(), key=lambda x: vrank[x[0]])[:PER]
         out_bforms[code] = [[w, num, pre] for num, (w, pre) in best]
         used_v.update(num for num, _ in best)
+    out_fforms, out_nforms = {}, {}
+    for code, d in fforms.items():
+        by_base3: dict[str, tuple[str, int]] = {}
+        for w, (num, pre) in d.items():
+            by_base3.setdefault(num, (w, pre))
+        best3 = sorted(by_base3.items(), key=lambda x: vrank[x[0]])[:PER]
+        out_fforms[code] = [[w, num, pre] for num, (w, pre) in best3]
+        used_v.update(num for num, _ in best3)
+    for code, d in nforms.items():
+        by_base4: dict[str, str] = {}
+        for w, num in d.items():
+            by_base4.setdefault(num, w)
+        best4 = sorted(by_base4.items(), key=lambda x: vrank[x[0]])[:PER]
+        out_nforms[code] = [[w, num] for num, w in best4]
+        used_v.update(num for num, _ in best4)
     for code, d in iforms.items():
         by_base2: dict[str, str] = {}
         for w, num in d.items():
@@ -417,6 +498,8 @@ def main() -> None:
         'pforms': out_pforms,
         'bforms': out_bforms,
         'iforms': out_iforms,
+        'fforms': out_fforms,
+        'nforms': out_nforms,
         'words': {
             **{n: [ok_base[n].get('infinitive') or ok_base[n].get('inf') or ok_base[n]['he'], tr['ru'][n], tr['en'][n], tr['de'][n]] for n in sorted(used, key=lambda x: rank[x])},
             **{n: [ok_verb[n]['inf'], tr['ru'][n], tr['en'][n], tr['de'][n]] for n in sorted(used_v, key=lambda x: vrank[x])},
@@ -425,7 +508,7 @@ def main() -> None:
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
-    print(f'{OUT.relative_to(ROOT)}: ' + ', '.join(f'{k} {len(v)}' for k, v in out_forms.items()) + '; suffixes: ' + ', '.join(f'{k} {len(v)}' for k, v in out_sforms.items()) + '; verbs: ' + ', '.join(f'{k} {len(v)}' for k, v in out_vforms.items()) + '; preps: ' + ', '.join(f'{k} {len(v)}' for k, v in out_pforms.items()) + '; binyans: ' + ', '.join(f'{k} {len(v)}' for k, v in out_bforms.items()) + '; imper: ' + ', '.join(f'{k} {len(v)}' for k, v in out_iforms.items()) + f'; words {len(out["words"])}, verses {len(verses)}')
+    print(f'{OUT.relative_to(ROOT)}: ' + ', '.join(f'{k} {len(v)}' for k, v in out_forms.items()) + '; suffixes: ' + ', '.join(f'{k} {len(v)}' for k, v in out_sforms.items()) + '; verbs: ' + ', '.join(f'{k} {len(v)}' for k, v in out_vforms.items()) + '; preps: ' + ', '.join(f'{k} {len(v)}' for k, v in out_pforms.items()) + '; binyans: ' + ', '.join(f'{k} {len(v)}' for k, v in out_bforms.items()) + '; imper: ' + ', '.join(f'{k} {len(v)}' for k, v in out_iforms.items()) + '; future: ' + ', '.join(f'{k} {len(v)}' for k, v in out_fforms.items()) + '; neg: ' + ', '.join(f'{k} {len(v)}' for k, v in out_nforms.items()) + f'; words {len(out["words"])}, verses {len(verses)}')
 
 
 if __name__ == '__main__':

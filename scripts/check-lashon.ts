@@ -89,8 +89,9 @@ function checkEx(u: Unit, ex: Exercise, where: string) {
       const bad =
         kind === 'vb' ? !ex.form.pre && !ex.form.suf
         : kind === 'sf' || kind === 'pp' ? ex.form.pre !== 0 || !ex.form.suf
-        : kind === 'bn' ? ex.form.pre !== ({ q: 0, p: 0, N: 1, h: 1 } as Record<string, number>)[ex.item.key.slice(3)] && !(ex.item.key === 'bn:t' && [1, 2].includes(ex.form.pre))
-        : kind === 'im' ? ex.form.pre !== 0
+        : kind === 'bn' ? ex.form.pre !== ({ q: 0, p: 0, N: 1, h: 1, H: 1 } as Record<string, number>)[ex.item.key.slice(3)] && !(ex.item.key === 'bn:t' && [1, 2].includes(ex.form.pre)) && !(ex.item.key === 'bn:P' && [0, 1].includes(ex.form.pre))
+        : kind === 'bf' ? ex.form.pre < 1 || ex.form.pre > 3
+        : kind === 'im' ? ex.form.pre !== (['im:al', 'im:lo'].includes(ex.item.key) ? 2 : 0)
         : ex.form.pre !== ex.item.key.length - 3;
       if (bad) err(`${where}: «приставка» ${ex.form.he} — длина приставки ${ex.form.pre}, окончания ${ex.form.suf ?? 0}`);
       return;
@@ -240,32 +241,46 @@ for (const locale of ['ru', 'en', 'de'] as const) {
     // «Биньяны»: q N p h t, у формы — признак спереди (נ, ה, הת) по биньяну, основа — инфинитив; стих, где образец виден
     const bu = fu.filter((u) => u.id.startsWith('bn-'));
     const bitems = bu.flatMap((u) => u.items);
-    if (bitems.map((x) => x.key).join() !== 'bn:q,bn:N,bn:p,bn:h,bn:t') err(`биньяны ${locale}: ${bitems.map((x) => x.key)}`);
+    if (bitems.map((x) => x.key).join() !== 'bn:q,bn:N,bn:p,bn:h,bn:t,bn:P,bn:H') err(`биньяны ${locale}: ${bitems.map((x) => x.key)}`);
     for (const it of bitems) {
-      const front = { 'bn:q': '', 'bn:N': 'נ', 'bn:p': '', 'bn:h': 'ה', 'bn:t': 'ה' }[it.key]!;
+      const front = { 'bn:q': '', 'bn:N': 'נ', 'bn:p': '', 'bn:h': 'ה', 'bn:t': 'ה', 'bn:P': '', 'bn:H': '' }[it.key]!;
       for (const f of it.forms ?? []) {
         if (!fin(f.he).startsWith(front) || (it.key === 'bn:q' && /^[נהת]/.test(fin(f.he)))) err(`биньяны ${locale}: ${f.he} — не ${it.he}`);
+        // пуаль — кубуц (и в причастии מְ), ґуфаль — הֻ / הָ / מֻ
+        if (it.key === 'bn:P' && !f.he.includes('\u05BB')) err(`биньяны ${locale}: ${f.he} — пуаль без кубуца`);
+        if (it.key === 'bn:H' && !/^[המ][\u05BB\u05B8]/.test(f.he)) err(`биньяны ${locale}: ${f.he} — не ґуфаль`);
         if (it.key === 'bn:p' && !(f.he.match(/[א-ת][^א-ת]*/g) ?? [])[1]?.includes('\u05BC'))
           err(`биньяны ${locale}: ${f.he} — нет точки во второй букве`);
         if (!f.base.startsWith('ל')) err(`биньяны ${locale}: ${f.he} — основа ${f.base} не инфинитив`);
       }
-      if (!bu[0].verses?.some((v) => carriers(v as PVerse, it).length)) err(`биньяны ${locale}: нет стиха с ${it.he}`);
+      if (!['bn:P', 'bn:H'].includes(it.key) && !bu[0].verses?.some((v) => carriers(v as PVerse, it).length)) err(`биньяны ${locale}: нет стиха с ${it.he}`);
     }
     // привязка значения к биньяну заголовка: צִוָּה — «повелеть», не «делать» у עִשּׂוּ
     if (bitems.find((x) => x.key === 'bn:p')?.forms?.some((f) => f.he === 'עִשּׂוּ')) err(`биньяны ${locale}: עִשּׂוּ с переводом «делать»`);
+    // биньяны в будущем: буква лица (с וַ) спереди, признак — по биньяну; стих найдётся хотя бы у трёх
+    const fu2 = fu.filter((u) => u.id.startsWith('bf-'));
+    const fitems = fu2.flatMap((u) => u.items);
+    if (fitems.map((x) => x.key).join() !== 'bf:N,bf:p,bf:h,bf:t') err(`будущее ${locale}: ${fitems.map((x) => x.key)}`);
+    for (const it of fitems)
+      for (const f of it.forms ?? []) {
+        const L = fin(f.he).replace(/^ו/, '');
+        if (!L.startsWith('י') || !f.base.startsWith('ל') || f.pre < 1 || f.pre > 3) err(`будущее ${locale}: ${f.he} — не ${it.he} (${f.pre})`);
+        if (it.key === 'bf:t' && !/^י.?ת/.test(L)) err(`будущее ${locale}: ${f.he} — нет ת`);
+      }
+    if (fitems.filter((it) => fu2[0]?.verses?.some((v) => carriers(v as PVerse, it).length)).length < 3) err(`будущее ${locale}: мало стихов`);
     // «Повелительное»: ־ִי, ־וּ, ־ָה на конце; без буквы лица спереди
     const iu = fu.filter((u) => u.id.startsWith('im-'));
     for (const it of iu.flatMap((u) => u.items)) {
       for (const f of it.forms ?? []) {
         const L = fin(f.he);
-        const ok = { 'im:v2m': !/[וי]$/.test(L), 'im:v2f': L.endsWith('י'), 'im:v2p': L.endsWith('ו'), 'im:vah': f.he.endsWith('\u05B8ה') }[it.key];
+        const ok = { 'im:v2m': !/[וי]$/.test(L), 'im:v2f': L.endsWith('י'), 'im:v2p': L.endsWith('ו'), 'im:vah': f.he.endsWith('\u05B8ה'), 'im:al': L.startsWith('אלת') && f.pre === 2, 'im:lo': L.startsWith('לאת') && f.pre === 2 }[it.key];
         if (!ok || !f.base.startsWith('ל')) err(`повеление ${locale}: ${f.he} — не ${it.he}`);
       }
     }
     // стих есть не у всех: повеление женщине (שִׁמְעִי) в переведённых днях пока не встречается — тогда без «Найди в стихе»
     const withVerse = iu.flatMap((u) => u.items).filter((it) => iu[0].verses?.some((v) => carriers(v as PVerse, it).length));
     if (withVerse.length < 3) err(`повеление ${locale}: стихи — только у ${withVerse.map((x) => x.he)}`);
-    if (iu.flatMap((u) => u.items).length !== 4) err(`повеление ${locale}: форм ${iu.flatMap((u) => u.items).length}`);
+    if (iu.flatMap((u) => u.items).length !== 6) err(`повеление ${locale}: форм ${iu.flatMap((u) => u.items).length}`);
   }
   // The difficult verse-building task is replaced by a visual word-recognition question.
   const sample = makeLesson(tu[0], null, true);

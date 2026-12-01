@@ -421,10 +421,10 @@ export function LashonPage() {
               ['sf-', t('ln.sfH'), t('ln.sfSub')],
               ['vb-', t('ln.vbH'), t('ln.vbSub')],
               ['pp-', t('ln.ppH'), t('ln.ppSub')],
-              ['bn-', t('ln.bnH'), t('ln.bnSub')],
+              ['bn-|bf-', t('ln.bnH'), t('ln.bnSub')],
               ['im-', t('ln.imH'), t('ln.imSub')],
             ].map(([id, h, sub]) => {
-              const list = forms.filter((u) => u.id.startsWith(id));
+              const list = forms.filter((u) => id.split('|').some((x) => u.id.startsWith(x)));
               return list.length ? (
                 <div className="ln-stage" key={id}>
                   <h3>
@@ -1339,13 +1339,15 @@ function Root({ ex, sel, state, onPick }: { ex: Extract<Exercise, { t: 'root' }>
 
 /** a form with its prefix letters lit: «וּבַ|יּוֹם» — the first `pre` letters (with their points) gold; an ending — the last `suf` */
 function FormSplit({ form }: { form: PForm }) {
-  const parts = form.he.match(/[א-ת][֑-ׇ]*/g) ?? [form.he];
-  const end = parts.length - (form.suf ?? 0);
+  // letters with their points; a space or maqaf between two words («אַל תִּירָא») stays, and is not counted as a letter
+  const parts = form.he.match(/[א-ת][֑-ׇ]*|[^א-ת֑-ׇ]+/g) ?? [form.he];
+  const letters = parts.filter((p) => /^[א-ת]/.test(p)).length;
+  const end = letters - (form.suf ?? 0);
+  let n = 0;
+  const kind = parts.map((p) => (/^[א-ת]/.test(p) ? (n++ < form.pre ? 'pre' : n > end ? 'suf' : 'mid') : n < form.pre ? 'pre' : 'mid'));
   return (
     <span className="he ln-form" lang="he">
-      <b>{parts.slice(0, form.pre).join('')}</b>
-      {parts.slice(form.pre, end).join('')}
-      <b>{parts.slice(end).join('')}</b>
+      {parts.map((p, i) => (kind[i] === 'mid' ? p : <b key={i}>{p}</b>))}
     </span>
   );
 }
@@ -1353,7 +1355,7 @@ function FormSplit({ form }: { form: PForm }) {
 /** what a form is: a prefix + the word, the word + an ending, or — a verb — the verb and who and when */
 const formGloss = (item: Item, f: PForm) => {
   const k = formKind(item);
-  return k === 'pp' ? f.gl ?? f.tr : k === 'bn' || k === 'im' ? f.tr.split(/[,;]/)[0] : k === 'vb' ? `${f.tr.split(/[,;]/)[0]}: ${item.tr}` : k === 'sf' ? `${f.tr} + ${item.tr}` : `${item.tr} + ${f.tr}`;
+  return k === 'pp' ? f.gl ?? f.tr : k === 'bn' || k === 'bf' || k === 'im' ? f.tr.split(/[,;]/)[0] : k === 'vb' ? `${f.tr.split(/[,;]/)[0]}: ${item.tr}` : k === 'sf' ? `${f.tr} + ${item.tr}` : `${item.tr} + ${f.tr}`;
 };
 
 /** the texts of a step of «Формы»: a new item, the questions, the answer under a wrong one */
@@ -1363,6 +1365,7 @@ const FORM_TEXT: Record<FormKind, { new: MessageKey; means: MessageKey; base: Me
   vb: { new: 'ln.newVerb', means: 'ln.q.verbMeans', base: 'ln.q.baseOfVerb', find: 'ln.q.findVerb', findIs: 'ln.findVerbIs' },
   pp: { new: 'ln.newPrep', means: 'ln.q.prepMeans', base: 'ln.q.baseOfPrep', find: 'ln.q.findPrep', findIs: 'ln.findPrepIs' },
   bn: { new: 'ln.newBinyan', means: 'ln.q.binyanMeans', base: 'ln.q.baseOfVerb', find: 'ln.q.findBinyan', findIs: 'ln.findBinyanIs' },
+  bf: { new: 'ln.newBinyan', means: 'ln.q.binyanMeans', base: 'ln.q.baseOfVerb', find: 'ln.q.findBinyan', findIs: 'ln.findBinyanIs' },
   im: { new: 'ln.newImper', means: 'ln.q.imperMeans', base: 'ln.q.baseOfVerb', find: 'ln.q.findImper', findIs: 'ln.findImperIs' },
 };
 
@@ -1370,7 +1373,7 @@ const FORM_TEXT: Record<FormKind, { new: MessageKey; means: MessageKey; base: Me
 function FormIntro({ item }: { item: Item }) {
   const { t } = useI18n();
   const kind = formKind(item);
-  const verb = kind === 'vb' || kind === 'bn' || kind === 'im';
+  const verb = kind === 'vb' || kind === 'bn' || kind === 'bf' || kind === 'im';
   // a preposition: all its forms — «לִי мне, לְךָ тебе, לוֹ ему…»
   if (kind === 'pp')
     return (
@@ -1507,7 +1510,7 @@ function PrefixQ({ ex, sel, state, onPick }: { ex: Extract<Exercise, { t: 'prefi
           return (
             <button key={o.key} type="button" className={`ln-opt${mark}`} disabled={state !== 'answer'} onClick={() => onPick(o.key)}>
               {/* a binyan — its Hebrew name above what it means */}
-              {formKind(ex.item) === 'bn' ? (
+              {formKind(ex.item) === 'bn' || formKind(ex.item) === 'bf' ? (
                 <>
                   <span className="he" lang="he">
                     {o.he}
