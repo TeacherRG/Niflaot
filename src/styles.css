@@ -1735,9 +1735,12 @@ a.tk-step:hover{background:var(--tchelet-soft)}
 .ln-stage h3{margin:18px 0 6px;font-size:17px}
 .ln-stage h3 small{display:block;font-size:13px;font-weight:500;color:var(--muted)}
 .ln-group{margin:0 0 6px;color:var(--muted);font-size:14px;text-align:center}
-.ln-path{display:grid;gap:30px;margin:8px 0 6px;padding:34px 0 8px;list-style:none;justify-items:center}
-.ln-node{display:grid;justify-items:center;gap:4px;position:relative;transform:translateX(calc(var(--off,0) * 34px))}
-.ln-dot{position:relative;display:grid;place-items:center;width:72px;height:66px;border:0;border-radius:50%;background:var(--gold-2);color:var(--on-gold);box-shadow:0 7px 0 var(--gold-deep);transition:transform .1s,box-shadow .1s}
+/* уровни — простым списком сверху вниз (владелец, 01.12.2026: «убери тропинку, просто уровни») */
+.ln-path{display:grid;gap:10px;margin:8px 0 6px;padding:0;list-style:none}
+.ln-node{display:flex;align-items:center;gap:14px;position:relative;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.ln-node.cur{border-color:var(--gold-line)}
+.ln-node.locked{background:var(--paper)}
+.ln-dot{position:relative;flex:none;display:grid;place-items:center;width:60px;height:56px;border:0;border-radius:50%;background:var(--gold-2);color:var(--on-gold);box-shadow:0 7px 0 var(--gold-deep);transition:transform .1s,box-shadow .1s}
 .ln-dot .he{font-family:var(--f-he);font-size:30px;line-height:1}
 .ln-dot .he.w{font-size:22px}
 .ln-dot .he.w[data-len="5"],.ln-dot .he.w[data-len="6"]{font-size:17px}
@@ -1746,9 +1749,9 @@ a.tk-step:hover{background:var(--tchelet-soft)}
 .ln-node.locked .ln-dot{background:var(--line);color:var(--muted-2);box-shadow:0 7px 0 var(--ring);cursor:default}
 .ln-node.cur .ln-dot{outline:4px solid var(--gold-soft);outline-offset:4px}
 .ln-crown{position:absolute;inset-inline-end:-4px;top:-4px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ok-deep);color:#fff;font-size:13px;font-style:normal;font-weight:800}
-.ln-go{position:absolute;top:-30px;padding:3px 10px;border:2px solid var(--gold-line);border-radius:10px;background:var(--surface);color:var(--gold);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;animation:ln-bob 1.6s ease-in-out infinite}
+.ln-go{position:absolute;top:-11px;inset-inline-end:12px;padding:3px 10px;border:2px solid var(--gold-line);border-radius:10px;background:var(--surface);color:var(--gold);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;animation:ln-bob 1.6s ease-in-out infinite}
 @keyframes ln-bob{50%{transform:translateY(-4px)}}
-.ln-lbl{display:grid;justify-items:center;gap:1px;margin-top:6px;max-width:180px;text-align:center}
+.ln-lbl{display:grid;justify-items:start;gap:1px;min-width:0;text-align:start}
 .ln-lbl b{font-size:14px}
 .ln-lbl b.he{font-family:var(--f-he);font-size:18px;font-weight:400;letter-spacing:.06em}
 .ln-lbl small{color:var(--muted);font-size:12px}
@@ -1888,7 +1891,7 @@ p.ln-hint .he{font-family:var(--f-he);font-size:18px;color:var(--ink)}
 .ln-missed small{color:var(--muted)}
 .ln-weak{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin:0 0 10px;padding:10px 14px;border-radius:12px;background:var(--gold-soft);border:1px solid var(--gold-line);font-weight:700}
 .ln-end .ln-ubar{width:200px}
-@media (max-width:400px){.ln-node{transform:translateX(calc(var(--off,0) * 24px))}.ln-ask{font-size:22px}.ln-he.big{font-size:46px}}
+@media (max-width:400px){.ln-ask{font-size:22px}.ln-he.big{font-size:46px}}
 /* the feedback, as in the language apps: the answer pops, the footer slides up, the combo pulses, the end screen bounces in */
 .ln-x.off{opacity:.4}
 .ln-bar.hot span{background:linear-gradient(90deg,var(--ok),var(--gold-2));box-shadow:0 0 10px var(--gold-soft)}
@@ -4589,3 +4592,25 @@ html.rm-focus .rm-split:not(.solo) .rm-tools>:not(.rm-focus-btn){display:none}
 .ln-ab-open .he{font-size:38px;font-weight:900;color:#d81b60;text-shadow:2px 2px 2px #0004}
 .ln-ab-open span:last-child{display:grid;gap:2px}
 .ln-ab-open small{opacity:.75}
+
+/* Пророки и Писания: «Текст и перевод» | «Грамматический разбор» (src/components/TanakhGrammar.tsx) */
+.tk-mode{display:flex;gap:4px;margin:4px 0 10px;padding:4px;border-radius:12px;background:var(--paper);width:max-content;max-width:100%}
+.tk-mode button{border:0;border-radius:9px;padding:7px 14px;background:transparent;color:var(--muted);font-weight:700;font-size:14px;cursor:pointer}
+.tk-mode button.on{background:var(--surface);color:var(--tchelet-deep);box-shadow:0 1px 3px #0002}
+.gr-verse{margin:0 0 22px}
+.gr-vhead{display:flex;gap:10px;align-items:baseline;justify-content:space-between}
+.gr-vhead b{color:var(--tchelet);font-size:14px}
+.gr-vhead .he{font-size:1.35em;line-height:1.7;text-align:right;flex:1}
+.gr-tr{margin:2px 0 8px;color:var(--muted);font-size:15px}
+.gr-table{width:100%;border-collapse:collapse;font-size:14px}
+.gr-table th{text-align:start;font-size:12px;color:var(--muted);font-weight:600;border-bottom:2px solid var(--line);padding:4px 6px}
+.gr-table td{border-bottom:1px solid var(--line);padding:6px;vertical-align:top}
+.gr-w{font-size:1.35em;white-space:nowrap;text-align:right;width:1%}
+.gr-base{font-size:1.15em}
+.gr-mean{color:var(--ink)}
+.gr-muted{color:var(--muted)}
+.gr-chip{display:inline-block;margin:0 6px 3px 0;padding:1px 8px;border-radius:99px;background:var(--tchelet-soft);font-size:12.5px}
+.gr-chip .he{font-size:1.15em}
+.gr-suf{background:var(--gold-soft)}
+.gr-det{color:var(--ink)}
+@media (max-width:560px){.gr-table thead{display:none}.gr-table tr{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:6px 0;border-bottom:1px solid var(--line)}.gr-table td{border:0;padding:0}.gr-table td.gr-w{grid-row:span 2}}

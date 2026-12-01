@@ -24,6 +24,7 @@ import { verseWords } from '../core/atlasKeys';
 import { KeyPop } from './KeyPop';
 import { keyRange, loadAtlasKeys, type AtlasKeys } from '../core/atlasKeys';
 import { loadDayWords, type DayWords } from '../core/words';
+import { TanakhGrammar } from './TanakhGrammar';
 import { setOtherPage } from '../core/assistant';
 import { tanakhContext } from '../core/assistantPages';
 import { useDone, useDoneStore } from '../core/tanakhDone';
@@ -465,6 +466,20 @@ export function TanakhPage({ section, date }: { section: Section; date?: string 
   const cycle = plan.days;
   const marks = useDoneStore(plan.id);
   const [view, setView] = useView(locale);
+  // «Текст и перевод» | «Грамматический разбор» (владелец, 01.12.2026); выбор помнится на устройстве
+  const [mode, setModeState] = useState<'text' | 'grammar'>(() => {
+    try {
+      return localStorage.getItem('niflaot:tanakh-mode') === 'grammar' ? 'grammar' : 'text';
+    } catch {
+      return 'text';
+    }
+  });
+  const setMode = (m: 'text' | 'grammar') => {
+    setModeState(m);
+    try {
+      localStorage.setItem('niflaot:tanakh-mode', m);
+    } catch {}
+  };
   const [printBoth, setPrintBoth] = usePrintBoth();
   const today = localToday();
   const firstUnread = choice.pace === 'own' ? cycle.findIndex((d) => !isDone(marks, d.date, section)) : -1;
@@ -634,6 +649,13 @@ export function TanakhPage({ section, date }: { section: Section; date?: string 
             <AddCourse course={section} />
           </header>
 
+          <div className="tk-mode no-print" role="tablist" aria-label={t('tanakh.modeLabel')}>
+            {(['text', 'grammar'] as const).map((m) => (
+              <button key={m} type="button" role="tab" aria-selected={mode === m} className={mode === m ? 'on' : ''} onClick={() => setMode(m)}>
+                {t(m === 'text' ? 'tanakh.modeText' : 'tanakh.modeGrammar')}
+              </button>
+            ))}
+          </div>
           <div className="tk-tools no-print">
             <ViewMenu view={view} setView={setView} soon={soon} />
             <a className="lang-btn tk-print-btn tk-search-btn" href="#/search" aria-label={t('search.title')} title={t('search.title')}>
@@ -659,6 +681,8 @@ export function TanakhPage({ section, date }: { section: Section; date?: string 
             <p className="tk-note">{t('tanakh.loading')}</p>
           ) : !sec ? (
             <p className="tk-note">{t('tanakh.notReady')}</p>
+          ) : mode === 'grammar' ? (
+            <TanakhGrammar verses={sec.verses} date={day.date} section={section} parse={parsed?.[section].v} tr={tr} />
           ) : (
             <>
               {he && parsed?.[section].v && <p className="tk-hint no-print">{t(touchOnly() ? 'wp.hintTouch' : 'wp.hint')}</p>}

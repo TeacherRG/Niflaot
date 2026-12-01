@@ -249,7 +249,7 @@ export function LashonPage() {
         const cur = open && !full && nextUnit(all, store, knownOf(u)) === u;
         const met = metOutside(u);
         return (
-          <li key={u.id} className={`ln-node${cur ? ' cur' : ''}${full ? ' full' : ''}${open ? '' : ' locked'}`} style={{ ['--off' as string]: [0, 1, 2, 1, 0, -1, -2, -1][i % 8] }}>
+          <li key={u.id} className={`ln-node${cur ? ' cur' : ''}${full ? ' full' : ''}${open ? '' : ' locked'}`}>
             <button type="button" className="ln-dot" disabled={!open} onClick={() => start(u)} aria-label={`${unitTitle(u)} · ${stepLabel(u)}`}>
               <span className={`he${u.track === 'abc' || u.track === 'forms' || (u.track === 'read' && readKind(u) !== 'rw') ? '' : ' w'}`} lang="he" data-len={Math.min(6, sym(u).length)}>
                 {sym(u)}
