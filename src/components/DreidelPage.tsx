@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
+import { UI_LOCALES, type UiLocale } from '../i18n/config';
 import { useAccount } from '../core/account';
-import { announceCoins, refreshWallet } from '../core/coins';
+import { announceCoins, refreshWallet, useGame } from '../core/coins';
 import { celebrate } from '../core/fx';
 import { routeLink, SITE_HOST } from '../core/site';
 import { TopBar } from './TopBar';
@@ -350,6 +351,19 @@ function AccountResult({ me }: { me: NonNullable<DreidelView['me']> }) {
   return <p className={'dreidel-account' + (me.gained ? ' plus' : '')} role="status">{text}</p>;
 }
 
+/** The invited friend may speak another language: the page opens in their browser's language, and here they can switch it. */
+function LangChoice() {
+  const { t, ui, setLocale } = useI18n();
+  return (
+    <div className="dreidel-langs" role="group" aria-label={t('dr.lang')}>
+      <span>{t('dr.lang')}</span>
+      {(Object.keys(UI_LOCALES) as UiLocale[]).map((l) => (
+        <button key={l} type="button" lang={l} className={'btn' + (l === ui ? ' on' : '')} aria-pressed={l === ui} onClick={() => setLocale(l)}>{UI_LOCALES[l].label}</button>
+      ))}
+    </div>
+  );
+}
+
 /** «Поделиться победой» — the owner's picture with «חנוכה שמח», the words and a QR code to the game. */
 function ShareWin() {
   const { t, ui } = useI18n();
@@ -359,7 +373,7 @@ function ShareWin() {
     setBusy(true);
     try {
       const link = routeLink('dreidel', 'card', ui);
-      const blob = await renderWinCard({ bg: winBg, eyebrow: t('dr.winEyebrow'), he: 'חנוכה שמח', title: t('dr.winCardT'), cta: t('dr.winCardP'), link, site: SITE_HOST });
+      const blob = await renderWinCard({ bg: winBg, eyebrow: t('dr.winEyebrow'), he: 'חנוכה שמח', title: t('dr.winCardT'), cta: t('dr.winCardP'), link, site: SITE_HOST, season: t('dr.season') });
       const how = await shareOrSave(blob, 'niflaot-dreidel.png', t('dr.challengeMsg', { link }));
       if (how === 'saved') setNote(t('dr.winSaved'));
     } finally { setBusy(false); }
@@ -398,7 +412,9 @@ function DreidelPlayer({ code, seat, onSeat }: { code: string; seat?: boolean; o
   const [name, setName] = useState(stored.name || account?.user.nick || '');
   const [joined, setJoined] = useState(false);
   useEffect(() => { if (!name.trim() && account?.user.nick) setName(account.user.nick); }, [account?.user.nick]);
-  const withAccount = !!token && !!account?.user.active;
+  // Pelecoin switched off in the account («Игровой режим») — play without the account's coins: no ticket, no reward
+  const game = useGame();
+  const withAccount = !!token && !!account?.user.active && game;
   const query = useCallback(async () => {
     if (withAccount) {
       const response = await fetch((import.meta.env?.VITE_ASSISTANT_URL ?? '').replace(/\/$/, '') + '/account/dreidel-ticket', {
@@ -461,7 +477,8 @@ function DreidelPlayer({ code, seat, onSeat }: { code: string; seat?: boolean; o
           <button className={'btn dreidel-primary' + (name.trim() ? '' : ' dreidel-soft')}>{t('dr.join')}</button>
         </form>
         {hintNode}
-        <p className="dreidel-muted">{t(withAccount ? 'dr.reserve' : 'dr.guestCoins')}</p>
+        <p className="dreidel-muted">{t(withAccount ? 'dr.reserve' : token && !game ? 'dr.gameOff' : 'dr.guestCoins')}</p>
+        {!seat && <LangChoice />}
       </div>
     );
   if (!seat && view.phase === 'lobby')

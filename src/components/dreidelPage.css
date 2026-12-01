@@ -46,3 +46,4 @@
 .dreidel-soft{opacity:.6}.dreidel-hint p{margin:0 0 16px;line-height:1.5;white-space:pre-line}.dreidel-hint-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
 .dreidel-verdict{font-size:1.15em;font-weight:750}
 .dreidel-account{margin:10px auto;padding:10px 14px;border-radius:12px;background:var(--paper);border:1px solid var(--line);font-weight:650;max-width:34em}.dreidel-account.plus{border-color:var(--gold);color:var(--gold-deep)}
+.dreidel-langs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:14px 0 0}.dreidel-langs span{font-weight:650;margin-inline-end:4px}.dreidel-langs .btn{padding:6px 10px;font-size:.9em}.dreidel-langs .btn.on{background:var(--tchelet-deep);color:#fff}
