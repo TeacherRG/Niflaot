@@ -598,7 +598,7 @@ export function TanakhPage({ section, date }: { section: Section; date?: string 
   return (
     <>
       <TopBar title={title} />
-      <div className="wrap tk">
+      <div className={`wrap tk${mode === 'grammar' ? ' tk-gr' : ''}`}>
         <article>
           <TanakhMasthead title={title} he={SECTION_HE[section]} route={`${section}/${day.date}`} date={day.date} />
           <p className="wing-tag adults no-print">{t('wing.adults')}</p>

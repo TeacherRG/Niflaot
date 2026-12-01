@@ -36,6 +36,13 @@ export function TanakhGrammar({ verses, date, section, parse, tr }: { verses: Da
       live = false;
     };
   }, [locale]);
+  // выбранное слово: «стих#номер» — подсвечено и в стихе, и в разборе
+  const [act, setAct] = useState('');
+  const pick = (key: string, n: number, scrollTo: 'row' | 'word') => {
+    setAct(`${key}#${n}`);
+    const el = document.getElementById(`${scrollTo === 'row' ? 'gw' : 'gh'}-${key.replace(/[ :]/g, '-')}-${n}`);
+    el?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  };
   const byId = useMemo(() => new Map(dict?.words.map((w) => [w.id, w]) ?? []), [dict]);
 
   if (morph === undefined) return <p className="tk-note">{t('tanakh.loading')}</p>;
@@ -51,25 +58,37 @@ export function TanakhGrammar({ verses, date, section, parse, tr }: { verses: Da
         const codes = parse?.[key] ?? [];
         const ms = rows[key] ?? [];
         return (
-          <section key={key} className="gr-verse" id={`v-${v.b}-${v.c}-${v.v}`}>
-            <header className="gr-vhead">
-              <b>
-                {v.c}:{v.v}
-              </b>
-              <span className="he" lang="he">
-                {v.he}
-              </span>
-            </header>
-            {tr && v[tr] && <p className="gr-tr">{v[tr]}</p>}
-            <table className="gr-table">
-              <thead>
-                <tr>
-                  <th>{t('gr.word')}</th>
-                  <th>{t('gr.base')}</th>
-                  <th>{t('gr.grammar')}</th>
-                </tr>
-              </thead>
-              <tbody>
+          <section key={key} className="gv" id={`v-${v.b}-${v.c}-${v.v}`}>
+            <div className="gv-text">
+              <div className="gv-he he" lang="he" dir="rtl">
+                <b className="gv-num">{v.c}:{v.v}</b>{' '}
+                {(() => {
+                  let n = -1;
+                  return v.he.split(/([ ־]+)/).map((part, k) => {
+                    if (!part) return null;
+                    if (/^[ ־]+$/.test(part)) return <span key={k}>{part}</span>;
+                    n += 1;
+                    const i = n;
+                    if (!/[א-ת]/.test(part)) return <span key={k}>{part}</span>;
+                    return (
+                      <span
+                        key={k}
+                        id={`gh-${key.replace(/[ :]/g, '-')}-${i}`}
+                        className={`gv-w${act === `${key}#${i}` ? ' on' : ''}`}
+                        role="button"
+                        tabIndex={0}
+                        onClick={() => pick(key, i, 'row')}
+                        onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), pick(key, i, 'row'))}
+                      >
+                        {part}
+                      </span>
+                    );
+                  });
+                })()}
+              </div>
+              {tr && v[tr] && <p className="gr-tr">{v[tr]}</p>}
+            </div>
+            <ol className="gw-list">
                 {words.map((w, n) => {
                   // «]» и другие куски без букв (кри в скобках через макаф) — не слово
                   if (!/[א-ת]/.test(w)) return null;
@@ -94,12 +113,17 @@ export function TanakhGrammar({ verses, date, section, parse, tr }: { verses: Da
                   const qere = w.startsWith('[') || (n > 0 && words[n - 1].startsWith('[') && !words[n - 1].endsWith(']'));
                   const ketiv = !qere && !/[\u05B0-\u05BB]/.test(w) && (words[n + 1] ?? '').startsWith('[');
                   return (
-                    <tr key={n}>
-                      <td className="he gr-w" lang="he">
+                    <li
+                      key={n}
+                      id={`gw-${key.replace(/[ :]/g, '-')}-${n}`}
+                      className={`gw-row${act === `${key}#${n}` ? ' on' : ''}`}
+                      onClick={() => pick(key, n, 'word')}
+                    >
+                      <span className="he gw-w" lang="he" dir="rtl">
                         {w.replace(CANT, '').replace(/[[\]]/g, '')}
                         {(qere || ketiv) && <small className="gr-kq">{t(qere ? 'gr.qere' : 'gr.ketiv')}</small>}
-                      </td>
-                      <td>
+                      </span>
+                      <div className="gw-base">
                         {num === 'H' ? (
                           <span className="gr-muted">{t('gr.holy')}</span>
                         ) : name ? (
@@ -132,8 +156,8 @@ export function TanakhGrammar({ verses, date, section, parse, tr }: { verses: Da
                         ) : (
                           <span className="gr-muted">—</span>
                         )}
-                      </td>
-                      <td className="gr-an">
+                      </div>
+                      <div className="gw-an">
                         {holy ? (
                           <>
                             {a?.prefixes.map((p, k) => (
@@ -173,12 +197,11 @@ export function TanakhGrammar({ verses, date, section, parse, tr }: { verses: Da
                           <span className="gr-muted">—</span>
                         )}
                         {note && <small className="gr-note">{t(note)}</small>}
-                      </td>
-                    </tr>
+                      </div>
+                    </li>
                   );
                 })}
-              </tbody>
-            </table>
+            </ol>
           </section>
         );
       })}
