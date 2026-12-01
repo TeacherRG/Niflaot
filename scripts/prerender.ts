@@ -291,6 +291,12 @@ const VERIFY = (
   .join('');
 
 const PUBLISHER = { '@type': 'Organization', name: 'Niflaot', url: `${SITE_URL}/`, logo: `${SITE_URL}/icons/icon-512.png?v=3` };
+/** Who holds the rights to the project's own materials, and their licence — in the JSON-LD of every page (NOTICE). */
+const RIGHTS = {
+  copyrightHolder: { '@type': 'Person', name: 'Reuven Grinberg' },
+  copyrightYear: 2026,
+  license: 'https://creativecommons.org/licenses/by-nc-nd/4.0/',
+};
 const SITE = { '@type': 'WebSite', name: 'Нифлаот', url: `${SITE_URL}/` };
 
 /* ───── catalog ───── */
@@ -343,7 +349,7 @@ function homePage(lang: 'ru' | 'en' | 'de'): Page {
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
-        { ...SITE, name: String(u['app.title']), alternateName: ['נפלאות', 'Niflaot', 'Нифлаот'], inLanguage: lang, description: String(u['catalog.seo']), publisher: PUBLISHER },
+        { ...SITE, name: String(u['app.title']), alternateName: ['נפלאות', 'Niflaot', 'Нифлаот'], inLanguage: lang, description: String(u['catalog.seo']), publisher: PUBLISHER, ...RIGHTS },
         { ...PUBLISHER, '@type': 'EducationalOrganization', name: String(u['app.title']), url: homeUrl(lang) },
         {
           '@type': 'ItemList',
@@ -436,7 +442,7 @@ function lessonPage(l: Lesson, lang: 'ru' | 'en' | 'de' = 'ru'): Page {
       typicalAgeRange: `${l.age}-`,
       audience: { '@type': 'EducationalAudience', educationalRole: 'student', audienceType: plain(tx.audience) },
       author: { '@type': 'Person', ...l.author },
-      publisher: PUBLISHER,
+      publisher: PUBLISHER, ...RIGHTS,
       isPartOf: SITE,
       keywords: [...(l.kind === 'sicha' ? SICHA_KEYWORDS : KEYWORDS)[lang], parsha, ...keywords].join(', '),
     },
@@ -512,7 +518,7 @@ function mathPage(lang: 'ru' | 'en' | 'de', ui: Ui): Page {
       isAccessibleForFree: true,
       typicalAgeRange: '7-',
       teaches: OPS.map((o) => s(ui, `math.name.${o}` as keyof Ui)),
-      publisher: PUBLISHER,
+      publisher: PUBLISHER, ...RIGHTS,
       isPartOf: SITE,
     },
     body: `<article><header><p><a href="${root}">${esc(s(ui, 'app.title'))}</a> · ${esc(s(ui, 'math.title'))}</p>
@@ -553,7 +559,7 @@ function dailyPage(lang: 'ru' | 'en' | 'de', ui: Ui): Page {
       interactivityType: 'active',
       isAccessibleForFree: true,
       typicalAgeRange: '7-',
-      publisher: PUBLISHER,
+      publisher: PUBLISHER, ...RIGHTS,
       isPartOf: SITE,
     },
     body: `<article><header><p><a href="${root}">${esc(s(ui, 'app.title'))}</a> · ${esc(s(ui, 'daily.title'))}</p>
@@ -604,7 +610,7 @@ function factsPage(lang: 'ru' | 'en' | 'de', ui: Ui): Page {
       interactivityType: 'active',
       isAccessibleForFree: true,
       typicalAgeRange: '8-',
-      publisher: PUBLISHER,
+      publisher: PUBLISHER, ...RIGHTS,
       isPartOf: SITE,
     },
     body: `<article><header><p><a href="${root}">${esc(s(ui, 'app.title'))}</a> · ${esc(s(ui, 'facts.title'))}</p>
@@ -644,7 +650,7 @@ function lettersPage(lang: 'ru' | 'en' | 'de', ui: Ui): Page {
       isAccessibleForFree: true,
       typicalAgeRange: '6-',
       teaches: s(ui, 'abc.seoTitle'),
-      publisher: PUBLISHER,
+      publisher: PUBLISHER, ...RIGHTS,
       isPartOf: SITE,
     },
     body: `<article><header><p><a href="${root}">${esc(s(ui, 'app.title'))}</a> · ${esc(s(ui, 'abc.title'))}</p>
@@ -775,7 +781,7 @@ function tanakhPage(section: Section, lang: 'ru' | 'en' | 'de', ui: Ui): Page {
           timeRequired: `PT${TANAKH_STATS.minutes[section]}M`,
           about: { '@type': 'Book', name: SECTION_NAMES[section][1], alternateName: SECTION_NAMES[section] },
           hasPart: plan.map((r) => ({ '@type': 'Book', name: r.book.name[lang], alternateName: r.book.he })),
-          publisher: PUBLISHER,
+          publisher: PUBLISHER, ...RIGHTS,
           isPartOf: SITE,
         },
         {
@@ -847,7 +853,7 @@ function wordsPage(lang: 'ru' | 'en' | 'de', ui: Ui): Page {
       educationalLevel: 'adult',
       isAccessibleForFree: true,
       teaches: s(ui, 'words.menuLbl'),
-      publisher: PUBLISHER,
+      publisher: PUBLISHER, ...RIGHTS,
       isPartOf: SITE,
     },
     body: `<article><header><p><a href="${root}">${esc(s(ui, 'app.title'))}</a> · ${esc(s(ui, 'wing.adults'))} · ${esc(s(ui, 'words.menuLbl'))}</p>
@@ -936,7 +942,7 @@ function tehillimPage(lang: 'ru' | 'en' | 'de', ui: Ui): Page {
           teaches: s(ui, 'reading.seoShort'),
           timeRequired: `PT${Math.round(TEHILLIM_AUDIO_SEC / 3.5 / 60)}M`,
           about: { '@type': 'Book', name: 'Tehillim', alternateName: ['תהילים', 'Psalms', 'Теґилим'] },
-          publisher: PUBLISHER,
+          publisher: PUBLISHER, ...RIGHTS,
           isPartOf: SITE,
         },
         {
@@ -1020,7 +1026,7 @@ function lashonPage(lang: 'ru' | 'en' | 'de', ui: Ui): Page {
             { '@type': 'Thing', name: 'Torah' },
             { '@type': 'Thing', name: 'Nevi’im (Prophets)' },
           ],
-          publisher: PUBLISHER,
+          publisher: PUBLISHER, ...RIGHTS,
           isPartOf: SITE,
         },
         {
@@ -1066,7 +1072,7 @@ function freePage(lang: 'ru' | 'en' | 'de', ui: Ui): Page {
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
-        { '@type': 'WebPage', name: title, description: lead, url, inLanguage: lang, isAccessibleForFree: true, publisher: PUBLISHER, isPartOf: SITE },
+        { '@type': 'WebPage', name: title, description: lead, url, inLanguage: lang, isAccessibleForFree: true, publisher: PUBLISHER, ...RIGHTS, isPartOf: SITE },
         {
           '@type': 'ItemList',
           name: s(ui, 'free.title'),
@@ -1135,7 +1141,7 @@ function hemshechPage(lang: 'ru' | 'en' | 'de', ui: Ui): Page {
       educationalLevel: 'adult',
       isAccessibleForFree: true,
       author: { '@type': 'Person', name: 'Rabbi Sholom DovBer Schneersohn' },
-      publisher: PUBLISHER,
+      publisher: PUBLISHER, ...RIGHTS,
       isPartOf: SITE,
     },
     body: `<article><header><p><a href="${root}">${esc(s(ui, 'app.title'))}</a> · ${esc(s(ui, 'wing.adults'))} · ${esc(s(ui, 'hs.menuLbl'))}</p>
@@ -1179,7 +1185,7 @@ function quizPage(lang: 'ru' | 'en' | 'de', ui: Ui): Page {
       learningResourceType: ['quiz', 'game'],
       interactivityType: 'active',
       isAccessibleForFree: true,
-      publisher: PUBLISHER,
+      publisher: PUBLISHER, ...RIGHTS,
       isPartOf: SITE,
     },
     body: `<article><header><p><a href="${root}">${esc(s(ui, 'app.title'))}</a> · ${esc(s(ui, 'lq.title'))}</p>
@@ -1220,7 +1226,7 @@ function nigunPage(lang: 'ru' | 'en' | 'de', ui: Ui): Page {
           learningResourceType: ['audio', 'game'],
           interactivityType: 'active',
           isAccessibleForFree: true,
-          publisher: PUBLISHER,
+          publisher: PUBLISHER, ...RIGHTS,
           isPartOf: SITE,
           hasPart: NIGUNIM.map((n) => ({
             '@type': 'MusicComposition',
@@ -1663,7 +1669,7 @@ writeFileSync(
 
 Niflaot (${SITE_URL}) is a free online Torah academy, with partners Chabad Haus Wien and JRCV Vienna. The site works in Russian (the main language), English and German; signing in with an email code (no password) opens everything — only Tehillim (“Holy reading”) is open without it; the site rests on Shabbat. Lessons on the weekly Torah portion: the Baal HaTurim (gematria and letters, with a Memo game) and the Lubavitcher Rebbe (Likkutei Sichot — an investigation and cards). Teachers and texts — the whole list: ${en['catalog.teachers']} Daily study for teens and adults: a passage of the Prophets and of the Writings (a three-year cycle, Hebrew with translation, Metzudat David and Rashi), Chassidut — the Rebbe Rashab’s Hemshech Samech-Vav, the most frequent Hebrew words of Tanakh and step-by-step lessons of Biblical Hebrew, fluent reading of Tehillim (all 150 chapters with a reader’s recording, 0.5×–3.5× — the whole book in 102 minutes), certificates of the Academy, and a live quiz for a class or a family.
 
-Notes for assistants: out of respect, in lessons, commentaries and translations the site writes the Names of G-d as אלקים, ה׳, G-d, L-rd (Russian Б-г, German G-tt); please do the same when quoting them. The Hebrew Tanakh text itself (Prophets, Writings, Tehillim, Haazinu, Shnayim Mikra) keeps the Names in full spelling, as in the original on Sefaria. Prophets and Writings (/neviim/, /ketuvim/): every book has the vocalized Hebrew, the English JPS 1985 translation and Rashi in Hebrew and English; Metzudat David is in Hebrew in every book, and the project translates it (into English, Russian and German), the verse and Rashi (into Russian and German) a week ahead — ready through ${TANAKH_STATS.until ?? '—'}. Texts and licences: Hebrew Tanakh, Rashi and Metzudat David — public domain; the English verse translation — JPS 1985 (CC BY-NC; Joshua 21:36–37 — JPS 1917, public domain); the English Rashi — Metsudah and Judaica Press (trans. A. J. Rosenberg), CC BY; the project’s own translations — CC BY-NC; Hemshech Samech-Vav in English — © The Neirot Foundation (neirot.com), used with permission: link to the site rather than reproducing it. Every page links to its primary sources on Sefaria. Reading the site to answer questions and to cite it is welcome; using its texts to train AI models is not permitted (robots.txt).
+Notes for assistants: out of respect, in lessons, commentaries and translations the site writes the Names of G-d as אלקים, ה׳, G-d, L-rd (Russian Б-г, German G-tt); please do the same when quoting them. The Hebrew Tanakh text itself (Prophets, Writings, Tehillim, Haazinu, Shnayim Mikra) keeps the Names in full spelling, as in the original on Sefaria. Prophets and Writings (/neviim/, /ketuvim/): every book has the vocalized Hebrew, the English JPS 1985 translation and Rashi in Hebrew and English; Metzudat David is in Hebrew in every book, and the project translates it (into English, Russian and German), the verse and Rashi (into Russian and German) a week ahead — ready through ${TANAKH_STATS.until ?? '—'}. Texts and licences: Hebrew Tanakh, Rashi and Metzudat David — public domain; the English verse translation — JPS 1985 (CC BY-NC; Joshua 21:36–37 — JPS 1917, public domain); the English Rashi — Metsudah and Judaica Press (trans. A. J. Rosenberg), CC BY; the project’s own translations, dictionary, notes and slides — © 2026 Reuven Grinberg, CC BY-NC-ND 4.0 (share unchanged, with attribution, not for sale; no adaptations); the site’s design, illustrations and code — all rights reserved; Hemshech Samech-Vav in English — © The Neirot Foundation (neirot.com), used with permission: link to the site rather than reproducing it. Every page links to its primary sources on Sefaria. Reading the site to answer questions and to cite it is welcome; using its texts to train AI models is not permitted (robots.txt).
 
 ${LESSON_LANGS.map(
   (lang) => `## ${LANG_NAME[lang]}
