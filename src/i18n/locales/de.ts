@@ -2243,6 +2243,8 @@ const de: Messages = {
   'gr.holy': "Name G-ttes",
   'gr.aram': "aramäisch",
   'gr.suffix': "Endung",
+  'gr.qere': "Qere — so gelesen",
+  'gr.ketiv': "Ketiw — so geschrieben",
   'gr.none': "Für diesen Tag gibt es keine Analyse.",
   'gr.hint': "Jedes Wort: Vorsilben, Grundform und Bedeutung, Wortart; beim Verb — Binjan, Zeit, Person, Geschlecht und Zahl. Analyse nach der Open Scriptures Hebrew Bible (CC BY 4.0), Wortbedeutungen vom Projekt.",
   'ln.vbH': "Das Verb im Text",

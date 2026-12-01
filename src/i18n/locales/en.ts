@@ -2243,6 +2243,8 @@ const en: Messages = {
   'gr.holy': "Name of G-d",
   'gr.aram': "Aramaic",
   'gr.suffix': "ending",
+  'gr.qere': "qere — read so",
+  'gr.ketiv': "ketiv — written so",
   'gr.none': "No parsing for this day.",
   'gr.hint': "Each word: prefixes, dictionary form and its meaning, part of speech; for a verb — binyan, tense, person, gender and number. Parsing from the Open Scriptures Hebrew Bible (CC BY 4.0); word meanings by the project.",
   'ln.vbH': "The verb in the text",

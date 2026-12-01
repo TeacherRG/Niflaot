@@ -2151,6 +2151,8 @@ const he: Partial<Messages> = {
   'gr.holy': "שם ה׳",
   'gr.aram': "ארמית",
   'gr.suffix': "סיומת",
+  'gr.qere': "קרי",
+  'gr.ketiv': "כתיב",
   'gr.none': "אין ניתוח ליום הזה.",
   'gr.hint': "כל מילה: תחיליות, צורת מילון ופירושה, חלק דיבר; בפועל — בניין, זמן, גוף, מין ומספר. הניתוח לפי Open Scriptures Hebrew Bible (CC BY 4.0).",
   'ln.vbH': "הפועל בטקסט",

@@ -4607,6 +4607,7 @@ html.rm-focus .rm-split:not(.solo) .rm-tools>:not(.rm-focus-btn){display:none}
 .gr-table td{border-bottom:1px solid var(--line);padding:6px;vertical-align:top}
 .gr-w{font-size:1.35em;white-space:nowrap;text-align:right;width:1%}
 .gr-base{font-size:1.15em}
+.gr-kq{display:block;font-family:var(--f-ui,inherit);font-size:11px;color:var(--gold-deep);text-align:right}
 .gr-mean{color:var(--ink)}
 .gr-muted{color:var(--muted)}
 .gr-chip{display:inline-block;margin:0 6px 3px 0;padding:1px 8px;border-radius:99px;background:var(--tchelet-soft);font-size:12.5px}
