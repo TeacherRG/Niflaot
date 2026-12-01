@@ -5,6 +5,7 @@ import { refreshWallet } from '../core/coins';
 import { celebrate } from '../core/fx';
 import { routeLink, SITE_HOST } from '../core/site';
 import { TopBar } from './TopBar';
+import { Sheet } from './ui';
 import { Colophon } from './Colophon';
 import { QrCode } from './QrCode';
 import { Dreidel3D } from './Dreidel3D';
@@ -62,12 +63,52 @@ export function DreidelPage({ code, host }: { code?: string; host?: boolean }) {
   );
 }
 
+/**
+ * A pop-up hint: what to do now and why the button did not work (no name, no friends yet, a wrong code…).
+ * `then` runs after «Понятно» — e.g. puts the cursor into the name field; `action` — one more button (invite, confirm).
+ */
+type Hint = { title: string; body: string; action?: { label: string; href?: string; onClick?: () => void }; then?: () => void };
+function useHint() {
+  const [hint, setHint] = useState<Hint | null>(null);
+  return [setHint, <HintDialog key="hint" hint={hint} onClose={() => setHint(null)} />] as const;
+}
+function HintDialog({ hint, onClose }: { hint: Hint | null; onClose: () => void }) {
+  const { t } = useI18n();
+  const close = () => { onClose(); if (hint?.then) setTimeout(hint.then, 60); };
+  return (
+    <Sheet open={!!hint} onClose={close} title={hint?.title ?? ''} closeLabel={t('menu.close')}>
+      {hint && (
+        <div className="dreidel-hint">
+          <p>{hint.body}</p>
+          <div className="dreidel-hint-btns">
+            {hint.action && (hint.action.href
+              ? <a className="btn dreidel-whatsapp" href={hint.action.href} target="_blank" rel="noopener noreferrer" onClick={onClose}>{hint.action.label}</a>
+              : <button className="btn" onClick={() => { onClose(); hint.action!.onClick?.(); }}>{hint.action.label}</button>)}
+            <button className="btn dreidel-primary" data-autofocus onClick={close}>{t('dr.h.ok')}</button>
+          </div>
+        </div>
+      )}
+    </Sheet>
+  );
+}
+
+/** Puts the cursor into the name field (and scrolls to it). */
+const focusName = (scope = '') => () => {
+  const input = document.querySelector<HTMLInputElement>(scope + ' .dreidel-join-card input');
+  input?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  input?.focus();
+};
+
+const inviteHref = (t: ReturnType<typeof useI18n>['t'], code: string) =>
+  'https://wa.me/?text=' + encodeURIComponent(t('dr.inviteMsg', { link: location.origin + location.pathname + '#/dreidel/' + code }));
+
 function DreidelHome() {
   const { t } = useI18n();
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState('');
   const join = code.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const [hint, hintNode] = useHint();
   const create = async () => {
     setBusy(true); setNote('');
     try { const room = await createDreidelRoom(); location.hash = '#/dreidel/host/' + room; }
@@ -81,11 +122,16 @@ function DreidelHome() {
         <h2>{t('dr.startH')}</h2>
         <button className="btn dreidel-primary" disabled={busy} onClick={create}>{busy ? t('dr.creating') : t('dr.create')}</button>
         <div className="dreidel-or">{t('dr.or')}</div>
-        <form className="dreidel-join" onSubmit={(e) => { e.preventDefault(); if (validCode(join)) location.hash = '#/dreidel/' + join; }}>
+        <form className="dreidel-join" onSubmit={(e) => {
+          e.preventDefault();
+          if (validCode(join)) location.hash = '#/dreidel/' + join;
+          else hint({ title: t('dr.h.codeT'), body: t(join ? 'dr.h.code' : 'dr.h.codeEmpty'), then: () => document.querySelector<HTMLInputElement>('.dreidel-join input')?.focus() });
+        }}>
           <label>{t('dr.codeLabel')}<input value={code} onChange={(e) => setCode(e.target.value)} maxLength={5} autoCapitalize="characters" autoComplete="off" placeholder="ABC23" /></label>
-          <button className="btn" disabled={!validCode(join)}>{t('dr.enter')}</button>
+          <button className="btn">{t('dr.enter')}</button>
         </form>
         {note && <p className="dreidel-error" role="status">{note}</p>}
+        {hintNode}
       </section>
       <section className="dreidel-panel">
         <h2>{t('dr.soloH')}</h2>
@@ -140,6 +186,23 @@ function DreidelHost({ code }: { code: string }) {
   const key = dreidelHostKey(code);
   const { view, status, error, send } = useDreidelRoom(code, 'role=host&key=' + encodeURIComponent(key ?? ''));
   const [seated, setSeated] = useState(false);
+  const [hint, hintNode] = useHint();
+  // the first room on this device: how it goes, in three steps
+  useEffect(() => {
+    if (!view || view.phase !== 'lobby') return;
+    try {
+      if (localStorage.getItem('niflaot:dreidel-howto')) return;
+      localStorage.setItem('niflaot:dreidel-howto', '1');
+    } catch { return; }
+    hint({ title: t('dr.h.howT'), body: t('dr.h.how') });
+  }, [!!view]);
+  const start = () => {
+    if (!view) return;
+    if (!seated) hint({ title: t('dr.h.nameT'), body: t('dr.h.hostName'), then: focusName('.dreidel-seat') });
+    else if (view.count < 2) hint({ title: t('dr.h.friendsT'), body: t('dr.h.friends'), action: { label: t('dr.inviteWa'), href: inviteHref(t, code) } });
+    else send({ t: 'start' });
+  };
+  const end = () => hint({ title: t('dr.h.endT'), body: t('dr.h.end'), action: { label: t('dr.end'), onClick: () => send({ t: 'end' }) } });
   if (!key) return <p className="dreidel-error">{t('dr.noKey')}</p>;
   if (!view) return <Status status={status} error={error} />;
   return (
@@ -153,18 +216,19 @@ function DreidelHost({ code }: { code: string }) {
         <>
           <h2>{t('dr.players', { n: view.count })}</h2>
           <PlayerList view={view} />
-          <button className="btn dreidel-primary" disabled={!seated || view.count < 2} onClick={() => send({ t: 'start' })}>{t('dr.begin')}</button>
+          <button className={'btn dreidel-primary' + (!seated || view.count < 2 ? ' dreidel-soft' : '')} onClick={start}>{t('dr.begin')}</button>
           {!seated ? <p className="dreidel-muted">{t('dr.min2Seat')}</p> : view.count < 2 && <p className="dreidel-muted">{t('dr.min2')}</p>}
         </>
       ) : (
         <>
           {!seated && <GameBoard view={view} />}
           <div className="dreidel-host-actions">
-            {view.phase === 'playing' && <button className="btn" onClick={() => send({ t: 'end' })}>{t('dr.end')}</button>}
+            {view.phase === 'playing' && <button className="btn" onClick={end}>{t('dr.end')}</button>}
             <a href="#/dreidel" className="btn">{t('dr.newGame')}</a>
           </div>
         </>
       )}
+      {hintNode}
     </div>
   );
 }
@@ -333,6 +397,13 @@ function DreidelPlayer({ code, seat, onSeat }: { code: string; seat?: boolean; o
   }, [status]);
   const seated = !!view?.me;
   useEffect(() => { onSeat?.(seated); }, [seated]);
+  const [hint, hintNode] = useHint();
+  // the server said no — explain it in a pop-up, with what to do
+  useEffect(() => {
+    if (error === 'started') hint({ title: t('dr.h.startedT'), body: t('dr.h.started') });
+    else if (error === 'full') hint({ title: t('dr.h.fullT'), body: t('dr.full', { n: DREIDEL_MAX_PLAYERS }) + ' ' + t('dr.h.full') });
+    else if (error === 'name') hint({ title: t('dr.h.nameT'), body: t('dr.h.name'), then: focusName(seat ? '.dreidel-seat' : '') });
+  }, [error]);
   // The host always plays: their seat joins by itself when the name is known (the account's nick or the name from before).
   const autoSent = useRef<DreidelView | null>(null);
   useEffect(() => {
@@ -356,11 +427,15 @@ function DreidelPlayer({ code, seat, onSeat }: { code: string; seat?: boolean; o
         {seat && <p className="dreidel-muted">{t('dr.seatP')}</p>}
         <form
           className="dreidel-join-card"
-          onSubmit={(e) => { e.preventDefault(); if (!name.trim()) return; saveDreidelName(code, name.trim()); setJoined(true); send({ t: 'hello', name: name.trim() }); }}
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (!name.trim()) { hint({ title: t('dr.h.nameT'), body: t(seat ? 'dr.h.hostName' : 'dr.h.name'), then: focusName(seat ? '.dreidel-seat' : '') }); return; }
+            saveDreidelName(code, name.trim()); setJoined(true); send({ t: 'hello', name: name.trim() }); }}
         >
           <label>{t('dr.yourName')}<input value={name} onChange={(e) => setName(e.target.value)} maxLength={20} autoComplete="nickname" placeholder={t('dr.namePh')} /></label>
-          <button className="btn dreidel-primary" disabled={!name.trim()}>{t('dr.join')}</button>
+          <button className={'btn dreidel-primary' + (name.trim() ? '' : ' dreidel-soft')}>{t('dr.join')}</button>
         </form>
+        {hintNode}
         <p className="dreidel-muted">{t(withAccount ? 'dr.reserve' : 'dr.guestCoins')}</p>
       </div>
     );

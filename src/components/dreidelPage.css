@@ -43,3 +43,4 @@
 .dreidel-hero-art{display:block;width:100%;height:auto;aspect-ratio:1280/714;border-radius:18px;box-shadow:0 10px 30px #15213a22;margin:0 auto 14px}
 .dreidel-hero{padding-top:12px}
 .dreidel-gained{font-weight:700;color:var(--gold-deep);margin:6px 0}
+.dreidel-soft{opacity:.6}.dreidel-hint p{margin:0 0 16px;line-height:1.5;white-space:pre-line}.dreidel-hint-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
