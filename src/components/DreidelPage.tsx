@@ -4,15 +4,21 @@ import { UI_LOCALES, type UiLocale } from '../i18n/config';
 import { useAccount } from '../core/account';
 import { announceCoins, refreshWallet, useGame } from '../core/coins';
 import { celebrate } from '../core/fx';
-import { routeLink, SITE_HOST } from '../core/site';
+import { routeLink, SITE_HOST, type Ref } from '../core/site';
+import { track } from '../core/analytics';
 import { TopBar } from './TopBar';
 import { Sheet } from './ui';
 import { Colophon } from './Colophon';
 import { QrCode } from './QrCode';
 import { Dreidel3D } from './Dreidel3D';
 import { validCode } from '../core/quizGame';
-import { DREIDEL_MAX_PLAYERS, DREIDEL_ROUNDS, DREIDEL_TURN_MS, spinTurn, startGame } from '../core/dreidelRules';
-import type { DreidelRoomState } from '../core/dreidelRules';
+import { cleanSettings, DREIDEL_DEFAULTS, DREIDEL_MAX_PLAYERS, DREIDEL_ROUND_CHOICES, DREIDEL_STARTS, DREIDEL_TURN_MS, roundsOf, shownFace, spinTurn, startGame, startOf } from '../core/dreidelRules';
+import type { DreidelRoomState, DreidelSettings } from '../core/dreidelRules';
+import { anteSound, coinSound, dreidelSoundOn, fanfare, landSound, primeDreidelSound, setDreidelSound, spinSound } from '../core/dreidelSound';
+import { chanukahNow, type ChanukahDay } from '../core/chanukah';
+import { inIsrael } from '../core/clock';
+import { timeZone } from '../core/places';
+import { readJSON, writeJSON } from '../core/storage';
 import { createDreidelRoom, dreidelAvailable, dreidelHostKey, dreidelPlayer, saveDreidelName, useDreidelRoom } from '../core/liveDreidel';
 import type { DreidelView } from '../core/liveDreidel';
 import pot1 from '../assets/dreidel/pot-1.webp';
@@ -35,19 +41,32 @@ const potPile = (pot: number) => (pot <= 3 ? pot1 : pot <= 9 ? pot2 : pot3);
 export function DreidelPage({ code, host }: { code?: string; host?: boolean }) {
   const { t } = useI18n();
   useEffect(() => { document.title = t('dr.docTitle'); }, [t]);
+  // the browser plays sound only after a tap on the page
+  useEffect(() => {
+    const prime = () => primeDreidelSound();
+    window.addEventListener('pointerdown', prime, { once: true });
+    return () => window.removeEventListener('pointerdown', prime);
+  }, []);
   const valid = code && validCode(code.toUpperCase());
   return (
     <>
       <TopBar title={t('dr.title')} />
       <main className="dreidel-page">
-        {code === 'solo' ? (
-          <DreidelSolo />
+        <div className="dreidel-topline">
+          <ChanukahBanner />
+          <SoundToggle />
+        </div>
+        {code === 'solo' || code === 'local' ? (
+          <DreidelOffline key={code} kind={code === 'solo' ? 'bots' : 'local'} />
         ) : !dreidelAvailable() ? (
           <section className="dreidel-panel">
             <img className="dreidel-hero-art" src={heroArt} width={1280} height={714} alt={t('dr.heroAlt')} />
             <h1>{t('dr.title')}</h1>
             <p>{t('dr.off')}</p>
-            <a className="btn dreidel-primary" href="#/dreidel/solo">{t('dr.solo')}</a>
+            <div className="dreidel-stack">
+              <a className="btn dreidel-primary" href="#/dreidel/solo">{t('dr.solo')}</a>
+              <a className="btn" href="#/dreidel/local">{t('dr.local')}</a>
+            </div>
           </section>
         ) : !code ? (
           <DreidelHome />
@@ -68,7 +87,7 @@ export function DreidelPage({ code, host }: { code?: string; host?: boolean }) {
  * A pop-up hint: what to do now and why the button did not work (no name, no friends yet, a wrong code…).
  * `then` runs after «Понятно» — e.g. puts the cursor into the name field; `action` — one more button (invite, confirm).
  */
-type Hint = { title: string; body: string; action?: { label: string; href?: string; onClick?: () => void }; then?: () => void };
+type Hint = { title: string; body: string; action?: { label: string; href?: string; onClick?: () => void }; share?: string; then?: () => void };
 function useHint() {
   const [hint, setHint] = useState<Hint | null>(null);
   return [setHint, <HintDialog key="hint" hint={hint} onClose={() => setHint(null)} />] as const;
@@ -81,6 +100,7 @@ function HintDialog({ hint, onClose }: { hint: Hint | null; onClose: () => void 
       {hint && (
         <div className="dreidel-hint">
           <p>{hint.body}</p>
+          {hint.share && <ShareRow link={roomLink(hint.share)} message={(l) => t('dr.inviteMsg', { link: l })} />}
           <div className="dreidel-hint-btns">
             {hint.action && (hint.action.href
               ? <a className="btn dreidel-whatsapp" href={hint.action.href} target="_blank" rel="noopener noreferrer" onClick={onClose}>{hint.action.label}</a>
@@ -100,9 +120,6 @@ const focusName = (scope = '') => () => {
   input?.focus();
 };
 
-const inviteHref = (t: ReturnType<typeof useI18n>['t'], code: string) =>
-  'https://wa.me/?text=' + encodeURIComponent(t('dr.inviteMsg', { link: location.origin + location.pathname + '#/dreidel/' + code }));
-
 function DreidelHome() {
   const { t } = useI18n();
   const [code, setCode] = useState('');
@@ -112,7 +129,7 @@ function DreidelHome() {
   const [hint, hintNode] = useHint();
   const create = async () => {
     setBusy(true); setNote('');
-    try { const room = await createDreidelRoom(); location.hash = '#/dreidel/host/' + room; }
+    try { const room = await createDreidelRoom(defaultSettings().pe); location.hash = '#/dreidel/host/' + room; }
     catch { setNote(t('dr.createFail')); }
     finally { setBusy(false); }
   };
@@ -139,6 +156,11 @@ function DreidelHome() {
         <p className="dreidel-muted">{t('dr.soloP')}</p>
         <a className="btn dreidel-primary" href="#/dreidel/solo">{t('dr.solo')}</a>
       </section>
+      <section className="dreidel-panel">
+        <h2>{t('dr.localH')}</h2>
+        <p className="dreidel-muted">{t('dr.localP')}</p>
+        <a className="btn dreidel-primary" href="#/dreidel/local">{t('dr.local')}</a>
+      </section>
       <section className="dreidel-rules">
         <h2>{t('dr.rulesH')}</h2>
         <ul>
@@ -162,21 +184,49 @@ function Status({ status, error }: { status: string; error?: string }) {
   return <p className="dreidel-error">{t(keys[error as keyof typeof keys] ?? 'dr.needName')}</p>;
 }
 
-function Invite({ code }: { code: string }) {
+/**
+ * Send a link anywhere, not only to WhatsApp: the phone's own share sheet (where the browser has one), WhatsApp, Telegram, SMS,
+ * e-mail and «Скопировать ссылку». `link(ref)` — the address marked with the channel; `message(link)` — the text with the link in it.
+ */
+function ShareRow({ link, message }: { link: (ref: Ref) => string; message: (link: string) => string }) {
   const { t } = useI18n();
   const [copied, setCopied] = useState(false);
-  const link = location.origin + location.pathname + '#/dreidel/' + code;
-  const message = t('dr.inviteMsg', { link });
+  const native = typeof navigator !== 'undefined' && 'share' in navigator;
+  const text = (ref: Ref) => message(link(ref));
+  // Telegram takes the link apart from the text
+  const bare = (ref: Ref) => text(ref).replace(link(ref), '').replace(/\s+([.,:;!?])/g, '$1').trim();
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(link('copy')); setCopied(true); track('share'); setTimeout(() => setCopied(false), 1800); }
+    catch { window.prompt(t('share.copy'), link('copy')); }
+  };
+  const go = () => track('share');
+  return (
+    <div className="dreidel-share" role="group" aria-label={t('share.btn')}>
+      {native && (
+        <button type="button" className="btn dreidel-primary" onClick={() => { go(); navigator.share({ text: bare('share'), url: link('share') }).catch(() => {}); }}>{t('share.more')}</button>
+      )}
+      <a className="btn dreidel-whatsapp" href={'https://wa.me/?text=' + encodeURIComponent(text('wa'))} target="_blank" rel="noopener noreferrer" onClick={go}>WhatsApp</a>
+      <a className="btn dreidel-telegram" href={`https://t.me/share/url?url=${encodeURIComponent(link('tg'))}&text=${encodeURIComponent(bare('tg'))}`} target="_blank" rel="noopener noreferrer" onClick={go}>Telegram</a>
+      <a className="btn" href={'sms:?&body=' + encodeURIComponent(text('sms'))} onClick={go}>SMS</a>
+      <a className="btn" href={`mailto:?subject=${encodeURIComponent(t('dr.title'))}&body=${encodeURIComponent(text('mail'))}`} onClick={go}>{t('share.mail')}</a>
+      <button type="button" className="btn" onClick={copy}>{t(copied ? 'share.copied' : 'share.copy')}</button>
+    </div>
+  );
+}
+
+/** The room's address for a friend: no `?lang` — it opens in the friend's own language. */
+const roomLink = (code: string) => (ref: Ref) => `${location.origin}${location.pathname}?ref=${ref}#/dreidel/${code}`;
+
+function Invite({ code }: { code: string }) {
+  const { t } = useI18n();
+  const link = roomLink(code);
   return (
     <div className="dreidel-invite">
-      <QrCode value={link} size={168} title={t('dr.qr')} />
+      <QrCode value={link('qr')} size={168} title={t('dr.qr')} />
       <div>
         <b>{t('dr.codeLabel')}</b>
         <strong className="dreidel-code">{code}</strong>
-        <a className="btn dreidel-whatsapp" href={'https://wa.me/?text=' + encodeURIComponent(message)} target="_blank" rel="noopener noreferrer">{t('dr.inviteWa')}</a>
-        <button className="dreidel-copy" onClick={() => { void navigator.clipboard?.writeText(link).then(() => setCopied(true)); }}>
-          {copied ? t('dr.copied') : t('dr.copy')}
-        </button>
+        <ShareRow link={link} message={(l) => t('dr.inviteMsg', { link: l })} />
       </div>
     </div>
   );
@@ -200,7 +250,7 @@ function DreidelHost({ code }: { code: string }) {
   const start = () => {
     if (!view) return;
     if (!seated) hint({ title: t('dr.h.nameT'), body: t('dr.h.hostName'), then: focusName('.dreidel-seat') });
-    else if (view.count < 2) hint({ title: t('dr.h.friendsT'), body: t('dr.h.friends'), action: { label: t('dr.inviteWa'), href: inviteHref(t, code) } });
+    else if (view.count < 2) hint({ title: t('dr.h.friendsT'), body: t('dr.h.friends'), share: code });
     else send({ t: 'start' });
   };
   const end = () => hint({ title: t('dr.h.endT'), body: t('dr.h.end'), action: { label: t('dr.end'), onClick: () => send({ t: 'end' }) } });
@@ -217,6 +267,7 @@ function DreidelHost({ code }: { code: string }) {
         <>
           <h2>{t('dr.players', { n: view.count })}</h2>
           <PlayerList view={view} />
+          <DreidelRules value={rulesOf(view)} onChange={(rules) => send({ t: 'rules', rules })} />
           <button className={'btn dreidel-primary' + (!seated || view.count < 2 ? ' dreidel-soft' : '')} onClick={start}>{t('dr.begin')}</button>
           {!seated ? <p className="dreidel-muted">{t('dr.min2Seat')}</p> : view.count < 2 && <p className="dreidel-muted">{t('dr.min2')}</p>}
         </>
@@ -224,6 +275,7 @@ function DreidelHost({ code }: { code: string }) {
         <>
           {!seated && <GameBoard view={view} />}
           <div className="dreidel-host-actions">
+            {view.phase === 'final' && <DreidelRules value={rulesOf(view)} onChange={(rules) => send({ t: 'rules', rules })} />}
             {view.phase === 'final' && <button className="btn dreidel-primary" disabled={!view.again} onClick={() => send({ t: 'again' })}>{t('dr.againBtn')}</button>}
             {view.phase === 'playing' && <button className="btn" onClick={end}>{t('dr.end')}</button>}
             <a href="#/dreidel" className="btn">{t('dr.newGame')}</a>
@@ -239,19 +291,92 @@ function PlayerList({ view }: { view: DreidelView }) {
   return <ul className="dreidel-player-list">{view.players.map((p, i) => <li key={p.name + '-' + i}><span>{p.name}</span></li>)}</ul>;
 }
 
-const FACE_KEY = { 'נ': 'dr.f.nun', 'ג': 'dr.f.gimel', 'ה': 'dr.f.hei', 'ש': 'dr.f.shin' } as const;
+const FACE_KEY = { 'נ': 'dr.f.nun', 'ג': 'dr.f.gimel', 'ה': 'dr.f.hei', 'ש': 'dr.f.shin', 'פ': 'dr.f.pe' } as const;
+
+/** The house rules of a room as the view tells them. */
+const rulesOf = (view: DreidelView): DreidelSettings => cleanSettings({ start: view.start, rounds: view.rounds, pe: view.pe });
+
+/** The rules before anything is chosen: 10 coins, 5 rounds; the dreidel of Israel (פ) where the device's time zone is in Israel. */
+function defaultSettings(): DreidelSettings {
+  return { ...DREIDEL_DEFAULTS, pe: inIsrael(timeZone()) };
+}
+
+/** The house rules: coins each at the start, rounds, ש or פ — chips; for the host's room and the games on this device. */
+function DreidelRules({ value, onChange }: { value: DreidelSettings; onChange: (v: DreidelSettings) => void }) {
+  const { t } = useI18n();
+  const row = <T extends number | boolean>(label: string, options: readonly T[], current: T, text: (v: T) => string, set: (v: T) => DreidelSettings) => (
+    <div className="dreidel-rule" role="radiogroup" aria-label={label}>
+      <span>{label}</span>
+      <div>
+        {options.map((o) => (
+          <button key={String(o)} type="button" role="radio" aria-checked={o === current} className={'btn' + (o === current ? ' on' : '')} onClick={() => onChange(set(o))}>{text(o)}</button>
+        ))}
+      </div>
+    </div>
+  );
+  return (
+    <details className="dreidel-rules-set">
+      <summary>{t('dr.set.h')} <small>{t('dr.set.summary', { coins: value.start, rounds: value.rounds, letter: value.pe ? 'פ' : 'ש' })}</small></summary>
+      {row(t('dr.set.start'), DREIDEL_STARTS, value.start, String, (start) => ({ ...value, start }))}
+      {row(t('dr.set.rounds'), DREIDEL_ROUND_CHOICES, value.rounds, String, (rounds) => ({ ...value, rounds }))}
+      {row(t('dr.set.letter'), [false, true] as const, value.pe, (pe) => t(pe ? 'dr.set.pe' : 'dr.set.shin'), (pe) => ({ ...value, pe }))}
+    </details>
+  );
+}
+
+/** «Сегодня — N-я ночь Хануки»: the night and the candles, by the reader's city; up to a month before — how many days are left. */
+function ChanukahBanner() {
+  const { t } = useI18n();
+  const [day, setDay] = useState<ChanukahDay | null>(() => chanukahNow());
+  useEffect(() => {
+    const timer = setInterval(() => setDay(chanukahNow()), 60_000);
+    return () => clearInterval(timer);
+  }, []);
+  if (!day) return null;
+  const text = day.kind === 'until' ? t('dr.ch.until', { n: day.days })
+    : day.kind === 'day8' ? t('dr.ch.day8')
+    : t(day.kind === 'now' ? 'dr.ch.now' : 'dr.ch.tonight', { n: day.n });
+  const n = day.kind === 'now' || day.kind === 'tonight' ? day.n : 0;
+  return (
+    <p className={'dreidel-chanukah' + (n ? ' on' : '')} role="status">
+      {n > 0 && (
+        <span className="dreidel-candles" aria-hidden="true">
+          {Array.from({ length: 8 }, (_, i) => <i key={i} className={i >= 8 - n ? 'lit' : ''} />)}
+          <i className="shamash lit" />
+        </span>
+      )}
+      <span>{text}{n > 0 && <small>{t('dr.ch.candles', { n })}</small>}</span>
+    </p>
+  );
+}
+
+/** 🔊 / 🔇 — the sounds of the game, on this device. */
+function SoundToggle() {
+  const { t } = useI18n();
+  const [on, setOn] = useState(dreidelSoundOn);
+  return (
+    <button type="button" className="dreidel-sound" aria-pressed={on} title={t(on ? 'dr.soundOff' : 'dr.soundOn')} aria-label={t(on ? 'dr.soundOff' : 'dr.soundOn')}
+      onClick={() => { setDreidelSound(!on); setOn(!on); if (!on) primeDreidelSound(); }}>
+      {on ? '🔊' : '🔇'}
+    </button>
+  );
+}
 
 /**
  * The game table: the pot on it (big, always next to the dreidel), the dreidel, the result of the last spin, «Крутить», the players.
  * While the dreidel spins the board still shows the state before the spin — the letter, the pot and the coins change only when it lands.
  */
-function GameBoard({ view, me, onSpin, onSettled, solo }: { view: DreidelView; me?: boolean; onSpin?: () => void; onSettled?: () => void; solo?: boolean }) {
+function GameBoard({ view, me, onSpin, onSettled, offline }: { view: DreidelView; me?: boolean; onSpin?: () => void; onSettled?: () => void; offline?: 'bots' | 'local' }) {
+  const solo = !!offline;
+  const local = offline === 'local';
   const { t, ui } = useI18n();
   const [shown, setShown] = useState(view);
   const [spinning, setSpinning] = useState(false);
   const latest = useRef(view);
   latest.current = view;
   const animating = useRef<number | null>(null);
+  const stopSpin = useRef<() => void>(() => {});
+  useEffect(() => () => stopSpin.current(), []);
   const shownPhase = useRef(shown.phase);
   shownPhase.current = shown.phase;
   useEffect(() => {
@@ -260,24 +385,29 @@ function GameBoard({ view, me, onSpin, onSettled, solo }: { view: DreidelView; m
     if (!view.last && !spinning) { animating.current = 0; setShown(view); return; }
     if (animating.current === null) { animating.current = id; setShown(view); return; }
     if (spinning) return;
-    if (id !== animating.current) { animating.current = id; setSpinning(true); return; }
+    if (id !== animating.current) { animating.current = id; setSpinning(true); stopSpin.current = spinSound(); return; }
     // the host ended the game without a spin — celebrate the result too
-    if (view.phase === 'final' && shownPhase.current !== 'final') celebrate('big');
+    if (view.phase === 'final' && shownPhase.current !== 'final') { celebrate('big'); fanfare(); }
     setShown(view);
   }, [view]);
   const landed = () => {
+    stopSpin.current();
     setSpinning(false);
     const next = latest.current;
     setShown(next);
     onSettled?.();
-    if (next.phase === 'final') celebrate('big');
-    else if (next.last && next.last.delta > 0 && next.me && next.last.name === next.me.name) celebrate('small');
+    landSound();
+    if (next.last) coinSound(next.last.delta);
+    if (next.last?.ante) anteSound();
+    if (next.phase === 'final') { celebrate('big'); fanfare(); }
+    else if (next.last && next.last.delta > 0 && (local || (next.me && next.last.name === next.me.name))) celebrate('small');
   };
   const left = useTurnLeft(view);
   // my turn has come — a short buzz (phones that can), so a player who looked away notices
   const myTurnNow = !!me && !!view.me?.canSpin;
   useEffect(() => { if (myTurnNow) try { navigator.vibrate?.(120); } catch {} }, [myTurnNow, view.last?.id]);
   const face = spinning ? view.last?.face : shown.last?.face;
+  const pe = !!view.pe;
   const last = shown.last;
   const rich = shown.players.filter((p) => p.coins > 0);
   // Every game has a result: the last one with coins; stopped early — whoever has the most coins; several with the most — they win
@@ -302,13 +432,14 @@ function GameBoard({ view, me, onSpin, onSettled, solo }: { view: DreidelView; m
             <span>{t('dr.turn')}</span> <b>{(spinning ? view.last?.name : shown.turnName) ?? '—'}</b>
           </div>
         )}
-        <Dreidel3D face={face} spinning={spinning} onSpinEnd={landed} />
+        <Dreidel3D face={face} spinning={spinning} onSpinEnd={landed} pe={pe} />
       </div>
       <p className="dreidel-caption"><span>{t('dr.brand')}</span><span>{t('dr.season')}</span></p>
       {me && shown.phase === 'playing' && (
         myTurn
           ? <>
-              <button className="btn dreidel-primary dreidel-spin" onClick={onSpin}>{t('dr.spin')}</button>
+              {local && <p className="dreidel-pass" role="status">{t('dr.passTo', { name: view.me?.name ?? '—' })}</p>}
+              <button className="btn dreidel-primary dreidel-spin" onClick={onSpin}>{local ? t('dr.spinName', { name: view.me?.name ?? '—' }) : t('dr.spin')}</button>
               {left !== null && <TurnTimer left={left} text={t(left <= 5 ? 'dr.timerMeLow' : 'dr.timerMe', { n: left })} />}
             </>
           : <>
@@ -318,9 +449,9 @@ function GameBoard({ view, me, onSpin, onSettled, solo }: { view: DreidelView; m
       )}
       {last && !spinning && (
         <div className={'dreidel-result' + (last.delta > 0 ? ' win' : last.delta < 0 ? ' lose' : '')} key={last.id}>
-          <strong className="he" lang="he">{last.face}</strong>
+          <strong className="he" lang="he">{shownFace(last.face, pe)}</strong>
           <div>
-            <b>{t(FACE_KEY[last.face])}</b>
+            <b>{t(FACE_KEY[shownFace(last.face, pe)])}</b>
             <span>{last.name}: {last.delta > 0 ? '+' + last.delta : last.delta === 0 ? '±0' : last.delta} 🪙{potDelta ? ` · ${t('dr.pot')} ${potDelta > 0 ? '+' : ''}${potDelta}` : ''}</span>
             {last.auto && <span className="dreidel-ante">{last.name === shown.me?.name ? t('dr.autoMe') : t('dr.autoOther', { name: last.name })}</span>}
             {last.ante && <span className="dreidel-ante">{t(last.ante === 'round' ? 'dr.anteRound' : 'dr.anteEmpty')}</span>}
@@ -337,12 +468,12 @@ function GameBoard({ view, me, onSpin, onSettled, solo }: { view: DreidelView; m
           {shown.ended && <p className="dreidel-muted">{t(shown.ended === 'host' ? 'dr.endedHost' : shown.ended === 'rounds' ? 'dr.endedRounds' : 'dr.endedTime', { n: shown.rounds ?? 5 })}</p>}
           {shown.me?.account && <AccountResult me={shown.me} />}
           {!solo && me && <p className="dreidel-muted">{t('dr.againWait')}</p>}
-          {winner && me && winner === shown.me?.name && <ShareWin />}
+          {winner && me && (local || winner === shown.me?.name) && <ShareWin />}
           {solo && (
-            <a className="btn dreidel-whatsapp" target="_blank" rel="noopener noreferrer"
-              href={'https://wa.me/?text=' + encodeURIComponent(t('dr.challengeMsg', { link: routeLink('dreidel', 'wa', ui) }))}>
-              {t('dr.challenge')}
-            </a>
+            <div className="dreidel-challenge">
+              <b>{t('dr.challenge')}</b>
+              <ShareRow link={(ref) => routeLink('dreidel', ref)} message={(l) => t('dr.challengeMsg', { link: l })} />
+            </div>
           )}
           <div className="dreidel-learn">
             <b>{t('dr.chanukah')}{ui !== 'he' && <> <span className="he" lang="he">חנוכה שמח</span></>}</b>
@@ -351,7 +482,7 @@ function GameBoard({ view, me, onSpin, onSettled, solo }: { view: DreidelView; m
           </div>
         </div>
       )}
-      <PlayerCoins view={shown} spinning={spinning} />
+      <PlayerCoins view={shown} spinning={spinning} local={local} />
     </section>
   );
 }
@@ -429,13 +560,13 @@ function ShareWin() {
   );
 }
 
-function PlayerCoins({ view, spinning }: { view: DreidelView; spinning?: boolean }) {
+function PlayerCoins({ view, spinning, local }: { view: DreidelView; spinning?: boolean; local?: boolean }) {
   const { t } = useI18n();
   return (
     <ul className="dreidel-coins">
       {view.players.map((p, i) => {
         const turn = !spinning && view.phase === 'playing' && p.name === view.turnName;
-        const mine = view.me?.name === p.name;
+        const mine = !local && view.me?.name === p.name;
         return (
           <li key={p.name + '-' + i} className={[p.coins > 0 ? '' : 'out', turn ? 'turn' : '', mine ? 'mine' : ''].filter(Boolean).join(' ') || undefined}>
             <span>{turn && <i aria-hidden="true">▶ </i>}{p.name}{mine && p.name !== t('dr.you') && <small> · {t('dr.you')}</small>}</span>
@@ -530,6 +661,7 @@ function DreidelPlayer({ code, seat, onSeat }: { code: string; seat?: boolean; o
         <Status status={status} error={error} />
         <h1>{t('dr.title')} · {view.me.name}</h1>
         <p className="dreidel-seated">✓ {t('dr.waitStart')}</p>
+        <p className="dreidel-muted">{t('dr.set.summary', { coins: rulesOf(view).start, rounds: rulesOf(view).rounds, letter: view.pe ? 'פ' : 'ש' })}</p>
         <h2>{t('dr.players', { n: view.count })}</h2>
         <PlayerList view={view} />
       </div>
@@ -547,18 +679,41 @@ function DreidelPlayer({ code, seat, onSeat }: { code: string; seat?: boolean; o
 
 const random = () => crypto.getRandomValues(new Uint32Array(1))[0];
 
-/** Against the computer: you and 1–3 computer players, all in this browser; virtual coins only (no wallet, no server). */
-function DreidelSolo() {
+/** The names of a game on one phone and the house rules of the games on this device — for next time. */
+const LOCAL_KEY = 'niflaot:dreidel-local';
+type LocalSaved = { names?: string[]; rules?: DreidelSettings };
+const LOCAL_MAX = 8;
+
+/**
+ * A game on this device, virtual coins only (no wallet, no server — it works offline too):
+ * `bots` — you and 1–3 computer players; `local` — 2–8 people pass the phone round (Pass & Play), each taps «Крутить» on their turn.
+ */
+function DreidelOffline({ kind }: { kind: 'bots' | 'local' }) {
   const { t } = useI18n();
   const { me: account } = useAccount();
+  const saved = useMemo(() => readJSON<LocalSaved>(LOCAL_KEY, {}), []);
   const [bots, setBots] = useState(1);
+  const [names, setNames] = useState<string[]>(() => (saved.names?.length ?? 0) >= 2 ? saved.names!.slice(0, LOCAL_MAX) : ['', '']);
+  const [rules, setRules] = useState<DreidelSettings>(() => cleanSettings(saved.rules, defaultSettings()));
   const [room, setRoom] = useState<DreidelRoomState | null>(null);
   const [busy, setBusy] = useState(false);
+  const [hint, hintNode] = useHint();
   const fallback = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const myName = account?.user.nick || t('dr.you');
+  const local = kind === 'local';
+  const playerNames = () => names.map((n, i) => n.trim() || t('dr.playerN', { n: i + 1 }));
   const play = () => {
-    const next: DreidelRoomState = { phase: 'lobby', turn: 0, pot: 0, spinId: 0, players: [{ pid: 'me', name: myName, coins: 0 }] };
-    for (let i = 1; i <= bots; i++) next.players.push({ pid: 'bot' + i, name: bots === 1 ? t('dr.bot') : t('dr.botN', { n: i }), coins: 0 });
+    const next: DreidelRoomState = { phase: 'lobby', turn: 0, pot: 0, spinId: 0, players: [], ...rules };
+    if (local) {
+      const list = playerNames();
+      // two players may not share a name: the board tells them apart by it
+      list.forEach((n, i) => next.players.push({ pid: 'p' + i, name: list.indexOf(n) === i ? n : `${n} (${i + 1})`, coins: 0 }));
+      writeJSON(LOCAL_KEY, { names: names.map((n) => n.trim()), rules });
+    } else {
+      next.players.push({ pid: 'me', name: myName, coins: 0 });
+      for (let i = 1; i <= bots; i++) next.players.push({ pid: 'bot' + i, name: bots === 1 ? t('dr.bot') : t('dr.botN', { n: i }), coins: 0 });
+      writeJSON(LOCAL_KEY, { ...saved, rules });
+    }
     startGame(next);
     setBusy(false);
     setRoom(next);
@@ -578,28 +733,56 @@ function DreidelSolo() {
   const current = room?.phase === 'playing' ? room.players[room.turn] : undefined;
   // the computer spins by itself, a moment after the dreidel has stopped
   useEffect(() => {
-    if (!current || current.pid === 'me' || busy) return;
+    if (local || !current || current.pid === 'me' || busy) return;
     const timer = setTimeout(() => spin(current.pid), 900);
     return () => clearTimeout(timer);
   }, [current?.pid, room?.spinId, busy]);
   if (!room)
     return (
       <div className="dreidel-room">
-        <h1>{t('dr.soloH')}</h1>
+        <h1>{t(local ? 'dr.localH' : 'dr.soloH')}</h1>
         <section className="dreidel-panel">
-          <h2>{t('dr.botsQ')}</h2>
-          <div className="dreidel-bots" role="radiogroup" aria-label={t('dr.botsQ')}>
-            {[1, 2, 3].map((n) => (
-              <button key={n} role="radio" aria-checked={bots === n} className={'btn' + (bots === n ? ' on' : '')} onClick={() => setBots(n)}>{n}</button>
-            ))}
-          </div>
+          {local ? (
+            <>
+              <h2>{t('dr.localNames')}</h2>
+              <p className="dreidel-muted">{t('dr.localP')}</p>
+              <ol className="dreidel-local-names">
+                {names.map((n, i) => (
+                  <li key={i}>
+                    <input value={n} maxLength={20} autoComplete="off" aria-label={t('dr.playerN', { n: i + 1 })} placeholder={t('dr.playerN', { n: i + 1 })}
+                      onChange={(e) => setNames((all) => all.map((x, k) => (k === i ? e.target.value : x)))} />
+                    {names.length > 2 && (
+                      <button type="button" className="dreidel-remove" aria-label={t('dr.removePlayer', { name: n.trim() || t('dr.playerN', { n: i + 1 }) })}
+                        onClick={() => setNames((all) => all.filter((_, k) => k !== i))}>×</button>
+                    )}
+                  </li>
+                ))}
+              </ol>
+              <button type="button" className="btn" onClick={() => {
+                if (names.length >= LOCAL_MAX) hint({ title: t('dr.h.fullT'), body: t('dr.localMax', { n: LOCAL_MAX }) });
+                else setNames((all) => [...all, '']);
+              }}>{t('dr.addPlayer')}</button>
+            </>
+          ) : (
+            <>
+              <h2>{t('dr.botsQ')}</h2>
+              <div className="dreidel-bots" role="radiogroup" aria-label={t('dr.botsQ')}>
+                {[1, 2, 3].map((n) => (
+                  <button key={n} role="radio" aria-checked={bots === n} className={'btn' + (bots === n ? ' on' : '')} onClick={() => setBots(n)}>{n}</button>
+                ))}
+              </div>
+            </>
+          )}
+          <DreidelRules value={rules} onChange={setRules} />
           <button className="btn dreidel-primary" onClick={play}>{t('dr.soloStart')}</button>
           <p className="dreidel-muted">{t('dr.soloCoins')}</p>
         </section>
+        {hintNode}
         <a className="dreidel-copy" href="#/dreidel">{t('dr.withFriends')}</a>
       </div>
     );
-  const meNow = room.players[0];
+  // on one phone the board belongs to whoever's turn it is; against the computer — to you
+  const meNow = local ? (current ?? room.players[0]) : room.players[0];
   const view: DreidelView = {
     code: '',
     phase: room.phase,
@@ -608,16 +791,18 @@ function DreidelSolo() {
     pot: room.pot,
     turnName: current?.name ?? null,
     round: room.round,
-    rounds: DREIDEL_ROUNDS,
+    rounds: roundsOf(room),
+    start: startOf(room),
+    pe: !!room.pe,
     ended: room.ended ?? null,
     last: room.last ? { id: room.last.id, name: room.last.name, face: room.last.face, delta: room.last.delta, at: room.last.at, ante: room.last.ante } : null,
     now: Date.now(),
-    me: { name: meNow.name, coins: meNow.coins, canSpin: current?.pid === 'me' && !busy },
+    me: { name: meNow.name, coins: meNow.coins, canSpin: !!current && (local || current.pid === 'me') && !busy },
   };
   return (
     <div className="dreidel-room">
-      <h1>{t('dr.soloH')}</h1>
-      <GameBoard view={view} me solo onSpin={() => spin('me')} onSettled={settled} />
+      <h1>{t(local ? 'dr.localH' : 'dr.soloH')}</h1>
+      <GameBoard view={view} me offline={kind} onSpin={() => current && spin(current.pid)} onSettled={settled} />
       <p className="dreidel-muted">{t('dr.soloCoins')}</p>
       <div className="dreidel-host-actions">
         {room.phase === 'final' && <button className="btn dreidel-primary" onClick={play}>{t('dr.again')}</button>}

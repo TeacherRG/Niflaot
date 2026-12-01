@@ -5,7 +5,7 @@
 import { DurableObject } from 'cloudflare:workers';
 import { CODE_CHARS, cleanName, validCode, validPid, ROOM_TTL } from '../../src/core/quizGame';
 import type { Accounts } from './accounts';
-import { DREIDEL_MAX_PLAYERS, DREIDEL_ROUNDS, DREIDEL_START, DREIDEL_TURN_MS, dreidelReward, finishGame, spinTurn, startGame, type DreidelPlayer, type DreidelRoomState } from '../../src/core/dreidelRules';
+import { cleanSettings, DREIDEL_MAX_PLAYERS, DREIDEL_START, DREIDEL_TURN_MS, dreidelReward, finishGame, roundsOf, spinTurn, startGame, startOf, type DreidelPlayer, type DreidelRoomState } from '../../src/core/dreidelRules';
 
 type Player = DreidelPlayer;
 /** `game` — the number of the game in this room («Ещё партию» starts the next one with the same players) */
@@ -37,7 +37,10 @@ function publicView(room: Room, now: number, pid?: string) {
     count: room.players.length,
     ended: room.ended ?? null,
     round: room.round ?? 1,
-    rounds: DREIDEL_ROUNDS,
+    rounds: roundsOf(room),
+    // the house rules (the host chooses them in the lobby)
+    start: startOf(room),
+    pe: !!room.pe,
     // the turn's deadline, in the server's clock (the page corrects it by `now`)
     turnEnd: room.phase === 'playing' ? (room.turnAt ?? now) + DREIDEL_TURN_MS : null,
     // «Ещё партию» is possible once the coins of the last game are settled
@@ -155,7 +158,7 @@ export class DreidelRoom extends DurableObject<DreidelEnv> {
       }
       if (p.rewarded) continue;
       if (!this.env.DREIDEL_INTERNAL_SECRET) { p.rewarded = true; p.gained = 0; continue; }
-      const result = await this.accountCall('reward', { userId: p.accountId, room: roomRef(room), amount: dreidelReward(p.coins) });
+      const result = await this.accountCall('reward', { userId: p.accountId, room: roomRef(room), amount: dreidelReward(p.coins, startOf(room)) });
       if (!result?.ok) { room.settled = false; return false; }
       p.rewarded = true;
       p.gained = Number(result.gained) || 0;
@@ -172,10 +175,11 @@ export class DreidelRoom extends DurableObject<DreidelEnv> {
       const existing = await this.load();
       if (existing && now - existing.created < ROOM_TTL) return new Response('busy', { status: 409 });
       if (existing && !(await this.wipe())) return new Response('settlement pending', { status: 503 });
-      const body = await req.json() as { code?: string; key?: string };
+      const body = await req.json() as { code?: string; key?: string; pe?: unknown };
       if (!validCode(body.code) || typeof body.key !== 'string' || body.key.length < 24)
         return new Response('bad room', { status: 400 });
-      this.room = { code: body.code, hostKey: body.key, created: now, phase: 'lobby', players: [], turn: 0, pot: 0, spinId: 0 };
+      const rules = cleanSettings({ pe: body.pe === true });
+      this.room = { code: body.code, hostKey: body.key, created: now, phase: 'lobby', players: [], turn: 0, pot: 0, spinId: 0, ...rules };
       await this.save();
       return new Response('ok');
     }
@@ -205,7 +209,7 @@ export class DreidelRoom extends DurableObject<DreidelEnv> {
     const room = await this.load();
     if (!room || typeof message !== 'string' || message.length > 512) return;
     const tag = ws.deserializeAttachment() as Tag | null;
-    let m: { t?: string; name?: unknown };
+    let m: { t?: string; name?: unknown; rules?: unknown };
     try { m = JSON.parse(message); } catch { return; }
     if (!m || typeof m !== 'object') return;
     const now = Date.now();
@@ -214,6 +218,12 @@ export class DreidelRoom extends DurableObject<DreidelEnv> {
       if (m.t === 'start') changed = this.startRoom(room);
       if (m.t === 'again') changed = this.againRoom(room);
       if (m.t === 'end' && room.phase === 'playing') { finishGame(room); room.ended = 'host'; changed = true; }
+      // house rules: before the game or between games
+      if (m.t === 'rules' && room.phase !== 'playing') {
+        const rules = cleanSettings(m.rules, { start: startOf(room), rounds: roundsOf(room), pe: !!room.pe });
+        Object.assign(room, rules);
+        changed = true;
+      }
     } else if (tag?.role === 'player' && (tag.account ? /^[A-Za-z0-9_-]{8,32}$/.test(tag.pid) : validPid(tag.pid))) {
       if (m.t === 'hello') {
         const name = cleanName(tag.account ? tag.name : m.name);
@@ -223,7 +233,7 @@ export class DreidelRoom extends DurableObject<DreidelEnv> {
           if (room.phase === 'lobby') existing.name = name;
           changed = true;
         } else if (room.phase === 'lobby' && room.players.length < DREIDEL_MAX_PLAYERS) {
-          room.players.push({ pid: tag.pid, name, coins: DREIDEL_START, ...(tag.account ? { accountId: tag.pid } : {}) });
+          room.players.push({ pid: tag.pid, name, coins: startOf(room), ...(tag.account ? { accountId: tag.pid } : {}) });
           changed = true;
         } else {
           ws.send(JSON.stringify({ error: room.phase === 'lobby' ? 'full' : 'started' }));
@@ -281,12 +291,15 @@ export async function dreidelRoute(req: Request, env: DreidelEnv, path: string):
     return env.DREIDEL.get(env.DREIDEL.idFromName(ws[1])).fetch(new Request('https://dreidel/ws' + url.search, req));
   }
   if (path !== '/new' || req.method !== 'POST') return new Response('Not found', { status: 404 });
+  // the dreidel of Israel (פ) by default where the host is — the page says so; anything else in the body is ignored
+  let pe = false;
+  try { pe = (await req.json() as { pe?: unknown })?.pe === true; } catch {}
   const key = randomString(32, 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789');
   for (let i = 0; i < 8; i++) {
     const code = randomString(5, CODE_CHARS);
     const response = await env.DREIDEL.get(env.DREIDEL.idFromName(code)).fetch('https://dreidel/init', {
       method: 'POST',
-      body: JSON.stringify({ code, key }),
+      body: JSON.stringify({ code, key, pe }),
     });
     if (response.ok) return Response.json({ code, key });
     if (response.status !== 409) return new Response('Error', { status: 500 });

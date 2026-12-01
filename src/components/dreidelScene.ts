@@ -338,7 +338,9 @@ export function webglOk(): boolean {
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 const mod = (a: number) => ((a % TAU) + TAU) % TAU;
 
-export function createDreidelScene(container: HTMLElement, reduced: boolean): DreidelScene {
+/** `pe` — the dreidel of Israel: the side of ש shows פ (it plays the same). */
+export function createDreidelScene(container: HTMLElement, reduced: boolean, pe = false): DreidelScene {
+  const painted = (letter: SceneFace) => (pe && letter === 'ש' ? 'פ' : letter);
   const canvas = document.createElement('canvas');
   container.appendChild(canvas);
   const gl = (canvas.getContext('webgl', { antialias: true, alpha: true, powerPreference: 'high-performance' }) ||
@@ -372,13 +374,13 @@ export function createDreidelScene(container: HTMLElement, reduced: boolean): Dr
     mb.quad(...s.p, s.n);
     return mb.build(gl);
   });
-  const faceTex = FACES.map((f) => faceTexture(gl, f.letter));
+  const faceTex = FACES.map((f) => faceTexture(gl, painted(f.letter)));
   // the letter font may still be loading — draw the letters again when it is here
-  document.fonts?.load('bold 290px "Frank Ruhl Libre"', 'נגהש').then(() => {
+  document.fonts?.load('bold 290px "Frank Ruhl Libre"', 'נגהשפ').then(() => {
     if (disposed) return;
     FACES.forEach((f, i) => {
       gl.deleteTexture(faceTex[i]);
-      faceTex[i] = faceTexture(gl, f.letter);
+      faceTex[i] = faceTexture(gl, painted(f.letter));
     });
   }).catch(() => {});
 

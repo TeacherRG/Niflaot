@@ -71,11 +71,42 @@ for (let g = 0; g < 400; g++) {
   void advanceTurn;
 }
 
+// house rules: the start coins, the rounds; ש and פ play alike
+{
+  const { cleanSettings, shownFace, DREIDEL_DEFAULTS } = await import('../src/core/dreidelRules');
+  const r = room(3); r.start = 20; r.rounds = 3; startGame(r);
+  if (r.players.some((p) => p.coins !== 19) || r.pot !== 3) err('start coins: 20 each, one into the pot');
+  let k = 0;
+  while (r.phase === 'playing' && k < 1000) { spinTurn(r, r.players[r.turn].pid, face('נ'), 0); k++; }
+  if (r.ended !== 'rounds' || k !== 9) err(`3 rounds of 3 players — 9 spins (${k}, ${r.ended})`);
+  const c = cleanSettings({ start: 7, rounds: 99, pe: 'yes' });
+  if (c.start !== DREIDEL_DEFAULTS.start || c.rounds !== DREIDEL_DEFAULTS.rounds || c.pe !== false) err('cleanSettings lets a wrong value in');
+  if (JSON.stringify(cleanSettings({ start: 15, rounds: 10, pe: true })) !== '{"start":15,"rounds":10,"pe":true}') err('cleanSettings drops a right value');
+  if (shownFace('ש', true) !== 'פ' || shownFace('ש', false) !== 'ש' || shownFace('ג', true) !== 'ג') err('פ is shown only for ש on the dreidel of Israel');
+  const { dreidelReward } = await import('../src/core/dreidelRules');
+  if (dreidelReward(25, 20) !== 5 || dreidelReward(12, 15) !== 0) err('the reward counts the coins above the room\'s start');
+}
+// Hanukkah 5787: the first night — the evening of 4 December 2026, the eighth — of 11 December (Vienna)
+{
+  const { chanukahAt, nightOf } = await import('../src/core/chanukah');
+  const V = (iso: string) => chanukahAt(new Date(iso), 'Europe/Vienna', 48.21, 16.37);
+  const same = (a: unknown, b: unknown, what: string) => JSON.stringify(a) !== JSON.stringify(b) && err(`Hanukkah: ${what} — ${JSON.stringify(a)}, want ${JSON.stringify(b)}`);
+  same(nightOf('2026-12-05'), 1, '25 Kislev 5787 is night 1');
+  same(V('2026-12-01T10:00:00Z'), { kind: 'until', days: 3 }, '1 December');
+  same(V('2026-12-04T10:00:00Z'), { kind: 'tonight', n: 1 }, '4 December, morning');
+  same(V('2026-12-04T17:00:00Z'), { kind: 'now', n: 1 }, '4 December, evening');
+  same(V('2026-12-05T10:00:00Z'), { kind: 'tonight', n: 2 }, '5 December, morning');
+  same(V('2026-12-11T17:00:00Z'), { kind: 'now', n: 8 }, '11 December, evening');
+  same(V('2026-12-12T10:00:00Z'), { kind: 'day8' }, '12 December, morning');
+  same(V('2026-12-12T17:00:00Z'), null, '12 December, evening');
+  same(chanukahAt(new Date('2026-12-04T16:00:00Z'), 'Asia/Jerusalem', 31.78, 35.22), { kind: 'now', n: 1 }, 'Jerusalem, 18:00');
+}
+
 if (errors.length) {
   for (const e of errors) console.error('✗ ' + e);
   process.exit(1);
 }
-console.log('✓ Дрейдл: правила комнаты — старт, грани, очередь без игроков без монет, банк, монеты не теряются, каждая игра кончается');
+console.log('✓ Дрейдл: правила комнаты — старт, свои правила (монеты, круги, פ), ночи Хануки, грани, очередь без игроков без монет, банк, монеты не теряются, каждая игра кончается');
 
 // Pelecoin for the winnings: only coins above the start, at most DREIDEL_REWARD_MAX a game.
 {
