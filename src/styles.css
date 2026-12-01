@@ -4641,3 +4641,35 @@ html.rm-focus .rm-split:not(.solo) .rm-tools>:not(.rm-focus-btn){display:none}
 .gr-note{display:block;margin-top:4px;padding:4px 8px;border-inline-start:3px solid var(--gold-line);background:var(--gold-soft);border-radius:6px;font-size:12.5px;line-height:1.4}
 .gr-det{color:var(--ink)}
 @media (max-width:560px){.gr-table thead{display:none}.gr-table tr{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:6px 0;border-bottom:1px solid var(--line)}.gr-table td{border:0;padding:0}.gr-table td.gr-w{grid-row:span 2}}
+
+/* «Поделиться успехом» (#/account) */
+.share-success{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:10px 0 4px}
+.share-success .btn{font-size:16px;padding:10px 18px}
+.share-success-sub{font-size:13.5px;color:var(--muted)}
+
+/* the first visit: one button (Catalog.tsx, Welcome) */
+.welcome{max-width:620px;margin:0 auto;padding:12vh 16px 48px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;min-height:70svh}
+.welcome-k{margin:0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-deep);font-weight:700}
+.welcome h1{margin:0;font-family:var(--f-display);font-size:clamp(34px,7vw,52px);line-height:1.1}
+.welcome-lead{margin:0;font-size:18px;color:var(--muted);max-width:30em}
+.welcome-go{font-size:22px;padding:18px 36px;border-radius:999px;margin-top:10px;box-shadow:0 10px 28px rgba(20,26,51,.22)}
+.welcome-time{margin:0;font-size:14px;color:var(--muted)}
+.welcome-all{margin-top:22px;background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;font-size:14px;cursor:pointer}
+
+/* «Установить» right after the first thing learnt (InstallNudge.tsx) */
+.install-nudge{position:fixed;inset-inline:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:62;max-width:440px;margin-inline:auto;padding:18px 20px 16px;border-radius:18px;background:var(--night);color:#fff;box-shadow:0 14px 40px rgba(10,16,40,.35);animation:coin-pop 0s}
+html.tabbed .install-nudge{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+.install-nudge h2{margin:0 0 6px;font-size:19px;color:#FFD86B}
+.install-nudge p{margin:0 0 12px;font-size:15px;line-height:1.4;color:#E6E9F3}
+.install-nudge-btns{display:flex;flex-wrap:wrap;gap:8px}
+.install-nudge-btns .btn.ghost{color:#fff;border-color:rgba(255,255,255,.5);background:transparent}
+.install-nudge-x{position:absolute;top:6px;inset-inline-end:10px;background:none;border:0;color:#fff;font-size:24px;cursor:pointer;opacity:.7}
+
+/* «3 слова недели» — a vertical card for social networks (ShareWords.tsx) */
+.share-words{margin:14px 0 4px;padding:14px 16px;border:1px solid var(--line-soft,#e5e1d6);border-radius:16px;background:var(--plain,#fff)}
+.share-words-k{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-deep)}
+.share-words ul{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:4px}
+.share-words li{font-size:16px}
+.share-words li .he{font-size:22px;font-weight:700}
+.share-words-btns{display:flex;flex-wrap:wrap;gap:8px}
+.share-words-note{margin:8px 0 0;font-size:13.5px;color:var(--muted)}

@@ -12,6 +12,7 @@ import { useCertificates } from './AcademyPage';
 import { HEMSHECH, allPassages, hsIsDone, passageDate, useHsDone } from '../core/hemshech';
 import { knownCount, loadDict, textCoverage, useWordStore, type Dict } from '../core/words';
 import { HabitCard } from './HabitCard';
+import { ShareSuccess } from './ShareSuccess';
 
 type Lang = 'ru' | 'en' | 'de';
 const langOf = (locale: string): Lang => (locale === 'en' || locale === 'de' ? locale : 'ru');
@@ -224,6 +225,7 @@ export function BookProgress() {
     <section className="acc-card bp">
       <h2>📚 {t('bp.title')}</h2>
       <HabitCard account />
+      <ShareSuccess certs={doneBooks.length + doneTorah.length + doneHs.length + doneWords.length} books={doneBooks.length} />
       {adults && (
         <p className="bp-total">
           {t('bp.totalBooks', { n: booksRead, total: booksAll })} · {t('bp.total', { n: passages, total: cycle.length * 2 })}

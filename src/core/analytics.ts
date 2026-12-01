@@ -84,6 +84,10 @@ const EVENT_TITLES: Record<string, string> = {
   streak_7: 'Серия 7 дней',
   notification_click: 'Нажатие на уведомление',
   share: 'Поделились',
+  install_nudge: 'Установить — после первого дела',
+  start_cta: 'Начать урок дня (первый заход)',
+  share_success: 'Поделиться успехом',
+  share_words: 'Поделиться: 3 слова недели',
 };
 const EVENTS_KEY = 'niflaot:gc-events';
 const queue: string[] = [];

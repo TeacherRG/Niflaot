@@ -602,13 +602,14 @@ export function AccountPage() {
           {u && <p>{u.email}</p>}
         </header>
         <main>
+          {/* progress first — it is what people open the account for (owner, 01.12.2026) — with «Поделиться успехом» */}
+          <BookProgress />
           <ModeCard />
           <section className="acc-card">
             <h2>🔔 {t('push.title')}</h2>
             <DailyReminder sheet />
           </section>
           <Subscribe />
-          <BookProgress />
           <NotesCard />
           {!token && mail === false && (
             <section className="acc-card">

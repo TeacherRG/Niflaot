@@ -1,3 +1,4 @@
+import { ShareWords } from './ShareWords';
 import { useEffect, useMemo, useState } from 'react';
 import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
@@ -123,6 +124,7 @@ export function WordsPage({ focus }: { focus?: string }) {
             </span>
           </h1>
           <p className="ws-lead">{t('words.mineLead')}</p>
+          {!focusWord && <ShareWords />}
         </header>
 
         {!focusWord && (
