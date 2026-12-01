@@ -242,6 +242,11 @@ function GameBoard({ view, me, onSpin, onSettled, solo }: { view: DreidelView; m
               {t('dr.challenge')}
             </a>
           )}
+          <div className="dreidel-learn">
+            <b>{t('dr.chanukah')}{ui !== 'he' && <> <span className="he" lang="he">חנוכה שמח</span></>}</b>
+            <span>{t('dr.learnP')}</span>
+            <a className="btn dreidel-primary" href="#/turim">{t('dr.learnTurim')}</a>
+          </div>
         </div>
       )}
       <PlayerCoins view={shown} spinning={spinning} />

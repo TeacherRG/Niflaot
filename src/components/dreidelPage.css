@@ -39,3 +39,4 @@
 @media(prefers-reduced-motion:reduce){.dreidel-pot-n,.dreidel-result,.dreidel-final{animation:none}}
 @media(max-width:520px){.dreidel-pot-pile{width:52px;height:33px}.dreidel-pot{padding:6px 12px 6px 8px}.dreidel-pot-n{font-size:26px}.dreidel-result>strong{font-size:36px}.dreidel-coins{grid-template-columns:1fr 1fr}.dreidel-coins li{padding:8px 10px;font-size:15px}}
 .dreidel-coins li{gap:8px;align-items:center}.dreidel-coins li>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dreidel-coins li>b{white-space:nowrap}
+.dreidel-learn{width:100%;box-sizing:border-box;display:grid;justify-items:center;gap:6px;margin-top:8px;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px dashed var(--gold)}.dreidel-learn b{font-size:18px;color:var(--gold-deep)}.dreidel-learn>span{color:var(--muted);line-height:1.5}.dreidel-learn .he{font-family:'Frank Ruhl Libre',serif;font-weight:700}
