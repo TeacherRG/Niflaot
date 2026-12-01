@@ -42,7 +42,7 @@ export type DreidelView = {
   count: number;
   pot: number;
   turnName: string | null;
-  last: { id: number; name: string; face: 'נ' | 'ג' | 'ה' | 'ש'; delta: number; at: number } | null;
+  last: { id: number; name: string; face: 'נ' | 'ג' | 'ה' | 'ש'; delta: number; at: number; ante?: 'round' | 'empty' } | null;
   now: number;
   me: { name: string; coins: number; canSpin: boolean } | null;
 };

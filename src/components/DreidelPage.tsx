@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
 import { useAccount } from '../core/account';
 import { refreshWallet } from '../core/coins';
+import { celebrate } from '../core/fx';
+import { routeLink } from '../core/site';
 import { TopBar } from './TopBar';
 import { Colophon } from './Colophon';
 import { QrCode } from './QrCode';
@@ -161,42 +163,100 @@ function PlayerList({ view }: { view: DreidelView }) {
   return <ul className="dreidel-player-list">{view.players.map((p, i) => <li key={p.name + '-' + i}><span>{p.name}</span></li>)}</ul>;
 }
 
-function GameBoard({ view, me, onSpin, onSettled }: { view: DreidelView; me?: boolean; onSpin?: () => void; onSettled?: () => void }) {
-  const { t } = useI18n();
+const FACE_KEY = { 'נ': 'dr.f.nun', 'ג': 'dr.f.gimel', 'ה': 'dr.f.hei', 'ש': 'dr.f.shin' } as const;
+
+/**
+ * The game table: the pot on it (big, always next to the dreidel), the dreidel, the result of the last spin, «Крутить», the players.
+ * While the dreidel spins the board still shows the state before the spin — the letter, the pot and the coins change only when it lands.
+ */
+function GameBoard({ view, me, onSpin, onSettled, solo }: { view: DreidelView; me?: boolean; onSpin?: () => void; onSettled?: () => void; solo?: boolean }) {
+  const { t, ui } = useI18n();
+  const [shown, setShown] = useState(view);
   const [spinning, setSpinning] = useState(false);
-  const lastSeen = useRef<number | null>(null);
+  const latest = useRef(view);
+  latest.current = view;
+  const animating = useRef<number | null>(null);
   useEffect(() => {
     const id = view.last?.id ?? 0;
-    if (lastSeen.current === null) { lastSeen.current = id; return; }
-    if (id !== lastSeen.current) { lastSeen.current = id; setSpinning(true); }
-  }, [view.last?.id]);
-  const last = view.last;
-  const rich = view.players.filter((p) => p.coins > 0);
-  const winner = view.phase === 'final' && rich.length === 1 ? rich[0].name : null;
+    if (animating.current === null) { animating.current = id; setShown(view); return; }
+    if (spinning) return;
+    if (id !== animating.current) { animating.current = id; setSpinning(true); return; }
+    setShown(view);
+  }, [view]);
+  const landed = () => {
+    setSpinning(false);
+    const next = latest.current;
+    setShown(next);
+    onSettled?.();
+    if (next.phase === 'final') celebrate('big');
+    else if (next.last && next.last.delta > 0 && next.me && next.last.name === next.me.name) celebrate('small');
+  };
+  const face = spinning ? view.last?.face : shown.last?.face;
+  const last = shown.last;
+  const rich = shown.players.filter((p) => p.coins > 0);
+  const winner = shown.phase === 'final' && rich.length === 1 ? rich[0].name : null;
+  const myTurn = !!me && !!view.me?.canSpin && !spinning;
+  const potDelta = last && !spinning && !last.ante ? -last.delta : 0;
   return (
     <section className="dreidel-game">
-      <div className="dreidel-score">
-        <span>{t('dr.pot')} <b>{view.pot}</b></span>
-        {view.phase === 'playing' && <span>{t('dr.turn')} <b>{view.turnName ?? '—'}</b></span>}
+      <div className="dreidel-table">
+        <div className="dreidel-pot" aria-live="polite">
+          <span className="dreidel-pot-coins" aria-hidden="true">{'🪙'.repeat(Math.min(3, Math.max(1, Math.ceil(shown.pot / 4))))}</span>
+          <span className="dreidel-pot-label">{t('dr.pot')}</span>
+          <b key={shown.pot} className="dreidel-pot-n">{shown.pot}</b>
+        </div>
+        {shown.phase === 'playing' && (
+          <div className="dreidel-turn"><span>{t('dr.turn')}</span> <b>{(spinning ? view.last?.name : shown.turnName) ?? '—'}</b></div>
+        )}
+        <Dreidel3D face={face} spinning={spinning} onSpinEnd={landed} />
       </div>
-      <Dreidel3D face={last?.face} spinning={spinning} onSpinEnd={() => { setSpinning(false); onSettled?.(); }} />
-      {last && !spinning && (
-        <p className="dreidel-last">
-          <b>{last.name}</b>: {t('dr.rolled')} <strong className="he">{last.face}</strong> · {last.delta > 0 ? '+' + last.delta : last.delta}
-        </p>
+      {me && shown.phase === 'playing' && (
+        myTurn
+          ? <button className="btn dreidel-primary dreidel-spin" onClick={onSpin}>{t('dr.spin')}</button>
+          : <p className="dreidel-wait">{spinning ? t('dr.spinning') : t('dr.waitTurn', { name: shown.turnName ?? '—' })}</p>
       )}
-      <PlayerCoins view={view} />
-      {me && view.me?.canSpin && <button className="btn dreidel-primary dreidel-spin" disabled={spinning} onClick={onSpin}>{t('dr.spin')}</button>}
-      {me && !view.me?.canSpin && view.phase === 'playing' && <p className="dreidel-muted">{t('dr.waitTurn', { name: view.turnName ?? '—' })}</p>}
-      {view.phase === 'final' && <h2 className="dreidel-finished">{t('dr.finished')}{winner && <> · {t('dr.winner', { name: winner })}</>}</h2>}
+      {last && !spinning && (
+        <div className={'dreidel-result' + (last.delta > 0 ? ' win' : last.delta < 0 ? ' lose' : '')} key={last.id}>
+          <strong className="he" lang="he">{last.face}</strong>
+          <div>
+            <b>{t(FACE_KEY[last.face])}</b>
+            <span>{last.name}: {last.delta > 0 ? '+' + last.delta : last.delta === 0 ? '±0' : last.delta} 🪙{potDelta ? ` · ${t('dr.pot')} ${potDelta > 0 ? '+' : ''}${potDelta}` : ''}</span>
+            {last.ante && <span className="dreidel-ante">{t(last.ante === 'round' ? 'dr.anteRound' : 'dr.anteEmpty')}</span>}
+          </div>
+        </div>
+      )}
+      {shown.phase === 'final' && (
+        <div className="dreidel-final">
+          <span aria-hidden="true">🏆</span>
+          <h2>{t('dr.finished')}</h2>
+          {winner && <p>{t('dr.winner', { name: winner })}</p>}
+          {solo && (
+            <a className="btn dreidel-whatsapp" target="_blank" rel="noopener noreferrer"
+              href={'https://wa.me/?text=' + encodeURIComponent(t('dr.challengeMsg', { link: routeLink('dreidel', 'wa', ui) }))}>
+              {t('dr.challenge')}
+            </a>
+          )}
+        </div>
+      )}
+      <PlayerCoins view={shown} spinning={spinning} />
     </section>
   );
 }
 
-function PlayerCoins({ view }: { view: DreidelView }) {
+function PlayerCoins({ view, spinning }: { view: DreidelView; spinning?: boolean }) {
+  const { t } = useI18n();
   return (
     <ul className="dreidel-coins">
-      {view.players.map((p, i) => <li key={p.name + '-' + i} className={p.coins > 0 ? undefined : 'out'}><span>{p.name}</span><b>{p.coins} 🪙</b></li>)}
+      {view.players.map((p, i) => {
+        const turn = !spinning && view.phase === 'playing' && p.name === view.turnName;
+        const mine = view.me?.name === p.name;
+        return (
+          <li key={p.name + '-' + i} className={[p.coins > 0 ? '' : 'out', turn ? 'turn' : '', mine ? 'mine' : ''].filter(Boolean).join(' ') || undefined}>
+            <span>{turn && <i aria-hidden="true">▶ </i>}{p.name}{mine && p.name !== t('dr.you') && <small> · {t('dr.you')}</small>}</span>
+            <b>{p.coins} 🪙</b>
+          </li>
+        );
+      })}
     </ul>
   );
 }
@@ -266,7 +326,6 @@ function DreidelPlayer({ code, seat, onSeat }: { code: string; seat?: boolean; o
   const board = (
     <>
       <GameBoard view={view} me onSpin={() => send({ t: 'spin' })} />
-      <p className="dreidel-muted">{t('dr.myCoins', { n: view.me.coins })}</p>
     </>
   );
   if (seat) return <><Status status={status} error={error} />{board}</>;
@@ -348,8 +407,8 @@ function DreidelSolo() {
   return (
     <div className="dreidel-room">
       <h1>{t('dr.soloH')}</h1>
-      <GameBoard view={view} me onSpin={() => spin('me')} onSettled={settled} />
-      <p className="dreidel-muted">{t('dr.myCoins', { n: meNow.coins })} · {t('dr.soloCoins')}</p>
+      <GameBoard view={view} me solo onSpin={() => spin('me')} onSettled={settled} />
+      <p className="dreidel-muted">{t('dr.soloCoins')}</p>
       <div className="dreidel-host-actions">
         {room.phase === 'final' && <button className="btn dreidel-primary" onClick={play}>{t('dr.again')}</button>}
         <button className="btn" onClick={() => setRoom(null)}>{t('dr.newGame')}</button>

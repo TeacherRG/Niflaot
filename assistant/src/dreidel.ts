@@ -35,7 +35,7 @@ function publicView(room: Room, now: number, pid?: string) {
     count: room.players.length,
     pot: room.pot,
     turnName: current?.name ?? null,
-    last: room.last ? { id: room.last.id, name: room.last.name, face: room.last.face, delta: room.last.delta, at: room.last.at } : null,
+    last: room.last ? { id: room.last.id, name: room.last.name, face: room.last.face, delta: room.last.delta, at: room.last.at, ante: room.last.ante } : null,
     now,
     me: me ? { name: me.name, coins: me.coins, canSpin: room.phase === 'playing' && current?.pid === me.pid } : null,
   };
