@@ -86,3 +86,9 @@
 .dreidel-remove{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:inherit;font-size:20px;cursor:pointer}
 .dreidel-pass{margin:4px 0 0;text-align:center;font-weight:700;color:var(--tchelet-deep)}
 .dreidel-stack{display:grid;gap:10px}.dreidel-stack .btn{width:100%;text-align:center}
+/* send the link anywhere: share sheet, WhatsApp, Telegram, SMS, e-mail, copy */
+.dreidel-share{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px 0}
+.dreidel-share .btn{min-height:42px;padding-inline:14px;text-decoration:none}
+.dreidel-telegram{background:#2A8BC9;color:#fff;border-color:#2A8BC9}
+.dreidel-challenge{display:grid;gap:6px;justify-items:center;margin:8px 0}
+.dreidel-hint .dreidel-share{margin:12px 0}

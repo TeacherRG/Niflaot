@@ -4,7 +4,8 @@ import { UI_LOCALES, type UiLocale } from '../i18n/config';
 import { useAccount } from '../core/account';
 import { announceCoins, refreshWallet, useGame } from '../core/coins';
 import { celebrate } from '../core/fx';
-import { routeLink, SITE_HOST } from '../core/site';
+import { routeLink, SITE_HOST, type Ref } from '../core/site';
+import { track } from '../core/analytics';
 import { TopBar } from './TopBar';
 import { Sheet } from './ui';
 import { Colophon } from './Colophon';
@@ -86,7 +87,7 @@ export function DreidelPage({ code, host }: { code?: string; host?: boolean }) {
  * A pop-up hint: what to do now and why the button did not work (no name, no friends yet, a wrong code…).
  * `then` runs after «Понятно» — e.g. puts the cursor into the name field; `action` — one more button (invite, confirm).
  */
-type Hint = { title: string; body: string; action?: { label: string; href?: string; onClick?: () => void }; then?: () => void };
+type Hint = { title: string; body: string; action?: { label: string; href?: string; onClick?: () => void }; share?: string; then?: () => void };
 function useHint() {
   const [hint, setHint] = useState<Hint | null>(null);
   return [setHint, <HintDialog key="hint" hint={hint} onClose={() => setHint(null)} />] as const;
@@ -99,6 +100,7 @@ function HintDialog({ hint, onClose }: { hint: Hint | null; onClose: () => void 
       {hint && (
         <div className="dreidel-hint">
           <p>{hint.body}</p>
+          {hint.share && <ShareRow link={roomLink(hint.share)} message={(l) => t('dr.inviteMsg', { link: l })} />}
           <div className="dreidel-hint-btns">
             {hint.action && (hint.action.href
               ? <a className="btn dreidel-whatsapp" href={hint.action.href} target="_blank" rel="noopener noreferrer" onClick={onClose}>{hint.action.label}</a>
@@ -117,9 +119,6 @@ const focusName = (scope = '') => () => {
   input?.scrollIntoView({ block: 'center', behavior: 'smooth' });
   input?.focus();
 };
-
-const inviteHref = (t: ReturnType<typeof useI18n>['t'], code: string) =>
-  'https://wa.me/?text=' + encodeURIComponent(t('dr.inviteMsg', { link: location.origin + location.pathname + '#/dreidel/' + code }));
 
 function DreidelHome() {
   const { t } = useI18n();
@@ -185,21 +184,49 @@ function Status({ status, error }: { status: string; error?: string }) {
   return <p className="dreidel-error">{t(keys[error as keyof typeof keys] ?? 'dr.needName')}</p>;
 }
 
-function Invite({ code }: { code: string }) {
+/**
+ * Send a link anywhere, not only to WhatsApp: the phone's own share sheet (where the browser has one), WhatsApp, Telegram, SMS,
+ * e-mail and «Скопировать ссылку». `link(ref)` — the address marked with the channel; `message(link)` — the text with the link in it.
+ */
+function ShareRow({ link, message }: { link: (ref: Ref) => string; message: (link: string) => string }) {
   const { t } = useI18n();
   const [copied, setCopied] = useState(false);
-  const link = location.origin + location.pathname + '#/dreidel/' + code;
-  const message = t('dr.inviteMsg', { link });
+  const native = typeof navigator !== 'undefined' && 'share' in navigator;
+  const text = (ref: Ref) => message(link(ref));
+  // Telegram takes the link apart from the text
+  const bare = (ref: Ref) => text(ref).replace(link(ref), '').replace(/\s+([.,:;!?])/g, '$1').trim();
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(link('copy')); setCopied(true); track('share'); setTimeout(() => setCopied(false), 1800); }
+    catch { window.prompt(t('share.copy'), link('copy')); }
+  };
+  const go = () => track('share');
+  return (
+    <div className="dreidel-share" role="group" aria-label={t('share.btn')}>
+      {native && (
+        <button type="button" className="btn dreidel-primary" onClick={() => { go(); navigator.share({ text: bare('share'), url: link('share') }).catch(() => {}); }}>{t('share.more')}</button>
+      )}
+      <a className="btn dreidel-whatsapp" href={'https://wa.me/?text=' + encodeURIComponent(text('wa'))} target="_blank" rel="noopener noreferrer" onClick={go}>WhatsApp</a>
+      <a className="btn dreidel-telegram" href={`https://t.me/share/url?url=${encodeURIComponent(link('tg'))}&text=${encodeURIComponent(bare('tg'))}`} target="_blank" rel="noopener noreferrer" onClick={go}>Telegram</a>
+      <a className="btn" href={'sms:?&body=' + encodeURIComponent(text('sms'))} onClick={go}>SMS</a>
+      <a className="btn" href={`mailto:?subject=${encodeURIComponent(t('dr.title'))}&body=${encodeURIComponent(text('mail'))}`} onClick={go}>{t('share.mail')}</a>
+      <button type="button" className="btn" onClick={copy}>{t(copied ? 'share.copied' : 'share.copy')}</button>
+    </div>
+  );
+}
+
+/** The room's address for a friend: no `?lang` — it opens in the friend's own language. */
+const roomLink = (code: string) => (ref: Ref) => `${location.origin}${location.pathname}?ref=${ref}#/dreidel/${code}`;
+
+function Invite({ code }: { code: string }) {
+  const { t } = useI18n();
+  const link = roomLink(code);
   return (
     <div className="dreidel-invite">
-      <QrCode value={link} size={168} title={t('dr.qr')} />
+      <QrCode value={link('qr')} size={168} title={t('dr.qr')} />
       <div>
         <b>{t('dr.codeLabel')}</b>
         <strong className="dreidel-code">{code}</strong>
-        <a className="btn dreidel-whatsapp" href={'https://wa.me/?text=' + encodeURIComponent(message)} target="_blank" rel="noopener noreferrer">{t('dr.inviteWa')}</a>
-        <button className="dreidel-copy" onClick={() => { void navigator.clipboard?.writeText(link).then(() => setCopied(true)); }}>
-          {copied ? t('dr.copied') : t('dr.copy')}
-        </button>
+        <ShareRow link={link} message={(l) => t('dr.inviteMsg', { link: l })} />
       </div>
     </div>
   );
@@ -223,7 +250,7 @@ function DreidelHost({ code }: { code: string }) {
   const start = () => {
     if (!view) return;
     if (!seated) hint({ title: t('dr.h.nameT'), body: t('dr.h.hostName'), then: focusName('.dreidel-seat') });
-    else if (view.count < 2) hint({ title: t('dr.h.friendsT'), body: t('dr.h.friends'), action: { label: t('dr.inviteWa'), href: inviteHref(t, code) } });
+    else if (view.count < 2) hint({ title: t('dr.h.friendsT'), body: t('dr.h.friends'), share: code });
     else send({ t: 'start' });
   };
   const end = () => hint({ title: t('dr.h.endT'), body: t('dr.h.end'), action: { label: t('dr.end'), onClick: () => send({ t: 'end' }) } });
@@ -443,10 +470,10 @@ function GameBoard({ view, me, onSpin, onSettled, offline }: { view: DreidelView
           {!solo && me && <p className="dreidel-muted">{t('dr.againWait')}</p>}
           {winner && me && (local || winner === shown.me?.name) && <ShareWin />}
           {solo && (
-            <a className="btn dreidel-whatsapp" target="_blank" rel="noopener noreferrer"
-              href={'https://wa.me/?text=' + encodeURIComponent(t('dr.challengeMsg', { link: routeLink('dreidel', 'wa', ui) }))}>
-              {t('dr.challenge')}
-            </a>
+            <div className="dreidel-challenge">
+              <b>{t('dr.challenge')}</b>
+              <ShareRow link={(ref) => routeLink('dreidel', ref)} message={(l) => t('dr.challengeMsg', { link: l })} />
+            </div>
           )}
           <div className="dreidel-learn">
             <b>{t('dr.chanukah')}{ui !== 'he' && <> <span className="he" lang="he">חנוכה שמח</span></>}</b>
