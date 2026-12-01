@@ -652,6 +652,8 @@ const ru = {
   'home.riddle': "загадка {n} из {total}",
   'home.week': "Глава недели",
   'home.todayParsha': "Сегодня",
+  'home.tehillimT': "Теґилим",
+  'home.siddurT': "Сидур",
   'home.readingK': "Чтение",
   'home.gematria': "Гематрии",
   'home.tickerChoose': "Что показывать в ленте",

@@ -630,6 +630,8 @@ const he: Partial<Messages> = {
   'home.riddle': "חידה {n} מתוך {total}",
   'home.week': "פרשת השבוע",
   'home.todayParsha': "היום",
+  'home.tehillimT': "תהילים",
+  'home.siddurT': "סידור",
   'home.readingK': "קריאה",
   'home.gematria': "גימטריה",
   'home.tickerChoose': "מה רץ ברצועה",

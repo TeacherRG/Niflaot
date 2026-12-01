@@ -643,6 +643,8 @@ const de: Messages = {
   'home.riddle': "Rätsel {n} von {total}",
   'home.week': "Wochenabschnitt",
   'home.todayParsha': "Heute",
+  'home.tehillimT': "Tehillim",
+  'home.siddurT': "Siddur",
   'home.readingK': "Lesen",
   'home.gematria': "Gematria",
   'home.tickerChoose': "Was im Band läuft",

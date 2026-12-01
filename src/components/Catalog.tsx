@@ -143,7 +143,7 @@ function TableTile() {
  * It all fits one screen, with no scrolling (owner).
  */
 function AdultsHome() {
-  const { t, locale } = useI18n();
+  const { t, locale, ui } = useI18n();
   useEffect(() => {
     document.title = `${t('home.adultsH1')} · ${t('app.title')}`;
   }, [t]);
@@ -164,11 +164,17 @@ function AdultsHome() {
               <span className="a-tile-he he">{week.he}</span>
             </a>
           )}
-          <a className="a-tile a-reading" href="#/reading">
-            <span className="a-tile-k">{t('home.readingK')}</span>
-            <span className="a-tile-t">{t('reading.h1')}</span>
-            <span className="a-tile-he he">תְּהִלִּים</span>
-          </a>
+          {/* «Святое чтение»: Теґилим — вся плитка, сидур — своей кнопкой (владелец, 01.12.2026) */}
+          <div className="a-tile a-reading">
+            <span className="a-tile-k">{t('reading.title')}</span>
+            <a className="a-tile-main" href="#/reading">
+              <span className="a-tile-t">{t('home.tehillimT')}</span>
+            </a>
+            {ui !== 'he' && <span className="a-tile-he he">תְּהִלִּים</span>}
+            <a className="a-tile-sub" href="#/reading/siddur/shacharit">
+              {t('home.siddurT')}{ui !== 'he' && <> <span className="he">סִדּוּר</span></>}
+            </a>
+          </div>
           {/* «Мои курсы» — half the tile, «Игры» (Zip, «Лоскуты гематрии») next to it (owner, 02.11 and 09.11.2026) */}
           <div className="a-pair">
             <CoursesCard simple />
