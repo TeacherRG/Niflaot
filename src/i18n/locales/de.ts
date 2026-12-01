@@ -508,6 +508,7 @@ const de: Messages = {
   'reading.soH': "Darum – fließend lesen.",
   'reading.so': "Wir laden dich ein, die Mizwa, Tehillim zu lesen, mit Eifer zu erfüllen: Die Aufnahme führt dich durch den Text, die Markierung zeigt das Wort, und du kannst die Geschwindigkeit bis 3,5× erhöhen – dann dauert der Abschnitt des Tages nur ein paar Minuten und das ganze Buch 102 Minuten.",
   'reading.view': "Leseeinstellungen",
+  'reading.sumGloss': "Übersetzung:",
   'reading.help': "Hilfe beim Lesen",
   'reading.mode.both.d': "die Aufnahme liest, das Wort leuchtet auf",
   'reading.mode.voice.d': "nur die Aufnahme, ohne Markierung",

@@ -81,8 +81,10 @@ export function ReadingSettings({
             {' · '}
             {audio && <>{t(`reading.mode.${view.play}`)} · </>}
             {translit ? t(`reading.tr.${view.tr}`) : t('reading.tr.he')}
-            {layout && view.glossLang !== 'none' && <> · {view.glossLang === 'de' ? 'Deutsch' : 'Українська'}</>}
-            {translit && view.tr !== 'he' && <> · {t(`reading.pron.${view.pron}`)}{view.trLang === 'uk' && ui !== 'uk' && ' · UA'}</>}
+            {/* язык транслита — сразу при нём, перевод — с подписью: «Транслит и иврит (UA) · Перевод: Українська» */}
+            {translit && view.tr !== 'he' && view.trLang === 'uk' && ui !== 'uk' && ' (UA)'}
+            {layout && view.glossLang !== 'none' && <> · {t('reading.sumGloss')} {view.glossLang === 'de' ? 'Deutsch' : 'Українська'}</>}
+            {translit && view.tr !== 'he' && <> · {t(`reading.pron.${view.pron}`)}</>}
             {` · ${Math.round(sizeScale(view.size) * 100)} %`}
           </small>
         </span>
@@ -204,4 +206,3 @@ export function ReadingSettings({
     </div>
   );
 }
-
