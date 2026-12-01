@@ -1,192 +1,222 @@
-import { useEffect } from 'react';
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import { useI18n, uiLang } from '../i18n';
 import { TopBar } from './TopBar';
 import { Colophon } from './Colophon';
-import './TanyaPage.css';
+import { AddCourse } from './AddCourse';
+import { civilDate, jewishDate } from '../core/hebrewDate';
+import { localToday } from '../core/tanakh';
+import { setOtherPage } from '../core/assistant';
+import { addDays, heNum, slideSrc, type Slide } from '../core/rambam';
+import { loadTanyaSlides, loadTanyaText, portionsOn, useTanyaDone, type TanyaText } from '../core/tanya';
+import { useFocus, useSlideSync } from './slideSync';
+
+const weekday = (iso: string, locale: string) => {
+  const w = new Intl.DateTimeFormat(uiLang(locale), { weekday: 'long', timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`));
+  return w.charAt(0).toUpperCase() + w.slice(1);
+};
+const shortDate = (iso: string, locale: string) =>
+  new Intl.DateTimeFormat(uiLang(locale), { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`));
+
+/** the text keeps only <b> (scripts/fetch-tanya.py) — shown without innerHTML */
+function Bold({ html }: { html: string }) {
+  const out: ReactNode[] = [];
+  html.split(/(<b>.*?<\/b>)/).forEach((p, i) => {
+    if (!p) return;
+    const m = /^<b>(.*)<\/b>$/.exec(p);
+    out.push(m ? <b key={i}>{m[1]}</b> : p.replace(/<[^>]*>/g, ''));
+  });
+  return <>{out}</>;
+}
 
 /**
- * Tanya, Kuntres Acharon, chapter 6 — study chapter prepared strictly from the
- * supplied Hebrew passage and its Russian translation/explanatory notes.
+ * `#/tanya[/<date>]` — «Тания — урок в день» (src/core/tanya.ts): the portion of the day of Chitas (from 19 Kislev; the Kehot
+ * division into days), the Hebrew text on the right and the project's slides on the left — the layout and the two-way following
+ * of «Мишне Тора — глава в день» (slideSync). A day without slides — the text alone. Slides — in Russian only for now.
  */
-const sections = [
-  {
-    title: '1. Почему Давид назвал слова Торы песнями?',
-    body: [
-      'Давид восхищался величием Торы: даже мельчайшая подробность её законов имеет значение для всех миров. Ничто в Торе не случайно; точность её слов и деталей связана с самим устройством творения. Поэтому он сказал: «Песнями были для меня законы Твои».',
-      'Но именно здесь обнаруживается тонкость. Давид описал Тору через её значение для миров — через то, что миры зависят от неё и получают через неё жизненность. Алтер Ребе объясняет: такое восхищение относится к внешнему аспекту глубины Б-жественной мысли, а не к самой её внутренней сущности.',
-      'Это не означает, что Тора не важна для существования мира. Напротив, её значение неизмеримо. Но если говорить только о том, как Тора поддерживает мир, мы описываем лишь одну сторону её величия — ту, которая обращена к творению.'
-    ],
-    quote: '«Песнями назвал ты их?!»',
-    meaning: 'Вопрос Всевышнего указывает на ограниченность такого взгляда: Тора несравнимо глубже той роли, которую она выполняет по отношению к мирам.'
-  },
-  {
-    title: '2. «Ахораим» и «пнимиют»: внешнее и внутреннее',
-    body: [
-      'Чтобы раскрыть эту мысль, глава вводит два понятия. «Ахораим» буквально означает «задняя сторона» или «обратная сторона». «Пнимиют» означает внутреннюю сущность. Это не две разные Торы, а два аспекта одной Б-жественной мудрости.',
-      'Внешний аспект можно представить как обращённую к человеку сторону глубокого замысла: она позволяет понять, как Тора связана с миром, его законами и жизнью людей. Внутренний аспект — это сама глубина замысла, не сводимая к пользе, которую получает творение.',
-      'В тексте приводится изречение мудрецов: «Тора — новлот хохма шель маала». Слово «новлот» объясняется образом плодов, упавших с дерева. Это образ внешнего проявления высшей мудрости: перед нами уже не вся полнота того, что заключено в самом источнике, а то, что оказалось доступно и проявилось.',
-      'Поэтому сравнение не умаляет Тору. Оно учит не путать раскрытый аспект с самой глубиной источника. Даже величайшее, что мы способны увидеть и оценить, не обязательно исчерпывает внутреннее содержание.'
-    ],
-    quote: '«Тора — плод высшей мудрости» (новлот хохма шель маала).',
-    meaning: 'Тора, рассматриваемая со стороны её связи с мирами, раскрывает внешний аспект высшей мудрости. Внутренняя глубина не исчерпывается этим раскрытием.'
-  },
-  {
-    title: '3. Внутренняя Тора и единство с Эйн Соф',
-    body: [
-      'Далее глава переходит от внешнего к внутреннему. Внутренние аспекты глубины — пнимиют а-Тора — абсолютно едины со светом Эйн Соф, облачённым в них. Эйн Соф — Бесконечный Всевышний; речь идёт не просто о том, что Тора передаёт сведения о Нём, а о совершенном единстве внутренней Торы с Б-жественным светом.',
-      'По отношению к Эйн Соф все миры — абсолютное ничто. В молитве сказано: «Ты — Тот же до сотворения мира и после сотворения мира». Сотворение мира не вносит изменения во Всевышнего: до творения и после него Он остаётся неизменным.',
-      'Отсюда следует важный вывод. Нельзя описывать внутреннюю Тору только как источник жизненной энергии миров. Миры имеют значение в рамках раскрытия внешнего аспекта Торы, но перед внутренней сущностью, единой с Эйн Соф, они не обладают самостоятельной реальностью, с которой можно было бы сравнить её величие.',
-      'Именно поэтому слова Давида о том, что Тора подобна песням благодаря своей роли для миров, не выражают полноту её внутреннего достоинства.'
-    ],
-    quote: '«Ты — Тот же до того, как был сотворён мир, и после того, как был сотворён мир».',
-    meaning: 'Творение не меняет Всевышнего. Внутренняя Тора едина с Б-жественным светом, для которого миры не являются мерой величия.'
-  },
-  {
-    title: '4. Чьё наслаждение — внутренняя Тора?',
-    body: [
-      'Внешняя сторона Торы связана с жизнью миров и человека. Но пнимиют а-Тора не является наслаждением человека в том же смысле. Глава говорит о ней как о радости и наслаждении Самого Всевышнего, Который, образно говоря, наслаждается ею.',
-      'В книге Йова сказано: «Б-г понял путь её и знает место её». Только Б-гу ведомы путь, место и достоинство этой внутренней мудрости. Его знание здесь описывается как знание о Самом Себе.',
-      'Для всех живущих эта глубина скрыта. Слова «Скрыта она от глаз всего живого» и «Лика Моего не дано видеть» указывают в объяснении главы на недоступность внутреннего аспекта. Человек может изучать Тору, постигать её раскрытые смыслы и приближаться к ней, но не должен считать, что этим исчерпал её сокровенную сущность.'
-    ],
-    quote: '«Скрыта она от глаз всего живого».',
-    meaning: 'Внутренняя глубина Торы не становится обычным человеческим предметом наблюдения. Её сокровенное достоинство ведомо Всевышнему.'
-  },
-  {
-    title: '5. «Эцло» и «лефанав»: два выражения о Торе',
-    body: [
-      'Алтер Ребе обращает внимание на точные слова стиха из Мишлей: «Я была при Нём наслаждением» — ва-эhье эцло шаашуим; и далее: «Ликуя пред Ним» — месахекет лефанав.',
-      'Слово «эцло» подчёркивает: наслаждение — именно Его. Внутренняя Тора описана как радость Самого Всевышнего. Слово «лефанав» буквально связано с выражением «перед Его лицом». В объяснении главы «лицо» соотносится с «паним» — внутренней стороной, пнимиют.',
-      'Так язык стиха помогает различить уровни: «при Нём» — именно Его наслаждение; «пред Ним» — указание на внутренний аспект, на то, что относится к самой глубине Б-жественного света.'
-    ],
-    quote: '«Я была при Нём наслаждением»; «Ликуя пред Ним».',
-    meaning: 'Точность слов «эцло» и «лефанав» подчёркивает, что речь идёт не о внешней пользе Торы для мира, а о её внутреннем единстве с Б-жественным.'
-  },
-  {
-    title: '6. «Амон» и «оман»: Тора как воспитатель',
-    body: [
-      'Продолжая стих, глава приводит слова: «Я была Его амон». Здесь предлагается прочитать «амон» как «оман» — воспитатель, наставник, тот, кто питает и формирует воспитанника своим влиянием.',
-      'Этот образ указывает на уровень Торы, который служит источником еврейских душ в том их аспекте, который выше мира. Важно не смешивать это с ролью Торы как жизненной силы самого мира: эта роль относится к внешнему аспекту, ахораим.',
-      'Образ воспитателя помогает почувствовать разницу. Воспитатель не просто выдаёт набор инструкций; он передаёт влияние, формирует и питает. Так в стихе раскрывается особая связь внутреннего аспекта Торы с еврейскими душами.'
-    ],
-    quote: '«Я была Его амон» — читай «оман», воспитатель.',
-    meaning: 'Внутренний аспект Торы выступает как источник и воспитатель еврейских душ в их связи с тем, что выше мира.'
-  },
-  {
-    title: '7. Тора обращена и к миру: «ахораим»',
-    body: [
-      'После описания внутренней глубины глава возвращается к внешнему аспекту. О нём сказано: «Я ликую на просторах земли Его, и наслаждение Моё — с сынами человеческими». Здесь прямо названы земля и люди.',
-      'Это не противопоставление двух разных учений. Дарованная нам Тора включает «паним» и «ахор» — внутреннюю и внешнюю стороны. В подтверждение приводится образ летящего свитка из пророчества Зхарьи: он был исписан «изнутри и снаружи».',
-      'Внешняя сторона Торы обращена к творению: она становится руководством для жизни, связывает заповеди и законы с поступками человека и с порядком мира. Внутренняя сторона указывает на глубину, которая не ограничивается этой функцией.'
-    ],
-    quote: '«Я ликую на просторах земли Его, и наслаждение Моё — с сынами человеческими».',
-    meaning: 'Этот стих относится к внешнему аспекту Торы — тому, который раскрывается в мире и приносит человеку руководство и жизненную связь с Торой.'
-  },
-  {
-    title: '8. Почему Давид забыл о плечах?',
-    body: [
-      'Теперь становится понятным переход к наказанию Давида. Он сосредоточился на ахораим — на том аспекте Торы, который связан с мирами, — и назвал её «песнями». Поэтому он был наказан забывчивостью, которая в объяснении главы связана с внешней стороной разума.',
-      'Текст подчёркивает: то, что постигнуто внутренне и стало частью самой сущности человека, не забывается так, как внешнее знание. Забвение Давида было временным: от него скрылось написанное о переноске Ковчега — «Служение святыне лежит на них: на плечах должны нести они».',
-      'Плечи в объяснении символизируют ахораим — внешние стороны. «Служение святыне» указывает на высшую мудрость, Хохма илаа, в аспекте паним. Значит, задача не в том, чтобы отбросить внешнее, а в том, чтобы соединить плечи с высшей святостью: связать внешний уровень с внутренним.'
-    ],
-    quote: '«На плечах должны нести они».',
-    meaning: 'Плечи символизируют внешний аспект. Их связь с «служением святыне» показывает, что внешнее должно быть соединено с внутренним, а не оставаться отдельно от него.'
-  },
-  {
-    title: '9. Скрижали: обе стороны — лицо',
-    body: [
-      'Связь внешнего и внутреннего завершается образом Скрижалей в Ковчеге. Глава напоминает, что Скрижали были исписаны с обеих сторон. Иерусалимский Талмуд, трактат «Шкалим», поясняет: у них не было обычного различия между лицевой и оборотной стороной.',
-      'Иными словами, обе стороны были как «паним»: надпись чудесным образом читалась одинаково с обеих сторон. В объяснении главы это указывает на духовный корень Скрижалей, связанный с внутренними аспектами Б-жественности.',
-      'Так завершается образ переноски Ковчега на плечах. Плечи — символ внешнего; святость и Скрижали — внутреннего. Служение состоит в том, чтобы соединить их. Внешнее не уничтожается и не отбрасывается: оно становится носителем внутреннего.'
-    ],
-    quote: '«На них были начертаны буквы с обеих сторон».',
-    meaning: 'У Скрижалей обе стороны были как лицевая. Это образ уровня, в котором нет разрыва на внешнее и внутреннее.'
-  }
-];
+export function TanyaPage({ date: asked }: { date?: string }) {
+  const { t, locale } = useI18n();
+  const today = localToday();
+  const date = asked ?? today;
+  const [text, setText] = useState<TanyaText | null | undefined>(undefined);
+  const [slides, setSlides] = useState<Slide[] | null>(null);
+  const [ids, setIds] = useState<string[]>([]);
+  const [done, mark] = useTanyaDone();
+  const focus = useFocus();
+  const id = ids[0] ?? '';
+  const { active, lit, textBox, track, aside, goSlide, onTrack, openUnit } = useSlideSync(slides, id);
 
-const glossary = [
-  ['Ахораим', 'Внешняя, «обратная» сторона; аспект Торы, рассматриваемый в связи с мирами и их жизнью.'],
-  ['Пнимиют', 'Внутренняя сущность; глубина Торы, единая со светом Эйн Соф.'],
-  ['Паним', 'Лицо, передняя сторона; в этой главе — обозначение внутреннего аспекта.'],
-  ['Эйн Соф', 'Бесконечный Всевышний; Б-жественный свет, с которым внутренний аспект Торы един.'],
-  ['Хохма илаа', 'Высшая мудрость; в главе связана с «служением святыне» и внутренним аспектом.'],
-  ['Амон / оман', '«Амон» прочитывается как «оман» — воспитатель, питающий и формирующий своим влиянием.'],
-  ['Новлот хохма шель маала', 'Образ «плодов» высшей мудрости: раскрытый внешний аспект, не исчерпывающий глубину источника.']
-];
-
-export function TanyaPage() {
   useEffect(() => {
-    document.title = 'Тания · Заключительный трактат · Глава 6 · Niflaot';
-    return () => { document.title = 'Niflaot'; };
-  }, []);
+    let live = true;
+    setText(undefined);
+    setSlides(null);
+    setIds([]);
+    portionsOn(date).then(async (ps) => {
+      if (!live) return;
+      setIds(ps);
+      if (!ps.length) return setText(null);
+      const texts = await Promise.all(ps.map(loadTanyaText));
+      if (!live) return;
+      const ok = texts.filter((x): x is TanyaText => !!x);
+      if (!ok.length) return setText(null);
+      let n = 0;
+      setText({
+        id: ok[0].id,
+        where: ok[0].where,
+        sections: ok.flatMap((x) => x.sections).map((s) => ({ ...s, n: ++n, letter: heNum(n) })),
+      });
+      loadTanyaSlides(ps[0]).then((x) => live && setSlides(x));
+    });
+    return () => {
+      live = false;
+    };
+  }, [date]);
+
+  useEffect(() => {
+    document.title = `${t('tanya.title')} · ${jewishDate(date)} · ${t('app.title')}`;
+  }, [date, t]);
+  useEffect(() => {
+    if (!text) return;
+    setOtherPage({
+      kind: 'hemshech',
+      context: () =>
+        `Page: Tanya of the Alter Rebbe — the daily portion (Chitas) for ${jewishDate(date)}: ${text.where}. Hebrew text (Kehot).\n\n` +
+        text.sections.map((s) => `${s.letter}. ${s.title ? s.title + '\n' : ''}${s.paras.join('\n').replace(/<[^>]*>/g, '')}`).join('\n\n') +
+        (slides ? `\n\nThe project's slides explaining it:\n${slides.map((s) => `[${s.hl ? s.hl.join('–') : '—'}] ${s.title}: ${s.text}`).join('\n')}` : ''),
+    });
+    return () => setOtherPage(null);
+  }, [text, slides, date]);
+
+  const imgOf = (img: string) => slideSrc(`tanya-${id}`, img);
+  const unit = (hl: [number, number]) => (hl[0] === hl[1] ? heNum(hl[0]) : `${heNum(hl[0])}–${heNum(hl[1])}`);
+  const isDone = (done[date] ?? 0) > 0;
 
   return (
-    <main className="tanya-page">
-      <TopBar title="Тания" />
-      <article className="tanya-book">
-        <header className="tanya-cover">
-          <p className="tanya-series">ТАНИЯ · КОНТРУС АХАРОН</p>
-          <p className="tanya-date">15 КИСЛЕВА · 5787</p>
-          <h1>Глава 6</h1>
-          <p className="tanya-subtitle">Внешнее и внутреннее в Торе</p>
-          <p className="tanya-source">Заключительный трактат · Дополнения к некоторым главам</p>
-          <div className="tanya-rule" />
-          <p className="tanya-intro">Почему Тора больше, чем источник жизни мира? И как внешнее и внутреннее соединяются в служении человека?</p>
+    <>
+      <TopBar title={t('tanya.title')} />
+      <div className="wrap tk rm">
+        <nav className="tk-dates no-print" aria-label={t('tanya.nav')}>
+          <a className="tk-step prev" href={`#/tanya/${addDays(date, -1)}`} aria-label={t('tanya.prev')} title={t('tanya.prev')}>
+            <span aria-hidden="true">‹</span>
+            <small>{shortDate(addDays(date, -1), locale)}</small>
+          </a>
+          <div className="tk-date">
+            <b>{date === today ? t('tanakh.today') : weekday(date, locale)}</b>
+            <span>{civilDate(date, locale)}</span>
+            <span className="tk-hdate he" lang="he">
+              {jewishDate(date)}
+            </span>
+            {date !== today && (
+              <a className="tk-today" href="#/tanya">
+                {t('tanya.toToday')}
+              </a>
+            )}
+          </div>
+          <a className="tk-step next" href={`#/tanya/${addDays(date, 1)}`} aria-label={t('tanya.next')} title={t('tanya.next')}>
+            <span aria-hidden="true">›</span>
+            <small>{shortDate(addDays(date, 1), locale)}</small>
+          </a>
+        </nav>
+        <header className="tk-head rm-head">
+          <p className="tk-kicker">{t('tanya.kicker')}</p>
+          <h1>{t('tanya.h1')}</h1>
+          {text && (
+            <p className="rm-he he" lang="he">
+              {text.where}
+            </p>
+          )}
         </header>
-
-        <section className="tanya-lead">
-          <h2>🌟 Главная мысль главы</h2>
-          <p>Тора раскрывается в двух взаимосвязанных аспектах. Её внешняя сторона обращена к миру и человеку; её внутренняя сущность едина со светом Эйн Соф и не измеряется пользой, которую получают миры. Задача служения — не отделить одно от другого, а соединить внешнее с внутренним, как плечи несут Ковчег.</p>
-        </section>
-
-        <section className="tanya-section">
-          <h2>Карта рассуждения</h2>
-          <ol className="tanya-chain">
-            <li><b>Давид</b><span>Восхищается влиянием Торы на миры</span></li>
-            <li><b>Ахораим</b><span>Внешний аспект — связь Торы с творением</span></li>
-            <li><b>Пнимиют</b><span>Внутренняя глубина, единая с Эйн Соф</span></li>
-            <li><b>Два стиха Мишлей</b><span>Различают наслаждение Всевышнего и связь с людьми</span></li>
-            <li><b>Ковчег и Скрижали</b><span>Показывают соединение внешнего и внутреннего</span></li>
-          </ol>
-        </section>
-
-        {sections.map((s, i) => (
-          <section className="tanya-section" key={s.title}>
-            <p className="tanya-overline">ЧАСТЬ {i + 1}</p>
-            <h2>{s.title}</h2>
-            {s.body.map((p, j) => <p key={j}>{p}</p>)}
-            <aside className="tanya-quote">
-              <span>📜 Ключевая цитата</span>
-              <blockquote>{s.quote}</blockquote>
-              <p>{s.meaning}</p>
-            </aside>
-          </section>
-        ))}
-
-        <section className="tanya-section">
-          <h2>Словарь главы</h2>
-          <dl className="tanya-glossary">
-            {glossary.map(([term, definition]) => <div key={term}><dt>{term}</dt><dd>{definition}</dd></div>)}
-          </dl>
-        </section>
-
-        <section className="tanya-section tanya-reflection">
-          <h2>Подумай</h2>
-          <ol>
-            <li>Почему даже верное восхищение величием Торы может быть неполным, если смотреть только на её влияние на мир?</li>
-            <li>Чем отличается знание, которое помогает человеку, от внутренней ценности самого источника знания?</li>
-            <li>Как образ плеч, несущих Ковчег, помогает понять связь внешнего и внутреннего?</li>
-            <li>Почему Скрижали, у которых обе стороны были как лицевая, становятся завершающим образом этой главы?</li>
-          </ol>
-          <h2>Попробуй применить</h2>
-          <p>Выбери одно изучаемое положение Торы. Сначала сформулируй, как оно направляет поступок или помогает устроить жизнь. Затем спроси себя: какую более глубокую связь с Б-гом оно выражает? Постарайся не остановиться только на практической пользе, но и не отрывать внутреннюю идею от конкретного действия.</p>
-          <div className="tanya-why"><b>Почему это важно</b><p>Глава не предлагает выбирать между смыслом и действием. Она показывает, что внешнее приобретает полноту, когда соединено с внутренним, а внутреннее должно быть принесено в реальную жизнь.</p></div>
-        </section>
-
-        <footer className="tanya-footer">
-          <p>Источник: «Тания», קונטרס אחרון, глава 6. Разбор основан на предоставленном отрывке и его пояснениях.</p>
-          <b>© Niflaot.app 5787</b>
-        </footer>
-      </article>
+        <AddCourse course="tanya" />
+        {text === undefined ? (
+          <p className="tk-note">{t('rm.loading')}</p>
+        ) : text === null ? (
+          <p className="tk-note">{t('tanya.notReady')}</p>
+        ) : (
+          <>
+            {slides && (
+              <p className="rm-rotate no-print">
+                <span aria-hidden="true">⟲</span> {t('rm.rotate')}
+              </p>
+            )}
+            <div className={slides ? 'rm-split' : 'rm-split solo'} style={slides?.[0] ? ({ '--rm-ar': `${slides[0].w} / ${slides[0].h}` } as CSSProperties) : undefined}>
+              {slides && (
+                <aside className="rm-slides" aria-label={t('tanya.slides')} ref={aside}>
+                  <div className="rm-track" ref={track} onScroll={onTrack} dir="ltr">
+                    {slides.map((s, k) => (
+                      <figure key={s.img} className="rm-slide">
+                        <img src={imgOf(s.img)} width={s.w} height={s.h} alt={`${s.title}. ${s.text}`} loading={k < 2 ? 'eager' : 'lazy'} decoding="async" />
+                      </figure>
+                    ))}
+                  </div>
+                  <div className="rm-ctl">
+                    <button type="button" className="rm-arrow" onClick={() => goSlide(Math.max(0, active - 1))} disabled={active === 0} aria-label={t('rm.slidePrev')}>
+                      ‹
+                    </button>
+                    <span className="rm-cap">
+                      <b>
+                        {active + 1} / {slides.length}
+                      </b>
+                      {slides[active]?.hl && (
+                        <>
+                          {' · '}
+                          {t('tanya.para')}{' '}
+                          <bdi className="he" lang="he">
+                            {unit(slides[active].hl!)}
+                          </bdi>
+                        </>
+                      )}
+                    </span>
+                    <a className="rm-full" href={imgOf(slides[active]?.img ?? '')} target="_blank" rel="noopener" aria-label={t('rm.full')} title={t('rm.full')}>
+                      ⤢
+                    </a>
+                    <button type="button" className="rm-arrow" onClick={() => goSlide(Math.min(slides.length - 1, active + 1))} disabled={active === slides.length - 1} aria-label={t('rm.slideNext')}>
+                      ›
+                    </button>
+                  </div>
+                </aside>
+              )}
+              <section className="rm-text sc-text" ref={textBox}>
+                <div className="rm-tools no-print">
+                  <span className="rm-where he" lang="he">
+                    {text.where}
+                  </span>
+                  {slides && (
+                    <button type="button" className="rm-focus-btn" onClick={focus.toggle} aria-pressed={focus.on} title={focus.on ? t('rm.focusExit') : t('rm.focus')}>
+                      <span aria-hidden="true">{focus.on ? '✕' : '⛶'}</span>
+                      <span className="rm-focus-l">{focus.on ? t('rm.focusExit') : t('rm.focus')}</span>
+                    </button>
+                  )}
+                </div>
+                {text.sections.map((s) => {
+                  const on = lit && s.n >= lit[0] && s.n <= lit[1];
+                  return (
+                    <div key={s.n} className={on ? 'rm-h sc-sec on' : 'rm-h sc-sec'} data-h={s.n} lang="he" dir="rtl">
+                      {s.title && <h2 className="sc-title he">{s.title}</h2>}
+                      {s.paras.map((p, i) => (
+                        <p key={i} className="he">
+                          {i === 0 && (
+                            <>
+                              <button type="button" className="rm-n" onClick={() => openUnit(s.n)} aria-label={t('tanya.paraN', { n: s.letter })}>
+                                {s.letter}
+                              </button>{' '}
+                            </>
+                          )}
+                          <Bold html={p} />
+                        </p>
+                      ))}
+                    </div>
+                  );
+                })}
+                <p className="rm-credit">{t('tanya.credit')}</p>
+                <label className="tk-done rm-done">
+                  <input type="checkbox" checked={isDone} onChange={(e) => mark(date, e.target.checked)} />
+                  <span>{t('tanya.done')}</span>
+                </label>
+              </section>
+            </div>
+          </>
+        )}
+      </div>
       <Colophon />
-    </main>
+    </>
   );
 }
