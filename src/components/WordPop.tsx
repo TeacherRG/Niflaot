@@ -85,7 +85,7 @@ interface Open {
  * hover and closes when the mouse leaves the word and the window; a tap or a click pins it until a tap elsewhere or Esc.
  */
 export function WordPop() {
-  const { t, locale } = useI18n();
+  const { t, locale, ui } = useI18n();
   const lang: WordLang = locale === 'en' || locale === 'de' ? locale : 'ru';
   const [open, setOpen] = useState<Open | null>(null);
   const [dict, setDict] = useState<Dict | null>(null);
@@ -171,9 +171,9 @@ export function WordPop() {
   const tr = id && !own ? dict?.tr[id] : undefined;
   // словарная форма: у глагола — инфинитив (headOf), у слова вне словаря — форма разбора
   const head = w ? headOf(w) : own || (id ? lex?.[id] : undefined);
-  const dictionaryLabel = locale === 'de' ? 'Wörterbuchform' : locale === 'en' ? 'Dictionary form' : 'Словарная форма';
-  const verseLabel = locale === 'de' ? 'Form im Vers' : locale === 'en' ? 'Form in the verse' : 'Форма в стихе';
-  const translationLabel = locale === 'de' ? 'Übersetzung' : locale === 'en' ? 'Translation' : 'Перевод';
+  const dictionaryLabel = ui === 'uk' ? 'Словникова форма' : locale === 'de' ? 'Wörterbuchform' : locale === 'en' ? 'Dictionary form' : 'Словарная форма';
+  const verseLabel = ui === 'uk' ? 'Форма у вірші' : locale === 'de' ? 'Form im Vers' : locale === 'en' ? 'Form in the verse' : 'Форма в стихе';
+  const translationLabel = ui === 'uk' ? 'Переклад' : locale === 'de' ? 'Übersetzung' : locale === 'en' ? 'Translation' : 'Перевод';
   const box_ = id ? boxOf(store, id) : 0;
   const known = box_ >= KNOWN_BOX;
   const learning = box_ > 0 && !known;
