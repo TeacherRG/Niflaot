@@ -11,9 +11,9 @@ import { useHebrewLevel } from '../core/hebrewLevel';
 import { useHabit } from '../core/habit';
 import { canVibe, celebrate, feedback, setSound as saveSound, setVibe as saveVibe, soundOn, vibeOn } from '../core/fx';
 import { memoImages } from '../core/memo';
-import { FINALS, letterName } from '../core/letterNames';
+import { letterName } from '../core/letterNames';
 import { answerWord, torahWords, useStars } from '../core/torahWords';
-import { readKind, readWordUnits, syllableUnits, syllables, syllablesAndWords, vowelUnits } from '../core/lashonRead';
+import { readKind, syllables, START } from '../core/lashonRead';
 import { type Dict, exampleOf, inDeck, loadDict, loadExamples, markKnown, markLearn, readWordStore, reviewFromCourse, useWordStore, type WordLang } from '../core/words';
 import { NoTanakh } from './NoTanakh';
 import { formUnits, isSuffix, isVerb, loadForms, type PForm } from '../core/lashonForms';
@@ -30,7 +30,7 @@ import {
   EXAM_LIVES,
   makeExam,
   passExam,
-  abcUnits,
+  startUnits,
   finishLesson,
   isOpen,
   isRight,
@@ -88,7 +88,6 @@ export function LashonPage() {
   const habit = useHabit();
   // a player who reads Hebrew («Читаю на иврите», src/core/hebrewLevel.ts) doesn't see the letters — only the words
   const reads = useHebrewLevel() === 'reads';
-  const abc = useMemo(() => abcUnits(locale), [locale]);
   // children: the short Torah verses of the lessons' sources (src/sources — loaded apart) for «Составьте стих»
   const [verses, setVerses] = useState<Map<string, Verse[]>>(new Map());
   useEffect(() => {
@@ -110,8 +109,6 @@ export function LashonPage() {
   }, [adults, locale]);
   const torah = useMemo(() => (adults ? [] : torahUnits(torahWords(LESSONS, locale, memoImages), verses)), [adults, locale, verses]);
   const [tanakh, setTanakh] = useState<Unit[] | null>(adults ? null : []);
-  // «Читаем слова» — the frequent words of Tanakh read by syllables (both modes)
-  const [readWords, setReadWords] = useState<Unit[]>([]);
   const [wordDict, setWordDict] = useState<Dict | null>(null);
   // «Прочитай сам» — open in place of the path
   const [reading, setReading] = useState(false);
@@ -122,7 +119,6 @@ export function LashonPage() {
     const lang = (locale === 'en' || locale === 'de' ? locale : 'ru') as WordLang;
     loadDict(lang).then((d) => {
       if (!live) return;
-      setReadWords(readWordUnits(d, locale));
       setWordDict(d);
     });
     if (adults)
@@ -132,10 +128,11 @@ export function LashonPage() {
       live = false;
     };
   }, [adults, locale]);
-  const vowels = useMemo(() => vowelUnits(locale), [locale]);
-  const syls = useMemo(() => syllableUnits(locale), [locale]);
-  // «Чтение»: the vowel points, the syllables, the words read by syllables — not for a player who reads Hebrew
-  const read = useMemo(() => (reads ? [] : [...vowels, ...syllablesAndWords(syls, readWords)]), [reads, vowels, syls, readWords]);
+  // «Начало» (owner, 01.12.2026: «буквы, слоги, слова сначала»): step by step — a few letters, a vowel point, the syllables of
+  // them and the first real words of Tanakh read with them (src/core/lashonRead.ts, `START`); not for a player who reads Hebrew
+  const first = useMemo(() => (reads ? [] : startUnits(locale, wordDict)), [reads, locale, wordDict]);
+  const abc = useMemo(() => first.filter((u) => u.track === 'abc'), [first]);
+  const read = useMemo(() => first.filter((u) => u.track === 'read'), [first]);
   const words = adults ? tanakh ?? [] : torah;
   // «Формы» → «Приставки»: real forms of the Prophets and Writings (public/lashon/forms.json, loaded apart)
   const [forms, setForms] = useState<Unit[]>([]);
@@ -146,7 +143,7 @@ export function LashonPage() {
       live = false;
     };
   }, [locale]);
-  const units = useMemo(() => [...abc, ...read, ...forms, ...words], [abc, read, forms, words]);
+  const units = useMemo(() => [...first, ...forms, ...words], [first, forms, words]);
   const [run, setRun] = useState<{ unit: Unit; part: Item[] | null; hard?: boolean; exam?: boolean; warm?: Item[] } | null>(null);
   /** «Словарь урока»: the words of a unit (and the one found by the search — marked) */
   const [dict, setDict] = useState<{ unit: Unit; mark?: string } | null>(null);
@@ -188,14 +185,16 @@ export function LashonPage() {
   const unitTitle = (u: Unit) =>
     u.track === 'read'
       ? readKind(u) === 'nk'
-        ? t(u.n === 1 ? 'ln.nk1' : 'ln.nk2')
+        ? u.items.map((x) => x.tr).join(' · ')
         : readKind(u) === 'sy'
-          ? u.items.filter((_, k) => k % 5 === 0).map((x) => x.he.slice(0, -1)).join(' ')
+          ? u.step
+            ? `${u.items.slice(0, 5).map((x) => x.he).join(' ')}${u.items.length > 5 ? ' …' : ''}`
+            : [...new Set(u.items.map((x) => x.he.slice(0, -1)))].slice(0, 6).join(' ')
           : t('ln.rwUnit', { n: u.n })
       : u.track === 'forms'
       ? u.items.map((x) => x.he).join(' · ')
       : u.track === 'abc'
-      ? `${u.items[0].he}–${u.items.filter((x) => !FINALS[x.key]).at(-1)!.he}${u.items.some((x) => FINALS[x.key]) ? ' · ךםןףץ' : ''}`
+      ? u.items.map((x) => x.he).join(' ')
       : adults
         ? t('ln.group', { n: u.n, a: (u.n - 1) * TANAKH_GROUP + 1, b: (u.n - 1) * TANAKH_GROUP + u.items.length })
         : PARSHIOT[u.parsha as ParshaId]?.name[locale] ?? PARSHIOT[u.parsha as ParshaId]?.name.ru ?? u.parsha!;
@@ -336,17 +335,7 @@ export function LashonPage() {
         {!reads && (
           <section className="ln-track">
             <h2 className="tw-h2">
-              {t('ln.abc')} <small>{t('ln.abcSub')}</small>
-            </h2>
-            {weak(abc)}
-            {path(abc)}
-          </section>
-        )}
-
-        {!reads && (
-          <section className="ln-track">
-            <h2 className="tw-h2">
-              {t('ln.read')} <small>{t('ln.readSub')}</small>
+              {t('ln.startH')} <small>{t('ln.startSub')}</small>
             </h2>
             {/* one pronunciation, said aloud (owner, 30.11.2026, the methodologist's note): the course reads as in Israel, Tehillim and
                 the siddur on the site — as Chabad reads (Ashkenazi) by default; the difference, and where to switch */}
@@ -383,23 +372,32 @@ export function LashonPage() {
                 {t('ln.pronSwitch')} <a href="#/reading">{t('ln.pronLink')}</a>
               </p>
             </details>
-            {/* the vowel points; then the syllables, each unit followed by the words of its letters (owner, 30.11.2026) */}
-            {(['nk', 'sy'] as const).map((k) => {
-              const list = read.filter((u) => (k === 'nk' ? readKind(u) === 'nk' : readKind(u) !== 'nk'));
+            {/* «Трудные» — of one kind: the letters, the vowel signs, the syllables or the words */}
+            {weak(abc)}
+            {(['nk', 'sy', 'rw'] as const).map((r) => (
+              <Fragment key={r}>{weak(read.filter((u) => readKind(u) === r))}</Fragment>
+            ))}
+            {/* the steps: letters → a vowel point → syllables → words, one road (owner, 01.12.2026) */}
+            {START.map((st, k) => {
+              const list = first.filter((u) => u.step === k + 1);
+              const vowels = list.find((u) => u.track === 'read' && readKind(u) === 'nk')?.items.map((x) => x.tr).join(', ');
               return list.length ? (
                 <div key={k} className="ln-stage">
                   <h3>
-                    {t(`ln.${k}H`)} <small>{t(`ln.${k}Sub`)}</small>
+                    {t('ln.step', { n: k + 1 })}{' '}
+                    <small>
+                      <span className="he" lang="he">
+                        {st.letters.join(' ')}
+                      </span>
+                      {vowels ? ` · ${vowels}` : ''}
+                    </small>
                   </h3>
-                  {/* «Трудные» — of one kind: the signs, the syllables or the words */}
-                  {k === 'nk' ? weak(list) : (['sy', 'rw'] as const).map((r) => <Fragment key={r}>{weak(list.filter((u) => readKind(u) === r))}</Fragment>)}
-                  {path(list)}
+                  {path(list, first)}
                 </div>
               ) : null;
             })}
           </section>
         )}
-
         {forms.length > 0 && (
           <section className="ln-track">
             <h2 className="tw-h2">
