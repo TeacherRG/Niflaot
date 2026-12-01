@@ -89,7 +89,7 @@ export async function refreshWallet(token: string): Promise<CoinStore | null> {
         const entry = g[day] ?? (g[day] = [0, {}]);
         if (!(key in entry[1])) { entry[1][key] = -row.amount; entry[0] += -row.amount; }
       } else if (row.kind === 'buy' && row.ref) i[row.ref] = -row.amount;
-      else if (row.kind === 'reserve' || row.kind === 'settle') x += row.amount;
+      else if (row.kind === 'reserve' || row.kind === 'settle' || row.kind === 'dreidel') x += row.amount;
     }
     const next = normCoins({ d, g, i, x });
     if (balance(next) !== Number(data.balance)) return null;

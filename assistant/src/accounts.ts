@@ -16,6 +16,7 @@ import { methodsFor, validEmail, validNick } from './rules';
 import { verifyGoogleToken } from './google';
 import { mergeSnapshots, summarize, type Snapshot } from '../../src/core/sync';
 import { GIFT_DAY, GIFT_MAX, PUSHKA_TARGET, isCause, pushkaAdd, winningCause, type PushkaState } from '../../src/core/coinsRules';
+import { DREIDEL_REWARD_GAMES, DREIDEL_REWARD_MAX } from '../../src/core/dreidelRules';
 import { balance as coinBalance, normCoins, type CoinStore } from '../../src/core/coinsRules';
 
 export interface MailEnv {
@@ -482,6 +483,29 @@ export class Accounts extends DurableObject<MailEnv> {
         if (!u || !active(u)) return fail('account', 403);
         this.sql.exec('UPDATE dreidel_tickets SET used = 1 WHERE hash = ? AND used = 0', hash);
         return json({ ok: true, userId: u.id, name: u.nick });
+      }
+      if (path === '/internal/dreidel/reward') {
+        // The game is played with virtual coins; the winnings of a player with an account become Pelecoin (capped).
+        const { userId, room, amount } = body!;
+        if (typeof userId !== 'string' || typeof room !== 'string' || !/^[A-Z0-9]{5}:\d{10,16}$/.test(room)) return fail('reward');
+        if (!Number.isInteger(amount) || amount < 0 || amount > DREIDEL_REWARD_MAX) return fail('amount');
+        const u = this.one<User>('SELECT * FROM users WHERE id = ?', userId);
+        if (!u || !active(u)) return json({ ok: true, gained: 0, account: false });
+        const ledgerId = `dreidel:${u.id}:${room}`;
+        if (this.one<{ n: number }>('SELECT 1 AS n FROM wallet_ledger WHERE id = ?', ledgerId)) return json({ ok: true, gained: 0, duplicate: true });
+        if (amount === 0) return json({ ok: true, gained: 0 });
+        const dayStart = Date.parse(new Date().toISOString().slice(0, 10) + 'T00:00:00Z');
+        const games = this.one<{ n: number }>("SELECT COUNT(*) AS n FROM wallet_ledger WHERE user = ? AND kind = 'dreidel' AND at >= ?", u.id, dayStart)?.n ?? 0;
+        if (games >= DREIDEL_REWARD_GAMES) return json({ ok: true, gained: 0, capped: true });
+        const w = this.wallet(u);
+        if (!w) return fail('wallet', 503);
+        const next = w.balance + amount;
+        this.ctx.storage.transactionSync(() => {
+          this.sql.exec('UPDATE wallets SET balance = ? WHERE user = ?', next, u.id);
+          this.sql.exec('INSERT INTO wallet_ledger (id, user, kind, amount, balance_after, ref, at) VALUES (?, ?, ?, ?, ?, ?, ?)',
+            ledgerId, u.id, 'dreidel', amount, next, `dreidel:${room}`, Date.now());
+        });
+        return json({ ok: true, gained: amount, balance: next });
       }
       if (path === '/internal/dreidel/reserve' || path === '/internal/dreidel/settle') {
         const { userId, room, payout } = body!;

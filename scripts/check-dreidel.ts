@@ -74,3 +74,10 @@ if (errors.length) {
   process.exit(1);
 }
 console.log('✓ Дрейдл: правила комнаты — старт, грани, очередь без игроков без монет, банк, монеты не теряются, каждая игра кончается');
+
+// Pelecoin for the winnings: only coins above the start, at most DREIDEL_REWARD_MAX a game.
+{
+  const { dreidelReward, DREIDEL_REWARD_MAX } = await import('../src/core/dreidelRules');
+  const cases: [number, number][] = [[0, 0], [10, 0], [11, 1], [17, 7], [40, DREIDEL_REWARD_MAX]];
+  for (const [coins, want] of cases) if (dreidelReward(coins) !== want) throw new Error(`dreidelReward(${coins}) = ${dreidelReward(coins)}, want ${want}`);
+}

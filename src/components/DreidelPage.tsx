@@ -155,7 +155,6 @@ function DreidelHost({ code }: { code: string }) {
           <PlayerList view={view} />
           <button className="btn dreidel-primary" disabled={!seated || view.count < 2} onClick={() => send({ t: 'start' })}>{t('dr.begin')}</button>
           {!seated ? <p className="dreidel-muted">{t('dr.min2Seat')}</p> : view.count < 2 && <p className="dreidel-muted">{t('dr.min2')}</p>}
-          <CoinsNote view={view} />
         </>
       ) : (
         <>
@@ -168,14 +167,6 @@ function DreidelHost({ code }: { code: string }) {
       )}
     </div>
   );
-}
-
-/** What the room plays with: guests and accounts together — virtual coins for everyone, the Pelecoin are not touched. */
-function CoinsNote({ view }: { view: DreidelView }) {
-  const { t } = useI18n();
-  const { token } = useAccount();
-  if (!token || view.real !== false || view.count < 2) return null;
-  return <p className="dreidel-muted">{t('dr.virtualMix')}</p>;
 }
 
 function PlayerList({ view }: { view: DreidelView }) {
@@ -250,6 +241,8 @@ function GameBoard({ view, me, onSpin, onSettled, solo }: { view: DreidelView; m
           <h2>{t('dr.finished')}</h2>
           {winner && <p>{t('dr.winner', { name: winner })}</p>}
           {winner && me && winner === shown.me?.name && <ShareWin />}
+          {shown.me?.gained ? <p className="dreidel-gained">{t('dr.gained', { n: shown.me.gained })}</p>
+            : shown.me?.capped ? <p className="dreidel-muted">{t('dr.capped')}</p> : null}
           {solo && (
             <a className="btn dreidel-whatsapp" target="_blank" rel="noopener noreferrer"
               href={'https://wa.me/?text=' + encodeURIComponent(t('dr.challengeMsg', { link: routeLink('dreidel', 'wa', ui) }))}>
@@ -313,13 +306,10 @@ function DreidelPlayer({ code, seat, onSeat }: { code: string; seat?: boolean; o
   const { t } = useI18n();
   const stored = useMemo(() => dreidelPlayer(code), [code]);
   const { token, me: account } = useAccount();
-  const [guestMode, setGuestMode] = useState(() => {
-    try { return typeof window !== 'undefined' && localStorage.getItem(`niflaot:dreidel-guest:${code}`) === '1'; } catch { return false; }
-  });
   const [name, setName] = useState(stored.name || account?.user.nick || '');
   const [joined, setJoined] = useState(false);
   useEffect(() => { if (!name.trim() && account?.user.nick) setName(account.user.nick); }, [account?.user.nick]);
-  const withAccount = !!token && !!account?.user.active && !guestMode;
+  const withAccount = !!token && !!account?.user.active;
   const query = useCallback(async () => {
     if (withAccount) {
       const response = await fetch((import.meta.env?.VITE_ASSISTANT_URL ?? '').replace(/\/$/, '') + '/account/dreidel-ticket', {
@@ -327,9 +317,11 @@ function DreidelPlayer({ code, seat, onSeat }: { code: string; seat?: boolean; o
         headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({ room: code }),
       });
-      if (!response.ok) throw new Error(response.status === 503 ? 'escrow' : 'ticket');
-      const data = await response.json() as { ticket: string; name: string };
-      return 'role=player&ticket=' + encodeURIComponent(data.ticket);
+      // no ticket (the server is not linked to the wallets) — play on without the Pelecoin reward
+      if (response.ok) {
+        const data = await response.json() as { ticket: string; name: string };
+        return 'role=player&ticket=' + encodeURIComponent(data.ticket);
+      }
     }
     return 'role=player&pid=' + stored.pid;
   }, [code, stored.pid, token, withAccount]);
@@ -367,16 +359,6 @@ function DreidelPlayer({ code, seat, onSeat }: { code: string; seat?: boolean; o
           onSubmit={(e) => { e.preventDefault(); if (!name.trim()) return; saveDreidelName(code, name.trim()); setJoined(true); send({ t: 'hello', name: name.trim() }); }}
         >
           <label>{t('dr.yourName')}<input value={name} onChange={(e) => setName(e.target.value)} maxLength={20} autoComplete="nickname" placeholder={t('dr.namePh')} /></label>
-          {token && account?.user.active && (
-            <label className="dreidel-guest-choice">
-              <input
-                type="checkbox"
-                checked={guestMode}
-                onChange={(e) => { const next = e.target.checked; setGuestMode(next); try { localStorage.setItem(`niflaot:dreidel-guest:${code}`, next ? '1' : '0'); } catch {} }}
-              />{' '}
-              {t('dr.guest')}
-            </label>
-          )}
           <button className="btn dreidel-primary" disabled={!name.trim()}>{t('dr.join')}</button>
         </form>
         <p className="dreidel-muted">{t(withAccount ? 'dr.reserve' : 'dr.guestCoins')}</p>
@@ -390,7 +372,6 @@ function DreidelPlayer({ code, seat, onSeat }: { code: string; seat?: boolean; o
         <p className="dreidel-seated">✓ {t('dr.waitStart')}</p>
         <h2>{t('dr.players', { n: view.count })}</h2>
         <PlayerList view={view} />
-        <CoinsNote view={view} />
       </div>
     );
   const board = <GameBoard view={view} me onSpin={() => send({ t: 'spin' })} />;

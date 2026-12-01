@@ -9,8 +9,16 @@ export const DREIDEL_FACES = ['נ', 'ג', 'ה', 'ש'] as const;
 export type DreidelFace = (typeof DREIDEL_FACES)[number];
 export const DREIDEL_START = 10;
 export const DREIDEL_MAX_PLAYERS = 30;
+/**
+ * Everyone plays with virtual coins; a player with an account gets their winnings (coins above the start) in Pelecoin —
+ * at most DREIDEL_REWARD_MAX a game and DREIDEL_REWARD_GAMES such games a day (otherwise guest tabs could be farmed).
+ */
+export const DREIDEL_REWARD_MAX = 10;
+export const DREIDEL_REWARD_GAMES = 3;
+export const dreidelReward = (coins: number) => Math.max(0, Math.min(DREIDEL_REWARD_MAX, coins - DREIDEL_START));
 
-export type DreidelPlayer = { pid: string; name: string; coins: number; accountId?: string; escrowed?: boolean };
+/** `escrowed` — old rooms that put Pelecoin aside; `rewarded` / `gained` — the winnings credited to the account after the game. */
+export type DreidelPlayer = { pid: string; name: string; coins: number; accountId?: string; escrowed?: boolean; rewarded?: boolean; gained?: number; capped?: boolean };
 /** `ante` — after this spin everyone still in put one coin in: `round` — a new round began, `empty` — the pot was (almost) empty. */
 export type DreidelAnte = 'round' | 'empty';
 export type DreidelSpin = { id: number; pid: string; name: string; face: DreidelFace; delta: number; at: number; ante?: DreidelAnte };
