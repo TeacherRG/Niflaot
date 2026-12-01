@@ -33,6 +33,7 @@ function publicView(room: Room, now: number, pid?: string) {
     // Never publish player IDs: possession of a pid authorizes that player's WebSocket actions.
     players: room.players.map(({ name, coins }) => ({ name, coins })),
     count: room.players.length,
+    ended: room.ended ?? null,
     pot: room.pot,
     turnName: current?.name ?? null,
     last: room.last ? { id: room.last.id, name: room.last.name, face: room.last.face, delta: room.last.delta, at: room.last.at, ante: room.last.ante } : null,
@@ -75,7 +76,7 @@ export class DreidelRoom extends DurableObject<DreidelEnv> {
 
   private async wipe(): Promise<boolean> {
     const room = await this.load();
-    if (room?.phase === 'playing') finishGame(room);
+    if (room?.phase === 'playing') { finishGame(room); room.ended = 'time'; }
     if (room?.phase === 'final' && !(await this.settleRoom(room))) {
       await this.save();
       return false;
@@ -180,7 +181,7 @@ export class DreidelRoom extends DurableObject<DreidelEnv> {
     let changed = false;
     if (tag?.role === 'host') {
       if (m.t === 'start') changed = this.startRoom(room);
-      if (m.t === 'end' && room.phase === 'playing') { finishGame(room); changed = true; }
+      if (m.t === 'end' && room.phase === 'playing') { finishGame(room); room.ended = 'host'; changed = true; }
     } else if (tag?.role === 'player' && (tag.account ? /^[A-Za-z0-9_-]{8,32}$/.test(tag.pid) : validPid(tag.pid))) {
       if (m.t === 'hello') {
         const name = cleanName(tag.account ? tag.name : m.name);
@@ -224,7 +225,7 @@ export class DreidelRoom extends DurableObject<DreidelEnv> {
       return;
     }
     if (!expired) return;
-    if (room.phase === 'playing') finishGame(room);
+    if (room.phase === 'playing') { finishGame(room); room.ended = 'time'; }
     if (room.phase === 'final' && !(await this.settleRoom(room))) {
       await this.save();
       return;

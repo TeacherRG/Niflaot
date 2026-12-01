@@ -30,6 +30,8 @@ export type DreidelRoomState = {
   spinId: number;
   last?: DreidelSpin;
   settled?: boolean;
+  /** why the game ended before one player had all the coins: the host pressed «Закончить игру» or the room timed out */
+  ended?: 'host' | 'time';
 };
 
 /** The game ends: the pot goes to the last player with coins, or is shared by everyone (the remainder one by one). */

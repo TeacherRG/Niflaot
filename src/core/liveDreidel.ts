@@ -40,6 +40,8 @@ export type DreidelView = {
   phase: 'lobby' | 'playing' | 'final';
   players: { name: string; coins: number }[];
   count: number;
+  /** the game was stopped by the host / by the room's time limit */
+  ended?: 'host' | 'time' | null;
   pot: number;
   turnName: string | null;
   last: { id: number; name: string; face: 'נ' | 'ג' | 'ה' | 'ש'; delta: number; at: number; ante?: 'round' | 'empty' } | null;

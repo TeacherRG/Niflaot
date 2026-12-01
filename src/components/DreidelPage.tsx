@@ -268,7 +268,10 @@ function GameBoard({ view, me, onSpin, onSettled, solo }: { view: DreidelView; m
   const face = spinning ? view.last?.face : shown.last?.face;
   const last = shown.last;
   const rich = shown.players.filter((p) => p.coins > 0);
-  const winner = shown.phase === 'final' && rich.length === 1 ? rich[0].name : null;
+  // the winner — the last one with coins; stopped early — whoever has the most coins (a tie — no winner)
+  const top = Math.max(0, ...shown.players.map((p) => p.coins));
+  const leaders = shown.players.filter((p) => p.coins === top);
+  const winner = shown.phase !== 'final' ? null : rich.length === 1 ? rich[0].name : leaders.length === 1 ? leaders[0].name : null;
   const myTurn = !!me && !!view.me?.canSpin && !spinning;
   const potDelta = last && !spinning && !last.ante ? -last.delta : 0;
   return (
@@ -303,7 +306,8 @@ function GameBoard({ view, me, onSpin, onSettled, solo }: { view: DreidelView; m
         <div className="dreidel-final">
           <span aria-hidden="true">🏆</span>
           <h2>{t('dr.finished')}</h2>
-          {winner && <p>{t('dr.winner', { name: winner })}</p>}
+          {shown.ended && <p className="dreidel-muted">{t(shown.ended === 'host' ? 'dr.endedHost' : 'dr.endedTime')}</p>}
+          {winner ? <p>{t('dr.winner', { name: winner })}</p> : <p>{t('dr.draw')}</p>}
           {winner && me && winner === shown.me?.name && <ShareWin />}
           {shown.me?.gained ? <p className="dreidel-gained">{t('dr.gained', { n: shown.me.gained })}</p>
             : shown.me?.capped ? <p className="dreidel-muted">{t('dr.capped')}</p> : null}
