@@ -2290,6 +2290,14 @@ h2.mode-q{margin-top:22px}
 .habit-short{color:var(--muted);font-size:14px}
 .habit-note{font-size:12px;color:var(--muted)}
 .habit-line{font-size:15px}
+.habit-shield{letter-spacing:-2px}
+.habit-saved{font-size:14px;padding:6px 10px;border-radius:10px;background:var(--tchelet-soft);border-inline-start:3px solid var(--tchelet-deep)}
+.habit-goal{font-size:13.5px;color:var(--muted)}
+.habit-toast-live{position:fixed;inset-inline:0;bottom:calc(80px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;pointer-events:none;z-index:61;padding:0 16px}
+html.tabbed .habit-toast-live{bottom:calc(132px + env(safe-area-inset-bottom,0px))}
+.habit-toast{pointer-events:auto;display:flex;flex-direction:column;gap:4px;max-width:420px;padding:10px 16px;border-radius:16px;background:var(--night);color:#fff;text-decoration:none;font-size:14px;line-height:1.35;box-shadow:0 8px 24px rgba(10,16,40,.28);animation:coin-pop 5.2s ease both}
+.habit-toast b{color:#FFD86B}
+@media (prefers-reduced-motion:reduce){.habit-toast{animation:none}}
 .habit-repair{font-size:14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
 .habit-repair .btn{padding:6px 12px;font-size:14px}
 

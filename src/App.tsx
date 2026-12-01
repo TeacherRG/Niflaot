@@ -22,6 +22,7 @@ import { installLangMarkup } from './core/langMarkup';
 import { installTitleSync } from './core/pageMeta';
 import { DonateFab, UIContext, type Panel } from './components/ui';
 import { CoinToast } from './components/CoinToast';
+import { HabitToast } from './components/HabitToast';
 import { AlarmRinger } from './components/AlarmRinger';
 import { Tour } from './components/Tour';
 import { MovedApp } from './components/MovedApp';
@@ -373,6 +374,7 @@ function Site() {
       {slug !== 'koelet' && !gated && <Assistant />}
       {slug !== 'koelet' && <DonateFab label={t('footer.donate')} />}
       <CoinToast />
+      <HabitToast />
       <AlarmRinger />
       {/* the app installed on the old address (niflaot.mychitas.app): once, how to install it again */}
       <MovedApp off={view === 'print' || slug === 'admin'} />

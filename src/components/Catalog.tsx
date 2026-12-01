@@ -17,7 +17,7 @@ import { lessonArt } from '../core/art';
 import { useMode } from '../core/mode';
 import { CoursesCard } from './CoursesCard';
 import { PATCHES_KEY, ZIP_KEY, patchesTile, zipTile } from '../core/zipReminder';
-import { todayIso, useHabit } from '../core/habit';
+import { todayIso, useHabit, ZECHUT_MAX } from '../core/habit';
 import { Dedication } from './Dedication';
 import { NUMS, collectFacts, type Fact } from '../core/facts';
 import { displayNames } from '../core/names';
@@ -97,7 +97,10 @@ function StreakTile() {
       <a className="a-tile-t kt-main" href={h.today ? '#/account' : '#/daily'}>
         {title}
       </a>
-      <span className="a-zip-s">{h.today ? (h.streak > 1 ? t('home.ktKeep') : t('home.ktMore')) : t('home.ktMin')}</span>
+      <span className="a-zip-s">
+        {h.saved && !h.today ? `🛡 ${t('habit.savedShort')}` : h.today ? (h.streak > 1 ? t('home.ktKeep') : t('home.ktMore')) : t('home.ktMin')}
+        {h.zechut > 0 && !(h.saved && !h.today) && <span title={t('habit.zechutCount', { n: h.zechut, max: ZECHUT_MAX })}> · {'🛡'.repeat(h.zechut)}</span>}
+      </span>
       {h.repair && <Repair day={h.repair.day} streak={h.repair.streak} pending={h.pending === h.repair.day} adults={false} locale={locale} />}
     </div>
   );
