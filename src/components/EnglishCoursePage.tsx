@@ -112,7 +112,7 @@ export const HE = {
   get credit() {
     return TG === 'en'
       ? 'המילים — Open Scriptures Hebrew Bible (CC BY 4.0) ומילון סטרונג (נחלת הכלל); התרגום לאנגלית — של הפרויקט; הפסוקים באנגלית — JPS 1985 (CC BY-NC); הקול — של הדפדפן.'
-      : `המילים — Open Scriptures Hebrew Bible (CC BY 4.0) ומילון סטרונג (נחלת הכלל); התרגום והפסוקים ${LANG[TG].in} — של הפרויקט, © רומן גרינברג (CC BY-NC-ND); הקול — של הדפדפן.`;
+      : `המילים — Open Scriptures Hebrew Bible (CC BY 4.0) ומילון סטרונג (נחלת הכלל); התרגום והפסוקים ${LANG[TG].in} — של הפרויקט, © ראובן גרינברג (CC BY-NC-ND); הקול — של הדפדפן.`;
   },
 };
 
