@@ -17,17 +17,32 @@
 .dreidel-sound:hover{border-color:var(--gold)}.dreidel-sound:active{transform:scale(.95)}
 .dreidel-sound[aria-pressed="false"]{opacity:.7}
 
-/* the night of Hanukkah — a slim ribbon under the header */
-.dreidel-chanukah{display:flex;align-items:center;gap:12px;margin:0 0 18px;padding:10px 16px;border-radius:14px;background:var(--gold-soft);border:1px solid var(--gold-line);color:var(--ink);font-weight:650;font-size:15px;line-height:1.35}
-.dreidel-chanukah small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
-.dreidel-chanukah.on{background:radial-gradient(120% 160% at 0% 0%,#2E4C8E 0%,#18244A 55%,#10172F 100%);color:#F8E7B0;border-color:rgba(232,199,121,.55);box-shadow:0 10px 26px -14px rgba(16,23,47,.7)}
-.dreidel-chanukah.on small{color:#E7D7A6}
-.dreidel-candles{display:flex;align-items:flex-end;gap:3px;flex:none;direction:ltr;padding-top:8px}
-.dreidel-candles i{width:5px;height:16px;border-radius:2px;background:rgba(248,231,176,.3);position:relative}
-.dreidel-candles i.lit{background:linear-gradient(180deg,#FFF3C9,#E8C779)}
-.dreidel-candles i.lit::before{content:'';position:absolute;left:50%;top:-8px;width:6px;height:8px;margin-left:-3px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff6c8,#f59e0b 70%);box-shadow:0 0 8px 2px rgba(245,158,11,.45);animation:dreidel-flame 1.6s ease-in-out infinite alternate}
-.dreidel-candles i.shamash{height:22px;margin-inline-start:5px}
-@keyframes dreidel-flame{from{transform:scaleY(1)}to{transform:scaleY(1.18) translateY(-1px)}}
+/* «ХАНУКА!» — centred: the menorah, the title in gold, the countdown in digit tiles (each digit rolls in when it changes);
+   on the home page it sits on the lower edge of the picture. CSS only: transforms and opacity, no scripts, no images. */
+.dreidel-chanukah{position:relative;z-index:1;display:grid;justify-items:center;gap:6px;width:fit-content;max-width:100%;margin:0 auto 20px;padding:14px 26px 16px;border-radius:22px;
+  background:radial-gradient(130% 120% at 50% 0%,#2F4F93 0%,#17234A 55%,#0D1430 100%);border:1px solid rgba(232,199,121,.55);color:#F8E7B0;text-align:center;overflow:hidden;isolation:isolate;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 18px 40px -20px rgba(9,14,31,.85)}
+.dreidel-chanukah::before{content:'';position:absolute;inset:-40% -60%;z-index:-1;background:linear-gradient(100deg,transparent 40%,rgba(255,231,160,.14) 50%,transparent 60%);transform:translateX(-60%);animation:dreidel-sheen 6s ease-in-out infinite}
+.dreidel-chanukah.overlap{margin-top:-44px}
+.dreidel-ch-title{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,7vw,40px);line-height:1;letter-spacing:.14em;text-transform:uppercase;padding-inline-start:.14em;
+  background:linear-gradient(180deg,#FFF4CC 0%,#F3D27E 45%,#C9993A 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 8px rgba(243,210,126,.35))}
+.dreidel-countdown{display:flex;align-items:center;gap:3px;direction:ltr;font-family:var(--f-num);font-weight:600;font-variant-numeric:tabular-nums}
+.dreidel-countdown .dg{display:grid;place-items:center;width:clamp(26px,7.4vw,36px);height:clamp(38px,10vw,50px);border-radius:8px;font-size:clamp(22px,6.2vw,32px);line-height:1;color:#FFF1C2;overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.12) 0 50%,rgba(255,255,255,.05) 50% 100%);border:1px solid rgba(232,199,121,.3);box-shadow:inset 0 -2px 6px rgba(0,0,0,.25);animation:dreidel-roll .38s cubic-bezier(.2,.8,.2,1)}
+.dreidel-countdown .sep{font-style:normal;font-size:clamp(20px,5.6vw,28px);color:rgba(243,210,126,.75);padding:0 1px;animation:dreidel-blink 1s steps(1) infinite}
+.dreidel-ch-line{font-weight:650;font-size:15px;line-height:1.35}.dreidel-ch-line small{display:block;font-weight:500;font-size:13px;color:#E7D7A6}
+.dreidel-menorah{display:flex;align-items:flex-end;gap:5px;height:30px;direction:ltr}
+.dreidel-menorah i{position:relative;width:5px;height:15px;border-radius:2px;background:rgba(248,231,176,.28)}
+.dreidel-menorah i.shamash{height:22px;margin-inline:4px}
+.dreidel-menorah i.lit{background:linear-gradient(180deg,#FFF3C9,#E8C779)}
+.dreidel-menorah i.lit::before{content:'';position:absolute;left:50%;top:-9px;width:6px;height:9px;margin-left:-3px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff6c8,#f59e0b 70%);box-shadow:0 0 10px 3px rgba(245,158,11,.5);transform-origin:50% 100%;animation:dreidel-flame 1.6s ease-in-out infinite alternate}
+.dreidel-menorah i:nth-child(odd).lit::before{animation-duration:1.3s}
+@keyframes dreidel-flame{from{transform:scaleY(1) rotate(-2deg)}to{transform:scaleY(1.2) rotate(2deg)}}
+@keyframes dreidel-roll{from{transform:translateY(-60%);opacity:0}to{transform:none;opacity:1}}
+@keyframes dreidel-blink{50%{opacity:.35}}
+@keyframes dreidel-sheen{0%,35%{transform:translateX(-60%)}75%,100%{transform:translateX(60%)}}
+.dreidel-lead{margin:0 auto 20px;max-width:40em;text-align:center;color:var(--muted);font-size:16px;line-height:1.55}
+.dreidel-footnote{max-width:46em;margin:22px auto 0;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;line-height:1.55;text-align:center}
 
 /* ── cards ──────────────────────────────────────────────────────────────────────────────────── */
 .dreidel-panel,.dreidel-rules,.dreidel-room{position:relative;margin:0 0 16px;padding:24px;border:1px solid var(--line);border-radius:var(--dr-radius);background:var(--surface);box-shadow:var(--dr-shadow)}
@@ -53,7 +68,7 @@
 
 /* ── home: the cover (picture + start), the other ways, the rules ───────────────────────────── */
 .dreidel-cover{display:grid;gap:16px;margin-bottom:16px}
-.dreidel-hero-art{display:block;width:100%;height:auto;aspect-ratio:1280/714;object-fit:cover;border-radius:var(--dr-radius);box-shadow:0 18px 40px -22px rgba(20,26,51,.55);background:var(--gold-soft)}
+.dreidel-hero-art{display:block;width:100%;height:auto;aspect-ratio:1280/714;object-fit:cover;object-position:50% 55%;margin:0 0 0;border-radius:var(--dr-radius);box-shadow:0 18px 40px -22px rgba(20,26,51,.55);background:var(--gold-soft)}
 .dreidel-start{margin:0;display:flex;flex-direction:column;justify-content:center;border-top:3px solid var(--gold-2)}
 .dreidel-start>.dreidel-primary{width:100%}
 .dreidel-or{display:flex;align-items:center;gap:12px;margin:18px 0 12px;color:var(--muted);font-size:13px;font-weight:600;letter-spacing:.04em}
@@ -148,7 +163,7 @@
 .dreidel-pot-n{font-family:var(--f-num);font-size:30px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;color:#FFE7A0;animation:dreidel-pop .45s ease-out}
 .dreidel-turn{position:absolute;z-index:2;bottom:12px;left:50%;transform:translateX(-50%);max-width:86%;padding:7px 14px;border-radius:999px;background:rgba(9,14,31,.66);border:1px solid rgba(232,199,121,.3);color:#E6ECF8;font-size:13px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dreidel-turn b{color:#fff}.dreidel-round{color:#C9D3EA}
-.dreidel-caption{display:flex;justify-content:space-between;width:min(100%,440px,52svh);margin:8px auto 0;padding:0 8px;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.dreidel-mark{position:absolute;z-index:2;top:12px;inset-inline-end:14px;font-family:var(--f-display);font-style:italic;font-size:13px;font-weight:500;letter-spacing:.02em;color:rgba(248,231,176,.72);pointer-events:none}
 .dreidel-page .btn.dreidel-spin{width:100%;min-height:58px;font-size:19px;border-radius:14px}
 .dreidel-spin small{font-weight:600;opacity:.85;font-variant-numeric:tabular-nums}
 .dreidel-pass{margin:0;text-align:center;font-weight:700;color:var(--tchelet-deep)}
@@ -193,20 +208,20 @@
 
 @keyframes dreidel-pop{0%{transform:scale(1.6)}100%{transform:scale(1)}}
 @keyframes dreidel-in{0%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.dreidel-pot-n,.dreidel-result,.dreidel-final{animation:none}.dreidel-candles i.lit::before{animation:none}.dreidel-timer-bar i{transition:none}}
+@media (prefers-reduced-motion:reduce){.dreidel-pot-n,.dreidel-result,.dreidel-final,.dreidel-chanukah::before,.dreidel-countdown .dg,.dreidel-countdown .sep{animation:none}.dreidel-menorah i.lit::before{animation:none}.dreidel-timer-bar i{transition:none}}
 
 /* ── wide screens: the picture beside the start; the table beside the controls ─────────────── */
 @media (min-width:760px){
   .dreidel-page{padding-top:26px}
-  .dreidel-cover{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:stretch}
-  .dreidel-cover .dreidel-hero-art{height:100%;min-height:300px}
+  .dreidel-hero-art{aspect-ratio:21/8}
+  .dreidel-cover{max-width:640px;margin-inline:auto}
   .dreidel-ways{grid-template-columns:1fr 1fr}
   .dreidel-letters{grid-template-columns:repeat(4,minmax(0,1fr))}
   .dreidel-play{padding:26px}
   .dreidel-game{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:28px}
   .dreidel-game>*{grid-column:2}
   .dreidel-game>.dreidel-stage{grid-column:1;grid-row:1/span 12;position:sticky;top:84px}
-  .dreidel-table,.dreidel-caption{width:min(100%,480px,64svh)}
+  .dreidel-table{width:min(100%,480px,64svh)}
   .dreidel-coins{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
 }
 
@@ -227,4 +242,11 @@
   .dreidel-letters li{padding:12px}
 }
 .dreidel-play>.dreidel-muted{text-align:center;margin:16px 0 0}
-@media (max-width:520px){.dreidel-cover .dreidel-hero-art{aspect-ratio:16/8}}
+.dreidel-sound{color:var(--ink-2)}.dreidel-sound svg{display:block}.dreidel-head+.dreidel-hero-art{margin-top:4px}
+/* without the picture (the game, the rooms): «ХАНУКА!» and the countdown in one row, so the table stays on the first screen */
+.dreidel-chanukah:not(.overlap){display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 14px;padding:10px 18px;border-radius:18px;margin-bottom:16px}
+.dreidel-chanukah:not(.overlap) .dreidel-ch-title{font-size:clamp(20px,5.4vw,26px)}
+.dreidel-chanukah:not(.overlap) .dreidel-countdown .dg{width:clamp(22px,6vw,28px);height:clamp(32px,8.4vw,38px);font-size:clamp(19px,5vw,24px)}
+.dreidel-chanukah:not(.overlap) .dreidel-countdown .sep{font-size:clamp(17px,4.6vw,22px)}
+.dreidel-chanukah:not(.overlap) .dreidel-ch-line{flex-basis:100%}
+@media (max-width:420px){.dreidel-chanukah:not(.overlap) .dreidel-menorah{display:none}}

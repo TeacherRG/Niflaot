@@ -15,7 +15,7 @@ import { validCode } from '../core/quizGame';
 import { cleanSettings, DREIDEL_DEFAULTS, DREIDEL_MAX_PLAYERS, DREIDEL_ROUND_CHOICES, DREIDEL_STARTS, DREIDEL_TURN_MS, roundsOf, shownFace, spinTurn, startGame, startOf } from '../core/dreidelRules';
 import type { DreidelRoomState, DreidelSettings } from '../core/dreidelRules';
 import { anteSound, coinSound, dreidelSoundOn, fanfare, landSound, primeDreidelSound, setDreidelSound, spinSound } from '../core/dreidelSound';
-import { chanukahNow, type ChanukahDay } from '../core/chanukah';
+import { chanukahEvening, chanukahNow, type ChanukahDay } from '../core/chanukah';
 import { inIsrael } from '../core/clock';
 import { timeZone } from '../core/places';
 import { readJSON, writeJSON } from '../core/storage';
@@ -56,9 +56,8 @@ export function DreidelPage({ code, host }: { code?: string; host?: boolean }) {
           <DreidelOffline key={code} kind={code === 'solo' ? 'bots' : 'local'} />
         ) : !dreidelAvailable() ? (
           <>
-            <DreidelHead title={t('dr.title')} sub={t('dr.off')} />
+            <DreidelHead title={t('dr.title')} sub={t('dr.off')} art />
             <div className="dreidel-cover">
-              <img className="dreidel-hero-art" src={heroArt} width={1280} height={714} alt={t('dr.heroAlt')} />
               <section className="dreidel-panel dreidel-start">
                 <div className="dreidel-stack">
                   <a className="btn dreidel-primary" href="#/dreidel/solo">{t('dr.solo')}</a>
@@ -138,9 +137,8 @@ function DreidelHome() {
   };
   return (
     <>
-      <DreidelHead title={t('dr.heroH')} sub={t('dr.heroP')} />
+      <DreidelHead title={t('dr.heroH')} sub={t('dr.heroP')} art />
       <div className="dreidel-cover">
-      <img className="dreidel-hero-art" src={heroArt} width={1280} height={714} alt={t('dr.heroAlt')} />
       <section className="dreidel-panel dreidel-start">
         <h2>{t('dr.startH')}</h2>
         <button className="btn dreidel-primary" disabled={busy} onClick={create}>{busy ? t('dr.creating') : t('dr.create')}</button>
@@ -323,6 +321,7 @@ function DreidelHost({ code }: { code: string }) {
       )}
       {hintNode}
     </div>
+    <CoinNote />
     </>
   );
 }
@@ -368,7 +367,7 @@ function DreidelRules({ value, onChange }: { value: DreidelSettings; onChange: (
  * The page header — first on every dreidel page: «Ханука 5787 · חנוכה», the title, a line under it, the sound switch;
  * the night of Hanukkah right under it. `who` — the player's own name, as a chip next to the title.
  */
-function DreidelHead({ title, sub, who }: { title: string; sub?: string; who?: string }) {
+function DreidelHead({ title, sub, who, art }: { title: string; sub?: string; who?: string; art?: boolean }) {
   const { t, ui } = useI18n();
   return (
     <>
@@ -376,13 +375,23 @@ function DreidelHead({ title, sub, who }: { title: string; sub?: string; who?: s
         <div className="dreidel-head-text">
           <span className="dreidel-eyebrow">{t('dr.season')}{ui !== 'he' && <> · <span className="he" lang="he">חנוכה</span></>}</span>
           <h1>{title}{who && <span className="dreidel-who">{who}</span>}</h1>
-          {sub && <p>{sub}</p>}
         </div>
         <SoundToggle />
       </header>
-      <ChanukahBanner />
+      {art && <img className="dreidel-hero-art" src={heroArt} width={1280} height={714} alt={t('dr.heroAlt')} fetchPriority="high" />}
+      <ChanukahBanner overlap={art} />
+      {sub && <p className="dreidel-lead">{sub}</p>}
     </>
   );
+}
+
+/** A note at the very bottom of the page — the Pelecoin and the virtual coins (new players do not know what they are). */
+function CoinNote({ text }: { text?: string }) {
+  const { t } = useI18n();
+  const { token, me } = useAccount();
+  const game = useGame();
+  const withAccount = !!token && !!me?.user.active && game;
+  return <p className="dreidel-footnote">* {text ?? t(withAccount ? 'dr.reserve' : token && !game ? 'dr.gameOff' : 'dr.guestCoins')}</p>;
 }
 
 const IconScreen = () => (
@@ -392,30 +401,47 @@ const IconPhone = () => (
   <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5" /><path d="M11 18.5h2" /></svg>
 );
 
-/** «Сегодня — N-я ночь Хануки»: the night and the candles, by the reader's city; up to a month before — how many days are left. */
-function ChanukahBanner() {
+/** «ХАНУКА!»: a second-by-second countdown to the evening of the next night (by the reader's city); in the evening — the night and its candles. */
+function ChanukahBanner({ overlap }: { overlap?: boolean }) {
   const { t } = useI18n();
+  const [now, setNow] = useState(() => Date.now());
   const [day, setDay] = useState<ChanukahDay | null>(() => chanukahNow());
+  const [at, setAt] = useState<Date | null>(() => chanukahEvening());
   useEffect(() => {
-    const timer = setInterval(() => setDay(chanukahNow()), 60_000);
+    const timer = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(timer);
   }, []);
+  // the evening came — find the next one
+  useEffect(() => {
+    if (at && now < at.getTime()) return;
+    setDay(chanukahNow());
+    setAt(chanukahEvening());
+  }, [Math.floor(now / 60_000), at && now >= at.getTime()]);
   if (!day) return null;
-  const text = day.kind === 'until' ? t('dr.ch.until', { n: day.days })
-    : day.kind === 'day8' ? t('dr.ch.day8')
-    : t(day.kind === 'now' ? 'dr.ch.now' : 'dr.ch.tonight', { n: day.n });
   const n = day.kind === 'now' || day.kind === 'tonight' ? day.n : 0;
+  const left = at ? Math.max(0, Math.round((at.getTime() - now) / 1000)) : null;
+  const clock = left === null ? '' : [Math.floor(left / 3600), Math.floor(left / 60) % 60, left % 60].map((v) => String(v).padStart(2, '0')).join(':');
+  const line = day.kind === 'now' ? t('dr.ch.now', { n }) : day.kind === 'tonight' ? t('dr.ch.tonight', { n }) : day.kind === 'day8' ? t('dr.ch.day8') : '';
   return (
-    <p className={'dreidel-chanukah' + (n ? ' on' : '')} role="status">
-      {n > 0 && (
-        <span className="dreidel-candles" aria-hidden="true">
-          {Array.from({ length: 8 }, (_, i) => <i key={i} className={i >= 8 - n ? 'lit' : ''} />)}
-          <i className="shamash lit" />
+    <div className={'dreidel-chanukah' + (overlap ? ' overlap' : '') + (n ? ' on' : '')} role="timer" aria-label={t('dr.ch.title') + (clock ? ' ' + clock : '') + (line ? '. ' + line : '')}>
+      <span className="dreidel-menorah" aria-hidden="true">
+        {Array.from({ length: 9 }, (_, i) => <i key={i} className={(i === 4 ? 'shamash ' : '') + (i === 4 || lit(i, n) ? 'lit' : '')} />)}
+      </span>
+      <b className="dreidel-ch-title">{t('dr.ch.title')}</b>
+      {clock && (
+        <span className="dreidel-countdown" aria-hidden="true">
+          {clock.split('').map((c, i) => c === ':' ? <i key={i} className="sep">:</i> : <span key={i + c} className="dg">{c}</span>)}
         </span>
       )}
-      <span>{text}{n > 0 && <small>{t('dr.ch.candles', { n })}</small>}</span>
-    </p>
+      {line && <span className="dreidel-ch-line">{line}{n > 0 && <small>{t('dr.ch.candles', { n })}</small>}</span>}
+    </div>
   );
+}
+
+/** The menorah: 8 candles and the shamash in the middle; night `n` lights `n` candles from the right (as they are added). */
+function lit(i: number, n: number) {
+  const k = i < 4 ? i : i - 1; // 0…7 without the shamash, left to right
+  return k >= 8 - n;
 }
 
 /** 🔊 / 🔇 — the sounds of the game, on this device. */
@@ -425,7 +451,10 @@ function SoundToggle() {
   return (
     <button type="button" className="dreidel-sound" aria-pressed={on} title={t(on ? 'dr.soundOff' : 'dr.soundOn')} aria-label={t(on ? 'dr.soundOff' : 'dr.soundOn')}
       onClick={() => { setDreidelSound(!on); setOn(!on); if (!on) primeDreidelSound(); }}>
-      {on ? '🔊' : '🔇'}
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />
+        {on ? <path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" /> : <path d="M16 9.5l5 5M21 9.5l-5 5" />}
+      </svg>
     </button>
   );
 }
@@ -510,9 +539,9 @@ function GameBoard({ view, me, onSpin, onSettled, offline }: { view: DreidelView
             <span>{t('dr.turn')}</span> <b>{(spinning ? view.last?.name : shown.turnName) ?? '—'}</b>
           </div>
         )}
+        <span className="dreidel-mark" aria-hidden="true">© {SITE_HOST} 5787</span>
         <Dreidel3D face={face} spinning={spinning} onSpinEnd={landed} pe={pe} />
       </div>
-      <p className="dreidel-caption"><span>{t('dr.brand')}</span><span>{t('dr.season')}</span></p>
       </div>
       {me && shown.phase === 'playing' && (
         myTurn
@@ -732,9 +761,9 @@ function DreidelPlayer({ code, seat, onSeat }: { code: string; seat?: boolean; o
           <button className={'btn dreidel-primary' + (name.trim() ? '' : ' dreidel-soft')}>{t('dr.join')}</button>
         </form>
         {hintNode}
-        <p className="dreidel-muted">{t(withAccount ? 'dr.reserve' : token && !game ? 'dr.gameOff' : 'dr.guestCoins')}</p>
         {!seat && <LangChoice />}
       </div>
+      {!seat && <CoinNote />}
       </>
     );
   if (!seat && view.phase === 'lobby')
@@ -862,11 +891,11 @@ function DreidelOffline({ kind }: { kind: 'bots' | 'local' }) {
           )}
           <DreidelRules value={rules} onChange={setRules} />
           <button className="btn dreidel-primary" onClick={play}>{t('dr.soloStart')}</button>
-          <p className="dreidel-muted">{t('dr.soloCoins')}</p>
         </section>
         {hintNode}
         <a className="dreidel-copy" href="#/dreidel">{t('dr.withFriends')}</a>
       </div>
+      <CoinNote text={t('dr.soloCoins')} />
       </>
     );
   // on one phone the board belongs to whoever's turn it is; against the computer — to you
@@ -892,12 +921,12 @@ function DreidelOffline({ kind }: { kind: 'bots' | 'local' }) {
     <DreidelHead title={t(local ? 'dr.localH' : 'dr.soloH')} />
     <div className="dreidel-room dreidel-play">
       <GameBoard view={view} me offline={kind} onSpin={() => current && spin(current.pid)} onSettled={settled} />
-      <p className="dreidel-muted">{t('dr.soloCoins')}</p>
       <div className="dreidel-host-actions">
         {room.phase === 'final' && <button className="btn dreidel-primary" onClick={play}>{t('dr.again')}</button>}
         <button className="btn" onClick={() => setRoom(null)}>{t('dr.newGame')}</button>
       </div>
     </div>
+    <CoinNote text={t('dr.soloCoins')} />
     </>
   );
 }
