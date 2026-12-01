@@ -8,7 +8,8 @@ import type { Accounts } from './accounts';
 import { DREIDEL_MAX_PLAYERS, DREIDEL_START, finishGame, spinTurn, startGame, type DreidelPlayer, type DreidelRoomState } from '../../src/core/dreidelRules';
 
 type Player = DreidelPlayer;
-type Room = DreidelRoomState & { code: string; hostKey: string; created: number };
+/** `real` — the game is played with the accounts' Pelecoin (every player has an account and the coins were put aside). */
+type Room = DreidelRoomState & { code: string; hostKey: string; created: number; real?: boolean };
 type Tag = { role: 'host' } | { role: 'player'; pid: string; account?: boolean; name?: string };
 
 export interface DreidelEnv {
@@ -37,6 +38,8 @@ function publicView(room: Room, now: number, pid?: string) {
     turnName: current?.name ?? null,
     last: room.last ? { id: room.last.id, name: room.last.name, face: room.last.face, delta: room.last.delta, at: room.last.at, ante: room.last.ante } : null,
     now,
+    // real Pelecoin: in the lobby — if everyone so far has an account; after the start — if the coins were put aside
+    real: room.phase === 'lobby' ? room.players.length > 0 && room.players.every((p) => p.accountId) : !!room.real,
     me: me ? { name: me.name, coins: me.coins, canSpin: room.phase === 'playing' && current?.pid === me.pid } : null,
   };
 }
@@ -102,8 +105,12 @@ export class DreidelRoom extends DurableObject<DreidelEnv> {
   private async startRoom(room: Room): Promise<boolean> {
     if (room.phase !== 'lobby' || room.players.length < 2) return false;
     const accounts = room.players.filter((p) => p.accountId);
-    if (accounts.length > 0 && accounts.length !== room.players.length) return false;
-    if (accounts.length && !this.env.DREIDEL_INTERNAL_SECRET) return false;
+    // Guests and accounts together, or no link to the wallets: everyone plays with virtual coins, the wallets are not touched.
+    if (accounts.length !== room.players.length || !this.env.DREIDEL_INTERNAL_SECRET) {
+      room.real = false;
+      startGame(room);
+      return true;
+    }
     for (const p of accounts) {
       const result = await this.accountCall('reserve', { userId: p.accountId, room: roomRef(room) });
       if (!result?.ok) {
@@ -124,6 +131,7 @@ export class DreidelRoom extends DurableObject<DreidelEnv> {
       }
       p.escrowed = true;
     }
+    room.real = true;
     startGame(room);
     return true;
   }
@@ -190,7 +198,7 @@ export class DreidelRoom extends DurableObject<DreidelEnv> {
       if (m.t === 'start') {
         changed = await this.startRoom(room);
         if (!changed) {
-          startError = this.env.DREIDEL_INTERNAL_SECRET ? 'balance' : 'escrow';
+          if (room.phase === 'final') startError = 'balance';
           if (room.phase === 'final') changed = true;
         }
       }
@@ -204,11 +212,6 @@ export class DreidelRoom extends DurableObject<DreidelEnv> {
           if (room.phase === 'lobby') existing.name = name;
           changed = true;
         } else if (room.phase === 'lobby' && room.players.length < DREIDEL_MAX_PLAYERS) {
-          const existingAccountMode = room.players.some((p) => !!p.accountId);
-          if (room.players.length && existingAccountMode !== !!tag.account) {
-            ws.send(JSON.stringify({ error: 'mode' }));
-            return;
-          }
           room.players.push({ pid: tag.pid, name, coins: DREIDEL_START, ...(tag.account ? { accountId: tag.pid } : {}) });
           changed = true;
         } else {

@@ -44,6 +44,8 @@ export type DreidelView = {
   turnName: string | null;
   last: { id: number; name: string; face: 'נ' | 'ג' | 'ה' | 'ש'; delta: number; at: number; ante?: 'round' | 'empty' } | null;
   now: number;
+  /** real Pelecoin of the accounts; false — virtual coins (guests in the room) */
+  real?: boolean;
   me: { name: string; coins: number; canSpin: boolean } | null;
 };
 

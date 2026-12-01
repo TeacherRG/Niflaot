@@ -111,7 +111,7 @@ function Status({ status, error }: { status: string; error?: string }) {
   if (status !== 'open') return <p className="dreidel-muted">{t(status === 'lost' ? 'dr.lost' : 'dr.connecting')}</p>;
   if (!error) return null;
   if (error === 'full') return <p className="dreidel-error">{t('dr.full', { n: DREIDEL_MAX_PLAYERS })}</p>;
-  const keys = { started: 'dr.started', balance: 'dr.balance', mode: 'dr.mode', escrow: 'dr.escrow', ticket: 'dr.ticketRetry' } as const;
+  const keys = { started: 'dr.started', balance: 'dr.balance', escrow: 'dr.escrow', ticket: 'dr.ticketRetry' } as const;
   return <p className="dreidel-error">{t(keys[error as keyof typeof keys] ?? 'dr.needName')}</p>;
 }
 
@@ -153,8 +153,9 @@ function DreidelHost({ code }: { code: string }) {
         <>
           <h2>{t('dr.players', { n: view.count })}</h2>
           <PlayerList view={view} />
-          <button className="btn dreidel-primary" disabled={view.count < 2} onClick={() => send({ t: 'start' })}>{t('dr.begin')}</button>
-          {view.count < 2 && <p className="dreidel-muted">{t(seated ? 'dr.min2' : 'dr.min2Seat')}</p>}
+          <button className="btn dreidel-primary" disabled={!seated || view.count < 2} onClick={() => send({ t: 'start' })}>{t('dr.begin')}</button>
+          {!seated ? <p className="dreidel-muted">{t('dr.min2Seat')}</p> : view.count < 2 && <p className="dreidel-muted">{t('dr.min2')}</p>}
+          <CoinsNote view={view} />
         </>
       ) : (
         <>
@@ -167,6 +168,14 @@ function DreidelHost({ code }: { code: string }) {
       )}
     </div>
   );
+}
+
+/** What the room plays with: guests and accounts together — virtual coins for everyone, the Pelecoin are not touched. */
+function CoinsNote({ view }: { view: DreidelView }) {
+  const { t } = useI18n();
+  const { token } = useAccount();
+  if (!token || view.real !== false || view.count < 2) return null;
+  return <p className="dreidel-muted">{t('dr.virtualMix')}</p>;
 }
 
 function PlayerList({ view }: { view: DreidelView }) {
@@ -332,6 +341,18 @@ function DreidelPlayer({ code, seat, onSeat }: { code: string; seat?: boolean; o
   }, [status]);
   const seated = !!view?.me;
   useEffect(() => { onSeat?.(seated); }, [seated]);
+  // The host always plays: their seat joins by itself when the name is known (the account's nick or the name from before).
+  const autoSent = useRef<DreidelView | null>(null);
+  useEffect(() => {
+    if (!seat || status !== 'open' || !view || view.me || view.phase !== 'lobby' || autoSent.current) return;
+    if (!withAccount && !name.trim()) return;
+    autoSent.current = view;
+    const n = name.trim() || account?.user.nick || '';
+    if (n) saveDreidelName(code, n);
+    setJoined(true);
+    send({ t: 'hello', name: n });
+  }, [seat, status, view, withAccount]);
+  useEffect(() => { if (status !== 'open') autoSent.current = null; }, [status]);
   if (seat && view && !view.me && view.phase !== 'lobby') return null;
   if (seat && view?.me && view.phase === 'lobby') return <p className="dreidel-seated">✓ {t('dr.seated', { name: view.me.name })}</p>;
   if (!view && error !== 'escrow' && error !== 'ticket') return seat ? null : <Status status={status} error={error} />;
@@ -361,11 +382,18 @@ function DreidelPlayer({ code, seat, onSeat }: { code: string; seat?: boolean; o
         <p className="dreidel-muted">{t(withAccount ? 'dr.reserve' : 'dr.guestCoins')}</p>
       </div>
     );
-  const board = (
-    <>
-      <GameBoard view={view} me onSpin={() => send({ t: 'spin' })} />
-    </>
-  );
+  if (!seat && view.phase === 'lobby')
+    return (
+      <div className="dreidel-room">
+        <Status status={status} error={error} />
+        <h1>{t('dr.title')} · {view.me.name}</h1>
+        <p className="dreidel-seated">✓ {t('dr.waitStart')}</p>
+        <h2>{t('dr.players', { n: view.count })}</h2>
+        <PlayerList view={view} />
+        <CoinsNote view={view} />
+      </div>
+    );
+  const board = <GameBoard view={view} me onSpin={() => send({ t: 'spin' })} />;
   if (seat) return <><Status status={status} error={error} />{board}</>;
   return (
     <div className="dreidel-room">
