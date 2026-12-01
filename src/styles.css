@@ -4607,10 +4607,12 @@ html.rm-focus .rm-split:not(.solo) .rm-tools>:not(.rm-focus-btn){display:none}
 .gr-table td{border-bottom:1px solid var(--line);padding:6px;vertical-align:top}
 .gr-w{font-size:1.35em;white-space:nowrap;text-align:right;width:1%}
 .gr-base{font-size:1.15em}
+.gr-kq{display:block;font-family:var(--f-ui,inherit);font-size:11px;color:var(--gold-deep);text-align:right}
 .gr-mean{color:var(--ink)}
 .gr-muted{color:var(--muted)}
 .gr-chip{display:inline-block;margin:0 6px 3px 0;padding:1px 8px;border-radius:99px;background:var(--tchelet-soft);font-size:12.5px}
 .gr-chip .he{font-size:1.15em}
 .gr-suf{background:var(--gold-soft)}
+.gr-note{display:block;margin-top:4px;padding:4px 8px;border-inline-start:3px solid var(--gold-line);background:var(--gold-soft);border-radius:6px;font-size:12.5px;line-height:1.4}
 .gr-det{color:var(--ink)}
 @media (max-width:560px){.gr-table thead{display:none}.gr-table tr{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:6px 0;border-bottom:1px solid var(--line)}.gr-table td{border:0;padding:0}.gr-table td.gr-w{grid-row:span 2}}

@@ -2,7 +2,7 @@
  * «Святое чтение» (src/core/reading.ts): в public/reading/tehillim — все 150 глав, число слов совпадает с index.json,
  * читается кери (нет ктива в скобках), Имена — в полном написании, как на Sefaria (нет замен проекта ה׳, אלקים).
  */
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { ALIYOT, SHNAYIM, aliyahOfDay, shnayimParsha, type ShnayimText } from '../src/core/shnayim';
 import { PRAYERS } from '../src/core/siddur';
 import { GLOSS, glossWord } from '../src/core/siddurGloss';
@@ -251,7 +251,7 @@ for (const prayer of PRAYERS) {
       }
     }
 }
-const sidSample: [string, string][] = [['בְּשָֹפָה', 'бесофо'], ['שִֹֽיחַ', 'сиах'], ['י״ה', 'Йуд-Кей'], ['בו״ה', 'бе-Вов-Кей'], ['לַייָ', 'ла-Адойной'], ['מֶֽלֶךְ', 'мелех'],
+const sidSample: [string, string][] = [['אֱלֺהִים', 'Элоґим'], ['וֵאלֺהֵי', 'вей-Элоґей'], ['לֵאלֺהֵֽינוּ', 'лей-Элоґейну'], ['שָׂדָי', 'содой'], ['שַׁדַּי', 'Шадай'], ['אֱלָהָנָא', 'Элоґоно'], ['בְּשָֹפָה', 'бесофо'], ['שִֹֽיחַ', 'сиах'], ['י״ה', 'Йуд-Кей'], ['בו״ה', 'бе-Вов-Кей'], ['לַייָ', 'ла-Адойной'], ['מֶֽלֶךְ', 'мелех'],
   // сидур Хабада: холам перед ש — точкой ש (משֶׁה), ו без точки, две шва в конце слова (владелец, 30.11.2026: «в Минхе нет транслита»)
   ['אֶל־משֶׁה', 'эл-мойше'], ['חשֶׁךְ', 'хойшех'], ['שְׁלשָׁה', 'шелойшо'], ['ישְׁבֵי', 'йойшевей'], ['חַטֹּאות', 'хатойс'], ['חַטָּאוֹת', 'хатоойс'], ['דְּרומִית', 'дероймис'], ['הַקּשְׁטְ', 'ґакойшт'], ['אִישׁ', 'иш']];
 // украинский транслит (владелец, 30.11.2026): ה — «г», ג — «ґ», хирик — «і», «йі» — «ї»
@@ -262,6 +262,16 @@ for (const [v, want, pron] of ukSample) {
   if (got !== want) errors.push(`транслит uk/${pron}: «${got}», нужно «${want}»`);
 }
 if (translitSiddurToken('יְיָ', 'uk') !== 'Адойной') errors.push(`транслит uk: יְיָ — «${translitSiddurToken('יְיָ', 'uk')}»`);
+// переводы сидура — по замечаниям раввина (01.12.2026): ни «Сатаны», ни «Psalm», ни «Спасителя»; Ціон, Єрушалаїм, Mosche
+{
+  const BAD: Record<string, RegExp> = { de: /\bSatan|\bPsalm|\bMose\b|\bMoses\b|\bGott(es)?\b|Messias|Heiland/, uk: /сатан|псалом|Спасител|Сіон|Єрусалим|Месі|Мойсе|(?<![\p{L}-])Бог|(?<![\p{L}-])Господ/u };
+  for (const f of readdirSync('public/reading/siddur')) {
+    const m = f.match(/-(de|uk)\.json$/);
+    if (!m) continue;
+    for (const [k, v] of Object.entries(JSON.parse(readFileSync(`public/reading/siddur/${f}`, 'utf8')) as Record<string, string>))
+      if (BAD[m[1]].test(v)) errors.push(`Сидур ${f}: ${k} — «${v}»`);
+  }
+}
 for (const [w, want] of sidSample) if (translitSiddurToken(w, 'ru') !== want) errors.push(`Шахарит: ${w} — «${translitSiddurToken(w, 'ru')}», нужно «${want}»`);
 // правила транслита (владелец, 19.11.2026, по образцу сефардской Амиды): ה на конце не читается — и с мапиком, в обоих
 // произношениях; сефардское ru — цере, сеголь, шва-на «э», цере с йудом «эй», ל на конце и перед י — «ль», «я / е / ю / и»
