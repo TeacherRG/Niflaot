@@ -389,11 +389,35 @@ export function siddurBareVav(part: string): string {
   return part.replace(/([\u05D0-\u05EA][\u05BC\u05C1\u05C2]*)ו(?=[\u05D0-\u05EA])/gu, '$1ו\u05B9');
 }
 
+/**
+ * Огрехи огласовки в выгрузке сидура (филологическая вычитка, 01.12.2026): точку син в нескольких местах заменяет холам
+ * при другой гласной или перед וֹ, а в паре слов знак стоит не там. Ключ — слово без кантилляции и метега (NFD).
+ */
+const SIDDUR_WORD_FIX: Record<string, string> = {
+  // יָשִים — без точки: «ставит» (שׂים), не «шим»
+  'יָשִים': 'יָשִׂים',
+  // נשֵֹׁא — холам нуна стоит на ש, и при нём точка шин: נֹשֵׂא «прощающий» (נֹשֵׂא עָוֺן)
+  'נשֵֹׁא': 'נֹשֵׂא',
+};
+const fixKey = (w: string) => w.normalize('NFD').replace(/[\u0591-\u05AF\u05BD]/gu, '');
+const FIX = new Map(Object.entries(SIDDUR_WORD_FIX).map(([k, v]) => [fixKey(k), v]));
+
+/** Холам хасер не над ו — холам; точка син холамом: ש с холамом перед וֹ (לַעֲשֹוֹת — «лаасойс»); ישראל с камацем под ש (יִשָֹרָאֵל) — «Йисроэйл». */
+function siddurSin(part: string): string {
+  // холам хасер (U+05BA) в выгрузке стоит и не над ו (אֱלֺהֵינוּ, לֺא) — это обычный холам; над ו — согласная ו с холамом (מִצְוֺת)
+  let x = part.normalize('NFD').replace(/([\u05D0-\u05D4\u05D6-\u05EA][\u05B0-\u05BC\u05C1\u05C2]*)\u05BA/gu, '$1\u05B9');
+  x = x.replace(/ש\u05B9(?=[\u05BC]?ו\u05B9)/gu, 'ש\u05C2');
+  if (/^[והבלמכש]*ישראל$/u.test(x.replace(/[\u0591-\u05C7]/gu, ''))) x = x.replace(/ש[\u05B0-\u05BB]*\u05B9/u, 'ש\u05B0\u05C2');
+  return x;
+}
+
 export function translitSiddurToken(token: string, lang: TrLang, pron: Pron = 'ash'): string {
   const abbr = SIDDUR_ABBR[token.replace(/["\u05F4]/gu, '\u05F4')];
   if (abbr) return abbr[pron][lang];
+  token = FIX.get(fixKey(token)) ?? token;
   const normalized = token
     .split(MAQAF)
+    .map(siddurSin)
     .map(siddurHolam)
     .map(siddurBareVav)
     .map((part) => {
