@@ -1,8 +1,9 @@
 /**
  * «Дрейдл» — the rules of a room, as pure functions (the worker's DreidelRoom uses them; scripts/check-dreidel.ts checks them).
  * Every player starts with 10 coins and antes one; on their turn a player spins: נ — nothing, ג — the whole pot, ה — half
- * (rounded up), ש — one coin into the pot. A player without coins is out: the turn skips them. When the pot is empty, everyone
- * still in antes one again. One player left with coins — the game is over; what is left in the pot is shared out.
+ * (rounded up), ש — one coin into the pot. A player without coins is out: the turn skips them. Everyone still in antes one again
+ * at the start of every round (the turn comes back to the first player) and whenever the pot is empty or holds one coin —
+ * the classic rules. One player left with coins — the game is over; what is left in the pot is shared out.
  */
 export const DREIDEL_FACES = ['נ', 'ג', 'ה', 'ש'] as const;
 export type DreidelFace = (typeof DREIDEL_FACES)[number];
@@ -10,7 +11,9 @@ export const DREIDEL_START = 10;
 export const DREIDEL_MAX_PLAYERS = 30;
 
 export type DreidelPlayer = { pid: string; name: string; coins: number; accountId?: string; escrowed?: boolean };
-export type DreidelSpin = { id: number; pid: string; name: string; face: DreidelFace; delta: number; at: number };
+/** `ante` — after this spin everyone still in put one coin in: `round` — a new round began, `empty` — the pot was (almost) empty. */
+export type DreidelAnte = 'round' | 'empty';
+export type DreidelSpin = { id: number; pid: string; name: string; face: DreidelFace; delta: number; at: number; ante?: DreidelAnte };
 export type DreidelRoomState = {
   phase: 'lobby' | 'playing' | 'final';
   players: DreidelPlayer[];
@@ -50,19 +53,34 @@ export function startGame(room: DreidelRoomState) {
   room.settled = false;
 }
 
-/** After a spin: the game may end; an empty pot is refilled by everyone still in; the turn goes to the next player with coins. */
-export function advanceTurn(room: DreidelRoomState) {
-  if (room.players.filter((p) => p.coins > 0).length <= 1) return finishGame(room);
-  if (room.pot === 0) {
-    for (const p of room.players) if (p.coins > 0) { p.coins -= 1; room.pot += 1; }
-    if (room.players.filter((p) => p.coins > 0).length <= 1) return finishGame(room);
-  }
+/** The next player after seat `from` who still has coins, or -1. */
+function nextSolvent(room: DreidelRoomState, from: number) {
   const n = room.players.length;
   for (let k = 1; k <= n; k++) {
-    const next = (room.turn + k) % n;
-    if (room.players[next].coins > 0) { room.turn = next; return; }
+    const i = (from + k) % n;
+    if (room.players[i].coins > 0) return i;
   }
-  finishGame(room);
+  return -1;
+}
+
+const solventCount = (room: DreidelRoomState) => room.players.filter((p) => p.coins > 0).length;
+
+/**
+ * After a spin: the game may end; a new round or an (almost) empty pot — everyone still in antes one; the turn goes to the next
+ * player with coins.
+ */
+export function advanceTurn(room: DreidelRoomState) {
+  if (solventCount(room) <= 1) return finishGame(room);
+  let next = nextSolvent(room, room.turn);
+  if (next < 0) return finishGame(room);
+  const ante: DreidelAnte | undefined = room.pot <= 1 ? 'empty' : next <= room.turn ? 'round' : undefined;
+  if (ante) {
+    for (const p of room.players) if (p.coins > 0) { p.coins -= 1; room.pot += 1; }
+    if (room.last) room.last.ante = ante;
+    if (solventCount(room) <= 1) return finishGame(room);
+    if (room.players[next].coins <= 0) next = nextSolvent(room, next);
+  }
+  room.turn = next;
 }
 
 /** One spin by `pid` with the face the server drew (`r` — a random number); false if it is not their turn. */
