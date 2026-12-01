@@ -250,11 +250,15 @@ function GameBoard({ view, me, onSpin, onSettled, solo }: { view: DreidelView; m
   const latest = useRef(view);
   latest.current = view;
   const animating = useRef<number | null>(null);
+  const shownPhase = useRef(shown.phase);
+  shownPhase.current = shown.phase;
   useEffect(() => {
     const id = view.last?.id ?? 0;
     if (animating.current === null) { animating.current = id; setShown(view); return; }
     if (spinning) return;
     if (id !== animating.current) { animating.current = id; setSpinning(true); return; }
+    // the host ended the game without a spin — celebrate the result too
+    if (view.phase === 'final' && shownPhase.current !== 'final') celebrate('big');
     setShown(view);
   }, [view]);
   const landed = () => {
@@ -268,10 +272,12 @@ function GameBoard({ view, me, onSpin, onSettled, solo }: { view: DreidelView; m
   const face = spinning ? view.last?.face : shown.last?.face;
   const last = shown.last;
   const rich = shown.players.filter((p) => p.coins > 0);
-  // the winner — the last one with coins; stopped early — whoever has the most coins (a tie — no winner)
+  // Every game has a result: the last one with coins; stopped early — whoever has the most coins; several with the most — they win
+  // together; everyone equal — friendship won.
   const top = Math.max(0, ...shown.players.map((p) => p.coins));
-  const leaders = shown.players.filter((p) => p.coins === top);
-  const winner = shown.phase !== 'final' ? null : rich.length === 1 ? rich[0].name : leaders.length === 1 ? leaders[0].name : null;
+  const leaders = rich.length === 1 ? rich : shown.players.filter((p) => p.coins === top);
+  const winner = shown.phase === 'final' && leaders.length === 1 ? leaders[0].name : null;
+  const friendship = shown.phase === 'final' && leaders.length > 1 && leaders.length === shown.players.length;
   const myTurn = !!me && !!view.me?.canSpin && !spinning;
   const potDelta = last && !spinning && !last.ante ? -last.delta : 0;
   return (
@@ -304,10 +310,12 @@ function GameBoard({ view, me, onSpin, onSettled, solo }: { view: DreidelView; m
       )}
       {shown.phase === 'final' && (
         <div className="dreidel-final">
-          <span aria-hidden="true">🏆</span>
+          <span aria-hidden="true">{friendship ? '🤝' : '🏆'}</span>
           <h2>{t('dr.finished')}</h2>
+          <p className="dreidel-verdict">{winner ? t('dr.winner', { name: winner })
+            : friendship ? t('dr.friendship', { n: top })
+            : t('dr.together', { names: leaders.map((p) => p.name).join(', '), n: top })}</p>
           {shown.ended && <p className="dreidel-muted">{t(shown.ended === 'host' ? 'dr.endedHost' : 'dr.endedTime')}</p>}
-          {winner ? <p>{t('dr.winner', { name: winner })}</p> : <p>{t('dr.draw')}</p>}
           {winner && me && winner === shown.me?.name && <ShareWin />}
           {shown.me?.gained ? <p className="dreidel-gained">{t('dr.gained', { n: shown.me.gained })}</p>
             : shown.me?.capped ? <p className="dreidel-muted">{t('dr.capped')}</p> : null}

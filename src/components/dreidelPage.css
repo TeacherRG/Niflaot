@@ -44,3 +44,4 @@
 .dreidel-hero{padding-top:12px}
 .dreidel-gained{font-weight:700;color:var(--gold-deep);margin:6px 0}
 .dreidel-soft{opacity:.6}.dreidel-hint p{margin:0 0 16px;line-height:1.5;white-space:pre-line}.dreidel-hint-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.dreidel-verdict{font-size:1.15em;font-weight:750}
