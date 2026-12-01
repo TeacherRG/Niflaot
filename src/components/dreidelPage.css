@@ -92,3 +92,4 @@
 .dreidel-telegram{background:#2A8BC9;color:#fff;border-color:#2A8BC9}
 .dreidel-challenge{display:grid;gap:6px;justify-items:center;margin:8px 0}
 .dreidel-hint .dreidel-share{margin:12px 0}
+.dreidel-offline{display:grid;gap:8px;margin:12px 0;text-align:center}.dreidel-offline>span{font-weight:600}

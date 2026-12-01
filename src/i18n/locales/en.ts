@@ -1101,6 +1101,8 @@ const en: Messages = {
   'dr.off': "The online game is not available right now.",
   'dr.badCode': "Wrong room code.",
   'dr.createFail': "Could not create a room. Please try again.",
+  'dr.busy': "Online rooms are busy right now — please try again later.",
+  'dr.offlineWays': "Meanwhile you can play without the server:",
   'dr.heroH': "Let’s play dreidel together",
   'dr.heroP': "Create a room and invite friends with a WhatsApp link or a QR code. The game opens right inside WhatsApp — nothing to install.",
   'dr.startH': "Start a game",

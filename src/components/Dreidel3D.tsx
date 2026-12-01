@@ -114,6 +114,13 @@ export function Dreidel3D(props: Dreidel3DProps) {
         if (!m.webglOk()) return setMode('flat');
         const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
         scene.current = m.createDreidelScene(box.current, reduced, pe);
+        // the phone took the graphics away (memory, another app) — the flat dreidel goes on with the game
+        box.current.querySelector('canvas')?.addEventListener('webglcontextlost', () => {
+          if (off) return;
+          scene.current?.dispose();
+          scene.current = null;
+          setMode('flat');
+        }, { once: true });
         setMode('3d');
       })
       .catch(() => !off && setMode('flat'));

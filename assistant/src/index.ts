@@ -277,7 +277,7 @@ export default {
     const quota = await accounts(env)
       .fetch('https://accounts/chat-quota', {
         method: 'POST',
-        headers: { 'X-Limit': env.CHAT_DAILY_LIMIT ?? '1000', ...(auth ? { Authorization: auth } : {}) },
+        headers: { 'X-Limit': env.CHAT_DAILY_LIMIT ?? '1000', 'X-IP': await ipHash(req), ...(auth ? { Authorization: auth } : {}) },
         body: '{}',
       })
       .then((r) => (r.ok ? r.json<{ ok: boolean }>() : Promise.reject(new Error(`status ${r.status}`))))
@@ -311,6 +311,13 @@ export default {
   },
 };
 
+/** The client's IP, hashed: the accounts count a day's emails and questions per IP without keeping the address itself. */
+async function ipHash(req: Request): Promise<string> {
+  const ip = req.headers.get('CF-Connecting-IP') ?? 'unknown';
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('niflaot-ip:' + ip));
+  return btoa(String.fromCharCode(...new Uint8Array(digest).slice(0, 12)));
+}
+
 async function accountRoute(req: Request, env: Env, path: string, headers: Record<string, string>): Promise<Response> {
   const out = (r: Response) =>
     new Response(r.body, { status: r.status, headers: { ...headers, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
@@ -334,7 +341,7 @@ async function accountRoute(req: Request, env: Env, path: string, headers: Recor
   const maxBody = newsletterDelivery ? 16 * 1024 * 1024 : 300 * 1024;
   if (raw && raw.length > maxBody) return new Response('Too large', { status: 413, headers });
   if (oneClickUnsubscribe && raw !== 'List-Unsubscribe=One-Click') return new Response('Bad request', { status: 400, headers });
-  const fwd: Record<string, string> = {};
+  const fwd: Record<string, string> = { 'X-IP': await ipHash(req) };
   const auth = req.headers.get('Authorization');
   if (auth) fwd.Authorization = auth;
   return out(await accounts(env).fetch(`https://accounts${path}${url.search}`, {

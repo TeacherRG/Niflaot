@@ -46,6 +46,22 @@ const randomString = (n: number, chars: string) => {
   return Array.from(b, (x) => chars[x % chars.length]).join('');
 };
 
+/**
+ * Protection from a fall: a socket that sends more than SOCKET_BURST messages in SOCKET_WINDOW ms is closed (a script, not a
+ * person) — every change is a write to storage, and the free plan's day of writes is shared by the whole worker.
+ */
+const SOCKET_BURST = 12;
+const SOCKET_WINDOW = 3000;
+const socketRate = new WeakMap<WebSocket, number[]>();
+function tooFast(ws: WebSocket, now: number): boolean {
+  const times = (socketRate.get(ws) ?? []).filter((t) => now - t < SOCKET_WINDOW);
+  times.push(now);
+  socketRate.set(ws, times);
+  if (times.length <= SOCKET_BURST) return false;
+  try { ws.close(4008, 'too many messages'); } catch {}
+  return true;
+}
+
 export class QuizRoom extends DurableObject<QuizEnv> {
   private room?: Room | null;
 
@@ -119,6 +135,7 @@ export class QuizRoom extends DurableObject<QuizEnv> {
   async webSocketMessage(ws: WebSocket, msg: string | ArrayBuffer) {
     const r = await this.load();
     if (!r || typeof msg !== 'string' || msg.length > 512) return;
+    if (tooFast(ws, Date.now())) return;
     const tag = ws.deserializeAttachment() as Tag | null;
     let m: { t?: string; name?: unknown; i?: unknown; c?: unknown; cmd?: unknown };
     try {
@@ -132,6 +149,7 @@ export class QuizRoom extends DurableObject<QuizEnv> {
     else if (tag?.role === 'player' && tag.pid) {
       if (m.t === 'hello') {
         const res = join(r, tag.pid, m.name);
+        if (res === 'same') { this.broadcast(); return; } // a reconnect: show the room, nothing to save
         if (res !== 'ok') ws.send(JSON.stringify({ error: res }));
         changed = res === 'ok';
       } else if (m.t === 'answer') changed = answer(r, tag.pid, m.i, m.c, now);

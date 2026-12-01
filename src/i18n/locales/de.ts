@@ -1101,6 +1101,8 @@ const de: Messages = {
   'dr.off': "Das Online-Spiel ist gerade nicht verfügbar.",
   'dr.badCode': "Falscher Raumcode.",
   'dr.createFail': "Der Raum konnte nicht erstellt werden. Versuch es noch einmal.",
+  'dr.busy': "Die Online-Räume sind gerade voll – versuch es später noch einmal.",
+  'dr.offlineWays': "Bis dahin kannst du ohne Server spielen:",
   'dr.heroH': "Wir spielen zusammen Dreidel",
   'dr.heroP': "Erstelle einen Raum und lade Freunde mit einem WhatsApp-Link oder QR-Code ein. Das Spiel öffnet sich direkt in WhatsApp — nichts zu installieren.",
   'dr.startH': "Spiel starten",

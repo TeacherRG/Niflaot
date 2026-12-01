@@ -130,7 +130,11 @@ function DreidelHome() {
   const create = async () => {
     setBusy(true); setNote('');
     try { const room = await createDreidelRoom(defaultSettings().pe); location.hash = '#/dreidel/host/' + room; }
-    catch { setNote(t('dr.createFail')); }
+    catch (e) {
+      // the server is busy (the day's rooms are over) or out of reach — the game goes on without it
+      const busy = e instanceof Error && /\b(503|429)\b/.test(e.message);
+      setNote(t(busy ? 'dr.busy' : 'dr.createFail'));
+    }
     finally { setBusy(false); }
   };
   return (
@@ -149,6 +153,7 @@ function DreidelHome() {
           <button className="btn">{t('dr.enter')}</button>
         </form>
         {note && <p className="dreidel-error" role="status">{note}</p>}
+        {note && <OfflineWays />}
         {hintNode}
       </section>
       <section className="dreidel-panel">
@@ -173,11 +178,37 @@ function DreidelHome() {
   );
 }
 
+/** Without the server the game goes on: on one phone or against the computer (protection from a fall). */
+function OfflineWays() {
+  const { t } = useI18n();
+  return (
+    <div className="dreidel-offline">
+      <span>{t('dr.offlineWays')}</span>
+      <div className="dreidel-stack">
+        <a className="btn dreidel-primary" href="#/dreidel/local">{t('dr.local')}</a>
+        <a className="btn" href="#/dreidel/solo">{t('dr.solo')}</a>
+      </div>
+    </div>
+  );
+}
+
+/** How long the connection has been lost: after a while the page offers to play without the server. */
+function useLostFor(status: string) {
+  const [long, setLong] = useState(false);
+  useEffect(() => {
+    if (status === 'open') { setLong(false); return; }
+    const timer = setTimeout(() => setLong(true), 20_000);
+    return () => clearTimeout(timer);
+  }, [status]);
+  return long;
+}
+
 function Status({ status, error }: { status: string; error?: string }) {
   const { t } = useI18n();
+  const long = useLostFor(status);
   if (status === 'closed')
-    return <p className="dreidel-error">{t(error === 'escrow' ? 'dr.closedEscrow' : error === 'ticket' ? 'dr.ticketFail' : 'dr.closed')}</p>;
-  if (status !== 'open') return <p className="dreidel-muted">{t(status === 'lost' ? 'dr.lost' : 'dr.connecting')}</p>;
+    return <><p className="dreidel-error">{t(error === 'escrow' ? 'dr.closedEscrow' : error === 'ticket' ? 'dr.ticketFail' : 'dr.closed')}</p><OfflineWays /></>;
+  if (status !== 'open') return <><p className="dreidel-muted">{t(status === 'lost' ? 'dr.lost' : 'dr.connecting')}</p>{long && <OfflineWays />}</>;
   if (!error) return null;
   if (error === 'full') return <p className="dreidel-error">{t('dr.full', { n: DREIDEL_MAX_PLAYERS })}</p>;
   const keys = { started: 'dr.started', balance: 'dr.balance', escrow: 'dr.escrow', ticket: 'dr.ticketRetry' } as const;
@@ -376,6 +407,7 @@ function GameBoard({ view, me, onSpin, onSettled, offline }: { view: DreidelView
   latest.current = view;
   const animating = useRef<number | null>(null);
   const stopSpin = useRef<() => void>(() => {});
+  const spinningRef = useRef(false);
   useEffect(() => () => stopSpin.current(), []);
   const shownPhase = useRef(shown.phase);
   shownPhase.current = shown.phase;
@@ -385,12 +417,14 @@ function GameBoard({ view, me, onSpin, onSettled, offline }: { view: DreidelView
     if (!view.last && !spinning) { animating.current = 0; setShown(view); return; }
     if (animating.current === null) { animating.current = id; setShown(view); return; }
     if (spinning) return;
-    if (id !== animating.current) { animating.current = id; setSpinning(true); stopSpin.current = spinSound(); return; }
+    if (id !== animating.current) { animating.current = id; spinningRef.current = true; setSpinning(true); stopSpin.current = spinSound(); return; }
     // the host ended the game without a spin — celebrate the result too
     if (view.phase === 'final' && shownPhase.current !== 'final') { celebrate('big'); fanfare(); }
     setShown(view);
   }, [view]);
   const landed = () => {
+    if (!spinningRef.current) return;
+    spinningRef.current = false;
     stopSpin.current();
     setSpinning(false);
     const next = latest.current;
@@ -402,6 +436,12 @@ function GameBoard({ view, me, onSpin, onSettled, offline }: { view: DreidelView
     if (next.phase === 'final') { celebrate('big'); fanfare(); }
     else if (next.last && next.last.delta > 0 && (local || (next.me && next.last.name === next.me.name))) celebrate('small');
   };
+  // the dreidel did not report that it landed (a hidden tab, a lost scene) — show the result anyway
+  useEffect(() => {
+    if (!spinning) return;
+    const timer = setTimeout(landed, 6000);
+    return () => clearTimeout(timer);
+  }, [spinning]);
   const left = useTurnLeft(view);
   // my turn has come — a short buzz (phones that can), so a player who looked away notices
   const myTurnNow = !!me && !!view.me?.canSpin;
