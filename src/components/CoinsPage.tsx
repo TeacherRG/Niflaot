@@ -6,8 +6,8 @@ import { TopBar } from './TopBar';
 import { Colophon } from './Colophon';
 import { useAccount } from '../core/account';
 import { useHabit, todayIso } from '../core/habit';
-import { buy, give, hasPushka, loadPushka, pendingGifts, useCoins, usePushka } from '../core/coins';
-import { balance, CAUSES, CHEST_DAYS, chestProgress, earnedOn, earnedTotal, givenTotal, ITEMS, maaserDue, maaserKept, owns, PUSHKA_TARGET, READ_CAP, readsOn, REWARD, type Cause } from '../core/coinsRules';
+import { buy, give, hasPushka, loadPushka, pendingGifts, takeRefusal, useCoins, usePushka } from '../core/coins';
+import { balance, CAUSES, CHEST_DAYS, chestProgress, earnedOn, earnedTotal, GIFT_AGE_DAYS, GIFT_ROUND, givenTotal, ITEMS, maaserDue, maaserKept, owns, PUSHKA_TARGET, READ_CAP, readsOn, REWARD, type Cause } from '../core/coinsRules';
 import coin from '../assets/coins/coin.webp';
 import coin3 from '../assets/coins/coin3.webp';
 import chest from '../assets/coins/chest.webp';
@@ -58,7 +58,12 @@ export function CoinsPage() {
     if (!give(n, cause, token)) return setMsg(t('coins.noCoins'));
     setMsg(t('coins.gave', { n }));
     setWaiting(pendingGifts());
-    setTimeout(() => setWaiting(pendingGifts()), 2500);
+    setTimeout(() => {
+      setWaiting(pendingGifts());
+      // the server did not take it: a young account, or its share of this round is given
+      const why = takeRefusal();
+      if (why) setMsg(t(why === 'young' ? 'coins.giftYoung' : 'coins.giftRound', { days: GIFT_AGE_DAYS, n: GIFT_ROUND }));
+    }, 2500);
   };
 
   const due = maaserDue(s);
@@ -157,6 +162,7 @@ export function CoinsPage() {
             {msg}
           </p>
           <p className="coins-note">{maaserKept(s) ? t('coins.maaserOn') : t('coins.maaserOff')}</p>
+          <p className="coins-note">{t('coins.giftRules', { days: GIFT_AGE_DAYS, n: GIFT_ROUND })}</p>
           {waiting > 0 && (
             <p className="coins-note">
               {t('coins.pending', { n: waiting })} {!token && <a href="#/account">{t('coins.signIn')}</a>}

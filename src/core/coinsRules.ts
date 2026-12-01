@@ -23,6 +23,13 @@ export const PUSHKA_TARGET = 10_000;
 /** one gift to the box: 1 … GIFT_MAX coins; the server takes not more than GIFT_DAY from an account a day */
 export const GIFT_MAX = 500;
 export const GIFT_DAY = 1000;
+/**
+ * The box pays real money (the sponsors give €180 for a filled round), so a gift is taken only from an account at least
+ * GIFT_AGE_DAYS old, and an account gives at most GIFT_ROUND coins to one round (owner, 01.12.2026: «оба ограничения вместе»):
+ * a few fresh accounts cannot fill a round.
+ */
+export const GIFT_AGE_DAYS = 7;
+export const GIFT_ROUND = 500;
 /** the round goes to one of the partner communities (src/core/partners.ts) — the one given more coins */
 export const CAUSES = ['chabad', 'jrcv'] as const;
 export type Cause = (typeof CAUSES)[number];

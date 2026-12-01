@@ -15,7 +15,7 @@ import { DurableObject } from 'cloudflare:workers';
 import { methodsFor, validEmail, validNick } from './rules';
 import { verifyGoogleToken } from './google';
 import { mergeSnapshots, summarize, type Snapshot } from '../../src/core/sync';
-import { GIFT_DAY, GIFT_MAX, PUSHKA_TARGET, isCause, pushkaAdd, winningCause, type PushkaState } from '../../src/core/coinsRules';
+import { GIFT_AGE_DAYS, GIFT_DAY, GIFT_MAX, GIFT_ROUND, PUSHKA_TARGET, isCause, pushkaAdd, winningCause, type PushkaState } from '../../src/core/coinsRules';
 import { DREIDEL_REWARD_GAMES, DREIDEL_REWARD_MAX } from '../../src/core/dreidelRules';
 import { balance as coinBalance, normCoins, type CoinStore } from '../../src/core/coinsRules';
 
@@ -82,6 +82,8 @@ type User = {
   lang: string;
   /** when the account was last seen (written at most once an hour) */
   last: number;
+  /** when the account was made */
+  created: number;
 };
 const active = (u: User) => !!u.nick && (u.age === 'adult' || (u.age === 'child' && u.parent_ok === 1));
 
@@ -777,6 +779,11 @@ export class Accounts extends DurableObject<MailEnv> {
       if (typeof id !== 'string' || !/^[a-z0-9]{6,24}$/.test(id) || !Number.isInteger(amount) || amount < 1 || amount > GIFT_MAX || !isCause(cause)) return fail('gift');
       const key = `${u.id}:${id}`;
       if (!this.one('SELECT id FROM pushka_gifts WHERE id = ?', key)) {
+        // a young account, or an account that gave its share of this round, does not give (the box is real money)
+        if (Date.now() - u.created < GIFT_AGE_DAYS * 864e5) return fail('young', 409);
+        const current = this.round();
+        const mine = this.one<{ n: number }>('SELECT COALESCE(SUM(amount), 0) AS n FROM pushka_gifts WHERE user = ? AND round = ?', u.id, current.n)!.n;
+        if (mine + amount > GIFT_ROUND) return fail('round', 409);
         const day = new Date().toISOString().slice(0, 10);
         const today = this.one<{ n: number }>('SELECT COALESCE(SUM(amount), 0) AS n FROM pushka_gifts WHERE user = ? AND day = ?', u.id, day)!.n;
         if (today + amount > GIFT_DAY) return fail('day', 429);
