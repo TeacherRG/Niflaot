@@ -3,7 +3,7 @@ import { useI18n } from '../i18n';
 import { useAccount } from '../core/account';
 import { refreshWallet } from '../core/coins';
 import { celebrate } from '../core/fx';
-import { routeLink } from '../core/site';
+import { routeLink, SITE_HOST } from '../core/site';
 import { TopBar } from './TopBar';
 import { Colophon } from './Colophon';
 import { QrCode } from './QrCode';
@@ -16,6 +16,9 @@ import type { DreidelView } from '../core/liveDreidel';
 import pot1 from '../assets/dreidel/pot-1.webp';
 import pot2 from '../assets/dreidel/pot-2.webp';
 import pot3 from '../assets/dreidel/pot-3.webp';
+import heroArt from '../assets/dreidel/hero.webp';
+import winBg from '../assets/dreidel/win-bg.webp';
+import { renderWinCard, shareOrSave } from '../core/shareCard';
 import './dreidelPage.css';
 
 /** The pot's pile of gelt: a few coins, a heap, a big heap. */
@@ -39,6 +42,7 @@ export function DreidelPage({ code, host }: { code?: string; host?: boolean }) {
           <DreidelSolo />
         ) : !dreidelAvailable() ? (
           <section className="dreidel-panel">
+            <img className="dreidel-hero-art" src={heroArt} width={1280} height={714} alt={t('dr.heroAlt')} />
             <h1>{t('dr.title')}</h1>
             <p>{t('dr.off')}</p>
             <a className="btn dreidel-primary" href="#/dreidel/solo">{t('dr.solo')}</a>
@@ -72,7 +76,7 @@ function DreidelHome() {
   };
   return (
     <>
-      <header className="dreidel-hero"><span aria-hidden="true">🪙</span><h1>{t('dr.heroH')}</h1><p>{t('dr.heroP')}</p></header>
+      <header className="dreidel-hero"><img className="dreidel-hero-art" src={heroArt} width={1280} height={714} alt={t('dr.heroAlt')} /><h1>{t('dr.heroH')}</h1><p>{t('dr.heroP')}</p></header>
       <section className="dreidel-panel">
         <h2>{t('dr.startH')}</h2>
         <button className="btn dreidel-primary" disabled={busy} onClick={create}>{busy ? t('dr.creating') : t('dr.create')}</button>
@@ -236,16 +240,44 @@ function GameBoard({ view, me, onSpin, onSettled, solo }: { view: DreidelView; m
           <span aria-hidden="true">🏆</span>
           <h2>{t('dr.finished')}</h2>
           {winner && <p>{t('dr.winner', { name: winner })}</p>}
+          {winner && me && winner === shown.me?.name && <ShareWin />}
           {solo && (
             <a className="btn dreidel-whatsapp" target="_blank" rel="noopener noreferrer"
               href={'https://wa.me/?text=' + encodeURIComponent(t('dr.challengeMsg', { link: routeLink('dreidel', 'wa', ui) }))}>
               {t('dr.challenge')}
             </a>
           )}
+          <div className="dreidel-learn">
+            <b>{t('dr.chanukah')}{ui !== 'he' && <> <span className="he" lang="he">חנוכה שמח</span></>}</b>
+            <span>{t('dr.learnP')}</span>
+            <a className="btn dreidel-primary" href="#/turim">{t('dr.learnTurim')}</a>
+          </div>
         </div>
       )}
       <PlayerCoins view={shown} spinning={spinning} />
     </section>
+  );
+}
+
+/** «Поделиться победой» — the owner's picture with «חנוכה שמח», the words and a QR code to the game. */
+function ShareWin() {
+  const { t, ui } = useI18n();
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState('');
+  const share = async () => {
+    setBusy(true);
+    try {
+      const link = routeLink('dreidel', 'card', ui);
+      const blob = await renderWinCard({ bg: winBg, eyebrow: t('dr.winEyebrow'), he: 'חנוכה שמח', title: t('dr.winCardT'), cta: t('dr.winCardP'), link, site: SITE_HOST });
+      const how = await shareOrSave(blob, 'niflaot-dreidel.png', t('dr.challengeMsg', { link }));
+      if (how === 'saved') setNote(t('dr.winSaved'));
+    } finally { setBusy(false); }
+  };
+  return (
+    <>
+      <button className="btn dreidel-primary" disabled={busy} onClick={share}>{t('dr.shareWin')}</button>
+      {note && <small className="dreidel-muted">{note}</small>}
+    </>
   );
 }
 
