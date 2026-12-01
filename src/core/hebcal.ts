@@ -3,7 +3,7 @@
  * no requests, no dependence on the browser's Intl Hebrew calendar. Date, weekly portion (Torah reading) and
  * astronomical sun times for a place.
  */
-import { flags, HDate, HebrewCalendar, Location, months, Sedra, Zmanim } from '@hebcal/core';
+import { flags, HDate, HebrewCalendar, Location, months, Zmanim } from '@hebcal/core';
 
 const atNoon = (iso: string) => new Date(`${iso}T12:00:00`);
 
@@ -34,17 +34,6 @@ export function hebrewDayMonth(iso: string, lang: string): { day: number; month:
   const p = hebrewDateParts(iso);
   const names = MONTH_NAMES[(lang in MONTH_NAMES ? lang : 'en') as keyof typeof MONTH_NAMES];
   return { day: p.day, month: names[p.month] ?? p.month, year: p.year };
-}
-
-/**
- * Weekly portion read on the Shabbat on or after `iso` (hebcal English names, e.g. «Vayera», «Vayakhel-Pekudei»
- * as two entries); null when that Shabbat is a festival with its own reading. `il` — Israel schedule.
- */
-export function parshaOfShabbat(iso: string, il = false): string[] | null {
-  const day = new HDate(atNoon(iso));
-  const sat = day.onOrAfter(6);
-  const r = new Sedra(sat.getFullYear(), il).lookup(sat);
-  return r.chag ? null : r.parsha;
 }
 
 /** Sunrise and sunset (the sun's centre at the horizon, with refraction) on a calendar day for a place; null where the sun does not rise or set. */

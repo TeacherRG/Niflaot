@@ -55,7 +55,6 @@ if (mainMeaning('сказать, говорить') !== 'сказать' || main
 const W = (words as { words: { id: string; he: string }[] }).words;
 const TR: Record<Target, Record<string, string>> = { en: trEn, ru: trRu, de: trDe };
 const byTarget = Object.fromEntries(TARGETS.map((t) => [t, wordUnits(W, TR[t])])) as Record<Target, EnUnit[]>;
-const units = byTarget.en;
 for (const t of TARGETS) {
   const us = byTarget[t];
   if (us.length < 50) err(`${t} wordUnits: only ${us.length} levels`);

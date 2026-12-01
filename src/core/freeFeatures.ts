@@ -16,4 +16,3 @@ export const FREE_FEATURES = [
   { id: 'family', href: '#/quiz', he: 'מִשְׁפָּחָה' },
   { id: 'everywhere', href: '#/account', he: 'תָּמִיד' },
 ] as const;
-export type FreeId = (typeof FREE_FEATURES)[number]['id'];

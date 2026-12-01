@@ -1,13 +1,10 @@
 /** Live connection helpers for multiplayer dreidel rooms. */
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { readJSON as read, writeJSON as write } from './storage';
 
 const BASE: string = (import.meta.env?.VITE_ASSISTANT_URL ?? '').replace(/\/$/, '');
 const HOSTS = 'niflaot:dreidel-host';
 const PLAYER = 'niflaot:dreidel-player';
-const read = <T,>(key: string, fallback: T): T => {
-  try { return JSON.parse(localStorage.getItem(key) ?? 'null') ?? fallback; } catch { return fallback; }
-};
-const write = (key: string, value: unknown) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
 
 export const dreidelAvailable = () => !!BASE;
 export async function createDreidelRoom(): Promise<string> {

@@ -285,8 +285,6 @@ export function formUnits(data: Raw, locale: Locale): Unit[] {
   return [...units, ...sunits, ...vunits];
 }
 
-/** the code of a prefix item ('pf:cd' → 'cd') */
-export const codeOf = (it: Item) => it.key.slice(3) as PrefixCode;
 /** a word of a verse carries this prefix: one letter — anywhere in its prefixes (וּבְ has a ב), a pair — the prefixes begin with it */
 export const hasPrefix = (codes: string, code: PrefixCode) => (code.length > 1 ? codes.startsWith(code) : codes.includes(code));
 /** the words of a verse that carry the item's prefix or ending (indexes) */

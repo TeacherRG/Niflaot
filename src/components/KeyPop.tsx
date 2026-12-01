@@ -1,19 +1,17 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { useBeaconPop } from './beaconPop';
 import { useI18n } from '../i18n';
 import { atlasName, bce, loadAtlasAll, loadAtlasTexts, loadTimeline, type AtlasAll, type AtlasLang, type AtlasTexts, type Timeline } from '../core/atlas';
 import { loadAtlasKeys, type AtlasKeys } from '../core/atlasKeys';
 import { AtlasMap } from './AtlasMap';
 
-interface Open {
-  k: string;
-  /** the words of the phrase as they stand in the verse (with vowels), '' — Hebrew isn't shown */
-  phrase: string;
-  x: number;
-  top: number;
-  bottom: number;
-  pinned: boolean;
-}
+/** the beacon's key place (`data-k`) and the words of the phrase as they stand in the verse (with vowels), '' — Hebrew isn't shown */
+const readKey = (el: HTMLElement) => {
+  const k = el.dataset.k ?? '';
+  const phrase = [...document.querySelectorAll<HTMLElement>(`.tk-key[data-k="${CSS.escape(k)}"]`)].map((w) => w.textContent).join(' ');
+  return { k, phrase };
+};
 
 /**
  * «Ключевое место» (src/core/atlasKeys.ts): the window over a beacon `.tk-beacon` (one per page, like WordPop) —
@@ -23,13 +21,11 @@ interface Open {
 export function KeyPop() {
   const { t, locale } = useI18n();
   const lang: AtlasLang = locale === 'en' || locale === 'de' ? locale : 'ru';
-  const [open, setOpen] = useState<Open | null>(null);
   const [keys, setKeys] = useState<AtlasKeys | null>(null);
   const [all, setAll] = useState<AtlasAll | null>(null);
   const [tx, setTx] = useState<AtlasTexts | null>(null);
   const [tl, setTl] = useState<Timeline | null>(null);
-  const box = useRef<HTMLDivElement>(null);
-  const leave = useRef<number>(0);
+  const { open, box, pos } = useBeaconPop('.tk-beacon[data-k]', readKey, [keys, all, tx, tl]);
   const asked = useRef(false);
 
   // the notes, the entities and the timeline load only when a beacon is opened for the first time
@@ -48,59 +44,6 @@ export function KeyPop() {
       live = false;
     };
   }, [lang, open]);
-
-  const show = useCallback((el: HTMLElement, pinned: boolean) => {
-    clearTimeout(leave.current);
-    const k = el.dataset.k ?? '';
-    const r = el.getBoundingClientRect();
-    const phrase = [...document.querySelectorAll<HTMLElement>(`.tk-key[data-k="${CSS.escape(k)}"]`)].map((w) => w.textContent).join(' ');
-    setOpen({ k, phrase, x: r.left + r.width / 2 + scrollX, top: r.top + scrollY, bottom: r.bottom + scrollY, pinned });
-  }, []);
-
-  useEffect(() => {
-    const hover = matchMedia('(hover: hover) and (pointer: fine)').matches;
-    const beacon = (e: Event) => (e.target as HTMLElement | null)?.closest?.('.tk-beacon[data-k]') as HTMLElement | null;
-    const onOver = (e: MouseEvent) => {
-      const el = beacon(e);
-      if (el) show(el, false);
-      else if (box.current?.contains(e.target as Node)) clearTimeout(leave.current);
-    };
-    const onOut = (e: MouseEvent) => {
-      if (!beacon(e) && !box.current?.contains(e.target as Node)) return;
-      leave.current = window.setTimeout(() => setOpen((o) => (o && !o.pinned ? null : o)), 250);
-    };
-    const onClick = (e: MouseEvent) => {
-      const el = beacon(e);
-      if (el) {
-        e.preventDefault();
-        show(el, true);
-      } else if (!box.current?.contains(e.target as Node)) setOpen(null);
-    };
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(null);
-    if (hover) {
-      document.addEventListener('mouseover', onOver);
-      document.addEventListener('mouseout', onOut);
-    }
-    document.addEventListener('click', onClick);
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('mouseover', onOver);
-      document.removeEventListener('mouseout', onOut);
-      document.removeEventListener('click', onClick);
-      document.removeEventListener('keydown', onKey);
-      clearTimeout(leave.current);
-    };
-  }, [show]);
-
-  const [pos, setPos] = useState<CSSProperties>({ visibility: 'hidden' });
-  useLayoutEffect(() => {
-    if (!open || !box.current) return;
-    const b = box.current.getBoundingClientRect();
-    const w = b.width;
-    const left = Math.max(scrollX + 8, Math.min(open.x - w / 2, scrollX + document.documentElement.clientWidth - w - 8));
-    const above = open.top - scrollY > b.height + 14;
-    setPos({ left, top: above ? open.top - b.height - 8 : open.bottom + 8 });
-  }, [open, keys, all, tx, tl]);
 
   if (!open) return null;
   const key = keys?.[open.k];

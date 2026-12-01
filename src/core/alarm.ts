@@ -130,7 +130,6 @@ const snoozeAt: Record<AlarmKind, number> = { wake: 0, study: 0 };
 let quiet = 0;
 const listeners = new Set<(r: Ring | null) => void>();
 const tell = () => listeners.forEach((f) => f(ringing));
-export const currentRing = () => ringing;
 export function onRing(f: (r: Ring | null) => void) {
   listeners.add(f);
   return () => void listeners.delete(f);

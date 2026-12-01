@@ -25,8 +25,6 @@ const BY_DATE = new Map(Object.entries(FILES).map(([p, load]) => [dateOf(p), loa
 
 /** Тест этого дня уже написан. */
 export const quizReady = (date: string) => BY_DATE.has(date);
-/** Все даты с тестами, по порядку. */
-export const quizDates = () => [...BY_DATE.keys()].sort();
 export const loadQuiz = (date: string): Promise<DayQuiz | null> => BY_DATE.get(date)?.() ?? Promise.resolve(null);
 
 const KEY = 'niflaot:tanakh-quiz';
