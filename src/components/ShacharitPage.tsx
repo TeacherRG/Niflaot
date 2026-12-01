@@ -219,6 +219,12 @@ function groupLines(si: number, section: Line[]): Group[] {
     if (last && line.minyan && last.minyan === line.minyan && !(line.label && line.label === line.minyan)) last.items.push({ line, index });
     else out.push({ id: `${si}:${index}`, minyan: line.minyan, items: [{ line, index }] });
   });
+  // «Модим де-рабанан» — в начале благословения «Модим анахну лах», где его печатают сидуры и где его ищут (владелец, 01.12.2026),
+  // а не после него
+  out.forEach((g, k) => {
+    const prev = out[k - 1];
+    if (g.minyan === 'modim-drabbanan' && prev && !prev.minyan && lineStart(prev.items[0].line).startsWith('מודים')) [out[k - 1], out[k]] = [g, prev];
+  });
   return out;
 }
 const MINYAN_KEY = 'niflaot:siddur-minyan';
