@@ -487,6 +487,10 @@ def main() -> None:
                 if not amidah:
                     lines = name_prayers(lines)
                 lines = wrap_items(lines, items, ITEM_CONDS.get((name, title), []))
+                if title == 'שיר של יום':
+                    # заголовок «Песнь дня» — над самой Песней дня, а не над псалмами перед ней (תפלה לדוד, בית יעקב, שיר המעלות;
+                    # владелец, 01.12.2026): ⟦head⟧ — у строки «הַיּוֹם יוֹם …» каждого дня, номера строк не меняются (аудио)
+                    lines = [re.sub(r'^(⟦\?day\d⟧)(⟦day\d⟧)', r'\1⟦head⟧\2', l) for l in lines]
                 ru, en, de = TITLES[title]
                 sections.append({'key': '/'.join(path) + (f':{start}' if start is not None else ''), 'title': title,
                                  't': {'ru': ru, 'en': en, 'de': de}, 'lines': lines})

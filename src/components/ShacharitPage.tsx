@@ -1,6 +1,6 @@
 import '@fontsource/frank-ruhl-libre/400.css';
 import { useKeepAwake } from '../core/keepAwake';
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { loadView, saveView, stripTaamim, type View } from '../core/reading';
 import { translitSiddurToken, type TrLang as TranslitLang } from '../core/tehillimTranslit';
 import { GLOSS, glossFor, glossWord, hasGloss, normalizeGlossWord } from '../core/siddurGloss';
@@ -74,6 +74,8 @@ interface Line {
   label?: string;
   /** часть, которую говорят только в миньяне (Кадиш, Кдуша, Бареху…) — ключ `siddur.p.<ключ>`; свёрнута, раскрывается нажатием */
   minyan?: string;
+  /** заголовок раздела — над этой строкой, а не в начале раздела (⟦head⟧: «Песнь дня» — у строки «הַיּוֹם יוֹם …») */
+  head?: boolean;
 }
 
 /**
@@ -105,6 +107,7 @@ function splitLines(sections: ShacharitText['sections'], shown: Shown): Line[][]
         let big = false;
         let sep = false;
         let label: string | undefined;
+        let head = false;
         let start = true;
         let pos = 0;
         const text_ = (raw: string) => {
@@ -119,7 +122,8 @@ function splitLines(sections: ShacharitText['sections'], shown: Shown): Line[][]
           if (m[2] !== undefined) stack.push(shown === null || shown.has(m[2]) !== (m[1] === '!'));
           else if (m[0] === '⟦/⟧') stack.pop();
           else if (m[3] !== undefined) {
-            if (visible()) {
+            if (visible() && m[3] === 'head') head = true;
+            else if (visible()) {
               const name = PRAYER_NAME.exec(m[3]);
               if (BLESSING.test(m[3]) || name) {
                 big = true;
@@ -157,6 +161,7 @@ function splitLines(sections: ShacharitText['sections'], shown: Shown): Line[][]
           ...(pending.length ? { tail: pending } : {}),
           ...(sep ? { sep } : {}),
           ...(label ? { label } : {}),
+          ...(head ? { head } : {}),
         };
       })
       .filter((line) => line.words.length > 0),
@@ -480,6 +485,12 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
     }
   };
   const isOpen = (id: string) => minyanAll !== opened.has(id);
+  const heading = (section: { title: string; t?: Partial<Record<string, string>> }) => (
+    <h2 className="shacharit-h">
+      <span dir="rtl" lang="he">{section.title}</span>
+      {ui !== 'he' && section.t?.[siteLang] && <small>{section.t[siteLang]}</small>}
+    </h2>
+  );
   const toggle = (id: string) =>
     setOpened((cur) => {
       const next = new Set(cur);
@@ -697,15 +708,12 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
             <article className="shacharit-text">
               {sections.map((section, si) => (
                 <section className="shacharit-section" id={section.id} key={section.id}>
-                  {lines[si].length > 0 && (
-                    <h2 className="shacharit-h">
-                      <span dir="rtl" lang="he">{section.title}</span>
-                      {ui !== 'he' && section.t?.[siteLang] && <small>{section.t[siteLang]}</small>}
-                    </h2>
-                  )}
+                  {lines[si].length > 0 && !lines[si].some((l) => l.head) && heading(section)}
                   {groups[si].map((group) => {
                     const render = ({ line, index }: Group['items'][number], inBlock: boolean) => (
-                      <div key={index} className={`shacharit-prayer${line.sep && !(inBlock && index === group.items[0].index) ? ' sd-sep' : ''}`}>
+                      <Fragment key={index}>
+                      {line.head && lines[si].findIndex((l) => l.head) === index && heading(section)}
+                      <div className={`shacharit-prayer${line.sep && !(inBlock && index === group.items[0].index) ? ' sd-sep' : ''}`}>
                         {line.label && !(inBlock && line.label === group.minyan) && (
                           <div className="sd-bless" dir="auto">
                             {t(`siddur.p.${line.label}` as MessageKey)}
@@ -726,6 +734,7 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
                           glossLang={view.glossLang}
                         />
                       </div>
+                      </Fragment>
                     );
                     if (!group.minyan) return group.items.map((item) => render(item, false));
                     const open = isOpen(group.id);
