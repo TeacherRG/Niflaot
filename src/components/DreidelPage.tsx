@@ -56,9 +56,10 @@ export function DreidelPage({ code, host }: { code?: string; host?: boolean }) {
           <DreidelOffline key={code} kind={code === 'solo' ? 'bots' : 'local'} />
         ) : !dreidelAvailable() ? (
           <>
-            <DreidelHead title={t('dr.title')} sub={t('dr.off')} art />
-            <div className="dreidel-cover">
+            <DreidelHead title={t('dr.title')} art />
+            <div className="dreidel-body dreidel-home">
               <section className="dreidel-panel dreidel-start">
+                <p className="dreidel-muted">{t('dr.off')}</p>
                 <div className="dreidel-stack">
                   <a className="btn dreidel-primary" href="#/dreidel/solo">{t('dr.solo')}</a>
                   <a className="btn" href="#/dreidel/local">{t('dr.local')}</a>
@@ -125,6 +126,7 @@ function DreidelHome() {
   const [note, setNote] = useState('');
   const join = code.toUpperCase().replace(/[^A-Z0-9]/g, '');
   const [hint, hintNode] = useHint();
+  const [rules, setRules] = useState(false);
   const create = async () => {
     setBusy(true); setNote('');
     try { const room = await createDreidelRoom(defaultSettings().pe); location.hash = '#/dreidel/host/' + room; }
@@ -137,47 +139,43 @@ function DreidelHome() {
   };
   return (
     <>
-      <DreidelHead title={t('dr.heroH')} sub={t('dr.heroP')} art />
-      <div className="dreidel-cover">
-      <section className="dreidel-panel dreidel-start">
-        <h2>{t('dr.startH')}</h2>
-        <button className="btn dreidel-primary" disabled={busy} onClick={create}>{busy ? t('dr.creating') : t('dr.create')}</button>
-        <div className="dreidel-or">{t('dr.or')}</div>
-        <form className="dreidel-join" onSubmit={(e) => {
-          e.preventDefault();
-          if (validCode(join)) location.hash = '#/dreidel/' + join;
-          else hint({ title: t('dr.h.codeT'), body: t(join ? 'dr.h.code' : 'dr.h.codeEmpty'), then: () => document.querySelector<HTMLInputElement>('.dreidel-join input')?.focus() });
-        }}>
-          <label>{t('dr.codeLabel')}<input value={code} onChange={(e) => setCode(e.target.value)} maxLength={5} autoCapitalize="characters" autoComplete="off" placeholder="ABC23" /></label>
-          <button className="btn">{t('dr.enter')}</button>
-        </form>
-        {note && <p className="dreidel-error" role="status">{note}</p>}
-        {note && <OfflineWays />}
-        {hintNode}
-      </section>
-      </div>
-      <div className="dreidel-ways">
-        <section className="dreidel-panel dreidel-way">
-          <span className="dreidel-way-icon" aria-hidden="true"><IconScreen /></span>
-          <h2>{t('dr.soloH')}</h2>
-          <p className="dreidel-muted">{t('dr.soloP')}</p>
-          <a className="btn" href="#/dreidel/solo">{t('dr.solo')}</a>
+      <DreidelHead title={t('dr.heroH')} art />
+      <div className="dreidel-body dreidel-home">
+        <section className="dreidel-panel dreidel-start">
+          <button className="btn dreidel-primary" disabled={busy} onClick={create}>{busy ? t('dr.creating') : t('dr.create')}</button>
+          <div className="dreidel-or">{t('dr.or')}</div>
+          <form className="dreidel-join" onSubmit={(e) => {
+            e.preventDefault();
+            if (validCode(join)) location.hash = '#/dreidel/' + join;
+            else hint({ title: t('dr.h.codeT'), body: t(join ? 'dr.h.code' : 'dr.h.codeEmpty'), then: () => document.querySelector<HTMLInputElement>('.dreidel-join input')?.focus() });
+          }}>
+            <label>{t('dr.codeLabel')}<input value={code} onChange={(e) => setCode(e.target.value)} maxLength={5} autoCapitalize="characters" autoComplete="off" placeholder="ABC23" /></label>
+            <button className="btn">{t('dr.enter')}</button>
+          </form>
+          {note && <p className="dreidel-error" role="status">{note}</p>}
+          {note && <OfflineWays />}
+          {hintNode}
         </section>
-        <section className="dreidel-panel dreidel-way">
-          <span className="dreidel-way-icon" aria-hidden="true"><IconPhone /></span>
-          <h2>{t('dr.localH')}</h2>
-          <p className="dreidel-muted">{t('dr.localP')}</p>
-          <a className="btn" href="#/dreidel/local">{t('dr.local')}</a>
-        </section>
+        <div className="dreidel-ways">
+          <a className="btn" href="#/dreidel/solo" title={t('dr.soloP')}><IconScreen />{t('dr.solo')}</a>
+          <a className="btn" href="#/dreidel/local" title={t('dr.localP')}><IconPhone />{t('dr.local')}</a>
+        </div>
+        <button type="button" className="dreidel-copy dreidel-howto" onClick={() => setRules(true)}>{t('dr.rulesH')}</button>
       </div>
-      <section className="dreidel-rules">
-        <h2>{t('dr.rulesH')}</h2>
-        <ul className="dreidel-letters">
-          {(['dr.nun', 'dr.gimel', 'dr.hei', 'dr.shin'] as const).map((k) => <li key={k} dangerouslySetInnerHTML={{ __html: t(k) }} />)}
-        </ul>
-        <p>{t('dr.rulesP')}</p>
-        <p className="dreidel-muted">{t('dr.lettersNote')}</p>
-      </section>
+      {/* the long texts — in a window, so the home page stays one screen */}
+      <Sheet open={rules} onClose={() => setRules(false)} title={t('dr.rulesH')} closeLabel={t('menu.close')}>
+        <div className="dreidel-hint dreidel-rules">
+          <p>{t('dr.heroP')}</p>
+          <ul className="dreidel-letters">
+            {(['dr.nun', 'dr.gimel', 'dr.hei', 'dr.shin'] as const).map((k) => <li key={k} dangerouslySetInnerHTML={{ __html: t(k) }} />)}
+          </ul>
+          <p>{t('dr.rulesP')}</p>
+          <p className="dreidel-muted">{t('dr.lettersNote')}</p>
+          <p className="dreidel-muted"><b>{t('dr.soloH')}.</b> {t('dr.soloP')}</p>
+          <p className="dreidel-muted"><b>{t('dr.localH')}.</b> {t('dr.localP')}</p>
+          <div className="dreidel-hint-btns"><button className="btn dreidel-primary" data-autofocus onClick={() => setRules(false)}>{t('dr.h.ok')}</button></div>
+        </div>
+      </Sheet>
     </>
   );
 }
@@ -295,7 +293,7 @@ function DreidelHost({ code }: { code: string }) {
   return (
     <>
     {head}
-    <div className="dreidel-room">
+    <div className={'dreidel-room ' + (view.phase === 'lobby' ? 'dreidel-lobby' : 'dreidel-play')}>
       <Status status={status} error={error} />
       {view.phase === 'lobby' && <Invite code={code} />}
       {/* the host is a player too — their own seat in the room */}
@@ -371,15 +369,20 @@ function DreidelHead({ title, sub, who, art }: { title: string; sub?: string; wh
   const { t, ui } = useI18n();
   return (
     <>
-      <header className="dreidel-head">
+      <header className={'dreidel-head' + (art ? ' with-art' : '')}>
         <div className="dreidel-head-text">
           <span className="dreidel-eyebrow">{t('dr.season')}{ui !== 'he' && <> · <span className="he" lang="he">חנוכה</span></>}</span>
           <h1>{title}{who && <span className="dreidel-who">{who}</span>}</h1>
         </div>
+        {!art && <ChanukahBanner />}
         <SoundToggle />
       </header>
-      {art && <img className="dreidel-hero-art" src={heroArt} width={1280} height={714} alt={t('dr.heroAlt')} fetchPriority="high" />}
-      <ChanukahBanner overlap={art} />
+      {art ? (
+        <div className="dreidel-art">
+          <img className="dreidel-hero-art" src={heroArt} width={1280} height={714} alt={t('dr.heroAlt')} fetchPriority="high" />
+          <ChanukahBanner overlap />
+        </div>
+      ) : null}
       {sub && <p className="dreidel-lead">{sub}</p>}
     </>
   );
@@ -525,7 +528,7 @@ function GameBoard({ view, me, onSpin, onSettled, offline }: { view: DreidelView
   const myTurn = !!me && !!view.me?.canSpin && !spinning;
   const potDelta = last && !spinning && !last.ante ? -last.delta : 0;
   return (
-    <section className="dreidel-game">
+    <section className={'dreidel-game' + (shown.phase === 'final' ? ' is-final' : '')}>
       <div className="dreidel-stage">
       <div className="dreidel-table">
         <div className="dreidel-pot" aria-live="polite">
@@ -568,8 +571,7 @@ function GameBoard({ view, me, onSpin, onSettled, offline }: { view: DreidelView
       )}
       {shown.phase === 'final' && (
         <div className="dreidel-final">
-          <span aria-hidden="true">{friendship ? '🤝' : '🏆'}</span>
-          <h2>{t('dr.finished')}</h2>
+          <div className="dreidel-final-head"><span aria-hidden="true">{friendship ? '🤝' : '🏆'}</span><h2>{t('dr.finished')}</h2></div>
           <p className="dreidel-verdict">{winner ? t('dr.winner', { name: winner })
             : friendship ? t('dr.friendship', { n: top })
             : t('dr.together', { names: leaders.map((p) => p.name).join(', '), n: top })}</p>
