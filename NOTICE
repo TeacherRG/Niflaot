@@ -1,0 +1,40 @@
+Niflaot — third-party material
+==============================
+
+Everything not listed here belongs to Reuven Grinberg (see LICENSE). The materials below
+keep their own licences and rights holders; the site credits each of them under the text
+and in "About" (about.body).
+
+Public domain
+- Hebrew Tanakh with vowels and cantillation ("Tanach with Nikkud", "Tanach with Ta'amei
+  Hamikra", tanach.us, after the Leningrad Codex) — via the Sefaria export.
+- Rashi, Metzudat David, Baal HaTurim and the other classic commentaries (Hebrew); Targum
+  Onkelos; Mishneh Torah ("Torat Emet"); Seder HaDorot (Warsaw, 1878); JPS 1917.
+- Strong's and Brown–Driver–Briggs dictionaries; Jastrow's dictionary (used only as a
+  hint while translating).
+- Natural Earth map data.
+
+Open licences
+- JPS 1985 "Tanakh: The Holy Scriptures" © Jewish Publication Society — CC BY-NC, via
+  Sefaria. The project's Russian and German verse translations follow it.
+- English Rashi — Metsudah and Judaica Press (trans. A. J. Rosenberg) — CC BY.
+- Mishneh Torah in English, trans. Rabbi Eliyahu Touger © Moznaim — CC BY-NC, via Sefaria.
+- Tanya with vowels © Kehot Publication Society (kehot.com) — CC BY-NC, via Sefaria
+  (the words of the Tanya, 1796, are public domain; the licence covers this edition).
+- Open Scriptures Hebrew Bible (lemmas, morphology) — CC BY 4.0.
+- Sefaria translations of other sources — each under the licence named in
+  src/sources/sefaria.json.
+- Code libraries — their own licences (package.json, koelet/vendor/LICENSES.md).
+
+Used with permission (not open)
+- "Hemshech Samech-Vav" in English, trans. Rabbi Amiram Markel and Rabbi Yehudah Markel
+  © The Neirot Foundation for Jewish Thought (neirot.com) — every passage carries the
+  credit and link.
+- "Living the Mizmor", nafshi.org, ed. Rabbi Yitzchok Kirzner — non-commercial
+  reproduction chapter by chapter.
+- Tehillim recordings © talkingtehillim.com; siddur recordings © thetalkingsiddur.com.
+- Nigunim recordings and texts © m770.org.
+- Likkutei Sichot in Hebrew translation — supplied by the owner for publication.
+
+The project's own translations of these works are © Reuven Grinberg as translations; the
+rights of the original authors and publishers are not affected.

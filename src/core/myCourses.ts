@@ -18,6 +18,7 @@ import { civilDate } from './hebrewDate';
 import { hsNextIndex, nextIndex } from './todayStudy';
 import { koeletProgress } from './koelet';
 import { chapterOn, readRambamDone } from './rambam';
+import { readTanyaDone } from './tanya';
 import type { Course, CourseChoice, Pace } from './courses';
 
 export interface CourseRow {
@@ -124,11 +125,17 @@ function rambam(locale: string, today: string): CourseRow {
   return { id: 'rambam', done, total: 1017, next: `${locale === 'ru' && d.book.ru ? d.book.ru.split(' — ')[0] : d.book.en} ${d.perek}`, finished: false, href: '#/rambam' };
 }
 
+/** «Тания — урок в день»: days read («Я прочитал(а)»), of a year of the cycle */
+function tanya(): CourseRow {
+  const done = Object.values(readTanyaDone()).filter((v) => v > 0).length;
+  return { id: 'tanya', done, total: 355, finished: false, href: '#/tanya' };
+}
+
 /** The rows of the chosen courses, in the order of COURSES. */
 export function myCourses(courses: Course[], choice: CourseChoice, locale: string): CourseRow[] {
   const lang = langOf(locale);
   const today = localToday();
   return courses.map((c) =>
-    c === 'neviim' || c === 'ketuvim' ? tanakh(c, choice, lang, today) : c === 'hemshech' ? hemshech(choice.pace, locale, lang, today) : c === 'lashon' ? lashon() : c === 'koelet' ? koelet() : c === 'rambam' ? rambam(locale, today) : nigun(locale),
+    c === 'neviim' || c === 'ketuvim' ? tanakh(c, choice, lang, today) : c === 'hemshech' ? hemshech(choice.pace, locale, lang, today) : c === 'lashon' ? lashon() : c === 'koelet' ? koelet() : c === 'rambam' ? rambam(locale, today) : c === 'tanya' ? tanya() : nigun(locale),
   );
 }

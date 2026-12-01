@@ -619,7 +619,7 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
   const hasMinyan = groups.some((section) => section.some((g) => g.minyan));
   const siteLang: TrLang = locale === 'ru' || locale === 'de' ? locale : 'en';
   // the Ukrainian interface — Ukrainian transliteration (01.12.2026)
-  const translitLang: TranslitLang = view.trLang === 'uk' || ui === 'uk' ? 'uk' : siteLang;
+  const translitLang: TranslitLang = ui === 'uk' ? 'uk' : siteLang;
 
   // подсветка, как в «Шнаим микра»: нажатие на слово — с него; ▶ — дальше сама, по длине слова и скорости
   const [active, setActive] = useState(-1);

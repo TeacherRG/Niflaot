@@ -81,8 +81,6 @@ export function ReadingSettings({
             {' · '}
             {audio && <>{t(`reading.mode.${view.play}`)} · </>}
             {translit ? t(`reading.tr.${view.tr}`) : t('reading.tr.he')}
-            {/* язык транслита — сразу при нём, перевод — с подписью: «Транслит и иврит (UA) · Перевод: Українська» */}
-            {translit && view.tr !== 'he' && view.trLang === 'uk' && ui !== 'uk' && ' (UA)'}
             {layout && view.glossLang !== 'none' && <> · {t('reading.sumGloss')} {view.glossLang === 'de' ? 'Deutsch' : 'Українська'}</>}
             {translit && view.tr !== 'he' && <> · {t(`reading.pron.${view.pron}`)}</>}
             {` · ${Math.round(sizeScale(view.size) * 100)} %`}
@@ -122,14 +120,6 @@ export function ReadingSettings({
               {PRONS.map((p) =>
                 item(view.pron === p, p === 'ash' ? 'אָ=o' : 'אָ=a', t(`reading.pron.${p}`), t(`reading.pron.${p}.d`), () => setV({ ...view, pron: p })),
               )}
-            </>
-          )}
-          {translit && view.tr !== 'he' && ui !== 'uk' && (
-            <>
-              <div className="tk-view-sep" />
-              <div className="tk-view-head">{L('Sprache der Transliteration', 'Transliteration language', 'Язык транслитерации', 'Мова транслітерації')}</div>
-              {item(view.trLang === 'site', locale.toUpperCase(), locale === 'de' ? 'Deutsch' : locale === 'en' ? 'English' : 'Русский', L('Wie die Sprache der Website', 'Same as the site language', 'Как язык сайта', 'Як мова сайту'), () => setV({ ...view, trLang: 'site' }))}
-              {item(view.trLang === 'uk', 'UA', 'Українська', L('Transliteration mit ukrainischen Buchstaben', 'Transliteration in Ukrainian letters', 'Транслитерация украинскими буквами', 'Транслітерація українськими літерами'), () => setV({ ...view, trLang: 'uk' }))}
             </>
           )}
           {layout && (

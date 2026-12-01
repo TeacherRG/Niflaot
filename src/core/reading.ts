@@ -5,7 +5,7 @@
  * Имена — как во всём проекте). «Песнь Аазину» — public/reading/torah/haazinu.json (Sefaria, Deuteronomy 32).
  * Записи чтения — только на этом устройстве:
  *   `niflaot:reading` = {"<ключ чтения>": {best, last — слов в минуту; n — попыток}};
- *   `niflaot:reading-view` = {taamim, play, tr, pron, living, trDir, trBig, glossLang, trLang, size, bg} (`big` — старый «крупный шрифт» → size 3);
+ *   `niflaot:reading-view` = {taamim, play, tr, pron, living, trDir, trBig, glossLang, size, bg} (`big` — старый «крупный шрифт» → size 3);
  *   `niflaot:reading-times:<ключ чтения>` — разметка аудио учителем (начало каждого слова, с).
  */
 import { addDays, hebrewParts } from './restDays';
@@ -243,8 +243,6 @@ export interface View {
   trBig: 'tr' | 'he';
   /** язык пословного перевода сидура (немецкий, украинский); none — показывать транслитерацию */
   glossLang: 'none' | GlossLang;
-  /** язык транслита: как сайт (ru / en / de) или украинский (владелец, 30.11.2026) */
-  trLang: 'site' | 'uk';
   /** размер текста — шаги от обычного (−3 … +6), иврит и транслит вместе (владелец, 26.11.2026) */
   size: number;
   /** фон страниц «Святого чтения» */
@@ -262,14 +260,15 @@ export const SIZE_MAX = 6;
 export const sizeScale = (size: number) => Math.round((1 + 0.12 * size) * 100) / 100;
 export const loadView = (): View => {
   const saved = read<Partial<View>>('niflaot:reading-view', {});
-  const v: View = { taamim: false, big: false, play: 'both', tr: 'he', pron: 'ash', living: true, trDir: 'ltr', trBig: 'tr', glossLang: 'none', trLang: 'site', size: saved.big ? 3 : 0, bg: 'site', ...saved };
+  const v: View = { taamim: false, big: false, play: 'both', tr: 'he', pron: 'ash', living: true, trDir: 'ltr', trBig: 'tr', glossLang: 'none', size: saved.big ? 3 : 0, bg: 'site', ...saved };
   if (!PLAY_MODES.includes(v.play)) v.play = 'both';
   if (!TR_MODES.includes(v.tr)) v.tr = 'he';
   if (!PRONS.includes(v.pron)) v.pron = 'ash';
   if (v.trDir !== 'rtl') v.trDir = 'ltr';
   if (v.trBig !== 'he') v.trBig = 'tr';
   if (!(GLOSS_LANGS as readonly string[]).includes(v.glossLang)) v.glossLang = 'none';
-  if (v.trLang !== 'uk') v.trLang = 'site';
+  // язык транслита — всегда язык сайта: отдельного выбора нет (владелец, 01.12.2026: «украинский есть в главном меню языков»)
+  delete (v as Partial<View> & { trLang?: unknown }).trLang;
   // «Крупный шрифт» (галочка до 26.11.2026) — теперь размер текста
   if (typeof v.size !== 'number' || !Number.isFinite(v.size)) v.size = 0;
   v.size = Math.max(SIZE_MIN, Math.min(SIZE_MAX, Math.round(v.size)));

@@ -4592,15 +4592,22 @@ html.rm-focus .rm-split:not(.solo) .rm-tools>:not(.rm-focus-btn){display:none}
 .tk-mode{display:flex;gap:4px;margin:4px 0 10px;padding:4px;border-radius:12px;background:var(--paper);width:max-content;max-width:100%}
 .tk-mode button{border:0;border-radius:9px;padding:7px 14px;background:transparent;color:var(--muted);font-weight:700;font-size:14px;cursor:pointer}
 .tk-mode button.on{background:var(--surface);color:var(--tchelet-deep);box-shadow:0 1px 3px #0002}
-.gr-verse{margin:0 0 22px}
-.gr-vhead{display:flex;gap:10px;align-items:baseline;justify-content:space-between}
-.gr-vhead b{color:var(--tchelet);font-size:14px}
-.gr-vhead .he{font-size:1.35em;line-height:1.7;text-align:right;flex:1}
-.gr-tr{margin:2px 0 8px;color:var(--muted);font-size:15px}
-.gr-table{width:100%;border-collapse:collapse;font-size:14px}
-.gr-table th{text-align:start;font-size:12px;color:var(--muted);font-weight:600;border-bottom:2px solid var(--line);padding:4px 6px}
-.gr-table td{border-bottom:1px solid var(--line);padding:6px;vertical-align:top}
-.gr-w{font-size:1.35em;white-space:nowrap;text-align:right;width:1%}
+/* «Грамматический разбор»: стих на иврите (слова — кнопки) и разбор по словам; на широком экране и телефоне боком — рядом, стих справа и не уезжает */
+.gv{display:grid;gap:6px;margin:0 0 26px;grid-template-areas:"text" "list"}
+.gv-text{grid-area:text;min-width:0}
+.gv-he{font-size:1.45em;line-height:1.85;text-align:right}
+.gv-num{font-family:var(--f-ui,inherit);font-size:13px;color:var(--tchelet);margin-inline-end:4px}
+.gv-w{cursor:pointer;border-radius:6px;padding:0 2px;transition:background .15s}
+.gv-w:hover{background:var(--tchelet-soft)}
+.gv-w.on{background:var(--gold-soft);box-shadow:inset 0 -2px 0 var(--gold)}
+.gr-tr{margin:2px 0 6px;color:var(--muted);font-size:15px}
+.gw-list{grid-area:list;list-style:none;margin:0;padding:0;font-size:14px;min-width:0}
+.gw-row{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"base w" "an an";gap:3px 12px;padding:8px 6px;border-bottom:1px solid var(--line);border-radius:8px;cursor:pointer}
+html[dir=rtl] .gw-row{grid-template-areas:"w base" "an an"}
+.gw-row.on{background:var(--gold-soft)}
+.gw-w{grid-area:w;font-size:1.4em;line-height:1.3;white-space:nowrap;text-align:right}
+.gw-base{grid-area:base;min-width:0;overflow-wrap:anywhere}
+.gw-an{grid-area:an;min-width:0;line-height:1.55}
 .gr-base{font-size:1.15em}
 .gr-kq{display:block;font-family:var(--f-ui,inherit);font-size:11px;color:var(--gold-deep);text-align:right}
 .gr-mean{color:var(--ink)}
@@ -4610,4 +4617,10 @@ html.rm-focus .rm-split:not(.solo) .rm-tools>:not(.rm-focus-btn){display:none}
 .gr-suf{background:var(--gold-soft)}
 .gr-note{display:block;margin-top:4px;padding:4px 8px;border-inline-start:3px solid var(--gold-line);background:var(--gold-soft);border-radius:6px;font-size:12.5px;line-height:1.4}
 .gr-det{color:var(--ink)}
-@media (max-width:560px){.gr-table thead{display:none}.gr-table tr{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:6px 0;border-bottom:1px solid var(--line)}.gr-table td{border:0;padding:0}.gr-table td.gr-w{grid-row:span 2}}
+@media (min-width:640px){
+  .gv{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"list text";gap:0 22px;align-items:start}
+  html[dir=rtl] .gv{grid-template-areas:"text list"}
+  .gv-text{position:sticky;top:calc(72px + env(safe-area-inset-top,0px));padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);max-height:calc(100svh - 96px);overflow:auto}
+}
+@media (min-width:900px){.wrap.tk-gr{max-width:1180px}}
+@media print{.gv-text{position:static;max-height:none;border:0;padding:0}.gw-row{break-inside:avoid}}
