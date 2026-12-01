@@ -441,7 +441,7 @@ const he: Partial<Messages> = {
   'tanya.slides': "הסבר השיעור",
   'tanya.para': "פסקה",
   'tanya.paraN': "פסקה {n}: השקופית שלה",
-  'tanya.credit': "הטקסט — תניא, הוצאת קה״ת (© Kehot Publication Society, CC BY-NC, דרך ספריא); החלוקה לימים — לפי מהדורה זו. השקופיות — של פרויקט נפלאות.",
+  'tanya.credit': "הטקסט — תניא, הוצאת קה״ת (© Kehot Publication Society, CC BY-NC, דרך ספריא); החלוקה לימים — לפי מהדורה זו. השקופיות — של פרויקט נפלאות, נחלת הכלל (CC0); ציטוטים מנוסח קה״ת שבהן — ברישיון של קה״ת.",
   'tanya.done': "קראתי את שיעור היום",
   'courses.lashon': "לשון הקודש",
   'courses.lashon.sub': "העברית של התורה צעד אחר צעד — אותיות ומילים",

@@ -337,7 +337,7 @@ const en: Messages = {
   'tanya.slides': "Explanation of the portion",
   'tanya.para': "paragraph",
   'tanya.paraN': "Paragraph {n}: its slide",
-  'tanya.credit': "Text — Tanya, Kehot Publication Society edition (© Kehot, CC BY-NC, via Sefaria); the division into days follows this edition. Slides — the Niflaot project.",
+  'tanya.credit': "Text — Tanya, Kehot Publication Society edition (© Kehot, CC BY-NC, via Sefaria); the division into days follows this edition. Slides — the Niflaot project, public domain (CC0); quotations of the Kehot text on them stay under Kehot's licence.",
   'tanya.done': "I have read today’s portion",
   'courses.lashon': "Holy Language",
   'courses.lashon.sub': "the Hebrew of the Torah step by step — letters and words",
