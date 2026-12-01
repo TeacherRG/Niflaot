@@ -5,7 +5,7 @@
  * Only the number of the night and the candles — no times and no halachic rules (the calendar of the site shows the times).
  */
 import { HDate, months } from '@hebcal/core';
-import { addDays, isoIn } from './clock';
+import { addDays, isoIn, wallTime } from './clock';
 import { sunTimes } from './hebcal';
 import { currentPlace } from './places';
 
@@ -47,6 +47,34 @@ export function chanukahNow(now = new Date()): ChanukahDay | null {
   const { place, zone } = currentPlace();
   try {
     return chanukahAt(now, zone || 'UTC', place?.lat, place?.lon);
+  } catch {
+    return null;
+  }
+}
+
+/** The evening of the civil day `iso`: sunset in the city, or 18:00 there without one. */
+function eveningOf(iso: string, zone: string, lat?: number, lon?: number): Date {
+  const sunset = lat !== undefined && lon !== undefined ? sunTimes(iso, lat, lon, zone).sunset : null;
+  return sunset ?? wallTime(iso, 18, 0, zone);
+}
+
+/**
+ * For the countdown «ХАНУКА! 48:45:26»: when the evening of the next night begins — before Hanukkah the first night, on a day
+ * of Hanukkah tonight's; null in the evening and night (it is Hanukkah now) and when it is more than a month away.
+ */
+export function chanukahEveningAt(now: Date, zone: string, lat?: number, lon?: number): Date | null {
+  const day = chanukahAt(now, zone, lat, lon);
+  const today = isoIn(now, zone);
+  if (day?.kind === 'tonight') return eveningOf(today, zone, lat, lon);
+  if (day?.kind === 'until') return eveningOf(addDays(today, day.days), zone, lat, lon);
+  return null;
+}
+
+/** The same, for the reader's city. */
+export function chanukahEvening(now = new Date()): Date | null {
+  const { place, zone } = currentPlace();
+  try {
+    return chanukahEveningAt(now, zone || 'UTC', place?.lat, place?.lon);
   } catch {
     return null;
   }

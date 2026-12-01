@@ -100,6 +100,14 @@ for (let g = 0; g < 400; g++) {
   same(V('2026-12-12T10:00:00Z'), { kind: 'day8' }, '12 December, morning');
   same(V('2026-12-12T17:00:00Z'), null, '12 December, evening');
   same(chanukahAt(new Date('2026-12-04T16:00:00Z'), 'Asia/Jerusalem', 31.78, 35.22), { kind: 'now', n: 1 }, 'Jerusalem, 18:00');
+  {
+    // the countdown: from 1 December — to the sunset of 4 December in Vienna (≈ 16:00 local); in the evening — none
+    const { chanukahEveningAt } = await import('../src/core/chanukah');
+    const at = chanukahEveningAt(new Date('2026-12-01T10:00:00Z'), 'Europe/Vienna', 48.21, 16.37);
+    const local = at && new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Vienna', day: 'numeric', hour: '2-digit', minute: '2-digit' }).format(at);
+    if (!at || !/^4, (15:5\d|16:0\d)$/.test(local!)) err('Hanukkah countdown: the first evening is ' + local);
+    if (chanukahEveningAt(new Date('2026-12-04T17:00:00Z'), 'Europe/Vienna', 48.21, 16.37) !== null) err('Hanukkah countdown: none in the evening');
+  }
 }
 
 if (errors.length) {
