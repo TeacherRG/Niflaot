@@ -16,7 +16,17 @@ export interface DreidelEnv {
   DREIDEL: DurableObjectNamespace<DreidelRoom>;
   ACCOUNTS: DurableObjectNamespace<Accounts>;
   DREIDEL_INTERNAL_SECRET?: string;
+  /** new rooms a day (UTC) from everyone together; above it — 503 «busy», the page offers the game on one phone. Default 500 */
+  DREIDEL_DAILY_ROOMS?: string;
 }
+
+/**
+ * Protection from a fall: the worker shares the free plan's daily quota (requests, storage writes) with the accounts, the chat
+ * and the reminders, so the dreidel may not take all of it. A day's rooms are counted (a Durable Object per UTC day — one write
+ * per room), a room plays at most MAX_GAMES games, and a message that changes nothing is not saved.
+ */
+const DAILY_ROOMS = 500;
+const MAX_GAMES = 20;
 
 // one reward per player per game: every new game in the room has its own reference
 const roomRef = (room: Room) => `${room.code}:${room.created + (room.game ?? 0)}`;
@@ -54,6 +64,22 @@ function publicView(room: Room, now: number, pid?: string) {
       account: !!me.accountId, ...(me.rewarded ? { gained: me.gained ?? 0, capped: !!me.capped } : {}),
     } : null,
   };
+}
+
+/**
+ * Protection from a fall: a socket that sends more than SOCKET_BURST messages in SOCKET_WINDOW ms is closed (a script, not a
+ * person) — every change is a write to storage, and the free plan's day of writes is shared by the whole worker.
+ */
+const SOCKET_BURST = 12;
+const SOCKET_WINDOW = 3000;
+const socketRate = new WeakMap<WebSocket, number[]>();
+function tooFast(ws: WebSocket, now: number): boolean {
+  const times = (socketRate.get(ws) ?? []).filter((t) => now - t < SOCKET_WINDOW);
+  times.push(now);
+  socketRate.set(ws, times);
+  if (times.length <= SOCKET_BURST) return false;
+  try { ws.close(4008, 'too many messages'); } catch {}
+  return true;
 }
 
 export class DreidelRoom extends DurableObject<DreidelEnv> {
@@ -128,6 +154,7 @@ export class DreidelRoom extends DurableObject<DreidelEnv> {
   /** «Ещё партию»: the same players, a new game (after the last one's coins are settled). */
   private againRoom(room: Room): boolean {
     if (room.phase !== 'final' || room.settled === false || room.players.length < 2) return false;
+    if ((room.game ?? 0) + 1 >= MAX_GAMES) return false;
     room.game = (room.game ?? 0) + 1;
     for (const p of room.players) { delete p.rewarded; delete p.gained; delete p.capped; p.escrowed = false; }
     startGame(room, Date.now());
@@ -171,6 +198,16 @@ export class DreidelRoom extends DurableObject<DreidelEnv> {
   async fetch(req: Request): Promise<Response> {
     const url = new URL(req.url);
     const now = Date.now();
+    // the day's budget of rooms: this object is named «budget:<UTC day>» and only counts
+    if (url.pathname === '/budget' && req.method === 'POST') {
+      const limit = Number(url.searchParams.get('limit')) || DAILY_ROOMS;
+      const used = (await this.ctx.storage.get<number>('used')) ?? 0;
+      if (used >= limit) return new Response('busy', { status: 503 });
+      await this.ctx.storage.put('used', used + 1);
+      // forget the day after two days
+      if (!(await this.ctx.storage.getAlarm())) await this.ctx.storage.setAlarm(now + 2 * 86_400_000);
+      return new Response('ok');
+    }
     if (url.pathname === '/init' && req.method === 'POST') {
       const existing = await this.load();
       if (existing && now - existing.created < ROOM_TTL) return new Response('busy', { status: 409 });
@@ -208,6 +245,7 @@ export class DreidelRoom extends DurableObject<DreidelEnv> {
   async webSocketMessage(ws: WebSocket, message: string | ArrayBuffer) {
     const room = await this.load();
     if (!room || typeof message !== 'string' || message.length > 512) return;
+    if (tooFast(ws, Date.now())) return;
     const tag = ws.deserializeAttachment() as Tag | null;
     let m: { t?: string; name?: unknown; rules?: unknown };
     try { m = JSON.parse(message); } catch { return; }
@@ -221,8 +259,10 @@ export class DreidelRoom extends DurableObject<DreidelEnv> {
       // house rules: before the game or between games
       if (m.t === 'rules' && room.phase !== 'playing') {
         const rules = cleanSettings(m.rules, { start: startOf(room), rounds: roundsOf(room), pe: !!room.pe });
-        Object.assign(room, rules);
-        changed = true;
+        if (rules.start !== startOf(room) || rules.rounds !== roundsOf(room) || rules.pe !== !!room.pe) {
+          Object.assign(room, rules);
+          changed = true;
+        }
       }
     } else if (tag?.role === 'player' && (tag.account ? /^[A-Za-z0-9_-]{8,32}$/.test(tag.pid) : validPid(tag.pid))) {
       if (m.t === 'hello') {
@@ -230,8 +270,9 @@ export class DreidelRoom extends DurableObject<DreidelEnv> {
         if (!name) { ws.send(JSON.stringify({ error: 'name' })); return; }
         const existing = room.players.find((p) => p.pid === tag.pid);
         if (existing) {
-          if (room.phase === 'lobby') existing.name = name;
-          changed = true;
+          // a reconnect: answer with the room; save only a new name in the lobby
+          if (room.phase === 'lobby' && existing.name !== name) { existing.name = name; changed = true; }
+          else { ws.send(JSON.stringify(publicView(room, now, tag.pid))); return; }
         } else if (room.phase === 'lobby' && room.players.length < DREIDEL_MAX_PLAYERS) {
           room.players.push({ pid: tag.pid, name, coins: startOf(room), ...(tag.account ? { accountId: tag.pid } : {}) });
           changed = true;
@@ -258,7 +299,8 @@ export class DreidelRoom extends DurableObject<DreidelEnv> {
 
   async alarm() {
     const room = await this.load();
-    if (!room) return;
+    // a day's budget object (no room in it): its day is over — forget it
+    if (!room) { await this.ctx.storage.deleteAll(); return; }
     const expired = Date.now() - room.created >= ROOM_TTL;
     if (!expired && this.autoSpin(room, Date.now())) {
       if (room.phase === 'final') await this.settleRoom(room);
@@ -291,6 +333,13 @@ export async function dreidelRoute(req: Request, env: DreidelEnv, path: string):
     return env.DREIDEL.get(env.DREIDEL.idFromName(ws[1])).fetch(new Request('https://dreidel/ws' + url.search, req));
   }
   if (path !== '/new' || req.method !== 'POST') return new Response('Not found', { status: 404 });
+  // the day's budget of new rooms (from everyone together)
+  const day = new Date().toISOString().slice(0, 10);
+  const limit = Math.max(1, Number(env.DREIDEL_DAILY_ROOMS) || DAILY_ROOMS);
+  const budget = await env.DREIDEL.get(env.DREIDEL.idFromName('budget:' + day))
+    .fetch(`https://dreidel/budget?limit=${limit}`, { method: 'POST' })
+    .catch(() => null);
+  if (!budget || !budget.ok) return new Response('Busy', { status: 503, headers: { 'Retry-After': '3600' } });
   // the dreidel of Israel (פ) by default where the host is — the page says so; anything else in the body is ignored
   let pe = false;
   try { pe = (await req.json() as { pe?: unknown })?.pe === true; } catch {}
