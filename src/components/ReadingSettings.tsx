@@ -49,7 +49,9 @@ export function ReadingSettings({
   /** сидур: вставки — по календарю или все; части миньяна — свёрнуты или раскрыты (владелец, 30.11.2026: «показать все вставки — в настройки») */
   siddur?: { allInserts: boolean | null; setAllInserts: (all: boolean) => void; minyan: boolean | null; setMinyan: (open: boolean) => void };
 }) {
-  const { t, locale } = useI18n();
+  const { t, locale, ui } = useI18n();
+  // the texts of the language groups: the Ukrainian interface has its own (01.12.2026)
+  const L = (de: string, en: string, ru: string, uk: string) => (ui === 'uk' ? uk : locale === 'de' ? de : locale === 'en' ? en : ru);
   const [open, setOpen] = useState(false);
   // строки «слово над словом» — транслит или пословный перевод (сидур): им можно выбрать направление (владелец, 25.11.2026: «знающие
   // иврит читают справа налево, начинающие — слева направо»); под словом иврит — ещё и «что крупнее»
@@ -80,7 +82,7 @@ export function ReadingSettings({
             {audio && <>{t(`reading.mode.${view.play}`)} · </>}
             {translit ? t(`reading.tr.${view.tr}`) : t('reading.tr.he')}
             {layout && view.glossLang !== 'none' && <> · {view.glossLang === 'de' ? 'Deutsch' : 'Українська'}</>}
-            {translit && view.tr !== 'he' && <> · {t(`reading.pron.${view.pron}`)}{view.trLang === 'uk' && ' · UA'}</>}
+            {translit && view.tr !== 'he' && <> · {t(`reading.pron.${view.pron}`)}{view.trLang === 'uk' && ui !== 'uk' && ' · UA'}</>}
             {` · ${Math.round(sizeScale(view.size) * 100)} %`}
           </small>
         </span>
@@ -120,21 +122,21 @@ export function ReadingSettings({
               )}
             </>
           )}
-          {translit && view.tr !== 'he' && (
+          {translit && view.tr !== 'he' && ui !== 'uk' && (
             <>
               <div className="tk-view-sep" />
-              <div className="tk-view-head">{locale === 'de' ? 'Sprache der Transliteration' : locale === 'en' ? 'Transliteration language' : 'Язык транслитерации'}</div>
-              {item(view.trLang === 'site', locale.toUpperCase(), locale === 'de' ? 'Deutsch' : locale === 'en' ? 'English' : 'Русский', locale === 'de' ? 'Wie die Sprache der Website' : locale === 'en' ? 'Same as the site language' : 'Как язык сайта', () => setV({ ...view, trLang: 'site' }))}
-              {item(view.trLang === 'uk', 'UA', 'Українська', locale === 'de' ? 'Transliteration mit ukrainischen Buchstaben' : locale === 'en' ? 'Transliteration in Ukrainian letters' : 'Транслитерация украинскими буквами', () => setV({ ...view, trLang: 'uk' }))}
+              <div className="tk-view-head">{L('Sprache der Transliteration', 'Transliteration language', 'Язык транслитерации', 'Мова транслітерації')}</div>
+              {item(view.trLang === 'site', locale.toUpperCase(), locale === 'de' ? 'Deutsch' : locale === 'en' ? 'English' : 'Русский', L('Wie die Sprache der Website', 'Same as the site language', 'Как язык сайта', 'Як мова сайту'), () => setV({ ...view, trLang: 'site' }))}
+              {item(view.trLang === 'uk', 'UA', 'Українська', L('Transliteration mit ukrainischen Buchstaben', 'Transliteration in Ukrainian letters', 'Транслитерация украинскими буквами', 'Транслітерація українськими літерами'), () => setV({ ...view, trLang: 'uk' }))}
             </>
           )}
           {layout && (
             <>
               <div className="tk-view-sep" />
-              <div className="tk-view-head">{locale === 'de' ? 'Übersetzungssprache' : locale === 'en' ? 'Translation language' : 'Язык перевода'}</div>
-              {item(view.glossLang === 'none', 'אב', locale === 'de' ? 'Keine Übersetzung' : locale === 'en' ? 'No translation' : 'Без перевода', locale === 'de' ? 'Nur Hebräisch und Transliteration' : locale === 'en' ? 'Hebrew and transliteration only' : 'Только иврит и транслит', () => setV({ ...view, glossLang: 'none' }))}
-              {item(view.glossLang === 'de', 'DE', 'Deutsch', locale === 'de' ? 'Wort für Wort unter dem Text: der ganze Siddur — Schacharit, Mincha, Maariw, Birkat ha-Mason, für Anfänger' : locale === 'en' ? 'Word by word under the text: the whole siddur — Shacharit, Mincha, Maariv, Birkat HaMazon, for beginners' : 'Пословно под текстом (транслит остаётся): весь сидур — Шахарит, Минха, Маарив, Биркат ґа-мазон, для начинающих', () => setV({ ...view, glossLang: 'de' }))}
-              {item(view.glossLang === 'uk', 'UA', 'Українська', locale === 'de' ? 'Wort für Wort unter dem Text: der ganze Siddur — Schacharit, Mincha, Maariw, Birkat ha-Mason, für Anfänger' : locale === 'en' ? 'Word by word under the text: the whole siddur — Shacharit, Mincha, Maariv, Birkat HaMazon, for beginners' : 'Пословно под текстом: весь сидур — Шахарит, Минха, Маарив, Биркат ґа-мазон, для начинающих', () => setV({ ...view, glossLang: 'uk' }))}
+              <div className="tk-view-head">{L('Übersetzungssprache', 'Translation language', 'Язык перевода', 'Мова перекладу')}</div>
+              {item(view.glossLang === 'none', 'אב', L('Keine Übersetzung', 'No translation', 'Без перевода', 'Без перекладу'), L('Nur Hebräisch und Transliteration', 'Hebrew and transliteration only', 'Только иврит и транслит', 'Лише іврит і транслітерація'), () => setV({ ...view, glossLang: 'none' }))}
+              {item(view.glossLang === 'de', 'DE', 'Deutsch', L('Wort für Wort unter dem Text: der ganze Siddur — Schacharit, Mincha, Maariw, Birkat ha-Mason, für Anfänger', 'Word by word under the text: the whole siddur — Shacharit, Mincha, Maariv, Birkat HaMazon, for beginners', 'Пословно под текстом (транслит остаётся): весь сидур — Шахарит, Минха, Маарив, Биркат ґа-мазон, для начинающих', 'Слово за словом під текстом (транслітерація лишається): увесь сидур — Шахаріт, Мінха, Маарів, Біркат га-мазон, для початківців'), () => setV({ ...view, glossLang: 'de' }))}
+              {item(view.glossLang === 'uk', 'UA', 'Українська', L('Wort für Wort unter dem Text: der ganze Siddur — Schacharit, Mincha, Maariw, Birkat ha-Mason, für Anfänger', 'Word by word under the text: the whole siddur — Shacharit, Mincha, Maariv, Birkat HaMazon, for beginners', 'Пословно под текстом: весь сидур — Шахарит, Минха, Маарив, Биркат ґа-мазон, для начинающих', 'Слово за словом під текстом: увесь сидур — Шахаріт, Мінха, Маарів, Біркат га-мазон, для початківців'), () => setV({ ...view, glossLang: 'uk' }))}
             </>
           )}
           {layout && paired && (

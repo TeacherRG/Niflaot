@@ -4,15 +4,16 @@ import ru, { type MessageKey, type Messages, type PluralForms } from './locales/
 import en from './locales/en';
 import de from './locales/de';
 import he from './locales/he';
+import uk from './locales/uk';
 import { STATIC_PAGES } from '../core/site';
 import { setUiLang } from './uiLang';
 import { pushLanguage } from '../core/push';
 
 export { LOCALES, UI_LOCALES, FALLBACK_LOCALE, isLocale, isUiLocale, type Locale, type UiLocale };
 
-const MESSAGES: Record<UiLocale, Partial<Messages>> = { ru, en, de, he };
-/** Where a missing string comes from: Hebrew — English, the rest — Russian (texts are written in Russian first). */
-const UI_FALLBACK: Record<UiLocale, UiLocale[]> = { ru: [], en: ['ru'], de: ['ru'], he: ['en', 'ru'] };
+const MESSAGES: Record<UiLocale, Partial<Messages>> = { ru, en, de, uk, he };
+/** Where a missing string comes from: Hebrew — English, the rest (Ukrainian too) — Russian (texts are written in Russian first). */
+const UI_FALLBACK: Record<UiLocale, UiLocale[]> = { ru: [], en: ['ru'], de: ['ru'], uk: ['ru'], he: ['en', 'ru'] };
 const STORAGE_KEY = 'niflaot:lang';
 
 type Vars = Record<string, string | number>;
@@ -46,7 +47,7 @@ function detectLocale(): UiLocale {
 interface I18n {
   /** The content language: lessons, translations, transliteration (Hebrew interface — English content). */
   locale: Locale;
-  /** The interface language (ru, en, de or he). */
+  /** The interface language (ru, en, de, uk or he). */
   ui: UiLocale;
   setLocale: (l: UiLocale) => void;
   /** Translate a UI key. Pass `n` in vars to select a plural form. */
