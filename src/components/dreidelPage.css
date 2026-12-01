@@ -42,6 +42,7 @@
 .dreidel-learn{width:100%;box-sizing:border-box;display:grid;justify-items:center;gap:6px;margin-top:8px;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px dashed var(--gold)}.dreidel-learn b{font-size:18px;color:var(--gold-deep)}.dreidel-learn>span{color:var(--muted);line-height:1.5}.dreidel-learn .he{font-family:'Frank Ruhl Libre',serif;font-weight:700}
 .dreidel-hero-art{display:block;width:100%;height:auto;aspect-ratio:1280/714;border-radius:18px;box-shadow:0 10px 30px #15213a22;margin:0 auto 14px}
 .dreidel-hero{padding-top:12px}
-.dreidel-gained{font-weight:700;color:var(--gold-deep);margin:6px 0}
+
 .dreidel-soft{opacity:.6}.dreidel-hint p{margin:0 0 16px;line-height:1.5;white-space:pre-line}.dreidel-hint-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
 .dreidel-verdict{font-size:1.15em;font-weight:750}
+.dreidel-account{margin:10px auto;padding:10px 14px;border-radius:12px;background:var(--paper);border:1px solid var(--line);font-weight:650;max-width:34em}.dreidel-account.plus{border-color:var(--gold);color:var(--gold-deep)}

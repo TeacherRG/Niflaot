@@ -497,7 +497,8 @@ export class Accounts extends DurableObject<MailEnv> {
         const dayStart = Date.parse(new Date().toISOString().slice(0, 10) + 'T00:00:00Z');
         const games = this.one<{ n: number }>("SELECT COUNT(*) AS n FROM wallet_ledger WHERE user = ? AND kind = 'dreidel' AND at >= ?", u.id, dayStart)?.n ?? 0;
         if (games >= DREIDEL_REWARD_GAMES) return json({ ok: true, gained: 0, capped: true });
-        const w = this.wallet(u);
+        // a player who never opened Pelecoin has no server wallet yet: create it (with the old balance from the progress)
+        const w = this.initializeWallet(u);
         if (!w) return fail('wallet', 503);
         const next = w.balance + amount;
         this.ctx.storage.transactionSync(() => {

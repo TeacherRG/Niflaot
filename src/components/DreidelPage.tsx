@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
 import { useAccount } from '../core/account';
-import { refreshWallet } from '../core/coins';
+import { announceCoins, refreshWallet } from '../core/coins';
 import { celebrate } from '../core/fx';
 import { routeLink, SITE_HOST } from '../core/site';
 import { TopBar } from './TopBar';
@@ -316,9 +316,8 @@ function GameBoard({ view, me, onSpin, onSettled, solo }: { view: DreidelView; m
             : friendship ? t('dr.friendship', { n: top })
             : t('dr.together', { names: leaders.map((p) => p.name).join(', '), n: top })}</p>
           {shown.ended && <p className="dreidel-muted">{t(shown.ended === 'host' ? 'dr.endedHost' : 'dr.endedTime')}</p>}
+          {shown.me?.account && <AccountResult me={shown.me} />}
           {winner && me && winner === shown.me?.name && <ShareWin />}
-          {shown.me?.gained ? <p className="dreidel-gained">{t('dr.gained', { n: shown.me.gained })}</p>
-            : shown.me?.capped ? <p className="dreidel-muted">{t('dr.capped')}</p> : null}
           {solo && (
             <a className="btn dreidel-whatsapp" target="_blank" rel="noopener noreferrer"
               href={'https://wa.me/?text=' + encodeURIComponent(t('dr.challengeMsg', { link: routeLink('dreidel', 'wa', ui) }))}>
@@ -335,6 +334,20 @@ function GameBoard({ view, me, onSpin, onSettled, solo }: { view: DreidelView; m
       <PlayerCoins view={shown} spinning={spinning} />
     </section>
   );
+}
+
+/** For a player with an account: what went to their Pelecoin after this game (shown once with the «+N» pop-up too). */
+function AccountResult({ me }: { me: NonNullable<DreidelView['me']> }) {
+  const { t } = useI18n();
+  const shown = useRef(false);
+  useEffect(() => {
+    if (me.gained && !shown.current) { shown.current = true; announceCoins(me.gained); }
+  }, [me.gained]);
+  const text = me.gained ? t('dr.gained', { n: me.gained })
+    : me.capped ? t('dr.capped')
+    : me.gained === 0 ? t('dr.gainedNone')
+    : t('dr.gaining');
+  return <p className={'dreidel-account' + (me.gained ? ' plus' : '')} role="status">{text}</p>;
 }
 
 /** «Поделиться победой» — the owner's picture with «חנוכה שמח», the words and a QR code to the game. */

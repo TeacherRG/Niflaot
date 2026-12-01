@@ -81,3 +81,12 @@ console.log('✓ Дрейдл: правила комнаты — старт, г�
   const cases: [number, number][] = [[0, 0], [10, 0], [11, 1], [17, 7], [40, DREIDEL_REWARD_MAX]];
   for (const [coins, want] of cases) if (dreidelReward(coins) !== want) throw new Error(`dreidelReward(${coins}) = ${dreidelReward(coins)}, want ${want}`);
 }
+
+// The letter: the server draws 32 random bits (crypto.getRandomValues) and takes r % 4. 2^32 is divisible by 4, so every letter
+// gets exactly a quarter of all values — no bias; check it on a sample and that each letter maps from a quarter of the residues.
+{
+  if (2 ** 32 % DREIDEL_FACES.length !== 0) throw new Error('r % faces is biased');
+  const n = 200_000, count = [0, 0, 0, 0], buf = new Uint32Array(1);
+  for (let i = 0; i < n; i++) { crypto.getRandomValues(buf); count[buf[0] % 4]++; }
+  for (const c of count) if (Math.abs(c / n - 0.25) > 0.01) throw new Error(`a letter falls ${(100 * c / n).toFixed(1)} % of the time`);
+}
