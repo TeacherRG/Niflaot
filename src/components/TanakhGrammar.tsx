@@ -7,7 +7,7 @@
  */
 import { useEffect, useMemo, useState } from 'react';
 import { useI18n } from '../i18n';
-import { analyze, loadMorph, type DayMorph } from '../core/morph';
+import { analyze, holyName, loadMorph, type DayMorph } from '../core/morph';
 import { headOf, loadDict, loadLex, type Dict, type DayWords, type WordLang } from '../core/words';
 import type { DayVerse, Tr } from '../core/tanakh';
 import type { Section } from '../core/tanakhCycle';
@@ -95,20 +95,16 @@ export function TanakhGrammar({ verses, date, section, parse, tr }: { verses: Da
                   const a = typeof ms[n] === 'string' ? analyze(ms[n] as string, locale) : null;
                   const code = codes[n];
                   const num = typeof code === 'string' ? code.split('|')[1] ?? '' : '';
-                  const entry = byId.get(num);
+
                   const name = num === 'n';
                   // Имена (замечания раввина, 01.12.2026): ה׳ и Адни — без грамматического разбора, как «мои господа» Имя не разбирают;
                   // у אֱלֹהִים, אֵל, אֱלוֹהַּ, שַׁדַּי и צְבָאוֹת в «ה׳ צב-אות» — пояснение
-                  const holy = num === 'H' || num === '136';
                   const prevCode = n > 0 ? codes[n - 1] : 0;
                   const prevNum = typeof prevCode === 'string' ? prevCode.split('|')[1] ?? '' : '';
-                  const note =
-                    num === 'H' ? 'gr.noteTetra'
-                    : num === '136' ? 'gr.noteAdni'
-                    : num === '430' ? 'gr.noteElokim'
-                    : num === '410' || num === '433' || num === '7706' ? 'gr.noteEl'
-                    : num === '6635' && (prevNum === 'H' || prevNum === '430') ? 'gr.noteTzvaot'
-                    : null;
+                  const { holy, note } = holyName(num, prevNum, w, ms[n]);
+                  // אֲדֹנִי с хириком — «господин мой», словарная запись — אָדוֹן (113), не Имя
+                  const dictNum = num === '136' && !holy ? '113' : num;
+                  const entry = byId.get(dictNum);
                   // кетив (без огласовок, за ним — кри в скобках) и кри: что пишется и что читается
                   const qere = w.startsWith('[') || (n > 0 && words[n - 1].startsWith('[') && !words[n - 1].endsWith(']'));
                   const ketiv = !qere && !/[\u05B0-\u05BB]/.test(w) && (words[n + 1] ?? '').startsWith('[');
@@ -124,7 +120,7 @@ export function TanakhGrammar({ verses, date, section, parse, tr }: { verses: Da
                         {(qere || ketiv) && <small className="gr-kq">{t(qere ? 'gr.qere' : 'gr.ketiv')}</small>}
                       </span>
                       <div className="gw-base">
-                        {num === 'H' ? (
+                        {holy && num !== '136' ? (
                           <span className="gr-muted">{t('gr.holy')}</span>
                         ) : name ? (
                           <span className="gr-muted">{t('gr.name')}</span>
@@ -140,7 +136,7 @@ export function TanakhGrammar({ verses, date, section, parse, tr }: { verses: Da
                             <span className="he gr-base" lang="he">
                               {headOf(entry)}
                             </span>{' '}
-                            {dict?.tr[num] && <span className="gr-mean">{dict.tr[num]}</span>}
+                            {dict?.tr[dictNum] && <span className="gr-mean">{dict.tr[dictNum]}</span>}
                           </>
                         ) : a?.prep ? (
                           <>
