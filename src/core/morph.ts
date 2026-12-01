@@ -262,6 +262,8 @@ export function analyze(raw: string, locale: Locale): Analysis | null {
     const pg = sufCode.slice(2, 5);
     const table =
       main[0] === 'V' && main[2] === 'c' ? SUF_INF
+      // у причастия ־נִי — всегда «меня» (הַמְאַזְּרֵנִי «препоясывающий меня»), остальное — «чей»
+      : main[0] === 'V' && 'rs'.includes(main[2]) && sufHe === 'ני' ? SUF_OBJ
       : (main[0] === 'V' && !'rsc'.includes(main[2])) || main === 'To' ? SUF_OBJ
       : main[0] === 'R' || main[0] === 'T' || main[0] === 'C' || main[0] === 'D' ? SUF_PREP : SUFFIX;
     // редкие коды (Sp3cs, Sp1ms…) — по лицу и числу
@@ -274,4 +276,27 @@ export function analyze(raw: string, locale: Locale): Analysis | null {
   const lt = letters[i] ?? '';
   const prep = main === 'R' && lt.length === 1 && PREFIX[`R:${lt}`] ? { he: lt, t: PREFIX[`R:${lt}`][k] } : undefined;
   return { prefixes, pos, details: details.filter(Boolean), suffix, aramaic, pronoun, prep };
+}
+
+/**
+ * Имена Всевышнего в разборе (замечания раввина, 01.12.2026). Семь Имён, которые не стирают (Швуот 35а): Четырёхбуквенное, Адни, א-ל,
+ * אֱלוֹהַּ, אֱלֹהִים, שַׁדַּי, צְבָאוֹת; и יָהּ — половина Имени. Грамматически не разбираются Четырёхбуквенное, Адни, יָהּ и שַׁדַּי (у них — только
+ * приставки и пояснение); אֱלֹהִים, אֵל, אֱלוֹהַּ, צְבָאוֹת бывают и не о Всевышнем — у них разбор и пояснение.
+ * num — номер слова из words/<дата>.json ('H' — Четырёхбуквенное, 'n' — имя собственное), prevNum — у предыдущего слова, word — слово с огласовками,
+ * raw — разбор OSHB («HR/Np|ב/יה»).
+ */
+export type NameNote = 'gr.noteTetra' | 'gr.noteTetraE' | 'gr.noteAdni' | 'gr.noteYah' | 'gr.noteShaddai' | 'gr.noteElokim' | 'gr.noteEl' | 'gr.noteTzvaot';
+export function holyName(num: string, prevNum: string, word: string, raw: string | 0 | undefined): { holy: boolean; note: NameNote | null } {
+  const v = word.replace(/[֑-ֽ֯׀׃[\]]/g, '');
+  const seg = typeof raw === 'string' ? raw.split('|')[1] ?? '' : '';
+  const main = seg.split('/').pop() ?? '';
+  if (num === 'H') return { holy: true, note: /וִ/.test(v) ? 'gr.noteTetraE' : 'gr.noteTetra' };
+  // אֲדֹנִי с хириком — «господин мой» (Йеґошуа 5:14, к ангелу) — не Имя
+  if (num === '136') return /נּ?ִ/.test(v) ? { holy: false, note: null } : { holy: true, note: 'gr.noteAdni' };
+  if (num === 'n' && main === 'יה' && /הּ/.test(v)) return { holy: true, note: 'gr.noteYah' };
+  if (num === 'n' && main === 'שדי') return { holy: true, note: 'gr.noteShaddai' };
+  if (num === '430') return { holy: false, note: 'gr.noteElokim' };
+  if (num === '410' || num === '433') return { holy: false, note: 'gr.noteEl' };
+  if (num === '6635' && (prevNum === 'H' || prevNum === '430')) return { holy: false, note: 'gr.noteTzvaot' };
+  return { holy: false, note: null };
 }

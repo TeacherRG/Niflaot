@@ -6,7 +6,7 @@
  *    בַּ = בְּ + הַ, окончание у глагола — «кого», у имени — «чей», у 1-го лица рода нет.
  */
 import { readdirSync, readFileSync } from 'node:fs';
-import { analyze } from '../src/core/morph';
+import { analyze, holyName } from '../src/core/morph';
 
 const errors: string[] = [];
 const err = (s: string) => errors.length < 40 && errors.push(s);
@@ -65,6 +65,15 @@ if (analyze('HPp3fs|היא', 'ru')?.pronoun !== 'она') err('разбор: ה�
 if (show('HNcfpc/Sp3ms|תצאתי/ו').includes('смихут')) err('разбор: имя с окончанием-местоимением — не «смихут»');
 if (analyze('HTd/Pp3ms|ה/הוא', 'ru')?.pronoun !== 'тот') err('разбор: הַהוּא — не «тот»');
 if (show('HTa|רק').includes('утверждения')) err('разбор: רַק — не «частица утверждения»');
+// Имена (замечания раввина, 01.12.2026)
+if (!holyName('n', '', 'יָהּ', 'HNp|יה').holy) err('разбор: יָהּ — не Имя');
+if (!holyName('n', '', 'בְּיָהּ', 'HR/Np|ב/יה').holy) err('разбор: בְּיָהּ — не Имя');
+if (holyName('n', '', 'וְעַיָּה', 'HC/Np|ו/עיה').holy) err('разбор: עַיָּה — не Имя');
+if (!holyName('n', '', 'שַׁדַּי', 'HNp|שדי').holy) err('разбор: שַׁדַּי — не Имя');
+if (holyName('136', '', 'אֲדֹנִ֔י', 'HNcmsc/Sp1cs|אדנ/י').holy) err('разбор: אֲדֹנִי (Йеґошуа 5:14) — не Имя');
+if (!holyName('136', '', 'אֲדֹנָי', 'HNcmpc/Sp1cs|אדנ/י').holy) err('разбор: אֲדֹנָי — Имя');
+if (holyName('H', '136', 'יֱהֹוִה', 'HNp|יהוה').note !== 'gr.noteTetraE') err('разбор: יֱהֹוִה — читают «Элоким»');
+if (!show('HTd/Vprmsc/Sp1cs|ה/מאזר/ני').includes('«меня»')) err('разбор: причастие с ־נִי — «меня»');
 if (analyze('HR/Sp1cs|ל/י', 'ru')?.prep?.he !== 'ל') err('разбор: לִי — нет основы ל');
 
 if (errors.length) {
