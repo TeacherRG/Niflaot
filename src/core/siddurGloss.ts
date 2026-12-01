@@ -73,7 +73,8 @@ export function glossWord(glossary: Record<string, string>, words: string[], k: 
   const prev = words[k - 1];
   return (
     // ключ «предыдущее > слово» — падеж по предлогу или слову перед ним: «לפני > יי» — «dem Ewigen», «Г-сподом»
-    (prev !== undefined ? glossary[`${normalizeGlossWord(prev)} > ${w}`] : undefined) ??
+    // (сначала — с огласовками: «לָךְ > יי» и «לְךָ > יי» — разное)
+    (prev !== undefined ? glossary[`${vocalGlossWord(prev)} > ${w}`] ?? glossary[`${normalizeGlossWord(prev)} > ${w}`] : undefined) ??
     (next !== undefined ? glossary[`${w} ${normalizeGlossWord(next)}`] : undefined) ??
     glossary[vocalGlossWord(words[k])] ??
     glossary[w]

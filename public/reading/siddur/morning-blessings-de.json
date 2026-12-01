@@ -68,7 +68,7 @@
   "לפניך": "vor Dir",
   "ואלהי": "und G-tt",
   "אבותי": "meiner Väter",
-  "רבון": "Herr",
+  "רבון": "Gebieter",
   "המעשים": "Werke",
   "אדון": "Gebieter",
   "הנשמות": "Seelen",
@@ -325,5 +325,9 @@
   "חסדים והשכמת": "von Güte",
   "בית המדרש": "zum Haus",
   "והכנסת כלה": "und das Geleiten (zur Chuppa)",
-  "שלום שבין": "von Frieden"
+  "שלום שבין": "von Frieden",
+  "אתה > יי": "Ewiger",
+  "לפניך > יי": "Ewiger",
+  "מלפניך > יי": "Ewiger",
+  "נא > יי": "Ewiger"
 }

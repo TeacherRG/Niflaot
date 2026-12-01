@@ -590,7 +590,7 @@
   "יברך": "segne",
   "אתאבי": "meinen Vater",
   "מורי": "meinen Lehrer",
-  "בעל": "den Herrn",
+  "בעל": "Gebieter",
   "ואתאמי": "und meine Mutter",
   "מורתי": "meine Lehrerin",
   "בעלת": "die Herrin",
@@ -737,5 +737,10 @@
   "עלינו אתהחדש": "für uns",
   "עלינו ועל": "auf uns",
   "שלום ונשא": "des Friedens",
-  "יי לאיחסרו": "den Ewigen"
+  "יי לאיחסרו": "den Ewigen",
+  "לפני > יי": "dem Ewigen",
+  "שם > יי": "des Ewigen",
+  "אתה > יי": "Ewiger",
+  "לך > יי": "Ewiger",
+  "זכרנו > יי": "Ewiger"
 }
