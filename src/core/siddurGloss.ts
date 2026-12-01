@@ -52,8 +52,6 @@ export const GLOSS: Record<GlossLang, Partial<Record<Prayer, GlossFile[]>>> = {
     beginners: [{ url: '/reading/siddur/beginners-uk.json' }],
   },
 };
-/** немецкий — как было (для старых ссылок в коде) */
-export const GLOSS_DE = GLOSS.de;
 
 /** словарь раздела молитвы, если для него есть пословный перевод на этом языке */
 export const glossFor = (lang: GlossLang | 'none', prayer: Prayer, section: string) =>
@@ -66,9 +64,27 @@ export const normalizeGlossWord = (x: string) => x.normalize('NFD').replace(/[֑
 /** слово с огласовками (без знаков кантилляции, метега и макафа): מֶלֶךְ «König» и מָלָךְ «regiert» — разные ключи */
 export const vocalGlossWord = (x: string) => x.normalize('NFD').replace(/[֑-ֽ֯-׀׃-׆]/g, '');
 
-/** перевод слова `k` строки (слова — как на странице, без «׃»); нет в словаре — undefined */
-export function glossWord(glossary: Record<string, string>, words: string[], k: number): string | undefined {
+/**
+ * Ключ словаря, по которому переводится слово `k` строки (слова — как на странице, без «׃»); нет в словаре — undefined. Порядок:
+ * «предыдущее > слово» (падеж по слову перед ним: «לפני > יי» — «dem Ewigen»; сначала предыдущее с огласовками — «לָךְ > יי» ≠ «לְךָ > יי»),
+ * «слово следующее» (значение по контексту), слово с огласовками, слово буквами.
+ */
+export function glossKey(glossary: Record<string, string>, words: string[], k: number): string | undefined {
   const w = normalizeGlossWord(words[k]);
+  const prev = words[k - 1];
   const next = words[k + 1];
-  return (next !== undefined ? glossary[`${w} ${normalizeGlossWord(next)}`] : undefined) ?? glossary[vocalGlossWord(words[k])] ?? glossary[w];
+  const keys = [
+    prev !== undefined && `${vocalGlossWord(prev)} > ${w}`,
+    prev !== undefined && `${normalizeGlossWord(prev)} > ${w}`,
+    next !== undefined && `${w} ${normalizeGlossWord(next)}`,
+    vocalGlossWord(words[k]),
+    w,
+  ];
+  return keys.find((key): key is string => !!key && key in glossary);
+}
+
+/** перевод слова `k` строки; нет в словаре — undefined */
+export function glossWord(glossary: Record<string, string>, words: string[], k: number): string | undefined {
+  const key = glossKey(glossary, words, k);
+  return key === undefined ? undefined : glossary[key];
 }

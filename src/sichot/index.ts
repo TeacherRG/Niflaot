@@ -28,4 +28,3 @@ export const SICHOT: SichaMeta[] = [
 export const sichaById = (id?: string) => SICHOT.find((s) => s.id === id);
 /** the talk of this week: the last whose day has come (none yet — the first) */
 export const currentSicha = (today: string) => [...SICHOT].reverse().find((s) => s.date <= today) ?? SICHOT[0];
-export const sichaOfParsha = (parsha: string) => SICHOT.find((s) => s.parsha === parsha);

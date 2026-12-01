@@ -45,7 +45,6 @@ export function chapterOn(date: string): RambamDay {
   throw new Error('rambam: the cycle');
 }
 export const todayChapter = () => chapterOn(localToday());
-export const isDate = (s?: string): s is string => !!s && /^\d{4}-\d{2}-\d{2}$/.test(s);
 
 export interface RambamText {
   id: string;

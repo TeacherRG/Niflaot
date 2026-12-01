@@ -1,5 +1,5 @@
 import type { Lesson } from '../lessons/types';
-import { LOCALES, type Locale } from '../i18n/config';
+import type { Locale } from '../i18n/config';
 import ruUi from '../i18n/locales/ru';
 import enUi from '../i18n/locales/en';
 import deUi from '../i18n/locales/de';
@@ -121,4 +121,3 @@ export function installOverrides(all: Lesson[]) {
 }
 
 export const PUBLISHED = published as Overrides;
-export const LOCALE_LIST = Object.keys(LOCALES) as Locale[];
