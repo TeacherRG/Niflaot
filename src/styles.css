@@ -1759,6 +1759,16 @@ a.tk-step:hover{background:var(--tchelet-soft)}
 .ln-he.big{font-size:54px}
 .ln-tr-big{margin:0;padding:12px 14px;border:2px solid var(--line);border-radius:14px;font-size:19px;font-weight:700;text-align:center}
 .ln-intro-tr{margin:0;font-size:22px;font-weight:700;text-align:center}
+/* «Тексты» → «Текст целиком»: a whole verse, not one word — smaller, wrapped; its words with their meaning below */
+.ln-verse-text{display:block;margin:0 0 6px;font-size:28px;line-height:1.7;text-align:center;font-weight:500}
+.ln-prompt .ln-verse-text{font-size:26px}
+.ln-gloss{margin:10px 0 0;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--surface)}
+.ln-gloss summary{cursor:pointer;font-weight:600;font-size:14px}
+.ln-gloss ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;direction:rtl}
+.ln-gloss li{display:flex;flex-direction:column;align-items:center;line-height:1.3}
+.ln-gloss li .he{font-size:20px}
+.ln-gloss li small{direction:ltr;unicode-bidi:plaintext;color:var(--muted);font-size:12px;max-width:9em;text-align:center}
+@media (max-width:640px){.ln-verse-text{font-size:23px}.ln-prompt .ln-verse-text{font-size:21px}}
 /* «Чтение»: the word split into its syllables */
 .ln-syl-split{margin:0 0 4px;font-size:30px;text-align:center;color:var(--tchelet-deep);letter-spacing:.02em}
 .ln-intro-meta{margin:0;color:var(--muted);text-align:center}

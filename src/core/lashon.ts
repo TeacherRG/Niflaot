@@ -57,6 +57,10 @@ export interface Item {
   noTanakh?: boolean;
   /** «Формы» → «Приставки» (src/core/lashonForms.ts): настоящие формы с этой приставкой */
   forms?: PForm[];
+  /** «Тексты» → «Текст целиком» (src/core/lashonTexts.ts): слова стиха и их перевод */
+  gloss?: [string, string][];
+  /** в стихе — Четырёхбуквенное Имя: не поле игры (ни плиток, ни «найдите») */
+  name?: boolean;
 }
 export interface Verse {
   /** слова стиха на иврите (слова через макаф — одна плитка), без ׃ */
@@ -155,6 +159,12 @@ export interface Unit {
   focus?: Item[];
   /** взрослые: часть пути — 1 частые слова (1–1000), 2 более редкие (1001–1500), 3 редкие (1501–2000), 4 очень редкие (2001–2500), 5 самые редкие из частых (2501–3000); первый юнит части открыт сразу */
   stage?: number;
+  /**
+   * «Тексты» (src/core/lashonTexts.ts): номер текста и его id. Юниты текста — разных частей (слова, грамматика, спутники, текст),
+   * но идут одной дорогой: следующий открывается, когда в предыдущем не осталось нового (`isOpen`)
+   */
+  step?: number;
+  text?: string;
 }
 
 /** после уроков с новым — два урока «Повторение» (вперемешку, второй труднее) */
@@ -529,6 +539,7 @@ export function makeExam(unit: Unit): Exercise[] {
 /** the exercises over `unit.items`: level 1 — introduce and ask each, the pairs; 2 and 3 — every kind mixed (3 — harder) */
 function drill(unit: Unit, level: number): Exercise[] {
   if (unit.track === 'forms') return formsDrill(unit, level);
+  if (unit.items[0]?.key.startsWith('tx:')) return textDrill(unit, level);
   const items = unit.items;
   const out: (Exercise | null)[] = [];
   const abc = unit.track === 'abc' || unit.track === 'read';
@@ -583,6 +594,26 @@ function drill(unit: Unit, level: number): Exercise[] {
   const m = match(unit);
   if (m) ex.splice(Math.floor(ex.length / 2), 0, m);
   return ex;
+}
+
+/**
+ * «Тексты» → «Текст целиком»: стих за стихом — новый: карточка (стих, перевод, слова с переводом); потом «Что значит этот стих?»
+ * (переводы других стихов текстов) и «Составьте стих» (до `TEXT_BUILD` слов; стих с Именем — нет). Повторение — без карточек.
+ */
+export const TEXT_BUILD = 12;
+function textDrill(unit: Unit, level: number): Exercise[] {
+  const out: (Exercise | null)[] = [];
+  const items = level <= 1 ? unit.items : shuffle(unit.items);
+  for (const it of items) {
+    if (level <= 1) out.push({ t: 'intro', item: it });
+    out.push(pick(it, unit, 'tr'));
+    const ws = it.verse?.words ?? [];
+    if (!it.name && ws.length >= 2 && ws.length <= TEXT_BUILD) {
+      const extra = shuffle(unit.pool.filter((x) => x.key !== it.key && !x.name).flatMap((x) => x.verse?.words ?? []).filter((w) => !ws.includes(w))).slice(0, ws.length > 6 ? 1 : 2);
+      out.push({ t: 'build', item: it, words: true, answer: ws, tiles: shuffle([...ws, ...new Set(extra)]), verse: it.verse });
+    }
+  }
+  return out.filter((x): x is Exercise => !!x);
 }
 
 /** the longest run of words in the same order (not necessarily side by side) */
@@ -721,6 +752,8 @@ export function useCourse(): CourseStore {
 /** a unit is open when it's the first of its track (or of its stage) or the one before it (same track) has no new items left */
 export function isOpen(units: Unit[], i: number, s: CourseStore, known: Known) {
   const prev = units[i - 1];
+  // «Тексты»: one road across the parts — words, grammar, companions, the text, then the next text
+  if (units[i].text && prev?.text) return !newItems(prev, s, known).length;
   return !prev || prev.track !== units[i].track || prev.stage !== units[i].stage || !newItems(prev, s, known).length;
 }
 

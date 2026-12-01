@@ -123,7 +123,7 @@ const SUFFIX_UNITS: SuffixCode[][] = [['1cs', '2ms', '3ms', '3fs'], ['1cp', '2mp
  * самая частая форма рассказа в Пророках), прошедшее (буквы на конце). Формы — простого биньяна (каль), настоящие, из Пророков
  * и Писаний; время и лицо — по разбору Open Scriptures (scripts/lashon-forms.py).
  */
-export type VerbCode = 'i3m' | 'it' | 'i1' | 'i1p' | 'i3p' | 'w3m' | 'wt' | 'w1' | 'w3p' | 'w1p' | 'p3f' | 'p2m' | 'p1' | 'p3p' | 'p1p' | 'p2p';
+export type VerbCode = 'i3m' | 'it' | 'i1' | 'i1p' | 'i3p' | 'w3m' | 'wt' | 'w1' | 'w3p' | 'w1p' | 'pt' | 'p3f' | 'p2m' | 'p1' | 'p3p' | 'p1p' | 'p2p';
 export const VERBS: { code: VerbCode; he: string; tr: L; note: L }[] = [
   {
     code: 'i3m', he: 'י…', tr: T('«он будет …»', '“he will …”', '„er wird …“'),
@@ -170,6 +170,15 @@ export const VERBS: { code: VerbCode; he: string; tr: L; note: L }[] = [
     note: T('וַ + נ: וַנֵּלֶךְ «и мы пошли», וַנָּבוֹא «и мы пришли».', 'וַ + נ: וַנֵּלֶךְ “and we went”, וַנָּבוֹא “and we came”.', 'וַ + נ: וַנֵּלֶךְ „und wir gingen“, וַנָּבוֹא „und wir kamen“.'),
   },
   {
+    // причастие (владелец, 01.12.2026: курс по сидуру — в утренних благословениях Всевышний «открывающий», «освобождающий»…)
+    code: 'pt', he: 'פּוֹעֵל', tr: T('«…ющий» (причастие)', '“…ing” (participle)', '„…end“ (Partizip)'),
+    note: T(
+      'Причастие: «о» после первой буквы корня и «э» после второй — פּוֹקֵחַ «открывающий», שׁוֹמֵר «хранящий». Так в благословениях говорят о том, что Всевышний делает постоянно. У других биньянов — מ спереди: מַתִּיר «освобождающий», מְבָרֵךְ «благословляющий».',
+      'The participle: “o” after the first root letter and “e” after the second — פּוֹקֵחַ “opening”, שׁוֹמֵר “guarding”. So the blessings speak of what G-d does always. Other binyanim put a מ in front: מַתִּיר “releasing”, מְבָרֵךְ “blessing”.',
+      'Das Partizip: „o“ nach dem ersten Wurzelbuchstaben und „e“ nach dem zweiten — פּוֹקֵחַ „öffnend“, שׁוֹמֵר „hütend“. So sprechen die Segenssprüche von dem, was G-tt immer tut. Andere Binjanim setzen ein מ davor: מַתִּיר „befreiend“, מְבָרֵךְ „segnend“.',
+    ),
+  },
+  {
     code: 'p3f', he: '…ָה', tr: T('«она …-ла» (прошедшее)', '“she …-ed”', '„sie hat …“'),
     note: T('Прошедшее время узнают по концу слова. Основа без окончания — «он …-л» (אָמַר «сказал»); ־ָה на конце — «она»: אָמְרָה «сказала».', 'The past is known by the end of the word. The base with no ending is “he …-ed” (אָמַר “said”); ־ָה at the end — “she”: אָמְרָה “she said”.', 'Die Vergangenheit erkennt man am Wortende. Ohne Endung — „er hat …“ (אָמַר „sagte“); ־ָה am Ende — „sie“: אָמְרָה „sie sagte“.'),
   },
@@ -194,6 +203,40 @@ export const VERBS: { code: VerbCode; he: string; tr: L; note: L }[] = [
     note: T('־תֶּם на конце — «вы», как в אַתֶּם: אֲמַרְתֶּם «вы сказали», עֲשִׂיתֶם «вы сделали».', '־תֶּם at the end — “you” (many), as in אַתֶּם: אֲמַרְתֶּם “you said”, עֲשִׂיתֶם “you did”.', '־תֶּם am Ende — „ihr“, wie in אַתֶּם: אֲמַרְתֶּם „ihr sagtet“, עֲשִׂיתֶם „ihr tatet“.'),
   },
 ];
+/**
+ * «Имя: число и смихут» (владелец, 01.12.2026: курс «стих → корень → форма», юнит «Берешит 1:6–31» — там мн. число 58 раз, смихут 53):
+ * окончания множественного числа и сопряжённая форма. Формы — настоящие, из Пророков и Писаний, по разбору Open Scriptures.
+ */
+export type NounCode = 'npm' | 'npf' | 'nc';
+export const NOUNS: { code: NounCode; he: string; tr: L; note: L }[] = [
+  {
+    code: 'npm', he: '…ִים', tr: T('«много» (мужской род)', '“many” (masculine)', '„viele“ (männlich)'),
+    note: T(
+      '־ִים на конце — множественное число: יוֹם — יָמִים «дни», מֶלֶךְ — מְלָכִים «цари». Гласные внутри слова часто меняются, буквы корня — нет.',
+      '־ִים at the end is the plural: יוֹם — יָמִים “days”, מֶלֶךְ — מְלָכִים “kings”. The vowels inside the word often change, the root letters do not.',
+      '־ִים am Ende ist die Mehrzahl: יוֹם — יָמִים „Tage“, מֶלֶךְ — מְלָכִים „Könige“. Die Vokale im Wort ändern sich oft, die Wurzelbuchstaben nicht.',
+    ),
+  },
+  {
+    code: 'npf', he: '…וֹת', tr: T('«много» (женский род)', '“many” (feminine)', '„viele“ (weiblich)'),
+    note: T(
+      '־וֹת на конце — множественное у слов женского рода (обычно на ־ָה): מִלְחָמָה — מִלְחָמוֹת «войны». Бывает и у мужских: אָב — אָבוֹת «отцы».',
+      '־וֹת at the end is the plural of feminine words (usually in ־ָה): מִלְחָמָה — מִלְחָמוֹת “wars”. Some masculine words take it too: אָב — אָבוֹת “fathers”.',
+      '־וֹת am Ende ist die Mehrzahl weiblicher Wörter (meist auf ־ָה): מִלְחָמָה — מִלְחָמוֹת „Kriege“. Manche männlichen auch: אָב — אָבוֹת „Väter“.',
+    ),
+  },
+  {
+    code: 'nc', he: 'בְּנֵי …', tr: T('смихут: «… кого? чего?»', 'construct: “… of”', 'Status constructus: „… von“'),
+    note: T(
+      'Смихут — два слова как одно: первое меняет форму, второе отвечает «кого? чего?». בָּנִים «сыновья» → בְּנֵי יִשְׂרָאֵל «сыновья Израиля»; ־ָה → ־ַת: תּוֹרָה → תּוֹרַת.',
+      'Construct — two words as one: the first changes its form, the second says “of whom, of what”. בָּנִים “sons” → בְּנֵי יִשְׂרָאֵל “the sons of Israel”; ־ָה → ־ַת: תּוֹרָה → תּוֹרַת.',
+      'Status constructus — zwei Wörter wie eins: das erste ändert seine Form, das zweite sagt „wessen, wovon“. בָּנִים „Söhne“ → בְּנֵי יִשְׂרָאֵל „die Söhne Israels“; ־ָה → ־ַת: תּוֹרָה → תּוֹרַת.',
+    ),
+  },
+];
+/** an item of «Имя: число и смихут» (the key `nm:<code>`) */
+export const isNoun = (it: Pick<Item, 'key'>) => it.key.startsWith('nm:');
+
 /** the units of «Глагол в тексте»: the future (who — a letter in front), the converting vav, the past (who — the ending) */
 const VERB_UNITS: VerbCode[][] = [
   ['i3m', 'it', 'i1', 'i1p', 'i3p'],
@@ -217,9 +260,11 @@ interface Raw {
   sforms?: Record<SuffixCode, [string, string, number][]>;
   /** «Глагол в тексте»: form, verb number, letters in front, letters at the end */
   vforms?: Record<VerbCode, [string, string, number, number][]>;
+  /** «Имя: число и смихут»: form, word number, letters of the plural ending */
+  nforms?: Record<NounCode, [string, string, number][]>;
   words: Record<string, [string, string, string, string]>;
-  /** the 7th — the endings of the words ('' — none); the 8th — the verb forms ('' — none) */
-  verses: [string, string, string[], string, string, string, string[]?, string[]?][];
+  /** the 7th — the endings of the words ('' — none); the 8th — the verb forms; the 9th — the noun forms ('' — none) */
+  verses: [string, string, string[], string, string, string, string[]?, string[]?, string[]?][];
 }
 let raw: Promise<Raw | null> | null = null;
 export function loadForms(): Promise<Raw | null> {
@@ -238,17 +283,21 @@ export interface PVerse extends Verse {
   sfx?: string[];
   /** the verb forms of the words ('' — none) */
   vb?: string[];
+  /** the noun forms of the words: plural, construct ('' — none) */
+  nm?: string[];
 }
+
+export type FormsData = Raw;
 
 /** the units of «Приставки» built from the data, in the site's language */
 export function formUnits(data: Raw, locale: Locale): Unit[] {
   const lang = locale === 'en' || locale === 'de' ? locale : 'ru';
   const formOf = (code: PrefixCode) =>
     (data.forms[code] ?? []).map(([he, n]): PForm => ({ he, pre: code.length, n, base: data.words[n][0], tr: data.words[n][LANG_AT[lang]] }));
-  const verses: PVerse[] = data.verses.map(([key, he, codes, ru, en, de, sfx, vb]) => {
+  const verses: PVerse[] = data.verses.map(([key, he, codes, ru, en, de, sfx, vb, nm]) => {
     const [slug, cv] = key.split(' ');
     const book = BOOKS.find((b) => b.slug === slug);
-    return { words: he.split(' '), codes, sfx, vb, tr: [ru, en, de][VERSE_TR[lang] - 3], ref: `${book ? book.name[lang] : slug} ${lang === 'de' ? cv.replace(':', ',') : cv}` };
+    return { words: he.split(' '), codes, sfx, vb, nm, tr: [ru, en, de][VERSE_TR[lang] - 3], ref: `${book ? book.name[lang] : slug} ${lang === 'de' ? cv.replace(':', ',') : cv}` };
   });
   const items = PREFIXES.map((p): Item & { forms: PForm[] } => ({ key: `pf:${p.code}`, he: p.he, tr: p.tr[lang], note: p.note[lang], forms: formOf(p.code) })).filter(
     (it) => it.forms.length >= MIN_FORMS,
@@ -282,7 +331,16 @@ export function formUnits(data: Raw, locale: Locale): Unit[] {
     const its = codes.map((c) => vitems.find((it) => it.key === `vb:${c}`)).filter((x): x is (typeof vitems)[number] => !!x);
     return { id: `vb-${i + 1}`, track: 'forms', n: i + 1, items: its, size: its.length, pool: vitems, verses, stage: 3 };
   }).filter((u) => u.items.length >= 2);
-  return [...units, ...sunits, ...vunits];
+  // «Имя: число и смихут»: its own part of the path (`stage` 4), one unit, open at once
+  const nitems = NOUNS.map((x): Item & { forms: PForm[] } => ({
+    key: `nm:${x.code}`,
+    he: x.he,
+    tr: x.tr[lang],
+    note: x.note[lang],
+    forms: (data.nforms?.[x.code] ?? []).map(([he, n, suf]): PForm => ({ he, pre: 0, suf, n, base: data.words[n][0], tr: data.words[n][LANG_AT[lang]] })),
+  })).filter((it) => it.forms.length >= MIN_FORMS);
+  const nunits: Unit[] = nitems.length >= 2 ? [{ id: 'nm-1', track: 'forms', n: 1, items: nitems, size: nitems.length, pool: nitems, verses, stage: 4 }] : [];
+  return [...units, ...sunits, ...vunits, ...nunits];
 }
 
 /** a word of a verse carries this prefix: one letter — anywhere in its prefixes (וּבְ has a ב), a pair — the prefixes begin with it */
@@ -290,6 +348,6 @@ export const hasPrefix = (codes: string, code: PrefixCode) => (code.length > 1 ?
 /** the words of a verse that carry the item's prefix or ending (indexes) */
 export function carriers(v: PVerse, it: Item): number[] {
   const code = it.key.slice(3);
-  const marks = isVerb(it) ? v.vb ?? [] : isSuffix(it) ? v.sfx ?? [] : v.codes;
-  return marks.map((c, i) => (c && (isSuffix(it) || isVerb(it) ? c === code : hasPrefix(c, code as PrefixCode)) ? i : -1)).filter((i) => i >= 0);
+  const marks = isNoun(it) ? v.nm ?? [] : isVerb(it) ? v.vb ?? [] : isSuffix(it) ? v.sfx ?? [] : v.codes;
+  return marks.map((c, i) => (c && (isSuffix(it) || isVerb(it) || isNoun(it) ? c === code : hasPrefix(c, code as PrefixCode)) ? i : -1)).filter((i) => i >= 0);
 }

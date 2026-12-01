@@ -14,6 +14,10 @@
            замечание методиста: «не учат глагол»): будущее (кто — буква спереди), вав переводящий (וַ + будущее = прошлое),
            прошедшее (кто — буквы на конце); время и лицо — по разбору Open Scriptures (.cache/oshb: fetch-words.py fetch);
   у стиха восьмым — коды глагольных форм по словам ('' — нет).
+  nforms — {код: [[форма, номер слова, букв окончания], …]} — ступень «Имя: число и смихут» (владелец, 01.12.2026, курс
+           «стих → корень → форма», юнит «Берешит 1:6–31»): npm — мн. число на ־ִים, npf — на ־וֹת, nc — смихут, форма не та,
+           что в словаре (בְּנֵי, דִּבְרֵי); по разбору Open Scriptures, без приставок и окончаний;
+  у стиха девятым — коды имён по словам ('' — нет; смихут — любой, и с приставкой).
 Пишет public/lashon/forms.json. Запуск: python3 scripts/lashon-forms.py (без сети; для глагола — .cache/oshb).
 """
 import json
@@ -76,12 +80,15 @@ OSHB_BOOKS = {
 VERB_CODES = {
     ('w', '3ms'): 'w3m', ('w', '3fs'): 'wt', ('w', '2ms'): 'wt', ('w', '1cs'): 'w1', ('w', '3mp'): 'w3p', ('w', '1cp'): 'w1p',
     ('i', '3ms'): 'i3m', ('i', '3fs'): 'it', ('i', '2ms'): 'it', ('i', '1cs'): 'i1', ('i', '1cp'): 'i1p', ('i', '3mp'): 'i3p',
+    # причастие, м. р. ед. ч. («открывающий») — в благословениях сидура (владелец, 01.12.2026: курс по сидуру)
+    ('r', 'msa'): 'pt',
     ('p', '3fs'): 'p3f', ('p', '2ms'): 'p2m', ('p', '1cs'): 'p1', ('p', '3cp'): 'p3p', ('p', '1cp'): 'p1p', ('p', '2mp'): 'p2p',
 }
 # буквы формы: спереди (приставка лица / вав + приставка), на конце (окончание лица); проверка по буквам — не по разбору
 VERB_SHAPE = {
     'w3m': ('וי', ''), 'wt': ('ות', ''), 'w1': ('וא', ''), 'w3p': ('וי', 'ו'), 'w1p': ('ונ', ''),
     'i3m': ('י', ''), 'it': ('ת', ''), 'i1': ('א', ''), 'i1p': ('נ', ''), 'i3p': ('י', 'ו'),
+    'pt': ('', ''),
     'p3f': ('', 'ה'), 'p2m': ('', 'ת'), 'p1': ('', 'תי'), 'p3p': ('', 'ו'), 'p1p': ('', 'נו'), 'p2p': ('', 'תם'),
 }
 
@@ -100,8 +107,24 @@ def shape_ok(code: str, L: str) -> bool:
     return True
 
 
-def oshb_verbs() -> dict[str, list[tuple[str, str, str, bool]]]:
-    """«книга глава:стих» → по словам OSHB: (буквы, код глагола или '', номер, без окончания-местоимения)"""
+def noun_code(segs: list[str]) -> tuple[str, bool]:
+    """код имени по разбору OSHB (npm / npf / nc или '') и «без приставок и окончаний» — для примеров"""
+    nn = [x for x in segs if x.startswith('Nc') and len(x) >= 5]
+    if not nn:
+        return '', False
+    x = nn[0]
+    i = segs.index(x)
+    plain = i == 0 and i == len(segs) - 1
+    g, n, st = x[2], x[3], x[4]
+    if st == 'c':
+        return 'nc', plain
+    if st == 'a' and n == 'p':
+        return ('npm' if g == 'm' else 'npf' if g == 'f' else ''), plain
+    return '', False
+
+
+def oshb_verbs() -> dict[str, list[tuple[str, str, str, bool, str, bool]]]:
+    """«книга глава:стих» → по словам OSHB: (буквы, код глагола или '', номер, без окончания-местоимения, код имени, имя без приставок)"""
     out: dict[str, list] = {}
     if not OSHB.exists():
         return out
@@ -127,11 +150,29 @@ def oshb_verbs() -> dict[str, list[tuple[str, str, str, bool]]]:
                 t, pgn, qal = verb[0][2], verb[0][3:6], verb[0][1] == 'q'
                 pre = [x for x in segs[: segs.index(verb[0])]]
                 plain = not segs[segs.index(verb[0]) + 1:]
-                if (t == 'w' and pre == ['C']) or (t in 'ip' and not pre):
+                if (t == 'w' and pre == ['C']) or (t in 'ipr' and not pre):
                     code = VERB_CODES.get((t, pgn), '')
             # в примеры — только простой биньян (каль): у других значение другое (וָאָבִיא «и я привёл», не «пришёл»)
-            ws.append((letters_of(m[5]), code, num, plain and qal))
+            nc, nplain = noun_code(segs)
+            ws.append((letters_of(m[5]), code, num, plain and qal, nc, nplain))
     return out
+
+
+# «Имя: число и смихут»: буквы на конце формы (без приставок и окончаний-местоимений)
+NOUN_SHAPE = {'npm': 'ימ', 'npf': 'ות', 'nc': ''}  # буквы — как letters_of: конечные = обычные
+
+
+def noun_form(code: str, w: str, num: str, ok_base: dict) -> int:
+    """пример для ступени: частое существительное; сколько букв на конце — окончание мн. числа (у смихута — 0); -1 — не берём"""
+    if num not in ok_base or not re.fullmatch('[א-ת\u05B0-\u05C7]+', w):
+        return -1
+    L, base = letters_of(w), letters_of(ok_base[num]['he'])
+    end = NOUN_SHAPE[code]
+    if end:
+        # מַיִם, שָׁמַיִם — не множественное от единственного; основа — начало формы (полное и краткое написание — одно)
+        return len(end) if L.endswith(end) and len(L) > len(end) + 1 and re.sub('[וי]', '', L[: -len(end)])[:2] == re.sub('[וי]', '', base.rstrip('ה'))[:2] else -1
+    # смихут — только если форма не та, что в словаре (בְּנֵי, דִּבְרֵי, מַלְכַּת), и единственное с ־ת вместо ־ה тоже
+    return 0 if L != base and len(L) >= 2 else -1
 
 
 def clean(w: str) -> str:
@@ -163,6 +204,7 @@ def main() -> None:
     # глагол — переведённый, с инфинитивом, не Имя
     ok_verb = {w['id']: w for w in meta['words'] if w.get('inf') and not w.get('aram') and w['id'] not in NAMES_OF_G and all(w['id'] in tr[l] for l in tr)}
     vforms: dict[str, dict[str, tuple[str, int, int]]] = {c: {} for c in VERB_SHAPE}
+    nforms: dict[str, dict[str, tuple[str, int]]] = {c: {} for c in NOUN_SHAPE}
     for f in sorted(TANAKH.glob('2*.json')):
         day = json.loads(f.read_text())
         wf = TANAKH / 'words' / f.name
@@ -201,14 +243,19 @@ def main() -> None:
                     if pre in forms and num in ok_base and not suf and len(base) > 1 and 'וִּ' not in w and consonants(base) == consonants(ok_base[num]['he']):
                         forms[pre].setdefault(w, num)
                 # глаголы стиха: слово нашего текста ↔ слово OSHB по буквам (по порядку, с заглядыванием вперёд)
-                vbs, i = [], 0
+                vbs, nms, i = [], [], 0
                 ows = ov.get(key, [])
                 for w in words:
-                    L, hit = letters_of(w), ''
+                    L, hit, nhit = letters_of(w), '', ''
                     for j in range(i, min(i + 4, len(ows))):
-                        ol, oc, onum, plain = ows[j]
+                        ol, oc, onum, plain, nc, nplain = ows[j]
                         if ol == L:
                             i = j + 1
+                            if nc:
+                                nhit = nc
+                                n = noun_form(nc, w, onum, ok_base) if nplain else -1
+                                if n >= 0:
+                                    nforms[nc].setdefault(w, (onum, n))
                             if oc and shape_ok(oc, L):
                                 hit = oc
                                 if plain and onum in ok_verb and re.fullmatch('[א-ת\u05B0-\u05C7]+', w):
@@ -216,16 +263,17 @@ def main() -> None:
                                     vforms[oc].setdefault(w, (onum, len(pre), len(suf)))
                             break
                     vbs.append(hit)
+                    nms.append(nhit)
                 # «Найди в стихе»: короткий стих переведённого дня, в нём — слово с приставкой
                 if (
                     VERSE_MIN <= len(words) <= VERSE_MAX
-                    and (any(pcs) or any(sfx) or any(vbs))
+                    and (any(pcs) or any(sfx) or any(vbs) or any(nms))
                     and v.get('ru') and v.get('de') and v.get('en')
                     and 'יהוה' not in re.sub('[֑-ׇ]', '', v['he'])
                     and key not in seen_verse
                 ):
                     seen_verse.add(key)
-                    verses.append([key, ' '.join(words), pcs, v['ru'], v['en'], v['de'], sfx, vbs])
+                    verses.append([key, ' '.join(words), pcs, v['ru'], v['en'], v['de'], sfx, vbs, nms])
     out_forms = {}
     used = set()
     for code, d in forms.items():
@@ -254,11 +302,20 @@ def main() -> None:
         best = sorted(by_base.items(), key=lambda x: vrank[x[0]])[:PER]
         out_vforms[code] = [[w, num, a, b] for num, (w, a, b) in best]
         used_v.update(num for num, _ in best)
+    out_nforms = {}
+    for code, d in nforms.items():
+        by_base: dict[str, tuple[str, int]] = {}
+        for w, (num, n) in d.items():
+            by_base.setdefault(num, (w, n))
+        best = sorted(by_base.items(), key=lambda x: rank[x[0]])[:PER]
+        out_nforms[code] = [[w, num, n] for num, (w, n) in best]
+        used.update(num for num, _ in best)
     out = {
         'source': 'Open Scriptures Hebrew Bible (CC BY 4.0) — the parse of the daily passages; the project dictionary',
         'forms': out_forms,
         'sforms': out_sforms,
         'vforms': out_vforms,
+        'nforms': out_nforms,
         'words': {
             **{n: [ok_base[n].get('infinitive') or ok_base[n].get('inf') or ok_base[n]['he'], tr['ru'][n], tr['en'][n], tr['de'][n]] for n in sorted(used, key=lambda x: rank[x])},
             **{n: [ok_verb[n]['inf'], tr['ru'][n], tr['en'][n], tr['de'][n]] for n in sorted(used_v, key=lambda x: vrank[x])},
@@ -267,7 +324,7 @@ def main() -> None:
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
-    print(f'{OUT.relative_to(ROOT)}: ' + ', '.join(f'{k} {len(v)}' for k, v in out_forms.items()) + '; suffixes: ' + ', '.join(f'{k} {len(v)}' for k, v in out_sforms.items()) + '; verbs: ' + ', '.join(f'{k} {len(v)}' for k, v in out_vforms.items()) + f'; words {len(out["words"])}, verses {len(verses)}')
+    print(f'{OUT.relative_to(ROOT)}: ' + ', '.join(f'{k} {len(v)}' for k, v in out_forms.items()) + '; suffixes: ' + ', '.join(f'{k} {len(v)}' for k, v in out_sforms.items()) + '; verbs: ' + ', '.join(f'{k} {len(v)}' for k, v in out_vforms.items()) + '; nouns: ' + ', '.join(f'{k} {len(v)}' for k, v in out_nforms.items()) + f'; words {len(out["words"])}, verses {len(verses)}')
 
 
 if __name__ == '__main__':

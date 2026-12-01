@@ -15,6 +15,7 @@ import { exampleOf, type Dict, type Word } from '../src/core/words';
 import { readWordUnits, syllableUnits, syllables, vowelUnits, TRANSLIT_WORDS } from '../src/core/lashonRead';
 import { readFileSync } from 'node:fs';
 import { carriers, formUnits, type PVerse } from '../src/core/lashonForms';
+import { textUnits, TEXTS, type TextsData } from '../src/core/lashonTexts';
 import { mergeSnapshots } from '../src/core/sync';
 import { SOURCES, translation } from '../src/sources';
 import wordsJson from '../src/tanakh/words.json';
@@ -213,6 +214,29 @@ for (const locale of ['ru', 'en', 'de'] as const) {
       }
       if (!vu[0].verses?.some((v) => carriers(v as PVerse, it).length)) err(`глагол ${locale}: нет стиха с ${it.he}`);
     }
+  }
+  // «Сидур» (01.12.2026): public/lashon/texts.json (scripts/lashon-texts.py) + src/lashon/texts.ts — у каждой строки перевод на трёх
+  // языках, у каждого слова перевод, темы — из «Форм» и есть в самой молитве, по 4 юнита на текст, уроки собираются
+  {
+    const td: TextsData = JSON.parse(readFileSync('public/lashon/texts.json', 'utf8'));
+    const fu = formUnits(JSON.parse(readFileSync('public/lashon/forms.json', 'utf8')), locale);
+    const fitems = [...new Map(fu.flatMap((u) => u.pool).map((x) => [x.key, x])).values()];
+    const xs = textUnits({ data: td, dict, forms: fitems, formVerses: (fu[0].verses ?? []) as PVerse[], example: () => undefined, locale });
+    if (td.texts.length !== TEXTS.length || td.texts.some((t, k) => t.id !== TEXTS[k].id)) err(`сидур: тексты данных и src/lashon/texts.ts не совпадают`);
+    for (const info of TEXTS) {
+      const t = td.texts.find((x) => x.id === info.id);
+      if (!t) continue;
+      for (const [ref] of t.verses) if (!info.tr[ref]?.[locale]) err(`сидур ${locale}: ${info.id} ${ref} — нет перевода строки`);
+      for (const key of info.grammar) if (!fitems.some((x) => x.key === key)) err(`сидур: ${info.id} — темы ${key} нет в «Формах»`);
+      const g = xs.find((u) => u.id === `x-${info.id}-g`);
+      for (const it of g?.items ?? []) if (!it.forms?.length || !t.verses.some(([, ws]) => ws.some((w) => it.forms!.some((f) => f.he === w[0])))) err(`сидур ${locale}: ${info.id} — у темы ${it.key} нет примера из самой молитвы`);
+      for (const it of xs.filter((u) => u.text === info.id && u.id.endsWith('-t')).flatMap((u) => u.items))
+        for (const [he, gl] of it.gloss ?? []) if (!gl) err(`сидур ${locale}: ${info.id} — слово ${he} без перевода (GLOSS)`);
+      if (['w', 't'].some((k) => !xs.some((u) => u.id === `x-${info.id}-${k}`))) err(`сидур ${locale}: ${info.id} — нет юнита слов или текста`);
+    }
+    // одна дорога: второй юнит закрыт, пока в первом есть новое
+    if (isOpen(xs, 1, readCourse(), () => false)) err('сидур: второй юнит открыт раньше первого');
+    checkUnits(xs, `сидур ${locale}`);
   }
   // The difficult verse-building task is replaced by a visual word-recognition question.
   const sample = makeLesson(tu[0], null, true);
