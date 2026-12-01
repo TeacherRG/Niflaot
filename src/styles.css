@@ -1790,6 +1790,9 @@ a.tk-step:hover{background:var(--tchelet-soft)}
 .ln-form-ex{display:grid;gap:6px;margin:8px auto 0;padding:0;list-style:none;font-size:18px;text-align:center}
 .ln-form-ex .he{font-size:22px}
 .ln-form-ex small{color:var(--muted)}
+.ln-form-ex.ln-pp{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px;max-width:460px}
+.ln-form-ex.ln-pp li{display:flex;flex-direction:column;align-items:center;line-height:1.25}
+@media (max-width:380px){.ln-form-ex.ln-pp{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ln-opt-sub{display:block}
 /* «Прочитай сам» */
 .ry{display:grid;gap:10px}

@@ -23,6 +23,9 @@ export interface PForm {
   n: string;
   base: string;
   tr: string;
+  /** «Предлоги с окончаниями»: what the form itself means («ему», «со мной») and its person (`1cs`…) */
+  gl?: string;
+  p?: SuffixCode;
 }
 
 type L = Record<'ru' | 'en' | 'de', string>;
@@ -194,12 +197,125 @@ export const VERBS: { code: VerbCode; he: string; tr: L; note: L }[] = [
     note: T('־תֶּם на конце — «вы», как в אַתֶּם: אֲמַרְתֶּם «вы сказали», עֲשִׂיתֶם «вы сделали».', '־תֶּם at the end — “you” (many), as in אַתֶּם: אֲמַרְתֶּם “you said”, עֲשִׂיתֶם “you did”.', '־תֶּם am Ende — „ihr“, wie in אַתֶּם: אֲמַרְתֶּם „ihr sagtet“, עֲשִׂיתֶם „ihr tatet“.'),
   },
 ];
+
+/**
+ * «Предлоги с окончаниями» (владелец, 01.12.2026: «следующие ступени линии «Формы»»): לִי «мне», לוֹ «ему», בּוֹ «в нём», אֹתוֹ
+ * «его», אֵלָיו «к нему». Окончания — те же, что у имён («Окончания»), но предлог перед ними часто меняется (אֶל → אֵלָיו, מִן → מִמֶּנִּי).
+ */
+export type PrepCode = 'l' | 'b' | 'et' | 'el' | 'al' | 'min' | 'im' | 'it';
+const P9 = (ru: string, en: string, de: string) => {
+  const [r, e, d] = [ru, en, de].map((x) => x.split('|'));
+  const codes: SuffixCode[] = ['1cs', '2ms', '2fs', '3ms', '3fs', '1cp', '2mp', '3mp', '3fp'];
+  return Object.fromEntries(codes.map((c, i) => [c, T(r[i], e[i], d[i])])) as Record<SuffixCode, L>;
+};
+export const PREPS: { code: PrepCode; he: string; tr: L; note: L; gl: Partial<Record<SuffixCode, L>> }[] = [
+  {
+    code: 'l', he: 'לְ', tr: T('«к, для; кому»', '“to, for”', '„zu, für; wem“'),
+    note: T('С окончанием — одна буква ל: לִי «мне», לוֹ «ему», לָהֶם «им». Часто значит «у»: אֵין לוֹ «нет у него».', 'With an ending — just the letter ל: לִי “to me”, לוֹ “to him”, לָהֶם “to them”. Often it means “have”: אֵין לוֹ “he has not”.', 'Mit Endung — nur der Buchstabe ל: לִי „mir“, לוֹ „ihm“, לָהֶם „ihnen“. Oft heißt es „haben“: אֵין לוֹ „er hat nicht“.'),
+    gl: P9('мне|тебе|тебе (ж.)|ему|ей|нам|вам|им|им (ж.)', 'to me|to you|to you (f.)|to him|to her|to us|to you (pl.)|to them|to them (f.)', 'mir|dir|dir (w.)|ihm|ihr|uns|euch|ihnen|ihnen (w.)'),
+  },
+  {
+    code: 'b', he: 'בְּ', tr: T('«в, на, с (помощью)»', '“in, on, with”', '„in, an, mit“'),
+    note: T('Как ל: בִּי «во мне», בּוֹ «в нём», בָּהֶם «в них».', 'Like ל: בִּי “in me”, בּוֹ “in him”, בָּהֶם “in them”.', 'Wie ל: בִּי „in mir“, בּוֹ „in ihm“, בָּהֶם „in ihnen“.'),
+    gl: P9('во мне|в тебе|в тебе (ж.)|в нём|в ней|в нас|в вас|в них|в них (ж.)', 'in me|in you|in you (f.)|in him|in her|in us|in you (pl.)|in them|in them (f.)', 'in mir|in dir|in dir (w.)|in ihm|in ihr|in uns|in euch|in ihnen|in ihnen (w.)'),
+  },
+  {
+    code: 'et', he: 'אֶת', tr: T('«кого?» — показывает, на кого действие', '“whom?” — marks who is acted on', '„wen?“ — zeigt, wen die Handlung trifft'),
+    note: T('С окончанием — אוֹת / אֹת с холамом: אֹתִי «меня», אֹתוֹ «его», אוֹתָם «их». Не спутайте с אִתִּי «со мной» — там хирик и точка в ת.', 'With an ending — אוֹת / אֹת with cholam: אֹתִי “me”, אֹתוֹ “him”, אוֹתָם “them”. Do not mix it up with אִתִּי “with me” — that has chirik and a dot in the ת.', 'Mit Endung — אוֹת / אֹת mit Cholam: אֹתִי „mich“, אֹתוֹ „ihn“, אוֹתָם „sie“. Nicht verwechseln mit אִתִּי „mit mir“ — dort Chirik und ein Punkt im ת.'),
+    gl: P9('меня|тебя|тебя (ж.)|его|её|нас|вас|их|их (ж.)', 'me|you|you (f.)|him|her|us|you (pl.)|them|them (f.)', 'mich|dich|dich (w.)|ihn|sie (eine Frau)|uns|euch|sie (viele)|sie (Frauen)'),
+  },
+  {
+    code: 'el', he: 'אֶל', tr: T('«к»', '“to, toward”', '„zu, hin zu“'),
+    note: T('Перед окончанием — י, как у слова во множественном: אֵלַי «ко мне», אֵלָיו «к нему», אֲלֵיהֶם «к ним».', 'Before the ending comes a י, as with a plural noun: אֵלַי “to me”, אֵלָיו “to him”, אֲלֵיהֶם “to them”.', 'Vor der Endung steht ein י, wie bei einem Wort in der Mehrzahl: אֵלַי „zu mir“, אֵלָיו „zu ihm“, אֲלֵיהֶם „zu ihnen“.'),
+    gl: P9('ко мне|к тебе|к тебе (ж.)|к нему|к ней|к нам|к вам|к ним|к ним (ж.)', 'to me|to you|to you (f.)|to him|to her|to us|to you (pl.)|to them|to them (f.)', 'zu mir|zu dir|zu dir (w.)|zu ihm|zu ihr|zu uns|zu euch|zu ihnen|zu ihnen (w.)'),
+  },
+  {
+    code: 'al', he: 'עַל', tr: T('«на, над; о»', '“on, over; about”', '„auf, über“'),
+    note: T('Тоже с י: עָלַי «на мне», עָלָיו «на нём, о нём», עֲלֵיהֶם «на них».', 'Also with a י: עָלַי “on me”, עָלָיו “on him, about him”, עֲלֵיהֶם “on them”.', 'Auch mit י: עָלַי „auf mir“, עָלָיו „auf ihm, über ihn“, עֲלֵיהֶם „auf ihnen“.'),
+    gl: P9('на мне|на тебе|на тебе (ж.)|на нём|на ней|на нас|на вас|на них|на них (ж.)', 'on me|on you|on you (f.)|on him|on her|on us|on you (pl.)|on them|on them (f.)', 'auf mir|auf dir|auf dir (w.)|auf ihm|auf ihr|auf uns|auf euch|auf ihnen|auf ihnen (w.)'),
+  },
+  {
+    code: 'min', he: 'מִן', tr: T('«из, от»', '“from, out of”', '„aus, von“'),
+    note: T('Предлог удваивается: מִמֶּנִּי «от меня», מִמֶּנָּה «от неё»; но מִכֶּם «от вас», מֵהֶם «от них». מִמֶּנּוּ бывает и «от него», и «от нас» — решает стих.', 'The preposition doubles: מִמֶּנִּי “from me”, מִמֶּנָּה “from her”; but מִכֶּם “from you”, מֵהֶם “from them”. מִמֶּנּוּ is both “from him” and “from us” — the verse decides.', 'Die Präposition verdoppelt sich: מִמֶּנִּי „von mir“, מִמֶּנָּה „von ihr“; aber מִכֶּם „von euch“, מֵהֶם „von ihnen“. מִמֶּנּוּ ist „von ihm“ und „von uns“ — der Vers entscheidet.'),
+    gl: P9('от меня|от тебя|от тебя (ж.)|от него|от неё|от нас|от вас|от них|от них (ж.)', 'from me|from you|from you (f.)|from him|from her|from us|from you (pl.)|from them|from them (f.)', 'von mir|von dir|von dir (w.)|von ihm|von ihr|von uns|von euch|von ihnen|von ihnen (w.)'),
+  },
+  {
+    code: 'im', he: 'עִם', tr: T('«с, вместе с»', '“with”', '„mit“'),
+    note: T('Перед окончанием מ удваивается: עִמִּי «со мной», עִמּוֹ «с ним», עִמָּנוּ «с нами».', 'Before the ending the מ doubles: עִמִּי “with me”, עִמּוֹ “with him”, עִמָּנוּ “with us”.', 'Vor der Endung verdoppelt sich das מ: עִמִּי „mit mir“, עִמּוֹ „mit ihm“, עִמָּנוּ „mit uns“.'),
+    gl: P9('со мной|с тобой|с тобой (ж.)|с ним|с ней|с нами|с вами|с ними|с ними (ж.)', 'with me|with you|with you (f.)|with him|with her|with us|with you (pl.)|with them|with them (f.)', 'mit mir|mit dir|mit dir (w.)|mit ihm|mit ihr|mit uns|mit euch|mit ihnen|mit ihnen (w.)'),
+  },
+  {
+    code: 'it', he: 'אִתּ־', tr: T('«с» (другое слово)', '“with” (another word)', '„mit“ (ein anderes Wort)'),
+    note: T('Пишется как אֶת, но значит «с»: אִתִּי «со мной», אִתּוֹ «с ним» — с хириком и точкой в ת. Сравните: אֹתוֹ «его».', 'Spelt like אֶת, but means “with”: אִתִּי “with me”, אִתּוֹ “with him” — with chirik and a dot in the ת. Compare: אֹתוֹ “him”.', 'Geschrieben wie אֶת, bedeutet aber „mit“: אִתִּי „mit mir“, אִתּוֹ „mit ihm“ — mit Chirik und einem Punkt im ת. Vergleiche: אֹתוֹ „ihn“.'),
+    gl: P9('со мной|с тобой|с тобой (ж.)|с ним|с ней|с нами|с вами|с ними|с ними (ж.)', 'with me|with you|with you (f.)|with him|with her|with us|with you (pl.)|with them|with them (f.)', 'mit mir|mit dir|mit dir (w.)|mit ihm|mit ihr|mit uns|mit euch|mit ihnen|mit ihnen (w.)'),
+  },
+];
+/** the units: ל ב and אֶת; אֶל עַל מִן; עִם and אִתּ־ (side by side with אֶת — the dot tells them apart) */
+const PREP_UNITS: PrepCode[][] = [['l', 'b', 'et'], ['el', 'al', 'min'], ['im', 'it']];
+
+/**
+ * «Биньяны» (владелец, 01.12.2026): один корень — разные значения по образцу глагола. Прошедшее «он …-л» — образец виден лучше
+ * всего: נִ спереди — нифаль, точка во второй букве — пиэль, הִ — ґифиль, הִתְ — ґитпаэль. Формы — настоящие, глаголы, чей
+ * заголовок словаря в этом биньяне (перевод словаря — значение этого биньяна).
+ */
+export type BinyanCode = 'q' | 'N' | 'p' | 'h' | 't';
+export const BINYANS: { code: BinyanCode; he: string; tr: L; note: L }[] = [
+  {
+    code: 'q', he: 'קַל', tr: T('простое действие', 'the simple action', 'die einfache Handlung'),
+    note: T('Основной биньян: ничего спереди, без точки во второй букве: שָׁמַר «хранил», אָמַר «сказал».', 'The basic binyan: nothing in front, no dot in the second letter: שָׁמַר “kept”, אָמַר “said”.', 'Der Grund-Binjan: vorne nichts, kein Punkt im zweiten Buchstaben: שָׁמַר „hütete“, אָמַר „sagte“.'),
+  },
+  {
+    code: 'N', he: 'נִפְעַל', tr: T('с ним сделали / сам сделался', 'it was done to him / he became', 'es geschah ihm / er wurde'),
+    note: T('נִ спереди: נִשְׁבַּע «поклялся», נִלְחַם «воевал», נִשְׁאַר «остался». Часто — страдательное: «был …-н».', 'נִ in front: נִשְׁבַּע “swore”, נִלְחַם “fought”, נִשְׁאַר “remained”. Often passive: “was …-ed”.', 'נִ vorne: נִשְׁבַּע „schwor“, נִלְחַם „kämpfte“, נִשְׁאַר „blieb“. Oft passiv: „wurde …“.'),
+  },
+  {
+    code: 'p', he: 'פִּעֵל', tr: T('действие с силой, много раз', 'a strong or repeated action', 'eine starke oder wiederholte Handlung'),
+    note: T('Хирик под первой буквой и точка (дагеш) во второй: דִּבֶּר «говорил», צִוָּה «повелел», בִּקֵּשׁ «искал».', 'Chirik under the first letter and a dot (dagesh) in the second: דִּבֶּר “spoke”, צִוָּה “commanded”, בִּקֵּשׁ “sought”.', 'Chirik unter dem ersten Buchstaben und ein Punkt (Dagesch) im zweiten: דִּבֶּר „redete“, צִוָּה „gebot“, בִּקֵּשׁ „suchte“.'),
+  },
+  {
+    code: 'h', he: 'הִפְעִיל', tr: T('заставить, сделать так, чтобы…', 'to cause, to make it happen', 'veranlassen, bewirken'),
+    note: T('הִ (הֵ) спереди: הִכָּה «поразил», הִגִּיד «рассказал», הוֹשִׁיעַ «спас». Сравните: בָּא «пришёл» — הֵבִיא «привёл».', 'הִ (הֵ) in front: הִכָּה “struck”, הִגִּיד “told”, הוֹשִׁיעַ “saved”. Compare: בָּא “came” — הֵבִיא “brought”.', 'הִ (הֵ) vorne: הִכָּה „schlug“, הִגִּיד „erzählte“, הוֹשִׁיעַ „rettete“. Vergleiche: בָּא „kam“ — הֵבִיא „brachte“.'),
+  },
+  {
+    code: 't', he: 'הִתְפַּעֵל', tr: T('сам себя, сам с собой', 'oneself, to oneself', 'sich selbst'),
+    note: T('הִתְ спереди и точка в середине: הִתְפַּלֵּל «молился», הִתְהַלֵּךְ «ходил (сам)». Перед ש, ס, צ буквы меняются местами: הִשְׁתַּחֲוָה.', 'הִתְ in front and a dot in the middle: הִתְפַּלֵּל “prayed”, הִתְהַלֵּךְ “walked about”. Before ש, ס, צ the letters swap: הִשְׁתַּחֲוָה.', 'הִתְ vorne und ein Punkt in der Mitte: הִתְפַּלֵּל „betete“, הִתְהַלֵּךְ „ging umher“. Vor ש, ס, צ tauschen die Buchstaben: הִשְׁתַּחֲוָה.'),
+  },
+];
+/** the units: the simple one, נִפְעַל and פִּעֵל; then הִפְעִיל and הִתְפַּעֵל */
+const BINYAN_UNITS: BinyanCode[][] = [['q', 'N', 'p'], ['h', 't']];
+
+/** «Повелительное наклонение» (владелец, 01.12.2026): «сделай!» — кому и как сказано */
+export type ImperCode = 'v2m' | 'v2f' | 'v2p' | 'vah';
+export const IMPERS: { code: ImperCode; he: string; tr: L; note: L }[] = [
+  {
+    code: 'v2m', he: 'שְׁמַע', tr: T('«сделай!» (одному)', '“do!” (to one man)', '„tu!“ (zu einem Mann)'),
+    note: T('Как будущее, но без буквы спереди: תִּשְׁמַע «ты услышишь» → שְׁמַע «слушай!», לֵךְ «иди!», קוּם «встань!».', 'Like the future, but without the letter in front: תִּשְׁמַע “you will hear” → שְׁמַע “hear!”, לֵךְ “go!”, קוּם “rise!”.', 'Wie die Zukunft, aber ohne den Buchstaben vorne: תִּשְׁמַע „du wirst hören“ → שְׁמַע „höre!“, לֵךְ „geh!“, קוּם „steh auf!“.'),
+  },
+  {
+    code: 'v2f', he: 'שִׁמְעִי', tr: T('«сделай!» (женщине)', '“do!” (to a woman)', '„tu!“ (zu einer Frau)'),
+    note: T('־ִי на конце: שִׁמְעִי «слушай!», קוּמִי «встань!» — так говорят женщине или городу, Циону.', '־ִי at the end: שִׁמְעִי “hear!”, קוּמִי “rise!” — said to a woman, or to a city, to Zion.', '־ִי am Ende: שִׁמְעִי „höre!“, קוּמִי „steh auf!“ — zu einer Frau oder zu einer Stadt, zu Zion.'),
+  },
+  {
+    code: 'v2p', he: 'שִׁמְעוּ', tr: T('«сделайте!»', '“do!” (to many)', '„tut!“'),
+    note: T('־וּ на конце и ничего спереди: שִׁמְעוּ «слушайте!», לְכוּ «идите!». С буквой спереди (יִשְׁמְעוּ) — это уже «они услышат».', '־וּ at the end and nothing in front: שִׁמְעוּ “hear!”, לְכוּ “go!”. With a letter in front (יִשְׁמְעוּ) it is “they will hear”.', '־וּ am Ende und vorne nichts: שִׁמְעוּ „hört!“, לְכוּ „geht!“. Mit einem Buchstaben vorne (יִשְׁמְעוּ) heißt es „sie werden hören“.'),
+  },
+  {
+    code: 'vah', he: 'שִׁמְעָה', tr: T('«ну-ка, сделай!» (просьба)', '“please do!” (a plea)', '„tu doch!“ (eine Bitte)'),
+    note: T('־ָה на конце — мягче и настойчивее: שִׁמְעָה «услышь же!», קוּמָה «встань же!» — так часто обращаются к Всевышнему в Теґилим.', '־ָה at the end — softer and more urgent: שִׁמְעָה “do hear!”, קוּמָה “do arise!” — often how Tehillim turns to G-d.', '־ָה am Ende — sanfter und dringender: שִׁמְעָה „höre doch!“, קוּמָה „steh doch auf!“ — so wendet sich Tehillim oft an G-tt.'),
+  },
+];
+const IMPER_UNITS: ImperCode[][] = [['v2m', 'v2f', 'v2p', 'vah']];
+
+/** the step of an item of «Формы» — by its key: pf приставки, sf окончания, vb глагол, pp предлоги, bn биньяны, im повеление */
+export type FormKind = 'pf' | 'sf' | 'vb' | 'pp' | 'bn' | 'im';
+export const formKind = (it: Pick<Item, 'key'>): FormKind => it.key.slice(0, 2) as FormKind;
+
 /** the units of «Глагол в тексте»: the future (who — a letter in front), the converting vav, the past (who — the ending) */
 const VERB_UNITS: VerbCode[][] = [
   ['i3m', 'it', 'i1', 'i1p', 'i3p'],
   ['w3m', 'wt', 'w1', 'w3p', 'w1p'],
-  // …תֶּם «вы …-ли» — не учим пока: ни одного короткого стиха с ним в переведённых днях («Найди в стихе»)
-  ['p3f', 'p2m', 'p1', 'p3p', 'p1p'],
+  // …תֶּם «вы …-ли» (владелец, 01.12.2026): стих — подлиннее, до 18 слов (scripts/lashon-forms.py, VERSE_P2P)
+  ['p3f', 'p2m', 'p1', 'p3p', 'p1p', 'p2p'],
 ];
 /** an item of «Глагол в тексте» (the key `vb:<code>`) */
 export const isVerb = (it: Pick<Item, 'key'>) => it.key.startsWith('vb:');
@@ -218,9 +334,15 @@ interface Raw {
   /** «Глагол в тексте»: form, verb number, letters in front, letters at the end */
   vforms?: Record<VerbCode, [string, string, number, number][]>;
   words: Record<string, [string, string, string, string]>;
-  /** the 7th — the endings of the words ('' — none); the 8th — the verb forms ('' — none) */
-  verses: [string, string, string[], string, string, string, string[]?, string[]?][];
+  /** «Предлоги»: form, person, letters of the ending; «Биньяны»: form, verb, letters in front; «Повеление»: form, verb */
+  pforms?: Record<PrepCode, [string, SuffixCode, number][]>;
+  bforms?: Record<BinyanCode, [string, string, number][]>;
+  iforms?: Record<ImperCode, [string, string][]>;
+  /** the 7th — the endings of the words ('' — none); the 8th — the verb forms ('' — none); the 9th — the other marks */
+  verses: [string, string, string[], string, string, string, string[]?, string[]?, Marks?][];
 }
+/** the marks of a verse's words for the later steps: pp `<предлог>-<лицо>`, bn `<биньян>` (`!` — образец виден), im `<код>` */
+type Marks = Partial<Record<'pp' | 'bn' | 'im', string[]>>;
 let raw: Promise<Raw | null> | null = null;
 export function loadForms(): Promise<Raw | null> {
   return (raw ??= fetch(`${root()}lashon/forms.json`)
@@ -238,6 +360,7 @@ export interface PVerse extends Verse {
   sfx?: string[];
   /** the verb forms of the words ('' — none) */
   vb?: string[];
+  mk?: Marks;
 }
 
 /** the units of «Приставки» built from the data, in the site's language */
@@ -245,10 +368,10 @@ export function formUnits(data: Raw, locale: Locale): Unit[] {
   const lang = locale === 'en' || locale === 'de' ? locale : 'ru';
   const formOf = (code: PrefixCode) =>
     (data.forms[code] ?? []).map(([he, n]): PForm => ({ he, pre: code.length, n, base: data.words[n][0], tr: data.words[n][LANG_AT[lang]] }));
-  const verses: PVerse[] = data.verses.map(([key, he, codes, ru, en, de, sfx, vb]) => {
+  const verses: PVerse[] = data.verses.map(([key, he, codes, ru, en, de, sfx, vb, mk]) => {
     const [slug, cv] = key.split(' ');
     const book = BOOKS.find((b) => b.slug === slug);
-    return { words: he.split(' '), codes, sfx, vb, tr: [ru, en, de][VERSE_TR[lang] - 3], ref: `${book ? book.name[lang] : slug} ${lang === 'de' ? cv.replace(':', ',') : cv}` };
+    return { words: he.split(' '), codes, sfx, vb, mk, tr: [ru, en, de][VERSE_TR[lang] - 3], ref: `${book ? book.name[lang] : slug} ${lang === 'de' ? cv.replace(':', ',') : cv}` };
   });
   const items = PREFIXES.map((p): Item & { forms: PForm[] } => ({ key: `pf:${p.code}`, he: p.he, tr: p.tr[lang], note: p.note[lang], forms: formOf(p.code) })).filter(
     (it) => it.forms.length >= MIN_FORMS,
@@ -282,7 +405,34 @@ export function formUnits(data: Raw, locale: Locale): Unit[] {
     const its = codes.map((c) => vitems.find((it) => it.key === `vb:${c}`)).filter((x): x is (typeof vitems)[number] => !!x);
     return { id: `vb-${i + 1}`, track: 'forms', n: i + 1, items: its, size: its.length, pool: vitems, verses, stage: 3 };
   }).filter((u) => u.items.length >= 2);
-  return [...units, ...sunits, ...vunits];
+  // «Предлоги с окончаниями»: base — the preposition itself, `gl` — what the form means
+  const pitems = PREPS.map((x): Item & { forms: PForm[] } => ({
+    key: `pp:${x.code}`,
+    he: x.he,
+    tr: x.tr[lang],
+    note: x.note[lang],
+    forms: (data.pforms?.[x.code] ?? [])
+      .filter(([, p]) => x.gl[p])
+      .map(([he, p, suf]): PForm => ({ he, pre: 0, suf, n: `p:${x.code}`, base: x.he, tr: x.tr[lang], gl: x.gl[p]![lang], p })),
+  })).filter((it) => it.forms.length >= 4);
+  const stepUnits = <C extends string>(prefix: string, groups: C[][], its: (Item & { forms: PForm[] })[], stage: number) =>
+    groups
+      .map((codes, i): Unit => {
+        const list = codes.map((c) => its.find((it) => it.key === `${prefix}:${c}`)).filter((x): x is (typeof its)[number] => !!x);
+        return { id: `${prefix}-${i + 1}`, track: 'forms', n: i + 1, items: list, size: list.length, pool: its, verses, stage };
+      })
+      .filter((u) => u.items.length >= 2);
+  const verbForm = (he: string, n: string, pre = 0): PForm => ({ he, pre, n, base: data.words[n][0], tr: data.words[n][LANG_AT[lang]] });
+  const bitems = BINYANS.map((x): Item & { forms: PForm[] } => ({
+    key: `bn:${x.code}`, he: x.he, tr: x.tr[lang], note: x.note[lang],
+    forms: (data.bforms?.[x.code] ?? []).map(([he, n, pre]) => verbForm(he, n, pre)),
+  })).filter((it) => it.forms.length >= MIN_FORMS);
+  const iitems = IMPERS.map((x): Item & { forms: PForm[] } => ({
+    key: `im:${x.code}`, he: x.he, tr: x.tr[lang], note: x.note[lang],
+    // ־ָה — the last letter lit
+    forms: (data.iforms?.[x.code] ?? []).map(([he, n]) => ({ ...verbForm(he, n), suf: x.code === 'vah' ? 1 : x.code === 'v2m' ? 0 : 1 })),
+  })).filter((it) => it.forms.length >= MIN_FORMS);
+  return [...units, ...sunits, ...vunits, ...stepUnits('pp', PREP_UNITS, pitems, 4), ...stepUnits('bn', BINYAN_UNITS, bitems, 5), ...stepUnits('im', IMPER_UNITS, iitems, 6)];
 }
 
 /** a word of a verse carries this prefix: one letter — anywhere in its prefixes (וּבְ has a ב), a pair — the prefixes begin with it */
@@ -290,6 +440,12 @@ export const hasPrefix = (codes: string, code: PrefixCode) => (code.length > 1 ?
 /** the words of a verse that carry the item's prefix or ending (indexes) */
 export function carriers(v: PVerse, it: Item): number[] {
   const code = it.key.slice(3);
-  const marks = isVerb(it) ? v.vb ?? [] : isSuffix(it) ? v.sfx ?? [] : v.codes;
-  return marks.map((c, i) => (c && (isSuffix(it) || isVerb(it) ? c === code : hasPrefix(c, code as PrefixCode)) ? i : -1)).filter((i) => i >= 0);
+  const kind = formKind(it);
+  const marks = kind === 'vb' ? v.vb ?? [] : kind === 'sf' ? v.sfx ?? [] : kind === 'pf' ? v.codes : v.mk?.[kind] ?? [];
+  const is = (c: string) =>
+    kind === 'pf' ? hasPrefix(c, code as PrefixCode) : kind === 'pp' ? c.startsWith(`${code}-`) : kind === 'bn' ? c.replace('!', '') === code : c === code;
+  const right = marks.map((c, i) => (c && is(c) ? i : -1)).filter((i) => i >= 0);
+  // «Биньяны»: a verse only where one of them shows the pattern plainly (the past «он …-л»); any form of the binyan counts.
+  // הִתְפַּעֵל — any verse: its ת after the letter in front shows in every form (הִתְ, יִתְ, וַיִּתְ)
+  return kind === 'bn' && code !== 't' && !right.some((i) => marks[i].endsWith('!')) ? [] : right;
 }

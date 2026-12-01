@@ -16,7 +16,7 @@ import { answerWord, torahWords, useStars } from '../core/torahWords';
 import { readKind, readWordUnits, syllableUnits, syllables, syllablesAndWords, vowelUnits } from '../core/lashonRead';
 import { type Dict, exampleOf, inDeck, loadDict, loadExamples, markKnown, markLearn, readWordStore, reviewFromCourse, useWordStore, type WordLang } from '../core/words';
 import { NoTanakh } from './NoTanakh';
-import { formUnits, isSuffix, isVerb, loadForms, type PForm } from '../core/lashonForms';
+import { formKind, formUnits, loadForms, type FormKind, type PForm } from '../core/lashonForms';
 import { sayItem, sayOf, useCanSay } from '../core/heSpeech';
 import { AlefBet } from './AlefBet';
 import { ReadYourself } from './ReadYourself';
@@ -46,6 +46,7 @@ import {
   type Known,
   nextUnit,
   tanakhUnits,
+  groupUnits,
   torahUnits,
   VERSE_FIND_MAX,
   torahVerses,
@@ -127,7 +128,13 @@ export function LashonPage() {
     });
     if (adults)
       // the words and their example verses (for «Составьте стих»); the first 500 — with how they are read
-      Promise.all([loadDict(lang), loadExamples(lang)]).then(([d, ex]) => live && setTanakh(tanakhUnits(d, (id) => verseOf(exampleOf(ex, id), lang, VERSE_FIND_MAX), locale)));
+      Promise.all([loadDict(lang), loadExamples(lang)]).then(([d, ex]) => {
+        if (!live) return;
+        const verse = (id: string) => verseOf(exampleOf(ex, id), lang, VERSE_FIND_MAX);
+        setTanakh(tanakhUnits(d, verse, locale));
+        // «Слова по темам»: семья, тело, время, Храм… (владелец, 01.12.2026)
+        setGroups(groupUnits(d, verse, locale));
+      });
     return () => {
       live = false;
     };
@@ -137,6 +144,7 @@ export function LashonPage() {
   // «Чтение»: the vowel points, the syllables, the words read by syllables — not for a player who reads Hebrew
   const read = useMemo(() => (reads ? [] : [...vowels, ...syllablesAndWords(syls, readWords)]), [reads, vowels, syls, readWords]);
   const words = adults ? tanakh ?? [] : torah;
+  const [groups, setGroups] = useState<Unit[]>([]);
   // «Формы» → «Приставки»: real forms of the Prophets and Writings (public/lashon/forms.json, loaded apart)
   const [forms, setForms] = useState<Unit[]>([]);
   useEffect(() => {
@@ -146,7 +154,7 @@ export function LashonPage() {
       live = false;
     };
   }, [locale]);
-  const units = useMemo(() => [...abc, ...read, ...forms, ...words], [abc, read, forms, words]);
+  const units = useMemo(() => [...abc, ...read, ...forms, ...words, ...groups], [abc, read, forms, words, groups]);
   const [run, setRun] = useState<{ unit: Unit; part: Item[] | null; hard?: boolean; exam?: boolean; warm?: Item[] } | null>(null);
   /** «Словарь урока»: the words of a unit (and the one found by the search — marked) */
   const [dict, setDict] = useState<{ unit: Unit; mark?: string } | null>(null);
@@ -194,6 +202,8 @@ export function LashonPage() {
           : t('ln.rwUnit', { n: u.n })
       : u.track === 'forms'
       ? u.items.map((x) => x.he).join(' · ')
+      : u.id.startsWith('gr-')
+      ? t(`ln.gr.${u.id.slice(3)}` as MessageKey)
       : u.track === 'abc'
       ? `${u.items[0].he}–${u.items.filter((x) => !FINALS[x.key]).at(-1)!.he}${u.items.some((x) => FINALS[x.key]) ? ' · ךםןףץ' : ''}`
       : adults
@@ -410,6 +420,9 @@ export function LashonPage() {
               ['pf-', t('ln.pfH'), t('ln.pfSub')],
               ['sf-', t('ln.sfH'), t('ln.sfSub')],
               ['vb-', t('ln.vbH'), t('ln.vbSub')],
+              ['pp-', t('ln.ppH'), t('ln.ppSub')],
+              ['bn-', t('ln.bnH'), t('ln.bnSub')],
+              ['im-', t('ln.imH'), t('ln.imSub')],
             ].map(([id, h, sub]) => {
               const list = forms.filter((u) => u.id.startsWith(id));
               return list.length ? (
@@ -422,6 +435,17 @@ export function LashonPage() {
                 </div>
               ) : null;
             })}
+          </section>
+        )}
+
+        {groups.length > 0 && (
+          <section className="ln-track">
+            <h2 className="tw-h2">
+              {t('ln.grH')}
+            </h2>
+            <p className="ws-lead">{t('ln.grSub')}</p>
+            {weak(groups)}
+            {path(groups)}
           </section>
         )}
 
@@ -945,7 +969,7 @@ function Solution({ ex, t }: { ex: Exercise; t: T }) {
   if (ex.t === 'find')
     return (
       <span className="ln-sol">
-        {ex.prefix ? t(isVerb(ex.item) ? 'ln.findVerbIs' : isSuffix(ex.item) ? 'ln.findSuffixIs' : 'ln.findPrefixIs') : t('ln.findIs')}{' '}
+        {ex.prefix ? t(FORM_TEXT[formKind(ex.item)].findIs) : t('ln.findIs')}{' '}
         <span className="he" lang="he">
           {ex.right.map((i) => ex.verse.words[i]).join(', ')}
         </span>
@@ -1327,16 +1351,53 @@ function FormSplit({ form }: { form: PForm }) {
 }
 
 /** what a form is: a prefix + the word, the word + an ending, or — a verb — the verb and who and when */
-const formGloss = (item: Item, f: PForm) => (isVerb(item) ? `${f.tr.split(/[,;]/)[0]}: ${item.tr}` : isSuffix(item) ? `${f.tr} + ${item.tr}` : `${item.tr} + ${f.tr}`);
+const formGloss = (item: Item, f: PForm) => {
+  const k = formKind(item);
+  return k === 'pp' ? f.gl ?? f.tr : k === 'bn' || k === 'im' ? f.tr.split(/[,;]/)[0] : k === 'vb' ? `${f.tr.split(/[,;]/)[0]}: ${item.tr}` : k === 'sf' ? `${f.tr} + ${item.tr}` : `${item.tr} + ${f.tr}`;
+};
+
+/** the texts of a step of «Формы»: a new item, the questions, the answer under a wrong one */
+const FORM_TEXT: Record<FormKind, { new: MessageKey; means: MessageKey; base: MessageKey; find: MessageKey; findIs: MessageKey }> = {
+  pf: { new: 'ln.newPrefix', means: 'ln.q.prefixMeans', base: 'ln.q.baseOf', find: 'ln.q.findPrefix', findIs: 'ln.findPrefixIs' },
+  sf: { new: 'ln.newSuffix', means: 'ln.q.suffixMeans', base: 'ln.q.baseOfSuffix', find: 'ln.q.findSuffix', findIs: 'ln.findSuffixIs' },
+  vb: { new: 'ln.newVerb', means: 'ln.q.verbMeans', base: 'ln.q.baseOfVerb', find: 'ln.q.findVerb', findIs: 'ln.findVerbIs' },
+  pp: { new: 'ln.newPrep', means: 'ln.q.prepMeans', base: 'ln.q.baseOfPrep', find: 'ln.q.findPrep', findIs: 'ln.findPrepIs' },
+  bn: { new: 'ln.newBinyan', means: 'ln.q.binyanMeans', base: 'ln.q.baseOfVerb', find: 'ln.q.findBinyan', findIs: 'ln.findBinyanIs' },
+  im: { new: 'ln.newImper', means: 'ln.q.imperMeans', base: 'ln.q.baseOfVerb', find: 'ln.q.findImper', findIs: 'ln.findImperIs' },
+};
 
 /** «Формы»: a new prefix — the letter, what it means, the note, and real forms from the Prophets and Writings */
 function FormIntro({ item }: { item: Item }) {
   const { t } = useI18n();
-  const verb = isVerb(item);
+  const kind = formKind(item);
+  const verb = kind === 'vb' || kind === 'bn' || kind === 'im';
+  // a preposition: all its forms — «לִי мне, לְךָ тебе, לוֹ ему…»
+  if (kind === 'pp')
+    return (
+      <>
+        <p className="ln-ask">
+          <span className="ln-new">{t(FORM_TEXT.pp.new)}</span>
+        </p>
+        <div className="ln-prompt">
+          <span className="he ln-he big" lang="he">
+            {item.he}
+          </span>
+        </div>
+        <p className="ln-intro-tr">{item.tr}</p>
+        {item.note && <p className="ln-hint">{item.note}</p>}
+        <ul className="ln-form-ex ln-pp" dir="rtl">
+          {item.forms?.map((f) => (
+            <li key={f.he}>
+              <FormSplit form={f} /> <small>{f.gl}</small>
+            </li>
+          ))}
+        </ul>
+      </>
+    );
   return (
     <>
       <p className="ln-ask">
-        <span className="ln-new">{t(verb ? 'ln.newVerb' : isSuffix(item) ? 'ln.newSuffix' : 'ln.newPrefix')}</span>
+        <span className="ln-new">{t(FORM_TEXT[formKind(item)].new)}</span>
       </p>
       <div className="ln-prompt">
         <span className="he ln-he big" lang="he">
@@ -1360,11 +1421,11 @@ function FormIntro({ item }: { item: Item }) {
                 <span dir="rtl" className="ln-form-eq">
                   <FormSplit form={f} /> ={' '}
                   <span className="he" lang="he">
-                    {isSuffix(item) ? f.base : item.he}
+                    {(kind === 'sf') ? f.base : item.he}
                   </span>{' '}
                   +{' '}
                   <span className="he" lang="he">
-                    {isSuffix(item) ? item.he : f.base}
+                    {(kind === 'sf') ? item.he : f.base}
                   </span>
                 </span>
               )}{' '}
@@ -1388,7 +1449,7 @@ function Find({ ex, sel, state, onPick }: { ex: Extract<Exercise, { t: 'find' }>
       <p className="ln-ask">
         {ex.prefix ? (
           <>
-            {t(isVerb(ex.item) ? 'ln.q.findVerb' : isSuffix(ex.item) ? 'ln.q.findSuffix' : 'ln.q.findPrefix')}{' '}
+            {t(FORM_TEXT[formKind(ex.item)].find)}{' '}
             <span className="he" lang="he">
               {ex.item.he}
             </span>{' '}
@@ -1428,7 +1489,7 @@ function PrefixQ({ ex, sel, state, onPick }: { ex: Extract<Exercise, { t: 'prefi
   const { t } = useI18n();
   return (
     <>
-      <p className="ln-ask">{t(isVerb(ex.item) ? 'ln.q.verbMeans' : isSuffix(ex.item) ? 'ln.q.suffixMeans' : 'ln.q.prefixMeans')}</p>
+      <p className="ln-ask">{t(FORM_TEXT[formKind(ex.item)].means)}</p>
       <div className="ln-prompt">
         {state === 'answer' ? (
           <span className="he ln-he big" lang="he">
@@ -1442,10 +1503,20 @@ function PrefixQ({ ex, sel, state, onPick }: { ex: Extract<Exercise, { t: 'prefi
       </div>
       <div className="ln-opts">
         {ex.options.map((o) => {
-          const mark = state === 'answer' ? (sel === o.key ? ' sel' : '') : o.key === ex.item.key ? ' right' : sel === o.key ? ' wrong' : '';
+          const mark = state === 'answer' ? (sel === o.key ? ' sel' : '') : o.key === (ex.answer ?? ex.item.key) ? ' right' : sel === o.key ? ' wrong' : '';
           return (
             <button key={o.key} type="button" className={`ln-opt${mark}`} disabled={state !== 'answer'} onClick={() => onPick(o.key)}>
-              {o.tr}
+              {/* a binyan — its Hebrew name above what it means */}
+              {formKind(ex.item) === 'bn' ? (
+                <>
+                  <span className="he" lang="he">
+                    {o.he}
+                  </span>
+                  <small className="ln-opt-sub">{o.tr}</small>
+                </>
+              ) : (
+                o.tr
+              )}
             </button>
           );
         })}
@@ -1459,7 +1530,7 @@ function BaseQ({ ex, sel, state, onPick }: { ex: Extract<Exercise, { t: 'base' }
   const { t } = useI18n();
   return (
     <>
-      <p className="ln-ask">{t(isVerb(ex.item) ? 'ln.q.baseOfVerb' : isSuffix(ex.item) ? 'ln.q.baseOfSuffix' : 'ln.q.baseOf')}</p>
+      <p className="ln-ask">{t(FORM_TEXT[formKind(ex.item)].base)}</p>
       <div className="ln-prompt">
         <span className="he ln-he big" lang="he">
           {ex.form.he}
