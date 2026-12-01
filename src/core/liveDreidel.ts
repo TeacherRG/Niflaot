@@ -41,10 +41,15 @@ export type DreidelView = {
   players: { name: string; coins: number }[];
   count: number;
   /** the game was stopped by the host / by the room's time limit */
-  ended?: 'host' | 'time' | null;
+  ended?: 'host' | 'time' | 'rounds' | null;
+  /** the round now and how many there are; the turn's deadline (server clock); «Ещё партию» is possible */
+  round?: number;
+  rounds?: number;
+  turnEnd?: number | null;
+  again?: boolean;
   pot: number;
   turnName: string | null;
-  last: { id: number; name: string; face: 'נ' | 'ג' | 'ה' | 'ש'; delta: number; at: number; ante?: 'round' | 'empty' } | null;
+  last: { id: number; name: string; face: 'נ' | 'ג' | 'ה' | 'ש'; delta: number; at: number; ante?: 'round' | 'empty'; auto?: boolean } | null;
   now: number;
   /** `gained` — Pelecoin credited to the account after the game; `capped` — today's limit of rewarded games is reached */
   me: { name: string; coins: number; canSpin: boolean; account?: boolean; gained?: number; capped?: boolean } | null;

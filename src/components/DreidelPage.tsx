@@ -11,7 +11,7 @@ import { Colophon } from './Colophon';
 import { QrCode } from './QrCode';
 import { Dreidel3D } from './Dreidel3D';
 import { validCode } from '../core/quizGame';
-import { DREIDEL_MAX_PLAYERS, spinTurn, startGame } from '../core/dreidelRules';
+import { DREIDEL_MAX_PLAYERS, DREIDEL_ROUNDS, spinTurn, startGame } from '../core/dreidelRules';
 import type { DreidelRoomState } from '../core/dreidelRules';
 import { createDreidelRoom, dreidelAvailable, dreidelHostKey, dreidelPlayer, saveDreidelName, useDreidelRoom } from '../core/liveDreidel';
 import type { DreidelView } from '../core/liveDreidel';
@@ -224,6 +224,7 @@ function DreidelHost({ code }: { code: string }) {
         <>
           {!seated && <GameBoard view={view} />}
           <div className="dreidel-host-actions">
+            {view.phase === 'final' && <button className="btn dreidel-primary" disabled={!view.again} onClick={() => send({ t: 'again' })}>{t('dr.againBtn')}</button>}
             {view.phase === 'playing' && <button className="btn" onClick={end}>{t('dr.end')}</button>}
             <a href="#/dreidel" className="btn">{t('dr.newGame')}</a>
           </div>
@@ -255,6 +256,8 @@ function GameBoard({ view, me, onSpin, onSettled, solo }: { view: DreidelView; m
   shownPhase.current = shown.phase;
   useEffect(() => {
     const id = view.last?.id ?? 0;
+    // a new game in the room («Ещё партию»): nothing to animate
+    if (!view.last && !spinning) { animating.current = 0; setShown(view); return; }
     if (animating.current === null) { animating.current = id; setShown(view); return; }
     if (spinning) return;
     if (id !== animating.current) { animating.current = id; setSpinning(true); return; }
@@ -270,6 +273,7 @@ function GameBoard({ view, me, onSpin, onSettled, solo }: { view: DreidelView; m
     if (next.phase === 'final') celebrate('big');
     else if (next.last && next.last.delta > 0 && next.me && next.last.name === next.me.name) celebrate('small');
   };
+  const left = useTurnLeft(view);
   const face = spinning ? view.last?.face : shown.last?.face;
   const last = shown.last;
   const rich = shown.players.filter((p) => p.coins > 0);
@@ -290,13 +294,18 @@ function GameBoard({ view, me, onSpin, onSettled, solo }: { view: DreidelView; m
           <b key={shown.pot} className="dreidel-pot-n">{shown.pot}</b>
         </div>
         {shown.phase === 'playing' && (
-          <div className="dreidel-turn"><span>{t('dr.turn')}</span> <b>{(spinning ? view.last?.name : shown.turnName) ?? '—'}</b></div>
+          <div className="dreidel-turn">
+            {shown.rounds && <span className="dreidel-round">{t('dr.round', { n: shown.round ?? 1, m: shown.rounds })} · </span>}
+            <span>{t('dr.turn')}</span> <b>{(spinning ? view.last?.name : shown.turnName) ?? '—'}</b>
+            {!spinning && left !== null && <span className={'dreidel-clock' + (left <= 5 ? ' low' : '')}> · {left}</span>}
+          </div>
         )}
         <Dreidel3D face={face} spinning={spinning} onSpinEnd={landed} />
       </div>
+      <p className="dreidel-caption"><span>{t('dr.brand')}</span><span>{t('dr.season')}</span></p>
       {me && shown.phase === 'playing' && (
         myTurn
-          ? <button className="btn dreidel-primary dreidel-spin" onClick={onSpin}>{t('dr.spin')}</button>
+          ? <button className="btn dreidel-primary dreidel-spin" onClick={onSpin}>{t('dr.spin')}{left !== null && <small> · {t('dr.secs', { n: left })}</small>}</button>
           : <p className="dreidel-wait">{spinning ? t('dr.spinning') : t('dr.waitTurn', { name: shown.turnName ?? '—' })}</p>
       )}
       {last && !spinning && (
@@ -305,6 +314,7 @@ function GameBoard({ view, me, onSpin, onSettled, solo }: { view: DreidelView; m
           <div>
             <b>{t(FACE_KEY[last.face])}</b>
             <span>{last.name}: {last.delta > 0 ? '+' + last.delta : last.delta === 0 ? '±0' : last.delta} 🪙{potDelta ? ` · ${t('dr.pot')} ${potDelta > 0 ? '+' : ''}${potDelta}` : ''}</span>
+            {last.auto && <span className="dreidel-ante">{t('dr.auto')}</span>}
             {last.ante && <span className="dreidel-ante">{t(last.ante === 'round' ? 'dr.anteRound' : 'dr.anteEmpty')}</span>}
           </div>
         </div>
@@ -316,8 +326,9 @@ function GameBoard({ view, me, onSpin, onSettled, solo }: { view: DreidelView; m
           <p className="dreidel-verdict">{winner ? t('dr.winner', { name: winner })
             : friendship ? t('dr.friendship', { n: top })
             : t('dr.together', { names: leaders.map((p) => p.name).join(', '), n: top })}</p>
-          {shown.ended && <p className="dreidel-muted">{t(shown.ended === 'host' ? 'dr.endedHost' : 'dr.endedTime')}</p>}
+          {shown.ended && <p className="dreidel-muted">{t(shown.ended === 'host' ? 'dr.endedHost' : shown.ended === 'rounds' ? 'dr.endedRounds' : 'dr.endedTime', { n: shown.rounds ?? 5 })}</p>}
           {shown.me?.account && <AccountResult me={shown.me} />}
+          {!solo && me && <p className="dreidel-muted">{t('dr.againWait')}</p>}
           {winner && me && winner === shown.me?.name && <ShareWin />}
           {solo && (
             <a className="btn dreidel-whatsapp" target="_blank" rel="noopener noreferrer"
@@ -362,6 +373,19 @@ function LangChoice() {
       ))}
     </div>
   );
+}
+
+/** Seconds left of the current turn (the server's deadline, corrected by the server's clock in the view); null — no timer. */
+function useTurnLeft(view: DreidelView): number | null {
+  const skew = useMemo(() => Date.now() - view.now, [view]);
+  const [, tick] = useState(0);
+  useEffect(() => {
+    if (!view.turnEnd) return;
+    const timer = setInterval(() => tick((n) => n + 1), 500);
+    return () => clearInterval(timer);
+  }, [view.turnEnd]);
+  if (!view.turnEnd || view.phase !== 'playing') return null;
+  return Math.max(0, Math.ceil((view.turnEnd - (Date.now() - skew)) / 1000));
 }
 
 /** «Поделиться победой» — the owner's picture with «חנוכה שמח», the words and a QR code to the game. */
@@ -564,7 +588,10 @@ function DreidelSolo() {
     count: room.players.length,
     pot: room.pot,
     turnName: current?.name ?? null,
-    last: room.last ? { id: room.last.id, name: room.last.name, face: room.last.face, delta: room.last.delta, at: room.last.at } : null,
+    round: room.round,
+    rounds: DREIDEL_ROUNDS,
+    ended: room.ended ?? null,
+    last: room.last ? { id: room.last.id, name: room.last.name, face: room.last.face, delta: room.last.delta, at: room.last.at, ante: room.last.ante } : null,
     now: Date.now(),
     me: { name: meNow.name, coins: meNow.coins, canSpin: current?.pid === 'me' && !busy },
   };

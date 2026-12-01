@@ -2,7 +2,7 @@
  * «Дрейдл» (src/core/dreidelRules.ts): the rules of a room — start, spins, the turn skips players without coins,
  * an empty pot is refilled, coins are never created or lost, every game ends.
  */
-import { advanceTurn, DREIDEL_FACES, DREIDEL_START, finishGame, spinTurn, startGame, totalCoins, type DreidelRoomState } from '../src/core/dreidelRules';
+import { advanceTurn, DREIDEL_FACES, DREIDEL_ROUNDS, DREIDEL_START, finishGame, spinTurn, startGame, totalCoins, type DreidelRoomState } from '../src/core/dreidelRules';
 
 const errors: string[] = [];
 const err = (m: string) => errors.push(m);
@@ -58,8 +58,10 @@ for (let g = 0; g < 400; g++) {
     k++;
   }
   if (r.phase !== 'final') err(`game ${g}: did not end in ${k} spins`);
+  // at most DREIDEL_ROUNDS rounds: every round, each player spins at most once
+  else if (k > r.players.length * DREIDEL_ROUNDS) err(`game ${g}: ${k} spins — longer than ${DREIDEL_ROUNDS} rounds`);
   else if (r.pot !== 0 || totalCoins(r) !== total) err(`game ${g}: the pot is not shared out at the end`);
-  else if (r.players.filter((p) => p.coins > 0).length !== 1) err(`game ${g}: ${r.players.filter((p) => p.coins > 0).length} players with coins at the end`);
+  else if (r.ended !== 'rounds' && r.players.filter((p) => p.coins > 0).length !== 1) err(`game ${g}: ${r.players.filter((p) => p.coins > 0).length} players with coins at the end`);
 }
 // the host ends the game: the pot is shared out
 {
