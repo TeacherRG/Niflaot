@@ -12,10 +12,12 @@ type Dreidel3DProps = {
   spinning?: boolean;
   onSpinEnd?: () => void;
   className?: string;
+  /** the dreidel of Israel: פ on the side of ש */
+  pe?: boolean;
 };
 
 /** The flat CSS/SVG dreidel — where WebGL is not available (old phones, some in-app browsers). */
-function DreidelSvg({ face, spinning = false, onSpinEnd, className = '' }: Dreidel3DProps) {
+function DreidelSvg({ face, spinning = false, onSpinEnd, className = '', pe }: Dreidel3DProps) {
   const { t } = useI18n();
   return (
     <div className={'dreidel3d-stage ' + className} aria-label={t('dr.stage')}>
@@ -24,7 +26,7 @@ function DreidelSvg({ face, spinning = false, onSpinEnd, className = '' }: Dreid
         className={'dreidel3d-object' + (spinning ? ' is-spinning' : '')}
         viewBox="0 0 320 410"
         role="img"
-        aria-label={face ? t('dr.faceAria', { face }) : t('dr.idleAria')}
+        aria-label={face ? t('dr.faceAria', { face: pe && face === 'ש' ? 'פ' : face }) : t('dr.idleAria')}
         onAnimationEnd={(event) => {
           if (event.currentTarget === event.target) onSpinEnd?.();
         }}
@@ -80,7 +82,7 @@ function DreidelSvg({ face, spinning = false, onSpinEnd, className = '' }: Dreid
           <text x="105" y="226">נ</text>
           <text x="216" y="226">ג</text>
           <text x="160" y="286" fontSize="42">ה</text>
-          <text x="160" y="139" fontSize="35">ש</text>
+          <text x="160" y="139" fontSize="35">{pe ? 'פ' : 'ש'}</text>
         </g>
         <path d="M62 153 Q95 130 136 113" fill="none" stroke="#FFFFFF" strokeWidth="5" opacity=".2" strokeLinecap="round" />
         <path d="M181 112 Q225 129 257 148" fill="none" stroke="#FFFFFF" strokeWidth="3" opacity=".16" strokeLinecap="round" />
@@ -97,7 +99,7 @@ function DreidelSvg({ face, spinning = false, onSpinEnd, className = '' }: Dreid
  * WebGL. `spinning` with `face` — spin and land on that letter, then `onSpinEnd`; otherwise it lies on `face` (or stands).
  */
 export function Dreidel3D(props: Dreidel3DProps) {
-  const { face, spinning = false, onSpinEnd, className = '' } = props;
+  const { face, spinning = false, onSpinEnd, className = '', pe = false } = props;
   const { t } = useI18n();
   const box = useRef<HTMLDivElement>(null);
   const scene = useRef<DreidelScene | null>(null);
@@ -111,7 +113,7 @@ export function Dreidel3D(props: Dreidel3DProps) {
         if (off || !box.current) return;
         if (!m.webglOk()) return setMode('flat');
         const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-        scene.current = m.createDreidelScene(box.current, reduced);
+        scene.current = m.createDreidelScene(box.current, reduced, pe);
         setMode('3d');
       })
       .catch(() => !off && setMode('flat'));
@@ -119,8 +121,9 @@ export function Dreidel3D(props: Dreidel3DProps) {
       off = true;
       scene.current?.dispose();
       scene.current = null;
+      setMode('loading');
     };
-  }, []);
+  }, [pe]);
   useEffect(() => {
     const s = scene.current;
     if (mode !== '3d' || !s) return;
@@ -140,7 +143,7 @@ export function Dreidel3D(props: Dreidel3DProps) {
       ref={box}
       className={'dreidel3d-scene ' + className}
       role="img"
-      aria-label={face && !spinning ? t('dr.faceAria', { face }) : t('dr.stage')}
+      aria-label={face && !spinning ? t('dr.faceAria', { face: pe && face === 'ש' ? 'פ' : face }) : t('dr.stage')}
     />
   );
 }

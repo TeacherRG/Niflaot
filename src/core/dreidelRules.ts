@@ -3,7 +3,7 @@
  * Every player starts with 10 coins and antes one; on their turn a player spins: נ — nothing, ג — the whole pot, ה — half
  * (rounded up), ש — one coin into the pot. A player without coins is out: the turn skips them. Everyone still in antes one again
  * at the start of every round (the turn comes back to the first player) and whenever the pot is empty or holds one coin —
- * the classic rules. One player left with coins, or DREIDEL_ROUNDS rounds over — the game is over; what is left in the pot is shared
+ * the classic rules. One player left with coins, or the rounds over (DREIDEL_ROUNDS, or the host's choice) — the game is over; what is left in the pot is shared
  * by the players still in. A turn waits DREIDEL_TURN_MS, then the dreidel spins by itself (the server's alarm).
  */
 export const DREIDEL_FACES = ['נ', 'ג', 'ה', 'ש'] as const;
@@ -20,7 +20,26 @@ export const DREIDEL_TURN_MS = 15_000;
  */
 export const DREIDEL_REWARD_MAX = 10;
 export const DREIDEL_REWARD_GAMES = 3;
-export const dreidelReward = (coins: number) => Math.max(0, Math.min(DREIDEL_REWARD_MAX, coins - DREIDEL_START));
+export const dreidelReward = (coins: number, start = DREIDEL_START) => Math.max(0, Math.min(DREIDEL_REWARD_MAX, coins - start));
+
+/**
+ * The house rules a host (or a game on this device) may choose: coins each at the start, the number of rounds, and the dreidel
+ * of Israel — פ («here») instead of ש («there»). פ plays exactly as ש: one coin into the pot; the rooms keep the face ש and only
+ * show פ (`shownFace`).
+ */
+export const DREIDEL_STARTS = [5, 10, 15, 20] as const;
+export const DREIDEL_ROUND_CHOICES = [3, 5, 10] as const;
+export type DreidelSettings = { start: number; rounds: number; pe: boolean };
+export const DREIDEL_DEFAULTS: DreidelSettings = { start: DREIDEL_START, rounds: DREIDEL_ROUNDS, pe: false };
+export function cleanSettings(v: unknown, base: DreidelSettings = DREIDEL_DEFAULTS): DreidelSettings {
+  const o = (v && typeof v === 'object' ? v : {}) as Partial<Record<keyof DreidelSettings, unknown>>;
+  const start = (DREIDEL_STARTS as readonly number[]).includes(o.start as number) ? (o.start as number) : base.start;
+  const rounds = (DREIDEL_ROUND_CHOICES as readonly number[]).includes(o.rounds as number) ? (o.rounds as number) : base.rounds;
+  const pe = typeof o.pe === 'boolean' ? o.pe : base.pe;
+  return { start, rounds, pe };
+}
+/** The letter to show for a face: ש becomes פ on the dreidel of Israel. */
+export const shownFace = (face: DreidelFace, pe?: boolean): DreidelFace | 'פ' => (pe && face === 'ש' ? 'פ' : face);
 
 /** `escrowed` — old rooms that put Pelecoin aside; `rewarded` / `gained` — the winnings credited to the account after the game. */
 export type DreidelPlayer = { pid: string; name: string; coins: number; accountId?: string; escrowed?: boolean; rewarded?: boolean; gained?: number; capped?: boolean };
@@ -41,7 +60,14 @@ export type DreidelRoomState = {
   /** the round now (from 1); when the current turn began (ms) */
   round?: number;
   turnAt?: number;
+  /** house rules (`cleanSettings`): coins each at the start, rounds, the dreidel of Israel (פ) */
+  start?: number;
+  rounds?: number;
+  pe?: boolean;
 };
+
+export const startOf = (room: DreidelRoomState) => room.start ?? DREIDEL_START;
+export const roundsOf = (room: DreidelRoomState) => room.rounds ?? DREIDEL_ROUNDS;
 
 /** The game ends: the pot goes to the last player with coins, or is shared by the players still in (the remainder one by one). */
 export function finishGame(room: DreidelRoomState) {
@@ -62,9 +88,9 @@ export function finishGame(room: DreidelRoomState) {
   room.settled = false;
 }
 
-/** Start: everyone gets 10 coins and antes one. */
+/** Start: everyone gets the start coins (10 unless the host chose otherwise) and antes one. */
 export function startGame(room: DreidelRoomState, now = 0) {
-  room.players.forEach((p) => (p.coins = DREIDEL_START - 1));
+  room.players.forEach((p) => (p.coins = startOf(room) - 1));
   room.round = 1;
   room.turnAt = now;
   room.ended = undefined;
@@ -96,9 +122,10 @@ export function advanceTurn(room: DreidelRoomState) {
   if (solventCount(room) <= 1) return finishGame(room);
   let next = nextSolvent(room, room.turn);
   if (next < 0) return finishGame(room);
-  const end = () => { room.round = DREIDEL_ROUNDS; finishGame(room); room.ended = 'rounds'; };
+  const rounds = roundsOf(room);
+  const end = () => { room.round = rounds; finishGame(room); room.ended = 'rounds'; };
   // the last round is over — the game ends before anyone antes again
-  if (next <= room.turn && (room.round ?? 1) >= DREIDEL_ROUNDS) return end();
+  if (next <= room.turn && (room.round ?? 1) >= rounds) return end();
   const ante: DreidelAnte | undefined = room.pot <= 1 ? 'empty' : next <= room.turn ? 'round' : undefined;
   if (ante) {
     for (const p of room.players) if (p.coins > 0) { p.coins -= 1; room.pot += 1; }
@@ -109,7 +136,7 @@ export function advanceTurn(room: DreidelRoomState) {
   // the turn went past the last seat — a new round; after DREIDEL_ROUNDS rounds the game ends
   if (next <= room.turn) {
     room.round = (room.round ?? 1) + 1;
-    if (room.round > DREIDEL_ROUNDS) return end();
+    if (room.round > rounds) return end();
   }
   room.turn = next;
 }

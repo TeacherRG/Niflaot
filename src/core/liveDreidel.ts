@@ -7,8 +7,8 @@ const HOSTS = 'niflaot:dreidel-host';
 const PLAYER = 'niflaot:dreidel-player';
 
 export const dreidelAvailable = () => !!BASE;
-export async function createDreidelRoom(): Promise<string> {
-  const response = await fetch(BASE + '/dreidel/new', { method: 'POST' });
+export async function createDreidelRoom(pe = false): Promise<string> {
+  const response = await fetch(BASE + '/dreidel/new', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pe }) });
   if (!response.ok) throw new Error('Could not create dreidel room: ' + response.status);
   const { code, key } = await response.json() as { code: string; key: string };
   const rooms = read<Record<string, [string, number]>>(HOSTS, {});
@@ -46,6 +46,9 @@ export type DreidelView = {
   round?: number;
   rounds?: number;
   turnEnd?: number | null;
+  /** house rules: coins each at the start, the dreidel of Israel (פ instead of ש) */
+  start?: number;
+  pe?: boolean;
   again?: boolean;
   pot: number;
   turnName: string | null;
