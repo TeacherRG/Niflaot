@@ -20,7 +20,7 @@ export function Colophon({ source }: { source?: string }) {
           <span className="num site-foot-year">
             5787 · <span className="he">ה׳תשפ״ז</span>
           </span>
-          <span className="site-foot-by">© 2026</span>
+          <span className="site-foot-by">© 2026 Roman Grinberg</span>
           <button type="button" className="site-foot-more" onClick={() => open('about')}>
             {t('about.title')}
           </button>
