@@ -7,6 +7,7 @@
  * a browser without it lights nothing.
  */
 import type { NarrationPart } from './speech';
+import { partBlob } from './listen';
 
 export interface PartTimes {
   /** the start of each word of the part's text, seconds */
@@ -86,7 +87,9 @@ export function wordStarts(words: string[], d: number, pauses: [number, number][
 /** the words' starts of one part, from its recording (an object URL) */
 export async function partTimes(part: NarrationPart, url: string): Promise<PartTimes | null> {
   try {
-    const buf = await fetch(url).then((r) => r.arrayBuffer());
+    const blob = partBlob(url);
+    if (!blob) return null;
+    const buf = await blob.arrayBuffer();
     const s = samples(buf);
     if (!s) return null;
     const { d, pauses } = pausesOf(s.pcm, s.rate);
@@ -109,7 +112,7 @@ export function wordAt(part: NarrationPart, times: PartTimes, t: number): { k: s
   }
   let i = lo;
   for (const s of part.seg) {
-    if (i < s.n) return s.k ? { k: s.k, j: i, n: s.n } : null;
+    if (i < s.n) return s.k ? { k: s.k, j: (s.o ?? 0) + i, n: s.t ?? s.n } : null;
     i -= s.n;
   }
   return null;

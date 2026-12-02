@@ -10,6 +10,8 @@ import { localToday } from '../core/tanakh';
 import { civilDate, jewishDate } from '../core/hebrewDate';
 import { isAdmin } from '../admin/github';
 import { Icon, Sheet } from './ui';
+import { ListenBar } from './ListenBar';
+import { hemshechSlug, hsKey } from '../core/hemshechNarration';
 
 /** The credit the Neirot Foundation asked for: under every passage, with a link to their site. */
 function Credit({ lang }: { lang: HsLang }) {
@@ -246,6 +248,8 @@ function Passage({ at, lang, onHelp }: { at: number; lang: HsLang; onHelp: () =>
           <span>{t('hs.about')}</span>
         </button>
       </div>
+      {/* «Слушать»: the passage read aloud in the page's language, the heard word lit (src/core/hemshechNarration.ts) */}
+      <ListenBar key={`${p.id}-${lang}`} slug={hemshechSlug(p.id)} lang={lang} title={p.title[lang]} passage follow />
       <div className="st-summary">
         <b>{t('hs.summary')}</b> {p.summary[lang]}
       </div>
@@ -257,7 +261,7 @@ function Passage({ at, lang, onHelp }: { at: number; lang: HsLang; onHelp: () =>
                 {p.en[i]}
               </p>
             )}
-            <p className="st-ru" lang={lang}>
+            <p className="st-ru" lang={lang} data-read={hsKey(i)}>
               {lang === 'ru' ? s.replace(/([БГ])-(?=г|спод)/g, '$1‑') : s}
             </p>
           </div>

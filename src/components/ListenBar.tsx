@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
 import { uiLang } from '../i18n/uiLang';
-import { fetchPart, ListenError, loadNarration, silence } from '../core/listen';
+import { fetchPart, forgetPart, ListenError, loadNarration, silence } from '../core/listen';
 import { ASSISTANT_URL } from '../core/assistant';
 import type { Narration } from '../core/speech';
 import { lightWord, partTimes, wordAt, type PartTimes } from '../core/listenFollow';
@@ -72,7 +72,7 @@ export function ListenBar({
       audio.current?.pause();
       setStatus('off');
       setAt(0);
-      urls.current.forEach((p) => p.then(URL.revokeObjectURL, () => {}));
+      urls.current.forEach((p) => p.then(forgetPart, () => {}));
       urls.current.clear();
       times.current.clear();
       lightWord(null);
@@ -151,7 +151,7 @@ export function ListenBar({
       for (const [k, p] of urls.current)
         if (k < i - 1) {
           urls.current.delete(k);
-          p.then(URL.revokeObjectURL, () => {});
+          p.then(forgetPart, () => {});
         }
       media(i);
     } catch (e) {

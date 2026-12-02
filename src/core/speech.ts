@@ -25,9 +25,10 @@ export interface NarrationPart {
   /**
    * What the part reads, in order, for the word that is heard to be lit on the page: `n` words of the text in a row
    * (as `text` splits by spaces), and `k` — the element of the page they are read from (no `k` — a heading, nothing lit).
+   * `o`, `t` — a paragraph split between parts: this piece starts at word `o` of the element's `t` spoken words.
    * Not part of the address: the hash is of the text alone.
    */
-  seg?: { k?: string; n: number }[];
+  seg?: { k?: string; n: number; o?: number; t?: number }[];
 }
 
 export interface Narration {

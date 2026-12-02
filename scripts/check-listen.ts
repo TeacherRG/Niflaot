@@ -7,6 +7,8 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { heSpoken, heWord, tanakhLang, tanakhNarration, type SpokenDay } from '../src/core/tanakhNarration';
 import { pausesOf, wordAt, wordStarts } from '../src/core/listenFollow';
 import { partHash } from '../src/core/speech';
+import { allPassages } from '../src/core/hemshech';
+import { hemshechNarration } from '../src/core/hemshechNarration';
 
 let failed = 0;
 const fail = (m: string) => {
@@ -63,6 +65,26 @@ for (const f of days) {
     }
   }
 }
+// «Ґемшех»: every passage in each language — the segments cover the text, a paragraph split between parts adds up whole
+for (const { p } of allPassages())
+  for (const lang of ['ru', 'en', 'de'] as const) {
+    const n = await hemshechNarration(p.title[lang], p[lang], lang);
+    const read = new Map<string, number>();
+    for (const part of n.parts) {
+      parts++;
+      const words = part.text.split(/\s+/).filter(Boolean).length;
+      const seg = (part.seg ?? []).reduce((a, x) => a + x.n, 0);
+      if (words !== seg) fail(`hemshech ${p.id} ${lang}: ${words} words, segments ${seg}`);
+      if (part.text.length > 1200) fail(`hemshech ${p.id} ${lang}: a part of ${part.text.length} characters`);
+      for (const x of part.seg ?? []) if (x.k) {
+        if ((x.o ?? 0) !== (read.get(x.k) ?? 0)) fail(`hemshech ${p.id} ${lang}: ${x.k} piece starts at ${x.o}`);
+        read.set(x.k, (read.get(x.k) ?? 0) + x.n);
+        if (x.t && read.get(x.k)! > x.t) fail(`hemshech ${p.id} ${lang}: ${x.k} longer than its paragraph`);
+      }
+    }
+    if (read.size !== p[lang].length) fail(`hemshech ${p.id} ${lang}: ${read.size} of ${p[lang].length} paragraphs read`);
+  }
+
 // the address of a part is its text alone: the Russian recordings made before stay theirs
 const d0 = JSON.parse(readFileSync(`public/tanakh/${days[0]}`, 'utf8')) as SpokenDay;
 const n0 = await tanakhNarration(d0, 'neviim', 'en');
@@ -86,4 +108,4 @@ if (failed) {
   console.error(`✗ «Слушать» с подсветкой: ${failed} problems`);
   process.exit(1);
 }
-console.log(`✓ «Слушать» с подсветкой: ${parts} parts of ${days.length} days (ru, en, de, he) — the segments cover the text; the Names in Hebrew; the words between the pauses`);
+console.log(`✓ «Слушать» с подсветкой: ${parts} parts of ${days.length} days (ru, en, de, he) and the passages of «Ґемшех» — the segments cover the text; the Names in Hebrew; the words between the pauses`);

@@ -59,6 +59,7 @@ import { readingMinutes, type DayVerse } from '../src/core/tanakh';
 import { civilDate, hebrewNumber } from '../src/core/hebrewDate';
 import { CHAPTERS, dailyPortion, stripTaamim, weekdayPortion } from '../src/core/reading';
 import { HEMSHECH, allPassages, passageDate } from '../src/core/hemshech';
+import { hemshechNarration, hemshechSlug } from '../src/core/hemshechNarration';
 import { BOOKS as RAMBAM_BOOKS, chapterOn } from '../src/core/rambam';
 import { tanyaKeys } from '../src/core/tanya';
 import { HDate } from '@hebcal/core';
@@ -1798,6 +1799,16 @@ for (const l of LESSONS)
     writeFileSync(`${DIST}/tts/${lang}/${l.slug}.json`, JSON.stringify(n));
     narrated++;
   }
+
+/* ───── «Слушать» «Ґемшех»: every passage in parts, in each language of the page (src/core/hemshechNarration.ts) ───── */
+for (const lang of ['ru', 'en', 'de'] as const) {
+  mkdirSync(`${DIST}/tts/${lang}`, { recursive: true });
+  for (const { p } of allPassages()) {
+    const n = await hemshechNarration(p.title[lang], p[lang], lang);
+    writeFileSync(`${DIST}/tts/${lang}/${hemshechSlug(p.id)}.json`, JSON.stringify(n));
+    narrated++;
+  }
+}
 
 /* ───── «Святой язык»: what the course's cards say aloud (src/core/heSpeech.ts) — for the worker's Gemini TTS in Hebrew ───── */
 {
