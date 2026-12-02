@@ -318,7 +318,7 @@ function Site() {
           ) : slug === 'digest' && (!view || /^\d{4}-\d{2}-\d{2}$/.test(view)) ? (
             <WeekDigest key={route} week={view || undefined} />
           ) : slug === 'academy' ? (
-            <AcademyPage key={route} id={view || undefined} sample={location.hash.includes('?sample')} />
+            <AcademyPage key={route} id={view || undefined} variant={variant || undefined} sample={location.hash.includes('?sample')} />
           ) : (slug === 'neviim' || slug === 'ketuvim') && (view === 'quiz' || variant === 'quiz') ? (
             <TanakhQuizPage key={route} section={slug} date={/^\d{4}-\d{2}-\d{2}$/.test(view ?? '') ? view : undefined} />
           ) : slug === 'neviim' || slug === 'ketuvim' ? (
@@ -380,8 +380,8 @@ function Site() {
       <Tour home={!slug && mode !== null && !gated} />
       <TabBar slug={slug} view={view} />
       {isAdmin() && slug !== 'admin' && view !== 'print' && (
-        <a className="admin-fab" href={lesson ? `#/admin/${lesson.slug}` : '#/admin'} title="Редактор текстов">
-          ✎ Править
+        <a className="admin-fab" href={lesson ? `#/admin/${lesson.slug}` : '#/admin'} title="Редактор текстов" aria-label="Править">
+          ✎ <span className="af-t">Править</span>
         </a>
       )}
     </UIContext.Provider>

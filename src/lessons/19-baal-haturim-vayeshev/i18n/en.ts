@@ -307,7 +307,7 @@ const en: LessonText = {
     items: [
       {
         title: 'This is Chevron',
-        caption: 'A tent among hills',
+        caption: 'A house among the hills of Chevron',
         verse: '“in the land where his father had lived”',
         quote: '“Where his father had lived” — in gematria “this is Chevron.”',
         explain:
@@ -316,7 +316,7 @@ const en: LessonText = {
       },
       {
         title: 'Evil talk',
-        caption: 'Two people whispering behind a back',
+        caption: 'Yosef tells his father, the brothers watch',
         verse: '“and Yosef brought evil reports of them”',
         quote: '“Their evil talk” — in gematria “death”: evil speech kills three.',
         explain:
@@ -325,7 +325,7 @@ const en: LessonText = {
       },
       {
         title: 'A lad',
-        caption: 'A young shepherd with a staff',
+        caption: 'A young man with a staff among shepherds',
         verse: '“and he was a lad with the sons of Bilhah”',
         quote: '“A lad” — in gematria “a fool”: “one who spreads slander is a fool.”',
         explain:
@@ -334,7 +334,7 @@ const en: LessonText = {
       },
       {
         title: 'A ward of the Torah',
-        caption: 'Father and son over a book',
+        caption: 'A father teaching his son over a scroll',
         verse: '“for he was the son of his old age”',
         quote: '“He was the son of his old age” — the last letters spell “amon”: he handed him the secrets of the Torah.',
         explain:
@@ -343,7 +343,7 @@ const en: LessonText = {
       },
       {
         title: 'A secret',
-        caption: 'A closed box with a key',
+        caption: 'Father and son over a scroll, and a crown',
         verse: '“and Yisrael loved Yosef more than all his sons”',
         quote: '“Old age” — in gematria “a secret”: he handed him the secrets of the Torah.',
         explain:
@@ -352,7 +352,7 @@ const en: LessonText = {
       },
       {
         title: 'The end of exile',
-        caption: 'A striped coat',
+        caption: 'A striped coat on a hanger',
         verse: '“and he made him a coat of many colors”',
         quote: '“Pasim” — in gematria “the end”: a hint that the end of exile would be revealed to him.',
         explain:
@@ -361,7 +361,7 @@ const en: LessonText = {
       },
       {
         title: 'The letter tav',
-        caption: 'Two brothers back to back',
+        caption: 'The brothers frowning at Yosef',
         verse: '“and they could not speak to him peaceably”',
         quote: '“Peaceably” without a ו adds up to 400: because of it — 400 years of slavery.',
         explain:
@@ -370,7 +370,7 @@ const en: LessonText = {
       },
       {
         title: 'From the valley of Chevron',
-        caption: 'A father seeing his son off',
+        caption: 'A young man with a bundle leaves the valley',
         verse: '“and he sent him from the valley of Chevron”',
         quote: '“Valley” — in gematria “radu”: they were enslaved 210 years.',
         explain:
@@ -379,7 +379,7 @@ const en: LessonText = {
       },
       {
         title: 'The seed of Avraham',
-        caption: 'Stars above a road',
+        caption: 'A woman by a well at the crossroads',
         verse: '“and she sat at the entrance of Einayim, which is on the road to Timnah”',
         quote: '“At the entrance of Einayim, which” — the last letters spell “ramach,” the number of “Avraham.”',
         explain:
@@ -388,7 +388,7 @@ const en: LessonText = {
       },
       {
         title: 'The seal',
-        caption: 'A seal, a cord and a staff',
+        caption: 'A hand holding out a seal on a cord',
         verse: '“please recognize whose seal this is”',
         quote: '“Please recognize whose seal this is” — the last letters spell “fear”: fear G-d and admit it.',
         explain:
@@ -397,7 +397,7 @@ const en: LessonText = {
       },
       {
         title: 'King David',
-        caption: 'A crown and a harp',
+        caption: 'A mother with a newborn',
         verse: '“how you have burst through! — the breach is on you”',
         quote: '“Peretz” in atbash adds up to 14 — and that is the gematria of “David.”',
         explain:
@@ -406,7 +406,7 @@ const en: LessonText = {
       },
       {
         title: 'Seventy languages',
-        caption: 'A scroll with different letters',
+        caption: 'A teacher and a pupil, scrolls all around',
         verse: '“and all that he had he put in his hand”',
         quote: '“And all that he had he put in his hand” — the last letters spell “his tongue.”',
         explain:

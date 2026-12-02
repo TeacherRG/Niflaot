@@ -13,7 +13,7 @@ MAIL_FROM = "Нифлаот <noreply@mychitas.app>"
 CHAT_DAILY_LIMIT = "1000"
 
 # «Слушать» (src/tts.ts): the Gemini TTS model and its male voice; changing the voice records everything anew.
-TTS_MODEL = "gemini-3.1-flash-tts-preview"
+TTS_MODEL = "gemini-3.8-flash-tts"
 TTS_VOICE = "Charon"
 
 # Secrets (not stored here): ANTHROPIC_API_KEY, GOATCOUNTER_API_KEY (admin-only analytics), RESEND_API_KEY (login codes and newsletter), NEWSLETTER_SECRET

@@ -28,12 +28,52 @@ export function loadNarration(lang: string, slug: string): Promise<Narration | n
 
 export const partUrl = (lang: string, slug: string, h: string) => `${ASSISTANT_URL.replace(/\/$/, '')}/tts/${lang}/${slug}/${h}.wav`;
 
-/** a recording as a blob: address; the first time the worker records it (up to a minute) */
+/** why a part did not come: `quota` — Gemini's daily limit (at = when it resets), `busy` — a minute's wait was not enough */
+export class ListenError extends Error {
+  constructor(
+    readonly kind: 'quota' | 'busy' | 'error',
+    readonly at?: Date,
+  ) {
+    super(kind);
+  }
+}
+
+const wait = (ms: number, signal?: AbortSignal) =>
+  new Promise<void>((res, rej) => {
+    const t = setTimeout(res, ms);
+    signal?.addEventListener('abort', () => (clearTimeout(t), rej(new DOMException('aborted', 'AbortError'))), { once: true });
+  });
+
+/**
+ * A recording as a blob: address; the first time the worker records it (a part ≈ 10–20 s). A per-minute limit of
+ * Gemini or ours is waited out here, up to three times, so the listener sees only «preparing»; the daily limit comes
+ * back as `ListenError('quota', <reset time>)` (assistant/src/tts.ts sends Retry-After).
+ */
 export async function fetchPart(lang: string, slug: string, h: string, signal?: AbortSignal): Promise<string> {
-  const r = await fetch(partUrl(lang, slug, h), { signal });
-  // 503 «quota» — Gemini's limit of the day is spent (assistant/src/tts.ts)
-  if (!r.ok) throw new Error(r.status === 503 && (await r.text().catch(() => '')) === 'quota' ? 'quota' : `tts ${r.status}`);
-  return URL.createObjectURL(await r.blob());
+  for (let attempt = 0; ; attempt++) {
+    let r: Response;
+    try {
+      r = await fetch(partUrl(lang, slug, h), { signal });
+    } catch (e) {
+      if (signal?.aborted) throw e;
+      if (attempt < 2) {
+        await wait(3000, signal);
+        continue;
+      }
+      throw new ListenError('error');
+    }
+    if (r.ok) return URL.createObjectURL(await r.blob());
+    const why = r.status === 503 || r.status === 429 ? await r.text().catch(() => '') : '';
+    const after = Number(r.headers.get('Retry-After')) || 0;
+    if (why === 'quota') throw new ListenError('quota', after ? new Date(Date.now() + after * 1000) : undefined);
+    if ((why === 'busy' || r.status === 429) && attempt < 3) {
+      await wait(Math.min(Math.max(after, 15), 60) * 1000, signal);
+      continue;
+    }
+    // a failure of Gemini (502): once more — a new take is usually fine
+    if (r.status === 502 && attempt < 1) continue;
+    throw new ListenError(why === 'busy' || r.status === 429 ? 'busy' : 'error');
+  }
 }
 
 /**

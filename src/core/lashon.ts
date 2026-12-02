@@ -258,6 +258,43 @@ export function tanakhUnits(dict: Dict, verse: (id: string) => Verse | undefined
   return out;
 }
 
+/**
+ * «Слова по темам» (владелец, 01.12.2026: «смысловые группы слов — семья, Храм, время…»): те же слова Танаха, собранные по
+ * смыслу; ключи — номера слов, поэтому прогресс общий с уровнями по частоте. Каждая тема — свой юнит (`stage` 100+: открыт сразу).
+ */
+export const WORD_GROUPS: { id: string; ids: string[] }[] = [
+  { id: 'family', ids: ['1', '517', '1121', '1323', '251', '269', '802', '376', '1004', '4940', '2205', '5288', '3206', '1755', '2233'] },
+  { id: 'body', ids: ['7218', '5869', '3027', '6310', '3820', '6440', '7272', '241', '3956', '8193', '1320', '1818', '2220', '3225', '5315'] },
+  { id: 'time', ids: ['3117', '3915', '1242', '6153', '8141', '2320', '6256', '5769', '7676', '4150', '2282', '6258', '4279', '8543', '7223'] },
+  { id: 'temple', ids: ['4720', '1964', '4908', '4196', '3548', '7133', '5930', '2077', '4503', '6944', '727', '2691', '8081', '7004', '3871'] },
+  { id: 'nature', ids: ['776', '8064', '4325', '2022', '3220', '5104', '7704', '6086', '68', '8121', '3394', '3556', '784', '7307', '4057'] },
+  { id: 'animals', ids: ['6629', '1241', '7794', '352', '3532', '5795', '2543', '1581', '5483', '738', '3611', '5775', '1709', '5175', '3123'] },
+  { id: 'kingdom', ids: ['4428', '8269', '5650', '5892', '5971', '1471', '7626', '4421', '2719', '3678', '4467', '8179', '2346', '341', '7393'] },
+  { id: 'numbers', ids: ['259', '8147', '7969', '702', '2568', '8337', '7651', '8083', '8672', '6235', '3967', '505'] },
+];
+/** the topic units: the words of a topic in the order above; the wrong options — the topic and the other topics */
+export function groupUnits(dict: Dict, verse: (id: string) => Verse | undefined = () => undefined, locale?: Locale): Unit[] {
+  const byId = new Map(dict.words.map((w, i) => [w.id, { w, i }]));
+  const all: Item[] = [];
+  const units = WORD_GROUPS.map((g, k): Unit => {
+    const items = g.ids
+      .map((id) => byId.get(id))
+      .filter((x): x is NonNullable<typeof x> => !!x && !!dict.tr[x.w.id])
+      .map(({ w, i }): Item => {
+        const he = headOf(w);
+        return {
+          key: w.id, he, tr: dict.tr[w.id], root: w.root, verse: verse(w.id),
+          translit: locale && i < TRANSLIT_WORDS ? wordTranslit(he, locale) : undefined,
+          ...(notInTanakh(w) ? { noTanakh: true } : {}),
+        };
+      });
+    all.push(...items);
+    return { id: `gr-${g.id}`, track: 'words', n: k + 1, items, size: 5, stage: 100 + k, pool: [] };
+  });
+  units.forEach((u) => (u.pool = [...u.items, ...all.filter((x) => !u.items.includes(x))]));
+  return units.filter((u) => u.items.length >= 6);
+}
+
 // ——— the exercises ———
 
 /** a translation or a word to compare: no quotes, brackets, punctuation, vowel points or case */
@@ -301,8 +338,8 @@ export type Exercise =
    * לָבוֹא, the verse — יָבֹאוּ); «Формы» — a word with this prefix. `right` — the words that count.
    */
   | { t: 'find'; item: Item; verse: Verse; right: number[]; prefix?: boolean }
-  /** «Формы»: a real form with a prefix — what the prefix means */
-  | { t: 'prefix'; item: Item; form: PForm; options: Item[] }
+  /** «Формы»: a real form with a prefix — what the prefix means; `answer` — the right option, if not the item (a preposition: what the form means) */
+  | { t: 'prefix'; item: Item; form: PForm; options: Item[]; answer?: string }
   /** «Формы»: a real form with a prefix — which word is it without the prefix */
   | { t: 'base'; item: Item; form: PForm; options: PForm[] };
 
@@ -422,12 +459,35 @@ function findPrefix(item: Item, unit: Unit): Exercise | null {
 
 const formOf = (item: Item) => (item.forms?.length ? shuffle(item.forms)[0] : undefined);
 
+/**
+ * «Предлоги с окончаниями»: what this form means — «ему», «к нему», «его»… The other options: the same preposition with another
+ * ending and other prepositions with the same one (לוֹ — «мне», «тебе», «в нём», «к нему»).
+ */
+function prepEx(item: Item, form: PForm, unit: Unit): Exercise | null {
+  const opt = (f: PForm): Item => ({ key: `g:${f.he}`, he: f.he, tr: f.gl ?? f.tr });
+  const known = unit.seen;
+  const cands = [
+    ...shuffle((item.forms ?? []).filter((f) => f.p !== form.p)).slice(0, 2),
+    ...shuffle(unit.pool.filter((x) => x.key !== item.key && (!known || known.has(x.key))).flatMap((x) => (x.forms ?? []).filter((f) => f.p === form.p))),
+    ...shuffle(item.forms ?? []),
+  ];
+  const others: Item[] = [];
+  for (const f of cands) {
+    const o = opt(f);
+    if (others.length < 3 && f.he !== form.he && core(o.tr) !== core(form.gl ?? '') && !others.some((x) => core(x.tr) === core(o.tr))) others.push(o);
+  }
+  return others.length === 3 ? { t: 'prefix', item, form, options: shuffle([opt(form), ...others]), answer: `g:${form.he}` } : null;
+}
+
 /** «Формы»: what the prefix of this form means — four prefixes of the step */
 function prefixEx(item: Item, unit: Unit): Exercise | null {
   const form = formOf(item);
   if (!form) return null;
+  if (form.gl) return prepEx(item, form, unit);
   const known = unit.seen;
-  const others = shuffle(unit.pool.filter((x) => x.key !== item.key && core(x.tr) !== core(item.tr) && (!known || known.has(x.key)))).slice(0, 3);
+  // варианты — той же ступени (в «Трудных формах» пул смешанный: приставки, предлоги, биньяны…)
+  const kind = item.key.split(':')[0];
+  const others = shuffle(unit.pool.filter((x) => x.key !== item.key && x.key.split(':')[0] === kind && core(x.tr) !== core(item.tr) && (!known || known.has(x.key)))).slice(0, 3);
   return others.length === 3 || (known && others.length >= 1) ? { t: 'prefix', item, form, options: shuffle([item, ...others]) } : null;
 }
 
@@ -451,7 +511,8 @@ function formsDrill(unit: Unit, level: number): Exercise[] {
       out.push({ t: 'intro', item: it }, prefixEx(it, u) ?? pick(it, u, 'tr'), baseEx(it, u));
     });
     out.push(match(unit));
-    for (const it of shuffle(unit.items).slice(0, 2)) out.push(findPrefix(it, unit));
+    // a unit of six (…תֶּם joined the past) — one verse, else the lesson is longer than 20
+    for (const it of shuffle(unit.items).slice(0, unit.items.length > 5 ? 1 : 2)) out.push(findPrefix(it, unit));
     return out.filter((x): x is Exercise => !!x);
   }
   const kinds: ((it: Item) => Exercise | null)[] = [(it) => prefixEx(it, unit), (it) => baseEx(it, unit), (it) => findPrefix(it, unit), (it) => pick(it, unit, 'he')];
@@ -623,7 +684,7 @@ export function isRight(ex: Exercise, answer: string[] | string): boolean {
     case 'find':
       return typeof answer === 'string' && ex.right.includes(Number(answer));
     case 'prefix':
-      return answer === ex.item.key;
+      return answer === (ex.answer ?? ex.item.key);
     case 'base':
       return answer === ex.form.n;
   }
