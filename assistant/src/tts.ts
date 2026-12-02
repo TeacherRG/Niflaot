@@ -223,7 +223,9 @@ export class Narrator extends DurableObject<TtsEnv> {
     if (day) {
       const content = await json<SpokenDay>(`/tanakh/${day.date}.json`);
       // only in the language the page reads the day in (an untranslated day — English)
-      const n = content && tanakhLang(content, lang) === lang ? await tanakhNarration(content, day.section, lang as 'ru' | 'en' | 'de') : null;
+      // the Hebrew verses (`he`), or the translation in the language the page reads the day in (an untranslated day — English)
+      const n =
+        content && (lang === 'he' || tanakhLang(content, lang) === lang) ? await tanakhNarration(content, day.section, lang as 'ru' | 'en' | 'de' | 'he') : null;
       parts = n?.parts;
     } else parts = (await json<{ parts?: Part[] }>(`/tts/${lang}/${slug}.json`))?.parts;
     const part = parts?.find((p) => p.h === hash);
@@ -240,7 +242,7 @@ export class Narrator extends DurableObject<TtsEnv> {
     const what = `${lang}/${slug} ${hash}`;
     let best: Pcm | null = null;
     for (let take = 1; take <= 2; take++) {
-      const p = await this.speak(lang, text, voice);
+      const p = await this.speak(lang, text, voice, slug);
       const holes = dropouts(p.pcm, p.rate);
       if (holes <= CLEAN) return wav([p]);
       console.error('tts', what, 'take', take, 'dropouts', holes);
@@ -248,13 +250,13 @@ export class Narrator extends DurableObject<TtsEnv> {
     }
     if (best && dropouts(best.pcm, best.rate) <= MAX_DROPOUTS) return wav([best]);
     const pieces: Pcm[] = [];
-    for (const t of takesOf(text)) pieces.push(await this.speak(lang, t, voice));
+    for (const t of takesOf(text)) pieces.push(await this.speak(lang, t, voice, slug));
     return wav(pieces);
   }
 
-  private async speak(lang: string, text: string, voice: string): Promise<Pcm> {
+  private async speak(lang: string, text: string, voice: string, slug: string): Promise<Pcm> {
     const gate = this.env.GATE.get(this.env.GATE.idFromName('weur'), { locationHint: 'weur' });
-    const r = await gate.fetch('https://gate/speak', { method: 'POST', body: JSON.stringify({ lang, text, voice }) });
+    const r = await gate.fetch('https://gate/speak', { method: 'POST', body: JSON.stringify({ lang, text, voice, cards: lang === 'he' && !parseTanakhSlug(slug) }) });
     if (r.ok) return { pcm: new Int16Array(await r.arrayBuffer()), rate: Number(r.headers.get('X-Rate')) || 24000 };
     const e = await r.json<{ quota?: 'day' | 'minute'; retry?: number; reason?: string; error?: string }>().catch(() => ({}) as { error?: string });
     if ('quota' in e && e.quota) throw new Quota(e.quota, e.retry ?? 60, e.reason ?? 'quota');
@@ -270,12 +272,13 @@ export class Narrator extends DurableObject<TtsEnv> {
  */
 export class GeminiGate extends DurableObject<TtsEnv> {
   async fetch(req: Request): Promise<Response> {
-    const { lang, text, voice } = await req.json<{ lang: string; text: string; voice: string }>();
+    const { lang, text, voice, cards } = await req.json<{ lang: string; text: string; voice: string; cards?: boolean }>();
     const json = (body: unknown, status: number) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
     const store = this.ctx.storage;
     const now = Date.now();
 
-    if (lang === 'he') {
+    // the Hebrew cards of «Святой язык» have a daily budget of their own (the Hebrew verses of a passage — not)
+    if (lang === 'he' && cards !== false) {
       const key = `he:${new Date(now).toISOString().slice(0, 10)}`;
       const used = (await store.get<number>(key)) ?? 0;
       if (used >= Number(this.env.TTS_HE_DAILY ?? HE_DAILY)) return json({ quota: 'day', retry: secondsToUtcMidnight(now), reason: 'he budget' }, 503);

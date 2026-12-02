@@ -7,6 +7,8 @@
 import { displayNames } from './names';
 
 export type NarrationLang = 'ru' | 'en' | 'de';
+/** a narration's language: also `he` — the Hebrew verses of a passage of the day (src/core/tanakhNarration.ts) */
+export type SpokenLang = NarrationLang | 'he';
 
 /** a new version records everything anew (the way the text is put together changed) */
 export const NARRATION_VERSION = 1;
@@ -20,12 +22,19 @@ export interface NarrationPart {
   /** the chapter (0-based) — the page scrolls to `#riddle-<ri + 1>`; absent for the title and the end */
   ri?: number;
   text: string;
+  /**
+   * What the part reads, in order, for the word that is heard to be lit on the page: `n` words of the text in a row
+   * (as `text` splits by spaces), and `k` — the element of the page they are read from (no `k` — a heading, nothing lit).
+   * `o`, `t` — a paragraph split between parts: this piece starts at word `o` of the element's `t` spoken words.
+   * Not part of the address: the hash is of the text alone.
+   */
+  seg?: { k?: string; n: number; o?: number; t?: number }[];
 }
 
 export interface Narration {
   v: number;
   /** the language it is read in, when not the page's (an untranslated passage of the day — English) */
-  lang?: NarrationLang;
+  lang?: SpokenLang;
   parts: NarrationPart[];
 }
 

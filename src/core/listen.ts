@@ -54,6 +54,14 @@ const wait = (ms: number, signal?: AbortSignal) =>
  * Gemini or ours is waited out here, up to three times, so the listener sees only «preparing»; the daily limit comes
  * back as `ListenError('quota', <reset time>)` (assistant/src/tts.ts sends Retry-After).
  */
+/** the recording behind each object URL of a part (freed with the URL — `forgetPart`) */
+const blobs = new Map<string, Blob>();
+export const partBlob = (url: string) => blobs.get(url);
+export const forgetPart = (url: string) => {
+  blobs.delete(url);
+  URL.revokeObjectURL(url);
+};
+
 export async function fetchPart(lang: string, slug: string, h: string, signal?: AbortSignal): Promise<string> {
   for (let attempt = 0; ; attempt++) {
     let r: Response;
@@ -67,7 +75,13 @@ export async function fetchPart(lang: string, slug: string, h: string, signal?: 
       }
       throw new ListenError('error');
     }
-    if (r.ok) return URL.createObjectURL(await r.blob());
+    if (r.ok) {
+      const blob = await r.blob();
+      const url = URL.createObjectURL(blob);
+      // the sound itself, for the light of the heard word (src/core/listenFollow.ts): the site's CSP lets no fetch of a blob:
+      blobs.set(url, blob);
+      return url;
+    }
     const why = r.status === 503 || r.status === 429 ? await r.text().catch(() => '') : '';
     const after = Number(r.headers.get('Retry-After')) || 0;
     if (why === 'quota') throw new ListenError('quota', after ? new Date(Date.now() + after * 1000) : undefined);

@@ -1,6 +1,6 @@
 import { ListenBar } from './ListenBar';
 import { AddCourse } from './AddCourse';
-import { tanakhLang, tanakhNarration, tanakhSlug } from '../core/tanakhNarration';
+import { readKey, tanakhLang, tanakhNarration, tanakhSlug } from '../core/tanakhNarration';
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { Icon, useDismiss } from './ui';
 import { useI18n, uiLang } from '../i18n';
@@ -230,7 +230,7 @@ const nb = (tr: Tr | null, x?: string) =>
  * translation in that language: Rashi — in English, marked; Metzudat David — in Hebrew, with a note (when only the
  * translation is shown, the Hebrew stands in).
  */
-function Comm({ c, by, he, tr }: { c: Commentary; by: string; he: boolean; tr: Tr | null }) {
+function Comm({ c, by, he, tr, read }: { c: Commentary; by: string; he: boolean; tr: Tr | null; read?: (k: number) => string }) {
   const { t } = useI18n();
   const own = tr ? c[tr] : undefined;
   const en = !own && tr && tr !== 'en' ? c.en : undefined;
@@ -238,7 +238,8 @@ function Comm({ c, by, he, tr }: { c: Commentary; by: string; he: boolean; tr: T
   const pending = !!tr && !own && !en && !!c.he;
   if (!showHe && !own && !en) return null;
   const heP = (x: string, k: number) => <p key={`h${k}`} className="he" lang="he" dir="rtl" dangerouslySetInnerHTML={{ __html: x }} />;
-  const trP = (x: string, k: number) => <p key={`t${k}`} lang={own ? tr! : 'en'} dangerouslySetInnerHTML={{ __html: nb(own ? tr : 'en', x)! }} />;
+  // `data-read` — «Слушать» lights the heard word here (Metzudat David's comments in the translation that is read)
+  const trP = (x: string, k: number) => <p key={`t${k}`} lang={own ? tr! : 'en'} data-read={own && read ? read(k) : undefined} dangerouslySetInnerHTML={{ __html: nb(own ? tr : 'en', x)! }} />;
   const trs = own ?? en;
   // side by side: comment by comment in rows — the translation on the left, the Hebrew on the right
   const pairs = showHe && trs;
@@ -341,18 +342,18 @@ function Verses({ verses, he, tr, md, rashi, parse, atlas, keys, living, notes }
                 />
               )}
               {he && (
-                <p className="tk-he he" lang="he" dir="rtl">
+                <p className="tk-he he" lang="he" dir="rtl" data-read={notes ? readKey(v, 'he') : undefined}>
                   {parse ? <HeVerse text={v.he} parse={parse[`${v.b} ${v.c}:${v.v}`]} atlas={atlas?.[`${v.b} ${v.c}:${v.v}`]} beacon={beacon} marks={marks} /> : v.he}
                 </p>
               )}
               {text && (
-                <p className="tk-en" lang={tr!}>
+                <p className="tk-en" lang={tr!} data-read={notes ? readKey(v, 't') : undefined}>
                   {text}
                   {tr === 'en' && v.enFrom && <small className="fn"> ({v.enFrom})</small>}
                 </p>
               )}
               {vref && <VerseNoteBox key={`${key}-${editing === key}`} vref={vref} entry={store[key]} editing={editing === key} onDone={(edit) => setEditing(edit ? key : null)} />}
-              {md && v.md && <Comm c={v.md} by={t('tanakh.md')} he={he} tr={tr} />}
+              {md && v.md && <Comm c={v.md} by={t('tanakh.md')} he={he} tr={tr} read={notes ? (k) => readKey(v, `md${k}`) : undefined} />}
               {rashi && v.rashi && <Comm c={v.rashi} by={t('tanakh.rashi')} he={he} tr={tr} />}
             </section>
           </Fragment>
@@ -478,6 +479,20 @@ export function TanakhPage({ section, date }: { section: Section; date?: string 
     setModeState(m);
     try {
       localStorage.setItem('niflaot:tanakh-mode', m);
+    } catch {}
+  };
+  // «Слушать»: the translation with Metzudat David, or the Hebrew verses (owner, 02.12.2026); remembered on the device
+  const [listenLang, setListenLangState] = useState<'tr' | 'he'>(() => {
+    try {
+      return localStorage.getItem('niflaot:listen-lang') === 'he' ? 'he' : 'tr';
+    } catch {
+      return 'tr';
+    }
+  });
+  const setListenLang = (l: 'tr' | 'he') => {
+    setListenLangState(l);
+    try {
+      localStorage.setItem('niflaot:listen-lang', l);
     } catch {}
   };
   const [printBoth, setPrintBoth] = usePrintBoth();
@@ -667,14 +682,25 @@ export function TanakhPage({ section, date }: { section: Section; date?: string 
           {missing && <p className="tk-note">{t(want === 'de' ? 'tanakh.deMissing' : 'tanakh.ruMissing')}</p>}
           {/* «Слушать»: the translation and Metzudat David read aloud (src/core/tanakhNarration.ts) */}
           {sec && content && (
-            <ListenBar
-              key={`${section}-${day.date}-${locale}`}
-              slug={tanakhSlug(section, day.date)}
-              lang={tanakhLang(content, locale)}
-              title={title}
-              passage
-              load={() => tanakhNarration(content, section, tanakhLang(content, locale))}
-            />
+            <>
+              {/* what is read: the translation with Metzudat David, or the Hebrew verses (owner, 02.12.2026) */}
+              <div className="listen-lang no-print" role="group" aria-label={t('listen.langLabel')}>
+                {(['tr', 'he'] as const).map((l) => (
+                  <button key={l} type="button" className={listenLang === l ? 'on' : ''} aria-pressed={listenLang === l} onClick={() => setListenLang(l)}>
+                    {l === 'he' ? <span lang="he">עברית</span> : t('listen.langTr')}
+                  </button>
+                ))}
+              </div>
+              <ListenBar
+                key={`${section}-${day.date}-${locale}-${listenLang}`}
+                slug={tanakhSlug(section, day.date)}
+                lang={listenLang === 'he' ? 'he' : tanakhLang(content, locale)}
+                title={title}
+                passage
+                follow
+                load={() => tanakhNarration(content, section, listenLang === 'he' ? 'he' : tanakhLang(content, locale))}
+              />
+            </>
           )}
 
           {content === undefined ? (
