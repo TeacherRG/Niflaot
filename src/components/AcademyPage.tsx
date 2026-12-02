@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useI18n } from '../i18n';
-import { Slogan } from './Slogan';
 import { koeletProgress } from '../core/koelet';
 import type { MessageKey } from '../i18n/locales/ru';
 import { TopBar } from './TopBar';
+import { AcademyReport, useMonthName } from './AcademyReport';
+import { useHabit } from '../core/habit';
+import { isMonth, monthOf, monthReport, shiftMonth } from '../core/studyReport';
 import { Colophon } from './Colophon';
 import { LESSONS } from '../lessons';
 import { TEACHERS, type TeacherId } from '../lessons/teachers';
@@ -15,7 +17,7 @@ import { useCourses } from '../core/courses';
 import { isAdmin } from '../admin/github';
 import { readQuizStore, quizReady } from '../core/quiz';
 import { readDoneStore } from '../core/tanakhDone';
-import { readWordStore, wordsCertificates } from '../core/words';
+import { WORDS_ALL, readWordStore, wordsCertificates } from '../core/words';
 import { readStars, torahWords, torahWordsCertificates } from '../core/torahWords';
 import { HEMSHECH, allPassages, hsCertificates, hsIsDone, passageDate, readHsDone, todayIndex } from '../core/hemshech';
 import { NIFLAOT_LOGO, PRINT_PARTNERS } from '../core/partners';
@@ -647,11 +649,15 @@ function CertificateView({ c, p, sample }: { c: Certificate; p: Progress; sample
  * and of the Prophets and Writings («Вопросы к отрывку» of every day the book is read), with the progress on this device;
  * `#/academy/<id>` — an earned certificate to print (`?sample` — a sample of one not earned yet).
  */
-export function AcademyPage({ id, sample }: { id?: string; sample?: boolean }) {
+export function AcademyPage({ id, variant, sample }: { id?: string; variant?: string; sample?: boolean }) {
   const { t, locale } = useI18n();
   const lang = langOf(locale);
   const mode = useMode();
-  const plan = readingPlan(useCourses(mode));
+  const choice = useCourses(mode);
+  const plan = readingPlan(choice);
+  const reportInput = useMemo(() => ({ courses: choice.c, planDays: plan.days, planId: plan.id }), [choice, plan]);
+  const monthName = useMonthName();
+  const habit = useHabit();
   const { token } = useAccount();
   const { torah, tanakh, tracker, hemshech, hsTracker, words, torahWords: twCerts, nigun } = useCertificates();
   const adults = mode === 'adults';
@@ -809,60 +815,341 @@ export function AcademyPage({ id, sample }: { id?: string; sample?: boolean }) {
       </>
     );
 
+  // the student's dashboard, as on Coursera / Udemy (owner, 02.12.2026): «Мои курсы» · «Отчёт по дням» · «Сертификаты»;
+  // a course card opens its certificates — `#/academy/f/<faculty>`
+  const tab: 'courses' | 'report' | 'certs' | 'faculty' =
+    id === 'report' ? 'report' : id === 'certs' ? 'certs' : id === 'f' && facs.includes(variant as FacultyId) ? 'faculty' : 'courses';
+  const thisMonth = monthOf(localToday());
+  const month = tab === 'report' && isMonth(variant) && variant <= thisMonth ? variant : thisMonth;
+  const lastMonth = shiftMonth(thisMonth, -1);
+  const lastReport = monthReport(lastMonth, reportInput);
+  const nowReport = monthReport(thisMonth, reportInput);
+  const all = [...torah, ...tanakh, ...hemshech, ...(adults ? words : twCerts), ...nigun];
+  const earnedAll = all.filter((c) => c.progress.earned);
+  const near = all
+    .filter((c) => !c.progress.earned && c.progress.max > 0)
+    .map((c) => ({ c, v: pct(c.progress) }))
+    .sort((a, b) => b.v - a.v)
+    .slice(0, 6);
+  const facultyOf = (c: Certificate): FacultyId =>
+    c.kind === 'torah'
+      ? c.teacher === 'rebbe'
+        ? 'rebbe'
+        : 'gematria'
+      : c.kind === 'tanakh'
+        ? 'tanakh'
+        : c.kind === 'hemshech'
+          ? 'hemshech'
+          : c.kind === 'nigun'
+            ? 'nigun'
+            : 'lashon';
+  // the progress of a course for its card: [done, total, unit, where to continue]
+  const courseOf = (f: FacultyId): { done: number; total: number; unit: MessageKey; href: string } => {
+    const torahOfT = (teacher: TeacherId) => {
+      const cs = torah.filter((c) => c.teacher === teacher);
+      const done = cs.reduce((a, c) => a + (adults ? (c.progress.read?.done ?? 0) : c.progress.done), 0);
+      const total = cs.reduce((a, c) => a + (adults ? (c.progress.read?.parts ?? 0) : c.progress.parts), 0);
+      const next = cs.find((c) => !c.progress.earned) ?? cs[0];
+      return {
+        done,
+        total,
+        unit: 'academy.u.lessons' as MessageKey,
+        href: next ? (adults ? next.readHref : next.href) : '#/',
+      };
+    };
+    switch (f) {
+      case 'tanakh': {
+        const miss = tracker.map((r) => r.missed && { s: r.section, d: r.missed }).find(Boolean);
+        return {
+          done: tracker.reduce((a, r) => a + r.read, 0),
+          total: tracker.reduce((a, r) => a + r.total, 0),
+          unit: 'academy.u.passages',
+          href: miss ? `#/${miss.s}/${miss.d}` : '#/neviim',
+        };
+      }
+      case 'hemshech':
+        return {
+          done: hsTracker.read,
+          total: hsTracker.total,
+          unit: 'academy.u.passages',
+          href: hsTracker.missed ? `#/hemshech/${hsTracker.missed.id}` : '#/hemshech',
+        };
+      case 'lashon': {
+        if (adults) {
+          const last = words[words.length - 1];
+          return {
+            done: last?.progress.got ?? 0,
+            total: last?.progress.max ?? WORDS_ALL,
+            unit: 'academy.u.words',
+            href: '#/lashon',
+          };
+        }
+        return {
+          done: twCerts.filter((c) => c.progress.earned).length,
+          total: twCerts.length,
+          unit: 'academy.u.certs',
+          href: '#/torah-words',
+        };
+      }
+      case 'gematria':
+        return torahOfT('baal-haturim');
+      case 'rebbe':
+        return torahOfT('rebbe');
+      case 'nigun':
+        return {
+          done: nigun.filter((c) => c.progress.earned).length,
+          total: nigun.length,
+          unit: 'academy.u.certs',
+          href: '#/nigun',
+        };
+      case 'koelet': {
+        const k = koeletProgress();
+        return {
+          done: k.done,
+          total: k.total,
+          unit: 'academy.u.worlds',
+          href: '#/koelet',
+        };
+      }
+    }
+  };
+
   return (
     <>
       <TopBar title={t('academy.title')} />
-      <div className="wrap ac">
-        <header className="tk-head">
-          <p className="tk-kicker">🎓 {t('cert.academy')}</p>
-          <h1>{t(adults ? 'academy.h1Adults' : 'academy.h1Kids')}</h1>
-          <p className="ac-tag">
-            <Slogan />
-          </p>
-          <p className="ac-lead">{t(adults ? 'academy.leadAdults' : 'academy.lead', { pass: PASS_PCT })}</p>
+      <div className="wrap ac my">
+        <header className="my-head">
+          <p className="tk-kicker">🎓 {t(adults ? 'academy.h1Adults' : 'academy.h1Kids')}</p>
+          <h1>{t('academy.my')}</h1>
+          <ul className="my-stats">
+            <li>
+              <b>🔥 {habit.streak}</b>
+              <span>{t('academy.stat.streak')}</span>
+            </li>
+            <li>
+              <b>{habit.total}</b>
+              <span>{t('academy.stat.days')}</span>
+            </li>
+            <li>
+              <b>
+                {nowReport.studied}
+                <small>/{nowReport.learnDays}</small>
+              </b>
+              <span>{t('academy.stat.month')}</span>
+            </li>
+            <li>
+              <b>🎓 {earnedAll.length + earned.koelet}</b>
+              <span>{t('academy.stat.certs')}</span>
+            </li>
+          </ul>
           {!token && <p className="tk-note">{t('academy.guest')}</p>}
         </header>
 
-        {/* the faculties of the mode at a glance: a tap scrolls to the faculty */}
-        <nav className={`ac-facs${adults ? '' : ' kids'}`} aria-label={t('academy.facs')}>
-          {facs.map((f) => (
-            <button
-              key={f}
-              type="button"
-              className={`ac-fac-tile t-${FACULTY[f].color}`}
-              onClick={() => document.getElementById(`fac-${f}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-            >
-              <span className="ac-fac-he he" lang="he">
-                {FACULTY[f].he}
-              </span>
-              <b>{t(`academy.fac.${f}`)}</b>
-              <small>{t(`academy.fac.${f}.sub`)}</small>
-              <span className="ac-fac-n">
-                {t('academy.facEarned', { n: earned[f], total: total[f] })}
-              </span>
-            </button>
+        <nav className="my-tabs" aria-label={t('academy.my')}>
+          {(
+            [
+              ['courses', '#/academy', 'academy.tab.courses'],
+              ['report', '#/academy/report', 'academy.tab.report'],
+              ['certs', '#/academy/certs', 'academy.tab.certs'],
+            ] as const
+          ).map(([k, href, key]) => (
+            <a key={k} href={href} className={tab === k || (k === 'courses' && tab === 'faculty') ? 'on' : ''} aria-current={tab === k ? 'page' : undefined}>
+              {t(key)}
+            </a>
           ))}
         </nav>
 
-        {facs.map((f) => (
-          <section key={f} id={`fac-${f}`} className="ac-fac">
-            <h2 className="ac-h2">
-              {t(`academy.fac.${f}`)} <span className="he" lang="he">{FACULTY[f].he}</span>
-            </h2>
-            <p className="ac-fac-sub">{t(`academy.fac.${f}.sub`)}</p>
-            <p className="ac-note">{t(`academy.fac.${f}.${adults ? 'a' : 'k'}`, { pass: PASS_PCT })}</p>
-            {faculty(f)}
-            {LINKS[f][adults ? 'a' : 'k'].length > 0 && (
-              <p className="ac-fac-links">
-                {LINKS[f][adults ? 'a' : 'k'].map(([href, key]) => (
-                  <a key={href} href={href}>
-                    {t(key)} →
-                  </a>
-                ))}
-              </p>
+        {tab === 'courses' && (
+          <>
+            {/* the monthly report: in the first ten days of a month — «the report for last month is ready» */}
+            {Number(localToday().slice(8)) <= 10 && lastReport.learnDays > 0 && (
+              <a className="my-ready" href={`#/academy/report/${lastMonth}`}>
+                <span>
+                  📅{' '}
+                  {t('academy.monthReady', {
+                    month: monthName(lastMonth),
+                    n: lastReport.studied,
+                    total: lastReport.learnDays,
+                  })}
+                </span>
+                <b>{t('academy.monthOpen')} →</b>
+              </a>
             )}
-          </section>
-        ))}
+            <ul className="my-courses">
+              {facs.map((f) => {
+                const c = courseOf(f);
+                const v = c.total ? Math.round((100 * c.done) / c.total) : 0;
+                return (
+                  <li key={f} className={`my-course t-${FACULTY[f].color}`}>
+                    <a className="my-course-top" href={`#/academy/f/${f}`}>
+                      <span className="ac-fac-he he" lang="he">
+                        {FACULTY[f].he}
+                      </span>
+                      <b>{t(`academy.fac.${f}`)}</b>
+                      <small>{t(`academy.fac.${f}.sub`)}</small>
+                    </a>
+                    <div className="my-course-p">
+                      <span className="ac-bar" role="img" aria-label={`${v}%`}>
+                        <span style={{ width: `${c.done && !v ? 1 : v}%` }} />
+                      </span>
+                      <span className="my-pct">{v}%</span>
+                    </div>
+                    <p className="ac-meta">
+                      {t(c.unit, { done: c.done, total: c.total })} ·{' '}
+                      {t('academy.facEarned', {
+                        n: earned[f],
+                        total: total[f],
+                      })}
+                    </p>
+                    <div className="my-course-act">
+                      <a className="btn" href={c.href}>
+                        {t(c.done ? 'academy.continue' : 'academy.start')}
+                      </a>
+                      <a className="my-more" href={`#/academy/f/${f}`}>
+                        {t('academy.details')} →
+                      </a>
+                    </div>
+                  </li>
+                );
+              })}
+              {(['rambam', 'tanya'] as const)
+                .filter((c) => choice.c.includes(c))
+                .map((c) => {
+                  const x = nowReport.perCourse[c] ?? { done: 0, total: 0 };
+                  const v = x.total ? Math.round((100 * x.done) / x.total) : 0;
+                  return (
+                    <li key={c} className="my-course t-green">
+                      <a className="my-course-top" href={`#/${c}`}>
+                        <span className="ac-fac-he he" lang="he">
+                          {c === 'rambam' ? 'משנה תורה' : 'תניא'}
+                        </span>
+                        <b>{t(`courses.${c}`)}</b>
+                        <small>{t(`academy.daily.${c}`)}</small>
+                      </a>
+                      <div className="my-course-p">
+                        <span className="ac-bar" role="img" aria-label={`${v}%`}>
+                          <span style={{ width: `${v}%` }} />
+                        </span>
+                        <span className="my-pct">{v}%</span>
+                      </div>
+                      <p className="ac-meta">{t('academy.u.month', { done: x.done, total: x.total })}</p>
+                      <div className="my-course-act">
+                        <a className="btn" href={`#/${c}`}>
+                          {t('academy.continue')}
+                        </a>
+                        <a className="my-more" href="#/academy/report">
+                          {t('academy.tab.report')} →
+                        </a>
+                      </div>
+                    </li>
+                  );
+                })}
+            </ul>
+            <p className="ac-note">
+              <a href="#/account">{t('academy.changeCourses')} →</a>
+            </p>
+          </>
+        )}
+
+        {tab === 'report' && <AcademyReport key={month} month={month} input={reportInput} />}
+
+        {tab === 'certs' && (
+          <>
+            <p className="ac-lead">
+              {t(adults ? 'academy.leadAdults' : 'academy.lead', {
+                pass: PASS_PCT,
+              })}
+            </p>
+            <h2 className="ac-h2">{t('academy.certsEarned')}</h2>
+            {earnedAll.length || earned.koelet ? (
+              <ul className="my-earned">
+                {earnedAll.map((c) => (
+                  <li key={c.id}>
+                    <a href={`#/academy/${c.id}`}>
+                      <span aria-hidden="true">🎓</span>
+                      <b>{certTitle(c, t)}</b>
+                      <small>{c.book.name[lang]}</small>
+                    </a>
+                  </li>
+                ))}
+                {earned.koelet > 0 && (
+                  <li>
+                    <a href="#/koelet">
+                      <span aria-hidden="true">🎓</span>
+                      <b>{t('academy.fac.koelet')}</b>
+                      <small>{t('academy.fac.koelet.sub')}</small>
+                    </a>
+                  </li>
+                )}
+              </ul>
+            ) : (
+              <p className="ac-note">{t('academy.certsNone')}</p>
+            )}
+            {near.length > 0 && (
+              <>
+                <h2 className="ac-h2">{t('academy.certsNear')}</h2>
+                <ul className="my-near">
+                  {near.map(({ c, v }) => (
+                    <li key={c.id}>
+                      <a href={`#/academy/f/${facultyOf(c)}`}>
+                        <b>{certTitle(c, t)}</b>
+                        <small>{c.book.name[lang]}</small>
+                        <span className="ac-bar" aria-hidden="true">
+                          <span style={{ width: `${v}%` }} />
+                        </span>
+                        <span className="my-pct">{v}%</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            <h2 className="ac-h2">{t('academy.facs')}</h2>
+            <p className="ac-fac-links">
+              {facs.map((f) => (
+                <a key={f} href={`#/academy/f/${f}`}>
+                  {t(`academy.fac.${f}`)} · {t('academy.facEarned', { n: earned[f], total: total[f] })}
+                </a>
+              ))}
+            </p>
+          </>
+        )}
+
+        {tab === 'faculty' &&
+          (() => {
+            const f = variant as FacultyId;
+            return (
+              <section className={`ac-fac t-${FACULTY[f].color}`}>
+                <p>
+                  <a className="my-back" href="#/academy">
+                    {t('academy.back')}
+                  </a>
+                </p>
+                <h2 className="ac-h2">
+                  {t(`academy.fac.${f}`)}{' '}
+                  <span className="he" lang="he">
+                    {FACULTY[f].he}
+                  </span>
+                </h2>
+                <p className="ac-fac-sub">{t(`academy.fac.${f}.sub`)}</p>
+                <p className="ac-note">
+                  {t(`academy.fac.${f}.${adults ? 'a' : 'k'}`, {
+                    pass: PASS_PCT,
+                  })}
+                </p>
+                {faculty(f)}
+                {LINKS[f][adults ? 'a' : 'k'].length > 0 && (
+                  <p className="ac-fac-links">
+                    {LINKS[f][adults ? 'a' : 'k'].map(([href, key]) => (
+                      <a key={href} href={href}>
+                        {t(key)} →
+                      </a>
+                    ))}
+                  </p>
+                )}
+              </section>
+            );
+          })()}
       </div>
       <Colophon />
     </>

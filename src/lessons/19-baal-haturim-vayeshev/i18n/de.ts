@@ -307,7 +307,7 @@ const de: LessonText = {
     items: [
       {
         title: 'Das ist Chewron',
-        caption: 'Ein Zelt zwischen Hügeln',
+        caption: 'Ein Haus zwischen den Hügeln von Chewron',
         verse: '„in dem Land, wo sein Vater gewohnt hatte“',
         quote: '„Wo sein Vater gewohnt hatte“ — in Gematria „das ist Chewron“.',
         explain:
@@ -316,7 +316,7 @@ const de: LessonText = {
       },
       {
         title: 'Böses Gerede',
-        caption: 'Zwei flüstern hinter einem Rücken',
+        caption: 'Josef erzählt es dem Vater, die Brüder hören',
         verse: '„und Josef brachte Schlechtes über sie“',
         quote: '„Ihr böses Gerede“ — in Gematria „Tod“: Böse Rede tötet drei.',
         explain:
@@ -325,7 +325,7 @@ const de: LessonText = {
       },
       {
         title: 'Ein Junge',
-        caption: 'Ein junger Hirte mit Stab',
+        caption: 'Ein Junge mit Stab unter seinen Hirtenbrüdern',
         verse: '„und er war ein Junge bei den Söhnen von Bilha“',
         quote: '„Ein Junge“ — in Gematria „ein Dummkopf“: „Wer üble Nachrede verbreitet, ist ein Tor.“',
         explain:
@@ -334,7 +334,7 @@ const de: LessonText = {
       },
       {
         title: 'Ein Zögling der Tora',
-        caption: 'Vater und Sohn über einem Buch',
+        caption: 'Ein Vater lernt mit dem Sohn über einer Rolle',
         verse: '„denn er war ihm ein Sohn des Alters“',
         quote: '„Er war ihm ein Sohn des Alters“ — die Endbuchstaben ergeben „amon“: Er gab ihm die Geheimnisse der Tora weiter.',
         explain:
@@ -343,7 +343,7 @@ const de: LessonText = {
       },
       {
         title: 'Ein Geheimnis',
-        caption: 'Ein verschlossenes Kästchen mit Schlüssel',
+        caption: 'Vater und Sohn über einer Rolle, eine Krone',
         verse: '„und Jisrael liebte Josef mehr als alle seine Söhne“',
         quote: '„Alter“ — in Gematria „Geheimnis“: Er gab ihm die Geheimnisse der Tora weiter.',
         explain:
@@ -352,7 +352,7 @@ const de: LessonText = {
       },
       {
         title: 'Das Ende des Exils',
-        caption: 'Ein gestreiftes Hemd',
+        caption: 'Ein gestreiftes Hemd am Haken',
         verse: '„und er machte ihm ein buntes Hemd“',
         quote: '„Passim“ — in Gematria „das Ende“: ein Hinweis, dass ihm das Ende des Exils offenbart wird.',
         explain:
@@ -361,7 +361,7 @@ const de: LessonText = {
       },
       {
         title: 'Der Buchstabe Taw',
-        caption: 'Zwei Brüder Rücken an Rücken',
+        caption: 'Die Brüder schauen Josef finster an',
         verse: '„und sie konnten nicht friedlich mit ihm reden“',
         quote: '„Friedlich“ ohne ו ergibt 400: deshalb — 400 Jahre Knechtschaft.',
         explain:
@@ -370,7 +370,7 @@ const de: LessonText = {
       },
       {
         title: 'Aus dem Tal von Chewron',
-        caption: 'Ein Vater verabschiedet seinen Sohn',
+        caption: 'Ein Junge mit Bündel zieht aus dem Tal',
         verse: '„und er schickte ihn aus dem Tal von Chewron“',
         quote: '„Tal“ — in Gematria „radu“: Sie wurden 210 Jahre versklavt.',
         explain:
@@ -379,7 +379,7 @@ const de: LessonText = {
       },
       {
         title: 'Die Nachkommen Awrahams',
-        caption: 'Sterne über einem Weg',
+        caption: 'Eine Frau am Brunnen an der Wegkreuzung',
         verse: '„und sie setzte sich an den Eingang von Enajim, der am Weg nach Timna liegt“',
         quote: '„Am Eingang von Enajim, der“ — die Endbuchstaben ergeben „ramach“, die Zahl von „Awraham“.',
         explain:
@@ -388,7 +388,7 @@ const de: LessonText = {
       },
       {
         title: 'Das Siegel',
-        caption: 'Siegel, Schnur und Stab',
+        caption: 'Eine Hand reicht ein Siegel an einer Schnur',
         verse: '„erkenne doch, wem das Siegel gehört“',
         quote: '„Erkenne doch, wem das Siegel gehört“ — die Endbuchstaben ergeben „fürchte“: Fürchte G-tt und gib es zu.',
         explain:
@@ -397,7 +397,7 @@ const de: LessonText = {
       },
       {
         title: 'König David',
-        caption: 'Krone und Harfe',
+        caption: 'Eine Mutter mit einem Neugeborenen',
         verse: '„wie bist du durchgebrochen! — auf dir ist der Durchbruch“',
         quote: '„Perez“ ergibt im Atbasch 14 — das ist die Gematria von „David“.',
         explain:
@@ -406,7 +406,7 @@ const de: LessonText = {
       },
       {
         title: 'Siebzig Sprachen',
-        caption: 'Eine Rolle mit vielen Buchstaben',
+        caption: 'Lehrer und Schüler, ringsum Schriftrollen',
         verse: '„und alles, was er hatte, gab er in seine Hand“',
         quote: '„Und alles, was er hatte, gab er in seine Hand“ — die Endbuchstaben ergeben „seine Sprache“.',
         explain:
