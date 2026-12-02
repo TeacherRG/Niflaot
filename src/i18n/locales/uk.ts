@@ -951,6 +951,8 @@ const uk: Partial<Messages> = {
   'read.chapter': 'Розділ {n} з {total}',
   'listen.btn': 'Слухати урок',
   'listen.btnPassage': 'Слухати уривок',
+  'listen.langLabel': "Що читати вголос",
+  'listen.langTr': "Переклад",
   'listen.play': 'Слухати',
   'listen.pause': 'Пауза',
   'listen.prev': 'Попередня частина',

@@ -1,0 +1,89 @@
+/**
+ * «Слушать» с подсветкой слова (src/core/listenFollow.ts) и чтение стихов на иврите (src/core/tanakhNarration.ts):
+ * у каждой части каждого дня цикла сегменты покрывают её текст слово в слово; Имена в иврите — как при учёбе;
+ * слова раскладываются по паузам записи.
+ */
+import { readFileSync, readdirSync } from 'node:fs';
+import { heSpoken, heWord, tanakhLang, tanakhNarration, type SpokenDay } from '../src/core/tanakhNarration';
+import { pausesOf, wordAt, wordStarts } from '../src/core/listenFollow';
+import { partHash } from '../src/core/speech';
+
+let failed = 0;
+const fail = (m: string) => {
+  failed++;
+  if (failed < 30) console.error('✗', m);
+};
+
+// 1. the Names in Hebrew, as said when learning
+const SAMPLES: [string, string][] = [
+  ['יְהוָה', 'הַשֵּׁם'],
+  ['לַיהוָה', 'לַהַשֵּׁם'],
+  ['וַיהוָה', 'וַהַשֵּׁם'],
+  ['יֱהֹוִה', 'אֱלֹקִים'],
+  ['אֱלֹהִים', 'אֱלֹקִים'],
+  ['וֵאלֹהֵינוּ', 'וֵאלֹקֵינוּ'],
+  ['אֱלוֹהַּ', 'אֱלוֹקַּ'],
+  ['יָהּ', 'קָהּ'],
+  ['הַלְלוּיָהּ', 'הַלְלוּקָהּ'],
+  ['שַׁדַּי', 'שַׁקַּי'],
+  ['אֲדֹנָי', 'אֲדוֹשֵׁם'],
+  // not Names: «these», «my field», «my lord»
+  ['אֵלֶּה', 'אֵלֶּה'],
+  ['שָׂדַי', 'שָׂדַי'],
+  ['אֲדֹנִי', 'אֲדֹנִי'],
+  ['אֵלֶיהָ', 'אֵלֶיהָ'],
+];
+for (const [w, want] of SAMPLES) {
+  const got = heWord(w, false).w;
+  if (got !== want) fail(`heWord(${w}) = ${got}, want ${want}`);
+}
+if (heSpoken('יְהוָה צְבָאוֹת') !== 'הַשֵּׁם צְבָקוֹת') fail(`צבאות after the Name: ${heSpoken('יְהוָה צְבָאוֹת')}`);
+if (heSpoken('שָׂרֵי צְבָאוֹת') !== 'שָׂרֵי צְבָאוֹת') fail('צבאות of an army is not a Name');
+
+// 2. every part of every day: the segments cover the text word for word; the Hebrew has no Name left
+const days = readdirSync('public/tanakh').filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f));
+let parts = 0;
+for (const f of days) {
+  const day = JSON.parse(readFileSync(`public/tanakh/${f}`, 'utf8')) as SpokenDay;
+  for (const section of ['neviim', 'ketuvim'] as const) {
+    for (const lang of ['ru', 'en', 'de', 'he'] as const) {
+      const l = lang === 'he' ? 'he' : tanakhLang(day, lang);
+      if (l !== lang) continue;
+      const n = await tanakhNarration(day, section, l);
+      for (const p of n?.parts ?? []) {
+        parts++;
+        const words = p.text.split(/\s+/).filter(Boolean).length;
+        const seg = (p.seg ?? []).reduce((a, s) => a + s.n, 0);
+        if (words !== seg) fail(`${f} ${section} ${lang}: «${p.label}» — ${words} words, segments ${seg}`);
+        if (lang === 'he')
+          // split first: the maqaf (U+05BE) is in the range of the marks
+          for (const w of p.text.split(/[\s־]+/).map((x) => x.replace(/[\u0591-\u05C7[\]().]/g, '')))
+            if (/יהוה|^[ובכלמה]{0,2}אלהי|^[ובכלמה]{0,2}אלהים$/.test(w)) fail(`${f} ${section}: a Name is said as written — ${w}`);
+      }
+    }
+  }
+}
+// the address of a part is its text alone: the Russian recordings made before stay theirs
+const d0 = JSON.parse(readFileSync(`public/tanakh/${days[0]}`, 'utf8')) as SpokenDay;
+const n0 = await tanakhNarration(d0, 'neviim', 'en');
+if (n0 && n0.parts[0].h !== (await partHash('en', n0.parts[0].text))) fail('the address of a part');
+
+// 3. the words between the pauses: a second of silence in the middle — the word after it starts after it
+const rate = 24000;
+const pcm = new Int16Array(rate * 5);
+for (let i = 0; i < pcm.length; i++) pcm[i] = i > rate * 2 && i < rate * 3 ? 0 : Math.round(8000 * Math.sin(i / 7));
+const { d, pauses } = pausesOf(pcm, rate);
+if (pauses.length !== 1 || Math.abs(pauses[0][0] - 2) > 0.05 || Math.abs(pauses[0][1] - 3) > 0.05) fail(`pauses ${JSON.stringify(pauses)}`);
+// two words of one length: the first fills the speech before the pause, the second starts when the pause ends
+const starts = wordStarts(['раз', 'два'], d, pauses);
+if (starts[0] > 0.05 || Math.abs(starts[1] - 3) > 0.06) fail(`word starts ${starts.map((x) => x.toFixed(2))}`);
+const part = { h: '', label: '', text: 'Глава один. Стих стих', seg: [{ n: 2 }, { k: 'x|t', n: 2 }] };
+const at = wordAt(part, { starts: [0, 1, 2, 3] }, 2.5);
+if (!at || at.k !== 'x|t' || at.j !== 0 || at.n !== 2) fail(`wordAt ${JSON.stringify(at)}`);
+if (wordAt(part, { starts: [0, 1, 2, 3] }, 0.5) !== null) fail('a heading lights nothing');
+
+if (failed) {
+  console.error(`✗ «Слушать» с подсветкой: ${failed} problems`);
+  process.exit(1);
+}
+console.log(`✓ «Слушать» с подсветкой: ${parts} parts of ${days.length} days (ru, en, de, he) — the segments cover the text; the Names in Hebrew; the words between the pauses`);

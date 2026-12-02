@@ -4,6 +4,7 @@ import { uiLang } from '../i18n/uiLang';
 import { fetchPart, ListenError, loadNarration, silence } from '../core/listen';
 import { ASSISTANT_URL } from '../core/assistant';
 import type { Narration } from '../core/speech';
+import { lightWord, partTimes, wordAt, type PartTimes } from '../core/listenFollow';
 
 const SPEEDS = [1, 1.25, 1.5, 0.85];
 
@@ -23,6 +24,7 @@ export function ListenBar({
   title,
   load,
   passage,
+  follow,
 }: {
   slug: string;
   lang: string;
@@ -30,6 +32,8 @@ export function ListenBar({
   load?: () => Promise<Narration | null>;
   /** a passage of the day, not a lesson: the button's words */
   passage?: boolean;
+  /** light the word that is heard (the parts say which elements they read — `seg`; src/core/listenFollow.ts) */
+  follow?: boolean;
 }) {
   const { t, ui } = useI18n();
   const [nar, setNar] = useState<Narration | null>(null);
@@ -44,6 +48,9 @@ export function ListenBar({
   const abort = useRef<AbortController | null>(null);
   const loader = useRef(load);
   loader.current = load;
+  // the words' starts of each part (found in its recording) and the part playing now — for the light
+  const times = useRef(new Map<number, PartTimes | null>());
+  const playing = useRef(0);
 
   useEffect(() => {
     let live = true;
@@ -67,9 +74,36 @@ export function ListenBar({
       setAt(0);
       urls.current.forEach((p) => p.then(URL.revokeObjectURL, () => {}));
       urls.current.clear();
+      times.current.clear();
+      lightWord(null);
     },
     [lang, slug],
   );
+
+  // the heard word, frame by frame, while playing; paused — it stays; stopped — gone
+  useEffect(() => {
+    if (!follow || !nar) return;
+    if (status !== 'playing') {
+      if (status !== 'paused' && status !== 'loading') lightWord(null);
+      return;
+    }
+    let frame = 0;
+    let last = '';
+    const tick = () => {
+      const i = playing.current;
+      const tm = times.current.get(i);
+      const a = audio.current;
+      const w = tm && a ? wordAt(nar.parts[i], tm, a.currentTime) : null;
+      const id = w ? `${w.k}#${w.j}` : '';
+      if (id !== last) {
+        last = id;
+        lightWord(w);
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [follow, nar, status]);
 
   if (!nar) return null;
   const parts = nar.parts;
@@ -98,6 +132,11 @@ export function ListenBar({
     try {
       const url = await get(i);
       if (run.current !== me) return;
+      playing.current = i;
+      if (follow && !times.current.has(i)) {
+        times.current.set(i, null);
+        partTimes(parts[i], url).then((tm) => times.current.set(i, tm));
+      }
       a.src = url;
       a.playbackRate = SPEEDS[speed];
       a.onended = () => {
@@ -155,6 +194,7 @@ export function ListenBar({
     run.current++;
     audio.current?.pause();
     setStatus('off');
+    lightWord(null);
   };
   const nextSpeed = () => {
     const k = (speed + 1) % SPEEDS.length;

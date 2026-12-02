@@ -4828,3 +4828,13 @@ html[dir=rtl] .rmw .rmw-tr,html[dir=rtl] .rmw .rmw-tr2{direction:ltr;text-align:
 .rep-notice .ok{color:var(--ok-deep,#1d6b3a)}
 .rep-notice .bad{color:var(--bad-deep,#a3332b)}
 .rep-notice-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+
+/* «Слушать» отрывок дня: что читать — перевод или иврит; слово, которое звучит (src/core/listenFollow.ts) */
+.listen-lang{display:inline-flex;gap:0;margin:14px 0 -6px;border:1px solid var(--line-soft,#ddd6c6);border-radius:999px;overflow:hidden}
+.listen-lang button{border:0;background:transparent;padding:6px 14px;font:inherit;font-size:.9rem;color:var(--ink-soft,#5a5a5a);cursor:pointer;min-height:34px}
+.listen-lang button.on{background:var(--tchelet-deep,#2b4f95);color:#fff}
+.listen-lang button [lang="he"]{font-family:'Frank Ruhl Libre',serif;font-size:1.05rem}
+::highlight(listen-word){background-color:#f7d77a;color:#1a1a1a}
+.listen-now{box-shadow:inset 3px 0 0 var(--gold-deep,#a47c2f)}
+.tk-he.listen-now{box-shadow:inset -3px 0 0 var(--gold-deep,#a47c2f)}
+@media print{.listen-now{box-shadow:none}}
