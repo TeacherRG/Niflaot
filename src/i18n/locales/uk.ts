@@ -465,6 +465,7 @@ const uk: Partial<Messages> = {
   'siddur.note.chazan': "Лише хазан, під час повторення Аміди",
   'siddur.note.fast-chazan': "У піст — лише хазан, під час повторення Аміди",
   'siddur.note.amen': "громада: Амен",
+  'siddur.note.x3': "3 рази",
   'siddur.note.nachem-here': "9 Ава — тут «Нахем» (нижче)",
   'siddur.note.nachem': "У Мінху 9 Ава",
   'siddur.note.havdalah': "На виході Шабату і Йом Тову",

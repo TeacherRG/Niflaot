@@ -463,6 +463,7 @@ const ru = {
   'siddur.note.chazan': "Только хазан, при повторении Амиды",
   'siddur.note.fast-chazan': "В пост — только хазан, при повторении Амиды",
   'siddur.note.amen': "община: Амен",
+  'siddur.note.x3': "3 раза",
   'siddur.note.nachem-here': "9 Ава — здесь «Нахем» (ниже)",
   'siddur.note.nachem': "В Минху 9 Ава",
   'siddur.note.havdalah': "На исходе Шабата и Йом Това",

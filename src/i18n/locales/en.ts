@@ -454,6 +454,7 @@ const en: Messages = {
   'siddur.note.chazan': "Chazzan only, in the repetition",
   'siddur.note.fast-chazan': "On a fast day — chazzan only, in the repetition",
   'siddur.note.amen': "congregation: Amen",
+  'siddur.note.x3': "3 times",
   'siddur.note.nachem-here': "On Tishah b’Av — “Nachem” here (below)",
   'siddur.note.nachem': "Mincha of Tishah b’Av",
   'siddur.note.havdalah': "At the end of Shabbat and Yom Tov",

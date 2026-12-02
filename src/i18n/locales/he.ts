@@ -88,6 +88,7 @@ const he: Partial<Messages> = {
   'siddur.note.chazan': "הש״ץ בלבד, בחזרה",
   'siddur.note.fast-chazan': "בתענית ציבור — הש״ץ בלבד, בחזרה",
   'siddur.note.amen': "הציבור: אמן",
+  'siddur.note.x3': "ג׳ פעמים",
   'siddur.note.nachem-here': "בתשעה באב — כאן ״נחם״ (למטה)",
   'siddur.note.nachem': "במנחת תשעה באב",
   'siddur.note.havdalah': "במוצאי שבת ויום טוב",

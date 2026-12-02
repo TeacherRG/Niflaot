@@ -454,6 +454,7 @@ const de: Messages = {
   'siddur.note.chazan': "Nur der Chasan, bei der Wiederholung",
   'siddur.note.fast-chazan': "Am Fasttag — nur der Chasan, bei der Wiederholung",
   'siddur.note.amen': "Gemeinde: Amen",
+  'siddur.note.x3': "3-mal",
   'siddur.note.nachem-here': "Am 9. Aw — hier »Nachem« (unten)",
   'siddur.note.nachem': "Mincha am 9. Aw",
   'siddur.note.havdalah': "Am Ausgang von Schabbat und Jom Tow",
