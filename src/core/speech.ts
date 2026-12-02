@@ -149,6 +149,35 @@ export function dropouts(pcm: Int16Array, rate: number): number {
 }
 
 /**
+ * A dropout clicks at its edges: the voice jumps to digital zero mid-wave and back (owner, 02.12.2026: «щелчки после
+ * нескольких минут; на 1,5× их не слышно» — at 1.5× the browser's time-stretching smooths the jump). The hole itself cannot
+ * be filled, but its edges can be softened: the voice fades out over `EDGE` before every run of silence inside the speech
+ * and fades in after it — a short soft gap instead of a click. Natural pauses are faded too: there it is inaudible.
+ */
+export function healDropouts(pcm: Int16Array, rate: number): Int16Array {
+  const out = pcm.slice();
+  const edge = Math.max(1, Math.round(rate * 0.006));
+  const min = Math.round(rate * 0.002);
+  let first = 0;
+  while (first < out.length && Math.abs(out[first]) <= 3) first++;
+  let last = out.length - 1;
+  while (last > first && Math.abs(out[last]) <= 3) last--;
+  let start = -1;
+  for (let i = first; i <= last + 1; i++) {
+    const quiet = i <= last && Math.abs(out[i]) <= 3;
+    if (quiet && start < 0) start = i;
+    else if (!quiet && start >= 0) {
+      if (i - start >= min) {
+        for (let k = 1; k <= edge && start - k >= first; k++) out[start - k] = Math.round(out[start - k] * ((k - 1) / edge));
+        for (let k = 0; k < edge && i + k <= last; k++) out[i + k] = Math.round(out[i + k] * (k / edge));
+      }
+      start = -1;
+    }
+  }
+  return out;
+}
+
+/**
  * Gemini's audio goes bad after about a minute of speech (holes, clicks — see `dropouts`), and the clicks are not
  * always exact silence, so the check does not catch them all. The worker therefore never asks for more than this:
  * a part (≤ MAX_PART, ≈ 1.5 min) is recorded in pieces of ≈ 35–40 s and joined (assistant/src/tts.ts).

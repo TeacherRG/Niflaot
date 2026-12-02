@@ -24,7 +24,7 @@
  */
 import { DurableObject } from 'cloudflare:workers';
 import { parseTanakhSlug, tanakhLang, tanakhNarration, type SpokenDay } from '../../src/core/tanakhNarration';
-import { dropouts, MAX_DROPOUTS, takesOf } from '../../src/core/speech';
+import { dropouts, healDropouts, MAX_DROPOUTS, takesOf } from '../../src/core/speech';
 
 export interface TtsEnv {
   SITE_URL?: string;
@@ -186,7 +186,11 @@ export class Narrator extends DurableObject<TtsEnv> {
     const key = `${hash}-${voice}-s${VERSION}`;
     const send = (file: Uint8Array) => new Response(file, { headers: { 'Content-Length': String(file.length) } });
     const ready = this.stored(key) ?? this.stored(LEGACY_KEY(hash, voice));
-    if (ready) return send(ready);
+    // stored before the edges were softened (and the legacy ones): softened on the way out — cheap, one pass
+    if (ready) {
+      const [pcm, rate] = readWav(ready);
+      return send(wav([{ pcm, rate }]));
+    }
     if (url.searchParams.get('gen') !== '1') return new Response('missing', { status: 404 });
 
     let job = this.pending.get(key);
@@ -455,7 +459,8 @@ function wav(pieces: Pcm[]): Uint8Array {
   const rate = pieces[0].rate;
   const gap = roomTone(Math.round(rate * JOIN_PAUSE));
   const all = pieces.flatMap((p, i) => {
-    const s = pieces.length > 1 ? fade(trim(p.pcm), rate) : p.pcm;
+    // a dropout's edges are softened in every piece — the click is the jump to zero, not the hole (see healDropouts)
+    const s = healDropouts(pieces.length > 1 ? fade(trim(p.pcm), rate) : p.pcm, rate);
     return i ? [gap, s] : [s];
   });
   const n = all.reduce((s, x) => s + x.length, 0) * 2;
