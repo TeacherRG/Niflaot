@@ -485,7 +485,9 @@ function prefixEx(item: Item, unit: Unit): Exercise | null {
   if (!form) return null;
   if (form.gl) return prepEx(item, form, unit);
   const known = unit.seen;
-  const others = shuffle(unit.pool.filter((x) => x.key !== item.key && core(x.tr) !== core(item.tr) && (!known || known.has(x.key)))).slice(0, 3);
+  // варианты — той же ступени (в «Трудных формах» пул смешанный: приставки, предлоги, биньяны…)
+  const kind = item.key.split(':')[0];
+  const others = shuffle(unit.pool.filter((x) => x.key !== item.key && x.key.split(':')[0] === kind && core(x.tr) !== core(item.tr) && (!known || known.has(x.key)))).slice(0, 3);
   return others.length === 3 || (known && others.length >= 1) ? { t: 'prefix', item, form, options: shuffle([item, ...others]) } : null;
 }
 
