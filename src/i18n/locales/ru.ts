@@ -1739,6 +1739,7 @@ const ru = {
 
   'footer.contact': 'Вопросы и пожелания',
   'footer.donate': 'Поддержать проект',
+  'footer.google': "Добавить Нифлаот в предпочтительные источники Google",
   'footer.fine': '© 5787',
 
   // «Пророки» и «Писания» (src/components/TanakhPage.tsx)

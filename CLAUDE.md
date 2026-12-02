@@ -515,6 +515,7 @@
   ботов, которые собирают тексты для обучения (`AI_TRAINING_BOTS`: GPTBot, ClaudeBot, Google-Extended, Applebot-Extended,
   CCBot, Meta-ExternalAgent, Bytespider…); Googlebot, Bingbot, Яндекс, OAI-SearchBot, ChatGPT-User, Claude-SearchBot,
   Claude-User, PerplexityBot — пускаются; в `llms.txt` — то же словами.
+- **«Предпочтительные источники» Google** (владелец, 02.12.2026): в подвале всех страниц (и на телефоне — своей строкой) и на статической главной — «★ Добавить Нифлаот в предпочтительные источники Google» (`footer.google`), ссылка `GOOGLE_PREFERRED` в `src/core/site.ts` = `https://www.google.com/preferences/source?q=niflaot.app`; **без скрипта Google** (вариант «deeplink» из документации Search Central — CSP и обещание не следить остаются как были). Действует для «Главных новостей» в поиске; войдёт ли туда сайт — решает Google.
 - **Подтверждение сайта** в Google Search Console, Bing Webmaster Tools, Яндекс Вебмастере — GitHub variables
   `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION`, `YANDEX_VERIFICATION` (код из «HTML-тега»; без них тега нет).
   **IndexNow** (Bing, Яндекс…): после каждой выкладки `deploy.yml` (job `indexnow`, не роняет деплой) отправляет все адреса

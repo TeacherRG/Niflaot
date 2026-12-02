@@ -1685,6 +1685,7 @@ const he: Partial<Messages> = {
 
   'footer.contact': "שאלות והצעות",
   'footer.donate': "לתמוך בפרויקט",
+  'footer.google': "להוסיף את נפלאות כמקור מועדף בגוגל",
   'footer.fine': "© 5787",
 
   'tanakh.neviim': "נביאים",

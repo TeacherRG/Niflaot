@@ -1718,6 +1718,7 @@ const de: Messages = {
 
   'footer.contact': 'Fragen und Vorschläge',
   'footer.donate': 'Das Projekt unterstützen',
+  'footer.google': "Niflaot als bevorzugte Quelle bei Google hinzufügen",
   'footer.fine': '© 5787',
 
   // «Пророки» и «Писания» (src/components/TanakhPage.tsx)

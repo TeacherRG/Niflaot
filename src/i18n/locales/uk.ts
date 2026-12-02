@@ -1741,6 +1741,7 @@ const uk: Partial<Messages> = {
 
   'footer.contact': 'Запитання й побажання',
   'footer.donate': 'Підтримати проєкт',
+  'footer.google': "Додати Ніфлаот до вподобаних джерел Google",
   'footer.fine': '© 5787',
 
   // «Пророки» і «Писання» (src/components/TanakhPage.tsx)
