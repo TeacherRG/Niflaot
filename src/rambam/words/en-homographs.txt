@@ -1,0 +1,129 @@
+# Mishneh Torah — chapter words (project translation, after the meaning in this chapter; English wording follows Rabbi E. Touger's translation). Line: word|translation
+אֵם|mother
+מִפַחַד|fear
+עֵד״|witness
+אִסּוּר|prohibition
+הָאִסּוּר|prohibition
+אִסּוּרִין|prohibition
+הָאִסּוּרִין|prohibition
+לֶאֱסוֹר|to forbid
+לָאָסוּר|forbidden
+אַחַר|after
+אִלּוּ|if
+וְאִלּוּ|and if
+שֵׁם|name
+לְשֵׁם|for the sake of, in the name of (leshem — for)
+בַשֵׁם|name
+שֵׁמוֹת|name
+שֵׁנִי|second
+וְשֵׁנִי|second
+שְׁהִיָה|delay, pause (shehiyah)
+שְׁהִיָתָה|delay, pause (shehiyah)
+לַחֲלֹק|to divide; to differ in opinion
+סְתַם|ordinary, unspecified (stam)
+סְתָם|ordinary, unspecified (stam)
+אָדֹם|red
+עַם|nation
+הֶחָמֵץ|chametz (leavened food)
+חֹמֶץ|vinegar
+לְחַמֵץ|to leaven
+יִרְאָה|fear, awe
+כָלַל|to include; to generalize
+דִבֵר|to speak
+מְדַבֵר|to speak
+עֻבָר|fetus (in the womb)
+הָעֻבָר|fetus (in the womb)
+הֶחָמור|stringent, severe
+חָמור|stringent, severe
+יִשָׂרֵף|to burn, to be burned
+שֵׁכָר|beer (intoxicating drink)
+שְׂכַר|wage
+קָדַם|to precede, to come before
+שַׁיִשׁ|marble
+לֵךְ|to go
+הָלְכָה|to go
+שֻׁמָן|fat (permitted)
+שֻׁמַן|fat (permitted)
+הַשֶׁמֶן|oil
+קָנֶה|windpipe; stalk
+קְנֵה|windpipe; stalk
+אֹכֶל|food
+מֵאֹכֶל|food
+מַעֲשֵׂר|tithe
+הַשְׁנַיִם|two, both
+חָלָב|milk
+בְחֵלֶב|forbidden fat (chelev)
+חֹדֶשׁ|month
+מֻתָרִים|permitted
+יֻתַר|to permit
+יָתֵר|superfluous; greater
+הַקֹדֶשׁ|holiness; consecrated property
+עֶרֶב|evening; eve
+יֵאָכֵל|to be eaten
+שֶׁהָרֵיחַ|smell
+אֵי|which (ei zeh — which)
+וְאֵי|which (ei zeh — which)
+חֹמֶשׁ|a fifth (chomesh)
+קִיֵם|to fulfill, to uphold
+בָעֶצֶם|bone; essence
+לְאַחֵר|other
+מִקְצֵה|end, edge
+״וְאֶל|to
+מְחֻמֶצֶת|leavened
+מְקַדְשׁוֹ|to sanctify
+ומִנְיַן|number, count
+שֶׁבָטֵל|void; nullified (in a majority)
+וַעֲשֵׂה|positive commandment (aseh)
+עֲשֵׂה|positive commandment (aseh)
+מְרֻבֶה|greater (in quantity)
+פְגָם|defect, spoiling (of flavor)
+לִפְגָם|defect, spoiling (of flavor)
+טֻמְאָה|ritual impurity
+פָטַר|to exempt
+עוֹלָה|burnt offering (olah)
+וְשָׂם|to place, to put
+אֵפֶר|ash
+מַעֲלָה|level; virtue
+עָלֶה|leaf
+עֲלֵה|leaf
+מָלֵא|full
+בְמִי|who
+יִשָׁחֵט|to be slaughtered
+מְזֻמָן|designated, ready (at hand)
+מְצֻוֶה|obligated (by a mitzvah)
+יֵעָשֶׂה|to become; to be done
+שֶׁדָבָר|thing, matter
+כֹחַ|strength
+יָמִים|day
+יָד|hand
+אָרֹךְ|long
+גָמַר|to finish; to decide
+נָדַר|to vow
+הַנֵדֶר|the vow (neder)
+לְרַב|rabbi, teacher
+גֹבַה|height
+דִמָה|to compare, to liken
+לְבֶדֶק|crack, damage (bedek)
+בֶדֶק|crack, damage (bedek)
+שֶׁיִבְדֹק|to check
+שֶׁיוֹדֵעַ|to know
+לָבָן|white
+הַלֹבֶן|whiteness
+שֶׁיֵרָאֶה|to appear, to be seen
+שֶיֵרָאֶה|to appear, to be seen
+שֶׁאֵלו|these
+נְקֵבָה|female
+נֶקֶב|hole
+שֶׁנֶקֶב|hole
+חֻלְדָה|weasel (animal)
+נִטַל|to be taken, removed
+מַרְאֵה|appearance, color
+כֶלֶב|dog
+חֶרֶשׂ|earthenware, potsherd
+רֶוַח|gap, distance
+שְׁלֵמִים|whole
+תַחְתֹךְ|to cut
+כָבְדוֹ|weight
+מֵי|water
+מֵרִים|to raise; to separate (the priest's portion)
+בִטֵל|to annul; to nullify (in a majority)

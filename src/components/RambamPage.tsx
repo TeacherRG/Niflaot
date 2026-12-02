@@ -20,6 +20,7 @@ import {
   heNum,
   loadDict,
   loadTerms,
+  rmLang,
   loadSlides,
   loadText,
   slideSrc,
@@ -68,11 +69,11 @@ export function RambamPage({ date: asked }: { date?: string }) {
     setSlides(null);
     loadText(day.id).then((x) => live && setText(x));
     loadSlides(day.id).then((x) => live && setSlides(x));
-    loadDict().then((x) => live && setDict(x));
+    loadDict(rmLang(locale)).then((x) => live && setDict(x));
     return () => {
       live = false;
     };
-  }, [day.id]);
+  }, [day.id, locale]);
 
   const name = partName(day, locale);
   useEffect(() => {
@@ -299,9 +300,9 @@ function RambamWord({ dict, box }: { dict: RambamDict | null; box: React.RefObje
   const [terms, setTerms] = useState<RambamTerms | null>(null);
   const [lex, setLex] = useState<Lexicon | null>(null);
   useEffect(() => {
-    loadTerms().then(setTerms);
-    loadLexicon().then(setLex);
-  }, []);
+    loadTerms(rmLang(locale)).then(setTerms);
+    loadLexicon(rmLang(locale)).then(setLex);
+  }, [locale]);
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       const el = (e.target as HTMLElement | null)?.closest?.('.rm-w') as HTMLElement | null;
@@ -330,7 +331,7 @@ function RambamWord({ dict, box }: { dict: RambamDict | null; box: React.RefObje
     const above = open.top - scrollY > b.height + 14;
     setPos({ left, top: above ? open.top - b.height - 8 : open.bottom + 8 });
   }, [open, dict]);
-  // перевод основной формы: слово словаря Танаха — из словаря Танаха (на языке сайта), «Слово ґалахи» — из её словаря (пока по-русски)
+  // перевод основной формы: слово словаря Танаха — из словаря Танаха (на языке сайта), «Слово ґалахи» — из её словаря (ru / en)
   const tid = open ? dict?.[entryKey(dict, open.word)]?.[2] : undefined;
   const needDict = !!tid && !tid.startsWith('h:');
   const [tdict, setTdict] = useState<Dict | null>(null);
@@ -341,12 +342,11 @@ function RambamWord({ dict, box }: { dict: RambamDict | null; box: React.RefObje
   if (!open) return null;
   const ek = entryKey(dict, open.word);
   const entry = dict?.[ek];
-  const term = locale === 'ru' && terms ? terms.t[terms.w[ek]] : undefined;
-  const ru = locale === 'ru';
+  const term = terms ? terms.t[terms.w[ek]] : undefined;
   const id = entry?.[2];
   // the word is in Tanakh in some form: the Tanakh dictionary, or a halachah word that OSHB finds in Tanakh
   const tanakh = !!id && (!id.startsWith('h:') || !!lex?.[id.slice(2)]?.[2]);
-  const baseTr = !id ? undefined : ru && entry?.[3] ? entry[3] : id.startsWith('h:') ? (ru ? lex?.[id.slice(2)]?.[1] : undefined) : tdict?.tr[id];
+  const baseTr = !id ? undefined : entry?.[3] ? entry[3] : id.startsWith('h:') ? lex?.[id.slice(2)]?.[1] : tdict?.tr[id];
   /*
    * Карточка слова (владелец, 02.12.2026: «нет перевода основной формы — полностью переделаем карточку»): иврит пишется справа налево,
    * поэтому сверху справа — слово из текста, рядом мелко — как читается, слева напротив — его перевод; ниже справа — основная форма,
@@ -359,7 +359,7 @@ function RambamWord({ dict, box }: { dict: RambamDict | null; box: React.RefObje
           {open.word}
         </span>
         <span className="rmw-read">{readHebrew(open.word, readLang(locale))}</span>
-        <span className="rmw-tr">{entry ? (ru ? entry[0] : '') : ''}</span>
+        <span className="rmw-tr">{entry ? entry[0] : ''}</span>
       </div>
       {entry && entry[1] && (
         <div className="rmw-row rmw-base">
@@ -374,7 +374,7 @@ function RambamWord({ dict, box }: { dict: RambamDict | null; box: React.RefObje
       )}
       <div className="wp-main">
         {!entry && <p className="wp-meta">{dict ? t('rm.noWord') : t('rm.loading')}</p>}
-        {entry && !ru && <p className="wp-meta">{t('rm.onlyRu')}</p>}
+        {entry && locale === 'de' && <p className="wp-meta">{t('rm.onlyRu')}</p>}
         {term && (
           <p className="rm-term">
             <b>{term[0]}</b> — {term[1]}

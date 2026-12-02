@@ -337,13 +337,31 @@ def mt_infinitive(he):
 def cmd_words():
     """the project's dictionary → public/rambam/words/<lang>.json (what the page loads)"""
     lang = sys.argv[2] if len(sys.argv) > 2 else 'ru'
-    d = read_words(lang)
+    d = read_words('ru')
+    # other languages (owner, 02.12.2026: «давай английский»): the same words, bases and links as Russian — the dictionary is one;
+    # <lang>-*.txt give only «слово|перевод» of each line of ru-*.txt, lexicon-<lang>.txt — «ключ|значение» of each «Слово ґалахи»
+    tr_of, lex_tr = {}, {}
+    if lang != 'ru':
+        for f in sorted(SRC_WORDS.glob(f'{lang}-*.txt')):
+            for n, line in enumerate(f.read_text().splitlines(), 1):
+                if line.strip() and not line.startswith('#'):
+                    w, t = line.split('|')
+                    tr_of[w.strip()] = t.strip()
+        for line in (SRC_WORDS / f'lexicon-{lang}.txt').read_text().splitlines():
+            if line.strip() and not line.startswith('#'):
+                k, t = line.split('|')
+                lex_tr[k.strip()] = t.strip()
+        lost = [e[2] for e in d.values() if e[2] not in tr_of]
+        if lost:
+            sys.exit(f'{lang}: no translation of {len(lost)} words of ru-*.txt, e.g. ' + ' '.join(lost[:10]))
+        for e in d.values():
+            e[0] = tr_of[e[2]]
     lemmas = tanakh_lemmas()
     _link_tables()
     # «Словарь ґалахи»: the dictionary forms that the Tanakh dictionary hasn't — their general meaning from lexicon-<lang>.txt,
     # or the translation of the form itself where it stands in the text unchanged
     gloss, glossv = {}, {}
-    for line in (SRC_WORDS / f'lexicon-{lang}.txt').read_text().splitlines():
+    for line in (SRC_WORDS / 'lexicon-ru.txt').read_text().splitlines():
         if line.strip() and not line.startswith('#'):
             he, t = line.split('|')
             gloss.setdefault(key(he), []).append([he.strip(), t.strip()])
@@ -376,11 +394,19 @@ def cmd_words():
         # a fragment of a reference or a word without vowels: translated in its place, not a dictionary word — '' marks it
         bases[k] = e[1] or re.sub(r'[.:,;]', '', e[2])
         out[k] = [e[0], e[1], s] if s else ([e[0], e[1], ''] if missing_ok else ([e[0], e[1]] if e[1] else [e[0]]))
+    if lang != 'ru':
+        lost = [k for k in lexicon if k not in lex_tr]
+        if lost:
+            sys.exit(f'lexicon-{lang}.txt: no meaning of {len(lost)} forms, e.g. ' + ' '.join(lost[:10]))
+        for k, g in lexicon.items():
+            g[1] = lex_tr[k]
+        glossv = {}                      # a Tanakh verb: its meaning from the Tanakh dictionary of this language
     # terms of halachah — one short line (owner, 24.11.2026: «термины ґалахи надо объяснять лаконично»): by the word's
     # dictionary form or the word itself; the window over a word shows «name — what it means»
     terms = {}
     cant = lemmas[0]
-    for line in (SRC_WORDS / f'terms-{lang}.txt').read_text().splitlines():
+    tf = SRC_WORDS / f'terms-{lang}.txt'
+    for line in (tf.read_text().splitlines() if tf.exists() else []):
         if line.strip() and not line.startswith('#'):
             he, name, what = line.split('|')
             terms[cant(he.strip())] = [key(he), name.strip(), what.strip()]

@@ -3,7 +3,7 @@
  * the slides of the explanation and the project's dictionary of its words. Data — scripts/fetch-rambam.py:
  * public/rambam/text/<id>.json (Hebrew «Torat Emet 363», PD; English — E. Touger, Moznaim, CC BY-NC),
  * public/rambam/slides/<id>/slides.json + NN.webp (the project's presentations; the images may live elsewhere —
- * VITE_RAMBAM_SLIDES, Cloudflare R2), public/rambam/words/ru.json (the project's translation of each word form).
+ * VITE_RAMBAM_SLIDES, Cloudflare R2), public/rambam/words/<ru|en>.json (the project's translation of each word form).
  * The cycle goes every day, Shabbat too (the site rests then — the chapter is reachable by the date bar).
  * «Я прочитал(а)» — localStorage `niflaot:rambam-done` = {<id>: time in s, unchecked — negative}, synced (as tanakh-done).
  */
@@ -82,10 +82,13 @@ function load<T>(path: string): Promise<T | null> {
 }
 export const loadText = (id: string) => load<RambamText>(`rambam/text/${id}.json`);
 export const loadSlides = (id: string) => load<{ slides: Slide[] }>(`rambam/slides/${id}/slides.json`).then((x) => x?.slides ?? null);
-export const loadDict = () => load<RambamDict>('rambam/words/ru.json');
+/** the language of the word dictionary: Russian, or English (owner, 02.12.2026: «давай английский»; German — not yet) */
+export type RambamLang = 'ru' | 'en';
+export const rmLang = (locale: string): RambamLang => (locale === 'ru' ? 'ru' : 'en');
+export const loadDict = (lang: RambamLang = 'ru') => load<RambamDict>(`rambam/words/${lang}.json`);
 /** terms of halachah, one short line each: t — {term key: [name, what it means]}, w — {word key: term key} */
 export type RambamTerms = { t: Record<string, [string, string]>; w: Record<string, string> };
-export const loadTerms = () => load<RambamTerms>('rambam/words/terms-ru.json');
+export const loadTerms = (lang: RambamLang = 'ru') => load<RambamTerms>(`rambam/words/terms-${lang}.json`);
 /**
  * The slide images live in Cloudflare R2 (bucket `niflaot-rambam`, public URL): ≈ 1 MB a chapter, ≈ 1 GB a cycle — too much for
  * GitHub Pages. In git they wait in rambam-slides/<id>/ (not on the site); .github/workflows/rambam-slides.yml puts them in R2.
