@@ -17,6 +17,7 @@ import { LivingBeacon, LivingPop } from './LivingPop';
 import { ReadingSettings, useReadingLook } from './ReadingSettings';
 import { ReadingMenu } from './ReadingMenu';
 import { translitToken } from '../core/tehillimTranslit';
+import { shareFiles, type ShareBlock, type ShareDoc } from '../core/readingShare';
 import {
   CHAPTERS,
   chapterAudioTracks,
@@ -205,6 +206,74 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
     return any ? out : null;
   }, [glossWanted, sections, toks, glossData]);
   const glOn = !!gls;
+  // «Отправить» — то, что на экране, с настройками читателя: картинками или документом (владелец, 02.12.2026)
+  const [sendOpen, setSendOpen] = useState(false);
+  const [sending, setSending] = useState<'' | 'png' | 'pdf'>('');
+  const [sent, setSent] = useState<'' | 'shared' | 'saved' | 'failed'>('');
+  const shareDoc = (): ShareDoc => {
+    const showHe = !trOn || view.tr !== 'tr';
+    const blocks: ShareBlock[] = [];
+    let verse = 0;
+    (sections ?? []).forEach((section, si) => {
+      const fresh = si === 0 || sections![si - 1].chapter !== section.chapter || section.firstVerse === 1;
+      if (fresh || !blocks.length)
+        blocks.push({
+          heading: haazinu ? t('reading.haazinuTitle') : `${t('reading.book')} ${section.chapter}`,
+          headingHe: haazinu ? 'הַאֲזִינוּ' : `פֶּרֶק ${hebrewNumber(section.chapter)}`,
+          forName: mine ? (section.label ? t('reading.readFor', { name: section.label }) : t('reading.nameNotSet')) : undefined,
+          verses: [],
+        });
+      section.verses.forEach((_, vi) => {
+        const g = verse++;
+        const n = section.firstVerse + vi;
+        blocks[blocks.length - 1].verses.push({
+          n: trOn || glOn ? String(n) : hebrewNumber(n).replace(/[׳״]/g, ''),
+          words: toks.flatMap((x, i) =>
+            x.v !== g || !x.w
+              ? []
+              : [
+                  {
+                    he: showHe ? (view.taamim ? x.s : stripTaamim(x.s)) : undefined,
+                    tr: trOn ? trs[i] : undefined,
+                    gl: glOn ? gls?.[i] ?? '…' : undefined,
+                  },
+                ],
+          ),
+        });
+      });
+    });
+    return {
+      title: haazinu ? t('reading.haazinuTitle') : t('reading.book'),
+      titleHe: haazinu ? 'שִׁירַת הַאֲזִינוּ' : 'תְּהִלִּים',
+      subtitle: haazinu
+        ? ''
+        : daily
+          ? t('reading.docDay', { psalms: dailyPortionLabel(dailyDay) })
+          : week
+            ? `${t('reading.forWeekday', { day: dayName(weekDay) })} · ${weekPortionLabel(weekDay)}`
+            : mine
+              ? t('reading.myChapters')
+              : t('reading.docChapter', { n: c }),
+      blocks,
+      dir: trOn || glOn ? view.trDir : 'rtl',
+      heBig: (glOn || view.tr === 'duo') && view.trBig === 'he',
+      footer: '© niflaot.app',
+    };
+  };
+  const send = async (kind: 'png' | 'pdf') => {
+    setSending(kind);
+    setSent('');
+    try {
+      const doc = shareDoc();
+      const name = haazinu ? 'haazinu' : single ? `tehillim-${c}` : daily ? `tehillim-day-${dailyDay}` : week ? `tehillim-week-${weekDay}` : 'tehillim-mine';
+      const r = await shareFiles(doc, kind, name, `${doc.title}${doc.subtitle ? ` · ${doc.subtitle}` : ''} — niflaot.app`, (n, of) => t('reading.sendPage', { n, m: of }));
+      setSent(r);
+    } catch {
+      setSent('failed');
+    } finally {
+      setSending('');
+    }
+  };
   const trackTokenIndices = useMemo(() => {
     let firstVerse = 0;
     return (sections ?? []).map((section) => {
@@ -530,6 +599,11 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
             <span className="he">{haazinu ? 'הַאֲזִינוּ' : single ? `תְּהִלִּים ${hebrewNumber(c)}` : 'תְּהִלִּים'}</span>
           </h1>
           {mine && <p className="rd-now">{t('reading.mineHeader', { n: myPsalms.length })}</p>}
+          {verses && (
+            <button type="button" className="rd-send-btn no-print" onClick={() => { setSent(''); setSendOpen(true); }}>
+              📤 {t('reading.send')}
+            </button>
+          )}
           {haazinu ? (
             <p className="ac-lead">{t('reading.haazinuLead')}</p>
           ) : (
@@ -599,6 +673,24 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
           </>
         )}
 
+        <Sheet open={sendOpen} onClose={() => setSendOpen(false)} title={t('reading.sendTitle')} closeLabel={t('menu.close')}>
+          <p className="rd-send-lead">{t('reading.sendLead')}</p>
+          <div className="rd-send-opts">
+            <button type="button" className="rd-send-opt" disabled={!!sending} onClick={() => send('png')}>
+              <span aria-hidden="true">🖼️</span>
+              <b>{t('reading.sendImg')}</b>
+              <small>{t('reading.sendImgD')}</small>
+            </button>
+            <button type="button" className="rd-send-opt" disabled={!!sending} onClick={() => send('pdf')}>
+              <span aria-hidden="true">📄</span>
+              <b>{t('reading.sendPdf')}</b>
+              <small>{t('reading.sendPdfD')}</small>
+            </button>
+          </div>
+          <p className="rd-send-msg" role="status">
+            {sending ? t('reading.sendBusy') : sent === 'saved' ? t('reading.sendSaved') : sent === 'failed' ? t('reading.sendFailed') : ''}
+          </p>
+        </Sheet>
         <Sheet open={menuOpen} onClose={() => setMenuOpen(false)} title={menuTitles[menuSection]} closeLabel={t('menu.close')}>
           {menuSection === 'home' ? (
             <div className="rd-menu-list">
