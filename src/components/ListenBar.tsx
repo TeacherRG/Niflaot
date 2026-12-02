@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
 import { uiLang } from '../i18n/uiLang';
-import { fetchPart, forgetPart, ListenError, loadNarration, silence } from '../core/listen';
+import { fetchPart, forgetPart, partBlob, ListenError, loadNarration, silence } from '../core/listen';
 import { ASSISTANT_URL } from '../core/assistant';
 import type { Narration } from '../core/speech';
 import { lightWord, partTimes, wordAt, type PartTimes } from '../core/listenFollow';
@@ -135,7 +135,7 @@ export function ListenBar({
       playing.current = i;
       if (follow && !times.current.has(i)) {
         times.current.set(i, null);
-        partTimes(parts[i], url).then((tm) => times.current.set(i, tm));
+        partTimes(parts[i], partBlob(url)).then((tm) => times.current.set(i, tm));
       }
       a.src = url;
       a.playbackRate = SPEEDS[speed];

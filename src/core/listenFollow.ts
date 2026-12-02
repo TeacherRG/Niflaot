@@ -7,7 +7,6 @@
  * a browser without it lights nothing.
  */
 import type { NarrationPart } from './speech';
-import { partBlob } from './listen';
 
 export interface PartTimes {
   /** the start of each word of the part's text, seconds */
@@ -84,10 +83,9 @@ export function wordStarts(words: string[], d: number, pauses: [number, number][
   return starts;
 }
 
-/** the words' starts of one part, from its recording (an object URL) */
-export async function partTimes(part: NarrationPart, url: string): Promise<PartTimes | null> {
+/** the words' starts of one part, from its recording (`partBlob` of src/core/listen.ts — not imported here: checks run it outside Vite) */
+export async function partTimes(part: NarrationPart, blob: Blob | null | undefined): Promise<PartTimes | null> {
   try {
-    const blob = partBlob(url);
     if (!blob) return null;
     const buf = await blob.arrayBuffer();
     const s = samples(buf);
