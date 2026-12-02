@@ -1,0 +1,56 @@
+# «Мишлей» — Short до 3 минут: отрывок из 5–9 стихов, каждый — иврит два раза (второй — медленно, со светящимся словом), перевод.
+# scripts/mishlei-video.py; голос — Gemini TTS (секрет GEMINI_API_KEY, как «Слушать»).
+# Каждый день, кроме Шабата, — отрывок дня по порядку с 1:1 (128 отрывков) на YouTube, если есть секреты YOUTUBE_CLIENT_ID,
+# YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN (scripts/youtube-token.py); иначе — только файл во вкладке Actions.
+name: Mishlei video
+
+on:
+  workflow_dispatch:
+    inputs:
+      refs:
+        description: 'Стихи: 3:1-7 · 3 (пусто — отрывок дня)'
+        default: ''
+      lang:
+        description: 'Перевод: ru, en или de'
+        default: 'ru'
+      upload:
+        description: 'YouTube: no, public, unlisted или private'
+        default: 'no'
+  schedule:
+    - cron: '37 4 * * 0-5'   # 05:37 / 06:37 по Вене, воскресенье–пятница (в Шабат не выходит)
+
+concurrency:
+  group: mishlei-video
+  cancel-in-progress: false
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      YOUTUBE_PLAYLIST: ${{ vars.YOUTUBE_PLAYLIST_MISHLEI }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: ffmpeg, шрифты Noto (иврит с огласовками), Pillow с libraqm
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core libraqm0
+          pip install --quiet pillow numpy
+      - name: Видео
+        run: |
+          args=(--lang "${{ inputs.lang || 'ru' }}")
+          if [ -n "${{ inputs.refs }}" ]; then args+=(--refs "${{ inputs.refs }}"); else args+=(--daily 1); fi
+          up="${{ inputs.upload }}"
+          if [ "${{ github.event_name }}" = schedule ]; then up=public; fi
+          if [ -n "$YOUTUBE_REFRESH_TOKEN" ] && [ -n "$up" ] && [ "$up" != no ]; then args+=(--upload "$up"); fi
+          if [ -n "$YOUTUBE_PLAYLIST" ]; then args+=(--playlist "$YOUTUBE_PLAYLIST"); fi
+          python3 scripts/mishlei-video.py "${args[@]}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: mishlei-video
+          path: out/mishlei-video/*.mp4
+          retention-days: 14
