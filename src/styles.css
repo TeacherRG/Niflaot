@@ -4801,3 +4801,17 @@ html:not([dir=rtl]) .gm-part{direction:ltr}
   .my-tabs{gap:2px}
   .my-tabs a{flex:1 1 auto;padding:8px 8px;font-size:13px}
 }
+
+/* «Мишне Тора»: окно над словом (владелец, 02.12.2026) — справа слово и основная форма, слева напротив их переводы, чтение — между ними, у слова */
+.rmw .rmw-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:baseline;column-gap:10px;direction:ltr}
+.rmw .rmw-tr,.rmw .rmw-tr2{grid-column:1;grid-row:1;min-width:0;overflow-wrap:anywhere}
+.rmw .rmw-read,.rmw .np-book,.rmw .rmw-mid{grid-column:2;grid-row:1}
+.rmw .rmw-he,.rmw .rmw-he2{grid-column:3;grid-row:1;text-align:right;white-space:nowrap}
+html[dir=rtl] .rmw .rmw-tr,html[dir=rtl] .rmw .rmw-tr2{direction:ltr;text-align:left}
+.rmw .rmw-top{padding-bottom:6px}
+.rmw .rmw-he{font-size:28px;line-height:1.2}
+.rmw .rmw-read{font-size:13px;font-style:italic;color:var(--tchelet);white-space:nowrap}
+.rmw .rmw-tr{font-weight:700;font-size:17px}
+.rmw .rmw-base{padding:6px 0;border-top:1px solid var(--line)}
+.rmw .rmw-he2{font-size:21px;line-height:1.2;color:var(--ink)}
+.rmw .rmw-tr2{font-size:15px;color:var(--ink)}

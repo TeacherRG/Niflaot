@@ -13,7 +13,7 @@ import { setOtherPage } from '../core/assistant';
 import { HalachaButtons } from './HalachaWordsPage';
 import { InTanakh } from './NoTanakh';
 import { loadLexicon, type Lexicon } from '../core/halachaWords';
-import { boxOf, KNOWN_BOX, markKnown, markLearn, unmark, useWordStore } from '../core/words';
+import { boxOf, KNOWN_BOX, loadDict as loadTanakhDict, markKnown, markLearn, unmark, useWordStore, type Dict } from '../core/words';
 import {
   addDays,
   chapterOn,
@@ -273,7 +273,6 @@ function TanakhButtons({ id }: { id: string }) {
   const learning = box > 0 && !known;
   return (
     <>
-      <p className="wp-meta">{t('rm.inTanakh')}</p>
       <p className="wp-btns tk-w-btns">
         <button type="button" className="tk-w-learn" aria-pressed={learning} onClick={() => (learning ? unmark(id) : markLearn(id))}>
           {learning ? `● ${t('words.learn')}` : t('words.learn')}
@@ -331,49 +330,57 @@ function RambamWord({ dict, box }: { dict: RambamDict | null; box: React.RefObje
     const above = open.top - scrollY > b.height + 14;
     setPos({ left, top: above ? open.top - b.height - 8 : open.bottom + 8 });
   }, [open, dict]);
+  // перевод основной формы: слово словаря Танаха — из словаря Танаха (на языке сайта), «Слово ґалахи» — из её словаря (пока по-русски)
+  const tid = open ? dict?.[entryKey(dict, open.word)]?.[2] : undefined;
+  const needDict = !!tid && !tid.startsWith('h:');
+  const [tdict, setTdict] = useState<Dict | null>(null);
+  useEffect(() => {
+    if (needDict && !tdict) loadTanakhDict(readLang(locale) as 'ru' | 'en' | 'de').then(setTdict);
+  }, [needDict, tdict, locale]);
+  useEffect(() => setTdict(null), [locale]);
   if (!open) return null;
   const ek = entryKey(dict, open.word);
   const entry = dict?.[ek];
   const term = locale === 'ru' && terms ? terms.t[terms.w[ek]] : undefined;
   const ru = locale === 'ru';
+  const id = entry?.[2];
   // the word is in Tanakh in some form: the Tanakh dictionary, or a halachah word that OSHB finds in Tanakh
-  const tanakh = !!entry?.[2] && (!entry[2].startsWith('h:') || !!lex?.[entry[2].slice(2)]?.[2]);
+  const tanakh = !!id && (!id.startsWith('h:') || !!lex?.[id.slice(2)]?.[2]);
+  const baseTr = !id ? undefined : id.startsWith('h:') ? (ru ? lex?.[id.slice(2)]?.[1] : undefined) : tdict?.tr[id];
+  /*
+   * Карточка слова (владелец, 02.12.2026: «нет перевода основной формы — полностью переделаем карточку»): иврит пишется справа налево,
+   * поэтому сверху справа — слово из текста, рядом мелко — как читается, слева напротив — его перевод; ниже справа — основная форма,
+   * слева напротив — её перевод; дальше — термин и «Учу» / «Знаю».
+   */
   return createPortal(
-    <div className="wp rm-pop" ref={pop} style={pos} role="dialog" aria-label={open.word}>
-      <p className="wp-word">
-        <span className="he" lang="he">
+    <div className="wp rm-pop rmw" ref={pop} style={pos} role="dialog" aria-label={open.word}>
+      <div className="rmw-row rmw-top">
+        <span className="he rmw-he" lang="he" dir="rtl">
           {open.word}
         </span>
-        <InTanakh show={tanakh} />
-        <span className="wp-read">{readHebrew(open.word, readLang(locale))}</span>
-      </p>
+        <span className="rmw-read">{readHebrew(open.word, readLang(locale))}</span>
+        <span className="rmw-tr">{entry ? (ru ? entry[0] : '') : ''}</span>
+      </div>
+      {entry && entry[1] && (
+        <div className="rmw-row rmw-base">
+          <span className="he rmw-he2" lang="he" dir="rtl" title={t('rm.base')}>
+            {entry[1]}
+          </span>
+          <span className="rmw-mid">
+            <InTanakh show={tanakh} />
+          </span>
+          <span className="rmw-tr2">{baseTr ?? ''}</span>
+        </div>
+      )}
       <div className="wp-main">
-        {entry ? (
-          <>
-            {ru ? <p className="wp-tr">{entry[0]}</p> : <p className="wp-meta">{t('rm.onlyRu')}</p>}
-            {term && (
-              <p className="rm-term">
-                <b>{term[0]}</b> — {term[1]}
-              </p>
-            )}
-            {entry[1] && (
-              <p className="wp-meta">
-                {t('rm.base')}{' '}
-                <span className="he" lang="he">
-                  {entry[1]}
-                </span>
-              </p>
-            )}
-          </>
-        ) : (
-          <p className="wp-meta">{dict ? t('rm.noWord') : t('rm.loading')}</p>
+        {!entry && <p className="wp-meta">{dict ? t('rm.noWord') : t('rm.loading')}</p>}
+        {entry && !ru && <p className="wp-meta">{t('rm.onlyRu')}</p>}
+        {term && (
+          <p className="rm-term">
+            <b>{term[0]}</b> — {term[1]}
+          </p>
         )}
-        {entry?.[2] &&
-          (entry[2].startsWith('h:') ? (
-            <HalachaButtons id={entry[2].slice(2)} />
-          ) : (
-            <TanakhButtons id={entry[2]} />
-          ))}
+        {id && (id.startsWith('h:') ? <HalachaButtons id={id.slice(2)} /> : <TanakhButtons id={id} />)}
       </div>
     </div>,
     document.body,
