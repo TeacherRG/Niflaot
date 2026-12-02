@@ -45,6 +45,8 @@ const limit = (id: string, retry: string) =>
 const TEXTS: Record<string, string> = {};
 const parts = ['Шалом. Первая часть.', 'Вторая часть.', 'Третья часть.', 'Четвёртая часть.', 'Пятая часть.', 'Шестая часть.', 'Седьмая часть.', 'Восьмая часть.'];
 const site = { parts: [] as { h: string; text: string; label: string }[] };
+/** texts sent to the model that are not the text of a part (an instruction, a prefix) */
+const spoken: string[] = [];
 
 const mock = createServer((req, res) => {
   const url = req.url ?? '';
@@ -56,7 +58,10 @@ const mock = createServer((req, res) => {
   req.on('end', () => {
     const model = decodeURIComponent(m[1]);
     calls.push(model);
-    if (!JSON.parse(body).contents[0].parts[0].text.includes('\n\n')) throw new Error('style missing');
+    // only the part's text goes to the model — an instruction before it was read aloud (02.12.2026); not thrown here:
+    // an exception in the fake server would stop it, and the worker would wait for an answer for ever
+    const sent: string = JSON.parse(body).contents[0].parts[0].text;
+    if (!site.parts.some((x) => x.text.includes(sent))) spoken.push(sent);
     const r = plan[model]?.shift() ?? 'wav';
     if (r === 'day') return (res.statusCode = 429), res.end(limit('GenerateRequestsPerDayPerProjectPerModel', '3600s'));
     if (r === 'minute') return (res.statusCode = 429), res.end(limit('GenerateRequestsPerMinutePerProjectPerModel', '1s'));
@@ -136,6 +141,8 @@ async function main() {
 
     x = await get(6);
     ok(x.r.status === 503 && x.calls.length === 0, 'when all are spent — no request to Gemini at all');
+
+    ok(spoken.length === 0, `only the part's text goes to Gemini, no instruction to be read aloud${spoken.length ? `: «${spoken[0].slice(0, 60)}»` : ''}`);
   } finally {
     w.kill();
     mock.close();

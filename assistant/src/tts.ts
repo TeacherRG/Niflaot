@@ -59,17 +59,15 @@ const MINUTE_WAIT = 65;
 const MINUTE_TRIES = 3;
 
 /**
- * How the narrator reads — said to the model before the text, not read aloud. Short and plain: a longer instruction
- * made the old models click. Changing it, or the voice, records everything anew (`VERSION` is in the key).
+ * No instruction is sent with the text — only the text itself. «Прочитай вслух по-русски, спокойно и тепло:» before it was
+ * meant for the model, but gemini-3.8-flash-tts read it aloud at the start of every part (owner, 02.12.2026). The voice and
+ * the language of the text are enough; changing what is sent, or the voice, records everything anew (`VERSION` is in the key).
  */
-const STYLE: Record<string, string> = {
-  ru: 'Прочитай вслух по-русски, спокойно и тепло:',
-  en: 'Read aloud in English, calmly and warmly:',
-  de: 'Lies auf Deutsch vor, ruhig und warm:',
-  he: 'Read aloud in Hebrew, Israeli pronunciation, slowly and clearly, exactly as written with the vowel points:',
-};
-/** 6: the key no longer names the model — a part recorded by any model of MODELS is kept (02.12.2026) */
-const VERSION = 6;
+/**
+ * 6: the key no longer names the model — a part recorded by any model of MODELS is kept (02.12.2026);
+ * 7: the text alone, without the spoken instruction — the version-6 recordings begin with it, so they are recorded anew
+ */
+const VERSION = 7;
 /** the recordings made before 02.12.2026 (key with the model, version 5) are clean and still served */
 const LEGACY_KEY = (hash: string, voice: string) => `${hash}-${voice}-gemini-3.1-flash-tts-preview-s5`;
 /** the pause between joined pieces, seconds, and the fade at a cut edge (a cut on a non-zero sample clicks) */
@@ -296,7 +294,7 @@ export class GeminiGate extends DurableObject<TtsEnv> {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'x-goog-api-key': this.env.GEMINI_API_KEY! },
           body: JSON.stringify({
-            contents: [{ parts: [{ text: `${STYLE[lang] ?? STYLE.en}\n\n${text}` }] }],
+            contents: [{ parts: [{ text }] }],
             generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } } },
           }),
         });
