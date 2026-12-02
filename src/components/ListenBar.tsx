@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
-import { fetchPart, loadNarration, silence } from '../core/listen';
+import { uiLang } from '../i18n/uiLang';
+import { fetchPart, ListenError, loadNarration, silence } from '../core/listen';
 import { ASSISTANT_URL } from '../core/assistant';
 import type { Narration } from '../core/speech';
 
@@ -30,13 +31,13 @@ export function ListenBar({
   /** a passage of the day, not a lesson: the button's words */
   passage?: boolean;
 }) {
-  const { t } = useI18n();
+  const { t, ui } = useI18n();
   const [nar, setNar] = useState<Narration | null>(null);
   const [status, setStatus] = useState<Status>('off');
   const [at, setAt] = useState(0);
   const [speed, setSpeed] = useState(0);
   const [slow, setSlow] = useState(false);
-  const [quota, setQuota] = useState<'' | 'quota' | 'busy'>('');
+  const [fail, setFail] = useState<ListenError | null>(null);
   const audio = useRef<HTMLAudioElement | null>(null);
   const urls = useRef(new Map<number, Promise<string>>());
   const run = useRef(0);
@@ -116,8 +117,7 @@ export function ListenBar({
       media(i);
     } catch (e) {
       if (run.current !== me) return;
-      const why = (e as Error).message;
-      setQuota(why === 'quota' || why === 'busy' ? why : '');
+      setFail(e instanceof ListenError ? e : new ListenError('error'));
       setStatus('error');
     } finally {
       clearTimeout(timer);
@@ -212,7 +212,9 @@ export function ListenBar({
       {status === 'loading' && slow && <p className="listen-msg">{t('listen.preparing')}</p>}
       {status === 'error' && (
         <p className="listen-msg bad">
-          {t(quota ? `listen.${quota}` : 'listen.error')}{' '}
+          {fail?.kind === 'quota' && fail.at
+            ? t('listen.quotaAt', { time: fail.at.toLocaleTimeString(uiLang(ui), { hour: '2-digit', minute: '2-digit' }) })
+            : t(`listen.${fail?.kind ?? 'error'}`)}{' '}
           <button type="button" className="linklike" onClick={() => play(at)}>
             {t('listen.retry')}
           </button>
