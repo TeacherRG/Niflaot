@@ -36,7 +36,10 @@ for (const [k, e] of Object.entries(dict as Record<string, string[]>)) {
 // a verb — in the infinitive, in Hebrew and in translation (owner, 30.11.2026: וְחָזַר — «возвращаться», основная форма לַחְזֹר, не חָזַר)
 const d = dict as Record<string, string[]>;
 for (const [k, tr, base] of [['וחזר', 'возвращаться', 'לַחְזֹר'], ['נכנס', 'войти', 'לְהִכָּנֵס'], ['ושחט', 'зарезать', 'לִשְׁחֹט']])
-  if (d[k] && (d[k][0] !== tr || d[k][1] !== base)) errors.push(`word ${k}: «${d[k][0]}», ${d[k][1]} — expected «${tr}», ${base}`);
+  if (d[k] && ((d[k][3] ?? d[k][0]) !== tr || d[k][1] !== base)) errors.push(`word ${k}: «${d[k][3] ?? d[k][0]}», ${d[k][1]} — expected «${tr}», ${base}`);
+// the window shows the translation of the form itself and, opposite the dictionary form, its own meaning (owner, 02.12.2026:
+// «и придавит» was replaced by «надавить» and stood twice)
+if (d['וידרס'] && d['וידרס'][0] === d['וידרס'][3]) errors.push('word וידרס: the translation of the form is the dictionary meaning again');
 if (lexicon['חזר'] && (lexicon['חזר'] as string[])[3] !== 'לַחְזֹר') errors.push('«Слова ґалахи» חָזַר: no infinitive לַחְזֹר');
 // homonyms are separate entries (owner, 30.11.2026): by the vowels of the text — חָלָב «молоко» ≠ חֵלֶב «жир», אֵם «мать» ≠ אִם «если»;
 // a Tanakh namesake that is another word is not linked — כָּבֵד «печень» is 3516, not «тяжёлый» 3515
@@ -56,6 +59,23 @@ for (const [a, b] of Object.entries(renamed))
 const terms: { t: Record<string, [string, string]>; w: Record<string, string> } = read('words/terms-ru.json') ?? { t: {}, w: {} };
 for (const [k, [name, what]] of Object.entries(terms.t)) if (!name || !what || what.length > 90) errors.push(`term ${k}: name and one short line (≤ 90)`);
 for (const [w, k] of Object.entries(terms.w)) if (!terms.t[k] || !(w in dict)) errors.push(`term of ${w}: ${k}`);
+// the English dictionary (owner, 02.12.2026: «давай английский»): the same words, bases and links as Russian, English text
+{
+  const en: Record<string, string[]> = read('words/en.json') ?? {};
+  const lexEn: Record<string, string[]> = read('words/lexicon-en.json') ?? {};
+  const termsEn: { t: Record<string, [string, string]> } = read('words/terms-en.json') ?? { t: {} };
+  const latin = (s: string | undefined) => !!s && !/[\u0400-\u04FF\u0590-\u05FF]/.test(s);
+  if (Object.keys(en).length !== Object.keys(d).length) errors.push(`en.json: ${Object.keys(en).length} words, ru.json ${Object.keys(d).length}`);
+  for (const [k, e] of Object.entries(d)) {
+    const x = en[k];
+    if (!x || x[1] !== e[1] || x[2] !== e[2]) errors.push(`en.json ${k}: not the base and link of ru.json`);
+    else if (!latin(x[0]) || (x.length > 3 && !latin(x[3]))) errors.push(`en.json ${k}: «${x[0]}» / «${x[3]}» — not English`);
+    if (x && /\b(?:Satan|Psalms?|God|Lord)\b/.test(`${x[0]} ${x[3] ?? ''}`)) errors.push(`en.json ${k}: «${x[0]}» — G-d, L-rd, accuser, Tehillim`);
+  }
+  for (const [k, e] of Object.entries(lexicon)) if (!lexEn[k] || lexEn[k][0] !== e[0] || !latin(lexEn[k][1])) errors.push(`lexicon-en.json ${k}: no English meaning`);
+  for (const k of Object.keys(terms.t)) if (!termsEn.t[k]?.[1] || /[\u0400-\u04FF]/.test(termsEn.t[k][1])) errors.push(`terms-en.json ${k}: no English line`);
+  if (en['וידרס'] && en['וידרס'][0] === en['וידרס'][3]) errors.push('en.json וידרס: the translation of the form is the dictionary meaning again');
+}
 if (BOOKS.reduce((a, b) => a + b.ch, 0) !== 1017) errors.push('the cycle is not 1017 days');
 // 13–14 Kislev 5787 — chapters 13 and 14 of Forbidden Foods (as chabad.org, hebcal)
 if (chapterOn('2026-11-23').id !== 'forbidden-foods-13' || chapterOn('2026-11-24').id !== 'forbidden-foods-14') errors.push('the cycle: 23.11.2026 must be Forbidden Foods 13');

@@ -6,7 +6,7 @@ import { InTanakh, NoTanakh } from './NoTanakh';
 import { HalachaButtons } from './HalachaWordsPage';
 import { boxOf, KNOWN_BOX, loadDict, markKnown, markLearn, notInTanakh, unmark, useWordStore, type Dict, type Word, type WordLang } from '../core/words';
 import { loadLexicon, type Lexicon } from '../core/halachaWords';
-import { loadDict as loadRambamDict } from '../core/rambam';
+import { loadDict as loadRambamDict, rmLang } from '../core/rambam';
 
 /** one entry of the common dictionary: a word of the Tanakh dictionary or of «Слова ґалахи» */
 interface Entry {
@@ -35,7 +35,7 @@ const letters = (s: string) => fin(s.replace(/[֑-ׇ]/g, '').replace(/[^א-ת ]/
 /**
  * `#/dictionary` — «Словарь иврита — Танах и ґалаха» (владелец, 29.11.2026: «словарь общий — и Танах, и ґалаха; возле
  * слова книжечка, если оно есть в Танахе в любой форме»). Все слова словаря Танаха (`src/tanakh/words.json`, перевод на
- * языке сайта) и «Слова ґалахи» (`public/rambam/words/lexicon-ru.json`, пока по-русски) — по алфавиту или поиском;
+ * языке сайта) и «Слова ґалахи» (`public/rambam/words/lexicon-<ru|en>.json`: по-русски и по-английски, на немецком сайте — по-английски) — по алфавиту или поиском;
  * книжка — слово есть в Танахе (у ґалахи — по разбору всего Танаха, `in_tanakh` в scripts/fetch-rambam.py), пометка
  * «Мишне Тора» — слово встречается в подготовленных главах. «Учу» / «Знаю» — в общую колоду `niflaot:words`.
  */
@@ -54,11 +54,11 @@ export function DictionaryPage() {
   }, [t]);
   useEffect(() => {
     let live = true;
-    Promise.all([loadDict(lang), loadLexicon(), loadRambamDict()]).then(([dict, lex, rd]) => {
+    Promise.all([loadDict(lang), loadLexicon(rmLang(lang)), loadRambamDict()]).then(([dict, lex, rd]) => {
       if (!live) return;
       const inMT = new Set<string>();
       for (const v of Object.values(rd ?? {})) if (v[2] && !v[2].startsWith('h:')) inMT.add(v[2]);
-      setData({ dict, lex: lang === 'ru' ? lex : {}, inMT });
+      setData({ dict, lex, inMT });
     });
     return () => {
       live = false;
@@ -102,7 +102,7 @@ export function DictionaryPage() {
           <p className="hw-legend">
             <InTanakh /> {t('dict.inTanakh')} · <span className="dict-mt">{t('dict.mt')}</span> {t('dict.mtLegend')}
           </p>
-          {lang !== 'ru' && <p className="tk-note">{t('dict.onlyRu')}</p>}
+          {lang === 'de' && <p className="tk-note">{t('dict.onlyRu')}</p>}
         </header>
         {!data ? (
           <p className="tk-note">{t('rm.loading')}</p>

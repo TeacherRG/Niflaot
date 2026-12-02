@@ -16,9 +16,10 @@ const PREFIX = 'h:';
 export type Lexicon = Record<string, [string, string, (0 | 1)?, string?]>;
 /** the dictionary form: a verb — its infinitive with ל (as `headOf` of the Tanakh dictionary) */
 export const lexHead = (e: Lexicon[string]) => e[3] ?? e[0];
-let lex: Promise<Lexicon> | undefined;
-export const loadLexicon = () =>
-  (lex ??= fetch(`${root()}rambam/words/lexicon-ru.json`)
+const lex: Record<string, Promise<Lexicon>> = {};
+/** «Слова ґалахи» in Russian or English (`rmLang` of src/core/rambam.ts) */
+export const loadLexicon = (lang: 'ru' | 'en' = 'ru') =>
+  (lex[lang] ??= fetch(`${root()}rambam/words/lexicon-${lang}.json`)
     .then((r) => (r.ok ? (r.json() as Promise<Lexicon>) : {}))
     .catch(() => ({})));
 

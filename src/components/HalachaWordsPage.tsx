@@ -5,7 +5,7 @@ import { Colophon } from './Colophon';
 import { readHebrew } from '../core/translit';
 import { KNOWN_BOX } from '../core/words';
 import { InTanakh } from './NoTanakh';
-import { loadTerms, type RambamTerms } from '../core/rambam';
+import { loadTerms, rmLang, type RambamTerms } from '../core/rambam';
 import { hBox, hDue, hMarkKnown, hMarkLearn, hReview, hUnmark, lexHead, loadLexicon, useHalachaStore, type Lexicon } from '../core/halachaWords';
 
 const readLang = (l: string) => (l === 'en' || l === 'de' ? l : 'ru');
@@ -42,16 +42,16 @@ export function HalachaWordsPage() {
   const [q, setQ] = useState('');
   const [terms, setTerms] = useState<RambamTerms | null>(null);
   useEffect(() => {
-    loadTerms().then(setTerms);
-  }, []);
-  const term = (id: string) => (locale === 'ru' ? terms?.t[id] : undefined);
+    loadTerms(rmLang(locale)).then(setTerms);
+  }, [locale]);
+  const term = (id: string) => terms?.t[id];
   useEffect(() => {
     let live = true;
-    loadLexicon().then((x) => live && setLex(x));
+    loadLexicon(rmLang(locale)).then((x) => live && setLex(x));
     return () => {
       live = false;
     };
-  }, []);
+  }, [locale]);
   useEffect(() => {
     document.title = `${t('hw.title')} · ${t('app.title')}`;
   }, [t]);
