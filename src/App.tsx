@@ -380,8 +380,8 @@ function Site() {
       <Tour home={!slug && mode !== null && !gated} />
       <TabBar slug={slug} view={view} />
       {isAdmin() && slug !== 'admin' && view !== 'print' && (
-        <a className="admin-fab" href={lesson ? `#/admin/${lesson.slug}` : '#/admin'} title="Редактор текстов">
-          ✎ Править
+        <a className="admin-fab" href={lesson ? `#/admin/${lesson.slug}` : '#/admin'} title="Редактор текстов" aria-label="Править">
+          ✎ <span className="af-t">Править</span>
         </a>
       )}
     </UIContext.Provider>

@@ -182,6 +182,10 @@ export interface Analysis {
   prep?: { he: string; t: string };
   /** Имя Всевышнего — разбора не даём */
   holy?: boolean;
+  /** плашки разбора: биньян, время, «лицо род число» одной плашкой, состояние */
+  tags: string[];
+  /** сколько букв (согласных) в приставках, в основе и в окончании — чтобы раскрасить слово по частям */
+  split: [number, number, number];
 }
 
 /** у 1-го лица («я», «мы») род не различается — его не называем; «общий род» у 3-го лица — «м. и ж. р.» */
@@ -226,27 +230,32 @@ export function analyze(raw: string, locale: Locale): Analysis | null {
   const state = (c: string | undefined) => (possessed && c === 'c' ? '' : STATE[c ?? '']?.[k] ?? '');
   const sufHe = sufCode ? letters[parts.indexOf(sufCode)] ?? '' : '';
   const details: string[] = [];
+  const tags: string[] = [];
+  // один пункт разбора — и в строку, и плашкой; лицо, род и число — одной плашкой
+  const add = (...xs: string[]) => (details.push(...xs), tags.push(...xs));
+  const addPgn = (xs: string[]) => (details.push(...xs), xs.length && tags.push(xs.join(' ')));
   let pronoun: string | undefined;
   let pos = POS[main[0]]?.[k] ?? '';
   if (main[0] === 'V') {
     const stem = (aramaic ? STEM_AR : STEM_HE)[main[1]];
     const stemHe = (aramaic ? STEM_AR_NAME : STEM_HE_NAME)[main[1]];
-    if (stem) details.push(stemHe ? `${stem[k]} (${he(stemHe)})` : stem[k]);
+    if (stem) add(stemHe ? `${stem[k]} (${he(stemHe)})` : stem[k]);
     const type = main[2] === 'h' && main[3] === '1' && main[5] === 's' ? VTYPE_1S_H : main[2] === 'j' && main[3] === '2' ? VTYPE_2_J : VTYPE[main[2]];
-    if (type) details.push(TYPE_HE_NAME[main[2]] ? `${type[k]} (${he(TYPE_HE_NAME[main[2]])})` : type[k]);
+    if (type) add(TYPE_HE_NAME[main[2]] ? `${type[k]} (${he(TYPE_HE_NAME[main[2]])})` : type[k]);
     // причастие: род, число, состояние; остальные — лицо, род, число
-    if (main[2] === 'r' || main[2] === 's') details.push(...pgn('', main[3], main[4], k), state(main[5]));
-    else if (main.length > 3) details.push(...pgn(main[3], main[4], main[5], k));
+    if (main[2] === 'r' || main[2] === 's') (addPgn(pgn('', main[3], main[4], k)), add(state(main[5])));
+    else if (main.length > 3) addPgn(pgn(main[3], main[4], main[5], k));
   } else if (main[0] === 'N') {
     pos = NOUN[main[1]]?.[k] ?? pos;
-    if (main[1] !== 'p') details.push(...pgn('', main[2], main[3], k), state(main[4]));
+    if (main[1] !== 'p') (addPgn(pgn('', main[2], main[3], k)), add(state(main[4])));
   } else if (main[0] === 'A') {
     pos = ADJ[main[1]]?.[k] ?? pos;
-    details.push(...pgn('', main[2], main[3], k), state(main[4]));
+    addPgn(pgn('', main[2], main[3], k));
+    add(state(main[4]));
   } else if (main[0] === 'P') {
     pos = PRON[main[1]]?.[k] ?? pos;
     const demo = main[1] === 'p' && i > 0 && parts[i - 1] === 'Td' ? DEMONSTRATIVE[main.slice(2, 5)] : undefined;
-    details.push(...pgn(demo ? '' : main[2], main[3], main[4], k));
+    addPgn(pgn(demo ? '' : main[2], main[3], main[4], k));
     if (demo) {
       pos = PRON.d[k];
       pronoun = demo[k];
@@ -275,7 +284,11 @@ export function analyze(raw: string, locale: Locale): Analysis | null {
   }
   const lt = letters[i] ?? '';
   const prep = main === 'R' && lt.length === 1 && PREFIX[`R:${lt}`] ? { he: lt, t: PREFIX[`R:${lt}`][k] } : undefined;
-  return { prefixes, pos, details: details.filter(Boolean), suffix, aramaic, pronoun, prep };
+  const count = (x: string) => (x.match(/[א-ת]/g) ?? []).length;
+  const all = count(letters.join(''));
+  const pre = count(letters.slice(0, i).join(''));
+  const suf = sufCode ? count(sufHe) : 0;
+  return { prefixes, pos, details: details.filter(Boolean), tags: tags.filter(Boolean), suffix, aramaic, pronoun, prep, split: [pre, all - pre - suf, suf] };
 }
 
 /**
