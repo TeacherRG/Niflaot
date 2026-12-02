@@ -20,6 +20,8 @@ export interface TtsEnv {
   TTS_MODEL?: string;
   /** a prebuilt voice of Gemini TTS; Charon — a calm, clear male voice */
   TTS_VOICE?: string;
+  /** Gemini requests a day for the Hebrew cards of «Святой язык» (default HE_DAILY) */
+  TTS_HE_DAILY?: string;
   NARRATOR: DurableObjectNamespace<Narrator>;
   GATE: DurableObjectNamespace<GeminiGate>;
 }
@@ -32,6 +34,8 @@ const MAX_TEXT = 4000;
 const PIECE = 1024 * 1024;
 /** a recording with dropouts (`dropouts`) is made again — at most this many times in all; then the best one is kept */
 const TAKES = 3;
+/** Gemini requests a day for the Hebrew cards of «Святой язык» (var TTS_HE_DAILY) */
+const HE_DAILY = 40;
 
 /**
  * How the narrator reads: said to the model before the text (it is not read aloud). Short and plain: with a longer
@@ -47,9 +51,14 @@ const STYLE: Record<string, string> = {
 };
 // 3: the parts recorded by a fallback model when the quota ran out (they clicked) are recorded anew
 // 4: a part is recorded in pieces of ≤ MAX_TAKE (≈ 40 s): whole parts (≈ 1.5 min) clicked after the first minute
-const STYLE_VERSION = 4;
+// 5: pieces with clicks no longer taken at once (PIECE_CLEAN), joins — quiet hiss and fades, not digital zero (01.12.2026)
+const STYLE_VERSION = 5;
 /** the pause between the joined pieces of a part, seconds */
 const JOIN_PAUSE = 0.35;
+/** a piece (≈ 35 s) with at most this many dropouts is taken at once; otherwise the best of TAKES */
+const PIECE_CLEAN = 1;
+/** fade in / out at the cut edges of a piece, seconds: a cut on a non-zero sample clicks */
+const EDGE_FADE = 0.008;
 
 interface Part {
   h: string;
@@ -163,6 +172,9 @@ export class Narrator extends DurableObject<TtsEnv> {
       if (e instanceof NotFound) return new Response('Not found', { status: 404 });
       // the day's limit of Gemini is spent: the recorded parts still play, the new ones — tomorrow
       // X-Quota — which limit of Gemini (per minute / per day, free tier or paid): scripts/tts-prerecord.ts waits or stops
+      // a per-minute limit (many first listeners at once) is not «tomorrow»: «busy», try again in a minute
+      if (e instanceof Quota && !/PerDay/i.test(e.message) && e.message !== 'quota')
+        return new Response('busy', { status: 503, headers: { 'Retry-After': '60', 'X-Quota': e.message } });
       if (e instanceof Quota) return new Response('quota', { status: 503, headers: { 'Retry-After': String(e.retry ?? 3600), 'X-Quota': e.message } });
       console.error('tts', e);
       // X-Error — what Gemini answered (scripts/tts-prerecord.ts prints it; a header is ASCII only)
@@ -190,24 +202,31 @@ export class Narrator extends DurableObject<TtsEnv> {
     // Gemini's audio goes bad after about a minute (clicks, breaks): the part is recorded in short pieces, joined
     const pieces = await Promise.all(takesOf(part.text).map((t, i) => this.piece(lang, t, voice, `${slug} ${hash} #${i + 1}`)));
     const rate = pieces[0].rate;
-    const gap = new Int16Array(Math.round(rate * JOIN_PAUSE));
-    const all = pieces.flatMap((p, i) => (i ? [gap, trim(p.pcm)] : [trim(p.pcm)]));
+    const gap = roomTone(Math.round(rate * JOIN_PAUSE));
+    const all = pieces.flatMap((p, i) => (i ? [gap, fade(trim(p.pcm), rate)] : [fade(trim(p.pcm), rate)]));
     const out = new Int16Array(all.reduce((n, x) => n + x.length, 0));
     let o = 0;
     for (const x of all) out.set(x, o), (o += x.length);
     return wav(new Uint8Array(out.buffer), rate);
   }
 
-  /** one piece of a part; Gemini's audio is now and then cut by dropouts — only a clean take is used */
+  /**
+   * One piece of a part; Gemini's audio is now and then cut by dropouts. A piece is ≈ 35 s: a clean one has 0–1 holes,
+   * so a take with more is asked again and the best of TAKES is kept (before 01.12.2026 a take with up to 5 holes — 5
+   * audible clicks — was taken at once; with 3 pieces the part then failed the check of the stored file, was deleted and
+   * recorded anew for the next listener: the first listener heard clicks, the next one — a new, cleaner take).
+   */
   private async piece(lang: string, text: string, voice: string, what: string): Promise<Pcm> {
+    let best: Pcm | null = null;
     let fewestHoles = Infinity;
     for (let take = 1; take <= TAKES; take++) {
       const p = await speak(this.env, lang, text, voice);
       const holes = dropouts(p.pcm, p.rate);
-      if (holes <= MAX_DROPOUTS) return p;
+      if (holes <= PIECE_CLEAN) return p;
       console.error('tts', what, 'take', take, 'dropouts', holes);
-      fewestHoles = Math.min(fewestHoles, holes);
+      if (holes < fewestHoles) (best = p), (fewestHoles = holes);
     }
+    if (best && fewestHoles <= MAX_DROPOUTS) return best;
     throw new Error(`gemini audio quality: all ${TAKES} takes exceeded ${MAX_DROPOUTS} dropouts (fewest: ${fewestHoles})`);
   }
 }
@@ -219,7 +238,15 @@ export class Narrator extends DurableObject<TtsEnv> {
  */
 export class GeminiGate extends DurableObject<TtsEnv> {
   async fetch(req: Request): Promise<Response> {
-    const { model, body } = await req.json<{ model: string; body: unknown }>();
+    const { model, body, lang } = await req.json<{ model: string; body: unknown; lang?: string }>();
+    // the Hebrew cards of «Святой язык» — one request per word: they must not eat the day's requests of the lessons and
+    // Пророки (02.12.2026: «лимит исчерпан» on a paid plan — the cards had spent it); beyond — the browser's voice
+    if (lang === 'he') {
+      const key = `he:${new Date().toISOString().slice(0, 10)}`;
+      const used = (await this.ctx.storage.get<number>(key)) ?? 0;
+      if (used >= Number(this.env.TTS_HE_DAILY ?? HE_DAILY)) return new Response('he-budget', { status: 503 });
+      await this.ctx.storage.put(key, used + 1);
+    }
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': this.env.GEMINI_API_KEY! },
@@ -272,6 +299,33 @@ function trim(pcm: Int16Array): Int16Array {
   return pcm.subarray(a, b);
 }
 
+/** a short fade in and out: the trimmed edges never start or end on a jump */
+function fade(pcm: Int16Array, rate: number): Int16Array {
+  const out = pcm.slice();
+  const n = Math.min(Math.round(rate * EDGE_FADE), out.length >> 1);
+  for (let i = 0; i < n; i++) {
+    const k = i / n;
+    out[i] = Math.round(out[i] * k);
+    out[out.length - 1 - i] = Math.round(out[out.length - 1 - i] * k);
+  }
+  return out;
+}
+
+/**
+ * The pause between pieces: not digital zero but a very quiet hiss (±4…6 of 32768, ≈ −76 dB, inaudible). Exact zero
+ * between pieces was counted by `dropouts` as a hole — every join was one, and the stored file of a part of 3–4 pieces
+ * failed the check (holesOf) and was deleted and recorded again on the next request.
+ */
+function roomTone(n: number): Int16Array {
+  const out = new Int16Array(n);
+  let x = 12345;
+  for (let i = 0; i < n; i++) {
+    x = (x * 1103515245 + 12345) & 0x7fffffff;
+    out[i] = (x & 1 ? 1 : -1) * (4 + ((x >> 8) % 3));
+  }
+  return out;
+}
+
 async function speak(env: TtsEnv, lang: string, text: string, voice: string): Promise<Pcm> {
   const models = [env.TTS_MODEL || DEFAULT_MODEL, ...FALLBACK_MODELS.filter((x) => x !== env.TTS_MODEL)];
   let rateWaits = 0;
@@ -281,6 +335,7 @@ async function speak(env: TtsEnv, lang: string, text: string, voice: string): Pr
         method: 'POST',
         body: JSON.stringify({
           model,
+          lang,
           body: {
             contents: [{ parts: [{ text: `${STYLE[lang]}\n\n${text}` }] }],
             generationConfig: {
@@ -295,13 +350,14 @@ async function speak(env: TtsEnv, lang: string, text: string, voice: string): Pr
         console.error('tts', model, 429, body.slice(0, 500));
         const quota = quotaOf(body);
         // a per-minute limit passes in seconds: wait and ask again instead of «tomorrow»
-        if (!/PerDay/i.test(quota.message) && (quota.retry ?? 15) <= 30 && ++rateWaits <= 3) {
+        if (!/PerDay/i.test(quota.message) && (quota.retry ?? 15) <= 60 && ++rateWaits <= 4) {
           await new Promise((res) => setTimeout(res, ((quota.retry ?? 15) + 1) * 1000));
           attempt--;
           continue;
         }
         throw quota;
       }
+      if (r.status === 503 && (await r.clone().text()) === 'he-budget') throw new Quota('he budget PerDay');
       if (r.status === 404) break;
       if (!r.ok) throw new Error(`gemini ${model} ${r.status}: ${(await r.text()).slice(0, 300)}`);
       const out = await r.json<{

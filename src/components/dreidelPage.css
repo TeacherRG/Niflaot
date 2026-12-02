@@ -1,41 +1,654 @@
-.dreidel-page{max-width:850px;margin:0 auto;padding:20px 16px 48px;color:var(--ink)}
-.dreidel-hero{text-align:center;padding:28px 12px 22px}.dreidel-hero>span{font-size:54px}.dreidel-hero h1{margin:8px 0;font-size:clamp(25px,6vw,38px)}.dreidel-hero p,.dreidel-muted{color:var(--muted);line-height:1.55}
-.dreidel-panel,.dreidel-rules,.dreidel-room{padding:20px;margin:14px 0;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:0 6px 24px #15213a0b}
-.dreidel-panel h2,.dreidel-rules h2{margin-top:0}.dreidel-primary{background:var(--tchelet);color:white;border-color:var(--tchelet)}.dreidel-panel>.dreidel-primary{width:100%;min-height:48px}
-.dreidel-or{text-align:center;color:var(--muted);margin:18px 0}.dreidel-join{display:flex;gap:10px;align-items:end}.dreidel-join label,.dreidel-join-card label{display:grid;gap:7px;flex:1;font-weight:650}.dreidel-join input,.dreidel-join-card input{min-width:0;width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:inherit;letter-spacing:.08em}
-.dreidel-rules ul{padding-inline-start:24px;line-height:1.9}.dreidel-rules p{color:var(--muted);line-height:1.6}
-.dreidel-error{color:var(--bad);font-weight:650}.dreidel-room h1{text-align:center}.dreidel-invite{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;padding:10px 0 22px}.dreidel-invite>div{display:grid;justify-items:center;gap:8px}.dreidel-code{font-size:36px;letter-spacing:.16em;font-variant-numeric:tabular-nums}.dreidel-whatsapp{background:#16865A;color:white;border-color:#16865A}.dreidel-copy{border:0;background:none;color:var(--tchelet);font:inherit;text-decoration:underline;cursor:pointer;padding:8px}
-.dreidel-player-list,.dreidel-coins{list-style:none;margin:12px 0;padding:0;display:grid;gap:7px}.dreidel-player-list li,.dreidel-coins li{display:flex;justify-content:space-between;padding:10px 12px;border-radius:10px;background:var(--paper)}
-.dreidel-room>.dreidel-primary{width:100%;min-height:48px}.dreidel-game{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:12px}.dreidel-score{width:100%;box-sizing:border-box;display:flex;justify-content:space-between;gap:10px;padding:12px;border-radius:12px;background:var(--paper)}.dreidel-score b{font-variant-numeric:tabular-nums}.dreidel-last{margin:0;text-align:center}.dreidel-coins{width:100%;box-sizing:border-box}.dreidel-coins li{width:100%;box-sizing:border-box}.dreidel-spin{width:100%;min-height:52px;font-size:18px}.dreidel-finished{color:var(--gold);text-align:center}.dreidel-host-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}
-@media(max-width:520px){.dreidel-panel,.dreidel-rules,.dreidel-room{padding:15px;border-radius:14px}.dreidel-join{align-items:stretch;flex-direction:column}.dreidel-join button{width:100%}.dreidel-invite{gap:10px}.dreidel-score{font-size:14px}}
+/* «Дрейдл» — the page. One system: the site's fonts (Cormorant — titles, Manrope — text, Plex Mono — numbers), the site's colours,
+   gold hairlines, one kind of card, three kinds of buttons (main — deep tchelet, plain — light with a gold line, brand — WhatsApp,
+   Telegram). Logical properties only (the Hebrew site is right to left). */
+.dreidel-page{max-width:1040px;margin:0 auto;padding:18px 0 56px;color:var(--ink);
+  --dr-radius:20px;--dr-shadow:0 1px 2px rgba(20,26,51,.05),0 14px 36px -18px rgba(20,26,51,.28);
+  --dr-main:linear-gradient(180deg,#3460AD 0%,#22427F 100%);--dr-main-hover:linear-gradient(180deg,#3A6BC0 0%,#264A8E 100%)}
 
-.dreidel-guest-choice{display:flex!important;grid-template-columns:auto 1fr;align-items:center;gap:9px;font-weight:500!important;color:var(--muted)}.dreidel-guest-choice input{width:auto!important;min-width:0;accent-color:var(--tchelet)}.dreidel-coins li.out{opacity:.5;text-decoration:line-through}
-.dreidel-seat{margin:6px 0 18px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}.dreidel-seat h2{margin:0 0 6px}.dreidel-seated{text-align:center;font-weight:650;color:var(--ok-deep);margin:4px 0 14px}
-.dreidel-bots{display:flex;gap:10px;margin:10px 0 16px}.dreidel-bots .btn{flex:1;min-height:48px;font-size:20px}.dreidel-bots .btn.on{background:var(--tchelet-deep);color:#fff;border-color:var(--tchelet-deep)}
-/* the game table: the pot on it, the dreidel, the result — one screen on a phone */
-.dreidel-room h1{font-size:clamp(22px,5.6vw,30px);margin:0 0 12px}
-.dreidel-game{gap:10px}
-.dreidel-table{position:relative;width:min(100%,420px,50svh);margin-inline:auto}
+/* ── the header: first on the page ─────────────────────────────────────────────────────────── */
+.dreidel-head{display:flex;align-items:flex-start;gap:16px;padding:6px 2px 14px}
+.dreidel-head-text{flex:1;min-width:0}
+.dreidel-eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.dreidel-eyebrow .he{font-size:15px;letter-spacing:0;text-transform:none;font-weight:700}
+.dreidel-head h1{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:4px 0 0;font-family:var(--f-display);font-weight:600;font-size:clamp(32px,6.4vw,50px);line-height:1.04;letter-spacing:-.005em;text-wrap:balance}
+.dreidel-head p{margin:10px 0 0;max-width:40em;color:var(--muted);font-size:16px;line-height:1.55}
+.dreidel-who{font-family:var(--f-body);font-size:14px;font-weight:700;letter-spacing:.01em;padding:5px 12px;border-radius:999px;background:var(--gold-soft);border:1px solid var(--gold-line);color:var(--gold-deep);line-height:1.3;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dreidel-sound{flex:none;display:grid;place-items:center;width:46px;height:46px;margin-top:2px;border-radius:50%;border:1px solid var(--gold-line);background:var(--surface);box-shadow:var(--shadow);font-size:19px;line-height:1;cursor:pointer;transition:border-color .15s,transform .15s}
+.dreidel-sound:hover{border-color:var(--gold)}.dreidel-sound:active{transform:scale(.95)}
+.dreidel-sound[aria-pressed="false"]{opacity:.7}
+
+/* «ХАНУКА!» — centred: the menorah, the title in gold, the countdown in digit tiles (each digit rolls in when it changes);
+   on the home page it sits on the lower edge of the picture. CSS only: transforms and opacity, no scripts, no images. */
+.dreidel-chanukah{position:relative;z-index:1;display:grid;justify-items:center;gap:6px;width:fit-content;max-width:100%;margin:0 auto 20px;padding:14px 26px 16px;border-radius:22px;
+  background:radial-gradient(130% 120% at 50% 0%,#2F4F93 0%,#17234A 55%,#0D1430 100%);border:1px solid rgba(232,199,121,.55);color:#F8E7B0;text-align:center;overflow:hidden;isolation:isolate;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 18px 40px -20px rgba(9,14,31,.85)}
+.dreidel-chanukah::before{content:'';position:absolute;inset:-40% -60%;z-index:-1;background:linear-gradient(100deg,transparent 40%,rgba(255,231,160,.14) 50%,transparent 60%);transform:translateX(-60%);animation:dreidel-sheen 6s ease-in-out infinite}
+.dreidel-chanukah.overlap{margin-top:-44px}
+.dreidel-ch-title{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,7vw,40px);line-height:1;letter-spacing:.14em;text-transform:uppercase;padding-inline-start:.14em;
+  background:linear-gradient(180deg,#FFF4CC 0%,#F3D27E 45%,#C9993A 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 8px rgba(243,210,126,.35))}
+.dreidel-countdown{display:flex;align-items:center;gap:3px;direction:ltr;font-family:var(--f-num);font-weight:600;font-variant-numeric:tabular-nums}
+.dreidel-countdown .dg{display:grid;place-items:center;width:clamp(26px,7.4vw,36px);height:clamp(38px,10vw,50px);border-radius:8px;font-size:clamp(22px,6.2vw,32px);line-height:1;color:#FFF1C2;overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.12) 0 50%,rgba(255,255,255,.05) 50% 100%);border:1px solid rgba(232,199,121,.3);box-shadow:inset 0 -2px 6px rgba(0,0,0,.25);animation:dreidel-roll .38s cubic-bezier(.2,.8,.2,1)}
+.dreidel-countdown .sep{font-style:normal;font-size:clamp(20px,5.6vw,28px);color:rgba(243,210,126,.75);padding:0 1px;animation:dreidel-blink 1s steps(1) infinite}
+.dreidel-ch-line{font-weight:650;font-size:15px;line-height:1.35}.dreidel-ch-line small{display:block;font-weight:500;font-size:13px;color:#E7D7A6}
+.dreidel-menorah{display:flex;align-items:flex-end;gap:5px;height:30px;direction:ltr}
+.dreidel-menorah i{position:relative;width:5px;height:15px;border-radius:2px;background:rgba(248,231,176,.28)}
+.dreidel-menorah i.shamash{height:22px;margin-inline:4px}
+.dreidel-menorah i.lit{background:linear-gradient(180deg,#FFF3C9,#E8C779)}
+.dreidel-menorah i.lit::before{content:'';position:absolute;left:50%;top:-9px;width:6px;height:9px;margin-left:-3px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff6c8,#f59e0b 70%);box-shadow:0 0 10px 3px rgba(245,158,11,.5);transform-origin:50% 100%;animation:dreidel-flame 1.6s ease-in-out infinite alternate}
+.dreidel-menorah i:nth-child(odd).lit::before{animation-duration:1.3s}
+@keyframes dreidel-flame{from{transform:scaleY(1) rotate(-2deg)}to{transform:scaleY(1.2) rotate(2deg)}}
+@keyframes dreidel-roll{from{transform:translateY(-60%);opacity:0}to{transform:none;opacity:1}}
+@keyframes dreidel-blink{50%{opacity:.35}}
+@keyframes dreidel-sheen{0%,35%{transform:translateX(-60%)}75%,100%{transform:translateX(60%)}}
+.dreidel-lead{margin:0 auto 20px;max-width:40em;text-align:center;color:var(--muted);font-size:16px;line-height:1.55}
+.dreidel-footnote{max-width:46em;margin:22px auto 0;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;line-height:1.55;text-align:center}
+
+/* ── cards ──────────────────────────────────────────────────────────────────────────────────── */
+.dreidel-panel,.dreidel-rules,.dreidel-room{position:relative;margin:0 0 16px;padding:24px;border:1px solid var(--line);border-radius:var(--dr-radius);background:var(--surface);box-shadow:var(--dr-shadow)}
+.dreidel-panel h2,.dreidel-rules h2,.dreidel-room h2,.dreidel-seat h2{margin:0 0 10px;font-family:var(--f-display);font-weight:700;font-size:26px;line-height:1.12;letter-spacing:-.005em}
+.dreidel-muted{color:var(--muted);line-height:1.55;font-size:15px}
+.dreidel-error{color:var(--bad);font-weight:650}
+.dreidel-soft{opacity:.6}
+
+/* ── buttons ────────────────────────────────────────────────────────────────────────────────── */
+.dreidel-page .btn,.dreidel-hint .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:12px;border:1px solid var(--gold-line);background:var(--surface);color:var(--ink);font-family:var(--f-body);font-size:15px;font-weight:700;letter-spacing:.005em;text-decoration:none;text-align:center;line-height:1.25;box-shadow:0 1px 2px rgba(20,26,51,.06);transition:border-color .15s,background .15s,color .15s,transform .12s,box-shadow .15s}
+.dreidel-page .btn:hover:not(:disabled),.dreidel-hint .btn:hover:not(:disabled){border-color:var(--gold);background:var(--gold-soft);color:var(--ink)}
+.dreidel-page .btn:active:not(:disabled),.dreidel-hint .btn:active:not(:disabled){transform:translateY(1px)}
+.dreidel-page .btn:focus-visible,.dreidel-hint .btn:focus-visible{outline:3px solid color-mix(in srgb,var(--tchelet) 40%,transparent);outline-offset:2px}
+.dreidel-page .btn.dreidel-primary,.dreidel-hint .btn.dreidel-primary{min-height:52px;border:1px solid #1C3770;background:var(--dr-main);color:#fff;font-size:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 22px -12px rgba(34,66,127,.75)}
+.dreidel-page .btn.dreidel-primary:hover:not(:disabled),.dreidel-hint .btn.dreidel-primary:hover:not(:disabled){background:var(--dr-main-hover);color:#fff;border-color:#1C3770}
+.dreidel-page .btn.dreidel-whatsapp,.dreidel-hint .btn.dreidel-whatsapp{background:#16865A;border-color:#127A51;color:#fff}
+.dreidel-page .btn.dreidel-whatsapp:hover:not(:disabled),.dreidel-hint .btn.dreidel-whatsapp:hover:not(:disabled){background:#12774F;color:#fff;border-color:#106B47}
+.dreidel-page .btn.dreidel-telegram,.dreidel-hint .btn.dreidel-telegram{background:#2A8BC9;border-color:#2580BA;color:#fff}
+.dreidel-page .btn.dreidel-telegram:hover:not(:disabled),.dreidel-hint .btn.dreidel-telegram:hover:not(:disabled){background:#237DB6;color:#fff;border-color:#1F72A7}
+.dreidel-page .btn:disabled{opacity:.45;cursor:default}
+.dreidel-copy{display:inline-block;border:0;background:none;color:var(--tchelet);font:inherit;font-weight:650;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px 2px}
+.dreidel-stack{display:grid;gap:10px}.dreidel-stack .btn{width:100%}
+
+/* ── home: the cover (picture + start), the other ways, the rules ───────────────────────────── */
+.dreidel-cover{display:grid;gap:16px;margin-bottom:16px}
+.dreidel-hero-art{display:block;width:100%;height:auto;aspect-ratio:1280/714;object-fit:cover;object-position:50% 55%;margin:0 0 0;border-radius:var(--dr-radius);box-shadow:0 18px 40px -22px rgba(20,26,51,.55);background:var(--gold-soft)}
+.dreidel-start{margin:0;display:flex;flex-direction:column;justify-content:center;border-top:3px solid var(--gold-2)}
+.dreidel-start>.dreidel-primary{width:100%}
+.dreidel-or{display:flex;align-items:center;gap:12px;margin:18px 0 12px;color:var(--muted);font-size:13px;font-weight:600;letter-spacing:.04em}
+.dreidel-or::before,.dreidel-or::after{content:'';flex:1;height:1px;background:var(--line)}
+.dreidel-join{display:flex;gap:10px;align-items:end}
+.dreidel-join label,.dreidel-join-card label{display:grid;gap:7px;flex:1;font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--ink-2)}
+.dreidel-join input,.dreidel-join-card input,.dreidel-local-names input{min-width:0;width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font:inherit;font-size:17px;transition:border-color .15s,box-shadow .15s,background .15s}
+.dreidel-join input{font-family:var(--f-num);font-size:20px;letter-spacing:.22em;text-transform:uppercase}
+.dreidel-join input::placeholder{letter-spacing:.22em;opacity:.45}
+.dreidel-join input:focus,.dreidel-join-card input:focus,.dreidel-local-names input:focus{outline:none;border-color:var(--tchelet);background:var(--surface);box-shadow:0 0 0 4px color-mix(in srgb,var(--tchelet) 16%,transparent)}
+.dreidel-join .btn{min-height:48px;padding-inline:22px}
+
+.dreidel-ways{display:grid;gap:16px;margin-bottom:16px}
+.dreidel-way{margin:0;display:flex;flex-direction:column;gap:6px}
+.dreidel-way h2{margin:6px 0 0;font-size:23px}
+.dreidel-way p{margin:0 0 10px;flex:1}
+.dreidel-way .btn{align-self:stretch}
+.dreidel-way-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--tchelet-soft);color:var(--tchelet-deep);border:1px solid var(--tchelet-line)}
+
+.dreidel-rules h2{margin-bottom:14px}
+.dreidel-letters{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dreidel-letters li{padding:14px;border-radius:14px;background:var(--gold-soft);border:1px solid var(--gold-line);font-size:14.5px;line-height:1.45;color:var(--ink-2)}
+.dreidel-letters li b{display:block;margin-bottom:4px;font-size:14px;font-weight:700;color:var(--gold-deep)}
+.dreidel-letters li b::first-letter{font-family:var(--f-he);font-size:34px;font-weight:900;line-height:1;color:var(--ink);margin-inline-end:4px}
+.dreidel-rules p{margin:0 0 8px;color:var(--muted);line-height:1.6}
+
+/* ── setup of a game on this device; the host's lobby ───────────────────────────────────────── */
+.dreidel-setup{max-width:620px;margin-inline:auto}
+.dreidel-setup>.dreidel-panel{border-top:3px solid var(--gold-2)}
+.dreidel-setup>.dreidel-panel>.dreidel-primary{width:100%;margin-top:6px}
+.dreidel-setup>.dreidel-copy{display:block;text-align:center}
+.dreidel-bots{display:flex;gap:10px;margin:6px 0 16px}
+.dreidel-page .dreidel-bots .btn{flex:1;min-height:56px;font-family:var(--f-num);font-size:22px}
+.dreidel-page .dreidel-bots .btn.on,.dreidel-page .dreidel-rule .btn.on{background:var(--tchelet-deep);border-color:var(--tchelet-deep);color:#fff;box-shadow:0 8px 18px -12px rgba(34,66,127,.9)}
+.dreidel-local-names{list-style:none;margin:12px 0;padding:0;display:grid;gap:8px;counter-reset:dr-name}
+.dreidel-local-names li{display:flex;gap:8px;align-items:center;counter-increment:dr-name}
+.dreidel-local-names li::before{content:counter(dr-name);flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gold-soft);border:1px solid var(--gold-line);color:var(--gold-deep);font-family:var(--f-num);font-size:13px;font-weight:600}
+.dreidel-remove{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:20px;line-height:1;cursor:pointer}
+.dreidel-remove:hover{border-color:var(--bad);color:var(--bad)}
+
+/* the house rules: coins, rounds, ש / פ */
+.dreidel-rules-set{margin:16px 0;padding:0;border:1px solid var(--gold-line);border-radius:14px;background:var(--surface);text-align:start;overflow:hidden}
+.dreidel-rules-set summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;padding:13px 16px;cursor:pointer;font-weight:700;list-style:none}
+.dreidel-rules-set summary::-webkit-details-marker{display:none}
+.dreidel-rules-set summary::after{content:'';margin-inline-start:auto;align-self:center;width:8px;height:8px;border-inline-end:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg);transition:transform .2s}
+.dreidel-rules-set[open] summary::after{transform:rotate(-135deg)}
+.dreidel-rules-set summary small{font-weight:500;color:var(--muted)}
+.dreidel-rules-set[open] summary{border-bottom:1px solid var(--line-soft);background:var(--gold-soft)}
+.dreidel-rule{padding:12px 16px 0}.dreidel-rule:last-child{padding-bottom:16px}
+.dreidel-rule>span{display:block;font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:8px}
+.dreidel-rule>div{display:flex;flex-wrap:wrap;gap:8px}
+.dreidel-page .dreidel-rule .btn{min-height:42px;min-width:52px;padding-inline:14px}
+
+.dreidel-room>.dreidel-primary{width:100%}
+.dreidel-room>h2{margin-top:18px}
+.dreidel-invite{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;margin:0 0 18px;padding:20px;border-radius:16px;background:var(--paper);border:1px dashed var(--gold-line)}
+.dreidel-invite>div{display:grid;justify-items:center;gap:8px;min-width:0}
+.dreidel-invite>div>b{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.dreidel-invite svg,.dreidel-invite canvas,.dreidel-invite img{border-radius:12px;background:#fff;padding:8px;box-shadow:var(--shadow)}
+.dreidel-code{font-family:var(--f-num);font-size:40px;font-weight:600;letter-spacing:.2em;padding-inline-start:.2em;color:var(--ink);font-variant-numeric:tabular-nums}
+.dreidel-share{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px 0}
+.dreidel-page .dreidel-share .btn,.dreidel-hint .dreidel-share .btn{min-height:42px;padding-inline:14px;font-size:14px}
+.dreidel-hint .dreidel-share{margin:12px 0}
+.dreidel-player-list{list-style:none;margin:10px 0 4px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.dreidel-player-list li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--paper);border:1px solid var(--line-soft);font-weight:600;min-width:0}
+.dreidel-player-list li::before{content:'';flex:none;width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 18%,transparent)}
+.dreidel-player-list li span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dreidel-seat{margin:0 0 18px;padding:18px;border:1px solid var(--gold-line);border-radius:16px;background:var(--gold-soft)}
+.dreidel-seat h2{font-size:22px;margin-bottom:4px}
+.dreidel-seated{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 16px;padding:10px 14px;border-radius:12px;background:var(--ok-soft);color:var(--ok-deep);font-weight:700;text-align:center}
+.dreidel-join-card{display:grid;gap:12px;margin:12px 0}
+.dreidel-join-card .btn{width:100%}
+.dreidel-guest-choice{display:flex!important;align-items:center;gap:9px;font-weight:500!important;color:var(--muted)}.dreidel-guest-choice input{width:auto!important;min-width:0;accent-color:var(--tchelet)}
+.dreidel-langs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line-soft)}
+.dreidel-langs span{font-size:13px;font-weight:700;color:var(--muted);margin-inline-end:4px}
+.dreidel-page .dreidel-langs .btn{min-height:36px;padding:5px 12px;font-size:13px}
+.dreidel-page .dreidel-langs .btn.on{background:var(--tchelet-deep);border-color:var(--tchelet-deep);color:#fff}
+.dreidel-host-actions{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.dreidel-host-actions>.dreidel-rules-set{flex-basis:100%;margin:0}
+.dreidel-offline{display:grid;gap:10px;margin:14px 0;padding:16px;border-radius:14px;background:var(--paper);text-align:center}.dreidel-offline>span{font-weight:650}
+
+/* ── the game: the table (dark, the pot on it), then the turn, the result, the players ─────── */
+.dreidel-play{padding:20px}
+.dreidel-game{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
+.dreidel-stage{min-width:0}
+.dreidel-table{position:relative;width:min(100%,440px,52svh);margin-inline:auto;border-radius:20px;box-shadow:0 0 0 1px rgba(232,199,121,.35),0 22px 44px -24px rgba(9,14,31,.9)}
 .dreidel-table .dreidel3d-scene,.dreidel-table .dreidel3d-stage{width:100%;max-width:none}
-.dreidel-pot{position:absolute;z-index:2;top:10px;inset-inline-start:10px;display:grid;grid-template-columns:auto auto;align-items:center;column-gap:8px;padding:8px 14px 8px 10px;border-radius:14px;background:rgba(9,14,31,.72);border:1px solid rgba(232,199,121,.55);color:#F8E7B0;box-shadow:0 6px 18px rgba(0,0,0,.25);backdrop-filter:blur(4px)}
+.dreidel-table .dreidel3d-scene{border-radius:20px}
+.dreidel-pot{position:absolute;z-index:2;top:12px;inset-inline-start:12px;display:grid;grid-template-columns:auto auto;align-items:center;column-gap:8px;padding:8px 14px 8px 10px;border-radius:14px;background:rgba(9,14,31,.72);border:1px solid rgba(232,199,121,.55);color:#F8E7B0;box-shadow:0 6px 18px rgba(0,0,0,.25);backdrop-filter:blur(4px)}
 .dreidel-pot-pile{grid-row:span 2;width:64px;height:40px;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}.dreidel-pot-pile.empty{opacity:.3}
-.dreidel-pot-label{font-size:12px;text-transform:uppercase;letter-spacing:.08em;opacity:.85}
-.dreidel-pot-n{font-size:30px;line-height:1;font-variant-numeric:tabular-nums;color:#FFE7A0;animation:dreidel-pop .45s ease-out}
-.dreidel-turn{position:absolute;z-index:2;bottom:10px;left:50%;transform:translateX(-50%);max-width:80%;padding:7px 12px;border-radius:12px;background:rgba(9,14,31,.6);color:#E6ECF8;font-size:13px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dreidel-turn b{color:#fff}
-.dreidel-wait{margin:0;min-height:52px;display:grid;place-items:center;color:var(--muted);text-align:center}
-.dreidel-result{width:100%;box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:10px 14px;border-radius:14px;background:var(--paper);border:1px solid var(--line);animation:dreidel-in .35s ease-out}
-.dreidel-result.win{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--paper))}
-.dreidel-result.lose{border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
-.dreidel-result>strong{font-family:'Frank Ruhl Libre',serif;font-size:44px;line-height:1;color:var(--tchelet-deep);min-width:40px;text-align:center}
-.dreidel-result>div{display:grid;gap:2px}.dreidel-result span{color:var(--muted)}.dreidel-ante{font-size:14px;color:var(--gold-deep)!important;font-weight:600}
-.dreidel-coins{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
-.dreidel-coins li.turn{outline:2px solid var(--tchelet);font-weight:650}.dreidel-coins li.mine{background:color-mix(in srgb,var(--tchelet) 8%,var(--paper))}
-.dreidel-coins li i{font-style:normal;color:var(--tchelet)}.dreidel-coins small{color:var(--muted);font-weight:400}
-.dreidel-final{width:100%;box-sizing:border-box;display:grid;justify-items:center;gap:6px;padding:16px;border-radius:16px;background:color-mix(in srgb,var(--gold) 14%,var(--paper));border:1px solid var(--gold);text-align:center;animation:dreidel-in .4s ease-out}
-.dreidel-final>span{font-size:40px}.dreidel-final h2{margin:0;color:var(--gold-deep)}.dreidel-final p{margin:0;font-size:18px;font-weight:650}
+.dreidel-pot-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;opacity:.85}
+.dreidel-pot-n{font-family:var(--f-num);font-size:30px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;color:#FFE7A0;animation:dreidel-pop .45s ease-out}
+.dreidel-turn{position:absolute;z-index:2;bottom:12px;left:50%;transform:translateX(-50%);max-width:86%;padding:7px 14px;border-radius:999px;background:rgba(9,14,31,.66);border:1px solid rgba(232,199,121,.3);color:#E6ECF8;font-size:13px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dreidel-turn b{color:#fff}.dreidel-round{color:#C9D3EA}
+.dreidel-mark{position:absolute;z-index:2;top:12px;inset-inline-end:14px;font-family:var(--f-display);font-style:italic;font-size:13px;font-weight:500;letter-spacing:.02em;color:rgba(248,231,176,.72);pointer-events:none}
+.dreidel-page .btn.dreidel-spin{width:100%;min-height:58px;font-size:19px;border-radius:14px}
+.dreidel-spin small{font-weight:600;opacity:.85;font-variant-numeric:tabular-nums}
+.dreidel-pass{margin:0;text-align:center;font-weight:700;color:var(--tchelet-deep)}
+.dreidel-wait{margin:0;min-height:58px;display:grid;place-items:center;padding:8px 14px;border-radius:14px;background:var(--paper);border:1px dashed var(--line);color:var(--muted);text-align:center;font-weight:600}
+.dreidel-timer{width:100%;margin:2px auto 0;text-align:center;font-size:13.5px;color:var(--muted)}
+.dreidel-timer-bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:6px}
+.dreidel-timer-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--gold-2),var(--gold));transition:width .5s linear}
+.dreidel-timer.low{color:var(--bad-deep);font-weight:700}.dreidel-timer.low .dreidel-timer-bar i{background:var(--bad-deep)}
+.dreidel-clock{font-variant-numeric:tabular-nums;color:#F8E7B0}.dreidel-clock.low{color:#FF9A8A;font-weight:800}
+
+.dreidel-result{width:100%;display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);animation:dreidel-in .35s ease-out}
+.dreidel-result.win{border-color:var(--gold-2);background:linear-gradient(135deg,var(--gold-soft),var(--surface))}
+.dreidel-result.lose{border-color:color-mix(in srgb,var(--bad) 40%,var(--line))}
+.dreidel-result>strong{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:14px;background:radial-gradient(circle at 50% 35%,#2B4F95,#15204A);color:#F8E7B0;font-family:var(--f-he);font-size:38px;line-height:1;box-shadow:inset 0 0 0 1px rgba(232,199,121,.5)}
+.dreidel-result>div{display:grid;gap:2px;min-width:0}.dreidel-result b{font-size:15.5px}.dreidel-result span{color:var(--muted);font-size:14px}
+.dreidel-ante{font-size:13.5px;color:var(--gold-deep)!important;font-weight:600}
+
+.dreidel-coins{list-style:none;margin:2px 0 0;padding:0;width:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.dreidel-coins li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:var(--paper);border:1px solid var(--line-soft);transition:background .2s,border-color .2s}
+.dreidel-coins li>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.dreidel-coins li>b{white-space:nowrap;font-family:var(--f-num);font-weight:600;font-variant-numeric:tabular-nums}
+.dreidel-coins li.turn{border-color:var(--tchelet);background:var(--tchelet-soft);box-shadow:0 0 0 1px var(--tchelet)}
+.dreidel-coins li.mine{border-color:var(--gold-line);background:var(--gold-soft)}
+.dreidel-coins li.mine.turn{border-color:var(--tchelet);background:var(--tchelet-soft)}
+.dreidel-coins li.out{opacity:.5}.dreidel-coins li.out>span{text-decoration:line-through}
+.dreidel-coins li i{font-style:normal;color:var(--tchelet)}.dreidel-coins small{color:var(--muted);font-weight:500}
+
+.dreidel-final{width:100%;display:grid;justify-items:center;gap:8px;padding:22px 18px;border-radius:18px;background:radial-gradient(120% 90% at 50% 0%,var(--gold-soft),var(--surface) 70%);border:1px solid var(--gold-2);text-align:center;animation:dreidel-in .4s ease-out}
+.dreidel-final>span{font-size:44px;line-height:1}
+.dreidel-final h2{margin:0;font-family:var(--f-display);font-size:30px;font-weight:700;color:var(--gold-deep)}
+.dreidel-final p{margin:0}
+.dreidel-verdict{font-size:19px;font-weight:750}
+.dreidel-account{margin:4px auto;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-weight:650;max-width:34em}.dreidel-account.plus{border-color:var(--gold);color:var(--gold-deep)}
+.dreidel-challenge{display:grid;gap:6px;justify-items:center;margin:6px 0}
+.dreidel-learn{width:100%;display:grid;justify-items:center;gap:6px;margin-top:8px;padding:16px;border-radius:14px;background:var(--surface);border:1px dashed var(--gold)}
+.dreidel-learn b{font-family:var(--f-display);font-size:22px;color:var(--gold-deep)}.dreidel-learn>span{color:var(--muted);line-height:1.5}
+.dreidel-learn .he{font-family:var(--f-he);font-weight:700;font-size:.85em}
+
+/* the pop-up hint */
+.dreidel-hint p{margin:0 0 16px;line-height:1.55;white-space:pre-line}
+.dreidel-hint-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+
 @keyframes dreidel-pop{0%{transform:scale(1.6)}100%{transform:scale(1)}}
 @keyframes dreidel-in{0%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.dreidel-pot-n,.dreidel-result,.dreidel-final{animation:none}}
-@media(max-width:520px){.dreidel-pot-pile{width:52px;height:33px}.dreidel-pot{padding:6px 12px 6px 8px}.dreidel-pot-n{font-size:26px}.dreidel-result>strong{font-size:36px}.dreidel-coins{grid-template-columns:1fr 1fr}.dreidel-coins li{padding:8px 10px;font-size:15px}}
-.dreidel-coins li{gap:8px;align-items:center}.dreidel-coins li>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dreidel-coins li>b{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.dreidel-pot-n,.dreidel-result,.dreidel-final,.dreidel-chanukah::before,.dreidel-countdown .dg,.dreidel-countdown .sep{animation:none}.dreidel-menorah i.lit::before{animation:none}.dreidel-timer-bar i{transition:none}}
+
+/* ── wide screens: the picture beside the start; the table beside the controls ─────────────── */
+@media (min-width:760px),(orientation:landscape) and (max-height:520px){
+  .dreidel-page{padding-top:26px}
+  .dreidel-hero-art{aspect-ratio:21/8}
+  .dreidel-cover{max-width:640px;margin-inline:auto}
+  .dreidel-ways{grid-template-columns:1fr 1fr}
+  .dreidel-letters{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .dreidel-play{padding:26px}
+  .dreidel-game{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:28px}
+  .dreidel-game>*{grid-column:2}
+  .dreidel-game>.dreidel-stage{grid-column:1;grid-row:1/span 12;position:sticky;top:84px}
+  .dreidel-table{width:min(100%,480px,64svh)}
+  .dreidel-coins{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+}
+
+/* ── phones ─────────────────────────────────────────────────────────────────────────────────── */
+@media (max-width:520px){
+  .dreidel-page{padding-top:12px}
+  .dreidel-head{gap:12px;padding-bottom:12px}
+  .dreidel-head p{font-size:15px;margin-top:8px}
+  .dreidel-panel,.dreidel-rules,.dreidel-room{padding:18px 16px;border-radius:18px}
+  .dreidel-play{padding:12px}
+  .dreidel-panel h2,.dreidel-rules h2,.dreidel-room h2{font-size:23px}
+  .dreidel-join{align-items:stretch;flex-direction:column}.dreidel-join .btn{width:100%}
+  .dreidel-invite{gap:12px;padding:16px 12px}
+  .dreidel-code{font-size:34px}
+  .dreidel-pot-pile{width:52px;height:33px}.dreidel-pot{padding:6px 12px 6px 8px}.dreidel-pot-n{font-size:26px}
+  .dreidel-result>strong{width:50px;height:50px;font-size:32px}
+  .dreidel-coins{grid-template-columns:1fr 1fr}.dreidel-coins li{padding:8px 10px;font-size:15px}
+  .dreidel-letters li{padding:12px}
+}
+.dreidel-play>.dreidel-muted{text-align:center;margin:16px 0 0}
+.dreidel-sound{color:var(--ink-2)}.dreidel-sound svg{display:block}.dreidel-head+.dreidel-hero-art{margin-top:4px}
+/* without the picture (the game, the rooms): «ХАНУКА!» and the countdown in one row, so the table stays on the first screen */
+.dreidel-chanukah:not(.overlap){display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 14px;padding:10px 18px;border-radius:18px;margin-bottom:16px}
+.dreidel-chanukah:not(.overlap) .dreidel-ch-title{font-size:clamp(20px,5.4vw,26px)}
+.dreidel-chanukah:not(.overlap) .dreidel-countdown .dg{width:clamp(22px,6vw,28px);height:clamp(32px,8.4vw,38px);font-size:clamp(19px,5vw,24px)}
+.dreidel-chanukah:not(.overlap) .dreidel-countdown .sep{font-size:clamp(17px,4.6vw,22px)}
+.dreidel-chanukah:not(.overlap) .dreidel-ch-line{flex-basis:100%}
+@media (max-width:420px){.dreidel-chanukah:not(.overlap) .dreidel-menorah{display:none}}
+
+/* ══ One screen (owner, 01.12.2026: «любое окно — всё должно помещаться в экран») ══════════════════════════════
+   The page is a column the height of the screen (under the top bar, above the bottom tab bar): the header and the
+   countdown take what they need, the screen's main part takes the rest. The dreidel table is sized by the free space
+   (a size container); the home picture shrinks and grows. On a very small phone the main card scrolls inside — the page never does. */
+html:has(.dreidel-page){height:100%}
+html:has(.dreidel-page) body{height:100%;box-sizing:border-box}
+html:has(.dreidel-page) #root{height:100%;display:flex;flex-direction:column}
+html:has(.dreidel-page) .top{flex:none}
+html:has(.dreidel-page) .colophon{display:none}
+.dreidel-page{flex:1 1 auto;min-height:0;width:100%;display:flex;flex-direction:column;padding:10px 0;box-sizing:border-box}
+.dreidel-page>*{flex:none}
+.dreidel-head{padding:0 2px 8px;align-items:center}
+.dreidel-head h1{font-size:clamp(25px,5.4vw,40px);margin-top:2px}
+.dreidel-chanukah{margin-bottom:10px}
+.dreidel-page>.dreidel-body,.dreidel-page>.dreidel-room,.dreidel-page>.dreidel-setup{flex:1 1 0;min-height:0;overflow:auto;margin-bottom:0;overscroll-behavior:contain}
+.dreidel-page>.dreidel-setup{width:100%}
+.dreidel-footnote{flex:none;margin:8px auto 0;padding-top:6px;font-size:12px;line-height:1.45}
+.dreidel-page>.dreidel-muted,.dreidel-page>.dreidel-error{margin:4px 0}
+
+/* home: the picture takes the free height, the countdown on it */
+.dreidel-art{flex:1 1 0;min-height:120px;position:relative;container-type:size;border-radius:var(--dr-radius);overflow:hidden;box-shadow:0 18px 40px -22px rgba(20,26,51,.55);background:var(--gold-soft);margin-bottom:12px}
+.dreidel-art .dreidel-hero-art{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none;margin:0}
+.dreidel-art .dreidel-chanukah{
+  /* one unit, proportional to the picture (its width, limited by its height): the badge is always a small part of it */
+  --k:clamp(2.4px,min(.95cqw,1.6cqh),5.5px);
+  position:absolute;left:50%;bottom:calc(var(--k) * 2.6);transform:translateX(-50%);margin:0;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:calc(var(--k) * .6) calc(var(--k) * 2);
+  width:max-content;max-width:calc(100% - 20px);padding:calc(var(--k) * 1.5) calc(var(--k) * 3);border-radius:calc(var(--k) * 3);
+  background:radial-gradient(130% 160% at 50% 0%,rgba(47,79,147,.92) 0%,rgba(23,35,74,.92) 60%,rgba(13,20,48,.94) 100%);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 calc(var(--k) * 2) calc(var(--k) * 5) calc(var(--k) * -2) rgba(9,14,31,.7)}
+.dreidel-art .dreidel-menorah{height:calc(var(--k) * 4.6);gap:calc(var(--k) * .7);padding-top:calc(var(--k) * 1.4)}
+.dreidel-art .dreidel-menorah i{width:calc(var(--k) * .8);height:calc(var(--k) * 2.6);border-radius:1px}
+.dreidel-art .dreidel-menorah i.shamash{height:calc(var(--k) * 3.6);margin-inline:calc(var(--k) * .7)}
+.dreidel-art .dreidel-menorah i.lit::before{width:calc(var(--k) * 1.1);height:calc(var(--k) * 1.6);top:calc(var(--k) * -1.7);margin-left:calc(var(--k) * -.55);box-shadow:0 0 calc(var(--k) * 1.6) calc(var(--k) * .4) rgba(245,158,11,.5)}
+.dreidel-art .dreidel-ch-title{font-size:calc(var(--k) * 4.6);letter-spacing:.12em}
+.dreidel-art .dreidel-countdown{gap:calc(var(--k) * .45)}
+.dreidel-art .dreidel-countdown .dg{width:calc(var(--k) * 4.2);height:calc(var(--k) * 5.8);font-size:calc(var(--k) * 4.2);border-radius:calc(var(--k) * 1.1)}
+.dreidel-art .dreidel-countdown .sep{font-size:calc(var(--k) * 3.6);padding:0}
+.dreidel-art .dreidel-ch-line{flex-basis:100%;font-size:calc(var(--k) * 2.9)}
+.dreidel-art .dreidel-ch-line small{font-size:calc(var(--k) * 2.5)}
+.dreidel-page>.dreidel-home{flex:none;overflow:visible;display:grid;gap:10px}
+.dreidel-home .dreidel-start{padding:16px;margin:0}
+.dreidel-home .dreidel-or{margin:12px 0 8px}
+.dreidel-home .dreidel-join{flex-direction:row;align-items:end}
+.dreidel-home .dreidel-join .btn{width:auto}
+.dreidel-home .dreidel-start>.dreidel-muted{margin:0 0 12px}
+.dreidel-ways{grid-template-columns:1fr 1fr;gap:10px;margin:0}
+.dreidel-page .dreidel-ways .btn{min-height:52px;padding:8px 12px;font-size:14px;gap:8px}
+.dreidel-ways .btn svg{flex:none;color:var(--tchelet-deep)}
+.dreidel-howto{justify-self:center;padding:2px 8px;font-size:14px}
+.dreidel-rules{border:0;box-shadow:none;padding:0;margin:0}
+.dreidel-rules .dreidel-letters{margin:12px 0}
+.dreidel-rules p{margin:0 0 10px}
+
+/* the game: the table takes the free height */
+.dreidel-play{display:flex;flex-direction:column;padding:12px}
+.dreidel-play>*{flex:none}
+.dreidel-play>.dreidel-game{flex:1 1 0;min-height:0}
+.dreidel-game{display:flex;flex-direction:column;gap:8px}
+.dreidel-game>*{flex:none}
+.dreidel-game>.dreidel-stage{flex:1 1 0;min-height:110px;container-type:size;display:grid;place-items:center}
+.dreidel-stage .dreidel-table{width:min(100cqw,calc(100cqh / 1.05),560px)}
+.dreidel-stage .dreidel-table .dreidel3d-stage{width:min(100cqw,calc(100cqh / 1.12),560px)}
+.dreidel-game.is-final>.dreidel-stage{display:none}
+.dreidel-game.is-final>.dreidel-final{flex:1 1 0;min-height:0;overflow:auto;align-content:start}
+.dreidel-page .btn.dreidel-spin{min-height:52px}
+.dreidel-wait{min-height:52px;padding:6px 12px}
+.dreidel-timer{margin:0}
+.dreidel-result{padding:8px 12px;gap:12px}
+.dreidel-result>strong{width:44px;height:44px;font-size:30px;border-radius:12px}
+.dreidel-result b{font-size:14.5px}.dreidel-result span{font-size:13px}
+/* the players: one row that scrolls sideways, however many play */
+.dreidel-coins{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+.dreidel-coins li{flex:1 0 140px;padding:8px 12px}
+.dreidel-play>.dreidel-host-actions{margin-top:8px}
+.dreidel-page .dreidel-host-actions .btn{min-height:42px}
+
+/* the host's lobby: QR beside the code, the share buttons small, the seat in one row */
+.dreidel-lobby{padding:16px}
+.dreidel-lobby .dreidel-invite{flex-wrap:nowrap;justify-content:flex-start;gap:14px;padding:12px;margin-bottom:12px}
+.dreidel-lobby .dreidel-invite>svg,.dreidel-lobby .dreidel-invite>canvas,.dreidel-lobby .dreidel-invite>img,.dreidel-lobby .dreidel-invite>:first-child{flex:none;width:112px!important;height:112px!important;padding:6px}
+.dreidel-lobby .dreidel-invite>div{justify-items:start;flex:1;gap:4px}
+.dreidel-lobby .dreidel-code{font-size:30px}
+.dreidel-lobby .dreidel-share{justify-content:flex-start;gap:6px;margin:2px 0 0}
+.dreidel-page .dreidel-lobby .dreidel-share .btn{min-height:34px;padding:4px 10px;font-size:13px;border-radius:9px}
+.dreidel-lobby>h2{font-size:20px;margin:10px 0 4px}
+.dreidel-lobby .dreidel-player-list{margin:0 0 4px}
+.dreidel-lobby .dreidel-rules-set{margin:10px 0}
+.dreidel-lobby>.dreidel-muted{margin:6px 0 0;font-size:13.5px;text-align:center}
+.dreidel-seat{padding:12px 14px;margin-bottom:10px}
+.dreidel-seat h2{font-size:19px;margin:0}
+.dreidel-seat>.dreidel-muted{margin:2px 0 0;font-size:13.5px}
+.dreidel-seat .dreidel-join-card{grid-template-columns:minmax(0,1fr) auto;align-items:end;margin:8px 0 0;gap:8px}
+.dreidel-seat .dreidel-join-card .btn{width:auto;min-height:48px}
+.dreidel-seated{margin-bottom:10px;padding:8px 12px}
+
+/* setting up a game on this device: the names in two columns */
+.dreidel-setup>.dreidel-panel{padding:16px;margin:0 0 8px}
+.dreidel-setup .dreidel-panel h2{font-size:21px;margin-bottom:6px}
+.dreidel-setup .dreidel-panel>.dreidel-muted{margin:0 0 6px;font-size:14px}
+.dreidel-local-names{grid-template-columns:1fr 1fr;margin:8px 0}
+.dreidel-local-names li::before{display:none}
+.dreidel-local-names input{min-height:42px;font-size:16px}
+.dreidel-remove{width:34px;height:34px}
+.dreidel-setup .dreidel-rules-set{margin:10px 0}
+.dreidel-setup>.dreidel-copy{padding:2px}
+
+@media (min-width:760px),(orientation:landscape) and (max-height:520px){
+  .dreidel-page{padding-top:16px;padding-bottom:16px}
+  /* home: the picture on the left, the start on the right */
+  .dreidel-page:has(>.dreidel-home){display:grid;grid-template-columns:minmax(0,1.35fr) minmax(330px,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:24px}
+  .dreidel-page:has(>.dreidel-home)>.dreidel-head{grid-column:1/-1}
+  .dreidel-page:has(>.dreidel-home)>.dreidel-art{grid-column:1;grid-row:2;min-height:0;margin:0}
+  .dreidel-page>.dreidel-home{grid-column:2;grid-row:2;align-self:center;max-width:none;margin:0}
+  .dreidel-home .dreidel-start{padding:22px}
+  /* the game: the table on the left, the rest on the right */
+  .dreidel-game{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:repeat(7,min-content) minmax(0,1fr);column-gap:28px;row-gap:10px;align-content:stretch}
+  .dreidel-game>*{grid-column:2}
+  .dreidel-game>.dreidel-stage{grid-column:1;grid-row:1/-1;position:static;top:auto;min-height:0;height:100%}
+  .dreidel-game.is-final{display:flex;flex-direction:column;max-width:680px;width:100%;margin-inline:auto}
+  .dreidel-coins{flex-wrap:wrap;overflow:auto;max-height:30vh}
+  /* the lobby: the invitation on the left, the players and the start on the right */
+  .dreidel-lobby{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;align-content:start;padding:22px}
+  .dreidel-lobby>*{grid-column:2}
+  .dreidel-lobby>.dreidel-invite{grid-column:1;grid-row:1/span 9;flex-direction:column;align-items:center;padding:20px;margin:0}
+  .dreidel-lobby .dreidel-invite>:first-child{width:180px!important;height:180px!important}
+  .dreidel-lobby .dreidel-invite>div{justify-items:center}
+  .dreidel-lobby .dreidel-share{justify-content:center}
+  .dreidel-setup{max-width:640px}
+}
+@media (max-width:520px){
+  .dreidel-page{padding:8px 0 6px}
+  .dreidel-head:not(.with-art) .dreidel-eyebrow{display:none}
+  .dreidel-head{padding-bottom:6px}
+  .dreidel-sound{width:40px;height:40px}
+  .dreidel-play{padding:10px}
+  .dreidel-lobby{padding:12px}
+  .dreidel-panel,.dreidel-rules{border-radius:16px}
+}
+/* phones held sideways and other low screens: the header in one line, no countdown digits tiles growing */
+@media (max-height:520px){
+  .dreidel-head .dreidel-eyebrow{display:none}
+  .dreidel-head h1{font-size:22px}
+  .dreidel-page>.dreidel-chanukah{padding:6px 14px}
+  .dreidel-page>.dreidel-chanukah .dreidel-menorah{display:none}
+}
+/* fixes after the fit check */
+.dreidel-game{align-items:stretch}
+.dreidel-lobby .dreidel-invite{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:14px;row-gap:2px;align-items:start}
+.dreidel-lobby .dreidel-invite>div{display:contents}
+.dreidel-lobby .dreidel-invite>:first-child{grid-row:1/3;width:84px!important;height:84px!important}
+.dreidel-lobby .dreidel-invite>div>b{grid-column:2;align-self:end;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;font-size:11px}
+.dreidel-lobby .dreidel-code{grid-column:2;align-self:start;font-size:30px;line-height:1.1}
+.dreidel-lobby .dreidel-share{grid-column:1/-1;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:10px;padding-bottom:2px}
+.dreidel-lobby .dreidel-share::-webkit-scrollbar{display:none}
+.dreidel-lobby .dreidel-share .btn{flex:none}
+.dreidel-seat .dreidel-join-card .btn{padding-inline:14px;font-size:14px}
+.dreidel-final{gap:6px;padding:16px 14px}
+.dreidel-final>span{font-size:34px}
+.dreidel-final h2{font-size:26px}
+.dreidel-final .dreidel-share{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:flex-start;max-width:100%}
+.dreidel-final .dreidel-share .btn{flex:none}
+.dreidel-learn{padding:12px;gap:4px;margin-top:4px}
+.dreidel-learn b{font-size:19px}
+@media (min-width:760px),(orientation:landscape) and (max-height:520px){
+  .dreidel-lobby .dreidel-invite{display:flex}
+  .dreidel-lobby .dreidel-invite>div{display:grid}
+  .dreidel-lobby .dreidel-invite>:first-child{width:180px!important;height:180px!important}
+  .dreidel-lobby .dreidel-share{flex-wrap:wrap;overflow:visible}
+  .dreidel-lobby .dreidel-invite>div>b{font-size:12px}
+  .dreidel-lobby .dreidel-code{font-size:40px}
+  .dreidel-final .dreidel-share{flex-wrap:wrap;justify-content:center}
+}
+@media (max-width:520px){
+  .dreidel-setup .dreidel-panel>.dreidel-muted,.dreidel-seat>.dreidel-muted,.dreidel-learn>span{display:none}
+  .dreidel-seat h2{font-size:17px}
+  .dreidel-lobby>h2{font-size:18px;margin-top:6px}
+  .dreidel-head h1{font-size:clamp(22px,6.4vw,28px)}
+}
+@media (max-width:400px){
+  .dreidel-chanukah:not(.overlap){gap:4px 10px;padding:8px 12px}
+  .dreidel-chanukah:not(.overlap) .dreidel-ch-title{font-size:19px;letter-spacing:.1em}
+  .dreidel-chanukah:not(.overlap) .dreidel-countdown .dg{width:21px;height:30px;font-size:18px;border-radius:6px}
+  .dreidel-chanukah:not(.overlap) .dreidel-countdown .sep{font-size:16px}
+}
+/* the end of the game: the last spin is not needed any more; the trophy beside the title; the players in one row */
+.dreidel-game.is-final>.dreidel-result{display:none}
+.dreidel-final{grid-template-columns:auto auto;justify-content:center;column-gap:10px}
+.dreidel-final>*{grid-column:1/-1}
+.dreidel-final>span{grid-column:1;font-size:30px}
+.dreidel-final>h2{grid-column:2;align-self:center;font-size:24px}
+.dreidel-final .dreidel-muted{font-size:13.5px;margin:0}
+.dreidel-final .dreidel-challenge{margin:2px 0;gap:4px}
+.dreidel-final .dreidel-challenge>b{font-size:14px}
+.dreidel-learn{grid-template-columns:auto;justify-items:center}
+.dreidel-game.is-final .dreidel-coins{flex-wrap:nowrap;overflow-x:auto;max-height:none}
+@media (min-width:760px),(orientation:landscape) and (max-height:520px){
+  .dreidel-final{grid-template-columns:auto auto;padding:18px 22px}
+  .dreidel-final>.dreidel-challenge,.dreidel-final>.dreidel-learn{grid-column:auto}
+  .dreidel-final:has(>.dreidel-challenge)>.dreidel-learn{grid-column:auto}
+}
+@media (max-width:520px){
+  .dreidel-learn>b{display:none}
+  .dreidel-learn{padding:0;border:0;background:none;margin:0}
+  .dreidel-final{padding:12px 10px;gap:4px}
+  .dreidel-setup .dreidel-panel>h2{display:none}
+  .dreidel-local-names{gap:6px}
+  .dreidel-local-names input{min-height:38px;font-size:15px;padding:6px 10px}
+  .dreidel-page .dreidel-setup .dreidel-panel>.btn:not(.dreidel-primary){min-height:36px;padding-block:4px;font-size:14px}
+  .dreidel-setup .dreidel-rules-set summary{padding:10px 14px}
+}
+@media (max-height:700px) and (max-width:640px){
+  .dreidel-play .dreidel-result>strong{width:38px;height:38px;font-size:26px}
+  .dreidel-play .dreidel-result span.dreidel-ante{display:none}
+  .dreidel-page .btn.dreidel-spin{min-height:48px;font-size:17px}
+  .dreidel-page .dreidel-host-actions .btn{min-height:38px;padding-block:6px}
+  .dreidel-lobby .dreidel-rules-set summary{padding:9px 14px}
+  .dreidel-page .dreidel-lobby>.dreidel-primary{min-height:46px}
+}
+/* phones held sideways: no countdown on the game pages, a one-line header, two columns */
+@media (max-height:520px){
+  .dreidel-page{padding:6px 0}
+  .dreidel-head{padding-bottom:4px}
+  .dreidel-head h1{font-size:20px}
+  .dreidel-sound{width:36px;height:36px}
+  .dreidel-page>.dreidel-chanukah{display:none}
+  .dreidel-footnote{margin-top:4px;padding-top:4px;font-size:11.5px}
+  .dreidel-play,.dreidel-lobby{padding:10px 14px}
+  .dreidel-home .dreidel-start{padding:12px 16px}
+  .dreidel-home .dreidel-or{margin:6px 0}
+  .dreidel-home .dreidel-join label{font-size:0;gap:0}
+  .dreidel-page .btn.dreidel-primary{min-height:44px}
+  .dreidel-page .dreidel-ways .btn{min-height:42px}
+  .dreidel-page>.dreidel-home{gap:6px}
+  .dreidel-lobby .dreidel-invite>:first-child{width:120px!important;height:120px!important}
+  .dreidel-lobby .dreidel-invite{padding:10px}
+  .dreidel-lobby .dreidel-code{font-size:30px}
+  .dreidel-lobby>h2{font-size:17px;margin-top:4px}
+  .dreidel-seat{padding:8px 12px}.dreidel-seat>.dreidel-muted{display:none}
+  .dreidel-setup{max-width:none}
+  .dreidel-setup>.dreidel-panel{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;grid-auto-flow:dense;align-items:start}
+  .dreidel-setup>.dreidel-panel>*{grid-column:1}
+  .dreidel-setup>.dreidel-panel>.dreidel-rules-set,.dreidel-setup>.dreidel-panel>.dreidel-primary{grid-column:2}
+  .dreidel-setup .dreidel-panel>h2,.dreidel-setup .dreidel-panel>.dreidel-muted{display:none}
+  .dreidel-local-names input{min-height:36px}
+  .dreidel-final>.dreidel-learn>span{display:none}
+  .dreidel-game.is-final{max-width:none}
+  .dreidel-page .btn.dreidel-spin{min-height:44px}
+  .dreidel-wait{min-height:44px}
+}
+/* the countdown in the header row (on a wide screen beside the title, on a phone — the row under it) */
+.dreidel-head{flex-wrap:wrap}
+.dreidel-head>.dreidel-chanukah{margin:0}
+@media (max-width:759px) and (min-height:521px){.dreidel-head>.dreidel-chanukah{order:3;flex-basis:100%;margin-top:6px}}
+@media (min-width:760px),(orientation:landscape) and (max-height:520px){.dreidel-head>.dreidel-chanukah{margin-inline-start:auto}}
+/* setting up on a wide screen: the names on the left, the rules and «Начать» on the right */
+@media (min-width:760px),(orientation:landscape) and (max-height:520px){
+  .dreidel-setup{max-width:900px}
+  .dreidel-setup>.dreidel-panel{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:24px;grid-auto-flow:dense;align-items:start}
+  .dreidel-setup>.dreidel-panel>*{grid-column:1}
+  .dreidel-setup>.dreidel-panel>.dreidel-rules-set,.dreidel-setup>.dreidel-panel>.dreidel-primary{grid-column:2}
+  .dreidel-setup>.dreidel-panel>.dreidel-rules-set{margin-top:0}
+}
+.dreidel-seat .dreidel-join-card label{font-size:0;gap:0}
+@media (max-height:700px) and (max-width:640px){
+  .dreidel-head>.dreidel-chanukah{display:none}
+  .dreidel-lobby>.dreidel-muted,.dreidel-final .dreidel-muted{display:none}
+  .dreidel-seat h2{font-size:16px}
+}
+@media (max-height:520px){
+  .dreidel-head:not(.with-art){display:none}
+  .dreidel-lobby>.dreidel-muted,.dreidel-final .dreidel-muted{display:none}
+  .dreidel-final{padding:10px}
+}
+/* the end: the trophy and the title in one line; on a wide screen «позвать друзей» and «Ханука самеах» side by side */
+.dreidel-final{grid-template-columns:minmax(0,1fr);justify-items:center}
+.dreidel-final>*{grid-column:1/-1}
+.dreidel-final-head{display:flex;align-items:center;justify-content:center;gap:10px}
+.dreidel-final-head>span{font-size:30px;line-height:1}
+.dreidel-final-head>h2{margin:0;font-family:var(--f-display);font-size:24px;font-weight:700;color:var(--gold-deep)}
+.dreidel-final .dreidel-share,.dreidel-coins{flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;max-height:none!important}
+.dreidel-final .dreidel-share{justify-content:flex-start!important}
+.dreidel-final>.dreidel-challenge{max-width:100%;min-width:0}
+@media (min-width:760px),(orientation:landscape) and (max-height:520px){
+  .dreidel-final{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px;align-items:start}
+  .dreidel-final>.dreidel-challenge,.dreidel-final>.dreidel-learn{grid-column:auto!important}
+  .dreidel-final>.dreidel-challenge:only-of-type{grid-column:1/-1}
+}
+@media (max-height:820px){.dreidel-learn>span{display:none}}
+/* phones held sideways: the lobby as on a phone, the names smaller */
+@media (max-height:520px){
+  .dreidel-lobby .dreidel-invite{display:grid;flex-direction:row;align-items:start;padding:10px}
+  .dreidel-lobby .dreidel-invite>div{display:contents}
+  .dreidel-lobby .dreidel-invite>:first-child{width:96px!important;height:96px!important}
+  .dreidel-lobby .dreidel-invite>div>b{justify-self:start}
+  .dreidel-lobby .dreidel-code{justify-self:start;font-size:28px}
+  .dreidel-lobby .dreidel-share{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}
+  .dreidel-seat h2{display:none}
+  .dreidel-local-names{gap:4px 8px;margin:0 0 6px}
+  .dreidel-local-names input{min-height:34px;padding:4px 10px;font-size:15px}
+  .dreidel-remove{width:30px;height:30px;font-size:17px}
+  .dreidel-page .dreidel-setup .dreidel-panel>.btn:not(.dreidel-primary){min-height:34px;padding-block:2px;font-size:14px}
+  .dreidel-setup>.dreidel-panel{padding:12px 16px}
+  .dreidel-final-head>span{font-size:24px}.dreidel-final-head>h2{font-size:20px}
+  .dreidel-play .dreidel-result{padding:6px 10px}
+  .dreidel-play .dreidel-result>strong{width:36px;height:36px;font-size:24px}
+  .dreidel-play .dreidel-result span.dreidel-ante{display:none}
+  .dreidel-timer{font-size:12.5px}
+}
+@media (max-height:760px) and (max-width:640px){.dreidel-head>.dreidel-chanukah{display:none}}
+/* the rules summary in one line */
+.dreidel-rules-set summary{flex-wrap:nowrap;white-space:nowrap}
+.dreidel-rules-set summary small{min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:520px){.dreidel-rules-set summary{font-size:14.5px}.dreidel-rules-set summary small{font-size:12.5px}.dreidel-local-names{grid-template-columns:1fr 1fr;gap:5px 8px}}
+@media (max-height:520px){
+  .dreidel-learn{padding:0;border:0;background:none;margin:0}
+  .dreidel-learn>b,.dreidel-final .dreidel-challenge>b{display:none}
+  .dreidel-final{gap:4px;padding:8px 10px}
+}
+/* laptops and tablets with a low screen */
+@media (min-width:641px) and (max-height:700px) and (min-height:521px){
+  .dreidel-page{padding:8px 0}
+  .dreidel-head .dreidel-eyebrow{display:none}
+  .dreidel-head h1{font-size:30px}
+  .dreidel-head>.dreidel-chanukah{padding:6px 14px}
+  .dreidel-head>.dreidel-chanukah .dreidel-menorah{display:none}
+  .dreidel-lobby{padding:14px 18px}
+  .dreidel-lobby .dreidel-invite>:first-child{width:140px!important;height:140px!important}
+  .dreidel-lobby>.dreidel-muted{display:none}
+  .dreidel-seat>.dreidel-muted{display:none}
+  .dreidel-local-names input{min-height:38px;padding:4px 12px;font-size:15px}
+  .dreidel-local-names{gap:6px 10px}
+  .dreidel-setup .dreidel-panel>.dreidel-muted{display:none}
+  .dreidel-final .dreidel-muted{display:none}
+  .dreidel-final{padding:12px 16px}
+}
+/* a small phone held sideways */
+@media (max-height:400px){
+  .dreidel-page:has(>.dreidel-home)>.dreidel-head{display:none}
+  .dreidel-home .dreidel-start{padding:10px 14px}
+  .dreidel-home .dreidel-or{display:none}
+  .dreidel-home .dreidel-join{margin-top:8px}
+  .dreidel-howto{display:none}
+  .dreidel-footnote{display:none}
+  .dreidel-lobby .dreidel-invite>:first-child{width:80px!important;height:80px!important}
+  .dreidel-page .btn.dreidel-primary{min-height:40px}
+  .dreidel-page .dreidel-ways .btn{min-height:40px;font-size:13px}
+  .dreidel-play .dreidel-coins li{padding:5px 10px}
+}
+@media (max-height:660px) and (max-width:640px){
+  .dreidel-final-head>span{font-size:22px}.dreidel-final-head>h2{font-size:19px}
+  .dreidel-verdict{font-size:16px}
+  .dreidel-local-names input{min-height:34px;padding:4px 10px}
+  .dreidel-setup>.dreidel-copy{font-size:13px;padding:0}
+  .dreidel-final .btn{min-height:40px}
+}
+@media (max-height:400px){
+  .dreidel-final-head{display:none}
+  .dreidel-game.is-final .dreidel-coins{display:none}
+}
+@media (max-height:400px){.dreidel-local-names input{min-height:30px;padding:2px 10px}.dreidel-local-names{gap:3px 8px}.dreidel-remove{width:28px;height:28px}}
+/* the invitation on a wide screen: everything centred under the QR */
+@media (min-width:760px) and (min-height:521px){
+  .dreidel-lobby .dreidel-invite>div>b,.dreidel-lobby .dreidel-code,.dreidel-lobby .dreidel-share{grid-column:auto;justify-self:center}
+}
+/* the end on a tall phone: the card as big as its content, in the middle */
+.dreidel-game.is-final{justify-content:center}
+.dreidel-game.is-final>.dreidel-final{flex:0 1 auto}
+/* a small table: the pot smaller, no mark */
+.dreidel-table{container-type:inline-size}
+@container (max-width:280px){
+  .dreidel-pot{transform:scale(.72);transform-origin:0 0;top:8px;inset-inline-start:8px}
+  html[dir="rtl"] .dreidel-pot{transform-origin:100% 0}
+  .dreidel-mark{display:none}
+  .dreidel-turn{font-size:11.5px;padding:4px 10px;bottom:8px}
+}
+/* the whole picture, never cropped: the frame keeps its proportions and fits the free space */
+.dreidel-art{background:none;box-shadow:none;overflow:visible;border-radius:0;display:grid;place-items:center}
+.dreidel-art-frame{position:relative;container-type:size;width:min(100cqw,calc(100cqh * 1280 / 714));aspect-ratio:1280/714;border-radius:var(--dr-radius);overflow:hidden;box-shadow:0 18px 40px -22px rgba(20,26,51,.55);background:var(--gold-soft)}
+.dreidel-art-frame .dreidel-hero-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+@container (max-width:280px){.dreidel-art .dreidel-menorah{display:none}}
+/* the picture box is exactly as tall as the picture (it may only shrink); the free space — between, not inside it */
+.dreidel-art{flex:0 1 auto;width:100%;height:auto;aspect-ratio:1280/714;min-height:100px}
+.dreidel-page:has(>.dreidel-home){justify-content:space-between}
+@media (min-width:760px),(orientation:landscape) and (max-height:520px){
+  .dreidel-page:has(>.dreidel-home){grid-template-rows:auto auto;align-content:center;row-gap:12px}
+  .dreidel-page:has(>.dreidel-home)>.dreidel-art{align-self:center;max-height:calc(100dvh - 230px)}
+}
+.dreidel-page:has(>.dreidel-home){justify-content:flex-start}.dreidel-page>.dreidel-home{margin-top:auto}@media (min-width:760px),(orientation:landscape) and (max-height:520px){.dreidel-page>.dreidel-home{margin-top:0}}
+/* home: «ХАНУКА!» between the title and the picture */
+.dreidel-page>.dreidel-chanukah{align-self:center;margin:2px auto 12px}
+@media (min-width:760px),(orientation:landscape) and (max-height:520px){
+  .dreidel-page:has(>.dreidel-home)>.dreidel-chanukah{grid-column:1/-1;justify-self:center}
+}
+@media (min-width:760px),(orientation:landscape) and (max-height:520px){
+  .dreidel-page:has(>.dreidel-home){grid-template-rows:auto auto auto}
+  .dreidel-page:has(>.dreidel-home)>.dreidel-chanukah{grid-row:2;margin:0 auto 4px}
+  .dreidel-page:has(>.dreidel-home)>.dreidel-art,.dreidel-page>.dreidel-home{grid-row:3}
+  .dreidel-page:has(>.dreidel-home)>.dreidel-art{max-height:calc(100dvh - 300px)}
+}
+@media (orientation:landscape) and (max-height:520px){.dreidel-page:has(>.dreidel-home)>.dreidel-art{max-height:calc(100dvh - 190px)}}

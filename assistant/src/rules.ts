@@ -87,6 +87,7 @@ const ROUTES: Record<string, string[]> = {
   '/internal/dreidel/consume': ['POST'],
   '/internal/dreidel/reserve': ['POST'],
   '/internal/dreidel/settle': ['POST'],
+  '/internal/dreidel/reward': ['POST'],
   '/class': ['POST'],
   '/class/join': ['POST'],
   '/class/leave': ['POST'],

@@ -15,7 +15,8 @@ import { DurableObject } from 'cloudflare:workers';
 import { methodsFor, validEmail, validNick } from './rules';
 import { verifyGoogleToken } from './google';
 import { mergeSnapshots, summarize, type Snapshot } from '../../src/core/sync';
-import { GIFT_DAY, GIFT_MAX, PUSHKA_TARGET, isCause, pushkaAdd, winningCause, type PushkaState } from '../../src/core/coinsRules';
+import { GIFT_AGE_DAYS, GIFT_DAY, GIFT_MAX, GIFT_ROUND, PUSHKA_TARGET, isCause, pushkaAdd, winningCause, type PushkaState } from '../../src/core/coinsRules';
+import { DREIDEL_REWARD_GAMES, DREIDEL_REWARD_MAX } from '../../src/core/dreidelRules';
 import { balance as coinBalance, normCoins, type CoinStore } from '../../src/core/coinsRules';
 
 export interface MailEnv {
@@ -28,6 +29,8 @@ export interface MailEnv {
   ASSISTANT_URL?: string;
   /** «Войти через Google»: the OAuth client id (Google Cloud → Credentials; public). Without it — no Google button */
   GOOGLE_CLIENT_ID?: string;
+  /** emails with codes a day (UTC) from everyone together; default 300 — the sender's day quota and its reputation */
+  MAIL_DAILY_LIMIT?: string;
   /** local development only (`wrangler dev --var DEV_CODES:1`): codes go to the log instead of an email */
   DEV_CODES?: string;
   /** Shared secret used only by scheduled GitHub Actions to deliver newsletter issues */
@@ -43,6 +46,14 @@ const MAX_PROGRESS = 256 * 1024;
 /** the parent's consent email: not more often than once in 2 minutes and 5 times a day per account */
 const CONSENT_GAP = 2 * 60_000;
 const CONSENT_PER_DAY = 5;
+/** Protection from one client taking everyone's day: emails with codes a day (everyone; MAIL_DAILY_LIMIT) and from one IP,
+ *  questions to the AI teacher from one IP (the shared day — CHAT_DAILY_LIMIT in the worker). */
+const MAIL_DAILY = 300;
+const MAIL_PER_IP = 15;
+const CHAT_PER_IP = 100;
+/** The first server wallet takes the device's balance, at most LEGACY_PER_DAY a day since Pelecoin began. */
+const PELECOIN_START = '2026-11-12T00:00:00Z';
+const LEGACY_PER_DAY = 120;
 /** «Пользователи» in the admin: the GitHub token must be able to push here (src/admin/github.ts — the same repo) */
 const ADMIN_REPO = 'TeacherRG/Niflaot';
 const CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
@@ -69,6 +80,10 @@ type User = {
   parent_ok: number;
   board: number;
   lang: string;
+  /** when the account was last seen (written at most once an hour) */
+  last: number;
+  /** when the account was made */
+  created: number;
 };
 const active = (u: User) => !!u.nick && (u.age === 'adult' || (u.age === 'child' && u.parent_ok === 1));
 
@@ -138,6 +153,8 @@ export class Accounts extends DurableObject<MailEnv> {
       CREATE TABLE IF NOT EXISTS members (class TEXT NOT NULL, user TEXT NOT NULL, joined INTEGER NOT NULL, PRIMARY KEY (class, user));
       CREATE TABLE IF NOT EXISTS ai (user TEXT NOT NULL, day TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (user, day));
       CREATE TABLE IF NOT EXISTS chat_day (day TEXT PRIMARY KEY, n INTEGER NOT NULL);
+      CREATE TABLE IF NOT EXISTS mail_day (day TEXT PRIMARY KEY, n INTEGER NOT NULL);
+      CREATE TABLE IF NOT EXISTS ip_day (kind TEXT NOT NULL, day TEXT NOT NULL, ip TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (kind, day, ip));
       CREATE TABLE IF NOT EXISTS consent_mail (user TEXT PRIMARY KEY, sent INTEGER NOT NULL, day TEXT NOT NULL, n INTEGER NOT NULL);
       CREATE TABLE IF NOT EXISTS newsletter_codes (email TEXT PRIMARY KEY, hash TEXT NOT NULL, expires INTEGER NOT NULL,
         tries INTEGER NOT NULL DEFAULT 0, sent INTEGER NOT NULL, sent_hour INTEGER NOT NULL DEFAULT 1,
@@ -167,15 +184,19 @@ export class Accounts extends DurableObject<MailEnv> {
         store.x = 0;
       } catch {}
       const at = Date.now();
+      // The legacy balance comes from the device (client-synced progress), so it is capped by what a learner could have
+      // earned at most since Pelecoin began (12.11.2026): otherwise a forged progress would print coins for the pushka.
+      const legacyMax = LEGACY_PER_DAY * Math.max(1, Math.ceil((at - Date.parse(PELECOIN_START)) / 864e5));
+      const legacy = Math.min(coinBalance(store), legacyMax);
       this.ctx.storage.transactionSync(() => {
-        this.sql.exec('INSERT OR IGNORE INTO wallets (user, balance, initialized) VALUES (?, ?, ?)', u.id, coinBalance(store), at);
+        this.sql.exec('INSERT OR IGNORE INTO wallets (user, balance, initialized) VALUES (?, ?, ?)', u.id, legacy, at);
         const current = this.one<{ balance: number; initialized: number }>('SELECT balance, initialized FROM wallets WHERE user = ?', u.id);
         if (!current) return;
         for (const [day, [total]] of Object.entries(store.d)) {
           if (!total) continue;
           this.sql.exec(
             'INSERT OR IGNORE INTO wallet_ledger (id, user, kind, amount, balance_after, ref, at) VALUES (?, ?, ?, ?, ?, ?, ?)',
-            `legacy:earned:${u.id}:${day}`, u.id, 'legacy:earned', total, coinBalance(store), day, Date.parse(day + 'T12:00:00Z'),
+            `legacy:earned:${u.id}:${day}`, u.id, 'legacy:earned', total, legacy, day, Date.parse(day + 'T12:00:00Z'),
           );
         }
         // Preserve recent idempotency markers: a passage or answer already rewarded on a device
@@ -188,7 +209,7 @@ export class Accounts extends DurableObject<MailEnv> {
             const rewardId = kind === 'chest' ? `chest:${day}` : legacyId.slice(2);
             this.sql.exec(
               'INSERT OR IGNORE INTO wallet_ledger (id, user, kind, amount, balance_after, ref, at) VALUES (?, ?, ?, ?, ?, ?, ?)',
-              `earn:${u.id}:${kind}:${rewardId}`, u.id, `earn:${kind}`, 0, coinBalance(store), rewardId, Date.parse(day + 'T12:00:00Z'),
+              `earn:${u.id}:${kind}:${rewardId}`, u.id, `earn:${kind}`, 0, legacy, rewardId, Date.parse(day + 'T12:00:00Z'),
             );
           }
         }
@@ -229,7 +250,8 @@ export class Accounts extends DurableObject<MailEnv> {
     const s = this.one<{ user: string; expires: number }>('SELECT user, expires FROM sessions WHERE hash = ?', await sha(token));
     if (!s || s.expires < Date.now()) return null;
     const u = this.one<User>('SELECT * FROM users WHERE id = ?', s.user);
-    if (u) this.sql.exec('UPDATE users SET last = ? WHERE id = ?', Date.now(), u.id);
+    // a write only once an hour: every signed-in request would otherwise write to storage (the free plan's daily quota)
+    if (u && Date.now() - u.last > 3600_000) this.sql.exec('UPDATE users SET last = ? WHERE id = ?', Date.now(), u.id);
     return u ?? null;
   }
 
@@ -273,18 +295,44 @@ export class Accounts extends DurableObject<MailEnv> {
     await sendMail(this.env, u.parent_email!, { subject: m.subject, text: m.text.replace('{site}', site) });
   }
 
+  /**
+   * One more of `kind` today from this IP (the worker sends its hash in `X-IP`), at most `max`; false — over the limit.
+   * A school or a family share an IP, so the limits are generous: they only stop one script from taking everyone's quota.
+   */
+  private ipDay(req: Request, kind: string, max: number): boolean {
+    const ip = req.headers.get('X-IP');
+    if (!ip) return true;
+    const day = new Date().toISOString().slice(0, 10);
+    const n = this.one<{ n: number }>('SELECT n FROM ip_day WHERE kind = ? AND day = ? AND ip = ?', kind, day, ip)?.n ?? 0;
+    if (n >= max) return false;
+    this.sql.exec('INSERT INTO ip_day (kind, day, ip, n) VALUES (?, ?, ?, 1) ON CONFLICT(kind, day, ip) DO UPDATE SET n = n + 1', kind, day, ip);
+    return true;
+  }
+
+  /** One more email with a code today, from everyone together and from this IP; false — over the limit. */
+  private mailBudget(req: Request): boolean {
+    const day = new Date().toISOString().slice(0, 10);
+    const limit = Number(this.env.MAIL_DAILY_LIMIT) || MAIL_DAILY;
+    const n = this.one<{ n: number }>('SELECT n FROM mail_day WHERE day = ?', day)?.n ?? 0;
+    if (n >= limit || !this.ipDay(req, 'mail', MAIL_PER_IP)) return false;
+    this.sql.exec('INSERT INTO mail_day (day, n) VALUES (?, 1) ON CONFLICT(day) DO UPDATE SET n = n + 1', day);
+    return true;
+  }
+
   /** a question to /chat (from the worker): counted for the day of everyone together, refused above the limit */
   private async chatQuota(req: Request) {
     const day = new Date().toISOString().slice(0, 10);
     const limit = Number(req.headers.get('X-Limit')) || 1000;
     const n = this.one<{ n: number }>('SELECT n FROM chat_day WHERE day = ?', day)?.n ?? 0;
     if (n >= limit) return json({ ok: false });
+    // one IP may not take the day's questions of everyone
+    if (!this.ipDay(req, 'chat', CHAT_PER_IP)) return json({ ok: false });
     this.sql.exec('INSERT INTO chat_day (day, n) VALUES (?, 1) ON CONFLICT(day) DO UPDATE SET n = n + 1', day);
     if (req.headers.get('Authorization')) await this.aiUse(req);
     return json({ ok: true });
   }
 
-  private async newsletterCode(body: Record<string, any>) {
+  private async newsletterCode(body: Record<string, any>, req: Request) {
     const email = String(body.email ?? '').trim().toLowerCase();
     const frequency = body.frequency;
     if (!validEmail(email)) return fail('email');
@@ -306,6 +354,7 @@ export class Accounts extends DurableObject<MailEnv> {
        sent = excluded.sent, sent_hour = excluded.sent_hour, frequency = excluded.frequency, lang = excluded.lang`,
       email, await sha(`${email}:${code}:newsletter`), now + CODE_TTL, now, sentHour, frequency, locale,
     );
+    if (!this.mailBudget(req)) return fail('wait', 429);
     try {
       await sendMail(this.env, email, MAIL.newsletterCode[locale](code));
     } catch (e) {
@@ -402,6 +451,8 @@ export class Accounts extends DurableObject<MailEnv> {
     this.sql.exec('DELETE FROM newsletter_codes WHERE expires < ?', now - 864e5);
     this.sql.exec('DELETE FROM sessions WHERE expires < ?', now);
     this.sql.exec('DELETE FROM chat_day WHERE day < ?', new Date(now - 90 * 864e5).toISOString().slice(0, 10));
+    this.sql.exec('DELETE FROM mail_day WHERE day < ?', new Date(now - 90 * 864e5).toISOString().slice(0, 10));
+    this.sql.exec('DELETE FROM ip_day WHERE day < ?', new Date(now - 2 * 864e5).toISOString().slice(0, 10));
     this.sql.exec('DELETE FROM newsletter_unsub_tokens WHERE created < ?', now - 365 * 864e5);
     this.sql.exec('DELETE FROM newsletter_deliveries WHERE sent < ?', now - 2 * 365 * 864e5);
     this.sql.exec('DELETE FROM dreidel_tickets WHERE expires < ?', now);
@@ -483,6 +534,30 @@ export class Accounts extends DurableObject<MailEnv> {
         this.sql.exec('UPDATE dreidel_tickets SET used = 1 WHERE hash = ? AND used = 0', hash);
         return json({ ok: true, userId: u.id, name: u.nick });
       }
+      if (path === '/internal/dreidel/reward') {
+        // The game is played with virtual coins; the winnings of a player with an account become Pelecoin (capped).
+        const { userId, room, amount } = body!;
+        if (typeof userId !== 'string' || typeof room !== 'string' || !/^[A-Z0-9]{5}:\d{10,16}$/.test(room)) return fail('reward');
+        if (!Number.isInteger(amount) || amount < 0 || amount > DREIDEL_REWARD_MAX) return fail('amount');
+        const u = this.one<User>('SELECT * FROM users WHERE id = ?', userId);
+        if (!u || !active(u)) return json({ ok: true, gained: 0, account: false });
+        const ledgerId = `dreidel:${u.id}:${room}`;
+        if (this.one<{ n: number }>('SELECT 1 AS n FROM wallet_ledger WHERE id = ?', ledgerId)) return json({ ok: true, gained: 0, duplicate: true });
+        if (amount === 0) return json({ ok: true, gained: 0 });
+        const dayStart = Date.parse(new Date().toISOString().slice(0, 10) + 'T00:00:00Z');
+        const games = this.one<{ n: number }>("SELECT COUNT(*) AS n FROM wallet_ledger WHERE user = ? AND kind = 'dreidel' AND at >= ?", u.id, dayStart)?.n ?? 0;
+        if (games >= DREIDEL_REWARD_GAMES) return json({ ok: true, gained: 0, capped: true });
+        // a player who never opened Pelecoin has no server wallet yet: create it (with the old balance from the progress)
+        const w = this.initializeWallet(u);
+        if (!w) return fail('wallet', 503);
+        const next = w.balance + amount;
+        this.ctx.storage.transactionSync(() => {
+          this.sql.exec('UPDATE wallets SET balance = ? WHERE user = ?', next, u.id);
+          this.sql.exec('INSERT INTO wallet_ledger (id, user, kind, amount, balance_after, ref, at) VALUES (?, ?, ?, ?, ?, ?, ?)',
+            ledgerId, u.id, 'dreidel', amount, next, `dreidel:${room}`, Date.now());
+        });
+        return json({ ok: true, gained: amount, balance: next });
+      }
       if (path === '/internal/dreidel/reserve' || path === '/internal/dreidel/settle') {
         const { userId, room, payout } = body!;
         if (typeof userId !== 'string' || typeof room !== 'string' || !/^[A-Z0-9]{5}:\d{10,16}$/.test(room)) return fail('reservation');
@@ -524,7 +599,7 @@ export class Accounts extends DurableObject<MailEnv> {
 
     if (path === '/config') return json({ mail: !!this.env.RESEND_API_KEY || this.env.DEV_CODES === '1', google: this.env.GOOGLE_CLIENT_ID || null });
     if (path === '/chat-quota') return this.chatQuota(req);
-    if (path === '/newsletter/code') return this.newsletterCode(body!);
+    if (path === '/newsletter/code') return this.newsletterCode(body!, req);
     if (path === '/newsletter/confirm') return this.confirmNewsletter(body!);
     if (path === '/newsletter/deliver') return this.deliverNewsletter(req, body!);
     if (path === '/newsletter/unsubscribe') {
@@ -553,6 +628,7 @@ export class Accounts extends DurableObject<MailEnv> {
          ON CONFLICT(email) DO UPDATE SET hash = excluded.hash, expires = excluded.expires, tries = 0, sent = excluded.sent, sent_hour = excluded.sent_hour`,
         email, await sha(`${email}:${code}`), now + CODE_TTL, now, hourCount,
       );
+      if (!this.mailBudget(req)) return fail('wait', 429);
       try {
         await sendMail(this.env, email, MAIL.code[lang(body!.lang)](code));
       } catch (e) {
@@ -703,6 +779,11 @@ export class Accounts extends DurableObject<MailEnv> {
       if (typeof id !== 'string' || !/^[a-z0-9]{6,24}$/.test(id) || !Number.isInteger(amount) || amount < 1 || amount > GIFT_MAX || !isCause(cause)) return fail('gift');
       const key = `${u.id}:${id}`;
       if (!this.one('SELECT id FROM pushka_gifts WHERE id = ?', key)) {
+        // a young account, or an account that gave its share of this round, does not give (the box is real money)
+        if (Date.now() - u.created < GIFT_AGE_DAYS * 864e5) return fail('young', 409);
+        const current = this.round();
+        const mine = this.one<{ n: number }>('SELECT COALESCE(SUM(amount), 0) AS n FROM pushka_gifts WHERE user = ? AND round = ?', u.id, current.n)!.n;
+        if (mine + amount > GIFT_ROUND) return fail('round', 409);
         const day = new Date().toISOString().slice(0, 10);
         const today = this.one<{ n: number }>('SELECT COALESCE(SUM(amount), 0) AS n FROM pushka_gifts WHERE user = ? AND day = ?', u.id, day)!.n;
         if (today + amount > GIFT_DAY) return fail('day', 429);

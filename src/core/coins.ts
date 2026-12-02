@@ -89,7 +89,7 @@ export async function refreshWallet(token: string): Promise<CoinStore | null> {
         const entry = g[day] ?? (g[day] = [0, {}]);
         if (!(key in entry[1])) { entry[1][key] = -row.amount; entry[0] += -row.amount; }
       } else if (row.kind === 'buy' && row.ref) i[row.ref] = -row.amount;
-      else if (row.kind === 'reserve' || row.kind === 'settle') x += row.amount;
+      else if (row.kind === 'reserve' || row.kind === 'settle' || row.kind === 'dreidel') x += row.amount;
     }
     const next = normCoins({ d, g, i, x });
     if (balance(next) !== Number(data.balance)) return null;
@@ -127,6 +127,8 @@ export interface CoinNews {
   doubled?: boolean;
   chest?: boolean;
 }
+/** The «+N» pop-up for coins credited elsewhere (the dreidel's winnings). */
+export const announceCoins = (gained: number) => announce({ gained });
 const announce = (news?: CoinNews) => window.dispatchEvent(new CustomEvent<CoinNews | undefined>(COINS_EVENT, { detail: news }));
 
 /** +1 for a passage read, +3 for a right answer — each `id` once; false — nothing given. */
@@ -211,12 +213,22 @@ async function call(token: string | null, body?: Out): Promise<PushkaState | nul
   if (token) headers.Authorization = `Bearer ${token}`;
   if (body) headers['Content-Type'] = 'application/json';
   const res = await fetch(`${BASE}/account/pushka`, { method: body ? 'POST' : 'GET', headers, body: body && JSON.stringify(body) });
-  // a gift the server will never take (a bad one) must not stay in the queue for ever
-  if (!res.ok) return body && res.status === 400 ? (dropOut(body.id), null) : null;
+  // a gift the server will never take (a bad one, a young account, the account's share of the round given) must not stay
+  // in the queue for ever; the page tells why
+  if (!res.ok) {
+    if (!body) return null;
+    const error = res.status === 409 ? String((await res.json().catch(() => ({}))).error ?? '') : '';
+    if (error === 'young' || error === 'round') { refused = error; dropOut(body.id); }
+    else if (res.status === 400) dropOut(body.id);
+    return null;
+  }
   const data = await res.json();
   return body ? data.pushka : data;
 }
 const dropOut = (id: string) => saveOut(outbox().filter((g) => g.id !== id));
+/** Why the server refused the last gift: `young` — the account is younger than GIFT_AGE_DAYS, `round` — its share of the round is given. */
+let refused: 'young' | 'round' | null = null;
+export const takeRefusal = () => { const r = refused; refused = null; return r; };
 
 /** Load the box; with a signed-in player — first send the gifts that wait on this device. */
 export async function loadPushka(token: string | null) {

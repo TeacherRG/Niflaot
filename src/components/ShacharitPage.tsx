@@ -219,6 +219,12 @@ function groupLines(si: number, section: Line[]): Group[] {
     if (last && line.minyan && last.minyan === line.minyan && !(line.label && line.label === line.minyan)) last.items.push({ line, index });
     else out.push({ id: `${si}:${index}`, minyan: line.minyan, items: [{ line, index }] });
   });
+  // «Модим де-рабанан» — в начале благословения «Модим анахну лах», где его печатают сидуры и где его ищут (владелец, 01.12.2026),
+  // а не после него
+  out.forEach((g, k) => {
+    const prev = out[k - 1];
+    if (g.minyan === 'modim-drabbanan' && prev && !prev.minyan && lineStart(prev.items[0].line).startsWith('מודים')) [out[k - 1], out[k]] = [g, prev];
+  });
   return out;
 }
 const MINYAN_KEY = 'niflaot:siddur-minyan';
@@ -251,6 +257,28 @@ interface LineProps {
 const EMPTY: Record<string, string> = {};
 const glossOf = (glossary: Record<string, string>, words: Word[], k: number) =>
   glossWord(glossary, words.map((w) => w.he), k) ?? '…';
+/** слова без своего перевода, которые относятся к следующему слову: «אֶת ה׳» — «den Ewigen», «שֶׁל עוֹלָם» — «der Welt» */
+const GLOSS_FORWARD = new Set(['את', 'של']);
+/**
+ * Слова строки блоками: слово с пустым переводом — с предыдущим (שִׁשָּׁה עָשָׂר — «sechzehn»); первое в строке, «אֶת» и «שֶׁל» —
+ * со следующим, последнее в строке — всегда с предыдущим.
+ */
+function glossGroups(glossary: Record<string, string>, words: Word[]): number[][] {
+  const out: number[][] = [];
+  let pending: number[] = [];
+  words.forEach((w, k) => {
+    const empty = glossOf(glossary, words, k) === '' && !w.notes;
+    const forward = GLOSS_FORWARD.has(normalizeGlossWord(w.he)) && k < words.length - 1;
+    if (empty && out.length && !pending.length && !forward) out[out.length - 1].push(k);
+    else if (empty) pending.push(k);
+    else {
+      out.push([...pending, k]);
+      pending = [];
+    }
+  });
+  if (pending.length) out.push(pending);
+  return out;
+}
 
 /**
  * Пометки сидура: когда говорят вставку (зимой, в пост, в Рош ходеш…) и номер благословения Амиды. Только пояснение —
@@ -295,39 +323,68 @@ const PrayerLine = memo(function PrayerLine({ line, tr, lang, pron, taamim, dir,
         {line.tail && <Notes keys={line.tail} />}
       </div>
     );
+  // слово с пустым переводом — часть перевода соседнего (שִׁשָּׁה עָשָׂר — «sechzehn», ואחר כך — «und danach»): такие слова стоят
+  // одним блоком, перевод — один над / под обоими (владелец, 01.12.2026: «одно немецкое слово над двумя ивритскими»)
+  const groups = translate ? glossGroups(glossary, line.words) : line.words.map((_, k) => [k]);
+  const word = (w: Word, k: number, solo: boolean) => (
+    <span data-i={w.i} className={`shacharit-word ${cls(w)}`} onClick={() => onTap(w.i)}>
+      {/* транслит — всегда, когда он выбран; пословный перевод — отдельной строкой под ним, а не вместо него
+          (30.11.2026: с «Deutsch» в Минхе и Маариве пропадал весь транслит) */}
+      {tr !== 'he' && (
+        <span className="shacharit-word-tr" dir="ltr">
+          {(w.pre ?? '') + trs[k] + gap(k)}
+        </span>
+      )}
+      {solo && translate && tr === 'he' && (
+        <span className="shacharit-word-tr" dir="ltr" lang={glossLang}>
+          {(w.pre ?? '') + gloss(w, k) + gap(k)}
+        </span>
+      )}
+      {(tr === 'duo' || (translate && tr === 'he')) && (
+        <span className="shacharit-word-he he" dir="rtl" lang="he">
+          {w.pre}
+          {he(w.he)}
+          {w.gap}
+        </span>
+      )}
+      {solo && translate && tr !== 'he' && (
+        <span className="shacharit-word-gl" dir="ltr" lang={glossLang}>
+          {gloss(w, k)}
+        </span>
+      )}
+    </span>
+  );
   return (
     <div className={`shacharit-line shacharit-duo${tr === 'tr' ? ' shacharit-tr' : ''}`} dir={dir} lang={lang}>
-      {line.words.map((w, k) => (
-        <span key={w.i}>
-          {w.notes && <Notes keys={w.notes} />}
-          <span data-i={w.i} className={`shacharit-word ${cls(w)}`} onClick={() => onTap(w.i)}>
-            {/* транслит — всегда, когда он выбран; пословный перевод — отдельной строкой под ним, а не вместо него
-                (30.11.2026: с «Deutsch» в Минхе и Маариве пропадал весь транслит) */}
-            {tr !== 'he' && (
-              <span className="shacharit-word-tr" dir="ltr">
-                {(w.pre ?? '') + trs[k] + gap(k)}
-              </span>
-            )}
-            {translate && tr === 'he' && (
-              <span className="shacharit-word-tr" dir="ltr" lang={glossLang}>
-                {(w.pre ?? '') + gloss(w, k) + gap(k)}
-              </span>
-            )}
-            {(tr === 'duo' || (translate && tr === 'he')) && (
-              <span className="shacharit-word-he he" dir="rtl" lang="he">
-                {w.pre}
-                {he(w.he)}
-                {w.gap}
-              </span>
-            )}
-            {translate && tr !== 'he' && (
-              <span className="shacharit-word-gl" dir="ltr" lang={glossLang}>
-                {gloss(w, k)}
-              </span>
-            )}
-          </span>{' '}
-        </span>
-      ))}
+      {groups.map((g) => {
+        const first = line.words[g[0]];
+        if (g.length === 1)
+          return (
+            <span key={first.i}>
+              {first.notes && <Notes keys={first.notes} />}
+              {word(first, g[0], true)}{' '}
+            </span>
+          );
+        const head = g.find((k) => glossOf(glossary, line.words, k) !== '') ?? g[0];
+        const last = g[g.length - 1];
+        const text = (line.words[head].big || first.big ? cap : (x: string) => x)(glossOf(glossary, line.words, head));
+        const gl = (
+          <span className={`shacharit-word-${tr === 'he' ? 'tr' : 'gl'} shacharit-pair-gl`} dir="ltr" lang={glossLang}>
+            {tr === 'he' ? (first.pre ?? '') + text + gap(last) : text}
+          </span>
+        );
+        const on = g.some((k) => line.words[k].i === active);
+        return (
+          <span key={first.i}>
+            {first.notes && <Notes keys={first.notes} />}
+            <span className={`shacharit-pair${on ? ' rd-on' : ''}`}>
+              {tr === 'he' && gl}
+              <span className="shacharit-pair-words">{g.map((k) => <Fragment key={line.words[k].i}>{word(line.words[k], k, false)}</Fragment>)}</span>
+              {tr !== 'he' && gl}
+            </span>{' '}
+          </span>
+        );
+      })}
       {line.tail && <Notes keys={line.tail} />}
     </div>
   );

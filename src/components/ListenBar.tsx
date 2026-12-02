@@ -36,7 +36,7 @@ export function ListenBar({
   const [at, setAt] = useState(0);
   const [speed, setSpeed] = useState(0);
   const [slow, setSlow] = useState(false);
-  const [quota, setQuota] = useState(false);
+  const [quota, setQuota] = useState<'' | 'quota' | 'busy'>('');
   const audio = useRef<HTMLAudioElement | null>(null);
   const urls = useRef(new Map<number, Promise<string>>());
   const run = useRef(0);
@@ -116,7 +116,8 @@ export function ListenBar({
       media(i);
     } catch (e) {
       if (run.current !== me) return;
-      setQuota((e as Error).message === 'quota');
+      const why = (e as Error).message;
+      setQuota(why === 'quota' || why === 'busy' ? why : '');
       setStatus('error');
     } finally {
       clearTimeout(timer);
@@ -211,7 +212,7 @@ export function ListenBar({
       {status === 'loading' && slow && <p className="listen-msg">{t('listen.preparing')}</p>}
       {status === 'error' && (
         <p className="listen-msg bad">
-          {t(quota ? 'listen.quota' : 'listen.error')}{' '}
+          {t(quota ? `listen.${quota}` : 'listen.error')}{' '}
           <button type="button" className="linklike" onClick={() => play(at)}>
             {t('listen.retry')}
           </button>

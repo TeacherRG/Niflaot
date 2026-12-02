@@ -123,12 +123,14 @@ export function newRoom(code: string, hostKey: string, lang: string, deck: QuizD
 export const expired = (r: Room, now: number) => now >= r.created + ROOM_TTL;
 
 /** Игрок вошёл (или вернулся с тем же pid — с теми же очками, имя можно поменять только в лобби). */
-export function join(r: Room, pid: string, name: unknown): 'ok' | 'full' | 'name' | 'started' {
+/** `same` — the player is already in and nothing changed (a reconnect): the room is not saved for it. */
+export function join(r: Room, pid: string, name: unknown): 'ok' | 'same' | 'full' | 'name' | 'started' {
   const n = cleanName(name);
   if (!n) return 'name';
   const p = r.players[pid];
   if (p) {
-    if (r.phase === 'lobby') p.name = n;
+    if (r.phase !== 'lobby' || p.name === n) return 'same';
+    p.name = n;
     return 'ok';
   }
   if (r.phase === 'final') return 'started';

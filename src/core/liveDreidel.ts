@@ -7,8 +7,8 @@ const HOSTS = 'niflaot:dreidel-host';
 const PLAYER = 'niflaot:dreidel-player';
 
 export const dreidelAvailable = () => !!BASE;
-export async function createDreidelRoom(): Promise<string> {
-  const response = await fetch(BASE + '/dreidel/new', { method: 'POST' });
+export async function createDreidelRoom(pe = false): Promise<string> {
+  const response = await fetch(BASE + '/dreidel/new', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pe }) });
   if (!response.ok) throw new Error('Could not create dreidel room: ' + response.status);
   const { code, key } = await response.json() as { code: string; key: string };
   const rooms = read<Record<string, [string, number]>>(HOSTS, {});
@@ -40,11 +40,22 @@ export type DreidelView = {
   phase: 'lobby' | 'playing' | 'final';
   players: { name: string; coins: number }[];
   count: number;
+  /** the game was stopped by the host / by the room's time limit */
+  ended?: 'host' | 'time' | 'rounds' | null;
+  /** the round now and how many there are; the turn's deadline (server clock); «Ещё партию» is possible */
+  round?: number;
+  rounds?: number;
+  turnEnd?: number | null;
+  /** house rules: coins each at the start, the dreidel of Israel (פ instead of ש) */
+  start?: number;
+  pe?: boolean;
+  again?: boolean;
   pot: number;
   turnName: string | null;
-  last: { id: number; name: string; face: 'נ' | 'ג' | 'ה' | 'ש'; delta: number; at: number; ante?: 'round' | 'empty' } | null;
+  last: { id: number; name: string; face: 'נ' | 'ג' | 'ה' | 'ש'; delta: number; at: number; ante?: 'round' | 'empty'; auto?: boolean } | null;
   now: number;
-  me: { name: string; coins: number; canSpin: boolean } | null;
+  /** `gained` — Pelecoin credited to the account after the game; `capped` — today's limit of rewarded games is reached */
+  me: { name: string; coins: number; canSpin: boolean; account?: boolean; gained?: number; capped?: boolean } | null;
 };
 
 export function useDreidelRoom(code: string, query: string | (() => Promise<string>)) {

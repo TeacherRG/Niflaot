@@ -691,6 +691,88 @@ export async function renderHourCard(d: HourCardData): Promise<Blob> {
   return new Promise((resolve, reject) => c.toBlob((b) => (b ? resolve(b) : reject(new Error('toBlob failed'))), 'image/png'));
 }
 
+export interface WinCardData {
+  /** the background picture: a dreidel and a heap of gelt at the bottom, dark sky on top */
+  bg: string;
+  eyebrow: string;
+  /** «חנוכה שמח» */
+  he: string;
+  title: string;
+  cta: string;
+  link: string;
+  site: string;
+  /** bottom right: «Ханука 5787» */
+  season: string;
+}
+
+/** «Поделиться победой» in «Дрейдл» (owner, 01.12.2026): the owner's picture, the words on the dark sky, a QR code to the game. */
+export async function renderWinCard(d: WinCardData): Promise<Blob> {
+  await Promise.all(
+    [`700 96px ${FONTS.he}`, `700 64px ${FONTS.display}`, `700 24px ${FONTS.body}`, `600 30px ${FONTS.body}`].map((f) =>
+      document.fonts.load(f, 'Aa Ая Ää אבְּ').catch(() => undefined),
+    ),
+  );
+  const img = new Image();
+  img.src = d.bg;
+  await img.decode().catch(() => undefined);
+  const c = document.createElement('canvas');
+  c.width = W;
+  c.height = H;
+  const ctx = c.getContext('2d')!;
+  ctx.fillStyle = INK;
+  ctx.fillRect(0, 0, W, H);
+  if (img.naturalWidth) ctx.drawImage(img, 0, 0, W, H);
+  const center = (text: string, y: number, font: string, color: string, dir: CanvasDirection = 'ltr', maxW = W - 160) => {
+    ctx.font = font;
+    let size = Number(/(\d+)px/.exec(font)?.[1] ?? 30);
+    while (ctx.measureText(text).width > maxW && size > 14) ctx.font = font.replace(/\d+px/, `${--size}px`);
+    ctx.fillStyle = color;
+    ctx.direction = dir;
+    ctx.textAlign = 'center';
+    ctx.fillText(text, W / 2, y);
+    ctx.direction = 'ltr';
+  };
+  ctx.letterSpacing = '6px';
+  center(d.eyebrow.toUpperCase(), 120, `700 24px ${FONTS.body}`, GOLD);
+  ctx.letterSpacing = '0px';
+  center(d.he, 235, `700 96px ${FONTS.he}`, GOLD, 'rtl');
+  ctx.font = `700 64px ${FONTS.display}`;
+  const lines = wrap(ctx, d.title, W - 180).slice(0, 2);
+  lines.forEach((line, i) => center(line, 330 + i * 70, `700 64px ${FONTS.display}`, '#FFFFFF'));
+  const qy0 = 330 + lines.length * 70 + 10;
+  center(d.cta, qy0, `600 30px ${FONTS.body}`, MUTED);
+  // a QR code to the game and the site under it
+  const qr = qrcode(0, 'M');
+  qr.addData(d.link);
+  qr.make();
+  const n = qr.getModuleCount();
+  const cell = Math.floor(140 / n);
+  const side = cell * n + 20;
+  const qx = (W - side) / 2;
+  const qy = qy0 + 30;
+  ctx.fillStyle = '#FFFFFF';
+  ctx.beginPath();
+  ctx.roundRect(qx, qy, side, side, 12);
+  ctx.fill();
+  ctx.fillStyle = '#000000';
+  for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (qr.isDark(r, k)) ctx.fillRect(qx + 10 + k * cell, qy + 10 + r * cell, cell, cell);
+  // the bottom corners: «© niflaot.app» on the left, «Ханука 5787» on the right, over a dark band for contrast
+  const band = ctx.createLinearGradient(0, H - 150, 0, H);
+  band.addColorStop(0, 'rgba(10,14,35,0)');
+  band.addColorStop(1, 'rgba(10,14,35,0.8)');
+  ctx.fillStyle = band;
+  ctx.fillRect(0, H - 150, W, 150);
+  ctx.font = `700 32px ${FONTS.body}`;
+  ctx.fillStyle = '#FFFFFF';
+  ctx.textAlign = 'left';
+  ctx.fillText('© ' + d.site, 56, H - 52);
+  ctx.fillStyle = GOLD;
+  ctx.textAlign = 'right';
+  ctx.fillText(d.season, W - 56, H - 52);
+  ctx.textAlign = 'center';
+  return new Promise((resolve, reject) => c.toBlob((b) => (b ? resolve(b) : reject(new Error('toBlob failed'))), 'image/png'));
+}
+
 /** Shares the picture through the system sheet when possible, otherwise downloads it. Returns 'shared' | 'saved'. */
 export async function shareOrSave(blob: Blob, filename: string, text: string): Promise<'shared' | 'saved'> {
   const file = new File([blob], filename, { type: 'image/png' });
