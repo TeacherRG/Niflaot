@@ -26,7 +26,12 @@ export function loadNarration(lang: string, slug: string): Promise<Narration | n
   return p;
 }
 
-export const partUrl = (lang: string, slug: string, h: string) => `${ASSISTANT_URL.replace(/\/$/, '')}/tts/${lang}/${slug}/${h}.wav`;
+/**
+ * `?c=` — the version of the sound, not of the text: the browser keeps a part a year (immutable), so a part with softened
+ * dropout edges (02.12.2026) needs a new address to reach a listener who already heard the clicking one. The worker ignores it.
+ */
+const SOUND = 2;
+export const partUrl = (lang: string, slug: string, h: string) => `${ASSISTANT_URL.replace(/\/$/, '')}/tts/${lang}/${slug}/${h}.wav?c=${SOUND}`;
 
 /** why a part did not come: `quota` — Gemini's daily limit (at = when it resets), `busy` — a minute's wait was not enough */
 export class ListenError extends Error {

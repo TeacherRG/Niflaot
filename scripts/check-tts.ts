@@ -12,7 +12,7 @@ import { createServer } from 'node:http';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { partHash } from '../src/core/speech';
+import { dropouts, healDropouts, partHash } from '../src/core/speech';
 
 const MOCK = 8791, WORKER = 8788, ORIGIN = 'http://test.local';
 type Reply = 'wav' | 'pcm' | 'holes' | 'day' | 'minute' | '404';
@@ -45,6 +45,8 @@ const limit = (id: string, retry: string) =>
 const TEXTS: Record<string, string> = {};
 const parts = ['Шалом. Первая часть.', 'Вторая часть.', 'Третья часть.', 'Четвёртая часть.', 'Пятая часть.', 'Шестая часть.', 'Седьмая часть.', 'Восьмая часть.'];
 const site = { parts: [] as { h: string; text: string; label: string }[] };
+/** texts sent to the model that are not the text of a part (an instruction, a prefix) */
+const spoken: string[] = [];
 
 const mock = createServer((req, res) => {
   const url = req.url ?? '';
@@ -56,7 +58,10 @@ const mock = createServer((req, res) => {
   req.on('end', () => {
     const model = decodeURIComponent(m[1]);
     calls.push(model);
-    if (!JSON.parse(body).contents[0].parts[0].text.includes('\n\n')) throw new Error('style missing');
+    // only the part's text goes to the model — an instruction before it was read aloud (02.12.2026); not thrown here:
+    // an exception in the fake server would stop it, and the worker would wait for an answer for ever
+    const sent: string = JSON.parse(body).contents[0].parts[0].text;
+    if (!site.parts.some((x) => x.text.includes(sent))) spoken.push(sent);
     const r = plan[model]?.shift() ?? 'wav';
     if (r === 'day') return (res.statusCode = 429), res.end(limit('GenerateRequestsPerDayPerProjectPerModel', '3600s'));
     if (r === 'minute') return (res.statusCode = 429), res.end(limit('GenerateRequestsPerMinutePerProjectPerModel', '1s'));
@@ -83,7 +88,32 @@ async function get(i: number, origin = true) {
   return { r, body, calls: [...calls] };
 }
 
+/** a dropout's edges are softened: no jump to zero (a click), the hole stays a hole and is still counted */
+function healCheck() {
+  const rate = 24000;
+  const pcm = new Int16Array(rate * 2);
+  for (let i = 0; i < pcm.length; i++) pcm[i] = Math.round(12000 * Math.sin((2 * Math.PI * 220 * i) / rate));
+  // holes of 50 ms and 300 ms mid-wave, as Gemini cuts them
+  for (const [a, n] of [[rate * 0.5 + 37, rate * 0.05], [rate * 1.2 + 11, rate * 0.3]]) pcm.fill(0, a, a + n);
+  const jump = (x: Int16Array) => {
+    let m = 0;
+    for (let i = 1; i < x.length; i++) {
+      const prev = x[i - 1], cur = x[i];
+      // the jump into or out of silence (the sine itself changes by ≤ 12000·2π·220/24000 ≈ 700 a sample)
+      if ((Math.abs(prev) <= 3) !== (Math.abs(cur) <= 3)) m = Math.max(m, Math.abs(cur - prev));
+    }
+    return m;
+  };
+  const healed = healDropouts(pcm, rate);
+  ok(jump(pcm) > 5000 && jump(healed) < 800, `a dropout's edges are softened: jump ${jump(pcm)} → ${jump(healed)}`);
+  ok(dropouts(healed, rate) === dropouts(pcm, rate), 'softening keeps the count of dropouts (the check still sees them)');
+  const clean = new Int16Array(rate);
+  for (let i = 0; i < clean.length; i++) clean[i] = Math.round(9000 * Math.sin((2 * Math.PI * 180 * i) / rate)) || 7;
+  ok(healDropouts(clean, rate).every((x, i) => x === clean[i]), 'speech without holes is not touched');
+}
+
 async function main() {
+  healCheck();
   for (const t of parts) site.parts.push({ h: await partHash('ru', t), text: t, label: t });
   await new Promise<void>((res) => mock.listen(MOCK, '127.0.0.1', res));
   const state = mkdtempSync(join(tmpdir(), 'tts-'));
@@ -91,8 +121,16 @@ async function main() {
     'npx',
     ['wrangler', 'dev', '--port', String(WORKER), '--ip', '127.0.0.1', '--persist-to', state, '--var', `SITE_URL:http://127.0.0.1:${MOCK}`,
       '--var', `GEMINI_BASE:http://127.0.0.1:${MOCK}`, '--var', `ALLOWED_ORIGINS:${ORIGIN}`, '--var', 'GEMINI_API_KEY:test', '--var', 'TTS_MODEL:gemini-3.8-flash-tts'],
-    { cwd: 'assistant', stdio: ['ignore', 'pipe', 'pipe'] },
+    // its own process group: `npx` starts wrangler, wrangler starts workerd — killing only npx left them running (and the
+    // next run, or the CI job, talked to the old worker or waited for it)
+    { cwd: 'assistant', stdio: ['ignore', 'pipe', 'pipe'], detached: true },
   );
+  const stop = () => {
+    try {
+      process.kill(-w.pid!, 'SIGKILL');
+    } catch {}
+  };
+  process.on('exit', stop);
   let log = '';
   w.stdout.on('data', (d) => (log += d));
   w.stderr.on('data', (d) => (log += d));
@@ -136,8 +174,10 @@ async function main() {
 
     x = await get(6);
     ok(x.r.status === 503 && x.calls.length === 0, 'when all are spent — no request to Gemini at all');
+
+    ok(spoken.length === 0, `only the part's text goes to Gemini, no instruction to be read aloud${spoken.length ? `: «${spoken[0].slice(0, 60)}»` : ''}`);
   } finally {
-    w.kill();
+    stop();
     mock.close();
     rmSync(state, { recursive: true, force: true });
   }
