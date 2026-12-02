@@ -4631,3 +4631,22 @@ html[dir=rtl] .gw-row{grid-template-areas:"w base" "an an"}
 }
 @media (min-width:900px){.wrap.tk-gr{max-width:1180px}}
 @media print{.gv-text{position:static;max-height:none;border:0;padding:0}.gw-row{break-inside:avoid}}
+
+/* ───────── top bar: always one row (owner, 02.12.2026: on a phone held sideways the language button wrapped to a second row
+   and the bar covered half the screen). The brand takes what is left and shrinks first — its words get «…», then go;
+   only the game's progress (.top-game, flex-basis 100%) has a row of its own. ───────── */
+.top-in>.brand{flex:1 1 0;min-width:0;overflow:hidden}
+.top-in>.brand .brand-text{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-in>:not(.brand):not(.top-game){flex-shrink:0}
+@media (max-width:900px){.top-in>.brand small{display:none}}
+@media (max-width:760px){.acc-chip{max-width:120px}}
+/* a phone sideways: little height — a thinner bar, more room for the text */
+@media (orientation:landscape) and (max-height:520px){
+  .top{padding:calc(5px + env(safe-area-inset-top,0px)) 16px 5px}
+  .top-in{gap:8px}
+  .top .brand{font-size:18px}
+  .top .brand-logo{width:30px;height:30px}
+  .top .lang-btn,.top .hday,.top .share-btn,.top .acc-chip,.top .coin-chip,.top .menu-btn{height:30px}
+  .top .share-btn{width:30px}
+  .top-game{padding-top:5px}
+}

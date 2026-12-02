@@ -5,6 +5,9 @@ on:
     paths:
       - 'assistant/**'
       - 'src/core/quizGame.ts'
+      - 'src/core/speech.ts'
+      - 'src/core/tanakhNarration.ts'
+      - 'scripts/check-tts.ts'
       - '.github/workflows/assistant-validation.yml'
 
 permissions:
@@ -19,8 +22,13 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: assistant/package-lock.json
+          cache-dependency-path: |
+            package-lock.json
+            assistant/package-lock.json
       - run: npm ci
         working-directory: assistant
       - run: npm run typecheck
         working-directory: assistant
+      # «Слушать» end to end: the worker against a stand-in for Gemini (limits per model, WAV / PCM, broken takes)
+      - run: npm ci
+      - run: npx tsx scripts/check-tts.ts
