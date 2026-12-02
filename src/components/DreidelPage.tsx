@@ -16,6 +16,8 @@ import { cleanSettings, DREIDEL_DEFAULTS, DREIDEL_MAX_PLAYERS, DREIDEL_ROUND_CHO
 import type { DreidelRoomState, DreidelSettings } from '../core/dreidelRules';
 import { anteSound, coinSound, dreidelSoundOn, fanfare, landSound, primeDreidelSound, setDreidelSound, spinSound } from '../core/dreidelSound';
 import { chanukahEvening, chanukahNow, type ChanukahDay } from '../core/chanukah';
+import { turimToday } from '../core/turimNotes';
+import { PARSHIOT } from '../lessons/parshiot';
 import { inIsrael } from '../core/clock';
 import { timeZone } from '../core/places';
 import { readJSON, writeJSON } from '../core/storage';
@@ -473,7 +475,7 @@ function SoundToggle() {
 function GameBoard({ view, me, onSpin, onSettled, offline }: { view: DreidelView; me?: boolean; onSpin?: () => void; onSettled?: () => void; offline?: 'bots' | 'local' }) {
   const solo = !!offline;
   const local = offline === 'local';
-  const { t, ui } = useI18n();
+  const { t } = useI18n();
   const [shown, setShown] = useState(view);
   const [spinning, setSpinning] = useState(false);
   const latest = useRef(view);
@@ -589,17 +591,64 @@ function GameBoard({ view, me, onSpin, onSettled, offline }: { view: DreidelView
               <ShareRow link={(ref) => routeLink('dreidel', ref)} message={(l) => t('dr.challengeMsg', { link: l })} />
             </div>
           )}
-          <div className="dreidel-learn">
-            <b>{t('dr.chanukah')}{ui !== 'he' && <> <span className="he" lang="he">חנוכה שמח</span></>}</b>
-            <span>{t('dr.learnP')}</span>
-            <a className="btn dreidel-primary" href="#/turim">{t('dr.learnTurim')}</a>
-          </div>
+          <LearnToday />
         </div>
       )}
       <PlayerCoins view={shown} spinning={spinning} local={local} />
     </section>
   );
 }
+
+/**
+ * After a game: the first time today — the card of today's lesson right away (Torah with Baal HaTurim: the parsha and the day,
+ * the two comments in short, «Читать весь урок дня»); later games the same day — only the invitation to learn (owner, 02.12.2026:
+ * «он будет играть несколько раз»). Once a day on this device: `niflaot:dreidel-daycard` = the date.
+ */
+const DAY_CARD_KEY = 'niflaot:dreidel-daycard';
+function LearnToday() {
+  const { t, ui, locale } = useI18n();
+  const today = localDay();
+  const [card] = useState(() => {
+    let seen = '';
+    try { seen = localStorage.getItem(DAY_CARD_KEY) ?? ''; } catch {}
+    return seen === today ? null : turimToday(today, locale);
+  });
+  useEffect(() => {
+    if (!card) return;
+    try { localStorage.setItem(DAY_CARD_KEY, today); } catch {}
+  }, [card, today]);
+  const hello = <b>{t('dr.chanukah')}{ui !== 'he' && <> <span className="he" lang="he">חנוכה שמח</span></>}</b>;
+  if (!card?.notes.length)
+    return (
+      <div className="dreidel-learn">
+        {hello}
+        <span>{t('dr.learnP')}</span>
+        <a className="btn dreidel-primary" href="#/turim">{t('dr.learnTurim')}</a>
+      </div>
+    );
+  const parsha = PARSHIOT[card.lesson.parsha];
+  return (
+    <div className="dreidel-learn dreidel-day">
+      {hello}
+      <span className="dreidel-day-h">{t('dr.day.h')}</span>
+      <span className="dreidel-day-sub">{t('dr.day.sub', { parsha: parsha?.name[locale] ?? '', n: card.n })} · <span className="he" lang="he">{parsha?.he}</span></span>
+      <ul>
+        {card.notes.map((x) => (
+          <li key={x.ref}>
+            <small>{x.ref}</small>
+            <b>{x.title}</b>
+            {x.lesson && <span>{x.lesson}</span>}
+          </li>
+        ))}
+      </ul>
+      <a className="btn dreidel-primary" href={card.href}>{t('dr.day.open')}</a>
+    </div>
+  );
+}
+const localDay = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
 
 /** For a player with an account: what went to their Pelecoin after this game (shown once with the «+N» pop-up too). */
 function AccountResult({ me }: { me: NonNullable<DreidelView['me']> }) {

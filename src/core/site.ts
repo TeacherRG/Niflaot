@@ -1,6 +1,8 @@
 /** Public address of the site (also in public/CNAME). */
 export const SITE_HOST = 'niflaot.app';
 export const SITE_URL = `https://${SITE_HOST}`;
+/** Google's «preferred sources» (Search → Top stories): the reader adds the site there with this link — no Google script on the site. */
+export const GOOGLE_PREFERRED = `https://www.google.com/preferences/source?q=${SITE_HOST}`;
 
 /**
  * Where a shared link was sent from — `?ref=` in the address; GoatCounter shows it among the referrers

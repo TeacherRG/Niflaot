@@ -1222,6 +1222,9 @@ const de: Messages = {
   'dr.chanukah': "Chanukka sameach!",
   'dr.learnP': "Die Chanukka-Lichter sind das Licht der Tora. Jetzt ist eine gute Zeit, den heutigen Abschnitt der Tora zu lernen: zwei Kommentare des Baal HaTurim zum Wochenabschnitt.",
   'dr.learnTurim': "Tora mit dem Baal HaTurim — heute →",
+  'dr.day.h': "Die Lektion von heute",
+  'dr.day.sub': "Tora mit Baal HaTurim · {parsha}, Tag {n}",
+  'dr.day.open': "Die ganze Lektion von heute lesen →",
   'dr.challengeMsg': "Ich habe bei Niflaot Dreidel gespielt – lass uns zusammen spielen! Öffne den Link, du musst nichts installieren: {link}",
   'dr.challenge': "Freunde zum Spielen einladen",
   'dr.spinning': "Der Dreidel dreht sich …",
@@ -1720,6 +1723,7 @@ const de: Messages = {
 
   'footer.contact': 'Fragen und Vorschläge',
   'footer.donate': 'Das Projekt unterstützen',
+  'footer.google': "Niflaot als bevorzugte Quelle bei Google hinzufügen",
   'footer.fine': '© 5787',
 
   // «Пророки» и «Писания» (src/components/TanakhPage.tsx)

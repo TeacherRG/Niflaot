@@ -4801,3 +4801,5 @@ html:not([dir=rtl]) .gm-part{direction:ltr}
   .my-tabs{gap:2px}
   .my-tabs a{flex:1 1 auto;padding:8px 8px;font-size:13px}
 }
+/* Google «preferred sources» — on the phone too, its own line */
+@media (max-width:640px){.site-foot .site-foot-in{flex-wrap:wrap}.site-foot .site-foot-more.site-foot-google{display:block;flex-basis:100%;margin-top:4px;font-size:12.5px;line-height:1.35;white-space:normal;padding-inline-end:52px}}
