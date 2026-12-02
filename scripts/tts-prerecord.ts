@@ -4,7 +4,7 @@
  * translated into the language — src/core/tanakhNarration.ts, the same code as the page and the worker). A part that is
  * recorded already comes back at once; a new one is recorded by the worker (assistant/src/tts.ts) with Gemini TTS.
  * The worker lets 20 new recordings a minute from one address through (`LIMITER`), so the parts go one by one; Gemini's
- * per-minute limit — wait and go on, its daily limit (100 recordings a day per model on the paid Tier 1) — stop (the
+ * per-minute limit — wait and go on, the daily limit of every model (the worker moves on to the next model itself) — stop (the
  * reason comes from the worker in `X-Quota`); a failure of Gemini (502, the reason — `X-Error`) is tried once more, and after two
  * failed parts in a row the rest of that lesson / day is left for the next run (failures spend the limit too).
  *
@@ -83,7 +83,7 @@ for (const j of jobs) {
     }
     const body = await r.text();
     if (r.status === 503 && body === 'quota') {
-      // which limit (assistant/src/tts.ts): per minute — wait and go on; per day — stop
+      // «quota» — every model's daily limit is spent (assistant/src/tts.ts): stop
       const why = r.headers.get('X-Quota') ?? '';
       const wait = Number(r.headers.get('Retry-After') ?? 60);
       console.log(`quota at ${j.label}: ${why || '?'} (retry after ${wait} s)`);
@@ -91,7 +91,8 @@ for (const j of jobs) {
       await sleep(Math.max(wait, 30) * 1000);
       continue;
     }
-    if (r.status === 429 && attempt < 3) {
+    // «busy» — a per-minute limit (Gemini's, 503; ours, 429): wait and go on
+    if ((r.status === 429 || body === 'busy') && attempt < 3) {
       await sleep(60_000);
       continue;
     }
