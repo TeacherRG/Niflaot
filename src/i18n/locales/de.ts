@@ -948,6 +948,7 @@ const de: Messages = {
   'listen.part': 'Teil {n} von {total}',
   'listen.preparing': 'Diesen Teil hat noch niemand gehört — er wird gerade aufgenommen, das dauert bis zu einer Minute. Danach ist er für alle sofort da.',
   'listen.error': 'Die Aufnahme konnte nicht abgespielt werden.',
+  'listen.busy': 'Gerade entstehen viele neue Aufnahmen auf einmal – dieser Teil ist noch nicht fertig. Tippe in einer Minute auf „Noch einmal“.',
   'listen.quota': 'Das heutige Limit für neue Aufnahmen ist erreicht: Schon aufgenommene Teile laufen, dieser wird morgen aufgenommen.',
   'listen.retry': 'Noch einmal',
   'listen.done': 'Du hast die ganze Lektion gehört.',
