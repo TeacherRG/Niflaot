@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
-Короткое видео «Стих Мишлей» (Shorts / Reels, 1080×1920): стих на иврите звучит два раза — сначала целиком,
-потом медленнее со светящимся словом, — затем перевод. Фон — пергамент Нифлаот, не чёрный.
+Короткое видео «Мишлей» (Shorts / Reels, 1080×1920, до 3 минут): отрывок из 5–9 стихов; каждый стих на иврите звучит
+два раза — сначала целиком, потом медленнее со светящимся словом, — затем перевод. Фон — пергамент Нифлаот, не чёрный.
+Мишлей заранее делится на 128 отрывков (глава — на равные части, ≈ 2–2,5 мин; `--plan` — показать).
 
 ИИ только озвучивает: стих и английский перевод — из данных сайта (public/tanakh/*.json, Мишлей целиком),
 русский / немецкий перевод — из scripts/data/mishlei-<lang>.json; голос — Gemini TTS, как «Слушать»
@@ -9,9 +10,9 @@
 Gemini переводит его один раз (правила docs/TRANSLATION-GUIDE.md), перевод печатается в лог: его можно
 проверить и добавить в файл.
 
-  python3 scripts/mishlei-video.py --refs 3:6                 # один стих
-  python3 scripts/mishlei-video.py --refs 3:1-12 --lang ru    # отрывок, по видео на стих
-  python3 scripts/mishlei-video.py --daily 1                  # стих дня (по порядку, с 1:1)
+  python3 scripts/mishlei-video.py --refs 3:1-7               # отрывок одним видео (длинное — на части до 3 минут)
+  python3 scripts/mishlei-video.py --refs 3:6 --each          # каждый стих — своим видео
+  python3 scripts/mishlei-video.py --daily 1                  # отрывок дня (по порядку, с 1:1)
   python3 scripts/mishlei-video.py --refs 3:6 --tts none      # без голоса — проверить вид
   ... --upload public                                          # и сразу на YouTube (YOUTUBE_* секреты)
 
@@ -213,7 +214,14 @@ def font(path, size):
     return f
 
 
-def background(lang, ref):
+def span_title(refs, lang):
+    c, a, b = refs[0][0], refs[0][1], refs[-1][1]
+    ru = f'{UI[lang]["book"]} {c}:{a}' + (f'–{b}' if b != a else '')
+    he = f'מִשְׁלֵי {heb_num(c)}, {heb_num(a)}' + (f'–{heb_num(b)}' if b != a else '')
+    return ru, he
+
+
+def background(lang, refs):
     """пергамент: тёплый градиент, мягкая виньетка, двойная золотая рамка, «מִשְׁלֵי» водяным знаком"""
     y = np.linspace(0, 1, H)[:, None]
     x = np.linspace(-1, 1, W)[None, :]
@@ -230,12 +238,12 @@ def background(lang, ref):
     im.paste(Image.new('RGB', (W, H), GOLD), mask=layer.filter(ImageFilter.GaussianBlur(1)))
     for inset, wd in ((44, 3), (58, 1)):
         d.rounded_rectangle((inset, inset, W - inset, H - inset), radius=28, outline=GOLD, width=wd)
-    ui, c, v = UI[lang], *ref
-    d.text((W / 2, 178), f'{ui["book"]} {c}:{v}', font=font(FONT_TX, 54), anchor='mm', fill=INK)
-    d.text((W / 2, 250), f'מִשְׁלֵי {heb_num(c)}, {heb_num(v)}', font=font(FONT_HE, 46), anchor='mm', fill=GOLD, direction='rtl')
+    ru, he = span_title(refs, lang)
+    d.text((W / 2, 178), ru, font=font(FONT_TX, 54), anchor='mm', fill=INK)
+    d.text((W / 2, 250), he, font=font(FONT_HE, 46), anchor='mm', fill=GOLD, direction='rtl')
     d.line((W / 2 - 90, 300, W / 2 + 90, 300), fill=GOLD, width=2)
     sig = font(FONT_UI, 32)
-    d.text((W / 2, H - 170), ui['site'], font=sig, anchor='mm', fill=TCHELET)
+    d.text((W / 2, H - 170), UI[lang]['site'], font=sig, anchor='mm', fill=TCHELET)
     d.text((W / 2, H - 118), f'©niflaot.app {hebrew_year()}', font=font(FONT_UI, 26), anchor='mm', fill=DIM)
     return im
 
@@ -300,52 +308,124 @@ def frame(bg, words, f, boxes, label=None, lit=None, dim=False, tr=None):
 
 # ---------- сборка ----------
 
-def make(ref, lang, verses, cache, out_dir, tts):
-    c, v = ref
-    he = verses[ref]['he']
-    words = [w for w in he.replace('׃', '').replace('׀', '').split() if w]
-    tr = names_written(translation(ref, lang, verses, cache), lang)
-    work = os.path.join(out_dir, f'.work-{c}-{v}')
+LIMIT = 178        # Short — до 3 минут; запас 2 с
+TARGET = 150       # отрывок по оценке — не длиннее (голос бывает медленнее оценки)
+SLOW = 0.85        # второе чтение медленнее
+
+
+def he_words(he):
+    return [w for w in he.replace('׃', '').replace('׀', '').split() if w]
+
+
+def estimate(v):
+    """оценка длины стиха в видео, с: иврит дважды и перевод (по длине английского — одинаково для всех языков)"""
+    d_he = max(3.5, .55 * len(he_words(v['he'])))
+    d_tr = max(3.5, .075 * len(v['en']))
+    return 2.8 + d_he + d_he / SLOW + d_tr
+
+
+def portions(verses, keys=None):
+    """стихи — в отрывки до TARGET с: глава делится на равные по длине части, отрывок не переходит в другую главу"""
+    keys = keys or list(verses)
+    chapters = {}
+    for k in keys:
+        chapters.setdefault(k[0], []).append(k)
+    out = []
+    for ks in chapters.values():
+        est = [estimate(verses[k]) for k in ks]
+        n = 1
+        while True:  # самое малое число частей, при котором каждая — до TARGET
+            goal, parts, cur, t = sum(est) / n, [], [], 3.5
+            for k, e in zip(ks, est):
+                if cur and len(parts) < n - 1 and t - 3.5 + e / 2 > goal:
+                    parts.append(cur); cur, t = [], 3.5
+                cur.append(k); t += e
+            parts.append(cur)
+            if all(3.5 + sum(estimate(verses[k]) for k in p) <= TARGET for p in parts) or n >= len(ks):
+                break
+            n += 1
+        out += parts
+    return out
+
+
+def make(refs, lang, verses, cache, out_dir, tts):
+    c0, a0, b0 = refs[0][0], refs[0][1], refs[-1][1]
+    name = f'mishlei-{c0}-{a0}' + (f'-{b0}' if b0 != a0 else '') + f'-{lang}'
+    work = os.path.join(out_dir, f'.work-{name}')
     os.makedirs(work, exist_ok=True)
-    he_wav, tr_wav = os.path.join(work, 'he.wav'), os.path.join(work, 'tr.wav')
-    voiced = tts == 'gemini' and speak(spoken_he(' '.join(words)), he_wav) and speak(names_spoken(tr), tr_wav)
-    slow = 0.85  # второе чтение медленнее
-    d_he = wav_len(he_wav) if voiced else max(3.5, .55 * len(words))
-    d_tr = wav_len(tr_wav) if voiced else max(3.5, .07 * len(tr))
-
-    bg = background(lang, ref)
     ui = UI[lang]
-    has_tr = lang != 'he'
-    top, bottom = 470, (1000 if has_tr else 1500)
-    f, boxes = layout_hebrew(words, top, bottom)
-    # время каждого слова во втором чтении — по числу букв (без огласовок)
-    letters = [max(1, len(re.sub(r'[\u0591-\u05C7]', '', w))) + 1.5 for w in words]
-    seg = []  # (кадр, длительность)
-    seg.append((frame(bg, words, f, boxes, dim=True), 1.0))
-    t1 = 0.6 + d_he + 0.7
-    seg.append((frame(bg, words, f, boxes, label=ui['pass1']), t1))
-    d2 = d_he / slow
-    for i, n in enumerate(letters):
-        seg.append((frame(bg, words, f, boxes, label=ui['pass2'], lit=i), d2 * n / sum(letters) + (0.5 if i == 0 else 0)))
-    seg.append((frame(bg, words, f, boxes, label=ui['pass2']), 0.6))
-    if has_tr:
-        seg.append((frame(bg, words, f, boxes, label=ui['tr'], dim=True, tr=tr), 0.5 + d_tr + 2.2))
-    total = sum(s for _, s in seg)
+    items = []
+    for i, ref in enumerate(refs):
+        words = he_words(verses[ref]['he'])
+        tr = names_written(translation(ref, lang, verses, cache), lang)
+        he_wav, tr_wav = os.path.join(work, f'{i}-he.wav'), os.path.join(work, f'{i}-tr.wav')
+        voiced = tts == 'gemini' and speak(spoken_he(' '.join(words)), he_wav) and speak(names_spoken(tr), tr_wav)
+        if tts == 'gemini' and not voiced:
+            sys.exit(f'нет голоса для {ref[0]}:{ref[1]} — видео без голоса не выпускаю')
+        d_he = wav_len(he_wav) if voiced else max(3.5, .55 * len(words))
+        d_tr = wav_len(tr_wav) if voiced else max(3.5, .07 * len(tr))
+        items.append(dict(ref=ref, words=words, tr=tr, he=he_wav if voiced else None, trw=tr_wav if voiced else None, d_he=d_he, d_tr=d_tr))
 
-    out = os.path.join(out_dir, f'mishlei-{c}-{v}-{lang}.mp4')
-    # звук: тишина 1.6 с → стих → пауза → стих медленнее (со светящимся словом) → пауза → перевод
-    if voiced:
-        a = (f'[0]asplit[h1][h0];[h0]atempo={slow}[h2];[1]anull[t];'
-             f'aevalsrc=0:d=1.6:s=24000[s0];aevalsrc=0:d={t1 - d_he - 0.6 + 0.5:.3f}:s=24000[s1];'
-             f'aevalsrc=0:d=1.1:s=24000[s2];'
-             f'[s0][h1][s1][h2][s2][t]concat=n=6:v=0:a=1,apad,atrim=0:{total:.3f},aformat=sample_rates=48000:channel_layouts=stereo[a]')
-        ain = ['-i', he_wav, '-i', tr_wav]
+    # паузы: обычные, а если не помещаемся в 3 минуты — короче и без замедления
+    def total(p, slow):
+        return 1.2 + sum(p * 2.0 + it['d_he'] + it['d_he'] / slow + p * 1.2 + it['d_tr'] for it in items) + 2.0
+    pause, slow = 1.0, SLOW
+    if total(pause, slow) > LIMIT: pause, slow = 0.6, 1.0
+    while total(pause, slow) > LIMIT and len(items) > 1:
+        dropped = items.pop()
+        print(f'  ⚠ не помещается в 3 минуты — стих {dropped["ref"][0]}:{dropped["ref"][1]} убран')
+    refs = [it['ref'] for it in items]
+    name = f'mishlei-{refs[0][0]}-{refs[0][1]}' + (f'-{refs[-1][1]}' if refs[-1][1] != refs[0][1] else '') + f'-{lang}'
+    bg = background(lang, refs)
+
+    seg, audio, t = [], [], 0.0  # кадры (картинка, с) и звук (начало, файл, темп)
+
+    def add(im, dur):
+        nonlocal t
+        seg.append((im, dur)); t += dur
+
+    first = items[0]
+    f0, b0x = layout_hebrew(first['words'], 470, 1000)
+    add(frame(bg, first['words'], f0, b0x, dim=True), 1.2)
+    for n, it in enumerate(items, 1):
+        c, v = it['ref']
+        tag = f'{c}:{v}' + (f' ({n}/{len(items)})' if len(items) > 1 else '')
+        words, f, boxes = it['words'], *layout_hebrew(it['words'], 470, 1000)
+        add(frame(bg, words, f, boxes, label=f'{tag} · {ui["pass1"]}'), pause * .4)
+        if it['he']: audio.append((t, it['he'], 1.0))
+        add(frame(bg, words, f, boxes, label=f'{tag} · {ui["pass1"]}'), it['d_he'] + pause * .6)
+        letters = [max(1, len(re.sub(r'[֑-ׇ]', '', w))) + 1.5 for w in words]
+        d2 = it['d_he'] / slow
+        if it['he']: audio.append((t + pause * .4, it['he'], slow))
+        for i, k in enumerate(letters):
+            add(frame(bg, words, f, boxes, label=f'{tag} · {ui["pass2"]}', lit=i), d2 * k / sum(letters) + (pause * .4 if i == 0 else 0))
+        add(frame(bg, words, f, boxes, label=f'{tag} · {ui["pass2"]}'), pause * .6)
+        lead = pause * .3
+        if it['trw']: audio.append((t + lead, it['trw'], 1.0))
+        add(frame(bg, words, f, boxes, label=f'{tag} · {ui["tr"]}', dim=True, tr=it['tr']), lead + it['d_tr'] + pause * 1.2 - pause * .3)
+    end = bg.copy()
+    de = ImageDraw.Draw(end)
+    de.text((W / 2, 900), UI[lang]['site'], font=font(FONT_TX, 58), anchor='mm', fill=TCHELET)
+    de.text((W / 2, 990), 'niflaot.app', font=font(FONT_UI, 44), anchor='mm', fill=GOLD)
+    add(end, 2.0)
+    total_s = t
+
+    out = os.path.join(out_dir, name + '.mp4')
+    ain, parts, k, pos = [], [], 0, 0.0
+    for start, path, tempo in audio:  # звук по порядку: тишина до начала, запись, …
+        gap = max(0.0, start - pos)
+        ain += ['-i', path]
+        parts.append(f'aevalsrc=0:d={gap:.3f}:s=24000[s{k}];[{k}]aresample=24000,' + (f'atempo={tempo}' if tempo != 1.0 else 'anull') + f'[a{k}]')
+        pos = start + wav_len(path) / tempo
+        k += 1
+    if audio:
+        chain = ''.join(f'[s{i}][a{i}]' for i in range(k))
+        a = ';'.join(parts) + f';{chain}concat=n={2 * k}:v=0:a=1,apad,atrim=0:{total_s:.3f},aformat=sample_rates=48000:channel_layouts=stereo[a]'
     else:
-        a = f'anullsrc=r=48000:cl=stereo,atrim=0:{total:.3f}[a]'
-        ain = []
+        a = f'anullsrc=r=48000:cl=stereo,atrim=0:{total_s:.3f}[a]'
     vin = ['-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-']
     cmd = ['ffmpeg', '-y', '-loglevel', 'error', *ain, *vin, '-filter_complex', a,
-           '-map', f'{len(ain) // 2}:v', '-map', '[a]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20',
+           '-map', f'{k}:v', '-map', '[a]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20',
            '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', '-shortest', out]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     fade = int(.35 * FPS)
@@ -353,17 +433,17 @@ def make(ref, lang, verses, cache, out_dir, tts):
     for im, dur in seg:
         cur = np.asarray(im, dtype=np.float32)
         still = np.asarray(im).tobytes()
-        for k in range(max(1, round(dur * FPS))):
-            if prev is not None and k < fade:  # мягкий переход от прошлого кадра
-                t = (k + 1) / (fade + 1)
-                p.stdin.write((prev * (1 - t) + cur * t).astype('uint8').tobytes())
+        for j in range(max(1, round(dur * FPS))):
+            if prev is not None and j < fade:  # мягкий переход от прошлого кадра
+                q = (j + 1) / (fade + 1)
+                p.stdin.write((prev * (1 - q) + cur * q).astype('uint8').tobytes())
             else:
                 p.stdin.write(still)
         prev = cur
     p.stdin.close()
     if p.wait(): sys.exit('ffmpeg не собрал видео')
-    print(f'  {out}  {total:.1f} с{"" if voiced else "  (без голоса)"}')
-    return out, tr
+    print(f'  {out}  {total_s:.1f} с, стихов: {len(items)}{"" if audio else "  (без голоса)"}')
+    return out, items
 
 
 # ---------- YouTube ----------
@@ -375,11 +455,15 @@ def yt_token():
         return json.load(r)['access_token']
 
 
-def yt_upload(path, ref, lang, he, tr, privacy, playlist=None):
-    c, v = ref
+def yt_upload(path, items, lang, verses, privacy, playlist=None):
     ui = UI[lang]
-    meta = {'snippet': {'title': ui['title'].format(c=c, v=v) + ' #Shorts',
-                        'description': f'{he}\n\n{tr}\n\n{ui["site"]}\nhttps://niflaot.app\n\n©niflaot.app {hebrew_year()}',
+    refs = [it['ref'] for it in items]
+    c, a, b = refs[0][0], refs[0][1], refs[-1][1]
+    span = f'{a}' + (f'–{b}' if b != a else '')
+    title = ui['title'].replace('{c}:{v}', f'{c}:{span}')
+    body = '\n\n'.join(f'{it["ref"][0]}:{it["ref"][1]}\n{verses[it["ref"]]["he"]}\n{it["tr"]}' for it in items)
+    meta = {'snippet': {'title': (title + ' #Shorts')[:100],
+                        'description': f'{body}\n\n{ui["site"]}\nhttps://niflaot.app\n\n©niflaot.app {hebrew_year()}'[:4900],
                         'tags': ui['tags'], 'categoryId': '27', 'defaultLanguage': lang, 'defaultAudioLanguage': 'he'},
             'status': {'privacyStatus': privacy, 'selfDeclaredMadeForKids': False}}
     tok = yt_token()
@@ -404,9 +488,11 @@ def yt_upload(path, ref, lang, he, tr, privacy, playlist=None):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--refs', help='3:6 · 3:1-12 · 3 · через запятую')
-    ap.add_argument('--daily', type=int, help='сколько стихов дня (по порядку с 1:1, от --start)')
-    ap.add_argument('--start', default='2026-12-06', help='дата, когда вышел стих 1:1 (для --daily)')
+    ap.add_argument('--refs', help='3:6 · 3:1-12 · 3 · через запятую (длинное делится на видео до 3 минут)')
+    ap.add_argument('--daily', type=int, help='сколько отрывков дня (по порядку с 1:1, от --start)')
+    ap.add_argument('--start', default='2026-12-06', help='дата, когда вышел отрывок с 1:1 (для --daily)')
+    ap.add_argument('--each', action='store_true', help='каждый стих — своим видео')
+    ap.add_argument('--plan', action='store_true', help='только показать деление Мишлей на отрывки')
     ap.add_argument('--lang', default='ru', choices=['ru', 'en', 'de'])
     ap.add_argument('--tts', default='gemini', choices=['gemini', 'none'])
     ap.add_argument('--out', default=os.path.join(ROOT, 'out/mishlei-video'))
@@ -415,24 +501,31 @@ def main():
     a = ap.parse_args()
     if not features.check('raqm'): sys.exit('Pillow без libraqm: иврит не сложится справа налево')
     verses = load_mishlei()
-    keys = list(verses)
+    plan = portions(verses)
+    if a.plan:
+        for i, p in enumerate(plan, 1):
+            print(f'{i:3}. {p[0][0]}:{p[0][1]}–{p[-1][1]}  стихов {len(p):2}  ≈ {3.5 + sum(estimate(verses[k]) for k in p):.0f} с')
+        print(f'отрывков: {len(plan)}, стихов: {sum(map(len, plan))}')
+        return
     if a.daily:
-        day = (dt.date.today() - dt.date.fromisoformat(a.start)).days
-        # стих в день, кроме Шабата (субботы): номер — по будням с даты старта
-        n = sum(1 for i in range(day) if (dt.date.fromisoformat(a.start) + dt.timedelta(i)).weekday() != 5)
-        refs = [keys[(n + i) % len(keys)] for i in range(a.daily)]
+        start = dt.date.fromisoformat(a.start)
+        day = (dt.date.today() - start).days
+        # отрывок в день, кроме Шабата (субботы): номер — по дням с даты старта
+        n = sum(1 for i in range(max(0, day)) if (start + dt.timedelta(i)).weekday() != 5)
+        videos = [plan[(n + i) % len(plan)] for i in range(a.daily)]
     elif a.refs:
         refs = parse_refs(a.refs, verses)
+        videos = [[r] for r in refs] if a.each else portions(verses, refs)
     else:
-        ap.error('нужно --refs или --daily')
+        ap.error('нужно --refs, --daily или --plan')
     os.makedirs(a.out, exist_ok=True)
     cpath = os.path.join(ROOT, f'scripts/data/mishlei-{a.lang}.json')
     cache = json.load(open(cpath, encoding='utf-8')) if os.path.exists(cpath) else {}
-    for ref in refs:
-        print(f'Мишлей {ref[0]}:{ref[1]}')
-        path, tr = make(ref, a.lang, verses, cache, a.out, a.tts)
+    for refs in videos:
+        print(f'Мишлей {refs[0][0]}:{refs[0][1]}–{refs[-1][1]}')
+        path, items = make(refs, a.lang, verses, cache, a.out, a.tts)
         if a.upload:
-            yt_upload(path, ref, a.lang, verses[ref]['he'], tr, a.upload, a.playlist)
+            yt_upload(path, items, a.lang, verses, a.upload, a.playlist)
 
 
 if __name__ == '__main__':

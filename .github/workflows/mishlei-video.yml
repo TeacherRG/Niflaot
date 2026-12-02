@@ -1,6 +1,6 @@
-# «Стих Мишлей» — короткое видео (Shorts / Reels): иврит два раза (второй — медленно, со светящимся словом), затем перевод.
+# «Мишлей» — Short до 3 минут: отрывок из 5–9 стихов, каждый — иврит два раза (второй — медленно, со светящимся словом), перевод.
 # scripts/mishlei-video.py; голос — Gemini TTS (секрет GEMINI_API_KEY, как «Слушать»).
-# Каждый день, кроме Шабата, — стих дня по порядку с 1:1 на YouTube, если есть секреты YOUTUBE_CLIENT_ID,
+# Каждый день, кроме Шабата, — отрывок дня по порядку с 1:1 (128 отрывков) на YouTube, если есть секреты YOUTUBE_CLIENT_ID,
 # YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN (scripts/youtube-token.py); иначе — только файл во вкладке Actions.
 name: Mishlei video
 
@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       refs:
-        description: 'Стихи: 3:6 · 3:1-12 · 3 (пусто — стих дня)'
+        description: 'Стихи: 3:1-7 · 3 (пусто — отрывок дня)'
         default: ''
       lang:
         description: 'Перевод: ru, en или de'
