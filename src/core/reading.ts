@@ -193,6 +193,26 @@ export function loadChapter(c: number): Promise<string[]> {
   return p;
 }
 
+const glosses = new Map<number, Promise<string[][]>>();
+/**
+ * Пословный немецкий перевод главы Теґилим (владелец, 02.12.2026: «перевод Теилим на немецкий как Сидур»): по стиху — перевод
+ * каждого куска между пробелами, у которого есть буквы (слова через макаф — один кусок, пасек «׀» не считается), как `tokens`.
+ */
+export function loadGloss(c: number): Promise<string[][]> {
+  let p = glosses.get(c);
+  if (!p) {
+    p = fetch(`${root()}reading/tehillim/de/${c}.json`)
+      .then((r) => {
+        if (!r.ok) throw new Error(String(r.status));
+        return r.json();
+      })
+      .then((d: { v: string[][] }) => d.v);
+    p.catch(() => glosses.delete(c));
+    glosses.set(c, p);
+  }
+  return p;
+}
+
 export function loadHaazinu(): Promise<HaazinuText> {
   haazinu ??= fetch(`${root()}reading/torah/haazinu.json`).then((r) => {
     if (!r.ok) throw new Error(String(r.status));

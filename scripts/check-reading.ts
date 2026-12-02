@@ -336,8 +336,32 @@ for (const [prayer, files] of [...Object.entries(GLOSS.de), ...Object.entries(GL
     if (missing.size) errors.push(`${file.url}: нет перевода — ${[...missing].slice(0, 10).join(' ')}${missing.size > 10 ? ` и ещё ${missing.size - 10}` : ''}`);
   }
 }
+// пословный немецкий перевод Теґилим (02.12.2026): у каждой главы, у каждого стиха — перевод каждого куска с буквами; Имена и стиль
+let tehGlossed = 0;
+const tehChunks = (v: string) => v.split(/\s+/).filter((x) => /[א-ת]/.test(x));
+for (let c = 1; c <= CHAPTERS; c++) {
+  const f = new URL(`../public/reading/tehillim/de/${c}.json`, import.meta.url);
+  if (!existsSync(f)) {
+    errors.push(`Теґилим ${c}: нет немецкого пословного перевода`);
+    continue;
+  }
+  const g = JSON.parse(readFileSync(f, 'utf8')) as { c: number; v: string[][] };
+  const vs = JSON.parse(readFileSync(new URL(`../public/reading/tehillim/${c}.json`, import.meta.url), 'utf8')).v as string[];
+  if (g.c !== c || g.v.length !== vs.length) errors.push(`Теґилим ${c}: стихов в переводе ${g.v.length}, в тексте ${vs.length}`);
+  vs.forEach((v, i) => {
+    const w = g.v[i] ?? [];
+    const n = tehChunks(v).length;
+    if (w.length !== n) errors.push(`Теґилим ${c}:${i + 1}: перевод — ${w.length} слов, в стихе ${n}`);
+    if (n && !w.some(Boolean)) errors.push(`Теґилим ${c}:${i + 1}: пустой перевод`);
+    for (const x of w) {
+      tehGlossed++;
+      if (/\bGott|Götter|\bPsalm|Satan|\bJahwe|\bJehova|\bHERR\b/.test(x)) errors.push(`Теґилим ${c}:${i + 1}: «${x}» — Имена и стиль: G-tt, der Ewige, Götzen, Lied, Ankläger`);
+    }
+  });
+}
+
 if (errors.length) {
   console.error(errors.slice(0, 20).join('\n'));
   process.exit(1);
 }
-console.log(`✓ Святое чтение: Теґилим — ${CHAPTERS} глав, ${total} слов, кери, Имена; Аазину — ${haazinu.v.length} стихов; шнаим микра — ${SHNAYIM.length} гл., ${shnVerses} стихов; транслит — ${trWords} слов; разметка по паузам — ${timed} записей; маячки «Мысль к стиху» — ${beacons}; сидур — ${siddurSections.join(', ')} разделов, ${siddurWords} слов, пословный перевод — ${glossed} слов`);
+console.log(`✓ Святое чтение: Теґилим — ${CHAPTERS} глав, ${total} слов, кери, Имена; Аазину — ${haazinu.v.length} стихов; шнаим микра — ${SHNAYIM.length} гл., ${shnVerses} стихов; транслит — ${trWords} слов; разметка по паузам — ${timed} записей; маячки «Мысль к стиху» — ${beacons}; сидур — ${siddurSections.join(', ')} разделов, ${siddurWords} слов, пословный перевод — ${glossed} слов; Теґилим по-немецки — ${tehGlossed} слов`);
