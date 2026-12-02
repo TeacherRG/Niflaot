@@ -2361,7 +2361,7 @@ const en: Messages = {
   'gm.modeLabel': "Analysis view",
   'gm.modeTap': "Tap a word",
   'gm.modeAll': "All words",
-  'gm.hintTap': "Tap a word in the verse to open its analysis below: the word's parts are coloured (prefixes blue, ending orange), then its dictionary form, meaning and root.",
+  'gm.hintTap': "Tap a word in the verse to open its analysis below: the word's parts are colored (prefixes blue, ending orange), then its dictionary form, meaning and root.",
   'gm.prev': "Previous word",
   'gm.next': "Next word",
   'gm.say': "Listen to the word",
