@@ -1,0 +1,48 @@
+# Temporary diagnostics of «Слушать» (02.12.2026): what Gemini and the worker really answer — removed after the fix.
+# Never prints the key: only HTTP status, the error body of Gemini and the worker's headers.
+name: TTS diagnostics
+on:
+  push:
+    branches: [ccr-91a673f9-y0tl97]
+    paths: ['.github/workflows/tts-diag.yml']
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Gemini — TTS models of this key
+        env:
+          KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          [ -n "$KEY" ] || { echo "NO GEMINI_API_KEY"; exit 0; }
+          curl -s -H "x-goog-api-key: $KEY" "https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000" \
+            | jq -r '.models[]? | select(.name|test("tts")) | .name' || true
+      - name: Gemini — one short request per model
+        env:
+          KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          [ -n "$KEY" ] || exit 0
+          for m in gemini-3.1-flash-tts-preview gemini-2.5-pro-preview-tts gemini-2.5-flash-preview-tts; do
+            body='{"contents":[{"parts":[{"text":"Прочитай вслух по-русски: Шалом."}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Charon"}}}}}'
+            code=$(curl -s -o r.json -w '%{http_code}' -H "x-goog-api-key: $KEY" -H 'Content-Type: application/json' \
+              -d "$body" "https://generativelanguage.googleapis.com/v1beta/models/$m:generateContent")
+            echo "== $m → HTTP $code"
+            if [ "$code" = 200 ]; then
+              jq -r '"audio bytes (base64): \(.candidates[0].content.parts[0].inlineData.data|length), finish: \(.candidates[0].finishReason)"' r.json
+            else
+              jq -c '.error | {code, status, message: (.message[0:400]), details: [.details[]? | {violations: .violations, retryDelay}]}' r.json || head -c 600 r.json
+            fi
+          done
+      - name: Worker — today's parts (with the site's Origin, as a listener)
+        env:
+          ASSISTANT_URL: ${{ vars.ASSISTANT_URL }}
+        run: |
+          U="${ASSISTANT_URL%/}"
+          curl -s "$U/health" -o /dev/null -w 'health %{http_code}\n' || true
+          for p in neviim-2026-12-02/ceedad507a441e57 neviim-2026-12-02/328ddc53f6b3678c ketuvim-2026-12-02/78c7e9d677b6f0e3; do
+            echo "== $p"
+            curl -s -o p.wav -D h.txt -m 300 -H 'Origin: https://niflaot.app' "$U/tts/ru/$p.wav" -w 'HTTP %{http_code} %{size_download} bytes %{time_total}s\n'
+            grep -iE '^(x-quota|x-error|retry-after)' h.txt || true
+            [ -s p.wav ] && head -c 200 p.wav | tr -cd '[:print:]' | head -c 120; echo
+          done
