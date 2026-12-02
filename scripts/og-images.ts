@@ -248,6 +248,46 @@ const shots: [string, string][] = [
       letters: ['ת', 'ה'],
     }),
   ],
+  [
+    'dreidel',
+    page({
+      eyebrow: 'Niflaot · Hanukkah',
+      he: 'סביבון',
+      title: 'Dreidel online',
+      sub: 'Play with friends by a link, on one phone or against the computer',
+      letters: ['נ', 'ג'],
+    }),
+  ],
+  [
+    'siddur',
+    page({
+      eyebrow: 'Niflaot · holy reading',
+      he: 'סידור',
+      title: 'Siddur online',
+      sub: 'Shacharit, Mincha, Maariv, Birkat Hamazon · transliteration and audio',
+      letters: ['ס', 'ד'],
+    }),
+  ],
+  [
+    'tanya',
+    page({
+      eyebrow: 'Niflaot · Chassidut',
+      he: 'תניא',
+      title: 'Today’s Tanya',
+      sub: 'The daily lesson of Chitas · Hebrew text with slides',
+      letters: ['ת', 'נ'],
+    }),
+  ],
+  [
+    'rambam',
+    page({
+      eyebrow: 'Niflaot · Halachah',
+      he: 'משנה תורה',
+      title: 'Rambam — a chapter a day',
+      sub: 'Mishneh Torah with vowels, slides and the meaning of every word',
+      letters: ['מ', 'ת'],
+    }),
+  ],
   ...LESSONS.map((l) => [l.slug, lessonPage(l)] as [string, string]),
 ];
 const ONLY = process.env.OG_ONLY?.split(',');

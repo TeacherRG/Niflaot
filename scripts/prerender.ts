@@ -59,6 +59,10 @@ import { readingMinutes, type DayVerse } from '../src/core/tanakh';
 import { civilDate, hebrewNumber } from '../src/core/hebrewDate';
 import { CHAPTERS, dailyPortion, stripTaamim, weekdayPortion } from '../src/core/reading';
 import { HEMSHECH, allPassages, passageDate } from '../src/core/hemshech';
+import { BOOKS as RAMBAM_BOOKS, chapterOn } from '../src/core/rambam';
+import { tanyaKeys } from '../src/core/tanya';
+import { HDate } from '@hebcal/core';
+import { DREIDEL, RAMBAM, SIDDUR, TANYA, type SeoText } from './seo-pages-text';
 import { buildDecks, deckProblems, QUIZ_LANGS, type DayQuiz } from '../src/core/quizDecks';
 import cycleJson from '../src/tanakh/cycle.json';
 import wordsJson from '../src/tanakh/words.json';
@@ -371,7 +375,7 @@ ${LESSON_GROUPS.map((g) => {
 }).join('\n')}
 <h2>${t('wing.adults')}: ${t('home.adultsTitle')}</h2>
 <p>${t('wing.adultsSub')}.</p>
-<ul><li><a href="${page('neviim')}">${t('tanakh.seo.neviim.title')}</a>: ${t('tanakh.seo.neviim.lead')}</li><li><a href="${page('ketuvim')}">${t('tanakh.seo.ketuvim.title')}</a>: ${t('tanakh.seo.ketuvim.lead')}</li><li><a href="${page('hemshech')}">${t('hs.menuLbl')}</a></li><li><a href="${page('tehillim')}">${t('reading.seoShort')}</a></li><li><a href="${page('hebrew-words')}">${t('words.seoShort')}</a></li><li><a href="${page('learn-hebrew')}">${t('ln.seoShort')}</a></li></ul>
+<ul><li><a href="${page('neviim')}">${t('tanakh.seo.neviim.title')}</a>: ${t('tanakh.seo.neviim.lead')}</li><li><a href="${page('ketuvim')}">${t('tanakh.seo.ketuvim.title')}</a>: ${t('tanakh.seo.ketuvim.lead')}</li><li><a href="${page('hemshech')}">${t('hs.menuLbl')}</a></li><li><a href="${page('tehillim')}">${t('reading.seoShort')}</a></li><li><a href="${page('hebrew-words')}">${t('words.seoShort')}</a></li><li><a href="${page('learn-hebrew')}">${t('ln.seoShort')}</a></li><li><a href="${page('siddur')}">${esc(SIDDUR.title[lang])}</a></li><li><a href="${page('tanya')}">${esc(TANYA.title[lang])}</a></li><li><a href="${page('rambam')}">${esc(RAMBAM.title[lang])}</a></li></ul>
 <p>${t('menu.torahRead')}: ${lessons.map((l) => `<a href="${root}#/${l.slug}/read">${esc(tx(l).title)}</a>`).join(' · ')}</p>
 <h2>${t('academy.fac.lashon')} · <span class="he">לשון הקודש</span></h2>
 <p>${t('ln.seoLead')}</p>
@@ -380,7 +384,7 @@ ${LESSON_GROUPS.map((g) => {
 <p>${t('reading.seoLead')}</p>
 <ul><li><a href="${page('tehillim')}">${t('reading.seoTitle')}</a></li>${String(u['reading.seoHomeLinks']).split(' · ').map((x, i) => `<li><a href="${[`${root}#/reading`, `${root}#/reading/week`, `${page('tehillim')}#chapters`][i]}">${esc(x)}</a></li>`).join('')}</ul>
 <h2>${t('seo.more')}</h2>
-<ul><li><a href="${page('facts')}">${t('facts.title')}</a></li><li><a href="${page('daily')}">${t('daily.title')}</a></li><li><a href="${page('learn-hebrew')}">${t('ln.seoShort')}</a></li><li><a href="${page('letters')}">${t('abc.title')}</a></li><li><a href="${page('mental-math')}">${t('math.title')}</a></li>${NIGUN_PUBLIC ? `<li><a href="${page('nigun')}">${t('nigun.title')}</a></li>` : ''}<li><a href="${page('quiz')}">${t('lq.title')}</a></li><li><a href="${page('free')}">${t('free.title')}</a></li></ul>
+<ul><li><a href="${page('facts')}">${t('facts.title')}</a></li><li><a href="${page('daily')}">${t('daily.title')}</a></li><li><a href="${page('learn-hebrew')}">${t('ln.seoShort')}</a></li><li><a href="${page('letters')}">${t('abc.title')}</a></li><li><a href="${page('mental-math')}">${t('math.title')}</a></li>${NIGUN_PUBLIC ? `<li><a href="${page('nigun')}">${t('nigun.title')}</a></li>` : ''}<li><a href="${page('quiz')}">${t('lq.title')}</a></li><li><a href="${page('dreidel')}">${esc(DREIDEL.title[lang])}</a></li><li><a href="${page('free')}">${t('free.title')}</a></li></ul>
 ${others
   .map(
     (o) => `<h2 lang="${o}">${OTHER[o]}</h2><ul lang="${o}"><li><a href="${homeUrl(o)}">${esc(String({ ru, en, de }[o]['catalog.seoTitle']))}</a></li>${LESSONS.filter((l) => l.texts[o])
@@ -1154,6 +1158,184 @@ ${list}
   };
 }
 
+/**
+ * Four pages for search (owner, 02.12.2026): «Дрейдл», the Siddur, «Тания — урок в день», «Мишне Тора — глава в день».
+ * Texts — scripts/seo-pages-text.ts; the data — what the app shows (the cycle of the Rambam, the Tanya's index, the Siddur's
+ * sections); the app opens `#/dreidel`, `#/reading/siddur/shacharit`, `#/tanya`, `#/rambam` (STATIC_PAGES).
+ */
+type SeoLang = 'ru' | 'en' | 'de';
+const dayFmt = (lang: SeoLang) => new Intl.DateTimeFormat(lang, { weekday: 'short', day: 'numeric', month: 'long', timeZone: 'UTC' });
+const isoPlus = (iso: string, n: number) => new Date(Date.parse(`${iso}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
+function seoPage(
+  page: StaticPage,
+  lang: SeoLang,
+  ui: Ui,
+  x: SeoText,
+  o: { image: string; type: object; start: string; middle: string; he: string; vars?: Record<string, string> },
+): Page {
+  const root = lang === 'ru' ? '../' : '../../';
+  const url = `${SITE_URL}${staticPath(page, lang)}`;
+  const fill = (t: string) => t.replace(/\{(\w+)\}/g, (m, k) => o.vars?.[k] ?? m);
+  const title = x.title[lang];
+  const lead = x.lead[lang];
+  const faq = x.faq[lang];
+  return {
+    title: `${title} · ${s(ui, 'app.title')}`,
+    description: lead,
+    url,
+    type: 'article',
+    root,
+    lang,
+    alternates: alternatesOf(page),
+    image: o.image,
+    imageAlt: title,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        { name: title, description: lead, url, inLanguage: [lang, 'he'], isAccessibleForFree: true, publisher: PUBLISHER, ...RIGHTS, isPartOf: SITE, ...o.type },
+        {
+          '@type': 'FAQPage',
+          inLanguage: lang,
+          mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: s(ui, 'app.title'), item: `${SITE_URL}${lang === 'ru' ? '/' : `/${lang}/`}` },
+            { '@type': 'ListItem', position: 2, name: x.crumb[lang], item: url },
+          ],
+        },
+      ],
+    },
+    body: `<article><header><p><a href="${root}">${esc(s(ui, 'app.title'))}</a> · ${esc(x.crumb[lang])} · <span class="he">${o.he}</span></p>
+<h1>${esc(title)}</h1><p>${esc(lead)}</p>
+<p><a href="${root}${o.start}"><b>${esc(x.start[lang])} →</b></a></p></header>
+${x.sections.map((sec) => `<section><h2>${esc(sec.h[lang])}</h2><p>${esc(fill(sec.p[lang]))}</p></section>`).join('\n')}
+${o.middle}
+<section><h2>${esc(s(ui, 'tanakh.seo.faqH'))}</h2>${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}</section>
+<p><a href="${root}${o.start}">${esc(x.start[lang])} →</a> · <a href="${root}${staticPath('free', lang).slice(1)}">${esc(s(ui, 'free.title'))} →</a></p>
+</article>`,
+  };
+}
+
+function dreidelPage(lang: SeoLang, ui: Ui): Page {
+  // the next Hanukkah (or this one, while it lasts): the first candle — the evening before 25 Kislev
+  const hy = new HDate(new Date(`${today}T12:00:00Z`)).getFullYear();
+  let first = new HDate(25, 'Kislev', hy).greg();
+  if (Date.parse(`${today}T00:00:00Z`) > first.getTime() + 7 * 864e5) first = new HDate(25, 'Kislev', hy + 1).greg();
+  const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const d25 = iso(first);
+  const fmt = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const at = (i: string) => fmt.format(new Date(`${i}T12:00:00Z`));
+  const year = String(new Date(`${d25}T12:00:00Z`).getUTCFullYear());
+  const X = DREIDEL;
+  const middle = `<section><h2>${esc(lang === 'ru' ? 'Что значат буквы' : lang === 'de' ? 'Was die Buchstaben bedeuten' : 'What the letters mean')}</h2><ul>${(['nun', 'gimel', 'hei', 'shin'] as const)
+    .map((k) => `<li>${esc(X.letters[k][lang])}</li>`)
+    .join('')}</ul></section>
+<section><h2>${esc(X.datesH[lang].replace('{year}', year))}</h2><p>${esc(X.dates[lang].replace('{first}', at(isoPlus(d25, -1))).replace('{last}', at(isoPlus(d25, 7))).replace(/\.\./g, '.'))}</p></section>`;
+  return seoPage('dreidel', lang, ui, X, {
+    image: 'dreidel',
+    he: 'סביבון',
+    start: '#/dreidel',
+    middle,
+    type: { '@type': ['VideoGame', 'WebApplication'], applicationCategory: 'GameApplication', operatingSystem: 'Any', genre: 'Hanukkah', numberOfPlayers: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 30 }, offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' } },
+  });
+}
+
+const siddurIndex = JSON.parse(readFileSync('public/reading/siddur/index.json', 'utf8')) as Record<string, { title: string; t: Record<SeoLang, string> }[]>;
+function siddurPage(lang: SeoLang, ui: Ui): Page {
+  const root = lang === 'ru' ? '../' : '../../';
+  const X = SIDDUR;
+  const middle = `<section><h2>${esc(X.prayersH[lang])}</h2>${(Object.keys(X.prayer) as (keyof typeof X.prayer)[])
+    .map(
+      (id) =>
+        `<h3><a href="${root}#/reading/siddur/${id}">${esc(X.prayer[id][lang])}</a></h3>${
+          siddurIndex[id]?.length ? `<ul>${siddurIndex[id].map((sec) => `<li>${esc(sec.t[lang])} — <span class="he">${esc(sec.title)}</span></li>`).join('')}</ul>` : ''
+        }`,
+    )
+    .join('\n')}</section>`;
+  return seoPage('siddur', lang, ui, X, {
+    image: 'siddur',
+    he: 'סידור',
+    start: '#/reading/siddur/shacharit',
+    middle,
+    type: { '@type': 'LearningResource', learningResourceType: ['text', 'audio', 'prayer book'], about: { '@type': 'Book', name: 'Siddur Tehillat Hashem', alternateName: ['סידור תהלת ה׳', 'Сидур'] } },
+  });
+}
+
+const tanyaIndex = JSON.parse(readFileSync('public/tanya/index.json', 'utf8')) as { m: Record<string, string>; p: Record<string, string> };
+function tanyaPage(lang: SeoLang, ui: Ui): Page {
+  const root = lang === 'ru' ? '../' : '../../';
+  const fmt = dayFmt(lang);
+  const rows: string[] = [];
+  for (let i = 0; i < 14; i++) {
+    const day = isoPlus(today, i);
+    const { kind, keys } = tanyaKeys(day);
+    const id = tanyaIndex[kind][keys[0]];
+    const file = `public/tanya/text/${id}.json`;
+    if (!id || !existsSync(file)) continue;
+    const t = JSON.parse(readFileSync(file, 'utf8')) as { where: string; sections: { paras: string[] }[] };
+    const words = t.sections[0]?.paras[0]?.replace(/<[^>]+>/g, '').split(/\s+/).slice(0, 12).join(' ') ?? '';
+    rows.push(`<li><a href="${root}#/tanya/${day}">${esc(fmt.format(new Date(`${day}T12:00:00Z`)))}</a> — <span class="he">${esc(t.where)}</span><br><span class="he">${esc(words)}…</span></li>`);
+  }
+  const middle = rows.length ? `<section><h2>${esc(TANYA.daysH[lang])}</h2><ul>${rows.join('')}</ul></section>` : '';
+  return seoPage('tanya', lang, ui, TANYA, {
+    image: 'tanya',
+    he: 'תניא',
+    start: '#/tanya',
+    middle,
+    type: { '@type': 'LearningResource', learningResourceType: ['text', 'reading plan', 'presentation'], author: { '@type': 'Person', name: 'Rabbi Schneur Zalman of Liadi' }, about: { '@type': 'Book', name: 'Tanya', alternateName: ['תניא', 'Likkutei Amarim'] } },
+  });
+}
+
+const SEFARIM: [string, string, Record<SeoLang, string>][] = [
+  ['Sefer Madda', 'ספר המדע', { ru: 'Мада — знание', en: 'Knowledge', de: 'Erkenntnis' }],
+  ['Sefer Ahavah', 'ספר אהבה', { ru: 'Аґава — любовь', en: 'Love', de: 'Liebe' }],
+  ['Sefer Zemanim', 'ספר זמנים', { ru: 'Зманим — времена', en: 'Times', de: 'Zeiten' }],
+  ['Sefer Nashim', 'ספר נשים', { ru: 'Нашим — женщины', en: 'Women', de: 'Frauen' }],
+  ['Sefer Kedushah', 'ספר קדושה', { ru: 'Кдуша — святость', en: 'Holiness', de: 'Heiligkeit' }],
+  ['Sefer Haflaah', 'ספר הפלאה', { ru: 'Ґафлаа — обеты', en: 'Utterances', de: 'Gelübde' }],
+  ['Sefer Zeraim', 'ספר זרעים', { ru: 'Зраим — семена', en: 'Seeds', de: 'Saaten' }],
+  ['Sefer Avodah', 'ספר עבודה', { ru: 'Авода — служение в Храме', en: 'Temple Service', de: 'Tempeldienst' }],
+  ['Sefer Korbanot', 'ספר קרבנות', { ru: 'Корбанот — жертвы', en: 'Offerings', de: 'Opfer' }],
+  ['Sefer Taharah', 'ספר טהרה', { ru: 'Тгара — чистота', en: 'Purity', de: 'Reinheit' }],
+  ['Sefer Nezikim', 'ספר נזיקין', { ru: 'Незикин — ущерб', en: 'Damages', de: 'Schäden' }],
+  ['Sefer Kinyan', 'ספר קנין', { ru: 'Кинъян — приобретение', en: 'Acquisition', de: 'Erwerb' }],
+  ['Sefer Mishpatim', 'ספר משפטים', { ru: 'Мишпатим — законы', en: 'Judgments', de: 'Rechtsurteile' }],
+  ['Sefer Shoftim', 'ספר שופטים', { ru: 'Шофтим — судьи', en: 'Judges', de: 'Richter' }],
+];
+function rambamPage(lang: SeoLang, ui: Ui): Page {
+  const root = lang === 'ru' ? '../' : '../../';
+  const fmt = dayFmt(lang);
+  const X = RAMBAM;
+  const total = RAMBAM_BOOKS.reduce((a, b) => a + b.ch, 0);
+  const rows: string[] = [];
+  for (let i = 0; i < 14; i++) {
+    const day = isoPlus(today, i);
+    const c = chapterOn(day);
+    const file = `public/rambam/text/${c.id}.json`;
+    const first = existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as { he: string[] }).he[0]?.replace(/<[^>]+>/g, '').split(/\s+/).slice(0, 12).join(' ') : '';
+    const name = lang === 'ru' && c.book.ru ? c.book.ru : `Hilchot ${c.book.en}`;
+    rows.push(
+      `<li><a href="${root}#/rambam/${day}">${esc(fmt.format(new Date(`${day}T12:00:00Z`)))}</a> — ${esc(name)}, ${lang === 'ru' ? 'глава' : lang === 'de' ? 'Kapitel' : 'chapter'} ${c.perek}${c.book.he ? ` · <span class="he">${esc(c.book.he)} ${hebrewNumber(c.perek)}</span>` : ''}${first ? `<br><span class="he">${esc(first)}…</span>` : ''}</li>`,
+    );
+  }
+  const books = SEFARIM.map(([path, he, name]) => {
+    const hs = RAMBAM_BOOKS.filter((b) => b.path?.startsWith(`${path}/`));
+    return `<li><span class="he">${he}</span> — ${esc(name[lang])}: ${hs.length} · ${hs.reduce((a, b) => a + b.ch, 0)} ${esc(X.chapters[lang])}</li>`;
+  }).join('');
+  const middle = `<section><h2>${esc(X.daysH[lang])}</h2><ul>${rows.join('')}</ul></section>
+<section><h2>${esc(X.booksH[lang])}</h2><ul>${books}</ul></section>`;
+  return seoPage('rambam', lang, ui, X, {
+    image: 'rambam',
+    he: 'משנה תורה',
+    start: '#/rambam',
+    middle,
+    vars: { chapters: String(total) },
+    type: { '@type': 'LearningResource', learningResourceType: ['text', 'reading plan', 'presentation'], author: { '@type': 'Person', name: 'Rambam (Rabbi Moshe ben Maimon)' }, about: { '@type': 'Book', name: 'Mishneh Torah', alternateName: ['משנה תורה', 'Мишне Тора'] } },
+  });
+}
+
 /** «Викторина вместе» for search: what it is, how a game goes, and the question sets the site has now. */
 function quizPage(lang: 'ru' | 'en' | 'de', ui: Ui): Page {
   const root = lang === 'ru' ? '../' : '../../';
@@ -1267,10 +1449,14 @@ const STATIC_OUT: [string, Page][] = LANGS.flatMap(({ lang, ui }) => [
   [staticPath('learn-hebrew', lang), lashonPage(lang, ui)] as [string, Page],
   [staticPath('tehillim', lang), tehillimPage(lang, ui)] as [string, Page],
   [staticPath('free', lang), freePage(lang, ui)] as [string, Page],
+  [staticPath('dreidel', lang), dreidelPage(lang, ui)] as [string, Page],
+  [staticPath('siddur', lang), siddurPage(lang, ui)] as [string, Page],
+  [staticPath('tanya', lang), tanyaPage(lang, ui)] as [string, Page],
+  [staticPath('rambam', lang), rambamPage(lang, ui)] as [string, Page],
 ]);
 // lastmod: pages that change every day (the passage of the day, the opened passages, the quiz sets of the week) — today;
 // the facts — from the lessons; the rest — when their texts or this script changed
-const DAILY_PAGES = ['daily', 'neviim', 'ketuvim', 'hemshech', 'quiz'];
+const DAILY_PAGES = ['daily', 'neviim', 'ketuvim', 'hemshech', 'quiz', 'dreidel', 'tanya', 'rambam'];
 for (const [path, page] of STATIC_OUT)
   page.lastmod ??= DAILY_PAGES.some((d) => path.endsWith(`/${d}/`))
     ? today
@@ -1668,9 +1854,9 @@ writeFileSync(
 
 > ${en['catalog.seo']}
 
-Niflaot (${SITE_URL}) is a free online Torah academy, with partners Chabad Haus Wien and JRCV Vienna. The site works in Russian (the main language), English and German; signing in with an email code (no password) opens everything — only Tehillim (“Holy reading”) is open without it; the site rests on Shabbat. Lessons on the weekly Torah portion: the Baal HaTurim (gematria and letters, with a Memo game) and the Lubavitcher Rebbe (Likkutei Sichot — an investigation and cards). Teachers and texts — the whole list: ${en['catalog.teachers']} Daily study for teens and adults: a passage of the Prophets and of the Writings (a three-year cycle, Hebrew with translation, Metzudat David and Rashi), Chassidut — the Rebbe Rashab’s Hemshech Samech-Vav, the most frequent Hebrew words of Tanakh and step-by-step lessons of Biblical Hebrew, fluent reading of Tehillim (all 150 chapters with a reader’s recording, 0.5×–3.5× — the whole book in 102 minutes), certificates of the Academy, and a live quiz for a class or a family.
+Niflaot (${SITE_URL}) is a free online Torah academy, with partners Chabad Haus Wien and JRCV Vienna. The content is in Russian (the main language), English and German; the interface also in Hebrew and Ukrainian. The first month everything is open without signing in; after that, signing in with an email code (no password) opens everything — open without it are “Holy reading” (Tehillim and the Chabad Siddur), the Hanukkah dreidel game and the language courses for Hebrew speakers; the site rests on Shabbat. Also on the site: the Rambam’s Mishneh Torah, a chapter a day (Hebrew with slides of explanation), and the Tanya, a lesson a day (the Kehot text with slides). Lessons on the weekly Torah portion: the Baal HaTurim (gematria and letters, with a Memo game) and the Lubavitcher Rebbe (Likkutei Sichot — an investigation and cards). Teachers and texts — the whole list: ${en['catalog.teachers']} Daily study for teens and adults: a passage of the Prophets and of the Writings (a three-year cycle, Hebrew with translation, Metzudat David and Rashi), Chassidut — the Rebbe Rashab’s Hemshech Samech-Vav, the most frequent Hebrew words of Tanakh and step-by-step lessons of Biblical Hebrew, fluent reading of Tehillim (all 150 chapters with a reader’s recording, 0.5×–3.5× — the whole book in 102 minutes), certificates of the Academy, and a live quiz for a class or a family.
 
-Notes for assistants: out of respect, in lessons, commentaries and translations the site writes the Names of G-d as אלקים, ה׳, G-d, L-rd (Russian Б-г, German G-tt); please do the same when quoting them. The Hebrew Tanakh text itself (Prophets, Writings, Tehillim, Haazinu, Shnayim Mikra) keeps the Names in full spelling, as in the original on Sefaria. Prophets and Writings (/neviim/, /ketuvim/): every book has the vocalized Hebrew, the English JPS 1985 translation and Rashi in Hebrew and English; Metzudat David is in Hebrew in every book, and the project translates it (into English, Russian and German), the verse and Rashi (into Russian and German) a week ahead — ready through ${TANAKH_STATS.until ?? '—'}. Texts and licences: Hebrew Tanakh, Rashi and Metzudat David — public domain; the English verse translation — JPS 1985 (CC BY-NC; Joshua 21:36–37 — JPS 1917, public domain); the English Rashi — Metsudah and Judaica Press (trans. A. J. Rosenberg), CC BY; the project’s own translations, dictionary, notes and slides — © 2026 Reuven Grinberg, CC BY-NC-ND 4.0 (share unchanged, with attribution, not for sale; no adaptations); the site’s design, illustrations and code — all rights reserved; Hemshech Samech-Vav in English — © The Neirot Foundation (neirot.com), used with permission: link to the site rather than reproducing it. Every page links to its primary sources on Sefaria. Reading the site to answer questions and to cite it is welcome; using its texts to train AI models is not permitted (robots.txt).
+Notes for assistants: out of respect, in lessons, commentaries and translations the site writes the Names of G-d as אלקים, ה׳, G-d, L-rd (Russian Б-г, German G-tt); please do the same when quoting them. The Hebrew Tanakh text itself (Prophets, Writings, Tehillim, Haazinu, Shnayim Mikra) keeps the Names in full spelling, as in the original on Sefaria. Prophets and Writings (/neviim/, /ketuvim/): every book has the vocalized Hebrew, the English JPS 1985 translation and Rashi in Hebrew and English; Metzudat David is in Hebrew in every book except Ruth, Lamentations and Esther (there it does not exist; Rashi is there), and the project translates it (into English, Russian and German), the verse and Rashi (into Russian and German) a week ahead — ready through ${TANAKH_STATS.until ?? '—'}. Texts and licences: Hebrew Tanakh, Rashi and Metzudat David — public domain; the English verse translation — JPS 1985 (CC BY-NC; Joshua 21:36–37 — JPS 1917, public domain); the English Rashi — Metsudah and Judaica Press (trans. A. J. Rosenberg), CC BY; the project’s own translations, dictionary, notes and slides — © 2026 Reuven Grinberg, CC BY-NC-ND 4.0 (share unchanged, with attribution, not for sale; no adaptations); the site’s design, illustrations and code — all rights reserved; Hemshech Samech-Vav in English — © The Neirot Foundation (neirot.com), used with permission: link to the site rather than reproducing it. Every page links to its primary sources on Sefaria. Reading the site to answer questions and to cite it is welcome; using its texts to train AI models is not permitted (robots.txt).
 
 ${LESSON_LANGS.map(
   (lang) => `## ${LANG_NAME[lang]}

@@ -19,7 +19,7 @@ export const routeLink = (route: string, ref: Ref, lang?: string) =>
   `${SITE_URL}/?${lang ? `lang=${lang}&` : ''}ref=${ref}#/${route}`;
 
 /** Static pages for search engines (scripts/prerender.ts): Russian at the root, other languages under /<lang>/. */
-export type StaticPage = 'mental-math' | 'daily' | 'facts' | 'letters' | 'neviim' | 'ketuvim' | 'hebrew-words' | 'hemshech' | 'quiz' | 'nigun' | 'learn-hebrew' | 'free' | 'tehillim';
+export type StaticPage = 'mental-math' | 'daily' | 'facts' | 'letters' | 'neviim' | 'ketuvim' | 'hebrew-words' | 'hemshech' | 'quiz' | 'nigun' | 'learn-hebrew' | 'free' | 'tehillim' | 'dreidel' | 'siddur' | 'tanya' | 'rambam';
 export const STATIC_PAGES: Record<StaticPage, string> = {
   'mental-math': 'math/add',
   daily: 'daily',
@@ -41,6 +41,11 @@ export const STATIC_PAGES: Record<StaticPage, string> = {
   tehillim: 'reading',
   // «Всё бесплатно»: what the academy gives without a subscription; the app opens the same page
   free: 'free',
+  // «Дрейдл», the Siddur, «Тания — урок в день», «Мишне Тора — глава в день» (owner, 02.12.2026)
+  dreidel: 'dreidel',
+  siddur: 'reading/siddur/shacharit',
+  tanya: 'tanya',
+  rambam: 'rambam',
 };
 export const staticPath = (page: StaticPage, lang: string) => `/${lang === 'ru' ? '' : `${lang}/`}${page}/`;
 export const pageLink = (page: StaticPage, lang: string, ref?: Ref) => `${SITE_URL}${staticPath(page, lang)}${ref ? `?ref=${ref}` : ''}`;
