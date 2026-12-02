@@ -11,7 +11,9 @@ import { addDays } from './tanakhCycle';
 import { allPassages, passageDate } from './hemshech';
 import { NIGUNIM, type Nigun } from '../nigun';
 import { PARSHIOT } from '../lessons/parshiot';
-import { TURIM_DAYS, dayEntries, parshaDaily, turimDate } from './turimDaily';
+import { TURIM_DAYS, parshaDaily, turimDate } from './turimDaily';
+import { balanced, firstSentence, turimNotes, type TurimNote } from './turimNotes';
+export { balanced, firstSentence, type TurimNote } from './turimNotes';
 import retellJson from '../tanakh/retell.json';
 import type { Section } from './tanakhCycle';
 
@@ -45,10 +47,6 @@ export const weekPassages = (sunday: string, today: string) =>
     .map((x, i) => ({ ...x, date: passageDate(i) }))
     .filter(({ date }) => date >= sunday && date < addDays(sunday, 7) && date <= today);
 
-const count = (s: string, c: string) => s.split(c).length - 1;
-/** No quotation cut in the middle: as many opening marks as closing ones (« », “ ” in English, „ “ in German). */
-export const balanced = (s: string) =>
-  count(s, '«') === count(s, '»') && (s.includes('„') ? count(s, '„') === count(s, '“') : count(s, '“') === count(s, '”')) && count(s, '"') % 2 === 0;
 const heWords = (s: string) => s.replace(/<[^>]+>/g, ' ').split(/[\s־]+/).filter(Boolean).length;
 const commLength = (v: DayVerse) => (v.md?.he ?? []).join(' ').length;
 /** Short enough to quote, long enough to say something: 7–16 words of Hebrew. */
@@ -80,14 +78,6 @@ export function quoteSentence(paragraphs: string[]): string {
   return sentences.find((s) => /[«„“"]/.test(s)) ?? sentences[0] ?? '';
 }
 
-/** The first sentence of a text — the shortest beginning that ends a sentence with its quotes closed; the whole text if none. */
-export function firstSentence(text: string): string {
-  for (const m of text.matchAll(/[.!?…]+[»”“"]?(?=\s)/g)) {
-    const head = text.slice(0, m.index + m[0].length);
-    if (balanced(head)) return head;
-  }
-  return text;
-}
 
 /** The first `n` sentences of a text (as `firstSentence` finds them). */
 export function firstSentences(text: string, n: number): string {
@@ -120,19 +110,13 @@ export function firstLines(nigun: Nigun, n = 4) {
   return out;
 }
 
-/** A comment of Baal HaTurim in the digest: the verse, its title and what it teaches (one sentence). */
-export interface TurimNote {
-  ref: string;
-  title: string;
-  lesson: string;
-}
 export interface TurimDigestDay {
   n: number;
   date: string;
   notes: TurimNote[];
 }
 
-const stripHtml = (s: string) => s.replace(/<sup[^>]*><\/sup>/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+
 
 /**
  * «Тора с Бааль ґа-Турим» of the week (src/core/turimDaily.ts): the lesson of the portion read on Shabbat of this week,
@@ -144,21 +128,9 @@ export function turimWeek(sunday: string, lang: 'ru' | 'en' | 'de') {
   const parsha = (Object.keys(PARSHIOT) as (keyof typeof PARSHIOT)[]).find((id) => PARSHIOT[id].shabbat === shabbat);
   const lesson = parsha && parshaDaily(parsha);
   if (!lesson) return null;
-  const text = lesson.texts[lang] ?? lesson.texts.ru!;
   const days: TurimDigestDay[] = Array.from({ length: TURIM_DAYS }, (_, k) => {
     const n = k + 1;
-    const notes = dayEntries(lesson, n).map((e): TurimNote => {
-      if (e.memo !== undefined) {
-        const m = text.memo?.items[e.memo];
-        return { ref: e.ref, title: m?.title ?? '', lesson: firstSentence(stripHtml(m?.moral ?? '')) };
-      }
-      const it = e.text !== undefined ? text.daily?.items[e.text] : undefined;
-      const expl = it?.b.match(/<p class="expl">([\s\S]*?)<\/p>/)?.[1] ?? '';
-      // «Пояснение.» / «Explanation.» / «Erklärung.» — the label, not the sentence
-      const said = stripHtml(expl.replace(/^\s*<b>[^<]*<\/b>\s*/, ''));
-      return { ref: e.ref, title: it?.h ?? '', lesson: firstSentence(said) };
-    });
-    return { n, date: turimDate(lesson, n), notes };
+    return { n, date: turimDate(lesson, n), notes: turimNotes(lesson, n, lang) };
   });
   return { lesson, parsha: parsha!, days };
 }
