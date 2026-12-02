@@ -273,9 +273,24 @@ html:has(.dreidel-page) .colophon{display:none}
 /* home: the picture takes the free height, the countdown on it */
 .dreidel-art{flex:1 1 0;min-height:120px;position:relative;container-type:size;border-radius:var(--dr-radius);overflow:hidden;box-shadow:0 18px 40px -22px rgba(20,26,51,.55);background:var(--gold-soft);margin-bottom:12px}
 .dreidel-art .dreidel-hero-art{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none;margin:0}
-.dreidel-art .dreidel-chanukah{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);margin:0;padding:10px 20px 12px;width:max-content;max-width:calc(100% - 20px)}
-@container (max-height:250px){.dreidel-art .dreidel-chanukah{display:flex;align-items:center;gap:10px;padding:8px 14px}.dreidel-art .dreidel-menorah{display:none}.dreidel-art .dreidel-ch-title{font-size:22px}.dreidel-art .dreidel-countdown .dg{width:24px;height:34px;font-size:20px}}
-@container (max-height:150px){.dreidel-art .dreidel-chanukah{bottom:6px}}
+.dreidel-art .dreidel-chanukah{
+  /* one unit, proportional to the picture (its width, limited by its height): the badge is always a small part of it */
+  --k:clamp(3.3px,min(.95cqw,1.6cqh),5.5px);
+  position:absolute;left:50%;bottom:calc(var(--k) * 2.6);transform:translateX(-50%);margin:0;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:calc(var(--k) * .6) calc(var(--k) * 2);
+  width:max-content;max-width:calc(100% - 20px);padding:calc(var(--k) * 1.5) calc(var(--k) * 3);border-radius:calc(var(--k) * 3);
+  background:radial-gradient(130% 160% at 50% 0%,rgba(47,79,147,.92) 0%,rgba(23,35,74,.92) 60%,rgba(13,20,48,.94) 100%);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 calc(var(--k) * 2) calc(var(--k) * 5) calc(var(--k) * -2) rgba(9,14,31,.7)}
+.dreidel-art .dreidel-menorah{height:calc(var(--k) * 4.6);gap:calc(var(--k) * .7);padding-top:calc(var(--k) * 1.4)}
+.dreidel-art .dreidel-menorah i{width:calc(var(--k) * .8);height:calc(var(--k) * 2.6);border-radius:1px}
+.dreidel-art .dreidel-menorah i.shamash{height:calc(var(--k) * 3.6);margin-inline:calc(var(--k) * .7)}
+.dreidel-art .dreidel-menorah i.lit::before{width:calc(var(--k) * 1.1);height:calc(var(--k) * 1.6);top:calc(var(--k) * -1.7);margin-left:calc(var(--k) * -.55);box-shadow:0 0 calc(var(--k) * 1.6) calc(var(--k) * .4) rgba(245,158,11,.5)}
+.dreidel-art .dreidel-ch-title{font-size:calc(var(--k) * 4.6);letter-spacing:.12em}
+.dreidel-art .dreidel-countdown{gap:calc(var(--k) * .45)}
+.dreidel-art .dreidel-countdown .dg{width:calc(var(--k) * 4.2);height:calc(var(--k) * 5.8);font-size:calc(var(--k) * 4.2);border-radius:calc(var(--k) * 1.1)}
+.dreidel-art .dreidel-countdown .sep{font-size:calc(var(--k) * 3.6);padding:0}
+.dreidel-art .dreidel-ch-line{flex-basis:100%;font-size:calc(var(--k) * 2.9)}
+.dreidel-art .dreidel-ch-line small{font-size:calc(var(--k) * 2.5)}
 .dreidel-page>.dreidel-home{flex:none;overflow:visible;display:grid;gap:10px}
 .dreidel-home .dreidel-start{padding:16px;margin:0}
 .dreidel-home .dreidel-or{margin:12px 0 8px}
@@ -611,11 +626,4 @@ html:has(.dreidel-page) .colophon{display:none}
   html[dir="rtl"] .dreidel-pot{transform-origin:100% 0}
   .dreidel-mark{display:none}
   .dreidel-turn{font-size:11.5px;padding:4px 10px;bottom:8px}
-}
-@container (max-height:250px) and (max-width:400px){
-  .dreidel-art .dreidel-chanukah{gap:8px;padding:6px 12px}
-  .dreidel-art .dreidel-ch-title{font-size:18px;letter-spacing:.08em}
-  .dreidel-art .dreidel-countdown{gap:2px}
-  .dreidel-art .dreidel-countdown .dg{width:20px;height:29px;font-size:17px;border-radius:6px}
-  .dreidel-art .dreidel-countdown .sep{font-size:15px}
 }
