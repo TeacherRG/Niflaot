@@ -378,12 +378,14 @@ function DreidelHead({ title, sub, who, art }: { title: string; sub?: string; wh
         <SoundToggle />
       </header>
       {art ? (
-        <div className="dreidel-art">
-          <div className="dreidel-art-frame">
-            <img className="dreidel-hero-art" src={heroArt} width={1280} height={714} alt={t('dr.heroAlt')} fetchPriority="high" />
-            <ChanukahBanner overlap />
+        <>
+          <ChanukahBanner />
+          <div className="dreidel-art">
+            <div className="dreidel-art-frame">
+              <img className="dreidel-hero-art" src={heroArt} width={1280} height={714} alt={t('dr.heroAlt')} fetchPriority="high" />
+            </div>
           </div>
-        </div>
+        </>
       ) : null}
       {sub && <p className="dreidel-lead">{sub}</p>}
     </>

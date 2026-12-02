@@ -640,3 +640,15 @@ html:has(.dreidel-page) .colophon{display:none}
   .dreidel-page:has(>.dreidel-home)>.dreidel-art{align-self:center;max-height:calc(100dvh - 230px)}
 }
 .dreidel-page:has(>.dreidel-home){justify-content:flex-start}.dreidel-page>.dreidel-home{margin-top:auto}@media (min-width:760px),(orientation:landscape) and (max-height:520px){.dreidel-page>.dreidel-home{margin-top:0}}
+/* home: «ХАНУКА!» between the title and the picture */
+.dreidel-page>.dreidel-chanukah{align-self:center;margin:2px auto 12px}
+@media (min-width:760px),(orientation:landscape) and (max-height:520px){
+  .dreidel-page:has(>.dreidel-home)>.dreidel-chanukah{grid-column:1/-1;justify-self:center}
+}
+@media (min-width:760px),(orientation:landscape) and (max-height:520px){
+  .dreidel-page:has(>.dreidel-home){grid-template-rows:auto auto auto}
+  .dreidel-page:has(>.dreidel-home)>.dreidel-chanukah{grid-row:2;margin:0 auto 4px}
+  .dreidel-page:has(>.dreidel-home)>.dreidel-art,.dreidel-page>.dreidel-home{grid-row:3}
+  .dreidel-page:has(>.dreidel-home)>.dreidel-art{max-height:calc(100dvh - 300px)}
+}
+@media (orientation:landscape) and (max-height:520px){.dreidel-page:has(>.dreidel-home)>.dreidel-art{max-height:calc(100dvh - 190px)}}
