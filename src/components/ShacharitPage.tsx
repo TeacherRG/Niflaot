@@ -45,6 +45,8 @@ function isShacharitText(value: unknown): value is ShacharitText {
 }
 
 const HIGHLIGHT_RATES = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 3.25, 3.5];
+/** сколько ждать, пока запись встанет на нажатое слово (медленная сеть, Safari), прежде чем подсветка пойдёт за записью как есть */
+const SEEK_WAIT = 8000;
 
 /** Слово молитвы: номер по всему Шахариту (для подсветки), иврит, знаки после него, начинает ли фразу. */
 interface Word {
@@ -701,6 +703,10 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
   const withAudio = tracks.length > 0;
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const trackRef = useRef(0);
+  // перемотка, которая ещё не сработала: пока запись не встала на это место, подсветка её ждёт —
+  // иначе в первые кадры (до loadedmetadata) currentTime = 0, подсветка прыгала к началу записи и страница прокручивалась туда же;
+  // а Safari на iPhone перемотку до загрузки данных иногда пропускает — тогда она повторяется (не дольше SEEK_WAIT)
+  const seekRef = useRef<{ time: number; until: number } | null>(null);
   const audioEl = () => (audioRef.current ??= new Audio());
   const startTrack = useCallback(
     (k: number, time: number) => {
@@ -708,10 +714,13 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
       const tr = tracks[k];
       trackRef.current = k;
       if (!audio.src.endsWith(tr.src.split('/').pop()!)) audio.src = tr.src;
+      seekRef.current = time > 0.05 ? { time, until: Date.now() + SEEK_WAIT } : null;
       const seek = () => {
-        audio.currentTime = time;
+        const want = seekRef.current;
+        if (want) audio.currentTime = want.time;
       };
-      if (audio.readyState >= 1) seek();
+      if (time <= 0.05) audio.currentTime = 0;
+      else if (audio.readyState >= 1) seek();
       else audio.addEventListener('loadedmetadata', seek, { once: true });
       audio.playbackRate = rate;
       audio.muted = view.play === 'light';
@@ -737,6 +746,16 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
     let frame = 0;
     const tick = () => {
       const tr = tracks[trackRef.current];
+      const want = seekRef.current;
+      if (want) {
+        const there = !audio.seeking && audio.readyState >= 1 && Math.abs(audio.currentTime - want.time) < 0.75;
+        if (there || Date.now() > want.until) seekRef.current = null;
+        else {
+          if (audio.readyState >= 1 && !audio.seeking) audio.currentTime = want.time;
+          frame = requestAnimationFrame(tick);
+          return;
+        }
+      }
       if (tr) {
         const w = wordAt(tr, audio.currentTime);
         setActive((cur) => (cur === w ? cur : w));
@@ -813,6 +832,7 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
     setHl('playing');
   };
   const stop = () => {
+    seekRef.current = null;
     audioRef.current?.pause();
     remainingMs.current = null;
     setHl('stopped');
