@@ -420,8 +420,10 @@ def cmd_words():
             # a verb of the Tanakh dictionary: its halachic sense, where lexicon-<lang>.txt gives one (אָסַר «запрещать», not «связать»)
             g = lexicon[v[2][2:]][1] if v[2].startswith('h:') else (
                 ((glossv.get(vkey(bases[wk]), [0, 0])[1] or ttr.get(v[2])) if v[2] in tinf else None))
+            # owner, 02.12.2026: the window shows both — the translation of the form in the text (v[0], from ru-*.txt) and, opposite
+            # the dictionary form, its own meaning (fourth element); before, v[0] was replaced and «и придавит» became «надавить» twice
             if g:
-                v[0] = g
+                v[3:] = [g]
     print(f'  infinitives: {sum(1 for v in out.values() if len(v) > 2 and v[1].startswith("ל") and (v[2] in tinf or v[2][2:] in hinf))} words', file=sys.stderr)
     WORDS.mkdir(parents=True, exist_ok=True)
     (WORDS / f'{lang}.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n')

@@ -36,7 +36,10 @@ for (const [k, e] of Object.entries(dict as Record<string, string[]>)) {
 // a verb — in the infinitive, in Hebrew and in translation (owner, 30.11.2026: וְחָזַר — «возвращаться», основная форма לַחְזֹר, не חָזַר)
 const d = dict as Record<string, string[]>;
 for (const [k, tr, base] of [['וחזר', 'возвращаться', 'לַחְזֹר'], ['נכנס', 'войти', 'לְהִכָּנֵס'], ['ושחט', 'зарезать', 'לִשְׁחֹט']])
-  if (d[k] && (d[k][0] !== tr || d[k][1] !== base)) errors.push(`word ${k}: «${d[k][0]}», ${d[k][1]} — expected «${tr}», ${base}`);
+  if (d[k] && ((d[k][3] ?? d[k][0]) !== tr || d[k][1] !== base)) errors.push(`word ${k}: «${d[k][3] ?? d[k][0]}», ${d[k][1]} — expected «${tr}», ${base}`);
+// the window shows the translation of the form itself and, opposite the dictionary form, its own meaning (owner, 02.12.2026:
+// «и придавит» was replaced by «надавить» and stood twice)
+if (d['וידרס'] && d['וידרס'][0] === d['וידרס'][3]) errors.push('word וידרס: the translation of the form is the dictionary meaning again');
 if (lexicon['חזר'] && (lexicon['חזר'] as string[])[3] !== 'לַחְזֹר') errors.push('«Слова ґалахи» חָזַר: no infinitive לַחְזֹר');
 // homonyms are separate entries (owner, 30.11.2026): by the vowels of the text — חָלָב «молоко» ≠ חֵלֶב «жир», אֵם «мать» ≠ אִם «если»;
 // a Tanakh namesake that is another word is not linked — כָּבֵד «печень» is 3516, not «тяжёлый» 3515

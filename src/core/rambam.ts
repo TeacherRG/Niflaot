@@ -64,7 +64,8 @@ export interface Slide {
   text: string;
 }
 /** {word key: [translation, base form?, id in the Tanakh dictionary («Мои слова»)?]} */
-export type RambamDict = Record<string, [string, string?, string?]>;
+/** слово текста → [перевод этой формы, основная форма, словарь (номер Стронга или h:<слово>), значение основной формы] */
+export type RambamDict = Record<string, [string, string?, string?, string?]>;
 
 const loads = new Map<string, Promise<unknown>>();
 function load<T>(path: string): Promise<T | null> {

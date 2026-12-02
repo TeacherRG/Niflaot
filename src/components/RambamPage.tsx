@@ -346,7 +346,7 @@ function RambamWord({ dict, box }: { dict: RambamDict | null; box: React.RefObje
   const id = entry?.[2];
   // the word is in Tanakh in some form: the Tanakh dictionary, or a halachah word that OSHB finds in Tanakh
   const tanakh = !!id && (!id.startsWith('h:') || !!lex?.[id.slice(2)]?.[2]);
-  const baseTr = !id ? undefined : id.startsWith('h:') ? (ru ? lex?.[id.slice(2)]?.[1] : undefined) : tdict?.tr[id];
+  const baseTr = !id ? undefined : ru && entry?.[3] ? entry[3] : id.startsWith('h:') ? (ru ? lex?.[id.slice(2)]?.[1] : undefined) : tdict?.tr[id];
   /*
    * Карточка слова (владелец, 02.12.2026: «нет перевода основной формы — полностью переделаем карточку»): иврит пишется справа налево,
    * поэтому сверху справа — слово из текста, рядом мелко — как читается, слева напротив — его перевод; ниже справа — основная форма,
