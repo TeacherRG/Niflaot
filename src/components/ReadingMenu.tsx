@@ -10,7 +10,7 @@ import { PRAYERS, type Prayer } from '../core/siddur';
 import { useI18n } from '../i18n';
 import { Icon, useDismiss } from './ui';
 
-export const PRAYER_KEY = { shacharit: 'reading.shacharit', mincha: 'reading.mincha', maariv: 'reading.maariv', 'birkat-hamazon': 'reading.birkat', beginners: 'reading.beginners' } as const;
+export const PRAYER_KEY = { shacharit: 'reading.shacharit', mincha: 'reading.mincha', maariv: 'reading.maariv', bedtime: 'reading.bedtime', 'birkat-hamazon': 'reading.birkat', beginners: 'reading.beginners' } as const;
 export type TrLang = 'ru' | 'en' | 'de';
 export type SectionName = { title: string; t?: Partial<Record<TrLang, string>> };
 /** раздел, к которому прокрутить после перехода на другую молитву из меню */

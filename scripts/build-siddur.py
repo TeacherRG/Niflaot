@@ -10,7 +10,7 @@
 
 Маарив в выгрузке — один список без разделов: разделы — по началу молитв (`MAARIV`, номера строк выгрузки).
 
-Запуск: python3 scripts/build-siddur.py → public/reading/siddur/<молитва>-he.json (shacharit, mincha, maariv, birkat-hamazon)
+Запуск: python3 scripts/build-siddur.py → public/reading/siddur/<молитва>-he.json (shacharit, mincha, maariv, bedtime, birkat-hamazon)
 """
 import json
 import re
@@ -60,6 +60,20 @@ BIRKAT = [(('Blessings', 'Birkat HaMazon'), t, a, b) for t, a, b in [
     ('זימון', 11, 17),
     ('ברכת המזון', 17, 33),
 ]]
+# «Криат Шма аль ґа-мита» — Шма перед сном (владелец, 02.12.2026: «после Маарива»). Не берём из выгрузки: 14–17 — «יהי רצון…
+# באות (י) של שמך» (каббалистические добавления с Именами без огласовок, их нет в «Теилат Ашем»), 22 — молитва о полуночном
+# вставании, 23–24 — указания и «лахаш» для супругов. Порядок — как в выгрузке.
+BEDTIME = [(('Bedtime Shema',), t, a, b) for t, a, b in [
+    ('הריני מוחל', 0, 1),
+    ('השכיבנו', 1, 2),
+    ('קריאת שמע', 2, 7),
+    ('יושב בסתר', 7, 9),
+    ('וידוי', 9, 14),
+    ('אנא בכח', 18, 19),
+    ('תהלים', 19, 21),
+    ('גד גדוד', 21, 22),
+    ('המפיל', 25, 26),
+]]
 # названия разделов на языках сайта (меню «Разделы» и подзаголовок раздела); иврит — сам заголовок
 TITLES = {
     'השכמת הבוקר': ('При пробуждении · Модэ ани', 'Upon Arising · Modeh Ani', 'Beim Aufstehen · Mode ani'),
@@ -90,9 +104,18 @@ TITLES = {
     'מבצע תפילין': ('Мивца тфилин · благословения Торы, тфилин, Шма', 'Mivtza Tefillin · Torah blessings, tefillin, Shema',
                     'Mivza Tefillin · Segen über die Tora, Tefillin, Schma'),
     'תפילה קצרה': ('Короткая Амида · «Ґавинейну»', 'Short Amidah · Havinenu', 'Kurze Amida · Hawinenu'),
+    'הריני מוחל': ('«Рибоно шель олам» · прощаю всех', 'Ribono shel Olam · I forgive everyone', 'Ribono schel Olam · ich vergebe allen'),
+    'השכיבנו': ('Ґашкивейну', 'Hashkiveinu', 'Haschkiwenu'),
+    'קריאת שמע': ('Шма Исраэль', 'Shema Yisrael', 'Schma Jisrael'),
+    'יושב בסתר': ('«Яалзу хасидим» · «Йошев бе-сетер»', 'Yaalzu Chassidim · Yoshev Beseter', 'Jaalsu Chassidim · Joschew be-Sseter'),
+    'וידוי': ('Видуй · «Ашамну»', 'Viduy · Ashamnu', 'Widuj · Aschamnu'),
+    'אנא בכח': ('Ана бе-хоах', 'Ana Bechoach', 'Ana be-Choach'),
+    'תהלים': ('Теґилим 51 и 121', 'Tehillim 51 and 121', 'Tehillim 51 und 121'),
+    'גד גדוד': ('«Гад гедуд» и стихи — каждый 3 раза', 'Gad Gedud and verses — each 3 times', 'Gad Gedud und Verse — jeder 3-mal'),
+    'המפיל': ('Ґа-мапиль', 'Hamapil', 'Ha-Mapil'),
     'בריך רחמנא': ('Брих рахамана · коротко после хлеба', 'Brich Rachamana · short blessing after bread', 'Brich Rachamana · kurz nach dem Brot'),
 }
-PRAYERS = {'shacharit': SHACHARIT, 'mincha': MINCHA, 'maariv': MAARIV, 'birkat-hamazon': BIRKAT}
+PRAYERS = {'shacharit': SHACHARIT, 'mincha': MINCHA, 'maariv': MAARIV, 'bedtime': BEDTIME, 'birkat-hamazon': BIRKAT}
 # сокращения без огласовок, которые произносят
 KEEP_BARE = {'י״ה', 'בו״ה'}
 MIN_SMALL_RUN = 4
@@ -471,6 +494,9 @@ def main() -> None:
                     lines += got
                     items += [j] * len(got)
                     continue
+                if name == 'bedtime':
+                    # «ג״פ» после стиха — «3 раза»: пометка ⟦x3⟧ перед этим стихом (стих — от прошлого «:»)
+                    raw = re.sub(r'(^|:)([^:]*?)\s*<small>\s*ג״פ\s*</small>', r'\1 ⟦x3⟧ \2', raw)
                 if amidah:
                     raw = re.sub(r'<small>(.*?)</small>', lambda m: note_small(m.group(1)), raw, flags=re.S)
                     raw = re.sub(r'<b>(.*?)</b>', mark_blessing, raw, flags=re.S)
@@ -500,6 +526,9 @@ def main() -> None:
                     # по буквам: огласовки в выгрузке записаны в другом порядке (дагеш до или после гласной)
                     pat = r'[\u0591-\u05C7]*'.join(r'[\s,־]+' if c == ' ' else re.escape(c) for c in bare(start_).replace(',', ''))
                     lines = [re.sub(rf'(?<!⟦x3⟧ )(?={pat})', '⟦x3⟧ ', l) if 'צְבָאוֹת' in l else l for l in lines]
+                if (name, title) == ('bedtime', 'גד גדוד'):
+                    # «גד גדוד… עקב יגד… גדוד גד» — одна пара (зеркальная), «ג״פ» после неё: пометка — перед первой половиной
+                    lines = [re.sub(r'^(.*?: )⟦x3⟧ ', r'⟦x3⟧ \1', l, count=1) for l in lines]
                 if title == 'שיר של יום':
                     # заголовок «Песнь дня» — над самой Песней дня, а не над псалмами перед ней (תפלה לדוד, בית יעקב, שיר המעלות;
                     # владелец, 01.12.2026): ⟦head⟧ — у строки «הַיּוֹם יוֹם …» каждого дня, номера строк не меняются (аудио)

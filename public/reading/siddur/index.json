@@ -213,6 +213,80 @@
    }
   }
  ],
+ "bedtime": [
+  {
+   "title": "הריני מוחל",
+   "t": {
+    "ru": "«Рибоно шель олам» · прощаю всех",
+    "en": "Ribono shel Olam · I forgive everyone",
+    "de": "Ribono schel Olam · ich vergebe allen"
+   }
+  },
+  {
+   "title": "השכיבנו",
+   "t": {
+    "ru": "Ґашкивейну",
+    "en": "Hashkiveinu",
+    "de": "Haschkiwenu"
+   }
+  },
+  {
+   "title": "קריאת שמע",
+   "t": {
+    "ru": "Шма Исраэль",
+    "en": "Shema Yisrael",
+    "de": "Schma Jisrael"
+   }
+  },
+  {
+   "title": "יושב בסתר",
+   "t": {
+    "ru": "«Яалзу хасидим» · «Йошев бе-сетер»",
+    "en": "Yaalzu Chassidim · Yoshev Beseter",
+    "de": "Jaalsu Chassidim · Joschew be-Sseter"
+   }
+  },
+  {
+   "title": "וידוי",
+   "t": {
+    "ru": "Видуй · «Ашамну»",
+    "en": "Viduy · Ashamnu",
+    "de": "Widuj · Aschamnu"
+   }
+  },
+  {
+   "title": "אנא בכח",
+   "t": {
+    "ru": "Ана бе-хоах",
+    "en": "Ana Bechoach",
+    "de": "Ana be-Choach"
+   }
+  },
+  {
+   "title": "תהלים",
+   "t": {
+    "ru": "Теґилим 51 и 121",
+    "en": "Tehillim 51 and 121",
+    "de": "Tehillim 51 und 121"
+   }
+  },
+  {
+   "title": "גד גדוד",
+   "t": {
+    "ru": "«Гад гедуд» и стихи — каждый 3 раза",
+    "en": "Gad Gedud and verses — each 3 times",
+    "de": "Gad Gedud und Verse — jeder 3-mal"
+   }
+  },
+  {
+   "title": "המפיל",
+   "t": {
+    "ru": "Ґа-мапиль",
+    "en": "Hamapil",
+    "de": "Ha-Mapil"
+   }
+  }
+ ],
  "birkat-hamazon": [
   {
    "title": "על נהרות בבל",

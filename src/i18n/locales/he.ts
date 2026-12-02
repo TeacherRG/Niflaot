@@ -113,6 +113,7 @@ const he: Partial<Messages> = {
   'siddur.note.sukkot-hr': "בסוכות",
   'siddur.note.musaf': "ביום שמתפללים בו מוסף:",
   'reading.maariv': "ערבית",
+  'reading.bedtime': "קריאת שמע שעל המיטה",
   'reading.birkat': "ברכת המזון",
   'reading.beginners': "למתחילים",
   'reading.siddurContents': "חלקי התפילה",

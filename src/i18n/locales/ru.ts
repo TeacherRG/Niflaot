@@ -488,6 +488,7 @@ const ru = {
   'siddur.note.sukkot-hr': "В Суккот",
   'siddur.note.musaf': "В день, когда молятся Мусаф:",
   'reading.maariv': "Маарив",
+  'reading.bedtime': "Криат Шма перед сном",
   'reading.birkat': "Биркат ґа-мазон",
   'reading.beginners': "Для начинающих",
   'reading.siddurContents': "Разделы",

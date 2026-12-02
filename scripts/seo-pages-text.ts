@@ -90,7 +90,7 @@ export const DREIDEL: SeoText & { letters: Record<'nun' | 'gimel' | 'hei' | 'shi
   },
 };
 
-export const SIDDUR: SeoText & { prayersH: T; prayer: Record<'shacharit' | 'mincha' | 'maariv' | 'birkat-hamazon' | 'beginners', T> } = {
+export const SIDDUR: SeoText & { prayersH: T; prayer: Record<'shacharit' | 'mincha' | 'maariv' | 'bedtime' | 'birkat-hamazon' | 'beginners', T> } = {
   title: {
     ru: 'Сидур онлайн с транслитом и переводом — нусах Хабад',
     en: 'Siddur online with transliteration and translation — Chabad',
@@ -134,6 +134,7 @@ export const SIDDUR: SeoText & { prayersH: T; prayer: Record<'shacharit' | 'minc
     shacharit: { ru: 'Шахарит — утренняя молитва', en: 'Shacharit — the morning prayer', de: 'Schacharit — das Morgengebet' },
     mincha: { ru: 'Минха — дневная молитва', en: 'Mincha — the afternoon prayer', de: 'Mincha — das Nachmittagsgebet' },
     maariv: { ru: 'Маарив — вечерняя молитва', en: 'Maariv — the evening prayer', de: 'Maariw — das Abendgebet' },
+    bedtime: { ru: 'Криат Шма аль ґа-мита — Шма перед сном', en: 'Kriat Shema al Hamitah — the bedtime Shema', de: 'Kriat Schma al ha-Mita — das Schma vor dem Schlafen' },
     'birkat-hamazon': { ru: 'Биркат ґа-мазон — благословение после еды', en: 'Birkat Hamazon — the blessing after meals', de: 'Birkat ha-Mason — der Segen nach dem Essen' },
     beginners: { ru: 'Для начинающих', en: 'For beginners', de: 'Für den Anfang' },
   },

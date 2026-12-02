@@ -490,6 +490,7 @@ const uk: Partial<Messages> = {
   'siddur.note.sukkot-hr': "У Суккот",
   'siddur.note.musaf': "У день, коли моляться Мусаф:",
   'reading.maariv': "Маарів",
+  'reading.bedtime': "Кріат Шма перед сном",
   'reading.birkat': "Біркат га-мазон",
   'reading.beginners': "Для початківців",
   'reading.siddurContents': "Розділи",

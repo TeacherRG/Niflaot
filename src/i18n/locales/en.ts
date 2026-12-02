@@ -479,6 +479,7 @@ const en: Messages = {
   'siddur.note.sukkot-hr': "On Sukkot",
   'siddur.note.musaf': "On a day with Musaf:",
   'reading.maariv': "Maariv",
+  'reading.bedtime': "Bedtime Shema",
   'reading.birkat': "Birkat Hamazon",
   'reading.beginners': "For beginners",
   'reading.siddurContents': "Sections",
