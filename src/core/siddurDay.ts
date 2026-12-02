@@ -68,7 +68,8 @@ function festive(hd: HDate, leap = HDate.isLeapYear(hd.getFullYear())): boolean 
 /** the calendar day whose Jewish date the prayer belongs to */
 export function prayerDay(prayer: Prayer, now = new Date(), zone = currentPlace().zone): string {
   const today = isoIn(now, zone);
-  if (prayer !== 'maariv') return today;
+  // Маарив и «Шма перед сном» с полудня — по завтрашнему дню (вечером уже наступает следующий еврейский день)
+  if (prayer !== 'maariv' && prayer !== 'bedtime') return today;
   const hour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: zone, hour: '2-digit', hourCycle: 'h23' }).format(now));
   return hour >= 12 ? addDays(today, 1) : today;
 }

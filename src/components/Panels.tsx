@@ -350,6 +350,7 @@ export function Panels() {
                   {link('#/reading/siddur/shacharit', num('ש', true), t('reading.shacharit'))}
                   {link('#/reading/siddur/mincha', num('מ', true), t('reading.mincha'))}
                   {link('#/reading/siddur/maariv', num('ע', true), t('reading.maariv'))}
+                  {link('#/reading/siddur/bedtime', num('ל', true), t('reading.bedtime'))}
                   {link('#/reading/siddur/birkat-hamazon', num('ב', true), t('reading.birkat'))}
                   {link('#/reading/siddur/beginners', num('א', true), t('reading.beginners'))}
                 </div>
