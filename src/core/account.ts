@@ -226,7 +226,15 @@ export async function userStats(githubToken: string): Promise<UserStats> {
   return data as UserStats;
 }
 
-export const leaders = (cls?: string) => api<Leaders>(`/leaders${cls ? `?class=${encodeURIComponent(cls)}` : ''}`);
+/** A class's table — with the account's session; the whole table — only with the admin's GitHub token (as «Пользователи»). */
+export async function leaders(cls?: string, githubToken?: string): Promise<Leaders> {
+  if (cls) return api<Leaders>(`/leaders?class=${encodeURIComponent(cls)}`);
+  if (!BASE) throw new AccountError('no server', 0);
+  const res = await fetch(`${BASE}/account/leaders`, { headers: githubToken ? { Authorization: `Bearer ${githubToken}` } : {} });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new AccountError(data.error ?? 'failed', res.status);
+  return data as Leaders;
+}
 export const createClass = async (name: string) => set({ me: await api<Me>('/class', { body: { name } }) });
 export const joinClass = async (code: string) => set({ me: await api<Me>('/class/join', { body: { code } }) });
 export const leaveClass = async (id: string) => set({ me: await api<Me>('/class/leave', { body: { id } }) });

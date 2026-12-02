@@ -671,7 +671,11 @@ export class Accounts extends DurableObject<MailEnv> {
       this.sql.exec('UPDATE users SET parent_ok = 1, consent = NULL WHERE id = ?', u.id);
       return json({ ok: true, nick: u.nick });
     }
-    if (path === '/leaders' && !url.searchParams.get('class')) return json(this.leaders(null));
+    // the whole leaderboard — only the admin (the same GitHub token as /stats): players don't see the others' nicknames
+    if (path === '/leaders' && !url.searchParams.get('class')) {
+      if (!(await this.admin(req))) return fail('admin', 403);
+      return json(this.leaders(null));
+    }
     if (path === '/stats') {
       if (!(await this.admin(req))) return fail('admin', 403);
       return json(this.stats());

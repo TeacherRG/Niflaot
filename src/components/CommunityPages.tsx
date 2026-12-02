@@ -13,7 +13,7 @@ const useTitle = (title: string) => {
 };
 
 /** The leaderboard — only in the admin (`#/admin/leaders`, `#/admin/leaders/<class>`): everyone who agreed to be shown, or a class; points, streak, days. */
-export function LeadersPage({ cls }: { cls?: string }) {
+export function LeadersPage({ cls, token }: { cls?: string; token?: string }) {
   const { t } = useI18n();
   const { me } = useAccount();
   const [data, setData] = useState<Leaders | null>(null);
@@ -24,8 +24,8 @@ export function LeadersPage({ cls }: { cls?: string }) {
 
   useEffect(() => {
     setData(null);
-    leaders(cls).then(setData, () => setErr(true));
-  }, [cls]);
+    leaders(cls, token).then(setData, () => setErr(true));
+  }, [cls, token]);
 
   const rows = data?.[tab] ?? [];
   return (

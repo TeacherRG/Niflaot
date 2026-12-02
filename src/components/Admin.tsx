@@ -83,7 +83,7 @@ export function Admin({ slug, leaders }: { slug?: string; leaders?: string }) {
   if (slug === 'leaders')
     return (
       <Suspense fallback={null}>
-        <LeadersPage cls={leaders || undefined} />
+        <LeadersPage cls={leaders || undefined} token={token} />
       </Suspense>
     );
   return (
