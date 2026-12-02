@@ -608,6 +608,9 @@ export function TanakhPage({ section, date }: { section: Section; date?: string 
   const want = trOf(view.text);
   const missing = want === 'ru' || want === 'de' ? soon[want] : false;
   const tr = missing ? 'en' : want;
+  // «Слушать» reads the translation shown on the page (owner, 02.12.2026: «выбрал немецкий — озвучка на русском»); only Hebrew
+  // shown — the site's language
+  const spoken = content ? tanakhLang(content, want ?? locale) : 'en';
   const isToday = day.date === today;
 
   return (
@@ -692,13 +695,13 @@ export function TanakhPage({ section, date }: { section: Section; date?: string 
                 ))}
               </div>
               <ListenBar
-                key={`${section}-${day.date}-${locale}-${listenLang}`}
+                key={`${section}-${day.date}-${spoken}-${listenLang}`}
                 slug={tanakhSlug(section, day.date)}
-                lang={listenLang === 'he' ? 'he' : tanakhLang(content, locale)}
+                lang={listenLang === 'he' ? 'he' : spoken}
                 title={title}
                 passage
                 follow
-                load={() => tanakhNarration(content, section, listenLang === 'he' ? 'he' : tanakhLang(content, locale))}
+                load={() => tanakhNarration(content, section, listenLang === 'he' ? 'he' : spoken)}
               />
             </>
           )}
