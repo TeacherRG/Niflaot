@@ -1,5 +1,5 @@
 import { useI18n } from '../i18n';
-import { SITE_URL } from '../core/site';
+import { GOOGLE_PREFERRED, SITE_URL } from '../core/site';
 import { useUI } from './ui';
 
 /** The footer of every page: the lesson's source (if any), then a band with the site, the year, the links. */
@@ -32,6 +32,9 @@ export function Colophon({ source }: { source?: string }) {
           </a>
           <a className="site-foot-more" href="https://mychitas.app/donate" target="_blank" rel="noopener">
             {t('footer.donate')}
+          </a>
+          <a className="site-foot-more site-foot-google" href={GOOGLE_PREFERRED} target="_blank" rel="noopener">
+            <span aria-hidden="true">★</span> {t('footer.google')}
           </a>
         </div>
       </div>

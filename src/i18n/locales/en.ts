@@ -1222,6 +1222,9 @@ const en: Messages = {
   'dr.chanukah': "Happy Chanukah!",
   'dr.learnP': "The Chanukah lights are the light of Torah. Now is a great time to learn today's Torah portion: two comments of the Baal HaTurim on this week's parshah.",
   'dr.learnTurim': "Torah with the Baal HaTurim — today →",
+  'dr.day.h': "Today's lesson",
+  'dr.day.sub': "Torah with Baal HaTurim · {parsha}, day {n}",
+  'dr.day.open': "Read today's whole lesson →",
   'dr.challengeMsg': "I just played dreidel on Niflaot — let's play together! Open the link, nothing to install: {link}",
   'dr.challenge': "Invite friends to play",
   'dr.spinning': "The dreidel is spinning…",
@@ -1720,6 +1723,7 @@ const en: Messages = {
 
   'footer.contact': 'Questions & suggestions',
   'footer.donate': 'Support the project',
+  'footer.google': "Add Niflaot as a preferred source on Google",
   'footer.fine': '© 5787',
 
   // «Пророки» и «Писания» (src/components/TanakhPage.tsx)

@@ -1197,6 +1197,9 @@ const he: Partial<Messages> = {
   'dr.chanukah': "חנוכה שמח!",
   'dr.learnP': "נרות חנוכה הם אור התורה. זה הזמן ללמוד את קטע התורה של היום: שני פירושי בעל הטורים על פרשת השבוע.",
   'dr.learnTurim': "תורה עם בעל הטורים — היום ←",
+  'dr.day.h': "השיעור של היום",
+  'dr.day.sub': "תורה עם בעל הטורים · {parsha}, יום {n}",
+  'dr.day.open': "לקריאת כל שיעור היום ←",
   'dr.challengeMsg': "שיחקתי סביבון בנפלאות — בואו נשחק יחד! פותחים את הקישור, בלי להתקין כלום: {link}",
   'dr.challenge': "להזמין חברים לשחק",
   'dr.spinning': "הסביבון מסתובב…",
@@ -1687,6 +1690,7 @@ const he: Partial<Messages> = {
 
   'footer.contact': "שאלות והצעות",
   'footer.donate': "לתמוך בפרויקט",
+  'footer.google': "להוסיף את נפלאות כמקור מועדף בגוגל",
   'footer.fine': "© 5787",
 
   'tanakh.neviim': "נביאים",
