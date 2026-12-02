@@ -177,7 +177,9 @@ const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
  * раскрываться, чтобы не отвлекали того, кто молится сам»): Кадиш со своими продолжениями, Бареху с ответом, Кдуша, Модим де-рабанан;
  * целиком — раздел «Чтение Торы» и зимун Биркат ґа-мазон. Строка получает `minyan` — ключ названия (`siddur.p.<ключ>`).
  */
-const MINYAN_SECTIONS: Record<string, string> = { 'קריאת התורה': 'torah', 'זימון': 'zimun' };
+const MINYAN_SECTIONS: Record<string, string> = { 'קריאת התורה': 'torah', 'זימון': 'zimun', 'לבני זוג': 'couple' };
+/** свёрнуты всегда, «Я молюсь в миньяне» их не раскрывает: указания супругам в «Шма перед сном» (владелец, 02.12.2026) */
+const ALWAYS_FOLDED = new Set(['couple']);
 const MINYAN_NOTES: Record<string, string> = { kedusha: 'kedusha', 'modim-drabbanan': 'modim-drabbanan' };
 const KADDISH_GOES_ON = ['יהא שלמא', 'תתקבל', 'עשה שלום', 'על ישראל'];
 const BARCHU_GOES_ON = ['ברוך יי'];
@@ -670,7 +672,7 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
       /* нет хранилища */
     }
   };
-  const isOpen = (id: string) => minyanAll !== opened.has(id);
+  const isOpen = (id: string, key?: string) => (key && ALWAYS_FOLDED.has(key) ? opened.has(id) : minyanAll !== opened.has(id));
   const heading = (section: { title: string; t?: Partial<Record<string, string>> }) => (
     <h2 className="shacharit-h">
       <span dir="rtl" lang="he">{section.title}</span>
@@ -689,7 +691,7 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
     const out = new Set<number>();
     for (const section of groups)
       for (const g of section)
-        if (g.minyan && minyanAll === opened.has(g.id)) for (const { line } of g.items) for (const w of line.words) out.add(w.i);
+        if (g.minyan && !isOpen(g.id, g.minyan)) for (const { line } of g.items) for (const w of line.words) out.add(w.i);
     return out;
   }, [groups, minyanAll, opened]);
   const nextShown = useCallback((i: number) => {
@@ -697,7 +699,7 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
     while (k < words.length && folded.has(k)) k++;
     return k;
   }, [folded, words.length]);
-  const hasMinyan = groups.some((section) => section.some((g) => g.minyan));
+  const hasMinyan = groups.some((section) => section.some((g) => g.minyan && !ALWAYS_FOLDED.has(g.minyan)));
   const siteLang: TrLang = locale === 'ru' || locale === 'de' ? locale : 'en';
   // the Ukrainian interface — Ukrainian transliteration (01.12.2026)
   const translitLang: TranslitLang = ui === 'uk' ? 'uk' : siteLang;
@@ -941,7 +943,7 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
                       </Fragment>
                     );
                     if (!group.minyan) return group.items.map((item) => render(item, false));
-                    const open = isOpen(group.id);
+                    const open = isOpen(group.id, group.minyan);
                     const bodyId = `sd-mn-${group.id.replace(':', '-')}`;
                     return (
                       <div key={group.id} className={`shacharit-prayer sd-sep sd-minyan${open ? ' open' : ''}`}>
@@ -951,7 +953,7 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
                           className="sd-minyan-head"
                           aria-expanded={open}
                           aria-controls={bodyId}
-                          title={`${t(group.minyan === 'zimun' ? 'siddur.mn.zimun' : 'siddur.mn.only')} · ${t(open ? 'siddur.mn.hide' : 'siddur.mn.show')}`}
+                          title={`${t(group.minyan === 'zimun' ? 'siddur.mn.zimun' : group.minyan === 'couple' ? 'siddur.mn.couple' : 'siddur.mn.only')} · ${t(open ? 'siddur.mn.hide' : 'siddur.mn.show')}`}
                           onClick={() => toggle(group.id)}
                         >
                           <span className="sd-bless sd-minyan-name" dir="auto">{t(`siddur.p.${group.minyan}` as MessageKey)}</span>

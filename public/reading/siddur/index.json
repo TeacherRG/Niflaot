@@ -255,6 +255,14 @@
    }
   },
   {
+   "title": "יהי רצון — אותיות השם",
+   "t": {
+    "ru": "«Йеґи рацон» — по буквам Имени",
+    "en": "Yehi Ratzon — the letters of the Name",
+    "de": "Jehi Razon — die Buchstaben des Namens"
+   }
+  },
+  {
    "title": "אנא בכח",
    "t": {
     "ru": "Ана бе-хоах",
@@ -276,6 +284,14 @@
     "ru": "«Гад гедуд» и стихи — каждый 3 раза",
     "en": "Gad Gedud and verses — each 3 times",
     "de": "Gad Gedud und Verse — jeder 3-mal"
+   }
+  },
+  {
+   "title": "לבני זוג",
+   "t": {
+    "ru": "Для супругов",
+    "en": "For a married couple",
+    "de": "Für Eheleute"
    }
   },
   {

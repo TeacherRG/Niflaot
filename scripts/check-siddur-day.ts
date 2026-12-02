@@ -2,7 +2,7 @@
  * Вставки Амиды по календарю (src/core/siddurDay.ts) и их разметка в тексте сидура — run by `npm run check`.
  */
 import { readFileSync } from 'node:fs';
-import { siddurConds, type SiddurCond } from '../src/core/siddurDay';
+import { prayerDay, siddurConds, type SiddurCond } from '../src/core/siddurDay';
 import type { Prayer } from '../src/core/siddur';
 
 let failed = 0;
@@ -46,6 +46,12 @@ has('shacharit', '2026-11-29', [], ['tachanun']); // 19 Kislev
 has('mincha', '2026-11-28', [], ['tachanun']); // Mincha before 19 Kislev (Shabbat anyway)
 has('shacharit', '2026-12-05', ['chanukah'], ['tachanun', 'erechapayim']);
 has('shacharit', '2026-12-20', ['avinu', 'taanit', 'tachanun', 'day1']); // 10 Tevet: Avinu Malkenu, «זכרנו»
+// «Шма перед сном»: Видуй — как Таханун наступающего дня (вечер 28.11 — уже 19 кислева; вечер 26.11 — обычный будний)
+has('bedtime', '2026-11-29', [], ['tachanun']);
+has('bedtime', '2026-11-27', ['tachanun']);
+has('bedtime', '2026-11-28', [], ['tachanun']); // ночь на Шабат
+if (prayerDay('bedtime', new Date('2026-11-26T21:00:00Z'), 'Europe/Vienna') !== '2026-11-27') throw new Error('bedtime: evening = next day');
+if (prayerDay('bedtime', new Date('2026-11-27T00:30:00Z'), 'Europe/Vienna') !== '2026-11-27') throw new Error('bedtime: after midnight = today');
 has('shacharit', '2026-09-14', ['avinu', 'aseret', 'elul'], ['taanit']); // Tzom Gedaliah — «כתבנו»
 has('shacharit', '2026-09-21', [], ['avinu', 'tachanun']); // Erev Yom Kippur
 has('shacharit', '2026-08-14', ['elul']); // 1 Elul 5786
