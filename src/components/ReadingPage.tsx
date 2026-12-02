@@ -24,6 +24,7 @@ import {
   dailyPortion,
   loadHaazinu,
   loadChapter,
+  loadGloss,
   loadIndex,
   loadView,
   markedTimes,
@@ -164,6 +165,46 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
     });
   }, [toks, trLang, view.tr, view.pron]);
   const trOn = view.tr !== 'he';
+  // пословный немецкий перевод — у Теґилим (не у «Аазину»); загружается по главам
+  const [glossData, setGlossData] = useState<Map<number, string[][]>>(new Map());
+  const glossWanted = !haazinu && view.glossLang === 'de';
+  const glossChapters = useMemo(() => [...new Set((sections ?? []).map((s) => s.chapter))].join(','), [sections]);
+  useEffect(() => {
+    if (!glossWanted || !glossChapters) return;
+    let live = true;
+    const cs = glossChapters.split(',').map(Number);
+    Promise.all(cs.map((c) => loadGloss(c).then((v) => [c, v] as const, () => null))).then((all) => {
+      if (live) setGlossData(new Map(all.filter((x): x is readonly [number, string[][]] => !!x)));
+    });
+    return () => {
+      live = false;
+    };
+  }, [glossWanted, glossChapters]);
+  /** перевод каждого куска страницы (undefined — нет перевода): по стиху — куски с буквами по порядку */
+  const gls = useMemo(() => {
+    if (!glossWanted || !sections) return null;
+    const out: (string | undefined)[] = [];
+    const where: [number, number][] = sections.flatMap((s) => s.verses.map((_, vi) => [s.chapter, s.firstVerse + vi] as [number, number]));
+    let verse = -1;
+    let j = 0;
+    let any = false;
+    for (const x of toks) {
+      if (x.v !== verse) {
+        verse = x.v;
+        j = 0;
+      }
+      if (!x.w) {
+        out.push(undefined);
+        continue;
+      }
+      const [c, n] = where[x.v] ?? [0, 0];
+      const g = glossData.get(c)?.[n - 1]?.[j++];
+      if (g !== undefined) any = true;
+      out.push(g);
+    }
+    return any ? out : null;
+  }, [glossWanted, sections, toks, glossData]);
+  const glOn = !!gls;
   const trackTokenIndices = useMemo(() => {
     let firstVerse = 0;
     return (sections ?? []).map((section) => {
@@ -757,9 +798,15 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
           <PageLoading />
         ) : (
           <article
-            className={trOn ? `rd-text rd-tr rd-tr-${view.tr}${view.tr === 'duo' && view.trBig === 'he' ? ' rd-hebig' : ''}` : 'rd-text he'}
-            lang={trOn ? locale : 'he'}
-            dir={trOn ? view.trDir : 'rtl'}
+            className={
+              glOn
+                ? `rd-text rd-tr rd-tr-duo rd-gl rd-gl-${view.tr}${view.trBig === 'he' && view.tr !== 'tr' ? ' rd-hebig' : ''}`
+                : trOn
+                  ? `rd-text rd-tr rd-tr-${view.tr}${view.tr === 'duo' && view.trBig === 'he' ? ' rd-hebig' : ''}`
+                  : 'rd-text he'
+            }
+            lang={trOn || glOn ? locale : 'he'}
+            dir={trOn || glOn ? view.trDir : 'rtl'}
             ref={textRef}
           >
             {sections?.map((section, si) => {
@@ -774,7 +821,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
                         </p>
                       )}
                       <h2 className="rd-ch">
-                        {trOn ? `${t('reading.book')} ${section.chapter} · ` : ''}
+                        {trOn || glOn ? `${t('reading.book')} ${section.chapter} · ` : ''}
                         <span className="he" lang="he">פֶּרֶק {hebrewNumber(section.chapter)}</span>
                       </h2>
                     </>
@@ -804,7 +851,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
                     return (
                       <p key={globalVerse} className="rd-v">
                         <span className="rd-vn" aria-hidden="true">
-                          {trOn ? verseNo : hebrewNumber(verseNo).replace(/[׳״]/g, '')}
+                          {trOn || glOn ? verseNo : hebrewNumber(verseNo).replace(/[׳״]/g, '')}
                         </span>{' '}
                         {marks.filter((m) => !m.item.r).map(beacon)}
                         {toks.map((x, i) =>
@@ -816,7 +863,21 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
                                 className={`rd-w${!light ? '' : i === active ? ' rd-on' : active > i ? ' rd-past' : ''}${x.w ? '' : ' rd-paseq'}`}
                                 onClick={() => light && x.w && seekAudioToWord(i)}
                               >
-                                {!trOn ? (
+                                {glOn ? (
+                                  <>
+                                    {view.tr !== 'he' && <span className="rd-tr-w">{trs[i]}</span>}
+                                    {x.w > 0 && (
+                                      <span className="rd-gl-w" lang="de" dir="ltr">
+                                        {gls?.[i] ?? '…'}
+                                      </span>
+                                    )}
+                                    {view.tr !== 'tr' && (
+                                      <span className="rd-tr-h he" lang="he" dir="rtl">
+                                        {view.taamim ? x.s : stripTaamim(x.s)}
+                                      </span>
+                                    )}
+                                  </>
+                                ) : !trOn ? (
                                   view.taamim ? x.s : stripTaamim(x.s)
                                 ) : view.tr === 'tr' ? (
                                   trs[i]
