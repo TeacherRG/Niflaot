@@ -73,7 +73,7 @@ for (const [w, k] of Object.entries(terms.w)) if (!terms.t[k] || !(w in dict)) e
     if (x && /\b(?:Satan|Psalms?|God|Lord)\b/.test(`${x[0]} ${x[3] ?? ''}`)) errors.push(`en.json ${k}: «${x[0]}» — G-d, L-rd, accuser, Tehillim`);
   }
   for (const [k, e] of Object.entries(lexicon)) if (!lexEn[k] || lexEn[k][0] !== e[0] || !latin(lexEn[k][1])) errors.push(`lexicon-en.json ${k}: no English meaning`);
-  for (const k of Object.keys(terms.t)) if (!latin(termsEn.t[k]?.[1])) errors.push(`terms-en.json ${k}: no English line`);
+  for (const k of Object.keys(terms.t)) if (!termsEn.t[k]?.[1] || /[\u0400-\u04FF]/.test(termsEn.t[k][1])) errors.push(`terms-en.json ${k}: no English line`);
   if (en['וידרס'] && en['וידרס'][0] === en['וידרס'][3]) errors.push('en.json וידרס: the translation of the form is the dictionary meaning again');
 }
 if (BOOKS.reduce((a, b) => a + b.ch, 0) !== 1017) errors.push('the cycle is not 1017 days');

@@ -394,11 +394,13 @@ def cmd_words():
         # a fragment of a reference or a word without vowels: translated in its place, not a dictionary word — '' marks it
         bases[k] = e[1] or re.sub(r'[.:,;]', '', e[2])
         out[k] = [e[0], e[1], s] if s else ([e[0], e[1], ''] if missing_ok else ([e[0], e[1]] if e[1] else [e[0]]))
+    ru_mean = {}                         # what is a verb — by the Russian meaning, the one `is_verb_translation` knows
     if lang != 'ru':
         lost = [k for k in lexicon if k not in lex_tr]
         if lost:
             sys.exit(f'lexicon-{lang}.txt: no meaning of {len(lost)} forms, e.g. ' + ' '.join(lost[:10]))
         for k, g in lexicon.items():
+            ru_mean[k] = g[1]
             g[1] = lex_tr[k]
         glossv = {}                      # a Tanakh verb: its meaning from the Tanakh dictionary of this language
     # terms of halachah — one short line (owner, 24.11.2026: «термины ґалахи надо объяснять лаконично»): by the word's
@@ -428,7 +430,7 @@ def cmd_words():
     # в инфинитиве, а не глагол прошедшего времени»): the Tanakh word's `inf`, a halachah verb — by `mt_infinitive`
     hi = infinitive_rules()
     tinf = {w['id']: w['inf'] for w in json.loads((ROOT / 'src' / 'tanakh' / 'words.json').read_text())['words'] if w.get('inf')}
-    hinf = {lk: f for lk, g in lexicon.items() if hi.is_verb_translation(g[1]) and (f := mt_infinitive(g[0]))}
+    hinf = {lk: f for lk, g in lexicon.items() if hi.is_verb_translation(ru_mean.get(lk, g[1])) and (f := mt_infinitive(g[0]))}
     # and its translation — the dictionary meaning, an infinitive too (owner, 30.11.2026: «все слова и на иврите, и на других языках —
     # в инфинитиве: не „вернулся“, а „возвращаться“»): a halachah verb — lexicon-<lang>.txt, a Tanakh verb — src/tanakh/words/<lang>.json
     ttr = json.loads((ROOT / 'src' / 'tanakh' / 'words' / f'{lang}.json').read_text())
