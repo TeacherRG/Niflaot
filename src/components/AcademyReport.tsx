@@ -4,9 +4,9 @@ import { uiLang } from '../i18n/uiLang';
 import type { MessageKey } from '../i18n/locales/ru';
 import { jewishDate } from '../core/hebrewDate';
 import { todayIso } from '../core/habit';
-import { monthReport, reportMonths, shiftMonth, type DayStatus, type ReportCourse, type ReportDay, type ReportInput } from '../core/studyReport';
+import { monthReport, reportMonths, shiftMonth, type DayStatus, type MonthReport, type ReportCourse, type ReportDay, type ReportInput } from '../core/studyReport';
 
-const COL: Record<ReportCourse, MessageKey> = {
+export const COL: Record<ReportCourse, MessageKey> = {
   turim: 'rep.col.turim',
   rebbe: 'rep.col.rebbe',
   neviim: 'rep.col.neviim',
@@ -32,6 +32,24 @@ export function useMonthName() {
       .replace(/\s?г\.$/, '');
     return title ? cap(s) : s;
   };
+}
+
+/** The month in one sentence: congratulations, or how many study days were missed (`over` — the month has ended). */
+export function MonthVerdict({ r, over }: { r: MonthReport; over: boolean }) {
+  const { t } = useI18n();
+  if (!r.learnDays || !r.studied) return null;
+  const missed = r.learnDays - r.studied;
+  if (!missed)
+    return (
+      <p className="rep-verdict perfect">
+        <span aria-hidden="true">🏆</span> {t(over ? 'rep.v.perfect' : 'rep.v.soFar', { n: r.studied })}
+      </p>
+    );
+  return (
+    <p className="rep-verdict missed">
+      {t('rep.v.line', { done: r.studied, all: r.learnDays })} <b>{t('rep.v.missedN', { n: missed })}</b>
+    </p>
+  );
 }
 
 function statusOf(d: ReportDay, today: string): DayStatus | 'today' {
@@ -94,6 +112,8 @@ export function AcademyReport({ month, input }: { month: string; input: ReportIn
           </span>
         )}
       </div>
+
+      <MonthVerdict r={r} over={month < today.slice(0, 7)} />
 
       <div className="rep-sum">
         <div className="rep-big">
