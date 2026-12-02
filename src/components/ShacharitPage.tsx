@@ -402,6 +402,39 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
   const readerRef = useRef<HTMLElement>(null);
   const [fullscreenFallback, setFullscreenFallback] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  /**
+   * «На весь экран» без системного режима (iPhone: Safari не даёт полный экран элементу страницы). Владелец, 02.12.2026: «на айфоне
+   * нажимаю крестик — невозможно выйти; назад в браузере — ничего не происходит». ✕ звал устаревшую `toggleFullscreen` (она помнила
+   * режим выключенным и включала его снова) — теперь режим читается из ref. Вход кладёт шаг в историю: «назад» выходит из режима,
+   * а не со страницы; ✕ этот шаг снимает.
+   */
+  const fallbackRef = useRef(false);
+  fallbackRef.current = fullscreenFallback;
+  const enterFallback = useCallback(() => {
+    setFullscreenFallback(true);
+    setIsFullscreen(true);
+    try {
+      if (!(history.state as { sdFull?: boolean } | null)?.sdFull) history.pushState({ ...(history.state ?? {}), sdFull: true }, '');
+    } catch {
+      /* без истории — выход только ✕ */
+    }
+  }, []);
+  const exitFallback = useCallback((fromBack = false) => {
+    setFullscreenFallback(false);
+    setIsFullscreen(false);
+    try {
+      if (!fromBack && (history.state as { sdFull?: boolean } | null)?.sdFull) history.back();
+    } catch {
+      /* без истории */
+    }
+  }, []);
+  useEffect(() => {
+    const back = () => {
+      if (fallbackRef.current) exitFallback(true);
+    };
+    window.addEventListener('popstate', back);
+    return () => window.removeEventListener('popstate', back);
+  }, [exitFallback]);
 
   useEffect(() => {
     const sync = () => {
@@ -498,9 +531,8 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
     if (here >= 0) anchorRef.current = here;
     quietUntil.current = Date.now() + 700;
     hiddenInFull.current = false;
-    if (fullscreenFallback && document.fullscreenElement !== el) {
-      setFullscreenFallback(false);
-      setIsFullscreen(false);
+    if (fallbackRef.current && document.fullscreenElement !== el) {
+      exitFallback();
       return;
     }
     if (document.fullscreenElement === el) {
@@ -514,25 +546,18 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
         await el.requestFullscreen();
         setIsFullscreen(true);
       } catch {
-        setFullscreenFallback(true);
-        setIsFullscreen(true);
+        enterFallback();
       }
-    } else {
-      setFullscreenFallback(true);
-      setIsFullscreen(true);
-    }
-  }, []);
+    } else enterFallback();
+  }, [enterFallback, exitFallback]);
 
   useEffect(() => {
     const key = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && fullscreenFallback) {
-        setFullscreenFallback(false);
-        setIsFullscreen(false);
-      }
+      if (event.key === 'Escape' && fallbackRef.current) exitFallback();
     };
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
-  }, [fullscreenFallback]);
+  }, [exitFallback]);
 
   useEffect(() => {
     let active = true;
@@ -592,10 +617,7 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
       if (go !== null) document.getElementById(sectionId(Number(go)))?.scrollIntoView({ block: 'start' });
       else if (saved) {
         anchorRef.current = saved.i;
-        if (saved.fs) {
-          setFullscreenFallback(true);
-          setIsFullscreen(true);
-        }
+        if (saved.fs) enterFallback();
         goTo(saved.i);
       } else window.scrollTo(0, 0);
     });
