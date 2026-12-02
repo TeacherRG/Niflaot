@@ -31,8 +31,11 @@ export const partUrl = (lang: string, slug: string, h: string) => `${ASSISTANT_U
 /** a recording as a blob: address; the first time the worker records it (up to a minute) */
 export async function fetchPart(lang: string, slug: string, h: string, signal?: AbortSignal): Promise<string> {
   const r = await fetch(partUrl(lang, slug, h), { signal });
-  // 503 «quota» — Gemini's limit of the day is spent (assistant/src/tts.ts)
-  if (!r.ok) throw new Error(r.status === 503 && (await r.text().catch(() => '')) === 'quota' ? 'quota' : `tts ${r.status}`);
+  // 503 «quota» — Gemini's limit of the day is spent; «busy» — its per-minute limit, or 429 — ours (assistant/src/tts.ts)
+  if (!r.ok) {
+    const why = r.status === 503 ? await r.text().catch(() => '') : '';
+    throw new Error(why === 'quota' || why === 'busy' ? why : r.status === 429 ? 'busy' : `tts ${r.status}`);
+  }
   return URL.createObjectURL(await r.blob());
 }
 

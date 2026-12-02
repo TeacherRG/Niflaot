@@ -20,6 +20,8 @@ export interface TtsEnv {
   TTS_MODEL?: string;
   /** a prebuilt voice of Gemini TTS; Charon — a calm, clear male voice */
   TTS_VOICE?: string;
+  /** Gemini requests a day for the Hebrew cards of «Святой язык» (default HE_DAILY) */
+  TTS_HE_DAILY?: string;
   NARRATOR: DurableObjectNamespace<Narrator>;
   GATE: DurableObjectNamespace<GeminiGate>;
 }
@@ -32,6 +34,8 @@ const MAX_TEXT = 4000;
 const PIECE = 1024 * 1024;
 /** a recording with dropouts (`dropouts`) is made again — at most this many times in all; then the best one is kept */
 const TAKES = 3;
+/** Gemini requests a day for the Hebrew cards of «Святой язык» (var TTS_HE_DAILY) */
+const HE_DAILY = 40;
 
 /**
  * How the narrator reads: said to the model before the text (it is not read aloud). Short and plain: with a longer
@@ -168,6 +172,9 @@ export class Narrator extends DurableObject<TtsEnv> {
       if (e instanceof NotFound) return new Response('Not found', { status: 404 });
       // the day's limit of Gemini is spent: the recorded parts still play, the new ones — tomorrow
       // X-Quota — which limit of Gemini (per minute / per day, free tier or paid): scripts/tts-prerecord.ts waits or stops
+      // a per-minute limit (many first listeners at once) is not «tomorrow»: «busy», try again in a minute
+      if (e instanceof Quota && !/PerDay/i.test(e.message) && e.message !== 'quota')
+        return new Response('busy', { status: 503, headers: { 'Retry-After': '60', 'X-Quota': e.message } });
       if (e instanceof Quota) return new Response('quota', { status: 503, headers: { 'Retry-After': String(e.retry ?? 3600), 'X-Quota': e.message } });
       console.error('tts', e);
       // X-Error — what Gemini answered (scripts/tts-prerecord.ts prints it; a header is ASCII only)
@@ -231,7 +238,15 @@ export class Narrator extends DurableObject<TtsEnv> {
  */
 export class GeminiGate extends DurableObject<TtsEnv> {
   async fetch(req: Request): Promise<Response> {
-    const { model, body } = await req.json<{ model: string; body: unknown }>();
+    const { model, body, lang } = await req.json<{ model: string; body: unknown; lang?: string }>();
+    // the Hebrew cards of «Святой язык» — one request per word: they must not eat the day's requests of the lessons and
+    // Пророки (02.12.2026: «лимит исчерпан» on a paid plan — the cards had spent it); beyond — the browser's voice
+    if (lang === 'he') {
+      const key = `he:${new Date().toISOString().slice(0, 10)}`;
+      const used = (await this.ctx.storage.get<number>(key)) ?? 0;
+      if (used >= Number(this.env.TTS_HE_DAILY ?? HE_DAILY)) return new Response('he-budget', { status: 503 });
+      await this.ctx.storage.put(key, used + 1);
+    }
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': this.env.GEMINI_API_KEY! },
@@ -320,6 +335,7 @@ async function speak(env: TtsEnv, lang: string, text: string, voice: string): Pr
         method: 'POST',
         body: JSON.stringify({
           model,
+          lang,
           body: {
             contents: [{ parts: [{ text: `${STYLE[lang]}\n\n${text}` }] }],
             generationConfig: {
@@ -334,13 +350,14 @@ async function speak(env: TtsEnv, lang: string, text: string, voice: string): Pr
         console.error('tts', model, 429, body.slice(0, 500));
         const quota = quotaOf(body);
         // a per-minute limit passes in seconds: wait and ask again instead of «tomorrow»
-        if (!/PerDay/i.test(quota.message) && (quota.retry ?? 15) <= 30 && ++rateWaits <= 3) {
+        if (!/PerDay/i.test(quota.message) && (quota.retry ?? 15) <= 60 && ++rateWaits <= 4) {
           await new Promise((res) => setTimeout(res, ((quota.retry ?? 15) + 1) * 1000));
           attempt--;
           continue;
         }
         throw quota;
       }
+      if (r.status === 503 && (await r.clone().text()) === 'he-budget') throw new Quota('he budget PerDay');
       if (r.status === 404) break;
       if (!r.ok) throw new Error(`gemini ${model} ${r.status}: ${(await r.text()).slice(0, 300)}`);
       const out = await r.json<{

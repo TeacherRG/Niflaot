@@ -948,6 +948,7 @@ const en: Messages = {
   'listen.part': 'part {n} of {total}',
   'listen.preparing': 'Nobody has listened to this part yet — it is being recorded, which takes up to a minute. After that it plays at once for everyone.',
   'listen.error': 'The recording could not be played.',
+  'listen.busy': 'Many new recordings are being made right now — this part is not ready yet. Tap “Try again” in a minute.',
   'listen.quota': "Today's limit of new recordings is used up: the parts already recorded play, this one will be recorded tomorrow.",
   'listen.retry': 'Try again',
   'listen.done': 'You have listened to the whole lesson.',
