@@ -21,6 +21,7 @@ import {
 const UsersPage = lazy(() => import('./CommunityPages').then((m) => ({ default: m.UsersPage })));
 const LeadersPage = lazy(() => import('./CommunityPages').then((m) => ({ default: m.LeadersPage })));
 const AnalyticsPage = lazy(() => import('./AnalyticsPage').then((m) => ({ default: m.AnalyticsPage })));
+const GemaraPage = lazy(() => import('./GemaraPage').then((m) => ({ default: m.GemaraPage })));
 const UI_MESSAGES: Record<Locale, Record<string, unknown>> = { ru: ruUi, en: enUi, de: deUi };
 const LOGIN_KEY = 'niflaot:admin-login';
 
@@ -67,6 +68,12 @@ export function Admin({ slug, leaders }: { slug?: string; leaders?: string }) {
           setToken(t);
         }}
       />
+    );
+  if (slug === 'gemara')
+    return (
+      <Suspense fallback={null}>
+        <GemaraPage />
+      </Suspense>
     );
   if (slug === 'users')
     return (

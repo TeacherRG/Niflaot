@@ -1,4 +1,4 @@
-# Niflaot — Gemara reader prototype (admin-only)
+# Niflaot — Gemara reader (admin-only)
 
 ## Product decision
 The reading workspace shows all three zones at once on desktop and stacks them on narrow screens:
@@ -6,34 +6,36 @@ The reading workspace shows all three zones at once on desktop and stacks them o
 2. A fresh, plain-Russian translation
 3. A visual explanation slide (question → reasoning → answer/conclusion)
 
-All zones are synchronized by a shared segment ID. Selecting a phrase/segment in any zone highlights the corresponding segment in the other two. Keyboard navigation and previous/next segment controls move all three zones together. Do not make the zones mutually exclusive tabs.
+All zones use stable segment IDs. The full amud is split into six consecutive study segments; selecting a segment in any zone highlights the matching original, translation and explanation in the other two. All three zones remain visible together. If the source's segmentation changes and the known boundaries cannot be matched, the complete original is still shown as one unit rather than silently dropping text.
 
-## Initial sample
-- Tractate: ברכות (Berakhot)
-- Page: 2a (ב ע״א), first amud
-- Text source: Sugya.org may be used as a discovery/reference source; do not scrape or republish its translation, commentary, or slides without checking license/permission.
-- Original text: load from a source with explicit reuse terms (prefer Sefaria API/text with applicable license metadata); retain attribution and source metadata.
-- Russian translation and slide: original Niflaot-authored educational content, reviewed before publication.
+## Initial sample and source decision
+- Tractate: ברכות (Berakhot), page 2a (ב ע״א), the complete first amud.
+- The reader loads the full page from **Berakhot 2a** through the Sefaria Texts v3 API.
+- Exact source version: **Wikisource Talmud Bavli**, the Vilna Shas text, sourced from Hebrew Wikisource. Sefaria identifies this version as **CC-BY-SA**; Hebrew Wikisource's copyright policy specifies **CC BY-SA 4.0** for contributor text.
+- The source text is not the William Davidson edition. The William Davidson Aramaic and English editions are marked CC BY-NC and are not used.
+- Attribution on the reader: contributors to Hebrew Wikisource; Sefaria digitization; Koren Publishers courtesy for the punctuation/segmentation where noted by Sefaria.
+- Source page: https://www.sefaria.org/Berakhot.2a?lang=he&with=About&vhe=hebrew%7CWikisource_Talmud_Bavli
+- Hebrew Wikisource source: https://he.wikisource.org/wiki/בבלי_ברכות
+- Licence: https://creativecommons.org/licenses/by-sa/4.0/
+- The Niflaot Russian translation and explanatory study slide for Gemara pages are licensed CC BY-SA 4.0 under the explicit, narrow exception in LICENSE. The exception applies only to Gemara-reader content, not the site's code, design, logo, illustrations, or other lessons.
+- The ancient Talmudic work itself is not claimed as a new copyrighted Niflaot work. The digital transcription/version and its attribution conditions are kept separate and visible.
+- Russian translation and explanation are original Niflaot drafts and must be reviewed by a teacher before publication.
 
 ## Admin-only requirement
-- Add route `#/admin/gemara` (or nested admin page).
-- Gate rendering with the existing `isAdmin()` function from `src/admin/github.ts`; non-admin visitors must get NotFound/redirect and must not download unpublished lesson data.
-- Keep sample content in a local prototype fixture until source licensing and authentication are confirmed.
+- Route: `#/admin/gemara`.
+- The page is rendered inside the existing authenticated `Admin` flow. The component is lazy-loaded only after the GitHub-token sign-in succeeds; the text fetch is initiated only after that.
 - Do not expose admin-only content by adding a public route or merely hiding a link.
 - Do not commit access tokens, API keys, or credentials.
 
-## Desktop interaction
-- Three synchronized columns visible simultaneously, with original and translation as readable columns and the slide as an illustrated right/third column.
-- Segment selection works from any column. Use stable IDs (e.g. `mishnah-01`, `gemara-01`) rather than text matching.
-- Active segment is visibly highlighted in all columns.
-- Keep vertical reading positions aligned as far as practical; clicking a segment scrolls the corresponding segment into view in each column.
-- Include daf/amud label, source attribution, and a clear draft/unreviewed marker.
+## Current implementation
+- Three synchronized zones are visible simultaneously on desktop: complete original amud, full Russian translation, and explanation slide.
+- The active unit is the complete amud; selecting any zone highlights the same unit in all three.
+- Mobile layout stacks the three zones vertically.
+- Text is requested from Sefaria at runtime; it is not copied into the repository.
+- The reader requests the exact "Wikisource Talmud Bavli" version and displays it only if the API confirms a CC BY-SA licence. Unknown or different licences are blocked.
+- The source attribution and CC BY-SA 4.0 link are shown next to the original.
 
-## Mobile interaction
-- Preserve all three zones in one vertical document (not tabs); provide compact sticky segment navigation.
-- Selecting a segment highlights the matching segment in the other zones.
-
-## Editorial structure per segment
+## Editorial structure per amud
 - `id`
 - `original`
 - `translationRu`
@@ -46,9 +48,10 @@ All zones are synchronized by a shared segment ID. Selecting a phrase/segment in
 
 ## Acceptance criteria
 - All three zones remain visible at once on desktop.
-- Selecting any segment in original, translation, or slide synchronizes the active segment in all zones.
-- Previous/next moves all zones together.
+- The entire amud is loaded, not only the opening Mishnah.
+- Selecting a segment in any zone highlights the same segment in all three.
 - On mobile, zones remain in a single scrollable page and retain synchronization.
-- The admin gate is enforced in route rendering and data loading, not only visually.
-- No Sugya.org translation or proprietary content is copied without explicit permission/license verification.
-- The initial 2a sample is clearly marked as a prototype pending textual and editorial review.
+- The admin gate is enforced before the Gemara page and its data are loaded.
+- The exact source version and licence are verified before display.
+- No William Davidson, Steinsaltz translation, or proprietary commentary is copied.
+- Translation and explanation are marked draft until reviewed.
