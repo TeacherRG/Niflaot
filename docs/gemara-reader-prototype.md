@@ -6,7 +6,7 @@ The reading workspace shows all three zones at once on desktop and stacks them o
 2. A fresh, plain-Russian translation
 3. A visual explanation slide (question → reasoning → answer/conclusion)
 
-All zones use stable segment IDs. Selecting the segment in any zone highlights the corresponding segment in the other two. The initial full-amud view treats the complete daf as one synchronized unit; finer sugya/paragraph navigation can be added without hiding any zone. Do not make the zones mutually exclusive tabs.
+All zones use stable segment IDs. The full amud is split into six consecutive study segments; selecting a segment in any zone highlights the matching original, translation and explanation in the other two. All three zones remain visible together. If the source's segmentation changes and the known boundaries cannot be matched, the complete original is still shown as one unit rather than silently dropping text.
 
 ## Initial sample and source decision
 - Tractate: ברכות (Berakhot), page 2a (ב ע״א), the complete first amud.
@@ -49,7 +49,7 @@ All zones use stable segment IDs. Selecting the segment in any zone highlights t
 ## Acceptance criteria
 - All three zones remain visible at once on desktop.
 - The entire amud is loaded, not only the opening Mishnah.
-- Selecting any zone highlights the same amud in all three.
+- Selecting a segment in any zone highlights the same segment in all three.
 - On mobile, zones remain in a single scrollable page and retain synchronization.
 - The admin gate is enforced before the Gemara page and its data are loaded.
 - The exact source version and licence are verified before display.
