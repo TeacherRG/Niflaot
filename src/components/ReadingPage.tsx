@@ -1050,8 +1050,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
             {t('reading.credit')}{' '}
             <a href={source.url} target="_blank" rel="noopener">
               {source.title}
-            </a>{' '}
-            · {t('reading.pd')}
+            </a>{!rambanLetter && <> · {t('reading.pd')}</>}
           </p>
         )}
       </div>
