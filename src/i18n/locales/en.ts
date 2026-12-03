@@ -374,6 +374,8 @@ const en: Messages = {
   'reading.title': "Holy reading",
   'reading.menuSub': "fluent reading of Tehillim, Haazinu and Shnayim Mikra aloud",
   'reading.menuItem': "Fluent reading · Tehillim",
+  'reading.rambanLetter': "Ramban’s Letter",
+  'reading.rambanLetterLead': "A letter by Rabbi Moshe ben Nachman (Ramban), offering guidance on humility, speech and constant service of the Almighty.",
   'reading.menuHaazinu': "Haazinu song",
   'reading.menuShnayim': "Shnayim Mikra v'Echad Targum",
   'reading.doneCheck': "I have read it",
