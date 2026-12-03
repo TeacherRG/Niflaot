@@ -374,6 +374,8 @@ const de: Messages = {
   'reading.title': "Heiliges Lesen",
   'reading.menuSub': "Tehillim, das Lied Haasinu und Schnajim Mikra fließend laut lesen",
   'reading.menuItem': "Fließend lesen · Tehillim",
+  'reading.rambanLetter': "Brief des Ramban",
+  'reading.rambanLetterLead': "Ein Brief von Rabbi Mosche ben Nachman (Ramban) mit einer Anleitung zu Demut, Sprache und beständigem Dienst an G-tt.",
   'reading.menuHaazinu': "Lied Haasinu",
   'reading.menuShnayim': "Schnajim Mikra we-Echad Targum",
   'reading.doneCheck': "Ich habe gelesen",
