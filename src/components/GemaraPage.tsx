@@ -31,8 +31,8 @@ async function loadOpeningMishnah(signal: AbortSignal) {
   );
   if (!response.ok) throw new Error(`Sefaria API: ${response.status}`);
   const data = (await response.json()) as SefariaResponse;
-  const version = data.versions?.find((item) => item.versionTitle === 'Torat Emet 357') ?? data.versions?.[0];
-  if (!version) throw new Error('Sefaria не вернула запрошенное издание.');
+  const version = data.versions?.find((item) => item.versionTitle === 'Torat Emet 357');
+  if (!version) throw new Error('Sefaria не вернула именно издание Torat Emet 357.');
   if (!/public\s*domain|\bpd\b/i.test(version.license ?? '')) {
     throw new Error(`Лицензия издания не подтверждена как Public Domain (${version.license || 'не указана'}).`);
   }
