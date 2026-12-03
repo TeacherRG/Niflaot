@@ -384,6 +384,8 @@ const ru = {
   'reading.menuSub': "Теґилим, песнь Аазину и шнаим микра",
   'reading.menuItem': "Проворное чтение · Теґилим",
   'reading.menuHaazinu': "Песнь Аазину",
+  'reading.rambanLetter': "Письмо Рамбана",
+  'reading.rambanLetterLead': "Письмо рабби Моше бен Нахмана (Рамбана) — наставление о смирении, речи и постоянном служении Всевышнему.",
   'reading.menuShnayim': "Шнаим микра ве-эхад таргум",
   'reading.doneCheck': "Я прочитал(а)",
   'reading.doneOn': "Сегодня засчитано в серию учёбы",
