@@ -231,6 +231,66 @@ for (const locale of ['ru', 'en', 'de'] as const) {
       }
       if (!su[0].verses?.some((v) => carriers(v as PVerse, it).length)) err(`окончания ${locale}: нет стиха с ${it.he}`);
     }
+    // Одно задание — одна тема (владелец, 03.12.2026: в «Найдите слово с приставкой ל» верным было לִי — «после ламеда должно быть
+    // целое слово, לִי — местоимение; задание не должно пересекаться с другими грамматическими темами»). В «Найдите в стихе» верное
+    // слово — только своей темы. Сверяется с пометками разбора Open Scriptures в стихе — независимо от «?» скрипта:
+    // с приставкой — не предлог с окончанием (`pp`) и после приставки не меньше двух букв; с окончанием — не глагол и не предлог
+    const fverses = (fu[0]?.verses ?? []) as PVerse[];
+    const lettersOf = (w: string) => (w.match(/[א-ת]/g) ?? []).length;
+    const PREP_OF: Record<string, string> = { l: 'l', b: 'b', k: 'k', m: 'min' };
+    // Имя — по буквам и огласовке, не по номеру Стронга (скрипт помечает по номеру): אלהים и его формы, אלוה, אֲדֹנָי (נ с камацем;
+    // אֲדֹנִי «господин мой» — нет), אֵל (א с цере; אֶל «к» и אַל «не» — нет)
+    const holyName = (w: string) => {
+      const s = w.normalize('NFD');
+      const L = s.replace(/[^א-ת]/g, '');
+      return (
+        /^[ובלכמהש]*(אלהים|אלהי[א-ת]{0,3}|אלוה)$/.test(L) ||
+        (/^[ובלכמהש]*אדני$/.test(L) && /נ[^א-ת]*\u05B8/.test(s)) ||
+        (/^[ובלכמהש]*אל$/.test(L) && /א[^א-ת]*\u05B5[^א-ת]*ל$/.test(s))
+      );
+    };
+    for (const v of fverses) {
+      if (v.codes.some((c) => !/^([cdblmks]\??)*$/.test(c)) || (v.sfx ?? []).some((c) => !/^([123][cmf][sp]\??)?$/.test(c)))
+        err(`формы ${locale}: стих ${v.ref} — разметка приставок или окончаний не по образцу`);
+      for (const it of pfx) {
+        const code = it.key.slice(3);
+        for (const i of carriers(v, it)) {
+          const pre = v.codes[i].split('?').join('');
+          const at = code.length > 1 ? code.length : pre.indexOf(code) + 1;
+          const prep = (v.mk?.pp?.[i] ?? '').split('-')[0];
+          if (lettersOf(v.words[i]) - at < 2 || (at === pre.length && !!prep && prep === PREP_OF[pre[pre.length - 1]]))
+            err(`приставки ${locale}: в стихе ${v.ref} «${v.words[i]}» — после приставки ${it.he} нет целого слова (предлог с окончанием — другая тема)`);
+        }
+      }
+      for (const it of su.flatMap((u) => u.items))
+        for (const i of carriers(v, it))
+          if (v.mk?.pp?.[i] || v.mk?.bn?.[i] || v.vb?.[i])
+            err(`окончания ${locale}: в стихе ${v.ref} «${v.words[i]}» — окончание ${it.he} не у существительного (глагол или предлог — другая тема)`);
+      // Имя Всевышнего верным ответом задания не бывает (אֲדֹנָי — не «мои господа», בֵאלֹהִים — не пример приставки)
+      for (const it of [...pfx, ...su.flatMap((u) => u.items)])
+        for (const i of carriers(v, it))
+          if (holyName(v.words[i])) err(`формы ${locale}: в стихе ${v.ref} верный ответ — Имя «${v.words[i]}»`);
+    }
+    // примеры «Окончаний» — тоже только «мой, твой, его» существительного: תַּחְתֶּיךָ «под тобой» — предлог с окончанием, שְׁנֵיהֶם
+    // «они оба» — число (в словаре оба — «существительные»); и пример не бывает словом, которое в стихах курса — двойник
+    const NOT_NOUN: Record<string, string> = { '8478': 'предлог תַּחַת', '8147': 'число שְׁנַיִם', '3605': 'כֹּל' };
+    const doubles = new Set(fverses.flatMap((v) => v.words.filter((_, i) => (v.sfx?.[i] ?? '').endsWith('?')).map((w) => w.normalize('NFD'))));
+    for (const f of su.flatMap((u) => u.items).flatMap((it) => it.forms ?? [])) {
+      if (NOT_NOUN[f.n]) err(`окончания ${locale}: пример ${f.he} — ${NOT_NOUN[f.n]}, окончание у него не «мой, твой, его» (другая тема)`);
+      if (doubles.has(f.he.normalize('NFD'))) err(`окончания ${locale}: пример ${f.he} в стихах курса помечен двойником`);
+    }
+    // стихи для задания остались: у ו ה ב ל מ כ (у ש коротких стихов нет) и у каждого окончания (проверено выше)
+    for (const it of pfx.filter((x) => x.key.length === 4 && 'cdblmk'.includes(x.key[3])))
+      if (!fverses.some((v) => carriers(v, it).length)) err(`приставки ${locale}: нет стиха с ${it.he}`);
+    // образец — Теґилим 31:5 «…טָמְנוּ לִי כִּי אַתָּה מָעוּזִּי»: לִי — не слово с приставкой ל и не «мой»; «мой» — только מָעוּזִּי
+    const sample = fverses.find((v) => v.words.join(' ').normalize('NFD') === 'תּוֹצִיאֵנִי מֵרֶשֶׁת זוּ טָמְנוּ לִי כִּי אַתָּה מָעוּזִּי'.normalize('NFD'));
+    const item = (key: string) => fu.flatMap((u) => u.items).find((x) => x.key === key);
+    if (!sample) err(`формы ${locale}: образца Теґилим 31:5 нет среди стихов курса — взять другой стих с לִי`);
+    else {
+      if (carriers(sample, item('pf:l')!).length || carriers(sample, item('sf:1cs')!).length)
+        err(`формы ${locale}: Теґилим 31:5 — стих с двойниками (לִי, תּוֹצִיאֵנִי) берётся в задание на ל или на ־י`);
+      if (carriers(sample, item('pf:m')!).join() !== '1') err(`формы ${locale}: Теґилим 31:5 — с приставкой מ должно быть только второе слово, מֵרֶשֶׁת`);
+    }
     // «Глагол в тексте»: 3 юнита (будущее, вав переводящий, прошедшее); у формы — буквы лица спереди / на конце, как в подписи;
     // основа — глагол с инфинитивом; у каждой формы есть стих
     const vu = fu.filter((u) => u.id.startsWith('vb-'));

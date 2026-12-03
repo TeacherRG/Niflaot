@@ -9,15 +9,21 @@
            שֶׁבִּן при בֵּן — «ошибка в огласовке»), форма огласована как отдельное слово (standalone);
   words  — {номер: [основная форма, ru, en, de]} — для разбора «приставка + слово»;
   verses — [[место, иврит, [коды приставок по словам], ru, en, de]] — короткие стихи переведённых дней для «Найди в стихе».
+           «?» в коде — двойник: слово только похоже на слово с приставкой или окончанием, а тема у него другая
+           (לִי — 'l?': предлог с окончанием; תּוֹצִיאֵנִי — '1cs?': глагол); у приставок «?» стоит после буквы-двойника
+           (וְלוֹ — 'cl?': ו настоящая), у окончаний — в конце — prefix_kind, ending_kind (владелец, 03.12.2026: «задание
+           не должно пересекаться с другими грамматическими темами»);
   sforms — {код окончания: [[форма, номер слова, букв окончания], …]} — ступень «Окончания» (владелец, 29.11.2026: «продолжи
-           работу над курсом»): частое существительное с окончанием-местоимением (בֵּיתוֹ «его дом»), без приставок;
+           работу над курсом»): частое существительное с окончанием-местоимением (בֵּיתוֹ «его дом»), без приставок; по разбору —
+           тоже существительное или прилагательное (ending_kind): תַּחְתֶּיךָ «под тобой», שְׁנֵיהֶם «они оба», причастия — нет;
   у стиха седьмым — коды окончаний по словам ('' — нет).
   vforms — {код: [[форма, номер глагола, букв спереди, букв на конце], …]} — ступень «Глагол в тексте» (владелец, 30.11.2026,
            замечание методиста: «не учат глагол»): будущее (кто — буква спереди), вав переводящий (וַ + будущее = прошлое),
            прошедшее (кто — буквы на конце); время и лицо — по разбору Open Scriptures (.cache/oshb: fetch-words.py fetch);
   у стиха восьмым — коды глагольных форм по словам ('' — нет).
 Пишет public/lashon/forms.json. Запуск: python3 scripts/lashon-forms.py (без сети; для глагола — .cache/oshb).
-Нет .cache/oshb — пересобираются только приставки и окончания; глагольные ступени и стихи остаются из прежнего файла.
+Нет .cache/oshb — пересобираются только приставки и окончания; глагольные ступени и стихи остаются из прежнего файла
+(приставки и окончания слов в этих стихах размечаются заново — по public/tanakh/morph, он в репозитории).
 """
 import collections
 import json
@@ -182,6 +188,53 @@ def standalone(front: list[str]) -> bool:
     return front[0][0] == 'ו' or (DAGESH in front[0]) == (front[0][0] in 'בכ')
 
 
+# ——— одно задание — одна тема (владелец, 03.12.2026: в «Найдите слово с приставкой ל» верным было לִי — «после ламеда должно
+# быть целое слово, לִי — местоимение; задание не должно пересекаться с другими грамматическими темами») ———
+# разбор Open Scriptures по словам нашего текста (scripts/tanakh-morph.py) — лежит в репозитории, сеть не нужна
+GRAMMAR = TANAKH / 'morph'
+# буква разметки сайта ↔ кусок разбора: ו — союз, ה — артикль (не вопросительное הֲ), ב ל כ מ — предлог (Rd — с артиклем), ש — «который»
+PREFIX_SEG = {'c': ('C',), 'd': ('Td',), 'b': ('R', 'Rd'), 'l': ('R', 'Rd'), 'm': ('R', 'Rd'), 'k': ('R', 'Rd'), 's': ('Tr',)}
+
+
+def segments(x) -> list[str] | None:
+    """куски разбора слова: «HR/Sp1cs|ל/י» → ['R', 'Sp1cs']; разбора нет — None"""
+    return re.sub(r'^[HA]', '', x.split('|')[0]).split('/') if isinstance(x, str) else None
+
+
+def prefix_kind(pre: str, segs: list[str] | None) -> str:
+    """слово с приставками в задании «Найдите в стихе слово с приставкой»:
+    ''  — приставка настоящая: после последней стоит целое слово (לְצוּר; וְלוֹ — для ו);
+    '?' — двойник: последняя буква только похожа на приставку, а слово — из другой темы: предлог с окончанием (לִי = לְ + ־ִי,
+          בּוֹ — ступень «Предлоги с окончаниями») или инфинитив после ב ל כ מ (לֵאמֹר, בְּשׁוּב: у глагола ל — часть словарной формы);
+    '!' — разбор не сходится с разметкой (вопросительное הֲ вместо артикля, арамейский) или его нет — стих в задания не идёт"""
+    if not segs or len(segs) <= len(pre) or any(segs[i] not in PREFIX_SEG[x] for i, x in enumerate(pre)):
+        return '!'
+    stem = segs[len(pre)]
+    return '?' if stem[0] == 'S' or (pre[-1] in 'blkm' and stem[0] == 'V' and stem[2:3] == 'c') else ''
+
+
+def ending_kind(num: str, segs: list[str] | None) -> str:
+    """слово с окончанием-местоимением в задании «Найдите в стихе слово с окончанием»:
+    ''  — «мой, твой, его» у существительного или прилагательного (מָעוּזִּי, חֲסִידְךָ);
+    '?' — двойник: то же окончание в другой теме — у глагола оно «меня, его» (תּוֹצִיאֵנִי), у предлога — «мне» (לִי), у אֵת, הִנֵּה,
+          числа (שְׁנֵיהֶם «оба они»); כֻּלָּם — «все они» (NOT_SUFFIX);
+    '!' — разбора нет — стих в задания не идёт"""
+    if not segs or len(segs) < 2 or not segs[-1].startswith('Sp'):
+        return '!'
+    host = segs[-2]
+    return '' if (host[0] == 'N' or host.startswith('Aa')) and num not in NOT_SUFFIX else '?'
+
+
+def real_prefix(codes: list[str]) -> bool:
+    """в стихе есть хоть одна настоящая приставка — буква без «?» после неё (וְלוֹ — 'cl?': ו настоящая, ל — двойник)"""
+    return any(re.search(r'[a-z](?![?])', x) for x in codes)
+
+
+def real_ending(codes: list[str]) -> bool:
+    """в стихе есть хоть одно настоящее окончание «мой, твой, его» — код без «?»"""
+    return any(x and not x.endswith('?') for x in codes)
+
+
 def binyan_easy(code: str, w: str) -> int:
     """прошедшее 3-го лица без приставок: биньян виден по буквам — сколько букв спереди его признак (−1 — не видно)"""
     w = clean(w)
@@ -335,6 +388,7 @@ def main() -> None:
     sforms: dict[str, dict[str, tuple[str, int]]] = {c: {} for c in SUFFIXES}
     verses = []
     seen_verse = set()
+    fresh: dict[str, tuple[list[str], list[str], bool]] = {}  # стих → приставки и окончания слов (с «?» у двойников), разбор не сошёлся
     ov = oshb_verbs()
     # глагол — переведённый, с инфинитивом, не Имя
     ok_verb = {w['id']: w for w in meta['words'] if w.get('inf') and not w.get('aram') and w['id'] not in NAMES_OF_G and all(w['id'] in tr[l] for l in tr)}
@@ -358,6 +412,8 @@ def main() -> None:
         if not wf.exists():
             continue
         parse = json.loads(wf.read_text())
+        gf = GRAMMAR / f.name
+        grammar = json.loads(gf.read_text()) if gf.exists() else {}
         for sec in ('neviim', 'ketuvim'):
             p = parse.get(sec, {}).get('v', {})
             for v in day[sec]['verses']:
@@ -366,9 +422,12 @@ def main() -> None:
                 codes = p.get(key)
                 if not codes or len(codes) != len(words):
                     continue
+                gram = grammar.get(sec, {}).get(key) or []
+                gram = gram if len(gram) == len(words) else [0] * len(words)
                 pcs = []
                 sfx = []
-                for w, c in zip(words, codes):
+                odd = False  # разбор слова с приставкой или окончанием не сходится — стих в задания не идёт
+                for w, c, g in zip(words, codes, gram):
                     if not isinstance(c, str):
                         pcs.append('')
                         sfx.append('')
@@ -376,10 +435,21 @@ def main() -> None:
                     pre, num, *rest = c.split('|') + ['']
                     suf = rest[0] if rest else ''
                     pre = pre if all(x in SINGLE for x in pre) else ''
-                    pcs.append(pre)
-                    sfx.append(suf if suf in SUFFIXES else '')
-                    # «Окончания»: без приставок, частое существительное, окончание видно буквами; основа — начало формы
-                    if not pre and suf in SUFFIXES and num in ok_base and num not in NOT_SUFFIX and '־' not in w:
+                    # одно задание — одна тема: двойник помечен «?» (לִי — 'l?', תּוֹצִיאֵנִי — '1cs?') — верным ответом он не будет,
+                    # и стих с двойником для этого пункта не берётся (carriers в src/core/lashonForms.ts)
+                    segs = segments(g)
+                    pk = prefix_kind(pre, segs) if pre else ''
+                    ek = ending_kind(num, segs) if suf in SUFFIXES else ''
+                    odd = odd or '!' in (pk, ek)
+                    # Имя Всевышнего верным ответом задания не бывает и по частям не разбирается (אֲדֹנָי — не «мои господа»):
+                    # у Имени двойник — каждая приставка («וּבֵאלֹהַי» — 'c?b?'), у остальных — только последняя («וְלוֹ» — 'cl?')
+                    holy = num in NAMES_OF_G and (num != '6635' or letters_of(w).endswith('צבאות'))  # צָבָא «войско» — не Имя
+                    pcs.append(''.join(x + ('?' if holy or (pk and i == len(pre) - 1) else '') for i, x in enumerate(pre)))
+                    sfx.append(suf + ('?' if ek or holy else '') if suf in SUFFIXES else '')
+                    # «Окончания»: без приставок, частое существительное, окончание видно буквами; основа — начало формы;
+                    # по разбору — тоже существительное или прилагательное (ek): תַּחְתֶּיךָ «под тобой» — предлог с окончанием,
+                    # שְׁנֵיהֶם «они оба» — число: в словаре они «существительные», а окончание у них не «твой, их»
+                    if not pre and suf in SUFFIXES and not ek and num in ok_base and num not in NOT_SUFFIX and '־' not in w:
                         n = suffix_len(w, suf)
                         stem = consonants(CONS.sub('', w)[: len(CONS.sub('', w)) - n]).translate(FIN)
                         head = consonants(ok_base[num]['he']).translate(FIN).rstrip('ה')
@@ -447,12 +517,14 @@ def main() -> None:
                             break
                     vbs.append(hit)
                 marks = {k: x for k, x in ext.items() if any(x)}
+                fresh[key] = (pcs, sfx, odd)
                 # …תֶּם «вы …-ли» и повелительное — редки в коротких стихах: для них стих может быть длиннее (до VERSE_LONG слов)
                 most = VERSE_P2P if 'p2p' in vbs else VERSE_LONG if 'im' in marks or 'bf' in marks else VERSE_MAX
                 # «Найди в стихе»: короткий стих переведённого дня, в нём — слово с приставкой
                 if (
                     VERSE_MIN <= len(words) <= most
-                    and (any(pcs) or any(sfx) or any(vbs) or marks)
+                    and not odd
+                    and (real_prefix(pcs) or real_ending(sfx) or any(vbs) or marks)
                     and v.get('ru') and v.get('de') and v.get('en')
                     and 'יהוה' not in re.sub('[֑-ׇ]', '', v['he'])
                     and key not in seen_verse
@@ -554,13 +626,19 @@ def main() -> None:
     if not OSHB.exists() and OUT.exists():
         old = json.loads(OUT.read_text())
         verb_steps = ('vforms', 'bforms', 'iforms', 'fforms', 'nforms')
-        for k in verb_steps + ('pforms', 'verses'):
+        for k in verb_steps + ('pforms',):
             out[k] = old[k]
         verbs = {x[1] for k in verb_steps for lst in old[k].values() for x in lst}
         out['words'].update({n: old['words'][n] for n in sorted(verbs, key=lambda x: vrank[x])})
-        verses = out['verses']
+        # стихи — прежние (глаголы и пометки в них — из разбора Open Scriptures); приставки и окончания слов размечаются заново
+        verses = []
+        for v in old['verses']:
+            pcs, sfx, odd = fresh.get(v[0], (v[2], v[6], False))
+            if not odd and len(pcs) == len(v[2]) and (real_prefix(pcs) or real_ending(sfx) or any(v[7]) or len(v) > 8):
+                verses.append(v[:2] + [pcs] + v[3:6] + [sfx] + v[7:])
+        out['verses'] = verses
         out_vforms, out_pforms, out_bforms, out_iforms, out_fforms, out_nforms = (out[k] for k in ('vforms', 'pforms', 'bforms', 'iforms', 'fforms', 'nforms'))
-        print('нет .cache/oshb — глагольные ступени и стихи оставлены из прежнего файла; целиком: fetch-words.py fetch и запустить снова')
+        print('нет .cache/oshb — глагольные ступени и стихи оставлены из прежнего файла (приставки и окончания слов в стихах размечены заново); целиком: fetch-words.py fetch и запустить снова')
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
     print(f'{OUT.relative_to(ROOT)}: ' + ', '.join(f'{k} {len(v)}' for k, v in out_forms.items()) + '; suffixes: ' + ', '.join(f'{k} {len(v)}' for k, v in out_sforms.items()) + '; verbs: ' + ', '.join(f'{k} {len(v)}' for k, v in out_vforms.items()) + '; preps: ' + ', '.join(f'{k} {len(v)}' for k, v in out_pforms.items()) + '; binyans: ' + ', '.join(f'{k} {len(v)}' for k, v in out_bforms.items()) + '; imper: ' + ', '.join(f'{k} {len(v)}' for k, v in out_iforms.items()) + '; future: ' + ', '.join(f'{k} {len(v)}' for k, v in out_fforms.items()) + '; neg: ' + ', '.join(f'{k} {len(v)}' for k, v in out_nforms.items()) + f'; words {len(out["words"])}, verses {len(verses)}')
