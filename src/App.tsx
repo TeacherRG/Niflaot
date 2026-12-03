@@ -287,6 +287,8 @@ function Site() {
             <VersePage id={view} />
           ) : slug === 'lashon' ? (
             <LashonPage />
+          ) : slug === 'reading' && view === 'ramban' ? (
+            <ReadingPage key={route} chapter="ramban" />
           ) : slug === 'reading' && view === 'shnayim' ? (
             <ShnayimPage key={route} aliyah={variant || undefined} />
           ) : slug === 'reading' && view === 'siddur' && isPrayer(variant) ? (
