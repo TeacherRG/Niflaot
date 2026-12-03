@@ -28,6 +28,19 @@ This repository holds two kinds of material owned by Reuven Grinberg:
    Kehot's licence (CC BY-NC: credit Kehot, not for sale). The words of the Tanya
    themselves, without that edition's vowels and layout, are in the public domain.
 
+   Exception — Gemara reader: the reader's Babylonian Talmud source text, and the
+   project's own translations, explanations, study slides and segmenting/annotations
+   created specifically for those Gemara pages, are licensed under Creative Commons
+   Attribution-ShareAlike 4.0 International (CC BY-SA 4.0),
+   https://creativecommons.org/licenses/by-sa/4.0/. This is a separate, explicit
+   exception to the study-materials licence above. Reusers must credit the source and
+   Niflaot, link to the licence, indicate changes, and distribute adaptations of this
+   Gemara-reader material under CC BY-SA 4.0. This exception applies only to the
+   Gemara-reader content; it does not relicense the site's code, interface design,
+   logo, illustrations, or any other Niflaot materials. The ancient Talmudic work is
+   not claimed as a new Niflaot work; the digital source edition keeps its own licence
+   and attribution, as detailed in NOTICE.
+
 2. EVERYTHING ELSE — all rights reserved.
 
    The source code, the design of the site and of the apps (layout, styles, icons,
@@ -69,3 +82,10 @@ Permission requests: office@niflaot.app
 Чужие материалы — под своими лицензиями (NOTICE), и мы их не ограничиваем: BY-NC-ND
 относится только к нашему вкладу в работу, построенную на чужом тексте (JPS, Тугер,
 «Кеґот», nafshi.org).
+
+Исключение для читателя Гмары: оригинал, перевод, учебные объяснения и слайды,
+созданные для страниц Вавилонского Талмуда, — CC BY-SA 4.0. Их можно копировать,
+переводить, изменять и распространять, в том числе коммерчески, с указанием источника
+и при условии, что производные материалы остаются под CC BY-SA 4.0. Это исключение
+не распространяется на код, оформление сайта, логотип, иллюстрации и остальные
+материалы «Нифлаот».
