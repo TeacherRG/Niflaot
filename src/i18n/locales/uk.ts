@@ -385,6 +385,8 @@ const uk: Partial<Messages> = {
   'reading.title': "Святе читання",
   'reading.menuSub': "Тегілім, пісня Аазіну і шнаїм мікра",
   'reading.menuItem': "Швидке читання · Тегілім",
+  'reading.rambanLetter': "Лист Рамбана",
+  'reading.rambanLetterLead': "Лист рабі Моше бен Нахмана (Рамбана) — настанова про смирення, мову та постійне служіння Всевишньому.",
   'reading.menuHaazinu': "Пісня Аазіну",
   'reading.menuShnayim': "Шнаїм мікра ве-ехад таргум",
   'reading.doneCheck': "Я прочитав(ла)",
