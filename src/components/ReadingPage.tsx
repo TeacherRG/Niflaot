@@ -125,6 +125,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
         : Number.isInteger(c) && c >= 1 && c <= CHAPTERS);
   const [idx, setIdx] = useState<ReadingIndex | null>(null);
   const [sections, setSections] = useState<TextSection[] | null>(null);
+  const [displayHebrewTitle, setDisplayHebrewTitle] = useState('אִגֶּרֶת הָרַמְבָּ״ן');
   const [source, setSource] = useState<{ title: string; url: string } | null>(null);
   const [failed, setFailed] = useState(false);
   const [view, setView] = useState<View>(loadView);
@@ -221,7 +222,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
       if (fresh || !blocks.length)
         blocks.push({
           heading: rambanLetter ? t('reading.rambanLetter') : haazinu ? t('reading.haazinuTitle') : `${t('reading.book')} ${section.chapter}`,
-          headingHe: rambanLetter ? 'אִגֶּרֶת הָרַמְבָּ״ן' : haazinu ? 'הַאֲזִינוּ' : `פֶּרֶק ${hebrewNumber(section.chapter)}`,
+          headingHe: rambanLetter ? displayHebrewTitle : haazinu ? 'הַאֲזִינוּ' : `פֶּרֶק ${hebrewNumber(section.chapter)}`,
           forName: mine ? (section.label ? t('reading.readFor', { name: section.label }) : t('reading.nameNotSet')) : undefined,
           verses: [],
         });
@@ -246,7 +247,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
     });
     return {
       title: rambanLetter ? t('reading.rambanLetter') : haazinu ? t('reading.haazinuTitle') : t('reading.book'),
-      titleHe: rambanLetter ? 'אִגֶּרֶת הָרַמְבָּ״ן' : haazinu ? 'שִׁירַת הָאֲזִינוּ' : 'תְּהִלִּים',
+      titleHe: rambanLetter ? displayHebrewTitle : haazinu ? 'שִׁירַת הָאֲזִינוּ' : 'תְּהִלִּים',
       subtitle: rambanLetter ? '' : haazinu
         ? ''
         : daily
@@ -458,6 +459,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
       fetch('/reading/ramban-letter.json').then((r) => { if (!r.ok) throw new Error('missing'); return r.json(); }).then((data) => {
         if (!live) return;
         setSource({ title: data.sourceTitle, url: data.source });
+        setDisplayHebrewTitle(data.titleHe ?? 'אִגֶּרֶת הָרַמְבָּ״ן');
         setSections([{ chapter: 1, firstVerse: 1, verses: data.verses }]);
       }).catch(() => live && setFailed(true));
     } else if (haazinu) {
@@ -606,7 +608,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
           </p>
           <h1>
             {rambanLetter ? t('reading.rambanLetter') : haazinu ? t('reading.haazinuTitle') : single ? t('reading.docChapter', { n: c }) : t('reading.book')}{' '}
-            <span className="he">{rambanLetter ? 'אִגֶּרֶת הָרַמְבָּ״ן' : haazinu ? 'הַאֲזִינוּ' : single ? `תְּהִלִּים ${hebrewNumber(c)}` : 'תְּהִלִּים'}</span>
+            <span className="he">{rambanLetter ? displayHebrewTitle : haazinu ? 'הַאֲזִינוּ' : single ? `תְּהִלִּים ${hebrewNumber(c)}` : 'תְּהִלִּים'}</span>
           </h1>
           {mine && <p className="rd-now">{t('reading.mineHeader', { n: myPsalms.length })}</p>}
           {verses && (
