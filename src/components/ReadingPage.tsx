@@ -1,6 +1,6 @@
 import '@fontsource/noto-serif-hebrew/400.css';
 import { useKeepAwake } from '../core/keepAwake';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useI18n, uiLang } from '../i18n';
 import { TopBar } from './TopBar';
 import { Colophon } from './Colophon';
@@ -955,7 +955,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
                       />
                     );
                     return (
-                      <React.Fragment key={globalVerse}>
+                      <Fragment key={globalVerse}>
                       <p className="rd-v">
                         <span className="rd-vn" aria-hidden="true">
                           {trOn || glOn ? verseNo : hebrewNumber(verseNo).replace(/[׳״]/g, '')}
@@ -1002,7 +1002,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
                         )}
                       </p>
                       {section.translations?.[vi] && <p className="rd-v rd-translation" lang="en" dir="ltr" style={{ textAlign: 'left', direction: 'ltr', margin: '0.25em 0 1.1em', fontSize: '0.92em', lineHeight: 1.65 }}>{section.translations[vi]}</p>}
-                      </React.Fragment>
+                      </Fragment>
                     );
                   })}
                 </section>
