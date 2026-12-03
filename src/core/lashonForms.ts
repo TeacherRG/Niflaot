@@ -500,6 +500,7 @@ export function formUnits(data: Raw, locale: Locale): Unit[] {
  * a verse — a look-alike: the word only looks like one of this step and belongs to another one (scripts/lashon-forms.py):
  * prefixes — the last prefix has no whole word after it (לִי, בּוֹ — a preposition with an ending; לֵאמֹר — an infinitive);
  * endings — the ending is not «мой, твой, его» of a noun (תּוֹצִיאֵנִי «выведешь меня», לִי «мне», אֹתוֹ).
+ * A verse with a Name of G-d is not in the data at all: a Name is not a tile of a game (as in the words line).
  */
 const LOOKALIKE = '?';
 /** the prefixes of a word without the look-alike marks: `cl?` → `cl` */
@@ -507,7 +508,7 @@ const plain = (codes: string) => codes.split(LOOKALIKE).join('');
 const carries = (codes: string, code: PrefixCode) => (code.length > 1 ? plain(codes).startsWith(code) : plain(codes).includes(code));
 /**
  * the word only looks like one with this prefix: `?` stands after the letter that is the look-alike (לִי — `l?`; וְלוֹ — `cl?`:
- * a look-alike of ל and of וּלְ, but a real ו; a Name of G-d — every letter: `c?b?`, it is never an answer)
+ * a look-alike of ל and of וּלְ, but a real ו; אָדוֹן «господин» is never an answer — every letter: וְלַאדֹנִי — `c?l?`)
  */
 export const looksLikePrefix = (codes: string, code: PrefixCode) => carries(codes, code) && [...code].some((x) => codes.includes(x + LOOKALIKE));
 /** a word of a verse carries this prefix: one letter — anywhere in its prefixes (וּבְ has a ב), a pair — the prefixes begin with it */

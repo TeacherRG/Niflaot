@@ -13,6 +13,7 @@
            (לִי — 'l?': предлог с окончанием; תּוֹצִיאֵנִי — '1cs?': глагол); у приставок «?» стоит после буквы-двойника
            (וְלוֹ — 'cl?': ו настоящая), у окончаний — в конце — prefix_kind, ending_kind (владелец, 03.12.2026: «задание
            не должно пересекаться с другими грамматическими темами»);
+           Стих с Именем Всевышнего в задания не идёт вовсе (владелец, 03.12.2026; как в линии слов) — holy_form, NAMES_OF_G;
   sforms — {код окончания: [[форма, номер слова, букв окончания], …]} — ступень «Окончания» (владелец, 29.11.2026: «продолжи
            работу над курсом»): частое существительное с окончанием-местоимением (בֵּיתוֹ «его дом»), без приставок; по разбору —
            тоже существительное или прилагательное (ending_kind): תַּחְתֶּיךָ «под тобой», שְׁנֵיהֶם «они оба», причастия — нет;
@@ -29,6 +30,7 @@ import collections
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -64,8 +66,9 @@ def suffix_len(w: str, code: str) -> int:
             return len(e)
     return 0
 
-# Имена Всевышнего (номера Стронга) — ни в примерах, ни в стихах заданий: в игре Имя не место
+# Имена Всевышнего (номера Стронга; 113 — אָדוֹן) — ни в примерах, ни в стихах заданий: в игре Имя не место
 NAMES_OF_G = {'430', '410', '433', '426', '3068', '3069', '3050', '136', '113', '7706', '6635'}
+LORD = '113'  # אָדוֹן «господин»: не Имя (стих с ним остаётся), но ни примером, ни верным ответом не бывает
 CONS = re.compile('[\u0591-\u05C7]')
 
 
@@ -223,6 +226,24 @@ def ending_kind(num: str, segs: list[str] | None) -> str:
         return '!'
     host = segs[-2]
     return '' if (host[0] == 'N' or host.startswith('Aa')) and num not in NOT_SUFFIX else '?'
+
+
+def holy_form(w: str) -> bool:
+    """слово выглядит как Имя Всевышнего — по буквам и огласовке, какой бы номер у него ни был: אֱלֹהִים и его формы, אֱלוֹהַּ,
+    אֲדֹנָי (נ с камацем; אֲדֹנִי «господин мой» — нет), אֵל (א с цере; אֶל «к», אַל «не» — нет), אֵלִי «Б-г мой» (אֵלַי «ко мне» — нет),
+    יָהּ, שַׁדַּי (שָׂדַי «моё поле» — нет), צְבָאוֹת. И «אֵל» из названия места: בֵּית־אֵל делится по макафу, плитка «אֵל» стоит одна"""
+    s = unicodedata.normalize('NFD', w)
+    L = ''.join(c for c in s if 'א' <= c <= 'ת')
+    pre = '[ובלכמהש]*'
+    return bool(
+        re.fullmatch(pre + '(אלהים|אלהי[א-ת]{0,3}|אלוה|יהוה)', L)
+        or L == 'צבאות'
+        or (re.fullmatch(pre + 'אדני', L) and re.search('נ[^א-ת]*\u05B8', s))
+        or (re.fullmatch(pre + 'אל', L) and re.search('א[^א-ת]*\u05B5[^א-ת]*ל[^א-ת]*$', s))
+        or (re.fullmatch(pre + 'אלי', L) and re.search('א[^א-ת]*\u05B5[^א-ת]*ל[^א-ת]*\u05B4[^א-ת]*י[^א-ת]*$', s))
+        or (L == 'יה' and '\u05B8' in s)
+        or (re.fullmatch(pre + 'שדי', L) and '\u05C1' in s and re.search('ד[^א-ת]*\u05BC', s))
+    )
 
 
 def real_prefix(codes: list[str]) -> bool:
@@ -388,7 +409,7 @@ def main() -> None:
     sforms: dict[str, dict[str, tuple[str, int]]] = {c: {} for c in SUFFIXES}
     verses = []
     seen_verse = set()
-    fresh: dict[str, tuple[list[str], list[str], bool]] = {}  # стих → приставки и окончания слов (с «?» у двойников), разбор не сошёлся
+    fresh: dict[str, tuple[list[str], list[str], bool]] = {}  # стих → приставки и окончания слов (с «?» у двойников), стих не брать
     ov = oshb_verbs()
     # глагол — переведённый, с инфинитивом, не Имя
     ok_verb = {w['id']: w for w in meta['words'] if w.get('inf') and not w.get('aram') and w['id'] not in NAMES_OF_G and all(w['id'] in tr[l] for l in tr)}
@@ -427,7 +448,9 @@ def main() -> None:
                 pcs = []
                 sfx = []
                 odd = False  # разбор слова с приставкой или окончанием не сходится — стих в задания не идёт
+                named = False  # в стихе есть Имя Всевышнего — стих не поле задания (как в линии слов: в игре Имя не место)
                 for w, c, g in zip(words, codes, gram):
+                    named = named or holy_form(w)
                     if not isinstance(c, str):
                         pcs.append('')
                         sfx.append('')
@@ -441,11 +464,13 @@ def main() -> None:
                     pk = prefix_kind(pre, segs) if pre else ''
                     ek = ending_kind(num, segs) if suf in SUFFIXES else ''
                     odd = odd or '!' in (pk, ek)
-                    # Имя Всевышнего верным ответом задания не бывает и по частям не разбирается (אֲדֹנָי — не «мои господа»):
-                    # у Имени двойник — каждая приставка («וּבֵאלֹהַי» — 'c?b?'), у остальных — только последняя («וְלוֹ» — 'cl?')
-                    holy = num in NAMES_OF_G and (num != '6635' or letters_of(w).endswith('צבאות'))  # צָבָא «войско» — не Имя
-                    pcs.append(''.join(x + ('?' if holy or (pk and i == len(pre) - 1) else '') for i, x in enumerate(pre)))
-                    sfx.append(suf + ('?' if ek or holy else '') if suf in SUFFIXES else '')
+                    # Имя — и по номеру слова (אֲדוֹן כָּל הָאָרֶץ, אֵלִים); צָבָא «войско» — не Имя, Имя — только צְבָאוֹת
+                    named = named or (num in NAMES_OF_G and num != LORD and (num != '6635' or letters_of(w).endswith('צבאות')))
+                    # אָדוֹן «господин» — не Имя, стих остаётся («מִי אָדוֹן לָנוּ»); но верным ответом слово не бывает: אֲדֹנִי
+                    # «господин мой» отличается от Имени одной огласовкой — у него двойник каждая приставка ('c?l?') и окончание
+                    lord = num == LORD
+                    pcs.append(''.join(x + ('?' if lord or (pk and i == len(pre) - 1) else '') for i, x in enumerate(pre)))
+                    sfx.append(suf + ('?' if ek or lord else '') if suf in SUFFIXES else '')
                     # «Окончания»: без приставок, частое существительное, окончание видно буквами; основа — начало формы;
                     # по разбору — тоже существительное или прилагательное (ek): תַּחְתֶּיךָ «под тобой» — предлог с окончанием,
                     # שְׁנֵיהֶם «они оба» — число: в словаре они «существительные», а окончание у них не «твой, их»
@@ -517,13 +542,14 @@ def main() -> None:
                             break
                     vbs.append(hit)
                 marks = {k: x for k, x in ext.items() if any(x)}
-                fresh[key] = (pcs, sfx, odd)
+                fresh[key] = (pcs, sfx, odd or named)
                 # …תֶּם «вы …-ли» и повелительное — редки в коротких стихах: для них стих может быть длиннее (до VERSE_LONG слов)
                 most = VERSE_P2P if 'p2p' in vbs else VERSE_LONG if 'im' in marks or 'bf' in marks else VERSE_MAX
                 # «Найди в стихе»: короткий стих переведённого дня, в нём — слово с приставкой
                 if (
                     VERSE_MIN <= len(words) <= most
                     and not odd
+                    and not named
                     and (real_prefix(pcs) or real_ending(sfx) or any(vbs) or marks)
                     and v.get('ru') and v.get('de') and v.get('en')
                     and 'יהוה' not in re.sub('[֑-ׇ]', '', v['he'])
@@ -630,11 +656,12 @@ def main() -> None:
             out[k] = old[k]
         verbs = {x[1] for k in verb_steps for lst in old[k].values() for x in lst}
         out['words'].update({n: old['words'][n] for n in sorted(verbs, key=lambda x: vrank[x])})
-        # стихи — прежние (глаголы и пометки в них — из разбора Open Scriptures); приставки и окончания слов размечаются заново
+        # стихи — прежние (глаголы и пометки в них — из разбора Open Scriptures); приставки и окончания слов размечаются заново,
+        # стих с Именем или с несошедшимся разбором уходит
         verses = []
         for v in old['verses']:
-            pcs, sfx, odd = fresh.get(v[0], (v[2], v[6], False))
-            if not odd and len(pcs) == len(v[2]) and (real_prefix(pcs) or real_ending(sfx) or any(v[7]) or len(v) > 8):
+            pcs, sfx, skip = fresh.get(v[0], (v[2], v[6], False))
+            if not skip and len(pcs) == len(v[2]) and (real_prefix(pcs) or real_ending(sfx) or any(v[7]) or len(v) > 8):
                 verses.append(v[:2] + [pcs] + v[3:6] + [sfx] + v[7:])
         out['verses'] = verses
         out_vforms, out_pforms, out_bforms, out_iforms, out_fforms, out_nforms = (out[k] for k in ('vforms', 'pforms', 'bforms', 'iforms', 'fforms', 'nforms'))
