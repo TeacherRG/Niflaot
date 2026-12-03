@@ -172,7 +172,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
   const trOn = view.tr !== 'he';
   // пословный немецкий перевод — у Теґилим (не у «Аазину»); загружается по главам
   const [glossData, setGlossData] = useState<Map<number, string[][]>>(new Map());
-  const glossWanted = !haazinu && view.glossLang === 'de';
+  const glossWanted = !haazinu && !rambanLetter && view.glossLang === 'de';
   const glossChapters = useMemo(() => [...new Set((sections ?? []).map((s) => s.chapter))].join(','), [sections]);
   useEffect(() => {
     if (!glossWanted || !glossChapters) return;
