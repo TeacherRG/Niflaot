@@ -84,7 +84,6 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
       ? t('shn.shabbat')
       : new Intl.DateTimeFormat(uiLang(locale), { weekday: 'long', timeZone: 'UTC' }).format(new Date(Date.parse(`${SUNDAY}T12:00:00Z`) + (n - 1) * 864e5));
   const rambanLetter = chapter === 'ramban';
-  const rambanLetter = chapter === 'ramban';
   const haazinu = chapter === 'haazinu';
   const week = chapter === 'week';
   const mine = chapter === 'mine';
