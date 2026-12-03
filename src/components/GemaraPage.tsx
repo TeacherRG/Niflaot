@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Colophon } from './Colophon';
 import { TopBar } from './TopBar';
 import './GemaraPage.css';
@@ -47,7 +47,7 @@ export function GemaraPage() {
   const [sourceError, setSourceError] = useState('');
   const [active, setActive] = useState(SEGMENT_ID);
 
-  const reload = () => {
+  const reload = useCallback(() => {
     const controller = new AbortController();
     setSourceState('loading');
     setSourceError('');
@@ -62,12 +62,12 @@ export function GemaraPage() {
         setSourceState('error');
       });
     return controller;
-  };
+  }, []);
 
   useEffect(() => {
     const controller = reload();
     return () => controller.abort();
-  }, []);
+  }, [reload]);
 
   const selected = active === SEGMENT_ID;
 
@@ -117,11 +117,7 @@ export function GemaraPage() {
               <a href={SEFARIA_URL} target="_blank" rel="noopener noreferrer">Источник и лицензия ↗</a>
               {sourceState === 'ready' && <small>Torat Emet 357 · Public Domain · Sefaria</small>}
               {sourceState === 'error' && (
-                <button type="button" className="gm-retry" onClick={() => {
-                  const controller = reload();
-                  // The next effect cleanup is not needed: this is a one-off retry from the button.
-                  void controller;
-                }}>Повторить загрузку</button>
+                <button type="button" className="gm-retry" onClick={reload}>Повторить загрузку</button>
               )}
             </footer>
           </section>
