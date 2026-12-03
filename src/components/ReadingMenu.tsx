@@ -1,7 +1,7 @@
 /**
  * «☰ Разделы» — одно меню на все страницы «Святого чтения» (владелец, 26.11.2026: «структурированное общее меню, чтобы можно было
  * переходить»): Теґилим (на сегодня, по дням недели, мои главы, все 150 глав, Песнь Аазину), Сидур — четыре молитвы, у каждой её
- * разделы (открытая молитва раскрыта, другие — по ▸), «Шнаим микра» (только у администратора). Вместе с «⚙ Настройками чтения» —
+ * разделы (открытая молитва раскрыта, другие — по ▸), письмо Рамбана, «Шнаим микра» (только у администратора). Вместе с «⚙ Настройками чтения» —
  * сразу под верхней панелью, над заголовком страницы.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -172,6 +172,11 @@ export function ReadingMenu({
                 </div>
               );
             })}
+          </div>
+          <div className="tk-view-sep" />
+          <div role="group" aria-label={t('reading.rambanLetter')}>
+            <div className={`tk-view-head rd-nav-group${hash === '#/reading/ramban' ? ' shacharit-menu-now' : ''}`}>✉️ {t('reading.rambanLetter')}</div>
+            {link(hash === '#/reading/ramban', t('reading.rambanLetter'), () => to('#/reading/ramban'))}
           </div>
           {isAdmin() && (
             <>
