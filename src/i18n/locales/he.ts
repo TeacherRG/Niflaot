@@ -490,6 +490,8 @@ const he: Partial<Messages> = {
   'reading.title': "קריאה קדושה",
   'reading.menuSub': "קריאה שוטפת בקול של תהלים, האזינו ושנים מקרא",
   'reading.menuItem': "קריאה שוטפת · תהלים",
+  'reading.rambanLetter': "איגרת הרמב״ן",
+  'reading.rambanLetterLead': "איגרת רבי משה בן נחמן (הרמב״ן), ובה הדרכה בענווה, בדיבור ובעבודת ה׳ התמידית.",
   'reading.menuHaazinu': "שירת האזינו",
   'reading.menuShnayim': "שנים מקרא ואחד תרגום",
   'reading.doneCheck': "קראתי",
