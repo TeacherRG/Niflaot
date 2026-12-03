@@ -84,7 +84,7 @@ export function ReadingSettings({
             {' · '}
             {audio && <>{t(`reading.mode.${view.play}`)} · </>}
             {translit ? t(`reading.tr.${view.tr}`) : t('reading.tr.he')}
-            {layout && view.glossLang !== 'none' && <> · {t('reading.sumGloss')} {view.glossLang === 'de' ? 'Deutsch' : 'Українська'}</>}
+            {(layout || rambanTranslations) && view.glossLang !== 'none' && <> · {t('reading.sumGloss')} {view.glossLang === 'de' ? 'Deutsch' : 'Українська'}</>}
             {translit && view.tr !== 'he' && <> · {t(`reading.pron.${view.pron}`)}</>}
             {` · ${Math.round(sizeScale(view.size) * 100)} %`}
           </small>
