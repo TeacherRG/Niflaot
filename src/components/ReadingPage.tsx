@@ -245,7 +245,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
       });
     });
     return {
-      title: haazinu ? t('reading.haazinuTitle') : t('reading.book'),
+      title: rambanLetter ? t('reading.rambanLetter') : haazinu ? t('reading.haazinuTitle') : t('reading.book'),
       titleHe: rambanLetter ? 'אִגֶּרֶת הָרַמְבָּ״ן' : haazinu ? 'שִׁירַת הָאֲזִינוּ' : 'תְּהִלִּים',
       subtitle: rambanLetter ? '' : haazinu
         ? ''
