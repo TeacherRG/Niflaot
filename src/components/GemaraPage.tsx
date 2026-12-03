@@ -7,22 +7,60 @@ type SefariaVersion = {
   versionTitle?: string;
   versionSource?: string;
   license?: string;
-  text?: string | string[];
+  text?: unknown;
 };
 type SefariaResponse = { versions?: SefariaVersion[] };
 
-const SEGMENT_ID = 'berakhot-2a-opening-mishnah';
-const SEFARIA_REF = 'Mishnah_Berakhot.1.1';
-const SEFARIA_URL = 'https://www.sefaria.org/Mishnah_Berakhot.1.1?lang=he&with=About';
+const SEGMENT_ID = 'berakhot-2a-full-amud';
+const SEFARIA_REF = 'Berakhot.2a';
+const SEFARIA_URL = 'https://www.sefaria.org/Berakhot.2a?lang=he&with=About&vhe=hebrew%7CWikisource_Talmud_Bavli';
+const LICENSE_URL = 'https://creativecommons.org/licenses/by-sa/4.0/';
+
+const translation = [
+  'С какого времени вечером читают Шма? С того времени, когда коэны входят есть свою труму. Рабби Элиэзер говорит: до конца первой ночной стражи. Мудрецы говорят: до полуночи. Раббан Гамлиэль говорит: до тех пор, пока не взойдёт утренняя заря.',
+  'Случилось, что его сыновья вернулись с пиршества и сказали ему: «Мы ещё не прочитали Шма». Он ответил им: «Если ещё не взошла заря, вы обязаны прочитать». И не только это сказали: всё, о чём мудрецы сказали «до полуночи», — время исполнения заповеди продолжается до восхода зари. Сжигание жира и частей жертвоприношений совершается до восхода зари; всё, что предназначено в пищу на один день, можно есть до восхода зари. Если так, почему мудрецы сказали «до полуночи»? Чтобы отдалить человека от нарушения.',
+  'Гемара: Откуда начинает танна, говоря «с какого времени»? И ещё: чем отличается вечернее чтение, что его поставили первым? Пусть сначала изложит утреннее! Танна опирается на стих, где сказано: «когда ложишься и когда встаёшь». Так он и учит: время вечернего Шма — то есть чтения, относящегося ко времени укладывания, — начинается с того часа, когда коэны входят есть труму. А если хочешь, скажи иначе: он учит это из сотворения мира, как написано: «И был вечер, и было утро — день один».',
+  'Если так, то в конце Мишны, где сказано: «Утром благословляет два благословения перед чтением и одно после него, а вечером — два перед ним и два после него», почему он не начал с вечера? Танна начал с вечера, а затем перешёл к утру; пока он разбирал утренние законы, он изложил их, а после этого изложил вечерние.',
+  'Учитель сказал: «С того времени, когда коэны входят есть труму». Но когда коэны едят труму? С момента выхода звёзд! Пусть тогда скажет прямо: «с момента выхода звёзд». Это сказано попутно, чтобы сообщить нам: коэны едят труму с момента выхода звёзд.',
+  'И этим он также сообщает нам, что искупление не задерживает допуск к труме. Как учили: «И зайдёт солнце, и очистится» — заход солнца задерживает человека от еды трумы, но его искупление не задерживает его от еды трумы.',
+  'А откуда мы знаем, что слова «и зайдёт солнце» означают именно заход солнца, а слова «и очистится» — что день очистился и закончился?'
+];
+
+const studySteps = [
+  {
+    title: '1. Мишна задаёт временные границы',
+    text: 'Рабби Элиэзер называет конец первой стражи, мудрецы — полночь, Раббан Гамлиэль — рассвет. История о сыновьях Раббана Гамлиэля показывает: «до полуночи» у мудрецов — предостерегающая граница, а не последний момент, когда заповедь ещё действительна.'
+  },
+  {
+    title: '2. Гемара спрашивает, на чём стоит Мишна',
+    text: 'Фраза «с какого времени» предполагает, что обязанность уже известна. Гемара ищет её основание: стих «когда ложишься и когда встаёшь». Затем она предлагает второй ход — порядок «вечер, утро» в рассказе о сотворении мира.'
+  },
+  {
+    title: '3. Почему вечер назван через коэнов?',
+    text: 'Вместо отвлечённого «с выхода звёзд» Мишна использует знакомый галахический признак: коэны, которые очистились, получают право есть труму после захода солнца. Гемара замечает, что эта формулировка заодно учит ещё одному закону.'
+  },
+  {
+    title: '4. Что именно завершает очищение?',
+    text: 'Для еды трумы достаточно захода солнца; принесение жертвы искупления не задерживает разрешение. В конце амуд Гемара начинает доказывать, как следует прочитать стих «и зайдёт солнце, и очистится». Вопрос переходит на следующий этап обсуждения.'
+  }
+];
+
+function flattenText(value: unknown): string[] {
+  if (typeof value === 'string') {
+    const clean = value.replace(/<[^>]*>/g, '').trim();
+    return clean ? [clean] : [];
+  }
+  if (Array.isArray(value)) return value.flatMap(flattenText);
+  return [];
+}
 
 /**
- * The first prototype is deliberately limited to the opening Mishnah on Berakhot 2a.
- * Torat Emet 357 is listed by Sefaria as Public Domain. We verify the API metadata at
- * runtime and refuse to display a version whose license is missing or different.
+ * Loads the complete Berakhot 2a amud from the exact Wikisource Talmud Bavli
+ * version. The API licence is checked at runtime; other versions are not accepted.
  */
-async function loadOpeningMishnah(signal: AbortSignal) {
+async function loadFullAmud(signal: AbortSignal) {
   const params = new URLSearchParams({
-    version: 'hebrew|Torat Emet 357',
+    version: 'hebrew|Wikisource Talmud Bavli',
     return_format: 'text_only',
   });
   const response = await fetch(
@@ -31,14 +69,18 @@ async function loadOpeningMishnah(signal: AbortSignal) {
   );
   if (!response.ok) throw new Error(`Sefaria API: ${response.status}`);
   const data = (await response.json()) as SefariaResponse;
-  const version = data.versions?.find((item) => item.versionTitle === 'Torat Emet 357');
-  if (!version) throw new Error('Sefaria не вернула именно издание Torat Emet 357.');
-  if (!/public\s*domain|\bpd\b/i.test(version.license ?? '')) {
-    throw new Error(`Лицензия издания не подтверждена как Public Domain (${version.license || 'не указана'}).`);
+  const version = data.versions?.find((item) => item.versionTitle === 'Wikisource Talmud Bavli');
+  if (!version) throw new Error('Sefaria не вернула именно версию Wikisource Talmud Bavli.');
+  if (!/cc[-\s]?by[-\s]?sa/i.test(version.license ?? '')) {
+    throw new Error(`Лицензия источника не подтверждена как CC BY-SA (${version.license || 'не указана'}).`);
   }
-  const text = Array.isArray(version.text) ? version.text.join(' ') : version.text;
-  if (!text?.trim()) throw new Error('В ответе Sefaria нет текста этого фрагмента.');
-  return { text: text.trim(), license: version.license ?? 'Public Domain', versionTitle: version.versionTitle ?? 'Torat Emet 357' };
+  const paragraphs = flattenText(version.text);
+  if (!paragraphs.length) throw new Error('Sefaria не вернула текст полного амуд Брахот 2а.');
+  return {
+    text: paragraphs.join('\n\n'),
+    license: version.license ?? 'CC-BY-SA',
+    versionTitle: version.versionTitle ?? 'Wikisource Talmud Bavli',
+  };
 }
 
 export function GemaraPage() {
@@ -51,7 +93,7 @@ export function GemaraPage() {
     const controller = new AbortController();
     setSourceState('loading');
     setSourceError('');
-    loadOpeningMishnah(controller.signal)
+    loadFullAmud(controller.signal)
       .then((result) => {
         setOriginal(result.text);
         setSourceState('ready');
@@ -77,16 +119,16 @@ export function GemaraPage() {
       <main className="wrap gm-wrap">
         <header className="gm-heading">
           <div>
-            <p className="gm-kicker">АДМИНИСТРАТОР · ПРОТОТИП</p>
+            <p className="gm-kicker">АДМИНИСТРАТОР · УЧЕБНЫЙ ЧИТАТЕЛЬ</p>
             <h1>Брахот · דף ב ע״א</h1>
-            <p className="gm-subtitle">Начальная Мишна на первой странице трактата</p>
+            <p className="gm-subtitle">Полный первый амуд трактата — оригинал, перевод и объяснение рядом</p>
           </div>
           <span className="gm-status">Черновик</span>
         </header>
 
         <div className="gm-toolbar">
-          <span>Один фрагмент · три синхронизированные зоны</span>
-          <span className="gm-active-indicator"><i /> Фрагмент выбран во всех колонках</span>
+          <span>Весь амуд · три одновременно видимые зоны</span>
+          <span className="gm-active-indicator"><i /> Все три зоны связаны с одним амудом</span>
         </div>
 
         <div className="gm-grid">
@@ -105,7 +147,7 @@ export function GemaraPage() {
               onClick={() => setActive(SEGMENT_ID)}
             >
               {sourceState === 'loading' ? (
-                <span className="gm-muted">Загружаю текст из Sefaria…</span>
+                <span className="gm-muted">Загружаю весь Брахот 2а из Sefaria…</span>
               ) : sourceState === 'error' ? (
                 <span className="gm-error">{sourceError}</span>
               ) : (
@@ -113,9 +155,11 @@ export function GemaraPage() {
               )}
             </button>
             <footer className="gm-source">
-              <span>Мишна, Брахот 1:1 · начало Брахот 2а</span>
-              <a href={SEFARIA_URL} target="_blank" rel="noopener noreferrer">Источник и лицензия ↗</a>
-              {sourceState === 'ready' && <small>Torat Emet 357 · Public Domain · Sefaria</small>}
+              <span>Талмуд Бавли, Брахот 2а · Wikisource Talmud Bavli</span>
+              <a href={SEFARIA_URL} target="_blank" rel="noopener noreferrer">Источник и сведения о версии ↗</a>
+              <small>CC BY-SA 4.0 · участники Hebrew Wikisource · оцифровка Sefaria</small>
+              <small>Пунктуация и сегментация: Steinsaltz Koren Gemara, с любезного разрешения Koren Publishers</small>
+              <a href={LICENSE_URL} target="_blank" rel="noopener noreferrer">Условия CC BY-SA 4.0 ↗</a>
               {sourceState === 'error' && (
                 <button type="button" className="gm-retry" onClick={reload}>Повторить загрузку</button>
               )}
@@ -136,14 +180,14 @@ export function GemaraPage() {
               aria-pressed={selected}
               onClick={() => setActive(SEGMENT_ID)}
             >
-              <p className="gm-translation">
-                С какого времени вечером читают Шма? С того часа, когда коэны входят есть труму, — до конца первой ночной стражи. Таково мнение рабби Элиэзера. Мудрецы говорят: до полуночи. Раббан Гамлиэль говорит: до восхода зари.
-              </p>
-              <span className="gm-draft-note">Авторский перевод · черновик, требует редакторской проверки</span>
+              {translation.map((paragraph, index) => (
+                <p className="gm-translation" key={index}>{paragraph}</p>
+              ))}
+              <span className="gm-draft-note">Авторский перевод «Нифлаот» · черновик, требует проверки преподавателем · CC BY-SA 4.0</span>
             </button>
             <footer className="gm-source">
-              <span>Перевод «Нифлаот»</span>
-              <small>Не является переводом Sefaria</small>
+              <span>Перевод полного амуд · «Нифлаот»</span>
+              <small>Не является переводом Sefaria или William Davidson</small>
             </footer>
           </section>
 
@@ -153,7 +197,7 @@ export function GemaraPage() {
                 <span className="gm-index">03</span>
                 <h2 id="gm-slide-title">Объяснение</h2>
               </div>
-              <span className="gm-lang">Слайд</span>
+              <span className="gm-lang">Учебный разбор</span>
             </header>
             <button
               type="button"
@@ -161,15 +205,18 @@ export function GemaraPage() {
               aria-pressed={selected}
               onClick={() => setActive(SEGMENT_ID)}
             >
-              <span className="gm-slide-label">ВОПРОС МИШНЫ</span>
-              <strong className="gm-slide-title">До какого времени читают Шма вечером?</strong>
-              <div className="gm-opinions">
-                <div><b>Рабби Элиэзер</b><span>עד סוף האשמורה הראשונה</span><em>До конца первой стражи</em></div>
-                <div><b>Мудрецы</b><span>עד חצות</span><em>До полуночи</em></div>
-                <div><b>Раббан Гамлиэль</b><span>עד שיעלה עמוד השחר</span><em>До восхода зари</em></div>
+              <span className="gm-slide-label">КАК РАЗВИВАЕТСЯ СУГЬЯ</span>
+              <strong className="gm-slide-title">От времени Шма — к толкованию стиха</strong>
+              <div className="gm-study-steps">
+                {studySteps.map((step) => (
+                  <div className="gm-study-step" key={step.title}>
+                    <b>{step.title}</b>
+                    <span>{step.text}</span>
+                  </div>
+                ))}
               </div>
-              <span className="gm-slide-conclusion">Три мнения — три границы времени. Дальше Гмара разбирает, как мудрецы объясняют эти сроки.</span>
-              <span className="gm-draft-note">Учебный слайд · черновик</span>
+              <span className="gm-slide-conclusion">Главная нить амудa: Мишна задаёт время вечернего Шма; Гемара обосновывает порядок Мишны, объясняет признак начала ночи через законы трумы и переходит к точному прочтению стиха о заходе солнца.</span>
+              <span className="gm-draft-note">Учебное объяснение «Нифлаот» · черновик · CC BY-SA 4.0</span>
             </button>
             <footer className="gm-source">
               <span>Составлено для «Нифлаот»</span>
@@ -179,8 +226,8 @@ export function GemaraPage() {
         </div>
 
         <aside className="gm-license-note">
-          <b>Почему здесь пока только начальная Мишна?</b>
-          <p>Для полного текста Гмары нужно выбрать конкретное издание и проверить его лицензию. Издание Уильяма Дэвидсона на Sefaria обозначено CC BY-NC; его нельзя автоматически включать в материалы «Нифлаот» с лицензией BY-NC-ND. Этот прототип загружает только издание Torat Emet 357, которое Sefaria указывает как Public Domain.</p>
+          <b>Лицензия и источник</b>
+          <p>Оригинал: Wikisource Talmud Bavli, CC BY-SA 4.0, через Sefaria. Перевод и объяснение, созданные «Нифлаот» для этого читателя, также CC BY-SA 4.0 по отдельному исключению в LICENSE. Можно копировать и перерабатывать с указанием источника и сохранением той же лицензии. Это исключение относится только к материалам читателя Гмары, не к коду, дизайну, логотипу и другим урокам проекта.</p>
         </aside>
       </main>
       <Colophon />
