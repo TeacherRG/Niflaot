@@ -1,4 +1,4 @@
-# Niflaot — Gemara reader prototype (admin-only)
+# Niflaot — Gemara reader (admin-only)
 
 ## Product decision
 The reading workspace shows all three zones at once on desktop and stacks them on narrow screens:
@@ -6,17 +6,20 @@ The reading workspace shows all three zones at once on desktop and stacks them o
 2. A fresh, plain-Russian translation
 3. A visual explanation slide (question → reasoning → answer/conclusion)
 
-All zones use stable segment IDs. Selecting the segment in any zone highlights the corresponding segment in the other two. The prototype currently contains one synchronized segment; navigation across multiple segments is the next implementation step. Do not make the zones mutually exclusive tabs.
+All zones use stable segment IDs. Selecting the segment in any zone highlights the corresponding segment in the other two. The initial full-amud view treats the complete daf as one synchronized unit; finer sugya/paragraph navigation can be added without hiding any zone. Do not make the zones mutually exclusive tabs.
 
 ## Initial sample and source decision
-- Tractate: ברכות (Berakhot), page 2a (ב ע״א), first amud.
-- The prototype currently loads the opening Mishnah from **Mishnah Berakhot 1:1**, which appears at the beginning of Berakhot 2a.
-- Text edition: **Torat Emet 357**, listed by Sefaria as **Public Domain**. The reader requests this exact version from the Sefaria Texts v3 API and displays it only if the API response confirms the Public Domain licence.
-- Source page: https://www.sefaria.org/Mishnah_Berakhot.1.1?lang=he&with=About
-- API documentation: https://developers.sefaria.org/reference/get-v3-texts
-- Attribution: Torat Emet 357; Sefaria. The source and licence link are visible under the original text and the source is listed in NOTICE.
-- The full Bavli text is not yet connected. Sefaria's William Davidson Aramaic edition is listed as CC BY-NC; do not silently reuse it or derive project translations/slides from it under the project's default CC BY-NC-ND licence. Select a verified Public Domain edition or obtain a rights/licence decision first.
-- Russian translation and explanatory slide are original Niflaot drafts and are marked as unreviewed in the interface.
+- Tractate: ברכות (Berakhot), page 2a (ב ע״א), the complete first amud.
+- The reader loads the full page from **Berakhot 2a** through the Sefaria Texts v3 API.
+- Exact source version: **Wikisource Talmud Bavli**, the Vilna Shas text, sourced from Hebrew Wikisource. Sefaria identifies this version as **CC-BY-SA**; Hebrew Wikisource's copyright policy specifies **CC BY-SA 4.0** for contributor text.
+- The source text is not the William Davidson edition. The William Davidson Aramaic and English editions are marked CC BY-NC and are not used.
+- Attribution on the reader: contributors to Hebrew Wikisource; Sefaria digitization; Koren Publishers courtesy for the punctuation/segmentation where noted by Sefaria.
+- Source page: https://www.sefaria.org/Berakhot.2a?lang=he&with=About&vhe=hebrew%7CWikisource_Talmud_Bavli
+- Hebrew Wikisource source: https://he.wikisource.org/wiki/בבלי_ברכות
+- Licence: https://creativecommons.org/licenses/by-sa/4.0/
+- The Niflaot Russian translation and explanatory study slide for Gemara pages are licensed CC BY-SA 4.0 under the explicit, narrow exception in LICENSE. The exception applies only to Gemara-reader content, not the site's code, design, logo, illustrations, or other lessons.
+- The ancient Talmudic work itself is not claimed as a new copyrighted Niflaot work. The digital transcription/version and its attribution conditions are kept separate and visible.
+- Russian translation and explanation are original Niflaot drafts and must be reviewed by a teacher before publication.
 
 ## Admin-only requirement
 - Route: `#/admin/gemara`.
@@ -25,13 +28,14 @@ All zones use stable segment IDs. Selecting the segment in any zone highlights t
 - Do not commit access tokens, API keys, or credentials.
 
 ## Current implementation
-- Three synchronized zones are visible simultaneously on desktop: original, Russian translation, and explanation slide.
-- The active segment is highlighted in all three zones when selected in any of them.
+- Three synchronized zones are visible simultaneously on desktop: complete original amud, full Russian translation, and explanation slide.
+- The active unit is the complete amud; selecting any zone highlights the same unit in all three.
 - Mobile layout stacks the three zones vertically.
-- The current prototype has one segment (the opening Mishnah); multi-segment navigation, keyboard controls, and aligned scrolling remain to be implemented.
-- Text is requested from Sefaria at runtime; it is not copied into the repository. If the returned edition does not explicitly identify itself as Public Domain, the reader refuses to display it.
+- Text is requested from Sefaria at runtime; it is not copied into the repository.
+- The reader requests the exact "Wikisource Talmud Bavli" version and displays it only if the API confirms a CC BY-SA licence. Unknown or different licences are blocked.
+- The source attribution and CC BY-SA 4.0 link are shown next to the original.
 
-## Editorial structure per segment
+## Editorial structure per amud
 - `id`
 - `original`
 - `translationRu`
@@ -44,9 +48,10 @@ All zones use stable segment IDs. Selecting the segment in any zone highlights t
 
 ## Acceptance criteria
 - All three zones remain visible at once on desktop.
-- Selecting any segment in original, translation, or slide synchronizes the active segment in all zones.
-- Previous/next moves all zones together.
+- The entire amud is loaded, not only the opening Mishnah.
+- Selecting any zone highlights the same amud in all three.
 - On mobile, zones remain in a single scrollable page and retain synchronization.
 - The admin gate is enforced before the Gemara page and its data are loaded.
-- No Sugya.org translation or proprietary content is copied without explicit permission/licence verification.
-- Every source version is checked separately; an absent or unknown licence is not treated as permission to publish.
+- The exact source version and licence are verified before display.
+- No William Davidson, Steinsaltz translation, or proprietary commentary is copied.
+- Translation and explanation are marked draft until reviewed.
