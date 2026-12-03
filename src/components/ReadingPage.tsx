@@ -60,7 +60,7 @@ interface TextSection {
   chapter: number;
   verses: string[];
   firstVerse: number;
-  translations?: string[];
+  translations?: { de: string[]; uk: string[] };
   /** «Мои главы»: для кого читается глава */
   label?: string;
 }
@@ -601,7 +601,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
         {/* «☰ Разделы» (общее меню «Святого чтения») и «⚙ Настройки чтения» — сразу под верхней панелью, заголовки ниже (владелец, 26.11.2026) */}
         <div className="rd-corner no-print">
           <ReadingMenu onTehillim={(what) => { setMenuSection(what); setMenuOpen(true); }} />
-          <ReadingSettings view={view} setV={setV} audio={tracks.length > 0} onBoth={() => setTip(true)} layout />
+          <ReadingSettings view={view} setV={setV} audio={tracks.length > 0} onBoth={() => setTip(true)} layout={!rambanLetter} rambanTranslations={rambanLetter} />
         </div>
         <header className="tk-head">
           <p className="tk-kicker">
@@ -1001,7 +1001,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
                           ),
                         )}
                       </p>
-                      {section.translations?.[vi] && <p className="rd-v rd-translation" lang="en" dir="ltr" style={{ textAlign: 'left', direction: 'ltr', margin: '0.25em 0 1.1em', fontSize: '0.92em', lineHeight: 1.65 }}>{section.translations[vi]}</p>}
+                      {rambanLetter && view.glossLang !== 'none' && section.translations?.[view.glossLang]?.[vi] && <p className="rd-v rd-translation" lang={view.glossLang} dir="auto" style={{ textAlign: 'start', direction: 'auto', margin: '0.25em 0 1.1em', fontSize: '0.92em', lineHeight: 1.65 }}>{section.translations[view.glossLang][vi]}</p>}
                       </Fragment>
                     );
                   })}
