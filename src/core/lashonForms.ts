@@ -401,10 +401,10 @@ export function loadForms(): Promise<Raw | null> {
 const LANG_AT = { ru: 1, en: 2, de: 3 } as const;
 const VERSE_TR = { ru: 3, en: 4, de: 5 } as const;
 
-/** a verse of the forms data: words, translation, place; `codes` — the prefixes of each word ('' — none) */
+/** a verse of the forms data: words, translation, place; `codes` — the prefixes of each word ('' — none; `l?` — a look-alike, see `carriers`) */
 export interface PVerse extends Verse {
   codes: string[];
-  /** the endings of the words ('' — none) */
+  /** the endings of the words ('' — none; `1cs?` — a look-alike: the ending of a verb or a preposition) */
   sfx?: string[];
   /** the verb forms of the words ('' — none) */
   vb?: string[];
@@ -494,13 +494,34 @@ export function formUnits(data: Raw, locale: Locale): Unit[] {
   ];
 }
 
+/**
+ * Одно задание — одна тема (владелец, 03.12.2026: в «Найдите слово с приставкой ל» верным было לִי — «после ламеда должно быть
+ * целое слово, לִי — местоимение; задание не должно пересекаться с другими грамматическими темами»). `?` in the mark of a word of
+ * a verse — a look-alike: the word only looks like one of this step and belongs to another one (scripts/lashon-forms.py):
+ * prefixes — the last prefix has no whole word after it (לִי, בּוֹ — a preposition with an ending; לֵאמֹר — an infinitive);
+ * endings — the ending is not «мой, твой, его» of a noun (תּוֹצִיאֵנִי «выведешь меня», לִי «мне», אֹתוֹ).
+ * A verse with a Name of G-d is not in the data at all: a Name is not a tile of a game (as in the words line).
+ */
+const LOOKALIKE = '?';
+/** the prefixes of a word without the look-alike marks: `cl?` → `cl` */
+const plain = (codes: string) => codes.split(LOOKALIKE).join('');
+const carries = (codes: string, code: PrefixCode) => (code.length > 1 ? plain(codes).startsWith(code) : plain(codes).includes(code));
+/**
+ * the word only looks like one with this prefix: `?` stands after the letter that is the look-alike (לִי — `l?`; וְלוֹ — `cl?`:
+ * a look-alike of ל and of וּלְ, but a real ו; אָדוֹן «господин» is never an answer — every letter: וְלַאדֹנִי — `c?l?`)
+ */
+export const looksLikePrefix = (codes: string, code: PrefixCode) => carries(codes, code) && [...code].some((x) => codes.includes(x + LOOKALIKE));
 /** a word of a verse carries this prefix: one letter — anywhere in its prefixes (וּבְ has a ב), a pair — the prefixes begin with it */
-export const hasPrefix = (codes: string, code: PrefixCode) => (code.length > 1 ? codes.startsWith(code) : codes.includes(code));
-/** the words of a verse that carry the item's prefix or ending (indexes) */
+export const hasPrefix = (codes: string, code: PrefixCode) => carries(codes, code) && !looksLikePrefix(codes, code);
+/**
+ * the words of a verse that carry the item's prefix or ending (indexes). A verse with a look-alike of this item is not used for
+ * it at all: the look-alike is not a right answer, and calling it a wrong one could not be explained to the learner at this step
+ */
 export function carriers(v: PVerse, it: Item): number[] {
   const code = it.key.slice(3);
   const kind = formKind(it);
   const marks = kind === 'vb' ? v.vb ?? [] : kind === 'sf' ? v.sfx ?? [] : kind === 'pf' ? v.codes : v.mk?.[kind] ?? [];
+  if (kind === 'pf' ? marks.some((c) => looksLikePrefix(c, code as PrefixCode)) : kind === 'sf' && marks.includes(code + LOOKALIKE)) return [];
   const is = (c: string) =>
     kind === 'pf' ? hasPrefix(c, code as PrefixCode) : kind === 'pp' ? c.startsWith(`${code}-`) : kind === 'bn' || kind === 'bf' ? c.replace('!', '') === code : c === code;
   const right = marks.map((c, i) => (c && is(c) ? i : -1)).filter((i) => i >= 0);
