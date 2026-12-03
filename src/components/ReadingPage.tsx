@@ -105,12 +105,12 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
           ? weekdayPortion(weekDay)
           : mine
             ? myPsalms.flatMap(({ chapter: n, name }) => splitLong([{ chapter: n }]).map((p) => ({ ...p, label: name.trim() })))
-            : haazinu
+            : haazinu || rambanLetter
               ? []
               : splitLong([{ chapter: c }]),
     [daily, dailyDay, shortMonth, week, weekDay, mine, myPsalms, haazinu, c],
   );
-  const readingId: ReadingId = haazinu ? 'haazinu' : daily ? `day-${dailyDay}` : week ? `week-${weekDay}` : mine ? 'mine' : c;
+  const readingId: ReadingId = rambanLetter ? 'ramban-letter' : haazinu ? 'haazinu' : daily ? `day-${dailyDay}` : week ? `week-${weekDay}` : mine ? 'mine' : c;
   const tracks = useMemo(
     () => (haazinu ? [{ chapter: 32, src: 'reading/Audio/tora_53.mp3', markId: 'haazinu' }] : chapterAudioTracks(portions, readingId)),
     [haazinu, portions, readingId],
@@ -496,10 +496,10 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
   const [livings, setLivings] = useState<Map<number, Living>>(new Map());
   const [livingLoadError, setLivingLoadError] = useState(false);
   const [livingRetry, setLivingRetry] = useState(0);
-  const livingCoverageGap = !haazinu && view.living && portions.some((p) => !hasLiving(p.chapter));
+  const livingCoverageGap = !haazinu && !rambanLetter && view.living && portions.some((p) => !hasLiving(p.chapter));
   const livingChapters = useMemo(
-    () => (haazinu || !view.living ? '' : [...new Set(portions.map((p) => p.chapter))].filter(hasLiving).join(',')),
-    [haazinu, view.living, portions],
+    () => (haazinu || rambanLetter || !view.living ? '' : [...new Set(portions.map((p) => p.chapter))].filter(hasLiving).join(',')),
+    [haazinu, rambanLetter, view.living, portions],
   );
   useEffect(() => {
     let live = true;
