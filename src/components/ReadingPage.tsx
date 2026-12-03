@@ -60,6 +60,7 @@ interface TextSection {
   chapter: number;
   verses: string[];
   firstVerse: number;
+  translations?: string[];
   /** «Мои главы»: для кого читается глава */
   label?: string;
 }
@@ -460,7 +461,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
         if (!live) return;
         setSource({ title: data.sourceTitle, url: data.source });
         setDisplayHebrewTitle(data.titleHe ?? 'אִגֶּרֶת הָרַמְבָּ״ן');
-        setSections([{ chapter: 1, firstVerse: 1, verses: data.verses }]);
+        setSections([{ chapter: 1, firstVerse: 1, verses: data.verses, translations: data.translations }]);
       }).catch(() => live && setFailed(true));
     } else if (haazinu) {
       loadHaazinu()
@@ -618,7 +619,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
           )}
           {haazinu ? (
             <p className="ac-lead">{t('reading.haazinuLead')}</p>
-          ) : (
+          ) : !rambanLetter ? (
             <>
               {(['why', 'zriz', 'so'] as const).map((k, n) => (
                 <p key={k} id={n ? `rd-lead-${k}` : undefined} className={`ac-lead rd-lead${n ? ` rd-lead-more${leadOpen ? ' open' : ''}` : ''}`}>
@@ -640,7 +641,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
           )}
         </header>
 
-        {!haazinu && !mine && (
+        {!rambanLetter && !haazinu && !mine && (
           <>
           <div className="rd-bar no-print">
           {(
@@ -918,7 +919,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
               const verseOffset = sections.slice(0, si).reduce((sum, previous) => sum + previous.verses.length, 0);
               return (
                 <section key={`${si}-${section.chapter}-${section.firstVerse}`}>
-                  {(si === 0 || sections[si - 1].chapter !== section.chapter || section.firstVerse === 1) && (
+                  {!rambanLetter && (si === 0 || sections[si - 1].chapter !== section.chapter || section.firstVerse === 1) && (
                     <>
                       {mine && (
                         <p className="rd-for" dir="auto">
@@ -954,7 +955,8 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
                       />
                     );
                     return (
-                      <p key={globalVerse} className="rd-v">
+                      <React.Fragment key={globalVerse}>
+                      <p className="rd-v">
                         <span className="rd-vn" aria-hidden="true">
                           {trOn || glOn ? verseNo : hebrewNumber(verseNo).replace(/[׳״]/g, '')}
                         </span>{' '}
@@ -999,6 +1001,8 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
                           ),
                         )}
                       </p>
+                      {section.translations?.[vi] && <p className="rd-v rd-translation" lang="en" dir="ltr" style={{ textAlign: 'left', direction: 'ltr', margin: '0.25em 0 1.1em', fontSize: '0.92em', lineHeight: 1.65 }}>{section.translations[vi]}</p>}
+                      </React.Fragment>
                     );
                   })}
                 </section>
