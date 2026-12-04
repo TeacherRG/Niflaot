@@ -635,10 +635,10 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
           {haazinu && <p className="ac-lead">{t('reading.haazinuAbout')}</p>}
           {rambanLetter && <p className="ac-lead">{t('reading.rambanLetterLead')}</p>}
           {level === 'none' && (
+            <p className="rd-note">
               {t('reading.noLetters')} <a href="#/letters">{t('abc.title')}</a>
             </p>
           )}
-        </header>
 
         {!rambanLetter && !haazinu && !mine && (
           <>
