@@ -593,7 +593,7 @@ SOURCES = {
     **{f'bht-{c}-{v}-{k + 1}': bht_one(c, v, k) for c, v, k in [(41, 1, 0), (42, 7, 0), (42, 7, 1), (42, 11, 0), (42, 11, 2), (42, 11, 3)]},
 }
 
-# «Нифлаот Ребе» · Микец (`21-rebbe-miketz`): «Ликутей сихот», т. 25, Микец 2 — вопрос к Раши на «ва-Эль Шаддай йитен лахем рахамим»
+# «Нифлаот Ребе» · Микец (`21-rebbe-miketz`): «Ликутей сихот», т. 25, Микец 2 — вопрос к Раши на «וא-ל ש-די יתן לכם רחמים» (Берешит 43:14)
 SOURCES.update({
     'gen-43-12': ('Genesis', 43, 12, 14),
     'rashi-43-14': rashi(43, 14, 0),
@@ -612,7 +612,7 @@ SOURCES.update({
     'bereshit-rabbah-82-6': rabbah('Bereshit Rabbah', 'Берешит Раба', 'Bereshit Rabbah', 'Bereschit Rabba', 82, 6, BR_DE),
     'rambam-chanukah-3-1': rambam(MT_CHANUKAH, 'Законы Мегилы и Хануки', 'Laws of Megillah and Chanukah', 'Gesetze über Megilla und Chanukka',
                                   'Mishneh Torah, Scroll of Esther and Hanukkah', 3, 1),
-    'niddah-31a': ('Niddah', '31a', 16, 16),
+    'niddah-31a': ('Niddah', '31a', 14, 16),
 })
 
 # «Бааль ґа-Турим по дням» (src/core/turimDaily.ts): the verse of every Baal HaTurim comment, one verse each — `torah-<ch>-<v>`,

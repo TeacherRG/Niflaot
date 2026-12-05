@@ -13,47 +13,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Fetch only the new sources
-        run: python3 scripts/fetch-sources.py only rashi-43-14 rashi-42-2 gen-42-29 bereshit-rabbah-92-3 bereshit-rabbah-82-6 rambam-chanukah-3-1 niddah-31a
+        run: python3 scripts/fetch-sources.py only niddah-31a
       - name: Show what has to be checked by eye
         run: |
           python3 - <<'PY'
-          import json, re, urllib.request, urllib.parse, traceback
-          BASE = 'https://storage.googleapis.com/sefaria-export/json/'
-          def load(path):
-              return json.load(urllib.request.urlopen(BASE + urllib.parse.quote(path), timeout=180))
-          def part(title, fn):
-              print('\n########', title)
-              try: fn()
-              except Exception: traceback.print_exc()
-
-          M = 'Midrash/Aggadah/Midrash Rabbah/Bereshit Rabbah/'
-          def rabbah():
-              he = load(M + 'Hebrew/merged.json')
-              en = load(M + 'English/The Sefaria Midrash Rabbah, 2022.json')
-              plain = lambda s: re.sub('[\u0591-\u05C7]', '', re.sub(r'<[^>]+>', '', s))
-              for ch, txt_list in enumerate(he['text'], 1):
-                  for p, txt in enumerate(txt_list, 1):
-                      if 'הן הן המרכבה' in plain(txt):
-                          print(f'--- BR {ch}:{p} ({len(plain(txt))} chars) HE: {txt}')
-                          try: print(f'    EN: {en["text"][ch - 1][p - 1]}')
-                          except Exception as e: print(f'    EN: <{e!r}>')
-          part('BERESHIT RABBAH: the fathers are the chariot', rabbah)
-
-          def niddah():
-              F = 'Talmud/Bavli/Seder Tahorot/Niddah/'
-              for name in ('Hebrew/William Davidson Edition - Aramaic.json', 'English/William Davidson Edition - English.json', 'English/Talmud Bavli. German trans. by Lazarus Goldschmidt, 1929 [de].json'):
-                  d = load(F + name)
-                  for j in (14, 15, 16, 17):
-                      try: print(f'--- Niddah 31a [{j}] {name[:18]}: {d["text"][60][j]}')
-                      except Exception as e: print(f'--- Niddah 31a [{j}] {name[:18]}: <{e!r}>')
-          part('NIDDAH 31a', niddah)
-
-          def new_sources():
-              s = json.load(open('src/sources/sefaria.json', encoding='utf-8'))
-              for k in ['rashi-43-14', 'rashi-42-2', 'gen-42-29', 'bereshit-rabbah-92-3', 'bereshit-rabbah-82-6', 'rambam-chanukah-3-1', 'niddah-31a']:
-                  v = s.get(k) or {}
-                  print('===', k, json.dumps({x: v.get(x) for x in ('title', 'ref', 'url', 'he', 'en', 'ru', 'de', 'versions')}, ensure_ascii=False))
-          part('NEW SOURCES', new_sources)
+          import json
+          s = json.load(open('src/sources/sefaria.json', encoding='utf-8'))
+          v = s['niddah-31a']
+          print('===', json.dumps({x: v.get(x) for x in ('title', 'ref', 'url', 'he', 'en', 'ru', 'de')}, ensure_ascii=False, indent=1))
           PY
       - name: Commit
         run: |
