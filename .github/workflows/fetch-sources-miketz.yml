@@ -1,0 +1,105 @@
+# Временный: скачивает первоисточники урока «Нифлаот Ребе · Микец» из выгрузки Sefaria (из облачной среды Claude она закрыта)
+# и коммитит src/sources/sefaria.json в эту же ветку. Удалить вместе с PR.
+name: Fetch sources (Miketz)
+on:
+  push:
+    branches: [lesson-rebbe-miketz]
+    paths: ['scripts/fetch-sources.py', '.github/workflows/fetch-sources-miketz.yml']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch only the new sources
+        run: python3 scripts/fetch-sources.py only gen-43-12 rashi-43-14 gen-21-17 rashi-21-17 gen-28-3 gen-42-2 rashi-42-2 gen-42-21 gen-42-28 gen-42-36 gen-42-38 deut-15-18
+      - name: Show what has to be checked by eye
+        run: |
+          python3 - <<'PY'
+          import json, re, urllib.request, urllib.parse, traceback
+          BASE = 'https://storage.googleapis.com/sefaria-export/json/'
+          def load(path):
+              return json.load(urllib.request.urlopen(BASE + urllib.parse.quote(path), timeout=180))
+          def ls(prefix):
+              q = urllib.parse.urlencode({'prefix': 'json/' + prefix, 'delimiter': '/', 'fields': 'prefixes,items(name,size)'})
+              d = json.load(urllib.request.urlopen('https://storage.googleapis.com/storage/v1/b/sefaria-export/o?' + q, timeout=60))
+              for x in d.get('prefixes', []): print('  DIR ', x[5:])
+              for i in d.get('items', []): print('  FILE', i['name'][5:])
+          def part(title, fn):
+              print('\n########', title)
+              try: fn()
+              except Exception: traceback.print_exc()
+
+          R = 'Tanakh/Rishonim on Tanakh/Rashi/Torah/Rashi on Genesis/'
+          ED = "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934.json"
+          DE = 'Raschis Pentateuchkommentar, trans. Rabb. Dr. Selig Bamberger, Hamburg, 1922. Edited by Igor Itkin [de].json'
+          def rashi():
+              he, en, de = load(R + 'Hebrew/' + ED), load(R + 'English/' + ED), load(R + 'English/' + DE)
+              for ch, v in [(43, 14), (21, 17), (42, 2), (32, 9)]:
+                  for name, d in (('HE', he), ('EN', en), ('DE', de)):
+                      try: cs = d['text'][ch - 1][v - 1]
+                      except Exception as e: cs = [f'<{e!r}>']
+                      for i, c in enumerate(cs): print(f'--- Rashi {ch}:{v} [{i}] {name}: {c}')
+          part('RASHI', rashi)
+
+          M = 'Midrash/Aggadah/Midrash Rabbah/Bereshit Rabbah/'
+          def rabbah():
+              he = load(M + 'Hebrew/merged.json')
+              en = load(M + 'English/The Sefaria Midrash Rabbah, 2022.json')
+              de = load(M + 'English/Der Midrasch Bereschit Rabba. Zum ersten Male ins Deutsche übertragen von Dr. August Wünsche. Leipzig 1881 [de].json')
+              plain = lambda s: re.sub('[֑-ׇ]', '', re.sub(r'<[^>]+>', '', s))
+              for ch in (91, 92):
+                  for p, txt in enumerate(he['text'][ch - 1]):
+                      t = plain(txt)
+                      hit = ('שדי' in t and 'רחמים' in t) or 'בגליות' in t or 'בגלויות' in t or 'בגלות' in t
+                      print(f'--- BR {ch}:{p + 1} ({len(t)} chars){" *** HIT" if hit else ""}: {t[:160]}')
+                      if hit:
+                          print('    HE FULL:', txt)
+                          for name, d in (('EN', en), ('DE', de)):
+                              try: print(f'    {name} FULL:', d['text'][ch - 1][p])
+                              except Exception as e: print(f'    {name}: <{e!r}>')
+          part('BERESHIT RABBAH 91-92', rabbah)
+
+          part('LS Onkelos Genesis', lambda: (ls('Tanakh/Targum/Onkelos/Torah/Onkelos Genesis/'), ls('Tanakh/Targum/Onkelos/Torah/Onkelos Genesis/Hebrew/'), ls('Tanakh/Targum/Onkelos/Torah/Onkelos Genesis/English/')))
+          part('LS Onkelos', lambda: (ls('Tanakh/Targum/Onkelos/'), ls('Tanakh/Targum/Onkelos/Torah/')))
+
+          def rambam():
+              ls('Halakhah/Mishneh Torah/Sefer Zemanim/')
+              F = 'Halakhah/Mishneh Torah/Sefer Zemanim/Mishneh Torah, Scroll of Esther and Hanukkah/'
+              ls(F + 'Hebrew/'); ls(F + 'English/')
+              he = load(F + 'Hebrew/Torat Emet 363.json')
+              en = load(F + 'English/Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007.json')
+              for h in (0, 1, 2):
+                  print(f'--- Megillah vChanukah 3:{h + 1} HE: {he["text"][2][h]}')
+                  print(f'--- Megillah vChanukah 3:{h + 1} EN: {en["text"][2][h]}')
+          part('RAMBAM CHANUKAH 3', rambam)
+
+          def niddah():
+              F = 'Talmud/Bavli/Seder Tahorot/Niddah/'
+              ls(F + 'Hebrew/'); ls(F + 'English/')
+              he = load(F + 'Hebrew/merged.json')
+              plain = lambda s: re.sub('[֑-ׇ]', '', re.sub(r'<[^>]+>', '', s))
+              for i, daf in enumerate(he['text']):
+                  for j, seg in enumerate(daf):
+                      if 'בעל הנס' in plain(seg): print(f'--- Niddah daf index {i} (={i // 2 + 1}{"ab"[i % 2]}) seg {j}: {seg}')
+          part('NIDDAH baal hanes', niddah)
+
+          def tehillim():
+              he = load('Tanakh/Writings/Psalms/Hebrew/Tanach with Text Only.json')
+              print('--- Ps 136:4:', he['text'][135][3])
+              print('--- Ps 72:18:', he['text'][71][17])
+          part('TEHILLIM', tehillim)
+
+          def new_sources():
+              s = json.load(open('src/sources/sefaria.json', encoding='utf-8'))
+              for k in ['gen-43-12', 'rashi-43-14', 'gen-21-17', 'rashi-21-17', 'gen-28-3', 'gen-42-2', 'rashi-42-2', 'gen-42-21', 'gen-42-28', 'gen-42-36', 'gen-42-38', 'deut-15-18']:
+                  print('===', k, json.dumps(s.get(k), ensure_ascii=False))
+          part('NEW SOURCES', new_sources)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add src/sources/sefaria.json
+          git diff --cached --quiet || git commit -m "Fetch Miketz Rebbe sources from Sefaria"
+          git push
