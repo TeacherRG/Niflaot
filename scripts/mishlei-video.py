@@ -29,6 +29,9 @@ GEMINI = os.environ.get('GEMINI_BASE', 'https://generativelanguage.googleapis.co
 TTS_MODELS = ['gemini-3.8-flash-tts', 'gemini-3.1-flash-tts-preview', 'gemini-3.8-flash-lite-tts']  # как в tts.ts
 TEXT_MODELS = os.environ.get('GEMINI_TEXT_MODELS', 'gemini-3.8-flash,gemini-2.5-flash').split(',')
 VOICE = os.environ.get('TTS_VOICE', 'Charon')
+# язык перевода называем в запросе сами (как assistant/src/tts.ts): модель угадывает язык по тексту, и русский
+# «Слушать» прочла по-украински (05.12.2026); иврит оставлен модели, как было
+LANG_CODE = {'ru': 'ru-RU', 'en': 'en-US', 'de': 'de-DE'}
 
 # пергамент Нифлаот (цвета — как в промо: тхелет и золото)
 INK, GOLD, TCHELET, DIM = (40, 32, 22), (164, 124, 47), (43, 79, 149), (150, 135, 110)
@@ -162,13 +165,28 @@ def translation(ref, lang, verses, cache):
 
 # ---------- голос ----------
 
-def speak(text, out_wav):
-    """Gemini TTS → WAV 24 кГц моно; True — получилось"""
+def tts_request(model, text, code):
+    speech = {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': VOICE}}}
+    if code: speech['languageCode'] = code
+    return gemini(model, {'contents': [{'parts': [{'text': text}]}],
+                          'generationConfig': {'responseModalities': ['AUDIO'], 'speechConfig': speech}})
+
+
+def speak(text, out_wav, lang=None):
+    """Gemini TTS → WAV 24 кГц моно; True — получилось. lang — язык текста (ru / en / de): он называется в запросе;
+    без lang (иврит) модель определяет язык сама"""
+    code = LANG_CODE.get(lang)
+    # «ґ» (ה) — буква украинского алфавита: по-русски голосу она «г»
+    if lang == 'ru': text = text.replace('ґ', 'г').replace('Ґ', 'Г')
     for model in TTS_MODELS:
         try:
-            r = gemini(model, {'contents': [{'parts': [{'text': text}]}],
-                               'generationConfig': {'responseModalities': ['AUDIO'],
-                                                    'speechConfig': {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': VOICE}}}}})
+            try:
+                r = tts_request(model, text, code)
+            except RuntimeError as e:
+                # модель не приняла код языка — ещё раз без него: видео не должно остаться без голоса
+                if not code or f'{model}: 400 ' not in str(e): raise
+                print('  tts', e)
+                r = tts_request(model, text, None)
             part = r['candidates'][0]['content']['parts'][0]['inlineData']
             raw = base64.b64decode(part['data'])
             if raw[:4] == b'RIFF':  # модели 3.8 отдают WAV, старые — PCM 16 бит
@@ -357,9 +375,12 @@ def make(refs, lang, verses, cache, out_dir, tts):
     items = []
     for i, ref in enumerate(refs):
         words = he_words(verses[ref]['he'])
-        tr = names_written(translation(ref, lang, verses, cache), lang)
+        raw = translation(ref, lang, verses, cache)
+        tr = names_written(raw, lang)
+        # перевода нет — показан и звучит английский
+        tr_lang = 'en' if raw is verses[ref]['en'] else lang
         he_wav, tr_wav = os.path.join(work, f'{i}-he.wav'), os.path.join(work, f'{i}-tr.wav')
-        voiced = tts == 'gemini' and speak(spoken_he(' '.join(words)), he_wav) and speak(names_spoken(tr), tr_wav)
+        voiced = tts == 'gemini' and speak(spoken_he(' '.join(words)), he_wav) and speak(names_spoken(tr), tr_wav, tr_lang)
         if tts == 'gemini' and not voiced:
             sys.exit(f'нет голоса для {ref[0]}:{ref[1]} — видео без голоса не выпускаю')
         d_he = wav_len(he_wav) if voiced else max(3.5, .55 * len(words))

@@ -29,8 +29,10 @@ export function loadNarration(lang: string, slug: string): Promise<Narration | n
 /**
  * `?c=` — the version of the sound, not of the text: the browser keeps a part a year (immutable), so a part with softened
  * dropout edges (02.12.2026) needs a new address to reach a listener who already heard the clicking one. The worker ignores it.
+ * 3 (05.12.2026): a part recorded on 02–05.12.2026 could be read as Ukrainian (the worker now names the language and
+ * records the Russian ones anew — assistant/src/tts.ts, `VERSION_OF`); who heard such a part gets the new recording, not the kept one.
  */
-const SOUND = 2;
+const SOUND = 3;
 export const partUrl = (lang: string, slug: string, h: string) => `${ASSISTANT_URL.replace(/\/$/, '')}/tts/${lang}/${slug}/${h}.wav?c=${SOUND}`;
 
 /** why a part did not come: `quota` — Gemini's daily limit (at = when it resets), `busy` — a minute's wait was not enough */
