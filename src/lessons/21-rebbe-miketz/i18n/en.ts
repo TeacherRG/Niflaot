@@ -67,7 +67,7 @@ const en: LessonText = {
         },
         {
           h: 'The Maharshal — and why his explanation does not fit',
-          b: `<p>The Maharshal understands Rashi differently. Yaakov is saying: everything that must be done by natural means to appease Egypt’s ruler has been done by the gift. And if that is not enough, the cause is not the ruler’s anger but Divine providence, so only prayer is needed. Then “you lack nothing but prayer” means the opposite: not that only prayer remains, but that nothing else is needed at all.</p><p>But this does not suit Rashi’s wording: had he meant this, he would not have written “<i>now</i>.” The word “now” clearly connects his words to what Yaakov had already said: after all of that, only prayer remains — as most commentators explain.<sup data-src="rashi-43-14"></sup></p>`,
+          b: `<p>The Maharshal understands Rashi differently. Yaakov is saying: everything that must be done by natural means to appease Egypt’s ruler has been done by the gift. And if that is not enough, the cause is not the ruler’s free choice but Divine providence, so only prayer is needed. Then “you lack nothing but prayer” means the opposite: not that only prayer remains, but that nothing else is needed at all.</p><p>But this does not suit Rashi’s wording: had he meant this, he would not have written “<i>now</i>.” The word “now” clearly connects his words to what Yaakov had already said: after all of that, only prayer remains — as most commentators explain.<sup data-src="rashi-43-14"></sup></p>`,
         },
       ],
       reflection: 'What do I do “for real,” remembering prayer only at the very end?',
