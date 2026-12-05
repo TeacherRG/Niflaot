@@ -131,6 +131,7 @@ MT_KINGS = 'Sefer Shoftim/Mishneh Torah, Kings and Wars/'
 MT_KINGS_DE = 'Jad Haghasakkah, trans. by L. Mandelstamm. St. Petersburg, 1851. Corrected and edited by Igor Itkin - German [de].json'
 MT_YESODEI = 'Sefer Madda/Mishneh Torah, Foundations of the Torah/'
 MT_VESSELS = 'Sefer Avodah/Mishneh Torah, Vessels of the Sanctuary and Those Who Serve Therein/'
+MT_CHANUKAH = 'Sefer Zemanim/Mishneh Torah, Scroll of Esther and Hanukkah/'
 def kings(h):
     return rambam(MT_KINGS, 'Законы царей', 'Laws of Kings', 'Gesetze der Könige', 'Mishneh Torah, Kings and Wars', 1, h, MT_KINGS_DE)
 def vessels(h):
@@ -606,6 +607,12 @@ SOURCES.update({
     'gen-42-36': ('Genesis', 42, 36, 36),
     'gen-42-38': ('Genesis', 42, 38, 38),
     'deut-15-18': ('Deuteronomy', 15, 18, 18),
+    'gen-42-29': ('Genesis', 42, 29, 34),
+    'bereshit-rabbah-92-3': rabbah('Bereshit Rabbah', 'Берешит Раба', 'Bereshit Rabbah', 'Bereschit Rabba', 92, 3, BR_DE),
+    'bereshit-rabbah-82-6': rabbah('Bereshit Rabbah', 'Берешит Раба', 'Bereshit Rabbah', 'Bereschit Rabba', 82, 6, BR_DE),
+    'rambam-chanukah-3-1': rambam(MT_CHANUKAH, 'Законы Мегилы и Хануки', 'Laws of Megillah and Chanukah', 'Gesetze über Megilla und Chanukka',
+                                  'Mishneh Torah, Scroll of Esther and Hanukkah', 3, 1),
+    'niddah-31a': ('Niddah', '31a', 16, 16),
 })
 
 # «Бааль ґа-Турим по дням» (src/core/turimDaily.ts): the verse of every Baal HaTurim comment, one verse each — `torah-<ch>-<v>`,
@@ -653,6 +660,11 @@ CUTS = {
 # Chapter headings of an English edition that sit inside the quoted paragraph (Friedlander's PdRE 33) are cut
 EN_CUTS = {
     'pdre-33': ['<b>ELISHA AND THE SHUNAMMITE WOMAN </b> '],
+}
+
+# Misprints of an English edition (brackets that changed places next to a Hebrew word): [as printed, corrected]
+EN_FIXES = {
+    'rashi-42-2': [('(רד״ו (210 (Genesis Rabbah 91:2)', 'רד״ו (210) (Genesis Rabbah 91:2)')],
 }
 
 KIND = {
@@ -756,6 +768,7 @@ def clean(s, lang, names=True):
         s = re.sub(r'\bБож(ий|ья|ье|ьи|ьего|ьей|ьему|ьим|ьих|ественн\w*)\b', lambda m: 'Б-ж' + m.group(1), s)
     if lang == 'en':
         s = re.sub(r'\bGod\b', 'G-d', s)
+        s = re.sub(r'\bGOD\b', 'G-D', s)
         s = re.sub(r'\b(LORD|Lord)\b', 'L-rd', s)
     if lang == 'de':
         s = re.sub(r'\bGott(es|e)?\b', lambda m: 'G-tt' + (m.group(1) or ''), s)
@@ -923,6 +936,9 @@ if __name__ == '__main__':
         for cut in EN_CUTS.get(sid, []):
             assert sum(cut in e for e in out[sid]['en']) == 1, f'{sid}: English cut {cut} not found'
             out[sid]['en'] = [e.replace(cut, '') for e in out[sid]['en']]
+        for wrong, right in EN_FIXES.get(sid, []):
+            assert sum(wrong in e for e in out[sid]['en']) == 1, f'{sid}: English misprint {wrong} not found'
+            out[sid]['en'] = [e.replace(wrong, right) for e in out[sid]['en']]
         for cut, rest in CUTS.get(sid, []):
             assert sum(cut in h for h in out[sid]['he']) == 1, f'{sid}: cut {cut} not found'
             out[sid]['he'] = [h.replace(cut, rest) for h in out[sid]['he']]
