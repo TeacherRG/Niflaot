@@ -7,20 +7,20 @@ const de: LessonText = {
       'Jaakow schickt seine Söhne nach Ägypten, und Raschi erklärt seine Worte: „<i>Jetzt fehlt euch nichts mehr außer dem Gebet</i>.“ Ist das Gebet nicht die Hauptsache?',
     author: 'nach einer Rede des Lubawitscher Rebben · Likkutej Sichot, Bd. 25, Mikez 2',
     intro:
-      'Der Abschnitt Mikez wird immer in den Tagen von Chanukka gelesen. Jaakow lässt seine Söhne zum Herrscher von Ägypten ziehen und sagt ihnen, sie sollen ein Geschenk, doppeltes Geld und Binjamin mitnehmen — und fügt dann Worte hinzu, die Raschi so erklärt, als wäre das Gebet nur noch das Letzte, was übrig bleibt. Geh dem mit dem Rebben nach: Warum heißt das Gebet „das, was noch fehlt“? Warum spricht Jaakow nicht in der Sprache des Gebets, sondern in der Sprache des Segens? Und warum betet er selbst und nicht die Söhne?',
+      'Der Abschnitt Mikez wird fast immer in den Tagen von Chanukka gelesen. Jaakow lässt seine Söhne zum Herrscher von Ägypten ziehen und sagt ihnen, sie sollen ein Geschenk, doppeltes Geld und Binjamin mitnehmen — und fügt dann Worte hinzu, die Raschi so erklärt, als wäre das Gebet nur noch das Letzte, was übrig bleibt. Ermittle zusammen mit dem Rebben: Warum heißt das Gebet „das, was noch fehlt“? Warum spricht Jaakow nicht in der Sprache des Gebets, sondern in der Sprache des Segens? Und warum betet er selbst und nicht die Söhne?',
   },
   summary:
-    'Jaakow sagt den Söhnen, sie sollen ein Geschenk, doppeltes Geld und Binjamin mitnehmen, und schließt: „Und G-tt, der Allmächtige, gebe euch Erbarmen vor dem Mann.“ Raschi erklärt: „Jetzt fehlt euch nichts mehr außer dem Gebet — ich bete für euch.“ Aber das Gebet ist die Hauptsache und nicht das, was „übrig bleibt“; und warum steht es in der Sprache des Segens? Der Rebbe antwortet: Die Söhne sahen darin kein Unglück, sondern etwas ganz Natürliches (den wahren Grund konnten sie dem Vater nicht sagen). Jaakow sagt ihnen: „Wenn es so ist — tut das Natürliche; aber auch nach eurer Sicht fehlt nur das Gebet.“ Er betet selbst, weil ihr Gebet ohne das Gefühl der Not nicht „schön“ wäre. Die Lehre fürs Leben: in jeder Lage beten — auch wenn „nichts fehlt“; dann erweist sich das Natürliche als ein in der Natur verborgenes Wunder.',
+    'Jaakow sagt den Söhnen, sie sollen ein Geschenk, doppeltes Geld und Binjamin mitnehmen, und schließt: „Und G-tt, der Allmächtige, gebe euch Erbarmen vor dem Mann.“ Raschi erklärt: „Jetzt fehlt euch nichts mehr außer dem Gebet — ich bete für euch.“ Aber das Gebet ist die Hauptsache und nicht das, was „übrig bleibt“; und warum steht es in der Sprache des Segens? Der Rebbe antwortet: Dem Vater schilderten die Söhne das Geschehene nicht als Unglück, sondern als etwas ganz Natürliches (von ihrer Schuld konnten sie ihm nichts sagen). Jaakow sagt ihnen: „Wenn es so ist — tut das Natürliche; aber auch nach eurer Sicht fehlt euch noch das Gebet.“ Er betet selbst: Ihr Gebet wäre ohne das Gefühl der Not nicht das Gebet, das „zuerst angenommen wird“. Die Lehre fürs Leben: in jeder Lage beten — auch wenn es scheint, dass nichts fehlt; dann zeigt sich auch im Natürlichen ein Wunder.',
   glossary: {},
   riddles: [
     {
       title: 'Eine Frage an Raschi',
-      cond: `<p>Jaakow willigt endlich ein, seine Söhne zusammen mit Binjamin nach Ägypten zu schicken. Er sagt ihnen, sie sollen ein Geschenk, doppeltes Geld und ihren Bruder mitnehmen, und schließt mit den Worten:</p><p class="verse" dir="rtl" lang="he">וא-ל ש-די יתן לכם רחמים לפני האיש ושלח לכם את אחיכם אחר ואת בנימין ואני כאשר שכלתי שכלתי</p><p>„Und G-tt, der Allmächtige (El Scha-ddai), gebe euch Erbarmen vor dem Mann, dass er euch euren anderen Bruder und Binjamin freilässt. Und ich — wenn ich Kinder verlieren muss, dann verliere ich sie.“<sup data-src="gen-43-12"></sup></p><p>Raschi erklärt den Anfang dieses Verses so, dass sich jedem Leser eine Frage stellt.<sup data-src="rashi-43-14"></sup> Welche?</p>`,
+      cond: `<p>Jaakow willigt endlich ein, seine Söhne zusammen mit Binjamin nach Ägypten zu schicken. Er sagt ihnen, sie sollen ein Geschenk, doppeltes Geld und ihren Bruder mitnehmen, und schließt mit den Worten:</p><p class="verse" dir="rtl" lang="he">וא-ל ש-די יתן לכם רחמים לפני האיש ושלח לכם את אחיכם אחר ואת בנימין ואני כאשר שכלתי שכלתי</p><p>„Und G-tt, der Allmächtige, gebe euch Erbarmen vor dem Mann, dass er euch euren anderen Bruder und Binjamin freilässt. Und ich — wenn ich Kinder verlieren muss, dann verliere ich sie.“<sup data-src="gen-43-12"></sup></p><p>Raschi erklärt den Anfang dieses Verses so, dass sich jedem Leser eine Frage stellt.<sup data-src="rashi-43-14"></sup> Welche?</p>`,
       steps: [
         {
           q: 'Wer sagt: „Und G-tt, der Allmächtige, gebe euch Erbarmen“?',
           hint: 'Diese Worte fallen, als die Söhne nach Ägypten aufbrechen.',
-          opts: ['„Jaakow zu seinen Söhnen“', '„Josef zu seinen Brüdern“', '„Jehuda zu Jaakow“', '„Ruben zu Jaakow“'],
+          opts: ['„Jaakow zu seinen Söhnen“', '„Josef zu seinen Brüdern“', '„Jehuda zu Jaakow“', '„Reuwen zu Jaakow“'],
         },
         {
           q: 'Was sollen die Söhne außer Binjamin mitnehmen?',
@@ -59,15 +59,15 @@ const de: LessonText = {
         },
         {
           h: 'Raschis Worte',
-          b: `<p>Raschi hält bei den Worten „Und G-tt, der Allmächtige“ inne. Er erklärt: „Jetzt fehlt euch nichts mehr außer dem Gebet — ich bete für euch.“ Erst danach erklärt er weiter, was „Allmächtiger“ bedeutet — G-tt, der genug Macht hat, Erbarmen zu schenken.<sup data-src="rashi-43-14"></sup></p><p>Raschis Hauptgedanke also: „Jetzt“ — nach allen Vorbereitungen — bleibt nur das Gebet, und Jaakow betet für seine Söhne.</p>`,
+          b: `<p>Raschi hält bei den Worten „Und G-tt, der Allmächtige“ inne. Er erklärt: „Jetzt fehlt euch nichts mehr außer dem Gebet — ich bete für euch.“ Erst danach erklärt er den Namen selbst: „der Allmächtige“ — Der genug Erbarmen hat und genug Macht, es zu schenken.<sup data-src="rashi-43-14"></sup></p><p>Raschis Hauptgedanke also: „Jetzt“ — nach allen Vorbereitungen — bleibt nur das Gebet, und Jaakow betet für seine Söhne.</p>`,
         },
         {
           h: 'Was hier schwer zu verstehen ist',
-          b: `<p>Erstens: Das Gebet ist kein „Rest“. Es ist die Hauptsache. Schon von Jaakow selbst sehen wir: Vor der Begegnung mit Esaw betet er zuerst — „Rette mich aus der Hand meines Bruders“ — und erst danach tut er auch das Natürliche und bereitet ein Geschenk vor.<sup data-src="gen-32-12"></sup> Wie kann man sagen „außer dem Gebet“, als sei es die letzte Kleinigkeit?</p><p>Zweitens: Warum spricht Jaakow so, als wäre das Gebet nur ein Zusatz, etwas Nebensächliches, das kommt, nachdem für alle Hauptsachen (das Geschenk und das Übrige) schon gesorgt ist?</p>`,
+          b: `<p>Erstens: Das Gebet ist kein „Rest“, es ist die Hauptsache. Das sehen wir bei Jaakow selbst: Vor der Begegnung mit Esaw betet er zuerst — „Rette mich aus der Hand meines Bruders“ — und schickt erst danach ein Geschenk.<sup data-src="gen-32-12"></sup> Wie kann Raschi sagen „außer dem Gebet“, als sei es die letzte Kleinigkeit, an die man denkt, wenn alles andere getan ist?</p><p>Zweitens: „Und G-tt, der Allmächtige, gebe euch Erbarmen“ — so segnet man, so betet man nicht. Im Gebet wendet sich der Mensch an G-tt: „Rette mich.“ Hier aber wendet sich Jaakow an seine Söhne. Warum nennt Raschi seine Worte dann ein Gebet? Darum geht es im nächsten Rätsel.</p>`,
         },
         {
           h: 'Der Maharschal — und warum seine Erklärung nicht passt',
-          b: `<p>Der Maharschal versteht Raschi anders. Jaakow sagt gleichsam: Alles, was auf natürlichem Weg zu tun ist, um den Herrscher Ägyptens zu besänftigen, ist mit dem Geschenk getan. Und wenn das nicht reicht, liegt der Grund nicht im Zorn des Herrschers, sondern in der göttlichen Vorsehung, und deshalb ist nur Gebet nötig. Dann heißt „es fehlt nichts außer dem Gebet“ das Gegenteil: nicht, dass nur noch das Gebet bleibt, sondern dass überhaupt nichts anderes nötig ist.</p><p>Doch diese Erklärung passt nicht zu Raschis Wortlaut: Hätte er das gemeint, hätte er nicht „<i>jetzt</i>“ geschrieben. Das Wort „jetzt“ verbindet seine Worte klar mit dem, was Jaakow schon gesagt hat: Nach all dem bleibt nur das Gebet — so erklären es die meisten Kommentatoren.<sup data-src="rashi-43-14"></sup></p>`,
+          b: `<p>Der Maharschal versteht Raschi anders. Jaakow sagt gleichsam: Alles, was auf natürlichem Weg zu tun ist, um den Herrscher Ägyptens zu besänftigen, ist mit dem Geschenk getan. Und wenn das nicht reicht, liegt der Grund nicht im Zorn des Herrschers, sondern in der g-ttlichen Vorsehung, und deshalb ist nur Gebet nötig. Dann heißt „es fehlt nichts außer dem Gebet“ das Gegenteil: nicht, dass nur noch das Gebet bleibt, sondern dass überhaupt nichts anderes nötig ist.</p><p>Doch diese Erklärung passt nicht zu Raschis Wortlaut: Hätte er das gemeint, hätte er nicht „<i>jetzt</i>“ geschrieben. Das Wort „jetzt“ verbindet seine Worte klar mit dem, was Jaakow schon gesagt hat: Nach all dem bleibt nur das Gebet — so erklären es die meisten Kommentatoren.<sup data-src="rashi-43-14"></sup></p>`,
         },
       ],
       reflection: 'Was tue ich „richtig“ und denke ans Gebet erst ganz am Ende?',
@@ -85,7 +85,7 @@ const de: LessonText = {
     },
     {
       title: 'Gebet oder Segen?',
-      cond: `<p>In der Tora begegnen uns zwei „Sprachen“, wenn man bittet, dass der Ewige hilft: die Sprache des Gebets und die Sprache des Segens. Sie unterscheiden sich nicht nur in den Worten, sondern auch darin, wann man sie spricht. Warum also spricht Jaakow, als er seine Söhne losschickt, wie jemand, der segnet?</p><p class="verse" dir="rtl" lang="he">וא-ל ש-די יתן לכם רחמים</p><p>„Und G-tt, der Allmächtige, gebe euch Erbarmen.“</p>`,
+      cond: `<p>Die Tora kennt zwei „Sprachen“, in denen man G-tt um Hilfe bittet: die Sprache des Gebets und die Sprache des Segens. Sie unterscheiden sich in den Worten und darin, wann man sie spricht. Raschi nennt Jaakows Worte ein Gebet. Aber hör, wie sie klingen:</p><p class="verse" dir="rtl" lang="he">וא-ל ש-די יתן לכם רחמים</p><p>„Und G-tt, der Allmächtige, gebe euch Erbarmen.“<sup data-src="gen-43-12"></sup> Betet man so — oder segnet man so?</p>`,
       steps: [
         {
           q: 'In welcher Lage betet ein Mensch nach der Tora?',
@@ -108,19 +108,19 @@ const de: LessonText = {
           opts: ['„ein Mehr an Gutem zu einer guten Lage“', '„Rettung aus Gefahr“', '„eine Bitte nur an G-tt“', '„eine Strafe“'],
         },
         {
-          q: 'Welcher Name klingt in Jizchaks Segen an Jaakow: „…wird dich segnen“?',
-          hint: 'Im Gebet steht öfter „der Ewige“ oder „G-tt“.',
-          opts: ['„El Scha-ddai“', '„Elokim“', '„Adni“', '„Zewaot“'],
+          q: 'Zu wem sagte Jizchak: „Und G-tt, der Allmächtige, segne dich“?',
+          hint: 'Er schickte seinen Sohn in Lawans Haus.',
+          opts: ['„zu Jaakow“', '„zu Esaw“', '„zu Awraham“', '„zu Lawan“'],
         },
         {
           q: 'In welcher Sprache spricht Jaakow also zu seinen Söhnen?',
-          hint: 'Derselbe Name wie in Jizchaks Segen.',
+          hint: 'Dieselben Anfangsworte wie in Jizchaks Segen.',
           opts: ['„in der Sprache des Segens“', '„in der Sprache des Gebets“', '„in der Sprache der Prophetie“', '„in der Sprache eines Testaments“'],
         },
       ],
       reveal: {
-        h: 'Derselbe Vers — in der Sprache des Segens',
-        p: 'Wenn die Tora von einer Bitte an G-tt in der Not erzählt — etwa Jaakow vor Esaw oder Jizchak und Riwka in der Kinderlosigkeit —, ist es ein Gebet. Wenn sie von einem Mehr zum Guten erzählt — Awraham, Jizchak, Jaakow —, ist es ein Segen. Jaakow aber spricht, als er die Söhne in echte Gefahr schickt, wie ein Segnender: „El Scha-ddai wird euch geben.“ Raschi erklärt: Jaakows Gebet selbst ist im Vers nicht aufgeschrieben; aufgeschrieben ist nur sein Inhalt. Warum — das nächste Rätsel.',
+        h: 'Dieselben Worte wie in einem Segen',
+        p: 'Wenn die Tora von einer Bitte an G-tt in der Not erzählt — Jaakow vor Esaw oder Jizchak und Riwka, die keine Kinder hatten —, ist es ein Gebet. Wenn sie von einem Mehr zum Guten erzählt — bei Awraham, Jizchak, Jaakow —, ist es ein Segen. Jaakow aber spricht, als er die Söhne der Gefahr entgegenschickt, wie ein Segnender — mit denselben Worten, mit denen Jizchak ihn selbst gesegnet hat: „Und G-tt, der Allmächtige…“ Und Raschi sagt, es sei ein Gebet: „Ich bete für euch.“ Der Rebbe erklärt: Im Vers stehen nicht die Worte des Gebets selbst, sondern das, was Jaakow seinen Söhnen darüber sagte. Aber warum sagte er es in der Sprache des Segens? Die Antwort steht im nächsten Rätsel.',
       },
       lessons: [
         {
@@ -132,30 +132,30 @@ const de: LessonText = {
           b: `<p>Ein Segen ist etwas ganz anderes: Er fügt dem Guten hinzu. Zu Awraham heißt es: „Und ich werde dich segnen.“<sup data-src="gen-12-2"></sup> Jizchak „säte in jenem Land und erntete in jenem Jahr hundertfach, und der Ewige segnete ihn“ — der Segen zeigte sich im Überfluss.<sup data-src="gen-26-12"></sup></p><p>Ein Segen wird zu dem gesprochen, der gesegnet wird: „Und er gebe dir…“ — ein Mensch wendet sich an einen anderen, nicht an G-tt.</p>`,
         },
         {
-          h: 'Namen im Gebet und im Segen',
-          b: `<p>Noch ein Unterschied. Im Gebet sagt man meist „der Ewige“ oder „G-tt“. Im Segen finden wir „El Scha-ddai“: Jizchak sagt zu Jaakow: „Und G-tt, der Allmächtige (El Scha-ddai), wird dich segnen.“<sup data-src="gen-28-3"></sup></p><p>Jaakows Worte an die Söhne — „Und G-tt, der Allmächtige, gebe euch Erbarmen“ — klingen also wie ein Segen. Aber die Lage ist doch kein frohes Mehr, sondern Not!</p>`,
+          h: 'Dieselben Worte wie bei Jizchak',
+          b: `<p>Es gibt noch ein Merkmal. Als Jizchak Jaakow in Lawans Haus schickte, segnete er ihn: „Und G-tt, der Allmächtige, segne dich“ — <span class="he">וא-ל ש-די יברך אתך</span>.<sup data-src="gen-28-3"></sup> Jaakows Worte an seine Söhne beginnen genauso — <span class="he">וא-ל ש-די יתן לכם רחמים</span> — und richten sich wie ein Segen an einen Menschen, nicht an G-tt.</p><p>Jaakows Worte klingen also wie ein Segen. Aber die Lage ist doch kein frohes Mehr, sondern Not!</p>`,
         },
         {
           h: 'Aber hier — Not',
-          b: `<p>Jaakow ist in Not. Als die Söhne ohne Schimon aus Ägypten zurückkamen, sagte er: „Ihr habt mich der Kinder beraubt: Josef ist nicht mehr, Schimon ist nicht mehr, und nun wollt ihr Binjamin nehmen.“<sup data-src="gen-42-36"></sup> Und als Ruben anbot, Binjamin mitzunehmen, antwortete Jaakow: „Mein Sohn soll nicht mit euch hinabziehen… wenn ihm auf dem Weg ein Unglück zustößt…“<sup data-src="gen-42-38"></sup></p><p>Wenn es so ist, wäre das Natürlichste zu sagen: „Betet!“ oder „Ich bete.“ Warum stehen Jaakows Worte in der Sprache des Segens? Raschi antwortet: „Ich bete für euch“ — das ist der Inhalt, nicht die Worte, die Jaakow sprach.</p>`,
+          b: `<p>Jaakow ist in Not. Als die Söhne ohne Schimon aus Ägypten zurückkamen, sagte er: „Ihr habt mich der Kinder beraubt: Josef ist nicht mehr, Schimon ist nicht mehr, und nun wollt ihr Binjamin nehmen.“<sup data-src="gen-42-36"></sup> Und als Reuwen anbot, Binjamin in seine Obhut zu nehmen, antwortete Jaakow: „Mein Sohn soll nicht mit euch hinabziehen… wenn ihm auf dem Weg ein Unglück zustößt…“<sup data-src="gen-42-38"></sup></p><p>Wenn es so ist, wäre es natürlicher zu beten — wie vor der Begegnung mit Esaw. Doch Jaakow spricht zu seinen Söhnen in der Sprache des Segens, und erst Raschi fügt hinzu: „Ich bete für euch.“ Der Rebbe erklärt: Im Vers stehen nicht die Worte des Gebets, sondern das, was Jaakow seinen Söhnen darüber sagte. Aber warum sagte er es gerade so?</p>`,
         },
       ],
       reflection: 'Wann bitte ich um Hilfe, und wann wünsche ich einem anderen Gutes? Ist das dasselbe?',
       takeaways: [
         'Gebet — in Not und Bedürftigkeit (Jaakow vor Esaw, Jizchak und Riwka).',
-        'Segen — ein Mehr zum Guten (Awraham, Jizchak); „El Scha-ddai“ klingt im Segen.',
+        'Segen — ein Mehr zum Guten (Awraham, Jizchak); er richtet sich an einen Menschen: „Und G-tt, der Allmächtige, segne dich.“',
         'Jaakow spricht zu seinen Söhnen in der Sprache des Segens — obwohl die Lage schwer ist.',
-        'Raschi: „Ich bete für euch“ — der Inhalt des Gesagten, nicht seine Worte.',
+        'Raschi: „Ich bete für euch.“ Der Rebbe: Im Vers stehen nicht die Worte des Gebets, sondern das, was Jaakow seinen Söhnen darüber sagte.',
       ],
       puzzle: {
         q: 'Bring den Gang der Frage in Ordnung.',
-        pieces: ['Gebet — in der Not', 'Segen — ein Mehr zum Guten', '„El Scha-ddai“ — Sprache des Segens', 'Aber Jaakows Lage ist Not', 'Raschi: „Ich bete“ — der Inhalt'],
-        meaning: 'Jaakow spricht wie ein Segnender, obwohl er in Not ist; Raschi erklärt, dass es die Wiedergabe seines Gebets ist.',
+        pieces: ['Gebet — in der Not', 'Segen — ein Mehr zum Guten', '„Und G-tt, der Allmächtige…“ — wie bei Jizchak', 'Aber Jaakows Lage ist Not', 'Im Vers — nicht die Worte des Gebets'],
+        meaning: 'Jaakow spricht wie ein Segnender, obwohl er in Not ist: Im Vers stehen nicht die Worte seines Gebets, sondern das, was er seinen Söhnen darüber sagte.',
       },
     },
     {
       title: 'Was die Brüder sahen — und was Jaakow sah',
-      cond: `<p>Als die Brüder aus Ägypten zurückkehrten, sagten sie zueinander:</p><p class="verse" dir="rtl" lang="he">אבל אשמים אנחנו על אחינו</p><p>„Wahrhaftig, wir sind schuldig an unserem Bruder…“ — „darum ist diese Not über uns gekommen“.<sup data-src="gen-42-21"></sup></p><p>Und als in einem Sack das Geld gefunden wurde, zitterten sie: „Was hat G-tt uns da getan?“<sup data-src="gen-42-28"></sup> Sie selbst sahen darin also Not und Strafe. Und doch spricht Jaakow mit ihnen, als gäbe es keine Not. Warum?</p>`,
+      cond: `<p>Noch in Ägypten, als der Herrscher verlangte, den jüngsten Bruder zu bringen, sagten die Brüder zueinander:</p><p class="verse" dir="rtl" lang="he">אבל אשמים אנחנו על אחינו</p><p>„Wahrhaftig, wir sind schuldig an unserem Bruder… darum ist diese Not über uns gekommen.“<sup data-src="gen-42-21"></sup></p><p>Und als auf dem Heimweg in einem Sack das Geld gefunden wurde, sagten sie voller Angst: „Was hat G-tt uns da getan?“<sup data-src="gen-42-28"></sup> Sie selbst sahen hier also Not und Strafe. Und doch spricht Jaakow mit ihnen, als gäbe es keine Not. Warum?</p>`,
       steps: [
         {
           q: 'Was sagten die Brüder zueinander, als sie die Not sahen?',
@@ -184,13 +184,13 @@ const de: LessonText = {
         },
         {
           q: 'Warum betet Jaakow selbst, statt die Söhne beten zu lassen?',
-          hint: 'Raschi: „Das Gebet des Kranken ist besser als das Gebet für ihn.“',
+          hint: 'Raschi: „Das Gebet des Kranken ist besser als das Gebet anderer für ihn.“',
           opts: ['„sie spüren keine Not“', '„sie können nicht beten“', '„sie sind unterwegs“', '„Beten unterwegs ist verboten“'],
         },
       ],
       reveal: {
         h: 'Die Brüder — „natürlich“, Jaakow — Gebet',
-        p: 'Unter sich sagten die Brüder: „Wahrhaftig, wir sind schuldig… darum ist diese Not über uns gekommen.“<sup data-src="gen-42-21"></sup> Doch dem Vater konnten sie nicht offenbaren, dass es die Strafe für den Verkauf Josefs ist — und stellten alles als natürliches Ereignis dar. Da sagt Jaakow: „Wenn es so ist, dann tut Folgendes: Nehmt ein Geschenk mit.“<sup data-src="gen-43-11"></sup> Und fügt hinzu: Auch nach eurer Sicht — wenn ihr alles auf natürlichem Weg geordnet habt — fehlt nur das Gebet, denn auch danach muss man sich an G-tt wenden. Darum ist die Sprache seiner Worte ein Segen: Für sie ist es keine Not. Und er selbst betet, weil ein Gebet ohne Gefühl der Not nicht „schön“ wäre.',
+        p: 'Unter sich sagten die Brüder: „Wahrhaftig, wir sind schuldig… darum ist diese Not über uns gekommen.“<sup data-src="gen-42-21"></sup> Dem Vater aber erzählten sie nur von dem harten Herrscher:<sup data-src="gen-42-29"></sup> Dass sie darin die Strafe für den Verkauf Josefs sahen, konnten sie Jaakow nicht offenbaren. Da sagt Jaakow: „Wenn es so ist, dann tut Folgendes: Nehmt ein Geschenk mit.“<sup data-src="gen-43-11"></sup> Und er fügt hinzu: Auch nach eurer Sicht — wenn alles auf natürlichem Weg geordnet ist — fehlt euch noch das Gebet: Auch nach allen Vorbereitungen muss man sich an G-tt wenden. Darum spricht er in der Sprache des Segens: Nach ihren Worten ist es keine Not. Und er betet selbst: Ihr Gebet wäre ohne das Gefühl der Not nicht das Gebet, das „besser ist als das Gebet anderer“; die Not spürt hier er.',
       },
       lessons: [
         {
@@ -199,7 +199,7 @@ const de: LessonText = {
         },
         {
           h: 'Was sie dem Vater erzählten',
-          b: `<p>Mit dem Vater aber sprachen sie anders. Natürlich konnten sie Jaakow nicht offenbaren, dass es die Strafe für den Verkauf Josefs war. So schilderten sie ihm die Lage nicht als Not und Strafe, sondern als etwas, das auch im natürlichen Lauf geschehen kann: Der Herrscher Ägyptens hatte hart mit ihnen geredet und sie verdächtigt.</p>`,
+          b: `<p>Mit dem Vater aber sprachen sie anders. Als sie zurückkamen, „erzählten sie ihm alles, was ihnen widerfahren war“: Der Herr des Landes habe hart mit ihnen geredet, sie für Kundschafter gehalten, einen Bruder bei sich behalten und verlangt, den jüngsten zu bringen.<sup data-src="gen-42-29"></sup> Von ihrer Schuld — kein Wort.</p><p>Der Rebbe erklärt: Dass sie darin die Strafe für den Verkauf Josefs sahen, konnten sie Jaakow nicht offenbaren. So hörte der Vater von ihnen nichts von Not und Strafe, sondern von etwas, das auch im natürlichen Lauf der Dinge geschehen kann.</p>`,
         },
         {
           h: 'Wenn es so ist — tut das Natürliche',
@@ -207,7 +207,7 @@ const de: LessonText = {
         },
         {
           h: 'Warum Jaakow betet und nicht die Söhne',
-          b: `<p>Es bleibt die Frage: Warum sagte Jaakow ihnen nicht: „Jetzt müsst ihr beten“? An anderer Stelle erklärt Raschi: „Das Gebet des Kranken ist besser als das Gebet anderer für ihn.“ Er schreibt es dort, wo „G-tt die Stimme des Knaben hörte“, Jischmaels; und es ist klar, dass nicht nur vom Kranken die Rede ist, sondern von jedem, der Rettung braucht: Sein eigenes Gebet ist „schöner“ und wird eher angenommen als das Gebet anderer für ihn.<sup data-src="gen-21-17"></sup><sup data-src="rashi-21-17"></sup></p><p>Die Söhne aber spüren nach ihren eigenen Worten keine Not: Für sie ist es eine gewöhnliche Sache. Ihr Gebet wäre also nicht „schön“. Darum sagt Jaakow: „Ich bete für euch“ — er spürt die Not.</p>`,
+          b: `<p>Es bleibt die Frage: Warum sagte Jaakow seinen Söhnen nicht: „Jetzt betet“? An anderer Stelle schreibt Raschi: „Das Gebet des Kranken ist besser als das Gebet anderer für ihn, und es wird zuerst angenommen.“ Das steht dort, wo „G-tt die Stimme des Knaben hörte“ — Jischmaels;<sup data-src="gen-21-17"></sup><sup data-src="rashi-21-17"></sup> und es ist klar, dass das nicht nur für den Kranken gilt, sondern für jeden, der Rettung braucht: Sein eigenes Gebet ist besser als das Gebet anderer für ihn.</p><p>Die Söhne aber spüren nach ihren eigenen Worten keine Not: Für sie ist es eine gewöhnliche Sache. Ihr Gebet hätte diesen Vorzug also nicht. Darum sagt Jaakow: „Ich bete für euch“ — er ist es, der die Not spürt.</p>`,
         },
       ],
       reflection: 'Wenn es mir schwerfällt, bete ich, weil ich die Not spüre — oder weil „man das so macht“?',
@@ -215,7 +215,7 @@ const de: LessonText = {
         'Die Brüder unter sich: „Wir sind schuldig“ — sie sahen darin eine Strafe.',
         'Dem Vater schilderten sie es als natürliches Ereignis — vom Verkauf Josefs konnten sie nicht sprechen.',
         'Jaakow: „Wenn es so ist — tut das Natürliche; aber auch nach eurer Sicht fehlt nur das Gebet.“',
-        'Ein Segen, weil es für sie keine Not ist; Jaakow betet selbst — ihr Gebet ohne Gefühl der Not wäre nicht „schön“.',
+        'Die Sprache des Segens — weil es nach ihren Worten keine Not ist; Jaakow betet selbst: Ihr Gebet wäre ohne das Gefühl der Not nicht „besser als das Gebet anderer“.',
       ],
       puzzle: {
         q: 'Bring den Gedankengang in Ordnung: von den Brüdern zu Jaakow.',
@@ -225,16 +225,16 @@ const de: LessonText = {
     },
     {
       title: 'Väter, Söhne und Chanukka',
-      cond: `<p>Jaakow sagt zu seinen Söhnen: „Zieht hinab und kauft uns von dort Getreide.“<sup data-src="gen-42-2"></sup> Raschi sieht im Wort „zieht hinab“ einen Hinweis auf die 210 Jahre ägyptischer Knechtschaft. Doch wenn Jaakow einen Hinweis auf die Zukunft sah — warum sahen die Brüder in dem Geschehen nur ihre eigene Schuld? Und was hat dieser Unterschied mit Chanukka zu tun — Mikez wird ja immer in seinen Tagen gelesen?</p>`,
+      cond: `<p>Als Jaakow seine Söhne schickte, Getreide zu kaufen, sagte er: „Zieht dorthin hinab.“<sup data-src="gen-42-2"></sup> Raschi bemerkt: Er sagte nicht „geht“, sondern „zieht hinab“ — und in diesem Wort liegt ein Hinweis auf die Jahre der ägyptischen Knechtschaft.<sup data-src="rashi-42-2"></sup></p><p>Der Rebbe sieht darin einen Schlüssel zur ganzen Geschichte: Jaakow und seine Söhne sehen dieselben Ereignisse verschieden. Worin liegt der Unterschied? Und was hat Chanukka damit zu tun — Mikez wird ja fast immer in seinen Tagen gelesen?</p>`,
       steps: [
         {
-          q: 'Auf wie viele Jahre Knechtschaft in Ägypten weist das Wort „zieht hinab“ (redu) hin?',
-          hint: 'Der Zahlenwert des Wortes ist 210.',
+          q: 'Auf wie viele Jahre Knechtschaft in Ägypten weist das Wort „zieht hinab“ — redu — hin?',
+          hint: 'Zähl seine Buchstaben zusammen: Resch — 200, Dalet — 4, Waw — 6.',
           opts: ['„210 Jahre“', '„400 Jahre“', '„30 Jahre“', '„70 Jahre“'],
         },
         {
           q: 'Was bedeutet „die Taten der Väter sind ein Zeichen für die Söhne“?',
-          hint: 'Die Erzväter sind G-ttes „Wagen“.',
+          hint: 'Von den Erzvätern heißt es: Sie sind G-ttes „Wagen“.',
           opts: ['„was den Vätern geschieht, ist ein Zeichen für die Zukunft der Kinder“', '„eine Privatgeschichte“', '„ein Traum“', '„ein Zufall“'],
         },
         {
@@ -244,73 +244,73 @@ const de: LessonText = {
         },
         {
           q: 'Wie sah die Rettung zu Chanukka von außen aus?',
-          hint: 'Der Rambam beschreibt den Sieg der Hasmonäer.',
+          hint: 'Der Rambam schreibt: „Da siegten die Söhne der Hasmonäer…“',
           opts: ['„wie ein Krieg nach den Gesetzen der Natur“', '„wie ein offenes Wunder“', '„wie Engel“', '„wie ein sich teilendes Meer“'],
         },
         {
           q: 'Was war sie in Wahrheit?',
-          hint: '„Die Starken in den Händen der Schwachen.“',
-          opts: ['„offene Wunder, über der Natur“', '„ein Zufall“', '„nur Natur“', '„Menschenkraft“'],
+          hint: 'Denk an das Gebet „Al HaNissim“.',
+          opts: ['„ein Wunder: die Starken in den Händen der Schwachen“', '„ein Zufall“', '„nur Natur“', '„Menschenkraft“'],
         },
         {
           q: 'Welche Lehre ergibt sich für jeden Menschen?',
-          hint: 'Auch wenn es scheint, dass „nichts fehlt“.',
+          hint: 'Auch wenn es scheint, dass nichts fehlt.',
           opts: ['„in jeder Lage beten“', '„aufhören zu handeln“', '„sich auf die Natur verlassen“', '„nicht beten, wenn es gut geht“'],
         },
       ],
       reveal: {
         h: 'Gebet — in jeder Lage',
-        p: 'Jaakow ist ein Erzvater, G-ttes „Wagen“, und sieht im Geschehen das Ganze: das Exil, einen Hinweis auf 210 Jahre („zieht hinab“ — redu). Die Söhne sind „Söhne“ und sehen darin nur das Einzelne: ihre Schuld. Aber die Tora ist ewig, und „die Taten der Väter sind ein Zeichen für die Söhne“: Chanukka hat uns gelehrt, dass eine Rettung, die von außen wie ein natürlicher Sieg im Krieg aussah, in Wahrheit ein offenes Wunder war. Darum muss jeder Mensch, auch wenn alles „natürlich“ ist und „nichts fehlt“, beten — und wird dann sehen, dass das Natürliche ein in der Natur verborgenes Wunder ist.',
+        p: 'Jaakow ist ein Erzvater, und von den Erzvätern heißt es: „Sie sind der Wagen.“ Er sieht im Geschehen das Ganze: den Beginn des Weges ins Exil — „zieht hinab“, redu, 210 Jahre. Die Söhne sehen das Einzelne: ihre Schuld und ihre Strafe. Aber die Tora ist ewig, und „die Taten der Väter sind ein Zeichen für die Söhne“. Chanukka lehrt dasselbe: Eine Rettung, die von außen wie ein gewöhnlicher Sieg im Krieg aussah, war ein Wunder — „die Starken in den Händen der Schwachen“. Darum muss jeder — auch wenn alles „natürlich“ läuft und es scheint, dass nichts fehlt — beten; dann sieht er das Wunder auch im Natürlichen.',
       },
       lessons: [
         {
           h: 'Jaakow sieht mehr',
-          b: `<p>Jaakow sagt zu seinen Söhnen: „Zieht dorthin hinab“ — und Raschi erklärt: Im Wort „redu“ (zieht hinab) liegt ein Hinweis auf die 210 Jahre, die die Ägypter die Kinder Israels knechten würden.<sup data-src="gen-42-2"></sup> Jaakow sagte es ihnen nicht offen, sah aber im Geschehen den Zusammenhang mit dem künftigen Exil.</p><p>Die Söhne sahen nur das Einzelne: Unglück, das über sie selbst gekommen war, für jeden die Strafe für den Verkauf Josefs.</p>`,
+          b: `<p>Jaakow sagt zu seinen Söhnen: „Zieht dorthin hinab.“<sup data-src="gen-42-2"></sup> Raschi erklärt: Er sagte nicht „geht“, sondern „zieht hinab“ — redu; das ist ein Hinweis auf die zweihundertzehn Jahre, die die Kinder Israels Ägypten dienstbar waren: 210 ist der Zahlenwert des Wortes <span class="he">רדו</span> (Resch — 200, Dalet — 4, Waw — 6).<sup data-src="rashi-42-2"></sup></p><p>Der Rebbe erklärt: Jaakow sah im Geschehen das Ganze — den Beginn des Weges ganz Israels ins ägyptische Exil. Die Söhne sahen das Einzelne: das Unglück, das über sie selbst gekommen war — die Strafe für den Verkauf Josefs.</p>`,
         },
         {
           h: 'Die Väter — ein „Wagen“',
-          b: `<p>Die Erzväter sind die drei Väter Israels. Sie sind G-ttes „Wagen“, und in allem, was ihnen geschieht, sehen sie, was ihre Söhne betrifft: „Die Taten der Väter sind ein Zeichen für die Söhne.“</p><p>Die Stämme dagegen sind „Söhne“; sie sahen den allgemeinen Sinn nicht. In der Sprache der Chassidut sind sie der „untere Wagen“, verbunden mit den Welten und ihren Grenzen, Jaakow aber ist der „obere Wagen“, der in jeder Sache sieht, wie sie über den Grenzen der Natur steht. Darum sahen sie das Einzelne und er das Ganze.</p>`,
+          b: `<p>Von den Erzvätern sagen die Weisen: „Die Väter — sie sind der Wagen.“ So spricht die Tora von ihnen selbst: „Und G-tt stieg von ihm auf“, „Und siehe, der Ewige stand über ihm“.<sup data-src="bereshit-rabbah-82-6"></sup> Und in dem, was ihnen geschieht, sehen die Väter, was alle ihre Nachkommen betrifft: „Die Taten der Väter sind ein Zeichen für die Söhne.“</p><p>Die Stämme dagegen sind „Söhne“. Im Geschehenen sahen sie, was sie selbst betraf. Jaakow, der Vater, sah das Ganze; sie sahen das Einzelne.</p>`,
         },
         {
-          h: 'Chanukka: ein von der Natur verborgenes Wunder',
-          b: `<p>Das hängt auch mit Chanukka zusammen (Mikez wird immer in seinen Tagen gelesen). Die Rettung von Chanukka kam durch einen Krieg: Der Rambam beschreibt, wie die Hasmonäer die Griechen besiegten und Israel retteten. Von außen sieht das wie ein natürlicher Sieg aus.</p><p>In Wahrheit aber waren es offene Wunder, über der Natur: „die Starken in den Händen der Schwachen“. Außen — Natur, innen — ein Wunder. So auch in unserem Vers: Was natürlich scheint, ist ein von der Natur verborgenes Wunder.</p>`,
+          h: 'Chanukka: hinter dem Krieg — ein Wunder',
+          b: `<p>Das hängt auch mit Chanukka zusammen: Mikez wird fast immer in seinen Tagen gelesen. Die Rettung von Chanukka kam durch einen Krieg. Der Rambam schreibt: „Da siegten die Söhne der Hasmonäer… sie erschlugen sie und befreiten Israel aus ihrer Hand.“<sup data-src="rambam-chanukah-3-1"></sup> Von außen sieht das wie ein gewöhnlicher Sieg aus.</p><p>Im Gebet „Al HaNissim“ aber sagen wir: „Du hast die Starken in die Hände der Schwachen gegeben, die Vielen in die Hände der Wenigen.“ Nach den Gesetzen der Natur geschieht so etwas nicht: Es ist ein Wunder. Außen — ein Krieg, innen — ein Wunder. So ist es auch im Leben des Menschen: Hinter dem, was natürlich aussieht, ist ein Wunder verborgen.</p>`,
         },
         {
           h: 'Gebet in jeder Lage',
-          b: `<p>Daraus folgt eine Lehre für jeden Menschen. Die Tora ist ewig, und „die Taten der Väter sind ein Zeichen für die Söhne“; schon der Midrasch erklärt diesen Vers als Erzählung von den Exilen Israels.</p><p>Was immer ein Mensch tut, auch wenn es natürlich scheint, soll er auf natürlichem Weg handeln, denn „der Ewige, dein G-tt, wird dich segnen in allem, was du tust“.<sup data-src="deut-15-18"></sup> Er muss aber wissen: Das Natürliche ist nur ein Gewand, und neben der Mühe ist das Gebet nötig. Und nicht als Zusatz — als Hauptsache. Und selbst wenn er meint, dass ihm „nichts fehlt“, ist auch das ein Mangel, für den er beten muss.</p>`,
+          b: `<p>Daraus folgt eine Lehre für jeden. Die Tora ist ewig, und „die Taten der Väter sind ein Zeichen für die Söhne“. Der Midrasch liest Jaakows Worte genau so — als Worte über alle Exile Israels: „vor dem Mann“ — vor dem Heiligen, gelobt sei Er; „euren Bruder“ — das sind die zehn Stämme; „den anderen und Binjamin“ — die Stämme Jehuda und Binjamin.<sup data-src="bereshit-rabbah-92-3"></sup></p><p>Was immer ein Mensch tut, er soll auf natürlichem Weg handeln, denn es heißt: „und der Ewige, dein G-tt, wird dich segnen in allem, was du tust“.<sup data-src="deut-15-18"></sup> Er muss aber wissen: Das Natürliche ist nur ein Gewand, und neben der Mühe ist das Gebet nötig. Und nicht als Zusatz — als Hauptsache. Und selbst wenn es einem Menschen scheint, dass ihm „nichts fehlt“ — eines fehlt ihm doch: das Gebet.</p>`,
         },
         {
           h: 'Wunder — wie in den Tagen des Auszugs aus Ägypten',
-          b: `<p>So wird der Mensch sehen, dass seine natürlichen Angelegenheiten Wunder sind, in die Natur gekleidet: Er wird verstehen, dass „Er allein Wunder tut“ und dass „der, dem das Wunder geschieht, es nicht erkennt“. Das sind Wunder, die mit G-tt selbst verbunden sind, über der Natur.</p><p>Und so bis zu den Wundern und großen Zeichen, die mit dem Kommen des Moschiach geschehen werden: „Wie in den Tagen deines Auszugs aus dem Land Ägypten, will ich ihm Wunder zeigen.“<sup data-src="micah-7-15"></sup> Bald, in unseren Tagen.</p>`,
+          b: `<p>Dann wird der Mensch sehen, dass auch seine natürlichen Angelegenheiten Wunder sind, in die Natur gekleidet. Von solchen Wundern sagen die Weisen: „Er allein tut Wunder“ — selbst der, dem das Wunder geschieht, erkennt sein Wunder nicht.<sup data-src="niddah-31a"></sup></p><p>Und so bis zu den Wundern und großen Zeichen, die mit dem Kommen des Moschiach geschehen werden: „Wie in den Tagen deines Auszugs aus dem Land Ägypten will ich ihm Wunder zeigen.“<sup data-src="micah-7-15"></sup> Bald, in unseren Tagen.</p>`,
         },
       ],
       reflection: 'Was in meinem Leben sieht nach „bloßer Natur“ aus? Wie würde ich darum beten, wenn ich darin ein Wunder sähe?',
       takeaways: [
-        'Jaakow sieht das Ganze — das Exil (redu — 210 Jahre); die Söhne sehen das Einzelne — ihre Schuld.',
-        '„Die Taten der Väter sind ein Zeichen für die Söhne“: Die Väter sind ein „Wagen“.',
-        'Chanukka: Die Rettung sah von außen nach Krieg aus, war aber in Wahrheit offene Wunder.',
-        'In jeder Lage beten, auch wenn „nichts fehlt“: Das Natürliche ist ein von der Natur verborgenes Wunder.',
+        'Jaakow sieht das Ganze — den Weg ins Exil (redu — 210 Jahre); die Söhne sehen das Einzelne — ihre Schuld.',
+        '„Die Väter — sie sind der Wagen“; „die Taten der Väter sind ein Zeichen für die Söhne“.',
+        'Chanukka: Die Rettung sah wie ein gewöhnlicher Krieg aus, war aber ein Wunder — „die Starken in den Händen der Schwachen“.',
+        'In jeder Lage beten, auch wenn es scheint, dass nichts fehlt: Auch im Natürlichen ist ein Wunder verborgen.',
       ],
       puzzle: {
         q: 'Bring den Weg der Lektion in Ordnung.',
-        pieces: ['Jaakow sieht das Ganze', 'Die Söhne sehen das Einzelne', 'Chanukka: Wunder in der Natur', 'Gebet in jeder Lage', 'Wunder wie beim Auszug aus Ägypten'],
-        meaning: 'Von der Frage an Raschi zum Leben: Auch im Natürlichen ist Gebet nötig, und dann sieht man das Wunder.',
+        pieces: ['Jaakow sieht das Ganze', 'Die Söhne sehen das Einzelne', 'Chanukka: hinter dem Krieg — ein Wunder', 'Gebet in jeder Lage', 'Wunder wie beim Auszug aus Ägypten'],
+        meaning: 'Von der Frage an Raschi zum Leben: Auch im Natürlichen ist Gebet nötig — und dann sieht man darin das Wunder.',
       },
     },
   ],
   final: {
     title: 'Die Untersuchung ist gelöst',
     allSolved:
-      'Alle vier Rätsel sind gelöst. Jaakow sagt: „Jetzt fehlt euch nichts mehr außer dem Gebet“ — weil die Söhne keine Not sahen, sondern eine gewöhnliche Sache; und selbst im Gewöhnlichen ist Gebet nötig. Er spricht in der Sprache des Segens, betet aber selbst. Chanukka lehrt: Das Natürliche ist ein von der Natur verborgenes Wunder.',
+      'Alle vier Rätsel sind gelöst. Jaakow sagt: „Jetzt fehlt euch nichts mehr außer dem Gebet“ — weil die Söhne das Geschehene nicht als Not schilderten, sondern als eine gewöhnliche Sache; doch auch im Gewöhnlichen ist Gebet nötig. Er spricht in der Sprache des Segens, betet aber selbst. Chanukka lehrt: Hinter dem, was natürlich aussieht, ist ein Wunder verborgen.',
   },
   puzzle: {
     q: 'Bring den Weg der Rede in Ordnung.',
-    pieces: ['Eine Frage an Raschi', 'Gebet oder Segen', 'Was die Brüder sahen', 'Chanukka: Wunder in der Natur', 'Gebet in jeder Lage'],
-    meaning: 'Von den seltsamen Worten „außer dem Gebet“ zu den Lehren: in jeder Lage beten — und du wirst ein Wunder sehen.',
+    pieces: ['Eine Frage an Raschi', 'Gebet oder Segen', 'Was die Brüder sahen', 'Chanukka: hinter dem Krieg — ein Wunder', 'Gebet in jeder Lage'],
+    meaning: 'Von den seltsamen Worten „außer dem Gebet“ zur Lehre: in jeder Lage beten — und du wirst ein Wunder sehen.',
   },
   audience: 'Ab 12 Jahren: der Abschnitt Mikez, Chanukka, Gebet und Segen, Raschis Worte. Jüngere — zusammen mit einem Erwachsenen.',
   practice:
-    'In dieser Woche, in den Tagen von Chanukka: Such dir etwas aus, das du „ganz natürlich“ tust und wofür du meinst, alles zu haben — und sprich ein Gebet darüber. Und wenn du die Chanukka-Lichter anzündest, denk daran: Hinter einem natürlichen Sieg — ein offenes Wunder.',
+    'In dieser Woche, in den Tagen von Chanukka: Such dir etwas aus, das du „ganz natürlich“ tust und wobei dir, wie du meinst, nichts fehlt — und bete darum. Und wenn du die Chanukka-Lichter anzündest, denk daran: Hinter einem Sieg, der gewöhnlich aussah, stand ein Wunder.',
   highlight: '„Und G-tt, der Allmächtige, gebe euch Erbarmen“ (Bereschit 43:14): „jetzt fehlt euch nichts mehr außer dem Gebet“.',
   share: ({ score, max, time, grid, allSolved, site }) => `✨ Jaakow schickt seine Söhne nach Ägypten, und Raschi erklärt: „Jetzt fehlt euch nichts mehr außer dem Gebet.“ Aber ist das Gebet nicht die Hauptsache?
 
