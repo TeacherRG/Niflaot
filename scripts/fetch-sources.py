@@ -5,6 +5,10 @@ Downloads the primary-source passages quoted in the lessons from Sefaria's publi
 src/sources/sefaria.json. Run it again after adding a source to SOURCES below:
 
     python3 scripts/fetch-sources.py
+    python3 scripts/fetch-sources.py only gen-43-12 rashi-43-14      # just these; the rest of sefaria.json stays as it is
+
+`only` is the way for a new lesson: nothing already published changes, and a file renamed in the export (05.12.2026:
+«Onkelos Genesis» — 404, the full run stops on it) does not stand in the way.
 
 Hebrew/Aramaic and English are taken verbatim (HTML tags reduced to <b>/<i>); Divine Names are
 written respectfully (יהוה → ה׳, אלהים → אלקים, ה׳ צבאות → ה׳ צב-אות; Бог → Б-г, God → G-d, Lord → L-rd, Gott → G-tt). Russian comes from Sefaria where a
@@ -596,6 +600,7 @@ SOURCES.update({
     'rashi-21-17': rashi(21, 17, 0),
     'gen-28-3': ('Genesis', 28, 3, 3),
     'gen-42-2': ('Genesis', 42, 2, 2),
+    'rashi-42-2': rashi(42, 2, 0),
     'gen-42-21': ('Genesis', 42, 21, 21),
     'gen-42-28': ('Genesis', 42, 28, 28),
     'gen-42-36': ('Genesis', 42, 36, 36),
@@ -844,9 +849,20 @@ if __name__ == '__main__':
             cmd_find(sys.argv[2], sys.argv[3:])
         sys.exit(0)
 
-    # ───────────────────────── fetch all SOURCES ─────────────────────────
+    # ───────────────────────── fetch all SOURCES (or `only` the listed ones) ─────────────────────────
+    only, kept = None, {}
+    if len(sys.argv) > 1:
+        assert sys.argv[1] == 'only' and len(sys.argv) > 2, 'usage: fetch-sources.py [only <id> …] | ls <folder> | find <book> <words…>'
+        only = set(sys.argv[2:])
+        assert only <= set(SOURCES), f'not in SOURCES: {sorted(only - set(SOURCES))}'
+        kept = json.loads(OUT.read_text(encoding='utf-8'))
     out = {}
     for sid, spec in SOURCES.items():
+        if only is not None and sid not in only:
+            # as fetched before; the file keeps the order of SOURCES
+            assert sid in kept, f'{sid} is not in sefaria.json yet — name it after `only` too'
+            out[sid] = kept[sid]
+            continue
         if isinstance(spec, tuple) and spec[0] == 'custom':
             _, t_ru, t_en, t_de, ref, kind, he_p, en_p, de_p, path = spec
             he_d, en_d = load(he_p), load(en_p)
