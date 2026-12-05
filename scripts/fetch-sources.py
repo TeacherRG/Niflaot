@@ -593,6 +593,7 @@ SOURCES.update({
     'gen-43-12': ('Genesis', 43, 12, 14),
     'rashi-43-14': rashi(43, 14, 0),
     'gen-21-17': ('Genesis', 21, 17, 17),
+    'rashi-21-17': rashi(21, 17, 0),
     'gen-28-3': ('Genesis', 28, 3, 3),
     'gen-42-2': ('Genesis', 42, 2, 2),
     'gen-42-21': ('Genesis', 42, 21, 21),
