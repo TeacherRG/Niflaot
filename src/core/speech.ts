@@ -129,6 +129,16 @@ export const group = (paras: string[]): string[] => {
 /** a heading read as its own sentence */
 export const sentence = (s: string) => (/[.!?…:]$/.test(s) ? s : `${s}.`);
 
+/**
+ * A part's text as the voice model gets it. In Russian the project writes ה as «ґ» (Теґилим, Йеґошуа, Бааль ґа-Турим) —
+ * a letter of the Ukrainian alphabet, not of the Russian one. The model works out the language from the text, and
+ * Russian parts came out read as Ukrainian (owner, 05.12.2026: «озвучка Теґилим заговорила на украинском, хотя во всех
+ * настройках русский»); the likeliest cue is this letter — a passage of the day opens with «Писания. Теґилим 32:1–32:11.»
+ * (not proved by ear: the recording was not at hand). To the voice the letter is «г». Only what is sent changes: the
+ * part's text and its address (`partHash`) stay, so the recordings made before are not lost.
+ */
+export const forVoice = (lang: string, text: string) => (lang === 'ru' ? text.replace(/ґ/g, 'г').replace(/Ґ/g, 'Г') : text);
+
 /** 16 hex of sha-256 — the part's address; the same in the browser, in the worker and in scripts/prerender.ts */
 export async function partHash(lang: string, text: string): Promise<string> {
   const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${NARRATION_VERSION}\n${lang}\n${text}`));

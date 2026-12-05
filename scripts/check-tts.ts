@@ -3,7 +3,8 @@
  * stand-in for Gemini and the site. Checks what broke before: the daily limit per model (the next model records, a
  * spent model is not asked again), the per-minute limit (wait, not «tomorrow»), WAV and raw PCM answers, a broken take
  * recorded again, a stored part served without Gemini, no recording without the site's Origin, «quota» with Retry-After
- * readable by the page.
+ * readable by the page; the language named in the request and «ґ» sent as «г» (05.12.2026: Russian parts were read as
+ * Ukrainian), a model that refuses the language code asked again without it.
  *
  *   npx tsx scripts/check-tts.ts
  */
@@ -12,13 +13,16 @@ import { createServer } from 'node:http';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { dropouts, healDropouts, partHash } from '../src/core/speech';
+import { dropouts, forVoice, healDropouts, partHash } from '../src/core/speech';
 
 const MOCK = 8791, WORKER = 8788, ORIGIN = 'http://test.local';
-type Reply = 'wav' | 'pcm' | 'holes' | 'day' | 'minute' | '404';
+type Reply = 'wav' | 'pcm' | 'holes' | 'day' | 'minute' | '404' | 'nolang' | 'mute';
 /** what each model answers next (a queue per model); an empty queue — a clean WAV */
 const plan: Record<string, Reply[]> = {};
 const calls: string[] = [];
+/** the language code (`speechConfig.languageCode`) and the text of each request to the model */
+const langs: (string | undefined)[] = [];
+const texts: string[] = [];
 
 function samples(n: number, holes = false): Int16Array {
   const a = new Int16Array(n);
@@ -43,7 +47,9 @@ const limit = (id: string, retry: string) =>
   JSON.stringify({ error: { code: 429, status: 'RESOURCE_EXHAUSTED', details: [{ violations: [{ quotaId: id, quotaValue: '100' }] }, { retryDelay: retry }] } });
 
 const TEXTS: Record<string, string> = {};
-const parts = ['Шалом. Первая часть.', 'Вторая часть.', 'Третья часть.', 'Четвёртая часть.', 'Пятая часть.', 'Шестая часть.', 'Седьмая часть.', 'Восьмая часть.'];
+const parts = ['Шалом. Первая часть.', 'Вторая часть.', 'Третья часть.', 'Четвёртая часть.', 'Пятая часть.', 'Шестая часть.', 'Седьмая часть.', 'Восьмая часть.',
+  // how a passage of the day opens: «ґ» is a Ukrainian letter — with it the model read the part as Ukrainian
+  'Писания. Теґилим 32:1–32:11.', 'Десятая часть.', 'Одиннадцатая часть.'];
 const site = { parts: [] as { h: string; text: string; label: string }[] };
 /** texts sent to the model that are not the text of a part (an instruction, a prefix) */
 const spoken: string[] = [];
@@ -60,12 +66,21 @@ const mock = createServer((req, res) => {
     calls.push(model);
     // only the part's text goes to the model — an instruction before it was read aloud (02.12.2026); not thrown here:
     // an exception in the fake server would stop it, and the worker would wait for an answer for ever
-    const sent: string = JSON.parse(body).contents[0].parts[0].text;
-    if (!site.parts.some((x) => x.text.includes(sent))) spoken.push(sent);
+    const asked = JSON.parse(body);
+    const sent: string = asked.contents[0].parts[0].text;
+    const code: string | undefined = asked.generationConfig?.speechConfig?.languageCode;
+    langs.push(code);
+    texts.push(sent);
+    // the text as the voice gets it (`forVoice`: «ґ» → «г») — nothing before it, nothing instead of it
+    if (!site.parts.some((x) => forVoice('ru', x.text).includes(sent))) spoken.push(sent);
     const r = plan[model]?.shift() ?? 'wav';
+    // a model that does not take the language code: 400 while the code is sent
+    if (r === 'nolang' && code) return (res.statusCode = 400), res.end(JSON.stringify({ error: { code: 400, status: 'INVALID_ARGUMENT', message: 'language_code is not supported' } }));
     if (r === 'day') return (res.statusCode = 429), res.end(limit('GenerateRequestsPerDayPerProjectPerModel', '3600s'));
     if (r === 'minute') return (res.statusCode = 429), res.end(limit('GenerateRequestsPerMinutePerProjectPerModel', '1s'));
     if (r === '404') return (res.statusCode = 404), res.end('{}');
+    // an answer without sound (the model's stream broke off)
+    if (r === 'mute') return res.setHeader('Content-Type', 'application/json'), res.end(JSON.stringify({ candidates: [{ finishReason: 'OTHER', content: { parts: [] } }] }));
     const pcm = samples(24000 * 3, r === 'holes');
     const data = r === 'pcm' ? Buffer.from(pcm.buffer).toString('base64') : wavFile(pcm).toString('base64');
     const mimeType = r === 'pcm' ? 'audio/L16;codec=pcm;rate=24000' : 'audio/wav';
@@ -82,10 +97,10 @@ const ok = (cond: boolean, what: string) => {
 
 async function get(i: number, origin = true) {
   const h = site.parts[i].h;
-  calls.length = 0;
+  calls.length = langs.length = texts.length = 0;
   const r = await fetch(`http://127.0.0.1:${WORKER}/tts/ru/test-lesson/${h}.wav`, { headers: origin ? { Origin: ORIGIN } : {} });
   const body = Buffer.from(await r.arrayBuffer());
-  return { r, body, calls: [...calls] };
+  return { r, body, calls: [...calls], langs: [...langs], texts: [...texts] };
 }
 
 /** a dropout's edges are softened: no jump to zero (a click), the hole stays a hole and is still counted */
@@ -146,6 +161,10 @@ async function main() {
     x = await get(0);
     ok(x.r.status === 200 && x.body.subarray(0, 4).toString() === 'RIFF' && x.calls.join() === 'gemini-3.8-flash-tts', 'WAV answer of 3.8: one request, a WAV file');
     ok(x.body.readUInt32LE(24) === 24000 && x.body.length === 44 + 24000 * 3 * 2, 'the WAV header of Gemini is not read as sound');
+    ok(x.langs.join() === 'ru-RU', `the language of the part is named in the request, not left to the model's guess: ${x.langs.join() || '—'}`);
+
+    x = await get(8);
+    ok(x.r.status === 200 && x.texts.join() === 'Писания. Тегилим 32:1–32:11.' && x.langs.join() === 'ru-RU', `Russian «ґ» goes to the voice as «г», with the language named: «${x.texts.join()}»`);
 
     x = await get(0);
     ok(x.r.status === 200 && x.calls.length === 0, 'a stored part — without Gemini');
@@ -158,10 +177,19 @@ async function main() {
     x = await get(2);
     ok(x.r.status === 200 && x.calls.length === 2, 'a broken take (dropouts) is recorded once more');
 
+    plan['gemini-3.8-flash-tts'] = ['mute', 'mute'];
+    x = await get(10);
+    ok(x.r.status === 200 && x.langs.length === 3 && x.langs[0] === 'ru-RU' && x.langs[1] === 'ru-RU' && x.langs[2] === undefined, `twice no sound with the language code: a last try without it: ${x.langs.map((l) => l ?? 'auto').join()}`);
+
+    plan['gemini-3.8-flash-tts'] = ['nolang'];
+    x = await get(9);
+    ok(x.r.status === 200 && x.calls.join() === 'gemini-3.8-flash-tts,gemini-3.8-flash-tts' && x.langs[0] === 'ru-RU' && x.langs[1] === undefined, 'a model that refuses the language code is asked again without it — «Слушать» does not stop');
+
     plan['gemini-3.8-flash-tts'] = ['day'];
     plan['gemini-3.1-flash-tts-preview'] = ['pcm'];
     x = await get(3);
     ok(x.r.status === 200 && x.calls.join() === 'gemini-3.8-flash-tts,gemini-3.1-flash-tts-preview', 'daily limit of one model: the next model records (raw PCM read)');
+    ok(x.langs[0] === undefined && x.langs[1] === 'ru-RU', 'the model that refused the code is not sent it again today; the next model is');
 
     x = await get(4);
     ok(x.r.status === 200 && x.calls.join() === 'gemini-3.1-flash-tts-preview', 'a spent model is not asked again');

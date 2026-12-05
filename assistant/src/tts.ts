@@ -24,7 +24,7 @@
  */
 import { DurableObject } from 'cloudflare:workers';
 import { parseTanakhSlug, tanakhLang, tanakhNarration, type SpokenDay } from '../../src/core/tanakhNarration';
-import { dropouts, healDropouts, MAX_DROPOUTS, takesOf } from '../../src/core/speech';
+import { dropouts, forVoice, healDropouts, MAX_DROPOUTS, takesOf } from '../../src/core/speech';
 
 export interface TtsEnv {
   SITE_URL?: string;
@@ -60,14 +60,25 @@ const MINUTE_TRIES = 3;
 
 /**
  * No instruction is sent with the text — only the text itself. «Прочитай вслух по-русски, спокойно и тепло:» before it was
- * meant for the model, but gemini-3.8-flash-tts read it aloud at the start of every part (owner, 02.12.2026). The voice and
- * the language of the text are enough; changing what is sent, or the voice, records everything anew (`VERSION` is in the key).
+ * meant for the model, but gemini-3.8-flash-tts read it aloud at the start of every part (owner, 02.12.2026). Changing
+ * what is sent, or the voice, records everything anew (`VERSION` / `VERSION_OF` is in the key).
+ *
+ * The language is named in the request itself — `speechConfig.languageCode` — and never left to the model's guess: that
+ * instruction was also the only thing that told the model the language, and without it Russian parts came out read as
+ * Ukrainian (owner, 05.12.2026: «озвучка Теґилим заговорила на украинском, хотя во всех настройках русский»). Hebrew is
+ * left to the model, as before: its script cannot be taken for a neighbour's. See also `forVoice` (src/core/speech.ts).
  */
+const LANGUAGE: Record<string, string> = { ru: 'ru-RU', en: 'en-US', de: 'de-DE' };
 /**
  * 6: the key no longer names the model — a part recorded by any model of MODELS is kept (02.12.2026);
- * 7: the text alone, without the spoken instruction — the version-6 recordings begin with it, so they are recorded anew
+ * 7: the text alone, without the spoken instruction — the version-6 recordings begin with it, so they are recorded anew;
+ * 8, Russian only: the language named in the request, «ґ» sent as «г» (05.12.2026) — a Russian version-7 recording may be
+ *    read as Ukrainian, so those (02–05.12.2026) are recorded anew; the earlier ones (LEGACY_KEY, made with the language
+ *    named) are kept. The other languages stay at 7: what is heard there did not change, and recording them anew would
+ *    only spend Gemini's daily limits (the Hebrew cards of «Святой язык» have 40 requests a day).
  */
 const VERSION = 7;
+const VERSION_OF: Record<string, number> = { ru: 8 };
 /** the recordings made before 02.12.2026 (key with the model, version 5) are clean and still served */
 const LEGACY_KEY = (hash: string, voice: string) => `${hash}-${voice}-gemini-3.1-flash-tts-preview-s5`;
 /** the pause between joined pieces, seconds, and the fade at a cut edge (a cut on a non-zero sample clicks) */
@@ -183,7 +194,7 @@ export class Narrator extends DurableObject<TtsEnv> {
     const url = new URL(req.url);
     const [, lang, slug, hash] = url.pathname.split('/');
     const voice = this.env.TTS_VOICE || DEFAULT_VOICE;
-    const key = `${hash}-${voice}-s${VERSION}`;
+    const key = `${hash}-${voice}-s${VERSION_OF[lang] ?? VERSION}`;
     const send = (file: Uint8Array) => new Response(file, { headers: { 'Content-Length': String(file.length) } });
     const ready = this.stored(key) ?? this.stored(LEGACY_KEY(hash, voice));
     // stored before the edges were softened (and the legacy ones): softened on the way out — cheap, one pass
@@ -296,15 +307,29 @@ export class GeminiGate extends DurableObject<TtsEnv> {
         continue;
       }
       let minuteWaits = 0;
+      // the language of the part; a model that refused the code is asked without it for a day (it then detects the language itself)
+      let pin = ((await store.get<number>(`nolang:${model}`)) ?? 0) > now ? undefined : LANGUAGE[lang];
+      let refused = false;
       for (let attempt = 0; attempt < 2; attempt++) {
         const r = await fetch(`${this.env.GEMINI_BASE || 'https://generativelanguage.googleapis.com'}/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'x-goog-api-key': this.env.GEMINI_API_KEY! },
           body: JSON.stringify({
-            contents: [{ parts: [{ text }] }],
-            generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } } },
+            contents: [{ parts: [{ text: forVoice(lang, text) }] }],
+            generationConfig: {
+              responseModalities: ['AUDIO'],
+              speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } }, ...(pin ? { languageCode: pin } : {}) },
+            },
           }),
         });
+        if (r.status === 400 && pin) {
+          // «Слушать» must not stop because a model does not take the code: once more without it
+          console.error('tts gate', model, 'refused languageCode', pin, (await r.text()).slice(0, 300));
+          pin = undefined;
+          refused = true;
+          attempt--;
+          continue;
+        }
         if (r.status === 429) {
           const q = quotaOf(await r.text());
           if (q.daily) {
@@ -342,10 +367,18 @@ export class GeminiGate extends DurableObject<TtsEnv> {
           // the model's stream broke off (finishReason OTHER / SAFETY): once more on the same model
           console.error('tts gate', model, 'no audio', out.candidates?.[0]?.finishReason);
           if (attempt === 0) continue;
+          // twice no sound with the language code: a last try without it — the code itself must not silence «Слушать»
+          if (pin) {
+            pin = undefined;
+            attempt--;
+            continue;
+          }
           return json({ error: `gemini ${model}: no audio (${out.candidates?.[0]?.finishReason ?? '?'})` }, 502);
         }
         const pcm = decode(audio);
-        return new Response(pcm.pcm.buffer as ArrayBuffer, { headers: { 'X-Rate': String(pcm.rate), 'X-Model': model } });
+        // it was the code that the model refused (without it the answer came): not sent to this model again today
+        if (refused) await store.put(`nolang:${model}`, now + 86400_000);
+        return new Response(pcm.pcm.buffer as ArrayBuffer, { headers: { 'X-Rate': String(pcm.rate), 'X-Model': model, 'X-Lang': pin ?? 'auto' } });
       }
     }
     if (soonest === Infinity) return json({ error: `no model answered: ${reasons.join('; ')}` }, 502);
