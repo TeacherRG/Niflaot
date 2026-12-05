@@ -21436,7 +21436,7 @@
    "<b>ואל שדי.</b> מֵעַתָּה אֵינְכֶם חֲסֵרִים כְּלוּם אֶלָּא תְפִלָּה, הֲרֵינִי מִתְפַּלֵּל עֲלֵיכֶם:"
   ],
   "en": [
-   "ואל שדי AND GOD ALMIGHTY — Now you lack nothing except prayer, and therefore I pray for you (Genesis Rabbah 91:11)."
+   "ואל שדי AND G-D ALMIGHTY — Now you lack nothing except prayer, and therefore I pray for you (Genesis Rabbah 91:11)."
   ],
   "de": [
    "<b>Und der allmächtige G-tt,</b> nun fehlt euch nur noch das Gebet; so will ich für euch beten (Bereschit Rabbah 91:11)."
@@ -21660,7 +21660,7 @@
    "<b>רדו שמה.</b> וְלֹא אָמַר לְכוּ, רֶמֶז לְמָאתַיִם וְעֶשֶׂר שָׁנִים שֶׁנִּשְׁתַּעְבְּדוּ לְמִצְרַיִם כְּמִנְיַן רד\"ו:"
   ],
   "en": [
-   "רדו שמה GO DOWN THITHER — He did not say to them לכו “Go ye” but רדו an allusion to the 210 years during which Israel was to be enslaved in Egypt corresponding to the numerical value of (רד״ו (210 (Genesis Rabbah 91:2)."
+   "רדו שמה GO DOWN THITHER — He did not say to them לכו “Go ye” but רדו an allusion to the 210 years during which Israel was to be enslaved in Egypt corresponding to the numerical value of רד״ו (210) (Genesis Rabbah 91:2)."
   ],
   "de": [
    "<b>Zieht dorthin hinab רדו שמה,</b> und er sagte nicht, gehet לְכוּ; das war eine Andeutung für die 210 Jahre, die sie Ägypten dienstbar waren, gleich dem Zahlenwert von רְדוּ (Bereschit Rabbah 91:2)."
@@ -21920,6 +21920,226 @@
     "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
     "license": "unknown",
     "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "gen-42-29": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Берешит 42:29–34",
+   "en": "Genesis 42:29–34",
+   "de": "Bereschit 42,29–34"
+  },
+  "ref": "Genesis 42:29-34",
+  "url": "https://www.sefaria.org/Genesis_42.29-34",
+  "he": [
+   "ויבאו אל יעקב אביהם ארצה כנען ויגידו לו את כל הקרת אתם לאמר",
+   "דבר האיש אדני הארץ אתנו קשות ויתן אתנו כמרגלים את הארץ",
+   "ונאמר אליו כנים אנחנו לא היינו מרגלים",
+   "שנים עשר אנחנו אחים בני אבינו האחד איננו והקטן היום את אבינו בארץ כנען",
+   "ויאמר אלינו האיש אדני הארץ בזאת אדע כי כנים אתם אחיכם האחד הניחו אתי ואת רעבון בתיכם קחו ולכו",
+   "והביאו את אחיכם הקטן אלי ואדעה כי לא מרגלים אתם כי כנים אתם את אחיכם אתן לכם ואת הארץ תסחרו"
+  ],
+  "en": [
+   "And they came unto Jacob their father unto the land of Canaan, and told him all that had befallen them, saying:",
+   "’The man, the lord of the land, spoke roughly with us, and took us for spies of the country.",
+   "And we said unto him: We are upright men; we are no spies.",
+   "We are twelve brethren, sons of our father; one is not, and the youngest is this day with our father in the land of Canaan. .",
+   "And the man, the lord of the land, said unto us: Hereby shall I know that ye are upright men: leave one of your brethren with me, and take corn for the famine of your houses, and go your way.",
+   "And bring your youngest brother unto me; then shall I know that ye are no spies, but that ye are upright men; so will I deliver you your brother, and ye shall traffic in the land.’"
+  ],
+  "ru": [
+   "И пришли к отцу своему Йаакову в землю Кенаан, и рассказали ему все, что с ними случилось.",
+   "Мол, сурово с нами разговаривал (тот) человек, господин (той) земли, и сказал, что мы лазутчиками (пришли) в (его) землю.",
+   "А мы ему сказали: Честные мы, (никогда) мы не были лазутчиками.",
+   "Двенадцать нас братьев, сыновей отца нашего; одного нет, а младший сейчас с отцом в земле Кенаан.",
+   "И сказал нам (тот) человек, господин земли: Вот как я проверю вашу честность. Одного из ваших братьев оставьте со мной, а пропитание для ваших семей забирайте и уходите.",
+   "Приведите с собой вашего младшего брата, и я буду знать, что вы не лазутчики, что вы честные — отдам вам брата и идите, куда хотите."
+  ],
+  "de": [
+   "Sie kamen zu ihrem Vater Jaakob zum Lande Kenaan und erzählten ihm alles, was sie betroffen, nämlich:",
+   "Der Mann, der Herr des Landes, hat hart mit uns gesprochen, hat uns dahingestellt, als kundschafteten wir das Land aus.",
+   "Wir sagten ihm: wir sind rechtliche Leute, wir waren nie Kundschafter.",
+   "Zwölf Brüder sind wir, Söhne unseres Vaters; der eine ist nicht da, und der jüngste ist heute noch bei unserem Vater im Lande Kenaan.",
+   "Der Mann, der Herr des Landes, sagte uns darauf: Daran will ich erkennen, daß ihr rechtliche Leute seid, euren einen Bruder lasset bei mir, und das, wonach es eure Häuser hungert, nehmet und gehet,",
+   "und bringet euren jüngern Bruder zu mir, so will ich wissen, daß ihr keine Kundschafter, daß ihr rechtliche Leute seid; euren Bruder werde ich euch dann geben, und das Land möget ihr bereisen."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Text Only",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "bereshit-rabbah-92-3": {
+  "kind": {
+   "ru": "Мидраш",
+   "en": "Midrash",
+   "de": "Midrasch"
+  },
+  "title": {
+   "ru": "Берешит Раба 92:3",
+   "en": "Bereshit Rabbah 92:3",
+   "de": "Bereschit Rabba 92,3"
+  },
+  "ref": "Bereshit Rabbah 92:3",
+  "url": "https://www.sefaria.org/Bereshit_Rabbah_92.3",
+  "he": [
+   "רַבִּי יַאשְׁיָה בֶּן לֵוִי פָּתַר קְרָא בַּגָּלֻיּוֹת (בראשית מג, יד): וְאֵל שַׁדַּי יִתֵּן לָכֶם רַחֲמִים, (תהלים קו, מו): וַיִּתֵּן אוֹתָם לְרַחֲמִים, (בראשית מג, יד): לִפְנֵי הָאִישׁ, הַקָּדוֹשׁ בָּרוּךְ הוּא, שֶׁנֶּאֱמַר (שמות טו, ג): ה' אִישׁ מִלְחָמָה ה' שְׁמוֹ. (בראשית מג, יד): וְשִׁלַּח לָכֶם אֶת אֲחִיכֶם, אֵלּוּ עֲשֶׂרֶת הַשְּׁבָטִים. (בראשית מג, יד): אַחֵר וְאֶת בִּנְיָמִין, זֶה שֵׁבֶט יְהוּדָה וּבִנְיָמִין. (בראשית מג, יד): וַאֲנִי כַּאֲשֶׁר שָׁכֹלְתִּי, בְּחֻרְבַּן רִאשׁוֹן, (בראשית מג, יד): שָׁכָלְתִּי, בְּחֻרְבַּן שֵׁנִי. כַּאֲשֶׁר שָׁכֹלְתִּי, בְּחֻרְבָּן רִאשׁוֹן וּבַשֵּׁנִי, לֹא אֶשְׁכַּל עוֹד. דָּבָר אַחֵר, וְאֵל שַׁדַּי יִתֵּן לָכֶם רַחֲמִים לִפְנֵי הָאִישׁ, זֶה הַשִּׁלְטוֹן. וְשִׁלַּח לָכֶם אֶת אֲחִיכֶם, זֶה יוֹסֵף. אַחֵר, זֶה שִׁמְעוֹן. וְאֶת בִּנְיָמִין, כְּמַשְׁמָעוֹ. וַאֲנִי כַּאֲשֶׁר שָׁכֹלְתִּי, בְּיוֹסֵף. שָׁכָלְתִּי, בְּשִׁמְעוֹן, לֹא אֶשְׁכַּל עוֹד."
+  ],
+  "en": [
+   "Rabbi Yashya ben Levi interpreted the verse regarding the exiles: “And may G-d Almighty grant you mercy” – “He caused them to be pitied” (Psalms 106:46). “Before the man” – the Holy One blessed be He, as it is stated: “The L-rd is a Man of war, the L-rd is His name” (Exodus 15:3). “And he will send with you your…brother” – these are the Ten Tribes. “Other…and Benjamin” – this is the tribe of Judah and Benjamin. “And me, as I am bereaved” – in the first destruction, “I am bereaved” – in the second destruction. “And me, as I am bereaved” – in the first and second destructions; I will not be bereaved again. Another matter, “and may G-d Almighty grant you mercy before the man” – this is the ruler. “And he will send with you your…brother” – this is Joseph; “other” – this is Simeon; “and Benjamin” – in its plain sense. “And me, as I am bereaved” regarding Joseph, [and] “I am bereaved,” regarding Simeon, I will not be bereaved again."
+  ],
+  "de": [
+   "R. Josia ben Levi legte die Worte auf die Exile aus. G-tt der Allmächtige gebe euch Barmherzigkeit d.i. er gebe euch Erbarmen“ s. Ps. 106:46, vor dem Manne d.i. vor G-tt, welcher Ex. 15:3 Mann des Krieges heißt und er entlasse euch euren Bruder d. s. die zehn Stämme, den andern und auch den Benjamin d.i. den Stamm Jehuda und Benjamin; und sowie ich kinderlos wurde d.i. durch die erste Zerstörung, bin ich auch kinderlos durch die zweite Zerstörung. Oder wie ich der Kinder beraubt wurde durch die erste und zweite Zerstörung, so werde ich nicht ferner der Kinder beraubt sein. Oder: G-tt der Allmächtige gebe euch Barmherzigkeit vor dem Manne d.i. vor dem Gewalthaber und er entlasse euch euren Bruder d.i. Josef, den andern d.i. den Schimeon und Benjamin d.i. wie der Wortlaut es besagt, und so wie ich des Josefs beraubt und des Schimeon beraubt bin, will ich nicht ferner beraubt werden."
+  ],
+  "versions": {
+   "he": {
+    "title": "merged",
+    "license": null,
+    "source": "https://www.sefaria.org/Bereshit_Rabbah"
+   },
+   "en": {
+    "title": "The Sefaria Midrash Rabbah, 2022",
+    "license": "CC-BY",
+    "source": "https://www.sefaria.org/texts"
+   },
+   "de": {
+    "title": "Der Midrasch Bereschit Rabba. Zum ersten Male ins Deutsche übertragen von Dr. August Wünsche. Leipzig 1881 [de]",
+    "license": "Public Domain",
+    "source": "https://www.nli.org.il/he/books/NNL_ALEPH990021066140205171/NLI"
+   }
+  }
+ },
+ "bereshit-rabbah-82-6": {
+  "kind": {
+   "ru": "Мидраш",
+   "en": "Midrash",
+   "de": "Midrasch"
+  },
+  "title": {
+   "ru": "Берешит Раба 82:6",
+   "en": "Bereshit Rabbah 82:6",
+   "de": "Bereschit Rabba 82,6"
+  },
+  "ref": "Bereshit Rabbah 82:6",
+  "url": "https://www.sefaria.org/Bereshit_Rabbah_82.6",
+  "he": [
+   "וַיַּעַל מֵעָלָיו אֱלֹקִים (בראשית לה, יג), אָמַר רֵישׁ לָקִישׁ הָאָבוֹת הֵן הֵן הַמֶּרְכָּבָה, שֶׁנֶּאֱמַר (בראשית יז, כב): וַיַּעַל אֱלֹקִים מֵעַל אַבְרָהָם, וַיַּעַל מֵעָלָיו אֱלֹקִים, (בראשית כח, יג): וְהִנֵּה ה' נִצָּב עָלָיו, (בראשית לה, יד): וַיַּצֵּב יַעֲקֹב מַצֵּבָה וגו' וַיַּסֵּךְ עָלֶיהָ נֶסֶךְ, יָצַק עָלֶיהָ שֶׁמֶן כִּמְלוֹא פִי הַפַּךְ."
+  ],
+  "en": [
+   "<b>“G-d ascended from upon him, in the place where He had spoken with him” (Genesis 35:13).</b> “G-d ascended from upon him” – Reish Lakish said: The patriarchs are the Divine Chariot, as it is stated: “G-d ascended from upon Abraham” (Genesis 17:22); “G-d ascended from upon him”; “the L-rd stood over him” (Genesis 28:13). <b>“Jacob established a monument in the place where He spoke with him, a monument of stone. He poured a libation upon it, and poured oil upon it” (Genesis 35:14).</b> “Jacob established a monument…. He poured a libation upon it” – he poured oil on it from the full mouth of a cruse."
+  ],
+  "de": [
+   "V. 13. Und G-tt erhob sich von ihm d.i. wie Resch Lakisch sagt, die Väter bilden die Merkawa (d.i. den G-tteswagen in der Vision Jecheskiels), wie es auch heißt von Abraham s. Gen. 17:22 u. 28, 13: „G-tt erhob sich“ u.s.w. V. 14. Und Jakob setzte eine Standsäule und goss Öl darauf. Wie viel? Soviel wie die Öffnung eines Kruges faßt."
+  ],
+  "versions": {
+   "he": {
+    "title": "merged",
+    "license": null,
+    "source": "https://www.sefaria.org/Bereshit_Rabbah"
+   },
+   "en": {
+    "title": "The Sefaria Midrash Rabbah, 2022",
+    "license": "CC-BY",
+    "source": "https://www.sefaria.org/texts"
+   },
+   "de": {
+    "title": "Der Midrasch Bereschit Rabba. Zum ersten Male ins Deutsche übertragen von Dr. August Wünsche. Leipzig 1881 [de]",
+    "license": "Public Domain",
+    "source": "https://www.nli.org.il/he/books/NNL_ALEPH990021066140205171/NLI"
+   }
+  }
+ },
+ "rambam-chanukah-3-1": {
+  "kind": {
+   "ru": "Ґалаха",
+   "en": "Halachah",
+   "de": "Halacha"
+  },
+  "title": {
+   "ru": "Рамбам, Законы Мегилы и Хануки 3:1",
+   "en": "Rambam, Laws of Megillah and Chanukah 3:1",
+   "de": "Rambam, Gesetze über Megilla und Chanukka 3,1"
+  },
+  "ref": "Mishneh Torah, Scroll of Esther and Hanukkah 3:1",
+  "url": "https://www.sefaria.org/Mishneh_Torah,_Scroll_of_Esther_and_Hanukkah_3.1",
+  "he": [
+   "בְבַיִת שֵׁנִי כְּשֶׁמַּלְכֵי יָוָן גָּזְרוּ גְּזֵרוֹת עַל יִשְׂרָאֵל וּבִטְּלוּ דָּתָם וְלֹא הֵנִיחוּ אוֹתָם לַעֲסֹק בְּתוֹרָה וּבְמִצְוֹת. וּפָשְׁטוּ יָדָם בְּמָמוֹנָם וּבִבְנוֹתֵיהֶם וְנִכְנְסוּ לַהֵיכָל וּפָרְצוּ בּוֹ פְּרָצוֹת וְטִמְּאוּ הַטָּהֳרוֹת. וְצָר לָהֶם לְיִשְׂרָאֵל מְאֹד מִפְּנֵיהֶם וּלְחָצוּם לַחַץ גָּדוֹל עַד שֶׁרִחֵם עֲלֵיהֶם אֱלֹקֵי אֲבוֹתֵינוּ וְהוֹשִׁיעָם מִיָּדָם וְהִצִּילָם וְגָבְרוּ בְּנֵי חַשְׁמוֹנַאי הַכֹּהֲנִים הַגְּדוֹלִים וַהֲרָגוּם וְהוֹשִׁיעוּ יִשְׂרָאֵל מִיָּדָם וְהֶעֱמִידוּ מֶלֶךְ מִן הַכֹּהֲנִים וְחָזְרָה מַלְכוּת לְיִשְׂרָאֵל יֶתֶר עַל מָאתַיִם שָׁנָה עַד הַחֻרְבָּן הַשֵּׁנִי:"
+  ],
+  "en": [
+   "In [the era of] the Second Temple, the Greek kingdom issued decrees against the Jewish people, [attempting to] nullify their faith and refusing to allow them to observe the Torah and its commandments. They extended their hands against their property and their daughters; they entered the Sanctuary, wrought havoc within, and made the sacraments impure. The Jews suffered great difficulties from them, for they oppressed them greatly until the G-d of our ancestors had mercy upon them, delivered them from their hand, and saved them. The sons of the Hasmoneans, the High Priests, overcame [them], slew them, and saved the Jews from their hand. They appointed a king from the priests, and sovereignty returned to Israel for more than 200 years, until the destruction of the Second Temple."
+  ],
+  "versions": {
+   "he": {
+    "title": "Torat Emet 363",
+    "license": "CC-BY-NC",
+    "source": "http://www.toratemetfreeware.com/index.html?downloads"
+   },
+   "en": {
+    "title": "Mishneh Torah, trans. by Eliyahu Touger. Jerusalem, Moznaim Pub. c1986-c2007",
+    "license": "CC-BY-NC",
+    "source": "https://www.nli.org.il/he/books/NNL_ALEPH001020101/NLI"
+   }
+  }
+ },
+ "niddah-31a": {
+  "kind": {
+   "ru": "Гемара",
+   "en": "Gemara",
+   "de": "Gemara"
+  },
+  "title": {
+   "ru": "Нида 31а",
+   "en": "Niddah 31a",
+   "de": "Nidda 31a"
+  },
+  "ref": "Niddah 31a:17",
+  "url": "https://www.sefaria.org/Niddah_31a.17",
+  "he": [
+   "והיינו דאמר רבי אלעזר מאי דכתיב עשה נפלאות (גדולות) לבדו וברוך שם כבודו לעולם אפילו בעל הנס אינו מכיר בנסו"
+  ],
+  "en": [
+   "<b>And this</b> statement <b>is</b> identical to <b>that which Rabbi Elazar said: What</b> is the meaning of that <b>which is written:</b> “Blessed be the L-rd G-d, the G-d of Israel, <b>Who does wondrous things alone; and blessed be His glorious name forever”</b> (Psalms 72:18–19)? What does it mean that G-d “does wondrous things alone”? It means that <b>even the one for whom the miracle was performed does not recognize the miracle</b> that was performed for <b>him.</b>"
+  ],
+  "de": [
+   "Das ist es, was R. Elea͑zar gesagt hat: Es heißt:<i>er allein tut Wunder, und gepriesen sei sein herrlicher Name ewiglich</i>; selbst der, dem das Wunder geschehen, kennt das Wunder nicht."
+  ],
+  "versions": {
+   "he": {
+    "title": "William Davidson Edition - Aramaic",
+    "license": "CC-BY-NC",
+    "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+   },
+   "en": {
+    "title": "William Davidson Edition - English",
+    "license": "CC-BY-NC",
+    "source": "https://korenpub.com/collections/the-noe-edition-koren-talmud-bavli-1"
+   },
+   "de": {
+    "title": "Talmud Bavli. German trans. by Lazarus Goldschmidt, 1929 [de]",
+    "license": "Public Domain",
+    "source": "https://www.nli.org.il/he/books/NNL_ALEPH001042448/NLI"
    }
   }
  },
