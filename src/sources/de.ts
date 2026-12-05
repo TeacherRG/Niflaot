@@ -357,4 +357,8 @@ export const PROJECT_DE: Record<string, string[]> = {
   "bht-42-15": ["<b>Es sei denn, wenn kommt [ki im bewo]</b> — „bewo“ ergibt die Zahl 11: Ihr kommt hier nicht heraus, bis elf Brüder kommen."],
   "bht-42-17": ["<b>In Gewahrsam für drei Tage [el mischmar schloschet jamim]</b> — entsprechend den drei Dingen, die sie ihm angetan hatten: „sie zogen ihm sein Hemd aus“, „sie warfen ihn“ und „sie verkauften ihn“."],
   "bht-43-11": ["<b>Ein wenig Balsam und ein wenig Honig usw. [meat zori umeat dwasch]</b> — sechs Arten brachten sie ihm als Geschenk, entsprechend den sechs Söhnen der Stammmütter: jeder eine Art."],
+  // „Niflaot des Rebben“ · Mikez (Likkutej Sichot, Bd. 25, Mikez 2)
+  'rambam-chanukah-3-1': [
+    'Zur Zeit des Zweiten Tempels erließen die Könige von Griechenland Verordnungen gegen Israel: Sie hoben ihr Gesetz auf und ließen sie nicht Tora lernen und die Gebote halten; sie legten Hand an ihr Vermögen und an ihre Töchter, drangen in den Tempel ein, rissen Breschen hinein und machten das Reine unrein. Israel litt sehr unter ihnen, und sie bedrängten es schwer — bis der G-tt unserer Väter sich ihrer erbarmte, sie aus ihrer Hand befreite und rettete. Da siegten die Söhne der Hasmonäer, die Hohepriester, erschlugen sie und befreiten Israel aus ihrer Hand; sie setzten einen König aus den Kohanim ein, und das Königtum kehrte für mehr als zweihundert Jahre zu Israel zurück — bis zur zweiten Zerstörung [des Tempels].',
+  ],
 };

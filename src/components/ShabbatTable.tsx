@@ -40,7 +40,7 @@ function Sicha({ lesson }: { lesson: Lesson }) {
         <div key={ri} className="st-part">
           <h4>{r.title}</h4>
           <p>
-            <b>{r.reveal.h}.</b> <Html html={stripFootnotes(r.reveal.p)} />
+            <b>{r.reveal.h}{/[.?!…]$/.test(r.reveal.h) ? '' : '.'}</b> <Html html={stripFootnotes(r.reveal.p)} />
           </p>
         </div>
       ))}

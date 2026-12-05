@@ -15,6 +15,8 @@
  * `OG_ONLY=tehillim,quiz` — only these previews (no icons, no covers), so the other files stay untouched.
  *
  * Uses the pre-installed Chromium (/opt/pw-browsers) and the site's Google Fonts.
+ * `OG_FONTS=local` — where Google Fonts are closed (a cloud session: the proxy answers 403 and the picture would be drawn
+ * in fallback fonts): the same families from node_modules/@fontsource, the fonts the site itself is built with.
  */
 import { mkdirSync, readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
@@ -92,6 +94,26 @@ const lessonPage = (l: Lesson) =>
 mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
 const p = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+if (process.env.OG_FONTS === 'local') {
+  const local = (
+    [
+      ['cormorant-garamond', [600, 700]],
+      ['frank-ruhl-libre', [700, 900]],
+      ['manrope', [600, 700]],
+      ['ibm-plex-mono', [600]],
+    ] as [string, number[]][]
+  )
+    .flatMap(([pkg, weights]) =>
+      weights.map((w) =>
+        readFileSync(`node_modules/@fontsource/${pkg}/${w}.css`, 'utf8').replace(
+          /url\(\.\/files\/([^)]+\.woff2)\) format\('woff2'\)(?:,\s*url\([^)]+\) format\('woff'\))?/g,
+          (_, f: string) => `url(data:font/woff2;base64,${readFileSync(`node_modules/@fontsource/${pkg}/files/${f}`).toString('base64')}) format('woff2')`,
+        ),
+      ),
+    )
+    .join('\n');
+  await p.route('https://fonts.googleapis.com/**', (r) => r.fulfill({ contentType: 'text/css', body: local }));
+}
 const shots: [string, string][] = [
   [
     'site',

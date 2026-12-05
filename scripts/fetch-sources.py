@@ -5,6 +5,10 @@ Downloads the primary-source passages quoted in the lessons from Sefaria's publi
 src/sources/sefaria.json. Run it again after adding a source to SOURCES below:
 
     python3 scripts/fetch-sources.py
+    python3 scripts/fetch-sources.py only gen-43-12 rashi-43-14      # just these; the rest of sefaria.json stays as it is
+
+`only` is the way for a new lesson: nothing already published changes, and a file renamed in the export (05.12.2026:
+«Onkelos Genesis» — 404, the full run stops on it) does not stand in the way.
 
 Hebrew/Aramaic and English are taken verbatim (HTML tags reduced to <b>/<i>); Divine Names are
 written respectfully (יהוה → ה׳, אלהים → אלקים, ה׳ צבאות → ה׳ צב-אות; Бог → Б-г, God → G-d, Lord → L-rd, Gott → G-tt). Russian comes from Sefaria where a
@@ -127,6 +131,7 @@ MT_KINGS = 'Sefer Shoftim/Mishneh Torah, Kings and Wars/'
 MT_KINGS_DE = 'Jad Haghasakkah, trans. by L. Mandelstamm. St. Petersburg, 1851. Corrected and edited by Igor Itkin - German [de].json'
 MT_YESODEI = 'Sefer Madda/Mishneh Torah, Foundations of the Torah/'
 MT_VESSELS = 'Sefer Avodah/Mishneh Torah, Vessels of the Sanctuary and Those Who Serve Therein/'
+MT_CHANUKAH = 'Sefer Zemanim/Mishneh Torah, Scroll of Esther and Hanukkah/'
 def kings(h):
     return rambam(MT_KINGS, 'Законы царей', 'Laws of Kings', 'Gesetze der Könige', 'Mishneh Torah, Kings and Wars', 1, h, MT_KINGS_DE)
 def vessels(h):
@@ -588,6 +593,28 @@ SOURCES = {
     **{f'bht-{c}-{v}-{k + 1}': bht_one(c, v, k) for c, v, k in [(41, 1, 0), (42, 7, 0), (42, 7, 1), (42, 11, 0), (42, 11, 2), (42, 11, 3)]},
 }
 
+# «Нифлаот Ребе» · Микец (`21-rebbe-miketz`): «Ликутей сихот», т. 25, Микец 2 — вопрос к Раши на «וא-ל ש-די יתן לכם רחמים» (Берешит 43:14)
+SOURCES.update({
+    'gen-43-12': ('Genesis', 43, 12, 14),
+    'rashi-43-14': rashi(43, 14, 0),
+    'gen-21-17': ('Genesis', 21, 17, 17),
+    'rashi-21-17': rashi(21, 17, 0),
+    'gen-28-3': ('Genesis', 28, 3, 3),
+    'gen-42-2': ('Genesis', 42, 2, 2),
+    'rashi-42-2': rashi(42, 2, 0),
+    'gen-42-21': ('Genesis', 42, 21, 21),
+    'gen-42-28': ('Genesis', 42, 28, 28),
+    'gen-42-36': ('Genesis', 42, 36, 36),
+    'gen-42-38': ('Genesis', 42, 38, 38),
+    'deut-15-18': ('Deuteronomy', 15, 18, 18),
+    'gen-42-29': ('Genesis', 42, 29, 34),
+    'bereshit-rabbah-92-3': rabbah('Bereshit Rabbah', 'Берешит Раба', 'Bereshit Rabbah', 'Bereschit Rabba', 92, 3, BR_DE),
+    'bereshit-rabbah-82-6': rabbah('Bereshit Rabbah', 'Берешит Раба', 'Bereshit Rabbah', 'Bereschit Rabba', 82, 6, BR_DE),
+    'rambam-chanukah-3-1': rambam(MT_CHANUKAH, 'Законы Мегилы и Хануки', 'Laws of Megillah and Chanukah', 'Gesetze über Megilla und Chanukka',
+                                  'Mishneh Torah, Scroll of Esther and Hanukkah', 3, 1),
+    'niddah-31a': ('Niddah', '31a', 14, 16),
+})
+
 # «Бааль ґа-Турим по дням» (src/core/turimDaily.ts): the verse of every Baal HaTurim comment, one verse each — `torah-<ch>-<v>`,
 # with vowel points (Tanach with Nikkud) and the Names as on Sefaria
 SOURCES['torah-26-20-22'] = ('Genesis', 26, 20, 22)
@@ -633,6 +660,11 @@ CUTS = {
 # Chapter headings of an English edition that sit inside the quoted paragraph (Friedlander's PdRE 33) are cut
 EN_CUTS = {
     'pdre-33': ['<b>ELISHA AND THE SHUNAMMITE WOMAN </b> '],
+}
+
+# Misprints of an English edition (brackets that changed places next to a Hebrew word): [as printed, corrected]
+EN_FIXES = {
+    'rashi-42-2': [('(רד״ו (210 (Genesis Rabbah 91:2)', 'רד״ו (210) (Genesis Rabbah 91:2)')],
 }
 
 KIND = {
@@ -736,6 +768,7 @@ def clean(s, lang, names=True):
         s = re.sub(r'\bБож(ий|ья|ье|ьи|ьего|ьей|ьему|ьим|ьих|ественн\w*)\b', lambda m: 'Б-ж' + m.group(1), s)
     if lang == 'en':
         s = re.sub(r'\bGod\b', 'G-d', s)
+        s = re.sub(r'\bGOD\b', 'G-D', s)
         s = re.sub(r'\b(LORD|Lord)\b', 'L-rd', s)
     if lang == 'de':
         s = re.sub(r'\bGott(es|e)?\b', lambda m: 'G-tt' + (m.group(1) or ''), s)
@@ -829,9 +862,20 @@ if __name__ == '__main__':
             cmd_find(sys.argv[2], sys.argv[3:])
         sys.exit(0)
 
-    # ───────────────────────── fetch all SOURCES ─────────────────────────
+    # ───────────────────────── fetch all SOURCES (or `only` the listed ones) ─────────────────────────
+    only, kept = None, {}
+    if len(sys.argv) > 1:
+        assert sys.argv[1] == 'only' and len(sys.argv) > 2, 'usage: fetch-sources.py [only <id> …] | ls <folder> | find <book> <words…>'
+        only = set(sys.argv[2:])
+        assert only <= set(SOURCES), f'not in SOURCES: {sorted(only - set(SOURCES))}'
+        kept = json.loads(OUT.read_text(encoding='utf-8'))
     out = {}
     for sid, spec in SOURCES.items():
+        if only is not None and sid not in only:
+            # as fetched before; the file keeps the order of SOURCES
+            assert sid in kept, f'{sid} is not in sefaria.json yet — name it after `only` too'
+            out[sid] = kept[sid]
+            continue
         if isinstance(spec, tuple) and spec[0] == 'custom':
             _, t_ru, t_en, t_de, ref, kind, he_p, en_p, de_p, path = spec
             he_d, en_d = load(he_p), load(en_p)
@@ -892,6 +936,9 @@ if __name__ == '__main__':
         for cut in EN_CUTS.get(sid, []):
             assert sum(cut in e for e in out[sid]['en']) == 1, f'{sid}: English cut {cut} not found'
             out[sid]['en'] = [e.replace(cut, '') for e in out[sid]['en']]
+        for wrong, right in EN_FIXES.get(sid, []):
+            assert sum(wrong in e for e in out[sid]['en']) == 1, f'{sid}: English misprint {wrong} not found'
+            out[sid]['en'] = [e.replace(wrong, right) for e in out[sid]['en']]
         for cut, rest in CUTS.get(sid, []):
             assert sum(cut in h for h in out[sid]['he']) == 1, f'{sid}: cut {cut} not found'
             out[sid]['he'] = [h.replace(cut, rest) for h in out[sid]['he']]
