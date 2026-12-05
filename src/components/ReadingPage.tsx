@@ -639,6 +639,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
               {t('reading.noLetters')} <a href="#/letters">{t('abc.title')}</a>
             </p>
           )}
+        </header>
 
         {!rambanLetter && !haazinu && !mine && (
           <>
@@ -1000,7 +1001,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
                           ),
                         )}
                       </p>
-                      {rambanLetter && view.glossLang !== 'none' && section.translations?.[view.glossLang]?.[vi] && <p className="rd-v rd-translation" lang={view.glossLang} dir="auto" style={{ textAlign: 'start', direction: 'auto', margin: '0.25em 0 1.1em', fontSize: '0.92em', lineHeight: 1.65 }}>{section.translations[view.glossLang][vi]}</p>}
+                      {rambanLetter && view.glossLang !== 'none' && section.translations?.[view.glossLang]?.[vi] && <p className="rd-v rd-translation" lang={view.glossLang} dir="auto" style={{ textAlign: 'start', margin: '0.25em 0 1.1em', fontSize: '0.92em', lineHeight: 1.65 }}>{section.translations[view.glossLang][vi]}</p>}
                       </Fragment>
                     );
                   })}
