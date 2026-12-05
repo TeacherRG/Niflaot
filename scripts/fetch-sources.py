@@ -588,6 +588,20 @@ SOURCES = {
     **{f'bht-{c}-{v}-{k + 1}': bht_one(c, v, k) for c, v, k in [(41, 1, 0), (42, 7, 0), (42, 7, 1), (42, 11, 0), (42, 11, 2), (42, 11, 3)]},
 }
 
+# «Нифлаот Ребе» · Микец (`21-rebbe-miketz`): «Ликутей сихот», т. 25, Микец 2 — вопрос к Раши на «ва-Эль Шаддай йитен лахем рахамим»
+SOURCES.update({
+    'gen-43-12': ('Genesis', 43, 12, 14),
+    'rashi-43-14': rashi(43, 14, 0),
+    'gen-21-17': ('Genesis', 21, 17, 17),
+    'gen-28-3': ('Genesis', 28, 3, 3),
+    'gen-42-2': ('Genesis', 42, 2, 2),
+    'gen-42-21': ('Genesis', 42, 21, 21),
+    'gen-42-28': ('Genesis', 42, 28, 28),
+    'gen-42-36': ('Genesis', 42, 36, 36),
+    'gen-42-38': ('Genesis', 42, 38, 38),
+    'deut-15-18': ('Deuteronomy', 15, 18, 18),
+})
+
 # «Бааль ґа-Турим по дням» (src/core/turimDaily.ts): the verse of every Baal HaTurim comment, one verse each — `torah-<ch>-<v>`,
 # with vowel points (Tanach with Nikkud) and the Names as on Sefaria
 SOURCES['torah-26-20-22'] = ('Genesis', 26, 20, 22)
