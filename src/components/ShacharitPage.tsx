@@ -313,17 +313,20 @@ const PrayerLine = memo(function PrayerLine({ line, tr, lang, pron, taamim, dir,
     return (
       <div className="shacharit-line he" dir="rtl" lang="he">
         {line.lead && `${line.lead} `}
-        {line.words.map((w) => (
-          <span key={w.i}>
-            {w.notes && <Notes keys={w.notes} />}
-            {w.pre}
-            <span data-i={w.i} className={cls(w)} onClick={() => onTap(w.i)}>
-              {he(w.he)}
+        {line.words.map((w, k) => {
+          const tail = k === line.words.length - 1 && line.tail;
+          return (
+            <span key={w.i} className={tail ? 'sd-tail-hold' : undefined}>
+              {w.notes && <Notes keys={w.notes} />}
+              {w.pre}
+              <span data-i={w.i} className={cls(w)} onClick={() => onTap(w.i)}>
+                {he(w.he)}
+              </span>
+              {w.gap}{' '}
+              {tail && <Notes keys={tail} />}
             </span>
-            {w.gap}{' '}
-          </span>
-        ))}
-        {line.tail && <Notes keys={line.tail} />}
+          );
+        })}
       </div>
     );
   // слово с пустым переводом — часть перевода соседнего (שִׁשָּׁה עָשָׂר — «sechzehn», ואחר כך — «und danach»): такие слова стоят
@@ -359,13 +362,16 @@ const PrayerLine = memo(function PrayerLine({ line, tr, lang, pron, taamim, dir,
   );
   return (
     <div className={`shacharit-line shacharit-duo${tr === 'tr' ? ' shacharit-tr' : ''}`} dir={dir} lang={lang}>
-      {groups.map((g) => {
+      {groups.map((g, gi) => {
         const first = line.words[g[0]];
+        // пометка конца строки («Ана бе-хоах»: אב״ג ית״ץ) — вместе с последним словом, чтобы не уехать на отдельный ряд
+        const tail = gi === groups.length - 1 && line.tail;
         if (g.length === 1)
           return (
-            <span key={first.i}>
+            <span key={first.i} className={tail ? 'sd-tail-hold' : undefined}>
               {first.notes && <Notes keys={first.notes} />}
               {word(first, g[0], true)}{' '}
+              {tail && <Notes keys={tail} />}
             </span>
           );
         const head = g.find((k) => glossOf(glossary, line.words, k) !== '') ?? g[0];
@@ -378,17 +384,17 @@ const PrayerLine = memo(function PrayerLine({ line, tr, lang, pron, taamim, dir,
         );
         const on = g.some((k) => line.words[k].i === active);
         return (
-          <span key={first.i}>
+          <span key={first.i} className={tail ? 'sd-tail-hold' : undefined}>
             {first.notes && <Notes keys={first.notes} />}
             <span className={`shacharit-pair${on ? ' rd-on' : ''}`}>
               {tr === 'he' && gl}
               <span className="shacharit-pair-words">{g.map((k) => <Fragment key={line.words[k].i}>{word(line.words[k], k, false)}</Fragment>)}</span>
               {tr !== 'he' && gl}
             </span>{' '}
+            {tail && <Notes keys={tail} />}
           </span>
         );
       })}
-      {line.tail && <Notes keys={line.tail} />}
     </div>
   );
 });
