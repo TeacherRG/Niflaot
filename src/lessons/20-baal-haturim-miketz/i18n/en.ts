@@ -284,7 +284,7 @@ const en: LessonText = {
       },
       {
         title: 'Right words',
-        caption: 'A man speaks, people listen',
+        caption: 'Yosef speaks, Pharaoh listens',
         verse: '“and by your word shall all my people be sustained”',
         quote: '“Shall be sustained” — “he kisses the lips who gives right answers.”',
         explain: 'The word “yishak” is also in Proverbs: “he kisses the lips who gives right answers.” Yosef told Pharaoh the truth — and so the whole kingdom came to live “by his word.”',
@@ -316,7 +316,7 @@ const en: LessonText = {
       },
       {
         title: 'The angel reminded him',
-        caption: 'Wings over a road',
+        caption: 'The brothers bow; Yosef knows them',
         verse: '“and he recognized them, and made himself a stranger to them”',
         quote: '“And he made himself a stranger” — in gematria “through the man — Gavriel.”',
         explain: 'The word ויתנכר = 686, and על ידי האיש גבריאל = 686. Yosef wanted to embrace his brothers, but the angel Gavriel reminded him that the time had not yet come.',
@@ -324,7 +324,7 @@ const en: LessonText = {
       },
       {
         title: 'Kalev',
-        caption: 'A cluster of grapes on a pole',
+        caption: 'A cluster of grapes',
         verse: '“your servants were not spies”',
         quote: '“Were not” — in gematria “Kalev.”',
         explain: 'לא היו = 31 + 21 = 52, and כלב (“Kalev”) = 52. From Yehudah will come Kalev — one of the two faithful scouts who brought a huge cluster of grapes from the Land of Israel.',
@@ -332,7 +332,7 @@ const en: LessonText = {
       },
       {
         title: 'Eleven brothers',
-        caption: 'Eleven stars',
+        caption: 'Stars over a town',
         verse: '“unless your youngest brother comes here”',
         quote: '“When … comes” equals eleven: until eleven brothers come.',
         explain: 'The word בבוא = 2 + 2 + 6 + 1 = 11. Yosef told his brothers: you will not leave here until all eleven come — including the youngest, Binyamin.',
