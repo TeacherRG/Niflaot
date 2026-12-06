@@ -591,6 +591,18 @@ SOURCES = {
     'gen-43-11': ('Genesis', 43, 11, 11),
     **{f'bht-{c}-{v}': bht(c, v) for c, v in [(41, 2), (41, 5), (41, 34), (41, 40), (41, 45), (41, 50), (42, 6), (42, 15), (42, 17), (43, 11)]},
     **{f'bht-{c}-{v}-{k + 1}': bht_one(c, v, k) for c, v, k in [(41, 1, 0), (42, 7, 0), (42, 7, 1), (42, 11, 0), (42, 11, 2), (42, 11, 3)]},
+    # Бааль ґа-Турим · Ваигаш (урок №13)
+    'gen-44-18': ('Genesis', 44, 18, 18),
+    'gen-45-5': ('Genesis', 45, 5, 5),
+    'gen-4-23': ('Genesis', 4, 23, 23),
+    'gen-45-24': ('Genesis', 45, 24, 24),
+    'gen-45-26': ('Genesis', 45, 26, 27),
+    'gen-46-2': ('Genesis', 46, 2, 4),
+    'gen-47-6': ('Genesis', 47, 6, 7),
+    'gen-47-23': ('Genesis', 47, 23, 24),
+    'rashi-45-27': rashi(45, 27, 0),
+    **{f'bht-{c}-{v}': bht(c, v) for c, v in [(44, 29), (45, 11), (45, 26), (46, 2), (47, 7), (47, 23)]},
+    **{f'bht-{c}-{v}-{k + 1}': bht_one(c, v, k) for c, v, k in [(44, 18, 1), (44, 18, 3), (44, 20, 0), (45, 24, 0), (45, 24, 1), (45, 27, 0), (45, 27, 1), (46, 4, 0), (47, 6, 0)]},
 }
 
 # «Нифлаот Ребе» · Микец (`21-rebbe-miketz`): «Ликутей сихот», т. 25, Микец 2 — вопрос к Раши на «וא-ל ש-די יתן לכם רחמים» (Берешит 43:14)
@@ -639,6 +651,8 @@ for _id in [k for k in SOURCES if k.startswith('bht-')]:
 FIXES = {
     'bht-6-11-2': [('חמם', 'חמס')],
     'bht-25-27': [('משכנכנסו', 'משנכנסו')],
+    # the verse (Bereshit 45:24) and the next comment write אלהם; with י the number would not add up (733 ≠ 723)
+    'bht-45-24-2': [('אליהם', 'אלהם')],
 }
 
 # Gematriot of a comment that don't add up in our spelling are not quoted (CLAUDE.md: a number that doesn't add up
@@ -665,6 +679,7 @@ EN_CUTS = {
 # Misprints of an English edition (brackets that changed places next to a Hebrew word): [as printed, corrected]
 EN_FIXES = {
     'rashi-42-2': [('(רד״ו (210 (Genesis Rabbah 91:2)', 'רד״ו (210) (Genesis Rabbah 91:2)')],
+    'rashi-45-27': [('.(פג ALL THE WORDS', 'ALL THE WORDS')],
 }
 
 KIND = {
