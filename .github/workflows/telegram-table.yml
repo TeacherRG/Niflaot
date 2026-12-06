@@ -9,9 +9,17 @@ name: К шабатнему столу в Telegram
 # Manual run (Run workflow): posts the sheet of the coming Shabbat right away, unless today is already done; «force» —
 # post again anyway. Setup: the same secret TELEGRAM_BOT_TOKEN and variables TELEGRAM_CHAT_RU / _EN / _DE as
 # «Загадка недели»; a language without a channel is skipped.
+# 06.12.2026: GitHub started only 1–2 of the attempts a day, at random hours (2–4.12: none in the window at all) — now a few
+# attempts at odd minutes from the night on, and one that comes early waits for the hour instead of giving up.
 on:
   schedule:
-    - cron: '*/10 6-9 * * 5'
+    - cron: '13 1 * * 5'
+    - cron: '43 2 * * 5'
+    - cron: '17 4 * * 5'
+    - cron: '47 5 * * 5'
+    - cron: '23 7 * * 5'
+    - cron: '53 8 * * 5'
+    - cron: '29 10 * * 5'
   workflow_dispatch:
     inputs:
       force:
@@ -30,6 +38,7 @@ concurrency:
 jobs:
   post:
     runs-on: ubuntu-latest
+    timeout-minutes: 360
     env:
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_RU: ${{ vars.TELEGRAM_CHAT_RU || secrets.TELEGRAM_CHAT_RU }}
@@ -46,7 +55,6 @@ jobs:
         run: |
           echo "date=$(date -u +%F)" >> "$GITHUB_OUTPUT"
           hour=$(TZ=Europe/Vienna date +%-H)
-          if [ -n "$TELEGRAM_SCHEDULE" ] && [ "$hour" -lt 8 ]; then echo "early=true" >> "$GITHUB_OUTPUT"; echo "В Вене $hour ч — до 8:00 не публикуем."; fi
       # has today's post already gone out? (lookup only — nothing to download)
       - name: Already done today?
         id: posted
@@ -59,6 +67,14 @@ jobs:
       - name: Skip
         if: steps.posted.outputs.cache-hit == 'true' && !inputs.force
         run: echo "За ${{ steps.day.outputs.date }} всё уже сделано (пост вышел или публиковать нечего) — эта попытка ничего не делает."
+      # 06.12.2026: GitHub started only 1–2 of the scheduled attempts a day, at random hours, so an attempt that came
+      # before 8:00 Vienna no longer gives up — it waits here (up to 5 h; the attempts that come meanwhile queue behind it
+      # and then see the day's mark)
+      - name: Wait for 8:00 Vienna
+        if: steps.day.outputs.early != 'true' && steps.posted.outputs.cache-hit != 'true' && github.event_name == 'schedule'
+        run: |
+          now=$(date +%s); at=$(TZ=Europe/Vienna date -d "today 8:00" +%s)
+          if [ "$now" -lt "$at" ]; then w=$((at - now)); echo "В Вене $(TZ=Europe/Vienna date +%H:%M) — ждём до 8:00 ($((w / 60)) мин)."; sleep "$w"; fi
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         if: steps.day.outputs.early != 'true' && (steps.posted.outputs.cache-hit != 'true' || inputs.force)
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0

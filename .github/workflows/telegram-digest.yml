@@ -11,12 +11,25 @@ name: Неделя в Академии в Telegram
 # Manual run (Run workflow): posts the digest of this week so far right away, unless today is already done; «force» —
 # post again anyway. Setup: the same secret TELEGRAM_BOT_TOKEN and variables TELEGRAM_CHAT_RU / _EN / _DE as
 # «К шабатнему столу»; a language without a channel is skipped.
+# 06.12.2026: GitHub started only 1–2 of the attempts a day, at random hours (2–4.12: none in the window at all) — now a few
+# attempts at odd minutes from the night on, and one that comes early waits for the hour instead of giving up.
 on:
   schedule:
     # Wednesday (until 18:50 UTC — GitHub often starts only one of these, late), and Thursday morning to catch up on a
     # week whose Wednesday failed (11.11.2026: the only Wednesday run failed) — the mark is per week, so it posts once
-    - cron: '*/10 7-17 * * 3'
-    - cron: '*/10 7-12 * * 4'
+    - cron: '13 1 * * 3'
+    - cron: '43 2 * * 3'
+    - cron: '17 4 * * 3'
+    - cron: '47 5 * * 3'
+    - cron: '23 7 * * 3'
+    - cron: '53 8 * * 3'
+    - cron: '29 11 * * 3'
+    - cron: '7 14 * * 3'
+    - cron: '41 16 * * 3'
+    - cron: '19 2 * * 4'
+    - cron: '49 4 * * 4'
+    - cron: '27 7 * * 4'
+    - cron: '57 9 * * 4'
   workflow_dispatch:
     inputs:
       force:
@@ -35,6 +48,7 @@ concurrency:
 jobs:
   post:
     runs-on: ubuntu-latest
+    timeout-minutes: 360
     env:
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       ASSISTANT_URL: ${{ vars.ASSISTANT_URL }}
@@ -57,7 +71,6 @@ jobs:
           # the week's mark: its Sunday — Wednesday and the Thursday catch-up share it
           echo "week=$(date -u -d "-$(date -u +%w) days" +%F)" >> "$GITHUB_OUTPUT"
           hour=$(TZ=Europe/Vienna date +%-H)
-          if [ -n "$TELEGRAM_SCHEDULE" ] && [ "$hour" -lt 9 ]; then echo "early=true" >> "$GITHUB_OUTPUT"; echo "В Вене $hour ч — до 9:00 не публикуем."; fi
           if [ -n "$TELEGRAM_SCHEDULE" ] && [ "$hour" -ge 20 ]; then echo "early=true" >> "$GITHUB_OUTPUT"; echo "В Вене $hour ч — поздно, ночью не публикуем."; fi
       # has today's post already gone out? (lookup only — nothing to download)
       - name: Already done today?
@@ -71,6 +84,14 @@ jobs:
       - name: Skip
         if: steps.posted.outputs.cache-hit == 'true' && !inputs.force
         run: echo "За неделю ${{ steps.day.outputs.week }} всё уже сделано (пост вышел или публиковать нечего) — эта попытка ничего не делает."
+      # 06.12.2026: GitHub started only 1–2 of the scheduled attempts a day, at random hours, so an attempt that came
+      # before 9:00 Vienna no longer gives up — it waits here (up to 5 h; the attempts that come meanwhile queue behind it
+      # and then see the day's mark)
+      - name: Wait for 9:00 Vienna
+        if: steps.day.outputs.early != 'true' && steps.posted.outputs.cache-hit != 'true' && github.event_name == 'schedule'
+        run: |
+          now=$(date +%s); at=$(TZ=Europe/Vienna date -d "today 9:00" +%s)
+          if [ "$now" -lt "$at" ]; then w=$((at - now)); echo "В Вене $(TZ=Europe/Vienna date +%H:%M) — ждём до 9:00 ($((w / 60)) мин)."; sleep "$w"; fi
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         if: steps.day.outputs.early != 'true' && (steps.posted.outputs.cache-hit != 'true' || inputs.force)
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
