@@ -229,7 +229,7 @@ for (const prayer of PRAYERS) {
   const siddur = JSON.parse(readFileSync(new URL(`../public/reading/siddur/${prayer}-he.json`, import.meta.url), 'utf8')) as {
     sections: { title: string; lines: string[] }[];
   };
-  if (siddur.sections.length < (prayer === 'shacharit' ? 10 : 3)) errors.push(`${prayer}: ${siddur.sections.length} разделов`);
+  if (siddur.sections.length < (prayer === 'shacharit' ? 10 : prayer === 'chanukah' ? 1 : 3)) errors.push(`${prayer}: ${siddur.sections.length} разделов`);
   siddurSections.push(`${prayer} ${siddur.sections.length}`);
   for (const sec of siddur.sections)
     for (const raw of sec.lines) {
@@ -360,8 +360,34 @@ for (let c = 1; c <= CHAPTERS; c++) {
   });
 }
 
+// «Письмо Рамбана» (#/reading/ramban): full translation of every paragraph in each site language.
+const ramban = JSON.parse(readFileSync(new URL('../public/reading/ramban-letter.json', import.meta.url), 'utf8')) as { verses: string[]; translations: Record<string, string[]>; gloss: Record<string, string[][]> };
+for (const lang of ['ru', 'en', 'de', 'uk']) {
+  const tr = ramban.translations?.[lang] ?? [];
+  if (tr.length !== ramban.verses.length) errors.push(`Письмо Рамбана: перевод ${lang} — ${tr.length} абзацев, в тексте ${ramban.verses.length}`);
+  tr.forEach((x, i) => {
+    if (!x?.trim()) errors.push(`Письмо Рамбана ${lang} ${i + 1}: пустой перевод`);
+    if (/\bGott\b|\bGod\b|\bLord\b|\bБог|\bГосподь|Hölle|пекл|\bад\b/.test(x)) errors.push(`Письмо Рамбана ${lang} ${i + 1}: Имена и стиль — G-tt, G-d, L-rd, Б-г, Г-сподь, Gehinnom`);
+  });
+}
+
+// …and word by word, like Tehillim and the siddur (owner, 06.12.2026): one gloss per chunk with letters
+let rambanGloss = 0;
+for (const lang of ['ru', 'en', 'de', 'uk']) {
+  ramban.verses.forEach((v, i) => {
+    const n = tehChunks(v).length;
+    const g = ramban.gloss?.[lang]?.[i] ?? [];
+    if (g.length !== n) errors.push(`Письмо Рамбана ${lang} ${i + 1}: пословно — ${g.length} слов, в абзаце ${n}`);
+    if (!g.some(Boolean)) errors.push(`Письмо Рамбана ${lang} ${i + 1}: пустой пословный перевод`);
+    for (const x of g) {
+      rambanGloss++;
+      if (/\bGott\b|\bGod\b|\bLord\b|\bБог|Господ|Hölle|пекл|сатан|Satan/.test(x)) errors.push(`Письмо Рамбана ${lang} ${i + 1}: «${x}» — Имена и стиль`);
+    }
+  });
+}
+
 if (errors.length) {
   console.error(errors.slice(0, 20).join('\n'));
   process.exit(1);
 }
-console.log(`✓ Святое чтение: Теґилим — ${CHAPTERS} глав, ${total} слов, кери, Имена; Аазину — ${haazinu.v.length} стихов; шнаим микра — ${SHNAYIM.length} гл., ${shnVerses} стихов; транслит — ${trWords} слов; разметка по паузам — ${timed} записей; маячки «Мысль к стиху» — ${beacons}; сидур — ${siddurSections.join(', ')} разделов, ${siddurWords} слов, пословный перевод — ${glossed} слов; Теґилим по-немецки — ${tehGlossed} слов`);
+console.log(`✓ Святое чтение: Теґилим — ${CHAPTERS} глав, ${total} слов, кери, Имена; Аазину — ${haazinu.v.length} стихов; шнаим микра — ${SHNAYIM.length} гл., ${shnVerses} стихов; транслит — ${trWords} слов; разметка по паузам — ${timed} записей; маячки «Мысль к стиху» — ${beacons}; сидур — ${siddurSections.join(', ')} разделов, ${siddurWords} слов, пословный перевод — ${glossed} слов; Теґилим по-немецки — ${tehGlossed} слов; письмо Рамбана пословно — ${rambanGloss} слов`);

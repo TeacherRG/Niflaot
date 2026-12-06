@@ -261,7 +261,7 @@ export interface View {
   trDir: 'rtl' | 'ltr';
   /** «транслит и иврит»: что крупнее — транслит или иврит */
   trBig: 'tr' | 'he';
-  /** язык пословного перевода сидура (немецкий, украинский); none — показывать транслитерацию */
+  /** язык пословного перевода (сидур — de, uk; Теґилим — de; письмо Рамбана — ru, en, de, uk); none — показывать транслитерацию */
   glossLang: 'none' | GlossLang;
   /** размер текста — шаги от обычного (−3 … +6), иврит и транслит вместе (владелец, 26.11.2026) */
   size: number;
@@ -269,7 +269,7 @@ export interface View {
   bg: ReadingBg;
 }
 /** языки пословного перевода сидура (владелец, 30.11.2026: украинский — в Минхе, Маариве и Биркат ґа-мазон, «как на немецком») */
-export const GLOSS_LANGS = ['de', 'uk'] as const;
+export const GLOSS_LANGS = ['de', 'uk', 'ru', 'en'] as const;
 export type GlossLang = (typeof GLOSS_LANGS)[number];
 /** фон чтения: как на сайте / белый / бежевый / пергамент / сепия / серый / ночь (владелец, 26.11.2026: «бежевый, пергамент и какие ещё обычно ставят») */
 export type ReadingBg = 'site' | 'white' | 'beige' | 'parchment' | 'sepia' | 'gray' | 'night';

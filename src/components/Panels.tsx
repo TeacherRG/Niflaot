@@ -338,6 +338,7 @@ export function Panels() {
             <>
               {link('#/reading', num('ת', true), t('reading.menuItem'))}
               {link('#/reading/haazinu', num('ש', true), t('reading.menuHaazinu'))}
+              {link('#/reading/ramban', num('ר', true), t('reading.rambanLetter'))}
               <details className="menu-group" open={starts('#/reading/siddur')}>
                 <summary className="menu-item">
                   {num('ס', true)}
@@ -348,6 +349,8 @@ export function Panels() {
                 </summary>
                 <div className="menu-sub">
                   {link('#/reading/siddur/shacharit', num('ש', true), t('reading.shacharit'))}
+                  {link('#/reading/siddur/hallel', num('ה', true), t('reading.hallel'))}
+                  {link('#/reading/siddur/chanukah', num('נ', true), t('reading.chanukah'))}
                   {link('#/reading/siddur/mincha', num('מ', true), t('reading.mincha'))}
                   {link('#/reading/siddur/maariv', num('ע', true), t('reading.maariv'))}
                   {link('#/reading/siddur/bedtime', num('ל', true), t('reading.bedtime'))}

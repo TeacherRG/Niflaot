@@ -10,7 +10,7 @@
 
 Маарив в выгрузке — один список без разделов: разделы — по началу молитв (`MAARIV`, номера строк выгрузки).
 
-Запуск: python3 scripts/build-siddur.py → public/reading/siddur/<молитва>-he.json (shacharit, mincha, maariv, bedtime, birkat-hamazon)
+Запуск: python3 scripts/build-siddur.py → public/reading/siddur/<молитва>-he.json (shacharit, hallel, mincha, maariv, bedtime, birkat-hamazon)
 """
 import json
 import re
@@ -76,6 +76,21 @@ BEDTIME = [(('Bedtime Shema',), t, a, b) for t, a, b in [
     ('לבני זוג', 23, 25),
     ('המפיל', 25, 26),
 ]]
+# Галель (владелец, 06.12.2026: «добавь раздел Галель в сидур по тем же принципам»): выгрузка `Hallel`, строки 0–21. Не берём:
+# 22–24 — «יש נוהגין» (стих «ואברהם זקן» и «זבדיה», без огласовок), 25–27 — указания о Кадише и чтении Торы после Галеля.
+# 0 — когда Галель полный и что в другие дни благословляет хазан → пометка ⟦hallel-days⟧; 4 и 7 «בראש חודש ובחוה״מ פסח מדלגין» —
+# в половинный Галель начала Теґилим 115 и 116 не говорят → ⟦?!halfhallel⟧ (`ITEM_CONDS`); «אודך…», «ברוך הבא…» — каждый стих 2 раза
+# (в выгрузке — мелким шрифтом начало стиха после него) → ⟦x2⟧.
+HALLEL = [(('Hallel',), t, a, b) for t, a, b in [
+    ('ברכת ההלל', 0, 4),
+    ('לא לנו', 4, 11),
+    ('תהלים קיח', 11, 21),
+    ('יהללוך', 21, 22),
+]]
+# Зажигание ханукальных свечей (владелец, 06.12.2026: «после Галеля — благословения на зажигание ханукальных свечей по традиции Хабад»):
+# выгрузка `Chanukah`, строки 0–4 (нусах «Теилат Ашем»: «לְהַדְלִיק נֵר חֲנֻכָּה», после зажигания — «הַנֵּרוֹת הַלָּלוּ»; «Маоз цур» в нём нет).
+# 0 — указание (какие благословения, где ставить, порядок свечей) → пометка ⟦chanukah-how⟧; 3 — «שהחיינו» только в первый вечер → ⟦?chanukah1⟧.
+CHANUKAH = [(('Chanukah',), 'הדלקת נרות חנוכה', 0, 5)]
 # огласовки проекта (02.12.2026, раввином не проверено): в выгрузке эти строки без огласовок. Имя — как везде в сидуре (יְיָ),
 # Имена, о буквах которых речь, — словами «הֲוָיָ״ה», «אַדְנוּ״ת» (не «אדני»: транслит прочёл бы Имя), буквы — названиями (יוּ״ד, אָלֶ״ף…); «ע״י» — «עַל יְדֵי».
 _LETTER = ('וְאִם חָטָאתִי, עָוִיתִי, פָּשַׁעְתִּי לְפָנֶיךָ, וּפָגַמְתִּי בְּאוֹת {a} {of} הַגָּדוֹל הֲוָיָ״ה בְּבִטּוּל {mitzva}, '
@@ -160,9 +175,14 @@ TITLES = {
                               'Jehi Razon — die Buchstaben des Namens'),
     'לבני זוג': ('Для супругов', 'For a married couple', 'Für Eheleute'),
     'המפיל': ('Ґа-мапиль', 'Hamapil', 'Ha-Mapil'),
+    'הדלקת נרות חנוכה': ('Зажигание ханукальных свечей', 'Lighting the Chanukah candles', 'Anzünden der Chanukka-Lichter'),
+    'ברכת ההלל': ('Благословение · Теґилим 113–114', 'Blessing · Tehillim 113–114', 'Segen · Tehillim 113–114'),
+    'לא לנו': ('Теґилим 115–117', 'Tehillim 115–117', 'Tehillim 115–117'),
+    'תהלים קיח': ('Теґилим 118 · «Ґоду»', 'Tehillim 118 · Hodu', 'Tehillim 118 · Hodu'),
+    'יהללוך': ('«Йеґалелуха» — благословение в конце', 'Yehalelucha — the closing blessing', 'Jehalelucha — der Schlusssegen'),
     'בריך רחמנא': ('Брих рахамана · коротко после хлеба', 'Brich Rachamana · short blessing after bread', 'Brich Rachamana · kurz nach dem Brot'),
 }
-PRAYERS = {'shacharit': SHACHARIT, 'mincha': MINCHA, 'maariv': MAARIV, 'bedtime': BEDTIME, 'birkat-hamazon': BIRKAT}
+PRAYERS = {'shacharit': SHACHARIT, 'hallel': HALLEL, 'chanukah': CHANUKAH, 'mincha': MINCHA, 'maariv': MAARIV, 'bedtime': BEDTIME, 'birkat-hamazon': BIRKAT}
 # сокращения без огласовок, которые произносят
 KEEP_BARE = {'י״ה', 'בו״ה'}
 MIN_SMALL_RUN = 4
@@ -321,6 +341,10 @@ ITEM_CONDS = {
     ('bedtime', 'וידוי'): [(0, 4, 'tachanun', 'tachanun')],
     ('bedtime', 'יהי רצון — אותיות השם'): [(0, 3, 'tachanun', 'tachanun')],
     ('birkat-hamazon', 'שיר המעלות'): [(1, 1, '!tachanun', 'no-tachanun')],
+    # половинный Галель (Рош ходеш, последние дни Песаха): без Теґилим 115:1–11 и 116:1–11
+    # «שהחיינו» — только в первый вечер Хануки
+    ('chanukah', 'הדלקת נרות חנוכה'): [(3, 3, 'chanukah1', 'chanukah1')],
+    ('hallel', 'לא לנו'): [(1, 1, '!halfhallel', 'half-skip'), (4, 4, '!halfhallel', 'half-skip')],
 }
 # разделы с пометками, как в Амиде (мелкий шрифт → ⟦ключ⟧, условия строк)
 NOTE_SECTIONS = {('birkat-hamazon', 'ברכת המזון')}
@@ -551,6 +575,13 @@ def main() -> None:
                 if name == 'bedtime':
                     # «ג״פ» после стиха — «3 раза»: пометка ⟦x3⟧ перед этим стихом (стих — от прошлого «:»)
                     raw = re.sub(r'(^|:)([^:]*?)\s*<small>\s*ג״פ\s*</small>', r'\1 ⟦x3⟧ \2', raw)
+                if name == 'hallel':
+                    if start + j == 0:
+                        raw = '⟦hallel-days⟧'  # указание — пометкой у первой строки (благословения)
+                    # «אודך… <small>אודך</small>» — стих 2 раза: пометка ⟦x2⟧ перед стихом
+                    raw = re.sub(r'(?:^|(?<=:)|(?<=</small>))(\s*)((?:(?!:).)*?:)\s*<small>[^<]*</small>', r'\1⟦x2⟧ \2', raw)
+                if name == 'chanukah' and start + j == 0:
+                    raw = '⟦chanukah-how⟧'  # указание — пометкой у первого благословения
                 if amidah:
                     raw = re.sub(r'<small>(.*?)</small>', lambda m: note_small(m.group(1)), raw, flags=re.S)
                     raw = re.sub(r'<b>(.*?)</b>', mark_blessing, raw, flags=re.S)
@@ -575,6 +606,13 @@ def main() -> None:
                 lines = [re.sub(r'^((?:⟦[^⟧]*⟧\s*)*)(.*?)\s*(⟦anb\d⟧)\s*$', r'\1\3 \2', l) for l in lines]
                 if not amidah:
                     lines = name_prayers(lines)
+                if name == 'chanukah':
+                    # «הנרות הללו» (единственная строка с ⟦p⟧) — после благословений, с названием над чертой
+                    lines = [re.sub(r'^⟦p⟧ ', '⟦pr-haneirot⟧ ', l) for l in lines]  # в разделе одна такая строка
+                if (name, title) == ('hallel', 'תהלים קיח'):
+                    # Теґилим 118 — одна молитва: черта и большая буква только в начале (строки выгрузки выделены все),
+                    # «הודו ליי» здесь — не «Ґоду» Шахарита
+                    lines = [re.sub(r'^⟦(?:p|pr-hodu)⟧ ', '⟦p⟧ ' if k == 0 else '', l) for k, l in enumerate(lines)]
                 lines = wrap_items(lines, items, ITEM_CONDS.get((name, title), []))
                 # только в строке, где стоят все три (в первой строке «ה׳ הושיעה» — конец «והוא רחום», его говорят один раз)
                 for start_ in TRIPLE.get((name, title), []):
