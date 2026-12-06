@@ -1227,3 +1227,30 @@
 תשלומין|payment, restitution
 לכם|to you, of yours
 ההנה|to give benefit (to another)
+גנבה|theft
+תשלום|payment
+סמא|to blind
+הודאה|admission
+השאיל|to lend
+שואל|borrower
+טיב|nature, business (mah tivo — what is it doing here)
+עכשו|now
+שבורה|injury (a broken limb)
+כופר|one who denies (a debt)
+נפסל|to become unfit, to be disqualified
+התחיב|to become obligated
+מטלטל|movable (of property)
+תביעה|claim, demand
+כנסת|assembly (beit hakeneset — synagogue)
+אמירה|statement
+גוסס|dying person
+חלוצה|a woman who underwent chalitzah
+חשוד|suspect, reputed (to transgress)
+טוען|plaintiff
+כתבה|ketubah (marriage contract)
+כת|group
+מארסה|betrothed (consecrated) woman
+נסתר|to enter into privacy (with a man)
+סתירה|entering into privacy
+סוטה|sotah (a wife suspected of adultery)
+קנוי|warning (of a husband to his wife)
