@@ -1926,7 +1926,7 @@ p.ln-hint .he{font-family:var(--f-he);font-size:18px;color:var(--ink)}
 .tk-chapter{margin:22px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--gold-line);font-family:var(--f-display);font-size:24px}
 .tk-chapter .he{font-family:var(--f-he);font-size:19px;color:var(--gold)}
 .tk-verse{position:relative;padding:12px 0;border-bottom:1px solid var(--line)}
-.tk-num{display:inline-block;margin-bottom:2px;font-size:12px;color:var(--gold)}
+.tk-num{display:inline-block;justify-self:start;margin-bottom:2px;font-size:15px;font-weight:700;color:var(--gold)}
 .tk-he{margin:0;font-family:var(--f-he);font-size:24px;line-height:1.7;text-align:right}
 .tk-en{margin:4px 0 0;font-size:16px;line-height:1.55}
 .tk-st-by{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--tchelet)}

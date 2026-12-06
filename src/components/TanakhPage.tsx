@@ -314,8 +314,8 @@ function Verses({ verses, he, tr, md, rashi, parse, atlas, keys, living, notes }
               </h2>
             )}
             <section className={`tk-verse${he && text ? ' cols' : ''}`} id={`v-${v.b}-${v.c}-${v.v}`}>
-              <span className="tk-num num" aria-label={`${v.c}:${v.v}`}>
-                {v.c}:{v.v}
+              <span className="tk-num he" lang="he" aria-label={`${v.c}:${v.v}`} title={`${v.c}:${v.v}`}>
+                {hebrewNumber(Number(v.v)).replace(/[׳״]/g, '')}
               </span>
               {beacon && !inHebrew && <BeaconButton k={beacon.k} label={beacon.label} />}
               {loose.map((m) => (
