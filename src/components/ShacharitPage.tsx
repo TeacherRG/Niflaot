@@ -17,7 +17,6 @@ import { GO_KEY, PRAYER_KEY, ReadingMenu, sectionId, type SectionName, type TrLa
 
 /** Только слова молитвы — собирает `scripts/build-siddur.py` из JSON сидура (без указаний и пояснений). */
 const textUrl = (prayer: Prayer) => `/reading/siddur/${prayer}-he.json`;
-const SOURCE_URL = 'https://www.sefaria.org/Weekday_Siddur_Chabad';
 const HEBREW_WORD = /[\u05D0-\u05EA\uFB1D-\uFB4F][\u05D0-\u05EA\u05BE\uFB1D-\uFB4F\u0591-\u05C7\u05F0-\u05F4'"]*/gu;
 
 interface ShacharitText {
@@ -1009,10 +1008,6 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
                 <a href="https://thetalkingsiddur.com/" target="_blank" rel="noopener noreferrer">The Talking Siddur</a>
               </p>
             )}
-            <p className="shacharit-credit">
-              {t('reading.shacharitSource', { source: data.version })}{' '}
-              <a href={SOURCE_URL} target="_blank" rel="noopener noreferrer">Sefaria</a>
-            </p>
           </>
         )}
         <Colophon />
