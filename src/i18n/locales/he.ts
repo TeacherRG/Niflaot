@@ -1266,6 +1266,7 @@ const he: Partial<Messages> = {
   'dr.ch.day8': "היום — היום השמיני של חנוכה",
   'dr.ch.until': { one: "עוד יום עד חנוכה", two: "עוד יומיים עד חנוכה", other: "עוד {n} ימים עד חנוכה" },
   'dr.ch.candles': { one: "נר אחד והשמש", two: "שני נרות והשמש", other: "{n} נרות והשמש" },
+  'dr.ch.blessings': "ברכות הדלקת הנרות",
   'dr.f.hei': "ה׳ — חצי קופה",
   'dr.f.gimel': "ג׳ — כל הקופה",
   'dr.f.nun': "נ׳ — כלום",

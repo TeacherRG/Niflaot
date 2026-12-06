@@ -1291,6 +1291,7 @@ const de: Messages = {
   'dr.ch.day8': "Heute – der achte Tag von Chanukka",
   'dr.ch.until': { one: "Noch {n} Tag bis Chanukka", other: "Noch {n} Tage bis Chanukka" },
   'dr.ch.candles': { one: "{n} Licht und der Schamasch", other: "{n} Lichter und der Schamasch" },
+  'dr.ch.blessings': "Segenssprüche für die Lichter",
   'dr.f.hei': "Hei – der halbe Topf",
   'dr.f.gimel': "Gimel – der ganze Topf",
   'dr.f.nun': "Nun – nichts",

@@ -1291,6 +1291,7 @@ const en: Messages = {
   'dr.ch.day8': "Today — the eighth day of Hanukkah",
   'dr.ch.until': { one: "{n} day to Hanukkah", other: "{n} days to Hanukkah" },
   'dr.ch.candles': { one: "{n} candle and the shamash", other: "{n} candles and the shamash" },
+  'dr.ch.blessings': "Blessings for the candles",
   'dr.f.hei': "Hei — half the pot",
   'dr.f.gimel': "Gimel — the whole pot",
   'dr.f.nun': "Nun — nothing",

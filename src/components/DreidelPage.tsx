@@ -442,7 +442,14 @@ function ChanukahBanner({ overlap }: { overlap?: boolean }) {
           {clock.split('').map((c, i) => c === ':' ? <i key={i} className="sep">:</i> : <span key={i + c} className="dg">{c}</span>)}
         </span>
       )}
-      {line && <span className="dreidel-ch-line">{line}{n > 0 && <small>{t('dr.ch.candles', { n })}</small>}</span>}
+      {/* нажатие — благословения на зажигание свечей в сидуре (владелец, 06.12.2026) */}
+      {line && (
+        <a className="dreidel-ch-line dreidel-ch-link" href="#/reading/siddur/chanukah">
+          {line}
+          {n > 0 && <small>{t('dr.ch.candles', { n })}</small>}
+          <span className="dreidel-ch-go">{t('dr.ch.blessings')} →</span>
+        </a>
+      )}
     </div>
   );
 }
