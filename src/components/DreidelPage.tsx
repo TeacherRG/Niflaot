@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
 import { UI_LOCALES, type UiLocale } from '../i18n/config';
 import { useAccount } from '../core/account';
@@ -600,7 +600,7 @@ function GameBoard({ view, me, onSpin, onSettled, offline }: { view: DreidelView
               {!spinning && left !== null && <TurnTimer left={left} text={t('dr.timerOther', { n: left })} />}
             </>
       )}
-      {shown.phase === 'playing' && <PlayerCoins view={shown} spinning={spinning} local={local} deltas={spinning ? undefined : deltas} />}
+      {shown.phase === 'playing' && <PlayerCoins view={shown} spinning={spinning} local={local} deltas={deltas} />}
       {last && !spinning && (
         <div className={'dreidel-result' + (last.delta > 0 ? ' win' : last.delta < 0 ? ' lose' : '')} key={last.id}>
           <strong className="he" lang="he">{shownFace(last.face, pe)}</strong>
@@ -773,33 +773,78 @@ function PlayerCoins({ view, spinning, local, deltas }: { view: DreidelView; spi
   const place = mine ? 1 + view.players.filter((p) => p.coins > mine.coins).length : 0;
   const sign = (n: number) => (n > 0 ? '+' + n : '−' + Math.abs(n));
   const myDelta = mine && deltas?.by[mine.name];
+  // the table is a ranking: most coins first (ties — in the turn order, sharing a place); after each spin the rows that change
+  // place slide to the new one (FLIP), with ▲ / ▼ next to them until the next change
+  const ranked = view.players
+    .map((p, i) => ({ p, i, rank: 1 + view.players.filter((q) => q.coins > p.coins).length }))
+    .sort((a, b) => b.p.coins - a.p.coins || a.i - b.i);
+  const order = ranked.map(({ p, i }) => p.name + '-' + i);
+  const list = useRef<HTMLUListElement>(null);
+  const rects = useRef(new Map<string, DOMRect>());
+  const prevOrder = useRef<string[]>(order);
+  const prevRanks = useRef(new Map<string, number>());
+  const [moves, setMoves] = useState<{ id: number; by: Record<string, number> }>({ id: 0, by: {} });
+  const orderKey = order.join('|');
+  const seenSpin = useRef(deltas?.id ?? 0);
+  useLayoutEffect(() => {
+    const el = list.current;
+    if (!el) return;
+    const before = prevOrder.current;
+    const spin = deltas?.id ?? 0;
+    // a new spin landed: ▲ / ▼ where the place changed (not just the row — when one player drops, the tied ones above keep
+    // their place); they stay until the next spin
+    if (spin !== seenSpin.current) {
+      const by: Record<string, number> = {};
+      ranked.forEach(({ p, i, rank }) => { const k = p.name + '-' + i; const was = prevRanks.current.get(k); if (was && was !== rank) by[k] = was - rank; });
+      setMoves((m) => (Object.keys(by).length ? { id: m.id + 1, by } : Object.keys(m.by).length ? { id: m.id, by: {} } : m));
+    }
+    seenSpin.current = spin;
+    if (before.join('|') !== orderKey) {
+      prevOrder.current = order;
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      for (const li of Array.from(el.children) as HTMLElement[]) {
+        const old = rects.current.get(li.dataset.k ?? '');
+        if (!old || still) continue;
+        const now = li.getBoundingClientRect();
+        const dx = old.left - now.left, dy = old.top - now.top;
+        if (!dx && !dy) continue;
+        li.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], { duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      }
+    }
+    prevRanks.current = new Map(ranked.map(({ p, i, rank }) => [p.name + '-' + i, rank]));
+    rects.current = new Map((Array.from(el.children) as HTMLElement[]).map((li) => [li.dataset.k ?? '', li.getBoundingClientRect()]));
+  });
   return (
     <div className="dreidel-score">
       {mine && (
         <div className={'dreidel-mine' + (mine.coins > 0 ? '' : ' out')} role="status" aria-live="polite">
           <span className="dreidel-mine-label">{t('dr.mineH')}</span>
-          <b className="dreidel-mine-n" key={mine.coins}>{mine.coins} <span aria-hidden="true">🪙</span></b>
-          {myDelta ? <i key={deltas!.id} className={'dreidel-delta ' + (myDelta > 0 ? 'up' : 'down')}>{sign(myDelta)}</i> : null}
+          <b className="dreidel-mine-n" key={'c' + mine.coins}>{mine.coins} <span aria-hidden="true">🪙</span></b>
+          {myDelta ? <i key={'d' + deltas!.id} className={'dreidel-delta ' + (myDelta > 0 ? 'up' : 'down')}>{sign(myDelta)}</i> : null}
           {view.players.length > 1 && <small>{t('dr.place', { p: place, m: view.players.length })}</small>}
         </div>
       )}
       <h3 className="dreidel-score-h">{t('dr.scoreH')}</h3>
-      <ul className="dreidel-coins">
-        {view.players.map((p, i) => {
+      <ul className="dreidel-coins" ref={list}>
+        {ranked.map(({ p, i, rank }) => {
+          const key = p.name + '-' + i;
           const turn = !spinning && view.phase === 'playing' && p.name === view.turnName;
           const isMe = p.name === myName;
           const lead = leaders.length === 1 && leaders[0] === p && view.players.length > 1;
           const d = deltas?.by[p.name];
+          const move = moves.by[key];
           return (
-            <li key={p.name + '-' + i} className={[p.coins > 0 ? '' : 'out', turn ? 'turn' : '', isMe ? 'mine' : ''].filter(Boolean).join(' ') || undefined}>
+            <li key={key} data-k={key} className={[p.coins > 0 ? '' : 'out', turn ? 'turn' : '', isMe ? 'mine' : '', move ? (move > 0 ? 'rose' : 'fell') : ''].filter(Boolean).join(' ') || undefined}>
+              <span className="dreidel-rank" aria-label={t('dr.place', { p: rank, m: view.players.length })}>{rank}</span>
               <span>
                 {turn && <i aria-hidden="true">▶ </i>}
                 {lead && <span className="dreidel-crown" title={t('dr.leader')} aria-label={t('dr.leader')}>👑 </span>}
                 {p.name}{isMe && p.name !== t('dr.you') && <small> · {t('dr.you')}</small>}
               </span>
               <span className="dreidel-coins-n">
-                {d ? <i key={deltas!.id} className={'dreidel-delta ' + (d > 0 ? 'up' : 'down')}>{sign(d)}</i> : null}
-                <b>{p.coins} 🪙</b>
+                {move ? <i key={'m' + moves.id} className={'dreidel-move ' + (move > 0 ? 'up' : 'down')} aria-hidden="true">{move > 0 ? '▲' : '▼'}</i> : null}
+                {d ? <i key={'d' + deltas!.id} className={'dreidel-delta ' + (d > 0 ? 'up' : 'down')}>{sign(d)}</i> : null}
+                <b key={'c' + p.coins} className={d ? 'dreidel-pop' : undefined}>{p.coins} 🪙</b>
               </span>
             </li>
           );

@@ -702,3 +702,17 @@ a.dreidel-ch-link:hover .dreidel-ch-go{background:#E7C66B;color:#1A1F3A}
 .dreidel-score .dreidel-coins{display:grid;grid-template-columns:1fr;gap:6px;overflow-x:visible;overflow-y:auto;max-height:196px;padding:0}
 .dreidel-score .dreidel-coins li{min-width:0;max-width:none;padding:6px 12px}
 @media (min-width:900px){.dreidel-score .dreidel-coins{grid-template-columns:1fr 1fr;max-height:none}}
+/* the ranking: place number, rows that slide to their new place, ▲ / ▼, the coins pop when they change */
+.dreidel-score .dreidel-coins li{position:relative;gap:8px;justify-content:flex-start}
+.dreidel-score .dreidel-coins li>span:first-child{flex:none}
+.dreidel-score .dreidel-coins li>span:nth-child(2){flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.dreidel-rank{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--paper);border:1px solid var(--line);font-family:var(--f-num);font-size:13px;font-weight:700;color:var(--muted)}
+.dreidel-coins li:first-child .dreidel-rank{background:var(--gold-soft);border-color:var(--gold-2);color:var(--gold-deep)}
+.dreidel-move{font-style:normal;font-size:12px;animation:dreidel-in .35s ease-out}
+.dreidel-move.up{color:var(--ok-deep)}.dreidel-move.down{color:var(--bad-deep)}
+.dreidel-coins li.rose{box-shadow:0 0 0 2px color-mix(in srgb,var(--ok) 45%,transparent)}
+.dreidel-coins li.fell{box-shadow:0 0 0 2px color-mix(in srgb,var(--bad) 30%,transparent)}
+.dreidel-coins li.turn.rose,.dreidel-coins li.turn.fell{box-shadow:0 0 0 1px var(--tchelet)}
+.dreidel-pop{display:inline-block;animation:dreidel-pop .5s ease-out}
+@keyframes dreidel-pop{0%{transform:scale(1)}35%{transform:scale(1.3)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.dreidel-move,.dreidel-pop{animation:none}}
