@@ -314,14 +314,11 @@ function Verses({ verses, he, tr, md, rashi, parse, atlas, keys, living, notes }
               </h2>
             )}
             <section className={`tk-verse${he && text ? ' cols' : ''}`} id={`v-${v.b}-${v.c}-${v.v}`}>
-              <span className="tk-num" aria-label={`${v.c}:${v.v}`} title={`${v.c}:${v.v}`}>
-                {text && <span className="tk-num-d num">{v.v}</span>}
-                {he && (
-                  <span className="tk-num-h he" lang="he">
-                    {hebrewNumber(Number(v.v)).replace(/[׳״]/g, '')}
-                  </span>
-                )}
-              </span>
+              {text && (
+                <span className="tk-num num" aria-label={`${v.c}:${v.v}`} title={`${v.c}:${v.v}`}>
+                  {v.v}
+                </span>
+              )}
               {beacon && !inHebrew && <BeaconButton k={beacon.k} label={beacon.label} />}
               {loose.map((m) => (
                 <LivingBeacon key={m.id} id={m.id} label={m.label} phrase={m.phrase} />
@@ -348,6 +345,9 @@ function Verses({ verses, he, tr, md, rashi, parse, atlas, keys, living, notes }
               )}
               {he && (
                 <p className="tk-he he" lang="he" dir="rtl" data-read={notes ? readKey(v, 'he') : undefined}>
+                  <span className="tk-vn no-speak" aria-label={`${v.c}:${v.v}`} title={`${v.c}:${v.v}`}>
+                    {hebrewNumber(Number(v.v)).replace(/[׳״]/g, '')}
+                  </span>
                   {parse ? <HeVerse text={v.he} parse={parse[`${v.b} ${v.c}:${v.v}`]} atlas={atlas?.[`${v.b} ${v.c}:${v.v}`]} beacon={beacon} marks={marks} /> : v.he}
                 </p>
               )}
