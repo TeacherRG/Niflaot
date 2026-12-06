@@ -24,7 +24,7 @@
  */
 import { DurableObject } from 'cloudflare:workers';
 import { parseTanakhSlug, tanakhLang, tanakhNarration, type SpokenDay } from '../../src/core/tanakhNarration';
-import { dropouts, forVoice, healDropouts, MAX_DROPOUTS, takesOf } from '../../src/core/speech';
+import { dropouts, forVoice, healDropouts, MAX_DROPOUTS, narrowBand, takesOf } from '../../src/core/speech';
 
 export interface TtsEnv {
   SITE_URL?: string;
@@ -43,9 +43,10 @@ export interface TtsEnv {
 
 /**
  * The models in the order they are asked. Each has its own daily limit, so when one is spent the next one records.
- * Only models whose sound is clean: the 2.5 models clicked every few words (25.10.2026) and are never used.
+ * Only models whose sound is clean: the 2.5 models clicked every few words (25.10.2026), gemini-3.1-flash-tts-preview —
+ * clicks too (06.12.2026: the one part of six that clicked was its; see `narrowBand`). Neither is ever used.
  */
-const MODELS = ['gemini-3.8-flash-tts', 'gemini-3.1-flash-tts-preview', 'gemini-3.8-flash-lite-tts'];
+const MODELS = ['gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts'];
 const DEFAULT_VOICE = 'Charon';
 const MAX_TEXT = 4000;
 /** a value of SQLite storage is at most 2 MB: a file is kept in pieces of 1 MB */
@@ -156,6 +157,8 @@ export class Narrator extends DurableObject<TtsEnv> {
     this.sql.exec('CREATE TABLE IF NOT EXISTS audio (key TEXT NOT NULL, n INTEGER NOT NULL, data BLOB NOT NULL, PRIMARY KEY (key, n))');
     // recordings whose dropouts were counted once: a stored file is not checked on every request
     this.sql.exec('CREATE TABLE IF NOT EXISTS checked (key TEXT PRIMARY KEY)');
+    // recordings known not to be gemini-3.1-flash-tts-preview's (recorded after it was dropped, or checked by `narrowBand`)
+    this.sql.exec('CREATE TABLE IF NOT EXISTS wide (key TEXT PRIMARY KEY)');
   }
 
   private load(key: string): Uint8Array | null {
@@ -172,6 +175,7 @@ export class Narrator extends DurableObject<TtsEnv> {
       this.sql.exec('DELETE FROM audio WHERE key = ?', key);
       for (let n = 0; n * CHUNK < file.length; n++) this.sql.exec('INSERT INTO audio (key, n, data) VALUES (?, ?, ?)', key, n, file.slice(n * CHUNK, (n + 1) * CHUNK));
       this.sql.exec('INSERT OR REPLACE INTO checked (key) VALUES (?)', key);
+      this.sql.exec('INSERT OR REPLACE INTO wide (key) VALUES (?)', key);
     });
   }
 
@@ -179,6 +183,16 @@ export class Narrator extends DurableObject<TtsEnv> {
   private stored(key: string): Uint8Array | null {
     const file = this.load(key);
     if (!file) return null;
+    // recorded by gemini-3.1-flash-tts-preview (it clicks): dropped once, recorded anew by a model of MODELS
+    if (!this.sql.exec('SELECT 1 FROM wide WHERE key = ?', key).toArray().length) {
+      if (narrowBand(...readWav(file))) {
+        console.error('tts', key, 'stored file is gemini-3.1-flash-tts-preview\'s — recorded again');
+        this.sql.exec('DELETE FROM audio WHERE key = ?', key);
+        this.sql.exec('DELETE FROM checked WHERE key = ?', key);
+        return null;
+      }
+      this.sql.exec('INSERT OR REPLACE INTO wide (key) VALUES (?)', key);
+    }
     if (this.sql.exec('SELECT 1 FROM checked WHERE key = ?', key).toArray().length) return file;
     const holes = dropouts(...readWav(file));
     if (holes > MAX_DROPOUTS) {

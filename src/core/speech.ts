@@ -168,6 +168,19 @@ export function dropouts(pcm: Int16Array, rate: number): number {
 }
 
 /**
+ * A recording by gemini-3.1-flash-tts-preview (owner, 06.12.2026: «в сегодняшнем гемшехе 6 отрывков, 5 нормальных, один
+ * со щелчками» — the one with clicks was recorded by that model when the day's limit of the main one was spent). Its sound
+ * is band-limited: a jump of more than 9000 between two samples happens ≈ 1 time a second, in the 3.8 models' — 15–24
+ * (measured on the same text). The key of a recording does not name its model, so a stored file is told by this.
+ */
+export function narrowBand(pcm: Int16Array, rate: number): boolean {
+  if (pcm.length < rate * 5) return false;
+  let steps = 0;
+  for (let i = 1; i < pcm.length; i++) if (Math.abs(pcm[i] - pcm[i - 1]) > 9000) steps++;
+  return steps / (pcm.length / rate) < 4;
+}
+
+/**
  * A dropout clicks at its edges: the voice jumps to digital zero mid-wave and back (owner, 02.12.2026: «щелчки после
  * нескольких минут; на 1,5× их не слышно» — at 1.5× the browser's time-stretching smooths the jump). The hole itself cannot
  * be filled, but its edges can be softened: the voice fades out over `EDGE` before every run of silence inside the speech
