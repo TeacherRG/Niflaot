@@ -9,7 +9,7 @@ const all = allPassages();
 for (let i = 0; i < all.length; i++) {
   const d = passageDate(i);
   if (!days.includes(d)) continue;
-  for (const lang of ['ru', 'en', 'de'] as const) {
+  for (const lang of ['ru'] as const) {
     const { p } = all[i];
     const n = await hemshechNarration(p.title[lang], p[lang], lang);
     for (const [k, part] of n.parts.entries()) {

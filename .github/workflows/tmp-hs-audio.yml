@@ -2,7 +2,7 @@ name: tmp hemshech audio
 on:
   push:
     branches: [ccr-3253ee8d-3l964e]
-    paths: [scripts/tmp/hs-audio-fetch.ts, .github/workflows/tmp-hs-audio.yml]
+    paths: [scripts/tmp/hs-audio-fetch.ts, scripts/tmp/hs-audio-analyze.ts, .github/workflows/tmp-hs-audio.yml]
 jobs:
   fetch:
     runs-on: ubuntu-latest
@@ -13,5 +13,6 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npx tsx scripts/tmp/hs-audio-fetch.ts
         env: { DAYS: '2026-12-06' }
+      - run: npx tsx scripts/tmp/hs-audio-analyze.ts
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with: { name: hs-audio, path: hs-audio }
