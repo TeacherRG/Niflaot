@@ -4830,7 +4830,6 @@ html[dir=rtl] .rmw .rmw-tr,html[dir=rtl] .rmw .rmw-tr2{direction:ltr;text-align:
 .rmw .rmw-he2{font-size:21px;line-height:1.2;color:var(--ink)}
 .rmw .rmw-tr2{font-size:15px;color:var(--ink)}
 /* Google «preferred sources» — on the phone too, its own line */
-@media (max-width:640px){.site-foot .site-foot-in{flex-wrap:wrap}.site-foot .site-foot-more.site-foot-google{display:block;flex-basis:100%;margin-top:4px;font-size:12.5px;line-height:1.35;white-space:normal;padding-inline-end:52px}}
 
 /* «Моё обучение»: the month in one sentence, and the window «Итоги месяца» (MonthNotice.tsx) */
 .rep-verdict{margin:0 0 14px;padding:12px 14px;border-radius:12px;font-size:1.02rem;line-height:1.45}
