@@ -183,8 +183,9 @@
 
 .dreidel-coins{list-style:none;margin:2px 0 0;padding:0;width:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .dreidel-coins li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:var(--paper);border:1px solid var(--line-soft);transition:background .2s,border-color .2s}
-.dreidel-coins li>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
-.dreidel-coins li>b{white-space:nowrap;font-family:var(--f-num);font-weight:600;font-variant-numeric:tabular-nums}
+.dreidel-coins li>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.dreidel-coins-n{flex:none;display:inline-flex;align-items:center;gap:6px}
+.dreidel-coins-n b{white-space:nowrap;font-family:var(--f-num);font-weight:700;font-variant-numeric:tabular-nums}
 .dreidel-coins li.turn{border-color:var(--tchelet);background:var(--tchelet-soft);box-shadow:0 0 0 1px var(--tchelet)}
 .dreidel-coins li.mine{border-color:var(--gold-line);background:var(--gold-soft)}
 .dreidel-coins li.mine.turn{border-color:var(--tchelet);background:var(--tchelet-soft)}
@@ -671,3 +672,47 @@ a.dreidel-ch-link:hover,a.dreidel-ch-link:focus-visible{background:rgba(255,255,
 a.dreidel-ch-link:focus-visible{outline:2px solid #F3D57A;outline-offset:2px}
 .dreidel-ch-go{display:inline-block;margin-top:4px;padding:3px 10px;border-radius:999px;border:1px solid #E7C66B;color:#F3D57A;font-weight:650;font-size:.82em;line-height:1.3}
 a.dreidel-ch-link:hover .dreidel-ch-go{background:#E7C66B;color:#1A1F3A}
+
+/* the scoreboard: your coins first, then everyone's — under «Крутить», never at the very bottom */
+.dreidel-score{display:grid;gap:8px;width:100%}
+.dreidel-mine{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:10px 14px;border-radius:14px;background:linear-gradient(135deg,var(--gold-soft),var(--surface));border:1.5px solid var(--gold-line);box-shadow:var(--shadow)}
+.dreidel-mine-label{font-weight:700;color:var(--ink)}
+.dreidel-mine-n{font-family:var(--f-num);font-size:26px;line-height:1;font-variant-numeric:tabular-nums;color:var(--gold-deep);animation:dreidel-in .35s ease-out}
+.dreidel-mine small{margin-inline-start:auto;color:var(--muted);font-size:14px;font-weight:600}
+.dreidel-mine.out{opacity:.6}
+.dreidel-score-h{margin:4px 0 0;font-size:14px;font-weight:700;color:var(--muted);text-transform:none}
+.dreidel-delta{font-style:normal;font-weight:700;font-size:13px;padding:1px 7px;border-radius:999px;font-variant-numeric:tabular-nums;animation:dreidel-in .35s ease-out}
+.dreidel-delta.up{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok-deep)}
+.dreidel-delta.down{background:color-mix(in srgb,var(--bad) 13%,transparent);color:var(--bad-deep)}
+.dreidel-crown{font-size:.95em}
+@media (prefers-reduced-motion:reduce){.dreidel-mine-n,.dreidel-delta{animation:none}}
+/* the game screen is one screen: the scoreboard stays compact, the dreidel keeps a readable size */
+.dreidel-game>.dreidel-stage{min-height:170px}
+.dreidel-game>.dreidel-score{gap:6px}
+.dreidel-score .dreidel-mine{padding:6px 12px;gap:4px 10px;flex-wrap:nowrap}
+.dreidel-score .dreidel-mine-n{font-size:22px}
+.dreidel-score .dreidel-mine small{white-space:nowrap}
+.dreidel-score-h{margin:0;font-size:13px}
+.dreidel-score .dreidel-coins li{flex:1 0 auto;min-width:150px;max-width:260px}
+.dreidel-score .dreidel-coins li>span:first-child{flex:1 1 auto}
+@media (max-height:700px){.dreidel-score-h{display:none}}
+.dreidel-play>.dreidel-game{flex:1 0 auto}
+.dreidel-mine-label,.dreidel-mine-n{white-space:nowrap}
+/* the players — a list of rows (name · what they just won · coins), scrolls when many play */
+.dreidel-score .dreidel-coins{display:grid;grid-template-columns:1fr;gap:6px;overflow-x:visible;overflow-y:auto;max-height:196px;padding:0}
+.dreidel-score .dreidel-coins li{min-width:0;max-width:none;padding:6px 12px}
+@media (min-width:900px){.dreidel-score .dreidel-coins{grid-template-columns:1fr 1fr;max-height:none}}
+/* the ranking: place number, rows that slide to their new place, ▲ / ▼, the coins pop when they change */
+.dreidel-score .dreidel-coins li{position:relative;gap:8px;justify-content:flex-start}
+.dreidel-score .dreidel-coins li>span:first-child{flex:none}
+.dreidel-score .dreidel-coins li>span:nth-child(2){flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.dreidel-rank{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--paper);border:1px solid var(--line);font-family:var(--f-num);font-size:13px;font-weight:700;color:var(--muted)}
+.dreidel-coins li:first-child .dreidel-rank{background:var(--gold-soft);border-color:var(--gold-2);color:var(--gold-deep)}
+.dreidel-move{font-style:normal;font-size:12px;animation:dreidel-in .35s ease-out}
+.dreidel-move.up{color:var(--ok-deep)}.dreidel-move.down{color:var(--bad-deep)}
+.dreidel-coins li.rose{box-shadow:0 0 0 2px color-mix(in srgb,var(--ok) 45%,transparent)}
+.dreidel-coins li.fell{box-shadow:0 0 0 2px color-mix(in srgb,var(--bad) 30%,transparent)}
+.dreidel-coins li.turn.rose,.dreidel-coins li.turn.fell{box-shadow:0 0 0 1px var(--tchelet)}
+.dreidel-pop{display:inline-block;animation:dreidel-pop .5s ease-out}
+@keyframes dreidel-pop{0%{transform:scale(1)}35%{transform:scale(1.3)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.dreidel-move,.dreidel-pop{animation:none}}

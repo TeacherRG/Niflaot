@@ -63,6 +63,7 @@ export function useDreidelRoom(code: string, query: string | (() => Promise<stri
   const [status, setStatus] = useState<DreidelStatus>('connecting');
   const [error, setError] = useState('');
   const ws = useRef<WebSocket | null>(null);
+  const reconnectRef = useRef<() => void>(() => {});
   useEffect(() => {
     let alive = true;
     let tries = 0;
@@ -94,17 +95,36 @@ export function useDreidelRoom(code: string, query: string | (() => Promise<stri
       }
     };
     void connect();
-    const wake = () => {
-      if (document.visibilityState === 'visible' && ws.current && ws.current.readyState > 1) {
-        clearTimeout(timer);
-        void connect();
-      }
+    // A phone keeps a page in the background while its owner shares the link in WhatsApp; the socket may die there and still
+    // look open («zombie»), so nothing comes any more — the host stayed in the lobby when the game began. Back on screen after
+    // a few seconds away (or back online) — always connect afresh: the server sends the room at once.
+    let hiddenAt = 0;
+    const fresh = () => {
+      const old = ws.current;
+      if (old) { old.onclose = null; old.onmessage = null; try { old.close(); } catch {} }
+      clearTimeout(timer);
+      tries = 0;
+      void connect();
     };
+    reconnectRef.current = fresh;
+    const wake = () => {
+      if (document.visibilityState === 'hidden') { hiddenAt = Date.now(); return; }
+      const dead = !ws.current || ws.current.readyState > 1;
+      if (dead || (hiddenAt && Date.now() - hiddenAt > 3000)) fresh();
+      hiddenAt = 0;
+    };
+    const online = () => fresh();
     document.addEventListener('visibilitychange', wake);
-    return () => { alive = false; clearTimeout(timer); document.removeEventListener('visibilitychange', wake); ws.current?.close(); };
+    window.addEventListener('online', online);
+    return () => {
+      alive = false; clearTimeout(timer); reconnectRef.current = () => {};
+      document.removeEventListener('visibilitychange', wake); window.removeEventListener('online', online);
+      ws.current?.close();
+    };
   }, [code, query]);
   const send = useCallback((message: object) => {
     if (ws.current?.readyState === 1) ws.current.send(JSON.stringify(message));
   }, []);
-  return { view, status, error, send };
+  const reconnect = useCallback(() => reconnectRef.current(), []);
+  return { view, status, error, send, reconnect };
 }
