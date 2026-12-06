@@ -376,8 +376,9 @@ function Site() {
       <Panels />
       <TermPopover />
       {/* «Тайна Коэлета» has its own guide (the Keeper) and buttons at the bottom of the game */}
-      {slug !== 'koelet' && !gated && <Assistant />}
-      {slug !== 'koelet' && <DonateFab label={t('footer.donate')} />}
+      {/* the game pages: the floating buttons covered the players' coins (owner, 06.12.2026) */}
+      {slug !== 'koelet' && slug !== 'dreidel' && !gated && <Assistant />}
+      {slug !== 'koelet' && slug !== 'dreidel' && <DonateFab label={t('footer.donate')} />}
       <CoinToast />
       <AlarmRinger />
       {/* the app installed on the old address (niflaot.mychitas.app): once, how to install it again */}
