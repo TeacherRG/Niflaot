@@ -284,7 +284,7 @@ const de: LessonText = {
       },
       {
         title: 'Richtige Worte',
-        caption: 'Einer spricht, alle hören zu',
+        caption: 'Josef spricht, der Pharao hört zu',
         verse: '„und nach deinem Wort soll sich mein ganzes Volk ernähren“',
         quote: '„Soll sich ernähren“ — „die Lippen küsst, wer richtige Antworten gibt“.',
         explain: 'Das Wort „jischak“ steht auch in Mischle: „die Lippen küsst, wer richtige Antworten gibt“. Josef sagte Pharao die Wahrheit — und so lebte das ganze Reich „nach seinem Wort“.',
@@ -316,7 +316,7 @@ const de: LessonText = {
       },
       {
         title: 'Der Engel erinnerte ihn',
-        caption: 'Flügel über einem Weg',
+        caption: 'Die Brüder verbeugen sich, Josef erkennt sie',
         verse: '„und er erkannte sie und stellte sich fremd gegen sie“',
         quote: '„Und er stellte sich fremd“ — in Gematria „durch den Mann — Gawriel“.',
         explain: 'Das Wort ויתנכר = 686, und על ידי האיש גבריאל = 686. Josef wollte seine Brüder umarmen, aber der Engel Gawriel erinnerte ihn, dass die Zeit noch nicht gekommen war.',
@@ -324,7 +324,7 @@ const de: LessonText = {
       },
       {
         title: 'Kalew',
-        caption: 'Eine Weintraube an einer Stange',
+        caption: 'Eine Weintraube',
         verse: '„deine Knechte waren keine Kundschafter“',
         quote: '„Waren nicht“ — in Gematria „Kalew“.',
         explain: 'לא היו = 31 + 21 = 52, und כלב („Kalew“) = 52. Von Jehuda wird Kalew abstammen — einer der zwei treuen Kundschafter, die eine riesige Traube aus dem Land Israel brachten.',
@@ -332,7 +332,7 @@ const de: LessonText = {
       },
       {
         title: 'Elf Brüder',
-        caption: 'Elf Sterne',
+        caption: 'Sterne über einer Stadt',
         verse: '„es sei denn, euer jüngster Bruder kommt hierher“',
         quote: '„Wenn … kommt“ ergibt elf: bis elf Brüder kommen.',
         explain: 'Das Wort בבוא = 2 + 2 + 6 + 1 = 11. Josef sagte seinen Brüdern: Ihr kommt hier nicht heraus, bis alle elf kommen — auch der jüngste, Binjamin.',
