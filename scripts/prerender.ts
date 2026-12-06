@@ -393,7 +393,6 @@ ${others
       .join('')}</ul>`,
   )
   .join('\n')}
-<p><a href="https://www.google.com/preferences/source?q=niflaot.app" rel="noopener">★ ${t('footer.google')}</a></p>
 <h2>${t('catalog.tags')}</h2>
 <p>${langTags.map((x) => (x.he ? `<span class="he">${esc(displayNames(x.label))}</span>` : esc(x.label))).join(' · ')}</p>`,
   };

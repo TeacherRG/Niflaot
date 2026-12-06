@@ -2,6 +2,7 @@
 export const SITE_HOST = 'niflaot.app';
 export const SITE_URL = `https://${SITE_HOST}`;
 /** Google's «preferred sources» (Search → Top stories): the reader adds the site there with this link — no Google script on the site. */
+/** Не на сайте (06.12.2026): Google не принял niflaot.app как источник — «Нет результатов». Вернуть, когда найдётся. */
 export const GOOGLE_PREFERRED = `https://www.google.com/preferences/source?q=${SITE_HOST}`;
 
 /**
