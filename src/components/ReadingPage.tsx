@@ -60,7 +60,7 @@ interface TextSection {
   chapter: number;
   verses: string[];
   firstVerse: number;
-  translations?: { de: string[]; uk: string[] };
+  translations?: Partial<Record<'ru' | 'en' | 'de' | 'uk', string[]>>;
   /** «Мои главы»: для кого читается глава */
   label?: string;
 }
@@ -85,6 +85,8 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
       ? t('shn.shabbat')
       : new Intl.DateTimeFormat(uiLang(locale), { weekday: 'long', timeZone: 'UTC' }).format(new Date(Date.parse(`${SUNDAY}T12:00:00Z`) + (n - 1) * 864e5));
   const rambanLetter = chapter === 'ramban';
+  // The letter's translation is always in the site language (like the daily Prophets): Ukrainian UI — Ukrainian, Hebrew UI — English.
+  const letterLang = ui === 'uk' ? 'uk' : locale;
   const haazinu = chapter === 'haazinu';
   const week = chapter === 'week';
   const mine = chapter === 'mine';
@@ -601,7 +603,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
         {/* «☰ Разделы» (общее меню «Святого чтения») и «⚙ Настройки чтения» — сразу под верхней панелью, заголовки ниже (владелец, 26.11.2026) */}
         <div className="rd-corner no-print">
           <ReadingMenu onTehillim={(what) => { setMenuSection(what); setMenuOpen(true); }} />
-          <ReadingSettings view={view} setV={setV} audio={tracks.length > 0} onBoth={() => setTip(true)} layout={!rambanLetter} rambanTranslations={rambanLetter} />
+          <ReadingSettings view={view} setV={setV} audio={tracks.length > 0} onBoth={() => setTip(true)} layout={!rambanLetter} />
         </div>
         <header className="tk-head">
           <p className="tk-kicker">
@@ -956,7 +958,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
                     );
                     return (
                       <Fragment key={globalVerse}>
-                      <p className="rd-v">
+                      <p className={rambanLetter ? 'rd-v rd-letter' : 'rd-v'}>
                         <span className="rd-vn" aria-hidden="true">
                           {trOn || glOn ? verseNo : hebrewNumber(verseNo).replace(/[׳״]/g, '')}
                         </span>{' '}
@@ -1001,7 +1003,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
                           ),
                         )}
                       </p>
-                      {rambanLetter && view.glossLang !== 'none' && section.translations?.[view.glossLang]?.[vi] && <p className="rd-v rd-translation" lang={view.glossLang} dir="auto" style={{ textAlign: 'start', margin: '0.25em 0 1.1em', fontSize: '0.92em', lineHeight: 1.65 }}>{section.translations[view.glossLang][vi]}</p>}
+                      {rambanLetter && section.translations?.[letterLang]?.[vi] && <p className="rd-letter-tr" lang={letterLang} dir="ltr">{section.translations[letterLang]![vi]}</p>}
                       </Fragment>
                     );
                   })}

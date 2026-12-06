@@ -33,7 +33,6 @@ export function ReadingSettings({
   onBoth,
   living = true,
   layout = false,
-  rambanTranslations = false,
   translit = true,
   siddur,
 }: {
@@ -46,7 +45,6 @@ export function ReadingSettings({
   /** с транслитом — направление строк и что крупнее (Шахарит) */
   layout?: boolean;
   /** отдельный выбор полного перевода письма Рамбана */
-  rambanTranslations?: boolean;
   /** есть ли у страницы транслит («Шнаим микра» — только иврит и Таргум) */
   translit?: boolean;
   /** сидур: вставки — по календарю или все; части миньяна — свёрнуты или раскрыты (владелец, 30.11.2026: «показать все вставки — в настройки») */
@@ -84,7 +82,7 @@ export function ReadingSettings({
             {' · '}
             {audio && <>{t(`reading.mode.${view.play}`)} · </>}
             {translit ? t(`reading.tr.${view.tr}`) : t('reading.tr.he')}
-            {(layout || rambanTranslations) && view.glossLang !== 'none' && <> · {t('reading.sumGloss')} {view.glossLang === 'de' ? 'Deutsch' : 'Українська'}</>}
+            {layout && view.glossLang !== 'none' && <> · {t('reading.sumGloss')} {view.glossLang === 'de' ? 'Deutsch' : 'Українська'}</>}
             {translit && view.tr !== 'he' && <> · {t(`reading.pron.${view.pron}`)}</>}
             {` · ${Math.round(sizeScale(view.size) * 100)} %`}
           </small>
@@ -125,12 +123,12 @@ export function ReadingSettings({
               )}
             </>
           )}
-          {(layout || rambanTranslations) && (
+          {layout && (
             <>
               <div className="tk-view-sep" />
               <div className="tk-view-head">{L('Übersetzungssprache', 'Translation language', 'Язык перевода', 'Мова перекладу')}</div>
               {item(view.glossLang === 'none', 'אב', L('Keine Übersetzung', 'No translation', 'Без перевода', 'Без перекладу'), L('Nur Hebräisch und Transliteration', 'Hebrew and transliteration only', 'Только иврит и транслит', 'Лише іврит і транслітерація'), () => setV({ ...view, glossLang: 'none' }))}
-              {item(view.glossLang === 'de', 'DE', 'Deutsch', rambanTranslations ? L('Vollständige Übersetzung des Briefes', 'Full letter translation', 'Полный перевод письма', 'Повний переклад листа') : L('Wort für Wort unter dem Text: alle 150 Kapitel Tehillim und der ganze Siddur — Schacharit, Mincha, Maariw, Birkat ha-Mason, für Anfänger', 'Word by word under the text: all 150 chapters of Tehillim and the whole siddur — Shacharit, Mincha, Maariv, Birkat HaMazon, for beginners', 'Пословно под текстом (транслит остаётся): все 150 глав Теґилим и весь сидур — Шахарит, Минха, Маарив, Биркат ґа-мазон, для начинающих', 'Слово за словом під текстом (транслітерація лишається): усі 150 розділів Тегілім і весь сидур — Шахаріт, Мінха, Маарів, Біркат га-мазон, для початківців'), () => setV({ ...view, glossLang: 'de' }))}
+              {item(view.glossLang === 'de', 'DE', 'Deutsch', L('Wort für Wort unter dem Text: alle 150 Kapitel Tehillim und der ganze Siddur — Schacharit, Mincha, Maariw, Birkat ha-Mason, für Anfänger', 'Word by word under the text: all 150 chapters of Tehillim and the whole siddur — Shacharit, Mincha, Maariv, Birkat HaMazon, for beginners', 'Пословно под текстом (транслит остаётся): все 150 глав Теґилим и весь сидур — Шахарит, Минха, Маарив, Биркат ґа-мазон, для начинающих', 'Слово за словом під текстом (транслітерація лишається): усі 150 розділів Тегілім і весь сидур — Шахаріт, Мінха, Маарів, Біркат га-мазон, для початківців'), () => setV({ ...view, glossLang: 'de' }))}
               {item(view.glossLang === 'uk', 'UA', 'Українська', L('Wort für Wort unter dem Text: der ganze Siddur — Schacharit, Mincha, Maariw, Birkat ha-Mason, für Anfänger', 'Word by word under the text: the whole siddur — Shacharit, Mincha, Maariv, Birkat HaMazon, for beginners', 'Пословно под текстом: весь сидур — Шахарит, Минха, Маарив, Биркат ґа-мазон, для начинающих', 'Слово за словом під текстом: увесь сидур — Шахаріт, Мінха, Маарів, Біркат га-мазон, для початківців'), () => setV({ ...view, glossLang: 'uk' }))}
             </>
           )}

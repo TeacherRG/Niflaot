@@ -3300,6 +3300,9 @@ html.koelet-on,html.koelet-on body{overflow:hidden}
 .rd-big .rd-text{font-size:34px;line-height:2.05}
 .rd-ch{margin:0 0 6px;font-family:inherit;font-size:.85em;color:var(--gold);text-align:center}
 .rd-v{display:inline;margin:0}
+/* «Письмо Рамбана»: paragraph by paragraph — Hebrew, then the translation in the site language */
+.rd-v.rd-letter{display:block;margin:0 0 .35em}
+.rd-letter-tr{font-family:inherit;direction:ltr;unicode-bidi:plaintext;text-align:start;font-size:.7em;line-height:1.6;color:var(--ink-3);margin:0 0 1.3em;padding-inline-start:.8em;border-inline-start:3px solid var(--tchelet-line)}
 .rd-vn{font-size:.6em;color:var(--muted);font-weight:700}
 .rd-w{border-radius:6px;padding:0 2px;cursor:pointer;transition:background .15s,color .15s}
 .rd-w.rd-paseq{cursor:default;color:var(--muted)}

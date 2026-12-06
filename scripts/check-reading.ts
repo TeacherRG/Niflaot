@@ -360,6 +360,17 @@ for (let c = 1; c <= CHAPTERS; c++) {
   });
 }
 
+// «Письмо Рамбана» (#/reading/ramban): full translation of every paragraph in each site language.
+const ramban = JSON.parse(readFileSync(new URL('../public/reading/ramban-letter.json', import.meta.url), 'utf8')) as { verses: string[]; translations: Record<string, string[]> };
+for (const lang of ['ru', 'en', 'de', 'uk']) {
+  const tr = ramban.translations?.[lang] ?? [];
+  if (tr.length !== ramban.verses.length) errors.push(`Письмо Рамбана: перевод ${lang} — ${tr.length} абзацев, в тексте ${ramban.verses.length}`);
+  tr.forEach((x, i) => {
+    if (!x?.trim()) errors.push(`Письмо Рамбана ${lang} ${i + 1}: пустой перевод`);
+    if (/\bGott\b|\bGod\b|\bLord\b|\bБог|\bГосподь|Hölle|пекл|\bад\b/.test(x)) errors.push(`Письмо Рамбана ${lang} ${i + 1}: Имена и стиль — G-tt, G-d, L-rd, Б-г, Г-сподь, Gehinnom`);
+  });
+}
+
 if (errors.length) {
   console.error(errors.slice(0, 20).join('\n'));
   process.exit(1);
