@@ -34,7 +34,7 @@ jobs:
       YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
       YOUTUBE_PLAYLIST: ${{ vars.YOUTUBE_PLAYLIST_MISHLEI }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: ffmpeg, шрифты Noto (иврит с огласовками), Pillow с libraqm
         run: |
           sudo apt-get update -qq
@@ -49,7 +49,7 @@ jobs:
           if [ -n "$YOUTUBE_REFRESH_TOKEN" ] && [ -n "$up" ] && [ "$up" != no ]; then args+=(--upload "$up"); fi
           if [ -n "$YOUTUBE_PLAYLIST" ]; then args+=(--playlist "$YOUTUBE_PLAYLIST"); fi
           python3 scripts/mishlei-video.py "${args[@]}"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: mishlei-video
           path: out/mishlei-video/*.mp4
