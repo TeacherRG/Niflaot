@@ -8,6 +8,7 @@ import type { Lesson, MemoGematria, MemoLetters } from '../lessons/types';
  * a lesson may also have them in colour for the screen — memo/color/NN.webp.
  */
 const ART = import.meta.glob<string>('../lessons/*/memo/*.png', { eager: true, query: '?url', import: 'default' });
+const SVG = import.meta.glob<string>('../lessons/*/memo/*.svg', { eager: true, query: '?url', import: 'default' });
 const COLOR = import.meta.glob<string>('../lessons/*/memo/color/*.webp', { eager: true, query: '?url', import: 'default' });
 
 const pictures = (art: Record<string, string>, dir: string) =>
@@ -19,7 +20,9 @@ const pictures = (art: Record<string, string>, dir: string) =>
 /** Picture URLs of a lesson's Memo, in order (item k → NN = k + 1): in colour where there is a colour set, `print` — always the line art. */
 export function memoImages(lesson: Lesson, print = false): string[] {
   const color = print ? [] : pictures(COLOR, `-${lesson.slug}/memo/color/`);
-  return color.length ? color : pictures(ART, `-${lesson.slug}/memo/`);
+  if (color.length) return color;
+  const svg = pictures(SVG, `-${lesson.slug}/memo/`);
+  return svg.length ? svg : pictures(ART, `-${lesson.slug}/memo/`);
 }
 
 /** «בראשית ברא = 913 + 203 = 1116» — the sum of a phrase word by word (shown with respectful Names). */
