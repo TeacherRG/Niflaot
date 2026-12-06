@@ -1,0 +1,181 @@
+{
+ "neviim": [
+  {
+   "ref": "joshua 22:17",
+   "q": {
+    "ru": "Какой прошлый грех вспоминают посланники?",
+    "en": "Which earlier sin do the envoys recall?",
+    "de": "An welche frühere Sünde erinnern die Gesandten?"
+   },
+   "o": [
+    {
+     "ru": "Грех Пеора",
+     "en": "The sin of Peor",
+     "de": "Die Sünde von Peor"
+    },
+    {
+     "ru": "Золотого тельца",
+     "en": "The golden calf",
+     "de": "Das goldene Kalb"
+    },
+    {
+     "ru": "Грех разведчиков",
+     "en": "The sin of the spies",
+     "de": "Die Sünde der Kundschafter"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 22:19",
+   "q": {
+    "ru": "Что посланники предлагают, если земля за Ярденом нечиста?",
+    "en": "What do the envoys offer if the land beyond the Jordan is unclean?",
+    "de": "Was bieten die Gesandten an, wenn das Land jenseits des Jarden unrein ist?"
+   },
+   "o": [
+    {
+     "ru": "Перейти к ним и получить владения среди них",
+     "en": "To cross over and take holdings among them",
+     "de": "Herüberzukommen und Besitz unter ihnen zu nehmen"
+    },
+    {
+     "ru": "Построить там второй Мишкан",
+     "en": "To build a second Mishkan there",
+     "de": "Dort einen zweiten Mischkan zu bauen"
+    },
+    {
+     "ru": "Принести там всесожжение",
+     "en": "To bring a burnt offering there",
+     "de": "Dort ein Ganzopfer darzubringen"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 22:20",
+   "q": {
+    "ru": "Чей пример приводят посланники, чтобы показать, что гнев приходит на всех?",
+    "en": "Whose example do the envoys give to show that anger strikes everyone?",
+    "de": "Wessen Beispiel nennen die Gesandten, um zu zeigen, dass der Zorn alle trifft?"
+   },
+   "o": [
+    {
+     "ru": "Ахана, сына Зераха",
+     "en": "Achan son of Zerah",
+     "de": "Achan, den Sohn von Serach"
+    },
+    {
+     "ru": "Кораха",
+     "en": "Korah",
+     "de": "Korach"
+    },
+    {
+     "ru": "Бильама",
+     "en": "Balaam",
+     "de": "Bilam"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 22:24",
+   "q": {
+    "ru": "Почему, по их словам, сыны Реувена и Гада построили жертвенник?",
+    "en": "According to them, why did the Reubenites and Gadites build the altar?",
+    "de": "Warum haben die Söhne Reuwens und Gads den Altar nach ihren Worten gebaut?"
+   },
+   "o": [
+    {
+     "ru": "Из опасения, что их сыновьям скажут: «Нет у вас доли в Г-споде»",
+     "en": "Out of concern that their children would be told, “You have no share in the L-rd”",
+     "de": "Aus Sorge, man könnte ihren Söhnen sagen: „Ihr habt keinen Anteil am Ewigen“"
+    },
+    {
+     "ru": "Чтобы приносить на нём жертвы",
+     "en": "To offer sacrifices on it",
+     "de": "Um darauf Opfer darzubringen"
+    },
+    {
+     "ru": "Чтобы отметить место переправы",
+     "en": "To mark the place of the crossing",
+     "de": "Um den Ort des Übergangs zu markieren"
+    }
+   ]
+  }
+ ],
+ "ketuvim": [
+  {
+   "ref": "psalms 36:2",
+   "q": {
+    "ru": "Кто, по Раши, говорит нечестивому, что не нужно страха перед Б-гом?",
+    "en": "According to Rashi, who tells the wicked man that there need be no dread of G-d?",
+    "de": "Wer sagt dem Bösen nach Raschi, dass keine Furcht vor G-tt nötig ist?"
+   },
+   "o": [
+    {
+     "ru": "Злое начало",
+     "en": "The evil inclination",
+     "de": "Der böse Trieb"
+    },
+    {
+     "ru": "Его друзья",
+     "en": "His friends",
+     "de": "Seine Freunde"
+    },
+    {
+     "ru": "Чужой народ",
+     "en": "A foreign nation",
+     "de": "Ein fremdes Volk"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 36:5",
+   "q": {
+    "ru": "Где нечестивый замышляет зло?",
+    "en": "Where does the wicked man plot mischief?",
+    "de": "Wo plant der Böse Unrecht?"
+   },
+   "o": [
+    {
+     "ru": "На своём ложе",
+     "en": "In bed",
+     "de": "Auf seinem Lager"
+    },
+    {
+     "ru": "В воротах города",
+     "en": "At the city gate",
+     "de": "Im Tor der Stadt"
+    },
+    {
+     "ru": "В поле",
+     "en": "In the field",
+     "de": "Auf dem Feld"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 36:6",
+   "q": {
+    "ru": "До чего доходит милость Г-спода?",
+    "en": "How far does the L-rd's kindness reach?",
+    "de": "Wie weit reicht die Gnade des Ewigen?"
+   },
+   "o": [
+    {
+     "ru": "До небес",
+     "en": "To heaven",
+     "de": "Bis zum Himmel"
+    },
+    {
+     "ru": "До края моря",
+     "en": "To the edge of the sea",
+     "de": "Bis ans Ende des Meeres"
+    },
+    {
+     "ru": "До Ярдена",
+     "en": "To the Jordan",
+     "de": "Bis zum Jarden"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,181 @@
+{
+ "neviim": [
+  {
+   "ref": "joshua 22:27",
+   "q": {
+    "ru": "Для чего, по их словам, построен жертвенник?",
+    "en": "According to them, what was the altar built for?",
+    "de": "Wozu wurde der Altar nach ihren Worten gebaut?"
+   },
+   "o": [
+    {
+     "ru": "Как свидетель между ними и западными коленами",
+     "en": "As a witness between them and the western tribes",
+     "de": "Als Zeuge zwischen ihnen und den Stämmen im Westen"
+    },
+    {
+     "ru": "Для всесожжений",
+     "en": "For burnt offerings",
+     "de": "Für Ganzopfer"
+    },
+    {
+     "ru": "Как граница удела",
+     "en": "As the border of the portion",
+     "de": "Als Grenze des Erbes"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 22:31",
+   "q": {
+    "ru": "Что сказал Пинхас, услышав их ответ?",
+    "en": "What did Phinehas say when he heard their answer?",
+    "de": "Was sagte Pinchas, als er ihre Antwort hörte?"
+   },
+   "o": [
+    {
+     "ru": "«Сегодня мы знаем, что Г-сподь среди нас»",
+     "en": "“Now we know that the L-rd is in our midst”",
+     "de": "„Heute wissen wir, dass der Ewige in unserer Mitte ist“"
+    },
+    {
+     "ru": "«Разрушьте жертвенник»",
+     "en": "“Tear down the altar”",
+     "de": "„Reißt den Altar nieder“"
+    },
+    {
+     "ru": "«Пойдём на вас войной»",
+     "en": "“We will go to war against you”",
+     "de": "„Wir ziehen gegen euch in den Krieg“"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 22:33",
+   "q": {
+    "ru": "За что, по Мецудат Давид, сыны Израиля благословили Б-га?",
+    "en": "According to Metzudat David, why did the Israelites praise G-d?",
+    "de": "Wofür priesen die Söhne Israels G-tt nach Mezudat David?"
+   },
+   "o": [
+    {
+     "ru": "Он вложил им в сердце послать к ним прежде войны",
+     "en": "He put it into their hearts to send to them before war",
+     "de": "Er gab ihnen ins Herz, vor dem Krieg zu ihnen zu senden"
+    },
+    {
+     "ru": "За победу над врагами",
+     "en": "For the victory over enemies",
+     "de": "Für den Sieg über die Feinde"
+    },
+    {
+     "ru": "За новый урожай",
+     "en": "For the new harvest",
+     "de": "Für die neue Ernte"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 22:34",
+   "q": {
+    "ru": "Какого слова, по Раши, не хватает в этом стихе?",
+    "en": "According to Rashi, which word is missing in this verse?",
+    "de": "Welches Wort fehlt nach Raschi in diesem Vers?"
+   },
+   "o": [
+    {
+     "ru": "«Свидетель» (эд)",
+     "en": "“Witness” (ed)",
+     "de": "„Zeuge“ (Ed)"
+    },
+    {
+     "ru": "«Мир» (шалом)",
+     "en": "“Peace” (shalom)",
+     "de": "„Frieden“ (Schalom)"
+    },
+    {
+     "ru": "«Жертвенник» (мизбеах)",
+     "en": "“Altar” (mizbeach)",
+     "de": "„Altar“ (Misbeach)"
+    }
+   ]
+  }
+ ],
+ "ketuvim": [
+  {
+   "ref": "psalms 36:7",
+   "q": {
+    "ru": "С чем сравнивается праведность Г-спода?",
+    "en": "To what is the L-rd's beneficence compared?",
+    "de": "Womit wird die Gerechtigkeit des Ewigen verglichen?"
+   },
+   "o": [
+    {
+     "ru": "С могучими горами",
+     "en": "The mighty mountains",
+     "de": "Mit den gewaltigen Bergen"
+    },
+    {
+     "ru": "С утренней росой",
+     "en": "The morning dew",
+     "de": "Mit dem Morgentau"
+    },
+    {
+     "ru": "С кедрами Ливана",
+     "en": "The cedars of Lebanon",
+     "de": "Mit den Zedern des Libanon"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 36:8",
+   "q": {
+    "ru": "Где укрываются люди?",
+    "en": "Where do people take shelter?",
+    "de": "Wo finden die Menschen Zuflucht?"
+   },
+   "o": [
+    {
+     "ru": "В тени Его крыльев",
+     "en": "In the shadow of His wings",
+     "de": "Im Schatten Seiner Flügel"
+    },
+    {
+     "ru": "В городе-убежище",
+     "en": "In a city of refuge",
+     "de": "In einer Zufluchtsstadt"
+    },
+    {
+     "ru": "В пещере",
+     "en": "In a cave",
+     "de": "In einer Höhle"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 36:10",
+   "q": {
+    "ru": "Что есть у Г-спода, по этому стиху?",
+    "en": "What, according to this verse, is with the L-rd?",
+    "de": "Was ist nach diesem Vers beim Ewigen?"
+   },
+   "o": [
+    {
+     "ru": "Источник жизни",
+     "en": "The fountain of life",
+     "de": "Die Quelle des Lebens"
+    },
+    {
+     "ru": "Ключи от дождя",
+     "en": "The keys of the rain",
+     "de": "Die Schlüssel des Regens"
+    },
+    {
+     "ru": "Книга памяти",
+     "en": "The book of remembrance",
+     "de": "Das Buch der Erinnerung"
+    }
+   ]
+  }
+ ]
+}
