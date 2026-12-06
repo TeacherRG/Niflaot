@@ -51,6 +51,7 @@ const he: Partial<Messages> = {
   'siddur.p.torah-blessings': "ברכות התורה",
   'siddur.p.tefillin': "ברכת התפילין",
   'siddur.p.brich': "בריך רחמנא",
+  'siddur.p.haneirot': "הנרות הללו",
   'siddur.mn.only': "רק במניין",
   'siddur.mn.zimun': "כשאוכלים יחד שלושה ויותר",
   'siddur.mn.show': "להציג",

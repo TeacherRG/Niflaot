@@ -419,6 +419,7 @@ const de: Messages = {
   'siddur.p.torah-blessings': "Segen über die Tora",
   'siddur.p.tefillin': "Segen über die Tefillin",
   'siddur.p.brich': "Brich Rachamana",
+  'siddur.p.haneirot': "Ha-Nerot Halalu — «Diese Lichter»",
   'siddur.mn.only': "nur im Minjan",
   'siddur.mn.zimun': "wenn drei oder mehr zusammen essen",
   'siddur.mn.show': "Zeigen",

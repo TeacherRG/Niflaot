@@ -428,6 +428,7 @@ const ru = {
   'siddur.p.torah-blessings': "Благословения на Тору",
   'siddur.p.tefillin': "Благословение на тфилин",
   'siddur.p.brich': "Брих рахамана",
+  'siddur.p.haneirot': "Ґа-нерот галалу — «Эти свечи»",
   'siddur.mn.only': "только в миньяне",
   'siddur.mn.zimun': "когда едят вместе трое и больше",
   'siddur.mn.show': "Показать",

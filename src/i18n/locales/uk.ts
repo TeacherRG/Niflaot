@@ -430,6 +430,7 @@ const uk: Partial<Messages> = {
   'siddur.p.torah-blessings': "Благословення на Тору",
   'siddur.p.tefillin': "Благословення на тфілін",
   'siddur.p.brich': "Бріх рахамана",
+  'siddur.p.haneirot': "Га-нерот галалу — «Ці свічки»",
   'siddur.mn.only': "лише в міньяні",
   'siddur.mn.zimun': "коли їдять разом троє і більше",
   'siddur.mn.show': "Показати",
