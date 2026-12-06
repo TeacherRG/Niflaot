@@ -62,3 +62,26 @@ for (const f of readdirSync('hs-audio').filter((x) => x.endsWith('.wav')).sort()
   console.log(`   x10: ${out[10].join(' ')}`);
   console.log(`   x20: ${out[20].join(' ')}`);
 }
+
+console.log('\n=== unhealed holes');
+for (const f of readdirSync('hs-audio').filter((x) => x.endsWith('.wav')).sort()) {
+  const { pcm, rate } = read(`hs-audio/${f}`);
+  const res: Record<string, number> = {}; const ev: string[] = [];
+  let run = 0;
+  for (let i = 0; i < pcm.length; i++) {
+    if (Math.abs(pcm[i]) <= 3) { run++; continue; }
+    if (run >= 2 && i - run > 10) {
+      const before = Math.abs(pcm[i - run - 1]), after = Math.abs(pcm[i]);
+      const edge = Math.max(before, after);
+      const b = run < 48 ? 'short' : run < 480 ? 'mid' : 'long';
+      if (edge > 300) { res[`${b}>300`] = (res[`${b}>300`] ?? 0) + 1; if (edge > 1500 && ev.length < 20) ev.push(`${(i / rate).toFixed(2)}:${run}smp/${edge}`); }
+      res[b] = (res[b] ?? 0) + 1;
+    }
+    run = 0;
+  }
+  // also abrupt sample jumps > 6000 in one step
+  let big = 0; const bev: string[] = [];
+  for (let i = 1; i < pcm.length; i++) if (Math.abs(pcm[i] - pcm[i - 1]) > 9000) { big++; if (bev.length < 10) bev.push((i / rate).toFixed(3)); }
+  console.log(`${f}: ${JSON.stringify(res)} step>9000: ${big} ${bev.join(' ')}`);
+  console.log(`   hard edges: ${ev.join(' ')}`);
+}
