@@ -420,6 +420,8 @@ const de: Messages = {
   'siddur.p.tefillin': "Segen über die Tefillin",
   'siddur.p.brich': "Brich Rachamana",
   'siddur.p.haneirot': "Ha-Nerot Halalu — «Diese Lichter»",
+  'siddur.song': "Den Nigun anhören",
+  'siddur.songCredit': "Aufnahme — Nichoach Nr. 4, \u2068ניגוני חסידי חב״ד\u2069, mit Genehmigung.",
   'siddur.mn.only': "nur im Minjan",
   'siddur.mn.zimun': "wenn drei oder mehr zusammen essen",
   'siddur.mn.show': "Zeigen",

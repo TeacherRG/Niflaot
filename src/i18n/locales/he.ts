@@ -52,6 +52,8 @@ const he: Partial<Messages> = {
   'siddur.p.tefillin': "ברכת התפילין",
   'siddur.p.brich': "בריך רחמנא",
   'siddur.p.haneirot': "הנרות הללו",
+  'siddur.song': "להאזנה לניגון",
+  'siddur.songCredit': "ההקלטה — ״ניחוח״ 4, ניגוני חסידי חב״ד, ברשות.",
   'siddur.mn.only': "רק במניין",
   'siddur.mn.zimun': "כשאוכלים יחד שלושה ויותר",
   'siddur.mn.show': "להציג",

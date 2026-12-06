@@ -429,6 +429,8 @@ const ru = {
   'siddur.p.tefillin': "Благословение на тфилин",
   'siddur.p.brich': "Брих рахамана",
   'siddur.p.haneirot': "Ґа-нерот галалу — «Эти свечи»",
+  'siddur.song': "Послушать нигун",
+  'siddur.songCredit': "Запись — «Нихоах» №4, \u2068ניגוני חסידי חב״ד\u2069, с разрешения.",
   'siddur.mn.only': "только в миньяне",
   'siddur.mn.zimun': "когда едят вместе трое и больше",
   'siddur.mn.show': "Показать",

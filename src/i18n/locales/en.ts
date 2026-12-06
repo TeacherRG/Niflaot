@@ -420,6 +420,8 @@ const en: Messages = {
   'siddur.p.tefillin': "Blessing on tefillin",
   'siddur.p.brich': "Brich Rachamana",
   'siddur.p.haneirot': "Haneirot Halalu — “These lights”",
+  'siddur.song': "Listen to the niggun",
+  'siddur.songCredit': "Recording — Nichoach no. 4, \u2068ניגוני חסידי חב״ד\u2069, used with permission.",
   'siddur.mn.only': "only with a minyan",
   'siddur.mn.zimun': "when three or more eat together",
   'siddur.mn.show': "Show",

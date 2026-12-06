@@ -431,6 +431,8 @@ const uk: Partial<Messages> = {
   'siddur.p.tefillin': "Благословення на тфілін",
   'siddur.p.brich': "Бріх рахамана",
   'siddur.p.haneirot': "Га-нерот галалу — «Ці свічки»",
+  'siddur.song': "Послухати нігун",
+  'siddur.songCredit': "Запис — «Ніхоах» №4, \u2068ניגוני חסידי חב״ד\u2069, з дозволу.",
   'siddur.mn.only': "лише в міньяні",
   'siddur.mn.zimun': "коли їдять разом троє і більше",
   'siddur.mn.show': "Показати",

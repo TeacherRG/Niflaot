@@ -925,6 +925,7 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
                             {t(`siddur.p.${line.label}` as MessageKey)}
                           </div>
                         )}
+                        {line.label && SONGS[line.label] && <SongPlayer src={SONGS[line.label]} />}
                         <PrayerLine
                           line={line}
                           tr={view.tr}
@@ -1017,5 +1018,20 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
         <Colophon />
       </main>
     </>
+  );
+}
+
+/** напетая запись к молитве (песня — слова повторяются, поэтому без подсветки): отдельный плеер над текстом.
+ * «Ґа-нерот галалу» — «Нихоах» №4, ניגוני חסידי חב״ד, с разрешения (владелец, 06.12.2026). */
+const SONGS: Record<string, string> = { haneirot: 'reading/siddur/haneirot-halalu.mp3' };
+
+function SongPlayer({ src }: { src: string }) {
+  const { t } = useI18n();
+  return (
+    <div className="sd-song no-print">
+      <span className="sd-song-h">{t('siddur.song')}</span>
+      <audio controls preload="none" src={src} />
+      <small className="sd-song-credit">{t('siddur.songCredit')}</small>
+    </div>
   );
 }
