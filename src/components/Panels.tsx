@@ -349,6 +349,7 @@ export function Panels() {
                 </summary>
                 <div className="menu-sub">
                   {link('#/reading/siddur/shacharit', num('ש', true), t('reading.shacharit'))}
+                  {link('#/reading/siddur/hallel', num('ה', true), t('reading.hallel'))}
                   {link('#/reading/siddur/mincha', num('מ', true), t('reading.mincha'))}
                   {link('#/reading/siddur/maariv', num('ע', true), t('reading.maariv'))}
                   {link('#/reading/siddur/bedtime', num('ל', true), t('reading.bedtime'))}

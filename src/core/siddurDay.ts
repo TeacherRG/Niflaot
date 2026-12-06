@@ -28,7 +28,8 @@ export type SiddurCond =
   | 'avinu' | 'taanit' // Avinu Malkenu: a public fast or the Ten Days; «זכרנו» / «ברך» — a fast outside the Ten Days
   | 'erechapayim' // «אל ארך אפים» before the Torah reading
   | 'tishabav' // the day of Tisha b'Av (any prayer)
-  | 'motzash' | 'vihinoam'; // Maariv after Shabbat; «ויהי נועם» — not in a week with Yom Tov
+  | 'motzash' | 'vihinoam' // Maariv after Shabbat; «ויהי נועם» — not in a week with Yom Tov
+  | 'hallel' | 'halfhallel'; // a day Hallel is said; half Hallel — Rosh Chodesh and the last days of Pesach
 
 const atNoon = (iso: string) => new Date(`${iso}T12:00:00`);
 const addDays = (iso: string, n: number) => {
@@ -149,6 +150,18 @@ export function siddurConds(prayer: Prayer, iso: string, il = false): Set<Siddur
   const tenDays = out.has('aseret') && hd.getDate() >= 3 && hd.getDate() <= 8;
   if (out.has('tachanun') && (publicFast || tenDays)) out.add('avinu'); // not on a day without Tachanun (Mincha of Taanit Esther)
   if (publicFast && !out.has('aseret')) out.add('taanit');
+  // Галель: полный — Ханука, Суккот со Шмини Ацерет и Симхат Тора, первые дни Песаха, Шавуот; половинный — Рош ходеш
+  // (не Тишрей) и последние дни Песаха
+  const m = hd.getMonth();
+  const day = hd.getDate();
+  const full =
+    out.has('chanukah') ||
+    (m === months.TISHREI && day >= 15 && day <= (il ? 22 : 23)) ||
+    (m === months.NISAN && day >= 15 && day <= (il ? 15 : 16)) ||
+    (m === months.SIVAN && day >= 6 && day <= (il ? 6 : 7));
+  const half = !full && ((out.has('rc') && m !== months.TISHREI) || (m === months.NISAN && day >= 15 && day <= (il ? 21 : 22)));
+  if (full || half) out.add('hallel');
+  if (half) out.add('halfhallel');
   const purimDay = (hd.getMonth() === months.ADAR_I || hd.getMonth() === (HDate.isLeapYear(y) ? months.ADAR_II : months.ADAR_I)) &&
     (hd.getDate() === 14 || hd.getDate() === 15);
   const erevPesach = hd.getMonth() === months.NISAN && hd.getDate() === 14;

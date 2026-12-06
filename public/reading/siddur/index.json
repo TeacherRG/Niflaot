@@ -121,6 +121,40 @@
    }
   }
  ],
+ "hallel": [
+  {
+   "title": "ברכת ההלל",
+   "t": {
+    "ru": "Благословение · Теґилим 113–114",
+    "en": "Blessing · Tehillim 113–114",
+    "de": "Segen · Tehillim 113–114"
+   }
+  },
+  {
+   "title": "לא לנו",
+   "t": {
+    "ru": "Теґилим 115–117",
+    "en": "Tehillim 115–117",
+    "de": "Tehillim 115–117"
+   }
+  },
+  {
+   "title": "תהלים קיח",
+   "t": {
+    "ru": "Теґилим 118 · «Ґоду»",
+    "en": "Tehillim 118 · Hodu",
+    "de": "Tehillim 118 · Hodu"
+   }
+  },
+  {
+   "title": "יהללוך",
+   "t": {
+    "ru": "«Йеґалелуха» — благословение в конце",
+    "en": "Yehalelucha — the closing blessing",
+    "de": "Jehalelucha — der Schlusssegen"
+   }
+  }
+ ],
  "mincha": [
   {
    "title": "קרבנות",
