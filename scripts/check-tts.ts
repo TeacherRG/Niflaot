@@ -13,7 +13,7 @@ import { createServer } from 'node:http';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { dropouts, forVoice, healDropouts, partHash } from '../src/core/speech';
+import { dropouts, forVoice, healDropouts, narrowBand, partHash } from '../src/core/speech';
 
 const MOCK = 8791, WORKER = 8788, ORIGIN = 'http://test.local';
 type Reply = 'wav' | 'pcm' | 'holes' | 'day' | 'minute' | '404' | 'nolang' | 'mute';
@@ -125,6 +125,14 @@ function healCheck() {
   const clean = new Int16Array(rate);
   for (let i = 0; i < clean.length; i++) clean[i] = Math.round(9000 * Math.sin((2 * Math.PI * 180 * i) / rate)) || 7;
   ok(healDropouts(clean, rate).every((x, i) => x === clean[i]), 'speech without holes is not touched');
+  {
+    // gemini-3.1-flash-tts-preview's sound (band-limited) is told from the 3.8 models' (sibilants: sharp sample jumps)
+    const narrow = new Int16Array(rate * 6);
+    for (let i = 0; i < narrow.length; i++) narrow[i] = Math.round(9000 * Math.sin((2 * Math.PI * 180 * i) / rate));
+    const wide = narrow.slice();
+    for (let i = 0; i < wide.length; i += 600) for (let k = 0; k < 40; k += 2) (wide[i + k] = 8000), (wide[i + k + 1] = -8000);
+    ok(narrowBand(narrow, rate) && !narrowBand(wide, rate) && !narrowBand(narrow.slice(0, rate * 2), rate), 'a recording of gemini-3.1-flash-tts-preview is recognised by its narrow band');
+  }
 }
 
 async function main() {
@@ -186,16 +194,16 @@ async function main() {
     ok(x.r.status === 200 && x.calls.join() === 'gemini-3.8-flash-tts,gemini-3.8-flash-tts' && x.langs[0] === 'ru-RU' && x.langs[1] === undefined, 'a model that refuses the language code is asked again without it — «Слушать» does not stop');
 
     plan['gemini-3.8-flash-tts'] = ['day'];
-    plan['gemini-3.1-flash-tts-preview'] = ['pcm'];
+    plan['gemini-3.8-flash-lite-tts'] = ['pcm'];
     x = await get(3);
-    ok(x.r.status === 200 && x.calls.join() === 'gemini-3.8-flash-tts,gemini-3.1-flash-tts-preview', 'daily limit of one model: the next model records (raw PCM read)');
+    ok(x.r.status === 200 && x.calls.join() === 'gemini-3.8-flash-tts,gemini-3.8-flash-lite-tts', 'daily limit of one model: the next model records (raw PCM read)');
     ok(x.langs[0] === undefined && x.langs[1] === 'ru-RU', 'the model that refused the code is not sent it again today; the next model is');
 
     x = await get(4);
-    ok(x.r.status === 200 && x.calls.join() === 'gemini-3.1-flash-tts-preview', 'a spent model is not asked again');
+    ok(x.r.status === 200 && x.calls.join() === 'gemini-3.8-flash-lite-tts', 'a spent model is not asked again');
+    ok(!x.calls.includes('gemini-3.1-flash-tts-preview'), 'gemini-3.1-flash-tts-preview is never asked (its parts clicked, 06.12.2026)');
 
-    plan['gemini-3.1-flash-tts-preview'] = ['day'];
-    plan['gemini-3.8-flash-lite-tts'] = ['404'];
+    plan['gemini-3.8-flash-lite-tts'] = ['day'];
     x = await get(5);
     ok(x.r.status === 503 && x.body.toString() === 'quota', 'all models spent: 503 «quota»');
     ok(Number(x.r.headers.get('Retry-After')) > 0 && /Retry-After/.test(x.r.headers.get('Access-Control-Expose-Headers') ?? ''), 'Retry-After — readable by the page');
