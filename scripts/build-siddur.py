@@ -87,6 +87,10 @@ HALLEL = [(('Hallel',), t, a, b) for t, a, b in [
     ('תהלים קיח', 11, 21),
     ('יהללוך', 21, 22),
 ]]
+# Зажигание ханукальных свечей (владелец, 06.12.2026: «после Галеля — благословения на зажигание ханукальных свечей по традиции Хабад»):
+# выгрузка `Chanukah`, строки 0–4 (нусах «Теилат Ашем»: «לְהַדְלִיק נֵר חֲנֻכָּה», после зажигания — «הַנֵּרוֹת הַלָּלוּ»; «Маоз цур» в нём нет).
+# 0 — указание (какие благословения, где ставить, порядок свечей) → пометка ⟦chanukah-how⟧; 3 — «שהחיינו» только в первый вечер → ⟦?chanukah1⟧.
+CHANUKAH = [(('Chanukah',), 'הדלקת נרות חנוכה', 0, 5)]
 # огласовки проекта (02.12.2026, раввином не проверено): в выгрузке эти строки без огласовок. Имя — как везде в сидуре (יְיָ),
 # Имена, о буквах которых речь, — словами «הֲוָיָ״ה», «אַדְנוּ״ת» (не «אדני»: транслит прочёл бы Имя), буквы — названиями (יוּ״ד, אָלֶ״ף…); «ע״י» — «עַל יְדֵי».
 _LETTER = ('וְאִם חָטָאתִי, עָוִיתִי, פָּשַׁעְתִּי לְפָנֶיךָ, וּפָגַמְתִּי בְּאוֹת {a} {of} הַגָּדוֹל הֲוָיָ״ה בְּבִטּוּל {mitzva}, '
@@ -171,13 +175,14 @@ TITLES = {
                               'Jehi Razon — die Buchstaben des Namens'),
     'לבני זוג': ('Для супругов', 'For a married couple', 'Für Eheleute'),
     'המפיל': ('Ґа-мапиль', 'Hamapil', 'Ha-Mapil'),
+    'הדלקת נרות חנוכה': ('Зажигание ханукальных свечей', 'Lighting the Chanukah candles', 'Anzünden der Chanukka-Lichter'),
     'ברכת ההלל': ('Благословение · Теґилим 113–114', 'Blessing · Tehillim 113–114', 'Segen · Tehillim 113–114'),
     'לא לנו': ('Теґилим 115–117', 'Tehillim 115–117', 'Tehillim 115–117'),
     'תהלים קיח': ('Теґилим 118 · «Ґоду»', 'Tehillim 118 · Hodu', 'Tehillim 118 · Hodu'),
     'יהללוך': ('«Йеґалелуха» — благословение в конце', 'Yehalelucha — the closing blessing', 'Jehalelucha — der Schlusssegen'),
     'בריך רחמנא': ('Брих рахамана · коротко после хлеба', 'Brich Rachamana · short blessing after bread', 'Brich Rachamana · kurz nach dem Brot'),
 }
-PRAYERS = {'shacharit': SHACHARIT, 'hallel': HALLEL, 'mincha': MINCHA, 'maariv': MAARIV, 'bedtime': BEDTIME, 'birkat-hamazon': BIRKAT}
+PRAYERS = {'shacharit': SHACHARIT, 'hallel': HALLEL, 'chanukah': CHANUKAH, 'mincha': MINCHA, 'maariv': MAARIV, 'bedtime': BEDTIME, 'birkat-hamazon': BIRKAT}
 # сокращения без огласовок, которые произносят
 KEEP_BARE = {'י״ה', 'בו״ה'}
 MIN_SMALL_RUN = 4
@@ -337,6 +342,8 @@ ITEM_CONDS = {
     ('bedtime', 'יהי רצון — אותיות השם'): [(0, 3, 'tachanun', 'tachanun')],
     ('birkat-hamazon', 'שיר המעלות'): [(1, 1, '!tachanun', 'no-tachanun')],
     # половинный Галель (Рош ходеш, последние дни Песаха): без Теґилим 115:1–11 и 116:1–11
+    # «שהחיינו» — только в первый вечер Хануки
+    ('chanukah', 'הדלקת נרות חנוכה'): [(3, 3, 'chanukah1', 'chanukah1')],
     ('hallel', 'לא לנו'): [(1, 1, '!halfhallel', 'half-skip'), (4, 4, '!halfhallel', 'half-skip')],
 }
 # разделы с пометками, как в Амиде (мелкий шрифт → ⟦ключ⟧, условия строк)
@@ -573,6 +580,8 @@ def main() -> None:
                         raw = '⟦hallel-days⟧'  # указание — пометкой у первой строки (благословения)
                     # «אודך… <small>אודך</small>» — стих 2 раза: пометка ⟦x2⟧ перед стихом
                     raw = re.sub(r'(?:^|(?<=:)|(?<=</small>))(\s*)((?:(?!:).)*?:)\s*<small>[^<]*</small>', r'\1⟦x2⟧ \2', raw)
+                if name == 'chanukah' and start + j == 0:
+                    raw = '⟦chanukah-how⟧'  # указание — пометкой у первого благословения
                 if amidah:
                     raw = re.sub(r'<small>(.*?)</small>', lambda m: note_small(m.group(1)), raw, flags=re.S)
                     raw = re.sub(r'<b>(.*?)</b>', mark_blessing, raw, flags=re.S)

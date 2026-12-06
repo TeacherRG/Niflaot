@@ -155,6 +155,16 @@
    }
   }
  ],
+ "chanukah": [
+  {
+   "title": "הדלקת נרות חנוכה",
+   "t": {
+    "ru": "Зажигание ханукальных свечей",
+    "en": "Lighting the Chanukah candles",
+    "de": "Anzünden der Chanukka-Lichter"
+   }
+  }
+ ],
  "mincha": [
   {
    "title": "קרבנות",

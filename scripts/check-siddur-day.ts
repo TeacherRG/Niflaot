@@ -67,8 +67,8 @@ has('maariv', '2027-04-18', ['motzash'], ['vihinoam']); // Saturday night before
 
 // every condition in the text is one the calendar knows; every insertion is closed
 const KNOWN = new Set(['aseret', 'tal', 'geshem', 'bracha', 'matar', 'fast', 'av9', 'rc', 'pesach', 'sukkot', 'yaale', 'chanukah', 'purim', 'hanisim', 'havdalah', 'chazan',
-  'day1', 'day2', 'day3', 'day4', 'day5', 'day6', 'elul', 'tachanun', 'monthu', 'avinu', 'taanit', 'erechapayim', 'tishabav', 'motzash', 'vihinoam', 'hallel', 'halfhallel']);
-for (const prayer of ['shacharit', 'hallel', 'mincha', 'maariv', 'birkat-hamazon']) {
+  'day1', 'day2', 'day3', 'day4', 'day5', 'day6', 'elul', 'tachanun', 'monthu', 'avinu', 'taanit', 'erechapayim', 'tishabav', 'motzash', 'vihinoam', 'hallel', 'halfhallel', 'chanukah1']);
+for (const prayer of ['shacharit', 'hallel', 'chanukah', 'mincha', 'maariv', 'birkat-hamazon']) {
   const data = JSON.parse(readFileSync(`public/reading/siddur/${prayer}-he.json`, 'utf8')) as { sections: { title: string; lines: string[] }[] };
   let conds = 0;
   for (const s of data.sections)
@@ -78,7 +78,7 @@ for (const prayer of ['shacharit', 'hallel', 'mincha', 'maariv', 'birkat-hamazon
       for (const m of open) ok(KNOWN.has(m[2]), `${prayer}: unknown condition ${m[2]}`);
       ok(open.length === (line.match(/⟦\/⟧/g) ?? []).length, `${prayer}: unclosed insertion in «${line.slice(0, 40)}…»`);
     }
-  ok(conds >= (prayer === 'hallel' ? 2 : 6), `${prayer}: only ${conds} insertions marked`);
+  ok(conds >= (prayer === 'hallel' ? 2 : prayer === 'chanukah' ? 1 : 6), `${prayer}: only ${conds} insertions marked`);
 }
 
 // Галель: полный — Ханука, Суккот, первые дни Песаха, Шавуот; половинный — Рош ходеш и последние дни Песаха
@@ -91,6 +91,10 @@ has('hallel', '2027-04-29', [], ['hallel'], true); // 22 нисана — Изр
 has('hallel', '2027-06-12', ['hallel'], ['halfhallel']); // 7 сивана — Шавуот в диаспоре
 has('hallel', '2027-10-24', ['hallel'], ['halfhallel']); // 23 тишрея — Симхат Тора
 has('hallel', '2027-10-02', [], ['hallel']); // Рош ґа-Шана — без Галеля
+// ханукальные свечи: «שהחיינו» — только в первый вечер (вечер 4.12.2026 — уже 25 кислева)
+has('chanukah', '2026-12-05', ['chanukah1']); // 25 кислева
+has('chanukah', '2026-12-06', [], ['chanukah1']); // 26 кислева
+if (prayerDay('chanukah', new Date('2026-12-04T15:00:00Z'), 'Europe/Vienna') !== '2026-12-05') throw new Error('chanukah: evening = next day');
 has('hallel', '2027-01-05', [], ['hallel', 'halfhallel']); // будний день
 
 if (failed) process.exit(1);

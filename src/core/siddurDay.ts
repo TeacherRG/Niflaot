@@ -29,7 +29,8 @@ export type SiddurCond =
   | 'erechapayim' // «אל ארך אפים» before the Torah reading
   | 'tishabav' // the day of Tisha b'Av (any prayer)
   | 'motzash' | 'vihinoam' // Maariv after Shabbat; «ויהי נועם» — not in a week with Yom Tov
-  | 'hallel' | 'halfhallel'; // a day Hallel is said; half Hallel — Rosh Chodesh and the last days of Pesach
+  | 'hallel' | 'halfhallel' // a day Hallel is said; half Hallel — Rosh Chodesh and the last days of Pesach
+  | 'chanukah1'; // the first night of Chanukah — «שהחיינו» at the lighting (the night belongs to 25 Kislev, see `prayerDay`)
 
 const atNoon = (iso: string) => new Date(`${iso}T12:00:00`);
 const addDays = (iso: string, n: number) => {
@@ -69,8 +70,9 @@ function festive(hd: HDate, leap = HDate.isLeapYear(hd.getFullYear())): boolean 
 /** the calendar day whose Jewish date the prayer belongs to */
 export function prayerDay(prayer: Prayer, now = new Date(), zone = currentPlace().zone): string {
   const today = isoIn(now, zone);
-  // Маарив и «Шма перед сном» с полудня — по завтрашнему дню (вечером уже наступает следующий еврейский день)
-  if (prayer !== 'maariv' && prayer !== 'bedtime') return today;
+  // Маарив, «Шма перед сном» и ханукальные свечи с полудня — по завтрашнему дню (вечером уже наступает следующий еврейский день)
+  // так же — зажигание ханукальных свечей: зажигают вечером, а вечер — уже следующий еврейский день
+  if (prayer !== 'maariv' && prayer !== 'bedtime' && prayer !== 'chanukah') return today;
   const hour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: zone, hour: '2-digit', hourCycle: 'h23' }).format(now));
   return hour >= 12 ? addDays(today, 1) : today;
 }
@@ -116,6 +118,7 @@ export function siddurConds(prayer: Prayer, iso: string, il = false): Set<Siddur
 
   const chanukahDay = d - at(25, months.KISLEV);
   if (chanukahDay >= 0 && chanukahDay <= 7) out.add('chanukah');
+  if (chanukahDay === 0) out.add('chanukah1');
   if (hd.getMonth() === (HDate.isLeapYear(y) ? months.ADAR_II : months.ADAR_I) && hd.getDate() === 14) out.add('purim');
   if (out.has('chanukah') || out.has('purim')) out.add('hanisim');
 
