@@ -6,7 +6,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
 import { Icon, useDismiss } from './ui';
-import { PLAY_MODES, READING_BGS, SIZE_MAX, SIZE_MIN, sizeScale, type View } from '../core/reading';
+import { PLAY_MODES, READING_BGS, SIZE_MAX, SIZE_MIN, sizeScale, type GlossLang, type View } from '../core/reading';
+
+const GLOSS_NAME: Record<GlossLang, string> = { de: 'Deutsch', uk: 'Українська', ru: 'Русский', en: 'English' };
 import { PRONS, TR_MODES } from '../core/tehillimTranslit';
 
 /** фон и размер текста страницы чтения: html[data-rbg], --rd-k (масштаб текста); уходя со страницы — снимаются */
@@ -33,6 +35,7 @@ export function ReadingSettings({
   onBoth,
   living = true,
   layout = false,
+  letter = false,
   translit = true,
   siddur,
 }: {
@@ -44,7 +47,8 @@ export function ReadingSettings({
   living?: boolean;
   /** с транслитом — направление строк и что крупнее (Шахарит) */
   layout?: boolean;
-  /** отдельный выбор полного перевода письма Рамбана */
+  /** письмо Рамбана: пословный перевод на всех четырёх языках */
+  letter?: boolean;
   /** есть ли у страницы транслит («Шнаим микра» — только иврит и Таргум) */
   translit?: boolean;
   /** сидур: вставки — по календарю или все; части миньяна — свёрнуты или раскрыты (владелец, 30.11.2026: «показать все вставки — в настройки») */
@@ -82,7 +86,7 @@ export function ReadingSettings({
             {' · '}
             {audio && <>{t(`reading.mode.${view.play}`)} · </>}
             {translit ? t(`reading.tr.${view.tr}`) : t('reading.tr.he')}
-            {layout && view.glossLang !== 'none' && <> · {t('reading.sumGloss')} {view.glossLang === 'de' ? 'Deutsch' : 'Українська'}</>}
+            {layout && view.glossLang !== 'none' && <> · {t('reading.sumGloss')} {GLOSS_NAME[view.glossLang]}</>}
             {translit && view.tr !== 'he' && <> · {t(`reading.pron.${view.pron}`)}</>}
             {` · ${Math.round(sizeScale(view.size) * 100)} %`}
           </small>
@@ -128,8 +132,11 @@ export function ReadingSettings({
               <div className="tk-view-sep" />
               <div className="tk-view-head">{L('Übersetzungssprache', 'Translation language', 'Язык перевода', 'Мова перекладу')}</div>
               {item(view.glossLang === 'none', 'אב', L('Keine Übersetzung', 'No translation', 'Без перевода', 'Без перекладу'), L('Nur Hebräisch und Transliteration', 'Hebrew and transliteration only', 'Только иврит и транслит', 'Лише іврит і транслітерація'), () => setV({ ...view, glossLang: 'none' }))}
-              {item(view.glossLang === 'de', 'DE', 'Deutsch', L('Wort für Wort unter dem Text: alle 150 Kapitel Tehillim und der ganze Siddur — Schacharit, Mincha, Maariw, Birkat ha-Mason, für Anfänger', 'Word by word under the text: all 150 chapters of Tehillim and the whole siddur — Shacharit, Mincha, Maariv, Birkat HaMazon, for beginners', 'Пословно под текстом (транслит остаётся): все 150 глав Теґилим и весь сидур — Шахарит, Минха, Маарив, Биркат ґа-мазон, для начинающих', 'Слово за словом під текстом (транслітерація лишається): усі 150 розділів Тегілім і весь сидур — Шахаріт, Мінха, Маарів, Біркат га-мазон, для початківців'), () => setV({ ...view, glossLang: 'de' }))}
-              {item(view.glossLang === 'uk', 'UA', 'Українська', L('Wort für Wort unter dem Text: der ganze Siddur — Schacharit, Mincha, Maariw, Birkat ha-Mason, für Anfänger', 'Word by word under the text: the whole siddur — Shacharit, Mincha, Maariv, Birkat HaMazon, for beginners', 'Пословно под текстом: весь сидур — Шахарит, Минха, Маарив, Биркат ґа-мазон, для начинающих', 'Слово за словом під текстом: увесь сидур — Шахаріт, Мінха, Маарів, Біркат га-мазон, для початківців'), () => setV({ ...view, glossLang: 'uk' }))}
+              {letter
+                ? (['ru', 'en', 'de', 'uk'] as const).map((g) =>
+                    item(view.glossLang === g, g === 'uk' ? 'UA' : g.toUpperCase(), GLOSS_NAME[g], L('Wort für Wort unter jedem Wort', 'Word by word under each word', 'Пословно — под каждым словом', 'Слово за словом — під кожним словом'), () => setV({ ...view, glossLang: g })),
+                  )
+                : [item(view.glossLang === 'de', 'DE', 'Deutsch', L('Wort für Wort unter dem Text: alle 150 Kapitel Tehillim und der ganze Siddur — Schacharit, Mincha, Maariw, Birkat ha-Mason, für Anfänger', 'Word by word under the text: all 150 chapters of Tehillim and the whole siddur — Shacharit, Mincha, Maariv, Birkat HaMazon, for beginners', 'Пословно под текстом (транслит остаётся): все 150 глав Теґилим и весь сидур — Шахарит, Минха, Маарив, Биркат ґа-мазон, для начинающих', 'Слово за словом під текстом (транслітерація лишається): усі 150 розділів Тегілім і весь сидур — Шахаріт, Мінха, Маарів, Біркат га-мазон, для початківців'), () => setV({ ...view, glossLang: 'de' })), item(view.glossLang === 'uk', 'UA', 'Українська', L('Wort für Wort unter dem Text: der ganze Siddur — Schacharit, Mincha, Maariw, Birkat ha-Mason, für Anfänger', 'Word by word under the text: the whole siddur — Shacharit, Mincha, Maariv, Birkat HaMazon, for beginners', 'Пословно под текстом: весь сидур — Шахарит, Минха, Маарив, Биркат ґа-мазон, для начинающих', 'Слово за словом під текстом: увесь сидур — Шахаріт, Мінха, Маарів, Біркат га-мазон, для початківців'), () => setV({ ...view, glossLang: 'uk' }))]}
             </>
           )}
           {layout && paired && (

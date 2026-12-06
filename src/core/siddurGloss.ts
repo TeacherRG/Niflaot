@@ -11,6 +11,9 @@ import type { Prayer } from './siddur';
 export type GlossFile = { url: string; sections?: string[] };
 
 export const GLOSS: Record<GlossLang, Partial<Record<Prayer, GlossFile[]>>> = {
+  // русского и английского пословного у сидура нет (они есть у письма Рамбана)
+  ru: {},
+  en: {},
   de: {
     shacharit: [
       { url: '/reading/siddur/morning-blessings-de.json', sections: ['Shacharit/Upon Arising', 'Shacharit/Morning Blessings'] },

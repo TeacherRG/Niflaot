@@ -48,6 +48,7 @@ import {
   type PsalmPortion,
   type Token,
   type View,
+  type GlossLang,
 } from '../core/reading';
 
 /** скорость записи — список в плеере */
@@ -60,7 +61,8 @@ interface TextSection {
   chapter: number;
   verses: string[];
   firstVerse: number;
-  translations?: Partial<Record<'ru' | 'en' | 'de' | 'uk', string[]>>;
+  /** письмо Рамбана: пословный перевод — по абзацу, по куску с буквами (как у Теґилим) */
+  gloss?: Partial<Record<GlossLang, string[][]>>;
   /** «Мои главы»: для кого читается глава */
   label?: string;
 }
@@ -85,8 +87,6 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
       ? t('shn.shabbat')
       : new Intl.DateTimeFormat(uiLang(locale), { weekday: 'long', timeZone: 'UTC' }).format(new Date(Date.parse(`${SUNDAY}T12:00:00Z`) + (n - 1) * 864e5));
   const rambanLetter = chapter === 'ramban';
-  // The letter's translation is always in the site language (like the daily Prophets): Ukrainian UI — Ukrainian, Hebrew UI — English.
-  const letterLang = ui === 'uk' ? 'uk' : locale;
   const haazinu = chapter === 'haazinu';
   const week = chapter === 'week';
   const mine = chapter === 'mine';
@@ -174,10 +174,11 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
   const trOn = view.tr !== 'he';
   // пословный немецкий перевод — у Теґилим (не у «Аазину»); загружается по главам
   const [glossData, setGlossData] = useState<Map<number, string[][]>>(new Map());
-  const glossWanted = !haazinu && !rambanLetter && view.glossLang === 'de';
+  // письмо Рамбана — пословно на четырёх языках (владелец, 06.12.2026: «подстрочным, как сидур и Теилим»), Теґилим — по-немецки
+  const glossWanted = !haazinu && (rambanLetter ? view.glossLang !== 'none' : view.glossLang === 'de');
   const glossChapters = useMemo(() => [...new Set((sections ?? []).map((s) => s.chapter))].join(','), [sections]);
   useEffect(() => {
-    if (!glossWanted || !glossChapters) return;
+    if (!glossWanted || !glossChapters || rambanLetter) return;
     let live = true;
     const cs = glossChapters.split(',').map(Number);
     Promise.all(cs.map((c) => loadGloss(c).then((v) => [c, v] as const, () => null))).then((all) => {
@@ -186,7 +187,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
     return () => {
       live = false;
     };
-  }, [glossWanted, glossChapters]);
+  }, [glossWanted, glossChapters, rambanLetter]);
   /** перевод каждого куска страницы (undefined — нет перевода): по стиху — куски с буквами по порядку */
   const gls = useMemo(() => {
     if (!glossWanted || !sections) return null;
@@ -205,12 +206,12 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
         continue;
       }
       const [c, n] = where[x.v] ?? [0, 0];
-      const g = glossData.get(c)?.[n - 1]?.[j++];
+      const g = (rambanLetter ? (view.glossLang === 'none' ? undefined : sections[0]?.gloss?.[view.glossLang]) : glossData.get(c))?.[n - 1]?.[j++];
       if (g !== undefined) any = true;
       out.push(g);
     }
     return any ? out : null;
-  }, [glossWanted, sections, toks, glossData]);
+  }, [glossWanted, sections, toks, glossData, rambanLetter, view.glossLang]);
   const glOn = !!gls;
   // «Отправить» — то, что на экране, с настройками читателя: картинками или документом (владелец, 02.12.2026)
   const [sendOpen, setSendOpen] = useState(false);
@@ -463,7 +464,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
         if (!live) return;
         setSource({ title: data.sourceTitle, url: data.source });
         setDisplayHebrewTitle(data.titleHe ?? 'אִגֶּרֶת הָרַמְבָּ״ן');
-        setSections([{ chapter: 1, firstVerse: 1, verses: data.verses, translations: data.translations }]);
+        setSections([{ chapter: 1, firstVerse: 1, verses: data.verses, gloss: data.gloss }]);
       }).catch(() => live && setFailed(true));
     } else if (haazinu) {
       loadHaazinu()
@@ -603,7 +604,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
         {/* «☰ Разделы» (общее меню «Святого чтения») и «⚙ Настройки чтения» — сразу под верхней панелью, заголовки ниже (владелец, 26.11.2026) */}
         <div className="rd-corner no-print">
           <ReadingMenu onTehillim={(what) => { setMenuSection(what); setMenuOpen(true); }} />
-          <ReadingSettings view={view} setV={setV} audio={tracks.length > 0} onBoth={() => setTip(true)} layout={!rambanLetter} />
+          <ReadingSettings view={view} setV={setV} audio={tracks.length > 0} onBoth={() => setTip(true)} layout letter={rambanLetter} />
         </div>
         <header className="tk-head">
           <p className="tk-kicker">
@@ -1003,7 +1004,6 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
                           ),
                         )}
                       </p>
-                      {rambanLetter && section.translations?.[letterLang]?.[vi] && <p className="rd-letter-tr" lang={letterLang} dir="ltr">{section.translations[letterLang]![vi]}</p>}
                       </Fragment>
                     );
                   })}
