@@ -33,6 +33,10 @@ export const GLOSS: Record<GlossLang, Partial<Record<Prayer, GlossFile[]>>> = {
     maariv: [{ url: '/reading/siddur/maariv-de.json' }],
     'birkat-hamazon': [{ url: '/reading/siddur/birkat-hamazon-de.json' }],
     beginners: [{ url: '/reading/siddur/beginners-de.json' }],
+    // Галель, ханукальные свечи, «Шма перед сном» (владелец, 06.12.2026: «как в остальном сидуре»)
+    hallel: [{ url: '/reading/siddur/hallel-de.json' }],
+    chanukah: [{ url: '/reading/siddur/chanukah-de.json' }],
+    bedtime: [{ url: '/reading/siddur/bedtime-de.json' }],
   },
   uk: {
     // Шахарит — от «Модэ ани» до благословений Шма (владелец, 30.11.2026), потом — весь
@@ -53,6 +57,9 @@ export const GLOSS: Record<GlossLang, Partial<Record<Prayer, GlossFile[]>>> = {
     maariv: [{ url: '/reading/siddur/maariv-uk.json' }],
     'birkat-hamazon': [{ url: '/reading/siddur/birkat-hamazon-uk.json' }],
     beginners: [{ url: '/reading/siddur/beginners-uk.json' }],
+    hallel: [{ url: '/reading/siddur/hallel-uk.json' }],
+    chanukah: [{ url: '/reading/siddur/chanukah-uk.json' }],
+    bedtime: [{ url: '/reading/siddur/bedtime-uk.json' }],
   },
 };
 
