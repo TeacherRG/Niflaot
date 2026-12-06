@@ -4237,6 +4237,11 @@ html:has(.clk2) body{background:#0B1532 url(./assets/clock-bg.webp) center/cover
 .rd-corner .tk-view-list{max-height:calc(100svh - 210px - env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain}
 .rd-corner>.rd-set:last-child .tk-view-btn{max-width:min(60vw,420px)}
 .shacharit-menu .tk-view-btn{max-width:min(48vw,360px)}
+/* обе кнопки делят строку и не налезают друг на друга: в сидуре справа — блок «Настройки + на весь экран»; длинная подпись обрезается «…» (владелец, 06.12.2026: телефон боком, крупный текст) */
+.rd-corner>*{min-width:0;flex:0 1 auto}
+.rd-corner>.sd-reader-actions .rd-set{min-width:0;flex:0 1 auto}
+.rd-corner>.sd-reader-actions .sd-fullscreen-btn{flex:none}
+.rd-corner .tk-view-btn{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .shacharit-menu .tk-view-btn small .he{font-family:"Noto Serif Hebrew",var(--f-he);font-size:13px}
 @media (max-width:640px){.rd-corner .tk-view-btn small{display:none}.rd-corner{--rd-corner-top:calc(58px + env(safe-area-inset-top,0px))}
   /* список заканчивается над плеером и нижней панелью: верх ≈ 110 px, плеер и панель ≈ 140 px */
@@ -4701,6 +4706,8 @@ html:not([dir=rtl]) .gm-part{direction:ltr}
   .top .lang-btn,.top .hday,.top .share-btn,.top .acc-chip,.top .coin-chip,.top .menu-btn{height:30px}
   .top .share-btn{width:30px}
   .top-game{padding-top:5px}
+  .rd-corner{--rd-corner-top:calc(41px + env(safe-area-inset-top,0px));padding-top:4px}
+  .rd-corner .tk-view-btn small{display:none}
 }
 
 /* «Моё обучение» — Академия как кабинет ученика (Coursera / Udemy): вкладки, карточки курсов, отчёт по дням (02.12.2026) */

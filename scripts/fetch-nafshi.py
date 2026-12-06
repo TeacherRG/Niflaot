@@ -17,7 +17,7 @@ check-reading.ts); `python3 scripts/fetch-nafshi.py ru` (и build) кладёт 
 
 Раздел есть не у всех глав (у автора — работа продолжается): 1–67 и 120–134.
 """
-import html, json, re, sys, urllib.request
+import difflib, html, json, re, sys, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -233,12 +233,32 @@ def beacons():
                 out.update(rec)
                 items.append(out)
         items.sort(key=lambda x: (x['v'], x.get('r', [0])[0]))
+        items = [x for i, x in enumerate(items) if not twin(x, i, items)]
         (PUB / f'{key}.json').write_text(json.dumps({'c': mz['n'], 'title': mz['title'], 'url': mz['url'], 'items': items},
                                                     ensure_ascii=False, separators=(',', ':')) + '\n')
     (PUB / 'index.json').write_text(json.dumps({
         'source': 'Living the Mizmor — nafshi.org', 'editor': data['editor'], 'url': 'https://nafshi.org/category/tehillim/',
         'terms': data['terms'], 'chapters': sorted(int(k) for k in data['mizmorim'])}, ensure_ascii=False) + '\n')
     print(f'маячки: {total} · слова найдены в стихе: {placed} · у номера стиха: {total - placed}')
+
+
+def same_text(a, b):
+    n = lambda s: re.sub(r'[^a-z ]', '', (s or '').lower())
+    return bool(a) and bool(b) and difflib.SequenceMatcher(None, n(a), n(b)).ratio() > 0.9
+
+
+def twin(x, i, items):
+    """Источник иногда повторяет вывод к стиху дважды (32:8, 34:16): тот же стих, те же слова, тот же текст —
+    оставляем одну запись: с бо́льшим куском стиха (и заголовком), из равных — первую."""
+    size = lambda y: (y['r'][1] - y['r'][0] if 'r' in y else -1, 'title' in y)
+    for j, y in enumerate(items):
+        if j == i or y['v'] != x['v'] or not same_text(x.get('text'), y.get('text')):
+            continue
+        if 'r' in x and 'r' in y and (x['r'][1] < y['r'][0] or y['r'][1] < x['r'][0]):
+            continue
+        if size(y) > size(x) or (size(y) == size(x) and j < i):
+            return True
+    return False
 
 
 def ru():

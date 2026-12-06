@@ -744,9 +744,12 @@ export function TanakhPage({ section, date }: { section: Section; date?: string 
               <Fold id="graph" title={t('graph.title')} open>
                 <VersesGraph verses={sec.verses} atlas={atlas} keys={keys} />
               </Fold>
-              <Fold id="atlas" title={t('atlas.title')} he="מִי וְאֵיפֹה" open={false}>
-                <TanakhAtlas section={section} date={day.date} />
-              </Fold>
+              {/* в Теґилим «Кто и где» не нужен (владелец, 06.12.2026) */}
+              {!sec.verses.every((v) => v.b === 'psalms') && (
+                <Fold id="atlas" title={t('atlas.title')} he="מִי וְאֵיפֹה" open={false}>
+                  <TanakhAtlas section={section} date={day.date} />
+                </Fold>
+              )}
               <Fold id="words" title={t('words.title')} he="מִלִּים" open={false}>
                 <TanakhWords section={section} date={day.date} />
               </Fold>
