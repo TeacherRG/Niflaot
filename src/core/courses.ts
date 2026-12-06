@@ -57,9 +57,23 @@ export function savedCourses(): CourseChoice | null {
   }
 }
 
-/** Before a choice — what the home page always showed: the adults' plan of the day (with the Academy), the children's courses. */
+/** Someone who already read the Prophets or Writings before choosing a pace — went with the Academy (the old default). */
+function readWithAcademy() {
+  try {
+    const v = JSON.parse(localStorage.getItem('niflaot:tanakh-done') ?? '{}');
+    return Object.values(v).some((t) => typeof t === 'number' && t > 0);
+  } catch {
+    return false;
+  }
+}
+
+/** Before a choice: the adults' courses, the children's courses. The pace — from the beginning (owner, 06.12.2026: «изначальные
+ *  настройки учёбы курсов — с начала, а не с того места, что учит академия»); only a reader who already went with the
+ *  Academy without choosing keeps the passage of the day, so their place does not jump back to Joshua 1:1. */
 export const defaultCourses = (mode: Mode): CourseChoice =>
-  mode === 'adults' ? { c: ['neviim', 'ketuvim', 'hemshech', 'lashon'], pace: 'cycle', years: 3 } : { c: ['lashon', 'nigun'], pace: 'own', years: 3 };
+  mode === 'adults'
+    ? { c: ['neviim', 'ketuvim', 'hemshech', 'lashon'], pace: readWithAcademy() ? 'cycle' : 'own', years: 3 }
+    : { c: ['lashon', 'nigun'], pace: 'own', years: 3 };
 
 export const coursesOf = (mode: Mode): CourseChoice => savedCourses() ?? defaultCourses(mode);
 
