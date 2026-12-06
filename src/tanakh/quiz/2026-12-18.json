@@ -1,0 +1,181 @@
+{
+ "neviim": [
+  {
+   "ref": "joshua 23:2",
+   "q": {
+    "ru": "Кого созвал Йеґошуа, когда состарился?",
+    "en": "Whom did Joshua summon when he grew old?",
+    "de": "Wen rief Jehoschua zusammen, als er alt geworden war?"
+   },
+   "o": [
+    {
+     "ru": "Весь Израиль — старейшин, глав, судей и надзирателей",
+     "en": "All Israel — elders, commanders, magistrates and officials",
+     "de": "Ganz Israel – Älteste, Häupter, Richter und Aufseher"
+    },
+    {
+     "ru": "Только коэнов и левитов",
+     "en": "Only the priests and Levites",
+     "de": "Nur die Kohanim und Leviten"
+    },
+    {
+     "ru": "Только колено Эфраима",
+     "en": "Only the tribe of Ephraim",
+     "de": "Nur den Stamm Efrajim"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 23:4",
+   "q": {
+    "ru": "Что, по Мецудат Давид, значат «оставшиеся» народы?",
+    "en": "According to Metzudat David, what are the nations that “still remain”?",
+    "de": "Was sind nach Mezudat David die „übrig gebliebenen“ Völker?"
+   },
+   "o": [
+    {
+     "ru": "Те, кого ещё не покорили",
+     "en": "Those not yet conquered",
+     "de": "Die noch nicht erobert wurden"
+    },
+    {
+     "ru": "Те, кто заключил союз с Израилем",
+     "en": "Those who made a covenant with Israel",
+     "de": "Die einen Bund mit Israel geschlossen haben"
+    },
+    {
+     "ru": "Те, кто ушёл за Ярден",
+     "en": "Those who went beyond the Jordan",
+     "de": "Die über den Jarden gezogen sind"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 23:6",
+   "q": {
+    "ru": "От чего Йеґошуа велит не уклоняться ни вправо, ни влево?",
+    "en": "From what does Joshua command not to deviate to the right or to the left?",
+    "de": "Wovon soll man nach Jehoschua weder nach rechts noch nach links abweichen?"
+   },
+   "o": [
+    {
+     "ru": "От написанного в книге Торы Моше",
+     "en": "From what is written in the Book of the Teaching of Moshe",
+     "de": "Von dem, was im Buch der Tora von Mosche geschrieben steht"
+    },
+    {
+     "ru": "От границ удела",
+     "en": "From the borders of the portion",
+     "de": "Von den Grenzen des Erbes"
+    },
+    {
+     "ru": "От дороги в Шило",
+     "en": "From the road to Shiloh",
+     "de": "Vom Weg nach Schilo"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 23:10",
+   "q": {
+    "ru": "Скольких прогонял один человек из Израиля?",
+    "en": "How many would a single man of Israel put to flight?",
+    "de": "Wie viele jagte ein einziger Mann aus Israel?"
+   },
+   "o": [
+    {
+     "ru": "Тысячу",
+     "en": "A thousand",
+     "de": "Tausend"
+    },
+    {
+     "ru": "Сто",
+     "en": "A hundred",
+     "de": "Hundert"
+    },
+    {
+     "ru": "Десять",
+     "en": "Ten",
+     "de": "Zehn"
+    }
+   ]
+  }
+ ],
+ "ketuvim": [
+  {
+   "ref": "psalms 37:2",
+   "q": {
+    "ru": "С чем сравниваются злодеи, которые быстро увянут?",
+    "en": "To what are the evil men who soon wither compared?",
+    "de": "Womit werden die Übeltäter verglichen, die schnell welken?"
+   },
+   "o": [
+    {
+     "ru": "С травой",
+     "en": "Grass",
+     "de": "Mit Gras"
+    },
+    {
+     "ru": "С кедром",
+     "en": "A cedar",
+     "de": "Mit einer Zeder"
+    },
+    {
+     "ru": "С камнем",
+     "en": "A stone",
+     "de": "Mit einem Stein"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 37:3",
+   "q": {
+    "ru": "Что, по Раши, нельзя говорить тому, кто полагается на Г-спода?",
+    "en": "According to Rashi, what should one who trusts in the L-rd not say?",
+    "de": "Was soll nach Raschi nicht sagen, wer auf den Ewigen vertraut?"
+   },
+   "o": [
+    {
+     "ru": "«Если не буду грабить или дам цдаку — чем я буду жить?»",
+     "en": "“If I don't rob, or if I give charity, how will I live?”",
+     "de": "„Wenn ich nicht raube oder Zedaka gebe – wovon soll ich leben?“"
+    },
+    {
+     "ru": "«Я не умею молиться»",
+     "en": "“I don't know how to pray”",
+     "de": "„Ich kann nicht beten“"
+    },
+    {
+     "ru": "«Земля слишком мала»",
+     "en": "“The land is too small”",
+     "de": "„Das Land ist zu klein“"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 37:11",
+   "q": {
+    "ru": "Кто унаследует землю?",
+    "en": "Who shall inherit the land?",
+    "de": "Wer wird das Land erben?"
+   },
+   "o": [
+    {
+     "ru": "Смиренные",
+     "en": "The lowly",
+     "de": "Die Demütigen"
+    },
+    {
+     "ru": "Сильные",
+     "en": "The mighty",
+     "de": "Die Starken"
+    },
+    {
+     "ru": "Знатные",
+     "en": "The noble",
+     "de": "Die Vornehmen"
+    }
+   ]
+  }
+ ]
+}
