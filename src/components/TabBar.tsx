@@ -76,13 +76,15 @@ export function TabBar({ slug, view }: { slug: string; view?: string }) {
 
 /**
  * «Печать» of the bottom bar (adults): this page (a lesson — its print page) and the sheets made for paper — the passage
- * of the day of the Prophets and Writings, Baal ha-Turim of the day, «К шабатнему столу», «Неделя в Академии» and the lesson
- * of the week. Each page has its own «Распечатать» with its options, so the items only open them.
+ * of the day of the Prophets and Writings, Baal ha-Turim of the day, «К шабатнему столу», «Неделя в Академии», the lesson
+ * of the week and its Memo game on paper (on a lesson's Memo page «эта страница» is the Memo on paper too). Each page has its own «Распечатать» with its options, so the items only open them.
  */
 function PrintSheet({ open, onClose, slug, view }: { open: boolean; onClose: () => void; slug: string; view?: string }) {
   const { t } = useI18n();
   const lesson = slug ? findLesson(slug) : undefined;
-  const weekLesson = LESSON_GROUPS.find((g) => g.id === weekParsha())?.lessons[0];
+  const week = LESSON_GROUPS.find((g) => g.id === weekParsha())?.lessons;
+  const weekLesson = week?.[0];
+  const weekMemo = week?.find((l) => l.memo);
   const item = (href: string, title: string, sub?: string) => (
     <a href={href} className="menu-item" onClick={onClose}>
       <Icon name="print" />
@@ -96,7 +98,7 @@ function PrintSheet({ open, onClose, slug, view }: { open: boolean; onClose: () 
     <Sheet open={open} onClose={onClose} title={t('tab.printTitle')} closeLabel={t('menu.close')}>
       <div className="print-sheet">
         {slug && view !== 'print' && (lesson ? (
-          item(`#/${lesson.slug}/print`, t('tab.printThis'))
+          item(`#/${lesson.slug}/print${view === 'memo' && lesson.memo ? '/memo' : ''}`, t('tab.printThis'))
         ) : (
           <button
             type="button"
@@ -116,6 +118,7 @@ function PrintSheet({ open, onClose, slug, view }: { open: boolean; onClose: () 
         {item('#/shabbat-table', t('table.title'), t('table.menuSub'))}
         {item('#/digest', t('digest.title'), t('digest.menuSub'))}
         {weekLesson && item(`#/${weekLesson.slug}/print`, t('tab.printLesson'), t('tab.printLessonSub'))}
+        {weekMemo && item(`#/${weekMemo.slug}/print/memo`, t('tab.printMemo'), t('tab.printMemoSub'))}
         <p className="print-sheet-note">{t('tab.printNote')}</p>
       </div>
     </Sheet>

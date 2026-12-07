@@ -32,6 +32,8 @@ const de: Messages = {
   'tab.printTanakhSub': "mit Übersetzung und Mezudat David",
   'tab.printLesson': "Lektion des Wochenabschnitts",
   'tab.printLessonSub': "Arbeitsblatt mit den Rätseln",
+  'tab.printMemo': "Memo-Spiel des Wochenabschnitts",
+  'tab.printMemoSub': "Bilder und Erklärungen — auf Papier spielen",
   'tab.printNote': "Auf jeder Seite gibt es „Drucken“ und du wählst, was aufs Blatt kommt.",
   'tab.facts': "Rätsel",
   'tab.menu': "Menü",

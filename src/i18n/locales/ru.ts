@@ -35,6 +35,8 @@ const ru = {
   'tab.printTanakhSub': "с переводом и Мецудат Давид",
   'tab.printLesson': "Урок недельной главы",
   'tab.printLessonSub': "рабочий лист с загадками",
+  'tab.printMemo': "Memo-игра недельной главы",
+  'tab.printMemoSub': "картинки и объяснения — играть на бумаге",
   'tab.printNote': "На каждой странице — кнопка «Распечатать» и что включить в лист.",
   'tab.facts': "Загадки",
   'tab.menu': "Меню",

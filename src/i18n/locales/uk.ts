@@ -37,6 +37,8 @@ const uk: Partial<Messages> = {
   'tab.printTanakhSub': "з перекладом і Мецудат Давид",
   'tab.printLesson': "Урок тижневої глави",
   'tab.printLessonSub': "робочий аркуш із загадками",
+  'tab.printMemo': "Memo-гра тижневої глави",
+  'tab.printMemoSub': "малюнки й пояснення — грати на папері",
   'tab.printNote': "На кожній сторінці — кнопка «Надрукувати» і що включити в аркуш.",
   'tab.facts': "Загадки",
   'tab.menu': "Меню",

@@ -165,6 +165,8 @@ const he: Partial<Messages> = {
   'tab.printTanakhSub': "עם תרגום ומצודת דוד",
   'tab.printLesson': "שיעור פרשת השבוע",
   'tab.printLessonSub': "דף עבודה עם החידות",
+  'tab.printMemo': "משחק הזיכרון של פרשת השבוע",
+  'tab.printMemoSub': "תמונות והסברים — לשחק על הנייר",
   'tab.printNote': "בכל דף יש כפתור ״הדפסה״, ואפשר לבחור מה ייכנס לדף.",
   'tab.facts': "חידות",
   'tab.menu': "תפריט",
