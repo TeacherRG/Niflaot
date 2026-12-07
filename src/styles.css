@@ -4226,6 +4226,17 @@ html:has(.clk2) body{background:#0B1532 url(./assets/clock-bg.webp) center/cover
 .clk2 .clk-big{fill:#F4F1E8;stroke:none}
 .clk2 .clk-bigs{fill:#B9C2DE;stroke:none}
 .clk2 .clk-tziruf{fill:#E8C97E;stroke:none;font-size:22px;letter-spacing:.06em}
+/* day — a light sky (owner, 07.12.2026: «днём светлый, ночью тёмный»); the theme of the site does not matter, like the night one */
+html:has(.clk2.day) body{background:linear-gradient(180deg,#CFE3F7 0%,#E9F1FA 45%,#FBF6EA 100%) fixed}
+.clk2.day{--bad:#C0392B;--ink:#1B2440;--ink-2:#33405F;--muted:#5D6886;--surface:rgba(255,255,255,.72);--line-soft:rgba(160,120,40,.22);--line:rgba(160,120,40,.38);--paper:#FFFFFF;--tchelet:#2D5FA8;--tchelet-deep:#244E8C;--gold-deep:#9A6E12;--gold-soft:rgba(190,140,40,.14);--gold-line:rgba(160,120,40,.45);--shadow:0 8px 24px rgba(30,50,90,.14)}
+.clk2.day .clk-bigface .clk-rim{fill:rgba(255,255,255,.78);stroke:rgba(160,120,40,.35);filter:drop-shadow(0 6px 22px rgba(40,70,120,.16))}
+.clk2.day .clk2-pop{background:rgba(255,255,255,.95)}
+.clk2.day .clk-bdot .dot{stroke:#FFFFFF}
+.clk2.day .clk-big{fill:#1B2440}
+.clk2.day .clk-bigs{fill:#5D6886}
+.clk2.day .clk-tziruf{fill:#9A6E12}
+.clk2.day .clk-dash{opacity:.28}
+.clk2.day .clk-dash.lit,.clk2.day .clk-dash.now{opacity:1}
 .alarm-ring{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:16px;background:rgba(10,16,40,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .alarm-ring-card{width:min(100%,340px);display:grid;justify-items:center;gap:6px;padding:26px 22px 22px;border-radius:22px;background:var(--surface);color:var(--ink);box-shadow:0 24px 60px rgba(10,16,40,.5);text-align:center}
 .alarm-ring-bell{color:var(--gold-deep);animation:alarm-swing .5s ease-in-out infinite alternate;transform-origin:50% 10%}
