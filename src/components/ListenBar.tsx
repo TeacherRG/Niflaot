@@ -120,19 +120,34 @@ export function ListenBar({
     return p;
   };
 
-  const play = async (i: number) => {
+  /** `auto` — the part before has just ended (the element is not paused by the listener) */
+  const play = async (i: number, auto = false) => {
     const a = (audio.current ??= new Audio());
     const me = ++run.current;
     setAt(i);
     setStatus('loading');
     setSlow(false);
     const timer = setTimeout(() => run.current === me && setSlow(true), 2500);
-    // the next part — at once, in parallel: its recording (up to a minute) goes on while this one is made and plays
-    if (i + 1 < parts.length) get(i + 1).catch(() => {});
+    // the next two parts — at once, in parallel: a part is recorded in 10–30 s, at 1.5× it plays about as long (owner,
+    // 07.12.2026: «сначала работает, потом не работает, потом работает» — one part ahead was not always ready)
+    for (const k of [i + 1, i + 2]) if (k < parts.length) get(k).catch(() => {});
+    const ready = get(i);
+    // still being recorded, and sound was playing (or has just ended): keep the element playing silence meanwhile — a phone with the screen
+    // off freezes a page that plays nothing, and then refuses to start the next part without a tap
+    let gap = '';
+    const quick = await Promise.race([ready.then(() => true, () => true), new Promise<false>((r) => setTimeout(() => r(false), 50))]);
+    if (run.current !== me) return;
+    if ((auto || !a.paused) && !quick) {
+      gap = silence(2);
+      a.loop = true;
+      a.src = gap;
+      a.play().catch(() => {});
+    }
     try {
-      const url = await get(i);
+      const url = await ready;
       if (run.current !== me) return;
       playing.current = i;
+      a.loop = false;
       if (follow && !times.current.has(i)) {
         times.current.set(i, null);
         partTimes(parts[i], partBlob(url)).then((tm) => times.current.set(i, tm));
@@ -141,10 +156,19 @@ export function ListenBar({
       a.playbackRate = SPEEDS[speed];
       a.onended = () => {
         if (run.current !== me) return;
-        if (i + 1 < parts.length) play(i + 1);
+        if (i + 1 < parts.length) play(i + 1, true);
         else setStatus('done');
       };
-      await a.play();
+      try {
+        await a.play();
+      } catch (e) {
+        // the browser wants a tap (the page was in the background): ▶ goes on from here — not an error
+        if (run.current === me && e instanceof DOMException && e.name === 'NotAllowedError') {
+          setStatus('paused');
+          return;
+        }
+        throw e;
+      }
       if (run.current !== me) return;
       setStatus('playing');
       // the ones before are not needed any more
@@ -156,10 +180,15 @@ export function ListenBar({
       media(i);
     } catch (e) {
       if (run.current !== me) return;
+      if (gap) {
+        a.loop = false;
+        a.pause();
+      }
       setFail(e instanceof ListenError ? e : new ListenError('error'));
       setStatus('error');
     } finally {
       clearTimeout(timer);
+      if (gap) URL.revokeObjectURL(gap);
     }
   };
 
@@ -192,6 +221,7 @@ export function ListenBar({
   };
   const close = () => {
     run.current++;
+    if (audio.current) audio.current.loop = false;
     audio.current?.pause();
     setStatus('off');
     lightWord(null);

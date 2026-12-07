@@ -100,9 +100,11 @@ export async function fetchPart(lang: string, slug: string, h: string, signal?: 
 /**
  * 0.1 s of a silent WAV: played right in the tap, it lets Safari (iPhone, iPad) play the recording that arrives later.
  * Not empty: Safari refuses a file without samples, and then the element stays locked.
+ * Longer, looped — while the next part is still being recorded (src/components/ListenBar.tsx): the page keeps playing,
+ * so a phone with the screen off does not freeze it and lets the next part play without a tap.
  */
-export const silence = () => {
-  const n = 2400 * 2;
+export const silence = (seconds = 0.1) => {
+  const n = Math.round(24000 * seconds) * 2;
   const b = new Uint8Array(44 + n);
   const v = new DataView(b.buffer);
   const str = (o: number, s: string) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
