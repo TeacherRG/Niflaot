@@ -274,7 +274,7 @@ a.card:hover{transform:translateY(-2px);box-shadow:0 10px 30px -14px rgba(20,26,
 
 .langpick{position:relative;flex:none}
 .lang-btn{display:flex;align-items:center;gap:5px;height:34px;padding:0 9px 0 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-family:var(--f-num);font-weight:600;font-size:12.5px;letter-spacing:.04em;transition:border-color .15s,box-shadow .15s}
-.hday{display:flex;align-items:center;justify-content:center;gap:5px;min-width:34px;height:34px;padding:0 10px 0 9px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-family:var(--f-num);font-weight:700;font-size:13px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.hday{display:flex;align-items:center;justify-content:center;gap:5px;min-width:34px;height:34px;padding:0 10px 0 9px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-family:var(--f-num);font-weight:700;font-size:13px;cursor:pointer;text-decoration:none;transition:border-color .15s,box-shadow .15s}
 .hday svg{color:var(--gold)}
 .hday:hover{border-color:var(--gold-line)}
 .shabbat-calendar.bare{padding:0;border:0;box-shadow:none;background:none}
