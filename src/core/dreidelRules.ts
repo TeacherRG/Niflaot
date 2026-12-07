@@ -5,6 +5,9 @@
  * at the start of every round (the turn comes back to the first player) and whenever the pot is empty or holds one coin —
  * the classic rules. One player left with coins, or the rounds over (DREIDEL_ROUNDS, or the host's choice) — the game is over; what is left in the pot is shared
  * by the players still in. A turn waits DREIDEL_TURN_MS, then the dreidel spins by itself (the server's alarm).
+ * A room with a host (`hosted`): the order of turns is drawn by lot at the start (`shufflePlayers`), and after every spin the game
+ * waits (`waiting`) — everyone sees the coins and talks it over — until the host taps «Продолжать» (`continueTurn`); a host who
+ * is gone — the room goes on by itself after DREIDEL_PAUSE_MS (owner, 07.12.2026).
  */
 export const DREIDEL_FACES = ['נ', 'ג', 'ה', 'ש'] as const;
 export type DreidelFace = (typeof DREIDEL_FACES)[number];
@@ -14,6 +17,8 @@ export const DREIDEL_MAX_PLAYERS = 30;
 export const DREIDEL_ROUNDS = 5;
 /** A turn waits this long; then the dreidel spins by itself (nobody waits for a player who looked away). */
 export const DREIDEL_TURN_MS = 15_000;
+/** After a spin in a hosted room the game waits for the host's «Продолжать» — at most this long (the host closed the page). */
+export const DREIDEL_PAUSE_MS = 180_000;
 /**
  * Everyone plays with virtual coins; a player with an account gets their winnings (coins above the start) in Pelecoin —
  * at most DREIDEL_REWARD_MAX a game and DREIDEL_REWARD_GAMES such games a day (otherwise guest tabs could be farmed).
@@ -64,6 +69,9 @@ export type DreidelRoomState = {
   start?: number;
   rounds?: number;
   pe?: boolean;
+  /** a room with a host: after each spin the game waits for the host (`waiting`) */
+  hosted?: boolean;
+  waiting?: boolean;
 };
 
 export const startOf = (room: DreidelRoomState) => room.start ?? DREIDEL_START;
@@ -100,6 +108,24 @@ export function startGame(room: DreidelRoomState, now = 0) {
   room.spinId = 0;
   room.phase = 'playing';
   room.settled = false;
+  room.waiting = false;
+}
+
+/** The order of turns by lot (`randInt(n)` — a random integer 0…n−1): before startGame. */
+export function shufflePlayers(room: DreidelRoomState, randInt: (n: number) => number) {
+  const a = room.players;
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = randInt(i + 1);
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+}
+
+/** The host's «Продолжать»: the pause after a spin is over, the next player's turn (and its time) begins. */
+export function continueTurn(room: DreidelRoomState, now: number): boolean {
+  if (room.phase !== 'playing' || !room.waiting) return false;
+  room.waiting = false;
+  room.turnAt = now;
+  return true;
 }
 
 /** The next player after seat `from` who still has coins, or -1. */
@@ -144,7 +170,7 @@ export function advanceTurn(room: DreidelRoomState) {
 /** One spin by `pid` with the face the server drew (`r` — a random number); false if it is not their turn. */
 export function spinTurn(room: DreidelRoomState, pid: string, r: number, now: number, auto = false): boolean {
   const player = room.players[room.turn];
-  if (room.phase !== 'playing' || player?.pid !== pid || player.coins <= 0) return false;
+  if (room.phase !== 'playing' || room.waiting || player?.pid !== pid || player.coins <= 0) return false;
   const face = DREIDEL_FACES[r % DREIDEL_FACES.length];
   let delta = 0;
   if (face === 'ג') {
@@ -159,6 +185,7 @@ export function spinTurn(room: DreidelRoomState, pid: string, r: number, now: nu
   room.last = { id: ++room.spinId, pid, name: player.name, face, delta, at: now, ...(auto ? { auto: true } : {}) };
   advanceTurn(room);
   room.turnAt = now;
+  room.waiting = room.phase === 'playing' && !!room.hosted;
   return true;
 }
 

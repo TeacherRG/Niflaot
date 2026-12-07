@@ -5,7 +5,7 @@
 import { DurableObject } from 'cloudflare:workers';
 import { CODE_CHARS, cleanName, validCode, validPid, ROOM_TTL } from '../../src/core/quizGame';
 import type { Accounts } from './accounts';
-import { cleanSettings, DREIDEL_MAX_PLAYERS, DREIDEL_START, DREIDEL_TURN_MS, dreidelReward, finishGame, roundsOf, spinTurn, startGame, startOf, type DreidelPlayer, type DreidelRoomState } from '../../src/core/dreidelRules';
+import { cleanSettings, continueTurn, DREIDEL_MAX_PLAYERS, DREIDEL_PAUSE_MS, shufflePlayers, DREIDEL_START, DREIDEL_TURN_MS, dreidelReward, finishGame, roundsOf, spinTurn, startGame, startOf, type DreidelPlayer, type DreidelRoomState } from '../../src/core/dreidelRules';
 
 type Player = DreidelPlayer;
 /** `game` — the number of the game in this room («Ещё партию» starts the next one with the same players) */
@@ -52,7 +52,9 @@ function publicView(room: Room, now: number, pid?: string) {
     start: startOf(room),
     pe: !!room.pe,
     // the turn's deadline, in the server's clock (the page corrects it by `now`)
-    turnEnd: room.phase === 'playing' ? (room.turnAt ?? now) + DREIDEL_TURN_MS : null,
+    turnEnd: room.phase === 'playing' && !room.waiting ? (room.turnAt ?? now) + DREIDEL_TURN_MS : null,
+    // after a spin: everyone looks at the coins until the host taps «Продолжать»
+    waiting: room.phase === 'playing' && !!room.waiting,
     // «Ещё партию» is possible once the coins of the last game are settled
     again: room.phase === 'final' && room.settled !== false,
     pot: room.pot,
@@ -60,7 +62,7 @@ function publicView(room: Room, now: number, pid?: string) {
     last: room.last ? { id: room.last.id, name: room.last.name, face: room.last.face, delta: room.last.delta, at: room.last.at, ante: room.last.ante, auto: room.last.auto } : null,
     now,
     me: me ? {
-      name: me.name, coins: me.coins, canSpin: room.phase === 'playing' && current?.pid === me.pid,
+      name: me.name, coins: me.coins, canSpin: room.phase === 'playing' && !room.waiting && current?.pid === me.pid,
       account: !!me.accountId, ...(me.rewarded ? { gained: me.gained ?? 0, capped: !!me.capped } : {}),
     } : null,
   };
@@ -97,7 +99,7 @@ export class DreidelRoom extends DurableObject<DreidelEnv> {
       const ttl = room.created + ROOM_TTL;
       // during a game — wake at the turn's deadline to spin for a player who looked away
       const at = room.phase === 'final' && room.settled === false ? Date.now() + 60_000
-        : room.phase === 'playing' ? Math.min(ttl, (room.turnAt ?? Date.now()) + DREIDEL_TURN_MS)
+        : room.phase === 'playing' ? Math.min(ttl, (room.turnAt ?? Date.now()) + (room.waiting ? DREIDEL_PAUSE_MS : DREIDEL_TURN_MS))
         : ttl;
       if ((await this.ctx.storage.getAlarm()) !== at) await this.ctx.storage.setAlarm(at);
     }
@@ -147,6 +149,7 @@ export class DreidelRoom extends DurableObject<DreidelEnv> {
   /** Everyone plays with virtual coins: the wallets are not touched at the start. */
   private startRoom(room: Room): boolean {
     if (room.phase !== 'lobby' || room.players.length < 2) return false;
+    this.drawOrder(room);
     startGame(room, Date.now());
     return true;
   }
@@ -157,12 +160,25 @@ export class DreidelRoom extends DurableObject<DreidelEnv> {
     if ((room.game ?? 0) + 1 >= MAX_GAMES) return false;
     room.game = (room.game ?? 0) + 1;
     for (const p of room.players) { delete p.rewarded; delete p.gained; delete p.capped; p.escrowed = false; }
+    this.drawOrder(room);
     startGame(room, Date.now());
     return true;
   }
 
+  /** The order of turns by lot (the server's random), and the game waits for the host after every spin. */
+  private drawOrder(room: Room) {
+    room.hosted = true;
+    shufflePlayers(room, (n) => {
+      const r = new Uint32Array(1);
+      crypto.getRandomValues(r);
+      return r[0] % n;
+    });
+  }
+
   /** The turn's time is over: the dreidel spins for the player by itself. */
   private autoSpin(room: Room, now: number): boolean {
+    // the host is gone (no «Продолжать» for DREIDEL_PAUSE_MS) — the next turn begins by itself
+    if (room.phase === 'playing' && room.waiting) return now >= (room.turnAt ?? now) + DREIDEL_PAUSE_MS - 500 && continueTurn(room, now);
     if (room.phase !== 'playing' || now < (room.turnAt ?? now) + DREIDEL_TURN_MS - 500) return false;
     const player = room.players[room.turn];
     if (!player) return false;
@@ -255,6 +271,7 @@ export class DreidelRoom extends DurableObject<DreidelEnv> {
     if (tag?.role === 'host') {
       if (m.t === 'start') changed = this.startRoom(room);
       if (m.t === 'again') changed = this.againRoom(room);
+      if (m.t === 'next') changed = continueTurn(room, now);
       if (m.t === 'end' && room.phase === 'playing') { finishGame(room); room.ended = 'host'; changed = true; }
       // house rules: before the game or between games
       if (m.t === 'rules' && room.phase !== 'playing') {

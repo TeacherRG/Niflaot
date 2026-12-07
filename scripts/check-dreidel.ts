@@ -110,6 +110,28 @@ for (let g = 0; g < 400; g++) {
   }
 }
 
+// A hosted room: the order by lot keeps every player; after a spin nobody spins until the host's «Продолжать»; a whole game this way.
+{
+  const { continueTurn, shufflePlayers } = await import('../src/core/dreidelRules');
+  const r = room(5);
+  let seed = 7;
+  shufflePlayers(r, (n) => (seed = (seed * 48271) % 2147483647) % n);
+  if (new Set(r.players.map((p) => p.pid)).size !== 5) err('shuffle lost a player');
+  r.hosted = true; startGame(r, 0);
+  if (r.waiting) err('a new game waits for the host');
+  const first = r.players[r.turn].pid;
+  if (!spinTurn(r, first, face('נ'), 1)) err('first spin refused');
+  if (!r.waiting) err('a hosted room does not wait after a spin');
+  if (spinTurn(r, r.players[r.turn].pid, face('נ'), 2)) err('a spin accepted while waiting for the host');
+  if (!continueTurn(r, 3) || r.waiting || r.turnAt !== 3) err('«Продолжать» did not pass the turn on');
+  if (continueTurn(r, 4)) err('«Продолжать» accepted twice');
+  let k = 0;
+  while (r.phase === 'playing' && k < 5000) { if (!r.waiting) spinTurn(r, r.players[r.turn].pid, k % 4, k); else continueTurn(r, k); k++; }
+  if (r.phase !== 'final' || r.waiting) err('a hosted game did not end cleanly');
+  const off = room(2); startGame(off); spinTurn(off, 'p0', face('נ'), 0);
+  if (off.waiting) err('a game on this device waits for a host');
+}
+
 if (errors.length) {
   for (const e of errors) console.error('✗ ' + e);
   process.exit(1);
