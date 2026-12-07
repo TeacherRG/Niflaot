@@ -5,8 +5,8 @@ import { loadView, saveView, stripTaamim, type View } from '../core/reading';
 import { translitSiddurToken, type TrLang as TranslitLang } from '../core/tehillimTranslit';
 import { GLOSS, glossFor, glossWord, hasGloss, normalizeGlossWord } from '../core/siddurGloss';
 import { markStudied } from '../core/habit';
-import type { Prayer } from '../core/siddur';
-import { todaysConds } from '../core/siddurDay';
+import { PRAYERS, type Prayer } from '../core/siddur';
+import { chanukahDayOf, todaysConds, type SiddurCond } from '../core/siddurDay';
 import { findWord, loadSiddurAudio, textPos, tracksOf, wordAt, type SiddurAudio } from '../core/siddurAudio';
 import { useI18n } from '../i18n';
 import type { MessageKey } from '../i18n/locales/ru';
@@ -322,7 +322,7 @@ const PrayerLine = memo(function PrayerLine({ line, tr, lang, pron, taamim, dir,
               <span data-i={w.i} className={cls(w)} onClick={() => onTap(w.i)}>
                 {he(w.he)}
               </span>
-              {w.gap}{' '}
+              <Gap g={w.gap} />{' '}
               {tail && <Notes keys={tail} />}
             </span>
           );
@@ -350,7 +350,7 @@ const PrayerLine = memo(function PrayerLine({ line, tr, lang, pron, taamim, dir,
         <span className="shacharit-word-he he" dir="rtl" lang="he">
           {w.pre}
           {he(w.he)}
-          {w.gap}
+          <Gap g={w.gap} />
         </span>
       )}
       {solo && translate && tr !== 'he' && (
@@ -409,6 +409,32 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
   const [view, setView] = useState<View>(loadView);
   useReadingLook(view);
   const readerRef = useRef<HTMLElement>(null);
+  // тонкая полоса под «☰ Разделы»: сколько молитвы уже прокручено (ревью сидура, 07.12.2026)
+  const barRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const art = readerRef.current?.querySelector('.shacharit-text');
+      const bar = barRef.current;
+      if (!art || !bar) return;
+      const r = art.getBoundingClientRect();
+      const span = r.height - window.innerHeight * 0.6;
+      const k = span > 0 ? Math.min(1, Math.max(0, (window.innerHeight * 0.2 - r.top) / span)) : 0;
+      bar.style.transform = `scaleX(${k})`;
+    };
+    const on = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    window.addEventListener('scroll', on, { passive: true });
+    window.addEventListener('resize', on);
+    on();
+    return () => {
+      window.removeEventListener('scroll', on);
+      window.removeEventListener('resize', on);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
   const [fullscreenFallback, setFullscreenFallback] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   /**
@@ -902,20 +928,34 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
                 setMinyan,
               }}
             />
-            <button type="button" className="sd-fullscreen-btn" onClick={() => void toggleFullscreen()} aria-label="Полноэкранный режим" title="Полноэкранный режим" aria-pressed={isFullscreen}>⛶</button>
+            <button type="button" className="sd-fullscreen-btn" onClick={() => void toggleFullscreen()} aria-label={t('siddur.fs')} title={t('siddur.fs')} aria-pressed={isFullscreen}>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+              </svg>
+              <span className="sd-fs-lbl">{t('siddur.fs')}</span>
+            </button>
           </div>
+          <div className="sd-progress" aria-hidden="true"><i ref={barRef} /></div>
         </div>
         <header className="tk-head">
           <p className="tk-kicker">{t('reading.siddur')}</p>
           <h1>{t(PRAYER_KEY[prayer])}</h1>
+          {/* молитвы — рядом с заголовком, не только в меню (ревью сидура, 07.12.2026) */}
+          <nav className="sd-prayers no-print" aria-label={t('siddur.prayers')}>
+            {PRAYERS.map((p) => (
+              <a key={p} href={`#/reading/siddur/${p}`} aria-current={p === prayer ? 'page' : undefined}>
+                {t(PRAYER_KEY[p])}
+              </a>
+            ))}
+          </nav>
           {status === 'loading' && <p className="rd-note" role="status">{t('reading.shacharitChecking')}</p>}
           {status === 'missing' && <p className="rd-note" role="status">{t('reading.shacharitMissing')}</p>}
           {status === 'error' && <p className="rd-note" role="alert">{t('reading.shacharitError')}</p>}
         </header>
         {status === 'ready' && data && (
           <>
-            <p className="rd-hint no-print">{t('shn.tap')}</p>
-            {allInserts && <p className="sd-auto no-print">{t('siddur.allNote')}</p>}
+            <p className="rd-hint no-print">{t(withAudio ? 'siddur.tapAudio' : 'shn.tap')}</p>
+            {allInserts ? <p className="sd-auto no-print">{t('siddur.allNote')}</p> : shown && <TodayLine prayer={prayer} conds={shown} />}
             <article className="shacharit-text">
               {sections.map((section, si) => (
                 <section className="shacharit-section" id={section.id} key={section.id}>
@@ -963,6 +1003,9 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
                           onClick={() => toggle(group.id)}
                         >
                           <span className="sd-bless sd-minyan-name" dir="auto">{t(`siddur.p.${group.minyan}` as MessageKey)}</span>
+                          <small className="sd-minyan-hint no-print">
+                            {t(group.minyan === 'zimun' ? 'siddur.mn.zimun' : group.minyan === 'couple' ? 'siddur.mn.couple' : 'siddur.mn.only')} — {t(open ? 'siddur.mn.hide' : 'siddur.mn.show').toLowerCase()}
+                          </small>
                           <span className="sd-minyan-arrow no-print" aria-hidden="true" />
                         </button>
                         {open && <div id={bodyId}>{group.items.map((item) => render(item, true))}</div>}
@@ -976,8 +1019,8 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
               type="button"
               className="sd-fullscreen-exit"
               onClick={() => void toggleFullscreen()}
-              aria-label="Выйти из полноэкранного режима"
-              title="Выйти из полноэкранного режима"
+              aria-label={t('siddur.fsExit')}
+              title={t('siddur.fsExit')}
             >
               <span aria-hidden="true">✕</span>
             </button>
@@ -1034,5 +1077,63 @@ function SongPlayer({ src }: { src: string }) {
       <audio controls preload="none" src={src} />
       <small className="sd-song-credit">{t('siddur.songCredit')}</small>
     </div>
+  );
+}
+
+/** конец стиха «:» (соф пасук) — заметнее, чтобы длинный текст не сливался (ревью сидура, 07.12.2026) */
+function Gap({ g }: { g?: string }) {
+  if (!g) return null;
+  const k = g.indexOf(':');
+  if (k < 0) return <>{g}</>;
+  return (
+    <>
+      {g.slice(0, k)}
+      <span className="sd-sof">:</span>
+      {g.slice(k + 1)}
+    </>
+  );
+}
+
+const AMIDAH: readonly Prayer[] = ['shacharit', 'mincha', 'maariv', 'beginners'];
+
+/**
+ * «Сегодня в сидуре: 3-й день Хануки — добавлено «Аль ґа-нисим», Галель; без Тахануна» — что календарь добавил и убрал
+ * (ревью сидура, 07.12.2026: вставки появлялись и пропадали молча). Пусто — строки нет.
+ */
+function TodayLine({ prayer, conds }: { prayer: Prayer; conds: ReadonlySet<string> }) {
+  const { t } = useI18n();
+  const has = (c: SiddurCond) => conds.has(c);
+  const days: string[] = [];
+  if (has('chanukah')) {
+    days.push(t('siddur.td.chanukah', { n: chanukahDayOf(prayer) || 1 }));
+  }
+  if (has('purim')) days.push(t('siddur.td.purim'));
+  if (has('rc')) days.push(t('siddur.td.rc'));
+  if (has('pesach') || has('sukkot')) days.push(t('siddur.td.cholhamoed'));
+  if (has('fast') || has('taanit')) days.push(t('siddur.td.fast'));
+  if (has('tishabav')) days.push(t('siddur.td.av9'));
+  if (has('aseret')) days.push(t('siddur.td.aseret'));
+  const amidah = AMIDAH.includes(prayer);
+  const added: string[] = [];
+  const n = (k: string) => t(`siddur.td.n.${k}` as MessageKey);
+  if (has('hanisim') && (amidah || prayer === 'birkat-hamazon')) added.push(n('hanisim'));
+  if (has('yaale') && (amidah || prayer === 'birkat-hamazon')) added.push(n('yaale'));
+  if (has('aseret') && amidah) added.push(n('aseret'));
+  if (has('fast') && prayer === 'mincha') added.push(n('aneinu'));
+  if (has('av9') && prayer === 'mincha') added.push(n('nachem'));
+  if (has('havdalah') && prayer === 'maariv') added.push(n('havdalah'));
+  if (has('avinu') && prayer !== 'maariv') added.push(n('avinu'));
+  if (has('hallel') && (prayer === 'shacharit' || prayer === 'hallel')) added.push(n(has('halfhallel') ? 'halfhallel' : 'hallel'));
+  const parts: string[] = [];
+  if (added.length) parts.push(t('siddur.td.added', { x: added.join(', ') }));
+  if ((prayer === 'shacharit' || prayer === 'mincha') && !has('tachanun')) parts.push(t('siddur.td.noTachanun'));
+  if (amidah && prayer !== 'beginners') parts.push(t('siddur.td.season', { x: [n(has('geshem') ? 'geshem' : 'tal'), ...(has('matar') ? [n('matar')] : [n('bracha')])].join(', ') }));
+  if (!days.length && !parts.length) return null;
+  return (
+    <p className="sd-today no-print">
+      <b>{t('siddur.td.lead')}</b>
+      {days.length > 0 && <> · {days.join(', ')}</>}
+      {parts.length > 0 && <>: {parts.join('; ')}.</>}
+    </p>
   );
 }

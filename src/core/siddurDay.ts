@@ -177,3 +177,11 @@ export function todaysConds(prayer: Prayer, now = new Date()): Set<SiddurCond> {
   const { zone } = currentPlace();
   return siddurConds(prayer, prayerDay(prayer, now, zone), inIsrael(zone));
 }
+
+/** the day of Chanukah (1–8) the prayer belongs to, 0 — not Chanukah (for the «Сегодня в сидуре» line) */
+export function chanukahDayOf(prayer: Prayer, now = new Date()): number {
+  const { zone } = currentPlace();
+  const hd = new HDate(atNoon(prayerDay(prayer, now, zone)));
+  const n = hd.abs() - new HDate(25, months.KISLEV, hd.getFullYear()).abs() + 1;
+  return n >= 1 && n <= 8 ? n : 0;
+}
