@@ -710,9 +710,6 @@ a.dreidel-ch-link:hover .dreidel-ch-go{background:#E7C66B;color:#1A1F3A}
 .dreidel-coins li:first-child .dreidel-rank{background:var(--gold-soft);border-color:var(--gold-2);color:var(--gold-deep)}
 .dreidel-move{font-style:normal;font-size:12px;animation:dreidel-in .35s ease-out}
 .dreidel-move.up{color:var(--ok-deep)}.dreidel-move.down{color:var(--bad-deep)}
-.dreidel-coins li.rose{box-shadow:0 0 0 2px color-mix(in srgb,var(--ok) 45%,transparent)}
-.dreidel-coins li.fell{box-shadow:0 0 0 2px color-mix(in srgb,var(--bad) 30%,transparent)}
-.dreidel-coins li.turn.rose,.dreidel-coins li.turn.fell{box-shadow:0 0 0 1px var(--tchelet)}
 .dreidel-pop{display:inline-block;animation:dreidel-pop .5s ease-out}
 @keyframes dreidel-pop{0%{transform:scale(1)}35%{transform:scale(1.3)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.dreidel-move,.dreidel-pop{animation:none}}
@@ -727,8 +724,11 @@ a.dreidel-ch-link:hover .dreidel-ch-go{background:#E7C66B;color:#1A1F3A}
 .dreidel-next-p{margin:0;text-align:center}
 .dreidel-lot{margin:0;text-align:center}
 .dreidel-game.is-paused>.dreidel-stage{min-height:120px}
-/* a phone: in the pause the coins matter — the dreidel steps aside (the letter and the pot are in the result card) */
-@media (max-width:640px){.dreidel-game.is-paused>.dreidel-stage{display:none}}
+/* the pause: the coins matter — the dreidel steps aside on every screen (the letter and the pot are in the result card) */
+.dreidel-game.is-paused>.dreidel-stage{display:none}
+@media (min-width:760px),(orientation:landscape) and (max-height:520px){
+  .dreidel-game.is-paused{display:flex;flex-direction:column;max-width:900px;width:100%;margin-inline:auto}
+}
 /* a player's card: the name on top (whole, not cut by the coins), the coins under it */
 .dreidel-game .dreidel-coins li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:7px;row-gap:1px;align-items:center;justify-content:stretch}
 .dreidel-game .dreidel-coins li>.dreidel-rank{grid-row:1/3}
@@ -738,4 +738,26 @@ a.dreidel-ch-link:hover .dreidel-ch-go{background:#E7C66B;color:#1A1F3A}
 .dreidel-game .dreidel-coins.many .dreidel-move,.dreidel-game .dreidel-coins.many .dreidel-crown{display:none}
 .dreidel-pot-now{font-weight:700;color:var(--gold-deep)}
 /* a phone during a game: the Chanukah banner steps aside — the table and all the players fit on one screen */
-@media (max-width:640px){.dreidel-page:has(.dreidel-game:not(.is-final)) .dreidel-chanukah{display:none}}
+.dreidel-page:has(.dreidel-game:not(.is-final)) .dreidel-chanukah{display:none}
+/* a crowd (17–30): name and coins on one line */
+.dreidel-game .dreidel-coins.crowd{grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:3px}
+.dreidel-game .dreidel-coins.crowd li{grid-template-columns:minmax(0,1fr) auto;padding:2px 7px;font-size:12.5px;column-gap:4px}
+.dreidel-game .dreidel-coins.crowd .dreidel-delta{font-size:11px;padding:0 4px}
+.dreidel-mine{min-width:0}.dreidel-mine small{min-width:0}
+/* a low screen (phone sideways): the pause in short lines — one-line player cards, smaller result card */
+@media (max-height:520px){
+  .dreidel-game.is-paused .dreidel-result{padding:5px 10px}
+  .dreidel-game.is-paused .dreidel-result>strong{width:34px;height:34px;font-size:22px}
+  .dreidel-page .dreidel-game.is-paused .btn.dreidel-next{min-height:40px;font-size:16px}
+  .dreidel-game.is-paused .dreidel-next-p{font-size:12.5px;line-height:1.3}
+  .dreidel-game.is-paused .dreidel-score-h{display:none}
+  .dreidel-game.is-paused .dreidel-mine{padding:4px 12px}
+  .dreidel-game.is-paused .dreidel-mine-n{font-size:20px}
+  .dreidel-game .dreidel-coins li{grid-template-columns:auto minmax(0,1fr) auto;padding:3px 8px}
+  .dreidel-game .dreidel-coins li>.dreidel-rank{grid-row:auto;width:20px;height:20px;font-size:11px}
+  .dreidel-game .dreidel-coins.many li{grid-template-columns:minmax(0,1fr) auto}
+  .dreidel-game .dreidel-coins li>span:nth-child(2){min-width:3.2em}
+  .dreidel-game .dreidel-coins .dreidel-move,.dreidel-game .dreidel-coins .dreidel-crown{display:none}
+  .dreidel-game .dreidel-coins:not(.crowd){grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  .dreidel-game .dreidel-coins .dreidel-delta{font-size:11px;padding:0 4px}
+}
