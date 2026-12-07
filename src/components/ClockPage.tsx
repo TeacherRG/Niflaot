@@ -309,7 +309,8 @@ export function ClockPage() {
   return (
     <>
       <TopBar title={t('clock.title')} />
-      <main className="clk2">
+      {/* day (sunrise → sunset in the city) — a light sky, night — the starry one (owner, 07.12.2026); no city — by the device clock */}
+      <main className={`clk2${(half ? half.day : now.getHours() >= 7 && now.getHours() < 19) ? ' day' : ''}`}>
         <h1 className="sr-only">{t('clock.title')}</h1>
         <div className="clk2-head">
           <button type="button" className="clk2-chip" onClick={() => setPanel('city')} aria-label={`${t('clock.cityChange')}: ${city || t('calendar.choose')}`}>

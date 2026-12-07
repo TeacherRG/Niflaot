@@ -57,3 +57,17 @@
 .kmt-table tr.on td:first-child{border-inline-start:3px solid var(--gold-deep)}
 .kmt-table tr[aria-current] td:first-child{font-weight:700}
 @media(max-width:380px){.kmw-grid{grid-template-columns:1fr}.kmw-big{font-size:44px}}
+/* day on «Часы» — light, like the big face (owner, 07.12.2026) */
+.clk2.day .clk-kmini{border-color:rgba(160,120,40,.35);background:rgba(255,255,255,.82);box-shadow:0 8px 24px rgba(30,50,90,.14),inset 0 0 18px rgba(190,150,60,.06)}
+.clk2.day .clk-kmini:hover{border-color:rgba(160,120,40,.6)}
+.clk2.day .clk-kmini-aura{fill:rgba(200,170,90,.08);stroke:rgba(160,120,40,.35)}
+.clk2.day .clk-kmini-sector{fill:rgba(225,232,245,.9);stroke:rgba(120,135,170,.35)}
+.clk2.day .clk-kmini g.active .clk-kmini-sector{fill:rgba(214,170,80,.85);stroke:#9A6E12;filter:none}
+.clk2.day .clk-kmini-month{fill:#33405F}
+.clk2.day .clk-kmini g.active .clk-kmini-month{fill:#fff}
+.clk2.day .clk-kmini-core{fill:#fff;stroke:rgba(160,120,40,.7)}
+.clk2.day .clk-kmini-number{fill:#1B2440}
+.clk2.day .clk-kmini-caption{fill:#5D6886}
+.clk2.day .clk-kmini-current{color:#33405F}
+.clk2.day .clk-kmini-current b{color:#9A6E12}
+.clk2.day .clk-kmini-current span{color:#5D6886}
