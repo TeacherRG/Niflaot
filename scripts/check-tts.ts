@@ -16,7 +16,7 @@ import { join } from 'node:path';
 import { dropouts, forVoice, healDropouts, narrowBand, partHash } from '../src/core/speech';
 
 const MOCK = 8791, WORKER = 8788, ORIGIN = 'http://test.local';
-type Reply = 'wav' | 'pcm' | 'holes' | 'day' | 'minute' | '404' | 'nolang' | 'mute';
+type Reply = 'wav' | 'pcm' | 'holes' | 'day' | 'minute' | '404' | 'nolang' | 'mute' | 'few';
 /** what each model answers next (a queue per model); an empty queue — a clean WAV */
 const plan: Record<string, Reply[]> = {};
 const calls: string[] = [];
@@ -24,7 +24,7 @@ const calls: string[] = [];
 const langs: (string | undefined)[] = [];
 const texts: string[] = [];
 
-function samples(n: number, holes = false): Int16Array {
+function samples(n: number, holes: boolean | number = false): Int16Array {
   const a = new Int16Array(n);
   let x = 7;
   for (let i = 0; i < n; i++) {
@@ -32,7 +32,7 @@ function samples(n: number, holes = false): Int16Array {
     a[i] = (x & 1 ? 1 : -1) * (500 + (x % 3000));
   }
   // 30 holes of exact silence (100 ms) in the middle of the speech — like Gemini's broken takes
-  if (holes) for (let k = 1; k <= 30; k++) a.fill(0, k * 2400 * 2, k * 2400 * 2 + 2400);
+  if (holes) for (let k = 1; k <= (holes === true ? 30 : holes); k++) a.fill(0, k * 2400 * 2, k * 2400 * 2 + 2400);
   return a;
 }
 function wavFile(pcm: Int16Array, rate = 24000): Buffer {
@@ -81,7 +81,8 @@ const mock = createServer((req, res) => {
     if (r === '404') return (res.statusCode = 404), res.end('{}');
     // an answer without sound (the model's stream broke off)
     if (r === 'mute') return res.setHeader('Content-Type', 'application/json'), res.end(JSON.stringify({ candidates: [{ finishReason: 'OTHER', content: { parts: [] } }] }));
-    const pcm = samples(24000 * 3, r === 'holes');
+    // «few»: two holes — a take the worker keeps (as most of Gemini's are), its edges softened
+    const pcm = samples(24000 * 3, r === 'holes' || (r === 'few' && 2));
     const data = r === 'pcm' ? Buffer.from(pcm.buffer).toString('base64') : wavFile(pcm).toString('base64');
     const mimeType = r === 'pcm' ? 'audio/L16;codec=pcm;rate=24000' : 'audio/wav';
     res.setHeader('Content-Type', 'application/json');
@@ -176,6 +177,12 @@ async function main() {
 
     x = await get(0);
     ok(x.r.status === 200 && x.calls.length === 0, 'a stored part — without Gemini');
+
+    plan['gemini-3.8-flash-tts'] = ['few'];
+    const fresh = await get(7);
+    const again = await get(7);
+    ok(fresh.r.status === 200 && again.calls.length === 0 && fresh.body.equals(again.body),
+      'the first listener of a fresh part hears the same file as the next ones (it was softened once less — clicks)');
 
     plan['gemini-3.8-flash-tts'] = ['minute'];
     x = await get(1);
