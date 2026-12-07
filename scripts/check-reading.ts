@@ -386,6 +386,32 @@ for (const lang of ['ru', 'en', 'de', 'uk']) {
   });
 }
 
+// «Чтение Торы» (07.12.2026): у каждого чтения двух лет (Израиль и диаспора) — текст каждой алии из `public/reading/torah/text`
+{
+  const { readingsOn, versesOf, summary, TORAH_BOOKS } = await import('../src/core/torahReading');
+  const book = Object.fromEntries(TORAH_BOOKS.map((k) => [k, JSON.parse(readFileSync(`public/reading/torah/text/${k}.json`, 'utf8')) as Record<string, string>]));
+  let days = 0;
+  const seen = new Set<string>();
+  for (const il of [false, true])
+    for (let d = new Date('2026-09-12T12:00:00'); d < new Date('2028-09-12T12:00:00'); d.setDate(d.getDate() + 1)) {
+      const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      for (const r of readingsOn(iso, il)) {
+        days++;
+        seen.add(r.en.replace(/ Day \d.*| \(.*/, ''));
+        if (r.aliyot.length < 3) errors.push(`Чтение Торы ${iso}: ${r.en} — алий ${r.aliyot.length}`);
+        for (const a of r.aliyot) {
+          const v = versesOf(book[a.k], a.b, a.e);
+          if (!v.length || v.some((x) => !x.endsWith('׃'))) errors.push(`Чтение Торы ${iso}: ${a.k} ${a.b}–${a.e} — нет текста`);
+        }
+        if (!summary(r, 'ru')) errors.push(`Чтение Торы ${iso}: пустая сводка`);
+      }
+    }
+  for (const need of ['Chanukah', 'Rosh Chodesh', 'Purim', "Asara B'Tevet", "Tish'a B'Av", 'Sukkot Chol ha-Moed', 'Pesach Chol ha-Moed'])
+    if (![...seen].some((x) => x.startsWith(need))) errors.push(`Чтение Торы: нет чтения «${need}»`);
+  if (book.Numbers['7:24'] !== "בַּיּוֹם֙ הַשְּׁלִישִׁ֔י נָשִׂ֖יא לִבְנֵ֣י זְבוּלֻ֑ן אֱלִיאָ֖ב בֶּן־חֵלֹֽן׃") errors.push('Чтение Торы: Бемидбар 7:24 не совпадает с образцом');
+  console.log(`✓ Чтение Торы: ${days} чтений за два года`);
+}
+
 if (errors.length) {
   console.error(errors.slice(0, 20).join('\n'));
   process.exit(1);

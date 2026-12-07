@@ -180,6 +180,9 @@ TITLES = {
     'לא לנו': ('Теґилим 115–117', 'Tehillim 115–117', 'Tehillim 115–117'),
     'תהלים קיח': ('Теґилим 118 · «Ґоду»', 'Tehillim 118 · Hodu', 'Tehillim 118 · Hodu'),
     'יהללוך': ('«Йеґалелуха» — благословение в конце', 'Yehalelucha — the closing blessing', 'Jehalelucha — der Schlusssegen'),
+    'הוצאת ספר תורה': ('Вынос свитка Торы', 'Taking out the Torah', 'Aushebung der Tora'),
+    'ברכות התורה': ('Благословения до и после чтения', 'Blessings before and after the reading', 'Segen vor und nach der Lesung'),
+    'הגבהה': ('Поднятие свитка', 'Raising the Torah', 'Hochheben der Tora'),
     'בריך רחמנא': ('Брих рахамана · коротко после хлеба', 'Brich Rachamana · short blessing after bread', 'Brich Rachamana · kurz nach dem Brot'),
 }
 PRAYERS = {'shacharit': SHACHARIT, 'hallel': HALLEL, 'chanukah': CHANUKAH, 'mincha': MINCHA, 'maariv': MAARIV, 'bedtime': BEDTIME, 'birkat-hamazon': BIRKAT}
@@ -647,6 +650,17 @@ def main() -> None:
     path.write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print(f'{path.relative_to(ROOT)}: {len(sections)} sections, {sum(len(s["lines"]) for s in sections)} lines')
     index['beginners'] = [{'title': s['title'], 't': s['t']} for s in sections]
+    # «Чтение Торы» (владелец, 07.12.2026): вынос свитка, благословения и поднятие — из раздела «קריאת התורה» Шахарита; отрывки дня
+    # страница вставляет сама после благословений (`src/core/torahReading.ts`, текст — `fetch-torah.py`)
+    torah = next(s for s in built['shacharit'] if s['title'] == 'קריאת התורה')['lines']
+    def part(title: str, lines: list[str]) -> dict:
+        ru, en, de = TITLES[title]
+        return {'key': f'Torah/{title}', 'title': title, 't': {'ru': ru, 'en': en, 'de': de}, 'lines': lines}
+    bless = [*torah[7:10], torah[10].replace('⟦p⟧', '⟦pr-torah-before⟧', 1), torah[11].replace('⟦p⟧', '⟦pr-torah-after⟧', 1)]
+    sections = [part('הוצאת ספר תורה', torah[0:7]), part('ברכות התורה', bless), part('הגבהה', torah[15:17])]
+    (OUT_DIR / 'torah-he.json').write_text(json.dumps({**out, 'sections': sections}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    print(f'reading/siddur/torah-he.json: {len(sections)} sections')
+    index['torah'] = [{'title': s['title'], 't': s['t']} for s in sections]
     # меню «Разделы» — все молитвы сразу, без загрузки их текстов
     (OUT_DIR / 'index.json').write_text(json.dumps(index, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 

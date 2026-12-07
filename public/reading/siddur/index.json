@@ -414,5 +414,31 @@
     "de": "Brich Rachamana · kurz nach dem Brot"
    }
   }
+ ],
+ "torah": [
+  {
+   "title": "הוצאת ספר תורה",
+   "t": {
+    "ru": "Вынос свитка Торы",
+    "en": "Taking out the Torah",
+    "de": "Aushebung der Tora"
+   }
+  },
+  {
+   "title": "ברכות התורה",
+   "t": {
+    "ru": "Благословения до и после чтения",
+    "en": "Blessings before and after the reading",
+    "de": "Segen vor und nach der Lesung"
+   }
+  },
+  {
+   "title": "הגבהה",
+   "t": {
+    "ru": "Поднятие свитка",
+    "en": "Raising the Torah",
+    "de": "Hochheben der Tora"
+   }
+  }
  ]
 }

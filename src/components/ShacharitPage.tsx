@@ -9,6 +9,7 @@ import { PRAYERS, type Prayer } from '../core/siddur';
 import { chanukahDayOf, todaysConds, type SiddurCond } from '../core/siddurDay';
 import { findWord, loadSiddurAudio, textPos, tracksOf, wordAt, type SiddurAudio } from '../core/siddurAudio';
 import { useI18n } from '../i18n';
+import { uiLang } from '../i18n/uiLang';
 import type { MessageKey } from '../i18n/locales/ru';
 import { Colophon } from './Colophon';
 import { TopBar } from './TopBar';
@@ -404,6 +405,7 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
   const { t, locale, ui } = useI18n();
   const [status, setStatus] = useState<TextStatus>('loading');
   const [data, setData] = useState<ShacharitText | null>(null);
+  const [torah, setTorah] = useState<TorahNow | null>(null);
   const [glossaries, setGlossaries] = useState<Record<string, Record<string, string>>>({});
   // те же настройки, что у Теґилим (`niflaot:reading-view`); звука пока нет
   const [view, setView] = useState<View>(loadView);
@@ -615,8 +617,10 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
         if (!response.ok) throw new Error(`Could not load Shacharit text (${response.status})`);
         const content: unknown = await response.json();
         if (!isShacharitText(content)) throw new Error('Invalid Shacharit text data');
+        const shown = prayer === 'torah' ? await withTorahReading(content) : { text: content, torah: null };
         if (active) {
-          setData(content);
+          setTorah(shown.torah);
+          setData(shown.text);
           setStatus('ready');
         }
       })
@@ -955,7 +959,13 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
         {status === 'ready' && data && (
           <>
             <p className="rd-hint no-print">{t(withAudio ? 'siddur.tapAudio' : 'shn.tap')}</p>
-            {allInserts ? <p className="sd-auto no-print">{t('siddur.allNote')}</p> : shown && <TodayLine prayer={prayer} conds={shown} />}
+            {prayer === 'torah' ? (
+              <TorahHead now={torah} />
+            ) : allInserts ? (
+              <p className="sd-auto no-print">{t('siddur.allNote')}</p>
+            ) : (
+              shown && <TodayLine prayer={prayer} conds={shown} />
+            )}
             <article className="shacharit-text">
               {sections.map((section, si) => (
                 <section className="shacharit-section" id={section.id} key={section.id}>
@@ -1051,6 +1061,7 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
                 </button>
               </div>
             )}
+            {prayer === 'torah' && <p className="shacharit-credit">{t('torah.source')}</p>}
             {withAudio && (
               <p className="shacharit-credit">
                 {t('siddur.audioCredit')}{' '}
@@ -1146,4 +1157,65 @@ function showTip(e: React.PointerEvent<HTMLElement>) {
   for (const b of e.currentTarget.querySelectorAll('.tip-on')) b.classList.remove('tip-on');
   btn.classList.add('tip-on');
   window.setTimeout(() => btn.classList.remove('tip-on'), 2000);
+}
+
+type TorahNow = import('../core/torahReading').TorahReading & { today: boolean; minchaToo: boolean; sum: Record<'ru' | 'en' | 'de', string> };
+
+/**
+ * «Чтение Торы»: после благословений «Перед чтением» — отрывки дня, по разделу на алию («Коэн · Бемидбар 7:24–26»), стих за стихом
+ * (`src/core/torahReading.ts`; календарь и текст грузятся только на этой странице).
+ */
+async function withTorahReading(text: ShacharitText): Promise<{ text: ShacharitText; torah: TorahNow | null }> {
+  const m = await import('../core/torahReading');
+  const cur = m.currentReading();
+  if (!cur) return { text, torah: null };
+  const { reading } = cur;
+  const books = await Promise.all(reading.aliyot.map((a) => m.loadBook(a.k)));
+  const out: ShacharitText['sections'] = [];
+  reading.aliyot.forEach((a, i) => {
+    const name = m.BOOK_NAME[a.k];
+    const second = i > 0 && a.p !== undefined && reading.aliyot[i - 1].p !== undefined && a.p !== reading.aliyot[i - 1].p;
+    const ref = m.span(a.b, a.e);
+    const verses = m.versesOf(books[i], a.b, a.e);
+    out.push({
+      key: `Torah/${a.n}`,
+      title: `${m.ALIYAH_HE[a.n] ?? a.n} · ${name.he} ${m.spanHe(a.b, a.e)}`,
+      t: {
+        ru: `${ALIYAH_T.ru[a.n] ?? a.n}${second ? ' (второй свиток)' : ''} · ${name.ru} ${ref}`,
+        en: `${ALIYAH_T.en[a.n] ?? a.n}${second ? ' (second scroll)' : ''} · ${name.en} ${ref}`,
+        de: `${ALIYAH_T.de[a.n] ?? a.n}${second ? ' (zweite Rolle)' : ''} · ${name.de} ${ref}`,
+      },
+      lines: [verses.join(' ')],
+    });
+  });
+  const at = text.sections.findIndex((s) => s.title === 'ברכות התורה');
+  const sections = [...text.sections];
+  sections.splice(at < 0 ? sections.length : at + 1, 0, ...out);
+  const sum = { ru: m.summary(reading, 'ru'), en: m.summary(reading, 'en'), de: m.summary(reading, 'de') };
+  return { text: { ...text, sections }, torah: { ...reading, today: cur.today, minchaToo: cur.minchaToo, sum } };
+}
+
+const ALIYAH_T: Record<'ru' | 'en' | 'de', Record<string, string>> = {
+  ru: { 1: 'Коэн', 2: 'Леви', 3: 'Третий', 4: 'Четвёртый', 5: 'Пятый', 6: 'Шестой', 7: 'Седьмой', M: 'Мафтир' },
+  en: { 1: 'Kohen', 2: 'Levi', 3: 'Third', 4: 'Fourth', 5: 'Fifth', 6: 'Sixth', 7: 'Seventh', M: 'Maftir' },
+  de: { 1: 'Kohen', 2: 'Levi', 3: 'Dritter', 4: 'Vierter', 5: 'Fünfter', 6: 'Sechster', 7: 'Siebter', M: 'Maftir' },
+};
+
+/** что читают и когда: «Сегодня читают · חֲנוּכָּה יוֹם ג׳ · Бемидбар 7:24–35» или «Сегодня не читают. Ближайшее — пн, 21 дек.» */
+function TorahHead({ now }: { now: TorahNow | null }) {
+  const { t, ui, locale } = useI18n();
+  if (!now) return <p className="sd-today no-print">{t('torah.none')}</p>;
+  const date = new Intl.DateTimeFormat(uiLang(ui), { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(`${now.iso}T12:00:00`));
+  return (
+    <>
+      <p className="sd-today sd-torah-head no-print">
+        <b>{now.today ? t(now.mincha ? 'torah.mincha' : 'torah.today') : t('torah.next', { date })}</b>
+        {' · '}
+        <span className="he" dir="rtl" lang="he">{now.he}</span>
+        {ui === 'en' && <> · {now.en.replace(/\s*\(Mincha\)/, '')}</>}
+        {ui !== 'he' && <> · <span className="nowrap">{now.sum[locale === 'ru' || locale === 'de' ? locale : 'en']}</span></>}
+        {now.minchaToo && <><br />{t('torah.minchaToo')}</>}
+      </p>
+    </>
+  );
 }

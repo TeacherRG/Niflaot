@@ -4976,3 +4976,4 @@ html[dir=rtl] .sd-today{border-radius:10px 0 0 10px}
 .shacharit-menu-list .rd-set-d.he{color:var(--ink);opacity:.75;font-size:14px}
 /* плеер не закрывает подпись записи */
 .shacharit-page .shacharit-credit{margin-bottom:24px}
+.nowrap{white-space:nowrap}

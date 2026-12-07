@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""
+Текст Торы для «Чтения Торы» в сидуре (владелец, 07.12.2026: «раздел чтения Торы с автоматической вставкой необходимых отрывков —
+Тора на Хануку и т. д.»): пять книг с огласовками и знаками кантилляции — Westminster Leningrad Codex из Open Scriptures Hebrew Bible
+(github.com/openscriptures/morphhb, текст — общественное достояние; тот же кодекс, что tanach.us на Sefaria). Читается кери (как
+вслух), ктив убран; Имена — в полном написании, как в тексте Танаха на сайте.
+
+    python3 scripts/fetch-torah.py        # → public/reading/torah/text/<Genesis|Exodus|…>.json = {"глава:стих": "текст"}
+
+Разметка — в .cache/oshb/wlc (её же качает `fetch-words.py fetch`); нет файла — скачивается.
+"""
+import json
+import re
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CACHE = ROOT / '.cache' / 'oshb' / 'wlc'
+OUT = ROOT / 'public' / 'reading' / 'torah' / 'text'
+BOOKS = {'Gen': 'Genesis', 'Exod': 'Exodus', 'Lev': 'Leviticus', 'Num': 'Numbers', 'Deut': 'Deuteronomy'}
+RAW = 'https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc'
+
+
+def verse_text(body: str) -> str:
+    # ктив → кери: слово-ктив и за ним <note type="variant">…<rdg type="x-qere">…</rdg></note>
+    body = re.sub(r'<w [^>]*type="x-ketiv"[^>]*>[^<]*</w>\s*<note type="variant">.*?<rdg type="x-qere">(.*?)</rdg>\s*</note>',
+                  r'\1', body, flags=re.S)
+    body = re.sub(r'<note\b.*?</note>', ' ', body, flags=re.S)  # прочие примечания издания
+    out = ''
+    for m in re.finditer(r'<w\b[^>]*>([^<]*)</w>|<seg type="([^"]+)">([^<]*)</seg>', body):
+        if m.group(1) is not None:
+            out += ('' if out.endswith('־') or not out else ' ') + m.group(1).replace('/', '')
+        elif m.group(2) == 'x-maqqef':
+            out += '־'
+        elif m.group(2) == 'x-sof-pasuq':
+            out += '׃'
+        # пасек, פ / ס (открытый и закрытый абзац) — не слова
+    return re.sub(r'\s+', ' ', out).strip()
+
+
+def main() -> None:
+    CACHE.mkdir(parents=True, exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True)
+    for osis, name in BOOKS.items():
+        src = CACHE / f'{osis}.xml'
+        if not src.exists():
+            urllib.request.urlretrieve(f'{RAW}/{osis}.xml', src)
+        x = src.read_text(encoding='utf-8')
+        verses = {}
+        for m in re.finditer(rf'<verse osisID="{osis}\.(\d+)\.(\d+)">(.*?)</verse>', x, flags=re.S):
+            verses[f'{m.group(1)}:{m.group(2)}'] = verse_text(m.group(3))
+        # в кодексе у нескольких стихов нет «׃» (Шмот 2:5, 14:25…) — конец стиха ставим сами
+        for k, v in verses.items():
+            if not v:
+                raise SystemExit(f'{name} {k}: пустой стих')
+            if not v.endswith('׃'):
+                verses[k] = v + '׃'
+        (OUT / f'{name}.json').write_text(json.dumps(verses, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
+        print(f'{name}: {len(verses)} стихов')
+
+
+if __name__ == '__main__':
+    main()

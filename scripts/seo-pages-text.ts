@@ -90,7 +90,7 @@ export const DREIDEL: SeoText & { letters: Record<'nun' | 'gimel' | 'hei' | 'shi
   },
 };
 
-export const SIDDUR: SeoText & { prayersH: T; prayer: Record<'shacharit' | 'hallel' | 'chanukah' | 'mincha' | 'maariv' | 'bedtime' | 'birkat-hamazon' | 'beginners', T> } = {
+export const SIDDUR: SeoText & { prayersH: T; prayer: Record<'shacharit' | 'hallel' | 'torah' | 'chanukah' | 'mincha' | 'maariv' | 'bedtime' | 'birkat-hamazon' | 'beginners', T> } = {
   title: {
     ru: 'Сидур онлайн с транслитом и переводом — нусах Хабад',
     en: 'Siddur online with transliteration and translation — Chabad',
@@ -135,6 +135,7 @@ export const SIDDUR: SeoText & { prayersH: T; prayer: Record<'shacharit' | 'hall
     mincha: { ru: 'Минха — дневная молитва', en: 'Mincha — the afternoon prayer', de: 'Mincha — das Nachmittagsgebet' },
     maariv: { ru: 'Маарив — вечерняя молитва', en: 'Maariv — the evening prayer', de: 'Maariw — das Abendgebet' },
     hallel: { ru: 'Галель — Теґилим 113–118 в праздники и Рош ходеш', en: 'Hallel — Tehillim 113–118 on festivals and Rosh Chodesh', de: 'Hallel — Tehillim 113–118 an Feiertagen und Rosch Chodesch' },
+    torah: { ru: 'Чтение Торы — отрывок дня: понедельник и четверг, Рош ходеш, Ханука, посты, Пурим', en: 'Torah reading — the day’s portion: Monday and Thursday, Rosh Chodesh, Chanukah, fasts, Purim', de: 'Toralesung — der Abschnitt des Tages: Montag und Donnerstag, Rosch Chodesch, Chanukka, Fasttage, Purim' },
     chanukah: { ru: 'Зажигание ханукальных свечей — благословения и «Ґа-нерот галалу»', en: 'Lighting the Chanukah candles — the blessings and Haneirot Halalu', de: 'Anzünden der Chanukka-Lichter — die Segenssprüche und «Ha-Nerot Halalu»' },
     bedtime: { ru: 'Криат Шма аль ґа-мита — Шма перед сном', en: 'Kriat Shema al Hamitah — the bedtime Shema', de: 'Kriat Schma al ha-Mita — das Schma vor dem Schlafen' },
     'birkat-hamazon': { ru: 'Биркат ґа-мазон — благословение после еды', en: 'Birkat Hamazon — the blessing after meals', de: 'Birkat ha-Mason — der Segen nach dem Essen' },
