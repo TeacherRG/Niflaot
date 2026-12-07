@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useI18n } from '../i18n';
-import type { Lesson, MemoData } from '../lessons/types';
-import { memoImages } from '../core/memo';
+import type { Lesson, MemoData, MemoItem, MemoItemText } from '../lessons/types';
+import { gematriaLines, lettersLine, memoImages } from '../core/memo';
 import { displayNames } from '../core/names';
 import { SITE_HOST } from '../core/site';
 import { Icon } from './ui';
 import { PrintMasthead } from './PrintBrand';
-import { MemoInfo } from './Memo';
+import { SOURCES, sourceLabel } from '../sources';
+import { HebrewRuns } from './Hebrew';
 
 const OPTS_KEY = 'niflaot:print-memo-options';
 type Options = { cards: boolean; info: boolean; color: boolean };
@@ -19,13 +20,86 @@ function loadOptions(): Options {
   }
 }
 
-/** A page of 12 cards to cut out: 4 × 3, dashed cut lines. */
+/** The cards to cut out: 4 in a row, dashed cut lines; on paper they start a page of their own (nothing to cut through on the back). */
 function CardPage({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="pm-page">
       <div className="pm-page-h">✂ {title}</div>
       <div className="pm-cards">{children}</div>
     </section>
+  );
+}
+
+/**
+ * One pair explained for paper — dense, like a reference column: a small picture, the number, the title (and what is on the
+ * picture), the Torah words; then run-in paragraphs: the commentary (Hebrew and its translation), «Знаете ли вы?», the
+ * numbers, «Чему это учит?». Fits a column of half the page; never cut between columns or pages.
+ */
+function PrintPair({ item, text, n, img, caption }: { item: MemoItem; text: MemoItemText; n: number; img?: string; caption: boolean }) {
+  const { t, locale } = useI18n();
+  const src = SOURCES[item.source];
+  return (
+    <div className="pp">
+      <div className="pp-top">
+        {img && <img className="pp-img" src={img} alt="" />}
+        <div className="pp-head">
+          <h3>
+            <span className="pp-n">{n}</span>
+            {text.title}
+          </h3>
+          {caption && <div className="pp-cap">{text.caption}</div>}
+          <div className="pp-verse he">{displayNames(item.verse)}</div>
+          <div className="pp-verse-tr">{text.verse}</div>
+        </div>
+      </div>
+      <div className="pp-quote">
+        <p className="he" dir="rtl">
+          {displayNames(item.quote)}
+        </p>
+        <p>
+          <b className="pp-k">{t('memo.commentary')}:</b> {text.quote}
+          {src && <span className="pp-src"> — {sourceLabel(src, locale).title}</span>}
+        </p>
+      </div>
+      <p>
+        <b className="pp-k">{t('memo.know')}</b> <HebrewRuns text={text.explain} />
+      </p>
+      {item.gematria && (
+        <div className="pp-calc">
+          <b className="pp-k">{t('memo.gematria')}</b>
+          {item.gematria.map((g, k) => (
+            <div key={k}>
+              {gematriaLines(g).map((l, j) => (
+                <div key={j} className="pp-eq">
+                  <HebrewRuns text={l} />
+                </div>
+              ))}
+              {!g.b && text.note && (
+                <div className="pp-note">
+                  {g.v} = <HebrewRuns text={text.note} />
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+      {item.letters && (
+        <div className="pp-calc">
+          <b className="pp-k">{t('memo.lettersTitle')}</b>
+          {item.letters.map((l, k) => (
+            <div key={k} className="pp-eq">
+              <span className="pp-kind">
+                <HebrewRuns text={t(`memo.kind.${l.kind}`)} />
+              </span>{' '}
+              <HebrewRuns text={lettersLine(l)} />
+            </div>
+          ))}
+        </div>
+      )}
+      <p className="pp-moral">
+        <b className="pp-k">{t('memo.learn')}</b> {text.moral}
+      </p>
+    </div>
   );
 }
 
@@ -95,8 +169,19 @@ export function PrintMemo({ lesson, memo }: { lesson: Lesson; memo: MemoData }) 
           <p>{t('memo.printIntro')}</p>
         </header>
 
-        {opt.cards && (
-          <>
+        {/* the reading part first: the explanations in two columns (with what is on each picture) — or, without them, only
+            the short legend for the cards; then the cards on pages of their own */}
+        {opt.info ? (
+          <section className="pm-info">
+            <h2>{t('memo.explanations')}</h2>
+            <div className="pm-cols">
+              {memo.items.map((it, k) => (
+                <PrintPair key={k} item={it} text={mt.items[k]} n={k + 1} img={images[k]} caption={opt.cards} />
+              ))}
+            </div>
+          </section>
+        ) : (
+          opt.cards && (
             <section className="pm-legend">
               <h2>{t('memo.legend')}</h2>
               <ol>
@@ -107,26 +192,22 @@ export function PrintMemo({ lesson, memo }: { lesson: Lesson; memo: MemoData }) 
                 ))}
               </ol>
             </section>
-            {/* on paper a pair is two equal pictures (two sets in one grid); the small number is the number of its explanation */}
-            <CardPage title={t('memo.picCards')}>
-              {[...memo.items, ...memo.items].map((_, i) => (
+          )
+        )}
+
+        {opt.cards &&
+          /* on paper a pair is two equal pictures: each set — a page of its own (4 × 3), so one page may also be printed twice;
+             the small number on a card is the number of its explanation */
+          [1, 2].map((set) => (
+            <CardPage key={set} title={`${t('memo.picCards')} · ${t('memo.printSet', { n: set })}`}>
+              {memo.items.map((_, i) => (
                 <div key={i} className="pm-card pm-pic">
-                  <img src={images[i % memo.items.length]} alt="" />
-                  <span className="pm-num">{(i % memo.items.length) + 1}</span>
+                  <img src={images[i]} alt="" />
+                  <span className="pm-num">{i + 1}</span>
                 </div>
               ))}
             </CardPage>
-          </>
-        )}
-
-        {opt.info && (
-          <section className="pm-info">
-            <h2>{t('memo.explanations')}</h2>
-            {memo.items.map((it, k) => (
-              <MemoInfo key={k} item={it} text={mt.items[k]} n={k + 1} img={images[k]} />
-            ))}
-          </section>
-        )}
+          ))}
 
         {opt.color &&
           memo.items.map((it, k) => (

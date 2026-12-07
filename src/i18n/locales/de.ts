@@ -921,6 +921,7 @@ const de: Messages = {
   'memo.ctaBtn': 'Memo spielen',
   'memo.printIntro': 'Schneide die Karten entlang der gestrichelten Linien aus, drehe sie um und mische sie. Decke pro Zug zwei auf: Ein Paar sind zwei gleiche Bilder. Paar gefunden? Die kleine Zahl auf dem Bild ist die Nummer seiner Erklärung — lies sie.',
   'memo.picCards': 'Bildkarten: zwei gleiche Sätze (24 Karten)',
+  'memo.printSet': 'Satz {n} von 2',
   'memo.explanations': 'Erklärungen der Paare',
   'catalog.memo': 'Memo-Spiel',
   'shabbat.title': 'Schabbat Schalom!',
