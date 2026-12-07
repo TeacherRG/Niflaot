@@ -377,7 +377,8 @@ function Site() {
       <TermPopover />
       {/* «Тайна Коэлета» has its own guide (the Keeper) and buttons at the bottom of the game */}
       {/* the game pages: the floating buttons covered the players' coins (owner, 06.12.2026) */}
-      {slug !== 'koelet' && slug !== 'dreidel' && !gated && <Assistant />}
+      {/* on a phone the ✦ lives in the bottom bar (owner, 07.12.2026: «убери кнопку ИИ с экрана, поставь в нижнее меню»); the chat itself is here */}
+      {slug !== 'koelet' && !gated && <Assistant fab={slug !== 'dreidel'} />}
       {slug !== 'koelet' && slug !== 'dreidel' && <DonateFab label={t('footer.donate')} />}
       <CoinToast />
       <AlarmRinger />
@@ -391,7 +392,7 @@ function Site() {
       )}
       {/* the tour after the onboarding: only on the home page, once the mode is chosen */}
       <Tour home={!slug && mode !== null && !gated} />
-      <TabBar slug={slug} view={view} />
+      <TabBar slug={slug} view={view} ai={slug !== 'koelet' && !gated} />
       {isAdmin() && slug !== 'admin' && view !== 'print' && (
         <a className="admin-fab" href={lesson ? `#/admin/${lesson.slug}` : '#/admin'} title="Редактор текстов" aria-label="Править">
           ✎ <span className="af-t">Править</span>

@@ -109,10 +109,16 @@ export function ReadingMenu({
 
   return (
     <div className="tk-view rd-set rd-nav-menu shacharit-menu" ref={root}>
-      <button type="button" className="lang-btn tk-view-btn" aria-haspopup="true" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+      <button type="button" className={`lang-btn tk-view-btn${now ? ' has-now' : ''}`} aria-haspopup="true" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
         <span aria-hidden="true">☰</span>
         <span>
-          {t('reading.siddurContents')}
+          {/* на телефоне вместо слова «Разделы» — где вы сейчас: «Амида · 5/12» (владелец, 07.12.2026: ревью сидура) */}
+          {now && sections && (
+            <span className="rd-nav-now">
+              <span className="rd-nav-num">{sections.indexOf(now) + 1}/{sections.length}</span> {nameOf(now)}
+            </span>
+          )}
+          <span className="rd-nav-word">{t('reading.siddurContents')}</span>
           <small>{` · ${now ? nameOf(now) : prayer ? t(PRAYER_KEY[prayer]) : hash.startsWith('#/reading/shnayim') ? t('reading.menuShnayim') : hash === '#/reading/haazinu' ? t('reading.menuHaazinu') : t('reading.book')}`}</small>
         </span>
         <Icon name="chevron" size={14} />

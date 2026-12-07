@@ -1,4 +1,5 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, useState, type ReactNode } from 'react';
+import { ASSISTANT_URL } from '../core/assistant';
 import { useI18n } from '../i18n';
 import { useMode } from '../core/mode';
 import { LEARN_ROUTE, useLearnLang } from '../core/learnLang';
@@ -9,12 +10,14 @@ type Tab = { href: string; label: string; icon: ReactNode; here: boolean };
 
 /**
  * The bottom tab bar on a phone (≤ 640 px, CSS) — the main sections under the thumb, like an app; «Меню» opens the
- * side menu (it holds the rest: Torah, help, about). Children: Главная · Слова Торы · Знаете ли вы? · Академия · Меню;
- * adults: Печать · Танах · Хасидут · Иврит (`#/lashon`, «Святой язык») · Меню — «Печать» opens a sheet of what can be printed
+ * side menu (it holds the rest: Torah, help, about). Children: Главная · Слова Торы · ✦ Учитель · Академия · Меню;
+ * adults: Печать · Танах · ✦ Учитель · Иврит (`#/lashon`, «Святой язык») · Меню — the AI teacher instead of the floating ✦, which is
+ * not shown on a phone while the bar is (owner, 07.12.2026: «убери кнопку ИИ с экрана, поставь вместо Хасидута»; «Хасидут» and
+ * «Знаете ли вы?» are in the menu) — «Печать» opens a sheet of what can be printed
  * (owner, 10.11.2026: «Сегодня» repeated the avatar button; «Мои слова» → the whole «Святой язык»). Not on printouts, the admin, the onboarding, the quiz
  * host's big screen and «Тайна Коэлета» (the game has its own bar at the bottom). While it is shown, `html.tabbed` hides the top bar's ☰ and lifts the ✦ button above it.
  */
-export function TabBar({ slug, view }: { slug: string; view?: string }) {
+export function TabBar({ slug, view, ai = true }: { slug: string; view?: string; ai?: boolean }) {
   const { t } = useI18n();
   const { open, panel } = useUI();
   const adults = useMode() === 'adults';
@@ -38,15 +41,21 @@ export function TabBar({ slug, view }: { slug: string; view?: string }) {
   const tabs: Tab[] = adults
     ? [
         { href: '#/neviim', label: t('tab.tanakh'), icon: <Icon name="book" />, here: slug === 'neviim' || slug === 'ketuvim' },
-        { href: '#/hemshech', label: t('hs.menuLbl'), icon: <Icon name="spark" />, here: slug === 'hemshech' },
         { href: learnHref, label: learnLabel ?? t('tab.lashon'), icon: he('אב'), here: langHere },
       ]
     : [
         { href: '#/', label: t('menu.home'), icon: <Icon name="home" />, here: !slug },
         { href: learnHref, label: learnLabel ?? t('tab.words'), icon: he('אב'), here: langHere || slug === 'torah-words' },
-        { href: '#/facts', label: t('tab.facts'), icon: <Icon name="hash" />, here: slug === 'facts' || slug === 'daily' },
         { href: '#/academy', label: t('academy.title'), icon: <Icon name="award" />, here: slug === 'academy' },
       ];
+  const aiTab = ai ? (
+    <button type="button" className="tab tab-ai" aria-haspopup="dialog" aria-expanded={panel === 'assistant'} aria-label={t(ASSISTANT_URL ? 'ai.title' : 'helper.title')} onClick={() => open('assistant')}>
+      <span className="tab-ic">
+        <Icon name="spark" />
+      </span>
+      {t('tab.ai')}
+    </button>
+  ) : null;
   return (
     <nav className={`tabbar no-print${adults ? ' adults' : ''}`} aria-label={t('tab.label')}>
       {adults && (
@@ -57,11 +66,15 @@ export function TabBar({ slug, view }: { slug: string; view?: string }) {
           {t('tab.print')}
         </button>
       )}
-      {tabs.map((tab) => (
-        <a key={tab.href} href={tab.href} className="tab" aria-current={tab.here && panel !== 'menu' ? 'page' : undefined}>
-          <span className="tab-ic">{tab.icon}</span>
-          {tab.label}
-        </a>
+      {tabs.map((tab, i) => (
+        <Fragment key={tab.href}>
+          {/* ✦ — the second place: after «Танах» (adults) / «Слова» (children) */}
+          {i === (adults ? 1 : 2) && aiTab}
+          <a href={tab.href} className="tab" aria-current={tab.here && panel !== 'menu' && panel !== 'assistant' ? 'page' : undefined}>
+            <span className="tab-ic">{tab.icon}</span>
+            {tab.label}
+          </a>
+        </Fragment>
       ))}
       <button type="button" className="tab" aria-expanded={panel === 'menu'} onClick={() => open('menu')}>
         <span className="tab-ic">

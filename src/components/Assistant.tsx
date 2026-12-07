@@ -136,7 +136,7 @@ function useFabAway() {
  * Floating button + helper sheet. With the AI endpoint configured — a chat with Claude;
  * without it — the offline helper (gematria step by step, sources, answers to common questions).
  */
-export function Assistant() {
+export function Assistant({ fab = true }: { fab?: boolean }) {
   const { t } = useI18n();
   const { panel, open } = useUI();
   const opened = useRef(false);
@@ -145,9 +145,11 @@ export function Assistant() {
   const away = useFabAway();
   return (
     <>
+      {fab && (
       <button className={`ai-fab${away ? ' away' : ''}`} onClick={() => open('assistant')} aria-label={title} title={title}>
         <Icon name="spark" size={20} />
       </button>
+      )}
       {ASSISTANT_URL ? (
         <AiChat />
       ) : (

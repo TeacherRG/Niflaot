@@ -1,7 +1,8 @@
 /**
  * «⚙ Настройки чтения» — одно меню на все страницы «Святого чтения» (Теґилим, сидур, «Шнаим микра»; владелец, 26.11.2026: «настройки
- * одинаковы во всех разделах»): помощь при чтении (только где есть запись), как показывать текст (иврит / транслит и иврит / только
- * транслит), произношение, вид текста (кантилляция, размер текста − / + — иврит и транслит вместе, фон).
+ * одинаковы во всех разделах»): как показывать текст (иврит / транслит и иврит / только транслит), произношение, перевод, сидур
+ * (миньян, вставки), вид текста (размер текста − / + — иврит и транслит вместе, фон, кантилляция) и в конце — помощь при чтении
+ * (только где есть запись; владелец, 07.12.2026: сначала то, что меняют чаще).
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
@@ -95,21 +96,7 @@ export function ReadingSettings({
       </button>
       {open && (
         <div className="lang-list tk-view-list rd-set-list" role="menu" aria-label={t('reading.view')}>
-          {audio && (
-            <>
-              <div className="tk-view-head">{t('reading.help')}</div>
-              {PLAY_MODES.map((m) =>
-                item(view.play === m, m === 'both' ? '♪✦' : m === 'voice' ? '♪' : '✦', t(`reading.mode.${m}`), t(`reading.mode.${m}.d`), () => {
-                  setV({ ...view, play: m });
-                  if (m === 'both') {
-                    onBoth?.();
-                    close();
-                  }
-                }),
-              )}
-              <div className="tk-view-sep" />
-            </>
-          )}
+          {/* порядок (владелец, 07.12.2026): как показывать текст → перевод → «Сидур» (миньян, вставки) → размер, фон, вид → звук */}
           {translit && (
             <>
               <div className="tk-view-head">{t('reading.tr')}</div>
@@ -131,6 +118,10 @@ export function ReadingSettings({
             <>
               <div className="tk-view-sep" />
               <div className="tk-view-head">{L('Übersetzungssprache', 'Translation language', 'Язык перевода', 'Мова перекладу')}</div>
+              {/* честно: русского и английского пословного перевода у сидура и Теґилим пока нет (владелец, 07.12.2026) */}
+              {!letter && ui !== 'de' && ui !== 'uk' && (
+                <small className="rd-set-d rd-set-note">{L('', 'Word-by-word translation is so far only in German and Ukrainian.', 'Пословный перевод пока есть только на немецком и украинском.', '')}</small>
+              )}
               {item(view.glossLang === 'none', 'אב', L('Keine Übersetzung', 'No translation', 'Без перевода', 'Без перекладу'), L('Nur Hebräisch und Transliteration', 'Hebrew and transliteration only', 'Только иврит и транслит', 'Лише іврит і транслітерація'), () => setV({ ...view, glossLang: 'none' }))}
               {letter
                 ? (['ru', 'en', 'de', 'uk'] as const).map((g) =>
@@ -171,7 +162,7 @@ export function ReadingSettings({
                 item(siddur.minyan, '10', t('siddur.mn.set'), t('siddur.mn.set.d'), () => siddur.setMinyan(!siddur.minyan), 'menuitemcheckbox')}
             </>
           )}
-          {translit && <div className="tk-view-sep" />}
+          {(translit || layout || !!siddur) && <div className="tk-view-sep" />}
           <div className="tk-view-head">{t('reading.size')}</div>
           <div className="rd-size" role="group" aria-label={t('reading.size')}>
             <button type="button" className="rd-size-btn" disabled={view.size <= SIZE_MIN} aria-label={t('reading.sizeDown')} title={t('reading.sizeDown')} onClick={() => setV({ ...view, size: view.size - 1 })}>
@@ -199,6 +190,21 @@ export function ReadingSettings({
           <div className="tk-view-head">{t('reading.look')}</div>
           {item(view.taamim, '♫', t('reading.v.taamim'), t('reading.v.taamim.d'), () => setV({ ...view, taamim: !view.taamim }), 'menuitemcheckbox')}
           {living && item(view.living, '●', t('living.set'), t('living.set.d'), () => setV({ ...view, living: !view.living }), 'menuitemcheckbox')}
+          {audio && (
+            <>
+              <div className="tk-view-sep" />
+              <div className="tk-view-head">{t('reading.help')}</div>
+              {PLAY_MODES.map((m) =>
+                item(view.play === m, m === 'both' ? '♪✦' : m === 'voice' ? '♪' : '✦', t(`reading.mode.${m}`), t(`reading.mode.${m}.d`), () => {
+                  setV({ ...view, play: m });
+                  if (m === 'both') {
+                    onBoth?.();
+                    close();
+                  }
+                }),
+              )}
+            </>
+          )}
         </div>
       )}
     </div>
