@@ -3634,6 +3634,15 @@ html.tabbed .rd-tip{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 .h-games .g-slide{border-radius:0}
 .h-games .h-daily-title{padding-inline-end:40px}
 .a-games .g-slide{border-radius:0}
+.g-menorah{position:relative;display:inline-flex;align-items:flex-end;gap:3px;height:22px;padding:7px 4px 3px;direction:ltr;align-self:flex-start}
+.g-menorah i{position:relative;width:3px;height:9px;border-radius:1px;background:rgba(255,255,255,.35)}
+.g-menorah i.sh{height:13px;margin-inline:2px}
+.g-menorah i.on{background:linear-gradient(180deg,#FFF3C9,#E8C779)}
+.g-menorah i.on::before{content:'';position:absolute;left:50%;top:-6px;width:4px;height:6px;margin-left:-2px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff6c8,#f59e0b 70%);box-shadow:0 0 6px 2px rgba(245,158,11,.5);transform-origin:50% 100%;animation:g-flame 1.5s ease-in-out infinite alternate}
+.g-menorah i:nth-child(odd).on::before{animation-duration:1.2s}
+.g-menorah-base{position:absolute;left:2px;right:2px;bottom:0;height:2px;border-radius:1px;background:#E8C779}
+@keyframes g-flame{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.85,1.15) rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.g-menorah i.on::before{animation:none}}
 
 /* «Мои курсы» on the adults' home — a coloured tile like its three neighbours (owner, 10.11.2026): deep violet, the
    academy's colour of the Baal HaTurim («Неделя в Академии»), white names, golden progress bars on a light track */

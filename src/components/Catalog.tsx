@@ -18,6 +18,7 @@ import { useMode } from '../core/mode';
 import { CoursesCard } from './CoursesCard';
 import { PATCHES_KEY, ZIP_KEY, patchesTile, zipTile } from '../core/zipReminder';
 import { todayIso, useHabit } from '../core/habit';
+import { chanukahNow } from '../core/chanukah';
 import { Dedication } from './Dedication';
 import { NUMS, collectFacts, type Fact } from '../core/facts';
 import { displayNames } from '../core/names';
@@ -26,8 +27,10 @@ import { certName, hebFinals, hebGuess, hebOnly, readMyName, saveMyName, SEFARIA
 
 /**
  * «Игры» (owner, 09.11.2026: «плитку переименуй в игры и свайпом сделай выбор игры»): one tile, the games side by side —
- * swipe (scroll-snap) or the dots; «Zip — стих Торы» (#/zip), «Лоскуты гематрии» (#/patches) and «Дрейдл» (#/dreidel).
- * It opens on the first game not played today. `adults` — the book-like tile of the adults' home.
+ * swipe (scroll-snap) or the dots; «Дрейдл» (#/dreidel) first — with a small hanukkiah of tonight's candles (owner, 07.12.2026:
+ * «дрейдл на главную, zip — за дрейдлом»), then «Zip — стих Торы» (#/zip) and «Лоскуты гематрии» (#/patches).
+ * Around Hanukkah (from a month before to the eighth day) it opens on the dreidel, otherwise on the first game not played today.
+ * `adults` — the book-like tile of the adults' home.
  */
 function GamesTile({ adults = false }: { adults?: boolean }) {
   const { t } = useI18n();
@@ -41,10 +44,22 @@ function GamesTile({ adults = false }: { adults?: boolean }) {
   const today = todayIso();
   const z = zipTile(read(ZIP_KEY), today);
   const p = patchesTile(read(PATCHES_KEY), today);
+  const ch = chanukahNow();
+  // the candles lit this evening: tonight's (before the evening) or now's; the eighth day — all eight
+  const candles = ch ? (ch.kind === 'day8' ? 8 : ch.kind === 'until' ? 0 : ch.n) : 0;
+  const drSub = !ch
+    ? t('dr.tileSub')
+    : ch.kind === 'now'
+      ? t('dr.ch.now', { n: ch.n })
+      : ch.kind === 'tonight'
+        ? t('dr.ch.tonight', { n: ch.n })
+        : ch.kind === 'day8'
+          ? t('dr.ch.day8')
+          : t('dr.ch.until', { n: ch.days });
   const games = [
-    { href: '#/zip', name: 'Zip', he: 'פָּסוּק', icon: '🧩', sub: t(z.today ? 'home.zipDone' : 'home.zipNew', { n: z.l }), done: z.today },
-    { href: '#/patches', name: t('patches.short'), he: 'טְלָאִים', icon: '🟩', sub: t(p.today ? 'home.patchesDone' : 'home.patchesNew', { n: p.l }), done: p.today },
-    { href: '#/dreidel', name: t('dr.title'), he: 'סְבִיבוֹן', icon: '🪙', sub: t('dr.tileSub'), done: false },
+    { href: '#/dreidel', name: t('dr.title'), he: 'סְבִיבוֹן', icon: '🕎', sub: drSub, done: !ch, menorah: ch ? candles : null },
+    { href: '#/zip', name: 'Zip', he: 'פָּסוּק', icon: '🧩', sub: t(z.today ? 'home.zipDone' : 'home.zipNew', { n: z.l }), done: z.today, menorah: null },
+    { href: '#/patches', name: t('patches.short'), he: 'טְלָאִים', icon: '🟩', sub: t(p.today ? 'home.patchesDone' : 'home.patchesNew', { n: p.l }), done: p.today, menorah: null },
   ];
   const start = Math.max(0, games.findIndex((g) => !g.done));
   const [page, setPage] = useState(start);
@@ -62,6 +77,7 @@ function GamesTile({ adults = false }: { adults?: boolean }) {
               <span className="a-tile-k">{t('home.games')}</span>
               <span className="a-tile-t">{g.name}</span>
               <span className="a-tile-he he">{g.he}</span>
+              {g.menorah !== null && <MiniMenorah n={g.menorah} />}
               <span className="a-zip-s">{g.sub}</span>
             </a>
           ) : (
@@ -69,6 +85,7 @@ function GamesTile({ adults = false }: { adults?: boolean }) {
               <span className="h-daily-title">
                 {g.icon} {t('home.games')} · <span className={g.name === 'Zip' ? 'num' : undefined}>{g.name}</span>
               </span>
+              {g.menorah !== null && <MiniMenorah n={g.menorah} />}
               <span className="h-daily-sub">{g.sub} →</span>
             </a>
           ),
@@ -80,6 +97,21 @@ function GamesTile({ adults = false }: { adults?: boolean }) {
         ))}
       </div>
     </div>
+  );
+}
+
+/** A small hanukkiah: eight candles and the shamash in the middle; `n` candles lit, added from the right (as on the dreidel page). */
+function MiniMenorah({ n }: { n: number }) {
+  const { t } = useI18n();
+  return (
+    <span className="g-menorah" role="img" aria-label={n ? t('dr.ch.candles', { n }) : t('dr.ch.title')}>
+      {Array.from({ length: 9 }, (_, i) => {
+        const k = i < 4 ? i : i - 1;
+        const on = i === 4 || (n > 0 && k >= 8 - n);
+        return <i key={i} className={(i === 4 ? 'sh' : '') + (on ? ' on' : '')} />;
+      })}
+      <span className="g-menorah-base" />
+    </span>
   );
 }
 
