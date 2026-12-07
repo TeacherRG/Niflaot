@@ -1,8 +1,6 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useI18n } from '../i18n';
-import { Icon, Sheet } from './ui';
-
-const ShabbatCalendar = lazy(() => import('./ShabbatCalendar').then((m) => ({ default: m.ShabbatCalendar })));
+import { Icon } from './ui';
 
 /** The day of the Jewish month of a moment by the browser's Hebrew calendar (no library in the top bar), e.g. «18»; null — no support. */
 function hebrewDay(at: Date): string | null {
@@ -35,12 +33,11 @@ async function todayHebrewDay(): Promise<string | null> {
 
 /**
  * The top bar, left of the language (owner: the language in the very corner): today's Jewish day, just the number (owner, 28.10.2026; after sunset — the next one);
- * a tap opens the calendar of Shabbat with its times (ShabbatCalendar, loaded only then).
+ * a tap opens «Часы» (#/clock) straight away — no window in between (owner, 07.12.2026: «зачем промежуточный экран?»).
  */
 export function HebrewDay() {
   const { t } = useI18n();
   const [day, setDay] = useState(() => hebrewDay(new Date()));
-  const [open, setOpen] = useState(false);
   useEffect(() => {
     let live = true;
     const tick = () => void todayHebrewDay().then((d) => live && setDay(d));
@@ -54,22 +51,11 @@ export function HebrewDay() {
       window.removeEventListener('niflaot:place', tick);
     };
   }, []);
-  // a link inside the window (to «Часы») leads away — the window closes
-  useEffect(() => {
-    const close = () => setOpen(false);
-    window.addEventListener('hashchange', close);
-    return () => window.removeEventListener('hashchange', close);
-  }, []);
   if (!day) return null;
   return (
-    <>
-      <button type="button" className="hday" onClick={() => setOpen(true)} aria-label={`${t('calendar.hebrewDay')}: ${day} · ${t('calendar.title')}`} title={t('calendar.title')}>
-        <Icon name="calendar" size={15} />
-        <span>{day}</span>
-      </button>
-      <Sheet open={open} onClose={() => setOpen(false)} title={t('calendar.title')} closeLabel={t('menu.close')}>
-        <Suspense fallback={null}>{open && <ShabbatCalendar bare />}</Suspense>
-      </Sheet>
-    </>
+    <a className="hday" href="#/clock" aria-label={`${t('calendar.hebrewDay')}: ${day} · ${t('clock.title')}`} title={t('clock.title')}>
+      <Icon name="calendar" size={15} />
+      <span>{day}</span>
+    </a>
   );
 }
