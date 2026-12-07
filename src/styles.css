@@ -4924,10 +4924,15 @@ html[dir=rtl] .rmw .rmw-tr,html[dir=rtl] .rmw .rmw-tr2{direction:ltr;text-align:
 @media (max-width:420px){.rd-send-opts{grid-template-columns:1fr}}
 
 /* ── Сидур после ревью (владелец, 07.12.2026) ── */
-/* плеер: подписи «Слушать» / «Остановить» и на телефоне, «Остановить» не выглядит сломанной */
-.shacharit-page .rd-audio-float .rd-lbl{display:inline}
-.shacharit-page .rd-audio-float button:disabled{opacity:.7}
-@media(max-width:380px){.shacharit-page .rd-audio-float button{padding-inline:10px;font-size:14px}}
+/* плеер — как был; всплывающие подсказки над кнопками: мышью — при наведении, пальцем — на 2 с после нажатия (владелец, 07.12.2026) */
+.shacharit-page .rd-audio-float [data-tip]{position:relative}
+.shacharit-page .rd-audio-float [data-tip]::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(4px);width:max-content;max-width:220px;padding:6px 10px;border-radius:8px;background:var(--night,#141A33);color:#fff;font-family:var(--f-body);font-size:13px;font-weight:500;line-height:1.35;white-space:normal;text-align:center;box-shadow:0 4px 14px -4px rgba(20,26,51,.45);opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:2}
+.shacharit-page .rd-audio-float [data-tip]:first-child::after{left:0;transform:translateY(4px)}
+.shacharit-page .rd-audio-float [data-tip]:last-child::after{left:auto;right:0;transform:translateY(4px)}
+@media (hover:hover){.shacharit-page .rd-audio-float [data-tip]:hover::after{opacity:1;transform:translateX(-50%)}.shacharit-page .rd-audio-float [data-tip]:first-child:hover::after,.shacharit-page .rd-audio-float [data-tip]:last-child:hover::after{transform:none}}
+.shacharit-page .rd-audio-float [data-tip]:focus-visible::after,.shacharit-page .rd-audio-float [data-tip].tip-on::after{opacity:1;transform:translateX(-50%)}
+.shacharit-page .rd-audio-float [data-tip]:first-child:is(:focus-visible,.tip-on)::after,.shacharit-page .rd-audio-float [data-tip]:last-child:is(:focus-visible,.tip-on)::after{transform:none}
+@media (prefers-reduced-motion:reduce){.shacharit-page .rd-audio-float [data-tip]::after{transition:none}}
 /* ☰: на телефоне — где вы сейчас и номер раздела вместо слова «Разделы» */
 .rd-nav-now{display:none}
 .rd-nav-num{font-family:var(--f-num);font-size:12px;color:var(--muted);font-weight:500}

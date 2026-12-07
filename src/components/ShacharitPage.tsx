@@ -1025,8 +1025,8 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
               <span aria-hidden="true">✕</span>
             </button>
             {total > 0 && (
-              <div className="rd-audio-float no-print" role="group" aria-label={t('shn.highlightControls')}>
-                <button type="button" className="btn" onClick={play} aria-label={hlLabel} title={hlLabel}>
+              <div className="rd-audio-float no-print" role="group" aria-label={t('shn.highlightControls')} onPointerUp={showTip}>
+                <button type="button" className="btn" onClick={play} aria-label={hlLabel} data-tip={hl === 'playing' ? hlLabel : withAudio ? t('siddur.tip.play') : hlLabel}>
                   {hl === 'playing' ? '⏸' : '▶'}
                   <span className="rd-lbl"> {hlLabel}</span>
                 </button>
@@ -1036,7 +1036,7 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
                   onClick={stop}
                   disabled={hl === 'stopped' && active < 0}
                   aria-label={t('reading.stop')}
-                  title={t('reading.stop')}
+                  data-tip={t('siddur.tip.stop')}
                 >
                   <span className="rd-stop-sq" aria-hidden="true" /><span className="rd-lbl"> {t('reading.stop')}</span>
                 </button>
@@ -1045,7 +1045,7 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
                   className="rd-rate sd-rate-button"
                   onClick={() => setRate((current) => HIGHLIGHT_RATES[(HIGHLIGHT_RATES.indexOf(current) + 1) % HIGHLIGHT_RATES.length])}
                   aria-label={t('reading.speed')}
-                  title={t('reading.speed')}
+                  data-tip={t('siddur.tip.rate')}
                 >
                   {rate}×
                 </button>
@@ -1136,4 +1136,14 @@ function TodayLine({ prayer, conds }: { prayer: Prayer; conds: ReadonlySet<strin
       {parts.length > 0 && <>: {parts.join('; ')}.</>}
     </p>
   );
+}
+
+/** пальцем: подсказка кнопки плеера видна 2 с после нажатия (мышью — при наведении, CSS) */
+function showTip(e: React.PointerEvent<HTMLElement>) {
+  if (e.pointerType === 'mouse') return;
+  const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-tip]');
+  if (!btn) return;
+  for (const b of e.currentTarget.querySelectorAll('.tip-on')) b.classList.remove('tip-on');
+  btn.classList.add('tip-on');
+  window.setTimeout(() => btn.classList.remove('tip-on'), 2000);
 }
