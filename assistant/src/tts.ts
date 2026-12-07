@@ -210,12 +210,15 @@ export class Narrator extends DurableObject<TtsEnv> {
     const voice = this.env.TTS_VOICE || DEFAULT_VOICE;
     const key = `${hash}-${voice}-s${VERSION_OF[lang] ?? VERSION}`;
     const send = (file: Uint8Array) => new Response(file, { headers: { 'Content-Length': String(file.length) } });
-    const ready = this.stored(key) ?? this.stored(LEGACY_KEY(hash, voice));
-    // stored before the edges were softened (and the legacy ones): softened on the way out — cheap, one pass
-    if (ready) {
-      const [pcm, rate] = readWav(ready);
+    // a stored file is softened once more on the way out (cheap, one pass). A fresh one goes the same way: the first
+    // listener got it softened once and heard clicks, the next ones — twice, and clean (owner, 07.12.2026: «щелчки только
+    // при первом прослушивании, сразу после создания записи»). One file, one sound, for everyone.
+    const serve = (file: Uint8Array) => {
+      const [pcm, rate] = readWav(file);
       return send(wav([{ pcm, rate }]));
-    }
+    };
+    const ready = this.stored(key) ?? this.stored(LEGACY_KEY(hash, voice));
+    if (ready) return serve(ready);
     if (url.searchParams.get('gen') !== '1') return new Response('missing', { status: 404 });
 
     let job = this.pending.get(key);
@@ -225,7 +228,7 @@ export class Narrator extends DurableObject<TtsEnv> {
       job.finally(() => this.pending.delete(key)).catch(() => {});
     }
     try {
-      return send(await job);
+      return serve(await job);
     } catch (e) {
       if (e instanceof NotFound) return new Response('Not found', { status: 404 });
       if (e instanceof Quota)
