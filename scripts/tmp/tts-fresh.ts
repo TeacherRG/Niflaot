@@ -1,8 +1,9 @@
 // temporary: the same part twice — freshly recorded, then from storage — and how they differ
 import { readFileSync } from 'node:fs';
 import { healDropouts } from '../../src/core/speech';
-import { readWav } from '../../assistant/src/tts';
 import { tanakhNarration, tanakhSlug, type SpokenDay } from '../../src/core/tanakhNarration';
+// the worker writes a plain 44-byte header
+const readWav = (b: Uint8Array): [Int16Array, number] => [new Int16Array(b.slice(44).buffer), new DataView(b.buffer).getUint32(24, true)];
 const URL = 'https://niflaot-assistant.niflaot.workers.dev';
 const day = process.env.DAY ?? '2026-12-08';
 const d = JSON.parse(readFileSync(`public/tanakh/${day}.json`, 'utf8')) as SpokenDay;
