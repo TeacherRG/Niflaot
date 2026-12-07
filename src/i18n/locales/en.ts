@@ -921,6 +921,7 @@ const en: Messages = {
   'memo.ctaBtn': 'Play Memo',
   'memo.printIntro': 'Cut out the cards along the dashed lines, turn them over and shuffle. Each turn, open two: a pair is two identical pictures. Found a pair? The small number on the picture is the number of its explanation — read it.',
   'memo.picCards': 'Picture cards: two identical sets (24 cards)',
+  'memo.printSet': 'set {n} of 2',
   'memo.explanations': 'Explanations of the pairs',
   'catalog.memo': 'Memo game',
   'shabbat.title': 'Shabbat Shalom!',
