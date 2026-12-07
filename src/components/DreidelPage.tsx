@@ -494,11 +494,9 @@ function GameBoard({ view, me, onSpin, onSettled, onNext, offline }: { view: Dre
     const before = shownRef.current;
     shownRef.current = next;
     if (next.last && next.last.id !== before.last?.id && before.phase === 'playing') {
+      // only the spinner's win or loss — the coin everyone puts into the pot is said once, in the result card (not «−1» on every card)
       const by: Record<string, number> = {};
-      next.players.forEach((p, i) => {
-        const was = before.players[i]?.name === p.name ? before.players[i].coins : before.players.find((q) => q.name === p.name)?.coins;
-        if (was !== undefined && was !== p.coins) by[p.name] = p.coins - was;
-      });
+      if (next.last.delta) by[next.last.name] = next.last.delta;
       setDeltas({ id: next.last.id, by });
     } else if (next.phase !== 'playing' || !next.last) setDeltas({ id: 0, by: {} });
     setShownRaw(next);
@@ -572,7 +570,9 @@ function GameBoard({ view, me, onSpin, onSettled, onNext, offline }: { view: Dre
   const myTurn = !!me && !!view.me?.canSpin && !spinning;
   const potDelta = last && !spinning && !last.ante ? -last.delta : 0;
   // a hosted room after a spin: everyone sees the coins; the host taps «Продолжать» when the win is talked over
-  const paused = shown.phase === 'playing' && !!view.waiting && !spinning;
+  // (and only once the board shows this spin: in the first render after the server's answer the dreidel has not started yet —
+  // without this check «Продолжать» flashed for a moment before the spin)
+  const paused = shown.phase === 'playing' && !!view.waiting && !spinning && view.last?.id === shown.last?.id;
   return (
     <section ref={section} className={'dreidel-game' + (shown.phase === 'final' ? ' is-final' : '') + (paused ? ' is-paused' : '')}>
       <div className="dreidel-stage">
@@ -807,7 +807,8 @@ function PlayerCoins({ view, spinning, local, deltas }: { view: DreidelView; spi
     // their place); they stay until the next spin
     if (spin !== seenSpin.current) {
       const by: Record<string, number> = {};
-      ranked.forEach(({ p, i, rank }) => { const k = p.name + '-' + i; const was = prevRanks.current.get(k); if (was && was !== rank) by[k] = was - rank; });
+      // ▲ / ▼ only at the spinner: the others moved only because of them (owner, 07.12.2026: «шумная подсветка»)
+      ranked.forEach(({ p, i, rank }) => { if (!(p.name in (deltas?.by ?? {}))) return; const k = p.name + '-' + i; const was = prevRanks.current.get(k); if (was && was !== rank) by[k] = was - rank; });
       setMoves((m) => (Object.keys(by).length ? { id: m.id + 1, by } : Object.keys(m.by).length ? { id: m.id, by: {} } : m));
     }
     seenSpin.current = spin;
@@ -837,7 +838,7 @@ function PlayerCoins({ view, spinning, local, deltas }: { view: DreidelView; spi
         </div>
       )}
       <h3 className="dreidel-score-h">{t('dr.scoreH')}</h3>
-      <ul className={"dreidel-coins" + (view.players.length > 8 ? " many" : "")} ref={list}>
+      <ul className={'dreidel-coins' + (view.players.length > 16 ? ' many crowd' : view.players.length > 8 ? ' many' : '')} ref={list}>
         {ranked.map(({ p, i, rank }) => {
           const key = p.name + '-' + i;
           const turn = !spinning && view.phase === 'playing' && p.name === view.turnName;
@@ -846,7 +847,7 @@ function PlayerCoins({ view, spinning, local, deltas }: { view: DreidelView; spi
           const d = deltas?.by[p.name];
           const move = moves.by[key];
           return (
-            <li key={key} data-k={key} className={[p.coins > 0 ? '' : 'out', turn ? 'turn' : '', isMe ? 'mine' : '', move ? (move > 0 ? 'rose' : 'fell') : ''].filter(Boolean).join(' ') || undefined}>
+            <li key={key} data-k={key} className={[p.coins > 0 ? '' : 'out', turn ? 'turn' : '', isMe ? 'mine' : ''].filter(Boolean).join(' ') || undefined}>
               <span className="dreidel-rank" aria-label={t('dr.place', { p: rank, m: view.players.length })}>{rank}</span>
               <span>
                 {turn && <i aria-hidden="true">▶ </i>}
