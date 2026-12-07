@@ -46,6 +46,8 @@ export type DreidelView = {
   round?: number;
   rounds?: number;
   turnEnd?: number | null;
+  /** after a spin the game waits for the host's «Продолжать» */
+  waiting?: boolean;
   /** house rules: coins each at the start, the dreidel of Israel (פ instead of ש) */
   start?: number;
   pe?: boolean;
