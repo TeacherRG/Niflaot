@@ -32,6 +32,8 @@ const en: Messages = {
   'tab.printTanakhSub': "with translation and Metzudat David",
   'tab.printLesson': "Lesson of the weekly portion",
   'tab.printLessonSub': "worksheet with the riddles",
+  'tab.printMemo': "Memo game of the weekly portion",
+  'tab.printMemoSub': "pictures and explanations — play on paper",
   'tab.printNote': "Each page has a “Print” button and lets you choose what goes on the sheet.",
   'tab.facts': "Riddles",
   'tab.menu': "Menu",
