@@ -14,7 +14,7 @@ on:
         description: 'Перевод: ru, en или de'
         default: 'ru'
       upload:
-        description: 'YouTube: no, public, unlisted или private'
+        description: 'YouTube: no, public, unlisted, private или check (только проверить вход и показать канал)'
         default: 'no'
   schedule:
     - cron: '37 4 * * 0-5'   # 05:37 / 06:37 по Вене, воскресенье–пятница (в Шабат не выходит)
@@ -42,6 +42,7 @@ jobs:
           pip install --quiet pillow numpy
       - name: Видео
         run: |
+          if [ "${{ inputs.upload }}" = check ]; then python3 scripts/mishlei-video.py --yt-check; exit; fi
           args=(--lang "${{ inputs.lang || 'ru' }}")
           if [ -n "${{ inputs.refs }}" ]; then args+=(--refs "${{ inputs.refs }}"); else args+=(--daily 1); fi
           up="${{ inputs.upload }}"
