@@ -4977,3 +4977,9 @@ html[dir=rtl] .sd-today{border-radius:10px 0 0 10px}
 /* плеер не закрывает подпись записи */
 .shacharit-page .shacharit-credit{margin-bottom:24px}
 .nowrap{white-space:nowrap}
+/* Галель ⇄ Шахарит (08.12.2026) */
+.sd-hallel{margin:18px 0 6px;padding:14px 16px;border:1px solid var(--gold);border-radius:14px;background:var(--gold-soft);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.sd-hallel p{margin:0;flex:1 1 220px;font-size:15px;line-height:1.45;color:var(--ink)}
+.sd-hallel .btn{flex:none;text-decoration:none}
+.sd-hallel-top{margin:6px 0 10px;font-size:15px}
+.sd-hallel-top a{color:var(--tchelet-deep);font-weight:600;text-decoration:none}
