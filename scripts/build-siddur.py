@@ -650,8 +650,9 @@ def main() -> None:
     path.write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print(f'{path.relative_to(ROOT)}: {len(sections)} sections, {sum(len(s["lines"]) for s in sections)} lines')
     index['beginners'] = [{'title': s['title'], 't': s['t']} for s in sections]
-    # «Чтение Торы» (владелец, 07.12.2026): вынос свитка, благословения и поднятие — из раздела «קריאת התורה» Шахарита; отрывки дня
-    # страница вставляет сама после благословений (`src/core/torahReading.ts`, текст — `fetch-torah.py`)
+    # Чтение Торы в Минху поста (владелец, 07.12.2026): вынос свитка, благословения и поднятие — из раздела «קריאת התורה» Шахарита;
+    # страница вставляет их перед Амидой вместе с отрывками дня (`withTorahReading` в ShacharitPage.tsx, текст — `fetch-torah.py`).
+    # В Шахарите отрывки встают в сам раздел «קריאת התורה», файл не нужен. В меню «Разделы» (index.json) этого файла нет.
     torah = next(s for s in built['shacharit'] if s['title'] == 'קריאת התורה')['lines']
     def part(title: str, lines: list[str]) -> dict:
         ru, en, de = TITLES[title]
@@ -660,7 +661,6 @@ def main() -> None:
     sections = [part('הוצאת ספר תורה', torah[0:7]), part('ברכות התורה', bless), part('הגבהה', torah[15:17])]
     (OUT_DIR / 'torah-he.json').write_text(json.dumps({**out, 'sections': sections}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print(f'reading/siddur/torah-he.json: {len(sections)} sections')
-    index['torah'] = [{'title': s['title'], 't': s['t']} for s in sections]
     # меню «Разделы» — все молитвы сразу, без загрузки их текстов
     (OUT_DIR / 'index.json').write_text(json.dumps(index, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 

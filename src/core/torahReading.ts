@@ -2,12 +2,12 @@
  * «Чтение Торы» в сидуре (владелец, 07.12.2026: «раздел чтения Торы с автоматической вставкой необходимых отрывков — Тора на
  * Хануку, чтение Хануки и т. д.»): какой отрывок читают в этот день — по @hebcal/leyning (понедельник и четверг — начало главы
  * следующего Шабата, Рош ходеш, Ханука, посты — Шахарит и Минха, Пурим, Хол ґа-моэд, праздники); Израиль или диаспора — по
- * часовому поясу. Текст — `public/reading/torah/text/<книга>.json` (`scripts/fetch-torah.py`). Шабат — не показывается (сайт
- * отдыхает): в пятницу и в Шабат — ближайшее чтение после него. Раввином не проверено.
+ * часовому поясу. Текст — `public/reading/torah/text/<книга>.json` (`scripts/fetch-torah.py`). Чтение встаёт на своё место в молитве:
+ * Шахарит — после Тахануна (или Амиды), Минха поста — перед Амидой (`withTorahReading` в `ShacharitPage.tsx`). Раввином не проверено.
  */
 import { gematriya, HDate } from '@hebcal/core';
 import { getLeyningOnDate } from '@hebcal/leyning';
-import { inIsrael, isoIn } from './clock';
+import { inIsrael } from './clock';
 import { currentPlace } from './places';
 
 export const TORAH_BOOKS = ['Genesis', 'Exodus', 'Leviticus', 'Numbers', 'Deuteronomy'] as const;
@@ -31,11 +31,6 @@ type Ley = {
 };
 
 const atNoon = (iso: string) => new Date(`${iso}T12:00:00`);
-const addDays = (iso: string, n: number) => {
-  const d = atNoon(iso);
-  d.setDate(d.getDate() + n);
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-};
 const ORDER = ['1', '2', '3', '4', '5', '6', '7', 'M'];
 
 function entries(iso: string, il: boolean): Ley[] {
@@ -55,30 +50,15 @@ function toReading(iso: string, x: Ley): TorahReading | null {
   return aliyot.length ? { iso, he: x.name.he, en: x.name.en, mincha: /\(Mincha\)/.test(x.name.en), aliyot } : null;
 }
 
+/** читатель в Земле Израиля — по часовому поясу */
+export const inIsraelNow = () => inIsrael(currentPlace().zone);
+
 /** чтения дня `iso` (Шахарит, потом Минха); Шабат — пусто */
 export function readingsOn(iso: string, il: boolean): TorahReading[] {
   if (atNoon(iso).getDay() === 6) return [];
   return entries(iso, il)
     .map((x) => toReading(iso, x))
     .filter((x): x is TorahReading => !!x);
-}
-
-/** чтение для читателя сейчас: сегодня (после полудня — Минхи, если она есть), иначе ближайшее в следующие 10 дней */
-export function currentReading(now = new Date()): { reading: TorahReading; today: boolean; minchaToo: boolean } | null {
-  const { zone } = currentPlace();
-  const il = inIsrael(zone);
-  const today = isoIn(now, zone);
-  const hour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: zone, hour: '2-digit', hourCycle: 'h23' }).format(now));
-  for (let d = 0; d <= 10; d++) {
-    const iso = addDays(today, d);
-    const list = readingsOn(iso, il);
-    if (!list.length) continue;
-    const morning = list.find((r) => !r.mincha) ?? list[0];
-    const mincha = list.find((r) => r.mincha);
-    const pick = d === 0 && hour >= 12 && mincha ? mincha : morning;
-    return { reading: pick, today: d === 0, minchaToo: !!mincha && pick !== mincha };
-  }
-  return null;
 }
 
 const books = new Map<TorahBook, Promise<Record<string, string>>>();

@@ -354,7 +354,6 @@ export function Panels() {
                   </a>
                   {link('#/reading/siddur/shacharit', num('ש', true), t('reading.shacharit'))}
                   {link('#/reading/siddur/hallel', num('ה', true), t('reading.hallel'))}
-                  {link('#/reading/siddur/torah', num('ת', true), t('reading.torah'))}
                   {link('#/reading/siddur/chanukah', num('נ', true), t('reading.chanukah'))}
                   {link('#/reading/siddur/mincha', num('מ', true), t('reading.mincha'))}
                   {link('#/reading/siddur/maariv', num('ע', true), t('reading.maariv'))}
