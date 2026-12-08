@@ -5151,17 +5151,16 @@ html[dir=rtl] .sd-today{border-radius:10px 0 0 10px}
 .my-stats .my-today b{white-space:nowrap}
 .ac-meta .my-today-min{white-space:nowrap;font-weight:600}
 
-/* ===== Сидур: образец нового оформления (только ?sdstyle=classic|minimal|premium; владелец выбирает, 08.12.2026) =====
-   Данные не меняются: только вид. Иерархия — иврит главный, перевод/транслит под ним мельче и мягче; строки — по краю, без растяжки. */
-.sd-v-classic{--sd-page:#f4ead3;--sd-card:#fbf4e1;--sd-edge:#e0cfa6;--sd-ink:#3a2716;--sd-soft:#7a6146;--sd-accent:#93702f;--sd-hl:rgba(196,152,62,.22);--sd-rule:#dccaa0;--sd-bar:#fbf4e1;--sd-he:"Frank Ruhl Libre",serif}
-.sd-v-minimal{--sd-page:#faf8f4;--sd-card:transparent;--sd-edge:transparent;--sd-ink:#2a2119;--sd-soft:#847464;--sd-accent:#8a7250;--sd-hl:rgba(138,114,80,.14);--sd-rule:#e6dfd2;--sd-bar:#ffffff;--sd-he:"Noto Serif Hebrew",serif}
-.sd-v-premium{--sd-page:#efe4cc;--sd-card:#fffaf0;--sd-edge:#c9a85a;--sd-ink:#2d1d10;--sd-soft:#6d5841;--sd-accent:#a37e2c;--sd-hl:rgba(180,140,52,.2);--sd-rule:#e2cf9e;--sd-bar:#fffaf0;--sd-he:"Frank Ruhl Libre",serif}
+/* ===== Сидур: оформление «премиальный» (владелец выбрал из трёх образцов «והוא רחום», 08.12.2026) =====
+   Данные не меняются: только вид. Иерархия — иврит главный, перевод/транслит под ним мельче и мягче; строки — по краю, без растяжки;
+   под словом — лёгкий градиент, связывающий оригинал и перевод. Цвета «премиального» — только при фоне «Как на сайте» и светлой теме;
+   другой фон «Настроек чтения» или тёмная тема — те же размеры и порядок в своих цветах. */
+.sd-v{--sd-card:var(--surface);--sd-edge:var(--gold-line,var(--line));--sd-ink:var(--ink);--sd-soft:var(--muted);--sd-accent:var(--gold-deep);--sd-hl:color-mix(in srgb,var(--gold) 30%,transparent);--sd-rule:var(--line);--sd-bar:var(--surface);--sd-he:"Frank Ruhl Libre",serif;--sd-grad:color-mix(in srgb,var(--gold) 7%,transparent);--sd-inner:var(--line-soft)}
+html:not([data-rbg]):not([data-theme="dark"]) .sd-v-premium{--sd-card:#fffaf0;--sd-edge:#c9a85a;--sd-ink:#2d1d10;--sd-soft:#6d5841;--sd-accent:#a37e2c;--sd-hl:rgba(180,140,52,.26);--sd-rule:#e2cf9e;--sd-bar:#fffaf0;--sd-grad:rgba(201,168,90,.11);--sd-inner:#e7d6a8}
 @media screen{
-html:has(.sd-v) body{background:var(--sd-page-b,#f4ead3)}
-html:has(.sd-v-classic){--sd-page-b:#f4ead3}html:has(.sd-v-minimal){--sd-page-b:#faf8f4}html:has(.sd-v-premium){--sd-page-b:#efe4cc}
+html:not([data-rbg]):not([data-theme="dark"]):has(.sd-v-premium) body{background:#efe4cc}
 .sd-v .shacharit-section{background:var(--sd-card);border-color:var(--sd-edge);color:var(--sd-ink)}
-.sd-v-minimal .shacharit-section{border:0;padding-inline:4px}
-.sd-v-premium .shacharit-section{border:1px solid var(--sd-edge);box-shadow:inset 0 0 0 4px var(--sd-card),inset 0 0 0 5px #e7d6a8}
+.sd-v-premium .shacharit-section{border:1px solid var(--sd-edge);box-shadow:inset 0 0 0 4px var(--sd-card),inset 0 0 0 5px var(--sd-inner)}
 .sd-v .shacharit-section h2{border-bottom-color:var(--sd-rule);color:var(--sd-ink)}
 .sd-v .shacharit-h .he,.sd-v .shacharit-h [lang="he"]{color:var(--sd-accent)}
 .sd-v-premium .shacharit-section h2{font-family:"Cormorant Garamond",serif;font-weight:700;letter-spacing:.02em}
@@ -5175,13 +5174,12 @@ html:has(.sd-v-classic){--sd-page-b:#f4ead3}html:has(.sd-v-minimal){--sd-page-b:
 .sd-v .shacharit-word,.sd-v .shacharit-pair{margin:0 .2em 10px;padding:3px 4px 4px;border-radius:8px}
 .sd-v .shacharit-pair>.shacharit-pair-words>.shacharit-word{margin:0;padding:0}
 /* иврит — первым и главным */
-.sd-v .shacharit-word-he{order:-1;font-family:var(--sd-he);color:var(--sd-ink);font-size:1.08em;line-height:1.6;font-weight:400}
+.sd-v .shacharit-word-he{order:-1;font-family:var(--sd-he);color:var(--sd-ink);font-size:1.2em;line-height:1.6;font-weight:400}
 .sd-v.shacharit-hebig .shacharit-word-he{font-size:1.42em}
-.sd-v-minimal.shacharit-hebig .shacharit-word-he{font-size:1.32em}
 .sd-v-premium.shacharit-hebig .shacharit-word-he{font-size:1.48em;font-weight:500}
 .sd-v .shacharit-pair-words{order:-1;gap:.35em}
 /* перевод и транслит — без засечек, мягче, под словом; длинное немецкое — в две строки, а не шире колонки */
-.sd-v .shacharit-word-tr,.sd-v .shacharit-word-gl{font-family:var(--f-body);font-style:normal;color:var(--sd-soft);font-weight:500;font-size:.92em;line-height:1.25;text-align:center}
+.sd-v .shacharit-word-tr,.sd-v .shacharit-word-gl{font-family:var(--f-body);font-style:normal;color:var(--sd-soft);font-weight:500;font-size:.86em;line-height:1.25;text-align:center}
 .sd-v.shacharit-hebig .shacharit-word-tr,.sd-v.shacharit-hebig .shacharit-word-gl{font-size:.7em}
 .sd-v .shacharit-word-tr[lang],.sd-v .shacharit-word-gl,.sd-v .shacharit-pair-gl{max-width:9.5em;white-space:normal;overflow-wrap:break-word;hyphens:manual;text-wrap:balance;text-align:center;text-align-last:center}
 .sd-v .shacharit-pair>.shacharit-pair-gl{border:0!important;padding:1px 2px 0}
@@ -5189,6 +5187,9 @@ html:has(.sd-v-classic){--sd-page-b:#f4ead3}html:has(.sd-v-minimal){--sd-page-b:
 .sd-v .shacharit-word.sd-big .shacharit-word-tr::first-letter{font-size:1em;font-weight:inherit}
 .sd-v .shacharit-word.sd-big .shacharit-word-he::first-letter{color:var(--sd-accent);font-size:1.3em;line-height:.4}
 .sd-v-premium .shacharit-word.sd-big .shacharit-word-he::first-letter{font-size:1.5em;font-weight:700}
+/* градиент под словом: сверху (иврит) — прозрачно, к переводу / транслиту — тёплое золото; оригинал и перевод читаются одной парой */
+.sd-v .shacharit-duo .shacharit-word,.sd-v .shacharit-duo .shacharit-pair{background:linear-gradient(180deg,transparent 0,transparent 45%,var(--sd-grad) 100%)}
+.sd-v .shacharit-duo .shacharit-pair .shacharit-word{background:none}
 /* подсветка — мягкий фон под словом, огласовки не закрывает */
 .sd-v .rd-w.rd-on,.sd-v .shacharit-pair.rd-on{background:var(--sd-hl);box-shadow:none;color:inherit}
 .sd-v .shacharit-word.rd-on .shacharit-word-he{color:var(--sd-ink)}
@@ -5208,7 +5209,7 @@ html[dir=rtl] .sd-today-c summary{padding:9px 12px 9px 40px}
 .sd-v .rd-audio-float{left:0;right:0;bottom:0;transform:none;justify-content:center;gap:10px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));border:0;border-top:1px solid var(--sd-rule);border-radius:16px 16px 0 0;background:var(--sd-bar);box-shadow:0 -6px 18px -10px rgba(60,40,20,.35)}
 html.tabbed .sd-v .rd-audio-float{bottom:calc(61px + env(safe-area-inset-bottom,0px));padding-bottom:8px}
 .sd-v .rd-audio-float button{min-height:46px;min-width:46px}
-.sd-v .rd-audio-float .btn:not(.ghost){min-width:64px;background:var(--sd-ink);border-color:var(--sd-ink);color:#fbf4e1}
+.sd-v .rd-audio-float .btn:not(.ghost){min-width:64px;background:var(--sd-ink);border-color:var(--sd-ink);color:var(--sd-card)}
 .sd-v .rd-audio-float .btn.ghost,.sd-v .rd-audio-float .sd-rate-button{background:transparent;border:1px solid var(--sd-rule);color:var(--sd-ink)}
 .sd-v .rd-audio-float .rd-stop-sq{background:var(--sd-soft)}
 .sd-player-fold{border:0;background:none;color:var(--sd-soft);font-size:26px;line-height:1;cursor:pointer;border-radius:50%}
@@ -5220,7 +5221,12 @@ html.tabbed .sd-v .rd-audio-float.sd-player-min{bottom:calc(72px + env(safe-area
 html.tabbed .sd-v.wrap.rd:has(.rd-audio-float){padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 @media (max-width:640px){
   .sd-v .shacharit-section{padding:16px 14px}
-  .sd-v-minimal .shacharit-section{padding:12px 6px}
-  .sd-v .shacharit-word,.sd-v .shacharit-pair{margin:0 .14em 12px}
+    .sd-v .shacharit-word,.sd-v .shacharit-pair{margin:0 .14em 12px}
 }
+}
+@media screen{
+/* транслит и перевод вместе: транслит — ближе к ивриту (темнее), перевод — третьей строкой, мельче и мягче */
+.sd-v .shacharit-word:has(>.shacharit-word-gl)>.shacharit-word-tr:not([lang]){color:color-mix(in srgb,var(--sd-ink) 78%,var(--sd-soft))}
+.sd-v .shacharit-word>.shacharit-word-gl{font-size:.76em;margin-top:1px}
+.sd-v.shacharit-hebig .shacharit-word>.shacharit-word-gl{font-size:.64em}
 }
