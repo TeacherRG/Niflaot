@@ -30,7 +30,8 @@ export type Fact =
       rest: string[];
       v: number;
       /** «с колелем»: the letters of `q` give v − 1, the word itself counts as one more (e.g. ויגש אליו יהודה = 396 + 1) */
-      kolel?: boolean;
+      /** added to the letters «с колелем»: 1 — the word itself, more — the number of words («וירא אליו» + 2) */
+      kolel?: number;
     } & Place)
   | ({
       kind: 'lt';
@@ -64,7 +65,7 @@ export function answerParts(rest: string[], v: number): string[] {
 
 /** A riddle equation as a fact, or null when it is not a plain checked equality of gematria. `plus1` — the equation
  * counts «с колелем»: a part «396 + 1» (the Hebrew of 396 is in another equation of the same riddle). */
-export function parseEquation(e: string): { q: string; rest: string[]; v: number; plus1?: number } | null {
+export function parseEquation(e: string): { q: string; rest: string[]; v: number; plus1?: number; add?: number } | null {
   const parts = e.split(' = ').map((p) => p.trim());
   if (parts.length < 2) return null;
   const vals = parts.map(partValue);
@@ -73,18 +74,20 @@ export function parseEquation(e: string): { q: string; rest: string[]; v: number
   if (vals.some((x) => x!.v !== v)) return null;
   const qi = vals.findIndex((x) => x!.heb);
   if (qi < 0) return null;
-  const k = parts.find((p) => /^\d+ \+ 1$/.test(p));
-  return { q: parts[qi], rest: answerParts([...parts.slice(0, qi), ...parts.slice(qi + 1)], v), v, ...(k ? { plus1: v - 1 } : {}) };
+  // «264 + 2 = 266»: with the number of words (Vayera 18:1); more than the words of the phrase is no kolel
+  const k = parts.map((p) => /^(\d+) \+ ([1-4])$/.exec(p)).find(Boolean);
+  return { q: parts[qi], rest: answerParts([...parts.slice(0, qi), ...parts.slice(qi + 1)], v), v, ...(k ? { plus1: Number(k[1]), add: Number(k[2]) } : {}) };
 }
 
 /** The Hebrew side of a fact as it is counted: «ויגש אליו יהודה + 1» when it goes «с колелем». */
-export const factQ = (f: Extract<Fact, { kind: 'eq' }>) => (f.kolel ? `${f.q} + 1` : f.q);
+export const factQ = (f: Extract<Fact, { kind: 'eq' }>) => (f.kolel ? `${f.q} + ${f.kolel}` : f.q);
 
 /** One side of an equality on the card: the Hebrew, the sum of its letters, «+ 1» and whether these are words of the Torah. */
 export interface Side {
   he: string;
   sum: number;
-  kolel: boolean;
+  /** «+ N» added to the sum of letters (0 — none) */
+  kolel: number;
   torah: boolean;
 }
 
@@ -98,7 +101,7 @@ export function sidesOf(f: Extract<Fact, { kind: 'eq' }>): Side[] {
   const sides = he.map((h, i) => ({
     he: h,
     sum: h.split(' + ').reduce((a, w) => a + gematria(w), 0),
-    kolel: i === 0 && !!f.kolel,
+    kolel: i === 0 ? (f.kolel ?? 0) : 0,
     torah: !h.includes(' + ') && torah.some((t) => inVerse(h, t)),
   }));
   return [...sides.filter((x) => x.torah), ...sides.filter((x) => !x.torah)];
@@ -184,21 +187,21 @@ export function collectFacts(lessons: Lesson[]): Fact[] {
       for (const x of it.letters ?? []) addLt(x.from, x.take, x.word, { mi });
     });
     l.riddles.forEach((r, ri) => {
-      const plus1: [string, number][] = [];
+      const plus1: [string, number, number][] = [];
       for (const e of r.equations) {
         const f = parseEquation(e);
         if (f) addEq(f.q, f.rest, f.v, { ri });
-        if (f?.plus1) plus1.push([f.q, f.plus1]);
+        if (f?.plus1) plus1.push([f.q, f.plus1, f.add ?? 1]);
       }
       // «396 + 1 = 397 = זהו להלחם עם יוסף»: the words of 396 (another equation of the riddle) and these are one fact — the
       // two sides of what the commentary says, «с колелем» (a card with one side only was unclear; owner, 08.12.2026)
-      for (const [q, base] of plus1) {
+      for (const [q, base, add] of plus1) {
         const b = out.findIndex((x, i) => i >= first && x.kind === 'eq' && x.ri === ri && x.q === q);
         const a = out.findIndex((x, i) => i >= first && x.kind === 'eq' && x.ri === ri && x.v === base && !x.kolel);
         if (a < 0 || b < 0) continue;
         const fa = out[a] as Extract<Fact, { kind: 'eq' }>;
         const fb = out[b] as Extract<Fact, { kind: 'eq' }>;
-        fa.kolel = true;
+        fa.kolel = add;
         fa.v = fb.v;
         fa.rest = [String(fb.v), ...fa.rest.filter((p) => !NUMS.test(p)), fb.q, ...fb.rest.filter((p) => !NUMS.test(p))];
         out.splice(b, 1);
@@ -254,24 +257,43 @@ function afterColon(s: string): string | undefined {
 
 const cap = (s?: string) => s && s[0].toLocaleUpperCase() + s.slice(1);
 
+const byLesson = new WeakMap<Lesson, Fact[]>();
+function factsOf(l: Lesson): Fact[] {
+  let v = byLesson.get(l);
+  if (!v) byLesson.set(l, (v = collectFacts([l])));
+  return v;
+}
+
 export function factMeaning(f: Fact, text: LessonText): Meaning {
   const memo = f.mi !== undefined ? text.memo?.items[f.mi] : undefined;
   if (memo) return { title: memo.title, text: memo.explain, moral: memo.moral };
   if (f.ri === undefined) return {};
   const r = text.riddles[f.ri];
   if (!r) return {};
+  const wordsOf = (x: Fact) => (x.kind === 'eq' ? [x.q, ...x.rest] : [x.from]).filter((p) => !NUMS.test(p)).flatMap((p) => p.split(/[\s+]+/)).filter(Boolean).map(plainWord);
   const he = f.kind === 'eq' ? f.q : f.from;
   const words = he.split(/[\s+]+/).filter(Boolean).map(plainWord);
+  const norm = (s: string) => ` ${strip(s).split(/[\s,.:;—–«»„“”()\-]+/).map(plainWord).join(' ')} `;
   const has = (s: string) => {
-    const w = ` ${strip(s).split(/[\s,.:;—–«»„“”()\-]+/).map(plainWord).join(' ')} `;
+    const w = norm(s);
     return words.every((x) => w.includes(` ${x} `));
   };
+  // the other comments of this lesson: a riddle often gathers several (איש תם → שם and תם = 440 in one section);
+  // the riddle's title and a section «Пояснение» that also works another one out would mix two comments in one card
+  const mine = new Set(wordsOf(f));
+  const others = factsOf(f.lesson).filter((x) => x.id !== f.id && wordsOf(x).some((w) => !mine.has(w)));
+  const foreign = (s: string) => {
+    const w = norm(s);
+    return others.some((x) => wordsOf(x).filter((y) => !mine.has(y)).every((y) => w.includes(` ${y} `)));
+  };
+  const shared = others.some((x) => x.ri === f.ri && x.mi === undefined);
   // the riddle's takeaway about these words: «ויהיו = 37 = 127 − 90: главные годы Сары — с рождения Ицхака»
   let best: string | undefined;
   let score = 0;
   for (const tk of r.takeaways ?? []) {
     const said = afterColon(tk);
-    if (!said || !has(tk)) continue;
+    // «Первые буквы … — נאה; משם = 380 = משלי»: after «;» stands another comment, not what these words mean
+    if (!said || !has(tk) || (said.includes('=') && !has(said))) continue;
     const sc = 1 + (f.kind === 'eq' && tk.includes(String(f.v)) ? 1 : 0) + (f.kind === 'lt' && plainWord(tk).includes(plainWord(f.word)) ? 1 : 0);
     if (sc > score) [best, score] = [said, sc];
   }
@@ -282,7 +304,11 @@ export function factMeaning(f: Fact, text: LessonText): Meaning {
   for (const x of r.lessons) {
     if (!has(x.b)) continue;
     const ps: string[] = x.b.match(/<p[\s>][\s\S]*?<\/p>/g) ?? [];
-    const k = ps.findIndex((p, j) => EXPL.test(p) && (!best || (j > 0 && has(ps[j - 1]))));
+    // the section explains another comment too — its «Пояснение» may be about that one
+    if (ps.some((p) => !EXPL.test(p) && foreign(p))) continue;
+    // the «Пояснение» after the paragraph with these words, not an earlier one about another comment of the section
+    const at = ps.findIndex((p) => has(p));
+    const k = ps.findIndex((p, j) => EXPL.test(p) && j >= at && (!best || (j > 0 && has(ps[j - 1]))));
     if (k >= 0) {
       m = ps[k].match(EXPL);
       break;
@@ -290,6 +316,58 @@ export function factMeaning(f: Fact, text: LessonText): Meaning {
   }
   const expl = m ? strip(m[2]) : undefined;
   const label = m?.[1]?.trim();
-  if (!best) return { title: r.title, text: expl };
-  return { title: r.title, text: cap(best), moral: expl, moralLabel: expl ? label : undefined };
+  const title = shared ? undefined : r.title;
+  if (!best) return { title, text: expl };
+  return { title, text: cap(best), moral: expl, moralLabel: expl ? label : undefined };
+}
+
+/**
+ * The meaning without its opening sentences that only repeat the calculation («Слово ויתנכר = 686, и … = 686.»,
+ * «Последние буквы слов … — ש, ו, ה — складываются в שוה») — the card shows it above in two lines, Hebrew = Hebrew and
+ * translation = translation, and Hebrew inside a Russian sentence was unclear (owner, 08.12.2026). Only from the start,
+ * only sentences that begin like a calculation, and not when the next sentence leans on them («Переставьте — …»).
+ */
+export function withoutCalc(s?: string): string | undefined {
+  if (!s) return s;
+  const parts = s.split(/(?<=[.!?])\s+/);
+  const calc = (x: string) =>
+    /^(?:Слово|Возьмите|Первые|Последние|The word|The words|Take|The first|The last|Das Wort|Die Wörter|Nimm|Die ersten|Die letzten|Die Endbuchstaben|Die Anfangsbuchstaben|[\u05D0-\u05EA])/.test(x) &&
+    (/=\s*\d/.test(x) || /[\u05D0-\u05EA][\u0591-\u05C7]*\s*,\s*[\u05D0-\u05EA][\u0591-\u05C7]*\s*[,—:.]/.test(x));
+  let i = 0;
+  while (i < parts.length && calc(parts[i])) i++;
+  if (!i || i === parts.length) return s;
+  if (/^(?:Переставьте|Переставим|А |И |То есть|Это |Rearrange|Swap|And |That |This |So |Stell|Vertausch|Und |Also )/.test(parts[i])) return s;
+  // «Слово דודאים = 65, и כאדם = 65: корень мандрагоры похож на фигурку человека.» — what stands after «:» is the meaning
+  const told = parts
+    .slice(0, i)
+    .map((x) => /:\s+(.+)$/.exec(x)?.[1])
+    .filter((x): x is string => !!x && !/=\s*\d/.test(x) && !/[\u05D0-\u05EA]/.test(x))
+    .map((x) => x[0].toLocaleUpperCase() + x.slice(1));
+  return [...told, ...parts.slice(i)].join(' ');
+}
+
+/**
+ * What the number of a one-sided card means («תם = 440» alone said nothing — owner, 08.12.2026): from the riddle's
+ * takeaway about these words, from the number on, without Hebrew — «440 = 480 − 40: столько лет прошло от входа в Землю
+ * Израиля до постройки Храма…». Undefined when the card has two sides or no such takeaway.
+ */
+export function numberMeaning(f: Fact, text: LessonText): string | undefined {
+  if (f.kind !== 'eq' || sidesOf(f).length > 1 || f.ri === undefined) return undefined;
+  const r = text.riddles[f.ri];
+  const words = f.q.split(/[\s+]+/).filter(Boolean).map(plainWord);
+  const num = new RegExp(`(?<![\\d])${f.v}(?![\\d])`);
+  for (const tk of r?.takeaways ?? []) {
+    const plain = ` ${strip(tk).split(/[\s,.:;—–«»„“”()\-]+/).map(plainWord).join(' ')} `;
+    if (!words.every((w) => plain.includes(` ${w} `))) continue;
+    const at = tk.search(num);
+    if (at < 0) continue;
+    let rest = strip(tk.slice(at));
+    if (/[\u05D0-\u05EA]/.test(rest) || rest.startsWith(`${f.v})`)) {
+      const said = afterColon(tk);
+      if (!said || /[\u05D0-\u05EA]/.test(said)) continue;
+      rest = `${f.v}: ${said}`;
+    }
+    return rest;
+  }
+  return undefined;
 }

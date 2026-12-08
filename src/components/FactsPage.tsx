@@ -4,27 +4,34 @@ import { renderFactCard, shareOrSave, type FactAnswerPart } from '../core/shareC
 import { useI18n } from '../i18n';
 import { LESSONS, lessonsByNearness } from '../lessons';
 import { TEACHERS, teacherOf } from '../lessons/teachers';
-import { collectFacts, factMeaning, sidesOf, type Fact, type Side } from '../core/facts';
+import { collectFacts, factMeaning, numberMeaning, sidesOf, withoutCalc, type Fact, type Side } from '../core/facts';
 import { VALUES } from '../core/gematria';
 import { HebrewRuns } from './Hebrew';
 import { displayNames } from '../core/names';
+import { voc, vocText } from '../core/factNikud';
 import { TopBar } from './TopBar';
 import { Colophon } from './Colophon';
 import { DailyCard } from './DailyCard';
 import { CardFeed } from './CardFeed';
 
-/** Hebrew words in large type with their translations under them (each term of a sum separately); `mark` — the letters
- * a hint takes (the first or the last of every word) are lit. */
+/** A word with vowels split into letters, each with its vowel marks. */
+const clusters = (w: string) => w.match(/[^\u0591-\u05C7][\u0591-\u05C7]*/g) ?? [];
+
+/** Hebrew words in large type, with vowels, and their translations under them (each term of a sum separately); `mark` —
+ * the letters a hint takes (the first or the last of every word) are lit. */
 function Words({ he, gloss, mark }: { he: string; gloss: Record<string, string>; mark?: 'first' | 'last' }) {
   const terms = he.split(' + ');
   const lit = (w: string) => {
-    if (!mark) return displayNames(w);
-    return w.split(' ').map((x, i) => {
-      const k = mark === 'first' ? 0 : x.length - 1;
+    const v = voc(w);
+    if (!mark) return v;
+    const plain = w.split(' ');
+    return v.split(' ').map((x, i) => {
+      const cs = clusters(x);
+      const k = mark === 'first' ? 0 : cs.length - 1;
       return (
         <Fragment key={i}>
           {i > 0 && ' '}
-          {displayNames(x) !== x ? displayNames(x) : <>{x.slice(0, k)}<mark>{x[k]}</mark>{x.slice(k + 1)}</>}
+          {plain[i] && displayNames(plain[i]) !== plain[i] ? x : <>{cs.slice(0, k).join('')}<mark>{cs[k]}</mark>{cs.slice(k + 1).join('')}</>}
         </Fragment>
       );
     });
@@ -38,12 +45,95 @@ function Words({ he, gloss, mark }: { he: string; gloss: Record<string, string>;
             <span className="he" lang="he">
               {lit(w)}
             </span>
-            {gloss[w] && <small>{quoted(gloss[w])}</small>}
+            {gloss[w] && <small>{quoted(shortGloss(gloss[w]))}</small>}
           </span>
         </span>
       ))}
     </span>
   );
+}
+
+/**
+ * An equality as two equalities (owner, 08.12.2026: «ивритское равно ивритскому, русское — русскому»): the Hebrew sides,
+ * with vowels, in one line right to left; their translations in one line of the site's language; then the numbers.
+ * The Torah words are in the colour of «В Торе» in every line.
+ */
+function EqLines({ sides, gloss, v, labels, what }: { sides: Side[]; gloss: Record<string, string>; v: number; labels: string[]; what?: string }) {
+  const { t } = useI18n();
+  const tr = (h: string) =>
+    h
+      .split(' + ')
+      .map((w) => (gloss[w] ? quoted(shortGloss(gloss[w])) : ''))
+      .join(' + ');
+  return (
+    <div className="fact-ans fact-lines">
+      <p className="fact-legend">
+        {sides.map((x, k) => (
+          <span key={k} className={x.torah ? 'torah' : ''}>
+            {labels[k]}
+          </span>
+        ))}
+      </p>
+      <p className="fact-line fact-line-he he" lang="he" dir="rtl">
+        {sides.map((x, k) => (
+          <Fragment key={k}>
+            {k > 0 && <span className="fact-line-eq"> = </span>}
+            <span className={x.torah ? 'torah' : ''}>
+              {x.he
+                .split(' + ')
+                .map(voc)
+                .join(' + ')}
+            </span>
+          </Fragment>
+        ))}
+      </p>
+      <p className="fact-line fact-line-tr">
+        {sides.map((x, k) => (
+          <Fragment key={k}>
+            {k > 0 && <span className="fact-line-eq"> = </span>}
+            <span className={x.torah ? 'torah' : ''}>{tr(x.he)}</span>
+          </Fragment>
+        ))}
+      </p>
+      {/* the number once (owner, 08.12.2026: «130 = 130 не смотрится»); «с колелем» — how the Torah side reaches it */}
+      <p className="fact-line fact-line-n">
+        {sides
+          .filter((x) => x.kolel)
+          .map((x, k) => (
+            <span key={k} className="fact-line-k">
+              {x.sum} + {x.kolel}{' '}
+              <abbr className="fact-kolel" title={t(x.kolel > 1 ? 'facts.kolelWordsWhy' : 'facts.kolelWhy')}>
+                {t(x.kolel > 1 ? 'facts.kolelWords' : 'facts.kolel')}
+              </abbr>{' '}
+              ={' '}
+            </span>
+          ))}
+        <b>{v}</b>
+      </p>
+      {/* one side only: what the number itself means («440 = 480 − 40: столько лет прошло…») */}
+      {what && <p className="fact-line fact-line-what">{what}</p>}
+    </div>
+  );
+}
+
+/** The translation itself, without the note after «—» outside quotes: «Синай — гора, где была дана Тора» → «Синай»;
+ * «шаве» — «равный» → «равный» (the reading first, then the translation). */
+function shortGloss(g: string) {
+  const parts: string[] = [];
+  let depth = 0;
+  let from = 0;
+  for (let i = 0; i < g.length; i++) {
+    const c = g[i];
+    if ('«„“'.includes(c) && !(c === '“' && depth)) depth++;
+    else if ('»”'.includes(c) || (c === '“' && depth)) depth = Math.max(0, depth - 1);
+    else if (!depth && g.startsWith(' — ', i)) {
+      parts.push(g.slice(from, i));
+      from = i + 3;
+    }
+  }
+  parts.push(g.slice(from));
+  const q = (x: string) => /^[«„“"].*[»”“"]$/.test(x.trim());
+  return parts.length > 1 && q(parts[0]) && q(parts[1]) ? parts[1] : parts[0];
 }
 
 /** A translation in «…» — once: some glossary entries already carry their own quotes. */
@@ -52,28 +142,6 @@ const quoted = (s: string) => `«${s.replace(/^[«"“„]+|[»"”“]+$/g, '')
 /** One side of an equality: who says it («В Торе» / «Бааль ґа-Турим объясняет»), the Hebrew with its own translation right
  * under it, and the number of exactly these words — every box reads by itself (owner, 08.12.2026: a Hebrew phrase, «=», and
  * a translation of something else was unclear). */
-function SideBox({ x, label, gloss, v }: { x: Side; label: string; gloss: Record<string, string>; v: number }) {
-  const { t } = useI18n();
-  return (
-    <div className={`fact-side${x.torah ? ' torah' : ''}`}>
-      <span className="fact-side-l">{label}</span>
-      <Words he={x.he} gloss={gloss} />
-      <span className="fact-side-n">
-        {x.kolel && (
-          <>
-            <span className="num">{x.sum} + 1</span>{' '}
-            <abbr className="fact-kolel" title={t('facts.kolelWhy')}>
-              {t('facts.kolel')}
-            </abbr>{' '}
-            ={' '}
-          </>
-        )}
-        <b className="num">{v}</b>
-      </span>
-    </div>
-  );
-}
-
 /** «Как посчитать?»: every word letter by letter — the value of each letter and the sum; a Name of G-d only by its total. */
 function Count({ sides, v }: { sides: Side[]; v: number }) {
   const { t } = useI18n();
@@ -83,13 +151,15 @@ function Count({ sides, v }: { sides: Side[]; v: number }) {
       <p className="fact-count-how">{t('facts.countHow')}</p>
       {sides.map((x, i) => {
         const words = x.he.split(/ \+ | /).filter(Boolean);
+        const vw = x.he.split(' + ').map(voc).join(' ').split(' ');
+        const shown = (w: string, k: number) => (vw.length === words.length ? vw[k] : displayNames(w));
         const sums = words.map((w) => [...w].reduce((a, c) => a + (VALUES[c] ?? 0), 0));
         return (
           <div key={i} className="fact-count-side">
             {words.map((w, k) => (
               <p key={k} className="fact-count-w">
                 <span className="he" lang="he">
-                  {displayNames(w)}
+                  {shown(w, k)}
                 </span>{' '}
                 ={' '}
                 {displayNames(w) === w
@@ -114,7 +184,7 @@ function Count({ sides, v }: { sides: Side[]; v: number }) {
             {(words.length > 1 || x.kolel) && (
               <p className="fact-count-sum">
                 {words.length > 1 ? `${sums.join(' + ')} = ${x.sum}` : x.sum}
-                {x.kolel ? ` + 1 (${t('facts.kolel')}) = ${v}` : ''}
+                {x.kolel ? ` + ${x.kolel} (${t(x.kolel > 1 ? 'facts.kolelWords' : 'facts.kolel')}) = ${v}` : ''}
               </p>
             )}
           </div>
@@ -133,6 +203,13 @@ function FactCard({ f, here }: { f: Fact; here?: boolean }) {
   // what the answer means — not just the number: the pair's explanation and «Чему это учит?» (owner, 01.11.2026)
   const meaning = factMeaning(f, text);
   const sides = f.kind === 'eq' ? sidesOf(f) : undefined;
+  // the number stands just above — the line starts with what follows it: «480 − 40: столько лет…»
+  const what = numberMeaning(f, text)
+    ?.replace(new RegExp(`^${f.kind === 'eq' ? f.v : ''}\\s*(?:=|:|—)\\s*`), '')
+    .replace(/^./, (c) => c.toLocaleUpperCase());
+  const low = (x: string) => x.toLocaleLowerCase().replace(/[.!\s]+$/, '');
+  // the number's meaning already says this sentence
+  if (what && meaning.text && low(what).includes(low(meaning.text))) meaning.text = undefined;
   const why = f.ri !== undefined ? `${base}/read/${f.ri + 1}` : f.mi !== undefined ? `${base}/memo/${f.mi + 1}` : base;
 
   /** «Поделиться загадкой»: the riddle and its answer as a picture signed with the site; why it is so — behind the link. */
@@ -152,21 +229,21 @@ function FactCard({ f, here }: { f: Fact; here?: boolean }) {
               (x, k): FactAnswerPart => ({
                 op: k ? '=' : undefined,
                 label: x.torah ? t('facts.inTorah') : t('facts.explains', { who: t(`teacher.${who}.short`) }),
-                he: displayNames(x.he),
+                he: x.he.split(' + ').map(voc).join(' + '),
                 gloss: gloss(x.he),
-                num: x.kolel ? `${x.sum} + 1 (${t('facts.kolel')}) = ${f.v}` : String(f.v),
+                num: x.kolel ? `${x.sum} + ${x.kolel} (${t(x.kolel > 1 ? 'facts.kolelWords' : 'facts.kolel')}) = ${f.v}` : String(f.v),
               }),
             )
           : [
-              { label: t('facts.inTorah'), he: displayNames(f.from), gloss: gloss(f.from) },
-              { op: '↓', label: t(`facts.from.${f.take}`), he: displayNames(f.word), gloss: gloss(f.word) },
+              { label: t('facts.inTorah'), he: voc(f.from), gloss: gloss(f.from) },
+              { op: '↓', label: t(`facts.from.${f.take}`), he: voc(f.word), gloss: gloss(f.word) },
             ];
       // plain text; each run of Hebrew words isolated right-to-left (U+2067…U+2069), as <HebrewRuns> on the screen —
       // else the canvas reorders «ם, ש, ה — משה» together with the punctuation around it
       const plain = (h?: string) =>
         h &&
         displayNames(h.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()).replace(
-          /[א-ת][א-ת׳״־]*(?:\s[א-ת][א-ת׳״־]*)*/g,
+          /[א-ת][א-ת\u0591-\u05C7׳״־]*(?:\s[א-ת][א-ת\u0591-\u05C7׳״־]*)*/g,
           (m) => `\u2067${m}\u2069`,
         );
       const moralLabel = meaning.moral ? (meaning.moralLabel ?? t('memo.learn')) : undefined;
@@ -176,17 +253,17 @@ function FactCard({ f, here }: { f: Fact; here?: boolean }) {
         source: text.title.includes(t(`teacher.${who}.short`)) ? text.title : `${t(`teacher.${who}.short`)} · ${text.title}`,
         answer,
         title: meaning.title,
-        text: plain(meaning.text),
+        text: plain(meaning.text && vocText(withoutCalc(meaning.text)!)),
         moralLabel,
-        moral: plain(meaning.moral),
+        moral: plain(meaning.moral && vocText(meaning.moral)),
         why: t('facts.cardLesson'),
         site: SITE_HOST,
         tagline: t('facts.cardTagline'),
       });
       const said =
         f.kind === 'eq'
-          ? `${sides!.map((x) => displayNames(x.he) + (x.kolel ? ' + 1' : '')).join(' = ')} = ${f.v}`
-          : `${t(`facts.from.${f.take}`)} ${displayNames(f.from)} → ${displayNames(f.word)}`;
+          ? `${sides!.map((x) => x.he.split(' + ').map(voc).join(' + ') + (x.kolel ? ` + ${x.kolel}` : '')).join(' = ')} = ${f.v}`
+          : `${t(`facts.from.${f.take}`)} ${voc(f.from)} → ${voc(f.word)}`;
       const res = await shareOrSave(
         blob,
         `niflaot-${f.id}.png`,
@@ -203,21 +280,16 @@ function FactCard({ f, here }: { f: Fact; here?: boolean }) {
 
   return (
     <article className={`fact t-${TEACHERS[who].color}${here ? ' here' : ''}`} id={f.id}>
-      {/* the answer at once — a question card was unclear and dull (owner, 02.11.2026); since 08.12.2026 — two boxes, each
-          with its own translation and number, «=» between them, and «Как посчитать?» letter by letter */}
+      {/* the answer at once — a question card was unclear and dull (owner, 02.11.2026); since 08.12.2026 — the Hebrew equality
+          with vowels, under it the same equality in the site's language, then the numbers; «Как посчитать?» letter by letter */}
       {f.kind === 'eq' ? (
-        <div className="fact-ans fact-sides">
-          {sides!.map((x, k) => (
-            <Fragment key={k}>
-              {k > 0 && (
-                <span className="fact-eq" aria-label={t('facts.equal')}>
-                  =
-                </span>
-              )}
-              <SideBox x={x} gloss={text.glossary} v={f.v} label={x.torah ? t('facts.inTorah') : t('facts.explains', { who: t(`teacher.${who}.short`) })} />
-            </Fragment>
-          ))}
-        </div>
+        <EqLines
+          sides={sides!}
+          gloss={text.glossary}
+          v={f.v}
+          labels={sides!.map((x) => (x.torah ? t('facts.inTorah') : t('facts.explains', { who: t(`teacher.${who}.short`) })))}
+          what={what}
+        />
       ) : (
         <div className="fact-ans fact-sides">
           <div className="fact-side torah">
@@ -234,12 +306,12 @@ function FactCard({ f, here }: { f: Fact; here?: boolean }) {
       {meaning.title && <h3 className="fact-point">{meaning.title}</h3>}
       {meaning.text && (
         <p className="fact-mean">
-          <HebrewRuns text={meaning.text} />
+          <HebrewRuns text={vocText(withoutCalc(meaning.text)!)} />
         </p>
       )}
       {meaning.moral && (
         <p className="fact-moral">
-          <b>{meaning.moralLabel ?? t('memo.learn')}</b> <HebrewRuns text={meaning.moral} />
+          <b>{meaning.moralLabel ?? t('memo.learn')}</b> <HebrewRuns text={vocText(meaning.moral)} />
         </p>
       )}
       {sides && <Count sides={sides} v={f.kind === 'eq' ? f.v : 0} />}

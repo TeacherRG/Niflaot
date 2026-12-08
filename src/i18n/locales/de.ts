@@ -1098,6 +1098,8 @@ const de: Messages = {
   'facts.equal': "gleich",
   'facts.kolel': "Kolel",
   'facts.kolelWhy': "„Mit dem Kolel“: Zur Summe der Buchstaben kommt 1 dazu — für das Wort selbst",
+  'facts.kolelWords': "Zahl der Wörter",
+  'facts.kolelWordsWhy': "Zur Summe der Buchstaben kommt die Zahl der Wörter dazu",
   'facts.count': "Wie zählt man?",
   'facts.countHow': "Jeder hebräische Buchstabe hat eine Zahl: א = 1, ב = 2 … י = 10, כ = 20 … ק = 100 … ת = 400. Zähl die Buchstaben zusammen — das ist die Zahl des Wortes.",
   'facts.gemHow': "Gematria heißt Buchstaben zählen: Jeder hebräische Buchstabe hat eine Zahl (א = 1, ב = 2 … ת = 400). Haben die Worte der Tora und die Worte des Kommentators dieselbe Summe, sieht er eine Verbindung — und erklärt sie. Du musst kein Hebräisch können: Unter jedem Wort steht die Übersetzung.",

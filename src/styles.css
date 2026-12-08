@@ -1058,6 +1058,22 @@ p.calc .he{font-family:var(--f-he);font-size:1.2em;font-weight:700;color:var(--i
 .fact-side-n b.num{font-size:24px;color:var(--gold-deep);line-height:1.2;vertical-align:middle}
 .fact-kolel{text-decoration:underline dotted;cursor:help;font-size:12.5px}
 .fact-eq{align-self:center;display:grid;place-items:center;width:34px;height:34px;margin:-7px 0;position:relative;z-index:1;border-radius:50%;background:var(--gold);color:var(--on-gold);font:700 22px/1 var(--f-num)}
+.fact-lines{display:grid;gap:6px;justify-items:center;text-align:center;padding:14px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.fact-legend{margin:0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;font:700 11px/1.2 var(--f-body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.fact-legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:5px;vertical-align:1px;background:var(--gold)}
+.fact-legend span.torah::before{background:var(--tc)}
+.fact-line{margin:0;max-width:100%}
+.fact-line-he{font-family:var(--f-he);font-size:32px;font-weight:500;line-height:1.45;color:var(--gold-deep)}
+.fact-line-tr{font-family:var(--f-display);font-style:italic;font-weight:500;font-size:19px;line-height:1.3;color:var(--ink)}
+.fact-line .torah{color:var(--tc)}
+.fact-line-he .torah{color:var(--tc-deep,var(--tc))}
+.fact-line-eq{color:var(--gold);font-family:var(--f-num);font-weight:700;white-space:pre}
+.fact-line-he .fact-line-eq{font-size:26px}
+.fact-line-eq{font-family:var(--f-display);font-style:normal}
+.fact-line-n{font-family:var(--f-display);font-size:17px;font-weight:600;color:var(--muted);font-variant-numeric:lining-nums}
+.fact-line-n b{font-size:34px;font-weight:700;color:var(--gold-deep);line-height:1.1;vertical-align:middle}
+.fact-line-what{margin-top:4px;padding:8px 14px;border-radius:10px;background:var(--gold-soft);color:var(--ink);font-family:var(--f-display);font-size:18px;line-height:1.35;font-weight:600;font-variant-numeric:lining-nums;max-width:36ch}
+@media (max-width:420px){.fact-line-he{font-size:27px}.fact-line-tr{font-size:17px}}
 .fact-take{align-self:center;margin:4px 0;font-size:13px;font-weight:600;color:var(--tc)}
 .fact-side mark{background:none;color:var(--gold-deep);text-decoration:underline 2px;text-underline-offset:4px}
 .fact-count{border-top:1px solid var(--line-soft);padding-top:6px}
