@@ -27,6 +27,7 @@ import { headOf, notInTanakh, type Dict, type Example } from './words';
 import type { Lesson } from '../lessons/types';
 import { BOOKS } from './tanakhCycle';
 import { VALUES } from './gematria';
+import { WORD_GROUPS } from './wordGroups';
 import { ALEPH_BET, FINAL_FORMS, FINALS, LOOKALIKES, letterName, letterSound } from './letterNames';
 import { markStudied } from './habit';
 import { earn } from './coins';
@@ -262,16 +263,7 @@ export function tanakhUnits(dict: Dict, verse: (id: string) => Verse | undefined
  * «Слова по темам» (владелец, 01.12.2026: «смысловые группы слов — семья, Храм, время…»): те же слова Танаха, собранные по
  * смыслу; ключи — номера слов, поэтому прогресс общий с уровнями по частоте. Каждая тема — свой юнит (`stage` 100+: открыт сразу).
  */
-export const WORD_GROUPS: { id: string; ids: string[] }[] = [
-  { id: 'family', ids: ['1', '517', '1121', '1323', '251', '269', '802', '376', '1004', '4940', '2205', '5288', '3206', '1755', '2233'] },
-  { id: 'body', ids: ['7218', '5869', '3027', '6310', '3820', '6440', '7272', '241', '3956', '8193', '1320', '1818', '2220', '3225', '5315'] },
-  { id: 'time', ids: ['3117', '3915', '1242', '6153', '8141', '2320', '6256', '5769', '7676', '4150', '2282', '6258', '4279', '8543', '7223'] },
-  { id: 'temple', ids: ['4720', '1964', '4908', '4196', '3548', '7133', '5930', '2077', '4503', '6944', '727', '2691', '8081', '7004', '3871'] },
-  { id: 'nature', ids: ['776', '8064', '4325', '2022', '3220', '5104', '7704', '6086', '68', '8121', '3394', '3556', '784', '7307', '4057'] },
-  { id: 'animals', ids: ['6629', '1241', '7794', '352', '3532', '5795', '2543', '1581', '5483', '738', '3611', '5775', '1709', '5175', '3123'] },
-  { id: 'kingdom', ids: ['4428', '8269', '5650', '5892', '5971', '1471', '7626', '4421', '2719', '3678', '4467', '8179', '2346', '341', '7393'] },
-  { id: 'numbers', ids: ['259', '8147', '7969', '702', '2568', '8337', '7651', '8083', '8672', '6235', '3967', '505'] },
-];
+export { WORD_GROUPS };
 /** the topic units: the words of a topic in the order above; the wrong options — the topic and the other topics */
 export function groupUnits(dict: Dict, verse: (id: string) => Verse | undefined = () => undefined, locale?: Locale): Unit[] {
   const byId = new Map(dict.words.map((w, i) => [w.id, { w, i }]));
