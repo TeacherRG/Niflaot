@@ -5032,6 +5032,9 @@ html[dir=rtl] .sd-today{border-radius:10px 0 0 10px}
 .grp-ex ul{margin:6px 0 0;padding-inline-start:18px}
 .grp-ex a{color:inherit}
 .grp-ex .he{font-size:18px}
+.grp-kinds-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:8px 0 0;font-size:13px}
+.grp-kinds-top .c1,.grp-kinds-top .c3,.grp-kinds-top .c4{border-radius:999px;padding:3px 10px;color:#1b1b1b;font-weight:600}
+.grp-kinds-top .c1{background:var(--g1)}.grp-kinds-top .c3{background:var(--g3)}.grp-kinds-top .c4{background:var(--g4)}
 .grp-kinds li{border-radius:8px;padding:4px 8px;margin:4px 0;color:#1b1b1b;list-style:none}
 @keyframes grp-shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 @keyframes grp-in{from{transform:scale(.95);opacity:.4}to{transform:none;opacity:1}}
