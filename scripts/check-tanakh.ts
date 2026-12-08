@@ -157,6 +157,8 @@ for (const f of files) {
     for (const v of got) {
       const where = `${f} ${v.b} ${v.c}:${v.v}`;
       if (!v.he || !v.en) err(`${where}: нет иврита или английского`);
+      // הַלְלוּיָהּ — одним словом, как в Теґилим Хабада (владелец, 08.12.2026; halleluyah в fetch-reading.py)
+      if (v.b === 'psalms' && /(^|\s)ה[\u0591-\u05C7]*ל[\u0591-\u05C7]*ל[\u0591-\u05C7]*ו[\u0591-\u05C7]*[\s\u05BE]+י[\u0591-\u05C7]*ה[\u0591-\u05C7]*(?![א-ת])/.test(v.he)) err(`${where}: «הללו יה» — пишется одним словом: הַלְלוּיָהּ`);
       if ('st' in v || 'intro' in v) err(`${where}: Штейнзальц (© Steinsaltz Center) на сайте не приводится`);
       const comms = [v.md, v.rashi].filter(Boolean) as Comm[];
       const he = comms.flatMap((x) => x.he ?? []).join(' ');

@@ -2554,6 +2554,7 @@ const en: Messages = {
   'gr.noteTzvaot': "Here part of the Name “ה׳ צְבָ-אוֹת” (L-rd of hosts), one of the Names that are not erased.",
   'gr.noteTetraE': "The four-letter Name (שֵׁם הֲוָיָה) with the vowels of Elokim: Adni stands next to it, so as not to say “Ado-nai” twice it is read “Elokim” here (in conversation — “Hashem”). The written Name is not erased.",
   'gr.noteYah': "The Name יָ-הּ — the first two letters of the four-letter Name (Rashi on Shemot 17:16). Read “Yo” / “Kah”; it is not parsed. The written Name is not erased.",
+  'gr.noteHalleluyah': "הַלְלוּיָהּ — “praise the L-rd”: הַלְלוּ “praise” and the Name יָ-הּ (the first two letters of the four-letter Name); in Chabad Tehillim it is written as one word. Read “Haleluyo” / “Haleluka”; the written Name is not erased.",
   'gr.noteShaddai': "The Name Sha-dai — “the Almighty”, “He Who said to the world: enough (dai)” (Chagigah 12a). One of the Names that are not erased (Shevuot 35a).",
   'gr.none': "No parsing for this day.",
   'gr.hint': "Each word: prefixes, dictionary form and its meaning, part of speech; for a verb — binyan, tense, person, gender and number. Parsing from the Open Scriptures Hebrew Bible (CC BY 4.0); word meanings by the project.",

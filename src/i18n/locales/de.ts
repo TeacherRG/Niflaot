@@ -2554,6 +2554,7 @@ const de: Messages = {
   'gr.noteTzvaot': "Hier Teil des Namens „ה׳ צְבָ-אוֹת“ (der Ewige der Heerscharen), eines der Namen, die nicht gelöscht werden.",
   'gr.noteTetraE': "Der vierbuchstabige Name (שֵׁם הֲוָיָה) mit den Vokalen von Elokim: daneben steht Adni, und um nicht zweimal „Ado-naj“ zu sagen, liest man hier „Elokim“ (im Gespräch — „Haschem“). Der geschriebene Name wird nicht gelöscht.",
   'gr.noteYah': "Der Name יָ-הּ — die ersten zwei Buchstaben des vierbuchstabigen Namens (Raschi zu Schemot 17,16). Gelesen „Jo“ / „Ka“; er wird nicht zerlegt. Der geschriebene Name wird nicht gelöscht.",
+  'gr.noteHalleluyah': "הַלְלוּיָהּ — „lobt den Ewigen“: הַלְלוּ „lobt“ und der Name יָ-הּ (die ersten zwei Buchstaben des vierbuchstabigen Namens); im Tehillim von Chabad wird es als ein Wort geschrieben. Gelesen „Halelujo“ / „Haleluka“; der geschriebene Name wird nicht gelöscht.",
   'gr.noteShaddai': "Der Name Scha-dai — „der Allmächtige“, „Der zur Welt sprach: genug (dai)“ (Chagiga 12a). Einer der Namen, die nicht gelöscht werden (Schewuot 35a).",
   'gr.none': "Für diesen Tag gibt es keine Analyse.",
   'gr.hint': "Jedes Wort: Vorsilben, Grundform und Bedeutung, Wortart; beim Verb — Binjan, Zeit, Person, Geschlecht und Zahl. Analyse nach der Open Scriptures Hebrew Bible (CC BY 4.0), Wortbedeutungen vom Projekt.",
