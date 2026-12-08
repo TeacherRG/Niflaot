@@ -10,3 +10,7 @@
 @media(prefers-reduced-motion:reduce){.dreidel3d-object.is-spinning,.dreidel3d-shadow.is-spinning{animation-duration:.01ms;animation-iteration-count:1}}
 .dreidel3d-scene{position:relative;width:100%;max-width:420px;aspect-ratio:1/1.05;margin-inline:auto;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#162347 0%,#090e1f 65%,#04060e 100%);touch-action:pan-y;cursor:grab}
 .dreidel3d-scene:active{cursor:grabbing}.dreidel3d-scene canvas{display:block;width:100%!important;height:100%!important}
+
+/* your turn: a tap on the dreidel spins it (owner, 08.12.2026) */
+.is-tappable{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.is-tappable:focus-visible{outline:3px solid #d9b45a;outline-offset:4px;border-radius:16px}

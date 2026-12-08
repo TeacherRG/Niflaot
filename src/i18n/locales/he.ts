@@ -1238,6 +1238,7 @@ const he: Partial<Messages> = {
   'dr.byLot': "סדר התורות נקבע בהגרלה",
   'dr.rolled': "יצא",
   'dr.spin': "לסובב את הסביבון",
+  'dr.tapHint': "…או פשוט לגעת בסביבון",
   'dr.waitTurn': "עכשיו התור של {name}",
   'dr.finished': "המשחק הסתיים",
   'dr.winner': "ניצח/ה: {name}",

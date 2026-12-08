@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { useI18n } from '../i18n';
 import type { DreidelScene } from './dreidelScene';
 import './dreidel3d.css';
@@ -14,13 +14,46 @@ type Dreidel3DProps = {
   className?: string;
   /** the dreidel of Israel: פ on the side of ש */
   pe?: boolean;
+  /** a tap on the dreidel (not a drag — that turns the camera): spin it, as «Крутить» (owner, 08.12.2026) */
+  onTap?: () => void;
+  /** the name of the tap for screen readers and the mouse («Крутить дрейдл») */
+  tapLabel?: string;
 };
 
+/**
+ * A tap, not a drag: the finger went down and up within 10 px and 600 ms. Pointer events on the box, so a drag that turns the
+ * camera (dreidelScene.ts listens on the canvas) does not spin. With `onTap` the box is a button: Enter and Space spin too.
+ */
+function tapProps(onTap: (() => void) | undefined, label: string | undefined) {
+  if (!onTap) return {};
+  let down: { x: number; y: number; t: number } | null = null;
+  return {
+    role: 'button',
+    tabIndex: 0,
+    'aria-label': label,
+    title: label,
+    onPointerDown: (e: PointerEvent) => {
+      down = { x: e.clientX, y: e.clientY, t: e.timeStamp };
+    },
+    onPointerUp: (e: PointerEvent) => {
+      const d = down;
+      down = null;
+      if (d && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 10 && e.timeStamp - d.t < 600) onTap();
+    },
+    onKeyDown: (e: KeyboardEvent) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        onTap();
+      }
+    },
+  };
+}
+
 /** The flat CSS/SVG dreidel — where WebGL is not available (old phones, some in-app browsers). */
-function DreidelSvg({ face, spinning = false, onSpinEnd, className = '', pe }: Dreidel3DProps) {
+function DreidelSvg({ face, spinning = false, onSpinEnd, className = '', pe, onTap, tapLabel }: Dreidel3DProps) {
   const { t } = useI18n();
   return (
-    <div className={'dreidel3d-stage ' + className} aria-label={t('dr.stage')}>
+    <div className={'dreidel3d-stage ' + className + (onTap ? ' is-tappable' : '')} aria-label={t('dr.stage')} {...tapProps(onTap, tapLabel)}>
       <div className={'dreidel3d-shadow' + (spinning ? ' is-spinning' : '')} />
       <svg
         className={'dreidel3d-object' + (spinning ? ' is-spinning' : '')}
@@ -99,7 +132,7 @@ function DreidelSvg({ face, spinning = false, onSpinEnd, className = '', pe }: D
  * WebGL. `spinning` with `face` — spin and land on that letter, then `onSpinEnd`; otherwise it lies on `face` (or stands).
  */
 export function Dreidel3D(props: Dreidel3DProps) {
-  const { face, spinning = false, onSpinEnd, className = '', pe = false } = props;
+  const { face, spinning = false, onSpinEnd, className = '', pe = false, onTap, tapLabel } = props;
   const { t } = useI18n();
   const box = useRef<HTMLDivElement>(null);
   const scene = useRef<DreidelScene | null>(null);
@@ -148,9 +181,10 @@ export function Dreidel3D(props: Dreidel3DProps) {
   return (
     <div
       ref={box}
-      className={'dreidel3d-scene ' + className}
+      className={'dreidel3d-scene ' + className + (onTap ? ' is-tappable' : '')}
       role="img"
       aria-label={face && !spinning ? t('dr.faceAria', { face: pe && face === 'ש' ? 'פ' : face }) : t('dr.stage')}
+      {...tapProps(onTap, tapLabel)}
     />
   );
 }

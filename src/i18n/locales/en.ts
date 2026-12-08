@@ -1263,6 +1263,7 @@ const en: Messages = {
   'dr.byLot': "The order of turns was drawn by lot",
   'dr.rolled': "rolled",
   'dr.spin': "Spin the dreidel",
+  'dr.tapHint': "…or just tap the dreidel",
   'dr.waitTurn': "Now it’s {name}’s turn",
   'dr.finished': "The game is over",
   'dr.winner': "Winner: {name}",

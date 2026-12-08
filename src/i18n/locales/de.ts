@@ -1263,6 +1263,7 @@ const de: Messages = {
   'dr.byLot': "Die Reihenfolge wurde ausgelost",
   'dr.rolled': "dreht",
   'dr.spin': "Dreidel drehen",
+  'dr.tapHint': "…oder tipp einfach auf den Dreidel",
   'dr.waitTurn': "Jetzt ist {name} dran",
   'dr.finished': "Das Spiel ist vorbei",
   'dr.winner': "Gewonnen hat: {name}",

@@ -589,7 +589,14 @@ function GameBoard({ view, me, onSpin, onSettled, onNext, offline }: { view: Dre
           </div>
         )}
         <span className="dreidel-mark" aria-hidden="true">© {SITE_HOST} 5787</span>
-        <Dreidel3D face={face} spinning={spinning} onSpinEnd={landed} pe={pe} />
+        <Dreidel3D
+          face={face}
+          spinning={spinning}
+          onSpinEnd={landed}
+          pe={pe}
+          onTap={myTurn && shown.phase === 'playing' && !paused ? onSpin : undefined}
+          tapLabel={local ? t('dr.spinName', { name: view.me?.name ?? '—' }) : t('dr.spin')}
+        />
       </div>
       </div>
       {last && !spinning && (
@@ -616,6 +623,7 @@ function GameBoard({ view, me, onSpin, onSettled, onNext, offline }: { view: Dre
           ? <>
               {local && <p className="dreidel-pass" role="status">{t('dr.passTo', { name: view.me?.name ?? '—' })}</p>}
               <button className="btn dreidel-primary dreidel-spin" onClick={onSpin}>{local ? t('dr.spinName', { name: view.me?.name ?? '—' }) : t('dr.spin')}</button>
+              <p className="dreidel-muted dreidel-tap">{t('dr.tapHint')}</p>
               {left !== null && <TurnTimer left={left} text={t(left <= 5 ? 'dr.timerMeLow' : 'dr.timerMe', { n: left })} />}
             </>
           : <>

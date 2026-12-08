@@ -1276,6 +1276,7 @@ const uk: Partial<Messages> = {
   'dr.byLot': "Порядок ходів обрано жеребом",
   'dr.rolled': "випало",
   'dr.spin': "Крутити дрейдл",
+  'dr.tapHint': "…або просто натисніть на дзиґу",
   'dr.waitTurn': "Зараз ходить {name}",
   'dr.finished': "Гру завершено",
   'dr.winner': "Переміг(ла): {name}",
