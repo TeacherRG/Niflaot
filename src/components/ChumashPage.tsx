@@ -307,7 +307,7 @@ export function ChumashPage({ parsha, day }: { parsha?: string; day?: string }) 
         {view.tr !== 'tr' && Object.keys(words).length > 0 && (
           <p className="tk-hint no-print">{t(matchMedia('(hover: hover) and (pointer: fine)').matches ? 'wp.hint' : 'wp.hintTouch')}</p>
         )}
-        {view.tr !== 'tr' && <WordPop />}
+        {view.tr !== 'tr' && <WordPop torah />}
         {failed ? (
           <p className="rd-note">{t('reading.failed')}</p>
         ) : !text ? (
