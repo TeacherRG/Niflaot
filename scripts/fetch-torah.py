@@ -70,6 +70,14 @@ def jewish_numbering(name: str, verses: dict) -> dict:
     return out
 
 
+# опечатки кодекса — по «Tanach with Ta'amei Hamikra» Sefaria (сверка compare-torah-sefaria.py, владелец, 08.12.2026: «исправь по Sefaria»)
+TYPOS = {
+    ('Genesis', '2:10'): ('\u05e8\u05bc\u0599', '\u05e8\u0599'),                                # וְנָהָרּ֙ → וְנָהָר֙
+    ('Genesis', '34:28'): ('\u05d4\u05bc\u05b6\u0591\u05dd', '\u05d4\u05b6\u0591\u05dd'),        # חֲמֹרֵיהֶּ֑ם → חֲמֹרֵיהֶ֑ם
+    ('Exodus', '4:18'): ('\u05dc\u05b2\u05db\u05b8\u05d4', '\u05dc\u05b0\u05db\u05b8\u05d4'),  # אֵ֣לֲכָה → אֵ֣לְכָה
+}
+
+
 def main() -> None:
     CACHE.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
@@ -82,6 +90,11 @@ def main() -> None:
         for m in re.finditer(rf'<verse osisID="{osis}\.(\d+)\.(\d+)">(.*?)</verse>', x, flags=re.S):
             verses[f'{m.group(1)}:{m.group(2)}'] = verse_text(m.group(3))
         verses = jewish_numbering(name, verses)
+        for (book, k), (old, new) in TYPOS.items():
+            if book == name:
+                if old not in verses[k]:
+                    raise SystemExit(f'{name} {k}: нет «{old}» — опечатку уже исправили?')
+                verses[k] = verses[k].replace(old, new)
         # в кодексе у нескольких стихов нет «׃» (Шмот 2:5, 14:25…) — конец стиха ставим сами
         for k, v in verses.items():
             if not v:
