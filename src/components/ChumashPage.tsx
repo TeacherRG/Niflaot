@@ -12,13 +12,65 @@ import { earn } from '../core/coins';
 import { loadView, saveView, stripTaamim, todayISO, tokens, type View } from '../core/reading';
 import { translitToken } from '../core/tehillimTranslit';
 import { BOOK_NAME, inIsraelNow, loadBook, span } from '../core/torahReading';
-import { dayOfWeek, PARSHA_COUNT, parshaIndex, parshaInfo, parshaName, parshaSlug, weekParshiot, type Aliyah } from '../core/chumash';
+import { dayOfWeek, loadComm, PARSHA_COUNT, parshaIndex, parshaInfo, parshaName, parshaSlug, rashiTr, weekParshiot, type Aliyah, type CommBook } from '../core/chumash';
+import type { TorahBook } from '../core/torahReading';
 
 /** воскресенье для названий дней недели */
 const SUNDAY = '2026-11-01';
 /** части главы, как в Хумаше: ראשון … שביעי */
 const DAY_HE = ['רִאשׁוֹן', 'שֵׁנִי', 'שְׁלִישִׁי', 'רְבִיעִי', 'חֲמִישִׁי', 'שִׁשִּׁי', 'שְׁבִיעִי'];
 const DONE_KEY = 'niflaot:chumash-done';
+/** какие комментарии показывать — только на устройстве */
+const COMM_KEY = 'niflaot:chumash-comm';
+interface CommView {
+  rashi: boolean;
+  turim: boolean;
+  /** перевод Раши рядом с оригиналом */
+  tr: boolean;
+}
+function readComm(he: boolean): CommView {
+  try {
+    const v = JSON.parse(localStorage.getItem(COMM_KEY) ?? 'null') as Partial<CommView> | null;
+    if (v) return { rashi: v.rashi !== false, turim: v.turim !== false, tr: v.tr !== false };
+  } catch {
+    /* нет хранилища */
+  }
+  return { rashi: true, turim: true, tr: !he };
+}
+/** комментарии одной книги: Раши на иврите, его перевод, «Кицур Бааль ґа-Турим» */
+interface BookComm {
+  rashi?: CommBook;
+  rashiTr?: CommBook;
+  trLang: 'en' | 'de';
+  turim?: CommBook;
+}
+
+/** один комментарий к стиху: строками «перевод слева — иврит справа», как в Пророках (`tk-st cols`); без перевода — только иврит */
+function CommBox({ by, note, he, tr, trLang }: { by: string; note?: string; he: string[]; tr?: string[]; trLang: string }) {
+  const heP = (x: string, k: number) => <p key={`h${k}`} className="he" lang="he" dir="rtl" dangerouslySetInnerHTML={{ __html: x }} />;
+  const trP = (x: string, k: number) => <p key={`t${k}`} lang={trLang} dangerouslySetInnerHTML={{ __html: x }} />;
+  const pairs = !!tr?.length;
+  return (
+    <div className={`tk-st chm-comm${pairs ? ' cols' : ''}`} dir="ltr">
+      <span className="tk-st-by">
+        {by}
+        {note && <small> · {note}</small>}
+      </span>
+      {pairs ? (
+        <div className="tk-cols">
+          {Array.from({ length: Math.max(he.length, tr.length) }, (_, k) => (
+            <Fragment key={k}>
+              {tr[k] !== undefined ? trP(tr[k], k) : <span />}
+              {he[k] !== undefined ? heP(he[k], k) : <span />}
+            </Fragment>
+          ))}
+        </div>
+      ) : (
+        he.map(heP)
+      )}
+    </div>
+  );
+}
 /** главы, которые бывают сдвоенными */
 const COMBOS: [number, number][] = [[21, 22], [26, 27], [28, 29], [31, 32], [38, 39], [41, 42], [50, 51]];
 
@@ -79,6 +131,41 @@ export function ChumashPage({ parsha, day }: { parsha?: string; day?: string }) 
       live = false;
     };
   }, [parts]);
+
+  const [comm, setCommState] = useState<CommView>(() => readComm(ui === 'he'));
+  const setComm = (c: CommView) => {
+    setCommState(c);
+    try {
+      localStorage.setItem(COMM_KEY, JSON.stringify(c));
+    } catch {
+      /* нет хранилища */
+    }
+  };
+  const [cm, setCm] = useState<Partial<Record<TorahBook, BookComm>>>({});
+  const booksKey = [...new Set(parts.map(({ a }) => a.k))].join(',');
+  useEffect(() => {
+    if (!comm.rashi && !comm.turim) return;
+    let live = true;
+    const books = booksKey.split(',').filter(Boolean) as TorahBook[];
+    Promise.all(
+      books.map(async (k) => {
+        const trLang = rashiTr(locale, k);
+        const [rashi, rashiTr_, turim] = await Promise.all([
+          comm.rashi ? loadComm('rashi-he', k) : undefined,
+          comm.rashi && comm.tr ? loadComm(trLang === 'de' ? 'rashi-de' : 'rashi-en', k) : undefined,
+          comm.turim ? loadComm('turim-he', k) : undefined,
+        ]);
+        return [k, { rashi, rashiTr: rashiTr_, trLang, turim }] as const;
+      }),
+    )
+      .then((x) => live && setCm(Object.fromEntries(x)))
+      .catch(() => {
+        /* без комментариев */
+      });
+    return () => {
+      live = false;
+    };
+  }, [booksKey, comm.rashi, comm.turim, comm.tr, locale]);
 
   const trLang = ui === 'uk' ? 'uk' : locale === 'en' || locale === 'de' ? locale : 'ru';
   const trOn = view.tr !== 'he';
@@ -182,6 +269,24 @@ export function ChumashPage({ parsha, day }: { parsha?: string; day?: string }) 
           </a>
         </nav>
 
+        <div className="chm-comm-pick no-print" role="group" aria-label={t('chm.comm')}>
+          <span>{t('chm.comm')}:</span>
+          <button type="button" aria-pressed={comm.rashi} onClick={() => setComm({ ...comm, rashi: !comm.rashi })}>
+            {comm.rashi ? '✓ ' : ''}
+            {t('tanakh.rashi')}
+          </button>
+          <button type="button" aria-pressed={comm.turim} onClick={() => setComm({ ...comm, turim: !comm.turim })}>
+            {comm.turim ? '✓ ' : ''}
+            {t('chm.turim')}
+          </button>
+          {comm.rashi && (
+            <button type="button" aria-pressed={comm.tr} onClick={() => setComm({ ...comm, tr: !comm.tr })}>
+              {comm.tr ? '✓ ' : ''}
+              {t('chm.commTr')}
+            </button>
+          )}
+        </div>
+
         {failed ? (
           <p className="rd-note">{t('reading.failed')}</p>
         ) : !text ? (
@@ -233,6 +338,18 @@ export function ChumashPage({ parsha, day }: { parsha?: string; day?: string }) 
                           );
                         })}
                       </p>
+                      {comm.rashi && cm[a.k]?.rashi?.[r] && (
+                        <CommBox
+                          by={t('tanakh.rashi')}
+                          note={cm[a.k]!.rashiTr && (cm[a.k]!.trLang === 'en' && locale !== 'en') ? t('tanakh.commEnOnly') : undefined}
+                          he={cm[a.k]!.rashi![r]}
+                          tr={cm[a.k]!.rashiTr?.[r]}
+                          trLang={cm[a.k]!.trLang}
+                        />
+                      )}
+                      {comm.turim && cm[a.k]?.turim?.[r] && (
+                        <CommBox by={t('chm.turim')} note={ui === 'he' ? undefined : t('chm.heOnly')} he={cm[a.k]!.turim![r]} trLang="he" />
+                      )}
                     </Fragment>
                   );
                 })}
@@ -256,6 +373,7 @@ export function ChumashPage({ parsha, day }: { parsha?: string; day?: string }) 
           </nav>
         )}
         <p className="rd-credit">{t('torah.source')}</p>
+        {(comm.rashi || comm.turim) && <p className="rd-credit">{t('chm.commSource')}</p>}
       </div>
       <Colophon />
     </>

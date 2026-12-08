@@ -92,3 +92,30 @@ export function weekParshiot(iso: string, il: boolean): number[] {
   }
   return [0];
 }
+
+/**
+ * Комментарии к Хумашу (владелец, 08.12.2026: «Тора с Раши и с Бааль ґа-Турим полным»): `public/reading/torah/comm/<набор>/<книга>.json`
+ * = {"<глава>:<стих>": [комментарий, …]}, собирает `scripts/fetch-chumash-comm.py` из выгрузки Sefaria. Раши — иврит (PD), английский
+ * Metsudah (CC-BY), немецкий Бамбергера (PD, только Берешит); «Кицур Бааль ґа-Турим» — только иврит (PD). Полного «Бааль ґа-Турима»
+ * в открытых изданиях нет. Русского перевода нет — русский сайт показывает английский Раши с пометкой.
+ */
+export type CommSet = 'rashi-he' | 'rashi-en' | 'rashi-de' | 'turim-he';
+export type CommBook = Record<string, string[]>;
+/** немецкий Раши есть только к Берешит */
+export const RASHI_DE_BOOKS: readonly TorahBook[] = ['Genesis'];
+const comms = new Map<string, Promise<CommBook>>();
+export function loadComm(set: CommSet, k: TorahBook): Promise<CommBook> {
+  const key = `${set}/${k}`;
+  let got = comms.get(key);
+  if (!got) {
+    got = fetch(`/reading/torah/comm/${key}.json`).then((r) => {
+      if (!r.ok) throw new Error(`${key}: ${r.status}`);
+      return r.json() as Promise<CommBook>;
+    });
+    got.catch(() => comms.delete(key));
+    comms.set(key, got);
+  }
+  return got;
+}
+/** язык перевода Раши для языка сайта: ru, uk, he — английский; de — немецкий, где он есть */
+export const rashiTr = (locale: string, k: TorahBook): 'en' | 'de' => (locale === 'de' && RASHI_DE_BOOKS.includes(k) ? 'de' : 'en');

@@ -4996,3 +4996,10 @@ html[dir=rtl] .sd-today{border-radius:10px 0 0 10px}
 .chm-aliyah{margin-top:18px}
 .chm-next{display:flex;justify-content:space-between;gap:12px;margin:14px 0}
 .chm-next a{color:var(--tchelet-deep);font-weight:600;text-decoration:none}
+/* Хумаш: комментарии Раши и Бааль ґа-Турима под стихом — обычным шрифтом, не шрифтом текста Торы */
+.rd-text .chm-comm{font-family:var(--f-body);text-align:start;line-height:1.6;margin:4px 0 14px}
+.rd-text .chm-comm p{font-size:calc(15px * var(--rd-k,1))}
+.rd-text .chm-comm p.he{font-family:var(--f-he);font-size:calc(18px * var(--rd-k,1));text-align:right}
+.chm-comm-pick{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0;font-size:14px;color:var(--muted)}
+.chm-comm-pick button{border:1px solid var(--tchelet-line);background:var(--surface);color:var(--tchelet);border-radius:999px;padding:5px 12px;font:inherit;font-weight:600;cursor:pointer;min-height:36px}
+.chm-comm-pick button[aria-pressed="true"]{background:var(--tchelet-soft);border-color:var(--tchelet)}

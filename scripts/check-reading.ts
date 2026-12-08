@@ -460,6 +460,36 @@ for (const lang of ['ru', 'en', 'de', 'uk']) {
   if (weekParshiot('2026-12-08', false).join() !== '9') errors.push('chumash: неделя 8.12.2026 — не Микец');
 }
 
+// комментарии Хумаша (scripts/fetch-chumash-comm.py): каждая книга, ключи — стихи нашего текста, Имена в иврите — ה׳, אלקים
+{
+  const sets: [string, string[]][] = [
+    ['rashi-he', ['Genesis', 'Exodus', 'Leviticus', 'Numbers', 'Deuteronomy']],
+    ['rashi-en', ['Genesis', 'Exodus', 'Leviticus', 'Numbers', 'Deuteronomy']],
+    ['rashi-de', ['Genesis']],
+    ['turim-he', ['Genesis', 'Exodus', 'Leviticus', 'Numbers', 'Deuteronomy']],
+  ];
+  for (const [set, books] of sets)
+    for (const b of books) {
+      const f = `public/reading/torah/comm/${set}/${b}.json`;
+      if (!existsSync(f)) {
+        errors.push(`chumash: нет ${f}`);
+        continue;
+      }
+      const text = JSON.parse(readFileSync(`public/reading/torah/text/${b}.json`, 'utf8')) as Record<string, string>;
+      const comm = JSON.parse(readFileSync(f, 'utf8')) as Record<string, string[]>;
+      if (Object.keys(comm).length < 200) errors.push(`chumash: ${f} — мало стихов (${Object.keys(comm).length})`);
+      for (const [k, xs] of Object.entries(comm)) {
+        if (!(k in text)) errors.push(`chumash: ${f} ${k} — нет такого стиха`);
+        for (const x of xs) {
+          if (/(^|[^א-ת])[ובכלמש]?(יהוה|אלהים)([^א-ת]|$)/.test(x.replace(/[\u0591-\u05C7]/g, ''))) errors.push(`chumash: ${f} ${k} — Имя не по правилам: ${x.slice(0, 60)}`);
+          if (/<(?!\/?b>)/.test(x)) errors.push(`chumash: ${f} ${k} — лишний тег`);
+          if (set.endsWith('-en') && /\bGod\b|\bLORD\b/.test(x)) errors.push(`chumash: ${f} ${k} — God / LORD`);
+          if (set.endsWith('-de') && /\bGott/.test(x)) errors.push(`chumash: ${f} ${k} — Gott`);
+        }
+      }
+    }
+}
+
 if (errors.length) {
   console.error(errors.slice(0, 20).join('\n'));
   process.exit(1);

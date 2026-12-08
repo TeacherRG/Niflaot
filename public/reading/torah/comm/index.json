@@ -1,0 +1,48 @@
+{
+ "books": {
+  "rashi-he": [
+   "Genesis",
+   "Exodus",
+   "Leviticus",
+   "Numbers",
+   "Deuteronomy"
+  ],
+  "rashi-en": [
+   "Genesis",
+   "Exodus",
+   "Leviticus",
+   "Numbers",
+   "Deuteronomy"
+  ],
+  "rashi-de": [
+   "Genesis"
+  ],
+  "turim-he": [
+   "Genesis",
+   "Exodus",
+   "Leviticus",
+   "Numbers",
+   "Deuteronomy"
+  ]
+ },
+ "rashi-he": {
+  "title": "On Your Way",
+  "license": "Public Domain",
+  "source": "http://mobile.tora.ws/"
+ },
+ "rashi-en": {
+  "title": "Rashi Chumash, Metsudah Publications, 2009",
+  "license": "CC-BY",
+  "source": "https://www.nli.org.il/he/books/NNL_ALEPH002691623"
+ },
+ "rashi-de": {
+  "title": "Raschis Pentateuchkommentar, trans. Rabb. Dr. Selig Bamberger, Hamburg, 1922. Edited by Igor Itkin [de]",
+  "license": "Public Domain",
+  "source": "http://sammlungen.ub.uni-frankfurt.de/freimann/content/titleinfo/7716358"
+ },
+ "turim-he": {
+  "title": "On Your Way",
+  "license": "Public Domain",
+  "source": "http://mobile.tora.ws/"
+ }
+}
