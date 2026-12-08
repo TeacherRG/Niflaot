@@ -1828,6 +1828,9 @@ const en: Messages = {
   'calc.title': 'Gematria calculator',
   'calc.sub':
     'Type a Hebrew word or use the on-screen keyboard. If its number matches a word from the game, you will see it.',
+  'calc.menuSub': "count any word by every kind of gematria",
+  'calc.subAll': "Type a Hebrew word or use the on-screen keyboard — its number and every way of counting. If the number matches a word from the lessons, you will see it (answers of unsolved riddles stay hidden).",
+  'calc.noMatchAll': "No match among the words of the lessons",
   'calc.input': 'Hebrew word',
   'calc.equals': 'Equals:',
   'calc.noMatch': 'No matches among the game’s words',

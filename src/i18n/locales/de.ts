@@ -1828,6 +1828,9 @@ const de: Messages = {
   'calc.title': 'Gematria-Rechner',
   'calc.sub':
     'Gib ein hebräisches Wort ein oder benutze die Bildschirmtastatur. Stimmt seine Zahl mit einem Wort aus dem Spiel überein, siehst du es.',
+  'calc.menuSub': "jedes Wort mit allen Arten der Gematria zählen",
+  'calc.subAll': "Gib ein hebräisches Wort ein oder benutze die Bildschirmtastatur — seine Zahl und alle Zählweisen. Stimmt die Zahl mit einem Wort aus den Lektionen überein, siehst du es (Antworten ungelöster Rätsel bleiben verborgen).",
+  'calc.noMatchAll': "Kein Treffer unter den Wörtern der Lektionen",
   'calc.input': 'Hebräisches Wort',
   'calc.equals': 'Gleich:',
   'calc.noMatch': 'Keine Übereinstimmung unter den Wörtern des Spiels',

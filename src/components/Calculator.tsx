@@ -57,34 +57,47 @@ function wordActions(text: string): CoachAction[] {
   return acts;
 }
 
-export function Calculator({ lesson, done }: { lesson: Lesson; done: number[] }) {
+/**
+ * The gematria calculator: under a lesson's game (its words, its riddles' answers hidden until solved) and on its own page
+ * `#/calc` (`all` — the words of every lesson; an answer of a riddle not solved on this device stays hidden).
+ */
+export function Calculator({ lesson, done = [], all }: { lesson?: Lesson; done?: number[]; all?: { lesson: Lesson; done: number[] }[] }) {
   const { t } = useI18n();
   const [value, setValue] = useState('שלום');
   const [coach, setCoach] = useState(false);
   const letterHelp = useLetterHelp();
 
-  const known = useMemo(() => {
-    const m = new Map<number, Set<string>>();
-    const words = [...lesson.riddles.flatMap((r) => r.words), ...lesson.calculator.words];
-    for (const w of words) {
-      const v = gematria(w);
-      if (!m.has(v)) m.set(v, new Set());
-      m.get(v)!.add(w);
-    }
-    return m;
-  }, [lesson]);
+  const sources = useMemo(() => all ?? (lesson ? [{ lesson, done }] : []), [all, lesson, done]);
+  const known = useMemo(
+    () =>
+      sources.map(({ lesson: l, done: d }) => {
+        const m = new Map<number, Set<string>>();
+        for (const w of [...l.riddles.flatMap((r) => r.words), ...l.calculator.words]) {
+          const v = gematria(w);
+          if (!m.has(v)) m.set(v, new Set());
+          m.get(v)!.add(w);
+        }
+        return { m, secrets: l.calculator.secrets, d };
+      }),
+    [sources],
+  );
 
   const total = gematria(value);
-  const secret = lesson.calculator.secrets[total];
-  const hidden = secret !== undefined && !done.includes(secret);
-  const matches = hidden ? [] : [...(known.get(total) ?? [])].filter((w) => w !== value.trim());
+  const matches = [
+    ...new Set(
+      known.flatMap(({ m, secrets, d }) => {
+        const secret = secrets[total];
+        return secret !== undefined && !d.includes(secret) ? [] : [...(m.get(total) ?? [])];
+      }),
+    ),
+  ].filter((w) => w !== value.trim());
 
   const press = (k: string) => setValue((v) => (k === '⌫' ? [...v].slice(0, -1).join('') : v + k));
 
   return (
-    <section className="calc" aria-labelledby="calc-h">
-      <h2 id="calc-h">{t('calc.title')}</h2>
-      <p className="sub">{t('calc.sub')}</p>
+    <section className={`calc${all ? ' calc-page' : ''}`} aria-labelledby={all ? undefined : 'calc-h'}>
+      {!all && <h2 id="calc-h">{t('calc.title')}</h2>}
+      <p className="sub">{t(all ? 'calc.subAll' : 'calc.sub')}</p>
       <input
         className="calc-in"
         dir="rtl"
@@ -124,7 +137,7 @@ export function Calculator({ lesson, done }: { lesson: Lesson; done: number[] })
                 ))}
               </>
             ) : (
-              t('calc.noMatch')
+              t(all ? 'calc.noMatchAll' : 'calc.noMatch')
             ))}
         </span>
       </div>
