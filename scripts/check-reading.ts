@@ -371,6 +371,20 @@ for (const lang of ['ru', 'en', 'de', 'uk']) {
   });
 }
 
+// с огласовками (владелец, 07.12.2026: «без огласовок, и транслит показывает ерунду»): у каждого слова — огласовки, кроме сокращений
+ramban.verses.forEach((v, i) => {
+  for (const w of v.split(/\s+/)) {
+    if (!/[\u05D0-\u05EA]/.test(w) || /["'\u05F3\u05F4]/.test(w)) continue;
+    if (!/[\u05B0-\u05BC\u05C1\u05C2\u05C7]/.test(w)) errors.push(`Письмо Рамбана ${i + 1}: слово без огласовок — ${w}`);
+    for (const lang of TR_LANGS) {
+      const tr = translitToken(w, lang);
+      if (!tr || /[\u0590-\u05FF]/.test(tr)) errors.push(`Письмо Рамбана ${i + 1}: транслит ${lang} слова ${w} — «${tr}»`);
+    }
+  }
+});
+for (const [w, want] of [["ה'.", 'Ашем'], ['ז״ל:', 'зихройном ливрохо'], ["וגו'.", 'вегоймер']] as const)
+  if (translitToken(w, 'ru') !== want) errors.push(`транслит ${w} — «${translitToken(w, 'ru')}», нужно «${want}»`);
+
 // …and word by word, like Tehillim and the siddur (owner, 06.12.2026): one gloss per chunk with letters
 let rambanGloss = 0;
 for (const lang of ['ru', 'en', 'de', 'uk']) {
@@ -384,6 +398,32 @@ for (const lang of ['ru', 'en', 'de', 'uk']) {
       if (/\bGott\b|\bGod\b|\bLord\b|\bБог|Господ|Hölle|пекл|сатан|Satan/.test(x)) errors.push(`Письмо Рамбана ${lang} ${i + 1}: «${x}» — Имена и стиль`);
     }
   });
+}
+
+// «Чтение Торы» (07.12.2026): у каждого чтения двух лет (Израиль и диаспора) — текст каждой алии из `public/reading/torah/text`
+{
+  const { readingsOn, versesOf, summary, TORAH_BOOKS } = await import('../src/core/torahReading');
+  const book = Object.fromEntries(TORAH_BOOKS.map((k) => [k, JSON.parse(readFileSync(`public/reading/torah/text/${k}.json`, 'utf8')) as Record<string, string>]));
+  let days = 0;
+  const seen = new Set<string>();
+  for (const il of [false, true])
+    for (let d = new Date('2026-09-12T12:00:00'); d < new Date('2028-09-12T12:00:00'); d.setDate(d.getDate() + 1)) {
+      const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      for (const r of readingsOn(iso, il)) {
+        days++;
+        seen.add(r.en.replace(/ Day \d.*| \(.*/, ''));
+        if (r.aliyot.length < 3) errors.push(`Чтение Торы ${iso}: ${r.en} — алий ${r.aliyot.length}`);
+        for (const a of r.aliyot) {
+          const v = versesOf(book[a.k], a.b, a.e);
+          if (!v.length || v.some((x) => !x.endsWith('׃'))) errors.push(`Чтение Торы ${iso}: ${a.k} ${a.b}–${a.e} — нет текста`);
+        }
+        if (!summary(r, 'ru')) errors.push(`Чтение Торы ${iso}: пустая сводка`);
+      }
+    }
+  for (const need of ['Chanukah', 'Rosh Chodesh', 'Purim', "Asara B'Tevet", "Tish'a B'Av", 'Sukkot Chol ha-Moed', 'Pesach Chol ha-Moed'])
+    if (![...seen].some((x) => x.startsWith(need))) errors.push(`Чтение Торы: нет чтения «${need}»`);
+  if (book.Numbers['7:24'] !== "בַּיּוֹם֙ הַשְּׁלִישִׁ֔י נָשִׂ֖יא לִבְנֵ֣י זְבוּלֻ֑ן אֱלִיאָ֖ב בֶּן־חֵלֹֽן׃") errors.push('Чтение Торы: Бемидбар 7:24 не совпадает с образцом');
+  console.log(`✓ Чтение Торы: ${days} чтений за два года`);
 }
 
 if (errors.length) {

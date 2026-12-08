@@ -44,7 +44,7 @@ export const STATIC_PAGES: Record<StaticPage, string> = {
   free: 'free',
   // «Дрейдл», the Siddur, «Тания — урок в день», «Мишне Тора — глава в день» (owner, 02.12.2026)
   dreidel: 'dreidel',
-  siddur: 'reading/siddur/shacharit',
+  siddur: 'reading/siddur',
   tanya: 'tanya',
   rambam: 'rambam',
 };

@@ -343,7 +343,28 @@ function divineName(cls: Cl[], o: Profile, word: string): string | null {
 }
 
 /** Кусок текста между пробелами (слова через макаф — через дефис); паcек «׀» и знаки — пустая строка. */
+/**
+ * Сокращения, которые читают словами (письмо Рамбана, 07.12.2026: «транслит показывает ерунду»): ה׳ — «Ашем», как при учёбе,
+ * ז״ל, וגו׳. Ключ — слово без знаков препинания, кавычки — гершаим.
+ */
+const TEXT_ABBR: Record<string, Record<Pron, Record<TrLang, string>>> = {
+  'ה׳': {
+    ash: { ru: 'Ашем', en: 'Hashem', de: 'Haschem', uk: 'Гашем' },
+    sef: { ru: 'Ашем', en: 'Hashem', de: 'Haschem', uk: 'Гашем' },
+  },
+  'ז״ל': {
+    ash: { ru: 'зихройном ливрохо', en: 'zichronom livrocho', de: 'sichronom liwrocho', uk: 'зіхройном ліврохо' },
+    sef: { ru: 'зихронам ливраха', en: 'zichronam livracha', de: 'sichronam liwracha', uk: 'зіхронам лівраха' },
+  },
+  'וגו׳': {
+    ash: { ru: 'вегоймер', en: 'vegoimer', de: 'wegojmer', uk: 'вегоймер' },
+    sef: { ru: 'вегомер', en: 'vegomer', de: 'wegomer', uk: 'вегомер' },
+  },
+};
+
 export function translitToken(token: string, lang: TrLang, pron: Pron = 'ash'): string {
+  const abbr = TEXT_ABBR[token.replace(/[.,:;!?]+$/u, '').replace(/["\u05F4]/gu, '\u05F4').replace(/['\u05F3]/gu, '\u05F3')];
+  if (abbr) return abbr[pron][lang];
   token = token.replace(/\u05BA/gu, '\u05B9'); // холам хасер для вав (לֺא, אֱלֺהִים) — тот же холам
   const o = pron === 'sef' ? SEF[lang] : PROFILES[lang];
   const parts = token.split(MAQAF);

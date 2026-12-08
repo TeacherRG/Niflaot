@@ -6,7 +6,7 @@ import { translitSiddurToken, type TrLang as TranslitLang } from '../core/tehill
 import { GLOSS, glossFor, glossWord, hasGloss, normalizeGlossWord } from '../core/siddurGloss';
 import { markStudied } from '../core/habit';
 import { PRAYERS, type Prayer } from '../core/siddur';
-import { chanukahDayOf, todaysConds, type SiddurCond } from '../core/siddurDay';
+import { chanukahDayOf, prayerNow, todaysConds, type SiddurCond } from '../core/siddurDay';
 import { findWord, loadSiddurAudio, textPos, tracksOf, wordAt, type SiddurAudio } from '../core/siddurAudio';
 import { useI18n } from '../i18n';
 import type { MessageKey } from '../i18n/locales/ru';
@@ -21,7 +21,15 @@ const HEBREW_WORD = /[\u05D0-\u05EA\uFB1D-\uFB4F][\u05D0-\u05EA\u05BE\uFB1D-\uFB
 
 interface ShacharitText {
   version: string;
-  sections: ({ key: string; lines: string[] } & SectionName)[];
+  sections: ({
+    key: string;
+    lines: string[];
+    /** номер раздела в файле молитвы (записи чтеца и меню «Разделы» считают по нему); `off` — с какой его строки */
+    src?: number;
+    off?: number;
+    /** вставлен страницей (отрывки Торы дня) — у записей чтеца его нет */
+    extra?: boolean;
+  } & SectionName)[];
 }
 
 type TextStatus = 'loading' | 'ready' | 'missing' | 'error';
@@ -138,7 +146,7 @@ function splitLines(sections: ShacharitText['sections'], shown: Shown): Line[][]
             if (prev) start = /[:.]/.test(prev.gap);
             // «׃» (соф пасук) — не часть слова, а конец стиха: «:» в иврите, точка в транслите и переводе
             const sof = m[0].endsWith('׃');
-            words.push({ i: n++, pos: textPos(si, li, ti++), he: sof ? m[0].slice(0, -1) : m[0], gap: sof ? ':' : '', start: start || big, ...(pending.length ? { notes: pending } : {}), ...(big ? { big } : {}) });
+            words.push({ i: n++, pos: section.extra ? -1 : textPos(section.src ?? si, (section.off ?? 0) + li, ti++), he: sof ? m[0].slice(0, -1) : m[0], gap: sof ? ':' : '', start: start || big, ...(pending.length ? { notes: pending } : {}), ...(big ? { big } : {}) });
             pending = [];
             big = false;
           }
@@ -176,7 +184,10 @@ const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
  * раскрываться, чтобы не отвлекали того, кто молится сам»): Кадиш со своими продолжениями, Бареху с ответом, Кдуша, Модим де-рабанан;
  * целиком — раздел «Чтение Торы» и зимун Биркат ґа-мазон. Строка получает `minyan` — ключ названия (`siddur.p.<ключ>`).
  */
-const MINYAN_SECTIONS: Record<string, string> = { 'קריאת התורה': 'torah', 'זימון': 'zimun', 'לבני זוג': 'couple' };
+const MINYAN_SECTIONS: Record<string, string> = {
+  'קריאת התורה': 'torah', 'אחרי הקריאה': 'torah', 'הוצאת ספר תורה': 'torah', 'ברכות התורה': 'torah', 'הגבהה': 'torah',
+  'זימון': 'zimun', 'לבני זוג': 'couple',
+};
 /** свёрнуты всегда, «Я молюсь в миньяне» их не раскрывает: указания супругам в «Шма перед сном» (владелец, 02.12.2026) */
 const ALWAYS_FOLDED = new Set(['couple']);
 const MINYAN_NOTES: Record<string, string> = { kedusha: 'kedusha', 'modim-drabbanan': 'modim-drabbanan' };
@@ -404,6 +415,7 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
   const { t, locale, ui } = useI18n();
   const [status, setStatus] = useState<TextStatus>('loading');
   const [data, setData] = useState<ShacharitText | null>(null);
+  const [torah, setTorah] = useState<TorahNow | null>(null);
   const [glossaries, setGlossaries] = useState<Record<string, Record<string, string>>>({});
   // те же настройки, что у Теґилим (`niflaot:reading-view`); звука пока нет
   const [view, setView] = useState<View>(loadView);
@@ -615,8 +627,10 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
         if (!response.ok) throw new Error(`Could not load Shacharit text (${response.status})`);
         const content: unknown = await response.json();
         if (!isShacharitText(content)) throw new Error('Invalid Shacharit text data');
+        const shown = prayer === 'shacharit' || prayer === 'mincha' ? await withTorahReading(content, prayer) : { text: content, torah: null };
         if (active) {
-          setData(content);
+          setTorah(shown.torah);
+          setData(shown.text);
           setStatus('ready');
         }
       })
@@ -649,7 +663,9 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
         /* нет хранилища */
       }
     requestAnimationFrame(() => {
-      if (go !== null) document.getElementById(sectionId(Number(go)))?.scrollIntoView({ block: 'start' });
+      // номер раздела — из файла молитвы; на странице разделы могли сдвинуться (отрывки Торы дня)
+      const at = go === null ? -1 : sections.findIndex((s, i) => !s.extra && (s.src ?? i) >= Number(go));
+      if (go !== null) document.getElementById(sectionId(at < 0 ? Number(go) : at))?.scrollIntoView({ block: 'start' });
       else if (saved) {
         anchorRef.current = saved.i;
         if (saved.fs) enterFallback();
@@ -681,6 +697,11 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
     }
   };
   const shown = useMemo<Shown>(() => (allInserts ? null : todaysConds(prayer)), [allInserts, prayer]);
+  // Галель сегодня (Ханука, Рош ходеш, Хол ґа-моэд…): из Шахарита — переход к нему и обратно (владелец, 08.12.2026)
+  const hallelToday = useMemo(() => {
+    const c = todaysConds('shacharit');
+    return c.has('hallel') ? 'full' : c.has('halfhallel') ? 'half' : null;
+  }, []);
   const lines = useMemo(() => (data ? markMinyan(data.sections, splitLines(data.sections, shown)) : []), [data, shown]);
   const words = useMemo(() => lines.flat().flatMap((l) => l.words), [lines]);
   const groups = useMemo(() => lines.map((section, si) => groupLines(si, section)), [lines]);
@@ -955,7 +976,8 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
         {status === 'ready' && data && (
           <>
             <p className="rd-hint no-print">{t(withAudio ? 'siddur.tapAudio' : 'shn.tap')}</p>
-            {allInserts ? <p className="sd-auto no-print">{t('siddur.allNote')}</p> : shown && <TodayLine prayer={prayer} conds={shown} />}
+            {allInserts ? <p className="sd-auto no-print">{t('siddur.allNote')}</p> : shown && <TodayLine prayer={prayer} conds={shown} torah={torah} />}
+            {prayer === 'hallel' && <HallelBack />}
             <article className="shacharit-text">
               {sections.map((section, si) => (
                 <section className="shacharit-section" id={section.id} key={section.id}>
@@ -1012,9 +1034,11 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
                       </div>
                     );
                   })}
+                  {prayer === 'shacharit' && hallelToday && section.title === 'תפילת העמידה' && <HallelGo half={hallelToday === 'half'} />}
                 </section>
               ))}
             </article>
+            {prayer === 'hallel' && <HallelBack end />}
             <button
               type="button"
               className="sd-fullscreen-exit"
@@ -1051,6 +1075,7 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
                 </button>
               </div>
             )}
+            {torah && <p className="shacharit-credit">{t('torah.source')}</p>}
             {withAudio && (
               <p className="shacharit-credit">
                 {t('siddur.audioCredit')}{' '}
@@ -1100,8 +1125,8 @@ const AMIDAH: readonly Prayer[] = ['shacharit', 'mincha', 'maariv', 'beginners']
  * «Сегодня в сидуре: 3-й день Хануки — добавлено «Аль ґа-нисим», Галель; без Тахануна» — что календарь добавил и убрал
  * (ревью сидура, 07.12.2026: вставки появлялись и пропадали молча). Пусто — строки нет.
  */
-function TodayLine({ prayer, conds }: { prayer: Prayer; conds: ReadonlySet<string> }) {
-  const { t } = useI18n();
+function TodayLine({ prayer, conds, torah }: { prayer: Prayer; conds: ReadonlySet<string>; torah?: TorahNow | null }) {
+  const { t, locale } = useI18n();
   const has = (c: SiddurCond) => conds.has(c);
   const days: string[] = [];
   if (has('chanukah')) {
@@ -1128,6 +1153,7 @@ function TodayLine({ prayer, conds }: { prayer: Prayer; conds: ReadonlySet<strin
   if (added.length) parts.push(t('siddur.td.added', { x: added.join(', ') }));
   if ((prayer === 'shacharit' || prayer === 'mincha') && !has('tachanun')) parts.push(t('siddur.td.noTachanun'));
   if (amidah && prayer !== 'beginners') parts.push(t('siddur.td.season', { x: [n(has('geshem') ? 'geshem' : 'tal'), ...(has('matar') ? [n('matar')] : [n('bracha')])].join(', ') }));
+  if (torah) parts.push(t('siddur.td.torah', { x: torah.sum[locale === 'ru' || locale === 'de' ? locale : 'en'] }));
   if (!days.length && !parts.length) return null;
   return (
     <p className="sd-today no-print">
@@ -1146,4 +1172,147 @@ function showTip(e: React.PointerEvent<HTMLElement>) {
   for (const b of e.currentTarget.querySelectorAll('.tip-on')) b.classList.remove('tip-on');
   btn.classList.add('tip-on');
   window.setTimeout(() => btn.classList.remove('tip-on'), 2000);
+}
+
+type TorahNow = import('../core/torahReading').TorahReading & { sum: Record<'ru' | 'en' | 'de', string> };
+
+/**
+ * Чтение Торы — на своём месте в молитве (владелец, 07.12.2026: «раздел чтения Торы в меню сидура в соответствующем месте — после
+ * Тахануна или Амиды»): в Шахарите раздел «קריאת התורה» делится после благословения «Перед чтением», между ним и «После чтения» —
+ * отрывки дня, по разделу на алию; в день без чтения раздела нет. В Минху поста — вынос свитка, благословения, отрывки и поднятие
+ * перед Амидой (`torah-he.json`). Какой отрывок — `src/core/torahReading.ts`; номера разделов файла (`src`, `off`) сохраняются —
+ * по ним записи чтеца и меню других молитв.
+ */
+async function withTorahReading(text: ShacharitText, prayer: 'shacharit' | 'mincha'): Promise<{ text: ShacharitText; torah: TorahNow | null }> {
+  const m = await import('../core/torahReading');
+  const { prayerDay } = await import('../core/siddurDay');
+  const base = text.sections.map((s, i) => ({ ...s, src: i }));
+  const reading = m.readingsOn(prayerDay(prayer), m.inIsraelNow()).find((r) => r.mincha === (prayer === 'mincha'));
+  const at = base.findIndex((s) => s.title === 'קריאת התורה');
+  if (!reading) {
+    // нет чтения — нет и раздела (в Минху его и так нет)
+    return { text: { ...text, sections: at < 0 ? base : base.filter((_, i) => i !== at) }, torah: null };
+  }
+  const books = await Promise.all(reading.aliyot.map((a) => m.loadBook(a.k)));
+  const aliyot: ShacharitText['sections'] = reading.aliyot.map((a, i) => {
+    const name = m.BOOK_NAME[a.k];
+    const second = i > 0 && a.p !== undefined && reading.aliyot[i - 1].p !== undefined && a.p !== reading.aliyot[i - 1].p;
+    const ref = m.span(a.b, a.e);
+    return {
+      key: `Torah/${a.n}`,
+      title: `${m.ALIYAH_HE[a.n] ?? a.n} · ${name.he} ${m.spanHe(a.b, a.e)}`,
+      t: {
+        ru: `${ALIYAH_T.ru[a.n] ?? a.n}${second ? ' (второй свиток)' : ''} · ${name.ru} ${ref}`,
+        en: `${ALIYAH_T.en[a.n] ?? a.n}${second ? ' (second scroll)' : ''} · ${name.en} ${ref}`,
+        de: `${ALIYAH_T.de[a.n] ?? a.n}${second ? ' (zweite Rolle)' : ''} · ${name.de} ${ref}`,
+      },
+      lines: [m.versesOf(books[i], a.b, a.e).join(' ')],
+      extra: true,
+    };
+  });
+  const sum = { ru: m.summary(reading, 'ru'), en: m.summary(reading, 'en'), de: m.summary(reading, 'de') };
+  const torah = { ...reading, sum };
+  if (prayer === 'shacharit' && at >= 0) {
+    const sec = base[at];
+    // благословение перед чтением — строка с «אֲשֶׁר בָּחַר־בָּנוּ» (в файле — 10-я)
+    const k = sec.lines.findIndex((l) => /אשר בחר.?בנו/.test(l.replace(/[\u0591-\u05C7]/g, '')));
+    if (k < 0) return { text: { ...text, sections: [...base.slice(0, at + 1), ...aliyot, ...base.slice(at + 1)] }, torah };
+    const before = { ...sec, lines: sec.lines.slice(0, k + 1).map((l, i) => (i === k ? l.replace(/^⟦p⟧ /, '⟦pr-torah-before⟧ ') : l)) };
+    const after = {
+      ...sec,
+      key: `${sec.key}:after`,
+      title: 'אחרי הקריאה',
+      t: { ru: 'После чтения', en: 'After the reading', de: 'Nach der Lesung' },
+      lines: sec.lines.slice(k + 1).map((l, i) => (i === 0 ? l.replace(/^⟦p⟧ /, '⟦pr-torah-after⟧ ') : l)),
+      off: k + 1,
+    };
+    return { text: { ...text, sections: [...base.slice(0, at), before, ...aliyot, after, ...base.slice(at + 1)] }, torah };
+  }
+  // Минха поста: перед Амидой
+  const fixed = (await fetch('/reading/siddur/torah-he.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)) as ShacharitText | null;
+  if (!fixed) return { text: { ...text, sections: base }, torah: null };
+  const part = (title: string) => {
+    const s = fixed.sections.find((x) => x.title === title);
+    // «Эль эрех апаим» в Минху не говорят
+    return s ? [{ ...s, lines: s.lines.filter((l) => !l.includes('⟦erechapayim⟧')), extra: true }] : [];
+  };
+  const amidah = base.findIndex((s) => s.title === 'תפילת העמידה');
+  const ins = [...part('הוצאת ספר תורה'), ...part('ברכות התורה'), ...aliyot, ...part('הגבהה')];
+  const where = amidah < 0 ? base.length : amidah;
+  return { text: { ...text, sections: [...base.slice(0, where), ...ins, ...base.slice(where)] }, torah };
+}
+
+const ALIYAH_T: Record<'ru' | 'en' | 'de', Record<string, string>> = {
+  ru: { 1: 'Коэн', 2: 'Леви', 3: 'Третий', 4: 'Четвёртый', 5: 'Пятый', 6: 'Шестой', 7: 'Седьмой', M: 'Мафтир' },
+  en: { 1: 'Kohen', 2: 'Levi', 3: 'Third', 4: 'Fourth', 5: 'Fifth', 6: 'Sixth', 7: 'Seventh', M: 'Maftir' },
+  de: { 1: 'Kohen', 2: 'Levi', 3: 'Dritter', 4: 'Vierter', 5: 'Fünfter', 6: 'Sechster', 7: 'Siebter', M: 'Maftir' },
+};
+
+
+/** `#/reading/siddur` без молитвы — молитва по времени (`prayerNow`); адрес меняется без новой записи в истории */
+/** куда вернуться из Галеля: номер раздела Шахарита в файле молитвы — «Чтение Торы» (нет его сегодня — следующий) */
+const BACK_KEY = 'niflaot:siddur-back';
+const AFTER_HALLEL = 9;
+
+/** карточка в конце Амиды Шахарита в день Галеля */
+function HallelGo({ half }: { half: boolean }) {
+  const { t } = useI18n();
+  const go = () => {
+    try {
+      sessionStorage.setItem(BACK_KEY, JSON.stringify({ s: AFTER_HALLEL, t: Date.now() }));
+    } catch {
+      /* нет хранилища */
+    }
+  };
+  return (
+    <aside className="sd-hallel no-print">
+      <p>
+        <b>{t(half ? 'siddur.hl.half' : 'siddur.hl.today')}</b> {t('siddur.hl.when')}
+      </p>
+      <a className="btn" href="#/reading/siddur/hallel" onClick={go}>
+        {t('siddur.hl.go')}
+      </a>
+    </aside>
+  );
+}
+
+/** на странице Галеля: обратно в Шахарит, к месту после Галеля */
+function HallelBack({ end }: { end?: boolean }) {
+  const { t } = useI18n();
+  const back = () => {
+    let s = AFTER_HALLEL;
+    try {
+      const x = JSON.parse(sessionStorage.getItem(BACK_KEY) ?? 'null') as { s: number; t: number } | null;
+      if (x && typeof x.s === 'number' && Date.now() - x.t < 6 * 3600_000) s = x.s;
+      sessionStorage.setItem(GO_KEY, String(s));
+    } catch {
+      /* нет хранилища */
+    }
+  };
+  if (!end)
+    return (
+      <p className="sd-hallel-top no-print">
+        <a href="#/reading/siddur/shacharit" onClick={back}>
+          {t('siddur.hl.back')}
+        </a>
+      </p>
+    );
+  return (
+    <aside className="sd-hallel no-print">
+      <p>
+        <b>{t('siddur.hl.done')}</b> {t('siddur.hl.next')}
+      </p>
+      <a className="btn" href="#/reading/siddur/shacharit" onClick={back}>
+        {t('siddur.hl.return')}
+      </a>
+    </aside>
+  );
+}
+
+export function SiddurNow() {
+  const [prayer] = useState(() => prayerNow());
+  useEffect(() => {
+    history.replaceState(history.state, '', `#/reading/siddur/${prayer}`);
+  }, [prayer]);
+  return <ShacharitPage prayer={prayer} />;
 }
