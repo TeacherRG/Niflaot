@@ -16,7 +16,7 @@ import { parshaDaily } from '../core/turimDaily';
 import { lessonArt } from '../core/art';
 import { useMode } from '../core/mode';
 import { CoursesCard } from './CoursesCard';
-import { PATCHES_KEY, ZIP_KEY, patchesTile, zipTile } from '../core/zipReminder';
+import { GROUPS_TILE_KEY, PATCHES_KEY, WORD_DAY_TILE_KEY, ZIP_KEY, dayGameTile, patchesTile, zipTile } from '../core/zipReminder';
 import { todayIso, useHabit } from '../core/habit';
 import { chanukahNow } from '../core/chanukah';
 import { Dedication } from './Dedication';
@@ -28,7 +28,7 @@ import { certName, hebFinals, hebGuess, hebOnly, readMyName, saveMyName, SEFARIA
 /**
  * «Игры» (owner, 09.11.2026: «плитку переименуй в игры и свайпом сделай выбор игры»): one tile, the games side by side —
  * swipe (scroll-snap) or the dots; «Дрейдл» (#/dreidel) first — with a small hanukkiah of tonight's candles (owner, 07.12.2026:
- * «дрейдл на главную, zip — за дрейдлом»), then «Zip — стих Торы» (#/zip) and «Лоскуты гематрии» (#/patches).
+ * «дрейдл на главную, zip — за дрейдлом»), then «Zip — стих Торы» (#/zip), «Лоскуты гематрии» (#/patches), «Слово дня» (#/word-day) and «Четвёрки» (#/groups).
  * Around Hanukkah (from a month before to the eighth day) it opens on the dreidel, otherwise on the first game not played today.
  * `adults` — the book-like tile of the adults' home.
  */
@@ -44,6 +44,8 @@ function GamesTile({ adults = false }: { adults?: boolean }) {
   const today = todayIso();
   const z = zipTile(read(ZIP_KEY), today);
   const p = patchesTile(read(PATCHES_KEY), today);
+  const wd = dayGameTile(read(WORD_DAY_TILE_KEY), today);
+  const gr = dayGameTile(read(GROUPS_TILE_KEY), today);
   const ch = chanukahNow();
   // the candles lit this evening: tonight's (before the evening) or now's; the eighth day — all eight
   const candles = ch ? (ch.kind === 'day8' ? 8 : ch.kind === 'until' ? 0 : ch.n) : 0;
@@ -60,6 +62,8 @@ function GamesTile({ adults = false }: { adults?: boolean }) {
     { href: '#/dreidel', name: t('dr.title'), he: 'סְבִיבוֹן', icon: '🕎', sub: drSub, done: !ch, menorah: ch ? candles : null },
     { href: '#/zip', name: 'Zip', he: 'פָּסוּק', icon: '🧩', sub: t(z.today ? 'home.zipDone' : 'home.zipNew', { n: z.l }), done: z.today, menorah: null },
     { href: '#/patches', name: t('patches.short'), he: 'טְלָאִים', icon: '🟩', sub: t(p.today ? 'home.patchesDone' : 'home.patchesNew', { n: p.l }), done: p.today, menorah: null },
+    { href: '#/word-day', name: t('wd.title'), he: 'מִלַּת הַיּוֹם', icon: '🔤', sub: t(wd.today ? (wd.won ? 'home.wdWon' : 'home.wdLost') : 'home.wdNew'), done: wd.today, menorah: null },
+    { href: '#/groups', name: t('grp.title'), he: 'רְבִיעִיּוֹת', icon: '🟪', sub: t(gr.today ? (gr.won ? 'home.grpWon' : 'home.grpLost') : 'home.grpNew'), done: gr.today, menorah: null },
   ];
   const start = Math.max(0, games.findIndex((g) => !g.done));
   const [page, setPage] = useState(start);
