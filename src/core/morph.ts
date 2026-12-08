@@ -298,7 +298,7 @@ export function analyze(raw: string, locale: Locale): Analysis | null {
  * num — номер слова из words/<дата>.json ('H' — Четырёхбуквенное, 'n' — имя собственное), prevNum — у предыдущего слова, word — слово с огласовками,
  * raw — разбор OSHB («HR/Np|ב/יה»).
  */
-export type NameNote = 'gr.noteTetra' | 'gr.noteTetraE' | 'gr.noteAdni' | 'gr.noteYah' | 'gr.noteShaddai' | 'gr.noteElokim' | 'gr.noteEl' | 'gr.noteTzvaot';
+export type NameNote = 'gr.noteTetra' | 'gr.noteTetraE' | 'gr.noteAdni' | 'gr.noteYah' | 'gr.noteShaddai' | 'gr.noteElokim' | 'gr.noteEl' | 'gr.noteTzvaot' | 'gr.noteHalleluyah';
 export function holyName(num: string, prevNum: string, word: string, raw: string | 0 | undefined): { holy: boolean; note: NameNote | null } {
   const v = word.replace(/[֑-ֽ֯׀׃[\]]/g, '');
   const seg = typeof raw === 'string' ? raw.split('|')[1] ?? '' : '';
@@ -307,6 +307,8 @@ export function holyName(num: string, prevNum: string, word: string, raw: string
   // אֲדֹנִי с хириком — «господин мой» (Йеґошуа 5:14, к ангелу) — не Имя
   if (num === '136') return /נּ?ִ/.test(v) ? { holy: false, note: null } : { holy: true, note: 'gr.noteAdni' };
   if (num === 'n' && main === 'יה' && /הּ/.test(v)) return { holy: true, note: 'gr.noteYah' };
+  // הַלְלוּיָהּ одним словом (как в Теґилим Хабада): разбор — глагола הַלְלוּ, и пояснение, что в конце — Имя יָהּ
+  if (seg.replace(/\//g, '') === 'הללויה') return { holy: false, note: 'gr.noteHalleluyah' };
   if (num === 'n' && main === 'שדי') return { holy: true, note: 'gr.noteShaddai' };
   if (num === '430') return { holy: false, note: 'gr.noteElokim' };
   if (num === '410' || num === '433') return { holy: false, note: 'gr.noteEl' };

@@ -33,6 +33,9 @@ OUT = ROOT / 'public' / 'tanakh'
 _spec = importlib.util.spec_from_file_location('fetch_sources', ROOT / 'scripts' / 'fetch-sources.py')
 fs = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(fs)
+_rspec = importlib.util.spec_from_file_location('fetch_reading', ROOT / 'scripts' / 'fetch-reading.py')
+fr = importlib.util.module_from_spec(_rspec)
+_rspec.loader.exec_module(fr)  # halleluyah: הַלְלוּיָהּ одним словом в Теґилим, как в «Святом чтении»
 
 HE = 'Hebrew/Tanach with Nikkud.json'
 EN = 'English/Tanakh The Holy Scriptures, published by JPS.json'
@@ -219,7 +222,7 @@ def section_day(books, section, a, z):
         versions['he'] = fs.meta(he); versions['en'] = fs.meta(en)
         en_ch = en['text'][ch - 1] if ch - 1 < len(en['text']) else []
         verse = {'b': b['slug'], 'c': ch, 'v': v,
-                 'he': fs.clean(he['text'][ch - 1][v - 1], 'he', names=False),  # стих — Имена как на Sefaria
+                 'he': (fr.halleluyah if b['slug'] == 'psalms' else str)(fs.clean(he['text'][ch - 1][v - 1], 'he', names=False)),  # стих — Имена как на Sefaria; הַלְלוּיָהּ — одним словом
                  # the page shows the verse as plain text: no <i> (JPS italicizes «Selah», transliterations)
                  'en': en_places(re.sub(r'</?i>', '', fs.clean(en_ch[v - 1], 'en'))) if v - 1 < len(en_ch) else ''}
         if not verse['en']:

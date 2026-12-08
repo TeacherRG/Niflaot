@@ -1,0 +1,186 @@
+{
+ "neviim": [
+  {
+   "ref": "judges 1:16",
+   "q": {
+    "ru": "Кто был Кейни, тесть Моше, по словам Мецудат Давид?",
+    "en": "According to Metzudat David, who was the Kenite, the father-in-law of Moshe?",
+    "de": "Wer war nach Mezudat David der Keniter, der Schwiegervater von Mosche?"
+   },
+   "o": [
+    {
+     "ru": "Итро",
+     "en": "Yitro",
+     "de": "Jitro"
+    },
+    {
+     "ru": "Калев",
+     "en": "Caleb",
+     "de": "Kalew"
+    },
+    {
+     "ru": "Отниэль",
+     "en": "Othniel",
+     "de": "Otniel"
+    }
+   ]
+  },
+  {
+   "ref": "judges 1:17",
+   "q": {
+    "ru": "Как назвали город Цфат после того, как его предали заклятию?",
+    "en": "What was the town of Zephath named after it was proscribed?",
+    "de": "Wie nannte man die Stadt Zefat, nachdem man sie dem Bann geweiht hatte?"
+   },
+   "o": [
+    {
+     "ru": "Хорма",
+     "en": "Hormah",
+     "de": "Chorma"
+    },
+    {
+     "ru": "Луз",
+     "en": "Luz",
+     "de": "Lus"
+    },
+    {
+     "ru": "Кирьят-Арба",
+     "en": "Kiriath-arba",
+     "de": "Kirjat-Arba"
+    },
+    {
+     "ru": "Бейт-Эль",
+     "en": "Bethel",
+     "de": "Bet-El"
+    }
+   ]
+  },
+  {
+   "ref": "judges 1:19",
+   "q": {
+    "ru": "Почему Йеґуда не изгнал жителей долины?",
+    "en": "Why did Judah not dispossess the inhabitants of the plain?",
+    "de": "Warum vertrieb Jehuda die Bewohner der Ebene nicht?"
+   },
+   "o": [
+    {
+     "ru": "У них были железные колесницы",
+     "en": "They had iron chariots",
+     "de": "Sie hatten eiserne Wagen"
+    },
+    {
+     "ru": "Они заключили с ним мир",
+     "en": "They made peace with him",
+     "de": "Sie schlossen Frieden mit ihm"
+    },
+    {
+     "ru": "Он не успел до зимы",
+     "en": "He did not manage before winter",
+     "de": "Er schaffte es nicht vor dem Winter"
+    }
+   ]
+  },
+  {
+   "ref": "judges 1:23",
+   "q": {
+    "ru": "Как прежде назывался Бейт-Эль?",
+    "en": "What was Bethel formerly called?",
+    "de": "Wie hieß Bet-El früher?"
+   },
+   "o": [
+    {
+     "ru": "Луз",
+     "en": "Luz",
+     "de": "Lus"
+    },
+    {
+     "ru": "Двир",
+     "en": "Debir",
+     "de": "Dewir"
+    },
+    {
+     "ru": "Хорма",
+     "en": "Hormah",
+     "de": "Chorma"
+    }
+   ]
+  }
+ ],
+ "ketuvim": [
+  {
+   "ref": "psalms 38:18",
+   "q": {
+    "ru": "Что Давид говорит о своей боли?",
+    "en": "What does David say about his pain?",
+    "de": "Was sagt David über seinen Schmerz?"
+   },
+   "o": [
+    {
+     "ru": "Она всегда с ним",
+     "en": "It is always with him",
+     "de": "Er ist immer bei ihm"
+    },
+    {
+     "ru": "Она уже прошла",
+     "en": "It has already passed",
+     "de": "Er ist schon vorbei"
+    },
+    {
+     "ru": "Её причинили друзья",
+     "en": "His friends caused it",
+     "de": "Seine Freunde haben ihn verursacht"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 38:21",
+   "q": {
+    "ru": "За что враги противятся Давиду?",
+    "en": "Why do his enemies harass David?",
+    "de": "Warum feinden die Feinde David an?"
+   },
+   "o": [
+    {
+     "ru": "За то, что он стремится к добру",
+     "en": "For pursuing good",
+     "de": "Weil er dem Guten nachjagt"
+    },
+    {
+     "ru": "За то, что он их обидел",
+     "en": "For wronging them",
+     "de": "Weil er ihnen Unrecht getan hat"
+    },
+    {
+     "ru": "За то, что он стал царём",
+     "en": "For becoming king",
+     "de": "Weil er König geworden ist"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 38:23",
+   "q": {
+    "ru": "Как Давид называет Г-спода в последнем стихе?",
+    "en": "What does David call the L-rd in the last verse?",
+    "de": "Wie nennt David den Ewigen im letzten Vers?"
+   },
+   "o": [
+    {
+     "ru": "Моё спасение",
+     "en": "My deliverance",
+     "de": "Meine Rettung"
+    },
+    {
+     "ru": "Моя крепость",
+     "en": "My fortress",
+     "de": "Meine Burg"
+    },
+    {
+     "ru": "Мой пастух",
+     "en": "My shepherd",
+     "de": "Mein Hirte"
+    }
+   ]
+  }
+ ]
+}

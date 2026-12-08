@@ -1,6 +1,6 @@
 import { LESSONS } from '../lessons';
 import type { Lesson, LessonText } from '../lessons/types';
-import { NUMS, collectFacts, factMeaning, type Fact } from './facts';
+import { NUMS, collectFacts, factMeaning, factQ, type Fact } from './facts';
 import { plainWord } from './letterPuzzle';
 import type { DayEntry } from './turimDaily';
 
@@ -61,4 +61,4 @@ export function gemThought(f: EqFact, text: LessonText | undefined): string {
 export const sameNumber = (f: EqFact) => allEqFacts().filter((g) => g.v === f.v && g.id !== f.id);
 
 /** the equality as one line: «וילך = 66 = בו ביום» */
-export const gemLine = (f: EqFact) => [f.q, String(f.v), ...f.rest.filter((p) => !NUMS.test(p))].join(' = ');
+export const gemLine = (f: EqFact) => [factQ(f), String(f.v), ...f.rest.filter((p) => !NUMS.test(p))].join(' = ');

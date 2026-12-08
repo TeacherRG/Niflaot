@@ -1,0 +1,206 @@
+{
+ "neviim": [
+  {
+   "ref": "joshua 24:30",
+   "q": {
+    "ru": "Где похоронили Йеґошуа?",
+    "en": "Where was Joshua buried?",
+    "de": "Wo wurde Jehoschua begraben?"
+   },
+   "o": [
+    {
+     "ru": "В Тимнат-Серахе на горе Эфраима",
+     "en": "In Timnath-serah in the hill country of Ephraim",
+     "de": "In Timnat-Serach auf dem Gebirge Efrajim"
+    },
+    {
+     "ru": "В Шхеме",
+     "en": "At Shechem",
+     "de": "In Schechem"
+    },
+    {
+     "ru": "В Хевроне",
+     "en": "In Hebron",
+     "de": "In Chewron"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 24:32",
+   "q": {
+    "ru": "Почему, по Раши, кости Йосефа похоронили именно в Шхеме?",
+    "en": "According to Rashi, why were Yosef's bones buried at Shechem?",
+    "de": "Warum wurden nach Raschi die Gebeine Josefs gerade in Schechem begraben?"
+   },
+   "o": [
+    {
+     "ru": "Из Шхема его украли — в Шхем его вернули",
+     "en": "He was stolen from Shechem — to Shechem he was returned",
+     "de": "Aus Schechem hatte man ihn gestohlen – nach Schechem brachte man ihn zurück"
+    },
+    {
+     "ru": "Потому что там стоял Ковчег",
+     "en": "Because the Ark stood there",
+     "de": "Weil dort die Lade stand"
+    },
+    {
+     "ru": "Потому что там жил Элазар",
+     "en": "Because Elazar lived there",
+     "de": "Weil Elasar dort wohnte"
+    }
+   ]
+  },
+  {
+   "ref": "judges 1:1",
+   "q": {
+    "ru": "Как, по Мецудат Давид, сыны Израиля спросили Г-спода?",
+    "en": "According to Metzudat David, how did the Israelites inquire of the L-rd?",
+    "de": "Wie fragten die Kinder Israels nach Mezudat David den Ewigen?"
+   },
+   "o": [
+    {
+     "ru": "Через урим и тумим",
+     "en": "Through the Urim and Tummim",
+     "de": "Durch die Urim und Tumim"
+    },
+    {
+     "ru": "Через пророка Шмуэля",
+     "en": "Through the prophet Samuel",
+     "de": "Durch den Propheten Schmuel"
+    },
+    {
+     "ru": "Бросив жребий",
+     "en": "By casting lots",
+     "de": "Indem sie das Los warfen"
+    }
+   ]
+  },
+  {
+   "ref": "judges 1:3",
+   "q": {
+    "ru": "Кого колено Йеґуды позвало с собой воевать с кнаанеями?",
+    "en": "Whom did the tribe of Judah call to fight the Canaanites with it?",
+    "de": "Wen rief der Stamm Jehuda, um mit ihm gegen die Kenaaniter zu kämpfen?"
+   },
+   "o": [
+    {
+     "ru": "Колено Шимона",
+     "en": "The tribe of Simeon",
+     "de": "Den Stamm Schimon"
+    },
+    {
+     "ru": "Колено Биньямина",
+     "en": "The tribe of Benjamin",
+     "de": "Den Stamm Binjamin"
+    },
+    {
+     "ru": "Колено Эфраима",
+     "en": "The tribe of Ephraim",
+     "de": "Den Stamm Efrajim"
+    }
+   ]
+  }
+ ],
+ "ketuvim": [
+  {
+   "ref": "psalms 38:1",
+   "q": {
+    "ru": "Для чего, по Мецудат Давид, составлена эта песнь «чтобы напомнить»?",
+    "en": "According to Metzudat David, why was this song “lehazkir” composed?",
+    "de": "Wozu wurde dieses Lied „um zu erinnern“ nach Mezudat David verfasst?"
+   },
+   "o": [
+    {
+     "ru": "Чтобы тот, кого угнетают страдания, молился такими словами",
+     "en": "So that one oppressed by suffering would pray with these words",
+     "de": "Damit der, den Leiden bedrücken, mit diesen Worten betet"
+    },
+    {
+     "ru": "Чтобы петь её в Храме в праздник",
+     "en": "To be sung in the Temple on a festival",
+     "de": "Um sie am Fest im Tempel zu singen"
+    },
+    {
+     "ru": "Чтобы вспомнить победу над врагами",
+     "en": "To remember a victory over enemies",
+     "de": "Um an einen Sieg über Feinde zu erinnern"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 38:3",
+   "q": {
+    "ru": "Что, по Раши, натянуло лук, чтобы пустить в Давида стрелы?",
+    "en": "According to Rashi, what drew the bow to shoot the arrows at David?",
+    "de": "Was spannte nach Raschi den Bogen, um die Pfeile auf David zu schießen?"
+   },
+   "o": [
+    {
+     "ru": "Рука Всевышнего опустилась на лук",
+     "en": "The hand of the Almighty came down upon the bow",
+     "de": "Die Hand des Allmächtigen senkte sich auf den Bogen"
+    },
+    {
+     "ru": "Рука врага",
+     "en": "The hand of an enemy",
+     "de": "Die Hand eines Feindes"
+    },
+    {
+     "ru": "Сильный ветер",
+     "en": "A strong wind",
+     "de": "Ein starker Wind"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 38:5",
+   "q": {
+    "ru": "С чем Давид сравнивает свои грехи?",
+    "en": "To what does David compare his sins?",
+    "de": "Womit vergleicht David seine Sünden?"
+   },
+   "o": [
+    {
+     "ru": "С тяжким бременем и водой, перешедшей через голову",
+     "en": "With a heavy burden and with water passing over the head",
+     "de": "Mit einer schweren Last und mit Wasser, das über den Kopf geht"
+    },
+    {
+     "ru": "С облаком, которое быстро уходит",
+     "en": "With a cloud that soon passes",
+     "de": "Mit einer Wolke, die schnell vergeht"
+    },
+    {
+     "ru": "С тенью на закате",
+     "en": "With a shadow at sunset",
+     "de": "Mit einem Schatten bei Sonnenuntergang"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 38:6",
+   "q": {
+    "ru": "Что, по Мецудат Давид, значит «из-за моей глупости»?",
+    "en": "According to Metzudat David, what does “because of my folly” mean?",
+    "de": "Was bedeutet nach Mezudat David „wegen meiner Torheit“?"
+   },
+   "o": [
+    {
+     "ru": "Из-за моих грехов: человек грешит, только если в него вошёл дух глупости",
+     "en": "Because of my sins: a person sins only if a spirit of folly has entered him",
+     "de": "Wegen meiner Sünden: Ein Mensch sündigt nur, wenn ein Geist der Torheit in ihn gefahren ist"
+    },
+    {
+     "ru": "Из-за того, что я мало учился",
+     "en": "Because I studied too little",
+     "de": "Weil ich zu wenig gelernt habe"
+    },
+    {
+     "ru": "Из-за плохого лекаря",
+     "en": "Because of a bad physician",
+     "de": "Wegen eines schlechten Arztes"
+    }
+   ]
+  }
+ ]
+}

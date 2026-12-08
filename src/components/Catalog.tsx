@@ -20,7 +20,7 @@ import { GROUPS_TILE_KEY, PATCHES_KEY, WORD_DAY_TILE_KEY, ZIP_KEY, dayGameTile, 
 import { todayIso, useHabit } from '../core/habit';
 import { chanukahNow } from '../core/chanukah';
 import { Dedication } from './Dedication';
-import { NUMS, collectFacts, type Fact } from '../core/facts';
+import { NUMS, collectFacts, factQ, type Fact } from '../core/facts';
 import { displayNames } from '../core/names';
 import { headOf, loadDict, nextWords, today, unlearnedWords, useWordStore, type Dict, type WordLang } from '../core/words';
 import { certName, hebFinals, hebGuess, hebOnly, readMyName, saveMyName, SEFARIA_BOOKS, versesFor, type MyName, type MyVerses, type Verse } from '../core/myVerse';
@@ -274,6 +274,80 @@ function HomeTicker() {
   return kind === 'words' ? <WordsTicker head={head} /> : kind === 'verse' ? <VerseTicker head={head} /> : <GematriaTicker head={head} />;
 }
 
+/**
+ * The window of a feed: the list (two copies, one after the other) moves up by itself, and the reader can scroll it
+ * either way — finger, mouse wheel, keyboard (owner, 08.12.2026: «чтобы пользователь мог сам прокрутить ленту в желаемую
+ * сторону — назад, вперёд»). The window is a real scroll box: the feed is its scrollTop, moved a little every frame; the
+ * reader's own scroll stops it for HOLD ms, then it goes on from there. Near the end of the box it jumps back by one copy
+ * (the same picture), near the start — forward, so the feed has no ends. Under the mouse or focus it stands still;
+ * «уменьшить движение» — no motion at all, only the list to scroll.
+ */
+const HOLD = 4000;
+function TickWin({ paused, secs, children }: { paused: boolean; secs: number; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const stop = useRef({ paused, until: 0, hover: false });
+  stop.current.paused = paused;
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const half = () => el.scrollHeight / 2;
+    let pos = el.scrollTop;
+    let last = performance.now();
+    let raf = 0;
+    const wrap = () => {
+      if (still) return;
+      const h = half();
+      if (h <= el.clientHeight) return;
+      // x and x ± h show the same picture: jump only near the real ends of the box
+      if (el.scrollTop > 2 * h - el.clientHeight - 2) el.scrollTop -= h;
+      else if (el.scrollTop < 2) el.scrollTop += h;
+    };
+    const frame = (now: number) => {
+      const dt = Math.min(now - last, 100);
+      last = now;
+      const s = stop.current;
+      const moving = !still && !s.paused && !s.hover && now > s.until && !el.contains(document.activeElement) && half() > el.clientHeight;
+      if (moving) {
+        pos += (half() / Math.max(secs, 1)) * (dt / 1000);
+        if (pos > 2 * half() - el.clientHeight - 2) pos -= half();
+        el.scrollTop = pos;
+      } else pos = el.scrollTop;
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+    const hold = () => {
+      stop.current.until = performance.now() + HOLD;
+    };
+    // our own small steps come back rounded to whole pixels — keep the exact position unless the box really moved (the
+    // reader scrolled, or the feed jumped by one copy)
+    const onScroll = () => {
+      wrap();
+      if (Math.abs(el.scrollTop - pos) > 1.5) pos = el.scrollTop;
+    };
+    const over = (e: PointerEvent) => {
+      if (e.pointerType === 'mouse') stop.current.hover = e.type === 'pointerenter';
+    };
+    const opts = { passive: true } as const;
+    el.addEventListener('scroll', onScroll, opts);
+    for (const ev of ['wheel', 'touchstart', 'touchmove', 'pointerdown', 'keydown'] as const) el.addEventListener(ev, hold, opts);
+    el.addEventListener('pointerenter', over);
+    el.addEventListener('pointerleave', over);
+    return () => {
+      cancelAnimationFrame(raf);
+      el.removeEventListener('scroll', onScroll);
+      for (const ev of ['wheel', 'touchstart', 'touchmove', 'pointerdown', 'keydown'] as const) el.removeEventListener(ev, hold);
+      el.removeEventListener('pointerenter', over);
+      el.removeEventListener('pointerleave', over);
+    };
+  }, [secs]);
+  return (
+    <div className="a-tick-win" ref={ref}>
+      {children}
+    </div>
+  );
+}
+
 /** The head of a feed: the switch (or the title) and ⏸ / ▶. */
 function TickHead({ paused, setPaused, children }: { paused: boolean; setPaused: (f: (x: boolean) => boolean) => void; children: ReactNode }) {
   const { t } = useI18n();
@@ -342,14 +416,14 @@ function WordsTicker({ head }: { head: ReactNode }) {
         {head}
       </TickHead>
       {fresh && dict && <p className="a-tick-note">{t('home.tickerNew')}</p>}
-      <div className="a-tick-win">
+      <TickWin paused={paused} secs={loop.length * 4}>
         {dict && ids.length > 0 && (
-          <ul style={{ animationDuration: `${loop.length * 4}s` }}>
+          <ul>
             {loop.map((id, k) => row(id, false, k))}
             {loop.map((id, k) => row(id, true, k))}
           </ul>
         )}
-      </div>
+      </TickWin>
     </section>
   );
 }
@@ -477,12 +551,12 @@ function VerseTicker({ head }: { head: ReactNode }) {
       ) : !items.length ? (
         <p className="a-tick-note">{t('home.myVerseNone')}</p>
       ) : (
-        <div className="a-tick-win">
-          <ul style={{ animationDuration: `${loop.length * 6}s` }}>
+        <TickWin paused={paused} secs={loop.length * 6}>
+          <ul>
             {loop.map((it, k) => row(it, false, k))}
             {loop.map((it, k) => row(it, true, k))}
           </ul>
-        </div>
+        </TickWin>
       )}
     </section>
   );
@@ -563,7 +637,7 @@ function GematriaTicker({ head }: { head: ReactNode }) {
       <li key={`${copy ? 'b' : 'a'}${f.id}`} aria-hidden={copy || undefined}>
         <a href={`#/facts/${f.id}`} tabIndex={copy ? -1 : undefined}>
           <span dir="rtl">
-            {[f.q, ...f.rest].map((p, i) => (
+            {[factQ(f), ...f.rest].map((p, i) => (
               <Fragment key={i}>
                 {i > 0 && <span className="a-tick-eq"> = </span>}
                 {NUMS.test(p) ? <b className="a-tick-n">{p}</b> : <span className="he">{displayNames(p)}</span>}
@@ -580,12 +654,12 @@ function GematriaTicker({ head }: { head: ReactNode }) {
       <TickHead paused={paused} setPaused={setPaused}>
         {head}
       </TickHead>
-      <div className="a-tick-win">
-        <ul style={{ animationDuration: `${facts.length * 4}s` }}>
+      <TickWin paused={paused} secs={facts.length * 4}>
+        <ul>
           {facts.map((f) => row(f, false))}
           {facts.map((f) => row(f, true))}
         </ul>
-      </div>
+      </TickWin>
     </section>
   );
 }

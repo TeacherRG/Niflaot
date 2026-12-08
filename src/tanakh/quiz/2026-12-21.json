@@ -1,0 +1,206 @@
+{
+ "neviim": [
+  {
+   "ref": "joshua 24:7",
+   "q": {
+    "ru": "Что Г-сподь положил между Израилем и египтянами?",
+    "en": "What did the L-rd put between Israel and the Egyptians?",
+    "de": "Was setzte der Ewige zwischen Israel und die Ägypter?"
+   },
+   "o": [
+    {
+     "ru": "Мрак",
+     "en": "Darkness",
+     "de": "Dunkelheit"
+    },
+    {
+     "ru": "Высокую стену",
+     "en": "A high wall",
+     "de": "Eine hohe Mauer"
+    },
+    {
+     "ru": "Огненную реку",
+     "en": "A river of fire",
+     "de": "Einen Feuerstrom"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 24:9",
+   "q": {
+    "ru": "Кого Балак позвал проклясть Израиль?",
+    "en": "Whom did Balak send for to curse Israel?",
+    "de": "Wen ließ Balak rufen, um Israel zu verfluchen?"
+   },
+   "o": [
+    {
+     "ru": "Билама, сына Беора",
+     "en": "Balaam son of Beor",
+     "de": "Bilam, den Sohn Beors"
+    },
+    {
+     "ru": "Сихона, царя эмореев",
+     "en": "Sihon, king of the Amorites",
+     "de": "Sichon, den König der Emoriter"
+    },
+    {
+     "ru": "Ога, царя Башана",
+     "en": "Og, king of Bashan",
+     "de": "Og, den König von Baschan"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 24:13",
+   "q": {
+    "ru": "Какую землю, по словам Йеґошуа, получил Израиль?",
+    "en": "According to Joshua, what kind of land did Israel receive?",
+    "de": "Was für ein Land bekam Israel nach Jehoschuas Worten?"
+   },
+   "o": [
+    {
+     "ru": "Землю, над которой не трудился, и города, которых не строил",
+     "en": "A land it did not labor for and towns it did not build",
+     "de": "Ein Land, um das es sich nicht gemüht hatte, und Städte, die es nicht gebaut hatte"
+    },
+    {
+     "ru": "Пустую землю, которую пришлось обрабатывать",
+     "en": "An empty land that had to be cultivated",
+     "de": "Ein leeres Land, das man erst bebauen musste"
+    },
+    {
+     "ru": "Землю, купленную у кнаанеев",
+     "en": "A land bought from the Canaanites",
+     "de": "Ein Land, das man den Kenaanitern abgekauft hatte"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 24:15",
+   "q": {
+    "ru": "Что сказал Йеґошуа о себе и своём доме?",
+    "en": "What did Joshua say about himself and his household?",
+    "de": "Was sagte Jehoschua über sich und sein Haus?"
+   },
+   "o": [
+    {
+     "ru": "«Я и мой дом будем служить Г-споду»",
+     "en": "“I and my household will serve the L-rd”",
+     "de": "„Ich und mein Haus wollen dem Ewigen dienen“"
+    },
+    {
+     "ru": "«Мы вернёмся в Египет»",
+     "en": "“We will return to Egypt”",
+     "de": "„Wir kehren nach Ägypten zurück“"
+    },
+    {
+     "ru": "«Мы уйдём за Ярден»",
+     "en": "“We will go beyond the Jordan”",
+     "de": "„Wir ziehen über den Jarden“"
+    }
+   ]
+  }
+ ],
+ "ketuvim": [
+  {
+   "ref": "psalms 37:21",
+   "q": {
+    "ru": "Чем праведник отличается от нечестивого, который берёт взаймы и не отдаёт?",
+    "en": "How does the righteous man differ from the wicked man who borrows and does not repay?",
+    "de": "Wie unterscheidet sich der Gerechte vom Bösen, der borgt und nicht zurückzahlt?"
+   },
+   "o": [
+    {
+     "ru": "Он щедр и даёт",
+     "en": "He is generous and keeps giving",
+     "de": "Er ist großzügig und gibt"
+    },
+    {
+     "ru": "Он никогда не берёт взаймы",
+     "en": "He never borrows",
+     "de": "Er borgt nie"
+    },
+    {
+     "ru": "Он требует долг вдвойне",
+     "en": "He demands double repayment",
+     "de": "Er verlangt das Doppelte zurück"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 37:24",
+   "q": {
+    "ru": "Что будет, если человек, чей путь угоден Г-споду, споткнётся?",
+    "en": "What happens if a man whose way pleases the L-rd stumbles?",
+    "de": "Was geschieht, wenn ein Mann strauchelt, an dessen Weg der Ewige Gefallen hat?"
+   },
+   "o": [
+    {
+     "ru": "Не упадёт: Г-сподь поддерживает его",
+     "en": "He will not fall: the L-rd supports him",
+     "de": "Er fällt nicht hin: Der Ewige stützt ihn"
+    },
+    {
+     "ru": "Упадёт и больше не встанет",
+     "en": "He will fall and not rise again",
+     "de": "Er fällt und steht nicht wieder auf"
+    },
+    {
+     "ru": "Его оставят друзья",
+     "en": "His friends will abandon him",
+     "de": "Seine Freunde verlassen ihn"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 37:25",
+   "q": {
+    "ru": "Чего, по словам Давида, он не видел ни в юности, ни в старости?",
+    "en": "What did David say he had never seen, young or old?",
+    "de": "Was hat David nach seinen Worten nie gesehen, weder jung noch alt?"
+   },
+   "o": [
+    {
+     "ru": "Праведника оставленным и его детей — просящими хлеба",
+     "en": "A righteous man abandoned or his children seeking bread",
+     "de": "Einen Gerechten verlassen und seine Kinder um Brot betteln"
+    },
+    {
+     "ru": "Нечестивого богатым",
+     "en": "A wicked man rich",
+     "de": "Einen reichen Bösen"
+    },
+    {
+     "ru": "Голода в земле",
+     "en": "Famine in the land",
+     "de": "Hunger im Land"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 37:29",
+   "q": {
+    "ru": "Что унаследуют праведники?",
+    "en": "What shall the righteous inherit?",
+    "de": "Was werden die Gerechten erben?"
+   },
+   "o": [
+    {
+     "ru": "Землю — и будут жить на ней вечно",
+     "en": "The land — and abide in it forever",
+     "de": "Das Land – und für immer darin wohnen"
+    },
+    {
+     "ru": "Имущество нечестивых",
+     "en": "The wealth of the wicked",
+     "de": "Den Reichtum der Bösen"
+    },
+    {
+     "ru": "Царство над народами",
+     "en": "Kingship over the nations",
+     "de": "Die Herrschaft über die Völker"
+    }
+   ]
+  }
+ ]
+}

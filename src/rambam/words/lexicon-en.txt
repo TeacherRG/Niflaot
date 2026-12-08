@@ -1227,3 +1227,96 @@
 תשלומין|payment, restitution
 לכם|to you, of yours
 ההנה|to give benefit (to another)
+אמירה|statement, words
+גנבה|theft
+גוסס|one on his deathbed
+דָמָה|to resemble
+השאיל|to lend (an article)
+הודאה|admission
+חלוצה|a woman released through chalitzah
+חשוד|suspect
+טיב|nature, business ("what is it doing here")
+כתבה|ketubah — the marriage contract and the payment due to the wife by it
+כת|group (of witnesses)
+מארסה|consecrated (betrothed)
+נגנב|to be stolen
+נסתר|to seclude herself (a wife warned by her husband)
+נפסל|to become disqualified
+סתירה|seclusion (of a wife with the man she was warned about)
+סמא|to blind
+סוטה|sotah — a wife suspected of adultery
+עכשו|now
+קנוי|a husband's warning (out of jealousy)
+תביעה|claim
+אים|to warn, to intimidate
+איום|warning
+אהרן|Aaron (the High Priest)
+אחריות|responsibility
+אריס|sharecropper
+גויל|parchment
+דכי|pure (Aramaic)
+הוה|to be (Aramaic)
+הדיר|to impose a vow (on another)
+הדר|to venerate, to honor
+הדור|honor, veneration
+הכחיש|to deny, to contradict
+הפקיר|to declare ownerless
+הקדים|to do beforehand, to precede
+התנה|to make a stipulation
+התול|mockery, jest
+הסת|heset (a Rabbinic oath)
+הפקר|ownerless property (hefker)
+הראה|to show
+הבטה|a look, looking
+הזכרה|mention (of G-d's name)
+הוראה|ruling, instruction
+זכות|merit
+זריקה|sprinkling (of the blood of a sacrifice)
+זרז|to spur on
+זר|a non-priest, an outsider
+חפה|to cover
+חזן|synagogue attendant (chazan)
+חובה|obligation
+חוטא|sinner
+טובה|good, benefit
+ירושלים|Jerusalem
+כנסת|assembly (in «beit ha-knesset» — synagogue)
+כלה|to destroy, to consume
+כעס|anger
+לקוח|purchaser
+מהלל|praised
+מלמד|teacher
+מרחק|distant
+מחה|to protest
+מינות|heresy
+מדר|forbidden by a vow
+מפקר|ownerless
+נדד|to drift away (Aramaic)
+נכסים|property
+נקיטה|holding
+נדוי|ostracism (niddui)
+נזדעזע|to tremble
+נכבד|honored, glorious
+נפרע|to be exacted (of punishment)
+נתכפר|to be atoned
+נקף|to trouble (lit. "to knock")
+נורא|awesome
+סליק|to be completed (Aramaic)
+סיעתא|help (Aramaic)
+פאר|to glorify
+קדוש|sanctification
+קונם|konam (substitute for korban in a vow)
+רביע|a quarter
+שמיא|heaven (Aramaic)
+שמתא|ban (shamta, Aramaic)
+שונא|enemy, one who hates
+תינוק|child
+שִׁתֵף|to associate
+עָרֵב|guarantor
+מְקֻדָשׁ|sanctified
+להו|(Aramaic particle)
+נֶחְלַק|to be divided
+קונח|konach (substitute for korban in a vow)
+קונז|konaz (substitute for korban in a vow)
+חרק|cherek (substitute for cherem in a vow)
+חרף|cheref (substitute for cherem in a vow)

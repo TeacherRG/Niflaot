@@ -131,7 +131,9 @@ function sounds(word: string): Sound[] {
     }
     if (l.v === ':') {
       // a sheva is read at the start of the word and after another sheva (not at the end of the word)
-      const read: boolean = !last && (i === 0 || prevSheva) && !(next && next.c === 'ו' && next.dagesh && !next.v);
+      // …and under the first of two identical letters (הַלְלוּ — ha-le-lu, סוֹבְבִים — so-ve-vim): a shva na by the grammar
+      const twin = !!next && next.c === l.c && !l.dagesh;
+      const read: boolean = !last && (i === 0 || prevSheva || twin) && !(next && next.c === 'ו' && next.dagesh && !next.v);
       if (read) out.push({ k: 'v', s: 'e' });
       prevSheva = !read;
     } else {
@@ -163,6 +165,16 @@ export function readHebrew(word: string, lang: ReadLang): string {
     if (!name[1]) return hashem;
     const k = [...plain].findIndex((ch, i) => ch === 'י' && plain.slice(0, i).replace(/[^א-ת]/g, '') === name[1]);
     return `${readHebrew(plain.slice(0, k), lang)}-${hashem}`;
+  }
+  // the Name יָהּ (with a mapik) — outside prayer with ק, as Elokim: «Ка» (בְּיָהּ — бе-Ка); הַלְלוּיָהּ, one word as in Chabad Tehillim — «ґалелу-Ка»
+  const kah = lang === 'ru' ? 'Ка' : 'Kah';
+  const yah = bare.replace(/[-־]/g, '').match(/^(.*)יה$/);
+  if (yah && /הּ$|ה\u05BC/.test(plain.replace(/[֑-ֽ֯]/g, '').slice(-3)) && (/^[והבכלמש]?$/.test(yah[1]) || yah[1].endsWith('הללו'))) {
+    if (!yah[1]) return kah;
+    const k = [...plain].findIndex((ch, i) => ch === 'י' && plain.slice(0, i).replace(/[^א-ת]/g, '') === yah[1]);
+    const pre = plain.slice(0, k).replace(/[-־]$/, '');
+    // a prefix with a shva (בְּ, לְ) is read with «e» before the Name: «бе-Ка»
+    return `${readHebrew(pre, lang).replace(/ь$/, '')}${/\u05B0[֑-ֽ֯]*$/.test(pre) ? (lang === 'ru' ? 'е' : 'e') : ''}-${kah}`;
   }
   // אֱלֹהִים and its forms (and צְבָאוֹת after it is read as written): outside prayer — with ק, as the project writes (Элоким)
   if (/^[והבכלמש]*אלה(ים|יכם|יכן|ינו|יך|יו|יה|יהם|י)$/.test(bare.replace(/[-־]/g, ''))) {

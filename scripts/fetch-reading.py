@@ -30,6 +30,16 @@ def qere(v):
     return re.sub(r'\s+', ' ', v).strip()
 
 
+# הַלְלוּיָהּ — одним словом, как в Теґилим и сидуре Хабада (владелец, 08.12.2026: «в наших книгах Теґилим ґалелуя пишется вместе»);
+# в «Tanach with Ta'amei Hamikra» — через макаф или двумя словами (111:1, 135:1…). יְהַלְלוּ יְהוָה (22:27) — не оно.
+_M = '[\u0591-\u05C7]*'
+HALLELUYAH = re.compile(rf'(?<![\u05D0-\u05EA\u0591-\u05C7])(ה{_M}ל{_M}ל{_M}ו{_M})[\s\u05BE]+(?=י{_M}ה{_M}(?![\u05D0-\u05EA]))')
+
+
+def halleluyah(v):
+    return HALLELUYAH.sub(r'\1', v)
+
+
 def words(v):
     """Слова для счёта: через пробел и макаф, без пасека (׀)."""
     return [w for w in SEP.split(v) if re.search('[א-ת]', w)]
@@ -40,7 +50,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     counts = []
     for c, ch in enumerate(d['text'], 1):
-        verses = [fs.clean(qere(v), 'he', names=False) for v in ch]
+        verses = [halleluyah(fs.clean(qere(v), 'he', names=False)) for v in ch]
         assert all(v and '[' not in v and '(' not in v for v in verses), c
         (OUT / f'{c}.json').write_text(json.dumps({'c': c, 'v': verses}, ensure_ascii=False) + '\n', encoding='utf-8')
         counts.append(sum(len(words(v)) for v in verses))

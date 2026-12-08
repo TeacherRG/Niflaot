@@ -38,6 +38,7 @@ import {
   splitLong,
   startTimes,
   stripTaamim,
+  glossSize,
   todayISO,
   tokens,
   weekdayOf,
@@ -977,8 +978,8 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
                                   <>
                                     {view.tr !== 'he' && <span className="rd-tr-w">{trs[i]}</span>}
                                     {x.w > 0 && (
-                                      <span className="rd-gl-w" lang="de" dir="ltr">
-                                        {gls?.[i] ?? '…'}
+                                      <span className={`rd-gl-w${glossSize(gls?.[i] ?? '')}`} lang="de" dir="ltr">
+                                        {gls ? gls[i] || '\u00a0' : '…'}
                                       </span>
                                     )}
                                     {view.tr !== 'tr' && (

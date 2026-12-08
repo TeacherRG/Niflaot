@@ -2,7 +2,7 @@ import { createPortal } from 'react-dom';
 import { useBeaconPop } from './beaconPop';
 import { useI18n } from '../i18n';
 import { PARSHIOT } from '../lessons';
-import { hebrewParts } from '../core/facts';
+import { factQ, hebrewParts } from '../core/facts';
 import { allEqFacts, gemLine, gemThought, phraseRange, sameNumber, type EqFact } from '../core/turimGems';
 import { BeaconButton } from './WordPop';
 
@@ -20,7 +20,7 @@ export function GemVerse({ text, marks }: { text: string; marks: { f: EqFact; ra
         if (!m) return p;
         return (
           <span key={i}>
-            {n === m.range[0] && <BeaconButton g k={m.f.id} label={`${t('gem.title')}: ${m.f.q} = ${m.f.v}`} />}
+            {n === m.range[0] && <BeaconButton g k={m.f.id} label={`${t('gem.title')}: ${factQ(m.f)} = ${m.f.v}`} />}
             <span className="tk-key" data-g={m.f.id}>
               {p}
             </span>
@@ -52,7 +52,7 @@ export function GemRow({ facts }: { facts: EqFact[] }) {
     <p className="gp-row no-print">
       {facts.map((f) => (
         <span key={f.id} className="gp-chip">
-          <BeaconButton g k={f.id} label={`${t('gem.title')}: ${f.q} = ${f.v}`} />
+          <BeaconButton g k={f.id} label={`${t('gem.title')}: ${factQ(f)} = ${f.v}`} />
           <span className="he tk-key" lang="he" data-g={f.id}>
             {f.q.split(' + ')[0]}
           </span>

@@ -1046,6 +1046,29 @@ p.calc .he{font-family:var(--f-he);font-size:1.2em;font-weight:700;color:var(--i
 .read-riddle.here,.mi.here{outline:3px solid var(--gold-2);outline-offset:2px;scroll-margin-top:72px}
 .fact-foot a{color:var(--tchelet);font-weight:600;text-decoration:none}
 .fact-foot a:hover{text-decoration:underline}
+.facts-gem{margin:8px auto 0;max-width:62ch;font-size:14px;line-height:1.45;color:var(--muted)}
+/* an equality as two sides (owner, 08.12.2026): who says it, the Hebrew, its own translation, its number; «=» between */
+.fact>.fact-sides{background:none;padding:0;display:flex;flex-direction:column;align-items:stretch;gap:0}
+.fact-side{display:grid;justify-items:center;gap:4px;padding:10px 12px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
+.fact-side.torah{background:var(--tc-soft);border-color:transparent}
+.fact-side-l{font:700 11.5px/1.2 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--tc)}
+.fact-side .fact-w small{font-size:13.5px;max-width:28ch}
+.fact-side-n{font-size:14px;color:var(--muted)}
+.fact-side-n .num{font-family:var(--f-num)}
+.fact-side-n b.num{font-size:24px;color:var(--gold-deep);line-height:1.2;vertical-align:middle}
+.fact-kolel{text-decoration:underline dotted;cursor:help;font-size:12.5px}
+.fact-eq{align-self:center;display:grid;place-items:center;width:34px;height:34px;margin:-7px 0;position:relative;z-index:1;border-radius:50%;background:var(--gold);color:var(--on-gold);font:700 22px/1 var(--f-num)}
+.fact-take{align-self:center;margin:4px 0;font-size:13px;font-weight:600;color:var(--tc)}
+.fact-side mark{background:none;color:var(--gold-deep);text-decoration:underline 2px;text-underline-offset:4px}
+.fact-count{border-top:1px solid var(--line-soft);padding-top:6px}
+.fact-count summary{cursor:pointer;color:var(--tchelet);font-weight:600;font-size:14px}
+.fact-count-how{margin:6px 0;font-size:13px;color:var(--muted);line-height:1.45}
+.fact-count-side{padding:4px 0;border-top:1px dashed var(--line-soft)}
+.fact-count-w,.fact-count-sum{margin:2px 0;font-size:14px;line-height:1.6;font-family:var(--f-num)}
+.fact-count-w .he{font-family:var(--f-he);font-weight:700;font-size:17px}
+.fact-letter{display:inline-flex;align-items:baseline;gap:2px;white-space:nowrap}
+.fact-letter .he{font-size:15px!important;color:var(--tc)}
+.fact-count-sum{color:var(--gold-deep);font-weight:700}
 @media (max-width:480px){.read-take{margin-left:16px;margin-right:16px}}
 .memo-page-head{text-align:center;padding:22px 0 0}
 .memo-page-head .heb{font-family:var(--f-he);font-weight:900;font-size:clamp(32px,8vw,52px);line-height:1.1;direction:rtl}
@@ -2618,20 +2641,18 @@ body:has(.a-home){background:var(--plain)}
 .a-tick h2{margin:0;font-family:var(--f-display);font-weight:700;font-size:24px;line-height:1.15}
 .a-tick-pause{display:grid;place-items:center;width:30px;height:30px;flex:none;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--muted);font-size:12px;cursor:pointer}
 .a-tick-pause:hover{color:var(--ink);border-color:var(--gold-line)}
-.a-tick.paused ul{animation-play-state:paused}
 .a-tick h2 a{color:inherit;text-decoration:none}
 .a-tick h2 a:hover{color:var(--tchelet)}
-.a-tick-win{position:relative;flex:1;min-height:60px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
-.a-tick ul{list-style:none;margin:0;padding:0;animation:a-tick linear infinite}
-@keyframes a-tick{to{transform:translateY(-50%)}}
-.a-tick-win:hover ul,.a-tick-win:focus-within ul{animation-play-state:paused}
+.a-tick-win{position:relative;flex:1;min-height:60px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;touch-action:pan-y;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.a-tick ul{list-style:none;margin:0;padding:0}
+.a-tick-win::-webkit-scrollbar{display:none}
 .a-tick li a{display:grid;gap:1px;padding:8px 0;border-bottom:1px solid var(--line-soft);text-align:center;color:var(--ink);text-decoration:none;font-size:20px;line-height:1.3}
 .a-tick-g{font-family:var(--f-body);font-size:12.5px;line-height:1.3;color:var(--muted)}
 .a-tick li a:hover{color:var(--tchelet)}
 .a-tick .he{font-family:var(--f-he);font-weight:700}
 .a-tick-eq{color:var(--muted)}
 .a-tick-n{font-family:var(--f-num);font-weight:700;color:var(--gold-deep);direction:ltr;unicode-bidi:isolate}
-@media (prefers-reduced-motion:reduce){.a-tick ul{animation:none}.a-tick-win{overflow:auto;-webkit-mask-image:none;mask-image:none}.a-tick li[aria-hidden]{display:none}}
+@media (prefers-reduced-motion:reduce){.a-tick-win{-webkit-mask-image:none;mask-image:none}.a-tick li[aria-hidden]{display:none}}
 .courses.simple,.courses.adults.simple{gap:6px;align-content:start;background:var(--surface);border:1px solid var(--line-soft);box-shadow:var(--shadow);border-radius:16px}
 .courses.simple .a-bar{height:6px;border-radius:3px;background:var(--tchelet-bg)}
 .courses.simple .a-bar>span{border-radius:3px;min-width:6px}
@@ -3358,10 +3379,19 @@ html[dir=rtl] .sd-song{direction:rtl}
 .rd-hebig .rd-tr-h{font-size:1.3em;color:var(--ink)}
 /* пословный немецкий перевод Теґилим (02.12.2026): слово — столбиком: транслит, перевод, иврит */
 .rd-gl .rd-w{white-space:normal}
-.rd-gl-w{display:block;max-width:9.5em;font-size:.74em;line-height:1.2;text-align:center;color:var(--tchelet-deep);font-weight:500}
+.rd-gl-w{display:block;white-space:nowrap;font-size:.74em;line-height:1.2;text-align:center;color:var(--tchelet-deep);font-weight:500}
 .rd-gl-he:not(.rd-hebig) .rd-gl-w{font-size:.95em;font-weight:600;color:var(--ink)}
 .rd-gl-tr .rd-gl-w{font-size:.8em}
 .rd-w.rd-past .rd-gl-w{opacity:.6}
+.rd-gl-w.rd-gl-m{font-size:.64em}
+.rd-gl-w.rd-gl-l{font-size:.56em}
+.rd-gl-w.rd-gl-xl{font-size:.48em}
+.rd-gl-he:not(.rd-hebig) .rd-gl-w.rd-gl-m{font-size:.82em}
+.rd-gl-he:not(.rd-hebig) .rd-gl-w.rd-gl-l{font-size:.7em}
+.rd-gl-he:not(.rd-hebig) .rd-gl-w.rd-gl-xl{font-size:.6em}
+.rd-gl-tr .rd-gl-w.rd-gl-m{font-size:.7em}
+.rd-gl-tr .rd-gl-w.rd-gl-l{font-size:.62em}
+.rd-gl-tr .rd-gl-w.rd-gl-xl{font-size:.54em}
 .rd-trmode .he{font-family:var(--f-he);font-size:16px;line-height:1}
 .shn{text-align:right}
 .shn-v{margin:0 0 .55em}

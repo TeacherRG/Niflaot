@@ -47,7 +47,7 @@ import { PROJECT_DE } from '../src/sources/de';
 import { PROJECT_EN } from '../src/sources/en';
 import { LOCALES } from '../src/i18n/config';
 import { displayNames } from '../src/core/names';
-import { collectFacts, factHebrew } from '../src/core/facts';
+import { collectFacts, factHebrew, sidesOf } from '../src/core/facts';
 import { fromStartParam, miniAppLink } from '../src/core/telegram';
 import { dailyPool } from '../src/core/daily';
 import { dailyEntries, hasDaily } from '../src/core/turimDaily';
@@ -439,6 +439,10 @@ for (const f of facts)
       err(`facts: ${f.id} — ${(e as Error).message}`);
     }
   }
+// every side of an equality card counts to the number it shows («с колелем» — one more)
+for (const f of facts)
+  if (f.kind === 'eq')
+    for (const x of sidesOf(f)) if (x.sum + (x.kolel ? 1 : 0) !== f.v) err(`${f.lesson.slug}: facts — «${x.he}» = ${x.sum}${x.kolel ? ' + 1' : ''}, the card says ${f.v}`);
 for (const f of facts) if (f.ri === undefined && f.mi === undefined) err(`${f.lesson.slug}: facts — «${f.kind === 'eq' ? f.q : f.from}» has no place in the lesson to link to`);
 for (const f of facts)
   for (const loc of Object.keys(LOCALES) as (keyof typeof LOCALES)[]) {

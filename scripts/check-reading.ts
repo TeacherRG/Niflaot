@@ -139,10 +139,10 @@ for (const verse of allVerses) {
 }
 const SAMPLE: Record<string, [number, Record<(typeof LANGS)[number], string>, ('ash' | 'sef')?]> = {
   'Теґилим 23:1': [23, { ru: 'Мизмойр ледовид Адойной ройи лой эхсор', en: 'Mizmor ledovid Adonoi ro\'i lo echsor', de: 'Mismor ledowid Adonoj ro\'i lo echsor' }],
-  'Теґилим 150:1': [150, { ru: 'Ґалелу Йо ґалелу-Эйл бекодшой ґалелуґу биркиа узой', en: 'Halelu Yo halelu-Eil bekodsho haleluhu birkia uzo', de: 'Halelu Jo halelu-Ejl bekodscho haleluhu birkia uso' }],
-  'Теґилим 113:1': [113, { ru: 'Ґалелу Йо ґалелу авдей Адойной ґалелу эс-шейм Адойной', en: 'Halelu Yo halelu avdei Adonoi halelu es-sheim Adonoi', de: 'Halelu Jo halelu awdej Adonoj halelu es-schejm Adonoj' }],
+  'Теґилим 150:1': [150, { ru: 'Ґалелуйо ґалелу-Эйл бекодшой ґалелуґу биркиа узой', en: 'Haleluyo halelu-Eil bekodsho haleluhu birkia uzo', de: 'Halelujo halelu-Ejl bekodscho haleluhu birkia uso' }],
+  'Теґилим 113:1': [113, { ru: 'Ґалелуйо ґалелу авдей Адойной ґалелу эс-шейм Адойной', en: 'Haleluyo halelu avdei Adonoi halelu es-sheim Adonoi', de: 'Halelujo halelu awdej Adonoj halelu es-schejm Adonoj' }],
   'Теґилим 23:1 (сефардское)': [23, { ru: 'Мизмор лэдавид Адонай рои ло эхсар', en: 'Mizmor ledavid Adonai ro\'i lo echsar', de: 'Mismor ledawid Adonai ro\'i lo echsar' }, 'sef'],
-  'Теґилим 113:1 (сефардское)': [113, { ru: 'Ґалэлу Йа ґалэлу авдэй Адонай ґалэлу эт-шэм Адонай', en: 'Halelu Yah halelu avdei Adonai halelu et-shem Adonai', de: 'Halelu Jah halelu awdej Adonai halelu et-schem Adonai' }, 'sef'],
+  'Теґилим 113:1 (сефардское)': [113, { ru: 'Ґалэлуя ґалэлу авдэй Адонай ґалэлу эт-шэм Адонай', en: 'Haleluyah halelu avdei Adonai halelu et-shem Adonai', de: 'Halelujah halelu awdej Adonai halelu et-schem Adonai' }, 'sef'],
 };
 for (const [name, [c, want, pron]] of Object.entries(SAMPLE)) {
   const first: string = JSON.parse(readFileSync(new URL(`${c}.json`, dir), 'utf8')).v[0];
@@ -350,6 +350,9 @@ for (let c = 1; c <= CHAPTERS; c++) {
   const vs = JSON.parse(readFileSync(new URL(`../public/reading/tehillim/${c}.json`, import.meta.url), 'utf8')).v as string[];
   if (g.c !== c || g.v.length !== vs.length) errors.push(`Теґилим ${c}: стихов в переводе ${g.v.length}, в тексте ${vs.length}`);
   vs.forEach((v, i) => {
+    // הַלְלוּיָהּ — одним словом, как в Теґилим Хабада (владелец, 08.12.2026; halleluyah в fetch-reading.py)
+    const M = '[\\u0591-\\u05C7]*';
+    if (new RegExp(`(^|\\s)ה${M}ל${M}ל${M}ו${M}[\\s\\u05BE]+י${M}ה${M}(?![א-ת])`).test(v)) errors.push(`Теґилим ${c}:${i + 1}: «הללו יה» — пишется одним словом: הַלְלוּיָהּ`);
     const w = g.v[i] ?? [];
     const n = tehChunks(v).length;
     if (w.length !== n) errors.push(`Теґилим ${c}:${i + 1}: перевод — ${w.length} слов, в стихе ${n}`);
