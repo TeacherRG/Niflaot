@@ -197,6 +197,11 @@ for (const locale of ['ru', 'en', 'de'] as const) {
     for (const it of fu.flatMap((u) => u.items))
       for (const f of it.forms ?? []) if (!f.tr || !f.base || /יהוה|ה׳/.test(f.he)) err(`формы ${locale}: ${f.he} — нет перевода основы или Имя`);
     checkUnits(fu, `формы ${locale}`);
+    // приставка, сросшаяся со словом (כַּמָּה «сколько», לָמָּה «почему»), — не ответ «Найдите слово с приставкой» (NOT_PREFIX в lashon-forms.py)
+    for (const v of JSON.parse(readFileSync('public/lashon/forms.json', 'utf8')).verses as [string, string, string[]][])
+      v[1].split(' ').forEach((w, i) => {
+        if (v[2][i] && /^(כמה|למה|לכן|ככה|כמו|כמעט|לאמר)$/.test(w.replace(/[\u0591-\u05C7]/g, ''))) err(`формы: ${v[0]} — ${w} помечено как слово с приставкой`);
+      });
     // «Окончания»: юниты sf-*, у формы — буквы окончания на конце (их меньше, чем букв слова), стихи с этим окончанием
     const su = fu.filter((u) => u.id.startsWith('sf-'));
     if (su.length < 2) err(`окончания ${locale}: юнитов ${su.length}`);

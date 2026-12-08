@@ -130,11 +130,11 @@ export type VerbCode = 'i3m' | 'it' | 'i1' | 'i1p' | 'i3p' | 'w3m' | 'wt' | 'w1'
 export const VERBS: { code: VerbCode; he: string; tr: L; note: L }[] = [
   {
     code: 'i3m', he: 'י…', tr: T('«он будет …»', '“he will …”', '„er wird …“'),
-    note: T('Буква י спереди — «он», время — будущее: יֹאמַר «он скажет», יָבוֹא «он придёт».', 'A י in front — “he”, the future: יֹאמַר “he will say”, יָבוֹא “he will come”.', 'Ein י vorne — „er“, Zukunft: יֹאמַר „er wird sagen“, יָבוֹא „er wird kommen“.'),
+    note: T('Буква י спереди, а на конце окончания нет, — «он», время — будущее: יֹאמַר «он скажет», יָבוֹא «он придёт». С וּ на конце это уже «они»: יֹאמְרוּ «они скажут».', 'A י in front and no ending — “he”, the future: יֹאמַר “he will say”, יָבוֹא “he will come”. With וּ at the end it is “they”: יֹאמְרוּ “they will say”.', 'Ein י vorne und keine Endung — „er“, Zukunft: יֹאמַר „er wird sagen“, יָבוֹא „er wird kommen“. Mit וּ am Ende heißt es „sie“ (viele): יֹאמְרוּ „sie werden sagen“.'),
   },
   {
     code: 'it', he: 'ת…', tr: T('«она будет … / ты будешь …»', '“she will … / you will …”', '„sie wird … / du wirst …“'),
-    note: T('Буква ת спереди — «она» или «ты» (к мужчине); кто — видно из стиха: תֹּאמַר «она скажет / ты скажешь».', 'A ת in front — “she” or “you” (to a man); the verse shows which: תֹּאמַר “she will say / you will say”.', 'Ein ת vorne — „sie“ oder „du“ (zu einem Mann); welches, zeigt der Vers: תֹּאמַר „sie wird sagen / du wirst sagen“.'),
+    note: T('Буква ת спереди и без окончания — «она» или «ты» (к мужчине); кто — видно из стиха: תֹּאמַר «она скажет / ты скажешь».', 'A ת in front and no ending — “she” or “you” (to a man); the verse shows which: תֹּאמַר “she will say / you will say”.', 'Ein ת vorne und keine Endung — „sie“ oder „du“ (zu einem Mann); welches, zeigt der Vers: תֹּאמַר „sie wird sagen / du wirst sagen“.'),
   },
   {
     code: 'i1', he: 'א…', tr: T('«я буду …»', '“I will …”', '„ich werde …“'),
@@ -151,9 +151,9 @@ export const VERBS: { code: VerbCode; he: string; tr: L; note: L }[] = [
   {
     code: 'w3m', he: 'וַיּ…', tr: T('«и он …» (прошлое в рассказе)', '“and he …” (the past in a story)', '„und er …“ (Vergangenheit in der Erzählung)'),
     note: T(
-      'Вав переводящий: וַ с патахом и точка в следующей букве. Форма будущего с ним — прошлое: וַיֹּאמֶר «и сказал», וַיֵּלֶךְ «и пошёл». Самая частая форма глагола в рассказах Пророков.',
-      'The “converting vav”: וַ with patach and a dot in the next letter. With it a future form is the past: וַיֹּאמֶר “and he said”, וַיֵּלֶךְ “and he went”. The commonest verb form in the stories of the Prophets.',
-      'Das „umkehrende Waw“: וַ mit Patach und ein Punkt im nächsten Buchstaben. Damit wird eine Zukunftsform zur Vergangenheit: וַיֹּאמֶר „und er sagte“, וַיֵּלֶךְ „und er ging“. Die häufigste Verbform in den Erzählungen der Propheten.',
+      'Вав переводящий: וַ с патахом и точка в следующей букве. Форма будущего с ним — прошлое: וַיֹּאמֶר «и сказал», וַיֵּלֶךְ «и пошёл». Самая частая форма глагола в рассказах Пророков. Без окончания — «он»; с וּ на конце — «они»: וַיֹּאמְרוּ «и сказали».',
+      'The “converting vav”: וַ with patach and a dot in the next letter. With it a future form is the past: וַיֹּאמֶר “and he said”, וַיֵּלֶךְ “and he went”. The commonest verb form in the stories of the Prophets. No ending — “he”; with וּ at the end — “they”: וַיֹּאמְרוּ “and they said”.',
+      'Das „umkehrende Waw“: וַ mit Patach und ein Punkt im nächsten Buchstaben. Damit wird eine Zukunftsform zur Vergangenheit: וַיֹּאמֶר „und er sagte“, וַיֵּלֶךְ „und er ging“. Die häufigste Verbform in den Erzählungen der Propheten. Ohne Endung — „er“; mit וּ am Ende — „sie“ (viele): וַיֹּאמְרוּ „und sie sagten“.',
     ),
   },
   {

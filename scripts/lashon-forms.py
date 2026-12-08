@@ -43,9 +43,17 @@ SUFFIXES = {
     '1cs': ['י'], '2ms': ['ך'], '2fs': ['ך'], '3ms': ['יו', 'הו', 'ו'], '3fs': ['יה', 'ה'],
     '1cp': ['ינו', 'נו'], '2mp': ['יכם', 'כם'], '2fp': ['יכן', 'כן'], '3mp': ['יהם', 'הם', 'ם'], '3fp': ['יהן', 'הן', 'ן'],
 }
+# слова, в которых приставка срослась со словом: ученик видит одно слово (כַּמָּה «сколько», не «как что»)
+NOT_PREFIX = {'כמה', 'למה', 'לכן', 'ככה', 'כמו', 'כמעט', 'לאמר'}
 NOT_SUFFIX = {'3605'}  # כֹּל: כֻּלּוֹ — «весь он», не «его всё»
 FIN = str.maketrans('ךםןףץ', 'כמנפצ')
 
+
+
+# большая, маленькая и подвешенная буква (שְׁמַ֖<seg type="x-large">ע</seg>, Дварим 6:4) — внутри слова WLC отдельным тегом:
+# разворачиваем, иначе такое слово пропадает (сверка с Sefaria, 08.12.2026: в 6:4 не было שְׁמַע и אֶחָד)
+def unseg(x: str) -> str:
+    return re.sub(r'<seg type="x-(?:large|small|suspended)">([^<]*)</seg>', r'\1', x)
 
 def suffix_len(w: str, code: str) -> int:
     """сколько букв в конце формы — окончание (по его вариантам)"""
@@ -215,7 +223,7 @@ def oshb_verbs() -> dict[str, list[tuple[str, str, str, bool, dict]]]:
     W = re.compile(r'<verse osisID="([^"]+)">|</verse>|<w( type="x-ketiv")?[^>]*? lemma="([^"]*)"[^>]*?morph="([^"]*)"[^>]*>([^<]*)</w>')
     for b, slug in OSHB_BOOKS.items():
         key, ws = None, []
-        for m in W.finditer((OSHB / f'{b}.xml').read_text(encoding='utf-8')):
+        for m in W.finditer(unseg((OSHB / f'{b}.xml').read_text(encoding='utf-8'))):
             if m[1]:
                 _, c, v = m[1].split('.')
                 key, ws, prev = f'{slug} {c}:{v}', [], ''
@@ -336,7 +344,7 @@ def main() -> None:
                         continue
                     pre, num, *rest = c.split('|') + ['']
                     suf = rest[0] if rest else ''
-                    pre = pre if all(x in SINGLE for x in pre) else ''
+                    pre = pre if all(x in SINGLE for x in pre) and letters_of(w) not in {letters_of(x) for x in NOT_PREFIX} else ''
                     pcs.append(pre)
                     sfx.append(suf if suf in SUFFIXES else '')
                     # «Окончания»: без приставок, частое существительное, окончание видно буквами; основа — начало формы

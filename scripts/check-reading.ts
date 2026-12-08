@@ -410,6 +410,10 @@ for (const lang of ['ru', 'en', 'de', 'uk']) {
   const book = Object.fromEntries(TORAH_BOOKS.map((k) => [k, JSON.parse(readFileSync(`public/reading/torah/text/${k}.json`, 'utf8')) as Record<string, string>]));
   let days = 0;
   const seen = new Set<string>();
+  // слова с большой буквой (שְׁמַ֖<seg type="x-large">ע</seg> в Open Scriptures) пропадали при сборке (сверка с Sefaria, 08.12.2026)
+  const bare = (s: string) => s.replace(/[\u0591-\u05C7]/g, '');
+  for (const [b, r, w] of [['Deuteronomy', '6:4', 'שמע'], ['Deuteronomy', '6:4', 'אחד'], ['Leviticus', '11:42', 'גחון'], ['Numbers', '27:5', 'משפטן']])
+    if (!(book[b]?.[r] ?? '').split(/[\s\u05BE]+/).some((x) => bare(x).startsWith(w))) errors.push(`Тора: ${b} ${r} — нет слова ${w}`);
   for (const il of [false, true])
     for (let d = new Date('2026-09-12T12:00:00'); d < new Date('2028-09-12T12:00:00'); d.setDate(d.getDate() + 1)) {
       const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;

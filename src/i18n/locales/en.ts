@@ -2583,7 +2583,7 @@ const en: Messages = {
   'ln.findVerbIs': "This form:",
   'ln.q.findVerb': "Find in the verse a verb in the form",
   'ln.q.verbMeans': "Who does it, and when?",
-  'ln.q.baseOfVerb': "Which verb is it?",
+  'ln.q.baseOfVerb': "What is the infinitive of this verb?",
   'ln.ppH': "Prepositions with endings — “to me, him, to him”",
   'ln.ppSub': "לִי “to me”, בּוֹ “in him”, אֹתוֹ “him”, אֵלָיו “to him”: the preposition and the ending are one word. The endings are those of nouns, but the preposition before them often changes.",
   'ln.newPrep': "A new preposition",

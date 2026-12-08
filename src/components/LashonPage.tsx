@@ -266,7 +266,11 @@ export function LashonPage() {
               </span>
               {full && <i className="ln-crown">✓</i>}
             </button>
-            {cur && <span className="ln-go">{t(p > 0 ? 'ln.continue' : 'ln.start')}</span>}
+            {cur && (
+              <button type="button" className="ln-go" onClick={() => start(u)}>
+                {t(p > 0 ? 'ln.continue' : 'ln.start')}
+              </button>
+            )}
             <span className="ln-lbl">
               <b className={u.track === 'abc' || (u.track === 'read' && readKind(u) === 'sy') ? 'he' : undefined} lang={u.track === 'abc' || (u.track === 'read' && readKind(u) === 'sy') ? 'he' : undefined}>
                 {unitTitle(u)}
@@ -1414,11 +1418,13 @@ function FormIntro({ item }: { item: Item }) {
           {item.forms.slice(0, 3).map((f) => (
             <li key={f.he}>
               {verb ? (
+                // от инфинитива — к форме: לֵאמֹר ← יֹאמַר (справа налево)
                 <span dir="rtl" className="ln-form-eq">
-                  <FormSplit form={f} /> ←{' '}
                   <span className="he" lang="he">
                     {f.base}
-                  </span>
+                  </span>{' '}
+                  ←{' '}
+                  <FormSplit form={f} />
                 </span>
               ) : (
                 <span dir="rtl" className="ln-form-eq">
