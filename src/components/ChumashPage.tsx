@@ -12,8 +12,9 @@ import { earn } from '../core/coins';
 import { loadView, saveView, stripTaamim, todayISO, tokens, type View } from '../core/reading';
 import { translitToken } from '../core/tehillimTranslit';
 import { BOOK_NAME, inIsraelNow, loadBook, span } from '../core/torahReading';
-import { dayOfWeek, loadComm, PARSHA_COUNT, parshaIndex, parshaInfo, parshaName, parshaSlug, rashiTr, weekParshiot, type Aliyah, type CommBook } from '../core/chumash';
+import { dayOfWeek, loadComm, loadTorahWords, type TorahWords, PARSHA_COUNT, parshaIndex, parshaInfo, parshaName, parshaSlug, rashiTr, weekParshiot, type Aliyah, type CommBook } from '../core/chumash';
 import type { TorahBook } from '../core/torahReading';
+import { WordPop } from './WordPop';
 
 /** воскресенье для названий дней недели */
 const SUNDAY = '2026-11-01';
@@ -131,6 +132,22 @@ export function ChumashPage({ parsha, day }: { parsha?: string; day?: string }) 
       live = false;
     };
   }, [parts]);
+
+  // разбор слов — для окошка над словом (перевод, словарная форма, «Учу» / «Знаю»)
+  const [words, setWords] = useState<Partial<Record<TorahBook, TorahWords>>>({});
+  const wordBooks = [...new Set(parts.map(({ a }) => a.k))].join(',');
+  useEffect(() => {
+    let live = true;
+    const books = wordBooks.split(',').filter(Boolean) as TorahBook[];
+    Promise.all(books.map(async (k) => [k, await loadTorahWords(k)] as const))
+      .then((x) => live && setWords(Object.fromEntries(x)))
+      .catch(() => {
+        /* без окошка над словом */
+      });
+    return () => {
+      live = false;
+    };
+  }, [wordBooks]);
 
   const [comm, setCommState] = useState<CommView>(() => readComm(ui === 'he'));
   const setComm = (c: CommView) => {
@@ -287,6 +304,10 @@ export function ChumashPage({ parsha, day }: { parsha?: string; day?: string }) 
           )}
         </div>
 
+        {view.tr !== 'tr' && Object.keys(words).length > 0 && (
+          <p className="tk-hint no-print">{t(matchMedia('(hover: hover) and (pointer: fine)').matches ? 'wp.hint' : 'wp.hintTouch')}</p>
+        )}
+        {view.tr !== 'tr' && <WordPop />}
         {failed ? (
           <p className="rd-note">{t('reading.failed')}</p>
         ) : !text ? (
@@ -308,6 +329,27 @@ export function ChumashPage({ parsha, day }: { parsha?: string; day?: string }) 
                   const [c, vn] = r.split(':').map(Number);
                   const chapter = vi === 0 || verses[vi - 1][0].split(':')[0] !== String(c);
                   const toks = tokens(v);
+                  const codes = words[a.k]?.[r];
+                  let wi = 0;
+                  /** кусок между пробелами — слова через макаф, каждое открывает окошко (WordPop) */
+                  const heWords = (shown: string) =>
+                    !codes
+                      ? shown
+                      : shown.split('־').map((part, j, all) => {
+                          const m = part.match(/^(.*?)(׃?)$/)!;
+                          const code = m[1] ? codes[wi++] : 0;
+                          return (
+                            <Fragment key={j}>
+                              {m[1] && (
+                                <span className="tk-hw" data-c={code || ''}>
+                                  {m[1]}
+                                </span>
+                              )}
+                              {m[2]}
+                              {j < all.length - 1 && '־'}
+                            </Fragment>
+                          );
+                        });
                   return (
                     <Fragment key={r}>
                       {chapter && vi > 0 && <h3 className="rd-ch chm-perek he" lang="he">פֶּרֶק {hebrewNumber(c)}</h3>}
@@ -317,7 +359,7 @@ export function ChumashPage({ parsha, day }: { parsha?: string; day?: string }) 
                         </span>{' '}
                         {toks.map((x, i) => {
                           const he = view.taamim ? x.s : stripTaamim(x.s);
-                          if (!trOn) return <Fragment key={i}>{he} </Fragment>;
+                          if (!trOn) return <Fragment key={i}>{heWords(he)} </Fragment>;
                           let tr = translitToken(x.s, trLang, view.pron);
                           if (i === 0 && tr) tr = tr.charAt(0).toUpperCase() + tr.slice(1);
                           return (
@@ -329,7 +371,7 @@ export function ChumashPage({ parsha, day }: { parsha?: string; day?: string }) 
                                   <>
                                     <span className="rd-tr-w">{tr}</span>
                                     <span className="rd-tr-h he" lang="he" dir="rtl">
-                                      {he}
+                                      {heWords(he)}
                                     </span>
                                   </>
                                 )}

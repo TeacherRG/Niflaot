@@ -119,3 +119,23 @@ export function loadComm(set: CommSet, k: TorahBook): Promise<CommBook> {
 }
 /** язык перевода Раши для языка сайта: ru, uk, he — английский; de — немецкий, где он есть */
 export const rashiTr = (locale: string, k: TorahBook): 'en' | 'de' => (locale === 'de' && RASHI_DE_BOOKS.includes(k) ? 'de' : 'en');
+
+/**
+ * Разбор слов Хумаша для окошка над словом (владелец, 08.12.2026: «перевод по нажатию на слова в Торе с Раши»):
+ * `public/reading/torah/words/<книга>.json` = {"<глава>:<стих>": [«приставки|номер|окончание» | 0, …]} — по словам текста через
+ * пробел и макаф, как `v` дня Пророков (`scripts/fetch-words.py torah`, Open Scriptures, CC BY 4.0).
+ */
+export type TorahWords = Record<string, (string | 0)[]>;
+const torahWords = new Map<TorahBook, Promise<TorahWords>>();
+export function loadTorahWords(k: TorahBook): Promise<TorahWords> {
+  let got = torahWords.get(k);
+  if (!got) {
+    got = fetch(`/reading/torah/words/${k}.json`).then((r) => {
+      if (!r.ok) throw new Error(`${k}: ${r.status}`);
+      return r.json() as Promise<TorahWords>;
+    });
+    got.catch(() => torahWords.delete(k));
+    torahWords.set(k, got);
+  }
+  return got;
+}

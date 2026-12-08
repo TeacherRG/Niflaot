@@ -463,6 +463,23 @@ for (const lang of ['ru', 'en', 'de', 'uk']) {
   if (weekParshiot('2026-12-08', false).join() !== '9') errors.push('chumash: неделя 8.12.2026 — не Микец');
 }
 
+// разбор слов Хумаша для окошка над словом (scripts/fetch-words.py torah): у каждого стиха — по коду на слово (через пробел и макаф)
+{
+  let tot = 0;
+  let hit = 0;
+  for (const b of ['Genesis', 'Exodus', 'Leviticus', 'Numbers', 'Deuteronomy']) {
+    const text = JSON.parse(readFileSync(`public/reading/torah/text/${b}.json`, 'utf8')) as Record<string, string>;
+    const words = JSON.parse(readFileSync(`public/reading/torah/words/${b}.json`, 'utf8')) as Record<string, (string | 0)[]>;
+    for (const [k, v] of Object.entries(text)) {
+      const n = v.replace(/׃/g, '').split(/[ ־]+/).filter(Boolean).length;
+      const row = words[k];
+      if (!row || row.length !== n) errors.push(`chumash words: ${b} ${k} — ${row?.length ?? 0} кодов на ${n} слов`);
+      else ((tot += n), (hit += row.filter(Boolean).length));
+    }
+  }
+  if (tot && hit / tot < 0.99) errors.push(`chumash words: сопоставлено ${((hit / tot) * 100).toFixed(1)} % слов`);
+}
+
 // комментарии Хумаша (scripts/fetch-chumash-comm.py): каждая книга, ключи — стихи нашего текста, Имена в иврите — ה׳, אלקים
 {
   const sets: [string, string[]][] = [
