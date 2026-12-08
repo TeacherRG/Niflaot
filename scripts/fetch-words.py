@@ -328,6 +328,12 @@ PLURAL_HEAD = {'430', '6440', '8064', '4325', '835', '5271', '7356', '8002', '66
                # числа 2, 20, 30 … 90 — форма множественного (двойственного) числа
                '8147', '6242', '7970', '2572', '705', '7657', '8346', '8673'}
 
+
+# большая, маленькая и подвешенная буква (שְׁמַ֖<seg type="x-large">ע</seg>, Дварим 6:4) — внутри слова WLC отдельным тегом:
+# разворачиваем, иначе такое слово пропадает (сверка с Sefaria, 08.12.2026: в 6:4 не было שְׁמַע и אֶחָד)
+def unseg(x: str) -> str:
+    return re.sub(r'<seg type="x-(?:large|small|suspended)">([^<]*)</seg>', r'\1', x)
+
 def cmd_fetch():
     (CACHE / 'wlc').mkdir(parents=True, exist_ok=True)
     for b in (*TORAH_BOOKS, *BOOKS):
@@ -383,7 +389,7 @@ def tokens():
     W = re.compile(r'<verse osisID="([^"]+)">|<w lemma="([^"]*)"[^>]*?morph="([^"]*)"')
     for b, slug in BOOKS.items():
         ref = None
-        for m in W.finditer((CACHE / 'wlc' / f'{b}.xml').read_text(encoding='utf-8')):
+        for m in W.finditer(unseg((CACHE / 'wlc' / f'{b}.xml').read_text(encoding='utf-8'))):
             if m[1]:
                 _, c, v = m[1].split('.')
                 ref = (slug, int(c), int(v))
@@ -429,7 +435,7 @@ def infinitive_forms(words):
     found = collections.defaultdict(collections.Counter)      # (номер, язык+биньян) → форма с ל
     W = re.compile(r'<w lemma="([^"]*)"[^>]*?morph="([^"]*)"[^>]*>([^<]*)</w>')
     for b in (*TORAH_BOOKS, *BOOKS):
-        for m in W.finditer((CACHE / 'wlc' / f'{b}.xml').read_text(encoding='utf-8')):
+        for m in W.finditer(unseg((CACHE / 'wlc' / f'{b}.xml').read_text(encoding='utf-8'))):
             ids = [p for p in m[1].split('/') if re.match(r'\d', p)]
             if not ids:
                 continue
@@ -584,7 +590,7 @@ def parse_verses(books=None):
     W = re.compile(r'<verse osisID="([^"]+)">|</verse>|<w( type="x-ketiv")?[^>]*? lemma="([^"]*)"[^>]*?morph="([^"]*)"[^>]*>([^<]*)</w>')
     for b, slug in (books or BOOKS).items():
         ref, ws = None, []
-        for m in W.finditer((CACHE / 'wlc' / f'{b}.xml').read_text(encoding='utf-8')):
+        for m in W.finditer(unseg((CACHE / 'wlc' / f'{b}.xml').read_text(encoding='utf-8'))):
             if m[1]:
                 _, c, v = m[1].split('.')
                 ref, ws = (slug, int(c), int(v)), []
@@ -717,7 +723,7 @@ def surface(variants=False):
     out = {}
     W = re.compile(r'<verse osisID="([^"]+)">|</verse>|<w lemma="([^"]*)"[^>]*?morph="([^"]*)"[^>]*>([^<]*)</w>')
     for b, slug in BOOKS.items():
-        x = (CACHE / 'wlc' / f'{b}.xml').read_text(encoding='utf-8')
+        x = unseg((CACHE / 'wlc' / f'{b}.xml').read_text(encoding='utf-8'))
         ref, ws, bad = None, [], False
         for m in W.finditer(re.sub(r'<note\b.*?</note>', '', x, flags=re.S)):
             if m[1]:
@@ -808,7 +814,7 @@ def cmd_stems():
     stem, forms = collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter)
     W = re.compile(r'<w lemma="([^"]*)"[^>]*?morph="([^"]*)"[^>]*>([^<]*)</w>')
     for b in BOOKS:
-        for m in W.finditer((CACHE / 'wlc' / f'{b}.xml').read_text(encoding='utf-8')):
+        for m in W.finditer(unseg((CACHE / 'wlc' / f'{b}.xml').read_text(encoding='utf-8'))):
             parts = [p for p in m[1].split('/') if re.match(r'\d', p)]
             if not parts: continue
             l = re.match(r'\d+', parts[-1])[0]
@@ -832,7 +838,7 @@ def cmd_nouns():
     forms = collections.defaultdict(collections.Counter)
     W = re.compile(r'<w lemma="([^"]*)"[^>]*?morph="([^"]*)"[^>]*>([^<]*)</w>')
     for b in (*TORAH_BOOKS, *BOOKS):
-        for m in W.finditer((CACHE / 'wlc' / f'{b}.xml').read_text(encoding='utf-8')):
+        for m in W.finditer(unseg((CACHE / 'wlc' / f'{b}.xml').read_text(encoding='utf-8'))):
             ids = [p for p in m[1].split('/') if re.match(r'\d', p)]
             if not ids: continue
             l = MERGE.get(re.match(r'\d+', ids[-1])[0], re.match(r'\d+', ids[-1])[0])

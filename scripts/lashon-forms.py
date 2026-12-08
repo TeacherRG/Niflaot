@@ -49,6 +49,12 @@ NOT_SUFFIX = {'3605'}  # כֹּל: כֻּלּוֹ — «весь он», не «
 FIN = str.maketrans('ךםןףץ', 'כמנפצ')
 
 
+
+# большая, маленькая и подвешенная буква (שְׁמַ֖<seg type="x-large">ע</seg>, Дварим 6:4) — внутри слова WLC отдельным тегом:
+# разворачиваем, иначе такое слово пропадает (сверка с Sefaria, 08.12.2026: в 6:4 не было שְׁמַע и אֶחָד)
+def unseg(x: str) -> str:
+    return re.sub(r'<seg type="x-(?:large|small|suspended)">([^<]*)</seg>', r'\1', x)
+
 def suffix_len(w: str, code: str) -> int:
     """сколько букв в конце формы — окончание (по его вариантам)"""
     c = CONS.sub('', w).translate(FIN)
@@ -217,7 +223,7 @@ def oshb_verbs() -> dict[str, list[tuple[str, str, str, bool, dict]]]:
     W = re.compile(r'<verse osisID="([^"]+)">|</verse>|<w( type="x-ketiv")?[^>]*? lemma="([^"]*)"[^>]*?morph="([^"]*)"[^>]*>([^<]*)</w>')
     for b, slug in OSHB_BOOKS.items():
         key, ws = None, []
-        for m in W.finditer((OSHB / f'{b}.xml').read_text(encoding='utf-8')):
+        for m in W.finditer(unseg((OSHB / f'{b}.xml').read_text(encoding='utf-8'))):
             if m[1]:
                 _, c, v = m[1].split('.')
                 key, ws, prev = f'{slug} {c}:{v}', [], ''

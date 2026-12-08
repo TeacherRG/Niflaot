@@ -30,6 +30,12 @@ NORM = str.maketrans('ק', 'ה')  # как в fetch-words.py: Имя в текс
 MARKS = re.compile(r'[֑-ׇ]')
 
 
+
+# большая, маленькая и подвешенная буква (שְׁמַ֖<seg type="x-large">ע</seg>, Дварим 6:4) — внутри слова WLC отдельным тегом:
+# разворачиваем, иначе такое слово пропадает (сверка с Sefaria, 08.12.2026: в 6:4 не было שְׁמַע и אֶחָד)
+def unseg(x: str) -> str:
+    return re.sub(r'<seg type="x-(?:large|small|suspended)">([^<]*)</seg>', r'\1', x)
+
 def letters(he: str) -> str:
     return re.sub(r'[^א-ת]', '', he).translate(FINAL)
 
@@ -39,7 +45,7 @@ def verses():
     W = re.compile(r'<verse osisID="([^"]+)">|</verse>|<w( type="x-ketiv")?[^>]*? lemma="([^"]*)"[^>]*?morph="([^"]*)"[^>]*>([^<]*)</w>')
     for b, slug in BOOKS.items():
         ref, ws = None, []
-        for m in W.finditer((OSHB / f'{b}.xml').read_text(encoding='utf-8')):
+        for m in W.finditer(unseg((OSHB / f'{b}.xml').read_text(encoding='utf-8'))):
             if m[1]:
                 _, c, v = m[1].split('.')
                 ref, ws = f'{slug} {c}:{v}', []
