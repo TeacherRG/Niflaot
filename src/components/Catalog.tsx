@@ -285,13 +285,15 @@ function HomeTicker() {
 const HOLD = 4000;
 function TickWin({ paused, secs, children }: { paused: boolean; secs: number; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
-  const stop = useRef({ paused, until: 0, hover: false });
+  const stop = useRef({ paused, until: 0, hover: false, touch: false });
   stop.current.paused = paused;
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const half = () => el.scrollHeight / 2;
+    // start in the second copy: there is room to scroll back as well as forward
+    if (!still && half() > el.clientHeight && el.scrollTop < 2) el.scrollTop = half();
     let pos = el.scrollTop;
     let last = performance.now();
     let raf = 0;
@@ -307,7 +309,7 @@ function TickWin({ paused, secs, children }: { paused: boolean; secs: number; ch
       const dt = Math.min(now - last, 100);
       last = now;
       const s = stop.current;
-      const moving = !still && !s.paused && !s.hover && now > s.until && !el.contains(document.activeElement) && half() > el.clientHeight;
+      const moving = !still && !s.paused && !s.hover && !s.touch && now > s.until && !el.contains(document.activeElement) && half() > el.clientHeight;
       if (moving) {
         pos += (half() / Math.max(secs, 1)) * (dt / 1000);
         if (pos > 2 * half() - el.clientHeight - 2) pos -= half();
@@ -322,21 +324,42 @@ function TickWin({ paused, secs, children }: { paused: boolean; secs: number; ch
     // our own small steps come back rounded to whole pixels — keep the exact position unless the box really moved (the
     // reader scrolled, or the feed jumped by one copy)
     const onScroll = () => {
-      wrap();
-      if (Math.abs(el.scrollTop - pos) > 1.5) pos = el.scrollTop;
+      // a move we did not make — the reader scrolls (some phones send no touch event to the box): hold the feed
+      if (Math.abs(el.scrollTop - pos) > 1.5) {
+        pos = el.scrollTop;
+        hold();
+      }
+      // never jump while a finger is on the box: changing scrollTop mid-gesture ends the gesture on Android
+      if (!stop.current.touch) wrap();
+    };
+    const down = () => {
+      stop.current.touch = true;
+      hold();
+    };
+    const up = () => {
+      if (!stop.current.touch) return;
+      stop.current.touch = false;
+      hold();
     };
     const over = (e: PointerEvent) => {
       if (e.pointerType === 'mouse') stop.current.hover = e.type === 'pointerenter';
     };
     const opts = { passive: true } as const;
     el.addEventListener('scroll', onScroll, opts);
-    for (const ev of ['wheel', 'touchstart', 'touchmove', 'pointerdown', 'keydown'] as const) el.addEventListener(ev, hold, opts);
+    for (const ev of ['wheel', 'touchmove', 'keydown'] as const) el.addEventListener(ev, hold, opts);
+    el.addEventListener('touchstart', down, opts);
+    el.addEventListener('pointerdown', hold, opts);
+    // a touch scroll sends pointercancel as soon as the page takes the gesture — only touch events tell when the finger is up
+    for (const ev of ['touchend', 'touchcancel'] as const) window.addEventListener(ev, up, opts);
     el.addEventListener('pointerenter', over);
     el.addEventListener('pointerleave', over);
     return () => {
       cancelAnimationFrame(raf);
       el.removeEventListener('scroll', onScroll);
-      for (const ev of ['wheel', 'touchstart', 'touchmove', 'pointerdown', 'keydown'] as const) el.removeEventListener(ev, hold);
+      for (const ev of ['wheel', 'touchmove', 'keydown'] as const) el.removeEventListener(ev, hold);
+      el.removeEventListener('touchstart', down);
+      el.removeEventListener('pointerdown', hold);
+      for (const ev of ['touchend', 'touchcancel'] as const) window.removeEventListener(ev, up);
       el.removeEventListener('pointerenter', over);
       el.removeEventListener('pointerleave', over);
     };

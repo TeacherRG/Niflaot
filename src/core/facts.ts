@@ -196,6 +196,8 @@ export function collectFacts(lessons: Lesson[]): Fact[] {
     if (l.kind === 'sicha') continue;
     const addEq = (q: string, rest: string[], v: number, at: Place) => {
       const heb = [q, ...rest].filter((p) => !NUMS.test(p)).map(key);
+      // «י = 10», «ה = 5»: the value of one letter is no finding — only gematria of words (owner, 08.12.2026)
+      if (heb.every((h) => letters(h).length === 1)) return;
       if (seen.has(key(q)) || heb.every((h) => seen.has(h))) return;
       heb.forEach((h) => seen.add(h));
       out.push({ kind: 'eq', id: stableId(l.slug, `eq:${key(q)}`), lesson: l, q, rest, v, ...at });
