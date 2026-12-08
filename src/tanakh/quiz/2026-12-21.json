@@ -1,0 +1,206 @@
+{
+ "neviim": [
+  {
+   "ref": "joshua 24:7",
+   "q": {
+    "ru": "Почему, по Мецудат Давид, мрак помог утопить египтян?",
+    "en": "According to Metzudat David, why did the darkness help to drown the Egyptians?",
+    "de": "Warum half die Finsternis nach Mezudat David, die Ägypter zu ertränken?"
+   },
+   "o": [
+    {
+     "ru": "Они не видели чуда и вошли в море, не зная, что это море",
+     "en": "They did not see the miracle and entered the sea not knowing it was the sea",
+     "de": "Sie sahen das Wunder nicht und gingen ins Meer, ohne zu wissen, dass es das Meer war"
+    },
+    {
+     "ru": "Во тьме они заблудились в пустыне",
+     "en": "In the darkness they got lost in the wilderness",
+     "de": "In der Finsternis verirrten sie sich in der Wüste"
+    },
+    {
+     "ru": "Во тьме они начали воевать друг с другом",
+     "en": "In the darkness they began fighting one another",
+     "de": "In der Finsternis kämpften sie gegeneinander"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 24:10",
+   "q": {
+    "ru": "Что случилось, когда Балак призвал Бильама проклясть Израиль?",
+    "en": "What happened when Balak summoned Balaam to curse Israel?",
+    "de": "Was geschah, als Balak Bilam rief, um Israel zu verfluchen?"
+   },
+   "o": [
+    {
+     "ru": "Г-сподь не стал слушать Бильама, и тот благословил Израиль",
+     "en": "The L-rd refused to listen to Balaam, and he blessed Israel",
+     "de": "Der Ewige hörte nicht auf Bilam, und er segnete Israel"
+    },
+    {
+     "ru": "Бильам проклял Израиль, но проклятие не сбылось",
+     "en": "Balaam cursed Israel, but the curse did not come true",
+     "de": "Bilam verfluchte Israel, aber der Fluch traf nicht ein"
+    },
+    {
+     "ru": "Бильам отказался прийти к Балаку",
+     "en": "Balaam refused to come to Balak",
+     "de": "Bilam weigerte sich, zu Balak zu kommen"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 24:11",
+   "q": {
+    "ru": "Почему, по Раши, у Йерихо названы все семь народов?",
+    "en": "According to Rashi, why are all seven nations named at Jericho?",
+    "de": "Warum werden nach Raschi bei Jericho alle sieben Völker genannt?"
+   },
+   "o": [
+    {
+     "ru": "Йерихо был засовом и замком Земли Израиля, и в нём собрались воины всех семи народов",
+     "en": "Jericho was the bolt and lock of the Land of Israel, and warriors of all seven nations gathered there",
+     "de": "Jericho war Riegel und Schloss des Landes Israel, und Krieger aller sieben Völker sammelten sich dort"
+    },
+    {
+     "ru": "Все семь народов жили в Йерихо постоянно",
+     "en": "All seven nations lived in Jericho permanently",
+     "de": "Alle sieben Völker wohnten ständig in Jericho"
+    },
+    {
+     "ru": "Йерихо был столицей всей земли Кнаан",
+     "en": "Jericho was the capital of the whole land of Canaan",
+     "de": "Jericho war die Hauptstadt des ganzen Landes Kenaan"
+    }
+   ]
+  },
+  {
+   "ref": "joshua 24:15",
+   "q": {
+    "ru": "Что сказал Йеґошуа о себе и своём доме?",
+    "en": "What did Joshua say about himself and his household?",
+    "de": "Was sagte Jehoschua über sich und sein Haus?"
+   },
+   "o": [
+    {
+     "ru": "«А я и мой дом будем служить Г-споду»",
+     "en": "“I and my household will serve the L-rd”",
+     "de": "„Ich und mein Haus wollen dem Ewigen dienen“"
+    },
+    {
+     "ru": "«Я и мой дом вернёмся за реку Прат»",
+     "en": "“I and my household will return beyond the Euphrates”",
+     "de": "„Ich und mein Haus kehren über den Euphrat zurück“"
+    },
+    {
+     "ru": "«Я и мой дом будем жить в Шхеме»",
+     "en": "“I and my household will live in Shechem”",
+     "de": "„Ich und mein Haus werden in Schechem wohnen“"
+    }
+   ]
+  }
+ ],
+ "ketuvim": [
+  {
+   "ref": "psalms 37:21",
+   "q": {
+    "ru": "Как Раши объясняет «праведник милостив и даёт»?",
+    "en": "How does Rashi explain “the righteous is generous and keeps giving”?",
+    "de": "Wie erklärt Raschi „der Gerechte ist gnädig und gibt“?"
+   },
+   "o": [
+    {
+     "ru": "Святой, благословен Он, Праведник мира, даёт обворованному из Своего",
+     "en": "The Holy One, blessed be He, the Righteous One of the world, gives the robbed lender from His own",
+     "de": "Der Heilige, gelobt sei Er, der Gerechte der Welt, gibt dem Beraubten von dem Seinen"
+    },
+    {
+     "ru": "Праведник даёт взаймы только праведникам",
+     "en": "The righteous man lends only to the righteous",
+     "de": "Der Gerechte leiht nur den Gerechten"
+    },
+    {
+     "ru": "Праведник даёт нечестивому вдвое больше",
+     "en": "The righteous man gives the wicked twice as much",
+     "de": "Der Gerechte gibt dem Bösen das Doppelte"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 37:24",
+   "q": {
+    "ru": "Почему человек, если и споткнётся, не упадёт?",
+    "en": "Why does a man not fall down even if he stumbles?",
+    "de": "Warum fällt ein Mann nicht hin, auch wenn er strauchelt?"
+   },
+   "o": [
+    {
+     "ru": "Г-сподь поддерживает его руку",
+     "en": "The L-rd supports his hand",
+     "de": "Der Ewige stützt seine Hand"
+    },
+    {
+     "ru": "Его поддерживают друзья",
+     "en": "His friends support him",
+     "de": "Seine Freunde stützen ihn"
+    },
+    {
+     "ru": "Он идёт медленно и осторожно",
+     "en": "He walks slowly and carefully",
+     "de": "Er geht langsam und vorsichtig"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 37:25",
+   "q": {
+    "ru": "Кто, по Раши, сказал «я был молод и состарился»?",
+    "en": "According to Rashi, who said “I have been young and am now old”?",
+    "de": "Wer sagte nach Raschi „Ich war jung und bin alt geworden“?"
+   },
+   "o": [
+    {
+     "ru": "Правитель мира — ведь Давид не был так стар",
+     "en": "The Prince of the World — for David was not so old",
+     "de": "Der Fürst der Welt – denn David war nicht so alt"
+    },
+    {
+     "ru": "Сам Давид в глубокой старости",
+     "en": "David himself in his old age",
+     "de": "David selbst im hohen Alter"
+    },
+    {
+     "ru": "Авраґам",
+     "en": "Avraham",
+     "de": "Awraham"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 37:26",
+   "q": {
+    "ru": "Что, по Раши, значит «и его потомство — в благословение»?",
+    "en": "According to Rashi, what does “his children are held blessed” mean?",
+    "de": "Was bedeutet nach Raschi „und seine Nachkommen werden zum Segen“?"
+   },
+   "o": [
+    {
+     "ru": "То, что он «сеет» цдакой, в конце станет благословением",
+     "en": "What he “sows” with charity will in the end become a blessing",
+     "de": "Was er mit Zedaka „sät“, wird am Ende zum Segen"
+    },
+    {
+     "ru": "Его дети будут богаче всех",
+     "en": "His children will be the richest of all",
+     "de": "Seine Kinder werden die Reichsten von allen"
+    },
+    {
+     "ru": "Его дети будут благословлять других",
+     "en": "His children will bless others",
+     "de": "Seine Kinder werden andere segnen"
+    }
+   ]
+  }
+ ]
+}

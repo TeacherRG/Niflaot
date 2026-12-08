@@ -139,7 +139,7 @@
   "tapuach": {"k": "p", "he": "תַּפּוּחַ", "s": ["8599"], "in": ["joshua 12:17", "joshua 16:8", "joshua 17:7-8"], "ll": [32.123, 35.231], "sure": 1},
   "amram": {"k": "m", "he": "עַמְרָם", "s": [], "in": []},
   "yocheved": {"k": "f", "he": "יוֹכֶבֶד", "s": [], "in": []},
-  "yitzchak": {"k": "m", "he": "יִצְחָק", "s": [], "in": []},
+  "yitzchak": {"k": "m", "he": "יִצְחָק", "s": ["3327", "3446"], "in": ["*"], "fa": "avraham", "sp": ["rivka"], "ch": ["yisrael", "esav"]},
   "rivka": {"k": "f", "he": "רִבְקָה", "s": [], "in": []},
   "leah": {"k": "f", "he": "לֵאָה", "s": [], "in": []},
   "rachel": {"k": "f", "he": "רָחֵל", "s": [], "in": []},
@@ -183,5 +183,15 @@
   "merari": {"k": "g", "he": "מְרָרִי", "s": ["4847", "4848"], "in": ["*"]},
   "aharon": {"k": "m", "he": "אַהֲרֹן", "s": ["175"], "in": ["*"], "fa": "amram", "mo": "yocheved", "ch": ["elazar"]},
   "pinchas": {"k": "m", "he": "פִּינְחָס", "s": ["6372"], "in": ["joshua", "judges 20:28", "psalms 106:30", "ezra 7:5", "ezra 8:2", "i-chronicles 5:30", "i-chronicles 6:35", "i-chronicles 9:20"], "fa": "elazar"},
-  "avimelech-achish": {"k": "m", "he": "אֲבִימֶלֶךְ", "s": ["40"], "in": ["psalms 34:1"]}
+  "avimelech-achish": {"k": "m", "he": "אֲבִימֶלֶךְ", "s": ["40"], "in": ["psalms 34:1"]},
+  "terach": {"k": "m", "he": "תֶּרַח", "s": ["8646"], "in": ["*"], "ch": ["avraham", "nachor"]},
+  "avraham": {"k": "m", "he": "אַבְרָהָם", "s": ["85"], "in": ["*"], "fa": "terach", "ch": ["yitzchak"]},
+  "nachor": {"k": "m", "he": "נָחוֹר", "s": ["5152"], "in": ["joshua"], "fa": "terach"},
+  "esav": {"k": "m", "he": "עֵשָׂו", "s": ["6215"], "in": ["*"], "fa": "yitzchak", "mo": "rivka"},
+  "mitzri": {"k": "g", "he": "מִצְרִי", "s": ["4713"], "in": ["*"]},
+  "moav": {"k": "p", "he": "מוֹאָב", "s": ["4124"], "in": ["*"], "ll": [31.4, 35.8], "a": 35},
+  "balak": {"k": "m", "he": "בָּלָק", "s": ["1111"], "in": ["*"], "fa": "tzippor"},
+  "tzippor": {"k": "m", "he": "צִפּוֹר", "s": ["6834"], "in": ["*"], "ch": ["balak"]},
+  "bilam": {"k": "m", "he": "בִּלְעָם", "s": ["1109"], "in": ["joshua", "micah", "nehemiah"], "fa": "beor"},
+  "beor": {"k": "m", "he": "בְּעוֹר", "s": ["1160"], "in": ["joshua", "micah"], "ch": ["bilam"]}
 }

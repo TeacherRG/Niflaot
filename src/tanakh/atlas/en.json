@@ -139,7 +139,7 @@
   "tapuach": {"n": "Tappuah", "d": "A town whose king was defeated by Joshua (12:17)."},
   "amram": {"n": "Amram"},
   "yocheved": {"n": "Yocheved"},
-  "yitzchak": {"n": "Yitzchak"},
+  "yitzchak": {"n": "Yitzchak", "d": "The son whom G-d gave Avraham, as He had promised (24:3); the father of Yaakov and Esau."},
   "rivka": {"n": "Rivkah"},
   "leah": {"n": "Leah"},
   "rachel": {"n": "Rachel"},
@@ -183,5 +183,15 @@
   "merari": {"n": "Merari, the sons of Merari", "d": "A Levite clan, descendants of Merari, Levi's third son (Exodus 6:16). They received 12 cities in the portions of Reuven, Gad and Zevulun (21:7); in the wilderness they carried the planks and pillars of the Mishkan (Numbers 4:31)."},
   "aharon": {"n": "Aharon", "d": "Moshe's elder brother, the first Kohen Gadol. His descendants are the kohanim; they were the first to receive cities by lot — 13 of them (21:4). “He loves peace and pursues peace” (Avot 1:12)."},
   "pinchas": {"n": "Pinchas", "d": "Son of Elazar, grandson of Aharon. Because he stood up for the honor of G-d, he received “a covenant of eternal priesthood” (Numbers 25:13). He led the delegation to the tribes east of the Jordan when they built an altar (22:13)."},
-  "avimelech-achish": {"n": "Avimelech (Achish)", "d": "In Psalms 34:1 this is Achish, king of Gath: according to Rashi, all the Philistine kings were called Avimelech, as the Egyptian kings were called Pharaoh. Before him David pretended to be mad and escaped (I Samuel 21:11–16)."}
+  "avimelech-achish": {"n": "Avimelech (Achish)", "d": "In Psalms 34:1 this is Achish, king of Gath: according to Rashi, all the Philistine kings were called Avimelech, as the Egyptian kings were called Pharaoh. Before him David pretended to be mad and escaped (I Samuel 21:11–16)."},
+  "terach": {"n": "Terah", "d": "The father of Avraham and Nahor. He lived beyond the Euphrates and worshiped idols (24:2)."},
+  "avraham": {"n": "Avraham", "d": "The patriarch of Israel. G-d took him from beyond the Euphrates, away from idol worshipers, led him through the whole land of Canaan and gave him Yitzchak (24:2–3)."},
+  "nachor": {"n": "Nahor", "d": "The son of Terah, Avraham's brother. According to Metzudat David, he too worshiped idols, like his father (24:2)."},
+  "esav": {"n": "Esau", "d": "The son of Yitzchak, Yaakov's twin. G-d gave him the hill country of Seir at once, so that only Yaakov and his sons went down to Egypt (24:4, Metzudat David)."},
+  "mitzri": {"n": "Egyptians", "d": "The people of Egypt. They pursued Israel to the Sea of Reeds, and G-d brought the sea upon them (24:6–7)."},
+  "moav": {"n": "Moab", "d": "A land east of the Dead Sea, beyond the Jordan. Its king Balak summoned Balaam to curse Israel (24:9)."},
+  "balak": {"n": "Balak", "d": "The son of Zippor, king of Moab. He summoned Balaam to curse Israel — to wage war against them with the mouth (24:9, Metzudat David)."},
+  "tzippor": {"n": "Zippor", "d": "The father of Balak, king of Moab (24:9)."},
+  "bilam": {"n": "Balaam", "d": "The son of Beor, a soothsayer. Balak summoned him to curse Israel, but G-d refused to listen to him, and Balaam blessed Israel (24:9–10); the Israelites killed him with the sword (13:22)."},
+  "beor": {"n": "Beor", "d": "The father of the soothsayer Balaam (13:22; 24:9)."}
 }
