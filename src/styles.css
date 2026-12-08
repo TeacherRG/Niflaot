@@ -5003,3 +5003,86 @@ html[dir=rtl] .sd-today{border-radius:10px 0 0 10px}
 .chm-comm-pick{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0;font-size:14px;color:var(--muted)}
 .chm-comm-pick button{border:1px solid var(--tchelet-line);background:var(--surface);color:var(--tchelet);border-radius:999px;padding:5px 12px;font:inherit;font-weight:600;cursor:pointer;min-height:36px}
 .chm-comm-pick button[aria-pressed="true"]{background:var(--tchelet-soft);border-color:var(--tchelet)}
+
+/* ——— «Четвёрки» (#/groups, GroupsPage.tsx) and «Слово дня» (#/word-day, WordDayPage.tsx) ——— */
+.grp{--g1:#E9C46A;--g2:#7BC47F;--g3:#6FA8DC;--g4:#B48EDB}
+.grp-found{display:grid;gap:8px;margin:12px 0}
+.grp-solved{border-radius:12px;padding:10px 12px;text-align:center;color:#1b1b1b;animation:grp-in .35s ease}
+.grp-solved b{display:block;font-size:14px}
+.grp-solved-w{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;font-size:20px}
+.grp-solved.c1,.grp-ex.c1,.grp-kinds .c1{background:var(--g1)}
+.grp-solved.c2,.grp-ex.c2{background:var(--g2)}
+.grp-solved.c3,.grp-ex.c3,.grp-kinds .c3{background:var(--g3)}
+.grp-solved.c4,.grp-ex.c4,.grp-kinds .c4{background:var(--g4)}
+.grp-board{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.grp-tile{min-height:72px;padding:6px 4px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;font:inherit;transition:transform .12s,background .12s}
+.grp-tile .he{font-size:22px;line-height:1.2}
+.grp-tile small{font-size:11px;line-height:1.2;color:var(--muted);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;max-width:100%}
+.grp-tile:hover:not(:disabled){border-color:var(--gold)}
+.grp-tile.on{background:var(--night);color:#fff;border-color:var(--night);transform:scale(.97)}
+.grp-tile.on small{color:#e8e8e8}
+.grp-board.shake,.wd-row.shake{animation:grp-shake .4s}
+.grp-lives span{color:var(--line);font-size:12px}
+.grp-lives span.on{color:var(--gold)}
+.grp-go{min-width:120px}
+.grp-trs{display:flex;gap:6px;align-items:center;justify-content:center;font-size:13px;color:var(--muted);margin:10px 0}
+.grp-squares{font-family:inherit;font-size:20px;line-height:1.25;margin:10px auto;white-space:pre;text-align:center;background:none;border:0;padding:0}
+.grp-ex{border-radius:12px;padding:10px 12px;margin:8px 0;text-align:start;color:#1b1b1b}
+.grp-ex small{display:block;font-size:12px;opacity:.8}
+.grp-ex ul{margin:6px 0 0;padding-inline-start:18px}
+.grp-ex a{color:inherit}
+.grp-ex .he{font-size:18px}
+.grp-kinds li{border-radius:8px;padding:4px 8px;margin:4px 0;color:#1b1b1b;list-style:none}
+@keyframes grp-shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes grp-in{from{transform:scale(.95);opacity:.4}to{transform:none;opacity:1}}
+@media (max-width:400px){.grp-tile{min-height:64px}.grp-tile .he{font-size:19px}.grp-tile small{font-size:10px}}
+
+.wd{--wd-g:#4E9F57;--wd-y:#C9A227;--wd-b:#8A8F98}
+.wd-grid{display:grid;gap:6px;justify-content:center;margin:14px 0}
+.wd-row{display:grid;grid-template-columns:repeat(4,58px);gap:6px}
+.wd-cell{width:58px;height:58px;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--line);border-radius:10px;font-family:var(--f-he);font-size:30px;font-weight:600;background:var(--surface);color:var(--ink)}
+.wd-cell.typed{border-color:var(--muted);animation:wd-pop .12s}
+.wd-cell.g,.wd-cell.y,.wd-cell.b{color:#fff;border-color:transparent}
+.wd-cell.g{background:var(--wd-g)}
+.wd-cell.y{background:var(--wd-y)}
+.wd-cell.b{background:var(--wd-b)}
+.wd-cell.rev{animation:wd-flip .45s ease both}
+.wd-rules .wd-cell{width:30px;height:30px;font-size:17px;border-radius:6px;vertical-align:middle;margin-inline-end:6px}
+.wd-rules li{list-style:none;margin:6px 0}
+.wd-keys{display:grid;gap:6px;margin:10px auto;max-width:520px}
+.wd-krow{display:flex;gap:5px;justify-content:center}
+.wd-key{flex:1 1 0;max-width:52px;min-height:50px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-family:var(--f-he);font-size:22px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px 0;line-height:1.1}
+.wd-key small{font-family:var(--f-body);font-size:9px;color:var(--muted);white-space:nowrap;overflow:hidden;max-width:100%}
+.wd-key.wide{max-width:76px;flex:1.4 1 0;font-size:15px;font-family:var(--f-body)}
+.wd-key.enter{background:var(--night);color:#fff;border-color:var(--night)}
+.wd-key.g,.wd-key.y,.wd-key.b{color:#fff;border-color:transparent}
+.wd-key.g small,.wd-key.y small,.wd-key.b small{color:#f2f2f2}
+.wd-key.g{background:var(--wd-g)}
+.wd-key.y{background:var(--wd-y)}
+.wd-key.b{background:var(--wd-b);opacity:.75}
+.wd-answer{font-size:30px;margin:8px 0 0}
+.wd-answer small{font-size:15px;color:var(--muted)}
+.wd-answer-tr{font-size:17px;margin:2px 0 8px;font-weight:600}
+.wd-dist{max-width:320px;margin:8px auto;display:grid;gap:4px}
+.wd-bar{display:flex;gap:6px;align-items:center;font-size:13px}
+.wd-bar span{width:12px;text-align:end}
+.wd-bar i{font-style:normal;background:var(--wd-b);color:#fff;border-radius:4px;padding:1px 6px;text-align:end;min-width:22px}
+.wd-bar.now i{background:var(--wd-g)}
+@keyframes wd-flip{0%{transform:rotateX(90deg)}100%{transform:none}}
+@keyframes wd-pop{50%{transform:scale(1.08)}}
+@media (max-width:380px){.wd-row{grid-template-columns:repeat(4,52px)}.wd-cell{width:52px;height:52px;font-size:26px}.wd-key{min-height:46px;font-size:19px}}
+@media (prefers-reduced-motion:reduce){.grp-solved,.grp-board.shake,.wd-row.shake,.wd-cell.typed,.wd-cell.rev{animation:none}}
+/* «Слово дня» on a phone: the tries and the keyboard on one screen (the colours are explained under «Правила») */
+@media (max-width:640px){
+  .wd .tk-head{margin-bottom:4px}
+  .wd .tk-head h1{font-size:24px;margin:4px 0}
+  .wd .ws-lead{display:none}
+  .wd .zip-bar{margin:2px 0}
+  .wd-grid{margin:6px 0;gap:5px}
+  .wd-row{grid-template-columns:repeat(4,48px);gap:5px}
+  .wd-cell{width:48px;height:48px;font-size:25px}
+  .wd .zip-how{margin:4px 0}
+  .wd-keys{gap:5px;margin:4px auto}
+  .wd-key{min-height:46px}
+}
+@media (max-width:640px) and (max-height:700px){.wd-row{grid-template-columns:repeat(4,42px)}.wd-cell{width:42px;height:42px;font-size:22px}.wd-key{min-height:42px}}

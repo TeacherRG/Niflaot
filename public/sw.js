@@ -5,6 +5,8 @@
  * Offline: pages — network first, the saved copy when there is no connection (the app itself still closes on
  * Shabbat by the device's clock); the build's files (/assets/…, names with a hash) — saved once, then from the cache;
  * other files of the site — from the cache, refreshed in the background. Other hosts (statistics, the AI teacher) — never cached.
+ * «Святое чтение» (/reading/…: Теґилим, сидур) — what was opened (texts) and listened to (recordings, the siddur's from R2 too)
+ * is kept in caches that a new version does not delete (READ, AUDIO), so a read chapter or prayer opens offline.
  *
  * Reminder: the push from the assistant worker carries no text; the message of the day is taken from
  * /daily-message.json (src/core/dailyMessage.ts) for the device's date, in the language and the mode (`adults` — the
@@ -17,6 +19,15 @@ const PREFS = '/__niflaot/push-prefs';
 // the files were saved at install without the page's Origin header; a server that answers «Vary: Origin»
 // must not make the saved copy unusable for the page's own (module script) requests
 const ANY = { ignoreVary: true };
+// «Святое чтение» (Теґилим, сидур, «Шнаим микра», «Письмо Рамбана» — /reading/…): what was opened stays for reading
+// offline — in caches of their own that a new version of the site does not delete. READ — the texts (JSON), AUDIO — the
+// recordings that were listened to (whole files; the player's Range requests are answered from them), at most AUDIO_MAX.
+const READ = 'niflaot-reading';
+const AUDIO = 'niflaot-reading-audio';
+const AUDIO_MAX = 80;
+const KEEP = [READ, AUDIO, 'niflaot-prefs'];
+// the siddur's recordings (thetalkingsiddur.com, copied to R2 — src/core/siddurAudio.ts)
+const R2_AUDIO = 'https://pub-17bc5757762c4b4d98f8017e0fba2220.r2.dev/siddur-audio/';
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
@@ -32,7 +43,9 @@ self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('niflaot-') && k !== CACHE && k !== 'niflaot-prefs').map((k) => caches.delete(k))))
+      .then((keys) => keys.filter((k) => k.startsWith('niflaot-') && k !== CACHE && !KEEP.includes(k)))
+      // texts of «Святое чтение» saved by an older version (before READ) — moved to READ, then the old caches go
+      .then((old) => Promise.all(old.map((k) => keepReading(k).then(() => caches.delete(k)))))
       .then(() => self.clients.claim()),
   );
 });
@@ -50,9 +63,71 @@ const OFFLINE = `<!doctype html><meta charset="utf-8"><meta name="viewport" cont
 const offline = (html) =>
   html ? new Response(OFFLINE, { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } }) : Response.error();
 
+async function keepReading(name) {
+  const [from, to] = await Promise.all([caches.open(name), caches.open(READ)]);
+  for (const req of await from.keys()) {
+    const path = new URL(req.url).pathname;
+    if (!path.startsWith('/reading/') || path.endsWith('.mp3')) continue;
+    if (await to.match(req, ANY)) continue;
+    const res = await from.match(req, ANY);
+    if (res) await to.put(req, res);
+  }
+}
+
+const isAudio = (url) => (url.origin === location.origin && url.pathname.startsWith('/reading/') && url.pathname.endsWith('.mp3')) || url.href.startsWith(R2_AUDIO);
+
+// a part of a saved recording, as the player asked (Range: bytes=a-b); no Range — the whole file
+async function fromSaved(req, res) {
+  const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get('Range') || '');
+  const type = res.headers.get('Content-Type') || 'audio/mpeg';
+  if (!range) return new Response(await res.blob(), { status: 200, headers: { 'Content-Type': type, 'Accept-Ranges': 'bytes' } });
+  const buf = await res.arrayBuffer();
+  const size = buf.byteLength;
+  let a = range[1] === '' ? size - Number(range[2]) : Number(range[1]);
+  let b = range[1] === '' || range[2] === '' ? size - 1 : Math.min(Number(range[2]), size - 1);
+  a = Math.max(0, a);
+  if (a >= size || a > b) return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${size}` } });
+  return new Response(buf.slice(a, b + 1), {
+    status: 206,
+    headers: { 'Content-Type': type, 'Accept-Ranges': 'bytes', 'Content-Range': `bytes ${a}-${b}/${size}`, 'Content-Length': String(b - a + 1) },
+  });
+}
+
+// the whole recording, once, in the background while the player streams it (the R2 copy — if its server allows it)
+const saving = new Set();
+async function saveAudio(url) {
+  const key = url.href;
+  if (saving.has(key)) return;
+  saving.add(key);
+  try {
+    const res = await fetch(key, { mode: url.origin === location.origin ? 'same-origin' : 'cors', credentials: 'omit' });
+    if (res.status !== 200 || res.type === 'opaque') return;
+    const c = await caches.open(AUDIO);
+    await c.put(key, res);
+    const keys = await c.keys();
+    // the oldest saved recordings go first
+    await Promise.all(keys.slice(0, Math.max(0, keys.length - AUDIO_MAX)).map((k) => c.delete(k)));
+  } catch {
+    /* no network or no CORS: the recording stays online only */
+  } finally {
+    saving.delete(key);
+  }
+}
+
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   const url = new URL(req.url);
+  if (req.method === 'GET' && isAudio(url)) {
+    const key = url.origin + url.pathname;
+    e.respondWith(
+      caches.open(AUDIO).then((c) => c.match(key)).then((hit) => {
+        if (hit) return fromSaved(req, hit);
+        if (navigator.onLine !== false) e.waitUntil(saveAudio(new URL(key)));
+        return fetch(req);
+      }),
+    );
+    return;
+  }
   // «Тайна Коэлета» (koelet/) — its own files, music and pictures: not cached, the browser fetches them
   if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/__niflaot/') || url.pathname.startsWith('/koelet/')) return;
   if (req.mode === 'navigate') {
@@ -73,6 +148,24 @@ self.addEventListener('fetch', (e) => {
   }
   if (url.pathname === '/daily-message.json') {
     e.respondWith(fetch(req).catch(() => caches.match(req, ANY).then((r) => r || offline(false))));
+    return;
+  }
+  // «Святое чтение»: the saved text at once (offline too), refreshed in the background
+  if (url.pathname.startsWith('/reading/')) {
+    e.respondWith(
+      caches.open(READ).then((c) =>
+        c.match(req, ANY).then((hit) => {
+          const net = fetch(req)
+            .then((res) => {
+              if (res.ok) c.put(req, res.clone());
+              return res;
+            })
+            .catch(() => hit || caches.match(req, ANY).then((r) => r || offline(false)));
+          if (hit) e.waitUntil(net.catch(() => {}));
+          return hit || net;
+        }),
+      ),
+    );
     return;
   }
   if (url.pathname.startsWith('/assets/')) {
