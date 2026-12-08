@@ -102,7 +102,7 @@ export const SIDDUR: SeoText & { prayersH: T; prayer: Record<'shacharit' | 'hall
     de: 'Schacharit, Mincha, Maariw und Birkat ha-Mason nach dem Siddur „Tehillat Haschem“: Hebräisch mit Vokalzeichen, Umschrift (aschkenasisch oder sefardisch), Wort-für-Wort-Übersetzung, die Stimme eines Vorbeters mit Hervorhebung der Wörter. Die Einschübe des Tages nach dem jüdischen Kalender.',
   },
   crumb: { ru: 'Сидур', en: 'Siddur', de: 'Siddur' },
-  start: { ru: 'Открыть Шахарит', en: 'Open Shacharit', de: 'Schacharit öffnen' },
+  start: { ru: 'Открыть сидур — молитва по времени', en: 'Open the siddur — the prayer for now', de: 'Siddur öffnen — das Gebet für jetzt' },
   sections: [
     {
       h: { ru: 'Для тех, кто только начинает', en: 'For those just starting', de: 'Für den Anfang' },

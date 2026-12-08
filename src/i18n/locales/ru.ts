@@ -544,6 +544,7 @@ const ru = {
   'reading.maariv': "Маарив",
   'reading.bedtime': "Криат Шма перед сном",
   'reading.hallel': "Галель",
+  'reading.siddurNow': "Молитва по времени",
   'reading.torah': "Чтение Торы",
   'siddur.p.torah-before': "Перед чтением",
   'siddur.p.torah-after': "После чтения",

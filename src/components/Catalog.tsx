@@ -203,7 +203,7 @@ function AdultsHome() {
               <span className="a-tile-t">{t('home.tehillimT')}</span>
             </a>
             {ui !== 'he' && <span className="a-tile-he he">תְּהִלִּים</span>}
-            <a className="a-tile-sub" href="#/reading/siddur/shacharit">
+            <a className="a-tile-sub" href="#/reading/siddur">
               {t('home.siddurT')}{ui !== 'he' && <> <span className="he">סִדּוּר</span></>}
             </a>
           </div>

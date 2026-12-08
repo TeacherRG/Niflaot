@@ -164,6 +164,7 @@ const he: Partial<Messages> = {
   'reading.maariv': "ערבית",
   'reading.bedtime': "קריאת שמע שעל המיטה",
   'reading.hallel': "הלל",
+  'reading.siddurNow': "התפילה לפי השעה",
   'reading.torah': "קריאת התורה",
   'siddur.p.torah-before': "לפני הקריאה",
   'siddur.p.torah-after': "אחרי הקריאה",

@@ -10,6 +10,7 @@
 import { flags, HDate, HebrewCalendar, months } from '@hebcal/core';
 import type { Prayer } from './siddur';
 import { inIsrael, isoIn } from './clock';
+import { dayTimes } from './hebcal';
 import { currentPlace } from './places';
 
 export type SiddurCond =
@@ -184,4 +185,24 @@ export function chanukahDayOf(prayer: Prayer, now = new Date()): number {
   const hd = new HDate(atNoon(prayerDay(prayer, now, zone)));
   const n = hd.abs() - new HDate(25, months.KISLEV, hd.getFullYear()).abs() + 1;
   return n >= 1 && n <= 8 ? n : 0;
+}
+
+/**
+ * Какую молитву открыть сейчас (владелец, 07.12.2026: «при открытии сидура автоматически по времени показывать соответствующую
+ * молитву»): от рассвета до полудня (хацот) — Шахарит, от полудня до заката — Минха, после заката и до рассвета — Маарив; по
+ * времени города читателя (`currentPlace`). Город неизвестен — по часам: 4–12 — Шахарит, 12–18 — Минха.
+ */
+export function prayerNow(now = new Date()): 'shacharit' | 'mincha' | 'maariv' {
+  const { place, zone } = currentPlace();
+  if (place) {
+    const t = dayTimes(isoIn(now, zone), place.lat, place.lon, zone);
+    const dawn = t.alot ?? t.sunrise;
+    if (dawn && t.chatzot && t.sunset) {
+      if (now >= dawn && now < t.chatzot) return 'shacharit';
+      if (now >= t.chatzot && now < t.sunset) return 'mincha';
+      return 'maariv';
+    }
+  }
+  const hour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: zone, hour: '2-digit', hourCycle: 'h23' }).format(now));
+  return hour >= 4 && hour < 12 ? 'shacharit' : hour >= 12 && hour < 18 ? 'mincha' : 'maariv';
 }

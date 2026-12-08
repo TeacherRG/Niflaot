@@ -371,6 +371,20 @@ for (const lang of ['ru', 'en', 'de', 'uk']) {
   });
 }
 
+// с огласовками (владелец, 07.12.2026: «без огласовок, и транслит показывает ерунду»): у каждого слова — огласовки, кроме сокращений
+ramban.verses.forEach((v, i) => {
+  for (const w of v.split(/\s+/)) {
+    if (!/[\u05D0-\u05EA]/.test(w) || /["'\u05F3\u05F4]/.test(w)) continue;
+    if (!/[\u05B0-\u05BC\u05C1\u05C2\u05C7]/.test(w)) errors.push(`Письмо Рамбана ${i + 1}: слово без огласовок — ${w}`);
+    for (const lang of TR_LANGS) {
+      const tr = translitToken(w, lang);
+      if (!tr || /[\u0590-\u05FF]/.test(tr)) errors.push(`Письмо Рамбана ${i + 1}: транслит ${lang} слова ${w} — «${tr}»`);
+    }
+  }
+});
+for (const [w, want] of [["ה'.", 'Ашем'], ['ז״ל:', 'зихройном ливрохо'], ["וגו'.", 'вегоймер']] as const)
+  if (translitToken(w, 'ru') !== want) errors.push(`транслит ${w} — «${translitToken(w, 'ru')}», нужно «${want}»`);
+
 // …and word by word, like Tehillim and the siddur (owner, 06.12.2026): one gloss per chunk with letters
 let rambanGloss = 0;
 for (const lang of ['ru', 'en', 'de', 'uk']) {

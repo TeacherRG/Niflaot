@@ -348,6 +348,10 @@ export function Panels() {
                   </span>
                 </summary>
                 <div className="menu-sub">
+                  <a href="#/reading/siddur" onClick={close} className="menu-item">
+                    {num('⏱', true)}
+                    <span>{t('reading.siddurNow')}</span>
+                  </a>
                   {link('#/reading/siddur/shacharit', num('ש', true), t('reading.shacharit'))}
                   {link('#/reading/siddur/hallel', num('ה', true), t('reading.hallel'))}
                   {link('#/reading/siddur/torah', num('ת', true), t('reading.torah'))}

@@ -535,6 +535,7 @@ const de: Messages = {
   'reading.maariv': "Maariw",
   'reading.bedtime': "Schma vor dem Schlafen",
   'reading.hallel': "Hallel",
+  'reading.siddurNow': "Gebet für jetzt",
   'reading.torah': "Toralesung",
   'siddur.p.torah-before': "Vor der Lesung",
   'siddur.p.torah-after': "Nach der Lesung",

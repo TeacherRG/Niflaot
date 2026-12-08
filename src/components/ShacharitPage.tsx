@@ -6,7 +6,7 @@ import { translitSiddurToken, type TrLang as TranslitLang } from '../core/tehill
 import { GLOSS, glossFor, glossWord, hasGloss, normalizeGlossWord } from '../core/siddurGloss';
 import { markStudied } from '../core/habit';
 import { PRAYERS, type Prayer } from '../core/siddur';
-import { chanukahDayOf, todaysConds, type SiddurCond } from '../core/siddurDay';
+import { chanukahDayOf, prayerNow, todaysConds, type SiddurCond } from '../core/siddurDay';
 import { findWord, loadSiddurAudio, textPos, tracksOf, wordAt, type SiddurAudio } from '../core/siddurAudio';
 import { useI18n } from '../i18n';
 import { uiLang } from '../i18n/uiLang';
@@ -1218,4 +1218,13 @@ function TorahHead({ now }: { now: TorahNow | null }) {
       </p>
     </>
   );
+}
+
+/** `#/reading/siddur` без молитвы — молитва по времени (`prayerNow`); адрес меняется без новой записи в истории */
+export function SiddurNow() {
+  const [prayer] = useState(() => prayerNow());
+  useEffect(() => {
+    history.replaceState(history.state, '', `#/reading/siddur/${prayer}`);
+  }, [prayer]);
+  return <ShacharitPage prayer={prayer} />;
 }

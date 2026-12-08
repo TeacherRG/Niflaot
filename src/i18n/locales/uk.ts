@@ -546,6 +546,7 @@ const uk: Partial<Messages> = {
   'reading.maariv': "Маарів",
   'reading.bedtime': "Кріат Шма перед сном",
   'reading.hallel': "Галель",
+  'reading.siddurNow': "Молитва за часом",
   'reading.torah': "Читання Тори",
   'siddur.p.torah-before': "Перед читанням",
   'siddur.p.torah-after': "Після читання",
