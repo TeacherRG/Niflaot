@@ -1,0 +1,191 @@
+{
+ "neviim": [
+  {
+   "ref": "judges 1:7",
+   "q": {
+    "ru": "Что сказал Адони-Безек о том, что с ним сделали?",
+    "en": "What did Adoni-bezek say about what was done to him?",
+    "de": "Was sagte Adoni-Besek über das, was man ihm angetan hatte?"
+   },
+   "o": [
+    {
+     "ru": "Как он поступал с семьюдесятью царями, так воздал ему Б-г",
+     "en": "As he had done to seventy kings, so G-d had requited him",
+     "de": "Wie er es mit siebzig Königen getan hatte, so hat G-tt es ihm vergolten"
+    },
+    {
+     "ru": "Что сыны Йеґуды поступили с ним несправедливо",
+     "en": "That the Judites had treated him unjustly",
+     "de": "Dass die Söhne Jehudas ihm Unrecht getan hatten"
+    },
+    {
+     "ru": "Что он сдастся без боя",
+     "en": "That he would surrender without a fight",
+     "de": "Dass er sich ohne Kampf ergeben würde"
+    }
+   ]
+  },
+  {
+   "ref": "judges 1:10",
+   "q": {
+    "ru": "Кого сыны Йеґуды разбили в Хевроне?",
+    "en": "Whom did the Judites defeat in Hebron?",
+    "de": "Wen schlugen die Söhne Jehudas in Chewron?"
+   },
+   "o": [
+    {
+     "ru": "Шешая, Ахимана и Талмая",
+     "en": "Sheshai, Ahiman and Talmai",
+     "de": "Scheschai, Achiman und Talmai"
+    },
+    {
+     "ru": "Адони-Безека",
+     "en": "Adoni-bezek",
+     "de": "Adoni-Besek"
+    },
+    {
+     "ru": "Царя Ая",
+     "en": "The king of Ai",
+     "de": "Den König von Ai"
+    },
+    {
+     "ru": "Сынов Биньямина",
+     "en": "The Benjaminites",
+     "de": "Die Söhne Binjamins"
+    }
+   ]
+  },
+  {
+   "ref": "judges 1:13",
+   "q": {
+    "ru": "Кто захватил Кирьят-Сефер и получил в жёны Ахсу?",
+    "en": "Who captured Kiriath-sepher and received Achsah as his wife?",
+    "de": "Wer nahm Kirjat-Sefer ein und bekam Achsa zur Frau?"
+   },
+   "o": [
+    {
+     "ru": "Отниэль, сын Кназа",
+     "en": "Othniel son of Kenaz",
+     "de": "Otniel, der Sohn von Kenas"
+    },
+    {
+     "ru": "Сам Калев",
+     "en": "Caleb himself",
+     "de": "Kalew selbst"
+    },
+    {
+     "ru": "Пинхас, сын Элазара",
+     "en": "Phinehas son of Eleazar",
+     "de": "Pinchas, der Sohn von Elasar"
+    }
+   ]
+  },
+  {
+   "ref": "judges 1:15",
+   "q": {
+    "ru": "О чём Ахса попросила отца?",
+    "en": "What did Achsah ask her father for?",
+    "de": "Worum bat Achsa ihren Vater?"
+   },
+   "o": [
+    {
+     "ru": "Об источниках воды",
+     "en": "Springs of water",
+     "de": "Um Wasserquellen"
+    },
+    {
+     "ru": "О золоте и серебре",
+     "en": "Gold and silver",
+     "de": "Um Gold und Silber"
+    },
+    {
+     "ru": "О другом муже",
+     "en": "Another husband",
+     "de": "Um einen anderen Mann"
+    },
+    {
+     "ru": "О городе в горах",
+     "en": "A town in the hill country",
+     "de": "Um eine Stadt im Bergland"
+    }
+   ]
+  }
+ ],
+ "ketuvim": [
+  {
+   "ref": "psalms 38:10",
+   "q": {
+    "ru": "Что, по словам Давида, известно Г-споду?",
+    "en": "According to David, what is the L-rd aware of?",
+    "de": "Was ist nach Davids Worten dem Ewigen bekannt?"
+   },
+   "o": [
+    {
+     "ru": "Все его мольбы и стон",
+     "en": "All his entreaties and his groaning",
+     "de": "All sein Flehen und Seufzen"
+    },
+    {
+     "ru": "Только его добрые дела",
+     "en": "Only his good deeds",
+     "de": "Nur seine guten Taten"
+    },
+    {
+     "ru": "Ничего — Давид скрывает свою боль",
+     "en": "Nothing — David hides his pain",
+     "de": "Nichts – David verbirgt seinen Schmerz"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 38:12",
+   "q": {
+    "ru": "Как ведут себя друзья и близкие Давида в его беде?",
+    "en": "How do David's friends and kinsmen behave in his affliction?",
+    "de": "Wie verhalten sich Davids Freunde und Nächste in seiner Not?"
+   },
+   "o": [
+    {
+     "ru": "Стоят поодаль",
+     "en": "They stand far off",
+     "de": "Sie stehen fern"
+    },
+    {
+     "ru": "Приходят его утешить",
+     "en": "They come to comfort him",
+     "de": "Sie kommen, um ihn zu trösten"
+    },
+    {
+     "ru": "Воюют за него с врагами",
+     "en": "They fight his enemies for him",
+     "de": "Sie kämpfen für ihn gegen die Feinde"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 38:14",
+   "q": {
+    "ru": "Как Давид отвечает на злые слова врагов?",
+    "en": "How does David respond to his enemies' malicious words?",
+    "de": "Wie antwortet David auf die bösen Worte der Feinde?"
+   },
+   "o": [
+    {
+     "ru": "Молчит, как глухой и немой",
+     "en": "He is silent, like a deaf and dumb man",
+     "de": "Er schweigt wie ein Tauber und Stummer"
+    },
+    {
+     "ru": "Отвечает им дерзко",
+     "en": "He answers them insolently",
+     "de": "Er antwortet ihnen frech"
+    },
+    {
+     "ru": "Зовёт друзей на помощь",
+     "en": "He calls his friends for help",
+     "de": "Er ruft seine Freunde zu Hilfe"
+    }
+   ]
+  }
+ ]
+}
