@@ -84,12 +84,14 @@ interface Open {
  * The window over a word of a verse (one per page): listens to the page for `.tk-hw` words (HeVerse). With a mouse — opens on
  * hover and closes when the mouse leaves the word and the window; a tap or a click pins it until a tap elsewhere or Esc.
  */
-export function WordPop() {
+export function WordPop({ torah = false }: { torah?: boolean } = {}) {
   const { t, locale, ui } = useI18n();
   const lang: WordLang = locale === 'en' || locale === 'de' ? locale : 'ru';
   const [open, setOpen] = useState<Open | null>(null);
   const [dict, setDict] = useState<Dict | null>(null);
   const [lex, setLex] = useState<Record<string, string> | null>(null);
+  // Хумаш: слова, которых нет в словаре Пророков и Писаний (public/reading/torah/words/dict-<язык>.json = {номер: [форма, перевод]})
+  const [tdict, setTdict] = useState<Record<string, [string, string]> | null>(null);
   const box = useRef<HTMLDivElement>(null);
   const leave = useRef<number>(0);
   const store = useWordStore();
@@ -101,10 +103,15 @@ export function WordPop() {
     loadDict(lang).then((d) => live && setDict(d));
     loadLex().then((l) => live && setLex(l));
     loadAtlasTexts(lang).then((x) => live && setAtx(x));
+    if (torah)
+      fetch(`/reading/torah/words/dict-${lang}.json`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((x) => live && setTdict(x))
+        .catch(() => undefined);
     return () => {
       live = false;
     };
-  }, [lang]);
+  }, [lang, torah]);
 
   const show = useCallback((el: HTMLElement, pinned: boolean) => {
     clearTimeout(leave.current);
@@ -156,7 +163,7 @@ export function WordPop() {
     const left = Math.max(scrollX + 8, Math.min(open.x - w / 2, scrollX + document.documentElement.clientWidth - w - 8));
     const above = open.top - scrollY > b.height + 14;
     setPos({ left, top: above ? open.top - b.height - 8 : open.bottom + 8 });
-  }, [open, dict, lex, atx]);
+  }, [open, dict, lex, atx, tdict]);
 
   if (!open) return null;
   const [raw, id = '', suf = ''] = open.code.split('|');
@@ -168,9 +175,11 @@ export function WordPop() {
   const reading = id === 'n' ? read.charAt(0).toUpperCase() + read.slice(1) : read;
   // `=лемма` — the dictionary form of a word outside the dictionary as the parse gives it (Dicta); a number — the dictionary's
   const own = id.startsWith('=') ? id.slice(1) : '';
-  const tr = id && !own ? dict?.tr[id] : undefined;
-  // словарная форма: у глагола — инфинитив (headOf), у слова вне словаря — форма разбора
-  const head = w ? headOf(w) : own || (id ? lex?.[id] : undefined);
+  const dictTr = id && !own ? dict?.tr[id] : undefined;
+  const te = !w && id ? tdict?.[id] : undefined;
+  const tr = dictTr ?? te?.[1];
+  // словарная форма: у глагола — инфинитив (headOf), у слова вне словаря — словарь Торы или форма разбора
+  const head = w ? headOf(w) : own || te?.[0] || (id ? lex?.[id] : undefined);
   const dictionaryLabel = ui === 'uk' ? 'Словникова форма' : locale === 'de' ? 'Wörterbuchform' : locale === 'en' ? 'Dictionary form' : 'Словарная форма';
   const verseLabel = ui === 'uk' ? 'Форма у вірші' : locale === 'de' ? 'Form im Vers' : locale === 'en' ? 'Form in the verse' : 'Форма в стихе';
   const translationLabel = ui === 'uk' ? 'Переклад' : locale === 'de' ? 'Übersetzung' : locale === 'en' ? 'Translation' : 'Перевод';
@@ -272,7 +281,7 @@ export function WordPop() {
               {t('wp.suffix')}: <b>{t(`wp.suf.${suf}` as MessageKey)}</b>
             </p>
           )}
-          {tr && (
+          {dictTr && (
             <p className="wp-btns tk-w-btns">
               <button type="button" className="tk-w-learn" aria-pressed={learning} onClick={() => (learning ? unmark(id) : markLearn(id))}>
                 {learning ? `● ${t('words.learn')}` : t('words.learn')}

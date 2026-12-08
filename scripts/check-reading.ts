@@ -463,6 +463,45 @@ for (const lang of ['ru', 'en', 'de', 'uk']) {
   if (weekParshiot('2026-12-08', false).join() !== '9') errors.push('chumash: неделя 8.12.2026 — не Микец');
 }
 
+// разбор слов Хумаша для окошка над словом (scripts/fetch-words.py torah): у каждого стиха — по коду на слово (через пробел и макаф)
+{
+  let tot = 0;
+  let hit = 0;
+  for (const b of ['Genesis', 'Exodus', 'Leviticus', 'Numbers', 'Deuteronomy']) {
+    const text = JSON.parse(readFileSync(`public/reading/torah/text/${b}.json`, 'utf8')) as Record<string, string>;
+    const words = JSON.parse(readFileSync(`public/reading/torah/words/${b}.json`, 'utf8')) as Record<string, (string | 0)[]>;
+    for (const [k, v] of Object.entries(text)) {
+      const n = v.replace(/׃/g, '').split(/[ ־]+/).filter(Boolean).length;
+      const row = words[k];
+      if (!row || row.length !== n) errors.push(`chumash words: ${b} ${k} — ${row?.length ?? 0} кодов на ${n} слов`);
+      else ((tot += n), (hit += row.filter(Boolean).length));
+    }
+  }
+  if (tot && hit / tot < 0.99) errors.push(`chumash words: сопоставлено ${((hit / tot) * 100).toFixed(1)} % слов`);
+  // слова только из Торы (их нет в словаре Пророков и Писаний) — свой перевод: dict-<язык>.json = {номер: [форма, перевод]}
+  const known = JSON.parse(readFileSync('src/tanakh/words/ru.json', 'utf8')) as Record<string, string>;
+  const need = new Set<string>();
+  for (const b of ['Genesis', 'Exodus', 'Leviticus', 'Numbers', 'Deuteronomy'])
+    for (const row of Object.values(JSON.parse(readFileSync(`public/reading/torah/words/${b}.json`, 'utf8')) as Record<string, (string | 0)[]>))
+      for (const c of row) {
+        const id = c ? c.split('|')[1] ?? '' : '';
+        if (/^\d/.test(id) && !known[id]) need.add(id);
+      }
+  const bad: Record<string, RegExp> = {
+    ru: /(^|[^А-Яа-яЁё-])(Бог[аеуом]?|Господ[ьаеиу]?)(?![А-Яа-яЁё])|сатан|псал[оm]|[a-z]/i,
+    en: /\b(God|Lord|Satan|psalm)\b/,
+    de: /\b(Gott|Götter|Satan|Psalm)\b/,
+  };
+  for (const l of ['ru', 'en', 'de'] as const) {
+    const d = JSON.parse(readFileSync(`public/reading/torah/words/dict-${l}.json`, 'utf8')) as Record<string, [string, string]>;
+    for (const id of need) {
+      const e = d[id];
+      if (!e || !/[א-ת]/.test(e[0]) || !e[1]?.trim()) errors.push(`chumash words: ${l} — нет перевода слова ${id}`);
+      else if (bad[l].test(e[1])) errors.push(`chumash words: ${l} ${id} «${e[1]}» — Имена и стиль`);
+    }
+  }
+}
+
 // комментарии Хумаша (scripts/fetch-chumash-comm.py): каждая книга, ключи — стихи нашего текста, Имена в иврите — ה׳, אלקים
 {
   const sets: [string, string[]][] = [

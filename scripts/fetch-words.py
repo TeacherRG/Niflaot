@@ -4,6 +4,7 @@
 
     python3 scripts/fetch-words.py fetch     # открытая разметка Танаха и словарь → .cache/oshb (без них build не работает)
     python3 scripts/fetch-words.py build     # → src/tanakh/words.json, public/tanakh/words/<дата>.json и примеры стихов
+    python3 scripts/fetch-words.py torah     # разбор слов Хумаша → public/reading/torah/words/<книга>.json (окошко над словом)
     python3 scripts/fetch-words.py todo ru   # слова без перевода на этом языке (по порядку частоты)
     python3 scripts/fetch-words.py plurals   # перевод существительного во множественном числе (должен быть в единственном)
     python3 scripts/fetch-words.py stems     # глаголы почти без каль — проверить FORM_FIX (настоящая форма вместо Стронга)
@@ -558,6 +559,7 @@ def cmd_build():
         n += 1
     cmd_examples(ranked)
     cmd_parse(lex)
+    cmd_torah(lex)
     print(f"Infinitives: {sum(1 for w in words if 'inf' in w)} verbs, {sum(1 for w in words if w.get('infTanakh') == 0)} by grammar")
     print(f'{total} words ({len(count)} lemmas, {names} names); top {SIZE} cover {words[-1]["cov"]}%; {n} days → {OUT_DAYS}')
 
@@ -575,12 +577,12 @@ def cmd_infinitives():
 
 
 NORM = str.maketrans('ק', 'ה')
-def parse_verses():
+def parse_verses(books=None):
     """(книга, глава, стих) → разбор слов OSHB по порядку: (буквы, «приставки|номер|окончание»); кетив и кери — оба,
     по порядку текста (у нас: кетив, потом кери в скобках)"""
     out = {}
     W = re.compile(r'<verse osisID="([^"]+)">|</verse>|<w( type="x-ketiv")?[^>]*? lemma="([^"]*)"[^>]*?morph="([^"]*)"[^>]*>([^<]*)</w>')
-    for b, slug in BOOKS.items():
+    for b, slug in (books or BOOKS).items():
         ref, ws = None, []
         for m in W.finditer((CACHE / 'wlc' / f'{b}.xml').read_text(encoding='utf-8')):
             if m[1]:
@@ -603,6 +605,71 @@ def parse_verses():
             code = '|'.join([pref, l, suf]).rstrip('|')
             ws.append((letters(MARKS.sub('', m[5])).translate(NORM), ('!' if m[2] else '') + code))
     return out
+
+
+def match_words(he, ws):
+    """слова нашего стиха (через пробел и макаф) → разбор OSHB по порядку; 0 — не сопоставилось"""
+    parts = [p for p in re.split(r'[ \u05BE]+', he.replace('׃', '').strip()) if p]
+    row, i, hit, tot = [], 0, 0, 0
+    for p in parts:
+        L = letters(p).translate(NORM)
+        code = 0
+        if L:
+            tot += 1
+            for j in range(i, min(i + 4, len(ws))):
+                wl, c = ws[j]
+                if wl == L or (L == 'ה' and '|H' in c and len(p) <= 3):
+                    code, i = c, j + 1
+                    hit += 1
+                    break
+        row.append(code)
+    return row, hit, tot
+
+
+TORAH_TEXT = ROOT / 'public' / 'reading' / 'torah' / 'text'
+TORAH_WORDS = ROOT / 'public' / 'reading' / 'torah' / 'words'
+TORAH_NAMES = {'Gen': 'Genesis', 'Exod': 'Exodus', 'Lev': 'Leviticus', 'Num': 'Numbers', 'Deut': 'Deuteronomy'}
+# Десять заповедей — в еврейской нумерации, как в тексте (fetch-torah.py): кодекс 20:13–16 → 20:13, 5:17–20 → 5:17
+TORAH_MERGE = {'Exod': (20, 13, 16), 'Deut': (5, 17, 20)}
+
+
+def cmd_torah(lex=None):
+    """Хумаш (владелец, 08.12.2026: «перевод по нажатию на слова в Торе с Раши»): разбор слов текста Торы на сайте →
+    public/reading/torah/words/<Genesis|…>.json = {«глава:стих»: [разбор слова, …]} (как `v` дня); заглавные формы слов,
+    которых нет в словаре Пророков и Писаний, — в общий public/tanakh/words/lex.json (без перевода — окошко пишет «редкое слово»)"""
+    lex = lex or lexicon()
+    pv = parse_verses(TORAH_BOOKS)
+    known = {w['id'] for w in json.loads(OUT.read_text(encoding='utf-8'))['words']}
+    lf = OUT_DAYS / 'lex.json'
+    heads = json.loads(lf.read_text(encoding='utf-8')) if lf.exists() else {}
+    TORAH_WORDS.mkdir(parents=True, exist_ok=True)
+    hit = tot = 0
+    for b, slug in TORAH_BOOKS.items():
+        # кери — как в нашем тексте (fetch-torah.py убирает кетив)
+        by = {(c, v): [w for w in ws if not w[1].startswith('!')] for (_, c, v), ws in pv.items() if _ == slug}
+        if b in TORAH_MERGE:
+            ch, first, last = TORAH_MERGE[b]
+            if (ch, last + 1) in by:
+                shift, new = last - first, {}
+                for (c, v), ws in sorted(by.items()):
+                    if c != ch or v < first: new[(c, v)] = ws
+                    elif v <= last: new.setdefault((c, first), []).extend(ws)
+                    else: new[(c, v - shift)] = ws
+                by = new
+        text = json.loads((TORAH_TEXT / f'{TORAH_NAMES[b]}.json').read_text(encoding='utf-8'))
+        out = {}
+        for k, he in text.items():
+            c, v = map(int, k.split(':'))
+            row, h, t = match_words(he, by.get((c, v), []))
+            hit, tot = hit + h, tot + t
+            out[k] = row
+            for code in row:
+                l = code.split('|')[1] if code and '|' in code else ''
+                if l and l not in known and l[0].isdigit() and l in lex:
+                    heads[l] = NAMES.get(l, FORM_FIX.get(l, lex[l][0]))
+        (TORAH_WORDS / f'{TORAH_NAMES[b]}.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
+    lf.write_text(json.dumps(dict(sorted(heads.items(), key=lambda x: int(x[0]))), ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
+    print(f'torah: {hit} of {tot} words of the Torah matched ({hit / tot * 100:.1f}%), {len(heads)} headwords in lex.json')
 
 
 def cmd_parse(lex):
@@ -824,6 +891,7 @@ if __name__ == '__main__':
     if a == ['fetch']: cmd_fetch()
     elif a == ['build']: cmd_build()
     elif a == ['infinitives']: cmd_infinitives()
+    elif a == ['torah']: cmd_torah()
     elif a[:1] == ['todo'] and len(a) == 2: cmd_todo(a[1])
     elif a == ['stems']: cmd_stems()
     elif a == ['nouns']: cmd_nouns()
