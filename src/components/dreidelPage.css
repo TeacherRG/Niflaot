@@ -761,3 +761,7 @@ a.dreidel-ch-link:hover .dreidel-ch-go{background:#E7C66B;color:#1A1F3A}
   .dreidel-game .dreidel-coins:not(.crowd){grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
   .dreidel-game .dreidel-coins .dreidel-delta{font-size:11px;padding:0 4px}
 }
+
+/* «…или просто нажмите на волчок» — under «Крутить»; on short screens the line goes (the dreidel still spins on a tap) */
+.dreidel-tap{margin:4px 0 0;font-size:13px;text-align:center}
+@media (max-height:720px){.dreidel-tap{display:none}}

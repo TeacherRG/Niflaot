@@ -5144,3 +5144,9 @@ html[dir=rtl] .sd-today{border-radius:10px 0 0 10px}
 .shacharit-page:fullscreen>.sd-fs-progress,.shacharit-page.sd-fullscreen-fallback>.sd-fs-progress{display:block;position:fixed;z-index:102;top:0;bottom:auto;inset-inline:0;height:4px;border-radius:0}
 /* the big first letter of a prayer must not make its word taller than its neighbours: the words of a row stay level (owner, 08.12.2026) */
 .shacharit-word.sd-big .shacharit-word-tr::first-letter,.shacharit-word.sd-big .shacharit-word-he::first-letter{line-height:.4}
+
+/* «Мои курсы» — today's study time, small, next to the title (owner, 08.12.2026: «маленькими цифрами ~50 мин») */
+.courses h2 .courses-time{font-family:var(--f-body);font-size:.78em;font-weight:600;letter-spacing:0;text-transform:none;opacity:.75;white-space:nowrap;margin-inline-start:.35em}
+.my-stats .my-today{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.my-stats .my-today b{white-space:nowrap}
+.ac-meta .my-today-min{white-space:nowrap;font-weight:600}

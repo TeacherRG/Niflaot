@@ -14,6 +14,7 @@ import { readScore, readStore } from '../core/readCheck';
 import { useMode } from '../core/mode';
 import { localToday, readingPlan } from '../core/tanakh';
 import { useCourses } from '../core/courses';
+import { formatMinutes, totalMinutes, useStudyMinutes } from '../core/studyTime';
 import { isAdmin } from '../admin/github';
 import { readQuizStore, quizReady } from '../core/quiz';
 import { readDoneStore } from '../core/tanakhDone';
@@ -659,6 +660,20 @@ export function AcademyPage({ id, variant, sample }: { id?: string; variant?: st
   const monthName = useMonthName();
   const habit = useHabit();
   const { token } = useAccount();
+  // today's study time of the chosen courses, without prayers (owner, 08.12.2026)
+  const mins = useStudyMinutes(choice, locale);
+  const todayTotal = mins ? totalMinutes(mins) : 0;
+  /** a faculty's minutes today: the Prophets and Writings together; the courses of the weekly Torah portion — none */
+  const minOf = (f: string) => (f === 'tanakh' ? (mins?.neviim ?? 0) + (mins?.ketuvim ?? 0) : ((mins as Record<string, number> | null)?.[f] ?? 0));
+  const todayMeta = (f: string) => {
+    const n = minOf(f);
+    return n ? (
+      <>
+        {' · '}
+        <span className="my-today-min">{t('study.courseToday', { t: formatMinutes(n, t) })}</span>
+      </>
+    ) : null;
+  };
   const { torah, tanakh, tracker, hemshech, hsTracker, words, torahWords: twCerts, nigun } = useCertificates();
   const adults = mode === 'adults';
   // the AI assistant (✦) knows the certificates and the progress
@@ -941,6 +956,12 @@ export function AcademyPage({ id, variant, sample }: { id?: string; variant?: st
               <b>🎓 {earnedAll.length + earned.koelet}</b>
               <span>{t('academy.stat.certs')}</span>
             </li>
+            {todayTotal > 0 && (
+              <li className="my-today" title={t('study.tile')}>
+                <b>⏱ {formatMinutes(todayTotal, t)}</b>
+                <span>{t('academy.stat.today')}</span>
+              </li>
+            )}
           </ul>
           {!token && <p className="tk-note">{t('academy.guest')}</p>}
         </header>
@@ -1000,6 +1021,7 @@ export function AcademyPage({ id, variant, sample }: { id?: string; variant?: st
                         n: earned[f],
                         total: total[f],
                       })}
+                      {todayMeta(f)}
                     </p>
                     <div className="my-course-act">
                       <a className="btn" href={c.href}>
@@ -1032,7 +1054,10 @@ export function AcademyPage({ id, variant, sample }: { id?: string; variant?: st
                         </span>
                         <span className="my-pct">{v}%</span>
                       </div>
-                      <p className="ac-meta">{t('academy.u.month', { done: x.done, total: x.total })}</p>
+                      <p className="ac-meta">
+                        {t('academy.u.month', { done: x.done, total: x.total })}
+                        {todayMeta(c)}
+                      </p>
                       <div className="my-course-act">
                         <a className="btn" href={`#/${c}`}>
                           {t('academy.continue')}

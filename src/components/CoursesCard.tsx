@@ -1,8 +1,9 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { useI18n } from '../i18n';
 import { useMode } from '../core/mode';
 import { shownCourses, toggleCourse, useCourses } from '../core/courses';
 import type { CourseRow } from '../core/myCourses';
+import { formatMinutes, totalMinutes, useStudyMinutes } from '../core/studyTime';
 
 /** the bar: of the book being read (the Prophets, the Writings — a book is a step one sees), else of the whole course */
 /** where to look at a course before adding it */
@@ -23,6 +24,14 @@ export function CoursesCard({ simple = false }: { simple?: boolean }) {
   const choice = useCourses(mode);
   const { c, pace, years } = choice;
   const [rows, setRows] = useState<CourseRow[] | null>(null);
+  // today's study of the chosen courses, without prayers (owner, 08.12.2026: «маленькими цифрами на плитке ~50 мин»)
+  const mins = useStudyMinutes(choice, locale);
+  const total = mins ? totalMinutes(mins) : 0;
+  const time = total ? (
+    <small className="courses-time" title={t('study.tile')}>
+      {formatMinutes(total, t)}
+    </small>
+  ) : null;
   const key = c.join();
   useEffect(() => {
     let live = true;
@@ -43,12 +52,14 @@ export function CoursesCard({ simple = false }: { simple?: boolean }) {
   const count = (r: CourseRow) =>
     r.id === 'lashon' || r.id === 'koelet' ? `${r.done}/${r.total}` : r.id === 'nigun' ? `🎓 ${r.done}/${r.total}` : t('courses.of', { n: r.done, total: r.total });
 
-  if (simple) return <SimpleCourses rows={rows ?? []} />;
+  if (simple) return <SimpleCourses rows={rows ?? []} time={time} />;
 
   return (
     <section className={`courses ${mode === 'adults' ? 'adults' : 'kids'}`} aria-labelledby="courses-h">
       <div className="courses-head">
-        <h2 id="courses-h">{t('courses.title')}</h2>
+        <h2 id="courses-h">
+          {t('courses.title')} {time}
+        </h2>
         <a href="#/account" className="courses-edit">
           {t('acc.change')}
         </a>
@@ -104,7 +115,7 @@ export function CoursesCard({ simple = false }: { simple?: boolean }) {
  * «Мои курсы» on the adults' home — half a tile, next to «Святая игра Zip» (owner, 02.11.2026): as many courses as fit
  * the tile's height make a page; the other pages are a swipe away (scroll-snap, the dots under them go to a page).
  */
-function SimpleCourses({ rows }: { rows: CourseRow[] }) {
+function SimpleCourses({ rows, time }: { rows: CourseRow[]; time: ReactNode }) {
   const { t } = useI18n();
   const box = useRef<HTMLDivElement>(null);
   const [per, setPer] = useState(rows.length || 1);
@@ -127,7 +138,9 @@ function SimpleCourses({ rows }: { rows: CourseRow[] }) {
   const go = (i: number) => box.current?.scrollTo({ left: i * box.current.clientWidth, behavior: 'smooth' });
   return (
     <section className="courses adults simple" aria-labelledby="courses-h">
-      <h2 id="courses-h">{t('courses.title')}</h2>
+      <h2 id="courses-h">
+        {t('courses.title')} {time}
+      </h2>
       <div
         className="cc-pages"
         ref={box}
