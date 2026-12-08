@@ -10,7 +10,8 @@ import { readFileSync } from 'node:fs';
 import { gematria } from '../src/core/gematria';
 import { PEOPLES, PLAIN, fits, makePuzzle, pools, replay, shown, skeleton, valueOf, stats, type Puzzle } from '../src/core/groups';
 import { answers, answerOf, display, keyLetter, score, squares, wordStats, LENGTH } from '../src/core/wordDay';
-import { buildForms, FORMS_FILE } from './word-day-forms';
+import { buildForms, formsFile, FORMS_FILE } from './word-day-forms';
+import { AVOID, LEN, hintNext, ladderStats, ladderWords, makeLadder, neighbours, oneApart, rungs, shortest } from '../src/core/ladder';
 import type { Word } from '../src/core/words';
 import ru from '../src/i18n/locales/ru';
 import en from '../src/i18n/locales/en';
@@ -96,8 +97,55 @@ eq(squares(['אבגד'], 'אבדג'), '🟨🟨🟩🟩', 'squares right to left
 const ws = wordStats({ '2026-12-10': 3, '2026-12-11': 0, '2026-12-13': 2 }, '2026-12-14');
 if (ws.streak !== 1 || ws.won !== 2 || ws.dist[2] !== 1 || ws.dist[1] !== 1) err(`word-day: stats ${JSON.stringify(ws)}`);
 
+// ——— «Лестница слов» ———
+const forms3 = new Set<string>(JSON.parse(readFileSync(formsFile(LEN), 'utf8')));
+const built3 = buildForms(LEN);
+if (built3.length !== forms3.size || !built3.every((f) => forms3.has(f))) err(`ladder: ${formsFile(LEN)} is old — npx tsx scripts/word-day-forms.ts`);
+const ladderNodes = (['ru', 'en', 'de'] as const).map((l) => ladderWords(words, tr[l], forms3));
+const nodes = ladderNodes[0];
+if (ladderNodes.some((x) => [...x.keys()].join() !== [...nodes.keys()].join())) err('ladder: the words differ by language');
+if (nodes.size < 600) err(`ladder: only ${nodes.size} words`);
+for (const [k, w] of nodes) {
+  if (k.length !== LEN || !forms3.has(k) || NAME.test(k) || AVOID.has(w.id) || PEOPLES.has(w.id) || w.aram) err(`ladder: a bad word ${w.he}`);
+  for (const l of ['ru', 'en', 'de'] as const) if (!tr[l][w.id]) err(`ladder: ${w.he} — no ${l} translation`);
+}
+const all3 = { has: (k: string) => forms3.has(k) || nodes.has(k) };
+const seenLadders = new Set<string>();
+for (let n = 1; n <= DAYS; n++) {
+  const ld = makeLadder(nodes, words, n, forms3);
+  const ids = (['ru', 'en', 'de'] as const).map((_, i) => JSON.stringify(makeLadder(ladderNodes[i], words, n, forms3)));
+  if (new Set(ids).size !== 1) err(`ladder ${n}: differs by language`);
+  if (ld.best < 3 || ld.best > 4 || ld.path.length !== ld.best + 1 || ld.path[0] !== ld.from || ld.path[ld.best] !== ld.to) err(`ladder ${n}: ${ld.path.join(' ')}`);
+  if (!ld.path.every((k, i) => nodes.has(k) && (!i || oneApart(ld.path[i - 1], k)))) err(`ladder ${n}: a bad rung ${ld.path.join(' ')}`);
+  // no shorter way even through every word of the Prophets and Writings? then «минимум» is honest
+  const any = shortest(ld.from, ld.to, all3);
+  if (!any || any.length - 1 !== ld.best) err(`ladder ${n}: shortest ${any?.length}`);
+  // the hints alone climb it, in the fewest steps of the dictionary
+  const p = [ld.from];
+  while (p[p.length - 1] !== ld.to && p.length < 12) {
+    const nx = hintNext(p[p.length - 1], ld.to, nodes, forms3, p);
+    if (!nx || !oneApart(p[p.length - 1], nx)) break;
+    p.push(nx);
+  }
+  if (p[p.length - 1] !== ld.to || p.length - 1 !== ld.best) err(`ladder ${n}: hints ${p.join(' ')}`);
+  seenLadders.add(`${ld.from}>${ld.to}`);
+}
+if (seenLadders.size < DAYS * 0.9) err(`ladder: only ${seenLadders.size} different ladders in ${DAYS} days`);
+// a hint from a word off the dictionary still leads on; a dead end — none
+const ld1 = makeLadder(nodes, words, 1, forms3);
+const off = neighbours(ld1.from, forms3).find((k) => !nodes.has(k));
+if (off && !hintNext(off, ld1.to, nodes, forms3, [ld1.from, off])) err('ladder: no hint from a form');
+const eqL = (a: unknown, b: unknown, m: string) => JSON.stringify(a) !== JSON.stringify(b) && err(`ladder: ${m} ${JSON.stringify(a)}`);
+eqL([oneApart('אבג', 'אבד'), oneApart('אבג', 'אדה'), oneApart('אבג', 'אבג')], [true, false, false], 'oneApart');
+eqL(rungs(3, [2], false), '🟩🟨🟩', 'rungs');
+eqL(rungs(0, [], true), '⬜', 'rungs, gave up');
+const ls = ladderStats({ '2026-12-10': [3, 0], '2026-12-11': [4, 1], '2026-12-13': [0, 0] }, '2026-12-14');
+if (ls.streak !== 0 || ls.won !== 2 || ls.played !== 3) err(`ladder: stats ${JSON.stringify(ls)}`);
+const ls2 = ladderStats({ '2026-12-10': [3, 0], '2026-12-11': [4, 1], '2026-12-13': [3, 0] }, '2026-12-14');
+if (ls2.streak !== 3) err(`ladder: streak over Shabbat ${JSON.stringify(ls2)}`);
+
 // ——— the texts ———
-const keys = Object.keys(ru).filter((k) => /^(grp|wd)\./.test(k) || /^home\.(wd|grp)/.test(k));
+const keys = Object.keys(ru).filter((k) => /^(grp|wd|wl)\./.test(k) || /^home\.(wd|grp|wl)/.test(k));
 if (keys.length < 60) err(`texts: only ${keys.length} keys`);
 for (const [lang, m] of Object.entries({ en, de, he, uk }) as [string, Record<string, unknown>][]) for (const k of keys) if (!m[k]) err(`texts: ${lang} has no ${k}`);
 
@@ -106,4 +154,4 @@ if (errors.length) {
   console.error(`check-word-games: ${errors.length} errors`);
   process.exit(1);
 }
-console.log(`check-word-games: «Четвёрки» — ${DAYS} days ok; «Слово дня» — ${list.length} words, ${forms.size} forms`);
+console.log(`check-word-games: «Четвёрки» — ${DAYS} days ok; «Слово дня» — ${list.length} words, ${forms.size} forms; «Лестница слов» — ${DAYS} days, ${nodes.size} words, ${forms3.size} forms`);
