@@ -139,7 +139,7 @@
   "tapuach": {"n": "Tapuach", "d": "Eine Stadt, deren König Jehoschua besiegte (12,17)."},
   "amram": {"n": "Amram"},
   "yocheved": {"n": "Jochewed"},
-  "yitzchak": {"n": "Jizchak"},
+  "yitzchak": {"n": "Jizchak", "d": "Der Sohn, den G-tt Awraham gab, wie Er es verheißen hatte (24,3); der Vater von Jaakow und Esaw."},
   "rivka": {"n": "Riwka"},
   "leah": {"n": "Lea"},
   "rachel": {"n": "Rachel"},
@@ -183,5 +183,15 @@
   "merari": {"n": "Merari, die Söhne Meraris", "d": "Eine Familie der Lewiten, Nachkommen von Merari, dem dritten Sohn Lewis (Schemot 6,16). Sie bekamen 12 Städte in den Gebieten von Re’uwen, Gad und Sewulun (21,7). In der Wüste trugen sie die Bretter und Säulen des Mischkan (Bamidbar 4,31)."},
   "aharon": {"n": "Aharon", "d": "Mosches älterer Bruder, der erste Kohen Gadol. Seine Nachkommen sind die Kohanim; sie bekamen als Erste durch das Los Städte – 13 (21,4). „Er liebt den Frieden und jagt dem Frieden nach“ (Awot 1,12)."},
   "pinchas": {"n": "Pinchas", "d": "Sohn von Elasar, Enkel von Aharon. Weil er für die Ehre G-ttes eintrat, bekam er „einen Bund ewiger Priesterschaft“ (Bamidbar 25,13). Er führte die Gesandtschaft zu den Stämmen östlich des Jarden, als sie einen Altar bauten (22,13)."},
-  "avimelech-achish": {"n": "Awimelech (Achisch)", "d": "In Tehillim 34,1 ist das Achisch, der König von Gat: Nach Raschi hießen alle Könige der Philister Awimelech, so wie die Könige Ägyptens Pharao hießen. Vor ihm stellte David sich verrückt und rettete sich (Schmuel I 21,11–16)."}
+  "avimelech-achish": {"n": "Awimelech (Achisch)", "d": "In Tehillim 34,1 ist das Achisch, der König von Gat: Nach Raschi hießen alle Könige der Philister Awimelech, so wie die Könige Ägyptens Pharao hießen. Vor ihm stellte David sich verrückt und rettete sich (Schmuel I 21,11–16)."},
+  "terach": {"n": "Terach", "d": "Der Vater von Awraham und Nachor. Er wohnte jenseits des Euphrat und diente Götzen (24,2)."},
+  "avraham": {"n": "Awraham", "d": "Der Stammvater Israels. G-tt nahm ihn von jenseits des Euphrat, weg von den Götzendienern, führte ihn durch das ganze Land Kenaan und gab ihm Jizchak (24,2–3)."},
+  "nachor": {"n": "Nachor", "d": "Der Sohn Terachs, Awrahams Bruder. Nach Mezudat David diente auch er Götzen wie sein Vater (24,2)."},
+  "esav": {"n": "Esaw", "d": "Der Sohn Jizchaks, Jaakows Zwillingsbruder. G-tt gab ihm sofort das Gebirge Seir, damit nur Jaakow und seine Söhne nach Ägypten hinabzogen (24,4, Mezudat David)."},
+  "mitzri": {"n": "Ägypter", "d": "Die Bewohner Ägyptens. Sie verfolgten Israel bis zum Jam Suf, und G-tt ließ das Meer über sie kommen (24,6–7)."},
+  "moav": {"n": "Moaw", "d": "Ein Land östlich vom Salzmeer, jenseits des Jarden. Sein König Balak rief Bilam, um Israel zu verfluchen (24,9)."},
+  "balak": {"n": "Balak", "d": "Der Sohn Zippors, König von Moaw. Er rief Bilam, um Israel zu verfluchen – um mit dem Mund gegen es zu kämpfen (24,9, Mezudat David)."},
+  "tzippor": {"n": "Zippor", "d": "Der Vater Balaks, des Königs von Moaw (24,9)."},
+  "bilam": {"n": "Bilam", "d": "Der Sohn Beors, ein Wahrsager. Balak rief ihn, um Israel zu verfluchen, aber G-tt hörte nicht auf ihn, und Bilam segnete Israel (24,9–10); die Kinder Israels töteten ihn mit dem Schwert (13,22)."},
+  "beor": {"n": "Beor", "d": "Der Vater des Wahrsagers Bilam (13,22; 24,9)."}
 }
