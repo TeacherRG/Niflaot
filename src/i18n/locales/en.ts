@@ -298,6 +298,8 @@ const en: Messages = {
   'hw.show': "Show translation",
   'hw.remember': "I remember",
   'hw.forgot': "I don’t remember",
+  'tow.h': 'Words only in the Torah',
+  'tow.lead': 'Words of the Chumash that are not in the Prophets and Writings — marked «Learning» or «I know» in the word window.',
   'hw.noneDue': "Everything for today is reviewed.",
   'hw.empty': "No words yet. Tap a word in a Mishneh Torah chapter and mark “Learning” or “Know”.",
   'hw.learning': "Learning — {n}",

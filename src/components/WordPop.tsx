@@ -9,6 +9,7 @@ import { atlasEntity, atlasName, loadAtlasTexts, osmLink, placeSure, useAtlasVer
 import { AtlasMap } from './AtlasMap';
 import { Family } from './TanakhAtlas';
 import { LivingBeacon } from './LivingPop';
+import { TorahOnlyButtons } from './TorahOnlyWords';
 
 /**
  * A verse in Hebrew with every word a target: hovering it (with a mouse) or tapping it (on a phone) opens WordPop — how the
@@ -281,6 +282,7 @@ export function WordPop({ torah = false }: { torah?: boolean } = {}) {
               {t('wp.suffix')}: <b>{t(`wp.suf.${suf}` as MessageKey)}</b>
             </p>
           )}
+          {!dictTr && te && <TorahOnlyButtons id={id} />}
           {dictTr && (
             <p className="wp-btns tk-w-btns">
               <button type="button" className="tk-w-learn" aria-pressed={learning} onClick={() => (learning ? unmark(id) : markLearn(id))}>

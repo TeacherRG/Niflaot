@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useI18n } from '../i18n';
+import { TorahOnlyBlock } from './TorahOnlyWords';
 import { TopBar } from './TopBar';
 import { Colophon } from './Colophon';
 import { WordRow, WordVerse } from './TanakhWords';
@@ -188,6 +189,8 @@ export function WordsPage({ focus }: { focus?: string }) {
                 </p>
               )}
             </section>
+
+            <TorahOnlyBlock />
 
             <section className="ws-sec" aria-labelledby="ws-new">
               <h2 id="ws-new">{t('words.newH')}</h2>
