@@ -66,7 +66,9 @@ def qere(v: str) -> str:
 def norm(v: str) -> str:
     v = strip_html(v)
     v = qere(v)
-    v = re.sub(r'\{[פס]\}', ' ', v)
+    v = re.sub(r'[{(][פס][})]', ' ', v)                   # пометки абзаца {פ} / (פ)
+    v = re.sub(r'\s*[׀|]\s*', ' ', v)                       # пасек: у нас его нет — не слово
+    v = v.replace('\u05A8', '\u0599')                       # קַדְמָא = первый פַּשְׁטָא (один вид)
     v = re.sub(r'(?:(?<=\s)|^)[פס](?=\s|$)', ' ', v)   # пометка абзаца — голая буква
     v = v.replace('‍', '').replace('͏', '')
     v = unicodedata.normalize('NFD', v)
