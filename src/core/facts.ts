@@ -92,7 +92,18 @@ export interface Side {
 }
 
 /** The Torah words a lesson works on: the word cards of the Memo pairs and the words of the riddles. */
-const torahOf = (l: Lesson) => [...(l.memo?.items.map((it) => it.verse) ?? []), ...l.riddles.map((r) => r.words.join(' '))];
+const torahOf = (l: Lesson) => [
+  ...(l.memo?.items.map((it) => it.verse) ?? []),
+  ...l.riddles.map((r) => r.words.join(' ')),
+  // the verses quoted in the lesson's riddles and sections (את כל היקום אשר עשיתי — Берешит 7:4)
+  ...Object.values(l.texts.ru?.riddles ?? []).flatMap((r) =>
+    [r.cond, ...r.lessons.map((x) => x.b)].flatMap((h) => [
+      ...[...h.matchAll(/<p class="verse"[^>]*>([^<]*)<\/p>/g)].map((m) => m[1]),
+      // a verse quoted in a section, with its Torah source right after: «<span class="he">…</span>».<sup data-src="gen-7-4">
+      ...[...h.matchAll(/<span class="he">([^<]*)<\/span>[^<]{0,4}<sup data-src="(?:gen|exod|lev|num|deut|torah)-/g)].map((m) => m[1]),
+    ]),
+  ),
+];
 
 /** The sides of an equality, the Torah words first: what the card compares. */
 export function sidesOf(f: Extract<Fact, { kind: 'eq' }>): Side[] {
@@ -104,6 +115,10 @@ export function sidesOf(f: Extract<Fact, { kind: 'eq' }>): Side[] {
     kolel: i === 0 ? (f.kolel ?? 0) : 0,
     torah: !h.includes(' + ') && torah.some((t) => inVerse(h, t)),
   }));
+  // one side is the Torah's words, the other — what the commentator equates them with, even when it also stands in the
+  // verse (במקלי = יעקב: «with my staff» is the verse's word, Yaakov is the commentator's reading)
+  const first = sides.findIndex((x) => x.torah);
+  sides.forEach((x, i) => (x.torah = i === first));
   return [...sides.filter((x) => x.torah), ...sides.filter((x) => !x.torah)];
 }
 
@@ -122,8 +137,10 @@ export const hebrewParts = (f: Extract<Fact, { kind: 'eq' }>) =>
 
 /** The words of `he` stand in `verse` as whole words (ויהיו in «ויהיו חיי שרה»). */
 function inVerse(he: string, verse: string) {
-  const w = verse.split(/[\s־]+/).map(plainWord).join(' ');
-  return ` ${w} `.includes(` ${he.split(/[\s־+]+/).filter(Boolean).map(plainWord).join(' ')} `);
+  // the verse may have the word with a ו in front (ולנכדי, וארבה)
+  const w = verse.split(/[\s־]+/).map(plainWord).map((x) => x.replace(/^ו(?=.{3})/, '')).join(' ');
+  const h = he.split(/[\s־+]+/).filter(Boolean).map(plainWord);
+  return [h, [h[0].replace(/^ו(?=.{3})/, ''), ...h.slice(1)]].some((x) => ` ${w} `.includes(` ${x.join(' ')} `) || ` ${verse.split(/[\s־]+/).map(plainWord).join(' ')} `.includes(` ${x.join(' ')} `));
 }
 
 /** The Memo pair about exactly these words (its Torah words or its gematria), or with the same letter hint. */
@@ -270,7 +287,7 @@ export function factMeaning(f: Fact, text: LessonText): Meaning {
   if (f.ri === undefined) return {};
   const r = text.riddles[f.ri];
   if (!r) return {};
-  const wordsOf = (x: Fact) => (x.kind === 'eq' ? [x.q, ...x.rest] : [x.from]).filter((p) => !NUMS.test(p)).flatMap((p) => p.split(/[\s+]+/)).filter(Boolean).map(plainWord);
+  const wordsOf = (x: Fact) => (x.kind === 'eq' ? [x.q, ...x.rest] : [x.from, x.word]).filter((p) => !NUMS.test(p)).flatMap((p) => p.split(/[\s+]+/)).filter(Boolean).map(plainWord);
   const he = f.kind === 'eq' ? f.q : f.from;
   const words = he.split(/[\s+]+/).filter(Boolean).map(plainWord);
   const norm = (s: string) => ` ${strip(s).split(/[\s,.:;—–«»„“”()\-]+/).map(plainWord).join(' ')} `;
@@ -286,14 +303,19 @@ export function factMeaning(f: Fact, text: LessonText): Meaning {
     const w = norm(s);
     return others.some((x) => wordsOf(x).filter((y) => !mine.has(y)).every((y) => w.includes(` ${y} `)));
   };
-  const shared = others.some((x) => x.ri === f.ri && x.mi === undefined);
+  // the riddle's title is about all its comments: only when no other comment of the lesson is worked out in it
+  const shared = others.some((x) => x.ri === f.ri && x.mi === undefined) || r.lessons.some((l) => foreign(l.b));
   // the riddle's takeaway about these words: «ויהיו = 37 = 127 − 90: главные годы Сары — с рождения Ицхака»
   let best: string | undefined;
   let score = 0;
   for (const tk of r.takeaways ?? []) {
     const said = afterColon(tk);
     // «Первые буквы … — נאה; משם = 380 = משלי»: after «;» stands another comment, not what these words mean
-    if (!said || !has(tk) || (said.includes('=') && !has(said))) continue;
+    // the hidden word of a letter hint is named in its takeaway, the source words may be cut: «С ד из חסד — דמים: …»
+    const about = has(tk) || (f.kind === 'lt' && ` ${norm(tk)} `.includes(` ${plainWord(f.word)} `));
+    if (!said || !about || (said.includes('=') && !has(said))) continue;
+    // «היקום … = 1452 = …; богатство без благодарности…»: after an equation, «;» opens another comment
+    if (tk[tk.length - said.length - 2] === ';' && /=\s*\d/.test(tk.slice(0, tk.length - said.length))) continue;
     const sc = 1 + (f.kind === 'eq' && tk.includes(String(f.v)) ? 1 : 0) + (f.kind === 'lt' && plainWord(tk).includes(plainWord(f.word)) ? 1 : 0);
     if (sc > score) [best, score] = [said, sc];
   }

@@ -188,7 +188,7 @@ const en: LessonText = {
       takeaways: [
         'נא ידך = 85 = מילה: Avraham made him swear by the circumcision.',
         'The last letters of “עם אדני אברהם” spell מים: a reward for the water given to guests.',
-        'With the ד of חסד — דמים: in the merit of Avraham on Mount Moriah.',
+        'With the ד of חסד — דמים: the servant prayed — answer me in the merit of Avraham’s blood, which he was ready to shed at the binding of Yitzchak on Mount Moriah.',
       ],
     },
     {

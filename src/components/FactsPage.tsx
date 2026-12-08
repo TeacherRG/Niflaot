@@ -68,11 +68,14 @@ function EqLines({ sides, gloss, v, labels, what }: { sides: Side[]; gloss: Reco
   return (
     <div className="fact-ans fact-lines">
       <p className="fact-legend">
-        {sides.map((x, k) => (
-          <span key={k} className={x.torah ? 'torah' : ''}>
-            {labels[k]}
-          </span>
-        ))}
+        {sides.map((x, k) =>
+          // both sides from the same place («Бааль ґа-Турим объясняет» twice) — one label
+          labels.indexOf(labels[k]) === k ? (
+            <span key={k} className={x.torah ? 'torah' : ''}>
+              {labels[k]}
+            </span>
+          ) : null,
+        )}
       </p>
       <p className="fact-line fact-line-he he" lang="he" dir="rtl">
         {sides.map((x, k) => (
@@ -133,7 +136,10 @@ function shortGloss(g: string) {
   }
   parts.push(g.slice(from));
   const q = (x: string) => /^[«„“"].*[»”“"]$/.test(x.trim());
-  return parts.length > 1 && q(parts[0]) && q(parts[1]) ? parts[1] : parts[0];
+  if (parts.length > 1 && q(parts[0]) && q(parts[1])) return parts[1];
+  // «маим — вода», «Давид — царь»: a reading or a name with a short meaning — both; a long explanation after it — cut
+  if (parts.length === 2 && !q(parts[0]) && parts[1].trim().split(/\s+/).length <= 3) return g;
+  return parts[0];
 }
 
 /** A translation in «…» — once: some glossary entries already carry their own quotes. */
