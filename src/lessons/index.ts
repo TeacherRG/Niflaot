@@ -19,6 +19,7 @@ import rebbeVayishlach from './18-rebbe-vayishlach';
 import baalHaturimVayeshev from './19-baal-haturim-vayeshev';
 import baalHaturimMiketz from './20-baal-haturim-miketz';
 import rebbeMiketz from './21-rebbe-miketz';
+import baalHaturimVayigash from './22-baal-haturim-vayigash';
 import { installOverrides } from '../content';
 
 /**
@@ -27,7 +28,7 @@ import { installOverrides } from '../content';
  *   2. import it here and put it into the list (its position = its place in the menu).
  * A «Нифлаот Ребе» lesson (`series: 'rebbe'`) is listed under «Нифлаот Ребе» of its portion, numbered within it.
  */
-export const LESSONS: Lesson[] = [baalHaturimBereshit, shaloshShaot, baalHaturimNoach, rebbeNoach, baalHaturimLechLecha, rebbeLechLecha, baalHaturimVayera, rebbeVayera, baalHaturimChayeiSarah, rebbeChayeiSarah, baalHaturimToldot, rebbeToldot, baalHaturimVayetze, rebbeVayetze, baalHaturimVayishlach, rebbeVayishlach, baalHaturimVayeshev, baalHaturimMiketz, rebbeMiketz];
+export const LESSONS: Lesson[] = [baalHaturimBereshit, shaloshShaot, baalHaturimNoach, rebbeNoach, baalHaturimLechLecha, rebbeLechLecha, baalHaturimVayera, rebbeVayera, baalHaturimChayeiSarah, rebbeChayeiSarah, baalHaturimToldot, rebbeToldot, baalHaturimVayetze, rebbeVayetze, baalHaturimVayishlach, rebbeVayishlach, baalHaturimVayeshev, baalHaturimMiketz, rebbeMiketz, baalHaturimVayigash];
 
 // text edits made on the site by the admin (src/content/overrides.json)
 installOverrides(LESSONS);
