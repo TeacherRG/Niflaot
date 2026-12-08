@@ -43,6 +43,8 @@ SUFFIXES = {
     '1cs': ['י'], '2ms': ['ך'], '2fs': ['ך'], '3ms': ['יו', 'הו', 'ו'], '3fs': ['יה', 'ה'],
     '1cp': ['ינו', 'נו'], '2mp': ['יכם', 'כם'], '2fp': ['יכן', 'כן'], '3mp': ['יהם', 'הם', 'ם'], '3fp': ['יהן', 'הן', 'ן'],
 }
+# слова, в которых приставка срослась со словом: ученик видит одно слово (כַּמָּה «сколько», не «как что»)
+NOT_PREFIX = {'כמה', 'למה', 'לכן', 'ככה', 'כמו', 'כמעט', 'לאמר'}
 NOT_SUFFIX = {'3605'}  # כֹּל: כֻּלּוֹ — «весь он», не «его всё»
 FIN = str.maketrans('ךםןףץ', 'כמנפצ')
 
@@ -336,7 +338,7 @@ def main() -> None:
                         continue
                     pre, num, *rest = c.split('|') + ['']
                     suf = rest[0] if rest else ''
-                    pre = pre if all(x in SINGLE for x in pre) else ''
+                    pre = pre if all(x in SINGLE for x in pre) and letters_of(w) not in {letters_of(x) for x in NOT_PREFIX} else ''
                     pcs.append(pre)
                     sfx.append(suf if suf in SUFFIXES else '')
                     # «Окончания»: без приставок, частое существительное, окончание видно буквами; основа — начало формы

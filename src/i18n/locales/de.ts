@@ -2581,7 +2581,7 @@ const de: Messages = {
   'ln.findVerbIs': "Diese Form:",
   'ln.q.findVerb': "Finde im Vers ein Verb in der Form",
   'ln.q.verbMeans': "Wer tut es, und wann?",
-  'ln.q.baseOfVerb': "Welches Verb ist es?",
+  'ln.q.baseOfVerb': "Wie lautet der Infinitiv dieses Verbs?",
   'ln.ppH': "Präpositionen mit Endungen — „mir, ihn, zu ihm“",
   'ln.ppSub': "לִי „mir“, בּוֹ „in ihm“, אֹתוֹ „ihn“, אֵלָיו „zu ihm“: Präposition und Endung sind ein Wort. Die Endungen sind dieselben wie bei Nomen, aber die Präposition davor ändert sich oft.",
   'ln.newPrep': "Eine neue Präposition",

@@ -1799,7 +1799,7 @@ a.tk-step:hover{background:var(--tchelet-soft)}
 .ln-node.locked .ln-dot{background:var(--line);color:var(--muted-2);box-shadow:0 7px 0 var(--ring);cursor:default}
 .ln-node.cur .ln-dot{outline:4px solid var(--gold-soft);outline-offset:4px}
 .ln-crown{position:absolute;inset-inline-end:-4px;top:-4px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ok-deep);color:#fff;font-size:13px;font-style:normal;font-weight:800}
-.ln-go{position:absolute;top:-11px;inset-inline-end:12px;padding:3px 10px;border:2px solid var(--gold-line);border-radius:10px;background:var(--surface);color:var(--gold);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;animation:ln-bob 1.6s ease-in-out infinite}
+.ln-go{position:absolute;z-index:1;top:-11px;cursor:pointer;font-family:inherit;line-height:1.3;inset-inline-end:12px;padding:3px 10px;border:2px solid var(--gold-line);border-radius:10px;background:var(--surface);color:var(--gold);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;animation:ln-bob 1.6s ease-in-out infinite}
 @keyframes ln-bob{50%{transform:translateY(-4px)}}
 .ln-lbl{display:grid;justify-items:start;gap:1px;min-width:0;text-align:start}
 .ln-lbl b{font-size:14px}
