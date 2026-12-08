@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
+import { readHebrew } from '../core/translit';
+import { routeLink, SITE_HOST } from '../core/site';
 import { useI18n } from '../i18n';
 import type { Section } from '../core/tanakhCycle';
 import { BOOKS } from '../core/tanakhCycle';
-import { boxOf, coverage, headOf, KNOWN_BOX, knownCount, loadDayWords, loadDict, markKnown, markLearn, notInTanakh, pickWords, readWordStore, unmark, useWordStore, type DayWords, type Dict, type Example, type Word, type WordLang, type WordStore } from '../core/words';
+import { boxOf, coverage, exampleOf, headOf, loadExamples, KNOWN_BOX, knownCount, loadDayWords, loadDict, markKnown, markLearn, notInTanakh, pickWords, readWordStore, unmark, useWordStore, type DayWords, type Dict, type Example, type Word, type WordLang, type WordStore } from '../core/words';
 import { NoTanakh } from './NoTanakh';
 
 /**
@@ -104,6 +106,7 @@ export function WordRow({ w, dict, store, here, compact, ex }: { w: Word; dict: 
         <button type="button" className="tk-w-know" aria-pressed={known} onClick={() => (known ? unmark(w.id) : markKnown(w.id))}>
           {known ? `✓ ${t('words.know')}` : t('words.know')}
         </button>
+        <ShareWord w={w} dict={dict} ex={ex} />
       </span>
     </li>
   );
@@ -142,5 +145,60 @@ export function WordVerse({ ex, tr = true }: { ex: Example; tr?: boolean }) {
         <VerseRef ex={ex} />
       </small>
     </span>
+  );
+}
+
+/**
+ * «Поделиться словом» (владелец, 08.12.2026): картинка — слово, чтение, перевод, корень и стих Танаха, где слово выделено
+ * (`renderWordCard`), и текст со ссылкой на слово `#/words/<номер>`; стих — пример «Моих слов» (грузится по нажатию, если его нет).
+ */
+function ShareWord({ w, dict, ex }: { w: Word; dict: Dict; ex?: Example }) {
+  const { t, locale } = useI18n();
+  const lang: WordLang = locale === 'en' || locale === 'de' ? locale : 'ru';
+  const [busy, setBusy] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const go = async () => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      const e = ex ?? exampleOf(await loadExamples(lang), w.id);
+      const [slug, cv] = e ? e.ref.split(' ') : ['', ''];
+      const book = BOOKS.find((b) => b.slug === slug);
+      const source = e ? `${book ? book.name[lang] : slug} ${cv}${book ? ` · ${book.he}` : ''}` : undefined;
+      const word = headOf(w);
+      const reading = readHebrew(word, lang);
+      const tr = dict.tr[w.id];
+      const link = routeLink(`words/${w.id}`, 'card', locale);
+      const meta = [w.root && `${t('words.root')} ${w.root}`, t('words.rank', { n: dict.rank.get(w.id)! })].filter(Boolean).join(' · ');
+      const { renderWordCard, shareOrSave } = await import('../core/shareCard');
+      const blob = await renderWordCard({
+        eyebrow: `${t('app.title')} · ${t('words.cardEyebrow')}`,
+        word,
+        reading,
+        translation: tr,
+        meta,
+        verse: e?.he,
+        verseTr: e?.tr,
+        source,
+        cta: t('words.cardCta'),
+        link,
+        site: SITE_HOST,
+        tagline: t('facts.cardTagline'),
+      });
+      const text = [`${word} — ${tr}`, e && e.he.join(''), e?.tr, source, `${t('words.cardCta')} 👉 ${link}`].filter(Boolean).join('\n');
+      const r = await shareOrSave(blob, `niflaot-word-${w.id}.png`, text);
+      if (r === 'saved') {
+        await navigator.clipboard?.writeText(text).catch(() => undefined);
+        setSaved(true);
+        setTimeout(() => setSaved(false), 3000);
+      }
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <button type="button" className="tk-w-share" onClick={go} disabled={busy} title={saved ? t('notes.shareSaved') : t('words.share')} aria-label={t('words.share')}>
+      {saved ? '✓' : '📤'}
+    </button>
   );
 }

@@ -5137,3 +5137,5 @@ html[dir=rtl] .sd-today{border-radius:10px 0 0 10px}
   .wd-key{min-height:46px}
 }
 @media (max-width:640px) and (max-height:700px){.wd-row{grid-template-columns:repeat(4,42px)}.wd-cell{width:42px;height:42px;font-size:22px}.wd-key{min-height:42px}}
+.tk-w-btns .tk-w-share{padding:4px 10px;font-size:15px}
+.tk-w-btns .tk-w-share:disabled{opacity:.5}
