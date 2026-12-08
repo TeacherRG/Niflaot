@@ -95,22 +95,20 @@ function EqLines({ sides, gloss, v, labels, what }: { sides: Side[]; gloss: Reco
           </Fragment>
         ))}
       </p>
+      {/* the number once (owner, 08.12.2026: «130 = 130 не смотрится»); «с колелем» — how the Torah side reaches it */}
       <p className="fact-line fact-line-n">
-        {sides.map((x, k) => (
-          <Fragment key={k}>
-            {k > 0 && <span className="fact-line-eq"> = </span>}
-            {x.kolel ? (
-              <span className="num">
-                {x.sum} + {x.kolel}{' '}
-                <abbr className="fact-kolel" title={t(x.kolel > 1 ? 'facts.kolelWordsWhy' : 'facts.kolelWhy')}>
-                  {t(x.kolel > 1 ? 'facts.kolelWords' : 'facts.kolel')}
-                </abbr>{' '}
-                ={' '}
-              </span>
-            ) : null}
-            <b className="num">{v}</b>
-          </Fragment>
-        ))}
+        {sides
+          .filter((x) => x.kolel)
+          .map((x, k) => (
+            <span key={k} className="fact-line-k">
+              {x.sum} + {x.kolel}{' '}
+              <abbr className="fact-kolel" title={t(x.kolel > 1 ? 'facts.kolelWordsWhy' : 'facts.kolelWhy')}>
+                {t(x.kolel > 1 ? 'facts.kolelWords' : 'facts.kolel')}
+              </abbr>{' '}
+              ={' '}
+            </span>
+          ))}
+        <b>{v}</b>
       </p>
       {/* one side only: what the number itself means («440 = 480 − 40: столько лет прошло…») */}
       {what && <p className="fact-line fact-line-what">{what}</p>}
@@ -205,7 +203,10 @@ function FactCard({ f, here }: { f: Fact; here?: boolean }) {
   // what the answer means — not just the number: the pair's explanation and «Чему это учит?» (owner, 01.11.2026)
   const meaning = factMeaning(f, text);
   const sides = f.kind === 'eq' ? sidesOf(f) : undefined;
-  const what = numberMeaning(f, text);
+  // the number stands just above — the line starts with what follows it: «480 − 40: столько лет…»
+  const what = numberMeaning(f, text)
+    ?.replace(new RegExp(`^${f.kind === 'eq' ? f.v : ''}\\s*(?:=|:|—)\\s*`), '')
+    .replace(/^./, (c) => c.toLocaleUpperCase());
   const low = (x: string) => x.toLocaleLowerCase().replace(/[.!\s]+$/, '');
   // the number's meaning already says this sentence
   if (what && meaning.text && low(what).includes(low(meaning.text))) meaning.text = undefined;
