@@ -260,7 +260,7 @@ const en: LessonText = {
       reflection: 'Avraham asked “how will I know?” — and learned about hard times, but also that they will end. When things are hard for me, do I remember that hard times have an end?',
       takeaways: [
         'במה in atbash — שיץ = 400: the four hundred years given to Avraham’s descendants.',
-        'במה אדע = 122 = 52 + 70.',
+        'במה אדע = 122 = 52 + 70: for 52 years no one passed through the land of Yehudah, and 70 years were the Babylonian exile.',
         'The last letters of “כי גר” — י and ר = 210 years in Egypt; 60 + 130 + 210 = 400.',
         'The first letters of “ועלטה היה והנה תנור” — תוהו: Avraham was shown exiles that are like chaos.',
       ],

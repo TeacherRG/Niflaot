@@ -1098,6 +1098,8 @@ const en: Messages = {
   'facts.equal': "equals",
   'facts.kolel': "kolel",
   'facts.kolelWhy': "“With the kolel”: 1 is added to the sum of the letters — for the word itself",
+  'facts.kolelWords': "number of words",
+  'facts.kolelWordsWhy': "The number of words is added to the sum of the letters",
   'facts.count': "How is it counted?",
   'facts.countHow': "Every Hebrew letter has a number: א = 1, ב = 2 … י = 10, כ = 20 … ק = 100 … ת = 400. Add up the letters — you get the number of the word.",
   'facts.gemHow': "Gematria is counting letters: every Hebrew letter has a number (א = 1, ב = 2 … ת = 400). When the words of the Torah and the words of the commentator have the same sum, he sees a link between them — and explains it. No Hebrew needed: every word has its translation under it.",

@@ -178,7 +178,7 @@ const de: LessonText = {
       takeaways: [
         'כן = 70: die siebzig Völker der Welt — außer Jaakow.',
         'Die letzten Buchstaben von „איש תם“ — שם: Jaakow lernte in den Zelten Schems.',
-        'תם = 440 = 480 − 40: vom Einzug ins Land bis zum Beit HaMikdasch.',
+        'תם = 440 = 480 − 40: so viele Jahre vergingen vom Einzug ins Land Israel bis zum Bau des Beit HaMikdasch — dann „wohnte“ die Schechina „im Zelt“.',
         'יעקב = 182 = מלאך האלהים.',
       ],
     },
@@ -255,7 +255,7 @@ const de: LessonText = {
       lessons: [
         {
           h: 'Zwei Ziegenböckchen',
-          b: `<p>Die ersten Buchstaben von <span class="he">נא אל הצאן</span>: נ, א, ה — <span class="he">נאה</span>, „passend“.<sup data-src="bht-27-9"></sup> <span class="he">משם</span> = 40 + 300 + 40 = 380; <span class="he">משלי</span> = 40 + 300 + 30 + 10 = 380.</p><p>Auch Raschi erklärt, warum die Böckchen „von ihrem Eigenen“ waren.<sup data-src="rashi-27-9"></sup></p><p class="expl"><b>Erklärung.</b> Für eine Mizwa nahm Riwka nicht Fremdes, sondern ihr Eigenes — das, was ihr nach der Ketuba zustand. Eine Mizwa mit Fremdem ist keine Mizwa.</p>`,
+          b: `<p>Die ersten Buchstaben von <span class="he">נא אל הצאן</span>: נ, א, ה — <span class="he">נאה</span>, „passend“.<sup data-src="bht-27-9"></sup></p><p class="expl"><b>Erklärung.</b> Der Baal HaTurim erklärt: „passend für dich und deine Söhne“ — es war Pessach, darum nahm man zwei Böckchen: eins für das Pessachopfer, das andere für das Festopfer.</p><p><span class="he">משם</span> = 40 + 300 + 40 = 380; <span class="he">משלי</span> = 40 + 300 + 30 + 10 = 380.</p><p>Auch Raschi erklärt, warum die Böckchen „von ihrem Eigenen“ waren.<sup data-src="rashi-27-9"></sup></p><p class="expl"><b>Erklärung.</b> Für eine Mizwa nahm Riwka nicht Fremdes, sondern ihr Eigenes — das, was ihr nach der Ketuba zustand. Eine Mizwa mit Fremdem ist keine Mizwa.</p>`,
         },
         {
           h: 'Der Duft von Pessach',

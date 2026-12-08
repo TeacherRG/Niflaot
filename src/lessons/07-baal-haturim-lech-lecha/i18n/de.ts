@@ -260,7 +260,7 @@ const de: LessonText = {
       reflection: 'Awraham fragte „woran werde ich erkennen?“ — und erfuhr von schweren Zeiten, aber auch, dass sie enden. Denke ich daran, wenn es mir schwer geht, dass schwere Zeiten ein Ende haben?',
       takeaways: [
         'במה im Atbasch — שיץ = 400: die vierhundert Jahre für Awrahams Nachkommen.',
-        'במה אדע = 122 = 52 + 70.',
+        'במה אדע = 122 = 52 + 70: 52 Jahre lang ging kein Mensch durch das Land Jehuda, und 70 Jahre dauerte das babylonische Exil.',
         'Die letzten Buchstaben von „כי גר“ — י und ר = 210 Jahre in Ägypten; 60 + 130 + 210 = 400.',
         'Die ersten Buchstaben von „ועלטה היה והנה תנור“ — תוהו: Awraham wurden Exile gezeigt, die wie Chaos sind.',
       ],

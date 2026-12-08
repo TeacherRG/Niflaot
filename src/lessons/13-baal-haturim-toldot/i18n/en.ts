@@ -178,7 +178,7 @@ const en: LessonText = {
       takeaways: [
         'כן = 70: the seventy nations of the world — besides Yaakov.',
         'The last letters of “איש תם” — שם: Yaakov studied in the tents of Shem.',
-        'תם = 440 = 480 − 40: from entering the Land until the Beit HaMikdash.',
+        'תם = 440 = 480 − 40: so many years passed from entering the Land of Israel until the Beit HaMikdash was built — then the Shechinah “dwelt in a tent.”',
         'יעקב = 182 = מלאך האלהים.',
       ],
     },
@@ -255,7 +255,7 @@ const en: LessonText = {
       lessons: [
         {
           h: 'Two young goats',
-          b: `<p>The first letters of <span class="he">נא אל הצאן</span>: נ, א, ה — <span class="he">נאה</span>, “fitting.”<sup data-src="bht-27-9"></sup> <span class="he">משם</span> = 40 + 300 + 40 = 380; <span class="he">משלי</span> = 40 + 300 + 30 + 10 = 380.</p><p>Rashi also explains why the goats were “from her own.”<sup data-src="rashi-27-9"></sup></p><p class="expl"><b>Explanation.</b> For a mitzvah Rivkah took not what belonged to others but her own — what was due to her by her ketubah. A mitzvah done with what belongs to others is no mitzvah.</p>`,
+          b: `<p>The first letters of <span class="he">נא אל הצאן</span>: נ, א, ה — <span class="he">נאה</span>, “fitting.”<sup data-src="bht-27-9"></sup></p><p class="expl"><b>Explanation.</b> The Baal HaTurim explains: “fitting for you and for your sons” — it was Pesach, so two goats were taken: one for the Pesach offering, the other for the festival offering.</p><p><span class="he">משם</span> = 40 + 300 + 40 = 380; <span class="he">משלי</span> = 40 + 300 + 30 + 10 = 380.</p><p>Rashi also explains why the goats were “from her own.”<sup data-src="rashi-27-9"></sup></p><p class="expl"><b>Explanation.</b> For a mitzvah Rivkah took not what belonged to others but her own — what was due to her by her ketubah. A mitzvah done with what belongs to others is no mitzvah.</p>`,
         },
         {
           h: 'The scent of Pesach',

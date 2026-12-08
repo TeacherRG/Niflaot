@@ -442,7 +442,7 @@ for (const f of facts)
 // every side of an equality card counts to the number it shows («с колелем» — one more)
 for (const f of facts)
   if (f.kind === 'eq')
-    for (const x of sidesOf(f)) if (x.sum + (x.kolel ? 1 : 0) !== f.v) err(`${f.lesson.slug}: facts — «${x.he}» = ${x.sum}${x.kolel ? ' + 1' : ''}, the card says ${f.v}`);
+    for (const x of sidesOf(f)) if (x.sum + x.kolel !== f.v) err(`${f.lesson.slug}: facts — «${x.he}» = ${x.sum}${x.kolel ? ` + ${x.kolel}` : ''}, the card says ${f.v}`);
 for (const f of facts) if (f.ri === undefined && f.mi === undefined) err(`${f.lesson.slug}: facts — «${f.kind === 'eq' ? f.q : f.from}» has no place in the lesson to link to`);
 for (const f of facts)
   for (const loc of Object.keys(LOCALES) as (keyof typeof LOCALES)[]) {
