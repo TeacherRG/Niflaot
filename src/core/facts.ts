@@ -257,18 +257,36 @@ function afterColon(s: string): string | undefined {
 
 const cap = (s?: string) => s && s[0].toLocaleUpperCase() + s.slice(1);
 
+const byLesson = new WeakMap<Lesson, Fact[]>();
+function factsOf(l: Lesson): Fact[] {
+  let v = byLesson.get(l);
+  if (!v) byLesson.set(l, (v = collectFacts([l])));
+  return v;
+}
+
 export function factMeaning(f: Fact, text: LessonText): Meaning {
   const memo = f.mi !== undefined ? text.memo?.items[f.mi] : undefined;
   if (memo) return { title: memo.title, text: memo.explain, moral: memo.moral };
   if (f.ri === undefined) return {};
   const r = text.riddles[f.ri];
   if (!r) return {};
+  const wordsOf = (x: Fact) => (x.kind === 'eq' ? [x.q, ...x.rest] : [x.from]).filter((p) => !NUMS.test(p)).flatMap((p) => p.split(/[\s+]+/)).filter(Boolean).map(plainWord);
   const he = f.kind === 'eq' ? f.q : f.from;
   const words = he.split(/[\s+]+/).filter(Boolean).map(plainWord);
+  const norm = (s: string) => ` ${strip(s).split(/[\s,.:;—–«»„“”()\-]+/).map(plainWord).join(' ')} `;
   const has = (s: string) => {
-    const w = ` ${strip(s).split(/[\s,.:;—–«»„“”()\-]+/).map(plainWord).join(' ')} `;
+    const w = norm(s);
     return words.every((x) => w.includes(` ${x} `));
   };
+  // the other comments of this lesson: a riddle often gathers several (איש תם → שם and תם = 440 in one section);
+  // the riddle's title and a section «Пояснение» that also works another one out would mix two comments in one card
+  const mine = new Set(wordsOf(f));
+  const others = factsOf(f.lesson).filter((x) => x.id !== f.id && wordsOf(x).some((w) => !mine.has(w)));
+  const foreign = (s: string) => {
+    const w = norm(s);
+    return others.some((x) => wordsOf(x).filter((y) => !mine.has(y)).every((y) => w.includes(` ${y} `)));
+  };
+  const shared = others.some((x) => x.ri === f.ri && x.mi === undefined);
   // the riddle's takeaway about these words: «ויהיו = 37 = 127 − 90: главные годы Сары — с рождения Ицхака»
   let best: string | undefined;
   let score = 0;
@@ -286,6 +304,8 @@ export function factMeaning(f: Fact, text: LessonText): Meaning {
   for (const x of r.lessons) {
     if (!has(x.b)) continue;
     const ps: string[] = x.b.match(/<p[\s>][\s\S]*?<\/p>/g) ?? [];
+    // the section explains another comment too — its «Пояснение» may be about that one
+    if (ps.some((p) => !EXPL.test(p) && foreign(p))) continue;
     // the «Пояснение» after the paragraph with these words, not an earlier one about another comment of the section
     const at = ps.findIndex((p) => has(p));
     const k = ps.findIndex((p, j) => EXPL.test(p) && j >= at && (!best || (j > 0 && has(ps[j - 1]))));
@@ -296,8 +316,9 @@ export function factMeaning(f: Fact, text: LessonText): Meaning {
   }
   const expl = m ? strip(m[2]) : undefined;
   const label = m?.[1]?.trim();
-  if (!best) return { title: r.title, text: expl };
-  return { title: r.title, text: cap(best), moral: expl, moralLabel: expl ? label : undefined };
+  const title = shared ? undefined : r.title;
+  if (!best) return { title, text: expl };
+  return { title, text: cap(best), moral: expl, moralLabel: expl ? label : undefined };
 }
 
 /**
