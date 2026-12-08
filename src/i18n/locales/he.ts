@@ -1082,6 +1082,7 @@ const he: Partial<Messages> = {
   'facts.equal': "שווה",
   'facts.kolel': "עם הכולל",
   'facts.kolelWhy': "״עם הכולל״: מוסיפים 1 לסכום האותיות — על המילה עצמה",
+  'facts.atbash': "א״ת ב״ש",
   'facts.kolelWords': "מספר המילים",
   'facts.kolelWordsWhy': "מוסיפים לסכום האותיות את מספר המילים",
   'facts.count': "איך מחשבים?",

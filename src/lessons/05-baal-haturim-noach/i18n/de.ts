@@ -353,7 +353,7 @@ const de: LessonText = {
       lessons: [
         {
           h: 'Die heilige Sprache',
-          b: `<p>Vor dem Turm sprachen alle Menschen eine Sprache — die Sprache der Tora.<sup data-src="bht-11-1-2"></sup></p><p class="expl"><b>Erklärung.</b> Rechnen wir nach: <span class="he">שפה</span> = 385, <span class="he">אחת</span> = 409, zusammen 794; <span class="he">לשון הקדש</span> = 386 + 409 = 795. Der Unterschied ist eins. Der Baal HaTurim schreibt einfach »Gematria«, und die Zahlen stimmen nach der Regel »<b>mit dem Kolel</b>«: Für den ganzen Ausdruck kommt 1 dazu. 794 + 1 = 795.</p>`,
+          b: `<p>Vor dem Turm sprachen alle Menschen eine Sprache — die Sprache der Tora.<sup data-src="bht-11-1-2"></sup></p><p class="expl"><b>Erklärung.</b> Rechnen wir nach: <span class="he">שפה</span> = 385, <span class="he">אחת</span> = 409, zusammen 794; <span class="he">לשון הקדש</span> = 386 + 409 = 795. Der Unterschied ist eins: Das ist die Gematria-Regel »<b>mit dem Kolel</b>« — Für den ganzen Ausdruck kommt 1 dazu. 794 + 1 = 795.</p>`,
         },
         {
           h: 'Sara ist Jiska',

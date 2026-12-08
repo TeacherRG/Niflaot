@@ -81,7 +81,14 @@ function EqLines({ sides, gloss, v, labels, what }: { sides: Side[]; gloss: Reco
         {sides.map((x, k) => (
           <Fragment key={k}>
             {k > 0 && <span className="fact-line-eq"> = </span>}
-            <span className={x.torah ? 'torah' : ''}>
+            {/* atbash: the Torah word, then what it becomes (שָׂרָה ← א״ת ב״ש ← בגץ) */}
+            {x.atbash && (
+              <>
+                <span className={x.torah ? 'torah' : ''}>{voc(x.atbash)}</span>
+                <small className="fact-atb"> ← {ATBASH} ← </small>
+              </>
+            )}
+            <span className={x.atbash ? 'fact-atb-w' : x.torah ? 'torah' : ''}>
               {x.he
                 .split(' + ')
                 .map(voc)
@@ -94,7 +101,13 @@ function EqLines({ sides, gloss, v, labels, what }: { sides: Side[]; gloss: Reco
         {sides.map((x, k) => (
           <Fragment key={k}>
             {k > 0 && <span className="fact-line-eq"> = </span>}
-            <span className={x.torah ? 'torah' : ''}>{tr(x.he)}</span>
+            {x.atbash && (
+              <>
+                <span className={x.torah ? 'torah' : ''}>{tr(x.atbash)}</span>
+                <small className="fact-atb"> → {t('facts.atbash')} → </small>
+              </>
+            )}
+            <span className={x.atbash ? 'fact-atb-w' : x.torah ? 'torah' : ''}>{tr(x.he)}</span>
           </Fragment>
         ))}
       </p>
@@ -121,6 +134,8 @@ function EqLines({ sides, gloss, v, labels, what }: { sides: Side[]; gloss: Reco
 
 /** The translation itself, without the note after «—» outside quotes: «Синай — гора, где была дана Тора» → «Синай»;
  * «шаве» — «равный» → «равный» (the reading first, then the translation). */
+const ATBASH = 'א״ת ב״ש';
+
 function shortGloss(g: string) {
   const parts: string[] = [];
   let depth = 0;
@@ -235,8 +250,8 @@ function FactCard({ f, here }: { f: Fact; here?: boolean }) {
               (x, k): FactAnswerPart => ({
                 op: k ? '=' : undefined,
                 label: x.torah ? t('facts.inTorah') : t('facts.explains', { who: t(`teacher.${who}.short`) }),
-                he: x.he.split(' + ').map(voc).join(' + '),
-                gloss: gloss(x.he),
+                he: (x.atbash ? `${voc(x.atbash)} ← ${ATBASH} ← ` : '') + x.he.split(' + ').map(voc).join(' + '),
+                gloss: x.atbash ? `${gloss(x.atbash)} → ${t('facts.atbash')} → ${gloss(x.he)}` : gloss(x.he),
                 num: x.kolel ? `${x.sum} + ${x.kolel} (${t(x.kolel > 1 ? 'facts.kolelWords' : 'facts.kolel')}) = ${f.v}` : String(f.v),
               }),
             )
@@ -268,7 +283,7 @@ function FactCard({ f, here }: { f: Fact; here?: boolean }) {
       });
       const said =
         f.kind === 'eq'
-          ? `${sides!.map((x) => x.he.split(' + ').map(voc).join(' + ') + (x.kolel ? ` + ${x.kolel}` : '')).join(' = ')} = ${f.v}`
+          ? `${sides!.map((x) => (x.atbash ? `${voc(x.atbash)} ← ${ATBASH} ← ` : '') + x.he.split(' + ').map(voc).join(' + ') + (x.kolel ? ` + ${x.kolel}` : '')).join(' = ')} = ${f.v}`
           : `${t(`facts.from.${f.take}`)} ${voc(f.from)} → ${voc(f.word)}`;
       const res = await shareOrSave(
         blob,

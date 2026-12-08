@@ -102,7 +102,7 @@ const de: LessonText = {
       lessons: [
         {
           h: 'Bereit zu kämpfen',
-          b: `<p><span class="he">ויגש</span> = 319, <span class="he">אליו</span> = 47, <span class="he">יהודה</span> = 30; zusammen 396. <span class="he">זהו להלחם עם יוסף</span> = 397.<sup data-src="bht-44-18-1"></sup></p><p class="expl"><b>Erklärung.</b> Der Baal HaTurim schreibt einfach „Gematria“, aber die Zahlen stimmen nach der Regel <b>„mit dem Kolel“</b>: 396 + 1 = 397. Jehuda trat nicht hin, um zu betteln, sondern um für seinen Bruder einzustehen — wie einer, der in den Kampf zieht.</p>`,
+          b: `<p><span class="he">ויגש</span> = 319, <span class="he">אליו</span> = 47, <span class="he">יהודה</span> = 30; zusammen 396. <span class="he">זהו להלחם עם יוסף</span> = 397.<sup data-src="bht-44-18-1"></sup></p><p class="expl"><b>Erklärung.</b> Nach der Gematria-Regel <b>„mit dem Kolel“</b>: 396 + 1 = 397. Jehuda trat nicht hin, um zu betteln, sondern um für seinen Bruder einzustehen — wie einer, der in den Kampf zieht.</p>`,
         },
         {
           h: 'König vor König',

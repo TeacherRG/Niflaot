@@ -102,7 +102,7 @@ const en: LessonText = {
       lessons: [
         {
           h: 'Ready to fight',
-          b: `<p><span class="he">ויגש</span> = 319, <span class="he">אליו</span> = 47, <span class="he">יהודה</span> = 30; together 396. <span class="he">זהו להלחם עם יוסף</span> = 397.<sup data-src="bht-44-18-1"></sup></p><p class="expl"><b>Explanation.</b> The Baal HaTurim simply writes “gematria,” but the numbers add up by the rule <b>“with the kolel”</b>: 396 + 1 = 397. Yehudah did not step up to beg but to stand up for his brother — as if going into battle.</p>`,
+          b: `<p><span class="he">ויגש</span> = 319, <span class="he">אליו</span> = 47, <span class="he">יהודה</span> = 30; together 396. <span class="he">זהו להלחם עם יוסף</span> = 397.<sup data-src="bht-44-18-1"></sup></p><p class="expl"><b>Explanation.</b> By the gematria rule <b>“with the kolel”</b>: 396 + 1 = 397. Yehudah did not step up to beg but to stand up for his brother — as if going into battle.</p>`,
         },
         {
           h: 'King before king',

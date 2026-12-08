@@ -36,7 +36,11 @@ for (const f of collectFacts(LESSONS)) {
     for (const [k, d] of refsOf(f.lesson)) n.set(k, Math.min(n.get(k) ?? 9, d));
     near.set(w, n);
   };
-  if (f.kind === 'eq') for (const s of sidesOf(f)) for (const w of s.he.split(' + ')) add(w, s.torah);
+  if (f.kind === 'eq')
+    for (const s of sidesOf(f)) {
+      for (const w of s.he.split(' + ')) add(w, s.torah && !s.atbash);
+      if (s.atbash) add(s.atbash, true); // the Torah word an atbash side is made from (שרה → בגץ)
+    }
   else { add(f.from, true); add(f.word, false); }
 }
 for (const p of factPhrases(LESSONS)) if (!want.has(p)) want.set(p, false);
