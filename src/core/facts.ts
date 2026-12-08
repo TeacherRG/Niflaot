@@ -129,7 +129,8 @@ function memoOf(l: Lesson, f: Fact): number | undefined {
   const k = l.memo?.items.findIndex(
     (it) =>
       f.kind === 'eq'
-        ? key(it.verse) === key(he) || it.gematria?.some((g) => key(g.a) === key(he))
+        ? // a pair about a letter hint of these words is another comment — not the meaning of their gematria
+          (key(it.verse) === key(he) && !it.letters?.length) || it.gematria?.some((g) => key(g.a) === key(he))
         : it.letters?.some((x) => key(x.from) === key(he)),
   );
   return k === undefined || k < 0 ? undefined : k;
