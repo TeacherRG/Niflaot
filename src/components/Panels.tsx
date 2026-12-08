@@ -292,8 +292,9 @@ export function Panels() {
               {link('#/tanya', num('ת', true), t('tanya.menu'), t('tanya.menuSub'))}
             </>
           ))}
-          {group(<Icon name="book" />, t('menu.tanakh'), t('menu.tanakhSub'), inTorah || starts('#/neviim', '#/ketuvim', '#/atlas', '#/search'), (
+          {group(<Icon name="book" />, t('menu.tanakh'), t('menu.tanakhSub'), inTorah || starts('#/neviim', '#/ketuvim', '#/atlas', '#/search', '#/reading/chumash'), (
             <>
+              {link('#/reading/chumash', num('ח', true), t('chm.title'), t('chm.menuSub'))}
               {torahGroups.length > 0 && (
                 <details className="menu-group" open={inTorah}>
                   <summary className="menu-item">
