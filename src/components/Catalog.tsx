@@ -270,6 +270,83 @@ function HomeTicker() {
   return kind === 'words' ? <WordsTicker head={head} /> : kind === 'verse' ? <VerseTicker head={head} /> : <GematriaTicker head={head} />;
 }
 
+/**
+ * The window of a feed: it scrolls up by itself (the list is there twice, so at half its height it starts over unnoticed),
+ * and the reader can scroll it too — wheel, finger, keys (owner, 08.12.2026: «возможность прокручивать ленты самому»):
+ * while they do, and for `IDLE` ms after, it stands; then it goes on from where they left it. Under the mouse it stands
+ * as before; ❚❚ — stands until ▶; «reduce motion» — never moves by itself.
+ */
+const IDLE = 4000;
+function TickWin({ paused, seconds, children }: { paused: boolean; seconds: number; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const hold = useRef(0);
+  const hover = useRef(false);
+  const pausedRef = useRef(paused);
+  pausedRef.current = paused;
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let pos = el.scrollTop;
+    let last = performance.now();
+    let raf = 0;
+    const touch = () => (hold.current = performance.now() + IDLE);
+    // the list is there twice: one copy higher or lower is the same picture
+    const wrap = () => {
+      if (still) return;
+      const half = el.scrollHeight / 2;
+      if (half <= el.clientHeight) return;
+      if (el.scrollTop >= half) el.scrollTop -= half;
+      else if (el.scrollTop <= 0 && hold.current > performance.now()) el.scrollTop += half;
+    };
+    const onScroll = () => {
+      // a scroll that is not ours — the reader's: stand a little and go on from there
+      if (Math.abs(el.scrollTop - pos) > 2) {
+        touch();
+        wrap();
+        pos = el.scrollTop;
+      }
+    };
+    const tick = (now: number) => {
+      const dt = Math.min(now - last, 100);
+      last = now;
+      const half = el.scrollHeight / 2;
+      if (!still && !pausedRef.current && !hover.current && now > hold.current && half > el.clientHeight && !document.hidden) {
+        pos += (half / Math.max(seconds, 1)) * (dt / 1000);
+        if (pos >= half) pos -= half;
+        el.scrollTop = pos;
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    // stands under the mouse only: a tap on a phone also «enters», and nothing would ever «leave»
+    const enter = (e: PointerEvent) => (hover.current = e.pointerType === 'mouse');
+    const leave = () => (hover.current = false);
+    el.addEventListener('scroll', onScroll, { passive: true });
+    el.addEventListener('wheel', touch, { passive: true });
+    el.addEventListener('touchstart', touch, { passive: true });
+    el.addEventListener('pointerdown', touch);
+    el.addEventListener('keydown', touch);
+    el.addEventListener('pointerenter', enter);
+    el.addEventListener('pointerleave', leave);
+    return () => {
+      cancelAnimationFrame(raf);
+      el.removeEventListener('scroll', onScroll);
+      el.removeEventListener('wheel', touch);
+      el.removeEventListener('touchstart', touch);
+      el.removeEventListener('pointerdown', touch);
+      el.removeEventListener('keydown', touch);
+      el.removeEventListener('pointerenter', enter);
+      el.removeEventListener('pointerleave', leave);
+    };
+  }, [seconds]);
+  return (
+    <div className="a-tick-win" ref={ref}>
+      {children}
+    </div>
+  );
+}
+
 /** The head of a feed: the switch (or the title) and ⏸ / ▶. */
 function TickHead({ paused, setPaused, children }: { paused: boolean; setPaused: (f: (x: boolean) => boolean) => void; children: ReactNode }) {
   const { t } = useI18n();
@@ -338,14 +415,14 @@ function WordsTicker({ head }: { head: ReactNode }) {
         {head}
       </TickHead>
       {fresh && dict && <p className="a-tick-note">{t('home.tickerNew')}</p>}
-      <div className="a-tick-win">
+      <TickWin paused={paused} seconds={loop.length * 4}>
         {dict && ids.length > 0 && (
-          <ul style={{ animationDuration: `${loop.length * 4}s` }}>
+          <ul>
             {loop.map((id, k) => row(id, false, k))}
             {loop.map((id, k) => row(id, true, k))}
           </ul>
         )}
-      </div>
+      </TickWin>
     </section>
   );
 }
@@ -473,12 +550,12 @@ function VerseTicker({ head }: { head: ReactNode }) {
       ) : !items.length ? (
         <p className="a-tick-note">{t('home.myVerseNone')}</p>
       ) : (
-        <div className="a-tick-win">
-          <ul style={{ animationDuration: `${loop.length * 6}s` }}>
+        <TickWin paused={paused} seconds={loop.length * 6}>
+          <ul>
             {loop.map((it, k) => row(it, false, k))}
             {loop.map((it, k) => row(it, true, k))}
           </ul>
-        </div>
+        </TickWin>
       )}
     </section>
   );
@@ -576,12 +653,12 @@ function GematriaTicker({ head }: { head: ReactNode }) {
       <TickHead paused={paused} setPaused={setPaused}>
         {head}
       </TickHead>
-      <div className="a-tick-win">
-        <ul style={{ animationDuration: `${facts.length * 4}s` }}>
+      <TickWin paused={paused} seconds={facts.length * 4}>
+        <ul>
           {facts.map((f) => row(f, false))}
           {facts.map((f) => row(f, true))}
         </ul>
-      </div>
+      </TickWin>
     </section>
   );
 }
