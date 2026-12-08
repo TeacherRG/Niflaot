@@ -3379,10 +3379,19 @@ html[dir=rtl] .sd-song{direction:rtl}
 .rd-hebig .rd-tr-h{font-size:1.3em;color:var(--ink)}
 /* пословный немецкий перевод Теґилим (02.12.2026): слово — столбиком: транслит, перевод, иврит */
 .rd-gl .rd-w{white-space:normal}
-.rd-gl-w{display:block;max-width:9.5em;font-size:.74em;line-height:1.2;text-align:center;color:var(--tchelet-deep);font-weight:500}
+.rd-gl-w{display:block;white-space:nowrap;font-size:.74em;line-height:1.2;text-align:center;color:var(--tchelet-deep);font-weight:500}
 .rd-gl-he:not(.rd-hebig) .rd-gl-w{font-size:.95em;font-weight:600;color:var(--ink)}
 .rd-gl-tr .rd-gl-w{font-size:.8em}
 .rd-w.rd-past .rd-gl-w{opacity:.6}
+.rd-gl-w.rd-gl-m{font-size:.64em}
+.rd-gl-w.rd-gl-l{font-size:.56em}
+.rd-gl-w.rd-gl-xl{font-size:.48em}
+.rd-gl-he:not(.rd-hebig) .rd-gl-w.rd-gl-m{font-size:.82em}
+.rd-gl-he:not(.rd-hebig) .rd-gl-w.rd-gl-l{font-size:.7em}
+.rd-gl-he:not(.rd-hebig) .rd-gl-w.rd-gl-xl{font-size:.6em}
+.rd-gl-tr .rd-gl-w.rd-gl-m{font-size:.7em}
+.rd-gl-tr .rd-gl-w.rd-gl-l{font-size:.62em}
+.rd-gl-tr .rd-gl-w.rd-gl-xl{font-size:.54em}
 .rd-trmode .he{font-family:var(--f-he);font-size:16px;line-height:1}
 .shn{text-align:right}
 .shn-v{margin:0 0 .55em}

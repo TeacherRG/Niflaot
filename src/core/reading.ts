@@ -241,6 +241,9 @@ export function tokens(verse: string): Token[] {
     .map((s) => ({ s, w: s.split('־').filter((x) => /[א-ת]/.test(x)).length }));
 }
 
+/** Пословный перевод под словом — всегда одной строкой (владелец, 08.12.2026: «строчки все ровные»): длинный — мельче. */
+export const glossSize = (g: string) => (g.length > 30 ? ' rd-gl-xl' : g.length > 22 ? ' rd-gl-l' : g.length > 15 ? ' rd-gl-m' : '');
+
 export type ReadingId = number | string;
 
 
