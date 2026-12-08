@@ -1208,6 +1208,7 @@ async function withTorahReading(text: ShacharitText, prayer: 'shacharit' | 'minc
       },
       lines: [m.versesOf(books[i], a.b, a.e).join(' ')],
       extra: true,
+      sub: true,
     };
   });
   const sum = { ru: m.summary(reading, 'ru'), en: m.summary(reading, 'en'), de: m.summary(reading, 'de') };
@@ -1225,6 +1226,7 @@ async function withTorahReading(text: ShacharitText, prayer: 'shacharit' | 'minc
       t: { ru: 'После чтения', en: 'After the reading', de: 'Nach der Lesung' },
       lines: sec.lines.slice(k + 1).map((l, i) => (i === 0 ? l.replace(/^⟦p⟧ /, '⟦pr-torah-after⟧ ') : l)),
       off: k + 1,
+      sub: true,
     };
     return { text: { ...text, sections: [...base.slice(0, at), before, ...aliyot, after, ...base.slice(at + 1)] }, torah };
   }
@@ -1237,7 +1239,10 @@ async function withTorahReading(text: ShacharitText, prayer: 'shacharit' | 'minc
     return s ? [{ ...s, lines: s.lines.filter((l) => !l.includes('⟦erechapayim⟧')), extra: true }] : [];
   };
   const amidah = base.findIndex((s) => s.title === 'תפילת העמידה');
-  const ins = [...part('הוצאת ספר תורה'), ...part('ברכות התורה'), ...aliyot, ...part('הגבהה')];
+  // в меню — один раздел «Чтение Торы», остальное — его части
+  const ins = [...part('הוצאת ספר תורה'), ...part('ברכות התורה'), ...aliyot, ...part('הגבהה')].map((s, i) =>
+    i === 0 ? { ...s, title: 'קריאת התורה', t: { ru: 'Чтение Торы', en: 'Torah reading', de: 'Toralesung' } } : { ...s, sub: true },
+  );
   const where = amidah < 0 ? base.length : amidah;
   return { text: { ...text, sections: [...base.slice(0, where), ...ins, ...base.slice(where)] }, torah };
 }

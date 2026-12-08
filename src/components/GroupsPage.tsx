@@ -196,6 +196,13 @@ export function GroupsPage() {
             </span>
           </h1>
           <p className="ws-lead">{t('grp.lead')}</p>
+          {/* виды групп — сразу на виду, и на телефоне (владелец, 08.12.2026: «непонятно, что темы не только гематрий») */}
+          <p className="grp-kinds-top">
+            <span>{t('grp.kindsShort')}</span>
+            <span className="c1">{t('grp.ks.topic')}</span>
+            <span className="c3">{t('grp.ks.root')}</span>
+            <span className="c4">{t('grp.ks.gem')}</span>
+          </p>
         </header>
 
         <div className="zip-bar">
