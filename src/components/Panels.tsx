@@ -372,14 +372,14 @@ export function Panels() {
           {group(<Icon name="award" />, t('menu.courses'), t('menu.coursesSub'), starts('#/koelet'), (
             link('#/koelet', num('ק', true), t('koelet.title'), t('koelet.menuSub'))
           ))}
-          {group(<Icon name="grid" />, t('menu.misc'), t('menu.miscSub'), starts('#/facts', '#/daily', '#/quiz', '#/shabbat-table', '#/digest', '#/zip', '#/patches', '#/groups', '#/word-day', '#/dreidel', '#/coins', '#/clock'), (
+          {group(<Icon name="grid" />, t('menu.misc'), t('menu.miscSub'), starts('#/facts', '#/daily', '#/quiz', '#/shabbat-table', '#/digest', '#/zip', '#/patches', '#/groups', '#/word-day', '#/ladder', '#/dreidel', '#/coins', '#/clock', '#/calc'), (
             <>
               {lessonSlug && link(`#/${lessonSlug}/print`, <Icon name="print" />, t('print.button'))}
               {link('#/shabbat-table', <Icon name="print" />, t('table.title'), t('table.menuSub'))}
               {link('#/digest', <Icon name="print" />, t('digest.title'), t('digest.menuSub'))}
               {link('#/quiz', <Icon name="phone" />, t('lq.title'), t('lq.menuSub'))}
               {/* «Игры» — the games of the site in one sub-menu (owner, 09.11.2026) */}
-              <details className="menu-group" open={starts('#/zip', '#/patches', '#/groups', '#/word-day', '#/dreidel')}>
+              <details className="menu-group" open={starts('#/zip', '#/patches', '#/groups', '#/word-day', '#/ladder', '#/dreidel')}>
                 <summary className="menu-item">
                   <Icon name="grid" />
                   <span>
@@ -392,10 +392,12 @@ export function Panels() {
                   {link('#/patches', num('י״ב', true), t('patches.title'), t('patches.menuSub'))}
                   {link('#/word-day', num('א', true), t('wd.title'), t('wd.menuSub'))}
                   {link('#/groups', num('ד', true), t('grp.title'), t('grp.menuSub'))}
+                  {link('#/ladder', num('ג', true), t('wl.title'), t('wl.menuSub'))}
                   {link('#/dreidel', num('נ', true), t('dr.title'), t('dr.menuSub'))}
                 </div>
               </details>
               {link('#/facts', <Icon name="hash" />, t('facts.title'), t('facts.menuSub'))}
+              {link('#/calc', num('🧮'), t('calc.title'), t('calc.menuSub'))}
               {link('#/clock', <Icon name="bell" />, t('clock.title'), t('clock.menuSub'))}
               {game && link('#/coins', <Icon name="award" />, t('coins.name'), t('coins.menuSub'))}
             </>

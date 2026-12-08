@@ -86,14 +86,18 @@ export const SQ: Record<Mark, string> = { g: '🟩', y: '🟨', b: '⬜' };
 /** the result squares, right to left as the word is read */
 export const squares = (guesses: string[], answer: string) => guesses.map((g) => score(g, answer).map((x) => SQ[x]).reverse().join('')).join('\n');
 
-let forms: Promise<Set<string>> | undefined;
-/** the 4-letter words of the Prophets and Writings (consonants) */
-export function loadForms(): Promise<Set<string>> {
-  forms ??= fetch(`${root()}tanakh/words/forms-${LENGTH}.json`)
-    .then((r) => (r.ok ? (r.json() as Promise<string[]>) : []))
-    .then((x) => new Set(x))
-    .catch(() => new Set<string>());
-  return forms;
+const forms = new Map<number, Promise<Set<string>>>();
+/** the words of the Prophets and Writings of `len` letters (consonants): 4 — «Слово дня», 3 — «Лестница слов» */
+export function loadForms(len = LENGTH): Promise<Set<string>> {
+  let p = forms.get(len);
+  if (!p) {
+    p = fetch(`${root()}tanakh/words/forms-${len}.json`)
+      .then((r) => (r.ok ? (r.json() as Promise<string[]>) : []))
+      .then((x) => new Set(x))
+      .catch(() => new Set<string>());
+    forms.set(len, p);
+  }
+  return p;
 }
 
 export interface WordDayStore {

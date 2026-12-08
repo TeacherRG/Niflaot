@@ -5229,4 +5229,38 @@ html.tabbed .sd-v.wrap.rd:has(.rd-audio-float){padding-bottom:calc(150px + env(s
 .sd-v .shacharit-word:has(>.shacharit-word-gl)>.shacharit-word-tr:not([lang]){color:color-mix(in srgb,var(--sd-ink) 78%,var(--sd-soft))}
 .sd-v .shacharit-word>.shacharit-word-gl{font-size:.76em;margin-top:1px}
 .sd-v.shacharit-hebig .shacharit-word>.shacharit-word-gl{font-size:.64em}
+
+/* ——— «Лестница слов» (#/ladder, LadderPage.tsx) ——— */
+.wl-ladder{list-style:none;margin:14px auto;padding:0;max-width:520px;display:grid;gap:6px}
+.wl-ladder.small{gap:4px;margin:8px auto}
+.wl-ladder.shake .wl-rung.now{animation:grp-shake .4s}
+.wl-rung{display:flex;align-items:center;gap:12px;padding:6px 10px;border-radius:12px;border:1px solid var(--line-soft,var(--line));background:var(--surface);position:relative}
+.wl-rung.start{border-color:var(--tchelet,#2B4F95)}
+.wl-rung.end{border-color:var(--gold);background:var(--gold-soft)}
+.wl-rung.goal{border-style:dashed}
+.wl-rung.now{box-shadow:0 0 0 2px var(--tchelet,#2B4F95) inset}
+.wl-rung.hint .wl-tile.ch{background:var(--gold);color:var(--on-gold,#1b1b1b);border-color:var(--gold)}
+.wl-gap{text-align:center;color:var(--muted);font-size:20px;line-height:1}
+.wl-tiles{display:inline-flex;gap:5px;flex:none}
+.wl-tile{width:46px;height:46px;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--line);border-radius:10px;font-family:var(--f-he);font-size:26px;font-weight:600;background:var(--surface);color:var(--ink);padding:0}
+.wl-tile.ch{border-color:var(--ok,#2e7d4f);background:var(--ok-soft,#e8f4ec)}
+button.wl-tile{cursor:pointer}
+button.wl-tile:hover{border-color:var(--tchelet,#2B4F95)}
+.wl-tile.on{border-color:var(--tchelet-deep,#1F3D7A);background:var(--tchelet-soft,#e8eef8);transform:translateY(-2px)}
+.wl-gloss{flex:1;min-width:0;font-size:14px;line-height:1.35;color:var(--ink)}
+.wl-gloss .he{font-size:18px}
+.wl-gloss small{color:var(--muted)}
+.wl-form{color:var(--muted);font-style:italic}
+.wl .wd-key.cur{opacity:.35}
+.wl-words{text-align:start;columns:2 220px;padding-inline-start:18px;margin:6px 0 12px}
+.wl-words li{margin:3px 0;break-inside:avoid}
+@media (max-width:640px){
+  .wl .ws-lead{display:none}
+  .wl-ladder{gap:4px;margin:8px auto}
+  .wl-rung{padding:4px 8px;gap:8px}
+  .wl-tile{width:38px;height:38px;font-size:22px}
+  .wl-gloss{font-size:12.5px}
+  .wl-gloss .he{font-size:15px}
+  .wl .wd-key{min-height:44px}
 }
+.calc.calc-page{margin-top:8px}

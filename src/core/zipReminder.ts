@@ -39,6 +39,16 @@ export function patchesTile(raw: string | null, today: string): { l: number; tod
 /** «Слово дня» (src/core/wordDay.ts) and «Четвёрки» (src/core/groups.ts): the storage keys (the pages are not imported here) */
 export const WORD_DAY_TILE_KEY = 'niflaot:word-day';
 export const GROUPS_TILE_KEY = 'niflaot:groups';
+/** «Лестница слов» (src/core/ladder.ts): {d: {<дата>: [шагов — 0, если сдался, подсказок]}} */
+export const LADDER_TILE_KEY = 'niflaot:ladder';
+export function ladderTile(raw: string | null, today: string): { today: boolean; won: boolean } {
+  try {
+    const r = JSON.parse(raw ?? 'null')?.d?.[today];
+    return Array.isArray(r) ? { today: true, won: r[0] > 0 } : { today: false, won: false };
+  } catch {
+    return { today: false, won: false };
+  }
+}
 /** The «Игры» tile: was today's word / today's groups finished, and how (`won`). */
 export function dayGameTile(raw: string | null, today: string): { today: boolean; won: boolean } {
   try {
