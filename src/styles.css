@@ -1070,6 +1070,8 @@ p.calc .he{font-family:var(--f-he);font-size:1.2em;font-weight:700;color:var(--i
 .fact-line-eq{color:var(--gold);font-family:var(--f-num);font-weight:700;white-space:pre}
 .fact-line-he .fact-line-eq{font-size:26px}
 .fact-line-eq{font-family:var(--f-display);font-style:normal}
+.fact-atb{font-size:.62em;color:var(--muted);font-family:var(--f-body);white-space:nowrap}
+.fact-lines .fact-atb-w{color:var(--ink-2)}
 .fact-line-n{font-family:var(--f-display);font-size:17px;font-weight:600;color:var(--muted);font-variant-numeric:lining-nums}
 .fact-line-n b{font-size:34px;font-weight:700;color:var(--gold-deep);line-height:1.1;vertical-align:middle}
 .fact-line-what{margin-top:4px;padding:8px 14px;border-radius:10px;background:var(--gold-soft);color:var(--ink);font-family:var(--f-display);font-size:18px;line-height:1.35;font-weight:600;font-variant-numeric:lining-nums;max-width:36ch}

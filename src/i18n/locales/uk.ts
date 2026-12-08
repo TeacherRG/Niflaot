@@ -1111,6 +1111,7 @@ const uk: Partial<Messages> = {
   'facts.equal': "дорівнює",
   'facts.kolel': "колель",
   'facts.kolelWhy': "«З колелем»: до суми літер додають 1 — за саме слово",
+  'facts.atbash': "атбаш",
   'facts.kolelWords': "за кількістю слів",
   'facts.kolelWordsWhy': "До суми букв додають кількість слів",
   'facts.count': "Як порахувати?",

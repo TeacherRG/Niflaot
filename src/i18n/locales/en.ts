@@ -1098,6 +1098,7 @@ const en: Messages = {
   'facts.equal': "equals",
   'facts.kolel': "kolel",
   'facts.kolelWhy': "“With the kolel”: 1 is added to the sum of the letters — for the word itself",
+  'facts.atbash': "atbash",
   'facts.kolelWords': "number of words",
   'facts.kolelWordsWhy': "The number of words is added to the sum of the letters",
   'facts.count': "How is it counted?",

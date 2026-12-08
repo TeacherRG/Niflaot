@@ -6,6 +6,7 @@
  * letter hints come from the checked «Собери слово» steps and Memo pairs. A new lesson gets into the feed by itself.
  */
 import { gematria, letters } from './gematria';
+import { swapWord } from './gematriaMethods';
 import { asWord, letterStepError, plainWord } from './letterPuzzle';
 import { displayNames } from './names';
 import type { Lesson, LessonText } from '../lessons/types';
@@ -89,6 +90,8 @@ export interface Side {
   /** «+ N» added to the sum of letters (0 — none) */
   kolel: number;
   torah: boolean;
+  /** the side is this word in atbash (בגץ — שרה): the card shows the word, its translation and «атбаш» */
+  atbash?: string;
 }
 
 /** The Torah words a lesson works on: the word cards of the Memo pairs and the words of the riddles. */
@@ -101,6 +104,8 @@ const torahOf = (l: Lesson) => [
       ...[...h.matchAll(/<p class="verse"[^>]*>([^<]*)<\/p>/g)].map((m) => m[1]),
       // a verse quoted in a section, with its Torah source right after: «<span class="he">…</span>».<sup data-src="gen-7-4">
       ...[...h.matchAll(/<span class="he">([^<]*)<\/span>[^<]{0,4}<sup data-src="(?:gen|exod|lev|num|deut|torah)-/g)].map((m) => m[1]),
+      // a verse of the chapter by its place: «(<span class="he">וארבה אותך</span>, 17:2)»
+      ...[...h.matchAll(/<span class="he">([^<]*)<\/span>,? \(?\d+:\d+/g)].map((m) => m[1]),
     ]),
   ),
 ];
@@ -109,12 +114,20 @@ const torahOf = (l: Lesson) => [
 export function sidesOf(f: Extract<Fact, { kind: 'eq' }>): Side[] {
   const torah = torahOf(f.lesson);
   const he = [f.q, ...f.rest.filter((p) => !NUMS.test(p))];
-  const sides = he.map((h, i) => ({
-    he: h,
-    sum: h.split(' + ').reduce((a, w) => a + gematria(w), 0),
-    kolel: i === 0 ? (f.kolel ?? 0) : 0,
-    torah: !h.includes(' + ') && torah.some((t) => inVerse(h, t)),
-  }));
+  // the words the lesson counts in atbash (coach of a riddle step: { word: 'שרה', method: 'atbash' })
+  const atbash = f.lesson.riddles.flatMap((r) => r.steps.flatMap((s) => (s.t === 'num' ? (s.coach ?? []) : [])))
+    .flatMap((c) => ('word' in c && c.method === 'atbash' ? [c.word] : []));
+  const sides = he.map((h, i): Side => {
+    const from = atbash.find((w) => plainWord(swapWord('atbash', w)) === plainWord(h));
+    return {
+      he: h,
+      sum: h.split(' + ').reduce((a, w) => a + gematria(w), 0),
+      kolel: i === 0 ? (f.kolel ?? 0) : 0,
+      // an atbash side stands for its word: «В Торе» when that word is in the verse
+      torah: !h.includes(' + ') && torah.some((t) => inVerse(from ?? h, t)),
+      ...(from ? { atbash: from } : {}),
+    };
+  });
   // one side is the Torah's words, the other — what the commentator equates them with, even when it also stands in the
   // verse (במקלי = יעקב: «with my staff» is the verse's word, Yaakov is the commentator's reading)
   const first = sides.findIndex((x) => x.torah);

@@ -353,7 +353,7 @@ const en: LessonText = {
       lessons: [
         {
           h: 'The holy language',
-          b: `<p>Before the tower all people spoke one language — the language of the Torah.<sup data-src="bht-11-1-2"></sup></p><p class="expl"><b>Explanation.</b> Let’s count: <span class="he">שפה</span> = 385, <span class="he">אחת</span> = 409, together 794; <span class="he">לשון הקדש</span> = 386 + 409 = 795. The difference is one. The Baal HaTurim simply writes “gematria”, and the numbers match by the rule “<b>with the kolel</b>”: 1 is added for the whole expression. 794 + 1 = 795.</p>`,
+          b: `<p>Before the tower all people spoke one language — the language of the Torah.<sup data-src="bht-11-1-2"></sup></p><p class="expl"><b>Explanation.</b> Let’s count: <span class="he">שפה</span> = 385, <span class="he">אחת</span> = 409, together 794; <span class="he">לשון הקדש</span> = 386 + 409 = 795. The difference is one: this is the gematria rule “<b>with the kolel</b>” — 1 is added for the whole expression. 794 + 1 = 795.</p>`,
         },
         {
           h: 'Sarah is Yiskah',

@@ -1109,6 +1109,7 @@ const ru = {
   'facts.equal': "равно",
   'facts.kolel': "колель",
   'facts.kolelWhy': "«С колелем»: к сумме букв прибавляют 1 — за само слово",
+  'facts.atbash': "атбаш",
   'facts.kolelWords': "по числу слов",
   'facts.kolelWordsWhy': "К сумме букв прибавляют число слов",
   'facts.count': "Как посчитать?",
