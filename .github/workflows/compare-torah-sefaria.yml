@@ -1,0 +1,19 @@
+# Временный (удалить перед слиянием): сверка Торы проекта с текстом Sefaria — scripts/compare-torah-sefaria.py
+name: compare-torah-sefaria
+on:
+  push:
+    branches: [ccr-5b1ec5cc-4r0vn3]
+    paths: [scripts/compare-torah-sefaria.py, .github/workflows/compare-torah-sefaria.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - run: python3 scripts/compare-torah-sefaria.py out
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: torah-compare
+          path: out/report.txt
