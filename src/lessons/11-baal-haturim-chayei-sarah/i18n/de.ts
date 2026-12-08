@@ -188,7 +188,7 @@ const de: LessonText = {
       takeaways: [
         'נא ידך = 85 = מילה: Awraham ließ ihn bei der Beschneidung schwören.',
         'Die Endbuchstaben von „עם אדני אברהם“ ergeben מים: Lohn für das Wasser für die Gäste.',
-        'Mit dem ד aus חסד — דמים: im Verdienst Awrahams auf dem Berg Morija.',
+        'Mit dem ד aus חסד — דמים: Der Knecht betete — antworte mir im Verdienst von Awrahams Blut, das er bei der Bindung Jizchaks auf dem Berg Morija zu vergießen bereit war.',
       ],
     },
     {
