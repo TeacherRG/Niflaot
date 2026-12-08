@@ -298,6 +298,8 @@ const de: Messages = {
   'hw.show': "Übersetzung zeigen",
   'hw.remember': "Weiß ich",
   'hw.forgot': "Weiß ich nicht",
+  'tow.h': 'Wörter nur aus der Tora',
+  'tow.lead': 'Wörter des Chumasch, die in Propheten und Schriften nicht vorkommen — im Fenster über dem Wort markiert.',
   'hw.noneDue': "Für heute ist alles wiederholt.",
   'hw.empty': "Noch keine Wörter. Tipp auf ein Wort in einem Kapitel der Mischne Tora und markiere „Lerne ich“ oder „Kenne ich“.",
   'hw.learning': "Lerne ich — {n}",
