@@ -8,6 +8,7 @@ import { PRAYERS } from '../src/core/siddur';
 import { GLOSS, glossKey } from '../src/core/siddurGloss';
 import { TR_LANGS, translitSiddurToken, translitToken, translitTokens } from '../src/core/tehillimTranslit';
 import { hasLiving, type Living } from '../src/core/living';
+import { PARSHA_COUNT, parshaInfo, parshaName, parshaSlug, parshaIndex, weekParshiot } from '../src/core/chumash';
 import { CHAPTERS, chapterAudioTracks, weekdayOf, weekdayPortion, dailyPortion, hebrewDayForDate, shortHebrewMonth, stripTaamim, tokens } from '../src/core/reading';
 
 const dir = new URL('../public/reading/tehillim/', import.meta.url);
@@ -424,6 +425,39 @@ for (const lang of ['ru', 'en', 'de', 'uk']) {
     if (![...seen].some((x) => x.startsWith(need))) errors.push(`Чтение Торы: нет чтения «${need}»`);
   if (book.Numbers['7:24'] !== "בַּיּוֹם֙ הַשְּׁלִישִׁ֔י נָשִׂ֖יא לִבְנֵ֣י זְבוּלֻ֑ן אֱלִיאָ֖ב בֶּן־חֵלֹֽן׃") errors.push('Чтение Торы: Бемидбар 7:24 не совпадает с образцом');
   console.log(`✓ Чтение Торы: ${days} чтений за два года`);
+}
+
+// «Хумаш — глава недели по дням»: 54 главы по 7 частей покрывают всю Тору подряд, без пропусков и повторов; глава недели есть на каждый день двух лет
+{
+  const order = ['Genesis', 'Exodus', 'Leviticus', 'Numbers', 'Deuteronomy'];
+  const all: string[] = [];
+  for (const k of order) for (const r of Object.keys(JSON.parse(readFileSync(`public/reading/torah/text/${k}.json`, 'utf8')))) all.push(`${k} ${r}`);
+  const books: Record<string, string[]> = {};
+  for (const k of order) books[k] = Object.keys(JSON.parse(readFileSync(`public/reading/torah/text/${k}.json`, 'utf8')));
+  const seen: string[] = [];
+  for (let i = 0; i < PARSHA_COUNT; i++) {
+    const p = parshaInfo(i);
+    if (p.aliyot.length !== 7) errors.push(`chumash: ${p.en} — ${p.aliyot.length} частей`);
+    if (parshaIndex(parshaSlug(i)) !== i) errors.push(`chumash: адрес ${parshaSlug(i)}`);
+    for (const l of ['ru', 'de'] as const) if (!parshaName(i, l)) errors.push(`chumash: нет названия ${l} у ${p.en}`);
+    for (const a of p.aliyot) {
+      const keys = books[a.k];
+      const from = keys.indexOf(a.b);
+      const to = keys.indexOf(a.e);
+      if (from < 0 || to < from) errors.push(`chumash: ${p.en} ${a.n} — нет стихов ${a.b}–${a.e}`);
+      else for (const r of keys.slice(from, to + 1)) seen.push(`${a.k} ${r}`);
+    }
+  }
+  if (seen.join('|') !== all.join('|')) errors.push(`chumash: части глав не покрывают Тору подряд (${seen.length} из ${all.length} стихов)`);
+  for (const il of [false, true]) {
+    const d = new Date('2026-09-01T12:00:00');
+    for (let n = 0; n < 730; n++, d.setDate(d.getDate() + 1)) {
+      const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      const w = weekParshiot(iso, il);
+      if (!w.length || w.some((x) => x < 0 || x >= PARSHA_COUNT)) errors.push(`chumash: нет главы недели на ${iso}`);
+    }
+  }
+  if (weekParshiot('2026-12-08', false).join() !== '9') errors.push('chumash: неделя 8.12.2026 — не Микец');
 }
 
 if (errors.length) {

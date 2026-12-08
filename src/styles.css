@@ -4983,3 +4983,16 @@ html[dir=rtl] .sd-today{border-radius:10px 0 0 10px}
 .sd-hallel .btn{flex:none;text-decoration:none}
 .sd-hallel-top{margin:6px 0 10px;font-size:15px}
 .sd-hallel-top a{color:var(--tchelet-deep);font-weight:600;text-decoration:none}
+/* «Хумаш — глава недели по дням» (08.12.2026) */
+.chm-days{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:10px 0 16px}
+.chm-days a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none;min-width:0}
+.chm-days a b{font-size:16px}
+.chm-days a small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.chm-days a.today{border-color:var(--gold)}
+.chm-days a[aria-current="page"]{background:var(--tchelet-deep);border-color:var(--tchelet-deep);color:#fff}
+.chm-days a[aria-current="page"] small{color:#fff}
+@media (max-width:640px){.chm-days{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.chm-parsha{text-align:center;color:var(--gold-deep);margin:22px 0 4px}
+.chm-aliyah{margin-top:18px}
+.chm-next{display:flex;justify-content:space-between;gap:12px;margin:14px 0}
+.chm-next a{color:var(--tchelet-deep);font-weight:600;text-decoration:none}

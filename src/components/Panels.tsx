@@ -338,6 +338,7 @@ export function Panels() {
             <>
               {link('#/reading', num('ת', true), t('reading.menuItem'))}
               {link('#/reading/haazinu', num('ש', true), t('reading.menuHaazinu'))}
+              {link('#/reading/chumash', num('ח', true), t('chm.title'), t('chm.menuSub'))}
               {link('#/reading/ramban', num('ר', true), t('reading.rambanLetter'))}
               <details className="menu-group" open={starts('#/reading/siddur')}>
                 <summary className="menu-item">

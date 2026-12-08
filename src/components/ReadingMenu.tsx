@@ -119,7 +119,7 @@ export function ReadingMenu({
             </span>
           )}
           <span className="rd-nav-word">{t('reading.siddurContents')}</span>
-          <small>{` · ${now ? nameOf(now) : prayer ? t(PRAYER_KEY[prayer]) : hash.startsWith('#/reading/shnayim') ? t('reading.menuShnayim') : hash === '#/reading/haazinu' ? t('reading.menuHaazinu') : t('reading.book')}`}</small>
+          <small>{` · ${now ? nameOf(now) : prayer ? t(PRAYER_KEY[prayer]) : hash.startsWith('#/reading/shnayim') ? t('reading.menuShnayim') : hash.startsWith('#/reading/chumash') ? t('chm.title') : hash === '#/reading/haazinu' ? t('reading.menuHaazinu') : t('reading.book')}`}</small>
         </span>
         <Icon name="chevron" size={14} />
       </button>
@@ -178,6 +178,11 @@ export function ReadingMenu({
                 </div>
               );
             })}
+          </div>
+          <div className="tk-view-sep" />
+          <div role="group" aria-label={t('chm.title')}>
+            <div className={`tk-view-head rd-nav-group${hash.startsWith('#/reading/chumash') ? ' shacharit-menu-now' : ''}`}>📜 {t('chm.title')}</div>
+            {link(hash.startsWith('#/reading/chumash'), t('chm.menuSub'), () => to('#/reading/chumash'))}
           </div>
           <div className="tk-view-sep" />
           <div role="group" aria-label={t('reading.rambanLetter')}>
