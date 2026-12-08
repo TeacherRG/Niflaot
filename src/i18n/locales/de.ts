@@ -547,7 +547,7 @@ const de: Messages = {
   'reading.siddurNow': "Gebet für jetzt",
   'siddur.p.torah-before': "Vor der Lesung",
   'siddur.p.torah-after': "Nach der Lesung",
-  'torah.source': "Toratext — Codex Leningradensis (Open Scriptures Hebrew Bible, gemeinfrei); welcher Abschnitt an welchem Tag — nach dem Hebcal-Kalender. Noch nicht von einem Rabbiner geprüft.",
+  'torah.source': "Toratext — Codex Leningradensis (Open Scriptures Hebrew Bible, gemeinfrei); welcher Abschnitt an welchem Tag — nach dem Hebcal-Kalender. Noch nicht von einem Rabbi geprüft.",
   'reading.chanukah': "Chanukka-Lichter",
   'reading.birkat': "Birkat Hamason",
   'reading.beginners': "Für Anfänger",
