@@ -5229,6 +5229,7 @@ html.tabbed .sd-v.wrap.rd:has(.rd-audio-float){padding-bottom:calc(150px + env(s
 .sd-v .shacharit-word:has(>.shacharit-word-gl)>.shacharit-word-tr:not([lang]){color:color-mix(in srgb,var(--sd-ink) 78%,var(--sd-soft))}
 .sd-v .shacharit-word>.shacharit-word-gl{font-size:.76em;margin-top:1px}
 .sd-v.shacharit-hebig .shacharit-word>.shacharit-word-gl{font-size:.64em}
+}
 
 /* ——— «Лестница слов» (#/ladder, LadderPage.tsx) ——— */
 .wl-ladder{list-style:none;margin:14px auto;padding:0;max-width:520px;display:grid;gap:6px}
