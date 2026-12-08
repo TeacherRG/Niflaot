@@ -75,6 +75,7 @@ const ReadingPage = page(() => import('./components/ReadingPage'), 'ReadingPage'
 const ShacharitPage = page(() => import('./components/ShacharitPage'), 'ShacharitPage');
 const SiddurNow = page(() => import('./components/ShacharitPage'), 'SiddurNow');
 const ShnayimPage = page(() => import('./components/ShnayimPage'), 'ShnayimPage');
+const ChumashPage = page(() => import('./components/ChumashPage'), 'ChumashPage');
 const TanakhQuizPage = page(() => import('./components/TanakhQuizPage'), 'TanakhQuizPage');
 const HemshechPage = page(() => import('./components/HemshechPage'), 'HemshechPage');
 const TanyaPage = page(() => import('./components/TanyaPage'), 'TanyaPage');
@@ -292,6 +293,8 @@ function Site() {
             <LashonPage />
           ) : slug === 'reading' && view === 'ramban' ? (
             <ReadingPage key={route} chapter="ramban" />
+          ) : slug === 'reading' && view === 'chumash' ? (
+            <ChumashPage key={route} parsha={variant || undefined} day={route.split('/')[3] || undefined} />
           ) : slug === 'reading' && view === 'shnayim' ? (
             <ShnayimPage key={route} aliyah={variant || undefined} />
           ) : slug === 'reading' && view === 'siddur' && isPrayer(variant) ? (

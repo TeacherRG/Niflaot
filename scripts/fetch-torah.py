@@ -38,6 +38,32 @@ def verse_text(body: str) -> str:
     return re.sub(r'\s+', ' ', out).strip()
 
 
+# Десять заповедей: в кодексе — по «нижним» знакам (каждая заповедь — стих), в еврейской нумерации (Корен, Sefaria, Hebcal)
+# «לא תרצח · לא תנאף · לא תגנב · לא תענה» — один стих: Шмот 20:13–16 → 20:13 (20 — 23 стиха), Дварим 5:17–20 → 5:17 (5 — 30 стихов)
+MERGE = {'Exodus': ('20', 13, 16), 'Deuteronomy': ('5', 17, 20)}
+
+
+def jewish_numbering(name: str, verses: dict) -> dict:
+    if name not in MERGE:
+        return verses
+    ch, first, last = MERGE[name]
+    if f'{ch}:{last + 1}' not in verses:  # уже в еврейской нумерации
+        return verses
+    out = {}
+    shift = last - first
+    for k, v in verses.items():
+        c, n = k.split(':')
+        n = int(n)
+        if c != ch or n < first:
+            out[k] = v
+        elif n <= last:
+            key = f'{ch}:{first}'
+            out[key] = (out[key].rstrip('׃') + ' ' + v) if key in out else v  # внутри одного стиха — без «׃»
+        else:
+            out[f'{ch}:{n - shift}'] = v
+    return out
+
+
 def main() -> None:
     CACHE.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
@@ -49,6 +75,7 @@ def main() -> None:
         verses = {}
         for m in re.finditer(rf'<verse osisID="{osis}\.(\d+)\.(\d+)">(.*?)</verse>', x, flags=re.S):
             verses[f'{m.group(1)}:{m.group(2)}'] = verse_text(m.group(3))
+        verses = jewish_numbering(name, verses)
         # в кодексе у нескольких стихов нет «׃» (Шмот 2:5, 14:25…) — конец стиха ставим сами
         for k, v in verses.items():
             if not v:

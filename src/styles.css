@@ -4983,6 +4983,26 @@ html[dir=rtl] .sd-today{border-radius:10px 0 0 10px}
 .sd-hallel .btn{flex:none;text-decoration:none}
 .sd-hallel-top{margin:6px 0 10px;font-size:15px}
 .sd-hallel-top a{color:var(--tchelet-deep);font-weight:600;text-decoration:none}
+/* «Хумаш — глава недели по дням» (08.12.2026) */
+.chm-days{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:10px 0 16px}
+.chm-days a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none;min-width:0}
+.chm-days a b{font-size:16px}
+.chm-days a small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.chm-days a.today{border-color:var(--gold)}
+.chm-days a[aria-current="page"]{background:var(--tchelet-deep);border-color:var(--tchelet-deep);color:#fff}
+.chm-days a[aria-current="page"] small{color:#fff}
+@media (max-width:640px){.chm-days{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.chm-parsha{text-align:center;color:var(--gold-deep);margin:22px 0 4px}
+.chm-aliyah{margin-top:18px}
+.chm-next{display:flex;justify-content:space-between;gap:12px;margin:14px 0}
+.chm-next a{color:var(--tchelet-deep);font-weight:600;text-decoration:none}
+/* Хумаш: комментарии Раши и Бааль ґа-Турима под стихом — обычным шрифтом, не шрифтом текста Торы */
+.rd-text .chm-comm{font-family:var(--f-body);text-align:start;line-height:1.6;margin:4px 0 14px}
+.rd-text .chm-comm p{font-size:calc(15px * var(--rd-k,1))}
+.rd-text .chm-comm p.he{font-family:var(--f-he);font-size:calc(18px * var(--rd-k,1));text-align:right}
+.chm-comm-pick{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0;font-size:14px;color:var(--muted)}
+.chm-comm-pick button{border:1px solid var(--tchelet-line);background:var(--surface);color:var(--tchelet);border-radius:999px;padding:5px 12px;font:inherit;font-weight:600;cursor:pointer;min-height:36px}
+.chm-comm-pick button[aria-pressed="true"]{background:var(--tchelet-soft);border-color:var(--tchelet)}
 
 /* ——— «Четвёрки» (#/groups, GroupsPage.tsx) and «Слово дня» (#/word-day, WordDayPage.tsx) ——— */
 .grp{--g1:#E9C46A;--g2:#7BC47F;--g3:#6FA8DC;--g4:#B48EDB}
