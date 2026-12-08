@@ -615,6 +615,19 @@ SOURCES.update({
     'niddah-31a': ('Niddah', '31a', 14, 16),
 })
 
+# Бааль ґа-Турим · Ваигаш (урок №13)
+SOURCES.update({
+    'gen-44-18': ('Genesis', 44, 18, 18),
+    'gen-44-20': ('Genesis', 44, 20, 20),
+    'gen-45-24': ('Genesis', 45, 24, 24),
+    'gen-45-26': ('Genesis', 45, 26, 27),
+    'deut-21-3': ('Deuteronomy', 21, 3, 6),
+    'gen-46-2': ('Genesis', 46, 2, 4),
+    'gen-47-6': ('Genesis', 47, 6, 6),
+    **{f'bht-{c}-{v}': bht(c, v) for c, v in [(44, 29), (44, 30), (45, 11), (45, 26), (45, 27), (46, 2), (46, 4), (47, 23)]},
+    **{f'bht-{c}-{v}-{k + 1}': bht_one(c, v, k) for c, v, k in [(44, 18, 1), (44, 20, 1), (45, 24, 0), (45, 24, 1), (47, 6, 0)]},
+})
+
 # «Бааль ґа-Турим по дням» (src/core/turimDaily.ts): the verse of every Baal HaTurim comment, one verse each — `torah-<ch>-<v>`,
 # with vowel points (Tanach with Nikkud) and the Names as on Sefaria
 SOURCES['torah-26-20-22'] = ('Genesis', 26, 20, 22)
@@ -639,6 +652,8 @@ for _id in [k for k in SOURCES if k.startswith('bht-')]:
 FIXES = {
     'bht-6-11-2': [('חמם', 'חמס')],
     'bht-25-27': [('משכנכנסו', 'משנכנסו')],
+    # the verse (Bereshit 45:24) and the next comment on it write אלהם; with the yod the sum would not be the commentary's 723
+    'bht-45-24-2': [('אליהם', 'אלהם')],
 }
 
 # Gematriot of a comment that don't add up in our spelling are not quoted (CLAUDE.md: a number that doesn't add up
