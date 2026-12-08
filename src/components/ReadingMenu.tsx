@@ -12,7 +12,8 @@ import { Icon, useDismiss } from './ui';
 
 export const PRAYER_KEY = { shacharit: 'reading.shacharit', hallel: 'reading.hallel', chanukah: 'reading.chanukah', mincha: 'reading.mincha', maariv: 'reading.maariv', bedtime: 'reading.bedtime', 'birkat-hamazon': 'reading.birkat', beginners: 'reading.beginners' } as const;
 export type TrLang = 'ru' | 'en' | 'de';
-export type SectionName = { title: string; t?: Partial<Record<TrLang, string>> };
+/** `sub` — часть предыдущего раздела (алии чтения Торы, «После чтения»): в меню её нет, открывается внутри него */
+export type SectionName = { title: string; t?: Partial<Record<TrLang, string>>; sub?: boolean };
 /** раздел, к которому прокрутить после перехода на другую молитву из меню */
 export const GO_KEY = 'niflaot:siddur-go';
 export const sectionId = (i: number) => `shacharit-section-${i + 1}`;
@@ -78,7 +79,12 @@ export function ReadingMenu({
   const lang: TrLang = locale === 'ru' || locale === 'de' ? locale : 'en';
   const nameOf = (s: SectionName) => (ui === 'he' ? s.title : s.t?.[lang] ?? s.title);
   const hash = location.hash.replace(/\?.*$/, '');
-  const now = sections?.find((s) => s.id === current);
+  // в меню — только разделы, не их части (владелец, 08.12.2026: «общий раздел «Чтение Торы», в котором всё открывается»)
+  const main = sections?.filter((s) => !s.sub);
+  const at = sections ? sections.findIndex((s) => s.id === current) : -1;
+  let own = at;
+  while (own > 0 && sections?.[own].sub) own--;
+  const now = own < 0 || !sections ? undefined : sections[own];
 
   const to = (href: string) => {
     close();
@@ -115,7 +121,7 @@ export function ReadingMenu({
           {/* на телефоне вместо слова «Разделы» — где вы сейчас: «Амида · 5/12» (владелец, 07.12.2026: ревью сидура) */}
           {now && sections && (
             <span className="rd-nav-now">
-              <span className="rd-nav-num">{sections.indexOf(now) + 1}/{sections.length}</span> {nameOf(now)}
+              <span className="rd-nav-num">{(main?.indexOf(now) ?? 0) + 1}/{main?.length}</span> {nameOf(now)}
             </span>
           )}
           <span className="rd-nav-word">{t('reading.siddurContents')}</span>
@@ -160,7 +166,8 @@ export function ReadingMenu({
                   </div>
                   {unfold &&
                     list.map((s, i) => {
-                      const on = p === prayer && sectionId(i) === current;
+                      if (s.sub) return null;
+                      const on = p === prayer && !!now && sectionId(i) === now.id;
                       return (
                         <button key={i} type="button" role="menuitemradio" aria-checked={on} className="rd-nav-sub" onClick={() => goSection(p, i)}>
                           <span className="name">
@@ -180,9 +187,8 @@ export function ReadingMenu({
             })}
           </div>
           <div className="tk-view-sep" />
-          <div role="group" aria-label={t('chm.title')}>
-            <div className={`tk-view-head rd-nav-group${hash.startsWith('#/reading/chumash') ? ' shacharit-menu-now' : ''}`}>📜 {t('chm.title')}</div>
-            {link(hash.startsWith('#/reading/chumash'), t('chm.menuSub'), () => to('#/reading/chumash'))}
+          <div role="group" aria-label={t('chm.menu')}>
+            {link(hash.startsWith('#/reading/chumash'), `📜 ${t('chm.menu')}`, () => to('#/reading/chumash'), t('chm.menuSub'))}
           </div>
           <div className="tk-view-sep" />
           <div role="group" aria-label={t('reading.rambanLetter')}>
