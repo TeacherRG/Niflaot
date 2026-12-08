@@ -426,6 +426,197 @@ export async function renderVerseCard(d: VerseCardData): Promise<Blob> {
   return new Promise((resolve, reject) => c.toBlob((b) => (b ? resolve(b) : reject(new Error('toBlob failed'))), 'image/png'));
 }
 
+export interface WordCardData {
+  /** «Нифлаот · Слово Танаха» */
+  eyebrow: string;
+  /** словарная форма с огласовками */
+  word: string;
+  /** как читается — «даваР» */
+  reading?: string;
+  translation: string;
+  /** «корень ד-ב-ר · № 37 по частоте» */
+  meta?: string;
+  /** стих со словом: [до, слово, после] */
+  verse?: [string, string, string];
+  verseTr?: string;
+  /** «Йеґошуа 1:8» */
+  source?: string;
+  cta: string;
+  link: string;
+  site: string;
+  tagline: string;
+}
+
+/**
+ * «Поделиться словом» (владелец, 08.12.2026: «незнакомые слова — карточками; ими можно делиться, и там будет стих из Танаха
+ * с этим выделенным словом»): картинка 1080×1350 — слово крупно, чтение, перевод, корень; ниже стих Пророков или Писаний,
+ * где это слово светится золотом, его перевод и место; внизу QR-код на слово на сайте.
+ */
+export async function renderWordCard(d: WordCardData): Promise<Blob> {
+  await Promise.all(
+    [`700 64px ${FONTS.he}`, `italic 500 44px ${FONTS.display}`, `500 34px ${FONTS.body}`, `700 26px ${FONTS.body}`, `600 34px ${FONTS.body}`].map((f) =>
+      document.fonts.load(f, 'Aa Ая Ää אבְּ').catch(() => undefined),
+    ),
+  );
+  const c = document.createElement('canvas');
+  c.width = W;
+  c.height = H;
+  const ctx = c.getContext('2d')!;
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = INK;
+  ctx.fillRect(0, 0, W, H);
+  const glow = ctx.createRadialGradient(W / 2, H * 0.3, 40, W / 2, H * 0.3, 760);
+  glow.addColorStop(0, '#2E3870');
+  glow.addColorStop(1, 'rgba(20,26,51,0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = GOLD_DEEP;
+  ctx.lineWidth = 3;
+  ctx.strokeRect(48, 48, W - 96, H - 96);
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(64, 64, W - 128, H - 128);
+  const center = (text: string, y: number, font: string, color: string, dir: CanvasDirection = 'ltr') => {
+    ctx.font = font;
+    ctx.fillStyle = color;
+    ctx.direction = dir;
+    ctx.textAlign = 'center';
+    ctx.fillText(text, W / 2, y);
+    ctx.direction = 'ltr';
+  };
+  const maxW = W - 220;
+  ctx.letterSpacing = '6px';
+  center(d.eyebrow.toUpperCase(), 150, `700 26px ${FONTS.body}`, GOLD);
+  ctx.letterSpacing = '0px';
+
+  // the word: as large as fits
+  let ws = 150;
+  ctx.font = `700 ${ws}px ${FONTS.he}`;
+  while (ctx.measureText(d.word).width > maxW && ws > 70) ctx.font = `700 ${(ws -= 6)}px ${FONTS.he}`;
+  let y = 200 + ws * 0.85;
+  center(d.word, y, ctx.font, '#FFFFFF', 'rtl');
+  if (d.reading) {
+    y += 64;
+    center(d.reading, y, `italic 500 44px ${FONTS.display}`, MUTED);
+  }
+  y += 78;
+  ctx.font = `600 56px ${FONTS.body}`;
+  let ts = 56;
+  while (ctx.measureText(d.translation).width > maxW && ts > 32) ctx.font = `600 ${(ts -= 2)}px ${FONTS.body}`;
+  for (const l of wrap(ctx, d.translation, maxW).slice(0, 2)) {
+    center(l, y, ctx.font, GOLD, 'ltr');
+    y += ts * 1.2;
+  }
+  if (d.meta) {
+    y += 6;
+    center(d.meta, y, `500 30px ${FONTS.body}`, MUTED);
+  }
+
+  // the verse, the word in gold: units = words between spaces, each made of pieces (the word may be glued by a maqaf)
+  if (d.verse) {
+    y += 46;
+    ctx.strokeStyle = GOLD_DEEP;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(W / 2 - 80, y);
+    ctx.lineTo(W / 2 + 80, y);
+    ctx.stroke();
+    const units: { t: string; hl: boolean }[][] = [];
+    let glue = false;
+    d.verse.forEach((part, k) => {
+      if (!part) return;
+      const bits = part.split(' ');
+      bits.forEach((b, i) => {
+        if (!b) {
+          glue = false;
+          return;
+        }
+        if (i === 0 && glue && units.length) units[units.length - 1].push({ t: b, hl: k === 1 });
+        else units.push([{ t: b, hl: k === 1 }]);
+        glue = true;
+      });
+      glue = !part.endsWith(' ');
+    });
+    const TOP = y + 20;
+    const BOTTOM = H - 470;
+    const layout = (k: number) => {
+      const hf = `700 ${Math.round(56 * k)}px ${FONTS.he}`;
+      ctx.font = hf;
+      const gap = ctx.measureText(' ').width;
+      const lines: { units: typeof units; w: number }[] = [];
+      let cur: typeof units = [];
+      let cw = 0;
+      for (const u of units) {
+        const uw = u.reduce((a, p) => a + ctx.measureText(p.t).width, 0);
+        if (cur.length && cw + gap + uw > maxW) {
+          lines.push({ units: cur, w: cw });
+          cur = [];
+          cw = 0;
+        }
+        cw += (cur.length ? gap : 0) + uw;
+        cur.push(u);
+      }
+      if (cur.length) lines.push({ units: cur, w: cw });
+      const tf = `italic 500 ${Math.round(42 * k)}px ${FONTS.display}`;
+      ctx.font = tf;
+      const trLines = d.verseTr ? wrap(ctx, d.verseTr, maxW) : [];
+      const h = lines.length * 80 * k + (trLines.length ? 24 * k + trLines.length * 54 * k : 0) + (d.source ? 56 : 0);
+      return { hf, tf, gap, lines, trLines, h, k };
+    };
+    let k = 1;
+    let L = layout(k);
+    while (L.h > BOTTOM - TOP && k > 0.45) L = layout((k -= 0.05));
+    let vy = TOP + Math.max(0, (BOTTOM - TOP - L.h) / 2);
+    for (const line of L.lines) {
+      vy += 80 * L.k;
+      let x = W / 2 + line.w / 2;
+      ctx.font = L.hf;
+      ctx.direction = 'rtl';
+      ctx.textAlign = 'right';
+      line.units.forEach((u, i) => {
+        if (i) x -= L.gap;
+        for (const p of u) {
+          ctx.fillStyle = p.hl ? GOLD : '#FFFFFF';
+          ctx.fillText(p.t, x, vy - 16 * L.k);
+          x -= ctx.measureText(p.t).width;
+        }
+      });
+      ctx.direction = 'ltr';
+    }
+    if (L.trLines.length) vy += 24 * L.k;
+    for (const l of L.trLines) {
+      vy += 54 * L.k;
+      center(l, vy - 12 * L.k, L.tf, '#E6E9F3');
+    }
+    if (d.source) center(d.source, vy + 50, `600 30px ${FONTS.body}`, GOLD);
+  }
+
+  const ruleY = H - 425;
+  const cta = d.cta.toUpperCase();
+  ctx.letterSpacing = '3px';
+  let size = 22;
+  ctx.font = `700 ${size}px ${FONTS.body}`;
+  while (ctx.measureText(cta).width > W - 200 && size > 14) ctx.font = `700 ${--size}px ${FONTS.body}`;
+  center(cta, ruleY + 8, ctx.font, GOLD);
+  ctx.letterSpacing = '0px';
+  const qr = qrcode(0, 'M');
+  qr.addData(d.link);
+  qr.make();
+  const n = qr.getModuleCount();
+  const cell = Math.floor((190 - 24) / n);
+  const side = cell * n + 24;
+  const qx = Math.round(W / 2 - side / 2);
+  const qy = H - 390;
+  ctx.fillStyle = '#FFFFFF';
+  ctx.beginPath();
+  ctx.roundRect(qx, qy, side, side, 14);
+  ctx.fill();
+  ctx.fillStyle = '#000000';
+  for (let r = 0; r < n; r++) for (let c2 = 0; c2 < n; c2++) if (qr.isDark(r, c2)) ctx.fillRect(qx + 12 + c2 * cell, qy + 12 + r * cell, cell, cell);
+  center(d.site, H - 132, `700 44px ${FONTS.body}`, '#FFFFFF');
+  center(d.tagline, H - 84, `italic 500 30px ${FONTS.display}`, MUTED);
+  return new Promise((resolve, reject) => c.toBlob((b) => (b ? resolve(b) : reject(new Error('toBlob failed'))), 'image/png'));
+}
+
 export interface TextCardSection {
   heading: string;
   text: string;

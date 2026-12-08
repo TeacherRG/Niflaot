@@ -423,26 +423,30 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
   const readerRef = useRef<HTMLElement>(null);
   // тонкая полоса под «☰ Разделы»: сколько молитвы уже прокручено (ревью сидура, 07.12.2026)
   const barRef = useRef<HTMLElement>(null);
+  // the same line at the top of the screen in fullscreen (owner, 08.12.2026): there the page itself scrolls, not the window
+  const fsBarRef = useRef<HTMLElement>(null);
   useEffect(() => {
     let raf = 0;
     const update = () => {
       raf = 0;
       const art = readerRef.current?.querySelector('.shacharit-text');
-      const bar = barRef.current;
-      if (!art || !bar) return;
+      if (!art) return;
       const r = art.getBoundingClientRect();
       const span = r.height - window.innerHeight * 0.6;
       const k = span > 0 ? Math.min(1, Math.max(0, (window.innerHeight * 0.2 - r.top) / span)) : 0;
-      bar.style.transform = `scaleX(${k})`;
+      for (const bar of [barRef.current, fsBarRef.current]) if (bar) bar.style.transform = `scaleX(${k})`;
     };
     const on = () => {
       if (!raf) raf = requestAnimationFrame(update);
     };
-    window.addEventListener('scroll', on, { passive: true });
+    // capture: the scroll of the fullscreen page (an element) too
+    document.addEventListener('scroll', on, { passive: true, capture: true });
     window.addEventListener('resize', on);
+    document.addEventListener('fullscreenchange', on);
     on();
     return () => {
-      window.removeEventListener('scroll', on);
+      document.removeEventListener('scroll', on, { capture: true });
+      document.removeEventListener('fullscreenchange', on);
       window.removeEventListener('resize', on);
       if (raf) cancelAnimationFrame(raf);
     };
@@ -1039,6 +1043,9 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
               ))}
             </article>
             {prayer === 'hallel' && <HallelBack end />}
+            <div className="sd-progress sd-fs-progress" aria-hidden="true">
+              <i ref={fsBarRef} />
+            </div>
             <button
               type="button"
               className="sd-fullscreen-exit"
