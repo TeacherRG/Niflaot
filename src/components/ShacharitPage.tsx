@@ -1,4 +1,5 @@
 import '@fontsource/frank-ruhl-libre/400.css';
+import '@fontsource/noto-serif-hebrew/hebrew-400.css';
 import { useKeepAwake } from '../core/keepAwake';
 import { Fragment, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { loadView, saveView, stripTaamim, type View } from '../core/reading';
@@ -927,6 +928,7 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
     setView(next);
     saveView(next);
   };
+  const [playerMin, setPlayerMin] = useState(false);
   const scrollTo = (id: string) => {
     const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
     document.getElementById(id)?.scrollIntoView({ behavior, block: 'start' });
@@ -935,7 +937,7 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
   return (
     <>
       <TopBar title={t('reading.title')} />
-      <main ref={readerRef} className={`wrap rd shacharit-page${(view.tr === 'duo' || (view.tr === 'he' && hasGloss(view.glossLang, prayer))) && view.trBig === 'he' ? ' shacharit-hebig' : ''}${fullscreenFallback ? ' sd-fullscreen-fallback' : ''}`}>
+      <main ref={readerRef} className={`wrap rd shacharit-page${(view.tr === 'duo' || (view.tr === 'he' && hasGloss(view.glossLang, prayer))) && view.trBig === 'he' ? ' shacharit-hebig' : ''}${fullscreenFallback ? ' sd-fullscreen-fallback' : ''}${SD_STYLE ? ` sd-v sd-v-${SD_STYLE}` : ''}`}>
         {/* «☰ Разделы» и «⚙ Настройки чтения» — сразу под верхней панелью, заголовки ниже (владелец, 26.11.2026) */}
         <div className="rd-corner no-print">
           <ReadingMenu prayer={prayer} sections={sections} onGo={scrollTo} />
@@ -980,7 +982,7 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
         {status === 'ready' && data && (
           <>
             <p className="rd-hint no-print">{t(withAudio ? 'siddur.tapAudio' : 'shn.tap')}</p>
-            {allInserts ? <p className="sd-auto no-print">{t('siddur.allNote')}</p> : shown && <TodayLine prayer={prayer} conds={shown} torah={torah} />}
+            {allInserts ? <p className="sd-auto no-print">{t('siddur.allNote')}</p> : shown && <TodayLine prayer={prayer} conds={shown} torah={torah} compact={!!SD_STYLE} />}
             {prayer === 'hallel' && <HallelBack />}
             <article className="shacharit-text">
               {sections.map((section, si) => (
@@ -1056,7 +1058,7 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
               <span aria-hidden="true">✕</span>
             </button>
             {total > 0 && (
-              <div className="rd-audio-float no-print" role="group" aria-label={t('shn.highlightControls')} onPointerUp={showTip}>
+              <div className={`rd-audio-float no-print${SD_STYLE && playerMin ? ' sd-player-min' : ''}`} role="group" aria-label={t('shn.highlightControls')} onPointerUp={showTip}>
                 <button type="button" className="btn" onClick={play} aria-label={hlLabel} data-tip={hl === 'playing' ? hlLabel : withAudio ? t('siddur.tip.play') : hlLabel}>
                   {hl === 'playing' ? '⏸' : '▶'}
                   <span className="rd-lbl"> {hlLabel}</span>
@@ -1080,6 +1082,11 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
                 >
                   {rate}×
                 </button>
+                {SD_STYLE && (
+                  <button type="button" className="sd-player-fold" onClick={() => setPlayerMin((m) => !m)} aria-label={t(playerMin ? 'siddur.player.show' : 'siddur.player.hide')} aria-expanded={!playerMin}>
+                    <span aria-hidden="true">{playerMin ? '▴' : '▾'}</span>
+                  </button>
+                )}
               </div>
             )}
             {torah && <p className="shacharit-credit">{t('torah.source')}</p>}
@@ -1132,8 +1139,15 @@ const AMIDAH: readonly Prayer[] = ['shacharit', 'mincha', 'maariv', 'beginners']
  * «Сегодня в сидуре: 3-й день Хануки — добавлено «Аль ґа-нисим», Галель; без Тахануна» — что календарь добавил и убрал
  * (ревью сидура, 07.12.2026: вставки появлялись и пропадали молча). Пусто — строки нет.
  */
-function TodayLine({ prayer, conds, torah }: { prayer: Prayer; conds: ReadonlySet<string>; torah?: TorahNow | null }) {
+/** образец нового оформления сидура — только по адресу с ?sdstyle=classic|minimal|premium (владелец выбирает, 08.12.2026) */
+const SD_STYLE = (() => {
+  const v = typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('sdstyle');
+  return v === 'classic' || v === 'minimal' || v === 'premium' ? v : null;
+})();
+
+function TodayLine({ prayer, conds, torah, compact = false }: { prayer: Prayer; conds: ReadonlySet<string>; torah?: TorahNow | null; compact?: boolean }) {
   const { t, locale } = useI18n();
+  const [closed, setClosed] = useState(false);
   const has = (c: SiddurCond) => conds.has(c);
   const days: string[] = [];
   if (has('chanukah')) {
@@ -1162,6 +1176,21 @@ function TodayLine({ prayer, conds, torah }: { prayer: Prayer; conds: ReadonlySe
   if (amidah && prayer !== 'beginners') parts.push(t('siddur.td.season', { x: [n(has('geshem') ? 'geshem' : 'tal'), ...(has('matar') ? [n('matar')] : [n('bracha')])].join(', ') }));
   if (torah) parts.push(t('siddur.td.torah', { x: torah.sum[locale === 'ru' || locale === 'de' ? locale : 'en'] }));
   if (!days.length && !parts.length) return null;
+  if (compact) {
+    if (closed) return null;
+    return (
+      <div className="sd-today-c no-print">
+        <details>
+          <summary>
+            <b>{t('siddur.td.lead')}</b>
+            {days.length > 0 && <> · {days.join(', ')}</>}
+          </summary>
+          {parts.length > 0 && <p>{parts.join('; ')}.</p>}
+        </details>
+        <button type="button" className="sd-today-x" onClick={() => setClosed(true)} aria-label={t('menu.close')}>×</button>
+      </div>
+    );
+  }
   return (
     <p className="sd-today no-print">
       <b>{t('siddur.td.lead')}</b>

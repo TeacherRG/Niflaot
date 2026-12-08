@@ -75,6 +75,8 @@ const he: Partial<Messages> = {
   'siddur.tip.play': "האזנה: קולו של הקורא, המילים מוארות אחריו",
   'siddur.tip.stop': "עצירת הקריאה",
   'siddur.tip.rate': "מהירות הקריאה — הקישו כדי לשנות",
+  'siddur.player.hide': "כיווץ הנגן",
+  'siddur.player.show': "הרחבת הנגן",
   'siddur.fsExit': "יציאה ממסך מלא",
   'chm.title': "חומש — פרשת השבוע",
   'chm.menu': "קריאת התורה",

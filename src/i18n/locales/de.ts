@@ -448,6 +448,8 @@ const de: Messages = {
   'siddur.tip.play': "Anhören: die Stimme des Vorbeters, die Wörter leuchten mit",
   'siddur.tip.stop': "Lesen beenden",
   'siddur.tip.rate': "Lesetempo — tippen zum Ändern",
+  'siddur.player.hide': "Player einklappen",
+  'siddur.player.show': "Player ausklappen",
   'siddur.fsExit': "Vollbild beenden",
   'chm.title': "Chumasch — der Wochenabschnitt",
   'chm.menu': "Toralesung",

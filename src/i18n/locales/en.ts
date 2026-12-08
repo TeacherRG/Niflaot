@@ -448,6 +448,8 @@ const en: Messages = {
   'siddur.tip.play': "Listen: the reader's voice, the words light up as he reads",
   'siddur.tip.stop': "Stop reading",
   'siddur.tip.rate': "Reading speed — tap to change",
+  'siddur.player.hide': "Collapse player",
+  'siddur.player.show': "Expand player",
   'siddur.fsExit': "Exit full screen",
   'chm.title': "Chumash — the weekly portion",
   'chm.menu': "Torah reading",

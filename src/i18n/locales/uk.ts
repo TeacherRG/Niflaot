@@ -459,6 +459,8 @@ const uk: Partial<Messages> = {
   'siddur.tip.play': "Слухати: голос читця, слова підсвічуються за ним",
   'siddur.tip.stop': "Зупинити читання",
   'siddur.tip.rate': "Швидкість читання — натисніть, щоб змінити",
+  'siddur.player.hide': "Згорнути плеєр",
+  'siddur.player.show': "Розгорнути плеєр",
   'siddur.fsExit': "Вийти з повноекранного режиму",
   'chm.title': "Хумаш — глава тижня",
   'chm.menu': "Читання Тори",
