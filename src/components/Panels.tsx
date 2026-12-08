@@ -294,7 +294,6 @@ export function Panels() {
           ))}
           {group(<Icon name="book" />, t('menu.tanakh'), t('menu.tanakhSub'), inTorah || starts('#/neviim', '#/ketuvim', '#/atlas', '#/search', '#/reading/chumash'), (
             <>
-              {link('#/reading/chumash', num('ח', true), t('chm.menu'), t('chm.menuSub'))}
               {torahGroups.length > 0 && (
                 <details className="menu-group" open={inTorah}>
                   <summary className="menu-item">
@@ -307,6 +306,7 @@ export function Panels() {
                   <div className="menu-sub">{torah}</div>
                 </details>
               )}
+              {link('#/reading/chumash', num('ח', true), t('chm.menu'), t('chm.menuSub'))}
               {link(tk('neviim'), num('נ', true), t('menu.neviim'), today?.neviim.range ?? t('tanakh.daySub'), today?.neviim.done)}
               {link(tk('ketuvim'), num('כ', true), t('menu.ketuvim'), today?.ketuvim.range ?? t('tanakh.daySub'), today?.ketuvim.done)}
               {link('#/search', <Icon name="search" />, t('search.menu'), t('search.menuSub'))}
@@ -334,12 +334,9 @@ export function Panels() {
               {link('#/english', num('E'), t('enc.menu'), t('enc.menuSub'))}
             </>
           ))}
-          {/* «Святое чтение» — fluent reading of Tehillim and «Песнь Аазину» aloud, with trainers */}
+          {/* «Святое чтение» — the siddur first, then Tehillim, then the rest (owner, 08.12.2026) */}
           {group(<Icon name="book" />, t('reading.title'), t('reading.menuSub'), starts('#/reading'), (
             <>
-              {link('#/reading', num('ת', true), t('reading.menuItem'))}
-              {link('#/reading/haazinu', num('ש', true), t('reading.menuHaazinu'))}
-              {link('#/reading/ramban', num('ר', true), t('reading.rambanLetter'))}
               <details className="menu-group" open={starts('#/reading/siddur')}>
                 <summary className="menu-item">
                   {num('ס', true)}
@@ -363,6 +360,9 @@ export function Panels() {
                   {link('#/reading/siddur/beginners', num('א', true), t('reading.beginners'))}
                 </div>
               </details>
+              {link('#/reading', num('ת', true), t('reading.menuItem'))}
+              {link('#/reading/haazinu', num('ש', true), t('reading.menuHaazinu'))}
+              {link('#/reading/ramban', num('ר', true), t('reading.rambanLetter'))}
               {/* «Шнаим микра» и «Святая музыка» — пока только у администратора (владелец, 01.11.2026) */}
               {admin && link('#/reading/shnayim', num('ת״א', true), t('reading.menuShnayim'), t('reading.menuShnayimSub'))}
             </>
