@@ -132,8 +132,10 @@ export async function renderCard(d: CardData): Promise<Blob> {
 /** One part of the answer: `= 471`, `= זנב + תאוה` (with its translation) or `→ אמת`. */
 export interface FactAnswerPart {
   /** the sign before the part; none — the first part (the words of the Torah themselves) */
-  op?: '=';
-  /** numbers, e.g. "37" */
+  op?: '=' | '↓';
+  /** who says these words: «В Торе», «Бааль ґа-Турим объясняет», «Первые буквы слов» */
+  label?: string;
+  /** numbers, e.g. "37"; with `he` — the number of these words, under them («396 + 1 колель = 397») */
   num?: string;
   /** Hebrew (Names of G-d as on screen) */
   he?: string;
@@ -225,11 +227,17 @@ export async function renderFactCard(d: FactCardData): Promise<Blob> {
     const he = (size: number) => `700 ${Math.round(size)}px ${FONTS.he}`;
     const body = (size: number) => `500 ${Math.round(size)}px ${FONTS.body}`;
     for (const p of d.answer) {
-      if (p.num && !add(`${p.op ?? ''} ${p.num}`.trim(), `600 ${Math.round(80 * k)}px ${FONTS.num}`, GOLD, 96 * k)) return null;
+      if (p.num && !p.he && !add(`${p.op ?? ''} ${p.num}`.trim(), `600 ${Math.round(80 * k)}px ${FONTS.num}`, GOLD, 96 * k)) return null;
       if (p.he) {
+        // a side of its own (owner, 08.12.2026): the sign between the sides, who says it, the Hebrew, its translation, its number
+        if (p.label) {
+          if (p.op && !add(p.op, `600 ${Math.round(60 * k)}px ${FONTS.num}`, GOLD, 70 * k)) return null;
+          if (!add(p.label.toUpperCase(), `700 ${Math.round(24 * k)}px ${FONTS.body}`, GOLD, 40 * k)) return null;
+        }
         // «= זנב + תאוה»: the sign on the left, the Hebrew read right to left
-        if (!add(p.op ? `${p.he} ${p.op}` : p.he, he(104 * k), '#FFFFFF', 118 * k, 'rtl')) return null;
-        if (p.gloss && !add(p.gloss, body(30 * k), MUTED, 48 * k)) return null;
+        if (!add(p.op && !p.label ? `${p.he} ${p.op}` : p.he, he(96 * k), '#FFFFFF', 110 * k, 'rtl')) return null;
+        if (p.gloss && !add(p.gloss, body(30 * k), MUTED, 46 * k)) return null;
+        if (p.num && !add(p.num, `600 ${Math.round(44 * k)}px ${FONTS.num}`, GOLD, 58 * k)) return null;
       }
     }
     if (d.from && !add(d.from, body(30 * k), MUTED, 48 * k)) return null;

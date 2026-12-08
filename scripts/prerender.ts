@@ -40,7 +40,7 @@ import { FREE_FEATURES } from '../src/core/freeFeatures';
 import { EXAMPLES, OPS, SIGN, answer, solve } from '../src/core/mentalMath';
 import { KEYBOARD, VALUES } from '../src/core/gematria';
 import { ALEPH_BET, FINAL_FORMS, LOOKALIKES, letterName, letterSound } from '../src/core/letterNames';
-import { NUMS, collectFacts } from '../src/core/facts';
+import { NUMS, collectFacts, factQ } from '../src/core/facts';
 import { MSG_LOCALES, schedule } from '../src/core/dailyMessage';
 import { displayNames } from '../src/core/names';
 import { buildTags } from '../src/core/tags';
@@ -589,7 +589,7 @@ function factsPage(lang: 'ru' | 'en' | 'de', ui: Ui): Page {
     const tx = f.lesson.texts[lang] ?? f.lesson.texts.ru!;
     const gl = (w: string) => w.split(' + ').map((x) => tx.glossary[x]).filter(Boolean).join(' + ');
     const word = (w: string) => `${he(w)}${gl(w) ? ` (${esc(gl(w))})` : ''}`;
-    const q = f.kind === 'eq' ? `${s(ui, 'facts.qEq')} ${word(f.q)}?` : `${s(ui, `facts.qLt.${f.take}` as keyof Ui)} ${word(f.from)}?`;
+    const q = f.kind === 'eq' ? `${s(ui, 'facts.qEq')} ${word(factQ(f))}?` : `${s(ui, `facts.qLt.${f.take}` as keyof Ui)} ${word(f.from)}?`;
     const a = f.kind === 'eq' ? f.rest.map((p) => (NUMS.test(p) ? esc(p) : word(p))).join(' = ') : word(f.word);
     const where = f.ri !== undefined ? `<a href="${root}${f.lesson.slug}/">${esc(tx.title)}</a> · ${esc(s(ui, 'facts.where').replace('{n}', String(f.ri + 1)))}` : `<a href="${root}${f.lesson.slug}/">${esc(tx.title)}</a>`;
     return `<li><p>${q}</p><details><summary>${esc(s(ui, 'facts.answer'))}</summary><p>${a}</p></details><p>${where}</p></li>`;

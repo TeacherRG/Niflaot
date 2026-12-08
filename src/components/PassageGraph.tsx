@@ -4,6 +4,7 @@ import { PARSHIOT } from '../lessons';
 import { atlasName, loadAtlasTexts, type AtlasDay, type AtlasLang, type AtlasTexts } from '../core/atlas';
 import type { AtlasKeys } from '../core/atlasKeys';
 import { gemLine, gemThought, sameNumber, type EqFact } from '../core/turimGems';
+import { factQ } from '../core/facts';
 
 /**
  * Общий граф отрывка — внизу страницы дня (владелец, 10.11.2026: «общий граф отрывка поставить внизу с теми же маячками»).
@@ -243,7 +244,7 @@ export function GemGraph({ facts }: { facts: EqFact[] }) {
     return c.own ? (
       <g className="gr-gem" data-g={c.f.id}>
         {inner}
-        <SvgBeacon x={c.x - c.w / 2 - 2} y={top + 2} g={c.f.id} label={`${t('gem.title')}: ${c.f.q} = ${c.f.v}`} />
+        <SvgBeacon x={c.x - c.w / 2 - 2} y={top + 2} g={c.f.id} label={`${t('gem.title')}: ${factQ(c.f)} = ${c.f.v}`} />
       </g>
     ) : (
       <a href={`#/facts/${c.f.id}`} className="gr-link">

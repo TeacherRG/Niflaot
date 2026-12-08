@@ -29,6 +29,8 @@ export type Fact =
       /** the other parts of the equality in their order: Hebrew, numbers or sums of numbers */
       rest: string[];
       v: number;
+      /** «с колелем»: the letters of `q` give v − 1, the word itself counts as one more (e.g. ויגש אליו יהודה = 396 + 1) */
+      kolel?: boolean;
     } & Place)
   | ({
       kind: 'lt';
@@ -60,8 +62,9 @@ export function answerParts(rest: string[], v: number): string[] {
   return [String(v), ...heb];
 }
 
-/** A riddle equation as a fact, or null when it is not a plain checked equality of gematria. */
-export function parseEquation(e: string): { q: string; rest: string[]; v: number } | null {
+/** A riddle equation as a fact, or null when it is not a plain checked equality of gematria. `plus1` — the equation
+ * counts «с колелем»: a part «396 + 1» (the Hebrew of 396 is in another equation of the same riddle). */
+export function parseEquation(e: string): { q: string; rest: string[]; v: number; plus1?: number } | null {
   const parts = e.split(' = ').map((p) => p.trim());
   if (parts.length < 2) return null;
   const vals = parts.map(partValue);
@@ -70,7 +73,35 @@ export function parseEquation(e: string): { q: string; rest: string[]; v: number
   if (vals.some((x) => x!.v !== v)) return null;
   const qi = vals.findIndex((x) => x!.heb);
   if (qi < 0) return null;
-  return { q: parts[qi], rest: answerParts([...parts.slice(0, qi), ...parts.slice(qi + 1)], v), v };
+  const k = parts.find((p) => /^\d+ \+ 1$/.test(p));
+  return { q: parts[qi], rest: answerParts([...parts.slice(0, qi), ...parts.slice(qi + 1)], v), v, ...(k ? { plus1: v - 1 } : {}) };
+}
+
+/** The Hebrew side of a fact as it is counted: «ויגש אליו יהודה + 1» when it goes «с колелем». */
+export const factQ = (f: Extract<Fact, { kind: 'eq' }>) => (f.kolel ? `${f.q} + 1` : f.q);
+
+/** One side of an equality on the card: the Hebrew, the sum of its letters, «+ 1» and whether these are words of the Torah. */
+export interface Side {
+  he: string;
+  sum: number;
+  kolel: boolean;
+  torah: boolean;
+}
+
+/** The Torah words a lesson works on: the word cards of the Memo pairs and the words of the riddles. */
+const torahOf = (l: Lesson) => [...(l.memo?.items.map((it) => it.verse) ?? []), ...l.riddles.map((r) => r.words.join(' '))];
+
+/** The sides of an equality, the Torah words first: what the card compares. */
+export function sidesOf(f: Extract<Fact, { kind: 'eq' }>): Side[] {
+  const torah = torahOf(f.lesson);
+  const he = [f.q, ...f.rest.filter((p) => !NUMS.test(p))];
+  const sides = he.map((h, i) => ({
+    he: h,
+    sum: h.split(' + ').reduce((a, w) => a + gematria(w), 0),
+    kolel: i === 0 && !!f.kolel,
+    torah: !h.includes(' + ') && torah.some((t) => inVerse(h, t)),
+  }));
+  return [...sides.filter((x) => x.torah), ...sides.filter((x) => !x.torah)];
 }
 
 const key = (s: string) => plainWord(s.replace(/ \+ /g, ' '));
@@ -152,9 +183,24 @@ export function collectFacts(lessons: Lesson[]): Fact[] {
       for (const x of it.letters ?? []) addLt(x.from, x.take, x.word, { mi });
     });
     l.riddles.forEach((r, ri) => {
+      const plus1: [string, number][] = [];
       for (const e of r.equations) {
         const f = parseEquation(e);
         if (f) addEq(f.q, f.rest, f.v, { ri });
+        if (f?.plus1) plus1.push([f.q, f.plus1]);
+      }
+      // «396 + 1 = 397 = זהו להלחם עם יוסף»: the words of 396 (another equation of the riddle) and these are one fact — the
+      // two sides of what the commentary says, «с колелем» (a card with one side only was unclear; owner, 08.12.2026)
+      for (const [q, base] of plus1) {
+        const b = out.findIndex((x, i) => i >= first && x.kind === 'eq' && x.ri === ri && x.q === q);
+        const a = out.findIndex((x, i) => i >= first && x.kind === 'eq' && x.ri === ri && x.v === base && !x.kolel);
+        if (a < 0 || b < 0) continue;
+        const fa = out[a] as Extract<Fact, { kind: 'eq' }>;
+        const fb = out[b] as Extract<Fact, { kind: 'eq' }>;
+        fa.kolel = true;
+        fa.v = fb.v;
+        fa.rest = [String(fb.v), ...fa.rest.filter((p) => !NUMS.test(p)), fb.q, ...fb.rest.filter((p) => !NUMS.test(p))];
+        out.splice(b, 1);
       }
       for (const s of r.steps) if (s.t === 'lt') addLt(s.from, s.take, s.a, { ri });
     });

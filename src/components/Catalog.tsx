@@ -20,7 +20,7 @@ import { GROUPS_TILE_KEY, PATCHES_KEY, WORD_DAY_TILE_KEY, ZIP_KEY, dayGameTile, 
 import { todayIso, useHabit } from '../core/habit';
 import { chanukahNow } from '../core/chanukah';
 import { Dedication } from './Dedication';
-import { NUMS, collectFacts, type Fact } from '../core/facts';
+import { NUMS, collectFacts, factQ, type Fact } from '../core/facts';
 import { displayNames } from '../core/names';
 import { headOf, loadDict, nextWords, today, unlearnedWords, useWordStore, type Dict, type WordLang } from '../core/words';
 import { certName, hebFinals, hebGuess, hebOnly, readMyName, saveMyName, SEFARIA_BOOKS, versesFor, type MyName, type MyVerses, type Verse } from '../core/myVerse';
@@ -637,7 +637,7 @@ function GematriaTicker({ head }: { head: ReactNode }) {
       <li key={`${copy ? 'b' : 'a'}${f.id}`} aria-hidden={copy || undefined}>
         <a href={`#/facts/${f.id}`} tabIndex={copy ? -1 : undefined}>
           <span dir="rtl">
-            {[f.q, ...f.rest].map((p, i) => (
+            {[factQ(f), ...f.rest].map((p, i) => (
               <Fragment key={i}>
                 {i > 0 && <span className="a-tick-eq"> = </span>}
                 {NUMS.test(p) ? <b className="a-tick-n">{p}</b> : <span className="he">{displayNames(p)}</span>}

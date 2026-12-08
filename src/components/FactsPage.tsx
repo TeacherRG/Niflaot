@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import { SITE_HOST, routeLink } from '../core/site';
 import { renderFactCard, shareOrSave, type FactAnswerPart } from '../core/shareCard';
 import { useI18n } from '../i18n';
 import { LESSONS, lessonsByNearness } from '../lessons';
 import { TEACHERS, teacherOf } from '../lessons/teachers';
-import { NUMS, collectFacts, factMeaning, type Fact } from '../core/facts';
+import { collectFacts, factMeaning, sidesOf, type Fact, type Side } from '../core/facts';
+import { VALUES } from '../core/gematria';
 import { HebrewRuns } from './Hebrew';
 import { displayNames } from '../core/names';
 import { TopBar } from './TopBar';
@@ -12,9 +13,22 @@ import { Colophon } from './Colophon';
 import { DailyCard } from './DailyCard';
 import { CardFeed } from './CardFeed';
 
-/** Hebrew words in large type with their translations under them (each term of a sum separately). */
-function Words({ he, gloss }: { he: string; gloss: Record<string, string> }) {
+/** Hebrew words in large type with their translations under them (each term of a sum separately); `mark` — the letters
+ * a hint takes (the first or the last of every word) are lit. */
+function Words({ he, gloss, mark }: { he: string; gloss: Record<string, string>; mark?: 'first' | 'last' }) {
   const terms = he.split(' + ');
+  const lit = (w: string) => {
+    if (!mark) return displayNames(w);
+    return w.split(' ').map((x, i) => {
+      const k = mark === 'first' ? 0 : x.length - 1;
+      return (
+        <Fragment key={i}>
+          {i > 0 && ' '}
+          {displayNames(x) !== x ? displayNames(x) : <>{x.slice(0, k)}<mark>{x[k]}</mark>{x.slice(k + 1)}</>}
+        </Fragment>
+      );
+    });
+  };
   return (
     <span className="fact-words">
       {terms.map((w, k) => (
@@ -22,13 +36,91 @@ function Words({ he, gloss }: { he: string; gloss: Record<string, string> }) {
           {k > 0 && <span className="fact-op">+</span>}
           <span className="fact-w">
             <span className="he" lang="he">
-              {displayNames(w)}
+              {lit(w)}
             </span>
-            <small>{gloss[w]}</small>
+            {gloss[w] && <small>{quoted(gloss[w])}</small>}
           </span>
         </span>
       ))}
     </span>
+  );
+}
+
+/** A translation in «…» — once: some glossary entries already carry their own quotes. */
+const quoted = (s: string) => `«${s.replace(/^[«"“„]+|[»"”“]+$/g, '')}»`;
+
+/** One side of an equality: who says it («В Торе» / «Бааль ґа-Турим объясняет»), the Hebrew with its own translation right
+ * under it, and the number of exactly these words — every box reads by itself (owner, 08.12.2026: a Hebrew phrase, «=», and
+ * a translation of something else was unclear). */
+function SideBox({ x, label, gloss, v }: { x: Side; label: string; gloss: Record<string, string>; v: number }) {
+  const { t } = useI18n();
+  return (
+    <div className={`fact-side${x.torah ? ' torah' : ''}`}>
+      <span className="fact-side-l">{label}</span>
+      <Words he={x.he} gloss={gloss} />
+      <span className="fact-side-n">
+        {x.kolel && (
+          <>
+            <span className="num">{x.sum} + 1</span>{' '}
+            <abbr className="fact-kolel" title={t('facts.kolelWhy')}>
+              {t('facts.kolel')}
+            </abbr>{' '}
+            ={' '}
+          </>
+        )}
+        <b className="num">{v}</b>
+      </span>
+    </div>
+  );
+}
+
+/** «Как посчитать?»: every word letter by letter — the value of each letter and the sum; a Name of G-d only by its total. */
+function Count({ sides, v }: { sides: Side[]; v: number }) {
+  const { t } = useI18n();
+  return (
+    <details className="fact-count">
+      <summary>{t('facts.count')}</summary>
+      <p className="fact-count-how">{t('facts.countHow')}</p>
+      {sides.map((x, i) => {
+        const words = x.he.split(/ \+ | /).filter(Boolean);
+        const sums = words.map((w) => [...w].reduce((a, c) => a + (VALUES[c] ?? 0), 0));
+        return (
+          <div key={i} className="fact-count-side">
+            {words.map((w, k) => (
+              <p key={k} className="fact-count-w">
+                <span className="he" lang="he">
+                  {displayNames(w)}
+                </span>{' '}
+                ={' '}
+                {displayNames(w) === w
+                  ? [...w]
+                      .filter((c) => VALUES[c])
+                      .map((c, j) => (
+                        <Fragment key={j}>
+                          {j > 0 && ' + '}
+                          <span className="fact-letter">
+                            <span className="he" lang="he">
+                              {c}
+                            </span>
+                            {VALUES[c]}
+                          </span>
+                        </Fragment>
+                      ))
+                  : null}
+                {displayNames(w) === w ? ' = ' : ''}
+                <b>{sums[k]}</b>
+              </p>
+            ))}
+            {(words.length > 1 || x.kolel) && (
+              <p className="fact-count-sum">
+                {words.length > 1 ? `${sums.join(' + ')} = ${x.sum}` : x.sum}
+                {x.kolel ? ` + 1 (${t('facts.kolel')}) = ${v}` : ''}
+              </p>
+            )}
+          </div>
+        );
+      })}
+    </details>
   );
 }
 
@@ -40,8 +132,7 @@ function FactCard({ f, here }: { f: Fact; here?: boolean }) {
   const [card, setCard] = useState<'idle' | 'making' | 'saved'>('idle');
   // what the answer means — not just the number: the pair's explanation and «Чему это учит?» (owner, 01.11.2026)
   const meaning = factMeaning(f, text);
-  // «Последние буквы слов עם האיש הזה» — when the meaning doesn't say where the word was taken from
-  const fromLine = f.kind !== 'eq' && !meaning.text?.includes(f.from) ? `${t(`facts.from.${f.take}`)} ${displayNames(f.from)}` : undefined;
+  const sides = f.kind === 'eq' ? sidesOf(f) : undefined;
   const why = f.ri !== undefined ? `${base}/read/${f.ri + 1}` : f.mi !== undefined ? `${base}/memo/${f.mi + 1}` : base;
 
   /** «Поделиться загадкой»: the riddle and its answer as a picture signed with the site; why it is so — behind the link. */
@@ -53,14 +144,23 @@ function FactCard({ f, here }: { f: Fact; here?: boolean }) {
           .split(' + ')
           .map((w) => text.glossary[w])
           .filter(Boolean)
-          .join(' · ');
+          .map(quoted)
+          .join(' + ');
       const answer: FactAnswerPart[] =
         f.kind === 'eq'
-          ? [
-              { he: displayNames(f.q), gloss: gloss(f.q) },
-              ...f.rest.map((p): FactAnswerPart => (NUMS.test(p) ? { op: '=', num: p } : { op: '=', he: displayNames(p), gloss: gloss(p) })),
-            ]
-          : [{ he: displayNames(f.word), gloss: gloss(f.word) }];
+          ? sides!.map(
+              (x, k): FactAnswerPart => ({
+                op: k ? '=' : undefined,
+                label: x.torah ? t('facts.inTorah') : t('facts.explains', { who: t(`teacher.${who}.short`) }),
+                he: displayNames(x.he),
+                gloss: gloss(x.he),
+                num: x.kolel ? `${x.sum} + 1 (${t('facts.kolel')}) = ${f.v}` : String(f.v),
+              }),
+            )
+          : [
+              { label: t('facts.inTorah'), he: displayNames(f.from), gloss: gloss(f.from) },
+              { op: '↓', label: t(`facts.from.${f.take}`), he: displayNames(f.word), gloss: gloss(f.word) },
+            ];
       // plain text; each run of Hebrew words isolated right-to-left (U+2067…U+2069), as <HebrewRuns> on the screen —
       // else the canvas reorders «ם, ש, ה — משה» together with the punctuation around it
       const plain = (h?: string) =>
@@ -75,7 +175,6 @@ function FactCard({ f, here }: { f: Fact; here?: boolean }) {
         // «Бааль ґа-Турим · Бааль ґа-Турим: Берешит» — the teacher only when the title doesn't name him
         source: text.title.includes(t(`teacher.${who}.short`)) ? text.title : `${t(`teacher.${who}.short`)} · ${text.title}`,
         answer,
-        from: fromLine,
         title: meaning.title,
         text: plain(meaning.text),
         moralLabel,
@@ -84,7 +183,10 @@ function FactCard({ f, here }: { f: Fact; here?: boolean }) {
         site: SITE_HOST,
         tagline: t('facts.cardTagline'),
       });
-      const said = answer.map((p) => `${p.op ?? ''} ${p.num ?? p.he}`.trim()).join(' ');
+      const said =
+        f.kind === 'eq'
+          ? `${sides!.map((x) => displayNames(x.he) + (x.kolel ? ' + 1' : '')).join(' = ')} = ${f.v}`
+          : `${t(`facts.from.${f.take}`)} ${displayNames(f.from)} → ${displayNames(f.word)}`;
       const res = await shareOrSave(
         blob,
         `niflaot-${f.id}.png`,
@@ -101,28 +203,35 @@ function FactCard({ f, here }: { f: Fact; here?: boolean }) {
 
   return (
     <article className={`fact t-${TEACHERS[who].color}${here ? ' here' : ''}`} id={f.id}>
-      {/* the answer at once — a question card was unclear and dull (owner, 02.11.2026) */}
-      <div className="fact-ans">
-        {f.kind === 'eq' ? (
-          <span className="fact-part">
-            <Words he={f.q} gloss={text.glossary} />
-            {f.rest.map((p, k) => (
-              <span key={k} className="fact-part">
-                <span className="fact-op">=</span>
-                {NUMS.test(p) ? <b className="num">{p}</b> : <Words he={p} gloss={text.glossary} />}
-              </span>
-            ))}
-          </span>
-        ) : (
-          <Words he={f.word} gloss={text.glossary} />
-        )}
-      </div>
-      {meaning.title && <h3 className="fact-point">{meaning.title}</h3>}
-      {fromLine && f.kind !== 'eq' && (
-        <p className="fact-from">
-          {t(`facts.from.${f.take}`)} <span className="he" lang="he">{displayNames(f.from)}</span>
-        </p>
+      {/* the answer at once — a question card was unclear and dull (owner, 02.11.2026); since 08.12.2026 — two boxes, each
+          with its own translation and number, «=» between them, and «Как посчитать?» letter by letter */}
+      {f.kind === 'eq' ? (
+        <div className="fact-ans fact-sides">
+          {sides!.map((x, k) => (
+            <Fragment key={k}>
+              {k > 0 && (
+                <span className="fact-eq" aria-label={t('facts.equal')}>
+                  =
+                </span>
+              )}
+              <SideBox x={x} gloss={text.glossary} v={f.v} label={x.torah ? t('facts.inTorah') : t('facts.explains', { who: t(`teacher.${who}.short`) })} />
+            </Fragment>
+          ))}
+        </div>
+      ) : (
+        <div className="fact-ans fact-sides">
+          <div className="fact-side torah">
+            <span className="fact-side-l">{t('facts.inTorah')}</span>
+            <Words he={f.from} gloss={text.glossary} mark={f.take === 'all' ? undefined : f.take} />
+          </div>
+          <span className="fact-take">↓ {t(`facts.from.${f.take}`)}</span>
+          <div className="fact-side">
+            <span className="fact-side-l">{t('facts.hidden')}</span>
+            <Words he={f.word} gloss={text.glossary} />
+          </div>
+        </div>
       )}
+      {meaning.title && <h3 className="fact-point">{meaning.title}</h3>}
       {meaning.text && (
         <p className="fact-mean">
           <HebrewRuns text={meaning.text} />
@@ -133,6 +242,7 @@ function FactCard({ f, here }: { f: Fact; here?: boolean }) {
           <b>{meaning.moralLabel ?? t('memo.learn')}</b> <HebrewRuns text={meaning.moral} />
         </p>
       )}
+      {sides && <Count sides={sides} v={f.kind === 'eq' ? f.v : 0} />}
       <div className="fact-foot">
         <a href={why}>{t('facts.why')} →</a>
         <span className="fact-src">{text.title}</span>
@@ -182,6 +292,7 @@ export function FactsPage({ at }: { at?: string }) {
         <header className="facts-head">
           <h1>{t('facts.title')}</h1>
           <p>{showCards ? t('facts.cardsIntro') : t('facts.intro', { n: facts.length })}</p>
+          {!showCards && <p className="facts-gem">{t('facts.gemHow')}</p>}
         </header>
         <nav className="facts-tabs" aria-label={t('facts.feedSwitch')}>
           <a href="#/facts" aria-current={!showCards ? 'page' : undefined}>{t('facts.riddlesTab')}</a>

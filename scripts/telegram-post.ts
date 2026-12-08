@@ -24,7 +24,7 @@
  * — локальная копия сайта, `CHROMIUM_PATH` — свой браузер).
  */
 import { LESSONS } from '../src/lessons';
-import { NUMS, collectFacts, factMeaning, type Fact } from '../src/core/facts';
+import { NUMS, collectFacts, factMeaning, factQ, type Fact } from '../src/core/facts';
 import { parshaOf } from '../src/core/dailyMessage';
 import { PARSHIOT } from '../src/lessons/parshiot';
 import { displayNames } from '../src/core/names';
@@ -92,7 +92,7 @@ function post(f: Fact, loc: Loc): string {
   const word = (h: string) => `<b>${html(plain(h))}</b>${gloss(h) ? ` (${html(gloss(h))})` : ''}`;
   // the answer at once: «ויהיו («и было») = 37» or the hidden word «משה (Моше)»
   const answer =
-    f.kind === 'eq' ? [word(f.q), ...f.rest.map((p) => (NUMS.test(p) ? `<b>${html(p)}</b>` : word(p)))].join(' = ') : word(f.word);
+    f.kind === 'eq' ? [word(factQ(f)), ...f.rest.map((p) => (NUMS.test(p) ? `<b>${html(p)}</b>` : word(p)))].join(' = ') : word(f.word);
   const meaning = factMeaning(f, text);
   // where the hidden word was taken from — when the meaning doesn't say it (as on the card)
   const from = f.kind !== 'eq' && !meaning.text?.includes(f.from) ? `${t(loc, `facts.from.${f.take}`)} ${plain(f.from)}` : undefined;
