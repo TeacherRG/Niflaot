@@ -1928,6 +1928,8 @@ p.ln-hint .he{font-family:var(--f-he);font-size:18px;color:var(--ink)}
 .ln-foot.right .ln-sol-h,.ln-foot.right .ln-sol{color:var(--ok)}
 .ln-sol-h{font-weight:600}
 .btn.ln-big{color:#fff;padding:14px 18px;border-radius:14px;font-size:16px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.btn.ghost.ln-big{background:var(--surface);color:var(--ink);border:2px solid var(--gold)}
+.btn.ghost.ln-big:hover:not(:disabled){background:var(--gold-soft);color:var(--ink)}
 .ln-foot.right .btn.ln-big{background:var(--ok-deep);border-color:var(--ok-deep);color:#fff}
 .ln-foot.wrong .btn.ln-big{background:var(--bad-deep);border-color:var(--bad-deep);color:#fff}
 .ln-end{grid-row:1 / -1;display:grid;align-content:center;justify-items:center;gap:10px;width:100%;max-width:480px;margin:0 auto;padding:24px 16px;text-align:center}
