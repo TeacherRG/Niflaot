@@ -765,3 +765,22 @@ a.dreidel-ch-link:hover .dreidel-ch-go{background:#E7C66B;color:#1A1F3A}
 /* «…или просто нажмите на волчок» — under «Крутить»; on short screens the line goes (the dreidel still spins on a tap) */
 .dreidel-tap{margin:4px 0 0;font-size:13px;text-align:center}
 @media (max-height:720px){.dreidel-tap{display:none}}
+
+/* «Организовать игру онлайн» on the first screen — one row above the game on one phone */
+.dreidel-online{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 12px;margin:0 0 14px;padding:12px 14px;border:1.5px solid color-mix(in srgb,var(--tchelet) 45%,var(--line));border-radius:16px;background:color-mix(in srgb,var(--tchelet) 7%,var(--surface))}
+.dreidel-online-icon{font-size:26px;line-height:1}
+.dreidel-online-text{display:grid;gap:2px;min-width:0}
+.dreidel-online-text b{font-size:16px;color:var(--tchelet-deep)}
+.dreidel-online-text span{font-size:13.5px;color:var(--ink-2)}
+.dreidel-online-btns{grid-column:1/-1;display:flex;gap:8px}
+.dreidel-online-btns .btn{min-height:44px;padding-inline:12px;flex:1 1 0;min-width:0}
+.dreidel-online-btns .dreidel-primary{flex:1.5 1 0}
+.dreidel-online .dreidel-error{grid-column:1/-1;margin:4px 0 0}
+@media (min-width:720px){
+  .dreidel-online{grid-template-columns:auto 1fr auto}
+  .dreidel-online-btns{grid-column:auto}
+  .dreidel-online-btns .btn,.dreidel-online-btns .dreidel-primary{flex:none}
+}
+/* on a short phone the long line goes — the title and the buttons are enough */
+@media (max-height:760px),(max-width:640px){ .dreidel-online-text span{display:none} .dreidel-online{padding:9px 12px;margin-bottom:10px} }
+.dreidel-play .dreidel-ways{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 18px;margin-top:14px}

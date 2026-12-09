@@ -56,6 +56,8 @@ export function DreidelPage({ code, host }: { code?: string; host?: boolean }) {
       <main className="dreidel-page">
         {code === 'solo' || code === 'local' ? (
           <DreidelOffline key={code} kind={code === 'solo' ? 'bots' : 'local'} />
+        ) : !code ? (
+          <DreidelOffline key="home" kind="local" home />
         ) : !dreidelAvailable() ? (
           <>
             <DreidelHead title={t('dr.title')} art />
@@ -69,8 +71,6 @@ export function DreidelPage({ code, host }: { code?: string; host?: boolean }) {
               </section>
             </div>
           </>
-        ) : !code ? (
-          <DreidelHome />
         ) : !valid ? (
           <><DreidelHead title={t('dr.title')} /><p className="dreidel-muted">{t('dr.badCode')}</p></>
         ) : host ? (
@@ -121,51 +121,65 @@ const focusName = (scope = '') => () => {
   input?.focus();
 };
 
-function DreidelHome() {
+/**
+ * «Играть онлайн» on the first screen (`#/dreidel` opens straight into a game on one phone — users asked for it, 09.12.2026):
+ * one row — «Организовать игру онлайн» (creates a room, the page of the host) and «У меня есть код» (a window with the code).
+ * Without the server the row is not shown.
+ */
+function OnlineBar() {
   const { t } = useI18n();
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState('');
+  const [joining, setJoining] = useState(false);
   const join = code.toUpperCase().replace(/[^A-Z0-9]/g, '');
   const [hint, hintNode] = useHint();
-  const [rules, setRules] = useState(false);
+  if (!dreidelAvailable()) return null;
   const create = async () => {
     setBusy(true); setNote('');
     try { const room = await createDreidelRoom(defaultSettings().pe); location.hash = '#/dreidel/host/' + room; }
     catch (e) {
-      // the server is busy (the day's rooms are over) or out of reach — the game goes on without it
+      // the server is busy (the day's rooms are over) or out of reach — the game on this phone goes on
       const busy = e instanceof Error && /\b(503|429)\b/.test(e.message);
       setNote(t(busy ? 'dr.busy' : 'dr.createFail'));
     }
     finally { setBusy(false); }
   };
   return (
-    <>
-      <DreidelHead title={t('dr.heroH')} art />
-      <div className="dreidel-body dreidel-home">
-        <section className="dreidel-panel dreidel-start">
-          <button className="btn dreidel-primary" disabled={busy} onClick={create}>{busy ? t('dr.creating') : t('dr.create')}</button>
-          <div className="dreidel-or">{t('dr.or')}</div>
-          <form className="dreidel-join" onSubmit={(e) => {
-            e.preventDefault();
-            if (validCode(join)) location.hash = '#/dreidel/' + join;
-            else hint({ title: t('dr.h.codeT'), body: t(join ? 'dr.h.code' : 'dr.h.codeEmpty'), then: () => document.querySelector<HTMLInputElement>('.dreidel-join input')?.focus() });
-          }}>
-            <label>{t('dr.codeLabel')}<input value={code} onChange={(e) => setCode(e.target.value)} maxLength={5} autoCapitalize="characters" autoComplete="off" placeholder="ABC23" /></label>
-            <button className="btn">{t('dr.enter')}</button>
-          </form>
-          {note && <p className="dreidel-error" role="status">{note}</p>}
-          {note && <OfflineWays />}
-          {hintNode}
-        </section>
-        <div className="dreidel-ways">
-          <a className="btn" href="#/dreidel/solo" title={t('dr.soloP')}><IconScreen />{t('dr.solo')}</a>
-          <a className="btn" href="#/dreidel/local" title={t('dr.localP')}><IconPhone />{t('dr.local')}</a>
-        </div>
-        <button type="button" className="dreidel-copy dreidel-howto" onClick={() => setRules(true)}>{t('dr.rulesH')}</button>
+    <section className="dreidel-online" aria-label={t('dr.online')}>
+      <span className="dreidel-online-icon" aria-hidden="true">🌐</span>
+      <div className="dreidel-online-text">
+        <b>{t('dr.onlineT')}</b>
+        <span>{t('dr.onlineP')}</span>
       </div>
-      {/* the long texts — in a window, so the home page stays one screen */}
-      <Sheet open={rules} onClose={() => setRules(false)} title={t('dr.rulesH')} closeLabel={t('menu.close')}>
+      <div className="dreidel-online-btns">
+        <button className="btn dreidel-primary" disabled={busy} onClick={create}>{busy ? t('dr.creating') : t('dr.online')}</button>
+        <button className="btn" onClick={() => setJoining(true)}>{t('dr.haveCode')}</button>
+      </div>
+      {note && <p className="dreidel-error" role="status">{note}</p>}
+      <Sheet open={joining} onClose={() => setJoining(false)} title={t('dr.haveCode')} closeLabel={t('menu.close')}>
+        <form className="dreidel-join dreidel-hint" onSubmit={(e) => {
+          e.preventDefault();
+          if (validCode(join)) location.hash = '#/dreidel/' + join;
+          else hint({ title: t('dr.h.codeT'), body: t(join ? 'dr.h.code' : 'dr.h.codeEmpty'), then: () => document.querySelector<HTMLInputElement>('.dreidel-join input')?.focus() });
+        }}>
+          <label>{t('dr.codeLabel')}<input data-autofocus value={code} onChange={(e) => setCode(e.target.value)} maxLength={5} autoCapitalize="characters" autoComplete="off" placeholder="ABC23" /></label>
+          <button className="btn dreidel-primary">{t('dr.enter')}</button>
+        </form>
+      </Sheet>
+      {hintNode}
+    </section>
+  );
+}
+
+/** «Как играть» — the rules in a window (the first screen stays the game). */
+function RulesLink() {
+  const { t } = useI18n();
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button type="button" className="dreidel-copy dreidel-howto" onClick={() => setOpen(true)}>{t('dr.rulesH')}</button>
+      <Sheet open={open} onClose={() => setOpen(false)} title={t('dr.rulesH')} closeLabel={t('menu.close')}>
         <div className="dreidel-hint dreidel-rules">
           <p>{t('dr.heroP')}</p>
           <ul className="dreidel-letters">
@@ -175,10 +189,21 @@ function DreidelHome() {
           <p className="dreidel-muted">{t('dr.lettersNote')}</p>
           <p className="dreidel-muted"><b>{t('dr.soloH')}.</b> {t('dr.soloP')}</p>
           <p className="dreidel-muted"><b>{t('dr.localH')}.</b> {t('dr.localP')}</p>
-          <div className="dreidel-hint-btns"><button className="btn dreidel-primary" data-autofocus onClick={() => setRules(false)}>{t('dr.h.ok')}</button></div>
+          <div className="dreidel-hint-btns"><button className="btn dreidel-primary" data-autofocus onClick={() => setOpen(false)}>{t('dr.h.ok')}</button></div>
         </div>
       </Sheet>
     </>
+  );
+}
+
+/** Below the game on the first screen: against the computer and the rules. */
+function HomeLinks() {
+  const { t } = useI18n();
+  return (
+    <div className="dreidel-ways">
+      <a className="btn" href="#/dreidel/solo" title={t('dr.soloP')}><IconScreen />{t('dr.solo')}</a>
+      <RulesLink />
+    </div>
   );
 }
 
@@ -407,9 +432,6 @@ function CoinNote({ text }: { text?: string }) {
 
 const IconScreen = () => (
   <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8M12 16v4" /></svg>
-);
-const IconPhone = () => (
-  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5" /><path d="M11 18.5h2" /></svg>
 );
 
 /** «ХАНУКА!»: a second-by-second countdown to the evening of the next night (by the reader's city); in the evening — the night and its candles. */
@@ -1000,36 +1022,46 @@ const LOCAL_MAX = 8;
 /**
  * A game on this device, virtual coins only (no wallet, no server — it works offline too):
  * `bots` — you and 1–3 computer players; `local` — 2–8 people pass the phone round (Pass & Play), each taps «Крутить» on their turn.
+ * `home` — the first screen `#/dreidel`: the game on one phone starts at once (the names of last time, or «Игрок 1», «Игрок 2»),
+ * with «Организовать игру онлайн» above it (`OnlineBar`).
  */
-function DreidelOffline({ kind }: { kind: 'bots' | 'local' }) {
+function DreidelOffline({ kind, home }: { kind: 'bots' | 'local'; home?: boolean }) {
   const { t } = useI18n();
   const { me: account } = useAccount();
   const saved = useMemo(() => readJSON<LocalSaved>(LOCAL_KEY, {}), []);
   const [bots, setBots] = useState(1);
   const [names, setNames] = useState<string[]>(() => (saved.names?.length ?? 0) >= 2 ? saved.names!.slice(0, LOCAL_MAX) : ['', '']);
   const [rules, setRules] = useState<DreidelSettings>(() => cleanSettings(saved.rules, defaultSettings()));
-  const [room, setRoom] = useState<DreidelRoomState | null>(null);
   const [busy, setBusy] = useState(false);
   const [hint, hintNode] = useHint();
   const fallback = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const myName = account?.user.nick || t('dr.you');
   const local = kind === 'local';
-  const playerNames = () => names.map((n, i) => n.trim() || t('dr.playerN', { n: i + 1 }));
-  const play = () => {
+  function newRoom(names_ = names): DreidelRoomState {
+    const playerNames = () => names_.map((n, i) => n.trim() || t('dr.playerN', { n: i + 1 }));
     const next: DreidelRoomState = { phase: 'lobby', turn: 0, pot: 0, spinId: 0, players: [], ...rules };
     if (local) {
       const list = playerNames();
       // two players may not share a name: the board tells them apart by it
       list.forEach((n, i) => next.players.push({ pid: 'p' + i, name: list.indexOf(n) === i ? n : `${n} (${i + 1})`, coins: 0 }));
-      writeJSON(LOCAL_KEY, { names: names.map((n) => n.trim()), rules });
+      writeJSON(LOCAL_KEY, { names: names_.map((n) => n.trim()), rules });
     } else {
       next.players.push({ pid: 'me', name: myName, coins: 0 });
       for (let i = 1; i <= bots; i++) next.players.push({ pid: 'bot' + i, name: bots === 1 ? t('dr.bot') : t('dr.botN', { n: i }), coins: 0 });
       writeJSON(LOCAL_KEY, { ...saved, rules });
     }
     startGame(next);
-    setBusy(false);
-    setRoom(next);
+    return next;
+  }
+  const [room, setRoom] = useState<DreidelRoomState | null>(() => (home ? newRoom() : null));
+  const play = () => { setBusy(false); setRoom(newRoom()); };
+  /** «＋ Добавить игрока» during a game on one phone: a new game with one more player (at the very start — at once, later — after asking). */
+  const addPlayer = () => {
+    if (names.length >= LOCAL_MAX) { hint({ title: t('dr.h.fullT'), body: t('dr.localMax', { n: LOCAL_MAX }) }); return; }
+    const more = [...names, ''];
+    const go = () => { setNames(more); setBusy(false); setRoom(newRoom(more)); };
+    if (!room || room.spinId === 0 || room.phase === 'final') go();
+    else hint({ title: t('dr.addT'), body: t('dr.addP', { n: more.length }), action: { label: t('dr.addGo'), onClick: go } });
   };
   const spin = (pid: string) => {
     setRoom((r) => {
@@ -1054,6 +1086,7 @@ function DreidelOffline({ kind }: { kind: 'bots' | 'local' }) {
     return (
       <>
       <DreidelHead title={t(local ? 'dr.localH' : 'dr.soloH')} />
+      {home && <OnlineBar />}
       <div className="dreidel-setup">
         <section className="dreidel-panel">
           {local ? (
@@ -1091,7 +1124,7 @@ function DreidelOffline({ kind }: { kind: 'bots' | 'local' }) {
           <button className="btn dreidel-primary" onClick={play}>{t('dr.soloStart')}</button>
         </section>
         {hintNode}
-        <a className="dreidel-copy" href="#/dreidel">{t('dr.withFriends')}</a>
+        {home ? <HomeLinks /> : <a className="dreidel-copy" href="#/dreidel">{t('dr.withFriends')}</a>}
       </div>
       <CoinNote text={t('dr.soloCoins')} />
       </>
@@ -1117,12 +1150,16 @@ function DreidelOffline({ kind }: { kind: 'bots' | 'local' }) {
   return (
     <>
     <DreidelHead title={t(local ? 'dr.localH' : 'dr.soloH')} />
+    {home && <OnlineBar />}
     <div className="dreidel-room dreidel-play">
       <GameBoard view={view} me offline={kind} onSpin={() => current && spin(current.pid)} onSettled={settled} />
       <div className="dreidel-host-actions">
         {room.phase === 'final' && <button className="btn dreidel-primary" onClick={play}>{t('dr.again')}</button>}
+        {local && <button className="btn" onClick={addPlayer}>{t('dr.addPlayer')}</button>}
         <button className="btn" onClick={() => setRoom(null)}>{t('dr.newGame')}</button>
       </div>
+      {home && <HomeLinks />}
+      {hintNode}
     </div>
     <CoinNote text={t('dr.soloCoins')} />
     </>
