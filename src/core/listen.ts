@@ -33,8 +33,9 @@ export function loadNarration(lang: string, slug: string): Promise<Narration | n
  * records the Russian ones anew — assistant/src/tts.ts, `VERSION_OF`); who heard such a part gets the new recording, not the kept one.
  * 4 (07.12.2026): the first listener of a fresh part got it softened once less than everyone after (clicks); the browser
  * kept that file — now it takes the one from storage.
+ * 5 (09.12.2026): every part is recorded anew — our softening had carved silence into the words (assistant/src/tts.ts, VERSION 9).
  */
-const SOUND = 4;
+const SOUND = 5;
 export const partUrl = (lang: string, slug: string, h: string) => `${ASSISTANT_URL.replace(/\/$/, '')}/tts/${lang}/${slug}/${h}.wav?c=${SOUND}`;
 
 /** why a part did not come: `quota` — Gemini's daily limit (at = when it resets), `busy` — a minute's wait was not enough */
