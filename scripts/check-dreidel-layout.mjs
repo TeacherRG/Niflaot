@@ -52,7 +52,7 @@ for (const [w, h, n] of CASES) {
   const bots = [];
   try {
     await page.goto(ORIGIN + '/#/dreidel');
-    await page.getByRole('button', { name: 'Создать комнату' }).click({ timeout: 20000 });
+    await page.getByRole('button', { name: 'Организовать игру онлайн' }).click({ timeout: 20000 });
     await page.waitForURL(/dreidel\/host\//, { timeout: 20000 });
     const code = page.url().match(/host\/([A-Z0-9]{5})/)[1];
     const seat = page.locator('.dreidel-seat input');
