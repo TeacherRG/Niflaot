@@ -5452,3 +5452,16 @@ button.wl-tile:hover{border-color:var(--tchelet,#2B4F95)}
 html:has(.wd-keys) .admin-fab{display:none}
 .wd-howto .pt-rules li{display:flex;align-items:center;gap:6px}
 .wd-howto .pt-rules .wd-cell{width:30px;height:30px;font-size:18px;flex:none}
+
+/* «Цепочка»: звенья соединены линией — номер к номеру (владелец, 09.12.2026: «усилить ощущение цепочки, тонкое соединение»); годы — цветом */
+.ch-chain{gap:8px}
+.ch-link{position:relative}
+.ch-link::before,.ch-link::after{content:'';position:absolute;inset-inline-start:25px;width:2px;background:var(--gold);opacity:.55}
+.ch-link::before{top:-9px;height:calc(50% + 9px)}
+.ch-link::after{top:50%;bottom:-1px}
+.ch-link:first-child::before,.ch-link:last-child::after{display:none}
+.ch-num{position:relative;z-index:1;background:var(--surface);border:2px solid var(--gold);box-sizing:border-box}
+.ch-link.put .ch-num{border-color:var(--ok,#2e7d4f);background:var(--ok,#2e7d4f);color:#fff}
+.ch-link.cur .ch-num{background:var(--tchelet,#2B4F95);border-color:var(--tchelet,#2B4F95);color:#fff}
+.ch-year{display:inline-block;direction:ltr;unicode-bidi:isolate;margin-inline-start:6px;padding:0 6px;border-radius:6px;background:var(--gold-soft);color:var(--gold-deep,#8a6420);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ch-year+.ch-year{background:none;padding:0;margin-inline-start:4px;color:var(--muted);font-weight:500}

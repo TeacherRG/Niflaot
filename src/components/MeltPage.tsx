@@ -389,7 +389,7 @@ function Game({ text, index, store, setStore }: { text: MeltText; index: number;
   const unit = unitId(text.id, index);
   const state = store.u[unit];
   const words = useMemo(() => splitWords(text.units[index].he), [text, index]);
-  const [view, setViewState] = useState(() => loadView(heLevel === 'none'));
+  const [view, setViewState] = useState(() => loadView());
   const setView = (v: Partial<MeltView>) =>
     setViewState((x) => {
       const n = { ...x, ...v };
