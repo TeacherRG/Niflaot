@@ -7,6 +7,8 @@ import { authToken } from './account';
  * AI assistant client. The Claude API key lives in a separate Cloudflare Worker (`assistant/`);
  * the site only knows its URL. Without VITE_ASSISTANT_URL the assistant is hidden.
  */
+/** the ✦ button and the «ИИ-учитель» tab — hidden for now (owner, 09.12.2026: «убери временно кнопку ИИ-помощник»); `true` — back */
+export const AI_SHOWN = false;
 export const ASSISTANT_URL: string = import.meta.env.VITE_ASSISTANT_URL ?? '';
 
 export type ChatTurn = { role: 'user' | 'assistant'; content: string };

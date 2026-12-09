@@ -16,7 +16,7 @@ import { OPS, type Op } from './core/mentalMath';
 import { Panels } from './components/Panels';
 import { TermPopover } from './components/TermPopover';
 import { Assistant } from './components/Assistant';
-import { setPageState } from './core/assistant';
+import { AI_SHOWN, setPageState } from './core/assistant';
 import { loadConfig, onPulled, useAccount } from './core/account';
 import { inTrial, isOpenRoute } from './core/gate';
 import { installFootnoteNavigation } from './sources/footnotes';
@@ -409,7 +409,7 @@ function Site() {
       {/* «Тайна Коэлета» has its own guide (the Keeper) and buttons at the bottom of the game */}
       {/* the game pages: the floating buttons covered the players' coins (owner, 06.12.2026) */}
       {/* on a phone the ✦ lives in the bottom bar (owner, 07.12.2026: «убери кнопку ИИ с экрана, поставь в нижнее меню»); the chat itself is here */}
-      {slug !== 'koelet' && !gated && <Assistant fab={slug !== 'dreidel'} />}
+      {slug !== 'koelet' && !gated && <Assistant fab={AI_SHOWN && slug !== 'dreidel'} />}
       {slug !== 'koelet' && slug !== 'dreidel' && <DonateFab label={t('footer.donate')} />}
       <CoinToast />
       <AlarmRinger />

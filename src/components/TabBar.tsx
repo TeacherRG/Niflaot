@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useState, type ReactNode } from 'react';
-import { ASSISTANT_URL } from '../core/assistant';
+import { AI_SHOWN, ASSISTANT_URL } from '../core/assistant';
 import { useI18n } from '../i18n';
 import { useMode } from '../core/mode';
 import { LEARN_ROUTE, useLearnLang } from '../core/learnLang';
@@ -41,14 +41,17 @@ export function TabBar({ slug, view, ai = true }: { slug: string; view?: string;
   const tabs: Tab[] = adults
     ? [
         { href: '#/neviim', label: t('tab.tanakh'), icon: <Icon name="book" />, here: slug === 'neviim' || slug === 'ketuvim' },
+        // the AI teacher is hidden for now (`AI_SHOWN`) — «Хасидут» is back in its place
+        ...(AI_SHOWN ? [] : [{ href: '#/hemshech', label: t('hs.menuLbl'), icon: <Icon name="spark" />, here: slug === 'hemshech' }]),
         { href: learnHref, label: learnLabel ?? t('tab.lashon'), icon: he('אב'), here: langHere },
       ]
     : [
         { href: '#/', label: t('menu.home'), icon: <Icon name="home" />, here: !slug },
         { href: learnHref, label: learnLabel ?? t('tab.words'), icon: he('אב'), here: langHere || slug === 'torah-words' },
+        ...(AI_SHOWN ? [] : [{ href: '#/facts', label: t('tab.facts'), icon: <Icon name="hash" />, here: slug === 'facts' || slug === 'daily' }]),
         { href: '#/academy', label: t('academy.title'), icon: <Icon name="award" />, here: slug === 'academy' },
       ];
-  const aiTab = ai ? (
+  const aiTab = ai && AI_SHOWN ? (
     <button type="button" className="tab tab-ai" aria-haspopup="dialog" aria-expanded={panel === 'assistant'} aria-label={t(ASSISTANT_URL ? 'ai.title' : 'helper.title')} onClick={() => open('assistant')}>
       <span className="tab-ic">
         <Icon name="spark" />
