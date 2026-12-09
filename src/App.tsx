@@ -1,5 +1,6 @@
 import { isPrayer } from './core/siddur';
 import { Suspense, lazy, useEffect, useMemo, useState, type ComponentType } from 'react';
+import { READING_TEXTS } from './core/readingTexts';
 import { PARSHIOT, cardsOnly, findLesson, type ParshaId } from './lessons';
 import { TURIM_DAYS, hasDaily, seriesOf, turimDayFor, type DailySeries } from './core/turimDaily';
 import { localToday } from './core/tanakh';
@@ -295,8 +296,8 @@ function Site() {
             <VersePage id={view} />
           ) : slug === 'lashon' ? (
             <LashonPage />
-          ) : slug === 'reading' && view === 'ramban' ? (
-            <ReadingPage key={route} chapter="ramban" />
+          ) : slug === 'reading' && !variant && READING_TEXTS.some((x) => x.id === view) ? (
+            <ReadingPage key={route} chapter={view} />
           ) : slug === 'reading' && view === 'chumash' ? (
             <ChumashPage key={route} parsha={variant || undefined} day={route.split('/')[3] || undefined} />
           ) : slug === 'reading' && view === 'shnayim' ? (

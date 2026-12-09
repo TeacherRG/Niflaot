@@ -404,6 +404,36 @@ for (const lang of ['ru', 'en', 'de', 'uk']) {
   });
 }
 
+// 13 принципов, Шаар ґа-битахон, Десять заповедей (09.12.2026) — как «Письмо Рамбана»: огласовки, транслит, пословно на 4 языках
+let textsGloss = 0;
+{
+  const { READING_TEXTS } = await import('../src/core/readingTexts');
+  for (const x of READING_TEXTS) {
+    if (x.id === 'ramban') continue;
+    const d = JSON.parse(readFileSync(`public/reading/${x.file}.json`, 'utf8')) as { verses: string[]; gloss: Record<string, string[][]>; titleHe: string; source: string; sourceTitle: string };
+    if (!d.verses?.length || !d.titleHe || !d.source || !d.sourceTitle) errors.push(`${x.id}: нет текста, названия или источника`);
+    d.verses.forEach((v, i) => {
+      for (const w of v.split(/\s+/)) {
+        if (!/[\u05D0-\u05EA]/.test(w) || /["'\u05F3\u05F4]/.test(w)) continue;
+        if (!/[\u05B0-\u05BC\u05C1\u05C2\u05C7]/.test(w)) errors.push(`${x.id} ${i + 1}: слово без огласовок — ${w}`);
+        for (const lang of TR_LANGS) {
+          const tr = translitToken(w, lang);
+          if (!tr || /[\u0590-\u05FF]/.test(tr)) errors.push(`${x.id} ${i + 1}: транслит ${lang} слова ${w} — «${tr}»`);
+        }
+      }
+      for (const lang of ['ru', 'en', 'de', 'uk']) {
+        const g = d.gloss?.[lang]?.[i] ?? [];
+        if (g.length !== tehChunks(v).length) errors.push(`${x.id} ${lang} ${i + 1}: пословно — ${g.length} слов, в абзаце ${tehChunks(v).length}`);
+        if (!g.some(Boolean)) errors.push(`${x.id} ${lang} ${i + 1}: пустой пословный перевод`);
+        for (const y of g) {
+          textsGloss++;
+          if (/\bGott\b|\bGod\b|\bLord\b|\bБог|Господ|Götter|сатан|Satan/.test(y)) errors.push(`${x.id} ${lang} ${i + 1}: «${y}» — Имена и стиль`);
+        }
+      }
+    });
+  }
+}
+
 // «Чтение Торы» (07.12.2026): у каждого чтения двух лет (Израиль и диаспора) — текст каждой алии из `public/reading/torah/text`
 {
   const { readingsOn, versesOf, summary, TORAH_BOOKS } = await import('../src/core/torahReading');
@@ -540,4 +570,4 @@ if (errors.length) {
   console.error(errors.slice(0, 20).join('\n'));
   process.exit(1);
 }
-console.log(`✓ Святое чтение: Теґилим — ${CHAPTERS} глав, ${total} слов, кери, Имена; Аазину — ${haazinu.v.length} стихов; шнаим микра — ${SHNAYIM.length} гл., ${shnVerses} стихов; транслит — ${trWords} слов; разметка по паузам — ${timed} записей; маячки «Мысль к стиху» — ${beacons}; сидур — ${siddurSections.join(', ')} разделов, ${siddurWords} слов, пословный перевод — ${glossed} слов; Теґилим по-немецки — ${tehGlossed} слов; письмо Рамбана пословно — ${rambanGloss} слов`);
+console.log(`✓ Святое чтение: Теґилим — ${CHAPTERS} глав, ${total} слов, кери, Имена; Аазину — ${haazinu.v.length} стихов; шнаим микра — ${SHNAYIM.length} гл., ${shnVerses} стихов; транслит — ${trWords} слов; разметка по паузам — ${timed} записей; маячки «Мысль к стиху» — ${beacons}; сидур — ${siddurSections.join(', ')} разделов, ${siddurWords} слов, пословный перевод — ${glossed} слов; Теґилим по-немецки — ${tehGlossed} слов; письмо Рамбана пословно — ${rambanGloss} слов; 13 принципов, Шаар ґа-битахон, Десять заповедей — ${textsGloss} слов`);

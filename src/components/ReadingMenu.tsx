@@ -4,7 +4,8 @@
  * разделы (открытая молитва раскрыта, другие — по ▸), письмо Рамбана, «Шнаим микра» (только у администратора). Вместе с «⚙ Настройками чтения» —
  * сразу под верхней панелью, над заголовком страницы.
  */
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
+import { READING_TEXTS } from '../core/readingTexts';
 import { isAdmin } from '../admin/github';
 import { PRAYERS, type Prayer } from '../core/siddur';
 import { useI18n } from '../i18n';
@@ -111,6 +112,7 @@ export function ReadingMenu({
       {on && <Icon name="check" size={16} />}
     </button>
   );
+  const textHere = READING_TEXTS.find((x) => hash === `#/reading/${x.id}`);
   const tehillimHere = /^#\/reading(\/(\d+|day\/\d+|week(\/\d+)?|mine))?$/.test(hash);
 
   return (
@@ -125,7 +127,7 @@ export function ReadingMenu({
             </span>
           )}
           <span className="rd-nav-word">{t('reading.siddurContents')}</span>
-          <small>{` · ${now ? nameOf(now) : prayer ? t(PRAYER_KEY[prayer]) : hash.startsWith('#/reading/shnayim') ? t('reading.menuShnayim') : hash.startsWith('#/reading/chumash') ? t('chm.title') : hash === '#/reading/haazinu' ? t('reading.menuHaazinu') : t('reading.book')}`}</small>
+          <small>{` · ${now ? nameOf(now) : prayer ? t(PRAYER_KEY[prayer]) : hash.startsWith('#/reading/shnayim') ? t('reading.menuShnayim') : hash.startsWith('#/reading/chumash') ? t('chm.title') : hash === '#/reading/haazinu' ? t('reading.menuHaazinu') : textHere ? t(textHere.title) : t('reading.book')}`}</small>
         </span>
         <Icon name="chevron" size={14} />
       </button>
@@ -191,9 +193,9 @@ export function ReadingMenu({
             {link(hash.startsWith('#/reading/chumash'), `📜 ${t('chm.menu')}`, () => to('#/reading/chumash'), t('chm.menuSub'))}
           </div>
           <div className="tk-view-sep" />
-          <div role="group" aria-label={t('reading.rambanLetter')}>
-            <div className={`tk-view-head rd-nav-group${hash === '#/reading/ramban' ? ' shacharit-menu-now' : ''}`}>✉️ {t('reading.rambanLetter')}</div>
-            {link(hash === '#/reading/ramban', t('reading.rambanLetter'), () => to('#/reading/ramban'))}
+          <div role="group" aria-label={t('reading.texts')}>
+            <div className={`tk-view-head rd-nav-group${READING_TEXTS.some((x) => hash === `#/reading/${x.id}`) ? ' shacharit-menu-now' : ''}`}>📜 {t('reading.texts')}</div>
+            {READING_TEXTS.map((x) => <Fragment key={x.id}>{link(hash === `#/reading/${x.id}`, t(x.title), () => to(`#/reading/${x.id}`))}</Fragment>)}
           </div>
           {isAdmin() && (
             <>

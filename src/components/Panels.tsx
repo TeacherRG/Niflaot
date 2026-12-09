@@ -1,5 +1,6 @@
 import { useGame } from '../core/coins';
-import { Suspense, lazy, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { Fragment, Suspense, lazy, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { READING_TEXTS } from '../core/readingTexts';
 import { Html, useI18n } from '../i18n';
 import { LESSON_GROUPS, findLesson, weekParsha, type Lesson } from '../lessons';
 import { teacherOf } from '../lessons/teachers';
@@ -362,7 +363,7 @@ export function Panels() {
               </details>
               {link('#/reading', num('ת', true), t('reading.menuItem'))}
               {link('#/reading/haazinu', num('ש', true), t('reading.menuHaazinu'))}
-              {link('#/reading/ramban', num('ר', true), t('reading.rambanLetter'))}
+              {READING_TEXTS.map((x) => <Fragment key={x.id}>{link(`#/reading/${x.id}`, num(x.mark, true), t(x.title))}</Fragment>)}
               {/* «Шнаим микра» и «Святая музыка» — пока только у администратора (владелец, 01.11.2026) */}
               {admin && link('#/reading/shnayim', num('ת״א', true), t('reading.menuShnayim'), t('reading.menuShnayimSub'))}
             </>
