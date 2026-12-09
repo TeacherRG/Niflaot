@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
 import { Colophon } from './Colophon';
@@ -584,11 +584,16 @@ function TrText({ s }: { s: string }) {
   return (
     <>
       {text}
-      {years.map((y, i) => (
-        <span key={i} className="ch-year">
-          {y}
-        </span>
-      ))}
+      {years.map((y, i) => {
+        // «69 н. э. (по другому счёту — 70)» — the remark after the year, small and allowed to wrap
+        const [year, note] = y.split(/ (?=\()/);
+        return (
+          <Fragment key={i}>
+            <span className="ch-year">{year}</span>
+            {note && <small className="ch-year-note">{note}</small>}
+          </Fragment>
+        );
+      })}
     </>
   );
 }

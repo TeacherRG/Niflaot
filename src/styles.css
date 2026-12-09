@@ -5492,4 +5492,5 @@ html:has(.wd-keys) .admin-fab{display:none}
 .ch-link.put .ch-num{border-color:var(--ok,#2e7d4f);background:var(--ok,#2e7d4f);color:#fff}
 .ch-link.cur .ch-num{background:var(--tchelet,#2B4F95);border-color:var(--tchelet,#2B4F95);color:#fff}
 .ch-year{display:inline-block;direction:ltr;unicode-bidi:isolate;margin-inline-start:6px;padding:0 6px;border-radius:6px;background:var(--gold-soft);color:var(--gold-deep,#8a6420);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ch-year-note{display:inline-block;margin-inline-start:6px;color:var(--muted);font-size:.85em}
 .ch-year+.ch-year{background:none;padding:0;margin-inline-start:4px;color:var(--muted);font-weight:500}
