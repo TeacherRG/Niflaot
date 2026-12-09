@@ -1660,6 +1660,7 @@ const en: Messages = {
   'ch.all': "All chains",
   'ch.g.tanakh': "Torah and Tanakh",
   'ch.g.people': "People of Tanakh",
+  'ch.g.books': "Books",
   'ch.g.more': "Prayer and more",
   'ch.links': "links: {n}",
   'ch.got': "learned: {n}",

@@ -18,8 +18,8 @@ export interface ChainList {
   note?: Tri;
   parts: ChainPart[];
 }
-export type ChainGroup = 'tanakh' | 'people' | 'more';
-export const CHAIN_GROUPS: ChainGroup[] = ['tanakh', 'people', 'more'];
+export type ChainGroup = 'tanakh' | 'people' | 'books' | 'more';
+export const CHAIN_GROUPS: ChainGroup[] = ['tanakh', 'people', 'books', 'more'];
 export const CHAIN_LISTS: ChainList[] = [
   {
     id: 'parshiot',
@@ -420,6 +420,170 @@ export const CHAIN_LISTS: ChainList[] = [
           ['חֻרְבַּן בַּיִת שֵׁנִי', 'Разрушен Второй Храм · 3830 · 70 н. э.', 'The Second Temple is destroyed · 3830 · 70 CE', 'Der Zweite Tempel wird zerstört · 3830 · 70 n. d. Z.'],
           ['חֲתִימַת הַמִּשְׁנָה', 'Записана Мишна · ≈ 3948 · ≈ 188 н. э.', 'The Mishnah is written down · ≈ 3948 · ≈ 188 CE', 'Die Mischna wird niedergeschrieben · ≈ 3948 · ≈ 188 n. d. Z.'],
           ['חֲתִימַת הַתַּלְמוּד', 'Завершён Талмуд · ≈ 4235 · ≈ 475 н. э.', 'The Talmud is completed · ≈ 4235 · ≈ 475 CE', 'Der Talmud wird abgeschlossen · ≈ 4235 · ≈ 475 n. d. Z.'],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'library',
+    g: 'books',
+    title: {
+      ru: 'Еврейская библиотека: 40 книг',
+      en: 'The Jewish library: 40 books',
+      de: 'Die jüdische Bibliothek: 40 Bücher',
+    },
+    he: 'הַסִּפְרִיָּה הַיְּהוּדִית',
+    note: {
+      ru: 'по полкам курса «Еврейская библиотека», на полке — по времени; у книги — автор',
+      en: 'by the shelves of the course «The Jewish library», on a shelf — by time; with each book — its author',
+      de: 'nach den Regalen des Kurses «Die jüdische Bibliothek», im Regal — nach der Zeit; bei jedem Buch — der Autor',
+    },
+    parts: [
+      {
+        t: { ru: 'Танах и Талмуд', en: 'Tanakh and Talmud', de: 'Tanach und Talmud' },
+        items: [
+          ['תּוֹרָה', 'Тора — Моше-рабейну', 'The Torah — Moshe Rabbeinu', 'Die Tora — Mosche Rabbeinu'],
+          ['נְבִיאִים', 'Невиим — пророки', "Nevi'im — the prophets", 'Newiim — die Propheten'],
+          ['כְּתוּבִים', 'Ктувим — царь Давид, Шломо и мудрецы', 'Ketuvim — King David, Shlomo and the sages', 'Ketuwim — König David, Schlomo und die Weisen'],
+          ['מִשְׁנָה', 'Мишна — рабби Йеґуда ґа-Наси', 'The Mishnah — Rabbi Yehudah HaNasi', 'Die Mischna — Rabbi Jehuda Hanassi'],
+          ['מְכִילְתָּא', 'Мехильта — школа рабби Ишмаэля', 'Mechilta — the school of Rabbi Yishmael', 'Mechilta — die Schule Rabbi Jischmaels'],
+          ['תַּלְמוּד בַּבְלִי', 'Талмуд Вавилонский — Рав Аши и Равина', 'The Babylonian Talmud — Rav Ashi and Ravina', 'Der Babylonische Talmud — Raw Aschi und Rawina'],
+          ['תַּלְמוּד יְרוּשַׁלְמִי', 'Талмуд Иерусалимский — мудрецы Земли Израиля', 'The Jerusalem Talmud — the sages of the Land of Israel', 'Der Jerusalemer Talmud — die Weisen des Landes Israel'],
+          ['מִדְרָשׁ רַבָּה', 'Мидраш Раба — мудрецы разных поколений', 'Midrash Rabbah — sages of many generations', 'Midrasch Rabba — Weise vieler Generationen'],
+        ],
+      },
+      {
+        t: { ru: 'Ришоним', en: 'Rishonim', de: 'Rischonim' },
+        items: [
+          ['פֵּרוּשׁ רַשִׁ״י עַל הַתּוֹרָה', 'Комментарий на Тору — Раши', 'Commentary on the Torah — Rashi', 'Kommentar zur Tora — Raschi'],
+          ['תּוֹסָפוֹת', 'Тосафот — Баалей ґа-тосафот', 'Tosafot — the Baalei HaTosafot', 'Tossafot — die Baalej Hatossafot'],
+          ['סֵפֶר הַכּוּזָרִי', 'Кузари — рабби Йеґуда ґа-Леви', 'The Kuzari — Rabbi Yehudah HaLevi', 'Der Kusari — Rabbi Jehuda Halevi'],
+          ['מִשְׁנֵה תּוֹרָה', 'Мишне Тора — Рамбам', 'Mishneh Torah — Rambam', 'Mischne Tora — Rambam'],
+          ['מוֹרֵה נְבוּכִים', 'Путеводитель растерянных — Рамбам', 'Guide for the Perplexed — Rambam', 'Führer der Unschlüssigen — Rambam'],
+          ['אוֹר זָרוּעַ', 'Ор заруа — рабби Ицхак из Вены', 'Ohr Zarua — Rabbi Yitzchak of Vienna', 'Or Sarua — Rabbi Jizchak aus Wien'],
+          ['פֵּרוּשׁ הָרַמְבַּ״ן עַל הַתּוֹרָה', 'Комментарий на Тору — Рамбан', 'Commentary on the Torah — Ramban', 'Kommentar zur Tora — Ramban'],
+          ['סֵפֶר הַחִינּוּךְ', 'Сефер ґа-хинух — левит из Барселоны', 'Sefer HaChinuch — a Levite of Barcelona', 'Sefer Hachinuch — ein Levit aus Barcelona'],
+        ],
+      },
+      {
+        t: { ru: 'Ґалаха', en: 'Halachah', de: 'Halacha' },
+        items: [
+          ['שֻׁלְחָן עָרוּךְ', 'Шульхан арух — рабби Йосеф Каро', 'Shulchan Aruch — Rabbi Yosef Karo', 'Schulchan Aruch — Rabbi Josef Karo'],
+          ['הַמַּפָּה', 'ґа-Мапа — Рамо', 'The Mapah — the Rema', 'Die Mapa — der Rema'],
+          ['שֻׁלְחַן עָרוּךְ הָרַב', 'Шульхан арух ґа-Рав — Алтер Ребе', 'Shulchan Aruch HaRav — the Alter Rebbe', 'Schulchan Aruch Harav — der Alter Rebbe'],
+          ['חַיֵּי אָדָם', 'Хаей адам — рабби Авраґам Данциг', 'Chayei Adam — Rabbi Avraham Danzig', 'Chajej Adam — Rabbi Awraham Danzig'],
+          ['בֶּן אִישׁ חַי', 'Бен иш хай — рабби Йосеф-Хаим из Багдада', 'Ben Ish Chai — Rabbi Yosef Chaim of Baghdad', 'Ben Isch Chai — Rabbi Josef Chajim aus Bagdad'],
+          ['קִיצּוּר שֻׁלְחָן עָרוּךְ', 'Кицур Шульхан арух — рабби Шломо Ганцфрид', 'Kitzur Shulchan Aruch — Rabbi Shlomo Ganzfried', 'Kizzur Schulchan Aruch — Rabbi Schlomo Ganzfried'],
+          ['מִשְׁנָה בְּרוּרָה', 'Мишна брура — Хафец Хаим', 'Mishnah Berurah — the Chafetz Chaim', 'Mischna Brura — der Chafez Chajim'],
+          ['עָרוּךְ הַשֻּׁלְחָן', 'Арух ґа-шульхан — рабби Йехиэль-Михл Эпштейн', 'Aruch HaShulchan — Rabbi Yechiel Michel Epstein', 'Aruch Haschulchan — Rabbi Jechiel Michel Epstein'],
+        ],
+      },
+      {
+        t: { ru: 'Хасидут', en: 'Chassidut', de: 'Chassidut' },
+        items: [
+          ['נֹעַם אֱלִימֶלֶךְ', 'Ноам Элимелех — рабби Элимелех из Лиженска', 'Noam Elimelech — Rabbi Elimelech of Lizhensk', 'Noam Elimelech — Rabbi Elimelech von Lischensk'],
+          ['תַּנְיָא', 'Тания — Алтер Ребе', 'Tanya — the Alter Rebbe', 'Tanja — der Alter Rebbe'],
+          ['צַוָּאַת הָרִיבָ״שׁ', 'Цаваат ґа-Риваш — Бааль Шем Тов', "Tzava'at HaRivash — the Baal Shem Tov", 'Zawaat Harivasch — der Baal Schem Tow'],
+          ['תּוֹרָה אוֹר', 'Тора ор — Алтер Ребе', 'Torah Ohr — the Alter Rebbe', 'Tora Or — der Alter Rebbe'],
+          ['לִקּוּטֵי תּוֹרָה', 'Ликутей Тора — Алтер Ребе', 'Likkutei Torah — the Alter Rebbe', 'Likkutej Tora — der Alter Rebbe'],
+          ['קְדֻשַּׁת לֵוִי', 'Кдушат Леви — рабби Леви-Ицхак из Бердичева', 'Kedushat Levi — Rabbi Levi Yitzchak of Berditchev', 'Keduschat Levi — Rabbi Levi Jizchak von Berditschew'],
+          ['שְׂפַת אֱמֶת', 'Сфат эмет — рабби Йеґуда-Арье-Лейб из Гура', 'Sfat Emet — Rabbi Yehudah Aryeh Leib of Ger', 'Sfat Emet — Rabbi Jehuda Arje Lejb von Ger'],
+          ['לִקּוּטֵי שִׂיחוֹת', 'Ликутей сихот — Любавичский Ребе', 'Likkutei Sichot — the Lubavitcher Rebbe', 'Likkutej Sichot — der Lubawitscher Rebbe'],
+        ],
+      },
+      {
+        t: { ru: 'Мусар и каббала', en: 'Mussar and Kabbalah', de: 'Mussar und Kabbala' },
+        items: [
+          ['סֵפֶר יְצִירָה', 'Сефер Йецира — Авраґам-авину', 'Sefer Yetzirah — Avraham Avinu', 'Sefer Jezira — Awraham Awinu'],
+          ['סֵפֶר הַזֹּהַר', 'Зоґар — рабби Шимон бар Йохай', 'The Zohar — Rabbi Shimon bar Yochai', 'Der Sohar — Rabbi Schimon bar Jochai'],
+          ['חוֹבוֹת הַלְּבָבוֹת', 'Ховот ґа-левавот — рабейну Бахья ибн Пакуда', 'Chovot HaLevavot — Rabbeinu Bachya ibn Pakuda', 'Chowot Halewawot — Rabbejnu Bachja ibn Pakuda'],
+          ['שַׁעֲרֵי תְשׁוּבָה', 'Шаарей тшува — рабейну Йона из Жироны', "Sha'arei Teshuvah — Rabbeinu Yonah of Girona", 'Schaarej Teschuwa — Rabbejnu Jona aus Girona'],
+          ['אָרְחוֹת צַדִּיקִים', 'Орхот цадиким — неизвестный автор', 'Orchot Tzaddikim — an unknown author', 'Orchot Zaddikim — ein unbekannter Autor'],
+          ['עֵץ חַיִּים', 'Эц хаим — рабби Хаим Виталь', 'Etz Chaim — Rabbi Chaim Vital', 'Ez Chajim — Rabbi Chajim Vital'],
+          ['מְסִלַּת יְשָׁרִים', 'Месилат ешарим — Рамхаль', 'Mesillat Yesharim — the Ramchal', 'Messilat Jescharim — der Ramchal'],
+          ['פֶּלֶא יוֹעֵץ', 'Пеле йоэц — рабби Элиэзер Папо', "Pele Yo'etz — Rabbi Eliezer Papo", 'Pele Joez — Rabbi Elieser Papo'],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'chabad-books',
+    g: 'books',
+    title: {
+      ru: 'Библиотека Хабада: 40 трудов',
+      en: 'The Chabad library: 40 works',
+      de: 'Die Chabad-Bibliothek: 40 Werke',
+    },
+    he: 'סִפְרִיַּת חַבַּ״ד',
+    note: {
+      ru: 'по поколениям: истоки, Алтер Ребе, Мителер Ребе, Цемах Цедек, Маґараш и Рашаб, Раяц и Ребе',
+      en: 'by generations: the sources, the Alter Rebbe, the Mitteler Rebbe, the Tzemach Tzedek, the Maharash and the Rashab, the Rayatz and the Rebbe',
+      de: 'nach Generationen: die Quellen, der Alter Rebbe, der Mitteler Rebbe, der Zemach Zedek, der Maharasch und der Raschab, der Rajaz und der Rebbe',
+    },
+    parts: [
+      {
+        t: { ru: 'Истоки и Алтер Ребе', en: 'The sources and the Alter Rebbe', de: 'Die Quellen und der Alter Rebbe' },
+        items: [
+          ['כֶּתֶר שֵׁם טוֹב', 'Кетер Шем Тов — учение Бааль Шем Това', 'Keter Shem Tov — the teachings of the Baal Shem Tov', 'Keter Schem Tow — die Lehre des Baal Schem Tow'],
+          ['מַגִּיד דְּבָרָיו לְיַעֲקֹב', 'Магид дварав ле-Яаков — Великий Магид', "Maggid Devarav LeYa'akov — the Maggid of Mezritch", 'Maggid Dewaraw leJaakow — der Maggid von Mesritsch'],
+          ['תַּנְיָא', 'Тания — Ликутей амарим', 'Tanya — Likkutei Amarim', 'Tanja — Likkutej Amarim'],
+          ['שֻׁלְחַן עָרוּךְ הָרַב', 'Шульхан арух ґа-Рав — законы', 'Shulchan Aruch HaRav — the laws', 'Schulchan Aruch Harav — die Gesetze'],
+          ['סִדּוּר עִם דַּא״ח', 'Сидур им Дах — сидур с хасидутом', 'Siddur im Dach — the siddur with Chassidut', 'Siddur im Dach — der Siddur mit Chassidut'],
+          ['תּוֹרָה אוֹר', 'Тора ор — Берешит и Шмот', 'Torah Ohr — Bereishit and Shemot', 'Tora Or — Bereschit und Schemot'],
+          ['לִקּוּטֵי תּוֹרָה', 'Ликутей Тора — Ваикра, Бемидбар, Дварим', 'Likkutei Torah — Vayikra, Bamidbar, Devarim', 'Likkutej Tora — Wajikra, Bamidbar, Dewarim'],
+          ['מַאֲמָרֵי אַדְמוּ״ר הַזָּקֵן', 'Маамарей Адмур ґа-Закен — маамарим', 'Maamarei Admur HaZaken — the maamarim', 'Maamarej Admur Hasaken — die Maamarim'],
+          ['אִגֶּרֶת הַקֹּדֶשׁ', 'Игерет ґа-кодеш — письма', 'Iggeret HaKodesh — the letters', 'Iggeret Hakodesch — die Briefe'],
+          ['אֲמִירָה לְנָכְרִי', 'Амира ле-нохри — о просьбе к нееврею в Шабат', 'Amirah LeNochri — asking a non-Jew on Shabbat', 'Amira leNochri — die Bitte an einen Nichtjuden am Schabbat'],
+        ],
+      },
+      {
+        t: { ru: 'Мителер Ребе', en: 'The Mitteler Rebbe', de: 'Der Mitteler Rebbe' },
+        items: [
+          ['שַׁעֲרֵי תְּשׁוּבָה', 'Шаарей тшува — о тшуве и молитве', "Sha'arei Teshuvah — on teshuvah and prayer", 'Schaarej Teschuwa — über Teschuwa und Gebet'],
+          ['דֶּרֶךְ חַיִּים', 'Дерех хаим — путь тшувы', 'Derech Chaim — the way of teshuvah', 'Derech Chajim — der Weg der Teschuwa'],
+          ['נֵר מִצְוָה וְתוֹרָה אוֹר', 'Нер мицва ве-Тора ор — вера и Песах', 'Ner Mitzvah VeTorah Ohr — faith and Pesach', 'Ner Mizwa weTora Or — Glaube und Pessach'],
+          ['אִמְרֵי בִּינָה', 'Имрей бина — «Шма», тфилин, цицит', 'Imrei Binah — Shema, tefillin, tzitzit', 'Imrej Bina — Schma, Tefillin, Zizit'],
+          ['עֲטֶרֶת רֹאשׁ', 'Атерет рош — Рош ґа-Шана и Йом Кипур', 'Ateret Rosh — Rosh Hashanah and Yom Kippur', 'Ateret Rosch — Rosch Haschana und Jom Kippur'],
+          ['שַׁעֲרֵי אוֹרָה', 'Шаарей ора — Ханука и Пурим', "Sha'arei Orah — Chanukah and Purim", 'Schaarej Ora — Chanukka und Purim'],
+          ['תּוֹרַת חַיִּים', 'Торат хаим — Берешит и Шмот', 'Torat Chaim — Bereishit and Shemot', 'Torat Chajim — Bereschit und Schemot'],
+          ['קוּנְטְרֵס הַהִתְפַּעֲלוּת', 'Кунтрес ґа-итпаалут — чувства в молитве', 'Kuntres HaHitpa\'alut — emotion in prayer', 'Kuntres Hahitpaalut — Gefühle im Gebet'],
+        ],
+      },
+      {
+        t: { ru: 'Цемах Цедек', en: 'The Tzemach Tzedek', de: 'Der Zemach Zedek' },
+        items: [
+          ['דֶּרֶךְ מִצְוֹתֶיךָ', 'Дерех мицвотеха — смысл заповедей', 'Derech Mitzvotecha — the meaning of the mitzvot', 'Derech Mizwotecha — der Sinn der Gebote'],
+          ['אוֹר הַתּוֹרָה', 'Ор ґа-Тора — на Тору и Танах', 'Ohr HaTorah — on the Torah and Tanakh', 'Or Hatora — zur Tora und zum Tanach'],
+          ['דֶּרֶךְ אֱמוּנָה', 'Дерех эмуна — Сефер ґа-хакира', 'Derech Emunah — Sefer HaChakirah', 'Derech Emuna — Sefer Hachakira'],
+          ['בֵּיאוּרֵי הַזֹּהַר', 'Биурей ґа-Зоґар — объяснения Зоґара', 'Biurei HaZohar — explaining the Zohar', 'Biurej Hasohar — Erklärungen zum Sohar'],
+          ['סֵפֶר הַלִּקּוּטִים', 'Сефер ґа-ликутим — по темам', 'Sefer HaLikkutim — by subject', 'Sefer Halikkutim — nach Themen'],
+          ['יַהֵל אוֹר', 'Яґель ор — на Теґилим', 'Yahel Ohr — on Tehillim', 'Jahel Or — zu Tehillim'],
+          ['שׁוּ״ת צֶמַח צֶדֶק', 'Шу"т Цемах Цедек — вопросы и ответы', "She'elot uTeshuvot Tzemach Tzedek — responsa", 'Scheelot uTeschuwot Zemach Zedek — Responsen'],
+        ],
+      },
+      {
+        t: { ru: 'Маґараш и Рашаб', en: 'The Maharash and the Rashab', de: 'Der Maharasch und der Raschab' },
+        items: [
+          ['תּוֹרַת שְׁמוּאֵל', 'Торат Шмуэль — маамарим Маґараша', 'Torat Shmuel — the maamarim of the Maharash', 'Torat Schmuel — die Maamarim des Maharasch'],
+          ['וְהֶחֱרִים', 'Ве-ґехерим — маамар 5631', "VeHecherim — the maamar of 5631", 'WeHecherim — der Maamar 5631'],
+          ['וְכָכָה', 'Ве-каха — маамар 5637', 'VeKachah — the maamar of 5637', 'WeKacha — der Maamar 5637'],
+          ['קוּנְטְרֵס עֵץ הַחַיִּים', 'Кунтрес Эц ґа-хаим — об учёбе в ешиве', 'Kuntres Etz HaChaim — on study in the yeshivah', 'Kuntres Ez Hachajim — über das Lernen in der Jeschiwa'],
+          ['הֶמְשֵׁךְ תַּרְס״ו', 'Ґемшех 5666 — цикл маамарим', 'Hemshech 5666 — a series of maamarim', 'Hemschech 5666 — eine Reihe von Maamarim'],
+          ['קוּנְטְרֵס הָעֲבוֹדָה', 'Кунтрес ґа-авода — о служении', "Kuntres HaAvodah — on divine service", 'Kuntres Haawoda — über den G-ttesdienst'],
+          ['קוּנְטְרֵס וּמַעְיָן', 'Кунтрес у-мааян — святость и мир', "Kuntres UMa'ayan — holiness and the world", 'Kuntres uMaajan — Heiligkeit und Welt'],
+        ],
+      },
+      {
+        t: { ru: 'Раяц и Ребе', en: 'The Rayatz and the Rebbe', de: 'Der Rajaz und der Rebbe' },
+        items: [
+          ['סֵפֶר הַמַּאֲמָרִים', 'Сефер ґа-маамарим — маамарим Раяца', 'Sefer HaMaamarim — the maamarim of the Rayatz', 'Sefer Hamaamarim — die Maamarim des Rajaz'],
+          ['סֵפֶר הַשִּׂיחוֹת', 'Сефер ґа-сихот — беседы Раяца', 'Sefer HaSichot — the talks of the Rayatz', 'Sefer Hassichot — die Gespräche des Rajaz'],
+          ['לִקּוּטֵי דִּבּוּרִים', 'Ликутей дибурим — беседы и рассказы Раяца', 'Likkutei Dibburim — talks and stories of the Rayatz', 'Likkutej Dibburim — Gespräche und Geschichten des Rajaz'],
+          ['הַיּוֹם יוֹם', 'ґа-Йом йом — на каждый день', 'Hayom Yom — for every day', 'Hajom Jom — für jeden Tag'],
+          ['לִקּוּטֵי שִׂיחוֹת', 'Ликутей сихот — беседы Ребе', 'Likkutei Sichot — the talks of the Rebbe', 'Likkutej Sichot — die Gespräche des Rebbe'],
+          ['תּוֹרַת מְנַחֵם', 'Торат Менахем — фарбренгены Ребе', 'Torat Menachem — the farbrengens of the Rebbe', 'Torat Menachem — die Farbrengen des Rebbe'],
+          ['אִגְּרוֹת קֹדֶשׁ', 'Игрот кодеш — письма Ребе', 'Igrot Kodesh — the letters of the Rebbe', 'Igrot Kodesch — die Briefe des Rebbe'],
+          ['סֵפֶר הַמַּאֲמָרִים מְלֻקָּט', 'Сефер ґа-маамарим мелукат — маамарим Ребе', 'Sefer HaMaamarim Melukat — the maamarim of the Rebbe', 'Sefer Hamaamarim Melukat — die Maamarim des Rebbe'],
         ],
       },
     ],

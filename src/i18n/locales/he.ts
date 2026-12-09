@@ -1635,6 +1635,7 @@ const he: Partial<Messages> = {
   'ch.all': "לכל השרשראות",
   'ch.g.tanakh': "תורה ותנ״ך",
   'ch.g.people': "אנשי התנ״ך",
+  'ch.g.books': "ספרים",
   'ch.g.more': "תפילה ועוד",
   'ch.links': "חוליות: {n}",
   'ch.got': "נלמדו: {n}",

@@ -1673,6 +1673,7 @@ const uk: Partial<Messages> = {
   'ch.all': "До всіх ланцюжків",
   'ch.g.tanakh': "Тора і Танах",
   'ch.g.people': "Люди Танаху",
+  'ch.g.books': "Книги",
   'ch.g.more': "Молитва і ще",
   'ch.links': "ланок: {n}",
   'ch.got': "вивчено: {n}",

@@ -1660,6 +1660,7 @@ const de: Messages = {
   'ch.all': "Alle Ketten",
   'ch.g.tanakh': "Tora und Tanach",
   'ch.g.people': "Menschen des Tanach",
+  'ch.g.books': "Bücher",
   'ch.g.more': "Gebet und mehr",
   'ch.links': "Glieder: {n}",
   'ch.got': "gelernt: {n}",
