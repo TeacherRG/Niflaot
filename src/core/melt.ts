@@ -15,6 +15,8 @@ export const ALLOWED = 1;
 export type UnitState = [number, number, number];
 export interface MeltStore {
   u: Record<string, UnitState>;
+  /** «Мои стихи из Мишлей»: the verses the player added (`pr<chapter>:<verse − 1>`), in the order added */
+  m?: string[];
   /** the last day played */
   t?: string;
 }
@@ -167,7 +169,7 @@ export function finishLevel(store: MeltStore, unit: string, level: number, error
   }
   const u = { ...store.u };
   if (next) u[unit] = next;
-  return { store: { u, t: today }, outcome };
+  return { store: { ...store, u, t: today }, outcome };
 }
 
 /** the units to review today, the longest waiting first */
@@ -176,6 +178,10 @@ export const dueUnits = (store: MeltStore, today: string) =>
     .filter(([, s]) => isDue(s, today))
     .sort((a, b) => a[1][2] - b[1][2])
     .map(([id]) => id);
+
+/** add a verse to «Мои стихи из Мишлей» (once) / take it out (its progress stays) */
+export const addMine = (store: MeltStore, unit: string): MeltStore => (store.m?.includes(unit) ? store : { ...store, m: [...(store.m ?? []), unit] });
+export const removeMine = (store: MeltStore, unit: string): MeltStore => ({ ...store, m: (store.m ?? []).filter((x) => x !== unit) });
 
 export function loadMelt(): MeltStore {
   try {
