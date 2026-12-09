@@ -1,0 +1,143 @@
+/**
+ * «Тающий стих» (`#/melt`, MeltPage.tsx): a verse to learn by heart. Level 0 — read it; then the words melt away: 1 — a quarter
+ * hidden, 2 — half, 3 — three quarters, 4 — all, only the first letters, 5 — all, without letters. A hidden word is put back
+ * from the tiles, in the order of the verse; at most one mistake — the next level. Level 5 passed — learned; then a review
+ * (level 5 straight away) after 1, 3, 7, 21, 60 days; a failed review — back to level 4.
+ */
+export const MELT_KEY = 'niflaot:melt';
+export const LEVELS = 5;
+/** the days to the next review for box 1…5 */
+export const INTERVALS = [0, 1, 3, 7, 21, 60];
+/** the mistakes a level allows */
+export const ALLOWED = 1;
+
+/** per unit (`<text>:<index>`): [last level passed 0–5, box 0–5, review day] */
+export type UnitState = [number, number, number];
+export interface MeltStore {
+  u: Record<string, UnitState>;
+  /** the last day played */
+  t?: string;
+}
+
+export const unitId = (text: string, i: number) => `${text}:${i}`;
+export const dayOf = (iso: string) => Math.floor(Date.parse(`${iso}T12:00:00Z`) / 864e5);
+
+const MARKS = /[֑-ֽ֯׀]/g;
+/** The words of a verse: chunks between spaces (a maqaf keeps two words together), without the cantillation and the stops. */
+export function splitWords(he: string): string[] {
+  return he
+    .normalize('NFC')
+    .replace(MARKS, '')
+    .replace(/[׃:.,;]/g, ' ')
+    .split(/\s+/)
+    .filter((w) => /[א-ת]/.test(w));
+}
+
+/** letters only — to compare two words */
+export const bare = (w: string) => w.replace(/[^א-ת]/g, '');
+/** the first letter of a word (the hint of levels 1–4) */
+export const firstLetter = (w: string) => w.match(/[א-ת]/)?.[0] ?? '';
+
+function hash(s: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+  return h >>> 0;
+}
+function rand(seed: number) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function shuffle<T>(r: () => number, xs: T[]): T[] {
+  const a = xs.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(r() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/** how many words a level hides */
+export const hiddenCount = (n: number, level: number) => (level <= 0 ? 0 : level >= 4 ? n : Math.min(n, Math.max(1, Math.ceil((n * level) / 4))));
+
+/**
+ * The hidden words of a level: always the same order of melting for a unit (the words hidden at level 1 stay hidden at 2…),
+ * `round` — another order for «Ещё раз».
+ */
+export function hiddenAt(unit: string, n: number, level: number, round = 0): Set<number> {
+  const order = shuffle(rand(hash(`${unit}#${round}`)), [...Array(n).keys()]);
+  return new Set(order.slice(0, hiddenCount(n, level)));
+}
+
+/** the tiles: the hidden words and, from level 3, two others not like any word of the verse (from `pool`) */
+export function tilesOf(words: string[], hidden: Set<number>, level: number, pool: string[], seed: string): string[] {
+  const r = rand(hash(`tiles:${seed}`));
+  const own = new Set(words.map(bare));
+  const tiles = [...hidden].sort((a, b) => a - b).map((i) => words[i]);
+  if (level >= 3) {
+    const others = shuffle(r, [...new Set(pool.filter((w) => !own.has(bare(w)) && bare(w).length > 1))]);
+    tiles.push(...others.slice(0, 2));
+  }
+  return shuffle(r, tiles);
+}
+
+/** the level to play: a new unit — 0 (read), else the next one; learned — 5 (a review) */
+export const startLevel = (s: UnitState | undefined) => (!s ? 0 : Math.min(LEVELS, s[0] + 1));
+export const learned = (s: UnitState | undefined) => !!s && s[0] >= LEVELS;
+export const isDue = (s: UnitState | undefined, today: string) => learned(s) && s![2] <= dayOf(today);
+
+export type Outcome = 'level' | 'learned' | 'review' | 'practice' | 'fail' | 'forgot';
+
+/** A level ended with `errors` mistakes: the new store and what happened. */
+export function finishLevel(store: MeltStore, unit: string, level: number, errors: number, today: string): { store: MeltStore; outcome: Outcome } {
+  const s = store.u[unit];
+  const ok = errors <= ALLOWED;
+  const day = dayOf(today);
+  let next: UnitState | undefined = s;
+  let outcome: Outcome;
+  if (learned(s) && level === LEVELS) {
+    if (!ok) {
+      next = [LEVELS - 2, 1, day];
+      outcome = 'forgot';
+    } else if (s![2] <= day) {
+      const box = Math.min(s![1] + 1, INTERVALS.length - 1);
+      next = [LEVELS, box, day + INTERVALS[box]];
+      outcome = 'review';
+    } else outcome = 'practice';
+  } else if (!ok) outcome = 'fail';
+  else if (level >= LEVELS) {
+    next = [LEVELS, 1, day + INTERVALS[1]];
+    outcome = 'learned';
+  } else {
+    next = [Math.max(s?.[0] ?? 0, level), s?.[1] ?? 0, s?.[2] ?? 0];
+    outcome = 'level';
+  }
+  const u = { ...store.u };
+  if (next) u[unit] = next;
+  return { store: { u, t: today }, outcome };
+}
+
+/** the units to review today, the longest waiting first */
+export const dueUnits = (store: MeltStore, today: string) =>
+  Object.entries(store.u)
+    .filter(([, s]) => isDue(s, today))
+    .sort((a, b) => a[1][2] - b[1][2])
+    .map(([id]) => id);
+
+export function loadMelt(): MeltStore {
+  try {
+    const x = JSON.parse(localStorage.getItem(MELT_KEY) ?? 'null');
+    if (x && typeof x.u === 'object') return x;
+  } catch {}
+  return { u: {} };
+}
+export function saveMelt(s: MeltStore) {
+  try {
+    localStorage.setItem(MELT_KEY, JSON.stringify(s));
+  } catch {}
+}

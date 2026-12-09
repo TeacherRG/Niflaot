@@ -60,3 +60,16 @@ export function dayGameTile(raw: string | null, today: string): { today: boolean
     return { today: false, won: false };
   }
 }
+
+/** The «Игры» tile of «Тающий стих» (src/core/melt.ts; read here without the texts): verses to review today, learned, played today. */
+export const MELT_TILE_KEY = 'niflaot:melt';
+export function meltTile(raw: string | null, today: string): { due: number; learned: number; today: boolean } {
+  try {
+    const x = JSON.parse(raw ?? 'null');
+    const day = Math.floor(Date.parse(`${today}T12:00:00Z`) / 864e5);
+    const all = Object.values((x?.u ?? {}) as Record<string, [number, number, number]>).filter((s) => Array.isArray(s) && s[0] >= 5);
+    return { due: all.filter((s) => s[2] <= day).length, learned: all.length, today: x?.t === today };
+  } catch {
+    return { due: 0, learned: 0, today: false };
+  }
+}

@@ -5265,3 +5265,59 @@ button.wl-tile:hover{border-color:var(--tchelet,#2B4F95)}
   .wl .wd-key{min-height:44px}
 }
 .calc.calc-page{margin-top:8px}
+
+/* ——— «Тающий стих» (#/melt, MeltPage.tsx) ——— */
+.ml-box{margin:18px 0}
+.ml-box h2{font-size:19px;margin:0 0 8px}
+.ml-due{list-style:none;margin:6px 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.ml-due a{display:inline-block;padding:7px 12px;border-radius:999px;border:1px solid var(--gold);background:var(--gold-soft);color:var(--ink);text-decoration:none;font-size:14px}
+.ml-total{color:var(--muted);font-size:14px;margin:6px 0 0}
+.ml-texts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.ml-card{display:flex;flex-direction:column;gap:3px;padding:11px 13px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;height:100%}
+.ml-card:hover{border-color:var(--tchelet,#2B4F95)}
+.ml-card.done{border-color:var(--ok,#2e7d4f);background:var(--ok-soft,#e8f4ec)}
+.ml-card-t{font-weight:600}
+.ml-card-he{font-size:18px;color:var(--tchelet-deep,#1F3D7A);direction:rtl;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ml-card-s{font-size:13px;color:var(--muted)}
+.ml-pick{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ml-pick input{width:76px;font-size:17px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.ml-crumb{margin:0 0 4px;font-size:14px}
+.ml-ref{color:var(--muted);margin:2px 0 0}
+.ml-units{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.ml-units a{padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px;background:var(--surface)}
+.ml-units a.done{border-color:var(--ok,#2e7d4f);color:var(--ok-deep,#1d5c39)}
+.ml-units a[aria-current]{border-color:var(--tchelet-deep,#1F3D7A);background:var(--tchelet-soft,#e8eef8);font-weight:600}
+.ml-steps{list-style:none;display:flex;gap:6px;justify-content:center;margin:12px 0 6px;padding:0}
+.ml-steps li{min-width:30px;height:30px;padding:0 8px;border-radius:999px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--muted);background:var(--surface)}
+.ml-steps li.done{border-color:var(--ok,#2e7d4f);background:var(--ok-soft,#e8f4ec);color:var(--ok-deep,#1d5c39)}
+.ml-steps li.now{border-color:var(--gold);background:var(--gold-soft);color:var(--ink);font-weight:600}
+.ml-how{text-align:center;color:var(--muted);font-size:14px;margin:4px 0 10px}
+.ml-verse{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 12px;font-size:30px;line-height:1.5;padding:16px 12px;border-radius:16px;background:var(--surface);border:1px solid var(--line-soft,var(--line))}
+.ml-verse.shake{animation:grp-shake .4s}
+.ml-w{display:inline-flex;flex-direction:column;align-items:center}
+.ml-w.put{color:var(--ok-deep,#1d5c39)}
+.ml-slot{display:inline-flex;align-items:center;justify-content:center;min-width:2.4em;height:1.35em;border-bottom:3px solid var(--line);color:var(--gold-deep,#8a6420);border-radius:4px}
+.ml-w.cur .ml-slot{border-bottom-color:var(--tchelet,#2B4F95);background:var(--tchelet-soft,#e8eef8)}
+.ml-tr{font-family:var(--f-body);font-size:12px;color:var(--muted);line-height:1.2;white-space:nowrap}
+.ml-trans{text-align:center;font-style:italic;color:var(--ink);margin:10px auto;max-width:640px}
+.ml-tools{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;font-size:14px;margin:6px 0}
+.ml-errs{color:var(--muted)}
+.ml-go{display:block;margin:14px auto}
+.ml-tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0}
+.ml-tile{font-size:22px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;min-height:48px}
+.ml-tile:hover:not(:disabled){border-color:var(--tchelet,#2B4F95)}
+.ml-tile:disabled{opacity:.25;cursor:default}
+.ml-result{text-align:center;margin:16px auto;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);max-width:520px;display:flex;flex-direction:column;gap:8px;align-items:center}
+.ml-result.learned,.ml-result.review,.ml-result.level,.ml-result.practice{border-color:var(--ok,#2e7d4f)}
+.ml-result.fail,.ml-result.forgot{border-color:var(--gold)}
+.ml-res-h{font-weight:600;font-size:18px;margin:0}
+.ml-result p{margin:0}
+@media (max-width:640px){
+  .ml-texts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .ml-card{padding:9px 10px}
+  .ml-card-t{font-size:15px}
+  .ml-card-he{font-size:16px}
+  .ml-card-s{font-size:12px}
+  .ml-verse{font-size:25px;gap:6px 9px;padding:12px 8px}
+  .ml-tile{font-size:20px;padding:7px 11px}
+}
