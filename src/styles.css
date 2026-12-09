@@ -5321,3 +5321,37 @@ button.wl-tile:hover{border-color:var(--tchelet,#2B4F95)}
   .ml-verse{font-size:25px;gap:6px 9px;padding:12px 8px}
   .ml-tile{font-size:20px;padding:7px 11px}
 }
+/* «Тающий стих»: настройки, жизни, «Первые буквы» */
+.ml-set{margin:22px auto 6px;max-width:560px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.ml-set summary{cursor:pointer;padding:10px 14px;font-weight:600;list-style:none}
+.ml-set summary::-webkit-details-marker{display:none}
+.ml-set[open] summary{border-bottom:1px solid var(--line-soft,var(--line))}
+.ml-set-body{padding:6px 14px 12px}
+.ml-set fieldset{border:0;margin:8px 0 0;padding:0}
+.ml-set legend{font-weight:600;font-size:14px;color:var(--ink);padding:0;margin:0 0 4px}
+.ml-set fieldset+fieldset{border-top:2px solid var(--line-soft,var(--line));padding-top:8px}
+.ml-set-row{display:flex;gap:9px;align-items:flex-start;padding:5px 0;font-size:15px;cursor:pointer}
+.ml-set-row input{margin-top:3px;flex:none}
+.ml-set-row small{display:block;color:var(--muted);font-size:13px}
+.ml-lives{font-size:20px;letter-spacing:2px;user-select:none}
+.ml-lives .on{color:var(--bad,#c0392b)}
+.ml-lives .off{color:var(--line);opacity:.6}
+.ml-peek{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+.ml-peek.on{background:var(--gold-soft);border-color:var(--gold)}
+.ml-tile{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25}
+.ml-tile.bad,.ml-key.bad{border-color:var(--bad,#c0392b);background:var(--bad-soft,#fbe9e7);animation:grp-shake .4s}
+.ml-slot.dots{letter-spacing:2px;color:var(--muted)}
+.ml-keys{display:flex;flex-direction:column;gap:6px;align-items:center;margin:14px 0}
+.ml-keyrow{display:flex;gap:5px;justify-content:center;flex-wrap:nowrap}
+.ml-key{min-width:38px;height:46px;padding:0 4px;border-radius:9px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-size:22px;cursor:pointer;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.ml-key small{font-family:var(--f-body);font-size:9px;color:var(--muted);margin-top:2px}
+.ml-key:hover:not(:disabled){border-color:var(--tchelet,#2B4F95)}
+.ml-key:disabled{opacity:.4;cursor:default}
+.ml-bigv .ml-verse{font-size:38px}
+.ml-bigv .ml-tile{font-size:28px}
+.ml-bigv .ml-trans{font-size:19px}
+@media (max-width:640px){
+  .ml-key{min-width:0;flex:1 1 0;width:36px;font-size:20px;height:44px}
+  .ml-keyrow{width:100%;max-width:420px}
+  .ml-bigv .ml-verse{font-size:31px}
+}

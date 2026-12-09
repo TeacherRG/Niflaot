@@ -5,7 +5,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { MELT_TEXTS } from '../src/core/meltTexts';
-import { INTERVALS, LEVELS, dayOf, dueUnits, finishLevel, hiddenAt, hiddenCount, splitWords, startLevel, tilesOf, bare, type MeltStore } from '../src/core/melt';
+import { INTERVALS, LEVELS, dayOf, dueUnits, finishLevel, hiddenAt, hiddenCount, splitWords, startLevel, tilesOf, bare, firstKey, isName, noNikud, type MeltStore } from '../src/core/melt';
 import { meltTile } from '../src/core/zipReminder';
 import ru from '../src/i18n/locales/ru';
 import en from '../src/i18n/locales/en';
@@ -105,6 +105,32 @@ r = finishLevel(r.store, 'a', LEVELS, 3, at(9));
 if (r.outcome !== 'forgot' || startLevel(r.store.u.a) !== LEVELS - 1) fail('a failed review — back to level 4');
 const tile = meltTile(JSON.stringify(s), at(1));
 if (tile.due !== 1 || tile.learned !== 1) fail(`meltTile: ${JSON.stringify(tile)}`);
+
+
+// the settings: no vowels keeps the letters, the first letter of «Первые буквы», no Name among the strange tiles
+for (const x of MELT_TEXTS)
+  for (const u of x.units)
+    for (const w of splitWords(u.he)) {
+      const n = noNikud(w);
+      if (bare(n) !== bare(w) || /[\u05B0-\u05BD\u05C1\u05C2\u05C7]/.test(n)) fail(`noNikud ${w} → ${n}`);
+      if (!/^[אבגדהוזחטיכלמנסעפצקרשת]$/.test(firstKey(w))) fail(`firstKey ${w}: ${firstKey(w)}`);
+    }
+if (firstKey('מֶלֶךְ') !== 'מ' || firstKey('ךְ') !== 'כ') fail('firstKey: a final letter is typed as the regular one');
+for (const w of ['יְהוָה', 'וַיהוָה', 'אֱלֹהִים', 'אֱלֹהֵינוּ', 'שַׁדַּי']) if (!isName(w)) fail(`isName ${w}`);
+for (const w of ['שְׁמַע', 'יִשְׂרָאֵל', 'הַמַּלְאָךְ']) if (isName(w)) fail(`not a Name: ${w}`);
+{
+  const pool = MELT_TEXTS.flatMap((x) => x.units.flatMap((u) => splitWords(u.he)));
+  for (const x of MELT_TEXTS)
+    for (const [i, u] of x.units.entries()) {
+      const words = splitWords(u.he);
+      const own = new Set(words.map(bare));
+      for (let lv = 3; lv <= LEVELS; lv++)
+        for (let round = 0; round < 6; round++) {
+          const tiles = tilesOf(words, hiddenAt(`${x.id}:${i}`, words.length, lv, round), lv, pool, `${x.id}:${lv}:${round}`);
+          for (const w of tiles) if (!own.has(bare(w)) && isName(w)) fail(`${x.id}: a Name as a strange tile`);
+        }
+    }
+}
 
 // the texts of the page
 const keys = Object.keys(ru).filter((k) => k.startsWith('ml.') || k.startsWith('home.ml'));

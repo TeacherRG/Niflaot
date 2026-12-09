@@ -1,11 +1,13 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
 import { Colophon } from './Colophon';
 import { useMode } from '../core/mode';
 import { markStudied, todayIso } from '../core/habit';
 import { earn } from '../core/coins';
-import { celebrate, feedback } from '../core/fx';
+import { canVibe, celebrate, feedback, setSound, setVibe, soundOn, vibeOn } from '../core/fx';
+import { keyLetter } from '../core/wordDay';
+import { letterName } from '../core/letterNames';
 import { useHebrewLevel } from '../core/hebrewLevel';
 import { translitToken, type TrLang } from '../core/tehillimTranslit';
 import { loadChapter } from '../core/reading';
@@ -17,8 +19,13 @@ import {
   bare,
   dueUnits,
   finishLevel,
+  firstKey,
   firstLetter,
   hiddenAt,
+  letterCount,
+  loadView,
+  noNikud,
+  saveView,
   learned,
   loadMelt,
   saveMelt,
@@ -27,6 +34,7 @@ import {
   tilesOf,
   unitId,
   type MeltStore,
+  type MeltView,
   type Outcome,
 } from '../core/melt';
 
@@ -207,6 +215,56 @@ function Home({ store }: { store: MeltStore }) {
   );
 }
 
+const ALEPH_BET = [...'אבגדהוזחטיכלמנסעפצקרשת'];
+const ROWS = [ALEPH_BET.slice(0, 8), ALEPH_BET.slice(8, 15), ALEPH_BET.slice(15)];
+
+/** «⚙ Настройки»: what the verse shows and how to answer (this device only) */
+function Settings({ view, set }: { view: MeltView; set: (v: Partial<MeltView>) => void }) {
+  const { t } = useI18n();
+  const [sound, setSnd] = useState(soundOn);
+  const [vibe, setVb] = useState(vibeOn);
+  const box = (on: boolean, change: (on: boolean) => void, label: string, hint?: string) => (
+    <label className="ml-set-row">
+      <input type="checkbox" checked={on} onChange={(e) => change(e.target.checked)} />
+      <span>
+        {label}
+        {hint && <small>{hint}</small>}
+      </span>
+    </label>
+  );
+  return (
+    <details className="ml-set">
+      <summary>⚙ {t('ml.set')}</summary>
+      <div className="ml-set-body">
+        <fieldset>
+          <legend>{t('ml.setInput')}</legend>
+          {(['tiles', 'letters'] as const).map((m) => (
+            <label key={m} className="ml-set-row">
+              <input type="radio" name="ml-input" checked={view.input === m} onChange={() => set({ input: m })} />
+              <span>
+                {t(m === 'tiles' ? 'ml.inTiles' : 'ml.inLetters')}
+                <small>{t(m === 'tiles' ? 'ml.inTilesD' : 'ml.inLettersD')}</small>
+              </span>
+            </label>
+          ))}
+        </fieldset>
+        <fieldset>
+          <legend>{t('ml.setText')}</legend>
+          {box(view.tr, (on) => set({ tr: on }), t('ml.translit'), t('ml.setTrD'))}
+          {box(view.nikud, (on) => set({ nikud: on }), t('ml.setNikud'), t('ml.setNikudD'))}
+          {box(view.trans, (on) => set({ trans: on }), t('ml.setTrans'), t('ml.setTransD'))}
+          {box(view.big, (on) => set({ big: on }), t('ml.setBig'))}
+        </fieldset>
+        <fieldset>
+          <legend>{t('ml.setFx')}</legend>
+          {box(sound, (on) => (setSound(on), setSnd(on)), t('ml.setSound'))}
+          {canVibe() && box(vibe, (on) => (setVibe(on), setVb(on)), t('ml.setVibe'))}
+        </fieldset>
+      </div>
+    </details>
+  );
+}
+
 function Game({ text, index, store, setStore }: { text: MeltText; index: number; store: MeltStore; setStore: (s: MeltStore) => void }) {
   const { t, locale, ui } = useI18n();
   const lang = locale as MeltLang;
@@ -216,6 +274,13 @@ function Game({ text, index, store, setStore }: { text: MeltText; index: number;
   const unit = unitId(text.id, index);
   const state = store.u[unit];
   const words = useMemo(() => splitWords(text.units[index].he), [text, index]);
+  const [view, setViewState] = useState(() => loadView(heLevel === 'none'));
+  const setView = (v: Partial<MeltView>) =>
+    setViewState((x) => {
+      const n = { ...x, ...v };
+      saveView(n);
+      return n;
+    });
   const [level, setLevel] = useState(() => startLevel(state));
   const [round, setRound] = useState(0);
   const [k, setK] = useState(0);
@@ -223,16 +288,19 @@ function Game({ text, index, store, setStore }: { text: MeltText; index: number;
   const [errors, setErrors] = useState(0);
   const [streak, setStreak] = useState(0);
   const [shake, setShake] = useState(false);
+  const [bad, setBad] = useState<string | null>(null);
   const [result, setResult] = useState<{ outcome: Outcome; errors: number; days: number } | null>(null);
   const [peek, setPeek] = useState(false);
-  const [showTr, setShowTr] = useState(heLevel === 'none');
 
+  const letters = view.input === 'letters';
   const hidden = useMemo(() => hiddenAt(unit, words.length, level, round), [unit, words.length, level, round]);
   const order = useMemo(() => [...hidden].sort((a, b) => a - b), [hidden]);
   const tiles = useMemo(() => tilesOf(words, hidden, level, POOL, `${unit}:${level}:${round}`), [words, hidden, level, unit, round]);
   const trLang: TrLang = ui === 'uk' ? 'uk' : lang;
   const tr = text.units[index].tr[lang];
   const reading = level === 0 || peek;
+  const show = (w: string) => (view.nikud ? w : noNikud(w));
+  const lives = ALLOWED + 1 - errors;
 
   const reset = (lv: number, r = round) => {
     setLevel(lv);
@@ -243,6 +311,7 @@ function Game({ text, index, store, setStore }: { text: MeltText; index: number;
     setStreak(0);
     setResult(null);
     setPeek(false);
+    setBad(null);
   };
 
   const finish = (lv: number, errs: number) => {
@@ -250,6 +319,7 @@ function Game({ text, index, store, setStore }: { text: MeltText; index: number;
     saveMelt(r.store);
     setStore(r.store);
     if (lv === 0) return reset(1);
+    setPeek(false);
     const after = r.store.u[unit];
     if (r.outcome !== 'fail' && r.outcome !== 'forgot') markStudied();
     if (r.outcome === 'learned') {
@@ -264,32 +334,80 @@ function Game({ text, index, store, setStore }: { text: MeltText; index: number;
     setResult({ outcome: r.outcome, errors: errs, days: after ? INTERVALS[after[1]] : 0 });
   };
 
+  /** a mistake (or a peek): one life less; no lives left — the level stops at once */
+  const miss = () => {
+    const e = errors + 1;
+    setErrors(e);
+    setStreak(0);
+    feedback('wrong');
+    setShake(true);
+    setTimeout(() => setShake(false), 400);
+    if (e > ALLOWED) finish(level, e);
+  };
+  const right = () => {
+    setStreak(streak + 1);
+    feedback('right', streak + 1);
+    if (k + 1 === order.length) finish(level, errors);
+    setK(k + 1);
+  };
+  const busy = !!result || reading || k >= order.length;
+
   const press = (i: number) => {
-    if (result || reading || used.has(i) || k >= order.length) return;
+    if (busy || used.has(i)) return;
     if (bare(tiles[i]) === bare(words[order[k]])) {
-      const u = new Set(used).add(i);
-      setUsed(u);
-      setStreak(streak + 1);
-      feedback('right', streak + 1);
-      if (k + 1 === order.length) finish(level, errors);
-      setK(k + 1);
+      setUsed(new Set(used).add(i));
+      right();
     } else {
-      setErrors(errors + 1);
-      setStreak(0);
-      feedback('wrong');
-      setShake(true);
-      setTimeout(() => setShake(false), 400);
+      setBad(`t${i}`);
+      setTimeout(() => setBad(null), 450);
+      miss();
     }
+  };
+  const type = (c: string) => {
+    if (busy) return;
+    if (c === firstKey(words[order[k]])) right();
+    else {
+      setBad(c);
+      setTimeout(() => setBad(null), 450);
+      miss();
+    }
+  };
+  // «Первые буквы» from the keyboard: a Hebrew key or the Latin key of the Israeli layout
+  const typeRef = useRef(type);
+  typeRef.current = type;
+  useEffect(() => {
+    if (!letters) return;
+    const on = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || (e.target as HTMLElement)?.closest?.('input,textarea,select,summary,button')) return;
+      const c = keyLetter(e.key);
+      if (!c) return;
+      e.preventDefault();
+      typeRef.current(c);
+    };
+    window.addEventListener('keydown', on);
+    return () => window.removeEventListener('keydown', on);
+  }, [letters]);
+
+  const startPeek = () => {
+    if (busy || peek) return;
+    setPeek(true);
+    miss();
   };
 
   const filled = new Set(order.slice(0, k));
   const nextUnit = text.units.findIndex((_, i) => i !== index && !learned(store.u[unitId(text.id, i)]));
   const isPs = !!chapterOf(text.id);
+  const slot = (w: string) => {
+    if (level >= LEVELS) return ' ';
+    if (!letters) return firstLetter(w);
+    // the first letter is the answer here — only its length (from level 4 — nothing but the length)
+    return '·'.repeat(Math.min(letterCount(w), 6));
+  };
 
   return (
     <>
       <TopBar title={t('ml.title')} />
-      <div className="wrap zip ml">
+      <div className={`wrap zip ml${view.big ? ' ml-bigv' : ''}`}>
         <header className="tk-head">
           <p className="ml-crumb">
             <a href="#/melt">← {t('ml.all')}</a>
@@ -311,12 +429,14 @@ function Game({ text, index, store, setStore }: { text: MeltText; index: number;
 
         <ol className="ml-steps" aria-label={t('ml.levels')}>
           {[...Array(LEVELS + 1).keys()].map((l) => (
-            <li key={l} className={l < level || (l === level && result && result.outcome !== 'fail' && result.outcome !== 'forgot') ? 'done' : l === level ? 'now' : undefined}>
+            <li key={l} aria-current={l === level ? 'step' : undefined} className={l < level || (l === level && result && result.outcome !== 'fail' && result.outcome !== 'forgot') ? 'done' : l === level ? 'now' : undefined}>
               {l === 0 ? t('ml.level0') : l}
             </li>
           ))}
         </ol>
-        <p className="ml-how">{reading ? t('ml.readP') : level >= LEVELS ? t('ml.hintNone') : level === 4 ? t('ml.hintFirst') : t('ml.howL')}</p>
+        <p className="ml-how">
+          {level === 0 ? t('ml.readP') : letters ? t(level >= 4 ? 'ml.howLettersN' : 'ml.howLetters') : level >= LEVELS ? t('ml.hintNone') : level === 4 ? t('ml.hintFirst') : t('ml.howL')}
+        </p>
 
         <div className={`ml-verse he${shake ? ' shake' : ''}`} lang="he" dir="rtl">
           {words.map((w, i) => {
@@ -324,8 +444,8 @@ function Game({ text, index, store, setStore }: { text: MeltText; index: number;
             const cur = !reading && !result && order[k] === i;
             return (
               <span key={i} className={`ml-w${gone ? ' gone' : ''}${cur ? ' cur' : ''}${!reading && filled.has(i) ? ' put' : ''}`}>
-                {gone ? <span className="ml-slot">{level < LEVELS ? firstLetter(w) : ' '}</span> : w}
-                {showTr && !gone && (
+                {gone ? <span className={`ml-slot${letters ? ' dots' : ''}`}>{slot(w)}</span> : show(w)}
+                {view.tr && !gone && (
                   <small className="ml-tr" lang={trLang} dir="ltr">
                     {translitToken(w, trLang)}
                   </small>
@@ -334,19 +454,34 @@ function Game({ text, index, store, setStore }: { text: MeltText; index: number;
             );
           })}
         </div>
-        {tr && <p className="ml-trans">{tr}</p>}
+        {tr && view.trans && <p className="ml-trans">{tr}</p>}
 
-        <div className="ml-tools">
-          <label>
-            <input type="checkbox" checked={showTr} onChange={(e) => setShowTr(e.target.checked)} /> {t('ml.translit')}
-          </label>
-          {!reading && !result && (
-            <button type="button" className="btn ghost" onPointerDown={() => setPeek(true)} onPointerUp={() => setPeek(false)} onPointerLeave={() => setPeek(false)} onClick={(e) => e.preventDefault()}>
-              {t('ml.peek')}
+        {level > 0 && !result && (
+          <div className="ml-tools">
+            <span className="ml-lives" aria-label={t('ml.lives', { n: Math.max(0, lives) })} title={t('ml.lives', { n: Math.max(0, lives) })}>
+              {[...Array(ALLOWED + 1).keys()].map((i) => (
+                <span key={i} className={i < lives ? 'on' : 'off'} aria-hidden="true">
+                  ♥
+                </span>
+              ))}
+            </span>
+            <button
+              type="button"
+              className={`btn ghost ml-peek${peek ? ' on' : ''}`}
+              disabled={busy && !peek}
+              onPointerDown={startPeek}
+              onPointerUp={() => setPeek(false)}
+              onPointerLeave={() => setPeek(false)}
+              onPointerCancel={() => setPeek(false)}
+              onContextMenu={(e) => e.preventDefault()}
+              onKeyDown={(e) => (e.key === ' ' || e.key === 'Enter') && (e.preventDefault(), startPeek())}
+              onKeyUp={() => setPeek(false)}
+              title={t('ml.peekD')}
+            >
+              👁 {t('ml.peek')}
             </button>
-          )}
-          {!reading && <span className="ml-errs">{t('ml.errors', { n: errors })}</span>}
-        </div>
+          </div>
+        )}
 
         {level === 0 ? (
           <button type="button" className="btn primary ml-go" onClick={() => finish(0, 0)}>
@@ -357,6 +492,7 @@ function Game({ text, index, store, setStore }: { text: MeltText; index: number;
             {result.outcome === 'level' && (
               <>
                 <p className="ml-res-h">{t('ml.passed', { n: level })}</p>
+                <p>{t(level + 1 >= LEVELS ? 'ml.nextLast' : 'ml.nextP', { n: level + 1 })}</p>
                 <button type="button" className="btn primary" onClick={() => reset(level + 1, 0)}>
                   {t('ml.next')}
                 </button>
@@ -373,6 +509,9 @@ function Game({ text, index, store, setStore }: { text: MeltText; index: number;
                     {t('ml.easier')}
                   </button>
                 )}
+                <button type="button" className="btn ghost" onClick={() => reset(0, round + 1)}>
+                  {t('ml.reread')}
+                </button>
               </>
             )}
             {result.outcome === 'forgot' && (
@@ -398,15 +537,35 @@ function Game({ text, index, store, setStore }: { text: MeltText; index: number;
               </>
             )}
           </div>
+        ) : letters ? (
+          <div className="ml-keys" dir="rtl" aria-label={t('ml.keys')}>
+            {ROWS.map((row, i) => (
+              <div key={i} className="ml-keyrow">
+                {row.map((c) => (
+                  <button key={c} type="button" className={`ml-key he${bad === c ? ' bad' : ''}`} lang="he" disabled={busy} onClick={() => type(c)} aria-label={letterName(c, locale)} title={heLevel === 'reads' ? undefined : letterName(c, locale)}>
+                    {c}
+                    {heLevel === 'none' && <small>{letterName(c, locale)}</small>}
+                  </button>
+                ))}
+              </div>
+            ))}
+          </div>
         ) : (
           <div className="ml-tiles" dir="rtl">
             {tiles.map((w, i) => (
-              <button key={i} type="button" className="ml-tile he" lang="he" disabled={used.has(i)} onClick={() => press(i)}>
-                {w}
+              <button key={i} type="button" className={`ml-tile he${bad === `t${i}` ? ' bad' : ''}`} lang="he" disabled={used.has(i) || busy} onClick={() => press(i)}>
+                {show(w)}
+                {view.tr && (
+                  <small className="ml-tr" lang={trLang} dir="ltr">
+                    {translitToken(w, trLang)}
+                  </small>
+                )}
               </button>
             ))}
           </div>
         )}
+
+        <Settings view={view} set={setView} />
       </div>
       <Colophon />
     </>
