@@ -14,6 +14,9 @@ export const JEWISH: Library = {
   id: 'jewish',
   he: 'הספרייה היהודית',
   title: { ru: 'Еврейская библиотека', en: 'The Jewish Library', de: 'Die jüdische Bibliothek' },
+  path: 'books',
+  course: 'library',
+  tx: 'lib',
   shelves: [
     { he: 'תנ״ך ותלמוד', t: { ru: 'Танах и Талмуд', en: 'Tanakh and Talmud', de: 'Tanach und Talmud' }, color: 'tchelet' },
     { he: 'ראשונים', t: { ru: 'Ришоним', en: 'Rishonim', de: 'Rischonim' }, color: 'gold' },

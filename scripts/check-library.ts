@@ -1,11 +1,13 @@
 /**
- * «Еврейская библиотека» (src/core/library.ts, src/library/jewish.ts): данные книг и все уроки, экзамены и повторения.
- * Проверяет: 40 книг, по 8 на полку и по 4 в детской программе; поля на ru/en/de; иврит — только буквами; один автор —
+ * «Еврейская библиотека» и «Библиотека Хабада» (src/core/library.ts, src/library/jewish.ts, chabad.ts): данные книг и все
+ * уроки, экзамены и повторения. Проверяет: 40 книг на пяти полках (у еврейской — по 8, у Хабада — 7–10) и по 4 в детской
+ * программе; id книг не повторяются и между библиотеками (прогресс хранится по id); поля на ru/en/de; иврит — только буквами; один автор —
  * одна подпись; «о чём» не называет саму книгу; годы по порядку; у каждого вопроса верный ответ среди вариантов, варианты
  * разные; «раньше / позже» и «по порядку» — только книги, чьи периоды не пересекаются; спорные даты — без вопросов «когда»;
  * экзамен, повторение и слияние прогресса.
  */
 import { JEWISH } from '../src/library/jewish';
+import { CHABAD } from '../src/library/chabad';
 import { styleErrors } from './style-rules';
 import {
   EXAM_PASS,
@@ -38,16 +40,21 @@ import {
 const errors: string[] = [];
 const fail = (m: string) => errors.push(m);
 const LANGS: Lang[] = ['ru', 'en', 'de'];
-const lib: Library = JEWISH;
+let lib: Library = JEWISH;
+const allIds = new Set<string>();
+let asked = 0;
+let total = 0;
 
+function checkLibrary(): void {
 // ── данные ──
 if (lib.books.length !== 40) fail(`books: ${lib.books.length}, not 40`);
 if (lib.shelves.length !== 5) fail(`shelves: ${lib.shelves.length}`);
 const ids = new Set<string>();
 const authors = new Map<string, string>();
 for (const b of lib.books) {
-  if (ids.has(b.id)) fail(`${b.id}: twice`);
+  if (ids.has(b.id) || allIds.has(b.id)) fail(`${b.id}: twice`);
   ids.add(b.id);
+  allIds.add(b.id);
   if (!/^[א-ת׳״״׳ —,]+$/.test(b.he)) fail(`${b.id}: he «${b.he}» — only letters`);
   if (!/^[א-ת׳״״׳ —,]+$/.test(b.ah)) fail(`${b.id}: ah «${b.ah}» — only letters`);
   for (const f of ['t', 'mean', 'a', 'af', 'dn', 'pl', 's', 'm', 'f'] as const)
@@ -72,8 +79,14 @@ for (const b of lib.books) {
   }
 }
 for (let s = 0; s < lib.shelves.length; s++) {
-  if (shelfBooks(lib, s).length !== 8) fail(`shelf ${s}: ${shelfBooks(lib, s).length} books, not 8`);
+  const n = shelfBooks(lib, s).length;
+  if (lib.id === 'jewish' ? n !== 8 : n < 7 || n > 10) fail(`${lib.id} shelf ${s}: ${n} books`);
   if (shelfBooks(lib, s, true).length !== 4) fail(`shelf ${s}: ${shelfBooks(lib, s, true).length} children's books, not 4`);
+}
+if (lib.id === 'chabad') {
+  for (const [id, want] of [['c-tanya', '1792–1796'], ['c-keter-shem-tov', 'XVIII век'], ['c-hayom-yom', '1943'], ['c-derech-mitzvotecha', 'XIX век'], ['c-siddur', 'XVIII–XIX века']])
+    if (whenLabel(book(lib, id), 'ru') !== want) fail(`whenLabel ${id}: ${whenLabel(book(lib, id), 'ru')}`);
+  return checkQuestions();
 }
 // еврейский год: 188 → 3948, −1313 → 2448 (как в «Цепочке» и хронологии)
 if (jewishYear(188) !== 3948 || jewishYear(-1313) !== 2448 || jewishYear(475) !== 4235) fail('jewishYear');
@@ -83,6 +96,8 @@ if (whenLabel(book(lib, 'torah'), 'ru') !== '1313–1273 до н. э.') fail(`wh
 if (whenLabel(book(lib, 'rashi'), 'en', true) !== '11th–12th centuries') fail(`whenLabel rashi kids: ${whenLabel(book(lib, 'rashi'), 'en', true)}`);
 if (comparable(book(lib, 'zohar'), book(lib, 'tanya'))) fail('a disputed date is comparable');
 if (comparable(book(lib, 'mishnah-berurah'), book(lib, 'aruch-hashulchan'))) fail('overlapping periods are comparable');
+checkQuestions();
+}
 
 // ── вопросы ──
 function checkQ(c: Ctx, q: Question, where: string) {
@@ -137,7 +152,8 @@ function checkQ(c: Ctx, q: Question, where: string) {
   }
 }
 
-let asked = 0;
+function checkQuestions(): void {
+total += lib.books.length;
 for (const kids of [false, true])
   for (const lang of LANGS) {
     const c: Ctx = { lib, kids, lang };
@@ -159,9 +175,15 @@ for (const kids of [false, true])
       }
       // every book of the shelf has a card in the lessons
       const cards = new Set(lessonsOf(kids).flatMap((k) => makeLesson(c, s, k)).filter((q) => q.t === 'card').map((q) => (q as { b: string }).b));
-      for (const b of shelfBooks(lib, s, kids)) if (!cards.has(b.id)) fail(`${lang}${kids ? '/kids' : ''} shelf ${s}: no card for ${b.id}`);
+      for (const b of shelfBooks(lib, s, kids)) if (!cards.has(b.id)) fail(`${lib.id} ${lang}${kids ? '/kids' : ''} shelf ${s}: no card for ${b.id}`);
     }
   }
+}
+
+checkLibrary();
+lib = CHABAD;
+checkLibrary();
+lib = JEWISH;
 
 // ── прогресс ──
 const c: Ctx = { lib, kids: false, lang: 'ru' };
@@ -200,4 +222,4 @@ if (errors.length) {
   console.error(`✗ library: ${errors.length} problems\n  ${[...new Set(errors)].slice(0, 40).join('\n  ')}`);
   process.exit(1);
 }
-console.log(`✓ library: ${lib.books.length} books on ${lib.shelves.length} shelves, ${asked} questions in lessons and exams (ru/en/de, adults and children), review and merge`);
+console.log(`✓ library: ${total} books — «${JEWISH.title.ru}» and «${CHABAD.title.ru}», 5 shelves each, ${asked} questions in lessons and exams (ru/en/de, adults and children), review and merge`);

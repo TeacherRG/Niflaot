@@ -1,5 +1,6 @@
 /**
- * Курсы-«библиотеки» Академии: «Еврейская библиотека» (`#/books`, src/library/jewish.ts) — 40 книг на пяти полках
+ * Курсы-«библиотеки» Академии: «Еврейская библиотека» (`#/books`, src/library/jewish.ts) и «Библиотека Хабада»
+ * (`#/chabad-books`, src/library/chabad.ts) — по 40 книг на пяти полках; полки могут быть разной длины
  * (техзадание владельца, 09.12.2026). Чистые функции: даты и подписи, вопросы, уроки полки, экзамен, повторение,
  * прогресс и его слияние между устройствами. Страница — src/components/LibraryPage.tsx.
  *
@@ -63,6 +64,12 @@ export interface Library {
   id: string;
   he: string;
   title: L3;
+  /** адрес курса: `#/<path>[/<полка>]` */
+  path: string;
+  /** курс в «Моих курсах» (src/core/courses.ts) */
+  course: 'library' | 'chabad';
+  /** приставка текстов, которые у библиотек разные: `<tx>.lead`, `.leadKids`, `.certT`, `.note` */
+  tx: 'lib' | 'chb';
   shelves: Shelf[];
   books: LibBook[];
 }

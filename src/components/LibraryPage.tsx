@@ -11,6 +11,7 @@ import { celebrate, feedback } from '../core/fx';
 import { setOtherPage } from '../core/assistant';
 import { dayNo } from '../core/lashonStore';
 import { JEWISH } from '../library/jewish';
+import { CHABAD } from '../library/chabad';
 import {
   EXAM_PASS,
   LIB_KEY,
@@ -69,14 +70,15 @@ const tone = (lib: Library, shelf: number) => `lib-c-${lib.shelves[shelf].color}
 type Run = { kind: 'lesson'; shelf: number; idx: number } | { kind: 'exam'; shelf: number } | { kind: 'review' };
 
 /**
- * `#/books[/<полка 1–5>]` — «Еврейская библиотека», курс Академии (src/core/library.ts): пять полок по 8 книг (детям — по 4);
+ * `#/books[/<полка 1–5>]` — «Еврейская библиотека», `#/chabad-books[/<полка>]` — «Библиотека Хабада» (`which="chabad"`),
+ * курсы Академии (src/core/library.ts): пять полок по 7–10 книг (детям — по 4);
  * путь «Хочу выучить» — карточки и уроки-игры полки, потом экзамен; путь «Я знаю» — сразу экзамен любой полки.
  */
-export function LibraryPage({ view }: { view?: string }) {
+export function LibraryPage({ view, which }: { view?: string; which?: 'chabad' }) {
   const { t, locale } = useI18n();
   const lang = locale as Lang;
   const kids = useMode() === 'kids';
-  const lib = JEWISH;
+  const lib = which === 'chabad' ? CHABAD : JEWISH;
   const ctx: Ctx = useMemo(() => ({ lib, kids, lang }), [lib, kids, lang]);
   const [store, setStore] = useState<LibStore>(readStore);
   const [run, setRun] = useState<Run | null>(null);
@@ -102,7 +104,7 @@ export function LibraryPage({ view }: { view?: string }) {
       kind: 'academy',
       context: () =>
         [
-          `Course «${lib.title.en}» (an Academy course on the books of the Jewish library): ${p.learned} of ${p.books} books learned, ${p.passed} of ${p.shelves} shelves passed.`,
+          `Course «${lib.title.en}» (an Academy course on the books of ${lib.id === 'chabad' ? 'Chabad Chassidut' : 'the Jewish library'}): ${p.learned} of ${p.books} books learned, ${p.passed} of ${p.shelves} shelves passed.`,
           ...(shelf !== null ? shelfBooks(lib, shelf, kids) : lib.books).map((b) => `- ${b.t.en} (${b.he}) — ${b.af.en}; ${b.dn.en}; ${b.pl.en}. ${b.s.en}.`),
         ].join('\n'),
     });
@@ -178,7 +180,7 @@ function Home({ lib, store, kids, due, onRun, onCheck }: { lib: Library; store: 
             {lib.he}
           </span>
         </h1>
-        <p className="lib-lead">{t(kids ? 'lib.leadKids' : 'lib.lead', { books: p.books, shelves: p.shelves })}</p>
+        <p className="lib-lead">{t(`${lib.tx}.${kids ? 'leadKids' : 'lead'}` as never, { books: p.books, shelves: p.shelves })}</p>
         <ul className="lib-stats">
           <li>
             <b>
@@ -209,7 +211,7 @@ function Home({ lib, store, kids, due, onRun, onCheck }: { lib: Library; store: 
             <small>{t('lib.knowSub')}</small>
           </button>
         </div>
-        <AddCourse course="library" />
+        <AddCourse course={lib.course} />
       </header>
 
       {due > 0 && (
@@ -222,7 +224,7 @@ function Home({ lib, store, kids, due, onRun, onCheck }: { lib: Library; store: 
       {p.finished && (
         <a className="lib-cert" href={`#/academy/lib-${lib.id}${kids ? '-k' : ''}`}>
           <span aria-hidden="true">🎓</span>
-          <b>{t('lib.certT')}</b>
+          <b>{t(`${lib.tx}.certT` as never)}</b>
           <small>{t('lib.certOpen')} →</small>
         </a>
       )}
@@ -232,7 +234,7 @@ function Home({ lib, store, kids, due, onRun, onCheck }: { lib: Library; store: 
           <ShelfCard key={i} lib={lib} shelf={i} store={store} kids={kids} onRun={onRun} />
         ))}
       </ol>
-      <p className="lib-note">{t('lib.note')}</p>
+      <p className="lib-note">{t(`${lib.tx}.note` as never)}</p>
     </>
   );
 }
@@ -262,7 +264,7 @@ function ShelfCard({ lib, shelf, store, kids, onRun }: { lib: Library; shelf: nu
   const lessons = lessonsOf(kids);
   return (
     <li className={`lib-shelf ${tone(lib, shelf)}${open ? '' : ' locked'}${passed ? ' passed' : ''}`}>
-      <a className="lib-shelf-top" href={`#/books/${shelf + 1}`}>
+      <a className="lib-shelf-top" href={`#/${lib.path}/${shelf + 1}`}>
         <span className="lib-shelf-n">{passed ? '✓' : shelf + 1}</span>
         <span className="lib-shelf-name">
           <b>{s.t[lang]}</b>
@@ -272,7 +274,7 @@ function ShelfCard({ lib, shelf, store, kids, onRun }: { lib: Library; shelf: nu
         </span>
         <small>{t('lib.learnedOf', { n: learned, total: books.length })}</small>
       </a>
-      <a className="lib-spines" href={`#/books/${shelf + 1}`} aria-label={t('lib.cardsOf', { shelf: s.t[lang] })}>
+      <a className="lib-spines" href={`#/${lib.path}/${shelf + 1}`} aria-label={t('lib.cardsOf', { shelf: s.t[lang] })}>
         {books.map((b) => (
           <span key={b.id} className={`lib-spine${bookLearned(store, b) ? ' on' : ''}`} title={b.t[lang]}>
             <span className="he" lang="he">
@@ -306,7 +308,7 @@ function ShelfCard({ lib, shelf, store, kids, onRun }: { lib: Library; shelf: nu
   );
 }
 
-/** `#/books/<n>` — all the cards of a shelf, to read and come back to at any time */
+/** `#/<path>/<n>` — all the cards of a shelf, to read and come back to at any time */
 function ShelfView({ lib, shelf, store, kids, onRun }: { lib: Library; shelf: number; store: LibStore; kids: boolean; onRun: (r: Run) => void }) {
   const { t, locale } = useI18n();
   const lang = locale as Lang;
@@ -315,7 +317,7 @@ function ShelfView({ lib, shelf, store, kids, onRun }: { lib: Library; shelf: nu
   return (
     <>
       <p>
-        <a className="my-back" href="#/books">
+        <a className="my-back" href={`#/${lib.path}`}>
           ← {lib.title[lang]}
         </a>
       </p>
@@ -346,7 +348,7 @@ function ShelfView({ lib, shelf, store, kids, onRun }: { lib: Library; shelf: nu
       </ul>
       {shelf + 1 < lib.shelves.length && (
         <p className="lib-next-shelf">
-          <a href={`#/books/${shelf + 2}`}>
+          <a href={`#/${lib.path}/${shelf + 2}`}>
             {lib.shelves[shelf + 1].t[lang]} →
           </a>
         </p>
@@ -399,8 +401,8 @@ function BookCard({ lib, b, kids, learned, compact }: { lib: Library; b: LibBook
             <>
               <dt>{t('lib.f.place')}</dt>
               <dd>{b.pl[lang]}</dd>
-              <dt>{t('lib.f.era')}</dt>
-              <dd>{t(`lib.era.${b.era}` as never)}</dd>
+              <dt>{t(lib.id === 'chabad' ? 'chb.f.gen' : 'lib.f.era')}</dt>
+              <dd>{lib.id === 'chabad' ? lib.shelves[b.shelf].t[lang] : t(`lib.era.${b.era}` as never)}</dd>
             </>
           )}
           <dt>{t('lib.f.about')}</dt>
@@ -567,7 +569,7 @@ function Session({ run, ctx, store, onStore, onClose, onNext }: { run: Run; ctx:
           {finished && exam && over.passed && (
             <a className="lib-cert" href={`#/academy/lib-${lib.id}${kids ? '-k' : ''}`} onClick={onClose}>
               <span aria-hidden="true">🎓</span>
-              <b>{t('lib.certT')}</b>
+              <b>{t(`${lib.tx}.certT` as never)}</b>
               <small>{t('lib.certOpen')} →</small>
             </a>
           )}
