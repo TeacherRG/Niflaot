@@ -349,7 +349,6 @@ function DreidelHost({ code }: { code: string }) {
       )}
       {hintNode}
     </div>
-    <CoinNote />
     </>
   );
 }
@@ -420,15 +419,6 @@ function DreidelHead({ title, sub, who, art, noSound }: { title: string; sub?: s
       {sub && <p className="dreidel-lead">{sub}</p>}
     </>
   );
-}
-
-/** A note at the very bottom of the page — the Pelecoin and the virtual coins (new players do not know what they are). */
-function CoinNote({ text }: { text?: string }) {
-  const { t } = useI18n();
-  const { token, me } = useAccount();
-  const game = useGame();
-  const withAccount = !!token && !!me?.user.active && game;
-  return <p className="dreidel-footnote">* {text ?? t(withAccount ? 'dr.reserve' : token && !game ? 'dr.gameOff' : 'dr.guestCoins')}</p>;
 }
 
 const IconScreen = () => (
@@ -1020,7 +1010,6 @@ function DreidelPlayer({ code, seat, onSeat, hostView, onNext }: { code: string;
         {hintNode}
         {!seat && <LangChoice />}
       </div>
-      {!seat && <CoinNote />}
       </>
     );
   if (!seat && view.phase === 'lobby')
