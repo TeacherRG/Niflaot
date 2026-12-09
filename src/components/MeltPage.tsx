@@ -5,7 +5,8 @@ import { Colophon } from './Colophon';
 import { useMode } from '../core/mode';
 import { markStudied, todayIso } from '../core/habit';
 import { earn } from '../core/coins';
-import { canVibe, celebrate, feedback, setSound, setVibe, soundOn, vibeOn } from '../core/fx';
+import { celebrate, feedback } from '../core/fx';
+import { MemorySettings as Settings } from './MemorySettings';
 import { keyLetter } from '../core/wordDay';
 import { letterName } from '../core/letterNames';
 import { useHebrewLevel } from '../core/hebrewLevel';
@@ -218,53 +219,6 @@ function Home({ store }: { store: MeltStore }) {
 const ALEPH_BET = [...'אבגדהוזחטיכלמנסעפצקרשת'];
 const ROWS = [ALEPH_BET.slice(0, 8), ALEPH_BET.slice(8, 15), ALEPH_BET.slice(15)];
 
-/** «⚙ Настройки»: what the verse shows and how to answer (this device only) */
-function Settings({ view, set }: { view: MeltView; set: (v: Partial<MeltView>) => void }) {
-  const { t } = useI18n();
-  const [sound, setSnd] = useState(soundOn);
-  const [vibe, setVb] = useState(vibeOn);
-  const box = (on: boolean, change: (on: boolean) => void, label: string, hint?: string) => (
-    <label className="ml-set-row">
-      <input type="checkbox" checked={on} onChange={(e) => change(e.target.checked)} />
-      <span>
-        {label}
-        {hint && <small>{hint}</small>}
-      </span>
-    </label>
-  );
-  return (
-    <details className="ml-set">
-      <summary>⚙ {t('ml.set')}</summary>
-      <div className="ml-set-body">
-        <fieldset>
-          <legend>{t('ml.setInput')}</legend>
-          {(['tiles', 'letters'] as const).map((m) => (
-            <label key={m} className="ml-set-row">
-              <input type="radio" name="ml-input" checked={view.input === m} onChange={() => set({ input: m })} />
-              <span>
-                {t(m === 'tiles' ? 'ml.inTiles' : 'ml.inLetters')}
-                <small>{t(m === 'tiles' ? 'ml.inTilesD' : 'ml.inLettersD')}</small>
-              </span>
-            </label>
-          ))}
-        </fieldset>
-        <fieldset>
-          <legend>{t('ml.setText')}</legend>
-          {box(view.tr, (on) => set({ tr: on }), t('ml.translit'), t('ml.setTrD'))}
-          {box(view.nikud, (on) => set({ nikud: on }), t('ml.setNikud'), t('ml.setNikudD'))}
-          {box(view.trans, (on) => set({ trans: on }), t('ml.setTrans'), t('ml.setTransD'))}
-          {box(view.big, (on) => set({ big: on }), t('ml.setBig'))}
-        </fieldset>
-        <fieldset>
-          <legend>{t('ml.setFx')}</legend>
-          {box(sound, (on) => (setSound(on), setSnd(on)), t('ml.setSound'))}
-          {canVibe() && box(vibe, (on) => (setVibe(on), setVb(on)), t('ml.setVibe'))}
-        </fieldset>
-      </div>
-    </details>
-  );
-}
-
 function Game({ text, index, store, setStore }: { text: MeltText; index: number; store: MeltStore; setStore: (s: MeltStore) => void }) {
   const { t, locale, ui } = useI18n();
   const lang = locale as MeltLang;
@@ -378,7 +332,7 @@ function Game({ text, index, store, setStore }: { text: MeltText; index: number;
   useEffect(() => {
     if (!letters) return;
     const on = (e: KeyboardEvent) => {
-      if (e.ctrlKey || e.metaKey || e.altKey || (e.target as HTMLElement)?.closest?.('input,textarea,select,summary,button')) return;
+      if (e.ctrlKey || e.metaKey || e.altKey || (e.target as HTMLElement)?.closest?.('textarea,select,input:not([type=checkbox]):not([type=radio])')) return;
       const c = keyLetter(e.key);
       if (!c) return;
       e.preventDefault();

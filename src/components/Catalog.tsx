@@ -16,7 +16,7 @@ import { parshaDaily } from '../core/turimDaily';
 import { lessonArt } from '../core/art';
 import { useMode } from '../core/mode';
 import { CoursesCard } from './CoursesCard';
-import { GROUPS_TILE_KEY, LADDER_TILE_KEY, MELT_TILE_KEY, meltTile, PATCHES_KEY, WORD_DAY_TILE_KEY, ZIP_KEY, dayGameTile, ladderTile, patchesTile, zipTile } from '../core/zipReminder';
+import { GROUPS_TILE_KEY, LADDER_TILE_KEY, MELT_TILE_KEY, meltTile, CHAIN_TILE_KEY, chainTile, PATCHES_KEY, WORD_DAY_TILE_KEY, ZIP_KEY, dayGameTile, ladderTile, patchesTile, zipTile } from '../core/zipReminder';
 import { todayIso, useHabit } from '../core/habit';
 import { chanukahNow } from '../core/chanukah';
 import { Dedication } from './Dedication';
@@ -28,7 +28,7 @@ import { certName, hebFinals, hebGuess, hebOnly, readMyName, saveMyName, SEFARIA
 /**
  * «Игры» (owner, 09.11.2026: «плитку переименуй в игры и свайпом сделай выбор игры»): one tile, the games side by side —
  * swipe (scroll-snap) or the dots; «Дрейдл» (#/dreidel) first — with a small hanukkiah of tonight's candles (owner, 07.12.2026:
- * «дрейдл на главную, zip — за дрейдлом»), then «Zip — стих Торы» (#/zip), «Лоскуты гематрии» (#/patches), «Слово дня» (#/word-day), «Четвёрки» (#/groups), «Лестница слов» (#/ladder) and «Тающий стих» (#/melt).
+ * «дрейдл на главную, zip — за дрейдлом»), then «Zip — стих Торы» (#/zip), «Лоскуты гематрии» (#/patches), «Слово дня» (#/word-day), «Четвёрки» (#/groups), «Лестница слов» (#/ladder), «Тающий стих» (#/melt) and «Цепочка» (#/chain).
  * Around Hanukkah (from a month before to the eighth day) it opens on the dreidel, otherwise on the first game not played today.
  * `adults` — the book-like tile of the adults' home.
  */
@@ -48,6 +48,7 @@ function GamesTile({ adults = false }: { adults?: boolean }) {
   const gr = dayGameTile(read(GROUPS_TILE_KEY), today);
   const wl = ladderTile(read(LADDER_TILE_KEY), today);
   const ml = meltTile(read(MELT_TILE_KEY), today);
+  const chn = chainTile(read(CHAIN_TILE_KEY), today);
   const ch = chanukahNow();
   // the candles lit this evening: tonight's (before the evening) or now's; the eighth day — all eight
   const candles = ch ? (ch.kind === 'day8' ? 8 : ch.kind === 'until' ? 0 : ch.n) : 0;
@@ -68,6 +69,7 @@ function GamesTile({ adults = false }: { adults?: boolean }) {
     { href: '#/groups', name: t('grp.title'), he: 'רְבִיעִיּוֹת', icon: '🟪', sub: t(gr.today ? (gr.won ? 'home.grpWon' : 'home.grpLost') : 'home.grpNew'), done: gr.today, menorah: null },
     { href: '#/ladder', name: t('wl.title'), he: 'סֻלַּם מִלִּים', icon: '🪜', sub: t(wl.today ? (wl.won ? 'home.wlWon' : 'home.wlLost') : 'home.wlNew'), done: wl.today, menorah: null },
     { href: '#/melt', name: t('ml.title'), he: 'בְּעַל פֶּה', icon: '📜', sub: ml.due ? t('home.mlDue', { n: ml.due }) : ml.learned ? t('home.mlDone', { n: ml.learned }) : t('home.mlNew'), done: ml.today && !ml.due, menorah: null },
+    { href: '#/chain', name: t('ch.title'), he: 'שַׁרְשֶׁרֶת', icon: '🔗', sub: chn.due ? t('home.chDue', { n: chn.due }) : chn.learned ? t('home.chDone', { n: chn.learned }) : t('home.chNew'), done: chn.today && !chn.due, menorah: null },
   ];
   const start = Math.max(0, games.findIndex((g) => !g.done));
   const [page, setPage] = useState(start);

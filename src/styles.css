@@ -5355,3 +5355,33 @@ button.wl-tile:hover{border-color:var(--tchelet,#2B4F95)}
   .ml-keyrow{width:100%;max-width:420px}
   .ml-bigv .ml-verse{font-size:31px}
 }
+/* «Цепочка» */
+.ch-bar{display:flex;flex-direction:column;align-items:center;gap:6px;margin:10px 0 4px;font-size:14px;color:var(--muted)}
+.ch-dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;max-width:420px}
+.ch-dots span{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.ch-dots .on{background:var(--ok,#2e7d4f)}
+.ch-dots .now{background:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
+.ch-new{text-align:center;margin:12px auto;padding:18px 14px;border-radius:16px;background:var(--surface);border:2px solid var(--gold);max-width:520px}
+.ch-new-h{margin:0;color:var(--gold-deep,#8a6420);font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.ch-new-he{font-size:40px;margin:6px 0 0;line-height:1.3;color:var(--tchelet-deep,#1F3D7A)}
+.ch-new-tr{display:block;font-size:15px;margin:2px 0 0}
+.ch-new-t{margin:6px 0 0;font-size:17px}
+.ch-chain{list-style:none;margin:8px auto;padding:0;max-width:520px;display:flex;flex-direction:column;gap:6px}
+.ch-chain.shake{animation:grp-shake .4s}
+.ch-link{direction:rtl;display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:12px;border:1px solid var(--line-soft,var(--line));background:var(--surface);min-height:48px}
+.ch-link.cur{border-color:var(--tchelet,#2B4F95);background:var(--tchelet-soft,#e8eef8)}
+.ch-link.put{border-color:var(--ok,#2e7d4f)}
+.ch-num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--gold-soft);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+.ch-body{flex:1;display:flex;flex-direction:column;align-items:flex-start;text-align:start;min-width:0}
+.ch-body small{unicode-bidi:plaintext}
+.ch-he{font-size:24px;line-height:1.3}
+.ch-link.put .ch-he{color:var(--ok-deep,#1d5c39)}
+.ch-tr{color:var(--muted);font-size:13px}
+.ch-slot{min-width:3em}
+.ml-bigv .ch-he{font-size:30px}
+.ml-bigv .ch-new-he{font-size:50px}
+@media (max-width:640px){
+  .ch-new-he{font-size:34px}
+  .ch-he{font-size:21px}
+  .ch-link{padding:5px 10px;min-height:42px}
+}
