@@ -561,7 +561,7 @@ export const CHAIN_LISTS: ChainList[] = [
           ['גְּבוּרָה', 'Гвура — строгость', 'Gevurah — severity', 'Gewura — Strenge'],
           ['תִּפְאֶרֶת', 'Тиферет — красота', 'Tiferet — beauty', 'Tiferet — Pracht'],
           ['נֶצַח', 'Нецах — победа', 'Netzach — victory', 'Nezach — Sieg'],
-          ['הוֹד', 'Ход — великолепие', 'Hod — splendor', 'Hod — Glanz'],
+          ['הוֹד', 'Ґод — великолепие', 'Hod — splendor', 'Hod — Glanz'],
           ['יְסוֹד', 'Йесод — основа', 'Yesod — foundation', 'Jessod — Grundlage'],
           ['מַלְכוּת', 'Малхут — царство', 'Malchut — kingship', 'Malchut — Königtum'],
         ],

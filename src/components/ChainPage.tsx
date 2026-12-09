@@ -237,6 +237,11 @@ function Game({ list, p, store, setStore }: { list: ChainList; p: number; store:
       .join(' ');
   const lives = ALLOWED + 1 - errors;
   const recall = phase === 'recall' && !result;
+  const chainRef = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    if (!recall) return;
+    chainRef.current?.querySelector('.ch-link.cur')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }, [recall, k, step]);
   const busy = !recall || peek || k >= step;
 
   const restart = (s: number, ph: Phase, r = round) => {
@@ -403,7 +408,7 @@ function Game({ list, p, store, setStore }: { list: ChainList; p: number; store:
             <p className="ml-how">
               {phase === 'look' ? t('ch.lookP', { n: step }) : result ? '' : letters ? t('ch.howLetters') : t('ch.howTiles')}
             </p>
-            <ol className={`ch-chain${shake ? ' shake' : ''}`}>
+            <ol ref={chainRef} className={`ch-chain${shake ? ' shake' : ''}`}>
               {part.items.slice(0, step).map((_, i) => link(i, phase === 'look' || peek || passed))}
             </ol>
           </>
@@ -416,6 +421,7 @@ function Game({ list, p, store, setStore }: { list: ChainList; p: number; store:
         )}
 
         {recall && (
+          <div className="ch-dock">
           <div className="ml-tools">
             <span className="ml-lives" aria-label={t('ml.lives', { n: Math.max(0, lives) })} title={t('ml.lives', { n: Math.max(0, lives) })}>
               {[...Array(ALLOWED + 1).keys()].map((i) => (
@@ -439,6 +445,34 @@ function Game({ list, p, store, setStore }: { list: ChainList; p: number; store:
             >
               👁 {t('ml.peek')}
             </button>
+          </div>
+          {letters ? (
+          <div className="ml-keys" dir="rtl" aria-label={t('ml.keys')}>
+            {ROWS.map((row, i) => (
+              <div key={i} className="ml-keyrow">
+                {row.map((c) => (
+                  <button key={c} type="button" className={`ml-key he${bad === c ? ' bad' : ''}`} lang="he" disabled={busy} onClick={() => type(c)} aria-label={letterName(c, locale)} title={heLevel === 'reads' ? undefined : letterName(c, locale)}>
+                    {c}
+                    {heLevel === 'none' && <small>{letterName(c, locale)}</small>}
+                  </button>
+                ))}
+              </div>
+            ))}
+          </div>
+          ) : (
+          <div className="ml-tiles" dir="rtl">
+            {tiles.map((w, i) => (
+              <button key={i} type="button" className={`ml-tile he${bad === `t${i}` ? ' bad' : ''}`} lang="he" disabled={used.has(i) || busy} onClick={() => press(i)}>
+                {show(w)}
+                {view.tr && (
+                  <small className="ml-tr" lang={trLang} dir="ltr">
+                    {read(w)}
+                  </small>
+                )}
+              </button>
+            ))}
+          </div>
+          )}
           </div>
         )}
 
@@ -485,32 +519,6 @@ function Game({ list, p, store, setStore }: { list: ChainList; p: number; store:
                 </a>
               </>
             )}
-          </div>
-        ) : recall && letters ? (
-          <div className="ml-keys" dir="rtl" aria-label={t('ml.keys')}>
-            {ROWS.map((row, i) => (
-              <div key={i} className="ml-keyrow">
-                {row.map((c) => (
-                  <button key={c} type="button" className={`ml-key he${bad === c ? ' bad' : ''}`} lang="he" disabled={busy} onClick={() => type(c)} aria-label={letterName(c, locale)} title={heLevel === 'reads' ? undefined : letterName(c, locale)}>
-                    {c}
-                    {heLevel === 'none' && <small>{letterName(c, locale)}</small>}
-                  </button>
-                ))}
-              </div>
-            ))}
-          </div>
-        ) : recall ? (
-          <div className="ml-tiles" dir="rtl">
-            {tiles.map((w, i) => (
-              <button key={i} type="button" className={`ml-tile he${bad === `t${i}` ? ' bad' : ''}`} lang="he" disabled={used.has(i) || busy} onClick={() => press(i)}>
-                {show(w)}
-                {view.tr && (
-                  <small className="ml-tr" lang={trLang} dir="ltr">
-                    {read(w)}
-                  </small>
-                )}
-              </button>
-            ))}
           </div>
         ) : null}
 
