@@ -787,7 +787,7 @@ a.dreidel-ch-link:hover .dreidel-ch-go{background:#E7C66B;color:#1A1F3A}
 
 /* a game on this device (on one phone, against the computer): the pot, the round and whose turn on the left of the dreidel, the sound on the right */
 .dreidel-stage.side{display:flex;align-items:center;justify-content:center;gap:10px}
-.dreidel-stage.side .dreidel-table{flex:none;width:min(calc(100cqw - 160px),calc(100cqh / 1.05),520px)}
+.dreidel-stage.side .dreidel-table{flex:none;width:min(calc(100cqw - 186px),calc(100cqh / 1.05),520px)}
 .dreidel-stage.side .dreidel-table .dreidel3d-stage{width:100%}
 .dreidel-side-info{flex:0 1 92px;min-width:0;display:grid;gap:10px;align-content:center}
 .dreidel-side-info .dreidel-pot{position:static;display:grid;grid-template-columns:1fr;justify-items:center;row-gap:2px;padding:8px 6px;transform:none;text-align:center}
@@ -796,8 +796,15 @@ a.dreidel-ch-link:hover .dreidel-ch-go{background:#E7C66B;color:#1A1F3A}
 .dreidel-side-info .dreidel-turn{position:static;transform:none;max-width:none;white-space:normal;display:grid;gap:2px;padding:8px 6px;border-radius:14px;font-size:12.5px;line-height:1.25;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);color:var(--ink-2)}
 .dreidel-side-info .dreidel-turn b{color:var(--ink);font-size:14px}
 .dreidel-side-info .dreidel-round{color:var(--muted);font-size:11.5px}
-.dreidel-side-sound{flex:0 0 auto;align-self:center}
+.dreidel-side-tools{flex:0 0 64px;align-self:flex-start;display:grid;justify-items:center;gap:10px;padding-top:4px}
+.dreidel-side-tools .dreidel-sound{margin-top:0}
+.dreidel-side-btn{display:grid;justify-items:center;gap:3px;width:64px;padding:8px 2px 6px;border-radius:14px;border:1px solid var(--gold-line);background:var(--surface);box-shadow:var(--shadow);color:var(--ink-2);text-decoration:none;font-size:11px;line-height:1.15;text-align:center;overflow-wrap:anywhere}
+.dreidel-side-btn:hover{border-color:var(--gold)}
+.dreidel-side-menorah{padding-top:12px}
+.dreidel-side-menorah .g-menorah{align-self:auto;padding-top:8px;transform:scale(1.2);margin:2px 0 3px}
+.dreidel-side-menorah .g-menorah i{background:var(--line)}
+.dreidel-side-menorah .g-menorah i.on{background:linear-gradient(180deg,#FFF3C9,#E8C779)}
 @media (min-width:900px){
-  .dreidel-stage.side .dreidel-table{width:min(calc(100cqw - 240px),calc(100cqh / 1.05),520px)}
+  .dreidel-stage.side .dreidel-table{width:min(calc(100cqw - 236px),calc(100cqh / 1.05),520px)}
   .dreidel-side-info{flex-basis:130px}
 }

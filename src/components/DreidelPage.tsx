@@ -11,6 +11,7 @@ import { Sheet } from './ui';
 import { Colophon } from './Colophon';
 import { QrCode } from './QrCode';
 import { Dreidel3D } from './Dreidel3D';
+import { MiniMenorah, tonightCandles } from './GamesList';
 import { validCode } from '../core/quizGame';
 import { cleanSettings, DREIDEL_DEFAULTS, DREIDEL_MAX_PLAYERS, DREIDEL_ROUND_CHOICES, DREIDEL_STARTS, DREIDEL_TURN_MS, roundsOf, shownFace, spinTurn, startGame, startOf } from '../core/dreidelRules';
 import type { DreidelRoomState, DreidelSettings } from '../core/dreidelRules';
@@ -484,6 +485,29 @@ function lit(i: number, n: number) {
   return k >= 8 - n;
 }
 
+/** The column on the right of the dreidel (a game on this device): the sound, «Игры» (#/games), tonight's hanukkiah → the blessings. */
+function SideTools() {
+  const { t } = useI18n();
+  const candles = tonightCandles();
+  return (
+    <div className="dreidel-side-tools">
+      <SoundToggle />
+      <a className="dreidel-side-btn" href="#/games">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden="true">
+          <rect x="4" y="4" width="7" height="7" rx="1.5" /><rect x="13" y="4" width="7" height="7" rx="1.5" /><rect x="4" y="13" width="7" height="7" rx="1.5" /><rect x="13" y="13" width="7" height="7" rx="1.5" />
+        </svg>
+        <span>{t('menu.games')}</span>
+      </a>
+      {candles !== null && (
+        <a className="dreidel-side-btn dreidel-side-menorah" href="#/reading/siddur/chanukah" title={t('dr.ch.blessings')}>
+          <MiniMenorah n={candles} />
+          <span>{t('dr.side.bless')}</span>
+        </a>
+      )}
+    </div>
+  );
+}
+
 /** 🔊 / 🔇 — the sounds of the game, on this device. */
 function SoundToggle() {
   const { t } = useI18n();
@@ -631,7 +655,8 @@ function GameBoard({ view, me, onSpin, onSettled, onNext, offline }: { view: Dre
           tapLabel={local ? t('dr.spinName', { name: view.me?.name ?? '—' }) : t('dr.spin')}
         />
       </div>
-      {solo && <div className="dreidel-side-sound"><SoundToggle /></div>}
+      {/* on the right: the sound on top, «Игры» under it, the hanukkiah of tonight → the blessings in the siddur (владелец, 09.12.2026) */}
+      {solo && <SideTools />}
       </div>
       {last && !spinning && (
         <div className={'dreidel-result' + (last.delta > 0 ? ' win' : last.delta < 0 ? ' lose' : '')} key={last.id}>

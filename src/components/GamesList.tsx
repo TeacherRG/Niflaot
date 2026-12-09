@@ -1,0 +1,70 @@
+import { useI18n } from '../i18n';
+import { GROUPS_TILE_KEY, LADDER_TILE_KEY, MELT_TILE_KEY, meltTile, CHAIN_TILE_KEY, chainTile, PATCHES_KEY, WORD_DAY_TILE_KEY, ZIP_KEY, dayGameTile, ladderTile, patchesTile, zipTile } from '../core/zipReminder';
+import { todayIso } from '../core/habit';
+import { chanukahNow } from '../core/chanukah';
+
+export type GameItem = { href: string; name: string; he: string; icon: string; sub: string; done: boolean; menorah: number | null };
+
+/** The games of the site with today's line each — the «Игры» tile of the home pages and the «Игры» page (#/games). */
+export function useGames(): GameItem[] {
+  const { t } = useI18n();
+  const read = (k: string) => {
+    try {
+      return localStorage.getItem(k);
+    } catch {
+      return null;
+    }
+  };
+  const today = todayIso();
+  const z = zipTile(read(ZIP_KEY), today);
+  const p = patchesTile(read(PATCHES_KEY), today);
+  const wd = dayGameTile(read(WORD_DAY_TILE_KEY), today);
+  const gr = dayGameTile(read(GROUPS_TILE_KEY), today);
+  const wl = ladderTile(read(LADDER_TILE_KEY), today);
+  const ml = meltTile(read(MELT_TILE_KEY), today);
+  const chn = chainTile(read(CHAIN_TILE_KEY), today);
+  const ch = chanukahNow();
+  // the candles lit this evening: tonight's (before the evening) or now's; the eighth day — all eight
+  const candles = ch ? (ch.kind === 'day8' ? 8 : ch.kind === 'until' ? 0 : ch.n) : 0;
+  const drSub = !ch
+    ? t('dr.tileSub')
+    : ch.kind === 'now'
+      ? t('dr.ch.now', { n: ch.n })
+      : ch.kind === 'tonight'
+        ? t('dr.ch.tonight', { n: ch.n })
+        : ch.kind === 'day8'
+          ? t('dr.ch.day8')
+          : t('dr.ch.until', { n: ch.days });
+  return [
+    { href: '#/dreidel', name: t('dr.title'), he: 'סְבִיבוֹן', icon: '🕎', sub: drSub, done: !ch, menorah: ch ? candles : null },
+    { href: '#/zip', name: 'Zip', he: 'פָּסוּק', icon: '🧩', sub: t(z.today ? 'home.zipDone' : 'home.zipNew', { n: z.l }), done: z.today, menorah: null },
+    { href: '#/patches', name: t('patches.short'), he: 'טְלָאִים', icon: '🟩', sub: t(p.today ? 'home.patchesDone' : 'home.patchesNew', { n: p.l }), done: p.today, menorah: null },
+    { href: '#/word-day', name: t('wd.title'), he: 'מִלַּת הַיּוֹם', icon: '🔤', sub: t(wd.today ? (wd.won ? 'home.wdWon' : 'home.wdLost') : 'home.wdNew'), done: wd.today, menorah: null },
+    { href: '#/groups', name: t('grp.title'), he: 'רְבִיעִיּוֹת', icon: '🟪', sub: t(gr.today ? (gr.won ? 'home.grpWon' : 'home.grpLost') : 'home.grpNew'), done: gr.today, menorah: null },
+    { href: '#/ladder', name: t('wl.title'), he: 'סֻלַּם מִלִּים', icon: '🪜', sub: t(wl.today ? (wl.won ? 'home.wlWon' : 'home.wlLost') : 'home.wlNew'), done: wl.today, menorah: null },
+    { href: '#/melt', name: t('ml.title'), he: 'בְּעַל פֶּה', icon: '📜', sub: ml.due ? t('home.mlDue', { n: ml.due }) : ml.learned ? t('home.mlDone', { n: ml.learned }) : t('home.mlNew'), done: ml.today && !ml.due, menorah: null },
+    { href: '#/chain', name: t('ch.title'), he: 'שַׁרְשֶׁרֶת', icon: '🔗', sub: chn.due ? t('home.chDue', { n: chn.due }) : chn.learned ? t('home.chDone', { n: chn.learned }) : t('home.chNew'), done: chn.today && !chn.due, menorah: null },
+  ];
+}
+
+/** The candles lit this evening (0 — before the first night), or null when it is not around Hanukkah. */
+export function tonightCandles(): number | null {
+  const ch = chanukahNow();
+  return ch ? (ch.kind === 'day8' ? 8 : ch.kind === 'until' ? 0 : ch.n) : null;
+}
+
+/** A small hanukkiah: eight candles and the shamash in the middle; `n` candles lit, added from the right (as on the dreidel page). */
+export function MiniMenorah({ n }: { n: number }) {
+  const { t } = useI18n();
+  return (
+    <span className="g-menorah" role="img" aria-label={n ? t('dr.ch.candles', { n }) : t('dr.ch.title')}>
+      {Array.from({ length: 9 }, (_, i) => {
+        const k = i < 4 ? i : i - 1;
+        const on = i === 4 || (n > 0 && k >= 8 - n);
+        return <i key={i} className={(i === 4 ? 'sh' : '') + (on ? ' on' : '')} />;
+      })}
+      <span className="g-menorah-base" />
+    </span>
+  );
+}
+
