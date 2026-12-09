@@ -394,7 +394,7 @@ function DreidelRules({ value, onChange }: { value: DreidelSettings; onChange: (
  * The page header — first on every dreidel page: «Ханука 5787 · חנוכה», the title, a line under it, the sound switch;
  * the night of Hanukkah right under it. `who` — the player's own name, as a chip next to the title.
  */
-function DreidelHead({ title, sub, who, art }: { title: string; sub?: string; who?: string; art?: boolean }) {
+function DreidelHead({ title, sub, who, art, noSound }: { title: string; sub?: string; who?: string; art?: boolean; noSound?: boolean }) {
   const { t, ui } = useI18n();
   return (
     <>
@@ -404,7 +404,7 @@ function DreidelHead({ title, sub, who, art }: { title: string; sub?: string; wh
           <h1>{title}{who && <span className="dreidel-who">{who}</span>}</h1>
         </div>
         {!art && <ChanukahBanner />}
-        <SoundToggle />
+        {!noSound && <SoundToggle />}
       </header>
       {art ? (
         <>
@@ -595,22 +595,33 @@ function GameBoard({ view, me, onSpin, onSettled, onNext, offline }: { view: Dre
   // (and only once the board shows this spin: in the first render after the server's answer the dreidel has not started yet —
   // without this check «Продолжать» flashed for a moment before the spin)
   const paused = shown.phase === 'playing' && !!view.waiting && !spinning && view.last?.id === shown.last?.id;
+  const potBox = (
+    <div className="dreidel-pot" aria-live="polite">
+      <img className={'dreidel-pot-pile' + (shown.pot ? '' : ' empty')} src={potPile(shown.pot)} alt="" aria-hidden="true" width={64} height={40} />
+      <span className="dreidel-pot-label">{t('dr.pot')}</span>
+      <b key={shown.pot} className="dreidel-pot-n">{shown.pot}</b>
+    </div>
+  );
+  const turnBox = shown.phase === 'playing' && (
+    <div className="dreidel-turn">
+      {shown.rounds && <span className="dreidel-round">{t('dr.round', { n: shown.round ?? 1, m: shown.rounds })}{solo ? ' ' : ' · '}</span>}
+      <span>{t(paused ? 'dr.nextUp' : 'dr.turn')}</span> <b>{(spinning ? view.last?.name : shown.turnName) ?? '—'}</b>
+    </div>
+  );
   return (
     <section ref={section} className={'dreidel-game' + (shown.phase === 'final' ? ' is-final' : '') + (paused ? ' is-paused' : '')}>
-      <div className="dreidel-stage">
-      <div className="dreidel-table">
-        <div className="dreidel-pot" aria-live="polite">
-          <img className={'dreidel-pot-pile' + (shown.pot ? '' : ' empty')} src={potPile(shown.pot)} alt="" aria-hidden="true" width={64} height={40} />
-          <span className="dreidel-pot-label">{t('dr.pot')}</span>
-          <b key={shown.pot} className="dreidel-pot-n">{shown.pot}</b>
+      <div className={'dreidel-stage' + (solo ? ' side' : '')}>
+      {/* a game on this device: the pot, the round and whose turn — beside the dreidel, not on it; the sound — on the right (владелец, 09.12.2026) */}
+      {solo && (
+        <div className="dreidel-side-info">
+          {potBox}
+          {turnBox}
         </div>
-        {shown.phase === 'playing' && (
-          <div className="dreidel-turn">
-            {shown.rounds && <span className="dreidel-round">{t('dr.round', { n: shown.round ?? 1, m: shown.rounds })} · </span>}
-            <span>{t(paused ? 'dr.nextUp' : 'dr.turn')}</span> <b>{(spinning ? view.last?.name : shown.turnName) ?? '—'}</b>
-          </div>
-        )}
-        <span className="dreidel-mark" aria-hidden="true">© {SITE_HOST} 5787</span>
+      )}
+      <div className="dreidel-table">
+        {!solo && potBox}
+        {!solo && turnBox}
+        {!solo && <span className="dreidel-mark" aria-hidden="true">© {SITE_HOST} 5787</span>}
         <Dreidel3D
           face={face}
           spinning={spinning}
@@ -620,6 +631,7 @@ function GameBoard({ view, me, onSpin, onSettled, onNext, offline }: { view: Dre
           tapLabel={local ? t('dr.spinName', { name: view.me?.name ?? '—' }) : t('dr.spin')}
         />
       </div>
+      {solo && <div className="dreidel-side-sound"><SoundToggle /></div>}
       </div>
       {last && !spinning && (
         <div className={'dreidel-result' + (last.delta > 0 ? ' win' : last.delta < 0 ? ' lose' : '')} key={last.id}>
@@ -1149,7 +1161,8 @@ function DreidelOffline({ kind, home }: { kind: 'bots' | 'local'; home?: boolean
   };
   return (
     <>
-    <DreidelHead title={t(local ? 'dr.localH' : 'dr.soloH')} />
+    {/* the first screen: no title — the game and «Организовать игру онлайн» (владелец, 09.12.2026) */}
+    {!home && <DreidelHead title={t(local ? 'dr.localH' : 'dr.soloH')} noSound />}
     {home && <OnlineBar />}
     <div className="dreidel-room dreidel-play">
       <GameBoard view={view} me offline={kind} onSpin={() => current && spin(current.pid)} onSettled={settled} />
