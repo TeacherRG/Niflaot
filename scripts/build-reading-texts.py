@@ -19,6 +19,11 @@ MACROS = {
     '@br': ['שהבורא | что Творец | that the Creator | dass der Schöpfer | що Творець',
             'יתברך | да будет благословенно | blessed be | gesegnet sei | хай буде благословенне',
             'שמו | Имя Его | His Name | Sein Name | Ім\'я Його'],
+    '@bt': ['אני | я | I | ich | я', 'בטוח | полагаюсь | trust | vertraue | покладаюся',
+            'בכל | всем | with all | von ganzem | усім', 'לבי | сердцем | my heart | Herzen | серцем',
+            'רק | только | only | nur | лише', 'בבורא | на Творца | in the Creator | auf den Schöpfer | на Творця',
+            'יתברך | да будет благословенно | blessed be | gesegnet sei | хай буде благословенне',
+            'שמו | Имя Его | His Name | Sein Name | Ім\'я Його'],
 }
 
 
