@@ -1,0 +1,36 @@
+/* «Игры» (#/games): every game as a big coloured tile */
+.gm-lead{margin:6px 0 0;color:var(--muted)}
+.gm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:18px}
+.gm-tile{position:relative;display:flex;flex-direction:column;gap:4px;min-height:150px;padding:18px 18px 16px;border-radius:18px;color:#fff;text-decoration:none;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s;background:var(--gm-bg)}
+.gm-tile:hover,.gm-tile:focus-visible{transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,26,51,.22)}
+.gm-tile::after{content:'→';position:absolute;inset-inline-end:16px;bottom:12px;font-size:20px;opacity:.8}
+.gm-tile.done::before{content:'✓';position:absolute;inset-inline-end:14px;top:12px;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.25);font-weight:700}
+.gm-icon{font-size:30px;line-height:1}
+.gm-name{font-size:22px;font-weight:700;line-height:1.15;margin-top:6px}
+.gm-he{align-self:flex-start;font-size:18px;opacity:.85}
+.gm-sub{margin-top:auto;padding-inline-end:24px;font-size:13.5px;line-height:1.3;opacity:.92}
+.gm-c0{--gm-bg:linear-gradient(135deg,#1E3A8A,#3B5BCC)}
+.gm-c1{--gm-bg:linear-gradient(135deg,#0F766E,#14A39A)}
+.gm-c2{--gm-bg:linear-gradient(135deg,#9A3412,#D9622B)}
+.gm-c3{--gm-bg:linear-gradient(135deg,#6B21A8,#9D4EDD)}
+.gm-c4{--gm-bg:linear-gradient(135deg,#7C2D12,#B45309)}
+.gm-c5{--gm-bg:linear-gradient(135deg,#166534,#2E9B54)}
+.gm-c6{--gm-bg:linear-gradient(135deg,#8A6414,#C79A2A)}
+.gm-c7{--gm-bg:linear-gradient(135deg,#9F1239,#D6456B)}
+.gm-tile .g-menorah{margin-top:4px}
+.gm-more-h{margin:26px 0 10px;font-size:18px}
+.gm-more{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.gm-more-a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none}
+.gm-more-a:hover{border-color:var(--gold-line)}
+.gm-more-i{font-size:24px}
+.gm-more-a b{display:block}
+.gm-more-a small{display:block;color:var(--muted);font-size:12.5px}
+@media (max-width:640px){
+  .gm-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .gm-tile{min-height:132px;padding:14px 12px 12px;border-radius:16px}
+  .gm-icon{font-size:24px}
+  .gm-name{font-size:17px}
+  .gm-he{font-size:15px}
+  .gm-sub{font-size:12px;padding-inline-end:16px}
+  .gm-tile::after{inset-inline-end:10px;bottom:8px;font-size:16px}
+}

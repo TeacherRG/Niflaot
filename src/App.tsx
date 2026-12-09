@@ -100,6 +100,7 @@ const LadderPage = page(() => import('./components/LadderPage'), 'LadderPage');
 const MeltPage = page(() => import('./components/MeltPage'), 'MeltPage');
 const ChainPage = page(() => import('./components/ChainPage'), 'ChainPage');
 const CalcPage = page(() => import('./components/CalcPage'), 'CalcPage');
+const GamesPage = page(() => import('./components/GamesPage'), 'GamesPage');
 const ClockPage = page(() => import('./components/ClockPage'), 'ClockPage');
 const KabbalahPage = page(() => import('./components/KabbalahPage'), 'KabbalahPage');
 const CoinsPage = page(() => import('./components/CoinsPage'), 'CoinsPage');
@@ -334,6 +335,8 @@ function Site() {
             <MeltPage key={route} id={view || undefined} n={variant} />
           ) : slug === 'chain' ? (
             <ChainPage key={route} id={view || undefined} part={variant} />
+          ) : slug === 'games' && !view ? (
+            <GamesPage />
           ) : slug === 'calc' && !view ? (
             <CalcPage />
           ) : slug === 'coins' && !view ? (
