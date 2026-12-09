@@ -72,6 +72,8 @@ export interface Library {
 
 /** проходной балл экзамена */
 export const EXAM_PASS = 0.8;
+/** экзамен от 90 % — +3 Pelecoin (каждая полка — раз в день; вдобавок к награде за первую сдачу) */
+export const EXAM_COIN = 0.9;
 /** интервалы повторения, дней: коробка 1…5 */
 export const REVIEW_DAYS = [1, 3, 7, 21, 60];
 

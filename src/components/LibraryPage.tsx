@@ -12,6 +12,7 @@ import { setOtherPage } from '../core/assistant';
 import { dayNo } from '../core/lashonStore';
 import { JEWISH } from '../library/jewish';
 import {
+  EXAM_COIN,
   EXAM_PASS,
   LIB_KEY,
   answerOf,
@@ -516,6 +517,7 @@ function Session({ run, ctx, store, onStore, onClose, onNext }: { run: Run; ctx:
       s = finishExam(s, lib, run.shelf, kids, pct, today);
       passed = pct >= EXAM_PASS * 100;
       if (passed && !was) earn('answer', `bx:${lib.id}:${run.shelf}${kids ? 'k' : ''}`);
+      if (pct >= EXAM_COIN * 100) earn('answer', `bx90:${lib.id}:${run.shelf}${kids ? 'k' : ''}:${today}`);
     } else earn('answer', `br:${lib.id}:${today}`);
     commit(s);
     celebrate(run.kind === 'exam' ? (passed ? 'grand' : 'small') : pct === 100 ? 'big' : 'small', !kids);
