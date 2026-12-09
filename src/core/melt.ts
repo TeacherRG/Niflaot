@@ -8,7 +8,7 @@ export const MELT_KEY = 'niflaot:melt';
 export const LEVELS = 5;
 /** the days to the next review for box 1…5 */
 export const INTERVALS = [0, 1, 3, 7, 21, 60];
-/** the mistakes a level allows */
+/** the mistakes a level allows (a peek counts as one); one more — the level stops at once */
 export const ALLOWED = 1;
 
 /** per unit (`<text>:<index>`): [last level passed 0–5, box 0–5, review day] */
@@ -37,6 +37,53 @@ export function splitWords(he: string): string[] {
 export const bare = (w: string) => w.replace(/[^א-ת]/g, '');
 /** the first letter of a word (the hint of levels 1–4) */
 export const firstLetter = (w: string) => w.match(/[א-ת]/)?.[0] ?? '';
+const FINAL: Record<string, string> = { ך: 'כ', ם: 'מ', ן: 'נ', ף: 'פ', ץ: 'צ' };
+/** the first letter as typed in «Первые буквы» (a final letter — as the regular one) */
+export const firstKey = (w: string) => {
+  const c = firstLetter(w);
+  return FINAL[c] ?? c;
+};
+/** the vowels off (the setting «Огласовки»): letters, maqaf, geresh */
+export const noNikud = (w: string) => w.normalize('NFC').replace(/[\u05B0-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]/g, '');
+const NAMES = /^(?:[והבלמכש]{0,2})(?:יהוה|אדני|אלוה|אל[הק](?:ים|י|ינו|יך|יכם|יהם|יו)|יה|שדי)$/;
+/** a Name of the Most High (not a distractor tile) */
+export const isName = (w: string) => NAMES.test(bare(w));
+
+/** how many letters a word has (the dots of the slot in «Первые буквы» at level 4) */
+export const letterCount = (w: string) => bare(w).length;
+
+/**
+ * The settings of the game (`niflaot:melt-view`, this device only): the transliteration under the words, the vowels,
+ * the translation of the verse, the way to answer — tiles or the first letter typed —, a bigger verse.
+ */
+export interface MeltView {
+  tr: boolean;
+  nikud: boolean;
+  trans: boolean;
+  input: 'tiles' | 'letters';
+  big: boolean;
+}
+export const VIEW_KEY = 'niflaot:melt-view';
+export function loadView(noHebrew: boolean): MeltView {
+  const base: MeltView = { tr: noHebrew, nikud: true, trans: true, input: 'tiles', big: false };
+  try {
+    const x = JSON.parse(localStorage.getItem(VIEW_KEY) ?? 'null');
+    if (x && typeof x === 'object')
+      return {
+        tr: typeof x.tr === 'boolean' ? x.tr : base.tr,
+        nikud: x.nikud !== false,
+        trans: x.trans !== false,
+        input: x.input === 'letters' ? 'letters' : 'tiles',
+        big: x.big === true,
+      };
+  } catch {}
+  return base;
+}
+export function saveView(v: MeltView) {
+  try {
+    localStorage.setItem(VIEW_KEY, JSON.stringify(v));
+  } catch {}
+}
 
 function hash(s: string): number {
   let h = 2166136261;
@@ -80,7 +127,8 @@ export function tilesOf(words: string[], hidden: Set<number>, level: number, poo
   const own = new Set(words.map(bare));
   const tiles = [...hidden].sort((a, b) => a - b).map((i) => words[i]);
   if (level >= 3) {
-    const others = shuffle(r, [...new Set(pool.filter((w) => !own.has(bare(w)) && bare(w).length > 1))]);
+    // a Name of the Most High is never a «wrong» tile
+    const others = shuffle(r, [...new Set(pool.filter((w) => !own.has(bare(w)) && bare(w).length > 1 && !isName(w)))]);
     tiles.push(...others.slice(0, 2));
   }
   return shuffle(r, tiles);
