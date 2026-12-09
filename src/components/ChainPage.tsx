@@ -17,6 +17,23 @@ import { MemorySettings } from './MemorySettings';
 
 const ALEPH_BET = [...'אבגדהוזחטיכלמנסעפצקרשת'];
 const ROWS = [ALEPH_BET.slice(0, 8), ALEPH_BET.slice(8, 15), ALEPH_BET.slice(15)];
+const INPUT_KEY = 'niflaot:chain-input';
+/** the chain's way to answer: tiles from the list, unless the player chose typing the first letters */
+function chainInput(): MeltView['input'] {
+  try {
+    return localStorage.getItem(INPUT_KEY) === 'letters' ? 'letters' : 'tiles';
+  } catch {
+    return 'tiles';
+  }
+}
+function saveChainInput(v: MeltView['input']) {
+  try {
+    if (v === 'letters') localStorage.setItem(INPUT_KEY, 'letters');
+    else localStorage.removeItem(INPUT_KEY);
+  } catch {
+    /* private mode */
+  }
+}
 /** every item of every list — the strange tiles */
 const POOL = CHAIN_LISTS.flatMap((l) => l.parts.flatMap((p) => p.items.map((x) => x[0])));
 
@@ -206,11 +223,15 @@ function Game({ list, p, store, setStore }: { list: ChainList; p: number; store:
   const part = list.parts[p];
   const n = part.items.length;
   const he = useMemo(() => part.items.map((x) => x[0]), [part]);
-  const [view, setViewState] = useState(() => loadView());
+  // the way to answer is the chain's own (owner, 09.12.2026: «изначально — выбирать из списка слов; печатать — более сложный уровень»):
+  // «Первые буквы», chosen in «Тающий стих», does not switch the chain to typing
+  const [view, setViewState] = useState<MeltView>(() => ({ ...loadView(), input: chainInput() }));
   const setView = (v: Partial<MeltView>) =>
     setViewState((x) => {
       const nv = { ...x, ...v };
-      saveView(nv);
+      if (v.input) saveChainInput(v.input);
+      const { input: _input, ...rest } = v;
+      if (Object.keys(rest).length) saveView({ ...loadView(), ...rest });
       return nv;
     });
   const review = chainLearned(store.u[unit]);
