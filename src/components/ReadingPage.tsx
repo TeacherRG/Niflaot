@@ -638,7 +638,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
         </div>
         <header className="tk-head">
           <p className="tk-kicker">
-            📖 {t('reading.title')} · {t('reading.h1')}
+            📖 {t('reading.title')} · {t(rambanLetter ? 'reading.texts' : 'reading.h1')}
           </p>
           <h1>
             {rambanLetter ? letterTitle : haazinu ? t('reading.haazinuTitle') : single ? t('reading.docChapter', { n: c }) : t('reading.book')}{' '}
@@ -715,8 +715,8 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
           </>
         )}
 
-        <Sheet open={sendOpen} onClose={() => setSendOpen(false)} title={t('reading.sendTitle')} closeLabel={t('menu.close')}>
-          <p className="rd-send-lead">{t('reading.sendLead')}</p>
+        <Sheet open={sendOpen} onClose={() => setSendOpen(false)} title={t(rambanLetter || haazinu ? 'reading.sendTitleText' : 'reading.sendTitle')} closeLabel={t('menu.close')}>
+          <p className="rd-send-lead">{t(rambanLetter || haazinu ? 'reading.sendLeadText' : 'reading.sendLead')}</p>
           <div className="rd-send-opts">
             <button type="button" className="rd-send-opt" disabled={!!sending} onClick={() => send('png')}>
               <span aria-hidden="true">🖼️</span>
@@ -920,7 +920,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
         )}
 
         {failed ? (
-          <p className="rd-note">{t('reading.failed')}</p>
+          <p className="rd-note">{t(rambanLetter ? 'reading.failedText' : 'reading.failed')}</p>
         ) : mine && !myPsalms.length ? (
           <p className="rd-note">
             {t('reading.noChapters')}{' '}
