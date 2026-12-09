@@ -359,6 +359,72 @@ export const CHAIN_LISTS: ChainList[] = [
     ],
   },
   {
+    id: 'history',
+    g: 'more',
+    title: {
+      ru: 'История еврейского народа',
+      en: 'The history of the Jewish people',
+      de: 'Die Geschichte des jüdischen Volkes',
+    },
+    he: 'תּוֹלְדוֹת עַם יִשְׂרָאֵל',
+    note: {
+      ru: 'у события — год от сотворения мира и по общему счёту; даты — по «Седер олам», как в «Хронологии»',
+      en: 'each event — the year from Creation and the common era; dates by Seder Olam, as in the Timeline',
+      de: 'bei jedem Ereignis — das Jahr seit der Erschaffung und nach allgemeiner Zeitrechnung; Daten nach Seder Olam',
+    },
+    parts: [
+      {
+        t: {
+          ru: 'Праотцы, Исход и Тора',
+          en: 'Patriarchs, Exodus and Torah',
+          de: 'Erzväter, Auszug und Tora',
+        },
+        items: [
+          ['אַבְרָהָם אָבִינוּ', 'Авраґам родился · 1948 · 1813 до н. э.', 'Avraham is born · 1948 · 1813 BCE', 'Awraham wird geboren · 1948 · 1813 v. d. Z.'],
+          ['עֲקֵדַת יִצְחָק', 'Акедат Ицхак · 2085 · 1676 до н. э.', 'The binding of Yitzchak · 2085 · 1676 BCE', 'Die Bindung Jizchaks · 2085 · 1676 v. d. Z.'],
+          ['יְרִידַת יַעֲקֹב לְמִצְרַיִם', 'Яаков спускается в Египет · 2238 · 1523 до н. э.', 'Yaakov goes down to Egypt · 2238 · 1523 BCE', 'Jaakow zieht nach Ägypten · 2238 · 1523 v. d. Z.'],
+          ['יְצִיאַת מִצְרַיִם', 'Исход из Египта · 2448 · 1313 до н. э.', 'The Exodus from Egypt · 2448 · 1313 BCE', 'Der Auszug aus Ägypten · 2448 · 1313 v. d. Z.'],
+          ['מַתַּן תּוֹרָה', 'Дарование Торы · 2448 · 1313 до н. э.', 'The giving of the Torah · 2448 · 1313 BCE', 'Die Gabe der Tora · 2448 · 1313 v. d. Z.'],
+          ['כְּנִיסַת יִשְׂרָאֵל לָאָרֶץ', 'Вход в Землю Израиля · 2488 · 1273 до н. э.', 'Entering the Land of Israel · 2488 · 1273 BCE', 'Einzug ins Land Israel · 2488 · 1273 v. d. Z.'],
+        ],
+      },
+      {
+        t: {
+          ru: 'Пророки и цари',
+          en: 'Prophets and kings',
+          de: 'Propheten und Könige',
+        },
+        items: [
+          ['שְׁמוּאֵל הַנָּבִיא', 'Пророк Шмуэль · 2871 · 890 до н. э.', 'The prophet Shmuel · 2871 · 890 BCE', 'Der Prophet Schmuel · 2871 · 890 v. d. Z.'],
+          ['דָּוִד הַמֶּלֶךְ', 'Царь Давид · 2884 · 877 до н. э.', 'King David · 2884 · 877 BCE', 'König David · 2884 · 877 v. d. Z.'],
+          ['שְׁלֹמֹה הַמֶּלֶךְ', 'Царь Шломо · 2924 · 837 до н. э.', 'King Shlomo · 2924 · 837 BCE', 'König Schlomo · 2924 · 837 v. d. Z.'],
+          ['בִּנְיַן בַּיִת רִאשׁוֹן', 'Построен Первый Храм · 2928 · 833 до н. э.', 'The First Temple is built · 2928 · 833 BCE', 'Der Erste Tempel wird gebaut · 2928 · 833 v. d. Z.'],
+          ['אֵלִיָּהוּ הַנָּבִיא', 'Пророк Элияґу · 3021 · 740 до н. э.', 'The prophet Eliyahu · 3021 · 740 BCE', 'Der Prophet Elijahu · 3021 · 740 v. d. Z.'],
+          ['יְשַׁעְיָהוּ הַנָּבִיא', 'Пророк Йешаяґу · 3140 · 621 до н. э.', 'The prophet Yeshayahu · 3140 · 621 BCE', 'Der Prophet Jeschajahu · 3140 · 621 v. d. Z.'],
+          ['יִרְמְיָהוּ הַנָּבִיא', 'Пророк Ирмеяґу · 3298 · 463 до н. э.', 'The prophet Yirmeyahu · 3298 · 463 BCE', 'Der Prophet Jirmejahu · 3298 · 463 v. d. Z.'],
+        ],
+      },
+      {
+        t: {
+          ru: 'Изгнание, Второй Храм, Талмуд',
+          en: 'Exile, Second Temple, Talmud',
+          de: 'Exil, Zweiter Tempel, Talmud',
+        },
+        items: [
+          ['חֻרְבַּן בַּיִת רִאשׁוֹן', 'Разрушен Первый Храм · 3338 · 423 до н. э.', 'The First Temple is destroyed · 3338 · 423 BCE', 'Der Erste Tempel wird zerstört · 3338 · 423 v. d. Z.'],
+          ['גָּלוּת בָּבֶל', 'Вавилонское изгнание · 3338 · 423 до н. э.', 'The Babylonian exile · 3338 · 423 BCE', 'Das babylonische Exil · 3338 · 423 v. d. Z.'],
+          ['נֵס פּוּרִים', 'Чудо Пурима · 3405 · 356 до н. э.', 'The miracle of Purim · 3405 · 356 BCE', 'Das Wunder von Purim · 3405 · 356 v. d. Z.'],
+          ['בִּנְיַן בַּיִת שֵׁנִי', 'Построен Второй Храм · 3408 · 353 до н. э.', 'The Second Temple is built · 3408 · 353 BCE', 'Der Zweite Tempel wird gebaut · 3408 · 353 v. d. Z.'],
+          ['עֶזְרָא הַסּוֹפֵר', 'Эзра-книжник · 3413 · 348 до н. э.', 'Ezra the Scribe · 3413 · 348 BCE', 'Esra der Schreiber · 3413 · 348 v. d. Z.'],
+          ['נֵס חֲנֻכָּה', 'Чудо Хануки · 3622 · 139 до н. э.', 'The miracle of Chanukah · 3622 · 139 BCE', 'Das Wunder von Chanukka · 3622 · 139 v. d. Z.'],
+          ['חֻרְבַּן בַּיִת שֵׁנִי', 'Разрушен Второй Храм · 3830 · 70 н. э.', 'The Second Temple is destroyed · 3830 · 70 CE', 'Der Zweite Tempel wird zerstört · 3830 · 70 n. d. Z.'],
+          ['חֲתִימַת הַמִּשְׁנָה', 'Записана Мишна · ≈ 3948 · ≈ 188 н. э.', 'The Mishnah is written down · ≈ 3948 · ≈ 188 CE', 'Die Mischna wird niedergeschrieben · ≈ 3948 · ≈ 188 n. d. Z.'],
+          ['חֲתִימַת הַתַּלְמוּד', 'Завершён Талмуд · ≈ 4235 · ≈ 475 н. э.', 'The Talmud is completed · ≈ 4235 · ≈ 475 CE', 'Der Talmud wird abgeschlossen · ≈ 4235 · ≈ 475 n. d. Z.'],
+        ],
+      },
+    ],
+  },
+  {
     id: 'amidah',
     g: 'more',
     title: {
