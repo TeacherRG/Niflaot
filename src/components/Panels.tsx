@@ -370,10 +370,9 @@ export function Panels() {
           ))}
           {admin && link('#/nigun', <Icon name="music" />, t('nigun.title'), t('nigun.menuSub'))}
           {/* «Курсы Академии» — the academy's own courses (owner, 27.10.2026): «Тайна Коэлета» so far */}
-          {group(<Icon name="award" />, t('menu.courses'), t('menu.coursesSub'), starts('#/koelet', '#/books', '#/chabad-books'), (
+          {group(<Icon name="award" />, t('menu.courses'), t('menu.coursesSub'), starts('#/koelet', '#/books'), (
             <>
               {link('#/books', num('ס', true), t('lib.title'), t('lib.menuSub'))}
-              {link('#/chabad-books', num('ח', true), t('chb.title'), t('chb.menuSub'))}
               {link('#/koelet', num('ק', true), t('koelet.title'), t('koelet.menuSub'))}
             </>
           ))}

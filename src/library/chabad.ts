@@ -1,16 +1,20 @@
 /**
- * «Библиотека Хабада» — 40 трудов: истоки и семь поколений Любавичских Ребе, пять полок (курс Академии `#/chabad-books`,
- * та же механика, что «Еврейская библиотека», src/core/library.ts). Наполнение — материалы владельца (09.12.2026,
- * «03 Наполнение · Библиотека Хабада · 40 произведений»); полки — как в «Цепочке» (`chabad-books` в src/core/chainLists.ts):
- * истоки и Алтер Ребе · Мителер Ребе · Цемах Цедек · Маґараш и Рашаб · Раяц и Ребе.
+ * «Библиотека Хабада» — последний раздел курса «Еврейская библиотека» (`#/books`), пять полок после «Мусар и каббала»:
+ * истоки и Алтер Ребе · Мителер Ребе · Цемах Цедек · Маґараш и Рашаб · Раяц и Ребе. Наполнение — материалы владельца
+ * (09.12.2026, «03 Наполнение · Библиотека Хабада · 40 произведений»); владелец, 09.12.2026: «не нужен отдельный курс —
+ * ещё один раздел в курсе еврейских книг, последний».
  *
  * Как просит наполнение: Бааль Шем Тов и Магид — предыстория, не Ребе Хабада; учение, записанное учениками, и собрание,
- * изданное после смерти, так и названы (`at: 'teaching'`, «издано посмертно»); время создания и первое издание — раздельно.
- * Где наполнение даёт только век («первая половина XIX века»), диапазон больше 60 лет — на экране век, не выдуманные годы.
+ * изданное после смерти, так и названы (`at: 'teaching'`, «издано посмертно»); время создания и первое издание — раздельно;
+ * книги, которые уже стоят на полках курса («Тания», «Шулхан арух Ґарав», «Тора ор», «Ликутей Тора», «Ликутей сихот»),
+ * здесь не повторяются. Где наполнение даёт только век, диапазон больше 60 лет — на экране век, не выдуманные годы.
  * Сверить (наполнение само это просит): «Амира ле-нохри» — какое издание, «Кунтрес ґа-авода» — годы, «Сидур им Дах» —
- * первое издание. Id — с `c-`: прогресс книг хранится по id, а в «Еврейской библиотеке» есть свои «Тания», «Тора ор».
+ * первое издание. Id — с `c-`.
  */
-import type { AuthorType, DateKind, L3, LibBook, Library } from '../core/library';
+import type { AuthorType, DateKind, L3, LibBook, Shelf } from '../core/library';
+
+/** номер первой полки раздела в курсе */
+const FIRST = 5;
 
 interface Author {
   a: L3;
@@ -19,25 +23,25 @@ interface Author {
 }
 const AU: Record<string, Author> = {
   besht: {
-    a: { ru: 'Бааль Шем Тов', en: 'The Baal Shem Tov', de: 'Der Baal Schem Tow' },
+    a: { ru: 'Бааль Шем Тов', en: 'the Baal Shem Tov', de: 'der Baal Schem Tow' },
     af: {
       ru: 'Учение рабби Исраэля Бааль Шем Това (≈ 1698–1760); собрали ученики и последователи',
-      en: 'The teachings of Rabbi Yisrael Baal Shem Tov (≈ 1698–1760); collected by his disciples and followers',
+      en: 'the teachings of Rabbi Yisrael Baal Shem Tov (≈ 1698–1760); collected by his disciples and followers',
       de: 'Die Lehre von Rabbi Jisrael Baal Schem Tow (≈ 1698–1760); gesammelt von seinen Schülern',
     },
     ah: 'רבי ישראל בעל שם טוב',
   },
   maggid: {
-    a: { ru: 'Магид из Межерича', en: 'The Maggid of Mezritch', de: 'Der Maggid von Mesritsch' },
+    a: { ru: 'Магид из Межерича', en: 'the Maggid of Mezritch', de: 'der Maggid von Mesritsch' },
     af: {
       ru: 'Учение рабби Дов-Бера, Великого Магида из Межерича (≈ 1704–1772); записали и издали ученики',
-      en: 'The teachings of Rabbi DovBer, the Maggid of Mezritch (≈ 1704–1772); written down and printed by his disciples',
+      en: 'the teachings of Rabbi DovBer, the Maggid of Mezritch (≈ 1704–1772); written down and printed by his disciples',
       de: 'Die Lehre von Rabbi Dow-Ber, dem Maggid von Mesritsch (≈ 1704–1772); aufgeschrieben und gedruckt von seinen Schülern',
     },
     ah: 'רבי דוב בער ממזריטש',
   },
-  alter: {
-    a: { ru: 'Алтер Ребе', en: 'The Alter Rebbe', de: 'Der Alter Rebbe' },
+  'alter-rebbe': {
+    a: { ru: 'Алтер Ребе', en: 'the Alter Rebbe', de: 'der Alter Rebbe' },
     af: {
       ru: 'Рабби Шнеур-Залман из Ляд, Алтер Ребе (1745–1812), основатель Хабада — первое поколение',
       en: 'Rabbi Schneur Zalman of Liadi, the Alter Rebbe (1745–1812), founder of Chabad — the first generation',
@@ -46,7 +50,7 @@ const AU: Record<string, Author> = {
     ah: 'רבי שניאור זלמן מליאדי',
   },
   mitteler: {
-    a: { ru: 'Мителер Ребе', en: 'The Mitteler Rebbe', de: 'Der Mitteler Rebbe' },
+    a: { ru: 'Мителер Ребе', en: 'the Mitteler Rebbe', de: 'der Mitteler Rebbe' },
     af: {
       ru: 'Рабби Дов-Бер Шнеури, Мителер Ребе (1773–1827) — второе поколение',
       en: 'Rabbi DovBer Schneuri, the Mitteler Rebbe (1773–1827) — the second generation',
@@ -55,7 +59,7 @@ const AU: Record<string, Author> = {
     ah: 'רבי דובער שניאורי',
   },
   tzemach: {
-    a: { ru: 'Цемах Цедек', en: 'The Tzemach Tzedek', de: 'Der Zemach Zedek' },
+    a: { ru: 'Цемах Цедек', en: 'the Tzemach Tzedek', de: 'der Zemach Zedek' },
     af: {
       ru: 'Рабби Менахем-Мендл Шнеерсон, Цемах Цедек (1789–1866) — третье поколение',
       en: 'Rabbi Menachem Mendel Schneersohn, the Tzemach Tzedek (1789–1866) — the third generation',
@@ -64,7 +68,7 @@ const AU: Record<string, Author> = {
     ah: 'רבי מנחם מענדל שניאורסאהן',
   },
   maharash: {
-    a: { ru: 'Маґараш', en: 'The Maharash', de: 'Der Maharasch' },
+    a: { ru: 'Маґараш', en: 'the Maharash', de: 'der Maharasch' },
     af: {
       ru: 'Рабби Шмуэль Шнеерсон, Маґараш (1834–1882) — четвёртое поколение',
       en: 'Rabbi Shmuel Schneersohn, the Maharash (1834–1882) — the fourth generation',
@@ -73,7 +77,7 @@ const AU: Record<string, Author> = {
     ah: 'רבי שמואל שניאורסאהן',
   },
   rashab: {
-    a: { ru: 'Рашаб', en: 'The Rashab', de: 'Der Raschab' },
+    a: { ru: 'Рашаб', en: 'the Rashab', de: 'der Raschab' },
     af: {
       ru: 'Рабби Шолом-Дов-Бер Шнеерсон, Рашаб (1860–1920) — пятое поколение',
       en: 'Rabbi Sholom DovBer Schneersohn, the Rashab (1860–1920) — the fifth generation',
@@ -82,7 +86,7 @@ const AU: Record<string, Author> = {
     ah: 'רבי שלום דובער שניאורסאהן',
   },
   rayatz: {
-    a: { ru: 'Раяц', en: 'The Rayatz', de: 'Der Rajaz' },
+    a: { ru: 'Раяц', en: 'the Rayatz', de: 'der Rajaz' },
     af: {
       ru: 'Рабби Йосеф-Ицхак Шнеерсон, Раяц (1880–1950) — шестое поколение',
       en: 'Rabbi Yosef Yitzchak Schneersohn, the Rayatz (1880–1950) — the sixth generation',
@@ -91,7 +95,7 @@ const AU: Record<string, Author> = {
     ah: 'רבי יוסף יצחק שניאורסאהן',
   },
   rebbe: {
-    a: { ru: 'Любавичский Ребе', en: 'The Lubavitcher Rebbe', de: 'Der Lubawitscher Rebbe' },
+    a: { ru: 'Любавичский Ребе', en: 'the Lubavitcher Rebbe', de: 'der Lubawitscher Rebbe' },
     af: {
       ru: 'Рабби Менахем-Мендл Шнеерсон, Любавичский Ребе (1902–1994) — седьмое поколение',
       en: 'Rabbi Menachem Mendel Schneerson, the Lubavitcher Rebbe (1902–1994) — the seventh generation',
@@ -127,7 +131,7 @@ const book = (r: Row): LibBook => {
   const au = AU[r.ak];
   return {
     id: r.id,
-    shelf: r.shelf,
+    shelf: r.shelf + FIRST,
     ...(r.kid ? { kid: true } : {}),
     he: r.he,
     t: r.t,
@@ -185,6 +189,7 @@ const ROWS: Row[] = [
   {
     id: 'c-maggid',
     shelf: 0,
+    kid: true,
     he: 'מגיד דבריו ליעקב',
     t: { ru: 'Магид дварав ле-Яаков', en: "Maggid Devarav LeYa'akov", de: 'Maggid Dewaraw leJaakow' },
     mean: { ru: '«Говорит слова Свои Яакову» (Теґилим 147:19)', en: '"He tells His words to Yaakov" (Tehillim 147:19)', de: '„Er verkündet Seine Worte Jaakow" (Tehillim 147,19)' },
@@ -214,72 +219,13 @@ const ROWS: Row[] = [
     },
   },
   {
-    id: 'c-tanya',
-    shelf: 0,
-    kid: true,
-    he: 'תניא',
-    t: { ru: 'Тания (Ликутей амарим)', en: 'Tanya (Likkutei Amarim)', de: 'Tanja (Likkutej Amarim)' },
-    mean: { ru: '«Учили» — первое слово книги; Ликутей амарим — «Собрание речений»', en: '"It was taught" — the first word; Likkutei Amarim — "Collected Sayings"', de: '„Es wurde gelehrt" — das erste Wort; Likkutej Amarim — „Gesammelte Worte"' },
-    ak: 'alter',
-    d: ['range', 1792, 1796],
-    dn: {
-      ru: 'Написана ≈ 1792–1796; первое издание — 1796 год, Славута',
-      en: 'Written ≈ 1792–1796; first printed in 1796 in Slavuta',
-      de: 'Geschrieben ≈ 1792–1796; erstmals gedruckt 1796 in Slawuta',
-    },
-    pl: { ru: 'Белоруссия; первое издание — Славута', en: 'Belarus; first printed in Slavuta', de: 'Weißrussland; erstmals gedruckt in Slawuta' },
-    s: {
-      ru: 'Основа учения Хабада: две души человека, борьба между ними, разум и чувства в служении Всевышнему; пять частей',
-      en: 'The foundation of Chabad: the two souls of a person, the struggle between them, mind and heart in serving G-d; five parts',
-      de: 'Die Grundlage von Chabad: die zwei Seelen des Menschen, ihr Kampf, Verstand und Gefühl im Dienst für G-tt; fünf Teile',
-    },
-    m: {
-      ru: '«Письменная Тора хасидута» — основной учебник Хабада',
-      en: 'The "Written Torah of Chassidut" — the basic textbook of Chabad',
-      de: 'Die „schriftliche Tora der Chassidut" — das Grundbuch von Chabad',
-    },
-    f: {
-      ru: 'Первую часть называют «Сефер шель бейнони» — «Книга среднего человека»',
-      en: 'Its first part is called "Sefer shel Beinonim" — "the Book of the Intermediate Person"',
-      de: 'Ihr erster Teil heißt „Sefer schel Bejnonim" — „das Buch des mittleren Menschen"',
-    },
-    href: '#/tanya',
-  },
-  {
-    id: 'c-sa-harav',
-    shelf: 0,
-    kid: true,
-    he: 'שולחן ערוך הרב',
-    t: { ru: 'Шульхан арух ґа-Рав', en: 'Shulchan Aruch HaRav', de: 'Schulchan Aruch Harav' },
-    mean: { ru: '«Накрытый стол Рава»', en: '"The Rav\'s Set Table"', de: '„Der gedeckte Tisch des Raw"' },
-    ak: 'alter',
-    d: ['range', 1770, 1810],
-    dn: {
-      ru: 'Писался ≈ 1770–1810; части выходили при жизни автора и после его смерти',
-      en: 'Written ≈ 1770–1810; parts appeared during the author\'s life and after his passing',
-      de: 'Geschrieben ≈ 1770–1810; Teile erschienen zu Lebzeiten des Autors und nach seinem Tod',
-    },
-    pl: RU,
-    s: {
-      ru: 'Еврейский закон по порядку — Шабат, праздники, молитва, повседневные заповеди — с объяснением, откуда каждое правило',
-      en: 'Jewish law in order — Shabbat, festivals, prayer, daily mitzvot — explaining where each rule comes from',
-      de: 'Das jüdische Gesetz der Reihe nach — Schabbat, Feiertage, Gebet, tägliche Mizwot — mit der Herkunft jeder Regel',
-    },
-    m: { ru: 'Основной источник ґалахи в Хабаде', en: 'The main source of halachah in Chabad', de: 'Die Hauptquelle der Halacha in Chabad' },
-    f: {
-      ru: 'Алтер Ребе начал его по просьбе своего учителя, Магида из Межерича',
-      en: 'The Alter Rebbe began it at the request of his teacher, the Maggid of Mezritch',
-      de: 'Der Alter Rebbe begann es auf Bitte seines Lehrers, des Maggid von Mesritsch',
-    },
-  },
-  {
     id: 'c-siddur',
     shelf: 0,
     kid: true,
     he: 'סידור עם דא״ח',
     t: { ru: 'Сидур им Дах', en: 'Siddur im Dach', de: 'Siddur im Dach' },
     mean: { ru: '«Сидур с хасидутом»: Дах — «Диврей Элоким хаим», «слова Б-га живого»', en: '"The siddur with Chassidut": Dach — "Divrei Elokim Chaim", "words of the living G-d"', de: '„Der Siddur mit Chassidut": Dach — „Diwrej Elokim Chajim", „Worte des lebendigen G-ttes"' },
-    ak: 'alter',
+    ak: 'alter-rebbe',
     d: ['range', 1751, 1812],
     dn: {
       ru: 'Конец XVIII — начало XIX века; издания и редакции выходили позднее',
@@ -301,64 +247,12 @@ const ROWS: Row[] = [
     href: '#/reading/siddur',
   },
   {
-    id: 'c-torah-or',
-    shelf: 0,
-    he: 'תורה אור',
-    t: { ru: 'Тора ор', en: 'Torah Ohr', de: 'Tora Or' },
-    mean: { ru: '«Тора — свет» (Мишлей 6:23)', en: '"The Torah is light" (Mishlei 6:23)', de: '„Die Tora ist Licht" (Mischlej 6,23)' },
-    ak: 'alter',
-    d: ['range', 1751, 1812],
-    dn: {
-      ru: 'Маамарим — конец XVIII — начало XIX века; первое издание — 1837 год, Копысь, посмертно',
-      en: 'The maamarim — late 18th – early 19th century; first printed in 1837 in Kopust, after the author\'s passing',
-      de: 'Die Maamarim — Ende 18. – Anfang 19. Jahrhundert; erstmals gedruckt 1837 in Kopys, nach dem Tod des Autors',
-    },
-    pl: { ru: 'Копысь, Российская империя', en: 'Kopust, the Russian Empire', de: 'Kopys, Russisches Reich' },
-    s: {
-      ru: 'Маамарим по главам Берешит и Шмот и о праздниках: сотворение мира, свет, душа, исход из Египта',
-      en: 'Maamarim on the portions of Bereishit and Shemot and on the festivals: Creation, light, the soul, the Exodus',
-      de: 'Maamarim zu den Abschnitten von Bereschit und Schemot und zu den Feiertagen: Schöpfung, Licht, Seele, Auszug',
-    },
-    m: { ru: 'Раскрывает внутренний смысл недельных глав', en: 'It reveals the inner meaning of the weekly portions', de: 'Es zeigt den inneren Sinn der Wochenabschnitte' },
-    f: {
-      ru: 'К печати её подготовил внук автора — Цемах Цедек',
-      en: "It was prepared for print by the author's grandson, the Tzemach Tzedek",
-      de: 'Für den Druck bereitete es der Enkel des Autors vor — der Zemach Zedek',
-    },
-  },
-  {
-    id: 'c-likutei-torah',
-    shelf: 0,
-    he: 'ליקוטי תורה',
-    t: { ru: 'Ликутей Тора', en: 'Likkutei Torah', de: 'Likkutej Tora' },
-    mean: { ru: '«Собрание Торы»', en: '"Collected Torah"', de: '„Gesammelte Tora"' },
-    ak: 'alter',
-    d: ['range', 1751, 1812],
-    dn: {
-      ru: 'Маамарим — конец XVIII — начало XIX века; первое издание — 1848 год, Житомир, посмертно',
-      en: 'The maamarim — late 18th – early 19th century; first printed in 1848 in Zhitomir, after the author\'s passing',
-      de: 'Die Maamarim — Ende 18. – Anfang 19. Jahrhundert; erstmals gedruckt 1848 in Schitomir, nach dem Tod des Autors',
-    },
-    pl: { ru: 'Житомир, Российская империя', en: 'Zhitomir, the Russian Empire', de: 'Schitomir, Russisches Reich' },
-    s: {
-      ru: 'Маамарим по главам Ваикра, Бемидбар и Дварим и о праздниках: душа, Тора, заповеди, молитва',
-      en: 'Maamarim on the portions of Vayikra, Bamidbar and Devarim and on the festivals: the soul, Torah, mitzvot, prayer',
-      de: 'Maamarim zu Wajikra, Bamidbar und Dewarim und zu den Feiertagen: Seele, Tora, Mizwot, Gebet',
-    },
-    m: { ru: 'Центральный источник для учёбы хасидута Хабада', en: 'A central source for studying Chabad Chassidut', de: 'Eine zentrale Quelle für das Lernen der Chabad-Chassidut' },
-    f: {
-      ru: 'Продолжает «Тора ор»: там Берешит и Шмот, здесь — остальные три книги Торы',
-      en: 'It continues Torah Ohr: there Bereishit and Shemot, here the other three books of the Torah',
-      de: 'Es setzt Tora Or fort: dort Bereschit und Schemot, hier die anderen drei Bücher der Tora',
-    },
-  },
-  {
     id: 'c-maamarei-azk',
     shelf: 0,
     he: 'מאמרי אדמו״ר הזקן',
     t: { ru: 'Маамарей Адмур ґа-Закен', en: 'Maamarei Admur HaZaken', de: 'Maamarej Admur Hasaken' },
     mean: { ru: '«Маамарим Старого Ребе»', en: '"The Maamarim of the Elder Rebbe"', de: '„Die Maamarim des alten Rebbe"' },
-    ak: 'alter',
+    ak: 'alter-rebbe',
     d: ['range', 1770, 1812],
     dn: {
       ru: 'Маамарим ≈ 1770–1812; собрания выходили в XIX–XX веках',
@@ -381,10 +275,11 @@ const ROWS: Row[] = [
   {
     id: 'c-igeret-hakodesh',
     shelf: 0,
+    kid: true,
     he: 'אגרת הקודש',
     t: { ru: 'Игерет ґа-кодеш', en: 'Iggeret HaKodesh', de: 'Iggeret Hakodesch' },
     mean: { ru: '«Святое послание»', en: '"The Holy Epistle"', de: '„Der heilige Brief"' },
-    ak: 'alter',
+    ak: 'alter-rebbe',
     d: ['range', 1751, 1812],
     dn: {
       ru: 'Письма — конец XVIII — начало XIX века; вошли в Тания (четвёртая часть) в XIX веке',
@@ -411,7 +306,7 @@ const ROWS: Row[] = [
     he: 'אמירה לנכרי',
     t: { ru: 'Амира ле-нохри', en: 'Amirah LeNochri', de: 'Amira leNochri' },
     mean: { ru: '«Просьба к нееврею»', en: '"Asking a non-Jew"', de: '„Die Bitte an einen Nichtjuden"' },
-    ak: 'alter',
+    ak: 'alter-rebbe',
     d: ['range', 1751, 1812],
     dn: {
       ru: 'Конец XVIII — начало XIX века; год отдельного издания нужно проверить',
@@ -1098,36 +993,9 @@ const ROWS: Row[] = [
     },
   },
   {
-    id: 'c-likutei-sichot',
-    shelf: 4,
-    kid: true,
-    he: 'ליקוטי שיחות',
-    t: { ru: 'Ликутей сихот', en: 'Likkutei Sichot', de: 'Likkutej Sichot' },
-    mean: { ru: '«Собрание бесед»', en: '"Collected Talks"', de: '„Gesammelte Gespräche"' },
-    ak: 'rebbe',
-    d: ['range', 1950, 1992],
-    dn: {
-      ru: 'Беседы 1950–1992; издаётся с 1958 года, основная серия — 39 томов',
-      en: 'Talks of 1950–1992; printed from 1958, the main series has 39 volumes',
-      de: 'Gespräche von 1950–1992; gedruckt seit 1958, die Hauptreihe hat 39 Bände',
-    },
-    pl: NY,
-    s: {
-      ru: 'Беседы о недельных главах, праздниках, Раши и Талмуде: ґалаха, хасидут, воспитание, Машиах и Геула',
-      en: 'Talks on the weekly portions, festivals, Rashi and the Talmud: halachah, Chassidut, education, Moshiach and Redemption',
-      de: 'Gespräche zu Wochenabschnitten, Feiertagen, Raschi und Talmud: Halacha, Chassidut, Erziehung, Moschiach und Erlösung',
-    },
-    m: { ru: 'Один из главных источников учения седьмого Ребе', en: "One of the main sources of the seventh Rebbe's teaching", de: 'Eine der Hauptquellen der Lehre des siebten Rebbe' },
-    f: {
-      ru: 'Большую часть бесед Ребе сам редактировал перед печатью',
-      en: 'The Rebbe himself edited most of the talks before print',
-      de: 'Den größten Teil der Gespräche hat der Rebbe selbst vor dem Druck bearbeitet',
-    },
-    href: '#/sicha',
-  },
-  {
     id: 'c-torat-menachem',
     shelf: 4,
+    kid: true,
     he: 'תורת מנחם',
     t: { ru: 'Торат Менахем', en: 'Torat Menachem', de: 'Torat Menachem' },
     mean: { ru: '«Тора Менахема»', en: '"The Torah of Menachem"', de: '„Die Tora Menachems"' },
@@ -1198,19 +1066,13 @@ const ROWS: Row[] = [
   },
 ];
 
-export const CHABAD: Library = {
-  id: 'chabad',
-  he: 'ספריית חב״ד',
-  title: { ru: 'Библиотека Хабада', en: 'The Chabad Library', de: 'Die Chabad-Bibliothek' },
-  path: 'chabad-books',
-  course: 'chabad',
-  tx: 'chb',
-  shelves: [
-    { he: 'מקורות ואדמו״ר הזקן', t: { ru: 'Истоки и Алтер Ребе', en: 'The sources and the Alter Rebbe', de: 'Die Quellen und der Alter Rebbe' }, color: 'tchelet' },
+
+export const CHABAD_SHELVES: Shelf[] = [
+    { he: 'מקורות ואדמו״ר הזקן', t: { ru: 'Истоки и Алтер Ребе', en: 'The sources and the Alter Rebbe', de: 'Die Quellen und der Alter Rebbe' }, color: 'tchelet', section: { ru: 'Библиотека Хабада', en: 'The Chabad Library', de: 'Die Chabad-Bibliothek' } },
     { he: 'אדמו״ר האמצעי', t: { ru: 'Мителер Ребе', en: 'The Mitteler Rebbe', de: 'Der Mitteler Rebbe' }, color: 'gold' },
     { he: 'הצמח צדק', t: { ru: 'Цемах Цедек', en: 'The Tzemach Tzedek', de: 'Der Zemach Zedek' }, color: 'green' },
     { he: 'מהר״ש ורש״ב', t: { ru: 'Маґараш и Рашаб', en: 'The Maharash and the Rashab', de: 'Der Maharasch und der Raschab' }, color: 'plum' },
     { he: 'הריי״צ והרבי', t: { ru: 'Раяц и Ребе', en: 'The Rayatz and the Rebbe', de: 'Der Rajaz und der Rebbe' }, color: 'red' },
-  ],
-  books: ROWS.map(book),
-};
+];
+
+export const CHABAD_BOOKS: LibBook[] = ROWS.map(book);

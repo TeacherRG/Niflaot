@@ -123,3 +123,6 @@
 .lib-check-btn .he{grid-row:span 2;align-self:center;font-family:var(--f-he);font-size:18px;color:var(--lib-deep)}
 .lib-check-btn small{color:var(--muted)}
 .lib-check-btn:hover{background:var(--lib-soft)}
+.lib-section{display:grid;gap:2px;margin-top:14px;padding-block:10px 2px;border-top:2px solid var(--gold);text-align:center}
+.lib-section small{color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+.lib-section b{font-size:22px}
