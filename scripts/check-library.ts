@@ -23,6 +23,7 @@ import {
   makeLesson,
   makeReview,
   mergeLibrary,
+  namesAuthor,
   progressOf,
   recordAnswer,
   shelfBooks,
@@ -71,6 +72,9 @@ for (const b of lib.books) {
   for (const l of LANGS) {
     const title = b.t[l].replace(/^(The|Der|Die|Das) /, '').toLowerCase();
     if (title.length > 3 && b.s[l].toLowerCase().includes(title)) fail(`${b.id}.s.${l}: names the book itself`);
+    // название не называет автора: иначе вопрос «Какую книгу написал …?» отвечен в самом варианте
+    const author = b.a[l].replace(/^(the|der|die|das|рав|rabbi|раби) /i, '').toLowerCase();
+    if (author.length > 3 && b.t[l].toLowerCase().includes(author) && !namesAuthor(b)) fail(`${b.id}.t.${l}: the title names its author «${b.a[l]}»`);
   }
 }
 for (let s = 0; s < lib.shelves.length; s++) {
@@ -90,6 +94,9 @@ if (comparable(book(lib, 'mishnah-berurah'), book(lib, 'aruch-hashulchan'))) fai
 
 // ── вопросы ──
 function checkQ(c: Ctx, q: Question, where: string) {
+  // ответ не в самом вопросе: в «Какую книгу написал X?» ни одно название не называет X
+  if (q.t === 'author' || q.t === 'work' || q.t === 'pairs')
+    for (const id of q.t === 'pairs' ? q.ids : q.t === 'work' ? [q.b, ...q.opts] : [q.b]) if (namesAuthor(book(c.lib, id))) fail(`${where}: ${id} — its title names its author`);
   const label = (id: string) => {
     const b = book(lib, id);
     return q.t === 'author' || q.t === 'work' ? b.ak : q.t === 'when' ? whenLabel(b, c.lang, c.kids) : b.id;
