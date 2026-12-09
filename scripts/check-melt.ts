@@ -5,7 +5,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { MELT_TEXTS } from '../src/core/meltTexts';
-import { INTERVALS, LEVELS, dayOf, dueUnits, finishLevel, hiddenAt, hiddenCount, splitWords, startLevel, tilesOf, bare, firstKey, isName, noNikud, type MeltStore } from '../src/core/melt';
+import { INTERVALS, LEVELS, dayOf, dueUnits, finishLevel, hiddenAt, hiddenCount, splitWords, startLevel, tilesOf, bare, firstKey, isName, noNikud, addMine, removeMine, type MeltStore } from '../src/core/melt';
 import { meltTile } from '../src/core/zipReminder';
 import ru from '../src/i18n/locales/ru';
 import en from '../src/i18n/locales/en';
@@ -130,6 +130,18 @@ for (const w of ['שְׁמַע', 'יִשְׂרָאֵל', 'הַמַּלְאָךְ
           for (const w of tiles) if (!own.has(bare(w)) && isName(w)) fail(`${x.id}: a Name as a strange tile`);
         }
     }
+}
+
+
+// «Мои стихи из Мишлей»: added once, kept through the levels, taken out without losing the progress
+{
+  let m: MeltStore = addMine(addMine({ u: {} }, 'pr3:4'), 'pr3:4');
+  m = addMine(m, 'pr1:6');
+  if (m.m?.join() !== 'pr3:4,pr1:6') fail(`addMine: ${m.m}`);
+  const r = finishLevel(m, 'pr3:4', 1, 0, D);
+  if (r.store.m?.join() !== 'pr3:4,pr1:6' || !r.store.u['pr3:4']) fail('finishLevel keeps «my verses»');
+  const x = removeMine(r.store, 'pr3:4');
+  if (x.m?.join() !== 'pr1:6' || !x.u['pr3:4']) fail('removeMine keeps the progress');
 }
 
 // the texts of the page
