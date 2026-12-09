@@ -5364,6 +5364,14 @@ button.wl-tile:hover{border-color:var(--tchelet,#2B4F95)}
 .ch-dots span{width:10px;height:10px;border-radius:50%;background:var(--line)}
 .ch-dots .on{background:var(--ok,#2e7d4f)}
 .ch-dots .now{background:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
+.ch-whole{margin:12px auto;max-width:560px;text-align:center}
+.ch-whole .ch-chain{text-align:start;margin:10px 0 14px}
+.ch-whole .ch-he{transition:opacity .35s,filter .35s}
+.ch-hiding .ch-slot{animation:ch-hide .5s ease both}
+.ch-hiding .ch-link:nth-child(2) .ch-slot{animation-delay:.04s}.ch-hiding .ch-link:nth-child(3) .ch-slot{animation-delay:.08s}.ch-hiding .ch-link:nth-child(4) .ch-slot{animation-delay:.12s}.ch-hiding .ch-link:nth-child(5) .ch-slot{animation-delay:.16s}.ch-hiding .ch-link:nth-child(n+6) .ch-slot{animation-delay:.2s}
+@keyframes ch-hide{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ch-hiding .ch-slot{animation:none}}
+.ch-whole-btn{display:block;margin:8px auto 0}
 .ch-new{text-align:center;margin:12px auto;padding:18px 14px;border-radius:16px;background:var(--surface);border:2px solid var(--gold);max-width:520px}
 .ch-new-h{margin:0;color:var(--gold-deep,#8a6420);font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
 .ch-new-he{font-size:40px;margin:6px 0 0;line-height:1.3;color:var(--tchelet-deep,#1F3D7A)}

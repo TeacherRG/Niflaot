@@ -1163,7 +1163,6 @@ function DreidelOffline({ kind, home }: { kind: 'bots' | 'local'; home?: boolean
         {hintNode}
         {home ? <HomeLinks /> : <a className="dreidel-copy" href="#/dreidel">{t('dr.withFriends')}</a>}
       </div>
-      <CoinNote text={t('dr.soloCoins')} />
       </>
     );
   // on one phone the board belongs to whoever's turn it is; against the computer — to you
@@ -1199,7 +1198,6 @@ function DreidelOffline({ kind, home }: { kind: 'bots' | 'local'; home?: boolean
       {home && <HomeLinks />}
       {hintNode}
     </div>
-    <CoinNote text={t('dr.soloCoins')} />
     </>
   );
 }
