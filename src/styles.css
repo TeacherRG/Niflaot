@@ -5429,6 +5429,15 @@ button.wl-tile:hover{border-color:var(--tchelet,#2B4F95)}
 @keyframes ml-pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.ml-added{animation:none}}
 .ml-about{margin-top:26px}
+.ml-fold{margin:18px 0;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.ml-fold summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:2px;padding:12px 44px 12px 14px;position:relative}
+.ml-fold summary::-webkit-details-marker{display:none}
+.ml-fold summary::after{content:'▾';position:absolute;inset-inline-end:16px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--ink-2);transition:transform .2s}
+.ml-fold[open] summary::after{transform:translateY(-50%) rotate(180deg)}
+.ml-fold[open] summary{border-bottom:1px solid var(--line-soft,var(--line))}
+.ml-fold-t{font-weight:700;font-size:17px}
+.ml-fold-s{font-size:14px;color:var(--ink-2)}
+.ml-fold .ml-texts{padding:12px}
 .ml-about p{margin:6px 0;line-height:1.5}
 /* «Цепочка»: плитки — всегда на экране (владелец, 09.12.2026: «не вмещается в экран весь выбор») — панель внизу, цепочка — компактнее */
 .ch-dock{margin:10px 0 0}

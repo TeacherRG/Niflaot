@@ -189,6 +189,7 @@ function Home({ store, setStore }: { store: MeltStore; setStore: (s: MeltStore) 
   const today = todayIso();
   const due = dueUnits(store, today);
   const total = Object.values(store.u).filter((s) => learned(s)).length;
+  const learnedTexts = MELT_TEXTS.filter((x) => x.units.every((_, i) => learned(store.u[unitId(x.id, i)]))).length;
   const label = (unit: string) => {
     const [tid, i] = unit.split(':');
     const href = `#/melt/${tid}/${Number(i) + 1}`;
@@ -236,8 +237,11 @@ function Home({ store, setStore }: { store: MeltStore; setStore: (s: MeltStore) 
 
         <BookBox book="ps" store={store} setStore={setStore} />
 
-        <section className="ml-box">
-          <h2>{t('ml.textsH')}</h2>
+        <details className="ml-fold">
+          <summary>
+            <span className="ml-fold-t">{t('ml.textsH')}</span>
+            <span className="ml-fold-s">{t('ml.textsS', { n: MELT_TEXTS.length, k: learnedTexts })}</span>
+          </summary>
           <ul className="ml-texts">
             {MELT_TEXTS.map((x) => {
               const done = x.units.filter((_, i) => learned(store.u[unitId(x.id, i)])).length;
@@ -262,7 +266,7 @@ function Home({ store, setStore }: { store: MeltStore; setStore: (s: MeltStore) 
               );
             })}
           </ul>
-        </section>
+        </details>
 
         <details className="ml-set ml-about">
           <summary>{t('ml.howH')}</summary>
