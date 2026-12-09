@@ -66,8 +66,9 @@ export interface MeltView {
   big: boolean;
 }
 export const VIEW_KEY = 'niflaot:melt-view';
-export function loadView(noHebrew: boolean): MeltView {
-  const base: MeltView = { tr: noHebrew, nikud: true, trans: true, input: 'tiles', big: false };
+/** the transliteration is off until the player turns it on (owner, 09.12.2026: «транслит не нужен изначально»). */
+export function loadView(): MeltView {
+  const base: MeltView = { tr: false, nikud: true, trans: true, input: 'tiles', big: false };
   try {
     const x = JSON.parse(localStorage.getItem(VIEW_KEY) ?? 'null');
     if (x && typeof x === 'object')

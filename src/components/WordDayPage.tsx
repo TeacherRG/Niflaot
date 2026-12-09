@@ -14,6 +14,7 @@ import { letterName } from '../core/letterNames';
 import { readHebrew } from '../core/translit';
 import { inDeck, loadDict, markKnown, markLearn, useWordStore, type Dict, type WordLang } from '../core/words';
 import { skeleton } from '../core/groups';
+import { Sheet } from './ui';
 import {
   ALEPH_BET,
   LENGTH,
@@ -35,6 +36,9 @@ import {
 
 /** the keyboard: the alphabet in three rows, right to left */
 const ROWS = [ALEPH_BET.slice(0, 8), ALEPH_BET.slice(8, 15), ALEPH_BET.slice(15)];
+const HOWTO_KEY = 'niflaot:word-day-howto';
+/** hints: 1 — what the word means, 2 — and its first (rightmost) letter */
+const HINTS = 2;
 
 /**
  * `#/word-day` — «Слово дня» (src/core/wordDay.ts): guess the word of the Tanakh in 6 tries; green — the right place, gold — in
@@ -53,6 +57,22 @@ export function WordDayPage() {
   const [msg, setMsg] = useState('');
   const [shake, setShake] = useState(false);
   const [copied, setCopied] = useState(false);
+  // the rules: open by themselves on the first visit (owner, 09.12.2026: «совершенно непонятная игра… где правила?»)
+  const [howto, setHowto] = useState(() => {
+    try {
+      return !localStorage.getItem(HOWTO_KEY);
+    } catch {
+      return false;
+    }
+  });
+  const closeHowto = () => {
+    setHowto(false);
+    try {
+      localStorage.setItem(HOWTO_KEY, '1');
+    } catch {
+      /* private mode */
+    }
+  };
 
   useEffect(() => {
     document.title = `${t('wd.title')} · ${t('app.title')}`;
@@ -67,6 +87,7 @@ export function WordDayPage() {
   const word = list ? answerOf(list, n) : null;
   const answer = word ? skeleton(word.he) : '';
   const guesses = store.cur?.d === today ? store.cur.g : [];
+  const hints = store.cur?.d === today ? (store.cur.h ?? 0) : 0;
   const won = guesses.includes(answer);
   const done = won || guesses.length >= TRIES;
   const marks = useMemo(() => keyMarks(guesses, answer), [guesses.join(), answer]);
@@ -89,7 +110,7 @@ export function WordDayPage() {
     const g = [...guesses, typed];
     const win = typed === answer;
     const over = win || g.length >= TRIES;
-    const rec: WordDayStore = { ...store, cur: { d: today, g } };
+    const rec: WordDayStore = { ...store, cur: { d: today, g, ...(hints ? { h: hints } : {}) } };
     if (over) rec.d = { ...store.d, [today]: win ? g.length : 0 };
     saveWordDay(rec);
     setStore(rec);
@@ -101,7 +122,14 @@ export function WordDayPage() {
       feedback(g.length <= 2 ? 'perfect' : 'finish');
     } else feedback(over ? 'wrong' : 'pair');
     if (over) markStudied();
-  }, [done, forms, typed, known, guesses, answer, store, today, adults, t]);
+  }, [done, forms, typed, known, guesses, answer, store, today, adults, hints, t]);
+
+  const takeHint = () => {
+    if (done || hints >= HINTS) return;
+    const rec: WordDayStore = { ...store, cur: { d: today, g: guesses, h: hints + 1 } };
+    saveWordDay(rec);
+    setStore(rec);
+  };
 
   const press = useCallback(
     (k: string) => {
@@ -148,7 +176,7 @@ export function WordDayPage() {
     t('wd.shareText', {
       n,
       result: won ? `${guesses.length}/${TRIES}` : `X/${TRIES}`,
-      squares: squares(guesses, answer),
+      squares: squares(guesses, answer) + (hints ? `\n💡 ${hints}` : ''),
       link: routeLink('word-day', ref, locale),
     });
   const share = async () => {
@@ -191,17 +219,51 @@ export function WordDayPage() {
           </h1>
           <p className="ws-lead">{t('wd.lead', { n: LENGTH, k: TRIES })}</p>
         </header>
-        <div className="zip-bar">
+        <div className="zip-bar wd-bar-top">
           <span className="zip-level">{t('grp.no', { n })}</span>
-          <span className="zip-ref">{t('wd.tries', { k: guesses.length, n: TRIES })}</span>
+          <span className="wd-lives" role="img" aria-label={t('wd.livesLabel', { k: TRIES - guesses.length, n: TRIES })} title={t('wd.livesLabel', { k: TRIES - guesses.length, n: TRIES })}>
+            {Array.from({ length: TRIES }, (_, i) => (
+              <i key={i} className={i < TRIES - guesses.length ? 'on' : ''} aria-hidden="true">
+                ♥
+              </i>
+            ))}
+          </span>
+          {!done && hints < HINTS && (
+            <button type="button" className="wd-help wd-hint-btn" onClick={takeHint} aria-label={t(hints ? 'wd.hint2' : 'wd.hint1')} title={t(hints ? 'wd.hint2' : 'wd.hint1')}>
+              💡
+            </button>
+          )}
+          <button type="button" className="wd-help" onClick={() => setHowto(true)} aria-label={t('wd.howtoH')} title={t('wd.howtoH')}>
+            ?
+          </button>
         </div>
 
         <div className="wd-grid" role="grid" aria-label={t('wd.gridLabel')}>
           {rows}
         </div>
+        {!done && hints > 0 && (
+          <p className="wd-hintbox">
+            💡 {t('wd.hintMeaning')} <b>{dict.tr[word.id]}</b>
+            {hints > 1 && (
+              <>
+                {' · '}
+                {t('wd.hintFirst')}{' '}
+                <span className="he" lang="he">
+                  {display(answer[0], 0)}
+                </span>
+              </>
+            )}
+          </p>
+        )}
         {!done && (
           <p className={`zip-how${shake ? ' zip-warn' : ''}`} role="status" aria-live="polite">
-            {msg || t('wd.how')}
+            {msg || (
+              <span className="wd-legend">
+                <span><i className="wd-dot g" />{t('wd.mark.g')}</span>
+                <span><i className="wd-dot y" />{t('wd.mark.y')}</span>
+                <span><i className="wd-dot b" />{t('wd.mark.b')}</span>
+              </span>
+            )}
           </p>
         )}
 
@@ -313,6 +375,36 @@ export function WordDayPage() {
           </ul>
         </section>
       </div>
+      <Sheet open={howto} onClose={closeHowto} title={t('wd.howtoH')} closeLabel={t('wd.howtoGo')}>
+        <div className="wd-howto">
+          <p>{t('wd.howto1', { n: LENGTH, k: TRIES })}</p>
+          <p>{t('wd.howto2', { n: LENGTH })}</p>
+          <div className="wd-row wd-ex" dir="rtl" aria-hidden="true">
+            {[['ש', 'g'], ['ל', 'y'], ['ו', 'b'], ['ם', 'b']].map(([c, m], i) => (
+              <span key={i} className={`wd-cell ${m}`} lang="he">
+                {c}
+              </span>
+            ))}
+          </div>
+          <ul className="pt-rules wd-rules">
+            <li>
+              <span className="wd-cell g">ש</span> {t('wd.ex.g')}
+            </li>
+            <li>
+              <span className="wd-cell y">ל</span> {t('wd.ex.y')}
+            </li>
+            <li>
+              <span className="wd-cell b">ו</span>
+              <span className="wd-cell b">ם</span> {t('wd.ex.b')}
+            </li>
+          </ul>
+          <p>{t('wd.howto3')}</p>
+          <p>{t('wd.howto4')}</p>
+          <button type="button" className="btn gold" onClick={closeHowto} data-autofocus>
+            {t('wd.howtoGo')}
+          </button>
+        </div>
+      </Sheet>
       <Colophon />
     </>
   );

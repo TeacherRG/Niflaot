@@ -206,7 +206,7 @@ function Game({ list, p, store, setStore }: { list: ChainList; p: number; store:
   const part = list.parts[p];
   const n = part.items.length;
   const he = useMemo(() => part.items.map((x) => x[0]), [part]);
-  const [view, setViewState] = useState(() => loadView(heLevel === 'none'));
+  const [view, setViewState] = useState(() => loadView());
   const setView = (v: Partial<MeltView>) =>
     setViewState((x) => {
       const nv = { ...x, ...v };
@@ -370,7 +370,7 @@ function Game({ list, p, store, setStore }: { list: ChainList; p: number; store:
                   {read(x[0])}
                 </small>
               )}
-              {view.trans && <small className="ch-tr">{trOf(x, lang)}</small>}
+              {view.trans && <small className="ch-tr"><TrText s={trOf(x, lang)} /></small>}
             </>
           ) : (
             <span className={`ml-slot ch-slot${letters ? ' dots' : ''}`} lang="he">
@@ -419,7 +419,7 @@ function Game({ list, p, store, setStore }: { list: ChainList; p: number; store:
                 {read(item[0])}
               </p>
             )}
-            {view.trans && <p className="ch-new-t">{trOf(item, lang)}</p>}
+            {view.trans && <p className="ch-new-t"><TrText s={trOf(item, lang)} /></p>}
             <p className="ml-how">{step === 1 ? t('ch.showFirst') : t('ch.showP', { n: step })}</p>
             <button type="button" className="btn primary ml-go" onClick={() => setPhase('recall')}>
               {step === 1 ? t('ch.go1') : t('ch.go', { n: step })}
@@ -552,6 +552,22 @@ function Game({ list, p, store, setStore }: { list: ChainList; p: number; store:
         <MemorySettings view={view} set={setView} />
       </div>
       <Colophon />
+    </>
+  );
+}
+
+/** «Авраґам родился · 1948 · 1813 до н. э.» — the years after « · » in their own colour (owner, 09.12.2026: «года выделить цветом») */
+function TrText({ s }: { s: string }) {
+  const [text, ...years] = s.split(' · ');
+  if (!years.length || !/\d/.test(years[0])) return <>{s}</>;
+  return (
+    <>
+      {text}
+      {years.map((y, i) => (
+        <span key={i} className="ch-year">
+          {y}
+        </span>
+      ))}
     </>
   );
 }
