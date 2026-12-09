@@ -125,8 +125,10 @@ const comparableKids = (a: LibBook, b: LibBook) => comparable(a, b) && (centuryO
 
 export type Fact = 'a' | 'd' | 's';
 const BIT: Record<Fact, number> = { a: 1, d: 2, s: 4 };
-/** что нужно знать о книге: у спорной даты — без времени */
-export const needOf = (b: LibBook) => (b.d.k === 'disputed' ? BIT.a | BIT.s : BIT.a | BIT.d | BIT.s);
+/** название называет автора («Комментарий Раши на Тору»): вопрос «кто написал?» отвечен в самом названии */
+export const namesAuthor = (b: LibBook) => b.t.ru.toLowerCase().includes(b.a.ru.toLowerCase());
+/** что нужно знать о книге: у спорной даты — без времени; у книги, названной по автору, — без автора */
+export const needOf = (b: LibBook) => (b.d.k === 'disputed' ? BIT.a | BIT.s : BIT.a | BIT.d | BIT.s) & (namesAuthor(b) ? ~BIT.a : ~0);
 
 export type Question =
   | { t: 'card'; b: string }
@@ -242,11 +244,14 @@ const nOpts = (c: Ctx) => (c.kids ? 3 : 4);
 const pool = (c: Ctx) => programme(c.lib, c.kids);
 
 export function askAuthor(c: Ctx, r: () => number, b: LibBook): Question {
+  if (namesAuthor(b)) return askAbout(c, r, b);
   return { t: 'author', b: b.id, opts: options(r, b, pool(c), nOpts(c), (x) => x.ak) };
 }
 /** автор → книга: только если у автора одна книга среди вариантов */
 export function askWork(c: Ctx, r: () => number, b: LibBook): Question {
-  const others = pool(c).filter((x) => x.ak !== b.ak);
+  if (namesAuthor(b)) return askAbout(c, r, b);
+  // книга, названная по автору, — не вариант: её легко отбросить по названию
+  const others = pool(c).filter((x) => x.ak !== b.ak && !namesAuthor(x));
   return { t: 'work', b: b.id, opts: options(r, b, [b, ...others], nOpts(c), (x) => x.ak) };
 }
 export function askWhen(c: Ctx, r: () => number, b: LibBook): Question | null {
@@ -291,14 +296,14 @@ export function askOrder(c: Ctx, r: () => number, within: LibBook[], n = 4): Que
 /** соединить 4 названия с авторами (авторы разные) */
 export function askPairs(c: Ctx, r: () => number, within: LibBook[]): Question | null {
   const pick: LibBook[] = [];
-  for (const b of shuffle(r, within)) if (pick.length < 4 && pick.every((x) => x.ak !== b.ak)) pick.push(b);
-  for (const b of shuffle(r, pool(c))) if (pick.length < 4 && pick.every((x) => x.ak !== b.ak && x.id !== b.id)) pick.push(b);
+  for (const b of shuffle(r, within)) if (pick.length < 4 && !namesAuthor(b) && pick.every((x) => x.ak !== b.ak)) pick.push(b);
+  for (const b of shuffle(r, pool(c))) if (pick.length < 4 && !namesAuthor(b) && pick.every((x) => x.ak !== b.ak && x.id !== b.id)) pick.push(b);
   return pick.length >= 3 ? { t: 'pairs', ids: pick.map((b) => b.id) } : null;
 }
 /** «Найди ошибку»: одна строка карточки — от другой книги (с другим автором / временем / содержанием) */
 export function askFix(c: Ctx, r: () => number, b: LibBook): Question {
   const kinds: Fact[] = b.d.k === 'disputed' ? ['a', 's'] : ['a', 'd', 's'];
-  const wrong = kinds[Math.floor(r() * kinds.length)];
+  const wrong = kinds.filter((k) => k !== 'a' || !namesAuthor(b))[Math.floor(r() * (kinds.length - (namesAuthor(b) ? 1 : 0)))];
   const others = pool(c).filter((x) => x.id !== b.id && (wrong === 'a' ? x.ak !== b.ak : wrong === 'd' ? x.d.k !== 'disputed' && whenLabel(x, c.lang, c.kids) !== whenLabel(b, c.lang, c.kids) && comparable(x, b) : true));
   if (!others.length) return { t: 'fix', b: b.id, wrong: 'a', from: pool(c).find((x) => x.ak !== b.ak)!.id };
   const from = others[Math.floor(r() * others.length)];
