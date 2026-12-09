@@ -18,6 +18,7 @@ import { ReadingSettings, useReadingLook } from './ReadingSettings';
 import { ReadingMenu } from './ReadingMenu';
 import { translitToken } from '../core/tehillimTranslit';
 import { shareFiles, type ShareBlock, type ShareDoc } from '../core/readingShare';
+import { routeLink } from '../core/site';
 import { readingText } from '../core/readingTexts';
 import {
   CHAPTERS,
@@ -222,6 +223,20 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
   const [sendOpen, setSendOpen] = useState(false);
   const [sending, setSending] = useState<'' | 'png' | 'pdf'>('');
   const [sent, setSent] = useState<'' | 'shared' | 'saved' | 'failed'>('');
+  // прямая ссылка на этот текст (владелец, 09.12.2026: «нужна ссылка прямо на этот текст, а не на приложение»);
+  // «Мои главы» — список только в браузере читателя, поэтому — главы по одной не передать: ссылка на Теґилим
+  const shareRoute = letter
+    ? `reading/${chapter}`
+    : haazinu
+      ? 'reading/haazinu'
+      : single
+        ? `reading/${c}`
+        : week
+          ? `reading/week/${weekDay}`
+          : daily
+            ? `reading/day/${dailyDay}`
+            : 'reading';
+  const shareLink = routeLink(shareRoute, 'share');
   const shareDoc = (): ShareDoc => {
     const showHe = !trOn || view.tr !== 'tr';
     const blocks: ShareBlock[] = [];
@@ -270,6 +285,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
       dir: trOn || glOn ? view.trDir : 'rtl',
       heBig: (glOn || view.tr === 'duo') && view.trBig === 'he',
       footer: '© niflaot.app',
+      link: shareLink,
     };
   };
   const send = async (kind: 'png' | 'pdf') => {
@@ -278,7 +294,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
     try {
       const doc = shareDoc();
       const name = letter ? letter.file : haazinu ? 'haazinu' : single ? `tehillim-${c}` : daily ? `tehillim-day-${dailyDay}` : week ? `tehillim-week-${weekDay}` : 'tehillim-mine';
-      const r = await shareFiles(doc, kind, name, `${doc.title}${doc.subtitle ? ` · ${doc.subtitle}` : ''} — niflaot.app`, (n, of) => t('reading.sendPage', { n, m: of }));
+      const r = await shareFiles(doc, kind, name, `${doc.title}${doc.subtitle ? ` · ${doc.subtitle}` : ''} — ${shareLink}`, (n, of) => t('reading.sendPage', { n, m: of }));
       setSent(r);
     } catch {
       setSent('failed');

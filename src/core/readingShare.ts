@@ -33,6 +33,8 @@ export interface ShareDoc {
   heBig: boolean;
   /** подпись внизу каждой страницы */
   footer: string;
+  /** прямая ссылка на этот текст — строкой внизу страницы, в PDF ещё и нажимается */
+  link?: string;
 }
 
 const W = 1080;
@@ -259,10 +261,17 @@ export async function renderSharePages(d: ShareDoc, pageLabel: (n: number, of: n
     ctx.font = `600 22px ${F.body}`;
     ctx.fillStyle = GOLD;
     ctx.textAlign = 'left';
-    ctx.fillText(d.footer, M, H - 62);
+    ctx.fillText(d.footer, M, d.link ? H - 80 : H - 62);
     ctx.fillStyle = MUTED;
     ctx.textAlign = 'right';
-    if (pages.length > 1) ctx.fillText(pageLabel(pi + 1, pages.length), W - M, H - 62);
+    if (pages.length > 1) ctx.fillText(pageLabel(pi + 1, pages.length), W - M, d.link ? H - 80 : H - 62);
+    if (d.link) {
+      // адрес без https:// и ?ref — короче, его можно и набрать
+      ctx.textAlign = 'left';
+      ctx.font = `500 20px ${F.body}`;
+      ctx.fillStyle = MUTED;
+      ctx.fillText(shortLink(d.link), M, H - 48, CW);
+    }
     return c;
   });
 }
@@ -270,8 +279,11 @@ export async function renderSharePages(d: ShareDoc, pageLabel: (n: number, of: n
 const blobOf = (c: HTMLCanvasElement, type: string, q?: number) =>
   new Promise<Blob>((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error('toBlob failed'))), type, q));
 
-/** PDF из страниц: каждая страница — JPEG во весь лист A4 */
-export async function pagesToPdf(pages: HTMLCanvasElement[]): Promise<Blob> {
+/** «https://niflaot.app/?ref=share#/reading/23» → «niflaot.app/#/reading/23» */
+export const shortLink = (url: string) => url.replace(/^https?:\/\//, '').replace(/\?[^#]*/, '');
+
+/** PDF из страниц: каждая страница — JPEG во весь лист A4; `link` — нажимается вся полоса подписи внизу */
+export async function pagesToPdf(pages: HTMLCanvasElement[], link?: string): Promise<Blob> {
   const jpegs = await Promise.all(pages.map(async (p) => new Uint8Array(await (await blobOf(p, 'image/jpeg', 0.9)).arrayBuffer())));
   const enc = new TextEncoder();
   const chunks: Uint8Array[] = [];
@@ -292,14 +304,16 @@ export async function pagesToPdf(pages: HTMLCanvasElement[]): Promise<Blob> {
   const pw = 595.28;
   const ph = Math.round((pw * H) / W * 100) / 100;
   const n = pages.length;
-  // 1 — каталог, 2 — страницы, дальше по три объекта на страницу: страница, содержимое, картинка
+  // 1 — каталог, 2 — страницы, дальше по три объекта на страницу: страница, содержимое, картинка; ссылка — последним объектом
+  const total = 3 + n * 3 + (link ? 1 : 0);
+  const annot = link ? ` /Annots [${total - 1} 0 R]` : '';
   push('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
   obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
   obj(2, `<< /Type /Pages /Count ${n} /Kids [${pages.map((_, i) => `${3 + i * 3} 0 R`).join(' ')}] >>`);
   pages.forEach((p, i) => {
     const pg = 3 + i * 3;
     const draw = `q ${pw} 0 0 ${ph} 0 0 cm /Im0 Do Q`;
-    obj(pg, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im0 ${pg + 2} 0 R >> >> /Contents ${pg + 1} 0 R >>`);
+    obj(pg, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im0 ${pg + 2} 0 R >> >> /Contents ${pg + 1} 0 R${annot} >>`);
     obj(pg + 1, `<< /Length ${draw.length} >>\nstream\n${draw}\nendstream`);
     obj(pg + 2, () => {
       push(`<< /Type /XObject /Subtype /Image /Width ${p.width} /Height ${p.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegs[i].length} >>\nstream\n`);
@@ -307,8 +321,12 @@ export async function pagesToPdf(pages: HTMLCanvasElement[]): Promise<Blob> {
       push('\nendstream');
     });
   });
+  if (link) {
+    // полоса подписи (низ страницы, 130 px из H) — нажатие открывает текст на сайте
+    const y = Math.round((ph * 130) / H * 100) / 100;
+    obj(total - 1, `<< /Type /Annot /Subtype /Link /Rect [0 0 ${pw} ${y}] /Border [0 0 0] /A << /S /URI /URI (${link.replace(/[()\\]/g, (ch) => `\\${ch}`)}) >> >>`);
+  }
   const xref = len;
-  const total = 3 + n * 3;
   push(`xref\n0 ${total}\n0000000000 65535 f \n`);
   for (let k = 1; k < total; k++) push(`${String(offsets[k]).padStart(10, '0')} 00000 n \n`);
   push(`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
@@ -320,7 +338,7 @@ export async function shareFiles(d: ShareDoc, kind: 'png' | 'pdf', name: string,
   const pages = await renderSharePages(d, pageLabel);
   const files =
     kind === 'pdf'
-      ? [new File([await pagesToPdf(pages)], `${name}.pdf`, { type: 'application/pdf' })]
+      ? [new File([await pagesToPdf(pages, d.link)], `${name}.pdf`, { type: 'application/pdf' })]
       : await Promise.all(pages.map(async (p, i) => new File([await blobOf(p, 'image/png')], pages.length > 1 ? `${name}-${i + 1}.png` : `${name}.png`, { type: 'image/png' })));
   if (navigator.canShare?.({ files })) {
     try {
