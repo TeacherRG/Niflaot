@@ -5427,3 +5427,41 @@ button.wl-tile:hover{border-color:var(--tchelet,#2B4F95)}
   .ch .ch-link.put:not(.cur) .ch-he{font-size:20px}
   .ch .ch-num{width:24px;height:24px;font-size:12px}
 }
+
+/* «Слово дня»: ♥ — попытки, «?» — правила, подсказка, легенда цветов под полем (владелец, 09.12.2026: «совершенно непонятная игра») */
+.wd-bar-top{align-items:center}
+.wd-lives{display:inline-flex;gap:2px;font-size:18px;line-height:1;direction:ltr}
+.wd-lives i{font-style:normal;color:var(--line)}
+.wd-lives i.on{color:#C8463D}
+.wd-help{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:800;font-size:16px;cursor:pointer;flex:none}
+.wd-hintbox{margin:4px 0 0;text-align:center;font-size:15px}
+.wd-hintbox .he{font-size:20px}
+.wd-bar-top{gap:8px}
+.wd-bar-top .wd-lives{margin-inline-start:auto}
+.wd-hint-btn{border-color:var(--gold);font-size:15px}
+.wd-legend{display:inline-flex;flex-wrap:wrap;gap:2px 10px;justify-content:center;font-size:12.5px}
+.wd-legend span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.wd-dot{display:inline-block;width:14px;height:14px;border-radius:4px}
+.wd-dot.g{background:var(--wd-g)}.wd-dot.y{background:var(--wd-y)}.wd-dot.b{background:var(--wd-b)}
+.wd-howto{--wd-g:#4E9F57;--wd-y:#C9A227;--wd-b:#8A8F98}
+.wd-howto p{margin:0 0 10px;line-height:1.5}
+.wd-howto .wd-ex{display:grid;grid-template-columns:repeat(4,46px);gap:5px;justify-content:center;margin:6px 0 10px}
+.wd-howto .wd-ex .wd-cell{width:46px;height:46px;font-size:24px}
+.wd-howto .btn{width:100%;margin-top:6px}
+/* the editor's ✎ must not cover the keyboard of the word games */
+html:has(.wd-keys) .admin-fab{display:none}
+.wd-howto .pt-rules li{display:flex;align-items:center;gap:6px}
+.wd-howto .pt-rules .wd-cell{width:30px;height:30px;font-size:18px;flex:none}
+
+/* «Цепочка»: звенья соединены линией — номер к номеру (владелец, 09.12.2026: «усилить ощущение цепочки, тонкое соединение»); годы — цветом */
+.ch-chain{gap:8px}
+.ch-link{position:relative}
+.ch-link::before,.ch-link::after{content:'';position:absolute;inset-inline-start:25px;width:2px;background:var(--gold);opacity:.55}
+.ch-link::before{top:-9px;height:calc(50% + 9px)}
+.ch-link::after{top:50%;bottom:-1px}
+.ch-link:first-child::before,.ch-link:last-child::after{display:none}
+.ch-num{position:relative;z-index:1;background:var(--surface);border:2px solid var(--gold);box-sizing:border-box}
+.ch-link.put .ch-num{border-color:var(--ok,#2e7d4f);background:var(--ok,#2e7d4f);color:#fff}
+.ch-link.cur .ch-num{background:var(--tchelet,#2B4F95);border-color:var(--tchelet,#2B4F95);color:#fff}
+.ch-year{display:inline-block;direction:ltr;unicode-bidi:isolate;margin-inline-start:6px;padding:0 6px;border-radius:6px;background:var(--gold-soft);color:var(--gold-deep,#8a6420);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ch-year+.ch-year{background:none;padding:0;margin-inline-start:4px;color:var(--muted);font-weight:500}

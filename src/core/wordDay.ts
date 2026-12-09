@@ -5,7 +5,7 @@
  * (первые 2500), не глагол (словарная форма глагола — инфинитив), не арамейское, не Имя, и именно так оно написано в
  * Пророках и Писаниях; существительное, прилагательное или наречие (не имя, не народ, не частица). Попытка — любое слово из 4 букв, которое есть в Пророках и Писаниях (public/tanakh/words/forms-4.json,
  * собирает scripts/word-day-forms.ts из файлов дней; Имён Всевышнего там нет). Конечные буквы = обычные.
- * `niflaot:word-day` = {d: {<дата>: попыток (0 — не угадано)}, cur: {d: дата, g: [попытки]}} — только на устройстве.
+ * `niflaot:word-day` = {d: {<дата>: попыток (0 — не угадано)}, cur: {d: дата, g: [попытки], h: подсказок}} — только на устройстве.
  */
 
 import { root } from './tanakh';
@@ -102,7 +102,8 @@ export function loadForms(len = LENGTH): Promise<Set<string>> {
 
 export interface WordDayStore {
   d: Record<string, number>;
-  cur?: { d: string; g: string[] };
+  /** today's game: tries and the hints taken (1 — the meaning, 2 — and the first letter) */
+  cur?: { d: string; g: string[]; h?: number };
 }
 export function loadWordDay(): WordDayStore {
   try {
