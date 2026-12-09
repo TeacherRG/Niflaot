@@ -5400,3 +5400,19 @@ button.wl-tile:hover{border-color:var(--tchelet,#2B4F95)}
 .ml-pr-x{border:0;background:none;color:var(--muted);font-size:18px;line-height:1;padding:6px 10px;cursor:pointer}
 .ml-pr-x:hover{color:var(--bad,#c0392b)}
 .ml-pr-addline{text-align:center;margin:8px 0}
+/* «Цепочка»: плитки — всегда на экране (владелец, 09.12.2026: «не вмещается в экран весь выбор») — панель внизу, цепочка — компактнее */
+.ch-dock{margin:10px 0 0}
+.ch-dock .ml-tiles,.ch-dock .ml-keys{margin:8px 0 0}
+.ch .ch-link.cur{scroll-margin-bottom:220px;scroll-margin-top:70px}
+@media (max-width:640px){
+  .ch-dock{position:sticky;bottom:0;z-index:5;margin:10px -16px 0;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -6px 16px rgba(0,0,0,.06)}
+  html.tabbed .ch-dock{bottom:calc(60px + env(safe-area-inset-bottom,0px));padding-bottom:8px}
+  .ch-dock .ml-tools{margin:0}
+  .ch-dock .ml-tiles{gap:6px}
+  .ch-dock .ml-tile{font-size:19px;padding:5px 10px;min-height:42px}
+  .ch .ch-chain{gap:4px}
+  .ch .ch-link{padding:4px 10px;min-height:40px;gap:8px}
+  .ch .ch-link.put:not(.cur) .ch-body{flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:0 8px}
+  .ch .ch-link.put:not(.cur) .ch-he{font-size:20px}
+  .ch .ch-num{width:24px;height:24px;font-size:12px}
+}
