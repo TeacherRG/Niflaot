@@ -1037,14 +1037,14 @@ function DreidelOffline({ kind, home }: { kind: 'bots' | 'local'; home?: boolean
   const fallback = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const myName = account?.user.nick || t('dr.you');
   const local = kind === 'local';
-  const playerNames = () => names.map((n, i) => n.trim() || t('dr.playerN', { n: i + 1 }));
-  function newRoom(): DreidelRoomState {
+  function newRoom(names_ = names): DreidelRoomState {
+    const playerNames = () => names_.map((n, i) => n.trim() || t('dr.playerN', { n: i + 1 }));
     const next: DreidelRoomState = { phase: 'lobby', turn: 0, pot: 0, spinId: 0, players: [], ...rules };
     if (local) {
       const list = playerNames();
       // two players may not share a name: the board tells them apart by it
       list.forEach((n, i) => next.players.push({ pid: 'p' + i, name: list.indexOf(n) === i ? n : `${n} (${i + 1})`, coins: 0 }));
-      writeJSON(LOCAL_KEY, { names: names.map((n) => n.trim()), rules });
+      writeJSON(LOCAL_KEY, { names: names_.map((n) => n.trim()), rules });
     } else {
       next.players.push({ pid: 'me', name: myName, coins: 0 });
       for (let i = 1; i <= bots; i++) next.players.push({ pid: 'bot' + i, name: bots === 1 ? t('dr.bot') : t('dr.botN', { n: i }), coins: 0 });
@@ -1055,6 +1055,14 @@ function DreidelOffline({ kind, home }: { kind: 'bots' | 'local'; home?: boolean
   }
   const [room, setRoom] = useState<DreidelRoomState | null>(() => (home ? newRoom() : null));
   const play = () => { setBusy(false); setRoom(newRoom()); };
+  /** «＋ Добавить игрока» during a game on one phone: a new game with one more player (at the very start — at once, later — after asking). */
+  const addPlayer = () => {
+    if (names.length >= LOCAL_MAX) { hint({ title: t('dr.h.fullT'), body: t('dr.localMax', { n: LOCAL_MAX }) }); return; }
+    const more = [...names, ''];
+    const go = () => { setNames(more); setBusy(false); setRoom(newRoom(more)); };
+    if (!room || room.spinId === 0 || room.phase === 'final') go();
+    else hint({ title: t('dr.addT'), body: t('dr.addP', { n: more.length }), action: { label: t('dr.addGo'), onClick: go } });
+  };
   const spin = (pid: string) => {
     setRoom((r) => {
       if (!r) return r;
@@ -1147,9 +1155,11 @@ function DreidelOffline({ kind, home }: { kind: 'bots' | 'local'; home?: boolean
       <GameBoard view={view} me offline={kind} onSpin={() => current && spin(current.pid)} onSettled={settled} />
       <div className="dreidel-host-actions">
         {room.phase === 'final' && <button className="btn dreidel-primary" onClick={play}>{t('dr.again')}</button>}
+        {local && <button className="btn" onClick={addPlayer}>{t('dr.addPlayer')}</button>}
         <button className="btn" onClick={() => setRoom(null)}>{t('dr.newGame')}</button>
       </div>
       {home && <HomeLinks />}
+      {hintNode}
     </div>
     <CoinNote text={t('dr.soloCoins')} />
     </>
