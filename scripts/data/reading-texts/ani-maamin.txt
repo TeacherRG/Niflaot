@@ -1,0 +1,177 @@
+# Пословный перевод «Ани маамин» (13 принципов Рамбама): иврит без огласовок | ru | en | de | uk
+# @am — «אני מאמין באמונה שלמה», @br — «שהבורא יתברך שמו»
+# 1
+@am
+@br
+הוא | Он | He | Er | Він
+בורא | Творец | creates | erschafft | Творець
+ומנהיג | и Правитель | and guides | und lenkt | і Правитель
+לכל | всех | all | alle | усіх
+הברואים | созданий | the creatures | Geschöpfe | створінь
+והוא | и Он | and He | und Er | і Він
+לבדו | один | alone | allein | один
+עשה | сделал | made | hat gemacht | зробив
+ועושה | и делает | and makes | und macht | і робить
+ויעשה | и сделает | and will make | und wird machen | і зробить
+לכל | все | all | alle | усі
+המעשים | дела | the deeds | Werke | справи
+# 2
+@am
+@br
+הוא | Он | He is | Er ist | Він
+יחיד | Един | One | einzig | Єдиний
+ואין | и нет | and there is no | und es gibt keine | і немає
+יחידות | единства | oneness | Einheit | єдності
+כמוהו | как Его | like His | wie Seine | як Його
+בשום | ни в каком | in any | in keiner | ні в якому
+פנים | виде | way | Weise | вигляді
+והוא | и Он | and He | und Er | і Він
+לבדו | один | alone | allein | один
+אלהינו | наш Б-г | is our G-d | unser G-tt | наш Б-г
+היה | был | was | war | був
+הוה | есть | is | ist | є
+ויהיה | и будет | and will be | und wird sein | і буде
+# 3
+@am
+@br
+אינו | не | is not | ist kein | не є
+גוף | тело | a body | Körper | тіло
+ולא | и не | and not | und nicht | і не
+ישיגוהו | постигнут Его | will grasp Him | erfassen Ihn | осягнуть Його
+משיגי | свойства | the traits | Eigenschaften | властивості
+הגוף | тела | of the body | des Körpers | тіла
+ואין | и нет | and there is no | und es gibt kein | і немає
+לו | у Него | to Him | Ihm | у Нього
+שום | никакого | any | irgendein | жодної
+דמיון | подобия | likeness | Gleichnis | подоби
+כלל | вовсе | at all | überhaupt | зовсім
+# 4
+@am
+@br
+הוא | Он | He is | Er ist | Він
+ראשון | первый | first | der Erste | перший
+והוא | и Он | and He is | und Er ist | і Він
+אחרון | последний | last | der Letzte | останній
+# 5
+@am
+@br
+לו | Ему | to Him | zu Ihm | Йому
+לבדו | одному | alone | allein | одному
+ראוי | подобает | it is fitting | ist es recht | належить
+להתפלל | молиться | to pray | zu beten | молитися
+ואין | и не | and it is not | und es ist nicht | і не
+לזולתו | другому | to another | zu einem anderen | іншому
+ראוי | подобает | fitting | recht | належить
+להתפלל | молиться | to pray | zu beten | молитися
+# 6
+@am
+שכל | что все | that all | dass alle | що всі
+דברי | слова | the words | Worte | слова
+נביאים | пророков | of the prophets | der Propheten | пророків
+אמת | истина | are true | sind wahr | істина
+# 7
+@am
+שנבואת | что пророчество | that the prophecy | dass die Prophetie | що пророцтво
+משה | Моше | of Moshe | Mosches | Моше
+רבנו | учителя нашего | our teacher | unseres Lehrers | учителя нашого
+עליו | на нём | upon him | auf ihm | на ньому
+השלום | мир | be peace | sei Frieden | мир
+היתה | была | was | war | було
+אמתית | истинной | true | wahr | істинним
+ושהוא | и что он | and that he | und dass er | і що він
+היה | был | was | war | був
+אב | отцом | the father | Vater | батьком
+לנביאים | пророков | of the prophets | der Propheten | пророків
+לקודמים | бывших | who came | die waren | що були
+לפניו | до него | before him | vor ihm | до нього
+ולבאים | и пришедших | and who came | und die kamen | і що прийшли
+אחריו | после него | after him | nach ihm | після нього
+# 8
+@am
+שכל | что вся | that the entire | dass die ganze | що вся
+התורה | Тора | Torah | Tora | Тора
+המצויה | находящаяся | found | die sich befindet | що є
+עתה | сейчас | now | jetzt | тепер
+בידינו | в наших руках | in our hands | in unseren Händen | у наших руках
+היא | она | is | sie ist | вона
+הנתונה | данная | the one given | die gegebene | дана
+למשה | Моше | to Moshe | Mosche | Моше
+רבנו | учителю нашему | our teacher | unserem Lehrer | учителю нашому
+עליו | на нём | upon him | auf ihm | на ньому
+השלום | мир | be peace | sei Frieden | мир
+# 9
+@am
+שזאת | что эта | that this | dass diese | що ця
+התורה | Тора | Torah | Tora | Тора
+לא | не | will not | wird nicht | не
+תהא | будет | be | sein | буде
+מחלפת | заменена | exchanged | ausgetauscht | замінена
+ולא | и не | and there will not | und es wird nicht | і не
+תהא | будет | be | geben | буде
+תורה | Торы | a Torah | eine Tora | Тори
+אחרת | другой | other | andere | іншої
+מאת | от | from | von | від
+הבורא | Творца | the Creator | dem Schöpfer | Творця
+יתברך | да будет благословенно | blessed be | gesegnet sei | хай буде благословенне
+שמו | Имя Его | His Name | Sein Name | Ім'я Його
+# 10
+@am
+@br
+יודע | знает | knows | kennt | знає
+כל | все | all | alle | усі
+מעשה | дела | the deeds | Taten | справи
+בני | сынов | of the sons of | der Menschen- | синів
+אדם | человеческих | man | kinder | людських
+וכל | и все | and all | und alle | і всі
+מחשבותם | их мысли | their thoughts | ihre Gedanken | їхні думки
+שנאמר | как сказано | as it is said | wie gesagt ist | як сказано
+היצר | Создающий | He who forms | der formt | Той, хто творить
+יחד | вместе | together | zusammen | разом
+לבם | их сердца | their hearts | ihre Herzen | їхні серця
+המבין | понимающий | who understands | der versteht | хто розуміє
+אל | все | all | alle | усі
+כל | – | – | – | –
+מעשיהם | их дела | their deeds | ihre Taten | їхні справи
+# 11
+@am
+@br
+גומל | воздаёт | rewards | vergilt | віддає
+טוב | добром | with good | mit Gutem | добром
+לשומרי | соблюдающим | those who keep | denen, die halten | тим, хто дотримує
+מצותיו | Его заповеди | His commandments | Seine Gebote | Його заповіді
+ומעניש | и наказывает | and punishes | und bestraft | і карає
+לעוברי | нарушающих | those who transgress | die übertreten | тих, хто порушує
+מצותיו | Его заповеди | His commandments | Seine Gebote | Його заповіді
+# 12
+@am
+בביאת | в приход | in the coming | an das Kommen | у прихід
+המשיח | Машиаха | of Moshiach | des Moschiach | Машиаха
+ואף | и хотя | and even though | und obwohl | і хоча
+על | – | – | – | –
+פי | – | – | – | –
+שיתמהמה | он медлит | he may delay | er zögert | він зволікає
+עם | при | with | trotz | при
+כל | всём | all | all | всьому
+זה | этом | this | dem | цьому
+אחכה | буду ждать | I will wait | warte ich | чекатиму
+לו | его | for him | auf ihn | на нього
+בכל | в каждый | on every | an jedem | щодня
+יום | день | day | Tag | –
+שיבוא | что придёт | that he will come | dass er kommt | що прийде
+# 13
+@am
+שתהיה | что будет | that there will be | dass es geben wird | що буде
+תחית | воскрешение | the resurrection | die Auferstehung | воскресіння
+המתים | мёртвых | of the dead | der Toten | мертвих
+בעת | в то время | at the time | zu der Zeit | у той час
+שיעלה | когда будет | when it will be | wenn es ist | коли буде
+רצון | воля | the will | der Wille | воля
+מאת | – | of | – | –
+הבורא | Творца | the Creator | des Schöpfers | Творця
+יתברך | да будет благословенно | blessed be | gesegnet sei | хай буде благословенне
+שמו | Имя Его | His Name | Sein Name | Ім'я Його
+ויתעלה | и да возвысится | and exalted be | und erhaben sei | і хай піднесеться
+זכרו | память о Нём | His remembrance | Sein Gedenken | пам'ять про Нього
+לעד | вовек | forever | für immer | навіки
+ולנצח | и во веки | and for ever | und in alle | і на віки
+נצחים | веков | and ever | Ewigkeit | вічні

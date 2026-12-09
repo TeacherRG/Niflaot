@@ -18,6 +18,7 @@ import { ReadingSettings, useReadingLook } from './ReadingSettings';
 import { ReadingMenu } from './ReadingMenu';
 import { translitToken } from '../core/tehillimTranslit';
 import { shareFiles, type ShareBlock, type ShareDoc } from '../core/readingShare';
+import { readingText } from '../core/readingTexts';
 import {
   CHAPTERS,
   chapterAudioTracks,
@@ -87,7 +88,10 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
     n === WEEK_DAYS
       ? t('shn.shabbat')
       : new Intl.DateTimeFormat(uiLang(locale), { weekday: 'long', timeZone: 'UTC' }).format(new Date(Date.parse(`${SUNDAY}T12:00:00Z`) + (n - 1) * 864e5));
-  const rambanLetter = chapter === 'ramban';
+  // «Письмо Рамбана», 13 принципов, Шаар ґа-битахон, Десять заповедей — одной страницей с пословным переводом
+  const letter = readingText(chapter);
+  const rambanLetter = !!letter;
+  const letterTitle = letter ? t(letter.title) : '';
   const haazinu = chapter === 'haazinu';
   const week = chapter === 'week';
   const mine = chapter === 'mine';
@@ -113,7 +117,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
               : splitLong([{ chapter: c }]),
     [daily, dailyDay, shortMonth, week, weekDay, mine, myPsalms, haazinu, c],
   );
-  const readingId: ReadingId = rambanLetter ? 'ramban-letter' : haazinu ? 'haazinu' : daily ? `day-${dailyDay}` : week ? `week-${weekDay}` : mine ? 'mine' : c;
+  const readingId: ReadingId = letter ? letter.file : haazinu ? 'haazinu' : daily ? `day-${dailyDay}` : week ? `week-${weekDay}` : mine ? 'mine' : c;
   const tracks = useMemo(
     () => (haazinu ? [{ chapter: 32, src: 'reading/Audio/tora_53.mp3', markId: 'haazinu' }] : chapterAudioTracks(portions, readingId)),
     [haazinu, portions, readingId],
@@ -207,7 +211,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
         continue;
       }
       const [c, n] = where[x.v] ?? [0, 0];
-      const g = (rambanLetter ? (view.glossLang === 'none' ? undefined : sections[0]?.gloss?.[view.glossLang]) : glossData.get(c))?.[n - 1]?.[j++];
+      const g = (rambanLetter ? (view.glossLang === 'none' ? undefined : sections[0]?.gloss?.[view.glossLang]) : glossData.get(c))?.[n - (rambanLetter ? sections[0].firstVerse : 1)]?.[j++];
       if (g !== undefined) any = true;
       out.push(g);
     }
@@ -226,7 +230,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
       const fresh = si === 0 || sections![si - 1].chapter !== section.chapter || section.firstVerse === 1;
       if (fresh || !blocks.length)
         blocks.push({
-          heading: rambanLetter ? t('reading.rambanLetter') : haazinu ? t('reading.haazinuTitle') : `${t('reading.book')} ${section.chapter}`,
+          heading: rambanLetter ? letterTitle : haazinu ? t('reading.haazinuTitle') : `${t('reading.book')} ${section.chapter}`,
           headingHe: rambanLetter ? displayHebrewTitle : haazinu ? 'הַאֲזִינוּ' : `פֶּרֶק ${hebrewNumber(section.chapter)}`,
           forName: mine ? (section.label ? t('reading.readFor', { name: section.label }) : t('reading.nameNotSet')) : undefined,
           verses: [],
@@ -251,7 +255,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
       });
     });
     return {
-      title: rambanLetter ? t('reading.rambanLetter') : haazinu ? t('reading.haazinuTitle') : t('reading.book'),
+      title: rambanLetter ? letterTitle : haazinu ? t('reading.haazinuTitle') : t('reading.book'),
       titleHe: rambanLetter ? displayHebrewTitle : haazinu ? 'שִׁירַת הָאֲזִינוּ' : 'תְּהִלִּים',
       subtitle: rambanLetter ? '' : haazinu
         ? ''
@@ -273,7 +277,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
     setSent('');
     try {
       const doc = shareDoc();
-      const name = rambanLetter ? 'ramban-letter' : haazinu ? 'haazinu' : single ? `tehillim-${c}` : daily ? `tehillim-day-${dailyDay}` : week ? `tehillim-week-${weekDay}` : 'tehillim-mine';
+      const name = letter ? letter.file : haazinu ? 'haazinu' : single ? `tehillim-${c}` : daily ? `tehillim-day-${dailyDay}` : week ? `tehillim-week-${weekDay}` : 'tehillim-mine';
       const r = await shareFiles(doc, kind, name, `${doc.title}${doc.subtitle ? ` · ${doc.subtitle}` : ''} — niflaot.app`, (n, of) => t('reading.sendPage', { n, m: of }));
       setSent(r);
     } catch {
@@ -430,7 +434,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
   useEffect(() => {
     // what people search: «Теґилим 23», «Теґилим на сегодня»
     const unit = rambanLetter
-      ? t('reading.rambanLetter')
+      ? letterTitle
       : haazinu
       ? t('reading.haazinuTitle')
       : daily
@@ -441,7 +445,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
             ? `${t('reading.book')} · ${t('reading.myChapters')}`
             : t('reading.docChapter', { n: c });
     document.title = `${unit} · ${t('app.title')}`;
-  }, [t, rambanLetter, haazinu, daily, dailyDay, week, weekDay, mine, c]);
+  }, [t, rambanLetter, letterTitle, haazinu, daily, dailyDay, week, weekDay, mine, c]);
   useEffect(() => {
     if (audioRef.current) audioRef.current.playbackRate = audioRate;
     void setVoicePitch(audioRef.current, audioRate);
@@ -461,11 +465,11 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
     setActive(-1);
     let live = true;
     if (rambanLetter) {
-      fetch('/reading/ramban-letter.json').then((r) => { if (!r.ok) throw new Error('missing'); return r.json(); }).then((data) => {
+      fetch(`/reading/${letter!.file}.json`).then((r) => { if (!r.ok) throw new Error('missing'); return r.json(); }).then((data) => {
         if (!live) return;
         setSource({ title: data.sourceTitle, url: data.source });
         setDisplayHebrewTitle(data.titleHe ?? 'אִגֶּרֶת הָרַמְבָּ״ן');
-        setSections([{ chapter: 1, firstVerse: 1, verses: data.verses, gloss: data.gloss }]);
+        setSections([{ chapter: data.chapter ?? 1, firstVerse: data.first ?? 1, verses: data.verses, gloss: data.gloss }]);
       }).catch(() => live && setFailed(true));
     } else if (haazinu) {
       loadHaazinu()
@@ -612,7 +616,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
             📖 {t('reading.title')} · {t('reading.h1')}
           </p>
           <h1>
-            {rambanLetter ? t('reading.rambanLetter') : haazinu ? t('reading.haazinuTitle') : single ? t('reading.docChapter', { n: c }) : t('reading.book')}{' '}
+            {rambanLetter ? letterTitle : haazinu ? t('reading.haazinuTitle') : single ? t('reading.docChapter', { n: c }) : t('reading.book')}{' '}
             <span className="he">{rambanLetter ? displayHebrewTitle : haazinu ? 'הַאֲזִינוּ' : single ? `תְּהִלִּים ${hebrewNumber(c)}` : 'תְּהִלִּים'}</span>
           </h1>
           {mine && <p className="rd-now">{t('reading.mineHeader', { n: myPsalms.length })}</p>}
@@ -637,7 +641,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
             </>
           ) : null}
           {haazinu && <p className="ac-lead">{t('reading.haazinuAbout')}</p>}
-          {rambanLetter && <p className="ac-lead">{t('reading.rambanLetterLead')}</p>}
+          {rambanLetter && <p className="ac-lead">{t(letter!.lead)}</p>}
           {level === 'none' && (
             <p className="rd-note">
               {t('reading.noLetters')} <a href="#/letters">{t('abc.title')}</a>
