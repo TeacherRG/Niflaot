@@ -15,8 +15,10 @@ export const ALLOWED = 1;
 export type UnitState = [number, number, number];
 export interface MeltStore {
   u: Record<string, UnitState>;
-  /** «Мои стихи из Мишлей»: the verses the player added (`pr<chapter>:<verse − 1>`), in the order added */
+  /** the collection: verses of Mishlei and Tehillim the player added (`pr<chapter>:<verse − 1>`, `ps…`), in the order added */
   m?: string[];
+  /** 1 — verses of Tehillim started before Tehillim was learned verse by verse are in `m` (once) */
+  mp?: 1;
   /** the last day played */
   t?: string;
 }
@@ -184,10 +186,18 @@ export const dueUnits = (store: MeltStore, today: string) =>
 export const addMine = (store: MeltStore, unit: string): MeltStore => (store.m?.includes(unit) ? store : { ...store, m: [...(store.m ?? []), unit] });
 export const removeMine = (store: MeltStore, unit: string): MeltStore => ({ ...store, m: (store.m ?? []).filter((x) => x !== unit) });
 
+/** Tehillim was learned a whole chapter at a time: the verses already started go into the collection, once */
+export function withOldPsalms(s: MeltStore): MeltStore {
+  if (s.mp) return s;
+  const m = [...(s.m ?? [])];
+  for (const k of Object.keys(s.u)) if (/^ps\d+:\d+$/.test(k) && !m.includes(k)) m.push(k);
+  return { ...s, m, mp: 1 };
+}
+
 export function loadMelt(): MeltStore {
   try {
     const x = JSON.parse(localStorage.getItem(MELT_KEY) ?? 'null');
-    if (x && typeof x.u === 'object') return x;
+    if (x && typeof x.u === 'object') return withOldPsalms(x);
   } catch {}
   return { u: {} };
 }

@@ -17,6 +17,8 @@ export interface MeltText {
   id: string;
   title: Record<MeltLang, string>;
   ref: Record<MeltLang, string>;
+  /** what the name means — beside a name that is only a transliteration («Сур ме-ра» — «Отвернись от зла») */
+  gist?: Record<MeltLang, string>;
   units: MeltUnit[];
 }
 
@@ -202,5 +204,29 @@ export const MELT_TEXTS: MeltText[] = [
     ),
   ]),
 ];
+
+/** what each name means (`gist`) */
+const GIST: Record<string, [string, string, string]> = {
+  'modeh': ['«Благодарю Тебя»', '“I thank You”', '„Ich danke Dir“'],
+  'torah-tziva': ['«Тору заповедал нам Моше»', '“Moshe commanded us the Torah”', '„Die Tora hat uns Mosche geboten“'],
+  'shema': ['«Слушай, Израиль»', '“Hear, Israel”', '„Höre, Israel“'],
+  'veahavta': ['«Люби Г-спода, Б-га твоего»', '“Love the L-rd your G-d”', '„Liebe den Ewigen, deinen G-tt“'],
+  'veshinantam': ['«Повторяй их сыновьям твоим»', '“Teach them to your children”', '„Lehre sie deine Kinder“'],
+  'bereshit': ['«В начале сотворил»', '“In the beginning He created”', '„Am Anfang erschuf“'],
+  'ki-karov': ['«Ведь близко к тебе»', '“For it is close to you”', '„Denn es ist dir nah“'],
+  'reacha': ['«Люби ближнего твоего»', '“Love your fellow”', '„Liebe deinen Nächsten“'],
+  'birkat-kohanim': ['Благословение коэнов', 'The priestly blessing', 'Der Segen der Kohanim'],
+  'hamalach': ['«Ангел-избавитель»', '“The redeeming angel”', '„Der erlösende Engel“'],
+  'shiviti': ['«Ставлю Г-спода перед собой»', '“I have set the L-rd before me”', '„Ich stelle mir den Ewigen vor Augen“'],
+  'sur-mera': ['«Отвернись от зла»', '“Turn from evil”', '„Wende dich ab vom Bösen“'],
+  'yegia': ['«Труд рук твоих»', '“The labor of your hands”', '„Die Arbeit deiner Hände“'],
+  'ach-tzadikim': ['«Только праведники»', '“Only the righteous”', '„Nur die Gerechten“'],
+  'shir-lamaalot': ['«Песнь ступеней»', '“A song of ascents”', '„Ein Stufenlied“'],
+  'kol-haneshama': ['«Всё, что дышит»', '“Every soul”', '„Alles, was atmet“'],
+};
+for (const x of MELT_TEXTS) {
+  const g = GIST[x.id];
+  if (g) x.gist = { ru: g[0], en: g[1], de: g[2] };
+}
 
 export const meltText = (id: string) => MELT_TEXTS.find((t) => t.id === id);
