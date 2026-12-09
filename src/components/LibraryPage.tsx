@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
 import { Colophon } from './Colophon';
@@ -91,7 +91,7 @@ export function LibraryPage({ view }: { view?: string }) {
     window.addEventListener('storage', on);
     return () => window.removeEventListener('storage', on);
   }, []);
-  const shelf = view && /^[1-9]$/.test(view) && Number(view) <= lib.shelves.length ? Number(view) - 1 : null;
+  const shelf = view && /^[1-9]\d?$/.test(view) && Number(view) <= lib.shelves.length ? Number(view) - 1 : null;
   useEffect(() => {
     document.title = `${shelf !== null ? lib.shelves[shelf].t[lang] + ' · ' : ''}${lib.title[lang]} · ${t('app.title')}`;
   }, [t, lib, lang, shelf]);
@@ -228,8 +228,16 @@ function Home({ lib, store, kids, due, onRun, onCheck }: { lib: Library; store: 
       )}
 
       <ol className="lib-shelves">
-        {lib.shelves.map((_, i) => (
-          <ShelfCard key={i} lib={lib} shelf={i} store={store} kids={kids} onRun={onRun} />
+        {lib.shelves.map((s, i) => (
+          <Fragment key={i}>
+            {s.section && (
+              <li className="lib-section">
+                <small>{t('lib.section')}</small>
+                <b>{s.section[locale as Lang]}</b>
+              </li>
+            )}
+            <ShelfCard lib={lib} shelf={i} store={store} kids={kids} onRun={onRun} />
+          </Fragment>
         ))}
       </ol>
       <p className="lib-note">{t('lib.note')}</p>
@@ -250,6 +258,13 @@ function nextStep(lib: Library, store: LibStore, kids: boolean): Run {
 const LESSON_T: Record<LessonKind, string> = { intro1: 'lib.l.intro1', intro2: 'lib.l.intro2', who: 'lib.l.who', when: 'lib.l.when', what: 'lib.l.what' };
 /** the name of a lesson: the children have three — «Знакомство», «Кто написал?», «Когда и о чём?» */
 const lessonT = (k: LessonKind, kids: boolean) => (kids ? (k === 'intro1' ? 'lib.l.introKids' : k === 'what' ? 'lib.l.whatKids' : LESSON_T[k]) : LESSON_T[k]);
+
+/** «Знакомство: книги 1–4 / 5–8» — по числу книг полки (на полках Хабада их 6–7) */
+function introRange(lib: Library, shelf: number, k: LessonKind) {
+  const n = shelfBooks(lib, shelf).length;
+  const half = Math.ceil(n / 2);
+  return k === 'intro2' ? { a: half + 1, b: n } : { a: 1, b: half };
+}
 
 function ShelfCard({ lib, shelf, store, kids, onRun }: { lib: Library; shelf: number; store: LibStore; kids: boolean; onRun: (r: Run) => void }) {
   const { t, locale } = useI18n();
@@ -288,7 +303,7 @@ function ShelfCard({ lib, shelf, store, kids, onRun }: { lib: Library; shelf: nu
             <li key={k}>
               <button type="button" className={`lib-step${done ? ' done' : ''}`} disabled={!open} onClick={() => onRun({ kind: 'lesson', shelf, idx })}>
                 <i aria-hidden="true">{done ? '✓' : idx + 1}</i>
-                {t(lessonT(k, kids) as never)}
+                {t(lessonT(k, kids) as never, introRange(lib, shelf, k))}
               </button>
             </li>
           );
@@ -516,7 +531,7 @@ function Session({ run, ctx, store, onStore, onClose, onNext }: { run: Run; ctx:
     setState('answer');
   };
 
-  const title = run.kind === 'review' ? t('lib.review') : run.kind === 'exam' ? `${t('lib.exam')} · ${lib.shelves[run.shelf].t[lang]}` : `${t(lessonT(lessonsOf(kids)[run.idx], kids) as never)} · ${lib.shelves[run.shelf].t[lang]}`;
+  const title = run.kind === 'review' ? t('lib.review') : run.kind === 'exam' ? `${t('lib.exam')} · ${lib.shelves[run.shelf].t[lang]}` : `${t(lessonT(lessonsOf(kids)[run.idx], kids) as never, introRange(lib, run.shelf, lessonsOf(kids)[run.idx]))} · ${lib.shelves[run.shelf].t[lang]}`;
 
   if (!q && !over)
     return (

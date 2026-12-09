@@ -1,6 +1,6 @@
 /**
  * «Еврейская библиотека» (src/core/library.ts, src/library/jewish.ts): данные книг и все уроки, экзамены и повторения.
- * Проверяет: 40 книг, по 8 на полку и по 4 в детской программе; поля на ru/en/de; иврит — только буквами; один автор —
+ * Проверяет: 75 книг (40 на пяти полках и раздел «Библиотека Хабада» — 35 на пяти, 6–8 на полке), по 8 на полку общих и по 4 в детской программе; поля на ru/en/de; иврит — только буквами; один автор —
  * одна подпись; «о чём» не называет саму книгу; годы по порядку; у каждого вопроса верный ответ среди вариантов, варианты
  * разные; «раньше / позже» и «по порядку» — только книги, чьи периоды не пересекаются; спорные даты — без вопросов «когда»;
  * экзамен, повторение и слияние прогресса.
@@ -41,8 +41,10 @@ const LANGS: Lang[] = ['ru', 'en', 'de'];
 const lib: Library = JEWISH;
 
 // ── данные ──
-if (lib.books.length !== 40) fail(`books: ${lib.books.length}, not 40`);
-if (lib.shelves.length !== 5) fail(`shelves: ${lib.shelves.length}`);
+// 40 книг на пяти полках и раздел «Библиотека Хабада» — 35 трудов на пяти полках (6–8 на полке)
+if (lib.books.length !== 75) fail(`books: ${lib.books.length}, not 75`);
+if (lib.shelves.length !== 10) fail(`shelves: ${lib.shelves.length}`);
+if (lib.shelves.findIndex((s) => s.section) !== 5) fail('the Chabad section starts on shelf 6');
 const ids = new Set<string>();
 const authors = new Map<string, string>();
 for (const b of lib.books) {
@@ -72,7 +74,9 @@ for (const b of lib.books) {
   }
 }
 for (let s = 0; s < lib.shelves.length; s++) {
-  if (shelfBooks(lib, s).length !== 8) fail(`shelf ${s}: ${shelfBooks(lib, s).length} books, not 8`);
+  const n = shelfBooks(lib, s).length;
+  if (s < 5 ? n !== 8 : n < 6 || n > 8) fail(`shelf ${s}: ${n} books`);
+  if (s >= 5 && shelfBooks(lib, s).some((b) => !b.id.startsWith('c-'))) fail(`shelf ${s}: a Chabad shelf with a book of the general library`);
   if (shelfBooks(lib, s, true).length !== 4) fail(`shelf ${s}: ${shelfBooks(lib, s, true).length} children's books, not 4`);
 }
 // еврейский год: 188 → 3948, −1313 → 2448 (как в «Цепочке» и хронологии)
@@ -185,9 +189,9 @@ st = finishExam(st, lib, 0, false, 90, 301);
 if (!shelfOpen(st, lib, 1, false)) fail('shelf 2 closed after a passed exam');
 if (progressOf(lib, st, false).learned !== 8) fail(`a passed exam — 8 books learned: ${progressOf(lib, st, false).learned}`);
 if (progressOf(lib, st, true).passed !== 0) fail('the children have their own exams');
-for (let s = 1; s < 5; s++) st = finishExam(st, lib, s, false, 85, 302 + s);
+for (let s = 1; s < lib.shelves.length; s++) st = finishExam(st, lib, s, false, 85, 302 + s);
 const p = progressOf(lib, st, false);
-if (!p.finished || p.learned !== 40 || p.doneDay !== 306) fail(`the course finished: ${JSON.stringify(p)}`);
+if (!p.finished || p.learned !== 75 || p.doneDay !== 302 + lib.shelves.length - 1) fail(`the course finished: ${JSON.stringify(p)}`);
 // слияние: всё отвеченное из обеих, лучший экзамен, первая сдача — раньше
 const a = finishExam(emptyStore(), lib, 2, false, 70, 10);
 const b = finishExam(finishExam(emptyStore(), lib, 2, false, 95, 20), lib, 3, false, 82, 30);

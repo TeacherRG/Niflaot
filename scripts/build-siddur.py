@@ -59,6 +59,12 @@ BIRKAT = [(('Blessings', 'Birkat HaMazon'), t, a, b) for t, a, b in [
     ('מים אחרונים', 7, 11),
     ('זימון', 11, 17),
     ('ברכת המזון', 17, 33),
+]] + [(('Blessings', 'Berakha Acharona'), t, a, b) for t, a, b in [
+    # после Биркат ґа-мазон — «Мейн шалош» и «Боре нефашот» (владелец, 09.12.2026); указания выгрузки (0, 14) — пометками;
+    # что съели (хлеб из пяти злаков, вино, плоды семи видов) — пометкой у своей вставки, выбирает читатель; Рош ходеш и
+    # Хол ґа-моэд — по календарю. Вставок Шабата и Йом Това в будничном сидуре выгрузки нет.
+    ('ברכה מעין שלש', 0, 14),
+    ('בורא נפשות', 14, 16),
 ]]
 # «Криат Шма аль ґа-мита» — Шма перед сном (владелец, 02.12.2026: «после Маарива»; «молитвы по буквам Имени — после Видуя,
 # указания для мужа и жены — перед Ґа-мапиль»). Не берём из выгрузки: 22 — молитва о полуночном вставании. Порядок — как в
@@ -160,6 +166,8 @@ TITLES = {
     'מים אחרונים': ('Маим ахроним', 'Mayim Acharonim', 'Majim acharonim'),
     'זימון': ('Зимун', 'Zimun', 'Simun'),
     'ברכת המזון': ('Биркат ґа-мазон', 'Birkat Hamazon', 'Birkat ha-Mason'),
+    'ברכה מעין שלש': ('Мейн шалош · «Аль ґа-михья»', 'Me\'ein Shalosh · Al Hamichyah', 'Me\'ejn schalosch · Al ha-michja'),
+    'בורא נפשות': ('Боре нефашот', 'Borei Nefashot', 'Bore nefaschot'),
     'מבצע תפילין': ('Мивца тфилин · благословения Торы, тфилин, Шма', 'Mivtza Tefillin · Torah blessings, tefillin, Shema',
                     'Mivza Tefillin · Segen über die Tora, Tefillin, Schma'),
     'תפילה קצרה': ('Короткая Амида · «Ґавинейну»', 'Short Amidah · Havinenu', 'Kurze Amida · Hawinenu'),
@@ -218,6 +226,13 @@ NOTES = {
     'בראש חודש—': 'rc-hr',
     'בסוכות—': 'sukkot-hr',
     'ביום שמתפללים בו מוסף —': 'musaf',
+    # «Мейн шалош»
+    'על חמשת מיני דגן—': 'ms-grain',
+    'על היין—': 'ms-wine',
+    'על פירות משבעת המינים—': 'ms-fruit',
+    'בראש חודש ובחוה״מ—': 'yaale-ms',
+    'בחוה״מ פסח—': 'pesach-ms',
+    'בחוה״מ סוכות—': 'sukkot-ms',
 }
 # стихи, которые говорят трижды (в выгрузке — один раз, без указания): начало Маарива — «ה׳ צבאות עמנו», «ה׳ צבאות אשרי»,
 # «ה׳ הושיעה» — каждый 3 раза (сидур Хабада; владелец, 02.12.2026); начало стиха — как в тексте выгрузки
@@ -297,7 +312,8 @@ def name_prayers(lines: list[str]) -> list[str]:
 # havdalah; chazan — только хазан при повторении, читателю не показывается). Строка, которая начинается с такой пометки, — вся вставка.
 LINE_COND = {'aseret': 'aseret', 'aneinu-chazan': 'chazan', 'aneinu': 'fast', 'yaale': 'yaale', 'al-hanisim': 'hanisim',
              'chanukah': 'chanukah', 'purim': 'purim', 'chazan': 'chazan', 'fast-chazan': 'chazan', 'nachem': 'av9',
-             'havdalah': 'havdalah', 'rc-hr': 'rc', 'sukkot-hr': 'sukkot'}
+             'havdalah': 'havdalah', 'rc-hr': 'rc', 'sukkot-hr': 'sukkot',
+             'yaale-ms': 'yaale', 'pesach-ms': 'pesach', 'sukkot-ms': 'sukkot'}
 YAALE = {'rosh-chodesh': 'rc', 'pesach': 'pesach', 'sukkot': 'sukkot'}
 
 
@@ -353,7 +369,7 @@ ITEM_CONDS = {
     ('hallel', 'לא לנו'): [(1, 1, '!halfhallel', 'half-skip'), (4, 4, '!halfhallel', 'half-skip')],
 }
 # разделы с пометками, как в Амиде (мелкий шрифт → ⟦ключ⟧, условия строк)
-NOTE_SECTIONS = {('birkat-hamazon', 'ברכת המזון')}
+NOTE_SECTIONS = {('birkat-hamazon', 'ברכת המזון'), ('birkat-hamazon', 'ברכה מעין שלש'), ('birkat-hamazon', 'בורא נפשות')}
 # «Авину малкену» — весь мелким шрифтом, внутри: «בעשרת ימי תשובה:» (כתבנו…) и «[בתענית ציבור … ]» (זכרנו…)
 AVINU = {('shacharit', 'תחנון'): 31, ('mincha', 'תחנון'): 9}
 
@@ -586,6 +602,8 @@ def main() -> None:
                         raw = '⟦hallel-days⟧'  # указание — пометкой у первой строки (благословения)
                     # «אודך… <small>אודך</small>» — стих 2 раза: пометка ⟦x2⟧ перед стихом
                     raw = re.sub(r'(?:^|(?<=:)|(?<=</small>))(\s*)((?:(?!:).)*?:)\s*<small>[^<]*</small>', r'\1⟦x2⟧ \2', raw)
+                if path == ('Blessings', 'Berakha Acharona') and start + j in (0, 14):
+                    raw = '⟦ms-how⟧' if start + j == 0 else '⟦nefashot-how⟧'  # указание — пометкой у первой строки
                 if name == 'chanukah' and start + j == 0:
                     raw = '⟦chanukah-how⟧'  # указание — пометкой у первого благословения
                 if amidah:
@@ -614,6 +632,8 @@ def main() -> None:
                 if name == 'chanukah':
                     # «הנרות הללו» (единственная строка с ⟦p⟧) — после благословений, с названием над чертой
                     lines = [re.sub(r'^⟦p⟧ ', '⟦pr-haneirot⟧ ', l) for l in lines]  # в разделе одна такая строка
+                if title == 'בורא נפשות':
+                    lines = [l.replace('⟦p⟧ ', '', 1) for l in lines]  # начало раздела — без черты: над ним заголовок
                 if (name, title) == ('hallel', 'תהלים קיח'):
                     # Теґилим 118 — одна молитва: черта и большая буква только в начале (строки выгрузки выделены все),
                     # «הודו ליי» здесь — не «Ґоду» Шахарита

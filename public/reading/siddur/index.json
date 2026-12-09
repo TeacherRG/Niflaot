@@ -387,6 +387,22 @@
     "en": "Birkat Hamazon",
     "de": "Birkat ha-Mason"
    }
+  },
+  {
+   "title": "ברכה מעין שלש",
+   "t": {
+    "ru": "Мейн шалош · «Аль ґа-михья»",
+    "en": "Me'ein Shalosh · Al Hamichyah",
+    "de": "Me'ejn schalosch · Al ha-michja"
+   }
+  },
+  {
+   "title": "בורא נפשות",
+   "t": {
+    "ru": "Боре нефашот",
+    "en": "Borei Nefashot",
+    "de": "Bore nefaschot"
+   }
   }
  ],
  "beginners": [

@@ -676,7 +676,7 @@ function CertificateView({ c, p, sample }: { c: Certificate; p: Progress; sample
             </span>
           )}
         </p>
-        {!sample && c.kind === 'library' && <p className="cert-result">{t('cert.libraryAll', { n: (c as { books?: number }).books ?? 40, exams: ((c as { exams?: number[] }).exams ?? []).join(' · ') })}</p>}
+        {!sample && c.kind === 'library' && <p className="cert-result">{t('cert.libraryAll', { n: (c as { books?: number }).books ?? 75, exams: ((c as { exams?: number[] }).exams ?? []).join(' · ') })}</p>}
         {!sample && c.kind === 'words' && <p className="cert-result">{t('cert.wordsAll', { n: p.max })}</p>}
         {!sample && c.kind === 'torahWords' && <p className="cert-result">{t('cert.twAll', { n: p.max })}</p>}
         {!sample && (c.kind === 'tanakh' || c.kind === 'hemshech') && (

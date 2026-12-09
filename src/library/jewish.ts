@@ -1,5 +1,5 @@
 /**
- * «Еврейская библиотека» — 40 книг и корпусов, пять полок (курс Академии `#/books`, src/core/library.ts).
+ * «Еврейская библиотека» — 40 книг и корпусов на пяти полках и последний раздел — «Библиотека Хабада» (35 трудов, ещё пять полок, src/library/chabad.ts) (курс Академии `#/books`, src/core/library.ts).
  * Наполнение — материалы владельца (09.12.2026, «02 Наполнение · Еврейская библиотека · 40 книг»), сверено:
  * «Пеле йоэц» — Силистра (не Сараево), «Мапа» — Краков 1569–1571, Месилат ешарим — барайта рабби Пинхаса бен Яира
  * (Авода зара 20б), Танах — по традиции (Бава батра 14б–15а) и годам «Седер олам», как хронология сайта.
@@ -9,6 +9,7 @@
  * Годы — по общему счёту (до н. э. — минус); еврейский год считает library.ts. `kid` — в детской программе (4 на полку).
  */
 import type { Library } from '../core/library';
+import { CHABAD_BOOKS, CHABAD_SHELVES } from './chabad';
 
 export const JEWISH: Library = {
   id: 'jewish',
@@ -20,6 +21,8 @@ export const JEWISH: Library = {
     { he: 'הלכה', t: { ru: 'Ґалаха', en: 'Halachah', de: 'Halacha' }, color: 'green' },
     { he: 'חסידות', t: { ru: 'Хасидут', en: 'Chassidut', de: 'Chassidut' }, color: 'plum' },
     { he: 'מוסר וקבלה', t: { ru: 'Мусар и каббала', en: 'Mussar and Kabbalah', de: 'Mussar und Kabbala' }, color: 'red' },
+    // последний раздел — «Библиотека Хабада», src/library/chabad.ts
+    ...CHABAD_SHELVES,
   ],
   books: [
     // ── Полка 1. Танах и Талмуд ────────────────────────────────────────────────────────────────────────────────
@@ -1368,5 +1371,7 @@ export const JEWISH: Library = {
         de: 'Der Arisal lehrte in Safed nur etwa zwei Jahre',
       },
     },
+    // последний раздел — «Библиотека Хабада»
+    ...CHABAD_BOOKS,
   ],
 };
