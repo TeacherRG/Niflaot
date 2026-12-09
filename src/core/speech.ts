@@ -148,18 +148,20 @@ export async function partHash(lang: string, text: string): Promise<string> {
 /**
  * Dropouts in a recording of Gemini TTS: now and then, mostly after the first minute, the model's audio is cut by
  * holes of exact digital silence in the middle of the words — heard as clicks and breaks (25.10.2026: 7 parts of 17 of
- * «Берешит»; 15–151 holes in a broken part, 0–2 in a clean one — a natural pause is never exact zero). Counts the holes
- * of 20–750 ms between sounds; `pcm` — 16-bit mono.
+ * «Берешит»; 15–151 holes in a broken part, 0–2 in a clean one). Counts the runs of exact zero, 20–750 ms, between sounds;
+ * `pcm` — 16-bit mono. Exact zero, not «nearly silent»: the end of a word fades through a few samples of ±3, and those
+ * are no hole (09.12.2026: counted as holes, they made a clean take of 3.8 look broken — 1–9 «holes» in 54 s with
+ * not one sample of exact zero in it — and cost a second take of the day's limit).
  */
 export function dropouts(pcm: Int16Array, rate: number): number {
   const min = rate * 0.02, max = rate * 0.75;
   let first = 0;
-  while (first < pcm.length && Math.abs(pcm[first]) <= 3) first++;
+  while (first < pcm.length && pcm[first] === 0) first++;
   let last = pcm.length - 1;
-  while (last > first && Math.abs(pcm[last]) <= 3) last--;
+  while (last > first && pcm[last] === 0) last--;
   let holes = 0, run = 0;
   for (let i = first; i <= last; i++)
-    if (Math.abs(pcm[i]) <= 3) run++;
+    if (pcm[i] === 0) run++;
     else {
       if (run >= min && run < max) holes++;
       run = 0;
@@ -183,25 +185,30 @@ export function narrowBand(pcm: Int16Array, rate: number): boolean {
 /**
  * A dropout clicks at its edges: the voice jumps to digital zero mid-wave and back (owner, 02.12.2026: «щелчки после
  * нескольких минут; на 1,5× их не слышно» — at 1.5× the browser's time-stretching smooths the jump). The hole itself cannot
- * be filled, but its edges can be softened: the voice fades out over `EDGE` before every run of silence inside the speech
- * and fades in after it — a short soft gap instead of a click. Natural pauses are faded too: there it is inaudible.
+ * be filled, but its edges can be softened: the voice fades out over 6 ms before a run of exact zero of 20 ms or more and
+ * fades in after it. Nothing else is touched, and it is done once — when the part is recorded.
+ * Before 09.12.2026 it faded at every run of «nearly silent» (|x| ≤ 3) samples from 2 ms — the natural tail of every
+ * word — and it was done again each time a stored part was served: one pass rewrote 3.5–7.5 s of a 54 s take and set
+ * 700–1300 bits of exact silence into clean speech (Gemini's own takes had none), each pass more. That was the crackle
+ * the owner heard («то работает правильно без щелчков, то со щелчками», 09.12.2026).
  */
 export function healDropouts(pcm: Int16Array, rate: number): Int16Array {
   const out = pcm.slice();
   const edge = Math.max(1, Math.round(rate * 0.006));
-  const min = Math.round(rate * 0.002);
+  const min = Math.round(rate * 0.02);
   let first = 0;
-  while (first < out.length && Math.abs(out[first]) <= 3) first++;
+  while (first < out.length && pcm[first] === 0) first++;
   let last = out.length - 1;
-  while (last > first && Math.abs(out[last]) <= 3) last--;
+  while (last > first && pcm[last] === 0) last--;
   let start = -1;
+  // runs are found in the input (pcm), not in what the fades write: a fade never makes a new run
   for (let i = first; i <= last + 1; i++) {
-    const quiet = i <= last && Math.abs(out[i]) <= 3;
-    if (quiet && start < 0) start = i;
-    else if (!quiet && start >= 0) {
+    const zero = i <= last && pcm[i] === 0;
+    if (zero && start < 0) start = i;
+    else if (!zero && start >= 0) {
       if (i - start >= min) {
-        for (let k = 1; k <= edge && start - k >= first; k++) out[start - k] = Math.round(out[start - k] * ((k - 1) / edge));
-        for (let k = 0; k < edge && i + k <= last; k++) out[i + k] = Math.round(out[i + k] * (k / edge));
+        for (let k = 1; k <= edge && start - k >= first; k++) out[start - k] = Math.round(pcm[start - k] * ((k - 1) / edge));
+        for (let k = 0; k < edge && i + k <= last; k++) out[i + k] = Math.round(pcm[i + k] * (k / edge));
       }
       start = -1;
     }

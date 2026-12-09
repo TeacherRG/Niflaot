@@ -77,9 +77,11 @@ const LANGUAGE: Record<string, string> = { ru: 'ru-RU', en: 'en-US', de: 'de-DE'
  *    read as Ukrainian, so those (02–05.12.2026) are recorded anew; the earlier ones (LEGACY_KEY, made with the language
  *    named) are kept. The other languages stay at 7: what is heard there did not change, and recording them anew would
  *    only spend Gemini's daily limits (the Hebrew cards of «Святой язык» have 40 requests a day).
+ * 9, all languages: our own softening (`healDropouts`) carved bits of exact silence into the tails of the words, and
+ *    the stored files carry them (09.12.2026, see there) — every part is recorded anew, softened only at real dropouts.
  */
-const VERSION = 7;
-const VERSION_OF: Record<string, number> = { ru: 8 };
+const VERSION = 9;
+const VERSION_OF: Record<string, number> = {};
 /** the recordings made before 02.12.2026 (key with the model, version 5) are clean and still served */
 const LEGACY_KEY = (hash: string, voice: string) => `${hash}-${voice}-gemini-3.1-flash-tts-preview-s5`;
 /** the pause between joined pieces, seconds, and the fade at a cut edge (a cut on a non-zero sample clicks) */
@@ -210,13 +212,10 @@ export class Narrator extends DurableObject<TtsEnv> {
     const voice = this.env.TTS_VOICE || DEFAULT_VOICE;
     const key = `${hash}-${voice}-s${VERSION_OF[lang] ?? VERSION}`;
     const send = (file: Uint8Array) => new Response(file, { headers: { 'Content-Length': String(file.length) } });
-    // a stored file is softened once more on the way out (cheap, one pass). A fresh one goes the same way: the first
-    // listener got it softened once and heard clicks, the next ones — twice, and clean (owner, 07.12.2026: «щелчки только
-    // при первом прослушивании, сразу после создания записи»). One file, one sound, for everyone.
-    const serve = (file: Uint8Array) => {
-      const [pcm, rate] = readWav(file);
-      return send(wav([{ pcm, rate }]));
-    };
+    // a stored file goes out as it was saved — softened once, when it was recorded. It used to be softened again on the
+    // way out, and the first listener (once) and the next ones (twice) heard different sounds; each pass carved more
+    // silence into the speech (09.12.2026, see healDropouts). One file, one sound, for everyone.
+    const serve = send;
     const ready = this.stored(key) ?? this.stored(LEGACY_KEY(hash, voice));
     if (ready) return serve(ready);
     if (url.searchParams.get('gen') !== '1') return new Response('missing', { status: 404 });

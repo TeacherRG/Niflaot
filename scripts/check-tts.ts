@@ -127,6 +127,18 @@ function healCheck() {
   for (let i = 0; i < clean.length; i++) clean[i] = Math.round(9000 * Math.sin((2 * Math.PI * 180 * i) / rate)) || 7;
   ok(healDropouts(clean, rate).every((x, i) => x === clean[i]), 'speech without holes is not touched');
   {
+    // the tail of a word: the voice dies away through a few samples of ±3 and pauses near (not at) zero — no dropout.
+    // Softening it set bits of exact silence into clean speech, more each pass (09.12.2026: «то без щелчков, то со щелчками»)
+    const tails = new Int16Array(rate * 2);
+    for (let i = 0; i < tails.length; i++) {
+      const env = (i % 4800) < 3600 ? 9000 : 0;
+      tails[i] = env ? Math.round(env * Math.sin((2 * Math.PI * 180 * i) / rate)) || 5 : [2, -1, 3, -2][i % 4];
+    }
+    const once = healDropouts(tails, rate);
+    ok(once.every((x, i) => x === tails[i]) && healDropouts(once, rate).every((x, i) => x === tails[i]), 'quiet tails of words are not touched (no silence carved into speech)');
+    ok(dropouts(tails, rate) === 0, 'near-silence is not counted as a dropout (no second take for a clean recording)');
+  }
+  {
     // gemini-3.1-flash-tts-preview's sound (band-limited) is told from the 3.8 models' (sibilants: sharp sample jumps)
     const narrow = new Int16Array(rate * 6);
     for (let i = 0; i < narrow.length; i++) narrow[i] = Math.round(9000 * Math.sin((2 * Math.PI * 180 * i) / rate));

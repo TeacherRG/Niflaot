@@ -1,4 +1,4 @@
-// TEMPORARY diagnostic (remove before merge): does our own softening carve gaps into clean speech?
+// TEMPORARY diagnostic (remove before merge): the new softening on real Gemini takes
 import { readFileSync } from 'node:fs';
 import { tanakhNarration } from '../../src/core/tanakhNarration';
 import { dropouts, healDropouts, forVoice } from '../../src/core/speech';
