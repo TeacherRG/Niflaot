@@ -4958,7 +4958,10 @@ html[dir=rtl] .rmw .rmw-tr,html[dir=rtl] .rmw .rmw-tr2{direction:ltr;text-align:
 .tk-he.listen-now{box-shadow:inset -3px 0 0 var(--gold-deep,#a47c2f)}
 @media print{.listen-now{box-shadow:none}}
 /* «Отправить» в «Святом чтении» (02.12.2026): то, что на экране, — картинкой или PDF */
-.rd-send-btn{margin:6px auto 0;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 16px;font:600 15px var(--f-body);cursor:pointer}
+.rd-send-btn{flex:none;margin:0;display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;font:600 15px var(--f-body);cursor:pointer;white-space:nowrap;box-shadow:0 4px 14px -6px rgba(20,26,51,.35)}
+/* на телефоне — только значок: строка «☰ Разделы · 📤 · ⚙ Настройки» помещается в 360 px */
+.rd-corner-send>:first-child{flex:none}
+@media (max-width:640px){.rd-send-btn{width:40px;padding:0;font-size:18px}.rd-send-lbl{display:none}}
 .rd-send-btn:hover{border-color:var(--gold)}
 .rd-send-lead{margin:0 0 12px;color:var(--ink-2)}
 .rd-send-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -5361,6 +5364,14 @@ button.wl-tile:hover{border-color:var(--tchelet,#2B4F95)}
 .ch-dots span{width:10px;height:10px;border-radius:50%;background:var(--line)}
 .ch-dots .on{background:var(--ok,#2e7d4f)}
 .ch-dots .now{background:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
+.ch-whole{margin:12px auto;max-width:560px;text-align:center}
+.ch-whole .ch-chain{text-align:start;margin:10px 0 14px}
+.ch-whole .ch-he{transition:opacity .35s,filter .35s}
+.ch-hiding .ch-slot{animation:ch-hide .5s ease both}
+.ch-hiding .ch-link:nth-child(2) .ch-slot{animation-delay:.04s}.ch-hiding .ch-link:nth-child(3) .ch-slot{animation-delay:.08s}.ch-hiding .ch-link:nth-child(4) .ch-slot{animation-delay:.12s}.ch-hiding .ch-link:nth-child(5) .ch-slot{animation-delay:.16s}.ch-hiding .ch-link:nth-child(n+6) .ch-slot{animation-delay:.2s}
+@keyframes ch-hide{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ch-hiding .ch-slot{animation:none}}
+.ch-whole-btn{display:block;margin:8px auto 0}
 .ch-new{text-align:center;margin:12px auto;padding:18px 14px;border-radius:16px;background:var(--surface);border:2px solid var(--gold);max-width:520px}
 .ch-new-h{margin:0;color:var(--gold-deep,#8a6420);font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
 .ch-new-he{font-size:40px;margin:6px 0 0;line-height:1.3;color:var(--tchelet-deep,#1F3D7A)}
@@ -5400,3 +5411,19 @@ button.wl-tile:hover{border-color:var(--tchelet,#2B4F95)}
 .ml-pr-x{border:0;background:none;color:var(--muted);font-size:18px;line-height:1;padding:6px 10px;cursor:pointer}
 .ml-pr-x:hover{color:var(--bad,#c0392b)}
 .ml-pr-addline{text-align:center;margin:8px 0}
+/* «Цепочка»: плитки — всегда на экране (владелец, 09.12.2026: «не вмещается в экран весь выбор») — панель внизу, цепочка — компактнее */
+.ch-dock{margin:10px 0 0}
+.ch-dock .ml-tiles,.ch-dock .ml-keys{margin:8px 0 0}
+.ch .ch-link.cur{scroll-margin-bottom:220px;scroll-margin-top:70px}
+@media (max-width:640px){
+  .ch-dock{position:sticky;bottom:0;z-index:5;margin:10px -16px 0;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -6px 16px rgba(0,0,0,.06)}
+  html.tabbed .ch-dock{bottom:calc(60px + env(safe-area-inset-bottom,0px));padding-bottom:8px}
+  .ch-dock .ml-tools{margin:0}
+  .ch-dock .ml-tiles{gap:6px}
+  .ch-dock .ml-tile{font-size:19px;padding:5px 10px;min-height:42px}
+  .ch .ch-chain{gap:4px}
+  .ch .ch-link{padding:4px 10px;min-height:40px;gap:8px}
+  .ch .ch-link.put:not(.cur) .ch-body{flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:0 8px}
+  .ch .ch-link.put:not(.cur) .ch-he{font-size:20px}
+  .ch .ch-num{width:24px;height:24px;font-size:12px}
+}

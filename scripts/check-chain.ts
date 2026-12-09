@@ -37,6 +37,8 @@ for (const l of CHAIN_LISTS) {
       for (const part of w.split(' ')) if (!VOWELS.test(part) && part.replace(/[^א-ת]/g, '').length > 1) fail(`${l.id}: «${part}» without vowels`);
       if (isName(w)) fail(`${l.id}: «${w}» is a Name`);
       if (!/^[א-ת]$/.test(firstKey(w))) fail(`${l.id}: first letter of «${w}»`);
+      // ה в начале слова по-русски — «ґ» (Ґод, Ґошеа), не «х» (владелец, 09.12.2026)
+      if (w.startsWith('ה') && !/^[^—]*?Ґ/i.test(r) && /^[А-ЯЁ]/.test(r) && !r.startsWith(':')) fail(`${l.id}: «${w}» — ру «${r}»: ה пишется «ґ»`);
       if (!r || !e || !d || /[א-ת]/.test(r + e + d)) fail(`${l.id}: «${w}» — names ${x.slice(1).join(' | ')}`);
       if (/[a-z]/i.test(r.replace(/\b[IVX]+\b/g, ''))) fail(`${l.id}: latin in ru «${r}»`);
       if (seen.has(bare(w))) fail(`${l.id}/${pi + 1}: «${w}» twice`);

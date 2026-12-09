@@ -18,6 +18,7 @@ import { ReadingSettings, useReadingLook } from './ReadingSettings';
 import { ReadingMenu } from './ReadingMenu';
 import { translitToken } from '../core/tehillimTranslit';
 import { shareFiles, type ShareBlock, type ShareDoc } from '../core/readingShare';
+import { routeLink } from '../core/site';
 import { readingText } from '../core/readingTexts';
 import {
   CHAPTERS,
@@ -222,6 +223,20 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
   const [sendOpen, setSendOpen] = useState(false);
   const [sending, setSending] = useState<'' | 'png' | 'pdf'>('');
   const [sent, setSent] = useState<'' | 'shared' | 'saved' | 'failed'>('');
+  // прямая ссылка на этот текст (владелец, 09.12.2026: «нужна ссылка прямо на этот текст, а не на приложение»);
+  // «Мои главы» — список только в браузере читателя, поэтому — главы по одной не передать: ссылка на Теґилим
+  const shareRoute = letter
+    ? `reading/${chapter}`
+    : haazinu
+      ? 'reading/haazinu'
+      : single
+        ? `reading/${c}`
+        : week
+          ? `reading/week/${weekDay}`
+          : daily
+            ? `reading/day/${dailyDay}`
+            : 'reading';
+  const shareLink = routeLink(shareRoute, 'share');
   const shareDoc = (): ShareDoc => {
     const showHe = !trOn || view.tr !== 'tr';
     const blocks: ShareBlock[] = [];
@@ -270,6 +285,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
       dir: trOn || glOn ? view.trDir : 'rtl',
       heBig: (glOn || view.tr === 'duo') && view.trBig === 'he',
       footer: '© niflaot.app',
+      link: shareLink,
     };
   };
   const send = async (kind: 'png' | 'pdf') => {
@@ -278,7 +294,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
     try {
       const doc = shareDoc();
       const name = letter ? letter.file : haazinu ? 'haazinu' : single ? `tehillim-${c}` : daily ? `tehillim-day-${dailyDay}` : week ? `tehillim-week-${weekDay}` : 'tehillim-mine';
-      const r = await shareFiles(doc, kind, name, `${doc.title}${doc.subtitle ? ` · ${doc.subtitle}` : ''} — niflaot.app`, (n, of) => t('reading.sendPage', { n, m: of }));
+      const r = await shareFiles(doc, kind, name, `${doc.title}${doc.subtitle ? ` · ${doc.subtitle}` : ''} — ${shareLink}`, (n, of) => t('reading.sendPage', { n, m: of }));
       setSent(r);
     } catch {
       setSent('failed');
@@ -607,24 +623,28 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
       <TopBar title={t('reading.title')} />
       <div className="wrap rd">
         {/* «☰ Разделы» (общее меню «Святого чтения») и «⚙ Настройки чтения» — сразу под верхней панелью, заголовки ниже (владелец, 26.11.2026) */}
-        <div className="rd-corner no-print">
+        <div className="rd-corner rd-corner-send no-print">
           <ReadingMenu onTehillim={(what) => { setMenuSection(what); setMenuOpen(true); }} />
-          <ReadingSettings view={view} setV={setV} audio={tracks.length > 0} onBoth={() => setTip(true)} layout letter={rambanLetter} />
+          {/* «📤 Отправить» — в той же строке, слева от настроек: под заголовком её закрывала эта строка (владелец, 09.12.2026) */}
+          <div className="sd-reader-actions">
+            {verses && (
+              <button type="button" className="rd-send-btn" title={t('reading.send')} aria-label={t('reading.send')} onClick={() => { setSent(''); setSendOpen(true); }}>
+                <span aria-hidden="true">📤</span>
+                <span className="rd-send-lbl">{t('reading.send')}</span>
+              </button>
+            )}
+            <ReadingSettings view={view} setV={setV} audio={tracks.length > 0} onBoth={() => setTip(true)} layout letter={rambanLetter} />
+          </div>
         </div>
         <header className="tk-head">
           <p className="tk-kicker">
-            📖 {t('reading.title')} · {t('reading.h1')}
+            📖 {t('reading.title')} · {t(rambanLetter ? 'reading.texts' : 'reading.h1')}
           </p>
           <h1>
             {rambanLetter ? letterTitle : haazinu ? t('reading.haazinuTitle') : single ? t('reading.docChapter', { n: c }) : t('reading.book')}{' '}
             <span className="he">{rambanLetter ? displayHebrewTitle : haazinu ? 'הַאֲזִינוּ' : single ? `תְּהִלִּים ${hebrewNumber(c)}` : 'תְּהִלִּים'}</span>
           </h1>
           {mine && <p className="rd-now">{t('reading.mineHeader', { n: myPsalms.length })}</p>}
-          {verses && (
-            <button type="button" className="rd-send-btn no-print" onClick={() => { setSent(''); setSendOpen(true); }}>
-              📤 {t('reading.send')}
-            </button>
-          )}
           {haazinu ? (
             <p className="ac-lead">{t('reading.haazinuLead')}</p>
           ) : !rambanLetter ? (
@@ -695,8 +715,8 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
           </>
         )}
 
-        <Sheet open={sendOpen} onClose={() => setSendOpen(false)} title={t('reading.sendTitle')} closeLabel={t('menu.close')}>
-          <p className="rd-send-lead">{t('reading.sendLead')}</p>
+        <Sheet open={sendOpen} onClose={() => setSendOpen(false)} title={t(rambanLetter || haazinu ? 'reading.sendTitleText' : 'reading.sendTitle')} closeLabel={t('menu.close')}>
+          <p className="rd-send-lead">{t(rambanLetter || haazinu ? 'reading.sendLeadText' : 'reading.sendLead')}</p>
           <div className="rd-send-opts">
             <button type="button" className="rd-send-opt" disabled={!!sending} onClick={() => send('png')}>
               <span aria-hidden="true">🖼️</span>
@@ -900,7 +920,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
         )}
 
         {failed ? (
-          <p className="rd-note">{t('reading.failed')}</p>
+          <p className="rd-note">{t(rambanLetter ? 'reading.failedText' : 'reading.failed')}</p>
         ) : mine && !myPsalms.length ? (
           <p className="rd-note">
             {t('reading.noChapters')}{' '}

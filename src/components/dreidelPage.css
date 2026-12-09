@@ -786,18 +786,45 @@ a.dreidel-ch-link:hover .dreidel-ch-go{background:#E7C66B;color:#1A1F3A}
 .dreidel-play .dreidel-ways{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 18px;margin-top:14px}
 
 /* a game on this device (on one phone, against the computer): the pot, the round and whose turn on the left of the dreidel, the sound on the right */
-.dreidel-stage.side{display:flex;align-items:center;justify-content:center;gap:10px}
-.dreidel-stage.side .dreidel-table{flex:none;width:min(calc(100cqw - 160px),calc(100cqh / 1.05),520px)}
+.dreidel-stage.side{position:relative;display:flex;align-items:center;justify-content:center;gap:6px}
+.dreidel-stage.side .dreidel-table{flex:none;width:min(calc(100cqw - 150px),calc(100cqh / 1.05),520px)}
 .dreidel-stage.side .dreidel-table .dreidel3d-stage{width:100%}
-.dreidel-side-info{flex:0 1 92px;min-width:0;display:grid;gap:10px;align-content:center}
+.dreidel-side-info{flex:0 1 80px;min-width:0;display:grid;gap:10px;align-content:center}
 .dreidel-side-info .dreidel-pot{position:static;display:grid;grid-template-columns:1fr;justify-items:center;row-gap:2px;padding:8px 6px;transform:none;text-align:center}
 .dreidel-side-info .dreidel-pot-pile{grid-row:auto;width:52px;height:33px}
 .dreidel-side-info .dreidel-pot-label{font-size:10px;letter-spacing:.08em}
 .dreidel-side-info .dreidel-turn{position:static;transform:none;max-width:none;white-space:normal;display:grid;gap:2px;padding:8px 6px;border-radius:14px;font-size:12.5px;line-height:1.25;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);color:var(--ink-2)}
 .dreidel-side-info .dreidel-turn b{color:var(--ink);font-size:14px}
 .dreidel-side-info .dreidel-round{color:var(--muted);font-size:11.5px}
-.dreidel-side-sound{flex:0 0 auto;align-self:center}
+.dreidel-side-tools{flex:0 0 56px;align-self:flex-start;display:grid;justify-items:center;gap:10px;padding-top:4px}
+.dreidel-side-tools .dreidel-sound{margin-top:0}
+.dreidel-side-btn{display:grid;justify-items:center;gap:3px;width:56px;padding:8px 2px 6px;border-radius:14px;border:1px solid var(--gold-line);background:var(--surface);box-shadow:var(--shadow);color:var(--ink-2);text-decoration:none;font-size:11px;line-height:1.15;text-align:center;overflow-wrap:anywhere}
+.dreidel-side-btn:hover{border-color:var(--gold)}
+.dreidel-side-menorah{padding-top:12px}
+.dreidel-side-menorah .g-menorah{align-self:auto;padding-top:8px;margin:2px 0 3px;gap:2px;padding-inline:2px}
+.dreidel-side-menorah .g-menorah i{background:var(--line)}
+.dreidel-side-menorah .g-menorah i.on{background:linear-gradient(180deg,#FFF3C9,#E8C779)}
 @media (min-width:900px){
-  .dreidel-stage.side .dreidel-table{width:min(calc(100cqw - 240px),calc(100cqh / 1.05),520px)}
-  .dreidel-side-info{flex-basis:130px}
+  .dreidel-stage.side .dreidel-table{width:min(calc(100cqw - 190px),calc(100cqh / 1.05),520px)}
+  .dreidel-side-info{flex-basis:110px}
+}
+
+/* a tall stage (a phone upright, the wide layout): the pot, whose turn and the buttons go in one row above the dreidel —
+   it takes the whole width (владелец, 09.12.2026: «увеличь Dreidel, насколько это возможно») */
+@container (max-aspect-ratio: 4/3){
+  .dreidel-stage.side>*{grid-row:auto}
+  .dreidel-side-info{position:absolute;top:0;inset-inline-start:0;display:flex;gap:6px;align-items:stretch;max-width:calc(100cqw - 168px)}
+  .dreidel-side-info .dreidel-pot{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 6px;border-radius:14px}
+  .dreidel-side-info .dreidel-pot-pile{width:34px;height:22px}
+  .dreidel-side-info .dreidel-pot-label{display:none}
+  .dreidel-side-info .dreidel-pot-n{font-size:22px}
+  .dreidel-side-info .dreidel-turn{display:flex;flex-direction:column;justify-content:center;padding:4px 8px;font-size:11.5px}
+  .dreidel-side-info .dreidel-turn b{font-size:13px}
+  .dreidel-side-tools{position:absolute;top:0;inset-inline-end:0;display:flex;gap:6px;padding:0;align-items:flex-start}
+  .dreidel-side-tools .dreidel-sound{width:40px;height:40px}
+  .dreidel-side-btn{width:auto;min-width:46px;height:40px;padding:3px 6px;gap:1px;font-size:10px;align-content:center}
+  .dreidel-side-btn svg{width:16px;height:16px}
+  .dreidel-side-menorah{padding-top:3px}
+  .dreidel-side-menorah .g-menorah{padding-top:6px;margin:0}
+  .dreidel-stage.side .dreidel-table{width:min(100cqw,calc((100cqh - 54px) / 1.05),560px);margin-top:54px}
 }

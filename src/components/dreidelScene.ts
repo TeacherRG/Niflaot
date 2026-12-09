@@ -572,7 +572,7 @@ export function createDreidelScene(container: HTMLElement, reduced: boolean, pe 
     const aspect = canvas.width / Math.max(1, canvas.height);
     const fovy = (42 * Math.PI) / 180;
     const half = Math.tan(fovy / 2);
-    const dist = Math.max(2.05 / half, 2.05 / (half * aspect)) * 0.98; // the dreidel fills its frame (владелец, 09.12.2026)
+    const dist = Math.max(1.72 / half, 1.72 / (half * aspect)); // the dreidel fills its frame — as big as it can (владелец, 09.12.2026)
     const eye = [
       Math.sin(st.camYaw) * Math.cos(st.camPitch) * dist,
       st.camY + Math.sin(st.camPitch) * dist,

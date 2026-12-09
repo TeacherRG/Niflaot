@@ -11,6 +11,7 @@ import { Sheet } from './ui';
 import { Colophon } from './Colophon';
 import { QrCode } from './QrCode';
 import { Dreidel3D } from './Dreidel3D';
+import { MiniMenorah, tonightCandles } from './GamesList';
 import { validCode } from '../core/quizGame';
 import { cleanSettings, DREIDEL_DEFAULTS, DREIDEL_MAX_PLAYERS, DREIDEL_ROUND_CHOICES, DREIDEL_STARTS, DREIDEL_TURN_MS, roundsOf, shownFace, spinTurn, startGame, startOf } from '../core/dreidelRules';
 import type { DreidelRoomState, DreidelSettings } from '../core/dreidelRules';
@@ -348,7 +349,6 @@ function DreidelHost({ code }: { code: string }) {
       )}
       {hintNode}
     </div>
-    <CoinNote />
     </>
   );
 }
@@ -421,15 +421,6 @@ function DreidelHead({ title, sub, who, art, noSound }: { title: string; sub?: s
   );
 }
 
-/** A note at the very bottom of the page — the Pelecoin and the virtual coins (new players do not know what they are). */
-function CoinNote({ text }: { text?: string }) {
-  const { t } = useI18n();
-  const { token, me } = useAccount();
-  const game = useGame();
-  const withAccount = !!token && !!me?.user.active && game;
-  return <p className="dreidel-footnote">* {text ?? t(withAccount ? 'dr.reserve' : token && !game ? 'dr.gameOff' : 'dr.guestCoins')}</p>;
-}
-
 const IconScreen = () => (
   <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8M12 16v4" /></svg>
 );
@@ -482,6 +473,29 @@ function ChanukahBanner({ overlap }: { overlap?: boolean }) {
 function lit(i: number, n: number) {
   const k = i < 4 ? i : i - 1; // 0…7 without the shamash, left to right
   return k >= 8 - n;
+}
+
+/** The column on the right of the dreidel (a game on this device): the sound, «Игры» (#/games), tonight's hanukkiah → the blessings. */
+function SideTools() {
+  const { t } = useI18n();
+  const candles = tonightCandles();
+  return (
+    <div className="dreidel-side-tools">
+      <SoundToggle />
+      <a className="dreidel-side-btn" href="#/games">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden="true">
+          <rect x="4" y="4" width="7" height="7" rx="1.5" /><rect x="13" y="4" width="7" height="7" rx="1.5" /><rect x="4" y="13" width="7" height="7" rx="1.5" /><rect x="13" y="13" width="7" height="7" rx="1.5" />
+        </svg>
+        <span>{t('menu.games')}</span>
+      </a>
+      {candles !== null && (
+        <a className="dreidel-side-btn dreidel-side-menorah" href="#/reading/siddur/chanukah" title={t('dr.ch.blessings')}>
+          <MiniMenorah n={candles} />
+          <span>{t('dr.side.bless')}</span>
+        </a>
+      )}
+    </div>
+  );
 }
 
 /** 🔊 / 🔇 — the sounds of the game, on this device. */
@@ -631,7 +645,8 @@ function GameBoard({ view, me, onSpin, onSettled, onNext, offline }: { view: Dre
           tapLabel={local ? t('dr.spinName', { name: view.me?.name ?? '—' }) : t('dr.spin')}
         />
       </div>
-      {solo && <div className="dreidel-side-sound"><SoundToggle /></div>}
+      {/* on the right: the sound on top, «Игры» under it, the hanukkiah of tonight → the blessings in the siddur (владелец, 09.12.2026) */}
+      {solo && <SideTools />}
       </div>
       {last && !spinning && (
         <div className={'dreidel-result' + (last.delta > 0 ? ' win' : last.delta < 0 ? ' lose' : '')} key={last.id}>
@@ -995,7 +1010,6 @@ function DreidelPlayer({ code, seat, onSeat, hostView, onNext }: { code: string;
         {hintNode}
         {!seat && <LangChoice />}
       </div>
-      {!seat && <CoinNote />}
       </>
     );
   if (!seat && view.phase === 'lobby')
@@ -1138,7 +1152,6 @@ function DreidelOffline({ kind, home }: { kind: 'bots' | 'local'; home?: boolean
         {hintNode}
         {home ? <HomeLinks /> : <a className="dreidel-copy" href="#/dreidel">{t('dr.withFriends')}</a>}
       </div>
-      <CoinNote text={t('dr.soloCoins')} />
       </>
     );
   // on one phone the board belongs to whoever's turn it is; against the computer — to you
@@ -1174,7 +1187,6 @@ function DreidelOffline({ kind, home }: { kind: 'bots' | 'local'; home?: boolean
       {home && <HomeLinks />}
       {hintNode}
     </div>
-    <CoinNote text={t('dr.soloCoins')} />
     </>
   );
 }
