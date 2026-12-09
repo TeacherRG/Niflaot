@@ -4958,7 +4958,10 @@ html[dir=rtl] .rmw .rmw-tr,html[dir=rtl] .rmw .rmw-tr2{direction:ltr;text-align:
 .tk-he.listen-now{box-shadow:inset -3px 0 0 var(--gold-deep,#a47c2f)}
 @media print{.listen-now{box-shadow:none}}
 /* «Отправить» в «Святом чтении» (02.12.2026): то, что на экране, — картинкой или PDF */
-.rd-send-btn{margin:6px auto 0;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 16px;font:600 15px var(--f-body);cursor:pointer}
+.rd-send-btn{flex:none;margin:0;display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;font:600 15px var(--f-body);cursor:pointer;white-space:nowrap;box-shadow:0 4px 14px -6px rgba(20,26,51,.35)}
+/* на телефоне — только значок: строка «☰ Разделы · 📤 · ⚙ Настройки» помещается в 360 px */
+.rd-corner-send>:first-child{flex:none}
+@media (max-width:640px){.rd-send-btn{width:40px;padding:0;font-size:18px}.rd-send-lbl{display:none}}
 .rd-send-btn:hover{border-color:var(--gold)}
 .rd-send-lead{margin:0 0 12px;color:var(--ink-2)}
 .rd-send-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}

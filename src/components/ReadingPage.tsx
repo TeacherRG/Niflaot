@@ -607,9 +607,18 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
       <TopBar title={t('reading.title')} />
       <div className="wrap rd">
         {/* «☰ Разделы» (общее меню «Святого чтения») и «⚙ Настройки чтения» — сразу под верхней панелью, заголовки ниже (владелец, 26.11.2026) */}
-        <div className="rd-corner no-print">
+        <div className="rd-corner rd-corner-send no-print">
           <ReadingMenu onTehillim={(what) => { setMenuSection(what); setMenuOpen(true); }} />
-          <ReadingSettings view={view} setV={setV} audio={tracks.length > 0} onBoth={() => setTip(true)} layout letter={rambanLetter} />
+          {/* «📤 Отправить» — в той же строке, слева от настроек: под заголовком её закрывала эта строка (владелец, 09.12.2026) */}
+          <div className="sd-reader-actions">
+            {verses && (
+              <button type="button" className="rd-send-btn" title={t('reading.send')} aria-label={t('reading.send')} onClick={() => { setSent(''); setSendOpen(true); }}>
+                <span aria-hidden="true">📤</span>
+                <span className="rd-send-lbl">{t('reading.send')}</span>
+              </button>
+            )}
+            <ReadingSettings view={view} setV={setV} audio={tracks.length > 0} onBoth={() => setTip(true)} layout letter={rambanLetter} />
+          </div>
         </div>
         <header className="tk-head">
           <p className="tk-kicker">
@@ -620,11 +629,6 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
             <span className="he">{rambanLetter ? displayHebrewTitle : haazinu ? 'הַאֲזִינוּ' : single ? `תְּהִלִּים ${hebrewNumber(c)}` : 'תְּהִלִּים'}</span>
           </h1>
           {mine && <p className="rd-now">{t('reading.mineHeader', { n: myPsalms.length })}</p>}
-          {verses && (
-            <button type="button" className="rd-send-btn no-print" onClick={() => { setSent(''); setSendOpen(true); }}>
-              📤 {t('reading.send')}
-            </button>
-          )}
           {haazinu ? (
             <p className="ac-lead">{t('reading.haazinuLead')}</p>
           ) : !rambanLetter ? (
