@@ -19,6 +19,8 @@ import { hsNextIndex, nextIndex } from './todayStudy';
 import { koeletProgress } from './koelet';
 import { chapterOn, readRambamDone } from './rambam';
 import { readTanyaDone } from './tanya';
+import { LIB_KEY, emptyStore, normStore, progressOf } from './library';
+import { JEWISH } from '../library/jewish';
 import type { Course, CourseChoice, Pace } from './courses';
 
 export interface CourseRow {
@@ -118,6 +120,16 @@ function koelet(): CourseRow {
   return { id: 'koelet', done: p.done, total: p.total, finished: p.finished, href: '#/koelet' };
 }
 
+/** «Еврейская библиотека»: shelves passed of five (the exams); next — books learned (src/core/library.ts) */
+function library(): CourseRow {
+  let store = emptyStore();
+  try {
+    store = normStore(JSON.parse(localStorage.getItem(LIB_KEY) ?? 'null'));
+  } catch {}
+  const p = progressOf(JEWISH, store, currentMode() === 'kids');
+  return { id: 'library', done: p.passed, total: p.shelves, next: `${p.learned}/${p.books}`, finished: p.finished, href: '#/books' };
+}
+
 /** «Мишне Тора»: chapters read («Я прочитал(а)») of the 1017 of the cycle; next — today's chapter */
 function rambam(locale: string, today: string): CourseRow {
   const d = chapterOn(today);
@@ -136,6 +148,6 @@ export function myCourses(courses: Course[], choice: CourseChoice, locale: strin
   const lang = langOf(locale);
   const today = localToday();
   return courses.map((c) =>
-    c === 'neviim' || c === 'ketuvim' ? tanakh(c, choice, lang, today) : c === 'hemshech' ? hemshech(choice.pace, locale, lang, today) : c === 'lashon' ? lashon() : c === 'koelet' ? koelet() : c === 'rambam' ? rambam(locale, today) : c === 'tanya' ? tanya() : nigun(locale),
+    c === 'neviim' || c === 'ketuvim' ? tanakh(c, choice, lang, today) : c === 'hemshech' ? hemshech(choice.pace, locale, lang, today) : c === 'lashon' ? lashon() : c === 'koelet' ? koelet() : c === 'library' ? library() : c === 'rambam' ? rambam(locale, today) : c === 'tanya' ? tanya() : nigun(locale),
   );
 }

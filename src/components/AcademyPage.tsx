@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useI18n } from '../i18n';
 import { koeletProgress } from '../core/koelet';
+import { LIB_KEY, emptyStore, normStore, progressOf as libProgressOf } from '../core/library';
+import { JEWISH } from '../library/jewish';
 import type { MessageKey } from '../i18n/locales/ru';
 import { TopBar } from './TopBar';
 import { AcademyReport, useMonthName } from './AcademyReport';
@@ -56,10 +58,10 @@ const PASS_PCT = Math.round(PASS * 100);
  * the Prophets and Writings and the Chassidut of Chabad («Ґемшех Самех-Вав») first, then the same four «the grown-up
  * way»: the words of Tanakh, the Baal HaTurim and the Rebbe's talks to read.
  */
-type FacultyId = 'lashon' | 'gematria' | 'nigun' | 'rebbe' | 'tanakh' | 'hemshech' | 'koelet';
+type FacultyId = 'lashon' | 'gematria' | 'nigun' | 'rebbe' | 'tanakh' | 'hemshech' | 'koelet' | 'library';
 const FACULTIES: Record<'kids' | 'adults', FacultyId[]> = {
-  kids: ['lashon', 'gematria', 'nigun', 'rebbe', 'koelet'],
-  adults: ['tanakh', 'hemshech', 'lashon', 'gematria', 'nigun', 'rebbe', 'koelet'],
+  kids: ['lashon', 'gematria', 'nigun', 'rebbe', 'koelet', 'library'],
+  adults: ['tanakh', 'hemshech', 'lashon', 'gematria', 'nigun', 'rebbe', 'koelet', 'library'],
 };
 const FACULTY: Record<FacultyId, { he: string; color: string }> = {
   lashon: { he: 'לשון הקודש', color: 'gold' },
@@ -69,6 +71,7 @@ const FACULTY: Record<FacultyId, { he: string; color: string }> = {
   tanakh: { he: 'נביאים וכתובים', color: 'tchelet' },
   hemshech: { he: 'חסידות', color: 'green' },
   koelet: { he: 'קהלת', color: 'green' },
+  library: { he: 'הספרייה היהודית', color: 'gold' },
 };
 /** Where to learn in each faculty: [href, UI key], the children's and the adults'. */
 const LINKS: Record<FacultyId, Record<'k' | 'a', [string, MessageKey][]>> = {
@@ -79,11 +82,14 @@ const LINKS: Record<FacultyId, Record<'k' | 'a', [string, MessageKey][]>> = {
   tanakh: { k: [], a: [['#/neviim', 'tanakh.neviim'], ['#/ketuvim', 'tanakh.ketuvim'], ['#/digest', 'digest.title']] },
   hemshech: { k: [], a: [['#/hemshech', 'hs.menuLbl']] },
   koelet: { k: [], a: [] },
+  library: { k: [['#/books', 'lib.title']], a: [['#/books', 'lib.title']] },
 };
 
 /** Every certificate with its progress on this device. */
 export function useCertificates() {
-  const choice = useCourses(useMode());
+  const mode = useMode();
+  const kids = mode === 'kids';
+  const choice = useCourses(mode);
   const plan = readingPlan(choice);
   return useMemo(() => {
     const today = localToday();
@@ -141,11 +147,33 @@ export function useCertificates() {
     // «Святая музыка»: «Знаток нигуна» — the karaoke game on points (src/core/nigunGame.ts)
     // only in the admin's browser for now (owner, 01.11.2026)
     const nigun = isAdmin() ? nigunCertificates(NIGUNIM, readNigunStore()) : [];
-    return { torah, tanakh, tracker, hemshech, hsTracker, words, torahWords: torahWordsCerts, nigun };
-  }, [plan]);
+    // «Еврейская библиотека»: one certificate — all five shelves' exams passed (src/core/library.ts); the children — their 20 books
+    const library = libraryCertificate(kids);
+    return { torah, tanakh, tracker, hemshech, hsTracker, words, torahWords: torahWordsCerts, nigun, library };
+  }, [plan, kids]);
+}
+
+/** «Знаток еврейской библиотеки»: the exams of the shelves — got (sum of the best results, %), parts — shelves, done — passed */
+function libraryCertificate(kids: boolean): Certificate & { progress: Progress; href: string; learned: number; books: number; exams: number[] } {
+  let store = emptyStore();
+  try {
+    store = normStore(JSON.parse(localStorage.getItem(LIB_KEY) ?? 'null'));
+  } catch {}
+  const p = libProgressOf(JEWISH, store, kids);
+  return {
+    id: `lib-${JEWISH.id}${kids ? '-k' : ''}`,
+    kind: 'library',
+    book: { id: JEWISH.id, he: JEWISH.he, name: JEWISH.title },
+    progress: { got: p.exams.reduce((a, x) => a + x, 0), max: 100 * p.shelves, done: p.passed, parts: p.shelves, complete: true, earned: p.finished },
+    href: '#/books',
+    learned: p.learned,
+    books: p.books,
+    exams: p.exams,
+  };
 }
 
 function certTitle(c: Certificate, t: ReturnType<typeof useI18n>['t']) {
+  if (c.kind === 'library') return t('lib.certT');
   return c.kind === 'torah'
     ? t(`academy.master.${c.teacher!}`)
     : c.kind === 'hemshech'
@@ -198,6 +226,45 @@ function KoeletCard() {
             <a className="btn" href="#/koelet">
               {t(p.finished ? 'koelet.open' : p.started ? 'home.continue' : 'koelet.start')}
             </a>
+          </div>
+        </div>
+      </li>
+    </ul>
+  );
+}
+
+/** «Еврейская библиотека» in the Academy: the shelves passed, the books learned and the certificate */
+function LibraryCard({ c }: { c: ReturnType<typeof libraryCertificate> }) {
+  const { t } = useI18n();
+  const p = c.progress;
+  const v = Math.round((100 * p.done) / (p.parts || 1));
+  return (
+    <ul className="ac-list">
+      <li className={`ac-card t-gold${p.earned ? ' earned' : ''}`}>
+        <div className="ac-seal" aria-hidden="true">
+          {p.earned ? '🎓' : '📚'}
+        </div>
+        <div className="ac-body">
+          <h3>
+            {t('lib.certT')}
+            <small>
+              {t('lib.title')} · <span className="he" lang="he">{c.book.he}</span>
+            </small>
+          </h3>
+          <div className="ac-bar" role="img" aria-label={`${v}%`}>
+            <span style={{ width: `${v}%` }} />
+          </div>
+          <p className="ac-meta">{t('lib.academyMeta', { n: p.done, total: p.parts, books: c.learned, all: c.books })}</p>
+          {p.earned ? <p className="ac-ok">{t('academy.earned')}</p> : <p className="ac-wait">{t('lib.certNeed')}</p>}
+          <div className="ac-actions">
+            <a className="btn" href={p.earned ? `#/academy/${c.id}` : c.href}>
+              {t(p.earned ? 'koelet.open' : p.done || c.learned ? 'home.continue' : 'koelet.start')}
+            </a>
+            {!p.earned && (
+              <a className="btn ghost" href={`#/academy/${c.id}?sample`}>
+                {t('academy.sample')}
+              </a>
+            )}
           </div>
         </div>
       </li>
@@ -520,6 +587,7 @@ const POINTS_KEY = 'niflaot:cert-points';
  * earned (the game, else «Проверь себя»); the Prophets and Writings — the quiz, only when it was passed (with points).
  */
 function certResult(c: Certificate, p: Progress): number | null {
+  if (c.kind === 'library') return p.earned ? pct(p) : null;
   if (c.kind !== 'torah') return p.scored ? pct(p) : null;
   if (p.max > 0 && p.got >= PASS * p.max) return pct(p);
   return p.read && p.read.max ? Math.round((100 * p.read.got) / p.read.max) : null;
@@ -597,7 +665,7 @@ function CertificateView({ c, p, sample }: { c: Certificate; p: Progress; sample
         <p className="cert-awarded">{t('cert.awarded')}</p>
         <p className="cert-name">{name.trim() || ' '}</p>
         <p className="cert-for">
-          {c.kind === 'torah' ? t('cert.forTorah') : c.kind === 'hemshech' ? t('cert.forHemshech') : c.kind === 'words' ? t('cert.forWords') : c.kind === 'torahWords' ? t('cert.forTorahWords') : c.kind === 'nigun' ? t('cert.forNigun') : t('cert.forTanakh')}
+          {c.kind === 'torah' ? t('cert.forTorah') : c.kind === 'hemshech' ? t('cert.forHemshech') : c.kind === 'words' ? t('cert.forWords') : c.kind === 'torahWords' ? t('cert.forTorahWords') : c.kind === 'nigun' ? t('cert.forNigun') : c.kind === 'library' ? t('cert.forLibrary') : t('cert.forTanakh')}
         </p>
         <p className="cert-book">
           {c.kind === 'hemshech' && <>{HEMSHECH.title[lang]} · </>}
@@ -608,6 +676,7 @@ function CertificateView({ c, p, sample }: { c: Certificate; p: Progress; sample
             </span>
           )}
         </p>
+        {!sample && c.kind === 'library' && <p className="cert-result">{t('cert.libraryAll', { n: (c as { books?: number }).books ?? 40, exams: ((c as { exams?: number[] }).exams ?? []).join(' · ') })}</p>}
         {!sample && c.kind === 'words' && <p className="cert-result">{t('cert.wordsAll', { n: p.max })}</p>}
         {!sample && c.kind === 'torahWords' && <p className="cert-result">{t('cert.twAll', { n: p.max })}</p>}
         {!sample && (c.kind === 'tanakh' || c.kind === 'hemshech') && (
@@ -674,7 +743,7 @@ export function AcademyPage({ id, variant, sample }: { id?: string; variant?: st
       </>
     ) : null;
   };
-  const { torah, tanakh, tracker, hemshech, hsTracker, words, torahWords: twCerts, nigun } = useCertificates();
+  const { torah, tanakh, tracker, hemshech, hsTracker, words, torahWords: twCerts, nigun, library } = useCertificates();
   const adults = mode === 'adults';
   // the AI assistant (✦) knows the certificates and the progress
   useEffect(() => {
@@ -738,7 +807,9 @@ export function AcademyPage({ id, variant, sample }: { id?: string; variant?: st
               ? hemshech
               : f === 'koelet'
                 ? []
-                : nigun;
+                : f === 'library'
+                  ? [library]
+                  : nigun;
   const earned = Object.fromEntries(facs.map((f) => [f, certsOf(f).filter((c) => c.progress.earned).length])) as Record<FacultyId, number>;
   const total = Object.fromEntries(facs.map((f) => [f, certsOf(f).length])) as Record<FacultyId, number>;
   // the game's own certificate, one for the seven worlds
@@ -801,6 +872,8 @@ export function AcademyPage({ id, variant, sample }: { id?: string; variant?: st
         );
       case 'koelet':
         return <KoeletCard />;
+      case 'library':
+        return <LibraryCard c={library} />;
       case 'hemshech':
         // «Ґемшех Самех-Вав»: a certificate for each discourse, by reading — as a book of the Prophets
         return (
@@ -819,7 +892,7 @@ export function AcademyPage({ id, variant, sample }: { id?: string; variant?: st
         );
     }
   };
-  const one = id ? [...torah, ...tanakh, ...hemshech, ...words, ...twCerts, ...nigun].find((c) => c.id === id) : undefined;
+  const one = id ? [...torah, ...tanakh, ...hemshech, ...words, ...twCerts, ...nigun, library].find((c) => c.id === id) : undefined;
   if (one && (one.progress.earned || sample))
     return (
       <>
@@ -839,7 +912,7 @@ export function AcademyPage({ id, variant, sample }: { id?: string; variant?: st
   const lastMonth = shiftMonth(thisMonth, -1);
   const lastReport = monthReport(lastMonth, reportInput);
   const nowReport = monthReport(thisMonth, reportInput);
-  const all = [...torah, ...tanakh, ...hemshech, ...(adults ? words : twCerts), ...nigun];
+  const all = [...torah, ...tanakh, ...hemshech, ...(adults ? words : twCerts), ...nigun, library];
   const earnedAll = all.filter((c) => c.progress.earned);
   const near = all
     .filter((c) => !c.progress.earned && c.progress.max > 0)
@@ -857,7 +930,9 @@ export function AcademyPage({ id, variant, sample }: { id?: string; variant?: st
           ? 'hemshech'
           : c.kind === 'nigun'
             ? 'nigun'
-            : 'lashon';
+            : c.kind === 'library'
+              ? 'library'
+              : 'lashon';
   // the progress of a course for its card: [done, total, unit, where to continue]
   const courseOf = (f: FacultyId): { done: number; total: number; unit: MessageKey; href: string } => {
     const torahOfT = (teacher: TeacherId) => {
@@ -916,6 +991,13 @@ export function AcademyPage({ id, variant, sample }: { id?: string; variant?: st
           total: nigun.length,
           unit: 'academy.u.certs',
           href: '#/nigun',
+        };
+      case 'library':
+        return {
+          done: library.learned,
+          total: library.books,
+          unit: 'academy.u.books',
+          href: '#/books',
         };
       case 'koelet': {
         const k = koeletProgress();
