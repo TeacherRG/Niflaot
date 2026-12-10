@@ -1651,7 +1651,7 @@ const de: Messages = {
   'ml.textsH': "Auswendig — bekannte Verse und Gebete",
   'ml.textsS': "{n} Texte: Schma, Mode ani, Schiwiti… · gelernt {k}",
   'ml.psH': "Tehillim — Vers für Vers",
-  'ml.psP': "Genau wie Mischle: Wähle ein Kapitel und einen Vers, füge ihn deiner Sammlung hinzu und lerne ihn auswendig.",
+  'ml.psP': "Wähle ein Kapitel und einen Vers und lerne ihn auswendig.",
   'ml.psPick': "Kapitel",
   'ml.psOpen': "Öffnen",
   'ml.psTitle': "Tehillim {n}",

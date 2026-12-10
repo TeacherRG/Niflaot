@@ -1651,7 +1651,7 @@ const en: Messages = {
   'ml.textsH': "By heart — well-known verses and prayers",
   'ml.textsS': "{n} texts: Shema, Modeh Ani, Shiviti… · learned {k}",
   'ml.psH': "Tehillim — verse by verse",
-  'ml.psP': "Just like Mishlei: choose a chapter and a verse, add it to your collection and learn it by heart.",
+  'ml.psP': "Choose a chapter and a verse and learn it by heart.",
   'ml.psPick': "Chapter",
   'ml.psOpen': "Open",
   'ml.psTitle': "Tehillim {n}",

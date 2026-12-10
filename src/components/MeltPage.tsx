@@ -86,6 +86,23 @@ function loadMishlei(c: number): Promise<string[][]> {
   }
   return p;
 }
+/** a chapter of Tehillim: the Hebrew of «Святое чтение» and [English (JPS), ru?, de?] per verse — public/reading/tehillim-tr/<c>.json (scripts/melt-tehillim.ts) */
+const psalmFiles = new Map<number, Promise<string[][]>>();
+function loadPsalm(c: number): Promise<string[][]> {
+  let p = psalmFiles.get(c);
+  if (!p) {
+    p = Promise.all([
+      loadChapter(c),
+      fetch(`${root()}reading/tehillim-tr/${c}.json`)
+        .then((r) => (r.ok ? r.json() : { v: [] }))
+        .then((d: { v: string[][] }) => d.v)
+        .catch(() => [] as string[][]),
+    ]).then(([he, tr]) => he.map((h, i) => [h, ...(tr[i] ?? [])]));
+    p.catch(() => psalmFiles.delete(c));
+    psalmFiles.set(c, p);
+  }
+  return p;
+}
 const mishleiText = (c: number, v: string[][]): MeltText => ({
   id: `pr${c}`,
   title: { ru: `Мишлей ${c}`, en: `Mishlei ${c}`, de: `Mischle ${c}` },
@@ -106,7 +123,7 @@ const BOOK = {
     p: 'ml.psP',
     mine: 'ml.psMine',
     verse: 'ml.psVerse',
-    load: (c: number) => loadChapter(c).then((v) => v.map((he) => [he])),
+    load: loadPsalm,
   },
 } as const;
 /** первый стих после самого дальнего, что уже в коллекции или начат; ничего нет — стих по умолчанию */
@@ -147,13 +164,14 @@ function useText(id: string | undefined): MeltText | null | undefined {
         .then((v) => setGot(mishleiText(pc, v)))
         .catch(() => setGot(null));
     else
-      loadChapter(c)
+      loadPsalm(c)
         .then((v) =>
           setGot({
             id: `ps${c}`,
             title: { ru: `Теґилим ${c}`, en: `Tehillim ${c}`, de: `Tehillim ${c}` },
             ref: { ru: '', en: '', de: '' },
-            units: v.map((he, i) => ({ he, src: `Psalms ${c}:${i + 1}`, tr: { ru: '', en: '', de: '' } })),
+            // the project's translation where it is ready (chapters of the cycle), else the English of JPS (marked on the page)
+            units: v.map(([he, en = '', ru, de], i) => ({ he, src: `Psalms ${c}:${i + 1}`, tr: { ru: ru || en, en, de: de || en } })),
           }),
         )
         .catch(() => setGot(null));
@@ -604,7 +622,6 @@ function Game({ text, index, store, setStore }: { text: MeltText; index: number;
   };
 
   const filled = new Set(order.slice(0, k));
-  const isPr = !!mishleiOf(text.id);
   const bk = bookOf(text.id);
   const isBook = !!bk;
   // the collection of this book (Mishlei or Tehillim)
@@ -613,7 +630,7 @@ function Game({ text, index, store, setStore }: { text: MeltText; index: number;
   const nextMine = isBook ? [...mine.slice(mine.indexOf(unit) + 1), ...mine.slice(0, Math.max(0, mine.indexOf(unit)))].find((u) => u !== unit && !learned(store.u[u])) : undefined;
   const nextUnit = isBook ? -1 : text.units.findIndex((_, i) => i !== index && !learned(store.u[unitId(text.id, i)]));
   const nextHref = nextMine ? `#/melt/${nextMine.split(':')[0]}/${Number(nextMine.split(':')[1]) + 1}` : nextUnit >= 0 ? `#/melt/${text.id}/${nextUnit + 1}` : null;
-  const jps = isPr && lang !== 'en' && !!tr && tr === text.units[index].tr.en;
+  const jps = isBook && lang !== 'en' && !!tr && tr === text.units[index].tr.en;
   // a verse of Mishlei / Tehillim opened to play joins «Мои стихи» by itself (владелец, 10.12.2026: «добавить в коллекцию — лишнее»)
   useEffect(() => {
     if (!isBook || mine.includes(unit)) return;
