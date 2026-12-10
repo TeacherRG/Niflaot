@@ -5412,6 +5412,13 @@ button.wl-tile:hover{border-color:var(--tchelet,#2B4F95)}
 .ml-pr-he{font-size:29px;line-height:1.75;direction:rtl;unicode-bidi:isolate;margin:0;align-self:stretch;text-align:right;color:var(--tchelet-deep,#1F3D7A)}
 .ml-pr-tr{margin:0;font-style:italic}
 .ml-pr-tr small,.ml-jps{font-style:normal;color:var(--muted);font-size:12px}
+.ml-say-row{margin:2px 0 6px;text-align:center}
+.ml-say{border:1px solid var(--line);background:var(--card,#fff);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}
+.ml-say.wait{color:var(--muted)}
+.ml-say.play{border-color:var(--tchelet-deep);color:var(--tchelet-deep);background:var(--tchelet-soft)}
+.ml-tx-gist{font-weight:400;color:var(--muted)}
+.ml-tx-ref{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.ml-tx .ml-pr-he+.ml-pr-he{margin-top:0}
 .ml-pr-h3{font-size:16px;margin:14px 0 6px}
 .ml-pr-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .ml-pr-list li{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--surface);overflow:hidden}
@@ -5420,30 +5427,13 @@ button.wl-tile:hover{border-color:var(--tchelet,#2B4F95)}
 .ml-pr-list small{color:var(--muted)}
 .ml-pr-x{border:0;background:none;color:var(--muted);font-size:18px;line-height:1;padding:6px 10px;cursor:pointer}
 .ml-pr-x:hover{color:var(--bad,#c0392b)}
-.ml-pr-addline{text-align:center;margin:8px 0}
 /* «Тающий стих»: buttons are buttons, not links; grey captions darker — readable on the cream and sepia backgrounds */
 .ml a.btn,.ml a.btn:hover{text-decoration:none;display:inline-block}
 .ml{--muted:color-mix(in srgb,var(--ink) 72%,var(--paper))}
 .ml .zip-how,.ml .ml-how{font-size:14.5px}
 .ml-pr-lead{margin:0 0 10px;font-size:15.5px;color:var(--ink-2)}
 .ml-gist{margin:2px 0 0;font-style:italic;color:var(--ink-2)}
-.ml-added{align-self:stretch;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px;border-radius:12px;border:1px solid var(--ok,#2e7d4f);background:var(--ok-soft,#e8f4ec);text-align:center;animation:ml-pop .25s ease-out}
-.ml-added p{margin:0}
-.ml-added-h{font-weight:700;font-size:17px;color:var(--ok-deep,#1d5c39)}
-.ml-added-r{font-weight:600}
-.ml-added-p{color:var(--ink-2);font-size:14.5px;margin-bottom:6px!important}
-@keyframes ml-pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.ml-added{animation:none}}
 .ml-about{margin-top:26px}
-.ml-fold{margin:18px 0;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
-.ml-fold summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:2px;padding:12px 44px 12px 14px;position:relative}
-.ml-fold summary::-webkit-details-marker{display:none}
-.ml-fold summary::after{content:'▾';position:absolute;inset-inline-end:16px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--ink-2);transition:transform .2s}
-.ml-fold[open] summary::after{transform:translateY(-50%) rotate(180deg)}
-.ml-fold[open] summary{border-bottom:1px solid var(--line-soft,var(--line))}
-.ml-fold-t{font-weight:700;font-size:17px}
-.ml-fold-s{font-size:14px;color:var(--ink-2)}
-.ml-fold .ml-texts{padding:12px}
 .ml-about p{margin:6px 0;line-height:1.5}
 /* «Цепочка»: плитки — всегда на экране (владелец, 09.12.2026: «не вмещается в экран весь выбор») — панель внизу, цепочка — компактнее */
 .ch-dock{margin:10px 0 0}
@@ -5534,3 +5524,54 @@ html:has(.wd-keys) .admin-fab{display:none}
 .ml-pr-status{margin:0;font-weight:600;color:var(--tchelet-deep,#1f4e8c)}
 .ml-pr-status.done{color:var(--ok-deep,#1d5c39)}
 .ml-pr-play{font-size:18px;padding:12px 26px}
+/* «Слово дня»: what the last guess says, «Какие слова подходят?» */
+.wd-fb{margin:8px auto 0;max-width:420px;text-align:center;font-size:14px;color:var(--ink-2)}
+.wd-fb p{margin:2px 0}
+.wd-fb .he{font-size:18px}
+.wd-fb-l b{font-weight:700}
+.wd-fit-btn{margin-top:6px;font-size:14px;padding:6px 14px}
+.wd-fit-p{font-size:13px;color:var(--muted)}
+.wd-fit{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.wd-fit button{display:flex;flex-direction:column;align-items:center;gap:0;border:1px solid var(--line);background:var(--surface,#fff);border-radius:10px;padding:4px 10px;font:inherit;cursor:pointer;color:var(--ink)}
+.wd-fit .he{font-size:18px;line-height:1.3}
+.wd-fit small{font-size:11px;color:var(--muted);max-width:9em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wd-grid{position:relative}
+.wd-toast{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92%,340px);z-index:3;background:var(--night,#141a33);color:#fff;border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.4;text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.3);cursor:pointer;animation:wd-toast-in .18s ease-out}
+@keyframes wd-toast-in{from{opacity:0;transform:translate(-50%,-44%)}to{opacity:1;transform:translate(-50%,-50%)}}
+@media (prefers-reduced-motion:reduce){.wd-toast{animation:none}}
+.wd-fb-k{display:inline-flex;align-items:center;gap:4px;margin:2px 6px;white-space:nowrap}
+.wd-fb-c{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;color:#fff;font-family:'Frank Ruhl Libre',serif;font-size:16px}
+.wd-fb-c.g{background:var(--wd-g)}.wd-fb-c.y{background:var(--wd-y)}.wd-fb-c.b{background:var(--wd-b)}
+/* ───── игры дня: спокойные часы, сложность, значок иврита, знакомство по шагам (GameKit.tsx) ───── */
+.gk-clock{max-width:320px;margin:6px auto 0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px;color:var(--ink-2)}
+.gk-clock-t{font-variant-numeric:tabular-nums;font-weight:600}
+.gk-clock-t small{font-weight:400;color:var(--muted)}
+.gk-clock-bar{display:block;width:100%;height:6px;border-radius:99px;background:var(--line-soft,#e8e2d4);overflow:hidden}
+.gk-clock-bar i{display:block;height:100%;border-radius:inherit;background:var(--ok-deep,#4E9F57);transition:width .5s linear}
+.gk-clock.low .gk-clock-bar i{background:var(--gold,#C9A227)}
+.gk-clock.over .gk-clock-t small{color:var(--ink-2)}
+.gk-set{max-width:460px;margin:18px auto 0;border:1px solid var(--line);border-radius:14px;background:var(--surface,#fff)}
+.gk-set summary{cursor:pointer;padding:10px 14px;font-size:15px}
+.gk-set-body{display:flex;flex-direction:column;gap:6px;padding:0 12px 12px}
+.gk-opt{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.gk-opt.on{border-color:var(--tchelet-deep);background:var(--tchelet-soft)}
+.gk-opt input{margin-top:3px}
+.gk-opt span{display:flex;flex-direction:column}
+.gk-opt small{color:var(--ink-2);font-size:13px}
+.gk-badge{display:inline-block;vertical-align:middle;font-size:12px;font-weight:600;line-height:1;padding:4px 8px;border-radius:99px;white-space:nowrap;font-style:normal}
+.gk-badge.none{background:#e3f2e5;color:#2e6b35}
+.gk-badge.letters{background:#fbf0cc;color:#7a5b00}
+.gk-badge.reads{background:#e4e8f7;color:#2f3f86}
+.gm-tile .gk-badge{margin-top:6px;align-self:flex-start}
+.gk-step{display:block;font-size:12px;font-weight:700;color:var(--tchelet-deep);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.wd-rowwrap{position:relative}
+.wd-try{position:absolute;right:calc(100% + 8px);top:50%;transform:translateY(-50%);font-size:11px;color:var(--muted);white-space:nowrap}
+.wd-rowwrap.now .wd-try{color:var(--tchelet-deep);font-weight:700}
+[dir=rtl] .wd-try{right:auto;left:calc(100% + 8px)}
+.wd-time{margin:2px 0;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+/* «Лоскуты»: два режима — до י и до ק */
+.pt-modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 4px}
+.pt-mode{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:start;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface,#fff);font:inherit;color:var(--ink);cursor:pointer}
+.pt-mode.on{border-color:var(--tchelet-deep);background:var(--tchelet-soft);box-shadow:inset 0 0 0 1px var(--tchelet-deep)}
+.pt-mode small{font-size:12px;color:var(--ink-2);line-height:1.3}
+.pt-board.big .pt-letter{font-size:60px}

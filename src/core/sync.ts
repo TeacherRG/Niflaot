@@ -158,7 +158,8 @@ function mergePatches(a: string, b: string): string {
   const [hi, lo] = (Number(x.g) || 0) >= (Number(y.g) || 0) ? [x, y] : [y, x];
   const best: Record<string, number> = { ...(lo.b ?? {}) };
   for (const [k, v] of Object.entries<any>(hi.b ?? {})) if (!(best[k] <= Number(v))) best[k] = Number(v);
-  return JSON.stringify({ l: Number(hi.l) || 1, g: Number(hi.g) || 0, b: best, ...(hi.w || lo.w ? { w: hi.w ?? lo.w } : {}) });
+  const h = Number(hi.h ?? lo.h) || 0;
+  return JSON.stringify({ l: Number(hi.l) || 1, g: Number(hi.g) || 0, b: best, ...(hi.w || lo.w ? { w: hi.w ?? lo.w } : {}), ...(hi.m === 'hard' ? { m: 'hard' } : {}), ...(h ? { h } : {}) });
 }
 
 /** «Учёба каждый день» (src/core/habit.ts): every day of study from both; a day studied (1) wins over one made up (2) */

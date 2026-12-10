@@ -188,7 +188,8 @@ export const squares = (pz: Puzzle, guesses: Guess[]) =>
 
 export interface GroupsStore {
   d: Record<string, [number, number]>;
-  cur?: { d: string; g: Guess[] };
+  /** `ms` — time spent on today's puzzle (the friendly clock, GameKit.tsx) */
+  cur?: { d: string; g: Guess[]; ms?: number };
 }
 export function loadGroups(): GroupsStore {
   try {
