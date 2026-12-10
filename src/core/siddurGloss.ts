@@ -36,11 +36,11 @@ export const GLOSS: Record<GlossLang, Partial<Record<Prayer, GlossFile[]>>> = {
     // Галель, ханукальные свечи, «Шма перед сном» (владелец, 06.12.2026: «как в остальном сидуре»)
     hallel: [{ url: '/reading/siddur/hallel-de.json' }],
     // Мусаф Рош ходеш (10.12.2026): слова Амиды — из словарей Шахарита и Минхи, середина Мусафа — новая
-    // тфилин Рабейну Там: Шма — словарь Шахарита; «Кадеш» и «Ве-ґая ки йевиаха» — пока без пословного перевода
-    'rabbeinu-tam': [{ url: '/reading/siddur/rabbeinu-tam-de.json', sections: ['Shacharit/Rabbenu Tam:0'] }],
+    'rabbeinu-tam': [{ url: '/reading/siddur/rabbeinu-tam-de.json' }],
     musaf: [{ url: '/reading/siddur/musaf-de.json' }],
     chanukah: [{ url: '/reading/siddur/chanukah-de.json' }],
     bedtime: [{ url: '/reading/siddur/bedtime-de.json' }],
+    'tefilat-haderech': [{ url: '/reading/siddur/tefilat-haderech-de.json' }],
   },
   uk: {
     // Шахарит — от «Модэ ани» до благословений Шма (владелец, 30.11.2026), потом — весь
@@ -62,11 +62,11 @@ export const GLOSS: Record<GlossLang, Partial<Record<Prayer, GlossFile[]>>> = {
     'birkat-hamazon': [{ url: '/reading/siddur/birkat-hamazon-uk.json' }],
     beginners: [{ url: '/reading/siddur/beginners-uk.json' }],
     hallel: [{ url: '/reading/siddur/hallel-uk.json' }],
-    // тфилин Рабейну Там: Шма — словарь Шахарита; «Кадеш» и «Ве-ґая ки йевиаха» — пока без пословного перевода
-    'rabbeinu-tam': [{ url: '/reading/siddur/rabbeinu-tam-uk.json', sections: ['Shacharit/Rabbenu Tam:0'] }],
+    'rabbeinu-tam': [{ url: '/reading/siddur/rabbeinu-tam-uk.json' }],
     musaf: [{ url: '/reading/siddur/musaf-uk.json' }],
     chanukah: [{ url: '/reading/siddur/chanukah-uk.json' }],
     bedtime: [{ url: '/reading/siddur/bedtime-uk.json' }],
+    'tefilat-haderech': [{ url: '/reading/siddur/tefilat-haderech-uk.json' }],
   },
 };
 

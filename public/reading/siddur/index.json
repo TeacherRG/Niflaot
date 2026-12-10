@@ -399,6 +399,16 @@
    }
   }
  ],
+ "tefilat-haderech": [
+  {
+   "title": "תפלת הדרך",
+   "t": {
+    "ru": "Тфилат ґа-дерех — молитва в дорогу",
+    "en": "Tefilat HaDerech — the Traveler's Prayer",
+    "de": "Tefilat ha-Derech — Reisegebet"
+   }
+  }
+ ],
  "birkat-hamazon": [
   {
    "title": "על נהרות בבל",

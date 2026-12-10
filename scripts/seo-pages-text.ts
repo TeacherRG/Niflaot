@@ -90,7 +90,7 @@ export const DREIDEL: SeoText & { letters: Record<'nun' | 'gimel' | 'hei' | 'shi
   },
 };
 
-export const SIDDUR: SeoText & { prayersH: T; prayer: Record<'shacharit' | 'hallel' | 'rabbeinu-tam' | 'musaf' | 'chanukah' | 'mincha' | 'maariv' | 'bedtime' | 'birkat-hamazon' | 'beginners', T> } = {
+export const SIDDUR: SeoText & { prayersH: T; prayer: Record<'shacharit' | 'hallel' | 'rabbeinu-tam' | 'musaf' | 'chanukah' | 'mincha' | 'maariv' | 'bedtime' | 'tefilat-haderech' | 'birkat-hamazon' | 'beginners', T> } = {
   title: {
     ru: 'Сидур онлайн с транслитом и переводом — нусах Хабад',
     en: 'Siddur online with transliteration and translation — Chabad',
@@ -138,6 +138,7 @@ export const SIDDUR: SeoText & { prayersH: T; prayer: Record<'shacharit' | 'hall
     'rabbeinu-tam': { ru: 'Тфилин Рабейну Там — после Шахарита', en: 'Rabbeinu Tam tefillin — after Shacharit', de: 'Tefillin nach Rabbenu Tam — nach Schacharit' },
     musaf: { ru: 'Мусаф Рош ходеш — после Шахарита', en: 'Musaf of Rosh Chodesh — after Shacharit', de: 'Mussaf für Rosch Chodesch — nach Schacharit' },
     chanukah: { ru: 'Зажигание ханукальных свечей — благословения и «Ґа-нерот галалу»', en: 'Lighting the Chanukah candles — the blessings and Haneirot Halalu', de: 'Anzünden der Chanukka-Lichter — die Segenssprüche und «Ha-Nerot Halalu»' },
+    'tefilat-haderech': { ru: 'Тфилат ґа-дерех — молитва в дорогу', en: "Tefilat HaDerech — the Traveler's Prayer", de: 'Tefilat ha-Derech — das Reisegebet' },
     bedtime: { ru: 'Криат Шма аль ґа-мита — Шма перед сном', en: 'Kriat Shema al Hamitah — the bedtime Shema', de: 'Kriat Schma al ha-Mita — das Schma vor dem Schlafen' },
     'birkat-hamazon': { ru: 'Биркат ґа-мазон — благословение после еды', en: 'Birkat Hamazon — the blessing after meals', de: 'Birkat ha-Mason — der Segen nach dem Essen' },
     beginners: { ru: 'Для начинающих', en: 'For beginners', de: 'Für den Anfang' },

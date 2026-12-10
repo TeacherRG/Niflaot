@@ -116,6 +116,15 @@ RABBEINU_TAM = [(('Shacharit', 'Rabbenu Tam'), t, a, b) for t, a, b in [
     ('קריאת שמע', 0, 6),
     ('קדש והיה כי יביאך', 6, 7),
 ]]
+# Тфилат ґа-дерех (владелец, 10.12.2026: «допиши тфилат ґа-дерех»): выгрузка `Blessings/The Travelers' Prayer`, строки 0–1. 0 — указание
+# (когда говорят; в другие дни пути — каждое утро, концовка без Имени) → пометка ⟦derech-how⟧; «אם דעתו לחזור מיד» → ⟦derech-return⟧;
+# текст — `DERECH_TEXT` (огласовки выгрузки поправлены: מִלְּפָנֶיךָ, תְּפִלַּת כָּל־פֶּה, תְּפִלָּה).
+DERECH = [(('Blessings', "The Travelers' Prayer"), 'תפלת הדרך', 0, 2)]
+DERECH_TEXT = ('<b>יְהִי</b> רָצוֹן מִלְּפָנֶיךָ יְיָ אֱלֹהֵינוּ וֵאלֹהֵי אֲבוֹתֵינוּ, שֶׁתּוֹלִיכֵנוּ לְשָׁלוֹם וְתַצְעִידֵנוּ לְשָׁלוֹם וְתַדְרִיכֵנוּ לְשָׁלוֹם '
+               'וְתִסְמְכֵנוּ לְשָׁלוֹם, וְתַגִּיעֵנוּ לִמְחוֹז חֶפְצֵנוּ לְחַיִּים וּלְשִׂמְחָה וּלְשָׁלוֹם ⟦derech-return⟧ וְתַחְזִירֵנוּ לְשָׁלוֹם, '
+               'וְתַצִּילֵנוּ מִכַּף כָּל־אוֹיֵב וְאוֹרֵב וְלִסְטִים וְחַיּוֹת רָעוֹת בַּדֶּרֶךְ וּמִכָּל־פּוּרְעָנִיּוֹת הַמִּתְרַגְּשׁוֹת וּבָאוֹת לְעוֹלָם. '
+               'וְתִשְׁלַח בְּרָכָה בְּכָל־מַעֲשֵׂה יָדֵינוּ, וְתִתְּנֵנִי לְחֵן וּלְחֶסֶד וּלְרַחֲמִים בְּעֵינֶיךָ וּבְעֵינֵי כָל־רוֹאֵינוּ, '
+               'וְתִגְמְלֵנוּ חֲסָדִים טוֹבִים וְתִשְׁמַע קוֹל תְּפִלָּתֵנוּ כִּי אַתָּה שׁוֹמֵעַ תְּפִלַּת כָּל־פֶּה: בָּרוּךְ אַתָּה יְיָ, שׁוֹמֵעַ תְּפִלָּה:')
 MUSAF_AMIDAH = 'תפילת מוסף'
 MUSAF = [(('Rosh Chodesh',), t, a, b) for t, a, b in [
     ('חצי קדיש', 0, 2),
@@ -214,6 +223,7 @@ TITLES = {
     'לא לנו': ('Теґилим 115–117', 'Tehillim 115–117', 'Tehillim 115–117'),
     'תהלים קיח': ('Теґилим 118 · «Ґоду»', 'Tehillim 118 · Hodu', 'Tehillim 118 · Hodu'),
     'יהללוך': ('«Йеґалелуха» — благословение в конце', 'Yehalelucha — the closing blessing', 'Jehalelucha — der Schlusssegen'),
+    'תפלת הדרך': ('Тфилат ґа-дерех — молитва в дорогу', "Tefilat HaDerech — the Traveler's Prayer", 'Tefilat ha-Derech — Reisegebet'),
     'קדש והיה כי יביאך': ('«Кадеш» и «Ве-ґая ки йевиаха» — по обычаю', 'Kadesh and Vehaya ki yeviacha — by custom', 'Kadesch und Wehaja ki jewiacha — nach Brauch'),
     'ואברהם זקן': ('«Ве-Авраґам закен» — в Рош ходеш', 'Ve-Avraham zaken — on Rosh Chodesh', 'We-Awraham saken — an Rosch Chodesch'),
     'הוצאת ספר תורה': ('Вынос свитка Торы', 'Taking out the Torah', 'Aushebung der Tora'),
@@ -223,7 +233,7 @@ TITLES = {
     'תפילת מוסף': ('Амида Мусафа · Рош ходеш', 'Musaf Amidah · Rosh Chodesh', 'Musaf-Amida · Rosch Chodesch'),
     'בריך רחמנא': ('Брих рахамана · коротко после хлеба', 'Brich Rachamana · short blessing after bread', 'Brich Rachamana · kurz nach dem Brot'),
 }
-PRAYERS = {'shacharit': SHACHARIT, 'hallel': HALLEL, 'rabbeinu-tam': RABBEINU_TAM, 'musaf': MUSAF, 'chanukah': CHANUKAH, 'mincha': MINCHA, 'maariv': MAARIV, 'bedtime': BEDTIME, 'birkat-hamazon': BIRKAT}
+PRAYERS = {'shacharit': SHACHARIT, 'hallel': HALLEL, 'rabbeinu-tam': RABBEINU_TAM, 'musaf': MUSAF, 'chanukah': CHANUKAH, 'mincha': MINCHA, 'maariv': MAARIV, 'bedtime': BEDTIME, 'tefilat-haderech': DERECH, 'birkat-hamazon': BIRKAT}
 # сокращения без огласовок, которые произносят
 KEEP_BARE = {'י״ה', 'בו״ה'}
 MIN_SMALL_RUN = 4
@@ -648,6 +658,11 @@ def main() -> None:
                         # «וְהָיָה כִּי־יְבִאֲךָ» (13:11) — новый абзац; огласовки в выгрузке в разном порядке — ищем по буквам
                         at = next(m.start() for m in re.finditer('וְהָיָ', raw) if bare(raw[m.start():m.start() + 40]).startswith('והיה כייבאך'))
                         raw = '⟦rt-kadesh⟧ ' + raw[:at] + '<br>' + raw[at:]
+                if name == 'tefilat-haderech':
+                    if start + j == 0:
+                        raw = '⟦derech-how⟧'
+                    if start + j == 1:
+                        raw = DERECH_TEXT
                 if name == 'chanukah' and start + j == 0:
                     raw = '⟦chanukah-how⟧'  # указание — пометкой у первого благословения
                 if name == 'musaf':
