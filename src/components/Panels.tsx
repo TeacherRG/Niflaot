@@ -361,6 +361,7 @@ export function Panels() {
                   {link('#/reading/siddur/bedtime', num('ל', true), t('reading.bedtime'))}
                   {link('#/reading/siddur/tefilat-haderech', num('ד', true), t('reading.derech'))}
                   {link('#/reading/siddur/birkat-hamazon', num('ב', true), t('reading.birkat'))}
+                  {link('#/reading/siddur/geula', num('ג', true), t('reading.geula'))}
                   {link('#/reading/siddur/beginners', num('א', true), t('reading.beginners'))}
                 </div>
               </details>

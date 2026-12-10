@@ -230,7 +230,7 @@ for (const prayer of PRAYERS) {
   const siddur = JSON.parse(readFileSync(new URL(`../public/reading/siddur/${prayer}-he.json`, import.meta.url), 'utf8')) as {
     sections: { title: string; lines: string[] }[];
   };
-  if (siddur.sections.length < (prayer === 'shacharit' ? 10 : prayer === 'chanukah' ? 1 : prayer === 'rabbeinu-tam' ? 2 : prayer === 'tefilat-haderech' ? 1 : 3)) errors.push(`${prayer}: ${siddur.sections.length} разделов`);
+  if (siddur.sections.length < (prayer === 'shacharit' ? 10 : prayer === 'chanukah' ? 1 : prayer === 'rabbeinu-tam' ? 2 : prayer === 'tefilat-haderech' || prayer === 'geula' ? 1 : 3)) errors.push(`${prayer}: ${siddur.sections.length} разделов`);
   siddurSections.push(`${prayer} ${siddur.sections.length}`);
   for (const sec of siddur.sections)
     for (const raw of sec.lines) {

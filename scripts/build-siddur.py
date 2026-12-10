@@ -231,6 +231,7 @@ TITLES = {
     'הגבהה': ('Поднятие свитка', 'Raising the Torah', 'Hochheben der Tora'),
     'חצי קדיש': ('Хаци кадиш', 'Half Kaddish', 'Halber Kaddisch'),
     'תפילת מוסף': ('Амида Мусафа · Рош ходеш', 'Musaf Amidah · Rosh Chodesh', 'Musaf-Amida · Rosch Chodesch'),
+    'ברכות בהתגלות משיח': ('Благословения при раскрытии Машиаха', 'Blessings upon the revelation of Moshiach', 'Segenssprüche bei der Offenbarung des Moschiach'),
     'בריך רחמנא': ('Брих рахамана · коротко после хлеба', 'Brich Rachamana · short blessing after bread', 'Brich Rachamana · kurz nach dem Brot'),
 }
 PRAYERS = {'shacharit': SHACHARIT, 'hallel': HALLEL, 'rabbeinu-tam': RABBEINU_TAM, 'musaf': MUSAF, 'chanukah': CHANUKAH, 'mincha': MINCHA, 'maariv': MAARIV, 'bedtime': BEDTIME, 'tefilat-haderech': DERECH, 'birkat-hamazon': BIRKAT}
@@ -573,6 +574,19 @@ HAVINENU = ('⟦havinenu⟧ ⟦p⟧ הֲבִינֵנוּ יְיָ אֱלֹהֵי
 BRICH = '⟦brich⟧ ⟦pr-brich⟧ בְּרִיךְ רַחֲמָנָא אֱלָהָנָא מַלְכָּא דְעָלְמָא מָרֵיהּ דְּהַאי פִּיתָּא:'
 
 
+# Благословения при раскрытии Машиаха (владелец, 10.12.2026: «добавь в сидур брохи на приход Мошиаха»; текст прислал владелец со ссылкой —
+# респонсы «Лев хаим», ч. 2, гл. 42): пять благословений и «Йехи», огласовки проекта (Имя — как везде в сидуре, יְיָ); раввином не проверено.
+GEULA_TITLE = 'ברכות בהתגלות משיח'
+GEULA = [
+    '⟦geula-how⟧ ⟦p⟧ בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, גָּאַל יִשְׂרָאֵל:',
+    '⟦p⟧ בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, שֶׁהֶחֱיָנוּ וְקִיְּמָנוּ וְהִגִּיעָנוּ לִזְּמַן הַזֶּה:',
+    '⟦p⟧ בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, שֶׁחָלַק מֵחָכְמָתוֹ לִירֵאָיו:',
+    '⟦p⟧ בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, שֶׁחָלַק מִכְּבוֹדוֹ לִירֵאָיו:',
+    '⟦p⟧ בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, חֲכַם הָרָזִים:',
+    '⟦pr-yechi⟧ יְחִי אֲדוֹנֵנוּ מוֹרֵנוּ וְרַבֵּנוּ מֶלֶךְ הַמָּשִׁיחַ לְעוֹלָם וָעֶד:',
+]
+
+
 def beginners(built: dict[str, list]) -> list:
     def sec(prayer: str, title: str) -> list[str]:
         return next(x['lines'] for x in built[prayer] if x['title'] == title)
@@ -744,6 +758,11 @@ def main() -> None:
     path.write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print(f'{path.relative_to(ROOT)}: {len(sections)} sections, {sum(len(s["lines"]) for s in sections)} lines')
     index['beginners'] = [{'title': s['title'], 't': s['t']} for s in sections]
+    ru, en, de = TITLES[GEULA_TITLE]
+    sections = [{'key': f'Geula/{GEULA_TITLE}', 'title': GEULA_TITLE, 't': {'ru': ru, 'en': en, 'de': de}, 'lines': GEULA}]
+    (OUT_DIR / 'geula-he.json').write_text(json.dumps({**out, 'sections': sections}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    print(f'reading/siddur/geula-he.json: {len(sections)} sections')
+    index = {k: index[k] for k in index if k != 'beginners'} | {'geula': [{'title': s['title'], 't': s['t']} for s in sections], 'beginners': index['beginners']}
     # Чтение Торы в Минху поста (владелец, 07.12.2026): вынос свитка, благословения и поднятие — из раздела «קריאת התורה» Шахарита;
     # страница вставляет их перед Амидой вместе с отрывками дня (`withTorahReading` в ShacharitPage.tsx, текст — `fetch-torah.py`).
     # В Шахарите отрывки встают в сам раздел «קריאת התורה», файл не нужен. В меню «Разделы» (index.json) этого файла нет.
