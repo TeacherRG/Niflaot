@@ -21,11 +21,19 @@ import {
   nextLevel,
   relationOf,
   spanOf,
-  dayDone,
   levelSum,
+  makeSeries,
+  makePlaces,
+  makeOdd,
+  seriesNext,
+  heNum,
+  placesRight,
+  categoryOf,
+  PLACES_COUNT,
+  PLACES_GRID,
 } from '../src/core/chochma';
-import { RELATIONS } from '../src/chochma/analogies';
-import { TIERS, mergeChochma, maxLevelOf, normStore, tierProgress } from '../src/core/chochmaStore';
+import { CATEGORIES, RELATIONS, UK } from '../src/chochma/analogies';
+import { TIERS, mergeChochma, maxLevelOf, normStore, tierProgress, planOf, startLesson, stepDone, addMistakes, dropMistakes, isControl, levelGain, SKILL, GAME_ORDER, REVIEW_FROM } from '../src/core/chochmaStore';
 import { COURSE_GAMES, gameOfDay, gameOfRoute, mergePractice, normPractice, notePractice } from '../src/core/chochmaGames';
 import ru from '../src/i18n/locales/ru';
 
@@ -130,9 +138,9 @@ for (const r of RELATIONS) {
 if (nextLevel(3, 4, 5) !== 4 || nextLevel(3, 2, 5) !== 2 || nextLevel(3, 3, 5) !== 3 || nextLevel(10, 5, 5) !== 10 || nextLevel(1, 0, 5) !== 1) fail('nextLevel');
 let st = emptyStore();
 for (const t of TASKS) st = finishBlock(st, t, 5, 5, '2026-12-10').store;
-if (!dayDone(st, '2026-12-10') || levelSum(st) !== 6) fail('store: the day');
+if (levelSum(st) !== 2 * TASKS.length) fail('store: the day');
 st = finishBlock(st, 'matrix', 1, 5, '2026-12-10').store;
-if (st.d['2026-12-10'].matrix?.join() !== '6,10,1') fail('store: two blocks of a day');
+if (st.d['2026-12-10'].matrix?.slice(0, 3).join() !== '6,10,1') fail('store: two blocks of a day');
 
 // ——— игры курса ———
 const app = readFileSync('src/App.tsx', 'utf8');
@@ -160,22 +168,103 @@ const ex = (s: string) => {
   return typeof src === 'string' ? src : '';
 };
 if (!/\{l1\}.*\{d1\}.*\{g1\}.*\{p1\}.*\{l3\}/.test(ex('hp.about.cert'))) fail('hp.about.cert: the tier numbers must come from TIERS');
-const full = normStore({ lv: { matrix: 10, ashrei: 10, analogy: 10 }, d: Object.fromEntries(Array.from({ length: 60 }, (_, i) => [`2026-${String(1 + Math.floor(i / 28)).padStart(2, '0')}-${String(1 + (i % 28)).padStart(2, '0')}`, { matrix: [5, 5, 10] }])) });
+const full = normStore({ lv: Object.fromEntries(TASKS.map((x) => [x, 10])), n: 60 });
 const play = Object.fromEntries(Array.from({ length: 30 }, (_, i) => [`2026-03-${String(1 + i).padStart(2, '0')}`, COURSE_GAMES.map((g) => g.id)]));
 for (const x of TIERS) if (!tierProgress(full, play, x).earned) fail(`tier ${x.n}: not earned with everything done`);
-if (tierProgress(emptyStore(), {}, TIERS[0]).earned) fail('tier 1: earned with nothing');
+if (tierProgress(emptyStore(), {}, TIERS[0]).earned || tierProgress(emptyStore(), {}, TIERS[0]).share !== 0) fail('tier 1: progress with nothing');
+if (levelGain(emptyStore()) !== 0) fail('level gain of an untouched course');
 // уровень опустился — ступень, полученная раньше, остаётся
 const down = finishBlock(normStore({ lv: { matrix: 7 }, mx: { matrix: 7 } }), 'matrix', 0, 5, '2026-12-10').store;
 if (down.lv.matrix !== 6 || maxLevelOf(down, 'matrix') !== 7) fail('the best level is kept');
 const old = normStore({ lv: { matrix: 3 }, d: { '2026-11-01': { matrix: [5, 5, 8] } } });
+const bad = normStore({ lv: { matrix: 3 }, d: { '2026-11-01': { matrix: [5, 5, 99] }, '2026-11-02': { ashrei: [9, 5, 3] } } });
+if (maxLevelOf(bad, 'matrix') !== 3 || bad.d['2026-11-02'].ashrei) fail('normStore: implausible day entries are kept');
 if (maxLevelOf(old, 'matrix') !== 8) fail('the best level from the days');
-const mA = normStore({ lv: { matrix: 2 }, mx: { matrix: 9 }, d: { '2026-12-01': { matrix: [1, 5, 2] } } });
-const mB = normStore({ lv: { matrix: 6 }, mx: { matrix: 6 }, d: { '2026-11-01': { matrix: [5, 5, 6] }, '2026-12-01': { matrix: [8, 10, 6] } } });
+// позже — главнее: A в 9:00 дошёл до 5, B раньше — до 3; после слияния — 5
+const mA = normStore({ lv: { matrix: 5 }, mx: { matrix: 9 }, n: 4, mk: [['series', 3, 7]], ctl: { 5: 60 }, d: { '2026-12-01': { matrix: [5, 5, 5, 2000] } } });
+const mB = normStore({ lv: { matrix: 3 }, mx: { matrix: 6 }, n: 2, mk: [['odd', 2, 1]], ctl: { 5: 80 }, d: { '2026-11-01': { matrix: [5, 5, 6] }, '2026-12-01': { matrix: [8, 10, 3, 1000] } } });
 const mm = mergeChochma(mA, mB);
-if (mm.mx.matrix !== 9 || mm.lv.matrix !== 6 || mm.d['2026-12-01'].matrix?.join() !== '8,10,6' || !mm.d['2026-11-01']) fail(`merge ${JSON.stringify(mm)}`);
+if (mm.mx.matrix !== 9 || mm.lv.matrix !== 5 || mm.d['2026-12-01'].matrix?.[3] !== 2000 || !mm.d['2026-11-01'] || mm.n !== 4 || mm.mk.length !== 2 || mm.ctl[5] !== 80) fail(`merge ${JSON.stringify(mm)}`);
+
+// ——— программа ———
+for (let n = 1; n <= 40; n++) {
+  const plan = planOf(n, 0);
+  if (isControl(n)) {
+    if (plan[0].k !== 'control' || plan.length !== 2) fail(`lesson ${n}: a test lesson`);
+  } else {
+    const skills = plan.filter((x) => x.k === 'task').map((x) => SKILL[(x as { task: (typeof TASKS)[number] }).task]);
+    if (new Set(skills).size !== 3) fail(`lesson ${n}: not every ability`);
+  }
+  if (!plan.some((x) => x.k === 'game')) fail(`lesson ${n}: no game`);
+  if (planOf(n, REVIEW_FROM)[0].k !== (isControl(n) ? 'control' : 'review')) fail(`lesson ${n}: review of mistakes`);
+}
+const tasksIn = new Set(Array.from({ length: 4 }, (_, i) => planOf(i + 1, 0)).flat().filter((x) => x.k === 'task').map((x) => (x as { task: string }).task));
+if (tasksIn.size !== TASKS.length) fail('program: not all six tasks in four lessons');
+if (new Set(Array.from({ length: GAME_ORDER.length }, (_, i) => (planOf(i + 1, 0).find((x) => x.k === 'game') as { id: string }).id)).size !== COURSE_GAMES.length) fail('program: games do not go round');
+let ls = startLesson(emptyStore());
+const steps = ls.cur!.plan.length;
+for (let i = 0; i < steps - 1; i++) ls = stepDone(ls, i).store;
+const fin = stepDone(ls, steps - 1);
+if (!fin.finished || fin.store.n !== 1 || fin.store.cur) fail('program: finishing a lesson');
+let mk = addMistakes(emptyStore(), [['matrix', 3, 5], ['matrix', 3, 5], ['odd', 2, 9]]);
+if (mk.mk.length !== 2) fail('mistakes: the same twice');
+mk = dropMistakes(mk, [['matrix', 3, 5]]);
+if (mk.mk.length !== 1 || mk.mk[0][0] !== 'odd') fail('mistakes: drop');
+
+// ——— Ряды ———
+const HE_NUMS: Record<number, string> = { 1: 'א׳', 15: 'ט״ו', 16: 'ט״ז', 115: 'קט״ו', 345: 'שמ״ה', 613: 'תרי״ג', 999: 'תתקצ״ט' };
+for (const [n, h] of Object.entries(HE_NUMS)) if (heNum(Number(n)) !== h) fail(`heNum ${n}: ${heNum(Number(n))}`);
+for (let lv = 1; lv <= MAX_LEVEL; lv++)
+  for (let s0 = 0; s0 < SEEDS; s0++) {
+    const it = makeSeries(lv, s0);
+    const id = `series ${lv}/${s0} (${it.rule})`;
+    if (it.shown.length !== 5 || it.options.length !== 4 || new Set(it.options).size !== 4) fail(`${id}: shape`);
+    const ans = it.options[it.answer];
+    if (ans !== seriesNext(it.rule, it.shown, it.a, it.b)) fail(`${id}: answer`);
+    for (let i = 2; i < 5; i++) if (it.shown[i] !== seriesNext(it.rule, it.shown.slice(0, i), it.a, it.b)) fail(`${id}: the rule breaks at ${i}`);
+    if ([...it.shown, ...it.options].some((x) => x < 1 || x > 999)) fail(`${id}: out of 1–999`);
+  }
+
+// ——— Память мест ———
+for (let lv = 1; lv <= MAX_LEVEL; lv++)
+  for (let s0 = 0; s0 < SEEDS; s0++) {
+    const it = makePlaces(lv, s0);
+    const id = `places ${lv}/${s0}`;
+    if (it.g !== PLACES_GRID[lv - 1] || it.cells.length !== PLACES_COUNT[lv - 1]) fail(`${id}: size`);
+    if (new Set(it.cells.map((c) => c.i)).size !== it.cells.length || new Set(it.cells.map((c) => c.l)).size !== it.cells.length) fail(`${id}: repeats`);
+    if (it.cells.some((c) => c.i < 0 || c.i >= it.g * it.g)) fail(`${id}: off the board`);
+    if (!placesRight(it, Object.fromEntries(it.cells.map((c) => [c.l, c.i])))) fail(`${id}: right not right`);
+    if (it.cells.length > 1 && placesRight(it, Object.fromEntries(it.cells.map((c, k) => [c.l, it.cells[(k + 1) % it.cells.length].i])))) fail(`${id}: wrong is right`);
+    if (it.ms < 1000) fail(`${id}: shown too short`);
+  }
+
+// ——— Найди лишнее ———
+const inCat = (cat: string, tid: string) => categoryOf(cat).terms.some((x) => x.id === tid);
+for (let lv = 1; lv <= MAX_LEVEL; lv++)
+  for (let s0 = 0; s0 < SEEDS; s0++) {
+    const it = makeOdd(lv, s0);
+    const id = `odd ${lv}/${s0} (${it.cat}/${it.other})`;
+    if (it.options.length !== 4 || new Set(it.options.map((x) => x.id)).size !== 4) fail(`${id}: shape`);
+    it.options.forEach((x, i) => {
+      if (inCat(it.cat, x.id) === (i === it.answer)) fail(`${id}: ${x.id}`);
+    });
+    // три других не вместе ни в какой другой группе с лишним
+    for (const c of CATEGORIES) if (it.options.every((x) => c.terms.some((y) => y.id === x.id))) fail(`${id}: all four in ${c.id}`);
+    if (categoryOf(it.cat).avoid?.includes(it.other) || categoryOf(it.other).avoid?.includes(it.cat)) fail(`${id}: groups that are easy to confuse`);
+    if (categoryOf(it.cat).from > lv || categoryOf(it.other).from > lv) fail(`${id}: category too early`);
+  }
+for (const c of CATEGORIES) {
+  for (const o of c.avoid ?? []) if (!categoryOf(o).avoid?.includes(c.id)) fail(`category ${c.id}: avoid ${o} not mutual`);
+  if (c.terms.length < 3) fail(`category ${c.id}: fewer than 3`);
+  for (const o of CATEGORIES) if (o !== c) for (const x of c.terms) if (o.terms.some((y) => y.id === x.id)) fail(`${x.id} in ${c.id} and ${o.id}`);
+}
+// украинский — у каждого термина и подписи, без ы э ъ ё
+const need = new Set<string>([...RELATIONS.map((r) => `rel:${r.id}`), ...CATEGORIES.map((c) => `cat:${c.id}`), ...RELATIONS.flatMap((r) => r.pairs.flat()).map((x) => x.id).filter((x) => !/^n\d|^l-/.test(x)), ...CATEGORIES.flatMap((c) => c.terms.map((x) => x.id))]);
+for (const k of need) if (!UK[k]) fail(`uk: no name for ${k}`);
+for (const [k, v] of Object.entries(UK)) if (/[ыэъё]/i.test(v)) fail(`uk: ${k} «${v}»`);
 
 if (errors) {
   console.error(`check-chochma: ${errors} errors`);
   process.exit(1);
 }
-console.log(`✓ «Хохма плиа»: ${MAX_LEVEL} уровней × ${SEEDS} заданий × 3 вида, ${RELATIONS.length} связей, строк «Ашрей»: ${ASHREI_LINES.length}`);
+console.log(`✓ «Хохма плиа»: ${MAX_LEVEL} уровней × ${SEEDS} заданий × 6 видов, связей: ${RELATIONS.length}, групп: ${CATEGORIES.length}, строк «Ашрей»: ${ASHREI_LINES.length}; программа, ошибки, контрольные, слияние`);

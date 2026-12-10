@@ -11,7 +11,7 @@
  * [верных, всего, уровень]}}, mx: {задание: самый высокий уровень}} — синхронизируется (mergeChochma).
  */
 import ASHREI from '../chochma/ashrei.json';
-import { RELATIONS, type Term } from '../chochma/analogies';
+import { CATEGORIES, RELATIONS, type Term } from '../chochma/analogies';
 
 export * from './chochmaStore';
 import { MAX_LEVEL, type Task } from './chochmaStore';
@@ -57,13 +57,14 @@ export interface MatrixItem {
   options: Cell[];
   answer: number;
   rule: MatrixRule;
+  level: number;
   /** числа для объяснения правила: шаг в ряду, шаг между рядами */
   a?: number;
   b?: number;
 }
 const key = (c: Cell) => `${c.l}${c.n}`;
 /** правило по уровню */
-export const MATRIX_RULES: MatrixRule[] = ['seq', 'step', 'step', 'latin', 'latin2', 'sum', 'sum', 'diff', 'latin2', 'diff'];
+export const MATRIX_RULES: MatrixRule[] = ['seq', 'step', 'step', 'latin', 'latin2', 'sum', 'sum', 'diff', 'sum', 'diff'];
 
 export function makeMatrix(level: number, seed: number): MatrixItem {
   const r = rng(seed * 7919 + level);
@@ -110,15 +111,20 @@ export function makeMatrix(level: number, seed: number): MatrixItem {
   for (const d of [1, -1, 2, -2, b ?? 3, -(b ?? 3)]) if (ALEPHBET[idx + d]) add({ l: ALEPHBET[idx + d], n: ans.n });
   for (const c of cells.slice(0, 8)) add({ l: c.l, n: ans.n });
   if (counts || rule === 'latin' || rule === 'latin2') for (const n of [1, 2, 3]) add({ l: ans.l, n });
+  // латинский квадрат: сначала — буквы самого поля с другим числом (их не отбросить, не подумав)
+  if (rule === 'latin' || rule === 'latin2') for (const c of cells.slice(0, 3)) for (const n of [1, 2, 3]) add({ l: c.l, n });
   if (rule === 'sum' || rule === 'diff') {
     const v = VALUE[ans.l];
     for (const d of [1, -1, 10, -10, 100, -100]) if (BY_VALUE[v + d]) add({ l: BY_VALUE[v + d], n: ans.n });
   }
   for (let d = 3; near.size < 5 && d < ALEPHBET.length; d++) for (const x of [idx + d, idx - d]) if (ALEPHBET[x]) add({ l: ALEPHBET[x], n: ans.n });
-  const wrong = shuffle(r, [...near.values()]).slice(0, 5);
+  const pool = [...near.values()];
+  const own = new Set(cells.map((c) => c.l));
+  // в латинском квадрате — сперва буквы поля
+  const wrong = (rule === 'latin' || rule === 'latin2' ? [...shuffle(r, pool.filter((c) => own.has(c.l))), ...shuffle(r, pool.filter((c) => !own.has(c.l)))] : shuffle(r, pool)).slice(0, 5);
   const options = shuffle(r, [ans, ...wrong]);
   cells = cells.slice();
-  return { kind: 'matrix', cells, options, answer: options.findIndex((c) => key(c) === key(ans)), rule, a, b };
+  return { kind: 'matrix', cells, options, answer: options.findIndex((c) => key(c) === key(ans)), rule, a, b, level };
 }
 
 // ——— «Ашрей наоборот» ———
@@ -142,7 +148,13 @@ const STREAM = ASHREI_LINES.flatMap((l) => l.w.map((w) => ({ w, r: l.r })));
 /** окна без Имени: начало — с начала строки или внутри неё; окно может перейти в следующую строку */
 export function ashreiWindows(span: number): number[] {
   const out: number[] = [];
-  for (let i = 0; i + span <= STREAM.length; i++) if (!STREAM.slice(i, i + span).some((x) => isName(x.w))) out.push(i);
+  for (let i = 0; i + span <= STREAM.length; i++) {
+    const part = STREAM.slice(i, i + span);
+    if (part.some((x) => isName(x.w))) continue;
+    // пока слов немного — внутри одного стиха (не обрывать мысль)
+    if (span <= 4 && part[0].r !== part[span - 1].r) continue;
+    out.push(i);
+  }
   return out;
 }
 export interface AshreiItem {
@@ -162,7 +174,7 @@ export function makeAshrei(level: number, seed: number): AshreiItem {
   const refs = [...new Set(part.map((x) => x.r))];
   const last = refs[refs.length - 1];
   const ref = refs.length < 2 ? refs[0] : `${refs[0]}–${last.split(':')[0] === refs[0].split(':')[0] ? last.split(':')[1] : last}`;
-  return { kind: 'ashrei', words: part.map((x) => x.w), ref, ms: Math.max(700, 1150 - level * 45) };
+  return { kind: 'ashrei', words: part.map((x) => x.w), ref, ms: Math.max(900, 1600 - level * 70) };
 }
 /** верно ли названо в обратном порядке (одинаковые слова — взаимозаменяемы) */
 export const ashreiRight = (item: AshreiItem, said: string[]) => said.length === item.words.length && said.every((w, k) => w === item.words[item.words.length - 1 - k]);
@@ -204,8 +216,171 @@ export function makeAnalogy(level: number, seed: number): AnalogyItem {
 }
 export const relationOf = (id: string) => RELATIONS.find((x) => x.id === id)!;
 
-export type Item = MatrixItem | AshreiItem | AnalogyItem;
+// ——— «Ряды» (логика): какое число дальше? числа — буквами (гематрия) ———
+/** число 1–999 еврейскими буквами: 15 — ט״ו, 16 — ט״ז; одна буква — с гершем */
+export function heNum(n: number): string {
+  const H: [number, string][] = [[400, 'ת'], [300, 'ש'], [200, 'ר'], [100, 'ק'], [90, 'צ'], [80, 'פ'], [70, 'ע'], [60, 'ס'], [50, 'נ'], [40, 'מ'], [30, 'ל'], [20, 'כ'], [10, 'י'], [9, 'ט'], [8, 'ח'], [7, 'ז'], [6, 'ו'], [5, 'ה'], [4, 'ד'], [3, 'ג'], [2, 'ב'], [1, 'א']];
+  let s = '';
+  let x = n;
+  for (const [v, l] of H)
+    while (x >= v) {
+      if (x % 100 === 15 && v === 10) break;
+      if (x % 100 === 16 && v === 10) break;
+      s += l;
+      x -= v;
+    }
+  // 15, 16 — ט״ו, ט״ז (а не יה, יו)
+  if (x === 15) s += 'טו';
+  if (x === 16) s += 'טז';
+  return s.length === 1 ? s + '׳' : s.slice(0, -1) + '״' + s.slice(-1);
+}
+/** правило ряда по уровню */
+export type SeriesRule = 'add' | 'sub' | 'alt' | 'mul' | 'grow' | 'fib' | 'sq' | 'two';
+export const SERIES_RULES: SeriesRule[] = ['add', 'add', 'add', 'sub', 'alt', 'mul', 'grow', 'fib', 'sq', 'two'];
+export interface SeriesItem {
+  kind: 'series';
+  rule: SeriesRule;
+  /** пять чисел ряда */
+  shown: number[];
+  options: number[];
+  answer: number;
+  /** числа видны под буквами (до 5-го уровня) */
+  hint: boolean;
+  a: number;
+  b: number;
+}
+/** следующий член ряда по правилу */
+export function seriesNext(rule: SeriesRule, v: number[], a: number, b: number): number {
+  const n = v.length;
+  const last = v[n - 1];
+  switch (rule) {
+    case 'add':
+      return last + a;
+    case 'sub':
+      return last - a;
+    case 'alt':
+      return last + (n % 2 === 1 ? a : b);
+    case 'mul':
+      return last * 2;
+    case 'grow':
+      return last + a + (n - 1);
+    case 'fib':
+      return v[n - 1] + v[n - 2];
+    case 'sq':
+      return (a + n + 1) ** 2;
+    case 'two':
+      return v[n - 2] + (n % 2 === 0 ? a : b);
+  }
+}
+export function makeSeries(level: number, seed: number): SeriesItem {
+  const r = rng(seed * 6007 + level);
+  const lv = Math.min(MAX_LEVEL, Math.max(1, level));
+  const rule = SERIES_RULES[lv - 1];
+  for (;;) {
+    let a = 1;
+    let b = 0;
+    let v: number[] = [];
+    if (rule === 'add') {
+      a = lv === 1 ? 1 : lv === 2 ? pick(r, [2, 3]) : pick(r, [5, 10, 20]);
+      v = [1 + int(r, lv === 3 ? 30 : 12)];
+    } else if (rule === 'sub') {
+      a = pick(r, [1, 2, 3, 10]);
+      v = [a * 6 + 1 + int(r, 30)];
+    } else if (rule === 'alt') {
+      a = 1 + int(r, 4);
+      b = 5 + int(r, 6);
+      v = [1 + int(r, 10)];
+    } else if (rule === 'mul') v = [1 + int(r, 5)];
+    else if (rule === 'grow') {
+      a = 1 + int(r, 3);
+      v = [1 + int(r, 10)];
+    } else if (rule === 'fib') v = [1 + int(r, 4), 1 + int(r, 5)];
+    else if (rule === 'sq') {
+      a = int(r, 4);
+      v = [(a + 1) ** 2];
+    } else {
+      a = 1 + int(r, 3);
+      b = pick(r, [10, 20]);
+      v = [1 + int(r, 5), 10 + int(r, 20)];
+    }
+    while (v.length < 5) v.push(seriesNext(rule, v, a, b));
+    const ans = seriesNext(rule, v, a, b);
+    if (v.some((x) => x < 1) || ans < 1 || ans > 999) continue;
+    const step = Math.abs(ans - v[4]) || 1;
+    const near = [ans + 1, ans - 1, ans + step, v[4], ans + 10, ans - 10, v[4] + (rule === 'alt' ? (v.length % 2 === 1 ? b : a) : 2 * step), 2 * v[4] - v[3]];
+    const wrong = shuffle(r, [...new Set(near.filter((x) => x !== ans && x >= 1 && x <= 999 && !v.includes(x)))]).slice(0, 3);
+    if (wrong.length < 3) continue;
+    const options = shuffle(r, [ans, ...wrong]);
+    return { kind: 'series', rule, shown: v, options, answer: options.indexOf(ans), hint: lv <= 5, a, b };
+  }
+}
+
+// ——— «Память мест» (зрительная память): где стояла буква? ———
+export const PLACES_GRID = [3, 3, 3, 4, 4, 4, 4, 5, 5, 5];
+export const PLACES_COUNT = [2, 3, 3, 3, 4, 4, 5, 5, 6, 7];
+export interface PlacesItem {
+  kind: 'places';
+  /** сторона поля */
+  g: number;
+  /** клетка (номер) → буква */
+  cells: { i: number; l: string }[];
+  /** в каком порядке спрашивать */
+  ask: string[];
+  /** сколько мс видно поле */
+  ms: number;
+}
+export function makePlaces(level: number, seed: number): PlacesItem {
+  const r = rng(seed * 7727 + level);
+  const lv = Math.min(MAX_LEVEL, Math.max(1, level));
+  const g = PLACES_GRID[lv - 1];
+  const k = PLACES_COUNT[lv - 1];
+  const spots = shuffle(r, Array.from({ length: g * g }, (_, i) => i)).slice(0, k);
+  const ls = shuffle(r, ALEPHBET).slice(0, k);
+  const cells = spots.map((i, j) => ({ i, l: ls[j] }));
+  return { kind: 'places', g, cells, ask: shuffle(r, ls), ms: 900 + k * 700 - lv * 60 };
+}
+/** ответ: буква → нажатая клетка */
+export const placesRight = (item: PlacesItem, taps: Record<string, number>) => item.cells.every((c) => taps[c.l] === c.i);
+
+// ——— «Найди лишнее» (мышление): три слова из одной группы, одно — из другой ———
+export interface OddItem {
+  kind: 'odd';
+  /** группа трёх и группа лишнего */
+  cat: string;
+  other: string;
+  options: Term[];
+  answer: number;
+}
+export const categoriesFor = (level: number) => CATEGORIES.filter((c) => c.from <= level);
+export function makeOdd(level: number, seed: number): OddItem {
+  const r = rng(seed * 9173 + level);
+  const cats = categoriesFor(level);
+  const a = pick(r, cats.filter((c) => c.terms.length >= 3));
+  const bs = cats.filter((c) => c.id !== a.id && !a.avoid?.includes(c.id) && !c.avoid?.includes(a.id));
+  const b = pick(r, bs);
+  const ids = new Set(a.terms.map((x) => x.id));
+  const three = shuffle(r, a.terms).slice(0, 3);
+  const odd = pick(r, b.terms.filter((x) => !ids.has(x.id)));
+  const options = shuffle(r, [...three, odd]);
+  return { kind: 'odd', cat: a.id, other: b.id, options, answer: options.findIndex((x) => x.id === odd.id) };
+}
+export const categoryOf = (id: string) => CATEGORIES.find((c) => c.id === id)!;
+
+export type Item = MatrixItem | SeriesItem | AshreiItem | PlacesItem | AnalogyItem | OddItem;
 export function makeItem(task: Task, level: number, seed: number): Item {
-  return task === 'matrix' ? makeMatrix(level, seed) : task === 'ashrei' ? makeAshrei(level, seed) : makeAnalogy(level, seed);
+  switch (task) {
+    case 'matrix':
+      return makeMatrix(level, seed);
+    case 'series':
+      return makeSeries(level, seed);
+    case 'ashrei':
+      return makeAshrei(level, seed);
+    case 'places':
+      return makePlaces(level, seed);
+    case 'analogy':
+      return makeAnalogy(level, seed);
+    case 'odd':
+      return makeOdd(level, seed);
+  }
 }
 

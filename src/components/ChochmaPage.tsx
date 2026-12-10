@@ -10,26 +10,39 @@ import { celebrate, feedback } from '../core/fx';
 import { setOtherPage } from '../core/assistant';
 import {
   CH_KEY,
+  CONTROL_EVERY,
+  CONTROL_PER,
+  DOWN,
   MAX_LEVEL,
   PER_BLOCK,
+  REVIEW_FROM,
+  REVIEW_MAX,
   SKILL,
+  SKILLS,
   TASKS,
+  TIERS,
+  UP,
   VALUE,
+  addMistakes,
   ashreiRight,
-  dayDone,
+  categoryOf,
   daysTrained,
+  dropMistakes,
   emptyStore,
   finishBlock,
+  heNum,
+  isControl,
   levelOf,
   levelSum,
-  maxLevelOf,
-  TIERS,
-  tierProgress,
-  UP,
-  DOWN,
   makeItem,
+  maxLevelOf,
   normStore,
+  placesRight,
+  planOf,
   relationOf,
+  startLesson,
+  stepDone,
+  tierProgress,
   type AnalogyItem,
   type AshreiItem,
   type Cell,
@@ -37,9 +50,16 @@ import {
   type Item,
   type Lang,
   type MatrixItem,
+  type Mistake,
+  type OddItem,
+  type PlacesItem,
+  type SeriesItem,
+  type Skill,
+  type Step,
   type Task,
 } from '../core/chochma';
-import { COURSE_GAMES, CG_KEY, gameOfDay, gamesPlayed, notePractice, practiceDays, readPractice, type Practice } from '../core/chochmaGames';
+import { UK } from '../chochma/analogies';
+import { COURSE_GAMES, CG_KEY, gamesPlayed, notePractice, practiceDays, readPractice, type Practice } from '../core/chochmaGames';
 import { useGames } from './GamesList';
 import './chochmaPage.css';
 
@@ -58,42 +78,71 @@ function writeStore(s: ChStore) {
   } catch {}
 }
 
-const ICON: Record<Task, string> = { matrix: '▦', ashrei: '↺', analogy: '⇄' };
+const ICON: Record<Task, string> = { matrix: '▦', series: '⋯', ashrei: '↺', places: '⌗', analogy: '⇄', odd: '✕' };
+const SKILL_ICON: Record<Skill, string> = { logic: '🧩', memory: '🧠', relations: '🔗' };
+const TIER_HE = ['רֵאשִׁית חָכְמָה', 'דֶּרֶךְ חָכְמָה', 'חָכְמָה פְּלִיאָה'];
+const gameOf = (id: string) => COURSE_GAMES.find((g) => g.id === id)!;
+
+/** одно задание очереди: задание, уровень, зерно (по ним его можно показать снова — «работа над ошибками») */
+type Q = { task: Task; level: number; seed: number };
+type Outcome = { q: Q; ok: boolean };
+const toMistake = (q: Q): Mistake => [q.task, q.level, q.seed];
+const newSeed = () => Math.floor(Math.random() * 1e9);
+const block = (task: Task, level: number, n: number): Q[] => Array.from({ length: n }, () => ({ task, level, seed: newSeed() }));
+
+/** что сейчас идёт: свободная тренировка задания, занятие программы или работа над ошибками */
+type Run = { k: 'free'; task: Task } | { k: 'lesson' } | { k: 'mistakes' };
 
 /**
  * `#/chochma[/<задание>]` — «Хохма плиа · חָכְמָה פְּלִיאָה», курс Академии: тренировка мышления на материале Торы
- * (src/core/chochma.ts): «Матрицы мудрецов», «Ашрей наоборот», «Аналогии»; уровень каждого подстраивается сам.
+ * (src/core/chochma.ts): программа занятий (по заданию на каждую способность и игра сайта; работа над ошибками; каждое пятое —
+ * контрольное), шесть заданий для свободной тренировки, игры сайта — практика, сертификат из трёх ступеней.
  */
 export function ChochmaPage({ view }: { view?: string }) {
   const { t } = useI18n();
   const adults = useMode() === 'adults';
   const [store, setStore] = useState(readStore);
   const [practice, setPractice] = useState(readPractice);
+  const [run, setRun] = useState<Run | null>(() => (view === 'lesson' ? { k: 'lesson' } : view === 'mistakes' ? { k: 'mistakes' } : view && (TASKS as string[]).includes(view) ? { k: 'free', task: view as Task } : null));
   // игры, уже сыгранные сегодня (их плитки знают это и без markStudied на странице игры) — тоже практика курса
+  // закрыть занятие или задание; открытое по адресу (#/chochma/lesson) — вернуться на страницу курса
+  const close = () => {
+    setRun(null);
+    if (location.hash !== '#/chochma') location.replace('#/chochma');
+  };
   const games = useGames();
   const playedNow = games.filter((g) => g.done && COURSE_GAMES.some((c) => c.href === g.href)).map((g) => g.href).join();
   useEffect(() => {
     let p = readPractice();
     const day = todayIso();
+    let changed = false;
     for (const href of playedNow ? playedNow.split(',') : []) {
       const g = COURSE_GAMES.find((c) => c.href === href)!;
-      p = notePractice(g.id, day, p) ?? p;
+      const q = notePractice(g.id, day, p);
+      if (q) {
+        p = q;
+        changed = true;
+      }
     }
-    try {
-      localStorage.setItem(CG_KEY, JSON.stringify(p));
-    } catch {}
+    if (changed)
+      try {
+        localStorage.setItem(CG_KEY, JSON.stringify(p));
+      } catch {}
     setPractice(p);
   }, [playedNow]);
-  const [run, setRun] = useState<{ task: Task; daily: boolean } | null>(() =>
-    view && (TASKS as string[]).includes(view) ? { task: view as Task, daily: false } : null,
-  );
   useEffect(() => {
     const on = (e: StorageEvent) => {
       if (e.key === CH_KEY) setStore(readStore());
       if (e.key === CG_KEY) setPractice(readPractice());
     };
+    // вернулись со страницы игры — шаг «игра» видит, что она сыграна
+    const back = () => document.visibilityState === 'visible' && setPractice(readPractice());
     window.addEventListener('storage', on);
-    return () => window.removeEventListener('storage', on);
+    document.addEventListener('visibilitychange', back);
+    return () => {
+      window.removeEventListener('storage', on);
+      document.removeEventListener('visibilitychange', back);
+    };
   }, []);
   useEffect(() => {
     document.title = `${t('hp.title')} · ${t('app.title')}`;
@@ -102,41 +151,29 @@ export function ChochmaPage({ view }: { view?: string }) {
     setOtherPage({
       kind: 'academy',
       context: () =>
-        `Course «Chochmah Pli'ah» (an Academy course: thinking training on Torah material — wisdom matrices of Hebrew letters and gematria, Ashrei backwards (working memory), analogies). Levels: ${TASKS.map((x) => `${x} ${levelOf(store, x)}/${MAX_LEVEL}`).join(', ')}. Course games played (practice): ${[...gamesPlayed(practice)].join(', ') || 'none'}. Help with hints; do not give the answer.`,
+        `Course «Chochmah Pli'ah» (an Academy course: thinking training on Torah material — logic: matrices of Hebrew letters and gematria, series of numbers written in Hebrew letters; memory: Ashrei backwards, where were the letters; thinking: analogies, odd one out; a program of lessons with the site's games, review of mistakes, a test every ${CONTROL_EVERY}th lesson). Lessons done: ${store.n}. Levels: ${TASKS.map((x) => `${x} ${levelOf(store, x)}/${MAX_LEVEL}`).join(', ')}. Mistakes to review: ${store.mk.length}. Course games played: ${[...gamesPlayed(practice)].join(', ') || 'none'}. Help with hints; do not give the answer.`,
     });
     return () => setOtherPage(null);
   }, [store, practice]);
 
   const today = todayIso();
-  const done = (x: Task) => !!store.d[today]?.[x];
-  const nextDaily = TASKS.find((x) => !done(x)) ?? null;
-
-  const finish = (task: Task, right: number, total: number, daily: boolean) => {
-    const r = finishBlock(readStore(), task, right, total, today);
-    writeStore(r.store);
-    setStore(r.store);
-    markStudied();
-    if (dayDone(r.store, today) && earn('answer', `hp:${today}`)) celebrate('big', adults);
-    else if (right === total) celebrate('big', adults);
-    else if (right / total >= 0.6) celebrate('small', adults);
-    return { ...r, next: daily ? (TASKS.find((x) => !r.store.d[today]?.[x]) ?? null) : null };
+  const save = (s: ChStore) => {
+    writeStore(s);
+    setStore(s);
   };
 
   return (
     <>
       <TopBar title={t('hp.title')} />
       <div className="wrap hp">
-        {run ? (
-          <Session
-            key={`${run.task}-${run.daily}`}
-            task={run.task}
-            level={levelOf(store, run.task)}
-            onFinish={(r, n) => finish(run.task, r, n, run.daily)}
-            onNext={(task) => setRun(task ? { task, daily: true } : null)}
-            onClose={() => setRun(null)}
-          />
+        {run?.k === 'free' ? (
+          <FreeRun key={run.task} task={run.task} store={store} save={save} today={today} onClose={close} />
+        ) : run?.k === 'mistakes' ? (
+          <MistakesRun store={store} save={save} onClose={close} />
+        ) : run?.k === 'lesson' ? (
+          <LessonRun store={store} practice={practice} save={save} today={today} adults={adults} onClose={close} />
         ) : (
-          <Home store={store} practice={practice} today={today} nextDaily={nextDaily} onRun={(task, daily) => setRun({ task, daily })} />
+          <Home store={store} practice={practice} today={today} onRun={setRun} />
         )}
       </div>
       <Colophon />
@@ -144,29 +181,353 @@ export function ChochmaPage({ view }: { view?: string }) {
   );
 }
 
-const TIER_HE = ['רֵאשִׁית חָכְמָה', 'דֶּרֶךְ חָכְמָה', 'חָכְמָה פְּלִיאָה'];
+/** свободная тренировка одного задания: блок, уровень меняется, ошибки — в работу над ошибками */
+function FreeRun({ task, store, save, today, onClose }: { task: Task; store: ChStore; save: (s: ChStore) => void; today: string; onClose: () => void }) {
+  const { t } = useI18n();
+  const level = levelOf(store, task);
+  const queue = useMemo(() => block(task, level, PER_BLOCK), [task]); // eslint-disable-line react-hooks/exhaustive-deps
+  return (
+    <Session
+      title={`${t(`hp.task.${task}`)} · ${t('hp.level', { n: level, max: MAX_LEVEL })}`}
+      queue={queue}
+      onFinish={(out) => {
+        const right = out.filter((x) => x.ok).length;
+        let s = readStore();
+        const r = finishBlock(s, task, right, out.length, today);
+        s = addMistakes(r.store, out.filter((x) => !x.ok).map((x) => toMistake(x.q)));
+        save(s);
+        markStudied();
+        return { right, total: out.length, lines: [levelLine(t, r.from, r.to)] };
+      }}
+      onClose={onClose}
+    />
+  );
+}
 
-function Home({
-  store,
-  practice,
-  today,
-  nextDaily,
-  onRun,
+/** работа над ошибками вне занятия */
+function MistakesRun({ store, save, onClose }: { store: ChStore; save: (s: ChStore) => void; onClose: () => void }) {
+  const { t } = useI18n();
+  const queue = useMemo(() => store.mk.slice(0, REVIEW_MAX).map(([task, level, seed]) => ({ task, level, seed })), []); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!queue.length) return <EmptyMistakes onClose={onClose} />;
+  return (
+    <Session
+      title={t('hp.mistakes')}
+      queue={queue}
+      onFinish={(out) => {
+        const s = dropMistakes(readStore(), out.filter((x) => x.ok).map((x) => toMistake(x.q)));
+        save(s);
+        markStudied();
+        const right = out.filter((x) => x.ok).length;
+        return { right, total: out.length, lines: [t('hp.mkLeft', { n: s.mk.length })] };
+      }}
+      onClose={onClose}
+    />
+  );
+}
+function EmptyMistakes({ onClose }: { onClose: () => void }) {
+  const { t } = useI18n();
+  return (
+    <section className="hp-end">
+      <h2>{t('hp.mkNone')}</h2>
+      <button type="button" className="hp-btn" onClick={onClose}>
+        {t('hp.toCourse')}
+      </button>
+    </section>
+  );
+}
+
+function levelLine(t: T, from: number, to: number) {
+  return to > from ? t('hp.up', { n: to }) : to < from ? t('hp.down', { n: to }) : t('hp.same', { n: to });
+}
+const stepName = (t: T, s: Step) =>
+  s.k === 'task' ? t(`hp.task.${s.task}`) : s.k === 'review' ? t('hp.mistakes') : s.k === 'control' ? t('hp.control') : t('hp.step.game', { name: t(gameOf(s.id).name) });
+const stepIcon = (s: Step) => (s.k === 'task' ? ICON[s.task] : s.k === 'review' ? '↻' : s.k === 'control' ? '✎' : gameOf(s.id).icon);
+
+/**
+ * Занятие программы: шаги по порядку (план — `planOf`, хранится, пока занятие не пройдено: можно уйти в игру и вернуться).
+ */
+function LessonRun({ store, practice, save, today, adults, onClose }: { store: ChStore; practice: Practice; save: (s: ChStore) => void; today: string; adults: boolean; onClose: () => void }) {
+  const { t } = useI18n();
+  const [finished, setFinished] = useState<number | null>(null);
+  // начать занятие, если оно ещё не начато
+  useEffect(() => {
+    if (!readStore().cur && finished === null) save(startLesson(readStore()));
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const cur = store.cur;
+  const n = store.n + 1;
+  const done = (i: number) => {
+    const r = stepDone(readStore(), i);
+    save(r.store);
+    window.scrollTo({ top: 0 }); // следующий шаг (или итог) — с начала, не с места кнопки «Дальше»
+    if (r.finished) {
+      setFinished(r.store.n);
+      markStudied();
+      feedback('perfect');
+      celebrate('grand', adults);
+      earn('answer', `hp:${today}`);
+    }
+  };
+
+  if (finished !== null)
+    return (
+      <section className="hp-end">
+        <p className="hp-end-ico" aria-hidden="true">
+          🎓
+        </p>
+        <h2>{t('hp.lessonDone', { n: finished })}</h2>
+        <p>{isControl(finished + 1) ? t('hp.nextControl') : t('hp.nextLesson', { n: finished + 1 })}</p>
+        <div className="hp-end-btns">
+          <button type="button" className="hp-btn" onClick={onClose}>
+            {t('hp.toCourse')}
+          </button>
+        </div>
+      </section>
+    );
+  if (!cur) return null;
+  const i = cur.plan.findIndex((_, k) => !cur.done.includes(k));
+  const step = cur.plan[i];
+  const top = (
+    <div className="hp-lesson-top">
+      <button type="button" className="hp-x" onClick={onClose} aria-label={t('hp.close')}>
+        ✕
+      </button>
+      <span className="hp-lesson-name">{isControl(n) ? t('hp.controlN', { n }) : t('hp.lessonN', { n })}</span>
+      <ol className="hp-lesson-steps" aria-label={t('hp.stepOf', { n: i + 1, total: cur.plan.length })}>
+        {cur.plan.map((s, k) => (
+          <li key={k} className={cur.done.includes(k) ? 'd' : k === i ? 'c' : ''} title={stepName(t, s)}>
+            <span aria-hidden="true">{cur.done.includes(k) ? '✓' : stepIcon(s)}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+  if (step.k === 'game')
+    return (
+      <>
+        {top}
+        <GameStep id={step.id} played={!!practice[today]?.includes(step.id)} onDone={() => done(i)} />
+      </>
+    );
+  return (
+    <>
+      {top}
+      <StepRun key={`${n}-${i}`} step={step} store={store} n={n} today={today} save={save} onDone={() => done(i)} onClose={onClose} />
+    </>
+  );
+}
+
+/** шаг-задание занятия: блок задания, работа над ошибками или контрольная */
+function StepRun({ step, store, n, today, save, onDone, onClose }: { step: Exclude<Step, { k: 'game' }>; store: ChStore; n: number; today: string; save: (s: ChStore) => void; onDone: () => void; onClose: () => void }) {
+  const { t } = useI18n();
+  const queue = useMemo(() => {
+    if (step.k === 'task') return block(step.task, levelOf(store, step.task), PER_BLOCK);
+    if (step.k === 'review') return store.mk.slice(0, REVIEW_MAX).map(([task, level, seed]) => ({ task, level, seed }));
+    return TASKS.flatMap((x) => block(x, levelOf(store, x), CONTROL_PER));
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!queue.length) {
+    // ошибок уже нет (решены вне занятия) — шаг засчитан
+    onDone();
+    return null;
+  }
+  return (
+    <Session
+      title={step.k === 'task' ? `${t(`hp.task.${step.task}`)} · ${t('hp.level', { n: queue[0].level, max: MAX_LEVEL })}` : step.k === 'review' ? t('hp.mistakes') : t('hp.controlN', { n })}
+      intro={step.k === 'review' ? t('hp.mkIntro') : step.k === 'control' ? t('hp.controlIntro', { n: CONTROL_PER }) : undefined}
+      queue={queue}
+      onFinish={(out) => {
+        const right = out.filter((x) => x.ok).length;
+        let s = readStore();
+        const lines: string[] = [];
+        if (step.k === 'task') {
+          const r = finishBlock(s, step.task, right, out.length, today);
+          s = addMistakes(r.store, out.filter((x) => !x.ok).map((x) => toMistake(x.q)));
+          lines.push(levelLine(t, r.from, r.to));
+        } else if (step.k === 'review') {
+          s = dropMistakes(s, out.filter((x) => x.ok).map((x) => toMistake(x.q)));
+          lines.push(t('hp.mkLeft', { n: s.mk.length }));
+        } else {
+          for (const x of TASKS) {
+            const mine = out.filter((o) => o.q.task === x);
+            const r = finishBlock(s, x, mine.filter((o) => o.ok).length, mine.length, today);
+            s = r.store;
+            lines.push(`${t(`hp.task.${x}`)}: ${mine.filter((o) => o.ok).length}/${mine.length} · ${t('hp.level', { n: r.to, max: MAX_LEVEL })}`);
+          }
+          s = addMistakes(s, out.filter((x) => !x.ok).map((x) => toMistake(x.q)));
+          s = { ...s, ctl: { ...s.ctl, [String(n)]: Math.round((100 * right) / out.length) } };
+        }
+        save(s);
+        markStudied();
+        return { right, total: out.length, lines, next: t('hp.nextStep') };
+      }}
+      onContinue={onDone}
+      onClose={onClose}
+    />
+  );
+}
+
+/** шаг «игра»: открыть игру курса; сыграна сегодня — дальше; можно пропустить */
+function GameStep({ id, played, onDone }: { id: string; played: boolean; onDone: () => void }) {
+  const { t } = useI18n();
+  const g = gameOf(id);
+  return (
+    <section className="hp-game-step">
+      <p className="hp-task-skill">
+        {SKILL_ICON[g.skill]} {t(`hp.skill.${g.skill}`)}
+      </p>
+      <h2>
+        <span aria-hidden="true">{g.icon}</span> {t(g.name)}{' '}
+        <span className="he" lang="he">
+          {g.he}
+        </span>
+      </h2>
+      <p>{t(`hp.game.${g.id.replace('-', '')}` as 'hp.game.zip')}</p>
+      {played ? <p className="hp-ok">✓ {t('hp.gamePlayed')}</p> : <p className="hp-note">{t('hp.gameHow')}</p>}
+      <div className="hp-end-btns">
+        {played ? (
+          <button type="button" className="hp-btn" onClick={onDone}>
+            {t('hp.nextStep')} →
+          </button>
+        ) : (
+          <>
+            <a className="hp-btn" href={g.href}>
+              {t('hp.gameOpen')} →
+            </a>
+            <button type="button" className="hp-btn ghost" onClick={onDone}>
+              {t('hp.gameSkip')}
+            </button>
+          </>
+        )}
+      </div>
+    </section>
+  );
+}
+
+type EndInfo = { right: number; total: number; lines: string[]; next?: string };
+type Result = { right: boolean } | null;
+
+/** очередь заданий: по одному, ответ — объяснение — «Дальше»; в конце — итог от родителя */
+function Session({
+  title,
+  intro,
+  queue,
+  onFinish,
+  onContinue,
+  onClose,
 }: {
-  store: ChStore;
-  practice: Practice;
-  today: string;
-  nextDaily: Task | null;
-  onRun: (t: Task, daily: boolean) => void;
+  title: string;
+  intro?: string;
+  queue: Q[];
+  onFinish: (out: Outcome[]) => EndInfo;
+  onContinue?: () => void;
+  onClose: () => void;
 }) {
   const { t } = useI18n();
-  const all = dayDone(store, today);
-  const game = gameOfDay(today);
+  const adults = useMode() === 'adults';
+  const [k, setK] = useState(0);
+  const [out, setOut] = useState<Outcome[]>([]);
+  const [streak, setStreak] = useState(0);
+  const [res, setRes] = useState<Result>(null);
+  const [end, setEnd] = useState<EndInfo | null>(null);
+  const q = queue[k];
+  const item = useMemo(() => makeItem(q.task, q.level, q.seed), [q]);
+
+  const answer = (ok: boolean) => {
+    if (res) return;
+    setRes({ right: ok });
+    setOut((o) => [...o, { q, ok }]);
+    const s = ok ? streak + 1 : 0;
+    setStreak(s);
+    feedback(ok ? (s && s % 5 === 0 ? 'combo' : 'right') : 'wrong', s);
+  };
+  const next = () => {
+    if (k + 1 >= queue.length) {
+      const e = onFinish(out);
+      setEnd(e);
+      feedback('finish');
+      if (e.right === e.total) celebrate('big', adults);
+      else if (e.right / e.total >= 0.6) celebrate('small', adults);
+      return;
+    }
+    setK(k + 1);
+    setRes(null);
+  };
+
+  if (end)
+    return (
+      <section className="hp-end">
+        <h2>{t('hp.endH', { n: end.right, total: end.total })}</h2>
+        {end.lines.map((l, i) => (
+          <p key={i} className="hp-end-lv">
+            {l}
+          </p>
+        ))}
+        {end.right === end.total ? <p className="hp-end-p">{t('hp.perfect')}</p> : null}
+        <div className="hp-end-btns">
+          {onContinue ? (
+            <button type="button" className="hp-btn" onClick={onContinue} autoFocus>
+              {end.next ?? t('hp.nextStep')} →
+            </button>
+          ) : null}
+          <button type="button" className={`hp-btn${onContinue ? ' ghost' : ''}`} onClick={onClose}>
+            {t('hp.toCourse')}
+          </button>
+        </div>
+      </section>
+    );
+
+  return (
+    <section className="hp-run">
+      <div className="hp-run-top">
+        <button type="button" className="hp-x" onClick={onClose} aria-label={t('hp.close')}>
+          ✕
+        </button>
+        <span className="hp-run-name">{title}</span>
+        <span className="hp-dots" aria-label={t('hp.of', { n: k + 1, total: queue.length })}>
+          {queue.map((_, i) => (
+            <span key={i} className={i < k ? (out[i]?.ok ? 'd' : 'x') : i === k ? 'c' : ''} />
+          ))}
+        </span>
+      </div>
+      {intro && k === 0 && !res ? <p className="hp-intro">{intro}</p> : null}
+      {queue.length > PER_BLOCK && <p className="hp-run-task">{t(`hp.task.${q.task}`)}</p>}
+      {item.kind === 'matrix' ? (
+        <Matrix key={k} item={item} res={res} onAnswer={answer} />
+      ) : item.kind === 'series' ? (
+        <Series key={k} item={item} res={res} onAnswer={answer} />
+      ) : item.kind === 'ashrei' ? (
+        <Ashrei key={k} item={item} res={res} onAnswer={answer} />
+      ) : item.kind === 'places' ? (
+        <Places key={k} item={item} res={res} onAnswer={answer} />
+      ) : item.kind === 'analogy' ? (
+        <Analogy key={k} item={item} res={res} onAnswer={answer} />
+      ) : (
+        <Odd key={k} item={item} res={res} onAnswer={answer} />
+      )}
+      {res && (
+        <div className={`hp-res ${res.right ? 'ok' : 'bad'}`}>
+          <p className="hp-res-h">{res.right ? t('hp.right') : t('hp.wrong')}</p>
+          <Explain item={item} t={t} />
+          <button type="button" className="hp-btn" onClick={next} autoFocus>
+            {k + 1 >= queue.length ? t('hp.finish') : t('hp.next')} →
+          </button>
+        </div>
+      )}
+    </section>
+  );
+}
+
+function Home({ store, practice, today, onRun }: { store: ChStore; practice: Practice; today: string; onRun: (r: Run) => void }) {
+  const { t } = useI18n();
+  const n = store.n + 1;
+  const plan = store.cur?.plan ?? planOf(n, store.mk.length);
+  const doneSteps = store.cur?.done ?? [];
   const playedToday = practice[today] ?? [];
   const played = gamesPlayed(practice);
   const dayOf = (id: string) => Object.values(practice).filter((x) => x.includes(id)).length;
   const tiers = TIERS.map((x) => ({ x, p: tierProgress(store, practice, x) }));
   const next = tiers.find((x) => !x.p.earned);
+  const ctl = Object.entries(store.ctl).sort((a, b) => Number(a[0]) - Number(b[0])).slice(-6);
+  const trainedToday = TASKS.some((x) => store.d[today]?.[x]);
   return (
     <>
       <header className="hp-head">
@@ -189,68 +550,105 @@ function Home({
         <AddCourse course="chochma" />
       </header>
 
-      <section className={`hp-daily${all ? ' done' : ''}`}>
-        <h2>{all ? `✓ ${t('hp.dailyDone')}` : t('hp.daily')}</h2>
-        <p>{all ? t('hp.dailyDoneP') : t('hp.dailyP', { n: PER_BLOCK })}</p>
+      <section className={`hp-daily${isControl(n) ? ' control' : ''}`}>
+        <p className="hp-daily-kicker">
+          {t('hp.program')} · {t('hp.lessonsDone', { n: store.n })}
+          {trainedToday ? ` · ✓ ${t('hp.today')}` : ''}
+        </p>
+        <h2>{isControl(n) ? t('hp.controlN', { n }) : t('hp.lessonN', { n })}</h2>
+        <p>{isControl(n) ? t('hp.controlP', { n: CONTROL_PER }) : t('hp.lessonP')}</p>
         <ol className="hp-daily-steps">
-          {TASKS.map((x) => (
-            <li key={x} className={store.d[today]?.[x] ? 'on' : ''}>
-              <span aria-hidden="true">{store.d[today]?.[x] ? '✓' : ICON[x]}</span> {t(`hp.task.${x}`)}
+          {plan.map((s, k) => (
+            <li key={k} className={doneSteps.includes(k) ? 'on' : s.k === 'game' ? 'hp-daily-game' : ''}>
+              <span aria-hidden="true">{doneSteps.includes(k) ? '✓' : stepIcon(s)}</span> {stepName(t, s)}
+              {s.k === 'game' && playedToday.includes(s.id) && !doneSteps.includes(k) ? ' ✓' : ''}
             </li>
           ))}
-          <li className={`hp-daily-game${playedToday.includes(game.id) ? ' on' : ''}`}>
-            <a href={game.href}>
-              <span aria-hidden="true">{playedToday.includes(game.id) ? '✓' : game.icon}</span> {t('hp.gameOfDay', { name: t(game.name) })}
-            </a>
-          </li>
         </ol>
-        {nextDaily && (
-          <button type="button" className="hp-btn" onClick={() => onRun(nextDaily, true)}>
-            {TASKS.some((x) => store.d[today]?.[x]) ? t('hp.continue') : t('hp.start')} →
-          </button>
-        )}
+        <button type="button" className="hp-btn" onClick={() => onRun({ k: 'lesson' })}>
+          {store.cur ? t('hp.continue') : t('hp.start')} →
+        </button>
       </section>
 
-      <h2 className="hp-h2">{t('hp.tasks')}</h2>
-      <div className="hp-tasks">
-        {TASKS.map((x) => {
-          const lv = levelOf(store, x);
-          const games = COURSE_GAMES.filter((g) => g.skill === SKILL[x]);
-          return (
-            <article key={x} className={`hp-task hp-t-${x}`}>
-              <p className="hp-task-skill">
-                <span aria-hidden="true">{ICON[x]}</span> {t(`hp.skill.${SKILL[x]}`)}
-              </p>
-              <h3>{t(`hp.task.${x}`)}</h3>
-              <p className="hp-task-p">{t(`hp.task.${x}.p`)}</p>
-              <p className="hp-level">
-                {t('hp.level', { n: lv, max: MAX_LEVEL })}
-                {maxLevelOf(store, x) > lv ? <small> · {t('hp.best', { n: maxLevelOf(store, x) })}</small> : null}
-                <span className="hp-bar" aria-hidden="true">
-                  <span style={{ width: `${(lv / MAX_LEVEL) * 100}%` }} />
-                </span>
-              </p>
-              <button type="button" className="hp-btn ghost" onClick={() => onRun(x, false)}>
-                {t('hp.train')}
-              </button>
-              <div className="hp-games">
-                <p className="hp-games-h">{t('hp.practiceH')}</p>
-                <ul>
-                  {games.map((g) => (
-                    <li key={g.id}>
-                      <a href={g.href} className={playedToday.includes(g.id) ? 'on' : ''}>
-                        <span aria-hidden="true">{playedToday.includes(g.id) ? '✓' : g.icon}</span>
-                        <span>{t(g.name)}</span>
-                        <small>{dayOf(g.id) ? t('hp.gameDays', { n: dayOf(g.id) }) : t('hp.gameNew')}</small>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </article>
-          );
-        })}
+      {store.mk.length > 0 && (
+        <section className="hp-mk">
+          <p>
+            <b>↻ {t('hp.mistakes')}</b> — {t('hp.mkCount', { n: store.mk.length })}
+            {store.mk.length < REVIEW_FROM ? ` ${t('hp.mkSoon', { n: REVIEW_FROM })}` : ''}
+          </p>
+          <button type="button" className="hp-btn ghost" onClick={() => onRun({ k: 'mistakes' })}>
+            {t('hp.mkGo')}
+          </button>
+        </section>
+      )}
+
+      <h2 className="hp-h2">{t('hp.skills')}</h2>
+      <p className="hp-sub">{t('hp.skillsP')}</p>
+      <div className="hp-skills">
+        {SKILLS.map((sk) => (
+          <section key={sk} className={`hp-skill hp-s-${sk}`}>
+            <h3>
+              <span aria-hidden="true">{SKILL_ICON[sk]}</span> {t(`hp.skill.${sk}`)}
+            </h3>
+            <p className="hp-skill-p">{t(`hp.about.skill.${sk}`)}</p>
+            {TASKS.filter((x) => SKILL[x] === sk).map((x) => {
+              const lv = levelOf(store, x);
+              return (
+                <article key={x} className="hp-task">
+                  <div className="hp-task-head">
+                    <span className="hp-task-ico" aria-hidden="true">
+                      {ICON[x]}
+                    </span>
+                    <div>
+                      <h4>{t(`hp.task.${x}`)}</h4>
+                      <p className="hp-task-p">{t(`hp.task.${x}.p`)}</p>
+                    </div>
+                  </div>
+                  <p className="hp-level">
+                    {t('hp.level', { n: lv, max: MAX_LEVEL })}
+                    {maxLevelOf(store, x) > lv ? <small> · {t('hp.best', { n: maxLevelOf(store, x) })}</small> : null}
+                    <span className="hp-bar" aria-hidden="true">
+                      <span style={{ width: `${(lv / MAX_LEVEL) * 100}%` }} />
+                    </span>
+                  </p>
+                  <button type="button" className="hp-btn ghost" onClick={() => onRun({ k: 'free', task: x })}>
+                    {t('hp.train')}
+                  </button>
+                </article>
+              );
+            })}
+            <div className="hp-games">
+              <p className="hp-games-h">{t('hp.practiceH')}</p>
+              <ul>
+                {COURSE_GAMES.filter((g) => g.skill === sk).map((g) => (
+                  <li key={g.id}>
+                    <a href={g.href} className={playedToday.includes(g.id) ? 'on' : ''}>
+                      <span aria-hidden="true">{playedToday.includes(g.id) ? '✓' : g.icon}</span>
+                      <span>{t(g.name)}</span>
+                      <small>{dayOf(g.id) ? t('hp.gameDays', { n: dayOf(g.id) }) : t('hp.gameNew')}</small>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        ))}
       </div>
+
+      {ctl.length > 0 && (
+        <section className="hp-ctl">
+          <h2 className="hp-h2">{t('hp.ctlH')}</h2>
+          <ol className="hp-ctl-list">
+            {ctl.map(([k, v]) => (
+              <li key={k}>
+                <span className="hp-ctl-bar" style={{ height: `${Math.max(6, v)}%` }} aria-hidden="true" />
+                <b>{v}%</b>
+                <small>{t('hp.ctlN', { n: k })}</small>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
 
       <section className="hp-cert" id="hp-cert">
         <h2 className="hp-h2">{t('hp.certH')}</h2>
@@ -275,14 +673,17 @@ function Home({
                 </div>
               </div>
               <ul className="hp-need">
-                {p.parts.map((q, i) => (
-                  <li key={i} className={q.have >= q.need ? 'ok' : ''}>
-                    <span aria-hidden="true">{q.have >= q.need ? '✓' : '○'}</span>{' '}
-                    {q.k === 'level'
-                      ? t('hp.need.level', { name: t(`hp.task.${q.task!}`), n: q.need, have: Math.min(q.have, q.need) })
-                      : t(`hp.need.${q.k}`, { n: q.need, have: Math.min(q.have, q.need) })}
-                  </li>
-                ))}
+                <li className={p.parts.filter((q) => q.k === 'level').every((q) => q.have >= q.need) ? 'ok' : ''}>
+                  <span aria-hidden="true">{p.parts.filter((q) => q.k === 'level').every((q) => q.have >= q.need) ? '✓' : '○'}</span>{' '}
+                  {t('hp.need.levels', { n: x.level, have: p.parts.filter((q) => q.k === 'level' && q.have >= q.need).length, total: TASKS.length })}
+                </li>
+                {p.parts
+                  .filter((q) => q.k !== 'level')
+                  .map((q, i) => (
+                    <li key={i} className={q.have >= q.need ? 'ok' : ''}>
+                      <span aria-hidden="true">{q.have >= q.need ? '✓' : '○'}</span> {t(`hp.need.${q.k as 'lessons'}`, { n: q.need, have: Math.min(q.have, q.need) })}
+                    </li>
+                  ))}
               </ul>
               <p className="hp-tier-act">
                 <a className={`hp-btn${p.earned ? '' : ' ghost'}`} href={`#/academy/hp-${x.n}${p.earned ? '' : '?sample'}`}>
@@ -297,6 +698,10 @@ function Home({
       <section className="hp-profile">
         <h2>{t('hp.profile')}</h2>
         <ul className="hp-stats">
+          <li>
+            <b>{store.n}</b>
+            <span>{t('hp.stat.lessons')}</span>
+          </li>
           <li>
             <b>{daysTrained(store)}</b>
             <span>{t('hp.stat.days')}</span>
@@ -322,20 +727,20 @@ function Home({
         </ul>
       </section>
 
-      <section className="hp-about">
-        <h2 className="hp-h2">{t('hp.aboutH')}</h2>
+      <details className="hp-about" open={store.n === 0}>
+        <summary className="hp-h2">{t('hp.aboutH')}</summary>
         <h3>{t('hp.about.whatH')}</h3>
         <p>{t('hp.about.what')}</p>
         <h3>{t('hp.about.skillsH')}</h3>
         <ul>
-          {TASKS.map((x) => (
+          {SKILLS.map((x) => (
             <li key={x}>
-              <b>{t(`hp.skill.${SKILL[x]}`)}</b> — {t(`hp.about.skill.${SKILL[x]}`)}
+              <b>{t(`hp.skill.${x}`)}</b> — {t(`hp.about.skill.${x}`)}
             </li>
           ))}
         </ul>
-        <h3>{t('hp.about.dayH')}</h3>
-        <p>{t('hp.about.day', { n: PER_BLOCK })}</p>
+        <h3>{t('hp.about.programH')}</h3>
+        <p>{t('hp.about.program', { n: PER_BLOCK, every: CONTROL_EVERY, per: CONTROL_PER, from: REVIEW_FROM })}</p>
         <h3>{t('hp.about.levelsH')}</h3>
         <p>{t('hp.about.levels', { up: Math.round(UP * 100), down: Math.round(DOWN * 100), max: MAX_LEVEL })}</p>
         <h3>{t('hp.about.gamesH')}</h3>
@@ -344,148 +749,155 @@ function Home({
         <p>
           {t('hp.about.cert', {
             l1: TIERS[0].level,
-            d1: TIERS[0].days,
+            d1: TIERS[0].lessons,
             g1: TIERS[0].games,
             p1: TIERS[0].play,
             l2: TIERS[1].level,
-            d2: TIERS[1].days,
+            d2: TIERS[1].lessons,
             g2: TIERS[1].games,
             p2: TIERS[1].play,
             l3: TIERS[2].level,
-            d3: TIERS[2].days,
+            d3: TIERS[2].lessons,
+            g3: TIERS[2].games,
             p3: TIERS[2].play,
           })}
         </p>
         <h3>{t('hp.about.whoH')}</h3>
         <p>{t('hp.about.who')}</p>
         <p className="hp-honest">{t('hp.honest')}</p>
-      </section>
+      </details>
     </>
   );
 }
 
-type Result = { right: boolean } | null;
-
-function Session({
-  task,
-  level,
-  onFinish,
-  onNext,
-  onClose,
-}: {
-  task: Task;
-  level: number;
-  onFinish: (right: number, total: number) => { from: number; to: number; next: Task | null };
-  onNext: (t: Task | null) => void;
-  onClose: () => void;
-}) {
-  const { t } = useI18n();
-  const adults = useMode() === 'adults';
-  const seed = useMemo(() => Math.floor(Math.random() * 1e9), []);
-  const [k, setK] = useState(0);
-  const [right, setRight] = useState(0);
-  const [streak, setStreak] = useState(0);
-  const [res, setRes] = useState<Result>(null);
-  const [end, setEnd] = useState<{ from: number; to: number; next: Task | null } | null>(null);
-  const item = useMemo(() => makeItem(task, level, seed + k), [task, level, seed, k]);
-
-  const answer = (ok: boolean) => {
-    if (res) return;
-    setRes({ right: ok });
-    if (ok) setRight((n) => n + 1);
-    const s = ok ? streak + 1 : 0;
-    setStreak(s);
-    feedback(ok ? (s && s % 5 === 0 ? 'combo' : 'right') : 'wrong', s);
-  };
-  const next = () => {
-    if (k + 1 >= PER_BLOCK) {
-      setEnd(onFinish(right, PER_BLOCK));
-      feedback('finish');
-      return;
-    }
-    setK(k + 1);
-    setRes(null);
-  };
-
-  if (end)
-    return (
-      <section className="hp-end">
-        <h2>{t('hp.endH', { n: right, total: PER_BLOCK })}</h2>
-        <p className="hp-end-lv">
-          {end.to > end.from ? t('hp.up', { n: end.to }) : end.to < end.from ? t('hp.down', { n: end.to }) : t('hp.same', { n: end.to })}
-        </p>
-        <div className="hp-end-btns">
-          {end.next ? (
-            <button type="button" className="hp-btn" onClick={() => onNext(end.next)}>
-              {t('hp.nextTask', { name: t(`hp.task.${end.next}`) })} →
-            </button>
-          ) : null}
-          <button type="button" className={`hp-btn${end.next ? ' ghost' : ''}`} onClick={onClose}>
-            {t('hp.toCourse')}
-          </button>
-        </div>
-        {!adults && right === PER_BLOCK ? <p className="hp-end-p">{t('hp.perfect')}</p> : null}
-      </section>
-    );
-
+/** число под буквой: значения букв (гематрия) — подсказка */
+function Val({ l }: { l: string }) {
+  return <small className="hp-val">{VALUE[l]}</small>;
+}
+function CellView({ c, vals }: { c: Cell; vals?: boolean }) {
   return (
-    <section className="hp-run">
-      <div className="hp-run-top">
-        <button type="button" className="hp-x" onClick={onClose} aria-label={t('hp.close')}>
-          ✕
-        </button>
-        <span className="hp-run-name">
-          {t(`hp.task.${task}`)} · {t('hp.level', { n: level, max: MAX_LEVEL })}
-        </span>
-        <span className="hp-dots" aria-label={t('hp.of', { n: k + 1, total: PER_BLOCK })}>
-          {Array.from({ length: PER_BLOCK }, (_, i) => (
-            <span key={i} className={i < k ? 'd' : i === k ? 'c' : ''} />
+    <span className="hp-cell-in">
+      <span className={`hp-cell-l n${c.n}`} lang="he">
+        {c.l.repeat(c.n)}
+      </span>
+      {vals ? <Val l={c.l} /> : null}
+    </span>
+  );
+}
+/** «Значения букв»: таблица гематрии по нажатию */
+function ValuesHelp() {
+  const { t } = useI18n();
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="hp-vals">
+      <button type="button" className="hp-link" onClick={() => setOpen(!open)} aria-expanded={open}>
+        {open ? '▾' : '▸'} {t('hp.values')}
+      </button>
+      {open && (
+        <ul className="hp-vals-list" dir="rtl">
+          {Object.entries(VALUE).map(([l, v]) => (
+            <li key={l}>
+              <span lang="he">{l}</span>
+              <small>{v}</small>
+            </li>
           ))}
-        </span>
-      </div>
-      {item.kind === 'matrix' ? (
-        <Matrix item={item} res={res} onAnswer={answer} />
-      ) : item.kind === 'ashrei' ? (
-        <Ashrei key={k} item={item} res={res} onAnswer={answer} />
-      ) : (
-        <Analogy item={item} res={res} onAnswer={answer} />
+        </ul>
       )}
-      {res && (
-        <div className={`hp-res ${res.right ? 'ok' : 'bad'}`}>
-          <p className="hp-res-h">{res.right ? t('hp.right') : t('hp.wrong')}</p>
-          <Explain item={item} t={t} />
-          <button type="button" className="hp-btn" onClick={next} autoFocus>
-            {k + 1 >= PER_BLOCK ? t('hp.finish') : t('hp.next')} →
-          </button>
-        </div>
-      )}
-    </section>
+    </div>
   );
 }
 
-function CellView({ c }: { c: Cell }) {
-  return (
-    <span className={`hp-cell-l n${c.n}`} lang="he">
-      {c.l.repeat(c.n)}
-    </span>
-  );
+/** после ответа — прокрутить к объяснению и кнопке «Дальше» (на телефоне они под нижней панелью) */
+function useShowResult(res: Result) {
+  useEffect(() => {
+    if (!res) return;
+    const el = document.querySelector('.hp-res');
+    el?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }, [res]);
 }
 
 function Matrix({ item, res, onAnswer }: { item: MatrixItem; res: Result; onAnswer: (ok: boolean) => void }) {
   const { t } = useI18n();
+  const kids = useMode() === 'kids';
   const [chose, setChose] = useState<number | null>(null);
+  useShowResult(res);
+  // гематрия: числа под буквами на первых уровнях этих правил (дальше — «Значения букв» по нажатию)
+  const vals = (item.rule === 'sum' || item.rule === 'diff') && item.level <= 7;
+  // детям — 4 варианта вместо 6
+  const wrong = item.options.map((_, i) => i).filter((i) => i !== item.answer);
+  const shown = kids ? [...wrong.slice(0, 3), item.answer].sort((x, y) => x - y) : item.options.map((_, i) => i);
+  return (
+    <div className="hp-mx">
+      <div>
+        <p className="hp-q">{t('hp.q.matrix')}</p>
+        <p className="hp-rtl-hint">
+          <span aria-hidden="true">←</span> {t('hp.rtl')}
+        </p>
+        <div className="hp-grid" dir="rtl">
+          {item.cells.map((c, i) => (
+            <div key={i} className={`hp-cell${i === 8 ? ' miss' : ''}${i === 8 && res ? ' shown' : ''}${res && i >= 6 ? ' row' : ''}`}>
+              {i === 8 && !res ? <span className="hp-qm">?</span> : <CellView c={c} vals={vals} />}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div>
+        <div className={`hp-opts${shown.length > 4 ? ' six' : ''}`} dir="rtl">
+          {shown.map((i) => (
+            <button
+              key={i}
+              type="button"
+              disabled={!!res}
+              className={`hp-opt${res && i === item.answer ? ' ok' : ''}${res && i === chose && i !== item.answer ? ' bad' : ''}`}
+              onClick={() => {
+                setChose(i);
+                onAnswer(i === item.answer);
+              }}
+            >
+              <CellView c={item.options[i]} vals={vals} />
+            </button>
+          ))}
+        </div>
+        {(item.rule === 'sum' || item.rule === 'diff') && <ValuesHelp />}
+      </div>
+    </div>
+  );
+}
+
+function Series({ item, res, onAnswer }: { item: SeriesItem; res: Result; onAnswer: (ok: boolean) => void }) {
+  const { t } = useI18n();
+  const [chose, setChose] = useState<number | null>(null);
+  useShowResult(res);
   return (
     <>
-      <p className="hp-q">{t('hp.q.matrix')}</p>
-      <div className="hp-grid" dir="rtl">
-        {item.cells.map((c, i) => (
-          <div key={i} className={`hp-cell${i === 8 ? ' miss' : ''}${i === 8 && res ? ' shown' : ''}`}>
-            {i === 8 && !res ? <span className="hp-qm">?</span> : <CellView c={c} />}
-          </div>
+      <p className="hp-q">{t('hp.q.series')}</p>
+      <p className="hp-rtl-hint">
+        <span aria-hidden="true">←</span> {t('hp.rtl')}
+      </p>
+      <ol className="hp-series" dir="rtl">
+        {item.shown.map((v, i) => (
+          <li key={i}>
+            <span className="he" lang="he">
+              {heNum(v)}
+            </span>
+            {item.hint || res ? <small>{v}</small> : null}
+          </li>
         ))}
-      </div>
-      <div className="hp-opts six" dir="rtl">
-        {item.options.map((c, i) => (
+        <li className={`miss${res ? ' shown' : ''}`}>
+          {res ? (
+            <>
+              <span className="he" lang="he">
+                {heNum(item.options[item.answer])}
+              </span>
+              <small>{item.options[item.answer]}</small>
+            </>
+          ) : (
+            <span className="hp-qm">?</span>
+          )}
+        </li>
+      </ol>
+      <div className="hp-opts" dir="rtl">
+        {item.options.map((v, i) => (
           <button
             key={i}
             type="button"
@@ -496,42 +908,64 @@ function Matrix({ item, res, onAnswer }: { item: MatrixItem; res: Result; onAnsw
               onAnswer(i === item.answer);
             }}
           >
-            <CellView c={c} />
+            <span className="hp-cell-in">
+              <span className="hp-cell-l" lang="he">
+                {heNum(v)}
+              </span>
+              {item.hint ? <small className="hp-val">{v}</small> : null}
+            </span>
           </button>
         ))}
       </div>
+      {!item.hint && <ValuesHelp />}
     </>
   );
 }
 
 function Ashrei({ item, res, onAnswer }: { item: AshreiItem; res: Result; onAnswer: (ok: boolean) => void }) {
   const { t } = useI18n();
-  const [phase, setPhase] = useState<'ready' | 'show' | 'tap'>('ready');
+  const kids = useMode() === 'kids';
+  const [phase, setPhase] = useState<'ready' | 'show' | 'gap' | 'tap'>('ready');
   const [shown, setShown] = useState(0);
   const [said, setSaid] = useState<number[]>([]);
+  useShowResult(res);
+  const ms = item.ms + (kids ? 300 : 0);
+  // плитки — не в порядке ответа и не в порядке показа
   const tiles = useMemo(() => {
+    const n = item.words.length;
     const idx = item.words.map((_, i) => i);
-    for (let i = idx.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [idx[i], idx[j]] = [idx[j], idx[i]];
+    for (let tries = 0; tries < 20; tries++) {
+      for (let i = n - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [idx[i], idx[j]] = [idx[j], idx[i]];
+      }
+      const words = idx.map((i) => item.words[i]).join(' ');
+      if (n < 3 || (words !== item.words.join(' ') && words !== [...item.words].reverse().join(' '))) break;
     }
-    return idx;
+    // из двух слов порядок показа плитками справа налево — это и есть ответ: ставим их как показывали
+    return n === 2 ? [0, 1] : idx;
   }, [item]);
+  // слово — ms, потом пустое мгновение (новое слово видно как новое)
   useEffect(() => {
-    if (phase !== 'show') return;
-    if (shown >= item.words.length) {
-      const id = setTimeout(() => setPhase('tap'), 350);
+    if (phase === 'show') {
+      const id = setTimeout(() => (shown + 1 >= item.words.length ? setPhase('tap') : setPhase('gap')), ms);
       return () => clearTimeout(id);
     }
-    const id = setTimeout(() => setShown((n) => n + 1), item.ms);
-    return () => clearTimeout(id);
-  }, [phase, shown, item]);
+    if (phase === 'gap') {
+      const id = setTimeout(() => {
+        setShown((n) => n + 1);
+        setPhase('show');
+      }, 250);
+      return () => clearTimeout(id);
+    }
+  }, [phase, shown, item, ms]);
   const tap = (i: number) => {
     if (res || said.includes(i)) return;
     const s = [...said, i];
     setSaid(s);
     if (s.length === item.words.length) onAnswer(ashreiRight(item, s.map((x) => item.words[x])));
   };
+  const want = (k: number) => item.words[item.words.length - 1 - k];
   return (
     <>
       <p className="hp-q">{t('hp.q.ashrei', { n: item.words.length })}</p>
@@ -542,15 +976,19 @@ function Ashrei({ item, res, onAnswer }: { item: AshreiItem; res: Result; onAnsw
             {t('hp.ash.go')}
           </button>
         </div>
-      ) : phase === 'show' ? (
+      ) : phase === 'show' || phase === 'gap' ? (
         <div className="hp-ash-show" aria-live="polite">
-          {shown < item.words.length ? (
+          {phase === 'show' ? (
             <span key={shown} className="hp-ash-word he" lang="he">
               {item.words[shown]}
             </span>
-          ) : null}
+          ) : (
+            <span className="hp-ash-word" aria-hidden="true">
+              {' '}
+            </span>
+          )}
           <span className="hp-ash-count">
-            {Math.min(shown + 1, item.words.length)} / {item.words.length}
+            {shown + 1} / {item.words.length}
           </span>
         </div>
       ) : (
@@ -558,7 +996,8 @@ function Ashrei({ item, res, onAnswer }: { item: AshreiItem; res: Result; onAnsw
           <p className="hp-ash-hint">{t('hp.ash.tap')}</p>
           <ol className="hp-ash-said" dir="rtl">
             {item.words.map((_, k) => (
-              <li key={k} className={said[k] !== undefined ? 'on' : ''}>
+              <li key={k} className={said[k] !== undefined ? (res ? (item.words[said[k]] === want(k) ? 'ok' : 'bad') : 'on') : ''}>
+                {k === 0 && <small className="hp-ash-first">1</small>}
                 <span className="he" lang="he">
                   {said[k] !== undefined ? item.words[said[k]] : '·'}
                 </span>
@@ -583,36 +1022,122 @@ function Ashrei({ item, res, onAnswer }: { item: AshreiItem; res: Result; onAnsw
   );
 }
 
-function Analogy({ item, res, onAnswer }: { item: AnalogyItem; res: Result; onAnswer: (ok: boolean) => void }) {
-  const { t, locale } = useI18n();
-  const lang = locale as Lang;
-  const [chose, setChose] = useState<number | null>(null);
-  const term = (x: AnalogyItem['a']) => (
+function Places({ item, res, onAnswer }: { item: PlacesItem; res: Result; onAnswer: (ok: boolean) => void }) {
+  const { t } = useI18n();
+  const kids = useMode() === 'kids';
+  const [phase, setPhase] = useState<'ready' | 'show' | 'ask'>('ready');
+  const [taps, setTaps] = useState<Record<string, number>>({});
+  useShowResult(res);
+  useEffect(() => {
+    if (phase !== 'show') return;
+    const id = setTimeout(() => setPhase('ask'), item.ms + (kids ? 800 : 0));
+    return () => clearTimeout(id);
+  }, [phase, item, kids]);
+  const asked = item.ask.filter((l) => taps[l] === undefined);
+  const now = asked[0];
+  const at = (i: number) => item.cells.find((c) => c.i === i);
+  const tap = (i: number) => {
+    if (phase !== 'ask' || res || !now || Object.values(taps).includes(i)) return;
+    const next = { ...taps, [now]: i };
+    setTaps(next);
+    if (Object.keys(next).length === item.cells.length) onAnswer(placesRight(item, next));
+  };
+  const guess = (i: number) => Object.entries(taps).find(([, v]) => v === i)?.[0];
+  return (
+    <>
+      <p className="hp-q">{t('hp.q.places', { n: item.cells.length })}</p>
+      {phase === 'ready' ? (
+        <div className="hp-ash-ready">
+          <p>{t('hp.pl.ready', { n: item.cells.length })}</p>
+          <button type="button" className="hp-btn" onClick={() => setPhase('show')} autoFocus>
+            {t('hp.pl.go')}
+          </button>
+        </div>
+      ) : (
+        <>
+          <p className="hp-pl-ask" aria-live="polite">
+            {phase === 'show' ? (
+              t('hp.pl.look')
+            ) : now && !res ? (
+              <>
+                {t('hp.pl.where')}{' '}
+                <span className="he hp-pl-letter" lang="he">
+                  {now}
+                </span>
+              </>
+            ) : null}
+          </p>
+          <div className={`hp-pl-grid g${item.g}`} style={{ gridTemplateColumns: `repeat(${item.g}, 1fr)` }}>
+            {Array.from({ length: item.g * item.g }, (_, i) => {
+              const c = at(i);
+              const g = guess(i);
+              const showReal = phase === 'show' || !!res;
+              const cls = res ? (c && taps[c.l] === i ? 'ok' : g ? 'bad' : c ? 'miss' : '') : g ? 'on' : '';
+              return (
+                <button key={i} type="button" className={`hp-pl-cell ${cls}`} disabled={phase !== 'ask' || !!res || !!g} onClick={() => tap(i)} aria-label={String(i + 1)}>
+                  <span lang="he">{showReal ? (c?.l ?? '') : (g ?? '')}</span>
+                  {res && g && g !== c?.l ? <small>{g}</small> : null}
+                </button>
+              );
+            })}
+          </div>
+          {phase === 'ask' && !res && Object.keys(taps).length > 0 && (
+            <button
+              type="button"
+              className="hp-undo"
+              onClick={() => {
+                const last = item.ask.filter((l) => taps[l] !== undefined).pop();
+                if (!last) return;
+                const n = { ...taps };
+                delete n[last];
+                setTaps(n);
+              }}
+            >
+              ↶ {t('hp.ash.undo')}
+            </button>
+          )}
+        </>
+      )}
+    </>
+  );
+}
+
+function TermView({ x }: { x: { id: string; he: string; ru: string; en: string; de: string }; lang?: Lang }) {
+  const { term } = useName();
+  const name = term(x);
+  return (
     <span className="hp-term">
       <span className="he" lang="he">
         {x.he}
       </span>
-      <small>{x[lang]}</small>
+      {name !== x.he ? <small>{name}</small> : null}
     </span>
   );
+}
+
+function Analogy({ item, res, onAnswer }: { item: AnalogyItem; res: Result; onAnswer: (ok: boolean) => void }) {
+  const { t, locale } = useI18n();
+  const lang = locale as Lang;
+  const [chose, setChose] = useState<number | null>(null);
+  useShowResult(res);
   return (
     <>
       <p className="hp-q">{t('hp.q.analogy')}</p>
       <div className="hp-an">
         <div className="hp-an-pair">
-          {term(item.a)}
+          <TermView x={item.a} lang={lang} />
           <span className="hp-an-arrow" aria-hidden="true">
             →
           </span>
-          {term(item.b)}
+          <TermView x={item.b} lang={lang} />
         </div>
         <p className="hp-an-as">{t('hp.an.as')}</p>
         <div className="hp-an-pair">
-          {term(item.c)}
+          <TermView x={item.c} lang={lang} />
           <span className="hp-an-arrow" aria-hidden="true">
             →
           </span>
-          {res ? term(item.options[item.answer]) : <span className="hp-term hp-qm">?</span>}
+          {res ? <TermView x={item.options[item.answer]} lang={lang} /> : <span className="hp-term hp-qm">?</span>}
         </div>
       </div>
       <div className="hp-opts">
@@ -627,7 +1152,7 @@ function Analogy({ item, res, onAnswer }: { item: AnalogyItem; res: Result; onAn
               onAnswer(i === item.answer);
             }}
           >
-            {term(x)}
+            <TermView x={x} lang={lang} />
           </button>
         ))}
       </div>
@@ -635,18 +1160,83 @@ function Analogy({ item, res, onAnswer }: { item: AnalogyItem; res: Result; onAn
   );
 }
 
-function Explain({ item, t }: { item: Item; t: T }) {
-  const { locale } = useI18n();
+function Odd({ item, res, onAnswer }: { item: OddItem; res: Result; onAnswer: (ok: boolean) => void }) {
+  const { t, locale } = useI18n();
   const lang = locale as Lang;
+  const [chose, setChose] = useState<number | null>(null);
+  useShowResult(res);
+  return (
+    <>
+      <p className="hp-q">{t('hp.q.odd')}</p>
+      <div className="hp-opts">
+        {item.options.map((x, i) => (
+          <button
+            key={x.id}
+            type="button"
+            disabled={!!res}
+            className={`hp-opt wide${res && i === item.answer ? ' ok' : ''}${res && i === chose && i !== item.answer ? ' bad' : ''}`}
+            onClick={() => {
+              setChose(i);
+              onAnswer(i === item.answer);
+            }}
+          >
+            <TermView x={x} lang={lang} />
+          </button>
+        ))}
+      </div>
+    </>
+  );
+}
+
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+/** название термина на языке страницы: украинскому — свои (`UK`), иначе — язык контента */
+function useName() {
+  const { locale, ui } = useI18n();
+  const lang = locale as Lang;
+  return {
+    term: (x: { id?: string; ru: string; en: string; de: string }) => (ui === 'uk' && x.id && UK[x.id]) || x[lang],
+    label: (key: string, t: { ru: string; en: string; de: string }) => (ui === 'uk' && UK[key]) || t[lang],
+  };
+}
+
+function Explain({ item, t }: { item: Item; t: T }) {
+  const name = useName();
   if (item.kind === 'matrix') {
-    const row = item.cells.slice(6);
-    const v = row.map((c) => VALUE[c.l]);
-    const sum = `${v[0]} ${item.rule === 'sum' ? '+' : '−'} ${v[1]} = ${v[2]}`;
+    const rows = [0, 1, 2].map((r) => item.cells.slice(r * 3, r * 3 + 3));
+    const gem = item.rule === 'sum' || item.rule === 'diff';
+    const op = item.rule === 'sum' ? '+' : '−';
     return (
-      <p className="hp-expl">
-        {t(`hp.rule.${item.rule}`, { a: item.a ?? 0, b: item.b ?? 0, sum })}
-        {item.cells.some((c) => c.n > 1) && item.rule !== 'latin' && item.rule !== 'latin2' ? ` ${t('hp.rule.counts')}` : ''}
-      </p>
+      <div className="hp-expl">
+        <p>
+          {t(`hp.rule.${item.rule}`, { a: item.a ?? 0, b: item.b ?? 0 })}
+          {item.cells.some((c) => c.n > 1) && item.rule !== 'latin' && item.rule !== 'latin2' ? ` ${t('hp.rule.counts')}` : ''}
+        </p>
+        <ol className="hp-expl-rows">
+          {rows.map((r, i) => (
+            <li key={i} className={i === 2 ? 'last' : ''}>
+              <bdi className="he" lang="he" dir="rtl">
+                {r.map((c) => c.l.repeat(c.n)).join(gem ? ' ' : ' → ')}
+              </bdi>
+              {gem ? (
+                <bdi className="hp-expl-sum" dir="ltr">
+                  {VALUE[r[0].l]} {op} {VALUE[r[1].l]} = {VALUE[r[2].l]}
+                </bdi>
+              ) : null}
+            </li>
+          ))}
+        </ol>
+      </div>
+    );
+  }
+  if (item.kind === 'series') {
+    const ans = item.options[item.answer];
+    return (
+      <div className="hp-expl">
+        <p>{t(`hp.rule.s.${item.rule}`, { a: item.a, b: item.b })}</p>
+        <p dir="ltr" className="hp-expl-sum">
+          {[...item.shown, ans].join(' → ')}
+        </p>
+      </div>
     );
   }
   if (item.kind === 'ashrei') {
@@ -663,12 +1253,31 @@ function Explain({ item, t }: { item: Item; t: T }) {
       </div>
     );
   }
+  if (item.kind === 'places') return <p className="hp-expl">{t('hp.pl.expl')}</p>;
+  if (item.kind === 'odd') {
+    const x = item.options[item.answer];
+    return (
+      <p className="hp-expl">
+        {t('hp.odd.expl', { odd: name.term(x), other: name.label(`cat:${item.other}`, categoryOf(item.other).t), cat: name.label(`cat:${item.cat}`, categoryOf(item.cat).t) })}
+      </p>
+    );
+  }
   const rel = relationOf(item.rel);
   const d = item.options[item.answer];
   return (
-    <p className="hp-expl">
-      {t('hp.an.rel', { rel: rel.t[lang] })}
-      {item.back ? ` ${t('hp.an.back')}` : ''} {item.a[lang]} → {item.b[lang]}; {item.c[lang]} → {d[lang]}.
-    </p>
+    <div className="hp-expl">
+      <p>
+        {t('hp.an.rel', { rel: name.label(`rel:${rel.id}`, rel.t) })}
+        {item.back ? ` ${t('hp.an.back')}` : ''}
+      </p>
+      <ul className="hp-expl-rows">
+        <li>
+          <bdi>{cap(name.term(item.a))}</bdi> → <bdi>{name.term(item.b)}</bdi>
+        </li>
+        <li className="last">
+          <bdi>{cap(name.term(item.c))}</bdi> → <bdi>{name.term(d)}</bdi>
+        </li>
+      </ul>
+    </div>
   );
 }

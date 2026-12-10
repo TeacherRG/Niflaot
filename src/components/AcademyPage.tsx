@@ -3,7 +3,7 @@ import { useI18n } from '../i18n';
 import { koeletProgress } from '../core/koelet';
 import { LIB_KEY, emptyStore, normStore, progressOf as libProgressOf } from '../core/library';
 import { JEWISH } from '../library/jewish';
-import { CH_KEY, MAX_LEVEL, SKILL, TASKS, TIERS, daysTrained, emptyStore as chEmpty, levelSum, maxLevelOf, normStore as chNorm, tierProgress } from '../core/chochmaStore';
+import { CH_KEY, LEVELS_GAIN, MAX_LEVEL, SKILL, TASKS, TIERS, emptyStore as chEmpty, levelGain, maxLevelOf, normStore as chNorm, tierProgress } from '../core/chochmaStore';
 import { gamesPlayed, readPractice } from '../core/chochmaGames';
 import type { MessageKey } from '../i18n/locales/ru';
 import { TopBar } from './TopBar';
@@ -197,7 +197,7 @@ function chochmaCertificates(): (Certificate & { progress: Progress; levels: str
       book: { id: `hp-${x.n}`, he: HP_TIER_HE[x.n - 1], name: name(x.n) },
       progress: { got: Math.round(p.share * 100), max: 100, done: p.done, parts: p.parts.length, complete: true, earned: p.earned },
       levels: TASKS.map((t) => maxLevelOf(st, t)).join(' · '),
-      days: daysTrained(st),
+      days: st.n,
       games: gamesPlayed(pr).size,
     };
   });
@@ -1125,7 +1125,7 @@ export function AcademyPage({ id, variant, sample }: { id?: string; variant?: st
         };
       case 'chochma': {
         const st = chochmaStore();
-        return { done: levelSum(st), total: TASKS.length * MAX_LEVEL, unit: 'academy.u.levels', href: '#/chochma' };
+        return { done: levelGain(st), total: LEVELS_GAIN, unit: 'academy.u.levels', href: '#/chochma' };
       }
       case 'koelet': {
         const k = koeletProgress();

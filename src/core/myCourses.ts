@@ -21,7 +21,7 @@ import { chapterOn, readRambamDone } from './rambam';
 import { readTanyaDone } from './tanya';
 import { LIB_KEY, emptyStore, normStore, progressOf } from './library';
 import { JEWISH } from '../library/jewish';
-import { CH_KEY, MAX_LEVEL, TASKS, daysTrained, emptyStore as chEmpty, levelSum, normStore as chNorm } from './chochmaStore';
+import { CH_KEY, LEVELS_GAIN, emptyStore as chEmpty, levelGain, normStore as chNorm } from './chochmaStore';
 import type { Course, CourseChoice, Pace } from './courses';
 
 export interface CourseRow {
@@ -131,15 +131,14 @@ function library(): CourseRow {
   return { id: 'library', done: p.passed, total: p.shelves, next: `${p.learned}/${p.books}`, finished: p.finished, href: '#/books' };
 }
 
-/** «Хохма плиа»: the levels of the three tasks together (3 … 30); next — training days (src/core/chochma.ts) */
+/** «Хохма плиа»: продвижение по уровням шести заданий (0 у нетронутого курса); next — занятий пройдено (src/core/chochmaStore.ts) */
 function chochma(): CourseRow {
   let store = chEmpty();
   try {
     store = chNorm(JSON.parse(localStorage.getItem(CH_KEY) ?? 'null'));
   } catch {}
-  const total = TASKS.length * MAX_LEVEL;
-  const done = levelSum(store);
-  return { id: 'chochma', done, total, next: String(daysTrained(store)), finished: done >= total, href: '#/chochma' };
+  const done = levelGain(store);
+  return { id: 'chochma', done, total: LEVELS_GAIN, next: String(store.n), finished: done >= LEVELS_GAIN, href: '#/chochma' };
 }
 
 /** «Мишне Тора»: chapters read («Я прочитал(а)») of the 1017 of the cycle; next — today's chapter */

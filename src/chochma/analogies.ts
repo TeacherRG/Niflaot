@@ -40,8 +40,6 @@ const rachel = T('rachel', 'רָחֵל', 'Рахель', 'Rachel', 'Rachel');
 const tzipporah = T('tzipporah', 'צִפֹּרָה', 'Ципора', 'Tzipporah', 'Zippora');
 const boaz = T('boaz', 'בֹּעַז', 'Боаз', 'Boaz', 'Boas');
 const ruth = T('ruth', 'רוּת', 'Рут', 'Ruth', 'Rut');
-const elkanah = T('elkanah', 'אֶלְקָנָה', 'Элькана', 'Elkanah', 'Elkana');
-const chanah = T('chanah', 'חַנָּה', 'Хана', 'Chanah', 'Chana');
 const adam = T('adam', 'אָדָם', 'Адам', 'Adam', 'Adam');
 const chavah = T('chavah', 'חַוָּה', 'Хава', 'Chavah', 'Chawa');
 const yehoshua = T('yehoshua', 'יְהוֹשֻׁעַ', 'Йеґошуа', 'Yehoshua', 'Jehoschua');
@@ -63,7 +61,7 @@ export const RELATIONS: Relation[] = [
       [T('sukkot', 'סֻכּוֹת', 'Суккот', 'Sukkot', 'Sukkot'), T('tishrei', 'תִּשְׁרֵי', 'Тишрей', 'Tishrei', 'Tischri')],
       [T('chanukah', 'חֲנֻכָּה', 'Ханука', 'Chanukah', 'Chanukka'), T('kislev', 'כִּסְלֵו', 'Кислев', 'Kislev', 'Kislew')],
       [T('purim', 'פּוּרִים', 'Пурим', 'Purim', 'Purim'), T('adar', 'אֲדָר', 'Адар', 'Adar', 'Adar')],
-      [T('tubishvat', 'ט״וּ בִּשְׁבָט', 'Ту би-Шват', 'Tu BiShvat', 'Tu biSchwat'), T('shvat', 'שְׁבָט', 'Шват', 'Shvat', 'Schwat')],
+      [T('tubishvat', 'ט״ו בִּשְׁבָט', 'Ту би-Шват', 'Tu BiShvat', 'Tu biSchwat'), T('shvat', 'שְׁבָט', 'Шват', 'Shvat', 'Schwat')],
       [T('tishabeav', 'תִּשְׁעָה בְּאָב', 'Тиша бе-Ав', 'Tishah BeAv', 'Tischa beAw'), T('av', 'אָב', 'Ав', 'Av', 'Aw')],
     ],
   },
@@ -90,7 +88,7 @@ export const RELATIONS: Relation[] = [
     from: 1,
     t: { ru: 'день творения → что создано', en: 'day of Creation → what was created', de: 'Schöpfungstag → was erschaffen wurde' },
     pairs: [
-      [T('day1', 'יוֹם רִאשׁוֹן', 'день 1', 'day 1', 'Tag 1'), T('light', 'אוֹר', 'свет', 'light', 'Licht')],
+      [T('day1', 'יוֹם אֶחָד', 'день 1', 'day 1', 'Tag 1'), T('light', 'אוֹר', 'свет', 'light', 'Licht')],
       [T('day2', 'יוֹם שֵׁנִי', 'день 2', 'day 2', 'Tag 2'), T('rakia', 'רָקִיעַ', 'небосвод', 'the firmament', 'das Himmelsgewölbe')],
       [T('day3', 'יוֹם שְׁלִישִׁי', 'день 3', 'day 3', 'Tag 3'), T('land', 'יַבָּשָׁה וּצְמָחִים', 'суша и растения', 'dry land and plants', 'Festland und Pflanzen')],
       [T('day4', 'יוֹם רְבִיעִי', 'день 4', 'day 4', 'Tag 4'), T('lights', 'מְאוֹרֹת', 'светила', 'the luminaries', 'die Himmelslichter')],
@@ -110,13 +108,13 @@ export const RELATIONS: Relation[] = [
       [T('chanukahdays', 'יְמֵי חֲנֻכָּה', 'дни Хануки', 'days of Chanukah', 'Tage von Chanukka'), N(8)],
       [T('makot', 'מַכּוֹת מִצְרַיִם', 'казни египетские', 'plagues of Egypt', 'Plagen Ägyptens'), N(10)],
       [T('shvatim', 'שִׁבְטֵי יִשְׂרָאֵל', 'колена Израиля', 'tribes of Israel', 'Stämme Israels'), N(12)],
-      [T('mitzvot', 'מִצְווֹת', 'заповеди Торы', 'mitzvot of the Torah', 'Gebote der Tora'), N(613)],
+      [T('mitzvot', 'תַּרְיַ״ג מִצְוֹת', 'заповеди Торы', 'mitzvot of the Torah', 'Gebote der Tora'), N(613)],
     ],
   },
   {
     id: 'symbol',
     from: 3,
-    t: { ru: 'праздник → его заповедь или знак', en: 'festival → its mitzvah or sign', de: 'Fest → sein Gebot oder Zeichen' },
+    t: { ru: 'праздник → его заповедь, знак или событие', en: 'festival → its mitzvah, sign or event', de: 'Fest → sein Gebot, Zeichen oder Ereignis' },
     pairs: [
       [T('pesach', 'פֶּסַח', 'Песах', 'Pesach', 'Pessach'), T('matzah', 'מַצָּה', 'маца', 'matzah', 'Mazza')],
       [T('sukkot', 'סֻכּוֹת', 'Суккот', 'Sukkot', 'Sukkot'), T('sukkah', 'סֻכָּה', 'сукка', 'the sukkah', 'die Sukka')],
@@ -146,9 +144,9 @@ export const RELATIONS: Relation[] = [
     pairs: [
       [T('sinai', 'הַר סִינַי', 'гора Синай', 'Mount Sinai', 'der Berg Sinai'), T('matantorah', 'מַתַּן תּוֹרָה', 'дарование Торы', 'the giving of the Torah', 'die Gabe der Tora')],
       [T('yericho', 'יְרִיחוֹ', 'Йерихо', 'Jericho', 'Jericho'), T('walls', 'נָפְלוּ הַחוֹמוֹת', 'пали стены', 'the walls fell', 'die Mauern fielen')],
-      [T('yamsuf', 'יַם סוּף', 'Ям Суф', 'the Sea of Reeds', 'das Schilfmeer'), T('split', 'קְרִיעַת הַיָּם', 'расступилось море', 'the sea split', 'das Meer teilte sich')],
+      [T('yamsuf', 'יַם סוּף', 'Ям Суф', 'the Sea of Reeds', 'Jam Suf'), T('split', 'קְרִיעַת הַיָּם', 'расступилось море', 'the sea split', 'das Meer teilte sich')],
       [T('moriah', 'הַר הַמּוֹרִיָּה', 'гора Мория', 'Mount Moriah', 'der Berg Morija'), T('akedah', 'עֲקֵדַת יִצְחָק', 'Акедат Ицхак', 'the binding of Yitzchak', 'die Bindung Jizchaks')],
-      [T('betel', 'בֵּית אֵל', 'Бейт-Эль', 'Beit El', 'Beit El'), T('ladder', 'חֲלוֹם הַסֻּלָּם', 'сон о лестнице', 'the dream of the ladder', 'der Traum von der Leiter')],
+      [T('shiloh', 'שִׁילֹה', 'Шило', 'Shiloh', 'Schilo'), T('mishkan', 'הַמִּשְׁכָּן עָמַד', 'стоял Мишкан', 'the Mishkan stood', 'der Mischkan stand')],
       [T('carmel', 'הַר הַכַּרְמֶל', 'гора Кармель', 'Mount Carmel', 'der Berg Karmel'), T('fire', 'אֵשׁ מִן הַשָּׁמַיִם', 'огонь с неба', 'fire from heaven', 'Feuer vom Himmel')],
     ],
   },
@@ -173,9 +171,7 @@ export const RELATIONS: Relation[] = [
       [adam, chavah],
       [avraham, sarah],
       [yitzchak, rivkah],
-      [yaakov, rachel],
       [moshe, tzipporah],
-      [elkanah, chanah],
       [boaz, ruth],
     ],
   },
@@ -191,3 +187,110 @@ export const RELATIONS: Relation[] = [
     ],
   },
 ];
+
+/**
+ * «Найди лишнее» (src/core/chochma.ts): группы, у каждой — что их объединяет. Три слова из одной группы и одно из другой;
+ * группы, которые легко спутать (пророки и цари: Давид и Шломо пророчествовали; книги Торы и первые стихи: «Берешит» — первое слово Торы), вместе не ставятся — `avoid`.
+ */
+export interface Category {
+  id: string;
+  t: { ru: string; en: string; de: string };
+  terms: Term[];
+  avoid?: string[];
+  /** с какого уровня */
+  from: number;
+}
+const C = (id: string, from: number, t: Category['t'], terms: Term[], avoid?: string[]): Category => ({ id, from, t, terms, avoid });
+export const CATEGORIES: Category[] = [
+  C('festivals', 1, { ru: 'праздники', en: 'festivals', de: 'Feste' }, [
+    T('pesach', 'פֶּסַח', 'Песах', 'Pesach', 'Pessach'),
+    T('shavuot', 'שָׁבוּעוֹת', 'Шавуот', 'Shavuot', 'Schawuot'),
+    T('sukkot', 'סֻכּוֹת', 'Суккот', 'Sukkot', 'Sukkot'),
+    T('chanukah', 'חֲנֻכָּה', 'Ханука', 'Chanukah', 'Chanukka'),
+    T('purim', 'פּוּרִים', 'Пурим', 'Purim', 'Purim'),
+    T('roshhashanah', 'רֹאשׁ הַשָּׁנָה', 'Рош ґа-Шана', 'Rosh Hashanah', 'Rosch Haschana'),
+  ]),
+  C('months', 1, { ru: 'месяцы', en: 'months', de: 'Monate' }, [
+    T('nisan', 'נִיסָן', 'Нисан', 'Nissan', 'Nissan'),
+    T('iyar', 'אִיָּר', 'Ияр', 'Iyar', 'Ijar'),
+    T('sivan', 'סִיוָן', 'Сиван', 'Sivan', 'Siwan'),
+    T('tammuz', 'תַּמּוּז', 'Тамуз', 'Tammuz', 'Tammus'),
+    T('elul', 'אֱלוּל', 'Элуль', 'Elul', 'Elul'),
+    T('tishrei', 'תִּשְׁרֵי', 'Тишрей', 'Tishrei', 'Tischri'),
+    T('kislev', 'כִּסְלֵו', 'Кислев', 'Kislev', 'Kislew'),
+    T('adar', 'אֲדָר', 'Адар', 'Adar', 'Adar'),
+  ]),
+  C('avot', 1, { ru: 'праотцы', en: 'the Patriarchs', de: 'die Erzväter' }, [avraham, yitzchak, yaakov]),
+  C('imahot', 1, { ru: 'праматери', en: 'the Matriarchs', de: 'die Erzmütter' }, [sarah, rivkah, rachel, T('leah', 'לֵאָה', 'Лея', 'Leah', 'Lea')]),
+  C('chumash', 3, { ru: 'книги Торы', en: 'books of the Torah', de: 'Bücher der Tora' }, [
+    T('bereshit', 'בְּרֵאשִׁית', 'Берешит', 'Bereshit', 'Bereschit'),
+    T('shemot', 'שְׁמוֹת', 'Шмот', 'Shemot', 'Schemot'),
+    T('vayikra', 'וַיִּקְרָא', 'Ваикра', 'Vayikra', 'Wajikra'),
+    T('bamidbar', 'בְּמִדְבַּר', 'Бемидбар', 'Bamidbar', 'Bamidbar'),
+    T('devarim', 'דְּבָרִים', 'Дварим', 'Devarim', 'Dewarim'),
+  ], ['bereshit']),
+  C('sons', 3, { ru: 'сыновья Яакова — колена', en: 'sons of Yaakov — the tribes', de: 'Söhne Jaakows — die Stämme' }, [
+    T('reuven', 'רְאוּבֵן', 'Реувен', 'Reuven', 'Reuwen'),
+    T('shimon', 'שִׁמְעוֹן', 'Шимон', 'Shimon', 'Schimon'),
+    T('levi', 'לֵוִי', 'Леви', 'Levi', 'Levi'),
+    T('yehudah', 'יְהוּדָה', 'Йеґуда', 'Yehudah', 'Jehuda'),
+    T('yissachar', 'יִשָּׂשכָר', 'Иссахар', 'Yissachar', 'Jissachar'),
+    T('zevulun', 'זְבוּלֻן', 'Звулун', 'Zevulun', 'Sewulun'),
+    T('dan', 'דָּן', 'Дан', 'Dan', 'Dan'),
+    T('naftali', 'נַפְתָּלִי', 'Нафтали', 'Naftali', 'Naftali'),
+    T('binyamin', 'בִּנְיָמִין', 'Биньямин', 'Binyamin', 'Binjamin'),
+  ]),
+  C('prophets', 5, { ru: 'пророки', en: 'prophets', de: 'Propheten' }, [
+    eliyahu,
+    elisha,
+    yirmeyahu,
+    T('yeshayahu', 'יְשַׁעְיָהוּ', 'Йешаяґу', 'Yeshayahu', 'Jeschajahu'),
+    T('yechezkel', 'יְחֶזְקֵאל', 'Йехезкель', 'Yechezkel', 'Jecheskel'),
+    T('yonah', 'יוֹנָה', 'Йона', 'Yonah', 'Jona'),
+  ], ['kings']),
+  C('kings', 5, { ru: 'цари', en: 'kings', de: 'Könige' }, [
+    T('shaul', 'שָׁאוּל', 'Шауль', 'Shaul', 'Schaul'),
+    david,
+    shlomo,
+    T('chizkiyahu', 'חִזְקִיָּהוּ', 'Хизкияґу', 'Chizkiyahu', 'Chiskijahu'),
+    T('yoshiyahu', 'יֹאשִׁיָּהוּ', 'Йошияґу', 'Yoshiyahu', 'Joschijahu'),
+  ], ['prophets']),
+  C('bereshit', 7, { ru: 'названо в первых трёх стихах Торы', en: 'named in the first three verses of the Torah', de: 'in den ersten drei Versen der Tora genannt' }, [
+    T('or', 'אוֹר', 'свет', 'light', 'Licht'),
+    T('shamayim', 'שָׁמַיִם', 'небо', 'heaven', 'Himmel'),
+    T('aretz', 'אֶרֶץ', 'земля', 'earth', 'Erde'),
+    T('mayim', 'מַיִם', 'вода', 'water', 'Wasser'),
+  ], ['chumash']),
+  C('mishkan', 7, { ru: 'утварь Мишкана', en: 'vessels of the Mishkan', de: 'Geräte des Mischkan' }, [
+    T('aron', 'אֲרוֹן הַבְּרִית', 'Ковчег Завета', 'the Ark of the Covenant', 'die Lade des Bundes'),
+    T('menorahm', 'מְנוֹרָה', 'менора', 'the menorah', 'die Menora'),
+    T('shulchan', 'שֻׁלְחָן', 'стол', 'the table', 'der Tisch'),
+    T('mizbeach', 'מִזְבֵּחַ', 'жертвенник', 'the altar', 'der Altar'),
+  ]),
+];
+
+/** украинский: интерфейс uk показывает русский контент, но названия курса — свои (ה — «г», без «э»); нет — по-русски */
+export const UK: Record<string, string> = {
+  'rel:month': 'свято → його місяць', pesach: 'Песах', nisan: 'Нісан', shavuot: 'Шавуот', sivan: 'Сіван', sukkot: 'Сукот', tishrei: 'Тішрей',
+  chanukah: 'Ханука', kislev: 'Кіслев', purim: 'Пурім', adar: 'Адар', tubishvat: 'Ту бі-Шват', shvat: 'Шват', tishabeav: 'Тиша бе-Ав', av: 'Ав',
+  'rel:value': 'літера → її гематрія', 'rel:creation': 'день творіння → що створено', day1: 'день 1', light: 'світло', day2: 'день 2',
+  rakia: 'небозвід', day3: 'день 3', land: 'суходіл і рослини', day4: 'день 4', lights: 'світила', day5: 'день 5', fish: 'риби й птахи',
+  day6: 'день 6', man: 'тварини й людина', day7: 'день 7', shabbat: 'Шабат — спокій', 'rel:count': 'що → скільки', avot: 'праотці',
+  imahot: 'праматері', chumash: 'книги Тори', chanukahdays: 'дні Хануки', makot: 'кари єгипетські', shvatim: 'коліна Ізраїлю',
+  mitzvot: 'заповіді Тори', 'rel:symbol': 'свято → його заповідь, знак чи подія', matzah: 'маца', sukkah: 'сукка', menorah: 'ханукія',
+  megillah: 'Мегілат Естер', roshhashanah: 'Рош га-Шана', shofar: 'шофар', matantorah: 'дарування Тори', 'rel:opposite': 'протилежності',
+  or: 'світло', choshech: 'темрява', yom: 'день', laylah: 'ніч', shamayim: 'небо', aretz: 'земля', chaim: 'життя', mavet: 'смерть',
+  brachah: 'благословення', klalah: 'прокляття', tov: 'добро', ra: 'зло', 'rel:place': 'місце → що там було', sinai: 'гора Синай',
+  yericho: 'Єрихо', walls: 'упали стіни', yamsuf: 'Ям Суф', split: 'розступилося море', moriah: 'гора Морія', akedah: 'Акедат Іцхак',
+  shiloh: 'Шило', mishkan: 'стояв Мішкан', carmel: 'гора Кармель', fire: 'вогонь з неба', 'rel:son': 'батько → син', avraham: 'Аврагам',
+  yitzchak: 'Іцхак', yaakov: 'Яаков', yosef: 'Йосеф', amram: 'Амрам', moshe: 'Моше', yishai: 'Ішай', david: 'Давид', shlomo: 'Шломо',
+  'rel:wife': 'чоловік → дружина', adam: 'Адам', chavah: 'Хава', sarah: 'Сара', rivkah: 'Рівка', tzipporah: 'Ципора', boaz: 'Боаз',
+  ruth: 'Рут', 'rel:student': 'учитель → учень', yehoshua: 'Єгошуа', eliyahu: 'Еліягу', elisha: 'Еліша', eli: 'Елі', shmuel: 'Шмуель',
+  yirmeyahu: 'Ірмеягу', baruch: 'Барух бен Нерія', 'cat:festivals': 'свята', 'cat:months': 'місяці', iyar: 'Іяр', tammuz: 'Тамуз',
+  elul: 'Елуль', 'cat:avot': 'праотці', 'cat:imahot': 'праматері', rachel: 'Рахель', leah: 'Лея', 'cat:chumash': 'книги Тори',
+  bereshit: 'Берешит', shemot: 'Шмот', vayikra: 'Ваікра', bamidbar: 'Бемідбар', devarim: 'Дварим', 'cat:sons': 'сини Яакова — коліна',
+  reuven: 'Реувен', shimon: 'Шимон', levi: 'Леві', yehudah: 'Єгуда', yissachar: 'Іссахар', zevulun: 'Звулун', dan: 'Дан',
+  naftali: 'Нафталі', binyamin: 'Біньямін', 'cat:prophets': 'пророки', yeshayahu: 'Єшаягу', yechezkel: 'Єхезкель', yonah: 'Йона',
+  'cat:kings': 'царі', shaul: 'Шауль', chizkiyahu: 'Хізкіягу', yoshiyahu: 'Йошіягу', 'cat:bereshit': 'назване в перших трьох віршах Тори',
+  mayim: 'вода', 'cat:mishkan': 'начиння Мішкану', aron: 'Ковчег Заповіту', menorahm: 'менора', shulchan: 'стіл', mizbeach: 'жертовник',
+};
