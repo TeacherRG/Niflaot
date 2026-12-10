@@ -5403,6 +5403,12 @@ button.wl-tile:hover{border-color:var(--tchelet,#2B4F95)}
 /* «Тающий стих» — Мишлей */
 .ml-pr .ml-pick select{font-size:17px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
 .ml-pr-preview{margin:10px 0;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.ml-pr-preview{touch-action:pan-y}
+.ml-pr-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}
+.ml-pr-ref{font-weight:600;color:var(--muted)}
+.ml-pr-arrow{min-width:44px;min-height:40px;border-radius:12px;border:1px solid var(--line);background:var(--plain,#fff);font-size:1.5rem;line-height:1;color:var(--ink);cursor:pointer}
+.ml-pr-arrow:disabled{opacity:.35;cursor:default}
+.ml-pr-done{border-color:var(--ok,#2e7d32);color:var(--ok,#2e7d32)}
 .ml-pr-he{font-size:29px;line-height:1.75;direction:rtl;unicode-bidi:isolate;margin:0;align-self:stretch;text-align:right;color:var(--tchelet-deep,#1F3D7A)}
 .ml-pr-tr{margin:0;font-style:italic}
 .ml-pr-tr small,.ml-jps{font-style:normal;color:var(--muted);font-size:12px}
@@ -5494,3 +5500,27 @@ html:has(.wd-keys) .admin-fab{display:none}
 .ch-year{display:inline-block;direction:ltr;unicode-bidi:isolate;margin-inline-start:6px;padding:0 6px;border-radius:6px;background:var(--gold-soft);color:var(--gold-deep,#8a6420);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ch-year-note{display:inline-block;margin-inline-start:6px;color:var(--muted);font-size:.85em}
 .ch-year+.ch-year{background:none;padding:0;margin-inline-start:4px;color:var(--muted);font-weight:500}
+
+/* ===== Сидур: пословный перевод — вёрстка подстрочника (владелец, 10.12.2026: «ужасная вёрстка — переделай как профессионал»)
+   Без плашки под каждым словом: пара «слово — перевод» держится выравниванием и ритмом, а не фоном. Перевод — всегда одной строкой
+   (длинный — мельче, `glSize`), поэтому все пары ряда одной высоты; между парами — ровный промежуток, между рядами — воздух. */
+@media screen{
+.sd-v .shacharit-duo{display:flex;flex-wrap:wrap;align-items:flex-start;column-gap:0;row-gap:.55em;line-height:1.2}
+.sd-v .shacharit-duo>span{display:contents}
+.sd-v .shacharit-duo .shacharit-word,.sd-v .shacharit-duo .shacharit-pair{background:none;margin:0;padding:.1em .42em .15em;border-radius:6px;display:inline-flex;flex-direction:column;align-items:center}
+.sd-v .shacharit-duo .shacharit-word-he{line-height:1.45}
+.sd-v .shacharit-duo .shacharit-word-tr[lang],.sd-v .shacharit-duo .shacharit-word-gl,.sd-v .shacharit-duo .shacharit-pair-gl{max-width:none;white-space:nowrap;text-wrap:nowrap;margin-top:.05em;letter-spacing:-.005em}
+.sd-v .shacharit-duo .sd-gl-m{font-size:.78em}
+.sd-v .shacharit-duo .sd-gl-l{font-size:.7em}
+.sd-v .shacharit-duo .sd-gl-xl{font-size:.62em}
+.sd-v.shacharit-hebig .shacharit-duo .sd-gl-m{font-size:.64em}
+.sd-v.shacharit-hebig .shacharit-duo .sd-gl-l{font-size:.58em}
+.sd-v.shacharit-hebig .shacharit-duo .sd-gl-xl{font-size:.52em}
+/* тонкая черта между ивритом и переводом — пара читается как одна */
+.sd-v .shacharit-duo .shacharit-word:has(>.shacharit-word-he+*,>.shacharit-word-tr[lang]) .shacharit-word-he,.sd-v .shacharit-duo .shacharit-pair .shacharit-pair-words{border-bottom:1px solid color-mix(in srgb,var(--sd-rule) 70%,transparent);padding-bottom:.08em}
+.sd-v .shacharit-duo .shacharit-pair .shacharit-pair-words .shacharit-word-he{border:0;padding:0}
+.sd-v .shacharit-duo .rd-w.rd-on,.sd-v .shacharit-duo .shacharit-pair.rd-on{background:var(--sd-hl)}
+.sd-v .shacharit-duo .sd-note,.sd-v .shacharit-duo .sd-bless{align-self:center}
+/* на весь экран: текст не уходит под крестик и плеер */
+.shacharit-page.sd-v:fullscreen .shacharit-text,.shacharit-page.sd-v.sd-fullscreen-fallback .shacharit-text{padding-top:44px;padding-bottom:110px}
+}

@@ -1,7 +1,7 @@
 /**
  * «Цепочка» (`#/chain`, ChainPage.tsx): a list learned in order, link by link (src/core/chainLists.ts). Step N: the new link N is
  * shown, then the whole chain 1…N is put back from memory — tiles or the first letters, as in «Тающий стих» (the same settings,
- * src/core/melt.ts: two lives, a peek is a mistake). All links of a part — learned; then a review of the whole chain after 1, 3, 7,
+ * src/core/melt.ts: three lives, a peek is a mistake). All links of a part — learned; then a review of the whole chain after 1, 3, 7,
  * 21, 60 days; a failed review — the last link is shown again and the chain is put back.
  */
 import { ALLOWED, INTERVALS, bare, dayOf, hash, isName, rand, shuffle } from './melt';

@@ -314,6 +314,9 @@ function Notes({ keys }: { keys: string[] }) {
   );
 }
 
+/** длина пословного перевода → размер: перевод всегда одной строкой, длинный — чуть мельче (строки ровные; владелец, 10.12.2026) */
+const glSize = (g: string) => (g.length > 24 ? ' sd-gl-xl' : g.length > 17 ? ' sd-gl-l' : g.length > 12 ? ' sd-gl-m' : '');
+
 const PrayerLine = memo(function PrayerLine({ line, tr, lang, pron, taamim, dir, active, past, dim, onTap, translate = false, glossary = {}, glossLang = 'de' }: LineProps) {
   const he = (x: string) => (taamim ? x : stripTaamim(x));
   const trs = useMemo(
@@ -356,7 +359,7 @@ const PrayerLine = memo(function PrayerLine({ line, tr, lang, pron, taamim, dir,
         </span>
       )}
       {solo && translate && tr === 'he' && (
-        <span className="shacharit-word-tr" dir="ltr" lang={glossLang}>
+        <span className={`shacharit-word-tr${glSize(gloss(w, k))}`} dir="ltr" lang={glossLang}>
           {(w.pre ?? '') + gloss(w, k) + gap(k)}
         </span>
       )}
@@ -368,7 +371,7 @@ const PrayerLine = memo(function PrayerLine({ line, tr, lang, pron, taamim, dir,
         </span>
       )}
       {solo && translate && tr !== 'he' && (
-        <span className="shacharit-word-gl" dir="ltr" lang={glossLang}>
+        <span className={`shacharit-word-gl${glSize(gloss(w, k))}`} dir="ltr" lang={glossLang}>
           {gloss(w, k)}
         </span>
       )}
@@ -392,7 +395,7 @@ const PrayerLine = memo(function PrayerLine({ line, tr, lang, pron, taamim, dir,
         const last = g[g.length - 1];
         const text = (line.words[head].big || first.big ? cap : (x: string) => x)(glossOf(glossary, line.words, head));
         const gl = (
-          <span className={`shacharit-word-${tr === 'he' ? 'tr' : 'gl'} shacharit-pair-gl`} dir="ltr" lang={glossLang}>
+          <span className={`shacharit-word-${tr === 'he' ? 'tr' : 'gl'} shacharit-pair-gl${glSize(text)}`} dir="ltr" lang={glossLang}>
             {tr === 'he' ? (first.pre ?? '') + text + gap(last) : text}
           </span>
         );
