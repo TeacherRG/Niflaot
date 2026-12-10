@@ -99,6 +99,7 @@ const WordDayPage = page(() => import('./components/WordDayPage'), 'WordDayPage'
 const LadderPage = page(() => import('./components/LadderPage'), 'LadderPage');
 const MeltPage = page(() => import('./components/MeltPage'), 'MeltPage');
 const ChainPage = page(() => import('./components/ChainPage'), 'ChainPage');
+const ChochmaPage = page(() => import('./components/ChochmaPage'), 'ChochmaPage');
 const LibraryPage = page(() => import('./components/LibraryPage'), 'LibraryPage');
 const CalcPage = page(() => import('./components/CalcPage'), 'CalcPage');
 const GamesPage = page(() => import('./components/GamesPage'), 'GamesPage');
@@ -334,6 +335,8 @@ function Site() {
             <LadderPage />
           ) : slug === 'melt' ? (
             <MeltPage key={route} id={view || undefined} n={variant} />
+          ) : slug === 'chochma' ? (
+            <ChochmaPage key={route} view={view || undefined} />
           ) : slug === 'books' ? (
             <LibraryPage key={route} view={view || undefined} />
           ) : slug === 'chain' ? (

@@ -21,6 +21,7 @@ import { chapterOn, readRambamDone } from './rambam';
 import { readTanyaDone } from './tanya';
 import { LIB_KEY, emptyStore, normStore, progressOf } from './library';
 import { JEWISH } from '../library/jewish';
+import { CH_KEY, MAX_LEVEL, TASKS, daysTrained, emptyStore as chEmpty, levelSum, normStore as chNorm } from './chochma';
 import type { Course, CourseChoice, Pace } from './courses';
 
 export interface CourseRow {
@@ -130,6 +131,17 @@ function library(): CourseRow {
   return { id: 'library', done: p.passed, total: p.shelves, next: `${p.learned}/${p.books}`, finished: p.finished, href: '#/books' };
 }
 
+/** «Хохма плиа»: the levels of the three tasks together (3 … 30); next — training days (src/core/chochma.ts) */
+function chochma(): CourseRow {
+  let store = chEmpty();
+  try {
+    store = chNorm(JSON.parse(localStorage.getItem(CH_KEY) ?? 'null'));
+  } catch {}
+  const total = TASKS.length * MAX_LEVEL;
+  const done = levelSum(store);
+  return { id: 'chochma', done, total, next: String(daysTrained(store)), finished: done >= total, href: '#/chochma' };
+}
+
 /** «Мишне Тора»: chapters read («Я прочитал(а)») of the 1017 of the cycle; next — today's chapter */
 function rambam(locale: string, today: string): CourseRow {
   const d = chapterOn(today);
@@ -148,6 +160,6 @@ export function myCourses(courses: Course[], choice: CourseChoice, locale: strin
   const lang = langOf(locale);
   const today = localToday();
   return courses.map((c) =>
-    c === 'neviim' || c === 'ketuvim' ? tanakh(c, choice, lang, today) : c === 'hemshech' ? hemshech(choice.pace, locale, lang, today) : c === 'lashon' ? lashon() : c === 'koelet' ? koelet() : c === 'library' ? library() : c === 'rambam' ? rambam(locale, today) : c === 'tanya' ? tanya() : nigun(locale),
+    c === 'neviim' || c === 'ketuvim' ? tanakh(c, choice, lang, today) : c === 'hemshech' ? hemshech(choice.pace, locale, lang, today) : c === 'lashon' ? lashon() : c === 'koelet' ? koelet() : c === 'library' ? library() : c === 'chochma' ? chochma() : c === 'rambam' ? rambam(locale, today) : c === 'tanya' ? tanya() : nigun(locale),
   );
 }

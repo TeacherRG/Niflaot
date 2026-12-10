@@ -3,6 +3,7 @@ import { useI18n } from '../i18n';
 import { koeletProgress } from '../core/koelet';
 import { LIB_KEY, emptyStore, normStore, progressOf as libProgressOf } from '../core/library';
 import { JEWISH } from '../library/jewish';
+import { CH_KEY, MAX_LEVEL, SKILL, TASKS, emptyStore as chEmpty, levelSum, normStore as chNorm } from '../core/chochma';
 import type { MessageKey } from '../i18n/locales/ru';
 import { TopBar } from './TopBar';
 import { AcademyReport, useMonthName } from './AcademyReport';
@@ -58,10 +59,10 @@ const PASS_PCT = Math.round(PASS * 100);
  * the Prophets and Writings and the Chassidut of Chabad («Ґемшех Самех-Вав») first, then the same four «the grown-up
  * way»: the words of Tanakh, the Baal HaTurim and the Rebbe's talks to read.
  */
-type FacultyId = 'lashon' | 'gematria' | 'nigun' | 'rebbe' | 'tanakh' | 'hemshech' | 'koelet' | 'library';
+type FacultyId = 'lashon' | 'gematria' | 'nigun' | 'rebbe' | 'tanakh' | 'hemshech' | 'koelet' | 'library' | 'chochma';
 const FACULTIES: Record<'kids' | 'adults', FacultyId[]> = {
-  kids: ['lashon', 'gematria', 'nigun', 'rebbe', 'koelet', 'library'],
-  adults: ['tanakh', 'hemshech', 'lashon', 'gematria', 'nigun', 'rebbe', 'koelet', 'library'],
+  kids: ['lashon', 'gematria', 'nigun', 'rebbe', 'koelet', 'library', 'chochma'],
+  adults: ['tanakh', 'hemshech', 'lashon', 'gematria', 'nigun', 'rebbe', 'koelet', 'library', 'chochma'],
 };
 const FACULTY: Record<FacultyId, { he: string; color: string }> = {
   lashon: { he: 'לשון הקודש', color: 'gold' },
@@ -72,6 +73,7 @@ const FACULTY: Record<FacultyId, { he: string; color: string }> = {
   hemshech: { he: 'חסידות', color: 'green' },
   koelet: { he: 'קהלת', color: 'green' },
   library: { he: 'הספרייה היהודית', color: 'gold' },
+  chochma: { he: 'חכמה פליאה', color: 'tchelet' },
 };
 /** Where to learn in each faculty: [href, UI key], the children's and the adults'. */
 const LINKS: Record<FacultyId, Record<'k' | 'a', [string, MessageKey][]>> = {
@@ -83,6 +85,7 @@ const LINKS: Record<FacultyId, Record<'k' | 'a', [string, MessageKey][]>> = {
   hemshech: { k: [], a: [['#/hemshech', 'hs.menuLbl']] },
   koelet: { k: [], a: [] },
   library: { k: [['#/books', 'lib.title']], a: [['#/books', 'lib.title']] },
+  chochma: { k: [['#/chochma', 'hp.title']], a: [['#/chochma', 'hp.title']] },
 };
 
 /** Every certificate with its progress on this device. */
@@ -201,6 +204,49 @@ function certBook(c: Certificate, t: ReturnType<typeof useI18n>['t'], lang: Lang
  * «Тайна Коэлета» (koelet/, src/core/koelet.ts): the game gives its own certificate (with the hero's name, the photo and the
  * personal page) after the seven worlds — here the worlds done and the way to it.
  */
+function chochmaStore() {
+  try {
+    return chNorm(JSON.parse(localStorage.getItem(CH_KEY) ?? 'null'));
+  } catch {
+    return chEmpty();
+  }
+}
+
+/** «Хохма плиа»: the level of each task (src/core/chochma.ts); no certificate yet */
+function ChochmaCard() {
+  const { t } = useI18n();
+  const st = chochmaStore();
+  return (
+    <ul className="ac-list">
+      {TASKS.map((x) => {
+        const lv = st.lv[x] ?? 1;
+        return (
+          <li key={x} className="ac-card t-tchelet">
+            <div className="ac-seal" aria-hidden="true">
+              {x === 'matrix' ? '▦' : x === 'ashrei' ? '↺' : '⇄'}
+            </div>
+            <div className="ac-body">
+              <h3>
+                {t(`hp.task.${x}`)}
+                <small>{t(`hp.skill.${SKILL[x]}`)}</small>
+              </h3>
+              <div className="ac-bar" role="img" aria-label={`${lv * 10}%`}>
+                <span style={{ width: `${(lv / MAX_LEVEL) * 100}%` }} />
+              </div>
+              <p className="ac-meta">{t('hp.level', { n: lv, max: MAX_LEVEL })}</p>
+              <div className="ac-actions">
+                <a className="btn" href={`#/chochma/${x}`}>
+                  {t('hp.train')}
+                </a>
+              </div>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 function KoeletCard() {
   const { t } = useI18n();
   const p = koeletProgress();
@@ -809,7 +855,9 @@ export function AcademyPage({ id, variant, sample }: { id?: string; variant?: st
                 ? []
                 : f === 'library'
                   ? [library]
-                  : nigun;
+                  : f === 'chochma'
+                    ? []
+                    : nigun;
   const earned = Object.fromEntries(facs.map((f) => [f, certsOf(f).filter((c) => c.progress.earned).length])) as Record<FacultyId, number>;
   const total = Object.fromEntries(facs.map((f) => [f, certsOf(f).length])) as Record<FacultyId, number>;
   // the game's own certificate, one for the seven worlds
@@ -874,6 +922,8 @@ export function AcademyPage({ id, variant, sample }: { id?: string; variant?: st
         return <KoeletCard />;
       case 'library':
         return <LibraryCard c={library} />;
+      case 'chochma':
+        return <ChochmaCard />;
       case 'hemshech':
         // «Ґемшех Самех-Вав»: a certificate for each discourse, by reading — as a book of the Prophets
         return (
@@ -999,6 +1049,10 @@ export function AcademyPage({ id, variant, sample }: { id?: string; variant?: st
           unit: 'academy.u.books',
           href: '#/books',
         };
+      case 'chochma': {
+        const st = chochmaStore();
+        return { done: levelSum(st), total: TASKS.length * MAX_LEVEL, unit: 'academy.u.levels', href: '#/chochma' };
+      }
       case 'koelet': {
         const k = koeletProgress();
         return {
@@ -1098,11 +1152,13 @@ export function AcademyPage({ id, variant, sample }: { id?: string; variant?: st
                       <span className="my-pct">{v}%</span>
                     </div>
                     <p className="ac-meta">
-                      {t(c.unit, { done: c.done, total: c.total })} ·{' '}
-                      {t('academy.facEarned', {
-                        n: earned[f],
-                        total: total[f],
-                      })}
+                      {t(c.unit, { done: c.done, total: c.total })}
+                      {total[f]
+                        ? ` · ${t('academy.facEarned', {
+                            n: earned[f],
+                            total: total[f],
+                          })}`
+                        : ''}
                       {todayMeta(f)}
                     </p>
                     <div className="my-course-act">
@@ -1215,7 +1271,8 @@ export function AcademyPage({ id, variant, sample }: { id?: string; variant?: st
             <p className="ac-fac-links">
               {facs.map((f) => (
                 <a key={f} href={`#/academy/f/${f}`}>
-                  {t(`academy.fac.${f}`)} · {t('academy.facEarned', { n: earned[f], total: total[f] })}
+                  {t(`academy.fac.${f}`)}
+                  {total[f] ? ` · ${t('academy.facEarned', { n: earned[f], total: total[f] })}` : ''}
                 </a>
               ))}
             </p>
