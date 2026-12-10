@@ -126,3 +126,46 @@
 .lib-section{display:grid;gap:2px;margin-top:14px;padding-block:10px 2px;border-top:2px solid var(--gold);text-align:center}
 .lib-section small{color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:12px}
 .lib-section b{font-size:22px}
+
+/* «Цепь передачи Торы» — схема ярусами (LibraryTree.tsx) */
+.lt{margin:22px 0 8px;padding:16px 14px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,color-mix(in srgb,var(--gold-soft) 55%,var(--surface)),var(--surface) 40%)}
+.lt h2{margin:0 0 4px;font-size:22px}
+.lt-lead{margin:0 0 8px;color:var(--muted);font-size:15px;line-height:1.45}
+.lt-legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin:0 0 12px;font-size:13px}
+.lt-key::before{content:"";display:inline-block;width:14px;height:14px;margin-inline-end:6px;vertical-align:-2px;border-radius:4px}
+.lt-key.in::before{background:var(--tchelet);border:1px solid var(--tchelet-deep)}
+.lt-key.out::before{border:1.5px dashed var(--muted)}
+.lt-top{margin:0 auto 6px;text-align:center}
+.lt-top b{display:block;font-family:var(--f-he);font-size:24px;color:var(--gold-deep);direction:rtl}
+.lt-top figcaption{font-size:13px;color:var(--muted)}
+.lt-foot{margin-top:14px}
+.lt-foot b{font-size:18px;line-height:1.5}
+.lt-tiers{list-style:none;margin:0;padding:0;display:grid}
+.lt-tier{position:relative;padding:10px 0 4px;display:grid;gap:6px}
+/* соединительная линия между ярусами */
+.lt-tier::before{content:"";position:absolute;inset-inline-start:50%;top:-6px;height:14px;border-inline-start:2px solid color-mix(in srgb,var(--gold) 70%,transparent)}
+.lt-label{margin:0;text-align:center;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--gold-deep);font-weight:600}
+.lt-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;direction:rtl}
+.lt-cell{display:flex;flex-direction:column;gap:4px;align-items:stretch;direction:ltr}
+[dir=rtl] .lt-cell{direction:rtl}
+.lt-node{display:grid;justify-items:center;gap:1px;min-width:96px;max-width:260px;padding:7px 10px;border-radius:12px;font:inherit;text-align:center;color:var(--ink)}
+.lt-node .he{font-family:var(--f-he);font-size:18px;direction:rtl}
+.lt-node .lt-name{font-size:13px;font-weight:600;line-height:1.25}
+.lt-node small{font-size:11.5px;color:var(--muted);line-height:1.25}
+.lt-node.in{border:1px solid var(--lib);border-top:4px solid var(--lib);background:var(--lib-soft);cursor:pointer}
+.lt-node.in .he{color:var(--lib-deep)}
+.lt-node.in:hover,.lt-node.in:focus-visible{background:color-mix(in srgb,var(--lib) 22%,var(--surface))}
+.lt-node.in.done{background:color-mix(in srgb,var(--lib) 30%,var(--surface))}
+.lt-node.out{border:1.5px dashed color-mix(in srgb,var(--muted) 70%,transparent);background:var(--surface);color:var(--muted)}
+.lt-node.out .he{color:var(--muted)}
+.lt-parts{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:4px;direction:rtl}
+.lt-parts>span{display:grid;justify-items:center;padding:2px 6px;border-radius:8px;background:color-mix(in srgb,var(--surface) 70%,transparent);border:1px solid var(--line-soft,var(--line))}
+.lt-parts .he{font-size:14px}
+.lt-parts small{font-size:10.5px}
+.lt-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;direction:rtl}
+.lt-group{display:grid;gap:5px;align-content:start;padding:6px;border-radius:12px;background:color-mix(in srgb,var(--line) 25%,transparent);direction:ltr}
+[dir=rtl] .lt-group{direction:rtl}
+.lt-group>p{margin:0;text-align:center;font-size:12px;font-weight:600;color:var(--muted)}
+.lt-group .lt-node{max-width:none;min-width:0}
+@media (min-width:760px){.lt-groups{grid-template-columns:repeat(4,minmax(0,1fr))}.lt{padding:20px 22px}}
+.lt-note{margin:12px 0 0;font-size:13px;color:var(--muted);line-height:1.45}

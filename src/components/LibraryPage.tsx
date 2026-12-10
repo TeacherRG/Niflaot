@@ -46,6 +46,7 @@ import {
   type Library,
   type Question,
 } from '../core/library';
+import { LibraryTree } from './LibraryTree';
 import './libraryPage.css';
 
 type T = ReturnType<typeof useI18n>['t'];
@@ -241,6 +242,7 @@ function Home({ lib, store, kids, due, onRun, onCheck }: { lib: Library; store: 
           </Fragment>
         ))}
       </ol>
+      <LibraryTree lib={lib} store={store} card={(b) => <BookCard lib={lib} b={b} kids={kids} learned={bookLearned(store, b)} />} />
       <p className="lib-note">{t('lib.note')}</p>
     </>
   );
