@@ -1044,6 +1044,14 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
                   })}
                   {prayer === 'shacharit' && hallelToday && section.title === 'תפילת העמידה' && <SideGo side="hallel" half={hallelToday === 'half'} />}
                   {prayer === 'shacharit' && musafToday && section.title === 'אשרי ובא לציון' && <SideGo side="musaf" />}
+                  {prayer === 'shacharit' && musafToday && hallelToday && section.title === 'קדיש יתום' && (
+                    <TorahGo
+                      onGo={() => {
+                        const at = sections.findIndex((s, i) => !s.extra && (s.src ?? i) >= AFTER.hallel);
+                        if (at >= 0) document.getElementById(sectionId(at))?.scrollIntoView({ block: 'start' });
+                      }}
+                    />
+                  )}
                 </section>
               ))}
             </article>
@@ -1291,8 +1299,11 @@ const ALIYAH_T: Record<'ru' | 'en' | 'de', Record<string, string>> = {
 /** `#/reading/siddur` без молитвы — молитва по времени (`prayerNow`); адрес меняется без новой записи в истории */
 /** куда вернуться из Галеля: номер раздела Шахарита в файле молитвы — «Чтение Торы» (нет его сегодня — следующий) */
 const BACK_KEY = 'niflaot:siddur-back';
-/** раздел Шахарита, куда возвращаться: после Галеля — «Чтение Торы», после Мусафа — «Кавэ» (в Рош ходеш Песнь дня — после Галеля) */
+/** раздел Шахарита, куда возвращаться: после Галеля — «Чтение Торы», после Мусафа — «Кавэ» */
 const AFTER = { hallel: 9, musaf: 13 } as const;
+/** в Рош ходеш после Галеля — Песнь дня, «Борхи нафши» и Кадиш скорбящих, потом чтение Торы (порядок Хабада; владелец, 10.12.2026) */
+const SONG = 11;
+const backTo = (side: Side) => (side === 'hallel' && todaysConds('shacharit').has('rc') ? SONG : AFTER[side]);
 type Side = keyof typeof AFTER;
 const SIDE_T = {
   hallel: { go: 'siddur.hl.go', back: 'siddur.hl.back', done: 'siddur.hl.done', next: 'siddur.hl.next', ret: 'siddur.hl.return' },
@@ -1304,7 +1315,7 @@ function SideGo({ side, half }: { side: Side; half?: boolean }) {
   const { t } = useI18n();
   const go = () => {
     try {
-      sessionStorage.setItem(BACK_KEY, JSON.stringify({ s: AFTER[side], t: Date.now() }));
+      sessionStorage.setItem(BACK_KEY, JSON.stringify({ s: backTo(side), t: Date.now() }));
     } catch {
       /* нет хранилища */
     }
@@ -1333,7 +1344,7 @@ function SideGo({ side, half }: { side: Side; half?: boolean }) {
 function SideBack({ side, end }: { side: Side; end?: boolean }) {
   const { t } = useI18n();
   const back = () => {
-    let s: number = AFTER[side];
+    let s: number = backTo(side);
     try {
       const x = JSON.parse(sessionStorage.getItem(BACK_KEY) ?? 'null') as { s: number; t: number } | null;
       if (x && typeof x.s === 'number' && Date.now() - x.t < 6 * 3600_000) s = x.s;
@@ -1353,11 +1364,26 @@ function SideBack({ side, end }: { side: Side; end?: boolean }) {
   return (
     <aside className="sd-hallel no-print">
       <p>
-        <b>{t(SIDE_T[side].done)}</b> {t(SIDE_T[side].next)}
+        <b>{t(SIDE_T[side].done)}</b> {t(backTo(side) === SONG ? 'siddur.hl.nextSong' : SIDE_T[side].next)}
       </p>
       <a className="btn" href="#/reading/siddur/shacharit" onClick={back}>
         {t(SIDE_T[side].ret)}
       </a>
+    </aside>
+  );
+}
+
+/** Шахарит в Рош ходеш: после Песни дня, «Борхи нафши» и Кадиша скорбящих — назад, к чтению Торы */
+function TorahGo({ onGo }: { onGo: () => void }) {
+  const { t } = useI18n();
+  return (
+    <aside className="sd-hallel no-print">
+      <p>
+        <b>{t('siddur.tr.done')}</b> {t('siddur.tr.next')}
+      </p>
+      <button type="button" className="btn" onClick={onGo}>
+        {t('siddur.tr.go')}
+      </button>
     </aside>
   );
 }
