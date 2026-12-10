@@ -24,7 +24,7 @@
  */
 import { DurableObject } from 'cloudflare:workers';
 import { parseTanakhSlug, tanakhLang, tanakhNarration, type SpokenDay } from '../../src/core/tanakhNarration';
-import { dropouts, forVoice, healDropouts, MAX_DROPOUTS, narrowBand, takesOf } from '../../src/core/speech';
+import { declick, dropouts, forVoice, healDropouts, MAX_DROPOUTS, narrowBand, takesOf } from '../../src/core/speech';
 
 export interface TtsEnv {
   SITE_URL?: string;
@@ -161,6 +161,8 @@ export class Narrator extends DurableObject<TtsEnv> {
     this.sql.exec('CREATE TABLE IF NOT EXISTS checked (key TEXT PRIMARY KEY)');
     // recordings known not to be gemini-3.1-flash-tts-preview's (recorded after it was dropped, or checked by `narrowBand`)
     this.sql.exec('CREATE TABLE IF NOT EXISTS wide (key TEXT PRIMARY KEY)');
+    // recordings whose mouth clicks were taken out (`declick`): a file stored before 10.12.2026 is cleaned once and saved back
+    this.sql.exec('CREATE TABLE IF NOT EXISTS clean (key TEXT PRIMARY KEY)');
   }
 
   private load(key: string): Uint8Array | null {
@@ -178,7 +180,24 @@ export class Narrator extends DurableObject<TtsEnv> {
       for (let n = 0; n * CHUNK < file.length; n++) this.sql.exec('INSERT INTO audio (key, n, data) VALUES (?, ?, ?)', key, n, file.slice(n * CHUNK, (n + 1) * CHUNK));
       this.sql.exec('INSERT OR REPLACE INTO checked (key) VALUES (?)', key);
       this.sql.exec('INSERT OR REPLACE INTO wide (key) VALUES (?)', key);
+      this.sql.exec('INSERT OR REPLACE INTO clean (key) VALUES (?)', key);
     });
+  }
+
+  /**
+   * A file stored before the clicks were taken out (10.12.2026): cleaned once and saved back in its place — no new
+   * request to Gemini, so no daily limit is spent; the next listener gets the clean file from storage.
+   */
+  private cleaned(key: string, file: Uint8Array): Uint8Array {
+    if (this.sql.exec('SELECT 1 FROM clean WHERE key = ?', key).toArray().length) return file;
+    const [pcm, rate] = readWav(file);
+    const out = pack(declick(pcm, rate), rate);
+    this.ctx.storage.transactionSync(() => {
+      this.sql.exec('DELETE FROM audio WHERE key = ?', key);
+      for (let n = 0; n * CHUNK < out.length; n++) this.sql.exec('INSERT INTO audio (key, n, data) VALUES (?, ?, ?)', key, n, out.slice(n * CHUNK, (n + 1) * CHUNK));
+      this.sql.exec('INSERT OR REPLACE INTO clean (key) VALUES (?)', key);
+    });
+    return out;
   }
 
   /** a stored recording, or null; one saved by an old worker without the check is checked once and dropped if broken */
@@ -195,7 +214,7 @@ export class Narrator extends DurableObject<TtsEnv> {
       }
       this.sql.exec('INSERT OR REPLACE INTO wide (key) VALUES (?)', key);
     }
-    if (this.sql.exec('SELECT 1 FROM checked WHERE key = ?', key).toArray().length) return file;
+    if (this.sql.exec('SELECT 1 FROM checked WHERE key = ?', key).toArray().length) return this.cleaned(key, file);
     const holes = dropouts(...readWav(file));
     if (holes > MAX_DROPOUTS) {
       console.error('tts', key, 'stored file has', holes, 'dropouts — recorded again');
@@ -203,7 +222,7 @@ export class Narrator extends DurableObject<TtsEnv> {
       return null;
     }
     this.sql.exec('INSERT OR REPLACE INTO checked (key) VALUES (?)', key);
-    return file;
+    return this.cleaned(key, file);
   }
 
   async fetch(req: Request): Promise<Response> {
@@ -515,7 +534,16 @@ function wav(pieces: Pcm[]): Uint8Array {
     const s = healDropouts(pieces.length > 1 ? fade(trim(p.pcm), rate) : p.pcm, rate);
     return i ? [gap, s] : [s];
   });
-  const n = all.reduce((s, x) => s + x.length, 0) * 2;
+  const joined = new Int16Array(all.reduce((s, x) => s + x.length, 0));
+  let at = 0;
+  for (const x of all) joined.set(x, at), (at += x.length);
+  // the mouth clicks of Gemini's voice in the pauses (see declick) — taken out once, here
+  return pack(declick(joined, rate), rate);
+}
+
+/** 16-bit mono samples → a WAV file */
+function pack(samples: Int16Array, rate: number): Uint8Array {
+  const n = samples.length * 2;
   const out = new Uint8Array(44 + n);
   const v = new DataView(out.buffer);
   const str = (o: number, s: string) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
@@ -531,9 +559,7 @@ function wav(pieces: Pcm[]): Uint8Array {
   v.setUint16(34, 16, true);
   str(36, 'data');
   v.setUint32(40, n, true);
-  const pcm = new Int16Array(out.buffer, 44, n >> 1);
-  let o = 0;
-  for (const x of all) pcm.set(x, o), (o += x.length);
+  new Int16Array(out.buffer, 44, n >> 1).set(samples);
   return out;
 }
 

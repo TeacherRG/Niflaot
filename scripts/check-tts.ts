@@ -13,7 +13,7 @@ import { createServer } from 'node:http';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { dropouts, forVoice, healDropouts, narrowBand, partHash } from '../src/core/speech';
+import { declick, dropouts, forVoice, healDropouts, narrowBand, partHash } from '../src/core/speech';
 
 const MOCK = 8791, WORKER = 8788, ORIGIN = 'http://test.local';
 type Reply = 'wav' | 'pcm' | 'holes' | 'day' | 'minute' | '404' | 'nolang' | 'mute' | 'few';
@@ -137,6 +137,33 @@ function healCheck() {
     const once = healDropouts(tails, rate);
     ok(once.every((x, i) => x === tails[i]) && healDropouts(once, rate).every((x, i) => x === tails[i]), 'quiet tails of words are not touched (no silence carved into speech)');
     ok(dropouts(tails, rate) === 0, 'near-silence is not counted as a dropout (no second take for a clean recording)');
+  }
+  {
+    // Gemini's voice puts mouth clicks in the pauses: a tick of 1–5 ms over a quiet floor (10.12.2026: the owner heard them
+    // go in the cleaned file). Words: 150 ms of sound, then 50 ms of pause with a hiss of ±8; one pause in two has a tick.
+    const sp = new Int16Array(rate * 3);
+    let x = 7;
+    for (let i = 0; i < sp.length; i++) {
+      x = (x * 1103515245 + 12345) & 0x7fffffff;
+      const word = i % 9600 < 6000; // 250 ms of word, 150 ms of pause
+      sp[i] = word ? Math.round(9000 * Math.sin((2 * Math.PI * 180 * i) / rate) * (1 + 0.3 * Math.sin(i / 300))) : (x % 17) - 8;
+    }
+    const ticks: number[] = [];
+    for (let w = 0; w + 9600 <= sp.length; w += 9600 * 2) {
+      const at = w + 6000 + 1700;
+      ticks.push(at);
+      for (let k = 0; k < 48; k++) sp[at + k] = k % 2 ? -900 : 1000; // 2 ms
+    }
+    const peak = (y: Int16Array, a: number) => Math.max(...Array.from(y.subarray(a - 10, a + 60), Math.abs));
+    const out = declick(sp, rate);
+    ok(ticks.every((t) => peak(sp, t) >= 900 && peak(out, t) < 60), `mouth clicks in the pauses are taken out: ${ticks.map((t) => peak(out, t)).join(', ')}`);
+    let wordsSame = true;
+    for (let i = 0; i < sp.length; i++) if (i % 9600 < 6000 && out[i] !== sp[i]) wordsSame = false;
+    ok(wordsSame, 'the words themselves, their onsets and tails, are not touched by declick');
+    const plosive = new Int16Array(rate);
+    for (let i = 0; i < plosive.length; i++) plosive[i] = i < rate / 2 ? 0 : Math.round(9000 * Math.sin((2 * Math.PI * 180 * i) / rate));
+    for (let k = 0; k < 48; k++) plosive[rate / 2 - 48 + k] = k % 2 ? -3000 : 3000; // a burst right before a word: a consonant
+    ok(declick(plosive, rate).every((v, i) => v === plosive[i]), 'a burst that runs into a word (a consonant) is not touched');
   }
   {
     // gemini-3.1-flash-tts-preview's sound (band-limited) is told from the 3.8 models' (sibilants: sharp sample jumps)

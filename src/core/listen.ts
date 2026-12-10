@@ -34,8 +34,10 @@ export function loadNarration(lang: string, slug: string): Promise<Narration | n
  * 4 (07.12.2026): the first listener of a fresh part got it softened once less than everyone after (clicks); the browser
  * kept that file — now it takes the one from storage.
  * 5 (09.12.2026): every part is recorded anew — our softening had carved silence into the words (assistant/src/tts.ts, VERSION 9).
+ * 6 (10.12.2026): the mouth clicks of Gemini's voice in the pauses are taken out (`declick`, src/core/speech.ts); a stored part is
+ *   cleaned by the worker once, without a new recording — the browser must not keep the old file.
  */
-const SOUND = 5;
+const SOUND = 6;
 export const partUrl = (lang: string, slug: string, h: string) => `${ASSISTANT_URL.replace(/\/$/, '')}/tts/${lang}/${slug}/${h}.wav?c=${SOUND}`;
 
 /** why a part did not come: `quota` — Gemini's daily limit (at = when it resets), `busy` — a minute's wait was not enough */
