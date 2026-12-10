@@ -5529,3 +5529,8 @@ html:has(.wd-keys) .admin-fab{display:none}
 .ml-card-go{align-self:flex-start;margin-top:auto;padding:6px 14px;border-radius:999px;background:var(--night,#141A33);color:#fff;font-weight:600;font-size:14px;white-space:nowrap}
 .ml-card.done .ml-card-go{background:var(--ok-deep,#1d5c39)}
 .ml-card:hover .ml-card-go{filter:brightness(1.15)}
+/* «Тающий стих»: стих уже в коллекции — состояние отдельно, кнопка игры отдельно */
+.ml-pr-state{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.ml-pr-status{margin:0;font-weight:600;color:var(--tchelet-deep,#1f4e8c)}
+.ml-pr-status.done{color:var(--ok-deep,#1d5c39)}
+.ml-pr-play{font-size:18px;padding:12px 26px}

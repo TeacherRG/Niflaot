@@ -43,8 +43,8 @@ const LANGS: Lang[] = ['ru', 'en', 'de'];
 const lib: Library = JEWISH;
 
 // ── данные ──
-// 40 книг на пяти полках и раздел «Библиотека Хабада» — 35 трудов на пяти полках (6–8 на полке)
-if (lib.books.length !== 75) fail(`books: ${lib.books.length}, not 75`);
+// 50 книг на пяти полках (8–12 на полке) и раздел «Библиотека Хабада» — 35 трудов на пяти полках (6–8 на полке)
+if (lib.books.length !== 85) fail(`books: ${lib.books.length}, not 85`);
 if (lib.shelves.length !== 10) fail(`shelves: ${lib.shelves.length}`);
 if (lib.shelves.findIndex((s) => s.section) !== 5) fail('the Chabad section starts on shelf 6');
 const ids = new Set<string>();
@@ -80,7 +80,7 @@ for (const b of lib.books) {
 }
 for (let s = 0; s < lib.shelves.length; s++) {
   const n = shelfBooks(lib, s).length;
-  if (s < 5 ? n !== 8 : n < 6 || n > 8) fail(`shelf ${s}: ${n} books`);
+  if (s < 5 ? n < 8 || n > 12 : n < 6 || n > 8) fail(`shelf ${s}: ${n} books`);
   if (s >= 5 && shelfBooks(lib, s).some((b) => !b.id.startsWith('c-'))) fail(`shelf ${s}: a Chabad shelf with a book of the general library`);
   if (shelfBooks(lib, s, true).length !== 4) fail(`shelf ${s}: ${shelfBooks(lib, s, true).length} children's books, not 4`);
 }
@@ -195,11 +195,11 @@ st = finishExam(st, lib, 0, false, Math.round(EXAM_PASS * 100) - 1, 300);
 if (shelfOpen(st, lib, 1, false)) fail('shelf 2 open after a failed exam');
 st = finishExam(st, lib, 0, false, 90, 301);
 if (!shelfOpen(st, lib, 1, false)) fail('shelf 2 closed after a passed exam');
-if (progressOf(lib, st, false).learned !== 8) fail(`a passed exam — 8 books learned: ${progressOf(lib, st, false).learned}`);
+if (progressOf(lib, st, false).learned !== 12) fail(`a passed exam — 12 books learned: ${progressOf(lib, st, false).learned}`);
 if (progressOf(lib, st, true).passed !== 0) fail('the children have their own exams');
 for (let s = 1; s < lib.shelves.length; s++) st = finishExam(st, lib, s, false, 85, 302 + s);
 const p = progressOf(lib, st, false);
-if (!p.finished || p.learned !== 75 || p.doneDay !== 302 + lib.shelves.length - 1) fail(`the course finished: ${JSON.stringify(p)}`);
+if (!p.finished || p.learned !== 85 || p.doneDay !== 302 + lib.shelves.length - 1) fail(`the course finished: ${JSON.stringify(p)}`);
 // слияние: всё отвеченное из обеих, лучший экзамен, первая сдача — раньше
 const a = finishExam(emptyStore(), lib, 2, false, 70, 10);
 const b = finishExam(finishExam(emptyStore(), lib, 2, false, 95, 20), lib, 3, false, 82, 30);
