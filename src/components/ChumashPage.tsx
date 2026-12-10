@@ -15,6 +15,8 @@ import { BOOK_NAME, inIsraelNow, loadBook, span } from '../core/torahReading';
 import { dayOfWeek, loadComm, loadTorahWords, type TorahWords, PARSHA_COUNT, parshaIndex, parshaInfo, parshaName, parshaSlug, rashiTr, weekParshiot, type Aliyah, type CommBook } from '../core/chumash';
 import type { TorahBook } from '../core/torahReading';
 import { WordPop } from './WordPop';
+import { ListenBar } from './ListenBar';
+import { aliyahItems, chumashSlug, hebrewGroups, verseKey } from '../core/readingNarration';
 
 /** воскресенье для названий дней недели */
 const SUNDAY = '2026-11-01';
@@ -308,6 +310,20 @@ export function ChumashPage({ parsha, day }: { parsha?: string; day?: string }) 
           <p className="tk-hint no-print">{t(matchMedia('(hover: hover) and (pointer: fine)').matches ? 'wp.hint' : 'wp.hintTouch')}</p>
         )}
         {view.tr !== 'tr' && <WordPop torah />}
+        {/* «Слушать»: the Hebrew of the day's aliyah read aloud, the Names as in learning (src/core/readingNarration.ts; owner, 10.12.2026) */}
+        {text && text.length > 0 && (
+          <div className="rd-listen no-print">
+            <ListenBar
+              key={`${key}-${n}`}
+              slug={chumashSlug(text[0].a.k)}
+              lang="he"
+              title={title}
+              passage
+              follow
+              load={() => hebrewGroups(text.map(({ p, a, verses }) => ({ label: `${parshaInfo(p).he} · ${DAY_HE[a.n - 1]}`, items: aliyahItems(a.k, verses) })))}
+            />
+          </div>
+        )}
         {failed ? (
           <p className="rd-note">{t('reading.failed')}</p>
         ) : !text ? (
@@ -357,6 +373,7 @@ export function ChumashPage({ parsha, day }: { parsha?: string; day?: string }) 
                         <span className="rd-vn" aria-hidden="true">
                           {trOn ? (vn === 1 || vi === 0 ? `${c}:${vn}` : vn) : hebrewNumber(vn).replace(/[׳״]/g, '')}
                         </span>{' '}
+                        <span data-read={verseKey(a.k, r)} lang={trOn ? undefined : 'he'}>
                         {toks.map((x, i) => {
                           const he = view.taamim ? x.s : stripTaamim(x.s);
                           if (!trOn) return <Fragment key={i}>{heWords(he)} </Fragment>;
@@ -379,6 +396,7 @@ export function ChumashPage({ parsha, day }: { parsha?: string; day?: string }) 
                             </Fragment>
                           );
                         })}
+                        </span>
                       </p>
                       {comm.rashi && cm[a.k]?.rashi?.[r] && (
                         <CommBox

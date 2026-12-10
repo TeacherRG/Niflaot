@@ -62,6 +62,9 @@ import { civilDate, hebrewNumber } from '../src/core/hebrewDate';
 import { CHAPTERS, dailyPortion, stripTaamim, weekdayPortion } from '../src/core/reading';
 import { HEMSHECH, allPassages, passageDate } from '../src/core/hemshech';
 import { hemshechNarration, hemshechSlug } from '../src/core/hemshechNarration';
+import { aliyahItems, chumashSlug, hebrewGroups, textHebrew, textSlug, textTranslation } from '../src/core/readingNarration';
+import { READING_TEXTS } from '../src/core/readingTexts';
+import { PARSHA_COUNT, parshaInfo } from '../src/core/chumash';
 import { BOOKS as RAMBAM_BOOKS, chapterOn } from '../src/core/rambam';
 import { tanyaKeys } from '../src/core/tanya';
 import { HDate } from '@hebcal/core';
@@ -1807,6 +1810,44 @@ for (const lang of ['ru', 'en', 'de'] as const) {
   for (const { p } of allPassages()) {
     const n = await hemshechNarration(p.title[lang], p[lang], lang);
     writeFileSync(`${DIST}/tts/${lang}/${hemshechSlug(p.id)}.json`, JSON.stringify(n));
+    narrated++;
+  }
+}
+
+/* ───── «Слушать» «Святого чтения» без записи чтеца: «Основы веры», «Письмо Рамбана», Хумаш (src/core/readingNarration.ts) ───── */
+mkdirSync(`${DIST}/tts/he`, { recursive: true });
+for (const x of READING_TEXTS) {
+  const data = JSON.parse(readFileSync(`public/reading/${x.file}.json`, 'utf8')) as { verses: string[]; translations?: Record<string, string[]> };
+  writeFileSync(`${DIST}/tts/he/${textSlug(x.id)}.json`, JSON.stringify(await textHebrew(x.id, data.verses)));
+  narrated++;
+  for (const lang of ['ru', 'en', 'de'] as const) {
+    const n = await textTranslation(x.id, data.translations?.[lang], lang);
+    if (!n) continue;
+    mkdirSync(`${DIST}/tts/${lang}`, { recursive: true });
+    writeFileSync(`${DIST}/tts/${lang}/${textSlug(x.id)}.json`, JSON.stringify(n));
+    narrated++;
+  }
+}
+{
+  // every aliyah of every parsha, a file per book: the page of a day (or of a double week, or of the whole parsha) finds its parts there
+  const groups = new Map<string, { label: string; items: ReturnType<typeof aliyahItems> }[]>();
+  const books = new Map<string, Record<string, string>>();
+  for (let i = 0; i < PARSHA_COUNT; i++)
+    for (const a of parshaInfo(i).aliyot) {
+      if (!books.has(a.k)) books.set(a.k, JSON.parse(readFileSync(`public/reading/torah/text/${a.k}.json`, 'utf8')));
+      const book = books.get(a.k)!;
+      const keys = Object.keys(book);
+      const verses = keys.slice(keys.indexOf(a.b), keys.indexOf(a.e) + 1).map((r) => [r, book[r]] as [string, string]);
+      if (!groups.has(a.k)) groups.set(a.k, []);
+      groups.get(a.k)!.push({ label: `${parshaInfo(i).he} ${a.n}`, items: aliyahItems(a.k, verses) });
+    }
+  mkdirSync(`${DIST}/tts/he`, { recursive: true });
+  for (const [k, g] of groups) {
+    const n = await hebrewGroups(g);
+    // the same part may stand in two aliyot of different years' readings — once is enough
+    const seen = new Set<string>();
+    n.parts = n.parts.filter((p) => !seen.has(p.h) && seen.add(p.h));
+    writeFileSync(`${DIST}/tts/he/${chumashSlug(k)}.json`, JSON.stringify({ v: n.v, lang: 'he', parts: n.parts.map(({ h, text }) => ({ h, text })) }));
     narrated++;
   }
 }

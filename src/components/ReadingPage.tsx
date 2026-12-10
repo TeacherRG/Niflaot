@@ -20,6 +20,8 @@ import { translitToken } from '../core/tehillimTranslit';
 import { shareFiles, type ShareBlock, type ShareDoc } from '../core/readingShare';
 import { routeLink } from '../core/site';
 import { readingText } from '../core/readingTexts';
+import { ListenBar } from './ListenBar';
+import { textHebrew, textKey, textSlug, textTranslation } from '../core/readingNarration';
 import {
   CHAPTERS,
   chapterAudioTracks,
@@ -136,6 +138,21 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
   const [sections, setSections] = useState<TextSection[] | null>(null);
   const [displayHebrewTitle, setDisplayHebrewTitle] = useState('אִגֶּרֶת הָרַמְבָּ״ן');
   const [source, setSource] = useState<{ title: string; url: string } | null>(null);
+  // «Слушать» a text with no reader's recording (owner, 10.12.2026): its Hebrew, and the translation where the text has a full one
+  const [letterData, setLetterData] = useState<{ verses: string[]; translations?: Record<string, string[]> } | null>(null);
+  const [listenLang, setListenLangState] = useState<'tr' | 'he'>(() => {
+    try {
+      return localStorage.getItem('niflaot:listen-lang') === 'tr' ? 'tr' : 'he';
+    } catch {
+      return 'he';
+    }
+  });
+  const setListenLang = (l: 'tr' | 'he') => {
+    setListenLangState(l);
+    try {
+      localStorage.setItem('niflaot:listen-lang', l);
+    } catch {}
+  };
   const [failed, setFailed] = useState(false);
   const [view, setView] = useState<View>(loadView);
   useReadingLook(view);
@@ -478,12 +495,14 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
     setSource(null);
     setIdx(null);
     setSections(null);
+    setLetterData(null);
     setActive(-1);
     let live = true;
     if (rambanLetter) {
       fetch(`/reading/${letter!.file}.json`).then((r) => { if (!r.ok) throw new Error('missing'); return r.json(); }).then((data) => {
         if (!live) return;
         setSource({ title: data.sourceTitle, url: data.source });
+        setLetterData({ verses: data.verses, translations: data.translations });
         setDisplayHebrewTitle(data.titleHe ?? 'אִגֶּרֶת הָרַמְבָּ״ן');
         setSections([{ chapter: data.chapter ?? 1, firstVerse: data.first ?? 1, verses: data.verses, gloss: data.gloss }]);
       }).catch(() => live && setFailed(true));
@@ -919,6 +938,33 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
           </div>
         )}
 
+        {rambanLetter && letterData && !failed && (() => {
+          const hasTr = !!letterData.translations?.[locale]?.length;
+          const lang = hasTr && listenLang === 'tr' ? locale : 'he';
+          return (
+            <div className="rd-listen no-print">
+              {hasTr && (
+                <div className="listen-lang" role="group" aria-label={t('listen.langLabel')}>
+                  {(['he', 'tr'] as const).map((l) => (
+                    <button key={l} type="button" className={listenLang === l ? 'on' : ''} aria-pressed={listenLang === l} onClick={() => setListenLang(l)}>
+                      {l === 'he' ? <span lang="he">עברית</span> : t('listen.langTr')}
+                    </button>
+                  ))}
+                </div>
+              )}
+              <ListenBar
+                key={`${letter!.id}-${lang}`}
+                slug={textSlug(letter!.id)}
+                lang={lang}
+                title={letterTitle}
+                btn="listen.btnText"
+                follow
+                load={() => (lang === 'he' ? textHebrew(letterTitle, letterData.verses) : textTranslation(letter!.id, letterData.translations?.[lang], lang))}
+              />
+            </div>
+          );
+        })()}
+
         {failed ? (
           <p className="rd-note">{t(rambanLetter ? 'reading.failedText' : 'reading.failed')}</p>
         ) : mine && !myPsalms.length ? (
@@ -984,8 +1030,12 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
                     );
                     return (
                       <Fragment key={globalVerse}>
-                      <p className={rambanLetter ? 'rd-v rd-letter' : 'rd-v'}>
-                        <span className="rd-vn" aria-hidden="true">
+                      <p
+                        className={rambanLetter ? 'rd-v rd-letter' : 'rd-v'}
+                        data-read={rambanLetter ? textKey(globalVerse) : undefined}
+                        lang={rambanLetter && !trOn && !glOn ? 'he' : undefined}
+                      >
+                        <span className="rd-vn no-speak" aria-hidden="true">
                           {trOn || glOn ? verseNo : hebrewNumber(verseNo).replace(/[׳״]/g, '')}
                         </span>{' '}
                         {marks.filter((m) => !m.item.r).map(beacon)}

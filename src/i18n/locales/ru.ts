@@ -1107,6 +1107,7 @@ const ru = {
   'read.chapter': 'Глава {n} из {total}',
   'listen.btn': 'Слушать урок',
   'listen.btnPassage': 'Слушать отрывок',
+  'listen.btnText': 'Слушать текст',
   'listen.langLabel': "Что читать вслух",
   'listen.langTr': "Перевод",
   'listen.play': 'Слушать',

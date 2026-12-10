@@ -1097,6 +1097,7 @@ const en: Messages = {
   'read.chapter': 'Chapter {n} of {total}',
   'listen.btn': 'Listen to the lesson',
   'listen.btnPassage': 'Listen to the passage',
+  'listen.btnText': 'Listen to the text',
   'listen.langLabel': "What to read aloud",
   'listen.langTr': "Translation",
   'listen.play': 'Play',
