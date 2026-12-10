@@ -36,7 +36,7 @@ const FOUR: TreePart[] = [
   { he: 'חֹשֶׁן מִשְׁפָּט', t: { ru: 'Хошен мишпат', en: 'Choshen Mishpat', de: 'Choschen Mischpat' } },
 ];
 
-const SHACH: TreeNode = { he: 'שִׂפְתֵי כֹהֵן', t: { ru: 'Сифтей коэн (Шах)', en: 'Siftei Kohen (Shach)', de: 'Siftej Kohen (Schach)' } };
+const SHACH: TreeNode = { id: 'shach', he: 'שִׂפְתֵי כֹהֵן', t: { ru: 'Сифтей коэн (Шах)', en: 'Siftei Kohen (Shach)', de: 'Siftej Kohen (Schach)' } };
 
 export const TREE_TOP = {
   he: 'תּוֹרָה צִוָּה לָנוּ מֹשֶׁה',
@@ -89,11 +89,11 @@ export const TREE: TreeTier[] = [
     l: { ru: 'Мидраши мудрецов и Зоґар', en: 'The Midrashim of the Sages and the Zohar', de: 'Die Midraschim der Weisen und der Sohar' },
     nodes: [
       { id: 'mechilta', he: 'מְכִילְתָּא', t: { ru: 'Мехильта', en: 'Mechilta', de: 'Mechilta' }, sub: { ru: 'на Шмот', en: 'on Shemot', de: 'zu Schemot' } },
-      { he: 'סִפְרָא', t: { ru: 'Сифра', en: 'Sifra', de: 'Sifra' }, sub: { ru: 'на Ваикра', en: 'on Vayikra', de: 'zu Wajikra' } },
-      { he: 'סִפְרֵי', t: { ru: 'Сифрей', en: 'Sifrei', de: 'Sifrej' }, sub: { ru: 'на Бемидбар и Дварим', en: 'on Bamidbar and Devarim', de: 'zu Bamidbar und Dewarim' } },
+      { id: 'sifra', he: 'סִפְרָא', t: { ru: 'Сифра', en: 'Sifra', de: 'Sifra' }, sub: { ru: 'на Ваикра', en: 'on Vayikra', de: 'zu Wajikra' } },
+      { id: 'sifrei', he: 'סִפְרֵי', t: { ru: 'Сифрей', en: 'Sifrei', de: 'Sifrej' }, sub: { ru: 'на Бемидбар и Дварим', en: 'on Bamidbar and Devarim', de: 'zu Bamidbar und Dewarim' } },
       { id: 'zohar', he: 'זֹהַר', t: { ru: 'Зоґар', en: 'The Zohar', de: 'Der Sohar' } },
       { id: 'midrash-rabbah', he: 'מִדְרָשׁ רַבָּה', t: { ru: 'Мидраш Раба', en: 'Midrash Rabbah', de: 'Midrasch Rabba' } },
-      { he: 'מִדְרָשׁ תַּנְחוּמָא', t: { ru: 'Мидраш Танхума', en: 'Midrash Tanchuma', de: 'Midrasch Tanchuma' } },
+      { id: 'tanchuma', he: 'מִדְרָשׁ תַּנְחוּמָא', t: { ru: 'Мидраш Танхума', en: 'Midrash Tanchuma', de: 'Midrasch Tanchuma' } },
       { he: 'יַלְקוּט שִׁמְעוֹנִי', t: { ru: 'Ялкут Шимони', en: 'Yalkut Shimoni', de: 'Jalkut Schimoni' } },
     ],
   },
@@ -119,7 +119,7 @@ export const TREE: TreeTier[] = [
     l: { ru: 'Учение таннаев вне Мишны', en: 'Teachings of the Tannaim outside the Mishnah', de: 'Lehren der Tannaim außerhalb der Mischna' },
     nodes: [
       { he: 'בָּרַיְתָא', t: { ru: 'Барайта', en: 'Baraita', de: 'Baraita' } },
-      { he: 'תּוֹסֶפְתָּא', t: { ru: 'Тосефта', en: 'Tosefta', de: 'Tossefta' } },
+      { id: 'tosefta', he: 'תּוֹסֶפְתָּא', t: { ru: 'Тосефта', en: 'Tosefta', de: 'Tossefta' } },
     ],
   },
   {
@@ -147,15 +147,16 @@ export const TREE: TreeTier[] = [
   {
     l: { ru: 'Ришоним — своды закона', en: 'The Rishonim — the codes', de: 'Die Rischonim — die Kodizes' },
     nodes: [
-      { he: 'אַלְפַּ״ס', t: { ru: 'Риф', en: 'The Rif', de: 'Der Rif' }, sub: { ru: 'рабейну Ицхак Альфаси', en: 'Rabbeinu Yitzchak Alfasi', de: 'Rabbejnu Jizchak Alfassi' } },
+      { id: 'rif', he: 'אַלְפַּ״ס', t: { ru: 'Риф', en: 'The Rif', de: 'Der Rif' }, sub: { ru: 'рабейну Ицхак Альфаси', en: 'Rabbeinu Yitzchak Alfasi', de: 'Rabbejnu Jizchak Alfassi' } },
       { id: 'mishneh-torah', he: 'רַמְבַּ״ם', t: { ru: 'Рамбам — Мишне Тора', en: 'Rambam — Mishneh Torah', de: 'Rambam — Mischne Tora' }, sub: { ru: 'рабейну Моше бен Маймон', en: 'Rabbeinu Moshe ben Maimon', de: 'Rabbejnu Mosche ben Maimon' } },
-      { he: 'רֹא״שׁ', t: { ru: 'Рош', en: 'The Rosh', de: 'Der Rosch' }, sub: { ru: 'рабейну Ашер', en: 'Rabbeinu Asher', de: 'Rabbejnu Ascher' } },
+      { id: 'rosh', he: 'רֹא״שׁ', t: { ru: 'Рош', en: 'The Rosh', de: 'Der Rosch' }, sub: { ru: 'рабейну Ашер', en: 'Rabbeinu Asher', de: 'Rabbejnu Ascher' } },
     ],
   },
   {
     l: { ru: 'Тур — «четыре ряда»', en: 'The Tur — “four rows”', de: 'Der Tur — „vier Reihen“' },
     nodes: [
       {
+        id: 'tur',
         he: 'טוּרִים',
         t: { ru: 'Арбаа турим', en: "Arba'ah Turim", de: 'Arbaa Turim' },
         sub: { ru: 'рабейну Яаков бен Ашер', en: 'Rabbeinu Yaakov ben Asher', de: 'Rabbejnu Jaakow ben Ascher' },
@@ -183,13 +184,13 @@ export const TREE: TreeTier[] = [
       {
         t: FOUR[0].t,
         nodes: [
-          { he: 'מָגֵן אַבְרָהָם', t: { ru: 'Маген Авраґам', en: 'Magen Avraham', de: 'Magen Awraham' } },
-          { he: 'מָגֵן דָּוִד', t: { ru: 'Маген Давид (Таз)', en: 'Magen David (Taz)', de: 'Magen David (Tas)' } },
+          { id: 'magen-avraham', he: 'מָגֵן אַבְרָהָם', t: { ru: 'Маген Авраґам', en: 'Magen Avraham', de: 'Magen Awraham' } },
+          { id: 'taz', he: 'מָגֵן דָּוִד', t: { ru: 'Маген Давид (Таз)', en: 'Magen David (Taz)', de: 'Magen David (Tas)' } },
         ],
       },
       {
         t: FOUR[1].t,
-        nodes: [{ he: 'טוּרֵי זָהָב', t: { ru: 'Турей заґав (Таз)', en: 'Turei Zahav (Taz)', de: 'Turej Sahaw (Tas)' } }, SHACH],
+        nodes: [{ id: 'taz', he: 'טוּרֵי זָהָב', t: { ru: 'Турей заґав (Таз)', en: 'Turei Zahav (Taz)', de: 'Turej Sahaw (Tas)' } }, SHACH],
       },
       {
         t: FOUR[2].t,
