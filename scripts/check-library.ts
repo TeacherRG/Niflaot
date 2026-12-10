@@ -6,6 +6,7 @@
  * экзамен, повторение и слияние прогресса.
  */
 import { JEWISH } from '../src/library/jewish';
+import { TREE, TREE_FOOT, TREE_TOP, treeNodes } from '../src/library/tree';
 import { styleErrors } from './style-rules';
 import {
   EXAM_PASS,
@@ -206,6 +207,15 @@ const m = mergeLibrary(a, b);
 if (JSON.stringify(m.x['jewish:2']) !== JSON.stringify([95, 20]) || !m.x['jewish:3']) fail(`merge exams: ${JSON.stringify(m.x)}`);
 const m2 = mergeLibrary({ ...emptyStore(), r: { 'tanya:a': [3, 50] } }, { ...emptyStore(), r: { 'tanya:a': [1, 40] }, b: { tanya: 4 } });
 if (JSON.stringify(m2.r['tanya:a']) !== JSON.stringify([1, 40]) || m2.b.tanya !== 4) fail(`merge review: ${JSON.stringify(m2)}`);
+
+// «Цепь передачи Торы»: каждый id — книга курса, у каждого узла — иврит и названия на ru/en/de
+for (const n of treeNodes()) {
+  if (n.id && !lib.books.some((b) => b.id === n.id)) fail(`tree: no book ${n.id}`);
+  for (const l of ['ru', 'en', 'de'] as const) if (!n.t[l] || (n.sub && !n.sub[l])) fail(`tree: ${n.he} ${l}`);
+  if (!/[\u05D0-\u05EA]/.test(n.he)) fail(`tree: ${n.he} not Hebrew`);
+}
+for (const f of [TREE_TOP, ...TREE_FOOT]) for (const l of ['ru', 'en', 'de'] as const) if (!f.t[l] || !f.ref[l]) fail(`tree: quote ${l}`);
+if (TREE.length < 10) fail('tree: tiers');
 
 if (errors.length) {
   console.error(`✗ library: ${errors.length} problems\n  ${[...new Set(errors)].slice(0, 40).join('\n  ')}`);

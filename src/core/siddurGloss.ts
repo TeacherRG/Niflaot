@@ -41,6 +41,7 @@ export const GLOSS: Record<GlossLang, Partial<Record<Prayer, GlossFile[]>>> = {
     chanukah: [{ url: '/reading/siddur/chanukah-de.json' }],
     bedtime: [{ url: '/reading/siddur/bedtime-de.json' }],
     'tefilat-haderech': [{ url: '/reading/siddur/tefilat-haderech-de.json' }],
+    geula: [{ url: '/reading/siddur/geula-de.json' }],
   },
   uk: {
     // Шахарит — от «Модэ ани» до благословений Шма (владелец, 30.11.2026), потом — весь
@@ -67,6 +68,7 @@ export const GLOSS: Record<GlossLang, Partial<Record<Prayer, GlossFile[]>>> = {
     chanukah: [{ url: '/reading/siddur/chanukah-uk.json' }],
     bedtime: [{ url: '/reading/siddur/bedtime-uk.json' }],
     'tefilat-haderech': [{ url: '/reading/siddur/tefilat-haderech-uk.json' }],
+    geula: [{ url: '/reading/siddur/geula-uk.json' }],
   },
 };
 
