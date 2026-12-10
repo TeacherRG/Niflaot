@@ -103,7 +103,8 @@ export function loadForms(len = LENGTH): Promise<Set<string>> {
 export interface WordDayStore {
   d: Record<string, number>;
   /** today's game: tries and the hints taken (1 — the meaning, 2 — and the first letter) */
-  cur?: { d: string; g: string[]; h?: number };
+  /** `ms` — time spent on today's word (the friendly clock, GameKit.tsx) */
+  cur?: { d: string; g: string[]; h?: number; ms?: number };
 }
 export function loadWordDay(): WordDayStore {
   try {
