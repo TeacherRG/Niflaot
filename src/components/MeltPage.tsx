@@ -448,14 +448,15 @@ function BookBox({ book, store, setStore }: { book: 'pr' | 'ps'; store: MeltStor
                 {t('ml.addedGo')} →
               </a>
             </div>
-          ) : done ? (
-            <a className="btn ml-pr-done" href={href(unit)}>
-              ✓ {t('ml.prDone')} — {t('ml.prRepeat')}
-            </a>
-          ) : mine.includes(unit) ? (
-            <a className="btn" href={href(unit)}>
-              ✓ {t('ml.prIn')} — {t('ml.prLearn')}
-            </a>
+          ) : done || mine.includes(unit) ? (
+            <div className="ml-pr-state">
+              <p className={'ml-pr-status' + (done ? ' done' : '')}>
+                ✓ {t(done ? 'ml.prDoneS' : 'ml.prInS')}
+              </p>
+              <a className="btn primary ml-pr-play" href={href(unit)}>
+                ▶ {t(done ? 'ml.prPlayAgain' : 'ml.prPlay')}
+              </a>
+            </div>
           ) : (
             <button
               type="button"
