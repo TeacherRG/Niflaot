@@ -5,7 +5,7 @@ import { forVoice } from '../../src/core/speech';
 const W = process.env.ASSISTANT_URL!.replace(/\/$/, '');
 mkdirSync('probe', { recursive: true });
 let raw = '';
-for (const date of ['2026-12-10', '2026-12-09']) {
+for (const date of ['2026-12-10']) {
   const day = (await (await fetch(`https://niflaot.app/tanakh/${date}.json`)).json()) as SpokenDay;
   for (const section of ['neviim', 'ketuvim'] as const)
     for (const lang of ['ru', 'he'] as const) {
@@ -21,7 +21,7 @@ for (const date of ['2026-12-10', '2026-12-09']) {
     }
 }
 // two raw takes straight from Gemini, as the gate asks them
-for (let t = 1; t <= 2 && raw; t++) {
+for (let t = 1; t <= 1 && raw; t++) {
   const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY! },

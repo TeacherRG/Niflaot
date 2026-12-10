@@ -3,6 +3,8 @@ on:
   push:
     branches: [ccr-3253ee8d-3l964e]
     paths: [scripts/tmp/**, .github/workflows/tmp-tts-probe.yml]
+permissions:
+  contents: write
 jobs:
   probe:
     runs-on: ubuntu-latest
@@ -15,6 +17,10 @@ jobs:
         env:
           ASSISTANT_URL: ${{ vars.ASSISTANT_URL }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - run: |
+          mkdir -p scripts/tmp/probe && cp probe/stored-2026-12-10-neviim-ru-1.wav probe/stored-2026-12-10-ketuvim-ru-1.wav scripts/tmp/probe/ && for f in probe/raw-*.bin; do cp $f scripts/tmp/probe/$(basename $f .bin).wav; done
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add scripts/tmp/probe && git commit -qm 'tmp: probe files [skip ci]' && git push origin HEAD:ccr-3253ee8d-3l964e
       - run: pip install numpy && python3 scripts/tmp/clicks.py 'probe/*'
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with: { name: probe, path: probe/ }
