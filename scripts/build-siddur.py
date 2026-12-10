@@ -109,6 +109,13 @@ CHANUKAH = [(('Chanukah',), 'הדלקת נרות חנוכה', 0, 5)]
 # хаци кадиш, Амида Мусафа, полный кадиш. Амида — как в Шахарите (пометки, вставки по календарю, Кдуша и Модим де-рабанан — свёрнуты).
 # 17 «בימי מתתיהו» — в выгрузке без указания (оно у строки 16) → ⟦chanukah⟧; «ולכפרת פשע» в високосный год — в выгрузке нет, вставляет
 # `MUSAF_LEAP` (сидур Хабада: «בשנת העיבור עד ר״ח ניסן»; раввином не проверено).
+# Тфилин Рабейну Там (владелец, 10.12.2026: «по обычаю Хабада перед Мусафом Рош ходеш надевают тфилин Рабейну Там… обычно — после
+# Алейну»): выгрузка `Shacharit/Rabbenu Tam`, строки 0–6. 0 — указание (без благословения, Шма; «יש נוהגין» — ещё «Кадеш» и «Ве-ґая
+# ки йевиаха») → пометки ⟦rt-how⟧ и ⟦rt-kadesh⟧; 6 — обе главы (Шмот 13:1–16) одной строкой — делится на две у «וְהָיָה כִּי־יְבִאֲךָ».
+RABBEINU_TAM = [(('Shacharit', 'Rabbenu Tam'), t, a, b) for t, a, b in [
+    ('קריאת שמע', 0, 6),
+    ('קדש והיה כי יביאך', 6, 7),
+]]
 MUSAF_AMIDAH = 'תפילת מוסף'
 MUSAF = [(('Rosh Chodesh',), t, a, b) for t, a, b in [
     ('חצי קדיש', 0, 2),
@@ -207,6 +214,7 @@ TITLES = {
     'לא לנו': ('Теґилим 115–117', 'Tehillim 115–117', 'Tehillim 115–117'),
     'תהלים קיח': ('Теґилим 118 · «Ґоду»', 'Tehillim 118 · Hodu', 'Tehillim 118 · Hodu'),
     'יהללוך': ('«Йеґалелуха» — благословение в конце', 'Yehalelucha — the closing blessing', 'Jehalelucha — der Schlusssegen'),
+    'קדש והיה כי יביאך': ('«Кадеш» и «Ве-ґая ки йевиаха» — по обычаю', 'Kadesh and Vehaya ki yeviacha — by custom', 'Kadesch und Wehaja ki jewiacha — nach Brauch'),
     'ואברהם זקן': ('«Ве-Авраґам закен» — в Рош ходеш', 'Ve-Avraham zaken — on Rosh Chodesh', 'We-Awraham saken — an Rosch Chodesch'),
     'הוצאת ספר תורה': ('Вынос свитка Торы', 'Taking out the Torah', 'Aushebung der Tora'),
     'ברכות התורה': ('Благословения до и после чтения', 'Blessings before and after the reading', 'Segen vor und nach der Lesung'),
@@ -215,7 +223,7 @@ TITLES = {
     'תפילת מוסף': ('Амида Мусафа · Рош ходеш', 'Musaf Amidah · Rosh Chodesh', 'Musaf-Amida · Rosch Chodesch'),
     'בריך רחמנא': ('Брих рахамана · коротко после хлеба', 'Brich Rachamana · short blessing after bread', 'Brich Rachamana · kurz nach dem Brot'),
 }
-PRAYERS = {'shacharit': SHACHARIT, 'hallel': HALLEL, 'musaf': MUSAF, 'chanukah': CHANUKAH, 'mincha': MINCHA, 'maariv': MAARIV, 'bedtime': BEDTIME, 'birkat-hamazon': BIRKAT}
+PRAYERS = {'shacharit': SHACHARIT, 'hallel': HALLEL, 'rabbeinu-tam': RABBEINU_TAM, 'musaf': MUSAF, 'chanukah': CHANUKAH, 'mincha': MINCHA, 'maariv': MAARIV, 'bedtime': BEDTIME, 'birkat-hamazon': BIRKAT}
 # сокращения без огласовок, которые произносят
 KEEP_BARE = {'י״ה', 'בו״ה'}
 MIN_SMALL_RUN = 4
@@ -633,6 +641,13 @@ def main() -> None:
                     raw = re.sub(r'(?:^|(?<=:)|(?<=</small>))(\s*)((?:(?!:).)*?:)\s*<small>[^<]*</small>', r'\1⟦x2⟧ \2', raw)
                 if path == ('Blessings', 'Berakha Acharona') and start + j in (0, 14):
                     raw = '⟦ms-how⟧' if start + j == 0 else '⟦nefashot-how⟧'  # указание — пометкой у первой строки
+                if name == 'rabbeinu-tam':
+                    if start + j == 0:
+                        raw = '⟦rt-how⟧'  # указание — пометкой у Шма
+                    if start + j == 6:
+                        # «וְהָיָה כִּי־יְבִאֲךָ» (13:11) — новый абзац; огласовки в выгрузке в разном порядке — ищем по буквам
+                        at = next(m.start() for m in re.finditer('וְהָיָ', raw) if bare(raw[m.start():m.start() + 40]).startswith('והיה כייבאך'))
+                        raw = '⟦rt-kadesh⟧ ' + raw[:at] + '<br>' + raw[at:]
                 if name == 'chanukah' and start + j == 0:
                     raw = '⟦chanukah-how⟧'  # указание — пометкой у первого благословения
                 if name == 'musaf':

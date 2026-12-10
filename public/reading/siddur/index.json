@@ -163,6 +163,24 @@
    }
   }
  ],
+ "rabbeinu-tam": [
+  {
+   "title": "קריאת שמע",
+   "t": {
+    "ru": "Шма Исраэль",
+    "en": "Shema Yisrael",
+    "de": "Schma Jisrael"
+   }
+  },
+  {
+   "title": "קדש והיה כי יביאך",
+   "t": {
+    "ru": "«Кадеш» и «Ве-ґая ки йевиаха» — по обычаю",
+    "en": "Kadesh and Vehaya ki yeviacha — by custom",
+    "de": "Kadesch und Wehaja ki jewiacha — nach Brauch"
+   }
+  }
+ ],
  "musaf": [
   {
    "title": "חצי קדיש",

@@ -1046,7 +1046,8 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
                     );
                   })}
                   {prayer === 'shacharit' && hallelToday && section.title === 'תפילת העמידה' && <SideGo side="hallel" half={hallelToday === 'half'} />}
-                  {prayer === 'shacharit' && musafToday && section.title === 'אשרי ובא לציון' && <SideGo side="musaf" />}
+                  {prayer === 'shacharit' && musafToday && section.title === 'אשרי ובא לציון' && <RtGo rc />}
+                  {prayer === 'shacharit' && !musafToday && section.title === 'עלינו לשבח' && <RtGo />}
                   {prayer === 'shacharit' && musafToday && hallelToday && section.title === 'קדיש יתום' && (
                     <TorahGo
                       onGo={() => {
@@ -1059,6 +1060,7 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
               ))}
             </article>
             {(prayer === 'hallel' || prayer === 'musaf') && <SideBack side={prayer} end />}
+            {prayer === 'rabbeinu-tam' && musafToday && <RtEnd />}
             <div className="sd-progress sd-fs-progress" aria-hidden="true">
               <i ref={fsBarRef} />
             </div>
@@ -1371,6 +1373,44 @@ function SideBack({ side, end }: { side: Side; end?: boolean }) {
       </p>
       <a className="btn" href="#/reading/siddur/shacharit" onClick={back}>
         {t(SIDE_T[side].ret)}
+      </a>
+    </aside>
+  );
+}
+
+/** тфилин Рабейну Там (обычай Хабада; владелец, 10.12.2026): обычно — после Алейну; в Рош ходеш — после «У-ва ле-Цион», перед Мусафом */
+function RtGo({ rc }: { rc?: boolean }) {
+  const { t } = useI18n();
+  const go = () => {
+    if (!rc) return;
+    try {
+      sessionStorage.setItem(BACK_KEY, JSON.stringify({ s: AFTER.musaf, t: Date.now() })); // из Мусафа — обратно к «Кавэ»
+    } catch {
+      /* нет хранилища */
+    }
+  };
+  return (
+    <aside className="sd-hallel no-print">
+      <p>
+        <b>{t(rc ? 'siddur.rt.today' : 'siddur.rt.after')}</b> {t(rc ? 'siddur.rt.when' : 'siddur.rt.afterWhen')}
+      </p>
+      <a className="btn" href="#/reading/siddur/rabbeinu-tam" onClick={go}>
+        {t('siddur.rt.go')}
+      </a>
+    </aside>
+  );
+}
+
+/** конец страницы Рабейну Там в Рош ходеш: дальше — Мусаф */
+function RtEnd() {
+  const { t } = useI18n();
+  return (
+    <aside className="sd-hallel no-print">
+      <p>
+        <b>{t('siddur.rt.done')}</b> {t('siddur.rt.next')}
+      </p>
+      <a className="btn" href="#/reading/siddur/musaf">
+        {t('siddur.rt.goMusaf')}
       </a>
     </aside>
   );

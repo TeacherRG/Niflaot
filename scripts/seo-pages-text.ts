@@ -90,7 +90,7 @@ export const DREIDEL: SeoText & { letters: Record<'nun' | 'gimel' | 'hei' | 'shi
   },
 };
 
-export const SIDDUR: SeoText & { prayersH: T; prayer: Record<'shacharit' | 'hallel' | 'musaf' | 'chanukah' | 'mincha' | 'maariv' | 'bedtime' | 'birkat-hamazon' | 'beginners', T> } = {
+export const SIDDUR: SeoText & { prayersH: T; prayer: Record<'shacharit' | 'hallel' | 'rabbeinu-tam' | 'musaf' | 'chanukah' | 'mincha' | 'maariv' | 'bedtime' | 'birkat-hamazon' | 'beginners', T> } = {
   title: {
     ru: 'Сидур онлайн с транслитом и переводом — нусах Хабад',
     en: 'Siddur online with transliteration and translation — Chabad',
@@ -135,6 +135,7 @@ export const SIDDUR: SeoText & { prayersH: T; prayer: Record<'shacharit' | 'hall
     mincha: { ru: 'Минха — дневная молитва', en: 'Mincha — the afternoon prayer', de: 'Mincha — das Nachmittagsgebet' },
     maariv: { ru: 'Маарив — вечерняя молитва', en: 'Maariv — the evening prayer', de: 'Maariw — das Abendgebet' },
     hallel: { ru: 'Галель — Теґилим 113–118 в праздники и Рош ходеш', en: 'Hallel — Tehillim 113–118 on festivals and Rosh Chodesh', de: 'Hallel — Tehillim 113–118 an Feiertagen und Rosch Chodesch' },
+    'rabbeinu-tam': { ru: 'Тфилин Рабейну Там — после Шахарита', en: 'Rabbeinu Tam tefillin — after Shacharit', de: 'Tefillin nach Rabbenu Tam — nach Schacharit' },
     musaf: { ru: 'Мусаф Рош ходеш — после Шахарита', en: 'Musaf of Rosh Chodesh — after Shacharit', de: 'Mussaf für Rosch Chodesch — nach Schacharit' },
     chanukah: { ru: 'Зажигание ханукальных свечей — благословения и «Ґа-нерот галалу»', en: 'Lighting the Chanukah candles — the blessings and Haneirot Halalu', de: 'Anzünden der Chanukka-Lichter — die Segenssprüche und «Ha-Nerot Halalu»' },
     bedtime: { ru: 'Криат Шма аль ґа-мита — Шма перед сном', en: 'Kriat Shema al Hamitah — the bedtime Shema', de: 'Kriat Schma al ha-Mita — das Schma vor dem Schlafen' },
