@@ -97,6 +97,17 @@ HALLEL = [(('Hallel',), t, a, b) for t, a, b in [
 # выгрузка `Chanukah`, строки 0–4 (нусах «Теилат Ашем»: «לְהַדְלִיק נֵר חֲנֻכָּה», после зажигания — «הַנֵּרוֹת הַלָּלוּ»; «Маоз цур» в нём нет).
 # 0 — указание (какие благословения, где ставить, порядок свечей) → пометка ⟦chanukah-how⟧; 3 — «שהחיינו» только в первый вечер → ⟦?chanukah1⟧.
 CHANUKAH = [(('Chanukah',), 'הדלקת נרות חנוכה', 0, 5)]
+# Мусаф Рош ходеш (владелец, 10.12.2026: «добавь в сидур после Галеля Мусаф Рош ходеш»): выгрузка `Rosh Chodesh`, строки 0–30 —
+# хаци кадиш, Амида Мусафа, полный кадиш. Амида — как в Шахарите (пометки, вставки по календарю, Кдуша и Модим де-рабанан — свёрнуты).
+# 17 «בימי מתתיהו» — в выгрузке без указания (оно у строки 16) → ⟦chanukah⟧; «ולכפרת פשע» в високосный год — в выгрузке нет, вставляет
+# `MUSAF_LEAP` (сидур Хабада: «בשנת העיבור עד ר״ח ניסן»; раввином не проверено).
+MUSAF_AMIDAH = 'תפילת מוסף'
+MUSAF = [(('Rosh Chodesh',), t, a, b) for t, a, b in [
+    ('חצי קדיש', 0, 2),
+    (MUSAF_AMIDAH, 2, 26),
+    ('קדיש שלם', 26, 31),
+]]
+MUSAF_LEAP = ('וְלִסְלִיחַת עָוֹן', 'וְלִסְלִיחַת עָוֹן ⟦?leap⟧⟦leap⟧ וּלְכַפָּרַת פָּשַׁע⟦/⟧')
 # огласовки проекта (02.12.2026, раввином не проверено): в выгрузке эти строки без огласовок. Имя — как везде в сидуре (יְיָ),
 # Имена, о буквах которых речь, — словами «הֲוָיָ״ה», «אַדְנוּ״ת» (не «אדני»: транслит прочёл бы Имя), буквы — названиями (יוּ״ד, אָלֶ״ף…); «ע״י» — «עַל יְדֵי».
 _LETTER = ('וְאִם חָטָאתִי, עָוִיתִי, פָּשַׁעְתִּי לְפָנֶיךָ, וּפָגַמְתִּי בְּאוֹת {a} {of} הַגָּדוֹל הֲוָיָ״ה בְּבִטּוּל {mitzva}, '
@@ -191,9 +202,11 @@ TITLES = {
     'הוצאת ספר תורה': ('Вынос свитка Торы', 'Taking out the Torah', 'Aushebung der Tora'),
     'ברכות התורה': ('Благословения до и после чтения', 'Blessings before and after the reading', 'Segen vor und nach der Lesung'),
     'הגבהה': ('Поднятие свитка', 'Raising the Torah', 'Hochheben der Tora'),
+    'חצי קדיש': ('Хаци кадиш', 'Half Kaddish', 'Halber Kaddisch'),
+    'תפילת מוסף': ('Амида Мусафа · Рош ходеш', 'Musaf Amidah · Rosh Chodesh', 'Musaf-Amida · Rosch Chodesch'),
     'בריך רחמנא': ('Брих рахамана · коротко после хлеба', 'Brich Rachamana · short blessing after bread', 'Brich Rachamana · kurz nach dem Brot'),
 }
-PRAYERS = {'shacharit': SHACHARIT, 'hallel': HALLEL, 'chanukah': CHANUKAH, 'mincha': MINCHA, 'maariv': MAARIV, 'bedtime': BEDTIME, 'birkat-hamazon': BIRKAT}
+PRAYERS = {'shacharit': SHACHARIT, 'hallel': HALLEL, 'musaf': MUSAF, 'chanukah': CHANUKAH, 'mincha': MINCHA, 'maariv': MAARIV, 'bedtime': BEDTIME, 'birkat-hamazon': BIRKAT}
 # сокращения без огласовок, которые произносят
 KEEP_BARE = {'י״ה', 'בו״ה'}
 MIN_SMALL_RUN = 4
@@ -214,6 +227,7 @@ NOTES = {
     'בחוה״מ סוכות:': 'sukkot',
     'מודים דרבנן': 'modim-drabbanan',
     'בחנוכה ופורים אומרים כאן ועל הנסים:': 'al-hanisim',
+    'בחנוכה אומרים כאן ועל הנסים:': 'al-hanisim',
     'לחנוכה—': 'chanukah',
     'לפורים—': 'purim',
     'לשליח ציבור:': 'chazan',
@@ -246,7 +260,7 @@ NOTE_PREFIX = {'בחנוכה ופורים אומרים כאן ועל הנסים'
 BLESSINGS = {
     'ברוך': 'b1', 'אתה גבור': 'b2', 'אתה קדוש': 'b3', 'אתה חונן': 'b4', 'השיבנו': 'b5', 'סלחלנו': 'b6', 'ראה נא': 'b7',
     'רפאנו': 'b8', 'ברך עלינו': 'b9', 'תקע': 'b10', 'השיבה': 'b11', 'ולמלשינים': 'b12', 'עלהצדיקים': 'b13', 'ולירושלם': 'b14',
-    'אתצמח': 'b15', 'שמע קולנו': 'b16', 'רצה': 'b17', 'מודים': 'b18', 'שים': 'b19', 'אלהי': 'after',
+    'אתצמח': 'b15', 'שמע קולנו': 'b16', 'רצה': 'b17', 'מודים': 'b18', 'שים': 'b19', 'אלהי': 'after', 'ראשי': 'bmusaf',
 }
 MARK = re.compile(r'⟦[a-z0-9-]+⟧')
 
@@ -468,6 +482,8 @@ def small_runs(text: str) -> str:
 # Опечатки выгрузки (владелец, 30.11.2026: «ошибка в Биркат ґа-мазон — לַמְנַצֵּח»): пропущен патах гнува под ח / ע на конце слова
 # после цере / холама. Ищет `check-reading.ts` («патах гнува»).
 TYPOS = [
+    # Мусаф Рош ходеш: двойное шва в «וְְאֶת» («עולָם» без холама — в `main`, у строки 9)
+    ('וְְאֶת־מוּסַף', 'וְאֶת־מוּסַף'),
     # огласовки в выгрузке бывают в разном порядке (дагеш до цере и после) — поэтому классами
     (r'(ל\u05b7מ\u05b0נ\u05b7צ[\u05b5\u05bc]{2}ח)(?![\u0591-\u05C7])', '\\1\u05b7'),
     (r'(שׁוֹמֵֽע)(?![\u0591-\u05C7])', '\\1\u05b7'),
@@ -582,7 +598,7 @@ def main() -> None:
             for k in path:
                 node = node[k]
             lines, items = [], []
-            amidah = title == AMIDAH
+            amidah = title in (AMIDAH, MUSAF_AMIDAH)
             notes = amidah or (name, title) in NOTE_SECTIONS
             carry = ''  # пометки строки без слов (указание перед <br>) — к началу следующей строки
             for j, raw in enumerate(node[start:end]):
@@ -606,6 +622,17 @@ def main() -> None:
                     raw = '⟦ms-how⟧' if start + j == 0 else '⟦nefashot-how⟧'  # указание — пометкой у первой строки
                 if name == 'chanukah' and start + j == 0:
                     raw = '⟦chanukah-how⟧'  # указание — пометкой у первого благословения
+                if name == 'musaf':
+                    if start + j == 2:
+                        raw = '⟦musaf-days⟧ ' + raw  # когда говорят — пометкой у начала Амиды
+                    if start + j == 17:
+                        raw = '<small>לחנוכה—</small> ' + raw
+                    if start + j == 9:
+                        raw = raw.replace('עולָם', 'עוֹלָם')  # в выгрузке без холама — «עו» отрезалось как подпись без огласовок
+                    if start + j == 12:
+                        raw = raw.replace(*MUSAF_LEAP)
+                    if start + j == 30:  # «(в Десять дней — השלום)»: Рош ходеш в них не бывает
+                        raw = re.sub(r'\s*\(<small>בעשי״ת</small>[^)]*\)', '', raw)
                 if amidah:
                     raw = re.sub(r'<small>(.*?)</small>', lambda m: note_small(m.group(1)), raw, flags=re.S)
                     raw = re.sub(r'<b>(.*?)</b>', mark_blessing, raw, flags=re.S)
