@@ -5412,6 +5412,13 @@ button.wl-tile:hover{border-color:var(--tchelet,#2B4F95)}
 .ml-pr-he{font-size:29px;line-height:1.75;direction:rtl;unicode-bidi:isolate;margin:0;align-self:stretch;text-align:right;color:var(--tchelet-deep,#1F3D7A)}
 .ml-pr-tr{margin:0;font-style:italic}
 .ml-pr-tr small,.ml-jps{font-style:normal;color:var(--muted);font-size:12px}
+.ml-say-row{margin:2px 0 6px;text-align:center}
+.ml-say{border:1px solid var(--line);background:var(--card,#fff);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}
+.ml-say.wait{color:var(--muted)}
+.ml-say.play{border-color:var(--tchelet-deep);color:var(--tchelet-deep);background:var(--tchelet-soft)}
+.ml-tx-gist{font-weight:400;color:var(--muted)}
+.ml-tx-ref{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.ml-tx .ml-pr-he+.ml-pr-he{margin-top:0}
 .ml-pr-h3{font-size:16px;margin:14px 0 6px}
 .ml-pr-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .ml-pr-list li{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--surface);overflow:hidden}
@@ -5427,15 +5434,6 @@ button.wl-tile:hover{border-color:var(--tchelet,#2B4F95)}
 .ml-pr-lead{margin:0 0 10px;font-size:15.5px;color:var(--ink-2)}
 .ml-gist{margin:2px 0 0;font-style:italic;color:var(--ink-2)}
 .ml-about{margin-top:26px}
-.ml-fold{margin:18px 0;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
-.ml-fold summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:2px;padding:12px 44px 12px 14px;position:relative}
-.ml-fold summary::-webkit-details-marker{display:none}
-.ml-fold summary::after{content:'▾';position:absolute;inset-inline-end:16px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--ink-2);transition:transform .2s}
-.ml-fold[open] summary::after{transform:translateY(-50%) rotate(180deg)}
-.ml-fold[open] summary{border-bottom:1px solid var(--line-soft,var(--line))}
-.ml-fold-t{font-weight:700;font-size:17px}
-.ml-fold-s{font-size:14px;color:var(--ink-2)}
-.ml-fold .ml-texts{padding:12px}
 .ml-about p{margin:6px 0;line-height:1.5}
 /* «Цепочка»: плитки — всегда на экране (владелец, 09.12.2026: «не вмещается в экран весь выбор») — панель внизу, цепочка — компактнее */
 .ch-dock{margin:10px 0 0}
