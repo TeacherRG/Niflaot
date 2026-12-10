@@ -1,0 +1,243 @@
+/**
+ * «Тания — урок в день»: pages of a book-encyclopedia for a day's portion, drawn by the project (instead of a Gemini Notebook deck).
+ *
+ *   npx tsx scripts/tanya-make-pages.ts <id> [--png]
+ *
+ * <id> — the portion (la-3-8). Input — src/tanya/pages/<id>.json, written by hand from the text of the portion only.
+ * Output — rambam-slides/tanya-<id>/NN.webp (1376 × 768 shape, drawn at 2× for print; rambam-slides.yml puts them in R2)
+ * and public/tanya/slides/<id>/slides.json (hl, title, text). --png — also the PNGs in .cache/tanya-pages/<id>/.
+ *
+ * Fonts (once, not in package.json): npm i --no-save @fontsource/pt-serif @fontsource/pt-sans-narrow
+ *
+ * The file:
+ * { "chapter": 3, "date": "28 кислева 5787", "part": "Ликутей амарим",
+ *   "pages": [{"hl": [1, 2], "title": "…", "text": "… for slides.json", "blocks": [ … ], "quote"?: Quote}] }
+ * Blocks flow in columns (the type grows or shrinks so that the columns are full — no empty places):
+ *   {"h": "subheading"}  {"p": "paragraph"}  {"lead": "first paragraph, larger"}
+ *   {"terms": [["Хохма", "простое определение"]]}       key terms
+ *   {"why": "…"}  {"think": "…"}  {"try": "…"}  {"note": {"h": "…", "b": "…"}}   boxes «Почему это важно», «Подумай», «Попробуй применить»
+ *   {"sage": {"who": "Зоґар", "b": "…"}}                a comment of the sages
+ *   {"chain": {"caption"?: "…", "steps": ["…"]}}        a cause-and-effect chain, top to bottom
+ *   {"table": {"caption"?: "…", "head": ["…"], "rows": [["…"]]}}
+ *   {"quote": Quote}                                    📜 Ключевая цитата in a column
+ *   {"main": "…"}                                       🌟 Главная мысль главы
+ * Quote = {"text": "…", "ref"?: "…", "means": "…", "why": "…", "apply": "…"}; the page's "quote" goes in the wide band below.
+ * Text: **bold**, *italic*.
+ */
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { chromium } from 'playwright';
+
+const root = new URL('../', import.meta.url).pathname;
+const [id, ...rest] = process.argv.slice(2);
+const file = `${root}src/tanya/pages/${id}.json`;
+if (!id || !existsSync(file)) {
+  console.error(`usage: npx tsx scripts/tanya-make-pages.ts <id> — no ${file}`);
+  process.exit(1);
+}
+const png = rest.includes('--png');
+
+type Quote = { text: string; ref?: string; means: string; why: string; apply: string };
+type Block = {
+  h?: string; p?: string; lead?: string; terms?: [string, string][]; why?: string; think?: string; try?: string;
+  note?: { h: string; b: string }; sage?: { who: string; b: string }; chain?: { caption?: string; steps: string[] };
+  table?: { caption?: string; head: string[]; rows: string[][] }; quote?: Quote; main?: string;
+};
+type Page = { hl: [number, number]; title: string; text: string; blocks: Block[]; quote?: Quote };
+type Book = { chapter: number; date: string; part: string; pages: Page[] };
+const book: Book = JSON.parse(readFileSync(file, 'utf8'));
+const year = book.date.match(/\d{4}/)?.[0] ?? '5787';
+
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const rich = (s = '') => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>');
+const plain = (s = '') => s.replace(/\*\*?/g, '');
+
+function quoteHtml(q: Quote, wide = false) {
+  return `<div class="quote${wide ? ' wide' : ''}"><div class="qh">📜 Ключевая цитата</div>
+    <div class="qt">«${rich(q.text)}»${q.ref ? ` <span class="ref">— ${rich(q.ref)}</span>` : ''}</div>
+    <div class="qx"><p><b>Что это означает.</b> ${rich(q.means)}</p><p><b>Почему это важно.</b> ${rich(q.why)}</p><p><b>Как применить.</b> ${rich(q.apply)}</p></div></div>`;
+}
+function block(b: Block) {
+  if (b.h) return `<h3>${rich(b.h)}</h3>`;
+  if (b.lead) return `<p class="lead">${rich(b.lead)}</p>`;
+  if (b.p) return `<p>${rich(b.p)}</p>`;
+  if (b.terms) return `<div class="terms"><div class="bh">Ключевые термины</div>${b.terms.map(([t, d]) => `<p><b class="term">${rich(t)}</b> — ${rich(d)}</p>`).join('')}</div>`;
+  if (b.why) return `<div class="box why"><div class="bh">◆ Почему это важно</div><p>${rich(b.why)}</p></div>`;
+  if (b.think) return `<div class="box think"><div class="bh">? Подумай</div><p>${rich(b.think)}</p></div>`;
+  if (b.try) return `<div class="box try"><div class="bh">✓ Попробуй применить</div><p>${rich(b.try)}</p></div>`;
+  if (b.note) return `<div class="box note"><div class="bh">${rich(b.note.h)}</div><p>${rich(b.note.b)}</p></div>`;
+  if (b.sage) return `<div class="sage"><div class="bh">Комментарий мудрецов · ${rich(b.sage.who)}</div><p>${rich(b.sage.b)}</p></div>`;
+  if (b.chain)
+    return `<div class="chain">${b.chain.caption ? `<div class="bh">${rich(b.chain.caption)}</div>` : ''}${b.chain.steps.map((s) => `<div class="st">${rich(s)}</div>`).join('<div class="ar">↓</div>')}</div>`;
+  if (b.table)
+    return `<table>${b.table.caption ? `<caption>${rich(b.table.caption)}</caption>` : ''}<thead><tr>${b.table.head.map((h) => `<th>${rich(h)}</th>`).join('')}</tr></thead><tbody>${b.table.rows.map((r) => `<tr>${r.map((c) => `<td>${rich(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  if (b.quote) return quoteHtml(b.quote);
+  if (b.main) return `<div class="main"><div class="bh">🌟 Главная мысль главы</div><p>${rich(b.main)}</p></div>`;
+  throw new Error(`unknown block ${JSON.stringify(b)}`);
+}
+// a subheading never stays alone at the bottom of a column: it goes with the block after it
+function grouped(bs: Block[]) {
+  const out: string[] = [];
+  for (let i = 0; i < bs.length; i++)
+    out.push(bs[i].h && bs[i + 1] ? `<div class="grp">${block(bs[i])}${block(bs[++i])}</div>` : block(bs[i]));
+  return out.join('');
+}
+function pageHtml(p: Page, n: number) {
+  return `<section class="page" data-n="${n}"><div class="in">
+    <header><div class="ch">Глава №${book.chapter}<span class="dt">${esc(book.date)}</span></div><div class="pt">Тания · ${esc(book.part)} · глава ${book.chapter}</div></header>
+    <h2>${rich(p.title)}</h2>
+    <div class="cols"><div class="pool">${grouped(p.blocks)}</div></div>
+    ${p.quote ? quoteHtml(p.quote, true) : ''}
+    <footer><span>Тания — урок в день</span><span class="c">© Niflaot.app ${year}</span><span>стр. ${n} из ${book.pages.length}</span></footer>
+  </div></section>`;
+}
+
+const require = createRequire(import.meta.url);
+function font(family: string, pkg: string, f: string, weight: number, style = 'normal') {
+  const path = require.resolve(`@fontsource/${pkg}/files/${f}`);
+  return `@font-face{font-family:'${family}';src:url(data:font/woff2;base64,${readFileSync(path).toString('base64')}) format('woff2');font-weight:${weight};font-style:${style}}`;
+}
+let fonts: string;
+try {
+  fonts = [
+    ...[400, 700].flatMap((w) => ['cyrillic', 'latin'].map((s) => font('Serif', 'pt-serif', `pt-serif-${s}-${w}-normal.woff2`, w))),
+    ...[400, 700].flatMap((w) => ['cyrillic', 'latin'].map((s) => font('Serif', 'pt-serif', `pt-serif-${s}-${w}-italic.woff2`, w, 'italic'))),
+    ...[400, 700].flatMap((w) => ['cyrillic', 'latin'].map((s) => font('Narrow', 'pt-sans-narrow', `pt-sans-narrow-${s}-${w}-normal.woff2`, w))),
+  ].join('\n');
+} catch {
+  console.error('no fonts — npm i --no-save @fontsource/pt-serif @fontsource/pt-sans-narrow');
+  process.exit(1);
+}
+
+const css = `${fonts}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#888}
+:root{--ink:#2a2118;--ink2:#5b4633;--gold:#a07a2c;--gold2:#c8a660;--gold3:#efe1bd;--blue:#2f5d7c;--blue2:#e6eef3;--green:#3d6b3a;--green2:#e8f0e2;--wine:#7a2f2a;--wine2:#f6e9e4}
+.page{width:1376px;height:768px;position:relative;overflow:hidden;color:var(--ink);background:#fbf8f1;margin-bottom:8px;
+  --k:1;font-family:'Serif',serif;font-size:calc(15px * var(--k));line-height:1.36}
+.in{position:absolute;inset:18px 30px 10px;display:flex;flex-direction:column;border-top:2px solid var(--gold);}
+.in::before{content:'';position:absolute;left:0;right:0;top:3px;border-top:.8px solid var(--gold2)}
+header{display:flex;justify-content:space-between;align-items:baseline;padding-top:8px}
+.ch{font-size:34px;font-weight:700;letter-spacing:.2px;line-height:1.05}
+.ch .dt{font-weight:400;font-size:26px;color:var(--ink2);margin-left:16px;padding-left:16px;border-left:1.5px solid var(--gold2)}
+.pt{font-family:'Narrow';font-size:17px;color:var(--gold);text-transform:uppercase;letter-spacing:1.2px}
+h2{font-size:calc(21px * var(--k));font-weight:400;font-style:italic;color:var(--wine);margin:2px 0 6px;padding-bottom:5px;border-bottom:.8px solid var(--gold2)}
+.cols{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 26px;overflow:hidden}
+.col{display:flex;flex-direction:column;justify-content:space-between;min-height:0;overflow:hidden;position:relative}
+.col+.col::before{content:'';position:absolute;left:-13px;top:0;bottom:0;border-left:.8px solid var(--gold3)}
+.col{line-height:calc(1.36 * var(--lh,1))}.col>*{flex:none}
+.quote .qt{line-height:calc(1.3 * var(--lh,1))}
+p{orphans:2;widows:2}
+p{margin:0 0 .42em;text-align:justify;hyphens:auto}
+p.lead{font-size:1.07em}
+p.lead::first-letter{float:left;font-size:3.1em;line-height:.82;margin:.06em .08em 0 0;color:var(--gold);font-weight:700}
+h3{font-family:'Narrow';font-weight:700;font-size:1.16em;color:var(--blue);text-transform:uppercase;letter-spacing:.6px;margin:.35em 0 .2em;break-after:avoid}
+b.term{color:var(--wine)}
+.bh{font-family:'Narrow';font-weight:700;font-size:1.02em;text-transform:uppercase;letter-spacing:.7px;margin-bottom:.2em}
+.box,.terms,.sage,.chain,.main,table,.quote{margin:.15em 0 .55em}
+.box{padding:.4em .65em .2em;border-radius:3px}
+.box p{text-align:left}
+.why{background:var(--gold3);border-left:4px solid var(--gold)}.why .bh{color:var(--gold)}
+.think{background:var(--blue2);border-left:4px solid var(--blue)}.think .bh{color:var(--blue)}
+.try{background:var(--green2);border-left:4px solid var(--green)}.try .bh{color:var(--green)}
+.note{border:1px solid var(--gold2);background:#fff}.note .bh{color:var(--ink2)}
+.terms{border-top:1.5px solid var(--wine);border-bottom:1.5px solid var(--wine);padding:.3em 0 .05em}
+.terms .bh{color:var(--wine)}.terms p{text-align:left;margin-bottom:.25em}
+.sage{padding:.3em .1em .1em 1.2em;border-left:1.5px solid var(--gold2);font-style:italic}.sage .bh{font-style:normal;color:var(--gold)}
+.chain{border:1px solid var(--gold2);border-radius:3px;padding:.4em .5em;background:#fff;text-align:center}.chain .bh{color:var(--ink2)}
+.chain .st{border:1px solid var(--blue);border-radius:2px;padding:.18em .4em;background:var(--blue2);font-size:.95em;line-height:calc(1.25 * var(--lh,1))}
+.chain .ar{color:var(--gold);font-weight:700;line-height:1.05}
+table{width:100%;border-collapse:collapse;font-size:.93em;line-height:calc(1.25 * var(--lh,1))}
+caption{font-family:'Narrow';font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--ink2);text-align:left;padding-bottom:.15em}
+th{background:var(--gold3);font-family:'Narrow';font-size:1.05em;text-align:left;padding:.2em .35em;border-bottom:1.5px solid var(--gold)}
+td{padding:.2em .35em;border-bottom:.8px solid var(--gold3);vertical-align:top}
+.quote{border:1.5px solid var(--wine);background:var(--wine2);padding:.4em .7em .15em;border-radius:3px}
+.quote .qh{font-family:'Narrow';font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--wine);font-size:1.02em}
+.quote .qt{font-size:1.12em;font-style:italic;font-weight:700;margin:.1em 0 .25em}
+.quote .ref{font-style:normal;font-weight:400;font-size:.82em;color:var(--ink2)}
+.quote .qx p{text-align:left;margin-bottom:.2em}
+.quote.wide{margin:.5em 0 0;flex:none}
+.quote.wide .qx{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.main{background:linear-gradient(180deg,#fff8e4,#f6e9c4);border:1.5px solid var(--gold);padding:.45em .7em .2em;text-align:center}
+.main .bh{color:var(--gold)}.main p{text-align:center;font-weight:700;font-size:1.05em}
+footer{display:flex;justify-content:space-between;font-family:'Narrow';font-size:14px;color:var(--ink2);border-top:.8px solid var(--gold2);margin-top:6px;padding-top:3px}
+footer .c{font-family:'Serif';font-weight:700;color:var(--ink)}
+`;
+
+const html = `<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>${css}</style></head><body>${book.pages.map((p, i) => pageHtml(p, i + 1)).join('')}</body></html>`;
+const cache = `${root}.cache/tanya-pages/${id}`;
+mkdirSync(cache, { recursive: true });
+writeFileSync(`${cache}/pages.html`, html);
+
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1376, height: 768 }, deviceScaleFactor: 2 });
+await page.goto(`file://${cache}/pages.html`);
+await page.evaluate(() => document.fonts.ready);
+// the largest type with which the columns still hold everything: the columns are full, nothing is cut
+// the largest type with which three columns hold every block (a block is not split); what is left over in a column
+// goes evenly between its blocks — no empty place at the bottom
+const ks: { n: number; k: number }[] = await page.evaluate(`(() => {
+  const out = [];
+  for (const s of document.querySelectorAll('.page')) {
+    const c = s.querySelector('.cols');
+    const blocks = [...c.querySelector('.pool').children];
+    c.innerHTML = '';
+    const cols = [0, 1, 2].map(() => { const d = document.createElement('div'); d.className = 'col'; c.appendChild(d); return d; });
+    // the heights of the blocks at this type; then the split into three columns with the lowest highest column
+    const lay = (k) => {
+      s.style.setProperty('--k', String(k));
+      cols.forEach((d) => { d.style.justifyContent = 'flex-start'; d.replaceChildren(); });
+      cols[0].style.overflow = 'visible';
+      blocks.forEach((b) => cols[0].appendChild(b));
+      const tops = blocks.map((b) => b.offsetTop);
+      const end = cols[0].scrollHeight;
+      cols[0].style.overflow = '';
+      const H = cols[0].clientHeight;
+      const h = (i, j) => (j < blocks.length ? tops[j] : end) - tops[i];
+      let best = null;
+      for (let x = 1; x < blocks.length; x++)
+        for (let y = x + 1; y < blocks.length; y++) {
+          const m = Math.max(h(0, x), h(x, y), h(y, blocks.length));
+          if (!best || m < best.m) best = { m, x, y };
+        }
+      if (!best || best.m > H) return false;
+      blocks.forEach((b, i) => cols[i < best.x ? 0 : i < best.y ? 1 : 2].appendChild(b));
+      return true;
+    };
+    let lo = 0.6, hi = 1.8;
+    for (let j = 0; j < 18; j++) { const m = (lo + hi) / 2; if (lay(m)) lo = m; else hi = m; }
+    lay(lo);
+    // a column with space left: a little more air between the lines (up to +20 %), the rest — between its blocks
+    for (const d of cols) {
+      let a = 1, b = 1.2;
+      for (let j = 0; j < 12; j++) { const m = (a + b) / 2; d.style.setProperty('--lh', String(m)); if (d.scrollHeight <= d.clientHeight + 1) a = m; else b = m; }
+      d.style.setProperty('--lh', String(a));
+      d.style.justifyContent = '';
+    }
+    out.push({ n: Number(s.dataset.n), k: Math.round(lo * 100) / 100 });
+  }
+  return out;
+})()`);
+const outDir = `${root}rambam-slides/tanya-${id}`;
+mkdirSync(outDir, { recursive: true });
+const pngs: string[] = [];
+for (let i = 0; i < book.pages.length; i++) {
+  const p = `${cache}/${String(i + 1).padStart(2, '0')}.png`;
+  await page.locator('.page').nth(i).screenshot({ path: p });
+  pngs.push(p);
+}
+await browser.close();
+const conv = spawnSync(
+  'python3',
+  ['-I', '-c', 'import sys;from PIL import Image\nfor p,o in zip(sys.argv[1::2],sys.argv[2::2]): Image.open(p).convert("RGB").save(o,"WEBP",quality=82,method=6)', ...pngs.flatMap((p) => [p, `${outDir}/${p.split('/').pop()!.replace('.png', '.webp')}`])],
+  { stdio: 'inherit' },
+);
+if (conv.status) process.exit(conv.status);
+
+const jsonDir = `${root}public/tanya/slides/${id}`;
+mkdirSync(jsonDir, { recursive: true });
+const json = { slides: book.pages.map((p, i) => ({ img: `${String(i + 1).padStart(2, '0')}.webp`, w: 1376, h: 768, hl: p.hl, title: plain(p.title), text: plain(p.text) })) };
+writeFileSync(`${jsonDir}/slides.json`, `${JSON.stringify(json, null, 1)}\n`);
+for (const { n, k } of ks) console.log(`  page ${n}: type ${Math.round(k * 100)} %${k < 0.75 ? ' — too much text, shorten it' : k > 1.4 ? ' — little text, add some' : ''}`);
+console.log(`${id}: ${pngs.length} pages → ${outDir.replace(root, '')}, slides.json${png ? `, png — ${cache.replace(root, '')}` : ''}`);
