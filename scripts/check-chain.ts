@@ -93,9 +93,9 @@ let s: ChainStore = { u: {} };
 const N = 4;
 for (let step = 1; step <= N; step++) {
   if (startStep(s.u.a, N) !== step) fail(`start step ${step}: ${startStep(s.u.a, N)}`);
-  const f = finishStep(s, 'a', N, step, 2, D);
-  if (f.outcome !== 'fail' || f.store.u.a?.join() !== s.u.a?.join()) fail(`step ${step}: two mistakes must fail and keep the progress`);
-  const r = finishStep(s, 'a', N, step, 1, D);
+  const f = finishStep(s, 'a', N, step, 3, D);
+  if (f.outcome !== 'fail' || f.store.u.a?.join() !== s.u.a?.join()) fail(`step ${step}: three mistakes must fail and keep the progress`);
+  const r = finishStep(s, 'a', N, step, 2, D);
   if (r.outcome !== (step < N ? 'step' : 'learned')) fail(`step ${step}: ${r.outcome}`);
   s = r.store;
 }
@@ -105,7 +105,7 @@ if (chainDueParts(s, D).length || chainDueParts(s, at(1)).join() !== 'a') fail('
 if (finishStep(s, 'a', N, N, 0, D).outcome !== 'practice') fail('not due — practice');
 let r = finishStep(s, 'a', N, N, 0, at(1));
 if (r.outcome !== 'review' || r.store.u.a.join() !== [N, 2, d0 + 1 + INTERVALS[2]].join()) fail(`review: ${r.store.u.a}`);
-r = finishStep(r.store, 'a', N, N, 2, at(9));
+r = finishStep(r.store, 'a', N, N, 3, at(9));
 if (r.outcome !== 'forgot' || chainLearned(r.store.u.a) || startStep(r.store.u.a, N) !== N) fail('a failed review — the last link again, then the chain');
 const tile = chainTile(JSON.stringify(s), at(1));
 if (tile.due !== 1 || tile.learned !== 1) fail(`chainTile: ${JSON.stringify(tile)}`);

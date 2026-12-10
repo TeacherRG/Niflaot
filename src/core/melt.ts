@@ -9,7 +9,7 @@ export const LEVELS = 5;
 /** the days to the next review for box 1…5 */
 export const INTERVALS = [0, 1, 3, 7, 21, 60];
 /** the mistakes a level allows (a peek counts as one); one more — the level stops at once */
-export const ALLOWED = 1;
+export const ALLOWED = 2;
 
 /** per unit (`<text>:<index>`): [last level passed 0–5, box 0–5, review day] */
 export type UnitState = [number, number, number];

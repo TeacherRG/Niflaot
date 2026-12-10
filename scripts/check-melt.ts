@@ -92,9 +92,9 @@ for (let l = 0; l < LEVELS; l++) {
   s = r.store;
   if (startLevel(s.u.a) !== l + 1) fail(`after level ${l} — level ${l + 1}`);
 }
-const bad = finishLevel(s, 'a', LEVELS, 2, D);
-if (bad.outcome !== 'fail' || bad.store.u.a[0] !== LEVELS - 1) fail('two mistakes — the level again');
-let r = finishLevel(s, 'a', LEVELS, 1, D);
+const bad = finishLevel(s, 'a', LEVELS, 3, D);
+if (bad.outcome !== 'fail' || bad.store.u.a[0] !== LEVELS - 1) fail('three mistakes — the level again');
+let r = finishLevel(s, 'a', LEVELS, 2, D);
 if (r.outcome !== 'learned' || r.store.u.a.join() !== [LEVELS, 1, d0 + 1].join()) fail(`learned: ${r.outcome} ${r.store.u.a}`);
 s = r.store;
 if (dueUnits(s, D).length || dueUnits(s, at(1)).join() !== 'a') fail('due tomorrow');
