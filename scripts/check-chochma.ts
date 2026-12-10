@@ -25,6 +25,9 @@ import {
   levelSum,
 } from '../src/core/chochma';
 import { RELATIONS } from '../src/chochma/analogies';
+import { TIERS, mergeChochma, maxLevelOf, normStore, tierProgress } from '../src/core/chochmaStore';
+import { COURSE_GAMES, gameOfDay, gameOfRoute, mergePractice, normPractice, notePractice } from '../src/core/chochmaGames';
+import ru from '../src/i18n/locales/ru';
 
 let errors = 0;
 const fail = (m: string) => {
@@ -130,6 +133,46 @@ for (const t of TASKS) st = finishBlock(st, t, 5, 5, '2026-12-10').store;
 if (!dayDone(st, '2026-12-10') || levelSum(st) !== 6) fail('store: the day');
 st = finishBlock(st, 'matrix', 1, 5, '2026-12-10').store;
 if (st.d['2026-12-10'].matrix?.join() !== '6,10,1') fail('store: two blocks of a day');
+
+// ——— игры курса ———
+const app = readFileSync('src/App.tsx', 'utf8');
+for (const g of COURSE_GAMES) {
+  if (!app.includes(`slug === '${g.id}'`)) fail(`game ${g.id}: no route in App.tsx`);
+  if (!(g.name in ru)) fail(`game ${g.id}: no text ${g.name}`);
+  if (gameOfRoute(`${g.href}/x/2`)?.id !== g.id) fail(`game ${g.id}: route not found`);
+}
+for (const k of ['logic', 'memory', 'relations']) if (COURSE_GAMES.filter((g) => g.skill === k).length < 2) fail(`skill ${k}: fewer than 2 games`);
+const week = new Set(Array.from({ length: 7 }, (_, i) => gameOfDay(`2026-12-${String(10 + i).padStart(2, '0')}`).id));
+if (week.size !== COURSE_GAMES.length) fail(`practice of the day: ${week.size} games in a week`);
+if (gameOfRoute('#/zipper') || gameOfRoute('#/')) fail('gameOfRoute: wrong match');
+let pr = notePractice('zip', '2026-12-10', {})!;
+if (notePractice('zip', '2026-12-10', pr) !== null) fail('practice: the same game twice a day');
+pr = notePractice('chain', '2026-12-10', pr)!;
+const pm = mergePractice(pr, normPractice({ '2026-12-10': ['zip', 'melt', 'nope'], '2026-12-09': ['groups'], bad: ['zip'] }));
+if (JSON.stringify(pm) !== JSON.stringify({ '2026-12-10': ['chain', 'melt', 'zip'], '2026-12-09': ['groups'] })) fail(`practice merge ${JSON.stringify(pm)}`);
+
+// ——— ступени ———
+for (let i = 1; i < TIERS.length; i++)
+  for (const k of ['level', 'days', 'games', 'play'] as const) if (TIERS[i][k] < TIERS[i - 1][k]) fail(`tier ${i + 1}: ${k} lower than tier ${i}`);
+if (TIERS.some((x) => x.games > COURSE_GAMES.length || x.level > MAX_LEVEL)) fail('tier: more than there is');
+const ex = (s: string) => {
+  const src = (ru as Record<string, unknown>)[s];
+  return typeof src === 'string' ? src : '';
+};
+if (!/\{l1\}.*\{d1\}.*\{g1\}.*\{p1\}.*\{l3\}/.test(ex('hp.about.cert'))) fail('hp.about.cert: the tier numbers must come from TIERS');
+const full = normStore({ lv: { matrix: 10, ashrei: 10, analogy: 10 }, d: Object.fromEntries(Array.from({ length: 60 }, (_, i) => [`2026-${String(1 + Math.floor(i / 28)).padStart(2, '0')}-${String(1 + (i % 28)).padStart(2, '0')}`, { matrix: [5, 5, 10] }])) });
+const play = Object.fromEntries(Array.from({ length: 30 }, (_, i) => [`2026-03-${String(1 + i).padStart(2, '0')}`, COURSE_GAMES.map((g) => g.id)]));
+for (const x of TIERS) if (!tierProgress(full, play, x).earned) fail(`tier ${x.n}: not earned with everything done`);
+if (tierProgress(emptyStore(), {}, TIERS[0]).earned) fail('tier 1: earned with nothing');
+// уровень опустился — ступень, полученная раньше, остаётся
+const down = finishBlock(normStore({ lv: { matrix: 7 }, mx: { matrix: 7 } }), 'matrix', 0, 5, '2026-12-10').store;
+if (down.lv.matrix !== 6 || maxLevelOf(down, 'matrix') !== 7) fail('the best level is kept');
+const old = normStore({ lv: { matrix: 3 }, d: { '2026-11-01': { matrix: [5, 5, 8] } } });
+if (maxLevelOf(old, 'matrix') !== 8) fail('the best level from the days');
+const mA = normStore({ lv: { matrix: 2 }, mx: { matrix: 9 }, d: { '2026-12-01': { matrix: [1, 5, 2] } } });
+const mB = normStore({ lv: { matrix: 6 }, mx: { matrix: 6 }, d: { '2026-11-01': { matrix: [5, 5, 6] }, '2026-12-01': { matrix: [8, 10, 6] } } });
+const mm = mergeChochma(mA, mB);
+if (mm.mx.matrix !== 9 || mm.lv.matrix !== 6 || mm.d['2026-12-01'].matrix?.join() !== '8,10,6' || !mm.d['2026-11-01']) fail(`merge ${JSON.stringify(mm)}`);
 
 if (errors) {
   console.error(`check-chochma: ${errors} errors`);

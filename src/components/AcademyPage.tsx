@@ -3,7 +3,8 @@ import { useI18n } from '../i18n';
 import { koeletProgress } from '../core/koelet';
 import { LIB_KEY, emptyStore, normStore, progressOf as libProgressOf } from '../core/library';
 import { JEWISH } from '../library/jewish';
-import { CH_KEY, MAX_LEVEL, SKILL, TASKS, emptyStore as chEmpty, levelSum, normStore as chNorm } from '../core/chochma';
+import { CH_KEY, MAX_LEVEL, SKILL, TASKS, TIERS, daysTrained, emptyStore as chEmpty, levelSum, maxLevelOf, normStore as chNorm, tierProgress } from '../core/chochmaStore';
+import { gamesPlayed, readPractice } from '../core/chochmaGames';
 import type { MessageKey } from '../i18n/locales/ru';
 import { TopBar } from './TopBar';
 import { AcademyReport, useMonthName } from './AcademyReport';
@@ -152,7 +153,9 @@ export function useCertificates() {
     const nigun = isAdmin() ? nigunCertificates(NIGUNIM, readNigunStore()) : [];
     // «Еврейская библиотека»: one certificate — all five shelves' exams passed (src/core/library.ts); the children — their 20 books
     const library = libraryCertificate(kids);
-    return { torah, tanakh, tracker, hemshech, hsTracker, words, torahWords: torahWordsCerts, nigun, library };
+    // «Хохма плиа»: three stages — the levels of the tasks, training days, the course games (src/core/chochmaStore.ts)
+    const chochma = chochmaCertificates();
+    return { torah, tanakh, tracker, hemshech, hsTracker, words, torahWords: torahWordsCerts, nigun, library, chochma };
   }, [plan, kids]);
 }
 
@@ -175,8 +178,34 @@ function libraryCertificate(kids: boolean): Certificate & { progress: Progress; 
   };
 }
 
+const HP_TIER_HE = ['רֵאשִׁית חָכְמָה', 'דֶּרֶךְ חָכְמָה', 'חָכְמָה פְּלִיאָה'];
+/** «Хохма плиа»: a certificate for each of the three stages; parts — the conditions of the stage, done — those met */
+function chochmaCertificates(): (Certificate & { progress: Progress; levels: string; days: number; games: number })[] {
+  const st = chochmaStore();
+  const pr = readPractice();
+  const NAMES = [
+    { ru: 'Ступень 1 · Начало мудрости', en: 'Stage 1 · The beginning of wisdom', de: 'Stufe 1 · Der Anfang der Weisheit' },
+    { ru: 'Ступень 2 · Путь мудрости', en: 'Stage 2 · The way of wisdom', de: 'Stufe 2 · Der Weg der Weisheit' },
+    { ru: 'Ступень 3 · Дивная мудрость', en: 'Stage 3 · Wondrous wisdom', de: 'Stufe 3 · Wunderbare Weisheit' },
+  ];
+  const name = (n: number) => NAMES[n - 1];
+  return TIERS.map((x) => {
+    const p = tierProgress(st, pr, x);
+    return {
+      id: `hp-${x.n}`,
+      kind: 'chochma' as const,
+      book: { id: `hp-${x.n}`, he: HP_TIER_HE[x.n - 1], name: name(x.n) },
+      progress: { got: Math.round(p.share * 100), max: 100, done: p.done, parts: p.parts.length, complete: true, earned: p.earned },
+      levels: TASKS.map((t) => maxLevelOf(st, t)).join(' · '),
+      days: daysTrained(st),
+      games: gamesPlayed(pr).size,
+    };
+  });
+}
+
 function certTitle(c: Certificate, t: ReturnType<typeof useI18n>['t']) {
   if (c.kind === 'library') return t('lib.certT');
+  if (c.kind === 'chochma') return t('hp.certT');
   return c.kind === 'torah'
     ? t(`academy.master.${c.teacher!}`)
     : c.kind === 'hemshech'
@@ -213,37 +242,74 @@ function chochmaStore() {
 }
 
 /** «Хохма плиа»: the level of each task (src/core/chochma.ts); no certificate yet */
-function ChochmaCard() {
+function ChochmaCard({ certs }: { certs: ReturnType<typeof chochmaCertificates> }) {
   const { t } = useI18n();
   const st = chochmaStore();
   return (
-    <ul className="ac-list">
-      {TASKS.map((x) => {
-        const lv = st.lv[x] ?? 1;
-        return (
-          <li key={x} className="ac-card t-tchelet">
+    <>
+      <ul className="ac-list">
+        {TASKS.map((x) => {
+          const lv = st.lv[x] ?? 1;
+          return (
+            <li key={x} className="ac-card t-tchelet">
+              <div className="ac-seal" aria-hidden="true">
+                {x === 'matrix' ? '▦' : x === 'ashrei' ? '↺' : '⇄'}
+              </div>
+              <div className="ac-body">
+                <h3>
+                  {t(`hp.task.${x}`)}
+                  <small>{t(`hp.skill.${SKILL[x]}`)}</small>
+                </h3>
+                <div className="ac-bar" role="img" aria-label={`${lv * 10}%`}>
+                  <span style={{ width: `${(lv / MAX_LEVEL) * 100}%` }} />
+                </div>
+                <p className="ac-meta">{t('hp.level', { n: lv, max: MAX_LEVEL })}</p>
+                <div className="ac-actions">
+                  <a className="btn" href={`#/chochma/${x}`}>
+                    {t('hp.train')}
+                  </a>
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      <ul className="ac-list">
+        {certs.map((c) => (
+          <li key={c.id} className={`ac-card t-gold${c.progress.earned ? ' earned' : ''}`}>
             <div className="ac-seal" aria-hidden="true">
-              {x === 'matrix' ? '▦' : x === 'ashrei' ? '↺' : '⇄'}
+              {c.progress.earned ? '🎓' : c.id.slice(-1)}
             </div>
             <div className="ac-body">
               <h3>
-                {t(`hp.task.${x}`)}
-                <small>{t(`hp.skill.${SKILL[x]}`)}</small>
+                {t(`hp.tier${c.id.slice(-1) as '1' | '2' | '3'}`)}
+                <small>
+                  {t('hp.certT')} ·{' '}
+                  <span className="he" lang="he">
+                    {c.book.he}
+                  </span>
+                </small>
               </h3>
-              <div className="ac-bar" role="img" aria-label={`${lv * 10}%`}>
-                <span style={{ width: `${(lv / MAX_LEVEL) * 100}%` }} />
+              <div className="ac-bar" role="img" aria-label={`${c.progress.got}%`}>
+                <span style={{ width: `${c.progress.got}%` }} />
               </div>
-              <p className="ac-meta">{t('hp.level', { n: lv, max: MAX_LEVEL })}</p>
+              <p className="ac-meta">{t('hp.conds', { n: c.progress.done, total: c.progress.parts })}</p>
+              {c.progress.earned ? <p className="ac-ok">{t('academy.earned')}</p> : null}
               <div className="ac-actions">
-                <a className="btn" href={`#/chochma/${x}`}>
-                  {t('hp.train')}
+                <a className="btn" href={c.progress.earned ? `#/academy/${c.id}` : '#/chochma'}>
+                  {t(c.progress.earned ? 'koelet.open' : 'home.continue')}
                 </a>
+                {!c.progress.earned && (
+                  <a className="btn ghost" href={`#/academy/${c.id}?sample`}>
+                    {t('academy.sample')}
+                  </a>
+                )}
               </div>
             </div>
           </li>
-        );
-      })}
-    </ul>
+        ))}
+      </ul>
+    </>
   );
 }
 
@@ -634,6 +700,7 @@ const POINTS_KEY = 'niflaot:cert-points';
  */
 function certResult(c: Certificate, p: Progress): number | null {
   if (c.kind === 'library') return p.earned ? pct(p) : null;
+  if (c.kind === 'chochma') return null;
   if (c.kind !== 'torah') return p.scored ? pct(p) : null;
   if (p.max > 0 && p.got >= PASS * p.max) return pct(p);
   return p.read && p.read.max ? Math.round((100 * p.read.got) / p.read.max) : null;
@@ -695,7 +762,7 @@ function CertificateView({ c, p, sample }: { c: Certificate; p: Progress; sample
       <section className={`cert${sample ? ' sample' : ''}`} aria-label={t('cert.title')}>
         {sample && (
           <div className="cert-wm" aria-hidden="true">
-            {t('cert.sample')}
+            <span>{t('cert.sample')}</span>
           </div>
         )}
         <div className="cert-logos">
@@ -711,9 +778,9 @@ function CertificateView({ c, p, sample }: { c: Certificate; p: Progress; sample
         <p className="cert-awarded">{t('cert.awarded')}</p>
         <p className="cert-name">{name.trim() || ' '}</p>
         <p className="cert-for">
-          {c.kind === 'torah' ? t('cert.forTorah') : c.kind === 'hemshech' ? t('cert.forHemshech') : c.kind === 'words' ? t('cert.forWords') : c.kind === 'torahWords' ? t('cert.forTorahWords') : c.kind === 'nigun' ? t('cert.forNigun') : c.kind === 'library' ? t('cert.forLibrary') : t('cert.forTanakh')}
+          {c.kind === 'torah' ? t('cert.forTorah') : c.kind === 'hemshech' ? t('cert.forHemshech') : c.kind === 'words' ? t('cert.forWords') : c.kind === 'torahWords' ? t('cert.forTorahWords') : c.kind === 'nigun' ? t('cert.forNigun') : c.kind === 'library' ? t('cert.forLibrary') : c.kind === 'chochma' ? t('cert.forChochma') : t('cert.forTanakh')}
         </p>
-        <p className="cert-book">
+        <p className={`cert-book${c.kind === 'chochma' ? ' sm' : ''}`}>
           {c.kind === 'hemshech' && <>{HEMSHECH.title[lang]} · </>}
           {c.book.name[lang]}{' '}
           {c.kind !== 'hemshech' && (
@@ -723,6 +790,11 @@ function CertificateView({ c, p, sample }: { c: Certificate; p: Progress; sample
           )}
         </p>
         {!sample && c.kind === 'library' && <p className="cert-result">{t('cert.libraryAll', { n: (c as { books?: number }).books ?? 75, exams: ((c as { exams?: number[] }).exams ?? []).join(' · ') })}</p>}
+        {!sample && c.kind === 'chochma' && (
+          <p className="cert-result">
+            {t('cert.chochmaAll', { levels: (c as { levels?: string }).levels ?? '', days: (c as { days?: number }).days ?? 0, games: (c as { games?: number }).games ?? 0 })}
+          </p>
+        )}
         {!sample && c.kind === 'words' && <p className="cert-result">{t('cert.wordsAll', { n: p.max })}</p>}
         {!sample && c.kind === 'torahWords' && <p className="cert-result">{t('cert.twAll', { n: p.max })}</p>}
         {!sample && (c.kind === 'tanakh' || c.kind === 'hemshech') && (
@@ -789,7 +861,7 @@ export function AcademyPage({ id, variant, sample }: { id?: string; variant?: st
       </>
     ) : null;
   };
-  const { torah, tanakh, tracker, hemshech, hsTracker, words, torahWords: twCerts, nigun, library } = useCertificates();
+  const { torah, tanakh, tracker, hemshech, hsTracker, words, torahWords: twCerts, nigun, library, chochma } = useCertificates();
   const adults = mode === 'adults';
   // the AI assistant (✦) knows the certificates and the progress
   useEffect(() => {
@@ -856,7 +928,7 @@ export function AcademyPage({ id, variant, sample }: { id?: string; variant?: st
                 : f === 'library'
                   ? [library]
                   : f === 'chochma'
-                    ? []
+                    ? chochma
                     : nigun;
   const earned = Object.fromEntries(facs.map((f) => [f, certsOf(f).filter((c) => c.progress.earned).length])) as Record<FacultyId, number>;
   const total = Object.fromEntries(facs.map((f) => [f, certsOf(f).length])) as Record<FacultyId, number>;
@@ -923,7 +995,7 @@ export function AcademyPage({ id, variant, sample }: { id?: string; variant?: st
       case 'library':
         return <LibraryCard c={library} />;
       case 'chochma':
-        return <ChochmaCard />;
+        return <ChochmaCard certs={chochma} />;
       case 'hemshech':
         // «Ґемшех Самех-Вав»: a certificate for each discourse, by reading — as a book of the Prophets
         return (
@@ -942,7 +1014,7 @@ export function AcademyPage({ id, variant, sample }: { id?: string; variant?: st
         );
     }
   };
-  const one = id ? [...torah, ...tanakh, ...hemshech, ...words, ...twCerts, ...nigun, library].find((c) => c.id === id) : undefined;
+  const one = id ? [...torah, ...tanakh, ...hemshech, ...words, ...twCerts, ...nigun, library, ...chochma].find((c) => c.id === id) : undefined;
   if (one && (one.progress.earned || sample))
     return (
       <>
@@ -962,7 +1034,7 @@ export function AcademyPage({ id, variant, sample }: { id?: string; variant?: st
   const lastMonth = shiftMonth(thisMonth, -1);
   const lastReport = monthReport(lastMonth, reportInput);
   const nowReport = monthReport(thisMonth, reportInput);
-  const all = [...torah, ...tanakh, ...hemshech, ...(adults ? words : twCerts), ...nigun, library];
+  const all = [...torah, ...tanakh, ...hemshech, ...(adults ? words : twCerts), ...nigun, library, ...chochma];
   const earnedAll = all.filter((c) => c.progress.earned);
   const near = all
     .filter((c) => !c.progress.earned && c.progress.max > 0)
@@ -982,7 +1054,9 @@ export function AcademyPage({ id, variant, sample }: { id?: string; variant?: st
             ? 'nigun'
             : c.kind === 'library'
               ? 'library'
-              : 'lashon';
+              : c.kind === 'chochma'
+                ? 'chochma'
+                : 'lashon';
   // the progress of a course for its card: [done, total, unit, where to continue]
   const courseOf = (f: FacultyId): { done: number; total: number; unit: MessageKey; href: string } => {
     const torahOfT = (teacher: TeacherId) => {

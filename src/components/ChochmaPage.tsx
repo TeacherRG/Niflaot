@@ -21,6 +21,12 @@ import {
   emptyStore,
   finishBlock,
   levelOf,
+  levelSum,
+  maxLevelOf,
+  TIERS,
+  tierProgress,
+  UP,
+  DOWN,
   makeItem,
   normStore,
   relationOf,
@@ -33,6 +39,8 @@ import {
   type MatrixItem,
   type Task,
 } from '../core/chochma';
+import { COURSE_GAMES, CG_KEY, gameOfDay, gamesPlayed, notePractice, practiceDays, readPractice, type Practice } from '../core/chochmaGames';
+import { useGames } from './GamesList';
 import './chochmaPage.css';
 
 type T = ReturnType<typeof useI18n>['t'];
@@ -60,11 +68,30 @@ export function ChochmaPage({ view }: { view?: string }) {
   const { t } = useI18n();
   const adults = useMode() === 'adults';
   const [store, setStore] = useState(readStore);
+  const [practice, setPractice] = useState(readPractice);
+  // игры, уже сыгранные сегодня (их плитки знают это и без markStudied на странице игры) — тоже практика курса
+  const games = useGames();
+  const playedNow = games.filter((g) => g.done && COURSE_GAMES.some((c) => c.href === g.href)).map((g) => g.href).join();
+  useEffect(() => {
+    let p = readPractice();
+    const day = todayIso();
+    for (const href of playedNow ? playedNow.split(',') : []) {
+      const g = COURSE_GAMES.find((c) => c.href === href)!;
+      p = notePractice(g.id, day, p) ?? p;
+    }
+    try {
+      localStorage.setItem(CG_KEY, JSON.stringify(p));
+    } catch {}
+    setPractice(p);
+  }, [playedNow]);
   const [run, setRun] = useState<{ task: Task; daily: boolean } | null>(() =>
     view && (TASKS as string[]).includes(view) ? { task: view as Task, daily: false } : null,
   );
   useEffect(() => {
-    const on = (e: StorageEvent) => e.key === CH_KEY && setStore(readStore());
+    const on = (e: StorageEvent) => {
+      if (e.key === CH_KEY) setStore(readStore());
+      if (e.key === CG_KEY) setPractice(readPractice());
+    };
     window.addEventListener('storage', on);
     return () => window.removeEventListener('storage', on);
   }, []);
@@ -75,10 +102,10 @@ export function ChochmaPage({ view }: { view?: string }) {
     setOtherPage({
       kind: 'academy',
       context: () =>
-        `Course «Chochmah Pli'ah» (an Academy course: thinking training on Torah material — wisdom matrices of Hebrew letters and gematria, Ashrei backwards (working memory), analogies). Levels: ${TASKS.map((x) => `${x} ${levelOf(store, x)}/${MAX_LEVEL}`).join(', ')}. Help with hints; do not give the answer.`,
+        `Course «Chochmah Pli'ah» (an Academy course: thinking training on Torah material — wisdom matrices of Hebrew letters and gematria, Ashrei backwards (working memory), analogies). Levels: ${TASKS.map((x) => `${x} ${levelOf(store, x)}/${MAX_LEVEL}`).join(', ')}. Course games played (practice): ${[...gamesPlayed(practice)].join(', ') || 'none'}. Help with hints; do not give the answer.`,
     });
     return () => setOtherPage(null);
-  }, [store]);
+  }, [store, practice]);
 
   const today = todayIso();
   const done = (x: Task) => !!store.d[today]?.[x];
@@ -109,7 +136,7 @@ export function ChochmaPage({ view }: { view?: string }) {
             onClose={() => setRun(null)}
           />
         ) : (
-          <Home store={store} today={today} nextDaily={nextDaily} onRun={(task, daily) => setRun({ task, daily })} />
+          <Home store={store} practice={practice} today={today} nextDaily={nextDaily} onRun={(task, daily) => setRun({ task, daily })} />
         )}
       </div>
       <Colophon />
@@ -117,9 +144,29 @@ export function ChochmaPage({ view }: { view?: string }) {
   );
 }
 
-function Home({ store, today, nextDaily, onRun }: { store: ChStore; today: string; nextDaily: Task | null; onRun: (t: Task, daily: boolean) => void }) {
+const TIER_HE = ['רֵאשִׁית חָכְמָה', 'דֶּרֶךְ חָכְמָה', 'חָכְמָה פְּלִיאָה'];
+
+function Home({
+  store,
+  practice,
+  today,
+  nextDaily,
+  onRun,
+}: {
+  store: ChStore;
+  practice: Practice;
+  today: string;
+  nextDaily: Task | null;
+  onRun: (t: Task, daily: boolean) => void;
+}) {
   const { t } = useI18n();
   const all = dayDone(store, today);
+  const game = gameOfDay(today);
+  const playedToday = practice[today] ?? [];
+  const played = gamesPlayed(practice);
+  const dayOf = (id: string) => Object.values(practice).filter((x) => x.includes(id)).length;
+  const tiers = TIERS.map((x) => ({ x, p: tierProgress(store, practice, x) }));
+  const next = tiers.find((x) => !x.p.earned);
   return (
     <>
       <header className="hp-head">
@@ -151,6 +198,11 @@ function Home({ store, today, nextDaily, onRun }: { store: ChStore; today: strin
               <span aria-hidden="true">{store.d[today]?.[x] ? '✓' : ICON[x]}</span> {t(`hp.task.${x}`)}
             </li>
           ))}
+          <li className={`hp-daily-game${playedToday.includes(game.id) ? ' on' : ''}`}>
+            <a href={game.href}>
+              <span aria-hidden="true">{playedToday.includes(game.id) ? '✓' : game.icon}</span> {t('hp.gameOfDay', { name: t(game.name) })}
+            </a>
+          </li>
         </ol>
         {nextDaily && (
           <button type="button" className="hp-btn" onClick={() => onRun(nextDaily, true)}>
@@ -163,6 +215,7 @@ function Home({ store, today, nextDaily, onRun }: { store: ChStore; today: strin
       <div className="hp-tasks">
         {TASKS.map((x) => {
           const lv = levelOf(store, x);
+          const games = COURSE_GAMES.filter((g) => g.skill === SKILL[x]);
           return (
             <article key={x} className={`hp-task hp-t-${x}`}>
               <p className="hp-task-skill">
@@ -172,6 +225,7 @@ function Home({ store, today, nextDaily, onRun }: { store: ChStore; today: strin
               <p className="hp-task-p">{t(`hp.task.${x}.p`)}</p>
               <p className="hp-level">
                 {t('hp.level', { n: lv, max: MAX_LEVEL })}
+                {maxLevelOf(store, x) > lv ? <small> · {t('hp.best', { n: maxLevelOf(store, x) })}</small> : null}
                 <span className="hp-bar" aria-hidden="true">
                   <span style={{ width: `${(lv / MAX_LEVEL) * 100}%` }} />
                 </span>
@@ -179,19 +233,132 @@ function Home({ store, today, nextDaily, onRun }: { store: ChStore; today: strin
               <button type="button" className="hp-btn ghost" onClick={() => onRun(x, false)}>
                 {t('hp.train')}
               </button>
+              <div className="hp-games">
+                <p className="hp-games-h">{t('hp.practiceH')}</p>
+                <ul>
+                  {games.map((g) => (
+                    <li key={g.id}>
+                      <a href={g.href} className={playedToday.includes(g.id) ? 'on' : ''}>
+                        <span aria-hidden="true">{playedToday.includes(g.id) ? '✓' : g.icon}</span>
+                        <span>{t(g.name)}</span>
+                        <small>{dayOf(g.id) ? t('hp.gameDays', { n: dayOf(g.id) }) : t('hp.gameNew')}</small>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </article>
           );
         })}
       </div>
 
+      <section className="hp-cert" id="hp-cert">
+        <h2 className="hp-h2">{t('hp.certH')}</h2>
+        <p className="hp-cert-p">{t('hp.certP')}</p>
+        <ol className="hp-tiers">
+          {tiers.map(({ x, p }) => (
+            <li key={x.n} className={`hp-tier${p.earned ? ' earned' : ''}${next?.x.n === x.n ? ' now' : ''}`}>
+              <div className="hp-tier-top">
+                <span className="hp-tier-n" aria-hidden="true">
+                  {p.earned ? '🎓' : x.n}
+                </span>
+                <div>
+                  <h3>
+                    {t(`hp.tier${x.n}`)}{' '}
+                    <span className="he" lang="he">
+                      {TIER_HE[x.n - 1]}
+                    </span>
+                  </h3>
+                  <span className="hp-bar" aria-hidden="true">
+                    <span style={{ width: `${Math.round(p.share * 100)}%` }} />
+                  </span>
+                </div>
+              </div>
+              <ul className="hp-need">
+                {p.parts.map((q, i) => (
+                  <li key={i} className={q.have >= q.need ? 'ok' : ''}>
+                    <span aria-hidden="true">{q.have >= q.need ? '✓' : '○'}</span>{' '}
+                    {q.k === 'level'
+                      ? t('hp.need.level', { name: t(`hp.task.${q.task!}`), n: q.need, have: Math.min(q.have, q.need) })
+                      : t(`hp.need.${q.k}`, { n: q.need, have: Math.min(q.have, q.need) })}
+                  </li>
+                ))}
+              </ul>
+              <p className="hp-tier-act">
+                <a className={`hp-btn${p.earned ? '' : ' ghost'}`} href={`#/academy/hp-${x.n}${p.earned ? '' : '?sample'}`}>
+                  {p.earned ? t('hp.certOpen') : t('academy.sample')}
+                </a>
+              </p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
       <section className="hp-profile">
         <h2>{t('hp.profile')}</h2>
-        <p>{t('hp.days', { n: daysTrained(store) })}</p>
-        <details className="hp-how">
-          <summary>{t('hp.howH')}</summary>
-          <p>{t('hp.how')}</p>
-          <p>{t('hp.honest')}</p>
-        </details>
+        <ul className="hp-stats">
+          <li>
+            <b>{daysTrained(store)}</b>
+            <span>{t('hp.stat.days')}</span>
+          </li>
+          <li>
+            <b>{practiceDays(practice)}</b>
+            <span>{t('hp.stat.play')}</span>
+          </li>
+          <li>
+            <b>
+              {played.size}
+              <small>/{COURSE_GAMES.length}</small>
+            </b>
+            <span>{t('hp.stat.games')}</span>
+          </li>
+          <li>
+            <b>
+              {levelSum(store)}
+              <small>/{TASKS.length * MAX_LEVEL}</small>
+            </b>
+            <span>{t('hp.stat.levels')}</span>
+          </li>
+        </ul>
+      </section>
+
+      <section className="hp-about">
+        <h2 className="hp-h2">{t('hp.aboutH')}</h2>
+        <h3>{t('hp.about.whatH')}</h3>
+        <p>{t('hp.about.what')}</p>
+        <h3>{t('hp.about.skillsH')}</h3>
+        <ul>
+          {TASKS.map((x) => (
+            <li key={x}>
+              <b>{t(`hp.skill.${SKILL[x]}`)}</b> — {t(`hp.about.skill.${SKILL[x]}`)}
+            </li>
+          ))}
+        </ul>
+        <h3>{t('hp.about.dayH')}</h3>
+        <p>{t('hp.about.day', { n: PER_BLOCK })}</p>
+        <h3>{t('hp.about.levelsH')}</h3>
+        <p>{t('hp.about.levels', { up: Math.round(UP * 100), down: Math.round(DOWN * 100), max: MAX_LEVEL })}</p>
+        <h3>{t('hp.about.gamesH')}</h3>
+        <p>{t('hp.about.games')}</p>
+        <h3>{t('hp.about.certH')}</h3>
+        <p>
+          {t('hp.about.cert', {
+            l1: TIERS[0].level,
+            d1: TIERS[0].days,
+            g1: TIERS[0].games,
+            p1: TIERS[0].play,
+            l2: TIERS[1].level,
+            d2: TIERS[1].days,
+            g2: TIERS[1].games,
+            p2: TIERS[1].play,
+            l3: TIERS[2].level,
+            d3: TIERS[2].days,
+            p3: TIERS[2].play,
+          })}
+        </p>
+        <h3>{t('hp.about.whoH')}</h3>
+        <p>{t('hp.about.who')}</p>
+        <p className="hp-honest">{t('hp.honest')}</p>
       </section>
     </>
   );

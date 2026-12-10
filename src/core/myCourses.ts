@@ -21,7 +21,7 @@ import { chapterOn, readRambamDone } from './rambam';
 import { readTanyaDone } from './tanya';
 import { LIB_KEY, emptyStore, normStore, progressOf } from './library';
 import { JEWISH } from '../library/jewish';
-import { CH_KEY, MAX_LEVEL, TASKS, daysTrained, emptyStore as chEmpty, levelSum, normStore as chNorm } from './chochma';
+import { CH_KEY, MAX_LEVEL, TASKS, daysTrained, emptyStore as chEmpty, levelSum, normStore as chNorm } from './chochmaStore';
 import type { Course, CourseChoice, Pace } from './courses';
 
 export interface CourseRow {

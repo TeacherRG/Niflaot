@@ -15,6 +15,7 @@
 import { useEffect, useState } from 'react';
 import { track } from './analytics';
 import { addDays, restReason } from './restDays';
+import { practiceFromPage } from './chochmaGames';
 
 export const STUDY_KEY = 'niflaot:study-days';
 export const STUDY_EVENT = 'niflaot:study';
@@ -39,6 +40,8 @@ const parse = (k: string): any => {
 /** Игрок что-то сделал сегодня (ответ, отметка, слово): день засчитан. */
 export function markStudied() {
   const today = todayIso();
+  // «Хохма плиа»: игра курса на этой странице — практика сегодня (src/core/chochmaGames.ts)
+  practiceFromPage(today);
   const log: Record<string, number> = parse(STUDY_KEY) ?? {};
   const fix = parse(REPAIR_KEY);
   const repair = fix?.on === today && typeof fix.day === 'string' && !log[fix.day];

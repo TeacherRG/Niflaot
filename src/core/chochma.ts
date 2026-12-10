@@ -8,18 +8,13 @@
  *  - «Аналогии» (`analogy`, отношения): «A относится к B, как C — к ?» (src/chochma/analogies.ts).
  * Уровень каждого задания (1–10) подстраивается сам: блок из PER_BLOCK заданий, от 80 % верных — уровень выше, меньше 50 % — ниже.
  * Тренировка дня — по блоку каждого задания. localStorage `niflaot:chochma` = {lv: {задание: уровень}, d: {дата: {задание:
- * [верных, всего, уровень]}}} — только на устройстве.
+ * [верных, всего, уровень]}}, mx: {задание: самый высокий уровень}} — синхронизируется (mergeChochma).
  */
 import ASHREI from '../chochma/ashrei.json';
 import { RELATIONS, type Term } from '../chochma/analogies';
 
-export type Task = 'matrix' | 'ashrei' | 'analogy';
-export const TASKS: Task[] = ['matrix', 'ashrei', 'analogy'];
-export const SKILL: Record<Task, 'logic' | 'memory' | 'relations'> = { matrix: 'logic', ashrei: 'memory', analogy: 'relations' };
-export const MAX_LEVEL = 10;
-export const PER_BLOCK = 5;
-export const UP = 0.8;
-export const DOWN = 0.5;
+export * from './chochmaStore';
+import { MAX_LEVEL, type Task } from './chochmaStore';
 export type Lang = 'ru' | 'en' | 'de';
 
 // ——— случайность: одно зерно — одно и то же задание ———
@@ -214,62 +209,3 @@ export function makeItem(task: Task, level: number, seed: number): Item {
   return task === 'matrix' ? makeMatrix(level, seed) : task === 'ashrei' ? makeAshrei(level, seed) : makeAnalogy(level, seed);
 }
 
-// ——— уровни и хранилище ———
-export const CH_KEY = 'niflaot:chochma';
-export type Day = Partial<Record<Task, [number, number, number]>>;
-export interface ChStore {
-  lv: Partial<Record<Task, number>>;
-  d: Record<string, Day>;
-}
-export const emptyStore = (): ChStore => ({ lv: {}, d: {} });
-export function normStore(v: unknown): ChStore {
-  const s = emptyStore();
-  if (!v || typeof v !== 'object') return s;
-  const o = v as Partial<ChStore>;
-  for (const t of TASKS) {
-    const n = o.lv?.[t];
-    if (typeof n === 'number' && n >= 1 && n <= MAX_LEVEL) s.lv[t] = Math.round(n);
-  }
-  if (o.d && typeof o.d === 'object')
-    for (const [day, x] of Object.entries(o.d))
-      if (/^\d{4}-\d{2}-\d{2}$/.test(day) && x && typeof x === 'object') {
-        const out: Day = {};
-        for (const t of TASKS) {
-          const e = (x as Day)[t];
-          if (Array.isArray(e) && e.length === 3 && e.every((n) => typeof n === 'number')) out[t] = e;
-        }
-        s.d[day] = out;
-      }
-  return s;
-}
-export const levelOf = (s: ChStore, t: Task) => s.lv[t] ?? 1;
-/** новый уровень после блока */
-export function nextLevel(level: number, right: number, total: number) {
-  const acc = total ? right / total : 0;
-  return acc >= UP ? Math.min(MAX_LEVEL, level + 1) : acc < DOWN ? Math.max(1, level - 1) : level;
-}
-/** записать блок: верных из всего; уровень меняется */
-export function finishBlock(s: ChStore, t: Task, right: number, total: number, today: string): { store: ChStore; from: number; to: number } {
-  const from = levelOf(s, t);
-  const to = nextLevel(from, right, total);
-  const day = { ...(s.d[today] ?? {}) };
-  const was = day[t];
-  day[t] = was ? [was[0] + right, was[1] + total, to] : [right, total, to];
-  const d = { ...s.d, [today]: day };
-  // держим 120 дней
-  const keep = Object.keys(d).sort().slice(-120);
-  return { store: { lv: { ...s.lv, [t]: to }, d: Object.fromEntries(keep.map((k) => [k, d[k]])) }, from, to };
-}
-/** тренировка дня сделана — по блоку каждого задания */
-export const dayDone = (s: ChStore, today: string) => TASKS.every((t) => s.d[today]?.[t]);
-/** сколько дней тренировались */
-export const daysTrained = (s: ChStore) => Object.values(s.d).filter((x) => TASKS.some((t) => x[t])).length;
-/** уровень задания месяц назад (последний записанный до этого дня) — чтобы показать рост */
-export function levelBefore(s: ChStore, t: Task, day: string): number {
-  const days = Object.keys(s.d)
-    .filter((k) => k < day && s.d[k][t])
-    .sort();
-  return days.length ? s.d[days[days.length - 1]][t]![2] : 1;
-}
-/** все уровни вместе: 3 … 30 */
-export const levelSum = (s: ChStore) => TASKS.reduce((n, t) => n + levelOf(s, t), 0);
