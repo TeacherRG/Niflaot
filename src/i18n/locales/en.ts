@@ -3554,7 +3554,7 @@ const en: Messages = {
   'lib.certNeed': "The certificate — when the exams of all five shelves are passed.",
   'lib.academyMeta': "Shelves passed: {n} of {total} · books learned: {books} of {all}",
   'lib.tree.h': "The chain of the Torah",
-  'lib.tree.lead': "From Sinai to our days: each work stands on the ones before it. Coloured — books of this course (tap to open the card); dashed — books not yet in the course.",
+  'lib.tree.lead': "From Sinai to our days: each work stands on the ones before it. Colored — books of this course (tap to open the card); dashed — books not yet in the course.",
   'lib.tree.in': "book of the course",
   'lib.tree.out': "not yet in the course",
   'lib.tree.note': "This is one line — from Tanakh to the Shulchan Aruch and its commentaries. Other books of the course stand beside it: Rashi and Tosafot, Ramban, Chassidut, Mussar, Kabbalah.",
