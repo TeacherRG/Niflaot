@@ -150,7 +150,6 @@ function Home({ store }: { store: ChainStore }) {
                   <li key={l.id}>
                     <a className={`ml-card${all ? ' done' : ''}`} href={`#/chain/${l.id}`}>
                       <span className="ml-card-t">
-                        {all && '✓ '}
                         {l.title[lang]}
                       </span>
                       <span className="ml-card-he he" lang="he">
@@ -158,8 +157,9 @@ function Home({ store }: { store: ChainStore }) {
                       </span>
                       <span className="ml-card-s">
                         {t('ch.links', { n: pr.all })}
-                        {pr.got > 0 && ` · ${t('ch.got', { n: pr.got })}`}
+                        {pr.got > 0 && !all && ` · ${t('ch.got', { n: pr.got })}`}
                       </span>
+                      <CardState done={all} started={pr.got > 0} />
                     </a>
                   </li>
                 );
@@ -169,6 +169,17 @@ function Home({ store }: { store: ChainStore }) {
         ))}
       </div>
       <Colophon />
+    </>
+  );
+}
+
+// state on one line, the action on its own button (owner, 10.12.2026: «„в коллекции — учить“ непонятно» — same in «Цепочка»)
+function CardState({ done, started }: { done: boolean; started: boolean }) {
+  const { t } = useI18n();
+  return (
+    <>
+      {done && <span className="ml-card-state done">✓ {t('ch.stateDone')}</span>}
+      <span className="ml-card-go">▶ {t(done ? 'ch.goReview' : started ? 'ch.goOn' : 'ch.goLearn')}</span>
     </>
   );
 }
@@ -189,7 +200,6 @@ function Parts({ list, store }: { list: ChainList; store: ChainStore }) {
               <li key={i}>
                 <a className={`ml-card${done ? ' done' : ''}`} href={`#/chain/${list.id}/${i + 1}`}>
                   <span className="ml-card-t">
-                    {done && '✓ '}
                     {p.t?.[lang] ?? i + 1}
                   </span>
                   <span className="ml-card-he he" lang="he">
@@ -199,7 +209,8 @@ function Parts({ list, store }: { list: ChainList; store: ChainStore }) {
                       .join(' · ')}
                     …
                   </span>
-                  <span className="ml-card-s">{done ? t('ch.learnedPart') : t('ch.gotOf', { n: s?.[0] ?? 0, m: p.items.length })}</span>
+                  <span className="ml-card-s">{t('ch.gotOf', { n: s?.[0] ?? 0, m: p.items.length })}</span>
+                  <CardState done={done} started={(s?.[0] ?? 0) > 0} />
                 </a>
               </li>
             );
