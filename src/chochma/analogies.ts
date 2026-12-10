@@ -54,7 +54,7 @@ export const RELATIONS: Relation[] = [
   {
     id: 'month',
     from: 1,
-    t: { ru: 'праздник → его месяц', en: 'festival → its month', de: 'Fest → sein Monat' },
+    t: { ru: 'особый день → его месяц', en: 'special day → its month', de: 'besonderer Tag → sein Monat' },
     pairs: [
       [T('pesach', 'פֶּסַח', 'Песах', 'Pesach', 'Pessach'), T('nisan', 'נִיסָן', 'Нисан', 'Nissan', 'Nissan')],
       [T('shavuot', 'שָׁבוּעוֹת', 'Шавуот', 'Shavuot', 'Schawuot'), T('sivan', 'סִיוָן', 'Сиван', 'Sivan', 'Siwan')],
@@ -118,7 +118,7 @@ export const RELATIONS: Relation[] = [
     pairs: [
       [T('pesach', 'פֶּסַח', 'Песах', 'Pesach', 'Pessach'), T('matzah', 'מַצָּה', 'маца', 'matzah', 'Mazza')],
       [T('sukkot', 'סֻכּוֹת', 'Суккот', 'Sukkot', 'Sukkot'), T('sukkah', 'סֻכָּה', 'сукка', 'the sukkah', 'die Sukka')],
-      [T('chanukah', 'חֲנֻכָּה', 'Ханука', 'Chanukah', 'Chanukka'), T('menorah', 'חֲנֻכִּיָּה', 'ханукия', 'the menorah', 'der Chanukkaleuchter')],
+      [T('chanukah', 'חֲנֻכָּה', 'Ханука', 'Chanukah', 'Chanukka'), T('menorah', 'חֲנֻכִּיָּה', 'ханукия', 'the Chanukah menorah', 'der Chanukkaleuchter')],
       [T('purim', 'פּוּרִים', 'Пурим', 'Purim', 'Purim'), T('megillah', 'מְגִלַּת אֶסְתֵּר', 'Мегилат Эстер', 'the Megillah of Esther', 'die Megilla Esther')],
       [T('roshhashanah', 'רֹאשׁ הַשָּׁנָה', 'Рош ґа-Шана', 'Rosh Hashanah', 'Rosch Haschana'), T('shofar', 'שׁוֹפָר', 'шофар', 'the shofar', 'der Schofar')],
       [T('shavuot', 'שָׁבוּעוֹת', 'Шавуот', 'Shavuot', 'Schawuot'), T('matantorah', 'מַתַּן תּוֹרָה', 'дарование Торы', 'the giving of the Torah', 'die Gabe der Tora')],
@@ -143,7 +143,7 @@ export const RELATIONS: Relation[] = [
     t: { ru: 'место → что там было', en: 'place → what happened there', de: 'Ort → was dort geschah' },
     pairs: [
       [T('sinai', 'הַר סִינַי', 'гора Синай', 'Mount Sinai', 'der Berg Sinai'), T('matantorah', 'מַתַּן תּוֹרָה', 'дарование Торы', 'the giving of the Torah', 'die Gabe der Tora')],
-      [T('yericho', 'יְרִיחוֹ', 'Йерихо', 'Jericho', 'Jericho'), T('walls', 'נָפְלוּ הַחוֹמוֹת', 'пали стены', 'the walls fell', 'die Mauern fielen')],
+      [T('yericho', 'יְרִיחוֹ', 'Йерихо', 'Jericho', 'Jericho'), T('walls', 'נָפְלָה הַחוֹמָה', 'пала стена', 'the wall fell', 'die Mauer fiel')],
       [T('yamsuf', 'יַם סוּף', 'Ям Суф', 'the Sea of Reeds', 'Jam Suf'), T('split', 'קְרִיעַת הַיָּם', 'расступилось море', 'the sea split', 'das Meer teilte sich')],
       [T('moriah', 'הַר הַמּוֹרִיָּה', 'гора Мория', 'Mount Moriah', 'der Berg Morija'), T('akedah', 'עֲקֵדַת יִצְחָק', 'Акедат Ицхак', 'the binding of Yitzchak', 'die Bindung Jizchaks')],
       [T('shiloh', 'שִׁילֹה', 'Шило', 'Shiloh', 'Schilo'), T('mishkan', 'הַמִּשְׁכָּן עָמַד', 'стоял Мишкан', 'the Mishkan stood', 'der Mischkan stand')],
@@ -220,8 +220,8 @@ export const CATEGORIES: Category[] = [
     T('kislev', 'כִּסְלֵו', 'Кислев', 'Kislev', 'Kislew'),
     T('adar', 'אֲדָר', 'Адар', 'Adar', 'Adar'),
   ]),
-  C('avot', 1, { ru: 'праотцы', en: 'the Patriarchs', de: 'die Erzväter' }, [avraham, yitzchak, yaakov]),
-  C('imahot', 1, { ru: 'праматери', en: 'the Matriarchs', de: 'die Erzmütter' }, [sarah, rivkah, rachel, T('leah', 'לֵאָה', 'Лея', 'Leah', 'Lea')]),
+  C('avot', 1, { ru: 'праотцы', en: 'the Patriarchs', de: 'die Erzväter' }, [avraham, yitzchak, yaakov], ['prophets']),
+  C('imahot', 1, { ru: 'праматери', en: 'the Matriarchs', de: 'die Erzmütter' }, [sarah, rivkah, rachel, T('leah', 'לֵאָה', 'Лея', 'Leah', 'Lea')], ['prophets']),
   C('chumash', 3, { ru: 'книги Торы', en: 'books of the Torah', de: 'Bücher der Tora' }, [
     T('bereshit', 'בְּרֵאשִׁית', 'Берешит', 'Bereshit', 'Bereschit'),
     T('shemot', 'שְׁמוֹת', 'Шмот', 'Shemot', 'Schemot'),
@@ -247,7 +247,7 @@ export const CATEGORIES: Category[] = [
     T('yeshayahu', 'יְשַׁעְיָהוּ', 'Йешаяґу', 'Yeshayahu', 'Jeschajahu'),
     T('yechezkel', 'יְחֶזְקֵאל', 'Йехезкель', 'Yechezkel', 'Jecheskel'),
     T('yonah', 'יוֹנָה', 'Йона', 'Yonah', 'Jona'),
-  ], ['kings']),
+  ], ['kings', 'avot', 'imahot']),
   C('kings', 5, { ru: 'цари', en: 'kings', de: 'Könige' }, [
     T('shaul', 'שָׁאוּל', 'Шауль', 'Shaul', 'Schaul'),
     david,
@@ -270,8 +270,32 @@ export const CATEGORIES: Category[] = [
 ];
 
 /** украинский: интерфейс uk показывает русский контент, но названия курса — свои (ה — «г», без «э»); нет — по-русски */
+/** иврит интерфейса: подписи связей и групп (сами слова — на иврите, перевода под ними нет) */
+export const HE: Record<string, string> = {
+  'rel:month': 'יום מיוחד ← החודש שלו',
+  'rel:value': 'אות ← הגימטריה שלה',
+  'rel:creation': 'יום בבריאה ← מה נברא בו',
+  'rel:count': 'מה ← כמה',
+  'rel:symbol': 'חג ← המצווה, הסמל או המאורע שלו',
+  'rel:opposite': 'הפכים',
+  'rel:place': 'מקום ← מה קרה בו',
+  'rel:son': 'אב ← בן',
+  'rel:wife': 'איש ← אשתו',
+  'rel:student': 'רב ← תלמיד',
+  'cat:festivals': 'חגים',
+  'cat:months': 'חודשים',
+  'cat:avot': 'האבות',
+  'cat:imahot': 'האמהות',
+  'cat:chumash': 'חומשי התורה',
+  'cat:sons': 'בני יעקב — השבטים',
+  'cat:prophets': 'נביאים',
+  'cat:kings': 'מלכים',
+  'cat:bereshit': 'נזכר בשלושת הפסוקים הראשונים של התורה',
+  'cat:mishkan': 'כלי המשכן',
+};
+
 export const UK: Record<string, string> = {
-  'rel:month': 'свято → його місяць', pesach: 'Песах', nisan: 'Нісан', shavuot: 'Шавуот', sivan: 'Сіван', sukkot: 'Сукот', tishrei: 'Тішрей',
+  'rel:month': 'особливий день → його місяць', pesach: 'Песах', nisan: 'Нісан', shavuot: 'Шавуот', sivan: 'Сіван', sukkot: 'Сукот', tishrei: 'Тішрей',
   chanukah: 'Ханука', kislev: 'Кіслев', purim: 'Пурім', adar: 'Адар', tubishvat: 'Ту бі-Шват', shvat: 'Шват', tishabeav: 'Тиша бе-Ав', av: 'Ав',
   'rel:value': 'літера → її гематрія', 'rel:creation': 'день творіння → що створено', day1: 'день 1', light: 'світло', day2: 'день 2',
   rakia: 'небозвід', day3: 'день 3', land: 'суходіл і рослини', day4: 'день 4', lights: 'світила', day5: 'день 5', fish: 'риби й птахи',
@@ -281,7 +305,7 @@ export const UK: Record<string, string> = {
   megillah: 'Мегілат Естер', roshhashanah: 'Рош га-Шана', shofar: 'шофар', matantorah: 'дарування Тори', 'rel:opposite': 'протилежності',
   or: 'світло', choshech: 'темрява', yom: 'день', laylah: 'ніч', shamayim: 'небо', aretz: 'земля', chaim: 'життя', mavet: 'смерть',
   brachah: 'благословення', klalah: 'прокляття', tov: 'добро', ra: 'зло', 'rel:place': 'місце → що там було', sinai: 'гора Синай',
-  yericho: 'Єрихо', walls: 'упали стіни', yamsuf: 'Ям Суф', split: 'розступилося море', moriah: 'гора Морія', akedah: 'Акедат Іцхак',
+  yericho: 'Єрихо', walls: 'упала стіна', yamsuf: 'Ям Суф', split: 'розступилося море', moriah: 'гора Морія', akedah: 'Акедат Іцхак',
   shiloh: 'Шило', mishkan: 'стояв Мішкан', carmel: 'гора Кармель', fire: 'вогонь з неба', 'rel:son': 'батько → син', avraham: 'Аврагам',
   yitzchak: 'Іцхак', yaakov: 'Яаков', yosef: 'Йосеф', amram: 'Амрам', moshe: 'Моше', yishai: 'Ішай', david: 'Давид', shlomo: 'Шломо',
   'rel:wife': 'чоловік → дружина', adam: 'Адам', chavah: 'Хава', sarah: 'Сара', rivkah: 'Рівка', tzipporah: 'Ципора', boaz: 'Боаз',

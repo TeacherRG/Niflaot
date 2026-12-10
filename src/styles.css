@@ -5526,3 +5526,8 @@ html:has(.wd-keys) .admin-fab{display:none}
 /* на весь экран: текст не уходит под крестик и плеер */
 .shacharit-page.sd-v:fullscreen .shacharit-text,.shacharit-page.sd-v.sd-fullscreen-fallback .shacharit-text{padding-top:44px;padding-bottom:110px}
 }
+
+/* «Хохма плиа»: со страницы игры, открытой из занятия, — плашка обратно (ChochmaReturn.tsx) */
+.hp-return{position:fixed;left:50%;transform:translateX(-50%);top:calc(64px + env(safe-area-inset-top,0px));z-index:60;display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;background:var(--tchelet-deep);color:#fff;font-weight:600;font-size:14px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:calc(100vw - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[dir='rtl'] .hp-arr-back,html[dir='rtl'] .hp-arr{display:inline-block;transform:scaleX(-1)}
+@media print{.hp-return{display:none}}

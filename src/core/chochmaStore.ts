@@ -10,6 +10,8 @@ export type Task = 'matrix' | 'series' | 'ashrei' | 'places' | 'analogy' | 'odd'
 export const TASKS: Task[] = ['matrix', 'series', 'ashrei', 'places', 'analogy', 'odd'];
 export type Skill = 'logic' | 'memory' | 'relations';
 export const SKILLS: Skill[] = ['logic', 'memory', 'relations'];
+/** значки заданий (страница курса и «Академия»); «Ашрей» ≠ работа над ошибками (↻), «лишнее» ≠ «закрыть» (✕) */
+export const TASK_ICON: Record<Task, string> = { matrix: '▦', series: '⋯', ashrei: '⇇', places: '⌗', analogy: '⇄', odd: '≠' };
 export const SKILL: Record<Task, Skill> = { matrix: 'logic', series: 'logic', ashrei: 'memory', places: 'memory', analogy: 'relations', odd: 'relations' };
 export const MAX_LEVEL = 10;
 /** вопросов в блоке задания; в контрольном занятии — по CONTROL_PER на задание */
@@ -46,22 +48,43 @@ export function planOf(n: number, mistakes: number): Step[] {
 export const CH_KEY = 'niflaot:chochma';
 /** блоки дня по заданию: [верных, всего, уровень после последнего блока, время последнего блока (с)] */
 export type Day = Partial<Record<Task, [number, number, number, number?]>>;
-/** ошибка: задание, уровень, зерно — то же самое задание можно показать снова */
-export type Mistake = [Task, number, number];
+/** ошибка: задание, уровень, зерно — то же самое задание можно показать снова; четвёртое — когда записана (с) */
+export type Mistake = [Task, number, number, number?];
+/** дней с подробной записью; более ранние дни тренировки — только датой (`od`): хранилище не растёт годами */
+export const KEEP_DAYS = 120;
+/** решённых ошибок помним (чтобы другое устройство не вернуло их при слиянии) */
+export const FIXED_MAX = 60;
 export interface ChStore {
   lv: Partial<Record<Task, number>>;
   /** самый высокий уровень, до которого дошли (для сертификата: уровень может и опуститься) */
   mx: Partial<Record<Task, number>>;
   d: Record<string, Day>;
-  /** занятий пройдено; начатое — план и сделанные шаги */
+  /** более ранние дни тренировки — только даты */
+  od: string[];
+  /** занятий пройдено (= ld.length); пройденные занятия — id, чтобы два устройства не теряли занятия друг друга;
+   * начатое — id, план и сделанные шаги */
   n: number;
-  cur?: { plan: Step[]; done: number[] };
-  /** работа над ошибками */
+  ld: string[];
+  cur?: { id: string; plan: Step[]; done: number[] };
+  /** работа над ошибками; решённые — ключ → когда решена (с) */
   mk: Mistake[];
+  fx: Record<string, number>;
   /** контрольные: номер занятия → % верных */
   ctl: Record<string, number>;
 }
-export const emptyStore = (): ChStore => ({ lv: {}, mx: {}, d: {}, n: 0, mk: [], ctl: {} });
+export const emptyStore = (): ChStore => ({ lv: {}, mx: {}, d: {}, od: [], n: 0, ld: [], mk: [], fx: {}, ctl: {} });
+const nowSec = () => Math.floor(Date.now() / 1000);
+const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+/** старые дни — в даты, подробно — последние KEEP_DAYS */
+function compact(s: ChStore): ChStore {
+  const keys = Object.keys(s.d).sort();
+  if (keys.length <= KEEP_DAYS) return s;
+  const cut = keys.slice(0, keys.length - KEEP_DAYS);
+  const d = Object.fromEntries(keys.slice(-KEEP_DAYS).map((k) => [k, s.d[k]]));
+  const od = [...new Set([...s.od, ...cut.filter((k) => TASKS.some((t) => s.d[k][t]))])].sort().slice(-1000);
+  return { ...s, d, od };
+}
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const isTask = (t: unknown): t is Task => typeof t === 'string' && (TASKS as string[]).includes(t);
 function normStep(x: unknown): Step | null {
   if (!x || typeof x !== 'object') return null;
@@ -82,7 +105,7 @@ export function normStore(v: unknown): ChStore {
   }
   if (o.d && typeof o.d === 'object')
     for (const [day, x] of Object.entries(o.d))
-      if (/^\d{4}-\d{2}-\d{2}$/.test(day) && x && typeof x === 'object') {
+      if (DAY_RE.test(day) && x && typeof x === 'object') {
         const out: Day = {};
         for (const t of TASKS) {
           const e = (x as Day)[t] as unknown;
@@ -94,14 +117,31 @@ export function normStore(v: unknown): ChStore {
         }
         s.d[day] = out;
       }
-  if (typeof o.n === 'number' && o.n >= 0) s.n = Math.floor(o.n);
+  if (Array.isArray(o.od)) s.od = [...new Set(o.od.filter((k): k is string => typeof k === 'string' && DAY_RE.test(k) && !s.d[k]))].sort().slice(-1000);
+  const idOk = (x: unknown): x is string => typeof x === 'string' && /^[\w-]{1,24}$/.test(x);
+  if (Array.isArray(o.ld)) s.ld = [...new Set(o.ld.filter(idOk))].slice(-5000);
+  // старая запись — только число занятий
+  else if (typeof o.n === 'number' && o.n > 0) s.ld = Array.from({ length: Math.min(5000, Math.floor(o.n)) }, (_, i) => `l${i + 1}`);
+  s.n = s.ld.length;
   if (o.cur && Array.isArray(o.cur.plan)) {
     const plan = o.cur.plan.map(normStep).filter((x): x is Step => !!x);
-    const done = Array.isArray(o.cur.done) ? o.cur.done.filter((i) => typeof i === 'number' && i >= 0 && i < plan.length) : [];
-    if (plan.length) s.cur = { plan, done: [...new Set(done)].sort((a, b) => a - b) };
+    const done = Array.isArray(o.cur.done) ? o.cur.done.filter((i) => Number.isInteger(i) && i >= 0 && i < plan.length) : [];
+    const id = idOk(o.cur.id) ? o.cur.id : 'c' + s.n;
+    if (plan.length && !s.ld.includes(id)) s.cur = { id, plan, done: [...new Set(done)].sort((a, b) => a - b) };
   }
   if (Array.isArray(o.mk))
-    s.mk = o.mk.filter((m): m is Mistake => Array.isArray(m) && isTask(m[0]) && !!lvl(m[1]) && typeof m[2] === 'number').slice(-MISTAKES_MAX);
+    s.mk = o.mk
+      .filter((m): m is Mistake => Array.isArray(m) && isTask(m[0]) && !!lvl(m[1]) && Number.isInteger(m[2]) && (m[3] === undefined || Number.isFinite(m[3])))
+      .map((m): Mistake => [m[0], lvl(m[1]), m[2], m[3] ?? 0])
+      .slice(-MISTAKES_MAX);
+  if (o.fx && typeof o.fx === 'object')
+    s.fx = Object.fromEntries(
+      Object.entries(o.fx)
+        .filter(([k, x]) => /^[a-z]+:\d+:-?\d+$/.test(k) && typeof x === 'number' && Number.isFinite(x))
+        .sort((a, b) => a[1] - b[1])
+        .slice(-FIXED_MAX),
+    );
+  s.mk = s.mk.filter((m) => !(s.fx[mkKey(m)] >= (m[3] ?? 0)));
   if (o.ctl && typeof o.ctl === 'object')
     for (const [k, x] of Object.entries(o.ctl)) if (/^\d+$/.test(k) && typeof x === 'number' && x >= 0 && x <= 100) s.ctl[k] = x;
   // самый высокий — и из дней (старая запись без mx), и не ниже нынешнего
@@ -109,7 +149,7 @@ export function normStore(v: unknown): ChStore {
     const m = Math.max(s.mx[t] ?? 0, s.lv[t] ?? 0, ...Object.values(s.d).map((x) => x[t]?.[2] ?? 0));
     if (m) s.mx[t] = m;
   }
-  return s;
+  return compact(s);
 }
 export const levelOf = (s: ChStore, t: Task) => s.lv[t] ?? 1;
 export const maxLevelOf = (s: ChStore, t: Task) => s.mx[t] ?? levelOf(s, t);
@@ -124,45 +164,57 @@ export function finishBlock(s: ChStore, t: Task, right: number, total: number, t
   const to = nextLevel(from, right, total);
   const day = { ...(s.d[today] ?? {}) };
   const was = day[t];
-  const ts = Math.floor(Date.now() / 1000);
+  const ts = nowSec();
   day[t] = was ? [was[0] + right, was[1] + total, to, ts] : [right, total, to, ts];
   const d = { ...s.d, [today]: day };
-  // держим 400 дней тренировки
-  const keep = Object.keys(d).sort().slice(-400);
-  return { store: { ...s, lv: { ...s.lv, [t]: to }, mx: { ...s.mx, [t]: Math.max(s.mx[t] ?? 1, to) }, d: Object.fromEntries(keep.map((k) => [k, d[k]])) }, from, to };
+  return { store: compact({ ...s, lv: { ...s.lv, [t]: to }, mx: { ...s.mx, [t]: Math.max(s.mx[t] ?? 1, to) }, d }), from, to };
 }
-/** ошибки: добавить (то же задание — один раз), убрать решённую */
-const mkKey = (m: Mistake) => m.join(':');
+/** ошибки: добавить (то же задание — один раз; записанная заново — свежая), убрать решённую (запомнив, когда решена) */
+export const mkKey = (m: Mistake) => `${m[0]}:${m[1]}:${m[2]}`;
+const byTime = (a: Mistake, b: Mistake) => (a[3] ?? 0) - (b[3] ?? 0);
 export function addMistakes(s: ChStore, ms: Mistake[]): ChStore {
+  const ts = nowSec();
   const keys = new Set(ms.map(mkKey));
-  const fresh = [...new Map(ms.map((m) => [mkKey(m), m])).values()];
-  return { ...s, mk: [...s.mk.filter((m) => !keys.has(mkKey(m))), ...fresh].slice(-MISTAKES_MAX) };
+  const fresh = [...new Map(ms.map((m): [string, Mistake] => [mkKey(m), [m[0], m[1], m[2], ts]])).values()];
+  const fx = { ...s.fx };
+  for (const k of keys) delete fx[k];
+  return { ...s, fx, mk: [...s.mk.filter((m) => !keys.has(mkKey(m))), ...fresh].sort(byTime).slice(-MISTAKES_MAX) };
 }
 export function dropMistakes(s: ChStore, ms: Mistake[]): ChStore {
   const keys = new Set(ms.map(mkKey));
-  return { ...s, mk: s.mk.filter((m) => !keys.has(mkKey(m))) };
+  const ts = nowSec();
+  const fx = { ...s.fx };
+  for (const m of s.mk) if (keys.has(mkKey(m))) fx[mkKey(m)] = Math.max(ts, (m[3] ?? 0) + 1);
+  const trimmed = Object.entries(fx).sort((a, b) => a[1] - b[1]).slice(-FIXED_MAX);
+  return { ...s, fx: Object.fromEntries(trimmed), mk: s.mk.filter((m) => !keys.has(mkKey(m))) };
 }
 /** начать занятие (или продолжить начатое) */
 export function startLesson(s: ChStore): ChStore {
-  return s.cur ? s : { ...s, cur: { plan: planOf(s.n + 1, s.mk.length), done: [] } };
+  return s.cur ? s : { ...s, cur: { id: newId(), plan: planOf(s.n + 1, s.mk.length), done: [] } };
 }
 /** шаг занятия сделан; все шаги — занятие пройдено */
 export function stepDone(s: ChStore, i: number): { store: ChStore; finished: boolean } {
-  if (!s.cur) return { store: s, finished: false };
+  if (!s.cur || s.cur.done.includes(i)) return { store: s, finished: false };
   const done = [...new Set([...s.cur.done, i])].sort((a, b) => a - b);
-  if (done.length >= s.cur.plan.length) return { store: { ...s, n: s.n + 1, cur: undefined }, finished: true };
+  if (done.length >= s.cur.plan.length) {
+    const ld = [...s.ld, s.cur.id];
+    return { store: { ...s, ld, n: ld.length, cur: undefined }, finished: true };
+  }
   return { store: { ...s, cur: { ...s.cur, done } }, finished: false };
 }
 /** дней тренировки */
-export const daysTrained = (s: ChStore) => Object.values(s.d).filter((x) => TASKS.some((t) => x[t])).length;
+export const daysTrained = (s: ChStore) => s.od.length + Object.values(s.d).filter((x) => TASKS.some((t) => x[t])).length;
 /** все уровни вместе: 6 … 60 */
 export const levelSum = (s: ChStore) => TASKS.reduce((n, t) => n + levelOf(s, t), 0);
 /** продвижение по уровням: 0 у нетронутого курса … LEVELS_GAIN, когда все задания на 10 */
 export const LEVELS_GAIN = TASKS.length * (MAX_LEVEL - 1);
 export const levelGain = (s: ChStore) => levelSum(s) - TASKS.length;
+/** рост лучших уровней (не падает, когда уровень опустился) — одна мера на странице курса, в «Академии» и в «Моих курсах» */
+export const bestGain = (s: ChStore) => TASKS.reduce((n, t) => n + maxLevelOf(s, t), 0) - TASKS.length;
 
-/** два устройства: день — запись с бо́льшим числом вопросов; уровень — после последнего блока; самый высокий — больший;
- * занятия — где пройдено больше (с его начатым); ошибки — вместе; контрольные — лучший результат */
+/** два устройства: день — более поздняя запись; уровень — после последнего блока; самый высокий — больший; занятия — все пройденные
+ * обоими (начатое — то, что ещё не пройдено, с бо́льшим числом шагов); ошибки — вместе, кроме решённых позже записи; контрольные — лучший
+ * результат. Слияние перестановочно: от порядка a и b ничего не зависит */
 export function mergeChochma(a: ChStore, b: ChStore): ChStore {
   const out = emptyStore();
   for (const k of new Set([...Object.keys(a.d), ...Object.keys(b.d)])) {
@@ -185,13 +237,25 @@ export function mergeChochma(a: ChStore, b: ChStore): ChStore {
     const m = Math.min(MAX_LEVEL, Math.max(a.mx[t] ?? 0, b.mx[t] ?? 0, lv));
     if (m) out.mx[t] = m;
   }
-  const lead = b.n > a.n || (b.n === a.n && !a.cur && b.cur) ? b : a;
-  out.n = lead.n;
-  if (lead.cur) out.cur = lead.cur;
-  const seen = new Set<string>();
-  out.mk = [...a.mk, ...b.mk].filter((m) => !seen.has(mkKey(m)) && !!seen.add(mkKey(m))).slice(-MISTAKES_MAX);
+  out.od = [...new Set([...a.od, ...b.od])].filter((k) => !out.d[k]).sort();
+  out.ld = [...new Set([...a.ld, ...b.ld])].sort();
+  out.n = out.ld.length;
+  const curs = [a.cur, b.cur].filter((c): c is NonNullable<ChStore['cur']> => !!c && !out.ld.includes(c.id));
+  if (curs.length === 2 && curs[0].id === curs[1].id) out.cur = { ...curs[0], done: [...new Set([...curs[0].done, ...curs[1].done])].sort((x, y) => x - y) };
+  else if (curs.length) out.cur = [...curs].sort((x, y) => y.done.length - x.done.length || (x.id < y.id ? -1 : 1))[0];
+  for (const k of new Set([...Object.keys(a.fx), ...Object.keys(b.fx)])) out.fx[k] = Math.max(a.fx[k] ?? 0, b.fx[k] ?? 0);
+  out.fx = Object.fromEntries(Object.entries(out.fx).sort((x, y) => x[1] - y[1] || (x[0] < y[0] ? -1 : 1)).slice(-FIXED_MAX));
+  const mk = new Map<string, Mistake>();
+  for (const m of [...a.mk, ...b.mk]) {
+    const k = mkKey(m);
+    if ((mk.get(k)?.[3] ?? -1) < (m[3] ?? 0)) mk.set(k, m);
+  }
+  out.mk = [...mk.values()]
+    .filter((m) => !(out.fx[mkKey(m)] >= (m[3] ?? 0)))
+    .sort((x, y) => byTime(x, y) || (mkKey(x) < mkKey(y) ? -1 : 1))
+    .slice(-MISTAKES_MAX);
   for (const k of new Set([...Object.keys(a.ctl), ...Object.keys(b.ctl)])) out.ctl[k] = Math.max(a.ctl[k] ?? 0, b.ctl[k] ?? 0);
-  return out;
+  return compact(out);
 }
 
 // ——— сертификат: три ступени ———
@@ -199,14 +263,16 @@ export function mergeChochma(a: ChStore, b: ChStore): ChStore {
 export interface Tier {
   n: 1 | 2 | 3;
   level: number;
+  /** задания на память («Ашрей», память мест) — ниже: обратный ряд у взрослого в среднем ≈ 5 слов, у ребёнка 3–4 */
+  memory: number;
   lessons: number;
   games: number;
   play: number;
 }
 export const TIERS: Tier[] = [
-  { n: 1, level: 3, lessons: 10, games: 4, play: 5 },
-  { n: 2, level: 6, lessons: 30, games: COURSE_GAMES.length, play: 15 },
-  { n: 3, level: 9, lessons: 60, games: COURSE_GAMES.length, play: 30 },
+  { n: 1, level: 3, memory: 3, lessons: 10, games: 4, play: 5 },
+  { n: 2, level: 6, memory: 5, lessons: 30, games: COURSE_GAMES.length, play: 15 },
+  { n: 3, level: 9, memory: 7, lessons: 60, games: COURSE_GAMES.length, play: 30 },
 ];
 export interface TierPart {
   k: 'level' | 'lessons' | 'games' | 'play';
@@ -217,7 +283,7 @@ export interface TierPart {
 /** прогресс ступени: части (у каждой «есть / нужно»), доля 0…1, получена ли */
 export function tierProgress(s: ChStore, p: Practice, tier: Tier) {
   const parts: TierPart[] = [
-    ...TASKS.map((t): TierPart => ({ k: 'level', task: t, have: maxLevelOf(s, t), need: tier.level })),
+    ...TASKS.map((t): TierPart => ({ k: 'level', task: t, have: maxLevelOf(s, t), need: SKILL[t] === 'memory' ? tier.memory : tier.level })),
     { k: 'lessons', have: s.n, need: tier.lessons },
     { k: 'games', have: gamesPlayed(p).size, need: tier.games },
     { k: 'play', have: practiceDays(p), need: tier.play },

@@ -25,6 +25,7 @@ import { installTitleSync } from './core/pageMeta';
 import { DonateFab, UIContext, type Panel } from './components/ui';
 import { CoinToast } from './components/CoinToast';
 import { AlarmRinger } from './components/AlarmRinger';
+import { ChochmaReturn } from './components/ChochmaReturn';
 import { Tour } from './components/Tour';
 import { MovedApp } from './components/MovedApp';
 import { TabBar } from './components/TabBar';
@@ -416,6 +417,8 @@ function Site() {
       {slug !== 'koelet' && slug !== 'dreidel' && <DonateFab label={t('footer.donate')} />}
       <CoinToast />
       <AlarmRinger />
+      {/* «Хохма плиа»: на странице игры, открытой из занятия, — дорога обратно */}
+      <ChochmaReturn route={route} />
       {/* the app installed on the old address (niflaot.mychitas.app): once, how to install it again */}
       <MovedApp off={view === 'print' || slug === 'admin'} />
       {/* «Итоги месяца»: once, in the first days of a month, for the one that ended */}

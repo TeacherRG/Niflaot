@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
 import { Colophon } from './Colophon';
@@ -33,7 +33,8 @@ import {
   heNum,
   isControl,
   levelOf,
-  levelSum,
+  bestGain,
+  LEVELS_GAIN,
   makeItem,
   maxLevelOf,
   normStore,
@@ -57,8 +58,11 @@ import {
   type Skill,
   type Step,
   type Task,
+  BACK_FROM,
+  TASK_ICON,
 } from '../core/chochma';
-import { UK } from '../chochma/analogies';
+import { HE, UK } from '../chochma/analogies';
+import { RETURN_KEY } from './ChochmaReturn';
 import { COURSE_GAMES, CG_KEY, gamesPlayed, notePractice, practiceDays, readPractice, type Practice } from '../core/chochmaGames';
 import { useGames } from './GamesList';
 import './chochmaPage.css';
@@ -78,15 +82,21 @@ function writeStore(s: ChStore) {
   } catch {}
 }
 
-const ICON: Record<Task, string> = { matrix: '▦', series: '⋯', ashrei: '↺', places: '⌗', analogy: '⇄', odd: '✕' };
+const ICON = TASK_ICON;
 const SKILL_ICON: Record<Skill, string> = { logic: '🧩', memory: '🧠', relations: '🔗' };
 const TIER_HE = ['רֵאשִׁית חָכְמָה', 'דֶּרֶךְ חָכְמָה', 'חָכְמָה פְּלִיאָה'];
 const gameOf = (id: string) => COURSE_GAMES.find((g) => g.id === id)!;
 
 /** одно задание очереди: задание, уровень, зерно (по ним его можно показать снова — «работа над ошибками») */
-type Q = { task: Task; level: number; seed: number };
+/** вопрос: задание, уровень, зерно; в работе над ошибками — `orig`, ошибка, к которой он (задание того же вида и уровня, но с новыми данными) */
+type Q = { task: Task; level: number; seed: number; orig?: Mistake };
 type Outcome = { q: Q; ok: boolean };
-const toMistake = (q: Q): Mistake => [q.task, q.level, q.seed];
+const toMistake = (q: Q): Mistake => q.orig ?? [q.task, q.level, q.seed];
+/** повторить ошибку — не тот же вопрос (ответ уже показан, его просто вспомнят), а того же вида и уровня с новым зерном */
+const reviewQueue = (mk: Mistake[]): Q[] => {
+  const now = Math.floor(Date.now() / 1000);
+  return mk.slice(0, REVIEW_MAX).map((m, i) => ({ task: m[0], level: m[1], seed: (m[2] * 7 + now + i * 7919) % 1_000_000_007, orig: m }));
+};
 const newSeed = () => Math.floor(Math.random() * 1e9);
 const block = (task: Task, level: number, n: number): Q[] => Array.from({ length: n }, () => ({ task, level, seed: newSeed() }));
 
@@ -98,18 +108,29 @@ type Run = { k: 'free'; task: Task } | { k: 'lesson' } | { k: 'mistakes' };
  * (src/core/chochma.ts): программа занятий (по заданию на каждую способность и игра сайта; работа над ошибками; каждое пятое —
  * контрольное), шесть заданий для свободной тренировки, игры сайта — практика, сертификат из трёх ступеней.
  */
+const runOf = (view?: string): Run | null =>
+  view === 'lesson' ? { k: 'lesson' } : view === 'mistakes' ? { k: 'mistakes' } : view && (TASKS as string[]).includes(view) ? { k: 'free', task: view as Task } : null;
+
 export function ChochmaPage({ view }: { view?: string }) {
   const { t } = useI18n();
   const adults = useMode() === 'adults';
   const [store, setStore] = useState(readStore);
   const [practice, setPractice] = useState(readPractice);
-  const [run, setRun] = useState<Run | null>(() => (view === 'lesson' ? { k: 'lesson' } : view === 'mistakes' ? { k: 'mistakes' } : view && (TASKS as string[]).includes(view) ? { k: 'free', task: view as Task } : null));
-  // игры, уже сыгранные сегодня (их плитки знают это и без markStudied на странице игры) — тоже практика курса
-  // закрыть занятие или задание; открытое по адресу (#/chochma/lesson) — вернуться на страницу курса
-  const close = () => {
-    setRun(null);
-    if (location.hash !== '#/chochma') location.replace('#/chochma');
+  // занятие и задания — в адресе (#/chochma/lesson, /matrix, /mistakes): «Назад» с игры возвращает в занятие
+  const run = runOf(view);
+  const pushed = useRef(false);
+  const open = (r: Run) => {
+    pushed.current = true;
+    location.hash = `#/chochma/${r.k === 'free' ? r.task : r.k}`;
   };
+  // закрыть: открыли отсюда — шаг назад в истории; пришли по ссылке — на страницу курса
+  const close = () => {
+    if (pushed.current) {
+      pushed.current = false;
+      history.back();
+    } else location.replace('#/chochma');
+  };
+  // игры, уже сыгранные сегодня (их плитки знают это и без markStudied на странице игры) — тоже практика курса
   const games = useGames();
   const playedNow = games.filter((g) => g.done && COURSE_GAMES.some((c) => c.href === g.href)).map((g) => g.href).join();
   useEffect(() => {
@@ -173,7 +194,7 @@ export function ChochmaPage({ view }: { view?: string }) {
         ) : run?.k === 'lesson' ? (
           <LessonRun store={store} practice={practice} save={save} today={today} adults={adults} onClose={close} />
         ) : (
-          <Home store={store} practice={practice} today={today} onRun={setRun} />
+          <Home store={store} practice={practice} today={today} onRun={open} />
         )}
       </div>
       <Colophon />
@@ -207,7 +228,7 @@ function FreeRun({ task, store, save, today, onClose }: { task: Task; store: ChS
 /** работа над ошибками вне занятия */
 function MistakesRun({ store, save, onClose }: { store: ChStore; save: (s: ChStore) => void; onClose: () => void }) {
   const { t } = useI18n();
-  const queue = useMemo(() => store.mk.slice(0, REVIEW_MAX).map(([task, level, seed]) => ({ task, level, seed })), []); // eslint-disable-line react-hooks/exhaustive-deps
+  const queue = useMemo(() => reviewQueue(store.mk), []); // eslint-disable-line react-hooks/exhaustive-deps
   if (!queue.length) return <EmptyMistakes onClose={onClose} />;
   return (
     <Session
@@ -229,6 +250,7 @@ function EmptyMistakes({ onClose }: { onClose: () => void }) {
   return (
     <section className="hp-end">
       <h2>{t('hp.mkNone')}</h2>
+      <p>{t('hp.mkHow')}</p>
       <button type="button" className="hp-btn" onClick={onClose}>
         {t('hp.toCourse')}
       </button>
@@ -249,23 +271,44 @@ const stepIcon = (s: Step) => (s.k === 'task' ? ICON[s.task] : s.k === 'review' 
 function LessonRun({ store, practice, save, today, adults, onClose }: { store: ChStore; practice: Practice; save: (s: ChStore) => void; today: string; adults: boolean; onClose: () => void }) {
   const { t } = useI18n();
   const [finished, setFinished] = useState<number | null>(null);
+  // шаг, итог которого на экране: он уже записан (закрыли на итоге — шаг не повторится), «Дальше» только переходит
+  const [hold, setHold] = useState<number | null>(null);
+  const shown = useRef<{ n: number; plan: Step[]; done: number[] } | null>(null);
+  const ended = useRef<number | null>(null);
+  // итог занятия по шагам (на этом экране; после перезагрузки — только «пройдено»)
+  const [got, setGot] = useState<{ step: Step; right: number; total: number }[]>([]);
   // начать занятие, если оно ещё не начато
   useEffect(() => {
     if (!readStore().cur && finished === null) save(startLesson(readStore()));
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  const cur = store.cur;
-  const n = store.n + 1;
-  const done = (i: number) => {
+  if (store.cur && hold === null) shown.current = { n: store.n + 1, plan: store.cur.plan, done: store.cur.done };
+  const record = (i: number, score?: { right: number; total: number }) => {
+    if (score && shown.current) setGot((g) => [...g, { step: shown.current!.plan[i], ...score }]);
     const r = stepDone(readStore(), i);
     save(r.store);
-    window.scrollTo({ top: 0 }); // следующий шаг (или итог) — с начала, не с места кнопки «Дальше»
+    setHold(i);
     if (r.finished) {
-      setFinished(r.store.n);
+      ended.current = r.store.n;
       markStudied();
-      feedback('perfect');
-      celebrate('grand', adults);
       earn('answer', `hp:${today}`);
     }
+  };
+  const next = () => {
+    setHold(null);
+    window.scrollTo({ top: 0 }); // следующий шаг (или итог) — с начала, не с места кнопки «Дальше»
+    if (ended.current !== null) {
+      setFinished(ended.current);
+      // праздник — по результату: занятие пройдено всегда, но конфетти — за хорошую работу
+      const right = got.reduce((n, x) => n + x.right, 0);
+      const total = got.reduce((n, x) => n + x.total, 0);
+      const acc = total ? right / total : 1;
+      feedback(acc >= 0.6 ? 'perfect' : 'finish');
+      celebrate(acc >= 0.8 ? 'grand' : acc >= 0.6 ? 'big' : 'small', adults);
+    }
+  };
+  const step1 = (i: number) => {
+    record(i);
+    next();
   };
 
   if (finished !== null)
@@ -275,60 +318,108 @@ function LessonRun({ store, practice, save, today, adults, onClose }: { store: C
           🎓
         </p>
         <h2>{t('hp.lessonDone', { n: finished })}</h2>
+        {got.length ? (
+          <ul className="hp-sum">
+            {got.map((x, k) => (
+              <li key={k} className={x.right === x.total ? 'ok' : x.right / x.total < 0.5 ? 'low' : ''}>
+                <span aria-hidden="true">{stepIcon(x.step)}</span> {stepName(t, x.step)}
+                <b>
+                  {x.right}/{x.total}
+                </b>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        {store.mk.length ? <p className="hp-note">{t('hp.sumMistakes', { n: store.mk.length })}</p> : null}
         <p>{isControl(finished + 1) ? t('hp.nextControl') : t('hp.nextLesson', { n: finished + 1 })}</p>
         <div className="hp-end-btns">
           <button type="button" className="hp-btn" onClick={onClose}>
             {t('hp.toCourse')}
           </button>
+          {store.mk.length ? (
+            <a className="hp-btn ghost" href="#/chochma/mistakes">
+              {t('hp.mkNow')}
+            </a>
+          ) : null}
         </div>
       </section>
     );
+  const cur = shown.current;
   if (!cur) return null;
-  const i = cur.plan.findIndex((_, k) => !cur.done.includes(k));
-  const step = cur.plan[i];
+  const { n, plan } = cur;
+  const i = hold ?? plan.findIndex((_, k) => !cur.done.includes(k));
+  const step = plan[i];
+  if (!step) return null;
+  const isDone = (k: number) => cur.done.includes(k) || k === hold;
+  const isLast = plan.every((_, k) => k === i || cur.done.includes(k));
   const top = (
     <div className="hp-lesson-top">
       <button type="button" className="hp-x" onClick={onClose} aria-label={t('hp.close')}>
         ✕
       </button>
       <span className="hp-lesson-name">{isControl(n) ? t('hp.controlN', { n }) : t('hp.lessonN', { n })}</span>
-      <ol className="hp-lesson-steps" aria-label={t('hp.stepOf', { n: i + 1, total: cur.plan.length })}>
-        {cur.plan.map((s, k) => (
-          <li key={k} className={cur.done.includes(k) ? 'd' : k === i ? 'c' : ''} title={stepName(t, s)}>
-            <span aria-hidden="true">{cur.done.includes(k) ? '✓' : stepIcon(s)}</span>
+      <ol className="hp-lesson-steps" aria-label={t('hp.stepOf', { n: i + 1, total: plan.length })}>
+        {plan.map((s, k) => (
+          <li key={k} className={isDone(k) ? 'd' : k === i ? 'c' : ''} title={stepName(t, s)}>
+            <span aria-hidden="true">{isDone(k) ? '✓' : stepIcon(s)}</span>
           </li>
         ))}
       </ol>
+      <p className="hp-lesson-now">
+        {t('hp.stepOf', { n: i + 1, total: plan.length })} · {stepName(t, step)}
+      </p>
     </div>
   );
   if (step.k === 'game')
     return (
       <>
         {top}
-        <GameStep id={step.id} played={!!practice[today]?.includes(step.id)} onDone={() => done(i)} />
+        <GameStep id={step.id} played={!!practice[today]?.includes(step.id)} last={isLast} onDone={() => step1(i)} />
       </>
     );
   return (
     <>
       {top}
-      <StepRun key={`${n}-${i}`} step={step} store={store} n={n} today={today} save={save} onDone={() => done(i)} onClose={onClose} />
+      <StepRun key={`${n}-${i}`} step={step} store={store} n={n} today={today} save={save} onRecord={(sc) => record(i, sc)} onNext={next} onSkip={() => step1(i)} onClose={onClose} last={isLast} />
     </>
   );
 }
 
 /** шаг-задание занятия: блок задания, работа над ошибками или контрольная */
-function StepRun({ step, store, n, today, save, onDone, onClose }: { step: Exclude<Step, { k: 'game' }>; store: ChStore; n: number; today: string; save: (s: ChStore) => void; onDone: () => void; onClose: () => void }) {
+function StepRun({
+  step,
+  store,
+  n,
+  today,
+  save,
+  onRecord,
+  onNext,
+  onSkip,
+  onClose,
+  last,
+}: {
+  step: Exclude<Step, { k: 'game' }>;
+  store: ChStore;
+  n: number;
+  today: string;
+  save: (s: ChStore) => void;
+  onRecord: (score: { right: number; total: number }) => void;
+  onNext: () => void;
+  onSkip: () => void;
+  onClose: () => void;
+  last: boolean;
+}) {
   const { t } = useI18n();
   const queue = useMemo(() => {
     if (step.k === 'task') return block(step.task, levelOf(store, step.task), PER_BLOCK);
-    if (step.k === 'review') return store.mk.slice(0, REVIEW_MAX).map(([task, level, seed]) => ({ task, level, seed }));
+    if (step.k === 'review') return reviewQueue(store.mk);
     return TASKS.flatMap((x) => block(x, levelOf(store, x), CONTROL_PER));
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  if (!queue.length) {
-    // ошибок уже нет (решены вне занятия) — шаг засчитан
-    onDone();
-    return null;
-  }
+  // ошибок уже нет (решены вне занятия или на другом устройстве) — шаг засчитан
+  useEffect(() => {
+    if (!queue.length) onSkip();
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!queue.length) return null;
   return (
     <Session
       title={step.k === 'task' ? `${t(`hp.task.${step.task}`)} · ${t('hp.level', { n: queue[0].level, max: MAX_LEVEL })}` : step.k === 'review' ? t('hp.mistakes') : t('hp.controlN', { n })}
@@ -357,16 +448,19 @@ function StepRun({ step, store, n, today, save, onDone, onClose }: { step: Exclu
         }
         save(s);
         markStudied();
+        onRecord({ right, total: out.length });
         return { right, total: out.length, lines, next: t('hp.nextStep') };
       }}
-      onContinue={onDone}
+      onContinue={onNext}
+      inLesson
+      last={last}
       onClose={onClose}
     />
   );
 }
 
 /** шаг «игра»: открыть игру курса; сыграна сегодня — дальше; можно пропустить */
-function GameStep({ id, played, onDone }: { id: string; played: boolean; onDone: () => void }) {
+function GameStep({ id, played, last, onDone }: { id: string; played: boolean; last: boolean; onDone: () => void }) {
   const { t } = useI18n();
   const g = gameOf(id);
   return (
@@ -385,12 +479,12 @@ function GameStep({ id, played, onDone }: { id: string; played: boolean; onDone:
       <div className="hp-end-btns">
         {played ? (
           <button type="button" className="hp-btn" onClick={onDone}>
-            {t('hp.nextStep')} →
+            {last ? t('hp.finishLesson') : t('hp.nextStep')} <Arr />
           </button>
         ) : (
           <>
-            <a className="hp-btn" href={g.href}>
-              {t('hp.gameOpen')} →
+            <a className="hp-btn" href={g.href} onClick={markReturn}>
+              {t('hp.gameOpen')} <Arr />
             </a>
             <button type="button" className="hp-btn ghost" onClick={onDone}>
               {t('hp.gameSkip')}
@@ -402,8 +496,22 @@ function GameStep({ id, played, onDone }: { id: string; played: boolean; onDone:
   );
 }
 
+/** со страницы игры — плашка «Вернуться к занятию» (ChochmaReturn.tsx) */
+const markReturn = () => {
+  try {
+    sessionStorage.setItem(RETURN_KEY, '#/chochma/lesson');
+  } catch {}
+};
+
 type EndInfo = { right: number; total: number; lines: string[]; next?: string };
 type Result = { right: boolean } | null;
+
+/** стрелка «дальше»: на иврите (справа налево) смотрит влево */
+const Arr = () => (
+  <span className="hp-arr" aria-hidden="true">
+    →
+  </span>
+);
 
 /** очередь заданий: по одному, ответ — объяснение — «Дальше»; в конце — итог от родителя */
 function Session({
@@ -413,6 +521,8 @@ function Session({
   onFinish,
   onContinue,
   onClose,
+  inLesson,
+  last,
 }: {
   title: string;
   intro?: string;
@@ -420,6 +530,9 @@ function Session({
   onFinish: (out: Outcome[]) => EndInfo;
   onContinue?: () => void;
   onClose: () => void;
+  /** шаг занятия: крестик — один, у занятия; `last` — последний шаг («Завершить занятие») */
+  inLesson?: boolean;
+  last?: boolean;
 }) {
   const { t } = useI18n();
   const adults = useMode() === 'adults';
@@ -465,7 +578,7 @@ function Session({
         <div className="hp-end-btns">
           {onContinue ? (
             <button type="button" className="hp-btn" onClick={onContinue} autoFocus>
-              {end.next ?? t('hp.nextStep')} →
+              {last ? t('hp.finishLesson') : (end.next ?? t('hp.nextStep'))} <Arr />
             </button>
           ) : null}
           <button type="button" className={`hp-btn${onContinue ? ' ghost' : ''}`} onClick={onClose}>
@@ -478,18 +591,20 @@ function Session({
   return (
     <section className="hp-run">
       <div className="hp-run-top">
-        <button type="button" className="hp-x" onClick={onClose} aria-label={t('hp.close')}>
-          ✕
-        </button>
+        {inLesson ? null : (
+          <button type="button" className="hp-x" onClick={onClose} aria-label={t('hp.close')}>
+            ✕
+          </button>
+        )}
         <span className="hp-run-name">{title}</span>
-        <span className="hp-dots" aria-label={t('hp.of', { n: k + 1, total: queue.length })}>
+        <span className="hp-dots" role="img" aria-label={t('hp.of', { n: k + 1, total: queue.length })}>
           {queue.map((_, i) => (
             <span key={i} className={i < k ? (out[i]?.ok ? 'd' : 'x') : i === k ? 'c' : ''} />
           ))}
         </span>
       </div>
       {intro && k === 0 && !res ? <p className="hp-intro">{intro}</p> : null}
-      {queue.length > PER_BLOCK && <p className="hp-run-task">{t(`hp.task.${q.task}`)}</p>}
+      {new Set(queue.map((x) => x.task)).size > 1 && <p className="hp-run-task">{t(`hp.task.${q.task}`)}</p>}
       {item.kind === 'matrix' ? (
         <Matrix key={k} item={item} res={res} onAnswer={answer} />
       ) : item.kind === 'series' ? (
@@ -504,11 +619,11 @@ function Session({
         <Odd key={k} item={item} res={res} onAnswer={answer} />
       )}
       {res && (
-        <div className={`hp-res ${res.right ? 'ok' : 'bad'}`}>
+        <div className={`hp-res ${res.right ? 'ok' : 'bad'}`} role="status">
           <p className="hp-res-h">{res.right ? t('hp.right') : t('hp.wrong')}</p>
           <Explain item={item} t={t} />
           <button type="button" className="hp-btn" onClick={next} autoFocus>
-            {k + 1 >= queue.length ? t('hp.finish') : t('hp.next')} →
+            {k + 1 >= queue.length ? t('hp.finish') : t('hp.next')} <Arr />
           </button>
         </div>
       )}
@@ -517,7 +632,8 @@ function Session({
 }
 
 function Home({ store, practice, today, onRun }: { store: ChStore; practice: Practice; today: string; onRun: (r: Run) => void }) {
-  const { t } = useI18n();
+  const { t, ui } = useI18n();
+  const adults = useMode() === 'adults';
   const n = store.n + 1;
   const plan = store.cur?.plan ?? planOf(n, store.mk.length);
   const doneSteps = store.cur?.done ?? [];
@@ -543,10 +659,10 @@ function Home({ store, practice, today, onRun }: { store: ChStore; practice: Pra
             פְּלִיאָה דַעַת מִמֶּנִּי
           </span>{' '}
           <span className="hp-motto-tr">
-            {t('hp.motto')} <small>({t('hp.mottoRef')})</small>
+            {ui === 'he' ? null : t('hp.motto')} <small>({t('hp.mottoRef')})</small>
           </span>
         </p>
-        <p className="hp-lead">{t('hp.lead')}</p>
+        <p className="hp-lead">{adults ? t('hp.lead', { every: CONTROL_EVERY }) : t('hp.leadKids')}</p>
         <AddCourse course="chochma" />
       </header>
 
@@ -566,7 +682,7 @@ function Home({ store, practice, today, onRun }: { store: ChStore; practice: Pra
           ))}
         </ol>
         <button type="button" className="hp-btn" onClick={() => onRun({ k: 'lesson' })}>
-          {store.cur ? t('hp.continue') : t('hp.start')} →
+          {store.cur ? t('hp.continue') : t('hp.start')} <Arr />
         </button>
       </section>
 
@@ -675,7 +791,7 @@ function Home({ store, practice, today, onRun }: { store: ChStore; practice: Pra
               <ul className="hp-need">
                 <li className={p.parts.filter((q) => q.k === 'level').every((q) => q.have >= q.need) ? 'ok' : ''}>
                   <span aria-hidden="true">{p.parts.filter((q) => q.k === 'level').every((q) => q.have >= q.need) ? '✓' : '○'}</span>{' '}
-                  {t('hp.need.levels', { n: x.level, have: p.parts.filter((q) => q.k === 'level' && q.have >= q.need).length, total: TASKS.length })}
+                  {t(x.memory === x.level ? 'hp.need.levels' : 'hp.need.levelsM', { n: x.level, m: x.memory, have: p.parts.filter((q) => q.k === 'level' && q.have >= q.need).length, total: TASKS.length })}
                 </li>
                 {p.parts
                   .filter((q) => q.k !== 'level')
@@ -719,8 +835,8 @@ function Home({ store, practice, today, onRun }: { store: ChStore; practice: Pra
           </li>
           <li>
             <b>
-              {levelSum(store)}
-              <small>/{TASKS.length * MAX_LEVEL}</small>
+              {bestGain(store)}
+              <small>/{LEVELS_GAIN}</small>
             </b>
             <span>{t('hp.stat.levels')}</span>
           </li>
@@ -742,7 +858,7 @@ function Home({ store, practice, today, onRun }: { store: ChStore; practice: Pra
         <h3>{t('hp.about.programH')}</h3>
         <p>{t('hp.about.program', { n: PER_BLOCK, every: CONTROL_EVERY, per: CONTROL_PER, from: REVIEW_FROM })}</p>
         <h3>{t('hp.about.levelsH')}</h3>
-        <p>{t('hp.about.levels', { up: Math.round(UP * 100), down: Math.round(DOWN * 100), max: MAX_LEVEL })}</p>
+        <p>{t('hp.about.levels', { up: Math.round(UP * 100), down: Math.round(DOWN * 100), max: MAX_LEVEL, n: PER_BLOCK, back: BACK_FROM })}</p>
         <h3>{t('hp.about.gamesH')}</h3>
         <p>{t('hp.about.games')}</p>
         <h3>{t('hp.about.certH')}</h3>
@@ -756,10 +872,12 @@ function Home({ store, practice, today, onRun }: { store: ChStore; practice: Pra
             d2: TIERS[1].lessons,
             g2: TIERS[1].games,
             p2: TIERS[1].play,
+            m2: TIERS[1].memory,
             l3: TIERS[2].level,
             d3: TIERS[2].lessons,
             g3: TIERS[2].games,
             p3: TIERS[2].play,
+            m3: TIERS[2].memory,
           })}
         </p>
         <h3>{t('hp.about.whoH')}</h3>
@@ -926,6 +1044,7 @@ function Ashrei({ item, res, onAnswer }: { item: AshreiItem; res: Result; onAnsw
   const { t } = useI18n();
   const kids = useMode() === 'kids';
   const [phase, setPhase] = useState<'ready' | 'show' | 'gap' | 'tap'>('ready');
+  useTopOn(phase === 'tap');
   const [shown, setShown] = useState(0);
   const [said, setSaid] = useState<number[]>([]);
   useShowResult(res);
@@ -942,8 +1061,8 @@ function Ashrei({ item, res, onAnswer }: { item: AshreiItem; res: Result; onAnsw
       const words = idx.map((i) => item.words[i]).join(' ');
       if (n < 3 || (words !== item.words.join(' ') && words !== [...item.words].reverse().join(' '))) break;
     }
-    // из двух слов порядок показа плитками справа налево — это и есть ответ: ставим их как показывали
-    return n === 2 ? [0, 1] : idx;
+    // из двух слов — любой порядок (как показывали — тоже): иначе ответ всегда «сначала левая»
+    return idx;
   }, [item]);
   // слово — ms, потом пустое мгновение (новое слово видно как новое)
   useEffect(() => {
@@ -1026,6 +1145,7 @@ function Places({ item, res, onAnswer }: { item: PlacesItem; res: Result; onAnsw
   const { t } = useI18n();
   const kids = useMode() === 'kids';
   const [phase, setPhase] = useState<'ready' | 'show' | 'ask'>('ready');
+  useTopOn(phase === 'ask' || phase === 'show');
   const [taps, setTaps] = useState<Record<string, number>>({});
   useShowResult(res);
   useEffect(() => {
@@ -1127,7 +1247,7 @@ function Analogy({ item, res, onAnswer }: { item: AnalogyItem; res: Result; onAn
         <div className="hp-an-pair">
           <TermView x={item.a} lang={lang} />
           <span className="hp-an-arrow" aria-hidden="true">
-            →
+            <Arr />
           </span>
           <TermView x={item.b} lang={lang} />
         </div>
@@ -1135,7 +1255,7 @@ function Analogy({ item, res, onAnswer }: { item: AnalogyItem; res: Result; onAn
         <div className="hp-an-pair">
           <TermView x={item.c} lang={lang} />
           <span className="hp-an-arrow" aria-hidden="true">
-            →
+            <Arr />
           </span>
           {res ? <TermView x={item.options[item.answer]} lang={lang} /> : <span className="hp-term hp-qm">?</span>}
         </div>
@@ -1190,12 +1310,20 @@ function Odd({ item, res, onAnswer }: { item: OddItem; res: Result; onAnswer: (o
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 /** название термина на языке страницы: украинскому — свои (`UK`), иначе — язык контента */
+/** фаза задания на память началась — шапка и поле на экране (страница могла остаться прокрученной вниз) */
+function useTopOn(on: boolean) {
+  useEffect(() => {
+    if (on) document.querySelector('.hp-run')?.scrollIntoView({ block: 'start' });
+  }, [on]);
+}
+
 function useName() {
   const { locale, ui } = useI18n();
   const lang = locale as Lang;
   return {
-    term: (x: { id?: string; ru: string; en: string; de: string }) => (ui === 'uk' && x.id && UK[x.id]) || x[lang],
-    label: (key: string, t: { ru: string; en: string; de: string }) => (ui === 'uk' && UK[key]) || t[lang],
+    // на иврите название — само слово (перевода под ним нет)
+    term: (x: { id?: string; he?: string; ru: string; en: string; de: string }) => (ui === 'he' && x.he) || (ui === 'uk' && x.id && UK[x.id]) || x[lang],
+    label: (key: string, t: { ru: string; en: string; de: string }) => (ui === 'he' && HE[key]) || (ui === 'uk' && UK[key]) || t[lang],
   };
 }
 
@@ -1215,7 +1343,7 @@ function Explain({ item, t }: { item: Item; t: T }) {
           {rows.map((r, i) => (
             <li key={i} className={i === 2 ? 'last' : ''}>
               <bdi className="he" lang="he" dir="rtl">
-                {r.map((c) => c.l.repeat(c.n)).join(gem ? ' ' : ' → ')}
+                {r.map((c) => c.l.repeat(c.n)).join(gem ? ' ' : ' ← ')}
               </bdi>
               {gem ? (
                 <bdi className="hp-expl-sum" dir="ltr">
@@ -1272,10 +1400,10 @@ function Explain({ item, t }: { item: Item; t: T }) {
       </p>
       <ul className="hp-expl-rows">
         <li>
-          <bdi>{cap(name.term(item.a))}</bdi> → <bdi>{name.term(item.b)}</bdi>
+          <bdi>{cap(name.term(item.a))}</bdi> <Arr /> <bdi>{name.term(item.b)}</bdi>
         </li>
         <li className="last">
-          <bdi>{cap(name.term(item.c))}</bdi> → <bdi>{name.term(d)}</bdi>
+          <bdi>{cap(name.term(item.c))}</bdi> <Arr /> <bdi>{name.term(d)}</bdi>
         </li>
       </ul>
     </div>

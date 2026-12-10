@@ -74,15 +74,10 @@ export function practiceFromPage(today: string) {
 }
 export function mergePractice(a: Practice, b: Practice): Practice {
   const out: Practice = {};
-  for (const d of new Set([...Object.keys(a), ...Object.keys(b)])) out[d] = [...new Set([...(a[d] ?? []), ...(b[d] ?? [])])].sort();
+  // последние 400 дней — как notePractice: хранилище аккаунта не растёт годами
+  for (const d of [...new Set([...Object.keys(a), ...Object.keys(b)])].sort().slice(-400)) out[d] = [...new Set([...(a[d] ?? []), ...(b[d] ?? [])])].sort();
   return out;
 }
 /** игры, сыгранные хоть раз; дни практики */
 export const gamesPlayed = (p: Practice) => new Set(Object.values(p).flat());
 export const practiceDays = (p: Practice) => Object.keys(p).length;
-/** «Практика дня» — по кругу: каждый день другая игра, все способности по очереди */
-export function gameOfDay(today: string): CourseGame {
-  const order = [0, 3, 5, 1, 4, 6, 2]; // логика, память, связи, …
-  const day = Math.floor(Date.parse(`${today}T12:00:00Z`) / 864e5);
-  return COURSE_GAMES[order[((day % 7) + 7) % 7]];
-}

@@ -40,6 +40,9 @@ function shuffle<T>(r: R, a: T[]): T[] {
   return b;
 }
 
+/** с этого уровня аналогии бывают и в обратную сторону */
+export const BACK_FROM = 7;
+
 // ——— «Матрицы мудрецов» ———
 export const ALEPHBET = 'אבגדהוזחטיכלמנסעפצקרשת'.split('');
 export const VALUE: Record<string, number> = Object.fromEntries(ALEPHBET.map((l, i) => [l, i < 10 ? i + 1 : i < 19 ? (i - 8) * 10 : (i - 17) * 100]));
@@ -63,6 +66,8 @@ export interface MatrixItem {
   b?: number;
 }
 const key = (c: Cell) => `${c.l}${c.n}`;
+/** «יי», «ייי» — так в сидурах пишут Имя: буква י не повторяется в клетке */
+const nameLike = (c: Cell) => c.l === 'י' && c.n > 1;
 /** правило по уровню */
 export const MATRIX_RULES: MatrixRule[] = ['seq', 'step', 'step', 'latin', 'latin2', 'sum', 'sum', 'diff', 'sum', 'diff'];
 
@@ -81,7 +86,10 @@ export function makeMatrix(level: number, seed: number): MatrixItem {
     const start = int(r, ALEPHBET.length - max);
     for (let row = 0; row < 3; row++) for (let col = 0; col < 3; col++) cells.push({ l: ALEPHBET[start + row * a + col * b], n: 1 });
   } else if (rule === 'latin' || rule === 'latin2') {
-    const letters = shuffle(r, ALEPHBET).slice(0, 3);
+    const letters = shuffle(
+      r,
+      ALEPHBET.filter((l) => l !== 'י'),
+    ).slice(0, 3);
     const shift = int(r, 2) ? 1 : 2;
     const sq = [0, 1, 2].map((row) => [0, 1, 2].map((col) => (col + row * shift) % 3));
     const nsq = [0, 1, 2].map((row) => [0, 1, 2].map((col) => ((col + row * (3 - shift)) % 3) + 1));
@@ -94,12 +102,13 @@ export function makeMatrix(level: number, seed: number): MatrixItem {
       const s = scales[row];
       const top = s === 100 ? 4 : 9;
       let x: number, y: number;
+      let z: number;
       do {
         x = 1 + int(r, top - 1);
         y = 1 + int(r, top - 1);
-      } while (rule === 'sum' ? x + y > top : x === y);
-      if (rule === 'diff' && x < y) [x, y] = [y, x];
-      const z = rule === 'sum' ? x + y : x - y;
+        if (rule === 'diff' && x < y) [x, y] = [y, x];
+        z = rule === 'sum' ? x + y : x - y;
+      } while ((rule === 'sum' ? x + y > top : x === y) || [x, y, z].some((v, col) => nameLike({ l: BY_VALUE[v * s], n: nOf(row, col) })));
       [x, y, z].forEach((v, col) => cells.push({ l: BY_VALUE[v * s], n: nOf(row, col) }));
     }
   }
@@ -107,7 +116,7 @@ export function makeMatrix(level: number, seed: number): MatrixItem {
   // неверные варианты — похожие: соседняя буква, буква из поля, другое число
   const near = new Map<string, Cell>();
   const idx = ALEPHBET.indexOf(ans.l);
-  const add = (c: Cell) => c.l && key(c) !== key(ans) && !near.has(key(c)) && near.set(key(c), c);
+  const add = (c: Cell) => c.l && !nameLike(c) && key(c) !== key(ans) && !near.has(key(c)) && near.set(key(c), c);
   for (const d of [1, -1, 2, -2, b ?? 3, -(b ?? 3)]) if (ALEPHBET[idx + d]) add({ l: ALEPHBET[idx + d], n: ans.n });
   for (const c of cells.slice(0, 8)) add({ l: c.l, n: ans.n });
   if (counts || rule === 'latin' || rule === 'latin2') for (const n of [1, 2, 3]) add({ l: ans.l, n });
@@ -195,7 +204,7 @@ export const relationsFor = (level: number) => RELATIONS.filter((x) => x.from <=
 export function makeAnalogy(level: number, seed: number): AnalogyItem {
   const r = rng(seed * 15485863 + level);
   const rel = pick(r, relationsFor(level));
-  const back = level >= 7 && r() < 0.4;
+  const back = level >= BACK_FROM && r() < 0.4;
   const pairs = rel.pairs.map(([x, y]) => (back ? [y, x] : [x, y]) as [Term, Term]);
   const mixed = shuffle(r, pairs);
   const p = mixed[0];

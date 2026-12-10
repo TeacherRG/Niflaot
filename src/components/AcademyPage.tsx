@@ -3,7 +3,7 @@ import { useI18n } from '../i18n';
 import { koeletProgress } from '../core/koelet';
 import { LIB_KEY, emptyStore, normStore, progressOf as libProgressOf } from '../core/library';
 import { JEWISH } from '../library/jewish';
-import { CH_KEY, LEVELS_GAIN, MAX_LEVEL, SKILL, TASKS, TIERS, emptyStore as chEmpty, levelGain, maxLevelOf, normStore as chNorm, tierProgress } from '../core/chochmaStore';
+import { CH_KEY, LEVELS_GAIN, MAX_LEVEL, SKILL, TASKS, TASK_ICON, TIERS, type Task, emptyStore as chEmpty, bestGain, maxLevelOf, normStore as chNorm, tierProgress } from '../core/chochmaStore';
 import { gamesPlayed, readPractice } from '../core/chochmaGames';
 import type { MessageKey } from '../i18n/locales/ru';
 import { TopBar } from './TopBar';
@@ -180,7 +180,7 @@ function libraryCertificate(kids: boolean): Certificate & { progress: Progress; 
 
 const HP_TIER_HE = ['רֵאשִׁית חָכְמָה', 'דֶּרֶךְ חָכְמָה', 'חָכְמָה פְּלִיאָה'];
 /** «Хохма плиа»: a certificate for each of the three stages; parts — the conditions of the stage, done — those met */
-function chochmaCertificates(): (Certificate & { progress: Progress; levels: string; days: number; games: number })[] {
+function chochmaCertificates(): (Certificate & { progress: Progress; levels: (readonly [Task, number])[]; days: number; games: number })[] {
   const st = chochmaStore();
   const pr = readPractice();
   const NAMES = [
@@ -196,11 +196,17 @@ function chochmaCertificates(): (Certificate & { progress: Progress; levels: str
       kind: 'chochma' as const,
       book: { id: `hp-${x.n}`, he: HP_TIER_HE[x.n - 1], name: name(x.n) },
       progress: { got: Math.round(p.share * 100), max: 100, done: p.done, parts: p.parts.length, complete: true, earned: p.earned },
-      levels: TASKS.map((t) => maxLevelOf(st, t)).join(' · '),
+      levels: TASKS.map((t) => [t, maxLevelOf(st, t)] as const),
       days: st.n,
       games: gamesPlayed(pr).size,
     };
   });
+}
+
+/** название «книги» сертификата; у «Хохма плиа» — из текстов интерфейса (есть и на украинском, и на иврите) */
+function bookName(c: Certificate, lang: keyof Certificate['book']['name'], t: ReturnType<typeof useI18n>['t']) {
+  if (c.kind === 'chochma') return t(`hp.tier${c.id.slice(3)}` as 'hp.tier1');
+  return c.book.name[lang];
 }
 
 function certTitle(c: Certificate, t: ReturnType<typeof useI18n>['t']) {
@@ -221,10 +227,10 @@ function certTitle(c: Certificate, t: ReturnType<typeof useI18n>['t']) {
 
 /** Under the title: the book (with its Hebrew name), or the discourse of «Хасидут» (no Hebrew there). */
 function certBook(c: Certificate, t: ReturnType<typeof useI18n>['t'], lang: Lang) {
-  if (c.kind === 'hemshech') return <>{t('academy.maamar', { name: c.book.name[lang] })}</>;
+  if (c.kind === 'hemshech') return <>{t('academy.maamar', { name: bookName(c, lang, t) })}</>;
   return (
     <>
-      {t('academy.book', { name: c.book.name[lang] })} · <span className="he" lang="he">{c.book.he}</span>
+      {t('academy.book', { name: bookName(c, lang, t) })} · <span className="he" lang="he">{c.book.he}</span>
     </>
   );
 }
@@ -253,7 +259,7 @@ function ChochmaCard({ certs }: { certs: ReturnType<typeof chochmaCertificates> 
           return (
             <li key={x} className="ac-card t-tchelet">
               <div className="ac-seal" aria-hidden="true">
-                {x === 'matrix' ? '▦' : x === 'ashrei' ? '↺' : '⇄'}
+                {TASK_ICON[x]}
               </div>
               <div className="ac-body">
                 <h3>
@@ -412,7 +418,7 @@ function Card({ c, p: game, href, extra, readHref, reading }: { c: Certificate; 
         <h3>
           {certTitle(c, t)}
           <small>
-            {t('academy.book', { name: c.book.name[lang] })} · <span className="he" lang="he">{c.book.he}</span>
+            {t('academy.book', { name: bookName(c, lang, t) })} · <span className="he" lang="he">{c.book.he}</span>
           </small>
         </h3>
         <Bar p={p} />
@@ -614,7 +620,7 @@ function WordsCard({ c, p, href = '#/words' }: { c: Certificate; p: Progress; hr
         <h3>
           {certTitle(c, t)}
           <small>
-            {c.book.name[lang]} · <span className="he" lang="he">{c.book.he}</span>
+            {bookName(c, lang, t)} · <span className="he" lang="he">{c.book.he}</span>
           </small>
         </h3>
         <div className="ac-bar" role="img" aria-label={`${v}%`}>
@@ -664,7 +670,7 @@ function NigunCard({ c, p, href }: { c: Certificate; p: Progress; href: string }
         <h3>
           {certTitle(c, t)}
           <small>
-            {c.book.name[lang]} · <span className="he" lang="he">{c.book.he}</span>
+            {bookName(c, lang, t)} · <span className="he" lang="he">{c.book.he}</span>
           </small>
         </h3>
         <Bar p={p} />
@@ -782,7 +788,7 @@ function CertificateView({ c, p, sample }: { c: Certificate; p: Progress; sample
         </p>
         <p className={`cert-book${c.kind === 'chochma' ? ' sm' : ''}`}>
           {c.kind === 'hemshech' && <>{HEMSHECH.title[lang]} · </>}
-          {c.book.name[lang]}{' '}
+          {bookName(c, lang, t)}{' '}
           {c.kind !== 'hemshech' && (
             <span className="he" lang="he">
               {torahBook ? torahBook.he : c.book.he}
@@ -792,7 +798,7 @@ function CertificateView({ c, p, sample }: { c: Certificate; p: Progress; sample
         {!sample && c.kind === 'library' && <p className="cert-result">{t('cert.libraryAll', { n: (c as { books?: number }).books ?? 75, exams: ((c as { exams?: number[] }).exams ?? []).join(' · ') })}</p>}
         {!sample && c.kind === 'chochma' && (
           <p className="cert-result">
-            {t('cert.chochmaAll', { levels: (c as { levels?: string }).levels ?? '', days: (c as { days?: number }).days ?? 0, games: (c as { games?: number }).games ?? 0 })}
+            {t('cert.chochmaAll', { levels: ((c as { levels?: (readonly [Task, number])[] }).levels ?? []).map(([x, l]) => `${t(`hp.task.${x}`)} ${l}`).join(' · '), days: (c as { days?: number }).days ?? 0, games: (c as { games?: number }).games ?? 0 })}
           </p>
         )}
         {!sample && c.kind === 'words' && <p className="cert-result">{t('cert.wordsAll', { n: p.max })}</p>}
@@ -868,7 +874,7 @@ export function AcademyPage({ id, variant, sample }: { id?: string; variant?: st
     const rows = [...torah, ...tanakh, ...hemshech, ...words, ...twCerts, ...nigun].map((c) => ({
       kind: c.kind,
       title: certTitle(c, t),
-      book: c.book.name[lang],
+      book: bookName(c, lang, t),
       p: c.progress,
       extra:
         c.kind === 'torah'
@@ -1125,7 +1131,7 @@ export function AcademyPage({ id, variant, sample }: { id?: string; variant?: st
         };
       case 'chochma': {
         const st = chochmaStore();
-        return { done: levelGain(st), total: LEVELS_GAIN, unit: 'academy.u.levels', href: '#/chochma' };
+        return { done: bestGain(st), total: LEVELS_GAIN, unit: 'academy.u.levels', href: '#/chochma' };
       }
       case 'koelet': {
         const k = koeletProgress();
@@ -1305,7 +1311,7 @@ export function AcademyPage({ id, variant, sample }: { id?: string; variant?: st
                     <a href={`#/academy/${c.id}`}>
                       <span aria-hidden="true">🎓</span>
                       <b>{certTitle(c, t)}</b>
-                      <small>{c.book.name[lang]}</small>
+                      <small>{bookName(c, lang, t)}</small>
                     </a>
                   </li>
                 ))}
@@ -1330,7 +1336,7 @@ export function AcademyPage({ id, variant, sample }: { id?: string; variant?: st
                     <li key={c.id}>
                       <a href={`#/academy/f/${facultyOf(c)}`}>
                         <b>{certTitle(c, t)}</b>
-                        <small>{c.book.name[lang]}</small>
+                        <small>{bookName(c, lang, t)}</small>
                         <span className="ac-bar" aria-hidden="true">
                           <span style={{ width: `${v}%` }} />
                         </span>

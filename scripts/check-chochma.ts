@@ -32,9 +32,9 @@ import {
   PLACES_COUNT,
   PLACES_GRID,
 } from '../src/core/chochma';
-import { CATEGORIES, RELATIONS, UK } from '../src/chochma/analogies';
-import { TIERS, mergeChochma, maxLevelOf, normStore, tierProgress, planOf, startLesson, stepDone, addMistakes, dropMistakes, isControl, levelGain, SKILL, GAME_ORDER, REVIEW_FROM } from '../src/core/chochmaStore';
-import { COURSE_GAMES, gameOfDay, gameOfRoute, mergePractice, normPractice, notePractice } from '../src/core/chochmaGames';
+import { CATEGORIES, HE, RELATIONS, UK } from '../src/chochma/analogies';
+import { TIERS, mergeChochma, maxLevelOf, normStore, tierProgress, planOf, startLesson, stepDone, addMistakes, dropMistakes, isControl, levelGain, SKILL, GAME_ORDER, REVIEW_FROM, daysTrained } from '../src/core/chochmaStore';
+import { COURSE_GAMES, gameOfRoute, mergePractice, normPractice, notePractice } from '../src/core/chochmaGames';
 import ru from '../src/i18n/locales/ru';
 
 let errors = 0;
@@ -74,6 +74,7 @@ for (let lv = 1; lv <= MAX_LEVEL; lv++)
     const it = makeMatrix(lv, s);
     const id = `matrix ${lv}/${s} (${it.rule})`;
     if (it.cells.length !== 9 || it.cells.some((c) => !ALEPHBET.includes(c.l) || c.n < 1 || c.n > 3)) fail(`${id}: bad cells`);
+    if ([...it.cells, ...it.options].some((c) => c.l === 'י' && c.n > 1)) fail(`${id}: «יי» — the way the Name is written`);
     if (it.options.length !== 6) fail(`${id}: ${it.options.length} options`);
     if (new Set(it.options.map(key)).size !== it.options.length) fail(`${id}: options repeat`);
     if (key(it.options[it.answer] ?? { l: '', n: 0 }) !== key(it.cells[8])) fail(`${id}: the answer is not the missing cell`);
@@ -150,18 +151,16 @@ for (const g of COURSE_GAMES) {
   if (gameOfRoute(`${g.href}/x/2`)?.id !== g.id) fail(`game ${g.id}: route not found`);
 }
 for (const k of ['logic', 'memory', 'relations']) if (COURSE_GAMES.filter((g) => g.skill === k).length < 2) fail(`skill ${k}: fewer than 2 games`);
-const week = new Set(Array.from({ length: 7 }, (_, i) => gameOfDay(`2026-12-${String(10 + i).padStart(2, '0')}`).id));
-if (week.size !== COURSE_GAMES.length) fail(`practice of the day: ${week.size} games in a week`);
 if (gameOfRoute('#/zipper') || gameOfRoute('#/')) fail('gameOfRoute: wrong match');
 let pr = notePractice('zip', '2026-12-10', {})!;
 if (notePractice('zip', '2026-12-10', pr) !== null) fail('practice: the same game twice a day');
 pr = notePractice('chain', '2026-12-10', pr)!;
 const pm = mergePractice(pr, normPractice({ '2026-12-10': ['zip', 'melt', 'nope'], '2026-12-09': ['groups'], bad: ['zip'] }));
-if (JSON.stringify(pm) !== JSON.stringify({ '2026-12-10': ['chain', 'melt', 'zip'], '2026-12-09': ['groups'] })) fail(`practice merge ${JSON.stringify(pm)}`);
+if (JSON.stringify(pm) !== JSON.stringify({ '2026-12-09': ['groups'], '2026-12-10': ['chain', 'melt', 'zip'] })) fail(`practice merge ${JSON.stringify(pm)}`);
 
 // ——— ступени ———
 for (let i = 1; i < TIERS.length; i++)
-  for (const k of ['level', 'days', 'games', 'play'] as const) if (TIERS[i][k] < TIERS[i - 1][k]) fail(`tier ${i + 1}: ${k} lower than tier ${i}`);
+  for (const k of ['level', 'lessons', 'games', 'play'] as const) if (TIERS[i][k] < TIERS[i - 1][k]) fail(`tier ${i + 1}: ${k} lower than tier ${i}`);
 if (TIERS.some((x) => x.games > COURSE_GAMES.length || x.level > MAX_LEVEL)) fail('tier: more than there is');
 const ex = (s: string) => {
   const src = (ru as Record<string, unknown>)[s];
@@ -210,6 +209,50 @@ let mk = addMistakes(emptyStore(), [['matrix', 3, 5], ['matrix', 3, 5], ['odd', 
 if (mk.mk.length !== 2) fail('mistakes: the same twice');
 mk = dropMistakes(mk, [['matrix', 3, 5]]);
 if (mk.mk.length !== 1 || mk.mk[0][0] !== 'odd') fail('mistakes: drop');
+// решённая ошибка не возвращается со старой копии (сервер сливает отправленное с сохранённым, и обратно)
+{
+  const before = addMistakes(emptyStore(), [['matrix', 3, 5], ['odd', 2, 9], ['series', 4, 1]]);
+  const after = dropMistakes(before, [['odd', 2, 9]]);
+  for (const m of [mergeChochma(after, before), mergeChochma(before, after), normStore(JSON.parse(JSON.stringify(mergeChochma(before, after))))])
+    if (m.mk.length !== 2 || m.mk.some((x) => x[0] === 'odd')) fail(`mistakes: a solved one came back ${JSON.stringify(m.mk)}`);
+  // та же ошибка снова — уже после решения — снова в очереди
+  const solvedLong = { ...after, fx: { 'odd:2:9': Math.floor(Date.now() / 1000) - 100 } };
+  const again = addMistakes(solvedLong, [['odd', 2, 9]]);
+  if (!mergeChochma(again, solvedLong).mk.some((x) => x[0] === 'odd') || !mergeChochma(solvedLong, again).mk.some((x) => x[0] === 'odd')) fail('mistakes: a new mistake after solving is lost');
+}
+// два устройства прошли каждое своё занятие — оба засчитаны; начатое на одном и пройденное на другом — не висит
+{
+  const base = startLesson(emptyStore());
+  const finish = (st: typeof base) => {
+    let x = startLesson(st);
+    const steps = x.cur!.plan.length;
+    for (let i = 0; i < steps; i++) x = stepDone(x, i).store;
+    return x;
+  };
+  const A = finish({ ...base, cur: undefined });
+  const B = finish({ ...base, cur: undefined });
+  const AB = mergeChochma(A, B);
+  if (AB.n !== 2 || mergeChochma(B, A).n !== 2) fail(`lessons: merge loses a lesson (${AB.n})`);
+  const doneHere = finish(base);
+  const stillThere = stepDone(base, 0).store;
+  if (mergeChochma(doneHere, stillThere).cur || mergeChochma(stillThere, doneHere).cur) fail('lessons: a finished lesson stays started');
+  // один шаг дважды — не засчитывается дважды
+  const twice = stepDone(stepDone(base, 0).store, 0);
+  if (twice.store.cur!.done.length !== 1 || twice.finished) fail('lessons: a step counted twice');
+  // одно и то же начатое на двух устройствах — шаги вместе
+  const c1 = stepDone(base, 0).store;
+  const c2 = stepDone(base, 1).store;
+  if (mergeChochma(c1, c2).cur?.done.length !== 2) fail('lessons: steps of the same lesson on two devices');
+  if (JSON.stringify(mergeChochma(c1, c2)) !== JSON.stringify(mergeChochma(c2, c1))) fail('merge is not commutative');
+}
+// старые дни — только датой, дней тренировки столько же
+{
+  const d: Record<string, unknown> = {};
+  for (let i = 0; i < 300; i++) d[new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10)] = { matrix: [3, 5, 4, 1000 + i] };
+  const big = normStore({ d });
+  if (Object.keys(big.d).length > 120 || daysTrained(big) !== 300) fail(`compaction: ${Object.keys(big.d).length} / ${daysTrained(big)}`);
+  if (JSON.stringify(big).length > 12000) fail(`store too big: ${JSON.stringify(big).length}`);
+}
 
 // ——— Ряды ———
 const HE_NUMS: Record<number, string> = { 1: 'א׳', 15: 'ט״ו', 16: 'ט״ז', 115: 'קט״ו', 345: 'שמ״ה', 613: 'תרי״ג', 999: 'תתקצ״ט' };
@@ -253,6 +296,7 @@ for (let lv = 1; lv <= MAX_LEVEL; lv++)
     if (categoryOf(it.cat).avoid?.includes(it.other) || categoryOf(it.other).avoid?.includes(it.cat)) fail(`${id}: groups that are easy to confuse`);
     if (categoryOf(it.cat).from > lv || categoryOf(it.other).from > lv) fail(`${id}: category too early`);
   }
+for (const k of [...RELATIONS.map((r) => `rel:${r.id}`), ...CATEGORIES.map((c) => `cat:${c.id}`)]) if (!HE[k] || /[a-z]/i.test(HE[k])) fail(`HE: no Hebrew label for ${k}`);
 for (const c of CATEGORIES) {
   for (const o of c.avoid ?? []) if (!categoryOf(o).avoid?.includes(c.id)) fail(`category ${c.id}: avoid ${o} not mutual`);
   if (c.terms.length < 3) fail(`category ${c.id}: fewer than 3`);

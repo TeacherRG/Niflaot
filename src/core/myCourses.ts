@@ -21,7 +21,7 @@ import { chapterOn, readRambamDone } from './rambam';
 import { readTanyaDone } from './tanya';
 import { LIB_KEY, emptyStore, normStore, progressOf } from './library';
 import { JEWISH } from '../library/jewish';
-import { CH_KEY, LEVELS_GAIN, emptyStore as chEmpty, levelGain, normStore as chNorm } from './chochmaStore';
+import { CH_KEY, LEVELS_GAIN, emptyStore as chEmpty, bestGain, normStore as chNorm } from './chochmaStore';
 import type { Course, CourseChoice, Pace } from './courses';
 
 export interface CourseRow {
@@ -137,7 +137,7 @@ function chochma(): CourseRow {
   try {
     store = chNorm(JSON.parse(localStorage.getItem(CH_KEY) ?? 'null'));
   } catch {}
-  const done = levelGain(store);
+  const done = bestGain(store);
   return { id: 'chochma', done, total: LEVELS_GAIN, next: String(store.n), finished: done >= LEVELS_GAIN, href: '#/chochma' };
 }
 

@@ -47,7 +47,7 @@
 .hp-q{font-size:18px;font-weight:600;margin:0 0 14px;text-align:center}
 .hp-qm{font-size:34px;color:var(--gold-deep);font-weight:700}
 
-.hp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:330px;margin:0 auto 18px}
+.hp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:min(330px,40svh);margin:0 auto 18px}
 .hp-cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:var(--surface);border:1.5px solid var(--line);border-radius:12px}
 .hp-cell.miss{border:2px dashed var(--gold)}
 .hp-cell.shown{border-style:solid;background:var(--gold-soft)}
@@ -184,7 +184,7 @@
 .hp-pl-cell.on{background:var(--tchelet-soft);border-color:var(--tchelet)}
 .hp-pl-cell.ok{background:var(--ok-deep,var(--ok));color:#fff;border-color:var(--ok-deep,var(--ok))}
 .hp-pl-cell.bad{background:var(--bad-deep,var(--bad));color:#fff}
-.hp-pl-cell.bad small{font-size:12px;opacity:.8}
+.hp-pl-cell.bad small{font-size:.6em;opacity:.9;text-decoration:line-through}
 .hp-pl-cell.miss{outline:3px solid var(--gold);outline-offset:-3px}
 .hp-ash-said li{position:relative}
 .hp-ash-said li.ok{border-style:solid;border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--surface))}
@@ -232,3 +232,32 @@
 .hp-about summary::marker{color:var(--tchelet-deep)}
 
 .hp-game-step a.hp-btn{text-decoration:none}
+
+/* занятие: что за шаг сейчас — словами (значки без подписи на телефоне не понять) */
+.hp-lesson-now{flex-basis:100%;margin:2px 0 0;font-size:14px;color:var(--muted)}
+/* итог занятия по шагам */
+.hp-sum{list-style:none;margin:10px auto 14px;padding:0;max-width:360px;display:grid;gap:6px;text-align:start}
+.hp-sum li{display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.hp-sum li b{margin-inline-start:auto}
+.hp-sum li.ok b{color:var(--ok-deep,var(--ok))}
+.hp-sum li.low b{color:var(--bad-deep,var(--bad))}
+/* матрица на низком экране (телефон боком): поле — по высоте, варианты — справа */
+@media (orientation:landscape) and (max-height:520px){
+  .hp-mx .hp-grid{max-width:min(240px,52svh)}
+  .hp-cell-l{font-size:26px}
+  .hp-cell-l.n2{font-size:21px}
+  .hp-cell-l.n3{font-size:17px}
+}
+/* маленький телефон: поле меньше, чтобы и варианты были на экране */
+@media (max-width:400px) and (max-height:760px){
+  .hp-grid{max-width:min(300px,34svh);gap:6px;margin-bottom:12px}
+  .hp-cell-l{font-size:28px}
+}
+/* тёмная тема: контраст текста кнопок-контуров, девиза, номеров ступеней */
+@media screen{
+  html[data-theme='dark'] .hp-btn.ghost{color:var(--tchelet-soft-text,#9cc3ee);border-color:#6f9fd6}
+  html[data-theme='dark'] .hp-motto .he{color:#9cc3ee}
+  html[data-theme='dark'] .hp-tier-n{color:#f0cf7a}
+}
+.hp-tier-n{color:color-mix(in srgb,var(--gold-deep) 80%,#000)}
+a.hp-btn{text-decoration:none}
