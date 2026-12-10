@@ -1090,6 +1090,7 @@ const de: Messages = {
   'read.chapter': 'Kapitel {n} von {total}',
   'listen.btn': 'Lektion anhören',
   'listen.btnPassage': 'Abschnitt anhören',
+  'listen.btnText': 'Text anhören',
   'listen.langLabel': "Was vorgelesen wird",
   'listen.langTr': "Übersetzung",
   'listen.play': 'Abspielen',

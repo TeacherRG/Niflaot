@@ -23,7 +23,8 @@ const pieces = (p: string): string[] => {
   return out;
 };
 
-export async function hemshechNarration(title: string, paras: string[], lang: NarrationLang): Promise<Narration> {
+/** `key` — the element a paragraph is read from (the Ramban's letter of «Святое чтение» uses its own: src/core/readingNarration.ts) */
+export async function hemshechNarration(title: string, paras: string[], lang: NarrationLang, key: (i: number) => string = hsKey): Promise<Narration> {
   const parts: Omit<NarrationPart, 'h'>[] = [];
   let text = spoken(sentence(title), lang);
   let seg: NonNullable<NarrationPart['seg']> = [{ n: countWords(text) }];
@@ -41,7 +42,7 @@ export async function hemshechNarration(title: string, paras: string[], lang: Na
       text = text ? `${text}\n\n${piece}` : piece;
       const n = countWords(piece);
       // a paragraph split between parts: the piece's words are counted from where it starts in the paragraph
-      seg.push(offset || n !== total ? { k: hsKey(i), n, o: offset, t: total } : { k: hsKey(i), n });
+      seg.push(offset || n !== total ? { k: key(i), n, o: offset, t: total } : { k: key(i), n });
       offset += n;
     }
   });

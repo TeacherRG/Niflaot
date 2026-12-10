@@ -302,7 +302,7 @@ export class Narrator extends DurableObject<TtsEnv> {
 
   private async speak(lang: string, text: string, voice: string, slug: string): Promise<Pcm> {
     const gate = this.env.GATE.get(this.env.GATE.idFromName('weur'), { locationHint: 'weur' });
-    const r = await gate.fetch('https://gate/speak', { method: 'POST', body: JSON.stringify({ lang, text, voice, cards: lang === 'he' && !parseTanakhSlug(slug) }) });
+    const r = await gate.fetch('https://gate/speak', { method: 'POST', body: JSON.stringify({ lang, text, voice, cards: lang === 'he' && slug.startsWith('lashon-') }) });
     if (r.ok) return { pcm: new Int16Array(await r.arrayBuffer()), rate: Number(r.headers.get('X-Rate')) || 24000 };
     const e = await r.json<{ quota?: 'day' | 'minute'; retry?: number; reason?: string; error?: string }>().catch(() => ({}) as { error?: string });
     if ('quota' in e && e.quota) throw new Quota(e.quota, e.retry ?? 60, e.reason ?? 'quota');
@@ -323,7 +323,7 @@ export class GeminiGate extends DurableObject<TtsEnv> {
     const store = this.ctx.storage;
     const now = Date.now();
 
-    // the Hebrew cards of «Святой язык» have a daily budget of their own (the Hebrew verses of a passage — not)
+    // the Hebrew cards of «Святой язык» (slugs `lashon-…`) have a daily budget of their own (the Hebrew of a passage or of «Святое чтение» — not)
     if (lang === 'he' && cards !== false) {
       const key = `he:${new Date(now).toISOString().slice(0, 10)}`;
       const used = (await store.get<number>(key)) ?? 0;

@@ -9,6 +9,9 @@ import { pausesOf, wordAt, wordStarts } from '../src/core/listenFollow';
 import { partHash } from '../src/core/speech';
 import { allPassages } from '../src/core/hemshech';
 import { hemshechNarration } from '../src/core/hemshechNarration';
+import { aliyahItems, hebrewGroups, heReading, textHebrew, textTranslation } from '../src/core/readingNarration';
+import { READING_TEXTS } from '../src/core/readingTexts';
+import { PARSHA_COUNT, parshaInfo } from '../src/core/chumash';
 
 let failed = 0;
 const fail = (m: string) => {
@@ -85,6 +88,53 @@ for (const { p } of allPassages())
     if (read.size !== p[lang].length) fail(`hemshech ${p.id} ${lang}: ${read.size} of ${p[lang].length} paragraphs read`);
   }
 
+// «Святое чтение» без записи чтеца: тексты «Основ веры», «Письмо Рамбана», все алиёт Хумаша — сегменты покрывают текст, Имени нет,
+// сокращения сказаны словами, часть ≤ 1200
+const nameLeft = (text: string) =>
+  text
+    .split(/[\s־]+/)
+    .map((x) => x.replace(/[\u0591-\u05C7[\]().,:;]/g, ''))
+    .find((w) => /יהוה|^[ובכלמה]{0,2}אלהי|^[ובכלמה]{0,2}אלהים$/.test(w));
+const checkReading = (what: string, n: { parts: { text: string; seg?: { n: number }[] }[] } | null, he: boolean) => {
+  if (!n?.parts.length) return fail(`${what}: nothing to read`);
+  for (const p of n.parts) {
+    parts++;
+    const words = p.text.split(/\s+/).filter(Boolean).length;
+    const seg = (p.seg ?? []).reduce((a, s) => a + s.n, 0);
+    if (words !== seg) fail(`${what}: ${words} words, segments ${seg}`);
+    if (p.text.length > 1200) fail(`${what}: a part of ${p.text.length} characters`);
+    if (he) {
+      const w = nameLeft(p.text);
+      if (w) fail(`${what}: a Name is said as written — ${w}`);
+      if (/[\u0591-\u05AF]/.test(p.text)) fail(`${what}: cantillation marks are sent to the voice`);
+      if (/(^|\s)(ה|וגו)['׳]|ז״ל/.test(p.text)) fail(`${what}: an abbreviation is not said in words`);
+    }
+  }
+};
+for (const x of READING_TEXTS) {
+  const data = JSON.parse(readFileSync(`public/reading/${x.file}.json`, 'utf8')) as { verses: string[]; translations?: Record<string, string[]> };
+  checkReading(`reading ${x.id} he`, await textHebrew(x.id, data.verses), true);
+  for (const lang of ['ru', 'en', 'de'] as const) if (data.translations?.[lang]) checkReading(`reading ${x.id} ${lang}`, await textTranslation(x.id, data.translations[lang], lang), false);
+}
+if (heReading("בָּרוּךְ ה' וגו'") !== 'בָּרוּךְ הַשֵּׁם וְגוֹמֵר') fail(`heReading: ${heReading("בָּרוּךְ ה' וגו'")}`);
+if (heReading('בְּרֵאשִׁ֖ית בָּרָ֣א אֱלֹהִ֑ים') !== 'בְּרֵאשִׁית בָּרָא אֱלֹקִים') fail(`heReading Bereshit: ${heReading('בְּרֵאשִׁ֖ית בָּרָ֣א אֱלֹהִ֑ים')}`);
+{
+  const books = new Map<string, Record<string, string>>();
+  for (let i = 0; i < PARSHA_COUNT; i++)
+    for (const a of parshaInfo(i).aliyot) {
+      if (!books.has(a.k)) books.set(a.k, JSON.parse(readFileSync(`public/reading/torah/text/${a.k}.json`, 'utf8')));
+      const book = books.get(a.k)!;
+      const keys = Object.keys(book);
+      const from = keys.indexOf(a.b);
+      const to = keys.indexOf(a.e);
+      if (from < 0 || to < from) {
+        fail(`chumash ${i} ${a.n}: ${a.b}–${a.e} not in the book`);
+        continue;
+      }
+      checkReading(`chumash ${parshaInfo(i).en} ${a.n}`, await hebrewGroups([{ label: '', items: aliyahItems(a.k, keys.slice(from, to + 1).map((r) => [r, book[r]])) }]), true);
+    }
+}
+
 // the address of a part is its text alone: the Russian recordings made before stay theirs
 const d0 = JSON.parse(readFileSync(`public/tanakh/${days[0]}`, 'utf8')) as SpokenDay;
 const n0 = await tanakhNarration(d0, 'neviim', 'en');
@@ -108,4 +158,4 @@ if (failed) {
   console.error(`✗ «Слушать» с подсветкой: ${failed} problems`);
   process.exit(1);
 }
-console.log(`✓ «Слушать» с подсветкой: ${parts} parts of ${days.length} days (ru, en, de, he) and the passages of «Ґемшех» — the segments cover the text; the Names in Hebrew; the words between the pauses`);
+console.log(`✓ «Слушать» с подсветкой: ${parts} parts of ${days.length} days (ru, en, de, he), the passages of «Ґемшех», the texts of «Святое чтение» and the Chumash — the segments cover the text; the Names in Hebrew; the words between the pauses`);
