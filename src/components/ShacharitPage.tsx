@@ -257,6 +257,8 @@ interface LineProps {
   active: number;
   /** вся строка уже прочитана */
   past: boolean;
+  /** прочитанное бледнее — только пока идёт чтение (▶ или пауза); просто нажатие на слово ничего не гасит (владелец, 10.12.2026) */
+  dim: boolean;
   onTap: (i: number) => void;
   translate?: boolean;
   glossary?: Record<string, string>;
@@ -312,7 +314,7 @@ function Notes({ keys }: { keys: string[] }) {
   );
 }
 
-const PrayerLine = memo(function PrayerLine({ line, tr, lang, pron, taamim, dir, active, past, onTap, translate = false, glossary = {}, glossLang = 'de' }: LineProps) {
+const PrayerLine = memo(function PrayerLine({ line, tr, lang, pron, taamim, dir, active, past, dim, onTap, translate = false, glossary = {}, glossLang = 'de' }: LineProps) {
   const he = (x: string) => (taamim ? x : stripTaamim(x));
   const trs = useMemo(
     () => (tr === 'he' ? [] : line.words.map((w) => (w.start ? cap : (x: string) => x)(translitSiddurToken(stripTaamim(w.he), lang, pron)))),
@@ -320,7 +322,7 @@ const PrayerLine = memo(function PrayerLine({ line, tr, lang, pron, taamim, dir,
   );
   const gap = (k: number) => (k === line.words.length - 1 ? line.words[k].gap.replace(/:$/, '.') : line.words[k].gap);
   const gloss = (w: Word, k: number) => (w.big ? cap : (x: string) => x)(glossOf(glossary, line.words, k));
-  const cls = (w: Word) => `rd-w${w.big ? ' sd-big' : ''}${w.i === active ? ' rd-on' : past || (active >= 0 && w.i < active) ? ' rd-past' : ''}`;
+  const cls = (w: Word) => `rd-w${w.big ? ' sd-big' : ''}${w.i === active ? ' rd-on' : dim && (past || (active >= 0 && w.i < active)) ? ' rd-past' : ''}`;
   if (tr === 'he' && !translate)
     return (
       <div className="shacharit-line he" dir="rtl" lang="he">
@@ -1010,6 +1012,7 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
                           dir={view.trDir}
                           active={shownActive >= line.first && shownActive <= line.last ? shownActive : -1}
                           past={shownActive > line.last}
+                          dim={hl !== 'stopped'}
                           onTap={onTap}
                           translate={!!glossFor(view.glossLang, prayer, section.key)}
                           glossary={glossaries[glossFor(view.glossLang, prayer, section.key)?.url ?? ''] ?? EMPTY}
