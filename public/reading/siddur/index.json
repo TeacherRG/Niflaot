@@ -153,6 +153,32 @@
     "en": "Yehalelucha — the closing blessing",
     "de": "Jehalelucha — der Schlusssegen"
    }
+  },
+  {
+   "title": "ואברהם זקן",
+   "t": {
+    "ru": "«Ве-Авраґам закен» — в Рош ходеш",
+    "en": "Ve-Avraham zaken — on Rosh Chodesh",
+    "de": "We-Awraham saken — an Rosch Chodesch"
+   }
+  }
+ ],
+ "rabbeinu-tam": [
+  {
+   "title": "קריאת שמע",
+   "t": {
+    "ru": "Шма Исраэль",
+    "en": "Shema Yisrael",
+    "de": "Schma Jisrael"
+   }
+  },
+  {
+   "title": "קדש והיה כי יביאך",
+   "t": {
+    "ru": "«Кадеш» и «Ве-ґая ки йевиаха» — по обычаю",
+    "en": "Kadesh and Vehaya ki yeviacha — by custom",
+    "de": "Kadesch und Wehaja ki jewiacha — nach Brauch"
+   }
   }
  ],
  "musaf": [
@@ -370,6 +396,16 @@
     "ru": "Ґа-мапиль",
     "en": "Hamapil",
     "de": "Ha-Mapil"
+   }
+  }
+ ],
+ "tefilat-haderech": [
+  {
+   "title": "תפלת הדרך",
+   "t": {
+    "ru": "Тфилат ґа-дерех — молитва в дорогу",
+    "en": "Tefilat HaDerech — the Traveler's Prayer",
+    "de": "Tefilat ha-Derech — Reisegebet"
    }
   }
  ],

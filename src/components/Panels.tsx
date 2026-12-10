@@ -353,11 +353,13 @@ export function Panels() {
                   </a>
                   {link('#/reading/siddur/shacharit', num('ש', true), t('reading.shacharit'))}
                   {link('#/reading/siddur/hallel', num('ה', true), t('reading.hallel'))}
+                  {link('#/reading/siddur/rabbeinu-tam', num('ר״ת', true), t('reading.rabbeinuTam'))}
                   {link('#/reading/siddur/musaf', num('מ', true), t('reading.musaf'))}
                   {link('#/reading/siddur/chanukah', num('נ', true), t('reading.chanukah'))}
                   {link('#/reading/siddur/mincha', num('מ', true), t('reading.mincha'))}
                   {link('#/reading/siddur/maariv', num('ע', true), t('reading.maariv'))}
                   {link('#/reading/siddur/bedtime', num('ל', true), t('reading.bedtime'))}
+                  {link('#/reading/siddur/tefilat-haderech', num('ד', true), t('reading.derech'))}
                   {link('#/reading/siddur/birkat-hamazon', num('ב', true), t('reading.birkat'))}
                   {link('#/reading/siddur/beginners', num('א', true), t('reading.beginners'))}
                 </div>
