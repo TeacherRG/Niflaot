@@ -5403,6 +5403,12 @@ button.wl-tile:hover{border-color:var(--tchelet,#2B4F95)}
 /* «Тающий стих» — Мишлей */
 .ml-pr .ml-pick select{font-size:17px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
 .ml-pr-preview{margin:10px 0;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.ml-pr-preview{touch-action:pan-y}
+.ml-pr-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}
+.ml-pr-ref{font-weight:600;color:var(--muted)}
+.ml-pr-arrow{min-width:44px;min-height:40px;border-radius:12px;border:1px solid var(--line);background:var(--plain,#fff);font-size:1.5rem;line-height:1;color:var(--ink);cursor:pointer}
+.ml-pr-arrow:disabled{opacity:.35;cursor:default}
+.ml-pr-done{border-color:var(--ok,#2e7d32);color:var(--ok,#2e7d32)}
 .ml-pr-he{font-size:29px;line-height:1.75;direction:rtl;unicode-bidi:isolate;margin:0;align-self:stretch;text-align:right;color:var(--tchelet-deep,#1F3D7A)}
 .ml-pr-tr{margin:0;font-style:italic}
 .ml-pr-tr small,.ml-jps{font-style:normal;color:var(--muted);font-size:12px}

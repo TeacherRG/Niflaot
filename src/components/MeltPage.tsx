@@ -109,6 +109,29 @@ const BOOK = {
     load: (c: number) => loadChapter(c).then((v) => v.map((he) => [he])),
   },
 } as const;
+/** первый стих после самого дальнего, что уже в коллекции или начат; ничего нет — стих по умолчанию */
+function nextFree(book: 'pr' | 'ps', store: MeltStore): [number, number] {
+  const b = BOOK[book];
+  const seen = new Set<string>([...(store.m ?? []), ...Object.keys(store.u)]);
+  let best: [number, number] | null = null;
+  for (const u of seen) {
+    const m = /^(pr|ps)(\d+):(\d+)$/.exec(u);
+    if (!m || m[1] !== book) continue;
+    const at: [number, number] = [Number(m[2]), Number(m[3]) + 1];
+    if (!best || at[0] > best[0] || (at[0] === best[0] && at[1] > best[1])) best = at;
+  }
+  if (!best) return [b.c, b.v];
+  let [c, v] = best;
+  for (;;) {
+    v++;
+    if (v > b.verses[c - 1]) {
+      if (c === b.verses.length) return best;
+      c++;
+      v = 1;
+    }
+    if (!seen.has(unitId(`${book}${c}`, v - 1))) return [c, v];
+  }
+}
 const bookOf = (id: string) => (mishleiOf(id) ? BOOK.pr : chapterOf(id) ? BOOK.ps : null);
 
 /** a chapter of Tehillim (verses, without a translation) or of Mishlei (with one) as a text */
@@ -289,8 +312,11 @@ function BookBox({ book, store, setStore }: { book: 'pr' | 'ps'; store: MeltStor
   const lang = locale as MeltLang;
   const today = todayIso();
   const b = BOOK[book];
-  const [c, setC] = useState<number>(b.c);
-  const [v, setV] = useState<number>(b.v);
+  // открывается на следующем стихе после самого дальнего, что уже в коллекции или выучен (владелец, 10.12.2026: «этот стих я уже прошёл»)
+  const [start] = useState(() => nextFree(book, store));
+  const [c, setC] = useState<number>(start[0]);
+  const [v, setV] = useState<number>(start[1]);
+  const swipe = useRef<{ x: number; y: number } | null>(null);
   const [rows, setRows] = useState<string[][] | null>(null);
   const [failed, setFailed] = useState(false);
   const [added, setAdded] = useState<string | null>(null);
@@ -312,6 +338,24 @@ function BookBox({ book, store, setStore }: { book: 'pr' | 'ps'; store: MeltStor
     setStore(next);
   };
   const href = (u: string) => `#/melt/${u.split(':')[0]}/${Number(u.split(':')[1]) + 1}`;
+  /** соседний стих (через границу главы) */
+  const step = (d: 1 | -1) => {
+    let nc = c;
+    let nv = verse + d;
+    if (nv < 1) {
+      if (c === 1) return;
+      nc = c - 1;
+      nv = b.verses[nc - 1];
+    } else if (nv > max) {
+      if (c === b.verses.length) return;
+      nc = c + 1;
+      nv = 1;
+    }
+    setC(nc);
+    setV(nv);
+    setAdded(null);
+  };
+  const done = learned(store.u[unit]);
   return (
     <section className={`ml-box ml-pr ml-${book}`}>
       <h2>
@@ -358,7 +402,34 @@ function BookBox({ book, store, setStore }: { book: 'pr' | 'ps'; store: MeltStor
       {failed ? (
         <p className="zip-how">{t('ml.notFound')}</p>
       ) : row ? (
-        <div className="ml-pr-preview">
+        <div
+          className="ml-pr-preview"
+          onTouchStart={(e) => (swipe.current = { x: e.touches[0].clientX, y: e.touches[0].clientY })}
+          onTouchEnd={(e) => {
+            const from = swipe.current;
+            swipe.current = null;
+            if (!from) return;
+            const dx = e.changedTouches[0].clientX - from.x;
+            const dy = e.changedTouches[0].clientY - from.y;
+            // свайп вбок: влево — следующий стих (как листать книгу), вправо — предыдущий
+            if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) step(dx < 0 ? 1 : -1);
+          }}
+        >
+          <div className="ml-pr-nav">
+            <button type="button" className="ml-pr-arrow" onClick={() => step(-1)} aria-label={t('ml.prPrev')} disabled={c === 1 && verse === 1}>
+              ‹
+            </button>
+            <span className="ml-pr-ref">{t(b.verse, { r: `${c}:${verse}` })}</span>
+            <button
+              type="button"
+              className="ml-pr-arrow"
+              onClick={() => step(1)}
+              aria-label={t('ml.prNext')}
+              disabled={c === b.verses.length && verse === max}
+            >
+              ›
+            </button>
+          </div>
           <p className="ml-pr-he he" lang="he" dir="rtl">
             {splitWords(row[0]).join(' ')}
           </p>
@@ -377,6 +448,10 @@ function BookBox({ book, store, setStore }: { book: 'pr' | 'ps'; store: MeltStor
                 {t('ml.addedGo')} →
               </a>
             </div>
+          ) : done ? (
+            <a className="btn ml-pr-done" href={href(unit)}>
+              ✓ {t('ml.prDone')} — {t('ml.prRepeat')}
+            </a>
           ) : mine.includes(unit) ? (
             <a className="btn" href={href(unit)}>
               ✓ {t('ml.prIn')} — {t('ml.prLearn')}
