@@ -30,6 +30,7 @@ export type SiddurCond =
   | 'erechapayim' // «אל ארך אפים» before the Torah reading
   | 'tishabav' // the day of Tisha b'Av (any prayer)
   | 'motzash' | 'vihinoam' // Maariv after Shabbat; «ויהי נועם» — not in a week with Yom Tov
+  | 'leap' // «ולכפרת פשע» в Мусафе Рош ходеш: високосный год, от Рош ходеш Мар-Хешван до Нисана
   | 'hallel' | 'halfhallel' // a day Hallel is said; half Hallel — Rosh Chodesh and the last days of Pesach
   | 'chanukah1'; // the first night of Chanukah — «שהחיינו» at the lighting (the night belongs to 25 Kislev, see `prayerDay`)
 
@@ -166,6 +167,8 @@ export function siddurConds(prayer: Prayer, iso: string, il = false): Set<Siddur
   const half = !full && ((out.has('rc') && m !== months.TISHREI) || (m === months.NISAN && day >= 15 && day <= (il ? 21 : 22)));
   if (full || half) out.add('hallel');
   if (half) out.add('halfhallel');
+  // «ולכפרת פשע» — в високосный год, до Рош ходеш Нисан (сидур Хабада; раввином не проверено); Мусаф Рош ходеш бывает с 30 тишрея
+  if (HDate.isLeapYear(hd.getFullYear()) && !(m >= months.NISAN && m <= months.ELUL) && !(m === months.TISHREI && day < 30)) out.add('leap');
   const purimDay = (hd.getMonth() === months.ADAR_I || hd.getMonth() === (HDate.isLeapYear(y) ? months.ADAR_II : months.ADAR_I)) &&
     (hd.getDate() === 14 || hd.getDate() === 15);
   const erevPesach = hd.getMonth() === months.NISAN && hd.getDate() === 14;

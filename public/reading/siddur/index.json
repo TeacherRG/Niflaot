@@ -155,6 +155,32 @@
    }
   }
  ],
+ "musaf": [
+  {
+   "title": "חצי קדיש",
+   "t": {
+    "ru": "Хаци кадиш",
+    "en": "Half Kaddish",
+    "de": "Halber Kaddisch"
+   }
+  },
+  {
+   "title": "תפילת מוסף",
+   "t": {
+    "ru": "Амида Мусафа · Рош ходеш",
+    "en": "Musaf Amidah · Rosh Chodesh",
+    "de": "Musaf-Amida · Rosch Chodesch"
+   }
+  },
+  {
+   "title": "קדיש שלם",
+   "t": {
+    "ru": "Полный кадиш",
+    "en": "Full Kaddish",
+    "de": "Ganzer Kaddisch"
+   }
+  }
+ ],
  "chanukah": [
   {
    "title": "הדלקת נרות חנוכה",

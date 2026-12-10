@@ -67,8 +67,8 @@ has('maariv', '2027-04-18', ['motzash'], ['vihinoam']); // Saturday night before
 
 // every condition in the text is one the calendar knows; every insertion is closed
 const KNOWN = new Set(['aseret', 'tal', 'geshem', 'bracha', 'matar', 'fast', 'av9', 'rc', 'pesach', 'sukkot', 'yaale', 'chanukah', 'purim', 'hanisim', 'havdalah', 'chazan',
-  'day1', 'day2', 'day3', 'day4', 'day5', 'day6', 'elul', 'tachanun', 'monthu', 'avinu', 'taanit', 'erechapayim', 'tishabav', 'motzash', 'vihinoam', 'hallel', 'halfhallel', 'chanukah1']);
-for (const prayer of ['shacharit', 'hallel', 'chanukah', 'mincha', 'maariv', 'birkat-hamazon']) {
+  'day1', 'day2', 'day3', 'day4', 'day5', 'day6', 'elul', 'tachanun', 'monthu', 'avinu', 'taanit', 'erechapayim', 'tishabav', 'motzash', 'vihinoam', 'hallel', 'halfhallel', 'chanukah1', 'leap']);
+for (const prayer of ['shacharit', 'hallel', 'musaf', 'chanukah', 'mincha', 'maariv', 'birkat-hamazon']) {
   const data = JSON.parse(readFileSync(`public/reading/siddur/${prayer}-he.json`, 'utf8')) as { sections: { title: string; lines: string[] }[] };
   let conds = 0;
   for (const s of data.sections)
@@ -78,7 +78,7 @@ for (const prayer of ['shacharit', 'hallel', 'chanukah', 'mincha', 'maariv', 'bi
       for (const m of open) ok(KNOWN.has(m[2]), `${prayer}: unknown condition ${m[2]}`);
       ok(open.length === (line.match(/⟦\/⟧/g) ?? []).length, `${prayer}: unclosed insertion in «${line.slice(0, 40)}…»`);
     }
-  ok(conds >= (prayer === 'hallel' ? 2 : prayer === 'chanukah' ? 1 : 6), `${prayer}: only ${conds} insertions marked`);
+  ok(conds >= (prayer === 'hallel' || prayer === 'musaf' ? 2 : prayer === 'chanukah' ? 1 : 6), `${prayer}: only ${conds} insertions marked`);
 }
 
 // Галель: полный — Ханука, Суккот, первые дни Песаха, Шавуот; половинный — Рош ходеш и последние дни Песаха
@@ -96,6 +96,11 @@ has('chanukah', '2026-12-05', ['chanukah1']); // 25 кислева
 has('chanukah', '2026-12-06', [], ['chanukah1']); // 26 кислева
 if (prayerDay('chanukah', new Date('2026-12-04T15:00:00Z'), 'Europe/Vienna') !== '2026-12-05') throw new Error('chanukah: evening = next day');
 has('hallel', '2027-01-05', [], ['hallel', 'halfhallel']); // будний день
+// Мусаф Рош ходеш: «ולכפרת פשע» — в високосный год до Нисана
+has('musaf', '2026-12-10', ['rc', 'leap', 'chanukah', 'hanisim']); // 1 тевета 5787 (високосный), Ханука
+has('musaf', '2027-03-09', ['rc', 'leap']); // 1 адара II 5787
+has('musaf', '2027-04-08', ['rc'], ['leap']); // 1 нисана 5787
+has('musaf', '2027-11-01', ['rc'], ['leap']); // 30 тишрея 5788 — обычный год
 
 if (failed) process.exit(1);
 console.log('✓ siddur-day: insertions by the calendar');

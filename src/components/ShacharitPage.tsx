@@ -96,7 +96,7 @@ interface Line {
  * Начало отдельной молитвы — черта и большая первая буква, без подписи (владелец, 25.11.2026): ⟦b1⟧…⟦b19⟧, ⟦after⟧ — благословения
  * Амиды, ⟦p⟧ — молитвы и благословения других разделов; ⟦pr-<ключ>⟧ — то же с названием над чертой (`siddur.p.<ключ>`). Название — не слово.
  */
-const BLESSING = /^(b\d+|after|p)$/;
+const BLESSING = /^(b\d+|bmusaf|after|p)$/;
 const PRAYER_NAME = /^pr-([a-z-]+)$/;
 const TOKEN = new RegExp(`⟦\\?(!?)([a-z0-9]+)⟧|⟦/⟧|⟦([a-z0-9-]+)⟧|${HEBREW_WORD.source}`, 'gu');
 /** что показывать: условия дня; `null` — всё, как в сидуре (с пометками) */
@@ -707,6 +707,8 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
     const c = todaysConds('shacharit');
     return c.has('hallel') ? 'full' : c.has('halfhallel') ? 'half' : null;
   }, []);
+  // Рош ходеш: после «У-ва ле-Цион» — Мусаф (владелец, 10.12.2026)
+  const musafToday = useMemo(() => todaysConds('shacharit').has('rc'), []);
   const lines = useMemo(() => (data ? markMinyan(data.sections, splitLines(data.sections, shown)) : []), [data, shown]);
   const words = useMemo(() => lines.flat().flatMap((l) => l.words), [lines]);
   const groups = useMemo(() => lines.map((section, si) => groupLines(si, section)), [lines]);
@@ -983,7 +985,7 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
           <>
             <p className="rd-hint no-print">{t(withAudio ? 'siddur.tapAudio' : 'shn.tap')}</p>
             {allInserts ? <p className="sd-auto no-print">{t('siddur.allNote')}</p> : shown && <TodayLine prayer={prayer} conds={shown} torah={torah} compact />}
-            {prayer === 'hallel' && <HallelBack />}
+            {(prayer === 'hallel' || prayer === 'musaf') && <SideBack side={prayer} />}
             <article className="shacharit-text">
               {sections.map((section, si) => (
                 <section className="shacharit-section" id={section.id} key={section.id}>
@@ -1040,11 +1042,12 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
                       </div>
                     );
                   })}
-                  {prayer === 'shacharit' && hallelToday && section.title === 'תפילת העמידה' && <HallelGo half={hallelToday === 'half'} />}
+                  {prayer === 'shacharit' && hallelToday && section.title === 'תפילת העמידה' && <SideGo side="hallel" half={hallelToday === 'half'} />}
+                  {prayer === 'shacharit' && musafToday && section.title === 'אשרי ובא לציון' && <SideGo side="musaf" />}
                 </section>
               ))}
             </article>
-            {prayer === 'hallel' && <HallelBack end />}
+            {(prayer === 'hallel' || prayer === 'musaf') && <SideBack side={prayer} end />}
             <div className="sd-progress sd-fs-progress" aria-hidden="true">
               <i ref={fsBarRef} />
             </div>
@@ -1131,7 +1134,7 @@ function Gap({ g }: { g?: string }) {
   );
 }
 
-const AMIDAH: readonly Prayer[] = ['shacharit', 'mincha', 'maariv', 'beginners'];
+const AMIDAH: readonly Prayer[] = ['shacharit', 'musaf', 'mincha', 'maariv', 'beginners'];
 
 /**
  * «Сегодня в сидуре: 3-й день Хануки — добавлено «Аль ґа-нисим», Галель; без Тахануна» — что календарь добавил и убрал
@@ -1288,14 +1291,20 @@ const ALIYAH_T: Record<'ru' | 'en' | 'de', Record<string, string>> = {
 /** `#/reading/siddur` без молитвы — молитва по времени (`prayerNow`); адрес меняется без новой записи в истории */
 /** куда вернуться из Галеля: номер раздела Шахарита в файле молитвы — «Чтение Торы» (нет его сегодня — следующий) */
 const BACK_KEY = 'niflaot:siddur-back';
-const AFTER_HALLEL = 9;
+/** раздел Шахарита, куда возвращаться: после Галеля — «Чтение Торы», после Мусафа — «Кавэ» (в Рош ходеш Песнь дня — после Галеля) */
+const AFTER = { hallel: 9, musaf: 13 } as const;
+type Side = keyof typeof AFTER;
+const SIDE_T = {
+  hallel: { go: 'siddur.hl.go', back: 'siddur.hl.back', done: 'siddur.hl.done', next: 'siddur.hl.next', ret: 'siddur.hl.return' },
+  musaf: { go: 'siddur.mf.go', back: 'siddur.hl.back', done: 'siddur.mf.done', next: 'siddur.mf.next', ret: 'siddur.hl.return' },
+} as const;
 
-/** карточка в конце Амиды Шахарита в день Галеля */
-function HallelGo({ half }: { half: boolean }) {
+/** карточка в Шахарите: в конце Амиды в день Галеля, после «У-ва ле-Цион» в Рош ходеш — Мусаф */
+function SideGo({ side, half }: { side: Side; half?: boolean }) {
   const { t } = useI18n();
   const go = () => {
     try {
-      sessionStorage.setItem(BACK_KEY, JSON.stringify({ s: AFTER_HALLEL, t: Date.now() }));
+      sessionStorage.setItem(BACK_KEY, JSON.stringify({ s: AFTER[side], t: Date.now() }));
     } catch {
       /* нет хранилища */
     }
@@ -1303,20 +1312,28 @@ function HallelGo({ half }: { half: boolean }) {
   return (
     <aside className="sd-hallel no-print">
       <p>
-        <b>{t(half ? 'siddur.hl.half' : 'siddur.hl.today')}</b> {t('siddur.hl.when')}
+        {side === 'hallel' ? (
+          <>
+            <b>{t(half ? 'siddur.hl.half' : 'siddur.hl.today')}</b> {t('siddur.hl.when')}
+          </>
+        ) : (
+          <>
+            <b>{t('siddur.mf.today')}</b> {t('siddur.mf.when')}
+          </>
+        )}
       </p>
-      <a className="btn" href="#/reading/siddur/hallel" onClick={go}>
-        {t('siddur.hl.go')}
+      <a className="btn" href={`#/reading/siddur/${side}`} onClick={go}>
+        {t(SIDE_T[side].go)}
       </a>
     </aside>
   );
 }
 
-/** на странице Галеля: обратно в Шахарит, к месту после Галеля */
-function HallelBack({ end }: { end?: boolean }) {
+/** на странице Галеля или Мусафа: обратно в Шахарит, к месту после них */
+function SideBack({ side, end }: { side: Side; end?: boolean }) {
   const { t } = useI18n();
   const back = () => {
-    let s = AFTER_HALLEL;
+    let s: number = AFTER[side];
     try {
       const x = JSON.parse(sessionStorage.getItem(BACK_KEY) ?? 'null') as { s: number; t: number } | null;
       if (x && typeof x.s === 'number' && Date.now() - x.t < 6 * 3600_000) s = x.s;
@@ -1329,17 +1346,17 @@ function HallelBack({ end }: { end?: boolean }) {
     return (
       <p className="sd-hallel-top no-print">
         <a href="#/reading/siddur/shacharit" onClick={back}>
-          {t('siddur.hl.back')}
+          {t(SIDE_T[side].back)}
         </a>
       </p>
     );
   return (
     <aside className="sd-hallel no-print">
       <p>
-        <b>{t('siddur.hl.done')}</b> {t('siddur.hl.next')}
+        <b>{t(SIDE_T[side].done)}</b> {t(SIDE_T[side].next)}
       </p>
       <a className="btn" href="#/reading/siddur/shacharit" onClick={back}>
-        {t('siddur.hl.return')}
+        {t(SIDE_T[side].ret)}
       </a>
     </aside>
   );
