@@ -245,3 +245,57 @@ export function takesOf(text: string, max = MAX_TAKE): string[] {
 
 /** more holes than this — the recording is made again (a clean one has 0–2) */
 export const MAX_DROPOUTS = 5;
+
+/**
+ * The clicks the owner kept hearing (10.12.2026: «озвучка сегодня опять щелкает… где-то есть коренная ошибка»): not our code —
+ * Gemini's voice itself. In the pauses between words the model puts mouth noises of a speaker: a tick of 1–5 ms, 300–1100 loud
+ * over a floor of ≈ 10 (12–35 in 1.5 minutes; as many in a raw take straight from Gemini as in a stored part). By ear they are
+ * clicks; the owner heard them go in the cleaned file. A burst is a tick when it is short (≤ 6 ms) and there is quiet (rms < 150)
+ * for 20 ms both before and after it: then it is brought down to the level of the pause, with 2 ms ramps. Speech is never quiet
+ * on both sides for 20 ms, so a word, its onset and its tail are not touched (a part of 87 s: ≈ 0.1 s changed).
+ */
+export function declick(pcm: Int16Array, rate: number): Int16Array {
+  const f = Math.max(1, Math.round(rate * 0.001));
+  const n = Math.floor(pcm.length / f);
+  const side = 20, maxLen = 6, quiet = 150;
+  const pk = new Float64Array(n), rm = new Float64Array(n);
+  for (let k = 0; k < n; k++) {
+    let p = 0, s = 0;
+    for (let i = k * f; i < (k + 1) * f; i++) {
+      const v = pcm[i];
+      if (Math.abs(v) > p) p = Math.abs(v);
+      s += v * v;
+    }
+    pk[k] = p;
+    rm[k] = Math.sqrt(s / f);
+  }
+  const level = (a: number, b: number) => {
+    let s = 0;
+    for (let k = a; k < b; k++) s += rm[k] * rm[k];
+    return Math.sqrt(s / Math.max(1, b - a));
+  };
+  const out = pcm.slice();
+  const ramp = Math.round(rate * 0.002);
+  let i = side;
+  while (i < n - side - maxLen) {
+    const before = level(i - side, i);
+    const thr = Math.max(4 * before * 1.4, 120);
+    if (before < quiet && pk[i] > thr) {
+      let j = i;
+      while (j < n && j - i <= maxLen && pk[j] > thr) j++;
+      const after = level(j, j + side);
+      let top = 0;
+      for (let k = i; k < j; k++) top = Math.max(top, pk[k]);
+      if (j - i <= maxLen && after < quiet && top > 4 * Math.max(before, after, 10)) {
+        const a = i * f, b = j * f;
+        const g = Math.min(1, (1.5 * Math.max(before, after, 5)) / Math.max(1, top));
+        const gain = (x: number) => (x < a ? 1 - ((1 - g) * (x - (a - ramp))) / ramp : x < b ? g : g + ((1 - g) * (x - b)) / ramp);
+        for (let x = Math.max(0, a - ramp); x < Math.min(pcm.length, b + ramp); x++) out[x] = Math.round(out[x] * gain(x));
+        i = j + side / 2;
+        continue;
+      }
+    }
+    i++;
+  }
+  return out;
+}
