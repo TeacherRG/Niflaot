@@ -1,5 +1,5 @@
 :root{box-sizing:border-box;padding-bottom:var(--sab);--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
-/* Chrome on Android in an ordinary tab (address bar on screen) reports the status- and navigation-bar heights as safe-area
+/* Browsers on Android (Chrome, DuckDuckGo and other WebView browsers) in an ordinary tab (address bar on screen) reports the status- and navigation-bar heights as safe-area
    insets, though the page is not drawn under them: the top bar and the tab bar got an empty strip twice that tall (owner,
    11.12.2026, «вверху и внизу пустое пространство»). public/look.js sets html.no-inset there; the installed app keeps them. */
 html.no-inset{--sat:0px;--sab:0px}
