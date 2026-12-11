@@ -472,8 +472,33 @@ def make(refs, lang, verses, cache, out_dir, tts):
 def yt_token():
     body = urllib.parse.urlencode({'client_id': os.environ['YOUTUBE_CLIENT_ID'], 'client_secret': os.environ['YOUTUBE_CLIENT_SECRET'],
                                    'refresh_token': os.environ['YOUTUBE_REFRESH_TOKEN'], 'grant_type': 'refresh_token'}).encode()
-    with urllib.request.urlopen('https://oauth2.googleapis.com/token', body) as r:
-        return json.load(r)['access_token']
+    try:
+        with urllib.request.urlopen('https://oauth2.googleapis.com/token', body) as r:
+            return json.load(r)['access_token']
+    except urllib.error.HTTPError as e:
+        why = e.read().decode('utf-8', 'replace')
+        hint = ''
+        if 'invalid_grant' in why:
+            hint = ('\n  YOUTUBE_REFRESH_TOKEN недействителен: отозван, получен для другого клиента или истёк '
+                    '(в режиме «Testing» экрана согласия Google ключ живёт 7 дней — переведите приложение в «In production»). '
+                    'Получите новый: python3 scripts/youtube-token.py <CLIENT_ID> <CLIENT_SECRET>')
+        elif 'invalid_client' in why or 'unauthorized_client' in why:
+            hint = '\n  YOUTUBE_CLIENT_ID / YOUTUBE_CLIENT_SECRET не подходят друг к другу или к ключу — сверьте секреты в GitHub.'
+        sys.exit(f'YouTube: вход не удался ({e.code}): {why}{hint}')
+
+
+def yt_channel(tok):
+    """Название и адрес канала, на который пойдёт загрузка (печатается в лог)."""
+    req = urllib.request.Request('https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true',
+                                 headers={'Authorization': f'Bearer {tok}'})
+    with urllib.request.urlopen(req) as r:
+        items = json.load(r).get('items') or []
+    if not items:
+        sys.exit('YouTube: у этого Google-аккаунта нет канала — создайте его на youtube.com (аватар → «Создать канал»).')
+    ch = items[0]
+    url = f'https://www.youtube.com/channel/{ch["id"]}'
+    print(f'  Канал YouTube: {ch["snippet"]["title"]}  {url}')
+    return url
 
 
 def yt_upload(path, items, lang, verses, privacy, playlist=None):
@@ -488,6 +513,7 @@ def yt_upload(path, items, lang, verses, privacy, playlist=None):
                         'tags': ui['tags'], 'categoryId': '27', 'defaultLanguage': lang, 'defaultAudioLanguage': 'he'},
             'status': {'privacyStatus': privacy, 'selfDeclaredMadeForKids': False}}
     tok = yt_token()
+    yt_channel(tok)
     req = urllib.request.Request('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',
                                  data=json.dumps(meta).encode(), method='POST',
                                  headers={'Authorization': f'Bearer {tok}', 'Content-Type': 'application/json; charset=UTF-8',
@@ -519,7 +545,12 @@ def main():
     ap.add_argument('--out', default=os.path.join(ROOT, 'out/mishlei-video'))
     ap.add_argument('--upload', choices=['public', 'unlisted', 'private'], help='загрузить на YouTube')
     ap.add_argument('--playlist', help='id плейлиста YouTube')
+    ap.add_argument('--yt-check', action='store_true', help='только проверить вход в YouTube и показать канал')
     a = ap.parse_args()
+    if a.yt_check or a.upload:
+        # вход в YouTube — до сборки видео: не тратить голос Gemini, если загрузить всё равно не выйдет
+        yt_channel(yt_token())
+        if a.yt_check: return
     if not features.check('raqm'): sys.exit('Pillow без libraqm: иврит не сложится справа налево')
     verses = load_mishlei()
     plan = portions(verses)

@@ -150,21 +150,21 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(fetch(req).catch(() => caches.match(req, ANY).then((r) => r || offline(false))));
     return;
   }
-  // «Святое чтение»: the saved text at once (offline too), refreshed in the background
+  // «Святое чтение»: the network first — a new version of a text (a prayer added to the siddur) shows at once; the saved copy
+  // only without a connection or when the network is slow (5 s). Before 11.12.2026 the saved text came first and the new one
+  // only on the next visit — «Мейн шалош» after Birkat ha-mazon «did not reach the site» (owner).
   if (url.pathname.startsWith('/reading/')) {
     e.respondWith(
-      caches.open(READ).then((c) =>
-        c.match(req, ANY).then((hit) => {
-          const net = fetch(req)
-            .then((res) => {
-              if (res.ok) c.put(req, res.clone());
-              return res;
-            })
-            .catch(() => hit || caches.match(req, ANY).then((r) => r || offline(false)));
-          if (hit) e.waitUntil(net.catch(() => {}));
-          return hit || net;
-        }),
-      ),
+      caches.open(READ).then((c) => {
+        const net = fetch(req).then((res) => {
+          if (res.ok) c.put(req, res.clone());
+          return res;
+        });
+        const saved = () => c.match(req, ANY).then((hit) => hit || caches.match(req, ANY));
+        const slow = new Promise((ok) => setTimeout(ok, 5000)).then(saved).then((hit) => hit || net);
+        e.waitUntil(net.catch(() => {}));
+        return Promise.race([net.catch(() => saved().then((hit) => hit || offline(false))), slow]);
+      }),
     );
     return;
   }

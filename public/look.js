@@ -10,4 +10,9 @@
     if (bg) h.setAttribute('data-bg', bg);
     if (l.size === 2 || l.size === 3) h.setAttribute('data-size', String(l.size));
   } catch (e) {}
+  // Chrome on Android in a browser tab reports the system bars as safe-area insets though the page is not under them
+  // (src/styles.css, html.no-inset); the installed app (standalone, TWA) is drawn under them — there the insets are real.
+  try {
+    if (/Android/i.test(navigator.userAgent) && matchMedia('(display-mode: browser)').matches) document.documentElement.classList.add('no-inset');
+  } catch (e) {}
 })();
