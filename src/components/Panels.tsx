@@ -316,9 +316,10 @@ export function Panels() {
               {link('#/atlas/3d', num('ש', true), t('sno.menu'), t('sno.menuSub'))}
             </>
           ))}
-          {group(<Icon name="book" />, t('menu.halacha'), t('menu.halachaSub'), starts('#/rambam', '#/halacha-words', '#/dictionary'), (
+          {group(<Icon name="book" />, t('menu.halacha'), t('menu.halachaSub'), starts('#/rambam', '#/halacha-words', '#/dictionary', '#/mezuzah'), (
             <>
               {link('#/rambam', num('ר', true), t('rm.menu'), rambamToday(locale))}
+              {link('#/mezuzah', num('ש', true), t('mz.title'), t('mz.menuSub'))}
               {link('#/halacha-words', <Icon name="cards" />, t('hw.title'), t('hw.menuSub'))}
               {link('#/dictionary', <Icon name="book" />, t('dict.title'), t('dict.menuSub'))}
             </>
