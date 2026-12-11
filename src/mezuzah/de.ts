@@ -374,7 +374,7 @@ const de: MezuzahText = {
   },
   ui: {
     tilesH: 'Die wichtigsten Fragen',
-    stages: ['Vorher', 'Anbringen', 'Danach und schwierige Fälle'],
+    stages: ['Vorher', 'Anbringen', 'Prüfen und Umzug', 'Fragen und schwierige Fälle'],
     tiles: {
       mitzvah: ['Was ist eine Mesusa?', 'Ein Pergament mit den Abschnitten „Schma“ und „Wehaja im schamoa“, von einem Sofer geschrieben. Die Mizwa ist das Pergament, nicht die Hülle.'],
       who: ['Wer bringt sie an, und wann?', 'Wer im Haus wohnt, auch ein Mieter. Nach Chabad-Brauch gleich beim Einzug; in einer Mietwohnung außerhalb des Landes Israel am 30. Tag noch einmal, mit Segen.'],
@@ -385,6 +385,7 @@ const de: MezuzahText = {
       case: ['Welche Hülle?', 'Am besten durchsichtig und nicht aus Metall; die Mesusa wird in Papier oder Folie gewickelt.'],
       blessing: ['Welcher Segen?', '„…weziwonu likboa Mesuso“ — einer für alle Mesusot, die du jetzt nacheinander anbringst.'],
       check: ['Wie oft prüfen?', 'Nach dem Wort des Rebben — einmal im Jahr. Eine abgenommene Mesusa kommt an dieselbe Tür zurück.'],
+      online: ['Online prüfen', 'Schick ein Foto deiner Mesusa, und ein Sofer schaut sie online an. Die ersten 2 Mesusot sind kostenlos.'],
       moving: ['Umzug und Renovierung?', 'Beim Auszug nimmt man die Mesusot nicht ab — sie bleiben für die nächsten Mieter; man darf sie durch einfachere ersetzen.'],
       qa: ['Weitere Fragen', '60 Fragen und Antworten des Instituts für Halacha — nach Themen, mit Suche.'],
       cases: ['Schwierige Fälle', 'Balkon, zwei Türen, „er soll durchs Fenster kommen“, ein wackeliger Türpfosten — 8 Erörterungen.'],
@@ -393,6 +394,47 @@ const de: MezuzahText = {
     related: 'Fragen zum Thema',
     top: '↑ Zu den wichtigsten Fragen',
     stepsLead: 'Eine Checkliste: alles der Reihe nach, wenn du eine Mesusa anbringst.',
+  online: {
+    h: 'Mesusot online prüfen',
+    banner: 'Prüf deine Mesusot online, ohne aus dem Haus zu gehen. Die ersten 2 Mesusot sind kostenlos!',
+    bannerBtn: 'So geht’s',
+    free: 'Die ersten 2 Mesusot sind kostenlos',
+    mail: 'Per E-Mail schreiben',
+    bot: 'Telegram-Bot',
+    phone: 'Schreib im Bot bitte deine Telefonnummer dazu: wegen mancher Kontoeinstellungen können wir sonst nicht antworten.',
+    whyH: 'Warum darf man online prüfen?',
+    why: [
+      'Die Mesusa wurde schon einmal persönlich von einem Sofer geprüft, und der Blick online hilft sicherzugehen, dass Buchstaben und Pergament in Ordnung sind.',
+      'Wo du wohnst, gibt es keinen Sofer, und die Prüfung ist dringend.',
+      'Ein gutes Foto — ohne Spiegelung, bei gutem Licht, in hoher Auflösung — zeigt die Einzelheiten und Schäden.',
+    ],
+    warn: 'Eine Prüfung nach Foto ersetzt nicht die volle Prüfung beim Sofer. Sie ist ein schneller erster Schritt; bei Zweifeln, beim Kauf oder Austausch einer Mesusa muss ein erfahrener Sofer (Magiah) sie persönlich prüfen.',
+    howH: 'Vor dem Senden: so gehst du mit dem Pergament um',
+    howLead: 'Mach alles an einem trockenen, sauberen und sicheren Ort, damit das Pergament heilig und unversehrt bleibt.',
+    steps: [
+      [
+        'Nimm die Mesusa aus der Hülle',
+        '<p>Nimm eine Pinzette (am besten aus Kunststoff oder mit runden Spitzen) oder einen kleinen Schraubenzieher. Hüllen sind verschieden: mit abnehmbarer Rückwand, mit Deckel oben oder unten, mit oder ohne Gewinde. Öffne die Hülle vorsichtig und nimm das Pergament heraus; meist ist es in Folie gewickelt — nimm sie mit der Hand oder der Pinzette ab.</p>' +
+          '<ul><li><b>Merk dir, aus welchem Zimmer die Mesusa ist</b>, damit sie an denselben Platz zurückkommt und nicht mit anderen verwechselt wird. Auf das Pergament selbst darf man nichts schreiben!</li>' +
+          '<li>Keine Schere und keine spitzen Gegenstände — sie können die Mesusa beschädigen.</li></ul>',
+      ],
+      [
+        'Mach die Fotos',
+        '<ul><li>Zu zweit ist es leichter: einer hält das Pergament an den Ecken, so wie es sich sonst rollt, der andere fotografiert. Oder beschwere die Ränder mit schweren Gegenständen, sodass alle Buchstaben zu sehen sind.</li>' +
+          '<li>Gutes, gleichmäßiges Licht, ohne Spiegelung und Schatten. Die Kamera genau senkrecht über dem Pergament, die ganze Mesusa gerade im Bild.</li>' +
+          '<li>Kein Blitz und keine Filter; die höchste Auflösung der Kamera.</li>' +
+          '<li>Fotografiere beide Seiten des Pergaments — vorne und hinten.</li>' +
+          '<li><b>Schick die Fotos als Datei</b> (Dokument), damit sie nicht komprimiert werden.</li></ul>',
+      ],
+      [
+        'Roll sie auf und pack sie ein',
+        '<ul><li>Roll die Mesusa, während du sie vor dir hältst, von links nach rechts. Knick das Pergament nicht — roll es wie eine Schriftrolle.</li>' +
+          '<li>Aufgerollt ist der Name Scha-dai außen und <b>oben</b>. Genauso kommt sie in die Hülle, damit sie nicht verkehrt herum liegt.</li>' +
+          '<li>Wickle sie wieder ein: in eine saubere Klarsichthülle, Frischhaltefolie oder die alte Hülle, wenn sie ganz und sauber ist.</li></ul>',
+      ],
+    ],
+    after: 'Hast du noch Fragen, frag lieber vor dem Senden — das hilft, die Mesusa heilig und koscher zu halten.',
+  },
     fig: {
       front: 'Von außen: wo am Türpfosten',
       third: 'oberes Drittel',
