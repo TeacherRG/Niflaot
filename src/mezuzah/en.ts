@@ -374,7 +374,7 @@ const en: MezuzahText = {
   },
   ui: {
     tilesH: 'Main questions',
-    stages: ['Before', 'Putting it up', 'Afterwards and hard cases'],
+    stages: ['Before', 'Putting it up', 'Checking and moving', 'Questions and hard cases'],
     tiles: {
       mitzvah: ['What is a mezuzah?', 'A parchment with the passages “Shema” and “Vehaya im shamoa,” written by a sofer. The mitzvah is the parchment, not the case.'],
       who: ['Who puts it up, and when?', 'Whoever lives in the home, including a tenant. By Chabad custom, right on moving in; in a rented home outside the Land of Israel it is put up again with a blessing on the 30th day.'],
@@ -385,6 +385,7 @@ const en: MezuzahText = {
       case: ['Which case?', 'Preferably clear and not metal; the mezuzah is wrapped in paper or plastic.'],
       blessing: ['Which blessing?', '“…vetzivonu likboa mezuzo” — one for all the mezuzot you are putting up now, one after another.'],
       check: ['How often to check?', 'By the Rebbe’s word — once a year. A mezuzah that was taken down goes back to the same doorway.'],
+      online: ['Check online', 'Send a photo of your mezuzah, and a sofer will look at it online. The first 2 mezuzot are free.'],
       moving: ['Moving or renovating?', 'When moving out, the mezuzot are not taken down — they stay for the next tenants; simpler ones may replace them.'],
       qa: ['More questions', '60 questions and answers of the Institute of Halacha — by topic, with search.'],
       cases: ['Hard cases', 'A balcony, two doors, “let him enter through the window,” a loose doorpost — 8 discussions.'],
@@ -393,6 +394,47 @@ const en: MezuzahText = {
     related: 'Questions on this topic',
     top: '↑ To the main questions',
     stepsLead: 'A checklist: everything in order, when you put up a mezuzah.',
+  online: {
+    h: 'Checking mezuzot online',
+    banner: 'Check your mezuzot online without leaving home. The first 2 mezuzot are free!',
+    bannerBtn: 'How to check',
+    free: 'The first 2 mezuzot are free',
+    mail: 'Write by email',
+    bot: 'Telegram bot',
+    phone: 'In the bot, please write your phone number: because of some account settings, we cannot reply otherwise.',
+    whyH: 'Why is an online check acceptable?',
+    why: [
+      'The mezuzah has already been checked in person by a sofer, and an online look helps make sure the letters and parchment are fine.',
+      'There is no sofer where you live, and the check is urgent.',
+      'A good photo — no glare, good light, high resolution — lets one see the details and spot damage.',
+    ],
+    warn: 'A check by photo does not replace a full check by a sofer. It is a quick first step; if there is any doubt, or when buying or replacing a mezuzah, it must be checked in person by an experienced sofer (magiah).',
+    howH: 'Before sending: handling the parchment',
+    howLead: 'Do everything in a dry, clean and safe place, to keep the parchment holy and whole.',
+    steps: [
+      [
+        'Take the mezuzah out of its case',
+        '<p>Use tweezers (plastic or with rounded tips is best) or a small screwdriver. Cases differ: a removable back, a cap at the top or bottom, with or without a thread. Open the case carefully and take out the parchment; it is usually wrapped in plastic — remove it by hand or with the tweezers.</p>' +
+          '<ul><li><b>Note which room the mezuzah came from</b>, so it goes back to the same place and is not mixed up with others. Nothing may be written on the parchment itself!</li>' +
+          '<li>Do not use scissors or sharp objects — they can damage the mezuzah.</li></ul>',
+      ],
+      [
+        'Take the photos',
+        '<ul><li>It is easier with two people: one holds the parchment by its corners, the way it usually rolls, and the other takes the photo. Or weigh the edges down with heavy objects, so that every letter can be seen.</li>' +
+          '<li>Good, even light, no glare or shadows. Hold the camera exactly perpendicular to the parchment, with the whole mezuzah straight in the frame.</li>' +
+          '<li>No flash and no filters; the highest camera resolution.</li>' +
+          '<li>Photograph both sides of the parchment — front and back.</li>' +
+          '<li><b>Send the photos as files</b> (documents), so they are not compressed.</li></ul>',
+      ],
+      [
+        'Roll it up and wrap it',
+        '<ul><li>Roll the mezuzah holding it in front of you, from left to right. Do not fold the parchment — roll it like a scroll.</li>' +
+          '<li>When rolled, the Name Sha-dai is on the outside and <b>at the top</b>. Put it into the case the same way, so it is not upside down.</li>' +
+          '<li>Wrap it again: in a clean plastic sleeve, cling film, or its original wrapping if it is whole and clean.</li></ul>',
+      ],
+    ],
+    after: 'If you have questions, it is better to ask before sending — this helps keep the mezuzah holy and kosher.',
+  },
     fig: {
       front: 'From outside: where on the doorpost',
       third: 'top third',

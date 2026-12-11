@@ -38,13 +38,34 @@ export interface MezuzahText {
 /** Плитка «главного вопроса»: вопрос и короткий ответ; id — раздел, 'blessing', 'qa' или 'cases'. */
 export interface MezuzahUi {
   tilesH: string;
-  /** три этапа: до установки, установка, после и сложные случаи */
-  stages: [string, string, string];
+  /** четыре этапа: до установки, установка, проверка и переезд, вопросы и сложные случаи */
+  stages: [string, string, string, string];
   tiles: Record<string, [string, string]>;
   short: string;
   related: string;
   top: string;
   stepsLead: string;
+  /** онлайн-проверка мезуз по фото (услуга проекта; инструкция — по статье владельца «Инструкции по работе с мезузами», Telegraph) */
+  online: {
+    h: string;
+    /** плашка вверху страницы и её кнопка */
+    banner: string;
+    bannerBtn: string;
+    /** «Первые 2 мезузы — бесплатно» */
+    free: string;
+    mail: string;
+    bot: string;
+    /** просьба оставить номер телефона в боте */
+    phone: string;
+    whyH: string;
+    why: string[];
+    warn: string;
+    howH: string;
+    howLead: string;
+    /** шаги: [заголовок, HTML] */
+    steps: [string, string][];
+    after: string;
+  };
   /** подписи двух схем: вид снаружи (высота) и вид сверху (сторона) */
   fig: {
     front: string;

@@ -17,7 +17,8 @@ const TEXTS = { ru, en, de };
 const STAGES: string[][] = [
   ['mitzvah', 'who', 'buy', 'where'],
   ['side', 'height', 'case', 'blessing'],
-  ['check', 'moving', 'qa', 'cases'],
+  ['check', 'online', 'moving'],
+  ['qa', 'cases'],
 ];
 const ORDER = STAGES.flat();
 
@@ -58,6 +59,12 @@ const ICONS: Record<string, React.ReactNode> = {
       <path d="M3 7h11v10H3zM14 10h4l3 3v4h-7" />
       <circle cx="7" cy="18" r="1.6" />
       <circle cx="17" cy="18" r="1.6" />
+    </>
+  ),
+  online: (
+    <>
+      <rect x="6" y="2.5" width="12" height="19" rx="2.5" />
+      <path d="M10 18.5h4M9.5 10.5l2 2 3.5-4" />
     </>
   ),
   qa: <path d="M4 5h16v11H9l-5 4zM10 9a2 2 0 1 1 2.5 1.9c-.4.1-.5.4-.5.8V12M12 14.2v.1" />,
@@ -150,6 +157,27 @@ function PlanFigure({ f }: { f: MezuzahText['ui']['fig'] }) {
   );
 }
 
+/** Почта и Telegram-бот для онлайн-проверки мезуз. */
+const MAIL = 'office@niflaot.app';
+const BOT = 'Ashgaha_bot';
+function Contacts({ o }: { o: MezuzahText['ui']['online'] }) {
+  return (
+    <div className="mz-contacts">
+      <div className="mz-contacts-row">
+        <a className="mz-cbtn mail" href={`mailto:${MAIL}?subject=${encodeURIComponent(o.h)}`}>
+          ✉ {o.mail}
+          <small>{MAIL}</small>
+        </a>
+        <a className="mz-cbtn tg" href={`https://t.me/${BOT}`} target="_blank" rel="noopener noreferrer">
+          ✈ {o.bot}
+          <small>@{BOT}</small>
+        </a>
+      </div>
+      <p className="mz-phone">{o.phone}</p>
+    </div>
+  );
+}
+
 /** «Где нужна мезуза»: текст раздела — три карточки: нужна / без благословения / не нужна. */
 function WhereCols({ html }: { html: string }) {
   const parts = [...html.matchAll(/<p><b>(.*?)<\/b>(.*?)<\/p>(<ul>.*?<\/ul>)/g)];
@@ -235,7 +263,7 @@ export function MezuzahPage() {
           </span>
         )}
       </h2>
-      {id !== 'qa' && id !== 'cases' && (
+      {id !== 'qa' && id !== 'cases' && id !== 'online' && (
         <p className="mz-short">
           <b>{ui.short}.</b> {ui.tiles[id][1]}
         </p>
@@ -262,6 +290,41 @@ export function MezuzahPage() {
   };
 
   const section = (id: string) => {
+    if (id === 'online') {
+      const o = ui.online;
+      return (
+        <section key={id} id="mz-online" className="mz-sec mz-online">
+          {head(id, o.h)}
+          <p className="mz-free">🎁 {o.free}</p>
+          <Contacts o={o} />
+          <h3>{o.whyH}</h3>
+          <ul className="mz-why">
+            {o.why.map((w, i) => (
+              <li key={i}>{w}</li>
+            ))}
+          </ul>
+          <p className="mz-warn">{o.warn}</p>
+          <h3>{o.howH}</h3>
+          <p>{o.howLead}</p>
+          <ol className="mz-how">
+            {o.steps.map(([h, body], i) => (
+              <li key={i}>
+                <span className="mz-sn" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <div>
+                  <b className="mz-how-h">{h}</b>
+                  <div dangerouslySetInnerHTML={{ __html: body }} />
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p className="mz-after">{o.after}</p>
+          <Contacts o={o} />
+          {foot(id)}
+        </section>
+      );
+    }
     if (id === 'blessing')
       return (
         <section key={id} id="mz-blessing" className="mz-sec">
@@ -361,6 +424,13 @@ export function MezuzahPage() {
             </span>
           </p>
           <p className="mz-lead">{tx.lead}</p>
+          <a className="mz-banner no-print" href="#mz-online" onClick={go('online')}>
+            <span className="mz-banner-ico" aria-hidden="true">
+              <Icon id="online" />
+            </span>
+            <span className="mz-banner-t">{ui.online.banner}</span>
+            <span className="mz-banner-btn">{ui.online.bannerBtn} ↓</span>
+          </a>
         </header>
 
         <section id="mz-tiles" className="mz-tiles" aria-label={ui.tilesH}>

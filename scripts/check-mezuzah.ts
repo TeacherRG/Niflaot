@@ -31,9 +31,11 @@ for (const [l, t] of Object.entries(T) as [keyof typeof T, MezuzahText][]) {
   });
   if (t.cases.items.map((x) => x[0]).join() !== ru.cases.items.map((x) => x[0]).join()) err(`${l}: сложные случаи не те же, что в ru`);
   // плитки: каждый раздел, благословение, вопросы и сложные случаи — вопрос и короткий ответ
-  const want = [...ids, 'blessing', 'qa', 'cases'].sort().join();
+  const want = [...ids, 'blessing', 'online', 'qa', 'cases'].sort().join();
   if (Object.keys(t.ui.tiles).sort().join() !== want) err(`${l}: плитки — не ${want}`);
   for (const [id, [qq, a]] of Object.entries(t.ui.tiles)) if (a.length > 200 || !qq.trim()) err(`${l}: плитка ${id}: ответ длиннее 200 знаков или нет вопроса`);
+  if (t.ui.stages.length !== 4) err(`${l}: этапов не 4`);
+  if (t.ui.online.steps.length !== ru.ui.online.steps.length || t.ui.online.why.length !== ru.ui.online.why.length) err(`${l}: онлайн-проверка — не те же шаги, что в ru`);
   if (t.qa.length !== 8) err(`${l}: тем вопросов не 8 — поправьте QA_OF в MezuzahPage.tsx`);
   const nums = t.qa.flatMap(([, items]) => items.map((x) => x[0])).sort((a, b) => a - b);
   if (nums.length !== 60 || nums.some((n, i) => n !== i + 1)) err(`${l}: вопросы — не 1…60 по разу`);
