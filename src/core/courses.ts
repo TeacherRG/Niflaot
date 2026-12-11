@@ -15,11 +15,17 @@ import { useEffect, useState } from 'react';
 import type { Mode } from './mode';
 import { isAdmin } from '../admin/github';
 
-export type Course = 'neviim' | 'ketuvim' | 'hemshech' | 'tanya' | 'rambam' | 'lashon' | 'nigun' | 'koelet' | 'library';
-export const COURSES: Course[] = ['neviim', 'ketuvim', 'hemshech', 'tanya', 'rambam', 'lashon', 'nigun', 'koelet', 'library'];
-/** The courses offered to choose: «Святая музыка» (nigun) only in the admin's browser for now (owner, 01.11.2026). */
-export const shownCourses = (): Course[] => (isAdmin() ? COURSES : COURSES.filter((c) => c !== 'nigun'));
-const shown = (v: CourseChoice): CourseChoice => (isAdmin() ? v : { ...v, c: v.c.filter((c) => c !== 'nigun') });
+export type Course = 'neviim' | 'ketuvim' | 'hemshech' | 'tanya' | 'rambam' | 'lashon' | 'nigun' | 'koelet' | 'library' | 'chochma';
+export const COURSES: Course[] = ['neviim', 'ketuvim', 'hemshech', 'tanya', 'rambam', 'lashon', 'nigun', 'koelet', 'library', 'chochma'];
+/** «Хохма плиа» — only in the admin's browser for now (owner, 11.12.2026: «слей хохма плиа, но только для админа»); true — for everyone */
+export const CHOCHMA_PUBLIC = false;
+/** courses only the admin sees: «Святая музыка» (owner, 01.11.2026) and, until it opens, «Хохма плиа» */
+const ADMIN_ONLY: Course[] = CHOCHMA_PUBLIC ? ['nigun'] : ['nigun', 'chochma'];
+/** The courses offered to choose */
+export const shownCourses = (): Course[] => (isAdmin() ? COURSES : COURSES.filter((c) => !ADMIN_ONLY.includes(c)));
+const shown = (v: CourseChoice): CourseChoice => (isAdmin() ? v : { ...v, c: v.c.filter((c) => !ADMIN_ONLY.includes(c)) });
+/** is «Хохма плиа» open in this browser */
+export const chochmaShown = (): boolean => CHOCHMA_PUBLIC || isAdmin();
 export type Pace = 'own' | 'cycle';
 export const PACES: Pace[] = ['own', 'cycle'];
 export type PlanYears = 1 | 3;

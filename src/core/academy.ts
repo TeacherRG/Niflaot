@@ -106,9 +106,9 @@ export interface Progress {
 export interface Certificate {
   /** `t-<учитель>-<книга>` — Тора, `k-<книга>` — Пророки и Писания, `h-<маамар>` — Хасидут (src/core/hemshech.ts),
    * `w-<число>` — «100 / 300 / 500 слов Танаха» (src/core/words.ts), `tw-<глава>` — детям «Знаток слов главы» (src/core/torahWords.ts),
-   * `n-<нигун>` — «Знаток нигуна», караоке на баллы (src/core/nigunGame.ts), `lib-<библиотека>[-k]` — «Знаток еврейской библиотеки» (src/core/library.ts) */
+   * `n-<нигун>` — «Знаток нигуна», караоке на баллы (src/core/nigunGame.ts), `lib-<библиотека>[-k]` — «Знаток еврейской библиотеки» (src/core/library.ts), `hp-<ступень>` — «Хохма плиа» (src/core/chochmaStore.ts) */
   id: string;
-  kind: 'torah' | 'tanakh' | 'hemshech' | 'words' | 'torahWords' | 'nigun' | 'library';
+  kind: 'torah' | 'tanakh' | 'hemshech' | 'words' | 'torahWords' | 'nigun' | 'library' | 'chochma';
   teacher?: TeacherId;
   section?: Section;
   book: { id: string; he: string; name: { ru: string; en: string; de: string } };
