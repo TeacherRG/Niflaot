@@ -31,6 +31,33 @@ export interface MezuzahText {
   /** сложные случаи — разборы с форума «פורום לנושאי סת״ם»: заголовок, вступление, [id, заголовок, HTML] */
   cases: { h: string; lead: string; items: [string, string, string][] };
   sources: string;
+  /** подписи страницы: плитки, этапы, схемы */
+  ui: MezuzahUi;
+}
+
+/** Плитка «главного вопроса»: вопрос и короткий ответ; id — раздел, 'blessing', 'qa' или 'cases'. */
+export interface MezuzahUi {
+  tilesH: string;
+  /** три этапа: до установки, установка, после и сложные случаи */
+  stages: [string, string, string];
+  tiles: Record<string, [string, string]>;
+  short: string;
+  related: string;
+  top: string;
+  stepsLead: string;
+  /** подписи двух схем: вид снаружи (высота) и вид сверху (сторона) */
+  fig: {
+    front: string;
+    third: string;
+    tefach: string;
+    right: string;
+    tilt: string;
+    plan: string;
+    inner: string;
+    outer: string;
+    enter: string;
+    hinge: string;
+  };
 }
 
 /** Благословение на мезузу — с огласовками, Имена как в уроках (ה׳, אֱלֹקֵינוּ). */
