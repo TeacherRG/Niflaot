@@ -41,9 +41,11 @@ export function normPractice(v: unknown): Practice {
     }
   return out;
 }
+/** the browser's storage and address (this file is also built into the server, which has neither) */
+const web = globalThis as unknown as { localStorage?: { getItem(k: string): string | null; setItem(k: string, v: string): void }; location?: { hash: string } };
 export function readPractice(): Practice {
   try {
-    return normPractice(JSON.parse(localStorage.getItem(CG_KEY) ?? 'null'));
+    return normPractice(JSON.parse(web.localStorage?.getItem(CG_KEY) ?? 'null'));
   } catch {
     return {};
   }
@@ -63,13 +65,13 @@ export function notePractice(id: string, today: string, p: Practice = readPracti
 }
 /** markStudied: игра, которая сейчас открыта, — практика курса сегодня */
 export function practiceFromPage(today: string) {
-  if (typeof location === 'undefined') return;
-  const g = gameOfRoute(location.hash);
+  if (!web.location) return;
+  const g = gameOfRoute(web.location.hash);
   if (!g) return;
   const p = notePractice(g.id, today);
   if (!p) return;
   try {
-    localStorage.setItem(CG_KEY, JSON.stringify(p));
+    web.localStorage?.setItem(CG_KEY, JSON.stringify(p));
   } catch {}
 }
 export function mergePractice(a: Practice, b: Practice): Practice {
