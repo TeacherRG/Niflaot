@@ -84,6 +84,14 @@ export function versesOf(book: Record<string, string>, b: string, e: string): st
   return keys.slice(from, to + 1).map((k) => book[k]);
 }
 
+/** ключи стихов от `b` до `e` по порядку книги */
+export function verseKeys(book: Record<string, string>, b: string, e: string): string[] {
+  const keys = Object.keys(book);
+  const from = keys.indexOf(b);
+  const to = keys.indexOf(e);
+  return from < 0 || to < from ? [] : keys.slice(from, to + 1);
+}
+
 export const BOOK_NAME: Record<TorahBook, { he: string; ru: string; en: string; de: string }> = {
   Genesis: { he: 'בְּרֵאשִׁית', ru: 'Берешит', en: 'Bereishit', de: 'Bereschit' },
   Exodus: { he: 'שְׁמוֹת', ru: 'Шмот', en: 'Shemot', de: 'Schemot' },
