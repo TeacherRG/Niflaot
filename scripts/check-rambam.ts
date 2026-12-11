@@ -3,6 +3,7 @@
  * the dictionary of the words. Also exports `rambamAhead` — till when chapters with text / words / slides are ready (ahead.ts).
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { HDate } from '@hebcal/core';
 import { SICHOT } from '../src/sichot';
 import { BOOKS, addDays, chapterOn, heNum, wordKey, type RambamText, type Slide } from '../src/core/rambam';
 
@@ -24,6 +25,23 @@ const hasWords = (d: string) => {
 };
 const hasSlides = (d: string) => existsSync(new URL(`slides/${chapterOn(d).id}/slides.json`, PUB));
 export const rambamAhead = (today: string) => ({ text: upTo(today, hasText), words: upTo(today, hasWords), slides: upTo(today, hasSlides) });
+
+// «Тания — урок в день»: the portions of a date (as tanyaKeys in src/core/tanya.ts) and whether they have text / slides
+// (owner, 11.12.2026: «слайды на Танию не готовы — делать их заранее и вместе с текстами»)
+const tanyaIx = JSON.parse(readFileSync(new URL('../tanya/index.json', PUB), 'utf8')) as Record<'m' | 'p', Record<string, string>>;
+export function tanyaPortions(iso: string): string[] {
+  const h = new HDate(new Date(`${iso}T12:00:00`));
+  const kind = h.isLeapYear() ? 'm' : 'p';
+  const keys = [`${h.getMonth()}-${h.getDate()}`];
+  if (h.getDate() === 29 && h.daysInMonth() === 29) keys.push(`${h.getMonth()}-30`);
+  return keys.map((k) => tanyaIx[kind][k]).filter(Boolean);
+}
+const tyHas = (d: string, what: 'text' | 'slides') =>
+  tanyaPortions(d).every((id) => existsSync(new URL(what === 'text' ? `../tanya/text/${id}.json` : `../tanya/slides/${id}/slides.json`, PUB)));
+export const tanyaAhead = (today: string) => ({ text: upTo(today, (d) => tyHas(d, 'text')), slides: upTo(today, (d) => tyHas(d, 'slides')) });
+/** the days of the next `n` days whose Tanya portion has no slides yet — with the portion id */
+export const tanyaMissing = (today: string, n = 14) =>
+  Array.from({ length: n }, (_, i) => addDays(today, i)).flatMap((d) => tanyaPortions(d).filter((id) => !tyHas(d, 'slides')).map((id) => `${d} ${id}`));
 
 const errors: string[] = [];
 // every word of the dictionary — in the Tanakh dictionary («Мои слова») or in «Слова ґалахи» with its general meaning
