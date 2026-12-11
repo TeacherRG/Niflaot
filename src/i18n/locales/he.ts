@@ -538,8 +538,6 @@ const he: Partial<Messages> = {
   'dict.menuSub': "כל מילות התנ״ך והמשנה תורה במילון אחד",
   'mz.title': "קביעת מזוזה",
   'mz.menuSub': "איפה, באיזה צד, הברכה — לפי מנהג חב״ד",
-  'mz.toc': "תוכן",
-  'mz.top': "↑ לתוכן",
   'mz.print': "הדפסה",
   'mz.steps': "שלב אחר שלב",
   'mz.more': "עוד",

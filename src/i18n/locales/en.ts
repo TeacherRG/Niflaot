@@ -311,8 +311,6 @@ const en: Messages = {
   'dict.menuSub': "all the words of Tanakh and the Mishneh Torah in one dictionary",
   'mz.title': "Affixing a mezuzah",
   'mz.menuSub': "where, on which side, the blessing — by Chabad custom",
-  'mz.toc': "Contents",
-  'mz.top': "↑ To contents",
   'mz.print': "Print",
   'mz.steps': "Step by step",
   'mz.more': "More",

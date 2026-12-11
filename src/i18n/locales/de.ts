@@ -311,8 +311,6 @@ const de: Messages = {
   'dict.menuSub': "alle Wörter des Tanach und der Mischne Tora in einem Wörterbuch",
   'mz.title': "Mesusa anbringen",
   'mz.menuSub': "wo, auf welche Seite, der Segen — nach dem Brauch von Chabad",
-  'mz.toc': "Inhalt",
-  'mz.top': "↑ Zum Inhalt",
   'mz.print': "Drucken",
   'mz.steps': "Schritt für Schritt",
   'mz.more': "Mehr",
