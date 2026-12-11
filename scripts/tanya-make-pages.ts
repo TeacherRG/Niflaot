@@ -50,7 +50,8 @@ const book: Book = JSON.parse(readFileSync(file, 'utf8'));
 const year = book.date.match(/\d{4}/)?.[0] ?? '5787';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const rich = (s = '') => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>');
+// Б-г, Г-сподь do not break at the hyphen (U+2060, as joinNames on the site)
+const rich = (s = '') => esc(s).replace(/(^|[^А-Яа-яЁё])([БГ])-(?=[а-я])/g, '$1$2-\u2060').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>');
 const plain = (s = '') => s.replace(/\*\*?/g, '');
 
 function quoteHtml(q: Quote, wide = false) {
