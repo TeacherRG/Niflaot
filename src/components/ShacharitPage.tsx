@@ -30,6 +30,8 @@ interface ShacharitText {
     off?: number;
     /** вставлен страницей (отрывки Торы дня) — у записей чтеца его нет */
     extra?: boolean;
+    /** отрывок Торы: книга и стихи по порядку — для пословного перевода (`torah/gloss/<язык>/<книга>.json`) */
+    torah?: { k: string; refs: string[] };
   } & SectionName)[];
 }
 
@@ -261,7 +263,7 @@ interface LineProps {
   dim: boolean;
   onTap: (i: number) => void;
   translate?: boolean;
-  glossary?: Record<string, string>;
+  glossary?: Glossary;
   /** язык пословного перевода (атрибут lang) */
   glossLang?: string;
 }
@@ -272,15 +274,17 @@ interface LineProps {
  */
 /** словарь раздела без перевода */
 const EMPTY: Record<string, string> = {};
-const glossOf = (glossary: Record<string, string>, words: Word[], k: number) =>
-  glossWord(glossary, words.map((w) => w.he), k) ?? '…';
+/** словарь молитвы или — у отрывка Торы — перевод каждого слова строки по порядку */
+type Glossary = Record<string, string> | readonly string[];
+const glossOf = (glossary: Glossary, words: Word[], k: number) =>
+  Array.isArray(glossary) ? (glossary[k] ?? '…') : (glossWord(glossary as Record<string, string>, words.map((w) => w.he), k) ?? '…');
 /** слова без своего перевода, которые относятся к следующему слову: «אֶת ה׳» — «den Ewigen», «שֶׁל עוֹלָם» — «der Welt» */
 const GLOSS_FORWARD = new Set(['את', 'של']);
 /**
  * Слова строки блоками: слово с пустым переводом — с предыдущим (שִׁשָּׁה עָשָׂר — «sechzehn»); первое в строке, «אֶת» и «שֶׁל» —
  * со следующим, последнее в строке — всегда с предыдущим.
  */
-function glossGroups(glossary: Record<string, string>, words: Word[]): number[][] {
+function glossGroups(glossary: Glossary, words: Word[]): number[][] {
   const out: number[][] = [];
   let pending: number[] = [];
   words.forEach((w, k) => {
@@ -715,6 +719,34 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
   // Рош ходеш: после «У-ва ле-Цион» — Мусаф (владелец, 10.12.2026)
   const musafToday = useMemo(() => todaysConds('shacharit').has('rc'), []);
   const lines = useMemo(() => (data ? markMinyan(data.sections, splitLines(data.sections, shown)) : []), [data, shown]);
+  // пословный перевод отрывков Торы (ru / de / en): книга → {«глава:стих»: слова}; по разделу — слова строки подряд, нет стиха — без перевода
+  const [torahBooks, setTorahBooks] = useState<Record<string, Record<string, string[]>>>({});
+  const torahLang = view.glossLang === 'ru' || view.glossLang === 'de' || view.glossLang === 'en' ? view.glossLang : null;
+  useEffect(() => {
+    setTorahBooks({});
+    if (!torahLang || !data) return;
+    let active = true;
+    for (const k of new Set(data.sections.flatMap((s) => (s.torah ? [s.torah.k] : []))))
+      fetch(`/reading/torah/gloss/${torahLang}/${k}.json`)
+        .then((r) => (r.ok ? r.json() : {}))
+        .then((x: unknown) => {
+          if (active && x && typeof x === 'object') setTorahBooks((all) => ({ ...all, [k]: x as Record<string, string[]> }));
+        })
+        .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [torahLang, data]);
+  const torahGl = useMemo(
+    () =>
+      sections.map((s) => {
+        const book = s.torah && torahBooks[s.torah.k];
+        if (!book || !s.torah) return undefined;
+        const words = s.torah.refs.map((r) => book[r]);
+        return words.every(Boolean) ? words.flat() : undefined;
+      }),
+    [sections, torahBooks],
+  );
   const words = useMemo(() => lines.flat().flatMap((l) => l.words), [lines]);
   const groups = useMemo(() => lines.map((section, si) => groupLines(si, section)), [lines]);
   // части миньяна: свёрнуты; «Я молюсь в миньяне» — раскрыть все (помнится на устройстве)
@@ -944,7 +976,7 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
   return (
     <>
       <TopBar title={t('reading.title')} />
-      <main ref={readerRef} className={`wrap rd shacharit-page${(view.tr === 'duo' || (view.tr === 'he' && hasGloss(view.glossLang, prayer))) && view.trBig === 'he' ? ' shacharit-hebig' : ''}${fullscreenFallback ? ' sd-fullscreen-fallback' : ''}${` sd-v sd-v-${SD_STYLE}`}`}>
+      <main ref={readerRef} className={`wrap rd shacharit-page${(view.tr === 'duo' || (view.tr === 'he' && (hasGloss(view.glossLang, prayer) || torahGl.some(Boolean)))) && view.trBig === 'he' ? ' shacharit-hebig' : ''}${fullscreenFallback ? ' sd-fullscreen-fallback' : ''}${` sd-v sd-v-${SD_STYLE}`}`}>
         {/* «☰ Разделы» и «⚙ Настройки чтения» — сразу под верхней панелью, заголовки ниже (владелец, 26.11.2026) */}
         <div className="rd-corner no-print">
           <ReadingMenu prayer={prayer} sections={sections} onGo={scrollTo} />
@@ -1017,8 +1049,8 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
                           past={shownActive > line.last}
                           dim={hl !== 'stopped'}
                           onTap={onTap}
-                          translate={!!glossFor(view.glossLang, prayer, section.key)}
-                          glossary={glossaries[glossFor(view.glossLang, prayer, section.key)?.url ?? ''] ?? EMPTY}
+                          translate={section.torah ? !!torahGl[si] : !!glossFor(view.glossLang, prayer, section.key)}
+                          glossary={section.torah ? (torahGl[si] ?? EMPTY) : (glossaries[glossFor(view.glossLang, prayer, section.key)?.url ?? ''] ?? EMPTY)}
                           glossLang={view.glossLang}
                         />
                       </div>
@@ -1257,6 +1289,7 @@ async function withTorahReading(text: ShacharitText, prayer: 'shacharit' | 'minc
         de: `${ALIYAH_T.de[a.n] ?? a.n}${second ? ' (zweite Rolle)' : ''} · ${name.de} ${ref}`,
       },
       lines: [m.versesOf(books[i], a.b, a.e).join(' ')],
+      torah: { k: a.k, refs: m.verseKeys(books[i], a.b, a.e) },
       extra: true,
       sub: true,
     };

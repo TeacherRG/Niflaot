@@ -568,6 +568,7 @@ const ru = {
   'siddur.note.nachem': "В Минху 9 Ава",
   'siddur.note.havdalah': "На исходе Шабата и Йом Това",
   'siddur.note.not-tishabav': "Кроме 9 Ава",
+  'siddur.note.not-rc': "Не в Рош ходеш — тогда сразу Песнь дня",
   'siddur.note.tachanun': "В дни, когда говорят Таханун",
   'siddur.note.no-tachanun': "В дни без Тахануна",
   'siddur.note.monthu': "В понедельник и четверг",

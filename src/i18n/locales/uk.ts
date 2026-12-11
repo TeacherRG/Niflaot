@@ -570,6 +570,7 @@ const uk: Partial<Messages> = {
   'siddur.note.nachem': "У Мінху 9 Ава",
   'siddur.note.havdalah': "На виході Шабату і Йом Тову",
   'siddur.note.not-tishabav': "Крім 9 Ава",
+  'siddur.note.not-rc': "Не в Рош ходеш — тоді одразу Пісня дня",
   'siddur.note.tachanun': "У дні, коли кажуть Таханун",
   'siddur.note.no-tachanun': "У дні без Тахануна",
   'siddur.note.monthu': "У понеділок і четвер",
