@@ -561,6 +561,7 @@ const en: Messages = {
   'siddur.note.nachem': "Mincha of Tishah b’Av",
   'siddur.note.havdalah': "At the end of Shabbat and Yom Tov",
   'siddur.note.not-tishabav': "Not on Tisha b'Av",
+  'siddur.note.not-rc': "Not on Rosh Chodesh — then go straight to the Song of the Day",
   'siddur.note.tachanun': "On days Tachanun is said",
   'siddur.note.no-tachanun': "On days without Tachanun",
   'siddur.note.monthu': "On Monday and Thursday",

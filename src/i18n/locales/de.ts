@@ -561,6 +561,7 @@ const de: Messages = {
   'siddur.note.nachem': "Mincha am 9. Aw",
   'siddur.note.havdalah': "Am Ausgang von Schabbat und Jom Tow",
   'siddur.note.not-tishabav': "Nicht am 9. Aw",
+  'siddur.note.not-rc': "Nicht an Rosch Chodesch – dann gleich das Lied des Tages",
   'siddur.note.tachanun': "An Tagen, an denen man Tachanun sagt",
   'siddur.note.no-tachanun': "An Tagen ohne Tachanun",
   'siddur.note.monthu': "Am Montag und Donnerstag",

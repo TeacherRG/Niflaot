@@ -172,6 +172,7 @@ const he: Partial<Messages> = {
   'siddur.note.nachem': "במנחת תשעה באב",
   'siddur.note.havdalah': "במוצאי שבת ויום טוב",
   'siddur.note.not-tishabav': "חוץ מתשעה באב",
+  'siddur.note.not-rc': "לא בראש חודש — אז מיד שיר של יום",
   'siddur.note.tachanun': "בימים שאומרים תחנון",
   'siddur.note.no-tachanun': "בימים שאין אומרים תחנון",
   'siddur.note.monthu': "בשני ובחמישי",
