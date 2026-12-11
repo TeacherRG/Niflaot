@@ -7,8 +7,10 @@ import { markStudied, todayIso } from '../core/habit';
 import { earn } from '../core/coins';
 import { celebrate, feedback } from '../core/fx';
 import {
-  LEVELS,
-  MAX_LEVEL,
+  bestKey,
+  levelIn,
+  levelsOf,
+  type Mode,
   TOO_MANY,
   area,
   check,
@@ -51,10 +53,14 @@ export function PatchesPage() {
   const adults = useMode() === 'adults';
   const [state, setState] = useState<PatchesState>(loadPatches);
   // the level and the seed of this board (the state moves on after a win)
-  const [level, setLevel] = useState(state.l);
+  // «Лёгкий — до י» / «Сложный — до ק» (владелец, 10.12.2026), each with its own levels
+  const [mode, setMode] = useState<Mode>(state.m ?? 'easy');
+  const LV = levelsOf(mode);
+  const MAX_LEVEL = LV.length;
+  const [level, setLevel] = useState(levelIn(state, state.m ?? 'easy'));
   const [seed, setSeed] = useState(state.g);
-  const board = useMemo(() => makeBoard(level, seed), [level, seed]);
-  const L = LEVELS[level - 1];
+  const board = useMemo(() => makeBoard(level, seed, mode), [level, seed, mode]);
+  const L = LV[level - 1];
   const n = board.n;
   const [rects, setRects] = useState<Rect[]>([]);
   // «Отменить» — a step back: every change of the shapes (draw, remove, reset) is kept
@@ -125,11 +131,11 @@ export function PatchesPage() {
   };
 
   const win = (usedHints: number) => {
-    const rec = recordWin(state, level, sec, mistakes, usedHints, todayIso());
-    const best = state.b[level];
+    const rec = recordWin(state, level, sec, mistakes, usedHints, todayIso(), mode);
+    const best = state.b[bestKey(mode, level)];
     savePatches(rec);
     setState(rec);
-    setWon({ sec, mistakes, hints: usedHints, from: level, to: rec.l, record: !usedHints && best !== undefined && sec < best });
+    setWon({ sec, mistakes, hints: usedHints, from: level, to: levelIn(rec, mode), record: !usedHints && best !== undefined && sec < best });
     setMsg('');
     markStudied();
     earn('answer', `pt:${rec.g}`);
@@ -244,15 +250,24 @@ export function PatchesPage() {
   };
   const easier = () => {
     const lv = Math.max(1, level - 1);
-    const rec = { ...state, l: lv, g: state.g + 1 };
+    const rec = { ...state, ...(mode === 'hard' ? { h: lv } : { l: lv }), g: state.g + 1 };
     savePatches(rec);
     setState(rec);
     reset(lv, rec.g);
   };
 
   const preview = drag && drag.a !== drag.b ? spanRect(drag.a, drag.b, n) : anchor !== null && cursor !== null ? spanRect(anchor, cursor, n) : null;
-  const size = (lv: number) => `${LEVELS[lv - 1].n}×${LEVELS[lv - 1].n}`;
-  const best = state.b[level];
+  const size = (lv: number) => `${LV[lv - 1].n}×${LV[lv - 1].n}`;
+  const best = state.b[bestKey(mode, level)];
+  const choose = (m: Mode) => {
+    if (m === mode) return;
+    const rec: PatchesState = { ...state, ...(m === 'hard' ? { m } : { m: undefined }) };
+    if (m === 'easy') delete rec.m;
+    savePatches(rec);
+    setState(rec);
+    setMode(m);
+    reset(levelIn(rec, m), rec.g);
+  };
   const covered = rects.reduce((s, x) => s + area(x), 0);
 
   return (
@@ -268,6 +283,14 @@ export function PatchesPage() {
           </h1>
           <p className="ws-lead">{t('patches.lead')}</p>
         </header>
+        <div className="pt-modes" role="radiogroup" aria-label={t('patches.modeH')}>
+          {(['easy', 'hard'] as const).map((m) => (
+            <button key={m} type="button" role="radio" aria-checked={mode === m} className={`pt-mode${mode === m ? ' on' : ''}`} onClick={() => choose(m)}>
+              <b>{t(`patches.mode.${m}`)}</b>
+              <small>{t(`patches.mode.${m}S`)}</small>
+            </button>
+          ))}
+        </div>
 
         <div className="zip-bar">
           <span className="zip-level" title={t('patches.levelHow')}>
@@ -286,7 +309,7 @@ export function PatchesPage() {
         <div className="zip-board-wrap">
           <svg
             ref={svg}
-            className={`zip-board pt-board${won ? ' done' : ''}`}
+            className={`zip-board pt-board${won ? ' done' : ''}${n >= 10 ? ' big' : ''}`}
             viewBox={`0 0 ${n} ${n}`}
             role="application"
             tabIndex={0}
@@ -420,7 +443,7 @@ export function PatchesPage() {
                   );
                 })}
             </ul>
-            <button className="btn zip-next" onClick={() => reset(state.l, state.g)}>
+            <button className="btn zip-next" onClick={() => reset(levelIn(state, mode), state.g)}>
               {t('patches.next')} →
             </button>
           </section>

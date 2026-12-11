@@ -3,7 +3,10 @@ import { GROUPS_TILE_KEY, LADDER_TILE_KEY, MELT_TILE_KEY, meltTile, CHAIN_TILE_K
 import { todayIso } from '../core/habit';
 import { chanukahNow } from '../core/chanukah';
 
-export type GameItem = { href: string; name: string; he: string; icon: string; sub: string; done: boolean; menorah: number | null };
+import type { GameHebrew } from './GameKit';
+
+/** `need` — the Hebrew a game needs (a badge on «Игры»; владелец, 10.12.2026: «значки — знаем иврит, не знаем иврит») */
+export type GameItem = { href: string; name: string; he: string; icon: string; sub: string; done: boolean; menorah: number | null; need: GameHebrew };
 
 /** The games of the site with today's line each — the «Игры» tile of the home pages and the «Игры» page (#/games). */
 export function useGames(): GameItem[] {
@@ -36,14 +39,14 @@ export function useGames(): GameItem[] {
           ? t('dr.ch.day8')
           : t('dr.ch.until', { n: ch.days });
   return [
-    { href: '#/dreidel', name: t('dr.title'), he: 'סְבִיבוֹן', icon: '🕎', sub: drSub, done: !ch, menorah: ch ? candles : null },
-    { href: '#/zip', name: 'Zip', he: 'פָּסוּק', icon: '🧩', sub: t(z.today ? 'home.zipDone' : 'home.zipNew', { n: z.l }), done: z.today, menorah: null },
-    { href: '#/patches', name: t('patches.short'), he: 'טְלָאִים', icon: '🟩', sub: t(p.today ? 'home.patchesDone' : 'home.patchesNew', { n: p.l }), done: p.today, menorah: null },
-    { href: '#/word-day', name: t('wd.title'), he: 'מִלַּת הַיּוֹם', icon: '🔤', sub: t(wd.today ? (wd.won ? 'home.wdWon' : 'home.wdLost') : 'home.wdNew'), done: wd.today, menorah: null },
-    { href: '#/groups', name: t('grp.title'), he: 'רְבִיעִיּוֹת', icon: '🟪', sub: t(gr.today ? (gr.won ? 'home.grpWon' : 'home.grpLost') : 'home.grpNew'), done: gr.today, menorah: null },
-    { href: '#/ladder', name: t('wl.title'), he: 'סֻלַּם מִלִּים', icon: '🪜', sub: t(wl.today ? (wl.won ? 'home.wlWon' : 'home.wlLost') : 'home.wlNew'), done: wl.today, menorah: null },
-    { href: '#/melt', name: t('ml.title'), he: 'בְּעַל פֶּה', icon: '📜', sub: ml.due ? t('home.mlDue', { n: ml.due }) : ml.learned ? t('home.mlDone', { n: ml.learned }) : t('home.mlNew'), done: ml.today && !ml.due, menorah: null },
-    { href: '#/chain', name: t('ch.title'), he: 'שַׁרְשֶׁרֶת', icon: '🔗', sub: chn.due ? t('home.chDue', { n: chn.due }) : chn.learned ? t('home.chDone', { n: chn.learned }) : t('home.chNew'), done: chn.today && !chn.due, menorah: null },
+    { href: '#/dreidel', name: t('dr.title'), he: 'סְבִיבוֹן', icon: '🕎', sub: drSub, done: !ch, menorah: ch ? candles : null, need: 'none' },
+    { href: '#/zip', name: 'Zip', he: 'פָּסוּק', icon: '🧩', sub: t(z.today ? 'home.zipDone' : 'home.zipNew', { n: z.l }), done: z.today, menorah: null, need: 'none' },
+    { href: '#/patches', name: t('patches.short'), he: 'טְלָאִים', icon: '🟩', sub: t(p.today ? 'home.patchesDone' : 'home.patchesNew', { n: p.l }), done: p.today, menorah: null, need: 'letters' },
+    { href: '#/word-day', name: t('wd.title'), he: 'מִלַּת הַיּוֹם', icon: '🔤', sub: t(wd.today ? (wd.won ? 'home.wdWon' : 'home.wdLost') : 'home.wdNew'), done: wd.today, menorah: null, need: 'letters' },
+    { href: '#/groups', name: t('grp.title'), he: 'רְבִיעִיּוֹת', icon: '🟪', sub: t(gr.today ? (gr.won ? 'home.grpWon' : 'home.grpLost') : 'home.grpNew'), done: gr.today, menorah: null, need: 'letters' },
+    { href: '#/ladder', name: t('wl.title'), he: 'סֻלַּם מִלִּים', icon: '🪜', sub: t(wl.today ? (wl.won ? 'home.wlWon' : 'home.wlLost') : 'home.wlNew'), done: wl.today, menorah: null, need: 'reads' },
+    { href: '#/melt', name: t('ml.title'), he: 'בְּעַל פֶּה', icon: '📜', sub: ml.due ? t('home.mlDue', { n: ml.due }) : ml.learned ? t('home.mlDone', { n: ml.learned }) : t('home.mlNew'), done: ml.today && !ml.due, menorah: null, need: 'letters' },
+    { href: '#/chain', name: t('ch.title'), he: 'שַׁרְשֶׁרֶת', icon: '🔗', sub: chn.due ? t('home.chDue', { n: chn.due }) : chn.learned ? t('home.chDone', { n: chn.learned }) : t('home.chNew'), done: chn.today && !chn.due, menorah: null, need: 'letters' },
   ];
 }
 

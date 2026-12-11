@@ -3,6 +3,7 @@ import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
 import { Colophon } from './Colophon';
 import { MiniMenorah, useGames } from './GamesList';
+import { HebrewBadge } from './GameKit';
 import './gamesPage.css';
 
 /**
@@ -44,6 +45,7 @@ export function GamesPage() {
               <span className="gm-he he" lang="he">{g.he}</span>
               {g.menorah !== null && <MiniMenorah n={g.menorah} />}
               <span className="gm-sub">{g.sub}</span>
+              <HebrewBadge need={g.need} />
             </a>
           ))}
         </div>

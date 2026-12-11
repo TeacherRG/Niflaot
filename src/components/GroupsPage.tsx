@@ -12,6 +12,7 @@ import { track } from '../core/analytics';
 import { routeLink, type Ref } from '../core/site';
 import { gematria } from '../core/gematria';
 import { loadDict, type Dict, type WordLang } from '../core/words';
+import { Coach, DifficultyPicker, GameClock, HebrewBadge, clockText, useCoach, useDifficulty, useGameClock, type CoachStep, type Difficulty } from './GameKit';
 import {
   MISTAKES,
   dayNumber,
@@ -34,6 +35,16 @@ import {
 } from '../core/groups';
 
 const TR_KEY = 'niflaot:groups-tr';
+/** the friendly clock: minutes by difficulty — generous; out of time, nothing is lost (владелец, 10.12.2026: «нужно время, но friendly») */
+const LIMIT: Record<Difficulty, number> = { easy: 15, normal: 8, hard: 4 };
+const COACH: CoachStep[] = [
+  { sel: '.grp-board', t: 'grp.c.board.t', b: 'grp.c.board.b' },
+  { sel: '.grp-kinds-top', t: 'grp.c.kinds.t', b: 'grp.c.kinds.b' },
+  { sel: '.grp-go', t: 'grp.c.check.t', b: 'grp.c.check.b' },
+  { sel: '.grp-lives', t: 'grp.c.lives.t', b: 'grp.c.lives.b' },
+  { sel: '.grp .gk-clock', t: 'grp.c.clock.t', b: 'grp.c.clock.b' },
+  { sel: '.grp .gk-set', t: 'grp.c.level.t', b: 'grp.c.level.b' },
+];
 const showTr = () => {
   try {
     return localStorage.getItem(TR_KEY) !== '0';
@@ -60,6 +71,9 @@ export function GroupsPage() {
   const [mix, setMix] = useState(0);
   const [tr, setTr] = useState(showTr);
   const [copied, setCopied] = useState(false);
+  const [coach, openCoach, closeCoach] = useCoach('niflaot:groups-coach');
+  const [diff, setDiff] = useDifficulty('groups');
+  const [clockStart] = useState(() => (store.cur?.d === today ? (store.cur.ms ?? 0) : 0));
 
   useEffect(() => {
     document.title = `${t('grp.title')} · ${t('app.title')}`;
@@ -73,6 +87,17 @@ export function GroupsPage() {
   const guesses: Guess[] = store.cur?.d === today ? store.cur.g : [];
   const played = puzzle ? replay(puzzle, guesses) : null;
   const word = (id: string) => dict!.words[dict!.rank.get(id)! - 1];
+  const ms = useGameClock(!!played && !played.done && !coach, clockStart, (v) =>
+    setStore((s) => {
+      const c = s.cur?.d === today ? s.cur : { d: today, g: [] as Guess[] };
+      if (c.ms === Math.round(v)) return s;
+      const r: GroupsStore = { ...s, cur: { ...c, ms: Math.round(v) } };
+      saveGroups(r);
+      return r;
+    }),
+  );
+  // translations under the words: easy — always, hard — never, normal — as the player chose
+  const trOn = diff === 'easy' ? true : diff === 'hard' ? false : tr;
 
   const label = (g: Group) =>
     g.kind === 'topic' ? t(`ln.gr.${g.key}` as MessageKey) : g.kind === 'root' ? t('grp.root', { root: [...g.key].join('-') }) : t('grp.gem', { n: g.key });
@@ -105,7 +130,7 @@ export function GroupsPage() {
     }
     const next = [...guesses, g];
     const after = replay(puzzle, next);
-    const rec: GroupsStore = { ...store, cur: { d: today, g: next } };
+    const rec: GroupsStore = { ...store, cur: { d: today, g: next, ms: Math.round(ms) } };
     if (after.done) rec.d = { ...store.d, [today]: [after.mistakes, after.won ? 1 : 0] };
     saveGroups(rec);
     setStore(rec);
@@ -140,7 +165,7 @@ export function GroupsPage() {
     t('grp.shareText', {
       n,
       result: played.won ? t('grp.shareWon', { k: played.mistakes }) : t('grp.shareLost'),
-      squares: squares(puzzle, guesses),
+      squares: squares(puzzle, guesses) + `\n⏱ ${clockText(ms)}`,
       link: routeLink('groups', ref, locale),
     });
   const share = async () => {
@@ -162,7 +187,7 @@ export function GroupsPage() {
         <span className="he" lang="he">
           {shown(w)}
         </span>
-        {tr && <small>{dict.tr[id]}</small>}
+        {trOn && <small>{dict.tr[id]}</small>}
       </button>
     );
   };
@@ -195,7 +220,9 @@ export function GroupsPage() {
               רְבִיעִיּוֹת
             </span>
           </h1>
-          <p className="ws-lead">{t('grp.lead')}</p>
+          <p className="ws-lead">
+            <HebrewBadge need="letters" /> {t('grp.lead')}
+          </p>
           {/* виды групп — сразу на виду, и на телефоне (владелец, 08.12.2026: «непонятно, что темы не только гематрий») */}
           <p className="grp-kinds-top">
             <span>{t('grp.kindsShort')}</span>
@@ -215,8 +242,11 @@ export function GroupsPage() {
               </span>
             ))}
           </span>
+          <button type="button" className="wd-help" onClick={openCoach} aria-label={t('gk.how')} title={t('gk.how')}>
+            ?
+          </button>
         </div>
-
+        <GameClock ms={ms} limit={LIMIT[diff] * 60000} done={played.done} />
         <div className="grp-found">
           {played.found.map(solved)}
           {rest.map(solved)}
@@ -241,9 +271,11 @@ export function GroupsPage() {
                 {t('grp.check')}
               </button>
             </div>
-            <label className="grp-trs">
-              <input type="checkbox" checked={tr} onChange={(e) => setTranslations(e.target.checked)} /> {t('grp.showTr')}
-            </label>
+            {diff === 'normal' && (
+              <label className="grp-trs">
+                <input type="checkbox" checked={tr} onChange={(e) => setTranslations(e.target.checked)} /> {t('grp.showTr')}
+              </label>
+            )}
           </>
         )}
 
@@ -253,6 +285,7 @@ export function GroupsPage() {
             <pre className="grp-squares" aria-hidden="true">
               {squares(puzzle, guesses)}
             </pre>
+            <p className="wd-time">⏱ {t('gk.time', { t: clockText(ms) })}</p>
             <p className="zip-win-stats">{t('grp.stats', st)}</p>
             <h3>{t('grp.explain')}</h3>
             {puzzle.groups.map((g, k) => (
@@ -294,6 +327,7 @@ export function GroupsPage() {
           </section>
         )}
 
+        <DifficultyPicker value={diff} onChange={setDiff} what={{ easy: t('grp.d.easy', { m: LIMIT.easy }), normal: t('grp.d.normal', { m: LIMIT.normal }), hard: t('grp.d.hard', { m: LIMIT.hard }) }} />
         <section className="pt-legend">
           <h2>{t('patches.rulesH')}</h2>
           <ul className="pt-rules">
@@ -309,6 +343,7 @@ export function GroupsPage() {
           </ul>
         </section>
       </div>
+      <Coach steps={COACH} open={coach} onClose={closeCoach} />
       <Colophon />
     </>
   );

@@ -22,19 +22,33 @@ export type Shape = 'square' | 'tall' | 'wide' | 'any';
  * their shape `shapes` (0–1; more is revealed if the board would have two solutions) and whether the number is written
  * under the letter `num` (the first boards teach the values).
  */
-export const LEVELS: { n: number; min: number; max: number; letters: number; shapes: number; num: boolean }[] = [
+export type Level = { n: number; min: number; max: number; letters: number; shapes: number; num: boolean };
+/**
+ * Two ways to play (владелец, 10.12.2026: «хотя бы 2 уровня: первый лёгкий — до י, второй сложный — до ק»):
+ * «Лёгкий» — every shape of 2–10 cells, the letters א–י; «Сложный» — shapes of 11 cells and more, the letters י״א … ק,
+ * on a bigger board: the area is guessed by its sides (נ״ו = 56 = 7 × 8), not counted cell by cell.
+ */
+export type Mode = 'easy' | 'hard';
+export const EASY: Level[] = [
   { n: 4, min: 2, max: 6, letters: 1, shapes: 1, num: true },
   { n: 5, min: 2, max: 8, letters: 1, shapes: 0.8, num: true },
   { n: 5, min: 2, max: 10, letters: 1, shapes: 0.6, num: false },
   { n: 6, min: 2, max: 10, letters: 0.9, shapes: 0.5, num: false },
-  { n: 6, min: 3, max: 12, letters: 0.85, shapes: 0.45, num: false },
-  { n: 7, min: 3, max: 14, letters: 0.8, shapes: 0.4, num: false },
-  { n: 7, min: 3, max: 16, letters: 0.75, shapes: 0.35, num: false },
-  { n: 8, min: 3, max: 18, letters: 0.7, shapes: 0.3, num: false },
-  { n: 8, min: 4, max: 20, letters: 0.65, shapes: 0.25, num: false },
-  { n: 9, min: 4, max: 24, letters: 0.6, shapes: 0.2, num: false },
+  { n: 7, min: 2, max: 10, letters: 0.8, shapes: 0.4, num: false },
+  { n: 8, min: 3, max: 10, letters: 0.7, shapes: 0.3, num: false },
 ];
-export const MAX_LEVEL = LEVELS.length;
+export const HARD: Level[] = [
+  { n: 7, min: 11, max: 30, letters: 1, shapes: 0.6, num: true },
+  { n: 8, min: 11, max: 40, letters: 1, shapes: 0.5, num: false },
+  { n: 9, min: 12, max: 50, letters: 0.9, shapes: 0.4, num: false },
+  { n: 10, min: 12, max: 64, letters: 0.85, shapes: 0.3, num: false },
+  { n: 11, min: 12, max: 81, letters: 0.8, shapes: 0.25, num: false },
+  { n: 12, min: 15, max: 100, letters: 0.75, shapes: 0.2, num: false },
+];
+export const levelsOf = (m: Mode = 'easy') => (m === 'hard' ? HARD : EASY);
+/** the easy way — kept under the old names (scripts, the «Игры» tile) */
+export const LEVELS = EASY;
+export const MAX_LEVEL = EASY.length;
 
 /** a rectangle: top row, left column, height, width */
 export interface Rect {
@@ -82,9 +96,9 @@ export function spanRect(a: number, b: number, n: number): Rect {
 
 const UNITS = ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'];
 const TENS = ['', 'י', 'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ'];
-/** the value as the letters show it (1–99): 5 → ה, 12 → י״ב, 15 → ט״ו, 16 → ט״ז (no geresh after a single letter — a clue, not a date) */
+/** the value as the letters show it (1–100): 5 → ה, 12 → י״ב, 15 → ט״ו, 16 → ט״ז (no geresh after a single letter — a clue, not a date) */
 export function letterOf(v: number): string {
-  const s = v === 15 ? 'טו' : v === 16 ? 'טז' : TENS[Math.floor(v / 10) % 10] + UNITS[v % 10];
+  const s = v === 100 ? 'ק' : v === 15 ? 'טו' : v === 16 ? 'טז' : TENS[Math.floor(v / 10) % 10] + UNITS[v % 10];
   return s.length === 1 ? s : `${s.slice(0, -1)}״${s.slice(-1)}`;
 }
 /** the letters of a value with their numbers: 12 → [['י', 10], ['ב', 2]] */
@@ -218,12 +232,15 @@ export function countSolutions(board: Pick<Board, 'n' | 'clues'>, limit = 2): nu
 }
 
 /** A board for a level and a seed: one solution only; shapes are revealed as needed for that. */
-export function makeBoard(level: number, seed: number): Board {
-  const L = LEVELS[Math.min(Math.max(level, 1), MAX_LEVEL) - 1];
-  for (let attempt = 0; attempt < 400; attempt++) {
-    const rand = rng(seed * 7919 + attempt * 104729 + level);
+export function makeBoard(level: number, seed: number, mode: Mode = 'easy'): Board {
+  const LV = levelsOf(mode);
+  const L = LV[Math.min(Math.max(level, 1), LV.length) - 1];
+  for (let attempt = 0; attempt < 2000; attempt++) {
+    const rand = rng(seed * 7919 + attempt * 104729 + level + (mode === 'hard' ? 31337 : 0));
     const parts = partition(L.n, L.min, L.max, rand);
     if (!parts || parts.length < 3) continue;
+    // every shape of its way: the easy — not above י, the hard — not below י״א (a smaller leftover piece — another board)
+    if (parts.some((x) => area(x) < L.min || area(x) > L.max)) continue;
     const clues: Clue[] = parts.map((x) => {
       const cs = cellsOf(x, L.n);
       return { cell: cs[Math.floor(rand() * cs.length)], value: area(x), letter: rand() < L.letters, shape: rand() < L.shapes ? shapeOf(x) : 'any' };
@@ -288,9 +305,9 @@ export function hintRect(board: Board, rects: Rect[]): Rect | null {
  * The next level (owner: «когда проходит — усложнять, когда много ошибается — останавливаться или снижать»):
  * no hints and at most 1 mistake — up; 2+ hints or 5+ mistakes — down; otherwise the same level.
  */
-export function nextLevel(level: number, mistakes: number, hints: number) {
+export function nextLevel(level: number, mistakes: number, hints: number, mode: Mode = 'easy') {
   if (hints >= 2 || mistakes >= 5) return Math.max(1, level - 1);
-  if (!hints && mistakes <= 1) return Math.min(MAX_LEVEL, level + 1);
+  if (!hints && mistakes <= 1) return Math.min(levelsOf(mode).length, level + 1);
   return level;
 }
 /** During a board — so many mistakes that the page offers an easier one */
@@ -305,11 +322,27 @@ export interface PatchesState {
   b: Record<string, number>;
   /** the day of the last win (YYYY-MM-DD) — for the «Игры» tile on the home page */
   w?: string;
+  /** the way chosen: «Лёгкий — до י» (default) or «Сложный — до ק» */
+  m?: Mode;
+  /** level of the next hard board (its best times — `b['h<level>']`) */
+  h?: number;
 }
+/** the level of the next board of a way */
+export const levelIn = (s: PatchesState, m: Mode) => (m === 'hard' ? (s.h ?? 1) : s.l);
+/** the key of a level's best time: easy — `<level>`, hard — `h<level>` */
+export const bestKey = (m: Mode, level: number) => (m === 'hard' ? `h${level}` : String(level));
 export function loadPatches(): PatchesState {
   try {
     const s = JSON.parse(localStorage.getItem(PATCHES_KEY) || 'null');
-    if (s && typeof s.l === 'number') return { l: Math.min(Math.max(1, s.l), MAX_LEVEL), g: s.g | 0, b: s.b ?? {}, ...(s.w ? { w: String(s.w) } : {}) };
+    if (s && typeof s.l === 'number')
+      return {
+        l: Math.min(Math.max(1, s.l), EASY.length),
+        g: s.g | 0,
+        b: s.b ?? {},
+        ...(s.w ? { w: String(s.w) } : {}),
+        ...(s.m === 'hard' ? { m: 'hard' as Mode } : {}),
+        ...(s.h ? { h: Math.min(Math.max(1, Number(s.h) | 0), HARD.length) } : {}),
+      };
   } catch {
     /* private mode */
   }
@@ -322,12 +355,15 @@ export function savePatches(s: PatchesState) {
     /* private mode */
   }
 }
-export function recordWin(s: PatchesState, level: number, sec: number, mistakes: number, hints: number, today?: string): PatchesState {
-  const best = s.b[level];
+export function recordWin(s: PatchesState, level: number, sec: number, mistakes: number, hints: number, today?: string, mode: Mode = 'easy'): PatchesState {
+  const key = bestKey(mode, level);
+  const best = s.b[key];
+  const next = nextLevel(level, mistakes, hints, mode);
   return {
-    l: nextLevel(level, mistakes, hints),
+    ...s,
+    ...(mode === 'hard' ? { h: next } : { l: next }),
     g: s.g + 1,
-    b: !hints && (best === undefined || sec < best) ? { ...s.b, [level]: sec } : s.b,
+    b: !hints && (best === undefined || sec < best) ? { ...s.b, [key]: sec } : s.b,
     ...(today ?? s.w ? { w: today ?? s.w } : {}),
   };
 }

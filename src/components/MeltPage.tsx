@@ -12,6 +12,7 @@ import { letterName } from '../core/letterNames';
 import { useHebrewLevel } from '../core/hebrewLevel';
 import { translitToken, type TrLang } from '../core/tehillimTranslit';
 import { loadChapter, root } from '../core/reading';
+import { useCanSayMelt, useSayMelt } from '../core/meltSpeech';
 import BOOKS from '../tanakh/books.json';
 import { MELT_TEXTS, meltText, type MeltLang, type MeltText } from '../core/meltTexts';
 import {
@@ -86,6 +87,23 @@ function loadMishlei(c: number): Promise<string[][]> {
   }
   return p;
 }
+/** a chapter of Tehillim: the Hebrew of «Святое чтение» and [English (JPS), ru?, de?] per verse — public/reading/tehillim-tr/<c>.json (scripts/melt-tehillim.ts) */
+const psalmFiles = new Map<number, Promise<string[][]>>();
+function loadPsalm(c: number): Promise<string[][]> {
+  let p = psalmFiles.get(c);
+  if (!p) {
+    p = Promise.all([
+      loadChapter(c),
+      fetch(`${root()}reading/tehillim-tr/${c}.json`)
+        .then((r) => (r.ok ? r.json() : { v: [] }))
+        .then((d: { v: string[][] }) => d.v)
+        .catch(() => [] as string[][]),
+    ]).then(([he, tr]) => he.map((h, i) => [h, ...(tr[i] ?? [])]));
+    p.catch(() => psalmFiles.delete(c));
+    psalmFiles.set(c, p);
+  }
+  return p;
+}
 const mishleiText = (c: number, v: string[][]): MeltText => ({
   id: `pr${c}`,
   title: { ru: `Мишлей ${c}`, en: `Mishlei ${c}`, de: `Mischle ${c}` },
@@ -106,7 +124,7 @@ const BOOK = {
     p: 'ml.psP',
     mine: 'ml.psMine',
     verse: 'ml.psVerse',
-    load: (c: number) => loadChapter(c).then((v) => v.map((he) => [he])),
+    load: loadPsalm,
   },
 } as const;
 /** первый стих после самого дальнего, что уже в коллекции или начат; ничего нет — стих по умолчанию */
@@ -147,13 +165,14 @@ function useText(id: string | undefined): MeltText | null | undefined {
         .then((v) => setGot(mishleiText(pc, v)))
         .catch(() => setGot(null));
     else
-      loadChapter(c)
+      loadPsalm(c)
         .then((v) =>
           setGot({
             id: `ps${c}`,
             title: { ru: `Теґилим ${c}`, en: `Tehillim ${c}`, de: `Tehillim ${c}` },
             ref: { ru: '', en: '', de: '' },
-            units: v.map((he, i) => ({ he, src: `Psalms ${c}:${i + 1}`, tr: { ru: '', en: '', de: '' } })),
+            // the project's translation where it is ready (chapters of the cycle), else the English of JPS (marked on the page)
+            units: v.map(([he, en = '', ru, de], i) => ({ he, src: `Psalms ${c}:${i + 1}`, tr: { ru: ru || en, en, de: de || en } })),
           }),
         )
         .catch(() => setGot(null));
@@ -212,7 +231,6 @@ function Home({ store, setStore }: { store: MeltStore; setStore: (s: MeltStore) 
   const today = todayIso();
   const due = dueUnits(store, today);
   const total = Object.values(store.u).filter((s) => learned(s)).length;
-  const learnedTexts = MELT_TEXTS.filter((x) => x.units.every((_, i) => learned(store.u[unitId(x.id, i)]))).length;
   const label = (unit: string) => {
     const [tid, i] = unit.split(':');
     const href = `#/melt/${tid}/${Number(i) + 1}`;
@@ -260,36 +278,7 @@ function Home({ store, setStore }: { store: MeltStore; setStore: (s: MeltStore) 
 
         <BookBox book="ps" store={store} setStore={setStore} />
 
-        <details className="ml-fold">
-          <summary>
-            <span className="ml-fold-t">{t('ml.textsH')}</span>
-            <span className="ml-fold-s">{t('ml.textsS', { n: MELT_TEXTS.length, k: learnedTexts })}</span>
-          </summary>
-          <ul className="ml-texts">
-            {MELT_TEXTS.map((x) => {
-              const done = x.units.filter((_, i) => learned(store.u[unitId(x.id, i)])).length;
-              const all = done === x.units.length;
-              return (
-                <li key={x.id}>
-                  <a className={`ml-card${all ? ' done' : ''}`} href={`#/melt/${x.id}`}>
-                    <span className="ml-card-t">
-                      {all && '✓ '}
-                      {x.title[lang]}
-                    </span>
-                    {x.gist && <span className="ml-card-g">{x.gist[lang]}</span>}
-                    <span className="ml-card-he he" lang="he" dir="rtl">
-                      {splitWords(x.units[0].he).slice(0, 3).join(' ')} …
-                    </span>
-                    <span className="ml-card-s">
-                      {x.ref[lang]}
-                      {x.units.length > 1 || done ? ` · ${t('ml.learnedOf', { n: done, m: x.units.length })}` : ''}
-                    </span>
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </details>
+        <TextsBox store={store} />
 
         <details className="ml-set ml-about">
           <summary>{t('ml.howH')}</summary>
@@ -303,9 +292,103 @@ function Home({ store, setStore }: { store: MeltStore; setStore: (s: MeltStore) 
   );
 }
 
+/** 🔊 «Послушать»: the verse said aloud (src/core/meltSpeech.ts); again — stop */
+function SayButton({ id, he }: { id: string; he: string }) {
+  const { t } = useI18n();
+  const can = useCanSayMelt();
+  const { state, toggle } = useSayMelt();
+  if (!can) return null;
+  return (
+    <p className="ml-say-row">
+      <button type="button" className={`ml-say ${state}`} onClick={() => toggle(id, he)} aria-pressed={state !== 'idle'}>
+        {state === 'idle' ? `🔊 ${t('ml.say')}` : state === 'wait' ? `⏳ ${t('ml.sayWait')}` : `■ ${t('ml.sayStop')}`}
+      </button>
+    </p>
+  );
+}
+
+/**
+ * «Наизусть — известные стихи и молитвы» — the same card as Mishlei and Tehillim (владелец, 10.12.2026: «в виде свайпа, чтобы всё
+ * было в одном стиле»): a list to choose, ‹ › and a swipe to the next text, the text with its translation, «▶ Начать игру».
+ */
+function TextsBox({ store }: { store: MeltStore }) {
+  const { t, locale } = useI18n();
+  const lang = locale as MeltLang;
+  const doneOf = (x: MeltText) => x.units.filter((_, i) => learned(store.u[unitId(x.id, i)])).length;
+  // opens on the first text not learned yet
+  const [i, setI] = useState(() => Math.max(0, MELT_TEXTS.findIndex((x) => doneOf(x) < x.units.length)));
+  const swipe = useRef<{ x: number; y: number } | null>(null);
+  const x = MELT_TEXTS[i];
+  const done = doneOf(x);
+  const all = done === x.units.length;
+  const step = (d: 1 | -1) => setI((k) => Math.min(MELT_TEXTS.length - 1, Math.max(0, k + d)));
+  const learnedTexts = MELT_TEXTS.filter((y) => doneOf(y) === y.units.length).length;
+  return (
+    <section className="ml-box ml-pr ml-tx">
+      <h2>{t('ml.textsH')}</h2>
+      <p className="ml-pr-lead">{t('ml.textsS', { n: MELT_TEXTS.length, k: learnedTexts })}</p>
+      <div className="ml-pick">
+        <label>
+          {t('ml.textPick')}{' '}
+          <select value={i} onChange={(e) => setI(Number(e.target.value))}>
+            {MELT_TEXTS.map((y, k) => (
+              <option key={y.id} value={k}>
+                {doneOf(y) === y.units.length ? '✓ ' : ''}
+                {y.title[lang]}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <div
+        className="ml-pr-preview"
+        onTouchStart={(e) => (swipe.current = { x: e.touches[0].clientX, y: e.touches[0].clientY })}
+        onTouchEnd={(e) => {
+          const from = swipe.current;
+          swipe.current = null;
+          if (!from) return;
+          const dx = e.changedTouches[0].clientX - from.x;
+          const dy = e.changedTouches[0].clientY - from.y;
+          if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) step(dx < 0 ? 1 : -1);
+        }}
+      >
+        <div className="ml-pr-nav">
+          <button type="button" className="ml-pr-arrow" onClick={() => step(-1)} aria-label={t('ml.textPrev')} disabled={i === 0}>
+            ‹
+          </button>
+          <span className="ml-pr-ref">
+            {x.title[lang]}
+            {x.gist && <small className="ml-tx-gist"> — {x.gist[lang]}</small>}
+          </span>
+          <button type="button" className="ml-pr-arrow" onClick={() => step(1)} aria-label={t('ml.textNext')} disabled={i === MELT_TEXTS.length - 1}>
+            ›
+          </button>
+        </div>
+        {x.units.map((u, k) => (
+          <p key={k} className="ml-pr-he he" lang="he" dir="rtl">
+            {splitWords(u.he).join(' ')}
+          </p>
+        ))}
+        <SayButton id={x.id} he={x.units.map((u) => u.he).join(' ')} />
+        <p className="ml-pr-tr">{x.units.map((u) => u.tr[lang]).join(' ')}</p>
+        <p className="ml-tx-ref">
+          {x.ref[lang]}
+          {x.units.length > 1 || done ? ` · ${t('ml.learnedOf', { n: done, m: x.units.length })}` : ''}
+        </p>
+        <div className="ml-pr-state">
+          {all && <p className="ml-pr-status done">✓ {t('ml.textDoneS')}</p>}
+          <a className="btn primary ml-pr-play" href={`#/melt/${x.id}`}>
+            ▶ {t('ml.prStart')}
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /**
  * A book learned verse by verse — Mishlei (`pr`) and Tehillim (`ps`), the same way: choose a chapter and a verse, see it,
- * add it to the collection (`m`); a short «Стих добавлен!» and the way to start; the verses of the collection of this book.
+ * «▶ Начать игру» (the verse joins «Мои стихи», `m`); the verses of this book the reader plays.
  */
 function BookBox({ book, store, setStore }: { book: 'pr' | 'ps'; store: MeltStore; setStore: (s: MeltStore) => void }) {
   const { t, locale } = useI18n();
@@ -319,7 +402,6 @@ function BookBox({ book, store, setStore }: { book: 'pr' | 'ps'; store: MeltStor
   const swipe = useRef<{ x: number; y: number } | null>(null);
   const [rows, setRows] = useState<string[][] | null>(null);
   const [failed, setFailed] = useState(false);
-  const [added, setAdded] = useState<string | null>(null);
   useEffect(() => {
     setRows(null);
     setFailed(false);
@@ -353,7 +435,6 @@ function BookBox({ book, store, setStore }: { book: 'pr' | 'ps'; store: MeltStor
     }
     setC(nc);
     setV(nv);
-    setAdded(null);
   };
   const done = learned(store.u[unit]);
   return (
@@ -372,7 +453,6 @@ function BookBox({ book, store, setStore }: { book: 'pr' | 'ps'; store: MeltStor
             value={c}
             onChange={(e) => {
               setC(Number(e.target.value));
-              setAdded(null);
             }}
           >
             {b.verses.map((_, i) => (
@@ -388,7 +468,6 @@ function BookBox({ book, store, setStore }: { book: 'pr' | 'ps'; store: MeltStor
             value={verse}
             onChange={(e) => {
               setV(Number(e.target.value));
-              setAdded(null);
             }}
           >
             {[...Array(max).keys()].map((i) => (
@@ -433,42 +512,19 @@ function BookBox({ book, store, setStore }: { book: 'pr' | 'ps'; store: MeltStor
           <p className="ml-pr-he he" lang="he" dir="rtl">
             {splitWords(row[0]).join(' ')}
           </p>
+          <SayButton id={`${book}${c}`} he={row[0]} />
           {row.length > 1 && (
             <p className="ml-pr-tr">
               {own || row[1]}
               {lang !== 'en' && !own && <small> {t('ml.prJps')}</small>}
             </p>
           )}
-          {added === unit ? (
-            <div className="ml-added" role="status">
-              <p className="ml-added-h">✓ {t('ml.addedH')}</p>
-              <p className="ml-added-r">{t(b.verse, { r: `${c}:${verse}` })}</p>
-              <p className="ml-added-p">{t('ml.addedP')}</p>
-              <a className="btn primary" href={href(unit)}>
-                {t('ml.addedGo')} →
-              </a>
-            </div>
-          ) : done || mine.includes(unit) ? (
-            <div className="ml-pr-state">
-              <p className={'ml-pr-status' + (done ? ' done' : '')}>
-                ✓ {t(done ? 'ml.prDoneS' : 'ml.prInS')}
-              </p>
-              <a className="btn primary ml-pr-play" href={href(unit)}>
-                ▶ {t(done ? 'ml.prPlayAgain' : 'ml.prPlay')}
-              </a>
-            </div>
-          ) : (
-            <button
-              type="button"
-              className="btn primary"
-              onClick={() => {
-                change(addMine(store, unit));
-                setAdded(unit);
-              }}
-            >
-              ＋ {t('ml.prAdd')}
-            </button>
-          )}
+          <div className="ml-pr-state">
+            {done && <p className="ml-pr-status done">✓ {t('ml.prDoneS')}</p>}
+            <a className="btn primary ml-pr-play" href={href(unit)} onClick={() => mine.includes(unit) || change(addMine(store, unit))}>
+              ▶ {t('ml.prStart')}
+            </a>
+          </div>
         </div>
       ) : (
         <p className="zip-how">{t('grp.loading')}</p>
@@ -632,7 +688,6 @@ function Game({ text, index, store, setStore }: { text: MeltText; index: number;
   };
 
   const filled = new Set(order.slice(0, k));
-  const isPr = !!mishleiOf(text.id);
   const bk = bookOf(text.id);
   const isBook = !!bk;
   // the collection of this book (Mishlei or Tehillim)
@@ -641,12 +696,15 @@ function Game({ text, index, store, setStore }: { text: MeltText; index: number;
   const nextMine = isBook ? [...mine.slice(mine.indexOf(unit) + 1), ...mine.slice(0, Math.max(0, mine.indexOf(unit)))].find((u) => u !== unit && !learned(store.u[u])) : undefined;
   const nextUnit = isBook ? -1 : text.units.findIndex((_, i) => i !== index && !learned(store.u[unitId(text.id, i)]));
   const nextHref = nextMine ? `#/melt/${nextMine.split(':')[0]}/${Number(nextMine.split(':')[1]) + 1}` : nextUnit >= 0 ? `#/melt/${text.id}/${nextUnit + 1}` : null;
-  const jps = isPr && lang !== 'en' && !!tr && tr === text.units[index].tr.en;
-  const addThis = () => {
+  const jps = isBook && lang !== 'en' && !!tr && tr === text.units[index].tr.en;
+  // a verse of Mishlei / Tehillim opened to play joins «Мои стихи» by itself (владелец, 10.12.2026: «добавить в коллекцию — лишнее»)
+  useEffect(() => {
+    if (!isBook || mine.includes(unit)) return;
     const next = addMine(store, unit);
     saveMelt(next);
     setStore(next);
-  };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [unit]);
   const slot = (w: string) => {
     if (level >= LEVELS) return ' ';
     if (!letters) return firstLetter(w);
@@ -679,13 +737,7 @@ function Game({ text, index, store, setStore }: { text: MeltText; index: number;
                 ))}
               </nav>
             )
-          ) : (
-            <p className="ml-pr-addline">
-              <button type="button" className="btn" onClick={addThis}>
-                ＋ {t('ml.prAdd')}
-              </button>
-            </p>
-          )
+          ) : null
         ) : text.units.length > 1 && (
           <nav className="ml-units" aria-label={t('ml.units')}>
             {text.units.map((_, i) => (
@@ -724,6 +776,7 @@ function Game({ text, index, store, setStore }: { text: MeltText; index: number;
             );
           })}
         </div>
+        {(reading || !!result) && <SayButton id={text.id} he={text.units[index].he} />}
         {tr && view.trans && (
           <p className="ml-trans">
             {tr}

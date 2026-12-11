@@ -32,6 +32,8 @@ import { LESSONS, LESSON_GROUPS, type Lesson } from '../src/lessons';
 import { abcUnits, tanakhUnits, type Item } from '../src/core/lashon';
 import { readWordUnits, syllableUnits, vowelUnits } from '../src/core/lashonRead';
 import { lashonSlug, sayOf } from '../src/core/heSpeech';
+import { meltSlug, meltSpoken } from '../src/core/meltSpeech';
+import { MELT_TEXTS } from '../src/core/meltTexts';
 import { alefBet } from '../src/core/alefBet';
 import { NARRATION_VERSION } from '../src/core/speech';
 import type { Word } from '../src/core/words';
@@ -1874,6 +1876,31 @@ for (const x of READING_TEXTS) {
   mkdirSync(`${DIST}/tts/he`, { recursive: true });
   for (const [slug, parts] of files) writeFileSync(`${DIST}/tts/he/${slug}.json`, JSON.stringify({ parts: [...parts].map(([h, text]) => ({ h, text })) }));
   console.log(`lashon voice: ${[...files.values()].reduce((k, m) => k + m.size, 0)} texts in ${files.size} files`);
+}
+
+/* ───── «Тающий стих»: what the verses say aloud (src/core/meltSpeech.ts) — every verse of the collection «Наизусть» (and each
+   text whole), of Mishlei and of Tehillim, for the worker's Gemini TTS in Hebrew ───── */
+{
+  const files = new Map<string, Map<string, string>>();
+  const add = (textId: string, he: string) => {
+    const text = meltSpoken(he);
+    if (!text) return;
+    const slug = meltSlug(textId);
+    const h = createHash('sha256').update(`${NARRATION_VERSION}\nhe\n${text}`).digest('hex').slice(0, 16);
+    if (!files.has(slug)) files.set(slug, new Map());
+    files.get(slug)!.set(h, text);
+  };
+  for (const x of MELT_TEXTS) {
+    for (const u of x.units) add(x.id, u.he);
+    if (x.units.length > 1) add(x.id, x.units.map((u) => u.he).join(' '));
+  }
+  for (let c = 1; existsSync(`public/reading/mishlei/${c}.json`); c++)
+    for (const v of (JSON.parse(readFileSync(`public/reading/mishlei/${c}.json`, 'utf8')) as { v: string[][] }).v) add(`pr${c}`, v[0]);
+  for (let c = 1; c <= 150; c++)
+    for (const he of (JSON.parse(readFileSync(`public/reading/tehillim/${c}.json`, 'utf8')) as { v: string[] }).v) add(`ps${c}`, he);
+  mkdirSync(`${DIST}/tts/he`, { recursive: true });
+  for (const [slug, parts] of files) writeFileSync(`${DIST}/tts/he/${slug}.json`, JSON.stringify({ parts: [...parts].map(([h, text]) => ({ h, text })) }));
+  console.log(`melt voice: ${[...files.values()].reduce((k, m) => k + m.size, 0)} verses in ${files.size} files`);
 }
 
 /* ───── for AI assistants: /llms.txt (a map of the site) and /llms-full.txt (the lessons as plain text) ───── */

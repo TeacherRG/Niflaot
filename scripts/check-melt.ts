@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs';
 import { MELT_TEXTS } from '../src/core/meltTexts';
 import { INTERVALS, LEVELS, dayOf, dueUnits, finishLevel, hiddenAt, hiddenCount, splitWords, startLevel, tilesOf, bare, firstKey, isName, noNikud, addMine, removeMine, type MeltStore } from '../src/core/melt';
 import { meltTile } from '../src/core/zipReminder';
+import { meltSlug, meltSpoken } from '../src/core/meltSpeech';
 import ru from '../src/i18n/locales/ru';
 import en from '../src/i18n/locales/en';
 import de from '../src/i18n/locales/de';
@@ -149,6 +150,21 @@ const keys = Object.keys(ru).filter((k) => k.startsWith('ml.') || k.startsWith('
 if (keys.length < 40) fail(`ml.* keys: ${keys.length}`);
 for (const [l, m] of Object.entries({ en, de, he, uk }) as [string, Record<string, string>][])
   for (const k of keys) if (!m[k]) fail(`${l}: no ${k}`);
+
+// the voice (src/core/meltSpeech.ts): every verse says something, no Name is said, no cantillation
+{
+  const say = (id: string, he: string) => {
+    const s = meltSpoken(he);
+    if (!s) fail(`${id}: nothing to say`);
+    if (/[\u0591-\u05AF]/.test(s)) fail(`${id}: cantillation in the voice`);
+    for (const w of s.split(/[\s־]+/).map((x) => x.replace(/[\u0591-\u05C7]/g, ''))) if (/יהוה|^[ובלכמהש]{0,2}אלהי/.test(w)) fail(`${id}: a Name said aloud — ${s}`);
+  };
+  for (const x of MELT_TEXTS) x.units.forEach((u) => say(x.id, u.he));
+  for (let c = 1; c <= 31; c++) (JSON.parse(readFileSync(`public/reading/mishlei/${c}.json`, 'utf8')) as { v: string[][] }).v.forEach((v, i) => say(`pr${c}:${i + 1}`, v[0]));
+  for (let c = 1; c <= 150; c++) (JSON.parse(readFileSync(`public/reading/tehillim/${c}.json`, 'utf8')) as { v: string[] }).v.forEach((v, i) => say(`ps${c}:${i + 1}`, v));
+  if (meltSpoken('שְׁמַע יִשְׂרָאֵל יְהוָה אֱלֹהֵינוּ') !== 'שְׁמַע יִשְׂרָאֵל הַשֵּׁם אֱלֹקֵינוּ') fail('the Names in the voice');
+  if (meltSlug('ps23') !== 'melt-ps23' || meltSlug('pr3') !== 'melt-pr3' || meltSlug('shema') !== 'melt-texts') fail('meltSlug');
+}
 
 if (errors.length) {
   console.error(`✗ melt: ${errors.length}\n` + errors.slice(0, 40).join('\n'));

@@ -103,7 +103,8 @@ export function loadForms(len = LENGTH): Promise<Set<string>> {
 export interface WordDayStore {
   d: Record<string, number>;
   /** today's game: tries and the hints taken (1 — the meaning, 2 — and the first letter) */
-  cur?: { d: string; g: string[]; h?: number };
+  /** `ms` — time spent on today's word (the friendly clock, GameKit.tsx) */
+  cur?: { d: string; g: string[]; h?: number; ms?: number };
 }
 export function loadWordDay(): WordDayStore {
   try {
@@ -135,3 +136,7 @@ export function wordStats(d: Record<string, number>, today: string) {
   }
   return { played: days.length, won: days.filter((k) => d[k] > 0).length, streak, dist };
 }
+
+/** does `cand` fit every guess so far — each guess would get the same colours (and it is not a guess already) */
+export const fits = (cand: string, guesses: string[], answer: string) =>
+  !guesses.includes(cand) && guesses.every((g) => score(g, cand).join() === score(g, answer).join());
