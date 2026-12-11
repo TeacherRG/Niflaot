@@ -11,6 +11,7 @@ import { noticeDue } from './core/monthNotice';
 import { savedHebrewLevel } from './core/hebrewLevel';
 import { ShabbatRest, useShabbatRest } from './components/ShabbatRest';
 import { isAdmin } from './admin/github';
+import { chochmaShown } from './core/courses';
 import { NIGUN_PUBLIC } from './nigun/public';
 import { OPS, type Op } from './core/mentalMath';
 import { Panels } from './components/Panels';
@@ -25,6 +26,7 @@ import { installTitleSync } from './core/pageMeta';
 import { DonateFab, UIContext, type Panel } from './components/ui';
 import { CoinToast } from './components/CoinToast';
 import { AlarmRinger } from './components/AlarmRinger';
+import { ChochmaReturn } from './components/ChochmaReturn';
 import { Tour } from './components/Tour';
 import { MovedApp } from './components/MovedApp';
 import { TabBar } from './components/TabBar';
@@ -100,6 +102,7 @@ const WordDayPage = page(() => import('./components/WordDayPage'), 'WordDayPage'
 const LadderPage = page(() => import('./components/LadderPage'), 'LadderPage');
 const MeltPage = page(() => import('./components/MeltPage'), 'MeltPage');
 const ChainPage = page(() => import('./components/ChainPage'), 'ChainPage');
+const ChochmaPage = page(() => import('./components/ChochmaPage'), 'ChochmaPage');
 const LibraryPage = page(() => import('./components/LibraryPage'), 'LibraryPage');
 const CalcPage = page(() => import('./components/CalcPage'), 'CalcPage');
 const GamesPage = page(() => import('./components/GamesPage'), 'GamesPage');
@@ -337,6 +340,8 @@ function Site() {
             <LadderPage />
           ) : slug === 'melt' ? (
             <MeltPage key={route} id={view || undefined} n={variant} />
+          ) : slug === 'chochma' && chochmaShown() ? (
+            <ChochmaPage key={route} view={view || undefined} />
           ) : slug === 'books' ? (
             <LibraryPage key={route} view={view || undefined} />
           ) : slug === 'chain' ? (
@@ -416,6 +421,8 @@ function Site() {
       {slug !== 'koelet' && slug !== 'dreidel' && <DonateFab label={t('footer.donate')} />}
       <CoinToast />
       <AlarmRinger />
+      {/* «Хохма плиа»: на странице игры, открытой из занятия, — дорога обратно */}
+      {chochmaShown() && <ChochmaReturn route={route} />}
       {/* the app installed on the old address (niflaot.mychitas.app): once, how to install it again */}
       <MovedApp off={view === 'print' || slug === 'admin'} />
       {/* «Итоги месяца»: once, in the first days of a month, for the one that ended */}
