@@ -531,6 +531,9 @@ def main():
     if a.daily:
         start = dt.date.fromisoformat(a.start)
         day = (dt.date.today() - start).days
+        if day < 0:  # до старта — ничего: иначе каждый день выходил бы один и тот же первый отрывок
+            print(f'отрывки дня начинаются {start:%d.%m.%Y} — сегодня ничего не выпускаю')
+            return
         # отрывок в день, кроме Шабата (субботы): номер — по дням с даты старта
         n = sum(1 for i in range(max(0, day)) if (start + dt.timedelta(i)).weekday() != 5)
         videos = [plan[(n + i) % len(plan)] for i in range(a.daily)]
