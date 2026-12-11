@@ -29,6 +29,7 @@ for (const [l, t] of Object.entries(T) as [keyof typeof T, MezuzahText][]) {
     const a = items.map((x) => x[0]).join();
     if (a !== ru.qa[k]?.[1].map((x) => x[0]).join()) err(`${l}: в теме ${k + 1} другие вопросы, чем в ru`);
   });
+  if (t.cases.items.map((x) => x[0]).join() !== ru.cases.items.map((x) => x[0]).join()) err(`${l}: сложные случаи не те же, что в ru`);
   const nums = t.qa.flatMap(([, items]) => items.map((x) => x[0])).sort((a, b) => a - b);
   if (nums.length !== 60 || nums.some((n, i) => n !== i + 1)) err(`${l}: вопросы — не 1…60 по разу`);
   for (const s of strings(t)) {
@@ -45,4 +46,4 @@ if (errs.length) {
   console.error(`Установка мезузы — ошибки (${errs.length}):\n` + errs.map((e) => '  ' + e).join('\n'));
   process.exit(1);
 }
-console.log(`Установка мезузы: ru/en/de — ${ids.length} разделов, ${ru.steps.length} шагов, 60 вопросов ✓`);
+console.log(`Установка мезузы: ru/en/de — ${ids.length} разделов, ${ru.steps.length} шагов, 60 вопросов, ${ru.cases.items.length} сложных случаев ✓`);

@@ -259,8 +259,121 @@ const en: MezuzahText = {
       ],
     ],
   ],
+  cases: {
+    h: 'Difficult cases',
+    lead:
+      'Discussions from the forum on STaM questions (“⁨פורום לנושאי סת״ם⁩”, hebrewstam.blogspot.com), retold. These are the views of the authors of specific answers, not a general ruling: for your own case, ask a rabbi.',
+    items: [
+      [
+        'window',
+        '“Let him come in through the window”: heker tzir versus the usual entrance',
+        '<p>By the custom received from the Rebbe, inside the home the mezuzah goes by <span class="he">הֶכֵּר צִיר</span> — by the way the door opens. And what if in fact one enters the room only from the other side? The Rebbe Rashab answered: <span class="he">״יִכָּנֵס דֶּרֶךְ הַחַלּוֹן״</span> — “let him come in through the window”. Rabbi Yaakov Landa heard this answer, and two Chabad rabbis understood it differently:</p>' +
+        '<ul>' +
+        '<li><b>Rabbi Yaakov Landa</b> — it simply turns the question away: the actual entrance is not considered, and even in a room with no window the mezuzah goes by heker tzir.</li>' +
+        '<li><b>Rabbi Zalman Shimon Dworkin</b> — it is meant literally: if there is a window, one can say people will come in through it, and heker tzir decides; if there is no window, the actual entrance is not set aside, and heker tzir does not decide.</li>' +
+        '</ul>' +
+        '<p><b>What was seen with the Rebbe.</b> Rabbi Shalom Dovber Levine found in the journal “Ohr HaDarom” (Melbourne, issue 5, summer 5748) the testimony of Rabbi Chaim Rapoport: on Pesach 5724, before the Seder, the Rebbe came into the dining room of the Tomchei Temimim students, saw that the mezuzah between the dining room and the kitchen was on the right of one entering the kitchen and not by heker tzir, and asked: “Is there no window between the kitchen and the street?!” From this Rabbi Levine concludes that the Rebbe understood it as Rabbi Dworkin did.</p>' +
+        '<p><b>What the balcony and the stairs do not prove.</b> The author notes: a balcony without a roof (like the one at the Rebbe Rayatz’s apartment in 770) is, by one view, itself exempt from a mezuzah, and only the entrance from it into the home creates the obligation — then the mezuzah goes on the right of one entering the home, and this is not heker tzir. The same with a courtyard or a stair landing: the obligation comes from entering the home, so at the main entrance one does not follow heker tzir against the way into the home. Why the Rebbe distinguished between the main and the side door of the apartment in 770 remains unclear.</p>' +
+        '<ul>' +
+        '<li>There is a window, the hinges are against the usual entrance: by both — by heker tzir.</li>' +
+        '<li>No window: by Rabbi Landa — by heker tzir, by Rabbi Dworkin — not. Rabbi Levine leans toward Rabbi Dworkin.</li>' +
+        '</ul>',
+      ],
+      [
+        'returned',
+        'A mezuzah taken down for checking, or one that fell by itself',
+        '<p>Here is what adds to the section “Checking mezuzot” and questions 9 and 24.</p>' +
+        '<ul>' +
+        '<li><b>Taken down for checking.</b> By the common custom: put back the same day — no blessing; the next day — a blessing; a flaw was found or the mezuzah was replaced — always a blessing, even the same day. The basis is the “Aruch HaShulchan” (Yoreh De’ah 289): a comparison with a tallit taken off for a while.</li>' +
+        '<li><b>By the Alter Rebbe</b> (Shulchan Aruch HaRav 8:23): one who takes off his tallit not planning to put it on for several hours blesses again when he puts it back on, even the same day. So too a mezuzah taken down for several hours: a blessing is said when it is put back; it is advised to shift its place slightly.</li>' +
+        '<li><b>Fell by itself.</b> By Ashkenazi custom the blessing is said again, even if it was put back at once (as with a tallit that fell); by Sefardi custom — not.</li>' +
+        '</ul>' +
+        '<p>Sources: Shulchan Aruch HaRav 8:23; “Pitchei Teshuvah”; “Aruch HaShulchan”, Yoreh De’ah 289.</p>',
+      ],
+      [
+        'balcony3',
+        'A three-part doorway between the home and a balcony',
+        '<p>A doorway in three parts: the left one is fixed glass, the two on the right are doors that open into the home. Fixed glass is not a passage, so the doorway ends where the part one can walk through ends.</p>' +
+        '<ul>' +
+        '<li><b>By heker tzir</b> the doors belong to the home, and the mezuzah should be on the balcony side, on the right of one entering the home, at the edge of the passage. But it cannot be put there: the shutter closes right against the door, and the frame cannot be hollowed. It cannot be moved behind the door: by the Rambam a mezuzah behind the door is invalid. So, in the author’s view, by this approach the doorway is exempt.</li>' +
+        '<li><b>By the usual direction of walking</b> (many authorities set the side this way, and the author allows it even by Chabad custom when heker tzir cannot be applied) — from the home to the balcony.</li>' +
+        '</ul>' +
+        '<p><b>The author’s conclusion:</b> the mezuzah goes on the right of one going out from the home to the balcony — without a blessing, since the obligation here is doubtful.</p>',
+      ],
+      [
+        'twodoors',
+        'Two doors between the living room and a balcony',
+        '<p>The living room opens onto a balcony of at least 4 × 4 amot, and the doorway has two doors. How many mezuzot?</p>' +
+        '<ul>' +
+        '<li><b>Each door has its own posts, and there is at least a tefach between the frames</b> — two doorways: two mezuzot, each by the heker tzir of its door.</li>' +
+        '<li><b>The posts are shared, or there is less than a tefach between the doors</b> (even if the doors themselves are far apart) — one doorway: one mezuzah at the doorway on the home side, by heker tzir.</li>' +
+        '<li><b>Only one door has its own protruding posts</b> — it is the main one: the mezuzah goes there, by heker tzir; the second door is exempt from a separate mezuzah.</li>' +
+        '</ul>' +
+        '<p>The number of mezuzot is set not by the number of leaves, but by whether this is one doorway or two: separate posts and the distance between them.</p>',
+      ],
+      [
+        'regel',
+        '“With a mezuzah one follows the usual” (הָלַךְ אַחַר הָרָגִיל)',
+        '<p><b>If the right side of the entrance cannot be determined</b> — no heker tzir, no other sign, no usual direction (for example, from the street):</p>' +
+        '<ul>' +
+        '<li><b>“Igrot Moshe”</b> (Yoreh De’ah, part 1, 176): the doorway is exempt. The law sets the mezuzah’s place, not a person’s wish; the right side of the entrance (“<span class="he">בֵּיתֶךָ — בִּיאָתְךָ</span>”) must be visible in fact. Support — Menachot 33a: Rav Nachman told the Exilarch “first put up the door” (<span class="he">קְבַע דָּשָׁא בְּרֵישָׁא</span>). A door in the middle that shows no direction does not help. But if it is known that people usually come in from a certain side (from the street into the home), a mezuzah is needed.</li>' +
+        '<li><b>Most later authorities</b> (“Mikdash Me’at” 289:13, “Da’at Kedoshim”, “Minchat Elazar”, “Shevet HaLevi”, “Chovat HaDar”, p. 64, note 12; cf. the Jerusalem Talmud, end of Megillah): the owner chooses the side himself. By the “Chovat HaDar”, by putting the mezuzah on one side he makes it the right side of the entrance.</li>' +
+        '</ul>' +
+        '<p><b>The two rules of the Talmud do not conflict:</b> “follow heker tzir” and “follow the usual” are for different cases. By Tosafot and the “Mordechai”: a doorway between rooms of different owners — by heker tzir; of one owner — by usual use and the importance of the room (<span class="he">דַּעַת בַּעַל הַבַּיִת</span>). So, by the “Mordechai” (in the “Beit Yosef”, Yoreh De’ah 289), a door between two rooms — on the right of one entering the more important one, the one used more. By the Rambam: between two rooms that both require a mezuzah — by heker tzir; between one that requires it and one that is exempt — by usual use.</p>' +
+        '<p><b>The home of the author of “Mikdash Me’at”:</b> three rooms in a row, the first opens to the street, the third also to the courtyard. Between the first and second and between the second and third the mezuzah is on the right along the way in from the street, though the doors open the other way. Between the third room and the courtyard — on the right of one coming in from the courtyard, though the hinge is on the courtyard side: going out to the courtyard is going outside, not the main entrance.</p>' +
+        '<p><b>A cellar with two entrances</b> (the Maharil): a large one from the street, used only at harvest time; a small one from the home, used all the time. If the small one is a real doorway, the mezuzah goes on it and the large one is exempt; if it is less than 10 tefachim high and 4 wide, it is only an opening, and the mezuzah is needed on the large one. So too the Rema (Yoreh De’ah 286:18): the small entrance exempts the large one only if it is itself fit for a mezuzah. An opening low at the bottom and high in the middle raises the question of “<span class="he">חוֹקְקִין לְהַשְׁלִים</span>” (counting the missing part): Rabbi Meir — yes, the Sages — no, and the “Beit Yosef” rules like the Sages; the author reads the Maharil as saying that such a passage is already a doorway, not an opening.</p>' +
+        '<p><b>Why a frequent entrance exempts a rare one:</b> this applies to rooms that require a mezuzah because of their link to the home (a cellar, a storeroom, a study room): the frequent entrance is the entrance “from the home”, the rare one is as if into a separate room. A cellar with a single entrance always requires one.</p>' +
+        '<p><b>The author’s conclusions:</b></p><ol>' +
+        '<li>In an ordinary home the rule “follow the usual” does not exempt rarely used entrances: all suitable doorways require a mezuzah.</li>' +
+        '<li>A passage between the home and a study room, a cellar or storeroom with several entrances — frequent entrances require one, rare ones are exempt.</li>' +
+        '<li>A cellar with one entrance — requires one, however rarely it is used.</li>' +
+        '<li>The side of entry cannot be determined: by “Igrot Moshe” the doorway is exempt, by many others the side is chosen by the owner.</li>' +
+        '</ol>',
+      ],
+      [
+        'beitshaar',
+        'A gatehouse (בֵּית שַׁעַר): entry hall, corridor, stair landing',
+        '<p><b>A gatehouse</b> is a room or passage that serves only to enter the main room and is not itself lived in: an entry hall, a guard booth at the entrance, a corridor, a stair landing, a passage into a hall.</p>' +
+        '<ul>' +
+        '<li><b>The Rif and the Rambam:</b> it requires a mezuzah if it leads into rooms that require one; if not — it is exempt.</li>' +
+        '<li><b>Rabbi Yitzchak Baal HaTosafot:</b> it requires one even without an opening into a home — by rabbinic law. The author holds that the obligation of a gatehouse is rabbinic even when it leads into the home.</li>' +
+        '</ul>' +
+        '<p><b>Heker tzir is not considered here.</b> In the doorway between the gatehouse and the home the mezuzah is on the right of one entering from the gatehouse into the home, even if the door opens toward the gatehouse: the obligation comes from the home. So too several corridors in a row — on the right along the way to the main living room.</p>' +
+        '<p><b>A garden.</b> A garden only for trees and vegetables is exempt; one where people eat, walk and spend time requires one by Rabbi Yitzchak — rabbinically, the mezuzah is put up without a blessing. A gatehouse before an exempt place is exempt too.</p>' +
+        '<p><b>When a gatehouse requires one itself:</b> a stone arch before the entrance, less than 4 × 4 amot inside, no door, only for beauty — no mezuzah; it has a door (even on a smaller area) or an area of 4 × 4 amot — a mezuzah is needed, at the entrance to the arch. The same for a frame before the entrance that forms a separate space.</p>' +
+        '<p><b>An entry hall before an office</b> (double doors open outward, into a corridor from the street), by Chabad custom:</p>' +
+        '<ul>' +
+        '<li>The hall is only a passage: it is a gatehouse, heker tzir is not considered, the mezuzah is on the right of one coming in from the street into the office.</li>' +
+        '<li>The hall is used in its own right (closets, a place to eat and the like): it is a separate room, and by heker tzir the mezuzah is on the right of one going out of the office into the hall.</li>' +
+        '<li>Double doors are one doorway: one mezuzah on the right post of the shared frame (for a separate room — on the frame of the closed leaf).</li>' +
+        '</ul>',
+      ],
+      [
+        'loose',
+        'The doorpost with the mezuzah is loose',
+        '<p>The doorpost with the mezuzah has partly come loose: the nails at the bottom pulled out, when the door opens it shifts a little with the door and moves away from the wall, then comes back; at the top it still holds at the lintel. If it is nailed again, will the mezuzah not have become fit by itself rather than by an action — <span class="he">תַּעֲשֶׂה וְלֹא מִן הֶעָשׂוּי</span>?</p>' +
+        '<ul>' +
+        '<li>The post holds at the top, has not come away from the wall entirely and does not sway by itself — it is not considered removed from its place, and there is no problem.</li>' +
+        '<li>The post sways by itself, without the door — it is apparently no longer firmly fixed, and the mezuzah may be invalid. The author compares it to a partition that cannot withstand an ordinary wind (<span class="he">רוּחַ מְצוּיָה</span>) — it is not considered a partition.</li>' +
+        '</ul>',
+      ],
+      [
+        'behind',
+        'In front of the door or behind it',
+        '<p>What if the door covers the whole doorway and the mezuzah cannot be fixed in the usual place?</p>' +
+        '<ul>' +
+        '<li><b>Behind the door.</b> The Rambam: invalid, even inside the doorway under the lintel. The Tur, the Rema and others allow it in some cases, especially on the post itself; in a pressing case one may rely on those who permit it, so as not to be left without the mitzvah.</li>' +
+        '<li><b>On the wall behind the door, off the post</b> — invalid.</li>' +
+        '<li><b>On the post behind the door, on the room side</b> — valid by the Tur and the Rema, not by the Rambam.</li>' +
+        '<li><b>Right behind the door, inside the doorway, under the lintel</b> — valid by most, not by the Rambam.</li>' +
+        '<li><b>Outside the doorway, no more than a tefach (≈ 8–10 cm) from it</b> — valid, in the author’s view, even if not under the lintel.</li>' +
+        '</ul>' +
+        '<p><b>The author’s conclusion:</b> it is better to put the mezuzah in front of the door, outside, as close as possible to the doorway, within a tefach (and if there is a separate post there — on it): this way the strict view of the Rambam is taken into account. If the door opens outward and there is no room in front of it, the author discusses putting it behind the door and distinguishes whether the door stands inside the doorway or before it.</p>',
+      ],
+    ],
+  },
   sources:
-    'Sources: “Laws of Mezuzah and Tefillin” — a collection following Chabad custom, dedicated to the memory of Rabbi Yehudah Kalman Marlow, of blessed memory, mara d’atra of Crown Heights; the answers of the Halacha Institute — translated from Hebrew by the Niflaot project.',
+    'Sources: “Laws of Mezuzah and Tefillin” — a collection following Chabad custom, dedicated to the memory of Rabbi Yehudah Kalman Marlow, of blessed memory, mara d’atra of Crown Heights; the answers of the Halacha Institute — translated from Hebrew by the Niflaot project; difficult cases — discussions of the forum “⁨פורום לנושאי סת״ם⁩” (hebrewstam.blogspot.com), retold.',
 };
 
 export default en;

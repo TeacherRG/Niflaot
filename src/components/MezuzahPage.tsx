@@ -102,6 +102,9 @@ export function MezuzahPage() {
           <a href="#" onClick={go('qa')}>
             {tx.qaH}
           </a>
+          <a href="#" onClick={go('cases')}>
+            {tx.cases.h}
+          </a>
         </nav>
 
         <section id="mz-steps" className="mz-sec">
@@ -183,6 +186,20 @@ export function MezuzahPage() {
               </div>
             ))
           )}
+          {top}
+        </section>
+
+        <section id="mz-cases" className="mz-sec">
+          <h2>{tx.cases.h}</h2>
+          <p>{tx.cases.lead}</p>
+          <div className="mz-qa-list">
+            {tx.cases.items.map(([id, h, body]) => (
+              <details key={id} className="mz-qa mz-case" onToggle={(e) => (e.currentTarget as HTMLDetailsElement).open && markStudied()}>
+                <summary>{h}</summary>
+                <div dangerouslySetInnerHTML={{ __html: body }} />
+              </details>
+            ))}
+          </div>
           {top}
         </section>
 

@@ -259,8 +259,121 @@ const de: MezuzahText = {
       ],
     ],
   ],
+  cases: {
+    h: 'Schwierige Fälle',
+    lead:
+      'Besprechungen aus dem Forum zu Fragen von STaM („⁨פורום לנושאי סת״ם⁩“, hebrewstam.blogspot.com), nacherzählt. Das sind Meinungen der Verfasser einzelner Antworten, keine allgemeine Entscheidung: Frag für deinen Fall einen Rabbi.',
+    items: [
+      [
+        'window',
+        '„Soll er durchs Fenster hereinkommen“: Heker Zir gegen den gewohnten Eingang',
+        '<p>Nach dem Brauch, den man vom Rebben übernommen hat, kommt die Mesusa in der Wohnung nach dem <span class="he">הֶכֵּר צִיר</span> — danach, wohin die Tür aufgeht. Und wenn man das Zimmer in Wirklichkeit nur von der anderen Seite betritt? Der Rebbe Raschab antwortete: <span class="he">״יִכָּנֵס דֶּרֶךְ הַחַלּוֹן״</span> — „soll er durchs Fenster hereinkommen“. Diese Antwort hörte Rabbi Jaakow Landa, und zwei Rabbis von Chabad verstanden sie verschieden:</p>' +
+        '<ul>' +
+        '<li><b>Rabbi Jaakow Landa</b> — sie weist die Frage nur ab: Auf den tatsächlichen Eingang schaut man nicht, und auch in einem Zimmer ohne Fenster richtet man sich nach dem Heker Zir.</li>' +
+        '<li><b>Rabbi Salman Schimon Dworkin</b> — wörtlich gemeint: Gibt es ein Fenster, kann man sagen, man kommt durch es herein, und der Heker Zir entscheidet; gibt es keins, wird der tatsächliche Eingang nicht beiseitegeschoben, und der Heker Zir entscheidet nicht.</li>' +
+        '</ul>' +
+        '<p><b>Was man beim Rebben sah.</b> Rabbi Schalom Dowber Levin fand in der Zeitschrift „Or HaDarom“ (Melbourne, Heft 5, Sommer 5748) das Zeugnis von Rabbi Chaim Rapoport: Zu Pessach 5724, vor dem Seder, kam der Rebbe in den Speisesaal der Schüler von „Tomchej Tmimim“, sah, dass die Mesusa zwischen Speisesaal und Küche rechts beim Betreten der Küche hing und nicht nach dem Heker Zir, und fragte: „Gibt es denn zwischen der Küche und der Straße kein Fenster?!“ Daraus schließt Rabbi Levin, dass der Rebbe es so verstand wie Rabbi Dworkin.</p>' +
+        '<p><b>Was Balkon und Treppe nicht beweisen.</b> Der Verfasser bemerkt: Ein Balkon ohne Dach (wie bei der Wohnung des Rebben Rajaz in 770) ist nach einer Meinung selbst von der Mesusa befreit, und nur der Eingang von ihm in die Wohnung verpflichtet — dann kommt die Mesusa rechts beim Betreten der Wohnung, und das ist kein Heker Zir. Ebenso Hof und Treppenabsatz: Die Pflicht kommt vom Eingang in die Wohnung, darum richtet man sich am Haupteingang nicht gegen den Weg in die Wohnung nach dem Heker Zir. Warum der Rebbe zwischen Haupt- und Seitentür der Wohnung in 770 unterschied, bleibt unklar.</p>' +
+        '<ul>' +
+        '<li>Es gibt ein Fenster, die Angeln sind gegen den gewohnten Eingang: nach beiden — nach dem Heker Zir.</li>' +
+        '<li>Kein Fenster: nach Rabbi Landa — nach dem Heker Zir, nach Rabbi Dworkin — nicht. Rabbi Levin neigt zu Rabbi Dworkin.</li>' +
+        '</ul>',
+      ],
+      [
+        'returned',
+        'Eine Mesusa, die zur Prüfung abgenommen wurde oder von selbst gefallen ist',
+        '<p>Hier steht, was den Abschnitt „Mesusot prüfen“ und die Fragen 9 und 24 ergänzt.</p>' +
+        '<ul>' +
+        '<li><b>Zur Prüfung abgenommen.</b> Nach dem verbreiteten Brauch: am selben Tag zurück — kein Segen; am nächsten Tag — Segen; ein Fehler wurde gefunden oder die Mesusa ersetzt — immer ein Segen, auch am selben Tag. Grundlage ist der „Aruch HaSchulchan“ (Jore Dea 289): der Vergleich mit einem Tallit, den man eine Weile abgelegt hat.</li>' +
+        '<li><b>Nach dem Alten Rebben</b> (Schulchan Aruch HaRaw 8,23): Wer den Tallit ablegt und ihn einige Stunden nicht wieder anlegen will, sagt beim Wiederanlegen den Segen, auch am selben Tag. Ebenso eine Mesusa, die für einige Stunden abgenommen wurde: Beim Zurückbringen sagt man den Segen; man rät, ihre Stelle dabei ein wenig zu verschieben.</li>' +
+        '<li><b>Von selbst gefallen.</b> Nach aschkenasischem Brauch sagt man den Segen neu, auch wenn man sie sofort zurückbrachte (wie bei einem gefallenen Tallit); nach sefardischem Brauch nicht.</li>' +
+        '</ul>' +
+        '<p>Quellen: Schulchan Aruch HaRaw 8,23; „Pitchej Tschuwa“; „Aruch HaSchulchan“, Jore Dea 289.</p>',
+      ],
+      [
+        'balcony3',
+        'Eine dreiteilige Öffnung zwischen Wohnung und Balkon',
+        '<p>Eine Öffnung aus drei Teilen: Der linke ist festes Glas, die zwei rechten sind Türen, die in die Wohnung aufgehen. Festes Glas ist kein Durchgang, darum endet die Öffnung dort, wo der Teil endet, durch den man gehen kann.</p>' +
+        '<ul>' +
+        '<li><b>Nach dem Heker Zir</b> gehören die Türen zur Wohnung, und die Mesusa müsste auf der Balkonseite sein, rechts beim Betreten der Wohnung, am Rand des Durchgangs. Dort kann man sie aber nicht anbringen: Der Rollladen schließt direkt an der Tür, und den Rahmen kann man nicht aushöhlen. Hinter die Tür kann sie nicht: Nach dem Rambam ist eine Mesusa hinter der Tür ungültig. Darum ist die Öffnung nach Meinung des Verfassers nach diesem Weg befreit.</li>' +
+        '<li><b>Nach der gewohnten Gehrichtung</b> (so bestimmen viele Gelehrte die Seite, und der Verfasser erlaubt es auch nach dem Brauch von Chabad, wenn man den Heker Zir nicht anwenden kann) — von der Wohnung auf den Balkon.</li>' +
+        '</ul>' +
+        '<p><b>Ergebnis des Verfassers:</b> Die Mesusa kommt rechts von dem, der aus der Wohnung auf den Balkon geht — ohne Segen, denn die Pflicht ist hier zweifelhaft.</p>',
+      ],
+      [
+        'twodoors',
+        'Zwei Türen zwischen Wohnzimmer und Balkon',
+        '<p>Das Wohnzimmer geht auf einen Balkon von mindestens 4 × 4 Amot, in der Öffnung sind zwei Türen. Wie viele Mesusot?</p>' +
+        '<ul>' +
+        '<li><b>Jede Tür hat eigene Pfosten, und zwischen den Rahmen ist mindestens ein Tefach</b> — zwei Öffnungen: zwei Mesusot, jede nach dem Heker Zir ihrer Tür.</li>' +
+        '<li><b>Die Pfosten sind gemeinsam oder zwischen den Türen ist weniger als ein Tefach</b> (auch wenn die Türen selbst weit auseinander sind) — eine Öffnung: eine Mesusa an der Öffnung auf der Seite der Wohnung, nach dem Heker Zir.</li>' +
+        '<li><b>Nur eine Tür hat eigene, vorstehende Pfosten</b> — sie ist die Haupttür: Die Mesusa kommt an sie, nach dem Heker Zir; die zweite Tür ist von einer eigenen Mesusa befreit.</li>' +
+        '</ul>' +
+        '<p>Die Zahl der Mesusot hängt nicht von der Zahl der Flügel ab, sondern davon, ob es eine Öffnung ist oder zwei: eigene Pfosten und der Abstand zwischen ihnen.</p>',
+      ],
+      [
+        'regel',
+        '„Bei der Mesusa richtet man sich nach dem Gewohnten“ (הָלַךְ אַחַר הָרָגִיל)',
+        '<p><b>Wenn man die rechte Seite des Eingangs nicht bestimmen kann</b> — kein Heker Zir, kein anderes Zeichen, keine gewohnte Richtung (zum Beispiel von der Straße):</p>' +
+        '<ul>' +
+        '<li><b>„Igrot Mosche“</b> (Jore Dea, Teil 1, 176): Die Öffnung ist befreit. Die Stelle der Mesusa bestimmt das Gesetz, nicht der Wunsch des Menschen; die rechte Seite des Eingangs („<span class="he">בֵּיתֶךָ — בִּיאָתְךָ</span>“) muss tatsächlich sichtbar sein. Beleg — Menachot 33a: Raw Nachman sagte zum Exilarchen „stell zuerst die Tür auf“ (<span class="he">קְבַע דָּשָׁא בְּרֵישָׁא</span>). Eine Tür in der Mitte, die keine Richtung zeigt, hilft nicht. Weiß man aber, dass man gewöhnlich von einer bestimmten Seite hereinkommt (von der Straße in die Wohnung), braucht man eine Mesusa.</li>' +
+        '<li><b>Die meisten späteren Gelehrten</b> („Mikdasch Meat“ 289,13, „Daat Kedoschim“, „Minchat Elasar“, „Schewet HaLewi“, „Chowat HaDar“, S. 64, Anm. 12; vgl. Jerusalemer Talmud, Ende Megila): Der Hausherr wählt die Seite selbst. Nach dem „Chowat HaDar“ macht er sie, indem er die Mesusa auf einer Seite anbringt, zur rechten Seite des Eingangs.</li>' +
+        '</ul>' +
+        '<p><b>Die zwei Regeln des Talmud streiten nicht:</b> „nach dem Heker Zir“ und „nach dem Gewohnten“ gelten für verschiedene Fälle. Nach Tosafot und dem „Mordechai“: eine Öffnung zwischen Räumen verschiedener Besitzer — nach dem Heker Zir; eines Besitzers — nach dem gewohnten Gebrauch und der Wichtigkeit des Raums (<span class="he">דַּעַת בַּעַל הַבַּיִת</span>). Darum kommt nach dem „Mordechai“ (im „Bejt Josef“, Jore Dea 289) die Mesusa an einer Tür zwischen zwei Zimmern rechts beim Betreten des wichtigeren, das mehr benutzt wird. Nach dem Rambam: zwischen zwei Räumen, die beide eine Mesusa brauchen — nach dem Heker Zir; zwischen einem verpflichteten und einem befreiten — nach dem gewohnten Gebrauch.</p>' +
+        '<p><b>Das Haus des Verfassers des „Mikdasch Meat“:</b> drei Zimmer hintereinander, das erste geht auf die Straße, das dritte auch in den Hof. Zwischen dem ersten und zweiten und zwischen dem zweiten und dritten hängt die Mesusa rechts auf dem Weg von der Straße nach innen, obwohl die Türen in die andere Richtung aufgehen. Zwischen dem dritten Zimmer und dem Hof — rechts beim Hereinkommen aus dem Hof, obwohl die Angel auf der Hofseite ist: Der Weg in den Hof ist ein Hinausgehen, nicht der Haupteingang.</p>' +
+        '<p><b>Ein Keller mit zwei Eingängen</b> (Maharil): ein großer von der Straße, nur zur Erntezeit benutzt; ein kleiner von der Wohnung, ständig benutzt. Ist der kleine eine richtige Türöffnung, kommt die Mesusa an ihn, und der große ist befreit; ist er niedriger als 10 Tefachim und schmaler als 4, ist er nur ein Loch, und die Mesusa braucht man am großen. So auch der Rema (Jore Dea 286,18): Der kleine Eingang befreit den großen nur, wenn er selbst für eine Mesusa taugt. Eine Öffnung, unten niedrig und in der Mitte hoch, führt zur Frage „<span class="he">חוֹקְקִין לְהַשְׁלִים</span>“ (das Fehlende hinzurechnen): Rabbi Meir — ja, die Weisen — nein, und der „Bejt Josef“ entscheidet wie die Weisen; der Verfasser versteht den Maharil so, dass ein solcher Durchgang schon eine Türöffnung ist und kein Loch.</p>' +
+        '<p><b>Warum ein häufiger Eingang einen seltenen befreit:</b> Das gilt für Räume, die wegen ihrer Verbindung zur Wohnung eine Mesusa brauchen (Keller, Kammer, Lernraum): Der häufige Eingang ist der Eingang „von der Wohnung“, der seltene wie in einen eigenen Raum. Ein Keller mit nur einem Eingang braucht dort immer eine.</p>' +
+        '<p><b>Ergebnisse des Verfassers:</b></p><ol>' +
+        '<li>In einer gewöhnlichen Wohnung befreit die Regel „nach dem Gewohnten“ selten benutzte Eingänge nicht: Alle passenden Öffnungen brauchen eine Mesusa.</li>' +
+        '<li>Ein Durchgang zwischen Wohnung und Lernraum, ein Keller oder eine Kammer mit mehreren Eingängen — häufige Eingänge brauchen eine, seltene sind befreit.</li>' +
+        '<li>Ein Keller mit einem Eingang — braucht eine, wie selten er auch benutzt wird.</li>' +
+        '<li>Die Seite des Eingangs ist nicht zu bestimmen: Nach „Igrot Mosche“ ist die Öffnung befreit, nach vielen anderen wählt man die Seite selbst.</li>' +
+        '</ol>',
+      ],
+      [
+        'beitshaar',
+        'Torhaus (בֵּית שַׁעַר): Vorraum, Flur, Treppenabsatz',
+        '<p><b>Ein Torhaus</b> ist ein Raum oder Durchgang, der nur zum Betreten des Hauptraums dient und selbst nicht bewohnt wird: Vorraum, Wachhäuschen am Eingang, Flur, Treppenabsatz, Durchgang in einen Saal.</p>' +
+        '<ul>' +
+        '<li><b>Der Rif und der Rambam:</b> Es braucht eine Mesusa, wenn es in Räume führt, die eine brauchen; wenn nicht — ist es befreit.</li>' +
+        '<li><b>Rabbi Jizchak Baal HaTosafot:</b> Es braucht eine auch ohne Zugang zu einer Wohnung — nach den Weisen. Der Verfasser meint, die Pflicht des Torhauses ist von den Weisen, auch wenn es in die Wohnung führt.</li>' +
+        '</ul>' +
+        '<p><b>Den Heker Zir berücksichtigt man hier nicht.</b> In der Öffnung zwischen Torhaus und Wohnung kommt die Mesusa rechts von dem, der aus dem Torhaus in die Wohnung geht, auch wenn die Tür zum Torhaus hin aufgeht: Die Pflicht kommt von der Wohnung. Ebenso bei mehreren Fluren hintereinander — rechts auf dem Weg zum Hauptwohnraum.</p>' +
+        '<p><b>Garten.</b> Ein Garten nur für Bäume und Gemüse ist befreit; einer, in dem man isst, spazieren geht und Zeit verbringt, braucht nach Rabbi Jizchak eine — von den Weisen, die Mesusa kommt ohne Segen. Ein Torhaus vor einem befreiten Ort ist auch befreit.</p>' +
+        '<p><b>Wann das Torhaus selbst eine braucht:</b> ein Steinbogen vor dem Eingang, innen kleiner als 4 × 4 Amot, ohne Tür, nur zur Zierde — keine Mesusa; hat er eine Tür (auch auf kleinerer Fläche) oder 4 × 4 Amot — nötig, am Eingang in den Bogen. Ebenso ein Rahmen vor dem Eingang, der einen eigenen Raum bildet.</p>' +
+        '<p><b>Ein Vorraum vor einem Büro</b> (Doppeltüren gehen nach außen auf, in einen Flur von der Straße), nach dem Brauch von Chabad:</p>' +
+        '<ul>' +
+        '<li>Der Vorraum ist nur Durchgang: ein Torhaus, den Heker Zir berücksichtigt man nicht, die Mesusa kommt rechts von dem, der von der Straße ins Büro geht.</li>' +
+        '<li>Der Vorraum wird für sich benutzt (Schränke, ein Platz zum Essen und Ähnliches): ein eigener Raum, und nach dem Heker Zir kommt die Mesusa rechts von dem, der aus dem Büro in den Vorraum geht.</li>' +
+        '<li>Doppeltüren sind eine Öffnung: eine Mesusa am rechten Pfosten des gemeinsamen Rahmens (beim eigenen Raum — am Rahmen des geschlossenen Flügels).</li>' +
+        '</ul>',
+      ],
+      [
+        'loose',
+        'Der Türpfosten mit der Mesusa wackelt',
+        '<p>Der Pfosten mit der Mesusa hat sich teilweise gelockert: Unten sind die Nägel herausgezogen, beim Öffnen bewegt er sich ein wenig mit der Tür und löst sich von der Wand, dann kommt er zurück; oben hält er noch am Türsturz. Wenn man ihn wieder annagelt — ist die Mesusa dann nicht von selbst tauglich geworden statt durch eine Handlung, <span class="he">תַּעֲשֶׂה וְלֹא מִן הֶעָשׂוּי</span>?</p>' +
+        '<ul>' +
+        '<li>Der Pfosten hält oben, hat sich nicht ganz von der Wand gelöst und wackelt nicht von selbst — er gilt nicht als von seinem Platz entfernt, und es gibt kein Problem.</li>' +
+        '<li>Der Pfosten wackelt von selbst, ohne die Tür — er ist wohl nicht mehr fest angebracht, und die Mesusa kann ungültig sein. Der Verfasser vergleicht das mit einer Trennwand, die einem gewöhnlichen Wind (<span class="he">רוּחַ מְצוּיָה</span>) nicht standhält — sie gilt nicht als Trennwand.</li>' +
+        '</ul>',
+      ],
+      [
+        'behind',
+        'Vor der Tür oder hinter der Tür',
+        '<p>Was tun, wenn die Tür die ganze Öffnung verdeckt und man die Mesusa nicht an der gewohnten Stelle befestigen kann?</p>' +
+        '<ul>' +
+        '<li><b>Hinter der Tür.</b> Der Rambam: ungültig, auch innerhalb der Öffnung unter dem Türsturz. Der Tur, der Rema und andere erlauben es in manchen Fällen, besonders am Pfosten selbst; im Notfall kann man sich auf die Erlaubenden stützen, um nicht ohne die Mizwa zu bleiben.</li>' +
+        '<li><b>An der Wand hinter der Tür, nicht am Pfosten</b> — ungültig.</li>' +
+        '<li><b>Am Pfosten hinter der Tür, auf der Zimmerseite</b> — gültig nach dem Tur und dem Rema, nicht nach dem Rambam.</li>' +
+        '<li><b>Direkt hinter der Tür, in der Öffnung, unter dem Türsturz</b> — gültig nach den meisten, nicht nach dem Rambam.</li>' +
+        '<li><b>Außerhalb der Öffnung, nicht weiter als ein Tefach (≈ 8–10 cm) von ihr</b> — gültig, nach Meinung des Verfassers auch nicht unter dem Türsturz.</li>' +
+        '</ul>' +
+        '<p><b>Ergebnis des Verfassers:</b> Besser bringt man die Mesusa vor der Tür an, außen, so nah wie möglich an der Öffnung, innerhalb eines Tefach (und wenn dort ein eigener Pfosten ist — an ihm): So berücksichtigt man die strenge Meinung des Rambam. Geht die Tür nach außen auf und ist davor kein Platz, bespricht der Verfasser das Anbringen hinter der Tür und unterscheidet, ob die Tür in der Öffnung steht oder davor.</p>',
+      ],
+    ],
+  },
   sources:
-    'Quellen: „Gesetze über Mesusa und Tefillin“ — eine Sammlung nach dem Brauch von Chabad, dem Andenken an Rabbi Jehuda Kalman Marlow, seligen Andenkens, Mara deAtra von Crown Heights, gewidmet; die Antworten des Halacha-Instituts — aus dem Hebräischen übersetzt vom Projekt Niflaot.',
+    'Quellen: „Gesetze über Mesusa und Tefillin“ — eine Sammlung nach dem Brauch von Chabad, dem Andenken an Rabbi Jehuda Kalman Marlow, seligen Andenkens, Mara deAtra von Crown Heights, gewidmet; die Antworten des Halacha-Instituts — aus dem Hebräischen übersetzt vom Projekt Niflaot; schwierige Fälle — Besprechungen des Forums „⁨פורום לנושאי סת״ם⁩“ (hebrewstam.blogspot.com), nacherzählt.',
 };
 
 export default de;
