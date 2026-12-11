@@ -1084,6 +1084,7 @@ const he: Partial<Messages> = {
   'read.chapter': "פרק {n} מתוך {total}",
   'listen.btn': "להאזין לשיעור",
   'listen.btnPassage': "להאזין לקטע",
+  'listen.btnText': 'להאזין לטקסט',
   'listen.langLabel': "מה לקרוא בקול",
   'listen.langTr': "תרגום",
   'listen.play': "השמעה",

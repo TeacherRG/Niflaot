@@ -323,7 +323,7 @@ export class GeminiGate extends DurableObject<TtsEnv> {
     const store = this.ctx.storage;
     const now = Date.now();
 
-    // the Hebrew cards of «Святой язык» have a daily budget of their own (the Hebrew verses of a passage — not)
+    // the Hebrew cards of «Святой язык» (slugs `lashon-…`) have a daily budget of their own (the Hebrew of a passage or of «Святое чтение» — not)
     if (lang === 'he' && cards !== false) {
       const key = `he:${new Date(now).toISOString().slice(0, 10)}`;
       const used = (await store.get<number>(key)) ?? 0;

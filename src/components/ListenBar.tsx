@@ -4,6 +4,7 @@ import { uiLang } from '../i18n/uiLang';
 import { fetchPart, forgetPart, partBlob, ListenError, loadNarration, silence } from '../core/listen';
 import { ASSISTANT_URL } from '../core/assistant';
 import type { Narration } from '../core/speech';
+import type { MessageKey } from '../i18n/locales/ru';
 import { lightWord, partTimes, wordAt, type PartTimes } from '../core/listenFollow';
 
 const SPEEDS = [1, 1.25, 1.5, 0.85];
@@ -24,6 +25,7 @@ export function ListenBar({
   title,
   load,
   passage,
+  btn,
   follow,
 }: {
   slug: string;
@@ -32,6 +34,8 @@ export function ListenBar({
   load?: () => Promise<Narration | null>;
   /** a passage of the day, not a lesson: the button's words */
   passage?: boolean;
+  /** the button's words, when neither a lesson nor a passage (a text of «Святое чтение») */
+  btn?: MessageKey;
   /** light the word that is heard (the parts say which elements they read — `seg`; src/core/listenFollow.ts) */
   follow?: boolean;
 }) {
@@ -107,6 +111,7 @@ export function ListenBar({
 
   if (!nar) return null;
   const parts = nar.parts;
+  const btnKey: MessageKey = btn ?? (passage ? 'listen.btnPassage' : 'listen.btn');
 
   const get = (i: number) => {
     let p = urls.current.get(i);
@@ -236,13 +241,13 @@ export function ListenBar({
     return (
       <div className="listen no-speak">
         <button type="button" className="btn listen-go" onClick={start}>
-          🎧 {t(passage ? 'listen.btnPassage' : 'listen.btn')}
+          🎧 {t(btnKey)}
         </button>
       </div>
     );
 
   return (
-    <div className="listen on no-speak" role="region" aria-label={t(passage ? 'listen.btnPassage' : 'listen.btn')}>
+    <div className="listen on no-speak" role="region" aria-label={t(btnKey)}>
       <div className="listen-row">
         <button type="button" className="listen-ic" onClick={() => play(Math.max(0, at - 1))} disabled={at === 0} aria-label={t('listen.prev')}>
           ⏮
