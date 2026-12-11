@@ -9,7 +9,7 @@ import cycleJson from '../src/tanakh/cycle.json';
 import retell from '../src/tanakh/retell.json';
 import { allPassages, passageDate } from '../src/core/hemshech';
 import { LESSONS, PARSHIOT } from '../src/lessons';
-import { rambamAhead } from './check-rambam';
+import { rambamAhead, tanyaAhead, tanyaMissing } from './check-rambam';
 
 /** две недели — 12 учебных дней (вс–пт) */
 const TARGET = 12;
@@ -123,6 +123,19 @@ for (const [name, until, how] of [
   if (!ok) behind++;
   out.push(`  ${ok ? '✓' : '⚠'} ${name}: до ${until} — ${n} дн. вперёд${ok ? '' : `  → готовить: ${how}`}`);
 }
+// «Тания — урок в день» — каждый день (и в Шабат): текст и слайды на 14 календарных дней (владелец, 11.12.2026)
+const ty = tanyaAhead(today);
+for (const [name, until, how] of [
+  ['Тания — текст отрывков', ty.text, 'fetch-tanya.py text'],
+  ['Тания — слайды (страницы «книги-энциклопедии»)', ty.slides, 'src/tanya/pages/<id>.json → tanya-make-pages.ts <id> (или PDF владельца → fetch-tanya.py slides)'],
+] as const) {
+  const n = until === '—' ? 0 : Math.round((Date.parse(until) - Date.parse(today)) / 864e5);
+  const ok = n >= 13;
+  if (!ok) behind++;
+  out.push(`  ${ok ? '✓' : '⚠'} ${name}: до ${until} — ${n} дн. вперёд${ok ? '' : `  → готовить: ${how}`}`);
+}
+const tyLack = tanyaMissing(today);
+if (tyLack.length) out.push(`    без слайдов Тании: ${tyLack.join(', ')}`);
 if (lastShabbat < today) out.push(`  ⚠ В src/lessons/parshiot.ts нет главы этой недели — добавить следующую.`);
 out.push(behind ? `Отстаёт: ${behind}. Скажи владельцу и предложи подготовить (сначала то, что кончается раньше).` : 'Всё готово на 2 недели вперёд.');
 console.log(out.join('\n'));
