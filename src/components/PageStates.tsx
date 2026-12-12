@@ -1,3 +1,4 @@
+import { READ_WORDS, wordsRead } from '../core/hebrewOnly';
 import { Component, useEffect, useState, type ReactNode } from 'react';
 import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
@@ -87,6 +88,33 @@ export function NotFound() {
         <a className="btn" href="#/">
           {t('notFound.home')}
         </a>
+      </main>
+      <Colophon />
+    </>
+  );
+}
+
+/**
+ * A Hebrew-only section (src/core/hebrewOnly.ts) opened by one who said «Не знаю букв»: what is missing and the way there —
+ * the course «Святой язык» (the words by syllables open it), or the level changed in the account.
+ */
+export function HebrewOnlyGate() {
+  const { t } = useI18n();
+  const read = Math.min(wordsRead(), READ_WORDS);
+  useEffect(() => {
+    document.title = `${t('heOnly.title')} · ${t('app.title')}`;
+  }, [t]);
+  return (
+    <>
+      <TopBar title={t('heOnly.title')} share={false} />
+      <main className="wrap page-state">
+        <h1>{t('heOnly.title')}</h1>
+        <p>{t('heOnly.text')}</p>
+        <p>{t('heOnly.progress', { n: read, total: READ_WORDS })}</p>
+        <a className="btn" href="#/lashon">
+          {t('heOnly.learn')}
+        </a>{' '}
+        <a href="#/account">{t('heOnly.level')}</a>
       </main>
       <Colophon />
     </>

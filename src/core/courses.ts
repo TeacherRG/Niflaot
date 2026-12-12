@@ -14,6 +14,8 @@
 import { useEffect, useState } from 'react';
 import type { Mode } from './mode';
 import { isAdmin } from '../admin/github';
+import { hebrewOnlyOk } from './hebrewOnly';
+import type { HebrewLevel } from './hebrewLevel';
 
 export type Course = 'neviim' | 'ketuvim' | 'hemshech' | 'tanya' | 'rambam' | 'lashon' | 'nigun' | 'koelet' | 'library' | 'chochma';
 export const COURSES: Course[] = ['neviim', 'ketuvim', 'hemshech', 'tanya', 'rambam', 'lashon', 'nigun', 'koelet', 'library', 'chochma'];
@@ -22,8 +24,18 @@ export const CHOCHMA_PUBLIC = false;
 /** courses only the admin sees: «Святая музыка» (owner, 01.11.2026) and, until it opens, «Хохма плиа» */
 const ADMIN_ONLY: Course[] = CHOCHMA_PUBLIC ? ['nigun'] : ['nigun', 'chochma'];
 /** The courses offered to choose */
-export const shownCourses = (): Course[] => (isAdmin() ? COURSES : COURSES.filter((c) => !ADMIN_ONLY.includes(c)));
-const shown = (v: CourseChoice): CourseChoice => (isAdmin() ? v : { ...v, c: v.c.filter((c) => !ADMIN_ONLY.includes(c)) });
+/** Tanya and «Мишне Тора» — Hebrew text without a translation: not offered to one who doesn't know the letters (src/core/hebrewOnly.ts) */
+const HEBREW_ONLY: Course[] = ['tanya', 'rambam'];
+const hiddenCourses = (level?: HebrewLevel): Course[] => [...(isAdmin() ? [] : ADMIN_ONLY), ...(hebrewOnlyOk(level) ? [] : HEBREW_ONLY)];
+/** The courses offered to choose (`level` — the Hebrew level being chosen in the onboarding, not saved yet) */
+export const shownCourses = (level?: HebrewLevel): Course[] => {
+  const hide = hiddenCourses(level);
+  return COURSES.filter((c) => !hide.includes(c));
+};
+const shown = (v: CourseChoice): CourseChoice => {
+  const hide = hiddenCourses();
+  return hide.length ? { ...v, c: v.c.filter((c) => !hide.includes(c)) } : v;
+};
 /** is «Хохма плиа» open in this browser */
 export const chochmaShown = (): boolean => CHOCHMA_PUBLIC || isAdmin();
 export type Pace = 'own' | 'cycle';
@@ -99,11 +111,10 @@ export function useCourses(mode: Mode): CourseChoice {
   useEffect(() => {
     set(shown(coursesOf(mode)));
     const on = () => set(shown(coursesOf(mode)));
-    window.addEventListener(EVENT, on);
-    window.addEventListener('storage', on);
+    const events = [EVENT, 'storage', 'niflaot:hebrew-level', 'niflaot:lashon'];
+    for (const e of events) window.addEventListener(e, on);
     return () => {
-      window.removeEventListener(EVENT, on);
-      window.removeEventListener('storage', on);
+      for (const e of events) window.removeEventListener(e, on);
     };
   }, [mode]);
   return v;

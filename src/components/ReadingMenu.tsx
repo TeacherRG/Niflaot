@@ -4,6 +4,7 @@
  * разделы (открытая молитва раскрыта, другие — по ▸), письмо Рамбана, «Шнаим микра» (только у администратора). Вместе с «⚙ Настройками чтения» —
  * сразу под верхней панелью, над заголовком страницы.
  */
+import { useHebrewOnlyOk } from '../core/hebrewOnly';
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { READING_TEXTS } from '../core/readingTexts';
 import { isAdmin } from '../admin/github';
@@ -39,6 +40,8 @@ export function ReadingMenu({
   onTehillim?: (what: 'all' | 'edit') => void;
 }) {
   const { t, locale, ui } = useI18n();
+  // Hebrew-only sections — not for one who doesn't know the letters yet (src/core/hebrewOnly.ts)
+  const heOk = useHebrewOnlyOk();
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState(sections?.[0]?.id ?? '');
   const [index, setIndex] = useState<Record<string, SectionName[]>>({});
@@ -188,10 +191,14 @@ export function ReadingMenu({
               );
             })}
           </div>
-          <div className="tk-view-sep" />
-          <div role="group" aria-label={t('chm.menu')}>
-            {link(hash.startsWith('#/reading/chumash'), `📜 ${t('chm.menu')}`, () => to('#/reading/chumash'), t('chm.menuSub'))}
-          </div>
+          {heOk && (
+            <>
+              <div className="tk-view-sep" />
+              <div role="group" aria-label={t('chm.menu')}>
+                {link(hash.startsWith('#/reading/chumash'), `📜 ${t('chm.menu')}`, () => to('#/reading/chumash'), t('chm.menuSub'))}
+              </div>
+            </>
+          )}
           <div className="tk-view-sep" />
           <div role="group" aria-label={t('reading.texts')}>
             <div className={`tk-view-head rd-nav-group${READING_TEXTS.some((x) => hash === `#/reading/${x.id}`) ? ' shacharit-menu-now' : ''}`}>📜 {t('reading.texts')}</div>

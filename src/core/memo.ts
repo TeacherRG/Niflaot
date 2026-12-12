@@ -25,6 +25,9 @@ export function memoImages(lesson: Lesson, print = false): string[] {
   return svg.length ? svg : pictures(ART, `-${lesson.slug}/memo/`);
 }
 
+/** Whether the lesson's Memo has a colour set (memo/color/NN.webp). */
+export const memoHasColor = (lesson: Lesson) => pictures(COLOR, `-${lesson.slug}/memo/color/`).length > 0;
+
 /** «בראשית ברא = 913 + 203 = 1116» — the sum of a phrase word by word (shown with respectful Names). */
 export function sumLine(phrase: string) {
   const words = phrase.split(/\s+/).filter(Boolean);

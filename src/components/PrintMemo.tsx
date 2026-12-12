@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useI18n } from '../i18n';
 import type { Lesson, MemoData, MemoItem, MemoItemText } from '../lessons/types';
-import { gematriaLines, lettersLine, memoImages } from '../core/memo';
+import { gematriaLines, lettersLine, memoHasColor, memoImages } from '../core/memo';
 import { displayNames } from '../core/names';
 import { SITE_HOST } from '../core/site';
 import { Icon } from './ui';
@@ -10,13 +10,14 @@ import { SOURCES, sourceLabel } from '../sources';
 import { HebrewRuns } from './Hebrew';
 
 const OPTS_KEY = 'niflaot:print-memo-options';
-type Options = { cards: boolean; info: boolean; color: boolean };
+/** pics — the pictures of the cards and of the explanations: line art to colour or the colour set (if the lesson has one) */
+type Options = { cards: boolean; info: boolean; color: boolean; pics: 'line' | 'color' };
 
 function loadOptions(): Options {
   try {
-    return { cards: true, info: true, color: false, ...JSON.parse(localStorage.getItem(OPTS_KEY) ?? '{}') };
+    return { cards: true, info: true, color: false, pics: 'line', ...JSON.parse(localStorage.getItem(OPTS_KEY) ?? '{}') };
   } catch {
-    return { cards: true, info: true, color: false };
+    return { cards: true, info: true, color: false, pics: 'line' };
   }
 }
 
@@ -108,16 +109,21 @@ export function PrintMemo({ lesson, memo }: { lesson: Lesson; memo: MemoData }) 
   const { t, pick } = useI18n();
   const text = pick(lesson.texts).value;
   const mt = text.memo;
-  const images = useMemo(() => memoImages(lesson, true), [lesson]);
   const [opt, setOpt] = useState(loadOptions);
+  const hasColor = useMemo(() => memoHasColor(lesson), [lesson]);
+  const line = useMemo(() => memoImages(lesson, true), [lesson]);
+  const colored = useMemo(() => (hasColor ? memoImages(lesson) : line), [lesson, hasColor, line]);
+  // the cards and the explanations — as chosen; the full-page colouring pages are always line art
+  const images = hasColor && opt.pics === 'color' ? colored : line;
 
   useEffect(() => {
     document.title = `${t('memo.tabMemo')} · ${text.title} · ${t('print.button')}`;
   }, [text.title, t]);
 
-  const toggle = (k: keyof Options) =>
+  const toggle = (k: 'cards' | 'info' | 'color') => change({ [k]: !opt[k] });
+  const change = (part: Partial<Options>) =>
     setOpt((o) => {
-      const n = { ...o, [k]: !o[k] };
+      const n = { ...o, ...part };
       try {
         localStorage.setItem(OPTS_KEY, JSON.stringify(n));
       } catch {}
@@ -153,6 +159,22 @@ export function PrintMemo({ lesson, memo }: { lesson: Lesson; memo: MemoData }) 
             </label>
           ))}
         </div>
+        {hasColor && (
+          <div className="print-opts" role="radiogroup" aria-label={t('print.memoPics')}>
+            <span>{t('print.memoPics')}:</span>
+            {(
+              [
+                ['line', 'print.memoPicsLine'],
+                ['color', 'print.memoPicsColor'],
+              ] as const
+            ).map(([k, label]) => (
+              <label key={k}>
+                <input type="radio" name="pm-pics" checked={opt.pics === k} onChange={() => change({ pics: k })} />
+                {t(label)}
+              </label>
+            ))}
+          </div>
+        )}
         <button className="btn" onClick={() => window.print()}>
           <Icon name="print" size={18} />
           {t('print.print')}
@@ -212,7 +234,7 @@ export function PrintMemo({ lesson, memo }: { lesson: Lesson; memo: MemoData }) 
         {opt.color &&
           memo.items.map((it, k) => (
             <section key={k} className="pm-color">
-              <img src={images[k]} alt={mt.items[k].caption} />
+              <img src={line[k]} alt={mt.items[k].caption} />
               <p>
                 {k + 1}. {mt.items[k].title} — <span className="he">{displayNames(it.verse)}</span>
               </p>

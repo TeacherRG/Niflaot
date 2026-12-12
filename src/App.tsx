@@ -30,7 +30,8 @@ import { ChochmaReturn } from './components/ChochmaReturn';
 import { Tour } from './components/Tour';
 import { MovedApp } from './components/MovedApp';
 import { TabBar } from './components/TabBar';
-import { NotFound, PageBoundary, PageLoading } from './components/PageStates';
+import { HebrewOnlyGate, NotFound, PageBoundary, PageLoading } from './components/PageStates';
+import { isHebrewOnlyRoute, useHebrewOnlyOk } from './core/hebrewOnly';
 import { useI18n } from './i18n';
 
 import { SITE_HOST, STATIC_PAGES, type StaticPage } from './core/site';
@@ -228,6 +229,8 @@ function Site() {
   useFirstVisitHelp(open, !!lesson && !gated);
   // who is learning: asked on the home page until chosen (not of machines), and at #/mode
   const mode = useSavedMode();
+  // Hebrew-only sections (Chumash, Rambam, Tanya, the sicha text) — after the letters are learned (src/core/hebrewOnly.ts)
+  const heOk = useHebrewOnlyOk();
   // the account brought progress from another device: the home page is drawn again from it
   const [pulled, setPulled] = useState(0);
   useEffect(() => onPulled(() => setPulled((n) => n + 1)), []);
@@ -270,6 +273,8 @@ function Site() {
             <LettersPage />
           ) : slug === 'math' && (!view || OPS.includes(view as Op)) ? (
             <MathPage op={(view as Op) || 'add'} />
+          ) : isHebrewOnlyRoute(slug, view) && !heOk ? (
+            <HebrewOnlyGate />
           ) : slug === 'tanya' && view === 'ka-6' && !variant ? (
             <TanyaKaPage />
           ) : slug === 'tanya' && (!view || /^\d{4}-\d{2}-\d{2}$/.test(view)) && !variant ? (
