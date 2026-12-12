@@ -102,6 +102,8 @@ BOOK = {
     'Ketubot': ('Talmud/Bavli/Seder Nashim/Ketubot/', 'Ктубот', 'Talmud'),
     'Nedarim': ('Talmud/Bavli/Seder Nashim/Nedarim/', 'Недарим', 'Talmud'),
     'Bava Metzia': ('Talmud/Bavli/Seder Nezikin/Bava Metzia/', 'Бава Мециа', 'Talmud'),
+    'Bava Batra': ('Talmud/Bavli/Seder Nezikin/Bava Batra/', 'Бава Батра', 'Talmud'),
+    'Shevuot': ('Talmud/Bavli/Seder Nezikin/Shevuot/', 'Швуот', 'Talmud'),
     'Sanhedrin': ('Talmud/Bavli/Seder Nezikin/Sanhedrin/', 'Санедрин', 'Talmud'),
     'Horayot': ('Talmud/Bavli/Seder Nezikin/Horayot/', 'Ґорайот', 'Talmud'),
     'Niddah': ('Talmud/Bavli/Seder Tahorot/Niddah/', 'Нида', 'Talmud'),
@@ -627,6 +629,33 @@ SOURCES.update({
     'niddah-31a': ('Niddah', '31a', 14, 16),
 })
 
+# «Нифлаот Ребе» · Ваигаш (`23-rebbe-vayigash`): «Ликутей сихот», т. 30, Ваигаш 1 — «ערבות» Йеґуды (Берешит 44:32, 43:9),
+# Бава Батра 173б, «все Израиль — поручители друг за друга» (Швуот 39а), десятое тевета, два «дерева» (Йехезкель 37)
+SOURCES.update({
+    'gen-44-32': ('Genesis', 44, 32, 32),
+    'rashi-44-32': rashi(44, 32, 0),
+    'gen-43-8': ('Genesis', 43, 8, 9),
+    'bava-batra-173b': ('Bava Batra', '173b', 8, 11),
+    'prov-6-1': ('Proverbs', 6, 1, 3),
+    'shevuot-39a': ('Shevuot', '39a', 21, 21),
+    'tanya-32': ('custom', 'Тания, гл. 32', 'Tanya, ch. 32', 'Tanja, Kap. 32', 'Tanya, Part I; Likkutei Amarim 32:2', 'Chasidut',
+                 'Chasidut/Chabad/Tanya/Hebrew/Kehot Publication Society.json',
+                 'Chasidut/Chabad/Tanya/English/Kehot Publication Society English Translation.json', None,
+                 ['Part I; Likkutei Amarim', '', 31, 1]),
+    'samuel2-7-23': ('II Samuel', 7, 23, 23),
+    'deut-29-9': ('Deuteronomy', 29, 9, 10),
+    'gen-49-10': ('Genesis', 49, 10, 10),
+    'ezekiel-24-2': ('Ezekiel', 24, 2, 2),
+    'kings2-25-1': ('II Kings', 25, 1, 1),
+    'ps-122-3': ('Psalms', 122, 3, 3),
+    'hosea-4-17': ('Hosea', 4, 17, 17),
+    'lev-19-17': ('Leviticus', 19, 17, 18),
+    'avot-1-12': ('custom', 'Пиркей авот 1:12', 'Pirkei Avot 1:12', 'Pirke Awot 1,12', 'Pirkei Avot 1:12', 'Mishnah',
+                  AVOT + 'Hebrew/Torat Emet 357.json', AVOT + 'English/The Mishna with Obadiah Bartenura by Rabbi Shraga Silverstein.json',
+                  (AVOT + 'English/Mischnajot mit deutscher Übersetzung und Erklärung. Berlin 1887-1933 [de].json', [0, 11]), [0, 11]),
+    'ezekiel-37-16': ('Ezekiel', 37, 16, 22),
+})
+
 # «Бааль ґа-Турим по дням» (src/core/turimDaily.ts): the verse of every Baal HaTurim comment, one verse each — `torah-<ch>-<v>`,
 # with vowel points (Tanach with Nikkud) and the Names as on Sefaria
 SOURCES['torah-26-20-22'] = ('Genesis', 26, 20, 22)
@@ -694,7 +723,7 @@ DE_NAME = {
     'Genesis': 'Bereschit', 'Exodus': 'Schemot', 'Leviticus': 'Wajikra', 'Numbers': 'Bamidbar', 'Deuteronomy': 'Dewarim', 'Ezekiel': 'Jecheskel', 'Amos': 'Amos', 'I Chronicles': 'Diwre HaJamim I',
     'I Samuel': 'Schmuel I', 'II Samuel': 'Schmuel II', 'Nehemiah': 'Nechemja', 'Horayot': 'Horajot', 'I Kings': 'I Könige', 'II Kings': 'Melachim II', 'Isaiah': 'Jeschajahu', 'Micah': 'Micha', 'Obadiah': 'Owadja', 'Psalms': 'Tehillim', 'Job': 'Ijob', 'Proverbs': 'Mischle', 'Ecclesiastes': 'Kohelet',
     'Berakhot': 'Berachot', 'Shabbat': 'Schabbat', 'Yevamot': 'Jewamot', 'Sotah': 'Sota', 'Chullin': 'Chullin',
-    'Sukkah': 'Sukka', 'Chagigah': 'Chagiga', 'Megillah': 'Megilla', 'Ketubot': 'Ketubbot', 'Yoma': 'Joma', 'Nedarim': 'Nedarim', 'Bava Metzia': 'Bawa Mezia', 'Sanhedrin': 'Sanhedrin', 'Niddah': 'Nidda', 'Zevachim': 'Sewachim', 'Menachot': 'Menachot', 'Hosea': 'Hoschea', 'Judges': 'Schoftim', 'Zephaniah': 'Zefanja',
+    'Sukkah': 'Sukka', 'Chagigah': 'Chagiga', 'Megillah': 'Megilla', 'Ketubot': 'Ketubbot', 'Yoma': 'Joma', 'Nedarim': 'Nedarim', 'Bava Metzia': 'Bawa Mezia', 'Bava Batra': 'Bawa Batra', 'Shevuot': 'Schewuot', 'Sanhedrin': 'Sanhedrin', 'Niddah': 'Nidda', 'Zevachim': 'Sewachim', 'Menachot': 'Menachot', 'Hosea': 'Hoschea', 'Judges': 'Schoftim', 'Zephaniah': 'Zefanja',
 }
 
 _cache = {}
