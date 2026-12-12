@@ -180,7 +180,7 @@ const lesson: Lesson = {
         },
       ],
       equations: ['לא יסור שבט מיהודה', 'סמך מלך בבל אל ירושלם', 'עיר שחברה לה יחדו', 'ומלך אחד יהיה לכלם'],
-      sources: ['gen-49-10', 'kings2-25-1', 'ezekiel-24-2', 'ps-122-3', 'hosea-4-17', 'lev-19-17', 'avot-1-12', 'ezekiel-37-16', 'ezekiel-37-24'],
+      sources: ['gen-49-10', 'rashi-44-32', 'kings2-25-1', 'ezekiel-24-2', 'ps-122-3', 'hosea-4-17', 'lev-19-17', 'avot-1-12', 'ezekiel-37-16', 'ezekiel-37-24'],
     },
   ],
   highlight: [['כי עבדך ערב את הנער'], ['כל ישראל ערבים זה בזה']],
