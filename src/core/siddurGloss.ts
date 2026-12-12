@@ -28,6 +28,8 @@ export const GLOSS: Record<GlossLang, Partial<Record<Prayer, GlossFile[]>>> = {
         sections: ['Shacharit/Ashrei Uva LeZion', "Shacharit/Mourner's Kaddish", 'Shacharit/Kaveh', 'Shacharit/Aleinu'],
       },
       { url: '/reading/siddur/shacharit-song-of-day-de.json', sections: ['Shacharit/Song of the Day'] },
+      // «Шесть напоминаний» после Шахарита (12.12.2026; написан Claude — не проверено носителем языка)
+      { url: '/reading/siddur/shacharit-zechirot-de.json', sections: ['Shacharit/Six Remembrances'] },
     ],
     mincha: [{ url: '/reading/siddur/mincha-de.json' }],
     maariv: [{ url: '/reading/siddur/maariv-de.json' }],
@@ -42,6 +44,8 @@ export const GLOSS: Record<GlossLang, Partial<Record<Prayer, GlossFile[]>>> = {
     bedtime: [{ url: '/reading/siddur/bedtime-de.json' }],
     'tefilat-haderech': [{ url: '/reading/siddur/tefilat-haderech-de.json' }],
     geula: [{ url: '/reading/siddur/geula-de.json' }],
+    // Авдала и «Ве-йитен леха» (12.12.2026; написан Claude — не проверено носителем языка)
+    havdalah: [{ url: '/reading/siddur/havdalah-de.json' }],
   },
   uk: {
     // Шахарит — от «Модэ ани» до благословений Шма (владелец, 30.11.2026), потом — весь
@@ -57,6 +61,8 @@ export const GLOSS: Record<GlossLang, Partial<Record<Prayer, GlossFile[]>>> = {
         sections: ['Shacharit/Ashrei Uva LeZion', "Shacharit/Mourner's Kaddish", 'Shacharit/Kaveh', 'Shacharit/Aleinu'],
       },
       { url: '/reading/siddur/shacharit-song-of-day-uk.json', sections: ['Shacharit/Song of the Day'] },
+      // «Шесть напоминаний» после Шахарита (12.12.2026; написан Claude — не проверено носителем языка)
+      { url: '/reading/siddur/shacharit-zechirot-uk.json', sections: ['Shacharit/Six Remembrances'] },
     ],
     mincha: [{ url: '/reading/siddur/mincha-uk.json' }],
     maariv: [{ url: '/reading/siddur/maariv-uk.json' }],
@@ -69,6 +75,8 @@ export const GLOSS: Record<GlossLang, Partial<Record<Prayer, GlossFile[]>>> = {
     bedtime: [{ url: '/reading/siddur/bedtime-uk.json' }],
     'tefilat-haderech': [{ url: '/reading/siddur/tefilat-haderech-uk.json' }],
     geula: [{ url: '/reading/siddur/geula-uk.json' }],
+    // Авдала и «Ве-йитен леха» (12.12.2026; написан Claude — не проверено носителем языка)
+    havdalah: [{ url: '/reading/siddur/havdalah-uk.json' }],
   },
 };
 

@@ -37,6 +37,8 @@ SHACHARIT = [(('Shacharit', k), t, None, None) for k, t in [
     ("Mourner's Kaddish", 'קדיש יתום'),
     ('Kaveh', 'קווה'),
     ('Aleinu', 'עלינו לשבח'),
+    # «Шесть напоминаний» — после Шахарита (владелец, 12.12.2026: «6 напоминаний после молитвы шахарит»): выгрузка `Shacharit/Six Remembrances`
+    ('Six Remembrances', 'שש זכירות'),
 ]]
 MINCHA = [(('Mincha', k), t, None, None) for k, t in [
     ('Korbanot', 'קרבנות'),
@@ -232,6 +234,9 @@ TITLES = {
     'חצי קדיש': ('Хаци кадиш', 'Half Kaddish', 'Halber Kaddisch'),
     'תפילת מוסף': ('Амида Мусафа · Рош ходеш', 'Musaf Amidah · Rosh Chodesh', 'Musaf-Amida · Rosch Chodesch'),
     'ברכות בהתגלות משיח': ('Благословения при раскрытии Машиаха', 'Blessings upon the revelation of Moshiach', 'Segenssprüche bei der Offenbarung des Moschiach'),
+    'שש זכירות': ('Шесть напоминаний · «Шеш зехирот»', 'The Six Remembrances · Shesh Zechirot', 'Die sechs Erinnerungen · Schesch Sechirot'),
+    'הבדלה': ('Авдала · над бокалом', 'Havdalah · over the cup', 'Hawdala · über dem Becher'),
+    'ויתן לך': ('«Ве-йитен леха»', 'Veyiten Lecha', 'We-jiten lecha'),
     'בריך רחמנא': ('Брих рахамана · коротко после хлеба', 'Brich Rachamana · short blessing after bread', 'Brich Rachamana · kurz nach dem Brot'),
 }
 PRAYERS = {'shacharit': SHACHARIT, 'hallel': HALLEL, 'rabbeinu-tam': RABBEINU_TAM, 'musaf': MUSAF, 'chanukah': CHANUKAH, 'mincha': MINCHA, 'maariv': MAARIV, 'bedtime': BEDTIME, 'tefilat-haderech': DERECH, 'birkat-hamazon': BIRKAT}
@@ -587,6 +592,43 @@ GEULA = [
     '⟦pr-yechi⟧ יְחִי אֲדוֹנֵנוּ מוֹרֵנוּ וְרַבֵּנוּ מֶלֶךְ הַמָּשִׁיחַ לְעוֹלָם וָעֶד:',
 ]
 
+# Авдала и «Ве-йитен лха» (владелец, 12.12.2026: «добавь молитву Авдалу и Ве-йитен лха в сидур»): в выгрузке сидура их нет — текст проекта.
+# Авдала — нусах Хабада: «Ґине Эль йешуати», бокал, «Сабри маранан», вино, пряности, свеча, «Ґа-мавдиль»; «Ве-йитен лха» — после Авдалы
+# (Берешит 27:28–29, 28:3–4, 49:25–26, Дварим 7:13–15 — огласовки и знаки кантилляции Ленинградского кодекса, как в «Чтении Торы»).
+# Имя — как везде в сидуре (יְיָ). Раввином не проверено.
+HAVDALAH_TITLE = 'הבדלה'
+VAYITEN_TITLE = 'ויתן לך'
+_BARUCH = 'בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם'
+HAVDALAH = [
+    '⟦havdalah-how⟧ ⟦p⟧ הִנֵּה אֵל יְשׁוּעָתִי אֶבְטַח וְלֹא אֶפְחָד, כִּי־עָזִּי וְזִמְרָת יָהּ יְיָ, וַיְהִי־לִי לִישׁוּעָה: '
+    'וּשְׁאַבְתֶּם מַיִם בְּשָׂשׂוֹן מִמַּעַיְנֵי הַיְשׁוּעָה: לַיְיָ הַיְשׁוּעָה, עַל־עַמְּךָ בִרְכָתֶךָ סֶּלָה: '
+    'יְיָ צְבָאוֹת עִמָּנוּ, מִשְׂגָּב־לָנוּ אֱלֹהֵי יַעֲקֹב סֶלָה: יְיָ צְבָאוֹת, אַשְׁרֵי אָדָם בֹּטֵחַ בָּךְ: '
+    'יְיָ הוֹשִׁיעָה, הַמֶּלֶךְ יַעֲנֵנוּ בְיוֹם־קָרְאֵנוּ: לַיְּהוּדִים הָיְתָה אוֹרָה וְשִׂמְחָה וְשָׂשֹׂן וִיקָר, כֵּן תִּהְיֶה־לָּנוּ: '
+    'כּוֹס־יְשׁוּעוֹת אֶשָּׂא וּבְשֵׁם יְיָ אֶקְרָא:',
+    '⟦pr-havdalah-wine⟧ סַבְרִי מָרָנָן וְרַבָּנָן וְרַבּוֹתַי: ' + _BARUCH + ', בּוֹרֵא פְּרִי הַגָּפֶן:',
+    '⟦pr-havdalah-spices⟧ ' + _BARUCH + ', בּוֹרֵא מִינֵי בְשָׂמִים:',
+    '⟦pr-havdalah-candle⟧ ' + _BARUCH + ', בּוֹרֵא מְאוֹרֵי הָאֵשׁ:',
+    '⟦pr-havdalah-hamavdil⟧ ' + _BARUCH + ', הַמַּבְדִּיל בֵּין קֹדֶשׁ לְחוֹל, בֵּין אוֹר לְחֹשֶׁךְ, בֵּין יִשְׂרָאֵל לָעַמִּים, '
+    'בֵּין יוֹם הַשְּׁבִיעִי לְשֵׁשֶׁת יְמֵי הַמַּעֲשֶׂה. בָּרוּךְ אַתָּה יְיָ, הַמַּבְדִּיל בֵּין קֹדֶשׁ לְחוֹל:',
+]
+TORAH_TEXT = ROOT / 'public/reading/torah/text'
+VAYITEN = [('Genesis', '27:28', '27:29'), ('Genesis', '28:3', '28:4'), ('Genesis', '49:25', '49:26'), ('Deuteronomy', '7:13', '7:15')]
+NAME_RE = re.compile('י[\u0591-\u05C7]*ה[\u0591-\u05C7]*ו[\u0591-\u05C7]*ה[\u0591-\u05C7]*')
+
+
+def torah_verses(book: str, first: str, last: str) -> str:
+    """стихи от `first` до `last` («гл:ст») из кодекса; Имя — יְיָ"""
+    data = json.loads((TORAH_TEXT / f'{book}.json').read_text(encoding='utf-8'))
+    keys = list(data)
+    out = ' '.join(data[k] for k in keys[keys.index(first):keys.index(last) + 1])
+    return NAME_RE.sub('יְיָ', out)
+
+
+def vayiten() -> list[str]:
+    lines = [clean_line(torah_verses(*v)) for v in VAYITEN]
+    return ['⟦vayiten-how⟧ ⟦p⟧ ' + lines[0], *lines[1:]]
+
+
 
 def beginners(built: dict[str, list]) -> list:
     def sec(prayer: str, title: str) -> list[str]:
@@ -763,6 +805,13 @@ def main() -> None:
     sections = [{'key': f'Geula/{GEULA_TITLE}', 'title': GEULA_TITLE, 't': {'ru': ru, 'en': en, 'de': de}, 'lines': GEULA}]
     (OUT_DIR / 'geula-he.json').write_text(json.dumps({**out, 'sections': sections}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print(f'reading/siddur/geula-he.json: {len(sections)} sections')
+    sections = []
+    for title, lines in ((HAVDALAH_TITLE, HAVDALAH), (VAYITEN_TITLE, vayiten())):
+        ru, en, de = TITLES[title]
+        sections.append({'key': f'Havdalah/{title}', 'title': title, 't': {'ru': ru, 'en': en, 'de': de}, 'lines': lines})
+    (OUT_DIR / 'havdalah-he.json').write_text(json.dumps({**out, 'sections': sections}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    print(f'reading/siddur/havdalah-he.json: {len(sections)} sections')
+    index['havdalah'] = [{'title': s['title'], 't': s['t']} for s in sections]
     index = {k: index[k] for k in index if k != 'beginners'} | {'geula': [{'title': s['title'], 't': s['t']} for s in sections], 'beginners': index['beginners']}
     # Чтение Торы в Минху поста (владелец, 07.12.2026): вынос свитка, благословения и поднятие — из раздела «קריאת התורה» Шахарита;
     # страница вставляет их перед Амидой вместе с отрывками дня (`withTorahReading` в ShacharitPage.tsx, текст — `fetch-torah.py`).
