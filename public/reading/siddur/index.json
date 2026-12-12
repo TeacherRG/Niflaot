@@ -119,6 +119,14 @@
     "en": "Aleinu",
     "de": "Alejnu"
    }
+  },
+  {
+   "title": "שש זכירות",
+   "t": {
+    "ru": "Шесть напоминаний · «Шеш зехирот»",
+    "en": "The Six Remembrances · Shesh Zechirot",
+    "de": "Die sechs Erinnerungen · Schesch Sechirot"
+   }
   }
  ],
  "hallel": [
@@ -467,13 +475,39 @@
    }
   }
  ],
+ "havdalah": [
+  {
+   "title": "הבדלה",
+   "t": {
+    "ru": "Авдала · над бокалом",
+    "en": "Havdalah · over the cup",
+    "de": "Hawdala · über dem Becher"
+   }
+  },
+  {
+   "title": "ויתן לך",
+   "t": {
+    "ru": "«Ве-йитен леха»",
+    "en": "Veyiten Lecha",
+    "de": "We-jiten lecha"
+   }
+  }
+ ],
  "geula": [
   {
-   "title": "ברכות בהתגלות משיח",
+   "title": "הבדלה",
    "t": {
-    "ru": "Благословения при раскрытии Машиаха",
-    "en": "Blessings upon the revelation of Moshiach",
-    "de": "Segenssprüche bei der Offenbarung des Moschiach"
+    "ru": "Авдала · над бокалом",
+    "en": "Havdalah · over the cup",
+    "de": "Hawdala · über dem Becher"
+   }
+  },
+  {
+   "title": "ויתן לך",
+   "t": {
+    "ru": "«Ве-йитен леха»",
+    "en": "Veyiten Lecha",
+    "de": "We-jiten lecha"
    }
   }
  ],

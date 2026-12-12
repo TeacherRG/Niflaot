@@ -5717,3 +5717,10 @@ html:has(.wd-keys) .admin-fab{display:none}
 .hp-return{position:fixed;left:50%;transform:translateX(-50%);top:calc(64px + var(--sat));z-index:60;display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;background:var(--tchelet-deep);color:#fff;font-weight:600;font-size:14px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:calc(100vw - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html[dir='rtl'] .hp-arr-back,html[dir='rtl'] .hp-arr{display:inline-block;transform:scaleX(-1)}
 @media print{.hp-return{display:none}}
+
+/* Сидур: плотнее на узком экране — слова с переводом ложатся в строку без пустот (владелец, 12.12.2026) */
+@media(max-width:640px){
+  .sd-v .shacharit-duo .shacharit-word,.sd-v .shacharit-duo .shacharit-pair{padding-inline:.24em}
+  .sd-v .shacharit-duo{row-gap:.4em}
+  .sd-v .shacharit-duo .shacharit-pair-words{gap:.2em}
+}
