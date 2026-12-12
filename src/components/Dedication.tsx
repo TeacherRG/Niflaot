@@ -16,23 +16,26 @@ export function Dedication({ line = false }: { line?: boolean }) {
   const [open, setOpen] = useState(false);
   const name = t('dedication.name');
   if (!name) return null;
+  // what the week is dedicated to: «לעילוי נשמת» 🕯️ or «לרפואה שלמה» 💚 (`dedication.he`, `dedication.icon`)
+  const he = t('dedication.he');
+  const icon = t('dedication.icon');
   const candle = (
     <span className="ded-candle" aria-hidden="true">
-      🕯️
+      {icon}
     </span>
   );
   const plaque = line ? (
     <button type="button" className="dedication line" onClick={() => setOpen(true)} aria-label={`${t('dedication.lead')} ${name}. ${t('dedication.more')}`}>
       {candle}
       <span className="ded-he he" lang="he">
-        לעילוי נשמת
+        {he}
       </span>
       <span className="ded-short">{t('dedication.short')}</span> <b className="ded-name">{name}</b>
     </button>
   ) : (
     <button type="button" className="dedication" onClick={() => setOpen(true)} aria-label={`${t('dedication.lead')} ${name}. ${t('dedication.more')}`}>
       <span className="ded-he he" lang="he">
-        {candle} לעילוי נשמת
+        {candle} {he}
       </span>
       <span className="ded-lead">{t('dedication.lead')}</span>
       <span className="ded-name">{name}</span>
@@ -47,10 +50,10 @@ export function Dedication({ line = false }: { line?: boolean }) {
         <div className="ded-sheet">
           <div className="ded-sheet-now">
             <span className="ded-sheet-candle" aria-hidden="true">
-              🕯️
+              {icon}
             </span>
             <span className="ded-he he" lang="he">
-              לעילוי נשמת
+              {he}
             </span>
             <span className="ded-lead">{t('dedication.lead')}</span>
             <span className="ded-name">{name}</span>
