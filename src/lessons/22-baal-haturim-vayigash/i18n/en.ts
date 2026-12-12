@@ -300,7 +300,7 @@ const en: LessonText = {
       },
       {
         title: 'Ten released the ban',
-        caption: 'Ten people holding hands',
+        caption: 'Ten men standing in a row',
         verse: '“and they told him: Yosef is still alive”',
         quote: '“And they told” — without a י: not until they released the ban the ten had made.',
         explain: 'The word ויגדו has no letter י — and י = 10. Ten brothers bound themselves together to keep silent about selling Yosef — and told their father only when all together released the ban.',

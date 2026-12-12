@@ -376,4 +376,11 @@ export const PROJECT_DE: Record<string, string[]> = {
   "bht-46-23": ["<b>Chuschim</b> — zweimal in der Massora, in zwei Bedeutungen: „und die Söhne Dans — Chuschim“ und „wir aber ziehen gerüstet [chuschim]“ [Bamidbar 32,17]. Wie die Gemara im Kapitel „Mi schemet“ sagt: Die Söhne Dans waren wie Schilfhalme — unten ist es einer, und oben verzweigt er sich in viele Halme: Aus dem einen Sohn, den er hatte, kamen viele. Und so auch „wir ziehen chuschim“: Die Kämpfenden halten einander fest, damit die Feinde sie nicht trennen."],
   "bht-47-6-1": ["<b>Im Besten des Landes [bemeitaw haarez]</b> — in Gematria „Goschen“."],
   "bht-47-7": ["<b>Und er stellte ihn hin [wajaamidehu]</b> — zweimal in der Massora: hier und „und er stellte ihn vor Elasar, den Kohen“ [Bamidbar 27,22]. Beide sind ohne einen Buchstaben geschrieben: Jaakow war alt, und man musste ihn stützen, damit er stehen konnte; und Jehoschua schämte sich, in Mosches Gegenwart Anführer geworden zu sein, und fürchtete Mosche, er könnte ihn bestrafen — und man musste ihn stützen. Darum ohne einen Buchstaben: Ihr Stehen war nicht vollständig."],
+  // «Нифлаот Ребе» · Ваигаш: «Ликутей сихот», т. 30, Ваигаш 1
+  'prov-6-1': [
+    'Mein Sohn, wenn du für deinen Nächsten gebürgt hast, für einen Fremden in die Hand geschlagen hast —',
+    'du bist gefangen durch die Worte deines Mundes, gefangen durch die Worte deines Mundes.',
+    'Tu doch dies, mein Sohn, und rette dich, denn du bist in die Hand deines Nächsten geraten: Geh, demütige dich und bestürme deine Nächsten.',
+  ],
+  'tanya-32': ['Denn da sein Körper in seinen Augen verächtlich und abscheulich ist, die Seele und der Geist aber — wer kennt ihre Größe und ihren Rang in ihrer Wurzel und ihrem Ursprung im lebendigen G-tt? Zumal sie alle einander gleichen und alle einen Vater haben — darum heißen alle Juden wirklich »Brüder«, von der Wurzel ihrer Seele her im Einen G-tt; nur die Körper sind getrennt. Darum kann es bei denen, die ihren Körper zur Hauptsache und ihre Seele zur Nebensache machen, keine wahre Liebe und Brüderlichkeit zwischen ihnen geben, sondern nur eine Liebe, die von etwas abhängt.'],
 };

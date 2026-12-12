@@ -300,7 +300,7 @@ const de: LessonText = {
       },
       {
         title: 'Zehn hoben den Bann auf',
-        caption: 'Zehn Menschen halten sich an den Händen',
+        caption: 'Zehn Männer stehen in einer Reihe',
         verse: '„und sie erzählten ihm: Josef lebt noch“',
         quote: '„Und sie erzählten“ — ohne י: erst als sie den Bann der zehn aufgehoben hatten.',
         explain: 'Im Wort ויגדו fehlt der Buchstabe י — und י = 10. Zehn Brüder verpflichteten sich gemeinsam, über den Verkauf Josefs zu schweigen — und erzählten es dem Vater erst, als alle zusammen den Bann aufhoben.',

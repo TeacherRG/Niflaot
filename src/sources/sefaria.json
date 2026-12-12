@@ -23012,6 +23012,753 @@
    }
   }
  },
+ "gen-44-32": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Берешит 44:32",
+   "en": "Genesis 44:32",
+   "de": "Bereschit 44,32"
+  },
+  "ref": "Genesis 44:32",
+  "url": "https://www.sefaria.org/Genesis_44.32",
+  "he": [
+   "כי עבדך ערב את הנער מעם אבי לאמר אם לא אביאנו אליך וחטאתי לאבי כל הימים"
+  ],
+  "en": [
+   "For thy servant became surety for the lad unto my father, saying: If I bring him not unto thee, then shall I bear the blame to my father for ever."
+  ],
+  "ru": [
+   "Потому что раб твой поручился у отца за отрока, говоря: Если не приведу его к тебе, виноват буду перед отцом моим во все дни."
+  ],
+  "de": [
+   "Denn dein Diener hat den Knaben nur auf seine Bürgschaft von meinem Vater erhalten und gesprochen: Wenn ich ihn dir nicht heimbringe, so will ich gegen meinen Vater alle Tage gesündigt haben."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Text Only",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "rashi-44-32": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Раши, Берешит 44:32",
+   "en": "Rashi, Genesis 44:32",
+   "de": "Raschi, Bereschit 44,32"
+  },
+  "ref": "Rashi on Genesis 44:32:1",
+  "url": "https://www.sefaria.org/Rashi_on_Genesis_44.32.1",
+  "he": [
+   "<b>כי עבדך ערב את הנער.</b> וְאִם תֹּאמַר, לָמָּה אֲנִי נִכְנָס לַתִּגָּר יוֹתֵר מִשְּׁאָר אַחַי? הֵם כֻּלָּם מִבַּחוּץ וַאֲנִי נִתְקַשַּׁרְתִּי בְקֶשֶׁר חָזָק לִהְיוֹת מְנֻדֶּה בב' עוֹלָמוֹת:"
+  ],
+  "en": [
+   "כי עבדך ערב את הנער FOR THY SERVANT BECAME SURETY FOR THE LAD — Should you ask why I enter into the contest (champion his cause) more strongly than my other brothers — then I tell you: I have more to lose; they all stand outside the matter (are less concerned with it than I am), but I have placed myself under a firm bond to be an outcast in both worlds."
+  ],
+  "de": [
+   "<b>Denn dein Knecht hat für den Knaben gebürgt;</b> und wenn du fragst, warum ich mich mehr als die anderen Brüder in den Streit einlasse; sie stehen alle außerhalb der Sache, ich aber bin durch einen festen Knoten mit ihr verbunden, dass ich im Banne wäre in beiden Welten (Tanchuma)."
+  ],
+  "versions": {
+   "he": {
+    "title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+    "license": "Public Domain",
+    "source": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
+   },
+   "en": {
+    "title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+    "license": "Public Domain",
+    "source": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
+   },
+   "de": {
+    "title": "Raschis Pentateuchkommentar, trans. Rabb. Dr. Selig Bamberger, Hamburg, 1922. Edited by Igor Itkin [de]",
+    "license": "Public Domain",
+    "source": "http://sammlungen.ub.uni-frankfurt.de/freimann/content/titleinfo/7716358"
+   }
+  }
+ },
+ "gen-43-8": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Берешит 43:8–9",
+   "en": "Genesis 43:8–9",
+   "de": "Bereschit 43,8–9"
+  },
+  "ref": "Genesis 43:8-9",
+  "url": "https://www.sefaria.org/Genesis_43.8-9",
+  "he": [
+   "ויאמר יהודה אל ישראל אביו שלחה הנער אתי ונקומה ונלכה ונחיה ולא נמות גם אנחנו גם אתה גם טפנו",
+   "אנכי אערבנו מידי תבקשנו אם לא הביאתיו אליך והצגתיו לפניך וחטאתי לך כל הימים"
+  ],
+  "en": [
+   "And Judah said unto Israel his father: ‘Send the lad with me, and we will arise and go, that we may live, and not die, both we, and thou, and also our little ones.",
+   "I will be surety for him; of my hand shalt thou require him; if I bring him not unto thee, and set him before thee, then let me bear the blame for ever."
+  ],
+  "ru": [
+   "И сказал Йеуда отцу своему Йисраэлю: Отпусти мальчика со мной, встанем, пойдем, будем жить, не умрем — и мы, и ты, и наши дети.",
+   "Я за него ручаюсь, с меня и спрос — если я его не приведу к тебе и не поставлю перед тобой, то буду виноват перед тобой всю жизнь."
+  ],
+  "de": [
+   "Da sprach Jehuda zu Jisrael, seinem Vater: Schicke nur den Knaben mit mir, so wollen wir uns aufmachen und gehen, damit wir am Leben bleiben und nicht umkommen, sowohl wir als du und unsere Kinder.",
+   "Ich will ihn dir verbürgen, von meiner Hand sollst du ihn fordern. Wenn ich ihn dir nicht heimbringe und ihn vor dich hinstelle, so will ich dir gesündigt haben alle Tage."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Text Only",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "bava-batra-173b": {
+  "kind": {
+   "ru": "Гемара",
+   "en": "Gemara",
+   "de": "Gemara"
+  },
+  "title": {
+   "ru": "Бава Батра 173б",
+   "en": "Bava Batra 173b",
+   "de": "Bawa Batra 173b"
+  },
+  "ref": "Bava Batra 173b:9-12",
+  "url": "https://www.sefaria.org/Bava_Batra_173b.9-12",
+  "he": [
+   "אמר רב הונא מנין לערב דמשתעבד דכתיב אנכי אערבנו מידי תבקשנו",
+   "מתקיף לה רב חסדא הא קבלנות היא דכתיב תנה אתו על ידי ואני אשיבנו",
+   "אלא אמר רבי יצחק מהכא לקח בגדו כי ערב זר ובעד נכריה חבלהו",
+   "ואומר בני אם ערבת לרעך תקעת לזר כפיך נוקשת באמרי פיך נלכדת באמרי פיך עשה זאת אפוא בני והנצל כי באת בכף רעך לך התרפס ורהב רעיך אם ממון יש לו בידך התר לו פיסת יד ואם לאו הרבה עליו ריעים"
+  ],
+  "en": [
+   "§ <b>Rav Huna said: From where</b> is it derived <b>that a guarantor becomes obligated</b> to repay a loan he has guaranteed? <b>As it is written</b> that Judah reassured his father concerning the young Benjamin: <b>“I will be his guarantor; of my hand shall you request him”</b> (Genesis 43:9). This teaches that it is possible for one to act as a guarantor that an item will be returned to the giver.",
+   "<b>Rav Ḥisda objects to this: This</b> incident involving Benjamin is not a case of a standard guarantor, but a case of <b>an unconditional guarantee, as it is written,</b> also in the context of Benjamin, that Reuben said: <b>“Deliver him into my hand, and I will bring him back to you”</b> (Genesis 42:37). One who undertakes unconditional responsibility for a loan has a different status than a standard guarantor, as will soon be elaborated. Therefore, a biblical source has yet to be adduced to teach that one can become a standard guarantor.",
+   "<b>Rather, Rabbi Yitzḥak said</b> that the source is <b>from here: “Take his garment that is surety for a stranger; and hold him in pledge that is surety for an alien woman”</b> (Proverbs 20:16). The verse advises a creditor to take the garment of the debtor’s guarantor as payment for the loan.",
+   "<b>And it is stated: “My son, if you have become surety for your neighbor, if you have shaken your hands for a stranger, you have become ensnared by the words of your mouth, you have been caught by the words of your mouth. Do this now, my son, and save yourself, seeing that you have come into the hand of your neighbor: Go, humble yourself [<i>hitrappes</i>], and assemble your neighbors”</b> (Proverbs 6:1–3). This last part of the passage means: <b>If</b> your neighbor’s <b>money is in your possession,</b> as you owe it as a guarantor, <b>open up [<i>hatter</i>] the palm [<i>pissat</i>] of your hand</b> and repay him. <b>And if</b> it is <b>not</b> money that you owe him, but rather “you have become ensnared by the words of your mouth” and owe him an apology for a personal slight, <b>gather together many neighbors</b> through which to seek his forgiveness."
+  ],
+  "de": [
+   "R. Hona sagte: Woher, daß der Bürge haftbar ist? Es heißt:<i>ich will dir für ihn bürgen, mich sollst du für ihn verantwortlich machen</i>.",
+   "R. Ḥisda wandte ein: Dies war ja eine Schuldübernahme, denn es heißt: <i>gib ihn mir in die Hand, ich werde ihn dir zurückbringen</i>!?",
+   "Vielmehr, erklärte R. Jiçḥaq, hieraus:<i>nimm ihm sein Kleid, denn er hat für einen anderen gebürgt, und wegen der Fremden pfände ihn</i>.",
+   "Ferner heißt es:<i>Mein Sohn, bist du Bürge geworden für deinen Nächsten, hast du für einen anderen deinen Handschlag gegeben, bist du verstrickt durch die Reden deines Mundes, so tue doch dies, mein Sohn, daß du dich errettest, denn du bist in die Gewalt deines Nächsten geraten; gehe hin, wirf dich nieder und bestürme deinen Nächsten</i>. Hat er Geld bei dir, so öffne ihm deine Hand, wenn aber nicht, so bestürme ihn durch Freunde."
+  ],
+  "versions": {
+   "he": {
+    "title": "William Davidson Edition - Aramaic",
+    "license": "CC-BY-NC",
+    "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+   },
+   "en": {
+    "title": "William Davidson Edition - English",
+    "license": "CC-BY-NC",
+    "source": "https://korenpub.com/collections/the-noe-edition-koren-talmud-bavli-1"
+   },
+   "de": {
+    "title": "Talmud Bavli. German trans. by Lazarus Goldschmidt, 1929 [de]",
+    "license": "Public Domain",
+    "source": "https://www.nli.org.il/he/books/NNL_ALEPH001042448/NLI"
+   }
+  }
+ },
+ "prov-6-1": {
+  "kind": {
+   "ru": "Писания",
+   "en": "Writings",
+   "de": "Schriften"
+  },
+  "title": {
+   "ru": "Мишлей 6:1–3",
+   "en": "Proverbs 6:1–3",
+   "de": "Mischle 6,1–3"
+  },
+  "ref": "Proverbs 6:1-3",
+  "url": "https://www.sefaria.org/Proverbs_6.1-3",
+  "he": [
+   "בני אם ערבת לרעך תקעת לזר כפיך",
+   "נוקשת באמרי פיך נלכדת באמרי פיך",
+   "עשה זאת אפוא בני והנצל כי באת בכף רעך לך התרפס ורהב רעיך"
+  ],
+  "en": [
+   "My son, if thou art become surety for thy neighbour, If thou hast struck thy hands for a stranger—",
+   "Thou art snared by the words of thy mouth, Thou art caught by the words of thy mouth—",
+   "Do this now, my son, and deliver thyself, Seeing thou art come into the hand of thy neighbour; Go, humble thyself, and urge thy neighbour."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Text Only",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   }
+  }
+ },
+ "shevuot-39a": {
+  "kind": {
+   "ru": "Гемара",
+   "en": "Gemara",
+   "de": "Gemara"
+  },
+  "title": {
+   "ru": "Швуот 39а",
+   "en": "Shevuot 39a",
+   "de": "Schewuot 39a"
+  },
+  "ref": "Shevuot 39a:22",
+  "url": "https://www.sefaria.org/Shevuot_39a.22",
+  "he": [
+   "וכל עבירות שבתורה מכל העולם לא והכתיב וכשלו איש באחיו איש בעון אחיו מלמד שכל ישראל ערבים זה בזה"
+  ],
+  "en": [
+   "The Gemara asks: <b>And</b> with regard to <b>all of the</b> other <b>transgressions in the Torah,</b> is punishment <b>not</b> exacted <b>from the entire world? But isn’t it written: “And they shall stumble one upon another”</b> (Leviticus 26:37)? This verse is homiletically interpreted to mean that they shall stumble spiritually, <b>one due to the iniquity of another,</b> which <b>teaches that the entire Jewish people are</b> considered <b>guarantors for one another.</b> Apparently, any transgression makes the entire world liable to be punished."
+  ],
+  "de": [
+   "Wird denn wegen aller anderen in der Tora genannten Sünden nicht auch die ganze Welt bestraft, es heißt ja:<i>sie werden straucheln einer durch seinen Bruder</i>, einer durch die Sünde seines Bruders; dies lehrt, daß ganz Jisraél für einander verantwortlich sei!? –"
+  ],
+  "versions": {
+   "he": {
+    "title": "William Davidson Edition - Aramaic",
+    "license": "CC-BY-NC",
+    "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+   },
+   "en": {
+    "title": "William Davidson Edition - English",
+    "license": "CC-BY-NC",
+    "source": "https://korenpub.com/collections/the-noe-edition-koren-talmud-bavli-1"
+   },
+   "de": {
+    "title": "Talmud Bavli. German trans. by Lazarus Goldschmidt, 1929 [de]",
+    "license": "Public Domain",
+    "source": "https://www.nli.org.il/he/books/NNL_ALEPH001042448/NLI"
+   }
+  }
+ },
+ "tanya-32": {
+  "kind": {
+   "ru": "Хасидут",
+   "en": "Chassidut",
+   "de": "Chassidut"
+  },
+  "title": {
+   "ru": "Тания, гл. 32",
+   "en": "Tanya, ch. 32",
+   "de": "Tanja, Kap. 32"
+  },
+  "ref": "Tanya, Part I; Likkutei Amarim 32:2",
+  "url": "https://www.sefaria.org/Tanya,_Part_I;_Likkutei_Amarim_32.2",
+  "he": [
+   "כִּי מֵאַחַר שֶׁגּוּפוֹ נִמְאָס וּמְתוֹעָב אֶצְלוֹ, וְהַנֶּפֶשׁ וְהָרוּחַ מִי יוֹדֵעַ גְּדוּלָּתָן וּמַעֲלָתָן בְּשָׁרְשָׁן וּמְקוֹרָן בֵּאלֹקִים חַיִּים. בְּשֶׁגַּם שֶׁכּוּלָּן מַתְאִימוֹת, וְאָב אֶחָד לְכוּלָּנָה, וְלָכֵן נִקְרְאוּ כָּל יִשְׂרָאֵל ״אַחִים״ מַמָּשׁ, מִצַּד שׁוֹרֶשׁ נַפְשָׁם בַּה׳ אֶחָד רַק שֶׁהַגּוּפִים מְחוּלָּקִים. וְלָכֵן, הָעוֹשִׂים גּוּפָם עִיקָּר וְנַפְשָׁם טְפֵלָה – אִי אֶפְשָׁר לִהְיוֹת אַהֲבָה וְאַחֲוָה אֲמִיתִּית בֵּינֵיהֶם, אֶלָּא הַתְּלוּיָה בְדָבָר לְבַדָּהּ."
+  ],
+  "en": [
+   "For, whereas one despises and loathes one’s body, while as for the soul and spirit, who can know their greatness and excellence in their root and source in the living G–d? Being, moreover, all of a kind and all having one Father—therefore, all Israelites are called real brothers by virtue of the source of their souls in the One G–d; only the bodies are separated. Hence in the case of those who give major consideration to their bodies while regarding their souls as of secondary importance, there can be no true love and brotherhood among them, but only [a love] which is dependent on a [transitory] thing."
+  ],
+  "versions": {
+   "he": {
+    "title": "Kehot Publication Society",
+    "license": "CC-BY-NC",
+    "source": "http://kehot.com"
+   },
+   "en": {
+    "title": "Kehot Publication Society (English Translation)",
+    "license": "CC-BY-NC",
+    "source": "http://kehot.com"
+   }
+  }
+ },
+ "samuel2-7-23": {
+  "kind": {
+   "ru": "Пророки",
+   "en": "Prophets",
+   "de": "Propheten"
+  },
+  "title": {
+   "ru": "Шмуэль II 7:23",
+   "en": "II Samuel 7:23",
+   "de": "Schmuel II 7,23"
+  },
+  "ref": "II Samuel 7:23",
+  "url": "https://www.sefaria.org/II_Samuel_7.23",
+  "he": [
+   "ומי כעמך כישראל גוי אחד בארץ אשר הלכו אלקים לפדות לו לעם ולשום לו שם ולעשות לכם הגדולה ונראות לארצך מפני עמך אשר פדית לך ממצרים גוים ואלקיו"
+  ],
+  "en": [
+   "And who is like Thy people, like Israel, a nation one in the earth, whom G-d went to redeem unto Himself for a people, and to make Him a name, and to do for Thy land great things and tremendous, even for you, [in driving out] from before Thy people, whom Thou didst redeem to Thee out of Egypt, the nations and their gods?"
+  ],
+  "de": [
+   "Und wer ist wie dein Volk Israel, ein einziges Volk auf Erden, welches sich zum Volke zu erlesen G-tt gegangen, um sich einen Namen zu machen, und auch dies Große zu tun und furchtbare Taten deinem Lande wegen deines Volkes, das du dir aus Ägypten erlöst — wo gibt es solches unter] Heiden und ihren Göttern!"
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Text Only",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "de": {
+    "title": "Die Heilige Schrift, trans. Dr. Simon Bernfeld, Berlin, 1902 - German [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "deut-29-9": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Дварим 29:9–10",
+   "en": "Deuteronomy 29:9–10",
+   "de": "Dewarim 29,9–10"
+  },
+  "ref": "Deuteronomy 29:9-10",
+  "url": "https://www.sefaria.org/Deuteronomy_29.9-10",
+  "he": [
+   "אתם נצבים היום כלכם לפני ה׳ אלקיכם ראשיכם שבטיכם זקניכם ושטריכם כל איש ישראל",
+   "טפכם נשיכם וגרך אשר בקרב מחניך מחטב עציך עד שאב מימיך"
+  ],
+  "en": [
+   "Ye are standing this day all of you before the L-rd your G-d: your heads, your tribes, your elders, and your officers, even all the men of Israel,",
+   "your little ones, your wives, and thy stranger that is in the midst of thy camp, from the hewer of thy wood unto the drawer of thy water;"
+  ],
+  "ru": [
+   "Все вы стоите сегодня перед Г-сподом, Б-гом вашим — главы колен, старейшины и надзиратели, все мужи израильские;",
+   "ваши дети и жены и пришелец, что с тобой в стане — от дровосека до водоноса,"
+  ],
+  "de": [
+   "Ihr stehet da heute alle vor <i>G-tt</i>, eurem G-tte, eure Häupter, eure Stämme, eure Ältesten und eure Amtleute, alle Jisraels Männer,",
+   "eure Kinder, eure Frauen, und wer dir aus der Fremde in die Mitte deiner Lager eingetreten, von deinem Holzhauer bis zu deinem Wasserschöpfer:"
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Text Only",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "unknown",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "gen-49-10": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Берешит 49:10",
+   "en": "Genesis 49:10",
+   "de": "Bereschit 49,10"
+  },
+  "ref": "Genesis 49:10",
+  "url": "https://www.sefaria.org/Genesis_49.10",
+  "he": [
+   "לא יסור שבט מיהודה ומחקק מבין רגליו עד כי יבא שילה [שילו] ולו יקהת עמים"
+  ],
+  "en": [
+   "The sceptre shall not depart from Judah, Nor the ruler’s staff from between his feet, As long as men come to Shiloh; And unto him shall the obedience of the peoples be."
+  ],
+  "ru": [
+   "Не лишится жезла Йеуда и посоха у ног,пока не соберет дары и не почтят его народы."
+  ],
+  "de": [
+   "Nicht wird weichen Herrscherstab von Jehuda und Gesetzesschreibgriffel zwischen seinen Füßen hinweg, bis daß sein scheinbar letzter, schwacher Sprößling starken, altersschwach die Völker zufallen."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Text Only",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "ezekiel-24-2": {
+  "kind": {
+   "ru": "Пророки",
+   "en": "Prophets",
+   "de": "Propheten"
+  },
+  "title": {
+   "ru": "Йехезкель 24:2",
+   "en": "Ezekiel 24:2",
+   "de": "Jecheskel 24,2"
+  },
+  "ref": "Ezekiel 24:2",
+  "url": "https://www.sefaria.org/Ezekiel_24.2",
+  "he": [
+   "בן אדם כתוב [כתב ] לך את שם היום את עצם היום הזה סמך מלך בבל אל ירושלם בעצם היום הזה"
+  ],
+  "en": [
+   "’Son of man, write thee the name of the day, even of this selfsame day; this selfsame day the king of Babylon hath invested Jerusalem."
+  ],
+  "de": [
+   "Menschheitsohn, schreib dir nieder den Namen des Tages, das Wesen dieses Tages; mit Macht ist der König von Babel wider Jeruschalaim an eben diesem Tag herangerückt."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Text Only",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "de": {
+    "title": "Das Buch Jecheskel, übersetzt und erläutert von Dr. Joseph Breuer, Frankfurt a.M, 1921 [de]",
+    "license": "Public Domain",
+    "source": "http://talmud.de"
+   }
+  }
+ },
+ "kings2-25-1": {
+  "kind": {
+   "ru": "Пророки",
+   "en": "Prophets",
+   "de": "Propheten"
+  },
+  "title": {
+   "ru": "Млахим II 25:1",
+   "en": "II Kings 25:1",
+   "de": "Melachim II 25,1"
+  },
+  "ref": "II Kings 25:1",
+  "url": "https://www.sefaria.org/II_Kings_25.1",
+  "he": [
+   "ויהי בשנת התשיעית למלכו בחדש העשירי בעשור לחדש בא נבכדנאצר מלך בבל הוא וכל חילו על ירושלם ויחן עליה ויבנו עליה דיק סביב"
+  ],
+  "en": [
+   "And it came to pass in the ninth year of his reign, in the tenth month, in the tenth day of the month, that Nebuchadnezzar king of Babylon came, he and all his army, against Jerusalem, and encamped against it; and they built forts against it round about."
+  ],
+  "de": [
+   "Im neunten Jahre seiner Regierung, am Zehnten des zehnten Monats, kam Nebukadnezar, König von Babel, mit seinem ganzen Heere vor Jerusalem und belagerte es; sie bauten Wälle ringsum."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Text Only",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "de": {
+    "title": "Die Heilige Schrift, trans. Dr. Simon Bernfeld, Berlin, 1902 - German [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "ps-122-3": {
+  "kind": {
+   "ru": "Писания",
+   "en": "Writings",
+   "de": "Schriften"
+  },
+  "title": {
+   "ru": "Теґилим 122:3",
+   "en": "Psalms 122:3",
+   "de": "Tehillim 122,3"
+  },
+  "ref": "Psalms 122:3",
+  "url": "https://www.sefaria.org/Psalms_122.3",
+  "he": [
+   "ירושלם הבנויה כעיר שחברה לה יחדו"
+  ],
+  "en": [
+   "Jerusalem, that art builded as a city that is compact together;"
+  ],
+  "de": [
+   "Jerusalem, du [wieder] aufgebaute Stadt, eine Stadt, die wieder zusammengefügt wurde!"
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Text Only",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "de": {
+    "title": "Die Heilige Schrift, trans. Dr. Simon Bernfeld, Berlin, 1902 - German [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/  "
+   }
+  }
+ },
+ "hosea-4-17": {
+  "kind": {
+   "ru": "Пророки",
+   "en": "Prophets",
+   "de": "Propheten"
+  },
+  "title": {
+   "ru": "Ґошеа 4:17",
+   "en": "Hosea 4:17",
+   "de": "Hoschea 4,17"
+  },
+  "ref": "Hosea 4:17",
+  "url": "https://www.sefaria.org/Hosea_4.17",
+  "he": [
+   "חבור עצבים אפרים הנח לו"
+  ],
+  "en": [
+   "Ephraim is joined to idols; Let him alone."
+  ],
+  "de": [
+   "Gebunden an die Götzenbilder ist Efrajim, sei es sich selber überlassen!"
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Text Only",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "de": {
+    "title": "Die vier und zwanzig Bücher der Heiligen Schrift. Unter der Redaction von Dr. Zunz übersetzt von H. Arnheim, Dr. Julius Fürst, Dr. M. Sachs. Berlin 1838 [de]",
+    "license": "Public Domain",
+    "source": "https://www.opendata.uni-halle.de/handle/1981185920/89948?locale=de"
+   }
+  }
+ },
+ "lev-19-17": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Ваикра 19:17–18",
+   "en": "Leviticus 19:17–18",
+   "de": "Wajikra 19,17–18"
+  },
+  "ref": "Leviticus 19:17-18",
+  "url": "https://www.sefaria.org/Leviticus_19.17-18",
+  "he": [
+   "לא תשנא את אחיך בלבבך הוכח תוכיח את עמיתך ולא תשא עליו חטא",
+   "לא תקם ולא תטר את בני עמך ואהבת לרעך כמוך אני ה׳"
+  ],
+  "en": [
+   "Thou shalt not hate thy brother in thy heart; thou shalt surely rebuke thy neighbour, and not bear sin because of him.",
+   "Thou shalt not take vengeance, nor bear any grudge against the children of thy people, but thou shalt love thy neighbour as thyself: I am the L-rd."
+  ],
+  "ru": [
+   "Не держи тайной злобы на своего брата, но упрекай людей (за их проступки), и не понесешь наказания за их грехи.",
+   "Не мсти своим соплеменникам и не держи на них зла, но люби другого, как себя – я Г-сподь."
+  ],
+  "de": [
+   "Hasse deinen Bruder nicht in deinem Herzen. Zur Rede, wiederholt zur Rede stelle deinen Nächsten, lade aber darob nicht Sünde auf dich.",
+   "Räche dich nicht und grolle nicht den Söhnen deines Volkes und liebe deines Nächsten Wohl wie deines, Ich <i>G-tt</i>."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Text Only",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "unknown",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "avot-1-12": {
+  "kind": {
+   "ru": "Мишна",
+   "en": "Mishnah",
+   "de": "Mischna"
+  },
+  "title": {
+   "ru": "Пиркей авот 1:12",
+   "en": "Pirkei Avot 1:12",
+   "de": "Pirke Awot 1,12"
+  },
+  "ref": "Pirkei Avot 1:12",
+  "url": "https://www.sefaria.org/Pirkei_Avot_1.12",
+  "he": [
+   "הִלֵּל וְשַׁמַּאי קִבְּלוּ מֵהֶם. הִלֵּל אוֹמֵר, הֱוֵי מִתַּלְמִידָיו שֶׁל אַהֲרֹן, אוֹהֵב שָׁלוֹם וְרוֹדֵף שָׁלוֹם, אוֹהֵב אֶת הַבְּרִיּוֹת וּמְקָרְבָן לַתּוֹרָה:"
+  ],
+  "en": [
+   "Hillel and Shammai received it from them. Hillel says: Be of the disciples of Aaron, loving peace and pursuing peace, loving men and drawing them close to Torah. [They explained in Avoth d' R. Nathan how Aaron loved peace. When he saw two men quarreling, he would go to each one without the knowledge of the other and say to him: \"Look at your friend. See how he regrets what he has done and how he smites himself for having sinned against you. He asked me to come to you and beg you to forgive him.\" Afterwards, when they met, they would kiss each other. And how would he draw men close to Torah? When he knew a man to have transgressed, he would befriend him and look kindly upon him — whereupon the other would think, in shame: \"If that tzaddik knew of my evil deeds, how he would distance himself from me!\" As a result, he would repent. This is the testimony of the prophet (Malachi 2:6): \"In peace and justness did he (Aaron) walk with Me, and many did he turn from sin.\"]"
+  ],
+  "de": [
+   "Hillel und Schammai empfingen von ihnen. Hillel spricht: Sei von den Jüngern Aharons, den Frieden liebend und nach Frieden strebend, die Menschen liebend und sie hinführend zur Tora."
+  ],
+  "versions": {
+   "he": {
+    "title": "Torat Emet 357",
+    "license": "CC-BY-NC",
+    "source": "http://www.toratemetfreeware.com/index.html?downloads"
+   },
+   "en": {
+    "title": "The Mishna with Obadiah Bartenura by Rabbi Shraga Silverstein",
+    "license": "CC-BY",
+    "source": "http://www.sefaria.org/shraga-silverstein"
+   },
+   "de": {
+    "title": "Mischnajot mit deutscher Übersetzung und Erklärung. Berlin 1887-1933 [de]",
+    "license": "unknown",
+    "source": "https://www.talmud.de/tlmd/die-deutsche-mischna-uebersetzung"
+   }
+  }
+ },
+ "ezekiel-37-16": {
+  "kind": {
+   "ru": "Пророки",
+   "en": "Prophets",
+   "de": "Propheten"
+  },
+  "title": {
+   "ru": "Йехезкель 37:16–22",
+   "en": "Ezekiel 37:16–22",
+   "de": "Jecheskel 37,16–22"
+  },
+  "ref": "Ezekiel 37:16-22",
+  "url": "https://www.sefaria.org/Ezekiel_37.16-22",
+  "he": [
+   "ואתה בן אדם קח לך עץ אחד וכתב עליו ליהודה ולבני ישראל חברו [חבריו] ולקח עץ אחד וכתוב עליו ליוסף עץ אפרים וכל בית ישראל חברו [חבריו]",
+   "וקרב אתם אחד אל אחד לך לעץ אחד והיו לאחדים בידך",
+   "וכאשר יאמרו אליך בני עמך לאמר הלוא תגיד לנו מה אלה לך",
+   "דבר אלהם כה אמר אדני ה׳ הנה אני לקח את עץ יוסף אשר ביד אפרים ושבטי ישראל חברו [חבריו] ונתתי אותם עליו את עץ יהודה ועשיתם לעץ אחד והיו אחד בידי",
+   "והיו העצים א‍שר תכתב עליהם בידך לעיניהם",
+   "ודבר אליהם כה אמר אדני ה׳ הנה אני לקח את בני ישראל מבין הגוים אשר הלכו שם וקבצתי אתם מסביב והבאתי אותם אל אדמתם",
+   "ועשיתי אתם לגוי אחד בארץ בהרי ישראל ומלך אחד יהיה לכלם למלך ולא יהיה [יהיו ] עוד לשני גוים ולא יחצו עוד לשתי ממלכות עוד"
+  ],
+  "en": [
+   "’And thou, son of man, take thee one stick, and write upon it: For Judah, and for the children of Israel his companions; then take another stick, and write upon it: For Joseph, the stick of Ephraim, and of all the house of Israel his companions;",
+   "and join them for thee one to another into one stick, that they may become one in thy hand.",
+   "And when the children of thy people shall speak unto thee, saying: Wilt thou not tell us what thou meanest by these?",
+   "say into them: Thus saith the L-rd G-D: Behold, I will take the stick of Joseph, which is in the hand of Ephraim, and the tribes of Israel his companions; and I will put them unto him together with the stick of Judah, and make them one stick, and they shall be one in My hand.",
+   "And the sticks whereon thou writest shall be in thy hand before their eyes.",
+   "And say unto them: Thus saith the L-rd G-D: Behold, I will take the children of Israel from among the nations, whither they are gone, and will gather them on every side, and bring them into their own land;",
+   "and I will make them one nation in the land, upon the mountains of Israel, and one king shall be king to them all; and they shall be no more two nations, neither shall they be divided into two kingdoms any more at all;"
+  ],
+  "de": [
+   "Und du, Menschheitsohn, nimm dir ein Scheit und schreibe darauf: „Für Juda und die Söhne Israels, seine Genossen“ — und nimm ein Scheit und schreib darauf: „Für Josef, den Stamm Efraim und das ganze Haus Israels, seine Genossen\".",
+   "Und nähere sie eines dem anderen, dass sie dir ein Stamm werden und einheitlich in deiner Hand seien.",
+   "Und wenn die Söhne deines Volkes zu dir sprechen: willst du uns denn nicht vergegenwärtigen, was diese dir sollen?",
+   "So sprich zu ihnen: so hat mein Herr, G-tt, der seine Liebe in Rechtswaltung offenbart, gesprochen: Siehe, ich, nehme das Scheit Josefs, das sich in der Hand Efraims befindet, und seine Genossen, die Stämme Israels,und gebe sie in Verbindung mit ihm zum Scheite Judas, und ich mache sie zu einem Stamm, und sie werden eins in meiner Hand.",
+   "Die Scheite aber, auf die du schreibst, seien in deiner Hand vor ihren Augen.",
+   "Und sprich zu ihnen: so hat mein Herr, G-tt, der seine Liebe in Rechtswaltung offenbart, gesprochen: siehe, ich nehme die Söhne Israels aus der Mitte der Völker, wohin sie gewandert, und sammele sie von allen Seiten und bringe sie heim zu ihrem Boden;",
+   "und mache sie zu einem Volke auf Erden, auf Israels Bergen, und ein König wird ihrer aller König sein, und sie werden nicht mehr zu zwei Völkern werden und nicht wieder in zwei Reiche sich teilen."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Text Only",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "de": {
+    "title": "Das Buch Jecheskel, übersetzt und erläutert von Dr. Joseph Breuer, Frankfurt a.M, 1921 [de]",
+    "license": "Public Domain",
+    "source": "http://talmud.de"
+   }
+  }
+ },
  "torah-26-20-22": {
   "kind": {
    "ru": "Тора",
