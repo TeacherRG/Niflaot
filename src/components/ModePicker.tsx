@@ -4,6 +4,7 @@ import { useI18n } from '../i18n';
 import { NIFLAOT_LOGO } from '../core/partners';
 import { HEBREW_LEVELS, savedHebrewLevel, setHebrewLevel, type HebrewLevel } from '../core/hebrewLevel';
 import { setMode, useSavedMode, type Mode } from '../core/mode';
+import { hebrewOnlyOk } from '../core/hebrewOnly';
 import { shownCourses, PACES, PLAN_YEARS, defaultCourses, savedCourses, setCourses, type Course, type Pace, type PlanYears } from '../core/courses';
 import { Colophon } from './Colophon';
 import { TopBar } from './TopBar';
@@ -57,7 +58,8 @@ export function ModePicker() {
   const start = () => {
     if (!mode) return;
     if (level) setHebrewLevel(level);
-    setCourses({ c: courses, pace, years });
+    // Tanya and «Мишне Тора» — Hebrew only: not kept for one who doesn't know the letters (src/core/hebrewOnly.ts)
+    setCourses({ c: hebrewOnlyOk(level ?? undefined) ? courses : courses.filter((c) => c !== 'tanya' && c !== 'rambam'), pace, years });
     try {
       localStorage.setItem('niflaot:help-seen', '1');
     } catch {}
@@ -117,7 +119,7 @@ export function ModePicker() {
         </h2>
         <p className="mode-sub">{t('courses.qSub')}</p>
         <div className="mode-courses" aria-labelledby="mode-q3">
-          {shownCourses().map((c) => (
+          {shownCourses(level ?? undefined).map((c) => (
             <label key={c} className={`mode-course${courses.includes(c) ? ' on' : ''}`}>
               <span className="mode-course-label">
                 <b>{t(`courses.${c}`)}</b>

@@ -1,4 +1,5 @@
 import { useGame } from '../core/coins';
+import { useHebrewOnlyOk } from '../core/hebrewOnly';
 import { Fragment, Suspense, lazy, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { READING_TEXTS } from '../core/readingTexts';
 import { Html, useI18n } from '../i18n';
@@ -132,6 +133,8 @@ export function Panels() {
   const installable = useSyncExternalStore(subscribeInstall, canInstall, () => false);
   const mode = useMode();
   const kids = mode === 'kids';
+  // Hebrew-only sections — not for one who doesn't know the letters yet (src/core/hebrewOnly.ts)
+  const heOk = useHebrewOnlyOk();
   const admin = isAdmin();
   const game = useGame();
   const { pace, years, startDate } = useCourses(mode);
@@ -288,9 +291,9 @@ export function Panels() {
                   <div className="menu-sub">{sichot}</div>
                 </details>
               )}
-              {!kids && link('#/sicha', num('ש', true), t('sicha.menu'), currentSicha(localToday()).title.ru)}
+              {!kids && heOk && link('#/sicha', num('ש', true), t('sicha.menu'), currentSicha(localToday()).title.ru)}
               {link('#/hemshech', <Icon name="book" />, t('menu.hemshech'), today && 'title' in today.hs ? today.hs.title : t('hs.short'), !!today && 'title' in today.hs && today.hs.done)}
-              {link('#/tanya', num('ת', true), t('tanya.menu'), t('tanya.menuSub'))}
+              {heOk && link('#/tanya', num('ת', true), t('tanya.menu'), t('tanya.menuSub'))}
             </>
           ))}
           {group(<Icon name="book" />, t('menu.tanakh'), t('menu.tanakhSub'), inTorah || starts('#/neviim', '#/ketuvim', '#/atlas', '#/search', '#/reading/chumash'), (
@@ -307,7 +310,7 @@ export function Panels() {
                   <div className="menu-sub">{torah}</div>
                 </details>
               )}
-              {link('#/reading/chumash', num('ח', true), t('chm.menu'), t('chm.menuSub'))}
+              {heOk && link('#/reading/chumash', num('ח', true), t('chm.menu'), t('chm.menuSub'))}
               {link(tk('neviim'), num('נ', true), t('menu.neviim'), today?.neviim.range ?? t('tanakh.daySub'), today?.neviim.done)}
               {link(tk('ketuvim'), num('כ', true), t('menu.ketuvim'), today?.ketuvim.range ?? t('tanakh.daySub'), today?.ketuvim.done)}
               {link('#/search', <Icon name="search" />, t('search.menu'), t('search.menuSub'))}
@@ -318,7 +321,7 @@ export function Panels() {
           ))}
           {group(<Icon name="book" />, t('menu.halacha'), t('menu.halachaSub'), starts('#/rambam', '#/halacha-words', '#/dictionary', '#/mezuzah'), (
             <>
-              {link('#/rambam', num('ר', true), t('rm.menu'), rambamToday(locale))}
+              {heOk && link('#/rambam', num('ר', true), t('rm.menu'), rambamToday(locale))}
               {link('#/mezuzah', num('ש', true), t('mz.title'), t('mz.menuSub'))}
               {link('#/halacha-words', <Icon name="cards" />, t('hw.title'), t('hw.menuSub'))}
               {link('#/dictionary', <Icon name="book" />, t('dict.title'), t('dict.menuSub'))}
