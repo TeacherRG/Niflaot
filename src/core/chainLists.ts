@@ -428,9 +428,9 @@ export const CHAIN_LISTS: ChainList[] = [
     id: 'library',
     g: 'books',
     title: {
-      ru: 'Еврейская библиотека: 40 книг',
-      en: 'The Jewish library: 40 books',
-      de: 'Die jüdische Bibliothek: 40 Bücher',
+      ru: 'Еврейская библиотека: 50 книг',
+      en: 'The Jewish library: 50 books',
+      de: 'Die jüdische Bibliothek: 50 Bücher',
     },
     he: 'הַסִּפְרִיָּה הַיְּהוּדִית',
     note: {
@@ -447,14 +447,19 @@ export const CHAIN_LISTS: ChainList[] = [
           ['כְּתוּבִים', 'Ктувим — царь Давид, Шломо и мудрецы', 'Ketuvim — King David, Shlomo and the sages', 'Ketuwim — König David, Schlomo und die Weisen'],
           ['מִשְׁנָה', 'Мишна — рабби Йеґуда ґа-Наси', 'The Mishnah — Rabbi Yehudah HaNasi', 'Die Mischna — Rabbi Jehuda Hanassi'],
           ['מְכִילְתָּא', 'Мехильта — школа рабби Ишмаэля', 'Mechilta — the school of Rabbi Yishmael', 'Mechilta — die Schule Rabbi Jischmaels'],
+          ['תּוֹסֶפְתָּא', 'Тосефта — рабби Хия', 'Tosefta — Rabbi Chiya', 'Tosefta — Rabbi Chija'],
+          ['סִפְרָא', 'Сифра — школа рабби Акивы', 'Sifra — the school of Rabbi Akiva', 'Sifra — die Schule Rabbi Akiwas'],
+          ['סִפְרֵי', 'Сифрей — школы рабби Ишмаэля и рабби Акивы', 'Sifrei — the schools of Rabbi Yishmael and Rabbi Akiva', 'Sifrei — die Schulen Rabbi Jischmaels und Rabbi Akiwas'],
           ['תַּלְמוּד בַּבְלִי', 'Талмуд Вавилонский — Рав Аши и Равина', 'The Babylonian Talmud — Rav Ashi and Ravina', 'Der Babylonische Talmud — Raw Aschi und Rawina'],
           ['תַּלְמוּד יְרוּשַׁלְמִי', 'Талмуд Иерусалимский — мудрецы Земли Израиля', 'The Jerusalem Talmud — the sages of the Land of Israel', 'Der Jerusalemer Talmud — die Weisen des Landes Israel'],
           ['מִדְרָשׁ רַבָּה', 'Мидраш Раба — мудрецы разных поколений', 'Midrash Rabbah — sages of many generations', 'Midrasch Rabba — Weise vieler Generationen'],
+          ['מִדְרָשׁ תַּנְחוּמָא', 'Мидраш Танхума — мудрецы школы рабби Танхумы', 'Midrash Tanchuma — the sages of Rabbi Tanchuma’s school', 'Midrasch Tanchuma — die Weisen der Schule Rabbi Tanchumas'],
         ],
       },
       {
         t: { ru: 'Ришоним', en: 'Rishonim', de: 'Rischonim' },
         items: [
+          ['סֵפֶר הַהֲלָכוֹת', 'Сефер ґа-ґалахот — Риф', 'Sefer HaHalachot — the Rif', 'Sefer Hahalachot — der Rif'],
           ['פֵּרוּשׁ רַשִׁ״י עַל הַתּוֹרָה', 'Комментарий на Тору — Раши', 'Commentary on the Torah — Rashi', 'Kommentar zur Tora — Raschi'],
           ['תּוֹסָפוֹת', 'Тосафот — Баалей ґа-тосафот', 'Tosafot — the Baalei HaTosafot', 'Tossafot — die Baalej Hatossafot'],
           ['סֵפֶר הַכּוּזָרִי', 'Кузари — рабби Йеґуда ґа-Леви', 'The Kuzari — Rabbi Yehudah HaLevi', 'Der Kusari — Rabbi Jehuda Halevi'],
@@ -463,6 +468,8 @@ export const CHAIN_LISTS: ChainList[] = [
           ['אוֹר זָרוּעַ', 'Ор заруа — рабби Ицхак из Вены', 'Ohr Zarua — Rabbi Yitzchak of Vienna', 'Or Sarua — Rabbi Jizchak aus Wien'],
           ['פֵּרוּשׁ הָרַמְבַּ״ן עַל הַתּוֹרָה', 'Комментарий на Тору — Рамбан', 'Commentary on the Torah — Ramban', 'Kommentar zur Tora — Ramban'],
           ['סֵפֶר הַחִינּוּךְ', 'Сефер ґа-хинух — левит из Барселоны', 'Sefer HaChinuch — a Levite of Barcelona', 'Sefer Hachinuch — ein Levit aus Barcelona'],
+          ['פְּסָקֵי הָרֹא״שׁ', 'Пискей ґа-Рош — Рош', 'Piskei HaRosh — the Rosh', 'Piskej Harosch — der Rosch'],
+          ['אַרְבָּעָה טוּרִים', 'Арбаа турим — рабби Яаков бен Ашер', 'Arba’ah Turim — Rabbi Yaakov ben Asher', 'Arba’a Turim — Rabbi Jaakow ben Ascher'],
         ],
       },
       {
@@ -470,6 +477,9 @@ export const CHAIN_LISTS: ChainList[] = [
         items: [
           ['שֻׁלְחָן עָרוּךְ', 'Шульхан арух — рабби Йосеф Каро', 'Shulchan Aruch — Rabbi Yosef Karo', 'Schulchan Aruch — Rabbi Josef Karo'],
           ['הַמַּפָּה', 'ґа-Мапа — Рамо', 'The Mapah — the Rema', 'Die Mapa — der Rema'],
+          ['טוּרֵי זָהָב', 'Турей заґав (Таз) — Таз', 'Turei Zahav (the Taz) — the Taz', 'Turej Sahaw (der Tas) — der Tas'],
+          ['שִׁפְתֵי כֹּהֵן', 'Сифтей коэн (Шах) — Шах', 'Siftei Kohen (the Shach) — the Shach', 'Siftej Kohen (der Schach) — der Schach'],
+          ['מָגֵן אַבְרָהָם', 'Маген Авраґам — рабби Авраґам Гомбинер', 'Magen Avraham — Rabbi Avraham Gombiner', 'Magen Awraham — Rabbi Awraham Gombiner'],
           ['שֻׁלְחַן עָרוּךְ הָרַב', 'Шульхан арух ґа-Рав — Алтер Ребе', 'Shulchan Aruch HaRav — the Alter Rebbe', 'Schulchan Aruch Harav — der Alter Rebbe'],
           ['חַיֵּי אָדָם', 'Хаей адам — рабби Авраґам Данциг', 'Chayei Adam — Rabbi Avraham Danzig', 'Chajej Adam — Rabbi Awraham Danzig'],
           ['בֶּן אִישׁ חַי', 'Бен иш хай — рабби Йосеф-Хаим из Багдада', 'Ben Ish Chai — Rabbi Yosef Chaim of Baghdad', 'Ben Isch Chai — Rabbi Josef Chajim aus Bagdad'],
