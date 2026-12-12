@@ -340,11 +340,11 @@ const ROWS: Row[] = [
     t: { ru: 'Шаарей тшува', en: "Sha'arei Teshuvah", de: 'Schaarej Teschuwa' },
     mean: { ru: '«Врата тшувы»', en: '"Gates of Teshuvah"', de: '„Tore der Teschuwa"' },
     ak: 'mitteler',
-    d: ['range', 1816, 1818],
+    d: ['range', 1817, 1819],
     dn: {
-      ru: '≈ 1816–1818; части выходили в 1810-х годах',
-      en: '≈ 1816–1818; parts appeared in the 1810s',
-      de: '≈ 1816–1818; Teile erschienen in den 1810er-Jahren',
+      ru: '≈ 1817–1819; две части вышли при жизни автора',
+      en: '≈ 1817–1819; two parts appeared in the author\'s lifetime',
+      de: '≈ 1817–1819; zwei Teile erschienen zu Lebzeiten des Autors',
     },
     pl: RU,
     s: {
@@ -366,8 +366,8 @@ const ROWS: Row[] = [
     t: { ru: 'Дерех хаим', en: 'Derech Chaim', de: 'Derech Chajim' },
     mean: { ru: '«Путь жизни»', en: '"The Way of Life"', de: '„Der Weg des Lebens"' },
     ak: 'mitteler',
-    d: ['range', 1818, 1819],
-    dn: { ru: '≈ 1818–1819', en: '≈ 1818–1819', de: '≈ 1818–1819' },
+    d: ['exact', 1819, 1819],
+    dn: { ru: 'Первое издание — 1819 год', en: 'First printed in 1819', de: 'Erstmals gedruckt 1819' },
     pl: RU,
     s: {
       ru: 'О тшуве и молитве: как исправлять характер и сосредоточиться в служении',
@@ -411,8 +411,8 @@ const ROWS: Row[] = [
     t: { ru: 'Имрей бина', en: 'Imrei Binah', de: 'Imrej Bina' },
     mean: { ru: '«Слова понимания»', en: '"Words of Understanding"', de: '„Worte des Verstehens"' },
     ak: 'mitteler',
-    d: ['range', 1820, 1821],
-    dn: { ru: '1820–1821', en: '1820–1821', de: '1820–1821' },
+    d: ['exact', 1821, 1821],
+    dn: { ru: 'Первое издание — 1821 год', en: 'First printed in 1821', de: 'Erstmals gedruckt 1821' },
     pl: RU,
     s: {
       ru: 'О «Шма», тфилин и цицит: единство Всевышнего — от понимания умом к чувству',
@@ -434,8 +434,8 @@ const ROWS: Row[] = [
     t: { ru: 'Атерет рош', en: 'Ateret Rosh', de: 'Ateret Rosch' },
     mean: { ru: '«Венец головы»', en: '"Crown of the Head"', de: '„Krone des Hauptes"' },
     ak: 'mitteler',
-    d: ['range', 1820, 1821],
-    dn: { ru: '≈ 1820–1821', en: '≈ 1820–1821', de: '≈ 1820–1821' },
+    d: ['exact', 1821, 1821],
+    dn: { ru: 'Первое издание — 1821 год', en: 'First printed in 1821', de: 'Erstmals gedruckt 1821' },
     pl: RU,
     s: {
       ru: 'Маамарим о Рош ґа-Шана, Йом Кипуре и Десяти днях раскаяния: царство Всевышнего, тшува, обновление',
@@ -457,8 +457,8 @@ const ROWS: Row[] = [
     t: { ru: 'Шаарей ора', en: "Sha'arei Orah", de: 'Schaarej Ora' },
     mean: { ru: '«Врата света»', en: '"Gates of Light"', de: '„Tore des Lichts"' },
     ak: 'mitteler',
-    d: ['range', 1821, 1822],
-    dn: { ru: '≈ 1821–1822', en: '≈ 1821–1822', de: '≈ 1821–1822' },
+    d: ['exact', 1822, 1822],
+    dn: { ru: 'Первое издание — 1822 год', en: 'First printed in 1822', de: 'Erstmals gedruckt 1822' },
     pl: RU,
     s: {
       ru: 'Хасидские объяснения Хануки и Пурима: свет, чудо, скрытое управление Всевышнего',
@@ -479,11 +479,11 @@ const ROWS: Row[] = [
     t: { ru: 'Торат хаим', en: 'Torat Chaim', de: 'Torat Chajim' },
     mean: { ru: '«Тора жизни»', en: '"Torah of Life"', de: '„Tora des Lebens"' },
     ak: 'mitteler',
-    d: ['range', 1820, 1827],
+    d: ['range', 1826, 1827],
     dn: {
-      ru: '1820-е годы; первый том — при жизни автора, остальные — позднее',
-      en: 'The 1820s; the first volume during the author\'s life, the rest later',
-      de: 'Die 1820er-Jahre; der erste Band zu Lebzeiten des Autors, die übrigen später',
+      ru: 'Первый том — 1826 год, при жизни автора; остальные — позднее',
+      en: 'The first volume — 1826, in the author\'s lifetime; the rest later',
+      de: 'Der erste Band — 1826, zu Lebzeiten des Autors; die übrigen später',
     },
     pl: RU,
     s: {
@@ -536,9 +536,9 @@ const ROWS: Row[] = [
     ak: 'tzemach',
     d: ['range', 1801, 1866],
     dn: {
-      ru: 'Первая половина XIX века; первое издание — 1910 год, посмертно',
-      en: 'First half of the 19th century; first printed in 1910, after the author\'s passing',
-      de: 'Erste Hälfte des 19. Jahrhunderts; erstmals gedruckt 1910, nach dem Tod des Autors',
+      ru: 'Первая половина XIX века; первое издание — Полтава, 1911 год, посмертно',
+      en: 'First half of the 19th century; first printed in Poltava in 1911, after the author\'s passing',
+      de: 'Erste Hälfte des 19. Jahrhunderts; erstmals gedruckt 1911 in Poltawa, nach dem Tod des Autors',
     },
     pl: RU,
     s: {

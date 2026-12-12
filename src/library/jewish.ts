@@ -1552,9 +1552,9 @@ export const JEWISH: Library = {
       at: 'anon',
       d: { k: 'range', from: 1400, to: 1500 },
       dn: {
-        ru: 'XV век; напечатана в Праге в 1542 году (на идише), на иврите — в 1581',
-        en: 'The 15th century; printed in Prague in 1542 (in Yiddish), in Hebrew — in 1581',
-        de: 'Das 15. Jahrhundert; 1542 in Prag gedruckt (auf Jiddisch), auf Hebräisch — 1581',
+        ru: 'XV век; на идише напечатана в Изни в 1542 году, на иврите — в Праге в 1581',
+        en: 'The 15th century; printed in Yiddish in Isny in 1542, in Hebrew in Prague in 1581',
+        de: 'Das 15. Jahrhundert; auf Jiddisch 1542 in Isny gedruckt, auf Hebräisch 1581 in Prag',
       },
       pl: { ru: 'вероятно, Германия', en: 'probably Germany', de: 'wahrscheinlich Deutschland' },
       era: 'rishonim',
