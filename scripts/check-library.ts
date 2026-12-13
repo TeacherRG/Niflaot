@@ -31,6 +31,24 @@ import {
   shelfOpen,
   whenLabel,
   centuryOf,
+  INTRO_SIZE,
+  askShelfOrder,
+  blitzBooks,
+  blitzQuestion,
+  bookLearned,
+  bookOfDay,
+  examFollowUp,
+  finishLesson,
+  finishPlacement,
+  introParts,
+  lessonDone,
+  levelOf,
+  makePlacement,
+  nOpts,
+  nextLevel,
+  placed,
+  seedReviews,
+  typedRight,
   type Ctx,
   type Lang,
   type Library,
@@ -113,7 +131,7 @@ function checkQ(c: Ctx, q: Question, where: string) {
       if (!q.opts.includes(q.b)) fail(`${where}: the answer is not among the options`);
       const labels = q.opts.map(label);
       if (new Set(labels).size !== labels.length) fail(`${where}: ${q.t} — same options ${labels.join(' | ')}`);
-      if (q.opts.length !== (c.kids ? 3 : 4) && q.t !== 'when' && q.t !== 'byYear') fail(`${where}: ${q.t} — ${q.opts.length} options`);
+      if (q.opts.length !== nOpts(c) && q.t !== 'when' && q.t !== 'byYear') fail(`${where}: ${q.t} — ${q.opts.length} options, not ${nOpts(c)}`);
       if (q.opts.length < 2) fail(`${where}: ${q.t} — one option`);
       if ((q.t === 'when' || q.t === 'byYear') && book(lib, q.b).d.k === 'disputed') fail(`${where}: «when» about a disputed date`);
       if (q.t === 'when' || q.t === 'byYear')
@@ -129,8 +147,12 @@ function checkQ(c: Ctx, q: Question, where: string) {
       if (answerOf(q, lib) !== byTime(lib, q.pair)[0]) fail(`${where}: earlier — wrong answer`);
       return;
     }
+    case 'type':
+      if (namesAuthor(book(lib, q.b))) fail(`${where}: type — the title names the author`);
+      if (!typedRight(book(lib, q.b).a[c.lang], book(lib, q.b))) fail(`${where}: type — its own author is not accepted`);
+      return;
     case 'order':
-      if (q.ids.length < 4) fail(`${where}: order — ${q.ids.length}`);
+      if (q.ids.length < 3) fail(`${where}: order — ${q.ids.length}`);
       for (const a of q.ids) for (const b of q.ids) if (a !== b && !comparable(book(lib, a), book(lib, b))) fail(`${where}: order — ${a} / ${b} overlap`);
       return;
     case 'pairs': {
@@ -151,62 +173,139 @@ function checkQ(c: Ctx, q: Question, where: string) {
 
 let asked = 0;
 for (const kids of [false, true])
-  for (const lang of LANGS) {
-    const c: Ctx = { lib, kids, lang };
-    for (let s = 0; s < lib.shelves.length; s++) {
-      for (let attempt = 0; attempt < 12; attempt++) {
-        lessonsOf(kids).forEach((k, idx) => {
-          const qs = makeLesson(c, s, k, attempt);
-          if (qs.length < 4) fail(`${lang}${kids ? '/kids' : ''} shelf ${s} ${k}: ${qs.length} steps`);
-          qs.forEach((q, n) => checkQ(c, q, `${lang}${kids ? '/kids' : ''} shelf ${s} lesson ${idx} #${n}`));
-          asked += qs.length;
-        });
-        const exam = makeExam(c, s, attempt);
-        if (exam.length < (kids ? 8 : 10)) fail(`${lang}${kids ? '/kids' : ''} shelf ${s} exam: ${exam.length} questions`);
-        exam.forEach((q, n) => checkQ(c, q, `${lang}${kids ? '/kids' : ''} shelf ${s} exam #${n}`));
-        // every book of the shelf is asked about in the exam
-        const covered = new Set(exam.flatMap((q) => factsOf(q).map(([b]) => b)));
-        for (const b of shelfBooks(lib, s, kids)) if (!covered.has(b.id)) fail(`${lang}${kids ? '/kids' : ''} shelf ${s} exam: nothing on ${b.id}`);
-        asked += exam.length;
+  for (const lang of LANGS)
+    for (const level of [1, 2, 3] as const) {
+      const c: Ctx = { lib, kids, lang, level };
+      const tag = `${lang}${kids ? '/kids' : ''}/L${level}`;
+      for (let s = 0; s < lib.shelves.length; s++) {
+        const lessons = lessonsOf(lib, s, kids);
+        for (let attempt = 0; attempt < 6; attempt++) {
+          lessons.forEach((ref, idx) => {
+            const qs = makeLesson(c, s, ref, attempt);
+            if (qs.length < 4) fail(`${tag} shelf ${s} ${ref.k}${ref.part}: ${qs.length} steps`);
+            // урок — не больше 16 шагов, знакомство — не больше INTRO_SIZE новых книг
+            if (qs.length > 16) fail(`${tag} shelf ${s} ${ref.k}${ref.part}: ${qs.length} steps — too long`);
+            if (qs.filter((q) => q.t === 'card').length > INTRO_SIZE) fail(`${tag} shelf ${s} ${ref.k}${ref.part}: more than ${INTRO_SIZE} new books`);
+            if (ref.k === 'who' && level === 3 && !kids && !qs.some((q) => q.t === 'type') && attempt === 0) fail(`${tag} shelf ${s}: no «type the author» on the hard level`);
+            if (level < 3 && qs.some((q) => q.t === 'type')) fail(`${tag} shelf ${s}: «type» below the hard level`);
+            qs.forEach((q, n) => checkQ(c, q, `${tag} shelf ${s} lesson ${idx} #${n}`));
+            asked += qs.length;
+          });
+          const exam = makeExam(c, s, attempt);
+          if (exam.length < (kids ? 8 : 10)) fail(`${tag} shelf ${s} exam: ${exam.length} questions`);
+          exam.forEach((q, n) => {
+            checkQ(c, q, `${tag} shelf ${s} exam #${n}`);
+            const f = examFollowUp(c, q, attempt);
+            if (f) {
+              checkQ(c, f, `${tag} shelf ${s} exam follow-up #${n}`);
+              if (factsOf(f)[0][0] !== factsOf(q)[0][0] || factsOf(f)[0][1] === factsOf(q)[0][1]) fail(`${tag} shelf ${s}: follow-up not on another fact of the same book`);
+            }
+          });
+          // every book of the shelf is asked about in the exam
+          const covered = new Set(exam.flatMap((q) => factsOf(q).map(([b]) => b)));
+          for (const b of shelfBooks(lib, s, kids)) if (!covered.has(b.id)) fail(`${tag} shelf ${s} exam: nothing on ${b.id}`);
+          asked += exam.length;
+        }
+        // every book of the shelf has a card in the lessons; parts of the introduction cover the shelf once
+        const cards = lessons.flatMap((ref) => makeLesson(c, s, ref)).filter((q) => q.t === 'card').map((q) => (q as { b: string }).b);
+        for (const b of shelfBooks(lib, s, kids)) if (cards.filter((x) => x === b.id).length !== 1) fail(`${tag} shelf ${s}: ${cards.filter((x) => x === b.id).length} cards for ${b.id}`);
+        const so = askShelfOrder(c, s);
+        if (so) checkQ(c, so, `${tag} shelf ${s} whole-shelf order`);
       }
-      // every book of the shelf has a card in the lessons
-      const cards = new Set(lessonsOf(kids).flatMap((k) => makeLesson(c, s, k)).filter((q) => q.t === 'card').map((q) => (q as { b: string }).b));
-      for (const b of shelfBooks(lib, s, kids)) if (!cards.has(b.id)) fail(`${lang}${kids ? '/kids' : ''} shelf ${s}: no card for ${b.id}`);
+      const pl = makePlacement(c);
+      if (pl.length < lib.shelves.length * (kids ? 2 : 3)) fail(`${tag}: placement — ${pl.length} questions`);
+      pl.forEach((q, n) => checkQ(c, q, `${tag} placement #${n}`));
+      for (let n = 0; n < 40; n++) checkQ(c, blitzQuestion(c, blitzBooks(lib, emptyStore(), kids), n, 7), `${tag} blitz #${n}`);
     }
+// части знакомства: поровну, не больше INTRO_SIZE
+for (let n = 1; n <= 20; n++) {
+  const parts = introParts(n);
+  if (parts.at(-1)![1] !== n || parts.some(([a, b]) => b - a > INTRO_SIZE || b - a < 1)) fail(`introParts(${n}): ${JSON.stringify(parts)}`);
+}
+// «Книга дня»: одна на день, верный ответ среди вариантов
+for (let d = 0; d < 60; d++)
+  for (const kids of [false, true]) {
+    const { b, opts } = bookOfDay(lib, kids, 20000 + d);
+    if (!opts.includes(b.id) || new Set(opts).size !== opts.length || opts.length !== (kids ? 4 : 6)) fail(`book of the day ${d}: ${opts}`);
+    if (kids && !b.kid) fail(`book of the day ${d}: not a children's book`);
   }
+// вписать автора: имя на любом языке, без «рабби» и с «г» вместо «ґ»; чужое имя — нет
+const rambam = book(lib, 'mishneh-torah');
+for (const ok of ['Рамбам', 'рамбам', 'Rambam', 'Моше бен Маймон', 'рабби Моше бен Маймон']) if (!typedRight(ok, rambam)) fail(`type: «${ok}» not accepted for ${rambam.id}`);
+for (const no of ['Раши', 'Моше бен Нахман', '', 'рабби']) if (typedRight(no, rambam)) fail(`type: «${no}» accepted for ${rambam.id}`);
+const sa = book(lib, 'shulchan-aruch');
+if (!typedRight('Йосеф Каро', sa) || !typedRight('каро', sa)) fail('type: «Каро»');
+const kuz = book(lib, 'kuzari');
+if (!typedRight('Йегуда га-Леви', kuz)) fail('type: «г» for «ґ»');
 
-// ── прогресс ──
+// ── прогресс: повторяется и выученное ──
 const c: Ctx = { lib, kids: false, lang: 'ru' };
 let st = emptyStore();
-const q0 = makeLesson(c, 0, 'who')[0];
-st = recordAnswer(st, q0, false, 100);
+const q0 = makeLesson(c, 0, { k: 'who', part: 0 })[0];
 const key = `${factsOf(q0)[0][0]}:${factsOf(q0)[0][1]}`;
-if (JSON.stringify(st.r[key]) !== JSON.stringify([1, 101])) fail(`a mistake — box 1 tomorrow: ${JSON.stringify(st.r[key])}`);
-if (makeReview(c, st, 100).length) fail('review before its day');
-if (makeReview(c, st, 101).length !== 1) fail('review on its day');
-st = recordAnswer(st, q0, true, 101, true);
-if (JSON.stringify(st.r[key]) !== JSON.stringify([2, 101 + REVIEW_DAYS[1]])) fail(`review right — box 2: ${JSON.stringify(st.r[key])}`);
-st = recordAnswer(st, q0, false, 104, true);
-if (st.r[key][0] !== 1) fail('review wrong — one box back');
-for (let d = 0, day = 200; d < 5; d++, day += 70) st = recordAnswer(st, q0, true, day, true);
-if (st.r[key]) fail('after five reviews — out of the review');
+st = recordAnswer(st, q0, true, 100, false, 1);
+if (JSON.stringify(st.r[key]) !== JSON.stringify([2, 100 + REVIEW_DAYS[1], 1])) fail(`right the first time — review in 3 days: ${JSON.stringify(st.r[key])}`);
+st = recordAnswer(st, q0, false, 103, true, 2);
+if (JSON.stringify(st.r[key]) !== JSON.stringify([1, 104, 2])) fail(`a mistake — box 1 tomorrow: ${JSON.stringify(st.r[key])}`);
+if (makeReview(c, st, 103).length) fail('review before its day');
+if (makeReview(c, st, 104).length !== 1) fail('review on its day');
+st = recordAnswer(st, q0, true, 104, true, 3);
+if (st.r[key][0] !== 2) fail('review right — box 2');
+for (let d = 0, day = 200; d < 8; d++, day += 130) st = recordAnswer(st, q0, true, day, true, 10 + d);
+if (!st.r[key] || st.r[key][0] !== REVIEW_DAYS.length || st.r[key][1] - st.r[key][2]! === 0) fail(`learned stays in the review: ${JSON.stringify(st.r[key])}`);
+// забытый факт — книга не изучена, пока не отвечено снова
+const fb = book(lib, factsOf(q0)[0][0]);
+let full = { ...emptyStore(), b: { [fb.id]: 7 } };
+if (!bookLearned(full, fb)) fail('all facts right — learned');
+full = recordAnswer(full, q0, false, 50, true);
+if (bookLearned(full, fb)) fail('a forgotten fact — the book is not learned');
+// выученное раньше — встаёт в повторение
+const old = seedReviews({ ...emptyStore(), b: { [fb.id]: 7 } }, lib, 500);
+const seeded = Object.keys(old.r).filter((k) => k.startsWith(fb.id + ':'));
+if (!seeded.length || seeded.some((k) => old.r[k][1] <= 500 || old.r[k][1] > 522)) fail(`seed reviews: ${JSON.stringify(old.r)}`);
+if (seedReviews(old, lib, 500) !== old) fail('seed reviews twice');
+// экзамен засчитывает только то, о чём спросил
 if (shelfOpen(st, lib, 1, false)) fail('shelf 2 open before the exam of shelf 1');
 st = finishExam(st, lib, 0, false, Math.round(EXAM_PASS * 100) - 1, 300);
 if (shelfOpen(st, lib, 1, false)) fail('shelf 2 open after a failed exam');
 st = finishExam(st, lib, 0, false, 90, 301);
 if (!shelfOpen(st, lib, 1, false)) fail('shelf 2 closed after a passed exam');
-if (progressOf(lib, st, false).learned !== 14) fail(`a passed exam — 14 books learned: ${progressOf(lib, st, false).learned}`);
+if (progressOf(lib, st, false).learned > 1) fail(`a passed exam does not mark every book: ${progressOf(lib, st, false).learned}`);
 if (progressOf(lib, st, true).passed !== 0) fail('the children have their own exams');
 for (let s = 1; s < lib.shelves.length; s++) st = finishExam(st, lib, s, false, 92, 302 + s);
 const p = progressOf(lib, st, false);
-if (!p.finished || p.learned !== 92 || p.doneDay !== 302 + lib.shelves.length - 1) fail(`the course finished: ${JSON.stringify(p)}`);
+if (!p.finished || p.doneDay !== 302 + lib.shelves.length - 1) fail(`the course finished: ${JSON.stringify(p)}`);
+// старая разметка уроков: «Знакомство 1» (первая половина полки) — первые части знакомства
+const legacy = { ...emptyStore(), l: { 'jewish:0': 1 | 4 } };
+const refs0 = lessonsOf(lib, 0, false);
+const firstHalf = Math.ceil(shelfBooks(lib, 0).length / 2);
+refs0.forEach((ref, idx) => {
+  const [a, b] = introParts(shelfBooks(lib, 0).length)[ref.part];
+  const want = ref.k === 'who' || (ref.k === 'intro' && b <= firstHalf);
+  if (ref.k !== 'intro' && ref.k !== 'who' && lessonDone(legacy, lib, 0, false, idx)) fail(`legacy lesson ${ref.k} done`);
+  if ((ref.k === 'intro' || ref.k === 'who') && lessonDone(legacy, lib, 0, false, idx) !== want) fail(`legacy lesson ${ref.k}${ref.part} (${a}–${b})`);
+});
+if (!lessonDone(finishLesson(emptyStore(), lib, 0, false, 2), lib, 0, false, 2)) fail('finishLesson');
+// уровень: от 90 % — выше, меньше 60 % — ниже, коротко — не меняется
+if (levelOf(nextLevel(emptyStore(), 10, 9)) !== 3 || levelOf(nextLevel(emptyStore(), 10, 5)) !== 1 || levelOf(nextLevel(emptyStore(), 4, 0)) !== 2) fail('level');
+// входной тест: полка со всеми верными ответами — «знаете», следующая открыта; уровень — по проценту
+const pst = finishPlacement(emptyStore(), lib, false, [[0, true], [0, true], [1, true], [1, false], [2, false]], 700, 5);
+if (!placed(pst, lib, 0, false) || placed(pst, lib, 1, false) || !shelfOpen(pst, lib, 1, false) || shelfOpen(pst, lib, 2, false) || levelOf(pst) !== 2) fail(`placement: ${JSON.stringify(pst)}`);
+// полка «знаете» — только подряд с первой: удачные ответы на дальней полке её не открывают
+const pst2 = finishPlacement(emptyStore(), lib, false, [[0, false], [5, true], [5, true], [5, true]], 700, 5);
+if (lib.shelves.some((_, i) => placed(pst2, lib, i, false))) fail('placement: a far shelf placed after a mistake on the first');
 // слияние: всё отвеченное из обеих, лучший экзамен, первая сдача — раньше
 const a = finishExam(emptyStore(), lib, 2, false, 70, 10);
 const b = finishExam(finishExam(emptyStore(), lib, 2, false, 95, 20), lib, 3, false, 82, 30);
 const m = mergeLibrary(a, b);
 if (JSON.stringify(m.x['jewish:2']) !== JSON.stringify([95, 20]) || !m.x['jewish:3']) fail(`merge exams: ${JSON.stringify(m.x)}`);
-const m2 = mergeLibrary({ ...emptyStore(), r: { 'tanya:a': [3, 50] } }, { ...emptyStore(), r: { 'tanya:a': [1, 40] }, b: { tanya: 4 } });
-if (JSON.stringify(m2.r['tanya:a']) !== JSON.stringify([1, 40]) || m2.b.tanya !== 4) fail(`merge review: ${JSON.stringify(m2)}`);
+// повторение: позднее отвеченное важнее (раньше меньшая коробка затирала успехи другого устройства); без времени — меньшая коробка
+const m2 = mergeLibrary({ ...emptyStore(), r: { 'tanya:a': [3, 50, 900] } }, { ...emptyStore(), r: { 'tanya:a': [1, 40, 800] }, b: { tanya: 4 } });
+if (JSON.stringify(m2.r['tanya:a']) !== JSON.stringify([3, 50, 900]) || m2.b.tanya !== 4) fail(`merge review: ${JSON.stringify(m2)}`);
+const m3 = mergeLibrary({ ...emptyStore(), r: { 'tanya:a': [3, 50] } }, { ...emptyStore(), r: { 'tanya:a': [1, 40] } });
+if (JSON.stringify(m3.r['tanya:a']) !== JSON.stringify([1, 40])) fail(`merge old review: ${JSON.stringify(m3)}`);
+const m4 = mergeLibrary({ ...emptyStore(), lv: [3, 10], bd: { 'jewish:1': 2 }, bz: 7, L: { 'jewish:0': 1 } }, { ...emptyStore(), lv: [1, 20], bd: { 'jewish:1': 4 }, bz: 9, L: { 'jewish:0': 256 }, p: { 'jewish:3': 5 } });
+if (levelOf(m4) !== 1 || m4.bd!['jewish:1'] !== 2 || m4.bz !== 9 || m4.L!['jewish:0'] !== 257 || !m4.p!['jewish:3']) fail(`merge new fields: ${JSON.stringify(m4)}`);
 
 // «Цепь передачи Торы»: каждый id — книга курса, у каждого узла — иврит и названия на ru/en/de
 for (const n of treeNodes()) {

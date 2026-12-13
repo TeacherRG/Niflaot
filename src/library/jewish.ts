@@ -256,9 +256,9 @@ export const JEWISH: Library = {
       at: 'collective',
       d: { k: 'range', from: 400, to: 1200 },
       dn: {
-        ru: 'Части собирались от V века (Берешит раба) до XII века — у каждой книги своё время',
-        en: 'The parts were gathered from the 5th century (Bereishit Rabbah) to the 12th — each book its own time',
-        de: 'Die Teile wurden vom 5. Jahrhundert (Bereschit Rabba) bis zum 12. gesammelt — jedes Buch zu seiner Zeit',
+        ru: 'Учение амораим, поэтому эпоха — их; первые книги (Берешит раба, Ваикра раба, Эйха раба) собраны ≈ в V веке, последние (Шмот раба, Бамидбар раба) — до XII века',
+        en: 'The teachings of the Amoraim, hence their era; the first books (Bereishit Rabbah, Vayikra Rabbah, Eichah Rabbah) were gathered ≈ in the 5th century, the last (Shemot Rabbah, Bamidbar Rabbah) by the 12th',
+        de: 'Lehren der Amoräer, daher ihre Epoche; die ersten Bücher (Bereschit Rabba, Wajikra Rabba, Echa Rabba) wurden ≈ im 5. Jahrhundert gesammelt, die letzten (Schemot Rabba, Bemidbar Rabba) bis zum 12.',
       },
       pl: { ru: 'главным образом Земля Израиля', en: 'mainly the Land of Israel', de: 'vor allem das Land Israel' },
       era: 'amoraim',
