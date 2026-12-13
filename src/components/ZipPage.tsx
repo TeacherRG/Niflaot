@@ -12,7 +12,7 @@ import { markStudied, todayIso } from '../core/habit';
 import { earn } from '../core/coins';
 import { celebrate, feedback } from '../core/fx';
 import { copyText } from '../core/format';
-import { routeLink, type Ref } from '../core/site';
+import { pageLink, type Ref } from '../core/site';
 import { DailyReminder } from './DailyReminder';
 import {
   LEVELS,
@@ -238,7 +238,7 @@ export function ZipPage() {
       size: size(won?.from ?? level),
       time: clock(won?.sec ?? sec),
       hints: won?.hints ? t('zip.shareHints', { n: won.hints }) : t('zip.shareClean'),
-      link: routeLink('zip', ref, locale),
+      link: pageLink('zip', locale, ref),
     });
   const shareNative = async (dare = false) => {
     const say = (ref: Ref) => (dare ? t('win.dareText') + '\n\n' : '') + shareText(ref);
@@ -397,7 +397,7 @@ export function ZipPage() {
               </a>
               <a
                 className="btn ghost"
-                href={`https://t.me/share/url?url=${encodeURIComponent(routeLink('zip', 'tg', locale))}&text=${encodeURIComponent(shareText('tg').replace(/\s*\S+$/, ''))}`}
+                href={`https://t.me/share/url?url=${encodeURIComponent(pageLink('zip', locale, 'tg'))}&text=${encodeURIComponent(shareText('tg').replace(/\s*\S+$/, ''))}`}
                 target="_blank"
                 rel="noopener"
               >

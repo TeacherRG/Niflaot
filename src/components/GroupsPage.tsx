@@ -9,7 +9,7 @@ import { earn } from '../core/coins';
 import { celebrate, feedback } from '../core/fx';
 import { copyText } from '../core/format';
 import { track } from '../core/analytics';
-import { routeLink, type Ref } from '../core/site';
+import { pageLink, type Ref } from '../core/site';
 import { gematria } from '../core/gematria';
 import { loadDict, type Dict, type WordLang } from '../core/words';
 import { WinHero } from './GameWin';
@@ -167,7 +167,7 @@ export function GroupsPage() {
       n,
       result: played.won ? t('grp.shareWon', { k: played.mistakes }) : t('grp.shareLost'),
       squares: squares(puzzle, guesses) + `\n⏱ ${clockText(ms)}`,
-      link: routeLink('groups', ref, locale),
+      link: pageLink('groups', locale, ref),
     });
   const share = async (dare = false) => {
     const say = (ref: Ref) => (dare ? t('win.dareText') + '\n\n' : '') + shareText(ref);

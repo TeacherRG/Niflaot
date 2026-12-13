@@ -8,7 +8,7 @@ import { earn } from '../core/coins';
 import { celebrate, feedback } from '../core/fx';
 import { copyText } from '../core/format';
 import { track } from '../core/analytics';
-import { routeLink, type Ref } from '../core/site';
+import { pageLink, type Ref } from '../core/site';
 import { useHebrewLevel } from '../core/hebrewLevel';
 import { letterName } from '../core/letterNames';
 import { readHebrew } from '../core/translit';
@@ -220,7 +220,7 @@ export function WordDayPage() {
       n,
       result: won ? `${guesses.length}/${TRIES}` : `X/${TRIES}`,
       squares: squares(guesses, answer) + (hints ? `\n💡 ${hints}` : '') + `\n⏱ ${clockText(ms)}`,
-      link: routeLink('word-day', ref, locale),
+      link: pageLink('word-day', locale, ref),
     });
   const share = async (dare = false) => {
     const say = (ref: Ref) => (dare ? t('win.dareText') + '\n\n' : '') + shareText(ref);

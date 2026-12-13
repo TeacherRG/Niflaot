@@ -68,7 +68,7 @@ import { PARSHA_COUNT, parshaInfo } from '../src/core/chumash';
 import { BOOKS as RAMBAM_BOOKS, chapterOn } from '../src/core/rambam';
 import { tanyaKeys } from '../src/core/tanya';
 import { HDate } from '@hebcal/core';
-import { DREIDEL, MEZUZAH, RAMBAM, SIDDUR, TANYA, type SeoText } from './seo-pages-text';
+import { DREIDEL, GAMES, GROUPS_SEO, MEZUZAH, RAMBAM, SIDDUR, TANYA, WORD_DAY, ZIP_SEO, type SeoText } from './seo-pages-text';
 import mzRu from '../src/mezuzah/ru';
 import mzEn from '../src/mezuzah/en';
 import mzDe from '../src/mezuzah/de';
@@ -394,7 +394,7 @@ ${LESSON_GROUPS.map((g) => {
 <p>${t('reading.seoLead')}</p>
 <ul><li><a href="${page('tehillim')}">${t('reading.seoTitle')}</a></li>${String(u['reading.seoHomeLinks']).split(' · ').map((x, i) => `<li><a href="${[`${root}#/reading`, `${root}#/reading/week`, `${page('tehillim')}#chapters`][i]}">${esc(x)}</a></li>`).join('')}</ul>
 <h2>${t('seo.more')}</h2>
-<ul><li><a href="${page('facts')}">${t('facts.title')}</a></li><li><a href="${page('daily')}">${t('daily.title')}</a></li><li><a href="${page('learn-hebrew')}">${t('ln.seoShort')}</a></li><li><a href="${page('letters')}">${t('abc.title')}</a></li><li><a href="${page('mental-math')}">${t('math.title')}</a></li>${NIGUN_PUBLIC ? `<li><a href="${page('nigun')}">${t('nigun.title')}</a></li>` : ''}<li><a href="${page('quiz')}">${t('lq.title')}</a></li><li><a href="${page('dreidel')}">${esc(DREIDEL.title[lang])}</a></li><li><a href="${page('free')}">${t('free.title')}</a></li></ul>
+<ul><li><a href="${page('facts')}">${t('facts.title')}</a></li><li><a href="${page('daily')}">${t('daily.title')}</a></li><li><a href="${page('learn-hebrew')}">${t('ln.seoShort')}</a></li><li><a href="${page('letters')}">${t('abc.title')}</a></li><li><a href="${page('mental-math')}">${t('math.title')}</a></li>${NIGUN_PUBLIC ? `<li><a href="${page('nigun')}">${t('nigun.title')}</a></li>` : ''}<li><a href="${page('quiz')}">${t('lq.title')}</a></li><li><a href="${page('games')}">${esc(GAMES.title[lang])}</a></li><li><a href="${page('word-day')}">${esc(WORD_DAY.crumb[lang])}</a></li><li><a href="${page('groups')}">${esc(GROUPS_SEO.crumb[lang])}</a></li><li><a href="${page('zip')}">${esc(ZIP_SEO.crumb[lang])}</a></li><li><a href="${page('dreidel')}">${esc(DREIDEL.title[lang])}</a></li><li><a href="${page('free')}">${t('free.title')}</a></li></ul>
 ${others
   .map(
     (o) => `<h2 lang="${o}">${OTHER[o]}</h2><ul lang="${o}"><li><a href="${homeUrl(o)}">${esc(String({ ru, en, de }[o]['catalog.seoTitle']))}</a></li>${LESSONS.filter((l) => l.texts[o])
@@ -1269,6 +1269,33 @@ function mezuzahPage(lang: SeoLang, ui: Ui): Page {
     type: { '@type': ['Article', 'HowTo'], about: { '@type': 'Thing', name: 'Mezuzah', alternateName: ['מזוזה', 'Мезуза', 'Mesusa'] }, step: m.steps.map(([h, b], i) => ({ '@type': 'HowToStep', position: i + 1, name: h, text: mzPlain(b) })) },
   });
 }
+/* ───── the games: the hub `/games/` and the pages of «Слово дня», «Четвёрки», Zip (owner, 13.12.2026) ───── */
+const GAME_TYPE = { '@type': ['VideoGame', 'WebApplication'], applicationCategory: 'GameApplication', operatingSystem: 'Any', genre: 'Puzzle', offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' } };
+function gamesPage(lang: SeoLang, ui: Ui): Page {
+  const root = lang === 'ru' ? '../' : '../../';
+  const middle = `<section><h2>${esc(GAMES.listH[lang])}</h2><ul>${GAMES.list
+    .map((g) => {
+      const href = g.page ? `${root}${staticPath(g.page, lang).slice(1)}` : `${root}#/${g.route}`;
+      return `<li><a href="${href}"><b>${esc(g.name[lang])}</b></a> · <span class="he">${g.he}</span> — ${esc(g.line[lang])}</li>`;
+    })
+    .join('')}</ul></section>`;
+  return seoPage('games', lang, ui, GAMES, {
+    image: 'games',
+    he: 'מִשְׂחָקִים',
+    start: '#/games',
+    middle,
+    type: { '@type': 'CollectionPage', hasPart: GAMES.list.map((g) => ({ '@type': 'VideoGame', name: g.name[lang], description: g.line[lang] })) },
+  });
+}
+/** a daily game's page; at the end — the other games */
+function gamePage(page: 'word-day' | 'groups' | 'zip', x: SeoText, he: string, lang: SeoLang, ui: Ui): Page {
+  const root = lang === 'ru' ? '../' : '../../';
+  const others = GAMES.list.filter((g) => g.id !== page);
+  const middle = `<section><h2>${esc(GAMES.crumb[lang])}</h2><p>${others
+    .map((g) => `<a href="${g.page ? `${root}${staticPath(g.page, lang).slice(1)}` : `${root}#/${g.route}`}">${esc(g.name[lang])}</a>`)
+    .join(' · ')} · <a href="${root}${staticPath('games', lang).slice(1)}">${esc(GAMES.start[lang])} →</a></p></section>`;
+  return seoPage(page, lang, ui, x, { image: page, he, start: `#/${page}`, middle, type: { ...GAME_TYPE, inLanguage: [lang, 'he'] } });
+}
 
 const siddurIndex = JSON.parse(readFileSync('public/reading/siddur/index.json', 'utf8')) as Record<string, { title: string; t: Record<SeoLang, string> }[]>;
 function siddurPage(lang: SeoLang, ui: Ui): Page {
@@ -1482,6 +1509,10 @@ const STATIC_OUT: [string, Page][] = LANGS.flatMap(({ lang, ui }) => [
   [staticPath('tanya', lang), tanyaPage(lang, ui)] as [string, Page],
   [staticPath('rambam', lang), rambamPage(lang, ui)] as [string, Page],
   [staticPath('mezuzah', lang), mezuzahPage(lang, ui)] as [string, Page],
+  [staticPath('games', lang), gamesPage(lang, ui)] as [string, Page],
+  [staticPath('word-day', lang), gamePage('word-day', WORD_DAY, 'מִלַּת הַיּוֹם', lang, ui)] as [string, Page],
+  [staticPath('groups', lang), gamePage('groups', GROUPS_SEO, 'רְבִיעִיּוֹת', lang, ui)] as [string, Page],
+  [staticPath('zip', lang), gamePage('zip', ZIP_SEO, 'פָּסוּק', lang, ui)] as [string, Page],
 ]);
 // lastmod: pages that change every day (the passage of the day, the opened passages, the quiz sets of the week) — today;
 // the facts — from the lessons; the rest — when their texts or this script changed
