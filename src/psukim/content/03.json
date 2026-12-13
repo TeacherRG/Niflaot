@@ -1,0 +1,506 @@
+{
+  "ru": {
+    "name": "Бехоль дор ва-дор",
+    "title": "Каждый день — выход из Египта",
+    "ref": "Мишна, Псахим 10:5; Пасхальная Агада",
+    "value": "Свобода",
+    "translit": "Бехоль дор ва-дор хаяв адам лиръот эт ацмо кеилу ґу яца мимицраим",
+    "translation": "В каждом поколении человек обязан видеть себя так, как будто он сам вышел из Египта.",
+    "words": [
+      {
+        "he": "בְּכָל",
+        "tr": "бехоль",
+        "t": "в каждом",
+        "root": "כ-ל-ל"
+      },
+      {
+        "he": "דּוֹר וָדוֹר",
+        "tr": "дор ва-дор",
+        "t": "поколении (и поколении)",
+        "root": "ד-ו-ר",
+        "note": "Повтор значит: в каждом, без исключения. Алтер Ребе добавляет: «и в каждый день» (Тания, гл. 47)."
+      },
+      {
+        "he": "חַיָּב",
+        "tr": "хаяв",
+        "t": "обязан",
+        "root": "ח-י-ב",
+        "note": "Это не совет, а обязанность."
+      },
+      {
+        "he": "אָדָם",
+        "tr": "адам",
+        "t": "человек",
+        "note": "Каждый — и взрослый, и ребёнок."
+      },
+      {
+        "he": "לִרְאוֹת",
+        "tr": "лиръот",
+        "t": "видеть",
+        "root": "ר-א-ה",
+        "note": "У Рамбама — לְהַרְאוֹת, «показывать»: свобода должна быть видна и в поведении."
+      },
+      {
+        "he": "אֶת עַצְמוֹ",
+        "tr": "эт ацмо",
+        "t": "себя самого",
+        "root": "ע-צ-מ"
+      },
+      {
+        "he": "כְּאִלּוּ",
+        "tr": "кеилу",
+        "t": "как будто"
+      },
+      {
+        "he": "הוּא יָצָא",
+        "tr": "ґу яца",
+        "t": "он вышел",
+        "root": "י-צ-א",
+        "note": "Он сам — не только предки: «не одних наших отцов вывел Всевышний, но и нас вместе с ними» (Агада)."
+      },
+      {
+        "he": "מִמִּצְרָיִם",
+        "tr": "мимицраим",
+        "t": "из Египта",
+        "note": "В хасидуте Мицраим созвучно мейцарим — «тесноты, границы»: выйти из Египта — выйти за свои границы."
+      }
+    ],
+    "kids": {
+      "idea": "Наши предки были рабами фараона в Египте, и Всевышний вывел их на свободу. Но Агада говорит: Он вывел и нас! Поэтому мы и сегодня свободны: никакой «фараон» внутри — лень, страх, плохая привычка — не может нами командовать. Выйти из своего «Египта» можно за одну минуту. А как Всевышний вывел нас тогда, так Он выведет нас и из сегодняшнего изгнания — с приходом Машиаха.",
+      "images": [
+        "Два царя воюют за один маленький город: каждый хочет в нём править. Так в сердце человека спорят доброе начало и злое начало (Тания, гл. 9). Кому ты отдашь ключи от города?",
+        "Злое начало любит вешать на нас ярлыки: «я неуклюжий», «я никогда не ем овощи», «у меня не получится». Ярлык на банке нужен, чтобы не спутать сахар с мукой, а такой ярлык только мешает расти. Как его снять: 1) спроси себя — эта мысль мне помогает? 2) если нет — скажи: «Ты от злого начала, ты мне не помогаешь — до свидания!»",
+        "Два борца: один весёлый и уверен в себе, другой грустный и вялый. Кто победит? Даже если грустный сильнее, он проиграет. Так и со злым началом — побеждают с радостью (Тания, гл. 26)."
+      ],
+      "stories": [
+        {
+          "title": "Слон и колышек",
+          "text": "<p>Когда слонёнок совсем маленький, дрессировщик привязывает его за ногу цепью к колышку, вбитому в землю. Слонёнок тянет изо всех сил — но цепь крепкая, колышек глубоко. В конце концов он перестаёт пытаться.</p><p>Слон вырастает огромным и сильным: он мог бы выдернуть колышек одним движением. Но даже не пробует. Почему? Его держит не цепь, а память: «Я не могу вырваться».</p><p>Часто и нас держит не настоящая цепь, а мысль «у меня не получится». Сегодня — день выйти на свободу!</p>"
+        },
+        {
+          "title": "Царь и бедняк",
+          "text": "<p>Алтер Ребе в Тании (гл. 46) рассказывает притчу. Великий царь увидел человека, который лежал в грязи у мусорной кучи, — самого бедного и несчастного. И царь сам спустился к нему со всеми своими министрами, поднял его, привёл во дворец — в самую внутреннюю комнату, куда не входит никто, — и сделал его своим близким другом. Как же этот человек будет любить царя!</p><p>Так Всевышний Сам спустился в Египет и вывел нас оттуда, чтобы приблизить к Себе. А мы в ответ стараемся жить для Него.</p>"
+        },
+        {
+          "title": "Дети узнали первыми",
+          "text": "<p>Когда Всевышний рассёк море и открылся народу, первыми Его узнали дети — те, что родились и выросли в Египте. Они воскликнули: «Это мой Б-г, и я прославлю Его!» (Сота 11б).</p><p>Ребе объяснял: дети особенно готовились к выходу — учились, исполняли заповеди, и в первую очередь заповедь пасхальной жертвы, в которую отец включал всех детей. И как тогда дети первыми узнали Всевышнего, так и при будущем Избавлении дети узнают Его первыми.</p>"
+        }
+      ],
+      "activities": [
+        {
+          "title": "Шаг за границу",
+          "text": "<p>Положите на пол две палочки (или две полоски скотча) на расстоянии. Каждый по очереди переходит пространство между ними не больше чем за четыре шага. Последний делает большой шаг за черту — и там, где он встал, теперь новая граница. Повторяйте: граница всё дальше! Так мы выходим из своих «тесных мест».</p>"
+        },
+        {
+          "title": "Ярлыки — долой!",
+          "text": "<p>Напишите на стикерах «ярлыки», которые мешают: «я не умею», «мне лень», «у меня не выйдет». Наклейте их на большой лист. По очереди срывайте стикер и пишите вместо него свободную мысль: «я научусь», «я попробую», «мне помогает Всевышний».</p>"
+        },
+        {
+          "title": "Опыт: квасное и маца",
+          "text": "<p>Смешайте в двух мисках муку с тёплой водой; в одну добавьте немного дрожжей и сахара. Через полчаса тесто с дрожжами поднимется и «надуется», а другое останется плоским, как маца. Хасидут сравнивает квасное с гордостью и ленью, которые «раздувают» человека, а мацу — с простотой и скромностью. Как ты думаешь, почему в Песах мы едим мацу?</p>"
+        },
+        {
+          "title": "Полоса препятствий «Исход»",
+          "text": "<p>Постройте из стульев, подушек и верёвки дорогу: «стены Египта», «море», «пустыня». Ведущий называет препятствие («лень вставать», «страх ответить у доски»), и каждый проходит участок, говоря, как он справится. В конце — финиш «Свобода!»</p>"
+        },
+        {
+          "title": "Кричалка",
+          "text": "<p>Фараон кричит: «Ты мой — сиди!»</p><p>А я свободен — я впереди!</p><p>Всевышний вывел нас тогда —</p><p>и выведет вновь, навсегда!</p>"
+        }
+      ],
+      "questions": [
+        "Кто такие «два царя», которые спорят в сердце человека?",
+        "Почему вырос огромный слон, а колышек не выдёргивает?",
+        "Какие ярлыки пытается наклеить на нас злое начало и как от них освободиться?",
+        "Почему дети первыми узнали Всевышнего у моря?",
+        "Что значит «выйти из Египта» сегодня?"
+      ],
+      "mission": "Победи сегодня своего «фараона»: сделай с радостью то, что «не хочется», — как свободный человек (встань к молитве, помоги дома, не капризничай). Вечером расскажи, как ты сегодня вышел из своего «Египта».",
+      "chant": "Фараон кричит: «Ты мой — сиди!»\nА я свободен — я впереди!\nВсевышний вывел нас тогда —\nи выведет вновь, навсегда!"
+    },
+    "adults": {
+      "context": "<p>Мишна, Псахим 10:5: раббан Гамлиэль говорит, что в Седер нужно объяснить три вещи — пасхальную жертву, мацу и марор; затем — «в каждом поколении человек обязан видеть себя так, как будто он сам вышел из Египта», как сказано: «И расскажи сыну своему в тот день: ради этого сделал Г-сподь <b>мне</b>, когда я выходил из Египта» (Шмот 13:8); и поэтому мы обязаны благодарить Того, Кто вывел нас «из рабства на свободу, из горя в радость». Эти слова вошли в Пасхальную Агаду.</p><p>Третий из двенадцати текстов — первый из слов мудрецов, Устной Торы. Рамбам приводит его в форме <span class=\"he\">לְהַרְאוֹת</span> — «показывать себя»: поэтому в эту ночь едят и пьют, возлежа, как свободные люди, и пьют четыре бокала вина (Законы хамеца и мацы 7:6–7).</p>",
+      "meaning": "<p><b>Не только предки.</b> «Если бы Всевышний не вывел наших отцов из Египта, мы, наши дети и внуки были бы рабами фараона» (Агада). «Не одних наших отцов вывел Святой, благословен Он, но и нас вместе с ними».</p><p><b>Каждый день.</b> Алтер Ребе (Тания, гл. 47) читает Мишну так: «в каждом поколении <i>и в каждый день</i>… как будто вышел <i>сегодня</i>». Это выход Б-жественной души из плена тела, через Тору и заповеди, и особенно в «Шма», когда принимают на себя единство Всевышнего; поэтому отрывок об исходе и присоединён к «Шма».</p><p><b>Мицраим — мейцарим.</b> В хасидуте Египет — это «тесноты и границы»: в Египте разум и чувства народа были скованы границами материального (Ликутей Тора, Цав), и выход из своих границ нужен на каждой ступени, даже праведникам (Ликутей Тора, Шлах).</p>",
+      "sources": [
+        {
+          "who": "Мишна",
+          "ref": "Псахим 10:5",
+          "he": "בְּכָל דּוֹר וָדוֹר חַיָּב אָדָם לִרְאוֹת אֶת עַצְמוֹ כְאִלּוּ הוּא יָצָא מִמִּצְרַיִם, שֶׁנֶּאֱמַר, וְהִגַּדְתָּ לְבִנְךָ",
+          "text": "В каждом поколении человек обязан видеть себя так, будто он сам вышел из Египта, как сказано: «И расскажи сыну своему… ради этого сделал Г-сподь мне». Поэтому мы обязаны благодарить и восхвалять Того, Кто сделал отцам и нам все эти чудеса."
+        },
+        {
+          "who": "Пасхальная Агада",
+          "ref": "Агада, «Маґид»",
+          "he": "לא את אבותינו בלבד גאל הקדוש ברוך הוא, אלא אף אותנו גאל עמהם",
+          "text": "Не одних наших отцов вывел Святой, благословен Он, но и нас вместе с ними, как сказано: «А нас вывел оттуда» (Дварим 6:23). И в начале рассказа: если бы Он не вывел отцов, мы и сейчас были бы рабами фараона."
+        },
+        {
+          "who": "Рамбам",
+          "ref": "Мишне Тора, Законы хамеца и мацы 7:6–7",
+          "he": "חַיָּב אָדָם לְהַרְאוֹת אֶת עַצְמוֹ כְּאִלּוּ הוּא בְּעַצְמוֹ יָצָא עַתָּה מִשִּׁעְבּוּד מִצְרַיִם",
+          "text": "Человек обязан показать себя так, будто сам только что вышел из египетского рабства, — как сказано: «и помни, что ты был рабом». Поэтому в эту ночь едят и пьют, возлежа, как свободные, и каждый — мужчины и женщины, даже бедняк — пьёт четыре бокала вина."
+        },
+        {
+          "who": "Тания",
+          "ref": "Ликутей амарим, гл. 47",
+          "he": "בכל דור ודור, – וכל יום ויום – חייב אדם לראות עצמו כאילו הוא יצא היום ממצרים",
+          "text": "В каждом поколении и в каждый день человек должен видеть себя вышедшим сегодня из Египта: это выход Б-жественной души из «темницы» тела к единству со Всевышним — через Тору и заповеди, и особенно когда в «Шма» он принимает на себя Его единство."
+        },
+        {
+          "who": "Тания",
+          "ref": "Ликутей амарим, гл. 9 и 26",
+          "text": "Тело — «маленький город», за который, как два царя, воюют Б-жественная душа и животная душа (гл. 9). Как в борьбе двух людей вялый и тяжёлый проиграет, даже если он сильнее, так и злое начало побеждают не в унынии, а с радостью и проворством (гл. 26)."
+        },
+        {
+          "who": "Талмуд",
+          "ref": "Сота 11б",
+          "he": "וּכְשֶׁנִּגְלָה הַקָּדוֹשׁ בָּרוּךְ הוּא עַל הַיָּם, הֵם הִכִּירוּהוּ תְּחִלָּה",
+          "text": "Дети, родившиеся в Египте, когда Всевышний открылся на море, первыми узнали Его, сказав: «Это мой Б-г, и я прославлю Его» (Шмот 15:2)."
+        }
+      ],
+      "rebbe": "<p>В беседе Рош ходеш Ияр 5736 Ребе сказал: об этом нужно помнить постоянно — Седер готовит весь год. «Всевышний вывел <i>меня</i> из Египта — какая милость!» — и это должно пробуждать в ребёнке желание делать всё для Того, Кто его вывел.</p><p>Ребе возвращался к этому тексту в беседах к детям ещё не раз. <b>Не быть рабом:</b> еврей не может быть рабом своего злого начала и нежелательных чувств, как египтяне; когда злое начало зовёт вести себя «по-египетски» — бежать из этого «Египта». И хотя мы ещё в изгнании, еврей живёт по еврейскому закону, а не по расчётам изгнания, зная, что его могут вывести уже сегодня; жизнь «по-избавленному» приближает истинное Избавление. <b>Мы сами там были:</b> из Египта вышли не только прадеды — мы, отцы и матери, дети и внуки; поэтому в Агаде говорят «Который избавил нас и избавил наших отцов», и поэтому мы уверены, что Всевышний выведет нас и из этого изгнания. <b>Дети узнали первыми:</b> дети в Египте особенно готовились к выходу, и прежде всего пасхальной жертвой, в которую отец включал каждого ребёнка (<span class=\"he\">שֶׂה לְבֵית אָבֹת</span>); поэтому у моря они первыми узнали Всевышнего — и при будущем Избавлении дети тоже узнают Его первыми. Наша «жертва» сегодня — отдать что-то своё святости; и пусть каждый ребёнок увлечёт этим друзей (беседы Ребе к детям, «Дер Ребе ред цу киндер»).</p><p>Ребе говорил детям: выйти из Египта можно в одно мгновение; а злое начало — не сам ребёнок, а чужак, который пытается им командовать (по статье р. Нафтоли Ц. Певзнера, «The Chabad House Compass», Тамуз 5786; беседа 5744 г., «Торат Менахем» 5744, т. 3).</p>",
+      "practice": "Найдите свою «тесноту» — привычку, страх, «я не могу» — и сделайте сегодня один шаг за её границу. Каждый раз, говоря в «Шма» слова об исходе, вспоминайте: «и меня Он вывел — сегодня».",
+      "questions": [
+        "«Видеть» или «показывать» себя вышедшим — в чём разница и что она даёт?",
+        "Почему Алтер Ребе добавляет «и в каждый день»? Что для вас сегодняшний «Египет»?",
+        "Чему нас учит то, что дети первыми узнали Всевышнего у моря?"
+      ]
+    }
+  },
+  "en": {
+    "name": "Bechol Dor Vador",
+    "title": "Leaving Egypt every day",
+    "ref": "Mishnah, Pesachim 10:5; the Pesach Haggadah",
+    "value": "Freedom",
+    "translit": "Bechol dor vador chayav adam lirot et atzmo ke’ilu hu yatza miMitzrayim",
+    "translation": "In every generation a person must see himself as if he himself went out of Egypt.",
+    "words": [
+      {
+        "he": "בְּכָל",
+        "tr": "bechol",
+        "t": "in every",
+        "root": "כ-ל-ל"
+      },
+      {
+        "he": "דּוֹר וָדוֹר",
+        "tr": "dor vador",
+        "t": "generation (and generation)",
+        "root": "ד-ו-ר",
+        "note": "The repetition means: in every one, without exception. The Alter Rebbe adds: “and every day” (Tanya, ch. 47)."
+      },
+      {
+        "he": "חַיָּב",
+        "tr": "chayav",
+        "t": "must, is obligated",
+        "root": "ח-י-ב",
+        "note": "This is not advice but an obligation."
+      },
+      {
+        "he": "אָדָם",
+        "tr": "adam",
+        "t": "a person",
+        "note": "Everyone — adults and children alike."
+      },
+      {
+        "he": "לִרְאוֹת",
+        "tr": "lirot",
+        "t": "to see",
+        "root": "ר-א-ה",
+        "note": "In the Rambam: לְהַרְאוֹת, “to show”: freedom should be visible in how we act, too."
+      },
+      {
+        "he": "אֶת עַצְמוֹ",
+        "tr": "et atzmo",
+        "t": "himself",
+        "root": "ע-צ-מ"
+      },
+      {
+        "he": "כְּאִלּוּ",
+        "tr": "ke’ilu",
+        "t": "as if"
+      },
+      {
+        "he": "הוּא יָצָא",
+        "tr": "hu yatza",
+        "t": "he went out",
+        "root": "י-צ-א",
+        "note": "He himself — not only the ancestors: “not only our fathers did the Holy One redeem, but us too with them” (Haggadah)."
+      },
+      {
+        "he": "מִמִּצְרָיִם",
+        "tr": "miMitzrayim",
+        "t": "from Egypt",
+        "note": "In Chassidut Mitzrayim is linked to meitzarim — “narrow places, limits”: leaving Egypt means going beyond your limits."
+      }
+    ],
+    "kids": {
+      "idea": "Our ancestors were Pharaoh’s slaves in Egypt, and G-d brought them out to freedom. But the Haggadah says: He took us out too! So we are free today as well: no “Pharaoh” inside us — laziness, fear, a bad habit — can boss us around. You can leave your own “Egypt” in a single minute. And just as G-d took us out then, He will take us out of today’s exile too — with the coming of Moshiach.",
+      "images": [
+        "Two kings fight over one small town: each wants to rule it. So the good inclination and the evil inclination argue in a person’s heart (Tanya, ch. 9). To whom will you give the keys to the town?",
+        "The yetzer hara loves to stick labels on us: “I’m clumsy,” “I never eat vegetables,” “I can’t do it.” A label on a jar helps you not mix up sugar and flour, but a label like that only stops you from growing. How to peel it off: 1) ask yourself — does this thought help me? 2) if not, say: “You’re from the yetzer hara, you don’t help me — goodbye!”",
+        "Two wrestlers: one is cheerful and confident, the other sad and sluggish. Who will win? Even if the sad one is stronger, he will lose. So too with the yetzer hara — we win with joy (Tanya, ch. 26)."
+      ],
+      "stories": [
+        {
+          "title": "The elephant and the stake",
+          "text": "<p>When a baby elephant is very small, its trainer ties its leg with a chain to a stake in the ground. The little elephant pulls with all its might — but the chain is strong and the stake is deep. In the end it stops trying.</p><p>The elephant grows huge and strong: it could pull out the stake with one move. But it doesn’t even try. Why? What holds it is not the chain but a memory: “I can’t break free.”</p><p>Often what holds us is not a real chain either, but the thought “I can’t do it.” Today is the day to go free!</p>"
+        },
+        {
+          "title": "The king and the poor man",
+          "text": "<p>The Alter Rebbe tells a parable in Tanya (ch. 46). A great king saw a man lying in the dirt by a garbage heap — the poorest, most miserable person. And the king himself came down to him with all his ministers, lifted him up, brought him into the palace — into the innermost room, where no one else enters — and made him his close friend. How this man will love the king!</p><p>So too G-d Himself came down into Egypt and brought us out, to draw us close to Him. And in return we try to live for Him.</p>"
+        },
+        {
+          "title": "The children knew first",
+          "text": "<p>When G-d split the sea and revealed Himself to the people, the first to recognize Him were the children — those born and raised in Egypt. They called out: “This is my G-d, and I will glorify Him!” (Sotah 11b).</p><p>The Rebbe explained: the children prepared for the Exodus in a special way — learning and doing mitzvot, above all the mitzvah of the Pesach offering, in which the father included all his children. And just as the children then recognized G-d first, so at the coming Redemption the children will recognize Him first.</p>"
+        }
+      ],
+      "activities": [
+        {
+          "title": "A step past the line",
+          "text": "<p>Put two sticks (or two strips of tape) on the floor with some space between them. Each player in turn crosses the space in no more than four steps. The last one takes a big step past the line — and where he lands is now the new boundary. Repeat: the boundary keeps moving further! That is how we leave our “narrow places.”</p>"
+        },
+        {
+          "title": "Labels off!",
+          "text": "<p>Write on sticky notes the “labels” that hold us back: “I can’t,” “I’m too lazy,” “it won’t work.” Stick them on a big sheet. In turn, pull off a note and write a free thought in its place: “I’ll learn,” “I’ll try,” “G-d helps me.”</p>"
+        },
+        {
+          "title": "Experiment: chametz and matzah",
+          "text": "<p>In two bowls, mix flour with warm water; to one add a little yeast and sugar. After half an hour the dough with yeast will rise and “puff up,” while the other stays flat, like matzah. Chassidut compares chametz to pride and laziness that “puff a person up,” and matzah to simplicity and humility. Why do you think we eat matzah on Pesach?</p>"
+        },
+        {
+          "title": "“Exodus” obstacle course",
+          "text": "<p>Build a path out of chairs, pillows and rope: “the walls of Egypt,” “the sea,” “the desert.” The leader names an obstacle (“too lazy to get up,” “scared to answer in class”), and each player crosses a stretch saying how he will overcome it. At the end — the finish line: “Freedom!”</p>"
+        },
+        {
+          "title": "Chant",
+          "text": "<p>Pharaoh shouts: “You’re mine — stay put!”</p><p>But I am free — I won’t stay shut!</p><p>G-d brought us out back then, you see —</p><p>and soon again He’ll set us free!</p>"
+        }
+      ],
+      "questions": [
+        "Who are the “two kings” arguing in a person’s heart?",
+        "Why doesn’t the grown-up elephant pull out the stake?",
+        "What labels does the yetzer hara try to stick on us, and how do we get free of them?",
+        "Why did the children recognize G-d first at the sea?",
+        "What does it mean to “leave Egypt” today?"
+      ],
+      "mission": "Beat your “Pharaoh” today: do something you “don’t feel like” doing, with joy — like a free person (get up to pray, help at home, don’t sulk). In the evening, tell how you left your own “Egypt” today.",
+      "chant": "Pharaoh shouts: “You’re mine — stay put!”\nBut I am free — I won’t stay shut!\nG-d brought us out back then, you see —\nand soon again He’ll set us free!"
+    },
+    "adults": {
+      "context": "<p>Mishnah, Pesachim 10:5: Rabban Gamliel says that at the Seder one must explain three things — the Pesach offering, matzah and maror; then: “In every generation a person must see himself as if he himself went out of Egypt,” as it says: “And you shall tell your son on that day: it is because of this that Hashem did for <b>me</b> when I went out of Egypt” (Shemot 13:8); and therefore we must thank the One Who brought us “from slavery to freedom, from sorrow to joy.” These words became part of the Pesach Haggadah.</p><p>The third of the twelve texts — the first from the words of the Sages, the Oral Torah. The Rambam has it as <span class=\"he\">לְהַרְאוֹת</span> — “to show himself”: therefore on this night one eats and drinks reclining, like free people, and drinks four cups of wine (Laws of Chametz and Matzah 7:6–7).</p>",
+      "meaning": "<p><b>Not only the ancestors.</b> “Had the Holy One not brought our fathers out of Egypt, we, our children and grandchildren would still be slaves to Pharaoh” (Haggadah). “Not only our fathers did the Holy One, blessed be He, redeem, but us too with them.”</p><p><b>Every day.</b> The Alter Rebbe (Tanya, ch. 47) reads the Mishnah: “in every generation <i>and every day</i>… as if he went out <i>today</i>.” This is the going-out of the G-dly soul from the prison of the body, through Torah and mitzvot, and especially in the Shema, when one accepts G-d’s unity; that is why the passage of the Exodus is joined to the Shema.</p><p><b>Mitzrayim — meitzarim.</b> In Chassidut Egypt means “narrow places and limits”: in Egypt the people’s mind and emotions were bound by the limits of the physical (Likkutei Torah, Tzav), and leaving one’s limits is needed at every level, even for tzaddikim (Likkutei Torah, Shelach).</p>",
+      "sources": [
+        {
+          "who": "Mishnah",
+          "ref": "Pesachim 10:5",
+          "he": "בְּכָל דּוֹר וָדוֹר חַיָּב אָדָם לִרְאוֹת אֶת עַצְמוֹ כְאִלּוּ הוּא יָצָא מִמִּצְרַיִם, שֶׁנֶּאֱמַר, וְהִגַּדְתָּ לְבִנְךָ",
+          "text": "In every generation a person must see himself as if he himself went out of Egypt, as it says: “And you shall tell your son… because of this Hashem did for me.” Therefore we must thank and praise the One Who did all these miracles for our fathers and for us."
+        },
+        {
+          "who": "The Pesach Haggadah",
+          "ref": "Haggadah, Maggid",
+          "he": "לא את אבותינו בלבד גאל הקדוש ברוך הוא, אלא אף אותנו גאל עמהם",
+          "text": "Not only our fathers did the Holy One, blessed be He, redeem, but us too with them, as it says: “And us He brought out from there” (Devarim 6:23). And at the start of the story: had He not brought our fathers out, we would still be Pharaoh’s slaves."
+        },
+        {
+          "who": "Rambam",
+          "ref": "Mishneh Torah, Laws of Chametz and Matzah 7:6–7",
+          "he": "חַיָּב אָדָם לְהַרְאוֹת אֶת עַצְמוֹ כְּאִלּוּ הוּא בְּעַצְמוֹ יָצָא עַתָּה מִשִּׁעְבּוּד מִצְרַיִם",
+          "text": "A person must show himself as if he himself had just now gone out of Egyptian slavery — as it says: “and remember that you were a slave.” Therefore on this night one eats and drinks reclining, like free people, and everyone — men and women, even a poor man — drinks four cups of wine."
+        },
+        {
+          "who": "Tanya",
+          "ref": "Likkutei Amarim, ch. 47",
+          "he": "בכל דור ודור, – וכל יום ויום – חייב אדם לראות עצמו כאילו הוא יצא היום ממצרים",
+          "text": "In every generation and every day a person should see himself as having gone out of Egypt today: this is the going-out of the G-dly soul from the “prison” of the body to unity with G-d — through Torah and mitzvot, and especially when in the Shema he accepts His unity."
+        },
+        {
+          "who": "Tanya",
+          "ref": "Likkutei Amarim, ch. 9 and 26",
+          "text": "The body is a “small town” over which, like two kings, the G-dly soul and the animal soul wage war (ch. 9). Just as in a wrestling match the sluggish, heavy one loses even if he is stronger, so the yetzer hara is defeated not in gloom but with joy and alacrity (ch. 26)."
+        },
+        {
+          "who": "Talmud",
+          "ref": "Sotah 11b",
+          "he": "וּכְשֶׁנִּגְלָה הַקָּדוֹשׁ בָּרוּךְ הוּא עַל הַיָּם, הֵם הִכִּירוּהוּ תְּחִלָּה",
+          "text": "The children born in Egypt, when G-d revealed Himself at the sea, were the first to recognize Him, saying: “This is my G-d, and I will glorify Him” (Shemot 15:2)."
+        }
+      ],
+      "rebbe": "<p>In the talk of Rosh Chodesh Iyar 5736 the Rebbe said: this must be remembered constantly — the Seder prepares the whole year. “G-d took <i>me</i> out of Egypt — what kindness!” — and this should awaken in a child the wish to do everything for the One Who took him out.</p><p>The Rebbe returned to this text in his talks to children several more times. <b>Not a slave:</b> a Jew cannot be a slave to his yetzer hara and unwanted feelings, as the Egyptians were; when the yetzer hara calls him to act “like an Egyptian,” he should run from that “Egypt.” And although we are still in exile, a Jew lives by the Torah and not by the calculations of exile, knowing he may be taken out today; living “redeemed” brings the true Redemption closer. <b>We were there ourselves:</b> not only great-grandparents left Egypt — we did, fathers and mothers, children and grandchildren; that is why in the Haggadah we say “Who redeemed us and redeemed our fathers,” and that is why we are sure G-d will bring us out of this exile too. <b>The children knew first:</b> the children in Egypt prepared for the Exodus in a special way, above all with the Pesach offering, in which the father included every child (<span class=\"he\">שֶׂה לְבֵית אָבֹת</span>); so at the sea they recognized G-d first — and at the coming Redemption children will recognize Him first too. Our “offering” today is to give something of ours to holiness; and let every child bring his friends along (the Rebbe’s talks to children, “Der Rebbe Redt Tzu Kinder”).</p><p>The Rebbe told children: you can walk out of Egypt in one moment; and the yetzer hara is not the child himself but an intruder trying to boss him around (from an article by R. Naftoli Hertz Pewzner, The Chabad House Compass, Tammuz 5786; a talk of 5744, Torat Menachem 5744, vol. 3).</p>",
+      "practice": "Find your “narrow place” — a habit, a fear, an “I can’t” — and take one step past its boundary today. Each time you say the words about the Exodus in the Shema, remember: “He took me out too — today.”",
+      "questions": [
+        "To “see” or to “show” oneself as having gone out — what is the difference, and what does it add?",
+        "Why does the Alter Rebbe add “and every day”? What is your “Egypt” today?",
+        "What does it teach us that the children recognized G-d first at the sea?"
+      ]
+    }
+  },
+  "de": {
+    "name": "Bechol dor wador",
+    "title": "Jeden Tag aus Ägypten ziehen",
+    "ref": "Mischna, Pessachim 10,5; die Pessach-Haggada",
+    "value": "Freiheit",
+    "translit": "Bechol dor wador chajaw adam lirot et azmo ke’ilu hu jaza miMizrajim",
+    "translation": "In jeder Generation muss sich der Mensch so sehen, als wäre er selbst aus Ägypten ausgezogen.",
+    "words": [
+      {
+        "he": "בְּכָל",
+        "tr": "bechol",
+        "t": "in jeder",
+        "root": "כ-ל-ל"
+      },
+      {
+        "he": "דּוֹר וָדוֹר",
+        "tr": "dor wador",
+        "t": "Generation (und Generation)",
+        "root": "ד-ו-ר",
+        "note": "Die Wiederholung heißt: in jeder, ohne Ausnahme. Der Alte Rebbe fügt hinzu: „und an jedem Tag“ (Tanja, Kap. 47)."
+      },
+      {
+        "he": "חַיָּב",
+        "tr": "chajaw",
+        "t": "muss, ist verpflichtet",
+        "root": "ח-י-ב",
+        "note": "Das ist kein Rat, sondern eine Pflicht."
+      },
+      {
+        "he": "אָדָם",
+        "tr": "adam",
+        "t": "der Mensch",
+        "note": "Jeder — Erwachsene und Kinder."
+      },
+      {
+        "he": "לִרְאוֹת",
+        "tr": "lirot",
+        "t": "sehen",
+        "root": "ר-א-ה",
+        "note": "Beim Rambam: לְהַרְאוֹת, „zeigen“: Freiheit soll man auch im Verhalten sehen."
+      },
+      {
+        "he": "אֶת עַצְמוֹ",
+        "tr": "et azmo",
+        "t": "sich selbst",
+        "root": "ע-צ-מ"
+      },
+      {
+        "he": "כְּאִלּוּ",
+        "tr": "ke’ilu",
+        "t": "als ob"
+      },
+      {
+        "he": "הוּא יָצָא",
+        "tr": "hu jaza",
+        "t": "er ist ausgezogen",
+        "root": "י-צ-א",
+        "note": "Er selbst — nicht nur die Vorfahren: „Nicht nur unsere Väter hat der Heilige erlöst, sondern auch uns mit ihnen“ (Haggada)."
+      },
+      {
+        "he": "מִמִּצְרָיִם",
+        "tr": "miMizrajim",
+        "t": "aus Ägypten",
+        "note": "In der Chassidut klingt Mizrajim wie Mezarim — „Engen, Grenzen“: aus Ägypten ziehen heißt, über die eigenen Grenzen hinausgehen."
+      }
+    ],
+    "kids": {
+      "idea": "Unsere Vorfahren waren Sklaven des Pharao in Ägypten, und G-tt hat sie in die Freiheit geführt. Aber die Haggada sagt: Er hat auch uns herausgeführt! Darum sind wir auch heute frei: Kein „Pharao“ in uns — Faulheit, Angst, eine schlechte Gewohnheit — darf uns herumkommandieren. Aus deinem eigenen „Ägypten“ kannst du in einer Minute ausziehen. Und so wie G-tt uns damals herausgeführt hat, wird Er uns auch aus dem heutigen Exil herausführen — wenn Moschiach kommt.",
+      "images": [
+        "Zwei Könige kämpfen um eine kleine Stadt: Jeder will darin herrschen. So streiten im Herzen des Menschen der gute und der böse Trieb (Tanja, Kap. 9). Wem gibst du die Schlüssel der Stadt?",
+        "Der Jezer Hara klebt uns gern Etiketten auf: „Ich bin ungeschickt“, „Ich esse nie Gemüse“, „Ich schaffe das nicht“. Ein Etikett auf einem Glas hilft, Zucker und Mehl nicht zu verwechseln, aber so ein Etikett hindert dich nur am Wachsen. So ziehst du es ab: 1) Frag dich — hilft mir dieser Gedanke? 2) Wenn nicht, sag: „Du kommst vom Jezer Hara, du hilfst mir nicht — tschüss!“",
+        "Zwei Ringer: Einer ist fröhlich und zuversichtlich, der andere traurig und schlapp. Wer gewinnt? Selbst wenn der Traurige stärker ist, verliert er. So ist es auch mit dem Jezer Hara — man besiegt ihn mit Freude (Tanja, Kap. 26)."
+      ],
+      "stories": [
+        {
+          "title": "Der Elefant und der Pflock",
+          "text": "<p>Wenn ein Elefantenbaby noch ganz klein ist, bindet der Dompteur sein Bein mit einer Kette an einen Pflock in der Erde. Der kleine Elefant zieht mit aller Kraft — aber die Kette ist stark und der Pflock steckt tief. Am Ende hört er auf, es zu versuchen.</p><p>Der Elefant wird riesig und stark: Er könnte den Pflock mit einer Bewegung herausziehen. Aber er versucht es nicht einmal. Warum? Ihn hält nicht die Kette, sondern eine Erinnerung: „Ich kann mich nicht befreien.“</p><p>Oft hält auch uns keine echte Kette fest, sondern der Gedanke „Ich schaffe das nicht“. Heute ist der Tag, frei zu werden!</p>"
+        },
+        {
+          "title": "Der König und der Arme",
+          "text": "<p>Der Alte Rebbe erzählt im Tanja (Kap. 46) ein Gleichnis. Ein großer König sah einen Mann, der neben einem Müllhaufen im Schmutz lag — den ärmsten, unglücklichsten Menschen. Und der König kam selbst mit all seinen Ministern zu ihm herab, hob ihn auf, brachte ihn in den Palast — in das innerste Zimmer, wo sonst niemand hineinkommt — und machte ihn zu seinem engen Freund. Wie sehr wird dieser Mann den König lieben!</p><p>So kam G-tt Selbst nach Ägypten herab und führte uns heraus, um uns zu Sich zu bringen. Und wir versuchen dafür, für Ihn zu leben.</p>"
+        },
+        {
+          "title": "Die Kinder erkannten Ihn zuerst",
+          "text": "<p>Als G-tt das Meer spaltete und Sich dem Volk zeigte, erkannten Ihn zuerst die Kinder — die in Ägypten geboren und aufgewachsen waren. Sie riefen: „Das ist mein G-tt, und ich will Ihn preisen!“ (Sota 11b).</p><p>Der Rebbe erklärte: Die Kinder bereiteten sich besonders auf den Auszug vor — mit Lernen und Mizwot, vor allem mit der Mizwa des Pessachopfers, in das der Vater alle seine Kinder einschloss. Und so wie die Kinder damals G-tt zuerst erkannten, so werden bei der kommenden Erlösung die Kinder Ihn zuerst erkennen.</p>"
+        }
+      ],
+      "activities": [
+        {
+          "title": "Ein Schritt über die Grenze",
+          "text": "<p>Legt zwei Stöcke (oder zwei Klebestreifen) mit etwas Abstand auf den Boden. Reihum überquert jeder den Raum dazwischen mit höchstens vier Schritten. Der Letzte macht einen großen Schritt über die Linie — und wo er landet, ist jetzt die neue Grenze. Wiederholt das: Die Grenze rückt immer weiter! So ziehen wir aus unseren „engen Orten“ aus.</p>"
+        },
+        {
+          "title": "Weg mit den Etiketten!",
+          "text": "<p>Schreibt auf Klebezettel die „Etiketten“, die uns aufhalten: „Ich kann das nicht“, „Ich bin zu faul“, „Das klappt nie“. Klebt sie auf ein großes Blatt. Reihum reißt jeder einen Zettel ab und schreibt einen freien Gedanken an seine Stelle: „Ich lerne es“, „Ich versuche es“, „G-tt hilft mir“.</p>"
+        },
+        {
+          "title": "Experiment: Chamez und Mazza",
+          "text": "<p>Mischt in zwei Schüsseln Mehl mit warmem Wasser; in eine gebt ein wenig Hefe und Zucker. Nach einer halben Stunde geht der Teig mit Hefe auf und „bläht sich“, der andere bleibt flach wie Mazza. Die Chassidut vergleicht Chamez mit Stolz und Faulheit, die einen Menschen „aufblähen“, und Mazza mit Einfachheit und Bescheidenheit. Was meinst du, warum essen wir an Pessach Mazza?</p>"
+        },
+        {
+          "title": "Hindernisparcours „Auszug“",
+          "text": "<p>Baut aus Stühlen, Kissen und einem Seil einen Weg: „die Mauern Ägyptens“, „das Meer“, „die Wüste“. Der Spielleiter nennt ein Hindernis („zu faul zum Aufstehen“, „Angst, vor der Klasse zu antworten“), und jeder überwindet eine Strecke und sagt, wie er es schafft. Am Ende — das Ziel: „Freiheit!“</p>"
+        },
+        {
+          "title": "Spruch zum Mitsprechen",
+          "text": "<p>Pharao ruft: „Du bleibst bei mir!“</p><p>Doch ich bin frei — ich geh von hier!</p><p>G-tt hat uns damals rausgeführt —</p><p>bald wieder, wie es Ihm gebührt!</p>"
+        }
+      ],
+      "questions": [
+        "Wer sind die „zwei Könige“, die im Herzen des Menschen streiten?",
+        "Warum zieht der große Elefant den Pflock nicht heraus?",
+        "Welche Etiketten will uns der Jezer Hara aufkleben, und wie werden wir sie los?",
+        "Warum erkannten die Kinder G-tt am Meer zuerst?",
+        "Was bedeutet es heute, „aus Ägypten zu ziehen“?"
+      ],
+      "mission": "Besiege heute deinen „Pharao“: Tu mit Freude etwas, wozu du „keine Lust“ hast — wie ein freier Mensch (steh zum Gebet auf, hilf zu Hause, sei nicht launisch). Erzähl am Abend, wie du heute aus deinem eigenen „Ägypten“ ausgezogen bist.",
+      "chant": "Pharao ruft: „Du bleibst bei mir!“\nDoch ich bin frei — ich geh von hier!\nG-tt hat uns damals rausgeführt —\nbald wieder, wie es Ihm gebührt!"
+    },
+    "adults": {
+      "context": "<p>Mischna, Pessachim 10,5: Raban Gamliel sagt, dass man beim Seder drei Dinge erklären muss — das Pessachopfer, die Mazza und das Maror; dann: „In jeder Generation muss sich der Mensch so sehen, als wäre er selbst aus Ägypten ausgezogen“, wie es heißt: „Und erzähle deinem Sohn an jenem Tag: Deswegen hat Haschem <b>mir</b> getan, als ich aus Ägypten zog“ (Schemot 13,8); und darum müssen wir Dem danken, der uns „aus der Knechtschaft zur Freiheit, aus Kummer zur Freude“ geführt hat. Diese Worte wurden Teil der Pessach-Haggada.</p><p>Der dritte der zwölf Texte — der erste aus den Worten der Weisen, der Mündlichen Tora. Der Rambam bringt ihn als <span class=\"he\">לְהַרְאוֹת</span> — „sich zeigen“: Darum isst und trinkt man in dieser Nacht angelehnt, wie freie Menschen, und trinkt vier Becher Wein (Gesetze über Chamez und Mazza 7,6–7).</p>",
+      "meaning": "<p><b>Nicht nur die Vorfahren.</b> „Hätte der Heilige unsere Väter nicht aus Ägypten geführt, wären wir, unsere Kinder und Enkel noch Sklaven des Pharao“ (Haggada). „Nicht nur unsere Väter hat der Heilige, gelobt sei Er, erlöst, sondern auch uns mit ihnen.“</p><p><b>Jeden Tag.</b> Der Alte Rebbe (Tanja, Kap. 47) liest die Mischna so: „in jeder Generation <i>und an jedem Tag</i> … als wäre er <i>heute</i> ausgezogen“. Das ist der Auszug der g-ttlichen Seele aus dem Gefängnis des Körpers, durch Tora und Mizwot und besonders im Schma, wenn man G-ttes Einheit annimmt; darum ist der Abschnitt vom Auszug mit dem Schma verbunden.</p><p><b>Mizrajim — Mezarim.</b> In der Chassidut bedeutet Ägypten „Engen und Grenzen“: In Ägypten waren Verstand und Gefühle des Volkes von den Grenzen des Materiellen gebunden (Likkutej Tora, Zaw), und aus den eigenen Grenzen auszuziehen ist auf jeder Stufe nötig, sogar für Zaddikim (Likkutej Tora, Schelach).</p>",
+      "sources": [
+        {
+          "who": "Mischna",
+          "ref": "Pessachim 10,5",
+          "he": "בְּכָל דּוֹר וָדוֹר חַיָּב אָדָם לִרְאוֹת אֶת עַצְמוֹ כְאִלּוּ הוּא יָצָא מִמִּצְרַיִם, שֶׁנֶּאֱמַר, וְהִגַּדְתָּ לְבִנְךָ",
+          "text": "In jeder Generation muss sich der Mensch so sehen, als wäre er selbst aus Ägypten ausgezogen, wie es heißt: „Und erzähle deinem Sohn … deswegen hat Haschem mir getan.“ Darum müssen wir Dem danken und Ihn loben, der unseren Vätern und uns all diese Wunder getan hat."
+        },
+        {
+          "who": "Die Pessach-Haggada",
+          "ref": "Haggada, Maggid",
+          "he": "לא את אבותינו בלבד גאל הקדוש ברוך הוא, אלא אף אותנו גאל עמהם",
+          "text": "Nicht nur unsere Väter hat der Heilige, gelobt sei Er, erlöst, sondern auch uns mit ihnen, wie es heißt: „Und uns hat Er von dort herausgeführt“ (Dewarim 6,23). Und am Anfang der Erzählung: Hätte Er die Väter nicht herausgeführt, wären wir noch Sklaven des Pharao."
+        },
+        {
+          "who": "Rambam",
+          "ref": "Mischne Tora, Gesetze über Chamez und Mazza 7,6–7",
+          "he": "חַיָּב אָדָם לְהַרְאוֹת אֶת עַצְמוֹ כְּאִלּוּ הוּא בְּעַצְמוֹ יָצָא עַתָּה מִשִּׁעְבּוּד מִצְרַיִם",
+          "text": "Der Mensch muss sich so zeigen, als wäre er selbst gerade jetzt aus der ägyptischen Knechtschaft ausgezogen — wie es heißt: „und denke daran, dass du ein Sklave warst“. Darum isst und trinkt man in dieser Nacht angelehnt, wie Freie, und jeder — Männer und Frauen, sogar ein Armer — trinkt vier Becher Wein."
+        },
+        {
+          "who": "Tanja",
+          "ref": "Likkutej Amarim, Kap. 47",
+          "he": "בכל דור ודור, – וכל יום ויום – חייב אדם לראות עצמו כאילו הוא יצא היום ממצרים",
+          "text": "In jeder Generation und an jedem Tag soll sich der Mensch so sehen, als wäre er heute aus Ägypten ausgezogen: Das ist der Auszug der g-ttlichen Seele aus dem „Gefängnis“ des Körpers zur Einheit mit G-tt — durch Tora und Mizwot und besonders, wenn er im Schma Seine Einheit annimmt."
+        },
+        {
+          "who": "Tanja",
+          "ref": "Likkutej Amarim, Kap. 9 und 26",
+          "text": "Der Körper ist eine „kleine Stadt“, um die wie zwei Könige die g-ttliche Seele und die tierische Seele kämpfen (Kap. 9). So wie im Ringkampf der Träge und Schwerfällige verliert, auch wenn er stärker ist, so besiegt man den Jezer Hara nicht in Traurigkeit, sondern mit Freude und Eifer (Kap. 26)."
+        },
+        {
+          "who": "Talmud",
+          "ref": "Sota 11b",
+          "he": "וּכְשֶׁנִּגְלָה הַקָּדוֹשׁ בָּרוּךְ הוּא עַל הַיָּם, הֵם הִכִּירוּהוּ תְּחִלָּה",
+          "text": "Die in Ägypten geborenen Kinder erkannten G-tt zuerst, als Er Sich am Meer offenbarte, und sagten: „Das ist mein G-tt, und ich will Ihn preisen“ (Schemot 15,2)."
+        }
+      ],
+      "rebbe": "<p>In der Rede von Rosch Chodesch Ijar 5736 sagte der Rebbe: Daran muss man ständig denken — der Seder bereitet das ganze Jahr vor. „G-tt hat <i>mich</i> aus Ägypten geführt — welche Güte!“ — und das soll in einem Kind den Wunsch wecken, alles für Den zu tun, der es herausgeführt hat.</p><p>Der Rebbe kam in seinen Reden an Kinder noch mehrmals auf diesen Text zurück. <b>Kein Sklave sein:</b> Ein Jude kann kein Sklave seines Jezer Hara und unerwünschter Gefühle sein wie die Ägypter; wenn der Jezer Hara ihn ruft, sich „ägyptisch“ zu benehmen, soll er aus diesem „Ägypten“ fliehen. Und obwohl wir noch im Exil sind, lebt ein Jude nach der Tora und nicht nach den Berechnungen des Exils — im Wissen, dass er schon heute herausgeführt werden kann; „erlöst“ zu leben bringt die wahre Erlösung näher. <b>Wir waren selbst dort:</b> Nicht nur die Urgroßeltern zogen aus Ägypten — wir, Väter und Mütter, Kinder und Enkel; darum sagen wir in der Haggada „der uns erlöst hat und unsere Väter erlöst hat“, und darum sind wir sicher, dass G-tt uns auch aus diesem Exil herausführt. <b>Die Kinder erkannten Ihn zuerst:</b> Die Kinder in Ägypten bereiteten sich besonders auf den Auszug vor, vor allem mit dem Pessachopfer, in das der Vater jedes Kind einschloss (<span class=\"he\">שֶׂה לְבֵית אָבֹת</span>); darum erkannten sie G-tt am Meer zuerst — und bei der kommenden Erlösung werden Kinder Ihn auch zuerst erkennen. Unser „Opfer“ heute ist, etwas von uns der Heiligkeit zu geben; und jedes Kind soll seine Freunde mitnehmen (die Reden des Rebben an Kinder, „Der Rebbe Redt Zu Kinder“).</p><p>Der Rebbe sagte Kindern: Aus Ägypten kann man in einem Augenblick ausziehen; und der Jezer Hara ist nicht das Kind selbst, sondern ein Eindringling, der es herumkommandieren will (nach einem Artikel von R. Naftoli Hertz Pewzner, The Chabad House Compass, Tammus 5786; eine Rede von 5744, Torat Menachem 5744, Bd. 3).</p>",
+      "practice": "Finde deine „Enge“ — eine Gewohnheit, eine Angst, ein „Ich kann nicht“ — und mach heute einen Schritt über ihre Grenze. Jedes Mal, wenn du im Schma die Worte vom Auszug sagst, denk daran: „Auch mich hat Er herausgeführt — heute.“",
+      "questions": [
+        "Sich als ausgezogen „sehen“ oder „zeigen“ — was ist der Unterschied, und was bringt er?",
+        "Warum fügt der Alte Rebbe „und an jedem Tag“ hinzu? Was ist heute dein „Ägypten“?",
+        "Was lehrt uns, dass die Kinder G-tt am Meer zuerst erkannten?"
+      ]
+    }
+  }
+}
