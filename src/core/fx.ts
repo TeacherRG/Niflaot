@@ -102,7 +102,8 @@ function play(fx: Fx, pitch = 1) {
  * The sound and the vibration of an event. `streak` — the right answers in a row: each one a semitone higher
  * (up to 8), as Duolingo does.
  */
-export function feedback(fx: Fx, streak = 0) {
+export function feedback(fx: Fx, streak = 0, target?: Element | null) {
+  flash(target === undefined ? tapped() : target, fx === 'wrong' ? 'wrong' : fx === 'right' || fx === 'pair' || fx === 'combo' ? 'right' : null);
   if (soundOn()) play(fx, fx === 'right' ? 2 ** (Math.min(8, Math.max(0, streak - 1)) / 12) : 1);
   if (vibeOn() && canVibe()) {
     try {
@@ -134,5 +135,90 @@ export function celebrate(size: 'small' | 'big' | 'grand', adults = false) {
       fire({ particleCount: Math.round(70 * k), angle: 60, spread: 60, startVelocity: 55, origin: { x: 0, y: 0.7 }, colors });
       fire({ particleCount: Math.round(70 * k), angle: 120, spread: 60, startVelocity: 55, origin: { x: 1, y: 0.7 }, colors });
     }, 350);
+  }
+}
+
+/* ───────── the motion of the games: one set for all (owner, 13.12.2026: «больше анимации») ───────── */
+
+/** «reduce motion» — no element moves */
+export const still = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** the button just pressed (the answer, the tile) — what a right / wrong answer moves when the game names nothing */
+function tapped(): Element | null {
+  const a = typeof document !== 'undefined' ? document.activeElement : null;
+  return a instanceof HTMLButtonElement && a.closest('main') ? a : null;
+}
+
+export type Flash = 'right' | 'wrong' | 'pop' | 'bump';
+const FRAMES: Record<Flash, [Keyframe[], number]> = {
+  right: [
+    [
+      { transform: 'scale(1)', boxShadow: '0 0 0 0 rgba(42,116,72,0)' },
+      { transform: 'scale(1.08)', boxShadow: '0 0 0 6px rgba(42,116,72,.28)', offset: 0.35 },
+      { transform: 'scale(1)', boxShadow: '0 0 0 0 rgba(42,116,72,0)' },
+    ],
+    420,
+  ],
+  wrong: [
+    [
+      { transform: 'translateX(0)' },
+      { transform: 'translateX(-7px)' },
+      { transform: 'translateX(6px)' },
+      { transform: 'translateX(-4px)' },
+      { transform: 'translateX(3px)' },
+      { transform: 'translateX(0)' },
+    ],
+    380,
+  ],
+  pop: [
+    [{ transform: 'scale(.6)', opacity: 0 }, { transform: 'scale(1.12)', opacity: 1, offset: 0.6 }, { transform: 'scale(1)', opacity: 1 }],
+    460,
+  ],
+  bump: [[{ transform: 'scale(1)' }, { transform: 'scale(1.25)', offset: 0.4 }, { transform: 'scale(1)' }], 360],
+};
+
+/** a right answer swells with a green glow, a wrong one shakes, something new pops in; one or several elements */
+export function flash(el: Element | Iterable<Element> | null | undefined, kind: Flash | null) {
+  if (!el || !kind || still()) return;
+  const [frames, ms] = FRAMES[kind];
+  const list = el instanceof Element ? [el] : [...el];
+  list.forEach((e, i) => {
+    try {
+      (e as HTMLElement).animate?.(frames, { duration: ms, delay: kind === 'pop' ? i * 60 : 0, easing: 'cubic-bezier(.3,.7,.4,1)' });
+    } catch {}
+  });
+}
+
+/** the coins fly from `from` into the counter in the top bar, which then bumps (no counter on screen — nothing) */
+export function flyCoins(from: DOMRect, n: number, src: string) {
+  if (still() || typeof document === 'undefined') return;
+  const chip = document.querySelector<HTMLElement>('.coin-chip');
+  if (!chip || !chip.offsetParent) return;
+  const to = chip.getBoundingClientRect();
+  const k = Math.min(6, Math.max(1, n));
+  for (let i = 0; i < k; i++) {
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = '';
+    img.className = 'fx-coin';
+    const x0 = from.left + from.width / 2 - 12 + (i - (k - 1) / 2) * 14;
+    const y0 = from.top + from.height / 2 - 12;
+    const dx = to.left + to.width / 2 - 12 - x0;
+    const dy = to.top + to.height / 2 - 12 - y0;
+    img.style.left = `${x0}px`;
+    img.style.top = `${y0}px`;
+    document.body.appendChild(img);
+    const a = img.animate(
+      [
+        { transform: 'translate(0,0) scale(.6)', opacity: 0 },
+        { transform: `translate(${dx * 0.15}px,${dy * 0.15 - 50}px) scale(1.15)`, opacity: 1, offset: 0.25 },
+        { transform: `translate(${dx}px,${dy}px) scale(.7)`, opacity: 0.9 },
+      ],
+      { duration: 850, delay: i * 90, easing: 'cubic-bezier(.5,0,.7,1)', fill: 'forwards' },
+    );
+    a.onfinish = () => {
+      img.remove();
+      if (i === k - 1) flash(chip, 'bump');
+    };
   }
 }

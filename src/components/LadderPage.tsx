@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { WinHero } from './GameWin';
 import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
 import { Colophon } from './Colophon';
@@ -288,7 +289,15 @@ export function LadderPage() {
 
         {done && (
           <section className="zip-win" aria-live="polite">
-            <h2>{gaveUp ? t('wl.lostH') : steps === ladder.best && !cur.h.length ? t('wl.perfect') : t('wl.won')}</h2>
+            <WinHero
+              outcome={gaveUp ? 'lost' : steps === ladder.best && !cur.h.length ? 'perfect' : 'won'}
+              title={gaveUp ? t('wl.lostH') : steps === ladder.best && !cur.h.length ? t('wl.perfect') : t('wl.won')}
+              stats={[
+                ...(gaveUp ? [] : [{ icon: '🪜', label: t('win.steps'), value: steps }]),
+                ...(cur.h.length ? [{ icon: '💡', label: t('win.hints'), value: cur.h.length }] : []),
+                { icon: '🔥', label: t('win.streak'), value: st.streak },
+              ]}
+            />
             {!gaveUp && <p className="zip-win-stats">{t('wl.vsBest', { k: steps, best: ladder.best, h: cur.h.length })}</p>}
             {(gaveUp || steps > ladder.best) && (
               <>

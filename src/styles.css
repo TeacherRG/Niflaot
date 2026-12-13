@@ -5724,3 +5724,34 @@ html[dir='rtl'] .hp-arr-back,html[dir='rtl'] .hp-arr{display:inline-block;transf
   .sd-v .shacharit-duo{row-gap:.4em}
   .sd-v .shacharit-duo .shacharit-pair-words{gap:.2em}
 }
+
+/* ───────── Игры: единый экран победы и движение (владелец, 13.12.2026) ───────── */
+.fx-coin{position:fixed;width:24px;height:24px;z-index:210;pointer-events:none}
+.zip-win,.ml-result{animation:gw-in .5s cubic-bezier(.2,.8,.3,1) both}
+@keyframes gw-in{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.gw{display:flex;flex-direction:column;align-items:center;gap:4px;margin-bottom:6px}
+.gw-medal{position:relative;width:86px;height:86px;display:grid;place-items:center;margin:2px auto 4px}
+.gw-badge{position:relative;font-size:52px;line-height:1;animation:gw-pop .7s cubic-bezier(.3,1.6,.5,1) .1s both;filter:drop-shadow(0 4px 8px rgba(164,124,47,.35))}
+.gw.lost .gw-badge{font-size:44px;filter:none}
+.gw-rays{position:absolute;inset:-14px;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(216,181,101,.42) 0 10deg,transparent 10deg 30deg);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);animation:gw-spin 9s linear infinite,gw-fade .6s ease both}
+.gw.won .gw-rays{opacity:.6}
+@keyframes gw-pop{from{transform:scale(0) rotate(-25deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes gw-spin{to{transform:rotate(360deg)}}
+@keyframes gw-fade{from{opacity:0}}
+.gw-title{margin:0;font-family:var(--f-display);font-size:28px;animation:gw-in .5s ease .2s both}
+.gw-sub{margin:0;color:var(--ink-2);animation:gw-in .5s ease .3s both}
+.gw-record{margin:6px 0 0;padding:4px 14px;border-radius:999px;background:linear-gradient(90deg,var(--gold-soft),color-mix(in srgb,var(--gold) 35%,var(--gold-soft)),var(--gold-soft));background-size:200% 100%;border:1px solid var(--gold-line);color:var(--gold-deep);font-weight:700;font-size:14px;animation:gw-pop .6s cubic-bezier(.3,1.6,.5,1) .5s both,gw-shine 2.4s linear 1.1s infinite}
+@keyframes gw-shine{to{background-position:-200% 0}}
+.gw-tiles{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:10px 0 2px;padding:0;width:100%}
+.gw-tile{min-width:62px;max-width:118px;flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 10px;border:1px solid var(--line-soft,var(--line));border-radius:14px;background:var(--surface-2,var(--surface));animation:gw-in .45s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(.25s + var(--i,0) * .14s)}
+.gw-tile .gw-ic{font-size:18px;line-height:1.2}
+.gw-tile b{font-family:var(--f-num);font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--ink)}
+.gw-tile small{font-size:12px;color:var(--muted)}
+.gw-tile.coins{border-color:var(--gold-line);background:var(--gold-soft)}
+.gw-tile.coins img{display:block;animation:gw-coin 1.2s ease-in-out calc(.5s + var(--i,0) * .14s) 2}
+.gw-tile.coins b{color:var(--gold-deep)}
+@keyframes gw-coin{50%{transform:rotateY(180deg) scale(1.1)}}
+@media (prefers-reduced-motion:reduce){.zip-win,.ml-result,.gw-badge,.gw-rays,.gw-title,.gw-sub,.gw-record,.gw-tile,.gw-tile.coins img{animation:none}}
+.wl-ladder:not(.small) .wl-rung{animation:gw-rung .4s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes gw-rung{from{opacity:0;transform:translateY(-10px) scale(.94)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.wl-ladder:not(.small) .wl-rung{animation:none}}

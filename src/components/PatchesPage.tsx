@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react';
+import { WinHero } from './GameWin';
 import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
 import { Colophon } from './Colophon';
@@ -404,11 +405,18 @@ export function PatchesPage() {
 
         {won && (
           <section className="zip-win" aria-live="polite" ref={winCard}>
-            <h2>{t('patches.won')}</h2>
+            <WinHero
+              outcome={!won.hints && won.mistakes <= 1 ? 'perfect' : 'won'}
+              title={t('patches.won')}
+              badge={won.record ? t('win.record') : undefined}
+              stats={[
+                { icon: '⏱', label: t('win.time'), value: won.sec, show: clock },
+                { icon: '✖', label: t('win.mistakes'), value: won.mistakes },
+                { icon: '💡', label: t('win.hints'), value: won.hints },
+                { icon: '📶', label: t('win.level'), value: won.to },
+              ]}
+            />
             <p className="zip-win-stats">
-              {t('patches.stats', { time: clock(won.sec), mistakes: won.mistakes, hints: won.hints })}
-              {won.record && <span className="zip-record"> · {t('zip.record')}</span>}
-              <br />
               <b>
                 {won.to > won.from
                   ? t('patches.up', { k: won.to, size: size(won.to) })

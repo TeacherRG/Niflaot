@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
 import { COINS_EVENT, type CoinNews } from '../core/coins';
+import { flyCoins } from '../core/fx';
 import coin from '../assets/coins/coin-72.webp';
 import chest from '../assets/coins/chest-72.webp';
 
@@ -8,6 +9,14 @@ import chest from '../assets/coins/chest-72.webp';
 export function CoinToast() {
   const { t } = useI18n();
   const [news, setNews] = useState<(CoinNews & { k: number }) | null>(null);
+  const box = useRef<HTMLAnchorElement>(null);
+  // the coins of the note fly into the counter of the top bar
+  useEffect(() => {
+    if (!news || !box.current) return;
+    const r = box.current.getBoundingClientRect();
+    const id = window.setTimeout(() => flyCoins(r, news.gained, coin), 350);
+    return () => clearTimeout(id);
+  }, [news]);
   useEffect(() => {
     let timer = 0;
     const on = (e: Event) => {
@@ -23,7 +32,7 @@ export function CoinToast() {
   return (
     <div className="coin-toast-live no-print" role="status" aria-live="polite">
       {news && (
-        <a className={`coin-toast${news.chest ? ' chest' : ''}`} href="#/coins" key={news.k}>
+        <a ref={box} className={`coin-toast${news.chest ? ' chest' : ''}`} href="#/coins" key={news.k}>
           <img src={news.chest ? chest : coin} alt="" width={30} height={30} />
           <b>+{news.gained}</b>
           <span>{news.chest ? t('coins.toastChest') : news.doubled ? t('coins.toastDouble') : t('coins.name')}</span>

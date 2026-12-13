@@ -14,6 +14,7 @@ import { letterName } from '../core/letterNames';
 import { readHebrew } from '../core/translit';
 import { inDeck, loadDict, markKnown, markLearn, useWordStore, type Dict, type WordLang } from '../core/words';
 import { rng, shuffle, skeleton } from '../core/groups';
+import { WinHero } from './GameWin';
 import { Coach, DifficultyPicker, GameClock, HebrewBadge, clockText, useCoach, useDifficulty, useGameClock, type CoachStep, type Difficulty } from './GameKit';
 import {
   ALEPH_BET,
@@ -158,7 +159,7 @@ export function WordDayPage() {
       earn('answer', `wd:${today}`);
       celebrate(g.length <= 3 ? 'big' : 'small', adults);
       feedback(g.length <= 2 ? 'perfect' : 'finish');
-    } else feedback(over ? 'wrong' : 'pair');
+    } else feedback(over ? 'wrong' : 'pair', 0, null);
     if (over) markStudied();
   }, [done, forms, typed, known, guesses, answer, store, today, adults, hints, t]);
 
@@ -447,7 +448,16 @@ export function WordDayPage() {
 
         {done && (
           <section className="zip-win" aria-live="polite">
-            <h2>{won ? t(guesses.length <= 2 ? 'wd.wonFast' : 'wd.won') : t('wd.lostH')}</h2>
+            <WinHero
+              outcome={won ? (guesses.length <= 2 && !hints ? 'perfect' : 'won') : 'lost'}
+              title={won ? t(guesses.length <= 2 ? 'wd.wonFast' : 'wd.won') : t('wd.lostH')}
+              stats={[
+                ...(won ? [{ icon: '🎯', label: t('win.tries'), value: guesses.length }] : []),
+                { icon: '⏱', label: t('win.time'), value: Math.round(ms / 1000), show: (v: number) => clockText(v * 1000) },
+                ...(hints ? [{ icon: '💡', label: t('win.hints'), value: hints }] : []),
+                { icon: '🔥', label: t('win.streak'), value: st.streak },
+              ]}
+            />
             <p className="wd-answer">
               <span className="he" lang="he">
                 {word.he}
@@ -483,7 +493,6 @@ export function WordDayPage() {
             <pre className="grp-squares" aria-hidden="true">
               {squares(guesses, answer)}
             </pre>
-            <p className="wd-time">⏱ {t('gk.time', { t: clockText(ms) })}</p>
             <p className="zip-win-stats">
               {t('grp.stats', {
                 played: st.played,

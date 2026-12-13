@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { WinHero } from './GameWin';
 import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
 import { Colophon } from './Colophon';
@@ -852,7 +853,14 @@ function Game({ text, index, store, setStore }: { text: MeltText; index: number;
             )}
             {(result.outcome === 'learned' || result.outcome === 'review' || result.outcome === 'practice') && (
               <>
-                <p className="ml-res-h">{t(result.outcome === 'learned' ? 'ml.learned' : 'ml.reviewOk')}</p>
+                <WinHero
+                  outcome={result.errors ? 'won' : 'perfect'}
+                  title={t(result.outcome === 'learned' ? 'ml.learned' : 'ml.reviewOk')}
+                  stats={[
+                    { icon: '♥', label: t('win.lives'), value: Math.max(0, 3 - result.errors) },
+                    ...(result.outcome !== 'practice' && result.days ? [{ icon: '📅', label: t('win.days'), value: result.days }] : []),
+                  ]}
+                />
                 <p>{result.outcome === 'practice' ? t('ml.practiceP') : result.outcome === 'learned' ? t('ml.learnedP') : t('ml.reviewP', { n: result.days })}</p>
                 {nextHref && (
                   <a className="btn primary" href={nextHref}>

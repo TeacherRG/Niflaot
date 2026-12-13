@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
+import { WinHero } from './GameWin';
 import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
 import { Colophon } from './Colophon';
@@ -581,7 +582,14 @@ function Game({ list, p, store, setStore }: { list: ChainList; p: number; store:
             )}
             {(result.outcome === 'learned' || result.outcome === 'review' || result.outcome === 'practice') && (
               <>
-                <p className="ml-res-h">{t(result.outcome === 'learned' ? 'ch.learned' : 'ml.reviewOk')}</p>
+                <WinHero
+                  outcome={result.errors ? 'won' : 'perfect'}
+                  title={t(result.outcome === 'learned' ? 'ch.learned' : 'ml.reviewOk')}
+                  stats={[
+                    { icon: '♥', label: t('win.lives'), value: Math.max(0, 3 - result.errors) },
+                    ...(result.outcome !== 'practice' && result.days ? [{ icon: '📅', label: t('win.days'), value: result.days }] : []),
+                  ]}
+                />
                 <p>{result.outcome === 'practice' ? t('ch.practiceP') : result.outcome === 'learned' ? t('ch.learnedP') : t('ml.reviewP', { n: result.days })}</p>
                 {nextPart >= 0 && (
                   <a className="btn primary" href={`#/chain/${list.id}/${nextPart + 1}`}>

@@ -12,6 +12,7 @@ import { track } from '../core/analytics';
 import { routeLink, type Ref } from '../core/site';
 import { gematria } from '../core/gematria';
 import { loadDict, type Dict, type WordLang } from '../core/words';
+import { WinHero } from './GameWin';
 import { Coach, DifficultyPicker, GameClock, HebrewBadge, clockText, useCoach, useDifficulty, useGameClock, type CoachStep, type Difficulty } from './GameKit';
 import {
   MISTAKES,
@@ -145,7 +146,7 @@ export function GroupsPage() {
         feedback(after.mistakes ? 'finish' : 'perfect');
       }
     } else {
-      feedback('wrong');
+      feedback('wrong', 0, null);
       setShake(true);
       setTimeout(() => setShake(false), 450);
       setMsg(after.done ? t('grp.lost') : after.lastAway ? t('grp.oneAway') : t('grp.wrong'));
@@ -281,11 +282,18 @@ export function GroupsPage() {
 
         {played.done && (
           <section className="zip-win" aria-live="polite">
-            <h2>{played.won ? t(played.mistakes ? 'grp.won' : 'grp.perfect') : t('grp.lostH')}</h2>
+            <WinHero
+              outcome={played.won ? (played.mistakes ? 'won' : 'perfect') : 'lost'}
+              title={played.won ? t(played.mistakes ? 'grp.won' : 'grp.perfect') : t('grp.lostH')}
+              stats={[
+                { icon: '✖', label: t('win.mistakes'), value: played.mistakes },
+                { icon: '⏱', label: t('win.time'), value: Math.round(ms / 1000), show: (v: number) => clockText(v * 1000) },
+                { icon: '🔥', label: t('win.streak'), value: st.streak },
+              ]}
+            />
             <pre className="grp-squares" aria-hidden="true">
               {squares(puzzle, guesses)}
             </pre>
-            <p className="wd-time">⏱ {t('gk.time', { t: clockText(ms) })}</p>
             <p className="zip-win-stats">{t('grp.stats', st)}</p>
             <h3>{t('grp.explain')}</h3>
             {puzzle.groups.map((g, k) => (

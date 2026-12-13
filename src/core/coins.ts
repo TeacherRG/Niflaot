@@ -129,7 +129,10 @@ export interface CoinNews {
 }
 /** The «+N» pop-up for coins credited elsewhere (the dreidel's winnings). */
 export const announceCoins = (gained: number) => announce({ gained });
-const announce = (news?: CoinNews) => window.dispatchEvent(new CustomEvent<CoinNews | undefined>(COINS_EVENT, { detail: news }));
+let lastGain = { gained: 0, at: 0 };
+/** the coins of the last few seconds — the victory card shows them though it mounts after `earn` */
+export const recentGain = (ms = 5000) => (Date.now() - lastGain.at < ms ? lastGain.gained : 0);
+const announce = (news?: CoinNews) => (news?.gained && (lastGain = { gained: news.gained, at: Date.now() }), window.dispatchEvent(new CustomEvent<CoinNews | undefined>(COINS_EVENT, { detail: news })));
 
 /** +1 for a passage read, +3 for a right answer — each `id` once; false — nothing given. */
 export function earn(kind: EarnKind | 'chest', id: string): boolean {
