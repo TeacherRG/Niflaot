@@ -5867,6 +5867,10 @@ html[dir='rtl'] .hp-arr-back,html[dir='rtl'] .hp-arr{display:inline-block;transf
 .rv-status.hidden{color:var(--bad-deep,var(--muted))}
 .rv-admin.new{outline:2px solid var(--gold)}
 .rv-admin.hidden{opacity:.7}
+.rv-bot{font-size:14px;margin:0 0 8px;padding:6px 10px;border-radius:8px;background:var(--line-soft,#eee)}
+.rv-bot.reject{border-left:3px solid var(--bad-deep,#a33)}
+.rv-bot.publish{border-left:3px solid var(--ok-deep,#383)}
+.rv-bot.human{border-left:3px solid var(--gold-deep,#a80)}
 .rv-empty{text-align:center;padding:14px 0}
 @media (max-width:480px){.rv-sum{grid-template-columns:1fr}.rv-avg{min-width:0}}
 /* «Таблица лидеров» в кабинете (MyLeaders.tsx) */

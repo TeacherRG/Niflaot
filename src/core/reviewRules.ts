@@ -1,7 +1,8 @@
 /**
  * «Отзывы» (владелец, 13.12.2026): the rules the site and the account server share (assistant/src/accounts.ts).
  * A review — stars 1–5 and plain text; one per account (writing again replaces it), only a 14+ account; it is shown after
- * the admin approved it (`#/admin/reviews`). The text is plain text: the page renders it as text, never as HTML.
+ * the bot-moderator (Claude, `assistant/src/moderate.ts`) or the admin approved it (`#/admin/reviews`). The text is plain
+ * text: the page renders it as text, never as HTML.
  */
 export const REVIEW_MIN = 10;
 export const REVIEW_MAX = 1000;
@@ -38,6 +39,18 @@ export interface Review {
   at: number;
   reply?: string | null;
   status?: ReviewStatus;
+  /** the admin only: what the bot-moderator decided and why */
+  bot?: BotVerdict | null;
+}
+/** the bot-moderator: publish it, hide it, or leave it to a person */
+export type BotDecision = 'publish' | 'reject' | 'human';
+export interface BotVerdict {
+  v: BotDecision;
+  /** a short reason, in Russian, for the admin */
+  why: string;
+  /** who decided: Claude, or the word list when Claude can't be asked */
+  by: 'ai' | 'list';
+  at: number;
 }
 export interface ReviewList {
   reviews: Review[];
@@ -55,4 +68,35 @@ export function summarizeStars(stars: number[]) {
   const count = dist.reduce((a, b) => a + b, 0);
   const avg = count ? Math.round((dist.reduce((a, n, i) => a + n * (i + 1), 0) / count) * 10) / 10 : 0;
   return { count, avg, dist };
+}
+
+/*
+ * Rough words — a safety net for the bot-moderator (владелец, 13.12.2026: «проверять комментарии, чтобы не было матов или
+ * антисемитизма; непонятное — администратору»). Only unambiguous swear words and slurs, by the start of a word, so that
+ * «обед», «небо», «жидкий», «скипидар» pass. A hit hides the review when Claude can't be asked; when Claude says it is fine,
+ * a hit still leaves the review to a person.
+ */
+const ROUGH: RegExp[] = [
+  // ru / uk mat
+  /(?<!\p{L})(?:х[уy][йияеёюї]|п[иі]зд|[её]б(?:а(?:ть|л|н|т)|у(?:т|ч)|л(?:о|а|ан)|ёт|ет|и(?:сь|т))|(?:въ|вы|за|на|отъ|у|по|разъ|съ)[её]б|долбо[её]б|бля(?:д|т|\P{L}|$)|муда[кчл]|мудил|п[иі]д[оа]р|п[иі]дар|залуп|шлюх|гандон)/iu,
+  // ru / uk antisemitic slurs: «жид», but not «жидкий» (liquid)
+  /(?<!\p{L})(?:жид(?!к)|жыд|пархат)/iu,
+  // en
+  /(?<!\p{L})(?:fuck|shit|cunt|bitch|asshole|motherf|nigg|kike|faggot)/iu,
+  // de
+  /(?<!\p{L})(?:fotze|wichser|arschloch|hurensohn|schei(?:ß|ss)e|judensau|drecksjud|saujud)/iu,
+  // he — not «זונה» alone: Rahav is «הַזּוֹנָה» in Yehoshua, and readers write about her
+  /(?<!\p{L})(?:כוס\s*אמ|בן\s*זונה|מניאק|שרמוט)/u,
+  // anywhere
+  /heil\s*hitler|sieg\s*heil|хайль\s*гитлер|holo(?:hoax|caust\s+(?:is\s+a\s+|was\s+a\s+)?(?:lie|hoax|myth))/iu,
+];
+
+/** the rough words in a text (empty — none) */
+export function roughWords(text: string): string[] {
+  const out: string[] = [];
+  for (const re of ROUGH) {
+    const m = text.match(re);
+    if (m) out.push(m[0]);
+  }
+  return out;
 }
