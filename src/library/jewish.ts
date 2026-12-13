@@ -1,5 +1,5 @@
 /**
- * «Еврейская библиотека» — 50 книг и корпусов на пяти полках (40 по наполнению владельца и 10 со схемы «Цепь передачи Торы» — Тосефта, Сифра, Сифрей, Танхума, Риф, Рош, Тур, Маген Авраґам, Таз, Шах) и последний раздел — «Библиотека Хабада» (35 трудов, ещё пять полок, src/library/chabad.ts) (курс Академии `#/books`, src/core/library.ts).
+ * «Еврейская библиотека» — 57 книг и корпусов на пяти полках (40 по наполнению владельца и 17 со схемы «Цепь передачи Торы» — Тосефта, Сифра, Сифрей, Танхума, Риф, Рош, Тур, Маген Авраґам, Таз, Шах; 13.12.2026 — Барайта, савораи, гаоны, Ялкут Шимони, Хелкат мехокек, Бейт Шмуэль, Сма) и последний раздел — «Библиотека Хабада» (35 трудов, ещё пять полок, src/library/chabad.ts) (курс Академии `#/books`, src/core/library.ts).
  * Наполнение — материалы владельца (09.12.2026, «02 Наполнение · Еврейская библиотека · 40 книг»), сверено:
  * «Пеле йоэц» — Силистра (не Сараево), «Мапа» — Краков 1569–1571, Месилат ешарим — барайта рабби Пинхаса бен Яира
  * (Авода зара 20б), Танах — по традиции (Бава батра 14б–15а) и годам «Седер олам», как хронология сайта.
@@ -17,7 +17,7 @@ export const JEWISH: Library = {
   title: { ru: 'Еврейская библиотека', en: 'The Jewish Library', de: 'Die jüdische Bibliothek' },
   shelves: [
     { he: 'תנ״ך ותלמוד', t: { ru: 'Танах и Талмуд', en: 'Tanakh and Talmud', de: 'Tanach und Talmud' }, color: 'tchelet' },
-    { he: 'ראשונים', t: { ru: 'Ришоним', en: 'Rishonim', de: 'Rischonim' }, color: 'gold' },
+    { he: 'גאונים וראשונים', t: { ru: 'Гаоны и ришоним', en: 'Geonim and Rishonim', de: 'Geonim und Rischonim' }, color: 'gold' },
     { he: 'הלכה', t: { ru: 'Ґалаха', en: 'Halachah', de: 'Halacha' }, color: 'green' },
     { he: 'חסידות', t: { ru: 'Хасидут', en: 'Chassidut', de: 'Chassidut' }, color: 'plum' },
     { he: 'מוסר וקבלה', t: { ru: 'Мусар и каббала', en: 'Mussar and Kabbalah', de: 'Mussar und Kabbala' }, color: 'red' },
@@ -447,6 +447,77 @@ export const JEWISH: Library = {
       },
     },
 
+    {
+      id: 'baraita',
+      shelf: 0,
+      he: 'ברייתא',
+      t: { ru: 'Барайта', en: 'Baraita', de: 'Baraita' },
+      mean: { ru: 'внешняя — учение вне Мишны', en: 'outside — teaching outside the Mishnah', de: 'die äußere — Lehre außerhalb der Mischna' },
+      ak: 'tannaim',
+      a: { ru: 'танаим', en: 'the Tannaim', de: 'die Tannaim' },
+      af: {
+        ru: 'Мудрецы Мишны — танаим; их учение, не вошедшее в Мишну, хранили и передавали ученики',
+        en: 'The sages of the Mishnah — the Tannaim; their teachings that did not enter the Mishnah were kept and passed on by their disciples',
+        de: 'Die Weisen der Mischna — die Tannaim; ihre Lehren, die nicht in die Mischna kamen, bewahrten und überlieferten ihre Schüler',
+      },
+      ah: 'התנאים',
+      at: 'collective',
+      d: { k: 'range', from: 70, to: 220 },
+      dn: {
+        ru: 'Учение танаим, I–III века; дошло до нас в Талмуде и в сборниках танаим',
+        en: 'The teaching of the Tannaim, 1st–3rd centuries; it has reached us in the Talmud and in the collections of the Tannaim',
+        de: 'Die Lehre der Tannaim, 1.–3. Jahrhundert; sie ist uns im Talmud und in den Sammlungen der Tannaim überliefert',
+      },
+      pl: { ru: 'Земля Израиля', en: 'the Land of Israel', de: 'das Land Israel' },
+      era: 'tannaim',
+      s: {
+        ru: 'Учение танаим, которое не вошло в Мишну; Талмуд приводит его словами «учили мудрецы» (תנו רבנן) и «учили» (תניא)',
+        en: 'Teachings of the Tannaim that did not enter the Mishnah; the Talmud quotes them with the words «the sages taught» (תנו רבנן) and «it was taught» (תניא)',
+        de: 'Lehren der Tannaim, die nicht in die Mischna kamen; der Talmud zitiert sie mit den Worten «die Weisen lehrten» (תנו רבנן) und «es wurde gelehrt» (תניא)',
+      },
+      m: { ru: 'Талмуд всё время сверяет Мишну с ней — так раскрывается закон', en: 'The Talmud constantly checks the Mishnah against it — and so the law is revealed', de: 'Der Talmud prüft die Mischna immer wieder an ihr — so wird das Gesetz deutlich' },
+      f: {
+        ru: 'Барайта рабби Ишмаэля — тринадцать правил толкования Торы — стоит в утренней молитве',
+        en: 'The Baraita of Rabbi Yishmael — the thirteen rules for expounding the Torah — is part of the morning prayer',
+        de: 'Die Baraita Rabbi Jischmaels — die dreizehn Regeln der Toraauslegung — steht im Morgengebet',
+      },
+    },
+    {
+      id: 'savoraim',
+      shelf: 0,
+      he: 'רבנן סבוראי',
+      t: { ru: 'Савораи — завершение Талмуда', en: 'The Savoraim — completing the Talmud', de: 'Die Savoraim — Abschluss des Talmud' },
+      mean: { ru: 'рассуждающие (от арамейского «савар» — думать, рассуждать)', en: 'those who reason (from the Aramaic «savar» — to think, to reason)', de: 'die Nachdenkenden (vom aramäischen «sawar» — denken, abwägen)' },
+      ak: 'savoraim',
+      a: { ru: 'савораи', en: 'the Savoraim', de: 'die Savoraim' },
+      af: {
+        ru: 'Мудрецы после рава Аши и Равины — рав Йоси, рав Эйна, рав Симона и другие (так пишет рав Шрира-гаон)',
+        en: 'The sages after Rav Ashi and Ravina — Rav Yosi, Rav Eina, Rav Simona and others (so writes Rav Sherira Gaon)',
+        de: 'Die Weisen nach Raw Aschi und Rawina — Raw Jossi, Raw Ejna, Raw Simona und andere (so schreibt Raw Scherira Gaon)',
+      },
+      ah: 'רבנן סבוראי',
+      at: 'collective',
+      d: { k: 'range', from: 500, to: 589 },
+      dn: {
+        ru: 'Между завершением Талмуда и эпохой гаонов, ≈ 500–589',
+        en: 'Between the completion of the Talmud and the era of the Geonim, ≈ 500–589',
+        de: 'Zwischen dem Abschluss des Talmud und der Zeit der Geonim, ≈ 500–589',
+      },
+      pl: { ru: 'Вавилон', en: 'Babylonia', de: 'Babylonien' },
+      era: 'geonim',
+      s: {
+        ru: 'Последние объяснения и решения, вошедшие в сам текст Вавилонского Талмуда, — его окончательная редакция',
+        en: 'The last explanations and rulings that entered the text of the Babylonian Talmud itself — its final editing',
+        de: 'Die letzten Erklärungen und Entscheidungen, die in den Text des Babylonischen Talmud selbst eingingen — seine endgültige Redaktion',
+      },
+      m: { ru: 'Благодаря им Талмуд дошёл до нас законченной книгой', en: 'Thanks to them the Talmud reached us as a finished book', de: 'Dank ihnen erreichte uns der Talmud als fertiges Buch' },
+      f: {
+        ru: 'О них известно главным образом из «Письма рава Шриры-гаона»',
+        en: 'What we know of them comes mainly from the «Letter of Rav Sherira Gaon»',
+        de: 'Was wir von ihnen wissen, stammt vor allem aus dem «Brief Raw Scherira Gaons»',
+      },
+    },
+
     // ── Полка 2. Ришоним ────────────────────────────────────────────────────────────────────────────────────────
     {
       id: 'rashi',
@@ -809,6 +880,73 @@ export const JEWISH: Library = {
       },
     },
 
+    {
+      id: 'geonim',
+      shelf: 1,
+      he: 'תשובות הגאונים',
+      t: { ru: 'Гаоны — ответы и книги', en: 'The Geonim — responsa and books', de: 'Die Geonim — Responsen und Bücher' },
+      mean: { ru: 'гаон — «величие» (Теґилим 47:5); так называли глав ешив', en: 'Gaon — «pride, majesty» (Tehillim 47:5); the title of the heads of the yeshivot', de: 'Gaon — «Stolz, Hoheit» (Tehillim 47,5); so nannte man die Häupter der Jeschiwot' },
+      ak: 'geonim',
+      a: { ru: 'гаоны', en: 'the Geonim', de: 'die Geonim' },
+      af: {
+        ru: 'Главы ешив Суры и Пумбедиты в Вавилоне — рав Амрам, рав Саадья, рав Шрира, рав Ґай и другие',
+        en: 'The heads of the yeshivot of Sura and Pumbedita in Babylonia — Rav Amram, Rav Saadia, Rav Sherira, Rav Hai and others',
+        de: 'Die Häupter der Jeschiwot von Sura und Pumbedita in Babylonien — Raw Amram, Raw Saadja, Raw Scherira, Raw Hai und andere',
+      },
+      ah: 'הגאונים',
+      at: 'collective',
+      d: { k: 'range', from: 589, to: 1038 },
+      dn: {
+        ru: 'Эпоха гаонов — ≈ 589–1038, до кончины рава Ґая-гаона',
+        en: 'The era of the Geonim — ≈ 589–1038, until the passing of Rav Hai Gaon',
+        de: 'Die Zeit der Geonim — ≈ 589–1038, bis zum Tod Raw Hai Gaons',
+      },
+      pl: { ru: 'Вавилон — Сура и Пумбедита', en: 'Babylonia — Sura and Pumbedita', de: 'Babylonien — Sura und Pumbedita' },
+      era: 'geonim',
+      s: {
+        ru: 'Ответы на вопросы общин со всего мира, первый сидур, первые своды закона и объяснения Талмуда',
+        en: 'Answers to questions from communities all over the world, the first siddur, the first law codes and explanations of the Talmud',
+        de: 'Antworten auf Fragen von Gemeinden aus aller Welt, der erste Siddur, die ersten Gesetzessammlungen und Erklärungen des Talmud',
+      },
+      m: { ru: 'Через них Талмуд стал законом для всех общин', en: 'Through them the Talmud became the law for all communities', de: 'Durch sie wurde der Talmud zum Gesetz für alle Gemeinden' },
+      f: {
+        ru: 'Сидур рава Амрама-гаона — первый известный нам порядок молитв на весь год',
+        en: 'The siddur of Rav Amram Gaon is the first order of prayers for the whole year known to us',
+        de: 'Der Siddur Raw Amram Gaons ist die erste uns bekannte Gebetsordnung für das ganze Jahr',
+      },
+    },
+    {
+      id: 'yalkut-shimoni',
+      shelf: 1,
+      he: 'ילקוט שמעוני',
+      t: { ru: 'Ялкут Шимони', en: 'Yalkut Shimoni', de: 'Jalkut Schimoni' },
+      mean: { ru: 'Сумка Шимона', en: 'Shimon’s satchel', de: 'Schimons Tasche' },
+      ak: 'r-shimon-hadarshan',
+      a: { ru: 'рабби Шимон ґа-Даршан', en: 'Rabbi Shimon HaDarshan', de: 'Rabbi Schimon Hadarschan' },
+      af: {
+        ru: 'Рабби Шимон ґа-Даршан — «проповедник»; по преданию — из Франкфурта',
+        en: 'Rabbi Shimon HaDarshan — «the preacher»; by tradition, of Frankfurt',
+        de: 'Rabbi Schimon Hadarschan — «der Prediger»; der Überlieferung nach aus Frankfurt',
+      },
+      ah: 'רבי שמעון הדרשן',
+      at: 'compiler',
+      d: { k: 'range', from: 1200, to: 1300 },
+      dn: { ru: 'Составлен ≈ в XIII веке', en: 'Compiled ≈ in the 13th century', de: 'Zusammengestellt ≈ im 13. Jahrhundert' },
+      pl: { ru: 'Германия', en: 'Germany', de: 'Deutschland' },
+      era: 'rishonim',
+      s: {
+        ru: 'Сборник мидрашей на все книги Танаха — стих за стихом, с указанием, откуда взят каждый отрывок',
+        en: 'A collection of midrashim on all the books of Tanakh — verse by verse, noting where each passage comes from',
+        de: 'Eine Sammlung von Midraschim zu allen Büchern des Tanach — Vers für Vers, mit Angabe, woher jeder Abschnitt stammt',
+      },
+      m: { ru: 'Сохранил отрывки мидрашей, которые иначе были бы утеряны', en: 'It preserved passages of midrashim that would otherwise have been lost', de: 'Er bewahrte Abschnitte von Midraschim, die sonst verloren wären' },
+      f: {
+        ru: '«Ялкут» — сумка пастуха: в неё Давид положил камни перед боем с Гольятом (Шмуэль I 17:40)',
+        en: '«Yalkut» is a shepherd’s bag: David put the stones into it before fighting Goliath (Shmuel I 17:40)',
+        de: '«Jalkut» ist eine Hirtentasche: David legte die Steine hinein vor dem Kampf mit Goljat (Schmuel I 17,40)',
+      },
+    },
+
     // ── Полка 3. Ґалаха ──────────────────────────────────────────────────────────────────────────────────────────
     {
       id: 'shulchan-aruch',
@@ -1154,6 +1292,100 @@ export const JEWISH: Library = {
         ru: 'Автор написал его совсем молодым — когда книга вышла, ему было 25 лет',
         en: 'The author wrote it very young — when the book appeared, he was 25',
         de: 'Der Autor schrieb ihn sehr jung — als das Buch erschien, war er 25',
+      },
+    },
+
+    {
+      id: 'chelkat-mechokek',
+      shelf: 2,
+      he: 'חלקת מחוקק',
+      t: { ru: 'Хелкат мехокек', en: 'Chelkat Mechokek', de: 'Chelkat Mechokek' },
+      mean: { ru: 'Удел законодателя (Дварим 33:21)', en: 'The Lawgiver’s Portion (Devarim 33:21)', de: 'Der Anteil des Gesetzgebers (Dewarim 33,21)' },
+      ak: 'r-moshe-lima',
+      a: { ru: 'рабби Моше Лима', en: 'Rabbi Moshe Lima', de: 'Rabbi Mosche Lima' },
+      af: {
+        ru: 'Рабби Моше Лима (≈ 1615–1658), раввин Вильны',
+        en: 'Rabbi Moshe Lima (≈ 1615–1658), rabbi of Vilna',
+        de: 'Rabbi Mosche Lima (≈ 1615–1658), Rabbi von Wilna',
+      },
+      ah: 'רבי משה לימא',
+      at: 'author',
+      d: { k: 'exact', from: 1670, to: 1670 },
+      dn: { ru: 'Напечатан после смерти автора — в Кракове в 1670 году', en: 'Printed after the author’s death — in Krakow in 1670', de: 'Nach dem Tod des Autors gedruckt — 1670 in Krakau' },
+      pl: { ru: 'Вильна', en: 'Vilna', de: 'Wilna' },
+      era: 'acharonim',
+      s: {
+        ru: 'Комментарий к Эвен ґа-эзер: брак, кетуба, развод',
+        en: 'A commentary on Even HaEzer: marriage, the ketubah, divorce',
+        de: 'Ein Kommentar zu Ewen Haeser: Ehe, Ketuba, Scheidung',
+      },
+      m: { ru: 'Вместе с «Бейт Шмуэль» — главные комментаторы Эвен ґа-эзер', en: 'Together with the Beit Shmuel — the main commentators on Even HaEzer', de: 'Zusammen mit dem Bejt Schmuel die wichtigsten Kommentatoren zu Ewen Haeser' },
+      f: {
+        ru: 'Автор не увидел книгу: она вышла через двенадцать лет после его смерти',
+        en: 'The author did not see his book: it appeared twelve years after his death',
+        de: 'Der Autor sah sein Buch nicht: Es erschien zwölf Jahre nach seinem Tod',
+      },
+    },
+    {
+      id: 'beit-shmuel',
+      shelf: 2,
+      he: 'בית שמואל',
+      t: { ru: 'Бейт Шмуэль', en: 'Beit Shmuel', de: 'Bejt Schmuel' },
+      mean: { ru: 'Дом Шмуэля', en: 'The House of Shmuel', de: 'Das Haus Schmuels' },
+      ak: 'beit-shmuel',
+      a: { ru: 'Бейт Шмуэль', en: 'the Beit Shmuel', de: 'der Bejt Schmuel' },
+      af: {
+        ru: 'Рабби Шмуэль бен Ури Шрага Файбуш (XVII век), раввин Шидлова и Фюрта; его называют по книге',
+        en: 'Rabbi Shmuel ben Uri Shraga Feivush (17th century), rabbi of Szydłów and Fürth; he is called by his book',
+        de: 'Rabbi Schmuel ben Uri Schraga Fajwusch (17. Jahrhundert), Rabbi von Szydłów und Fürth; man nennt ihn nach seinem Buch',
+      },
+      ah: 'רבי שמואל בן אורי שרגא פייבוש',
+      at: 'author',
+      d: { k: 'exact', from: 1689, to: 1689 },
+      dn: { ru: 'Напечатан в Дихернфурте в 1689 году', en: 'Printed in Dyhernfurth in 1689', de: '1689 in Dyhernfurth gedruckt' },
+      pl: { ru: 'Шидлов и Фюрт', en: 'Szydłów and Fürth', de: 'Szydłów und Fürth' },
+      era: 'acharonim',
+      s: {
+        ru: 'Комментарий к Эвен ґа-эзер: законы семьи, брака и развода',
+        en: 'A commentary on Even HaEzer: the laws of family, marriage and divorce',
+        de: 'Ein Kommentar zu Ewen Haeser: die Gesetze von Familie, Ehe und Scheidung',
+      },
+      m: { ru: 'Вместе с «Хелкат мехокек» — главные комментаторы Эвен ґа-эзер', en: 'Together with the Chelkat Mechokek — the main commentators on Even HaEzer', de: 'Zusammen mit dem Chelkat Mechokek die wichtigsten Kommentatoren zu Ewen Haeser' },
+      f: {
+        ru: 'Его печатают на странице Шульхан аруха, рядом с «Хелкат мехокек»',
+        en: 'It is printed on the page of the Shulchan Aruch, beside the Chelkat Mechokek',
+        de: 'Er wird auf der Seite des Schulchan Aruch gedruckt, neben dem Chelkat Mechokek',
+      },
+    },
+    {
+      id: 'sma',
+      shelf: 2,
+      he: 'ספר מאירת עינים',
+      t: { ru: 'Меират эйнаим (Сма)', en: "Me'irat Einayim (Sma)", de: 'Meirat Ejnajim (Sma)' },
+      mean: { ru: 'Просветляющая глаза (Теґилим 19:9)', en: 'Enlightening the Eyes (Tehillim 19:9)', de: 'Die die Augen erleuchtet (Tehillim 19,9)' },
+      ak: 'sma',
+      a: { ru: 'Сма', en: 'the Sma', de: 'der Sma' },
+      af: {
+        ru: 'Рабби Йеґошуа Фальк Кац (≈ 1555–1614), глава ешивы во Львове; его называют по книге',
+        en: 'Rabbi Yehoshua Falk Katz (≈ 1555–1614), head of the yeshivah in Lviv; he is called by his book',
+        de: 'Rabbi Jehoschua Falk Katz (≈ 1555–1614), Haupt der Jeschiwa in Lwiw; man nennt ihn nach seinem Buch',
+      },
+      ah: 'רבי יהושע פלק כ״ץ',
+      at: 'author',
+      d: { k: 'range', from: 1600, to: 1614 },
+      dn: { ru: 'Написан в начале XVII века', en: 'Written at the beginning of the 17th century', de: 'Geschrieben zu Beginn des 17. Jahrhunderts' },
+      pl: { ru: 'Львов', en: 'Lviv', de: 'Lwiw' },
+      era: 'acharonim',
+      s: {
+        ru: 'Комментарий к Хошен мишпат: суд, деньги, займы и сделки',
+        en: 'A commentary on Choshen Mishpat: courts, money, loans and transactions',
+        de: 'Ein Kommentar zu Choschen Mischpat: Gericht, Geld, Darlehen und Geschäfte',
+      },
+      m: { ru: 'Вместе с Шахом — главные комментаторы Хошен мишпат', en: 'Together with the Shach — the main commentators on Choshen Mishpat', de: 'Zusammen mit dem Schach die wichtigsten Kommentatoren zu Choschen Mischpat' },
+      f: {
+        ru: 'Автор учился у Рамо и Маґаршаля',
+        en: 'The author studied under the Rema and the Maharshal',
+        de: 'Der Autor lernte bei dem Rema und dem Maharschal',
       },
     },
 

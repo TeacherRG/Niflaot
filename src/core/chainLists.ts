@@ -428,9 +428,9 @@ export const CHAIN_LISTS: ChainList[] = [
     id: 'library',
     g: 'books',
     title: {
-      ru: 'Еврейская библиотека: 50 книг',
-      en: 'The Jewish library: 50 books',
-      de: 'Die jüdische Bibliothek: 50 Bücher',
+      ru: 'Еврейская библиотека: 57 книг',
+      en: 'The Jewish library: 57 books',
+      de: 'Die jüdische Bibliothek: 57 Bücher',
     },
     he: 'הַסִּפְרִיָּה הַיְּהוּדִית',
     note: {
@@ -512,6 +512,18 @@ export const CHAIN_LISTS: ChainList[] = [
           ['עֵץ חַיִּים', 'Эц хаим — рабби Хаим Виталь', 'Etz Chaim — Rabbi Chaim Vital', 'Ez Chajim — Rabbi Chajim Vital'],
           ['מְסִלַּת יְשָׁרִים', 'Месилат ешарим — Рамхаль', 'Mesillat Yesharim — the Ramchal', 'Messilat Jescharim — der Ramchal'],
           ['פֶּלֶא יוֹעֵץ', 'Пеле йоэц — рабби Элиэзер Папо', "Pele Yo'etz — Rabbi Eliezer Papo", 'Pele Joez — Rabbi Elieser Papo'],
+        ],
+      },
+      {
+        t: { ru: 'Звенья цепи передачи', en: 'Links of the chain of transmission', de: 'Glieder der Überlieferungskette' },
+        items: [
+          ['בָּרַיְתָא', 'Барайта — танаим', 'The Baraita — the Tannaim', 'Die Baraita — die Tannaim'],
+          ['רַבָּנָן סָבוֹרָאֵי', 'Савораи — завершение Талмуда', 'The Savoraim — completing the Talmud', 'Die Savoraim — Abschluss des Talmud'],
+          ['גְּאוֹנִים', 'Гаоны — ответы и книги', 'The Geonim — responsa and books', 'Die Geonim — Responsen und Bücher'],
+          ['יַלְקוּט שִׁמְעוֹנִי', 'Ялкут Шимони — рабби Шимон ґа-Даршан', 'Yalkut Shimoni — Rabbi Shimon HaDarshan', 'Jalkut Schimoni — Rabbi Schimon Hadarschan'],
+          ['מְאִירַת עֵינַיִם', 'Меират эйнаим (Сма) — рабби Йеґошуа Фальк', "Me'irat Einayim (Sma) — Rabbi Yehoshua Falk", 'Meirat Ejnajim (Sma) — Rabbi Jehoschua Falk'],
+          ['חֶלְקַת מְחוֹקֵק', 'Хелкат мехокек — рабби Моше Лима', 'Chelkat Mechokek — Rabbi Moshe Lima', 'Chelkat Mechokek — Rabbi Mosche Lima'],
+          ['בֵּית שְׁמוּאֵל', 'Бейт Шмуэль — рабби Шмуэль Файбуш', 'Beit Shmuel — Rabbi Shmuel Feivush', 'Bejt Schmuel — Rabbi Schmuel Fajwusch'],
         ],
       },
     ],
