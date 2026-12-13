@@ -5,6 +5,7 @@
  * placeholders.
  */
 import { readFileSync } from 'node:fs';
+import { dayGamesReminder } from '../src/core/zipReminder';
 import { makeVapidKeys, vapidAuth } from '../assistant/src/vapid';
 import { PUSH_HOURS as SERVER_HOURS, localTime, restDay, validEndpoint, validTz } from '../assistant/src/rules';
 
@@ -81,6 +82,26 @@ for (const lang of ['ru', 'en', 'de'])
   const z = zipReminder(JSON.stringify({ l: 4, d: { 'Genesis 1:1': ['2026-10-30', 3, 50, 0], 'Genesis 2:3': ['2026-11-01', 4, 70, 1] } }));
   if (z?.l !== 4 || z.w !== '2026-11-01') err(`zip reminder: ${JSON.stringify(z)}`);
   if (zipReminder(null) || zipReminder('{"l":2,"d":{}}') || zipReminder('oops')) err('zip reminder: without a game there must be no line');
+}
+
+// the games of the day (public/sw.js, GAMES_LINE): only the games played before and not today, by name, in every language;
+// src/core/zipReminder.ts gives the last day of each game played
+{
+  const code = sw.slice(sw.indexOf('const GAMES_LINE'), sw.indexOf('// «После чего вы будете учиться?»'));
+  const { gamesLine } = new Function(`${code}; return { gamesLine };`)() as { gamesLine: (lang: string, g: unknown, today: string) => string };
+  const today = '2026-12-13';
+  if (gamesLine('ru', undefined, today)) err('GAMES_LINE: a line for a player who never played');
+  if (gamesLine('ru', { wd: today, gr: today }, today)) err('GAMES_LINE: a line though all were played today');
+  const ru = gamesLine('ru', { wd: '2026-12-12', gr: today, wl: '2026-12-01' }, today);
+  if (ru !== 'Игры дня ждут: «Слово дня», «Лестница слов»') err(`GAMES_LINE.ru: ${ru}`);
+  for (const lang of ['en', 'de']) if (!gamesLine(lang, { wd: '2026-12-12' }, today)) err(`GAMES_LINE.${lang} missing`);
+  const store: Record<string, string> = {
+    'niflaot:word-day': JSON.stringify({ d: { '2026-12-10': 3, '2026-12-11': 0 }, cur: { d: '2026-12-12', g: [] } }),
+    'niflaot:ladder': JSON.stringify({ d: {} }),
+  };
+  const g = dayGamesReminder((k) => store[k] ?? null);
+  if (g?.wd !== '2026-12-12' || 'gr' in (g ?? {}) || 'wl' in (g ?? {})) err(`dayGamesReminder: ${JSON.stringify(g)}`);
+  if (dayGamesReminder(() => null) !== undefined) err('dayGamesReminder: something for a player who never played');
 }
 
 // the hook of the message (public/sw.js): praise when already learnt today, «don't break the streak» while it is alive

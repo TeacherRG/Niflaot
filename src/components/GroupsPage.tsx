@@ -169,13 +169,14 @@ export function GroupsPage() {
       squares: squares(puzzle, guesses) + `\n⏱ ${clockText(ms)}`,
       link: routeLink('groups', ref, locale),
     });
-  const share = async () => {
+  const share = async (dare = false) => {
+    const say = (ref: Ref) => (dare ? t('win.dareText') + '\n\n' : '') + shareText(ref);
     try {
-      if (navigator.share) return await navigator.share({ text: shareText('share') }), track('share');
+      if (navigator.share) return await navigator.share({ text: say('share') }), track('share');
     } catch (e) {
       if ((e as Error).name === 'AbortError') return;
     }
-    if (await copyText(shareText('copy'))) {
+    if (await copyText(say('copy'))) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     }
@@ -283,6 +284,7 @@ export function GroupsPage() {
         {played.done && (
           <section className="zip-win" aria-live="polite">
             <WinHero
+              dare={() => share(true)}
               outcome={played.won ? (played.mistakes ? 'won' : 'perfect') : 'lost'}
               title={played.won ? t(played.mistakes ? 'grp.won' : 'grp.perfect') : t('grp.lostH')}
               stats={[
@@ -324,7 +326,7 @@ export function GroupsPage() {
               </div>
             ))}
             <div className="share-btns zip-share">
-              <button className="btn gold" onClick={share}>
+              <button className="btn gold" onClick={() => share()}>
                 {copied ? t('final.copied') : `📤 ${t('grp.share')}`}
               </button>
               <a className="btn ghost" href={`https://wa.me/?text=${encodeURIComponent(shareText('wa'))}`} target="_blank" rel="noopener">

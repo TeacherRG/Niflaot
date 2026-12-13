@@ -218,13 +218,14 @@ export function ZipPage() {
       hints: won?.hints ? t('zip.shareHints', { n: won.hints }) : t('zip.shareClean'),
       link: routeLink('zip', ref, locale),
     });
-  const shareNative = async () => {
+  const shareNative = async (dare = false) => {
+    const say = (ref: Ref) => (dare ? t('win.dareText') + '\n\n' : '') + shareText(ref);
     try {
-      if (navigator.share) return await navigator.share({ text: shareText('share') }), track('share');
+      if (navigator.share) return await navigator.share({ text: say('share') }), track('share');
     } catch (e) {
       if ((e as Error).name === 'AbortError') return;
     }
-    if (await copyText(shareText('copy'))) {
+    if (await copyText(say('copy'))) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     }
@@ -332,6 +333,7 @@ export function ZipPage() {
         {won && (
           <section className="zip-win" aria-live="polite" ref={winCard}>
             <WinHero
+              dare={() => shareNative(true)}
               outcome={won.hints ? 'won' : 'perfect'}
               title={t('zip.won')}
               badge={won.record ? t('win.record') : undefined}
@@ -361,7 +363,7 @@ export function ZipPage() {
               {t('zip.next')} →
             </button>
             <div className="share-btns zip-share">
-              <button className="btn gold" onClick={shareNative}>
+              <button className="btn gold" onClick={() => shareNative()}>
                 {copied ? t('final.copied') : `📤 ${t('zip.share')}`}
               </button>
               <a className="btn ghost" href={`https://wa.me/?text=${encodeURIComponent(shareText('wa'))}`} target="_blank" rel="noopener">

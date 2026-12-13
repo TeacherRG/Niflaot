@@ -7,6 +7,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { COINS_EVENT, recentGain, type CoinNews } from '../core/coins';
 import { still } from '../core/fx';
 import coin from '../assets/coins/coin-72.webp';
+import { useI18n } from '../i18n';
 
 export type WinOutcome = 'perfect' | 'won' | 'lost';
 
@@ -83,6 +84,7 @@ export function WinHero({
   stats,
   badge,
   coinsLabel = 'Pelecoin',
+  dare,
   children,
 }: {
   outcome: WinOutcome;
@@ -92,9 +94,12 @@ export function WinHero({
   /** «Новый рекорд!» and the like — a gold ribbon */
   badge?: ReactNode;
   coinsLabel?: string;
+  /** «Вызов другу» — sends the result with a dare; not shown after a loss */
+  dare?: () => void;
   children?: ReactNode;
 }) {
   const coins = useWinCoins();
+  const { t } = useI18n();
   return (
     <div className={`gw ${outcome}`}>
       <div className="gw-medal" aria-hidden="true">
@@ -111,6 +116,12 @@ export function WinHero({
           ))}
           {coins > 0 && <Coins n={coins} label={coinsLabel} i={stats.length} />}
         </ul>
+      )}
+      {dare && outcome !== 'lost' && (
+        <button type="button" className="gw-dare" onClick={dare}>
+          <span aria-hidden="true">⚔️</span> {t('win.dare')}
+          <small>{t('win.dareSub')}</small>
+        </button>
       )}
       {children}
     </div>

@@ -5755,3 +5755,12 @@ html[dir='rtl'] .hp-arr-back,html[dir='rtl'] .hp-arr{display:inline-block;transf
 .wl-ladder:not(.small) .wl-rung{animation:gw-rung .4s cubic-bezier(.3,1.4,.5,1) both}
 @keyframes gw-rung{from{opacity:0;transform:translateY(-10px) scale(.94)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.wl-ladder:not(.small) .wl-rung{animation:none}}
+
+/* «Вызов другу» на экране победы */
+.gw-dare{display:flex;flex-direction:column;align-items:center;gap:2px;margin:14px auto 4px;padding:11px 22px;border:0;border-radius:14px;
+  background:linear-gradient(135deg,var(--gold-deep),var(--tchelet-deep));color:#fff;font:inherit;font-weight:700;font-size:1.05rem;cursor:pointer;
+  box-shadow:0 6px 18px rgba(0,0,0,.18);animation:gw-dare-pulse 2.4s ease-in-out 1.2s 3}
+.gw-dare small{font-weight:400;font-size:.78rem;opacity:.9}
+.gw-dare:hover{filter:brightness(1.08)}
+@keyframes gw-dare-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.gw-dare{animation:none}}

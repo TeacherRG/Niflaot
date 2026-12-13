@@ -86,3 +86,20 @@ export function chainTile(raw: string | null, today: string): { due: number; lea
     return { due: 0, learned: 0, today: false };
   }
 }
+
+/**
+ * For the reminder (public/sw.js, GAMES_LINE; owner, 13.12.2026: «привлечение»): the games of the day this player has ever played and
+ * the day each was last played — «Слово дня» (wd), «Четвёрки» (gr), «Лестница слов» (wl). A game never played is not named.
+ */
+export function dayGamesReminder(get: (k: string) => string | null): Partial<Record<'wd' | 'gr' | 'wl', string>> | undefined {
+  const out: Partial<Record<'wd' | 'gr' | 'wl', string>> = {};
+  for (const [id, key] of [['wd', WORD_DAY_TILE_KEY], ['gr', GROUPS_TILE_KEY], ['wl', LADDER_TILE_KEY]] as const) {
+    try {
+      const x = JSON.parse(get(key) ?? 'null');
+      const days = Object.keys(x?.d ?? {}).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d));
+      if (typeof x?.cur?.d === 'string') days.push(x.cur.d);
+      if (days.length) out[id] = days.sort()[days.length - 1];
+    } catch {}
+  }
+  return Object.keys(out).length ? out : undefined;
+}
