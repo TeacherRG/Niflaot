@@ -24,6 +24,7 @@ export function useGames(): GameItem[] {
   const p = patchesTile(read(PATCHES_KEY), today);
   const wd = dayGameTile(read(WORD_DAY_TILE_KEY), today);
   const gr = dayGameTile(read(GROUPS_TILE_KEY), today);
+  const bg = dayGameTile(read('niflaot:book-groups'), today);
   const wl = ladderTile(read(LADDER_TILE_KEY), today);
   const ml = meltTile(read(MELT_TILE_KEY), today);
   const chn = chainTile(read(CHAIN_TILE_KEY), today);
@@ -45,6 +46,7 @@ export function useGames(): GameItem[] {
     { href: '#/patches', name: t('patches.short'), he: 'טְלָאִים', icon: '🟩', sub: t(p.today ? 'home.patchesDone' : 'home.patchesNew', { n: p.l }), done: p.today, menorah: null, need: 'letters' },
     { href: '#/word-day', name: t('wd.title'), he: 'מִלַּת הַיּוֹם', icon: '🔤', sub: t(wd.today ? (wd.won ? 'home.wdWon' : 'home.wdLost') : 'home.wdNew'), done: wd.today, menorah: null, need: 'letters' },
     { href: '#/groups', name: t('grp.title'), he: 'רְבִיעִיּוֹת', icon: '🟪', sub: t(gr.today ? (gr.won ? 'home.grpWon' : 'home.grpLost') : 'home.grpNew'), done: gr.today, menorah: null, need: 'letters' },
+    { href: '#/book-groups', name: t('bg.title'), he: 'סְפָרִים', icon: '📚', sub: t(bg.today ? (bg.won ? 'bg.tileWon' : 'bg.tileLost') : 'bg.tileNew'), done: bg.today, menorah: null, need: 'none' },
     { href: '#/ladder', name: t('wl.title'), he: 'סֻלַּם מִלִּים', icon: '🪜', sub: t(wl.today ? (wl.won ? 'home.wlWon' : 'home.wlLost') : 'home.wlNew'), done: wl.today, menorah: null, need: 'reads' },
     { href: '#/melt', name: t('ml.title'), he: 'בְּעַל פֶּה', icon: '📜', sub: ml.due ? t('home.mlDue', { n: ml.due }) : ml.learned ? t('home.mlDone', { n: ml.learned }) : t('home.mlNew'), done: ml.today && !ml.due, menorah: null, need: 'letters' },
     { href: '#/chain', name: t('ch.title'), he: 'שַׁרְשֶׁרֶת', icon: '🔗', sub: chn.due ? t('home.chDue', { n: chn.due }) : chn.learned ? t('home.chDone', { n: chn.learned }) : t('home.chNew'), done: chn.today && !chn.due, menorah: null, need: 'letters' },

@@ -267,16 +267,21 @@ function Home({ lib, store, kids, due, onRun, onCheck, onStore }: { lib: Library
         </button>
       )}
       <BookOfDay lib={lib} store={store} kids={kids} onStore={onStore} />
-      {knows && (
-        <section className="lib-train">
-          <h2>{t('lib.trainH')}</h2>
+      <section className="lib-train">
+        <h2>{t('lib.trainH')}</h2>
+        <a className="lib-train-btn" href="#/book-groups">
+          <span aria-hidden="true">📚</span>
+          <b>{t('lib.bgT')}</b>
+          <small>{t('lib.bgP')}</small>
+        </a>
+        {knows && (
           <button type="button" className="lib-train-btn" onClick={() => onRun({ kind: 'blitz' })}>
             <span aria-hidden="true">⚡</span>
             <b>{t('lib.blitzT', { sec: BLITZ_SEC })}</b>
             <small>{store.bz ? t('lib.blitzP', { best: store.bz }) : t('lib.blitzP0')}</small>
           </button>
-        </section>
-      )}
+        )}
+      </section>
       {p.finished && (
         <a className="lib-cert" href={`#/academy/lib-${lib.id}${kids ? '-k' : ''}`}>
           <span aria-hidden="true">🎓</span>

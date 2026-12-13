@@ -123,6 +123,12 @@ function KindIcon({ k }: { k: DeckKind }) {
           <rect x="9" y="8" width="14" height="16" fill="#fff" stroke="currentColor" strokeWidth="1.5" />
           <path d="M12 12h8M12 15h8M12 18h6" stroke="currentColor" strokeWidth="1.3" />
         </>
+      ) : k === 'books' ? (
+        <>
+          <rect x="4" y="6" width="6" height="21" rx="1" fill="currentColor" />
+          <rect x="12" y="9" width="6" height="18" rx="1" fill="#fff" stroke="currentColor" strokeWidth="1.5" />
+          <rect x="20" y="5" width="7" height="22" rx="1" fill="currentColor" transform="rotate(8 23 16)" />
+        </>
       ) : k === 'tanakh' ? (
         <>
           <path d="M3 8c4-2 9-2 13 1v17c-4-3-9-3-13-1z" fill="#fff" stroke="currentColor" strokeWidth="1.8" />
@@ -156,7 +162,9 @@ function QuizHome() {
       (all) => {
         // the children — the Torah only; a week's deck once the week has begun; the newest chapter / week first
         const today = new Date().toLocaleDateString('sv');
-        const shown = all.filter((d) => (adults || d.kind === 'torah') && (!d.from || d.from <= today)).reverse();
+        // «Еврейская библиотека»: детям — своя колода, взрослым — две свои
+        const books = (d: DeckInfo) => d.kind !== 'books' || (d.id === 'books-kids') === !adults;
+        const shown = all.filter((d) => (adults || d.kind === 'torah' || d.kind === 'books') && books(d) && (!d.from || d.from <= today)).reverse();
         setDecks(shown);
         setDeck((shown.find((d) => d.kind === 'torah') ?? shown[0])?.id ?? '');
       },
@@ -170,7 +178,7 @@ function QuizHome() {
   }, [hosting]);
 
   const groups = useMemo(() => {
-    const kinds: DeckKind[] = ['torah', 'tanakh', 'hs'];
+    const kinds: DeckKind[] = ['torah', 'books', 'tanakh', 'hs'];
     return kinds.map((k) => ({ k, decks: (decks ?? []).filter((d) => d.kind === k) })).filter((g) => g.decks.length);
   }, [decks]);
 

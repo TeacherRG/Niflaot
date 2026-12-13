@@ -151,6 +151,9 @@ export function makePuzzle(p: Pools, n: number): Puzzle {
 
 // ——— the game ———
 
+/** what the rules need of a puzzle: its groups of ids (the word puzzle and «Четвёрки: книги», src/core/bookGroups.ts) */
+export type Board = { groups: { ids: string[] }[] };
+
 export type Guess = string[];
 export interface Played {
   /** indexes of the groups found, in the order found */
@@ -162,9 +165,9 @@ export interface Played {
   won: boolean;
 }
 /** the group a guess matches, or -1 */
-export const matchOf = (pz: Puzzle, g: Guess) => pz.groups.findIndex((x) => g.length === 4 && g.every((id) => x.ids.includes(id)));
+export const matchOf = (pz: Board, g: Guess) => pz.groups.findIndex((x) => g.length === 4 && g.every((id) => x.ids.includes(id)));
 /** the guesses replayed */
-export function replay(pz: Puzzle, guesses: Guess[]): Played {
+export function replay(pz: Board, guesses: Guess[]): Played {
   const found: number[] = [];
   let mistakes = 0;
   let lastAway = false;
@@ -183,7 +186,7 @@ export function replay(pz: Puzzle, guesses: Guess[]): Played {
 }
 /** the result squares: a row per guess, a colour per word (the group of the word) */
 export const SQUARES = ['🟨', '🟩', '🟦', '🟪'];
-export const squares = (pz: Puzzle, guesses: Guess[]) =>
+export const squares = (pz: Board, guesses: Guess[]) =>
   guesses.map((g) => g.map((id) => SQUARES[pz.groups.findIndex((x) => x.ids.includes(id))]).join('')).join('\n');
 
 export interface GroupsStore {

@@ -4,7 +4,9 @@
  * - **Тора** (`torah-<глава>`, оба режима): шаги-выборы загадок всех уроков главы (Бааль ґа-Турим и «Нифлаот Ребе»)
  *   и карточки Ребе — «к какому стиху это объяснение?» (как «Проверь себя», src/core/readCheck.ts);
  * - **Пророки и Писания** (`tanakh-<воскресенье недели>`, взрослые): «Вопросы к отрывку» всех дней недели;
- * - **Хасидут** (`hs-<воскресенье недели>`, взрослые): вопросы отрывков дня этой недели.
+ * - **Хасидут** (`hs-<воскресенье недели>`, взрослые): вопросы отрывков дня этой недели;
+ * - **Еврейская библиотека** (`books-jewish`, `books-chabad` — взрослые, `books-kids` — дети): книги курса
+ *   (src/library/jewish.ts) — «Кто написал?», «Какая это книга?» (по тому, о чём она), «Что написано раньше?».
  * Колоды недель показываются, когда неделя началась (`from`): вопросов к ещё не открытым отрывкам в игре нет.
  * Варианты — в постоянном перемешанном порядке (в данных верный — первый). Файлы `/quiz/<язык>/<id>.json` и список
  * `/quiz/index.json` пишет scripts/prerender.ts; сервер берёт колоду с сайта, не от ведущего.
@@ -17,10 +19,12 @@ import { addDays, weekday } from './restDays';
 import { BOOKS } from './tanakhCycle';
 import { allPassages, passageDate } from './hemshech';
 import { validDeck, type QuizDeck, type QuizQuestion } from './quizGame';
+import { JEWISH } from '../library/jewish';
+import { comparable, namesAuthor, programme, type LibBook } from './library';
 
 export type QuizLang = 'ru' | 'en' | 'de';
 export const QUIZ_LANGS: QuizLang[] = ['ru', 'en', 'de'];
-export type DeckKind = 'torah' | 'tanakh' | 'hs';
+export type DeckKind = 'torah' | 'tanakh' | 'hs' | 'books';
 
 export interface DeckInfo {
   id: string;
@@ -164,7 +168,64 @@ export function buildDecks(tanakh: Record<string, DayQuiz>, ui: Record<QuizLang,
     );
   }
 
+  // «Еврейская библиотека»: книги до раздела Хабада, раздел Хабада и детская программа (до MAX_QUESTIONS в колоде)
+  const chabad = JEWISH.shelves.findIndex((x) => x.section);
+  const sets: [string, (b: LibBook) => boolean, string, boolean][] = [
+    ['books-jewish', (b) => b.shelf < chabad, 'lq.deckBooks', false],
+    ['books-chabad', (b) => b.shelf >= chabad, 'lq.deckBooksChabad', false],
+    ['books-kids', () => true, 'lq.deckBooksKids', true],
+  ];
+  for (const [id, keep, title, kids] of sets) {
+    const books = programme(JEWISH, kids).filter(keep);
+    add(id, 'books', (lang) => s(lang, title), (lang) => {
+      // больше 80 вопросов: берём из всех полок — в постоянном перемешанном порядке, одинаковом на всех языках
+      const qs = bookQuestions(books, lang, ui[lang], kids ? 3 : 4);
+      return fixedOrder(qs.length, id).map((k) => qs[k]).slice(0, 80);
+    });
+  }
+
   return { index, decks };
+}
+
+/** постоянный «случайный» выбор (от строки): одинаковый на всех языках */
+function seeded(seed: string) {
+  let h = 2166136261;
+  for (const ch of seed) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+  return () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 2 ** 32;
+}
+/** `n` других книг из `pool` (без `b`), у которых `key` отличается от `b` и друг от друга */
+function othersOf(b: LibBook, pool: LibBook[], n: number, key: (x: LibBook) => string, seed: string): LibBook[] {
+  const r = seeded(seed);
+  const rest = pool.filter((x) => x.id !== b.id).map((x) => [r(), x] as const).sort((x, y) => x[0] - y[0]).map(([, x]) => x);
+  const seen = new Set([key(b)]);
+  const out: LibBook[] = [];
+  for (const x of rest) if (out.length < n && !seen.has(key(x))) seen.add(key(x)), out.push(x);
+  return out;
+}
+
+/** Вопросы о книгах курса: о каждой — «Кто написал?» (если название не называет автора) и «Какая это книга?»; и «Что раньше?» */
+export function bookQuestions(books: LibBook[], lang: QuizLang, ui: Record<string, unknown>, opts = 4): QuizQuestion[] {
+  const s = (k: string, v: Record<string, string> = {}) => String(ui[k]).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? '');
+  const title = (b: LibBook) => `«${b.t[lang]}»`;
+  const out: QuizQuestion[] = [];
+  for (const b of books) {
+    const ex = `${b.t[lang]} — ${b.a[lang]}`;
+    if (!namesAuthor(b)) {
+      const others = othersOf(b, books.filter((x) => !namesAuthor(x)), opts - 1, (x) => x.a[lang] + '|' + x.ak, `a:${b.id}`);
+      if (others.length) out.push(shuffled(s('lib.q.author', { book: title(b) }), [b, ...others].map((x) => x.a[lang]), `a:${b.id}`, ex));
+    }
+    const others = othersOf(b, books, opts - 1, (x) => x.t[lang], `s:${b.id}`);
+    out.push(shuffled(`${s('lib.q.about')} ${b.s[lang]}`, [b, ...others].map((x) => x.t[lang]), `s:${b.id}`, ex));
+  }
+  // «Что раньше?»: пары, чьи времена не пересекаются, — по одной на книгу, через одну
+  books.forEach((b, k) => {
+    if (k % 2) return;
+    const pair = othersOf(b, books.filter((x) => comparable(x, b)), 1, (x) => x.id, `e:${b.id}`)[0];
+    if (!pair) return;
+    const [early, late] = b.d.to < pair.d.from ? [b, pair] : [pair, b];
+    out.push(shuffled(s('lib.q.earlier'), [early.t[lang], late.t[lang]], `e:${b.id}`, `${early.t[lang]} — ${s('lq.booksBefore')} ${late.t[lang]}`));
+  });
+  return out;
 }
 
 /** Колода прошла проверку сервера (validDeck) на каждом языке — иначе комната её не примет. */
