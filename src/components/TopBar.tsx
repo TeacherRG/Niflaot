@@ -119,6 +119,17 @@ function Flame() {
  * the phone's own share sheet (when the browser has one), WhatsApp, Telegram, e-mail, «Скопировать ссылку».
  * The link is the page open now (`currentLink`: a lesson — its static page with the preview), marked `?ref=`.
  */
+/** A page's own words for «Поделиться» (a short promo): `usePageShareText` sets it while the page is open; otherwise — the page's title. */
+let pageShareText: string | null = null;
+export function usePageShareText(text: string | null) {
+  useEffect(() => {
+    pageShareText = text;
+    return () => {
+      if (pageShareText === text) pageShareText = null;
+    };
+  }, [text]);
+}
+
 export function ShareButton({ label, className = '' }: { label?: boolean; className?: string }) {
   const { t, locale } = useI18n();
   const [open, setOpen] = useState(false);
@@ -130,6 +141,8 @@ export function ShareButton({ label, className = '' }: { label?: boolean; classN
   const link = (ref: Ref) => currentLink(location.hash, ref, locale, (slug) => !!findLesson(slug));
   // the page's own title, without the site's name at the end
   const title = () => document.title.split(' · ')[0];
+  // what goes with the link: the page's promo, else its title
+  const text = () => pageShareText ?? title();
   const native = typeof navigator !== 'undefined' && 'share' in navigator;
   const copy = async () => {
     try {
@@ -157,26 +170,26 @@ export function ShareButton({ label, className = '' }: { label?: boolean; classN
         <ul className="lang-list share-list" role="menu" aria-label={t('share.btn')}>
           {native && (
             <li>
-              <button role="menuitem" onClick={() => (navigator.share({ title: title(), url: link('share') }).catch(() => {}), close())}>
+              <button role="menuitem" onClick={() => (navigator.share(pageShareText ? { title: title(), text: pageShareText, url: link('share') } : { title: title(), url: link('share') }).catch(() => {}), close())}>
                 <Icon name="share" size={16} />
                 <span className="name">{t('share.more')}</span>
               </button>
             </li>
           )}
           <li>
-            <a role="menuitem" href={`https://wa.me/?text=${encodeURIComponent(`${title()} ${link('wa')}`)}`} target="_blank" rel="noopener noreferrer" onClick={close}>
+            <a role="menuitem" href={`https://wa.me/?text=${encodeURIComponent(`${text()}${pageShareText ? '\n' : ' '}${link('wa')}`)}`} target="_blank" rel="noopener noreferrer" onClick={close}>
               <span className="code">WA</span>
               <span className="name">WhatsApp</span>
             </a>
           </li>
           <li>
-            <a role="menuitem" href={`https://t.me/share/url?url=${encodeURIComponent(link('tg'))}&text=${encodeURIComponent(title())}`} target="_blank" rel="noopener noreferrer" onClick={close}>
+            <a role="menuitem" href={`https://t.me/share/url?url=${encodeURIComponent(link('tg'))}&text=${encodeURIComponent(text())}`} target="_blank" rel="noopener noreferrer" onClick={close}>
               <span className="code">TG</span>
               <span className="name">Telegram</span>
             </a>
           </li>
           <li>
-            <a role="menuitem" href={`mailto:?subject=${encodeURIComponent(title())}&body=${encodeURIComponent(link('mail'))}`} onClick={close}>
+            <a role="menuitem" href={`mailto:?subject=${encodeURIComponent(title())}&body=${encodeURIComponent(pageShareText ? `${pageShareText}\n\n${link('mail')}` : link('mail'))}`} onClick={close}>
               <span className="code">@</span>
               <span className="name">{t('share.mail')}</span>
             </a>

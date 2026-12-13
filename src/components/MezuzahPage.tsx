@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useI18n } from '../i18n';
-import { TopBar } from './TopBar';
+import { TopBar, usePageShareText } from './TopBar';
 import { Colophon } from './Colophon';
 import ru from '../mezuzah/ru';
 import en from '../mezuzah/en';
@@ -214,6 +214,7 @@ export function MezuzahPage() {
   useEffect(() => {
     document.title = `${t('mz.title')} · ${t('app.title')}`;
   }, [t]);
+  usePageShareText(t('mz.shareText'));
 
   // в печать идут и свёрнутые ответы
   useEffect(() => {
