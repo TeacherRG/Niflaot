@@ -202,23 +202,36 @@ function MyReview({ mine, onChange }: { mine?: Review | null; onChange: (r: Revi
 }
 
 const STATUS_RU = { new: 'новый — ждёт проверки', ok: 'опубликован', hidden: 'скрыт' } as const;
+const BOT_RU = { publish: 'опубликовать', reject: 'скрыть', human: 'решить человеку' } as const;
 
 function AdminRow({ r, date, token, onList }: { r: Review; date: string; token: string; onList: (l: ReviewList) => void }) {
   const [reply, setReply] = useState(r.reply ?? '');
   const [err, setErr] = useState('');
-  const act = (a: 'ok' | 'hidden' | 'delete' | 'reply') => () => {
+  const [busy, setBusy] = useState(false);
+  const act = (a: 'ok' | 'hidden' | 'delete' | 'reply' | 'recheck') => () => {
     if (a === 'delete' && !confirm('Удалить отзыв совсем?')) return;
     setErr('');
-    moderateReview(token, r.id, a, a === 'reply' ? reply : undefined).then(onList, () => setErr('Не получилось.'));
+    setBusy(true);
+    moderateReview(token, r.id, a, a === 'reply' ? reply : undefined)
+      .then(onList, () => setErr('Не получилось.'))
+      .finally(() => setBusy(false));
   };
   return (
     <li className={`acc-card rv-item rv-admin ${r.status}`}>
       <p className={`rv-status ${r.status}`}>{STATUS_RU[r.status ?? 'new']} · язык: {r.lang}</p>
+      {r.bot ? (
+        <p className={`rv-bot ${r.bot.v}`}>
+          🤖 {r.bot.by === 'ai' ? 'Бот (Claude)' : 'Бот (список слов)'}: <b>{BOT_RU[r.bot.v]}</b> — {r.bot.why}
+        </p>
+      ) : (
+        <p className="rv-bot human">🤖 Бот ещё не проверял этот отзыв.</p>
+      )}
       <ReviewBody r={{ ...r, reply: null }} date={date} />
       <p className="acc-row">
         {r.status !== 'ok' && <button className="btn" onClick={act('ok')}>Опубликовать</button>}
         {r.status !== 'hidden' && <button className="btn ghost" onClick={act('hidden')}>Скрыть</button>}
         <button className="btn ghost" onClick={act('delete')}>Удалить</button>
+        <button className="btn ghost" disabled={busy} onClick={act('recheck')}>{busy ? 'Бот читает…' : 'Проверить ботом снова'}</button>
       </p>
       <textarea rows={2} dir="auto" value={reply} placeholder="Ответ Нифлаот (видят все)" onChange={(e) => setReply(e.target.value)} />
       <p className="acc-row"><button className="btn ghost" onClick={act('reply')}>{reply.trim() ? 'Сохранить ответ' : 'Убрать ответ'}</button></p>

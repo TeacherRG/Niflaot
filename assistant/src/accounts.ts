@@ -19,7 +19,8 @@ import { GIFT_AGE_DAYS, GIFT_DAY, GIFT_MAX, GIFT_ROUND, PUSHKA_TARGET, isCause, 
 import { DREIDEL_REWARD_GAMES, DREIDEL_REWARD_MAX } from '../../src/core/dreidelRules';
 import { balance as coinBalance, normCoins, type CoinStore } from '../../src/core/coinsRules';
 import { botRows, isBotNick, placeOf } from '../../src/core/leaderBots';
-import { REPLY_MAX, REVIEW_MAX, REVIEW_MIN, REVIEWS_SHOWN, cleanReview, hasLink, summarizeStars, validStars, type Review, type ReviewList } from '../../src/core/reviewRules';
+import { REPLY_MAX, REVIEW_MAX, REVIEW_MIN, REVIEWS_SHOWN, cleanReview, hasLink, summarizeStars, validStars, type BotVerdict, type Review, type ReviewList } from '../../src/core/reviewRules';
+import { moderateReview } from './moderate';
 
 export interface MailEnv {
   RESEND_API_KEY?: string;
@@ -39,6 +40,8 @@ export interface MailEnv {
   NEWSLETTER_SECRET?: string;
   /** Shared only between the Worker and Dreidel Durable Objects for escrow and one-time tickets. */
   DREIDEL_INTERNAL_SECRET?: string;
+  /** the bot-moderator of «Отзывы» (Claude); without it — the rough-word list and the admin */
+  ANTHROPIC_API_KEY?: string;
 }
 
 const CODE_TTL = 10 * 60_000;
@@ -170,6 +173,7 @@ export class Accounts extends DurableObject<MailEnv> {
         sent INTEGER NOT NULL, PRIMARY KEY(email, frequency, issue));
       CREATE TABLE IF NOT EXISTS reviews (id TEXT PRIMARY KEY, user TEXT UNIQUE NOT NULL, stars INTEGER NOT NULL, text TEXT NOT NULL,
         lang TEXT NOT NULL, at INTEGER NOT NULL, status TEXT NOT NULL, reply TEXT, reply_at INTEGER);
+      CREATE TABLE IF NOT EXISTS review_bot (id TEXT PRIMARY KEY, v TEXT NOT NULL, why TEXT NOT NULL, by TEXT NOT NULL, at INTEGER NOT NULL);
     `);
   }
 
@@ -462,6 +466,15 @@ export class Accounts extends DurableObject<MailEnv> {
     this.sql.exec('DELETE FROM newsletter_unsub_tokens WHERE created < ?', now - 365 * 864e5);
     this.sql.exec('DELETE FROM newsletter_deliveries WHERE sent < ?', now - 2 * 365 * 864e5);
     this.sql.exec('DELETE FROM dreidel_tickets WHERE expires < ?', now);
+    // reviews the bot could not read (Claude was unavailable) — once more
+    for (const r of this.sql
+      .exec<{ id: string }>(
+        `SELECT r.id FROM reviews r LEFT JOIN review_bot b ON b.id = r.id
+         WHERE r.status = 'new' AND r.at < ? AND (b.id IS NULL OR (b.by = 'list' AND b.v = 'human')) LIMIT 20`,
+        now - 10 * 60_000,
+      )
+      .toArray())
+      await this.moderate(r.id);
     await this.ctx.storage.setAlarm(now + 864e5);
   }
 
@@ -491,6 +504,7 @@ export class Accounts extends DurableObject<MailEnv> {
       this.sql.exec('DELETE FROM members WHERE class = ?', c.id);
       this.sql.exec('DELETE FROM classes WHERE id = ?', c.id);
     }
+    this.sql.exec('DELETE FROM review_bot WHERE id IN (SELECT id FROM reviews WHERE user = ?)', id);
     for (const t of ['members', 'progress', 'sessions', 'ai', 'consent_mail', 'wallets', 'wallet_ledger', 'wallet_reservations', 'dreidel_tickets', 'reviews']) this.sql.exec(`DELETE FROM ${t} WHERE user = ?`, id);
     // the coins given stay in the common box, without the account
     this.sql.exec("UPDATE pushka_gifts SET user = '' WHERE user = ?", id);
@@ -714,7 +728,10 @@ export class Accounts extends DurableObject<MailEnv> {
       if (!r) return fail('review', 404);
       const action = body!.action;
       if (action === 'ok' || action === 'hidden') this.sql.exec('UPDATE reviews SET status = ? WHERE id = ?', action, id);
-      else if (action === 'delete') this.sql.exec('DELETE FROM reviews WHERE id = ?', id);
+      else if (action === 'delete') {
+        this.sql.exec('DELETE FROM reviews WHERE id = ?', id);
+        this.sql.exec('DELETE FROM review_bot WHERE id = ?', id);
+      } else if (action === 'recheck') await this.moderate(id, true);
       else if (action === 'reply') {
         const reply = cleanReview(body!.reply, REPLY_MAX);
         this.sql.exec('UPDATE reviews SET reply = ?, reply_at = ? WHERE id = ?', reply || null, reply ? Date.now() : null, id);
@@ -949,16 +966,20 @@ export class Accounts extends DurableObject<MailEnv> {
       if (hasLink(text)) return fail('link');
       const old = this.one<{ id: string; at: number }>('SELECT id, at FROM reviews WHERE user = ?', u.id);
       if (old && Date.now() - old.at < 60_000) return fail('wait', 429);
-      // an edited review is checked again
+      // an edited review is checked again: the bot reads it now, and what it isn't sure of waits for the admin
+      const id = old?.id ?? random(9);
       this.sql.exec(
         `INSERT INTO reviews (id, user, stars, text, lang, at, status) VALUES (?, ?, ?, ?, ?, ?, 'new')
          ON CONFLICT(user) DO UPDATE SET stars = excluded.stars, text = excluded.text, lang = excluded.lang, at = excluded.at, status = 'new'`,
-        old?.id ?? random(9), u.id, body!.stars, text, String(body!.lang ?? u.lang).slice(0, 5), Date.now(),
+        id, u.id, body!.stars, text, String(body!.lang ?? u.lang).slice(0, 5), Date.now(),
       );
+      this.sql.exec('DELETE FROM review_bot WHERE id = ?', id);
       this.reviewCache = null;
+      await this.moderate(id);
       return json({ mine: this.reviewRows('r.user = ?', [u.id])[0] ?? null });
     }
     if (path === '/reviews/delete') {
+      this.sql.exec('DELETE FROM review_bot WHERE id IN (SELECT id FROM reviews WHERE user = ?)', u.id);
       this.sql.exec('DELETE FROM reviews WHERE user = ?', u.id);
       this.reviewCache = null;
       return json({ ok: true });
@@ -1032,21 +1053,49 @@ export class Accounts extends DurableObject<MailEnv> {
   private board: { t: number; v: ReturnType<Accounts['leaders']>; rows: BoardRow[] } | null = null;
   private reviewCache: { t: number; v: ReviewList } | null = null;
 
-  private reviewRows(where: string, args: unknown[], limit = REVIEWS_SHOWN): Review[] {
+  private reviewRows(where: string, args: unknown[], limit = REVIEWS_SHOWN, bot = false): Review[] {
     return this.sql
-      .exec<{ id: string; nick: string; stars: number; text: string; lang: string; at: number; reply: string | null; status: string }>(
-        `SELECT r.id, u.nick, r.stars, r.text, r.lang, r.at, r.reply, r.status FROM reviews r JOIN users u ON u.id = r.user
+      .exec<{ id: string; nick: string; stars: number; text: string; lang: string; at: number; reply: string | null; status: string;
+        bv: string | null; bwhy: string | null; bby: string | null; bat: number | null }>(
+        `SELECT r.id, u.nick, r.stars, r.text, r.lang, r.at, r.reply, r.status, b.v AS bv, b.why AS bwhy, b.by AS bby, b.at AS bat
+         FROM reviews r JOIN users u ON u.id = r.user LEFT JOIN review_bot b ON b.id = r.id
          WHERE u.nick IS NOT NULL AND ${where} ORDER BY CASE r.status WHEN 'new' THEN 0 ELSE 1 END, r.at DESC LIMIT ?`,
         ...args, limit,
       )
       .toArray()
-      .map((r) => ({ ...r, status: r.status as Review['status'] }));
+      .map(({ bv, bwhy, bby, bat, ...r }) => ({
+        ...r,
+        status: r.status as Review['status'],
+        ...(bot && { bot: bv ? ({ v: bv, why: bwhy ?? '', by: bby, at: bat ?? 0 } as BotVerdict) : null }),
+      }));
+  }
+
+  /**
+   * The bot-moderator reads one review: «publish» — shown at once, «reject» — hidden, «human» — waits for the admin.
+   * The review may change while Claude reads it: then the verdict is not for this text and is dropped. `force` — the admin
+   * asked again: the verdict also moves a review that was already approved or hidden.
+   */
+  private async moderate(id: string, force = false) {
+    const r = this.one<{ stars: number; text: string; lang: string; at: number; status: string }>('SELECT stars, text, lang, at, status FROM reviews WHERE id = ?', id);
+    if (!r) return;
+    const verdict = await moderateReview(this.env.ANTHROPIC_API_KEY, r.stars, r.text, r.lang);
+    const now = this.one<{ at: number; status: string }>('SELECT at, status FROM reviews WHERE id = ?', id);
+    if (!now || now.at !== r.at) return;
+    this.sql.exec(
+      'INSERT INTO review_bot (id, v, why, by, at) VALUES (?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET v = excluded.v, why = excluded.why, by = excluded.by, at = excluded.at',
+      id, verdict.v, verdict.why, verdict.by, verdict.at,
+    );
+    if (now.status === 'new' || force) {
+      const status = verdict.v === 'publish' ? 'ok' : verdict.v === 'reject' ? 'hidden' : 'new';
+      this.sql.exec('UPDATE reviews SET status = ? WHERE id = ?', status, id);
+    }
+    this.reviewCache = null;
   }
 
   /** approved reviews and their stars; `all` — every review with its status (the admin) */
   private reviewList(all: boolean): ReviewList {
     const stars = this.sql.exec<{ stars: number }>("SELECT stars FROM reviews WHERE status = 'ok'").toArray().map((r) => r.stars);
-    const reviews = all ? this.reviewRows('1 = 1', [], 500) : this.reviewRows("r.status = 'ok'", []).map(({ status: _s, ...r }) => r);
+    const reviews = all ? this.reviewRows('1 = 1', [], 500, true) : this.reviewRows("r.status = 'ok'", []).map(({ status: _s, ...r }) => r);
     return { reviews, ...summarizeStars(stars) };
   }
 

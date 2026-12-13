@@ -370,7 +370,7 @@ export async function loadReviews(githubToken?: string): Promise<ReviewList> {
 }
 export const sendReview = (stars: number, text: string, lang: string) => api<{ mine: Review | null }>('/reviews', { body: { stars, text, lang } });
 export const deleteReview = () => api('/reviews/delete', { body: {} });
-export async function moderateReview(githubToken: string, id: string, action: 'ok' | 'hidden' | 'delete' | 'reply', reply?: string): Promise<ReviewList> {
+export async function moderateReview(githubToken: string, id: string, action: 'ok' | 'hidden' | 'delete' | 'reply' | 'recheck', reply?: string): Promise<ReviewList> {
   const res = await fetch(`${BASE}/account/reviews/moderate`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${githubToken}`, 'Content-Type': 'application/json' },

@@ -168,11 +168,16 @@ if (sanitizeHtml(fine) !== fine) err(`sanitize: the site's own markup must stay:
 
 // «Отзывы» (src/core/reviewRules.ts): plain text, no links, the stars summed right
 {
-  const { cleanReview, hasLink, summarizeStars, validStars } = await import('../src/core/reviewRules');
+  const { cleanReview, hasLink, roughWords, summarizeStars, validStars } = await import('../src/core/reviewRules');
   if (cleanReview('  a\u202Eb   c\r\n\n\n\nd  ') !== 'ab c\n\nd') err(`reviews: cleanReview → ${JSON.stringify(cleanReview('  a\u202Eb   c\r\n\n\n\nd  '))}`);
   if (cleanReview(5 as unknown) !== '' || cleanReview('x'.repeat(2000)).length !== 1000) err('reviews: cleanReview must take only text, at most 1000');
   for (const s of ['см. https://evil.example', 'www.spam.io', 'пишите на spam.ru']) if (!hasLink(s)) err(`reviews: a link must be refused: ${s}`);
   for (const s of ['Учусь на niflaot.app каждый день', 'Отлично! 5/5. Спасибо.', 'https://niflaot.app/#/reviews']) if (hasLink(s)) err(`reviews: not a link: ${s}`);
+  // the bot-moderator's word list: the swear words and slurs are caught, ordinary words that contain them are not
+  for (const s of ['это хуйня', 'бля, ну и урок', 'ёбаный сайт', 'заебал', 'жиды', 'fuck this', 'Scheiße', 'Heil Hitler', 'בן זונה'])
+    if (!roughWords(s).length) err(`reviews: a rough word must be caught: ${s}`);
+  for (const s of ['Отличный урок, спасибо!', 'обед, небо, жидкий, скипидар, оскорблять, употреблять, мудрый, бляха, забота, хулиган', 'Рахав — הַזּוֹנָה, זונה в Йеґошуа 2', 'Scunthorpe', 'Schein, Kunst'])
+    if (roughWords(s).length) err(`reviews: not a rough word: ${s} → ${roughWords(s)}`);
   const sum = summarizeStars([5, 5, 4, 1, 7, 0]);
   if (sum.count !== 4 || sum.avg !== 3.8 || sum.dist.join() !== '1,0,0,1,2') err(`reviews: summarizeStars → ${JSON.stringify(sum)}`);
   const { placeOf } = await import('../src/core/leaderBots');
