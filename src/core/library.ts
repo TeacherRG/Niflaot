@@ -7,9 +7,11 @@
  * Путь полки (взрослые, 8 книг): «Знакомство 1–4» и «5–8» (карточка — и сразу вопрос), «Кто написал?», «Когда?»,
  * «О чём?» — потом экзамен (≥ 80 %); экзамен любой полки можно сдать сразу («Я знаю — хочу повторить»): сдан —
  * полка пройдена и открыта следующая. Дети — 4 книги полки (`kid`), век вместо года, 3 варианта, короткий экзамен.
- * Книга изучена, когда на её вопросы — автор, время, о чём — хоть раз ответили верно с первой попытки (у книг со
- * спорной датой — без времени), или сдан экзамен её полки. Ошибки уходят в повторение: 1, 3, 7, 21, 60 дней;
- * ошибка в повторении — на интервал раньше. Ничего от себя: всё — из данных книг.
+ * Книга изучена, когда на её вопросы — автор, время, о чём — ответили верно с первой попытки (у книг со спорной
+ * датой — без времени) и последний ответ о каждом факте был верным. Повторяется всё отвеченное (владелец, 13.12.2026):
+ * верный ответ — повтор через 3, 7, 21, 60, 120 дней; ошибка — завтра, с начала. Экзамен засчитывает только
+ * то, о чём спросил. Подстройка под игрока: уровень 1–3 (`Ctx.level`), входной тест, «Книга дня», блиц.
+ * Ничего от себя: всё — из данных книг.
  */
 
 export type Lang = 'ru' | 'en' | 'de';
@@ -74,8 +76,21 @@ export interface Library {
 export const EXAM_PASS = 0.8;
 /** экзамен от 90 % — +3 Pelecoin (каждая полка — раз в день; вдобавок к награде за первую сдачу) */
 export const EXAM_COIN = 0.9;
-/** интервалы повторения, дней: коробка 1…5 */
-export const REVIEW_DAYS = [1, 3, 7, 21, 60];
+/** интервалы повторения, дней: коробка 1…6 (1 — ошибка, завтра; 6 — выучено, раз в 120 дней — и дальше так же) */
+export const REVIEW_DAYS = [1, 3, 7, 21, 60, 120];
+/** уровень игрока: 1 — лёгкий, 2 — средний, 3 — трудный */
+export type Level = 1 | 2 | 3;
+/** урок или экзамен от 90 % — уровень выше, меньше 60 % — ниже */
+export const LEVEL_UP = 0.9;
+export const LEVEL_DOWN = 0.6;
+/** новых книг в одном уроке-знакомстве — не больше */
+export const INTRO_SIZE = 4;
+/** вопросов о книгах в уроках «Кто? Когда? О чём?» — не больше (плюс 1–3 задания на порядок) */
+export const LESSON_BOOKS = 9;
+/** экзамен: столько верных подряд с начала — сдан досрочно */
+export const EXAM_EARLY = 10;
+/** блиц — секунд */
+export const BLITZ_SEC = 60;
 
 // ── годы и века ────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -151,7 +166,9 @@ export type Question =
   /** соединить название и автора */
   | { t: 'pairs'; ids: string[] }
   /** найти ошибку: одна из трёх строк карточки — от другой книги */
-  | { t: 'fix'; b: string; wrong: Fact; from: string };
+  | { t: 'fix'; b: string; wrong: Fact; from: string }
+  /** вписать автора самому (трудный уровень) */
+  | { t: 'type'; b: string };
 
 /** какие факты проверяет вопрос */
 export function factsOf(q: Question): [string, Fact][] {
@@ -160,6 +177,7 @@ export function factsOf(q: Question): [string, Fact][] {
       return [];
     case 'author':
     case 'work':
+    case 'type':
       return [[q.b, 'a']];
     case 'when':
     case 'byYear':
@@ -221,13 +239,16 @@ function shuffle<T>(r: () => number, xs: T[]): T[] {
 }
 
 /** варианты: верный и `n − 1` других книг, у которых отличается то, что спрашиваем (`key`) */
-function options(r: () => number, right: LibBook, pool: LibBook[], n: number, key: (b: LibBook) => string): string[] {
+function options(r: () => number, right: LibBook, pool: LibBook[], n: number, key: (b: LibBook) => string, level: Level = 2): string[] {
   const seen = new Set([key(right)]);
   const others: string[] = [];
-  // сначала — книги той же полки (труднее), потом — остальные
+  // средний уровень: сначала книги той же полки (труднее), потом остальные; лёгкий — наоборот, сначала далёкие;
+  // трудный — той же полки, и из них — ближайшие по времени
   const near = shuffle(r, pool.filter((b) => b.shelf === right.shelf && b.id !== right.id));
   const far = shuffle(r, pool.filter((b) => b.shelf !== right.shelf));
-  for (const b of [...near, ...far]) {
+  const close = (b: LibBook) => Math.abs(b.d.from - right.d.from);
+  const order = level === 1 ? [...far, ...near] : level === 3 ? [...near.sort((x, y) => close(x) - close(y)), ...far.sort((x, y) => close(x) - close(y))] : [...near, ...far];
+  for (const b of order) {
     if (others.length >= n - 1) break;
     const k = key(b);
     if (seen.has(k)) continue;
@@ -241,37 +262,41 @@ export interface Ctx {
   lib: Library;
   kids: boolean;
   lang: Lang;
+  /** уровень игрока; нет — средний */
+  level?: Level;
 }
-const nOpts = (c: Ctx) => (c.kids ? 3 : 4);
+const lv = (c: Ctx): Level => c.level ?? 2;
+/** вариантов ответа: взрослые — 3, 4, 5; дети — 2, 3, 4 */
+export const nOpts = (c: Ctx) => (c.kids ? 1 : 2) + lv(c);
 const pool = (c: Ctx) => programme(c.lib, c.kids);
 
 export function askAuthor(c: Ctx, r: () => number, b: LibBook): Question {
   if (namesAuthor(b)) return askAbout(c, r, b);
-  return { t: 'author', b: b.id, opts: options(r, b, pool(c), nOpts(c), (x) => x.ak) };
+  return { t: 'author', b: b.id, opts: options(r, b, pool(c), nOpts(c), (x) => x.ak, lv(c)) };
 }
 /** автор → книга: только если у автора одна книга среди вариантов */
 export function askWork(c: Ctx, r: () => number, b: LibBook): Question {
   if (namesAuthor(b)) return askAbout(c, r, b);
   // книга, названная по автору, — не вариант: её легко отбросить по названию
   const others = pool(c).filter((x) => x.ak !== b.ak && !namesAuthor(x));
-  return { t: 'work', b: b.id, opts: options(r, b, [b, ...others], nOpts(c), (x) => x.ak) };
+  return { t: 'work', b: b.id, opts: options(r, b, [b, ...others], nOpts(c), (x) => x.ak, lv(c)) };
 }
 export function askWhen(c: Ctx, r: () => number, b: LibBook): Question | null {
   if (b.d.k === 'disputed') return null;
   const ok = (x: LibBook) => x.d.k !== 'disputed' && (c.kids ? comparableKids(x, b) : comparable(x, b));
   const cands = pool(c).filter((x) => x.id === b.id || ok(x));
-  const opts = options(r, b, cands, nOpts(c), (x) => whenLabel(x, c.lang, c.kids));
+  const opts = options(r, b, cands, nOpts(c), (x) => whenLabel(x, c.lang, c.kids), lv(c));
   // варианты, которые друг с другом пересекаются, допустимы: спрашиваем про одну книгу
   return opts.length >= 2 ? { t: 'when', b: b.id, opts } : null;
 }
 export function askByYear(c: Ctx, r: () => number, b: LibBook): Question | null {
   if (b.d.k === 'disputed') return null;
   const cands = pool(c).filter((x) => x.id === b.id || (x.d.k !== 'disputed' && (c.kids ? comparableKids(x, b) : comparable(x, b))));
-  const opts = options(r, b, cands, nOpts(c), (x) => x.id);
+  const opts = options(r, b, cands, nOpts(c), (x) => x.id, lv(c));
   return opts.length >= 2 ? { t: 'byYear', b: b.id, opts } : null;
 }
 export function askAbout(c: Ctx, r: () => number, b: LibBook): Question {
-  return { t: 'about', b: b.id, opts: options(r, b, pool(c), nOpts(c), (x) => x.id) };
+  return { t: 'about', b: b.id, opts: options(r, b, pool(c), nOpts(c), (x) => x.id, lv(c)) };
 }
 export function askEarlier(c: Ctx, r: () => number, within: LibBook[]): Question | null {
   const ok = c.kids ? comparableKids : comparable;
@@ -282,8 +307,9 @@ export function askEarlier(c: Ctx, r: () => number, within: LibBook[]): Question
   return { t: 'earlier', pair: r() < 0.5 ? [a.id, b.id] : [b.id, a.id] };
 }
 /** четыре книги, попарно сравнимые (хоть одна — из `within`) */
-export function askOrder(c: Ctx, r: () => number, within: LibBook[], n = 4): Question | null {
+export function askOrder(c: Ctx, r: () => number, within: LibBook[], n = 2 + lv(c)): Question | null {
   const ok = c.kids ? comparableKids : comparable;
+  if (!within.length) return null;
   for (let tries = 0; tries < 60; tries++) {
     const start = within[Math.floor(r() * within.length)];
     const pick = [start];
@@ -295,6 +321,24 @@ export function askOrder(c: Ctx, r: () => number, within: LibBook[], n = 4): Que
   }
   return null;
 }
+/** вписать автора: только книга, у которой автор — имя (не «мудрецы разных поколений»), и не названная по автору */
+export function askType(c: Ctx, r: () => number, b: LibBook): Question {
+  return typeable(b) ? { t: 'type', b: b.id } : askAuthor(c, r, b);
+}
+const typeable = (b: LibBook) => !namesAuthor(b) && (b.at === 'author' || b.at === 'compiler') && nameWords(b.a.ru).length > 0;
+
+const STOP = new Set(['рабби', 'рав', 'рабейну', 'раббейну', 'ребе', 'rabbi', 'rav', 'rabbeinu', 'rebbe', 'rabbejnu', 'из', 'бен', 'бар', 'ben', 'bar', 'of', 'from', 'aus', 'von', 'the', 'der', 'die', 'и', 'and', 'und', 'га', 'ha', 'hа']);
+/** слово имени для сравнения: строчные, ґ → г, ё → е, без знаков */
+const norm = (w: string) => w.toLowerCase().replace(/ґ/g, 'г').replace(/ё/g, 'е').replace(/[ʼ'’"«»().,;:—–-]/g, ' ');
+export const nameWords = (x: string) => norm(x).split(/\s+/).filter((w) => w.length >= 3 && !STOP.has(w));
+/** вписанный автор засчитан: каждое значимое слово — из имени автора (на любом языке), и хоть одно слово есть */
+export function typedRight(input: string, b: LibBook): boolean {
+  const said = nameWords(input);
+  if (!said.length) return false;
+  const known = new Set([...nameWords(b.a.ru), ...nameWords(b.a.en), ...nameWords(b.a.de), ...nameWords(b.af.ru), ...nameWords(b.af.en), ...nameWords(b.af.de)]);
+  return said.every((w) => known.has(w));
+}
+
 /** соединить 4 названия с авторами (авторы разные) */
 export function askPairs(c: Ctx, r: () => number, within: LibBook[]): Question | null {
   const pick: LibBook[] = [];
@@ -314,41 +358,65 @@ export function askFix(c: Ctx, r: () => number, b: LibBook): Question {
 
 // ── уроки полки ─────────────────────────────────────────────────────────────────────────────────────────────────
 
-export type LessonKind = 'intro1' | 'intro2' | 'who' | 'when' | 'what';
-export const LESSONS_ADULTS: LessonKind[] = ['intro1', 'intro2', 'who', 'when', 'what'];
-export const LESSONS_KIDS: LessonKind[] = ['intro1', 'who', 'what'];
-export const lessonsOf = (kids: boolean) => (kids ? LESSONS_KIDS : LESSONS_ADULTS);
+export type LessonKind = 'intro' | 'who' | 'when' | 'what';
+/** урок полки: знакомство (часть — по `INTRO_SIZE` книг), «Кто написал?», «Когда?», «О чём?»; детям — без «Когда?» */
+export interface LessonRef {
+  k: LessonKind;
+  /** часть знакомства: 0, 1, … */
+  part: number;
+}
+/** число частей знакомства и книги каждой — поровну (13 книг: 4, 3, 3, 3) */
+export function introParts(n: number): [number, number][] {
+  const parts = Math.max(1, Math.ceil(n / INTRO_SIZE));
+  const out: [number, number][] = [];
+  let a = 0;
+  for (let i = 0; i < parts; i++) {
+    const size = Math.floor(n / parts) + (i < n % parts ? 1 : 0);
+    out.push([a, a + size]);
+    a += size;
+  }
+  return out;
+}
+export function lessonsOf(lib: Library, shelf: number, kids: boolean): LessonRef[] {
+  const intros = introParts(shelfBooks(lib, shelf, kids).length).map((_, part) => ({ k: 'intro' as const, part }));
+  return [...intros, { k: 'who', part: 0 }, ...(kids ? [] : [{ k: 'when' as const, part: 0 }]), { k: 'what', part: 0 }];
+}
+/** бит урока в `L`: знакомство — номер части, остальные — 8, 9, 10 (номера не сдвигаются, если книг на полке станет больше) */
+export const lessonBit = (ref: LessonRef) => (ref.k === 'intro' ? ref.part : ref.k === 'who' ? 8 : ref.k === 'when' ? 9 : 10);
 
 const compact = <T,>(xs: (T | null)[]) => xs.filter((x): x is T => x !== null);
 
-/** Урок `kind` полки: карточки и вопросы. Зерно — полка, урок и номер попытки. */
-export function makeLesson(c: Ctx, shelf: number, kind: LessonKind, attempt = 0): Question[] {
+/** Урок полки: карточки и вопросы. Зерно — полка, урок и номер попытки. */
+export function makeLesson(c: Ctx, shelf: number, ref: LessonRef, attempt = 0): Question[] {
   const books = shelfBooks(c.lib, shelf, c.kids);
-  const r = rng(hashStr(`${c.lib.id}:${shelf}:${kind}:${attempt}:${c.kids ? 'k' : 'a'}`));
-  const half = Math.ceil(books.length / 2);
-  switch (kind) {
-    case 'intro1':
-    case 'intro2': {
-      const part = c.kids ? books : kind === 'intro1' ? books.slice(0, half) : books.slice(half);
+  const r = rng(hashStr(`${c.lib.id}:${shelf}:${ref.k}${ref.part}:${attempt}:${c.kids ? 'k' : 'a'}`));
+  // в уроках «Кто? Когда? О чём?» — не больше `LESSON_BOOKS` книг, каждая попытка — другие
+  const some = shuffle(r, books).slice(0, LESSON_BOOKS);
+  const hard = !c.kids && lv(c) === 3;
+  switch (ref.k) {
+    case 'intro': {
+      const [a, b] = introParts(books.length)[ref.part] ?? [0, 0];
+      const part = books.slice(a, b);
       // карточка — и сразу «кто написал?»; в конце — «о чём?» и время вперемешку
       const out: Question[] = [];
-      for (const b of part) out.push({ t: 'card', b: b.id }, askAuthor(c, r, b));
-      const tail = compact([...part.map((b) => askAbout(c, r, b)), ...(c.kids ? [] : part.slice(0, 2).map((b) => askWhen(c, r, b)))]);
+      for (const x of part) out.push({ t: 'card', b: x.id }, askAuthor(c, r, x));
+      const tail = compact([...part.map((x) => askAbout(c, r, x)), ...(c.kids ? [] : part.slice(0, 2).map((x) => askWhen(c, r, x)))]);
       return [...out, ...shuffle(r, tail)];
     }
     case 'who':
-      return compact([...shuffle(r, books).map((b, i) => (i % 2 ? askWork(c, r, b) : askAuthor(c, r, b))), askPairs(c, r, books)]);
+      // трудный уровень: первые две книги — вписать автора самому
+      const typing = hard ? some.filter(typeable).slice(0, 2).map((b) => b.id) : [];
+      return compact([...some.map((b, i) => (typing.includes(b.id) ? askType(c, r, b) : i % 2 ? askWork(c, r, b) : askAuthor(c, r, b))), askPairs(c, r, books)]);
     case 'when':
       return compact([
-        ...shuffle(r, books).map((b, i) => (i % 2 ? askByYear(c, r, b) : askWhen(c, r, b))),
-        askEarlier(c, r, books),
+        ...some.map((b, i) => (i % 2 ? askByYear(c, r, b) : askWhen(c, r, b))),
         askEarlier(c, r, books),
         askOrder(c, r, books),
       ]);
     case 'what':
       return c.kids
-        ? compact([...shuffle(r, books).map((b) => askAbout(c, r, b)), ...books.map((b) => askWhen(c, r, b)), askEarlier(c, r, books)])
-        : compact([...shuffle(r, books).map((b) => askAbout(c, r, b)), ...shuffle(r, books).slice(0, 3).map((b) => askFix(c, r, b))]);
+        ? compact([...some.map((b) => askAbout(c, r, b)), ...some.slice(0, 3).map((b) => askWhen(c, r, b)), askEarlier(c, r, books)])
+        : compact([...some.map((b) => askAbout(c, r, b)), ...shuffle(r, books).slice(0, 2 + lv(c)).map((b) => askFix(c, r, b))]);
   }
 }
 
@@ -364,6 +432,88 @@ export function makeExam(c: Ctx, shelf: number, attempt = 0): Question[] {
   });
   if (!c.kids) out.push(askEarlier(c, r, books), askOrder(c, r, books), askFix(c, r, books[Math.floor(r() * books.length)]), askPairs(c, r, books));
   return shuffle(r, compact(out));
+}
+
+/** Экзамен — после ошибки: ещё вопрос о той же книге, о другом её факте (до 4 таких на экзамен) */
+export function examFollowUp(c: Ctx, q: Question, attempt: number): Question | null {
+  const f = factsOf(q);
+  if (f.length !== 1) return null;
+  const [id, fact] = f[0];
+  const b = book(c.lib, id);
+  const r = rng(hashStr(`${c.lib.id}:follow:${id}:${fact}:${attempt}`));
+  return fact === 'a' ? askAbout(c, r, b) : fact === 's' ? askWhen(c, r, b) ?? askAuthor(c, r, b) : askAuthor(c, r, b);
+}
+
+/** Входной тест: от первой полки к последней — по три вопроса (детям — по два) о книгах каждой полки. */
+export function makePlacement(c: Ctx, attempt = 0): Question[] {
+  const r = rng(hashStr(`${c.lib.id}:placement:${attempt}:${c.kids ? 'k' : 'a'}`));
+  const out: Question[] = [];
+  c.lib.shelves.forEach((_, i) => {
+    const books = shuffle(r, shelfBooks(c.lib, i, c.kids));
+    if (!books.length) return;
+    // по три вопроса (детям — по два), чтобы полку не открыла случайная удача
+    out.push(r() < 0.5 ? askAuthor(c, r, books[0]) : askAbout(c, r, books[0]));
+    if (books[1]) out.push(c.kids ? askAbout(c, r, books[1]) : askWhen(c, r, books[1]) ?? askAbout(c, r, books[1]));
+    if (!c.kids && books[2]) out.push(r() < 0.5 ? askAbout(c, r, books[2]) : askAuthor(c, r, books[2]));
+  });
+  return out;
+}
+/** полка вопроса входного теста */
+export const shelfOfQ = (lib: Library, q: Question) => {
+  const f = factsOf(q);
+  return f.length ? book(lib, f[0][0]).shelf : -1;
+};
+/** итог входного теста: полки, где всё верно, — «знаете» (день), и уровень по проценту верных */
+export function finishPlacement(store: LibStore, lib: Library, kids: boolean, results: [number, boolean][], today: number, at = nowSec()): LibStore {
+  const s: LibStore = { ...store, p: { ...(store.p ?? {}) } };
+  // «знаете» — полки подряд с первой, где все ответы верны: первая же полка с ошибкой — с неё и начинать
+  for (let i = 0; i < lib.shelves.length; i++) {
+    const mine = results.filter(([sh]) => sh === i);
+    if (!mine.length || !mine.every(([, ok]) => ok)) break;
+    s.p![unitKey(lib, i, kids)] = today;
+  }
+  const pct = results.length ? results.filter(([, ok]) => ok).length / results.length : 0;
+  s.lv = [pct >= 0.8 ? 3 : pct >= 0.5 ? 2 : 1, at];
+  return s;
+}
+
+/** Блиц: случайный вопрос о книге из `books` (автор, о чём или когда) — бесконечно, по номеру */
+export function blitzQuestion(c: Ctx, books: LibBook[], n: number, seed: number): Question {
+  const r = rng(hashStr(`${c.lib.id}:blitz:${seed}:${n}`));
+  const b = books[Math.floor(r() * books.length)];
+  const k = r();
+  return k < 0.4 ? askAuthor(c, r, b) : k < 0.7 ? askAbout(c, r, b) : askWhen(c, r, b) ?? askAuthor(c, r, b);
+}
+/** книги для блица: полки, где сдан экзамен или «знаете» по входному тесту; нет таких — первая полка */
+export function blitzBooks(lib: Library, store: LibStore, kids: boolean): LibBook[] {
+  const out = lib.shelves.flatMap((_, i) => (examPassed(store, lib, i, kids) || placed(store, lib, i, kids) ? shelfBooks(lib, i, kids) : []));
+  return out.length >= 4 ? out : programme(lib, kids);
+}
+
+/** «Расставь всю полку»: самый длинный набор книг полки, которые честно сравнимы попарно (до 7) */
+export function askShelfOrder(c: Ctx, shelf: number): Question | null {
+  const ok = c.kids ? comparableKids : comparable;
+  const books = [...shelfBooks(c.lib, shelf, c.kids)].sort((a, b) => a.d.from - b.d.from);
+  let best: LibBook[] = [];
+  for (let i = 0; i < books.length; i++) {
+    const pick = [books[i]];
+    for (const b of books.slice(i + 1)) if (pick.length < 7 && pick.every((x) => ok(x, b))) pick.push(b);
+    if (pick.length > best.length) best = pick;
+  }
+  if (best.length < 3) return null;
+  const r = rng(hashStr(`${c.lib.id}:shelforder:${shelf}:${Date.now() % 997}`));
+  return { t: 'order', ids: shuffle(r, best.map((b) => b.id)) };
+}
+
+/** «Книга дня»: одна книга на день, одна у всех; подсказки по очереди — эпоха, место, время, о чём, автор */
+export const DAY_CLUES = ['era', 'place', 'when', 'about', 'author'] as const;
+export type DayClue = (typeof DAY_CLUES)[number];
+export function bookOfDay(lib: Library, kids: boolean, today: number): { b: LibBook; opts: string[] } {
+  const prog = programme(lib, kids);
+  const r = rng(hashStr(`${lib.id}:day:${today}`));
+  const b = prog[Math.floor(r() * prog.length)];
+  const others = shuffle(r, prog.filter((x) => x.id !== b.id)).slice(0, kids ? 3 : 5);
+  return { b, opts: shuffle(r, [b.id, ...others.map((x) => x.id)]) };
 }
 
 /** Повторение: вопросы по фактам, которые пора повторить (до `max`). */
@@ -388,8 +538,18 @@ export interface LibStore {
   l: Record<string, number>;
   /** `<библиотека>:<полка>[:k]` → [лучший результат экзамена, %; день первой сдачи — 0, если не сдан] */
   x: Record<string, [number, number]>;
-  /** `<книга>:<факт>` → [коробка 1…5, день повтора] */
-  r: Record<string, [number, number]>;
+  /** `<книга>:<факт>` → [коробка 1…6, день повтора, когда отвечено (с, Unix) — при слиянии важнее позднее] */
+  r: Record<string, [number, number, number?]>;
+  /** пройденные уроки, новая разметка (`lessonBit`); старая — `l` (знакомство 1–2, кто, когда, о чём) */
+  L?: Record<string, number>;
+  /** уровень игрока и когда он поставлен (с) */
+  lv?: [Level, number];
+  /** входной тест: полка → день, когда её «знаете» */
+  p?: Record<string, number>;
+  /** «Книга дня»: день → сколько подсказок понадобилось (6 — не угадана) */
+  bd?: Record<string, number>;
+  /** блиц: лучший счёт */
+  bz?: number;
 }
 export const emptyStore = (): LibStore => ({ b: {}, l: {}, x: {}, r: {} });
 export const unitKey = (lib: Library, shelf: number, kids: boolean) => `${lib.id}:${shelf}${kids ? ':k' : ''}`;
@@ -397,54 +557,104 @@ export const unitKey = (lib: Library, shelf: number, kids: boolean) => `${lib.id
 export function normStore(v: unknown): LibStore {
   const o = (v && typeof v === 'object' ? v : {}) as Partial<LibStore>;
   const rec = (x: unknown) => (x && typeof x === 'object' ? (x as Record<string, never>) : {});
-  return { b: rec(o.b), l: rec(o.l), x: rec(o.x), r: rec(o.r) };
+  const out: LibStore = { b: rec(o.b), l: rec(o.l), x: rec(o.x), r: rec(o.r) };
+  if (o.L) out.L = rec(o.L);
+  if (Array.isArray(o.lv) && [1, 2, 3].includes(o.lv[0])) out.lv = [o.lv[0], Number(o.lv[1]) || 0];
+  if (o.p) out.p = rec(o.p);
+  if (o.bd) out.bd = rec(o.bd);
+  if (typeof o.bz === 'number') out.bz = o.bz;
+  return out;
 }
 
-/** Ответ на вопрос: верно с первой попытки — факты отмечены; ошибка — в повторение (или на интервал раньше). */
-export function recordAnswer(store: LibStore, q: Question, right: boolean, today: number, review = false): LibStore {
-  const s: LibStore = { b: { ...store.b }, l: store.l, x: store.x, r: { ...store.r } };
+export const nowSec = () => Math.floor(Date.now() / 1000);
+/**
+ * Ответ на вопрос. Верно — факт отмечен и встаёт в повторение: впервые — через 3 дня, в повторении — коробкой выше
+ * (до 120 дней), в уроке — повтор не сдвигается. Ошибка — коробка 1, завтра: книга снова «повторить».
+ */
+export function recordAnswer(store: LibStore, q: Question, right: boolean, today: number, review = false, at = nowSec()): LibStore {
+  const s: LibStore = { ...store, b: { ...store.b }, r: { ...store.r } };
   for (const [id, f] of factsOf(q)) {
     const key = `${id}:${f}`;
     const cur = s.r[key];
     if (right) {
       s.b[id] = (s.b[id] ?? 0) | BIT[f];
       if (review && cur) {
-        const box = cur[0] + 1;
-        if (box > REVIEW_DAYS.length) delete s.r[key];
-        else s.r[key] = [box, today + REVIEW_DAYS[box - 1]];
-      }
-    } else {
-      const box = cur ? Math.max(1, cur[0] - 1) : 1;
-      s.r[key] = [box, today + REVIEW_DAYS[box - 1]];
-    }
+        const box = Math.min(cur[0] + 1, REVIEW_DAYS.length);
+        s.r[key] = [box, today + REVIEW_DAYS[box - 1], at];
+      } else if (!cur || cur[0] < 2) s.r[key] = [2, today + REVIEW_DAYS[1], at];
+    } else s.r[key] = [1, today + REVIEW_DAYS[0], at];
   }
   return s;
+}
+
+/** выученное до этого правила (13.12.2026) — без повторения: ставит его в повторение, вразброс на 3 недели */
+export function seedReviews(store: LibStore, lib: Library, today: number): LibStore {
+  let s: LibStore | null = null;
+  for (const b of lib.books) {
+    const bits = store.b[b.id] ?? 0;
+    for (const f of ['a', 'd', 's'] as Fact[]) {
+      const key = `${b.id}:${f}`;
+      if (!(bits & BIT[f] & needOf(b)) || store.r[key]) continue;
+      s ??= { ...store, r: { ...store.r } };
+      s.r[key] = [3, today + 1 + (hashStr(key) % 21), 0];
+    }
+  }
+  return s ?? store;
+}
+
+/** старая разметка уроков (`l`): взрослые — знакомство 1 (первая половина), 2 (вторая), кто, когда, о чём; дети — знакомство, кто, о чём */
+function legacyDone(store: LibStore, lib: Library, shelf: number, kids: boolean, ref: LessonRef): boolean {
+  const bits = store.l[unitKey(lib, shelf, kids)] ?? 0;
+  const has = (i: number) => (bits & (1 << i)) !== 0;
+  if (kids) return ref.k === 'intro' ? has(0) : ref.k === 'who' ? has(1) : ref.k === 'what' ? has(2) : false;
+  if (ref.k !== 'intro') return has(ref.k === 'who' ? 2 : ref.k === 'when' ? 3 : 4);
+  const n = shelfBooks(lib, shelf, kids).length;
+  const half = Math.ceil(n / 2);
+  const [a, b] = introParts(n)[ref.part] ?? [0, 0];
+  return b <= half ? has(0) : a >= half ? has(1) : has(0) && has(1);
 }
 
 export function finishLesson(store: LibStore, lib: Library, shelf: number, kids: boolean, idx: number): LibStore {
   const k = unitKey(lib, shelf, kids);
-  return { ...store, l: { ...store.l, [k]: (store.l[k] ?? 0) | (1 << idx) } };
+  const ref = lessonsOf(lib, shelf, kids)[idx];
+  return { ...store, L: { ...(store.L ?? {}), [k]: (store.L?.[k] ?? 0) | (1 << lessonBit(ref)) } };
 }
 
-/** Итог экзамена: лучший результат; сдан — книги полки изучены. */
+/** Итог экзамена: лучший результат и день первой сдачи; книги засчитывает не он, а верные ответы (только то, о чём спросил). */
 export function finishExam(store: LibStore, lib: Library, shelf: number, kids: boolean, pct: number, today: number): LibStore {
   const k = unitKey(lib, shelf, kids);
   const [best, first] = store.x[k] ?? [0, 0];
   const passed = pct >= EXAM_PASS * 100;
-  const s: LibStore = { ...store, x: { ...store.x, [k]: [Math.max(best, pct), first || (passed ? today : 0)] } };
-  if (passed) {
-    s.b = { ...s.b };
-    for (const b of shelfBooks(lib, shelf, kids)) s.b[b.id] = (s.b[b.id] ?? 0) | needOf(b);
-  }
-  return s;
+  return { ...store, x: { ...store.x, [k]: [Math.max(best, pct), first || (passed ? today : 0)] } };
 }
+
+/** уровень после занятия: от 90 % — выше, меньше 60 % — ниже (занятие из 5 и больше вопросов) */
+export function nextLevel(store: LibStore, asked: number, right: number, at = nowSec()): LibStore {
+  if (asked < 5) return store;
+  const cur = levelOf(store);
+  const pct = right / asked;
+  const to = (pct >= LEVEL_UP ? Math.min(3, cur + 1) : pct < LEVEL_DOWN ? Math.max(1, cur - 1) : cur) as Level;
+  return to === cur ? store : { ...store, lv: [to, at] };
+}
+export const levelOf = (store: LibStore): Level => store.lv?.[0] ?? 2;
+export const setLevel = (store: LibStore, level: Level, at = nowSec()): LibStore => ({ ...store, lv: [level, at] });
 
 export const examPassed = (store: LibStore, lib: Library, shelf: number, kids: boolean) => (store.x[unitKey(lib, shelf, kids)]?.[1] ?? 0) > 0;
 export const examBest = (store: LibStore, lib: Library, shelf: number, kids: boolean) => store.x[unitKey(lib, shelf, kids)]?.[0] ?? 0;
-export const lessonDone = (store: LibStore, lib: Library, shelf: number, kids: boolean, idx: number) => ((store.l[unitKey(lib, shelf, kids)] ?? 0) & (1 << idx)) !== 0;
-export const bookLearned = (store: LibStore, b: LibBook) => ((store.b[b.id] ?? 0) & needOf(b)) === needOf(b);
-/** полка открыта: первая — всегда, следующая — когда сдан экзамен предыдущей (экзамен любой полки — всегда) */
-export const shelfOpen = (store: LibStore, lib: Library, shelf: number, kids: boolean) => shelf === 0 || examPassed(store, lib, shelf - 1, kids) || examPassed(store, lib, shelf, kids);
+/** полку «знаете» по входному тесту */
+export const placed = (store: LibStore, lib: Library, shelf: number, kids: boolean) => (store.p?.[unitKey(lib, shelf, kids)] ?? 0) > 0;
+export function lessonDone(store: LibStore, lib: Library, shelf: number, kids: boolean, idx: number): boolean {
+  const ref = lessonsOf(lib, shelf, kids)[idx];
+  if (!ref) return false;
+  return ((store.L?.[unitKey(lib, shelf, kids)] ?? 0) & (1 << lessonBit(ref))) !== 0 || legacyDone(store, lib, shelf, kids, ref);
+}
+/** факт забыт: последний ответ о нём — ошибка */
+const forgotten = (store: LibStore, id: string, f: Fact) => store.r[`${id}:${f}`]?.[0] === 1;
+export const bookLearned = (store: LibStore, b: LibBook) =>
+  ((store.b[b.id] ?? 0) & needOf(b)) === needOf(b) && !(['a', 'd', 's'] as Fact[]).some((f) => needOf(b) & BIT[f] && forgotten(store, b.id, f));
+/** полка открыта: первая — всегда, следующая — когда сдан экзамен предыдущей или её «знаете» по входному тесту (экзамен любой полки — всегда) */
+export const shelfOpen = (store: LibStore, lib: Library, shelf: number, kids: boolean) =>
+  shelf === 0 || examPassed(store, lib, shelf - 1, kids) || placed(store, lib, shelf - 1, kids) || examPassed(store, lib, shelf, kids) || placed(store, lib, shelf, kids);
 
 /** факты к повторению на сегодня (сначала — ждущие дольше) */
 export function dueItems(lib: Library, store: LibStore, today: number, kids = false): [string, Fact][] {
@@ -497,10 +707,28 @@ export function mergeLibrary(a: LibStore, b: LibStore): LibStore {
     const firsts = [x[1], y[1]].filter((d) => d > 0);
     out.x[k] = [Math.max(x[0], y[0]), firsts.length ? Math.min(...firsts) : 0];
   }
+  // повторение: ответ позднее важнее; без времени (старые копии) — меньшая коробка
   for (const k of new Set([...Object.keys(a.r), ...Object.keys(b.r)])) {
     const x = a.r[k];
     const y = b.r[k];
-    out.r[k] = !x ? y : !y ? x : x[0] !== y[0] ? (x[0] < y[0] ? x : y) : x[1] <= y[1] ? x : y;
+    out.r[k] = !x ? y : !y ? x : (x[2] ?? 0) !== (y[2] ?? 0) ? ((x[2] ?? 0) > (y[2] ?? 0) ? x : y) : x[0] !== y[0] ? (x[0] < y[0] ? x : y) : x[1] <= y[1] ? x : y;
   }
+  const L = new Set([...Object.keys(a.L ?? {}), ...Object.keys(b.L ?? {})]);
+  if (L.size) {
+    out.L = {};
+    for (const k of L) out.L[k] = (a.L?.[k] ?? 0) | (b.L?.[k] ?? 0);
+  }
+  if (a.lv || b.lv) out.lv = !a.lv ? b.lv : !b.lv ? a.lv : a.lv[1] >= b.lv[1] ? a.lv : b.lv;
+  const P = new Set([...Object.keys(a.p ?? {}), ...Object.keys(b.p ?? {})]);
+  if (P.size) {
+    out.p = {};
+    for (const k of P) out.p[k] = Math.min(...[a.p?.[k], b.p?.[k]].filter((d): d is number => !!d));
+  }
+  const D = new Set([...Object.keys(a.bd ?? {}), ...Object.keys(b.bd ?? {})]);
+  if (D.size) {
+    out.bd = {};
+    for (const k of D) out.bd[k] = Math.min(a.bd?.[k] ?? 9, b.bd?.[k] ?? 9);
+  }
+  if (a.bz || b.bz) out.bz = Math.max(a.bz ?? 0, b.bz ?? 0);
   return out;
 }

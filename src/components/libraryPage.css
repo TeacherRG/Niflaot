@@ -248,3 +248,51 @@ a.lt-node.out:hover,a.lt-node.out:focus-visible{border-color:var(--tchelet);colo
   .lib-ways .btn,.lib .add-course-btn,.lib-review,.lt-tier{animation:none}
   .lib .btn,.lib .add-course-btn,.lib-review,.lib-cert,.lib-step,.lt-tier{transition:none}}
 @media print{.lib .btn,.lib .add-course-btn,.lib-review,.lib-cert,.lib-step,.lt-tier{box-shadow:none;animation:none}}
+
+/* ── Подстройка под игрока (владелец, 13.12.2026): входной тест, уровень, «Книга дня», блиц, помощь после ошибки ── */
+.lib-place-btn{display:grid;gap:2px;justify-items:start;text-align:start;width:100%;margin:10px 0 0;padding:12px 16px}
+.lib-place-btn b{font-size:16px}
+.lib-place-btn small{font-weight:500;opacity:.85}
+.lib-level{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 14px}
+.lib-level-h{font-weight:600}
+.lib-level-seg button{font-size:14px}
+.lib-level small{flex-basis:100%;color:var(--muted);font-size:13px}
+.lib-day{border:1px solid var(--line);border-inline-start:6px solid var(--lib);border-radius:16px;background:var(--surface);padding:12px 14px;margin:0 0 14px}
+.lib-day header{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
+.lib-day header>span{font-size:26px}
+.lib-day h2{margin:0;font-size:18px}
+.lib-day header small{color:var(--muted)}
+.lib-day-clues{margin:12px 0 6px;padding-inline-start:22px;display:grid;gap:4px}
+.lib-day-clues small{color:var(--lib-deep);font-weight:600;margin-inline-end:4px}
+.lib-day-q{margin:8px 0 6px;font-weight:600}
+.lib-day-opts .ln-opt span{text-align:start}
+.lib-day-ans{margin:10px 0 0}
+.lib-day-ans .he{color:var(--lib-deep)}
+.lib-train{margin:0 0 14px}
+.lib-train h2{margin:0 0 8px;font-size:18px}
+.lib-train-btn{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;width:100%;padding:12px 16px;border:2px solid var(--tchelet);border-radius:16px;background:var(--tchelet-soft);color:var(--ink);text-align:start;font:inherit;cursor:pointer;
+  --lift:4px;--base:color-mix(in srgb,var(--tchelet) 60%,#000);box-shadow:0 var(--lift) 0 var(--base);transition:transform .08s ease,box-shadow .08s ease}
+.lib-train-btn:active{transform:translateY(var(--lift));box-shadow:0 0 0 var(--base)}
+.lib-train-btn span{grid-row:span 2;font-size:26px}
+.lib-train-btn small{color:var(--muted)}
+.lib-known{margin:0;font-size:13px;color:var(--ok-deep)}
+.lib-hint{margin:12px 0 0;padding:8px 12px;border-radius:12px;background:var(--gold-soft);color:var(--ink);font-size:14px}
+.lib-again{margin:0 0 10px;padding:8px 12px;border-radius:12px;background:var(--tchelet-soft);font-size:14px}
+.lib-type{display:block;width:100%;margin:14px 0 0;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;font-size:18px}
+.lib-type:focus{outline:none;border-color:var(--tchelet)}
+.lib-type.right{border-color:var(--ok);background:var(--ok-soft)}
+.lib-type.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.lib-foot-row{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;width:100%}
+.lib-end-note{margin:4px 0;font-weight:600;color:var(--ok-deep)}
+.lib-place-res{display:grid;gap:4px;max-width:460px;margin:0 auto}
+.lib-place-res p{margin:0}
+.ln-bar.lib-late span{background:var(--bad)}
+.lib-clock{min-width:2.4em;text-align:center}
+.lt-mine{display:grid;gap:4px;margin:0 0 10px;font-size:14px;font-weight:600;color:var(--ink)}
+.lt-mine-bar{display:block;height:8px;border-radius:999px;background:var(--line-soft,var(--line));overflow:hidden}
+.lt-mine-bar span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--gold),var(--ok));transition:width .6s ease}
+.lt-count{grid-column:2;grid-row:1;justify-self:end;font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap}
+.lt-count.some{color:var(--gold-deep)}
+.lt-count.full{color:var(--ok-deep)}
+@media print{.lib-day,.lib-train,.lib-level,.lib-place-btn{display:none}}
+.lt-tier-h:has(.lt-count) .lt-chev{grid-row:2/3;justify-self:end}

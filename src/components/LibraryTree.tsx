@@ -60,6 +60,14 @@ export function LibraryTree({
   const b = open ? book(lib, open) : null;
   const narrow = useNarrow();
   const [tierOpen, setTierOpen] = useState<number | null>(null);
+  // карта прогресса: какие книги курса в ярусе изучены
+  const tierBooks = (i: number) =>
+    [...TREE[i].nodes, ...(TREE[i].groups ?? []).flatMap((g) => g.nodes)]
+      .flatMap((n) => (n.inner ? [n, n.inner] : [n]))
+      .map((n) => n.id)
+      .filter((id, k, all): id is string => !!id && lib.books.some((x) => x.id === id) && all.indexOf(id) === k);
+  const allIds = [...new Set(TREE.flatMap((_, i) => tierBooks(i)))];
+  const mine = allIds.filter((id) => bookLearned(store, book(lib, id))).length;
   const width = (i: number) =>
     tierOpen === i ? 100 : narrow ? 64 + TREE[i].w * 0.36 : TREE[i].w;
 
@@ -122,6 +130,12 @@ export function LibraryTree({
     <section className="lt" aria-labelledby="lt-h">
       <h2 id="lt-h">{t("lib.tree.h")}</h2>
       <p className="lt-lead">{t("lib.tree.tap")}</p>
+      <p className="lt-mine">
+        <span className="lt-mine-bar" aria-hidden="true">
+          <span style={{ width: `${(100 * mine) / Math.max(1, allIds.length)}%` }} />
+        </span>
+        {t("lib.tree.mine", { n: mine, total: allIds.length })}
+      </p>
       <p className="lt-legend">
         <span className="lt-key in">{t("lib.tree.in")}</span>
         <span className="lt-key out">{t("lib.tree.out")}</span>
@@ -164,6 +178,16 @@ export function LibraryTree({
                     .map((n) => n.he)
                     .join(" · ")}
                 </span>
+                {(() => {
+                  const ids = tierBooks(i);
+                  const n = ids.filter((id) => bookLearned(store, book(lib, id))).length;
+                  return ids.length ? (
+                    <span className={`lt-count${n === ids.length ? " full" : n ? " some" : ""}`}>
+                      {n === ids.length ? "✓ " : ""}
+                      {t("lib.tree.tierOf", { n, total: ids.length })}
+                    </span>
+                  ) : null;
+                })()}
                 <i className="lt-chev" aria-hidden="true">
                   ▾
                 </i>

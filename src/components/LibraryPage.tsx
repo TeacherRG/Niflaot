@@ -12,10 +12,29 @@ import { setOtherPage } from '../core/assistant';
 import { dayNo } from '../core/lashonStore';
 import { JEWISH } from '../library/jewish';
 import {
+  BLITZ_SEC,
   EXAM_COIN,
+  EXAM_EARLY,
   EXAM_PASS,
   LIB_KEY,
   answerOf,
+  askShelfOrder,
+  blitzBooks,
+  blitzQuestion,
+  bookOfDay,
+  DAY_CLUES,
+  examFollowUp,
+  finishPlacement,
+  levelOf,
+  makePlacement,
+  nextLevel,
+  placed,
+  seedReviews,
+  setLevel,
+  shelfOfQ,
+  typedRight,
+  type Level,
+  type LessonRef,
   book,
   bookLearned,
   byTime,
@@ -27,6 +46,7 @@ import {
   finishExam,
   finishLesson,
   lessonDone,
+  introParts,
   lessonsOf,
   makeExam,
   makeLesson,
@@ -40,7 +60,6 @@ import {
   type Ctx,
   type Fact,
   type Lang,
-  type LessonKind,
   type LibBook,
   type LibStore,
   type Library,
@@ -68,7 +87,7 @@ function writeStore(s: LibStore) {
 const tone = (lib: Library, shelf: number) => `lib-c-${lib.shelves[shelf].color}`;
 
 /** what a session is: a lesson of a shelf, its exam, or today's review */
-type Run = { kind: 'lesson'; shelf: number; idx: number } | { kind: 'exam'; shelf: number } | { kind: 'review' };
+type Run = { kind: 'lesson'; shelf: number; idx: number } | { kind: 'exam'; shelf: number } | { kind: 'review' } | { kind: 'placement' } | { kind: 'blitz' } | { kind: 'chain'; shelf: number };
 
 /**
  * `#/books[/<полка 1–5>]` — «Еврейская библиотека», курс Академии (src/core/library.ts): пять полок по 8 книг (детям — по 4);
@@ -79,8 +98,15 @@ export function LibraryPage({ view }: { view?: string }) {
   const lang = locale as Lang;
   const kids = useMode() === 'kids';
   const lib = JEWISH;
-  const ctx: Ctx = useMemo(() => ({ lib, kids, lang }), [lib, kids, lang]);
-  const [store, setStore] = useState<LibStore>(readStore);
+  // всё, что выучено до повторения выученного (13.12.2026), — в повторение
+  const [store, setStore] = useState<LibStore>(() => {
+    const s0 = readStore();
+    const s1 = seedReviews(s0, lib, dayNo());
+    if (s1 !== s0) writeStore(s1);
+    return s1;
+  });
+  const level = levelOf(store);
+  const ctx: Ctx = useMemo(() => ({ lib, kids, lang, level }), [lib, kids, lang, level]);
   const [run, setRun] = useState<Run | null>(null);
   const [check, setCheck] = useState(false);
   const save = (s: LibStore) => {
@@ -119,13 +145,24 @@ export function LibraryPage({ view }: { view?: string }) {
       <TopBar title={lib.title[lang]} />
       <div className="wrap lib">
         {shelf === null ? (
-          <Home lib={lib} store={store} kids={kids} due={due.length} onRun={setRun} onCheck={() => setCheck(true)} />
+          <Home lib={lib} store={store} kids={kids} due={due.length} onRun={setRun} onCheck={() => setCheck(true)} onStore={save} />
         ) : (
           <ShelfView lib={lib} shelf={shelf} store={store} kids={kids} onRun={setRun} />
         )}
       </div>
       <Colophon />
       <Sheet open={check} onClose={() => setCheck(false)} title={t('lib.checkT')} closeLabel={t('ln.close')}>
+        <button
+          type="button"
+          className="btn lib-place-btn"
+          onClick={() => {
+            setCheck(false);
+            setRun({ kind: 'placement' });
+          }}
+        >
+          <b>🧭 {t('lib.placeT')}</b>
+          <small>{t('lib.placeP')}</small>
+        </button>
         <p className="lib-sheet-p">{t('lib.checkP', { pass: Math.round(EXAM_PASS * 100) })}</p>
         <ul className="lib-check">
           {lib.shelves.map((s, i) => (
@@ -164,11 +201,12 @@ export function LibraryPage({ view }: { view?: string }) {
 }
 
 /** the course page: the progress, the two ways, the review and the five shelves */
-function Home({ lib, store, kids, due, onRun, onCheck }: { lib: Library; store: LibStore; kids: boolean; due: number; onRun: (r: Run) => void; onCheck: () => void }) {
+function Home({ lib, store, kids, due, onRun, onCheck, onStore }: { lib: Library; store: LibStore; kids: boolean; due: number; onRun: (r: Run) => void; onCheck: () => void; onStore: (s: LibStore) => void }) {
   const { t, locale } = useI18n();
   const lang = locale as Lang;
   const p = progressOf(lib, store, kids);
-  const started = p.learned > 0 || Object.keys(store.l).some((k) => k.startsWith(lib.id + ':')) || p.exams.some(Boolean);
+  const started = p.learned > 0 || Object.keys(store.l).some((k) => k.startsWith(lib.id + ':')) || Object.keys(store.L ?? {}).some((k) => k.startsWith(lib.id + ':')) || p.exams.some(Boolean) || Object.keys(store.p ?? {}).length > 0;
+  const knows = p.passed > 0 || lib.shelves.some((_, i) => placed(store, lib, i, kids));
   const next = nextStep(lib, store, kids);
   return (
     <>
@@ -211,8 +249,15 @@ function Home({ lib, store, kids, due, onRun, onCheck }: { lib: Library; store: 
             <small>{t('lib.knowSub')}</small>
           </button>
         </div>
+        {!started && (
+          <button type="button" className="btn lib-place-btn" onClick={() => onRun({ kind: 'placement' })}>
+            <b>🧭 {t('lib.placeT')}</b>
+            <small>{t('lib.placeP')}</small>
+          </button>
+        )}
         <AddCourse course="library" />
       </header>
+      <LevelLine store={store} onStore={onStore} />
 
       {due > 0 && (
         <button type="button" className="lib-review" onClick={() => onRun({ kind: 'review' })}>
@@ -220,6 +265,17 @@ function Home({ lib, store, kids, due, onRun, onCheck }: { lib: Library; store: 
           <b>{t('lib.reviewT', { n: due })}</b>
           <small>{t('lib.reviewP')}</small>
         </button>
+      )}
+      <BookOfDay lib={lib} store={store} kids={kids} onStore={onStore} />
+      {knows && (
+        <section className="lib-train">
+          <h2>{t('lib.trainH')}</h2>
+          <button type="button" className="lib-train-btn" onClick={() => onRun({ kind: 'blitz' })}>
+            <span aria-hidden="true">⚡</span>
+            <b>{t('lib.blitzT', { sec: BLITZ_SEC })}</b>
+            <small>{store.bz ? t('lib.blitzP', { best: store.bz }) : t('lib.blitzP0')}</small>
+          </button>
+        </section>
       )}
       {p.finished && (
         <a className="lib-cert" href={`#/academy/lib-${lib.id}${kids ? '-k' : ''}`}>
@@ -248,25 +304,122 @@ function Home({ lib, store, kids, due, onRun, onCheck }: { lib: Library; store: 
   );
 }
 
-/** what «Продолжить» opens: the first lesson not done of the first open shelf not passed, else its exam */
+/** «Уровень: средний» — changes by itself after lessons; a tap chooses it */
+function LevelLine({ store, onStore }: { store: LibStore; onStore: (s: LibStore) => void }) {
+  const { t } = useI18n();
+  const cur = levelOf(store);
+  return (
+    <div className="lib-level">
+      <span className="lib-level-h">{t('lib.levelH')}</span>
+      <span className="seg lib-level-seg" role="radiogroup" aria-label={t('lib.levelH')}>
+        {([1, 2, 3] as Level[]).map((l) => (
+          <button key={l} type="button" role="radio" aria-checked={cur === l} className={cur === l ? 'on' : ''} onClick={() => onStore(setLevel(store, l))}>
+            {t(`lib.level${l}` as never)}
+          </button>
+        ))}
+      </span>
+      <small>{t('lib.levelP')}</small>
+    </div>
+  );
+}
+
+/** «Книга дня»: one book a day, the same for all; clues one by one — the era, the place, the time, what it is about, the author */
+function BookOfDay({ lib, store, kids, onStore }: { lib: Library; store: LibStore; kids: boolean; onStore: (s: LibStore) => void }) {
+  const { t, locale } = useI18n();
+  const lang = locale as Lang;
+  const today = dayNo();
+  const { b, opts } = useMemo(() => bookOfDay(lib, kids, today), [lib, kids, today]);
+  const done = store.bd?.[`${lib.id}:${today}${kids ? 'k' : ''}`];
+  const [shown, setShown] = useState(1);
+  const [wrong, setWrong] = useState<string[]>([]);
+  const [open, setOpen] = useState(false);
+  const key = `${lib.id}:${today}${kids ? 'k' : ''}`;
+  const end = (n: number) => onStore({ ...store, bd: { ...(store.bd ?? {}), [key]: n } });
+  const clue = (c: (typeof DAY_CLUES)[number]) =>
+    c === 'era' ? t(`lib.era.${b.era}` as never) : c === 'place' ? b.pl[lang] : c === 'when' ? whenLabel(b, lang, kids) : c === 'about' ? b.s[lang] : b.a[lang];
+  const pick = (id: string) => {
+    if (id === b.id) {
+      feedback('right');
+      celebrate(shown <= 2 ? 'big' : 'small', !kids);
+      markStudied();
+      earn('answer', `bd:${lib.id}:${today}${kids ? 'k' : ''}`);
+      end(shown);
+      return;
+    }
+    feedback('wrong');
+    setWrong((w) => [...w, id]);
+    if (shown >= DAY_CLUES.length) end(DAY_CLUES.length + 1);
+    else setShown(shown + 1);
+  };
+  return (
+    <section className={`lib-day ${tone(lib, b.shelf)}`}>
+      <header>
+        <span aria-hidden="true">📖</span>
+        <div>
+          <h2>{t('lib.dayH')}</h2>
+          <small>{done ? (done <= DAY_CLUES.length ? t('lib.dayDone', { n: done }) : t('lib.dayLost')) : t('lib.dayP')}</small>
+        </div>
+        {!done && !open && (
+          <button type="button" className="btn" onClick={() => setOpen(true)}>
+            {t('lib.dayGo')}
+          </button>
+        )}
+      </header>
+      {done ? (
+        <p className="lib-day-ans">
+          <b>{b.t[lang]}</b>{' '}
+          <span className="he" lang="he">
+            {b.he}
+          </span>{' '}
+          — {b.a[lang]}, {whenLabel(b, lang, kids)}
+        </p>
+      ) : (
+        open && (
+          <>
+            <ol className="lib-day-clues">
+              {DAY_CLUES.slice(0, shown).map((c) => (
+                <li key={c}>
+                  <small>{t(`lib.dayClue.${c}` as never)}</small> {clue(c)}
+                </li>
+              ))}
+            </ol>
+            <p className="lib-day-q">{t('lib.dayPick')}</p>
+            <div className="ln-opts lib-day-opts">
+              {opts.map((id) => (
+                <button key={id} type="button" className={`ln-opt lib-opt${wrong.includes(id) ? ' wrong' : ''}`} disabled={wrong.includes(id)} onClick={() => pick(id)}>
+                  <span>{book(lib, id).t[lang]}</span>
+                </button>
+              ))}
+            </div>
+            {shown < DAY_CLUES.length && (
+              <button type="button" className="lib-undo" onClick={() => setShown(shown + 1)}>
+                {t('lib.dayMore')}
+              </button>
+            )}
+          </>
+        )
+      )}
+    </section>
+  );
+}
+
+/** what «Продолжить» opens: the first lesson not done of the first shelf neither passed nor known, else its exam */
 function nextStep(lib: Library, store: LibStore, kids: boolean): Run {
   for (let i = 0; i < lib.shelves.length; i++) {
-    if (examPassed(store, lib, i, kids)) continue;
-    const idx = lessonsOf(kids).findIndex((_, k) => !lessonDone(store, lib, i, kids, k));
-    return idx >= 0 ? { kind: 'lesson', shelf: i, idx } : { kind: 'exam', shelf: i };
+    if (examPassed(store, lib, i, kids) || placed(store, lib, i, kids)) continue;
+    return nextInShelf(lib, store, kids, i);
   }
   return { kind: 'review' };
 }
 
-const LESSON_T: Record<LessonKind, string> = { intro1: 'lib.l.intro1', intro2: 'lib.l.intro2', who: 'lib.l.who', when: 'lib.l.when', what: 'lib.l.what' };
-/** the name of a lesson: the children have three — «Знакомство», «Кто написал?», «Когда и о чём?» */
-const lessonT = (k: LessonKind, kids: boolean) => (kids ? (k === 'intro1' ? 'lib.l.introKids' : k === 'what' ? 'lib.l.whatKids' : LESSON_T[k]) : LESSON_T[k]);
+const LESSON_T: Record<LessonRef['k'], string> = { intro: 'lib.l.intro1', who: 'lib.l.who', when: 'lib.l.when', what: 'lib.l.what' };
+/** the name of a lesson: the children have «Знакомство», «Кто написал?», «Когда и о чём?» */
+const lessonT = (ref: LessonRef, kids: boolean) => (kids ? (ref.k === 'intro' ? 'lib.l.introKids' : ref.k === 'what' ? 'lib.l.whatKids' : LESSON_T[ref.k]) : LESSON_T[ref.k]);
 
-/** «Знакомство: книги 1–4 / 5–8» — по числу книг полки (на полках Хабада их 6–7) */
-function introRange(lib: Library, shelf: number, k: LessonKind) {
-  const n = shelfBooks(lib, shelf).length;
-  const half = Math.ceil(n / 2);
-  return k === 'intro2' ? { a: half + 1, b: n } : { a: 1, b: half };
+/** «Знакомство: книги 1–4» — книги этой части знакомства */
+function introRange(lib: Library, shelf: number, kids: boolean, ref: LessonRef) {
+  const [a, b] = introParts(shelfBooks(lib, shelf, kids).length)[ref.part] ?? [0, 0];
+  return { a: a + 1, b };
 }
 
 function ShelfCard({ lib, shelf, store, kids, onRun }: { lib: Library; shelf: number; store: LibStore; kids: boolean; onRun: (r: Run) => void }) {
@@ -277,7 +430,8 @@ function ShelfCard({ lib, shelf, store, kids, onRun }: { lib: Library; shelf: nu
   const open = shelfOpen(store, lib, shelf, kids);
   const passed = examPassed(store, lib, shelf, kids);
   const learned = books.filter((b) => bookLearned(store, b)).length;
-  const lessons = lessonsOf(kids);
+  const lessons = lessonsOf(lib, shelf, kids);
+  const known = placed(store, lib, shelf, kids);
   return (
     <li className={`lib-shelf ${tone(lib, shelf)}${open ? '' : ' locked'}${passed ? ' passed' : ''}`}>
       <a className="lib-shelf-top" href={`#/books/${shelf + 1}`}>
@@ -300,13 +454,13 @@ function ShelfCard({ lib, shelf, store, kids, onRun }: { lib: Library; shelf: nu
         ))}
       </a>
       <ol className="lib-steps">
-        {lessons.map((k, idx) => {
+        {lessons.map((ref, idx) => {
           const done = lessonDone(store, lib, shelf, kids, idx);
           return (
-            <li key={k}>
+            <li key={`${ref.k}${ref.part}`}>
               <button type="button" className={`lib-step${done ? ' done' : ''}`} disabled={!open} onClick={() => onRun({ kind: 'lesson', shelf, idx })}>
                 <i aria-hidden="true">{done ? '✓' : idx + 1}</i>
-                {t(lessonT(k, kids) as never, introRange(lib, shelf, k))}
+                {t(lessonT(ref, kids) as never, introRange(lib, shelf, kids, ref))}
               </button>
             </li>
           );
@@ -318,7 +472,16 @@ function ShelfCard({ lib, shelf, store, kids, onRun }: { lib: Library; shelf: nu
             {examBest(store, lib, shelf, kids) > 0 && <small> · {examBest(store, lib, shelf, kids)}%</small>}
           </button>
         </li>
+        {(passed || known) && (
+          <li>
+            <button type="button" className="lib-step" onClick={() => onRun({ kind: 'chain', shelf })}>
+              <i aria-hidden="true">⇅</i>
+              {t('lib.chainT')}
+            </button>
+          </li>
+        )}
       </ol>
+      {known && !passed && <p className="lib-known">✓ {t('lib.known')}</p>}
       {!open && <p className="lib-lock">{t('lib.locked')}</p>}
     </li>
   );
@@ -374,7 +537,7 @@ function ShelfView({ lib, shelf, store, kids, onRun }: { lib: Library; shelf: nu
 }
 
 const nextInShelf = (lib: Library, store: LibStore, kids: boolean, shelf: number): Run => {
-  const idx = lessonsOf(kids).findIndex((_, k) => !lessonDone(store, lib, shelf, kids, k));
+  const idx = lessonsOf(lib, shelf, kids).findIndex((_, k) => !lessonDone(store, lib, shelf, kids, k));
   return idx >= 0 ? { kind: 'lesson', shelf, idx } : { kind: 'exam', shelf };
 };
 
@@ -449,26 +612,58 @@ function BookCard({ lib, b, kids, learned, compact }: { lib: Library; b: LibBook
 
 type State = 'answer' | 'right' | 'wrong';
 
+/** the questions a session starts with */
+function firstQuestions(run: Run, ctx: Ctx, store: LibStore, today: number): Question[] {
+  const seed = Date.now() % 997;
+  switch (run.kind) {
+    case 'lesson':
+      return makeLesson(ctx, run.shelf, lessonsOf(ctx.lib, run.shelf, ctx.kids)[run.idx], seed);
+    case 'exam':
+      return makeExam(ctx, run.shelf, seed);
+    case 'review':
+      return makeReview(ctx, store, today);
+    case 'placement':
+      return makePlacement(ctx, seed);
+    case 'chain': {
+      const q = askShelfOrder(ctx, run.shelf);
+      return q ? [q] : [];
+    }
+    case 'blitz':
+      return [blitzQuestion(ctx, blitzBooks(ctx.lib, store, ctx.kids), 0, seed)];
+  }
+}
+
 function Session({ run, ctx, store, onStore, onClose, onNext }: { run: Run; ctx: Ctx; store: LibStore; onStore: (s: LibStore) => void; onClose: () => void; onNext: (r: Run) => void }) {
   const { t, locale } = useI18n();
   const lang = locale as Lang;
   const { lib, kids } = ctx;
   const exam = run.kind === 'exam';
   const review = run.kind === 'review';
+  const placement = run.kind === 'placement';
+  const blitz = run.kind === 'blitz';
+  /** lessons and the review help after a mistake; the exam, the placement test and the blitz do not */
+  const helps = run.kind === 'lesson' || review || run.kind === 'chain';
   const today = dayNo();
-  const [first] = useState<Question[]>(() =>
-    run.kind === 'lesson' ? makeLesson(ctx, run.shelf, lessonsOf(kids)[run.idx], Date.now() % 997) : run.kind === 'exam' ? makeExam(ctx, run.shelf, Date.now() % 997) : makeReview(ctx, store, today),
-  );
+  const [seed] = useState(() => Date.now() % 997);
+  const [first] = useState<Question[]>(() => firstQuestions(run, ctx, store, today));
   const [queue, setQueue] = useState<Question[]>(first);
   const [i, setI] = useState(0);
   const [sel, setSel] = useState<string | null>(null);
+  const [typed, setTyped] = useState('');
   const [state, setState] = useState<State>('answer');
   const [order, setOrder] = useState<string[]>([]);
   const [right, setRight] = useState(0);
   const [asked, setAsked] = useState(0);
   const [missed, setMissed] = useState<string[]>([]);
   const [combo, setCombo] = useState(0);
-  const [over, setOver] = useState<null | { pct: number; passed: boolean }>(null);
+  const [misses, setMisses] = useState(0);
+  const [extra, setExtra] = useState(0);
+  /** the questions that are the help after a mistake: the card again, the same question again */
+  const [again, setAgain] = useState<Set<number>>(() => new Set());
+  const [early, setEarly] = useState(false);
+  const [left, setLeft] = useState(BLITZ_SEC);
+  const [results, setResults] = useState<[number, boolean][]>([]);
+  const [over, setOver] = useState<null | { pct: number; passed: boolean; level: Level; was: Level; best?: boolean }>(null);
   const st = useRef(store);
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => box.current?.focus(), []);
@@ -479,7 +674,9 @@ function Session({ run, ctx, store, onStore, onClose, onNext }: { run: Run; ctx:
   }, [onClose]);
 
   const q = queue[i];
-  const firstTry = i < first.length;
+  const firstTry = !again.has(i);
+  /** two mistakes in a row — the next question keeps two options */
+  const easy = helps && misses >= 2;
   const commit = (s: LibStore) => {
     st.current = s;
     onStore(s);
@@ -489,53 +686,123 @@ function Session({ run, ctx, store, onStore, onClose, onNext }: { run: Run; ctx:
     setState(ok ? 'right' : 'wrong');
     feedback(ok ? 'right' : 'wrong', ok ? combo + 1 : 0);
     setCombo(ok ? combo + 1 : 0);
+    setMisses(ok ? 0 : misses + 1);
     markStudied();
     if (firstTry) {
       setAsked((n) => n + 1);
       if (ok) setRight((n) => n + 1);
       else setMissed((m) => [...new Set([...m, ...factsOf(q).map(([b]) => b)])]);
       commit(recordAnswer(st.current, q, ok, today, review));
+      if (placement) setResults((r) => [...r, [shelfOfQ(lib, q), ok]]);
+      // the exam: ten right from the start — passed early; a mistake — one more question on the same book (up to 4)
+      if (exam && ok && right + 1 === asked + 1 && asked + 1 >= EXAM_EARLY && i + 1 < queue.length) setEarly(true);
+      if (exam && !ok && extra < 4) {
+        const f = examFollowUp(ctx, q, extra + seed);
+        if (f) {
+          setQueue((xs) => [...xs, f]);
+          setExtra((n) => n + 1);
+        }
+      }
     } else if (ok) commit(recordAnswer(st.current, q, true, today));
-    // a lesson asks a wrong question again at the end; an exam does not
-    if (!ok && !exam) setQueue((xs) => [...xs, q]);
+    if (!ok && helps) {
+      // the card of the book at once, and the same question two steps later
+      const one = factsOf(q).length === 1 ? factsOf(q)[0][0] : null;
+      const help: Question[] = one ? [{ t: 'card', b: one }] : [];
+      const at = Math.min(queue.length + help.length, i + 1 + help.length + 2);
+      const out = [...queue.slice(0, i + 1), ...help, ...queue.slice(i + 1)];
+      out.splice(at, 0, q);
+      const moved = new Set<number>();
+      // the questions after the insertion point move
+      for (const k of again) {
+        const k1 = k > i ? k + help.length : k;
+        moved.add(k1 >= at ? k1 + 1 : k1);
+      }
+      help.forEach((_, h) => moved.add(i + 1 + h));
+      moved.add(at);
+      setAgain(moved);
+      setQueue(out);
+    }
   };
 
   const check = () => {
     if (!q || q.t === 'card' || q.t === 'pairs') return;
     if (q.t === 'order') answer(order.join(',') === answerOf(q, lib));
+    else if (q.t === 'type') answer(typedRight(typed, book(lib, q.b)));
     else answer(sel === answerOf(q, lib));
   };
 
   const finish = () => {
     const pct = asked ? Math.round((100 * right) / asked) : 100;
     let s = st.current;
+    const was = levelOf(s);
     let passed = false;
+    let best = false;
     if (run.kind === 'lesson') {
-      const was = lessonDone(s, lib, run.shelf, kids, run.idx);
+      const done = lessonDone(s, lib, run.shelf, kids, run.idx);
       s = finishLesson(s, lib, run.shelf, kids, run.idx);
-      if (!was) earn('answer', `bk:${lib.id}:${run.shelf}:${run.idx}${kids ? 'k' : ''}`);
+      if (!done) earn('answer', `bk:${lib.id}:${run.shelf}:${run.idx}${kids ? 'k' : ''}`);
     } else if (run.kind === 'exam') {
-      const was = examPassed(s, lib, run.shelf, kids);
+      const done = examPassed(s, lib, run.shelf, kids);
       s = finishExam(s, lib, run.shelf, kids, pct, today);
       passed = pct >= EXAM_PASS * 100;
-      if (passed && !was) earn('answer', `bx:${lib.id}:${run.shelf}${kids ? 'k' : ''}`);
+      if (passed && !done) earn('answer', `bx:${lib.id}:${run.shelf}${kids ? 'k' : ''}`);
       if (pct >= EXAM_COIN * 100) earn('answer', `bx90:${lib.id}:${run.shelf}${kids ? 'k' : ''}:${today}`);
-    } else earn('answer', `br:${lib.id}:${today}`);
+    } else if (run.kind === 'placement') {
+      s = finishPlacement(s, lib, kids, results, today);
+      earn('answer', `bp:${lib.id}${kids ? 'k' : ''}`);
+    } else if (run.kind === 'blitz') {
+      best = right > (s.bz ?? 0);
+      if (best) s = { ...s, bz: right };
+      if (right >= 5) earn('answer', `bz:${lib.id}:${today}`);
+    } else if (run.kind === 'review') earn('answer', `br:${lib.id}:${today}`);
+    if (run.kind !== 'placement' && run.kind !== 'blitz') s = nextLevel(s, asked, right);
     commit(s);
-    celebrate(run.kind === 'exam' ? (passed ? 'grand' : 'small') : pct === 100 ? 'big' : 'small', !kids);
+    celebrate(exam ? (passed ? 'grand' : 'small') : pct === 100 ? 'big' : 'small', !kids);
     feedback('finish');
-    setOver({ pct, passed });
+    setOver({ pct, passed, level: levelOf(s), was, best });
   };
 
+  // the blitz: the clock runs; at zero — the end
+  const finishRef = useRef(finish);
+  finishRef.current = finish;
+  useEffect(() => {
+    if (!blitz || over) return;
+    if (left <= 0) {
+      finishRef.current();
+      return;
+    }
+    const id = setTimeout(() => setLeft((n) => n - 1), 1000);
+    return () => clearTimeout(id);
+  }, [blitz, left, over]);
+
   const next = () => {
-    if (i + 1 >= queue.length) return finish();
+    if (exam && early) return finish();
+    if (blitz) {
+      setQueue((xs) => [...xs, blitzQuestion(ctx, blitzBooks(lib, st.current, kids), xs.length, seed)]);
+    } else if (i + 1 >= queue.length) return finish();
     setI(i + 1);
     setSel(null);
+    setTyped('');
     setOrder([]);
     setState('answer');
   };
 
-  const title = run.kind === 'review' ? t('lib.review') : run.kind === 'exam' ? `${t('lib.exam')} · ${lib.shelves[run.shelf].t[lang]}` : `${t(lessonT(lessonsOf(kids)[run.idx], kids) as never, introRange(lib, run.shelf, lessonsOf(kids)[run.idx]))} · ${lib.shelves[run.shelf].t[lang]}`;
+  const lessonName = (shelf: number, idx: number) => {
+    const ref = lessonsOf(lib, shelf, kids)[idx];
+    return t(lessonT(ref, kids) as never, introRange(lib, shelf, kids, ref));
+  };
+  const title =
+    run.kind === 'review'
+      ? t('lib.review')
+      : run.kind === 'placement'
+        ? t('lib.placement')
+        : run.kind === 'blitz'
+          ? t('lib.blitz')
+          : run.kind === 'chain'
+            ? `${t('lib.chainT')} · ${lib.shelves[run.shelf].t[lang]}`
+            : run.kind === 'exam'
+              ? `${t('lib.exam')} · ${lib.shelves[run.shelf].t[lang]}`
+              : `${lessonName(run.shelf, run.idx)} · ${lib.shelves[run.shelf].t[lang]}`;
 
   if (!q && !over)
     return (
@@ -550,24 +817,52 @@ function Session({ run, ctx, store, onStore, onClose, onNext }: { run: Run; ctx:
     );
 
   if (over) {
+    const lessons = run.kind === 'lesson' ? lessonsOf(lib, run.shelf, kids) : [];
+    const after = run.kind === 'placement' ? nextStep(lib, st.current, kids) : null;
     const nextRun: Run | null =
       run.kind === 'lesson'
-        ? run.idx + 1 < lessonsOf(kids).length
+        ? run.idx + 1 < lessons.length
           ? { kind: 'lesson', shelf: run.shelf, idx: run.idx + 1 }
           : { kind: 'exam', shelf: run.shelf }
         : run.kind === 'exam' && over.passed && run.shelf + 1 < lib.shelves.length
-          ? { kind: 'lesson', shelf: run.shelf + 1, idx: 0 }
-          : null;
+          ? nextStep(lib, st.current, kids)
+          : run.kind === 'placement'
+            ? after
+            : null;
     const finished = progressOf(lib, st.current, kids).finished;
+    const knownShelves = lib.shelves.map((s, n) => (placed(st.current, lib, n, kids) ? s.t[lang] : '')).filter(Boolean);
+    const levelName = (l: Level) => t(`lib.level${l}` as never);
     return (
       <div className="ln-session" role="dialog" aria-modal="true" aria-label={title} ref={box} tabIndex={-1}>
         <div className="ln-end lib-end">
           <p className="ln-end-ic" aria-hidden="true">
-            {exam ? (over.passed ? '🎓' : '📚') : '📖'}
+            {exam ? (over.passed ? '🎓' : '📚') : placement ? '🧭' : blitz ? '⚡' : '📖'}
           </p>
-          <h2>{exam ? t(over.passed ? 'lib.examPass' : 'lib.examFail', { pct: over.pct, pass: Math.round(EXAM_PASS * 100) }) : t('lib.lessonDone')}</h2>
-          <p className="lib-end-score">{t('lib.score', { n: right, total: asked, pct: over.pct })}</p>
-          {missed.length > 0 && (
+          <h2>
+            {exam
+              ? t(over.passed ? 'lib.examPass' : 'lib.examFail', { pct: over.pct, pass: Math.round(EXAM_PASS * 100) })
+              : placement
+                ? t('lib.placeDone')
+                : blitz
+                  ? t('lib.blitzEnd', { n: right })
+                  : t('lib.lessonDone')}
+          </h2>
+          {exam && early && over.passed && <p className="lib-end-note">{t('lib.examEarly')}</p>}
+          {blitz && over.best && right > 0 && <p className="lib-end-note">🏆 {t('lib.blitzBest')}</p>}
+          {!blitz && <p className="lib-end-score">{t('lib.score', { n: right, total: asked, pct: over.pct })}</p>}
+          {placement && (
+            <div className="lib-place-res">
+              <p>{knownShelves.length ? t('lib.placeKnown', { list: knownShelves.join(', ') }) : t('lib.placeNone')}</p>
+              <p>
+                {after && 'shelf' in after ? t('lib.placeStart', { shelf: lib.shelves[after.shelf].t[lang] }) : t('lib.placeAll')}
+              </p>
+              <p className="lib-end-note">{t('lib.levelNow', { level: levelName(over.level) })}</p>
+            </div>
+          )}
+          {!placement && !blitz && over.level !== over.was && (
+            <p className="lib-end-note">{t(over.level > over.was ? 'lib.levelUp' : 'lib.levelDown', { level: levelName(over.level) })}</p>
+          )}
+          {missed.length > 0 && !placement && (
             <div className="lib-missed">
               <p>{t(exam && !over.passed ? 'lib.repeatThese' : 'lib.missed')}</p>
               <ul>
@@ -596,13 +891,18 @@ function Session({ run, ctx, store, onStore, onClose, onNext }: { run: Run; ctx:
                 {t('lib.studyShelf')}
               </button>
             )}
-            {nextRun && (
+            {nextRun && nextRun.kind !== 'review' && (
               <button type="button" className="btn ln-big" onClick={() => onNext(nextRun)}>
-                {nextRun.kind === 'exam' ? t('lib.toExam') : run.kind === 'exam' ? t('lib.nextShelf') : t('lib.nextLesson')}
+                {placement ? t('lib.continue') : nextRun.kind === 'exam' ? t('lib.toExam') : run.kind === 'exam' ? t('lib.nextShelf') : t('lib.nextLesson')}
               </button>
             )}
             {exam && !over.passed && (
               <button type="button" className="btn ghost ln-big" onClick={() => onNext({ kind: 'exam', shelf: run.shelf })}>
+                {t('lib.retry')}
+              </button>
+            )}
+            {blitz && (
+              <button type="button" className="btn ln-big" onClick={() => onNext({ kind: 'blitz' })}>
                 {t('lib.retry')}
               </button>
             )}
@@ -615,36 +915,50 @@ function Session({ run, ctx, store, onStore, onClose, onNext }: { run: Run; ctx:
     );
   }
 
-  const ready = q.t === 'card' || (q.t === 'order' ? order.length === q.ids.length : q.t === 'pairs' ? false : sel !== null);
+  const ready = q.t === 'card' || (q.t === 'order' ? order.length === q.ids.length : q.t === 'pairs' ? false : q.t === 'type' ? typed.trim().length > 1 : sel !== null);
+  const total = blitz ? BLITZ_SEC : queue.length;
+  const done = blitz ? BLITZ_SEC - left : i;
+  /** the easy level: the era under the question */
+  const hint = ctx.level === 1 && !placement && (q.t === 'author' || q.t === 'work' || q.t === 'about' || q.t === 'byYear' || q.t === 'type') ? book(lib, q.b) : null;
   return (
     <div className="ln-session lib-session" role="dialog" aria-modal="true" aria-label={title} ref={box} tabIndex={-1}>
       <div className="ln-top">
         <button type="button" className="ln-x" onClick={onClose} aria-label={t('ln.close')}>
           ✕
         </button>
-        <span className={`ln-bar${combo >= 3 ? ' hot' : ''}`} role="progressbar" aria-valuemin={0} aria-valuemax={queue.length} aria-valuenow={i}>
-          <span style={{ width: `${(100 * i) / queue.length}%` }} />
+        <span className={`ln-bar${combo >= 3 ? ' hot' : ''}${blitz && left <= 10 ? ' lib-late' : ''}`} role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done}>
+          <span style={{ width: `${(100 * (blitz ? left : done)) / total}%` }} />
         </span>
-        {combo >= 3 && <span className="ln-combo">{combo}</span>}
+        {blitz ? <span className="ln-combo lib-clock">{left}</span> : combo >= 3 && <span className="ln-combo">{combo}</span>}
       </div>
       <div className="ln-body" aria-live="polite">
-        <p className="lib-q-kicker">{title}</p>
+        <p className="lib-q-kicker">
+          {title}
+          {blitz && <> · {t('lib.blitzScore', { n: right })}</>}
+        </p>
         {q.t === 'card' ? (
-          <BookCard lib={lib} b={book(lib, q.b)} kids={kids} compact />
+          <>
+            {!firstTry && <p className="lib-again">{t('lib.lookAgain')}</p>}
+            <BookCard lib={lib} b={book(lib, q.b)} kids={kids} compact />
+          </>
         ) : q.t === 'pairs' ? (
           <Pairs key={i} lib={lib} q={q} onDone={(miss) => answer(miss === 0)} done={state !== 'answer'} />
         ) : q.t === 'order' ? (
           <Order lib={lib} q={q} kids={kids} order={order} setOrder={setOrder} state={state} />
+        ) : q.t === 'type' ? (
+          <TypeAuthor lib={lib} q={q} typed={typed} setTyped={setTyped} state={state} onEnter={() => ready && state === 'answer' && check()} />
         ) : (
-          <Ask lib={lib} q={q} kids={kids} sel={sel} state={state} onPick={setSel} />
+          <Ask lib={lib} q={q} kids={kids} sel={sel} state={state} onPick={setSel} easy={easy} />
         )}
+        {hint && state === 'answer' && <p className="lib-hint">💡 {t('lib.hintEra', { era: t(`lib.era.${hint.era}` as never) })}</p>}
+        {easy && state === 'answer' && 'opts' in q && <p className="lib-hint">{t('lib.easy')}</p>}
       </div>
       <div className={`ln-foot ${state}`}>
         {state !== 'answer' && (
           <div className="ln-fb" key={`${i}-${state}`}>
             <b>{state === 'right' ? (combo >= 3 ? t('ln.combo', { n: combo }) : t('ln.right')) : t('ln.wrong')}</b>
             <Explain lib={lib} q={q} kids={kids} t={t} lang={lang} />
-            {state === 'wrong' && !exam && <small>{t('ln.retry')}</small>}
+            {state === 'wrong' && helps && <small>{t('lib.retrySoon')}</small>}
           </div>
         )}
         {q.t === 'card' ? (
@@ -653,9 +967,16 @@ function Session({ run, ctx, store, onStore, onClose, onNext }: { run: Run; ctx:
           </button>
         ) : state === 'answer' ? (
           q.t !== 'pairs' && (
-            <button type="button" className="btn ln-big" disabled={!ready} onClick={check}>
-              {t('ln.check')}
-            </button>
+            <div className="lib-foot-row">
+              {q.t === 'type' && (
+                <button type="button" className="btn ghost ln-big" onClick={() => answer(false)}>
+                  {t('lib.dontKnow')}
+                </button>
+              )}
+              <button type="button" className="btn ln-big" disabled={!ready} onClick={check}>
+                {t('ln.check')}
+              </button>
+            </div>
           )
         ) : (
           <button type="button" className="btn ln-big" onClick={next} autoFocus>
@@ -667,10 +988,34 @@ function Session({ run, ctx, store, onStore, onClose, onNext }: { run: Run; ctx:
   );
 }
 
+/** «Впишите автора» — the hard level */
+function TypeAuthor({ lib, q, typed, setTyped, state, onEnter }: { lib: Library; q: Extract<Question, { t: 'type' }>; typed: string; setTyped: (s: string) => void; state: State; onEnter: () => void }) {
+  const { t, locale } = useI18n();
+  const lang = locale as Lang;
+  const b = book(lib, q.b);
+  return (
+    <>
+      <h2 className="lib-q">{t('lib.q.type', { book: quoteT(b, lang) })}</h2>
+      <p className="lib-q-he he" lang="he">
+        {b.he}
+      </p>
+      <input
+        className={`lib-type${state === 'right' ? ' right' : state === 'wrong' ? ' wrong' : ''}`}
+        value={typed}
+        disabled={state !== 'answer'}
+        placeholder={t('lib.typePh')}
+        autoFocus
+        onChange={(e) => setTyped(e.target.value)}
+        onKeyDown={(e) => e.key === 'Enter' && onEnter()}
+      />
+    </>
+  );
+}
+
 const quoteT = (b: LibBook, lang: Lang) => `«${b.t[lang]}»`;
 
 /** a question with options: the prompt and the buttons */
-function Ask({ lib, q, kids, sel, state, onPick }: { lib: Library; q: Exclude<Question, { t: 'card' } | { t: 'pairs' } | { t: 'order' }>; kids: boolean; sel: string | null; state: State; onPick: (v: string) => void }) {
+function Ask({ lib, q, kids, sel, state, onPick, easy }: { lib: Library; q: Exclude<Question, { t: 'card' } | { t: 'pairs' } | { t: 'order' } | { t: 'type' }>; kids: boolean; sel: string | null; state: State; onPick: (v: string) => void; easy?: boolean }) {
   const { t, locale } = useI18n();
   const lang = locale as Lang;
   const right = answerOf(q, lib);
@@ -725,6 +1070,8 @@ function Ask({ lib, q, kids, sel, state, onPick }: { lib: Library; q: Exclude<Qu
     );
   }
   const b = book(lib, q.b);
+  // two mistakes in a row: the right answer and one other
+  const opts = easy ? q.opts.filter((id) => id === right || id === q.opts.find((x) => x !== right)) : q.opts;
   const prompt =
     q.t === 'author'
       ? t('lib.q.author', { book: quoteT(b, lang) })
@@ -744,8 +1091,8 @@ function Ask({ lib, q, kids, sel, state, onPick }: { lib: Library; q: Exclude<Qu
         </p>
       )}
       {q.t === 'about' && <p className="lib-q-about">{b.s[lang]}</p>}
-      <div className={`ln-opts${q.opts.length === 3 ? ' lib-three' : ''}`}>
-        {q.opts.map((id) =>
+      <div className={`ln-opts${opts.length === 3 ? ' lib-three' : ''}`}>
+        {opts.map((id) =>
           btn(
             id,
             q.t === 'author' ? (
