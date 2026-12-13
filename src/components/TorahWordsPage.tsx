@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { Learned } from './Learned';
 import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
 import { Colophon } from './Colophon';
@@ -66,7 +67,7 @@ export function TorahWordsPage({ parsha }: { parsha?: string }) {
         </nav>
 
         <section className="ws-stats">
-          <b className="ws-cov">{t('tw.learned', { k: learned, n: words.length })}</b>
+          <span className="ws-cov">{learned > 0 ? <Learned>{t('tw.learned', { k: learned, n: words.length })}</Learned> : t('tw.learned', { k: learned, n: words.length })}</span>
           <span className="tk-words-bar" role="img" aria-label={`${pct}%`}>
             <span style={{ width: `${pct}%` }} />
           </span>

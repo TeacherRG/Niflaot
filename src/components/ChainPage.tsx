@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
+import { Learned } from './Learned';
 import { WinHero } from './GameWin';
 import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
@@ -158,7 +159,7 @@ function Home({ store }: { store: ChainStore }) {
                       </span>
                       <span className="ml-card-s">
                         {t('ch.links', { n: pr.all })}
-                        {pr.got > 0 && !all && ` · ${t('ch.got', { n: pr.got })}`}
+                        {pr.got > 0 && !all && <> · <Learned>{t('ch.got', { n: pr.got })}</Learned></>}
                       </span>
                       <CardState done={all} started={pr.got > 0} />
                     </a>
@@ -179,7 +180,7 @@ function CardState({ done, started }: { done: boolean; started: boolean }) {
   const { t } = useI18n();
   return (
     <>
-      {done && <span className="ml-card-state done">✓ {t('ch.stateDone')}</span>}
+      {done && <span className="ml-card-state done"><Learned>{t('ch.stateDone')}</Learned></span>}
       <span className="ml-card-go">▶ {t(done ? 'ch.goReview' : started ? 'ch.goOn' : 'ch.goLearn')}</span>
     </>
   );
@@ -210,7 +211,7 @@ function Parts({ list, store }: { list: ChainList; store: ChainStore }) {
                       .join(' · ')}
                     …
                   </span>
-                  <span className="ml-card-s">{t('ch.gotOf', { n: s?.[0] ?? 0, m: p.items.length })}</span>
+                  <span className="ml-card-s">{(s?.[0] ?? 0) > 0 ? <Learned>{t('ch.gotOf', { n: s?.[0] ?? 0, m: p.items.length })}</Learned> : t('ch.gotOf', { n: 0, m: p.items.length })}</span>
                   <CardState done={done} started={(s?.[0] ?? 0) > 0} />
                 </a>
               </li>

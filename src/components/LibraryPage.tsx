@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Learned } from './Learned';
 import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
 import { Colophon } from './Colophon';
@@ -447,7 +448,7 @@ function ShelfCard({ lib, shelf, store, kids, onRun }: { lib: Library; shelf: nu
             {s.he}
           </span>
         </span>
-        <small>{t('lib.learnedOf', { n: learned, total: books.length })}</small>
+        <small>{learned > 0 ? <Learned>{t('lib.learnedOf', { n: learned, total: books.length })}</Learned> : t('lib.learnedOf', { n: learned, total: books.length })}</small>
       </a>
       <a className="lib-spines" href={`#/books/${shelf + 1}`} aria-label={t('lib.cardsOf', { shelf: s.t[lang] })}>
         {books.map((b) => (
@@ -561,7 +562,7 @@ function BookCard({ lib, b, kids, learned, compact }: { lib: Library; b: LibBook
         <header className="lib-card-top">
           <h2>
             {b.t[lang]}
-            {learned && <i className="lib-ok" title={t('lib.learnedOne')}>✓</i>}
+            {learned && <i className="lib-ok" title={t('lib.learnedOne')}>🏆</i>}
           </h2>
           <p className="lib-card-he he" lang="he">
             {b.he}

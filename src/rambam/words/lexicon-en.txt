@@ -321,7 +321,7 @@
 קדשה|holiness
 לאחר|after
 מתירין|what will permit (yesh lo matirin — will become permitted by itself)
-מקצה|muktzeh ("set aside", unfit for use on a festival)
+מקצה|muktzeh ("set aside"): unfit for use on a festival; a place set aside for drying fruit
 נוֹלָד|nolad — something "born" (come into being) on Shabbat or a festival: it may not be used that day
 בכמה|in several
 התיר|to permit; to untie
@@ -762,7 +762,7 @@
 נשמט|to slip out, to be dislocated
 נתאכל|to decay, to wear away
 ניב|projection (of a joint's ligament)
-סלע|sela (coin)
+סלע|sela (coin); a rock, a stone
 נחבס|to be pressed in, to be crushed
 הקף|circumference, girth
 אוז|goose
@@ -1366,3 +1366,129 @@
 עסק|to occupy oneself
 לגבי|with regard to, for
 השמיע|to make heard, to communicate
+אישות|marriage
+גדל|to raise, to grow; to exalt
+הזיע|to perspire
+הפשיל|to sling (over the shoulder, on the back)
+השתמש|to make use of
+התכסה|to cover oneself
+הלה|that one (the other)
+הגון|appropriate, worthy
+זכה|to transfer ownership; to acquit
+חלוקה|division
+חתן|father-in-law
+יורש|heir
+כעור|ugly
+לבישה|wearing (of clothes)
+לֶקֶט|leket (ears fallen during the harvest)
+מישן|aged, old (of wine)
+נסתלק|to be removed; to relinquish (a share)
+נתחלק|to be distributed, to be divided
+נתקבל|to be received; to receive
+נאה|beautiful, fitting
+נתון|given
+סעודה|a feast, a meal
+פנוי|free, unoccupied
+רחבה|a square, a marketplace
+שכחה|shichechah (sheaves forgotten in the field)
+שירא|a caravan
+תבה|an ark (for Torah scrolls); a chest
+סעד|to support; to dine
+אַתְ|you (to a woman)
+הוכיח|to prove, to indicate; to rebuke
+שלוק|boiled
+חמין|hot water (chamei Teveria — the hot springs of Tiberias)
+טבריא|Tiberias
+מלוח|salted
+שמשמין|sesame
+נמלך|to consult, to ask
+נתגלגל|to roll; (of an egg) to be soft-boiled
+קום|whey
+אפוי|baked
+לכס|to chew (raw kernels)
+כרישה|leek
+קפלוט|poret (wild leek)
+שלקות|cooked vegetables
+רטב|sauce
+מקפה|thick sauce, thickened stew
+כמהה|truffle (fungus)
+פטריה|mushroom
+גוזל|chick
+סתונית|late (fall) grape
+לווי|modifier (lit. "accompaniment")
+חמילה|thick rain sheet
+דרגש|dargeish (low couch)
+תחום|limit; techum (Sabbath limit)
+עבור|addition: outlying area of a city; extra month (of a leap year)
+נשתהה|to stay, to remain
+מכן|than this (pachot mi-ken — less than this)
+ללוות|to accompany; to associate (with a name)
+כותי|Samaritan
+אברהם|Abraham
+ישמעאל|Yishmael
+יצחק|Isaac
+יעקב|Jacob
+מול|circumcised
+קרוי|called
+מילה|circumcision
+הפרש|difference
+תשרי|Tishrei
+נתעבר|to become a leap year
+אדר|Adar
+מעבר|leap (year)
+כלכלה|basket
+מחצלת|mat
+יבש|to dry
+גרוגרת|dried fig
+הסתכל|to look, to pay attention
+כסלו|Kislev
+מרחשון|MarCheshvan
+רביעה|revi'ah (the season of the first rains)
+אילך|onward (ve-eilach — and onward)
+מכ״ג|from the twenty-third (of the month)
+עונה|time, season; marital intimacy (onah)
+מפלא|a youth close to maturity (mufla)
+הגדיל|to come of age; to enlarge
+בגר|to become a bogeret (to reach full maturity)
+אימתי|when
+גט|a get (bill of divorce)
+בינתים|in the interim, meanwhile
+ארוס|betrothed (the erus)
+נתארס|to become consecrated (betrothed)
+נשוי|married
+נתרוקן|to revert entirely (of authority; lit. "to be emptied")
+גרושין|divorce
+שתיקה|silence
+ארס|to consecrate (a woman in betrothal)
+קודם|previous, preceding
+יבם|a yevam (brother of a husband who died childless)
+מאמר|maamar (a yevam's statement of betrothal); a statement
+יבמה|a yevamah (widow of a brother who died childless)
+נתאלמן|to be widowed
+נשואין|marriage (after the chupah, nisuin)
+ענוי|affliction, aggravation (inui nefesh — personal aggravation)
+התקשט|to adorn oneself
+עֵסֶק|matter, business; trouble
+נטפל|to undertake, to busy oneself (with something); to attach oneself
+זקוק|in need; obligated
+משעבד|bound by a lien (lit. "subjugated")
+שחרור|emancipation (of a servant)
+הפקיע|to sever, to cancel (a lien, a right)
+עכב|to hold back, to impede
+הפרה|nullification (of a vow by a husband or father)
+החריש|to remain silent
+סבור|thinking, of the opinion
+עקירה|uprooting
+אפשי|my desire (i efshi — I do not want, I cannot bear)
+נתבטל|to become void
+בטול|voiding (bittul)
+הקים|to uphold (a vow); to set up, to raise
+כלומר|that is to say
+הקמה|acceptance (of a vow by a husband or father)
+לכונן|to establish, to set right
+שכרות|intoxication
+שלמנים|gifts, bribes
+התגאה|to be proud
+סיג|a fence (a safeguard)
+פרישות|restraint, abstinence
+הִרְבָה|to increase, to add

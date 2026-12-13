@@ -5829,3 +5829,7 @@ html[dir='rtl'] .hp-arr-back,html[dir='rtl'] .hp-arr{display:inline-block;transf
 }
 @media screen and (prefers-reduced-motion:reduce){
   .lang-btn,.acc-chip,.coin-chip,.hday,.chip,.rd-menu-open,.seg button,.seg a,.tk-mode button,.listen-lang button{transition:none}}
+
+/* «Выучено» — жирно, с кубком (Learned.tsx) */
+.learned{display:inline-flex;align-items:center;gap:.25em;font-weight:800;color:var(--gold-deep);white-space:nowrap}
+.learned-cup{font-size:1.15em;line-height:1;filter:drop-shadow(0 1px 0 rgba(0,0,0,.15))}

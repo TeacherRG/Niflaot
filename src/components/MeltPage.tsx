@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { Learned } from './Learned';
 import { WinHero } from './GameWin';
 import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
@@ -273,7 +274,7 @@ function Home({ store, setStore }: { store: MeltStore; setStore: (s: MeltStore) 
             ) : (
               <p className="zip-how">{t('ml.dueNone')}</p>
             )}
-            {total > 0 && <p className="ml-total">{t('ml.total', { n: total })}</p>}
+            {total > 0 && <p className="ml-total"><Learned>{t('ml.total', { n: total })}</Learned></p>}
           </section>
         )}
 
@@ -327,14 +328,14 @@ function TextsBox({ store }: { store: MeltStore }) {
   return (
     <section className="ml-box ml-pr ml-tx">
       <h2>{t('ml.textsH')}</h2>
-      <p className="ml-pr-lead">{t('ml.textsS', { n: MELT_TEXTS.length, k: learnedTexts })}</p>
+      <p className="ml-pr-lead">{t('ml.textsS', { n: MELT_TEXTS.length })}{learnedTexts > 0 && <> · <Learned>{t('ch.got', { n: learnedTexts })}</Learned></>}</p>
       <div className="ml-pick">
         <label>
           {t('ml.textPick')}{' '}
           <select value={i} onChange={(e) => setI(Number(e.target.value))}>
             {MELT_TEXTS.map((y, k) => (
               <option key={y.id} value={k}>
-                {doneOf(y) === y.units.length ? '✓ ' : ''}
+                {doneOf(y) === y.units.length ? '🏆 ' : ''}
                 {y.title[lang]}
               </option>
             ))}
@@ -374,10 +375,10 @@ function TextsBox({ store }: { store: MeltStore }) {
         <p className="ml-pr-tr">{x.units.map((u) => u.tr[lang]).join(' ')}</p>
         <p className="ml-tx-ref">
           {x.ref[lang]}
-          {x.units.length > 1 || done ? ` · ${t('ml.learnedOf', { n: done, m: x.units.length })}` : ''}
+          {x.units.length > 1 || done ? <> · {done ? <Learned>{t('ml.learnedOf', { n: done, m: x.units.length })}</Learned> : t('ml.learnedOf', { n: done, m: x.units.length })}</> : ''}
         </p>
         <div className="ml-pr-state">
-          {all && <p className="ml-pr-status done">✓ {t('ml.textDoneS')}</p>}
+          {all && <p className="ml-pr-status done"><Learned>{t('ml.textDoneS')}</Learned></p>}
           <a className="btn primary ml-pr-play" href={`#/melt/${x.id}`}>
             ▶ {t('ml.prStart')}
           </a>
@@ -521,7 +522,7 @@ function BookBox({ book, store, setStore }: { book: 'pr' | 'ps'; store: MeltStor
             </p>
           )}
           <div className="ml-pr-state">
-            {done && <p className="ml-pr-status done">✓ {t('ml.prDoneS')}</p>}
+            {done && <p className="ml-pr-status done"><Learned>{t('ml.prDoneS')}</Learned></p>}
             <a className="btn primary ml-pr-play" href={href(unit)} onClick={() => mine.includes(unit) || change(addMine(store, unit))}>
               ▶ {t('ml.prStart')}
             </a>
@@ -538,7 +539,7 @@ function BookBox({ book, store, setStore }: { book: 'pr' | 'ps'; store: MeltStor
             return (
               <li key={u}>
                 <a href={href(u)} className={learned(st) ? 'done' : undefined}>
-                  {isDue(st, today) ? '↻ ' : learned(st) ? '✓ ' : ''}
+                  {isDue(st, today) ? '↻ ' : learned(st) ? '🏆 ' : ''}
                   {t(b.verse, { r: bookRef(u) })}
                   {!learned(st) && st && st[0] > 0 && <small> · {t('ml.prLevel', { n: st[0] })}</small>}
                 </a>
@@ -732,7 +733,7 @@ function Game({ text, index, store, setStore }: { text: MeltText; index: number;
               <nav className="ml-units" aria-label={t('ml.units')}>
                 {mine.map((u) => (
                   <a key={u} href={`#/melt/${u.split(':')[0]}/${Number(u.split(':')[1]) + 1}`} aria-current={u === unit ? 'page' : undefined} className={learned(store.u[u]) ? 'done' : undefined}>
-                    {learned(store.u[u]) ? '✓' : ''}
+                    {learned(store.u[u]) ? '🏆' : ''}
                     {bookRef(u)}
                   </a>
                 ))}
@@ -743,7 +744,7 @@ function Game({ text, index, store, setStore }: { text: MeltText; index: number;
           <nav className="ml-units" aria-label={t('ml.units')}>
             {text.units.map((_, i) => (
               <a key={i} href={`#/melt/${text.id}/${i + 1}`} aria-current={i === index ? 'page' : undefined} className={learned(store.u[unitId(text.id, i)]) ? 'done' : undefined}>
-                {learned(store.u[unitId(text.id, i)]) ? '✓' : ''}
+                {learned(store.u[unitId(text.id, i)]) ? '🏆' : ''}
                 {t('ml.verse', { n: i + 1 })}
               </a>
             ))}
