@@ -13,7 +13,7 @@ import { routeLink, type Ref } from '../core/site';
 import { gematria } from '../core/gematria';
 import { loadDict, type Dict, type WordLang } from '../core/words';
 import { WinHero } from './GameWin';
-import { Coach, DifficultyPicker, GameClock, HebrewBadge, clockText, useCoach, useDifficulty, useGameClock, type CoachStep, type Difficulty } from './GameKit';
+import { Coach, DailyAdapt, DifficultyPicker, GameClock, HebrewBadge, clockText, useCoach, useDifficulty, useGameClock, type CoachStep, type Difficulty } from './GameKit';
 import {
   MISTAKES,
   dayNumber,
@@ -233,6 +233,7 @@ export function GroupsPage() {
             <span className="c4">{t('grp.ks.gem')}</span>
           </p>
         </header>
+        {!played.done && <DailyAdapt game="groups" today={today} value={diff} onChange={setDiff} what={{ easy: t('grp.d.easy', { m: LIMIT.easy }), normal: t('grp.d.normal', { m: LIMIT.normal }), hard: t('grp.d.hard', { m: LIMIT.hard }) }} />}
 
         <div className="zip-bar">
           <span className="zip-level">{t('grp.no', { n })}</span>

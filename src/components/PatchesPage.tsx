@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react';
 import { WinHero } from './GameWin';
+import { AdaptOffer } from './GameKit';
+import { LEFT_FOR_EASIER, boardBegun, boardDone, leftBoards } from '../core/gameAdapt';
 import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
 import { Colophon } from './Colophon';
@@ -75,6 +77,8 @@ export function PatchesPage() {
   const [hints, setHints] = useState(0);
   const [sec, setSec] = useState(0);
   const [started, setStarted] = useState(false);
+  // boards begun and left in a row (src/core/gameAdapt.ts): two — «Сыграть уровень полегче»
+  const [left, setLeft] = useState(() => leftBoards('patches'));
   const [won, setWon] = useState<{ sec: number; mistakes: number; hints: number; from: number; to: number; record: boolean } | null>(null);
   const [cursor, setCursor] = useState<number | null>(null);
   const [anchor, setAnchor] = useState<number | null>(null);
@@ -114,7 +118,7 @@ export function PatchesPage() {
 
   const place = (x: Rect, byHint = false) => {
     if (won) return;
-    if (!started) setStarted(true);
+    if (!started) (setStarted(true), boardBegun('patches'));
     const w = check(board, x);
     if (w) {
       setBad(x);
@@ -139,6 +143,8 @@ export function PatchesPage() {
     setWon({ sec, mistakes, hints: usedHints, from: level, to: levelIn(rec, mode), record: !usedHints && best !== undefined && sec < best });
     setMsg('');
     markStudied();
+    boardDone('patches');
+    setLeft(0);
     earn('answer', `pt:${rec.g}`);
     const clean = !usedHints && mistakes <= 1;
     feedback(clean ? 'perfect' : 'finish');
@@ -255,6 +261,8 @@ export function PatchesPage() {
     savePatches(rec);
     setState(rec);
     reset(lv, rec.g);
+    boardDone('patches');
+    setLeft(0);
   };
 
   const preview = drag && drag.a !== drag.b ? spanRect(drag.a, drag.b, n) : anchor !== null && cursor !== null ? spanRect(anchor, cursor, n) : null;
@@ -284,6 +292,9 @@ export function PatchesPage() {
           </h1>
           <p className="ws-lead">{t('patches.lead')}</p>
         </header>
+        {!won && !started && left >= LEFT_FOR_EASIER && level > 1 && (
+          <AdaptOffer kind="easier" action={(tt) => tt('ad.levelDown', { k: level - 1 })} onYes={easier} onNo={() => (boardDone('patches'), setLeft(0))} />
+        )}
         <div className="pt-modes" role="radiogroup" aria-label={t('patches.modeH')}>
           {(['easy', 'hard'] as const).map((m) => (
             <button key={m} type="button" role="radio" aria-checked={mode === m} className={`pt-mode${mode === m ? ' on' : ''}`} onClick={() => choose(m)}>

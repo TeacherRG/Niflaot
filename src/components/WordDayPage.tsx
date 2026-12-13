@@ -15,7 +15,7 @@ import { readHebrew } from '../core/translit';
 import { inDeck, loadDict, markKnown, markLearn, useWordStore, type Dict, type WordLang } from '../core/words';
 import { rng, shuffle, skeleton } from '../core/groups';
 import { WinHero } from './GameWin';
-import { Coach, DifficultyPicker, GameClock, HebrewBadge, clockText, useCoach, useDifficulty, useGameClock, type CoachStep, type Difficulty } from './GameKit';
+import { Coach, DailyAdapt, DifficultyPicker, GameClock, HebrewBadge, clockText, useCoach, useDifficulty, useGameClock, type CoachStep, type Difficulty } from './GameKit';
 import {
   ALEPH_BET,
   LENGTH,
@@ -268,6 +268,7 @@ export function WordDayPage() {
             <HebrewBadge need="letters" /> {t('wd.lead', { n: LENGTH, k: TRIES })}
           </p>
         </header>
+        {!done && <DailyAdapt game="word-day" today={today} value={diff} onChange={setDiff} what={{ easy: t('wd.d.easy', { m: LIMIT.easy }), normal: t('wd.d.normal', { m: LIMIT.normal }), hard: t('wd.d.hard', { m: LIMIT.hard }) }} />}
         <div className="zip-bar wd-bar-top">
           <span className="zip-level">{t('grp.no', { n })}</span>
           <span
