@@ -42,6 +42,7 @@ BERNFELD_DE = 'English/Die Heilige Schrift, trans. Dr. Simon Bernfeld, Berlin, 1
 BOOK_DE = {
     'Ezekiel': 'English/Das Buch Jecheskel, übersetzt und erläutert von Dr. Joseph Breuer, Frankfurt a.M, 1921 [de].json',
     'Proverbs': None,
+    'Jeremiah': 'English/Die vier und zwanzig Bücher der Heiligen Schrift. Unter der Redaction von Dr. Zunz übersetzt von H. Arnheim, Dr. Julius Fürst, Dr. M. Sachs. Berlin 1838 [de].json',
     'Hosea': 'English/Die vier und zwanzig Bücher der Heiligen Schrift. Unter der Redaction von Dr. Zunz übersetzt von H. Arnheim, Dr. Julius Fürst, Dr. M. Sachs. Berlin 1838 [de].json',
     'Zephaniah': 'English/Die vier und zwanzig Bücher der Heiligen Schrift. Unter der Redaction von Dr. Zunz übersetzt von H. Arnheim, Dr. Julius Fürst, Dr. M. Sachs. Berlin 1838 [de].json',
     'I Chronicles': None,
@@ -83,6 +84,7 @@ BOOK = {
     'II Kings': ('Tanakh/Prophets/II Kings/', 'Млахим II', 'Prophets'),
     'I Samuel': ('Tanakh/Prophets/I Samuel/', 'Шмуэль I', 'Prophets'),
     'Isaiah': ('Tanakh/Prophets/Isaiah/', 'Йешаяґу', 'Prophets'),
+    'Jeremiah': ('Tanakh/Prophets/Jeremiah/', 'Йирмеяґу', 'Prophets'),
     'Micah': ('Tanakh/Prophets/Micah/', 'Миха', 'Prophets'),
     'Obadiah': ('Tanakh/Prophets/Obadiah/', 'Овадья', 'Prophets'),
     'Psalms': ('Tanakh/Writings/Psalms/', 'Теґилим', 'Writings'),
@@ -656,6 +658,28 @@ SOURCES.update({
     'ezekiel-37-16': ('Ezekiel', 37, 16, 22),
 })
 
+# Бааль ґа-Турим · Ваехи (урок №14, `24-baal-haturim-vayechi`): Берешит 47:28–50:26
+SOURCES.update({
+    'gen-47-28': ('Genesis', 47, 28, 28),
+    'gen-47-29': ('Genesis', 47, 29, 29),
+    'gen-31-32': ('Genesis', 31, 32, 32),
+    'gen-48-22': ('Genesis', 48, 22, 22),
+    'gen-49-1': ('Genesis', 49, 1, 2),
+    'gen-49-3': ('Genesis', 49, 3, 4),
+    'gen-49-21': ('Genesis', 49, 21, 21),
+    'gen-49-27': ('Genesis', 49, 27, 27),
+    'chron1-5-1': ('I Chronicles', 5, 1, 1),
+    'jer-31-34': ('Jeremiah', 31, 34, 35),
+    'judges-5-1': ('Judges', 5, 1, 1),
+    'rashi-47-29': rashi(47, 29, 0),
+    'rashi-47-29-4': rashi(47, 29, 3),
+    'rashi-48-22-3': rashi(48, 22, 2),
+    'rashi-49-1': rashi(49, 1, 0),
+    'rashi-49-10-3': rashi(49, 10, 2),
+    **{f'bht-{c}-{v}': bht(c, v) for c, v in [(48, 22), (49, 1), (49, 3), (49, 27), (50, 24)]},
+    **{f'bht-{c}-{v}-{k + 1}': bht_one(c, v, k) for c, v, k in [(47, 28, 0), (47, 28, 1), (47, 28, 3), (47, 29, 1), (47, 29, 3), (49, 2, 1), (49, 10, 1), (49, 21, 1)]},
+})
+
 # «Бааль ґа-Турим по дням» (src/core/turimDaily.ts): the verse of every Baal HaTurim comment, one verse each — `torah-<ch>-<v>`,
 # with vowel points (Tanach with Nikkud) and the Names as on Sefaria
 SOURCES['torah-26-20-22'] = ('Genesis', 26, 20, 22)
@@ -698,6 +722,8 @@ CUTS = {
     'bht-33-4': [(' דור חרבות שני"ו בגימטריא עשו:', ' …')],
     'bht-44-18-1': [(' ובגימטריא גם נכנס לפיוס דלשלשה דברים נכנס (וערש"י)', ' …')],
     'bht-37-2-1': [('<b>דבתם רעה</b> בגימטריא שהם אכלו באבר מן החי. דבתם.', '… <b>דבתם</b>')],
+    'bht-47-28-1': [('וירבו מאד ויחי יעקב. בגימטריא ראה ס\' רבוא וזהו שנאמר בראותו ילדיו בראותו אותיות רבואות, ילדיו. עולה ס\', לומר שראה ס\' רבוא מילדיו ד"א וירבו מאד ויחי יעקב מלמד שראה ל\' רבוא דלקמן קאמר במאד מאד והוא ס\' רבוא והכא לא כתיב אלא חד מאד דהיינו החצי וכן כתיכ לקמן ו\' לשונות והם פרו וישרצו וירבו ויעצמו במאד מאד והכא לא כתיבי אלא תלתא ויפרו וירבו מאד ולהאי לישנא דרוש הכי כי בראותו ילדיו כ"י עולה ל\' שראה ל\' רבואות מילדיו. ד"א ', '… ')],
+    'bht-49-27': [('<b>ולערב יחלק שלל</b> בגימטריא והם הקרבנות. ', '… ')],
 }
 
 # Chapter headings of an English edition that sit inside the quoted paragraph (Friedlander's PdRE 33) are cut
@@ -707,6 +733,7 @@ EN_CUTS = {
 
 # Misprints of an English edition (brackets that changed places next to a Hebrew word): [as printed, corrected]
 EN_FIXES = {
+    'rashi-48-22-3': [('(cf. Deuteronomy 60:17; Joseph therefore was to be regarded as the first-born)', '(Joseph therefore was to be regarded as the first-born)'), ('“For thou wilt make them שכם”', '(Psalms 21:13) “For thou wilt make them שכם”'), ('(Deuteronomy 60:8)', '(Psalms 60:8)')],
     'rashi-45-27': [('.(פג ', '')],
     'rashi-42-2': [('(רד״ו (210 (Genesis Rabbah 91:2)', 'רד״ו (210) (Genesis Rabbah 91:2)')],
 }
@@ -721,7 +748,7 @@ EN_BOOK = {'I Kings': 'I Kings', 'II Kings': 'II Kings'}
 KIND_DE = {'Torah': 'Tora', 'Prophets': 'Propheten', 'Writings': 'Schriften', 'Talmud': 'Gemara', 'Midrash': 'Midrasch', 'Chasidut': 'Chassidut', 'Zohar': 'Sohar', 'Commentary': 'Kommentar', 'Targum': 'Targum', 'Halakhah': 'Halacha', 'Mishnah': 'Mischna'}
 DE_NAME = {
     'Genesis': 'Bereschit', 'Exodus': 'Schemot', 'Leviticus': 'Wajikra', 'Numbers': 'Bamidbar', 'Deuteronomy': 'Dewarim', 'Ezekiel': 'Jecheskel', 'Amos': 'Amos', 'I Chronicles': 'Diwre HaJamim I',
-    'I Samuel': 'Schmuel I', 'II Samuel': 'Schmuel II', 'Nehemiah': 'Nechemja', 'Horayot': 'Horajot', 'I Kings': 'I Könige', 'II Kings': 'Melachim II', 'Isaiah': 'Jeschajahu', 'Micah': 'Micha', 'Obadiah': 'Owadja', 'Psalms': 'Tehillim', 'Job': 'Ijob', 'Proverbs': 'Mischle', 'Ecclesiastes': 'Kohelet',
+    'I Samuel': 'Schmuel I', 'II Samuel': 'Schmuel II', 'Nehemiah': 'Nechemja', 'Horayot': 'Horajot', 'I Kings': 'I Könige', 'II Kings': 'Melachim II', 'Isaiah': 'Jeschajahu', 'Jeremiah': 'Jirmejahu', 'Micah': 'Micha', 'Obadiah': 'Owadja', 'Psalms': 'Tehillim', 'Job': 'Ijob', 'Proverbs': 'Mischle', 'Ecclesiastes': 'Kohelet',
     'Berakhot': 'Berachot', 'Shabbat': 'Schabbat', 'Yevamot': 'Jewamot', 'Sotah': 'Sota', 'Chullin': 'Chullin',
     'Sukkah': 'Sukka', 'Chagigah': 'Chagiga', 'Megillah': 'Megilla', 'Ketubot': 'Ketubbot', 'Yoma': 'Joma', 'Nedarim': 'Nedarim', 'Bava Metzia': 'Bawa Mezia', 'Bava Batra': 'Bawa Batra', 'Shevuot': 'Schewuot', 'Sanhedrin': 'Sanhedrin', 'Niddah': 'Nidda', 'Zevachim': 'Sewachim', 'Menachot': 'Menachot', 'Hosea': 'Hoschea', 'Judges': 'Schoftim', 'Zephaniah': 'Zefanja',
 }
