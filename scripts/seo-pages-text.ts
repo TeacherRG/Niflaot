@@ -270,3 +270,40 @@ export const RAMBAM: SeoText & { daysH: T; booksH: T; chapters: T } = {
     ],
   },
 };
+
+/**
+ * «Установка мезузы» (`/mezuzah/`, owner, 13.12.2026: «страницу для поиска с превью»): the questions and answers, the steps
+ * and the blessing come from the app's own texts (src/mezuzah/<lang>.ts); here — the title, the lead and the sections.
+ */
+export const MEZUZAH: Omit<SeoText, 'faq'> & { stepsH: T; blessingH: T; onlineH: T; online: T } = {
+  title: {
+    ru: 'Как правильно повесить мезузу — сторона, высота, благословение',
+    en: 'How to affix a mezuzah — which side, how high, the blessing',
+    de: 'Mesusa richtig anbringen — Seite, Höhe, Segensspruch',
+  },
+  lead: {
+    ru: 'Где нужна мезуза, на какую сторону двери и на какую высоту её ставят, какое благословение говорят, как проверять и что делать при переезде — коротко и по порядку, по обычаю Хабада. И 60 вопросов и ответов.',
+    en: 'Where a mezuzah is needed, on which side of the door and how high it goes, which blessing is said, how to check it and what to do when moving — short and step by step, by the custom of Chabad. Plus 60 questions answered.',
+    de: 'Wo eine Mesusa nötig ist, auf welche Seite der Tür und in welche Höhe sie kommt, welcher Segensspruch gesagt wird, wie man sie prüft und was beim Umzug zu tun ist — kurz und der Reihe nach, nach dem Brauch von Chabad. Dazu 60 Fragen mit Antworten.',
+  },
+  crumb: { ru: 'Установка мезузы', en: 'Affixing a mezuzah', de: 'Mesusa anbringen' },
+  start: { ru: 'Открыть всё о мезузе', en: 'Open the full guide', de: 'Die ganze Anleitung öffnen' },
+  sections: [
+    {
+      h: { ru: 'Что на странице', en: 'What is on the page', de: 'Was auf der Seite steht' },
+      p: {
+        ru: '12 главных вопросов плитками — от «что такое мезуза» до переезда; памятка из 8 шагов; схемы: на какую сторону и на какой высоте; благословение на иврите с переводом и транслитом; 60 вопросов и ответов Института Галахи по темам, с поиском; 8 разборов сложных случаев — балкон, две двери, шатающийся косяк. Всё можно распечатать.',
+        en: 'The 12 main questions as tiles — from “what is a mezuzah” to moving house; a checklist of 8 steps; drawings: which side and how high; the blessing in Hebrew with translation and transliteration; 60 questions answered by the Halachah Institute, by topic and with search; 8 difficult cases — a balcony, two doors, a loose doorpost. Everything can be printed.',
+        de: 'Die 12 wichtigsten Fragen als Kacheln — von „Was ist eine Mesusa?“ bis zum Umzug; eine Anleitung in 8 Schritten; Skizzen: welche Seite und welche Höhe; der Segensspruch auf Hebräisch mit Übersetzung und Umschrift; 60 Fragen mit Antworten des Halacha-Instituts, nach Themen und mit Suche; 8 schwierige Fälle — Balkon, zwei Türen, wackelnder Türpfosten. Alles lässt sich ausdrucken.',
+      },
+    },
+  ],
+  stepsH: { ru: 'Пошагово', en: 'Step by step', de: 'Schritt für Schritt' },
+  blessingH: { ru: 'Благословение', en: 'The blessing', de: 'Der Segensspruch' },
+  onlineH: { ru: 'Проверка мезуз онлайн', en: 'Mezuzah check online', de: 'Mesusot online prüfen' },
+  online: {
+    ru: 'Пришлите фото мезузы — софер посмотрит её онлайн. Первые 2 мезузы — бесплатно. Фото не заменяет очной проверки, но помогает, если мезуза уже проверялась или софера рядом нет.',
+    en: 'Send a photo of your mezuzah and a sofer will look at it online. The first 2 mezuzot are free. A photo does not replace a check in person, but it helps if the mezuzah was checked before or there is no sofer nearby.',
+    de: 'Schick ein Foto deiner Mesusa, und ein Sofer schaut sie online an. Die ersten 2 Mesusot sind kostenlos. Ein Foto ersetzt keine Prüfung vor Ort, hilft aber, wenn die Mesusa schon geprüft wurde oder kein Sofer in der Nähe ist.',
+  },
+};

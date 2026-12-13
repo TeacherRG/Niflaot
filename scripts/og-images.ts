@@ -310,6 +310,16 @@ const shots: [string, string][] = [
       letters: ['מ', 'ת'],
     }),
   ],
+  [
+    'mezuzah',
+    page({
+      eyebrow: 'Niflaot · Halachah',
+      he: 'מזוזה',
+      title: 'How to affix a mezuzah',
+      sub: 'Which side, how high, the blessing · 60 questions answered',
+      letters: ['מ', 'ז'],
+    }),
+  ],
   ...LESSONS.map((l) => [l.slug, lessonPage(l)] as [string, string]),
 ];
 const ONLY = process.env.OG_ONLY?.split(',');
