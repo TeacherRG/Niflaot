@@ -297,3 +297,38 @@ a.lt-node.out:hover,a.lt-node.out:focus-visible{border-color:var(--tchelet);colo
 .lt-count.full{color:var(--ok-deep)}
 @media print{.lib-day,.lib-train,.lib-level,.lib-place-btn{display:none}}
 .lt-tier-h:has(.lt-count) .lt-chev{grid-row:2/3;justify-self:end}
+
+/* ── «Четвёрки» на бумаге (`#/books/quartets`, LibraryQuartets.tsx): правила и список, потом карты 3 × 3 на A4 ── */
+.qt-head .qt-title{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:14px 0 4px}
+.qt-head h1{margin:0;font-size:26px}
+.qt-head h1 .he{color:var(--gold-deep)}
+.qt-head p{margin:4px 0 0}
+.qt-rules h2,.qt-list h2{font-size:17px;margin:16px 0 6px}
+.qt-rules ol{margin:0;padding-inline-start:22px;display:grid;gap:4px}
+.qt-list ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.qt-list li{display:grid;grid-template-columns:28px auto 1fr;gap:8px;align-items:baseline;font-size:13px;break-inside:avoid}
+.qt-list li i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--lib);color:#fff;font-style:normal;font-weight:700}
+.qt-list li b{white-space:nowrap}
+.qt-sheet{display:grid;grid-template-columns:repeat(3,60mm);grid-auto-rows:86mm;gap:1mm;justify-content:center;margin:16px auto;width:max-content;break-before:page;break-inside:avoid}
+.qt-card,.qt-back{box-sizing:border-box;width:60mm;height:86mm;border:0.3mm dashed #9aa;background:#fff;color:#111;display:grid;overflow:hidden}
+.qt-card{grid-template-rows:auto 1fr auto;border-top:none}
+.qt-card header{display:flex;align-items:center;gap:2mm;padding:2mm 2.5mm;background:var(--lib);color:#fff;font-size:8.5pt;font-weight:600;line-height:1.15}
+.qt-card header i{display:grid;place-items:center;flex:0 0 auto;width:8mm;height:8mm;border-radius:50%;background:#fff;color:var(--lib-deep);font-style:normal;font-size:12pt;font-weight:800}
+.qt-main{display:grid;align-content:center;justify-items:center;text-align:center;gap:1mm;padding:2mm 3mm}
+.qt-main .he{font-size:17pt;color:var(--lib-deep);line-height:1.15}
+.qt-main h3{margin:0;font-size:12pt;line-height:1.15}
+.qt-main p{margin:0;font-size:8.5pt;color:#444;line-height:1.2}
+.qt-main .qt-when{font-weight:700;color:#222}
+.qt-card ul{list-style:none;margin:0;padding:1.5mm 2.5mm 2mm;border-top:0.3mm solid var(--lib);background:var(--lib-soft);display:grid;gap:0.5mm;font-size:7.5pt;line-height:1.15}
+.qt-card li{padding-inline-start:3mm;position:relative}
+.qt-card li::before{content:'○';position:absolute;inset-inline-start:0;color:var(--lib-deep)}
+.qt-card li.me{font-weight:800}
+.qt-card li.me::before{content:'●'}
+.qt-back{place-items:center;align-content:center;gap:2mm;background:radial-gradient(circle at 50% 40%,#fff 0,#f4ecd9 70%);text-align:center}
+.qt-back img{width:26mm;height:auto}
+.qt-back b{font-size:16pt;color:#8a6a2a}
+.qt-back span{font-size:8pt;color:#555}
+.qt-foot{text-align:center;color:#777;font-size:9pt}
+@media screen and (max-width:640px){.qt-sheet{transform:scale(.55);transform-origin:top center;margin-bottom:-160mm}}
+@media print{.qt-sheet{margin:0 auto}.qt-view .sheet-paper{font-size:11pt}.qt-foot{display:none}}
+.qt-main .qt-place{font-size:7.5pt;color:#666}

@@ -275,6 +275,11 @@ function Home({ lib, store, kids, due, onRun, onCheck, onStore }: { lib: Library
           <b>{t('lib.bgT')}</b>
           <small>{t('lib.bgP')}</small>
         </a>
+        <a className="lib-train-btn" href="#/books/quartets">
+          <span aria-hidden="true">🖨</span>
+          <b>{t('lib.qtT')}</b>
+          <small>{t('lib.qtP')}</small>
+        </a>
         {knows && (
           <button type="button" className="lib-train-btn" onClick={() => onRun({ kind: 'blitz' })}>
             <span aria-hidden="true">⚡</span>
