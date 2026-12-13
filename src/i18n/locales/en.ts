@@ -315,6 +315,7 @@ const en: Messages = {
   'dict.title': "Hebrew dictionary — Tanakh and halachah",
   'dict.menuSub': "all the words of Tanakh and the Mishneh Torah in one dictionary",
   'mz.title': "Affixing a mezuzah",
+  'mz.shareText': '🚪 Mezuzah — all on one page: which to buy, which side and how high, the blessing, 60 questions answered. We check your first 2 mezuzot online for free.',
   'mz.menuSub': "where, on which side, the blessing — by Chabad custom",
   'mz.print': "Print",
   'mz.steps': "Step by step",

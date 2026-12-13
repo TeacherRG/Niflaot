@@ -315,6 +315,7 @@ const de: Messages = {
   'dict.title': "Hebräisches Wörterbuch — Tanach und Halacha",
   'dict.menuSub': "alle Wörter des Tanach und der Mischne Tora in einem Wörterbuch",
   'mz.title': "Mesusa anbringen",
+  'mz.shareText': '🚪 Mesusa – alles auf einer Seite: welche kaufen, auf welche Seite und in welche Höhe, der Segensspruch, 60 Fragen mit Antworten. Die ersten 2 Mesusot prüfen wir online kostenlos.',
   'mz.menuSub': "wo, auf welche Seite, der Segen — nach dem Brauch von Chabad",
   'mz.print': "Drucken",
   'mz.steps': "Schritt für Schritt",
