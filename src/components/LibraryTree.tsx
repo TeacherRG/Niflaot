@@ -59,7 +59,9 @@ export function LibraryTree({
   const [open, setOpen] = useState<string | null>(null);
   const b = open ? book(lib, open) : null;
   const narrow = useNarrow();
-  const width = (w: number) => (narrow ? 64 + w * 0.36 : w);
+  const [tierOpen, setTierOpen] = useState<number | null>(null);
+  const width = (i: number) =>
+    tierOpen === i ? 100 : narrow ? 64 + TREE[i].w * 0.36 : TREE[i].w;
 
   const Node = ({ n }: { n: TreeNode }) => {
     const inCourse = !!n.id && lib.books.some((x) => x.id === n.id);
@@ -119,7 +121,7 @@ export function LibraryTree({
   return (
     <section className="lt" aria-labelledby="lt-h">
       <h2 id="lt-h">{t("lib.tree.h")}</h2>
-      <p className="lt-lead">{t("lib.tree.lead")}</p>
+      <p className="lt-lead">{t("lib.tree.tap")}</p>
       <p className="lt-legend">
         <span className="lt-key in">{t("lib.tree.in")}</span>
         <span className="lt-key out">{t("lib.tree.out")}</span>
@@ -137,30 +139,58 @@ export function LibraryTree({
           <Fragment key={i}>
             {i > 0 && (
               <li className="lt-joint" aria-hidden="true">
-                <Join a={width(TREE[i - 1].w)} b={width(tier.w)} />
+                <Join a={width(i - 1)} b={width(i)} />
               </li>
             )}
-            <li className="lt-tier" style={{ width: `${width(tier.w)}%` }}>
-              <p className="lt-label">{tier.l[lang]}</p>
-              {tier.nodes.length > 0 && (
-                <div className="lt-row">
-                  {tier.nodes.map((n) => (
-                    <Node key={n.he} n={n} />
-                  ))}
-                </div>
-              )}
-              {tier.groups && (
-                <div className="lt-groups">
-                  {tier.groups.map((g) => (
-                    <div key={g.t.ru} className="lt-group">
-                      <p>{g.t[lang]}</p>
-                      {g.nodes.map((n) => (
+            <li
+              className={`lt-tier${tierOpen === i ? " open" : ""}`}
+              style={{ width: `${width(i)}%` }}
+            >
+              <button
+                type="button"
+                className="lt-tier-h"
+                aria-expanded={tierOpen === i}
+                onClick={() => setTierOpen(tierOpen === i ? null : i)}
+              >
+                <span className="lt-label">{tier.l[lang]}</span>
+                <span className="lt-sum he" lang="he">
+                  {[
+                    ...tier.nodes,
+                    ...(tier.groups ?? []).flatMap((g) => g.nodes),
+                  ]
+                    .filter(
+                      (n, k, all) => all.findIndex((x) => x.he === n.he) === k,
+                    )
+                    .map((n) => n.he)
+                    .join(" · ")}
+                </span>
+                <i className="lt-chev" aria-hidden="true">
+                  ▾
+                </i>
+              </button>
+              <div className="lt-body" inert={tierOpen !== i}>
+                <div className="lt-body-in">
+                  {tier.nodes.length > 0 && (
+                    <div className="lt-row">
+                      {tier.nodes.map((n) => (
                         <Node key={n.he} n={n} />
                       ))}
                     </div>
-                  ))}
+                  )}
+                  {tier.groups && (
+                    <div className="lt-groups">
+                      {tier.groups.map((g) => (
+                        <div key={g.t.ru} className="lt-group">
+                          <p>{g.t[lang]}</p>
+                          {g.nodes.map((n) => (
+                            <Node key={n.he} n={n} />
+                          ))}
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
-              )}
+              </div>
             </li>
           </Fragment>
         ))}
@@ -175,7 +205,9 @@ export function LibraryTree({
           </figcaption>
         </figure>
       ))}
-      <p className="lt-note">{t("lib.tree.note")}</p>
+      <p className="lt-note">
+        {t("lib.tree.lead")} {t("lib.tree.note")}
+      </p>
       <Sheet
         open={!!b}
         onClose={() => setOpen(null)}
