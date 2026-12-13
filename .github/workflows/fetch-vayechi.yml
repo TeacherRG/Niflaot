@@ -1,0 +1,37 @@
+name: fetch-vayechi (temporary)
+on:
+  push:
+    branches: [claude/confident-fermi-rfrhnb]
+    paths: ['.github/workflows/fetch-vayechi.yml']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Download
+        run: |
+          set -e
+          mkdir -p tmp-vayechi
+          B='https://storage.googleapis.com/sefaria-export/json/Tanakh'
+          K="$B/Rishonim%20on%20Tanakh/Kitzur%20Ba'al%20HaTurim/Torah/Kitzur%20Ba'al%20HaTurim%20on%20Genesis"
+          curl -sfL "$K/Hebrew/On%20Your%20Way.json" -o k-he.json
+          curl -sfL "$K/English/Sefaria%20Community%20Translation.json" -o k-en.json || echo '{"text":[]}' > k-en.json
+          curl -sfL "$B/Torah/Genesis/Hebrew/Tanach%20with%20Nikkud.json" -o g-he.json
+          curl -sfL "$B/Torah/Genesis/English/The%20Holy%20Scriptures%20A%20New%20Translation%20JPS%201917.json" -o g-en.json
+          R="$B/Rishonim%20on%20Tanakh/Rashi/Torah/Rashi%20on%20Genesis"
+          curl -sfL "$R/Hebrew/Pentateuch%20with%20Rashi's%20commentary%20by%20M.%20Rosenbaum%20and%20A.M.%20Silbermann,%201929-1934.json" -o r-he.json || echo '{"text":[]}' > r-he.json
+          python3 - <<'PY'
+          import json
+          out = {}
+          for name in ['k-he', 'k-en', 'g-he', 'g-en', 'r-he']:
+              t = json.load(open(name + '.json')).get('text', [])
+              out[name] = {str(c + 1): t[c] for c in range(46, 50) if c < len(t)}
+          json.dump(out, open('tmp-vayechi/vayechi.json', 'w'), ensure_ascii=False, indent=1)
+          print({k: list(v) for k, v in out.items()})
+          PY
+      - name: Commit
+        run: |
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add tmp-vayechi && git commit -m "temporary: Vayechi sources" && git push
