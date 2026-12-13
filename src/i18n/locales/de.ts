@@ -4137,7 +4137,7 @@ const de: Messages = {
   "ps.loadError": "Die Lektion konnte nicht geladen werden. Prüfe das Internet und lade die Seite neu.",
   "ps.prev": "Vorheriger Passuk",
   "ps.next": "Nächster Passuk",
-  "ps.note": "Die Quellen sind nach ihren Texten nacherzählt; von einem Rabbiner noch nicht geprüft.",
+  "ps.note": "Die Quellen sind nach ihren Texten nacherzählt; von einem Rabbi noch nicht geprüft.",
   "ps.puzzle": "🧩 Setz den Passuk zusammen — von rechts nach links",
   "ps.puzzleHow": "Tippe die Wörter der Reihe nach an — das erste Wort steht rechts, wie in der Torarolle.",
   "ps.puzzleDone": "Masal tow! Der Passuk ist fertig.",
