@@ -89,7 +89,7 @@ export function NotFound() {
           {t('notFound.home')}
         </a>
       </main>
-      <Colophon />
+      <Colophon review={false} />
     </>
   );
 }
@@ -116,7 +116,7 @@ export function HebrewOnlyGate() {
         </a>{' '}
         <a href="#/account">{t('heOnly.level')}</a>
       </main>
-      <Colophon />
+      <Colophon review={false} />
     </>
   );
 }
