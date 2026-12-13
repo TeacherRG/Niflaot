@@ -355,10 +355,21 @@ export function PsukimPage({ n: open }: { n?: number }) {
         <div dangerouslySetInnerHTML={html(t('ps.howBody'))} />
       </details>
 
+      <details className="p12-card p12-how">
+        <summary>
+          <b>{t('ps.songT')}</b>
+        </summary>
+        <p className="p12-muted">{t('ps.songLead')}</p>
+        <p className="p12-chant" lang="en">{t('ps.songChorus')}</p>
+        <p className="p12-chant" lang="en">{t('ps.songVerses')}</p>
+        {t('ps.songMeaning') && <p>{t('ps.songMeaning')}</p>}
+      </details>
+
       <nav className="p12-pager">
         {n > 1 ? <a href={`#/psukim/${n - 1}`}>← {t('ps.prev')}</a> : <span />}
         {n < 12 ? <a href={`#/psukim/${n + 1}`}>{t('ps.next')} →</a> : <span />}
       </nav>
+      <p className="p12-note">{t('ps.credit')}</p>
       <p className="p12-note">{t('ps.note')}</p>
     </main>
   );
