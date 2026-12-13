@@ -18,7 +18,6 @@ const en: LessonText = {
     'שבע שבלים עלות בקנה אחד': '“seven ears of grain came up on one stalk”',
     'ויפקד פקדים על הארץ': '“and let him appoint officers over the land”',
     'ועל פיך ישק כל עמי': '“and by your word shall all my people be sustained”',
-    'צפנתפענח': 'Tzafnat Paneach — Yosef’s name, letters in a row',
     'צפנת פענח': 'Tzafnat Paneach — the name Pharaoh gave Yosef',
     'ויקרא פרעה שם יוסף צפנת פענח': '“and Pharaoh called Yosef’s name Tzafnat Paneach”',
     'צדיק פטפט נפש תאוה פוטיפר ענה נפשו חנם': '“a tzaddik who cast off the desire of the soul — Potiphar tormented his soul for nothing”',

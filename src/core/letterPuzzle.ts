@@ -21,6 +21,9 @@ export const asWord = (s: string) => {
   return a.join('');
 };
 
+/** The same for a phrase: each word gets its final letter, the spaces stay («צפנת פענח» — two words). */
+export const asPhrase = (s: string) => s.trim().split(/\s+/).map(asWord).join(' ');
+
 export type Take = 'first' | 'last' | 'all';
 
 export interface Tile {

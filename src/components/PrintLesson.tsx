@@ -9,7 +9,7 @@ import { stripFootnotes } from '../sources/footnotes';
 import { HebrewRuns } from './Hebrew';
 import { formatEstimate } from '../core/format';
 import { Icon } from './ui';
-import { asWord } from '../core/letterPuzzle';
+import { asPhrase } from '../core/letterPuzzle';
 import { PrintMasthead } from './PrintBrand';
 import { quoteView, sectionQuotes } from '../core/quotes';
 import { letterName } from '../core/letterNames';
@@ -283,7 +283,7 @@ export function PrintLesson({ lesson }: { lesson: Lesson }) {
                             s.a
                           ) : (
                             <span className="he">
-                              {s.t === 'ch' ? s.opts[s.c].h : s.t === 'lt' ? asWord(s.a) : letters(displayNames(s.word))[s.a]}
+                              {s.t === 'ch' ? s.opts[s.c].h : s.t === 'lt' ? asPhrase(s.a) : letters(displayNames(s.word))[s.a]}
                             </span>
                           )}
                         </b>

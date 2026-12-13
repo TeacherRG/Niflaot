@@ -7,7 +7,7 @@
  */
 import { gematria, letters } from './gematria';
 import { swapWord } from './gematriaMethods';
-import { asWord, letterStepError, plainWord } from './letterPuzzle';
+import { asPhrase, letterStepError, plainWord } from './letterPuzzle';
 import { displayNames } from './names';
 import type { Lesson, LessonText } from '../lessons/types';
 
@@ -208,7 +208,7 @@ export function collectFacts(lessons: Lesson[]): Fact[] {
       // «the same letters» is already told by the equality of the two words
       if (take === 'all' && seen.has(key(from)) && seen.has(key(word))) return;
       seenLt.add(k);
-      out.push({ kind: 'lt', id: stableId(l.slug, `lt:${key(from)}>${key(word)}`), lesson: l, from, take, word: asWord(word), ...at });
+      out.push({ kind: 'lt', id: stableId(l.slug, `lt:${key(from)}>${key(word)}`), lesson: l, from, take, word: asPhrase(word), ...at });
     };
     // Memo pairs first: they carry the commentary's own equalities
     const first = out.length;

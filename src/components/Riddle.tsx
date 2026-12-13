@@ -11,7 +11,7 @@ import { MathCoach } from './MathCoach';
 import { Puzzle } from './Puzzle';
 import { footnotes } from '../sources/footnotes';
 import { LettersPuzzle, TapPuzzle } from './LetterSteps';
-import { asWord } from '../core/letterPuzzle';
+import { asPhrase } from '../core/letterPuzzle';
 import { firstLetters } from '../core/gematriaMethods';
 import { sectionQuotes } from '../core/quotes';
 import { Quote } from './Quote';
@@ -271,7 +271,7 @@ export function Riddle({ lesson, text, ri, S, update, running, onNavigate }: Pro
               {x.ok && x.fail ? (
                 <div className="fb no">
                   {t('riddle.outOfTries')}{' '}
-                  <b>{s.t === 'num' ? s.a : s.t === 'ch' ? s.opts[s.c].h : <span className="he">{s.t === 'lt' ? asWord(s.a) : letters(displayNames(s.word))[s.a]}</span>}</b> · {t('riddle.zeroPoints')}
+                  <b>{s.t === 'num' ? s.a : s.t === 'ch' ? s.opts[s.c].h : <span className="he">{s.t === 'lt' ? asPhrase(s.a) : letters(displayNames(s.word))[s.a]}</span>}</b> · {t('riddle.zeroPoints')}
                 </div>
               ) : x.ok ? (
                 <div className="fb ok">{t('riddle.correct', { p: x.pts ?? 0 })}</div>
