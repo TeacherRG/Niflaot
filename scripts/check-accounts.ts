@@ -167,3 +167,18 @@ const fine = '<p class="expl" dir="rtl" lang="he"><b>Пояснение.</b> <sp
 if (sanitizeHtml(fine) !== fine) err(`sanitize: the site's own markup must stay: ${sanitizeHtml(fine)}`);
 
 console.log('✓ accounts: Google sign-in token, progress merge, synced keys, emails, nicknames, routes and methods; editor sanitizer');
+
+// the first players of the public leaderboard (src/core/leaderBots.ts): valid nicknames, all different, numbers that only grow
+{
+  const { BOTS, botRows, isBotNick } = await import('../src/core/leaderBots');
+  const { validNick } = await import('../assistant/src/rules');
+  const fail = (m: string) => { console.error('✗ leader bots: ' + m); process.exit(1); };
+  if (BOTS.length !== 15) fail('15 bots expected');
+  if (new Set(BOTS.map((b) => b.nick.toLowerCase())).size !== BOTS.length) fail('the same nickname twice');
+  for (const b of BOTS) if (!validNick(b.nick)) fail('invalid nickname ' + b.nick);
+  if (!isBotNick('torahfan') || isBotNick('Torah')) fail('isBotNick');
+  const a = botRows('2026-12-13'), b = botRows('2027-01-13');
+  if (JSON.stringify(a) !== JSON.stringify(botRows('2026-12-13'))) fail('not the same on every request');
+  a.forEach((r, i) => { if (b[i].points < r.points || b[i].days < r.days || r.points <= 0) fail('numbers do not grow: ' + r.nick); });
+  console.log('✓ leader bots: 15 nicknames, numbers grow with the days');
+}

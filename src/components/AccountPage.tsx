@@ -215,7 +215,7 @@ function ProfileForm({ first, stay }: { first: boolean; stay?: boolean }) {
           <small>{t('acc.parentHint')}</small>
         </label>
       )}
-      {/* the leaderboard is in the admin for now (#/admin/leaders); true brings the choice back to the profile */}
+      {/* the public leaderboard (#/leaders) */}
       {SHOW_BOARD && (
         <label className="acc-check">
           <input type="checkbox" checked={board} onChange={(e) => setBoard(e.target.checked)} /> {t('acc.board')}
@@ -342,8 +342,8 @@ function Classes() {
   );
 }
 
-/** The public leaderboard is hidden: only the admin sees it (`#/admin/leaders`). */
-const SHOW_BOARD = false;
+/** The public leaderboard is on (`#/leaders`, владелец, 13.12.2026): the choice to be shown on it — in the profile. */
+const SHOW_BOARD = true;
 
 /**
  * The onboarding answers (ModePicker.tsx), switched here right away: the site's mode (src/core/mode.ts) — who is
