@@ -98,7 +98,7 @@ export const TREE: TreeTier[] = [
       { id: 'zohar', he: 'זֹהַר', t: { ru: 'Зоґар', en: 'The Zohar', de: 'Der Sohar' } },
       { id: 'midrash-rabbah', he: 'מִדְרָשׁ רַבָּה', t: { ru: 'Мидраш Раба', en: 'Midrash Rabbah', de: 'Midrasch Rabba' } },
       { id: 'tanchuma', he: 'מִדְרָשׁ תַּנְחוּמָא', t: { ru: 'Мидраш Танхума', en: 'Midrash Tanchuma', de: 'Midrasch Tanchuma' } },
-      { he: 'יַלְקוּט שִׁמְעוֹנִי', t: { ru: 'Ялкут Шимони', en: 'Yalkut Shimoni', de: 'Jalkut Schimoni' } },
+      { id: 'yalkut-shimoni', he: 'יַלְקוּט שִׁמְעוֹנִי', t: { ru: 'Ялкут Шимони', en: 'Yalkut Shimoni', de: 'Jalkut Schimoni' } },
     ],
   },
   {
@@ -124,7 +124,7 @@ export const TREE: TreeTier[] = [
     w: 48,
     l: { ru: 'Учение таннаев вне Мишны', en: 'Teachings of the Tannaim outside the Mishnah', de: 'Lehren der Tannaim außerhalb der Mischna' },
     nodes: [
-      { he: 'בָּרַיְתָא', t: { ru: 'Барайта', en: 'Baraita', de: 'Baraita' } },
+      { id: 'baraita', he: 'בָּרַיְתָא', t: { ru: 'Барайта', en: 'Baraita', de: 'Baraita' } },
       { id: 'tosefta', he: 'תּוֹסֶפְתָּא', t: { ru: 'Тосефта', en: 'Tosefta', de: 'Tossefta' } },
     ],
   },
@@ -141,6 +141,7 @@ export const TREE: TreeTier[] = [
     l: { ru: 'Савораи', en: 'The Savoraim', de: 'Die Savoraim' },
     nodes: [
       {
+        id: 'savoraim',
         he: 'תְּשׁוּבוֹת וְסִפְרֵי רַבָּנַן סָבוֹרָאֵי',
         t: { ru: 'Ответы и книги савораев', en: 'Responsa and works of the Savoraim', de: 'Responsen und Werke der Savoraim' },
       },
@@ -150,7 +151,7 @@ export const TREE: TreeTier[] = [
     w: 56,
     l: { ru: 'Гаоны', en: 'The Geonim', de: 'Die Geonim' },
     nodes: [
-      { he: 'תְּשׁוּבוֹת וְסִפְרֵי הַגְּאוֹנִים', t: { ru: 'Ответы и книги гаонов', en: 'Responsa and works of the Geonim', de: 'Responsen und Werke der Geonim' } },
+      { id: 'geonim', he: 'תְּשׁוּבוֹת וְסִפְרֵי הַגְּאוֹנִים', t: { ru: 'Ответы и книги гаонов', en: 'Responsa and works of the Geonim', de: 'Responsen und Werke der Geonim' } },
     ],
   },
   {
@@ -208,13 +209,13 @@ export const TREE: TreeTier[] = [
       {
         t: FOUR[2].t,
         nodes: [
-          { he: 'חֶלְקַת מְחוֹקֵק', t: { ru: 'Хелкат мехокек', en: 'Chelkat Mechokek', de: 'Chelkat Mechokek' } },
-          { he: 'בֵּית שְׁמוּאֵל', t: { ru: 'Бейт Шмуэль', en: 'Beit Shmuel', de: 'Bejt Schmuel' } },
+          { id: 'chelkat-mechokek', he: 'חֶלְקַת מְחוֹקֵק', t: { ru: 'Хелкат мехокек', en: 'Chelkat Mechokek', de: 'Chelkat Mechokek' } },
+          { id: 'beit-shmuel', he: 'בֵּית שְׁמוּאֵל', t: { ru: 'Бейт Шмуэль', en: 'Beit Shmuel', de: 'Bejt Schmuel' } },
         ],
       },
       {
         t: FOUR[3].t,
-        nodes: [{ he: 'מְאִירַת עֵינַיִם', t: { ru: 'Меират эйнаим (Сма)', en: "Me'irat Einayim (Sma)", de: 'Meirat Ejnajim (Sma)' } }, SHACH],
+        nodes: [{ id: 'sma', he: 'מְאִירַת עֵינַיִם', t: { ru: 'Меират эйнаим (Сма)', en: "Me'irat Einayim (Sma)", de: 'Meirat Ejnajim (Sma)' } }, SHACH],
       },
     ],
   },

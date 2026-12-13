@@ -1,5 +1,5 @@
 /**
- * Курсы-«библиотеки» Академии: «Еврейская библиотека» (`#/books`, src/library/jewish.ts) — 50 книг на пяти полках
+ * Курсы-«библиотеки» Академии: «Еврейская библиотека» (`#/books`, src/library/jewish.ts) — 57 книг на пяти полках
  * и раздел «Библиотека Хабада» (ещё 35 трудов, пять полок; src/library/chabad.ts)
  * (техзадание владельца, 09.12.2026). Чистые функции: даты и подписи, вопросы, уроки полки, экзамен, повторение,
  * прогресс и его слияние между устройствами. Страница — src/components/LibraryPage.tsx.
@@ -19,7 +19,7 @@ export type L3 = Record<Lang, string>;
 export type DateKind = 'exact' | 'approx' | 'range' | 'trad' | 'disputed';
 /** автор, составитель, традиция, коллектив, школа, неизвестный, учение, записанное учениками */
 export type AuthorType = 'author' | 'compiler' | 'tradition' | 'collective' | 'school' | 'anon' | 'teaching';
-export type Era = 'tanakh' | 'tannaim' | 'amoraim' | 'rishonim' | 'acharonim';
+export type Era = 'tanakh' | 'tannaim' | 'amoraim' | 'geonim' | 'rishonim' | 'acharonim';
 
 export interface LibBook {
   id: string;
