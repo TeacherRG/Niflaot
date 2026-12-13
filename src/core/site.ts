@@ -20,7 +20,7 @@ export const routeLink = (route: string, ref: Ref, lang?: string) =>
   `${SITE_URL}/?${lang ? `lang=${lang}&` : ''}ref=${ref}#/${route}`;
 
 /** Static pages for search engines (scripts/prerender.ts): Russian at the root, other languages under /<lang>/. */
-export type StaticPage = 'mental-math' | 'daily' | 'facts' | 'letters' | 'neviim' | 'ketuvim' | 'hebrew-words' | 'hemshech' | 'quiz' | 'nigun' | 'learn-hebrew' | 'free' | 'tehillim' | 'dreidel' | 'siddur' | 'tanya' | 'rambam' | 'mezuzah';
+export type StaticPage = 'mental-math' | 'daily' | 'facts' | 'letters' | 'neviim' | 'ketuvim' | 'hebrew-words' | 'hemshech' | 'quiz' | 'nigun' | 'learn-hebrew' | 'free' | 'tehillim' | 'dreidel' | 'siddur' | 'tanya' | 'rambam' | 'mezuzah' | 'games' | 'word-day' | 'groups' | 'zip';
 export const STATIC_PAGES: Record<StaticPage, string> = {
   'mental-math': 'math/add',
   daily: 'daily',
@@ -49,6 +49,11 @@ export const STATIC_PAGES: Record<StaticPage, string> = {
   rambam: 'rambam',
   // «Установка мезузы» (owner, 13.12.2026)
   mezuzah: 'mezuzah',
+  // the games (owner, 13.12.2026): the hub and the three daily games
+  games: 'games',
+  'word-day': 'word-day',
+  groups: 'groups',
+  zip: 'zip',
 };
 /** «Поделиться» on these routes gives their page for search (same address as the route), with its preview */
 const SHARE_STATIC: StaticPage[] = ['mezuzah'];

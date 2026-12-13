@@ -281,6 +281,22 @@ const shots: [string, string][] = [
     }),
   ],
   [
+    'games',
+    page({ eyebrow: 'Niflaot · games', he: 'משחקים', title: 'Jewish word games', sub: 'Hebrew Wordle, Connections, Zip and more — a new puzzle every day', letters: ['מ', 'ש'] }),
+  ],
+  [
+    'word-day',
+    page({ eyebrow: 'Niflaot · daily game', he: 'מילת היום', title: 'Hebrew Wordle', sub: 'Guess a four-letter word of Tanach in six tries', letters: ['מ', 'ל'] }),
+  ],
+  [
+    'groups',
+    page({ eyebrow: 'Niflaot · daily game', he: 'רביעיות', title: 'Fours — Hebrew Connections', sub: '16 words of Tanach into 4 groups: topic, root, gematria', letters: ['ר', 'ב'] }),
+  ],
+  [
+    'zip',
+    page({ eyebrow: 'Niflaot · daily game', he: 'פסוק', title: 'Zip — a Torah verse', sub: 'One line through every cell, word by word', letters: ['פ', 'ס'] }),
+  ],
+  [
     'siddur',
     page({
       eyebrow: 'Niflaot · holy reading',

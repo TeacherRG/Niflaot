@@ -9,6 +9,7 @@ import { useI18n } from '../i18n';
 import type { MessageKey } from '../i18n/locales/ru';
 import { hebrewLevel, type HebrewLevel } from '../core/hebrewLevel';
 import { isReader } from '../core/mode';
+import { dailyAdvice, dismiss, dismissed, target, type DailyGame } from '../core/gameAdapt';
 
 /* ───────── the clock: counts only while the game is open on the screen ───────── */
 
@@ -122,6 +123,45 @@ export function DifficultyPicker({ value, onChange, what }: { value: Difficulty;
         ))}
       </div>
     </details>
+  );
+}
+
+/* ───────── the game follows the player (src/core/gameAdapt.ts) ───────── */
+
+/**
+ * A daily game's offer: two lost days in a row — «Похоже, сложновато — попробовать «Легко»?», three easy wins — a harder one.
+ * Only offers: the player decides; «Не сейчас» hides it until the next result. `what` — the same lines as in «Сложность».
+ */
+export function DailyAdapt({ game, today, value, onChange, what }: { game: DailyGame; today: string; value: Difficulty; onChange: (d: Difficulty) => void; what: Record<Difficulty, string> }) {
+  const [{ advice, n }] = useState(() => dailyAdvice(game, today));
+  const [hidden, setHidden] = useState(() => dismissed(game, n));
+  const to = target(value, advice);
+  if (!to || hidden) return null;
+  return (
+    <AdaptOffer
+      kind={advice!}
+      action={(t) => t(advice === 'easier' ? 'ad.tryEasier' : 'ad.tryHarder', { d: t(`gk.d.${to}` as MessageKey) })}
+      note={what[to]}
+      onYes={() => (onChange(to), setHidden(true))}
+      onNo={() => (dismiss(game, n), setHidden(true))}
+    />
+  );
+}
+
+/** the plaque itself — also for the level games (Zip, «Лоскуты»: «Сыграть уровень полегче») */
+export function AdaptOffer({ kind, action, note, onYes, onNo }: { kind: 'easier' | 'harder'; action: (t: ReturnType<typeof useI18n>['t']) => string; note?: string; onYes: () => void; onNo: () => void }) {
+  const { t } = useI18n();
+  return (
+    <div className={`gk-adapt ${kind}`} role="status">
+      <p>
+        <b>{t(kind === 'easier' ? 'ad.easierH' : 'ad.harderH')}</b> {t(kind === 'easier' ? 'ad.easierP' : 'ad.harderP')}
+        {note && <small>{note}</small>}
+      </p>
+      <div className="gk-adapt-btns">
+        <button className="btn" onClick={onYes}>{action(t)}</button>
+        <button className="btn ghost" onClick={onNo}>{t('ad.no')}</button>
+      </div>
+    </div>
   );
 }
 

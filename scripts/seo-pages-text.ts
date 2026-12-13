@@ -307,3 +307,234 @@ export const MEZUZAH: Omit<SeoText, 'faq'> & { stepsH: T; blessingH: T; onlineH:
     de: 'Schick ein Foto deiner Mesusa, und ein Sofer schaut sie online an. Die ersten 2 Mesusot sind kostenlos. Ein Foto ersetzt keine Prüfung vor Ort, hilft aber, wenn die Mesusa schon geprüft wurde oder kein Sofer in der Nähe ist.',
   },
 };
+
+/* ───── the games (owner, 13.12.2026: «проверь, как SEO раздела игр») — a hub `/games/` and pages of the three daily games ───── */
+
+/** one game on the hub: its name, one line, and where it opens (a page for search, or the app's route) */
+export interface HubGame {
+  id: string;
+  he: string;
+  name: T;
+  line: T;
+  /** a static page of its own (`/word-day/`), otherwise the app's route */
+  page?: 'word-day' | 'groups' | 'zip' | 'dreidel' | 'daily';
+  route: string;
+}
+
+export const GAMES: SeoText & { listH: T; list: HubGame[] } = {
+  title: {
+    ru: 'Еврейские игры онлайн: вордл на иврите, Четвёрки, Zip, дрейдл',
+    en: 'Jewish word games online: Hebrew Wordle, Connections, Zip, dreidel',
+    de: 'Jüdische Spiele online: Wordle auf Hebräisch, Vierer, Zip, Dreidel',
+  },
+  lead: {
+    ru: 'Короткие игры на каждый день по словам Танаха и стихам Торы: угадать слово на иврите, разложить слова по группам, провести линию по стиху, выучить стих наизусть. Бесплатно, в браузере, без установки.',
+    en: 'Short daily games with the words of Tanach and the verses of the Torah: guess a Hebrew word, sort words into groups, draw a path through a verse, learn a verse by heart. Free, in the browser, nothing to install.',
+    de: 'Kurze tägliche Spiele mit den Wörtern des Tanach und den Versen der Tora: ein hebräisches Wort erraten, Wörter in Gruppen ordnen, eine Linie durch einen Vers ziehen, einen Vers auswendig lernen. Kostenlos, im Browser, ohne Installation.',
+  },
+  crumb: { ru: 'Игры', en: 'Games', de: 'Spiele' },
+  start: { ru: 'Все игры', en: 'All games', de: 'Alle Spiele' },
+  sections: [
+    {
+      h: { ru: 'Игры, которые учат', en: 'Games that teach', de: 'Spiele, die lehren' },
+      p: {
+        ru: 'Каждая игра — на настоящем материале: слова Пророков и Писаний, стихи Торы с комментарием Бааль ґа-Турима, гематрия. Каждый день — новая загадка, одна у всех; можно сравнить результат с друзьями, не раскрывая ответа.',
+        en: 'Every game uses real texts: the words of the Prophets and Writings, the verses of the Torah with the commentary of the Baal HaTurim, gematria. Every day brings a new puzzle, the same for everyone; compare results with friends without giving away the answer.',
+        de: 'Jedes Spiel arbeitet mit echten Texten: den Wörtern der Propheten und Schriften, den Versen der Tora mit dem Kommentar des Baal HaTurim, Gematria. Jeden Tag gibt es ein neues Rätsel, für alle dasselbe; vergleiche dein Ergebnis mit Freunden, ohne die Lösung zu verraten.',
+      },
+    },
+    {
+      h: { ru: 'Под ваш уровень', en: 'At your level', de: 'Passend zu dir' },
+      p: {
+        ru: 'Иврит знать не обязательно: подсказки, перевод и чтение слов — по желанию. Если игра идёт трудно, она сама предложит уровень полегче, а после лёгких побед — потруднее. Серия по каждой игре — дни подряд; Шабат её не прерывает.',
+        en: 'You don’t need to know Hebrew: hints, translations and how a word reads are there if you want them. If a game gets hard, it offers an easier level, and after easy wins a harder one. Each game keeps its own streak of days in a row; Shabbat does not break it.',
+        de: 'Hebräisch musst du nicht können: Hinweise, Übersetzung und Aussprache gibt es nach Wunsch. Wird ein Spiel schwer, bietet es eine leichtere Stufe an, nach leichten Siegen eine schwerere. Jedes Spiel hat seine eigene Serie von Tagen hintereinander; Schabbat unterbricht sie nicht.',
+      },
+    },
+  ],
+  listH: { ru: 'Все игры', en: 'All the games', de: 'Alle Spiele' },
+  list: [
+    { id: 'word-day', he: 'מִלַּת הַיּוֹם', page: 'word-day', route: 'word-day', name: { ru: 'Слово дня — вордл на иврите', en: 'Word of the Day — Hebrew Wordle', de: 'Wort des Tages — Wordle auf Hebräisch' }, line: { ru: 'Угадайте слово Танаха из 4 букв за 6 попыток.', en: 'Guess a four-letter word of Tanach in six tries.', de: 'Errate ein Wort des Tanach aus 4 Buchstaben in 6 Versuchen.' } },
+    { id: 'groups', he: 'רְבִיעִיּוֹת', page: 'groups', route: 'groups', name: { ru: 'Четвёрки', en: 'Fours — Hebrew Connections', de: 'Vierer — Connections auf Hebräisch' }, line: { ru: '16 слов на 4 группы: по теме, по корню, по гематрии.', en: '16 words into 4 groups: by topic, by root, by gematria.', de: '16 Wörter in 4 Gruppen: nach Thema, Wurzel, Gematria.' } },
+    { id: 'zip', he: 'פָּסוּק', page: 'zip', route: 'zip', name: { ru: 'Zip — стих Торы', en: 'Zip — a verse of the Torah', de: 'Zip — ein Vers der Tora' }, line: { ru: 'Одна линия через все клетки — по словам стиха.', en: 'One line through every cell — by the words of a verse.', de: 'Eine Linie durch alle Felder — nach den Wörtern eines Verses.' } },
+    { id: 'ladder', he: 'סֻלָּם', route: 'ladder', name: { ru: 'Лестница слов', en: 'Word Ladder', de: 'Wortleiter' }, line: { ru: 'От слова к слову, меняя по одной букве.', en: 'From word to word, one letter at a time.', de: 'Von Wort zu Wort, je ein Buchstabe.' } },
+    { id: 'patches', he: 'טְלָאִים', route: 'patches', name: { ru: 'Лоскуты гематрии', en: 'Gematria Patches', de: 'Gematria-Flicken' }, line: { ru: 'Разбейте поле на прямоугольники: буква — число клеток.', en: 'Split the board into rectangles: a letter is the number of cells.', de: 'Teile das Feld in Rechtecke: ein Buchstabe ist die Zahl der Felder.' } },
+    { id: 'melt', he: 'פָּסוּק נָמֵס', route: 'melt', name: { ru: 'Тающий стих', en: 'Melting Verse', de: 'Schmelzender Vers' }, line: { ru: 'Слова тают — выучите стих наизусть.', en: 'The words melt away — learn the verse by heart.', de: 'Die Wörter schmelzen — lerne den Vers auswendig.' } },
+    { id: 'chain', he: 'שַׁרְשֶׁרֶת', route: 'chain', name: { ru: 'Цепочка', en: 'Chain', de: 'Kette' }, line: { ru: 'Главы, книги, цари, месяцы — по порядку.', en: 'Portions, books, kings, months — in order.', de: 'Wochenabschnitte, Bücher, Könige, Monate — der Reihe nach.' } },
+    { id: 'daily', he: 'גִּימַטְרִיָּה', page: 'daily', route: 'daily', name: { ru: 'Гематрия дня', en: 'Gematria of the Day', de: 'Gematria des Tages' }, line: { ru: 'Сосчитайте в уме сумму букв слова.', en: 'Add up the letters of a word in your head.', de: 'Rechne die Buchstaben eines Wortes im Kopf zusammen.' } },
+    { id: 'dreidel', he: 'סְבִיבוֹן', page: 'dreidel', route: 'dreidel', name: { ru: 'Дрейдл', en: 'Dreidel', de: 'Dreidel' }, line: { ru: 'Ханукальный волчок с друзьями по ссылке.', en: 'The Hanukkah dreidel with friends by a link.', de: 'Der Chanukka-Kreisel mit Freunden per Link.' } },
+  ],
+  faq: {
+    ru: [
+      ['Это бесплатно?', 'Да, все игры бесплатны, без рекламы и подписки.'],
+      ['Нужно знать иврит?', 'Нет. Буквы и перевод подсказываются; для «Слова дня» и «Четвёрок» достаточно узнавать буквы, а «Гематрия дня» учит их по ходу.'],
+      ['Сколько времени занимает игра?', 'Обычно 3–10 минут. Ежедневные игры — одна загадка в день, у всех одна и та же.'],
+      ['Работает на телефоне?', 'Да, в любом браузере. Сайт можно установить на телефон как приложение.'],
+    ],
+    en: [
+      ['Is it free?', 'Yes, every game is free, with no ads and no subscription.'],
+      ['Do I need to know Hebrew?', 'No. Letters and translations are there to help; for Word of the Day and Fours it is enough to recognise the letters, and Gematria of the Day teaches them as you play.'],
+      ['How long does a game take?', 'Usually 3–10 minutes. The daily games have one puzzle a day, the same for everyone.'],
+      ['Does it work on a phone?', 'Yes, in any browser. You can also install the site on your phone as an app.'],
+    ],
+    de: [
+      ['Ist das kostenlos?', 'Ja, alle Spiele sind kostenlos, ohne Werbung und ohne Abo.'],
+      ['Muss ich Hebräisch können?', 'Nein. Buchstaben und Übersetzung helfen dir; für das Wort des Tages und die Vierer reicht es, die Buchstaben zu erkennen, und die Gematria des Tages bringt sie dir beim Spielen bei.'],
+      ['Wie lange dauert ein Spiel?', 'Meist 3–10 Minuten. Die täglichen Spiele haben ein Rätsel pro Tag, für alle dasselbe.'],
+      ['Geht das auf dem Handy?', 'Ja, in jedem Browser. Du kannst die Seite auch als App auf dem Handy installieren.'],
+    ],
+  },
+};
+
+export const WORD_DAY: SeoText = {
+  title: {
+    ru: 'Вордл на иврите — «Слово дня»: угадайте слово Танаха',
+    en: 'Hebrew Wordle — Word of the Day from Tanach',
+    de: 'Wordle auf Hebräisch — das Wort des Tages aus dem Tanach',
+  },
+  lead: {
+    ru: 'Каждый день — одно слово из 4 букв, одно у всех. Шесть попыток: зелёная клетка — буква на месте, золотая — есть в слове, серая — нет. После игры — огласовки, чтение, перевод и корень слова.',
+    en: 'Every day one four-letter word, the same for everyone. Six tries: a green cell — the letter is in place, gold — it is in the word, grey — it is not. After the game: the vowels, how it reads, the translation and the root.',
+    de: 'Jeden Tag ein Wort aus 4 Buchstaben, für alle dasselbe. Sechs Versuche: grün — der Buchstabe steht richtig, gold — er kommt im Wort vor, grau — nicht. Nach dem Spiel: Vokale, Aussprache, Übersetzung und Wurzel.',
+  },
+  crumb: { ru: 'Слово дня', en: 'Word of the Day', de: 'Wort des Tages' },
+  start: { ru: 'Играть — слово дня', en: 'Play today’s word', de: 'Das Wort des Tages spielen' },
+  sections: [
+    {
+      h: { ru: 'Какие слова', en: 'Which words', de: 'Welche Wörter' },
+      p: {
+        ru: 'Загаданное слово — из самых частых слов Пророков и Писаний: существительное, прилагательное или наречие, без имён собственных. Попыткой может быть любое слово из 4 букв, которое встречается в Танахе. Конечные буквы набираются как обычные.',
+        en: 'The hidden word is one of the most frequent words of the Prophets and Writings: a noun, adjective or adverb, never a name. A guess can be any four-letter word that appears in Tanach. Final letters are typed like ordinary ones.',
+        de: 'Das gesuchte Wort gehört zu den häufigsten Wörtern der Propheten und Schriften: ein Nomen, Adjektiv oder Adverb, nie ein Name. Raten kannst du jedes Wort aus 4 Buchstaben, das im Tanach vorkommt. Endbuchstaben tippst du wie normale.',
+      },
+    },
+    {
+      h: { ru: 'Подсказки и сложность', en: 'Hints and difficulty', de: 'Hinweise und Schwierigkeit' },
+      p: {
+        ru: 'Две подсказки — значение слова и первая буква. Кнопка 🔎 показывает слова, которые подходят под цвета. «Легко», «Обычно» или «Трудно» меняют время, перевод попыток и подсказки; если игра идёт тяжело, она сама предложит уровень полегче.',
+        en: 'Two hints — the meaning and the first letter. The 🔎 button shows the words that fit the colours. Easy, Normal or Hard change the time, the translation of your tries and the help; if it gets hard, the game offers an easier level.',
+        de: 'Zwei Hinweise — die Bedeutung und der erste Buchstabe. Der 🔎-Knopf zeigt Wörter, die zu den Farben passen. Leicht, Normal oder Schwer ändern Zeit, Übersetzung der Versuche und Hilfen; wird es schwer, bietet das Spiel eine leichtere Stufe an.',
+      },
+    },
+  ],
+  faq: {
+    ru: [
+      ['Чем это отличается от обычного Wordle?', 'Слово — на иврите и из Танаха, в нём 4 буквы, а после игры вы узнаёте, что оно значит и где встречается.'],
+      ['Нужно знать иврит?', 'Достаточно узнавать буквы, а если выбрать «Не знаю букв» — под буквами клавиатуры будут их названия. На «Легко» подходящие слова показываются с переводом.'],
+      ['Когда появляется новое слово?', 'В полночь по времени вашего устройства.'],
+      ['Можно поделиться результатом?', 'Да — квадратиками, без ответа, как в Wordle.'],
+    ],
+    en: [
+      ['How is it different from Wordle?', 'The word is Hebrew and from Tanach, it has four letters, and after the game you learn what it means and where it appears.'],
+      ['Do I need to know Hebrew?', 'Recognising the letters is enough, and if you choose “I don’t know the letters”, the keyboard shows their names. On Easy the words that fit come with a translation.'],
+      ['When is there a new word?', 'At midnight on your device.'],
+      ['Can I share my result?', 'Yes — as coloured squares without the answer, like Wordle.'],
+    ],
+    de: [
+      ['Was ist anders als bei Wordle?', 'Das Wort ist hebräisch und stammt aus dem Tanach, es hat 4 Buchstaben, und nach dem Spiel erfährst du, was es bedeutet und wo es vorkommt.'],
+      ['Muss ich Hebräisch können?', 'Die Buchstaben zu erkennen reicht, und wenn du „Ich kenne die Buchstaben nicht“ wählst, stehen ihre Namen auf der Tastatur. Auf Leicht kommen passende Wörter mit Übersetzung.'],
+      ['Wann gibt es ein neues Wort?', 'Um Mitternacht auf deinem Gerät.'],
+      ['Kann ich mein Ergebnis teilen?', 'Ja — als farbige Quadrate ohne Lösung, wie bei Wordle.'],
+    ],
+  },
+};
+
+export const GROUPS_SEO: SeoText = {
+  title: {
+    ru: '«Четвёрки» — головоломка со словами Танаха: 16 слов, 4 группы',
+    en: 'Fours — a Hebrew Connections puzzle with the words of Tanach',
+    de: 'Vierer — ein Connections-Rätsel mit Wörtern des Tanach',
+  },
+  lead: {
+    ru: 'Шестнадцать слов на иврите нужно разложить на четыре группы по четыре: две — по теме, одна — по общему корню, одна — по равной гематрии. Четыре ошибки — и игра окончена. Одна головоломка в день, у всех одна.',
+    en: 'Sort sixteen Hebrew words into four groups of four: two by topic, one by a shared root, one by equal gematria. Four mistakes end the game. One puzzle a day, the same for everyone.',
+    de: 'Ordne sechzehn hebräische Wörter in vier Gruppen zu je vier: zwei nach Thema, eine nach gemeinsamer Wurzel, eine nach gleicher Gematria. Vier Fehler beenden das Spiel. Ein Rätsel pro Tag, für alle dasselbe.',
+  },
+  crumb: { ru: 'Четвёрки', en: 'Fours', de: 'Vierer' },
+  start: { ru: 'Играть в «Четвёрки»', en: 'Play Fours', de: 'Vierer spielen' },
+  sections: [
+    {
+      h: { ru: 'Как играть', en: 'How to play', de: 'So wird gespielt' },
+      p: {
+        ru: 'Выберите четыре слова, которые, по-вашему, составляют группу, и нажмите «Проверить». Верно — группа открывается с названием. «Почти! Три из четырёх» значит, что одно слово лишнее. Каждое слово подходит ровно к одной группе.',
+        en: 'Pick four words you think belong together and press Check. If you are right, the group opens with its name. “Almost! Three of four” means one word is wrong. Each word fits exactly one group.',
+        de: 'Wähle vier Wörter, die deiner Meinung nach zusammengehören, und drücke „Prüfen“. Stimmt es, öffnet sich die Gruppe mit ihrem Namen. „Fast! Drei von vier“ heißt: ein Wort passt nicht. Jedes Wort passt zu genau einer Gruppe.',
+      },
+    },
+    {
+      h: { ru: 'Чему учит', en: 'What it teaches', de: 'Was man lernt' },
+      p: {
+        ru: 'После игры — все группы с переводом, у гематрии — сумма букв, а каждое слово ведёт в словарь Танаха. Перевод под словами можно включить во время игры.',
+        en: 'After the game you see all the groups with translations, the letter sums of the gematria group, and every word links to the Tanach dictionary. Translations under the words can be switched on while you play.',
+        de: 'Nach dem Spiel siehst du alle Gruppen mit Übersetzung, bei der Gematria die Summe der Buchstaben, und jedes Wort führt ins Tanach-Wörterbuch. Die Übersetzung unter den Wörtern kannst du beim Spielen einschalten.',
+      },
+    },
+  ],
+  faq: {
+    ru: [
+      ['Это как Connections?', 'Да, по той же идее, но слова — из Танаха, а группы бывают и по корню, и по гематрии.'],
+      ['Нужно знать иврит?', 'Помогает, но не обязательно: на «Легко» перевод виден под каждым словом.'],
+      ['Сколько ошибок можно сделать?', 'Четыре.'],
+    ],
+    en: [
+      ['Is it like Connections?', 'Yes, the same idea, but the words are from Tanach and groups can also be by root or by gematria.'],
+      ['Do I need to know Hebrew?', 'It helps but is not required: on Easy the translation is shown under every word.'],
+      ['How many mistakes may I make?', 'Four.'],
+    ],
+    de: [
+      ['Ist das wie Connections?', 'Ja, dieselbe Idee, aber die Wörter stammen aus dem Tanach, und Gruppen gibt es auch nach Wurzel oder Gematria.'],
+      ['Muss ich Hebräisch können?', 'Es hilft, ist aber nicht nötig: Auf Leicht steht die Übersetzung unter jedem Wort.'],
+      ['Wie viele Fehler darf ich machen?', 'Vier.'],
+    ],
+  },
+};
+
+export const ZIP_SEO: SeoText = {
+  title: {
+    ru: 'Zip — головоломка по стиху Торы: одна линия через все клетки',
+    en: 'Zip — a Torah verse puzzle: one line through every cell',
+    de: 'Zip — ein Rätsel zu einem Tora-Vers: eine Linie durch alle Felder',
+  },
+  lead: {
+    ru: 'Кружки с числами — слова стиха по порядку. Проведите одну линию от 1 до последнего числа так, чтобы она прошла через все клетки поля. Собрали — стих складывается на иврите с переводом и словами Бааль ґа-Турима.',
+    en: 'The numbered circles are the words of a verse in order. Draw one line from 1 to the last number so that it passes through every cell. Solve it and the verse assembles in Hebrew, with a translation and the words of the Baal HaTurim.',
+    de: 'Die Kreise mit Zahlen sind die Wörter eines Verses der Reihe nach. Ziehe eine Linie von 1 bis zur letzten Zahl, die durch alle Felder geht. Gelöst — der Vers setzt sich auf Hebräisch zusammen, mit Übersetzung und den Worten des Baal HaTurim.',
+  },
+  crumb: { ru: 'Zip', en: 'Zip', de: 'Zip' },
+  start: { ru: 'Играть в Zip', en: 'Play Zip', de: 'Zip spielen' },
+  sections: [
+    {
+      h: { ru: 'Уровни', en: 'Levels', de: 'Stufen' },
+      p: {
+        ru: 'Десять уровней — от поля 4×4 до 9×9. Без подсказок уровень растёт, с тремя подсказками — опускается; если поле дважды бросили, игра предложит уровень полегче. «Подсказка» ведёт линию до места, где она верна, и ещё на шаг.',
+        en: 'Ten levels, from a 4×4 board to 9×9. Without hints the level rises, with three hints it drops; if you leave a board twice, the game offers an easier level. A hint draws the line up to where it is right, and one step more.',
+        de: 'Zehn Stufen, vom Feld 4×4 bis 9×9. Ohne Hinweise steigt die Stufe, mit drei Hinweisen sinkt sie; brichst du zweimal ab, bietet das Spiel eine leichtere Stufe an. Ein Hinweis führt die Linie bis dahin, wo sie stimmt, und einen Schritt weiter.',
+      },
+    },
+    {
+      h: { ru: 'Стихи', en: 'The verses', de: 'Die Verse' },
+      p: {
+        ru: 'Только стихи Торы, к которым есть комментарий Бааль ґа-Турима из уроков сайта; стих недельной главы — первым. Каждый заход — другой стих.',
+        en: 'Only verses of the Torah with a commentary of the Baal HaTurim from the site’s lessons; the verse of the weekly portion comes first. Every visit brings another verse.',
+        de: 'Nur Verse der Tora mit einem Kommentar des Baal HaTurim aus den Lektionen der Seite; der Vers des Wochenabschnitts zuerst. Jeder Besuch bringt einen anderen Vers.',
+      },
+    },
+  ],
+  faq: {
+    ru: [
+      ['Нужно знать иврит?', 'Нет: играют по числам, а стих потом показывается с переводом.'],
+      ['Можно ли пройти линией по клетке дважды?', 'Нет, каждая клетка — ровно один раз, и в последнее число линия входит последним шагом.'],
+      ['Сколько это занимает?', 'Обычно 1–5 минут.'],
+    ],
+    en: [
+      ['Do I need to know Hebrew?', 'No: you play by the numbers, and the verse is then shown with a translation.'],
+      ['May the line cross a cell twice?', 'No, each cell exactly once, and the line enters the last number only as its last step.'],
+      ['How long does it take?', 'Usually 1–5 minutes.'],
+    ],
+    de: [
+      ['Muss ich Hebräisch können?', 'Nein: Gespielt wird nach Zahlen, der Vers erscheint danach mit Übersetzung.'],
+      ['Darf die Linie ein Feld zweimal kreuzen?', 'Nein, jedes Feld genau einmal, und in die letzte Zahl geht die Linie erst mit dem letzten Schritt.'],
+      ['Wie lange dauert es?', 'Meist 1–5 Minuten.'],
+    ],
+  },
+};

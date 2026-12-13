@@ -5777,3 +5777,13 @@ html[dir='rtl'] .hp-arr-back,html[dir='rtl'] .hp-arr{display:inline-block;transf
 /* the leaderboard's tabs wrap on a phone instead of widening the page */
 .seg.leaders-tabs { flex-wrap: wrap; width: auto; max-width: 100%; border-radius: 18px; }
 .seg.leaders-tabs button { white-space: normal; }
+
+/* the game follows the player (GameKit.tsx, src/core/gameAdapt.ts) */
+.gk-adapt{max-width:460px;margin:12px auto;padding:12px 14px;border-radius:14px;border:1px solid var(--gold-line);background:var(--gold-soft);animation:gk-adapt-in .35s ease-out}
+.gk-adapt.harder{border-color:var(--tchelet-line,var(--line));background:var(--tchelet-soft)}
+.gk-adapt p{margin:0;font-size:15px;line-height:1.45}
+.gk-adapt small{display:block;margin-top:4px;color:var(--muted);font-size:13px}
+.gk-adapt-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.gk-adapt-btns .btn{padding:8px 14px;font-size:14px}
+@keyframes gk-adapt-in{from{opacity:0;transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.gk-adapt{animation:none}}

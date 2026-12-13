@@ -9,11 +9,11 @@ import { earn } from '../core/coins';
 import { celebrate, feedback } from '../core/fx';
 import { copyText } from '../core/format';
 import { track } from '../core/analytics';
-import { routeLink, type Ref } from '../core/site';
+import { pageLink, type Ref } from '../core/site';
 import { gematria } from '../core/gematria';
 import { loadDict, type Dict, type WordLang } from '../core/words';
 import { WinHero } from './GameWin';
-import { Coach, DifficultyPicker, GameClock, HebrewBadge, clockText, useCoach, useDifficulty, useGameClock, type CoachStep, type Difficulty } from './GameKit';
+import { Coach, DailyAdapt, DifficultyPicker, GameClock, HebrewBadge, clockText, useCoach, useDifficulty, useGameClock, type CoachStep, type Difficulty } from './GameKit';
 import {
   MISTAKES,
   dayNumber,
@@ -167,7 +167,7 @@ export function GroupsPage() {
       n,
       result: played.won ? t('grp.shareWon', { k: played.mistakes }) : t('grp.shareLost'),
       squares: squares(puzzle, guesses) + `\n⏱ ${clockText(ms)}`,
-      link: routeLink('groups', ref, locale),
+      link: pageLink('groups', locale, ref),
     });
   const share = async (dare = false) => {
     const say = (ref: Ref) => (dare ? t('win.dareText') + '\n\n' : '') + shareText(ref);
@@ -233,6 +233,7 @@ export function GroupsPage() {
             <span className="c4">{t('grp.ks.gem')}</span>
           </p>
         </header>
+        {!played.done && <DailyAdapt game="groups" today={today} value={diff} onChange={setDiff} what={{ easy: t('grp.d.easy', { m: LIMIT.easy }), normal: t('grp.d.normal', { m: LIMIT.normal }), hard: t('grp.d.hard', { m: LIMIT.hard }) }} />}
 
         <div className="zip-bar">
           <span className="zip-level">{t('grp.no', { n })}</span>

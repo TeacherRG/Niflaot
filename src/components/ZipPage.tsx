@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type KeyboardEvent } from 'react';
 import { WinHero } from './GameWin';
+import { AdaptOffer } from './GameKit';
+import { LEFT_FOR_EASIER, boardBegun, boardDone, leftBoards } from '../core/gameAdapt';
 import { track } from '../core/analytics';
 import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
@@ -10,7 +12,7 @@ import { markStudied, todayIso } from '../core/habit';
 import { earn } from '../core/coins';
 import { celebrate, feedback } from '../core/fx';
 import { copyText } from '../core/format';
-import { routeLink, type Ref } from '../core/site';
+import { pageLink, type Ref } from '../core/site';
 import { DailyReminder } from './DailyReminder';
 import {
   LEVELS,
@@ -49,6 +51,9 @@ export function ZipPage() {
   const [verse, setVerse] = useState<ZipVerse | undefined>(() => pickVerse(pool, state, todayIso()));
   // the level this board was made at (the state's level moves on after a win)
   const [level, setLevel] = useState(state.l);
+  // boards begun and left in a row (src/core/gameAdapt.ts): two — «Сыграть уровень полегче»
+  const [left, setLeft] = useState(() => leftBoards('zip'));
+  const begun = useRef(false);
   const board = useMemo(() => (verse ? makeBoard(verse, level) : null), [verse, level]);
   const [line, setLine] = useState<Cell[]>([]);
   const [hints, setHints] = useState(0);
@@ -105,6 +110,7 @@ export function ZipPage() {
     const before = reachedCount(board, line);
     const after = reachedCount(board, next);
     setLine(next);
+    if (next.length > 1 && !begun.current) (begun.current = true), boardBegun('zip');
     if (after > before) feedback('right', after);
     if (solved(board, next)) win(used);
   };
@@ -115,6 +121,8 @@ export function ZipPage() {
     const rec = recordWin(state, verse.ref, todayIso(), sec, used);
     saveZip(rec);
     setState(rec);
+    boardDone('zip');
+    setLeft(0);
     setWon({ sec, hints: used, from, to: rec.l, record: !used && best !== undefined && sec < best });
     markStudied();
     earn('answer', `zip:${verse.ref}`);
@@ -199,6 +207,20 @@ export function ZipPage() {
     update(hintLine(board, line), hints + 1);
   };
 
+  /** the offer after boards left: the same verse one level lower */
+  const easier = () => {
+    const lv = Math.max(1, level - 1);
+    const rec = { ...state, l: lv };
+    saveZip(rec);
+    setState(rec);
+    setLevel(lv);
+    setLine([]);
+    boardDone('zip');
+    begun.current = false;
+    setLeft(0);
+  };
+  const notNow = () => (boardDone('zip'), setLeft(0));
+
   const nextVerse = () => {
     const v = pickVerse(pool, state, todayIso());
     setWon(null);
@@ -216,7 +238,7 @@ export function ZipPage() {
       size: size(won?.from ?? level),
       time: clock(won?.sec ?? sec),
       hints: won?.hints ? t('zip.shareHints', { n: won.hints }) : t('zip.shareClean'),
-      link: routeLink('zip', ref, locale),
+      link: pageLink('zip', locale, ref),
     });
   const shareNative = async (dare = false) => {
     const say = (ref: Ref) => (dare ? t('win.dareText') + '\n\n' : '') + shareText(ref);
@@ -247,6 +269,9 @@ export function ZipPage() {
           </h1>
           <p className="ws-lead">{t('zip.lead')}</p>
         </header>
+        {!won && left >= LEFT_FOR_EASIER && level > 1 && !line.length && (
+          <AdaptOffer kind="easier" action={(tt) => tt('ad.levelDown', { k: level - 1 })} onYes={easier} onNo={notNow} />
+        )}
 
         <div className="zip-bar">
           <span className="zip-level" title={t('zip.levelHow')}>
@@ -372,7 +397,7 @@ export function ZipPage() {
               </a>
               <a
                 className="btn ghost"
-                href={`https://t.me/share/url?url=${encodeURIComponent(routeLink('zip', 'tg', locale))}&text=${encodeURIComponent(shareText('tg').replace(/\s*\S+$/, ''))}`}
+                href={`https://t.me/share/url?url=${encodeURIComponent(pageLink('zip', locale, 'tg'))}&text=${encodeURIComponent(shareText('tg').replace(/\s*\S+$/, ''))}`}
                 target="_blank"
                 rel="noopener"
               >
