@@ -219,3 +219,32 @@ a.lt-node.out:hover,a.lt-node.out:focus-visible{border-color:var(--tchelet);colo
 .lt-tier-h .lt-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lt-tiers>.lt-top{margin:0}
 @media (max-width:640px){.lt-top:not(.lt-foot) figcaption{font-size:11px;line-height:1.2}.lt-top:not(.lt-foot) b{font-size:17px}.lt h2{font-size:18px}.lt-lead{font-size:12.5px}}
+
+/* ── Кнопки — объёмные (владелец, 13.12.2026: «выдели кнопки как кликабельные, объёмно, при заходе на страницу нажимающиеся»):
+   снизу «подставка» — тень без размытия, нажатие опускает кнопку на неё; при заходе кнопки по очереди один раз «нажимаются». */
+.lib{--lib-press:color-mix(in srgb,var(--ink) 28%,transparent)}
+.lib .btn,.lib .add-course-btn,.lib-review,.lib-cert,.lib-step,.lt-tier{
+  --lift:4px;--base:var(--lib-press);
+  box-shadow:0 var(--lift) 0 var(--base),0 calc(var(--lift) + 4px) 12px -4px color-mix(in srgb,var(--ink) 30%,transparent);
+  transition:transform .08s ease,box-shadow .08s ease,background .15s,color .15s,width .3s ease}
+.lib .btn:not(.ghost){--base:#000}
+.lib .btn.ghost,.lib .add-course-btn{background:var(--surface)}
+.lib .add-course-btn{--base:color-mix(in srgb,var(--tchelet) 55%,#000)}
+.lib-review{--base:color-mix(in srgb,var(--gold) 70%,#000)}
+.lib-cert{--base:color-mix(in srgb,var(--ok) 70%,#000)}
+.lib-step{--lift:3px}
+.lib-step:disabled{--lift:0px}
+.lib .btn:active:not(:disabled),.lib .add-course-btn:active,.lib-review:active,.lib-cert:active,.lib-step:active:not(:disabled),.lt-tier:has(.lt-tier-h:active){
+  transform:translateY(var(--lift));box-shadow:0 0 0 var(--base)}
+/* при заходе на страницу: каждая кнопка один раз опускается и поднимается, по очереди */
+@keyframes lib-press{0%,100%{transform:none}35%,55%{transform:translateY(var(--lift));box-shadow:0 0 0 var(--base)}}
+.lib-ways .btn,.lib .add-course-btn,.lib-review,.lt-tier{animation:lib-press .45s ease both}
+.lib-ways .btn:nth-child(1){animation-delay:.25s}
+.lib-ways .btn:nth-child(2){animation-delay:.45s}
+.lib-review{animation-delay:.6s}
+.lib .add-course-btn{animation-delay:.7s}
+.lt-tier{animation-delay:calc(.85s + var(--i,0) * .12s)}
+@media (prefers-reduced-motion:reduce){
+  .lib-ways .btn,.lib .add-course-btn,.lib-review,.lt-tier{animation:none}
+  .lib .btn,.lib .add-course-btn,.lib-review,.lib-cert,.lib-step,.lt-tier{transition:none}}
+@media print{.lib .btn,.lib .add-course-btn,.lib-review,.lib-cert,.lib-step,.lt-tier{box-shadow:none;animation:none}}

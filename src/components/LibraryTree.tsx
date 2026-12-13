@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { useI18n } from "../i18n";
 import { Sheet } from "./ui";
 import { TREE, TREE_FOOT, TREE_TOP, type TreeNode } from "../library/tree";
@@ -144,7 +144,7 @@ export function LibraryTree({
             )}
             <li
               className={`lt-tier${tierOpen === i ? " open" : ""}`}
-              style={{ width: `${width(i)}%` }}
+              style={{ width: `${width(i)}%`, "--i": i } as CSSProperties}
             >
               <button
                 type="button"

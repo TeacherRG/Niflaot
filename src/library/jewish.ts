@@ -491,9 +491,9 @@ export const JEWISH: Library = {
       ak: 'savoraim',
       a: { ru: 'савораи', en: 'the Savoraim', de: 'die Savoraim' },
       af: {
-        ru: 'Мудрецы после рава Аши и Равины — рав Йоси, рав Эйна, рав Симона и другие (так пишет рав Шрира-гаон)',
-        en: 'The sages after Rav Ashi and Ravina — Rav Yosi, Rav Eina, Rav Simona and others (so writes Rav Sherira Gaon)',
-        de: 'Die Weisen nach Raw Aschi und Rawina — Raw Jossi, Raw Ejna, Raw Simona und andere (so schreibt Raw Scherira Gaon)',
+        ru: 'Мудрецы после рава Аши и Равины — рав Йоси, рав Эйна в Суре, рав Симона в Пумбедите и другие (так пишет рав Шрира-гаон)',
+        en: 'The sages after Rav Ashi and Ravina — Rav Yosi, Rav Eina in Sura, Rav Simona in Pumbedita and others (so writes Rav Sherira Gaon)',
+        de: 'Die Weisen nach Raw Aschi und Rawina — Raw Jossi, Raw Ejna in Sura, Raw Simona in Pumbedita und andere (so schreibt Raw Scherira Gaon)',
       },
       ah: 'רבנן סבוראי',
       at: 'collective',
@@ -931,7 +931,7 @@ export const JEWISH: Library = {
       ah: 'רבי שמעון הדרשן',
       at: 'compiler',
       d: { k: 'range', from: 1200, to: 1300 },
-      dn: { ru: 'Составлен ≈ в XIII веке', en: 'Compiled ≈ in the 13th century', de: 'Zusammengestellt ≈ im 13. Jahrhundert' },
+      dn: { ru: 'Составлен ≈ в XIII веке; впервые напечатан в Салониках в XVI веке', en: 'Compiled ≈ in the 13th century; first printed in Salonika in the 16th century', de: 'Zusammengestellt ≈ im 13. Jahrhundert; zuerst im 16. Jahrhundert in Saloniki gedruckt' },
       pl: { ru: 'Германия', en: 'Germany', de: 'Deutschland' },
       era: 'rishonim',
       s: {
@@ -1311,7 +1311,7 @@ export const JEWISH: Library = {
       ah: 'רבי משה לימא',
       at: 'author',
       d: { k: 'exact', from: 1670, to: 1670 },
-      dn: { ru: 'Напечатан после смерти автора — в Кракове в 1670 году', en: 'Printed after the author’s death — in Krakow in 1670', de: 'Nach dem Tod des Autors gedruckt — 1670 in Krakau' },
+      dn: { ru: 'Напечатан сыном автора, рабби Рафаэлем, в 1670 году', en: 'Printed by the author’s son, Rabbi Raphael, in 1670', de: '1670 vom Sohn des Autors, Rabbi Rafael, gedruckt' },
       pl: { ru: 'Вильна', en: 'Vilna', de: 'Wilna' },
       era: 'acharonim',
       s: {
@@ -1341,8 +1341,12 @@ export const JEWISH: Library = {
       },
       ah: 'רבי שמואל בן אורי שרגא פייבוש',
       at: 'author',
-      d: { k: 'exact', from: 1689, to: 1689 },
-      dn: { ru: 'Напечатан в Дихернфурте в 1689 году', en: 'Printed in Dyhernfurth in 1689', de: '1689 in Dyhernfurth gedruckt' },
+      d: { k: 'range', from: 1689, to: 1694 },
+      dn: {
+        ru: 'Первое издание — Дихернфурт, ≈ 1689–1691; исправленное второе — Фюрт, 1694: его и печатают в Шульхан арухе',
+        en: 'First edition — Dyhernfurth, ≈ 1689–1691; the revised second edition — Fürth, 1694: it is the one printed in the Shulchan Aruch',
+        de: 'Erste Ausgabe — Dyhernfurth, ≈ 1689–1691; die verbesserte zweite — Fürth, 1694: sie wird im Schulchan Aruch gedruckt',
+      },
       pl: { ru: 'Шидлов и Фюрт', en: 'Szydłów and Fürth', de: 'Szydłów und Fürth' },
       era: 'acharonim',
       s: {
@@ -1373,7 +1377,7 @@ export const JEWISH: Library = {
       ah: 'רבי יהושע פלק כ״ץ',
       at: 'author',
       d: { k: 'range', from: 1600, to: 1614 },
-      dn: { ru: 'Написан в начале XVII века', en: 'Written at the beginning of the 17th century', de: 'Geschrieben zu Beginn des 17. Jahrhunderts' },
+      dn: { ru: 'Написан во Львове; напечатан в Праге в 1614 году', en: 'Written in Lviv; printed in Prague in 1614', de: 'In Lwiw geschrieben; 1614 in Prag gedruckt' },
       pl: { ru: 'Львов', en: 'Lviv', de: 'Lwiw' },
       era: 'acharonim',
       s: {
