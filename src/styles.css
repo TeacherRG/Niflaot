@@ -5802,3 +5802,29 @@ html[dir='rtl'] .hp-arr-back,html[dir='rtl'] .hp-arr{display:inline-block;transf
 .gk-adapt-btns .btn{padding:8px 14px;font-size:14px}
 @keyframes gk-adapt-in{from{opacity:0;transform:translateY(-6px)}}
 @media (prefers-reduced-motion:reduce){.gk-adapt{animation:none}}
+
+/* ── Переключатели и мелкие кнопки — тоже объёмные (владелец, 13.12.2026: «сделай объёмными и переключатели с мелкими кнопками»).
+   Мелкие кнопки-«пилюли» (верхняя панель, язык, вид и печать отрывка, «☰ Разделы», чипы): подставка 3 px, нажатие опускает.
+   Переключатели (.seg, .tk-mode, .listen-lang): «колодец» вдавлен, выбранная часть — выпуклая, нажатие на другую — вдавливается. */
+@media screen{
+  .lang-btn,.acc-chip,.coin-chip,.hday,.top .share-btn,.chip,.rd-menu-open,.seg button,.seg a,.sd-prayers a{
+    --lift:3px;--base:rgba(20,26,51,.22);
+    box-shadow:0 var(--lift) 0 var(--base),0 calc(var(--lift) + 3px) 8px -4px rgba(20,26,51,.28);
+    transition:transform .08s ease,box-shadow .08s ease,background .15s,color .15s,border-color .15s}
+  .top .share-btn{border-color:var(--line);background:var(--surface)}
+  .sd-prayers{padding-bottom:7px}
+  .lang-btn:active,.acc-chip:active,.coin-chip:active,.hday:active,.top .share-btn:active,.chip:active,.rd-menu-open:active,
+  .seg button:active,.seg a:active,.sd-prayers a:active{transform:translateY(var(--lift));box-shadow:0 0 0 var(--base)}
+  .rd-corner .tk-view-btn,.rd-corner .rd-menu-open{box-shadow:0 3px 0 rgba(20,26,51,.22),0 4px 14px -6px rgba(20,26,51,.35)}
+  .rd-corner .tk-view-btn:active,.rd-corner .rd-menu-open:active{transform:translateY(3px);box-shadow:0 0 0 rgba(20,26,51,.22)}
+  /* переключатели */
+  .tk-mode,.listen-lang,.seg:has(>a){box-shadow:inset 0 2px 4px rgba(20,26,51,.16)}
+  .seg:has(>a) a{box-shadow:none}
+  .tk-mode button,.listen-lang button,.seg:has(>a) a{transition:transform .08s ease,box-shadow .08s ease,background .15s,color .15s}
+  .tk-mode button.on,.listen-lang button.on,.seg:has(>a) a.on,.seg button.on{
+    box-shadow:inset 0 -3px 0 rgba(0,0,0,.24),0 2px 5px -1px rgba(20,26,51,.3)}
+  .tk-mode button:not(.on):active,.listen-lang button:not(.on):active,.seg:has(>a) a:not(.on):active{
+    box-shadow:inset 0 2px 4px rgba(20,26,51,.28);transform:translateY(1px)}
+}
+@media screen and (prefers-reduced-motion:reduce){
+  .lang-btn,.acc-chip,.coin-chip,.hday,.chip,.rd-menu-open,.seg button,.seg a,.tk-mode button,.listen-lang button{transition:none}}
