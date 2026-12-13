@@ -46,8 +46,10 @@ if (!id) {
 const only = rest.includes('--only') ? Number(rest[rest.indexOf('--only') + 1]) : 0;
 const png = rest.includes('--png');
 // a talk of the Rebbe (src/sichot/decks/<id>.json): «סעיף א» in the corner instead of «הלכה», the talk's title on the first slide
-const sicha = existsSync(`${root}src/sichot/decks/${id}.json`);
-const deckFile = sicha ? `${root}src/sichot/decks/${id}.json` : `${root}src/rambam/decks/${id}.json`;
+// «Курс сойфера» (src/sofer/decks/<unit>.json): as a talk — the unit's title on the first slide, «סעיף» in the corner
+const sofer = existsSync(`${root}src/sofer/decks/${id}.json`);
+const sicha = sofer || existsSync(`${root}src/sichot/decks/${id}.json`);
+const deckFile = sofer ? `${root}src/sofer/decks/${id}.json` : sicha ? `${root}src/sichot/decks/${id}.json` : `${root}src/rambam/decks/${id}.json`;
 if (!existsSync(deckFile)) {
   console.error(`no ${deckFile}`);
   process.exit(1);
@@ -65,8 +67,8 @@ type Block = {
   conclusion?: string;
   terms?: [string, string][];
 };
-type Slide = { kind?: 'title' | 'summary'; hl?: [number, number] | number[]; title?: string; subtitle?: string; lead?: string; parts?: { he: string; ru: string }[]; blocks?: Block[]; text?: string };
-type Deck = { book: { he: string; ru: string }; title?: { he: string; ru: string }; slides: Slide[] };
+type Slide = { kind?: 'title' | 'summary'; hl?: [number, number] | number[]; title?: string; subtitle?: string; lead?: string; parts?: { he: string; ru: string }[]; blocks?: Block[]; text?: string; corner?: string };
+type Deck = { book: { he: string; ru: string }; title?: { he: string; ru: string }; corner?: string; slides: Slide[] };
 const deck: Deck = JSON.parse(readFileSync(deckFile, 'utf8'));
 const chapter = Number(id.match(/-(\d+)$/)?.[1] ?? 0);
 
@@ -153,7 +155,7 @@ const slideText = (s: Slide) =>
 // ---- the page
 const year = new Intl.DateTimeFormat('en-u-ca-hebrew', { year: 'numeric' }).format(new Date()).replace(/\D/g, '');
 function slideHtml(s: Slide, n: number) {
-  const corner = s.kind === 'title' ? (sicha ? 'שיחה' : `פרק ${geresh(chapter)}`) : s.kind === 'summary' ? 'סיכום' : label(s.hl);
+  const corner = s.kind === 'title' ? (sofer ? (deck.corner ?? 'קסת הסופר') : sicha ? 'שיחה' : `פרק ${geresh(chapter)}`) : s.kind === 'summary' ? 'סיכום' : (s.corner ?? label(s.hl));
   let body: string;
   if (s.kind === 'title')
     body = `<div class="tbook"><div class="he" dir="rtl">${esc(deck.book.he)}</div><div>(${esc(deck.book.ru)})</div></div>
@@ -321,7 +323,7 @@ const shrunk: { n: number; k: number }[] = await page.evaluate(`(() => {
   }
   return out;
 })()`);
-const outDir = `${root}rambam-slides/${sicha ? `sicha-${id}` : id}`;
+const outDir = `${root}rambam-slides/${sofer ? `sofer-${id}` : sicha ? `sicha-${id}` : id}`;
 mkdirSync(outDir, { recursive: true });
 const pngs: string[] = [];
 for (let i = 0; i < slides.length; i++) {
@@ -338,7 +340,7 @@ const conv = spawnSync(
 );
 if (conv.status) process.exit(conv.status);
 
-const jsonDir = sicha ? `${root}public/sichot/${id}` : `${root}public/rambam/slides/${id}`;
+const jsonDir = sofer ? `${root}public/sofer/slides/${id}` : sicha ? `${root}public/sichot/${id}` : `${root}public/rambam/slides/${id}`;
 mkdirSync(jsonDir, { recursive: true });
 const json = {
   slides: slides.map((s, i) => ({

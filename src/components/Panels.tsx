@@ -6,7 +6,7 @@ import { Html, useI18n } from '../i18n';
 import { LESSON_GROUPS, findLesson, weekParsha, type Lesson } from '../lessons';
 import { teacherOf } from '../lessons/teachers';
 import { useMode } from '../core/mode';
-import { chochmaShown, useCourses } from '../core/courses';
+import { chochmaShown, soferShown, useCourses } from '../core/courses';
 import { VALUES } from '../core/gematria';
 import { OPS, SIGN } from '../core/mentalMath';
 import { Icon, Sheet, useUI } from './ui';
@@ -319,9 +319,10 @@ export function Panels() {
               {link('#/atlas/3d', num('ש', true), t('sno.menu'), t('sno.menuSub'))}
             </>
           ))}
-          {group(<Icon name="book" />, t('menu.halacha'), t('menu.halachaSub'), starts('#/rambam', '#/halacha-words', '#/dictionary', '#/mezuzah'), (
+          {group(<Icon name="book" />, t('menu.halacha'), t('menu.halachaSub'), starts('#/rambam', '#/sofer', '#/halacha-words', '#/dictionary', '#/mezuzah'), (
             <>
               {heOk && link('#/rambam', num('ר', true), t('rm.menu'), rambamToday(locale))}
+              {heOk && soferShown() && link('#/sofer', num('ס', true), t('sofer.menu'), t('sofer.menuSub'))}
               {link('#/mezuzah', num('ש', true), t('mz.title'), t('mz.menuSub'))}
               {link('#/halacha-words', <Icon name="cards" />, t('hw.title'), t('hw.menuSub'))}
               {link('#/dictionary', <Icon name="book" />, t('dict.title'), t('dict.menuSub'))}

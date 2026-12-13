@@ -30,7 +30,7 @@ export const hebrewOnlyOk = (level: HebrewLevel = hebrewLevel()): boolean => lev
 
 /** routes of the Hebrew-only sections (`#/tanya/ka-6` — an article in translation — is not one of them) */
 export const isHebrewOnlyRoute = (slug?: string, view?: string): boolean =>
-  slug === 'rambam' || slug === 'sicha' || (slug === 'tanya' && view !== 'ka-6') || (slug === 'reading' && view === 'chumash');
+  slug === 'rambam' || slug === 'sofer' || slug === 'sicha' || (slug === 'tanya' && view !== 'ka-6') || (slug === 'reading' && view === 'chumash');
 
 export function useHebrewOnlyOk(): boolean {
   const [ok, set] = useState(hebrewOnlyOk);
