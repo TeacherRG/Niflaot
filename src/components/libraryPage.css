@@ -182,3 +182,40 @@ a.lt-node.out:hover,a.lt-node.out:focus-visible{border-color:var(--tchelet);colo
 .lt-ext{font-style:normal;font-size:10.5px;color:var(--tchelet-deep);margin-top:1px}
 .lt-go{margin:12px 0 0;text-align:center}
 @media (max-width:640px){.lt-node{min-width:84px;padding:6px 7px}.lt-row{gap:6px}.lt{padding:14px 10px}}
+/* ярусы — выезжающие: свёрнутые помещаются на один экран, открытый — во всю ширину */
+.lt-tier{padding:0;gap:0;transition:width .3s ease}
+.lt-tier-h{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 6px;width:100%;padding:5px 10px;border:0;background:none;font:inherit;color:var(--ink);cursor:pointer;text-align:center}
+.lt-tier-h .lt-label{grid-column:1;font-size:11px;line-height:1.2}
+.lt-sum{grid-column:1;font-family:var(--f-he);font-size:15px;line-height:1.35;direction:rtl;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--lib-deep,var(--tchelet-deep))}
+.lt-chev{grid-column:2;grid-row:1/3;font-style:normal;color:var(--gold-deep);transition:transform .3s ease}
+.lt-tier.open .lt-chev{transform:rotate(180deg)}
+.lt-tier.open .lt-sum{display:none}
+.lt-tier-h:hover,.lt-tier-h:focus-visible{background:color-mix(in srgb,var(--gold-soft) 60%,transparent)}
+.lt-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.lt-tier.open .lt-body{grid-template-rows:1fr}
+.lt-body-in{overflow:hidden;min-height:0}
+.lt-tier.open .lt-body-in{padding:2px 8px 9px}
+.lt-joint{height:10px}
+.lt-top b{font-size:21px}
+@media (prefers-reduced-motion:reduce){.lt-tier,.lt-body,.lt-chev{transition:none}}
+.lt-tier-h{padding:3px 8px}
+.lt-tier-h .lt-label{font-size:10px}
+.lt-sum{font-size:14px;line-height:1.3}
+.lt-joint{height:8px}
+.lt h2{font-size:20px}
+.lt-lead{font-size:13.5px;line-height:1.4;margin-bottom:6px}
+.lt-legend{display:none}
+.lt-top{margin-bottom:4px}
+.lt-top b{font-size:19px;line-height:1.3}
+.lt-top figcaption{font-size:12px}
+.lt-foot{margin-top:12px}
+.lt-foot b{font-size:16px}
+.lt{padding-top:12px}
+.lt h2{margin-bottom:0}
+.lt-lead{margin-bottom:4px}
+.lt-tier-h{padding:2px 8px}
+.lt-joint{height:6px}
+.lt-note{margin-top:14px}
+.lt-tier-h .lt-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lt-tiers>.lt-top{margin:0}
+@media (max-width:640px){.lt-top:not(.lt-foot) figcaption{font-size:11px;line-height:1.2}.lt-top:not(.lt-foot) b{font-size:17px}.lt h2{font-size:18px}.lt-lead{font-size:12.5px}}
