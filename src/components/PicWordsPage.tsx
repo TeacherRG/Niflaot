@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { WinHero } from './GameWin';
 import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
 import { Colophon } from './Colophon';
@@ -180,11 +181,16 @@ function Game({
   if (!q)
     return (
       <div className="ws-card tw-card ws-done">
-        <p>{t('pic.done', { ok, n: round.length })}</p>
-        <p className="pw-final">
-          <b>{t('pic.points', { p: points })}</b>
-          {record ? <em>{t('pic.record')}</em> : readPicBest() > 0 && <small>{t('pic.best', { p: readPicBest() })}</small>}
-        </p>
+        <WinHero
+          outcome={ok === round.length ? 'perfect' : ok * 2 >= round.length ? 'won' : 'lost'}
+          title={t('pic.done', { ok, n: round.length })}
+          badge={record ? t('win.record') : undefined}
+          sub={!record && readPicBest() > 0 ? t('pic.best', { p: readPicBest() }) : undefined}
+          stats={[
+            { icon: '✔', label: t('win.right'), value: ok },
+            { icon: '⭐', label: t('win.points'), value: points },
+          ]}
+        />
         <span className="ws-btns">
           <button type="button" className="btn ghost" onClick={onClose}>
             {t('words.close')}

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type KeyboardEvent } from 'react';
+import { WinHero } from './GameWin';
 import { track } from '../core/analytics';
 import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
@@ -217,13 +218,14 @@ export function ZipPage() {
       hints: won?.hints ? t('zip.shareHints', { n: won.hints }) : t('zip.shareClean'),
       link: routeLink('zip', ref, locale),
     });
-  const shareNative = async () => {
+  const shareNative = async (dare = false) => {
+    const say = (ref: Ref) => (dare ? t('win.dareText') + '\n\n' : '') + shareText(ref);
     try {
-      if (navigator.share) return await navigator.share({ text: shareText('share') }), track('share');
+      if (navigator.share) return await navigator.share({ text: say('share') }), track('share');
     } catch (e) {
       if ((e as Error).name === 'AbortError') return;
     }
-    if (await copyText(shareText('copy'))) {
+    if (await copyText(say('copy'))) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     }
@@ -330,16 +332,23 @@ export function ZipPage() {
 
         {won && (
           <section className="zip-win" aria-live="polite" ref={winCard}>
-            <h2>{t('zip.won')}</h2>
+            <WinHero
+              dare={() => shareNative(true)}
+              outcome={won.hints ? 'won' : 'perfect'}
+              title={t('zip.won')}
+              badge={won.record ? t('win.record') : undefined}
+              stats={[
+                { icon: '⏱', label: t('win.time'), value: won.sec, show: clock },
+                { icon: '💡', label: t('win.hints'), value: won.hints },
+                { icon: '📶', label: t('win.level'), value: won.to },
+              ]}
+            />
             <p className="zip-win-ref">{title}</p>
             <p className="zip-win-he he" dir="rtl" lang="he">
               {verse.words.join(' ')}
             </p>
             <p className="zip-win-tr">{verseTranslation(verse, locale)}</p>
             <p className="zip-win-stats">
-              {t('zip.stats', { time: clock(won.sec), hints: won.hints })}
-              {won.record && <span className="zip-record"> · {t('zip.record')}</span>}
-              <br />
               <b>
                 {won.to > won.from
                   ? t('zip.up', { k: won.to, size: size(won.to) })
@@ -354,7 +363,7 @@ export function ZipPage() {
               {t('zip.next')} →
             </button>
             <div className="share-btns zip-share">
-              <button className="btn gold" onClick={shareNative}>
+              <button className="btn gold" onClick={() => shareNative()}>
                 {copied ? t('final.copied') : `📤 ${t('zip.share')}`}
               </button>
               <a className="btn ghost" href={`https://wa.me/?text=${encodeURIComponent(shareText('wa'))}`} target="_blank" rel="noopener">

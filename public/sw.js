@@ -226,6 +226,18 @@ const ZIP_LINE = {
   en: 'Zip — a Torah verse: a new verse is waiting · level {n}',
   de: 'Zip — ein Vers der Tora: ein neuer Vers wartet · Stufe {n}',
 };
+// The games of the day (owner, 13.12.2026: «привлечение»): to those who play them — the ones not played today, by name
+const GAMES_LINE = {
+  ru: { head: 'Игры дня ждут: ', wd: '«Слово дня»', gr: '«Четвёрки»', wl: '«Лестница слов»' },
+  en: { head: 'Today’s games are waiting: ', wd: '“Word of the Day”', gr: '“Groups of Four”', wl: '“Word Ladder”' },
+  de: { head: 'Die Spiele des Tages warten: ', wd: '„Wort des Tages“', gr: '„Vierergruppen“', wl: '„Wortleiter“' },
+};
+function gamesLine(lang, games, today) {
+  if (!games || typeof games !== 'object') return '';
+  const L = GAMES_LINE[lang] || GAMES_LINE.ru;
+  const left = ['wd', 'gr', 'wl'].filter((k) => typeof games[k] === 'string' && games[k] !== today);
+  return left.length ? L.head + left.map((k) => L[k]).join(', ') : '';
+}
 // «После чего вы будете учиться?» (src/core/push.ts, ANCHORS): the first line of the message
 const ANCHOR_LINE = {
   ru: { prayer: 'После утренней молитвы — время учиться', breakfast: 'После завтрака — время учиться', lunch: 'В обед — время учиться', school: 'После школы — время учиться', work: 'После работы — время учиться', dinner: 'После ужина — время учиться' },
@@ -352,6 +364,8 @@ self.addEventListener('push', (e) => {
       const hook = hookLine(lang, p.study, localDate(), dayNumber());
       let body = due ? `${m.body}\n${(WORDS_LINE[lang] || WORDS_LINE.ru).replace('{n}', due)}` : m.body;
       if (p.zip && p.zip.w !== localDate()) body += `\n${(ZIP_LINE[lang] || ZIP_LINE.ru).replace('{n}', p.zip.l)}`;
+      const games = gamesLine(lang, p.games, localDate());
+      if (games) body += `\n${games}`;
       await self.registration.showNotification(m.title, {
         body: [hook, anchor, body].filter(Boolean).join('\n'),
         lang,

@@ -13,7 +13,7 @@ import { ASSISTANT_URL } from './assistant';
 import type { Locale } from '../i18n';
 import { currentMode, MODE_EVENT } from './mode';
 import { normWord } from './sync';
-import { ZIP_KEY, zipReminder } from './zipReminder';
+import { GROUPS_TILE_KEY, LADDER_TILE_KEY, WORD_DAY_TILE_KEY, ZIP_KEY, dayGamesReminder, zipReminder } from './zipReminder';
 import { STUDY_EVENT, streakForReminder } from './habit';
 
 const STORE = 'niflaot:push';
@@ -127,7 +127,7 @@ async function savePrefs(lang: Locale) {
   // hour, tz, api, key — for «pushsubscriptionchange» in public/sw.js: the browser replaced the subscription → the worker tells the server itself
   const s = saved();
   const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
-  await c.put(PREFS, new Response(JSON.stringify({ lang, hour: s?.hour, tz, api: ASSISTANT_URL, key: serverKey, mode: currentMode(), wordsDue: wordsDue(), wordsKnownDue: wordsDue(true), zip: zipReminder(localStorage.getItem(ZIP_KEY)), anchor: saved()?.anchor, study: streakForReminder() }), { headers: { 'Content-Type': 'application/json' } }));
+  await c.put(PREFS, new Response(JSON.stringify({ lang, hour: s?.hour, tz, api: ASSISTANT_URL, key: serverKey, mode: currentMode(), wordsDue: wordsDue(), wordsKnownDue: wordsDue(true), zip: zipReminder(localStorage.getItem(ZIP_KEY)), games: dayGamesReminder((k) => localStorage.getItem(k)), anchor: saved()?.anchor, study: streakForReminder() }), { headers: { 'Content-Type': 'application/json' } }));
 }
 
 /**
@@ -250,7 +250,7 @@ export async function pushLanguage(lang: Locale) {
 
 // the mode changed («Режим · сменить»), or the words of «Мои слова» did: the next messages know it
 if (typeof window !== 'undefined')
-  for (const ev of [MODE_EVENT, 'niflaot:words', ZIP_KEY, STUDY_EVENT])
+  for (const ev of [MODE_EVENT, 'niflaot:words', ZIP_KEY, WORD_DAY_TILE_KEY, GROUPS_TILE_KEY, LADDER_TILE_KEY, STUDY_EVENT])
     window.addEventListener(ev, () => {
       if (lastLang) void pushLanguage(lastLang);
     });
