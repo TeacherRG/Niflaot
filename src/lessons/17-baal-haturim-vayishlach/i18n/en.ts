@@ -415,31 +415,31 @@ const en: LessonText = {
       },
       {
         h: 'Ox and donkey',
-        b: '<p><span class="he">לי שור</span> = 40 + 506 = 546 = <span class="he">שנולד יוסף</span>. <span class="he">שור</span> = 300 + 6 + 200 = 506 = <span class="he">קרן יוסף</span>.</p><p>The ox is Yosef: Moshe said of him “his firstborn ox” (Deuteronomy 33:17). The donkey is Yissachar: “a strong-boned donkey” (Genesis 49:14), the tribe that learns Torah.</p><p class="expl"><b>Explanation.</b> Yaakov does not come to Esav empty-handed: with him are Yosef and the voice of Torah in the houses of study.</p>',
+        b: '<p><b>Comment 1 · ox and donkey</b></p><p>Yaakov named only the ox and the donkey. The ox is Yosef: Moshe said of him “his firstborn ox” (Deuteronomy 33:17), and Yosef is Esav’s adversary. The donkey is Yissachar: “a strong-boned donkey” (Genesis 49:14), the tribe that learns Torah — “the voice is the voice of Yaakov” in the houses of study.</p><p class="expl"><b>Explanation.</b> Yaakov does not come to Esav empty-handed: with him are Yosef and the voice of Torah.</p><p><b>Comment 2 · gematria</b></p><p><span class="he">לי שור</span> = 40 + 506 = 546<br>“I have an ox”</p><p><span class="he">שנולד יוסף</span> = 546<br>“Yosef was born”</p><p><span class="he">שור</span> = 300 + 6 + 200 = 506<br>“ox”</p><p><span class="he">קרן יוסף</span> = 506<br>“the horn of Yosef”</p><p class="expl"><b>Explanation.</b> “I have an ox” means: Yosef has been born to me.</p>',
       },
       {
         h: 'With a single staff',
-        b: '<p><span class="he">במקלי</span> = 2 + 40 + 100 + 30 + 10 = 182 = <span class="he">יעקב</span>.</p><p>Yaakov left home alone, with a single staff — and returns with a family and two camps. This is how he begins his prayer: “I am too small for all the kindnesses.”</p><p class="expl"><b>Explanation.</b> One who remembers how he started knows how to give thanks — and how to ask.</p>',
+        b: '<p><span class="he">במקלי</span> = 2 + 40 + 100 + 30 + 10 = 182<br>“with my staff”</p><p><span class="he">יעקב</span> = 182<br>Yaakov</p><p>Yaakov left home alone, with a single staff — and returns with a family and two camps. This is how he begins his prayer: “I am too small for all the kindnesses.”</p><p class="expl"><b>Explanation.</b> One who remembers how he started knows how to give thanks — and how to ask.</p>',
       },
       {
         h: 'Haman in Yaakov’s prayer',
-        b: '<p>The first letters of <span class="he">הצילני נא מיד</span>: ה, נ, מ — <span class="he">המן</span>, Haman.</p><p>Yaakov fears for “mother with children,” and Haman’s decree was to destroy “little children and women” (Esther 3:13). Haman was a descendant of Amalek, Esav’s grandson.</p><p class="expl"><b>Explanation.</b> Yaakov asked for himself — and his prayer helped his children many centuries later.</p>',
+        b: '<p>The first letters of the words <span class="he">הצילני נא מיד</span> spell the name <span class="he">המן</span> — Haman.</p><p>Yaakov fears for “mother with children,” and Haman’s decree was to destroy “little children and women” (Esther 3:13). Haman was a descendant of Amalek, Esav’s grandson.</p><p class="expl"><b>Explanation.</b> Yaakov asked for himself — and his prayer helped his children many centuries later.</p>',
       },
       {
         h: 'Stones as a gift',
-        b: '<p><span class="he">מנחה</span> = 40 + 50 + 8 + 5 = 103 = <span class="he">אבנים</span>.</p><p>“From what came into his hand” — what fits in a hand: precious stones. Yaakov sent them together with the flocks.</p><p class="expl"><b>Explanation.</b> Yaakov prayed as though everything depends on the Almighty — and prepared a gift as though everything depends on him.</p>',
+        b: '<p><span class="he">מנחה</span> = 40 + 50 + 8 + 5 = 103<br>“a gift”</p><p><span class="he">אבנים</span> = 103<br>“stones”</p><p>“From what came into his hand” — what fits in a hand: precious stones. Yaakov sent them together with the flocks.</p><p class="expl"><b>Explanation.</b> Yaakov prayed as though everything depends on the Almighty — and prepared a gift as though everything depends on him.</p>',
       },
       {
         h: 'A man — and straw',
-        b: '<p><span class="he">איש עמו</span> = 311 + 116 = 427 = <span class="he">עשו אדום</span>. The last letters of <span class="he">ויאבק איש עמו</span>: ק, ש, ו — <span class="he">קשו</span>, “his straw.”</p><p>The prophet Ovadiah: “And the house of Yaakov shall be fire… and the house of Esav for straw” (Obadiah 1:18).</p><p class="expl"><b>Explanation.</b> The struggle lasted all night — yet the very words about it already hide its end. Even a long night ends with dawn.</p>',
+        b: '<p><b>Comment 1 · gematria</b></p><p><span class="he">איש עמו</span> = 311 + 116 = 427<br>“a man with him”</p><p><span class="he">עשו אדום</span> = 427<br>“Esav — Edom”</p><p class="expl"><b>Explanation.</b> The “man” is Esav’s angel — the angel of Edom.</p><p><b>Comment 2 · last letters</b></p><p>The last letters of the words <span class="he">ויאבק איש עמו</span> spell the word <span class="he">קשו</span> — “his straw.”</p><p>The prophet Ovadiah: “And the house of Yaakov shall be fire… and the house of Esav for straw” (Obadiah 1:18).</p><p class="expl"><b>Explanation.</b> The struggle lasted all night — yet the very words about it already hide its end. Even a long night ends with dawn.</p>',
       },
       {
         h: 'Why he touched the thigh',
-        b: '<p><span class="he">בכף ירכו</span> = 102 + 236 = 338 = <span class="he">לפוסלו מכהונה</span>.</p><p>Yaakov bought the birthright from Esav, and the service belonged to the firstborn. A kohen with an injury does not serve — so Esav’s angel struck Yaakov on the thigh.</p><p class="expl"><b>Explanation.</b> Yaakov limped — and went on. The wound did not cancel what was his by right.</p>',
+        b: '<p><span class="he">בכף ירכו</span> = 102 + 236 = 338<br>“on the hollow of his thigh”</p><p><span class="he">לפוסלו מכהונה</span> = 338<br>“to disqualify him from the priesthood”</p><p>Yaakov bought the birthright from Esav, and the service belonged to the firstborn. A kohen with an injury does not serve — so Esav’s angel struck Yaakov on the thigh.</p><p class="expl"><b>Explanation.</b> Yaakov limped — and went on. The wound did not cancel what was his by right.</p>',
       },
       {
         h: '“Unless you bless me”',
-        b: '<p><span class="he">ברכתני</span> = 2 + 200 + 20 + 400 + 50 + 10 = 682 = <span class="he">הודה לברכתי</span>.</p><p>Yaakov did not let the angel go until he admitted: Yitzchak’s blessings are Yaakov’s.</p><p class="expl"><b>Explanation.</b> Yaakov did not walk away from a hard conversation until the matter was clear.</p>',
+        b: '<p><span class="he">ברכתני</span> = 2 + 200 + 20 + 400 + 50 + 10 = 682<br>“(unless) you bless me”</p><p><span class="he">הודה לברכתי</span> = 682<br>“he acknowledged my blessing”</p><p>Yaakov did not let the angel go until he admitted: Yitzchak’s blessings are Yaakov’s.</p><p class="expl"><b>Explanation.</b> Yaakov did not walk away from a hard conversation until the matter was clear.</p>',
       },
       {
         h: 'Seven bows',
@@ -447,11 +447,11 @@ const en: LessonText = {
       },
       {
         h: 'Dots above the kiss',
-        b: '<p><span class="he">וישקהו</span> = 6 + 10 + 300 + 100 + 5 + 6 = 427 = <span class="he">לנושכיהו</span>.</p><p>In the Torah scroll there are dots above the word. Rashi: some say Esav did not kiss him with his whole heart; and Rabbi Shimon ben Yochai says that at that moment his pity was stirred and he kissed him with his whole heart.</p><p class="expl"><b>Explanation.</b> Esav ran with a bad intention — and it ended with both in tears. Even an enemy can be met in a way that makes him a brother.</p>',
+        b: '<p><span class="he">וישקהו</span> = 6 + 10 + 300 + 100 + 5 + 6 = 427<br>“and he kissed him”</p><p><span class="he">לנושכיהו</span> = 427<br>“to bite him”</p><p>In the Torah scroll there are dots above the word. Rashi: some say Esav did not kiss him with his whole heart; and Rabbi Shimon ben Yochai says that at that moment his pity was stirred and he kissed him with his whole heart.</p><p class="expl"><b>Explanation.</b> Esav ran with a bad intention — and it ended with both in tears. Even an enemy can be met in a way that makes him a brother.</p>',
       },
       {
         h: '“What is yours”',
-        b: '<p><span class="he">אחי יהי לך אשר לך</span> = 19 + 25 + 50 + 501 + 50 = 645 = <span class="he">זה הברכות</span>.</p><p>At night Esav’s angel acknowledged the blessings, and by day — Esav himself, in his own words.</p><p class="expl"><b>Explanation.</b> The quarrel that began in Yitzchak’s house ended in peace.</p>',
+        b: '<p><span class="he">אחי יהי לך אשר לך</span> = 19 + 25 + 50 + 501 + 50 = 645<br>“my brother, let what is yours be yours”</p><p><span class="he">זה הברכות</span> = 645<br>“these are the blessings”</p><p>At night Esav’s angel acknowledged the blessings, and by day — Esav himself, in his own words.</p><p class="expl"><b>Explanation.</b> The quarrel that began in Yitzchak’s house ended in peace.</p>',
       },
       {
         h: 'Eight kings of Edom',

@@ -375,7 +375,7 @@ const en: LessonText = {
       },
       {
         h: 'Tzafnat Paneach',
-        b: '<p>The acronym <span class="he">צפנת פענח</span>: “a tzaddik who cast off the desire of the soul — Potiphar tormented his soul for nothing.” And also: “seer, redeemer, prophet, support, interpreter, humble, prophet, visionary.”</p><p class="expl"><b>Explanation.</b> One name holds both Yosef’s test and his reward.</p>',
+        b: '<p><span class="he">צפנת פענח</span> — an acronym: each letter of the name begins a word.</p><p><b>First reading</b></p><p>“A tzaddik who cast off the desire of the soul — Potiphar tormented his soul for nothing.”</p><p><b>Second reading</b></p><p>“Seer, redeemer, prophet, support, interpreter, humble, prophet, visionary.”</p><p class="expl"><b>Explanation.</b> One name holds both Yosef’s test and his reward.</p>',
       },
       {
         h: 'Together in hard times',
@@ -383,19 +383,19 @@ const en: LessonText = {
       },
       {
         h: 'Here the dream came true',
-        b: '<p><span class="he">וישתחוו לו</span> = 736 + 36 = 772 = <span class="he">בכאן נתקיים החלום</span>.</p><p>The brothers’ sheaves bowed down to Yosef’s sheaf (Genesis 37:7) — and now, twenty-two years later, it came true.</p><p class="expl"><b>Explanation.</b> What is promised comes true — in its time.</p>',
+        b: '<p><span class="he">וישתחוו לו</span> = 736 + 36 = 772<br>“and they bowed down to him”</p><p><span class="he">בכאן נתקיים החלום</span> = 772<br>“here the dream came true”</p><p>The brothers’ sheaves bowed down to Yosef’s sheaf (Genesis 37:7) — and now, twenty-two years later, it came true.</p><p class="expl"><b>Explanation.</b> What is promised comes true — in its time.</p>',
       },
       {
         h: 'He recognized — and became a stranger',
-        b: '<p><span class="he">ויתנכר</span> = 686 = <span class="he">על ידי האיש גבריאל</span>.</p><p>The angel who found Yosef in the field (Genesis 37:15) reminded him that it was not yet time to reveal himself. That is why afterwards “he recognized” is in the singular.</p><p class="expl"><b>Explanation.</b> Yosef wanted to forgive at once, but the brothers had to grow by themselves.</p>',
+        b: '<p><b>Comment 1 · “he recognized them”</b></p><p>Yosef wanted to receive his brothers warmly. But the angel who once found him wandering in the field (Genesis 37:15) came and reminded him — and at once Yosef “made himself a stranger to them.” That is why afterwards “he recognized” is in the singular.</p><p class="expl"><b>Explanation.</b> Yosef wanted to forgive at once, but the brothers had to grow by themselves.</p><p><b>Comment 2 · gematria</b></p><p><span class="he">ויתנכר</span> = 686<br>“and he made himself a stranger”</p><p><span class="he">על ידי האיש גבריאל</span> = 686<br>“through the man — Gavriel”</p><p class="expl"><b>Explanation.</b> The “man” who found Yosef in the field was the angel Gavriel.</p>',
       },
       {
         h: 'Nachnu and Kalev',
-        b: '<p><span class="he">נחנו</span> without <span class="he">א</span> — “one of us is missing.” <span class="he">לא היו</span> = 31 + 21 = 52 = <span class="he">כלב</span>.</p><p>From Yosef will come Yehoshua, from Yehudah — Kalev: the two scouts who stayed faithful (Numbers 14:6).</p><p class="expl"><b>Explanation.</b> Even in an argument the brothers spoke of what unites them.</p>',
+        b: '<p><b>Comment 1 · the short “we”</b></p><p>The brothers did not say the full “anachnu,” but the short form:</p><p><span class="he">נחנו</span><br>“we” — without the first letter</p><p>It is a hint: “one of us is missing.”</p><p class="expl"><b>Explanation.</b> The missing brother is standing right in front of them.</p><p><b>Comment 2 · “you are spies”</b></p><p>Yosef said “you are spies,” meaning “and not I”: from him will come Yehoshua, who was not part of the spies’ plot. Yehudah, the chief speaker, answered “your servants were not spies”: from me, too, will come Kalev, who was not part of their plot either (Numbers 14:6).</p><p class="expl"><b>Explanation.</b> Even in an argument the brothers spoke of what unites them.</p><p><b>Comment 3 · gematria</b></p><p><span class="he">לא היו</span> = 31 + 21 = 52<br>“were not”</p><p><span class="he">כלב</span> = 52<br>“Kalev”</p><p class="expl"><b>Explanation.</b> Kalev’s name is hidden in the very words of Yehudah’s answer.</p>',
       },
       {
         h: 'Eleven',
-        b: '<p><span class="he">בבוא</span> = 2 + 2 + 6 + 1 = 11 — “until eleven brothers come.”</p><p>Ten came; Binyamin was missing.</p><p class="expl"><b>Explanation.</b> Yosef was not just testing his brothers — he was gathering the whole family.</p>',
+        b: '<p><span class="he">בבוא</span> = 2 + 2 + 6 + 1 = 11<br>“when … comes”</p><p>You will not leave here until eleven brothers come. Ten came; Binyamin was missing.</p><p class="expl"><b>Explanation.</b> Yosef was not just testing his brothers — he was gathering the whole family.</p>',
       },
       {
         h: 'Six kinds',

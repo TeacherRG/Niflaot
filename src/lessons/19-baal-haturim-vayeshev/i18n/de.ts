@@ -421,51 +421,51 @@ const de: LessonText = {
     items: [
       {
         h: '„Wo sein Vater gewohnt hatte“',
-        b: '<p><span class="he">מגורי אביו</span> = 259 + 19 = 278 = <span class="he">זה חברון</span>.</p><p>Jaakow wohnte, wo Jizchak gelebt hatte — in Chewron, wo Awraham und Sara lebten und begraben sind. Von Esaw heißt es „und er ging“, von Jaakow — „und er wohnte“.</p><p class="expl"><b>Erklärung.</b> Wer am Ort und am Weg seiner Eltern festhält, der „wohnt“ fest.</p>',
+        b: '<p><span class="he">מגורי אביו</span> = 259 + 19 = 278<br>„wo sein Vater gewohnt hatte“</p><p><span class="he">זה חברון</span> = 278<br>„das ist Chewron“</p><p>Jaakow wohnte, wo Jizchak gelebt hatte — in Chewron, wo Awraham und Sara lebten und begraben sind. Von Esaw heißt es „und er ging“, von Jaakow — „und er wohnte“.</p><p class="expl"><b>Erklärung.</b> Wer am Ort und am Weg seiner Eltern festhält, der „wohnt“ fest.</p>',
       },
       {
         h: 'Böses Gerede',
-        b: '<p><span class="he">דבתם</span> = 4 + 2 + 400 + 40 = 446 = <span class="he">מות</span>.</p><p>Böse Rede tötet drei: den, der sie sagt, den, der zuhört, und den, über den sie gesagt wird.</p><p class="expl"><b>Erklärung.</b> Josefs Geschichte beginnt mit schlechten Worten — und wir sehen, wie viel Leid sie der ganzen Familie brachten.</p>',
+        b: '<p><span class="he">דבתם</span> = 4 + 2 + 400 + 40 = 446<br>„ihr böses Gerede“</p><p><span class="he">מות</span> = 446<br>„Tod“</p><p>Böse Rede tötet drei: den, der sie sagt, den, der zuhört, und den, über den sie gesagt wird.</p><p class="expl"><b>Erklärung.</b> Josefs Geschichte beginnt mit schlechten Worten — und wir sehen, wie viel Leid sie der ganzen Familie brachten.</p>',
       },
       {
         h: 'Ein Junge',
-        b: '<p><span class="he">נער</span> = 50 + 70 + 200 = 320 = <span class="he">שוטה</span>.</p><p>Der Baal HaTurim erinnert an Mischle: „Und wer üble Nachrede verbreitet, ist ein Tor“ (Mischle 10,18). Josef war jung und erzählte dem Vater Schlechtes über die Brüder.</p><p class="expl"><b>Erklärung.</b> Weisheit heißt nicht, Schlechtes über andere zu wissen, sondern es nicht zu wiederholen.</p>',
+        b: '<p><span class="he">נער</span> = 50 + 70 + 200 = 320<br>„ein Junge“</p><p><span class="he">שוטה</span> = 320<br>„ein Dummkopf“</p><p>Der Baal HaTurim erinnert an Mischle: „Und wer üble Nachrede verbreitet, ist ein Tor“ (Mischle 10,18). Josef war jung und erzählte dem Vater Schlechtes über die Brüder.</p><p class="expl"><b>Erklärung.</b> Weisheit heißt nicht, Schlechtes über andere zu wissen, sondern es nicht zu wiederholen.</p>',
       },
       {
         h: 'Ein Zögling der Tora',
-        b: '<p>Die Endbuchstaben von <span class="he">בן זקנים הוא לו</span>: ן, ם, א, ו — <span class="he">אמון</span>, „Zögling“.</p><p>So nennt sich die Tora: „Ich war bei Ihm als Zögling“ (Mischle 8,30). Jaakow gab Josef die Geheimnisse der Tora weiter.</p><p class="expl"><b>Erklärung.</b> Der „Sohn des Alters“ ist der, dem der alte Vater alles weitergab, was er im Leben gelernt hatte.</p>',
+        b: '<p>Die Endbuchstaben der Wörter <span class="he">בן זקנים הוא לו</span> („ein Sohn des Alters war er ihm“) ergeben das Wort <span class="he">אמון</span> — „Zögling“.</p><p>So nennt sich die Tora: „Ich war bei Ihm als Zögling“ (Mischle 8,30). Jaakow gab Josef die Geheimnisse der Tora weiter.</p><p class="expl"><b>Erklärung.</b> Der „Sohn des Alters“ ist der, dem der alte Vater alles weitergab, was er im Leben gelernt hatte.</p>',
       },
       {
         h: 'Geheimnis und Mischna',
-        b: '<p><span class="he">זקנים</span> = 7 + 100 + 50 + 10 + 40 = 207 = <span class="he">רז</span> = <span class="he">זר</span>.</p><p>„Ras“ ist ein Geheimnis der Tora; „ser“ ist eine Krone: „Die Krone der Alten sind die Kindeskinder“ (Mischle 17,6). Und die fünf Buchstaben von <span class="he">זקנים</span> sind fünf Ordnungen der Mischna: Seraim, Kodaschim, Naschim, Jeschuot (Nesikin), Moed.</p><p class="expl"><b>Erklärung.</b> Jaakow lehrte Josef die offene Tora und ihre Geheimnisse.</p>',
+        b: '<p><b>Kommentar 1 · Gematria</b></p><p><span class="he">זקנים</span> = 7 + 100 + 50 + 10 + 40 = 207<br>„des Alters“</p><p><span class="he">רז</span> = 207<br>„Geheimnis“</p><p><span class="he">זר</span> = 207<br>„Krone“</p><p>„Ras“ ist ein Geheimnis: Der Vater gab Josef die Geheimnisse der Tora weiter. „Ser“ ist eine Krone: „Die Krone der Alten sind die Kindeskinder“ (Mischle 17,6).</p><p class="expl"><b>Erklärung.</b> Der „Sohn des Alters“ bekam vom Vater die Geheimnisse der Tora.</p><p><b>Kommentar 2 · Notarikon</b></p><p>Die fünf Buchstaben des Wortes „sekunim“ sind die Anfangsbuchstaben der fünf Ordnungen der Mischna: Seraim, Kodaschim, Naschim, Jeschuot (Nesikin), Moed.</p><p class="expl"><b>Erklärung.</b> Mit den Geheimnissen lehrte der Vater Josef auch die offene Tora.</p>',
       },
       {
         h: 'Das bunte Hemd',
-        b: '<p><span class="he">פסים</span> = 80 + 60 + 10 + 40 = 190 = <span class="he">קץ</span> = <span class="he">פס יד לו</span>.</p><p>Das Notarikon <span class="he">פסים</span>: Potifar, Händler, Jischmeelim, Midjanim. Ohne <span class="he">פ</span> (80) — <span class="he">סים</span> = 110: So viele Jahre lebte Josef, und er herrschte 80 Jahre.</p><p class="expl"><b>Erklärung.</b> Ein einziges Hemd — und Josefs ganze künftige Geschichte steckt darin. Nichts ist Zufall.</p>',
+        b: '<p><b>Kommentar 1 · Notarikon</b></p><p>Die vier Buchstaben des Wortes „passim“ sind die Anfangsbuchstaben der Wörter: Potifar, Händler, Jischmeelim, Midjanim.</p><p class="expl"><b>Erklärung.</b> Ein Hemd nennt alle, durch deren Hände Josef gehen wird.</p><p><b>Kommentar 2 · Gematria</b></p><p><span class="he">פסים</span> = 80 + 60 + 10 + 40 = 190<br>„bunt“</p><p><span class="he">קץ</span> = 190<br>„das Ende, die Frist“</p><p><span class="he">פס יד לו</span> = 190<br>„ein Ärmel bis zu seiner Hand“</p><p>Wegen Josef zogen die Kinder Israels nach Ägypten hinab und wurden Sklaven — und G-tt wird von der Zeit der Knechtschaft 190 Jahre abziehen — die Zahl von „Kez“.</p><p><span class="he">סים</span> = 110<br>„passim“ ohne den ersten Buchstaben Pe (80)</p><p>110 Jahre lebte Josef, und er herrschte 80 Jahre.</p><p class="expl"><b>Erklärung.</b> Ein einziges Hemd — und Josefs ganze künftige Geschichte steckt darin. Nichts ist Zufall.</p>',
       },
       {
         h: 'Friedlich — ohne Buchstaben',
-        b: '<p>Der Baal HaTurim schreibt <span class="he">אותו</span> voll, mit <span class="he">ו</span> (in der Tora steht <span class="he">אתו</span>): <span class="he">אותו אהב אביהם מכל אחיו</span> = 413 + 8 + 58 + 90 + 25 = 594 = <span class="he">שגלה סוד לו בלבד ולא להם</span>.</p><p>„Friedlich“ ist ohne den Buchstaben ו geschrieben: <span class="he">לשלם</span> = 30 + 300 + 30 + 40 = 400 = <span class="he">ת</span> — 400 Jahre Knechtschaft.</p><p class="expl"><b>Erklärung.</b> Aus dem Streit der Brüder wuchs ein langes Exil. Ein friedliches Wort heute schützt vor großem Leid morgen.</p>',
+        b: '<p><b>Kommentar 1 · Gematria</b></p><p>Der Baal HaTurim schreibt das Wort „ihn“ voll, mit dem Buchstaben Waw (in der Tora steht es ohne).</p><p><span class="he">אותו אהב אביהם מכל אחיו</span> = 413 + 8 + 58 + 90 + 25 = 594<br>„dass ihr Vater ihn mehr liebte als alle seine Brüder“</p><p><span class="he">שגלה סוד לו בלבד ולא להם</span> = 594<br>„dass er ihm allein ein Geheimnis offenbarte und nicht ihnen“</p><p class="expl"><b>Erklärung.</b> Die besondere Liebe des Vaters: Er vertraute nur Josef ein Geheimnis an.</p><p><b>Kommentar 2 · „friedlich“ ohne Buchstaben</b></p><p><span class="he">לשלם</span> = 30 + 300 + 30 + 40 = 400<br>„friedlich“ — ohne den Buchstaben Waw geschrieben</p><p>400 ist der Buchstabe Taw: 400 Jahre Knechtschaft.</p><p class="expl"><b>Erklärung.</b> Aus dem Streit der Brüder wuchs ein langes Exil. Ein friedliches Wort heute schützt vor großem Leid morgen.</p>',
       },
       {
         h: 'Aus dem Tal von Chewron',
-        b: '<p><span class="he">עמק</span> = 70 + 40 + 100 = 210 = <span class="he">רדו</span>.</p><p>Die Kinder Israels waren 210 Jahre in Ägypten. Jaakow verabschiedete Josef mit Worten der Tora — und zweiundzwanzig Jahre später schickte Josef Wagen für seinen Vater (Bereschit 45,27).</p><p class="expl"><b>Erklärung.</b> Verabschiede dich von einem Freund mit einem guten Wort — so erinnert er sich an dich.</p>',
+        b: '<p><span class="he">עמק</span> = 70 + 40 + 100 = 210<br>„Tal“</p><p><span class="he">רדו</span> = 210<br>„zieht hinab“</p><p>Die Kinder Israels waren 210 Jahre in Ägypten. Jaakow verabschiedete Josef mit Worten der Tora — und zweiundzwanzig Jahre später schickte Josef Wagen für seinen Vater (Bereschit 45,27).</p><p class="expl"><b>Erklärung.</b> Verabschiede dich von einem Freund mit einem guten Wort — so erinnert er sich an dich.</p>',
       },
       {
         h: 'Die Nachkommen Awrahams',
-        b: '<p>Die Endbuchstaben von <span class="he">בפתח עינים אשר</span>: ח, ם, ר — <span class="he">רמח</span> = 200 + 40 + 8 = 248 = <span class="he">אברהם</span>.</p><p>Tamar betete: „Möge es Sein Wille sein, dass ich Nachkommen von Awraham bekomme.“</p><p class="expl"><b>Erklärung.</b> Tamar dachte nicht an sich, sondern an die Zukunft der Familie — und von ihr kam das Königtum des Hauses David.</p>',
+        b: '<p>Die Endbuchstaben der Wörter <span class="he">בפתח עינים אשר</span> („am Eingang von Ejnajim, das…“) ergeben das Wort <span class="he">רמח</span>.</p><p><span class="he">רמח</span> = 200 + 40 + 8 = 248</p><p><span class="he">אברהם</span> = 248<br>„Awraham“</p><p>Tamar betete: „Möge es Sein Wille sein, dass ich Nachkommen von Awraham bekomme.“</p><p class="expl"><b>Erklärung.</b> Tamar dachte nicht an sich, sondern an die Zukunft der Familie — und von ihr kam das Königtum des Hauses David.</p>',
       },
       {
         h: '„Erkenne doch“',
-        b: '<p>Die Endbuchstaben von <span class="he">הכר נא למי החתמת</span>: ר, א, י, ת — <span class="he">תירא</span>, „fürchte“.</p><p>Tamar sagte zu Jehuda: „Fürchte G-tt — und gib es zu.“ Und Jehuda sagte: „Sie ist gerechter als ich“ (Bereschit 38,26).</p><p class="expl"><b>Erklärung.</b> Einen Fehler vor allen zuzugeben ist schwer — und genau das ist Stärke.</p>',
+        b: '<p>Die Endbuchstaben der Wörter <span class="he">הכר נא למי החתמת</span> („erkenne doch, wessen Siegel das ist“) ergeben das Wort <span class="he">תירא</span> — „fürchte“.</p><p>Tamar sagte zu Jehuda: „Fürchte G-tt — und gib es zu.“ Und Jehuda sagte: „Sie ist gerechter als ich“ (Bereschit 38,26).</p><p class="expl"><b>Erklärung.</b> Einen Fehler vor allen zuzugeben ist schwer — und genau das ist Stärke.</p>',
       },
       {
         h: 'Perez ist David',
-        b: '<p><span class="he">פרץ</span> im Atbasch ist <span class="he">וגה</span> = 6 + 3 + 5 = 14 = <span class="he">דוד</span>.</p><p>„Wie bist du durchgebrochen“ — ein Hinweis, dass ein König einen Zaun durchbricht, um sich einen Weg zu machen. Von Perez wird König David abstammen (Rut 4,18–22).</p><p class="expl"><b>Erklärung.</b> Eine Geschichte, die mit Scham begann, führte zu König David.</p>',
+        b: '<p>Im Atbasch wird der Name „Perez“ zum Wort <span class="he">וגה</span>.</p><p><span class="he">וגה</span> = 6 + 3 + 5 = 14</p><p><span class="he">דוד</span> = 14<br>„David“</p><p>„Wie bist du durchgebrochen“ — ein Hinweis, dass ein König einen Zaun durchbricht, um sich einen Weg zu machen. Von Perez wird König David abstammen (Rut 4,18–22).</p><p class="expl"><b>Erklärung.</b> Eine Geschichte, die mit Scham begann, führte zu König David.</p>',
       },
       {
         h: 'Siebzig Sprachen',
-        b: '<p>Die Endbuchstaben von <span class="he">וכל יש לו נתן בידו</span>: ל, ש, ו, ן, ו — <span class="he">לשונו</span>, „seine Sprache“.</p><p>Der Engel Gawriel lehrte Josef siebzig Sprachen — darum gelang ihm alles im Haus von Potifar.</p><p class="expl"><b>Erklärung.</b> Auch als Sklave in einem fremden Land gab Josef nicht auf — und Wissen öffnete ihm Türen.</p>',
+        b: '<p>Die Endbuchstaben der Wörter <span class="he">וכל יש לו נתן בידו</span> („und alles, was er hatte, gab er in seine Hand“) ergeben das Wort <span class="he">לשונו</span> — „seine Sprache“.</p><p>Der Engel Gawriel lehrte Josef siebzig Sprachen — darum gelang ihm alles im Haus von Potifar.</p><p class="expl"><b>Erklärung.</b> Auch als Sklave in einem fremden Land gab Josef nicht auf — und Wissen öffnete ihm Türen.</p>',
       },
     ],
   },

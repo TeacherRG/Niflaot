@@ -415,31 +415,31 @@ const de: LessonText = {
       },
       {
         h: 'Ochse und Esel',
-        b: '<p><span class="he">לי שור</span> = 40 + 506 = 546 = <span class="he">שנולד יוסף</span>. <span class="he">שור</span> = 300 + 6 + 200 = 506 = <span class="he">קרן יוסף</span>.</p><p>Der Ochse ist Josef: Mosche sagte über ihn „sein erstgeborener Ochse“ (Dewarim 33,17). Der Esel ist Jissachar: „ein knochiger Esel“ (Bereschit 49,14), der Stamm, der Tora lernt.</p><p class="expl"><b>Erklärung.</b> Jaakow kommt nicht mit leeren Händen zu Esaw: Mit ihm sind Josef und die Stimme der Tora in den Lehrhäusern.</p>',
+        b: '<p><b>Kommentar 1 · Ochse und Esel</b></p><p>Jaakow nennt nur den Ochsen und den Esel. Der Ochse ist Josef: Mosche sagte über ihn „sein erstgeborener Ochse“ (Dewarim 33,17), und Josef ist Esaws Gegner. Der Esel ist Jissachar: „ein knochiger Esel“ (Bereschit 49,14), der Stamm, der Tora lernt — „die Stimme ist Jaakows Stimme“ in den Lehrhäusern.</p><p class="expl"><b>Erklärung.</b> Jaakow kommt nicht mit leeren Händen zu Esaw: Mit ihm sind Josef und die Stimme der Tora.</p><p><b>Kommentar 2 · Gematria</b></p><p><span class="he">לי שור</span> = 40 + 506 = 546<br>„ich habe einen Ochsen“</p><p><span class="he">שנולד יוסף</span> = 546<br>„Josef wurde geboren“</p><p><span class="he">שור</span> = 300 + 6 + 200 = 506<br>„Ochse“</p><p><span class="he">קרן יוסף</span> = 506<br>„das Horn von Josef“</p><p class="expl"><b>Erklärung.</b> „Ich habe einen Ochsen“ heißt: Mir wurde Josef geboren.</p>',
       },
       {
         h: 'Nur mit einem Stab',
-        b: '<p><span class="he">במקלי</span> = 2 + 40 + 100 + 30 + 10 = 182 = <span class="he">יעקב</span>.</p><p>Jaakow ging allein von zu Hause weg, nur mit einem Stab — und kehrt mit einer Familie und zwei Lagern zurück. So beginnt er sein Gebet: „Ich bin zu klein für all die Güte.“</p><p class="expl"><b>Erklärung.</b> Wer sich erinnert, wie er angefangen hat, kann danken — und bitten.</p>',
+        b: '<p><span class="he">במקלי</span> = 2 + 40 + 100 + 30 + 10 = 182<br>„mit meinem Stab“</p><p><span class="he">יעקב</span> = 182<br>Jaakow</p><p>Jaakow ging allein von zu Hause weg, nur mit einem Stab — und kehrt mit einer Familie und zwei Lagern zurück. So beginnt er sein Gebet: „Ich bin zu klein für all die Güte.“</p><p class="expl"><b>Erklärung.</b> Wer sich erinnert, wie er angefangen hat, kann danken — und bitten.</p>',
       },
       {
         h: 'Haman in Jaakows Gebet',
-        b: '<p>Die Anfangsbuchstaben von <span class="he">הצילני נא מיד</span>: ה, נ, מ — <span class="he">המן</span>, Haman.</p><p>Jaakow fürchtet um „Mutter samt Kindern“, und Hamans Befehl war, „Kinder und Frauen“ zu vernichten (Esther 3,13). Haman war ein Nachkomme von Amalek, dem Enkel Esaws.</p><p class="expl"><b>Erklärung.</b> Jaakow bat für sich — und sein Gebet half seinen Kindern viele Jahrhunderte später.</p>',
+        b: '<p>Die Anfangsbuchstaben der Wörter <span class="he">הצילני נא מיד</span> ergeben den Namen <span class="he">המן</span> — Haman.</p><p>Jaakow fürchtet um „Mutter samt Kindern“, und Hamans Befehl war, „Kinder und Frauen“ zu vernichten (Esther 3,13). Haman war ein Nachkomme von Amalek, dem Enkel Esaws.</p><p class="expl"><b>Erklärung.</b> Jaakow bat für sich — und sein Gebet half seinen Kindern viele Jahrhunderte später.</p>',
       },
       {
         h: 'Steine als Geschenk',
-        b: '<p><span class="he">מנחה</span> = 40 + 50 + 8 + 5 = 103 = <span class="he">אבנים</span>.</p><p>„Von dem, was in seine Hand kam“ — was in eine Hand passt: Edelsteine. Jaakow schickte sie zusammen mit den Herden.</p><p class="expl"><b>Erklärung.</b> Jaakow betete, als hinge alles vom Allmächtigen ab — und bereitete ein Geschenk vor, als hinge alles von ihm ab.</p>',
+        b: '<p><span class="he">מנחה</span> = 40 + 50 + 8 + 5 = 103<br>„Geschenk“</p><p><span class="he">אבנים</span> = 103<br>„Steine“</p><p>„Von dem, was in seine Hand kam“ — was in eine Hand passt: Edelsteine. Jaakow schickte sie zusammen mit den Herden.</p><p class="expl"><b>Erklärung.</b> Jaakow betete, als hinge alles vom Allmächtigen ab — und bereitete ein Geschenk vor, als hinge alles von ihm ab.</p>',
       },
       {
         h: 'Ein Mann — und Stroh',
-        b: '<p><span class="he">איש עמו</span> = 311 + 116 = 427 = <span class="he">עשו אדום</span>. Die Endbuchstaben von <span class="he">ויאבק איש עמו</span>: ק, ש, ו — <span class="he">קשו</span>, „sein Stroh“.</p><p>Der Prophet Owadja: „Und das Haus Jaakow wird Feuer sein… und das Haus Esaw zu Stroh“ (Owadja 1,18).</p><p class="expl"><b>Erklärung.</b> Der Kampf dauerte die ganze Nacht — aber schon in den Worten darüber ist sein Ende versteckt. Auch eine lange Nacht endet mit dem Morgen.</p>',
+        b: '<p><b>Kommentar 1 · Gematria</b></p><p><span class="he">איש עמו</span> = 311 + 116 = 427<br>„ein Mann mit ihm“</p><p><span class="he">עשו אדום</span> = 427<br>„Esaw — Edom“</p><p class="expl"><b>Erklärung.</b> Der „Mann“ ist Esaws Engel — der Engel von Edom.</p><p><b>Kommentar 2 · Endbuchstaben</b></p><p>Die Endbuchstaben der Wörter <span class="he">ויאבק איש עמו</span> ergeben das Wort <span class="he">קשו</span> — „sein Stroh“.</p><p>Der Prophet Owadja: „Und das Haus Jaakow wird Feuer sein… und das Haus Esaw zu Stroh“ (Owadja 1,18).</p><p class="expl"><b>Erklärung.</b> Der Kampf dauerte die ganze Nacht — aber schon in den Worten darüber ist sein Ende versteckt. Auch eine lange Nacht endet mit dem Morgen.</p>',
       },
       {
         h: 'Warum er die Hüfte berührte',
-        b: '<p><span class="he">בכף ירכו</span> = 102 + 236 = 338 = <span class="he">לפוסלו מכהונה</span>.</p><p>Jaakow kaufte von Esaw das Erstgeburtsrecht, und der Dienst gehörte den Erstgeborenen. Ein Kohen mit einer Verletzung dient nicht — darum schlug Esaws Engel Jaakow an die Hüfte.</p><p class="expl"><b>Erklärung.</b> Jaakow hinkte — und ging weiter. Die Wunde hob nicht auf, was ihm mit Recht gehörte.</p>',
+        b: '<p><span class="he">בכף ירכו</span> = 102 + 236 = 338<br>„an sein Hüftgelenk“</p><p><span class="he">לפוסלו מכהונה</span> = 338<br>„ihn für den Dienst der Kohanim untauglich machen“</p><p>Jaakow kaufte von Esaw das Erstgeburtsrecht, und der Dienst gehörte den Erstgeborenen. Ein Kohen mit einer Verletzung dient nicht — darum schlug Esaws Engel Jaakow an die Hüfte.</p><p class="expl"><b>Erklärung.</b> Jaakow hinkte — und ging weiter. Die Wunde hob nicht auf, was ihm mit Recht gehörte.</p>',
       },
       {
         h: '„Bis du mich segnest“',
-        b: '<p><span class="he">ברכתני</span> = 2 + 200 + 20 + 400 + 50 + 10 = 682 = <span class="he">הודה לברכתי</span>.</p><p>Jaakow ließ den Engel nicht los, bis er zugab: Jizchaks Segnungen gehören Jaakow.</p><p class="expl"><b>Erklärung.</b> Jaakow ging einem schweren Gespräch nicht aus dem Weg, bis die Sache klar war.</p>',
+        b: '<p><span class="he">ברכתני</span> = 2 + 200 + 20 + 400 + 50 + 10 = 682<br>„(bis) du mich segnest“</p><p><span class="he">הודה לברכתי</span> = 682<br>„er erkannte meinen Segen an“</p><p>Jaakow ließ den Engel nicht los, bis er zugab: Jizchaks Segnungen gehören Jaakow.</p><p class="expl"><b>Erklärung.</b> Jaakow ging einem schweren Gespräch nicht aus dem Weg, bis die Sache klar war.</p>',
       },
       {
         h: 'Sieben Verneigungen',
@@ -447,11 +447,11 @@ const de: LessonText = {
       },
       {
         h: 'Punkte über dem Kuss',
-        b: '<p><span class="he">וישקהו</span> = 6 + 10 + 300 + 100 + 5 + 6 = 427 = <span class="he">לנושכיהו</span>.</p><p>In der Torarolle stehen Punkte über dem Wort. Raschi: Manche sagen, Esaw küsste ihn nicht mit ganzem Herzen. Und Rabbi Schimon ben Jochai sagt: In dieser Stunde regte sich sein Mitleid, und er küsste ihn mit ganzem Herzen.</p><p class="expl"><b>Erklärung.</b> Esaw lief mit böser Absicht los — und es endete damit, dass beide weinten. Auch einem Feind kann man so begegnen, dass er zum Bruder wird.</p>',
+        b: '<p><span class="he">וישקהו</span> = 6 + 10 + 300 + 100 + 5 + 6 = 427<br>„und er küsste ihn“</p><p><span class="he">לנושכיהו</span> = 427<br>„ihn beißen“</p><p>In der Torarolle stehen Punkte über dem Wort. Raschi: Manche sagen, Esaw küsste ihn nicht mit ganzem Herzen. Und Rabbi Schimon ben Jochai sagt: In dieser Stunde regte sich sein Mitleid, und er küsste ihn mit ganzem Herzen.</p><p class="expl"><b>Erklärung.</b> Esaw lief mit böser Absicht los — und es endete damit, dass beide weinten. Auch einem Feind kann man so begegnen, dass er zum Bruder wird.</p>',
       },
       {
         h: '„Was dein ist“',
-        b: '<p><span class="he">אחי יהי לך אשר לך</span> = 19 + 25 + 50 + 501 + 50 = 645 = <span class="he">זה הברכות</span>.</p><p>In der Nacht erkannte Esaws Engel die Segnungen an, und am Tag — Esaw selbst, mit seinen eigenen Worten.</p><p class="expl"><b>Erklärung.</b> Der Streit, der im Haus von Jizchak begann, endete in Frieden.</p>',
+        b: '<p><span class="he">אחי יהי לך אשר לך</span> = 19 + 25 + 50 + 501 + 50 = 645<br>„mein Bruder, was dein ist, bleibe dein“</p><p><span class="he">זה הברכות</span> = 645<br>„das sind die Segnungen“</p><p>In der Nacht erkannte Esaws Engel die Segnungen an, und am Tag — Esaw selbst, mit seinen eigenen Worten.</p><p class="expl"><b>Erklärung.</b> Der Streit, der im Haus von Jizchak begann, endete in Frieden.</p>',
       },
       {
         h: 'Acht Könige von Edom',

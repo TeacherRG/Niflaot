@@ -375,7 +375,7 @@ const de: LessonText = {
       },
       {
         h: 'Zafnat Paneach',
-        b: '<p>Das Notarikon <span class="he">צפנת פענח</span>: „ein Zaddik, der die Begierde der Seele abwarf — Potifar quälte seine Seele umsonst“. Und auch: „Seher, Erlöser, Prophet, Stütze, Deuter, bescheiden, Prophet, Schauender“.</p><p class="expl"><b>Erklärung.</b> In einem Namen stecken Josefs Prüfung und sein Lohn.</p>',
+        b: '<p><span class="he">צפנת פענח</span> — ein Notarikon: Jeder Buchstabe des Namens ist der Anfang eines Wortes.</p><p><b>Erste Lesart</b></p><p>„Ein Zaddik, der die Begierde der Seele abwarf — Potifar quälte seine Seele umsonst“.</p><p><b>Zweite Lesart</b></p><p>„Seher, Erlöser, Prophet, Stütze, Deuter, bescheiden, Prophet, Schauender“.</p><p class="expl"><b>Erklärung.</b> In einem Namen stecken Josefs Prüfung und sein Lohn.</p>',
       },
       {
         h: 'Zusammen in der Not',
@@ -383,19 +383,19 @@ const de: LessonText = {
       },
       {
         h: 'Hier erfüllte sich der Traum',
-        b: '<p><span class="he">וישתחוו לו</span> = 736 + 36 = 772 = <span class="he">בכאן נתקיים החלום</span>.</p><p>Die Garben der Brüder verneigten sich vor Josefs Garbe (Bereschit 37,7) — und jetzt, zweiundzwanzig Jahre später, ist es wahr geworden.</p><p class="expl"><b>Erklärung.</b> Was versprochen ist, erfüllt sich — zu seiner Zeit.</p>',
+        b: '<p><span class="he">וישתחוו לו</span> = 736 + 36 = 772<br>„und sie verneigten sich vor ihm“</p><p><span class="he">בכאן נתקיים החלום</span> = 772<br>„hier erfüllte sich der Traum“</p><p>Die Garben der Brüder verneigten sich vor Josefs Garbe (Bereschit 37,7) — und jetzt, zweiundzwanzig Jahre später, ist es wahr geworden.</p><p class="expl"><b>Erklärung.</b> Was versprochen ist, erfüllt sich — zu seiner Zeit.</p>',
       },
       {
         h: 'Er erkannte sie — und wurde fremd',
-        b: '<p><span class="he">ויתנכר</span> = 686 = <span class="he">על ידי האיש גבריאל</span>.</p><p>Der Engel, der Josef auf dem Feld fand (Bereschit 37,15), erinnerte ihn, dass es noch nicht Zeit war, sich zu zeigen. Darum steht danach „und er erkannte“ in der Einzahl.</p><p class="expl"><b>Erklärung.</b> Josef wollte sofort verzeihen, aber die Brüder mussten selbst wachsen.</p>',
+        b: '<p><b>Kommentar 1 · „und er erkannte sie“</b></p><p>Josef wollte seine Brüder freundlich empfangen. Aber der Engel, der ihn einmal fand, als er sich auf dem Feld verirrt hatte (Bereschit 37,15), kam und erinnerte ihn — und sofort „stellte er sich fremd gegen sie“. Darum steht danach „und er erkannte“ in der Einzahl.</p><p class="expl"><b>Erklärung.</b> Josef wollte sofort verzeihen, aber die Brüder mussten selbst wachsen.</p><p><b>Kommentar 2 · Gematria</b></p><p><span class="he">ויתנכר</span> = 686<br>„und er stellte sich fremd“</p><p><span class="he">על ידי האיש גבריאל</span> = 686<br>„durch den Mann — Gawriel“</p><p class="expl"><b>Erklärung.</b> Der „Mann“, der Josef auf dem Feld fand, war der Engel Gawriel.</p>',
       },
       {
         h: 'Nachnu und Kalew',
-        b: '<p><span class="he">נחנו</span> ohne <span class="he">א</span> — „einer von uns fehlt“. <span class="he">לא היו</span> = 31 + 21 = 52 = <span class="he">כלב</span>.</p><p>Von Josef wird Jehoschua abstammen, von Jehuda Kalew: die zwei Kundschafter, die treu blieben (Bamidbar 14,6).</p><p class="expl"><b>Erklärung.</b> Selbst im Streit sprachen die Brüder von dem, was sie verbindet.</p>',
+        b: '<p><b>Kommentar 1 · das kurze „wir“</b></p><p>Die Brüder sagten nicht das volle „anachnu“, sondern die kurze Form:</p><p><span class="he">נחנו</span><br>„wir“ — ohne den ersten Buchstaben</p><p>Das ist ein Hinweis: „Einer von uns fehlt.“</p><p class="expl"><b>Erklärung.</b> Der fehlende Bruder steht direkt vor ihnen.</p><p><b>Kommentar 2 · „ihr seid Kundschafter“</b></p><p>Josef sagte „ihr seid Kundschafter“, das heißt „und nicht ich“: Von ihm wird Jehoschua abstammen, der nicht beim Plan der Kundschafter mitmachte. Jehuda, der Hauptsprecher, antwortete „deine Knechte waren keine Kundschafter“: Auch von mir wird Kalew abstammen, der bei ihrem Plan nicht mitmachte (Bamidbar 14,6).</p><p class="expl"><b>Erklärung.</b> Selbst im Streit sprachen die Brüder von dem, was sie verbindet.</p><p><b>Kommentar 3 · Gematria</b></p><p><span class="he">לא היו</span> = 31 + 21 = 52<br>„waren nicht“</p><p><span class="he">כלב</span> = 52<br>„Kalew“</p><p class="expl"><b>Erklärung.</b> In den Worten von Jehudas Antwort steckt der Name Kalew.</p>',
       },
       {
         h: 'Elf',
-        b: '<p><span class="he">בבוא</span> = 2 + 2 + 6 + 1 = 11 — „bis elf Brüder kommen“.</p><p>Zehn kamen; Binjamin fehlte.</p><p class="expl"><b>Erklärung.</b> Josef prüfte seine Brüder nicht nur — er brachte die ganze Familie zusammen.</p>',
+        b: '<p><span class="he">בבוא</span> = 2 + 2 + 6 + 1 = 11<br>„wenn … kommt“</p><p>Ihr kommt hier nicht heraus, bis elf Brüder kommen. Zehn kamen; Binjamin fehlte.</p><p class="expl"><b>Erklärung.</b> Josef prüfte seine Brüder nicht nur — er brachte die ganze Familie zusammen.</p>',
       },
       {
         h: 'Sechs Arten',

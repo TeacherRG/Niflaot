@@ -424,7 +424,7 @@ const en: LessonText = {
       },
       {
         h: 'Three wells — three exiles',
-        b: '<p>Yitzchak dug three wells: Esek (“quarrel”), Sitnah (“hostility”) and Rechovot (“wide spaces”).</p><p>The Baal HaTurim: Esek is Babylon, which “oppressed” Yehudah; Sitnah is Haman, who wrote an “accusation” against Yerushalayim (the word שטנה appears once more, in the Book of Ezra, 4:6); Rechovot is Greece: the Greeks forbade immersing in a mikveh, but a miracle happened — everyone found water. “And we will be fruitful in the land.”</p><p class="expl"><b>Explanation.</b> After quarrel and hostility come wide spaces. Exiles end — and Yitzchak’s well remains.</p>',
+        b: '<p>Yitzchak dug three wells: Esek (“quarrel”), Sitnah (“hostility”) and Rechovot (“wide spaces”). The Baal HaTurim sees in them three exiles.</p><p><b>Comment 1 · Esek</b></p><p>Esek is Babylon, which “oppressed” the house of Yehudah: “and in the hand of their oppressors there is power” (Kohelet 4:1).</p><p class="expl"><b>Explanation.</b> The first quarrel at the well hints at the first exile, in Babylon.</p><p><b>Comment 2 · Sitnah</b></p><p>Sitnah is Haman, who wrote an “accusation” against Yerushalayim. That is why the word “sitnah” appears twice in Tanach: here and in the Book of Ezra (4:6).</p><p class="expl"><b>Explanation.</b> The hostility at the second well hints at Haman’s accusation.</p><p><b>Comment 3 · Rechovot</b></p><p>Rechovot is Greece: the Greeks forbade immersing in a mikveh, to keep the people from growing. But a miracle happened — everyone found a mikveh. That is what it says: “and we will be fruitful in the land.”</p><p class="expl"><b>Explanation.</b> After quarrel and hostility come wide spaces: exiles end, and Yitzchak’s well remains.</p>',
       },
       {
         h: 'Hunting with stolen goods',
@@ -436,7 +436,7 @@ const en: LessonText = {
       },
       {
         h: 'The scent of Pesach',
-        b: '<p><span class="he">וירח</span> = 6 + 10 + 200 + 8 = 224 = <span class="he">יום פסח היה</span>. <span class="he">ריח</span> = 200 + 10 + 8 = 218 = <span class="he">ליל פסח</span>.</p><p>Rashi: Yaakov’s garments had the scent of the Garden of Eden.</p><p class="expl"><b>Explanation.</b> Yitzchak blessed Yaakov on Pesach — the festival on which G-d would later bring his descendants to freedom.</p>',
+        b: '<p><b>Comment 1 · “And he smelled”</b></p><p><span class="he">וירח</span> = 6 + 10 + 200 + 8 = 224<br>“and he smelled”</p><p><span class="he">יום פסח היה</span> = 224<br>“it was the day of Pesach”</p><p class="expl"><b>Explanation.</b> Yitzchak blessed Yaakov on the day of Pesach.</p><p><b>Comment 2 · “Scent”</b></p><p><span class="he">ריח</span> = 200 + 10 + 8 = 218<br>“scent”</p><p><span class="he">ליל פסח</span> = 218<br>“the night of Pesach”</p><p>Rashi: Yaakov’s garments had the scent of the Garden of Eden.</p><p class="expl"><b>Explanation.</b> The blessing came on Pesach — the festival on which G-d would later bring Yaakov’s descendants to freedom.</p>',
       },
       {
         h: 'Who was it?',
