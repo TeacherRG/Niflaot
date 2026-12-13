@@ -5883,3 +5883,12 @@ p.my-lead-goal{padding:0;color:var(--ok-deep,var(--ink))}
 .final-review a{color:var(--tchelet-deep);text-decoration:none;font-weight:600}
 .final-review a:hover{text-decoration:underline}
 @media print{.final-review{display:none}}
+
+/* Плашка «Оставьте отзыв» под уроками и статьями (Colophon.tsx; владелец, 13.12.2026) */
+.review-plaque{display:flex;align-items:center;gap:14px;max-width:760px;margin:28px auto 18px;padding:14px 18px;border:1px solid var(--gold-line);border-radius:16px;background:var(--gold-soft);color:var(--ink)}
+.review-plaque .rp-icon{font-size:28px;line-height:1}
+.review-plaque .rp-text{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0;font-size:14px;line-height:1.4}
+.review-plaque .rp-text b{font-size:16px}
+.review-plaque .rp-btn{flex:none;white-space:nowrap;text-decoration:none}
+@media (max-width:560px){.review-plaque{flex-wrap:wrap;margin:22px 12px 14px}.review-plaque .rp-btn{width:100%;text-align:center}}
+@media print{.review-plaque{display:none}}
