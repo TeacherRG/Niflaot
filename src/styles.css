@@ -2462,10 +2462,10 @@ button.quiz-opt:disabled{cursor:default}
 .quiz-deck input{position:absolute;opacity:0;pointer-events:none}
 .quiz-deck{position:relative}
 .quiz-deck:focus-within{outline:2px solid var(--ink);outline-offset:2px}
-.quiz-deck.k-torah{border-left-color:#B4461B}.quiz-deck.k-tanakh{border-left-color:#2B4F95}.quiz-deck.k-hs{border-left-color:#A47C2F}
+.quiz-deck.k-torah{border-left-color:#B4461B}.quiz-deck.k-tanakh{border-left-color:#2B4F95}.quiz-deck.k-hs{border-left-color:#A47C2F}.quiz-deck.k-books{border-left-color:#5B3A7A}
 .quiz-deck.on::after{content:'✓';position:absolute;top:6px;inset-inline-end:10px;font-weight:700;color:var(--gold)}
 .quiz-kind{width:26px;height:26px;flex:none}
-.quiz-kind.k-torah{color:#B4461B}.quiz-kind.k-tanakh{color:#2B4F95}.quiz-kind.k-hs{color:#A47C2F}
+.quiz-kind.k-torah{color:#B4461B}.quiz-kind.k-tanakh{color:#2B4F95}.quiz-kind.k-hs{color:#A47C2F}.quiz-kind.k-books{color:#5B3A7A}
 .quiz-sizes{display:flex;flex-wrap:wrap;gap:10px}
 .quiz-size{display:grid;justify-items:center;gap:2px;min-width:92px;padding:10px 14px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit}
 .quiz-size b{font-size:26px}
@@ -5107,8 +5107,9 @@ html[dir=rtl] .sd-today{border-radius:10px 0 0 10px}
 .grp-ex a{color:inherit}
 .grp-ex .he{font-size:18px}
 .grp-kinds-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:8px 0 0;font-size:13px}
-.grp-kinds-top .c1,.grp-kinds-top .c3,.grp-kinds-top .c4{border-radius:999px;padding:3px 10px;color:#1b1b1b;font-weight:600}
-.grp-kinds-top .c1{background:var(--g1)}.grp-kinds-top .c3{background:var(--g3)}.grp-kinds-top .c4{background:var(--g4)}
+.grp-kinds-top .c1,.grp-kinds-top .c2,.grp-kinds-top .c3,.grp-kinds-top .c4{border-radius:999px;padding:3px 10px;color:#1b1b1b;font-weight:600}
+.grp-kinds-top .c1{background:var(--g1)}.grp-kinds-top .c3{background:var(--g3)}.grp-kinds-top .c4{background:var(--g4)}.grp-kinds-top .c2{background:var(--g2)}
+.bg-tile span:first-child{font-weight:600;line-height:1.2}.bg-tile small.he{font-size:14px;opacity:.75}.bg-solved-w{font-size:14px}.grp-kinds-top .bg-k{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-weight:600;background:var(--surface)}
 .grp-kinds li{border-radius:8px;padding:4px 8px;margin:4px 0;color:#1b1b1b;list-style:none}
 @keyframes grp-shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 @keyframes grp-in{from{transform:scale(.95);opacity:.4}to{transform:none;opacity:1}}

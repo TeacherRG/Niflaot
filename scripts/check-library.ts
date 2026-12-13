@@ -6,6 +6,7 @@
  * экзамен, повторение и слияние прогресса.
  */
 import { JEWISH } from '../src/library/jewish';
+import { bookFits, makeBookPuzzle } from '../src/core/bookGroups';
 import { TREE, TREE_FOOT, TREE_TOP, treeNodes } from '../src/library/tree';
 import { styleErrors } from './style-rules';
 import {
@@ -228,6 +229,19 @@ for (let d = 0; d < 60; d++)
     const { b, opts } = bookOfDay(lib, kids, 20000 + d);
     if (!opts.includes(b.id) || new Set(opts).size !== opts.length || opts.length !== (kids ? 4 : 6)) fail(`book of the day ${d}: ${opts}`);
     if (kids && !b.kid) fail(`book of the day ${d}: not a children's book`);
+  }
+// «Четвёрки: книги»: 730 дней, у взрослых и детей — 16 разных книг, каждая подходит ровно к одной из четырёх групп
+for (const kids of [false, true])
+  for (let n = 1; n <= 730; n++) {
+    const pz = makeBookPuzzle(lib, kids, n);
+    const ids = pz.groups.flatMap((g) => g.ids);
+    if (pz.groups.length !== 4 || new Set(ids).size !== 16 || pz.order.length !== 16) fail(`book groups ${n}: ${JSON.stringify(pz.groups)}`);
+    for (const id of ids) {
+      const b = book(lib, id);
+      if (kids && !b.kid) fail(`book groups ${n}: ${id} not for children`);
+      if (pz.groups.filter((g) => bookFits(g, b)).length !== 1) fail(`book groups ${n}: ${id} fits ${pz.groups.filter((g) => bookFits(g, b)).length} groups`);
+    }
+    if (new Set(pz.groups.map((g) => g.kind)).size < 3) fail(`book groups ${n}: fewer than 3 kinds`);
   }
 // вписать автора: имя на любом языке, без «рабби» и с «г» вместо «ґ»; чужое имя — нет
 const rambam = book(lib, 'mishneh-torah');
