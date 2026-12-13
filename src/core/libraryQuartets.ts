@@ -1,0 +1,68 @@
+/**
+ * «Четвёрки» на бумаге — настольная игра רביעיות по курсу «Еврейская библиотека» (владелец, 13.12.2026: «карточки „Четвёрки“,
+ * которые сейчас сделали, — в печатную версию»; «проверь, чтобы было интересно и по методикам такой игры»).
+ * Как в хороших обучающих квартетах: у четвёрки — понятная тема и свой цвет, у карты — код «номер + буква» (6В) в углу,
+ * его и называют, когда просят карту; на карте — что прочитать вслух (автор, когда) и интересный факт.
+ * Две колоды: «Главные книги» — 4 книги детской программы каждой полки (10 четвёрок, 40 карт; темы — полки) и
+ * «По темам» — 18 четвёрок, 72 карты: путь Устной Торы, кодексы ґалахи, Ребе Хабада… (`THEMES`, книги — по `id`).
+ */
+import { shelfBooks, type L3, type LibBook, type Library } from './library';
+
+export interface Quartet {
+  /** номер четвёрки на картах: 1, 2, … */
+  n: number;
+  /** тема — название четвёрки на картах */
+  name: L3;
+  /** полка курса (цвет детской колоды и ссылка) */
+  shelf: number;
+  books: LibBook[];
+}
+
+/** 18 четвёрок по темам — книги курса; каждая книга — один раз */
+export const THEMES: { name: L3; ids: string[] }[] = [
+  { name: { ru: 'Письменная и Устная Тора', en: 'The Written and the Oral Torah', de: 'Schriftliche und Mündliche Tora' }, ids: ['torah', 'neviim', 'ketuvim', 'mishnah'] },
+  { name: { ru: 'Талмуд и его завершение', en: 'The Talmud and its completion', de: 'Der Talmud und sein Abschluss' }, ids: ['bavli', 'yerushalmi', 'savoraim', 'geonim'] },
+  { name: { ru: 'Учение танаим вне Мишны', en: 'The Tannaim beyond the Mishnah', de: 'Die Lehre der Tannaim außerhalb der Mischna' }, ids: ['tosefta', 'baraita', 'mechilta', 'sifra'] },
+  { name: { ru: 'Мидраши', en: 'The Midrashim', de: 'Die Midraschim' }, ids: ['sifrei', 'midrash-rabbah', 'tanchuma', 'yalkut-shimoni'] },
+  { name: { ru: 'Мудрецы Ашкеназа', en: 'The sages of Ashkenaz', de: 'Die Weisen Aschkenas' }, ids: ['rashi', 'tosafot', 'or-zarua', 'orchot-tzadikim'] },
+  { name: { ru: 'Мудрецы Сфарада', en: 'The sages of Sepharad', de: 'Die Weisen Sefarads' }, ids: ['ramban', 'kuzari', 'chinuch', 'moreh'] },
+  { name: { ru: 'Путь к Шульхан аруху', en: 'The road to the Shulchan Aruch', de: 'Der Weg zum Schulchan Aruch' }, ids: ['rif', 'mishneh-torah', 'rosh', 'tur'] },
+  { name: { ru: 'Шульхан арух', en: 'The Shulchan Aruch', de: 'Der Schulchan Aruch' }, ids: ['shulchan-aruch', 'mapa', 'sa-harav', 'kitzur'] },
+  { name: { ru: 'Комментарии к Шульхан аруху', en: 'Commentaries on the Shulchan Aruch', de: 'Kommentare zum Schulchan Aruch' }, ids: ['magen-avraham', 'taz', 'shach', 'beit-shmuel'] },
+  { name: { ru: 'Ґалаха нового времени', en: 'Halachah of modern times', de: 'Halacha der Neuzeit' }, ids: ['mishnah-berurah', 'aruch-hashulchan', 'chayei-adam', 'ben-ish-chai'] },
+  { name: { ru: 'Служение сердца — мусар', en: 'The service of the heart — mussar', de: 'Der Dienst des Herzens — Mussar' }, ids: ['chovot-halevavot', 'shaarei-teshuvah', 'mesilat-yesharim', 'pele-yoetz'] },
+  { name: { ru: 'Каббала', en: 'Kabbalah', de: 'Kabbala' }, ids: ['sefer-yetzirah', 'zohar', 'etz-chaim', 'c-biurei-hazohar'] },
+  { name: { ru: 'Бааль Шем Тов и его ученики', en: 'The Baal Shem Tov and his disciples', de: 'Der Baal Schem Tow und seine Schüler' }, ids: ['tzavaat-harivash', 'c-keter-shem-tov', 'c-maggid', 'noam-elimelech'] },
+  { name: { ru: 'Алтер Ребе', en: 'The Alter Rebbe', de: 'Der Alter Rebbe' }, ids: ['tanya', 'torah-or', 'likutei-torah', 'c-siddur'] },
+  { name: { ru: 'Мителер Ребе', en: 'The Mitteler Rebbe', de: 'Der Mitteler Rebbe' }, ids: ['c-shaarei-teshuvah', 'c-derech-chaim', 'c-imrei-binah', 'c-ateret-rosh'] },
+  { name: { ru: 'Цемах Цедек', en: 'The Tzemach Tzedek', de: 'Der Zemach Zedek' }, ids: ['c-derech-mitzvotecha', 'c-or-hatorah', 'c-derech-emunah', 'c-tzemach-tzedek-responsa'] },
+  { name: { ru: 'Ребе Рашаб', en: 'The Rebbe Rashab', de: 'Der Rebbe Raschab' }, ids: ['c-etz-hachaim', 'c-hemshech-5666', 'c-kuntres-haavodah', 'c-umaayan'] },
+  { name: { ru: 'Любавичский Ребе', en: 'The Lubavitcher Rebbe', de: 'Der Lubawitscher Rebbe' }, ids: ['likutei-sichot', 'c-hayom-yom', 'c-torat-menachem', 'c-igrot-kodesh'] },
+];
+
+export type DeckKind = 'main' | 'themes';
+
+/** четвёрки колоды: `main` — главные книги полок, `themes` — 18 четвёрок по темам */
+export function quartetsOf(lib: Library, kind: DeckKind): Quartet[] {
+  const out: Omit<Quartet, 'n'>[] =
+    kind === 'main'
+      ? lib.shelves.flatMap((s, shelf) => {
+          const books = shelfBooks(lib, shelf, true).slice(0, 4);
+          return books.length === 4 ? [{ name: s.t, shelf, books }] : [];
+        })
+      : THEMES.map((th) => {
+          const books = th.ids.map((id) => lib.books.find((b) => b.id === id)!).filter(Boolean);
+          return { name: th.name, shelf: books[0]?.shelf ?? 0, books };
+        });
+  return out.map((q, i) => ({ ...q, n: i + 1 }));
+}
+
+/** буква карты в четвёрке: А Б В Г (ru), A B C D */
+export const cardLetter = (k: number, lang: string) => (lang === 'ru' ? 'АБВГ' : 'ABCD')[k];
+
+/** свой цвет у каждой четвёрки — оттенки через «золотой угол», чтобы соседние номера не были похожи; тёмный — для полосы,
+ * светлый — для списка; в ч/б четвёрки различимы по номеру */
+export function quartetColor(n: number): { deep: string; soft: string } {
+  const hue = Math.round(210 + (n - 1) * 137.5) % 360;
+  return { deep: `hsl(${hue} 55% 34%)`, soft: `hsl(${hue} 60% 93%)` };
+}

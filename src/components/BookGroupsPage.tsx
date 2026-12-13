@@ -235,6 +235,8 @@ export function BookGroupsPage() {
             <p className="zip-how">{t('grp.tomorrow')}</p>
             <p className="zip-how">
               <a href="#/books">{t('bg.toCourse')} →</a>
+              {' · '}
+              <a href="#/books/quartets">{t('lib.qtT')} →</a>
             </p>
           </section>
         )}
