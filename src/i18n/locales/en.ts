@@ -2155,6 +2155,7 @@ const en: Messages = {
   'leaders.whole': "The whole table",
   'rv.title': "Reviews",
   'rv.menuSub': "What learners say — and your review",
+  'rv.cta': "Enjoyed the lesson? Leave a review",
   'rv.sub': "What people learning with Niflaot say. Write yours too — what you like, what is missing, what to fix: we read every review.",
   'rv.count': {"one": "{n} review", "other": "{n} reviews"},
   'rv.empty': "No reviews yet — be the first!",
