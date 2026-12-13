@@ -43,9 +43,9 @@ for (const p of PSUKIM) {
     if (l === 'ru') sources += a?.sources.length ?? 0;
     for (const s of strings(t)) {
       if (!s.trim()) err(`${at}: пустой текст`);
-      for (const tag of s.match(/<[^>]+>/g) ?? []) if (!/^<\/?(p|b|i|br)>$|^<span class="he">$|^<\/span>$/.test(tag)) err(`${at}: недопустимый тег ${tag}`);
+      for (const tag of s.match(/<[^>]+>/g) ?? []) if (!/^<\/?(p|b|i|br)>$|^<p class="expl">$|^<span class="he">$|^<\/span>$/.test(tag)) err(`${at}: недопустимый тег ${tag}`);
       if (NAME.test(s)) err(`${at}: Имя полностью: ${s.slice(0, 80)}`);
-      if (l === 'ru' && /(^|[^\p{L}-])(Бог|Господ|Бож|божеств)/u.test(s)) err(`ru ${p.n}: Имена — Б-г, Г-сподь: ${s.slice(0, 80)}`);
+      if (l === 'ru' && /(^|[^\p{L}-])(Бог|Господ(?!ин)|Бож|божеств)/u.test(s)) err(`ru ${p.n}: Имена — Б-г, Г-сподь: ${s.slice(0, 80)}`);
       if (l !== 'ru') for (const r of STYLE_RULES[l]) if (r.re.test(s)) err(`${at}: ${r.re} → ${r.use}: ${s.slice(0, 80)}`);
     }
   }
