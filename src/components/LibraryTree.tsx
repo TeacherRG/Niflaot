@@ -1,15 +1,65 @@
-import { useState, type ReactNode } from 'react';
-import { useI18n } from '../i18n';
-import { Sheet } from './ui';
-import { TREE, TREE_FOOT, TREE_TOP, type TreeNode } from '../library/tree';
-import { book, bookLearned, type Lang, type LibBook, type LibStore, type Library } from '../core/library';
+import { Fragment, useEffect, useState, type ReactNode } from "react";
+import { useI18n } from "../i18n";
+import { Sheet } from "./ui";
+import { TREE, TREE_FOOT, TREE_TOP, type TreeNode } from "../library/tree";
+import {
+  book,
+  bookLearned,
+  type Lang,
+  type LibBook,
+  type LibStore,
+  type Library,
+} from "../core/library";
 
-/** «Цепь передачи Торы» — схема ярусами: книги курса открывают карточку, остальные — пунктиром («пока нет в курсе») */
-export function LibraryTree({ lib, store, card }: { lib: Library; store: LibStore; card: (b: LibBook) => ReactNode }) {
+/** поиск книги на Sefaria — для книг, которых в курсе пока нет (иврит без огласовок) */
+const sefaria = (he: string) =>
+  "https://www.sefaria.org/search?q=" +
+  encodeURIComponent(he.replace(/[\u0591-\u05C7]/g, ""));
+
+/** узкий экран: рамки ярусов шире, чтобы книги поместились */
+function useNarrow() {
+  const q = "(max-width: 640px)";
+  const [narrow, setNarrow] = useState(
+    () => typeof matchMedia === "function" && matchMedia(q).matches,
+  );
+  useEffect(() => {
+    if (typeof matchMedia !== "function") return;
+    const m = matchMedia(q);
+    const on = () => setNarrow(m.matches);
+    m.addEventListener("change", on);
+    return () => m.removeEventListener("change", on);
+  }, []);
+  return narrow;
+}
+
+/** линии между рамками двух ярусов — как на печатной схеме «תורה צוה לנו משה» */
+function Join({ a, b }: { a: number; b: number }) {
+  const l = (w: number) => `${50 - w / 2}%`;
+  const r = (w: number) => `${50 + w / 2}%`;
+  return (
+    <svg className="lt-join" aria-hidden="true" focusable="false">
+      <line x1={l(a)} y1="0" x2={l(b)} y2="100%" />
+      <line x1={r(a)} y1="0" x2={r(b)} y2="100%" />
+    </svg>
+  );
+}
+
+/** «Цепь передачи Торы» — навигация в начале курса: ярусы воронкой; книга курса открывает карточку и её полку, остальные — поиск на Sefaria */
+export function LibraryTree({
+  lib,
+  store,
+  card,
+}: {
+  lib: Library;
+  store: LibStore;
+  card: (b: LibBook) => ReactNode;
+}) {
   const { t, locale } = useI18n();
   const lang = locale as Lang;
   const [open, setOpen] = useState<string | null>(null);
   const b = open ? book(lib, open) : null;
+  const narrow = useNarrow();
+  const width = (w: number) => (narrow ? 64 + w * 0.36 : w);
 
   const Node = ({ n }: { n: TreeNode }) => {
     const inCourse = !!n.id && lib.books.some((x) => x.id === n.id);
@@ -42,13 +92,24 @@ export function LibraryTree({ lib, store, card }: { lib: Library; store: LibStor
     return (
       <div className="lt-cell">
         {bk ? (
-          <button type="button" className={`lt-node in lib-c-${lib.shelves[bk.shelf].color}${done ? ' done' : ''}`} onClick={() => setOpen(bk.id)}>
+          <button
+            type="button"
+            className={`lt-node in lib-c-${lib.shelves[bk.shelf].color}${done ? " done" : ""}`}
+            onClick={() => setOpen(bk.id)}
+          >
             {body}
           </button>
         ) : (
-          <div className="lt-node out" title={t('lib.tree.out')}>
+          <a
+            className="lt-node out"
+            href={sefaria(n.he)}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={t("lib.tree.sefaria")}
+          >
             {body}
-          </div>
+            <i className="lt-ext">{t("lib.tree.outShort")} ↗</i>
+          </a>
         )}
         {n.inner && <Node n={n.inner} />}
       </div>
@@ -57,11 +118,11 @@ export function LibraryTree({ lib, store, card }: { lib: Library; store: LibStor
 
   return (
     <section className="lt" aria-labelledby="lt-h">
-      <h2 id="lt-h">{t('lib.tree.h')}</h2>
-      <p className="lt-lead">{t('lib.tree.lead')}</p>
+      <h2 id="lt-h">{t("lib.tree.h")}</h2>
+      <p className="lt-lead">{t("lib.tree.lead")}</p>
       <p className="lt-legend">
-        <span className="lt-key in">{t('lib.tree.in')}</span>
-        <span className="lt-key out">{t('lib.tree.out')}</span>
+        <span className="lt-key in">{t("lib.tree.in")}</span>
+        <span className="lt-key out">{t("lib.tree.out")}</span>
       </p>
       <figure className="lt-top">
         <b className="he" lang="he">
@@ -73,28 +134,35 @@ export function LibraryTree({ lib, store, card }: { lib: Library; store: LibStor
       </figure>
       <ol className="lt-tiers">
         {TREE.map((tier, i) => (
-          <li key={i} className="lt-tier">
-            <p className="lt-label">{tier.l[lang]}</p>
-            {tier.nodes.length > 0 && (
-              <div className="lt-row">
-                {tier.nodes.map((n) => (
-                  <Node key={n.he} n={n} />
-                ))}
-              </div>
+          <Fragment key={i}>
+            {i > 0 && (
+              <li className="lt-joint" aria-hidden="true">
+                <Join a={width(TREE[i - 1].w)} b={width(tier.w)} />
+              </li>
             )}
-            {tier.groups && (
-              <div className="lt-groups">
-                {tier.groups.map((g) => (
-                  <div key={g.t.ru} className="lt-group">
-                    <p>{g.t[lang]}</p>
-                    {g.nodes.map((n) => (
-                      <Node key={n.he} n={n} />
-                    ))}
-                  </div>
-                ))}
-              </div>
-            )}
-          </li>
+            <li className="lt-tier" style={{ width: `${width(tier.w)}%` }}>
+              <p className="lt-label">{tier.l[lang]}</p>
+              {tier.nodes.length > 0 && (
+                <div className="lt-row">
+                  {tier.nodes.map((n) => (
+                    <Node key={n.he} n={n} />
+                  ))}
+                </div>
+              )}
+              {tier.groups && (
+                <div className="lt-groups">
+                  {tier.groups.map((g) => (
+                    <div key={g.t.ru} className="lt-group">
+                      <p>{g.t[lang]}</p>
+                      {g.nodes.map((n) => (
+                        <Node key={n.he} n={n} />
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </li>
+          </Fragment>
         ))}
       </ol>
       {TREE_FOOT.map((f) => (
@@ -107,9 +175,29 @@ export function LibraryTree({ lib, store, card }: { lib: Library; store: LibStor
           </figcaption>
         </figure>
       ))}
-      <p className="lt-note">{t('lib.tree.note')}</p>
-      <Sheet open={!!b} onClose={() => setOpen(null)} title={b ? b.t[lang] : ''} closeLabel={t('ln.close')}>
+      <p className="lt-note">{t("lib.tree.note")}</p>
+      <Sheet
+        open={!!b}
+        onClose={() => setOpen(null)}
+        title={b ? b.t[lang] : ""}
+        closeLabel={t("ln.close")}
+      >
         {b && card(b)}
+        {b && (
+          <p className="lt-go">
+            <a
+              className="btn"
+              href={`#/books/${b.shelf + 1}`}
+              onClick={() => setOpen(null)}
+            >
+              {t("lib.tree.toShelf", {
+                n: b.shelf + 1,
+                shelf: lib.shelves[b.shelf].t[lang],
+              })}{" "}
+              →
+            </a>
+          </p>
+        )}
       </Sheet>
     </section>
   );

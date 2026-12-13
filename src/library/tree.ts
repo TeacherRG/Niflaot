@@ -24,6 +24,8 @@ export interface TreeNode {
 }
 export interface TreeTier {
   l: L3;
+  /** ширина рамки яруса на широком экране, % — воронка, как на схеме */
+  w: number;
   nodes: TreeNode[];
   /** комментарии — группами по частям Шульхан аруха */
   groups?: { t: L3; nodes: TreeNode[] }[];
@@ -67,6 +69,7 @@ export const TREE_FOOT = [
 
 export const TREE: TreeTier[] = [
   {
+    w: 100,
     l: { ru: 'Письменная Тора — Танах', en: 'The Written Torah — Tanakh', de: 'Die schriftliche Tora — Tanach' },
     nodes: [
       {
@@ -86,6 +89,7 @@ export const TREE: TreeTier[] = [
     ],
   },
   {
+    w: 72,
     l: { ru: 'Мидраши мудрецов и Зоґар', en: 'The Midrashim of the Sages and the Zohar', de: 'Die Midraschim der Weisen und der Sohar' },
     nodes: [
       { id: 'mechilta', he: 'מְכִילְתָּא', t: { ru: 'Мехильта', en: 'Mechilta', de: 'Mechilta' }, sub: { ru: 'на Шмот', en: 'on Shemot', de: 'zu Schemot' } },
@@ -98,6 +102,7 @@ export const TREE: TreeTier[] = [
     ],
   },
   {
+    w: 92,
     l: { ru: 'Устная Тора — Мишна', en: 'The Oral Torah — the Mishnah', de: 'Die mündliche Tora — die Mischna' },
     nodes: [
       {
@@ -116,6 +121,7 @@ export const TREE: TreeTier[] = [
     ],
   },
   {
+    w: 48,
     l: { ru: 'Учение таннаев вне Мишны', en: 'Teachings of the Tannaim outside the Mishnah', de: 'Lehren der Tannaim außerhalb der Mischna' },
     nodes: [
       { he: 'בָּרַיְתָא', t: { ru: 'Барайта', en: 'Baraita', de: 'Baraita' } },
@@ -123,6 +129,7 @@ export const TREE: TreeTier[] = [
     ],
   },
   {
+    w: 76,
     l: { ru: 'Талмуд', en: 'The Talmud', de: 'Der Talmud' },
     nodes: [
       { id: 'bavli', he: 'תַּלְמוּד בַּבְלִי', t: { ru: 'Талмуд Вавилонский', en: 'The Babylonian Talmud', de: 'Der Babylonische Talmud' } },
@@ -130,6 +137,7 @@ export const TREE: TreeTier[] = [
     ],
   },
   {
+    w: 46,
     l: { ru: 'Савораи', en: 'The Savoraim', de: 'Die Savoraim' },
     nodes: [
       {
@@ -139,12 +147,14 @@ export const TREE: TreeTier[] = [
     ],
   },
   {
+    w: 56,
     l: { ru: 'Гаоны', en: 'The Geonim', de: 'Die Geonim' },
     nodes: [
       { he: 'תְּשׁוּבוֹת וְסִפְרֵי הַגְּאוֹנִים', t: { ru: 'Ответы и книги гаонов', en: 'Responsa and works of the Geonim', de: 'Responsen und Werke der Geonim' } },
     ],
   },
   {
+    w: 90,
     l: { ru: 'Ришоним — своды закона', en: 'The Rishonim — the codes', de: 'Die Rischonim — die Kodizes' },
     nodes: [
       { id: 'rif', he: 'אַלְפַּ״ס', t: { ru: 'Риф', en: 'The Rif', de: 'Der Rif' }, sub: { ru: 'рабейну Ицхак Альфаси', en: 'Rabbeinu Yitzchak Alfasi', de: 'Rabbejnu Jizchak Alfassi' } },
@@ -153,6 +163,7 @@ export const TREE: TreeTier[] = [
     ],
   },
   {
+    w: 90,
     l: { ru: 'Тур — «четыре ряда»', en: 'The Tur — “four rows”', de: 'Der Tur — „vier Reihen“' },
     nodes: [
       {
@@ -165,6 +176,7 @@ export const TREE: TreeTier[] = [
     ],
   },
   {
+    w: 94,
     l: { ru: 'Шульхан арух и Рамо', en: 'The Shulchan Aruch and the Rema', de: 'Der Schulchan Aruch und der Rema' },
     nodes: [
       {
@@ -178,6 +190,7 @@ export const TREE: TreeTier[] = [
     ],
   },
   {
+    w: 100,
     l: { ru: 'Ахароним — комментарии к Шульхан аруху', en: 'The Acharonim — commentaries on the Shulchan Aruch', de: 'Die Acharonim — Kommentare zum Schulchan Aruch' },
     nodes: [],
     groups: [

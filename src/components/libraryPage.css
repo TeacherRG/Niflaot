@@ -169,3 +169,16 @@
 .lt-group .lt-node{max-width:none;min-width:0}
 @media (min-width:760px){.lt-groups{grid-template-columns:repeat(4,minmax(0,1fr))}.lt{padding:20px 22px}}
 .lt-note{margin:12px 0 0;font-size:13px;color:var(--muted);line-height:1.45}
+/* «Цепь передачи Торы» — навигация в начале курса: рамки ярусов воронкой, между ними линии, как на печатной схеме */
+.lt{margin:14px 0 18px}
+.lt-tiers{justify-items:center}
+.lt-tier{box-sizing:border-box;max-width:100%;padding:8px 8px 9px;border:2px solid color-mix(in srgb,var(--ink) 55%,transparent);border-radius:6px;background:var(--surface)}
+.lt-tier::before{display:none}
+.lt-joint{width:100%;height:18px;line-height:0}
+.lt-join{display:block;width:100%;height:100%;overflow:visible}
+.lt-join line{stroke:color-mix(in srgb,var(--ink) 55%,transparent);stroke-width:2}
+a.lt-node{text-decoration:none}
+a.lt-node.out:hover,a.lt-node.out:focus-visible{border-color:var(--tchelet);color:var(--ink)}
+.lt-ext{font-style:normal;font-size:10.5px;color:var(--tchelet-deep);margin-top:1px}
+.lt-go{margin:12px 0 0;text-align:center}
+@media (max-width:640px){.lt-node{min-width:84px;padding:6px 7px}.lt-row{gap:6px}.lt{padding:14px 10px}}

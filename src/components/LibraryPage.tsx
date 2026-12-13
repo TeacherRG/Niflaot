@@ -229,6 +229,7 @@ function Home({ lib, store, kids, due, onRun, onCheck }: { lib: Library; store: 
         </a>
       )}
 
+      <LibraryTree lib={lib} store={store} card={(b) => <BookCard lib={lib} b={b} kids={kids} learned={bookLearned(store, b)} />} />
       <ol className="lib-shelves">
         {lib.shelves.map((s, i) => (
           <Fragment key={i}>
@@ -242,7 +243,6 @@ function Home({ lib, store, kids, due, onRun, onCheck }: { lib: Library; store: 
           </Fragment>
         ))}
       </ol>
-      <LibraryTree lib={lib} store={store} card={(b) => <BookCard lib={lib} b={b} kids={kids} learned={bookLearned(store, b)} />} />
       <p className="lib-note">{t('lib.note')}</p>
     </>
   );
