@@ -5833,3 +5833,39 @@ html[dir='rtl'] .hp-arr-back,html[dir='rtl'] .hp-arr{display:inline-block;transf
 /* «Выучено» — жирно, с кубком (Learned.tsx) */
 .learned{display:inline-flex;align-items:center;gap:.25em;font-weight:800;color:var(--gold-deep);white-space:nowrap}
 .learned-cup{font-size:1.15em;line-height:1;filter:drop-shadow(0 1px 0 rgba(0,0,0,.15))}
+
+/* «Отзывы» (#/reviews, ReviewsPage.tsx) */
+.rv .acc-card{margin-bottom:14px}
+.rv-stars{display:inline-flex;gap:1px;color:var(--line);font-size:16px;letter-spacing:0}
+.rv-stars .on{color:var(--gold)}
+.rv-stars.big{font-size:24px}
+.rv-sum{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.rv-avg{display:grid;justify-items:center;gap:2px;min-width:120px}
+.rv-avg b{font-family:var(--f-display);font-size:48px;line-height:1}
+.rv-avg>span:last-child{color:var(--muted);font-size:14px}
+.rv-dist{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.rv-dist li{display:grid;grid-template-columns:34px 1fr 28px;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.rv-dist i{display:block;height:8px;border-radius:4px;background:var(--line-soft,var(--line));overflow:hidden}
+.rv-dist i i{height:100%;background:var(--gold);border-radius:4px}
+.rv-dist .num{text-align:end}
+.rv-list{list-style:none;margin:0;padding:0}
+.rv-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:6px}
+.rv-date{color:var(--muted);font-size:13px;margin-inline-start:auto}
+.rv-text{white-space:pre-line;overflow-wrap:anywhere;margin:0}
+.rv-reply{margin-top:10px;padding:8px 12px;border-inline-start:3px solid var(--tchelet);background:var(--tchelet-soft);border-radius:6px}
+.rv-reply b{font-size:13px;color:var(--tchelet-deep)}
+.rv-reply p{margin:2px 0 0;white-space:pre-line;overflow-wrap:anywhere}
+.rv-form textarea,.rv-admin textarea{width:100%;box-sizing:border-box;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);resize:vertical}
+.rv-pick{display:flex;gap:4px;margin:4px 0 10px}
+.rv-pick button{font-size:34px;line-height:1;background:none;border:0;padding:2px;cursor:pointer;color:var(--line)}
+.rv-pick button.on{color:var(--gold)}
+.rv-pick button:focus-visible{outline:2px solid var(--tchelet);border-radius:4px}
+.rv-count{text-align:end;color:var(--muted);font-size:12px;margin:2px 0 6px}
+.rv-status{font-size:14px;font-weight:600;margin:0 0 8px}
+.rv-status.new{color:var(--gold-deep)}
+.rv-status.ok{color:var(--ok-deep,var(--ink))}
+.rv-status.hidden{color:var(--bad-deep,var(--muted))}
+.rv-admin.new{outline:2px solid var(--gold)}
+.rv-admin.hidden{opacity:.7}
+.rv-empty{text-align:center;padding:14px 0}
+@media (max-width:480px){.rv-sum{grid-template-columns:1fr}.rv-avg{min-width:0}}

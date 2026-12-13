@@ -16,10 +16,12 @@ import {
  * Every text of a lesson or of the interface, in every language; an edit is shown on the site at once
  * (in this browser), «Опубликовать» commits all edits and the site rebuilds in a couple of minutes.
  * `#/admin/users` — «Пользователи»: how many accounts, how many came lately (UsersPage).
+ * `#/admin/reviews` — «Отзывы»: approve, hide, answer, delete (ReviewsPage).
  * `#/admin/leaders[/<class>]` — the leaderboard: players don't see it on the site, only the admin after signing in.
  */
 const UsersPage = lazy(() => import('./CommunityPages').then((m) => ({ default: m.UsersPage })));
 const LeadersPage = lazy(() => import('./CommunityPages').then((m) => ({ default: m.LeadersPage })));
+const ReviewsPage = lazy(() => import('./ReviewsPage').then((m) => ({ default: m.ReviewsPage })));
 const AnalyticsPage = lazy(() => import('./AnalyticsPage').then((m) => ({ default: m.AnalyticsPage })));
 const GemaraPage = lazy(() => import('./GemaraPage').then((m) => ({ default: m.GemaraPage })));
 const UI_MESSAGES: Record<Locale, Record<string, unknown>> = { ru: ruUi, en: enUi, de: deUi };
@@ -85,6 +87,12 @@ export function Admin({ slug, leaders }: { slug?: string; leaders?: string }) {
     return (
       <Suspense fallback={null}>
         <AnalyticsPage token={token} />
+      </Suspense>
+    );
+  if (slug === 'reviews')
+    return (
+      <Suspense fallback={null}>
+        <ReviewsPage token={token} />
       </Suspense>
     );
   if (slug === 'leaders')
@@ -277,6 +285,7 @@ function Editor({ slug, login, onSignOut }: { slug?: string; login: string; onSi
         <h1>Редактор текстов</h1>
         <a href="#/admin/analytics">📊 Статистика посещаемости</a>
         <a href="#/admin/users">👥 Пользователи</a>
+        <a href="#/admin/reviews">💬 Отзывы</a>
         <a href="#/admin/leaders">🏆 Таблица лидеров</a>
         <span className="admin-who">{login && `@${login} · `}</span>
         <button className="btn ghost" onClick={onSignOut}>
