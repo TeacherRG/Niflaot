@@ -424,7 +424,7 @@ const de: LessonText = {
       },
       {
         h: 'Drei Brunnen — drei Exile',
-        b: '<p>Jizchak grub drei Brunnen: Essek („Streit“), Sitna („Feindschaft“) und Rechowot („Weite“).</p><p>Der Baal HaTurim: Essek ist Babel, das Jehuda „bedrängte“; Sitna ist Haman, der eine „Anklage“ gegen Jeruschalajim schrieb (das Wort שטנה kommt noch einmal vor, im Buch Esra, 4,6); Rechowot ist Griechenland: Die Griechen verboten, in die Mikwe zu tauchen, doch es geschah ein Wunder — jeder fand Wasser. „Und wir werden fruchtbar sein im Land.“</p><p class="expl"><b>Erklärung.</b> Nach Streit und Feindschaft kommt die Weite. Exile gehen zu Ende — und Jizchaks Brunnen bleibt.</p>',
+        b: '<p>Jizchak grub drei Brunnen: Essek („Streit“), Sitna („Feindschaft“) und Rechowot („Weite“). Der Baal HaTurim sieht in ihnen drei Exile.</p><p><b>Kommentar 1 · Essek</b></p><p>Essek ist Babel, das das Haus Jehuda „bedrängte“: „und in der Hand ihrer Bedränger ist Macht“ (Kohelet 4,1).</p><p class="expl"><b>Erklärung.</b> Der erste Streit am Brunnen weist auf das erste Exil hin, in Babel.</p><p><b>Kommentar 2 · Sitna</b></p><p>Sitna ist Haman, der eine „Anklage“ gegen Jeruschalajim schrieb. Darum kommt das Wort „Sitna“ im Tanach zweimal vor: hier und im Buch Esra (4,6).</p><p class="expl"><b>Erklärung.</b> Die Feindschaft am zweiten Brunnen weist auf Hamans Anklage hin.</p><p><b>Kommentar 3 · Rechowot</b></p><p>Rechowot ist Griechenland: Die Griechen verboten, in die Mikwe zu tauchen, damit das Volk nicht wächst. Doch es geschah ein Wunder — jeder fand eine Mikwe. Darum heißt es: „und wir werden fruchtbar sein im Land.“</p><p class="expl"><b>Erklärung.</b> Nach Streit und Feindschaft kommt die Weite: Exile gehen zu Ende, und Jizchaks Brunnen bleibt.</p>',
       },
       {
         h: 'Jagen mit Gestohlenem',
@@ -436,7 +436,7 @@ const de: LessonText = {
       },
       {
         h: 'Der Duft von Pessach',
-        b: '<p><span class="he">וירח</span> = 6 + 10 + 200 + 8 = 224 = <span class="he">יום פסח היה</span>. <span class="he">ריח</span> = 200 + 10 + 8 = 218 = <span class="he">ליל פסח</span>.</p><p>Raschi: Von Jaakows Kleidern kam der Duft des Gartens Eden.</p><p class="expl"><b>Erklärung.</b> Jizchak segnete Jaakow an Pessach — an dem Fest, an dem G-tt später seine Nachkommen in die Freiheit führen wird.</p>',
+        b: '<p><b>Kommentar 1 · „Und er roch“</b></p><p><span class="he">וירח</span> = 6 + 10 + 200 + 8 = 224<br>„und er roch“</p><p><span class="he">יום פסח היה</span> = 224<br>„es war der Tag von Pessach“</p><p class="expl"><b>Erklärung.</b> Jizchak segnete Jaakow am Tag von Pessach.</p><p><b>Kommentar 2 · „Duft“</b></p><p><span class="he">ריח</span> = 200 + 10 + 8 = 218<br>„Duft“</p><p><span class="he">ליל פסח</span> = 218<br>„die Nacht von Pessach“</p><p>Raschi: Von Jaakows Kleidern kam der Duft des Gartens Eden.</p><p class="expl"><b>Erklärung.</b> Der Segen kam an Pessach — an dem Fest, an dem G-tt später Jaakows Nachkommen in die Freiheit führen wird.</p>',
       },
       {
         h: 'Wer war es denn?',
