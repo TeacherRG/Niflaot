@@ -815,11 +815,11 @@ const ROWS: Row[] = [
     t: { ru: 'Ґемшех 5666', en: 'Hemshech 5666', de: 'Hemschech 5666' },
     mean: { ru: '«Продолжение» 5666 года', en: '"The Continuation" of 5666', de: '„Die Fortsetzung" von 5666' },
     ak: 'rashab',
-    d: ['range', 1905, 1906],
+    d: ['range', 1905, 1908],
     dn: {
-      ru: '1905–1906 (5666); части и полные издания — позднее',
-      en: '1905–1906 (5666); parts and full editions later',
-      de: '1905–1906 (5666); Teile und vollständige Ausgaben später',
+      ru: 'Начат в Рош ґа-Шана 5666 (1905), продолжался до 5668 (1908); издан позднее',
+      en: 'Begun on Rosh Hashanah 5666 (1905), continued until 5668 (1908); published later',
+      de: 'Begonnen an Rosch Haschana 5666 (1905), fortgesetzt bis 5668 (1908); später herausgegeben',
     },
     pl: { ru: 'Любавичи', en: 'Lubavitch', de: 'Lubawitsch' },
     s: {
