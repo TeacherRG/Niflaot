@@ -215,6 +215,16 @@ function Site() {
   useEffect(installFootnoteNavigation, []);
   useEffect(installLangMarkup, []);
   useEffect(installTitleSync, []);
+  // after moving to a page its buttons «press» once (html.btn-hello, styles.css) — so it is clear they are buttons
+  useEffect(() => {
+    const html = document.documentElement;
+    html.classList.add('btn-hello');
+    const t = setTimeout(() => html.classList.remove('btn-hello'), 1600);
+    return () => {
+      clearTimeout(t);
+      html.classList.remove('btn-hello');
+    };
+  }, [route]);
   const [panel, open] = useState<Panel>(null);
   const [slug, view, variant] = route.split('/');
   const lesson = slug ? findLesson(slug) : undefined;

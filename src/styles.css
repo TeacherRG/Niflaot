@@ -117,6 +117,21 @@ a{color:inherit}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .btn.ghost:hover:not(:disabled){border-color:var(--gold);color:var(--gold);background:transparent}
 .btn:disabled{opacity:.4;cursor:default}
+/* Кнопки — объёмные на всём сайте (владелец, 13.12.2026: «такие же объёмные кнопки на всём сайте», как в курсе книг):
+   снизу «подставка» — тень без размытия, нажатие опускает кнопку на неё; после перехода на страницу кнопки один раз «нажимаются»
+   (`html.btn-hello` ставит App.tsx на 1,6 с — кнопки, появившиеся позже, например в игре, не мигают). */
+.btn,.add-course-btn,.hp-btn{--lift:4px;--base:rgba(0,0,0,.28);
+  box-shadow:0 var(--lift) 0 var(--base),0 calc(var(--lift) + 4px) 12px -4px rgba(20,26,51,.28);
+  transition:transform .08s ease,box-shadow .08s ease,background .15s,color .15s,border-color .15s}
+.btn:not(.ghost){--base:#000}
+.add-course-btn{--base:color-mix(in srgb,var(--tchelet) 55%,#000)}
+.hp-btn{--base:color-mix(in srgb,var(--tchelet-deep) 55%,#000)}
+.btn:disabled{--lift:0px}
+.btn:active:not(:disabled),.add-course-btn:active,.hp-btn:active:not(:disabled){transform:translateY(var(--lift));box-shadow:0 0 0 var(--base)}
+@keyframes btn-press{0%,100%{transform:none}35%,55%{transform:translateY(var(--lift));box-shadow:0 0 0 var(--base)}}
+html.btn-hello .btn:not(:disabled),html.btn-hello .add-course-btn,html.btn-hello .hp-btn{animation:btn-press .45s ease .3s both}
+@media (prefers-reduced-motion:reduce){.btn,.add-course-btn,.hp-btn{transition:none}html.btn-hello .btn,html.btn-hello .add-course-btn,html.btn-hello .hp-btn{animation:none}}
+@media print{.btn,.add-course-btn,.hp-btn{box-shadow:none;animation:none}}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .opt{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:12px;text-align:center;color:var(--ink);display:grid;gap:3px;transition:border-color .15s,box-shadow .15s}
 .opt:hover:not(:disabled){border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
