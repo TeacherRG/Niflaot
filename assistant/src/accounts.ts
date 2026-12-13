@@ -18,7 +18,7 @@ import { mergeSnapshots, summarize, type Snapshot } from '../../src/core/sync';
 import { GIFT_AGE_DAYS, GIFT_DAY, GIFT_MAX, GIFT_ROUND, PUSHKA_TARGET, isCause, pushkaAdd, winningCause, type PushkaState } from '../../src/core/coinsRules';
 import { DREIDEL_REWARD_GAMES, DREIDEL_REWARD_MAX } from '../../src/core/dreidelRules';
 import { balance as coinBalance, normCoins, type CoinStore } from '../../src/core/coinsRules';
-import { botRows, isBotNick } from '../../src/core/leaderBots';
+import { botRows, isBotNick, placeOf } from '../../src/core/leaderBots';
 import { REPLY_MAX, REVIEW_MAX, REVIEW_MIN, REVIEWS_SHOWN, cleanReview, hasLink, summarizeStars, validStars, type Review, type ReviewList } from '../../src/core/reviewRules';
 
 export interface MailEnv {
@@ -87,6 +87,8 @@ type User = {
   /** when the account was made */
   created: number;
 };
+type BoardKey = 'points' | 'streak' | 'days';
+type BoardRow = { id: string; nick: string; bot: boolean; points: number; streak: number; days: number };
 const active = (u: User) => !!u.nick && (u.age === 'adult' || (u.age === 'child' && u.parent_ok === 1));
 
 /* ───── emails ───── */
@@ -678,11 +680,12 @@ export class Accounts extends DurableObject<MailEnv> {
     // the public leaderboard (владелец, 13.12.2026): everyone who agreed to be shown and the first players (src/core/leaderBots.ts);
     // the admin (the same GitHub token as /stats) sees the bots marked
     if (path === '/leaders' && !url.searchParams.get('class')) {
-      const admin = req.headers.has('Authorization') && (await this.admin(req));
-      if (admin) return json(this.leaders(null, true));
+      // a signed-in account also gets its own place (`#/account`); otherwise the admin's GitHub token — the bots marked
+      const me = req.headers.has('Authorization') ? await this.user(req) : null;
+      if (!me && req.headers.has('Authorization') && (await this.admin(req))) return json(this.leaders(null, true));
       // the same for a minute: every open page asks, the table is a scan of all accounts
-      if (!this.board || this.board.t < Date.now() - 60_000) this.board = { t: Date.now(), v: this.leaders(null) };
-      return json(this.board.v);
+      if (!this.board || this.board.t < Date.now() - 60_000) this.board = { t: Date.now(), v: this.leaders(null), rows: this.boardRows(null) };
+      return json(me && active(me) ? { ...this.board.v, mine: this.placeFor(me, this.board.rows) } : this.board.v);
     }
     if (path === '/stats') {
       if (!(await this.admin(req))) return fail('admin', 403);
@@ -1026,7 +1029,7 @@ export class Accounts extends DurableObject<MailEnv> {
    * site's repository. Checked at GitHub; a token that passed is remembered (as a hash) for 10 minutes.
    */
   private admins = new Map<string, number>();
-  private board: { t: number; v: ReturnType<Accounts['leaders']> } | null = null;
+  private board: { t: number; v: ReturnType<Accounts['leaders']>; rows: BoardRow[] } | null = null;
   private reviewCache: { t: number; v: ReviewList } | null = null;
 
   private reviewRows(where: string, args: unknown[], limit = REVIEWS_SHOWN): Review[] {
@@ -1093,21 +1096,25 @@ export class Accounts extends DurableObject<MailEnv> {
     };
   }
 
-  /** top 20 by points and by «Гематрия дня» streak; only active accounts that agreed to be shown (or a class's members); the public one — with the bots */
-  private leaders(cls: string | null, admin = false) {
-    const where = cls
-      ? `JOIN members m ON m.user = u.id AND m.class = ?`
-      : '';
-    const rows = this.sql
-      .exec<{ nick: string; summary: string }>(
-        `SELECT u.nick, p.summary FROM users u JOIN progress p ON p.user = u.id ${where}
+  /** everyone in a table (or a class's members): active accounts that agreed to be shown; the public one — with the bots */
+  private boardRows(cls: string | null): BoardRow[] {
+    const where = cls ? `JOIN members m ON m.user = u.id AND m.class = ?` : '';
+    const rows: BoardRow[] = this.sql
+      .exec<{ id: string; nick: string; summary: string }>(
+        `SELECT u.id, u.nick, p.summary FROM users u JOIN progress p ON p.user = u.id ${where}
          WHERE u.nick IS NOT NULL AND (u.age = 'adult' OR u.parent_ok = 1) ${cls ? '' : 'AND u.board = 1'}`,
         ...(cls ? [cls] : []),
       )
       .toArray()
-      .map((r) => ({ nick: r.nick, bot: false, ...JSON.parse(r.summary) }));
-    if (!cls) rows.push(...botRows(new Date().toISOString().slice(0, 10)).map((b) => ({ ...b, bot: true })));
-    const top = (k: 'points' | 'streak' | 'days') =>
+      .map((r) => ({ id: r.id, nick: r.nick, bot: false, ...JSON.parse(r.summary) }));
+    if (!cls) rows.push(...botRows(new Date().toISOString().slice(0, 10)).map((b) => ({ id: '', ...b, bot: true })));
+    return rows;
+  }
+
+  /** top 20 by points and by «Гематрия дня» streak and days */
+  private leaders(cls: string | null, admin = false) {
+    const rows = this.boardRows(cls);
+    const top = (k: BoardKey) =>
       rows
         .filter((r) => r[k] > 0)
         .sort((a, b) => b[k] - a[k] || a.nick.localeCompare(b.nick))
@@ -1115,4 +1122,14 @@ export class Accounts extends DurableObject<MailEnv> {
         .map((r) => (admin && r.bot ? { nick: r.nick, v: r[k], bot: true } : { nick: r.nick, v: r[k] }));
     return { points: top('points'), streak: top('streak'), days: top('days') };
   }
+
+  /** the account's own place in each table — also when its nickname is hidden from it (then only the account sees it) */
+  private placeFor(u: User, rows: BoardRow[]) {
+    const p = this.one<{ summary: string }>('SELECT summary FROM progress WHERE user = ?', u.id);
+    const own = p ? JSON.parse(p.summary) : {};
+    const others = rows.filter((r) => r.id !== u.id);
+    const k3 = ['points', 'streak', 'days'] as const;
+    return Object.fromEntries(k3.map((k) => [k, placeOf(others.map((r) => r[k] ?? 0), Number(own[k]) || 0)])) as Record<BoardKey, ReturnType<typeof placeOf>>;
+  }
+
 }

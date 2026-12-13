@@ -15,6 +15,7 @@ import { isSynced, mergeSnapshots, summarize, type Snapshot } from './sync';
 import { dailyNumber, loadResults, streak } from './daily';
 import type { Locale } from '../i18n';
 import type { Review, ReviewList } from './reviewRules';
+import type { Place } from './leaderBots';
 
 const STORE = 'niflaot:account';
 // the same server as the AI teacher; read here directly — assistant.ts imports this module
@@ -39,6 +40,8 @@ export interface Leaders {
   points: { nick: string; v: number; bot?: true }[];
   streak: { nick: string; v: number; bot?: true }[];
   days: { nick: string; v: number; bot?: true }[];
+  /** a signed-in account's own place (src/core/leaderBots.ts, placeOf) */
+  mine?: Record<'points' | 'streak' | 'days', Place>;
 }
 export interface ClassView {
   class: { id: string; name: string; code: string };
@@ -237,6 +240,8 @@ export async function leaders(cls?: string, githubToken?: string): Promise<Leade
   if (!res.ok) throw new AccountError(data.error ?? 'failed', res.status);
   return data as Leaders;
 }
+/** the whole table with the account's own place in it (`#/account`) */
+export const myLeaders = () => api<Leaders>('/leaders');
 export const createClass = async (name: string) => set({ me: await api<Me>('/class', { body: { name } }) });
 export const joinClass = async (code: string) => set({ me: await api<Me>('/class/join', { body: { code } }) });
 export const leaveClass = async (id: string) => set({ me: await api<Me>('/class/leave', { body: { id } }) });

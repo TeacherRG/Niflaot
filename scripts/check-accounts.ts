@@ -175,6 +175,12 @@ if (sanitizeHtml(fine) !== fine) err(`sanitize: the site's own markup must stay:
   for (const s of ['Учусь на niflaot.app каждый день', 'Отлично! 5/5. Спасибо.', 'https://niflaot.app/#/reviews']) if (hasLink(s)) err(`reviews: not a link: ${s}`);
   const sum = summarizeStars([5, 5, 4, 1, 7, 0]);
   if (sum.count !== 4 || sum.avg !== 3.8 || sum.dist.join() !== '1,0,0,1,2') err(`reviews: summarizeStars → ${JSON.stringify(sum)}`);
+  const { placeOf } = await import('../src/core/leaderBots');
+  const pl = placeOf([120, 80, 80, 40, 0], 60);
+  if (pl.rank !== 4 || pl.total !== 5 || pl.toFirst !== 61 || pl.toNext !== 21) err(`leaders: placeOf → ${JSON.stringify(pl)}`);
+  const first = placeOf([50, 50], 90);
+  if (first.rank !== 1 || first.toFirst !== 0 || first.toNext !== 0) err(`leaders: first place → ${JSON.stringify(first)}`);
+  if (placeOf([90], 90).rank !== 1) err('leaders: an equal value shares the place');
   if (validStars(0) || validStars(6) || validStars(2.5) || !validStars(3)) err('reviews: stars 1–5');
   if (errors.length) {
     console.error(errors.map((e) => '✗ ' + e).join('\n'));

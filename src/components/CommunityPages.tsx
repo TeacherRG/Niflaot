@@ -18,7 +18,7 @@ export function LeadersPage({ cls, token }: { cls?: string; token?: string }) {
   const { me } = useAccount();
   const [data, setData] = useState<Leaders | null>(null);
   const [err, setErr] = useState(false);
-  const [tab, setTab] = useState<keyof Leaders>('points');
+  const [tab, setTab] = useState<'points' | 'streak' | 'days'>('points');
   const className = cls ? me?.classes.find((c) => c.id === cls)?.name : undefined;
   useTitle(t('leaders.title'));
 

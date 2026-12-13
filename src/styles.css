@@ -5869,3 +5869,9 @@ html[dir='rtl'] .hp-arr-back,html[dir='rtl'] .hp-arr{display:inline-block;transf
 .rv-admin.hidden{opacity:.7}
 .rv-empty{text-align:center;padding:14px 0}
 @media (max-width:480px){.rv-sum{grid-template-columns:1fr}.rv-avg{min-width:0}}
+/* «Таблица лидеров» в кабинете (MyLeaders.tsx) */
+.my-lead .leaders{margin-top:10px}
+.my-lead-gap{background:none!important;justify-content:center;color:var(--muted);padding:0!important;display:block!important;text-align:center}
+.my-lead-place{font-weight:600;margin:12px 0 4px!important}
+.my-lead-goal{margin:0 0 10px;padding-inline-start:18px;color:var(--ink)}
+p.my-lead-goal{padding:0;color:var(--ok-deep,var(--ink))}
