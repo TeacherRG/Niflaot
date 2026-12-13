@@ -421,51 +421,51 @@ const en: LessonText = {
     items: [
       {
         h: '“Where his father had lived”',
-        b: '<p><span class="he">מגורי אביו</span> = 259 + 19 = 278 = <span class="he">זה חברון</span>.</p><p>Yaakov settled where Yitzchak had lived — in Chevron, where Avraham and Sarah lived and are buried. Of Esav it says “and he went,” and of Yaakov — “and he settled.”</p><p class="expl"><b>Explanation.</b> One who holds on to the place and the path of his parents “settles” firmly.</p>',
+        b: '<p><span class="he">מגורי אביו</span> = 259 + 19 = 278<br>“where his father had lived”</p><p><span class="he">זה חברון</span> = 278<br>“this is Chevron”</p><p>Yaakov settled where Yitzchak had lived — in Chevron, where Avraham and Sarah lived and are buried. Of Esav it says “and he went,” and of Yaakov — “and he settled.”</p><p class="expl"><b>Explanation.</b> One who holds on to the place and the path of his parents “settles” firmly.</p>',
       },
       {
         h: 'Evil talk',
-        b: '<p><span class="he">דבתם</span> = 4 + 2 + 400 + 40 = 446 = <span class="he">מות</span>.</p><p>Evil speech kills three: the one who says it, the one who listens and the one it is about.</p><p class="expl"><b>Explanation.</b> Yosef’s story begins with bad words — and we see how much trouble they brought the whole family.</p>',
+        b: '<p><span class="he">דבתם</span> = 4 + 2 + 400 + 40 = 446<br>“their evil talk”</p><p><span class="he">מות</span> = 446<br>“death”</p><p>Evil speech kills three: the one who says it, the one who listens and the one it is about.</p><p class="expl"><b>Explanation.</b> Yosef’s story begins with bad words — and we see how much trouble they brought the whole family.</p>',
       },
       {
         h: 'A lad',
-        b: '<p><span class="he">נער</span> = 50 + 70 + 200 = 320 = <span class="he">שוטה</span>.</p><p>The Baal HaTurim recalls Proverbs: “and one who spreads slander is a fool” (Proverbs 10:18). Yosef was young and brought his father bad reports of his brothers.</p><p class="expl"><b>Explanation.</b> Wisdom is not in knowing bad things about others but in not repeating them.</p>',
+        b: '<p><span class="he">נער</span> = 50 + 70 + 200 = 320<br>“a lad”</p><p><span class="he">שוטה</span> = 320<br>“a fool”</p><p>The Baal HaTurim recalls Proverbs: “and one who spreads slander is a fool” (Proverbs 10:18). Yosef was young and brought his father bad reports of his brothers.</p><p class="expl"><b>Explanation.</b> Wisdom is not in knowing bad things about others but in not repeating them.</p>',
       },
       {
         h: 'A ward of the Torah',
-        b: '<p>The last letters of <span class="he">בן זקנים הוא לו</span>: ן, ם, א, ו — <span class="he">אמון</span>, “a ward.”</p><p>So the Torah calls itself: “I was with Him as a ward” (Proverbs 8:30). Yaakov handed Yosef the secrets of the Torah.</p><p class="expl"><b>Explanation.</b> “The son of his old age” is the one to whom his old father handed down all he had learnt in his life.</p>',
+        b: '<p>The last letters of the words <span class="he">בן זקנים הוא לו</span> (“a son of old age was he to him”) spell the word <span class="he">אמון</span> — “a ward.”</p><p>So the Torah calls itself: “I was with Him as a ward” (Proverbs 8:30). Yaakov handed Yosef the secrets of the Torah.</p><p class="expl"><b>Explanation.</b> “The son of his old age” is the one to whom his old father handed down all he had learnt in his life.</p>',
       },
       {
         h: 'A secret and the Mishnah',
-        b: '<p><span class="he">זקנים</span> = 7 + 100 + 50 + 10 + 40 = 207 = <span class="he">רז</span> = <span class="he">זר</span>.</p><p>“Raz” is a secret of the Torah; “zer” is a crown: “the crown of the elders is their children’s children” (Proverbs 17:6). And the five letters of <span class="he">זקנים</span> are five orders of the Mishnah: Zera’im, Kodashim, Nashim, Yeshu’ot (Nezikin), Mo’ed.</p><p class="expl"><b>Explanation.</b> Yaakov taught Yosef both the open Torah and its secrets.</p>',
+        b: '<p><b>Comment 1 · gematria</b></p><p><span class="he">זקנים</span> = 7 + 100 + 50 + 10 + 40 = 207<br>“old age”</p><p><span class="he">רז</span> = 207<br>“a secret”</p><p><span class="he">זר</span> = 207<br>“a crown”</p><p>“Raz” is a secret: the father handed Yosef the secrets of the Torah. “Zer” is a crown: “the crown of the elders is their children’s children” (Proverbs 17:6).</p><p class="expl"><b>Explanation.</b> “The son of old age” received the secrets of the Torah from his father.</p><p><b>Comment 2 · acronym</b></p><p>The five letters of the word “zekunim” are the first letters of the five orders of the Mishnah: Zera’im, Kodashim, Nashim, Yeshu’ot (Nezikin), Mo’ed.</p><p class="expl"><b>Explanation.</b> Together with the secrets, the father also taught Yosef the open Torah.</p>',
       },
       {
         h: 'The coat of many colors',
-        b: '<p><span class="he">פסים</span> = 80 + 60 + 10 + 40 = 190 = <span class="he">קץ</span> = <span class="he">פס יד לו</span>.</p><p>The acronym of <span class="he">פסים</span>: Potiphar, traders, Yishme’elim, Midyanim. Without the <span class="he">פ</span> (80) — <span class="he">סים</span> = 110: the years Yosef lived; and he ruled for 80 years.</p><p class="expl"><b>Explanation.</b> One coat — and all of Yosef’s future story is in it. Nothing happens by chance.</p>',
+        b: '<p><b>Comment 1 · acronym</b></p><p>The four letters of the word “pasim” are the first letters of the words: Potiphar, traders, Yishme’elim, Midyanim.</p><p class="expl"><b>Explanation.</b> One coat names everyone through whose hands Yosef will pass.</p><p><b>Comment 2 · gematria</b></p><p><span class="he">פסים</span> = 80 + 60 + 10 + 40 = 190<br>“of many colors”</p><p><span class="he">קץ</span> = 190<br>“the end, the set time”</p><p><span class="he">פס יד לו</span> = 190<br>“a sleeve to his wrist”</p><p>Because of Yosef the Children of Israel went down to Egypt and were enslaved — and G-d will take 190 years — the number of “ketz” — off the time of slavery.</p><p><span class="he">סים</span> = 110<br>“pasim” without its first letter, pe (80)</p><p>Yosef lived 110 years, and he ruled for 80 years.</p><p class="expl"><b>Explanation.</b> One coat — and all of Yosef’s future story is in it. Nothing happens by chance.</p>',
       },
       {
         h: 'Peaceably — without a letter',
-        b: '<p>The Baal HaTurim writes <span class="he">אותו</span> in full, with a <span class="he">ו</span> (in the Torah it is <span class="he">אתו</span>): <span class="he">אותו אהב אביהם מכל אחיו</span> = 413 + 8 + 58 + 90 + 25 = 594 = <span class="he">שגלה סוד לו בלבד ולא להם</span>.</p><p>“Peaceably” is written without the letter ו: <span class="he">לשלם</span> = 30 + 300 + 30 + 40 = 400 = <span class="he">ת</span> — 400 years of slavery.</p><p class="expl"><b>Explanation.</b> From the brothers’ quarrel grew a long exile. A peaceful word today guards against great trouble tomorrow.</p>',
+        b: '<p><b>Comment 1 · gematria</b></p><p>The Baal HaTurim writes the word “him” in full, with the letter vav (in the Torah it is without it).</p><p><span class="he">אותו אהב אביהם מכל אחיו</span> = 413 + 8 + 58 + 90 + 25 = 594<br>“that their father loved him more than all his brothers”</p><p><span class="he">שגלה סוד לו בלבד ולא להם</span> = 594<br>“that he revealed a secret to him alone and not to them”</p><p class="expl"><b>Explanation.</b> The father’s special love was that he entrusted a secret to Yosef alone.</p><p><b>Comment 2 · “peaceably” without a letter</b></p><p><span class="he">לשלם</span> = 30 + 300 + 30 + 40 = 400<br>“peaceably” — written without the letter vav</p><p>400 is the letter tav: 400 years of slavery.</p><p class="expl"><b>Explanation.</b> From the brothers’ quarrel grew a long exile. A peaceful word today guards against great trouble tomorrow.</p>',
       },
       {
         h: 'From the valley of Chevron',
-        b: '<p><span class="he">עמק</span> = 70 + 40 + 100 = 210 = <span class="he">רדו</span>.</p><p>The Children of Israel were in Egypt 210 years. Yaakov saw Yosef off with words of Torah — and twenty-two years later Yosef sent wagons for his father (Genesis 45:27).</p><p class="expl"><b>Explanation.</b> Part from a friend with a kind word — so he will remember you.</p>',
+        b: '<p><span class="he">עמק</span> = 70 + 40 + 100 = 210<br>“valley”</p><p><span class="he">רדו</span> = 210<br>“go down”</p><p>The Children of Israel were in Egypt 210 years. Yaakov saw Yosef off with words of Torah — and twenty-two years later Yosef sent wagons for his father (Genesis 45:27).</p><p class="expl"><b>Explanation.</b> Part from a friend with a kind word — so he will remember you.</p>',
       },
       {
         h: 'The seed of Avraham',
-        b: '<p>The last letters of <span class="he">בפתח עינים אשר</span>: ח, ם, ר — <span class="he">רמח</span> = 200 + 40 + 8 = 248 = <span class="he">אברהם</span>.</p><p>Tamar prayed: “May it be His will that I merit the seed of Avraham.”</p><p class="expl"><b>Explanation.</b> Tamar thought not of herself but of the future of the family — and the kingdom of the house of David came from her.</p>',
+        b: '<p>The last letters of the words <span class="he">בפתח עינים אשר</span> (“at the entrance of Einayim, which…”) spell the word <span class="he">רמח</span>.</p><p><span class="he">רמח</span> = 200 + 40 + 8 = 248</p><p><span class="he">אברהם</span> = 248<br>“Avraham”</p><p>Tamar prayed: “May it be His will that I merit the seed of Avraham.”</p><p class="expl"><b>Explanation.</b> Tamar thought not of herself but of the future of the family — and the kingdom of the house of David came from her.</p>',
       },
       {
         h: '“Please recognize”',
-        b: '<p>The last letters of <span class="he">הכר נא למי החתמת</span>: ר, א, י, ת — <span class="he">תירא</span>, “fear.”</p><p>Tamar told Yehudah: “Fear G-d — and admit it.” And Yehudah said: “She is more righteous than I” (Genesis 38:26).</p><p class="expl"><b>Explanation.</b> Admitting a mistake in front of everyone is hard — and that is real strength.</p>',
+        b: '<p>The last letters of the words <span class="he">הכר נא למי החתמת</span> (“please recognize whose seal this is”) spell the word <span class="he">תירא</span> — “fear.”</p><p>Tamar told Yehudah: “Fear G-d — and admit it.” And Yehudah said: “She is more righteous than I” (Genesis 38:26).</p><p class="expl"><b>Explanation.</b> Admitting a mistake in front of everyone is hard — and that is real strength.</p>',
       },
       {
         h: 'Peretz is David',
-        b: '<p><span class="he">פרץ</span> in atbash is <span class="he">וגה</span> = 6 + 3 + 5 = 14 = <span class="he">דוד</span>.</p><p>“How you have burst through” — a hint that a king breaks through a fence to make a way for himself. King David will descend from Peretz (Ruth 4:18–22).</p><p class="expl"><b>Explanation.</b> A story that began with shame led to King David.</p>',
+        b: '<p>In atbash the name “Peretz” becomes the word <span class="he">וגה</span>.</p><p><span class="he">וגה</span> = 6 + 3 + 5 = 14</p><p><span class="he">דוד</span> = 14<br>“David”</p><p>“How you have burst through” — a hint that a king breaks through a fence to make a way for himself. King David will descend from Peretz (Ruth 4:18–22).</p><p class="expl"><b>Explanation.</b> A story that began with shame led to King David.</p>',
       },
       {
         h: 'Seventy languages',
-        b: '<p>The last letters of <span class="he">וכל יש לו נתן בידו</span>: ל, ש, ו, ן, ו — <span class="he">לשונו</span>, “his tongue.”</p><p>The angel Gavriel taught Yosef seventy languages — and that is why he succeeded in everything in Potiphar’s house.</p><p class="expl"><b>Explanation.</b> Even as a slave in a foreign land Yosef did not give up — and knowledge opened doors for him.</p>',
+        b: '<p>The last letters of the words <span class="he">וכל יש לו נתן בידו</span> (“and all that he had he gave into his hand”) spell the word <span class="he">לשונו</span> — “his tongue.”</p><p>The angel Gavriel taught Yosef seventy languages — and that is why he succeeded in everything in Potiphar’s house.</p><p class="expl"><b>Explanation.</b> Even as a slave in a foreign land Yosef did not give up — and knowledge opened doors for him.</p>',
       },
     ],
   },
