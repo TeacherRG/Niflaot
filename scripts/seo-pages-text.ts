@@ -90,7 +90,7 @@ export const DREIDEL: SeoText & { letters: Record<'nun' | 'gimel' | 'hei' | 'shi
   },
 };
 
-export const SIDDUR: SeoText & { prayersH: T; prayer: Record<'shacharit' | 'hallel' | 'rabbeinu-tam' | 'musaf' | 'chanukah' | 'mincha' | 'maariv' | 'havdalah' | 'bedtime' | 'tefilat-haderech' | 'birkat-hamazon' | 'geula' | 'beginners', T> } = {
+export const SIDDUR: SeoText & { prayersH: T; prayer: Record<'shacharit' | 'hallel' | 'rabbeinu-tam' | 'musaf' | 'chanukah' | 'mincha' | 'maariv' | 'havdalah' | 'bedtime' | 'tefilat-haderech' | 'birkat-hamazon' | 'geula' | 'beginners' | 'kids', T> } = {
   title: {
     ru: 'Сидур онлайн с транслитом и переводом — нусах Хабад',
     en: 'Siddur online with transliteration and translation — Chabad',
@@ -144,6 +144,7 @@ export const SIDDUR: SeoText & { prayersH: T; prayer: Record<'shacharit' | 'hall
     bedtime: { ru: 'Криат Шма аль ґа-мита — Шма перед сном', en: 'Kriat Shema al Hamitah — the bedtime Shema', de: 'Kriat Schma al ha-Mita — das Schma vor dem Schlafen' },
     'birkat-hamazon': { ru: 'Биркат ґа-мазон — благословение после еды', en: 'Birkat Hamazon — the blessing after meals', de: 'Birkat ha-Mason — der Segen nach dem Essen' },
     beginners: { ru: 'Для начинающих', en: 'For beginners', de: 'Für den Anfang' },
+    kids: { ru: 'Для детей и 12 псуким Ребе', en: 'For children and the Rebbe’s 12 Pesukim', de: 'Für Kinder und die 12 Pesukim des Rebben' },
   },
   faq: {
     ru: [
