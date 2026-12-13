@@ -2155,6 +2155,7 @@ const de: Messages = {
   'leaders.whole': "Die ganze Tabelle",
   'rv.title': "Bewertungen",
   'rv.menuSub': "Was Lernende sagen — und deine Bewertung",
+  'rv.cta': "Hat dir die Lektion gefallen? Schreib eine Bewertung",
   'rv.sub': "Was Menschen sagen, die mit Niflaot lernen. Schreib auch du — was dir gefällt, was fehlt, was wir verbessern sollen: Wir lesen jede Bewertung.",
   'rv.count': {"one": "{n} Bewertung", "other": "{n} Bewertungen"},
   'rv.empty': "Noch keine Bewertungen — sei die oder der Erste!",

@@ -237,6 +237,9 @@ export function Final({
     </section>
     <DailyReminder compact />
     <Subscribe mini />
+    <p className="final-review">
+      <a href="#/reviews">💬 {t('rv.cta')} →</a>
+    </p>
     </>
   );
 }
