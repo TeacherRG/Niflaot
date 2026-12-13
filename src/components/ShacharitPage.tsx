@@ -99,7 +99,7 @@ interface Line {
  * Амиды, ⟦p⟧ — молитвы и благословения других разделов; ⟦pr-<ключ>⟧ — то же с названием над чертой (`siddur.p.<ключ>`). Название — не слово.
  */
 const BLESSING = /^(b\d+|bmusaf|after|p)$/;
-const PRAYER_NAME = /^pr-([a-z-]+)$/;
+const PRAYER_NAME = /^pr-([a-z0-9-]+)$/;
 const TOKEN = new RegExp(`⟦\\?(!?)([a-z0-9]+)⟧|⟦/⟧|⟦([a-z0-9-]+)⟧|${HEBREW_WORD.source}`, 'gu');
 /** что показывать: условия дня; `null` — всё, как в сидуре (с пометками) */
 type Shown = ReadonlySet<string> | null;

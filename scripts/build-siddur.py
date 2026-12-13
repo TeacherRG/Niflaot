@@ -237,6 +237,10 @@ TITLES = {
     'שש זכירות': ('Шесть напоминаний · «Шеш зехирот»', 'The Six Remembrances · Shesh Zechirot', 'Die sechs Erinnerungen · Schesch Sechirot'),
     'הבדלה': ('Авдала · над бокалом', 'Havdalah · over the cup', 'Hawdala · über dem Becher'),
     'ויתן לך': ('«Ве-йитен леха»', 'Veyiten Lecha', 'We-jiten lecha'),
+    'ברכות הבוקר לילדים': ('Утренние благословения для детей', 'Morning blessings for children', 'Morgensegen für Kinder'),
+    'ברכות הסעודה לילדים': ('Благословения на еду для детей', 'Blessings at meals for children', 'Segen beim Essen für Kinder'),
+    'קריאת שמע על המטה לילדים': ('«Шма» перед сном для детей', 'Shema at bedtime for children', '«Schma» vor dem Schlafen für Kinder'),
+    'י״ב פסוקים': ('12 псуким Ребе', 'The Rebbe\'s 12 Pesukim', 'Die 12 Pesukim des Rebben'),
     'בריך רחמנא': ('Брих рахамана · коротко после хлеба', 'Brich Rachamana · short blessing after bread', 'Brich Rachamana · kurz nach dem Brot'),
 }
 PRAYERS = {'shacharit': SHACHARIT, 'hallel': HALLEL, 'rabbeinu-tam': RABBEINU_TAM, 'musaf': MUSAF, 'chanukah': CHANUKAH, 'mincha': MINCHA, 'maariv': MAARIV, 'bedtime': BEDTIME, 'tefilat-haderech': DERECH, 'birkat-hamazon': BIRKAT}
@@ -667,6 +671,71 @@ def beginners(built: dict[str, list]) -> list:
     return out
 
 
+# «Для детей» (владелец, 13.12.2026: «для начинающих — страничку для детей, и 12 псуким Ребе»; образец — страница детского сидура Хабада):
+# утренние благословения, благословения трапезы и «Шма» перед сном для маленьких детей, потом «12 псуким» — 12 стихов и слов мудрецов,
+# которые Ребе в 5736 году предложил выучить наизусть каждому ребёнку (текст — плакаты Merkos 302 «12 Pesukim», прислал владелец, и chabad.org;
+# стихи Торы — из кодекса). Имя в стихах — как везде в сидуре (יְיָ, אֱלֹהִים), в словах Тании — הַשֵּׁם, как на плакатах Merkos 302 (в Тании — ה׳). Раввином не проверено.
+KIDS_TITLES = ('ברכות הבוקר לילדים', 'ברכות הסעודה לילדים', 'קריאת שמע על המטה לילדים', 'י״ב פסוקים')
+CANT = re.compile('[\u0591-\u05AF\u05BD]')
+
+
+def verse(book: str, ref: str) -> str:
+    """один стих из кодекса Торы — без знаков кантилляции и «׃», Имя — יְיָ"""
+    v = CANT.sub('', torah_verses(book, ref, ref)).replace('׃', '').strip()
+    return v
+
+
+def kids(built: dict[str, list]) -> list:
+    plain = lambda x: re.sub(r'[\u0591-\u05C7]|⟦[^⟧]*⟧', '', x).strip()
+
+    def take(prayer: str, title: str, start: str, mark: str) -> str:
+        lines = next(x['lines'] for x in built[prayer] if x['title'] == title)
+        line = next(x for x in lines if plain(x).startswith(start))
+        return f'{mark} ' + re.sub(r'^(⟦[^⟧]*⟧\s*)+', '', line)
+
+    shema = lambda: [take('shacharit', 'ברכות קריאת שמע', 'שמע ישראל', '⟦pr-shema⟧'),
+                     take('shacharit', 'ברכות קריאת שמע', 'ברוך שם כבוד', ''),
+                     take('shacharit', 'ברכות קריאת שמע', 'ואהבת', '⟦p⟧')]
+    morning = [
+        '⟦kids-age⟧ ' + take('shacharit', 'השכמת הבוקר', 'מודה אני', '⟦pr-modeh-ani⟧'),
+        take('shacharit', 'ברכות השחר', 'ברוך אתה יי אלהינו מלך העולם אשר קדשנו במצותיו, וצונו על נטילת', '⟦kids-morning-wash⟧ ⟦p⟧'),
+        take('shacharit', 'ברכות השחר', 'ברוך אתה יי אלהינו מלך העולם, אשר בחר בנו', '⟦p⟧'),
+        '⟦p⟧ ' + verse('Deuteronomy', '33:4') + ':',
+        '⟦kids-tzitzit⟧ ⟦p⟧ ' + _BARUCH + ', אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו וְצִוָּנוּ עַל מִצְוַת צִיצִית:',
+        *shema(),
+    ]
+    meal = [
+        '⟦kids-wash⟧ ⟦p⟧ ' + _BARUCH + ', אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו וְצִוָּנוּ עַל נְטִילַת יָדָיִם:',
+        '⟦kids-bread⟧ ⟦p⟧ ' + _BARUCH + ', הַמּוֹצִיא לֶחֶם מִן הָאָרֶץ:',
+        '⟦kids-after⟧ ⟦pr-brich⟧ בְּרִיךְ רַחֲמָנָא אֱלָהָנָא מַלְכָּא דְעָלְמָא מָרָא דְהַאי פִּיתָא:',
+    ]
+    night = [*shema(), '⟦p⟧ בְּיָדְךָ אַפְקִיד רוּחִי, פָּדִיתָה אוֹתִי יְיָ אֵל אֱמֶת:']
+    torah = lambda book, ref: verse(book, ref) + ':'
+    pesukim = [
+        torah('Deuteronomy', '33:4'),
+        torah('Deuteronomy', '6:4'),
+        'בְּכָל דּוֹר וָדוֹר חַיָּב אָדָם לִרְאוֹת אֶת עַצְמוֹ כְּאִלּוּ הוּא יָצָא מִמִּצְרָיִם:',
+        'כָּל יִשְׂרָאֵל יֵשׁ לָהֶם חֵלֶק לָעוֹלָם הַבָּא, שֶׁנֶּאֱמַר: וְעַמֵּךְ כֻּלָּם צַדִּיקִים לְעוֹלָם יִירְשׁוּ אָרֶץ, '
+        'נֵצֶר מַטָּעַי מַעֲשֵׂה יָדַי לְהִתְפָּאֵר:',
+        torah('Deuteronomy', '30:14'),
+        'וְהִנֵּה הַשֵּׁם נִצָּב עָלָיו, וּמְלֹא כָל הָאָרֶץ כְּבוֹדוֹ, וּמַבִּיט עָלָיו וּבוֹחֵן כְּלָיוֹת וָלֵב אִם עוֹבְדוֹ כָּרָאוּי:',
+        torah('Genesis', '1:1'),
+        torah('Deuteronomy', '6:7'),
+        'יָגַעְתִּי וְלֹא מָצָאתִי — אַל תַּאֲמִין. לֹא יָגַעְתִּי וּמָצָאתִי — אַל תַּאֲמִין. יָגַעְתִּי וּמָצָאתִי — תַּאֲמִין:',
+        'וְאָהַבְתָּ לְרֵעֲךָ כָּמוֹךָ — רַבִּי עֲקִיבָא אוֹמֵר: זֶה כְּלָל גָּדוֹל בַּתּוֹרָה:',
+        'וְזֶה כָּל הָאָדָם וְתַכְלִית בְּרִיאָתוֹ וּבְרִיאַת כָּל הָעוֹלָמוֹת עֶלְיוֹנִים וְתַחְתּוֹנִים, לִהְיוֹת לוֹ דִּירָה זוֹ בַּתַּחְתּוֹנִים:',
+        'יִשְׂמַח יִשְׂרָאֵל בְּעוֹשָׂיו, פֵּירוּשׁ, שֶׁכָּל מִי שֶׁהוּא מִזֶּרַע יִשְׂרָאֵל יֵשׁ לוֹ לִשְׂמוֹחַ בְּשִׂמְחַת הַשֵּׁם, '
+        'אֲשֶׁר שָׂשׂ וְשָׂמֵחַ בְּדִירָתוֹ בַּתַּחְתּוֹנִים:',
+    ]
+    pesukim = [('⟦p12⟧ ' if i == 0 else '') + f'⟦pr-p12-{i + 1}⟧ {x}' for i, x in enumerate(pesukim)]
+    out = []
+    for title, lines in zip(KIDS_TITLES, (morning, meal, night, pesukim)):
+        ru, en, de = TITLES[title]
+        lines = [re.sub(r'^\s+', '', re.sub(r'  +', ' ', x)) for x in lines]
+        out.append({'key': f'Kids/{title}', 'title': title, 't': {'ru': ru, 'en': en, 'de': de}, 'lines': lines})
+    return out
+
+
 def data_tefillin() -> str:
     """благословение на тфилин руки (в Хабаде — одно, на руку): выгрузка, Shacharit/Tefillin/5"""
     raw = json.loads(SRC.read_text(encoding='utf-8'))['text']['Shacharit']['Tefillin'][5]
@@ -805,6 +874,7 @@ def main() -> None:
     sections = [{'key': f'Geula/{GEULA_TITLE}', 'title': GEULA_TITLE, 't': {'ru': ru, 'en': en, 'de': de}, 'lines': GEULA}]
     (OUT_DIR / 'geula-he.json').write_text(json.dumps({**out, 'sections': sections}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print(f'reading/siddur/geula-he.json: {len(sections)} sections')
+    geula_index = [{'title': s['title'], 't': s['t']} for s in sections]
     sections = []
     for title, lines in ((HAVDALAH_TITLE, HAVDALAH), (VAYITEN_TITLE, vayiten())):
         ru, en, de = TITLES[title]
@@ -812,7 +882,11 @@ def main() -> None:
     (OUT_DIR / 'havdalah-he.json').write_text(json.dumps({**out, 'sections': sections}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print(f'reading/siddur/havdalah-he.json: {len(sections)} sections')
     index['havdalah'] = [{'title': s['title'], 't': s['t']} for s in sections]
-    index = {k: index[k] for k in index if k != 'beginners'} | {'geula': [{'title': s['title'], 't': s['t']} for s in sections], 'beginners': index['beginners']}
+    index = {k: index[k] for k in index if k != 'beginners'} | {'geula': geula_index, 'beginners': index['beginners']}
+    sections = kids(built)
+    (OUT_DIR / 'kids-he.json').write_text(json.dumps({**out, 'sections': sections}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    print(f'reading/siddur/kids-he.json: {len(sections)} sections')
+    index['kids'] = [{'title': s['title'], 't': s['t']} for s in sections]
     # Чтение Торы в Минху поста (владелец, 07.12.2026): вынос свитка, благословения и поднятие — из раздела «קריאת התורה» Шахарита;
     # страница вставляет их перед Амидой вместе с отрывками дня (`withTorahReading` в ShacharitPage.tsx, текст — `fetch-torah.py`).
     # В Шахарите отрывки встают в сам раздел «קריאת התורה», файл не нужен. В меню «Разделы» (index.json) этого файла нет.

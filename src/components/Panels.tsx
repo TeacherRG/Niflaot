@@ -369,6 +369,7 @@ export function Panels() {
                   {link('#/reading/siddur/birkat-hamazon', num('ב', true), t('reading.birkat'))}
                   {link('#/reading/siddur/geula', num('ג', true), t('reading.geula'))}
                   {link('#/reading/siddur/beginners', num('א', true), t('reading.beginners'))}
+                  {link('#/reading/siddur/kids', num('ק', true), t('reading.kids'))}
                 </div>
               </details>
               {link('#/reading', num('ת', true), t('reading.menuItem'))}

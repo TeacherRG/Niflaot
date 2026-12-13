@@ -495,19 +495,11 @@
  ],
  "geula": [
   {
-   "title": "הבדלה",
+   "title": "ברכות בהתגלות משיח",
    "t": {
-    "ru": "Авдала · над бокалом",
-    "en": "Havdalah · over the cup",
-    "de": "Hawdala · über dem Becher"
-   }
-  },
-  {
-   "title": "ויתן לך",
-   "t": {
-    "ru": "«Ве-йитен леха»",
-    "en": "Veyiten Lecha",
-    "de": "We-jiten lecha"
+    "ru": "Благословения при раскрытии Машиаха",
+    "en": "Blessings upon the revelation of Moshiach",
+    "de": "Segenssprüche bei der Offenbarung des Moschiach"
    }
   }
  ],
@@ -534,6 +526,40 @@
     "ru": "Брих рахамана · коротко после хлеба",
     "en": "Brich Rachamana · short blessing after bread",
     "de": "Brich Rachamana · kurz nach dem Brot"
+   }
+  }
+ ],
+ "kids": [
+  {
+   "title": "ברכות הבוקר לילדים",
+   "t": {
+    "ru": "Утренние благословения для детей",
+    "en": "Morning blessings for children",
+    "de": "Morgensegen für Kinder"
+   }
+  },
+  {
+   "title": "ברכות הסעודה לילדים",
+   "t": {
+    "ru": "Благословения на еду для детей",
+    "en": "Blessings at meals for children",
+    "de": "Segen beim Essen für Kinder"
+   }
+  },
+  {
+   "title": "קריאת שמע על המטה לילדים",
+   "t": {
+    "ru": "«Шма» перед сном для детей",
+    "en": "Shema at bedtime for children",
+    "de": "«Schma» vor dem Schlafen für Kinder"
+   }
+  },
+  {
+   "title": "י״ב פסוקים",
+   "t": {
+    "ru": "12 псуким Ребе",
+    "en": "The Rebbe's 12 Pesukim",
+    "de": "Die 12 Pesukim des Rebben"
    }
   }
  ]
