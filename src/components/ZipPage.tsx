@@ -333,6 +333,7 @@ export function ZipPage() {
         {won && (
           <section className="zip-win" aria-live="polite" ref={winCard}>
             <WinHero
+              game="zip"
               dare={() => shareNative(true)}
               outcome={won.hints ? 'won' : 'perfect'}
               title={t('zip.won')}

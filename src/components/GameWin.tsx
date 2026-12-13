@@ -8,6 +8,8 @@ import { COINS_EVENT, recentGain, type CoinNews } from '../core/coins';
 import { still } from '../core/fx';
 import coin from '../assets/coins/coin-72.webp';
 import { useI18n } from '../i18n';
+import { gameStreak, milestoneOf } from '../core/gameStreak';
+import { todayIso } from '../core/habit';
 
 export type WinOutcome = 'perfect' | 'won' | 'lost';
 
@@ -85,6 +87,7 @@ export function WinHero({
   badge,
   coinsLabel = 'Pelecoin',
   dare,
+  game,
   children,
 }: {
   outcome: WinOutcome;
@@ -96,10 +99,16 @@ export function WinHero({
   coinsLabel?: string;
   /** «Вызов другу» — sends the result with a dare; not shown after a loss */
   dare?: () => void;
+  /** id игры (src/core/gameStreak.ts): плитка «Серия игры» и ленточка на вехе — «🔥 7 дней подряд!» */
+  game?: string;
   children?: ReactNode;
 }) {
   const coins = useWinCoins();
   const { t } = useI18n();
+  const [streak] = useState(() => (game ? gameStreak(game, todayIso(), true) : null));
+  const mile = streak ? milestoneOf(streak) : 0;
+  if (streak && streak.n > 0) stats = [...stats, { icon: '🔥', label: t('win.gameStreak'), value: streak.n }];
+  if (!badge && mile) badge = t('gs.mile', { n: mile });
   return (
     <div className={`gw ${outcome}`}>
       <div className="gw-medal" aria-hidden="true">

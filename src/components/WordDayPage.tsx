@@ -450,6 +450,7 @@ export function WordDayPage() {
         {done && (
           <section className="zip-win" aria-live="polite">
             <WinHero
+              game="word-day"
               dare={() => share(true)}
               outcome={won ? (guesses.length <= 2 && !hints ? 'perfect' : 'won') : 'lost'}
               title={won ? t(guesses.length <= 2 ? 'wd.wonFast' : 'wd.won') : t('wd.lostH')}
@@ -457,7 +458,6 @@ export function WordDayPage() {
                 ...(won ? [{ icon: '🎯', label: t('win.tries'), value: guesses.length }] : []),
                 { icon: '⏱', label: t('win.time'), value: Math.round(ms / 1000), show: (v: number) => clockText(v * 1000) },
                 ...(hints ? [{ icon: '💡', label: t('win.hints'), value: hints }] : []),
-                { icon: '🔥', label: t('win.streak'), value: st.streak },
               ]}
             />
             <p className="wd-answer">

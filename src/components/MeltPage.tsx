@@ -854,6 +854,7 @@ function Game({ text, index, store, setStore }: { text: MeltText; index: number;
             {(result.outcome === 'learned' || result.outcome === 'review' || result.outcome === 'practice') && (
               <>
                 <WinHero
+              game="melt"
                   outcome={result.errors ? 'won' : 'perfect'}
                   title={t(result.outcome === 'learned' ? 'ml.learned' : 'ml.reviewOk')}
                   stats={[
