@@ -3,7 +3,8 @@ import { useI18n } from '../i18n';
 import { useMode } from '../core/mode';
 import { JEWISH } from '../library/jewish';
 import { whenLabel, type Lang } from '../core/library';
-import { quartetsOf, type Quartet } from '../core/libraryQuartets';
+import { cardLetter, quartetColor, quartetsOf, type DeckKind } from '../core/libraryQuartets';
+import type { CSSProperties } from 'react';
 import { NIFLAOT_LOGO, PRINT_PARTNERS } from '../core/partners';
 import { routeLink } from '../core/site';
 import { QrCode } from './QrCode';
@@ -11,7 +12,7 @@ import { Icon } from './ui';
 import './libraryPage.css';
 
 const OPTS_KEY = 'niflaot:quartets-print';
-type Options = { big: boolean; backs: boolean };
+type Options = { deck: DeckKind; backs: boolean };
 const PER_PAGE = 9;
 
 /**
@@ -26,9 +27,10 @@ export function LibraryQuartets() {
   const lib = JEWISH;
   const [opt, setOpt] = useState<Options>(() => {
     try {
-      return { big: !kids, backs: false, ...JSON.parse(localStorage.getItem(OPTS_KEY) ?? '{}') };
+      const o = JSON.parse(localStorage.getItem(OPTS_KEY) ?? '{}');
+      return { deck: o.deck === 'main' || o.deck === 'themes' ? o.deck : kids ? 'main' : 'themes', backs: !!o.backs };
     } catch {
-      return { big: !kids, backs: false };
+      return { deck: kids ? 'main' : 'themes', backs: false };
     }
   });
   const change = (p: Partial<Options>) =>
@@ -43,11 +45,14 @@ export function LibraryQuartets() {
     document.title = `${t('qt.title')} · ${lib.title[lang]} · ${t('print.button')}`;
   }, [t, lib, lang]);
 
-  const quartets = useMemo(() => quartetsOf(lib, opt.big), [lib, opt.big]);
-  const cards = quartets.flatMap((q) => q.books.map((b) => ({ q, b })));
+  const quartets = useMemo(() => quartetsOf(lib, opt.deck), [lib, opt.deck]);
+  const cards = quartets.flatMap((q) => q.books.map((b, k) => ({ q, b, k })));
+  const tint = (n: number) => {
+    const c = quartetColor(n);
+    return { '--q': c.deep, '--q-soft': c.soft } as CSSProperties;
+  };
   const pages: (typeof cards)[] = [];
   for (let i = 0; i < cards.length; i += PER_PAGE) pages.push(cards.slice(i, i + PER_PAGE));
-  const name = (q: Quartet) => `${lib.shelves[q.shelf].t[lang]}${q.second ? ' · II' : ''}`;
 
   return (
     <div className="print-view qt-view">
@@ -58,12 +63,12 @@ export function LibraryQuartets() {
         <div className="print-opts" role="radiogroup" aria-label={t('qt.deck')}>
           <span>{t('qt.deck')}:</span>
           <label>
-            <input type="radio" name="qt-big" checked={!opt.big} onChange={() => change({ big: false })} />
-            {t('qt.small', { n: quartetsOf(lib, false).length * 4 })}
+            <input type="radio" name="qt-deck" checked={opt.deck === 'themes'} onChange={() => change({ deck: 'themes' })} />
+            {t('qt.themes', { n: quartetsOf(lib, 'themes').length * 4 })}
           </label>
           <label>
-            <input type="radio" name="qt-big" checked={opt.big} onChange={() => change({ big: true })} />
-            {t('qt.big', { n: quartetsOf(lib, true).length * 4 })}
+            <input type="radio" name="qt-deck" checked={opt.deck === 'main'} onChange={() => change({ deck: 'main' })} />
+            {t('qt.small', { n: quartetsOf(lib, 'main').length * 4 })}
           </label>
         </div>
         <div className="print-opts">
@@ -108,15 +113,23 @@ export function LibraryQuartets() {
               <li key={k}>{t(k)}</li>
             ))}
           </ol>
+          <h2>{t('qt.levelsH')}</h2>
+          <ul className="qt-levels">
+            {(['qt.lv1', 'qt.lv2', 'qt.lv3'] as const).map((k) => (
+              <li key={k}>{t(k)}</li>
+            ))}
+          </ul>
+          <h2>{t('qt.fishH')}</h2>
+          <p>{t('qt.fish')}</p>
         </section>
         <section className="qt-list">
           <h2>{t('qt.listH')}</h2>
           <ol>
             {quartets.map((q) => (
-              <li key={q.n} className={`lib-c-${lib.shelves[q.shelf].color}`}>
+              <li key={q.n} style={tint(q.n)}>
                 <i>{q.n}</i>
-                <b>{name(q)}</b>
-                <span>{q.books.map((b) => b.t[lang]).join(' · ')}</span>
+                <b>{q.name[lang]}</b>
+                <span>{q.books.map((b, k) => `${cardLetter(k, lang)} ${b.t[lang]}`).join(' · ')}</span>
               </li>
             ))}
           </ol>
@@ -126,11 +139,14 @@ export function LibraryQuartets() {
       {pages.map((page, p) => (
         <div key={p}>
           <section className="qt-sheet" aria-label={t('qt.pageN', { n: p + 1, total: pages.length })}>
-            {page.map(({ q, b }) => (
-              <article key={b.id} className={`qt-card lib-c-${lib.shelves[q.shelf].color}`}>
+            {page.map(({ q, b, k }) => (
+              <article key={b.id} className="qt-card" style={tint(q.n)}>
                 <header>
-                  <i>{q.n}</i>
-                  <span>{name(q)}</span>
+                  <i>
+                    {q.n}
+                    <small>{cardLetter(k, lang)}</small>
+                  </i>
+                  <span>{q.name[lang]}</span>
                 </header>
                 <div className="qt-main">
                   <b className="he" lang="he">
@@ -140,11 +156,12 @@ export function LibraryQuartets() {
                   <p>{b.a[lang]}</p>
                   <p className="qt-when">{whenLabel(b, lang, kids)}</p>
                   <p className="qt-place">{b.pl[lang]}</p>
+                  <p className="qt-fact">{b.f[lang]}</p>
                 </div>
                 <ul>
-                  {q.books.map((x) => (
+                  {q.books.map((x, j) => (
                     <li key={x.id} className={x.id === b.id ? 'me' : ''}>
-                      {x.t[lang]}
+                      <b>{q.n}{cardLetter(j, lang)}</b> {x.t[lang]}
                     </li>
                   ))}
                 </ul>

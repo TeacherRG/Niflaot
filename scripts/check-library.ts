@@ -7,7 +7,7 @@
  */
 import { JEWISH } from '../src/library/jewish';
 import { bookFits, makeBookPuzzle } from '../src/core/bookGroups';
-import { quartetsOf } from '../src/core/libraryQuartets';
+import { THEMES, quartetsOf } from '../src/core/libraryQuartets';
 import { TREE, TREE_FOOT, TREE_TOP, treeNodes } from '../src/library/tree';
 import { styleErrors } from './style-rules';
 import {
@@ -244,14 +244,16 @@ for (const kids of [false, true])
     }
     if (new Set(pz.groups.map((g) => g.kind)).size < 3) fail(`book groups ${n}: fewer than 3 kinds`);
   }
-// «Четвёрки» на бумаге: по 4 книги одной полки, каждая книга — один раз; маленькая колода — детская программа
-for (const big of [false, true]) {
-  const qs = quartetsOf(lib, big);
+// «Четвёрки» на бумаге: по 4 книги, каждая книга — один раз; «главные книги» — детская программа каждой полки; темы — книги курса
+for (const kind of ['main', 'themes'] as const) {
+  const qs = quartetsOf(lib, kind);
   const ids = qs.flatMap((q) => q.books.map((b) => b.id));
-  if (new Set(ids).size !== ids.length || qs.some((q) => q.books.length !== 4 || q.books.some((b) => b.shelf !== q.shelf))) fail(`quartets ${big}: ${JSON.stringify(qs.map((q) => q.books.map((b) => b.id)))}`);
-  if (!big && (qs.length !== lib.shelves.length || ids.some((id) => !book(lib, id).kid))) fail('quartets: the small deck — the children\'s books of every shelf');
-  if (qs.some((q, k) => q.n !== k + 1)) fail('quartets: numbers');
+  if (new Set(ids).size !== ids.length || qs.some((q) => q.books.length !== 4)) fail(`quartets ${kind}: a book twice or not four`);
+  if (kind === 'main' && (qs.length !== lib.shelves.length || ids.some((id) => !book(lib, id).kid) || qs.some((q) => q.books.some((b) => b.shelf !== q.shelf)))) fail('quartets: the main deck — the children\'s books of every shelf');
+  if (kind === 'themes' && qs.length < 16) fail(`quartets: ${qs.length} themes`);
+  if (qs.some((q, k) => q.n !== k + 1 || !q.name.ru || !q.name.en || !q.name.de)) fail('quartets: numbers or names');
 }
+for (const th of THEMES) for (const id of th.ids) if (!lib.books.some((b) => b.id === id)) fail(`quartets: no book ${id}`);
 // вписать автора: имя на любом языке, без «рабби» и с «г» вместо «ґ»; чужое имя — нет
 const rambam = book(lib, 'mishneh-torah');
 for (const ok of ['Рамбам', 'рамбам', 'Rambam', 'Моше бен Маймон', 'рабби Моше бен Маймон']) if (!typedRight(ok, rambam)) fail(`type: «${ok}» not accepted for ${rambam.id}`);
