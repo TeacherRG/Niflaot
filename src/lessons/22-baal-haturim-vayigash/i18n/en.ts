@@ -363,11 +363,11 @@ const en: LessonText = {
     items: [
       {
         h: 'Stepped up as an equal',
-        b: '<p><span class="he">ויגש אליו יהודה</span> = 396, with the kolel 397 = <span class="he">זהו להלחם עם יוסף</span>. And the last letters spell <span class="he">שוה</span>, “equal”: “just as you are a king, so am I a king.”</p><p class="expl"><b>Explanation.</b> Yehudah is responsible for his brother — and so he speaks to the ruler boldly.</p>',
+        b: '<p><b>Comment 1 · gematria</b></p><p><span class="he">ויגש אליו יהודה</span> = 396<br>“and Yehudah stepped up to him”</p><p><span class="he">זהו להלחם עם יוסף</span> = 397<br>“this is — to fight with Yosef”</p><p>The difference of one is the kolel: 396 + 1 = 397.</p><p class="expl"><b>Explanation.</b> Yehudah stepped up ready to fight for his brother.</p><p><b>Comment 2 · last letters</b></p><p>The last letters of the words <span class="he">ויגש אליו יהודה</span> spell the word <span class="he">שוה</span> — “equal”: “just as you are a king, so am I a king.”</p><p class="expl"><b>Explanation.</b> Whoever is responsible for his brother speaks to the ruler as an equal.</p>',
       },
       {
         h: 'The child of his old age',
-        b: '<p>“Old age” is written without a letter: Yaakov handed Binyamin all he had learned from Shem and Ever. “And he was left” — like “and Yaakov was left alone” (Bereishit 32:25): there was a struggle there — and here Yehudah is ready to struggle.</p><p class="expl"><b>Explanation.</b> The fathers’ teaching is passed to the children — and it is worth fighting for.</p>',
+        b: '<p><b>“Old age”</b></p><p>“Old age” is written without a letter: Yaakov handed Binyamin all he had learned from Shem and Ever.</p><p class="expl"><b>Explanation.</b> The fathers’ teaching is passed to the children.</p><p><b>“And he was left”</b></p><p>“And he was left” — like “and Yaakov was left alone” (Bereishit 32:25): there was a struggle there — and here Yehudah is ready to struggle.</p><p class="expl"><b>Explanation.</b> What the fathers handed down is worth fighting for.</p>',
       },
       {
         h: 'Cow and calf',
@@ -379,7 +379,7 @@ const en: LessonText = {
       },
       {
         h: 'Do not quarrel on the way',
-        b: '<p><span class="he">אלהם אל תרגזו</span> = 76 + 31 + 616 = 723 = <span class="he">זהו אל תדברו בהלכה</span>. And also: do not wrong anyone on the road, do not walk through a sown field.</p><p class="expl"><b>Explanation.</b> A brother’s power is no excuse to wrong others.</p>',
+        b: '<p><b>Comment 1 · on the road</b></p><p>Do not wrong anyone on the way, do not walk through a sown field.</p><p class="expl"><b>Explanation.</b> A brother’s strength and power are no reason to wrong others.</p><p><b>Comment 2 · gematria</b></p><p><span class="he">אלהם אל תרגזו</span> = 723<br>“do not quarrel on the way”</p><p><span class="he">זהו אל תדברו בהלכה</span> = 723<br>“this is — do not argue about halachah”</p><p class="expl"><b>Explanation.</b> On the road one does not argue about halachah — so as not to lose the way.</p>',
       },
       {
         h: 'Ten released the ban',

@@ -250,6 +250,8 @@ function Game({ list, p, store, setStore }: { list: ChainList; p: number; store:
   // before learning link by link — the whole chain at once, then it hides (владелец, 09.12.2026: «сначала показать всю цепочку целиком»)
   const [phase, setPhase] = useState<Phase>(review ? 'recall' : 'whole');
   const [hiding, setHiding] = useState(false);
+  // the whole chain at once, without learning link by link (владелец, 13.12.2026: «сыграть сразу и собрать цепочку без того, чтобы учиться»)
+  const [rush, setRush] = useState(false);
   const hideWhole = () => {
     if (hiding) return;
     const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -421,10 +423,10 @@ function Game({ list, p, store, setStore }: { list: ChainList; p: number; store:
         <Head title={list.title[lang]} he={list.he} lead={sub} back={back} />
 
         <div className="ch-bar" aria-label={t('ch.stepOf', { n: step, m: n })}>
-          <span>{review ? t('ch.reviewAll', { n }) : t('ch.stepOf', { n: step, m: n })}</span>
+          <span>{review ? t('ch.reviewAll', { n }) : rush ? t('ch.wholeH', { n }) : t('ch.stepOf', { n: step, m: n })}</span>
           <span className="ch-dots" aria-hidden="true">
             {part.items.map((_, i) => (
-              <span key={i} className={review || i < step - 1 || (i === step - 1 && passed) ? 'on' : i === step - 1 ? 'now' : undefined} />
+              <span key={i} className={review || (!rush && i < step - 1) || (i === step - 1 && passed) ? 'on' : i === step - 1 ? 'now' : undefined} />
             ))}
           </span>
         </div>
@@ -437,6 +439,19 @@ function Game({ list, p, store, setStore }: { list: ChainList; p: number; store:
             <button type="button" className="btn primary ml-go" onClick={hideWhole} disabled={hiding}>
               {step > 1 ? t('ch.wholeGoOn', { n: step }) : t('ch.wholeGo')}
             </button>
+            {n > 1 && step < n && (
+              <button
+                type="button"
+                className="btn ghost ch-whole-btn"
+                disabled={hiding}
+                onClick={() => {
+                  setRush(true);
+                  restart(n, 'recall');
+                }}
+              >
+                ⚡ {t('ch.rush', { n })}
+              </button>
+            )}
           </div>
         )}
 

@@ -363,11 +363,11 @@ const de: LessonText = {
     items: [
       {
         h: 'Als Gleicher hingetreten',
-        b: '<p><span class="he">ויגש אליו יהודה</span> = 396, mit dem Kolel 397 = <span class="he">זהו להלחם עם יוסף</span>. Und die letzten Buchstaben ergeben <span class="he">שוה</span>, „gleich“: „So wie du ein König bist, so bin auch ich ein König.“</p><p class="expl"><b>Erklärung.</b> Jehuda ist für seinen Bruder verantwortlich — darum spricht er mutig mit dem Herrscher.</p>',
+        b: '<p><b>Kommentar 1 · Gematria</b></p><p><span class="he">ויגש אליו יהודה</span> = 396<br>„und Jehuda trat zu ihm hin“</p><p><span class="he">זהו להלחם עם יוסף</span> = 397<br>„das heißt — um mit Josef zu kämpfen“</p><p>Der Unterschied von eins ist der Kolel: 396 + 1 = 397.</p><p class="expl"><b>Erklärung.</b> Jehuda trat hin, bereit, für seinen Bruder zu kämpfen.</p><p><b>Kommentar 2 · letzte Buchstaben</b></p><p>Die letzten Buchstaben der Wörter <span class="he">ויגש אליו יהודה</span> ergeben das Wort <span class="he">שוה</span> — „gleich“: „So wie du ein König bist, so bin auch ich ein König.“</p><p class="expl"><b>Erklärung.</b> Wer für seinen Bruder verantwortlich ist, spricht mit dem Herrscher wie ein Gleicher.</p>',
       },
       {
         h: 'Das Kind seines Alters',
-        b: '<p>„Alter“ ist ohne einen Buchstaben geschrieben: Jaakow gab Binjamin alles weiter, was er von Schem und Ewer gelernt hatte. „Und er blieb übrig“ — wie „und Jaakow blieb allein“ (Bereschit 32,25): Dort war ein Kampf — und hier ist Jehuda bereit zu kämpfen.</p><p class="expl"><b>Erklärung.</b> Die Lehre der Väter geht an die Kinder — und es lohnt sich, für sie zu kämpfen.</p>',
+        b: '<p><b>„Alter“</b></p><p>„Alter“ ist ohne einen Buchstaben geschrieben: Jaakow gab Binjamin alles weiter, was er von Schem und Ewer gelernt hatte.</p><p class="expl"><b>Erklärung.</b> Die Lehre der Väter geht an die Kinder.</p><p><b>„Und er blieb übrig“</b></p><p>„Und er blieb übrig“ — wie „und Jaakow blieb allein“ (Bereschit 32,25): Dort war ein Kampf — und hier ist Jehuda bereit zu kämpfen.</p><p class="expl"><b>Erklärung.</b> Für das, was die Väter weitergegeben haben, lohnt es sich zu kämpfen.</p>',
       },
       {
         h: 'Kuh und Kalb',
@@ -379,7 +379,7 @@ const de: LessonText = {
       },
       {
         h: 'Streitet nicht unterwegs',
-        b: '<p><span class="he">אלהם אל תרגזו</span> = 76 + 31 + 616 = 723 = <span class="he">זהו אל תדברו בהלכה</span>. Und auch: Tut unterwegs niemandem Unrecht, geht nicht über ein besätes Feld.</p><p class="expl"><b>Erklärung.</b> Die Macht des Bruders ist kein Grund, anderen Unrecht zu tun.</p>',
+        b: '<p><b>Kommentar 1 · unterwegs</b></p><p>Tut unterwegs niemandem Unrecht, geht nicht über ein besätes Feld.</p><p class="expl"><b>Erklärung.</b> Die Macht des Bruders ist kein Grund, anderen Unrecht zu tun.</p><p><b>Kommentar 2 · Gematria</b></p><p><span class="he">אלהם אל תרגזו</span> = 723<br>„streitet nicht unterwegs“</p><p><span class="he">זהו אל תדברו בהלכה</span> = 723<br>„das heißt — streitet nicht über die Halacha“</p><p class="expl"><b>Erklärung.</b> Unterwegs streitet man nicht über die Halacha — damit man sich nicht verirrt.</p>',
       },
       {
         h: 'Zehn hoben den Bann auf',
