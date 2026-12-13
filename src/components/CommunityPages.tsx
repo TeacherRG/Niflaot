@@ -37,7 +37,7 @@ export function LeadersPage({ cls, token }: { cls?: string; token?: string }) {
           {className && <p>{className}</p>}
         </header>
         <main className="acc-card">
-          <div className="seg" role="tablist">
+          <div className="seg leaders-tabs" role="tablist">
             {(['points', 'streak', 'days'] as const).map((k) => (
               <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>
                 {t(`leaders.${k}`)}
@@ -64,7 +64,7 @@ export function LeadersPage({ cls, token }: { cls?: string; token?: string }) {
             </p>
           ) : (
             <p className="acc-note">
-              {t('leaders.how')} <a href="#/account">{t(me && !me.user.board ? 'leaders.join' : 'leaders.hide')}</a>
+              {t('leaders.how')} <a href="#/account">{t(me?.user.board ? 'leaders.hide' : 'leaders.join')}</a>
             </p>
           )}
         </main>

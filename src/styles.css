@@ -5773,3 +5773,7 @@ html[dir='rtl'] .hp-arr-back,html[dir='rtl'] .hp-arr{display:inline-block;transf
 .gs-pill.on span{display:inline-block;animation:gs-flame 1.6s ease-in-out infinite}
 @keyframes gs-flame{0%,100%{transform:scale(1) rotate(-3deg)}50%{transform:scale(1.15) rotate(3deg)}}
 @media (prefers-reduced-motion:reduce){.gs-pill.on span{animation:none}}
+
+/* the leaderboard's tabs wrap on a phone instead of widening the page */
+.seg.leaders-tabs { flex-wrap: wrap; width: auto; max-width: 100%; border-radius: 18px; }
+.seg.leaders-tabs button { white-space: normal; }
