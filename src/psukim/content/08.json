@@ -1,0 +1,464 @@
+{
+  "ru": {
+    "name": "Ве-шинантам",
+    "title": "Тора — с утра до вечера",
+    "ref": "Дварим 6:7",
+    "value": "Учить Тору всегда — и учить других",
+    "translit": "Ве-шинантам ле-ванеха ве-дибарта бам бе-шивтеха бе-вейтеха у-ве-лехтеха ва-дерех у-ве-шохбеха у-ве-кумеха.",
+    "translation": "И повторяй их детям твоим, и говори о них, сидя в доме твоём, и идя дорогой, и ложась, и вставая.",
+    "words": [
+      {
+        "he": "וְשִׁנַּנְתָּם",
+        "tr": "ве-шинантам",
+        "t": "и повторяй их, и «заостряй» их",
+        "root": "ש-נ-ן",
+        "note": "Раши: от слова «острый» — пусть слова Торы будут «острыми» в твоих устах, чтобы ответить сразу, не запинаясь."
+      },
+      {
+        "he": "לְבָנֶיךָ",
+        "tr": "ле-ванеха",
+        "t": "детям твоим",
+        "root": "ב-נ-ה",
+        "note": "Раши и Рамбан: это и ученики — ученики называются сыновьями, а учитель — отцом."
+      },
+      {
+        "he": "וְדִבַּרְתָּ בָּם",
+        "tr": "ве-дибарта бам",
+        "t": "и говори о них",
+        "root": "ד-ב-ר",
+        "note": "Раши: пусть главным в твоей речи будут слова Торы."
+      },
+      {
+        "he": "בְּשִׁבְתְּךָ",
+        "tr": "бе-шивтеха",
+        "t": "когда сидишь",
+        "root": "י-ש-ב"
+      },
+      {
+        "he": "בְּבֵיתֶךָ",
+        "tr": "бе-вейтеха",
+        "t": "в доме твоём",
+        "note": "Дома — за столом, с семьёй."
+      },
+      {
+        "he": "וּבְלֶכְתְּךָ",
+        "tr": "у-ве-лехтеха",
+        "t": "и когда идёшь",
+        "root": "ה-ל-ך"
+      },
+      {
+        "he": "בַדֶּרֶךְ",
+        "tr": "ва-дерех",
+        "t": "дорогой",
+        "note": "В пути — по дороге в школу, в машине, в автобусе."
+      },
+      {
+        "he": "וּבְשָׁכְבְּךָ",
+        "tr": "у-ве-шохбеха",
+        "t": "и когда ложишься",
+        "root": "ש-כ-ב",
+        "note": "Отсюда — чтение «Шма» вечером."
+      },
+      {
+        "he": "וּבְקוּמֶךָ",
+        "tr": "у-ве-кумеха",
+        "t": "и когда встаёшь",
+        "root": "ק-ו-ם",
+        "note": "И утром — тоже «Шма»."
+      }
+    ],
+    "kids": {
+      "idea": "<p>Учёба Торы не кончается со школьным звонком! Когда ты ждёшь чего-то радостного — поездки, гостей, дня рождения, — ты думаешь об этом с утра до вечера: дома и на улице, перед сном и как только проснулся. Так Всевышний хочет, чтобы мы относились к Торе: с радостью и всё время. И ещё одно: Тору не только учат — ею делятся. Каждый, кто знает хоть один стих, может научить другого.</p>",
+      "images": [
+        "<b>Как заточенный карандаш.</b> «Ве-шинантам» — от слова «острый». Острый карандаш пишет сразу, а тупой — царапает. Повторяй Тору, пока она не станет «острой»: спросят — ответишь сразу!",
+        "<b>Как стрелы у лучника.</b> Мудрецы сравнивают учеников, которые знают Тору, со стрелами в руке героя (Сифрей; Теґилим 127:4).",
+        "<b>Как радость, которую ждёшь.</b> Когда ждёшь двоюродных братьев в гости, говоришь о них за завтраком, по дороге и перед сном. Тора — такая же радость, только каждый день."
+      ],
+      "stories": [
+        {
+          "title": "Еврей никогда не «застревает»",
+          "text": "<p>Рассказывают: женщины возвращались домой после большого съезда в Детройте. Но в аэропорту началась снежная буря, и все рейсы отменили. «Мы застряли!» — написали они секретарям Ребе. Ответ пришёл быстро: «Застряли? Еврей никогда не застревает. Где бы он ни оказался, там у него есть миссия».</p><p>Женщины достали из сумок брошюры и свечи для Шабата, разделились по двое и пошли по терминалу. Одна встретила молодую маму, которая никогда не зажигала субботние свечи. Другой пассажир согласился надеть тфилин. Аэропорт засиял добрыми делами, как свечами в метель.</p><p>Тора и мицвот — не только дома и в школе, но и «идя дорогой», даже если дорога неожиданно остановилась.</p>"
+        },
+        {
+          "title": "Как рабби Хия сделал, чтобы Тору не забыли",
+          "text": "<p>Рабби Хия рассказывал, что он делает, чтобы Тора не забылась в Израиле. Он сам сеял лён, плёл из него сети, ловил оленей, мясо отдавал сиротам, а из кож делал пергамент. На пергаменте он писал пять книг Торы. Потом приходил в город, где не было учителя, и учил пятерых мальчиков — каждого одной книге, а шестерых — каждого одному разделу Мишны. И говорил им: «Пока я не вернусь, учите друг друга!» (Бава Мециа 85б).</p><p>Так один человек сделал учителями целый класс детей!</p>"
+        }
+      ],
+      "activities": [
+        {
+          "title": "🔤 Игра «Тайная книга Торы»",
+          "text": "<p>Ведущий загадывает название святой книги и рисует черточки — по одной на каждую букву. Дети по очереди называют буквы алеф-бета. Есть такая буква — её вписывают; нет — рисуют часть картинки. Названия: <span class=\"he\">חומש</span>, <span class=\"he\">תורה</span>, <span class=\"he\">תניא</span>, <span class=\"he\">תהלים</span>, <span class=\"he\">משנה</span>, <span class=\"he\">הלכה</span>, <span class=\"he\">תפלה</span>.</p>"
+        },
+        {
+          "title": "⚡ Игра «Острый ответ»",
+          "text": "<p>Раши объясняет: Тора должна быть «острой» во рту — спросили, и ответил сразу. Ведущий называет начало стиха из 12 псуким, а игрок как можно быстрее продолжает. Потом наоборот: ведущий говорит перевод, игрок — стих на иврите.</p>"
+        },
+        {
+          "title": "🔖 Поделка: закладка и книжечка для дороги",
+          "text": "<p>Сделай красивую закладку для святых книг или маленькую книжечку, которая помещается в кармане: на каждой страничке — один из 12 псуким. Бери её с собой в дорогу и повторяй в машине или в автобусе.</p>"
+        },
+        {
+          "title": "🕰️ Четыре времени дня",
+          "text": "<p>Нарисуй круг дня и отметь четыре места из стиха: 🏠 сидя дома, 🚶 идя дорогой, 🛏️ ложась, 🌅 вставая. Придумай, что из Торы ты сделаешь в каждом: «Модэ ани» утром, стих по дороге, рассказ за ужином, «Шма» перед сном.</p>"
+        }
+      ],
+      "questions": [
+        "Что ответил Ребе женщинам, чьи рейсы отменили из-за метели?",
+        "Как можно учить и повторять Тору по дороге в школу или дома за ужином?",
+        "Что значит, что Тора должна быть «острой»?",
+        "Кому ты можешь сегодня рассказать стих, который выучил?"
+      ],
+      "mission": "Повтори выученный стих по дороге домой — и расскажи его кому-нибудь из семьи или друзей. Ты тоже учитель!",
+      "chant": "Дома, в дороге, утром, ко сну —\nТору с собою я всюду возьму.\nВыучил стих — поделись им скорей:\nТора растёт от друзей и детей!"
+    },
+    "adults": {
+      "context": "<p>Стих из первого отрывка «Шма» (Дварим 6:4–9), сразу после «И люби Г-спода, Б-га твоего…» и «Пусть будут эти слова… на сердце твоём». Из него — две заповеди, которые еврей исполняет каждый день: учить Тору и учить ей детей (талмуд Тора), а также читать «Шма» вечером и утром — «ложась и вставая».</p>",
+      "meaning": "<p><b><span class=\"he\">וְשִׁנַּנְתָּם</span> — от <span class=\"he\">שֵׁן</span>, «острый».</b> Не просто «повторяй», а «оттачивай»: знание должно быть таким ясным, чтобы ответить без запинки.</p><p><b><span class=\"he\">לְבָנֶיךָ</span> — и ученикам.</b> Учитель — «отец», ученики — «сыновья». Поэтому заповедь учить Тору — не только родителей, но и каждого, кто знает и может научить.</p><p><b>Четыре времени</b> — сидя, идя, ложась, вставая — охватывают весь день. Мишна (Брахот 1:3) учит из них и время «Шма»: «ложась» — в час, когда люди ложатся, «вставая» — когда встают.</p>",
+      "sources": [
+        {
+          "who": "Раши",
+          "ref": "Раши к Дварим 6:7",
+          "he": "שֶׁיִּהְיוּ מְחֻדָּדִים בְּפִיךָ, שֶׁאִם יִשְׁאָלְךָ אָדָם דָּבָר לֹא תְהֵא צָרִיךְ לְגַמְגֵּם בּוֹ",
+          "text": "«Ве-шинантам» — от «острый»: пусть слова Торы будут отточены в твоих устах, чтобы на вопрос ответить сразу. «Детям твоим» — это ученики: везде ученики называются сыновьями, а учитель — отцом. «И говори о них» — пусть главное в твоей речи будет Тора, а не второстепенное. «Ложась и вставая» — в обычное время, когда люди ложатся и встают."
+        },
+        {
+          "who": "Сифрей",
+          "ref": "Сифрей Дварим 34",
+          "text": "Пусть слова Торы будут острыми у тебя во рту: спросят — не мямли, а отвечай сразу. Мидраш приводит стихи о «острых стрелах» (Теґилим 45:6) и о сыновьях юности, которые «как стрелы в руке героя» (Теґилим 127:4)."
+        },
+        {
+          "who": "Талмуд",
+          "ref": "Кидушин 30а",
+          "he": "שֶׁיְּהוּ דִּבְרֵי תוֹרָה מְחֻדָּדִים בְּפִיךָ",
+          "text": "Мудрецы учат из «ве-шинантам»: слова Торы должны быть так ясны, чтобы на вопрос ответить, не запинаясь."
+        },
+        {
+          "who": "Рамбам",
+          "ref": "Мишне Тора, Законы изучения Торы 1:2 и 1:8",
+          "he": "מִצְוָה עַל כָּל חָכָם וְחָכָם מִיִּשְׂרָאֵל לְלַמֵּד אֶת כָּל הַתַּלְמִידִים",
+          "text": "Обязанность учить — не только своего сына и внука: заповедь на каждом мудреце Израиля учить всех учеников, даже если они не его дети, — потому что сказано «ве-шинантам ле-ванеха», а по преданию «твои дети» — это ученики. И каждый еврей обязан учить Тору — бедный и богатый, здоровый и страдающий, юный и старый — и назначить себе время для учёбы днём и ночью."
+        },
+        {
+          "who": "Мишна",
+          "ref": "Брахот 1:3",
+          "text": "Школа Шамая: вечером читают «Шма» лёжа, а утром — стоя, ведь сказано «ложась и вставая». Школа Гилеля: каждый читает как ему удобно, ведь сказано и «идя дорогой»; «ложась и вставая» — это время, когда люди ложатся и встают. Закон — как школа Гилеля."
+        }
+      ],
+      "rebbe": "<p><b>Беседа Лаг ба-омер 5736</b> («Дер Ребе редт цу киндер»). Этот стих «Шма» велит взрослым учить Тору детей и учеников — так, чтобы она врезалась в сердце и разум ребёнка и он всегда учил и повторял. Поэтому, говорил Ребе, дети могут и сами просить родителей отправить их в настоящую еврейскую школу и лагерь.</p><p><b>Тора наполняет время.</b> Выбирая, как поступить, еврейский ребёнок смотрит, что говорит Тора; и время своё наполняет по Торе — прежде всего учёбой. В дорогу берёт книжечку, чтобы повторять; дома после школы открывает книгу — ведь «сидя в доме твоём и идя дорогой».</p><p><b>Учить других.</b> За заповедью говорить слова Торы идёт заповедь учить других — и это для каждого ребёнка: учить, кого только можно, своих друзей. И учить «остро» и ясно, чтобы Тора освещала мысль, речь и дело.</p><p>5736 год Ребе назвал «Годом воспитания»: дети становятся воспитателями и себя, и других детей. Потом Ребе много раз говорил на детских собраниях — по словам статьи, 135 раз (р. Нафтоли Ґерц Певзнер, «The Chabad House Compass», Таммуз 5786).</p><p><i>Беседы пересказаны по изложениям; дословный текст по «Ликутей сихот» / «Торат Менахем» нужно сверить.</i></p>",
+      "practice": "<p>Стих сам подсказывает, когда учить детей: дома, в дороге, перед сном и утром. Используйте обычные минуты — в машине, за столом, при брахе, перед сном. Говорите коротко, ясно, на уровне ребёнка; дайте ему самому найти ответ и самому рассказать то, что он знает, — тогда Тора становится «его» (по той же статье).</p>",
+      "questions": [
+        "Почему Тора говорит «оттачивай», а не просто «учи»?",
+        "Если «дети» — это и ученики, кто ваши «дети», которым вы можете передать Тору?",
+        "Какое из четырёх времён — сидя, идя, ложась, вставая — у вас пока без Торы?"
+      ]
+    }
+  },
+  "en": {
+    "name": "Veshinantam",
+    "title": "Torah from Morning to Night",
+    "ref": "Devarim 6:7",
+    "value": "Learning Torah always — and teaching others",
+    "translit": "Veshinantam levanecha vedibarta bam beshivtecha beveitecha uvelechtecha vaderech uveshochbecha uvekumecha.",
+    "translation": "Teach them to your children and speak of them when you sit in your house, when you walk on the way, when you lie down and when you rise.",
+    "words": [
+      {
+        "he": "וְשִׁנַּנְתָּם",
+        "tr": "veshinantam",
+        "t": "teach them, make them sharp",
+        "root": "ש-נ-ן",
+        "note": "Rashi: from “sharp” — the words of Torah should be sharp in your mouth, so you can answer at once without stammering."
+      },
+      {
+        "he": "לְבָנֶיךָ",
+        "tr": "levanecha",
+        "t": "to your children",
+        "root": "ב-נ-ה",
+        "note": "Rashi and Rambam: this includes students — students are called sons, and a teacher is called a father."
+      },
+      {
+        "he": "וְדִבַּרְתָּ בָּם",
+        "tr": "vedibarta bam",
+        "t": "and speak of them",
+        "root": "ד-ב-ר",
+        "note": "Rashi: let the words of Torah be the main thing in your speech."
+      },
+      {
+        "he": "בְּשִׁבְתְּךָ",
+        "tr": "beshivtecha",
+        "t": "when you sit",
+        "root": "י-ש-ב"
+      },
+      {
+        "he": "בְּבֵיתֶךָ",
+        "tr": "beveitecha",
+        "t": "in your house",
+        "note": "At home — at the table, with the family."
+      },
+      {
+        "he": "וּבְלֶכְתְּךָ",
+        "tr": "uvelechtecha",
+        "t": "and when you walk",
+        "root": "ה-ל-ך"
+      },
+      {
+        "he": "בַדֶּרֶךְ",
+        "tr": "vaderech",
+        "t": "on the way",
+        "note": "On the road — on the way to school, in the car, on the bus."
+      },
+      {
+        "he": "וּבְשָׁכְבְּךָ",
+        "tr": "uveshochbecha",
+        "t": "and when you lie down",
+        "root": "ש-כ-ב",
+        "note": "From here — the Shema at night."
+      },
+      {
+        "he": "וּבְקוּמֶךָ",
+        "tr": "uvekumecha",
+        "t": "and when you rise",
+        "root": "ק-ו-ם",
+        "note": "And in the morning — the Shema too."
+      }
+    ],
+    "kids": {
+      "idea": "<p>Learning Torah doesn’t end with the school bell! When you are waiting for something exciting — a trip, guests, your birthday — you think about it from morning to night: at home and outside, before bed and as soon as you wake up. That is how Hashem wants us to feel about the Torah: happily and all the time. And one more thing: Torah is not only learned — it is shared. Anyone who knows even one verse can teach someone else.</p>",
+      "images": [
+        "<b>Like a sharpened pencil.</b> “Veshinantam” comes from the word “sharp.” A sharp pencil writes right away; a dull one scratches. Review the Torah until it is “sharp”: when someone asks, you’ll answer right away!",
+        "<b>Like arrows of an archer.</b> The Sages compare students who know Torah to arrows in the hand of a mighty warrior (Sifrei; Tehillim 127:4).",
+        "<b>Like something you’re excited about.</b> When cousins are coming to visit, you talk about them at breakfast, on the way and before bed. Torah is that kind of joy — every day."
+      ],
+      "stories": [
+        {
+          "title": "A Jew Is Never “Stuck”",
+          "text": "<p>The story is told: women were returning home after a large convention in Detroit. But a snowstorm began at the airport and all the flights were canceled. “We’re stuck!” they wrote to the Rebbe’s secretaries. The answer came quickly: “Stuck? A Jew is never stuck. Wherever he is, he has a mission there.”</p><p>The women took brochures and Shabbat candles out of their bags, split into pairs and walked through the terminal. One met a young mother who had never lit Shabbat candles. Another traveler agreed to put on tefillin. The airport lit up with good deeds, like candles in a snowstorm.</p><p>Torah and mitzvot are not only at home and in school but also “when you walk on the way” — even when the way suddenly stops.</p>"
+        },
+        {
+          "title": "How Rabbi Chiya Made Sure the Torah Wasn’t Forgotten",
+          "text": "<p>Rabbi Chiya told what he did so the Torah would not be forgotten in Israel. He planted flax himself, wove nets from it, trapped deer, gave the meat to orphans, and made parchment from the hides. On the parchment he wrote the five books of the Torah. Then he went to a town that had no teacher and taught five boys — each one a different book — and six boys, each one a different order of the Mishnah. And he told them: “Until I come back, teach each other!” (Bava Metzia 85b).</p><p>That is how one person turned a whole class of children into teachers!</p>"
+        }
+      ],
+      "activities": [
+        {
+          "title": "🔤 Game: The Mystery Torah Book",
+          "text": "<p>The leader thinks of the name of a holy book and draws a dash for each letter. The children take turns naming letters of the alef-beit. If the letter is there, it is written in; if not, part of a picture is drawn. Names: <span class=\"he\">חומש</span>, <span class=\"he\">תורה</span>, <span class=\"he\">תניא</span>, <span class=\"he\">תהלים</span>, <span class=\"he\">משנה</span>, <span class=\"he\">הלכה</span>, <span class=\"he\">תפלה</span>.</p>"
+        },
+        {
+          "title": "⚡ Game: The Sharp Answer",
+          "text": "<p>Rashi explains that Torah should be “sharp” in your mouth — when asked, you answer at once. The leader says the start of one of the 12 Pesukim, and a player finishes it as fast as possible. Then the other way around: the leader says the translation, the player says the verse in Hebrew.</p>"
+        },
+        {
+          "title": "🔖 Craft: A Bookmark and a Pocket Booklet",
+          "text": "<p>Make a beautiful bookmark for holy books, or a little booklet that fits in your pocket: one of the 12 Pesukim on each page. Take it with you and review in the car or on the bus.</p>"
+        },
+        {
+          "title": "🕰️ Four Times of the Day",
+          "text": "<p>Draw a circle of the day and mark the four times in the verse: 🏠 sitting at home, 🚶 walking on the way, 🛏️ lying down, 🌅 rising. Think of something from the Torah for each: Modeh Ani in the morning, a verse on the way, a story at dinner, Shema before bed.</p>"
+        }
+      ],
+      "questions": [
+        "What did the Rebbe answer the women whose flights were canceled because of the snowstorm?",
+        "How can you learn and review Torah on the way to school or at home at dinner?",
+        "What does it mean that the Torah should be “sharp”?",
+        "Whom can you tell today the verse you learned?"
+      ],
+      "mission": "Review the verse you learned on your way home — and tell it to someone in your family or a friend. You are a teacher too!",
+      "chant": "At home, on the road, when I rise, when I rest,\nI take Torah with me — it’s always the best.\nI learned a pasuk? I share it today —\nThe Torah keeps growing the more we give away!"
+    },
+    "adults": {
+      "context": "<p>The verse comes from the first paragraph of the Shema (Devarim 6:4–9), right after “You shall love Hashem your G-d…” and “These words… shall be upon your heart.” Two daily commandments come from it: to study Torah and teach it to one’s children (Talmud Torah), and to recite the Shema at night and in the morning — “when you lie down and when you rise.”</p>",
+      "meaning": "<p><b><span class=\"he\">וְשִׁנַּנְתָּם</span> — from <span class=\"he\">שֵׁן</span>, “sharp.”</b> Not merely “repeat” but “sharpen”: knowledge should be so clear that one answers without hesitation.</p><p><b><span class=\"he\">לְבָנֶיךָ</span> — students too.</b> A teacher is a “father,” students are “sons.” So the mitzvah to teach Torah applies not only to parents but to everyone who knows and can teach.</p><p><b>Four times</b> — sitting, walking, lying down, rising — cover the whole day. The Mishnah (Berachot 1:3) learns from them the time of the Shema too: “lying down” — when people go to bed, “rising” — when they get up.</p>",
+      "sources": [
+        {
+          "who": "Rashi",
+          "ref": "Rashi on Devarim 6:7",
+          "he": "שֶׁיִּהְיוּ מְחֻדָּדִים בְּפִיךָ, שֶׁאִם יִשְׁאָלְךָ אָדָם דָּבָר לֹא תְהֵא צָרִיךְ לְגַמְגֵּם בּוֹ",
+          "text": "“Veshinantam” — from “sharp”: let the words of Torah be sharp in your mouth, so that you answer a question at once. “To your children” — these are students: students are everywhere called sons, and the teacher a father. “And speak of them” — let Torah be the main thing in your speech, not a side matter. “When you lie down and when you rise” — at the usual times when people go to bed and get up."
+        },
+        {
+          "who": "Sifrei",
+          "ref": "Sifrei Devarim 34",
+          "text": "Let the words of Torah be sharp in your mouth: when asked, don’t stammer but answer at once. The midrash brings verses about “sharp arrows” (Tehillim 45:6) and about the children of one’s youth, who are “like arrows in the hand of a mighty man” (Tehillim 127:4)."
+        },
+        {
+          "who": "Talmud",
+          "ref": "Kiddushin 30a",
+          "he": "שֶׁיְּהוּ דִּבְרֵי תוֹרָה מְחֻדָּדִים בְּפִיךָ",
+          "text": "The Sages learn from “veshinantam”: the words of Torah should be so clear that one answers a question without hesitating."
+        },
+        {
+          "who": "Rambam",
+          "ref": "Mishneh Torah, Laws of Torah Study 1:2 and 1:8",
+          "he": "מִצְוָה עַל כָּל חָכָם וְחָכָם מִיִּשְׂרָאֵל לְלַמֵּד אֶת כָּל הַתַּלְמִידִים",
+          "text": "The obligation to teach is not only to one’s son and grandson: it is a mitzvah for every sage of Israel to teach all students, even if they are not his children — for it says “veshinantam levanecha,” and by tradition “your children” are students. And every Jew is obligated to study Torah — poor or rich, healthy or suffering, young or old — and to set a time for study by day and by night."
+        },
+        {
+          "who": "Mishnah",
+          "ref": "Berachot 1:3",
+          "text": "Beit Shammai: at night one recites the Shema reclining, and in the morning standing, for it says “when you lie down and when you rise.” Beit Hillel: everyone recites it in his own way, for it also says “when you walk on the way”; “when you lie down and when you rise” means the time when people go to bed and get up. The law follows Beit Hillel."
+        }
+      ],
+      "rebbe": "<p><b>Talk of Lag BaOmer 5736</b> (Der Rebbe Redt Tzu Kinder). This verse of the Shema commands adults to teach Torah to children and students — so that it is engraved in the child’s heart and mind and he always learns and reviews. Therefore, the Rebbe said, children can themselves ask their parents to send them to a proper Jewish school and camp.</p><p><b>Torah fills one’s time.</b> When deciding what to do, a Jewish child looks at what the Torah says; and he fills his time according to the Torah — first of all with learning. On a trip he takes a booklet to review; at home after school he opens a book — for it says “when you sit in your house and when you walk on the way.”</p><p><b>Teaching others.</b> After the command to speak words of Torah comes the command to teach others — and this is for every child: to teach whomever he can, his friends. And to teach sharply and clearly, so that the Torah lights up thought, speech and action.</p><p>The Rebbe called 5736 the “Year of Education”: children become educators of themselves and of other children. Afterwards the Rebbe spoke at children’s rallies many times — 135, according to the article (R. Naftoli Hertz Pewzner, The Chabad House Compass, Tammuz 5786).</p><p><i>The talks are retold from summaries; the exact text in Likkutei Sichot / Toras Menachem still needs to be checked.</i></p>",
+      "practice": "<p>The verse itself tells you when to teach children: at home, on the way, at bedtime and in the morning. Use ordinary moments — in the car, at the table, at a brachah, before sleep. Speak briefly, clearly and at the child’s level; let the child find the answer and tell over what he knows — then the Torah becomes “his” (from the same article).</p>",
+      "questions": [
+        "Why does the Torah say “sharpen” and not simply “teach”?",
+        "If “children” includes students, who are your “children” to whom you can pass on Torah?",
+        "Which of the four times — sitting, walking, lying down, rising — is still without Torah for you?"
+      ]
+    }
+  },
+  "de": {
+    "name": "We-schinantam",
+    "title": "Tora vom Morgen bis zum Abend",
+    "ref": "Dewarim 6,7",
+    "value": "Immer Tora lernen — und andere lehren",
+    "translit": "We-schinantam le-wanecha we-dibarta bam be-schiwtecha be-wejtecha u-we-lechtecha wa-derech u-we-schochbecha u-we-kumecha.",
+    "translation": "Lehre sie deine Kinder und sprich von ihnen, wenn du in deinem Haus sitzt, wenn du unterwegs bist, wenn du dich hinlegst und wenn du aufstehst.",
+    "words": [
+      {
+        "he": "וְשִׁנַּנְתָּם",
+        "tr": "we-schinantam",
+        "t": "lehre sie, mach sie scharf",
+        "root": "ש-נ-ן",
+        "note": "Raschi: von „scharf“ — die Worte der Tora sollen scharf in deinem Mund sein, damit du sofort antwortest, ohne zu stottern."
+      },
+      {
+        "he": "לְבָנֶיךָ",
+        "tr": "le-wanecha",
+        "t": "deinen Kindern",
+        "root": "ב-נ-ה",
+        "note": "Raschi und Rambam: Das sind auch die Schüler — Schüler heißen Söhne, und der Lehrer heißt Vater."
+      },
+      {
+        "he": "וְדִבַּרְתָּ בָּם",
+        "tr": "we-dibarta bam",
+        "t": "und sprich von ihnen",
+        "root": "ד-ב-ר",
+        "note": "Raschi: Die Worte der Tora sollen das Wichtigste in deinem Reden sein."
+      },
+      {
+        "he": "בְּשִׁבְתְּךָ",
+        "tr": "be-schiwtecha",
+        "t": "wenn du sitzt",
+        "root": "י-ש-ב"
+      },
+      {
+        "he": "בְּבֵיתֶךָ",
+        "tr": "be-wejtecha",
+        "t": "in deinem Haus",
+        "note": "Zu Hause — am Tisch, mit der Familie."
+      },
+      {
+        "he": "וּבְלֶכְתְּךָ",
+        "tr": "u-we-lechtecha",
+        "t": "und wenn du gehst",
+        "root": "ה-ל-ך"
+      },
+      {
+        "he": "בַדֶּרֶךְ",
+        "tr": "wa-derech",
+        "t": "unterwegs",
+        "note": "Auf dem Weg — zur Schule, im Auto, im Bus."
+      },
+      {
+        "he": "וּבְשָׁכְבְּךָ",
+        "tr": "u-we-schochbecha",
+        "t": "und wenn du dich hinlegst",
+        "root": "ש-כ-ב",
+        "note": "Daher — das Schma am Abend."
+      },
+      {
+        "he": "וּבְקוּמֶךָ",
+        "tr": "u-we-kumecha",
+        "t": "und wenn du aufstehst",
+        "root": "ק-ו-ם",
+        "note": "Und am Morgen — auch das Schma."
+      }
+    ],
+    "kids": {
+      "idea": "<p>Tora-Lernen hört nicht mit der Schulglocke auf! Wenn du dich auf etwas freust — einen Ausflug, Gäste, deinen Geburtstag —, denkst du vom Morgen bis zum Abend daran: zu Hause und draußen, vor dem Schlafen und gleich nach dem Aufwachen. So möchte Haschem, dass wir die Tora lieben: fröhlich und die ganze Zeit. Und noch etwas: Tora lernt man nicht nur — man teilt sie. Wer auch nur einen Vers kennt, kann ihn einem anderen beibringen.</p>",
+      "images": [
+        "<b>Wie ein gespitzter Bleistift.</b> „We-schinantam“ kommt von „scharf“. Ein spitzer Bleistift schreibt sofort, ein stumpfer kratzt. Wiederhole die Tora, bis sie „scharf“ ist: Wenn jemand fragt, antwortest du sofort!",
+        "<b>Wie Pfeile eines Bogenschützen.</b> Die Weisen vergleichen Schüler, die Tora kennen, mit Pfeilen in der Hand eines Helden (Sifrej; Tehillim 127,4).",
+        "<b>Wie Vorfreude.</b> Wenn deine Cousins zu Besuch kommen, sprichst du beim Frühstück, unterwegs und vor dem Schlafen von ihnen. Tora ist so eine Freude — jeden Tag."
+      ],
+      "stories": [
+        {
+          "title": "Ein Jude steckt nie fest",
+          "text": "<p>Man erzählt: Frauen fuhren nach einem großen Treffen in Detroit nach Hause. Aber am Flughafen begann ein Schneesturm, und alle Flüge wurden gestrichen. „Wir stecken fest!“, schrieben sie den Sekretären des Rebbe. Die Antwort kam schnell: „Feststecken? Ein Jude steckt nie fest. Wo immer er ist, dort hat er eine Aufgabe.“</p><p>Die Frauen holten Broschüren und Schabbatkerzen aus ihren Taschen, gingen zu zweit durch das Terminal. Eine traf eine junge Mutter, die noch nie Schabbatkerzen angezündet hatte. Ein anderer Reisender legte Tefillin. Der Flughafen leuchtete vor guten Taten wie Kerzen im Schneesturm.</p><p>Tora und Mizwot gibt es nicht nur zu Hause und in der Schule, sondern auch „unterwegs“ — sogar wenn der Weg plötzlich stehen bleibt.</p>"
+        },
+        {
+          "title": "Wie Rabbi Chija dafür sorgte, dass die Tora nicht vergessen wird",
+          "text": "<p>Rabbi Chija erzählte, was er tut, damit die Tora in Israel nicht vergessen wird. Er säte selbst Flachs, knüpfte daraus Netze, fing Hirsche, gab das Fleisch den Waisen und machte aus den Häuten Pergament. Darauf schrieb er die fünf Bücher der Tora. Dann ging er in eine Stadt ohne Lehrer und lehrte fünf Jungen — jeden ein anderes Buch — und sechs Jungen, jeden eine andere Ordnung der Mischna. Und er sagte ihnen: „Bis ich wiederkomme, lernt miteinander!“ (Bawa Mezia 85b).</p><p>So machte ein einziger Mensch eine ganze Klasse zu Lehrern!</p>"
+        }
+      ],
+      "activities": [
+        {
+          "title": "🔤 Spiel: Das geheime Tora-Buch",
+          "text": "<p>Der Spielleiter denkt an den Namen eines heiligen Buches und malt für jeden Buchstaben einen Strich. Die Kinder nennen der Reihe nach Buchstaben des Alef-Bet. Ist der Buchstabe dabei, wird er eingetragen; wenn nicht, wird ein Teil eines Bildes gemalt. Namen: <span class=\"he\">חומש</span>, <span class=\"he\">תורה</span>, <span class=\"he\">תניא</span>, <span class=\"he\">תהלים</span>, <span class=\"he\">משנה</span>, <span class=\"he\">הלכה</span>, <span class=\"he\">תפלה</span>.</p>"
+        },
+        {
+          "title": "⚡ Spiel: Die scharfe Antwort",
+          "text": "<p>Raschi erklärt: Die Tora soll „scharf“ im Mund sein — wer gefragt wird, antwortet sofort. Der Spielleiter sagt den Anfang eines der 12 Pessukim, und ein Spieler sagt so schnell wie möglich den Rest. Dann umgekehrt: Der Spielleiter sagt die Übersetzung, der Spieler den Vers auf Hebräisch.</p>"
+        },
+        {
+          "title": "🔖 Basteln: Lesezeichen und Taschenbüchlein",
+          "text": "<p>Bastle ein schönes Lesezeichen für heilige Bücher oder ein kleines Büchlein, das in die Hosentasche passt: auf jeder Seite einer der 12 Pessukim. Nimm es mit und wiederhole im Auto oder im Bus.</p>"
+        },
+        {
+          "title": "🕰️ Vier Zeiten des Tages",
+          "text": "<p>Mal einen Tageskreis und markiere die vier Zeiten aus dem Vers: 🏠 zu Hause sitzen, 🚶 unterwegs sein, 🛏️ sich hinlegen, 🌅 aufstehen. Überleg dir für jede etwas aus der Tora: Mode Ani am Morgen, ein Vers unterwegs, eine Geschichte beim Abendessen, das Schma vor dem Schlafen.</p>"
+        }
+      ],
+      "questions": [
+        "Was antwortete der Rebbe den Frauen, deren Flüge wegen des Schneesturms gestrichen wurden?",
+        "Wie kannst du auf dem Schulweg oder beim Abendessen Tora lernen und wiederholen?",
+        "Was bedeutet es, dass die Tora „scharf“ sein soll?",
+        "Wem kannst du heute den Vers erzählen, den du gelernt hast?"
+      ],
+      "mission": "Wiederhole den gelernten Vers auf dem Heimweg — und erzähl ihn jemandem aus deiner Familie oder einem Freund. Du bist auch ein Lehrer!",
+      "chant": "Zu Haus, unterwegs, am Morgen, zur Nacht —\ndie Tora wird immer mitgebracht.\nIch kann einen Vers? Den teil ich gleich aus —\ndann wächst die Tora in jedem Haus!"
+    },
+    "adults": {
+      "context": "<p>Der Vers steht im ersten Abschnitt des Schma (Dewarim 6,4–9), direkt nach „Du sollst Haschem, deinen G-tt, lieben…“ und „Diese Worte… sollen auf deinem Herzen sein“. Aus ihm kommen zwei tägliche Gebote: Tora lernen und sie den Kindern lehren (Talmud Tora) und das Schma am Abend und am Morgen sagen — „wenn du dich hinlegst und wenn du aufstehst“.</p>",
+      "meaning": "<p><b><span class=\"he\">וְשִׁנַּנְתָּם</span> — von <span class=\"he\">שֵׁן</span>, „scharf“.</b> Nicht nur „wiederhole“, sondern „schärfe“: Das Wissen soll so klar sein, dass man ohne Zögern antwortet.</p><p><b><span class=\"he\">לְבָנֶיךָ</span> — auch Schüler.</b> Der Lehrer ist ein „Vater“, die Schüler sind „Söhne“. Darum gilt das Gebot, Tora zu lehren, nicht nur für Eltern, sondern für jeden, der etwas weiß und es weitergeben kann.</p><p><b>Vier Zeiten</b> — sitzen, gehen, sich hinlegen, aufstehen — umfassen den ganzen Tag. Die Mischna (Brachot 1,3) lernt daraus auch die Zeit des Schma: „sich hinlegen“ — wenn die Menschen schlafen gehen, „aufstehen“ — wenn sie aufstehen.</p>",
+      "sources": [
+        {
+          "who": "Raschi",
+          "ref": "Raschi zu Dewarim 6,7",
+          "he": "שֶׁיִּהְיוּ מְחֻדָּדִים בְּפִיךָ, שֶׁאִם יִשְׁאָלְךָ אָדָם דָּבָר לֹא תְהֵא צָרִיךְ לְגַמְגֵּם בּוֹ",
+          "text": "„We-schinantam“ — von „scharf“: Die Worte der Tora sollen in deinem Mund geschärft sein, damit du eine Frage sofort beantwortest. „Deinen Kindern“ — das sind die Schüler: Überall heißen Schüler Söhne und der Lehrer Vater. „Und sprich von ihnen“ — die Tora soll das Wichtigste in deinem Reden sein, nicht Nebensache. „Wenn du dich hinlegst und wenn du aufstehst“ — zu den üblichen Zeiten, wenn Menschen schlafen gehen und aufstehen."
+        },
+        {
+          "who": "Sifrej",
+          "ref": "Sifrej Dewarim 34",
+          "text": "Die Worte der Tora sollen scharf in deinem Mund sein: Wenn man dich fragt, stottere nicht, sondern antworte sofort. Der Midrasch bringt Verse über „scharfe Pfeile“ (Tehillim 45,6) und über die Söhne der Jugend, die „wie Pfeile in der Hand eines Helden“ sind (Tehillim 127,4)."
+        },
+        {
+          "who": "Talmud",
+          "ref": "Kidduschin 30a",
+          "he": "שֶׁיְּהוּ דִּבְרֵי תוֹרָה מְחֻדָּדִים בְּפִיךָ",
+          "text": "Die Weisen lernen aus „we-schinantam“: Die Worte der Tora sollen so klar sein, dass man eine Frage ohne Zögern beantwortet."
+        },
+        {
+          "who": "Rambam",
+          "ref": "Mischne Tora, Gesetze des Tora-Lernens 1,2 und 1,8",
+          "he": "מִצְוָה עַל כָּל חָכָם וְחָכָם מִיִּשְׂרָאֵל לְלַמֵּד אֶת כָּל הַתַּלְמִידִים",
+          "text": "Die Pflicht zu lehren gilt nicht nur für den eigenen Sohn und Enkel: Jeder Weise in Israel soll alle Schüler lehren, auch wenn es nicht seine Kinder sind — denn es heißt „we-schinantam le-wanecha“, und nach der Überlieferung sind „deine Kinder“ die Schüler. Und jeder Jude muss Tora lernen — arm oder reich, gesund oder leidend, jung oder alt — und sich Zeit zum Lernen bei Tag und bei Nacht festlegen."
+        },
+        {
+          "who": "Mischna",
+          "ref": "Brachot 1,3",
+          "text": "Die Schule Schammajs: Am Abend sagt man das Schma liegend, am Morgen stehend, denn es heißt „wenn du dich hinlegst und wenn du aufstehst“. Die Schule Hillels: Jeder sagt es, wie er gerade ist, denn es heißt auch „wenn du unterwegs bist“; „hinlegen und aufstehen“ bedeutet die Zeit, wenn Menschen schlafen gehen und aufstehen. Die Halacha folgt der Schule Hillels."
+        }
+      ],
+      "rebbe": "<p><b>Rede von Lag ba-Omer 5736</b> (Der Rebbe Redt Tzu Kinder). Dieser Vers des Schma gebietet den Erwachsenen, Kindern und Schülern Tora zu lehren — so, dass sie sich in Herz und Verstand des Kindes einprägt und es immer lernt und wiederholt. Darum, sagte der Rebbe, können Kinder ihre Eltern auch selbst bitten, sie in eine richtige jüdische Schule und ein jüdisches Ferienlager zu schicken.</p><p><b>Tora füllt die Zeit.</b> Wenn ein jüdisches Kind entscheidet, was es tut, schaut es, was die Tora sagt; und seine Zeit füllt es nach der Tora — zuerst mit Lernen. Auf Reisen nimmt es ein Büchlein zum Wiederholen mit; zu Hause nach der Schule schlägt es ein Buch auf — denn es heißt „wenn du in deinem Haus sitzt und wenn du unterwegs bist“.</p><p><b>Andere lehren.</b> Nach dem Gebot, Worte der Tora zu sprechen, kommt das Gebot, andere zu lehren — und das gilt für jedes Kind: zu lehren, wen es nur kann, seine Freunde. Und zwar scharf und klar, damit die Tora Denken, Sprechen und Tun erleuchtet.</p><p>Der Rebbe nannte 5736 das „Jahr der Erziehung“: Kinder werden Erzieher ihrer selbst und anderer Kinder. Danach sprach der Rebbe viele Male bei Kinderversammlungen — laut dem Artikel 135-mal (R. Naftoli Herz Pewzner, The Chabad House Compass, Tammus 5786).</p><p><i>Die Reden sind nach Zusammenfassungen nacherzählt; der genaue Text in Likkutej Sichot / Toras Menachem muss noch geprüft werden.</i></p>",
+      "practice": "<p>Der Vers sagt selbst, wann man Kinder lehrt: zu Hause, unterwegs, vor dem Schlafen und am Morgen. Nutze die gewöhnlichen Momente — im Auto, am Tisch, bei einer Bracha, vor dem Einschlafen. Sprich kurz, klar und auf Augenhöhe; lass das Kind selbst die Antwort finden und selbst erzählen, was es weiß — dann wird die Tora „seine“ Tora (nach demselben Artikel).</p>",
+      "questions": [
+        "Warum sagt die Tora „schärfe“ und nicht einfach „lehre“?",
+        "Wenn „Kinder“ auch Schüler sind — wer sind deine „Kinder“, denen du Tora weitergeben kannst?",
+        "Welche der vier Zeiten — sitzen, gehen, hinlegen, aufstehen — ist bei dir noch ohne Tora?"
+      ]
+    }
+  }
+}
