@@ -88,6 +88,7 @@ const TanyaPage = page(() => import('./components/TanyaPage'), 'TanyaPage');
 const TanyaKaPage = page(() => import('./components/TanyaKaPage'), 'TanyaKaPage');
 const RambamPage = page(() => import('./components/RambamPage'), 'RambamPage');
 const SoferPage = page(() => import('./components/SoferPage'), 'SoferPage');
+const PsukimPage = page(() => import('./components/PsukimPage'), 'PsukimPage');
 const SichaPage = page(() => import('./components/SichaPage'), 'SichaPage');
 const RambamDeck = page(() => import('./components/RambamDeck'), 'RambamDeck');
 const DictionaryPage = page<'DictionaryPage', object>(() => import('./components/DictionaryPage'), 'DictionaryPage');
@@ -306,6 +307,8 @@ function Site() {
             <RambamPage key={route} date={view || undefined} />
           ) : slug === 'sofer' && soferShown() && (!view || /^\d{1,3}$/.test(view)) && !variant ? (
             <SoferPage key={route} day={view ? Number(view) : undefined} />
+          ) : slug === 'psukim' && !variant && (!view || /^(?:[1-9]|1[0-2])$/.test(view)) ? (
+            <PsukimPage key={route} n={view ? Number(view) : undefined} />
           ) : slug === 'sicha' && !variant && (!view || sichaById(view)) ? (
             <SichaPage key={route} id={view || undefined} />
           ) : slug === 'dictionary' && !view ? (

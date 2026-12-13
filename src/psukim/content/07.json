@@ -1,0 +1,392 @@
+{
+  "ru": {
+    "name": "Берешит",
+    "title": "Мир, который творят каждую минуту",
+    "ref": "Берешит 1:1",
+    "value": "Вера и доверие: всё — по замыслу Всевышнего",
+    "translit": "Берешит бара Элоким эт ґа-шамаим ве-эт ґа-арец.",
+    "translation": "В начале сотворил Б-г небо и землю.",
+    "words": [
+      {
+        "he": "בְּרֵאשִׁית",
+        "tr": "берешит",
+        "t": "в начале",
+        "root": "ר-א-ש",
+        "note": "От «рош» — голова, начало. Раши: мир сотворён ради Торы и ради Израиля — их называют «решит», «начало»."
+      },
+      {
+        "he": "בָּרָא",
+        "tr": "бара",
+        "t": "сотворил",
+        "root": "ב-ר-א",
+        "note": "Рамбан: в святом языке только этим словом говорят о творении «из ничего» — «еш ме-аин»."
+      },
+      {
+        "he": "אֱלֹקִים",
+        "tr": "Элоким",
+        "t": "Б-г (Имя Всевышнего)",
+        "note": "Имя Всевышнего, связанное с судом и законами мира. Раши: сначала мир задуман в мере суда, а потом к ней присоединено милосердие."
+      },
+      {
+        "he": "אֵת הַשָּׁמַיִם",
+        "tr": "эт ґа-шамаим",
+        "t": "небо",
+        "root": "ש-מ-ם",
+        "note": "«Эт» — служебное слово перед тем, над чем совершается действие; само по себе не переводится."
+      },
+      {
+        "he": "וְאֵת הָאָרֶץ",
+        "tr": "ве-эт ґа-арец",
+        "t": "и землю",
+        "root": "א-ר-ץ",
+        "note": "Земля, на которой мы живём и которую наполняем мицвот."
+      }
+    ],
+    "kids": {
+      "idea": "<p>Всевышний не просто сотворил мир за шесть дней и «ушёл». Он творит его заново каждую секунду — иначе мир сразу исчез бы! Поэтому всё, что с нами случается, — не случайность, а часть доброго плана Творца. Это называется <b>ґашгаха пратит</b> — личное попечение Всевышнего. Даже то, что кажется неудачей, — шанс стать лучше.</p>",
+      "images": [
+        "<b>Как мяч над феном.</b> Лёгкий мячик висит в воздухе, пока дует фен. Выключи — и он упадёт. Так и мир держится, потому что Всевышний всё время даёт ему жизнь.",
+        "<b>Как расступившееся море.</b> Когда евреи выходили из Египта, всю ночь дул сильный ветер, и вода стояла стеной. Если бы ветер остановился — вода снова потекла бы вниз (Тания).",
+        "<b>Как кукла и мастер.</b> Мастер сделал игрушку и ушёл — игрушка осталась. Но мир — не игрушка: мастер сделал её из чего-то, а Всевышний творит мир из ничего, и мир всё время нуждается в Нём (Тания)."
+      ],
+      "stories": [
+        {
+          "title": "Опоздал на самолёт",
+          "text": "<p>Один человек целый год копил деньги на поездку в Мексику. Наконец настал день полёта — и утром он сломал ногу! Вместо аэропорта — больница. «Почему это случилось со мной? — расстраивался он. — Столько копил — и всё зря!»</p><p>Вечером он включил телевизор и услышал в новостях: самолёт в Мексику потерпел крушение. Это был его рейс. Он лежал на больничной кровати и благодарил Всевышнего — за сломанную ногу, которая спасла ему жизнь.</p><p>Мы не всегда видим, зачем что-то случилось. Как волны на берегу: сверху — только вода, а внизу целый мир на дне океана.</p>"
+        },
+        {
+          "title": "Приглашение президента",
+          "text": "<p>Ребе рассказывал детям такой пример. Представь: президент большой страны звонит мальчику и говорит: «Приезжай ко мне. Я посажу тебя рядом с собой и велю всем помощникам делать для тебя всё самое лучшее. Только веди себя так, как я прошу». Разве мальчик сделает наперекор? Конечно, нет!</p><p>А Всевышний сотворил не один дворец, а весь мир — небо и землю, — ради нас и ради Торы. Когда помнишь это, легко поступать правильно. А если йецер ґа-ра шепчет «съешь без брахи», ответь ему: «Мир сотворил Всевышний — я скажу Ему спасибо!»</p>"
+        },
+        {
+          "title": "Лист, который упал не случайно",
+          "text": "<p>Хасиды рассказывают об учении Бааль Шем Това: даже лист, который ветер сорвал с дерева и перевернул в воздухе, упал именно там, где ему велел упасть Всевышний. Если Всевышний заботится о каждом листке, — тем более о каждом из нас!</p>"
+        }
+      ],
+      "activities": [
+        {
+          "title": "🌀 STEM: мяч в воздухе",
+          "text": "<p>Направь фен (на холодном режиме) вверх и положи над ним лёгкий мячик для пинг-понга. Мяч повиснет в воздухе! Выключи фен — мяч упадёт. Обсудите: кто держит мир, чтобы он «не упал»? В Тании (Шаар ґа-ихуд ве-ґа-эмуна, гл. 2) сказано: творение «из ничего» нуждается в силе Творца постоянно, каждое мгновение.</p>"
+        },
+        {
+          "title": "🔄 Игра «Как это мне поможет?»",
+          "text": "<p>Ведущий читает «неприятный сюрприз», а дети придумывают, как он может помочь стать лучше:</p><p>— Тебе не дали главную роль в спектакле. <i>Зато есть время помочь подруге выучить текст — и вы подружились!</i></p><p>— Ты попал под дождь. <i>Ты не стал злиться на братьев дома, а спокойно переоделся.</i></p><p>— Кто-то влез перед тобой в очередь. <i>Ты спокойно попросил вернуться, а если не послушал — промолчал, помня, что так решил Всевышний.</i></p><p>— Спустило колесо велосипеда. <i>Пешком больше времени — можно повторить 12 псуким!</i></p>"
+        },
+        {
+          "title": "🎨 Выставка «Шесть дней творения»",
+          "text": "<p>Каждый рисует один день творения: 1 — свет и тьма; 2 — небосвод; 3 — суша, моря, трава и деревья; 4 — солнце, луна и звёзды; 5 — рыбы и птицы; 6 — животные и человек. Под рисунком подпиши: «Всевышний творит это и сейчас». Повесьте рисунки по порядку — получится выставка.</p>"
+        }
+      ],
+      "questions": [
+        "Что такое «ґашгаха пратит»?",
+        "Почему мир не может существовать «сам», как игрушка без мастера?",
+        "Вспомни неприятный сюрприз. Как его можно превратить в возможность стать лучше?",
+        "Почему перед едой говорят браху?"
+      ],
+      "mission": "Сегодня перед едой и питьём скажи браху громко и ясно — и подумай, что эту еду Всевышний творит прямо сейчас, для тебя.",
+      "chant": "Каждый миг, каждый час\nТворит Всевышний мир для нас.\nЕсли что-то не по плану —\nВсё равно благодарить не устану!"
+    },
+    "adults": {
+      "context": "<p>Первый стих Торы. Раши начинает с вопроса рабби Ицхака: Тора — книга заповедей, почему же она не начинается с первой заповеди («Этот месяц для вас…», Шмот 12:2)? И отвечает: чтобы, когда народы скажут Израилю «вы разбойники, захватили земли семи народов», Израиль ответил: вся земля принадлежит Всевышнему — Он её сотворил и отдал тому, кому пожелал.</p><p>В «12 псуким» это первый стих Письменной Торы во второй шестёрке.</p>",
+      "meaning": "<p><b><span class=\"he\">בָּרָא</span> — творение из ничего.</b> Рамбан: в святом языке только этим словом говорят о создании сущего из полного небытия.</p><p><b>Творение продолжается.</b> Алтер Ребе (Тания, «Шаар ґа-ихуд ве-ґа-эмуна», гл. 1–2) объясняет слова Бааль Шем Това на стих «Навеки, Г-сподь, слово Твоё стоит в небесах» (Теґилим 119:89): слова, которыми сотворены небеса, «стоят» в них всегда и дают им жизнь; если бы они удалились хоть на мгновение — небо вернулось бы в небытие. Мастер делает сосуд из серебра — «нечто из нечто», и сосуд остаётся без мастера; но «нечто из ничего» нуждается в силе Творца постоянно. Так в утренней молитве: «обновляющий по доброте Своей каждый день постоянно дело творения».</p><p><b>Отсюда — ґашгаха пратит</b>: тот же раздел Тании называет ошибкой тех, кто отрицает личное попечение, сравнивая дело Всевышнего с делом человека.</p>",
+      "sources": [
+        {
+          "who": "Раши",
+          "ref": "Раши к Берешит 1:1",
+          "he": "כָּל הָאָרֶץ שֶׁל הַקָּבָּ״ה הִיא, הוּא בְרָאָהּ וּנְתָנָהּ לַאֲשֶׁר יָשַׁר בְּעֵינָיו",
+          "text": "Тора начинается с творения, чтобы ответить народам: вся земля — Всевышнего, Он сотворил её и по Своей воле отдал Израилю. Ещё по Раши: стих «просит толкования» — мир сотворён ради Торы, названной «началом Его пути» (Мишлей 8:22), и ради Израиля, названного «началом Его урожая» (Йермияґу 2:3). И: сказано «сотворил Элоким», а не Четырёхбуквенное Имя — сначала мир был задуман в мере суда, но Всевышний увидел, что так мир не устоит, и присоединил к ней милосердие."
+        },
+        {
+          "who": "Рамбан",
+          "ref": "Рамбан к Берешит 1:1",
+          "he": "וְאֵין אֶצְלֵנוּ בִּלְשׁוֹן הַקֹּדֶשׁ בְּהוֹצָאַת הַיֵּשׁ מֵאַיִן אֶלָּא לְשׁוֹן ״בָּרָא״",
+          "text": "Начинать Тору с творения было очень нужно: это корень веры, а кто думает, что мир существовал всегда, отрицает основу. Всевышний сотворил всё из полного небытия, и в святом языке для этого есть только одно слово — «бара»."
+        },
+        {
+          "who": "Мидраш",
+          "ref": "Берешит Раба 1:1",
+          "text": "Тора говорит: «Я была орудием мастера». Как царь, строящий дворец, строит его по замыслу архитектора, а у архитектора есть чертежи — где комнаты, где двери, — так Всевышний смотрел в Тору и творил мир. Поэтому «берешит» — «ради начала», то есть ради Торы."
+        },
+        {
+          "who": "Тания",
+          "ref": "Тания, «Шаар ґа-ихуд ве-ґа-эмуна», гл. 1–2",
+          "he": "צָרִיךְ לִהְיוֹת כֹּחַ הַפּוֹעֵל בַּנִּפְעָל תָּמִיד, לְהַחֲיוֹתוֹ וּלְקַיְּימוֹ",
+          "text": "Сила Творца должна постоянно быть в сотворённом, чтобы давать ему жизнь и существование. Это больше чуда рассечения моря: там вода стояла стеной, пока дул ветер, а сотворённое «из ничего» без силы Творца вернулось бы в полное ничто."
+        },
+        {
+          "who": "Сидур",
+          "ref": "Утреннее благословение «Йоцер ор» перед «Шма»",
+          "he": "הַמְחַדֵּשׁ בְּטוּבוֹ בְּכָל יוֹם תָּמִיד מַעֲשֵׂה בְרֵאשִׁית",
+          "text": "Каждое утро мы благословляем Всевышнего, «обновляющего по доброте Своей каждый день постоянно дело творения»."
+        }
+      ],
+      "rebbe": "<p><b>Беседа Лаг ба-омер 5736</b> («Дер Ребе редт цу киндер»). В продолжение просьбы учить и запоминать слова Торы, чтобы повторять их и без книги, Ребе добавил ещё шесть: два стиха Торы, два изречения Мишны и два отрывка Тании, — прямо связанных с повседневной жизнью. Первый из них — первый стих Торы.</p><p><b>У мира есть Хозяин.</b> Ребёнка, а иногда и взрослого, пугает большой мир. Но у мира есть Хозяин — Всевышний, и через Его Тору <b>мы</b> влияем на мир — и внизу, и наверху, принося благословение и успех.</p><p><b>Йецер ґа-ра — «старый и глупый царь».</b> Ребёнок видит вкусное, а йецер ґа-ра говорит: «Хватай и ешь без брахи!» Ребёнок отвечает: «Я знаю, что мир сотворил Всевышний, — я должен Его поблагодарить». Если важно дать силы и удовольствие телу, тем более — душе, сказав браху.</p><p><b>Мир создан для меня.</b> Ребе приводит пример: если бы президент пригласил ребёнка, посадил рядом и велел всем слугам заботиться о нём, разве ребёнок пошёл бы против его воли? Тем более — Всевышний, сотворивший весь мир «ради начала»: ради Торы и Израиля (Раши). Поэтому мои решения влияют на весь мир.</p><p><b>Небо и земля.</b> Тора и мицвот — «небо», еда и сон — «земля». Уча Тору и исполняя мицвот, мы приносим небо на землю; браха перед едой и «Шма» перед сном поднимают землю к небу. И первым был сотворён свет: делая мицвот, мы делаем ясным для всех, что Хозяин мира — Всевышний.</p><p><i>Беседы пересказаны по изложениям; дословный текст по «Ликутей сихот» / «Торат Менахем» нужно сверить.</i></p>",
+      "practice": "<p>Говоря утром «обновляющий… каждый день постоянно дело творения», остановитесь на этих словах. А когда что-то идёт не по плану, спросите себя не «почему?», а «для чего?» — что мне здесь сделать.</p>",
+      "questions": [
+        "Почему для Раши важно, что Тора начинается с творения, а для Рамбана — по другой причине? Как сочетаются эти ответы?",
+        "Чем «нечто из ничего» отличается от «нечто из нечто» — и что из этого следует для повседневной жизни?",
+        "Как вера в ґашгаха пратит меняет реакцию на неудачу?"
+      ]
+    }
+  },
+  "en": {
+    "name": "Bereishit",
+    "title": "A World Created Every Moment",
+    "ref": "Bereishit 1:1",
+    "value": "Faith and trust: everything is part of Hashem’s plan",
+    "translit": "Bereishit bara Elokim et hashamayim ve’et ha’aretz.",
+    "translation": "In the beginning G-d created the heavens and the earth.",
+    "words": [
+      {
+        "he": "בְּרֵאשִׁית",
+        "tr": "bereishit",
+        "t": "in the beginning",
+        "root": "ר-א-ש",
+        "note": "From “rosh” — head, beginning. Rashi: the world was created for the sake of the Torah and of Israel, both called “reishit,” “beginning.”"
+      },
+      {
+        "he": "בָּרָא",
+        "tr": "bara",
+        "t": "created",
+        "root": "ב-ר-א",
+        "note": "Ramban: in the Holy Tongue this is the only word for creating “something from nothing” — “yesh me’ayin.”"
+      },
+      {
+        "he": "אֱלֹקִים",
+        "tr": "Elokim",
+        "t": "G-d (the Name of Hashem)",
+        "note": "A Name of G-d connected with judgment and the laws of the world. Rashi: first the world was planned with the attribute of judgment, then mercy was joined to it."
+      },
+      {
+        "he": "אֵת הַשָּׁמַיִם",
+        "tr": "et hashamayim",
+        "t": "the heavens",
+        "root": "ש-מ-ם",
+        "note": "“Et” marks what the action is done to; it is not translated by itself."
+      },
+      {
+        "he": "וְאֵת הָאָרֶץ",
+        "tr": "ve’et ha’aretz",
+        "t": "and the earth",
+        "root": "א-ר-ץ",
+        "note": "The earth we live on and fill with mitzvot."
+      }
+    ],
+    "kids": {
+      "idea": "<p>Hashem didn’t just create the world in six days and “leave.” He creates it anew every second — otherwise the world would vanish at once! So everything that happens to us is not by chance but part of the Creator’s good plan. This is called <b>hashgachah pratit</b> — Hashem’s personal care. Even what looks like a failure is a chance to grow.</p>",
+      "images": [
+        "<b>Like a ball above a hair dryer.</b> A light ball floats in the air as long as the dryer blows. Turn it off — and it falls. The world stays in existence because Hashem keeps giving it life.",
+        "<b>Like the split sea.</b> When the Jews left Egypt, a strong wind blew all night and the water stood like a wall. If the wind had stopped, the water would have flowed back down (Tanya).",
+        "<b>Like a toy and its maker.</b> A craftsman makes a toy and walks away — the toy stays. But the world is not a toy: the craftsman made it from something, while Hashem creates the world from nothing, and the world always needs Him (Tanya)."
+      ],
+      "stories": [
+        {
+          "title": "He Missed the Plane",
+          "text": "<p>A man saved money for a whole year for a trip to Mexico. At last the day of the flight came — and that morning he broke his leg! Instead of the airport — the hospital. “Why did this happen to me?” he was upset. “All that saving for nothing!”</p><p>In the evening he turned on the TV and heard on the news: the plane to Mexico had crashed. It was his flight. He lay in his hospital bed and thanked Hashem — for the broken leg that saved his life.</p><p>We don’t always see why something happened. Like waves on the shore: on top there is only water, but below is a whole world on the ocean floor.</p>"
+        },
+        {
+          "title": "The President’s Invitation",
+          "text": "<p>The Rebbe told children an example like this. Imagine: the president of a big country calls a boy and says, “Come to me. I’ll seat you next to me and tell all my helpers to do the very best for you. Just behave the way I ask.” Would the boy do the opposite? Of course not!</p><p>And Hashem created not one palace but the whole world — heaven and earth — for us and for the Torah. When you remember that, it’s easy to do the right thing. And if the yetzer hara whispers “eat without a brachah,” answer: “Hashem created the world — I’ll say thank You!”</p>"
+        },
+        {
+          "title": "The Leaf That Didn’t Fall by Chance",
+          "text": "<p>Chassidim tell of the teaching of the Baal Shem Tov: even a leaf that the wind tears from a tree and turns over in the air lands exactly where Hashem told it to land. If Hashem cares about every leaf — how much more about each of us!</p>"
+        }
+      ],
+      "activities": [
+        {
+          "title": "🌀 STEM: A Ball in the Air",
+          "text": "<p>Point a hair dryer (on the cool setting) upward and place a light ping-pong ball above it. The ball floats! Turn off the dryer — the ball falls. Discuss: Who holds up the world so it doesn’t “fall”? The Tanya (Shaar HaYichud VehaEmunah, ch. 2) says that creation “from nothing” needs the Creator’s power constantly, every moment.</p>"
+        },
+        {
+          "title": "🔄 Game: How Can This Help Me?",
+          "text": "<p>The leader reads an “unpleasant surprise,” and the children think of how it can help them grow:</p><p>— You didn’t get the main part in the play. <i>Now there’s time to help a friend learn her lines — and you became friends!</i></p><p>— You got caught in the rain. <i>You didn’t take it out on your siblings at home but calmly changed clothes.</i></p><p>— Someone cut in front of you in line. <i>You calmly asked her to go back, and if she didn’t listen, you stayed quiet, remembering it is Hashem’s plan.</i></p><p>— Your bike had a flat tire. <i>Walking gives you more time — to review the 12 Pesukim!</i></p>"
+        },
+        {
+          "title": "🎨 Exhibition: Six Days of Creation",
+          "text": "<p>Each child draws one day of creation: 1 — light and darkness; 2 — the sky; 3 — dry land, seas, grass and trees; 4 — sun, moon and stars; 5 — fish and birds; 6 — animals and people. Under each drawing write: “Hashem is creating this now too.” Hang them in order — and you have an exhibition.</p>"
+        }
+      ],
+      "questions": [
+        "What is “hashgachah pratit”?",
+        "Why can’t the world exist “by itself,” like a toy without its maker?",
+        "Think of an unpleasant surprise. How can you turn it into a chance to grow?",
+        "Why do we say a brachah before eating?"
+      ],
+      "mission": "Today, before you eat or drink, say the brachah loudly and clearly — and think that Hashem is creating this food right now, for you.",
+      "chant": "Every moment, every hour,\nHashem creates with all His power.\nWhen things don’t go the way I planned,\nI still say thanks — it’s in His hand!"
+    },
+    "adults": {
+      "context": "<p>The first verse of the Torah. Rashi opens with the question of Rabbi Yitzchak: the Torah is a book of commandments — why doesn’t it begin with the first commandment (“This month shall be for you…,” Shemot 12:2)? He answers: so that when the nations say to Israel, “You are robbers, you seized the lands of seven nations,” Israel can reply: the whole earth belongs to Hashem — He created it and gave it to whom He saw fit.</p><p>Among the “12 Pesukim” this is the first verse of the Written Torah in the second set of six.</p>",
+      "meaning": "<p><b><span class=\"he\">בָּרָא</span> — creation from nothing.</b> Ramban: in the Holy Tongue this is the only word used for bringing existence out of absolute nothingness.</p><p><b>Creation continues.</b> The Alter Rebbe (Tanya, Shaar HaYichud VehaEmunah, ch. 1–2) explains the Baal Shem Tov’s teaching on “Forever, Hashem, Your word stands in the heavens” (Tehillim 119:89): the words by which the heavens were created “stand” in them always and give them life; if they withdrew even for a moment, the heavens would return to nothingness. A silversmith makes a vessel from silver — “something from something,” and the vessel remains without him; but “something from nothing” needs the Creator’s power constantly. As in the morning prayer: “Who in His goodness renews every day, continually, the work of creation.”</p><p><b>Hence hashgachah pratit</b>: the same section of Tanya calls it a mistake to deny personal Providence by comparing Hashem’s work to human work.</p>",
+      "sources": [
+        {
+          "who": "Rashi",
+          "ref": "Rashi on Bereishit 1:1",
+          "he": "כָּל הָאָרֶץ שֶׁל הַקָּבָּ״ה הִיא, הוּא בְרָאָהּ וּנְתָנָהּ לַאֲשֶׁר יָשַׁר בְּעֵינָיו",
+          "text": "The Torah begins with creation to answer the nations: the whole earth is Hashem’s; He created it and by His will gave it to Israel. Rashi also says the verse “asks to be expounded”: the world was created for the sake of the Torah, called “the beginning of His way” (Mishlei 8:22), and for the sake of Israel, called “the first of His harvest” (Yirmiyahu 2:3). And: it says “Elokim created,” not the Four-Letter Name — at first the world was planned with the attribute of judgment, but Hashem saw it could not endure that way and joined mercy to it."
+        },
+        {
+          "who": "Ramban",
+          "ref": "Ramban on Bereishit 1:1",
+          "he": "וְאֵין אֶצְלֵנוּ בִּלְשׁוֹן הַקֹּדֶשׁ בְּהוֹצָאַת הַיֵּשׁ מֵאַיִן אֶלָּא לְשׁוֹן ״בָּרָא״",
+          "text": "Beginning the Torah with creation was greatly needed: it is the root of faith, and one who thinks the world always existed denies the foundation. Hashem created everything from absolute nothingness, and the Holy Tongue has only one word for this — “bara.”"
+        },
+        {
+          "who": "Midrash",
+          "ref": "Bereishit Rabbah 1:1",
+          "text": "The Torah says: “I was the craftsman’s tool.” As a king building a palace builds it by the plan of an architect, and the architect has plans — where the rooms go, where the doors — so Hashem looked into the Torah and created the world. That is why “bereishit” means “for the sake of the beginning,” the Torah."
+        },
+        {
+          "who": "Tanya",
+          "ref": "Tanya, Shaar HaYichud VehaEmunah, ch. 1–2",
+          "he": "צָרִיךְ לִהְיוֹת כֹּחַ הַפּוֹעֵל בַּנִּפְעָל תָּמִיד, לְהַחֲיוֹתוֹ וּלְקַיְּימוֹ",
+          "text": "The Creator’s power must constantly be within the created thing to give it life and existence. This is greater than the splitting of the sea: there the water stood as a wall as long as the wind blew, while what was created “from nothing” would, without the Creator’s power, return to absolute nothingness."
+        },
+        {
+          "who": "Siddur",
+          "ref": "The morning blessing “Yotzer Or” before Shema",
+          "he": "הַמְחַדֵּשׁ בְּטוּבוֹ בְּכָל יוֹם תָּמִיד מַעֲשֵׂה בְרֵאשִׁית",
+          "text": "Every morning we bless Hashem, “Who in His goodness renews every day, continually, the work of creation.”"
+        }
+      ],
+      "rebbe": "<p><b>Talk of Lag BaOmer 5736</b> (Der Rebbe Redt Tzu Kinder). Continuing the request to learn and memorize words of Torah so one can review them even without a book, the Rebbe added six more: two verses of Torah, two sayings of the Mishnah and two passages of Tanya — directly relevant to daily life. The first is the first verse of the Torah.</p><p><b>The world has an Owner.</b> A child — and sometimes an adult — is frightened by the big world. But the world has an Owner, Hashem, and through His Torah <b>we</b> affect the world, below and above, bringing blessing and success.</p><p><b>The yetzer hara — an “old and foolish king.”</b> A child sees something tasty, and the yetzer hara says: “Grab it and eat without a brachah!” The child answers: “I know Hashem created the world — I must thank Him.” If it is important to give strength and pleasure to the body, how much more to the soul, by saying a brachah.</p><p><b>The world was made for me.</b> The Rebbe gives an example: if a president invited a child, seated him beside himself and told all the servants to take care of him, would the child go against his wishes? How much more so Hashem, Who created the whole world “for the sake of the beginning” — for the Torah and Israel (Rashi). So my decisions affect the whole world.</p><p><b>Heaven and earth.</b> Torah and mitzvot are “heaven,” eating and sleeping are “earth.” By learning Torah and doing mitzvot we bring heaven down to earth; a brachah before eating and Shema before sleep raise the earth to heaven. And light was created first: by doing mitzvot we make it clear to all that Hashem is the Owner of the world.</p><p><i>The talks are retold from summaries; the exact text in Likkutei Sichot / Toras Menachem still needs to be checked.</i></p>",
+      "practice": "<p>When you say in the morning “Who renews every day, continually, the work of creation,” pause on these words. And when something doesn’t go as planned, ask yourself not “why?” but “what for?” — what am I meant to do here.</p>",
+      "questions": [
+        "Why is it important to Rashi that the Torah begins with creation, and to Ramban for a different reason? How do the two answers fit together?",
+        "How does “something from nothing” differ from “something from something” — and what follows for everyday life?",
+        "How does faith in hashgachah pratit change one’s reaction to failure?"
+      ]
+    }
+  },
+  "de": {
+    "name": "Bereschit",
+    "title": "Eine Welt, die jeden Augenblick erschaffen wird",
+    "ref": "Bereschit 1,1",
+    "value": "Glaube und Vertrauen: Alles ist Teil von Haschems Plan",
+    "translit": "Bereschit bara Elokim et ha-schamajim we-et ha-arez.",
+    "translation": "Am Anfang erschuf G-tt den Himmel und die Erde.",
+    "words": [
+      {
+        "he": "בְּרֵאשִׁית",
+        "tr": "bereschit",
+        "t": "am Anfang",
+        "root": "ר-א-ש",
+        "note": "Von „Rosch“ — Kopf, Anfang. Raschi: Die Welt wurde für die Tora und für Israel erschaffen — beide heißen „Reschit“, „Anfang“."
+      },
+      {
+        "he": "בָּרָא",
+        "tr": "bara",
+        "t": "erschuf",
+        "root": "ב-ר-א",
+        "note": "Ramban: In der heiligen Sprache ist das das einzige Wort für das Erschaffen „aus dem Nichts“ — „jesch me-ajin“."
+      },
+      {
+        "he": "אֱלֹקִים",
+        "tr": "Elokim",
+        "t": "G-tt (Name G-ttes)",
+        "note": "Ein Name G-ttes, der mit dem Gericht und den Gesetzen der Welt verbunden ist. Raschi: Zuerst wurde die Welt mit dem Maß des Gerichts geplant, dann kam die Barmherzigkeit dazu."
+      },
+      {
+        "he": "אֵת הַשָּׁמַיִם",
+        "tr": "et ha-schamajim",
+        "t": "den Himmel",
+        "root": "ש-מ-ם",
+        "note": "„Et“ zeigt, worauf sich die Handlung richtet; es wird allein nicht übersetzt."
+      },
+      {
+        "he": "וְאֵת הָאָרֶץ",
+        "tr": "we-et ha-arez",
+        "t": "und die Erde",
+        "root": "א-ר-ץ",
+        "note": "Die Erde, auf der wir leben und die wir mit Mizwot füllen."
+      }
+    ],
+    "kids": {
+      "idea": "<p>Haschem hat die Welt nicht einfach in sechs Tagen erschaffen und ist dann „gegangen“. Er erschafft sie jede Sekunde neu — sonst würde sie sofort verschwinden! Darum ist alles, was uns passiert, kein Zufall, sondern Teil eines guten Plans. Das nennt man <b>Haschgacha Pratit</b> — Haschems persönliche Fürsorge. Auch was wie ein Misserfolg aussieht, ist eine Chance, besser zu werden.</p>",
+      "images": [
+        "<b>Wie ein Ball über dem Föhn.</b> Ein leichter Ball schwebt in der Luft, solange der Föhn bläst. Schalt ihn aus — und der Ball fällt. So besteht die Welt, weil Haschem ihr immer Leben gibt.",
+        "<b>Wie das gespaltene Meer.</b> Als die Juden aus Ägypten zogen, blies die ganze Nacht ein starker Wind, und das Wasser stand wie eine Mauer. Hätte der Wind aufgehört, wäre das Wasser wieder heruntergeflossen (Tanja).",
+        "<b>Wie ein Spielzeug und sein Macher.</b> Ein Handwerker baut ein Spielzeug und geht weg — das Spielzeug bleibt. Aber die Welt ist kein Spielzeug: Der Handwerker macht es aus etwas, Haschem erschafft die Welt aus nichts, und sie braucht Ihn immer (Tanja)."
+      ],
+      "stories": [
+        {
+          "title": "Er verpasste das Flugzeug",
+          "text": "<p>Ein Mann sparte ein ganzes Jahr für eine Reise nach Mexiko. Endlich war der Flugtag da — und am Morgen brach er sich das Bein! Statt zum Flughafen ging es ins Krankenhaus. „Warum passiert mir das?“, ärgerte er sich. „So viel gespart — alles umsonst!“</p><p>Am Abend schaltete er den Fernseher ein und hörte in den Nachrichten: Das Flugzeug nach Mexiko war abgestürzt. Es war sein Flug. Er lag im Krankenhausbett und dankte Haschem — für das gebrochene Bein, das ihm das Leben gerettet hatte.</p><p>Wir sehen nicht immer, wozu etwas passiert. Wie die Wellen am Strand: Oben ist nur Wasser, aber unten ist eine ganze Welt auf dem Meeresgrund.</p>"
+        },
+        {
+          "title": "Die Einladung des Präsidenten",
+          "text": "<p>Der Rebbe erzählte Kindern so ein Beispiel. Stell dir vor: Der Präsident eines großen Landes ruft einen Jungen an und sagt: „Komm zu mir. Ich setze dich neben mich und sage allen Helfern, dass sie das Beste für dich tun. Benimm dich nur so, wie ich dich bitte.“ Würde der Junge das Gegenteil tun? Natürlich nicht!</p><p>Und Haschem hat nicht einen Palast erschaffen, sondern die ganze Welt — Himmel und Erde — für uns und für die Tora. Wenn du daran denkst, ist es leicht, das Richtige zu tun. Und wenn der Jezer Hara flüstert „iss ohne Bracha“, antworte ihm: „Haschem hat die Welt erschaffen — ich sage Ihm danke!“</p>"
+        },
+        {
+          "title": "Das Blatt, das nicht zufällig fiel",
+          "text": "<p>Chassidim erzählen von der Lehre des Baal Schem Tow: Selbst ein Blatt, das der Wind vom Baum reißt und in der Luft umdreht, landet genau dort, wo Haschem es bestimmt hat. Wenn Haschem sich um jedes Blatt kümmert — wie viel mehr um jeden von uns!</p>"
+        }
+      ],
+      "activities": [
+        {
+          "title": "🌀 MINT: Ein Ball in der Luft",
+          "text": "<p>Richte einen Föhn (auf kalt) nach oben und leg einen leichten Tischtennisball darüber. Der Ball schwebt! Schalt den Föhn aus — der Ball fällt. Sprecht darüber: Wer hält die Welt, damit sie nicht „fällt“? In der Tanja (Schaar Ha-Jichud we-Ha-Emuna, Kap. 2) steht: Was „aus dem Nichts“ erschaffen ist, braucht die Kraft des Schöpfers immer, jeden Augenblick.</p>"
+        },
+        {
+          "title": "🔄 Spiel: Wie hilft mir das?",
+          "text": "<p>Der Spielleiter liest eine „unangenehme Überraschung“ vor, und die Kinder überlegen, wie sie helfen kann, besser zu werden:</p><p>— Du hast die Hauptrolle im Theaterstück nicht bekommen. <i>Jetzt hast du Zeit, einer Freundin beim Text zu helfen — und ihr seid Freundinnen geworden!</i></p><p>— Du bist in den Regen gekommen. <i>Du hast deine Geschwister zu Hause nicht angemotzt, sondern dich ruhig umgezogen.</i></p><p>— Jemand hat sich in der Schlange vorgedrängelt. <i>Du hast ruhig gebeten, zurückzugehen, und als sie nicht hörte, geschwiegen — es ist Haschems Plan.</i></p><p>— Dein Fahrrad hat einen Platten. <i>Zu Fuß hast du mehr Zeit — um die 12 Pessukim zu wiederholen!</i></p>"
+        },
+        {
+          "title": "🎨 Ausstellung: Sechs Tage der Schöpfung",
+          "text": "<p>Jedes Kind malt einen Schöpfungstag: 1 — Licht und Dunkelheit; 2 — der Himmel; 3 — Land, Meere, Gras und Bäume; 4 — Sonne, Mond und Sterne; 5 — Fische und Vögel; 6 — Tiere und Menschen. Unter jedes Bild schreibt ihr: „Haschem erschafft das auch jetzt.“ Hängt die Bilder der Reihe nach auf — fertig ist die Ausstellung.</p>"
+        }
+      ],
+      "questions": [
+        "Was ist „Haschgacha Pratit“?",
+        "Warum kann die Welt nicht „von selbst“ bestehen, wie ein Spielzeug ohne seinen Macher?",
+        "Denk an eine unangenehme Überraschung. Wie kannst du daraus eine Chance machen?",
+        "Warum sagen wir vor dem Essen eine Bracha?"
+      ],
+      "mission": "Sag heute vor dem Essen und Trinken die Bracha laut und deutlich — und denk daran, dass Haschem dieses Essen genau jetzt für dich erschafft.",
+      "chant": "Jeden Augenblick, jede Stund’\nmacht Haschem die Welt uns neu und rund.\nLäuft was anders, als ich’s will —\nich dank Ihm trotzdem, froh und still!"
+    },
+    "adults": {
+      "context": "<p>Der erste Vers der Tora. Raschi beginnt mit der Frage von Rabbi Jizchak: Die Tora ist ein Buch der Gebote — warum beginnt sie nicht mit dem ersten Gebot („Dieser Monat sei euch…“, Schemot 12,2)? Die Antwort: Damit Israel, wenn die Völker sagen „Ihr seid Räuber, ihr habt das Land von sieben Völkern genommen“, antworten kann: Die ganze Erde gehört Haschem — Er hat sie erschaffen und gegeben, wem Er wollte.</p><p>In den „12 Pessukim“ ist das der erste Vers der schriftlichen Tora in der zweiten Sechsergruppe.</p>",
+      "meaning": "<p><b><span class=\"he\">בָּרָא</span> — Schöpfung aus dem Nichts.</b> Ramban: In der heiligen Sprache ist das das einzige Wort für das Hervorbringen von Seiendem aus dem völligen Nichts.</p><p><b>Die Schöpfung geht weiter.</b> Der Alte Rebbe (Tanja, Schaar Ha-Jichud we-Ha-Emuna, Kap. 1–2) erklärt die Lehre des Baal Schem Tow zu „Ewig, Haschem, steht Dein Wort im Himmel“ (Tehillim 119,89): Die Worte, mit denen der Himmel erschaffen wurde, „stehen“ immer in ihm und geben ihm Leben; zögen sie sich auch nur einen Augenblick zurück, kehrte der Himmel ins Nichts zurück. Ein Silberschmied macht ein Gefäß aus Silber — „etwas aus etwas“, und das Gefäß bleibt ohne ihn; aber „etwas aus nichts“ braucht die Kraft des Schöpfers ständig. So sagen wir im Morgengebet: „der in Seiner Güte jeden Tag immerfort das Werk der Schöpfung erneuert“.</p><p><b>Daraus folgt Haschgacha Pratit</b>: Derselbe Teil der Tanja nennt es einen Irrtum, die persönliche Fürsorge zu leugnen, weil man Haschems Werk mit dem Werk eines Menschen vergleicht.</p>",
+      "sources": [
+        {
+          "who": "Raschi",
+          "ref": "Raschi zu Bereschit 1,1",
+          "he": "כָּל הָאָרֶץ שֶׁל הַקָּבָּ״ה הִיא, הוּא בְרָאָהּ וּנְתָנָהּ לַאֲשֶׁר יָשַׁר בְּעֵינָיו",
+          "text": "Die Tora beginnt mit der Schöpfung, um den Völkern zu antworten: Die ganze Erde gehört Haschem; Er hat sie erschaffen und nach Seinem Willen Israel gegeben. Raschi sagt auch: Der Vers „verlangt eine Auslegung“ — die Welt wurde für die Tora erschaffen, die „Anfang Seines Weges“ heißt (Mischle 8,22), und für Israel, „Erstling Seiner Ernte“ (Jirmejahu 2,3). Und: Es heißt „Elokim erschuf“ und nicht der Vier-Buchstaben-Name — zuerst war die Welt mit dem Maß des Gerichts geplant, aber Haschem sah, dass sie so nicht bestehen kann, und fügte die Barmherzigkeit hinzu."
+        },
+        {
+          "who": "Ramban",
+          "ref": "Ramban zu Bereschit 1,1",
+          "he": "וְאֵין אֶצְלֵנוּ בִּלְשׁוֹן הַקֹּדֶשׁ בְּהוֹצָאַת הַיֵּשׁ מֵאַיִן אֶלָּא לְשׁוֹן ״בָּרָא״",
+          "text": "Mit der Schöpfung zu beginnen, war sehr nötig: Sie ist die Wurzel des Glaubens, und wer meint, die Welt habe immer bestanden, leugnet das Fundament. Haschem erschuf alles aus dem völligen Nichts, und die heilige Sprache hat dafür nur ein Wort — „bara“."
+        },
+        {
+          "who": "Midrasch",
+          "ref": "Bereschit Rabba 1,1",
+          "text": "Die Tora sagt: „Ich war das Werkzeug des Meisters.“ Wie ein König einen Palast nach dem Plan eines Baumeisters baut, und der Baumeister hat Pläne — wo die Zimmer, wo die Türen —, so schaute Haschem in die Tora und erschuf die Welt. Darum heißt „Bereschit“: „um des Anfangs willen“, also um der Tora willen."
+        },
+        {
+          "who": "Tanja",
+          "ref": "Tanja, Schaar Ha-Jichud we-Ha-Emuna, Kap. 1–2",
+          "he": "צָרִיךְ לִהְיוֹת כֹּחַ הַפּוֹעֵל בַּנִּפְעָל תָּמִיד, לְהַחֲיוֹתוֹ וּלְקַיְּימוֹ",
+          "text": "Die Kraft des Schöpfers muss immer im Geschaffenen sein, um ihm Leben und Bestand zu geben. Das ist mehr als die Spaltung des Meeres: Dort stand das Wasser wie eine Mauer, solange der Wind blies; was „aus dem Nichts“ geschaffen ist, kehrte ohne die Kraft des Schöpfers ins völlige Nichts zurück."
+        },
+        {
+          "who": "Siddur",
+          "ref": "Morgensegen „Jozer Or“ vor dem Schma",
+          "he": "הַמְחַדֵּשׁ בְּטוּבוֹ בְּכָל יוֹם תָּמִיד מַעֲשֵׂה בְרֵאשִׁית",
+          "text": "Jeden Morgen loben wir Haschem, „der in Seiner Güte jeden Tag immerfort das Werk der Schöpfung erneuert“."
+        }
+      ],
+      "rebbe": "<p><b>Rede von Lag ba-Omer 5736</b> (Der Rebbe Redt Tzu Kinder). In Fortsetzung der Bitte, Worte der Tora zu lernen und auswendig zu können, um sie auch ohne Buch zu wiederholen, fügte der Rebbe sechs weitere hinzu: zwei Verse der Tora, zwei Sprüche der Mischna und zwei Stellen der Tanja — mit direktem Bezug zum Alltag. Der erste ist der erste Vers der Tora.</p><p><b>Die Welt hat einen Besitzer.</b> Ein Kind — und manchmal ein Erwachsener — hat Angst vor der großen Welt. Aber die Welt hat einen Besitzer, Haschem, und durch Seine Tora beeinflussen <b>wir</b> die Welt, unten und oben, und bringen Segen und Erfolg.</p><p><b>Der Jezer Hara — ein „alter, törichter König“.</b> Ein Kind sieht etwas Leckeres, und der Jezer Hara sagt: „Schnapp es und iss ohne Bracha!“ Das Kind antwortet: „Ich weiß, dass Haschem die Welt erschaffen hat — ich muss Ihm danken.“ Wenn es wichtig ist, dem Körper Kraft und Freude zu geben, dann erst recht der Seele — mit einer Bracha.</p><p><b>Die Welt wurde für mich gemacht.</b> Der Rebbe bringt ein Beispiel: Würde ein Präsident ein Kind einladen, neben sich setzen und allen Dienern sagen, gut für es zu sorgen — würde das Kind gegen seinen Willen handeln? Erst recht Haschem, der die ganze Welt „um des Anfangs willen“ erschuf — um der Tora und Israels willen (Raschi). Darum beeinflussen meine Entscheidungen die ganze Welt.</p><p><b>Himmel und Erde.</b> Tora und Mizwot sind „Himmel“, Essen und Schlafen „Erde“. Durch Tora und Mizwot bringen wir den Himmel auf die Erde; eine Bracha vor dem Essen und das Schma vor dem Schlafen heben die Erde zum Himmel. Und zuerst wurde das Licht erschaffen: Mit Mizwot machen wir allen klar, dass Haschem der Besitzer der Welt ist.</p><p><i>Die Reden sind nach Zusammenfassungen nacherzählt; der genaue Text in Likkutej Sichot / Toras Menachem muss noch geprüft werden.</i></p>",
+      "practice": "<p>Wenn du morgens sagst „der jeden Tag immerfort das Werk der Schöpfung erneuert“, halte bei diesen Worten inne. Und wenn etwas nicht nach Plan läuft, frag dich nicht „warum?“, sondern „wozu?“ — was soll ich hier tun.</p>",
+      "questions": [
+        "Warum ist es für Raschi wichtig, dass die Tora mit der Schöpfung beginnt, und für Ramban aus einem anderen Grund? Wie passen die Antworten zusammen?",
+        "Wie unterscheidet sich „etwas aus nichts“ von „etwas aus etwas“ — und was folgt daraus für den Alltag?",
+        "Wie verändert der Glaube an Haschgacha Pratit die Reaktion auf einen Misserfolg?"
+      ]
+    }
+  }
+}

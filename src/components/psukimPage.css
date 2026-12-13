@@ -1,0 +1,57 @@
+/* «12 псуким» — PsukimPage.tsx */
+.p12{max-width:960px}
+.p12-head h1{margin:.1em 0 .3em}
+.p12-head .he{font-family:var(--f-he);font-weight:500;color:var(--tchelet-deep)}
+.p12-eyebrow{margin:0;color:var(--gold-deep);font-size:.85rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.p12-lead{color:var(--ink-2);line-height:1.55;max-width:70ch}
+.p12-muted{color:var(--muted)}
+.p12-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.p12-progress{color:var(--ok-deep);font-weight:700;font-size:.92rem}
+.p12-nav{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.p12-chip{min-width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;text-decoration:none}
+.p12-chip.part{border-color:var(--gold)}
+.p12-chip.learned{border-color:var(--ok);background:var(--ok-soft)}
+.p12-chip.on{background:var(--night);color:var(--gold-2);border-color:var(--night)}
+.p12-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0;box-shadow:var(--shadow)}
+.p12-card h3{margin:.2em 0 .5em;color:var(--tchelet-deep)}
+.p12-card h4{margin:1em 0 .3em}
+.p12-meta{display:flex;flex-wrap:wrap;gap:6px}
+.p12-pill{font-size:.78rem;padding:3px 10px;border-radius:999px;background:var(--tchelet-soft);color:var(--tchelet-deep);font-weight:600}
+.p12-pill.gold{background:var(--gold-soft);color:var(--gold-deep)}
+.p12-pill.green{background:var(--ok-soft);color:var(--ok-deep)}
+.p12-text h2{margin:.5em 0 .2em}
+.p12-he{font-family:var(--f-he);font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.75;margin:.4em 0;color:var(--ink);text-align:right}
+.p12-translit{font-style:italic;color:var(--ink-2);margin:.2em 0}
+.p12-translation{font-weight:600;margin:.2em 0}
+.p12-check{display:inline-flex;gap:8px;align-items:center;font-weight:600;cursor:pointer}
+.p12-check input{width:20px;height:20px;accent-color:var(--ok)}
+.p12-board{min-height:64px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;border:2px dashed var(--gold-line);border-radius:12px;background:var(--gold-soft);font-size:1.35rem}
+.p12-board span{padding:2px 4px}
+.p12-board em{font-family:var(--f-body);font-size:.95rem}
+.p12-pool{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.p12-piece{font-size:1.3rem;padding:6px 12px;border-radius:10px;border:1px solid var(--tchelet-line);background:var(--tchelet-bg);color:var(--ink);cursor:pointer;box-shadow:0 3px 0 var(--tchelet-line)}
+.p12-piece:active{transform:translateY(2px);box-shadow:0 1px 0 var(--tchelet-line)}
+.p12-piece:disabled{opacity:.25;cursor:default;box-shadow:none}
+.p12-tabs{display:flex;flex-wrap:wrap;margin-bottom:8px}
+.p12-pane{line-height:1.6}
+.p12-list{padding-inline-start:1.3em}
+.p12-list li{margin:.35em 0}
+.p12-chant{white-space:pre-line;font-style:italic;background:var(--warm-soft);border-radius:10px;padding:10px 14px}
+.p12-story{border-top:1px solid var(--line-soft);padding-top:6px}
+.p12-story:first-child{border-top:0}
+.p12-mission{border-color:var(--ok);background:var(--ok-soft)}
+.p12-words{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:10px}
+.p12-word{display:flex;flex-direction:column;gap:2px;padding:10px;border-radius:12px;background:var(--tchelet-bg);border:1px solid var(--tchelet-line)}
+.p12-word b.he{font-family:var(--f-he);font-size:1.35rem;font-weight:500;text-align:right}
+.p12-word .p12-tr{font-style:italic;color:var(--ink-2)}
+.p12-word small{color:var(--muted)}
+.p12-sources{display:grid;gap:10px}
+.p12-src{border-inline-start:4px solid var(--gold);padding:6px 12px;background:var(--gold-soft);border-radius:8px}
+.p12-src header{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between}
+.p12-src header small{color:var(--muted)}
+.p12-src-he{font-family:var(--f-he);font-size:1.12rem;margin:.3em 0}
+.p12-rebbe{border-color:var(--tchelet);background:var(--tchelet-soft)}
+.p12-pager{display:flex;justify-content:space-between;margin:18px 0 6px}
+.p12-note{font-size:.82rem;color:var(--muted)}
+.p12-how summary{cursor:pointer;color:var(--tchelet-deep)}
+.p12-how small{color:var(--muted)}

@@ -1,0 +1,455 @@
+{
+  "ru": {
+    "name": "Ягати",
+    "title": "Трудился — и нашёл",
+    "ref": "Талмуд, Мегила 6б",
+    "value": "Усилие в Торе",
+    "translit": "Ягати ве-ло мацати — аль таамин, ло ягати у-мацати — аль таамин, ягати у-мацати — таамин",
+    "translation": "«Я трудился и не нашёл» — не верь; «я не трудился и нашёл» — не верь; «я трудился и нашёл» — верь!",
+    "words": [
+      {
+        "he": "יָגַעְתִּי",
+        "tr": "Ягати",
+        "t": "я трудился, старался изо всех сил",
+        "root": "י-ג-ע",
+        "note": "Не просто «работал», а вложил все силы, до усталости. Отсюда слово יְגִיעָה — упорный труд."
+      },
+      {
+        "he": "וְלֹא מָצָאתִי —",
+        "tr": "ве-ло мацати",
+        "t": "и не нашёл",
+        "root": "מ-צ-א",
+        "note": "וְ — «и», לֹא — «не», מָצָאתִי — «я нашёл»."
+      },
+      {
+        "he": "אַל תַּאֲמִין,",
+        "tr": "аль таамин",
+        "t": "не верь",
+        "root": "א-מ-ן",
+        "note": "אַל — «не» (так запрещают: «не делай»). Подсказка для малышей: буква א похожа на крестик."
+      },
+      {
+        "he": "לֹא יָגַעְתִּי",
+        "tr": "ло ягати",
+        "t": "я не трудился",
+        "root": "י-ג-ע"
+      },
+      {
+        "he": "וּמָצָאתִי —",
+        "tr": "у-мацати",
+        "t": "и нашёл",
+        "root": "מ-צ-א",
+        "note": "Перед מ союз «и» читается «у»: וּמָצָאתִי."
+      },
+      {
+        "he": "אַל תַּאֲמִין,",
+        "tr": "аль таамин",
+        "t": "не верь",
+        "root": "א-מ-ן"
+      },
+      {
+        "he": "יָגַעְתִּי",
+        "tr": "ягати",
+        "t": "я трудился",
+        "root": "י-ג-ע"
+      },
+      {
+        "he": "וּמָצָאתִי —",
+        "tr": "у-мацати",
+        "t": "и нашёл",
+        "root": "מ-צ-א"
+      },
+      {
+        "he": "תַּאֲמִין",
+        "tr": "таамин",
+        "t": "верь!",
+        "root": "א-מ-ן",
+        "note": "Тот же корень, что у слов אָמֵן — «амен» и אֱמוּנָה — «вера». В Гемаре это слово написано короче: תַּאֲמֵן."
+      }
+    ],
+    "kids": {
+      "idea": "Рабби Ицхак учит: в Торе не бывает «старался — и ничего не вышло» и не бывает «ничего не делал — а всё получилось». Кто по-настоящему трудится, тот обязательно найдёт. А если пока не выходит — значит, просто ещё не вышло. Добавь к «я не умею» одно маленькое слово: «я пока не умею». И продолжай!",
+      "images": [
+        "Как вода, капля за каплей, протачивает камень — так слова Торы понемногу входят в сердце.",
+        "Как малыш учится застёгивать пуговицы: папа не застёгивает за него, а направляет его пальцы, пока у малыша не получится самому.",
+        "Ребе говорил детям: не получилось — не значит «я не могу». Значит, нужно постараться ещё немного.",
+        "Ребе объяснял детям: תַּאֲמִין — это ещё и «Тора верит». Тора верит в тебя — что ты постараешься и добьёшься!"
+      ],
+      "stories": [
+        {
+          "title": "Рабби Акива и камень у колодца",
+          "text": "<p>Рабби Акива до сорока лет не выучил ни одного слова Торы. Однажды он стоял у колодца и увидел камень с глубокой ямкой. «Кто выдолбил этот камень?» — спросил он. Ему ответили: «Вода, которая каждый день капает на него. Разве ты не слышал стих: „Камни стирает вода“?»</p><p>Акива подумал: «Если мягкая вода смогла продолбить твёрдый камень, то слова Торы, крепкие, как железо, тем более проложат дорогу в моё сердце!» И сразу пошёл учиться — вместе со своим маленьким сыном сел к учителю малышей и начал с алеф-бет. Он не боялся, что над ним будут смеяться. Капля за каплей, год за годом — и рабби Акива стал одним из величайших учителей Торы.</p><p><i>Авот де-рабби Натан, гл. 6.</i></p>"
+        },
+        {
+          "title": "Господин Страх",
+          "text": "<p>Жил-был Господин Страх. Больше всего на свете он не любил, когда дети пробуют трудное: ведь если долго стараться, всё получится — и тогда Страх останется без работы. Поэтому он забирается в сердце и шепчет: «А вдруг не выйдет? А вдруг будут смеяться? Лучше даже не начинай».</p><p>Но у Страха есть слабое место — одно маленькое слово. Когда он говорит: «Ты не умеешь читать на иврите», — ответь: «Я <b>пока</b> не умею». И Страх теряется: «пока» значит, что всё ещё впереди.</p><p>А ещё можно сказать Страху спасибо — он ведь хочет тебя уберечь. «Спасибо, но сейчас ты мне не нужен. Я попробую ещё раз». И если трудно одному — попроси помощи: это тоже часть труда.</p>"
+        }
+      ],
+      "activities": [
+        {
+          "title": "Игра «Удержи равновесие»",
+          "text": "<p>Положи на голову книжку, бумажный стаканчик или ластик. Уровни: 1) постой на одной ноге; 2) сделай шаги вперёд; 3) назад; 4) подпрыгни; 5) повернись на месте; 6) встань на стул (осторожно, со взрослым); 7) пройди быстро; 8) подпрыгни с закрытыми глазами; 9) сядь на пол; 10) присядь. Упало — не беда: начни этот уровень снова. Главное правило — не сдаваться!</p>"
+        },
+        {
+          "title": "STEM: капля точит камень",
+          "text": "<p>Положи кусочек сахара-рафинада или мягкого мела на блюдце. Пипеткой капай на одно и то же место по одной капле — считай вслух. Через сколько капель появится ямка? Одна капля ничего не меняет, а много капель — меняют. Так и с учёбой: каждые пять минут Торы — это капля.</p>"
+        },
+        {
+          "title": "Карточка «пока»",
+          "text": "<p>Вырежи карточку и напиши: «Я пока не умею… — но я учусь!» На обороте — слова, которые помогают, когда трудно: «Если постараюсь — получится», «Начать никогда не поздно», «Можно попросить помощи», «Всевышний дал мне силы», «Попробую ещё раз». Положи карточку в пенал.</p>"
+        },
+        {
+          "title": "Найди амен",
+          "text": "<p>Напиши крупно תַּאֲמִין. Найди в нём буквы א, מ, נ — слово אָמֵן, «амен». Что мы говорим, когда слышим благословение? Амен — «верно, я верю». Так тройка слов связана одним корнем: אָמֵן, אֱמוּנָה, תַּאֲמִין.</p>"
+        }
+      ],
+      "questions": [
+        "Почему Гемара говорит «нашёл», а не «заработал»? Что приятнее — находка или зарплата?",
+        "Что можно сказать себе, когда что-то никак не получается?",
+        "Почему рабби Акива не постеснялся сесть учиться вместе с малышами?",
+        "Какое знакомое слово спрятано в תַּאֲמִין?"
+      ],
+      "mission": "Найди сегодня, где добавить ещё одну мицву — ещё пасук, ещё монету в цдаку, ещё доброе дело. И выбери одно трудное дело — выучить строчку, прочитать слово на иврите, помочь дома — и не бросай его, пока не получится. Вечером расскажи, что ты «нашёл».",
+      "chant": "Я трудился — и нашёл,\nШаг за шагом в Тору шёл.\nЕсли трудно — не беда:\nКамень точит и вода!"
+    },
+    "adults": {
+      "context": "<p>Слова рабби Ицхака — в Талмуде, Мегила 6б, в ряду его изречений. Сразу за ними Гемара уточняет: это сказано о Торе; в делах (<span class=\"he\">מַשָּׂא וּמַתָּן</span>) успех — помощь с Небес. И даже в Торе правило говорит об остроте понимания (<i>ле-хадудей</i>); а чтобы выученное удержалось в памяти (<i>ле-укмей гирса</i>), тоже нужна помощь с Небес.</p><p>В Гемаре — <span class=\"he\">תַּאֲמֵן</span>; в тексте 12 псуким — <span class=\"he\">תַּאֲמִין</span>, смысл тот же.</p>",
+      "meaning": "<p><b>Ягати</b> — от <span class=\"he\">יְגִיעָה</span>, труд до усталости, больше привычного. <b>Мацати</b> — «нашёл». Три случая перечислены нарочно: первый не верит отчаянию, второй — лёгкому успеху без усилия, третий — подтверждает закон.</p><p class=\"expl\"><b>Пояснение.</b> Сказано не «заработал», а «нашёл»: находка всегда больше того, что в неё вложено. Труд — условие, без которого не найти; а само понимание приходит как находка.</p>",
+      "sources": [
+        {
+          "who": "Талмуд",
+          "ref": "Мегила 6б",
+          "he": "יָגַעְתִּי וְלֹא מָצָאתִי — אַל תַּאֲמֵן. לֹא יָגַעְתִּי וּמָצָאתִי — אַל תַּאֲמֵן. יָגַעְתִּי וּמָצָאתִי — תַּאֲמֵן",
+          "text": "Рабби Ицхак: если человек скажет тебе «трудился и не нашёл» — не верь; «не трудился и нашёл» — не верь; «трудился и нашёл» — верь. Гемара добавляет: это о Торе, а в делах успех — помощь с Небес; и в Торе — о понимании, а удержать выученное — помощь с Небес."
+        },
+        {
+          "who": "Талмуд",
+          "ref": "Мегила 6б (продолжение)",
+          "he": "הָנֵי מִילֵּי בְּדִבְרֵי תוֹרָה, אֲבָל בְּמַשָּׂא וּמַתָּן — סִיַּיעְתָּא הוּא מִן שְׁמַיָּא",
+          "text": "«Это сказано о словах Торы, а в торговле — помощь с Небес»."
+        },
+        {
+          "who": "Раши",
+          "ref": "Раши к Мегила 6б",
+          "he": "יגעתי — בתורה",
+          "text": "«Трудился» — в Торе. К словам о помощи с Небес в делах Раши добавляет: бывает, человек трудится и не находит. А «удержать выученное» — чтобы не забылось."
+        },
+        {
+          "who": "Авот де-рабби Натан",
+          "ref": "Авот де-рабби Натан, гл. 6",
+          "he": "מה רך פסל את הקשה, דברי תורה שקשה כברזל — על אחת כמה וכמה שיחקקו את לבי שהוא בשר ודם",
+          "text": "Рабби Акива в сорок лет ничего не знал. Увидев камень, продолбленный каплями воды, он рассудил: если мягкое долбит твёрдое, то слова Торы, твёрдые, как железо, тем более проложат путь в сердце из плоти. Он сел учиться вместе с сыном у учителя детей."
+        }
+      ],
+      "rebbe": "<p>Ребе дал детям 12 псуким в 5736 году — «год воспитания»: дети должны стать воспитателями себя и других детей. На Лаг ба-Омер 5736 года Ребе говорил о «Ягати» прямо детям: если не получилось — это не потому, что ты не можешь, а потому, что ты ещё не понял, что нужно постараться больше. И сразу продолжил следующим пасуком, «Ве-аґавта ле-реаха»: как трудишься ради своего успеха, так трудись и ради успеха другого еврея (по статье р. Нафтоли Ґерца Певзнера, «The Chabad House Compass», Тамуз 5786). Ребе добавил: если ты не нашёл в себе сил поступить по Торе — значит, искал недостаточно; кто ищет по-настоящему, тот найдёт силы.</p><p>В беседах с детьми Ребе развивал эту мысль дальше <i>(«Der Rebbe Redt Tzu Kinder»)</i>. Обещание «ягати у-мацати» — и о поиске новых мицвот: кроме того, что учат в школе, можно выучить ещё пасук, ещё мишну, бросить в цдаку ещё монету, сделать ещё доброе дело. Кто ищет — найдёт; а радость от сделанного помогает завтра не слушать йецер ґа-ра, который шепчет: «ты уже сделал достаточно». И глубже: <span class=\"he\">תַּאֲמִין</span> — это и «Тора верит»: верит в каждого еврея, даже в ребёнка, что он постарается и добьётся. У каждого есть силы знать, что делать, и сделать это — ведь все евреи «верующие, сыновья верующих».</p>",
+      "practice": "Выберите в учёбе одно место, которое «не идёт», и дайте ему лишние десять минут — сегодня и завтра. Не меряйте успех одним днём: Гемара обещает «найдёшь», но не говорит «сразу». А удержать выученное — помощь с Небес: повторяйте и просите о ней в молитве.",
+      "questions": [
+        "Почему правило рабби Ицхака сказано о Торе, а не о заработке?",
+        "Чем «понять» (ле-хадудей) отличается от «удержать в памяти» (ле-укмей гирса)? Что из этого в наших руках?",
+        "Где в вашей жизни «не трудился — и нашёл» обернулось разочарованием?"
+      ]
+    }
+  },
+  "en": {
+    "name": "Yagati",
+    "title": "I worked hard — and I found",
+    "ref": "Talmud, Megillah 6b",
+    "value": "Effort in Torah",
+    "translit": "Yagati velo matzati — al taamin, lo yagati umatzati — al taamin, yagati umatzati — taamin",
+    "translation": "“I worked hard and did not find” — do not believe it; “I did not work hard and I found” — do not believe it; “I worked hard and I found” — believe it!",
+    "words": [
+      {
+        "he": "יָגַעְתִּי",
+        "tr": "Yagati",
+        "t": "I worked hard, I tried with all my strength",
+        "root": "י-ג-ע",
+        "note": "Not just “I worked,” but “I gave it everything, until I was tired.” From here comes יְגִיעָה — hard, steady effort."
+      },
+      {
+        "he": "וְלֹא מָצָאתִי —",
+        "tr": "velo matzati",
+        "t": "and I did not find",
+        "root": "מ-צ-א",
+        "note": "וְ — “and,” לֹא — “not,” מָצָאתִי — “I found.”"
+      },
+      {
+        "he": "אַל תַּאֲמִין,",
+        "tr": "al taamin",
+        "t": "do not believe",
+        "root": "א-מ-ן",
+        "note": "אַל means “don’t.” A hint for little ones: the letter א looks like an X."
+      },
+      {
+        "he": "לֹא יָגַעְתִּי",
+        "tr": "lo yagati",
+        "t": "I did not work hard",
+        "root": "י-ג-ע"
+      },
+      {
+        "he": "וּמָצָאתִי —",
+        "tr": "umatzati",
+        "t": "and I found",
+        "root": "מ-צ-א",
+        "note": "Before מ the word “and” is read “u”: וּמָצָאתִי."
+      },
+      {
+        "he": "אַל תַּאֲמִין,",
+        "tr": "al taamin",
+        "t": "do not believe",
+        "root": "א-מ-ן"
+      },
+      {
+        "he": "יָגַעְתִּי",
+        "tr": "yagati",
+        "t": "I worked hard",
+        "root": "י-ג-ע"
+      },
+      {
+        "he": "וּמָצָאתִי —",
+        "tr": "umatzati",
+        "t": "and I found",
+        "root": "מ-צ-א"
+      },
+      {
+        "he": "תַּאֲמִין",
+        "tr": "taamin",
+        "t": "believe!",
+        "root": "א-מ-ן",
+        "note": "The same root as אָמֵן — “amen” — and אֱמוּנָה — “faith.” In the Gemara it is spelled shorter: תַּאֲמֵן."
+      }
+    ],
+    "kids": {
+      "idea": "Rabbi Yitzchak teaches: in Torah there is no “I tried and got nothing,” and no “I did nothing and got everything.” Whoever really works hard will surely find. And if it isn’t working yet — it just hasn’t worked yet. Add one small word to “I can’t”: “I can’t do it yet.” And keep going!",
+      "images": [
+        "Like water that drips, drop by drop, until it carves a hole in a stone — that is how words of Torah slowly enter the heart.",
+        "Like a little child learning to button a shirt: Daddy doesn’t button it for him, he guides his fingers until the child can do it alone.",
+        "The Rebbe told children: if it didn’t work, it doesn’t mean “I can’t.” It means “I need a little more effort.”",
+        "The Rebbe explained to children: תַּאֲמִין also means “the Torah believes.” The Torah believes in you — that you will try hard and succeed!"
+      ],
+      "stories": [
+        {
+          "title": "Rabbi Akiva and the stone by the well",
+          "text": "<p>Until he was forty, Rabbi Akiva had not learned a single word of Torah. One day he stood by a well and saw a stone with a deep hollow in it. “Who carved this stone?” he asked. They answered: “The water that drips on it every day. Haven’t you heard the verse, ‘Water wears away stones’?”</p><p>Akiva thought: “If soft water can carve hard stone, then the words of Torah, strong as iron, can surely make a path into my heart!” He went straight to learn — together with his little son he sat down with the children’s teacher and began with alef-beit. He was not afraid that people would laugh. Drop by drop, year by year — and Rabbi Akiva became one of the greatest teachers of Torah.</p><p><i>Avot DeRabbi Natan, ch. 6.</i></p>"
+        },
+        {
+          "title": "Mr. Fear",
+          "text": "<p>Once there was Mr. Fear. More than anything, he hated it when children tried hard things — because if you try long enough, it works, and then Mr. Fear is out of a job. So he climbs into your heart and whispers: “What if it doesn’t work? What if they laugh? Better not even start.”</p><p>But Mr. Fear has a weak spot — one small word. When he says, “You can’t read Hebrew,” answer: “I can’t read it <b>yet</b>.” And Mr. Fear is stuck: “yet” means it’s all still ahead.</p><p>You can even thank Mr. Fear — he wants to protect you. “Thank you, but I don’t need you right now. I’ll try again.” And if it’s hard alone, ask for help: that is part of the effort too.</p>"
+        }
+      ],
+      "activities": [
+        {
+          "title": "Game: Keep your balance",
+          "text": "<p>Put a book, a paper cup or an eraser on your head. Levels: 1) stand on one foot; 2) take steps forward; 3) backward; 4) jump; 5) turn around; 6) stand on a chair (carefully, with a grown-up); 7) walk fast; 8) jump with your eyes closed; 9) sit down on the floor; 10) squat. It fell? No problem — start that level again. The main rule: never give up!</p>"
+        },
+        {
+          "title": "STEM: drops that carve",
+          "text": "<p>Put a sugar cube or a piece of soft chalk on a saucer. With a dropper, drip water on the same spot, one drop at a time — count out loud. After how many drops does a hollow appear? One drop changes nothing; many drops change a lot. Learning works the same way: every five minutes of Torah is one drop.</p>"
+        },
+        {
+          "title": "The “yet” card",
+          "text": "<p>Cut out a card and write: “I can’t do … yet — but I’m learning!” On the back, write words that help when things are hard: “If I try, I will succeed,” “It’s never too late to start,” “I can ask for help,” “Hashem gave me the strength,” “I’ll try once more.” Keep the card in your pencil case.</p>"
+        },
+        {
+          "title": "Find the amen",
+          "text": "<p>Write תַּאֲמִין in big letters. Find the letters א, מ, נ — the word אָמֵן, “amen.” What do we say when we hear a blessing? Amen — “true, I believe.” Three words share one root: אָמֵן, אֱמוּנָה, תַּאֲמִין.</p>"
+        }
+      ],
+      "questions": [
+        "Why does the Gemara say “found” and not “earned”? Which feels better — a find or a paycheck?",
+        "What can you tell yourself when something just won’t work?",
+        "Why wasn’t Rabbi Akiva embarrassed to sit and learn with little children?",
+        "Which familiar word is hidden inside תַּאֲמִין?"
+      ],
+      "mission": "Find a place today to add one more mitzvah — one more pasuk, one more coin for tzedakah, one more kind deed. And choose one hard thing — learning a line, reading a Hebrew word, helping at home — and don’t give up until it works. In the evening, tell someone what you “found.”",
+      "chant": "I worked so hard — and then I found,\nStep by step I gained my ground.\nWhen it’s tough, I carry on:\nDrops of water carve the stone!"
+    },
+    "adults": {
+      "context": "<p>Rabbi Yitzchak’s words are in the Talmud, Megillah 6b, among a series of his sayings. Right after them the Gemara qualifies: this was said about Torah; in business (<span class=\"he\">מַשָּׂא וּמַתָּן</span>) success is help from Heaven. And even in Torah the rule speaks about sharpness of understanding (<i>lechadudei</i>); keeping what one learned in memory (<i>le’okmei girsa</i>) also needs help from Heaven.</p><p>The Gemara reads <span class=\"he\">תַּאֲמֵן</span>; the text of the 12 Pesukim reads <span class=\"he\">תַּאֲמִין</span>, with the same meaning.</p>",
+      "meaning": "<p><b>Yagati</b> — from <span class=\"he\">יְגִיעָה</span>, effort to the point of weariness, beyond the usual. <b>Matzati</b> — “I found.” The three cases are listed on purpose: the first rejects despair, the second rejects easy success without effort, the third confirms the rule.</p><p class=\"expl\"><b>Explanation.</b> It does not say “I earned,” but “I found”: a find is always more than what was put into it. Effort is the condition without which one does not find; understanding itself comes as a find.</p>",
+      "sources": [
+        {
+          "who": "Talmud",
+          "ref": "Megillah 6b",
+          "he": "יָגַעְתִּי וְלֹא מָצָאתִי — אַל תַּאֲמֵן. לֹא יָגַעְתִּי וּמָצָאתִי — אַל תַּאֲמֵן. יָגַעְתִּי וּמָצָאתִי — תַּאֲמֵן",
+          "text": "Rabbi Yitzchak: if a person tells you “I worked hard and did not find,” do not believe him; “I did not work hard and found,” do not believe him; “I worked hard and found,” believe him. The Gemara adds: this is about Torah, while in business success is help from Heaven; and in Torah it is about understanding, while retaining what one learned is help from Heaven."
+        },
+        {
+          "who": "Talmud",
+          "ref": "Megillah 6b (continued)",
+          "he": "הָנֵי מִילֵּי בְּדִבְרֵי תוֹרָה, אֲבָל בְּמַשָּׂא וּמַתָּן — סִיַּיעְתָּא הוּא מִן שְׁמַיָּא",
+          "text": "“This applies to words of Torah; but in trade — it is help from Heaven.”"
+        },
+        {
+          "who": "Rashi",
+          "ref": "Rashi on Megillah 6b",
+          "he": "יגעתי — בתורה",
+          "text": "“I worked hard” — in Torah. On help from Heaven in business Rashi adds: sometimes a person works hard and does not find. “Retaining what one learned” — so that it is not forgotten."
+        },
+        {
+          "who": "Avot DeRabbi Natan",
+          "ref": "Avot DeRabbi Natan, ch. 6",
+          "he": "מה רך פסל את הקשה, דברי תורה שקשה כברזל — על אחת כמה וכמה שיחקקו את לבי שהוא בשר ודם",
+          "text": "At forty, Rabbi Akiva knew nothing. Seeing a stone hollowed out by drops of water, he reasoned: if the soft wears away the hard, then words of Torah, hard as iron, will all the more carve a path into a heart of flesh. He sat down to learn together with his son at a children’s teacher."
+        }
+      ],
+      "rebbe": "<p>The Rebbe gave children the 12 Pesukim in 5736, the Year of Education: children should become educators of themselves and of other children. On Lag BaOmer 5736 the Rebbe spoke about “Yagati” directly to children: if it didn’t work out, it is not because you can’t — you just didn’t realize that more effort was needed. And he went straight on to the next pasuk, “Ve’ahavta lerei’acha”: just as you toil for your own success, toil for the success of another Jew (from an article by R. Naftoli Hertz Pewzner, The Chabad House Compass, Tammuz 5786). The Rebbe added: if you did not find the strength in yourself to act as the Torah says, you did not search hard enough; whoever truly searches will find the strength.</p><p>In his talks to children the Rebbe developed this further <i>(Der Rebbe Redt Tzu Kinder)</i>. The promise “yagati umatzati” is also about searching for more mitzvot: beyond what is learned in school, one can learn one more pasuk, one more Mishnah, give one more coin to tzedakah, do one more kind deed. Whoever searches will find; and the joy of what was done helps tomorrow not to listen to the yetzer hara whispering, “You’ve done enough.” And deeper: <span class=\"he\">תַּאֲמִין</span> also means “the Torah believes”: it believes in every Jew, even a child, that he will try hard and succeed. Everyone has the strength to know what to do and to do it — for all Jews are “believers, children of believers.”</p>",
+      "practice": "Choose one place in your learning that “isn’t moving” and give it an extra ten minutes — today and tomorrow. Don’t measure success by one day: the Gemara promises “you will find,” not “at once.” And retaining what you learned is help from Heaven: review, and ask for it in prayer.",
+      "questions": [
+        "Why was Rabbi Yitzchak’s rule said about Torah and not about earning a living?",
+        "How is “understanding” (lechadudei) different from “retaining” (le’okmei girsa)? Which of the two is in our hands?",
+        "Where in your life did “I didn’t work hard and found” turn into a disappointment?"
+      ]
+    }
+  },
+  "de": {
+    "name": "Jagati",
+    "title": "Ich habe mich bemüht — und gefunden",
+    "ref": "Talmud, Megilla 6b",
+    "value": "Mühe in der Tora",
+    "translit": "Jagati we-lo mazati — al taamin, lo jagati u-mazati — al taamin, jagati u-mazati — taamin",
+    "translation": "„Ich habe mich bemüht und nicht gefunden“ — glaub es nicht; „ich habe mich nicht bemüht und gefunden“ — glaub es nicht; „ich habe mich bemüht und gefunden“ — glaub es!",
+    "words": [
+      {
+        "he": "יָגַעְתִּי",
+        "tr": "Jagati",
+        "t": "ich habe mich bemüht, mit ganzer Kraft",
+        "root": "י-ג-ע",
+        "note": "Nicht nur „gearbeitet“, sondern alles gegeben, bis man müde ist. Daher kommt יְגִיעָה — fleißige Mühe."
+      },
+      {
+        "he": "וְלֹא מָצָאתִי —",
+        "tr": "we-lo mazati",
+        "t": "und nicht gefunden",
+        "root": "מ-צ-א",
+        "note": "וְ — „und“, לֹא — „nicht“, מָצָאתִי — „ich habe gefunden“."
+      },
+      {
+        "he": "אַל תַּאֲמִין,",
+        "tr": "al taamin",
+        "t": "glaub es nicht",
+        "root": "א-מ-ן",
+        "note": "אַל heißt „nicht!“ (ein Verbot). Ein Tipp für Kleine: Der Buchstabe א sieht aus wie ein Kreuzchen X."
+      },
+      {
+        "he": "לֹא יָגַעְתִּי",
+        "tr": "lo jagati",
+        "t": "ich habe mich nicht bemüht",
+        "root": "י-ג-ע"
+      },
+      {
+        "he": "וּמָצָאתִי —",
+        "tr": "u-mazati",
+        "t": "und gefunden",
+        "root": "מ-צ-א",
+        "note": "Vor מ liest man „und“ als „u“: וּמָצָאתִי."
+      },
+      {
+        "he": "אַל תַּאֲמִין,",
+        "tr": "al taamin",
+        "t": "glaub es nicht",
+        "root": "א-מ-ן"
+      },
+      {
+        "he": "יָגַעְתִּי",
+        "tr": "jagati",
+        "t": "ich habe mich bemüht",
+        "root": "י-ג-ע"
+      },
+      {
+        "he": "וּמָצָאתִי —",
+        "tr": "u-mazati",
+        "t": "und gefunden",
+        "root": "מ-צ-א"
+      },
+      {
+        "he": "תַּאֲמִין",
+        "tr": "taamin",
+        "t": "glaub es!",
+        "root": "א-מ-ן",
+        "note": "Dieselbe Wurzel wie אָמֵן — „Amen“ — und אֱמוּנָה — „Glaube“. In der Gemara steht das Wort kürzer: תַּאֲמֵן."
+      }
+    ],
+    "kids": {
+      "idea": "Rabbi Jizchak lehrt: In der Tora gibt es kein „Ich habe mich bemüht, und nichts kam heraus“. Und kein „Ich habe nichts getan, und alles hat geklappt“. Wer sich wirklich anstrengt, findet bestimmt. Und wenn es noch nicht klappt — dann eben noch nicht. Sag nicht nur „Ich kann das nicht“, sondern: „Ich kann das noch nicht.“ Und mach weiter!",
+      "images": [
+        "Wie Wasser, Tropfen für Tropfen, ein Loch in einen Stein macht — so kommen Worte der Tora langsam ins Herz.",
+        "Wie ein kleines Kind lernt, Knöpfe zuzumachen: Papa macht es nicht für das Kind. Er führt seine Finger, bis es das Kind allein schafft.",
+        "Der Rebbe sagte zu Kindern: Wenn es nicht klappt, heißt das nicht „Ich kann es nicht“. Es heißt: „Ich muss mich noch ein bisschen mehr bemühen.“",
+        "Der Rebbe erklärte Kindern: תַּאֲמִין heißt auch „die Tora glaubt“. Die Tora glaubt an dich — dass du dich bemühst und es schaffst!"
+      ],
+      "stories": [
+        {
+          "title": "Rabbi Akiwa und der Stein am Brunnen",
+          "text": "<p>Bis er vierzig war, hatte Rabbi Akiwa kein einziges Wort Tora gelernt. Einmal stand er an einem Brunnen. Er sah einen Stein mit einer tiefen Mulde. „Wer hat diesen Stein ausgehöhlt?“, fragte er. Man sagte ihm: „Das Wasser, das jeden Tag darauf tropft. Kennst du den Vers nicht: ‚Wasser höhlt Steine aus‘?“</p><p>Akiwa dachte: „Wenn weiches Wasser harten Stein aushöhlen kann, dann finden die Worte der Tora, fest wie Eisen, erst recht den Weg in mein Herz!“ Sofort ging er lernen. Zusammen mit seinem kleinen Sohn setzte er sich zum Lehrer der Kinder und fing mit dem Alef-Bet an. Er hatte keine Angst, dass man über ihn lacht. Tropfen für Tropfen, Jahr für Jahr — und Rabbi Akiwa wurde einer der größten Tora-Lehrer.</p><p><i>Awot de-Rabbi Natan, Kap. 6.</i></p>"
+        },
+        {
+          "title": "Herr Angst",
+          "text": "<p>Es war einmal Herr Angst. Am meisten mochte er es nicht, wenn Kinder etwas Schweres versuchen. Denn wer lange übt, schafft es — und dann hat Herr Angst nichts mehr zu tun. Darum schleicht er sich ins Herz und flüstert: „Und wenn es nicht klappt? Und wenn alle lachen? Fang lieber gar nicht an.“</p><p>Aber Herr Angst hat eine Schwäche — ein kleines Wort. Wenn er sagt: „Du kannst kein Hebräisch lesen“, dann antworte: „Ich kann es <b>noch</b> nicht.“ Und Herr Angst ist ratlos: „noch“ heißt, dass alles noch kommt.</p><p>Du kannst Herrn Angst sogar danken — er will dich ja beschützen. „Danke, aber jetzt brauche ich dich nicht. Ich versuche es noch einmal.“ Und wenn es allein zu schwer ist, bitte um Hilfe: Auch das gehört zur Mühe.</p>"
+        }
+      ],
+      "activities": [
+        {
+          "title": "Spiel: Halt das Gleichgewicht",
+          "text": "<p>Leg ein Buch, einen Papierbecher oder einen Radiergummi auf deinen Kopf. Stufen: 1) Steh auf einem Bein. 2) Geh Schritte nach vorn. 3) Nach hinten. 4) Spring. 5) Dreh dich im Kreis. 6) Stell dich auf einen Stuhl (vorsichtig, mit einem Erwachsenen). 7) Geh schnell. 8) Spring mit geschlossenen Augen. 9) Setz dich auf den Boden. 10) Geh in die Hocke. Es ist heruntergefallen? Kein Problem — fang die Stufe noch einmal an. Die wichtigste Regel: Nie aufgeben!</p>"
+        },
+        {
+          "title": "STEM: Tropfen höhlen aus",
+          "text": "<p>Leg ein Stück Würfelzucker oder weiche Kreide auf eine Untertasse. Tropf mit einer Pipette immer auf dieselbe Stelle, einen Tropfen nach dem anderen — und zähl laut. Nach wie vielen Tropfen siehst du eine Mulde? Ein Tropfen ändert nichts, viele Tropfen ändern viel. Beim Lernen ist es genauso: Jede fünf Minuten Tora sind ein Tropfen.</p>"
+        },
+        {
+          "title": "Die „Noch“-Karte",
+          "text": "<p>Schneide eine Karte aus und schreib: „Ich kann … noch nicht — aber ich lerne es!“ Auf die Rückseite schreibst du Sätze, die helfen, wenn es schwer ist: „Wenn ich mich anstrenge, schaffe ich es“, „Es ist nie zu spät anzufangen“, „Ich darf um Hilfe bitten“, „Haschem hat mir die Kraft gegeben“, „Ich versuche es noch einmal“. Leg die Karte in dein Federmäppchen.</p>"
+        },
+        {
+          "title": "Finde das Amen",
+          "text": "<p>Schreib groß תַּאֲמִין. Finde darin die Buchstaben א, מ, נ — das Wort אָמֵן, „Amen“. Was sagen wir, wenn wir einen Segen hören? Amen — „wahr, ich glaube“. Drei Wörter haben eine Wurzel: אָמֵן, אֱמוּנָה, תַּאֲמִין.</p>"
+        }
+      ],
+      "questions": [
+        "Warum sagt die Gemara „gefunden“ und nicht „verdient“? Was ist schöner — ein Fund oder ein Lohn?",
+        "Was kannst du dir sagen, wenn etwas einfach nicht klappt?",
+        "Warum hat sich Rabbi Akiwa nicht geschämt, mit kleinen Kindern zu lernen?",
+        "Welches bekannte Wort steckt in תַּאֲמִין?"
+      ],
+      "mission": "Such dir heute eine Stelle, wo du noch eine Mizwa dazutun kannst — noch einen Passuk, noch eine Münze für Zedaka, noch eine gute Tat. Und such dir eine schwere Sache aus — eine Zeile lernen, ein hebräisches Wort lesen, zu Hause helfen — und gib nicht auf, bis es klappt. Erzähl am Abend, was du „gefunden“ hast.",
+      "chant": "Ich hab mich bemüht — und hab’s gefunden,\nSchritt für Schritt in vielen Stunden.\nIst es schwer, geb ich nicht auf:\nTropfen höhlen Stein im Lauf!"
+    },
+    "adults": {
+      "context": "<p>Die Worte von Rabbi Jizchak stehen im Talmud, Megilla 6b, in einer Reihe seiner Aussprüche. Gleich danach sagt die Gemara genauer: Das gilt für die Tora. Im Handel (<span class=\"he\">מַשָּׂא וּמַתָּן</span>) ist Erfolg Hilfe vom Himmel. Und auch in der Tora geht es um ein scharfes Verständnis (<i>le-chadudej</i>). Damit das Gelernte im Gedächtnis bleibt (<i>le-okmej girsa</i>), braucht man ebenfalls Hilfe vom Himmel.</p><p>In der Gemara steht <span class=\"he\">תַּאֲמֵן</span>, im Text der 12 Pessukim <span class=\"he\">תַּאֲמִין</span>. Die Bedeutung ist dieselbe.</p>",
+      "meaning": "<p><b>Jagati</b> — von <span class=\"he\">יְגִיעָה</span>: Mühe bis zur Müdigkeit, mehr als gewohnt. <b>Mazati</b> — „ich habe gefunden“. Die drei Fälle stehen mit Absicht da: Der erste lehnt die Verzweiflung ab, der zweite den leichten Erfolg ohne Mühe, der dritte bestätigt die Regel.</p><p class=\"expl\"><b>Erklärung.</b> Es heißt nicht „ich habe verdient“, sondern „ich habe gefunden“: Ein Fund ist immer mehr, als man hineingesteckt hat. Die Mühe ist die Bedingung — ohne sie findet man nicht. Das Verstehen selbst kommt wie ein Fund.</p>",
+      "sources": [
+        {
+          "who": "Talmud",
+          "ref": "Megilla 6b",
+          "he": "יָגַעְתִּי וְלֹא מָצָאתִי — אַל תַּאֲמֵן. לֹא יָגַעְתִּי וּמָצָאתִי — אַל תַּאֲמֵן. יָגַעְתִּי וּמָצָאתִי — תַּאֲמֵן",
+          "text": "Rabbi Jizchak: Wenn dir jemand sagt „Ich habe mich bemüht und nicht gefunden“ — glaub ihm nicht. „Ich habe mich nicht bemüht und gefunden“ — glaub ihm nicht. „Ich habe mich bemüht und gefunden“ — glaub ihm. Die Gemara fügt hinzu: Das gilt für die Tora; im Handel ist Erfolg Hilfe vom Himmel. Und in der Tora geht es ums Verstehen; das Gelernte zu behalten, ist Hilfe vom Himmel."
+        },
+        {
+          "who": "Talmud",
+          "ref": "Megilla 6b (Fortsetzung)",
+          "he": "הָנֵי מִילֵּי בְּדִבְרֵי תוֹרָה, אֲבָל בְּמַשָּׂא וּמַתָּן — סִיַּיעְתָּא הוּא מִן שְׁמַיָּא",
+          "text": "„Das gilt für Worte der Tora; im Handel aber ist es Hilfe vom Himmel.“"
+        },
+        {
+          "who": "Raschi",
+          "ref": "Raschi zu Megilla 6b",
+          "he": "יגעתי — בתורה",
+          "text": "„Ich habe mich bemüht“ — in der Tora. Zur Hilfe vom Himmel im Handel sagt Raschi: Manchmal bemüht sich jemand und findet nicht. „Das Gelernte behalten“ — damit man es nicht vergisst."
+        },
+        {
+          "who": "Awot de-Rabbi Natan",
+          "ref": "Awot de-Rabbi Natan, Kap. 6",
+          "he": "מה רך פסל את הקשה, דברי תורה שקשה כברזל — על אחת כמה וכמה שיחקקו את לבי שהוא בשר ודם",
+          "text": "Mit vierzig wusste Rabbi Akiwa nichts. Er sah einen Stein, den Wassertropfen ausgehöhlt hatten, und dachte: Wenn das Weiche das Harte aushöhlt, dann finden Worte der Tora, hart wie Eisen, erst recht den Weg in ein Herz aus Fleisch. Er lernte zusammen mit seinem Sohn bei einem Kinderlehrer."
+        }
+      ],
+      "rebbe": "<p>Der Rebbe gab den Kindern die 12 Pessukim im Jahr 5736, dem „Jahr der Erziehung“: Kinder sollen sich selbst und andere Kinder erziehen. Zu Lag BaOmer 5736 sprach der Rebbe direkt zu Kindern über „Jagati“: Wenn es nicht geklappt hat, dann nicht, weil du es nicht kannst. Du hast nur nicht gemerkt, dass mehr Mühe nötig war. Gleich danach sprach er über den nächsten Passuk, „We-ahawta le-reacha“: So wie du dich für deinen Erfolg bemühst, bemüh dich auch für den Erfolg eines anderen Juden (nach einem Artikel von R. Naftoli Hertz Pewzner, „The Chabad House Compass“, Tammus 5786). Der Rebbe fügte hinzu: Wenn du die Kraft nicht in dir gefunden hast, nach der Tora zu handeln, dann hast du nicht genug gesucht. Wer wirklich sucht, findet die Kraft.</p><p>In seinen Reden an Kinder führte der Rebbe den Gedanken weiter <i>(„Der Rebbe Redt Tzu Kinder“)</i>. Das Versprechen „jagati u-mazati“ gilt auch für die Suche nach mehr Mizwot: Neben dem, was man in der Schule lernt, kann man noch einen Passuk lernen, noch eine Mischna, noch eine Münze in die Zedaka geben, noch eine gute Tat tun. Wer sucht, findet. Und die Freude über das Getane hilft, morgen nicht auf den Jezer Hara zu hören, der flüstert: „Du hast genug getan.“ Und tiefer: <span class=\"he\">תַּאֲמִין</span> heißt auch „die Tora glaubt“: Sie glaubt an jeden Juden, auch an ein Kind, dass er sich bemüht und es schafft. Jeder hat die Kraft zu wissen, was zu tun ist, und es zu tun — denn alle Juden sind „Gläubige, Kinder von Gläubigen“.</p>",
+      "practice": "Such dir beim Lernen eine Stelle, die „nicht vorangeht“, und gib ihr zehn Minuten mehr — heute und morgen. Miss den Erfolg nicht an einem Tag: Die Gemara verspricht „du wirst finden“, aber nicht „sofort“. Und das Gelernte zu behalten, ist Hilfe vom Himmel: Wiederhole und bitte im Gebet darum.",
+      "questions": [
+        "Warum gilt die Regel von Rabbi Jizchak für die Tora und nicht für das Geldverdienen?",
+        "Was ist der Unterschied zwischen „verstehen“ (le-chadudej) und „behalten“ (le-okmej girsa)? Was davon liegt in unserer Hand?",
+        "Wo in deinem Leben wurde „nicht bemüht und gefunden“ zu einer Enttäuschung?"
+      ]
+    }
+  }
+}

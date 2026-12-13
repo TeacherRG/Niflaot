@@ -20,6 +20,7 @@ import { koeletProgress } from './koelet';
 import { chapterOn, readRambamDone } from './rambam';
 import { readTanyaDone } from './tanya';
 import { readSoferDone } from './sofer';
+import { learnedCount } from './psukim';
 import { LIB_KEY, emptyStore, normStore, progressOf } from './library';
 import { JEWISH } from '../library/jewish';
 import { CH_KEY, LEVELS_GAIN, emptyStore as chEmpty, bestGain, normStore as chNorm } from './chochmaStore';
@@ -155,6 +156,11 @@ function sofer(): CourseRow {
   const done = Object.values(readSoferDone()).filter((v) => v > 0).length;
   return { id: 'sofer', done, total: 77, finished: done >= 77, href: '#/sofer' };
 }
+/** «12 псуким»: known by heart, of 12 */
+function psukim(): CourseRow {
+  const done = learnedCount();
+  return { id: 'psukim', done, total: 12, finished: done >= 12, href: '#/psukim' };
+}
 function tanya(): CourseRow {
   const done = Object.values(readTanyaDone()).filter((v) => v > 0).length;
   return { id: 'tanya', done, total: 355, finished: false, href: '#/tanya' };
@@ -165,6 +171,6 @@ export function myCourses(courses: Course[], choice: CourseChoice, locale: strin
   const lang = langOf(locale);
   const today = localToday();
   return courses.map((c) =>
-    c === 'neviim' || c === 'ketuvim' ? tanakh(c, choice, lang, today) : c === 'hemshech' ? hemshech(choice.pace, locale, lang, today) : c === 'lashon' ? lashon() : c === 'koelet' ? koelet() : c === 'library' ? library() : c === 'chochma' ? chochma() : c === 'rambam' ? rambam(locale, today) : c === 'tanya' ? tanya() : c === 'sofer' ? sofer() : nigun(locale),
+    c === 'neviim' || c === 'ketuvim' ? tanakh(c, choice, lang, today) : c === 'hemshech' ? hemshech(choice.pace, locale, lang, today) : c === 'lashon' ? lashon() : c === 'koelet' ? koelet() : c === 'library' ? library() : c === 'chochma' ? chochma() : c === 'rambam' ? rambam(locale, today) : c === 'tanya' ? tanya() : c === 'sofer' ? sofer() : c === 'psukim' ? psukim() : nigun(locale),
   );
 }

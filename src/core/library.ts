@@ -143,6 +143,7 @@ const comparableKids = (a: LibBook, b: LibBook) => comparable(a, b) && (centuryO
 export type Fact = 'a' | 'd' | 's';
 const BIT: Record<Fact, number> = { a: 1, d: 2, s: 4 };
 /** название называет автора («Комментарий Раши на Тору»): вопрос «кто написал?» отвечен в самом названии */
+/** the title names the author — «Шу"т Цемах Цедек», or a series every Rebbe has, with the author in brackets: «Сефер ґа-маамарим (Раяц)» (owner, 13.12.2026: «неоднозначный вопрос, у всех Ребе есть маамары») — no «кто написал?» about it */
 export const namesAuthor = (b: LibBook) => b.t.ru.toLowerCase().includes(b.a.ru.toLowerCase());
 /** что нужно знать о книге: у спорной даты — без времени; у книги, названной по автору, — без автора */
 export const needOf = (b: LibBook) => (b.d.k === 'disputed' ? BIT.a | BIT.s : BIT.a | BIT.d | BIT.s) & (namesAuthor(b) ? ~BIT.a : ~0);

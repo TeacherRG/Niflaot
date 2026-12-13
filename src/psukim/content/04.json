@@ -1,0 +1,554 @@
+{
+  "ru": {
+    "name": "Коль Исраэль",
+    "title": "Каждым из нас гордится Всевышний",
+    "ref": "Мишна, Санґедрин 10:1 (Йешаяґу 60:21)",
+    "value": "Ценность каждого еврея",
+    "translit": "Коль Исраэль йеш лаґем хелек ле-олам ґа-ба, шенеэмар: ве-амех кулам цадиким, ле-олам йиршу арец, нецер матаай, маасе ядай леґитпаэр",
+    "translation": "У всего Израиля есть доля в Будущем мире, как сказано: «И народ твой — все праведники, навеки унаследуют они землю; росток Моего насаждения, дело Моих рук — для славы».",
+    "words": [
+      {
+        "he": "כָּל יִשְׂרָאֵל",
+        "tr": "Коль Исраэль",
+        "t": "весь Израиль",
+        "root": "כ-ל-ל",
+        "note": "«Весь» — каждый, от великого мудреца до самого маленького ребёнка."
+      },
+      {
+        "he": "יֵשׁ לָהֶם",
+        "tr": "йеш лаґем",
+        "t": "есть у них",
+        "note": "Не «будет, если заслужат», а «есть» — уже сейчас."
+      },
+      {
+        "he": "חֵלֶק",
+        "tr": "хелек",
+        "t": "доля, часть",
+        "root": "ח-ל-ק",
+        "note": "Своя доля у каждого: по Бартенуре, у великого — по его величию, у малого — по его мере."
+      },
+      {
+        "he": "לָעוֹלָם הַבָּא,",
+        "tr": "ле-олам ґа-ба,",
+        "t": "в Будущем мире",
+        "root": "ע-ל-מ",
+        "note": "Вечная жизнь, которую Всевышний готовит праведникам."
+      },
+      {
+        "he": "שֶׁנֶּאֱמַר:",
+        "tr": "шенеэмар:",
+        "t": "как сказано",
+        "root": "א-מ-ר",
+        "note": "Дальше — доказательство из пророка Йешаяґу (60:21)."
+      },
+      {
+        "he": "וְעַמֵּךְ",
+        "tr": "ве-амех",
+        "t": "и народ твой",
+        "note": "Пророк обращается к Йерушалаиму: «твой народ»."
+      },
+      {
+        "he": "כֻּלָּם צַדִּיקִים,",
+        "tr": "кулам цадиким,",
+        "t": "все — праведники",
+        "root": "צ-ד-ק"
+      },
+      {
+        "he": "לְעוֹלָם",
+        "tr": "ле-олам",
+        "t": "навеки"
+      },
+      {
+        "he": "יִירְשׁוּ אָרֶץ,",
+        "tr": "йиршу арец,",
+        "t": "унаследуют землю",
+        "root": "י-ר-ש",
+        "note": "Рамбам: «земля» здесь — «земля жизни», Будущий мир."
+      },
+      {
+        "he": "נֵצֶר מַטָּעַי,",
+        "tr": "нецер матаай,",
+        "t": "росток Моего насаждения",
+        "root": "נ-ט-ע",
+        "note": "В свитке написано מטעו, а читают מַטָּעַי — «Моего насаждения»."
+      },
+      {
+        "he": "מַעֲשֵׂה יָדַי",
+        "tr": "маасе ядай",
+        "t": "дело Моих рук",
+        "note": "Каждый еврей — «работа рук» Самого Всевышнего."
+      },
+      {
+        "he": "לְהִתְפָּאֵר",
+        "tr": "леґитпаэр",
+        "t": "для славы, чтобы гордиться",
+        "root": "פ-א-ר",
+        "note": "Раши: «чтобы Я гордился ими»."
+      }
+    ],
+    "kids": {
+      "idea": "Всевышний говорит о каждом еврее: «Ты — росток, который Я Сам посадил, дело Моих рук, и Я тобой горжусь!» У каждого из нас — и у тебя — есть своё место в Будущем мире, навсегда. Ошибки не портят душу: садовник не выбрасывает прекрасный цветок из-за капли грязи на лепестке — он бережно его очищает. Поэтому каждый день можно делать то, чем Всевышний будет гордиться.",
+      "images": [
+        "Фермер сажает семечко, поливает его каждый день и ждёт, даже когда ничего ещё не видно. И вот — росток! Как же он рад своей работе. Тем более Всевышний любит и бережёт Свой «росток» — каждую еврейскую душу.",
+        "Ты нарисовал рисунок сам — и мама вешает его на холодильник: это сделали твои руки! Всевышний говорит о тебе: «Дело Моих рук — и Я горжусь им».",
+        "Твои папа и мама так гордятся тобой! А Отец наш небесный — ещё больше. Какая честь — быть «работой» Всевышнего и радовать Его."
+      ],
+      "stories": [
+        {
+          "title": "Кот и мышка",
+          "text": "<p>Рассказывают, что во дворце султана Саладина спорили: может ли животное изменить свою природу? Рамбам, придворный врач, сказал: нет — меняться может только человек. Один министр решил высмеять его и предложил пари: он научит кота быть официантом.</p><p>Министр долго дрессировал кота: тот научился ходить на задних лапах, носить костюм и держать поднос. В назначенный день кот торжественно вошёл в зал с подносом сладостей. Все ахнули. А Рамбам, улыбаясь, открыл маленькую коробочку — оттуда выскочила мышка. Кот тут же бросил поднос, встал на четыре лапы и помчался за ней!</p><p>Так и с еврейской душой: что бы человек ни делал, его суть — драгоценная душа — не меняется никогда.</p>"
+        },
+        {
+          "title": "Копай глубже",
+          "text": "<p>Рассказывают, что один профессор пожаловался Ребе: «Люди сначала кажутся милыми и добрыми. Но стоит копнуть чуть глубже — и внутри у всех эгоизм и гордость».</p><p>Ребе ответил притчей: «Идёшь по улице — красивые деревья, дома, дороги. Возьмёшь лопату и начнёшь копать — найдёшь грязь и глину. Профессор кивал. «Но если не остановиться, — закончил Ребе, — и копать ещё глубже, найдёшь драгоценные камни и алмазы».</p><p>Ошибки — это ещё не сам человек. Если копнуть глубже, в каждом найдётся алмаз — его душа.</p>"
+        }
+      ],
+      "activities": [
+        {
+          "title": "Съедобный цветочный горшок",
+          "text": "<p>Раскрошите шоколадное печенье — это «земля» — и насыпьте в стаканчик-горшочек. Из полоски фруктовой пастилы сверните розочку, наденьте на зубочистку и «посадите» в землю. Пусть ваш цветок напоминает: «Я — росток насаждения Всевышнего!»</p>"
+        },
+        {
+          "title": "Опыт: росток из фасолинки",
+          "text": "<p>Положите на мокрую вату в прозрачном стаканчике две-три фасолинки и поставьте на светлое место. Поливайте каждый день и записывайте, что видите. Через несколько дней появится корешок, потом росток. Даже когда снаружи ещё ничего не видно — внутри уже идёт рост!</p>"
+        },
+        {
+          "title": "Раскопки алмазов",
+          "text": "<p>Насыпьте в прозрачную банку слоями песок, землю, ещё песок — а на самое дно спрячьте блестящие камешки или бусины. Дети копают ложкой и находят «алмазы» внизу. Поговорите: почему иногда нужно «копать глубже», чтобы увидеть хорошее в человеке?</p>"
+        },
+        {
+          "title": "Таблица «Мной гордится Всевышний»",
+          "text": "<p>Нарисуйте таблицу на неделю. Каждый вечер вписывайте одно дело, которым, по-вашему, гордится Всевышний: помог маме, уступил брату, сказал браху от всего сердца. В конце недели посмотрите, какой «сад» вырос!</p>"
+        },
+        {
+          "title": "Кричалка",
+          "text": "<p>Я — росток в саду Его,</p><p>дело рук Его самого!</p><p>Всевышний гордится мной —</p><p>и я расту, как Он хотел, — большой!</p>"
+        }
+      ],
+      "questions": [
+        "Что делает садовник, если на красивый цветок попала грязь?",
+        "Чему учит история о коте и мышке?",
+        "Что находим в человеке, если «копать глубже» его ошибок?",
+        "Почему сказано «весь Израиль» — кого это включает?"
+      ],
+      "mission": "Сделай сегодня что-то, чем Всевышний будет гордиться: например, уступи, помоги родителям или почти их — и вечером скажи себе: «Сегодня мной гордился Всевышний!»",
+      "chant": "Я — росток в саду Его,\nдело рук Его самого!\nВсевышний гордится мной —\nи я расту, как Он хотел, — большой!"
+    },
+    "adults": {
+      "context": "<p>Начало десятой главы трактата Санґедрин (Мишна 10:1). Здесь доказательство из пророка: «И народ твой — все праведники…» (Йешаяґу 60:21). Дальше Мишна перечисляет тех, кто сам отказался от своей доли, — но начинает с того, что доля есть у всех.</p><p>Эту Мишну принято говорить перед каждой главой «Пиркей Авот»: так начинают (Маген Авот, Рашбац) — чтобы, прежде чем учить «поучения отцов», помнить, что Будущий мир — не плата за хорошее поведение, а доля, которая уже есть у каждого. Это четвёртый из двенадцати текстов, второй из слов мудрецов.</p>",
+      "meaning": "<p><b>Хелек — доля.</b> «Есть у них» — уже сейчас. Бартенура: даже казнённые судом за свои грехи — с долей; Будущий мир — это мир после воскрешения мёртвых, где праведники «наслаждаются сиянием Шхины»; сказано «доля», потому что не все равны в нём — у каждого по его мере.</p><p><b>Арец — земля.</b> Рамбам (Законы тшувы 3:5): «земля» в стихе — образ, «земля жизни», Будущий мир. Еврей, «хоть и согрешил, остаётся евреем» (Санґедрин 44а).</p><p><b>Дело Моих рук.</b> Раши: «чтобы Я гордился ими»; Мецудат Давид: «росток, который Я посадил, — дело Моих рук, и есть чем гордиться». Алтер Ребе (Тания, гл. 2): душа еврея — «часть Б-жественного свыше» в буквальном смысле.</p>",
+      "sources": [
+        {
+          "who": "Мишна",
+          "ref": "Санґедрин 10:1",
+          "he": "כָּל יִשְׂרָאֵל יֵשׁ לָהֶם חֵלֶק לָעוֹלָם הַבָּא",
+          "text": "У всего Израиля есть доля в Будущем мире, как сказано: «И народ твой — все праведники, навеки унаследуют землю, росток Моего насаждения, дело Моих рук — для славы»."
+        },
+        {
+          "who": "Бартенура",
+          "ref": "Бартенура к Мишне Санґедрин 10:1",
+          "he": "אֲפִלּוּ אֵלּוּ שֶׁנִּתְחַיְּבוּ מִיתָה בְּבֵית דִּין מִפְּנֵי רִשְׁעָתָן, יֵשׁ לָהֶם חֵלֶק לָעוֹלָם הַבָּא",
+          "text": "Даже те, кого суд приговорил к смерти за их злодеяния, имеют долю в Будущем мире. Речь о мире после воскрешения мёртвых; сказано «доля», потому что не все в нём равны: великий — по своему величию, малый — по своей мере."
+        },
+        {
+          "who": "Рамбам",
+          "ref": "Мишне Тора, Законы тшувы 3:5",
+          "he": "אֶרֶץ זוֹ מָשָׁל כְּלוֹמַר אֶרֶץ הַחַיִּים וְהוּא הָעוֹלָם הַבָּא",
+          "text": "Даже грешники, чьих грехов больше, получают по своим делам, но имеют долю в Будущем мире, ибо весь Израиль имеет долю, хотя и согрешили. «Земля» в стихе — образ: «земля жизни», то есть Будущий мир. И праведники народов мира тоже имеют долю в Будущем мире."
+        },
+        {
+          "who": "Рамбам",
+          "ref": "Комментарий к Мишне, Санґедрин, гл. 10 (вступление к главе «Хелек»)",
+          "text": "Объясняя эту Мишну, Рамбам подробно говорит о награде за заповеди и о Будущем мире, а в конце формулирует тринадцать основ веры."
+        },
+        {
+          "who": "Раши и Мецудат Давид",
+          "ref": "Раши и Мецудат Давид к Йешаяґу 60:21",
+          "he": "לְהִתְפָּאֵר. שֶׁאֶהְיֶה מִתְפָּאֵר בָּם",
+          "text": "Раши: «для славы» — чтобы Я гордился ими. Мецудат Давид: «росток Моего насаждения» — ветвь, которую Я посадил; это дело Моих рук, и есть чем им гордиться: народ, который Я избрал, будет праведным и цельным."
+        },
+        {
+          "who": "Маген Авот (Рашбац)",
+          "ref": "Маген Авот, начало толкования к Авот",
+          "he": "כן נהגו להתחיל",
+          "text": "Принято начинать «Пиркей Авот» с Мишны «Весь Израиль имеет долю в Будущем мире»; «земля» в стихе — «земля жизни», мир, который весь — долгий, ведь этот мир не вечное наследие."
+        }
+      ],
+      "rebbe": "<p>В беседах с детьми Ребе объяснял: «весь Израиль» — значит, и дети тоже. Каждый ребёнок должен знать, что он создание Всевышнего, «дело Его рук». Твои отец и мать так велики в твоих глазах — а Отец наш небесный ещё больше; какая честь — быть Его работой и делать так, чтобы Он гордился тобой! Всевышний бережёт для тебя место в Будущем мире — вечной земле; связь с Ним делает и тебя вечным.</p><p>И ещё Ребе говорил детям: место это — рядом с великими праведниками, когда придёт Машиах; а если в поведении ребёнка чего-то не хватает, место будет не таким близким — а Будущий мир вечен. Пусть это вдохновляет вести себя хорошо, с любовью и живостью — в Торе, заповедях и во всём, включая уважение к родителям (беседы Ребе к детям, «Дер Ребе ред цу киндер»).</p><p>Ребе часто говорил, что в каждом еврее, если «копнуть глубже», найдётся алмаз (известный рассказ о беседе Ребе с профессором).</p>",
+      "practice": "Учите «Пиркей Авот» и говорите перед каждой главой «Коль Исраэль». Смотрите на ребёнка — и на любого еврея — как на «дело рук» Всевышнего; хвалите за дела, которыми Он гордится.",
+      "questions": [
+        "Почему Мишна сначала говорит, что доля есть у всех, и только потом — о тех, кто её теряет?",
+        "Как связаны «весь Израиль» и «все праведники»?",
+        "Что меняется в воспитании, если видеть в ребёнке «дело рук Всевышнего»?"
+      ]
+    }
+  },
+  "en": {
+    "name": "Kol Yisrael",
+    "title": "G-d is proud of each one of us",
+    "ref": "Mishnah, Sanhedrin 10:1 (Isaiah 60:21)",
+    "value": "The worth of every Jew",
+    "translit": "Kol Yisrael yesh lahem chelek la’olam haba, shene’emar: ve’amech kulam tzaddikim, le’olam yirshu aretz, netzer mata’ai, ma’aseh yadai lehitpa’er",
+    "translation": "All Israel have a share in the World to Come, as it says: “And your people are all righteous; they shall inherit the land forever; the branch of My planting, the work of My hands, in which I take pride.”",
+    "words": [
+      {
+        "he": "כָּל יִשְׂרָאֵל",
+        "tr": "Kol Yisrael",
+        "t": "all Israel",
+        "root": "כ-ל-ל",
+        "note": "“All” — everyone, from the greatest sage to the smallest child."
+      },
+      {
+        "he": "יֵשׁ לָהֶם",
+        "tr": "yesh lahem",
+        "t": "have",
+        "note": "Not “will have if they earn it,” but “have” — already now."
+      },
+      {
+        "he": "חֵלֶק",
+        "tr": "chelek",
+        "t": "a share, a portion",
+        "root": "ח-ל-ק",
+        "note": "Each has his own share: according to the Bartenura, the great according to his greatness, the small according to his measure."
+      },
+      {
+        "he": "לָעוֹלָם הַבָּא,",
+        "tr": "la’olam haba,",
+        "t": "in the World to Come",
+        "root": "ע-ל-מ",
+        "note": "The eternal life G-d prepares for the righteous."
+      },
+      {
+        "he": "שֶׁנֶּאֱמַר:",
+        "tr": "shene’emar:",
+        "t": "as it says",
+        "root": "א-מ-ר",
+        "note": "Next comes the proof from the prophet Isaiah (60:21)."
+      },
+      {
+        "he": "וְעַמֵּךְ",
+        "tr": "ve’amech",
+        "t": "and your people",
+        "note": "The prophet is speaking to Jerusalem: “your people.”"
+      },
+      {
+        "he": "כֻּלָּם צַדִּיקִים,",
+        "tr": "kulam tzaddikim,",
+        "t": "are all righteous",
+        "root": "צ-ד-ק"
+      },
+      {
+        "he": "לְעוֹלָם",
+        "tr": "le’olam",
+        "t": "forever"
+      },
+      {
+        "he": "יִירְשׁוּ אָרֶץ,",
+        "tr": "yirshu aretz,",
+        "t": "shall inherit the land",
+        "root": "י-ר-ש",
+        "note": "The Rambam: “the land” here is “the land of life,” the World to Come."
+      },
+      {
+        "he": "נֵצֶר מַטָּעַי,",
+        "tr": "netzer mata’ai,",
+        "t": "the branch of My planting",
+        "root": "נ-ט-ע",
+        "note": "The scroll writes מטעו, but it is read מַטָּעַי — “of My planting.”"
+      },
+      {
+        "he": "מַעֲשֵׂה יָדַי",
+        "tr": "ma’aseh yadai",
+        "t": "the work of My hands",
+        "note": "Every Jew is “the work of the hands” of G-d Himself."
+      },
+      {
+        "he": "לְהִתְפָּאֵר",
+        "tr": "lehitpa’er",
+        "t": "in which I take pride",
+        "root": "פ-א-ר",
+        "note": "Rashi: “so that I may take pride in them.”"
+      }
+    ],
+    "kids": {
+      "idea": "G-d says about every Jew: “You are a sapling I planted Myself, the work of My hands, and I am proud of you!” Each of us — you too — has a place of his own in the World to Come, forever. Mistakes don’t ruin the soul: a gardener doesn’t throw away a beautiful flower because of a speck of mud on a petal — he gently cleans it. So every day you can do something G-d will be proud of.",
+      "images": [
+        "A farmer plants a seed, waters it every day and waits, even when nothing can be seen yet. And then — a sprout! How happy he is with his work. How much more does G-d love and guard His “sapling” — every Jewish soul.",
+        "You drew a picture all by yourself — and Mommy hangs it on the fridge: your hands made it! G-d says about you: “The work of My hands — and I am proud of it.”",
+        "Your father and mother are so proud of you! And our Father in Heaven — even more. What an honor to be G-d’s “work” and to make Him happy."
+      ],
+      "stories": [
+        {
+          "title": "The cat and the mouse",
+          "text": "<p>It is told that at the palace of Sultan Saladin they argued: can an animal change its nature? The Rambam, the court physician, said no — only a human being can change. One minister decided to make fun of him and proposed a bet: he would teach a cat to be a waiter.</p><p>The minister trained the cat for a long time: it learned to walk on its hind legs, wear a costume and hold a tray. On the appointed day the cat marched into the hall with a tray of sweets. Everyone gasped. Then the Rambam, smiling, opened a little box — and out ran a mouse. The cat dropped the tray at once, got down on all fours and raced after it!</p><p>So it is with a Jewish soul: whatever a person does, his essence — his precious soul — never changes.</p>"
+        },
+        {
+          "title": "Dig deeper",
+          "text": "<p>It is told that a professor once complained to the Rebbe: “People seem nice and kind at first. But dig a little deeper, and inside everyone is selfishness and pride.”</p><p>The Rebbe answered with a parable: “You walk down the street — beautiful trees, houses, roads. Take a shovel and start digging — you find dirt and mud.” The professor nodded. “But if you don’t stop,” the Rebbe concluded, “and dig deeper still, you will find precious stones and diamonds.”</p><p>Mistakes are not the person himself. Dig deeper, and in everyone there is a diamond — his soul.</p>"
+        }
+      ],
+      "activities": [
+        {
+          "title": "Edible flower pot",
+          "text": "<p>Crumble chocolate cookies — that’s the “soil” — and pour it into a cup “pot.” Roll a strip of fruit leather into a rose, put it on a toothpick and “plant” it in the soil. Let your flower remind you: “I am a sapling of G-d’s planting!”</p>"
+        },
+        {
+          "title": "Experiment: a bean sprout",
+          "text": "<p>Put two or three beans on wet cotton in a clear cup and set it in a bright place. Water it every day and write down what you see. In a few days a little root appears, then a sprout. Even when nothing can be seen from outside — growth is already happening inside!</p>"
+        },
+        {
+          "title": "Diamond dig",
+          "text": "<p>Fill a clear jar in layers — sand, soil, more sand — and hide shiny pebbles or beads at the very bottom. The children dig with a spoon and find the “diamonds” at the bottom. Talk about it: why do we sometimes need to “dig deeper” to see the good in a person?</p>"
+        },
+        {
+          "title": "“G-d is proud of me” chart",
+          "text": "<p>Draw a chart for the week. Every evening write one thing you think G-d is proud of: I helped Mommy, I let my brother go first, I said a brachah with all my heart. At the end of the week, look at the “garden” that has grown!</p>"
+        },
+        {
+          "title": "Chant",
+          "text": "<p>I’m a sapling in His land,</p><p>the work of His own hand!</p><p>G-d is proud of me, you see —</p><p>I’ll grow as He wants me to be!</p>"
+        }
+      ],
+      "questions": [
+        "What does a gardener do if mud gets on a beautiful flower?",
+        "What does the story of the cat and the mouse teach?",
+        "What do we find in a person if we “dig deeper” than his mistakes?",
+        "Why does it say “all Israel” — whom does it include?"
+      ],
+      "mission": "Do something today that G-d will be proud of: for example, give in to someone, help your parents or show them respect — and in the evening tell yourself: “Today G-d was proud of me!”",
+      "chant": "I’m a sapling in His land,\nthe work of His own hand!\nG-d is proud of me, you see —\nI’ll grow as He wants me to be!"
+    },
+    "adults": {
+      "context": "<p>The opening of the tenth chapter of tractate Sanhedrin (Mishnah 10:1), with a proof from the prophet: “And your people are all righteous…” (Isaiah 60:21). The Mishnah goes on to list those who forfeited their share themselves — but it begins by stating that everyone has a share.</p><p>It is customary to say this Mishnah before each chapter of Pirkei Avot: “so they began” (Magen Avot, the Rashbatz) — so that, before learning the “Ethics of the Fathers,” we remember that the World to Come is not payment for good behavior but a share each person already has. It is the fourth of the twelve texts, the second from the words of the Sages.</p>",
+      "meaning": "<p><b>Chelek — a share.</b> “They have” — already now. The Bartenura: even those executed by the court for their sins have a share; the World to Come is the world after the Resurrection, where the righteous “enjoy the radiance of the Shechinah”; it says “a share” because not all are equal there — each according to his measure.</p><p><b>“The land.”</b> The Rambam (Laws of Teshuvah 3:5): “the land” in the verse is an image, “the land of life,” the World to Come. A Jew, “even though he has sinned, remains a Jew” (Sanhedrin 44a).</p><p><b>The work of My hands.</b> Rashi: “so that I may take pride in them”; Metzudat David: “the branch I planted is the work of My hands, and there is something to be proud of.” The Alter Rebbe (Tanya, ch. 2): the soul of a Jew is literally “a part of G-d above.”</p>",
+      "sources": [
+        {
+          "who": "Mishnah",
+          "ref": "Sanhedrin 10:1",
+          "he": "כָּל יִשְׂרָאֵל יֵשׁ לָהֶם חֵלֶק לָעוֹלָם הַבָּא",
+          "text": "All Israel have a share in the World to Come, as it says: “And your people are all righteous, they shall inherit the land forever, the branch of My planting, the work of My hands, in which I take pride.”"
+        },
+        {
+          "who": "Bartenura",
+          "ref": "Bartenura on Mishnah Sanhedrin 10:1",
+          "he": "אֲפִלּוּ אֵלּוּ שֶׁנִּתְחַיְּבוּ מִיתָה בְּבֵית דִּין מִפְּנֵי רִשְׁעָתָן, יֵשׁ לָהֶם חֵלֶק לָעוֹלָם הַבָּא",
+          "text": "Even those the court sentenced to death for their wickedness have a share in the World to Come. This refers to the world after the Resurrection; it says “a share” because not all are equal in it: the great according to his greatness, the small according to his measure."
+        },
+        {
+          "who": "Rambam",
+          "ref": "Mishneh Torah, Laws of Teshuvah 3:5",
+          "he": "אֶרֶץ זוֹ מָשָׁל כְּלוֹמַר אֶרֶץ הַחַיִּים וְהוּא הָעוֹלָם הַבָּא",
+          "text": "Even the wicked, whose sins outnumber their merits, are judged according to their deeds, yet have a share in the World to Come, for all Israel have a share even though they have sinned. “The land” in the verse is an image: “the land of life,” that is, the World to Come. And the righteous of the nations also have a share in the World to Come."
+        },
+        {
+          "who": "Rambam",
+          "ref": "Commentary on the Mishnah, Sanhedrin ch. 10 (introduction to Perek Chelek)",
+          "text": "Explaining this Mishnah, the Rambam discusses at length the reward for the mitzvot and the World to Come, and at the end formulates the thirteen principles of faith."
+        },
+        {
+          "who": "Rashi and Metzudat David",
+          "ref": "Rashi and Metzudat David on Isaiah 60:21",
+          "he": "לְהִתְפָּאֵר. שֶׁאֶהְיֶה מִתְפָּאֵר בָּם",
+          "text": "Rashi: “in which I take pride” — so that I may take pride in them. Metzudat David: “the branch of My planting” — the shoot I planted; it is the work of My hands, and there is something to be proud of: the people I chose will be righteous and wholehearted."
+        },
+        {
+          "who": "Magen Avot (the Rashbatz)",
+          "ref": "Magen Avot, opening of the commentary on Avot",
+          "he": "כן נהגו להתחיל",
+          "text": "It is customary to begin Pirkei Avot with the Mishnah “All Israel have a share in the World to Come”; “the land” in the verse is “the land of life,” the world that is entirely long, since this world is not an everlasting inheritance."
+        }
+      ],
+      "rebbe": "<p>In his talks to children the Rebbe explained: “all Israel” means the children too. Every child should know that he is G-d’s creation, “the work of His hands.” Your father and mother are so great in your eyes — and our Father in Heaven is greater still; what a privilege to be His handiwork and to make Him proud of you! G-d keeps a place for you in the World to Come — the eternal land; being connected to Him makes you eternal too.</p><p>The Rebbe also told children: that place is next to the great tzaddikim, when Moshiach comes; and if something is lacking in a child’s behavior, the place will not be as close — and the World to Come is forever. Let this inspire good behavior, with love and liveliness — in Torah, mitzvot and everything, including honoring parents (the Rebbe’s talks to children, “Der Rebbe Redt Tzu Kinder”).</p><p>The Rebbe often said that in every Jew, if you “dig deeper,” you will find a diamond (the well-known story of the Rebbe’s conversation with a professor).</p>",
+      "practice": "Learn Pirkei Avot and say “Kol Yisrael” before each chapter. Look at your child — and at every Jew — as “the work of G-d’s hands”; praise deeds that make Him proud.",
+      "questions": [
+        "Why does the Mishnah first say that everyone has a share, and only then speak of those who lose it?",
+        "How are “all Israel” and “all righteous” connected?",
+        "What changes in education when you see a child as “the work of G-d’s hands”?"
+      ]
+    }
+  },
+  "de": {
+    "name": "Kol Jisrael",
+    "title": "G-tt ist stolz auf jeden von uns",
+    "ref": "Mischna, Sanhedrin 10,1 (Jeschajahu 60,21)",
+    "value": "Der Wert jedes Juden",
+    "translit": "Kol Jisrael jesch lahem chelek laOlam haBa, schene’emar: we’amech kulam Zaddikim, le’olam jirschu arez, nezer mata’ai, ma’asse jadai lehitpa’er",
+    "translation": "Ganz Israel hat einen Anteil an der Kommenden Welt, wie es heißt: „Und dein Volk sind alle Gerechte; für immer werden sie das Land erben; ein Spross Meiner Pflanzung, das Werk Meiner Hände, damit Ich stolz auf sie bin.“",
+    "words": [
+      {
+        "he": "כָּל יִשְׂרָאֵל",
+        "tr": "Kol Jisrael",
+        "t": "ganz Israel",
+        "root": "כ-ל-ל",
+        "note": "„Ganz“ — jeder, vom größten Weisen bis zum kleinsten Kind."
+      },
+      {
+        "he": "יֵשׁ לָהֶם",
+        "tr": "jesch lahem",
+        "t": "haben",
+        "note": "Nicht „werden haben, wenn sie es verdienen“, sondern „haben“ — schon jetzt."
+      },
+      {
+        "he": "חֵלֶק",
+        "tr": "chelek",
+        "t": "einen Anteil",
+        "root": "ח-ל-ק",
+        "note": "Jeder hat seinen eigenen Anteil: nach dem Bartenura der Große nach seiner Größe, der Kleine nach seinem Maß."
+      },
+      {
+        "he": "לָעוֹלָם הַבָּא,",
+        "tr": "laOlam haBa,",
+        "t": "an der Kommenden Welt",
+        "root": "ע-ל-מ",
+        "note": "Das ewige Leben, das G-tt für die Gerechten bereitet."
+      },
+      {
+        "he": "שֶׁנֶּאֱמַר:",
+        "tr": "schene’emar:",
+        "t": "wie es heißt",
+        "root": "א-מ-ר",
+        "note": "Jetzt kommt der Beweis aus dem Propheten Jeschajahu (60,21)."
+      },
+      {
+        "he": "וְעַמֵּךְ",
+        "tr": "we’amech",
+        "t": "und dein Volk",
+        "note": "Der Prophet spricht zu Jerusalem: „dein Volk“."
+      },
+      {
+        "he": "כֻּלָּם צַדִּיקִים,",
+        "tr": "kulam Zaddikim,",
+        "t": "sind alle Gerechte",
+        "root": "צ-ד-ק"
+      },
+      {
+        "he": "לְעוֹלָם",
+        "tr": "le’olam",
+        "t": "für immer"
+      },
+      {
+        "he": "יִירְשׁוּ אָרֶץ,",
+        "tr": "jirschu arez,",
+        "t": "werden das Land erben",
+        "root": "י-ר-ש",
+        "note": "Der Rambam: „das Land“ ist hier „das Land des Lebens“, die Kommende Welt."
+      },
+      {
+        "he": "נֵצֶר מַטָּעַי,",
+        "tr": "nezer mata’ai,",
+        "t": "ein Spross Meiner Pflanzung",
+        "root": "נ-ט-ע",
+        "note": "In der Rolle steht מטעו, gelesen wird מַטָּעַי — „Meiner Pflanzung“."
+      },
+      {
+        "he": "מַעֲשֵׂה יָדַי",
+        "tr": "ma’asse jadai",
+        "t": "das Werk Meiner Hände",
+        "note": "Jeder Jude ist „das Werk der Hände“ G-ttes Selbst."
+      },
+      {
+        "he": "לְהִתְפָּאֵר",
+        "tr": "lehitpa’er",
+        "t": "damit Ich stolz bin",
+        "root": "פ-א-ר",
+        "note": "Raschi: „damit Ich auf sie stolz bin“."
+      }
+    ],
+    "kids": {
+      "idea": "G-tt sagt über jeden Juden: „Du bist ein Spross, den Ich Selbst gepflanzt habe, das Werk Meiner Hände, und Ich bin stolz auf dich!“ Jeder von uns — auch du — hat für immer seinen eigenen Platz in der Kommenden Welt. Fehler verderben die Seele nicht: Ein Gärtner wirft eine schöne Blume nicht weg, weil ein Schmutzfleck auf einem Blütenblatt ist — er macht sie vorsichtig sauber. Darum kannst du jeden Tag etwas tun, worauf G-tt stolz ist.",
+      "images": [
+        "Ein Bauer pflanzt einen Samen, gießt ihn jeden Tag und wartet, auch wenn noch nichts zu sehen ist. Und dann — ein Spross! Wie froh ist er über seine Arbeit. Wie viel mehr liebt und behütet G-tt Seinen „Spross“ — jede jüdische Seele.",
+        "Du hast ganz allein ein Bild gemalt — und Mama hängt es an den Kühlschrank: Deine Hände haben es gemacht! G-tt sagt über dich: „Das Werk Meiner Hände — und Ich bin stolz darauf.“",
+        "Deine Eltern sind so stolz auf dich! Und unser Vater im Himmel — noch mehr. Was für eine Ehre, G-ttes „Werk“ zu sein und Ihm Freude zu machen."
+      ],
+      "stories": [
+        {
+          "title": "Die Katze und die Maus",
+          "text": "<p>Man erzählt, dass man am Hof des Sultans Saladin stritt: Kann ein Tier seine Natur ändern? Der Rambam, der Leibarzt, sagte nein — nur ein Mensch kann sich ändern. Ein Minister wollte sich über ihn lustig machen und schlug eine Wette vor: Er werde einer Katze beibringen, Kellner zu sein.</p><p>Der Minister übte lange mit der Katze: Sie lernte, auf den Hinterbeinen zu gehen, ein Kostüm zu tragen und ein Tablett zu halten. Am festgesetzten Tag marschierte die Katze mit einem Tablett voller Süßigkeiten in den Saal. Alle staunten. Da öffnete der Rambam lächelnd ein kleines Kästchen — und heraus lief eine Maus. Sofort ließ die Katze das Tablett fallen, ging auf alle viere und jagte ihr nach!</p><p>So ist es mit einer jüdischen Seele: Was ein Mensch auch tut, sein Wesen — seine kostbare Seele — ändert sich nie.</p>"
+        },
+        {
+          "title": "Grab tiefer",
+          "text": "<p>Man erzählt, dass ein Professor sich einmal beim Rebben beklagte: „Die Menschen wirken zuerst nett und freundlich. Aber gräbt man ein wenig tiefer, findet man in jedem Selbstsucht und Stolz.“</p><p>Der Rebbe antwortete mit einem Gleichnis: „Du gehst die Straße entlang — schöne Bäume, Häuser, Straßen. Nimm eine Schaufel und fang an zu graben — du findest Erde und Schlamm.“ Der Professor nickte. „Aber wenn du nicht aufhörst“, schloss der Rebbe, „und noch tiefer gräbst, findest du Edelsteine und Diamanten.“</p><p>Fehler sind nicht der Mensch selbst. Grab tiefer, und in jedem gibt es einen Diamanten — seine Seele.</p>"
+        }
+      ],
+      "activities": [
+        {
+          "title": "Essbarer Blumentopf",
+          "text": "<p>Zerbröselt Schokoladenkekse — das ist die „Erde“ — und füllt sie in einen Becher als „Topf“. Rollt einen Streifen Fruchtleder zu einer Rose, steckt sie auf einen Zahnstocher und „pflanzt“ sie in die Erde. Eure Blume soll euch erinnern: „Ich bin ein Spross aus G-ttes Pflanzung!“</p>"
+        },
+        {
+          "title": "Experiment: ein Bohnenkeim",
+          "text": "<p>Legt zwei, drei Bohnen auf nasse Watte in einen durchsichtigen Becher und stellt ihn an einen hellen Platz. Gießt jeden Tag und schreibt auf, was ihr seht. Nach ein paar Tagen kommt ein Würzelchen, dann ein Keim. Auch wenn man von außen noch nichts sieht — innen wächst es schon!</p>"
+        },
+        {
+          "title": "Diamanten ausgraben",
+          "text": "<p>Füllt ein durchsichtiges Glas in Schichten — Sand, Erde, wieder Sand — und versteckt ganz unten glänzende Steinchen oder Perlen. Die Kinder graben mit einem Löffel und finden unten die „Diamanten“. Sprecht darüber: Warum muss man manchmal „tiefer graben“, um das Gute in einem Menschen zu sehen?</p>"
+        },
+        {
+          "title": "Tabelle „G-tt ist stolz auf mich“",
+          "text": "<p>Malt eine Tabelle für die Woche. Schreibt jeden Abend eine Sache hinein, auf die G-tt, wie ihr meint, stolz ist: Ich habe Mama geholfen, ich habe meinen Bruder vorgelassen, ich habe eine Bracha von Herzen gesagt. Seht am Ende der Woche, was für ein „Garten“ gewachsen ist!</p>"
+        },
+        {
+          "title": "Spruch zum Mitsprechen",
+          "text": "<p>Ich bin ein Spross in G-ttes Land,</p><p>gemacht von Seiner eigenen Hand!</p><p>G-tt ist stolz auf mich, wie fein —</p><p>ich wachse groß und will gut sein!</p>"
+        }
+      ],
+      "questions": [
+        "Was macht ein Gärtner, wenn Schmutz auf eine schöne Blume kommt?",
+        "Was lehrt die Geschichte von der Katze und der Maus?",
+        "Was finden wir in einem Menschen, wenn wir „tiefer graben“ als seine Fehler?",
+        "Warum heißt es „ganz Israel“ — wen schließt das ein?"
+      ],
+      "mission": "Tu heute etwas, worauf G-tt stolz sein wird: Gib zum Beispiel nach, hilf deinen Eltern oder ehre sie — und sag dir am Abend: „Heute war G-tt stolz auf mich!“",
+      "chant": "Ich bin ein Spross in G-ttes Land,\ngemacht von Seiner eigenen Hand!\nG-tt ist stolz auf mich, wie fein —\nich wachse groß und will gut sein!"
+    },
+    "adults": {
+      "context": "<p>Der Anfang des zehnten Kapitels des Traktats Sanhedrin (Mischna 10,1), mit einem Beweis aus dem Propheten: „Und dein Volk sind alle Gerechte …“ (Jeschajahu 60,21). Danach zählt die Mischna die auf, die ihren Anteil selbst verwirkt haben — aber sie beginnt damit, dass jeder einen Anteil hat.</p><p>Es ist Brauch, diese Mischna vor jedem Kapitel der Pirkej Awot zu sagen: „So hat man es eingeführt zu beginnen“ (Magen Awot, der Raschbaz) — damit man, bevor man die „Sprüche der Väter“ lernt, daran denkt, dass die Kommende Welt kein Lohn für gutes Benehmen ist, sondern ein Anteil, den jeder schon hat. Es ist der vierte der zwölf Texte, der zweite aus den Worten der Weisen.</p>",
+      "meaning": "<p><b>Chelek — ein Anteil.</b> „Sie haben“ — schon jetzt. Der Bartenura: Sogar die vom Gericht wegen ihrer Sünden Hingerichteten haben einen Anteil; die Kommende Welt ist die Welt nach der Auferstehung, in der die Gerechten „sich am Glanz der Schechina erfreuen“; es heißt „ein Anteil“, weil dort nicht alle gleich sind — jeder nach seinem Maß.</p><p><b>„Das Land“.</b> Der Rambam (Gesetze der Teschuwa 3,5): „Das Land“ im Vers ist ein Bild, „das Land des Lebens“, die Kommende Welt. Ein Jude bleibt, „auch wenn er gesündigt hat, ein Jude“ (Sanhedrin 44a).</p><p><b>Das Werk Meiner Hände.</b> Raschi: „damit Ich auf sie stolz bin“; Mezudat David: „der Spross, den Ich gepflanzt habe, ist das Werk Meiner Hände, und es gibt etwas, worauf man stolz sein kann“. Der Alte Rebbe (Tanja, Kap. 2): Die Seele eines Juden ist wörtlich „ein Teil G-ttes von oben“.</p>",
+      "sources": [
+        {
+          "who": "Mischna",
+          "ref": "Sanhedrin 10,1",
+          "he": "כָּל יִשְׂרָאֵל יֵשׁ לָהֶם חֵלֶק לָעוֹלָם הַבָּא",
+          "text": "Ganz Israel hat einen Anteil an der Kommenden Welt, wie es heißt: „Und dein Volk sind alle Gerechte, für immer werden sie das Land erben, ein Spross Meiner Pflanzung, das Werk Meiner Hände, damit Ich stolz auf sie bin.“"
+        },
+        {
+          "who": "Bartenura",
+          "ref": "Bartenura zur Mischna Sanhedrin 10,1",
+          "he": "אֲפִלּוּ אֵלּוּ שֶׁנִּתְחַיְּבוּ מִיתָה בְּבֵית דִּין מִפְּנֵי רִשְׁעָתָן, יֵשׁ לָהֶם חֵלֶק לָעוֹלָם הַבָּא",
+          "text": "Sogar die, die das Gericht wegen ihrer Bosheit zum Tod verurteilt hat, haben einen Anteil an der Kommenden Welt. Gemeint ist die Welt nach der Auferstehung; es heißt „ein Anteil“, weil darin nicht alle gleich sind: der Große nach seiner Größe, der Kleine nach seinem Maß."
+        },
+        {
+          "who": "Rambam",
+          "ref": "Mischne Tora, Gesetze der Teschuwa 3,5",
+          "he": "אֶרֶץ זוֹ מָשָׁל כְּלוֹמַר אֶרֶץ הַחַיִּים וְהוּא הָעוֹלָם הַבָּא",
+          "text": "Sogar die Frevler, deren Sünden überwiegen, werden nach ihren Taten gerichtet, haben aber einen Anteil an der Kommenden Welt, denn ganz Israel hat einen Anteil, auch wenn sie gesündigt haben. „Das Land“ im Vers ist ein Bild: „das Land des Lebens“, also die Kommende Welt. Und auch die Gerechten der Völker haben einen Anteil an der Kommenden Welt."
+        },
+        {
+          "who": "Rambam",
+          "ref": "Mischnakommentar, Sanhedrin Kap. 10 (Einleitung zu Perek Chelek)",
+          "text": "Bei der Erklärung dieser Mischna spricht der Rambam ausführlich über den Lohn für die Mizwot und die Kommende Welt und formuliert am Ende die dreizehn Grundsätze des Glaubens."
+        },
+        {
+          "who": "Raschi und Mezudat David",
+          "ref": "Raschi und Mezudat David zu Jeschajahu 60,21",
+          "he": "לְהִתְפָּאֵר. שֶׁאֶהְיֶה מִתְפָּאֵר בָּם",
+          "text": "Raschi: „damit Ich stolz bin“ — damit Ich auf sie stolz bin. Mezudat David: „ein Spross Meiner Pflanzung“ — der Zweig, den Ich gepflanzt habe; er ist das Werk Meiner Hände, und es gibt etwas, worauf man stolz sein kann: das Volk, das Ich erwählt habe, wird gerecht und lauter sein."
+        },
+        {
+          "who": "Magen Awot (der Raschbaz)",
+          "ref": "Magen Awot, Anfang der Erklärung zu Awot",
+          "he": "כן נהגו להתחיל",
+          "text": "Es ist Brauch, Pirkej Awot mit der Mischna „Ganz Israel hat einen Anteil an der Kommenden Welt“ zu beginnen; „das Land“ im Vers ist „das Land des Lebens“, die Welt, die ganz lang ist, denn diese Welt ist kein ewiges Erbe."
+        }
+      ],
+      "rebbe": "<p>In seinen Reden an Kinder erklärte der Rebbe: „Ganz Israel“ heißt, auch die Kinder. Jedes Kind soll wissen, dass es G-ttes Geschöpf ist, „das Werk Seiner Hände“. Deine Eltern sind so groß in deinen Augen — und unser Vater im Himmel ist noch größer; was für ein Vorrecht, Sein Werk zu sein und Ihn stolz zu machen! G-tt hält dir einen Platz in der Kommenden Welt frei — dem ewigen Land; die Verbindung mit Ihm macht auch dich ewig.</p><p>Der Rebbe sagte Kindern auch: Dieser Platz ist neben den großen Zaddikim, wenn Moschiach kommt; und wenn im Benehmen eines Kindes etwas fehlt, wird der Platz nicht so nah sein — und die Kommende Welt ist für immer. Das soll zu gutem Benehmen anspornen, mit Liebe und Lebendigkeit — in Tora, Mizwot und allem, auch im Ehren der Eltern (die Reden des Rebben an Kinder, „Der Rebbe Redt Zu Kinder“).</p><p>Der Rebbe sagte oft, dass man in jedem Juden, wenn man „tiefer gräbt“, einen Diamanten findet (die bekannte Geschichte von seinem Gespräch mit einem Professor).</p>",
+      "practice": "Lerne Pirkej Awot und sag vor jedem Kapitel „Kol Jisrael“. Sieh dein Kind — und jeden Juden — als „das Werk von G-ttes Händen“; lobe Taten, auf die Er stolz ist.",
+      "questions": [
+        "Warum sagt die Mischna zuerst, dass jeder einen Anteil hat, und spricht erst dann von denen, die ihn verlieren?",
+        "Wie hängen „ganz Israel“ und „alle Gerechte“ zusammen?",
+        "Was ändert sich in der Erziehung, wenn man ein Kind als „Werk von G-ttes Händen“ sieht?"
+      ]
+    }
+  }
+}

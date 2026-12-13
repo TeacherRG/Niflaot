@@ -1,0 +1,452 @@
+{
+  "ru": {
+    "name": "Шма Исраэль",
+    "title": "Слушай, Израиль: Всевышний — один",
+    "ref": "Дварим 6:4",
+    "value": "Любовь ко Всевышнему",
+    "translit": "Шма Исраэль, Ашем Элокейну, Ашем эхад",
+    "translation": "Слушай, Израиль: Г-сподь — Б-г наш, Г-сподь один.",
+    "words": [
+      {
+        "he": "שְׁמַע",
+        "tr": "Шма",
+        "t": "слушай (и пойми)",
+        "root": "ש-מ-ע",
+        "note": "В свитке Торы последняя буква этого слова, ע, написана крупно."
+      },
+      {
+        "he": "יִשְׂרָאֵל",
+        "tr": "Исраэль",
+        "t": "Израиль",
+        "note": "Обращение к каждому еврею — и к тебе тоже."
+      },
+      {
+        "he": "ה׳",
+        "tr": "Ашем",
+        "t": "Г-сподь",
+        "note": "Имя Всевышнего из четырёх букв. Его не произносят зря: при учёбе говорят «Ашем»."
+      },
+      {
+        "he": "אֱלֹקֵינוּ",
+        "tr": "Элокейну",
+        "t": "Б-г наш",
+        "note": "«Наш» — мой и твой: Всевышний слышит каждого так, как будто он у Него один."
+      },
+      {
+        "he": "ה׳",
+        "tr": "Ашем",
+        "t": "Г-сподь",
+        "note": "Имя повторено: Тот, Кто сейчас «наш Б-г», в будущем будет признан всеми (Раши)."
+      },
+      {
+        "he": "אֶחָד",
+        "tr": "эхад",
+        "t": "один, единый",
+        "root": "א-ח-ד",
+        "note": "Последняя буква, ד, написана крупно. Буквы слова — числа: א = 1, ח = 8, ד = 4."
+      }
+    ],
+    "kids": {
+      "idea": "Всевышний — один, и Он везде: на небе, на земле и во всех четырёх сторонах света. Всё вокруг — люди, звери, деревья, даже твои игрушки — есть только потому, что Он этого хочет. И Он не просто «Б-г всего мира», а твой Б-г: Он слушает тебя, твою браху и твою молитву, как будто ты у Него один. Поэтому ты никогда не бываешь один.",
+      "images": [
+        "Правая рука, левая рука, колени, голова — все разные, но это один человек. Карты — одна колода, много деталей — один велосипед, много продуктов — один торт. Так и весь мир, со всеми его частями, — от Одного Творца.",
+        "Воздух заполняет всю комнату, до самого уголка, и всю улицу. Но высоко в космосе воздуха уже нет, а Всевышний есть и там — везде, во всех галактиках.",
+        "Даже обычная вещь может служить Всевышнему: компьютер — когда на нём учат буквы или рисуют открытку больному; мороженое — когда над ним говорят браху и делятся с братом. А некошерную еду мы «используем для Всевышнего» тем, что её не едим.",
+        "Перед сном говорят «Шма» — и спят спокойно: Всевышний охраняет, а утром ты встаёшь бодрым и сильным, чтобы снова делать добро."
+      ],
+      "stories": [
+        {
+          "title": "Где нельзя найти Всевышнего?",
+          "text": "<p>Будущий Ребе Маґараш, младший сын Цемах Цедека, с детства умел вырезать из дерева удивительные фигурки. У него был маленький перочинный ножик, который он очень любил. Однажды богатый хасид показал пятилетнему мальчику свой ножик — гораздо лучше. «Хочешь его? Я подарю, если ответишь: где можно найти Б-га?»</p><p>«Отвечу, — сказал мальчик, — но сначала скажите вы: а где Его <b>нельзя</b> найти?» Хасид помолчал и протянул ему ножик: «Ты выиграл!»</p>"
+        },
+        {
+          "title": "Листок на ветру",
+          "text": "<p>Рассказывают, что Бааль Шем Тов гулял с учениками, и порыв ветра сорвал с дерева листок. Листок покружился и упал на землю — прямо на маленького червячка, которому было жарко на солнце, и укрыл его. «Видите, — сказал Бааль Шем Тов, — даже то, куда упадёт один листок, решает Всевышний».</p>"
+        },
+        {
+          "title": "Перед Кем ты стоишь",
+          "text": "<p>Предыдущий Ребе, Ребе Раяц, рассказывал: когда рабби Довид-Цви Хейн был маленьким мальчиком, Цемах Цедек научил его: «Когда говоришь браху, остановись на словах <i>Барух Ата</i> — «Благословен Ты» — и вспомни, перед Кем ты стоишь». Ребе передал этот совет целому поколению детей: Всевышний — <b>мой</b> Б-г, Он рядом и слушает мою браху.</p>"
+        }
+      ],
+      "activities": [
+        {
+          "title": "Четыре угла",
+          "text": "<p>Все встают у любых стен комнаты. Водящий называет две стены — игроки у них меняются местами. Водящий «считает» не числами, а словами: «Шма — Исраэль — Ашем — Элокейну — Ашем — эхад»; только после слова «эхад» он может ловить бегущих. Пойманный становится водящим. Четыре стены — как четыре стороны света: Всевышний везде.</p>"
+        },
+        {
+          "title": "Разминка: одно тело",
+          "text": "<p>Поднимите правую руку и пошевелите пальцами. Встряхните левой рукой. Коснитесь плеч, коленей, головы. Все части разные — но вы один человек! Теперь найдите в комнате вещи, у которых много частей, а сами они — одно целое (книжная полка, пазл, велосипед).</p>"
+        },
+        {
+          "title": "Опыт: один свет — много цветов",
+          "text": "<p>Поставьте стакан с водой на солнечный подоконник или посветите фонариком на старый компакт-диск. На стене появится радуга: красный, оранжевый, жёлтый, зелёный… Но все цвета — из одного белого света. Так и всё разное в мире — от Одного.</p>"
+        },
+        {
+          "title": "Поделка: אֶחָד — компас",
+          "text": "<p>Нарисуйте большой круг-компас. В центре — буква <span class=\"he\">א</span> (1): Всевышний один. Вокруг — <span class=\"he\">ח</span> (8): семь небес и земля. По краям — <span class=\"he\">ד</span> (4): север, юг, восток и запад. Подпишите сверху: «Шма Исраэль».</p>"
+        },
+        {
+          "title": "Кричалка",
+          "text": "<p>Шма Исраэль — слушай, друг:</p><p>один Всевышний — всё вокруг!</p><p>На небе, на земле, везде —</p><p>Он рядом в радости и в беде.</p>"
+        }
+      ],
+      "questions": [
+        "Где можно найти Всевышнего? А где нельзя?",
+        "Что означают числа букв слова אֶחָד — 1, 8 и 4?",
+        "Почему сказано «Б-г наш»? Что значит, что Всевышний — твой Б-г?",
+        "Как обычная вещь — игрушка или мороженое — может служить Всевышнему?",
+        "Почему «Шма» говорят, прикрыв глаза рукой?"
+      ],
+      "mission": "Скажи сегодня перед сном «Шма Исраэль», прикрыв глаза правой рукой, и подумай: Всевышний здесь, рядом со мной. А перед брахой остановись на словах «Барух Ата» и вспомни, Кто тебя слушает.",
+      "chant": "Шма Исраэль — слушай, друг:\nодин Всевышний — всё вокруг!\nНа небе, на земле, везде —\nОн рядом в радости и в беде."
+    },
+    "adults": {
+      "context": "<p>Начало первого отрывка «Шма» (Дварим 6:4–9), который читают утром и вечером и перед сном. Это второй из двенадцати псуким: по Талмуду (Сукка 42а) и Рамбаму, ребёнка, который начинает говорить, учат «Тора цива» и «Шма Исраэль» — первому стиху «Шма».</p><p>Первый стих говорят, прикрыв глаза рукой: так делал рабби Йеґуда ґа-Наси (Брахот 13б), и так принято — чтобы ничто не отвлекало (Шульхан арух, Орах хаим 61:5). В свитке Торы буквы <span class=\"he\">ע</span> в слове <span class=\"he\">שְׁמַע</span> и <span class=\"he\">ד</span> в слове <span class=\"he\">אֶחָד</span> написаны крупно; вместе — <span class=\"he\">עֵד</span>, «свидетель» (Кицур Бааль ґа-Турим).</p>",
+      "meaning": "<p><b>Эхад — один.</b> Рамбам: Всевышний един, но не как один вид, включающий многих, и не как одно тело из частей, — такого единства больше нет ни у чего; знать это — заповедь. Талмуд учит растягивать слово <i>эхад</i>, пока не «воцаришь» Всевышнего наверху, внизу и в четырёх сторонах света (Брахот 13б). Отсюда числа букв: <span class=\"he\">א</span> — Он один, <span class=\"he\">ח</span> = 8 — семь небес и земля, <span class=\"he\">ד</span> = 4 — четыре стороны света (Бейт Йосеф, Орах хаим 61).</p><p><b>Элокейну — наш Б-г.</b> Раши: Тот, Кто сейчас «наш Б-г», в будущем будет признан Единым всеми народами (Цфанья 3:9; Зхарья 14:9).</p><p>Алтер Ребе (Шаар ґа-йихуд ве-ґа-эмуна) объясняет: всё творение существует силой слова Всевышнего и перед Ним нечто — как солнечный луч внутри самого солнца; «Шма» — «высшее единство».</p>",
+      "sources": [
+        {
+          "who": "Раши",
+          "ref": "Раши к Дварим 6:4",
+          "he": "ה׳ שֶׁהוּא אֱלֹקֵינוּ עַתָּה, וְלֹא אֱלֹקֵי הָאֻמּוֹת, הוּא עָתִיד לִהְיוֹת ה׳ אֶחָד",
+          "text": "Г-сподь, Который сейчас — наш Б-г, а не Б-г других народов, в будущем будет «Г-сподь один» для всех: «тогда Я дам народам ясный язык, чтобы все призывали Имя Г-сподне» (Цфанья 3:9), «в тот день будет Г-сподь один и Имя Его одно» (Зхарья 14:9)."
+        },
+        {
+          "who": "Рамбам",
+          "ref": "Мишне Тора, Основы Торы 1:7",
+          "he": "וִידִיעַת דָּבָר זֶה מִצְוַת עֲשֵׂה",
+          "text": "Всевышний один — не как вид, который включает многих, и не как тело, делящееся на части; Его единство не похоже ни на какое другое. Знать это — заповедь, как сказано: «Г-сподь — Б-г наш, Г-сподь один»."
+        },
+        {
+          "who": "Талмуд",
+          "ref": "Брахот 13б",
+          "he": "כֵּיוָן דְּאַמְלֵיכְתֵּיהּ לְמַעְלָה וּלְמַטָּה וּלְאַרְבַּע רוּחוֹת הַשָּׁמַיִם",
+          "text": "Кто растягивает слово «эхад», тому продлевают дни; достаточно, чтобы мысленно «воцарить» Всевышнего наверху, внизу и в четырёх сторонах света. Рабби Йеґуда ґа-Наси, говоря «Шма», проводил рукой по лицу."
+        },
+        {
+          "who": "Шульхан арух и Бейт Йосеф",
+          "ref": "Шульхан арух, Орах хаим 61:5–6; Бейт Йосеф 61",
+          "text": "Принято закрывать лицо рукой на первом стихе, чтобы не отвлекаться. Растягивают ח — думая, что Всевышний царствует на небесах и на земле, и ד — что Он один и правит четырьмя сторонами мира. Бейт Йосеф приводит: א — Он один, ח — семь небес и земля, ד — четыре стороны света."
+        },
+        {
+          "who": "Кицур Бааль ґа-Турим",
+          "ref": "Кицур Бааль ґа-Турим к Дварим 6:4",
+          "he": "עי״ן ודל״ת גדולים הרי עד",
+          "text": "Крупные ע и ד составляют слово «свидетель»: «вы — свидетели Мои» (Йешаяґу 43:10). Крупная ד ещё и затем, чтобы её не спутали с ר."
+        },
+        {
+          "who": "Тания",
+          "ref": "Шаар ґа-йихуд ве-ґа-эмуна, гл. 3 и 7",
+          "he": "״ועד״ הוא ״אחד״ בחלופי אתוון",
+          "text": "Творения перед словом Всевышнего, которое их создаёт, — как луч перед самим солнцем: там его как будто нет (гл. 3). «Шма Исраэль» — «высшее единство», а «Барух шем…» — «нижнее»; слово ваэд в «Барух шем» — то же, что эхад, если заменить буквы (гл. 7)."
+        }
+      ],
+      "rebbe": "<p>Говоря с детьми, Ребе подчёркивал в этом стихе не столько «эхад», сколько «<b>Элокейну</b>»: Всевышний — <i>мой</i> Б-г, Он обращает на меня всё внимание, как будто я у Него один; Он слышит мою браху и как бы отвечает «амен». Ребе передал детям совет, который Цемах Цедек дал маленькому рабби Довиду-Цви Хейну (рассказ Ребе Раяца): остановиться на словах «Барух Ата» и вспомнить, перед Кем стоишь (по статье р. Нафтоли Ц. Певзнера, «The Chabad House Compass», Тамуз 5786).</p><p>В беседе Рош ходеш Ияр 5736 Ребе просил позаботиться, чтобы дети говорили «Шма» днём и ночью — хотя бы первый стих. «Эхад»: Всевышний один в семи небесах и на земле и во всех четырёх сторонах; Он — Хозяин мира, весь мир — от Него, «Всевышний ведёт всё». Такое размышление над «Шма» должно привести ребёнка к любви ко Всевышнему. В беседах к детям Ребе добавлял: знать «Шма» наизусть и говорить его с живостью — один из ясных знаков еврейского ребёнка. Сразу за «Шма» в Торе идёт «И люби Г-спода, Б-га твоего»: как Всевышний любит каждого еврея, и особенно детей, так и дети любят Его — так, что это видно во всём, в мыслях, словах и делах, даже в еде, питье и сне. Тот, кто перед сном произносит Имя Всевышнего в «Шма», спит сладко и здорово и встаёт утром сильнее, чтобы лучше служить Всевышнему (беседы Ребе к детям, «Дер Ребе ред цу киндер»).</p><p>Отсюда и ощущение, которое курс даёт детям: Всевышний везде и всегда рядом, поэтому не нужно бояться.</p>",
+      "practice": "Говорите «Шма» утром и вечером, прикрыв глаза, растягивая «эхад». Читайте с детьми «Шма» перед сном. Перед брахой — короткая пауза на «Барух Ата».",
+      "questions": [
+        "Почему сказано «Б-г наш», если Он Б-г всего мира?",
+        "Чем единство Всевышнего отличается от единства тела или народа (Рамбам)?",
+        "Как ребёнку почувствовать, что Всевышний слышит именно его?"
+      ]
+    }
+  },
+  "en": {
+    "name": "Shema Yisrael",
+    "title": "Hear, Israel: G-d is One",
+    "ref": "Devarim (Deuteronomy) 6:4",
+    "value": "Love of G-d",
+    "translit": "Shema Yisrael, Hashem Elokeinu, Hashem Echad",
+    "translation": "Hear, Israel: the L-rd is our G-d, the L-rd is One.",
+    "words": [
+      {
+        "he": "שְׁמַע",
+        "tr": "Shema",
+        "t": "hear (and understand)",
+        "root": "ש-מ-ע",
+        "note": "In the Torah scroll the last letter of this word, ע, is written large."
+      },
+      {
+        "he": "יִשְׂרָאֵל",
+        "tr": "Yisrael",
+        "t": "Israel",
+        "note": "Spoken to every Jew — including you."
+      },
+      {
+        "he": "ה׳",
+        "tr": "Hashem",
+        "t": "the L-rd",
+        "note": "G-d’s four-letter Name. It is not said in vain: when learning we say “Hashem.”"
+      },
+      {
+        "he": "אֱלֹקֵינוּ",
+        "tr": "Elokeinu",
+        "t": "our G-d",
+        "note": "“Our” — mine and yours: G-d hears each person as if he were the only one."
+      },
+      {
+        "he": "ה׳",
+        "tr": "Hashem",
+        "t": "the L-rd",
+        "note": "The Name is repeated: He Who is now “our G-d” will in the future be acknowledged by all (Rashi)."
+      },
+      {
+        "he": "אֶחָד",
+        "tr": "Echad",
+        "t": "One",
+        "root": "א-ח-ד",
+        "note": "The last letter, ד, is written large. The letters are numbers: א = 1, ח = 8, ד = 4."
+      }
+    ],
+    "kids": {
+      "idea": "G-d is One, and He is everywhere: in heaven, on earth and in all four directions. Everything around us — people, animals, trees, even your toys — exists only because He wants it to. And He is not only “G-d of the whole world” — He is your G-d: He listens to you, to your brachah and your prayer, as if you were the only one. So you are never alone.",
+      "images": [
+        "Right hand, left hand, knees, head — all different, but one person. Cards — one deck, many parts — one bicycle, many ingredients — one cake. So too the whole world, with all its parts, comes from One Creator.",
+        "Air fills the whole room, to the last corner, and the whole street. But high up in space there is no more air — yet G-d is there too, everywhere, in all the galaxies.",
+        "Even an ordinary thing can serve G-d: a computer — when you practice letters on it or make a card for someone who is sick; ice cream — when you say a brachah on it and share with your brother. And non-kosher food we “use for G-d” by not eating it.",
+        "Before sleep we say the Shema — and sleep peacefully: G-d watches over us, and in the morning you get up fresh and strong to do good again."
+      ],
+      "stories": [
+        {
+          "title": "Where can G-d not be found?",
+          "text": "<p>The future Rebbe Maharash, the youngest son of the Tzemach Tzedek, could carve wonderful figures out of wood even as a child. He had a little pocketknife that he loved. One day a wealthy chassid showed the five-year-old boy his own knife — a much better one. “Do you want it? I’ll give it to you if you answer: where can G-d be found?”</p><p>“I will answer,” said the boy, “but first you tell me: where can He <b>not</b> be found?” The chassid was silent for a moment and handed him the knife: “You won!”</p>"
+        },
+        {
+          "title": "A leaf in the wind",
+          "text": "<p>It is told that the Baal Shem Tov was walking with his students when a gust of wind tore a leaf from a tree. The leaf twirled and fell to the ground — right onto a little worm that was too hot in the sun, and shaded it. “You see,” said the Baal Shem Tov, “even where a single leaf will fall is decided by G-d.”</p>"
+        },
+        {
+          "title": "Before Whom you stand",
+          "text": "<p>The Previous Rebbe, the Rebbe Rayatz, told that when Rabbi Dovid Tzvi Chein was a little boy, the Tzemach Tzedek taught him: “When you say a brachah, pause at the words <i>Baruch Atah</i> — ‘Blessed are You’ — and remember before Whom you stand.” The Rebbe gave this advice to a whole generation of children: G-d is <b>my</b> G-d, He is close and listens to my brachah.</p>"
+        }
+      ],
+      "activities": [
+        {
+          "title": "Four corners",
+          "text": "<p>Everyone stands by any wall of the room. The one who is “it” calls out two walls — the players there switch places. Instead of counting with numbers, “it” counts with the words: “Shema — Yisrael — Hashem — Elokeinu — Hashem — Echad”; only after “Echad” may he tag the runners. Whoever is tagged becomes “it.” Four walls — like the four directions: G-d is everywhere.</p>"
+        },
+        {
+          "title": "Warm-up: one body",
+          "text": "<p>Lift your right hand and wiggle your fingers. Shake out your left hand. Touch your shoulders, knees, head. All the parts are different — but you are one person! Now find things in the room that have many parts but are one whole (a bookshelf, a puzzle, a bicycle).</p>"
+        },
+        {
+          "title": "Experiment: one light, many colors",
+          "text": "<p>Put a glass of water on a sunny windowsill, or shine a flashlight on an old CD. A rainbow appears on the wall: red, orange, yellow, green… But all the colors come from one white light. So too everything different in the world comes from One.</p>"
+        },
+        {
+          "title": "Craft: an אֶחָד compass",
+          "text": "<p>Draw a big compass circle. In the center — the letter <span class=\"he\">א</span> (1): G-d is One. Around it — <span class=\"he\">ח</span> (8): seven heavens and the earth. At the edges — <span class=\"he\">ד</span> (4): north, south, east and west. Write on top: “Shema Yisrael.”</p>"
+        },
+        {
+          "title": "Chant",
+          "text": "<p>Shema Yisrael — hear, my friend:</p><p>G-d is One, without an end!</p><p>In heaven, on earth, in every place —</p><p>He’s always near in every case.</p>"
+        }
+      ],
+      "questions": [
+        "Where can G-d be found? And where can’t He?",
+        "What do the numbers of the letters of אֶחָד — 1, 8 and 4 — mean?",
+        "Why does it say “our G-d”? What does it mean that G-d is your G-d?",
+        "How can an ordinary thing — a toy or ice cream — serve G-d?",
+        "Why do we say the Shema covering our eyes with our hand?"
+      ],
+      "mission": "Tonight before sleep, say “Shema Yisrael” covering your eyes with your right hand, and think: G-d is here, right next to me. And before a brachah, pause at “Baruch Atah” and remember Who is listening.",
+      "chant": "Shema Yisrael — hear, my friend:\nG-d is One, without an end!\nIn heaven, on earth, in every place —\nHe’s always near in every case."
+    },
+    "adults": {
+      "context": "<p>The opening of the first paragraph of the Shema (Devarim 6:4–9), said morning and evening and at bedtime. It is the second of the twelve pesukim: according to the Talmud (Sukkah 42a) and the Rambam, a child who begins to speak is taught “Torah tzivah” and “Shema Yisrael” — the first verse of the Shema.</p><p>The first verse is said covering the eyes with the hand: so did Rabbi Yehudah HaNasi (Berachot 13b), and so is the custom — so that nothing distracts (Shulchan Aruch, Orach Chaim 61:5). In the Torah scroll the letter <span class=\"he\">ע</span> in <span class=\"he\">שְׁמַע</span> and the <span class=\"he\">ד</span> in <span class=\"he\">אֶחָד</span> are written large; together — <span class=\"he\">עֵד</span>, “witness” (Kitzur Baal HaTurim).</p>",
+      "meaning": "<p><b>Echad — One.</b> The Rambam: G-d is One, but not like one species that includes many, and not like one body made of parts — no other unity is like His; knowing this is a mitzvah. The Talmud teaches to draw out the word <i>Echad</i> until one has “crowned” G-d above, below and in the four directions (Berachot 13b). Hence the numbers of the letters: <span class=\"he\">א</span> — He is One, <span class=\"he\">ח</span> = 8 — seven heavens and the earth, <span class=\"he\">ד</span> = 4 — the four directions (Beit Yosef, Orach Chaim 61).</p><p><b>Elokeinu — our G-d.</b> Rashi: He Who is now “our G-d” will in the future be acknowledged as One by all nations (Tzephaniah 3:9; Zechariah 14:9).</p><p>The Alter Rebbe (Shaar HaYichud VehaEmunah) explains: all of creation exists by the power of G-d’s word, and before Him it is like a ray of sunlight within the sun itself; the Shema is the “higher unity.”</p>",
+      "sources": [
+        {
+          "who": "Rashi",
+          "ref": "Rashi on Devarim 6:4",
+          "he": "ה׳ שֶׁהוּא אֱלֹקֵינוּ עַתָּה, וְלֹא אֱלֹקֵי הָאֻמּוֹת, הוּא עָתִיד לִהְיוֹת ה׳ אֶחָד",
+          "text": "Hashem, Who is now our G-d and not the G-d of the other nations, will in the future be “Hashem One” for all: “Then I will give the peoples a clear language, so that all call upon the Name of Hashem” (Tzephaniah 3:9); “on that day Hashem will be One and His Name One” (Zechariah 14:9)."
+        },
+        {
+          "who": "Rambam",
+          "ref": "Mishneh Torah, Foundations of the Torah 1:7",
+          "he": "וִידִיעַת דָּבָר זֶה מִצְוַת עֲשֵׂה",
+          "text": "G-d is One — not like a species that includes many, and not like a body divided into parts; His unity is like no other. Knowing this is a positive mitzvah, as it says: “Hashem is our G-d, Hashem is One.”"
+        },
+        {
+          "who": "Talmud",
+          "ref": "Berachot 13b",
+          "he": "כֵּיוָן דְּאַמְלֵיכְתֵּיהּ לְמַעְלָה וּלְמַטָּה וּלְאַרְבַּע רוּחוֹת הַשָּׁמַיִם",
+          "text": "One who draws out the word “Echad” is granted long days; it is enough to “crown” G-d in one’s mind above, below and in the four directions of the heavens. Rabbi Yehudah HaNasi, when saying the Shema, passed his hand over his face."
+        },
+        {
+          "who": "Shulchan Aruch and Beit Yosef",
+          "ref": "Shulchan Aruch, Orach Chaim 61:5–6; Beit Yosef 61",
+          "text": "The custom is to cover the face with the hand for the first verse so as not to be distracted. One draws out the ח — thinking that G-d reigns in heaven and on earth — and the ד — that He alone rules the four directions of the world. The Beit Yosef quotes: א — He is One, ח — seven heavens and the earth, ד — the four directions."
+        },
+        {
+          "who": "Kitzur Baal HaTurim",
+          "ref": "Kitzur Baal HaTurim on Devarim 6:4",
+          "he": "עי״ן ודל״ת גדולים הרי עד",
+          "text": "The large ע and ד form the word “witness”: “You are My witnesses” (Isaiah 43:10). The large ד is also so that it is not confused with a ר."
+        },
+        {
+          "who": "Tanya",
+          "ref": "Shaar HaYichud VehaEmunah, ch. 3 and 7",
+          "he": "״ועד״ הוא ״אחד״ בחלופי אתוון",
+          "text": "Creations before G-d’s word that brings them into being are like a ray before the sun itself: there it is as if it did not exist (ch. 3). “Shema Yisrael” is the “higher unity” and “Baruch shem…” the “lower”; the word va’ed in “Baruch shem” is the same as echad by exchanging letters (ch. 7)."
+        }
+      ],
+      "rebbe": "<p>Speaking to children, the Rebbe stressed in this verse not so much “Echad” as “<b>Elokeinu</b>”: G-d is <i>my</i> G-d, He gives me His full attention as if I were the only one; He hears my brachah and, as it were, answers “Amen.” The Rebbe passed on to children the advice the Tzemach Tzedek gave young Rabbi Dovid Tzvi Chein (as told by the Rebbe Rayatz): pause at “Baruch Atah” and remember before Whom you stand (from an article by R. Naftoli Hertz Pewzner, The Chabad House Compass, Tammuz 5786).</p><p>In the talk of Rosh Chodesh Iyar 5736 the Rebbe asked that we make sure children say the Shema by day and by night — at least the first verse. “Echad”: G-d is One in the seven heavens and on earth and in all four directions; He is the Master of the world, the whole world comes from Him, “G-d runs everything.” Such reflection on the Shema should bring a child to love G-d. In his talks to children the Rebbe added: knowing the Shema by heart and saying it with liveliness is one of the clear signs of a Jewish child. Right after the Shema the Torah says “And you shall love the L-rd your G-d”: just as G-d loves every Jew, and especially the children, so the children love Him — in a way seen in everything, in thoughts, words and deeds, even in eating, drinking and sleeping. One who says G-d’s Name in the Shema before sleep sleeps sweetly and healthily and gets up in the morning stronger, to serve G-d better (the Rebbe’s talks to children, “Der Rebbe Redt Tzu Kinder”).</p><p>Hence the feeling the course gives children: G-d is everywhere and always near, so there is no need to be afraid.</p>",
+      "practice": "Say the Shema morning and evening, covering your eyes and drawing out “Echad.” Say the bedtime Shema with your children. Before a brachah — a short pause at “Baruch Atah.”",
+      "questions": [
+        "Why does it say “our G-d” if He is the G-d of the whole world?",
+        "How is G-d’s unity different from the unity of a body or a nation (Rambam)?",
+        "How can a child feel that G-d hears him personally?"
+      ]
+    }
+  },
+  "de": {
+    "name": "Schma Jisrael",
+    "title": "Höre, Israel: G-tt ist einer",
+    "ref": "Dewarim 6,4",
+    "value": "Liebe zu G-tt",
+    "translit": "Schma Jisrael, Haschem Elokejnu, Haschem echad",
+    "translation": "Höre, Israel: Der Ewige ist unser G-tt, der Ewige ist einer.",
+    "words": [
+      {
+        "he": "שְׁמַע",
+        "tr": "Schma",
+        "t": "höre (und verstehe)",
+        "root": "ש-מ-ע",
+        "note": "In der Torarolle ist der letzte Buchstabe dieses Wortes, ע, groß geschrieben."
+      },
+      {
+        "he": "יִשְׂרָאֵל",
+        "tr": "Jisrael",
+        "t": "Israel",
+        "note": "Gesagt zu jedem Juden — auch zu dir."
+      },
+      {
+        "he": "ה׳",
+        "tr": "Haschem",
+        "t": "der Ewige",
+        "note": "Der Name G-ttes aus vier Buchstaben. Man spricht ihn nicht unnötig aus: Beim Lernen sagt man „Haschem“."
+      },
+      {
+        "he": "אֱלֹקֵינוּ",
+        "tr": "Elokejnu",
+        "t": "unser G-tt",
+        "note": "„Unser“ — meiner und deiner: G-tt hört jeden, als wäre er der Einzige."
+      },
+      {
+        "he": "ה׳",
+        "tr": "Haschem",
+        "t": "der Ewige",
+        "note": "Der Name wird wiederholt: Er, der jetzt „unser G-tt“ ist, wird in Zukunft von allen anerkannt (Raschi)."
+      },
+      {
+        "he": "אֶחָד",
+        "tr": "echad",
+        "t": "einer, einzig",
+        "root": "א-ח-ד",
+        "note": "Der letzte Buchstabe, ד, ist groß geschrieben. Die Buchstaben sind Zahlen: א = 1, ח = 8, ד = 4."
+      }
+    ],
+    "kids": {
+      "idea": "G-tt ist einer, und Er ist überall: im Himmel, auf der Erde und in allen vier Himmelsrichtungen. Alles um uns — Menschen, Tiere, Bäume, sogar deine Spielsachen — gibt es nur, weil Er es will. Und Er ist nicht nur „der G-tt der ganzen Welt“, sondern dein G-tt: Er hört dir zu, deiner Bracha und deinem Gebet, als wärst du der Einzige. Darum bist du nie allein.",
+      "images": [
+        "Rechte Hand, linke Hand, Knie, Kopf — alles verschieden, aber ein Mensch. Karten — ein Spiel, viele Teile — ein Fahrrad, viele Zutaten — ein Kuchen. So kommt auch die ganze Welt mit allen ihren Teilen von dem Einen Schöpfer.",
+        "Luft füllt das ganze Zimmer bis in die letzte Ecke und die ganze Straße. Aber hoch oben im Weltall gibt es keine Luft mehr — G-tt ist auch dort, überall, in allen Galaxien.",
+        "Auch ein gewöhnliches Ding kann G-tt dienen: ein Computer — wenn man darauf Buchstaben übt oder eine Karte für einen Kranken malt; ein Eis — wenn man eine Bracha darüber sagt und mit dem Bruder teilt. Und nicht koscheres Essen „benutzen wir für G-tt“, indem wir es nicht essen.",
+        "Vor dem Schlafen sagt man das Schma — und schläft ruhig: G-tt passt auf, und am Morgen stehst du frisch und stark auf, um wieder Gutes zu tun."
+      ],
+      "stories": [
+        {
+          "title": "Wo kann man G-tt nicht finden?",
+          "text": "<p>Der spätere Rebbe Maharasch, der jüngste Sohn des Zemach Zedek, konnte schon als Kind wunderbare Figuren aus Holz schnitzen. Er hatte ein kleines Taschenmesser, das er sehr liebte. Eines Tages zeigte ein reicher Chassid dem fünfjährigen Jungen sein eigenes Messer — ein viel besseres. „Möchtest du es? Ich schenke es dir, wenn du antwortest: Wo kann man G-tt finden?“</p><p>„Ich antworte“, sagte der Junge, „aber sag du mir zuerst: Wo kann man Ihn <b>nicht</b> finden?“ Der Chassid schwieg einen Moment und gab ihm das Messer: „Du hast gewonnen!“</p>"
+        },
+        {
+          "title": "Ein Blatt im Wind",
+          "text": "<p>Man erzählt, dass der Baal Schem Tow mit seinen Schülern spazieren ging, als ein Windstoß ein Blatt von einem Baum riss. Das Blatt wirbelte herum und fiel zu Boden — genau auf einen kleinen Wurm, dem in der Sonne zu heiß war, und gab ihm Schatten. „Seht ihr“, sagte der Baal Schem Tow, „sogar wohin ein einziges Blatt fällt, bestimmt G-tt.“</p>"
+        },
+        {
+          "title": "Vor wem du stehst",
+          "text": "<p>Der vorige Rebbe, der Rebbe Rajaz, erzählte: Als Rabbi Dovid Zwi Chein ein kleiner Junge war, lehrte ihn der Zemach Zedek: „Wenn du eine Bracha sagst, halte bei den Worten <i>Baruch Ata</i> — ‚Gelobt bist Du‘ — kurz an und denk daran, vor wem du stehst.“ Der Rebbe gab diesen Rat einer ganzen Generation von Kindern weiter: G-tt ist <b>mein</b> G-tt, Er ist nah und hört meine Bracha.</p>"
+        }
+      ],
+      "activities": [
+        {
+          "title": "Vier Ecken",
+          "text": "<p>Alle stellen sich an irgendeine Wand des Zimmers. Wer dran ist, nennt zwei Wände — die Spieler dort tauschen die Plätze. Statt mit Zahlen zählt er mit den Worten: „Schma — Jisrael — Haschem — Elokejnu — Haschem — echad“; erst nach „echad“ darf er die Laufenden fangen. Wer gefangen wird, ist dran. Vier Wände — wie die vier Himmelsrichtungen: G-tt ist überall.</p>"
+        },
+        {
+          "title": "Aufwärmen: ein Körper",
+          "text": "<p>Heb die rechte Hand und wackle mit den Fingern. Schüttle die linke Hand aus. Berühre Schultern, Knie, Kopf. Alle Teile sind verschieden — aber du bist ein Mensch! Sucht jetzt im Zimmer Dinge, die viele Teile haben, aber ein Ganzes sind (ein Bücherregal, ein Puzzle, ein Fahrrad).</p>"
+        },
+        {
+          "title": "Experiment: ein Licht, viele Farben",
+          "text": "<p>Stell ein Glas Wasser auf ein sonniges Fensterbrett oder leuchte mit einer Taschenlampe auf eine alte CD. An der Wand erscheint ein Regenbogen: rot, orange, gelb, grün … Aber alle Farben kommen aus einem weißen Licht. So kommt auch alles Verschiedene in der Welt von dem Einen.</p>"
+        },
+        {
+          "title": "Basteln: ein אֶחָד-Kompass",
+          "text": "<p>Mal einen großen Kompass-Kreis. In die Mitte — den Buchstaben <span class=\"he\">א</span> (1): G-tt ist einer. Rundherum — <span class=\"he\">ח</span> (8): sieben Himmel und die Erde. An den Rand — <span class=\"he\">ד</span> (4): Norden, Süden, Osten und Westen. Schreib oben darüber: „Schma Jisrael“.</p>"
+        },
+        {
+          "title": "Spruch zum Mitsprechen",
+          "text": "<p>Schma Jisrael — hör gut zu:</p><p>G-tt ist einer, nah bei dir und mir und du!</p><p>Im Himmel, auf Erden, an jedem Ort —</p><p>Er ist bei mir, Er geht nicht fort.</p>"
+        }
+      ],
+      "questions": [
+        "Wo kann man G-tt finden? Und wo nicht?",
+        "Was bedeuten die Zahlen der Buchstaben von אֶחָד — 1, 8 und 4?",
+        "Warum heißt es „unser G-tt“? Was bedeutet es, dass G-tt dein G-tt ist?",
+        "Wie kann ein gewöhnliches Ding — ein Spielzeug oder ein Eis — G-tt dienen?",
+        "Warum sagen wir das Schma und bedecken dabei die Augen mit der Hand?"
+      ],
+      "mission": "Sag heute vor dem Schlafen „Schma Jisrael“, bedecke dabei die Augen mit der rechten Hand und denk: G-tt ist hier, ganz nah bei mir. Und halte vor einer Bracha bei „Baruch Ata“ kurz an und denk daran, wer dir zuhört.",
+      "chant": "Schma Jisrael — hör gut zu:\nG-tt ist einer, nah bei dir und mir und du!\nIm Himmel, auf Erden, an jedem Ort —\nEr ist bei mir, Er geht nicht fort."
+    },
+    "adults": {
+      "context": "<p>Der Anfang des ersten Abschnitts des Schma (Dewarim 6,4–9), das man morgens, abends und vor dem Schlafen sagt. Es ist der zweite der zwölf Pessukim: Nach dem Talmud (Sukka 42a) und dem Rambam lehrt man ein Kind, das zu sprechen beginnt, „Tora ziwa“ und „Schma Jisrael“ — den ersten Vers des Schma.</p><p>Den ersten Vers sagt man und bedeckt dabei die Augen mit der Hand: So tat es Rabbi Jehuda HaNassi (Berachot 13b), und so ist es Brauch — damit nichts ablenkt (Schulchan Aruch, Orach Chajim 61,5). In der Torarolle sind das <span class=\"he\">ע</span> in <span class=\"he\">שְׁמַע</span> und das <span class=\"he\">ד</span> in <span class=\"he\">אֶחָד</span> groß geschrieben; zusammen — <span class=\"he\">עֵד</span>, „Zeuge“ (Kizur Baal HaTurim).</p>",
+      "meaning": "<p><b>Echad — einer.</b> Der Rambam: G-tt ist einer, aber nicht wie eine Art, die viele umfasst, und nicht wie ein Körper aus Teilen — keine andere Einheit gleicht Seiner; das zu wissen ist eine Mizwa. Der Talmud lehrt, das Wort <i>echad</i> zu dehnen, bis man G-tt oben, unten und in den vier Himmelsrichtungen „zum König gemacht“ hat (Berachot 13b). Daher die Zahlen der Buchstaben: <span class=\"he\">א</span> — Er ist einer, <span class=\"he\">ח</span> = 8 — sieben Himmel und die Erde, <span class=\"he\">ד</span> = 4 — die vier Himmelsrichtungen (Beit Josef, Orach Chajim 61).</p><p><b>Elokejnu — unser G-tt.</b> Raschi: Er, der jetzt „unser G-tt“ ist, wird in Zukunft von allen Völkern als Einer anerkannt (Zefanja 3,9; Secharja 14,9).</p><p>Der Alte Rebbe (Schaar HaJichud WehaEmuna) erklärt: Die ganze Schöpfung besteht durch die Kraft von G-ttes Wort, und vor Ihm ist sie wie ein Sonnenstrahl in der Sonne selbst; das Schma ist die „höhere Einheit“.</p>",
+      "sources": [
+        {
+          "who": "Raschi",
+          "ref": "Raschi zu Dewarim 6,4",
+          "he": "ה׳ שֶׁהוּא אֱלֹקֵינוּ עַתָּה, וְלֹא אֱלֹקֵי הָאֻמּוֹת, הוּא עָתִיד לִהְיוֹת ה׳ אֶחָד",
+          "text": "Haschem, der jetzt unser G-tt ist und nicht der G-tt der anderen Völker, wird in Zukunft für alle „Haschem einer“ sein: „Dann gebe Ich den Völkern eine klare Sprache, damit alle den Namen Haschems anrufen“ (Zefanja 3,9); „an jenem Tag wird Haschem einer sein und Sein Name einer“ (Secharja 14,9)."
+        },
+        {
+          "who": "Rambam",
+          "ref": "Mischne Tora, Grundlagen der Tora 1,7",
+          "he": "וִידִיעַת דָּבָר זֶה מִצְוַת עֲשֵׂה",
+          "text": "G-tt ist einer — nicht wie eine Art, die viele umfasst, und nicht wie ein Körper, der sich in Teile teilt; Seine Einheit gleicht keiner anderen. Das zu wissen ist ein Gebot, wie es heißt: „Haschem ist unser G-tt, Haschem ist einer.“"
+        },
+        {
+          "who": "Talmud",
+          "ref": "Berachot 13b",
+          "he": "כֵּיוָן דְּאַמְלֵיכְתֵּיהּ לְמַעְלָה וּלְמַטָּה וּלְאַרְבַּע רוּחוֹת הַשָּׁמַיִם",
+          "text": "Wer das Wort „echad“ dehnt, dem werden die Tage verlängert; es genügt, G-tt in Gedanken oben, unten und in den vier Himmelsrichtungen „zum König zu machen“. Rabbi Jehuda HaNassi fuhr beim Schma mit der Hand über das Gesicht."
+        },
+        {
+          "who": "Schulchan Aruch und Beit Josef",
+          "ref": "Schulchan Aruch, Orach Chajim 61,5–6; Beit Josef 61",
+          "text": "Es ist Brauch, beim ersten Vers das Gesicht mit der Hand zu bedecken, um nicht abgelenkt zu werden. Man dehnt das ח — und denkt, dass G-tt im Himmel und auf der Erde regiert — und das ד — dass Er allein die vier Richtungen der Welt beherrscht. Der Beit Josef zitiert: א — Er ist einer, ח — sieben Himmel und die Erde, ד — die vier Himmelsrichtungen."
+        },
+        {
+          "who": "Kizur Baal HaTurim",
+          "ref": "Kizur Baal HaTurim zu Dewarim 6,4",
+          "he": "עי״ן ודל״ת גדולים הרי עד",
+          "text": "Das große ע und das große ד bilden das Wort „Zeuge“: „Ihr seid Meine Zeugen“ (Jeschajahu 43,10). Das große ד ist auch dazu da, dass man es nicht mit einem ר verwechselt."
+        },
+        {
+          "who": "Tanja",
+          "ref": "Schaar HaJichud WehaEmuna, Kap. 3 und 7",
+          "he": "״ועד״ הוא ״אחד״ בחלופי אתוון",
+          "text": "Die Geschöpfe vor G-ttes Wort, das sie erschafft, sind wie ein Strahl vor der Sonne selbst: Dort ist er, als gäbe es ihn nicht (Kap. 3). „Schma Jisrael“ ist die „höhere Einheit“ und „Baruch schem …“ die „untere“; das Wort wa’ed in „Baruch schem“ ist durch Austausch der Buchstaben dasselbe wie echad (Kap. 7)."
+        }
+      ],
+      "rebbe": "<p>Wenn der Rebbe zu Kindern sprach, betonte er in diesem Vers nicht so sehr „echad“ als vielmehr „<b>Elokejnu</b>“: G-tt ist <i>mein</i> G-tt, Er schenkt mir Seine ganze Aufmerksamkeit, als wäre ich der Einzige; Er hört meine Bracha und antwortet gleichsam „Amen“. Der Rebbe gab den Kindern den Rat weiter, den der Zemach Zedek dem jungen Rabbi Dovid Zwi Chein gab (erzählt vom Rebbe Rajaz): bei „Baruch Ata“ anzuhalten und daran zu denken, vor wem man steht (nach einem Artikel von R. Naftoli Hertz Pewzner, The Chabad House Compass, Tammus 5786).</p><p>In der Rede von Rosch Chodesch Ijar 5736 bat der Rebbe, darauf zu achten, dass Kinder das Schma bei Tag und bei Nacht sagen — wenigstens den ersten Vers. „Echad“: G-tt ist einer in den sieben Himmeln und auf der Erde und in allen vier Himmelsrichtungen; Er ist der Hausherr der Welt, die ganze Welt kommt von Ihm, „G-tt lenkt alles“. Solches Nachdenken über das Schma soll ein Kind zur Liebe zu G-tt bringen. In seinen Reden an Kinder fügte der Rebbe hinzu: Das Schma auswendig zu kennen und es lebendig zu sagen, ist eines der klaren Zeichen eines jüdischen Kindes. Gleich nach dem Schma heißt es in der Tora: „Und du sollst den Ewigen, deinen G-tt, lieben“: So wie G-tt jeden Juden liebt, und besonders die Kinder, so lieben die Kinder Ihn — so, dass man es in allem sieht, in Gedanken, Worten und Taten, sogar beim Essen, Trinken und Schlafen. Wer vor dem Schlafen im Schma G-ttes Namen sagt, schläft süß und gesund und steht am Morgen stärker auf, um G-tt besser zu dienen (die Reden des Rebben an Kinder, „Der Rebbe Redt Zu Kinder“).</p><p>Daher das Gefühl, das der Kurs den Kindern gibt: G-tt ist überall und immer nah, darum muss man keine Angst haben.</p>",
+      "practice": "Sag das Schma morgens und abends, bedecke dabei die Augen und dehne „echad“. Sag mit deinen Kindern das Schma vor dem Schlafen. Vor einer Bracha — eine kurze Pause bei „Baruch Ata“.",
+      "questions": [
+        "Warum heißt es „unser G-tt“, wenn Er doch der G-tt der ganzen Welt ist?",
+        "Wie unterscheidet sich G-ttes Einheit von der Einheit eines Körpers oder eines Volkes (Rambam)?",
+        "Wie kann ein Kind spüren, dass G-tt gerade es selbst hört?"
+      ]
+    }
+  }
+}

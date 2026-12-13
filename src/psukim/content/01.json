@@ -1,0 +1,461 @@
+{
+  "ru": {
+    "name": "Тора цива",
+    "title": "Тора — наследство каждого",
+    "ref": "Дварим 33:4",
+    "value": "Любовь к Торе",
+    "translit": "Тора цива лану Моше, мораша кеґилат Яаков",
+    "translation": "Тору заповедал нам Моше — наследие общины Яакова.",
+    "words": [
+      {
+        "he": "תּוֹרָה",
+        "tr": "Тора",
+        "t": "Тора — учение Всевышнего",
+        "root": "י-ר-ה",
+        "note": "Тот же корень, что в слове ґораа — «указание»: Тора показывает, как жить."
+      },
+      {
+        "he": "צִוָּה",
+        "tr": "цива",
+        "t": "заповедал",
+        "root": "צ-ו-ה",
+        "note": "Тот же корень, что в слове мицва — «заповедь»."
+      },
+      {
+        "he": "לָנוּ",
+        "tr": "лану",
+        "t": "нам",
+        "note": "Нам — всем: и тем, кто стоял у горы Синай, и их детям во всех поколениях."
+      },
+      {
+        "he": "מֹשֶׁה",
+        "tr": "Моше",
+        "t": "Моше, наш учитель",
+        "note": "Моше получил Тору у горы Синай и передал её всему народу."
+      },
+      {
+        "he": "מוֹרָשָׁה",
+        "tr": "мораша",
+        "t": "наследие",
+        "root": "י-ר-ש",
+        "note": "Наследство, которое передают дальше — детям и внукам."
+      },
+      {
+        "he": "קְהִלַּת",
+        "tr": "кеґилат",
+        "t": "общины",
+        "root": "ק-ה-ל",
+        "note": "Не «коэнов» и не «мудрецов», а всей общины: в Торе все равны (Сифрей)."
+      },
+      {
+        "he": "יַעֲקֹב",
+        "tr": "Яаков",
+        "t": "Яакова",
+        "note": "Все мы — сыновья и дочери Яакова; Тора — у всего народа вместе."
+      }
+    ],
+    "kids": {
+      "idea": "Тора — не только книга для взрослых. Это твоё наследство с первой минуты жизни. Её не нужно покупать и не нужно заслуживать, как подарок, — она уже твоя, и никто не может её у тебя отнять. А раз она твоя, о ней стоит заботиться: учить её, исполнять заповеди и делиться ею с другими.",
+      "images": [
+        "Три способа получить вещь: купить — сколько денег, столько и купишь; получить в подарок — зависит от того, кто дарит и сколько тебе лет; унаследовать — наследство твоё целиком, даже если ты совсем маленький. Тора — наследство.",
+        "Ярлычок внутри рубашки: «стирать в холодной воде». Хозяин заботится о своей вещи по правилам. О Торе тоже заботятся по её правилам — её учат и исполняют.",
+        "Коллекция наклеек или красивых камней радует, когда её достают, рассматривают и показывают друзьям, а не держат запертой на верхней полке. Так и Тора хочет, чтобы её открывали каждый день.",
+        "Твои игрушки тебе дороги, потому что они твои. Тора — тоже твоя, и она дороже всех игрушек и даже старинной семейной реликвии: реликвию хранят, а Тора живая — она каждый день с тобой, с «Модэ ани» утром."
+      ],
+      "stories": [
+        {
+          "title": "Капля и камень",
+          "text": "<p>Акива был пастухом у богача Калба Савуа и до сорока лет не знал ни одной буквы. Однажды он увидел камень у колодца, в котором вода, капля за каплей, выточила ямку. «Если мягкая вода смогла продолбить твёрдый камень, — подумал Акива, — то слова Торы тем более войдут в моё сердце!»</p><p>Его жена Рахель, дочь Калба Савуа, поверила в него. Отец рассердился и выгнал её из дома, но Рахель жила в бедности и ждала, пока муж учился: двенадцать лет, а потом, по её желанию, ещё двенадцать. Акива стал великим рабби Акивой, и за ним шли двадцать четыре тысячи учеников.</p><p>Когда он вернулся, бедно одетая женщина пробилась к нему через толпу, а ученики хотели её остановить. «Оставьте её! — сказал рабби Акива. — Всё, что есть у меня и у вас, — её заслуга». Тогда и Калба Савуа понял, кто его зять, и отдал им половину своего богатства (Ктубот 62б–63а).</p><p>Капля за каплей — каждый день немного Торы — меняет человека.</p>"
+        },
+        {
+          "title": "Самые надёжные поручители",
+          "text": "<p>Когда народ стоял у горы Синай, Всевышний сказал: «Я дам вам Тору, но приведите поручителей, что вы будете её хранить». «Наши праотцы поручатся за нас!» — ответили евреи. «Нет», — сказал Всевышний. «Наши пророки!» — «Нет». Тогда они сказали: «Наши дети будут поручителями». И Всевышний ответил: «Вот это хорошие поручители! Ради них Я дам вам Тору» (Шир ґа-ширим раба 1:4).</p><p>Тора дана благодаря детям — и поэтому она с самого начала и их тоже.</p>"
+        }
+      ],
+      "activities": [
+        {
+          "title": "Сундук сокровищ Торы",
+          "text": "<p>Нарисуйте на большом листе (или на доске) сундук. Каждый по очереди говорит, почему Тора дорога ему самому: «В Торе есть Шабат, а в Шабат мы все вместе», «Тора учит не обижать». После каждого ответа рисуем в сундуке драгоценный камень. Посмотрите, каким полным стал сундук!</p>"
+        },
+        {
+          "title": "Ярлычок заботы",
+          "text": "<p>Посмотрите на ярлычок с правилами ухода внутри одежды. Теперь сделайте такой же «ярлычок» для Торы: вырежьте прямоугольник из бумаги и напишите на нём, как ухаживать за этим наследством, например: «учить каждый день», «исполнять с радостью», «делиться с другом». Повесьте ярлычок у своей кровати.</p>"
+        },
+        {
+          "title": "Опыт: капля точит камень",
+          "text": "<p>Положите на блюдце кусок сахара-рафинада (или кусочек мыла). Капайте на него водой из пипетки или ложечки — по одной капле, медленно. Что стало через минуту? Через пять? Одна капля почти ничего не меняет, а много капель подряд делают ямку. Так и Тора: понемногу, но каждый день.</p>"
+        },
+        {
+          "title": "Опыт: Тора — план мира",
+          "text": "<p>Мудрецы сравнивают: когда строят дворец, строитель смотрит в план. Так и Всевышний «смотрел в Тору и сотворил мир» (Берешит раба 1:1). Нарисуйте простой план домика (квадраты, где какой кубик), а потом постройте домик из кубиков точно по плану. Без плана — получится ли такой же дом?</p>"
+        },
+        {
+          "title": "Кричалка",
+          "text": "<p>Тора — мой клад, моё наследство,</p><p>со мной она с самого детства.</p><p>Учу, храню и берегу —</p><p>и другу передать могу!</p>"
+        }
+      ],
+      "questions": [
+        "Чем наследство отличается от покупки и от подарка?",
+        "Почему ребёнка, который начинает говорить, учат именно этому пасуку, а не первому стиху Торы?",
+        "Как мы «ухаживаем» за своим наследством — Торой?",
+        "Чему капля воды научила пастуха Акиву?",
+        "Чья Тора, которую ты целуешь, когда открывают Арон ґа-кодеш?"
+      ],
+      "mission": "Учись сегодня с особой живостью: выучи что-нибудь из Торы или сделай мицву с радостью и скажи себе: «Это моя Тора!» А пасук «Тора цива» расскажи наизусть кому-нибудь дома.",
+      "chant": "Тора — мой клад, моё наследство,\nсо мной она с самого детства.\nУчу, храню и берегу —\nи другу передать могу!"
+    },
+    "adults": {
+      "context": "<p>Стих из главы <i>Ве-зот ґа-браха</i> — благословения, которым Моше благословил народ перед своей кончиной. Талмуд (Сукка 42а) говорит: ребёнка, который начинает говорить, отец учит Торе и «Шма»; а что значит «Торе»? — «Тора цива лану Моше». Так и у Рамбама: первые слова, которым учат ребёнка, — «Тора цива» и «Шма Исраэль».</p><p><b>Двенадцать псуким.</b> 5736 (1976) год Ребе объявил «Годом воспитания» (Шнат ґа-хинух) и сказал, что дети должны стать воспитателями — и самих себя, и других детей. Тогда же он назвал короткие тексты, которые должен знать каждый еврейский ребёнок. Главные беседы — три: в Рош ходеш Ияр 5736 года — первые шесть текстов (два из Письменной Торы, два из слов мудрецов — Устной Торы, два из учения Алтер Ребе); в Лаг ба-омер того же года, обращаясь прямо к детям, — ещё шесть, в том же порядке; 13 Тамуза — о силе этих текстов (после освобождения заложников в Энтеббе). За годы Ребе говорил с детьми больше ста раз и каждый раз раскрывал в двенадцати псуким что-то новое (по статье р. Нафтоли Ц. Певзнера, «The Chabad House Compass», Тамуз 5786).</p><p><b>Беседа Рош ходеш Ияр 5736.</b> Ребе начал с того, что слова Торы еврейских детей — «дыхание без греха» (Шабат 119б), и поэтому они дают силу, о которой сказано: «Из уст младенцев и грудных детей Ты утвердил силу… чтобы остановить врага» (Теґилим 8:3); это было в дни, когда в Энтеббе держали заложников. Отсюда — «кампания воспитания»: с той минуты, как ребёнок начинает говорить, у него на устах должны быть слова Торы. Детям свойственно играть со сверстниками, гордиться тем, что они знают больше других, и делать всё с жаром — и это надо обратить к святости: дети воспитывают детей (мальчики — мальчиков, девочки — девочек), и цепочка идёт дальше. Воспитание начинается с самого себя; поэтому дети должны выучить псуким и слова мудрецов, думать о них и делиться ими так, чтобы и посреди игры вспоминался пасук. Даже понятия Тании можно объяснить малышам — и «детское» объяснение верно и вмещает всю глубину (беседа Рош ходеш Ияр 5736; пересказы бесед — в сборнике «Дер Ребе ред цу киндер»).</p><p>Ребе просил учить их с детьми наизусть и повторять при всякой возможности. Первыми идут те два стиха, которыми, по Талмуду, начинается учёба ребёнка.</p>",
+      "meaning": "<p><b>Мораша — наследие.</b> Наследство не покупают и не заслуживают: оно принадлежит наследнику целиком, будь он мудрецом или младенцем. Сифрей подчёркивает: наследие — не только «сыновьям царей», но и самым простым людям.</p><p>Кицур Бааль ґа-Турим замечает: сказано <span class=\"he\">מוֹרָשָׁה</span>, а не <span class=\"he\">יְרֻשָּׁה</span>, — как говорят мудрецы: «Тора — не наследство тебе» (Авот 2:12). Права на Тору у каждого есть с рождения, а владеть ею по-настоящему — значит трудиться и учить.</p><p>Ещё одно прочтение (Сифрей): «не читай <i>мораша</i> — наследие, а <i>меораса</i> — обручённая»: Тора связана с Израилем, как невеста с женихом.</p>",
+      "sources": [
+        {
+          "who": "Раши",
+          "ref": "Раши к Дварим 33:4",
+          "he": "אֲחַזְנוּהָ וְלֹא נַעַזְבֶנָּה",
+          "text": "Тора, которую заповедал нам Моше, — наследие общины Яакова: мы взялись за неё и не оставим её."
+        },
+        {
+          "who": "Сифрей",
+          "ref": "Сифрей Дварим 345",
+          "he": "שומע אני ירשה לבני מלכים, ירשה לבני קטנים מנין",
+          "text": "Разве мы держим Тору только «от Моше»? Ею удостоились уже праотцы — поэтому она «наследие». Наследство — не только детям царей: откуда, что и самым малым? Сказано: «Вы стоите сегодня все» (Дварим 29:9). И ещё: не читай «мораша», а «меораса» — Тора обручена с Израилем."
+        },
+        {
+          "who": "Сифрей",
+          "ref": "Сифрей Дварим 48",
+          "he": "כהנים לוים וישראלים אין כתוב כאן, אלא קהלת יעקב",
+          "text": "Все равны в Торе: не написано «коэны, левиты и израэлиты», а «община Яакова»."
+        },
+        {
+          "who": "Талмуд и Рамбам",
+          "ref": "Сукка 42а; Мишне Тора, Законы изучения Торы 1:6",
+          "he": "מִשֶּׁיַּתְחִיל לְדַבֵּר מְלַמְּדוֹ תּוֹרָה צִוָּה לָנוּ משֶׁה וּשְׁמַע יִשְׂרָאֵל",
+          "text": "Когда ребёнок начинает говорить, отец учит его «Тора цива лану Моше» и «Шма Исраэль», а потом — понемногу, стих за стихом, пока ребёнку не исполнится шесть или семь лет."
+        },
+        {
+          "who": "Талмуд",
+          "ref": "Макот 23б–24а",
+          "text": "Моше передал 613 заповедей. Рав Ґамнуна приводит наш стих: числовое значение слова «Тора» — 611, а две первые из Десяти заповедей («Я — Г-сподь…» и «Да не будет у тебя…») народ услышал прямо от Всевышнего. Вместе — 613."
+        },
+        {
+          "who": "Кицур Бааль ґа-Турим",
+          "ref": "Кицур Бааль ґа-Турим к Дварим 33:4",
+          "text": "Сказано «мораша», а не «йеруша», — как учат мудрецы: «Тора — не наследство тебе». И «община Яакова»: Тора держится, когда Яаков собирается вместе, — как сказано о Яакове: «живущий в шатрах» (учения)."
+        }
+      ],
+      "rebbe": "<p>Ребе хотел, чтобы ребёнок с самого начала чувствовал: Тора — его собственная, а не только учителей и родителей. Двенадцать коротких текстов легко выучить наизусть — и у ребёнка появляется своя Тора, которую он знает, а знанием дети охотно делятся с друзьями (так объясняют материалы курса). На детских собраниях Ребе строил свою речь на «псуким, которые вы сказали раньше», — на словах самих детей — и спрашивал: чья Тора, которую ты целуешь? Ребёнок делится тем, что чувствует своим (по статье р. Н. Ц. Певзнера). Начинается всё со слова <i>мораша</i>: наследство одинаково у мудреца и у малыша.</p><p>В беседах с детьми Ребе объяснял: каждый еврей с самого малого возраста наследует всю Тору целиком — значит, это <i>моя</i> Тора, и её уроки — для меня. Семейная реликвия хранится навсегда — а Тора вечна, живая и истинная, дороже любой реликвии. Она входит в день ребёнка с первой минуты: «Модэ ани» утром, «шеґаколь» над стаканом воды — благодарность за всё творение. А если злое начало шепчет: «Ты ещё мал для Торы», — ответь: «Нет! Она моя с рождения». Это даёт живость в учёбе и желание поделиться наследием с каждым евреем (беседы Ребе к детям, «Дер Ребе ред цу киндер»).</p><p>Алтер Ребе в Тании (гл. 47) пишет о Торе теми же словами: «наследство и подарок она нам» — <span class=\"he\">יְרֻשָּׁה וּמַתָּנָה הִיא לָנוּ</span>: Всевышний вложил в Тору Свою волю и мудрость, и это как будто Он дал нам Себя.</p>",
+      "practice": "Найдите каждый день своё время для учёбы — пусть короткое, но постоянное. Выучите с детьми «Тора цива» наизусть; малышам его поют, как колыбельную. Давайте ребёнку роль, а не только объяснения: пусть он сам скажет пасук за столом, в машине, перед сном — и сам ответит на вопрос.",
+      "questions": [
+        "Почему детей учат сначала этому стиху, а не началу Торы?",
+        "Что меняется, если относиться к Торе как к наследству, а не как к заработанному?",
+        "«Тора — не наследство тебе» (Авот 2:12) и «наследие общины Яакова» — как это совмещается?"
+      ]
+    }
+  },
+  "en": {
+    "name": "Torah Tzivah",
+    "title": "The Torah — everyone’s inheritance",
+    "ref": "Devarim (Deuteronomy) 33:4",
+    "value": "Love of Torah",
+    "translit": "Torah tzivah lanu Moshe, morashah kehillat Yaakov",
+    "translation": "Moshe commanded us the Torah — the heritage of the congregation of Yaakov.",
+    "words": [
+      {
+        "he": "תּוֹרָה",
+        "tr": "Torah",
+        "t": "the Torah — G-d’s teaching",
+        "root": "י-ר-ה",
+        "note": "The same root as hora’ah, “instruction”: the Torah shows us how to live."
+      },
+      {
+        "he": "צִוָּה",
+        "tr": "tzivah",
+        "t": "commanded",
+        "root": "צ-ו-ה",
+        "note": "The same root as mitzvah, “commandment.”"
+      },
+      {
+        "he": "לָנוּ",
+        "tr": "lanu",
+        "t": "us",
+        "note": "All of us — those who stood at Mount Sinai and their children in every generation."
+      },
+      {
+        "he": "מֹשֶׁה",
+        "tr": "Moshe",
+        "t": "Moshe, our teacher",
+        "note": "Moshe received the Torah at Sinai and passed it on to the whole people."
+      },
+      {
+        "he": "מוֹרָשָׁה",
+        "tr": "morashah",
+        "t": "heritage",
+        "root": "י-ר-ש",
+        "note": "An inheritance that is passed on — to children and grandchildren."
+      },
+      {
+        "he": "קְהִלַּת",
+        "tr": "kehillat",
+        "t": "of the congregation",
+        "root": "ק-ה-ל",
+        "note": "Not “of the kohanim” or “of the sages,” but of the whole congregation: all are equal in Torah (Sifrei)."
+      },
+      {
+        "he": "יַעֲקֹב",
+        "tr": "Yaakov",
+        "t": "of Yaakov",
+        "note": "We are all the children of Yaakov; the Torah belongs to the whole people together."
+      }
+    ],
+    "kids": {
+      "idea": "The Torah is not only a book for grown-ups. It is your inheritance from the very first minute of your life. You don’t have to buy it, and you don’t have to earn it like a present — it is already yours, and no one can take it away from you. And because it is yours, it is worth taking care of: learning it, keeping its mitzvot and sharing it with others.",
+      "images": [
+        "Three ways to get something: buy it — you get as much as your money allows; get it as a gift — it depends on who gives and how old you are; inherit it — an inheritance is all yours, even if you are tiny. The Torah is an inheritance.",
+        "The label inside a shirt says: “wash in cold water.” The owner takes care of his things by the rules. The Torah is cared for by its rules too — we learn it and keep it.",
+        "A sticker or stone collection is fun when you take it out, look at it and show it to friends — not when it is locked away on a high shelf. The Torah also wants to be opened every day.",
+        "Your toys are precious to you because they are yours. The Torah is yours too, and it is more precious than all your toys and even an old family heirloom: an heirloom is just kept, but the Torah is alive — it is with you every day, from “Modeh Ani” in the morning."
+      ],
+      "stories": [
+        {
+          "title": "The drop and the stone",
+          "text": "<p>Akiva was a shepherd for the rich man Kalba Savua, and until he was forty he did not know a single letter. One day he saw a stone by a well with a hollow in it, worn away by water, drop after drop. “If soft water can carve hard stone,” thought Akiva, “the words of Torah can surely enter my heart!”</p><p>His wife Rachel, Kalba Savua’s daughter, believed in him. Her father was angry and sent her away from home, but Rachel lived in poverty and waited while her husband studied: twelve years, and then, as she wished, twelve more. Akiva became the great Rabbi Akiva, and twenty-four thousand students followed him.</p><p>When he came back, a poorly dressed woman pushed through the crowd to him, and his students tried to stop her. “Let her be!” said Rabbi Akiva. “All that I have and all that you have is thanks to her.” Then Kalba Savua, too, understood who his son-in-law was, and gave them half of his wealth (Ketubot 62b–63a).</p><p>Drop by drop — a little Torah every day — changes a person.</p>"
+        },
+        {
+          "title": "The best guarantors",
+          "text": "<p>When the people stood at Mount Sinai, G-d said: “I will give you the Torah, but bring Me guarantors that you will keep it.” “Our forefathers will be our guarantors!” the Jews answered. “No,” said G-d. “Our prophets!” “No.” Then they said: “Our children will be our guarantors.” And G-d answered: “These are good guarantors! Because of them I will give you the Torah” (Shir HaShirim Rabbah 1:4).</p><p>The Torah was given thanks to the children — so from the very beginning it is theirs too.</p>"
+        }
+      ],
+      "activities": [
+        {
+          "title": "The Torah treasure chest",
+          "text": "<p>Draw a treasure chest on a big sheet of paper (or on the board). Each person in turn says why the Torah is precious to him or her: “The Torah has Shabbat, and on Shabbat we are all together,” “The Torah teaches us not to hurt others.” After each answer, draw a jewel in the chest. See how full it has become!</p>"
+        },
+        {
+          "title": "A care label",
+          "text": "<p>Look at the care label inside a piece of clothing. Now make a “care label” for the Torah: cut out a paper rectangle and write on it how to take care of this inheritance, for example: “learn every day,” “keep it with joy,” “share it with a friend.” Hang the label next to your bed.</p>"
+        },
+        {
+          "title": "Experiment: a drop wears away a stone",
+          "text": "<p>Put a sugar cube (or a piece of soap) on a saucer. Drip water on it from a dropper or a teaspoon — one drop at a time, slowly. What happened after a minute? After five? One drop hardly changes anything, but many drops in a row make a hollow. That is how Torah works: a little, but every day.</p>"
+        },
+        {
+          "title": "Experiment: the Torah is the plan of the world",
+          "text": "<p>The Sages compare: when a palace is built, the builder looks at a plan. So too G-d “looked into the Torah and created the world” (Bereishit Rabbah 1:1). Draw a simple plan of a little house (squares showing where each block goes), then build the house out of blocks exactly according to the plan. Without a plan — would you get the same house?</p>"
+        },
+        {
+          "title": "Chant",
+          "text": "<p>The Torah’s my treasure, my heritage true,</p><p>it’s been with me since I was new.</p><p>I learn it, I keep it, I hold it with care —</p><p>and with a friend I love to share!</p>"
+        }
+      ],
+      "questions": [
+        "How is an inheritance different from something bought or a gift?",
+        "Why is a child who starts to talk taught this verse, and not the first verse of the Torah?",
+        "How do we “take care” of our inheritance — the Torah?",
+        "What did a drop of water teach Akiva the shepherd?",
+        "Whose is the Torah you kiss when the Aron Kodesh is opened?"
+      ],
+      "mission": "Learn today with extra liveliness: learn something from the Torah or do a mitzvah with joy and tell yourself: “This is my Torah!” And say “Torah tzivah” by heart to someone at home.",
+      "chant": "The Torah’s my treasure, my heritage true,\nit’s been with me since I was new.\nI learn it, I keep it, I hold it with care —\nand with a friend I love to share!"
+    },
+    "adults": {
+      "context": "<p>The verse is from the portion <i>Vezot Haberachah</i> — the blessing Moshe gave the people before his passing. The Talmud (Sukkah 42a) says that when a child begins to speak, his father teaches him Torah and the Shema; and what is “Torah”? — “Torah tzivah lanu Moshe.” The Rambam rules the same way: the first words a child is taught are “Torah tzivah” and “Shema Yisrael.”</p><p><b>The twelve pesukim.</b> The Rebbe declared 5736 (1976) the “Year of Education” (Shnat HaChinuch) and said that children should become educators — of themselves and of other children. That year he named the short texts every Jewish child should know. There are three main talks: on Rosh Chodesh Iyar 5736 — the first six texts (two from the Written Torah, two from the words of the Sages — the Oral Torah, two from the teachings of the Alter Rebbe); on Lag BaOmer of that year, speaking directly to children — six more, in the same order; on 13 Tammuz — about the power of these texts (after the rescue of the hostages at Entebbe). Over the years the Rebbe spoke to children more than a hundred times, each time revealing something new in the twelve pesukim (from an article by R. Naftoli Hertz Pewzner, The Chabad House Compass, Tammuz 5786).</p><p><b>The talk of Rosh Chodesh Iyar 5736.</b> The Rebbe began by saying that the words of Torah of Jewish children are “breath without sin” (Shabbat 119b), and so they bring the strength of which it says: “From the mouths of babes and sucklings You have established strength… to put an end to the enemy” (Psalms 8:3); this was in the days when hostages were being held at Entebbe. Hence the “education campaign”: from the moment a child begins to speak, words of Torah should be on his lips. Children like to play with friends their age, to show that they know more than others, and to do everything with passion — and this should be turned to holiness: children educate children (boys — boys, girls — girls), and the chain goes on. Education begins with oneself; so children should learn the pesukim and sayings of the Sages by heart, think about them and share them, so that even in the middle of a game a pasuk comes to mind. Even concepts of Tanya can be explained to little children — and the “kids’ version” is true and contains all the depth (talk of Rosh Chodesh Iyar 5736; the talks are retold in the collection “Der Rebbe Redt Tzu Kinder”).</p><p>The Rebbe asked that children learn them by heart and repeat them at every opportunity. First come the two verses with which, according to the Talmud, a child’s learning begins.</p>",
+      "meaning": "<p><b>Morashah — heritage.</b> An inheritance is neither bought nor earned: it belongs to the heir completely, whether he is a sage or a baby. The Sifrei stresses that the heritage belongs not only to “the children of kings” but to the simplest people as well.</p><p>The Kitzur Baal HaTurim notes that the verse says <span class=\"he\">מוֹרָשָׁה</span> and not <span class=\"he\">יְרֻשָּׁה</span> — as the Sages say: “Torah is not yours by inheritance” (Avot 2:12). Everyone has a right to the Torah from birth, but truly owning it means working at it and learning.</p><p>Another reading (Sifrei): “Do not read <i>morashah</i>, heritage, but <i>me’orasah</i>, betrothed”: the Torah is bound to Israel like a bride to her groom.</p>",
+      "sources": [
+        {
+          "who": "Rashi",
+          "ref": "Rashi on Devarim 33:4",
+          "he": "אֲחַזְנוּהָ וְלֹא נַעַזְבֶנָּה",
+          "text": "The Torah that Moshe commanded us is the heritage of the congregation of Yaakov: we have taken hold of it and will not let it go."
+        },
+        {
+          "who": "Sifrei",
+          "ref": "Sifrei Devarim 345",
+          "he": "שומע אני ירשה לבני מלכים, ירשה לבני קטנים מנין",
+          "text": "Do we hold the Torah only “from Moshe”? Our forefathers already merited it — that is why it is a “heritage.” Not only the children of kings inherit it: how do we know that the smallest do too? It says: “You are all standing today” (Devarim 29:9). And also: do not read “morashah” but “me’orasah” — the Torah is betrothed to Israel."
+        },
+        {
+          "who": "Sifrei",
+          "ref": "Sifrei Devarim 48",
+          "he": "כהנים לוים וישראלים אין כתוב כאן, אלא קהלת יעקב",
+          "text": "All are equal in Torah: it does not say “kohanim, Levites and Israelites,” but “the congregation of Yaakov.”"
+        },
+        {
+          "who": "Talmud and Rambam",
+          "ref": "Sukkah 42a; Mishneh Torah, Laws of Torah Study 1:6",
+          "he": "מִשֶּׁיַּתְחִיל לְדַבֵּר מְלַמְּדוֹ תּוֹרָה צִוָּה לָנוּ משֶׁה וּשְׁמַע יִשְׂרָאֵל",
+          "text": "When a child begins to speak, his father teaches him “Torah tzivah lanu Moshe” and “Shema Yisrael,” and then a little at a time, verse by verse, until the child is six or seven."
+        },
+        {
+          "who": "Talmud",
+          "ref": "Makkot 23b–24a",
+          "text": "Moshe was given 613 mitzvot. Rav Hamnuna brings our verse: the numerical value of the word “Torah” is 611, and the first two of the Ten Commandments (“I am Hashem…” and “You shall have no other…”) the people heard directly from G-d. Together — 613."
+        },
+        {
+          "who": "Kitzur Baal HaTurim",
+          "ref": "Kitzur Baal HaTurim on Devarim 33:4",
+          "text": "It says “morashah,” not “yerushah” — as the Sages teach: “Torah is not yours by inheritance.” And “the congregation of Yaakov”: the Torah endures when Yaakov gathers together — as it says of Yaakov: “who dwelt in tents” (of learning)."
+        }
+      ],
+      "rebbe": "<p>The Rebbe wanted a child to feel from the very start that the Torah is his own, not only his teachers’ and parents’. Twelve short texts are easy to learn by heart — and the child has Torah of his own that he really knows; and children gladly share what they know with their friends (as the course materials explain). At children’s rallies the Rebbe built his talk on “the pesukim you said earlier” — the children’s own words — and asked: whose is the Torah you kiss? A child shares what he feels is his (from the article by R. N. H. Pewzner). It all begins with the word <i>morashah</i>: the inheritance is the same for a sage and a toddler.</p><p>In his talks to children the Rebbe explained: every Jew, from the youngest age, inherits the whole Torah — so it is <i>my</i> Torah, and its lessons are for me. A family heirloom is kept forever — and the Torah is eternal, alive and true, more precious than any heirloom. It enters a child’s day from the first minute: “Modeh Ani” in the morning, “shehakol” over a glass of water — thanks for all of creation. And if the yetzer hara whispers, “You’re too young for Torah,” answer: “No! It is mine from birth.” This brings liveliness to learning and the wish to share the heritage with every Jew (the Rebbe’s talks to children, “Der Rebbe Redt Tzu Kinder”).</p><p>The Alter Rebbe in Tanya (ch. 47) speaks of the Torah in the same terms: “it is an inheritance and a gift to us” — <span class=\"he\">יְרֻשָּׁה וּמַתָּנָה הִיא לָנוּ</span>: G-d placed His will and wisdom in the Torah, and it is as if He gave us Himself.</p>",
+      "practice": "Set a fixed time for learning every day — even a short one, but your own. Learn “Torah tzivah” by heart with your children; for little ones it is sung like a lullaby. Give the child a role, not only explanations: let him say the verse himself at the table, in the car, at bedtime — and answer the question himself.",
+      "questions": [
+        "Why are children taught this verse first, and not the beginning of the Torah?",
+        "What changes when you relate to the Torah as an inheritance rather than as something earned?",
+        "“Torah is not yours by inheritance” (Avot 2:12) and “the heritage of the congregation of Yaakov” — how do these fit together?"
+      ]
+    }
+  },
+  "de": {
+    "name": "Tora ziwa",
+    "title": "Die Tora — das Erbe von jedem",
+    "ref": "Dewarim 33,4",
+    "value": "Liebe zur Tora",
+    "translit": "Tora ziwa lanu Mosche, morascha kehillat Jaakow",
+    "translation": "Die Tora hat uns Mosche geboten — ein Erbe der Gemeinde Jaakows.",
+    "words": [
+      {
+        "he": "תּוֹרָה",
+        "tr": "Tora",
+        "t": "die Tora — die Lehre G-ttes",
+        "root": "י-ר-ה",
+        "note": "Dieselbe Wurzel wie Hora’a, „Anweisung“: Die Tora zeigt, wie man lebt."
+      },
+      {
+        "he": "צִוָּה",
+        "tr": "ziwa",
+        "t": "hat geboten",
+        "root": "צ-ו-ה",
+        "note": "Dieselbe Wurzel wie Mizwa, „Gebot“."
+      },
+      {
+        "he": "לָנוּ",
+        "tr": "lanu",
+        "t": "uns",
+        "note": "Uns allen — denen, die am Berg Sinai standen, und ihren Kindern in allen Generationen."
+      },
+      {
+        "he": "מֹשֶׁה",
+        "tr": "Mosche",
+        "t": "Mosche, unser Lehrer",
+        "note": "Mosche bekam die Tora am Sinai und gab sie dem ganzen Volk weiter."
+      },
+      {
+        "he": "מוֹרָשָׁה",
+        "tr": "morascha",
+        "t": "Erbe",
+        "root": "י-ר-ש",
+        "note": "Ein Erbe, das man weitergibt — an Kinder und Enkel."
+      },
+      {
+        "he": "קְהִלַּת",
+        "tr": "kehillat",
+        "t": "der Gemeinde",
+        "root": "ק-ה-ל",
+        "note": "Nicht „der Kohanim“ oder „der Weisen“, sondern der ganzen Gemeinde: In der Tora sind alle gleich (Sifrej)."
+      },
+      {
+        "he": "יַעֲקֹב",
+        "tr": "Jaakow",
+        "t": "Jaakows",
+        "note": "Wir alle sind Kinder Jaakows; die Tora gehört dem ganzen Volk zusammen."
+      }
+    ],
+    "kids": {
+      "idea": "Die Tora ist nicht nur ein Buch für Erwachsene. Sie ist dein Erbe von der ersten Minute deines Lebens an. Du musst sie nicht kaufen und nicht verdienen wie ein Geschenk — sie gehört dir schon, und niemand kann sie dir wegnehmen. Und weil sie dir gehört, lohnt es sich, gut auf sie aufzupassen: sie lernen, die Mizwot tun und sie mit anderen teilen.",
+      "images": [
+        "Drei Wege, etwas zu bekommen: kaufen — so viel, wie dein Geld reicht; geschenkt bekommen — das hängt davon ab, wer schenkt und wie alt du bist; erben — ein Erbe gehört dir ganz, auch wenn du noch klein bist. Die Tora ist ein Erbe.",
+        "Das Etikett innen im Hemd sagt: „kalt waschen“. Der Besitzer pflegt seine Sachen nach den Regeln. Auch die Tora pflegt man nach ihren Regeln — man lernt sie und hält sie.",
+        "Eine Sammlung von Stickern oder schönen Steinen macht Freude, wenn man sie herausholt, anschaut und Freunden zeigt — nicht, wenn sie oben im Schrank eingeschlossen ist. Auch die Tora möchte jeden Tag geöffnet werden.",
+        "Deine Spielsachen sind dir wertvoll, weil sie dir gehören. Auch die Tora gehört dir, und sie ist wertvoller als alle Spielsachen und sogar als ein altes Familienerbstück: Ein Erbstück bewahrt man nur auf, aber die Tora ist lebendig — sie ist jeden Tag bei dir, vom „Mode Ani“ am Morgen an."
+      ],
+      "stories": [
+        {
+          "title": "Der Tropfen und der Stein",
+          "text": "<p>Akiwa war Hirte bei dem reichen Kalba Sawua und kannte bis zu seinem vierzigsten Jahr keinen einzigen Buchstaben. Eines Tages sah er an einem Brunnen einen Stein mit einer Mulde — das Wasser hatte sie Tropfen für Tropfen ausgehöhlt. „Wenn weiches Wasser harten Stein aushöhlen kann“, dachte Akiwa, „dann können die Worte der Tora erst recht in mein Herz kommen!“</p><p>Seine Frau Rachel, die Tochter von Kalba Sawua, glaubte an ihn. Ihr Vater war zornig und schickte sie aus dem Haus, aber Rachel lebte in Armut und wartete, während ihr Mann lernte: zwölf Jahre und dann, weil sie es wollte, noch zwölf. Akiwa wurde der große Rabbi Akiwa, und vierundzwanzigtausend Schüler folgten ihm.</p><p>Als er zurückkam, drängte sich eine ärmlich gekleidete Frau durch die Menge zu ihm, und die Schüler wollten sie aufhalten. „Lasst sie!“, sagte Rabbi Akiwa. „Alles, was ich habe und was ihr habt, verdanken wir ihr.“ Da verstand auch Kalba Sawua, wer sein Schwiegersohn war, und gab ihnen die Hälfte seines Reichtums (Ketubot 62b–63a).</p><p>Tropfen für Tropfen — jeden Tag ein bisschen Tora — verändert einen Menschen.</p>"
+        },
+        {
+          "title": "Die besten Bürgen",
+          "text": "<p>Als das Volk am Berg Sinai stand, sagte G-tt: „Ich gebe euch die Tora, aber bringt Mir Bürgen, dass ihr sie bewahrt.“ „Unsere Väter bürgen für uns!“, antworteten die Juden. „Nein“, sagte G-tt. „Unsere Propheten!“ „Nein.“ Da sagten sie: „Unsere Kinder sind unsere Bürgen.“ Und G-tt antwortete: „Das sind gute Bürgen! Ihretwegen gebe Ich euch die Tora“ (Schir HaSchirim Rabba 1,4).</p><p>Die Tora wurde dank der Kinder gegeben — darum gehört sie von Anfang an auch ihnen.</p>"
+        }
+      ],
+      "activities": [
+        {
+          "title": "Die Schatztruhe der Tora",
+          "text": "<p>Malt auf ein großes Blatt (oder an die Tafel) eine Schatztruhe. Reihum sagt jeder, warum die Tora ihm selbst wertvoll ist: „In der Tora gibt es Schabbat, und am Schabbat sind wir alle zusammen“, „Die Tora lehrt, niemanden zu kränken“. Nach jeder Antwort malen wir einen Edelstein in die Truhe. Seht, wie voll sie geworden ist!</p>"
+        },
+        {
+          "title": "Ein Pflege-Etikett",
+          "text": "<p>Schau dir das Pflege-Etikett innen in einem Kleidungsstück an. Mach jetzt so ein „Etikett“ für die Tora: Schneide ein Rechteck aus Papier aus und schreib darauf, wie man dieses Erbe pflegt, zum Beispiel: „jeden Tag lernen“, „mit Freude tun“, „mit einem Freund teilen“. Häng das Etikett neben dein Bett.</p>"
+        },
+        {
+          "title": "Experiment: Steter Tropfen höhlt den Stein",
+          "text": "<p>Leg ein Stück Würfelzucker (oder ein Stück Seife) auf eine Untertasse. Lass Wasser aus einer Pipette oder einem Teelöffel darauf tropfen — einen Tropfen nach dem anderen, langsam. Was ist nach einer Minute? Nach fünf? Ein Tropfen ändert fast nichts, aber viele Tropfen hintereinander machen eine Mulde. So ist es mit der Tora: wenig, aber jeden Tag.</p>"
+        },
+        {
+          "title": "Experiment: Die Tora ist der Plan der Welt",
+          "text": "<p>Die Weisen vergleichen: Wenn man einen Palast baut, schaut der Baumeister in einen Plan. So „schaute G-tt in die Tora und erschuf die Welt“ (Bereschit Rabba 1,1). Zeichne einen einfachen Plan für ein Häuschen (Kästchen: wo welcher Baustein hinkommt) und bau das Häuschen dann genau nach dem Plan. Würde ohne Plan dasselbe Haus herauskommen?</p>"
+        },
+        {
+          "title": "Spruch zum Mitsprechen",
+          "text": "<p>Die Tora ist mein Schatz und Erbe,</p><p>sie ist bei mir, seit ich lebe.</p><p>Ich lern sie, ich halt sie, ich geb auf sie acht —</p><p>und teil sie mit Freunden bei Tag und bei Nacht!</p>"
+        }
+      ],
+      "questions": [
+        "Wie unterscheidet sich ein Erbe von etwas Gekauftem und von einem Geschenk?",
+        "Warum lernt ein Kind, das zu sprechen beginnt, gerade diesen Vers und nicht den ersten Vers der Tora?",
+        "Wie „pflegen“ wir unser Erbe — die Tora?",
+        "Was hat ein Wassertropfen den Hirten Akiwa gelehrt?",
+        "Wem gehört die Tora, die du küsst, wenn der Aron HaKodesch geöffnet wird?"
+      ],
+      "mission": "Lerne heute mit besonderer Lebendigkeit: Lerne etwas aus der Tora oder tu eine Mizwa mit Freude und sag dir: „Das ist meine Tora!“ Und sag „Tora ziwa“ jemandem zu Hause auswendig auf.",
+      "chant": "Die Tora ist mein Schatz und Erbe,\nsie ist bei mir, seit ich lebe.\nIch lern sie, ich halt sie, ich geb auf sie acht —\nund teil sie mit Freunden bei Tag und bei Nacht!"
+    },
+    "adults": {
+      "context": "<p>Der Vers stammt aus dem Abschnitt <i>Wesot HaBracha</i> — dem Segen, mit dem Mosche das Volk vor seinem Tod segnete. Der Talmud (Sukka 42a) sagt: Wenn ein Kind zu sprechen beginnt, lehrt der Vater es Tora und das Schma; und was ist „Tora“? — „Tora ziwa lanu Mosche“. So auch der Rambam: Die ersten Worte, die man ein Kind lehrt, sind „Tora ziwa“ und „Schma Jisrael“.</p><p><b>Die zwölf Pessukim.</b> Der Rebbe rief das Jahr 5736 (1976) zum „Jahr der Erziehung“ (Schnat HaChinuch) aus und sagte, dass Kinder zu Erziehern werden sollen — für sich selbst und für andere Kinder. In diesem Jahr nannte er die kurzen Texte, die jedes jüdische Kind kennen soll. Es gibt drei Hauptreden: an Rosch Chodesch Ijar 5736 — die ersten sechs Texte (zwei aus der Schriftlichen Tora, zwei aus den Worten der Weisen — der Mündlichen Tora, zwei aus der Lehre des Alten Rebben); an Lag BaOmer desselben Jahres, direkt an die Kinder gerichtet — noch sechs, in derselben Ordnung; am 13. Tammus — über die Kraft dieser Texte (nach der Befreiung der Geiseln in Entebbe). Im Lauf der Jahre sprach der Rebbe mehr als hundertmal zu Kindern und zeigte jedes Mal etwas Neues in den zwölf Pessukim (nach einem Artikel von R. Naftoli Hertz Pewzner, The Chabad House Compass, Tammus 5786).</p><p><b>Die Rede von Rosch Chodesch Ijar 5736.</b> Der Rebbe begann damit, dass die Toraworte jüdischer Kinder „Atem ohne Sünde“ sind (Schabbat 119b) und deshalb die Kraft bringen, von der es heißt: „Aus dem Mund von Kindern und Säuglingen hast Du Stärke gegründet … um den Feind zum Schweigen zu bringen“ (Tehillim 8,3); das war in den Tagen, als in Entebbe Geiseln festgehalten wurden. Daher die „Erziehungskampagne“: Von dem Moment an, in dem ein Kind zu sprechen beginnt, sollen Toraworte auf seinen Lippen sein. Kinder spielen gern mit Gleichaltrigen, zeigen gern, dass sie mehr wissen, und tun alles mit Feuer — und das soll man zur Heiligkeit wenden: Kinder erziehen Kinder (Jungen — Jungen, Mädchen — Mädchen), und die Kette geht weiter. Erziehung beginnt bei einem selbst; darum sollen Kinder die Pessukim und Worte der Weisen auswendig lernen, über sie nachdenken und sie weitergeben, sodass ihnen sogar mitten im Spiel ein Passuk einfällt. Sogar Begriffe aus dem Tanja kann man kleinen Kindern erklären — und die „Kinderversion“ ist wahr und enthält die ganze Tiefe (Rede von Rosch Chodesch Ijar 5736; die Reden sind nacherzählt in der Sammlung „Der Rebbe Redt Zu Kinder“).</p><p>Der Rebbe bat, sie mit den Kindern auswendig zu lernen und bei jeder Gelegenheit zu wiederholen. Zuerst kommen die zwei Verse, mit denen nach dem Talmud das Lernen eines Kindes beginnt.</p>",
+      "meaning": "<p><b>Morascha — Erbe.</b> Ein Erbe kauft man nicht und verdient man nicht: Es gehört dem Erben ganz, ob er ein Weiser ist oder ein Baby. Der Sifrej betont: Das Erbe gehört nicht nur den „Königskindern“, sondern auch den einfachsten Menschen.</p><p>Der Kizur Baal HaTurim bemerkt: Es heißt <span class=\"he\">מוֹרָשָׁה</span> und nicht <span class=\"he\">יְרֻשָּׁה</span> — wie die Weisen sagen: „Die Tora ist dir nicht ererbt“ (Awot 2,12). Das Recht auf die Tora hat jeder von Geburt an, aber sie wirklich zu besitzen heißt, sich zu mühen und zu lernen.</p><p>Eine weitere Lesart (Sifrej): „Lies nicht <i>morascha</i>, Erbe, sondern <i>meorassa</i>, verlobt“: Die Tora ist mit Israel verbunden wie eine Braut mit ihrem Bräutigam.</p>",
+      "sources": [
+        {
+          "who": "Raschi",
+          "ref": "Raschi zu Dewarim 33,4",
+          "he": "אֲחַזְנוּהָ וְלֹא נַעַזְבֶנָּה",
+          "text": "Die Tora, die Mosche uns geboten hat, ist ein Erbe der Gemeinde Jaakows: Wir haben sie ergriffen und werden sie nicht loslassen."
+        },
+        {
+          "who": "Sifrej",
+          "ref": "Sifrej Dewarim 345",
+          "he": "שומע אני ירשה לבני מלכים, ירשה לבני קטנים מנין",
+          "text": "Halten wir die Tora nur „von Mosche“? Schon unsere Väter haben sie verdient — darum ist sie ein „Erbe“. Nicht nur Königskinder erben sie: Woher wissen wir, dass auch die Kleinsten erben? Es heißt: „Ihr steht heute alle“ (Dewarim 29,9). Und auch: Lies nicht „morascha“, sondern „meorassa“ — die Tora ist mit Israel verlobt."
+        },
+        {
+          "who": "Sifrej",
+          "ref": "Sifrej Dewarim 48",
+          "he": "כהנים לוים וישראלים אין כתוב כאן, אלא קהלת יעקב",
+          "text": "In der Tora sind alle gleich: Es steht nicht „Kohanim, Lewiten und Israeliten“, sondern „die Gemeinde Jaakows“."
+        },
+        {
+          "who": "Talmud und Rambam",
+          "ref": "Sukka 42a; Mischne Tora, Gesetze des Torastudiums 1,6",
+          "he": "מִשֶּׁיַּתְחִיל לְדַבֵּר מְלַמְּדוֹ תּוֹרָה צִוָּה לָנוּ משֶׁה וּשְׁמַע יִשְׂרָאֵל",
+          "text": "Wenn ein Kind zu sprechen beginnt, lehrt der Vater es „Tora ziwa lanu Mosche“ und „Schma Jisrael“, und danach nach und nach, Vers für Vers, bis das Kind sechs oder sieben Jahre alt ist."
+        },
+        {
+          "who": "Talmud",
+          "ref": "Makkot 23b–24a",
+          "text": "Mosche wurden 613 Mizwot gegeben. Raw Hamnuna bringt unseren Vers: Der Zahlenwert des Wortes „Tora“ ist 611, und die ersten zwei der Zehn Gebote („Ich bin der Ewige …“ und „Du sollst keine anderen …“) hörte das Volk direkt von G-tt. Zusammen — 613."
+        },
+        {
+          "who": "Kizur Baal HaTurim",
+          "ref": "Kizur Baal HaTurim zu Dewarim 33,4",
+          "text": "Es heißt „morascha“, nicht „jeruscha“ — wie die Weisen lehren: „Die Tora ist dir nicht ererbt.“ Und „die Gemeinde Jaakows“: Die Tora besteht, wenn Jaakow sich versammelt — wie es über Jaakow heißt: „der in Zelten (des Lernens) wohnte“."
+        }
+      ],
+      "rebbe": "<p>Der Rebbe wollte, dass ein Kind von Anfang an spürt: Die Tora gehört ihm selbst, nicht nur den Lehrern und Eltern. Zwölf kurze Texte lernt man leicht auswendig — und das Kind hat seine eigene Tora, die es wirklich kennt; und Kinder teilen gern, was sie wissen, mit ihren Freunden (so erklären es die Kursmaterialien). Bei Kinderversammlungen baute der Rebbe seine Rede auf „den Pessukim, die ihr vorhin gesagt habt“ auf — auf den Worten der Kinder selbst — und fragte: Wem gehört die Tora, die du küsst? Ein Kind teilt, was es als seins empfindet (nach dem Artikel von R. N. H. Pewzner). Alles beginnt mit dem Wort <i>morascha</i>: Das Erbe ist für den Weisen und für das Kleinkind gleich.</p><p>In seinen Reden an Kinder erklärte der Rebbe: Jeder Jude erbt schon im jüngsten Alter die ganze Tora — also ist es <i>meine</i> Tora, und ihre Lehren sind für mich. Ein Familienerbstück bewahrt man für immer — und die Tora ist ewig, lebendig und wahr, wertvoller als jedes Erbstück. Sie kommt vom ersten Moment an in den Tag des Kindes: „Mode Ani“ am Morgen, „Schehakol“ über einem Glas Wasser — Dank für die ganze Schöpfung. Und wenn der Jezer Hara flüstert: „Du bist noch zu klein für die Tora“, dann antworte: „Nein! Sie gehört mir seit meiner Geburt.“ Das bringt Lebendigkeit ins Lernen und den Wunsch, das Erbe mit jedem Juden zu teilen (die Reden des Rebben an Kinder, „Der Rebbe Redt Zu Kinder“).</p><p>Der Alte Rebbe schreibt im Tanja (Kap. 47) mit denselben Worten über die Tora: „Erbe und Geschenk ist sie uns“ — <span class=\"he\">יְרֻשָּׁה וּמַתָּנָה הִיא לָנוּ</span>: G-tt hat Seinen Willen und Seine Weisheit in die Tora gelegt, und es ist, als hätte Er uns Sich selbst gegeben.</p>",
+      "practice": "Nimm dir jeden Tag eine feste Zeit zum Lernen — auch eine kurze, aber deine eigene. Lerne „Tora ziwa“ mit deinen Kindern auswendig; kleinen Kindern singt man es wie ein Wiegenlied. Gib dem Kind eine Rolle, nicht nur Erklärungen: Lass es den Vers selbst sagen — am Tisch, im Auto, vor dem Schlafen — und die Frage selbst beantworten.",
+      "questions": [
+        "Warum lernen Kinder zuerst diesen Vers und nicht den Anfang der Tora?",
+        "Was ändert sich, wenn man die Tora als Erbe sieht und nicht als etwas Verdientes?",
+        "„Die Tora ist dir nicht ererbt“ (Awot 2,12) und „ein Erbe der Gemeinde Jaakows“ — wie passt das zusammen?"
+      ]
+    }
+  }
+}
