@@ -80,3 +80,18 @@ export function botRows(today: string): BotRow[] {
     return { nick: b.nick, points, streak, days };
   });
 }
+
+/**
+ * The account's own place (владелец, 13.12.2026: «в личном кабинете — первые 3 и место пользователя; сколько очков до первого места»):
+ * `others` — everyone else's values; equal values share a place. `toFirst` / `toNext` — how many more to pass the first /
+ * the next one above (0 — already first).
+ */
+export function placeOf(others: number[], mine: number) {
+  const above = others.filter((v) => v > mine);
+  const rank = above.length + 1;
+  const total = others.filter((v) => v > 0).length + 1;
+  const toFirst = above.length ? Math.max(...above) - mine + 1 : 0;
+  const toNext = above.length ? Math.min(...above) - mine + 1 : 0;
+  return { rank, total, v: mine, toFirst, toNext };
+}
+export type Place = ReturnType<typeof placeOf>;

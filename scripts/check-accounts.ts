@@ -145,7 +145,7 @@ const routes: [string, string, boolean][] = [
   ['/newsletter/unsubscribe', 'POST', true], ['/newsletter/unsubscribe', 'GET', false],
   ['/newsletter/deliver', 'POST', true], ['/newsletter/deliver', 'GET', false],
   ['/progress', 'GET', true], ['/progress', 'PUT', true], ['/progress', 'POST', false],
-  ['/leaders', 'GET', true], ['/stats', 'GET', true], ['/stats', 'POST', false], ['/class/join', 'POST', true], ['/class/abc_DEF-12', 'GET', true], ['/class/abc', 'POST', false],
+  ['/leaders', 'GET', true], ['/reviews', 'GET', true], ['/reviews', 'POST', true], ['/reviews', 'PUT', false], ['/reviews/delete', 'POST', true], ['/reviews/delete', 'GET', false], ['/reviews/moderate', 'POST', true], ['/reviews/moderate', 'GET', false], ['/stats', 'GET', true], ['/stats', 'POST', false], ['/class/join', 'POST', true], ['/class/abc_DEF-12', 'GET', true], ['/class/abc', 'POST', false],
 ];
 for (const [path, method, ok] of routes)
   if ((methodsFor(path)?.includes(method) ?? false) !== ok) err(`accounts: ${method} ${path} must be ${ok ? 'allowed' : 'refused'}`);
@@ -165,6 +165,28 @@ for (const e of evil) {
 }
 const fine = '<p class="expl" dir="rtl" lang="he"><b>Пояснение.</b> <span class="he">א</span><sup data-src="bht-1"></sup> <a href="#/privacy">x</a> <a href="https://www.neirot.com" target="_blank" rel="noopener">y</a></p>';
 if (sanitizeHtml(fine) !== fine) err(`sanitize: the site's own markup must stay: ${sanitizeHtml(fine)}`);
+
+// «Отзывы» (src/core/reviewRules.ts): plain text, no links, the stars summed right
+{
+  const { cleanReview, hasLink, summarizeStars, validStars } = await import('../src/core/reviewRules');
+  if (cleanReview('  a\u202Eb   c\r\n\n\n\nd  ') !== 'ab c\n\nd') err(`reviews: cleanReview → ${JSON.stringify(cleanReview('  a\u202Eb   c\r\n\n\n\nd  '))}`);
+  if (cleanReview(5 as unknown) !== '' || cleanReview('x'.repeat(2000)).length !== 1000) err('reviews: cleanReview must take only text, at most 1000');
+  for (const s of ['см. https://evil.example', 'www.spam.io', 'пишите на spam.ru']) if (!hasLink(s)) err(`reviews: a link must be refused: ${s}`);
+  for (const s of ['Учусь на niflaot.app каждый день', 'Отлично! 5/5. Спасибо.', 'https://niflaot.app/#/reviews']) if (hasLink(s)) err(`reviews: not a link: ${s}`);
+  const sum = summarizeStars([5, 5, 4, 1, 7, 0]);
+  if (sum.count !== 4 || sum.avg !== 3.8 || sum.dist.join() !== '1,0,0,1,2') err(`reviews: summarizeStars → ${JSON.stringify(sum)}`);
+  const { placeOf } = await import('../src/core/leaderBots');
+  const pl = placeOf([120, 80, 80, 40, 0], 60);
+  if (pl.rank !== 4 || pl.total !== 5 || pl.toFirst !== 61 || pl.toNext !== 21) err(`leaders: placeOf → ${JSON.stringify(pl)}`);
+  const first = placeOf([50, 50], 90);
+  if (first.rank !== 1 || first.toFirst !== 0 || first.toNext !== 0) err(`leaders: first place → ${JSON.stringify(first)}`);
+  if (placeOf([90], 90).rank !== 1) err('leaders: an equal value shares the place');
+  if (validStars(0) || validStars(6) || validStars(2.5) || !validStars(3)) err('reviews: stars 1–5');
+  if (errors.length) {
+    console.error(errors.map((e) => '✗ ' + e).join('\n'));
+    process.exit(1);
+  }
+}
 
 console.log('✓ accounts: Google sign-in token, progress merge, synced keys, emails, nicknames, routes and methods; editor sanitizer');
 

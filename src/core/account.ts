@@ -14,6 +14,8 @@ import { useSyncExternalStore } from 'react';
 import { isSynced, mergeSnapshots, summarize, type Snapshot } from './sync';
 import { dailyNumber, loadResults, streak } from './daily';
 import type { Locale } from '../i18n';
+import type { Review, ReviewList } from './reviewRules';
+import type { Place } from './leaderBots';
 
 const STORE = 'niflaot:account';
 // the same server as the AI teacher; read here directly — assistant.ts imports this module
@@ -38,6 +40,8 @@ export interface Leaders {
   points: { nick: string; v: number; bot?: true }[];
   streak: { nick: string; v: number; bot?: true }[];
   days: { nick: string; v: number; bot?: true }[];
+  /** a signed-in account's own place (src/core/leaderBots.ts, placeOf) */
+  mine?: Record<'points' | 'streak' | 'days', Place>;
 }
 export interface ClassView {
   class: { id: string; name: string; code: string };
@@ -236,6 +240,8 @@ export async function leaders(cls?: string, githubToken?: string): Promise<Leade
   if (!res.ok) throw new AccountError(data.error ?? 'failed', res.status);
   return data as Leaders;
 }
+/** the whole table with the account's own place in it (`#/account`) */
+export const myLeaders = () => api<Leaders>('/leaders');
 export const createClass = async (name: string) => set({ me: await api<Me>('/class', { body: { name } }) });
 export const joinClass = async (code: string) => set({ me: await api<Me>('/class/join', { body: { code } }) });
 export const leaveClass = async (id: string) => set({ me: await api<Me>('/class/leave', { body: { id } }) });
@@ -348,4 +354,29 @@ export function startAccountSync() {
     if (document.visibilityState === 'hidden') push().catch(() => {});
     else pullOnReturn().catch(() => {});
   });
+}
+
+/* ───── «Отзывы» (src/core/reviewRules.ts; the server — assistant/src/accounts.ts) ───── */
+
+
+/** the approved reviews (and the account's own one, if signed in); with the admin's GitHub token — all of them */
+export async function loadReviews(githubToken?: string): Promise<ReviewList> {
+  if (!BASE) throw new AccountError('no server', 0);
+  if (!githubToken) return api<ReviewList>('/reviews');
+  const res = await fetch(`${BASE}/account/reviews?all=1`, { headers: { Authorization: `Bearer ${githubToken}` } });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new AccountError(data.error ?? 'failed', res.status);
+  return data as ReviewList;
+}
+export const sendReview = (stars: number, text: string, lang: string) => api<{ mine: Review | null }>('/reviews', { body: { stars, text, lang } });
+export const deleteReview = () => api('/reviews/delete', { body: {} });
+export async function moderateReview(githubToken: string, id: string, action: 'ok' | 'hidden' | 'delete' | 'reply', reply?: string): Promise<ReviewList> {
+  const res = await fetch(`${BASE}/account/reviews/moderate`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${githubToken}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ id, action, reply }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new AccountError(data.error ?? 'failed', res.status);
+  return data as ReviewList;
 }

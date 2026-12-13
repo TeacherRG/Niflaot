@@ -387,7 +387,7 @@ export function Panels() {
               {link('#/koelet', num('ק', true), t('koelet.title'), t('koelet.menuSub'))}
             </>
           ))}
-          {group(<Icon name="grid" />, t('menu.misc'), t('menu.miscSub'), starts('#/facts', '#/daily', '#/quiz', '#/shabbat-table', '#/digest', '#/zip', '#/patches', '#/groups', '#/book-groups', '#/word-day', '#/ladder', '#/melt', '#/chain', '#/dreidel', '#/games', '#/coins', '#/leaders', '#/clock', '#/calc'), (
+          {group(<Icon name="grid" />, t('menu.misc'), t('menu.miscSub'), starts('#/facts', '#/daily', '#/quiz', '#/shabbat-table', '#/digest', '#/zip', '#/patches', '#/groups', '#/book-groups', '#/word-day', '#/ladder', '#/melt', '#/chain', '#/dreidel', '#/games', '#/coins', '#/leaders', '#/reviews', '#/clock', '#/calc'), (
             <>
               {lessonSlug && link(`#/${lessonSlug}/print`, <Icon name="print" />, t('print.button'))}
               {link('#/shabbat-table', <Icon name="print" />, t('table.title'), t('table.menuSub'))}
@@ -420,6 +420,7 @@ export function Panels() {
               {link('#/clock', <Icon name="bell" />, t('clock.title'), t('clock.menuSub'))}
               {game && link('#/coins', <Icon name="award" />, t('coins.name'), t('coins.menuSub'))}
               {link('#/leaders', num('🏆'), t('leaders.title'), t('leaders.menuSub'))}
+              {link('#/reviews', num('💬'), t('rv.title'), t('rv.menuSub'))}
             </>
           ))}
           {/* the children: how to play, my Hebrew and mental math */}
