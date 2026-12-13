@@ -18,7 +18,6 @@ const de: LessonText = {
     'שבע שבלים עלות בקנה אחד': '„sieben Ähren wuchsen an einem Halm“',
     'ויפקד פקדים על הארץ': '„und er setze Beamte über das Land ein“',
     'ועל פיך ישק כל עמי': '„und nach deinem Wort soll sich mein ganzes Volk ernähren“',
-    'צפנתפענח': 'Zafnat Paneach — Josefs Name, Buchstaben hintereinander',
     'צפנת פענח': 'Zafnat Paneach — der Name, den Pharao Josef gab',
     'ויקרא פרעה שם יוסף צפנת פענח': '„und Pharao nannte Josef Zafnat Paneach“',
     'צדיק פטפט נפש תאוה פוטיפר ענה נפשו חנם': '„ein Zaddik, der die Begierde der Seele abwarf — Potifar quälte seine Seele umsonst“',
