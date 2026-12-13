@@ -20,7 +20,7 @@ export const routeLink = (route: string, ref: Ref, lang?: string) =>
   `${SITE_URL}/?${lang ? `lang=${lang}&` : ''}ref=${ref}#/${route}`;
 
 /** Static pages for search engines (scripts/prerender.ts): Russian at the root, other languages under /<lang>/. */
-export type StaticPage = 'mental-math' | 'daily' | 'facts' | 'letters' | 'neviim' | 'ketuvim' | 'hebrew-words' | 'hemshech' | 'quiz' | 'nigun' | 'learn-hebrew' | 'free' | 'tehillim' | 'dreidel' | 'siddur' | 'tanya' | 'rambam';
+export type StaticPage = 'mental-math' | 'daily' | 'facts' | 'letters' | 'neviim' | 'ketuvim' | 'hebrew-words' | 'hemshech' | 'quiz' | 'nigun' | 'learn-hebrew' | 'free' | 'tehillim' | 'dreidel' | 'siddur' | 'tanya' | 'rambam' | 'mezuzah';
 export const STATIC_PAGES: Record<StaticPage, string> = {
   'mental-math': 'math/add',
   daily: 'daily',
@@ -47,7 +47,11 @@ export const STATIC_PAGES: Record<StaticPage, string> = {
   siddur: 'reading/siddur',
   tanya: 'tanya',
   rambam: 'rambam',
+  // «Установка мезузы» (owner, 13.12.2026)
+  mezuzah: 'mezuzah',
 };
+/** «Поделиться» on these routes gives their page for search (same address as the route), with its preview */
+const SHARE_STATIC: StaticPage[] = ['mezuzah'];
 export const staticPath = (page: StaticPage, lang: string) => `/${lang === 'ru' ? '' : `${lang}/`}${page}/`;
 export const pageLink = (page: StaticPage, lang: string, ref?: Ref) => `${SITE_URL}${staticPath(page, lang)}${ref ? `?ref=${ref}` : ''}`;
 
@@ -57,6 +61,8 @@ export const pageLink = (page: StaticPage, lang: string, ref?: Ref) => `${SITE_U
  */
 export function currentLink(hash: string, ref: Ref, lang: string | undefined, isLesson: (slug: string) => boolean) {
   const route = hash.replace(/^#\/?/, '');
+  // a page with its own page for search — that page (its preview picture); it has ru / en / de only
+  if (SHARE_STATIC.includes(route as StaticPage) && (!lang || lang === 'ru' || lang === 'en' || lang === 'de')) return pageLink(route as StaticPage, lang ?? 'ru', ref);
   return isLesson(route) ? lessonLink(route, ref, lang) : routeLink(route, ref, lang);
 }
 

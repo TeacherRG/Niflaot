@@ -68,7 +68,11 @@ import { PARSHA_COUNT, parshaInfo } from '../src/core/chumash';
 import { BOOKS as RAMBAM_BOOKS, chapterOn } from '../src/core/rambam';
 import { tanyaKeys } from '../src/core/tanya';
 import { HDate } from '@hebcal/core';
-import { DREIDEL, RAMBAM, SIDDUR, TANYA, type SeoText } from './seo-pages-text';
+import { DREIDEL, MEZUZAH, RAMBAM, SIDDUR, TANYA, type SeoText } from './seo-pages-text';
+import mzRu from '../src/mezuzah/ru';
+import mzEn from '../src/mezuzah/en';
+import mzDe from '../src/mezuzah/de';
+import { MZ_BLESSING } from '../src/mezuzah/types';
 import { buildDecks, deckProblems, QUIZ_LANGS, type DayQuiz } from '../src/core/quizDecks';
 import cycleJson from '../src/tanakh/cycle.json';
 import wordsJson from '../src/tanakh/words.json';
@@ -381,7 +385,7 @@ ${LESSON_GROUPS.map((g) => {
 }).join('\n')}
 <h2>${t('wing.adults')}: ${t('home.adultsTitle')}</h2>
 <p>${t('wing.adultsSub')}.</p>
-<ul><li><a href="${page('neviim')}">${t('tanakh.seo.neviim.title')}</a>: ${t('tanakh.seo.neviim.lead')}</li><li><a href="${page('ketuvim')}">${t('tanakh.seo.ketuvim.title')}</a>: ${t('tanakh.seo.ketuvim.lead')}</li><li><a href="${page('hemshech')}">${t('hs.menuLbl')}</a></li><li><a href="${page('tehillim')}">${t('reading.seoShort')}</a></li><li><a href="${page('hebrew-words')}">${t('words.seoShort')}</a></li><li><a href="${page('learn-hebrew')}">${t('ln.seoShort')}</a></li><li><a href="${page('siddur')}">${esc(SIDDUR.title[lang])}</a></li><li><a href="${page('tanya')}">${esc(TANYA.title[lang])}</a></li><li><a href="${page('rambam')}">${esc(RAMBAM.title[lang])}</a></li></ul>
+<ul><li><a href="${page('neviim')}">${t('tanakh.seo.neviim.title')}</a>: ${t('tanakh.seo.neviim.lead')}</li><li><a href="${page('ketuvim')}">${t('tanakh.seo.ketuvim.title')}</a>: ${t('tanakh.seo.ketuvim.lead')}</li><li><a href="${page('hemshech')}">${t('hs.menuLbl')}</a></li><li><a href="${page('tehillim')}">${t('reading.seoShort')}</a></li><li><a href="${page('hebrew-words')}">${t('words.seoShort')}</a></li><li><a href="${page('learn-hebrew')}">${t('ln.seoShort')}</a></li><li><a href="${page('siddur')}">${esc(SIDDUR.title[lang])}</a></li><li><a href="${page('tanya')}">${esc(TANYA.title[lang])}</a></li><li><a href="${page('rambam')}">${esc(RAMBAM.title[lang])}</a></li><li><a href="${page('mezuzah')}">${esc(MEZUZAH.title[lang])}</a></li></ul>
 <p>${t('menu.torahRead')}: ${lessons.map((l) => `<a href="${root}#/${l.slug}/read">${esc(tx(l).title)}</a>`).join(' · ')}</p>
 <h2>${t('academy.fac.lashon')} · <span class="he">לשון הקודש</span></h2>
 <p>${t('ln.seoLead')}</p>
@@ -1247,6 +1251,25 @@ function dreidelPage(lang: SeoLang, ui: Ui): Page {
   });
 }
 
+/** «Установка мезузы» for search: the 12 main questions (FAQ), the steps, the blessing, the online check — from src/mezuzah. */
+const MZ = { ru: mzRu, en: mzEn, de: mzDe };
+const mzPlain = (h: string) => h.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+function mezuzahPage(lang: SeoLang, ui: Ui): Page {
+  const m = MZ[lang];
+  const X: SeoText = { ...MEZUZAH, faq: { ru: [], en: [], de: [], [lang]: Object.values(m.ui.tiles).map(([q, a]) => [q, a]) } as SeoText['faq'] };
+  const middle = `<section><h2>${esc(MEZUZAH.stepsH[lang])}</h2><ol>${m.steps.map(([h, b]) => `<li><b>${esc(h)}</b> — ${esc(mzPlain(b))}</li>`).join('')}</ol></section>
+<section><h2>${esc(MEZUZAH.blessingH[lang])}</h2><p class="he">${esc(MZ_BLESSING)}</p><p><i>${esc(m.blessing.translit)}</i></p><p>${esc(m.blessing.tr)}</p><p>${esc(mzPlain(m.blessing.how))}</p></section>
+<section><h2>${esc(MEZUZAH.onlineH[lang])}</h2><p>${esc(MEZUZAH.online[lang])}</p><p><a href="${lang === 'ru' ? '../' : '../../'}#/mezuzah">${esc(m.ui.online.bannerBtn)} →</a></p></section>
+<p><small>${esc(mzPlain(m.note))}</small></p>`;
+  return seoPage('mezuzah', lang, ui, X, {
+    image: 'mezuzah',
+    he: 'מְזוּזָה',
+    start: '#/mezuzah',
+    middle,
+    type: { '@type': ['Article', 'HowTo'], about: { '@type': 'Thing', name: 'Mezuzah', alternateName: ['מזוזה', 'Мезуза', 'Mesusa'] }, step: m.steps.map(([h, b], i) => ({ '@type': 'HowToStep', position: i + 1, name: h, text: mzPlain(b) })) },
+  });
+}
+
 const siddurIndex = JSON.parse(readFileSync('public/reading/siddur/index.json', 'utf8')) as Record<string, { title: string; t: Record<SeoLang, string> }[]>;
 function siddurPage(lang: SeoLang, ui: Ui): Page {
   const root = lang === 'ru' ? '../' : '../../';
@@ -1458,6 +1481,7 @@ const STATIC_OUT: [string, Page][] = LANGS.flatMap(({ lang, ui }) => [
   [staticPath('siddur', lang), siddurPage(lang, ui)] as [string, Page],
   [staticPath('tanya', lang), tanyaPage(lang, ui)] as [string, Page],
   [staticPath('rambam', lang), rambamPage(lang, ui)] as [string, Page],
+  [staticPath('mezuzah', lang), mezuzahPage(lang, ui)] as [string, Page],
 ]);
 // lastmod: pages that change every day (the passage of the day, the opened passages, the quiz sets of the week) — today;
 // the facts — from the lessons; the rest — when their texts or this script changed
