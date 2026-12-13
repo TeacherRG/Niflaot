@@ -7,11 +7,40 @@
     "translit": "Берешит бара Элоким эт ґа-шамаим ве-эт ґа-арец.",
     "translation": "В начале сотворил Б-г небо и землю.",
     "words": [
-      { "he": "בְּרֵאשִׁית", "tr": "берешит", "t": "в начале", "root": "ר-א-ש", "note": "От «рош» — голова, начало. Раши: мир сотворён ради Торы и ради Израиля — их называют «решит», «начало»." },
-      { "he": "בָּרָא", "tr": "бара", "t": "сотворил", "root": "ב-ר-א", "note": "Рамбан: в святом языке только этим словом говорят о творении «из ничего» — «еш ме-аин»." },
-      { "he": "אֱלֹקִים", "tr": "Элоким", "t": "Б-г (Имя Всевышнего)", "note": "Имя Всевышнего, связанное с судом и законами мира. Раши: сначала мир задуман в мере суда, а потом к ней присоединено милосердие." },
-      { "he": "אֵת הַשָּׁמַיִם", "tr": "эт ґа-шамаим", "t": "небо", "root": "ש-מ-ם", "note": "«Эт» — служебное слово перед тем, над чем совершается действие; само по себе не переводится." },
-      { "he": "וְאֵת הָאָרֶץ", "tr": "ве-эт ґа-арец", "t": "и землю", "root": "א-ר-ץ", "note": "Земля, на которой мы живём и которую наполняем мицвот." }
+      {
+        "he": "בְּרֵאשִׁית",
+        "tr": "берешит",
+        "t": "в начале",
+        "root": "ר-א-ש",
+        "note": "От «рош» — голова, начало. Раши: мир сотворён ради Торы и ради Израиля — их называют «решит», «начало»."
+      },
+      {
+        "he": "בָּרָא",
+        "tr": "бара",
+        "t": "сотворил",
+        "root": "ב-ר-א",
+        "note": "Рамбан: в святом языке только этим словом говорят о творении «из ничего» — «еш ме-аин»."
+      },
+      {
+        "he": "אֱלֹקִים",
+        "tr": "Элоким",
+        "t": "Б-г (Имя Всевышнего)",
+        "note": "Имя Всевышнего, связанное с судом и законами мира. Раши: сначала мир задуман в мере суда, а потом к ней присоединено милосердие."
+      },
+      {
+        "he": "אֵת הַשָּׁמַיִם",
+        "tr": "эт ґа-шамаим",
+        "t": "небо",
+        "root": "ש-מ-ם",
+        "note": "«Эт» — служебное слово перед тем, над чем совершается действие; само по себе не переводится."
+      },
+      {
+        "he": "וְאֵת הָאָרֶץ",
+        "tr": "ве-эт ґа-арец",
+        "t": "и землю",
+        "root": "א-ר-ץ",
+        "note": "Земля, на которой мы живём и которую наполняем мицвот."
+      }
     ],
     "kids": {
       "idea": "<p>Всевышний не просто сотворил мир за шесть дней и «ушёл». Он творит его заново каждую секунду — иначе мир сразу исчез бы! Поэтому всё, что с нами случается, — не случайность, а часть доброго плана Творца. Это называется <b>ґашгаха пратит</b> — личное попечение Всевышнего. Даже то, что кажется неудачей, — шанс стать лучше.</p>",
@@ -37,7 +66,7 @@
         },
         {
           "title": "🔄 Игра «Как это мне поможет?»",
-          "text": "<p>Ведущий читает «неприятный сюрприз», а дети придумывают, как он может помочь стать лучше:</p><p>— Тебе не дали главную роль в спектакле. <i>Зато есть время помочь подруге выучить текст — и вы подружились!</i><br>— Ты попал под дождь. <i>Ты не стал злиться на братьев дома, а спокойно переоделся.</i><br>— Кто-то влез перед тобой в очередь. <i>Ты спокойно попросил вернуться, а если не послушал — промолчал, помня, что так решил Всевышний.</i><br>— Спустило колесо велосипеда. <i>Пешком больше времени — можно повторить 12 псуким!</i></p>"
+          "text": "<p>Ведущий читает «неприятный сюрприз», а дети придумывают, как он может помочь стать лучше:</p><p>— Тебе не дали главную роль в спектакле. <i>Зато есть время помочь подруге выучить текст — и вы подружились!</i></p><p>— Ты попал под дождь. <i>Ты не стал злиться на братьев дома, а спокойно переоделся.</i></p><p>— Кто-то влез перед тобой в очередь. <i>Ты спокойно попросил вернуться, а если не послушал — промолчал, помня, что так решил Всевышний.</i></p><p>— Спустило колесо велосипеда. <i>Пешком больше времени — можно повторить 12 псуким!</i></p>"
         },
         {
           "title": "🎨 Выставка «Шесть дней творения»",
@@ -87,7 +116,7 @@
           "text": "Каждое утро мы благословляем Всевышнего, «обновляющего по доброте Своей каждый день постоянно дело творения»."
         }
       ],
-      "rebbe": "<p>Ребе поставил первый стих Торы в «12 псуким», которые знает наизусть каждый ребёнок. Учение о творении, которое продолжается каждое мгновение, и о личном попечении Всевышнего над каждой мелочью — от Бааль Шем Това и Алтер Ребе (Тания, «Шаар ґа-ихуд ве-ґа-эмуна») — постоянная тема бесед Ребе; ребёнок, знающий этот стих, знает, что мир и всё, что с ним случается, — в руках Творца.</p><p><i>Точную ссылку на беседу Ребе об этом стихе нужно сверить.</i></p>",
+      "rebbe": "<p>Первые шесть псуким Ребе предложил в Рош ходеш Ияр 5736 года — в «Год воспитания», когда призвал детей стать воспитателями и самих себя, и других детей. Вторую шестёрку, которую открывает этот стих, Ребе предложил на Лаг ба-омер того же года и обратился с ней прямо к детям (по статье р. Нафтоли Ґерца Певзнера, «The Chabad House Compass», Таммуз 5786).</p><p>Учение о творении, которое продолжается каждое мгновение, и о личном попечении Всевышнего над каждой мелочью — от Бааль Шем Това и Алтер Ребе (Тания, «Шаар ґа-ихуд ве-ґа-эмуна») — постоянная тема бесед Ребе; ребёнок, знающий этот стих, знает, что мир и всё, что с ним случается, — в руках Творца.</p><p><i>Точную ссылку на беседу Ребе об этом стихе нужно сверить.</i></p>",
       "practice": "<p>Говоря утром «обновляющий… каждый день постоянно дело творения», остановитесь на этих словах. А когда что-то идёт не по плану, спросите себя не «почему?», а «для чего?» — что мне здесь сделать.</p>",
       "questions": [
         "Почему для Раши важно, что Тора начинается с творения, а для Рамбана — по другой причине? Как сочетаются эти ответы?",
@@ -104,11 +133,40 @@
     "translit": "Bereishit bara Elokim et hashamayim ve’et ha’aretz.",
     "translation": "In the beginning G-d created the heavens and the earth.",
     "words": [
-      { "he": "בְּרֵאשִׁית", "tr": "bereishit", "t": "in the beginning", "root": "ר-א-ש", "note": "From “rosh” — head, beginning. Rashi: the world was created for the sake of the Torah and of Israel, both called “reishit,” “beginning.”" },
-      { "he": "בָּרָא", "tr": "bara", "t": "created", "root": "ב-ר-א", "note": "Ramban: in the Holy Tongue this is the only word for creating “something from nothing” — “yesh me’ayin.”" },
-      { "he": "אֱלֹקִים", "tr": "Elokim", "t": "G-d (the Name of Hashem)", "note": "A Name of G-d connected with judgment and the laws of the world. Rashi: first the world was planned with the attribute of judgment, then mercy was joined to it." },
-      { "he": "אֵת הַשָּׁמַיִם", "tr": "et hashamayim", "t": "the heavens", "root": "ש-מ-ם", "note": "“Et” marks what the action is done to; it is not translated by itself." },
-      { "he": "וְאֵת הָאָרֶץ", "tr": "ve’et ha’aretz", "t": "and the earth", "root": "א-ר-ץ", "note": "The earth we live on and fill with mitzvot." }
+      {
+        "he": "בְּרֵאשִׁית",
+        "tr": "bereishit",
+        "t": "in the beginning",
+        "root": "ר-א-ש",
+        "note": "From “rosh” — head, beginning. Rashi: the world was created for the sake of the Torah and of Israel, both called “reishit,” “beginning.”"
+      },
+      {
+        "he": "בָּרָא",
+        "tr": "bara",
+        "t": "created",
+        "root": "ב-ר-א",
+        "note": "Ramban: in the Holy Tongue this is the only word for creating “something from nothing” — “yesh me’ayin.”"
+      },
+      {
+        "he": "אֱלֹקִים",
+        "tr": "Elokim",
+        "t": "G-d (the Name of Hashem)",
+        "note": "A Name of G-d connected with judgment and the laws of the world. Rashi: first the world was planned with the attribute of judgment, then mercy was joined to it."
+      },
+      {
+        "he": "אֵת הַשָּׁמַיִם",
+        "tr": "et hashamayim",
+        "t": "the heavens",
+        "root": "ש-מ-ם",
+        "note": "“Et” marks what the action is done to; it is not translated by itself."
+      },
+      {
+        "he": "וְאֵת הָאָרֶץ",
+        "tr": "ve’et ha’aretz",
+        "t": "and the earth",
+        "root": "א-ר-ץ",
+        "note": "The earth we live on and fill with mitzvot."
+      }
     ],
     "kids": {
       "idea": "<p>Hashem didn’t just create the world in six days and “leave.” He creates it anew every second — otherwise the world would vanish at once! So everything that happens to us is not by chance but part of the Creator’s good plan. This is called <b>hashgachah pratit</b> — Hashem’s personal care. Even what looks like a failure is a chance to grow.</p>",
@@ -134,7 +192,7 @@
         },
         {
           "title": "🔄 Game: How Can This Help Me?",
-          "text": "<p>The leader reads an “unpleasant surprise,” and the children think of how it can help them grow:</p><p>— You didn’t get the main part in the play. <i>Now there’s time to help a friend learn her lines — and you became friends!</i><br>— You got caught in the rain. <i>You didn’t take it out on your siblings at home but calmly changed clothes.</i><br>— Someone cut in front of you in line. <i>You calmly asked her to go back, and if she didn’t listen, you stayed quiet, remembering it is Hashem’s plan.</i><br>— Your bike had a flat tire. <i>Walking gives you more time — to review the 12 Pesukim!</i></p>"
+          "text": "<p>The leader reads an “unpleasant surprise,” and the children think of how it can help them grow:</p><p>— You didn’t get the main part in the play. <i>Now there’s time to help a friend learn her lines — and you became friends!</i></p><p>— You got caught in the rain. <i>You didn’t take it out on your siblings at home but calmly changed clothes.</i></p><p>— Someone cut in front of you in line. <i>You calmly asked her to go back, and if she didn’t listen, you stayed quiet, remembering it is Hashem’s plan.</i></p><p>— Your bike had a flat tire. <i>Walking gives you more time — to review the 12 Pesukim!</i></p>"
         },
         {
           "title": "🎨 Exhibition: Six Days of Creation",
@@ -184,7 +242,7 @@
           "text": "Every morning we bless Hashem, “Who in His goodness renews every day, continually, the work of creation.”"
         }
       ],
-      "rebbe": "<p>The Rebbe placed the first verse of the Torah among the “12 Pesukim” every child knows by heart. The teaching that creation continues every moment, and of Hashem’s personal Providence over every detail — from the Baal Shem Tov and the Alter Rebbe (Tanya, Shaar HaYichud VehaEmunah) — is a constant theme of the Rebbe’s talks; a child who knows this verse knows that the world and everything that happens in it are in the Creator’s hands.</p><p><i>The exact reference to a talk of the Rebbe on this verse still needs to be checked.</i></p>",
+      "rebbe": "<p>The Rebbe introduced the first six pesukim on Rosh Chodesh Iyar 5736 — the “Year of Education,” when he called on children to become educators of themselves and of other children. The second six, which this verse opens, he introduced on Lag BaOmer of that year, speaking directly to children (from an article by R. Naftoli Hertz Pewzner, The Chabad House Compass, Tammuz 5786).</p><p>The teaching that creation continues every moment, and of Hashem’s personal Providence over every detail — from the Baal Shem Tov and the Alter Rebbe (Tanya, Shaar HaYichud VehaEmunah) — is a constant theme of the Rebbe’s talks; a child who knows this verse knows that the world and everything that happens in it are in the Creator’s hands.</p><p><i>The exact reference to a talk of the Rebbe on this verse still needs to be checked.</i></p>",
       "practice": "<p>When you say in the morning “Who renews every day, continually, the work of creation,” pause on these words. And when something doesn’t go as planned, ask yourself not “why?” but “what for?” — what am I meant to do here.</p>",
       "questions": [
         "Why is it important to Rashi that the Torah begins with creation, and to Ramban for a different reason? How do the two answers fit together?",
@@ -201,11 +259,40 @@
     "translit": "Bereschit bara Elokim et ha-schamajim we-et ha-arez.",
     "translation": "Am Anfang erschuf G-tt den Himmel und die Erde.",
     "words": [
-      { "he": "בְּרֵאשִׁית", "tr": "bereschit", "t": "am Anfang", "root": "ר-א-ש", "note": "Von „Rosch“ — Kopf, Anfang. Raschi: Die Welt wurde für die Tora und für Israel erschaffen — beide heißen „Reschit“, „Anfang“." },
-      { "he": "בָּרָא", "tr": "bara", "t": "erschuf", "root": "ב-ר-א", "note": "Ramban: In der heiligen Sprache ist das das einzige Wort für das Erschaffen „aus dem Nichts“ — „jesch me-ajin“." },
-      { "he": "אֱלֹקִים", "tr": "Elokim", "t": "G-tt (Name G-ttes)", "note": "Ein Name G-ttes, der mit dem Gericht und den Gesetzen der Welt verbunden ist. Raschi: Zuerst wurde die Welt mit dem Maß des Gerichts geplant, dann kam die Barmherzigkeit dazu." },
-      { "he": "אֵת הַשָּׁמַיִם", "tr": "et ha-schamajim", "t": "den Himmel", "root": "ש-מ-ם", "note": "„Et“ zeigt, worauf sich die Handlung richtet; es wird allein nicht übersetzt." },
-      { "he": "וְאֵת הָאָרֶץ", "tr": "we-et ha-arez", "t": "und die Erde", "root": "א-ר-ץ", "note": "Die Erde, auf der wir leben und die wir mit Mizwot füllen." }
+      {
+        "he": "בְּרֵאשִׁית",
+        "tr": "bereschit",
+        "t": "am Anfang",
+        "root": "ר-א-ש",
+        "note": "Von „Rosch“ — Kopf, Anfang. Raschi: Die Welt wurde für die Tora und für Israel erschaffen — beide heißen „Reschit“, „Anfang“."
+      },
+      {
+        "he": "בָּרָא",
+        "tr": "bara",
+        "t": "erschuf",
+        "root": "ב-ר-א",
+        "note": "Ramban: In der heiligen Sprache ist das das einzige Wort für das Erschaffen „aus dem Nichts“ — „jesch me-ajin“."
+      },
+      {
+        "he": "אֱלֹקִים",
+        "tr": "Elokim",
+        "t": "G-tt (Name G-ttes)",
+        "note": "Ein Name G-ttes, der mit dem Gericht und den Gesetzen der Welt verbunden ist. Raschi: Zuerst wurde die Welt mit dem Maß des Gerichts geplant, dann kam die Barmherzigkeit dazu."
+      },
+      {
+        "he": "אֵת הַשָּׁמַיִם",
+        "tr": "et ha-schamajim",
+        "t": "den Himmel",
+        "root": "ש-מ-ם",
+        "note": "„Et“ zeigt, worauf sich die Handlung richtet; es wird allein nicht übersetzt."
+      },
+      {
+        "he": "וְאֵת הָאָרֶץ",
+        "tr": "we-et ha-arez",
+        "t": "und die Erde",
+        "root": "א-ר-ץ",
+        "note": "Die Erde, auf der wir leben und die wir mit Mizwot füllen."
+      }
     ],
     "kids": {
       "idea": "<p>Haschem hat die Welt nicht einfach in sechs Tagen erschaffen und ist dann „gegangen“. Er erschafft sie jede Sekunde neu — sonst würde sie sofort verschwinden! Darum ist alles, was uns passiert, kein Zufall, sondern Teil eines guten Plans. Das nennt man <b>Haschgacha Pratit</b> — Haschems persönliche Fürsorge. Auch was wie ein Misserfolg aussieht, ist eine Chance, besser zu werden.</p>",
@@ -231,7 +318,7 @@
         },
         {
           "title": "🔄 Spiel: Wie hilft mir das?",
-          "text": "<p>Der Spielleiter liest eine „unangenehme Überraschung“ vor, und die Kinder überlegen, wie sie helfen kann, besser zu werden:</p><p>— Du hast die Hauptrolle im Theaterstück nicht bekommen. <i>Jetzt hast du Zeit, einer Freundin beim Text zu helfen — und ihr seid Freundinnen geworden!</i><br>— Du bist in den Regen gekommen. <i>Du hast deine Geschwister zu Hause nicht angemotzt, sondern dich ruhig umgezogen.</i><br>— Jemand hat sich in der Schlange vorgedrängelt. <i>Du hast ruhig gebeten, zurückzugehen, und als sie nicht hörte, geschwiegen — es ist Haschems Plan.</i><br>— Dein Fahrrad hat einen Platten. <i>Zu Fuß hast du mehr Zeit — um die 12 Pessukim zu wiederholen!</i></p>"
+          "text": "<p>Der Spielleiter liest eine „unangenehme Überraschung“ vor, und die Kinder überlegen, wie sie helfen kann, besser zu werden:</p><p>— Du hast die Hauptrolle im Theaterstück nicht bekommen. <i>Jetzt hast du Zeit, einer Freundin beim Text zu helfen — und ihr seid Freundinnen geworden!</i></p><p>— Du bist in den Regen gekommen. <i>Du hast deine Geschwister zu Hause nicht angemotzt, sondern dich ruhig umgezogen.</i></p><p>— Jemand hat sich in der Schlange vorgedrängelt. <i>Du hast ruhig gebeten, zurückzugehen, und als sie nicht hörte, geschwiegen — es ist Haschems Plan.</i></p><p>— Dein Fahrrad hat einen Platten. <i>Zu Fuß hast du mehr Zeit — um die 12 Pessukim zu wiederholen!</i></p>"
         },
         {
           "title": "🎨 Ausstellung: Sechs Tage der Schöpfung",
@@ -281,7 +368,7 @@
           "text": "Jeden Morgen loben wir Haschem, „der in Seiner Güte jeden Tag immerfort das Werk der Schöpfung erneuert“."
         }
       ],
-      "rebbe": "<p>Der Rebbe stellte den ersten Vers der Tora in die „12 Pessukim“, die jedes Kind auswendig kennt. Die Lehre, dass die Schöpfung jeden Augenblick weitergeht, und von Haschems persönlicher Fürsorge über jede Kleinigkeit — vom Baal Schem Tow und vom Alten Rebbe (Tanja, Schaar Ha-Jichud we-Ha-Emuna) — ist ein ständiges Thema in den Reden des Rebbe; ein Kind, das diesen Vers kennt, weiß, dass die Welt und alles, was geschieht, in der Hand des Schöpfers ist.</p><p><i>Die genaue Quelle einer Rede des Rebbe zu diesem Vers muss noch geprüft werden.</i></p>",
+      "rebbe": "<p>Die ersten sechs Pessukim führte der Rebbe an Rosch Chodesch Ijar 5736 ein — im „Jahr der Erziehung“, als er Kinder aufrief, Erzieher ihrer selbst und anderer Kinder zu werden. Die zweite Sechsergruppe, die mit diesem Vers beginnt, führte er an Lag ba-Omer desselben Jahres ein und sprach dabei direkt zu den Kindern (nach einem Artikel von R. Naftoli Herz Pewzner, The Chabad House Compass, Tammus 5786).</p><p>Die Lehre, dass die Schöpfung jeden Augenblick weitergeht, und von Haschems persönlicher Fürsorge über jede Kleinigkeit — vom Baal Schem Tow und vom Alten Rebbe (Tanja, Schaar Ha-Jichud we-Ha-Emuna) — ist ein ständiges Thema in den Reden des Rebbe; ein Kind, das diesen Vers kennt, weiß, dass die Welt und alles, was geschieht, in der Hand des Schöpfers ist.</p><p><i>Die genaue Quelle einer Rede des Rebbe zu diesem Vers muss noch geprüft werden.</i></p>",
       "practice": "<p>Wenn du morgens sagst „der jeden Tag immerfort das Werk der Schöpfung erneuert“, halte bei diesen Worten inne. Und wenn etwas nicht nach Plan läuft, frag dich nicht „warum?“, sondern „wozu?“ — was soll ich hier tun.</p>",
       "questions": [
         "Warum ist es für Raschi wichtig, dass die Tora mit der Schöpfung beginnt, und für Ramban aus einem anderen Grund? Wie passen die Antworten zusammen?",

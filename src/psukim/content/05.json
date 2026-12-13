@@ -7,14 +7,59 @@
     "translit": "Ки каров элеха ґа-давар меод, бе-фиха у-вильвавха лаасото.",
     "translation": "Ведь очень близко к тебе это слово — в устах твоих и в сердце твоём, чтобы исполнять его.",
     "words": [
-      { "he": "כִּי", "tr": "ки", "t": "ведь, потому что", "note": "Соединяет стих с предыдущими: Тора «не на небесах и не за морем» (Дварим 30:12–13), — ведь она близко." },
-      { "he": "קָרוֹב", "tr": "каров", "t": "близко", "root": "ק-ר-ב", "note": "Тот же корень, что у слова «корбан» — жертва, которая приближает к Всевышнему." },
-      { "he": "אֵלֶיךָ", "tr": "элеха", "t": "к тебе", "note": "Сказано в единственном числе — каждому, а не только мудрецам." },
-      { "he": "הַדָּבָר", "tr": "ґа-давар", "t": "это слово, это дело", "root": "ד-ב-ר", "note": "«Давар» — и слово, и вещь: Тора, которую говорят и делают." },
-      { "he": "מְאֹד", "tr": "меод", "t": "очень", "note": "Алтер Ребе посвятил слову «очень» целую главу Тании (гл. 18)." },
-      { "he": "בְּפִיךָ", "tr": "бе-фиха", "t": "в устах твоих", "root": "פ-ה", "note": "Речь: учить Тору, молиться, говорить правду и добрые слова." },
-      { "he": "וּבִלְבָבְךָ", "tr": "у-вильвавха", "t": "и в сердце твоём", "root": "ל-ב-ב", "note": "Мысли и чувства: любовь к Всевышнему, вера, доброе сердце к людям." },
-      { "he": "לַעֲשֹׂתוֹ", "tr": "лаасото", "t": "чтобы исполнять его", "root": "ע-ש-ה", "note": "Действие — то, ради чего говорят и чувствуют." }
+      {
+        "he": "כִּי",
+        "tr": "ки",
+        "t": "ведь, потому что",
+        "note": "Соединяет стих с предыдущими: Тора «не на небесах и не за морем» (Дварим 30:12–13), — ведь она близко."
+      },
+      {
+        "he": "קָרוֹב",
+        "tr": "каров",
+        "t": "близко",
+        "root": "ק-ר-ב",
+        "note": "Тот же корень, что у слова «корбан» — жертва, которая приближает к Всевышнему."
+      },
+      {
+        "he": "אֵלֶיךָ",
+        "tr": "элеха",
+        "t": "к тебе",
+        "note": "Сказано в единственном числе — каждому, а не только мудрецам."
+      },
+      {
+        "he": "הַדָּבָר",
+        "tr": "ґа-давар",
+        "t": "это слово, это дело",
+        "root": "ד-ב-ר",
+        "note": "«Давар» — и слово, и вещь: Тора, которую говорят и делают."
+      },
+      {
+        "he": "מְאֹד",
+        "tr": "меод",
+        "t": "очень",
+        "note": "Алтер Ребе посвятил слову «очень» целую главу Тании (гл. 18)."
+      },
+      {
+        "he": "בְּפִיךָ",
+        "tr": "бе-фиха",
+        "t": "в устах твоих",
+        "root": "פ-ה",
+        "note": "Речь: учить Тору, молиться, говорить правду и добрые слова."
+      },
+      {
+        "he": "וּבִלְבָבְךָ",
+        "tr": "у-вильвавха",
+        "t": "и в сердце твоём",
+        "root": "ל-ב-ב",
+        "note": "Мысли и чувства: любовь к Всевышнему, вера, доброе сердце к людям."
+      },
+      {
+        "he": "לַעֲשֹׂתוֹ",
+        "tr": "лаасото",
+        "t": "чтобы исполнять его",
+        "root": "ע-ש-ה",
+        "note": "Действие — то, ради чего говорят и чувствуют."
+      }
     ],
     "kids": {
       "idea": "<p>Тора и мицвот лежат не на самой верхней полке, куда не дотянуться, — они совсем рядом с тобой! Исполнить их можно тремя «инструментами», которые всегда с тобой: <b>устами</b> (что я говорю), <b>сердцем</b> (что я чувствую и думаю) и <b>руками</b> (что я делаю). Бывает трудно — как малышу, который учится ходить. Но он падает и встаёт, потому что шаг уже совсем близко. И у тебя получится!</p>",
@@ -96,7 +141,7 @@
           "text": "Объяснение слова «очень»: даже тот, кому трудно постичь величие Всевышнего, может исполнять Тору устами и сердцем по-настоящему — благодаря «скрытой любви», которая есть в сердце каждого еврея в наследство от праотцев."
         }
       ],
-      "rebbe": "<p>Ребе включил этот стих в «12 псуким», которые просил знать наизусть каждого еврейского ребёнка, — тот самый стих, на котором Алтер Ребе построил Танию. Смысл для ребёнка — тот же, что в Тании: исполнять Тору — по силам каждому, ведь мысль, речь и действие («три одеяния души», Тания, гл. 4) в его руках.</p><p><i>Точную ссылку на беседу Ребе об этом стихе нужно сверить.</i></p>",
+      "rebbe": "<p>Этот стих — среди первых шести псуким, которые Ребе предложил в Рош ходеш Ияр 5736 года, в «Год воспитания»: дети должны стать воспитателями и самих себя, и других детей (по статье р. Нафтоли Ґерца Певзнера, «The Chabad House Compass», Таммуз 5786). Это тот самый стих, на котором Алтер Ребе построил Танию, и смысл для ребёнка — тот же: исполнять Тору по силам каждому, ведь мысль, речь и действие («три одеяния души», Тания, гл. 4) в его руках.</p><p><i>Точную ссылку на беседу Ребе об этом стихе нужно сверить.</i></p>",
       "practice": "<p>Выберите на этой неделе по одной мицве в каждой из трёх областей: одно слово (например, не говорить о других плохо), одну мысль (несколько минут подумать о величии Всевышнего перед молитвой, как советует Тания) и одно дело. Отмечайте каждый вечер, что получилось.</p>",
       "questions": [
         "Рамбан и Сфорно читают стих как обещание о тшуве, Раши — как слова о всей Торе. Что меняет каждое прочтение?",
@@ -113,14 +158,59 @@
     "translit": "Ki karov eilecha hadavar me'od, beficha u'vilvavcha la'asoto.",
     "translation": "For the thing is very close to you — in your mouth and in your heart, to do it.",
     "words": [
-      { "he": "כִּי", "tr": "ki", "t": "for, because", "note": "Links the verse to the ones before: the Torah is “not in heaven” and “not beyond the sea” (Devarim 30:12–13) — for it is close." },
-      { "he": "קָרוֹב", "tr": "karov", "t": "close", "root": "ק-ר-ב", "note": "The same root as “korban” — an offering that brings one close to Hashem." },
-      { "he": "אֵלֶיךָ", "tr": "eilecha", "t": "to you", "note": "Said in the singular — to each person, not only to the sages." },
-      { "he": "הַדָּבָר", "tr": "hadavar", "t": "the word, the thing", "root": "ד-ב-ר", "note": "“Davar” is both a word and a thing: Torah that one says and does." },
-      { "he": "מְאֹד", "tr": "me'od", "t": "very", "note": "The Alter Rebbe devoted a whole chapter of Tanya (ch. 18) to the word “very.”" },
-      { "he": "בְּפִיךָ", "tr": "beficha", "t": "in your mouth", "root": "פ-ה", "note": "Speech: learning Torah, prayer, telling the truth, kind words." },
-      { "he": "וּבִלְבָבְךָ", "tr": "u'vilvavcha", "t": "and in your heart", "root": "ל-ב-ב", "note": "Thoughts and feelings: love of Hashem, faith, a kind heart toward people." },
-      { "he": "לַעֲשֹׂתוֹ", "tr": "la'asoto", "t": "to do it", "root": "ע-ש-ה", "note": "Action — the goal of speaking and feeling." }
+      {
+        "he": "כִּי",
+        "tr": "ki",
+        "t": "for, because",
+        "note": "Links the verse to the ones before: the Torah is “not in heaven” and “not beyond the sea” (Devarim 30:12–13) — for it is close."
+      },
+      {
+        "he": "קָרוֹב",
+        "tr": "karov",
+        "t": "close",
+        "root": "ק-ר-ב",
+        "note": "The same root as “korban” — an offering that brings one close to Hashem."
+      },
+      {
+        "he": "אֵלֶיךָ",
+        "tr": "eilecha",
+        "t": "to you",
+        "note": "Said in the singular — to each person, not only to the sages."
+      },
+      {
+        "he": "הַדָּבָר",
+        "tr": "hadavar",
+        "t": "the word, the thing",
+        "root": "ד-ב-ר",
+        "note": "“Davar” is both a word and a thing: Torah that one says and does."
+      },
+      {
+        "he": "מְאֹד",
+        "tr": "me'od",
+        "t": "very",
+        "note": "The Alter Rebbe devoted a whole chapter of Tanya (ch. 18) to the word “very.”"
+      },
+      {
+        "he": "בְּפִיךָ",
+        "tr": "beficha",
+        "t": "in your mouth",
+        "root": "פ-ה",
+        "note": "Speech: learning Torah, prayer, telling the truth, kind words."
+      },
+      {
+        "he": "וּבִלְבָבְךָ",
+        "tr": "u'vilvavcha",
+        "t": "and in your heart",
+        "root": "ל-ב-ב",
+        "note": "Thoughts and feelings: love of Hashem, faith, a kind heart toward people."
+      },
+      {
+        "he": "לַעֲשֹׂתוֹ",
+        "tr": "la'asoto",
+        "t": "to do it",
+        "root": "ע-ש-ה",
+        "note": "Action — the goal of speaking and feeling."
+      }
     ],
     "kids": {
       "idea": "<p>The Torah and mitzvot are not on the very top shelf where you can’t reach — they are right next to you! You can do them with three “tools” you always have: your <b>mouth</b> (what I say), your <b>heart</b> (what I feel and think) and your <b>hands</b> (what I do). Sometimes it is hard — like a baby learning to walk. But the baby falls and gets up again, because the next step is so close. You can do it too!</p>",
@@ -202,7 +292,7 @@
           "text": "Explaining the word “very”: even one who finds it hard to grasp Hashem’s greatness can keep the Torah with mouth and heart in truth — through the “hidden love” in every Jewish heart, an inheritance from the Patriarchs."
         }
       ],
-      "rebbe": "<p>The Rebbe included this verse in the “12 Pesukim” he asked every Jewish child to know by heart — the very verse on which the Alter Rebbe built the Tanya. The message for a child is the same as in Tanya: keeping the Torah is within everyone’s reach, because thought, speech and action (the “three garments of the soul,” Tanya ch. 4) are in one’s own hands.</p><p><i>The exact reference to a talk of the Rebbe on this verse still needs to be checked.</i></p>",
+      "rebbe": "<p>This verse is among the first six pesukim the Rebbe introduced on Rosh Chodesh Iyar 5736, the “Year of Education”: children should become educators of themselves and of other children (from an article by R. Naftoli Hertz Pewzner, The Chabad House Compass, Tammuz 5786). It is the very verse on which the Alter Rebbe built the Tanya, and its message for a child is the same: keeping the Torah is within everyone’s reach, because thought, speech and action (the “three garments of the soul,” Tanya ch. 4) are in one’s own hands.</p><p><i>The exact reference to a talk of the Rebbe on this verse still needs to be checked.</i></p>",
       "practice": "<p>This week, choose one mitzvah in each of the three areas: one word (for example, not speaking badly of others), one thought (a few minutes reflecting on Hashem’s greatness before prayer, as the Tanya advises) and one deed. Check each evening how it went.</p>",
       "questions": [
         "Ramban and Sforno read the verse as a promise about teshuvah, Rashi as a statement about the whole Torah. What does each reading change?",
@@ -219,14 +309,59 @@
     "translit": "Ki karow elecha ha-dawar meod, be-ficha u-wilwawcha laassoto.",
     "translation": "Denn das Wort ist dir ganz nah — in deinem Mund und in deinem Herzen, damit du es tust.",
     "words": [
-      { "he": "כִּי", "tr": "ki", "t": "denn, weil", "note": "Verbindet den Vers mit den Versen davor: Die Tora ist „nicht im Himmel“ und „nicht jenseits des Meeres“ (Dewarim 30,12–13) — denn sie ist nah." },
-      { "he": "קָרוֹב", "tr": "karow", "t": "nah", "root": "ק-ר-ב", "note": "Dieselbe Wurzel wie „Korban“ — ein Opfer, das einen G-tt näher bringt." },
-      { "he": "אֵלֶיךָ", "tr": "elecha", "t": "zu dir", "note": "In der Einzahl gesagt — zu jedem Einzelnen, nicht nur zu den Weisen." },
-      { "he": "הַדָּבָר", "tr": "ha-dawar", "t": "das Wort, die Sache", "root": "ד-ב-ר", "note": "„Dawar“ heißt Wort und Sache: Tora, die man sagt und tut." },
-      { "he": "מְאֹד", "tr": "meod", "t": "sehr", "note": "Der Alte Rebbe hat dem Wort „sehr“ ein ganzes Kapitel der Tanja gewidmet (Kap. 18)." },
-      { "he": "בְּפִיךָ", "tr": "be-ficha", "t": "in deinem Mund", "root": "פ-ה", "note": "Das Sprechen: Tora lernen, beten, die Wahrheit sagen, freundliche Worte." },
-      { "he": "וּבִלְבָבְךָ", "tr": "u-wilwawcha", "t": "und in deinem Herzen", "root": "ל-ב-ב", "note": "Gedanken und Gefühle: Liebe zu Haschem, Glaube, ein gutes Herz für die Menschen." },
-      { "he": "לַעֲשֹׂתוֹ", "tr": "laassoto", "t": "damit du es tust", "root": "ע-ש-ה", "note": "Das Tun — dafür spricht und fühlt man." }
+      {
+        "he": "כִּי",
+        "tr": "ki",
+        "t": "denn, weil",
+        "note": "Verbindet den Vers mit den Versen davor: Die Tora ist „nicht im Himmel“ und „nicht jenseits des Meeres“ (Dewarim 30,12–13) — denn sie ist nah."
+      },
+      {
+        "he": "קָרוֹב",
+        "tr": "karow",
+        "t": "nah",
+        "root": "ק-ר-ב",
+        "note": "Dieselbe Wurzel wie „Korban“ — ein Opfer, das einen G-tt näher bringt."
+      },
+      {
+        "he": "אֵלֶיךָ",
+        "tr": "elecha",
+        "t": "zu dir",
+        "note": "In der Einzahl gesagt — zu jedem Einzelnen, nicht nur zu den Weisen."
+      },
+      {
+        "he": "הַדָּבָר",
+        "tr": "ha-dawar",
+        "t": "das Wort, die Sache",
+        "root": "ד-ב-ר",
+        "note": "„Dawar“ heißt Wort und Sache: Tora, die man sagt und tut."
+      },
+      {
+        "he": "מְאֹד",
+        "tr": "meod",
+        "t": "sehr",
+        "note": "Der Alte Rebbe hat dem Wort „sehr“ ein ganzes Kapitel der Tanja gewidmet (Kap. 18)."
+      },
+      {
+        "he": "בְּפִיךָ",
+        "tr": "be-ficha",
+        "t": "in deinem Mund",
+        "root": "פ-ה",
+        "note": "Das Sprechen: Tora lernen, beten, die Wahrheit sagen, freundliche Worte."
+      },
+      {
+        "he": "וּבִלְבָבְךָ",
+        "tr": "u-wilwawcha",
+        "t": "und in deinem Herzen",
+        "root": "ל-ב-ב",
+        "note": "Gedanken und Gefühle: Liebe zu Haschem, Glaube, ein gutes Herz für die Menschen."
+      },
+      {
+        "he": "לַעֲשֹׂתוֹ",
+        "tr": "laassoto",
+        "t": "damit du es tust",
+        "root": "ע-ש-ה",
+        "note": "Das Tun — dafür spricht und fühlt man."
+      }
     ],
     "kids": {
       "idea": "<p>Die Tora und die Mizwot liegen nicht ganz oben im Regal, wo du nicht hinkommst — sie sind ganz nah bei dir! Du kannst sie mit drei „Werkzeugen“ tun, die du immer dabeihast: mit dem <b>Mund</b> (was ich sage), mit dem <b>Herzen</b> (was ich fühle und denke) und mit den <b>Händen</b> (was ich tue). Manchmal ist es schwer — wie bei einem Baby, das laufen lernt. Aber es fällt hin und steht wieder auf, denn der nächste Schritt ist ganz nah. Du schaffst das auch!</p>",
@@ -308,7 +443,7 @@
           "text": "Zum Wort „sehr“: Auch wer die Größe Haschems schwer erfasst, kann die Tora mit Mund und Herz wahrhaftig halten — durch die „verborgene Liebe“ in jedem jüdischen Herzen, ein Erbe der Väter."
         }
       ],
-      "rebbe": "<p>Der Rebbe nahm diesen Vers in die „12 Pessukim“ auf, die jedes jüdische Kind auswendig kennen sollte — genau den Vers, auf dem der Alte Rebbe die Tanja aufgebaut hat. Die Botschaft für ein Kind ist dieselbe wie in der Tanja: Die Tora zu halten, schafft jeder, denn Denken, Sprechen und Tun (die „drei Gewänder der Seele“, Tanja Kap. 4) sind in seiner Hand.</p><p><i>Die genaue Quelle einer Rede des Rebbe zu diesem Vers muss noch geprüft werden.</i></p>",
+      "rebbe": "<p>Dieser Vers gehört zu den ersten sechs Pessukim, die der Rebbe an Rosch Chodesch Ijar 5736 einführte, im „Jahr der Erziehung“: Kinder sollen Erzieher ihrer selbst und anderer Kinder werden (nach einem Artikel von R. Naftoli Herz Pewzner, The Chabad House Compass, Tammus 5786). Es ist genau der Vers, auf dem der Alte Rebbe die Tanja aufgebaut hat, und die Botschaft für ein Kind ist dieselbe: Die Tora zu halten, schafft jeder, denn Denken, Sprechen und Tun (die „drei Gewänder der Seele“, Tanja Kap. 4) sind in seiner Hand.</p><p><i>Die genaue Quelle einer Rede des Rebbe zu diesem Vers muss noch geprüft werden.</i></p>",
       "practice": "<p>Wähle diese Woche in jedem der drei Bereiche eine Mizwa: ein Wort (zum Beispiel nicht schlecht über andere reden), einen Gedanken (vor dem Gebet ein paar Minuten über die Größe Haschems nachdenken, wie die Tanja rät) und eine Tat. Schau jeden Abend, wie es gelaufen ist.</p>",
       "questions": [
         "Ramban und Sforno lesen den Vers als Verheißung der Teschuwa, Raschi als Aussage über die ganze Tora. Was ändert jede Lesart?",

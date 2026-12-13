@@ -7,18 +7,85 @@
     "translit": "Ве-ґине Ашем ницав алав, у-мло хол ґа-арец кводо, у-мабит алав у-вохен клайот ва-лев им овдо ка-рауй.",
     "translation": "И вот Г-сподь стоит над ним, и вся земля полна славы Его, и Он смотрит на него и испытывает его почки и сердце — служит ли он Ему как подобает.",
     "words": [
-      { "he": "וְהִנֵּה", "tr": "ве-ґине", "t": "и вот", "root": "ה-נ-ה", "note": "Слово «смотри!»: это происходит прямо сейчас." },
-      { "he": "ה׳", "tr": "Ашем", "t": "Г-сподь (Имя Всевышнего)", "note": "Имя Всевышнего; читаем «Ашем»." },
-      { "he": "נִצָּב", "tr": "ницав", "t": "стоит", "root": "נ-צ-ב", "note": "Как во сне Яакова: «и вот Г-сподь стоит над ним» (Берешит 28:13)." },
-      { "he": "עָלָיו,", "tr": "алав", "t": "над ним", "note": "Над каждым человеком лично. Раши: «чтобы охранять его»." },
-      { "he": "וּמְלֹא כָל הָאָרֶץ", "tr": "у-мло хол ґа-арец", "t": "и полна вся земля", "root": "מ-ל-א", "note": "Слова ангелов у пророка Йешаяґу (6:3) — их говорят в Кдуше." },
-      { "he": "כְּבוֹדוֹ,", "tr": "кводо", "t": "славы Его", "root": "כ-ב-ד", "note": "Нет места, где Его нет." },
-      { "he": "וּמַבִּיט עָלָיו", "tr": "у-мабит алав", "t": "и смотрит на него", "root": "נ-ב-ט", "note": "Не просто видит, а смотрит внимательно." },
-      { "he": "וּבוֹחֵן", "tr": "у-вохен", "t": "и испытывает, проверяет", "root": "ב-ח-ן", "note": "Как у пророка Йермияґу: «испытывающий почки и сердце» (11:20)." },
-      { "he": "כְּלָיוֹת וָלֵב", "tr": "клайот ва-лев", "t": "почки и сердце", "note": "В Танахе «почки» — сокровенные мысли, «сердце» — чувства. Всевышний видит то, чего не видит никто." },
-      { "he": "אִם", "tr": "им", "t": "ли, если" },
-      { "he": "עוֹבְדוֹ", "tr": "овдо", "t": "служит Ему", "root": "ע-ב-ד", "note": "«Авода» — служение: учёба, молитва, мицвот." },
-      { "he": "כָּרָאוּי", "tr": "ка-рауй", "t": "как подобает", "root": "ר-א-ה", "note": "Как надо — со всеми подробностями." }
+      {
+        "he": "וְהִנֵּה",
+        "tr": "ве-ґине",
+        "t": "и вот",
+        "root": "ה-נ-ה",
+        "note": "Слово «смотри!»: это происходит прямо сейчас."
+      },
+      {
+        "he": "ה׳",
+        "tr": "Ашем",
+        "t": "Г-сподь (Имя Всевышнего)",
+        "note": "Имя Всевышнего; читаем «Ашем»."
+      },
+      {
+        "he": "נִצָּב",
+        "tr": "ницав",
+        "t": "стоит",
+        "root": "נ-צ-ב",
+        "note": "Как во сне Яакова: «и вот Г-сподь стоит над ним» (Берешит 28:13)."
+      },
+      {
+        "he": "עָלָיו,",
+        "tr": "алав",
+        "t": "над ним",
+        "note": "Над каждым человеком лично. Раши: «чтобы охранять его»."
+      },
+      {
+        "he": "וּמְלֹא כָל הָאָרֶץ",
+        "tr": "у-мло хол ґа-арец",
+        "t": "и полна вся земля",
+        "root": "מ-ל-א",
+        "note": "Слова ангелов у пророка Йешаяґу (6:3) — их говорят в Кдуше."
+      },
+      {
+        "he": "כְּבוֹדוֹ,",
+        "tr": "кводо",
+        "t": "славы Его",
+        "root": "כ-ב-ד",
+        "note": "Нет места, где Его нет."
+      },
+      {
+        "he": "וּמַבִּיט עָלָיו",
+        "tr": "у-мабит алав",
+        "t": "и смотрит на него",
+        "root": "נ-ב-ט",
+        "note": "Не просто видит, а смотрит внимательно."
+      },
+      {
+        "he": "וּבוֹחֵן",
+        "tr": "у-вохен",
+        "t": "и испытывает, проверяет",
+        "root": "ב-ח-ן",
+        "note": "Как у пророка Йермияґу: «испытывающий почки и сердце» (11:20)."
+      },
+      {
+        "he": "כְּלָיוֹת וָלֵב",
+        "tr": "клайот ва-лев",
+        "t": "почки и сердце",
+        "note": "В Танахе «почки» — сокровенные мысли, «сердце» — чувства. Всевышний видит то, чего не видит никто."
+      },
+      {
+        "he": "אִם",
+        "tr": "им",
+        "t": "ли, если"
+      },
+      {
+        "he": "עוֹבְדוֹ",
+        "tr": "овдо",
+        "t": "служит Ему",
+        "root": "ע-ב-ד",
+        "note": "«Авода» — служение: учёба, молитва, мицвот."
+      },
+      {
+        "he": "כָּרָאוּי",
+        "tr": "ка-рауй",
+        "t": "как подобает",
+        "root": "ר-א-ה",
+        "note": "Как надо — со всеми подробностями."
+      }
     ],
     "kids": {
       "idea": "<p>Самый мощный рентген видит кости, а самый умный компьютер — какие части мозга работают. Но прочитать мысли и чувства не может никакая машина. А Всевышний видит каждое твоё доброе желание — даже если не получилось. Он замечает каждую мелочь: поправленный рукав, браху перед едой, улыбку другу. Он стоит рядом с тобой не как сторож, а как Царь, которому ты дорог.</p>",
@@ -31,6 +98,10 @@
         {
           "title": "Царь, который отложил все дела",
           "text": "<p>Представь: великий Царь правит огромным царством — небом и землёй, всеми мирами. И вдруг Он откладывает все дела и смотрит только на тебя. Ждёт, что ты скажешь в молитве, как прочитаешь браху, как поможешь младшему брату.</p><p>Так объясняет Алтер Ребе в книге Тания (гл. 41): Всевышний — Царь всех миров, но Он «оставляет» высшие и низшие миры и делает Себя Царём над Своим народом — и над каждым человеком лично. Поэтому каждый должен сказать: «Ради меня создан мир».</p><p>Это не страшно — это огромная честь! Когда знаешь, что Царь смотрит, хочется сделать всё как можно лучше.</p>"
+        },
+        {
+          "title": "Сказать правду — когда Царь рядом",
+          "text": "<p>Мальчик проголодался и съел булочку, не омыв руки и не сказав браху. Вечером папа спрашивает: «А ты помыл руки перед едой?» Мальчику хочется сказать «да». Но он вспоминает: «Ве-ґине Ашем ницав алав» — Всевышний стоит рядом. Не чтобы поймать, а потому что Он хочет радоваться им и Он на его стороне.</p><p>«Нет, папа, я забыл», — говорит мальчик. И ему сразу становится легко. Ребе объяснял детям: та ошибка уже позади, а мицва <b>сейчас</b> — сказать правду. А желание соврать — это йецер ґа-ра, «чужой», который пытается пробраться внутрь. Это не ты!</p>"
         },
         {
           "title": "Как проверяли свидетелей новой луны",
@@ -95,7 +166,7 @@
           "text": "«Я ставлю Г-спода перед собой всегда» — великое правило Торы. Человек ведёт себя иначе, когда сидит перед великим царём; тем более когда помнит, что Царь царей, «Чья слава наполняет всю землю», стоит над ним и видит его дела, — тогда к нему приходит трепет, и он не стыдится насмешников."
         }
       ],
-      "rebbe": "<p>Ребе включил эти слова Тании в «12 псуким» для детей: ребёнок, как и взрослый, может жить с ощущением, что Царь стоит рядом и смотрит на него, — и потому вести себя достойно и в мелочах. В самой главе 41 видно, что речь не о страхе наказания, а о близости и чести: Царь всех миров делает Себя Царём над этим человеком.</p><p><i>Точную ссылку на беседу Ребе об этих словах нужно сверить.</i></p>",
+      "rebbe": "<p>Эти слова Тании — среди первых шести псуким, которые Ребе предложил детям в Рош ходеш Ияр 5736 года. Как Ребе объяснял их детям, рассказывает статья р. Нафтоли Ґерца Певзнера («The Chabad House Compass», Таммуз 5786):</p><p><b>Всевышний — на твоей стороне.</b> На детском собрании во второй день Рош ходеш Элул 5743 года Ребе говорил о ребёнке, который поел, не омыв руки и не сказав браху, и теперь его спрашивают, что было. Мицва сейчас — сказать правду: Всевышний здесь, рядом, Он хочет радоваться тобой и Он — на твоей стороне. «Ве-ґине Ашем ницав алав» — не надзиратель, а Тот, Кто ждёт от тебя хорошего.</p><p><b>Йецер ґа-ра — чужой.</b> Детям Ребе описывал дурное начало как постороннего, который пытается пробраться внутрь, — а не как самого ребёнка (Торат Менахем 5744, т. 3, с. 1846–1848). Ребёнок, который знает, что Царь стоит рядом, может сказать этому «чужому»: «Это не я».</p><p><i>Сами беседы по тексту «Торат Менахем» нужно сверить.</i></p>",
       "practice": "<p>Перед молитвой, перед уроком Торы или перед тем как надеть тфилин — остановитесь на полминуты и скажите себе эти слова: «И вот Г-сподь стоит надо мной…» Так советует сам Алтер Ребе в главе 41.</p>",
       "questions": [
         "Почему Алтер Ребе начинает с трепета, а не с любви? Что значит образ двух крыльев?",
@@ -112,18 +183,85 @@
     "translit": "Vehinei Hashem nitzav alav, umelo chol ha’aretz kevodo, umabit alav uvochen kelayot valev im ovdo kara’ui.",
     "translation": "And behold, Hashem stands over him, and the whole earth is full of His glory, and He looks upon him and searches his kidneys and heart — whether he serves Him as is fitting.",
     "words": [
-      { "he": "וְהִנֵּה", "tr": "vehinei", "t": "and behold", "root": "ה-נ-ה", "note": "A word that says “look!”: it is happening right now." },
-      { "he": "ה׳", "tr": "Hashem", "t": "G-d (the Name of Hashem)", "note": "The Name of G-d; we read it “Hashem.”" },
-      { "he": "נִצָּב", "tr": "nitzav", "t": "stands", "root": "נ-צ-ב", "note": "As in Yaakov’s dream: “and behold, Hashem stood over him” (Bereishit 28:13)." },
-      { "he": "עָלָיו,", "tr": "alav", "t": "over him", "note": "Over each person personally. Rashi: “to guard him.”" },
-      { "he": "וּמְלֹא כָל הָאָרֶץ", "tr": "umelo chol ha’aretz", "t": "and the whole earth is full", "root": "מ-ל-א", "note": "The words of the angels in Yeshayahu (6:3), said in Kedushah." },
-      { "he": "כְּבוֹדוֹ,", "tr": "kevodo", "t": "of His glory", "root": "כ-ב-ד", "note": "There is no place without Him." },
-      { "he": "וּמַבִּיט עָלָיו", "tr": "umabit alav", "t": "and looks upon him", "root": "נ-ב-ט", "note": "Not just sees — looks closely." },
-      { "he": "וּבוֹחֵן", "tr": "uvochen", "t": "and searches, examines", "root": "ב-ח-ן", "note": "As in Yirmiyahu: “Who searches the kidneys and the heart” (11:20)." },
-      { "he": "כְּלָיוֹת וָלֵב", "tr": "kelayot valev", "t": "kidneys and heart", "note": "In Tanach the “kidneys” are one’s innermost thoughts, the “heart” one’s feelings. Hashem sees what no one else sees." },
-      { "he": "אִם", "tr": "im", "t": "whether, if" },
-      { "he": "עוֹבְדוֹ", "tr": "ovdo", "t": "he serves Him", "root": "ע-ב-ד", "note": "“Avodah” — service: learning, prayer, mitzvot." },
-      { "he": "כָּרָאוּי", "tr": "kara’ui", "t": "as is fitting", "root": "ר-א-ה", "note": "The right way — with all the details." }
+      {
+        "he": "וְהִנֵּה",
+        "tr": "vehinei",
+        "t": "and behold",
+        "root": "ה-נ-ה",
+        "note": "A word that says “look!”: it is happening right now."
+      },
+      {
+        "he": "ה׳",
+        "tr": "Hashem",
+        "t": "G-d (the Name of Hashem)",
+        "note": "The Name of G-d; we read it “Hashem.”"
+      },
+      {
+        "he": "נִצָּב",
+        "tr": "nitzav",
+        "t": "stands",
+        "root": "נ-צ-ב",
+        "note": "As in Yaakov’s dream: “and behold, Hashem stood over him” (Bereishit 28:13)."
+      },
+      {
+        "he": "עָלָיו,",
+        "tr": "alav",
+        "t": "over him",
+        "note": "Over each person personally. Rashi: “to guard him.”"
+      },
+      {
+        "he": "וּמְלֹא כָל הָאָרֶץ",
+        "tr": "umelo chol ha’aretz",
+        "t": "and the whole earth is full",
+        "root": "מ-ל-א",
+        "note": "The words of the angels in Yeshayahu (6:3), said in Kedushah."
+      },
+      {
+        "he": "כְּבוֹדוֹ,",
+        "tr": "kevodo",
+        "t": "of His glory",
+        "root": "כ-ב-ד",
+        "note": "There is no place without Him."
+      },
+      {
+        "he": "וּמַבִּיט עָלָיו",
+        "tr": "umabit alav",
+        "t": "and looks upon him",
+        "root": "נ-ב-ט",
+        "note": "Not just sees — looks closely."
+      },
+      {
+        "he": "וּבוֹחֵן",
+        "tr": "uvochen",
+        "t": "and searches, examines",
+        "root": "ב-ח-ן",
+        "note": "As in Yirmiyahu: “Who searches the kidneys and the heart” (11:20)."
+      },
+      {
+        "he": "כְּלָיוֹת וָלֵב",
+        "tr": "kelayot valev",
+        "t": "kidneys and heart",
+        "note": "In Tanach the “kidneys” are one’s innermost thoughts, the “heart” one’s feelings. Hashem sees what no one else sees."
+      },
+      {
+        "he": "אִם",
+        "tr": "im",
+        "t": "whether, if"
+      },
+      {
+        "he": "עוֹבְדוֹ",
+        "tr": "ovdo",
+        "t": "he serves Him",
+        "root": "ע-ב-ד",
+        "note": "“Avodah” — service: learning, prayer, mitzvot."
+      },
+      {
+        "he": "כָּרָאוּי",
+        "tr": "kara’ui",
+        "t": "as is fitting",
+        "root": "ר-א-ה",
+        "note": "The right way — with all the details."
+      }
     ],
     "kids": {
       "idea": "<p>The strongest X-ray sees bones, and the smartest computer sees which parts of the brain are working. But no machine can read thoughts and feelings. Hashem sees every good wish you have — even if it didn’t work out. He notices every little thing: a sleeve pulled down, a brachah before eating, a smile to a friend. He stands beside you not like a guard, but like a King Who loves you.</p>",
@@ -136,6 +274,10 @@
         {
           "title": "The King Who Put Everything Aside",
           "text": "<p>Imagine: a great King rules an enormous kingdom — heaven and earth, all the worlds. And suddenly He puts everything aside and looks only at you. He waits to hear what you will say in your prayer, how you will say a brachah, how you will help your little brother.</p><p>That is how the Alter Rebbe explains it in the Tanya (ch. 41): Hashem is King of all the worlds, yet He “leaves” the upper and lower worlds and makes Himself King over His people — and over each person personally. That is why everyone must say, “The world was created for me.”</p><p>That is not scary — it is a great honor! When you know the King is watching, you want to do everything as well as you can.</p>"
+        },
+        {
+          "title": "Telling the Truth — When the King Is Near",
+          "text": "<p>A boy got hungry and ate a roll without washing his hands or saying a brachah. In the evening his father asks, “Did you wash before eating?” The boy wants to say “yes.” But he remembers: “Vehinei Hashem nitzav alav” — Hashem is standing right here. Not to catch him, but because He wants to have nachas from him, and He is on his side.</p><p>“No, Abba, I forgot,” says the boy — and right away he feels light. The Rebbe explained to children: that mistake is already behind you, and the mitzvah <b>now</b> is to tell the truth. And the wish to lie is the yetzer hara, an “outsider” trying to sneak in. That’s not you!</p>"
         },
         {
           "title": "How the Witnesses of the New Moon Were Checked",
@@ -200,7 +342,7 @@
           "text": "“I set Hashem before me always” is a great principle of the Torah. A person behaves differently when sitting before a great king; how much more so when he remembers that the King of kings, “Whose glory fills the whole earth,” stands over him and sees his deeds — then awe comes to him, and he is not ashamed before those who mock him."
         }
       ],
-      "rebbe": "<p>The Rebbe included these words of the Tanya in the “12 Pesukim” for children: a child, like an adult, can live with the feeling that the King stands beside him and looks at him — and therefore behave with dignity even in small things. Chapter 41 itself shows that this is not about fear of punishment but about closeness and honor: the King of all worlds makes Himself King over this very person.</p><p><i>The exact reference to a talk of the Rebbe on these words still needs to be checked.</i></p>",
+      "rebbe": "<p>These words of the Tanya are among the first six pesukim the Rebbe gave children on Rosh Chodesh Iyar 5736. How the Rebbe explained them to children is described in an article by R. Naftoli Hertz Pewzner (The Chabad House Compass, Tammuz 5786):</p><p><b>Hashem is on your side.</b> At a children’s rally on the second day of Rosh Chodesh Elul 5743, the Rebbe spoke of a child who ate without washing his hands or saying a brachah, and is now asked what happened. The mitzvah now is to tell the truth: Hashem is right here, He wants to have nachas from you, and He is on your side. “Vehinei Hashem nitzav alav” — not a warden, but the One Who expects good from you.</p><p><b>The yetzer hara is an outsider.</b> To children the Rebbe described the evil inclination as an intruder trying to get in from outside — not as the child himself (Toras Menachem 5744, vol. 3, pp. 1846–1848). A child who knows the King stands beside him can tell that “outsider”: “That’s not me.”</p><p><i>The talks themselves still need to be checked in the text of Toras Menachem.</i></p>",
       "practice": "<p>Before prayer, before a Torah class or before putting on tefillin, pause for half a minute and say these words to yourself: “And behold, Hashem stands over me…” This is the Alter Rebbe’s own advice in chapter 41.</p>",
       "questions": [
         "Why does the Alter Rebbe begin with awe rather than love? What does the image of two wings mean?",
@@ -217,18 +359,85 @@
     "translit": "We-hine Haschem nizaw alaw, u-melo chol ha-arez kewodo, u-mabit alaw u-wochen kelajot wa-lew im owdo ka-raui.",
     "translation": "Und siehe, Haschem steht über ihm, und die ganze Erde ist voll Seiner Herrlichkeit, und Er schaut auf ihn und prüft seine Nieren und sein Herz — ob er Ihm dient, wie es sich gehört.",
     "words": [
-      { "he": "וְהִנֵּה", "tr": "we-hine", "t": "und siehe", "root": "ה-נ-ה", "note": "Ein Wort, das „schau!“ sagt: Es geschieht genau jetzt." },
-      { "he": "ה׳", "tr": "Haschem", "t": "der Ewige (Name G-ttes)", "note": "Der Name G-ttes; wir lesen „Haschem“." },
-      { "he": "נִצָּב", "tr": "nizaw", "t": "steht", "root": "נ-צ-ב", "note": "Wie in Jaakows Traum: „und siehe, der Ewige stand über ihm“ (Bereschit 28,13)." },
-      { "he": "עָלָיו,", "tr": "alaw", "t": "über ihm", "note": "Über jedem Menschen persönlich. Raschi: „um ihn zu behüten“." },
-      { "he": "וּמְלֹא כָל הָאָרֶץ", "tr": "u-melo chol ha-arez", "t": "und voll ist die ganze Erde", "root": "מ-ל-א", "note": "Die Worte der Engel bei Jeschajahu (6,3) — wir sagen sie in der Keduscha." },
-      { "he": "כְּבוֹדוֹ,", "tr": "kewodo", "t": "Seiner Herrlichkeit", "root": "כ-ב-ד", "note": "Es gibt keinen Ort ohne Ihn." },
-      { "he": "וּמַבִּיט עָלָיו", "tr": "u-mabit alaw", "t": "und schaut auf ihn", "root": "נ-ב-ט", "note": "Nicht nur sehen — genau hinschauen." },
-      { "he": "וּבוֹחֵן", "tr": "u-wochen", "t": "und prüft", "root": "ב-ח-ן", "note": "Wie bei Jirmejahu: „der die Nieren und das Herz prüft“ (11,20)." },
-      { "he": "כְּלָיוֹת וָלֵב", "tr": "kelajot wa-lew", "t": "Nieren und Herz", "note": "Im Tanach sind die „Nieren“ die innersten Gedanken und das „Herz“ die Gefühle. Haschem sieht, was niemand sonst sieht." },
-      { "he": "אִם", "tr": "im", "t": "ob, wenn" },
-      { "he": "עוֹבְדוֹ", "tr": "owdo", "t": "er dient Ihm", "root": "ע-ב-ד", "note": "„Awoda“ — Dienst: Lernen, Gebet, Mizwot." },
-      { "he": "כָּרָאוּי", "tr": "ka-raui", "t": "wie es sich gehört", "root": "ר-א-ה", "note": "Richtig — mit allen Einzelheiten." }
+      {
+        "he": "וְהִנֵּה",
+        "tr": "we-hine",
+        "t": "und siehe",
+        "root": "ה-נ-ה",
+        "note": "Ein Wort, das „schau!“ sagt: Es geschieht genau jetzt."
+      },
+      {
+        "he": "ה׳",
+        "tr": "Haschem",
+        "t": "der Ewige (Name G-ttes)",
+        "note": "Der Name G-ttes; wir lesen „Haschem“."
+      },
+      {
+        "he": "נִצָּב",
+        "tr": "nizaw",
+        "t": "steht",
+        "root": "נ-צ-ב",
+        "note": "Wie in Jaakows Traum: „und siehe, der Ewige stand über ihm“ (Bereschit 28,13)."
+      },
+      {
+        "he": "עָלָיו,",
+        "tr": "alaw",
+        "t": "über ihm",
+        "note": "Über jedem Menschen persönlich. Raschi: „um ihn zu behüten“."
+      },
+      {
+        "he": "וּמְלֹא כָל הָאָרֶץ",
+        "tr": "u-melo chol ha-arez",
+        "t": "und voll ist die ganze Erde",
+        "root": "מ-ל-א",
+        "note": "Die Worte der Engel bei Jeschajahu (6,3) — wir sagen sie in der Keduscha."
+      },
+      {
+        "he": "כְּבוֹדוֹ,",
+        "tr": "kewodo",
+        "t": "Seiner Herrlichkeit",
+        "root": "כ-ב-ד",
+        "note": "Es gibt keinen Ort ohne Ihn."
+      },
+      {
+        "he": "וּמַבִּיט עָלָיו",
+        "tr": "u-mabit alaw",
+        "t": "und schaut auf ihn",
+        "root": "נ-ב-ט",
+        "note": "Nicht nur sehen — genau hinschauen."
+      },
+      {
+        "he": "וּבוֹחֵן",
+        "tr": "u-wochen",
+        "t": "und prüft",
+        "root": "ב-ח-ן",
+        "note": "Wie bei Jirmejahu: „der die Nieren und das Herz prüft“ (11,20)."
+      },
+      {
+        "he": "כְּלָיוֹת וָלֵב",
+        "tr": "kelajot wa-lew",
+        "t": "Nieren und Herz",
+        "note": "Im Tanach sind die „Nieren“ die innersten Gedanken und das „Herz“ die Gefühle. Haschem sieht, was niemand sonst sieht."
+      },
+      {
+        "he": "אִם",
+        "tr": "im",
+        "t": "ob, wenn"
+      },
+      {
+        "he": "עוֹבְדוֹ",
+        "tr": "owdo",
+        "t": "er dient Ihm",
+        "root": "ע-ב-ד",
+        "note": "„Awoda“ — Dienst: Lernen, Gebet, Mizwot."
+      },
+      {
+        "he": "כָּרָאוּי",
+        "tr": "ka-raui",
+        "t": "wie es sich gehört",
+        "root": "ר-א-ה",
+        "note": "Richtig — mit allen Einzelheiten."
+      }
     ],
     "kids": {
       "idea": "<p>Das stärkste Röntgengerät sieht die Knochen, und der klügste Computer sieht, welche Teile des Gehirns arbeiten. Aber keine Maschine kann Gedanken und Gefühle lesen. Haschem sieht jeden guten Wunsch von dir — auch wenn es nicht geklappt hat. Er bemerkt jede Kleinigkeit: einen heruntergezogenen Ärmel, eine Bracha vor dem Essen, ein Lächeln für einen Freund. Er steht neben dir nicht wie ein Wächter, sondern wie ein König, der dich lieb hat.</p>",
@@ -241,6 +450,10 @@
         {
           "title": "Der König, der alles beiseitelegte",
           "text": "<p>Stell dir vor: Ein großer König regiert ein riesiges Reich — Himmel und Erde, alle Welten. Und plötzlich legt Er alles beiseite und schaut nur auf dich. Er wartet, was du im Gebet sagst, wie du eine Bracha sprichst, wie du deinem kleinen Bruder hilfst.</p><p>So erklärt es der Alte Rebbe in der Tanja (Kap. 41): Haschem ist König aller Welten, und doch „lässt“ Er die oberen und unteren Welten und macht sich zum König über Sein Volk — und über jeden Menschen persönlich. Darum soll jeder sagen: „Für mich wurde die Welt erschaffen.“</p><p>Das ist nicht unheimlich — das ist eine große Ehre! Wenn du weißt, dass der König schaut, willst du alles so gut wie möglich machen.</p>"
+        },
+        {
+          "title": "Die Wahrheit sagen — wenn der König nah ist",
+          "text": "<p>Ein Junge hatte Hunger und aß ein Brötchen, ohne die Hände zu waschen und ohne Bracha. Am Abend fragt der Vater: „Hast du vor dem Essen die Hände gewaschen?“ Der Junge möchte „ja“ sagen. Aber er erinnert sich: „We-hine Haschem nizaw alaw“ — Haschem steht genau hier. Nicht um ihn zu erwischen, sondern weil Er Freude an ihm haben will und auf seiner Seite ist.</p><p>„Nein, Abba, ich hab’s vergessen“, sagt der Junge — und sofort fühlt er sich leicht. Der Rebbe erklärte Kindern: Der Fehler ist schon vorbei, und die Mizwa ist <b>jetzt</b>, die Wahrheit zu sagen. Und der Wunsch zu lügen ist der Jezer Hara, ein „Fremder“, der sich hineinschleichen will. Das bist nicht du!</p>"
         },
         {
           "title": "Wie man die Zeugen des Neumonds prüfte",
@@ -305,7 +518,7 @@
           "text": "„Ich stelle mir Haschem immer vor Augen“ ist eine große Regel der Tora. Ein Mensch benimmt sich anders, wenn er vor einem großen König sitzt; erst recht, wenn er daran denkt, dass der König der Könige, „dessen Herrlichkeit die ganze Erde erfüllt“, über ihm steht und seine Taten sieht — dann kommt die Ehrfurcht zu ihm, und er schämt sich nicht vor Spöttern."
         }
       ],
-      "rebbe": "<p>Der Rebbe nahm diese Worte der Tanja in die „12 Pessukim“ für Kinder auf: Ein Kind kann, wie ein Erwachsener, mit dem Gefühl leben, dass der König neben ihm steht und auf ihn schaut — und sich darum auch in kleinen Dingen würdig benehmen. Das Kapitel 41 selbst zeigt: Es geht nicht um Angst vor Strafe, sondern um Nähe und Ehre — der König aller Welten macht sich zum König über genau diesen Menschen.</p><p><i>Die genaue Quelle einer Rede des Rebbe zu diesen Worten muss noch geprüft werden.</i></p>",
+      "rebbe": "<p>Diese Worte der Tanja gehören zu den ersten sechs Pessukim, die der Rebbe den Kindern an Rosch Chodesch Ijar 5736 gab. Wie der Rebbe sie Kindern erklärte, beschreibt ein Artikel von R. Naftoli Herz Pewzner (The Chabad House Compass, Tammus 5786):</p><p><b>Haschem ist auf deiner Seite.</b> Bei einer Kinderversammlung am zweiten Tag von Rosch Chodesch Elul 5743 sprach der Rebbe von einem Kind, das gegessen hat, ohne die Hände zu waschen und ohne Bracha, und jetzt gefragt wird, was passiert ist. Die Mizwa ist jetzt, die Wahrheit zu sagen: Haschem ist hier, Er möchte Freude an dir haben, und Er ist auf deiner Seite. „We-hine Haschem nizaw alaw“ — kein Aufseher, sondern Der, der Gutes von dir erwartet.</p><p><b>Der Jezer Hara ist ein Fremder.</b> Kindern beschrieb der Rebbe den bösen Trieb als Eindringling, der von außen hineinwill — nicht als das Kind selbst (Toras Menachem 5744, Bd. 3, S. 1846–1848). Ein Kind, das weiß, dass der König neben ihm steht, kann diesem „Fremden“ sagen: „Das bin nicht ich.“</p><p><i>Die Reden selbst müssen noch im Text von Toras Menachem geprüft werden.</i></p>",
       "practice": "<p>Vor dem Gebet, vor dem Tora-Lernen oder bevor du Tefillin anlegst: Halte eine halbe Minute inne und sag dir diese Worte: „Und siehe, Haschem steht über mir…“ So rät es der Alte Rebbe selbst in Kapitel 41.</p>",
       "questions": [
         "Warum beginnt der Alte Rebbe mit Ehrfurcht und nicht mit Liebe? Was bedeutet das Bild der zwei Flügel?",
