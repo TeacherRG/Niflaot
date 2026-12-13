@@ -348,6 +348,13 @@ export function PsukimPage({ n: open }: { n?: number }) {
         <Adults text={text} />
       )}
 
+      <details className="p12-card p12-how" open={view === 'adults' && !open}>
+        <summary>
+          <b>👨‍👩‍👧 {t('ps.howT')}</b>
+        </summary>
+        <div dangerouslySetInnerHTML={html(t('ps.howBody'))} />
+      </details>
+
       <nav className="p12-pager">
         {n > 1 ? <a href={`#/psukim/${n - 1}`}>← {t('ps.prev')}</a> : <span />}
         {n < 12 ? <a href={`#/psukim/${n + 1}`}>{t('ps.next')} →</a> : <span />}

@@ -53,3 +53,5 @@
 .p12-rebbe{border-color:var(--tchelet);background:var(--tchelet-soft)}
 .p12-pager{display:flex;justify-content:space-between;margin:18px 0 6px}
 .p12-note{font-size:.82rem;color:var(--muted)}
+.p12-how summary{cursor:pointer;color:var(--tchelet-deep)}
+.p12-how small{color:var(--muted)}

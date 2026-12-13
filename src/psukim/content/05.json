@@ -1,0 +1,320 @@
+{
+  "ru": {
+    "name": "Ки каров",
+    "title": "Тора совсем близко",
+    "ref": "Дварим 30:14",
+    "value": "Тора по силам каждому: в словах, в сердце и в делах",
+    "translit": "Ки каров элеха ґа-давар меод, бе-фиха у-вильвавха лаасото.",
+    "translation": "Ведь очень близко к тебе это слово — в устах твоих и в сердце твоём, чтобы исполнять его.",
+    "words": [
+      { "he": "כִּי", "tr": "ки", "t": "ведь, потому что", "note": "Соединяет стих с предыдущими: Тора «не на небесах и не за морем» (Дварим 30:12–13), — ведь она близко." },
+      { "he": "קָרוֹב", "tr": "каров", "t": "близко", "root": "ק-ר-ב", "note": "Тот же корень, что у слова «корбан» — жертва, которая приближает к Всевышнему." },
+      { "he": "אֵלֶיךָ", "tr": "элеха", "t": "к тебе", "note": "Сказано в единственном числе — каждому, а не только мудрецам." },
+      { "he": "הַדָּבָר", "tr": "ґа-давар", "t": "это слово, это дело", "root": "ד-ב-ר", "note": "«Давар» — и слово, и вещь: Тора, которую говорят и делают." },
+      { "he": "מְאֹד", "tr": "меод", "t": "очень", "note": "Алтер Ребе посвятил слову «очень» целую главу Тании (гл. 18)." },
+      { "he": "בְּפִיךָ", "tr": "бе-фиха", "t": "в устах твоих", "root": "פ-ה", "note": "Речь: учить Тору, молиться, говорить правду и добрые слова." },
+      { "he": "וּבִלְבָבְךָ", "tr": "у-вильвавха", "t": "и в сердце твоём", "root": "ל-ב-ב", "note": "Мысли и чувства: любовь к Всевышнему, вера, доброе сердце к людям." },
+      { "he": "לַעֲשֹׂתוֹ", "tr": "лаасото", "t": "чтобы исполнять его", "root": "ע-ש-ה", "note": "Действие — то, ради чего говорят и чувствуют." }
+    ],
+    "kids": {
+      "idea": "<p>Тора и мицвот лежат не на самой верхней полке, куда не дотянуться, — они совсем рядом с тобой! Исполнить их можно тремя «инструментами», которые всегда с тобой: <b>устами</b> (что я говорю), <b>сердцем</b> (что я чувствую и думаю) и <b>руками</b> (что я делаю). Бывает трудно — как малышу, который учится ходить. Но он падает и встаёт, потому что шаг уже совсем близко. И у тебя получится!</p>",
+      "images": [
+        "<b>Как верхняя полка.</b> Кажется, банку с печеньем не достать. Но подставил табуретку — и достал! Мицва, которая кажется трудной, тоже по силам — нужно чуть-чуть постараться.",
+        "<b>Как малыш, который учится ходить.</b> Сначала он больше падает, чем стоит. Но он не сдаётся — и скоро бегает так, что не догонишь.",
+        "<b>Как объятие.</b> В книге Тания сказано: когда учишь Тору, ты будто обнимаешь Царя (гл. 4). Каждая мицва — как крепкое объятие с Всевышним.",
+        "<b>Как пульт и робот.</b> Робот слушается пульта. А у тебя «пульт» — внутри: голова решает, что скажут уста, что почувствует сердце и что сделают руки."
+      ],
+      "stories": [
+        {
+          "title": "Сначала «у-у-ух», потом «а-а-ах»",
+          "text": "<p>Стояла суровая русская зима. Один хасид хотел научить сына, как важна миква, и пошёл с ним к замёрзшему озеру за городом. Он пробил во льду прорубь и сказал: «Будет очень холодно. Но сразу после этого я закутаю тебя в тёплое одеяло».</p><p>Мальчик окунулся и закричал: «У-у-ух!» Отец тут же вытащил его, укутал — и сын блаженно выдохнул: «А-а-ах!»</p><p>«Запомни на всю жизнь, — сказал отец. — Смотри, что приходит первым. Если сначала „у-у-ух“, а потом „а-а-ах“ — ты поступил правильно: было трудно, зато радость надолго. А если сначала „а-а-ах“, а потом „у-у-ух“ — наверное, ты ошибся».</p>"
+        },
+        {
+          "title": "Самая близкая книга",
+          "text": "<p>Алтер Ребе написал книгу Тания для каждого еврея — для учёного и для простого человека. И на её первой странице он поставил именно этот стих: «Ведь очень близко к тебе это слово». А под ним пообещал объяснить, <b>как</b> это близко. Так что вся большая книга Тания — это объяснение нашего маленького стиха!</p>"
+        }
+      ],
+      "activities": [
+        {
+          "title": "🌍 Игра «Мир, полный мицвот»",
+          "text": "<p>Играют по кругу. Первый игрок встаёт рядом со вторым. Ведущий называет мицву, и оба наперегонки отвечают, чем её исполняют: <b>бе-фиха</b> (устами), <b>би-левавха</b> (сердцем) или <b>лаасото</b> (делом). Кто первым ответил верно — идёт к следующему игроку.</p><p>Мицвот для игры: говорить правду, молиться, сказать спасибо маме, не злословить, любить каждого еврея, не завидовать, верить во Всевышнего, давать цдаку, зажигать свечи Шабата, целовать мезузу, вернуть потерянную вещь, есть кошерное, сидеть в сукке, сказать слово Торы за столом.</p><p>Подсказка: некоторые мицвот подходят сразу к двум «инструментам» — например, молитва — и устами, и сердцем.</p>"
+        },
+        {
+          "title": "🤖 STEM: кто управляет роботом?",
+          "text": "<p>Постройте «робота» из друга: один даёт команды («шаг вперёд», «подними руку»), другой исполняет их буквально. Робот делает только то, что скажет пульт.</p><p>А теперь подумай: кто твой «пульт»? В Тании (гл. 17) сказано, что голова по природе управляет сердцем, устами и всеми частями тела. Ты сам решаешь, что сказать, что почувствовать и что сделать. Поэтому Тора и близко!</p>"
+        },
+        {
+          "title": "✍️ Три колонки",
+          "text": "<p>Раздели лист на три колонки: 👄 Уста, ❤️ Сердце, ✋ Руки. За день запиши в каждую хотя бы одну мицву, которую ты сделал. Вечером посмотри: сколько всего было близко!</p>"
+        },
+        {
+          "title": "📣 Речёвка",
+          "text": "<p>Хлопаем и повторяем: «<b>Бе-фиха</b> — что я говорю! <b>У-вильвавха</b> — что я чувствую! <b>Лаасото</b> — что я делаю!» Каждый раз быстрее.</p>"
+        }
+      ],
+      "questions": [
+        "Какие три «инструмента» человека названы в этом стихе?",
+        "Тора и мицвот — только для особенных людей или для каждого?",
+        "Назови мицву, которая кажется тебе трудной. Что поможет сделать её «близкой»?",
+        "Чем отличается «сначала у-у-ух, потом а-а-ах» от «сначала а-а-ах, потом у-у-ух»?"
+      ],
+      "mission": "Сегодня останови одно недоброе слово или каприз — и вместо него скажи или сделай что-то хорошее. Запиши, что получилось.",
+      "chant": "Не за морем и не в небе,\nНе на полке высоко —\nВ сердце, в слове и в деле\nТора рядом, близко-близко!"
+    },
+    "adults": {
+      "context": "<p>Стих из последней речи Моше (Дварим 30). Перед ним — обещание: где бы ни оказался рассеянный Израиль, он вернётся ко Всевышнему, и Всевышний вернёт его (30:1–10). Затем: «эта заповедь… не на небесах… и не за морем» (30:11–13), «ведь очень близко к тебе это слово» (30:14).</p><p>Алтер Ребе поставил этот стих на титульный лист «Ликутей амарим» (Тании): книга «основана на стихе „Ведь очень близко к тебе…“, чтобы хорошо объяснить, как это очень близко — путём долгим и коротким».</p>",
+      "meaning": "<p><b><span class=\"he\">קָרוֹב</span> — близко.</b> Тора не требует подвига, недоступного обычному человеку: для неё не надо «подниматься на небо» или «переплывать море».</p><p><b>Три уровня:</b> <span class=\"he\">בְּפִיךָ</span> — речь, <span class=\"he\">וּבִלְבָבְךָ</span> — сердце (мысль и чувство), <span class=\"he\">לַעֲשֹׂתוֹ</span> — действие. В Тании (гл. 4) это «три одеяния души» — мысль, речь и действие, в которые она облекается через Тору и мицвот.</p><p><b>Вопрос Тании:</b> уста и руки человеку подвластны, но разве легко изменить сердце? Ответ — в главах 17–18: сердце следует за разумом, а в глубине каждого еврея есть скрытая любовь, полученная в наследство от праотцев.</p>",
+      "sources": [
+        {
+          "who": "Раши",
+          "ref": "Раши к Дварим 30:14",
+          "he": "הַתּוֹרָה נִתְּנָה לָכֶם בִּכְתָב וּבְעַל פֶּה",
+          "text": "«Близко к тебе» — потому что Тора дана вам и письменной, и устной."
+        },
+        {
+          "who": "Рамбан",
+          "ref": "Рамбан к Дварим 30:11",
+          "he": "כִּי אֵין הַדָּבָר נִפְלָא וְרָחוֹק מִמְּךָ אֲבָל קָרוֹב אֵלֶיךָ מְאֹד לַעֲשׂוֹתוֹ בְּכָל עֵת וּבְכָל מָקוֹם",
+          "text": "«Эта заповедь» — тшува, о которой сказано выше. Даже рассеянный на краю небес, среди народов, человек может вернуться ко Всевышнему: это не чудо и не даль, а близко — в любое время и в любом месте. «В устах» — признаться в своих грехах и грехах отцов, «в сердце» — вернуться ко Всевышнему, и принять Тору на все поколения."
+        },
+        {
+          "who": "Сфорно",
+          "ref": "Сфорно к Дварим 30:11–14",
+          "he": "לְהַכִּיר בִּלְבָבְךָ אֶת חֶטְאֲךָ… וּלְהִתְוַדּוֹת עַל זֶה בְּפִיךָ",
+          "text": "Тоже о тшуве, причём ещё в изгнании: для неё не нужен пророк и не нужны далёкие мудрецы. «В сердце» — осознать свой грех и Того, перед Кем согрешил, и пожалеть; «в устах» — признаться в нём."
+        },
+        {
+          "who": "Тания",
+          "ref": "Тания, «Ликутей амарим», гл. 17",
+          "he": "כִּי מוֹחוֹ בִּרְשׁוּתוֹ וְיָכוֹל לְהִתְבּוֹנֵן בּוֹ כְּכָל אֲשֶׁר יַחְפּוֹץ",
+          "text": "Как может быть «очень близко» в сердце, если переделать сердце трудно? «Лаасото» — речь о любви, которая ведёт к исполнению мицвот, пусть она и скрыта в глубине сердца. Это доступно каждому: разум в его власти, он может размышлять о величии Всевышнего сколько захочет, а разум по природе управляет сердцем, устами и всеми органами действия."
+        },
+        {
+          "who": "Тания",
+          "ref": "Тания, «Ликутей амарим», гл. 18",
+          "he": "אַהֲבָה מְסוּתֶּרֶת… שֶׁהִיא יְרוּשָּׁה לָנוּ מֵאֲבוֹתֵינוּ",
+          "text": "Объяснение слова «очень»: даже тот, кому трудно постичь величие Всевышнего, может исполнять Тору устами и сердцем по-настоящему — благодаря «скрытой любви», которая есть в сердце каждого еврея в наследство от праотцев."
+        }
+      ],
+      "rebbe": "<p>Ребе включил этот стих в «12 псуким», которые просил знать наизусть каждого еврейского ребёнка, — тот самый стих, на котором Алтер Ребе построил Танию. Смысл для ребёнка — тот же, что в Тании: исполнять Тору — по силам каждому, ведь мысль, речь и действие («три одеяния души», Тания, гл. 4) в его руках.</p><p><i>Точную ссылку на беседу Ребе об этом стихе нужно сверить.</i></p>",
+      "practice": "<p>Выберите на этой неделе по одной мицве в каждой из трёх областей: одно слово (например, не говорить о других плохо), одну мысль (несколько минут подумать о величии Всевышнего перед молитвой, как советует Тания) и одно дело. Отмечайте каждый вечер, что получилось.</p>",
+      "questions": [
+        "Рамбан и Сфорно читают стих как обещание о тшуве, Раши — как слова о всей Торе. Что меняет каждое прочтение?",
+        "Почему Тания начинается вопросом о сердце, а не об устах и руках?",
+        "Что в вашей жизни кажется «за морем»? Как сделать первый шаг?"
+      ]
+    }
+  },
+  "en": {
+    "name": "Ki Karov",
+    "title": "The Torah Is Very Close",
+    "ref": "Devarim 30:14",
+    "value": "Everyone can keep the Torah — in words, in heart and in deeds",
+    "translit": "Ki karov eilecha hadavar me'od, beficha u'vilvavcha la'asoto.",
+    "translation": "For the thing is very close to you — in your mouth and in your heart, to do it.",
+    "words": [
+      { "he": "כִּי", "tr": "ki", "t": "for, because", "note": "Links the verse to the ones before: the Torah is “not in heaven” and “not beyond the sea” (Devarim 30:12–13) — for it is close." },
+      { "he": "קָרוֹב", "tr": "karov", "t": "close", "root": "ק-ר-ב", "note": "The same root as “korban” — an offering that brings one close to Hashem." },
+      { "he": "אֵלֶיךָ", "tr": "eilecha", "t": "to you", "note": "Said in the singular — to each person, not only to the sages." },
+      { "he": "הַדָּבָר", "tr": "hadavar", "t": "the word, the thing", "root": "ד-ב-ר", "note": "“Davar” is both a word and a thing: Torah that one says and does." },
+      { "he": "מְאֹד", "tr": "me'od", "t": "very", "note": "The Alter Rebbe devoted a whole chapter of Tanya (ch. 18) to the word “very.”" },
+      { "he": "בְּפִיךָ", "tr": "beficha", "t": "in your mouth", "root": "פ-ה", "note": "Speech: learning Torah, prayer, telling the truth, kind words." },
+      { "he": "וּבִלְבָבְךָ", "tr": "u'vilvavcha", "t": "and in your heart", "root": "ל-ב-ב", "note": "Thoughts and feelings: love of Hashem, faith, a kind heart toward people." },
+      { "he": "לַעֲשֹׂתוֹ", "tr": "la'asoto", "t": "to do it", "root": "ע-ש-ה", "note": "Action — the goal of speaking and feeling." }
+    ],
+    "kids": {
+      "idea": "<p>The Torah and mitzvot are not on the very top shelf where you can’t reach — they are right next to you! You can do them with three “tools” you always have: your <b>mouth</b> (what I say), your <b>heart</b> (what I feel and think) and your <b>hands</b> (what I do). Sometimes it is hard — like a baby learning to walk. But the baby falls and gets up again, because the next step is so close. You can do it too!</p>",
+      "images": [
+        "<b>Like a high shelf.</b> It seems you can’t reach the cookie jar. But you stand on a stool — and you reach it! A mitzvah that seems hard is within reach too, with a little effort.",
+        "<b>Like a baby learning to walk.</b> At first the baby falls more than he stands. But he doesn’t give up — and soon you can’t catch him.",
+        "<b>Like a hug.</b> The Tanya says that learning Torah is like embracing the King (ch. 4). Every mitzvah is like a warm hug with Hashem.",
+        "<b>Like a remote and a robot.</b> A robot obeys its remote. Your “remote” is inside you: your mind decides what your mouth says, what your heart feels and what your hands do."
+      ],
+      "stories": [
+        {
+          "title": "First “Oooh,” Then “Ahhh”",
+          "text": "<p>It was a harsh Russian winter. A chassid wanted to teach his son how important the mikvah is, so he took him to a frozen lake outside the city. He broke a hole in the ice and said, “It will be very cold. But right afterward I will wrap you in a warm blanket.”</p><p>The boy dipped in and cried, “Oooh!” His father pulled him out at once and wrapped him up — and the boy sighed happily, “Ahhh!”</p><p>“Remember this all your life,” said the father. “Look at what comes first. If first comes ‘oooh’ and then ‘ahhh’ — you did the right thing: it was hard, but the joy lasts. If first comes ‘ahhh’ and then ‘oooh’ — you probably made a mistake.”</p>"
+        },
+        {
+          "title": "The Closest Book",
+          "text": "<p>The Alter Rebbe wrote the Tanya for every Jew — for scholars and for simple people. On its very first page he put this verse: “For the thing is very close to you.” Underneath he promised to explain <b>how</b> it is close. So the whole big book of Tanya explains our little verse!</p>"
+        }
+      ],
+      "activities": [
+        {
+          "title": "🌍 Game: A World Full of Mitzvot",
+          "text": "<p>Play in a circle. The first player stands next to the second. The leader names a mitzvah, and both race to say how it is done: <b>beficha</b> (with the mouth), <b>bilvavcha</b> (with the heart) or <b>la’asoto</b> (with action). Whoever answers first moves on to the next player.</p><p>Mitzvot for the game: telling the truth, praying, saying thank you to Mom, not speaking lashon hara, loving every Jew, not being jealous, believing in Hashem, giving tzedakah, lighting Shabbat candles, kissing the mezuzah, returning a lost object, eating kosher, sitting in the sukkah, sharing a d’var Torah at the table.</p><p>Hint: some mitzvot fit two “tools” at once — prayer is both mouth and heart.</p>"
+        },
+        {
+          "title": "🤖 STEM: Who Controls the Robot?",
+          "text": "<p>Make a “robot” out of a friend: one gives commands (“step forward,” “raise your hand”), the other follows them exactly. The robot only does what the remote says.</p><p>Now think: who is your “remote”? The Tanya (ch. 17) says the mind naturally rules the heart, the mouth and all the limbs. You decide what to say, feel and do. That is why the Torah is close!</p>"
+        },
+        {
+          "title": "✍️ Three Columns",
+          "text": "<p>Divide a page into three columns: 👄 Mouth, ❤️ Heart, ✋ Hands. During the day write at least one mitzvah you did in each. In the evening, look: how much was close!</p>"
+        },
+        {
+          "title": "📣 Chant",
+          "text": "<p>Clap and repeat: “<b>Beficha</b> — what I say! <b>U’vilvavcha</b> — what I feel! <b>La’asoto</b> — what I do!” Faster each time.</p>"
+        }
+      ],
+      "questions": [
+        "Which three “tools” of a person does this verse name?",
+        "Are the Torah and mitzvot only for special people, or for everyone?",
+        "Name a mitzvah that seems hard to you. What can make it “close”?",
+        "What is the difference between “first oooh, then ahhh” and “first ahhh, then oooh”?"
+      ],
+      "mission": "Today, stop one unkind word or tantrum — and say or do something good instead. Write down what happened.",
+      "chant": "Not past the sea, not in the sky,\nNot on a shelf up very high —\nIn heart and word and every deed,\nThe Torah’s close, it’s all I need!"
+    },
+    "adults": {
+      "context": "<p>The verse comes from Moshe’s last address (Devarim 30). Before it is a promise: wherever scattered Israel may be, they will return to Hashem and He will bring them back (30:1–10). Then: “this commandment… is not in heaven… nor beyond the sea” (30:11–13), “for the thing is very close to you” (30:14).</p><p>The Alter Rebbe placed this verse on the title page of Likkutei Amarim (Tanya): the book is “based on the verse ‘For the thing is very close to you…,’ to explain well how it is very close — by a long way and a short one.”</p>",
+      "meaning": "<p><b><span class=\"he\">קָרוֹב</span> — close.</b> The Torah does not demand a feat beyond an ordinary person: one need not “go up to heaven” or “cross the sea” for it.</p><p><b>Three levels:</b> <span class=\"he\">בְּפִיךָ</span> — speech, <span class=\"he\">וּבִלְבָבְךָ</span> — the heart (thought and feeling), <span class=\"he\">לַעֲשֹׂתוֹ</span> — action. In Tanya (ch. 4) these are the “three garments of the soul” — thought, speech and action, which it puts on through Torah and mitzvot.</p><p><b>Tanya’s question:</b> the mouth and hands are in a person’s control, but is it easy to change the heart? The answer is in chapters 17–18: the heart follows the mind, and deep within every Jew is a hidden love inherited from the Patriarchs.</p>",
+      "sources": [
+        {
+          "who": "Rashi",
+          "ref": "Rashi on Devarim 30:14",
+          "he": "הַתּוֹרָה נִתְּנָה לָכֶם בִּכְתָב וּבְעַל פֶּה",
+          "text": "“Close to you” — because the Torah was given to you both in writing and orally."
+        },
+        {
+          "who": "Ramban",
+          "ref": "Ramban on Devarim 30:11",
+          "he": "כִּי אֵין הַדָּבָר נִפְלָא וְרָחוֹק מִמְּךָ אֲבָל קָרוֹב אֵלֶיךָ מְאֹד לַעֲשׂוֹתוֹ בְּכָל עֵת וּבְכָל מָקוֹם",
+          "text": "“This commandment” is the teshuvah mentioned above. Even someone scattered at the end of the heavens, among the nations, can return to Hashem: it is not wondrous or distant but very close — at any time and in any place. “In your mouth” — to confess one’s sins and those of one’s fathers; “in your heart” — to return to Hashem; and to accept the Torah for all generations."
+        },
+        {
+          "who": "Sforno",
+          "ref": "Sforno on Devarim 30:11–14",
+          "he": "לְהַכִּיר בִּלְבָבְךָ אֶת חֶטְאֲךָ… וּלְהִתְוַדּוֹת עַל זֶה בְּפִיךָ",
+          "text": "Also about teshuvah, even while still in exile: it needs no prophet and no distant sages. “In your heart” — to recognize one’s sin and the One against Whom one sinned, and to regret it; “in your mouth” — to confess it."
+        },
+        {
+          "who": "Tanya",
+          "ref": "Tanya, Likkutei Amarim, ch. 17",
+          "he": "כִּי מוֹחוֹ בִּרְשׁוּתוֹ וְיָכוֹל לְהִתְבּוֹנֵן בּוֹ כְּכָל אֲשֶׁר יַחְפּוֹץ",
+          "text": "How can it be “very close” in the heart, when changing one’s heart is hard? “To do it” refers to the love that leads to doing the mitzvot, even if it is hidden deep in the heart. This is within everyone’s reach: one’s mind is in one’s control, one can contemplate the greatness of Hashem as much as one wishes, and the mind by nature rules the heart, the mouth and all the organs of action."
+        },
+        {
+          "who": "Tanya",
+          "ref": "Tanya, Likkutei Amarim, ch. 18",
+          "he": "אַהֲבָה מְסוּתֶּרֶת… שֶׁהִיא יְרוּשָּׁה לָנוּ מֵאֲבוֹתֵינוּ",
+          "text": "Explaining the word “very”: even one who finds it hard to grasp Hashem’s greatness can keep the Torah with mouth and heart in truth — through the “hidden love” in every Jewish heart, an inheritance from the Patriarchs."
+        }
+      ],
+      "rebbe": "<p>The Rebbe included this verse in the “12 Pesukim” he asked every Jewish child to know by heart — the very verse on which the Alter Rebbe built the Tanya. The message for a child is the same as in Tanya: keeping the Torah is within everyone’s reach, because thought, speech and action (the “three garments of the soul,” Tanya ch. 4) are in one’s own hands.</p><p><i>The exact reference to a talk of the Rebbe on this verse still needs to be checked.</i></p>",
+      "practice": "<p>This week, choose one mitzvah in each of the three areas: one word (for example, not speaking badly of others), one thought (a few minutes reflecting on Hashem’s greatness before prayer, as the Tanya advises) and one deed. Check each evening how it went.</p>",
+      "questions": [
+        "Ramban and Sforno read the verse as a promise about teshuvah, Rashi as a statement about the whole Torah. What does each reading change?",
+        "Why does the Tanya begin with a question about the heart rather than the mouth and hands?",
+        "What in your life feels “beyond the sea”? What would a first step look like?"
+      ]
+    }
+  },
+  "de": {
+    "name": "Ki karow",
+    "title": "Die Tora ist ganz nah",
+    "ref": "Dewarim 30,14",
+    "value": "Jeder kann die Tora halten — mit Worten, mit dem Herzen und mit Taten",
+    "translit": "Ki karow elecha ha-dawar meod, be-ficha u-wilwawcha laassoto.",
+    "translation": "Denn das Wort ist dir ganz nah — in deinem Mund und in deinem Herzen, damit du es tust.",
+    "words": [
+      { "he": "כִּי", "tr": "ki", "t": "denn, weil", "note": "Verbindet den Vers mit den Versen davor: Die Tora ist „nicht im Himmel“ und „nicht jenseits des Meeres“ (Dewarim 30,12–13) — denn sie ist nah." },
+      { "he": "קָרוֹב", "tr": "karow", "t": "nah", "root": "ק-ר-ב", "note": "Dieselbe Wurzel wie „Korban“ — ein Opfer, das einen G-tt näher bringt." },
+      { "he": "אֵלֶיךָ", "tr": "elecha", "t": "zu dir", "note": "In der Einzahl gesagt — zu jedem Einzelnen, nicht nur zu den Weisen." },
+      { "he": "הַדָּבָר", "tr": "ha-dawar", "t": "das Wort, die Sache", "root": "ד-ב-ר", "note": "„Dawar“ heißt Wort und Sache: Tora, die man sagt und tut." },
+      { "he": "מְאֹד", "tr": "meod", "t": "sehr", "note": "Der Alte Rebbe hat dem Wort „sehr“ ein ganzes Kapitel der Tanja gewidmet (Kap. 18)." },
+      { "he": "בְּפִיךָ", "tr": "be-ficha", "t": "in deinem Mund", "root": "פ-ה", "note": "Das Sprechen: Tora lernen, beten, die Wahrheit sagen, freundliche Worte." },
+      { "he": "וּבִלְבָבְךָ", "tr": "u-wilwawcha", "t": "und in deinem Herzen", "root": "ל-ב-ב", "note": "Gedanken und Gefühle: Liebe zu Haschem, Glaube, ein gutes Herz für die Menschen." },
+      { "he": "לַעֲשֹׂתוֹ", "tr": "laassoto", "t": "damit du es tust", "root": "ע-ש-ה", "note": "Das Tun — dafür spricht und fühlt man." }
+    ],
+    "kids": {
+      "idea": "<p>Die Tora und die Mizwot liegen nicht ganz oben im Regal, wo du nicht hinkommst — sie sind ganz nah bei dir! Du kannst sie mit drei „Werkzeugen“ tun, die du immer dabeihast: mit dem <b>Mund</b> (was ich sage), mit dem <b>Herzen</b> (was ich fühle und denke) und mit den <b>Händen</b> (was ich tue). Manchmal ist es schwer — wie bei einem Baby, das laufen lernt. Aber es fällt hin und steht wieder auf, denn der nächste Schritt ist ganz nah. Du schaffst das auch!</p>",
+      "images": [
+        "<b>Wie ein hohes Regal.</b> Die Keksdose scheint zu hoch. Aber du stellst dich auf einen Hocker — und kommst dran! Auch eine Mizwa, die schwer aussieht, schaffst du mit ein bisschen Mühe.",
+        "<b>Wie ein Baby, das laufen lernt.</b> Erst fällt es öfter, als es steht. Aber es gibt nicht auf — und bald holst du es nicht mehr ein.",
+        "<b>Wie eine Umarmung.</b> In der Tanja steht: Wenn du Tora lernst, ist es, als würdest du den König umarmen (Kap. 4). Jede Mizwa ist wie eine feste Umarmung mit Haschem.",
+        "<b>Wie Fernbedienung und Roboter.</b> Ein Roboter gehorcht der Fernbedienung. Deine „Fernbedienung“ ist in dir: Dein Kopf entscheidet, was dein Mund sagt, was dein Herz fühlt und was deine Hände tun."
+      ],
+      "stories": [
+        {
+          "title": "Erst „Uuuh“, dann „Aaah“",
+          "text": "<p>Es war ein harter russischer Winter. Ein Chassid wollte seinem Sohn zeigen, wie wichtig die Mikwe ist, und ging mit ihm zu einem zugefrorenen See vor der Stadt. Er schlug ein Loch ins Eis und sagte: „Es wird sehr kalt. Aber gleich danach wickle ich dich in eine warme Decke.“</p><p>Der Junge tauchte unter und rief: „Uuuh!“ Der Vater zog ihn sofort heraus und wickelte ihn ein — und der Junge seufzte glücklich: „Aaah!“</p><p>„Merk dir das dein Leben lang“, sagte der Vater. „Schau, was zuerst kommt. Kommt zuerst ‚Uuuh‘ und dann ‚Aaah‘ — dann hast du richtig gehandelt: Es war schwer, aber die Freude bleibt. Kommt zuerst ‚Aaah‘ und dann ‚Uuuh‘ — dann war es wohl ein Fehler.“</p>"
+        },
+        {
+          "title": "Das nächste Buch",
+          "text": "<p>Der Alte Rebbe schrieb die Tanja für jeden Juden — für Gelehrte und für einfache Menschen. Auf die allererste Seite schrieb er genau diesen Vers: „Denn das Wort ist dir ganz nah.“ Darunter versprach er zu erklären, <b>wie</b> es nah ist. Das ganze große Buch Tanja erklärt also unseren kleinen Vers!</p>"
+        }
+      ],
+      "activities": [
+        {
+          "title": "🌍 Spiel: Eine Welt voller Mizwot",
+          "text": "<p>Ihr spielt im Kreis. Der erste Spieler stellt sich neben den zweiten. Der Spielleiter nennt eine Mizwa, und beide rufen um die Wette, womit man sie tut: <b>be-ficha</b> (mit dem Mund), <b>bi-lewawcha</b> (mit dem Herzen) oder <b>laassoto</b> (mit der Tat). Wer zuerst richtig antwortet, geht zum nächsten Spieler.</p><p>Mizwot für das Spiel: die Wahrheit sagen, beten, Mama danke sagen, nicht schlecht über andere reden, jeden Juden lieben, nicht neidisch sein, an Haschem glauben, Zedaka geben, Schabbatkerzen anzünden, die Mesusa küssen, etwas Verlorenes zurückgeben, koscher essen, in der Sukka sitzen, am Tisch ein Wort Tora sagen.</p><p>Tipp: Manche Mizwot passen zu zwei „Werkzeugen“ — das Gebet ist Mund und Herz zugleich.</p>"
+        },
+        {
+          "title": "🤖 MINT: Wer steuert den Roboter?",
+          "text": "<p>Macht aus einem Freund einen „Roboter“: Einer gibt Befehle („Schritt nach vorn“, „Hand hoch“), der andere tut genau das. Der Roboter macht nur, was die Fernbedienung sagt.</p><p>Und jetzt überleg: Wer ist deine „Fernbedienung“? In der Tanja (Kap. 17) steht, dass der Kopf von Natur aus das Herz, den Mund und alle Körperteile lenkt. Du entscheidest, was du sagst, fühlst und tust. Darum ist die Tora nah!</p>"
+        },
+        {
+          "title": "✍️ Drei Spalten",
+          "text": "<p>Teil ein Blatt in drei Spalten: 👄 Mund, ❤️ Herz, ✋ Hände. Schreib im Lauf des Tages in jede Spalte mindestens eine Mizwa, die du getan hast. Am Abend schau: Wie viel war ganz nah!</p>"
+        },
+        {
+          "title": "📣 Sprechgesang",
+          "text": "<p>Klatscht und wiederholt: „<b>Be-ficha</b> — was ich sage! <b>U-wilwawcha</b> — was ich fühle! <b>Laassoto</b> — was ich tue!“ Jedes Mal schneller.</p>"
+        }
+      ],
+      "questions": [
+        "Welche drei „Werkzeuge“ des Menschen nennt dieser Vers?",
+        "Sind Tora und Mizwot nur für besondere Menschen oder für jeden?",
+        "Nenn eine Mizwa, die dir schwer vorkommt. Was hilft, damit sie „nah“ wird?",
+        "Was ist der Unterschied zwischen „erst Uuuh, dann Aaah“ und „erst Aaah, dann Uuuh“?"
+      ],
+      "mission": "Halte heute ein unfreundliches Wort oder einen Wutanfall zurück — und sag oder tu stattdessen etwas Gutes. Schreib auf, wie es war.",
+      "chant": "Nicht hinterm Meer, nicht hoch im Himmel,\nnicht ganz oben im Regal —\nim Herz, im Wort und in der Tat\nist die Tora mir ganz nah!"
+    },
+    "adults": {
+      "context": "<p>Der Vers stammt aus der letzten Rede von Mosche (Dewarim 30). Davor steht eine Verheißung: Wo auch immer das zerstreute Israel ist, es wird zu Haschem zurückkehren, und Er wird es zurückbringen (30,1–10). Dann: „Dieses Gebot… ist nicht im Himmel… und nicht jenseits des Meeres“ (30,11–13), „denn das Wort ist dir ganz nah“ (30,14).</p><p>Der Alte Rebbe setzte diesen Vers auf das Titelblatt von Likkutej Amarim (Tanja): Das Buch ist „auf den Vers ‚Denn das Wort ist dir ganz nah…‘ gegründet, um gut zu erklären, wie es ganz nah ist — auf einem langen und einem kurzen Weg“.</p>",
+      "meaning": "<p><b><span class=\"he\">קָרוֹב</span> — nah.</b> Die Tora verlangt keine Heldentat, die ein normaler Mensch nicht schafft: Man muss dafür nicht „in den Himmel steigen“ oder „das Meer überqueren“.</p><p><b>Drei Ebenen:</b> <span class=\"he\">בְּפִיךָ</span> — das Sprechen, <span class=\"he\">וּבִלְבָבְךָ</span> — das Herz (Denken und Fühlen), <span class=\"he\">לַעֲשֹׂתוֹ</span> — das Tun. In der Tanja (Kap. 4) sind das die „drei Gewänder der Seele“ — Denken, Sprechen und Tun, in die sie sich durch Tora und Mizwot kleidet.</p><p><b>Die Frage der Tanja:</b> Mund und Hände hat man in der Hand — aber ist es leicht, das Herz zu ändern? Die Antwort steht in Kapitel 17–18: Das Herz folgt dem Verstand, und tief in jedem Juden ist eine verborgene Liebe, ein Erbe der Väter.</p>",
+      "sources": [
+        {
+          "who": "Raschi",
+          "ref": "Raschi zu Dewarim 30,14",
+          "he": "הַתּוֹרָה נִתְּנָה לָכֶם בִּכְתָב וּבְעַל פֶּה",
+          "text": "„Nah bei dir“ — denn die Tora wurde euch schriftlich und mündlich gegeben."
+        },
+        {
+          "who": "Ramban",
+          "ref": "Ramban zu Dewarim 30,11",
+          "he": "כִּי אֵין הַדָּבָר נִפְלָא וְרָחוֹק מִמְּךָ אֲבָל קָרוֹב אֵלֶיךָ מְאֹד לַעֲשׂוֹתוֹ בְּכָל עֵת וּבְכָל מָקוֹם",
+          "text": "„Dieses Gebot“ ist die Teschuwa, von der vorher die Rede war. Auch wer am Ende des Himmels unter den Völkern zerstreut ist, kann zu Haschem zurückkehren: Das ist nicht wunderbar und nicht fern, sondern ganz nah — zu jeder Zeit und an jedem Ort. „In deinem Mund“ — die eigenen Sünden und die der Väter bekennen; „in deinem Herzen“ — zu Haschem zurückkehren; und die Tora für alle Generationen annehmen."
+        },
+        {
+          "who": "Sforno",
+          "ref": "Sforno zu Dewarim 30,11–14",
+          "he": "לְהַכִּיר בִּלְבָבְךָ אֶת חֶטְאֲךָ… וּלְהִתְוַדּוֹת עַל זֶה בְּפִיךָ",
+          "text": "Auch über die Teschuwa, schon im Exil: Man braucht dafür keinen Propheten und keine fernen Weisen. „In deinem Herzen“ — die eigene Sünde und Den, gegen Den man gesündigt hat, erkennen und es bereuen; „in deinem Mund“ — sie bekennen."
+        },
+        {
+          "who": "Tanja",
+          "ref": "Tanja, Likkutej Amarim, Kap. 17",
+          "he": "כִּי מוֹחוֹ בִּרְשׁוּתוֹ וְיָכוֹל לְהִתְבּוֹנֵן בּוֹ כְּכָל אֲשֶׁר יַחְפּוֹץ",
+          "text": "Wie kann es im Herzen „ganz nah“ sein, wenn es schwer ist, das Herz zu ändern? „Laassoto“ meint die Liebe, die zum Tun der Mizwot führt, auch wenn sie tief im Herzen verborgen ist. Das schafft jeder: Der Verstand ist in seiner Hand, er kann über die Größe Haschems nachdenken, so viel er will, und der Verstand lenkt von Natur aus das Herz, den Mund und alle Glieder."
+        },
+        {
+          "who": "Tanja",
+          "ref": "Tanja, Likkutej Amarim, Kap. 18",
+          "he": "אַהֲבָה מְסוּתֶּרֶת… שֶׁהִיא יְרוּשָּׁה לָנוּ מֵאֲבוֹתֵינוּ",
+          "text": "Zum Wort „sehr“: Auch wer die Größe Haschems schwer erfasst, kann die Tora mit Mund und Herz wahrhaftig halten — durch die „verborgene Liebe“ in jedem jüdischen Herzen, ein Erbe der Väter."
+        }
+      ],
+      "rebbe": "<p>Der Rebbe nahm diesen Vers in die „12 Pessukim“ auf, die jedes jüdische Kind auswendig kennen sollte — genau den Vers, auf dem der Alte Rebbe die Tanja aufgebaut hat. Die Botschaft für ein Kind ist dieselbe wie in der Tanja: Die Tora zu halten, schafft jeder, denn Denken, Sprechen und Tun (die „drei Gewänder der Seele“, Tanja Kap. 4) sind in seiner Hand.</p><p><i>Die genaue Quelle einer Rede des Rebbe zu diesem Vers muss noch geprüft werden.</i></p>",
+      "practice": "<p>Wähle diese Woche in jedem der drei Bereiche eine Mizwa: ein Wort (zum Beispiel nicht schlecht über andere reden), einen Gedanken (vor dem Gebet ein paar Minuten über die Größe Haschems nachdenken, wie die Tanja rät) und eine Tat. Schau jeden Abend, wie es gelaufen ist.</p>",
+      "questions": [
+        "Ramban und Sforno lesen den Vers als Verheißung der Teschuwa, Raschi als Aussage über die ganze Tora. Was ändert jede Lesart?",
+        "Warum beginnt die Tanja mit einer Frage über das Herz und nicht über Mund und Hände?",
+        "Was in deinem Leben scheint „jenseits des Meeres“? Wie sähe ein erster Schritt aus?"
+      ]
+    }
+  }
+}
