@@ -12,7 +12,7 @@ const useTitle = (title: string) => {
   }, [title, t]);
 };
 
-/** The leaderboard — only in the admin (`#/admin/leaders`, `#/admin/leaders/<class>`): everyone who agreed to be shown, or a class; points, streak, days. */
+/** The leaderboard: `#/leaders` — for everyone, `#/admin/leaders[/<class>]` — in the admin (bots marked 🤖); everyone who agreed to be shown, or a class; points, streak, days. */
 export function LeadersPage({ cls, token }: { cls?: string; token?: string }) {
   const { t } = useI18n();
   const { me } = useAccount();
@@ -33,10 +33,11 @@ export function LeadersPage({ cls, token }: { cls?: string; token?: string }) {
       <div className="wrap acc">
         <header className="partners-head">
           <h1>🏆 {t('leaders.title')}</h1>
+          {token === undefined && !cls && <p>{t('leaders.sub')}</p>}
           {className && <p>{className}</p>}
         </header>
         <main className="acc-card">
-          <div className="seg" role="tablist">
+          <div className="seg leaders-tabs" role="tablist">
             {(['points', 'streak', 'days'] as const).map((k) => (
               <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>
                 {t(`leaders.${k}`)}
@@ -50,16 +51,22 @@ export function LeadersPage({ cls, token }: { cls?: string; token?: string }) {
               {rows.map((r, i) => (
                 <li key={r.nick} className={r.nick === me?.user.nick ? 'me' : ''}>
                   <span className="num">{['🥇', '🥈', '🥉'][i] ?? i + 1}</span>
-                  <span>{r.nick}</span>
+                  <span>{r.nick}{r.bot && ' 🤖'}</span>
                   <b className="num">{r.v}</b>
                 </li>
               ))}
             </ol>
           )}
-          <p className="acc-row">
-            {cls && <a href="#/admin/leaders">{t('leaders.all')} →</a>}
-            <a href="#/admin">← Редактор текстов</a>
-          </p>
+          {token !== undefined || cls ? (
+            <p className="acc-row">
+              {cls && <a href="#/admin/leaders">{t('leaders.all')} →</a>}
+              <a href="#/admin">← Редактор текстов</a>
+            </p>
+          ) : (
+            <p className="acc-note">
+              {t('leaders.how')} <a href="#/account">{t(me?.user.board ? 'leaders.hide' : 'leaders.join')}</a>
+            </p>
+          )}
         </main>
       </div>
       <Colophon />

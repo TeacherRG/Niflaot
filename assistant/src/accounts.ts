@@ -18,6 +18,7 @@ import { mergeSnapshots, summarize, type Snapshot } from '../../src/core/sync';
 import { GIFT_AGE_DAYS, GIFT_DAY, GIFT_MAX, GIFT_ROUND, PUSHKA_TARGET, isCause, pushkaAdd, winningCause, type PushkaState } from '../../src/core/coinsRules';
 import { DREIDEL_REWARD_GAMES, DREIDEL_REWARD_MAX } from '../../src/core/dreidelRules';
 import { balance as coinBalance, normCoins, type CoinStore } from '../../src/core/coinsRules';
+import { botRows, isBotNick } from '../../src/core/leaderBots';
 
 export interface MailEnv {
   RESEND_API_KEY?: string;
@@ -671,10 +672,14 @@ export class Accounts extends DurableObject<MailEnv> {
       this.sql.exec('UPDATE users SET parent_ok = 1, consent = NULL WHERE id = ?', u.id);
       return json({ ok: true, nick: u.nick });
     }
-    // the whole leaderboard — only the admin (the same GitHub token as /stats): players don't see the others' nicknames
+    // the public leaderboard (владелец, 13.12.2026): everyone who agreed to be shown and the first players (src/core/leaderBots.ts);
+    // the admin (the same GitHub token as /stats) sees the bots marked
     if (path === '/leaders' && !url.searchParams.get('class')) {
-      if (!(await this.admin(req))) return fail('admin', 403);
-      return json(this.leaders(null));
+      const admin = req.headers.has('Authorization') && (await this.admin(req));
+      if (admin) return json(this.leaders(null, true));
+      // the same for a minute: every open page asks, the table is a scan of all accounts
+      if (!this.board || this.board.t < Date.now() - 60_000) this.board = { t: Date.now(), v: this.leaders(null) };
+      return json(this.board.v);
     }
     if (path === '/stats') {
       if (!(await this.admin(req))) return fail('admin', 403);
@@ -822,7 +827,7 @@ export class Accounts extends DurableObject<MailEnv> {
       const nick = String(body!.nick ?? '').trim().replace(/\s+/g, ' ');
       if (!validNick(nick)) return fail('nick');
       const taken = this.one('SELECT 1 FROM users WHERE nick_lc = ? AND id != ?', nick.toLowerCase(), u.id);
-      if (taken) return fail('nick-taken', 409);
+      if (taken || isBotNick(nick)) return fail('nick-taken', 409);
       // the age group is chosen once: a child can't turn into an adult to skip the parent
       const age = u.age ?? (body!.age === 'adult' ? 'adult' : body!.age === 'child' ? 'child' : null);
       if (!age) return fail('age');
@@ -965,6 +970,8 @@ export class Accounts extends DurableObject<MailEnv> {
    * site's repository. Checked at GitHub; a token that passed is remembered (as a hash) for 10 minutes.
    */
   private admins = new Map<string, number>();
+  private board: { t: number; v: ReturnType<Accounts['leaders']> } | null = null;
+
   private async admin(req: Request): Promise<boolean> {
     const token = (req.headers.get('Authorization') ?? '').replace(/^Bearer /, '');
     if (!token || token.length > 300) return false;
@@ -1011,8 +1018,8 @@ export class Accounts extends DurableObject<MailEnv> {
     };
   }
 
-  /** top 20 by points and by «Гематрия дня» streak; only active accounts that agreed to be shown (or a class's members) */
-  private leaders(cls: string | null) {
+  /** top 20 by points and by «Гематрия дня» streak; only active accounts that agreed to be shown (or a class's members); the public one — with the bots */
+  private leaders(cls: string | null, admin = false) {
     const where = cls
       ? `JOIN members m ON m.user = u.id AND m.class = ?`
       : '';
@@ -1023,13 +1030,14 @@ export class Accounts extends DurableObject<MailEnv> {
         ...(cls ? [cls] : []),
       )
       .toArray()
-      .map((r) => ({ nick: r.nick, ...JSON.parse(r.summary) }));
+      .map((r) => ({ nick: r.nick, bot: false, ...JSON.parse(r.summary) }));
+    if (!cls) rows.push(...botRows(new Date().toISOString().slice(0, 10)).map((b) => ({ ...b, bot: true })));
     const top = (k: 'points' | 'streak' | 'days') =>
       rows
         .filter((r) => r[k] > 0)
         .sort((a, b) => b[k] - a[k] || a.nick.localeCompare(b.nick))
         .slice(0, 20)
-        .map((r) => ({ nick: r.nick, v: r[k] }));
+        .map((r) => (admin && r.bot ? { nick: r.nick, v: r[k], bot: true } : { nick: r.nick, v: r[k] }));
     return { points: top('points'), streak: top('streak'), days: top('days') };
   }
 }

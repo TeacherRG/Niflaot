@@ -33,10 +33,11 @@ export interface Me {
   classes: { id: string; name: string; code?: string; teacher: boolean }[];
   ai: { today: number; total: number };
 }
+/** `bot` — only in the admin's table: one of the first players (src/core/leaderBots.ts) */
 export interface Leaders {
-  points: { nick: string; v: number }[];
-  streak: { nick: string; v: number }[];
-  days: { nick: string; v: number }[];
+  points: { nick: string; v: number; bot?: true }[];
+  streak: { nick: string; v: number; bot?: true }[];
+  days: { nick: string; v: number; bot?: true }[];
 }
 export interface ClassView {
   class: { id: string; name: string; code: string };
@@ -226,7 +227,7 @@ export async function userStats(githubToken: string): Promise<UserStats> {
   return data as UserStats;
 }
 
-/** A class's table — with the account's session; the whole table — only with the admin's GitHub token (as «Пользователи»). */
+/** A class's table — with the account's session; the whole table — for everyone (with the admin's GitHub token — the bots marked). */
 export async function leaders(cls?: string, githubToken?: string): Promise<Leaders> {
   if (cls) return api<Leaders>(`/leaders?class=${encodeURIComponent(cls)}`);
   if (!BASE) throw new AccountError('no server', 0);
