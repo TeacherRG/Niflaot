@@ -406,6 +406,7 @@ export function PatchesPage() {
         {won && (
           <section className="zip-win" aria-live="polite" ref={winCard}>
             <WinHero
+              game="patches"
               outcome={!won.hints && won.mistakes <= 1 ? 'perfect' : 'won'}
               title={t('patches.won')}
               badge={won.record ? t('win.record') : undefined}

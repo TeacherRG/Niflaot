@@ -26,7 +26,7 @@
 .gm-more-a b{display:block}
 .gm-more-a small{display:block;color:var(--muted);font-size:12.5px}
 @media (max-width:640px){
-  .gm-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .gm-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
   .gm-tile{min-height:132px;padding:14px 12px 12px;border-radius:16px}
   .gm-icon{font-size:24px}
   .gm-name{font-size:17px}

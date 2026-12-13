@@ -16,7 +16,7 @@ import { parshaDaily } from '../core/turimDaily';
 import { lessonArt } from '../core/art';
 import { useMode } from '../core/mode';
 import { CoursesCard } from './CoursesCard';
-import { MiniMenorah, useGames } from './GamesList';
+import { MiniMenorah, StreakPill, useGames } from './GamesList';
 import { useHabit } from '../core/habit';
 import { Dedication } from './Dedication';
 import { NUMS, collectFacts, factQ, type Fact } from '../core/facts';
@@ -47,7 +47,9 @@ function GamesTile({ adults = false }: { adults?: boolean }) {
         {games.map((g, i) =>
           adults ? (
             <a key={g.href} className="a-tile a-zip g-slide" href={g.href} aria-label={`${t('home.games')}: ${g.name}. ${g.sub}`} tabIndex={i === page ? 0 : -1}>
-              <span className="a-tile-k">{t('home.games')}</span>
+              <span className="a-tile-k">
+                {t('home.games')} <StreakPill s={g.streak} small />
+              </span>
               <span className="a-tile-t">{g.name}</span>
               <span className="a-tile-he he">{g.he}</span>
               {g.menorah !== null && <MiniMenorah n={g.menorah} />}
@@ -56,7 +58,7 @@ function GamesTile({ adults = false }: { adults?: boolean }) {
           ) : (
             <a key={g.href} className="h-daily h-zip g-slide" href={g.href} tabIndex={i === page ? 0 : -1}>
               <span className="h-daily-title">
-                {g.icon} {t('home.games')} · <span className={g.name === 'Zip' ? 'num' : undefined}>{g.name}</span>
+                {g.icon} {t('home.games')} · <span className={g.name === 'Zip' ? 'num' : undefined}>{g.name}</span> <StreakPill s={g.streak} small />
               </span>
               {g.menorah !== null && <MiniMenorah n={g.menorah} />}
               <span className="h-daily-sub">{g.sub} →</span>

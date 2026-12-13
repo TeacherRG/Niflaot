@@ -284,13 +284,13 @@ export function GroupsPage() {
         {played.done && (
           <section className="zip-win" aria-live="polite">
             <WinHero
+              game="groups"
               dare={() => share(true)}
               outcome={played.won ? (played.mistakes ? 'won' : 'perfect') : 'lost'}
               title={played.won ? t(played.mistakes ? 'grp.won' : 'grp.perfect') : t('grp.lostH')}
               stats={[
                 { icon: '✖', label: t('win.mistakes'), value: played.mistakes },
                 { icon: '⏱', label: t('win.time'), value: Math.round(ms / 1000), show: (v: number) => clockText(v * 1000) },
-                { icon: '🔥', label: t('win.streak'), value: st.streak },
               ]}
             />
             <pre className="grp-squares" aria-hidden="true">

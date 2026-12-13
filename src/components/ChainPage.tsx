@@ -583,6 +583,7 @@ function Game({ list, p, store, setStore }: { list: ChainList; p: number; store:
             {(result.outcome === 'learned' || result.outcome === 'review' || result.outcome === 'practice') && (
               <>
                 <WinHero
+              game="chain"
                   outcome={result.errors ? 'won' : 'perfect'}
                   title={t(result.outcome === 'learned' ? 'ch.learned' : 'ml.reviewOk')}
                   stats={[

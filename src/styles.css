@@ -5764,3 +5764,12 @@ html[dir='rtl'] .hp-arr-back,html[dir='rtl'] .hp-arr{display:inline-block;transf
 .gw-dare:hover{filter:brightness(1.08)}
 @keyframes gw-dare-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
 @media (prefers-reduced-motion:reduce){.gw-dare{animation:none}}
+
+/* Серия по каждой игре — плашка «🔥 5 дней подряд» на плитках игр (src/core/gameStreak.ts) */
+.gs-pill{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;max-width:100%;margin-top:4px;padding:2px 9px;border-radius:12px;font-size:12.5px;font-weight:700;line-height:1.35;background:rgba(255,255,255,.22);color:#fff;text-transform:none;letter-spacing:0}
+.gs-pill.on{background:linear-gradient(135deg,#F59E0B,#EA580C);box-shadow:0 2px 8px rgba(234,88,12,.35)}
+.gs-pill.wait{background:rgba(255,255,255,.16);outline:1px dashed rgba(255,255,255,.6);outline-offset:-1px}
+.gs-pill.small{display:inline-flex;vertical-align:1px;margin:0 0 0 4px;padding:0 7px;font-size:11.5px;line-height:1.55}
+.gs-pill.on span{display:inline-block;animation:gs-flame 1.6s ease-in-out infinite}
+@keyframes gs-flame{0%,100%{transform:scale(1) rotate(-3deg)}50%{transform:scale(1.15) rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.gs-pill.on span{animation:none}}
