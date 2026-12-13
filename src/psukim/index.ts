@@ -2,7 +2,8 @@
  * «12 псуким» — the twelve verses and sayings of the Sages the Rebbe asked every Jewish child to know by heart (5736 / 1976):
  * two of the Written Torah, two of the Oral Torah, two of the teachings of the Alter Rebbe — and six more of each kind later.
  * Hebrew — as in the children's siddur (public/reading/siddur/kids-he.json, the Merkos posters), the Names as in the lessons.
- * `month` — the order of the course from the owner's material «12 Псуким — интерактивный курс» (a pasuk a month, Elul – Iyar).
+ * `month` — the order of the course (a pasuk a month, Elul – Iyar): the plan of the Sacramento Jewish Academy curriculum (5784),
+ * which the owner's material «12 Псуким — интерактивный курс» follows.
  * The content of each pasuk — src/psukim/content/NN.json (ru / en / de, types.ts); kids and adults see different halves.
  */
 export type PasukPart = 'written' | 'oral' | 'chassidut';
