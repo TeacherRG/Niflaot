@@ -10,6 +10,7 @@ import retell from '../src/tanakh/retell.json';
 import { allPassages, passageDate } from '../src/core/hemshech';
 import { LESSONS, PARSHIOT } from '../src/lessons';
 import { rambamAhead, tanyaAhead, tanyaMissing } from './check-rambam';
+import { soferAhead } from './check-sofer';
 
 /** две недели — 12 учебных дней (вс–пт) */
 const TARGET = 12;
@@ -136,6 +137,14 @@ for (const [name, until, how] of [
 }
 const tyLack = tanyaMissing(today);
 if (tyLack.length) out.push(`    без слайдов Тании: ${tyLack.join(', ')}`);
+// «Курс сойфера» — урок в учебный день: слайды к симанам на 14 дней вперёд (рисует проект — src/sofer/decks/<симан>.json)
+const sf = soferAhead(today);
+if (sf.text >= today) {
+  const n = sf.slides === '—' ? 0 : Math.round((Date.parse(sf.slides) - Date.parse(today)) / 864e5);
+  const ok = n >= 13 || sf.slides >= sf.text;
+  if (!ok) behind++;
+  out.push(`  ${ok ? '✓' : '⚠'} Курс сойфера — слайды: до ${sf.slides} — ${n} дн. вперёд${ok ? '' : `  → готовить: src/sofer/decks/<симан>.json → rambam-make-slides.ts <симан> (${sf.missing.join(', ')})`}`);
+}
 if (lastShabbat < today) out.push(`  ⚠ В src/lessons/parshiot.ts нет главы этой недели — добавить следующую.`);
 out.push(behind ? `Отстаёт: ${behind}. Скажи владельцу и предложи подготовить (сначала то, что кончается раньше).` : 'Всё готово на 2 недели вперёд.');
 console.log(out.join('\n'));

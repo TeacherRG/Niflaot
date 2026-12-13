@@ -17,15 +17,17 @@ import { isAdmin } from '../admin/github';
 import { hebrewOnlyOk } from './hebrewOnly';
 import type { HebrewLevel } from './hebrewLevel';
 
-export type Course = 'neviim' | 'ketuvim' | 'hemshech' | 'tanya' | 'rambam' | 'lashon' | 'nigun' | 'koelet' | 'library' | 'chochma';
-export const COURSES: Course[] = ['neviim', 'ketuvim', 'hemshech', 'tanya', 'rambam', 'lashon', 'nigun', 'koelet', 'library', 'chochma'];
+export type Course = 'neviim' | 'ketuvim' | 'hemshech' | 'tanya' | 'rambam' | 'lashon' | 'nigun' | 'koelet' | 'library' | 'chochma' | 'sofer';
+export const COURSES: Course[] = ['neviim', 'ketuvim', 'hemshech', 'tanya', 'rambam', 'lashon', 'nigun', 'koelet', 'library', 'chochma', 'sofer'];
 /** «Хохма плиа» — only in the admin's browser for now (owner, 11.12.2026: «слей хохма плиа, но только для админа»); true — for everyone */
 export const CHOCHMA_PUBLIC = false;
 /** courses only the admin sees: «Святая музыка» (owner, 01.11.2026) and, until it opens, «Хохма плиа» */
-const ADMIN_ONLY: Course[] = CHOCHMA_PUBLIC ? ['nigun'] : ['nigun', 'chochma'];
+/** «Курс сойфера» — only in the admin's browser until the owner opens it (13.12.2026); true — for everyone */
+export const SOFER_PUBLIC = false;
+const ADMIN_ONLY: Course[] = [...(CHOCHMA_PUBLIC ? ['nigun'] : ['nigun', 'chochma']), ...(SOFER_PUBLIC ? [] : ['sofer'])] as Course[];
 /** The courses offered to choose */
 /** Tanya and «Мишне Тора» — Hebrew text without a translation: not offered to one who doesn't know the letters (src/core/hebrewOnly.ts) */
-const HEBREW_ONLY: Course[] = ['tanya', 'rambam'];
+const HEBREW_ONLY: Course[] = ['tanya', 'rambam', 'sofer'];
 const hiddenCourses = (level?: HebrewLevel): Course[] => [...(isAdmin() ? [] : ADMIN_ONLY), ...(hebrewOnlyOk(level) ? [] : HEBREW_ONLY)];
 /** The courses offered to choose (`level` — the Hebrew level being chosen in the onboarding, not saved yet) */
 export const shownCourses = (level?: HebrewLevel): Course[] => {
@@ -38,6 +40,8 @@ const shown = (v: CourseChoice): CourseChoice => {
 };
 /** is «Хохма плиа» open in this browser */
 export const chochmaShown = (): boolean => CHOCHMA_PUBLIC || isAdmin();
+/** is «Курс сойфера» open in this browser */
+export const soferShown = (): boolean => SOFER_PUBLIC || isAdmin();
 export type Pace = 'own' | 'cycle';
 export const PACES: Pace[] = ['own', 'cycle'];
 export type PlanYears = 1 | 3;
