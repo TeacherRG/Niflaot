@@ -10,7 +10,7 @@
  * Микрофона нет нарочно: сайт не включает распознавание речи (CLAUDE.md, «Разрешения браузера») — ребёнок говорит вслух,
  * а большая кнопка «Я повторил!» ведёт дальше; пауза и так кончается сама.
  */
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode, type PointerEvent as RPointerEvent } from 'react';
 import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
 import {
@@ -89,6 +89,10 @@ const T: Record<string, L3> = {
   week: { ru: 'Целая неделя занятий!', en: 'A whole week of learning!', de: 'Eine ganze Woche gelernt!' },
   learning: { ru: 'учит', en: 'learning', de: 'lernt' },
   knows: { ru: 'помнит', en: 'remembers', de: 'kann es' },
+  nextWord: { ru: 'Следующее слово', en: 'Next word', de: 'Nächstes Wort' },
+  prevWord: { ru: 'Предыдущее слово', en: 'Previous word', de: 'Voriges Wort' },
+  goOn: { ru: 'Дальше заниматься', en: 'Back to the lesson', de: 'Weiter lernen' },
+  swipe: { ru: 'Листайте слова стиха пальцем', en: 'Swipe through the words of the verse', de: 'Wische durch die Wörter des Verses' },
   noVoice: {
     ru: 'На этом устройстве нет голоса иврита и нет связи с сервером озвучки — читайте слова ребёнку сами.',
     en: 'This device has no Hebrew voice and no connection to the voice server — read the words to the child yourself.',
@@ -341,7 +345,12 @@ interface Ctl {
   wait: (ms: number) => Promise<void>;
   ask: (buttons: Btn[], countdown?: number) => Promise<string>;
   ui: (u: Ui | ((u: Ui) => Ui)) => void;
+  /** сколько раз ребёнок листал слова (свайпом): подсмотрел — значит, вспомнил с подсказкой */
+  peeks: () => number;
 }
+
+/** стих этого шага (для листания слов) */
+const verseOfStep = (s: Step | undefined) => (s && (s.k === 'chunk' || s.k === 'phrase' || s.k === 'verse') ? s.v : null);
 
 function Lesson({
   steps,
@@ -370,6 +379,47 @@ function Lesson({
   const before = useRef(stickersOf(store));
   const storeRef = useRef(store);
   storeRef.current = store;
+  /*
+   * Листание слов стиха (владелец, 14.12.2026: «свайпом следующее слово, чтобы прослушать следующее в предложении»): свайп или ‹ ›
+   * показывает соседнее слово стиха и говорит его. Пока ребёнок листает, занятие стоит (`gate`); фраза, которую листание оборвало,
+   * потом звучит заново; «Дальше заниматься» — назад к занятию.
+   */
+  const [peek, setPeek] = useState<{ i: number; dir: 1 | -1 } | null>(null);
+  const peekRef = useRef<number | null>(null);
+  const peekSeq = useRef(0);
+  const resumers = useRef<(() => void)[]>([]);
+  const uiRef = useRef(ui);
+  uiRef.current = ui;
+  const vi = verseOfStep(steps[n]);
+  const baseIdx = () => {
+    const step = steps[n];
+    const lit = uiRef.current.chunks?.find((x) => x.hi);
+    if (lit) return lit.n;
+    if (step?.k === 'chunk') return step.i;
+    if (step?.k === 'phrase') return CH_VERSES[step.v].phrases[step.i][0];
+    return 0;
+  };
+  const showWord = (i: number, dir: 1 | -1) => {
+    if (vi === null) return;
+    if (peekRef.current === null) peekSeq.current++;
+    peekRef.current = i;
+    setPeek({ i, dir });
+    void say(spokenOf(CH_VERSES[vi].chunks[i]));
+  };
+  const move = (d: 1 | -1) => {
+    if (vi === null || end) return;
+    const last = CH_VERSES[vi].chunks.length - 1;
+    const cur = peekRef.current ?? baseIdx();
+    showWord(Math.max(0, Math.min(last, cur + d)), d);
+  };
+  const resume = () => {
+    stopCheder();
+    peekRef.current = null;
+    setPeek(null);
+    const r = resumers.current;
+    resumers.current = [];
+    r.forEach((f) => f());
+  };
 
   useEffect(() => {
     if (n >= steps.length) return;
@@ -378,23 +428,40 @@ function Lesson({
     const check = () => {
       if (!alive) throw new Stop();
     };
+    /** пока ребёнок листает слова — ждём */
+    const gate = async () => {
+      check();
+      while (peekRef.current !== null) {
+        await new Promise<void>((r) => resumers.current.push(r));
+        check();
+      }
+    };
+    /** фраза; оборвало листание — после него звучит заново */
+    const speak = async (text: string, slow = false, lng?: Lang) => {
+      for (;;) {
+        await gate();
+        const seq = peekSeq.current;
+        await say(text, slow, lng);
+        check();
+        if (seq === peekSeq.current) return;
+      }
+    };
     const c: Ctl = {
-      say: async (he, slow) => {
-        check();
-        await say(he, slow);
-        check();
-      },
+      say: (he, slow) => speak(he, slow),
       dove: async (d, he) => {
-        check();
+        await gate();
         setBubble({ text: d.t[lang], he });
-        await say(d.t[lang], false, lang);
-        check();
+        await speak(d.t[lang], false, lang);
         if (he) await c.say(he);
       },
-      wait: (ms) =>
-        new Promise<void>((res, rej) => {
+      wait: async (ms) => {
+        await gate();
+        await new Promise<void>((res, rej) => {
           window.setTimeout(() => (alive ? res() : rej(new Stop())), ms);
-        }),
+        });
+        await gate();
+      },
+      peeks: () => peekSeq.current,
       ask: (buttons, countdown) =>
         new Promise<string>((res, rej) => {
           if (!alive) return rej(new Stop());
@@ -402,6 +469,7 @@ function Lesson({
           let left = countdown ?? 0;
           if (countdown)
             tick = window.setInterval(() => {
+              if (peekRef.current !== null) return;
               left--;
               setUi((u) => ({ ...u, count: Math.max(0, left) }));
               if (left <= 0) answer.current?.('timeout');
@@ -425,6 +493,9 @@ function Lesson({
     return () => {
       alive = false;
       clearInterval(tick);
+      const r = resumers.current;
+      resumers.current = [];
+      r.forEach((f) => f());
       answer.current?.('stop');
       stopCheder();
     };
@@ -489,16 +560,113 @@ function Lesson({
           </div>
         </div>
       ) : (
-        <Stage ui={ui} onAnswer={(id) => answer.current?.(id)} />
+        <Stage
+          ui={ui}
+          onAnswer={(id) => answer.current?.(id)}
+          words={vi === null ? null : CH_VERSES[vi].chunks.map((ch) => ({ he: ch.he, tr: ch.tr[lang], say: spokenOf(ch) }))}
+          peek={peek}
+          onMove={move}
+          onResume={resume}
+          tr={tr}
+        />
       )}
     </section>
   );
 }
 
-function Stage({ ui, onAnswer }: { ui: Ui; onAnswer: (id: string) => void }) {
+type Word = { he: string; tr: string; say: string };
+
+function Stage({
+  ui,
+  onAnswer,
+  words,
+  peek,
+  onMove,
+  onResume,
+  tr,
+}: {
+  ui: Ui;
+  onAnswer: (id: string) => void;
+  words: Word[] | null;
+  peek: { i: number; dir: 1 | -1 } | null;
+  onMove: (d: 1 | -1) => void;
+  onResume: () => void;
+  tr: (k: keyof typeof T) => string;
+}) {
+  /*
+   * Свайп по сцене: иврит читается справа налево, следующее слово стоит левее — палец ведёт вправо (слово приходит слева),
+   * как листают еврейскую книгу; левая стрелка ‹ — тоже следующее. С клавиатуры — ← и →.
+   */
+  const from = useRef<{ x: number; y: number } | null>(null);
+  useEffect(() => {
+    if (!words) return;
+    const k = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowLeft') onMove(1);
+      else if (e.key === 'ArrowRight') onMove(-1);
+    };
+    window.addEventListener('keydown', k);
+    return () => window.removeEventListener('keydown', k);
+  }, [words, onMove]);
+  const swipe = words
+    ? {
+        onPointerDown: (e: RPointerEvent) => void (from.current = { x: e.clientX, y: e.clientY }),
+        onPointerCancel: () => void (from.current = null),
+        onPointerUp: (e: RPointerEvent) => {
+          const f = from.current;
+          from.current = null;
+          if (!f) return;
+          const dx = e.clientX - f.x;
+          const dy = e.clientY - f.y;
+          if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+          onMove(dx > 0 ? 1 : -1);
+        },
+      }
+    : {};
+  const arrows = words && (
+    <>
+      <button type="button" className="chd-arrow next" onClick={() => onMove(1)} aria-label={tr('nextWord')} title={tr('nextWord')}>
+        ‹
+      </button>
+      <button type="button" className="chd-arrow prev" onClick={() => onMove(-1)} aria-label={tr('prevWord')} title={tr('prevWord')}>
+        ›
+      </button>
+    </>
+  );
+  if (words && peek) {
+    const w = words[peek.i];
+    return (
+      <div className="chd-stage">
+        <div className="chd-show chd-swipe" {...swipe} aria-label={tr('swipe')}>
+          {arrows}
+          <button
+            key={peek.i}
+            type="button"
+            className={`chd-big chd-peek he hi ${peek.dir > 0 ? 'in-next' : 'in-prev'}`}
+            lang="he"
+            dir="rtl"
+            onClick={() => void say(w.say)}
+          >
+            {w.he}
+          </button>
+          <div className="chd-sub">{w.tr}</div>
+          <div className="chd-dots" dir="rtl" aria-label={`${peek.i + 1} / ${words.length}`} role="img">
+            {words.map((_, i) => (
+              <i key={i} className={i === peek.i ? 'on' : ''} />
+            ))}
+          </div>
+        </div>
+        <div className="chd-btns">
+          <button type="button" className="btn chd-btn" onClick={onResume}>
+            ▶ {tr('goOn')}
+          </button>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="chd-stage">
-      <div className="chd-show">
+      <div className={`chd-show${words ? ' chd-swipe' : ''}`} {...swipe}>
+        {arrows}
         {ui.emoji && (
           <div className="chd-emoji" aria-hidden="true">
             {ui.emoji}
@@ -669,7 +837,9 @@ async function runStep(step: Step, c: Ctl, store: ChStore, lang: Lang, today: nu
         c.ui({ big: ch.he, sub: ch.tr[lang] });
         await c.dove(DOVE.remember);
       }
-      const a = await c.ask(recallBtns);
+      const p0 = c.peeks();
+      // подсмотрел слово свайпом — вспомнил с подсказкой
+      const a = (await c.ask(recallBtns)) === 'ok' && c.peeks() === p0 ? 'ok' : 'hint';
       c.ui({ big: ch.he, sub: ch.tr[lang], hiBig: true });
       await c.say(text);
       hi(false);
@@ -693,7 +863,8 @@ async function runStep(step: Step, c: Ctl, store: ChStore, lang: Lang, today: nu
       await c.wait(pause * 400);
     }
     await c.dove(DOVE.remember);
-    const a = await c.ask(recallBtns);
+    const p0 = c.peeks();
+    const a = (await c.ask(recallBtns)) === 'ok' && c.peeks() === p0 ? 'ok' : 'hint';
     if (a === 'hint') {
       hi(true);
       await c.say(text);
@@ -720,7 +891,8 @@ async function runStep(step: Step, c: Ctl, store: ChStore, lang: Lang, today: nu
     c.ui({ chunks: view((i) => i === a, undefined, [a, b]) });
     await c.dove(DOVE.self);
     await c.say(spokenOf(v.chunks[a]));
-    const ans = await c.ask(recallBtns);
+    const p0 = c.peeks();
+    const ans = (await c.ask(recallBtns)) === 'ok' && c.peeks() === p0 ? 'ok' : 'hint';
     c.ui({ chunks: view(() => true, undefined, [a, b]) });
     await readChunks(a, b);
     if (ans === 'ok') await praise();
@@ -759,8 +931,9 @@ async function runStep(step: Step, c: Ctl, store: ChStore, lang: Lang, today: nu
   for (let i = 1; i <= last; i++) {
     c.ui({ chunks: view((j) => shown.has(j), (j) => j === i) });
     await c.dove(DOVE.whatNext);
+    const p0 = c.peeks();
     const a = await c.ask(recallBtns);
-    hints.push(a !== 'ok');
+    hints.push(a !== 'ok' || c.peeks() !== p0);
     shown.add(i);
     c.ui({ chunks: view((j) => shown.has(j), (j) => j === i) });
     await c.say(spokenOf(v.chunks[i]));
