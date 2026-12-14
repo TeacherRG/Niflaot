@@ -61,7 +61,12 @@ import {
   BACK_FROM,
   TASK_ICON,
 } from '../core/chochma';
-import { HE, UK } from '../chochma/analogies';
+import { CATEGORIES, HE, UK, type Term } from '../chochma/analogies';
+import { BLOCK_LETTER, DIAG_MAX, diagStep, makeDQ, optId, type Block, type DAns, type DOpt, type DQ } from '../core/chochmaDiag';
+import { KBLOCKS, setKnowledge, type KBlock } from '../core/chochmaStore';
+import { readHebrew } from '../core/translit';
+import { letterName } from '../core/letterNames';
+import { CAT_SRC, PAIR_SRC, srcLabel } from '../chochma/sources';
 import { RETURN_KEY } from './ChochmaReturn';
 import { COURSE_GAMES, CG_KEY, gamesPlayed, notePractice, practiceDays, readPractice, type Practice } from '../core/chochmaGames';
 import { useGames } from './GamesList';
@@ -101,27 +106,29 @@ const newSeed = () => Math.floor(Math.random() * 1e9);
 const block = (task: Task, level: number, n: number): Q[] => Array.from({ length: n }, () => ({ task, level, seed: newSeed() }));
 
 /** что сейчас идёт: свободная тренировка задания, занятие программы или работа над ошибками */
-type Run = { k: 'free'; task: Task } | { k: 'lesson' } | { k: 'mistakes' };
+type Run = { k: 'free'; task: Task } | { k: 'lesson' } | { k: 'mistakes' } | { k: 'diag'; b?: KBlock };
 
 /**
  * `#/chochma[/<задание>]` — «Хохма плиа · חָכְמָה פְּלִיאָה», курс Академии: тренировка мышления на материале Торы
  * (src/core/chochma.ts): программа занятий (по заданию на каждую способность и игра сайта; работа над ошибками; каждое пятое —
  * контрольное), шесть заданий для свободной тренировки, игры сайта — практика, сертификат из трёх ступеней.
  */
-const runOf = (view?: string): Run | null =>
-  view === 'lesson' ? { k: 'lesson' } : view === 'mistakes' ? { k: 'mistakes' } : view && (TASKS as string[]).includes(view) ? { k: 'free', task: view as Task } : null;
+const runOf = (view?: string, variant?: string): Run | null =>
+  view === 'diag'
+    ? { k: 'diag', b: (KBLOCKS as string[]).includes(variant ?? '') ? (variant as KBlock) : undefined }
+    : view === 'lesson' ? { k: 'lesson' } : view === 'mistakes' ? { k: 'mistakes' } : view && (TASKS as string[]).includes(view) ? { k: 'free', task: view as Task } : null;
 
-export function ChochmaPage({ view }: { view?: string }) {
+export function ChochmaPage({ view, variant }: { view?: string; variant?: string }) {
   const { t } = useI18n();
   const adults = useMode() === 'adults';
   const [store, setStore] = useState(readStore);
   const [practice, setPractice] = useState(readPractice);
   // занятие и задания — в адресе (#/chochma/lesson, /matrix, /mistakes): «Назад» с игры возвращает в занятие
-  const run = runOf(view);
+  const run = runOf(view, variant);
   const pushed = useRef(false);
   const open = (r: Run) => {
     pushed.current = true;
-    location.hash = `#/chochma/${r.k === 'free' ? r.task : r.k}`;
+    location.hash = `#/chochma/${r.k === 'free' ? r.task : r.k === 'diag' ? `diag${r.b ? '/' + r.b : ''}` : r.k}`;
   };
   // закрыть: открыли отсюда — шаг назад в истории; пришли по ссылке — на страницу курса
   const close = () => {
@@ -187,7 +194,9 @@ export function ChochmaPage({ view }: { view?: string }) {
     <>
       <TopBar title={t('hp.title')} />
       <div className="wrap hp">
-        {run?.k === 'free' ? (
+        {run?.k === 'diag' ? (
+          <DiagRun only={run.b} store={store} save={save} onClose={close} />
+        ) : run?.k === 'free' ? (
           <FreeRun key={run.task} task={run.task} store={store} save={save} today={today} onClose={close} />
         ) : run?.k === 'mistakes' ? (
           <MistakesRun store={store} save={save} onClose={close} />
@@ -666,6 +675,17 @@ function Home({ store, practice, today, onRun }: { store: ChStore; practice: Pra
         <AddCourse course="chochma" />
       </header>
 
+      {!store.kp && (
+        <section className="hp-dg-offer">
+          <h2>{t('hp.dg.offerH')}</h2>
+          <p>{t('hp.dg.offerP')}</p>
+          <button type="button" className="hp-btn" onClick={() => onRun({ k: 'diag' })}>
+            {t('hp.dg.start')} <Arr />
+          </button>
+          <p className="hp-dg-note">{t('hp.dg.offerLater')}</p>
+        </section>
+      )}
+
       <section className={`hp-daily${isControl(n) ? ' control' : ''}`}>
         <p className="hp-daily-kicker">
           {t('hp.program')} · {t('hp.lessonsDone', { n: store.n })}
@@ -698,8 +718,23 @@ function Home({ store, practice, today, onRun }: { store: ChStore; practice: Pra
         </section>
       )}
 
-      <h2 className="hp-h2">{t('hp.skills')}</h2>
-      <p className="hp-sub">{t('hp.skillsP')}</p>
+      {store.kp && (
+        <section className="hp-kp-sec">
+          <h2 className="hp-h2">{t('hp.dg.myKnow')}</h2>
+          <p className="hp-sub">{t('hp.dg.myKnowP')}</p>
+          <KnowledgeList store={store} t={t} onRetake={(b) => onRun({ k: 'diag', b })} />
+          {KBLOCKS.some((b) => !store.kp?.[b]) ? (
+            <button type="button" className="hp-btn ghost" onClick={() => onRun({ k: 'diag' })}>
+              {t('hp.dg.continue')}
+            </button>
+          ) : null}
+        </section>
+      )}
+
+      <h2 className="hp-h2">{t('hp.dg.myAbil')}</h2>
+      <p className="hp-sub">
+        {t('hp.skillsP')} {t('hp.dg.myAbilP')}
+      </p>
       <div className="hp-skills">
         {SKILLS.map((sk) => (
           <section key={sk} className={`hp-skill hp-s-${sk}`}>
@@ -936,14 +971,12 @@ function useShowResult(res: Result) {
 
 function Matrix({ item, res, onAnswer }: { item: MatrixItem; res: Result; onAnswer: (ok: boolean) => void }) {
   const { t } = useI18n();
-  const kids = useMode() === 'kids';
   const [chose, setChose] = useState<number | null>(null);
   useShowResult(res);
   // гематрия: числа под буквами на первых уровнях этих правил (дальше — «Значения букв» по нажатию)
   const vals = (item.rule === 'sum' || item.rule === 'diff') && item.level <= 7;
-  // детям — 4 варианта вместо 6
-  const wrong = item.options.map((_, i) => i).filter((i) => i !== item.answer);
-  const shown = kids ? [...wrong.slice(0, 3), item.answer].sort((x, y) => x - y) : item.options.map((_, i) => i);
+  // сложность — по уровню, не по возрасту (владелец, 14.12.2026): у всех одинаково 6 вариантов
+  const shown = item.options.map((_, i) => i);
   return (
     <div className="hp-mx">
       <div>
@@ -1042,13 +1075,12 @@ function Series({ item, res, onAnswer }: { item: SeriesItem; res: Result; onAnsw
 
 function Ashrei({ item, res, onAnswer }: { item: AshreiItem; res: Result; onAnswer: (ok: boolean) => void }) {
   const { t } = useI18n();
-  const kids = useMode() === 'kids';
   const [phase, setPhase] = useState<'ready' | 'show' | 'gap' | 'tap'>('ready');
   useTopOn(phase === 'tap');
   const [shown, setShown] = useState(0);
   const [said, setSaid] = useState<number[]>([]);
   useShowResult(res);
-  const ms = item.ms + (kids ? 300 : 0);
+  const ms = item.ms;
   // плитки — не в порядке ответа и не в порядке показа
   const tiles = useMemo(() => {
     const n = item.words.length;
@@ -1143,16 +1175,15 @@ function Ashrei({ item, res, onAnswer }: { item: AshreiItem; res: Result; onAnsw
 
 function Places({ item, res, onAnswer }: { item: PlacesItem; res: Result; onAnswer: (ok: boolean) => void }) {
   const { t } = useI18n();
-  const kids = useMode() === 'kids';
   const [phase, setPhase] = useState<'ready' | 'show' | 'ask'>('ready');
   useTopOn(phase === 'ask' || phase === 'show');
   const [taps, setTaps] = useState<Record<string, number>>({});
   useShowResult(res);
   useEffect(() => {
     if (phase !== 'show') return;
-    const id = setTimeout(() => setPhase('ask'), item.ms + (kids ? 800 : 0));
+    const id = setTimeout(() => setPhase('ask'), item.ms);
     return () => clearTimeout(id);
-  }, [phase, item, kids]);
+  }, [phase, item]);
   const asked = item.ask.filter((l) => taps[l] === undefined);
   const now = asked[0];
   const at = (i: number) => item.cells.find((c) => c.i === i);
@@ -1384,14 +1415,45 @@ function Explain({ item, t }: { item: Item; t: T }) {
   if (item.kind === 'places') return <p className="hp-expl">{t('hp.pl.expl')}</p>;
   if (item.kind === 'odd') {
     const x = item.options[item.answer];
+    const catOfTerm = (id: string) => CATEGORIES.find((c) => c.terms.some((y) => y.id === id));
     return (
-      <p className="hp-expl">
-        {t('hp.odd.expl', { odd: name.term(x), other: name.label(`cat:${item.other}`, categoryOf(item.other).t), cat: name.label(`cat:${item.cat}`, categoryOf(item.cat).t) })}
-      </p>
+      <div className="hp-expl">
+        <p>
+          {t('hp.odd.expl', { odd: name.term(x), other: name.label(`cat:${item.other}`, categoryOf(item.other).t), cat: name.label(`cat:${item.cat}`, categoryOf(item.cat).t) })}
+        </p>
+        <p className="hp-why-h">{t('hp.why.odd')}</p>
+        <ul className="hp-why">
+          {item.options.map((o) => {
+            const c = catOfTerm(o.id)!;
+            return (
+              <li key={o.id} className={o.id === x.id ? 'on' : ''}>
+                <bdi>{cap(name.term(o))}</bdi> — {name.label(`cat:${c.id}`, c.t)}
+              </li>
+            );
+          })}
+        </ul>
+        <Sources refs={[...(CAT_SRC[item.cat] ?? []), ...(CAT_SRC[item.other] ?? [])]} t={t} />
+      </div>
     );
   }
   const rel = relationOf(item.rel);
   const d = item.options[item.answer];
+  // пара связи с этими терминами (в задании «обратно» — переставлены)
+  const pairWith = (u: string, v?: string) => rel.pairs.find((p) => p.some((z) => z.id === u) && (!v || p.some((z) => z.id === v)));
+  const srcOf = (u: string, v: string) => {
+    const p = pairWith(u, v);
+    return p ? PAIR_SRC[`${rel.id}:${p[0].id}`] ?? [] : [];
+  };
+  const why = item.options
+    .filter((o) => o.id !== d.id)
+    .map((o) => {
+      // в обратную сторону: «Авраґам → Ицхак», а спрашивали «Ицхак → ?»
+      if (pairWith(o.id, item.c.id)) return t('hp.an.wrongRev', { o: cap(name.term(o)), c: name.term(item.c) });
+      const p = pairWith(o.id);
+      if (!p) return t('hp.an.wrongNone', { o: cap(name.term(o)), c: name.term(item.c) });
+      const other = p[0].id === o.id ? p[1] : p[0];
+      return t('hp.an.wrong', { o: cap(name.term(o)), x: name.term(other), c: name.term(item.c) });
+    });
   return (
     <div className="hp-expl">
       <p>
@@ -1406,6 +1468,276 @@ function Explain({ item, t }: { item: Item; t: T }) {
           <bdi>{cap(name.term(item.c))}</bdi> <Arr /> <bdi>{name.term(d)}</bdi>
         </li>
       </ul>
+      <p className="hp-why-h">{t('hp.why.an')}</p>
+      <ul className="hp-why">
+        {why.map((w, i) => (
+          <li key={i}>{w}</li>
+        ))}
+      </ul>
+      <Sources refs={[...srcOf(item.a.id, item.b.id), ...srcOf(item.c.id, d.id)]} t={t} />
     </div>
+  );
+}
+
+/** источники ответа (src/chochma/sources.ts) — ссылками; и честно: раввином пока не проверено */
+function Sources({ refs, t }: { refs: string[]; t: T }) {
+  const { locale } = useI18n();
+  const uniq = [...new Set(refs)];
+  if (!uniq.length) return null;
+  return (
+    <p className="hp-src">
+      <b>{t(uniq.length > 1 ? 'hp.srcs' : 'hp.src')}:</b>{' '}
+      {uniq.map((r, i) => {
+        const x = srcLabel(r, locale);
+        return (
+          <span key={r}>
+            {i ? ' · ' : ''}
+            <a href={x.href} target={x.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">
+              {x.label}
+            </a>
+          </span>
+        );
+      })}
+      <small> · {t('hp.unchecked')}</small>
+    </p>
+  );
+}
+
+// ——— входная диагностика знаний (src/core/chochmaDiag.ts) ———
+const LEVEL_KEY = ['hp.dg.lv0', 'hp.dg.lv1', 'hp.dg.lv2', 'hp.dg.lv3'] as const;
+
+/** вариант ответа диагностики */
+function DOptView({ o }: { o: DOpt }) {
+  const { locale } = useI18n();
+  if (o.k === 'term') return <TermView x={o.x} />;
+  if (o.k === 'n') return <b className="hp-dg-n">{o.n}</b>;
+  if (o.k === 'read') return <span className="hp-dg-read">{readHebrew(o.w, (locale === 'en' || locale === 'de' ? locale : 'ru') as Lang)}</span>;
+  return (
+    <span className="he hp-dg-he" lang="he" dir="rtl">
+      {o.s}
+    </span>
+  );
+}
+
+/** подпись вопроса: что спрашивают */
+function DPrompt({ q, t }: { q: DQ; t: T }) {
+  const { locale } = useI18n();
+  const name = useName();
+  const term = (x: Term) => name.term(x);
+  const ln = (l?: string) => letterName(l ?? '', locale as Lang);
+  const line = (q.line ?? []).map((w, i) => (i === q.blank ? '＿＿' : w)).join(' ');
+  switch (q.kind) {
+    case 'letterName':
+      return <p className="hp-q">{t('hp.dg.q.letterName', { name: ln(q.a) })}</p>;
+    case 'letterValue':
+    case 'heNum':
+      return (
+        <>
+          <p className="hp-q">{t(`hp.dg.q.${q.kind}`)}</p>
+          <p className="hp-dg-show he" lang="he" dir="rtl">
+            {q.show}
+          </p>
+        </>
+      );
+    case 'month':
+    case 'symbol':
+    case 'nextMonth':
+      return <p className="hp-q">{t(`hp.dg.q.${q.kind}`, { x: term(q.x!) })}</p>;
+    case 'group':
+      return <p className="hp-q">{t('hp.dg.q.group', { cat: name.label(`cat:${q.cat}`, categoryOf(q.cat!).t) })}</p>;
+    case 'rel':
+      return (
+        <>
+          <p className="hp-q">{t('hp.dg.q.rel', { rel: name.label(`rel:${q.rel}`, relationOf(q.rel!).t) })}</p>
+          <div className="hp-an-pair">
+            <TermView x={q.x!} />
+            <span className="hp-an-arrow" aria-hidden="true">
+              <Arr />
+            </span>
+            <span className="hp-term hp-qm">?</span>
+          </div>
+        </>
+      );
+    case 'nextWord':
+    case 'missing':
+    case 'nextLine':
+      return (
+        <>
+          <p className="hp-q">{t(`hp.dg.q.${q.kind}`)}</p>
+          <p className="hp-ash-line he" lang="he" dir="rtl">
+            {line}
+            {q.kind === 'nextWord' ? ' …' : ''}
+          </p>
+          <p className="hp-dg-ref">{t('hp.dg.ref', { ref: q.ref ?? '' })}</p>
+        </>
+      );
+    case 'nth':
+      return (
+        <>
+          <p className="hp-q">{t('hp.dg.q.nth', { n: q.n ?? 2 })}</p>
+          <p className="hp-dg-show he" lang="he" dir="rtl">
+            {q.show}
+          </p>
+        </>
+      );
+    case 'read':
+      return (
+        <>
+          <p className="hp-q">{t('hp.dg.q.read')}</p>
+          <p className="hp-dg-show he" lang="he" dir="rtl">
+            {q.show}
+          </p>
+        </>
+      );
+    case 'has':
+      return <p className="hp-q">{t('hp.dg.q.has', { a: `${q.a} (${ln(q.a)})`, b: `${q.b} (${ln(q.b)})` })}</p>;
+  }
+}
+
+/**
+ * `#/chochma/diag[/<блок>]` — входная диагностика: блоки по очереди (можно частями — итог блока сохраняется сразу) или один
+ * блок (пересдать). Уровень знаний — отдельно от уровней заданий.
+ */
+function DiagRun({ only, store, save, onClose }: { only?: KBlock; store: ChStore; save: (s: ChStore) => void; onClose: () => void }) {
+  const { t } = useI18n();
+  // по очереди — блоки без итога; один блок — его
+  // список — на весь заход: сохранённый итог блока не сдвигает очередь
+  const [todo] = useState(() => (only ? [only] : KBLOCKS.filter((b) => !store.kp?.[b])));
+  const [bi, setBi] = useState(0);
+  const [ans, setAns] = useState<DAns[]>([]);
+  const [seen, setSeen] = useState<string[]>([]);
+  const [chose, setChose] = useState<number | null>(null);
+  const [done, setDone] = useState<number | null>(null);
+  const [seed] = useState(newSeed);
+  const block = todo[bi] as Block | undefined;
+  const step = diagStep(ans);
+  const q = useMemo(() => (block && 'level' in step ? makeDQ(block, step.level, seed + ans.length * 31 + bi * 1009, seen) : null), [block, ans.length, bi]);
+
+  if (!block)
+    return (
+      <section className="hp-end">
+        <h2>{t('hp.dg.allDone')}</h2>
+        <KnowledgeList store={store} t={t} />
+        <div className="hp-end-btns">
+          <button type="button" className="hp-btn" onClick={onClose} autoFocus>
+            {t('hp.toCourse')} <Arr />
+          </button>
+        </div>
+      </section>
+    );
+
+  if (done !== null)
+    return (
+      <section className="hp-end">
+        <p className="tk-kicker">{t('hp.dg.blockOf', { n: bi + 1, total: todo.length })}</p>
+        <h2>
+          {t(`hp.dg.b.${block}`)} — {t(LEVEL_KEY[done])}
+        </h2>
+        <p className="hp-end-p">{t(`hp.dg.res.${block}.${done as 0 | 1 | 2 | 3}`)}</p>
+        <div className="hp-end-btns">
+          {bi + 1 < todo.length ? (
+            <button
+              type="button"
+              className="hp-btn"
+              autoFocus
+              onClick={() => {
+                setBi(bi + 1);
+                setAns([]);
+                setSeen([]);
+                setDone(null);
+              }}
+            >
+              {t('hp.dg.nextBlock', { b: t(`hp.dg.b.${todo[bi + 1]}`) })} <Arr />
+            </button>
+          ) : null}
+          <button type="button" className={`hp-btn${bi + 1 < todo.length ? ' ghost' : ''}`} onClick={onClose}>
+            {bi + 1 < todo.length ? t('hp.dg.later') : t('hp.toCourse')}
+          </button>
+        </div>
+      </section>
+    );
+
+  if (!q) return null;
+  const answered = chose !== null;
+  const right = chose === q.answer;
+  const next = () => {
+    const a: DAns[] = [...ans, [q.level, right]];
+    const s = diagStep(a);
+    setChose(null);
+    if ('result' in s) {
+      save(setKnowledge(store, block, s.result));
+      setDone(s.result);
+      feedback('finish');
+      return;
+    }
+    setSeen([...seen, q.key]);
+    setAns(a);
+  };
+  return (
+    <section className="hp-run hp-dg">
+      <div className="hp-run-top">
+        <button type="button" className="hp-x" onClick={onClose} aria-label={t('hp.close')}>
+          ✕
+        </button>
+        <span className="hp-run-name">
+          {BLOCK_LETTER[block]} · {t(`hp.dg.b.${block}`)}
+        </span>
+        <span className="hp-dg-step">{t('hp.dg.blockOf', { n: bi + 1, total: todo.length })}</span>
+      </div>
+      {ans.length === 0 && !answered ? <p className="hp-intro">{t(`hp.dg.intro.${block}`)}</p> : null}
+      <DPrompt q={q} t={t} />
+      <div className="hp-opts">
+        {q.opts.map((o, i) => (
+          <button
+            key={optId(o)}
+            type="button"
+            disabled={answered}
+            className={`hp-opt wide${answered && i === q.answer ? ' ok' : ''}${answered && i === chose && i !== q.answer ? ' bad' : ''}`}
+            onClick={() => {
+              setChose(i);
+              feedback(i === q.answer ? 'right' : 'wrong', 0);
+            }}
+          >
+            <DOptView o={o} />
+          </button>
+        ))}
+      </div>
+      {answered && (
+        <div className={`hp-res ${right ? 'ok' : 'bad'}`} role="status">
+          <p className="hp-res-h">{right ? t('hp.right') : t('hp.dg.wrong')}</p>
+          <button type="button" className="hp-btn" onClick={next} autoFocus>
+            {t('hp.next')} <Arr />
+          </button>
+        </div>
+      )}
+    </section>
+  );
+}
+
+/** «Мои знания Торы»: блоки и их уровни */
+function KnowledgeList({ store, t, onRetake }: { store: ChStore; t: T; onRetake?: (b: KBlock) => void }) {
+  return (
+    <ul className="hp-kp">
+      {KBLOCKS.map((b) => {
+        const e = store.kp?.[b];
+        return (
+          <li key={b} className={e ? '' : 'none'}>
+            <span className="hp-kp-l he" lang="he" aria-hidden="true">
+              {BLOCK_LETTER[b]}
+            </span>
+            <span className="hp-kp-name">{t(`hp.dg.b.${b}`)}</span>
+            <span className="hp-kp-lv">{e ? t(LEVEL_KEY[e[0]]) : t('hp.dg.notYet')}</span>
+            <span className="hp-bar" aria-hidden="true">
+              <span style={{ width: `${e ? (e[0] / DIAG_MAX) * 100 : 0}%` }} />
+            </span>
+            {onRetake ? (
+              <button type="button" className="hp-kp-btn" onClick={() => onRetake(b)}>
+                {e ? t('hp.dg.retake') : t('hp.dg.take')}
+              </button>
+            ) : null}
+          </li>
+        );
+      })}
+    </ul>
   );
 }

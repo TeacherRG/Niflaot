@@ -307,8 +307,136 @@ const need = new Set<string>([...RELATIONS.map((r) => `rel:${r.id}`), ...CATEGOR
 for (const k of need) if (!UK[k]) fail(`uk: no name for ${k}`);
 for (const [k, v] of Object.entries(UK)) if (/[ыэъё]/i.test(v)) fail(`uk: ${k} «${v}»`);
 
+// ——— источники и проверка контента (этап 1) ———
+import { CAT_SRC, DOUBT, PAIR_SRC, REVIEW, srcLabel } from '../src/chochma/sources';
+import { execFileSync } from 'node:child_process';
+import { nameSafe, BLOCKS, DIAG_MAX, DIAG_MAX_Q, MONTHS, READ_WORDS, diagStep, lettersOf, makeDQ, optId, type DAns } from '../src/core/chochmaDiag';
+import { setKnowledge } from '../src/core/chochmaStore';
+const pairKeys = new Set(RELATIONS.flatMap((r) => r.pairs.map(([a]) => `${r.id}:${a.id}`)));
+for (const k of pairKeys) if (!PAIR_SRC[k]?.length) fail(`source: no source for the pair ${k}`);
+for (const k of Object.keys(PAIR_SRC)) if (!pairKeys.has(k)) fail(`source: ${k} — no such pair`);
+for (const c of CATEGORIES) if (!CAT_SRC[c.id]?.length) fail(`source: no source for the group ${c.id}`);
+for (const k of Object.keys(CAT_SRC)) if (!CATEGORIES.some((c) => c.id === k)) fail(`source: ${k} — no such group`);
+for (const r of [...Object.values(PAIR_SRC), ...Object.values(CAT_SRC)].flat())
+  for (const l of ['ru', 'en', 'de']) {
+    const x = srcLabel(r, l);
+    if (x.label === r && l === 'ru') fail(`source «${r}»: not a known book or tractate (${l})`);
+    if (!/^(#\/verse\/|https:\/\/www\.sefaria\.org\/)/.test(x.href)) fail(`source «${r}»: link ${x.href}`);
+  }
+const contentIds = new Set([...[...pairKeys].map((k) => `rel:${k}`), ...CATEGORIES.map((c) => `cat:${c.id}`)]);
+for (const k of Object.keys(DOUBT)) if (!contentIds.has(k) && !contentIds.has(`rel:${k}`)) fail(`DOUBT: ${k} — no such item`);
+for (const k of Object.keys(REVIEW)) if (!contentIds.has(k) && !k.startsWith('diag:')) fail(`REVIEW: ${k} — no such item`);
+try {
+  execFileSync('npx', ['tsx', 'scripts/chochma-content.ts', '--check'], { stdio: 'pipe' });
+} catch {
+  fail('docs/CHOCHMA-CONTENT.md is out of date — npx tsx scripts/chochma-content.ts');
+}
+
+// ——— входная диагностика (этап 2) ———
+const pairOk = (rel: string, x: string, y: string) => relationOf(rel).pairs.some(([a, b]) => a.id === x && b.id === y);
+for (const b of BLOCKS)
+  for (let lv = 1; lv <= DIAG_MAX; lv++)
+    for (let s0 = 0; s0 < 300; s0++) {
+      const q = makeDQ(b, lv, s0);
+      const id = `diag ${b} ${lv}/${s0} (${q.kind})`;
+      if (q.opts.length < 3 || new Set(q.opts.map(optId)).size !== q.opts.length) fail(`${id}: options`);
+      if (q.answer < 0 || q.answer >= q.opts.length) fail(`${id}: answer`);
+      const right = q.opts[q.answer];
+      const he = (i: number) => (q.opts[i] as { s: string }).s;
+      const isRight = (i: number): boolean => {
+        const o = q.opts[i];
+        switch (q.kind) {
+          case 'letterName':
+            return he(i) === q.a;
+          case 'letterValue':
+            return o.k === 'n' && o.n === VALUE[{ ך: 'כ', ם: 'מ', ן: 'נ', ף: 'פ', ץ: 'צ' }[q.show!] ?? q.show!];
+          case 'heNum':
+            return o.k === 'n' && heNum(o.n) === q.show;
+          case 'month':
+          case 'symbol':
+          case 'rel':
+            return o.k === 'term' && pairOk(q.rel!, q.x!.id, o.x.id);
+          case 'nextMonth':
+            return o.k === 'term' && MONTHS.findIndex((m) => m.id === q.x!.id) + 1 === MONTHS.findIndex((m) => m.id === o.x.id);
+          case 'group':
+            return o.k === 'term' && categoryOf(q.cat!).terms.some((x) => x.id === o.x.id);
+          case 'nextWord':
+          case 'missing': {
+            const line = ASHREI_LINES.find((l) => l.r === q.ref && (q.kind === 'missing' ? l.w.length === q.line!.length : true))!;
+            const pos = q.kind === 'missing' ? q.blank! : q.line!.length;
+            return he(i).replace(/[^א-ת]/g, '') === line.w[pos].replace(/[^א-ת]/g, '');
+          }
+          case 'nextLine': {
+            const k = ASHREI_LINES.findIndex((l) => l.r === q.ref);
+            return he(i) === ASHREI_LINES[k + 1].w.slice(0, 3).map(nameSafe).join(' ');
+          }
+          case 'nth':
+            return he(i) === lettersOf(q.show!)[q.n! - 1];
+          case 'read':
+            return o.k === 'read' && o.w === q.show;
+          case 'has':
+            return lettersOf(he(i)).includes(q.a!) && !lettersOf(he(i)).includes(q.b!);
+        }
+      };
+      q.opts.forEach((_, i) => {
+        if (isRight(i) !== (i === q.answer)) fail(`${id}: option ${optId(q.opts[i])} ${i === q.answer ? 'is the answer but not right' : 'is right too'}`);
+      });
+      for (const o of q.opts) if (o.k === 'he' && o.s.split(' ').some(isName)) fail(`${id}: a Name of the Almighty as an option`);
+      if (q.kind === 'read' && !READ_WORDS.includes(q.show!)) fail(`${id}: word`);
+      if (right === undefined) fail(`${id}: no answer`);
+    }
+// не повторяет вопрос в блоке
+for (const b of BLOCKS) {
+  const seen: string[] = [];
+  for (let k = 0; k < 6; k++) {
+    const q = makeDQ(b, 1 + (k >> 1), 7, seen);
+    if (seen.includes(q.key)) fail(`diag ${b}: repeats ${q.key}`);
+    seen.push(q.key);
+  }
+}
+// адаптивность: все верно — 3; все неверно — 0 после двух; одна ошибка на уровне не понижает; не больше DIAG_MAX_Q вопросов
+const runDiag = (answer: (level: number, k: number) => boolean) => {
+  const a: DAns[] = [];
+  for (let k = 0; k < 20; k++) {
+    const s = diagStep(a);
+    if ('result' in s) return { result: s.result, n: a.length };
+    a.push([s.level, answer(s.level, a.filter((x) => x[0] === s.level).length)]);
+  }
+  return { result: -1, n: 99 };
+};
+const all = runDiag(() => true);
+if (all.result !== DIAG_MAX || all.n !== 6) fail(`diag: all right → ${all.result} after ${all.n}`);
+const none = runDiag(() => false);
+if (none.result !== 0 || none.n !== 2) fail(`diag: all wrong → ${none.result} after ${none.n}`);
+const oneMiss = runDiag((_, k) => k !== 0);
+if (oneMiss.result !== DIAG_MAX) fail(`diag: one mistake per level lowered the result to ${oneMiss.result}`);
+const stuck2 = runDiag((lv) => lv < 2);
+if (stuck2.result !== 1) fail(`diag: right on level 1 only → ${stuck2.result}`);
+for (let m = 0; m < 512; m++) {
+  const r = runDiag((lv, k) => !!((m >> ((lv - 1) * 3 + k)) & 1));
+  if (r.result < 0 || r.n > DIAG_MAX_Q) fail(`diag: pattern ${m} → ${r.result} after ${r.n}`);
+}
+// профиль знаний: хранится, проверяется, сливается (позже — главнее), старое хранилище без него — без него
+{
+  const a = setKnowledge(emptyStore(), 'heb', 2, 100);
+  const b = setKnowledge(setKnowledge(emptyStore(), 'heb', 3, 200), 'tan', 1, 50);
+  const ab = mergeChochma(a, b);
+  const ba = mergeChochma(b, a);
+  if (JSON.stringify(ab.kp) !== JSON.stringify(ba.kp)) fail('kp: merge not commutative');
+  if (ab.kp?.heb?.[0] !== 3 || ab.kp?.tan?.[0] !== 1) fail(`kp: merge ${JSON.stringify(ab.kp)}`);
+  if (normStore(JSON.parse(JSON.stringify(ab))).kp?.heb?.[0] !== 3) fail('kp: lost in normStore');
+  if (normStore({ kp: { heb: [9, 1], xyz: [1, 1], cal: ['a', 1] } }).kp) fail('kp: bad entries kept');
+  if (normStore({ lv: { matrix: 3 } }).kp !== undefined) fail('kp: appeared in an old store');
+  if (mergeChochma(emptyStore(), emptyStore()).kp !== undefined) fail('kp: appeared from nothing');
+}
+// сложность — не по возрасту: на странице курса нет режима «дети / взрослые» в заданиях
+{
+  const page = readFileSync('src/components/ChochmaPage.tsx', 'utf8');
+  if (/useMode\(\) === 'kids'/.test(page)) fail('ChochmaPage: difficulty depends on age (kids)');
+}
+
 if (errors) {
   console.error(`check-chochma: ${errors} errors`);
   process.exit(1);
 }
-console.log(`✓ «Хохма плиа»: ${MAX_LEVEL} уровней × ${SEEDS} заданий × 6 видов, связей: ${RELATIONS.length}, групп: ${CATEGORIES.length}, строк «Ашрей»: ${ASHREI_LINES.length}; программа, ошибки, контрольные, слияние`);
+console.log(`✓ «Хохма плиа»: ${MAX_LEVEL} уровней × ${SEEDS} заданий × 6 видов, связей: ${RELATIONS.length}, групп: ${CATEGORIES.length}, строк «Ашрей»: ${ASHREI_LINES.length}; программа, ошибки, контрольные, слияние; источники у всех пар и групп, диагностика: ${BLOCKS.length} блоков × ${DIAG_MAX} уровня, профиль знаний`);

@@ -11,7 +11,8 @@
  * [верных, всего, уровень]}}, mx: {задание: самый высокий уровень}} — синхронизируется (mergeChochma).
  */
 import ASHREI from '../chochma/ashrei.json';
-import { CATEGORIES, RELATIONS, type Term } from '../chochma/analogies';
+import { CATEGORIES, RELATIONS, type Relation, type Term } from '../chochma/analogies';
+import { excluded } from '../chochma/review';
 
 export * from './chochmaStore';
 import { MAX_LEVEL, type Task } from './chochmaStore';
@@ -200,12 +201,14 @@ export interface AnalogyItem {
   /** связь в обратную сторону («месяц → праздник») */
   back: boolean;
 }
-export const relationsFor = (level: number) => RELATIONS.filter((x) => x.from <= level);
+/** пары связи без исключённых проверяющим (src/chochma/review.ts) */
+export const pairsOf = (rel: Relation) => rel.pairs.filter(([x]) => !excluded(`rel:${rel.id}:${x.id}`));
+export const relationsFor = (level: number) => RELATIONS.filter((x) => x.from <= level && pairsOf(x).length >= 3);
 export function makeAnalogy(level: number, seed: number): AnalogyItem {
   const r = rng(seed * 15485863 + level);
   const rel = pick(r, relationsFor(level));
   const back = level >= BACK_FROM && r() < 0.4;
-  const pairs = rel.pairs.map(([x, y]) => (back ? [y, x] : [x, y]) as [Term, Term]);
+  const pairs = pairsOf(rel).map(([x, y]) => (back ? [y, x] : [x, y]) as [Term, Term]);
   const mixed = shuffle(r, pairs);
   const p = mixed[0];
   // вторая пара — без людей первой (в цепочке «Авраґам → Ицхак → Яаков» ответ иначе стоял бы в вопросе)
@@ -360,7 +363,7 @@ export interface OddItem {
   options: Term[];
   answer: number;
 }
-export const categoriesFor = (level: number) => CATEGORIES.filter((c) => c.from <= level);
+export const categoriesFor = (level: number) => CATEGORIES.filter((c) => c.from <= level && !excluded(`cat:${c.id}`));
 export function makeOdd(level: number, seed: number): OddItem {
   const r = rng(seed * 9173 + level);
   const cats = categoriesFor(level);

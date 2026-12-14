@@ -295,6 +295,7 @@ export const HE: Record<string, string> = {
 };
 
 export const UK: Record<string, string> = {
+  cheshvan: 'Хешван', tevet: 'Тевет',
   'rel:month': 'особливий день → його місяць', pesach: 'Песах', nisan: 'Нісан', shavuot: 'Шавуот', sivan: 'Сіван', sukkot: 'Сукот', tishrei: 'Тішрей',
   chanukah: 'Ханука', kislev: 'Кіслев', purim: 'Пурім', adar: 'Адар', tubishvat: 'Ту бі-Шват', shvat: 'Шват', tishabeav: 'Тиша бе-Ав', av: 'Ав',
   'rel:value': 'літера → її гематрія', 'rel:creation': 'день творіння → що створено', day1: 'день 1', light: 'світло', day2: 'день 2',
