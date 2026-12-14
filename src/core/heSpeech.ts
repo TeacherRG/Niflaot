@@ -7,7 +7,7 @@
  */
 import { useEffect, useState } from 'react';
 import type { Item } from './lashon';
-import { partHash, softEdges } from './speech';
+import { SOUND, partHash, softEdges } from './speech';
 import { alefBet } from './alefBet';
 
 /** тренажёр «Алеф-бет»: ключ `ab:<буква>` → название и слог */
@@ -67,7 +67,7 @@ function recording(item: Item, text: string): Promise<string> {
   let p = ready.get(text);
   if (!p) {
     p = partHash('he', text)
-      .then((h) => fetch(`${BASE}/tts/he/${lashonSlug(item.key)}/${h}.wav`))
+      .then((h) => fetch(`${BASE}/tts/he/${lashonSlug(item.key)}/${h}.wav?c=${SOUND}`))
       .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
       // soft edges: a sound that starts at full loudness clicks as the player starts (src/core/speech.ts, softEdges)
       .then((b) => URL.createObjectURL(new Blob([softEdges(new Uint8Array(b)) as BlobPart], { type: 'audio/wav' })));

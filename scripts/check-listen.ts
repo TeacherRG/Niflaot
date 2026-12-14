@@ -177,6 +177,16 @@ if (wordAt(part, { starts: [0, 1, 2, 3] }, 0.5) !== null) fail('a heading lights
   if (softEdges(new Uint8Array([1, 2, 3])).length !== 3) fail('softEdges: not a WAV must stay as it is');
 }
 
+// every voice of the site asks for a recording with the version of the sound (`?c=${SOUND}`, src/core/speech.ts): without it the
+// browser keeps the old file a year — «Алеф-бет» played the clicking files of November after the server had clean ones (14.12.2026)
+{
+  const walk = (d: string): string[] =>
+    readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${d}/${e.name}`) : /\.tsx?$/.test(e.name) ? [`${d}/${e.name}`] : []));
+  for (const f of walk('src'))
+    for (const line of readFileSync(f, 'utf8').split('\n'))
+      if (/fetch\(.*\/tts\/.*\.wav/.test(line) && !/\?c=\$\{SOUND\}/.test(line)) fail(`${f}: a recording asked for without ?c=\${SOUND} — the browser would keep an old file`);
+}
+
 if (failed) {
   console.error(`✗ «Слушать» с подсветкой: ${failed} problems`);
   process.exit(1);

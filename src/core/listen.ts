@@ -4,7 +4,7 @@
  * recorded by Gemini TTS for the first listener, then kept and served to everyone).
  */
 import { ASSISTANT_URL } from './assistant';
-import { softEdges, type Narration } from './speech';
+import { SOUND, softEdges, type Narration } from './speech';
 
 /** the site's root (as in src/core/tanakh.ts): the build uses relative paths, the code lives in /assets/ */
 const up = '..';
@@ -37,7 +37,6 @@ export function loadNarration(lang: string, slug: string): Promise<Narration | n
  * 6 (10.12.2026): the mouth clicks of Gemini's voice in the pauses are taken out (`declick`, src/core/speech.ts); a stored part is
  *   cleaned by the worker once, without a new recording — the browser must not keep the old file.
  */
-const SOUND = 6;
 export const partUrl = (lang: string, slug: string, h: string) => `${ASSISTANT_URL.replace(/\/$/, '')}/tts/${lang}/${slug}/${h}.wav?c=${SOUND}`;
 
 /** why a part did not come: `quota` — Gemini's daily limit (at = when it resets), `busy` — a minute's wait was not enough */

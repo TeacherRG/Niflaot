@@ -6,7 +6,7 @@
  * дальше по времени (текст на экране). Один голос на странице: новая фраза обрывает старую. `say` возвращает обещание, которое
  * исполняется, когда фраза кончилась или её оборвали (`stopCheder`).
  */
-import { partHash, softEdges } from './speech';
+import { SOUND, partHash, softEdges } from './speech';
 import { ashkenazi, type Pron } from './cheder';
 
 /** произношение иврита: «a» — ашкеназское (по умолчанию), «s» — сефардское; ставит страница из настроек родителя */
@@ -27,7 +27,7 @@ function recording(lang: ChLang, text: string): Promise<string> {
   let p = ready.get(key);
   if (!p) {
     p = partHash(lang, text)
-      .then((h) => fetch(`${BASE}/tts/${lang}/${SLUG}/${h}.wav`))
+      .then((h) => fetch(`${BASE}/tts/${lang}/${SLUG}/${h}.wav?c=${SOUND}`))
       .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
       .then((b) => URL.createObjectURL(new Blob([softEdges(new Uint8Array(b)) as BlobPart], { type: 'audio/wav' })));
     p.catch(() => ready.delete(key));
