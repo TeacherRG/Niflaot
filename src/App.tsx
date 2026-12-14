@@ -93,6 +93,7 @@ const SichaPage = page(() => import('./components/SichaPage'), 'SichaPage');
 const RambamDeck = page(() => import('./components/RambamDeck'), 'RambamDeck');
 const DictionaryPage = page<'DictionaryPage', object>(() => import('./components/DictionaryPage'), 'DictionaryPage');
 const MezuzahPage = page(() => import('./components/MezuzahPage'), 'MezuzahPage');
+const ChederPage = page(() => import('./components/ChederPage'), 'ChederPage');
 const HalachaWordsPage = page<'HalachaWordsPage', object>(() => import('./components/HalachaWordsPage'), 'HalachaWordsPage');
 const AcademyPage = page(() => import('./components/AcademyPage'), 'AcademyPage');
 const QuizPage = page(() => import('./components/QuizPage'), 'QuizPage');
@@ -315,6 +316,8 @@ function Site() {
             <DictionaryPage />
           ) : slug === 'mezuzah' && !view ? (
             <MezuzahPage />
+          ) : slug === 'cheder' && !view ? (
+            <ChederPage />
           ) : slug === 'halacha-words' && !view ? (
             <HalachaWordsPage />
           ) : slug === 'words' ? (
@@ -450,8 +453,8 @@ function Site() {
       {/* «Тайна Коэлета» has its own guide (the Keeper) and buttons at the bottom of the game */}
       {/* the game pages: the floating buttons covered the players' coins (owner, 06.12.2026) */}
       {/* on a phone the ✦ lives in the bottom bar (owner, 07.12.2026: «убери кнопку ИИ с экрана, поставь в нижнее меню»); the chat itself is here */}
-      {slug !== 'koelet' && !gated && <Assistant fab={AI_SHOWN && slug !== 'dreidel'} />}
-      {slug !== 'koelet' && slug !== 'dreidel' && <DonateFab label={t('footer.donate')} />}
+      {slug !== 'koelet' && !gated && <Assistant fab={AI_SHOWN && slug !== 'dreidel' && slug !== 'cheder'} />}
+      {slug !== 'koelet' && slug !== 'dreidel' && slug !== 'cheder' && <DonateFab label={t('footer.donate')} />}
       <CoinToast />
       <AlarmRinger />
       {/* «Хохма плиа»: на странице игры, открытой из занятия, — дорога обратно */}
