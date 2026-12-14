@@ -452,3 +452,10 @@ a.lt-node.out:hover,a.lt-node.out:focus-visible{border-color:var(--tchelet);colo
 @media (prefers-reduced-motion:reduce){.lib-go{animation:none}}
 html[data-theme="dark"] .lib-tabs button.on{background:var(--tchelet-deep)}
 .lib-state{text-wrap:balance}
+/* дизайн-кодекс (docs/DESIGN-CODE.md): область нажатия ≥ 44 px, текст ≥ 12 px */
+.lib .btn,.lib .add-course-btn,.lib-tabs button,.lib-steps .lib-step,.lib-bookfold>summary,.lib-book,.lib-train-btn{min-height:44px}
+.lib-link,.lib-all-cards,.lib-read,.lib .my-back,.lib-level button,.lib-next-shelf a{display:inline-flex;align-items:center;min-height:44px}
+.lib-chip{font-size:12px}
+a.lib-prog{color:inherit;text-decoration:none;border-radius:12px;margin:-6px;padding:6px}
+a.lib-prog:hover,a.lib-prog:focus-visible{background:color-mix(in srgb,var(--gold-soft) 45%,transparent)}
+.lib-prog-top i{font-style:normal;color:var(--muted);margin-inline-start:2px}

@@ -4086,6 +4086,7 @@ const de: Messages = {
   'lib.blitzBest': "Neuer Rekord!",
   'lib.trainH': "Training",
   'lib.progH': "Dein Fortschritt",
+  'lib.progMore': "Fortschritt im Detail und Zertifikate",
   'lib.statExams': "Prüfungen bestanden",
   'lib.statDue': "heute wiederholen",
   'lib.tab.learn': "Lernen",
