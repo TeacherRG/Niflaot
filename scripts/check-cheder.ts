@@ -37,6 +37,17 @@ const codex = (book: string, ref: string) =>
     .replace(/יְהוָה/g, 'ה׳')
     .trim();
 const SRC: Record<string, string> = { tora: codex('Deuteronomy', '33:4'), vayikra: codex('Leviticus', '1:1') };
+// пирог и яйцо — из отрывков дня Пророков (Tanach with Nikkud): Имя אֲדֹנָי יְהוִה → אֲדֹ-נָי ה׳
+const navi = (date: string, b: string, c: number, vs: number[]) => {
+  const d = JSON.parse(readFileSync(`public/tanakh/${date}.json`, 'utf8')) as { neviim: { verses: { b: string; c: number; v: number; he: string }[] } };
+  return vs
+    .map((v) => d.neviim.verses.find((x) => x.b === b && x.c === c && x.v === v)!.he.replace(/׃$/, ''))
+    .join(' ')
+    .replace(/אֲדֹנָי יְהֹוִה|אֲדֹנָי יְהוִה/g, 'אֲדֹ-נָי ה׳');
+};
+SRC.cake = navi('2028-06-20', 'isaiah', 50, [4, 5]);
+SRC.egg = navi('2029-01-04', 'ezekiel', 3, [3]);
+if (CH_VERSES.filter((v) => v.listen).length !== 2) fail('two listening cards');
 
 for (const v of CH_VERSES) {
   if (SRC[v.id] && SRC[v.id].normalize('NFD') !== v.full.normalize('NFD')) fail(`${v.id}: text ≠ codex\n  ${v.full}\n  ${SRC[v.id]}`);
@@ -62,6 +73,13 @@ for (const lang of ['ru', 'en', 'de'] as const) {
 if (CH_VERSES.some((v) => v.chunks.some((c) => /ה׳|-/.test(c.he) && !c.say))) fail('a chunk with a Name has no `say`');
 if (new Set(CH_LETTERS.map((l) => l.he)).size !== 27) fail('27 letters');
 if (new Set(CH_LETTERS.map((l) => l.word)).size !== 27) fail('each letter — its own word');
+// некошерных животных не берём (владелец, 14.12.2026)
+const TREF = ['אריה', 'גמל', 'פיל', 'טוס', 'חזיר', 'ארנב', 'שפן', 'סוס', 'חמור', 'כלב', 'חתול', 'קוף', 'דוב', 'נשר', 'עורב', 'נחש', 'צב', 'צפרדע', 'זאב', 'שועל', 'נמר', 'עכבר', 'תנין', 'ינשוף', 'דולפין', 'לוויתן', 'פרפר', 'דבורה', 'נמלה'];
+const TREF_EMOJI = /[🦁🐫🐪🐘🦚🐷🐖🐰🐇🐴🐎🐶🐕🐱🐈🐒🐵🐻🦅🐍🐢🐸🐺🦊🐯🐅🐭🐁🐊🦉🐬🐳🐋🦋🐝🐜🦓🦒🦛🦏🐙🦀🦞🦐]/u;
+for (const l of CH_LETTERS) {
+  const w = l.word.replace(/[֑-ׇ]/g, '');
+  if (TREF.includes(w) || TREF_EMOJI.test(l.emoji)) fail(`${l.he}: ${l.word} ${l.emoji} — non-kosher animal`);
+}
 for (const l of CH_LETTERS) {
   const first = l.word.replace(/[֑-ׇ]/g, '');
   const want = { ך: 'ך', ם: 'ם', ן: 'ן', ף: 'ף', ץ: 'ץ' }[l.he];
@@ -85,6 +103,10 @@ if (s.m[id][0] !== 2 || s.m[id][1] !== 112) fail('forgot → one box down, tomor
 // путь стиха: все кусочки, все фразы, весь стих
 for (let vi = 0; vi < CH_VERSES.length; vi++) {
   const v = CH_VERSES[vi];
+  if (v.listen) {
+    if (nextNew(emptyStore(), vi) || verseLesson(emptyStore(), vi, 1)[0]?.k !== 'listen' || !v.note) fail(`${v.id}: a listening card`);
+    continue;
+  }
   let x = emptyStore();
   const seq: string[] = [];
   for (let k = 0; k < 40; k++) {
@@ -110,6 +132,22 @@ for (let d = 0; d < 5; d++) w = { ...w, d: { ...w.d, [dayKey(sun + d)]: 1 } };
 if (!weekDone(w, sun + 4)) fail('week of 5 days');
 if (weekDone({ ...w, d: { [dayKey(sun)]: 1 } }, sun + 4)) fail('one day is no week');
 void spokenOf;
+
+// ашкеназское чтение для голоса
+{
+  const { ashkenazi, verseSay } = await import('../src/core/cheder');
+  const want: [string, string][] = [
+    ['אָלֶף', 'אַלֶף'],
+    ['תָו', 'סוֹף'],
+    ['מֹשֶׁה', 'מֹישֶׁה'],
+    ['תּוֹרָה', 'תּוֹירֹה'],
+    ['מֵם', 'מֵים'],
+    ['קְהִלַּת', 'קְהִלַּס'],
+    ['כַּף סוֹפִית', 'כּוֹף סוֹפִיס'],
+  ];
+  for (const [a, b] of want) if (ashkenazi(a) !== b) fail(`ashkenazi(${a}) = ${ashkenazi(a)}, want ${b}`);
+  if (!chederTexts('he').includes(ashkenazi(verseSay(CH_VERSES[0])))) fail('ashkenazi texts are not in the voice file');
+}
 
 if (bad) {
   console.error(`check-cheder: ${bad} problem(s)`);

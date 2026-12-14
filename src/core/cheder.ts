@@ -6,6 +6,8 @@
  * Страница — src/components/ChederPage.tsx, голос — src/core/chederSpeech.ts.
  */
 
+import { titleTexts } from './chederTitle';
+
 export type L3 = Record<'ru' | 'en' | 'de', string>;
 const T = (ru: string, en: string, de: string): L3 => ({ ru, en, de });
 
@@ -20,34 +22,197 @@ export interface ChLetter {
   tr: L3;
 }
 
+/** слова к буквам — без некошерных животных (владелец, 14.12.2026): олень, козлёнок, рыбка, птичка — кошерные */
 export const CH_LETTERS: ChLetter[] = [
-  { he: 'א', name: 'אָלֶף', word: 'אַרְיֵה', emoji: '🦁', tr: T('лев', 'lion', 'Löwe') },
-  { he: 'ב', name: 'בֵּית', word: 'בַּיִת', emoji: '🏠', tr: T('дом', 'house', 'Haus') },
-  { he: 'ג', name: 'גִּימֶל', word: 'גָּמָל', emoji: '🐫', tr: T('верблюд', 'camel', 'Kamel') },
-  { he: 'ד', name: 'דָּלֶת', word: 'דָּג', emoji: '🐟', tr: T('рыбка', 'fish', 'Fisch') },
-  { he: 'ה', name: 'הֵא', word: 'הַר', emoji: '⛰️', tr: T('гора', 'mountain', 'Berg') },
-  { he: 'ו', name: 'וָו', word: 'וֶרֶד', emoji: '🌹', tr: T('роза', 'rose', 'Rose') },
-  { he: 'ז', name: 'זַיִן', word: 'זַיִת', emoji: '🫒', tr: T('олива', 'olive', 'Olive') },
-  { he: 'ח', name: 'חֵית', word: 'חַלָּה', emoji: '🍞', tr: T('хала', 'challah', 'Challa') },
-  { he: 'ט', name: 'טֵית', word: 'טָוָס', emoji: '🦚', tr: T('павлин', 'peacock', 'Pfau') },
-  { he: 'י', name: 'יוּד', word: 'יָד', emoji: '✋', tr: T('рука', 'hand', 'Hand') },
-  { he: 'כ', name: 'כַּף', word: 'כּוֹכָב', emoji: '⭐', tr: T('звезда', 'star', 'Stern') },
-  { he: 'ל', name: 'לָמֶד', word: 'לֵב', emoji: '❤️', tr: T('сердце', 'heart', 'Herz') },
-  { he: 'מ', name: 'מֵם', word: 'מַיִם', emoji: '💧', tr: T('вода', 'water', 'Wasser') },
-  { he: 'נ', name: 'נוּן', word: 'נֵר', emoji: '🕯️', tr: T('свеча', 'candle', 'Kerze') },
-  { he: 'ס', name: 'סָמֶךְ', word: 'סֵפֶר', emoji: '📖', tr: T('книга', 'book', 'Buch') },
-  { he: 'ע', name: 'עַיִן', word: 'עָנָן', emoji: '☁️', tr: T('облако', 'cloud', 'Wolke') },
-  { he: 'פ', name: 'פֵּא', word: 'פִּיל', emoji: '🐘', tr: T('слон', 'elephant', 'Elefant') },
-  { he: 'צ', name: 'צָדִי', word: 'צִפּוֹר', emoji: '🐦', tr: T('птичка', 'bird', 'Vogel') },
-  { he: 'ק', name: 'קוּף', word: 'קֶשֶׁת', emoji: '🌈', tr: T('радуга', 'rainbow', 'Regenbogen') },
-  { he: 'ר', name: 'רֵישׁ', word: 'רַכֶּבֶת', emoji: '🚂', tr: T('паровозик', 'train', 'Zug') },
-  { he: 'ש', name: 'שִׁין', word: 'שֶׁמֶשׁ', emoji: '☀️', tr: T('солнце', 'sun', 'Sonne') },
-  { he: 'ת', name: 'תָּו', word: 'תַּפּוּחַ', emoji: '🍎', tr: T('яблоко', 'apple', 'Apfel') },
-  { he: 'ך', name: 'כַּף סוֹפִית', word: 'מֶלֶךְ', emoji: '👑', tr: T('царь', 'king', 'König') },
-  { he: 'ם', name: 'מֵם סוֹפִית', word: 'יָם', emoji: '🌊', tr: T('море', 'sea', 'Meer') },
-  { he: 'ן', name: 'נוּן סוֹפִית', word: 'גַּן', emoji: '🌻', tr: T('сад', 'garden', 'Garten') },
-  { he: 'ף', name: 'פֵּא סוֹפִית', word: 'כַּף', emoji: '🥄', tr: T('ложка', 'spoon', 'Löffel') },
-  { he: 'ץ', name: 'צָדִי סוֹפִית', word: 'עֵץ', emoji: '🌳', tr: T('дерево', 'tree', 'Baum') },
+  {
+    he: 'א',
+    name: 'אָלֶף',
+    word: 'אַיָּל',
+    emoji: '🦌',
+    tr: T('олень', 'deer', 'Hirsch'),
+  },
+  {
+    he: 'ב',
+    name: 'בֵּית',
+    word: 'בַּיִת',
+    emoji: '🏠',
+    tr: T('дом', 'house', 'Haus'),
+  },
+  {
+    he: 'ג',
+    name: 'גִּימֶל',
+    word: 'גְּדִי',
+    emoji: '🐐',
+    tr: T('козлёнок', 'little goat', 'Zicklein'),
+  },
+  {
+    he: 'ד',
+    name: 'דָּלֶת',
+    word: 'דָּג',
+    emoji: '🐟',
+    tr: T('рыбка', 'fish', 'Fisch'),
+  },
+  {
+    he: 'ה',
+    name: 'הֵא',
+    word: 'הַר',
+    emoji: '⛰️',
+    tr: T('гора', 'mountain', 'Berg'),
+  },
+  {
+    he: 'ו',
+    name: 'וָו',
+    word: 'וֶרֶד',
+    emoji: '🌹',
+    tr: T('роза', 'rose', 'Rose'),
+  },
+  {
+    he: 'ז',
+    name: 'זַיִן',
+    word: 'זַיִת',
+    emoji: '🫒',
+    tr: T('олива', 'olive', 'Olive'),
+  },
+  {
+    he: 'ח',
+    name: 'חֵית',
+    word: 'חַלָּה',
+    emoji: '🍞',
+    tr: T('хала', 'challah', 'Challa'),
+  },
+  {
+    he: 'ט',
+    name: 'טֵית',
+    word: 'טַבַּעַת',
+    emoji: '💍',
+    tr: T('колечко', 'ring', 'Ring'),
+  },
+  {
+    he: 'י',
+    name: 'יוּד',
+    word: 'יָד',
+    emoji: '✋',
+    tr: T('рука', 'hand', 'Hand'),
+  },
+  {
+    he: 'כ',
+    name: 'כַּף',
+    word: 'כּוֹכָב',
+    emoji: '⭐',
+    tr: T('звезда', 'star', 'Stern'),
+  },
+  {
+    he: 'ל',
+    name: 'לָמֶד',
+    word: 'לֵב',
+    emoji: '❤️',
+    tr: T('сердце', 'heart', 'Herz'),
+  },
+  {
+    he: 'מ',
+    name: 'מֵם',
+    word: 'מַיִם',
+    emoji: '💧',
+    tr: T('вода', 'water', 'Wasser'),
+  },
+  {
+    he: 'נ',
+    name: 'נוּן',
+    word: 'נֵר',
+    emoji: '🕯️',
+    tr: T('свеча', 'candle', 'Kerze'),
+  },
+  {
+    he: 'ס',
+    name: 'סָמֶךְ',
+    word: 'סֵפֶר',
+    emoji: '📖',
+    tr: T('книга', 'book', 'Buch'),
+  },
+  {
+    he: 'ע',
+    name: 'עַיִן',
+    word: 'עָנָן',
+    emoji: '☁️',
+    tr: T('облако', 'cloud', 'Wolke'),
+  },
+  {
+    he: 'פ',
+    name: 'פֵּא',
+    word: 'פֶּרַח',
+    emoji: '🌸',
+    tr: T('цветок', 'flower', 'Blume'),
+  },
+  {
+    he: 'צ',
+    name: 'צָדִי',
+    word: 'צִפּוֹר',
+    emoji: '🐦',
+    tr: T('птичка', 'bird', 'Vogel'),
+  },
+  {
+    he: 'ק',
+    name: 'קוּף',
+    word: 'קֶשֶׁת',
+    emoji: '🌈',
+    tr: T('радуга', 'rainbow', 'Regenbogen'),
+  },
+  {
+    he: 'ר',
+    name: 'רֵישׁ',
+    word: 'רַכֶּבֶת',
+    emoji: '🚂',
+    tr: T('паровозик', 'train', 'Zug'),
+  },
+  {
+    he: 'ש',
+    name: 'שִׁין',
+    word: 'שֶׁמֶשׁ',
+    emoji: '☀️',
+    tr: T('солнце', 'sun', 'Sonne'),
+  },
+  {
+    he: 'ת',
+    name: 'תָּו',
+    word: 'תַּפּוּחַ',
+    emoji: '🍎',
+    tr: T('яблоко', 'apple', 'Apfel'),
+  },
+  {
+    he: 'ך',
+    name: 'כַּף סוֹפִית',
+    word: 'מֶלֶךְ',
+    emoji: '👑',
+    tr: T('царь', 'king', 'König'),
+  },
+  {
+    he: 'ם',
+    name: 'מֵם סוֹפִית',
+    word: 'יָם',
+    emoji: '🌊',
+    tr: T('море', 'sea', 'Meer'),
+  },
+  {
+    he: 'ן',
+    name: 'נוּן סוֹפִית',
+    word: 'גַּן',
+    emoji: '🌻',
+    tr: T('сад', 'garden', 'Garten'),
+  },
+  {
+    he: 'ף',
+    name: 'פֵּא סוֹפִית',
+    word: 'כַּף',
+    emoji: '🥄',
+    tr: T('ложка', 'spoon', 'Löffel'),
+  },
+  {
+    he: 'ץ',
+    name: 'צָדִי סוֹפִית',
+    word: 'עֵץ',
+    emoji: '🌳',
+    tr: T('дерево', 'tree', 'Baum'),
+  },
 ];
 
 /* ───────── стихи: кусочки (слово или два), фразы из кусочков ───────── */
@@ -60,7 +225,7 @@ export interface Chunk {
   tr: L3;
 }
 export interface ChVerse {
-  id: 'tora' | 'vayikra' | 'bakasha';
+  id: 'tora' | 'vayikra' | 'bakasha' | 'cake' | 'egg';
   title: L3;
   /** откуда: Дварим 33:4, Ваикра 1:1 */
   ref: L3;
@@ -74,6 +239,10 @@ export interface ChVerse {
   /** основной стих церемонии (просьба — отдельно, не третий стих) */
   main: boolean;
   emoji: string;
+  /** карточка «Слушаем»: голубка читает, слова светятся, их листают — без заучивания и без повторения */
+  listen?: boolean;
+  /** родителям: что это и когда (карточки «Слушаем») */
+  note?: L3;
 }
 
 export const CH_VERSES: ChVerse[] = [
@@ -86,10 +255,16 @@ export const CH_VERSES: ChVerse[] = [
     full: 'תּוֹרָה צִוָּה־לָנוּ מֹשֶׁה מוֹרָשָׁה קְהִלַּת יַעֲקֹב',
     chunks: [
       { he: 'תּוֹרָה', tr: T('Тору', 'the Torah', 'die Tora') },
-      { he: 'צִוָּה־לָנוּ', tr: T('заповедал нам', 'commanded us', 'hat uns geboten') },
+      {
+        he: 'צִוָּה־לָנוּ',
+        tr: T('заповедал нам', 'commanded us', 'hat uns geboten'),
+      },
       { he: 'מֹשֶׁה', tr: T('Моше', 'Moshe', 'Mosche') },
       { he: 'מוֹרָשָׁה', tr: T('наследие', 'an inheritance', 'ein Erbe') },
-      { he: 'קְהִלַּת', tr: T('общины', 'of the congregation', 'der Gemeinde') },
+      {
+        he: 'קְהִלַּת',
+        tr: T('общины', 'of the congregation', 'der Gemeinde'),
+      },
       { he: 'יַעֲקֹב', tr: T('Яакова', 'of Yaakov', 'Jaakows') },
     ],
     phrases: [
@@ -112,7 +287,11 @@ export const CH_VERSES: ChVerse[] = [
     chunks: [
       { he: 'וַיִּקְרָא', tr: T('и позвал', 'and He called', 'und Er rief') },
       { he: 'אֶל־מֹשֶׁה', tr: T('Моше', 'to Moshe', 'Mosche') },
-      { he: 'וַיְדַבֵּר ה׳', say: 'וַיְדַבֵּר הַשֵּׁם', tr: T('и говорил Г-сподь', 'and the L-rd spoke', 'und der Ewige sprach') },
+      {
+        he: 'וַיְדַבֵּר ה׳',
+        say: 'וַיְדַבֵּר הַשֵּׁם',
+        tr: T('и говорил Г-сподь', 'and the L-rd spoke', 'und der Ewige sprach'),
+      },
       { he: 'אֵלָיו', tr: T('ему', 'to him', 'zu ihm') },
       { he: 'מֵאֹהֶל', tr: T('из Шатра', 'from the Tent', 'aus dem Zelt') },
       { he: 'מוֹעֵד', tr: T('Собрания', 'of Meeting', 'der Zusammenkunft') },
@@ -140,8 +319,15 @@ export const CH_VERSES: ChVerse[] = [
       { he: 'תּוֹרָה', tr: T('Тора', 'the Torah', 'die Tora') },
       { he: 'תְּהֵא', tr: T('будет', 'shall be', 'sei') },
       { he: 'אֱמוּנָתִי', tr: T('моей верой', 'my faith', 'mein Glaube') },
-      { he: 'וְאֵ-ל שַׁ-דַּי', say: 'וְקֵל שַׁקַּי', tr: T('и Всемогущий', 'and the Almighty', 'und der Allmächtige') },
-      { he: 'בְּעֶזְרָתִי', tr: T('мне в помощь', 'is my help', 'meine Hilfe') },
+      {
+        he: 'וְאֵ-ל שַׁ-דַּי',
+        say: 'וְקֵל שַׁקַּי',
+        tr: T('и Всемогущий', 'and the Almighty', 'und der Allmächtige'),
+      },
+      {
+        he: 'בְּעֶזְרָתִי',
+        tr: T('мне в помощь', 'is my help', 'meine Hilfe'),
+      },
     ],
     phrases: [
       [0, 2],
@@ -153,10 +339,151 @@ export const CH_VERSES: ChVerse[] = [
       'Die Tora sei mein Glaube, und der Allmächtige meine Hilfe.',
     ),
   },
+  /*
+   * Стихи на медовом пироге и на крутом яйце (владелец, 14.12.2026: «добавь как карточки для слушания»). Обычай — Махзор Витри,
+   * «Сефер ґа-Рокеах»; какие стихи пишут в общине — уточнить у раввина. Текст — как в отрывке дня Пророков (Tanach with Nikkud);
+   * Имя — אֲדֹ-נָי ה׳, голос — «Адошем Элоким», как при учёбе. Раввином не проверено.
+   */
+  {
+    id: 'cake',
+    emoji: '🍯',
+    main: false,
+    listen: true,
+    title: T('Стих на пироге', 'The verse on the cake', 'Der Vers auf dem Kuchen'),
+    ref: T('Йешаяґу 50:4–5', 'Yeshayahu 50:4–5', 'Jeschajahu 50,4–5'),
+    full: 'אֲדֹ-נָי ה׳ נָתַן לִי לְשׁוֹן לִמּוּדִים לָדַעַת לָעוּת אֶת־יָעֵף דָּבָר יָעִיר בַּבֹּקֶר בַּבֹּקֶר יָעִיר לִי אֹזֶן לִשְׁמֹעַ כַּלִּמּוּדִים אֲדֹ-נָי ה׳ פָּתַח־לִי אֹזֶן וְאָנֹכִי לֹא מָרִיתִי אָחוֹר לֹא נְסוּגֹתִי',
+    chunks: [
+      {
+        he: 'אֲדֹ-נָי ה׳',
+        say: 'אֲדוֹשֵׁם אֱלֹקִים',
+        tr: T('Г-сподь Б-г', 'the L-rd G-d', 'G-tt, der Herr'),
+      },
+      { he: 'נָתַן לִי', tr: T('дал мне', 'gave me', 'gab mir') },
+      {
+        he: 'לְשׁוֹן לִמּוּדִים',
+        tr: T('язык учеников', 'the tongue of the learned', 'die Zunge der Lernenden'),
+      },
+      {
+        he: 'לָדַעַת לָעוּת',
+        tr: T('чтобы умел поддержать', 'to know how to sustain', 'um zu wissen, zu stärken'),
+      },
+      {
+        he: 'אֶת־יָעֵף דָּבָר',
+        tr: T('усталого — словом', 'the weary with a word', 'den Müden mit einem Wort'),
+      },
+      {
+        he: 'יָעִיר בַּבֹּקֶר בַּבֹּקֶר',
+        tr: T('Он будит каждое утро', 'He wakes me morning by morning', 'Er weckt mich jeden Morgen'),
+      },
+      {
+        he: 'יָעִיר לִי אֹזֶן',
+        tr: T('будит моё ухо', 'He wakes my ear', 'Er weckt mein Ohr'),
+      },
+      {
+        he: 'לִשְׁמֹעַ כַּלִּמּוּדִים',
+        tr: T('слушать, как ученики', 'to listen like learners', 'zu hören wie Lernende'),
+      },
+      {
+        he: 'אֲדֹ-נָי ה׳',
+        say: 'אֲדוֹשֵׁם אֱלֹקִים',
+        tr: T('Г-сподь Б-г', 'the L-rd G-d', 'G-tt, der Herr'),
+      },
+      {
+        he: 'פָּתַח־לִי אֹזֶן',
+        tr: T('открыл мне ухо', 'opened my ear', 'öffnete mir das Ohr'),
+      },
+      {
+        he: 'וְאָנֹכִי לֹא מָרִיתִי',
+        tr: T('и я не противился', 'and I did not rebel', 'und ich war nicht widerspenstig'),
+      },
+      {
+        he: 'אָחוֹר לֹא נְסוּגֹתִי',
+        tr: T('назад не отступил', 'I did not turn back', 'ich wich nicht zurück'),
+      },
+    ],
+    phrases: [
+      [0, 4],
+      [5, 7],
+      [8, 11],
+    ],
+    meaning: T(
+      'Г-сподь Б-г дал мне язык учеников, чтобы я умел словом поддержать усталого. Каждое утро Он будит, будит моё ухо — слушать, как ученики. Г-сподь Б-г открыл мне ухо, и я не противился, назад не отступил.',
+      'The L-rd G-d gave me the tongue of the learned, to know how to sustain the weary with a word. Morning by morning He wakes, He wakes my ear to listen like learners. The L-rd G-d opened my ear, and I did not rebel, I did not turn back.',
+      'G-tt, der Herr, gab mir die Zunge der Lernenden, um zu wissen, den Müden mit einem Wort zu stärken. Jeden Morgen weckt Er, weckt Er mein Ohr, zu hören wie Lernende. G-tt, der Herr, öffnete mir das Ohr, und ich war nicht widerspenstig, ich wich nicht zurück.',
+    ),
+    note: T(
+      'Эти стихи пишут на медовом пироге, который ребёнок ест в день Хахнасат ле-хедер (обычай — Махзор Витри, «Сефер ґа-Рокеах»). Какие стихи пишут в вашей общине — уточните у раввина.',
+      'These verses are written on the honey cake the child eats on the day of Hachnasat le-Cheder (the custom — Machzor Vitry, Sefer HaRokeach). Ask your rabbi which verses your community writes.',
+      'Diese Verse schreibt man auf den Honigkuchen, den das Kind am Tag der Hachnasat le-Cheder isst (der Brauch — Machsor Vitry, Sefer HaRokeach). Welche Verse Ihre Gemeinde schreibt — fragen Sie Ihren Rabbiner.',
+    ),
+  },
+  {
+    id: 'egg',
+    emoji: '🥚',
+    main: false,
+    listen: true,
+    title: T('Стих на яйце', 'The verse on the egg', 'Der Vers auf dem Ei'),
+    ref: T('Йехезкель 3:3', 'Yechezkel 3:3', 'Jecheskel 3,3'),
+    full: 'וַיֹּאמֶר אֵלַי בֶּן־אָדָם בִּטְנְךָ תַאֲכֵל וּמֵעֶיךָ תְמַלֵּא אֵת הַמְּגִלָּה הַזֹּאת אֲשֶׁר אֲנִי נֹתֵן אֵלֶיךָ וָאֹכְלָה וַתְּהִי בְּפִי כִּדְבַשׁ לְמָתוֹק',
+    chunks: [
+      {
+        he: 'וַיֹּאמֶר אֵלַי',
+        tr: T('и сказал Он мне', 'and He said to me', 'und Er sprach zu mir'),
+      },
+      {
+        he: 'בֶּן־אָדָם',
+        tr: T('сын человеческий', 'son of man', 'Menschenkind'),
+      },
+      {
+        he: 'בִּטְנְךָ תַאֲכֵל',
+        tr: T('накорми свой живот', 'feed your stomach', 'speise deinen Bauch'),
+      },
+      {
+        he: 'וּמֵעֶיךָ תְמַלֵּא',
+        tr: T('и наполни нутро', 'and fill your belly', 'und fülle dein Inneres'),
+      },
+      {
+        he: 'אֵת הַמְּגִלָּה הַזֹּאת',
+        tr: T('этим свитком', 'with this scroll', 'mit dieser Rolle'),
+      },
+      {
+        he: 'אֲשֶׁר אֲנִי נֹתֵן אֵלֶיךָ',
+        tr: T('который Я даю тебе', 'that I give you', 'die Ich dir gebe'),
+      },
+      { he: 'וָאֹכְלָה', tr: T('и я съел', 'and I ate it', 'und ich aß sie') },
+      {
+        he: 'וַתְּהִי בְּפִי',
+        tr: T('и был он у меня во рту', 'and it was in my mouth', 'und sie war in meinem Mund'),
+      },
+      {
+        he: 'כִּדְבַשׁ לְמָתוֹק',
+        tr: T('сладким, как мёд', 'as sweet as honey', 'süß wie Honig'),
+      },
+    ],
+    phrases: [
+      [0, 1],
+      [2, 5],
+      [6, 8],
+    ],
+    meaning: T(
+      'И сказал Он мне: «Сын человеческий, накорми свой живот и наполни нутро этим свитком, который Я даю тебе». И я съел, и был он у меня во рту сладким, как мёд.',
+      'And He said to me: “Son of man, feed your stomach and fill your belly with this scroll that I give you.” And I ate it, and it was in my mouth as sweet as honey.',
+      'Und Er sprach zu mir: „Menschenkind, speise deinen Bauch und fülle dein Inneres mit dieser Rolle, die Ich dir gebe.“ Und ich aß sie, und sie war in meinem Mund süß wie Honig.',
+    ),
+    note: T(
+      'Этот стих пишут на очищенном крутом яйце, которое ребёнок ест в день Хахнасат ле-хедер (обычай — Махзор Витри, «Сефер ґа-Рокеах»). Уточните обычай у раввина.',
+      'This verse is written on a peeled hard-boiled egg the child eats on the day of Hachnasat le-Cheder (the custom — Machzor Vitry, Sefer HaRokeach). Ask your rabbi about the custom.',
+      'Diesen Vers schreibt man auf ein geschältes hartgekochtes Ei, das das Kind am Tag der Hachnasat le-Cheder isst (der Brauch — Machsor Vitry, Sefer HaRokeach). Fragen Sie Ihren Rabbiner nach dem Brauch.',
+    ),
+  },
 ];
 
 export const spokenOf = (c: Chunk) => c.say ?? c.he;
-export const phraseSay = (v: ChVerse, p: number) => v.chunks.slice(v.phrases[p][0], v.phrases[p][1] + 1).map(spokenOf).join(' ');
+export const phraseSay = (v: ChVerse, p: number) =>
+  v.chunks
+    .slice(v.phrases[p][0], v.phrases[p][1] + 1)
+    .map(spokenOf)
+    .join(' ');
 export const verseSay = (v: ChVerse) => v.chunks.map(spokenOf).join(' ');
 
 /* ───────── голубка: подсказки голосом на языке сайта (как озвучка Пророков и Писаний), иврит — записями «Святого языка» ───────── */
@@ -165,6 +492,8 @@ export type Line = { t: L3 };
 const D = (ru: string, en: string, de: string): Line => ({ t: T(ru, en, de) });
 export const DOVE = {
   hello: D('Шалом! Поиграем?', 'Shalom! Let’s play!', 'Schalom! Wir spielen!'),
+  tap: D('Нажми на любую букву!', 'Tap any letter!', 'Tippe auf einen Buchstaben!'),
+  sign: D('Это огласовка', 'This is the vowel sign', 'Das ist das Vokalzeichen'),
   listen: D('Послушай внимательно!', 'Listen carefully!', 'Hör gut zu!'),
   you: D('Теперь ты! Скажи вслух.', 'Now your turn! Say it aloud.', 'Jetzt du! Sag es laut.'),
   together: D('А теперь — вместе со мной!', 'Now together with me!', 'Jetzt zusammen mit mir!'),
@@ -193,6 +522,62 @@ export const DOVE = {
  * все тексты голоса языка — их сборка кладёт в /tts/<язык>/cheder.json (scripts/prerender.ts): сервер берёт текст только оттуда.
  * `he` — буквы, слова, кусочки, фразы и стихи; ru / en / de — подсказки голубки.
  */
+/* ───────── произношение ───────── */
+
+/** «a» — ашкеназское (как читают в Хабаде), «s» — сефардское (израильское) */
+export type Pron = 'a' | 's';
+const MARK = /[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]/;
+/**
+ * Ашкеназское чтение для голоса иврита (владелец, 14.12.2026: «добавь выбор — ашкеназское или сефардское произношение букв и слов»).
+ * Голос иврита читает по-израильски, поэтому текст переписывается так, чтобы он прозвучал по-ашкеназски, как в Теґилим проекта
+ * (src/core/tehillimTranslit.ts): камац — «о» (ставим холам), холам — «ой» (холам + י), цере — «эй» (цере + י, если י ещё нет),
+ * ת без дагеша — «с» (ס). На экране текст не меняется — только то, что слышно. Раввином и носителем не проверено.
+ */
+const NAME_A: Record<string, string> = {
+  'אָלֶף': 'אַלֶף',
+  'בֵּית': 'בֵּייס',
+  'בֵית': 'וֵייס',
+  'דָּלֶת': 'דַּלֶד',
+  'הֵא': 'הֵיי',
+  'וָו': 'ווֹב',
+  'חֵית': 'חֵיס',
+  'טֵית': 'טֵיס',
+  'כַּף': 'כּוֹף',
+  'כַף': 'כוֹף',
+  'לָמֶד': 'לַמֶד',
+  'סָמֶךְ': 'סַמֶךְ',
+  'פֵּא': 'פֵּיי',
+  'פֵא': 'פֵיי',
+  'צָדִי': 'צַדִיק',
+  'תָּו': 'תּוֹף',
+  'תָו': 'סוֹף',
+  'סוֹפִית': 'סוֹפִיס',
+  'קָמַץ': 'קוֹמֶץ',
+};
+/** названия букв по-ашкеназски — как их зовут в хедере (алеф, бейс, далед, вов, тоф, соф); остальное — по правилам ниже */
+function ashkenaziWord(w: string): string {
+  if (NAME_A[w]) return NAME_A[w];
+  const cl: string[] = [];
+  for (const ch of w) {
+    if (cl.length && MARK.test(ch)) cl[cl.length - 1] += ch;
+    else cl.push(ch);
+  }
+  let out = '';
+  cl.forEach((c, i) => {
+    let base = c[0];
+    let marks = c.slice(1);
+    const next = cl[i + 1] ?? '';
+    if (base === 'ת' && !marks.includes('\u05BC')) base = 'ס';
+    let tail = '';
+    if (marks.includes('\u05B9')) tail = 'י';
+    else if (marks.includes('\u05B5') && next[0] !== 'י') tail = 'י';
+    marks = marks.replace('\u05B8', '\u05B9');
+    out += base + marks + tail;
+  });
+  return out;
+}
+export const ashkenazi = (text: string) => text.split(/([\s־]+)/).map((w, i) => (i % 2 ? w : ashkenaziWord(w))).join('');
+
 export function chederTexts(lang: 'he' | 'ru' | 'en' | 'de'): string[] {
   const out = new Set<string>();
   if (lang !== 'he') {
@@ -208,6 +593,9 @@ export function chederTexts(lang: 'he' | 'ru' | 'en' | 'de'): string[] {
     v.phrases.forEach((_, p) => out.add(phraseSay(v, p)));
     out.add(verseSay(v));
   }
+  titleTexts().forEach((t) => out.add(t));
+  // ашкеназское чтение — те же тексты, переписанные под голос (ashkenazi)
+  for (const t of [...out]) out.add(ashkenazi(t));
   return [...out];
 }
 
@@ -228,8 +616,8 @@ export interface ChStore {
   st: number;
   /** недели (воскресенье), за которые был праздник */
   wk: string[];
-  /** настройки родителя: новых букв за занятие, пауза на повтор (с) */
-  o: { n: 1 | 2; pause: 3 | 5 };
+  /** настройки родителя: новых букв за занятие, пауза на повтор (с), произношение: «a» — ашкеназское, «s» — сефардское */
+  o: { n: 1 | 2; pause: 3 | 5; pron: Pron };
 }
 
 /** «Сразу — на следующий день — через 3 дня — через неделю — потом раз в неделю»: коробка → дней до повтора */
@@ -240,7 +628,14 @@ const MAX_BOX = 6;
 export const dayNum = (d = new Date()) => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
 export const dayKey = (n: number) => new Date(n * 86400000).toISOString().slice(0, 10);
 
-export const emptyStore = (): ChStore => ({ s: 0, m: {}, d: {}, st: 0, wk: [], o: { n: 1, pause: 5 } });
+export const emptyStore = (): ChStore => ({
+  s: 0,
+  m: {},
+  d: {},
+  st: 0,
+  wk: [],
+  o: { n: 1, pause: 5, pron: 'a' },
+});
 
 export function normStore(x: unknown): ChStore {
   const e = emptyStore();
@@ -255,7 +650,7 @@ export function normStore(x: unknown): ChStore {
     d: o.d && typeof o.d === 'object' ? o.d : {},
     st: Number.isFinite(o.st) ? Number(o.st) : 0,
     wk: Array.isArray(o.wk) ? o.wk.filter((w) => typeof w === 'string') : [],
-    o: { n: o.o?.n === 2 ? 2 : 1, pause: o.o?.pause === 3 ? 3 : 5 },
+    o: { n: o.o?.n === 2 ? 2 : 1, pause: o.o?.pause === 3 ? 3 : 5, pron: o.o?.pron === 's' ? 's' : 'a' },
   };
 }
 
@@ -309,7 +704,8 @@ export type Step =
   | { k: 'letterGame'; i: number }
   | { k: 'chunk'; v: number; i: number; mode: 'new' | 'echo' | 'recall' }
   | { k: 'phrase'; v: number; i: number; mode: 'new' | 'recall' }
-  | { k: 'verse'; v: number; mode: 'new' | 'echo' | 'self' };
+  | { k: 'verse'; v: number; mode: 'new' | 'echo' | 'self' }
+  | { k: 'listen'; v: number };
 
 /** занятие буквами: повторить пора (до 2), потом 1–2 новые; всё выучено — игра с давно не встречавшимися */
 export function letterLesson(s: ChStore, today: number): Step[] {
@@ -318,7 +714,9 @@ export function letterLesson(s: ChStore, today: number): Step[] {
     .sort((a, b) => s.m[letterId(a)][1] - s.m[letterId(b)][1])
     .slice(0, 2);
   const steps: Step[] = due.map((i) => ({ k: 'letterGame', i }));
-  const fresh = CH_LETTERS.map((_, i) => i).filter((i) => !seen(s, letterId(i))).slice(0, s.o.n);
+  const fresh = CH_LETTERS.map((_, i) => i)
+    .filter((i) => !seen(s, letterId(i)))
+    .slice(0, s.o.n);
   for (const i of fresh) steps.push({ k: 'letterNew', i }, { k: 'letterGame', i });
   if (!steps.length) {
     const old = CH_LETTERS.map((_, i) => i)
@@ -332,6 +730,7 @@ export function letterLesson(s: ChStore, today: number): Step[] {
 /** следующий новый шаг стиха: кусочек → фраза (когда все её кусочки знакомы) → весь стих → «расскажи сам» */
 export function nextNew(s: ChStore, vi: number): Step | null {
   const v = CH_VERSES[vi];
+  if (v.listen) return null;
   for (let p = 0; p < v.phrases.length; p++) {
     const [a, b] = v.phrases[p];
     for (let i = a; i <= b; i++) if (!seen(s, chunkId(v, i))) return { k: 'chunk', v: vi, i, mode: 'new' };
@@ -347,7 +746,13 @@ function reviewStep(s: ChStore, id: string): Step | null {
   const vi = CH_VERSES.findIndex((v) => v.id === vid);
   if (vi < 0) return null;
   const strong = (s.m[id]?.[0] ?? 0) >= KNOWN;
-  if (kind === 'c') return { k: 'chunk', v: vi, i: Number(n), mode: strong ? 'recall' : 'echo' };
+  if (kind === 'c')
+    return {
+      k: 'chunk',
+      v: vi,
+      i: Number(n),
+      mode: strong ? 'recall' : 'echo',
+    };
   if (kind === 'p') return { k: 'phrase', v: vi, i: Number(n), mode: 'recall' };
   if (kind === 'v') return { k: 'verse', v: vi, mode: strong ? 'self' : 'echo' };
   return null;
@@ -360,6 +765,7 @@ const dueVerseItems = (s: ChStore, today: number, vi?: number) =>
 
 /** занятие стихом: до 2 повторений этого стиха, потом один новый шаг; всё пройдено — «расскажи сам» */
 export function verseLesson(s: ChStore, vi: number, today: number): Step[] {
+  if (CH_VERSES[vi].listen) return [{ k: 'listen', v: vi }];
   const steps = dueVerseItems(s, today, vi)
     .slice(0, 2)
     .map((id) => reviewStep(s, id))
@@ -380,7 +786,14 @@ export function dayLesson(s: ChStore, today: number, weekday: number): Step[] {
   const add = (x: Step | null) => x && steps.length < 5 && !steps.some((y) => JSON.stringify(y) === JSON.stringify(x)) && steps.push(x);
   const started = CH_VERSES.map((_, vi) => vi).filter((vi) => Object.keys(s.m).some((k) => k.split(':')[1] === CH_VERSES[vi].id));
   const whole = started.filter((vi) => seen(s, verseId(CH_VERSES[vi])));
-  if (weekday === 0) whole.forEach((vi) => add({ k: 'verse', v: vi, mode: known(s, verseId(CH_VERSES[vi])) ? 'self' : 'echo' }));
+  if (weekday === 0)
+    whole.forEach((vi) =>
+      add({
+        k: 'verse',
+        v: vi,
+        mode: known(s, verseId(CH_VERSES[vi])) ? 'self' : 'echo',
+      }),
+    );
   if (weekday === 5) whole.forEach((vi) => add({ k: 'verse', v: vi, mode: 'self' }));
   if (weekday === 4) whole.forEach((vi) => add({ k: 'verse', v: vi, mode: 'echo' }));
   for (const id of dueVerseItems(s, today)) {
@@ -405,7 +818,32 @@ export function dayLesson(s: ChStore, today: number, weekday: number): Step[] {
 
 /* ───────── награды ───────── */
 
-export const STICKERS = ['🌟', '🕊️', '🚀', '🌈', '🐑', '👑', '🐠', '🚂', '🎨', '🍎', '🦁', '🌻', '🐘', '⭐', '🍯', '🎈', '🦋', '🐢', '🌙', '🍇', '🎁', '🧸', '🐝', '🚲'];
+export const STICKERS = [
+  '🌟',
+  '🕊️',
+  '🚀',
+  '🌈',
+  '🐑',
+  '👑',
+  '🐠',
+  '🚂',
+  '🎨',
+  '🍎',
+  '🦁',
+  '🌻',
+  '🐘',
+  '⭐',
+  '🍯',
+  '🎈',
+  '🦋',
+  '🐢',
+  '🌙',
+  '🍇',
+  '🎁',
+  '🧸',
+  '🐝',
+  '🚲',
+];
 /** наклейка — за каждый пройденный кусочек и каждую фразу стиха */
 export const stickersOf = (s: ChStore) => Object.keys(s.m).filter((k) => k[0] === 'c' || k[0] === 'p').length;
 export const STATIONS = 6;

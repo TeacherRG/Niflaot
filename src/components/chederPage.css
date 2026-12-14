@@ -121,7 +121,7 @@ html:has(.chd) .top { flex: none; }
 }
 
 /* выбор стиха */
-.chd-verses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 1fr auto; gap: 12px; }
+.chd-verses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 1fr auto auto; gap: 12px; }
 .chd-vcard {
   min-height: 0;
   display: flex;
@@ -318,4 +318,316 @@ html:has(.chd) .top { flex: none; }
   .chd-end-star { animation: none; }
   .chd-train,
   .chd-ach-train { transition: none; }
+}
+
+/* листание слов стиха: свайп и ‹ › (следующее слово — левее, как в иврите) */
+.chd-swipe { position: relative; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.chd-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  width: 48px;
+  height: 48px;
+  margin-top: -24px;
+  border-radius: 50%;
+  border: 2px solid var(--line, #dde3ef);
+  background: #ffffffe6;
+  color: #4a2a9a;
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+}
+.chd-arrow.next { left: 0; }
+.chd-arrow.prev { right: 0; }
+.chd-arrow:focus-visible { outline: 3px solid #4a2a9a; outline-offset: 2px; }
+.chd-swipe .chd-big { margin: 0 52px; }
+.chd-peek { border: 0; cursor: pointer; font: inherit; font-family: var(--chd-he); font-weight: 900; font-size: min(32cqh, 18cqw); }
+.chd-peek.in-next { animation: chd-in-next 0.25s ease-out; }
+.chd-peek.in-prev { animation: chd-in-prev 0.25s ease-out; }
+@keyframes chd-in-next { from { transform: translateX(-40%); opacity: 0; } }
+@keyframes chd-in-prev { from { transform: translateX(40%); opacity: 0; } }
+.chd-dots { display: flex; gap: 8px; }
+.chd-dots i { width: 10px; height: 10px; border-radius: 50%; background: #cbd5e1; }
+.chd-dots i.on { background: #4a2a9a; transform: scale(1.3); }
+@media (prefers-reduced-motion: reduce) {
+  .chd-peek.in-next,
+  .chd-peek.in-prev { animation: none; }
+}
+.chd-swipe .chd-chunks { padding: 0 52px; }
+
+/* одна буква — на всю сцену (владелец, 14.12.2026: «буквы очень маленькие, нужно на весь экран») */
+.chd-show:has(.chd-big.letter) { gap: 0; }
+.chd-show:has(.chd-big.letter) .chd-emoji { font-size: min(12cqh, 14cqw); }
+.chd-big.letter,
+.chd-peek.letter { font-size: min(62cqh, 88cqw); line-height: 1; padding: 0 16px; margin: 0; }
+.chd-show:has(.chd-opts) .chd-big.letter { font-size: min(34cqh, 40cqw); }
+.chd-where { width: min(60%, 240px); height: 8px; border-radius: 4px; background: #e2e8f0; overflow: hidden; }
+.chd-where i { display: block; height: 100%; background: #4a2a9a; border-radius: 4px; }
+
+/* карточки «Слушаем» (пирог, яйцо) — две рядом, под просьбой */
+.chd-vcard.side.listen { grid-column: auto; background: linear-gradient(160deg, #fff1f6, #f6c9d8); }
+.chd-vcard.listen .chd-vhe { display: none; }
+/* длинный стих — мельче, чтобы весь был на экране */
+.chd-chunks.long { font-size: max(18px, min(7.5cqh, 6.5cqw)); gap: 4px 6px; }
+/* телефон боком: три стиха в ряд, под ними — две карточки «Слушаем» */
+@media (max-height: 520px) {
+  .chd-verses { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: 1fr auto; gap: 8px; }
+  .chd-vcard,
+  .chd-vcard.side { grid-column: span 2; }
+  .chd-vcard.side.listen { grid-column: span 3; }
+}
+
+/* пятая плитка — титульный лист Тании (во всю ширину) */
+.chd-tiles { grid-template-rows: 1fr 1fr 0.7fr; }
+.chd-tile.wide { grid-column: 1 / -1; flex-direction: row; gap: 12px; }
+.chd-tile.paper { background: linear-gradient(160deg, #fffdf9, #eadfca); }
+.chd-tile.wide .chd-tile-big { font-size: min(9cqh, 11cqw); color: #1a1816; }
+.chd-tile.wide .chd-tile-he { display: none; }
+@container (min-aspect-ratio: 3/2) {
+  .chd-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: 1fr 0.45fr; }
+  .chd-tile.wide .chd-tile-big { font-size: min(18cqh, 6cqw); }
+}
+
+/* «Ликутей амарим»: лист и карточка буквы */
+.tp { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+.tp-panel { gap: 6px; }
+.tp-page {
+  flex: 1 1 0;
+  min-height: 0;
+  container-type: size;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  padding: 1.5cqh 3cqw;
+  background: radial-gradient(circle at 50% 45%, #fff 0%, #fcf8f0 100%);
+  border: 2px solid #d8cfc0;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 5px #fffdf9, inset 0 0 0 6px #e6dfd3;
+  font-family: var(--chd-he);
+  font-weight: 700;
+  color: #1a1816;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.tp-page > * { width: 100%; }
+.tp-top { font-size: max(12px, min(3.6cqh, 4.6cqw)); border-bottom: 2px solid #222; padding-bottom: 0.6cqh; width: 86%; }
+.tp-row { display: grid; grid-template-columns: 1fr 2fr 1fr; align-items: center; font-size: max(12px, min(3.6cqh, 4.6cqw)); line-height: 1.2; }
+.tp-sefer { font-size: max(14px, min(5cqh, 7cqw)); line-height: 1; }
+.tp-title { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5cqh 4cqw; line-height: 1; }
+.tp-word { display: inline-flex; gap: 0.6cqw; }
+.tp-unit { display: inline-flex; flex-direction: column; align-items: center; }
+.tp-big {
+  font: inherit;
+  font-family: var(--chd-he);
+  font-weight: 700;
+  font-size: min(13cqh, 10cqw);
+  line-height: 1;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #1a1816;
+}
+.tp-nk,
+.tp-nk-sp { min-width: 44px; height: 44px; }
+/* кружок огласовки: виден 34 px, нажимается 44 px (прозрачный край заходит под букву) */
+.tp-nk {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: -10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.tp-nk-sp { margin-top: -10px; }
+.tp-nk > span {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 2px solid currentColor;
+  background: #fff;
+  font-family: var(--chd-he);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 2px 6px #0000001f;
+}
+.tp-chelek { font-size: max(13px, min(4.4cqh, 6cqw)); }
+.tp-small { font-size: max(12px, min(3.2cqh, 4.2cqw)); }
+.tp-beinonim { font-size: max(15px, min(5.6cqh, 7.4cqw)); }
+.tp-para { font-size: max(12px, min(3.4cqh, 3.9cqw)); line-height: 1.35; }
+.tp-ch { display: inline-block; cursor: pointer; border-radius: 4px; }
+.tp-ch.pop,
+.tp-big.pop,
+.tp-nk.pop,
+.tp-glyph.pop { animation: tp-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); background: #fde68a; }
+@keyframes tp-pop {
+  40% { transform: scale(1.35) translateY(-3px); }
+  70% { transform: scale(0.95); }
+}
+
+.tp-panel { flex: none; display: flex; flex-direction: column; gap: 8px; }
+.tp-focus { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line, #dde3ef); border-radius: 16px; padding: 6px; }
+.tp-glyph {
+  flex: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  font-family: var(--chd-he);
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+.tp-info { flex: 1 1 0; min-width: 0; font-size: 14px; line-height: 1.3; color: #334155; }
+.tp-info > div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tp-info b { font-size: 17px; color: #0f172a; }
+.tp-info .he { font-family: var(--chd-he); font-weight: 700; }
+.tp-mode { flex: none; min-height: 44px; padding: 4px 10px; display: flex; flex-direction: column; align-items: center; line-height: 1.1; }
+.tp-mode small { font-size: 12px; }
+.tp-nikudot { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.tp-nbtn {
+  min-height: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  border: 2px solid #e2e8f0;
+  background: #fff;
+  cursor: pointer;
+  padding: 2px;
+}
+.tp-nbtn .he { font-family: var(--chd-he); font-size: 24px; font-weight: 700; line-height: 1.1; }
+.tp-nbtn small { font-size: 12px; font-weight: 700; color: #1e293b; }
+.tp-nbtn.on { border-color: #eab308; background: #fefce8; }
+/* широкий экран и телефон боком: карточка — справа от листа */
+@media (min-aspect-ratio: 4/3) {
+  .tp { flex-direction: row; }
+  .tp-panel { width: min(320px, 34%); justify-content: center; }
+  .tp-focus { flex-wrap: wrap; justify-content: center; }
+  .tp-nikudot { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tp-ch.pop,
+  .tp-big.pop,
+  .tp-nk.pop,
+  .tp-glyph.pop { animation: none; }
+}
+
+/* «Буквы и огласовки»: вкладки «Таблица · Тания» */
+.abc { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+.abc-tabs { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: #e9edf5; border-radius: 14px; }
+.abc-tab { min-height: 44px; border: 0; border-radius: 10px; background: transparent; font-size: 16px; font-weight: 700; color: #334155; cursor: pointer; }
+.abc-tab.on { background: #fff; color: #4a2a9a; box-shadow: 0 2px 6px #1f2a441f; }
+.abc-tab:focus-visible { outline: 3px solid #4a2a9a; outline-offset: 1px; }
+
+.abc-table {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px;
+  background: radial-gradient(circle at 50% 40%, #fff 0%, #fcf8f0 100%);
+  border: 2px solid #d8cfc0;
+  border-radius: 14px;
+}
+.abc-letters { flex: 5 1 0; min-height: 0; display: flex; flex-direction: column; container-type: size; }
+.abc-nikud { flex: 2.4 1 0; min-height: 0; display: flex; flex-direction: column; container-type: size; }
+.abc-h { margin: 0; text-align: center; font-family: var(--chd-he); font-weight: 900; font-size: 20px; line-height: 1.2; color: #1a1816; }
+.abc-rows { flex: 1 1 0; min-height: 0; display: grid; grid-template-rows: repeat(5, minmax(0, 1fr)); gap: 4px; }
+.abc-row { display: grid; gap: 4px; min-height: 0; }
+.abc-row:last-child { width: 62%; justify-self: center; }
+.abc-cell {
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: 10px;
+  border: 1.5px solid #e6dfd3;
+  background: #fff;
+  font-family: var(--chd-he);
+  font-weight: 700;
+  font-size: min(13cqh, 11cqw);
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+.abc-cell:active,
+.abc-ncell:active { transform: translateY(2px); }
+.abc-ngrid { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 4px; }
+.abc-ncell {
+  min-height: 44px;
+  min-width: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-radius: 10px;
+  border: 1.5px solid #e6dfd3;
+  background: #fff;
+  cursor: pointer;
+  padding: 2px;
+}
+.abc-ncell .he { font-family: var(--chd-he); font-weight: 700; font-size: min(30cqh, 11cqw); line-height: 1.1; }
+/* шире, чем выше: буквы и огласовки — рядом */
+@media (min-aspect-ratio: 4/3) {
+  .abc-table { flex-direction: row; }
+  .abc-letters { flex: 3 1 0; }
+  .abc-nikud { flex: 2 1 0; }
+  .abc-ngrid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); }
+  .abc-ncell .he { font-size: min(16cqh, 16cqw); }
+}
+/* буква на весь экран (нажатие где угодно — назад) */
+.abc-big {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px;
+  background: #fffdf9;
+  border-radius: 12px;
+  container-type: size;
+  cursor: pointer;
+}
+.abc-big-glyph { flex: 1 1 0; min-height: 0; display: flex; align-items: center; font-family: var(--chd-he); font-weight: 700; line-height: 1; font-size: min(52cqh, 60cqw); }
+.abc-big-he { font-family: var(--chd-he); font-weight: 900; font-size: 26px; line-height: 1.2; }
+.abc-big-name { font-size: 16px; color: #334155; text-align: center; }
+.abc-big-btns { display: flex; gap: 8px; width: 100%; max-width: 520px; }
+.abc-big-btns .btn { flex: 1 1 0; }
+/* титульный лист: на низком листе заглавие — одной строкой и мельче */
+@container (max-height: 320px) {
+  .tp-title { flex-wrap: nowrap; gap: 2cqw; }
+  .tp-word { gap: 0; }
+  .tp-big { font-size: 30px; }
+  .tp-page > * { line-height: 1.12; }
+}
+.abc-h { font-size: 18px; }
+.abc-table { gap: 4px; }
+@container (max-height: 280px) { .abc-letters .abc-h { display: none; } }
+@container (max-height: 130px) { .abc-nikud .abc-h { display: none; } }
+/* шире, чем выше: вкладки — столбиком сбоку, чтобы таблице досталась вся высота */
+@media (min-aspect-ratio: 4/3) {
+  .abc { flex-direction: row; }
+  .abc-tabs { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; width: 96px; }
+  .abc-tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 14px; }
 }
