@@ -70,7 +70,14 @@ interface TextSection {
   gloss?: Partial<Record<GlossLang, string[][]>>;
   /** «Мои главы»: для кого читается глава */
   label?: string;
+  /** «Семь заповедей потомков Ноаха»: [абзац, первое слово, последнее слово, номер] */
+  marks?: [number, number, number, number][];
 }
+/** первая буква слова с её огласовками — отдельно, чтобы сделать её крупнее */
+const firstLetter = (s: string): [string, string] => {
+  const m = /^([^\u0591-\u05C7][\u0591-\u05C7]*)([\s\S]*)$/.exec(s);
+  return m ? [m[1], m[2]] : [s, ''];
+};
 /** часть подборки: глава (или её часть) и, в «Моих главах», имя */
 type Part = PsalmPortion & { label?: string };
 
@@ -236,6 +243,33 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
     return any ? out : null;
   }, [glossWanted, sections, toks, glossData, rambanLetter, view.glossLang]);
   const glOn = !!gls;
+  const heWord = (i: number, w: string) => {
+    if (!cmd.get(i)?.first) return w;
+    const [a, b] = firstLetter(w);
+    return (
+      <>
+        <span className="rd-cmd-big">{a}</span>
+        {b}
+      </>
+    );
+  };
+  /** заповеди в тексте (владелец, 14.12.2026: «выдели 7 заповедей цифрами, заглавными буквами»): кусок → номер и первое ли слово */
+  const cmd = useMemo(() => {
+    const out = new Map<number, { n: number; first: boolean }>();
+    let off = 0;
+    for (const section of sections ?? []) {
+      for (const [vi, from, to, n] of section.marks ?? []) {
+        let j = -1;
+        toks.forEach((x, i) => {
+          if (x.v !== off + vi || !x.w) return;
+          j++;
+          if (j >= from && j <= to) out.set(i, { n, first: j === from });
+        });
+      }
+      off += section.verses.length;
+    }
+    return out;
+  }, [sections, toks]);
   // «Отправить» — то, что на экране, с настройками читателя: картинками или документом (владелец, 02.12.2026)
   const [sendOpen, setSendOpen] = useState(false);
   const [sending, setSending] = useState<'' | 'png' | 'pdf'>('');
@@ -504,7 +538,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
         setSource({ title: data.sourceTitle, url: data.source });
         setLetterData({ verses: data.verses, translations: data.translations });
         setDisplayHebrewTitle(data.titleHe ?? 'אִגֶּרֶת הָרַמְבָּ״ן');
-        setSections([{ chapter: data.chapter ?? 1, firstVerse: data.first ?? 1, verses: data.verses, gloss: data.gloss }]);
+        setSections([{ chapter: data.chapter ?? 1, firstVerse: data.first ?? 1, verses: data.verses, gloss: data.gloss, marks: data.marks }]);
       }).catch(() => live && setFailed(true));
     } else if (haazinu) {
       loadHaazinu()
@@ -1043,9 +1077,14 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
                           x.v !== globalVerse ? null : (
                             <span key={i} className={marks.some((m) => m.item.r?.[0] === i - first) ? 'rd-bw' : undefined}>
                               {marks.filter((m) => m.item.r?.[0] === i - first).map(beacon)}
+                              {cmd.get(i)?.first && (
+                                <span className="rd-cmd-n no-speak" aria-label={t('reading.commandment', { n: cmd.get(i)!.n })}>
+                                  {cmd.get(i)!.n}
+                                </span>
+                              )}
                               <span
                                 data-i={i}
-                                className={`rd-w${!light ? '' : i === active ? ' rd-on' : active > i ? ' rd-past' : ''}${x.w ? '' : ' rd-paseq'}`}
+                                className={`rd-w${!light ? '' : i === active ? ' rd-on' : active > i ? ' rd-past' : ''}${x.w ? '' : ' rd-paseq'}${cmd.has(i) ? ` rd-cmd${cmd.get(i)!.first ? ' rd-cmd-first' : ''}` : ''}`}
                                 onClick={() => light && x.w && seekAudioToWord(i)}
                               >
                                 {glOn ? (
@@ -1058,19 +1097,19 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
                                     )}
                                     {view.tr !== 'tr' && (
                                       <span className="rd-tr-h he" lang="he" dir="rtl">
-                                        {view.taamim ? x.s : stripTaamim(x.s)}
+                                        {heWord(i, view.taamim ? x.s : stripTaamim(x.s))}
                                       </span>
                                     )}
                                   </>
                                 ) : !trOn ? (
-                                  view.taamim ? x.s : stripTaamim(x.s)
+                                  heWord(i, view.taamim ? x.s : stripTaamim(x.s))
                                 ) : view.tr === 'tr' ? (
                                   trs[i]
                                 ) : (
                                   <>
                                     <span className="rd-tr-w">{trs[i]}</span>
                                     <span className="rd-tr-h he" lang="he" dir="rtl">
-                                      {view.taamim ? x.s : stripTaamim(x.s)}
+                                      {heWord(i, view.taamim ? x.s : stripTaamim(x.s))}
                                     </span>
                                   </>
                                 )}
