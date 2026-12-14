@@ -5,7 +5,7 @@
  * the classical sources — each checked against its text, what the Rebbe taught, practice). The view follows the site mode;
  * the reader may switch it here (a parent learning with a child). Data — src/psukim (index.ts, content/NN.json).
  */
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useI18n } from '../i18n';
 import { useMode } from '../core/mode';
 import { PSUKIM, pasuk as metaOf } from '../psukim';
@@ -19,6 +19,7 @@ import { Learned } from './Learned';
 import './psukimPage.css';
 
 const html = (s: string) => ({ __html: sanitizeHtml(s) });
+type T = ReturnType<typeof useI18n>['t'];
 
 /** a stable shuffle of the pieces: never already in order */
 function shuffled(n: number, seed: number): number[] {
@@ -63,8 +64,7 @@ function Puzzle({ n, text, solved, onSolved }: { n: number; text: PasukText; sol
   };
   const reset = () => (setPlaced([]), setStreak(0), setRound(round + 1));
   return (
-    <section className="p12-card p12-puzzle" aria-labelledby="p12-pz">
-      <h3 id="p12-pz">{t('ps.puzzle')}</h3>
+    <div className="p12-puzzle">
       <p className="p12-muted">{done ? t('ps.puzzleDone') : t('ps.puzzleHow')}</p>
       <div className="p12-board he" dir="rtl" lang="he" ref={boardRef}>
         {placed.length ? placed.map((i) => <span key={i}>{pieces[i]}</span>) : <em className="p12-muted">{t('ps.puzzleEmpty')}</em>}
@@ -88,101 +88,84 @@ function Puzzle({ n, text, solved, onSolved }: { n: number; text: PasukText; sol
           🔄 {done ? t('ps.again') : t('ps.shuffle')}
         </button>
       </div>
-    </section>
+    </div>
   );
 }
 
-function Kids({ n, text, done, mark }: { n: number; text: PasukText; done: Record<string, number>; mark: (n: number, m: 'p' | 'm' | 'k', on: boolean) => void }) {
-  const { t } = useI18n();
+type Sec = { id: string; title: string; count?: number; cls?: string; body: ReactNode };
+
+/** the kids' sections of a pasuk: the puzzle first, then the idea, stories, games, questions and the mission */
+function kidsSections(n: number, text: PasukText, done: Record<string, number>, mark: (n: number, m: 'p' | 'm' | 'k', on: boolean) => void, t: T): Sec[] {
   const k = text.kids;
-  const [tab, setTab] = useState<'idea' | 'stories' | 'play' | 'ask'>('idea');
-  const tabs: [typeof tab, string][] = [
-    ['idea', t('ps.k.idea')],
-    ['stories', t('ps.k.stories')],
-    ['play', t('ps.k.play')],
-    ['ask', t('ps.k.ask')],
+  const list = (items: string[], ordered = false) => {
+    const L = ordered ? 'ol' : 'ul';
+    return (
+      <L className="p12-list">
+        {items.map((x, i) => (
+          <li key={i} dangerouslySetInnerHTML={html(x)} />
+        ))}
+      </L>
+    );
+  };
+  const stories = (items: { title: string; text: string }[]) =>
+    items.map((s, i) => (
+      <article key={i} className="p12-story">
+        <h4>{s.title}</h4>
+        <div dangerouslySetInnerHTML={html(s.text)} />
+      </article>
+    ));
+  return [
+    { id: 'puzzle', title: t('ps.puzzle'), body: <Puzzle key={n} n={n} text={text} solved={isDone(done, n, 'p')} onSolved={() => mark(n, 'p', true)} /> },
+    {
+      id: 'idea',
+      title: t('ps.k.idea'),
+      body: (
+        <>
+          <div className="p12-idea" dangerouslySetInnerHTML={html(k.idea)} />
+          {k.images.length > 0 && (
+            <>
+              <h4>{t('ps.k.images')}</h4>
+              {list(k.images)}
+            </>
+          )}
+          {k.chant && (
+            <>
+              <h4>{t('ps.k.chant')}</h4>
+              <p className="p12-chant">{k.chant}</p>
+            </>
+          )}
+        </>
+      ),
+    },
+    { id: 'stories', title: t('ps.k.stories'), count: k.stories.length, body: stories(k.stories) },
+    { id: 'play', title: t('ps.k.play'), count: k.activities.length, body: stories(k.activities) },
+    { id: 'ask', title: t('ps.k.ask'), count: k.questions.length, body: list(k.questions, true) },
+    {
+      id: 'mission',
+      title: `🎯 ${t('ps.mission')}`,
+      cls: 'p12-mission',
+      body: (
+        <>
+          <p dangerouslySetInnerHTML={html(k.mission)} />
+          <label className="p12-check">
+            <input type="checkbox" checked={isDone(done, n, 'm')} onChange={(e) => mark(n, 'm', e.target.checked)} />
+            <span>{t('ps.missionDone')}</span>
+          </label>
+        </>
+      ),
+    },
   ];
-  return (
-    <>
-      <Puzzle key={n} n={n} text={text} solved={isDone(done, n, 'p')} onSolved={() => mark(n, 'p', true)} />
-      <section className="p12-card">
-        <div className="seg p12-tabs" role="tablist">
-          {tabs.map(([id, label]) => (
-            <button key={id} type="button" role="tab" aria-selected={tab === id} className={tab === id ? 'on' : ''} onClick={() => setTab(id)}>
-              {label}
-            </button>
-          ))}
-        </div>
-        {tab === 'idea' && (
-          <div className="p12-pane">
-            <div className="p12-idea" dangerouslySetInnerHTML={html(k.idea)} />
-            {k.images.length > 0 && (
-              <>
-                <h4>{t('ps.k.images')}</h4>
-                <ul className="p12-list">
-                  {k.images.map((x, i) => (
-                    <li key={i} dangerouslySetInnerHTML={html(x)} />
-                  ))}
-                </ul>
-              </>
-            )}
-            {k.chant && (
-              <>
-                <h4>{t('ps.k.chant')}</h4>
-                <p className="p12-chant">{k.chant}</p>
-              </>
-            )}
-          </div>
-        )}
-        {tab === 'stories' && (
-          <div className="p12-pane">
-            {k.stories.map((s, i) => (
-              <article key={i} className="p12-story">
-                <h4>{s.title}</h4>
-                <div dangerouslySetInnerHTML={html(s.text)} />
-              </article>
-            ))}
-          </div>
-        )}
-        {tab === 'play' && (
-          <div className="p12-pane">
-            {k.activities.map((s, i) => (
-              <article key={i} className="p12-story">
-                <h4>{s.title}</h4>
-                <div dangerouslySetInnerHTML={html(s.text)} />
-              </article>
-            ))}
-          </div>
-        )}
-        {tab === 'ask' && (
-          <div className="p12-pane">
-            <ol className="p12-list">
-              {k.questions.map((q, i) => (
-                <li key={i} dangerouslySetInnerHTML={html(q)} />
-              ))}
-            </ol>
-          </div>
-        )}
-      </section>
-      <section className="p12-card p12-mission">
-        <h3>🎯 {t('ps.mission')}</h3>
-        <p dangerouslySetInnerHTML={html(k.mission)} />
-        <label className="p12-check">
-          <input type="checkbox" checked={isDone(done, n, 'm')} onChange={(e) => mark(n, 'm', e.target.checked)} />
-          <span>{t('ps.missionDone')}</span>
-        </label>
-      </section>
-    </>
-  );
 }
 
-function Adults({ text }: { text: PasukText }) {
-  const { t } = useI18n();
+/** the adults' sections: word by word, where from, what it means, all the classical commentaries together, the Rebbe, practice */
+function adultsSections(text: PasukText, t: T): Sec[] {
   const a = text.adults;
-  return (
-    <>
-      <section className="p12-card">
-        <h3>{t('ps.a.words')}</h3>
+  const secs: Sec[] = [
+    {
+      id: 'words',
+      title: `🔤 ${t('ps.a.words')}`,
+      count: text.words.length,
+      body: (
         <div className="p12-words">
           {text.words.map((w, i) => (
             <div key={i} className="p12-word">
@@ -200,15 +183,15 @@ function Adults({ text }: { text: PasukText }) {
             </div>
           ))}
         </div>
-      </section>
-      <section className="p12-card">
-        <h3>{t('ps.a.context')}</h3>
-        <div dangerouslySetInnerHTML={html(a.context)} />
-        <h3>{t('ps.a.meaning')}</h3>
-        <div dangerouslySetInnerHTML={html(a.meaning)} />
-      </section>
-      <section className="p12-card">
-        <h3>{t('ps.a.sources')}</h3>
+      ),
+    },
+    { id: 'context', title: `📍 ${t('ps.a.context')}`, body: <div dangerouslySetInnerHTML={html(a.context)} /> },
+    { id: 'meaning', title: `💡 ${t('ps.a.meaning')}`, body: <div dangerouslySetInnerHTML={html(a.meaning)} /> },
+    {
+      id: 'sources',
+      title: `📚 ${t('ps.a.sources')}`,
+      count: a.sources.length,
+      body: (
         <div className="p12-sources">
           {a.sources.map((s, i) => (
             <article key={i} className="p12-src">
@@ -225,25 +208,79 @@ function Adults({ text }: { text: PasukText }) {
             </article>
           ))}
         </div>
-      </section>
-      <section className="p12-card p12-rebbe">
-        <h3>{t('ps.a.rebbe')}</h3>
-        <div dangerouslySetInnerHTML={html(a.rebbe)} />
-      </section>
-      <section className="p12-card p12-mission">
-        <h3>{t('ps.a.practice')}</h3>
-        <div dangerouslySetInnerHTML={html(a.practice)} />
-        {a.questions.length > 0 && (
-          <>
-            <h4>{t('ps.a.questions')}</h4>
-            <ol className="p12-list">
-              {a.questions.map((q, i) => (
-                <li key={i} dangerouslySetInnerHTML={html(q)} />
-              ))}
-            </ol>
-          </>
-        )}
-      </section>
+      ),
+    },
+    { id: 'rebbe', title: `🕯️ ${t('ps.a.rebbe')}`, cls: 'p12-rebbe', body: <div dangerouslySetInnerHTML={html(a.rebbe)} /> },
+    { id: 'practice', title: `🎯 ${t('ps.a.practice')}`, cls: 'p12-mission', body: <div dangerouslySetInnerHTML={html(a.practice)} /> },
+  ];
+  if (a.questions.length)
+    secs.push({
+      id: 'questions',
+      title: `❓ ${t('ps.a.questions')}`,
+      count: a.questions.length,
+      body: (
+        <ol className="p12-list">
+          {a.questions.map((q, i) => (
+            <li key={i} dangerouslySetInnerHTML={html(q)} />
+          ))}
+        </ol>
+      ),
+    });
+  return secs;
+}
+
+/** the contents of the pasuk and its sections, each folded: a contents line opens its section and scrolls to it */
+function Article({ secs, first }: { secs: Sec[]; first: string }) {
+  const { t } = useI18n();
+  const [opened, setOpened] = useState<Set<string>>(() => new Set([first]));
+  const all = secs.every((s) => opened.has(s.id));
+  const set = (id: string, on: boolean) =>
+    setOpened((o) => {
+      if (o.has(id) === on) return o;
+      const next = new Set(o);
+      if (on) next.add(id);
+      else next.delete(id);
+      return next;
+    });
+  const go = (id: string) => {
+    set(id, true);
+    requestAnimationFrame(() => document.getElementById(`p12-s-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  };
+  return (
+    <>
+      <nav className="p12-card p12-toc" aria-labelledby="p12-toc-h">
+        <div className="p12-toc-top">
+          <h3 id="p12-toc-h">📑 {t('ps.toc')}</h3>
+          <button type="button" className="btn ghost p12-toc-all" onClick={() => setOpened(all ? new Set() : new Set(secs.map((s) => s.id)))}>
+            {all ? t('ps.closeAll') : t('ps.openAll')}
+          </button>
+        </div>
+        <ol>
+          {secs.map((s) => (
+            <li key={s.id}>
+              <button type="button" onClick={() => go(s.id)} className={opened.has(s.id) ? 'on' : ''}>
+                <span>{s.title}</span>
+                {s.count ? <small>{s.count}</small> : null}
+              </button>
+            </li>
+          ))}
+        </ol>
+      </nav>
+      {secs.map((s) => (
+        <details
+          key={s.id}
+          id={`p12-s-${s.id}`}
+          className={`p12-card p12-fold${s.cls ? ` ${s.cls}` : ''}`}
+          open={opened.has(s.id)}
+          onToggle={(e) => set(s.id, (e.currentTarget as HTMLDetailsElement).open)}
+        >
+          <summary>
+            <h3>{s.title}</h3>
+            {s.count ? <small className="p12-count">{s.count}</small> : null}
+          </summary>
+          <div className="p12-fold-body">{s.body}</div>
+        </details>
+      ))}
     </>
   );
 }
@@ -342,27 +379,31 @@ export function PsukimPage({ n: open }: { n?: number }) {
         <p className="p12-muted">{t('ps.loadError')}</p>
       ) : !text ? (
         <p className="p12-muted">…</p>
-      ) : view === 'kids' ? (
-        <Kids n={n} text={text} done={done} mark={mark} />
       ) : (
-        <Adults text={text} />
+        <Article
+          key={`${n}-${view}`}
+          first={view === 'kids' ? 'puzzle' : 'words'}
+          secs={view === 'kids' ? kidsSections(n, text, done, mark, t) : adultsSections(text, t)}
+        />
       )}
 
-      <details className="p12-card p12-how" open={view === 'adults' && !open}>
+      <details className="p12-card p12-fold p12-how">
         <summary>
-          <b>👨‍👩‍👧 {t('ps.howT')}</b>
+          <h3>👨‍👩‍👧 {t('ps.howT')}</h3>
         </summary>
-        <div dangerouslySetInnerHTML={html(t('ps.howBody'))} />
+        <div className="p12-fold-body" dangerouslySetInnerHTML={html(t('ps.howBody'))} />
       </details>
 
-      <details className="p12-card p12-how">
+      <details className="p12-card p12-fold p12-how">
         <summary>
-          <b>{t('ps.songT')}</b>
+          <h3>{t('ps.songT')}</h3>
         </summary>
-        <p className="p12-muted">{t('ps.songLead')}</p>
-        <p className="p12-chant" lang="en">{t('ps.songChorus')}</p>
-        <p className="p12-chant" lang="en">{t('ps.songVerses')}</p>
-        {t('ps.songMeaning') && <p>{t('ps.songMeaning')}</p>}
+        <div className="p12-fold-body">
+          <p className="p12-muted">{t('ps.songLead')}</p>
+          <p className="p12-chant" lang="en">{t('ps.songChorus')}</p>
+          <p className="p12-chant" lang="en">{t('ps.songVerses')}</p>
+          {t('ps.songMeaning') && <p>{t('ps.songMeaning')}</p>}
+        </div>
       </details>
 
       <nav className="p12-pager">
