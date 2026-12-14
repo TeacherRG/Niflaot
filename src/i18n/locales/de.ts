@@ -403,6 +403,7 @@ const de: Messages = {
   'reading.dibrotLead': "Die Zehn Worte, die das ganze Volk am Berg Sinai hörte (Schemot 20,2–14). Die Verszählung ist die jüdische.",
   'reading.noach': "Die sieben noachidischen Gebote",
   'reading.noachLead': "Die Gebote für alle Menschen, wie der Rambam sie aufschreibt (Gesetze der Könige 9,1 und 8,11): sechs bekam Adam, das siebte Noach; wer sie hält, weil G-tt sie in der Tora geboten hat, gehört zu den Frommen der Völker. „Birkat Haschem“ („Segnen des Namens“) ist beim Rambam ein höfliches Wort für die Lästerung G-ttes.",
+  'reading.commandment': "Gebot {n}",
   'reading.menuHaazinu': "Lied Haasinu",
   'reading.menuShnayim': "Schnajim Mikra we-Echad Targum",
   'reading.doneCheck': "Ich habe gelesen",

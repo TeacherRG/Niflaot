@@ -5892,3 +5892,10 @@ p.my-lead-goal{padding:0;color:var(--ok-deep,var(--ink))}
 .review-plaque .rp-btn{flex:none;white-space:nowrap;text-decoration:none}
 @media (max-width:560px){.review-plaque{flex-wrap:wrap;margin:22px 12px 14px}.review-plaque .rp-btn{width:100%;text-align:center}}
 @media print{.review-plaque{display:none}}
+
+/* «Семь заповедей потомков Ноаха»: каждая заповедь в тексте — золотой номер, плашка, крупная первая буква, перевод заглавными (владелец, 14.12.2026) */
+.rd-cmd-n{display:inline-flex;align-items:center;justify-content:center;width:1.45em;height:1.45em;margin-inline:.15em .25em;border-radius:50%;background:var(--gold-deep,#9a7420);color:#fff;font:700 .62em/1 'Inter',system-ui,sans-serif;vertical-align:.35em;box-shadow:0 1px 3px rgba(0,0,0,.18);direction:ltr}
+.rd-w.rd-cmd{background:color-mix(in srgb,var(--gold,#c9a227) 16%,transparent);border-bottom:2px solid color-mix(in srgb,var(--gold,#c9a227) 70%,transparent);border-radius:6px;padding-inline:.12em;font-weight:700}
+.rd-cmd-big{font-size:1.35em;line-height:.4;color:var(--gold-deep,#9a7420)}
+.rd-w.rd-cmd .rd-gl-w,.rd-w.rd-cmd .rd-tr-w,.rd-tr .rd-w.rd-cmd{text-transform:uppercase;letter-spacing:.03em;font-weight:700;color:var(--gold-deep,#9a7420)}
+@media print{.rd-w.rd-cmd{background:none}.rd-cmd-n{background:none;color:#000;border:1px solid #000;box-shadow:none}}

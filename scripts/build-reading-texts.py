@@ -54,6 +54,23 @@ def parse(path: Path) -> list[list[list[str]]]:
     return paras
 
 
+# «Семь заповедей потомков Ноаха»: где в тексте каждая заповедь — [абзац, слова] → `marks` = [[абзац, с, по, номер]]
+# (на странице — номер 1–7, выделение, заглавные; владелец, 14.12.2026)
+MARKS = {'noach': [[0, 'עבודה זרה'], [0, 'ברכת השם'], [0, 'שפיכות דמים'], [0, 'גלוי עריות'], [0, 'הגזל'], [0, 'הדינים'], [0, 'אבר מן החי']]}
+
+
+def find_marks(id_: str, verses: list[str]) -> list[list[int]]:
+    out = []
+    for n, (vi, words) in enumerate(MARKS.get(id_, []), 1):
+        want = words.split()
+        ch = [letters(x) for x in chunks(verses[vi])]
+        at = next((i for i in range(len(ch)) if ch[i:i + len(want)] == want), None)
+        if at is None:
+            sys.exit(f'{id_}: заповедь {n} «{words}» не найдена в абзаце {vi + 1}')
+        out.append([vi, at, at + len(want) - 1, n])
+    return out
+
+
 errors = 0
 for id_ in IDS:
     out = ROOT / 'public' / 'reading' / f'{id_}.json'
@@ -75,6 +92,8 @@ for id_ in IDS:
         for k, l in enumerate(LANGS):
             gloss[l].append(['' if r[1 + k] == '–' else r[1 + k] for r in rows])
     data['gloss'] = gloss
+    if id_ in MARKS:
+        data['marks'] = find_marks(id_, data['verses'])
     out.write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n', encoding='utf8')
     print(f'{id_}: {len(paras)} абзацев, {sum(len(p) for p in paras)} слов')
 sys.exit(1 if errors else 0)

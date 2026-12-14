@@ -657,6 +657,7 @@ const he: Partial<Messages> = {
   'reading.dibrotLead': "עשרת הדברות שכל העם שמע בהר סיני (שמות כ, ב–יד).",
   'reading.noach': "שבע מצוות בני נח",
   'reading.noachLead': "המצוות לכל בני האדם, כפי שכתב הרמב״ם (הלכות מלכים ט, א; ח, יא): שש נצטווה אדם הראשון, והשביעית — נח; המקיים אותן מפני שציווה בהן הקב״ה בתורה — מחסידי אומות העולם.",
+  'reading.commandment': "מצווה {n}",
   'reading.menuHaazinu': "שירת האזינו",
   'reading.menuShnayim': "שנים מקרא ואחד תרגום",
   'reading.doneCheck': "קראתי",
