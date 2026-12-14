@@ -11,7 +11,7 @@ import json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-IDS = ['ani-maamin', 'bitachon', 'dibrot']
+IDS = ['ani-maamin', 'bitachon', 'dibrot', 'noach']
 LANGS = ['ru', 'en', 'de', 'uk']
 MACROS = {
     '@am': ['אני | я | I | ich | я', 'מאמין | верю | believe | glaube | вірю',

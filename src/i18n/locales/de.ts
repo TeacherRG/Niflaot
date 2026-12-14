@@ -401,6 +401,8 @@ const de: Messages = {
   'reading.bitachonLead': "„Ich vertraue von ganzem Herzen nur auf den Schöpfer“ — sieben Grundlagen des Vertrauens nach Rabbenu Bachjas „Chowot HaLewawot“ (Tor des Vertrauens, Kap. 2–3): die sieben Bedingungen, sich ganz auf einen anderen zu verlassen, gibt es nur beim Schöpfer.",
   'reading.dibrot': "Die Zehn Gebote — „Anochi Haschem Elokecha“",
   'reading.dibrotLead': "Die Zehn Worte, die das ganze Volk am Berg Sinai hörte (Schemot 20,2–14). Die Verszählung ist die jüdische.",
+  'reading.noach': "Die sieben noachidischen Gebote",
+  'reading.noachLead': "Die Gebote für alle Menschen, wie der Rambam sie aufschreibt (Gesetze der Könige 9,1 und 8,11): sechs bekam Adam, das siebte Noach; wer sie hält, weil G-tt sie in der Tora geboten hat, gehört zu den Frommen der Völker. „Birkat Haschem“ („Segnen des Namens“) ist beim Rambam ein höfliches Wort für die Lästerung G-ttes.",
   'reading.menuHaazinu': "Lied Haasinu",
   'reading.menuShnayim': "Schnajim Mikra we-Echad Targum",
   'reading.doneCheck': "Ich habe gelesen",

@@ -401,6 +401,8 @@ const en: Messages = {
   'reading.bitachonLead': "“I trust with all my heart only in the Creator” — seven foundations of trust, after Rabbeinu Bachya’s “Chovot HaLevavot” (Gate of Trust, ch. 2–3): the seven conditions for relying fully on another are found only in the Creator.",
   'reading.dibrot': "The Ten Commandments — “Anochi Hashem Elokecha”",
   'reading.dibrotLead': "The Ten Statements that the whole people heard at Mount Sinai (Shemot 20:2–14). Verse numbers follow the Jewish numbering.",
+  'reading.noach': "The Seven Noahide Laws",
+  'reading.noachLead': "The commandments for all mankind, as the Rambam records them (Laws of Kings 9:1 and 8:11): six were given to Adam, the seventh to Noach; whoever keeps them because G-d commanded them in the Torah is one of the pious of the nations. “Birkat Hashem” (“blessing the Name”) is the Rambam’s polite term for blasphemy.",
   'reading.menuHaazinu': "Haazinu song",
   'reading.menuShnayim': "Shnayim Mikra v'Echad Targum",
   'reading.doneCheck': "I have read it",

@@ -18,6 +18,7 @@ export const READING_TEXTS: ReadingText[] = [
   { id: 'ani-maamin', file: 'ani-maamin', title: 'reading.aniMaamin', lead: 'reading.aniMaaminLead', mark: 'א' },
   { id: 'bitachon', file: 'bitachon', title: 'reading.bitachon', lead: 'reading.bitachonLead', mark: 'ב' },
   { id: 'dibrot', file: 'dibrot', title: 'reading.dibrot', lead: 'reading.dibrotLead', mark: 'י' },
+  { id: 'noach', file: 'noach', title: 'reading.noach', lead: 'reading.noachLead', mark: 'נ' },
   { id: 'ramban', file: 'ramban-letter', title: 'reading.rambanLetter', lead: 'reading.rambanLetterLead', mark: 'ר' },
 ];
 
