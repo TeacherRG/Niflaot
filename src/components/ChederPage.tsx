@@ -334,6 +334,8 @@ interface Ui {
   /** пауза на повтор: секунды */
   count?: number;
   hiBig?: boolean;
+  /** одна буква — на всю сцену */
+  letter?: boolean;
 }
 
 class Stop extends Error {}
@@ -349,8 +351,23 @@ interface Ctl {
   peeks: () => number;
 }
 
-/** стих этого шага (для листания слов) */
-const verseOfStep = (s: Step | undefined) => (s && (s.k === 'chunk' || s.k === 'phrase' || s.k === 'verse') ? s.v : null);
+/** что листается свайпом в этом шаге: слова стиха или буквы Алеф-Бет */
+type Word = { he: string; tr: string; say: string[]; emoji?: string; letter?: boolean };
+function swipeItems(s: Step | undefined, lang: Lang): Word[] | null {
+  if (!s) return null;
+  if (s.k === 'letterNew' || s.k === 'letterGame')
+    return CH_LETTERS.map((l) => ({ he: l.he, tr: `${l.name} · ${l.word} — ${l.tr[lang]}`, say: [l.name, l.word], emoji: l.emoji, letter: true }));
+  return CH_VERSES[s.v].chunks.map((ch) => ({ he: ch.he, tr: ch.tr[lang], say: [spokenOf(ch)] }));
+}
+/** сказать подряд (имя буквы, потом слово); новый свайп обрывает */
+let sayRun = 0;
+async function sayAll(texts: string[]) {
+  const me = ++sayRun;
+  for (const t of texts) {
+    if (me !== sayRun) return;
+    await say(t);
+  }
+}
 
 function Lesson({
   steps,
@@ -390,9 +407,10 @@ function Lesson({
   const resumers = useRef<(() => void)[]>([]);
   const uiRef = useRef(ui);
   uiRef.current = ui;
-  const vi = verseOfStep(steps[n]);
+  const items = swipeItems(steps[n], lang);
   const baseIdx = () => {
     const step = steps[n];
+    if (step?.k === 'letterNew' || step?.k === 'letterGame') return step.i;
     const lit = uiRef.current.chunks?.find((x) => x.hi);
     if (lit) return lit.n;
     if (step?.k === 'chunk') return step.i;
@@ -400,19 +418,20 @@ function Lesson({
     return 0;
   };
   const showWord = (i: number, dir: 1 | -1) => {
-    if (vi === null) return;
+    if (!items) return;
     if (peekRef.current === null) peekSeq.current++;
     peekRef.current = i;
     setPeek({ i, dir });
-    void say(spokenOf(CH_VERSES[vi].chunks[i]));
+    void sayAll(items[i].say);
   };
   const move = (d: 1 | -1) => {
-    if (vi === null || end) return;
-    const last = CH_VERSES[vi].chunks.length - 1;
+    if (!items || end) return;
+    const last = items.length - 1;
     const cur = peekRef.current ?? baseIdx();
     showWord(Math.max(0, Math.min(last, cur + d)), d);
   };
   const resume = () => {
+    sayRun++;
     stopCheder();
     peekRef.current = null;
     setPeek(null);
@@ -563,7 +582,7 @@ function Lesson({
         <Stage
           ui={ui}
           onAnswer={(id) => answer.current?.(id)}
-          words={vi === null ? null : CH_VERSES[vi].chunks.map((ch) => ({ he: ch.he, tr: ch.tr[lang], say: spokenOf(ch) }))}
+          words={items}
           peek={peek}
           onMove={move}
           onResume={resume}
@@ -573,8 +592,6 @@ function Lesson({
     </section>
   );
 }
-
-type Word = { he: string; tr: string; say: string };
 
 function Stage({
   ui,
@@ -638,22 +655,33 @@ function Stage({
       <div className="chd-stage">
         <div className="chd-show chd-swipe" {...swipe} aria-label={tr('swipe')}>
           {arrows}
+          {w.emoji && (
+            <div className="chd-emoji" aria-hidden="true">
+              {w.emoji}
+            </div>
+          )}
           <button
             key={peek.i}
             type="button"
-            className={`chd-big chd-peek he hi ${peek.dir > 0 ? 'in-next' : 'in-prev'}`}
+            className={`chd-big chd-peek he hi${w.letter ? ' letter' : ''} ${peek.dir > 0 ? 'in-next' : 'in-prev'}`}
             lang="he"
             dir="rtl"
-            onClick={() => void say(w.say)}
+            onClick={() => void sayAll(w.say)}
           >
             {w.he}
           </button>
           <div className="chd-sub">{w.tr}</div>
-          <div className="chd-dots" dir="rtl" aria-label={`${peek.i + 1} / ${words.length}`} role="img">
-            {words.map((_, i) => (
-              <i key={i} className={i === peek.i ? 'on' : ''} />
-            ))}
-          </div>
+          {words.length <= 12 ? (
+            <div className="chd-dots" dir="rtl" aria-label={`${peek.i + 1} / ${words.length}`} role="img">
+              {words.map((_, i) => (
+                <i key={i} className={i === peek.i ? 'on' : ''} />
+              ))}
+            </div>
+          ) : (
+            <div className="chd-where" dir="rtl" aria-label={`${peek.i + 1} / ${words.length}`} role="img">
+              <i style={{ width: `${((peek.i + 1) / words.length) * 100}%` }} />
+            </div>
+          )}
         </div>
         <div className="chd-btns">
           <button type="button" className="btn chd-btn" onClick={onResume}>
@@ -666,14 +694,14 @@ function Stage({
   return (
     <div className="chd-stage">
       <div className={`chd-show${words ? ' chd-swipe' : ''}`} {...swipe}>
-        {arrows}
+        {!ui.opts && arrows}
         {ui.emoji && (
           <div className="chd-emoji" aria-hidden="true">
             {ui.emoji}
           </div>
         )}
         {ui.big && (
-          <div className={`chd-big he${ui.hiBig ? ' hi' : ''}`} lang="he" dir="rtl">
+          <div className={`chd-big he${ui.hiBig ? ' hi' : ''}${ui.letter ? ' letter' : ''}`} lang="he" dir="rtl">
             {ui.big}
           </div>
         )}
@@ -746,7 +774,7 @@ async function runStep(step: Step, c: Ctl, store: ChStore, lang: Lang, today: nu
 
   if (step.k === 'letterNew') {
     const l = CH_LETTERS[step.i];
-    c.ui({ big: l.he, emoji: l.emoji, sub: `${l.name} · ${l.word}` });
+    c.ui({ big: l.he, emoji: l.emoji, sub: `${l.name} · ${l.word} — ${l.tr[lang]}`, letter: true });
     await c.dove(DOVE.letter, l.name);
     c.ui((u) => ({ ...u, hiBig: true }));
     await c.say(l.name, true);
@@ -772,7 +800,7 @@ async function runStep(step: Step, c: Ctl, store: ChStore, lang: Lang, today: nu
         c.ui({ opts: optUi(), emoji: '👂' });
         await c.dove(DOVE.where, l.name);
       } else if (kind === 'same') {
-        c.ui({ opts: optUi(), big: l.he });
+        c.ui({ opts: optUi(), big: l.he, letter: true });
         await c.dove(DOVE.same);
       } else {
         c.ui({ opts: optUi(), emoji: l.emoji });
@@ -781,6 +809,7 @@ async function runStep(step: Step, c: Ctl, store: ChStore, lang: Lang, today: nu
     };
     await question();
     let wrong = 0;
+    const p0 = c.peeks();
     for (;;) {
       const a = await c.ask([]);
       if (a === 'stop' || a === 'timeout') return;
@@ -804,6 +833,7 @@ async function runStep(step: Step, c: Ctl, store: ChStore, lang: Lang, today: nu
       }
       await question();
     }
+    if (wrong === 0 && c.peeks() !== p0) wrong = 1; // листал буквы — ответ с подсказкой
     update((s) => (seen(s, letterId(step.i)) ? touch(s, letterId(step.i), wrong === 0 ? true : wrong === 1 ? 'hint' : false, today) : introduce(s, letterId(step.i), today)));
     return;
   }

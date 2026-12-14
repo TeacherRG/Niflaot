@@ -355,3 +355,12 @@ html:has(.chd) .top { flex: none; }
   .chd-peek.in-prev { animation: none; }
 }
 .chd-swipe .chd-chunks { padding: 0 52px; }
+
+/* одна буква — на всю сцену (владелец, 14.12.2026: «буквы очень маленькие, нужно на весь экран») */
+.chd-show:has(.chd-big.letter) { gap: 0; }
+.chd-show:has(.chd-big.letter) .chd-emoji { font-size: min(12cqh, 14cqw); }
+.chd-big.letter,
+.chd-peek.letter { font-size: min(62cqh, 88cqw); line-height: 1; padding: 0 16px; margin: 0; }
+.chd-show:has(.chd-opts) .chd-big.letter { font-size: min(34cqh, 40cqw); }
+.chd-where { width: min(60%, 240px); height: 8px; border-radius: 4px; background: #e2e8f0; overflow: hidden; }
+.chd-where i { display: block; height: 100%; background: #4a2a9a; border-radius: 4px; }

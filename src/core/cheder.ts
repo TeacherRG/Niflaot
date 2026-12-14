@@ -20,16 +20,17 @@ export interface ChLetter {
   tr: L3;
 }
 
+/** слова к буквам — без некошерных животных (владелец, 14.12.2026): олень, козлёнок, рыбка, птичка — кошерные */
 export const CH_LETTERS: ChLetter[] = [
-  { he: 'א', name: 'אָלֶף', word: 'אַרְיֵה', emoji: '🦁', tr: T('лев', 'lion', 'Löwe') },
+  { he: 'א', name: 'אָלֶף', word: 'אַיָּל', emoji: '🦌', tr: T('олень', 'deer', 'Hirsch') },
   { he: 'ב', name: 'בֵּית', word: 'בַּיִת', emoji: '🏠', tr: T('дом', 'house', 'Haus') },
-  { he: 'ג', name: 'גִּימֶל', word: 'גָּמָל', emoji: '🐫', tr: T('верблюд', 'camel', 'Kamel') },
+  { he: 'ג', name: 'גִּימֶל', word: 'גְּדִי', emoji: '🐐', tr: T('козлёнок', 'little goat', 'Zicklein') },
   { he: 'ד', name: 'דָּלֶת', word: 'דָּג', emoji: '🐟', tr: T('рыбка', 'fish', 'Fisch') },
   { he: 'ה', name: 'הֵא', word: 'הַר', emoji: '⛰️', tr: T('гора', 'mountain', 'Berg') },
   { he: 'ו', name: 'וָו', word: 'וֶרֶד', emoji: '🌹', tr: T('роза', 'rose', 'Rose') },
   { he: 'ז', name: 'זַיִן', word: 'זַיִת', emoji: '🫒', tr: T('олива', 'olive', 'Olive') },
   { he: 'ח', name: 'חֵית', word: 'חַלָּה', emoji: '🍞', tr: T('хала', 'challah', 'Challa') },
-  { he: 'ט', name: 'טֵית', word: 'טָוָס', emoji: '🦚', tr: T('павлин', 'peacock', 'Pfau') },
+  { he: 'ט', name: 'טֵית', word: 'טַבַּעַת', emoji: '💍', tr: T('колечко', 'ring', 'Ring') },
   { he: 'י', name: 'יוּד', word: 'יָד', emoji: '✋', tr: T('рука', 'hand', 'Hand') },
   { he: 'כ', name: 'כַּף', word: 'כּוֹכָב', emoji: '⭐', tr: T('звезда', 'star', 'Stern') },
   { he: 'ל', name: 'לָמֶד', word: 'לֵב', emoji: '❤️', tr: T('сердце', 'heart', 'Herz') },
@@ -37,7 +38,7 @@ export const CH_LETTERS: ChLetter[] = [
   { he: 'נ', name: 'נוּן', word: 'נֵר', emoji: '🕯️', tr: T('свеча', 'candle', 'Kerze') },
   { he: 'ס', name: 'סָמֶךְ', word: 'סֵפֶר', emoji: '📖', tr: T('книга', 'book', 'Buch') },
   { he: 'ע', name: 'עַיִן', word: 'עָנָן', emoji: '☁️', tr: T('облако', 'cloud', 'Wolke') },
-  { he: 'פ', name: 'פֵּא', word: 'פִּיל', emoji: '🐘', tr: T('слон', 'elephant', 'Elefant') },
+  { he: 'פ', name: 'פֵּא', word: 'פֶּרַח', emoji: '🌸', tr: T('цветок', 'flower', 'Blume') },
   { he: 'צ', name: 'צָדִי', word: 'צִפּוֹר', emoji: '🐦', tr: T('птичка', 'bird', 'Vogel') },
   { he: 'ק', name: 'קוּף', word: 'קֶשֶׁת', emoji: '🌈', tr: T('радуга', 'rainbow', 'Regenbogen') },
   { he: 'ר', name: 'רֵישׁ', word: 'רַכֶּבֶת', emoji: '🚂', tr: T('паровозик', 'train', 'Zug') },

@@ -62,6 +62,13 @@ for (const lang of ['ru', 'en', 'de'] as const) {
 if (CH_VERSES.some((v) => v.chunks.some((c) => /ה׳|-/.test(c.he) && !c.say))) fail('a chunk with a Name has no `say`');
 if (new Set(CH_LETTERS.map((l) => l.he)).size !== 27) fail('27 letters');
 if (new Set(CH_LETTERS.map((l) => l.word)).size !== 27) fail('each letter — its own word');
+// некошерных животных не берём (владелец, 14.12.2026)
+const TREF = ['אריה', 'גמל', 'פיל', 'טוס', 'חזיר', 'ארנב', 'שפן', 'סוס', 'חמור', 'כלב', 'חתול', 'קוף', 'דוב', 'נשר', 'עורב', 'נחש', 'צב', 'צפרדע', 'זאב', 'שועל', 'נמר', 'עכבר', 'תנין', 'ינשוף', 'דולפין', 'לוויתן', 'פרפר', 'דבורה', 'נמלה'];
+const TREF_EMOJI = /[🦁🐫🐪🐘🦚🐷🐖🐰🐇🐴🐎🐶🐕🐱🐈🐒🐵🐻🦅🐍🐢🐸🐺🦊🐯🐅🐭🐁🐊🦉🐬🐳🐋🦋🐝🐜🦓🦒🦛🦏🐙🦀🦞🦐]/u;
+for (const l of CH_LETTERS) {
+  const w = l.word.replace(/[֑-ׇ]/g, '');
+  if (TREF.includes(w) || TREF_EMOJI.test(l.emoji)) fail(`${l.he}: ${l.word} ${l.emoji} — non-kosher animal`);
+}
 for (const l of CH_LETTERS) {
   const first = l.word.replace(/[֑-ׇ]/g, '');
   const want = { ך: 'ך', ם: 'ם', ן: 'ן', ף: 'ף', ץ: 'ץ' }[l.he];
