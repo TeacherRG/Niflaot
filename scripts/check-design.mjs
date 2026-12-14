@@ -24,6 +24,7 @@ const ROUTES = [
   ['#/books', 'adults', { 'niflaot:library-tab': 'train' }],
   ['#/books', 'kids', { 'niflaot:library-tab': 'learn' }],
   ['#/books/2', 'adults', {}],
+  ['#/cheder', 'kids', {}],
 ];
 const WIDTHS = [360, 375, 390, 412, 430];
 const only = process.argv.slice(2);

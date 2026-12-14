@@ -50,9 +50,14 @@ for (const v of CH_VERSES) {
   for (const c of v.chunks) for (const l of ['ru', 'en', 'de'] as const) if (!c.tr[l]) fail(`${v.id}: no ${l} for ${c.he}`);
 }
 if (CH_VERSES.filter((v) => v.main).length !== 2) fail('two main verses');
-for (const t of chederTexts()) {
+for (const t of chederTexts('he')) {
   const bare = t.replace(/[֑-ׇ]/g, '');
-  if (/ה׳|יהוה|אלהים|א-ל|ש-די|שדי/.test(bare) || /[a-zA-Z]/.test(t)) fail(`voice says a Name / Latin: ${t}`);
+  if (/ה׳|יהוה|אלהים|א-ל|ש-די|שדי/.test(bare) || /[a-zA-Zа-яА-Я]/.test(t)) fail(`voice says a Name / not Hebrew: ${t}`);
+}
+for (const lang of ['ru', 'en', 'de'] as const) {
+  const xs = chederTexts(lang);
+  if (xs.length < 20) fail(`${lang}: the dove's prompts`);
+  for (const t of xs) if (/[א-ת]/.test(t) || /\bGott\b|\bGod\b|Бог/.test(t)) fail(`${lang}: Hebrew or a Name in a prompt: ${t}`);
 }
 if (CH_VERSES.some((v) => v.chunks.some((c) => /ה׳|-/.test(c.he) && !c.say))) fail('a chunk with a Name has no `say`');
 if (new Set(CH_LETTERS.map((l) => l.he)).size !== 27) fail('27 letters');
@@ -110,4 +115,4 @@ if (bad) {
   console.error(`check-cheder: ${bad} problem(s)`);
   process.exit(1);
 }
-console.log(`check-cheder: ok — ${CH_LETTERS.length} letters, ${CH_VERSES.length} texts, ${chederTexts().length} voice texts`);
+console.log(`check-cheder: ok — ${CH_LETTERS.length} letters, ${CH_VERSES.length} texts, ${chederTexts('he').length} Hebrew + ${chederTexts('ru').length} prompts`);

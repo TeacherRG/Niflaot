@@ -1959,12 +1959,12 @@ for (const x of READING_TEXTS) {
   console.log(`melt voice: ${[...files.values()].reduce((k, m) => k + m.size, 0)} verses in ${files.size} files`);
 }
 
-/* ───── «Весёлый паровозик» (#/cheder): every phrase of the dove, letter, word and verse — for the worker's Gemini TTS in Hebrew ───── */
-{
-  const parts = chederTexts().map((text) => ({ h: createHash('sha256').update(`${NARRATION_VERSION}\nhe\n${text}`).digest('hex').slice(0, 16), text }));
-  mkdirSync(`${DIST}/tts/he`, { recursive: true });
-  writeFileSync(`${DIST}/tts/he/cheder.json`, JSON.stringify({ parts }));
-  console.log(`cheder voice: ${parts.length} texts`);
+/* ───── «Весёлый паровозик» (#/cheder): Hebrew — the letters, words and verses; ru / en / de — the dove's prompts (Gemini TTS of the worker) ───── */
+for (const lang of ['he', 'ru', 'en', 'de'] as const) {
+  const parts = chederTexts(lang).map((text) => ({ h: createHash('sha256').update(`${NARRATION_VERSION}\n${lang}\n${text}`).digest('hex').slice(0, 16), text }));
+  mkdirSync(`${DIST}/tts/${lang}`, { recursive: true });
+  writeFileSync(`${DIST}/tts/${lang}/cheder.json`, JSON.stringify({ parts }));
+  console.log(`cheder voice ${lang}: ${parts.length} texts`);
 }
 
 /* ───── for AI assistants: /llms.txt (a map of the site) and /llms-full.txt (the lessons as plain text) ───── */

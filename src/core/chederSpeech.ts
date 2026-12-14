@@ -1,28 +1,32 @@
 /**
- * «Весёлый паровозик»: голос (src/core/cheder.ts). Как у «Святого языка» (src/core/heSpeech.ts): запись Gemini TTS сервера
- * (assistant/src/tts.ts, язык `he`); все тексты сборка кладёт в `/tts/he/cheder.json` (scripts/prerender.ts). Первый слушатель
- * ждёт запись не дольше 4 с — потом говорит голос браузера (запись всё равно делается, в следующий раз — сразу). Нет ни сервера,
- * ни голоса иврита — занятие идёт дальше по времени (текст на экране). Один голос на странице: новая фраза обрывает старую.
- * `say` возвращает обещание, которое исполняется, когда фраза кончилась или её оборвали (`stopCheder`).
+ * «Весёлый паровозик»: голос (src/core/cheder.ts). Иврит — как у «Святого языка» (src/core/heSpeech.ts), подсказки голубки — на языке
+ * сайта, как озвучка Пророков и Писаний: запись Gemini TTS сервера (assistant/src/tts.ts); тексты сборка кладёт в
+ * `/tts/<he|ru|en|de>/cheder.json` (scripts/prerender.ts), сервер берёт текст только оттуда. Первый слушатель ждёт запись не дольше
+ * 4 с — потом говорит голос браузера (запись всё равно делается, в следующий раз — сразу). Нет ни сервера, ни голоса — занятие идёт
+ * дальше по времени (текст на экране). Один голос на странице: новая фраза обрывает старую. `say` возвращает обещание, которое
+ * исполняется, когда фраза кончилась или её оборвали (`stopCheder`).
  */
 import { partHash, softEdges } from './speech';
 
 const BASE = (import.meta.env?.VITE_ASSISTANT_URL ?? '').replace(/\/$/, '');
 const SLUG = 'cheder';
 
+export type ChLang = 'he' | 'ru' | 'en' | 'de';
 const canSpeak = () => typeof window !== 'undefined' && 'speechSynthesis' in window;
-const heVoice = () => (canSpeak() ? speechSynthesis.getVoices().find((v) => /^(he|iw)\b/i.test(v.lang)) : undefined);
+const LANG_RE: Record<ChLang, RegExp> = { he: /^(he|iw)\b/i, ru: /^ru\b/i, en: /^en\b/i, de: /^de\b/i };
+const voiceOf = (lang: ChLang) => (canSpeak() ? speechSynthesis.getVoices().find((v) => LANG_RE[lang].test(v.lang)) : undefined);
 
 const ready = new Map<string, Promise<string>>();
-function recording(text: string): Promise<string> {
-  let p = ready.get(text);
+function recording(lang: ChLang, text: string): Promise<string> {
+  const key = `${lang}\n${text}`;
+  let p = ready.get(key);
   if (!p) {
-    p = partHash('he', text)
-      .then((h) => fetch(`${BASE}/tts/he/${SLUG}/${h}.wav`))
+    p = partHash(lang, text)
+      .then((h) => fetch(`${BASE}/tts/${lang}/${SLUG}/${h}.wav`))
       .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
       .then((b) => URL.createObjectURL(new Blob([softEdges(new Uint8Array(b)) as BlobPart], { type: 'audio/wav' })));
-    p.catch(() => ready.delete(text));
-    ready.set(text, p);
+    p.catch(() => ready.delete(key));
+    ready.set(key, p);
   }
   return p;
 }
@@ -53,30 +57,30 @@ export function stopCheder() {
 }
 
 /** примерная длина фразы — если голоса нет совсем */
-const guess = (text: string, slow: boolean) => (600 + text.replace(/[^א-ת]/g, '').length * 170) * (slow ? 1.25 : 1);
+const guess = (lang: ChLang, text: string, slow: boolean) => (600 + text.length * (lang === 'he' ? 150 : 65)) * (slow ? 1.25 : 1);
 
-function browser(text: string, slow: boolean, me: number, finish: () => void) {
-  const v = heVoice();
-  if (!v) return void setTimeout(finish, guess(text, slow));
+function browser(lang: ChLang, text: string, slow: boolean, me: number, finish: () => void) {
+  const v = voiceOf(lang);
+  if (!v) return void setTimeout(finish, guess(lang, text, slow));
   try {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text.replace(/[֑-ֽ֯׀׃]/g, ''));
     u.voice = v;
     u.lang = v.lang;
-    u.rate = slow ? 0.6 : 0.8;
+    u.rate = lang === 'he' ? (slow ? 0.6 : 0.8) : 0.95;
     u.pitch = 1.1;
     u.onend = finish;
     u.onerror = finish;
     if (me === turn) speechSynthesis.speak(u);
     // safety: some browsers never fire `end`
-    setTimeout(finish, guess(text, slow) * 2 + 4000);
+    setTimeout(finish, guess(lang, text, slow) * 2 + 4000);
   } catch {
-    setTimeout(finish, guess(text, slow));
+    setTimeout(finish, guess(lang, text, slow));
   }
 }
 
-/** сказать фразу на иврите; `slow` — медленнее (для нового слова) */
-export function say(text: string, slow = false): Promise<void> {
+/** сказать фразу: иврит (`he`) или подсказку голубки на языке сайта; `slow` — медленнее (новое слово) */
+export function say(text: string, slow = false, lang: ChLang = 'he'): Promise<void> {
   stopCheder();
   const me = turn;
   return new Promise<void>((resolve) => {
@@ -90,15 +94,15 @@ export function say(text: string, slow = false): Promise<void> {
     };
     done = finish;
     tell(true);
-    if (!BASE) return browser(text, slow, me, finish);
+    if (!BASE) return browser(lang, text, slow, me, finish);
     let used = false;
     const fallback = () => {
       if (used || me !== turn) return;
       used = true;
-      browser(text, slow, me, finish);
+      browser(lang, text, slow, me, finish);
     };
     const timer = setTimeout(fallback, 4000);
-    recording(text).then(
+    recording(lang, text).then(
       (url) => {
         if (used || me !== turn) return;
         used = true;
@@ -119,4 +123,4 @@ export function say(text: string, slow = false): Promise<void> {
 }
 
 /** есть ли чем говорить: сервер записей или голос иврита браузера */
-export const hasVoice = () => !!BASE || !!heVoice();
+export const hasVoice = () => !!BASE || !!voiceOf('he');

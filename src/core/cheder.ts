@@ -159,48 +159,49 @@ export const spokenOf = (c: Chunk) => c.say ?? c.he;
 export const phraseSay = (v: ChVerse, p: number) => v.chunks.slice(v.phrases[p][0], v.phrases[p][1] + 1).map(spokenOf).join(' ');
 export const verseSay = (v: ChVerse) => v.chunks.map(spokenOf).join(' ');
 
-/* ───────── голубка: что она говорит (иврит, просто — и перевод для родителей) ───────── */
+/* ───────── голубка: подсказки голосом на языке сайта (как озвучка Пророков и Писаний), иврит — записями «Святого языка» ───────── */
 
+export type Line = { t: L3 };
+const D = (ru: string, en: string, de: string): Line => ({ t: T(ru, en, de) });
 export const DOVE = {
-  hello: { he: 'שָׁלוֹם! בּוֹא נְשַׂחֵק וְנִלְמַד!', tr: T('Шалом! Давай поиграем и поучимся!', 'Shalom! Let’s play and learn!', 'Schalom! Komm, wir spielen und lernen!') },
-  listen: { he: 'הַקְשֵׁב!', tr: T('Послушай!', 'Listen!', 'Hör zu!') },
-  you: { he: 'עַכְשָׁו תּוֹרְךָ!', tr: T('Теперь ты!', 'Now your turn!', 'Jetzt du!') },
-  together: { he: 'בְּיַחַד!', tr: T('Вместе!', 'Together!', 'Zusammen!') },
-  remember: { he: 'אַתָּה זוֹכֵר?', tr: T('А ты помнишь?', 'Do you remember?', 'Weißt du es noch?') },
-  self: { he: 'עַכְשָׁו לְבַד!', tr: T('А теперь — сам!', 'Now by yourself!', 'Jetzt ganz allein!') },
-  whatNext: { he: 'וּמָה הָלְאָה?', tr: T('А что дальше?', 'And what comes next?', 'Und wie geht es weiter?') },
-  letter: { he: 'זוֹ הָאוֹת', tr: T('Это буква', 'This is the letter', 'Das ist der Buchstabe') },
-  where: { he: 'אֵיפֹה הָאוֹת', tr: T('Где буква', 'Where is the letter', 'Wo ist der Buchstabe') },
-  same: { he: 'אֵיפֹה אוֹתָהּ אוֹת?', tr: T('Где такая же буква?', 'Where is the same letter?', 'Wo ist derselbe Buchstabe?') },
-  starts: { he: 'בְּאֵיזוֹ אוֹת מַתְחִיל', tr: T('С какой буквы начинается', 'Which letter begins', 'Mit welchem Buchstaben beginnt') },
-  again: { he: 'נְנַסֶּה שׁוּב!', tr: T('Попробуем ещё раз!', 'Let’s try again!', 'Wir versuchen es noch einmal!') },
-  thisIs: { he: 'זוֹ', tr: T('Это', 'This is', 'Das ist') },
-  whole: { he: 'עַכְשָׁו כָּל הַפָּסוּק!', tr: T('А теперь — весь стих!', 'Now the whole verse!', 'Jetzt der ganze Vers!') },
-  rest: { he: 'יָפֶה מְאֹד! אֶפְשָׁר לָנוּחַ.', tr: T('Очень хорошо! Можно отдохнуть.', 'Very good! You can rest now.', 'Sehr gut! Jetzt darfst du ausruhen.') },
-  star: { he: 'קִבַּלְתָּ כּוֹכָב!', tr: T('Ты получил звёздочку!', 'You got a star!', 'Du hast einen Stern bekommen!') },
+  hello: D('Шалом! Поиграем?', 'Shalom! Let’s play!', 'Schalom! Wir spielen!'),
+  listen: D('Послушай внимательно!', 'Listen carefully!', 'Hör gut zu!'),
+  you: D('Теперь ты! Скажи вслух.', 'Now your turn! Say it aloud.', 'Jetzt du! Sag es laut.'),
+  together: D('А теперь — вместе со мной!', 'Now together with me!', 'Jetzt zusammen mit mir!'),
+  remember: D('А ты помнишь, как это сказать?', 'Do you remember how to say it?', 'Weißt du noch, wie man das sagt?'),
+  self: D('А теперь попробуй сам!', 'Now try it by yourself!', 'Jetzt versuch es ganz allein!'),
+  whatNext: D('А что дальше?', 'And what comes next?', 'Und wie geht es weiter?'),
+  letter: D('Это буква', 'This is the letter', 'Das ist der Buchstabe'),
+  where: D('Где буква', 'Where is the letter', 'Wo ist der Buchstabe'),
+  same: D('Найди такую же букву!', 'Find the same letter!', 'Finde denselben Buchstaben!'),
+  starts: D('С какой буквы начинается слово', 'Which letter begins the word', 'Mit welchem Buchstaben beginnt das Wort'),
+  again: D('Ничего страшного! Попробуем ещё раз.', 'That’s all right! Let’s try again.', 'Macht nichts! Wir versuchen es noch einmal.'),
+  thisIs: D('Это буква', 'This is the letter', 'Das ist der Buchstabe'),
+  whole: D('А теперь — весь стих!', 'Now the whole verse!', 'Jetzt der ganze Vers!'),
+  rest: D('Очень хорошо! Можно отдохнуть.', 'Very good! You can rest now.', 'Sehr gut! Jetzt darfst du ausruhen.'),
+  star: D('Ты получил звёздочку!', 'You got a star!', 'Du hast einen Stern bekommen!'),
   praise: [
-    { he: 'כָּל הַכָּבוֹד!', tr: T('Молодец!', 'Well done!', 'Super gemacht!') },
-    { he: 'יָפֶה מְאֹד!', tr: T('Очень красиво!', 'Very nice!', 'Sehr schön!') },
-    { he: 'מְצֻיָּן!', tr: T('Отлично!', 'Excellent!', 'Ausgezeichnet!') },
-    { he: 'אַלּוּף!', tr: T('Чемпион!', 'Champion!', 'Meister!') },
-    { he: 'נֶהֱדָר!', tr: T('Замечательно!', 'Wonderful!', 'Wunderbar!') },
+    D('Коль а-кавод! Ты молодец!', 'Kol hakavod! Well done!', 'Kol hakawod! Super gemacht!'),
+    D('Как красиво!', 'How beautiful!', 'Wie schön!'),
+    D('Отлично!', 'Excellent!', 'Ausgezeichnet!'),
+    D('Ты настоящий чемпион!', 'You are a real champion!', 'Du bist ein echter Meister!'),
+    D('Замечательно!', 'Wonderful!', 'Wunderbar!'),
   ],
 } as const;
 
-/** все тексты голоса — их сборка кладёт в /tts/he/cheder.json (scripts/prerender.ts): сервер берёт текст только оттуда */
-export function chederTexts(): string[] {
+/**
+ * все тексты голоса языка — их сборка кладёт в /tts/<язык>/cheder.json (scripts/prerender.ts): сервер берёт текст только оттуда.
+ * `he` — буквы, слова, кусочки, фразы и стихи; ru / en / de — подсказки голубки.
+ */
+export function chederTexts(lang: 'he' | 'ru' | 'en' | 'de'): string[] {
   const out = new Set<string>();
-  for (const [k, v] of Object.entries(DOVE)) {
-    if (k === 'praise') (v as readonly { he: string }[]).forEach((x) => out.add(x.he));
-    else out.add((v as { he: string }).he);
+  if (lang !== 'he') {
+    for (const v of Object.values(DOVE)) (Array.isArray(v) ? v : [v]).forEach((x: Line) => out.add(x.t[lang]));
+    return [...out];
   }
   for (const l of CH_LETTERS) {
     out.add(l.name);
     out.add(l.word);
-    out.add(`${DOVE.letter.he} ${l.name}`);
-    out.add(`${DOVE.where.he} ${l.name}?`);
-    out.add(`${DOVE.starts.he} ${l.word}?`);
-    out.add(`${DOVE.thisIs.he} ${l.name}.`);
   }
   for (const v of CH_VERSES) {
     v.chunks.forEach((c) => out.add(spokenOf(c)));
