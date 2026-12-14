@@ -1,0 +1,1029 @@
+/**
+ * `#/cheder` — «Весёлый паровозик — к хедеру» (владелец, 14.12.2026; меню → «Разное»): приложение для ребёнка 3 лет перед
+ * Хахнасат ле-хедер. Ребёнок не читает — всё ведёт голос голубки (src/core/chederSpeech.ts): подсказки — на языке сайта (как озвучка
+ * Пророков и Писаний), иврит — записями, как в «Святом языке». Слушай — смотри — повтори — вместе — вспомни сам.
+ * **Всё — на одном экране, без прокрутки** (владелец, 14.12.2026: «критично важно для ребёнка»): страница — колонка высотой с экран,
+ * размеры — от высоты экрана (container queries); нижней панели сайта здесь нет. Дизайн — по docs/DESIGN-CODE.md: одна главная кнопка
+ * (`.btn`), вторая — `.btn.ghost`, состояние — не только цветом, без постоянного движения.
+ * Главная — 4 огромные плитки: Алеф-Бет, стихи, «Повторяй за мной» (занятие дня по дням недели), «Мои звёздочки».
+ * Данные и правила повторения — src/core/cheder.ts. Родителям — скрытый раздел (держать 🔒 две секунды).
+ * Микрофона нет нарочно: сайт не включает распознавание речи (CLAUDE.md, «Разрешения браузера») — ребёнок говорит вслух,
+ * а большая кнопка «Я повторил!» ведёт дальше; пауза и так кончается сама.
+ */
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useI18n } from '../i18n';
+import { TopBar } from './TopBar';
+import {
+  CH_LETTERS,
+  CH_VERSES,
+  DOVE,
+  STATIONS,
+  STICKERS,
+  chunkId,
+  dayKey,
+  dayLesson,
+  dayNum,
+  emptyStore,
+  introduce,
+  isDue,
+  known,
+  letterId,
+  letterLesson,
+  lettersSeen,
+  normStore,
+  phraseId,
+  phraseSay,
+  repeatToday,
+  seen,
+  spokenOf,
+  stickersOf,
+  touch,
+  verseId,
+  verseLesson,
+  verseSay,
+  weekDone,
+  weekOf,
+  type ChStore,
+  type L3,
+  type Line,
+  type Step,
+} from '../core/cheder';
+import { hasVoice, onSpeaking, say, stopCheder } from '../core/chederSpeech';
+import { celebrate, feedback } from '../core/fx';
+import { useHeVoice } from '../core/heSpeech';
+import './chederPage.css';
+
+const KEY = 'niflaot:cheder';
+function load(): ChStore {
+  try {
+    return normStore(JSON.parse(localStorage.getItem(KEY) || 'null'));
+  } catch {
+    return emptyStore();
+  }
+}
+function save(s: ChStore) {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(s));
+  } catch {}
+}
+
+type Lang = 'ru' | 'en' | 'de';
+const T: Record<string, L3> = {
+  title: { ru: 'Весёлый паровозик — к хедеру', en: 'The Happy Train — ready for cheder', de: 'Die fröhliche Eisenbahn — bereit für den Cheder' },
+  letters: { ru: 'Буквы', en: 'Letters', de: 'Buchstaben' },
+  verses: { ru: 'Стихи', en: 'Verses', de: 'Verse' },
+  echo: { ru: 'Повторяй за мной', en: 'Say it after me', de: 'Sprich mir nach' },
+  stars: { ru: 'Мои звёздочки', en: 'My stars', de: 'Meine Sterne' },
+  repeated: { ru: 'Я повторил!', en: 'I said it!', de: 'Ich hab’s gesagt!' },
+  again: { ru: 'Ещё раз', en: 'Again', de: 'Nochmal' },
+  remembered: { ru: 'Я вспомнил!', en: 'I remember!', de: 'Ich weiß es!' },
+  hint: { ru: 'Подскажи', en: 'Help me', de: 'Hilf mir' },
+  home: { ru: 'Домой', en: 'Home', de: 'Nach Hause' },
+  back: { ru: 'К плиткам', en: 'Back to the tiles', de: 'Zurück' },
+  more: { ru: 'Ещё!', en: 'More!', de: 'Noch mehr!' },
+  full: { ru: 'На весь экран', en: 'Full screen', de: 'Vollbild' },
+  parents: { ru: 'Для родителей — держите 2 секунды', en: 'For parents — hold for 2 seconds', de: 'Für Eltern — 2 Sekunden halten' },
+  bakasha: { ru: 'Просьба', en: 'The request', de: 'Die Bitte' },
+  newSticker: { ru: 'Новая наклейка!', en: 'A new sticker!', de: 'Ein neuer Aufkleber!' },
+  station: { ru: 'Станция', en: 'Station', de: 'Bahnhof' },
+  week: { ru: 'Целая неделя занятий!', en: 'A whole week of learning!', de: 'Eine ganze Woche gelernt!' },
+  learning: { ru: 'учит', en: 'learning', de: 'lernt' },
+  knows: { ru: 'помнит', en: 'remembers', de: 'kann es' },
+  noVoice: {
+    ru: 'На этом устройстве нет голоса иврита и нет связи с сервером озвучки — читайте слова ребёнку сами.',
+    en: 'This device has no Hebrew voice and no connection to the voice server — read the words to the child yourself.',
+    de: 'Dieses Gerät hat keine hebräische Stimme und keine Verbindung zum Sprachserver — lesen Sie dem Kind die Wörter selbst vor.',
+  },
+};
+
+const pick = <X,>(a: readonly X[]) => a[Math.floor(Math.random() * a.length)];
+const shuffle = <X,>(a: X[]) => a.map((x) => [Math.random(), x] as const).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
+
+/** пузырь голубки: подсказка на языке сайта и (крупно) иврит, о котором она */
+type Bubble = { text: string; he?: string };
+type Screen = { k: 'home' } | { k: 'verses' } | { k: 'stars' } | { k: 'parent' } | { k: 'lesson'; steps: Step[]; from: 'letters' | 'verses' | 'echo'; vi?: number; run: number };
+
+export function ChederPage() {
+  const { locale } = useI18n();
+  const lang: Lang = locale === 'en' || locale === 'de' ? locale : 'ru';
+  const tr = (k: keyof typeof T) => T[k][lang];
+  const [store, setStore] = useState<ChStore>(load);
+  const [screen, setScreen] = useState<Screen>({ k: 'home' });
+  const [bubble, setBubble] = useState<Bubble>({ text: DOVE.hello.t[lang] });
+  const [talking, setTalking] = useState(false);
+  const [full, setFull] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  const voice = useHeVoice() || hasVoice();
+
+  useEffect(() => {
+    document.title = `${tr('title')} · Niflaot`;
+  }, [lang]);
+  useEffect(() => onSpeaking(setTalking), []);
+  useEffect(() => () => stopCheder(), []);
+  useEffect(() => {
+    const f = () => setFull(!!document.fullscreenElement);
+    document.addEventListener('fullscreenchange', f);
+    return () => document.removeEventListener('fullscreenchange', f);
+  }, []);
+
+  const update = (f: (s: ChStore) => ChStore) =>
+    setStore((s) => {
+      const n = f(s);
+      save(n);
+      return n;
+    });
+
+  const toggleFull = () => {
+    const el = box.current;
+    if (document.fullscreenElement) return void document.exitFullscreen?.().catch(() => {});
+    if (el?.requestFullscreen) el.requestFullscreen().catch(() => setFull((x) => !x));
+    else setFull((x) => !x);
+  };
+
+  const today = dayNum();
+  const go = (s: Screen) => {
+    stopCheder();
+    setBubble({ text: DOVE.hello.t[lang] });
+    setScreen(s);
+  };
+  const start = (from: 'letters' | 'verses' | 'echo', vi?: number) => {
+    const steps = from === 'letters' ? letterLesson(store, today) : from === 'verses' ? verseLesson(store, vi ?? 0, today) : dayLesson(store, today, new Date().getDay());
+    go({ k: 'lesson', steps, from, vi, run: Date.now() });
+  };
+  const hello = () => {
+    if (talking) return stopCheder();
+    setBubble({ text: DOVE.hello.t[lang] });
+    say(DOVE.hello.t[lang], false, lang);
+  };
+
+  return (
+    <>
+      {!full && <TopBar title={tr('title')} />}
+      <div ref={box} className={`wrap chd${full ? ' chd-full' : ''}`}>
+        <header className="chd-head">
+          {screen.k !== 'home' ? (
+            <button type="button" className="chd-round" onClick={() => go({ k: 'home' })} aria-label={tr('back')} title={tr('back')}>
+              🏠
+            </button>
+          ) : (
+            <ParentLock label={tr('parents')} onOpen={() => go({ k: 'parent' })} />
+          )}
+          <button type="button" className={`chd-dove${talking ? ' talk' : ''}`} onClick={hello}>
+            <span className="chd-dove-bird" aria-hidden="true">
+              🕊️
+            </span>
+            <span className="chd-bubble">
+              <span className="chd-bubble-t">{bubble.text}</span>
+              {bubble.he && (
+                <b className="he" lang="he" dir="rtl">
+                  {bubble.he}
+                </b>
+              )}
+            </span>
+          </button>
+          <span className="chd-starcount" aria-label={`${tr('stars')}: ${store.s}`}>
+            <span aria-hidden="true">⭐</span> <b>{store.s}</b>
+          </span>
+          <button type="button" className="chd-round" onClick={toggleFull} aria-label={tr('full')} title={tr('full')}>
+            {full ? '✕' : '⛶'}
+          </button>
+        </header>
+
+        <div className="chd-body">
+          {screen.k === 'home' && (
+            <nav className="chd-tiles">
+              <Tile color="amber" big="א ב" he="אָלֶף־בֵּית" label={tr('letters')} onClick={() => start('letters')} />
+              <Tile color="green" big="📖" he="פְּסוּקִים" label={tr('verses')} onClick={() => go({ k: 'verses' })} />
+              <Tile color="pink" big="🎤" he="חֲזוֹר אַחֲרַי" label={tr('echo')} onClick={() => start('echo')} />
+              <Tile color="sky" big="⭐" he="הַכּוֹכָבִים שֶׁלִּי" label={tr('stars')} onClick={() => go({ k: 'stars' })} />
+            </nav>
+          )}
+
+          {screen.k === 'verses' && (
+            <div className="chd-verses">
+              {CH_VERSES.map((v, vi) => {
+                const got = v.chunks.filter((_, i) => seen(store, chunkId(v, i))).length;
+                return (
+                  <button
+                    key={v.id}
+                    type="button"
+                    className={`chd-vcard${v.main ? '' : ' side'}`}
+                    onClick={() => {
+                      setBubble({ text: v.title[lang] });
+                      start('verses', vi);
+                    }}
+                  >
+                    <span className="chd-vemoji" aria-hidden="true">
+                      {v.emoji}
+                    </span>
+                    <span className="chd-vhe he" lang="he" dir="rtl">
+                      {v.chunks.slice(0, 2).map((c) => c.he).join(' ')}…
+                    </span>
+                    <span className="chd-vstars" role="img" aria-label={`${got} / ${v.chunks.length}`}>
+                      {v.chunks.map((_, i) => (
+                        <i key={i} className={seen(store, chunkId(v, i)) ? (known(store, chunkId(v, i)) ? 'k' : 's') : ''}>
+                          {seen(store, chunkId(v, i)) ? '★' : '☆'}
+                        </i>
+                      ))}
+                    </span>
+                    <small>
+                      {v.main ? `${vi + 1}. ` : ''}
+                      {v.title[lang]}
+                    </small>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          {screen.k === 'stars' && <Achievements store={store} lang={lang} />}
+
+          {screen.k === 'parent' && <ParentPanel store={store} lang={lang} update={update} today={today} voice={voice} />}
+
+          {screen.k === 'lesson' && (
+            <Lesson
+              key={screen.run}
+              steps={screen.steps}
+              store={store}
+              lang={lang}
+              setBubble={setBubble}
+              update={update}
+              onHome={() => go({ k: 'home' })}
+              onMore={() => start(screen.from, screen.vi)}
+              today={today}
+            />
+          )}
+        </div>
+      </div>
+    </>
+  );
+}
+
+function Tile({ color, big, he, label, onClick }: { color: string; big: string; he: string; label: string; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      className={`chd-tile ${color}`}
+      onClick={() => {
+        feedback('pair');
+        onClick();
+      }}
+    >
+      <span className="chd-tile-big" aria-hidden="true">
+        {big}
+      </span>
+      <span className="chd-tile-he he" lang="he" dir="rtl">
+        {he}
+      </span>
+      <span className="chd-tile-label">{label}</span>
+    </button>
+  );
+}
+
+/** 🔒 — держать 2 секунды: ребёнок нечаянно не откроет */
+function ParentLock({ label, onOpen }: { label: string; onOpen: () => void }) {
+  const [hold, setHold] = useState(false);
+  const timer = useRef<number>(0);
+  const down = () => {
+    setHold(true);
+    timer.current = window.setTimeout(() => {
+      setHold(false);
+      onOpen();
+    }, 2000);
+  };
+  const up = () => {
+    clearTimeout(timer.current);
+    setHold(false);
+  };
+  return (
+    <button
+      type="button"
+      className={`chd-round chd-lock${hold ? ' hold' : ''}`}
+      aria-label={label}
+      title={label}
+      onPointerDown={down}
+      onPointerUp={up}
+      onPointerLeave={up}
+      onContextMenu={(e) => e.preventDefault()}
+      onKeyDown={(e) => e.key === 'Enter' && e.repeat && onOpen()}
+    >
+      🔒
+    </button>
+  );
+}
+
+/* ───────── занятие ───────── */
+
+interface Btn {
+  id: string;
+  label: ReactNode;
+  /** главная кнопка (одна на экране) или дополнительная */
+  main?: boolean;
+}
+interface Ui {
+  big?: string;
+  sub?: string;
+  emoji?: string;
+  chunks?: { n: number; he: string; show: boolean; hi: boolean }[];
+  opts?: { id: string; he: string; wobble?: boolean }[];
+  buttons?: Btn[];
+  /** пауза на повтор: секунды */
+  count?: number;
+  hiBig?: boolean;
+}
+
+class Stop extends Error {}
+
+interface Ctl {
+  say: (he: string, slow?: boolean) => Promise<void>;
+  /** голубка говорит подсказку на языке сайта, потом (если есть) иврит */
+  dove: (d: Line, he?: string) => Promise<void>;
+  wait: (ms: number) => Promise<void>;
+  ask: (buttons: Btn[], countdown?: number) => Promise<string>;
+  ui: (u: Ui | ((u: Ui) => Ui)) => void;
+}
+
+function Lesson({
+  steps,
+  store,
+  lang,
+  setBubble,
+  update,
+  onHome,
+  onMore,
+  today,
+}: {
+  steps: Step[];
+  store: ChStore;
+  lang: Lang;
+  setBubble: (b: Bubble) => void;
+  update: (f: (s: ChStore) => ChStore) => void;
+  onHome: () => void;
+  onMore: () => void;
+  today: number;
+}) {
+  const tr = (k: keyof typeof T) => T[k][lang];
+  const [n, setN] = useState(0);
+  const [ui, setUi] = useState<Ui>({});
+  const [end, setEnd] = useState<null | { sticker: string | null; week: boolean }>(null);
+  const answer = useRef<((id: string) => void) | null>(null);
+  const before = useRef(stickersOf(store));
+  const storeRef = useRef(store);
+  storeRef.current = store;
+
+  useEffect(() => {
+    if (n >= steps.length) return;
+    let alive = true;
+    let tick = 0;
+    const check = () => {
+      if (!alive) throw new Stop();
+    };
+    const c: Ctl = {
+      say: async (he, slow) => {
+        check();
+        await say(he, slow);
+        check();
+      },
+      dove: async (d, he) => {
+        check();
+        setBubble({ text: d.t[lang], he });
+        await say(d.t[lang], false, lang);
+        check();
+        if (he) await c.say(he);
+      },
+      wait: (ms) =>
+        new Promise<void>((res, rej) => {
+          window.setTimeout(() => (alive ? res() : rej(new Stop())), ms);
+        }),
+      ask: (buttons, countdown) =>
+        new Promise<string>((res, rej) => {
+          if (!alive) return rej(new Stop());
+          setUi((u) => ({ ...u, buttons, count: countdown }));
+          let left = countdown ?? 0;
+          if (countdown)
+            tick = window.setInterval(() => {
+              left--;
+              setUi((u) => ({ ...u, count: Math.max(0, left) }));
+              if (left <= 0) answer.current?.('timeout');
+            }, 1000);
+          answer.current = (id) => {
+            clearInterval(tick);
+            answer.current = null;
+            setUi((u) => ({ ...u, buttons: undefined, count: undefined }));
+            if (alive) res(id);
+            else rej(new Stop());
+          };
+        }),
+      ui: (u) => {
+        check();
+        setUi(typeof u === 'function' ? u : () => u);
+      },
+    };
+    runStep(steps[n], c, storeRef.current, lang, today, update)
+      .then(() => alive && setN((x) => x + 1))
+      .catch(() => {});
+    return () => {
+      alive = false;
+      clearInterval(tick);
+      answer.current?.('stop');
+      stopCheder();
+    };
+  }, [n]);
+
+  const ended = useRef(false);
+  useEffect(() => {
+    if (n < steps.length || ended.current) return;
+    ended.current = true;
+    // конец занятия: звёздочка, наклейка, неделя
+    const s = storeRef.current;
+    const k = dayKey(today);
+    let x: ChStore = { ...s, s: s.s + 1, d: { ...s.d, [k]: (s.d[k] ?? 0) + 1 } };
+    const w = weekOf(today);
+    const week = weekDone(x, today) && !x.wk.includes(w);
+    if (week) x = { ...x, wk: [...x.wk, w].slice(-30) };
+    update(() => x);
+    const got = stickersOf(x);
+    const sticker = got > before.current ? STICKERS[(got - 1) % STICKERS.length] : null;
+    setEnd({ sticker, week });
+    celebrate(week ? 'grand' : 'big');
+    feedback('finish');
+    setBubble({ text: DOVE.star.t[lang] });
+    say(DOVE.star.t[lang], false, lang).then(() => {
+      if (!ended.current) return;
+      setBubble({ text: DOVE.rest.t[lang] });
+      return say(DOVE.rest.t[lang], false, lang);
+    });
+  }, [n]);
+
+  const progress = Math.min(1, n / steps.length);
+  return (
+    <section className="chd-lesson">
+      <div className="chd-track" role="progressbar" aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={Math.min(n, steps.length)}>
+        <span className="chd-rail" aria-hidden="true" />
+        <span className="chd-train" aria-hidden="true" style={{ insetInlineStart: `${progress * 84}%` }}>
+          🚂
+        </span>
+        <span className="chd-gift" aria-hidden="true">
+          🎁
+        </span>
+      </div>
+      {end ? (
+        <div className="chd-stage chd-end">
+          <div className="chd-end-star" aria-hidden="true">
+            ⭐
+          </div>
+          {end.sticker && (
+            <p className="chd-end-sticker">
+              <span aria-hidden="true">{end.sticker}</span>
+              {tr('newSticker')}
+            </p>
+          )}
+          {end.week && <p className="chd-end-week">🎉 {tr('week')}</p>}
+          <div className="chd-btns">
+            <button type="button" className="btn ghost chd-btn" onClick={onHome}>
+              🏠 {tr('home')}
+            </button>
+            <button type="button" className="btn chd-btn" onClick={onMore}>
+              ▶ {tr('more')}
+            </button>
+          </div>
+        </div>
+      ) : (
+        <Stage ui={ui} onAnswer={(id) => answer.current?.(id)} />
+      )}
+    </section>
+  );
+}
+
+function Stage({ ui, onAnswer }: { ui: Ui; onAnswer: (id: string) => void }) {
+  return (
+    <div className="chd-stage">
+      <div className="chd-show">
+        {ui.emoji && (
+          <div className="chd-emoji" aria-hidden="true">
+            {ui.emoji}
+          </div>
+        )}
+        {ui.big && (
+          <div className={`chd-big he${ui.hiBig ? ' hi' : ''}`} lang="he" dir="rtl">
+            {ui.big}
+          </div>
+        )}
+        {ui.chunks && (
+          <div className="chd-chunks he" lang="he" dir="rtl">
+            {ui.chunks.map((c) => (
+              <span key={c.n} className={`chd-chunk${c.hi ? ' hi' : ''}${c.show ? '' : ' hidden'}`}>
+                {c.show ? c.he : '⭐'}
+              </span>
+            ))}
+          </div>
+        )}
+        {ui.sub && <div className="chd-sub">{ui.sub}</div>}
+        {ui.opts && (
+          <div className="chd-opts">
+            {ui.opts.map((o) => (
+              <button key={o.id} type="button" className={`chd-opt${o.wobble ? ' wobble' : ''}`} onClick={() => onAnswer(o.id)} disabled={!ui.buttons}>
+                <span className="he" lang="he" dir="rtl">
+                  {o.he}
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+      <div className="chd-btns">
+        {ui.buttons?.map((b) => (
+          <button key={b.id} type="button" className={`btn chd-btn${b.main ? '' : ' ghost'}`} onClick={() => onAnswer(b.id)}>
+            {b.label}
+            {b.main && ui.count !== undefined && ui.count > 0 && (
+              <span className="chd-count" aria-hidden="true">
+                {ui.count}
+              </span>
+            )}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ───────── сценарии шагов ───────── */
+
+async function runStep(step: Step, c: Ctl, store: ChStore, lang: Lang, today: number, update: (f: (s: ChStore) => ChStore) => void) {
+  const tr = (k: keyof typeof T) => T[k][lang];
+  const pause = store.o.pause;
+  const praise = async () => {
+    feedback('right');
+    await c.dove(pick(DOVE.praise));
+  };
+  const repeatBtns: Btn[] = [
+    { id: 'again', label: <>🔊 {tr('again')}</> },
+    { id: 'ok', label: <>🎤 {tr('repeated')}</>, main: true },
+  ];
+  const recallBtns: Btn[] = [
+    { id: 'hint', label: <>💡 {tr('hint')}</> },
+    { id: 'ok', label: <>✓ {tr('remembered')}</>, main: true },
+  ];
+  /** «теперь ты»: пауза на повтор; «ещё раз» — голубка повторяет */
+  const yourTurn = async (text: string, slow: boolean, hi: (on: boolean) => void, secs: number = pause) => {
+    await c.dove(DOVE.you);
+    for (let k = 0; k < 4; k++) {
+      const a = await c.ask(repeatBtns, secs);
+      if (a !== 'again') return;
+      hi(true);
+      await c.say(text, slow);
+      hi(false);
+    }
+  };
+
+  if (step.k === 'letterNew') {
+    const l = CH_LETTERS[step.i];
+    c.ui({ big: l.he, emoji: l.emoji, sub: `${l.name} · ${l.word}` });
+    await c.dove(DOVE.letter, l.name);
+    c.ui((u) => ({ ...u, hiBig: true }));
+    await c.say(l.name, true);
+    await c.wait(300);
+    await c.say(l.word);
+    c.ui((u) => ({ ...u, hiBig: false }));
+    await yourTurn(l.name, true, (on) => c.ui((u) => ({ ...u, hiBig: on })));
+    await praise();
+    update((s) => introduce(s, letterId(step.i), today));
+    return;
+  }
+
+  if (step.k === 'letterGame') {
+    const l = CH_LETTERS[step.i];
+    const pool = CH_LETTERS.map((_, i) => i).filter((i) => i !== step.i);
+    const seenPool = pool.filter((i) => seen(store, letterId(i)));
+    const others = shuffle(seenPool.length >= 2 ? seenPool : pool).slice(0, 2);
+    const opts = shuffle([step.i, ...others]);
+    const kind = (['where', 'same', 'starts'] as const)[(step.i + store.s) % 3];
+    const optUi = (wob?: number) => opts.map((i) => ({ id: String(i), he: CH_LETTERS[i].he, wobble: i === wob }));
+    const question = async () => {
+      if (kind === 'where') {
+        c.ui({ opts: optUi(), emoji: '👂' });
+        await c.dove(DOVE.where, l.name);
+      } else if (kind === 'same') {
+        c.ui({ opts: optUi(), big: l.he });
+        await c.dove(DOVE.same);
+      } else {
+        c.ui({ opts: optUi(), emoji: l.emoji });
+        await c.dove(DOVE.starts, l.word);
+      }
+    };
+    await question();
+    let wrong = 0;
+    for (;;) {
+      const a = await c.ask([]);
+      if (a === 'stop' || a === 'timeout') return;
+      const i = Number(a);
+      if (i === step.i) {
+        c.ui((u) => ({ ...u, opts: u.opts?.filter((o) => o.id === a), big: undefined, emoji: l.emoji }));
+        await praise();
+        await c.say(l.name);
+        break;
+      }
+      wrong++;
+      feedback('wrong');
+      c.ui((u) => ({ ...u, opts: optUi(i) }));
+      await c.dove(DOVE.thisIs, CH_LETTERS[i].name);
+      await c.dove(DOVE.again);
+      if (wrong >= 2) {
+        // мягко: остаётся только правильная
+        c.ui((u) => ({ ...u, opts: u.opts?.filter((o) => o.id === String(step.i)).map((o) => ({ ...o, wobble: false })) }));
+        await c.say(l.name);
+        continue;
+      }
+      await question();
+    }
+    update((s) => (seen(s, letterId(step.i)) ? touch(s, letterId(step.i), wrong === 0 ? true : wrong === 1 ? 'hint' : false, today) : introduce(s, letterId(step.i), today)));
+    return;
+  }
+
+  const v = CH_VERSES[step.v];
+  const view = (show: (i: number) => boolean, hi: (i: number) => boolean = () => false, only?: [number, number]) =>
+    v.chunks.map((ch, i) => ({ n: i, he: ch.he, show: show(i), hi: hi(i) })).filter((x) => !only || (x.n >= only[0] && x.n <= only[1]));
+  /** голубка читает кусочки по одному, кусочек светится */
+  const readChunks = async (a: number, b: number, slow = false) => {
+    for (let i = a; i <= b; i++) {
+      c.ui((u) => ({ ...u, chunks: u.chunks?.map((x) => ({ ...x, hi: x.n === i })) }));
+      await c.say(spokenOf(v.chunks[i]), slow);
+    }
+    c.ui((u) => ({ ...u, chunks: u.chunks?.map((x) => ({ ...x, hi: false })) }));
+  };
+  const hiAll = (on: boolean) => c.ui((u) => ({ ...u, chunks: u.chunks?.map((x) => ({ ...x, hi: on })) }));
+
+  if (step.k === 'chunk') {
+    const ch = v.chunks[step.i];
+    const text = spokenOf(ch);
+    const id = chunkId(v, step.i);
+    const hi = (on: boolean) => c.ui((u) => ({ ...u, hiBig: on }));
+    if (step.mode === 'recall') {
+      if (step.i > 0) {
+        const prev = v.chunks[step.i - 1];
+        c.ui({ big: prev.he, sub: '…' });
+        await c.say(spokenOf(prev));
+        c.ui({ big: '⭐', sub: '' });
+        await c.dove(DOVE.whatNext);
+      } else {
+        c.ui({ big: ch.he, sub: ch.tr[lang] });
+        await c.dove(DOVE.remember);
+      }
+      const a = await c.ask(recallBtns);
+      c.ui({ big: ch.he, sub: ch.tr[lang], hiBig: true });
+      await c.say(text);
+      hi(false);
+      if (a === 'ok') await praise();
+      update((s) => touch(s, id, a === 'ok' ? true : 'hint', today));
+      return;
+    }
+    // новое и «эхо»: слушаем — смотрим — повторяем (— вместе — вспоминаем)
+    c.ui({ big: ch.he, sub: ch.tr[lang] });
+    await c.dove(DOVE.listen);
+    hi(true);
+    await c.say(text, true);
+    hi(false);
+    await yourTurn(text, true, hi);
+    if (step.mode === 'new') {
+      await c.dove(DOVE.together);
+      await c.wait(250);
+      hi(true);
+      await c.say(text, true);
+      hi(false);
+      await c.wait(pause * 400);
+    }
+    await c.dove(DOVE.remember);
+    const a = await c.ask(recallBtns);
+    if (a === 'hint') {
+      hi(true);
+      await c.say(text);
+      hi(false);
+    }
+    await praise();
+    update((s) => (step.mode === 'new' ? introduce(s, id, today) : touch(s, id, a === 'ok' ? true : 'hint', today)));
+    return;
+  }
+
+  if (step.k === 'phrase') {
+    const [a, b] = v.phrases[step.i];
+    const id = phraseId(v, step.i);
+    if (step.mode === 'new') {
+      c.ui({ chunks: view(() => true, undefined, [a, b]) });
+      await c.dove(DOVE.listen);
+      await readChunks(a, b, true);
+      await yourTurn(phraseSay(v, step.i), false, hiAll, pause + 2);
+      await c.dove(DOVE.together);
+      await readChunks(a, b);
+      await c.wait(pause * 500);
+    }
+    // вспомни сам: виден первый кусочек
+    c.ui({ chunks: view((i) => i === a, undefined, [a, b]) });
+    await c.dove(DOVE.self);
+    await c.say(spokenOf(v.chunks[a]));
+    const ans = await c.ask(recallBtns);
+    c.ui({ chunks: view(() => true, undefined, [a, b]) });
+    await readChunks(a, b);
+    if (ans === 'ok') await praise();
+    update((s) => {
+      let x = step.mode === 'new' ? introduce(s, id, today) : touch(s, id, ans === 'ok' ? true : 'hint', today);
+      for (let i = a; i <= b; i++) if (ans === 'ok' && x.m[chunkId(v, i)]) x = touch(x, chunkId(v, i), true, today);
+      return x;
+    });
+    return;
+  }
+
+  // весь стих
+  const id = verseId(v);
+  const last = v.chunks.length - 1;
+  if (step.mode !== 'self') {
+    c.ui({ chunks: view(() => true) });
+    await c.dove(DOVE.whole);
+    await readChunks(0, last, step.mode === 'new');
+    await yourTurn(verseSay(v), false, hiAll, pause + 4);
+    await c.dove(DOVE.together);
+    await readChunks(0, last);
+    await c.wait(pause * 500);
+  }
+  if (step.mode === 'echo') {
+    await praise();
+    update((s) => ({ ...touch(s, id, true, today), st: s.st + 1 }));
+    return;
+  }
+  // «расскажи сам»: кусочек за кусочком; не вспомнил — голубка подсказывает
+  const hints: boolean[] = [];
+  const shown = new Set<number>([0]);
+  c.ui({ chunks: view((i) => shown.has(i)) });
+  await c.dove(DOVE.self);
+  await c.say(spokenOf(v.chunks[0]));
+  hints.push(false);
+  for (let i = 1; i <= last; i++) {
+    c.ui({ chunks: view((j) => shown.has(j), (j) => j === i) });
+    await c.dove(DOVE.whatNext);
+    const a = await c.ask(recallBtns);
+    hints.push(a !== 'ok');
+    shown.add(i);
+    c.ui({ chunks: view((j) => shown.has(j), (j) => j === i) });
+    await c.say(spokenOf(v.chunks[i]));
+  }
+  c.ui({ chunks: view(() => true) });
+  await praise();
+  const misses = hints.filter(Boolean).length;
+  update((s) => {
+    let x = seen(s, id) ? touch(s, id, misses === 0 ? true : misses <= 2 ? 'hint' : false, today) : introduce(s, id, today);
+    hints.forEach((h, i) => {
+      if (x.m[chunkId(v, i)]) x = touch(x, chunkId(v, i), h ? false : true, today);
+    });
+    return { ...x, st: x.st + 1 };
+  });
+}
+
+/* ───────── «Мои звёздочки» ───────── */
+
+function Achievements({ store, lang }: { store: ChStore; lang: Lang }) {
+  const tr = (k: keyof typeof T) => T[k][lang];
+  const got = stickersOf(store);
+  const station = store.st % (STATIONS + 1);
+  return (
+    <div className="chd-ach">
+      <div className="chd-ach-stars" aria-label={`${tr('stars')}: ${store.s}`}>
+        <span aria-hidden="true">⭐</span>
+        <b>{store.s}</b>
+      </div>
+      <div className="chd-ach-line" role="img" aria-label={`${tr('station')} ${station} / ${STATIONS}`}>
+        <span className="chd-ach-rail" aria-hidden="true" />
+        {Array.from({ length: STATIONS }, (_, i) => (
+          <span key={i} className={`chd-ach-st${i < station ? ' on' : ''}`} aria-hidden="true">
+            {i < station ? '🏁' : '🚉'}
+          </span>
+        ))}
+        <span className="chd-ach-train" aria-hidden="true" style={{ insetInlineStart: `${(station / STATIONS) * 88}%` }}>
+          🚂
+        </span>
+      </div>
+      <div className="chd-ach-stickers" role="img" aria-label={`${got} / ${STICKERS.length}`}>
+        {STICKERS.map((x, i) => (
+          <span key={i} className={i < got ? 'on' : ''} aria-hidden="true">
+            {i < got ? x : '?'}
+          </span>
+        ))}
+      </div>
+      <div className="chd-ach-letters he" lang="he" dir="rtl">
+        {CH_LETTERS.map((l, i) => (
+          <span key={l.he} className={seen(store, letterId(i)) ? (known(store, letterId(i)) ? 'k' : 's') : ''} title={l.name}>
+            {l.he}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ───────── родителям ───────── */
+
+const P: Record<string, L3> = {
+  h: { ru: 'Для родителей', en: 'For parents', de: 'Für Eltern' },
+  methodH: { ru: 'Как это устроено', en: 'How it works', de: 'Wie es funktioniert' },
+  how: {
+    ru: 'Занятие — 3–5 минут, одна новая вещь за раз. Голубка ведёт голосом: слушаем → смотрим (слово светится) → «теперь ты» (пауза на повтор) → вместе → «а ты помнишь?» (вспомнить без подсказки). Выученное возвращается само: на следующий день, через 3 дня, через неделю, потом раз в неделю; забытое — на шаг назад, не с начала. Ошибок и проигрышей нет — только похвала.',
+    en: 'A lesson takes 3–5 minutes, one new thing at a time. The dove leads by voice: listen → look (the word lights up) → «your turn» (a pause to repeat) → together → «do you remember?» (recall without a hint). Learned items come back by themselves: the next day, after 3 days, after a week, then weekly; a forgotten one goes one step back, not to the start. No mistakes and no losing — only praise.',
+    de: 'Eine Lektion dauert 3–5 Minuten, immer nur eine neue Sache. Die Taube führt mit der Stimme: hören → sehen (das Wort leuchtet) → «jetzt du» (Pause zum Nachsprechen) → zusammen → «weißt du es noch?» (ohne Hilfe erinnern). Gelerntes kommt von selbst wieder: am nächsten Tag, nach 3 Tagen, nach einer Woche, dann wöchentlich; Vergessenes geht einen Schritt zurück, nicht an den Anfang. Keine Fehler, kein Verlieren — nur Lob.',
+  },
+  week: {
+    ru: '«Повторяй за мной» — занятие дня: вс — праздничное повторение всего выученного; пн–вт — эхо; ср — фразы; чт — весь стих и трудные слова; пт — «расскажи сам» с подсказками. Пять дней занятий за неделю — праздник.',
+    en: '«Say it after me» is the lesson of the day: Sun — a festive review of all that is learned; Mon–Tue — echo; Wed — phrases; Thu — the whole verse and the hard words; Fri — «say it yourself» with hints. Five days of learning in a week — a celebration.',
+    de: '«Sprich mir nach» ist die Lektion des Tages: So — festliche Wiederholung von allem Gelernten; Mo–Di — Echo; Mi — Sätze; Do — der ganze Vers und schwierige Wörter; Fr — «sag es allein» mit Hilfen. Fünf Lerntage in einer Woche — ein Fest.',
+  },
+  mic: {
+    ru: 'Микрофона нет нарочно: распознавание речи путает нечёткую речь малыша. Ребёнок говорит вслух, а большая кнопка «Я повторил!» (или сама пауза) ведёт дальше.',
+    en: 'There is no microphone on purpose: speech recognition mistakes a toddler’s unclear speech. The child speaks aloud, and the big «I said it!» button (or the pause itself) moves on.',
+    de: 'Ein Mikrofon gibt es absichtlich nicht: Spracherkennung versteht die undeutliche Sprache eines Kleinkinds falsch. Das Kind spricht laut, und der große Knopf «Ich hab’s gesagt!» (oder die Pause selbst) geht weiter.',
+  },
+  ceremony: {
+    ru: 'На церемонии Хахнасат ле-хедер читают «Тора цива лану Моше» (Дварим 33:4), просьбу «Тора теґе эмунати…» и первый стих Ваикра. Просьба — не третий стих: она отдельной карточкой. Имя Всевышнего голос произносит «Ашем», как при учёбе. Тексты сверены с Ленинградским кодексом; раввином не проверено.',
+    en: 'At the Hachnasat le-Cheder ceremony one reads «Torah tzivah lanu Moshe» (Devarim 33:4), the request «Torah tehei emunati…» and the first verse of Vayikra. The request is not a third verse: it has its own card. The voice says the Name of G-d as «Hashem», as in learning. The texts are checked against the Leningrad Codex; not checked by a rabbi.',
+    de: 'Bei der Zeremonie Hachnasat le-Cheder liest man «Tora ziwa lanu Mosche» (Dewarim 33,4), die Bitte «Tora tehe emunati…» und den ersten Vers von Wajikra. Die Bitte ist kein dritter Vers: Sie hat eine eigene Karte. Die Stimme sagt den Namen G-ttes als «Haschem», wie beim Lernen. Die Texte sind mit dem Codex Leningradensis verglichen; von einem Rabbiner nicht geprüft.',
+  },
+  settings: { ru: 'Настройки', en: 'Settings', de: 'Einstellungen' },
+  newN: { ru: 'Новых букв за занятие', en: 'New letters per lesson', de: 'Neue Buchstaben pro Lektion' },
+  pause: { ru: 'Пауза на повтор', en: 'Pause to repeat', de: 'Pause zum Nachsprechen' },
+  sec: { ru: 'с', en: 's', de: 's' },
+  lettersH: { ru: 'Буквы', en: 'Letters', de: 'Buchstaben' },
+  legend: { ru: '· — ещё нет · ★ — учит · ✓ — помнит', en: '· — not yet · ★ — learning · ✓ — remembers', de: '· — noch nicht · ★ — lernt · ✓ — kann es' },
+  versesH: { ru: 'Стихи', en: 'Verses', de: 'Verse' },
+  whole: { ru: 'весь стих', en: 'whole verse', de: 'ganzer Vers' },
+  phrase: { ru: 'фраза', en: 'phrase', de: 'Satz' },
+  next: { ru: 'повтор', en: 'review', de: 'Wiederholung' },
+  todayRev: { ru: 'сегодня', en: 'today', de: 'heute' },
+  notYet: { ru: 'ещё не начато', en: 'not started', de: 'nicht begonnen' },
+  repeat: { ru: 'Повторить сегодня', en: 'Review today', de: 'Heute wiederholen' },
+  repeated: { ru: '✓ Поставлено на сегодня', en: '✓ Set for today', de: '✓ Für heute gesetzt' },
+  due: { ru: 'Пора повторить', en: 'Due for review', de: 'Zu wiederholen' },
+  dueNone: { ru: 'Сегодня повторять нечего.', en: 'Nothing to review today.', de: 'Heute gibt es nichts zu wiederholen.' },
+  hist: { ru: 'Занятия за 14 дней', en: 'Lessons in 14 days', de: 'Lektionen in 14 Tagen' },
+  last: { ru: 'Последнее занятие', en: 'Last lesson', de: 'Letzte Lektion' },
+  never: { ru: 'ещё не было', en: 'none yet', de: 'noch keine' },
+  reset: { ru: 'Начать всё сначала', en: 'Start over', de: 'Von vorn beginnen' },
+  resetQ: { ru: 'Стереть весь прогресс ребёнка на этом устройстве?', en: 'Erase all of the child’s progress on this device?', de: 'Den ganzen Fortschritt des Kindes auf diesem Gerät löschen?' },
+  device: { ru: 'Прогресс хранится только на этом устройстве.', en: 'The progress is kept on this device only.', de: 'Der Fortschritt wird nur auf diesem Gerät gespeichert.' },
+};
+
+function ParentPanel({ store, lang, update, today, voice }: { store: ChStore; lang: Lang; update: (f: (s: ChStore) => ChStore) => void; today: number; voice: boolean }) {
+  const p = (k: keyof typeof P) => P[k][lang];
+  const tr = (k: keyof typeof T) => T[k][lang];
+  const [marked, setMarked] = useState<string[]>([]);
+  const fmt = (n: number) => new Date(n * 86400000).toLocaleDateString(lang === 'ru' ? 'ru-RU' : lang === 'de' ? 'de-DE' : 'en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const when = (id: string) => {
+    const r = store.m[id];
+    if (!r) return p('notYet');
+    return `${known(store, id) ? `✓ ${tr('knows')}` : `★ ${tr('learning')}`} · ${p('next')}: ${r[1] <= today ? p('todayRev') : fmt(r[1])}`;
+  };
+  const stateOf = (id: string) => (seen(store, id) ? (known(store, id) ? 'k' : 's') : '');
+  const mark = (id: string) => (seen(store, id) ? (known(store, id) ? '✓' : '★') : '·');
+  const due = Object.keys(store.m).filter((k) => isDue(store, k, today));
+  const label = (id: string) => {
+    const [k, vid, n] = id.split(':');
+    if (k === 'l') return vid;
+    const v = CH_VERSES.find((x) => x.id === vid)!;
+    if (k === 'c') return v.chunks[Number(n)].he;
+    if (k === 'p') return v.phrases[Number(n)].map((i) => v.chunks[i].he).join(' … ');
+    return `${v.title[lang]} (${p('whole')})`;
+  };
+  const days = Array.from({ length: 14 }, (_, i) => today - 13 + i);
+  const lastDay = Object.keys(store.d).filter((k) => store.d[k]).sort().pop();
+  const Fold = ({ h, open, children }: { h: string; open?: boolean; children: ReactNode }) => (
+    <details className="chd-fold" open={open}>
+      <summary>
+        {h} <span aria-hidden="true">▾</span>
+      </summary>
+      {children}
+    </details>
+  );
+  return (
+    <div className="chd-parent">
+      <h2>{p('h')}</h2>
+      {!voice && <p className="chd-note">{tr('noVoice')}</p>}
+      <p className="chd-sum">
+        {p('last')}: {lastDay ? fmt(new Date(`${lastDay}T00:00:00Z`).getTime() / 86400000) : p('never')} · ⭐ {store.s} · {p('lettersH')} {lettersSeen(store)}/{CH_LETTERS.length}
+      </p>
+
+      <Fold h={`${p('due')} (${due.length})`} open>
+        {due.length ? (
+          <ul className="chd-due">
+            {due.map((id) => (
+              <li key={id} className={id[0] === 'v' ? undefined : 'he'} lang={id[0] === 'v' ? undefined : 'he'}>
+                {label(id)}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p>{p('dueNone')}</p>
+        )}
+      </Fold>
+
+      <Fold h={p('versesH')}>
+        {CH_VERSES.map((v) => (
+          <div key={v.id} className="chd-pverse">
+            <div className="chd-pverse-h">
+              <b>{v.title[lang]}</b>
+              <small>{v.ref[lang]}</small>
+            </div>
+            <p className="chd-pverse-he he" lang="he" dir="rtl">
+              {v.full}
+            </p>
+            <p className="chd-note">{v.meaning[lang]}</p>
+            <ul>
+              {v.chunks.map((ch, i) => (
+                <li key={i} className={stateOf(chunkId(v, i))}>
+                  <span className="he" lang="he" dir="rtl">
+                    {ch.he}
+                  </span>{' '}
+                  — {ch.tr[lang]} · <small>{when(chunkId(v, i))}</small>
+                </li>
+              ))}
+              {v.phrases.map((_, i) => (
+                <li key={`p${i}`} className={stateOf(phraseId(v, i))}>
+                  {p('phrase')} {i + 1} · <small>{when(phraseId(v, i))}</small>
+                </li>
+              ))}
+              <li className={stateOf(verseId(v))}>
+                {p('whole')} · <small>{when(verseId(v))}</small>
+              </li>
+            </ul>
+            <button
+              type="button"
+              className="btn ghost"
+              onClick={() => {
+                update((s) => repeatToday(s, v.id, today));
+                setMarked((m) => [...m, v.id]);
+              }}
+            >
+              {marked.includes(v.id) ? p('repeated') : p('repeat')}
+            </button>
+          </div>
+        ))}
+      </Fold>
+
+      <Fold h={p('lettersH')}>
+        <p className="chd-note">{p('legend')}</p>
+        <div className="chd-pletters he" lang="he" dir="rtl">
+          {CH_LETTERS.map((l, i) => (
+            <span key={l.he} className={stateOf(letterId(i))} title={`${l.name} — ${when(letterId(i))}`}>
+              {l.he}
+              <small>{mark(letterId(i))}</small>
+            </span>
+          ))}
+        </div>
+      </Fold>
+
+      <Fold h={p('hist')}>
+        <div className="chd-hist">
+          {days.map((d) => (
+            <span key={d} title={fmt(d)} className={store.d[dayKey(d)] ? 'on' : ''}>
+              {store.d[dayKey(d)] ?? '·'}
+            </span>
+          ))}
+        </div>
+      </Fold>
+
+      <Fold h={p('settings')}>
+        <div className="chd-set">
+          <span>{p('newN')}</span>
+          <div className="seg">
+            {([1, 2] as const).map((n) => (
+              <button key={n} type="button" aria-pressed={store.o.n === n} className={store.o.n === n ? 'on' : ''} onClick={() => update((s) => ({ ...s, o: { ...s.o, n } }))}>
+                {n}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="chd-set">
+          <span>{p('pause')}</span>
+          <div className="seg">
+            {([3, 5] as const).map((n) => (
+              <button key={n} type="button" aria-pressed={store.o.pause === n} className={store.o.pause === n ? 'on' : ''} onClick={() => update((s) => ({ ...s, o: { ...s.o, pause: n } }))}>
+                {n} {p('sec')}
+              </button>
+            ))}
+          </div>
+        </div>
+        <p className="chd-note">{p('device')}</p>
+        <button
+          type="button"
+          className="btn ghost chd-danger"
+          onClick={() => {
+            if (confirm(p('resetQ'))) update(() => emptyStore());
+          }}
+        >
+          {p('reset')}
+        </button>
+      </Fold>
+
+      <Fold h={p('methodH')}>
+        <p>{p('how')}</p>
+        <p>{p('week')}</p>
+        <p className="chd-note">{p('mic')}</p>
+        <p className="chd-note">{p('ceremony')}</p>
+      </Fold>
+    </div>
+  );
+}

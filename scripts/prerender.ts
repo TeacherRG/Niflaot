@@ -34,6 +34,7 @@ import { readWordUnits, syllableUnits, vowelUnits } from '../src/core/lashonRead
 import { lashonSlug, sayOf } from '../src/core/heSpeech';
 import { meltSlug, meltSpoken } from '../src/core/meltSpeech';
 import { MELT_TEXTS } from '../src/core/meltTexts';
+import { chederTexts } from '../src/core/cheder';
 import { alefBet } from '../src/core/alefBet';
 import { NARRATION_VERSION } from '../src/core/speech';
 import type { Word } from '../src/core/words';
@@ -1956,6 +1957,14 @@ for (const x of READING_TEXTS) {
   mkdirSync(`${DIST}/tts/he`, { recursive: true });
   for (const [slug, parts] of files) writeFileSync(`${DIST}/tts/he/${slug}.json`, JSON.stringify({ parts: [...parts].map(([h, text]) => ({ h, text })) }));
   console.log(`melt voice: ${[...files.values()].reduce((k, m) => k + m.size, 0)} verses in ${files.size} files`);
+}
+
+/* ───── «Весёлый паровозик» (#/cheder): Hebrew — the letters, words and verses; ru / en / de — the dove's prompts (Gemini TTS of the worker) ───── */
+for (const lang of ['he', 'ru', 'en', 'de'] as const) {
+  const parts = chederTexts(lang).map((text) => ({ h: createHash('sha256').update(`${NARRATION_VERSION}\n${lang}\n${text}`).digest('hex').slice(0, 16), text }));
+  mkdirSync(`${DIST}/tts/${lang}`, { recursive: true });
+  writeFileSync(`${DIST}/tts/${lang}/cheder.json`, JSON.stringify({ parts }));
+  console.log(`cheder voice ${lang}: ${parts.length} texts`);
 }
 
 /* ───── for AI assistants: /llms.txt (a map of the site) and /llms-full.txt (the lessons as plain text) ───── */
