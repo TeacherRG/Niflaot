@@ -968,13 +968,17 @@ async function runStep(step: Step, c: Ctl, store: ChStore, lang: Lang, today: nu
     const text = spokenOf(ch);
     const id = chunkId(v, step.i);
     const hi = (on: boolean) => c.ui((u) => ({ ...u, hiBig: on }));
+    /** стих — всегда с начала: голубка читает уже знакомое до этого слова, слова светятся по очереди */
+    const fromStart = async () => {
+      c.ui({ chunks: view((i) => i < step.i, undefined, [0, step.i]) });
+      await c.dove(DOVE.fromStart);
+      await readChunks(0, step.i - 1);
+    };
     if (step.mode === 'recall') {
       if (step.i > 0) {
-        const prev = v.chunks[step.i - 1];
-        c.ui({ big: prev.he, sub: '…' });
-        await c.say(spokenOf(prev));
-        c.ui({ big: '⭐', sub: '' });
+        await fromStart();
         await c.dove(DOVE.whatNext);
+        c.ui({ big: '⭐', sub: '' });
       } else {
         c.ui({ big: ch.he, sub: ch.tr[lang] });
         await c.dove(DOVE.remember);
@@ -989,7 +993,12 @@ async function runStep(step: Step, c: Ctl, store: ChStore, lang: Lang, today: nu
       update((s) => touch(s, id, a === 'ok' ? true : 'hint', today));
       return;
     }
-    // новое и «эхо»: слушаем — смотрим — повторяем (— вместе — вспоминаем)
+    // новое и «эхо»: слушаем — смотрим — повторяем (— вместе — вспоминаем); новое слово — после стиха с начала
+    if (step.mode === 'new' && step.i > 0) {
+      await fromStart();
+      c.ui({ big: ch.he, sub: ch.tr[lang] });
+      await c.dove(DOVE.newWord);
+    }
     c.ui({ big: ch.he, sub: ch.tr[lang] });
     await c.dove(DOVE.listen);
     hi(true);

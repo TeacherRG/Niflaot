@@ -500,6 +500,8 @@ export const DOVE = {
   remember: D('А ты помнишь, как это сказать?', 'Do you remember how to say it?', 'Weißt du noch, wie man das sagt?'),
   self: D('А теперь попробуй сам!', 'Now try it by yourself!', 'Jetzt versuch es ganz allein!'),
   whatNext: D('А что дальше?', 'And what comes next?', 'Und wie geht es weiter?'),
+  fromStart: D('Слушаем с самого начала!', "Let's listen from the very beginning!", 'Wir hören von ganz vorne!'),
+  newWord: D('А теперь — новое слово!', 'And now — a new word!', 'Und jetzt — ein neues Wort!'),
   letter: D('Это буква', 'This is the letter', 'Das ist der Buchstabe'),
   where: D('Где буква', 'Where is the letter', 'Wo ist der Buchstabe'),
   same: D('Найди такую же букву!', 'Find the same letter!', 'Finde denselben Buchstaben!'),
@@ -571,7 +573,13 @@ function ashkenaziWord(w: string): string {
     let tail = '';
     if (marks.includes('\u05B9')) tail = 'י';
     else if (marks.includes('\u05B5') && next[0] !== 'י') tail = 'י';
-    marks = marks.replace('\u05B8', '\u05B9');
+    // камац — «о»: буквой ו с холамом (וֹ), а не точкой — так «о» читают и голос Gemini, и голос браузера (он часто не смотрит на огласовки)
+    if (marks.includes('\u05B8')) {
+      marks = marks.replace('\u05B8', '');
+      if (base === 'ך') base = 'כ';
+      if (base === 'ו') marks = marks.replace('\u05BC', ''); // צִוָּה: точка в ו — удвоение, без неё ו не прочтут как «у»
+      tail = 'וֹ';
+    }
     out += base + marks + tail;
   });
   return out;
