@@ -1,0 +1,48 @@
+name: SEO-отчёт Search Console
+
+# Weekly report from Google Search Console (scripts/gsc-report.mjs): queries, pages, CTR, positions, countries,
+# sitemap, and URL inspection of the key pages — in the run summary and as artifact «gsc-report» (report.md and
+# data.json with every raw table, kept 90 days). Read only: the service account cannot change anything.
+# Setup: secret GSC_SERVICE_ACCOUNT — the JSON key of a Google Cloud service account (Search Console API enabled
+# in its project); its email added in Search Console → Settings → Users and permissions (restricted).
+# Optional variable GSC_SITE — the property ("sc-domain:niflaot.app" or "https://niflaot.app/").
+on:
+  schedule:
+    - cron: '37 5 * * 0' # Sunday morning
+  workflow_dispatch:
+    inputs:
+      days:
+        description: 'За сколько дней (данные Google — с задержкой ≈ 3 дня)'
+        default: '28'
+      inspect:
+        description: 'Сколько адресов проверить на индексацию (лимит Google — 2000 в день)'
+        default: '40'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gsc-report
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Report
+        env:
+          GSC_SERVICE_ACCOUNT: ${{ secrets.GSC_SERVICE_ACCOUNT }}
+          GSC_SITE: ${{ vars.GSC_SITE }}
+        run: node scripts/gsc-report.mjs --days "${{ inputs.days || '28' }}" --inspect "${{ inputs.inspect || '40' }}" --out gsc-report
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: gsc-report
+          path: gsc-report/
+          if-no-files-found: ignore
+          retention-days: 90
