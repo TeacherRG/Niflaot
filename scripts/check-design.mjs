@@ -26,6 +26,8 @@ const ROUTES = [
   ['#/books/2', 'adults', {}],
 ];
 const WIDTHS = [360, 375, 390, 412, 430];
+/** buttons that sit inside a line of text or on a keyboard: 44 px would cover the neighbours — the codex allows 32 */
+const INLINE = '.tk-beacon, .wd-key';
 const only = process.argv.slice(2);
 // a route that is not in ROUTES is checked as it is: `#/neviim` (adults) or `#/neviim@kids`
 const routes = only.length
@@ -58,18 +60,24 @@ for (const [route, mode, extra] of routes) {
     page.on('pageerror', (e) => errors.push(e.message));
     await page.goto(ORIGIN + '/' + route);
     await page.waitForTimeout(2500);
-    const r = await page.evaluate(() => {
+    const r = await page.evaluate((INLINE) => {
       const out = [];
       const vis = (el) => { const s = getComputedStyle(el); const b = el.getBoundingClientRect(); return s.visibility !== 'hidden' && s.display !== 'none' && b.width > 0 && b.height > 0 && !el.closest('[inert],[aria-hidden="true"]'); };
-      const where = (el) => (el.getAttribute('aria-label') || el.textContent || el.className || el.tagName).toString().replace(/\s+/g, ' ').trim().slice(0, 50);
+      const where = (el) => (el.getAttribute('aria-label') || el.textContent || el.getAttribute('class') || el.tagName).toString().replace(/\s+/g, ' ').trim().slice(0, 50);
       const doc = document.documentElement;
       if (doc.scrollWidth > innerWidth + 1) out.push(`горизонтальная прокрутка: ширина ${doc.scrollWidth} px`);
       const main = document.querySelector('.wrap') || document.body;
       // tap targets: buttons, summaries and links that look like buttons (not a link inside a sentence)
       for (const el of main.querySelectorAll('button, summary, a[class], [role=button]')) {
         if (!vis(el)) continue;
-        const b = el.getBoundingClientRect();
-        if (b.height < 44 - 0.5 || b.width < 44 - 0.5) out.push(`мала область нажатия ${Math.round(b.width)}×${Math.round(b.height)}: «${where(el)}»`);
+        const box = el.getBoundingClientRect();
+        // an invisible ::before around a small button widens the area you can tap (beacons in a line of text)
+        const pre = getComputedStyle(el, '::before');
+        const grow = (a, c) => (pre.content !== 'none' && pre.position === 'absolute' ? Math.max(0, -(parseFloat(pre[a]) || 0)) + Math.max(0, -(parseFloat(pre[c]) || 0)) : 0);
+        const b = { width: box.width + grow('left', 'right'), height: box.height + grow('top', 'bottom') };
+        // the codex exception (п. 4): a beacon inside a line of text and a key of an on-screen keyboard — ≥ 32 px
+        const min = el.matches(INLINE) ? 32 : 44;
+        if (b.height < min - 0.5 || b.width < min - 0.5) out.push(`мала область нажатия ${Math.round(b.width)}×${Math.round(b.height)}: «${where(el)}»`);
       }
       // text size
       const small = new Map();
@@ -87,10 +95,10 @@ for (const [route, mode, extra] of routes) {
       // a toggle shows that it opens
       for (const el of main.querySelectorAll('[aria-expanded]')) {
         if (!vis(el)) continue;
-        if (!/[▾▸▴▲▼›⌄]/.test(el.textContent) && !el.querySelector('i, svg')) out.push(`раскрывающийся без значка: «${where(el)}»`);
+        if (!/[▾▸▴▲▼›⌄]/.test(el.textContent + getComputedStyle(el, '::after').content + getComputedStyle(el, '::before').content) && !el.querySelector('i, svg, [class*="arrow"]')) out.push(`раскрывающийся без значка: «${where(el)}»`);
       }
       return out;
-    });
+    }, INLINE);
     for (const e of errors) r.push('ошибка JS: ' + e);
     for (const x of r) found.push([tag, w, x]);
     if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/${route.replace(/\W+/g, '_')}-${mode}-${extra['niflaot:library-tab'] ?? ''}-${w}.png`, fullPage: true });

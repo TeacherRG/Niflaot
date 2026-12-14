@@ -828,3 +828,15 @@ a.dreidel-ch-link:hover .dreidel-ch-go{background:#E7C66B;color:#1A1F3A}
   .dreidel-side-menorah .g-menorah{padding-top:6px;margin:0}
   .dreidel-stage.side .dreidel-table{width:min(100cqw,calc((100cqh - 54px) / 1.05),560px);margin-top:54px}
 }
+
+/* Дизайн-кодекс (docs/DESIGN-CODE.md, п. 4): кнопки ≥ 44 px, текст ≥ 12 px — где высоты хватает; низкий экран (≤ 520 px) остаётся плотным, чтобы все игроки были на одном экране */
+@media (min-height:521px){
+  .dreidel-side-tools .dreidel-sound,.dreidel-sound{width:44px;height:44px}
+  .dreidel-side-btn{min-width:46px;min-height:44px;height:auto}
+  .dreidel-page .dreidel-host-actions .btn{min-height:44px}
+  .dreidel-howto{display:inline-flex;align-items:center;min-height:44px}
+  .dreidel-side-info .dreidel-round,.dreidel-turn span{font-size:12px}
+  .dreidel-side-btn span{font-size:12px}
+}
+.dreidel-pot-label,.dreidel-side-info .dreidel-pot-label{font-size:12px}
+.dreidel-side-info .dreidel-pot-label{letter-spacing:.02em}
