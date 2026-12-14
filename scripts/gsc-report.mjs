@@ -1,9 +1,12 @@
 #!/usr/bin/env node
 // SEO report from Google Search Console (Search Console API, read only) — `.github/workflows/gsc-report.yml`.
-// Secret GSC_SERVICE_ACCOUNT: the JSON key of a Google Cloud service account whose email is added as a user
-// (restricted is enough) to the niflaot.app property in Search Console. No npm packages: Node's crypto signs the JWT.
+// Sign-in, read only (scope webmasters.readonly), no npm packages:
+//  · secrets GSC_CLIENT_ID, GSC_CLIENT_SECRET, GSC_REFRESH_TOKEN — the owner's own Google account (an OAuth client of
+//    the Google Cloud project «Niflaot»; the refresh token — from developers.google.com/oauthplayground), or
+//  · secret GSC_SERVICE_ACCOUNT — the JSON key of a service account added as a user of the property (Search Console
+//    refused service accounts for niflaot.app on 14.12.2026: «needs a Google account address»).
 //
-//   GSC_SERVICE_ACCOUNT='{…}' node scripts/gsc-report.mjs [--days 28] [--inspect 40] [--out gsc-report]
+//   GSC_REFRESH_TOKEN=… GSC_CLIENT_ID=… GSC_CLIENT_SECRET=… node scripts/gsc-report.mjs [--days 28] [--inspect 40] [--out gsc-report]
 //
 // Writes <out>/report.md (also to $GITHUB_STEP_SUMMARY) and <out>/data.json — every raw table, for analysis later.
 // Variable GSC_SITE — the property ("sc-domain:niflaot.app" or "https://niflaot.app/"); without it — the first
@@ -26,41 +29,56 @@ function fail(msg) {
   process.exit(1)
 }
 
-const raw = process.env.GSC_SERVICE_ACCOUNT
-if (!raw) fail('Нет secret GSC_SERVICE_ACCOUNT — JSON-ключ служебного аккаунта Google Cloud.')
+const env = process.env
+const OAUTH = env.GSC_REFRESH_TOKEN && env.GSC_CLIENT_ID && env.GSC_CLIENT_SECRET
 let key
-try {
-  key = JSON.parse(raw)
-} catch {
-  fail('GSC_SERVICE_ACCOUNT — не JSON. Вставьте в secret весь файл ключа целиком.')
+if (!OAUTH) {
+  const raw = env.GSC_SERVICE_ACCOUNT
+  if (!raw) fail('Нет ключа: нужны secrets GSC_CLIENT_ID, GSC_CLIENT_SECRET, GSC_REFRESH_TOKEN (вход от вашего аккаунта) или GSC_SERVICE_ACCOUNT.')
+  try {
+    key = JSON.parse(raw)
+  } catch {
+    fail('GSC_SERVICE_ACCOUNT — не JSON. Вставьте в secret весь файл ключа целиком.')
+  }
+  if (!key.client_email || !key.private_key) fail('В ключе нет client_email или private_key — нужен ключ служебного аккаунта (тип «service_account»).')
 }
-if (!key.client_email || !key.private_key) fail('В ключе нет client_email или private_key — нужен ключ служебного аккаунта (тип «service_account»).')
 
-// ---- OAuth: a signed JWT for a token (scope — read only) ----
+// ---- OAuth: the owner's refresh token, or a signed JWT of a service account (scope — read only) ----
 const b64 = (s) => Buffer.from(s).toString('base64url')
 async function token() {
-  const now = Math.floor(Date.now() / 1000)
-  const head = b64(JSON.stringify({ alg: 'RS256', typ: 'JWT' }))
-  const body = b64(JSON.stringify({
-    iss: key.client_email,
-    scope: 'https://www.googleapis.com/auth/webmasters.readonly',
-    aud: 'https://oauth2.googleapis.com/token',
-    iat: now,
-    exp: now + 3600,
-  }))
-  let sig
-  try {
-    sig = createSign('RSA-SHA256').update(`${head}.${body}`).sign(key.private_key, 'base64url')
-  } catch {
-    fail('private_key в ключе не читается — вставьте в secret JSON-файл ключа целиком, без правок.')
+  let form
+  if (OAUTH) {
+    form = { grant_type: 'refresh_token', refresh_token: env.GSC_REFRESH_TOKEN, client_id: env.GSC_CLIENT_ID, client_secret: env.GSC_CLIENT_SECRET }
+  } else {
+    const now = Math.floor(Date.now() / 1000)
+    const head = b64(JSON.stringify({ alg: 'RS256', typ: 'JWT' }))
+    const body = b64(JSON.stringify({
+      iss: key.client_email,
+      scope: 'https://www.googleapis.com/auth/webmasters.readonly',
+      aud: 'https://oauth2.googleapis.com/token',
+      iat: now,
+      exp: now + 3600,
+    }))
+    let sig
+    try {
+      sig = createSign('RSA-SHA256').update(`${head}.${body}`).sign(key.private_key, 'base64url')
+    } catch {
+      fail('private_key в ключе не читается — вставьте в secret JSON-файл ключа целиком, без правок.')
+    }
+    form = { grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion: `${head}.${body}.${sig}` }
   }
   const res = await fetch('https://oauth2.googleapis.com/token', {
     method: 'POST',
     headers: { 'content-type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({ grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion: `${head}.${body}.${sig}` }),
+    body: new URLSearchParams(form),
   })
   const j = await res.json()
-  if (!res.ok) fail(`Google не выдал токен (${res.status}): ${j.error_description || j.error || JSON.stringify(j)}`)
+  if (!res.ok) {
+    const hint = j.error === 'invalid_grant' && OAUTH
+      ? ' — refresh token отозван или истёк (приложение в режиме «Testing» даёт его на 7 дней: опубликуйте его и получите токен заново).'
+      : ''
+    fail(`Google не выдал токен (${res.status}): ${j.error_description || j.error || JSON.stringify(j)}${hint}`)
+  }
   return j.access_token
 }
 
@@ -93,7 +111,7 @@ if (!site) {
   const { siteEntry = [] } = await api('GET', `${WM}/sites`).catch((e) => fail(`Не удалось получить список ресурсов: ${e.message}`))
   const ours = siteEntry.filter((s) => s.siteUrl.includes('niflaot.app') && s.permissionLevel !== 'siteUnverifiedUser')
   if (!ours.length) {
-    fail(`Служебному аккаунту ${key.client_email} не открыт ресурс niflaot.app. Search Console → «Настройки» → «Пользователи и разрешения» → «Добавить пользователя» — эта почта, разрешение «Ограниченное».` +
+    fail(`${OAUTH ? 'Вашему аккаунту' : `Служебному аккаунту ${key.client_email}`} не открыт ресурс niflaot.app. Search Console → «Настройки» → «Пользователи и разрешения» → «Добавить пользователя» — эта почта, разрешение «Ограниченное».` +
       (siteEntry.length ? ` Видны ресурсы: ${siteEntry.map((s) => s.siteUrl).join(', ')}.` : ''))
   }
   site = (ours.find((s) => s.siteUrl.startsWith('sc-domain:')) || ours[0]).siteUrl

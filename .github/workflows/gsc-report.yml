@@ -3,8 +3,9 @@ name: SEO-отчёт Search Console
 # Weekly report from Google Search Console (scripts/gsc-report.mjs): queries, pages, CTR, positions, countries,
 # sitemap, and URL inspection of the key pages — in the run summary and as artifact «gsc-report» (report.md and
 # data.json with every raw table, kept 90 days). Read only: the service account cannot change anything.
-# Setup: secret GSC_SERVICE_ACCOUNT — the JSON key of a Google Cloud service account (Search Console API enabled
-# in its project); its email added in Search Console → Settings → Users and permissions (restricted).
+# Setup: secrets GSC_CLIENT_ID, GSC_CLIENT_SECRET (an OAuth client of the Google Cloud project «Niflaot», Search Console
+# API enabled) and GSC_REFRESH_TOKEN (owner's account, scope webmasters.readonly, from the OAuth Playground) —
+# or secret GSC_SERVICE_ACCOUNT (a service account key, if Search Console accepts it as a user).
 # Optional variable GSC_SITE — the property ("sc-domain:niflaot.app" or "https://niflaot.app/").
 on:
   schedule:
@@ -36,6 +37,9 @@ jobs:
           node-version: 22
       - name: Report
         env:
+          GSC_CLIENT_ID: ${{ secrets.GSC_CLIENT_ID }}
+          GSC_CLIENT_SECRET: ${{ secrets.GSC_CLIENT_SECRET }}
+          GSC_REFRESH_TOKEN: ${{ secrets.GSC_REFRESH_TOKEN }}
           GSC_SERVICE_ACCOUNT: ${{ secrets.GSC_SERVICE_ACCOUNT }}
           GSC_SITE: ${{ vars.GSC_SITE }}
         run: node scripts/gsc-report.mjs --days "${{ inputs.days || '28' }}" --inspect "${{ inputs.inspect || '40' }}" --out gsc-report
