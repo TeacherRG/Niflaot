@@ -86,14 +86,13 @@ const TL = (g: string, he: string, name: L3, sound: L3, nameA?: L3, soundA?: L3)
 /** название и звук буквы / огласовки в выбранном произношении */
 export const shownName = (x: TableLetter, a: boolean) => (a && x.nameA) || x.name;
 export const shownSound = (x: { sound: L3; soundA?: L3 }, a: boolean) => (a && x.soundA) || x.sound;
-const S1 = (x: string) => T(x, x, x);
 export const ABC_TABLE: TableLetter[][] = [
   [
     TL('א', 'אָלֶף', T('алеф', 'alef', 'Alef'), T('немая', 'silent', 'stumm')),
     TL('ב', 'בֵּית', T('бет / вет', 'bet / vet', 'Bet / Wet'), T('б / в', 'b / v', 'b / w'), T('бейс / вейс', 'beis / veis', 'Bejs / Wejs')),
-    TL('ג', 'גִּימֶל', T('гимель', 'gimel', 'Gimel'), S1('г')),
+    TL('ג', 'גִּימֶל', T('гимель', 'gimel', 'Gimel'), T('г', 'g', 'g')),
     TL('ד', 'דָּלֶת', T('далет', 'dalet', 'Dalet'), T('д', 'd', 'd'), T('далед', 'daled', 'Daled')),
-    TL('ה', 'הֵא', T('ґей', 'hei', 'He'), T('ґ', 'h', 'h')),
+    TL('ה', 'הֵא', T('ґе', 'hei', 'He'), T('ґ', 'h', 'h'), T('ґей', 'hei', 'Hej')),
     TL('ו', 'וָו', T('вав', 'vav', 'Waw'), T('в', 'v', 'w'), T('вов', 'vov', 'Wow')),
   ],
   [
@@ -102,7 +101,7 @@ export const ABC_TABLE: TableLetter[][] = [
     TL('ט', 'טֵית', T('тет', 'tet', 'Tet'), T('т', 't', 't'), T('тес', 'tes', 'Tes')),
     TL('י', 'יוּד', T('йуд', 'yud', 'Jud'), T('й', 'y', 'j')),
     TL('כ', 'כַּף', T('каф / хаф', 'kaf / chaf', 'Kaf / Chaf'), T('к / х', 'k / ch', 'k / ch'), T('коф / хоф', 'kof / chof', 'Kof / Chof')),
-    TL('ך', 'כַּף סוֹפִית', T('хаф конечная', 'final chaf', 'End-Chaf'), T('х', 'ch', 'ch'), T('хоф конечная', 'final chof', 'End-Chof')),
+    TL('ך', 'כַף סוֹפִית', T('хаф конечная', 'final chaf', 'End-Chaf'), T('х', 'ch', 'ch'), T('хоф конечная', 'final chof', 'End-Chof')),
   ],
   [
     TL('ל', 'לָמֶד', T('ламед', 'lamed', 'Lamed'), T('л', 'l', 'l')),
@@ -110,16 +109,17 @@ export const ABC_TABLE: TableLetter[][] = [
     TL('ם', 'מֵם סוֹפִית', T('мем конечная', 'final mem', 'End-Mem'), T('м', 'm', 'm')),
     TL('נ', 'נוּן', T('нун', 'nun', 'Nun'), T('н', 'n', 'n')),
     TL('ן', 'נוּן סוֹפִית', T('нун конечная', 'final nun', 'End-Nun'), T('н', 'n', 'n')),
+    TL('ס', 'סָמֶךְ', T('самех', 'samech', 'Samech'), T('с', 's', 's')),
     TL('ע', 'עַיִן', T('аин', 'ayin', 'Ajin'), T('немая', 'silent', 'stumm')),
   ],
   [
     TL('פּ', 'פֵּא', T('пе', 'pei', 'Pe'), T('п', 'p', 'p'), T('пей', 'pei', 'Pej')),
     TL('פ', 'פֵא', T('фе', 'fei', 'Fe'), T('ф', 'f', 'f'), T('фей', 'fei', 'Fej')),
-    TL('ף', 'פֵא סוֹפִית', T('фе конечная', 'final fei', 'End-Fe'), T('ф', 'f', 'f')),
+    TL('ף', 'פֵא סוֹפִית', T('фе конечная', 'final fei', 'End-Fe'), T('ф', 'f', 'f'), T('фей конечная', 'final fei', 'End-Fej')),
     TL('צ', 'צָדִי', T('цади', 'tzadi', 'Zadi'), T('ц', 'tz', 'z'), T('цадик', 'tzadik', 'Zadik')),
     TL('ץ', 'צָדִי סוֹפִית', T('цади конечная', 'final tzadi', 'End-Zadi'), T('ц', 'tz', 'z'), T('цадик конечная', 'final tzadik', 'End-Zadik')),
     TL('ק', 'קוּף', T('куф', 'kuf', 'Kuf'), T('к', 'k', 'k')),
-    TL('ר', 'רֵישׁ', T('рейш', 'reish', 'Resch'), T('р', 'r', 'r')),
+    TL('ר', 'רֵישׁ', T('реш', 'reish', 'Resch'), T('р', 'r', 'r'), T('рейш', 'reish', 'Rejsch')),
   ],
   [
     TL('שׁ', 'שִׁין', T('шин', 'shin', 'Schin'), T('ш', 'sh', 'sch')),
