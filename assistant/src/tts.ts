@@ -530,8 +530,9 @@ function wav(pieces: Pcm[]): Uint8Array {
   const rate = pieces[0].rate;
   const gap = roomTone(Math.round(rate * JOIN_PAUSE));
   const all = pieces.flatMap((p, i) => {
-    // a dropout's edges are softened in every piece — the click is the jump to zero, not the hole (see healDropouts)
-    const s = healDropouts(pieces.length > 1 ? fade(trim(p.pcm), rate) : p.pcm, rate);
+    // a dropout's edges are softened in every piece — the click is the jump to zero, not the hole (see healDropouts);
+    // a single take is faded too: Gemini often starts at full loudness, and the player's start is then a click (14.12.2026)
+    const s = healDropouts(pieces.length > 1 ? fade(trim(p.pcm), rate) : fade(p.pcm, rate), rate);
     return i ? [gap, s] : [s];
   });
   const joined = new Int16Array(all.reduce((s, x) => s + x.length, 0));

@@ -299,3 +299,66 @@ export function declick(pcm: Int16Array, rate: number): Int16Array {
   }
   return out;
 }
+
+/**
+ * Soft edges for playback (owner, 14.12.2026: «то нормально, то щелкает, даже на коротких звуках»): a recording of Gemini
+ * often starts right at full loudness — «Хаф» of «Алеф-бет» has 13 473 of 32 767 in its first 6 ms — and the player starts
+ * from silence, so the first sample is a jump: a click at the start of the sound. Here a WAV (16-bit PCM) gets 50 ms of
+ * silence before it (a phone's output that has just woken does not swallow or pop the first sound) and a 15 ms fade in
+ * and out. Done by the page on every file it plays (src/core/listen.ts, src/core/heSpeech.ts), so the stored recordings
+ * need no new take; anything else (not a 16-bit PCM WAV) is returned as it is.
+ */
+export function softEdges(file: Uint8Array): Uint8Array {
+  if (file.length < 44) return file;
+  const v = new DataView(file.buffer, file.byteOffset, file.byteLength);
+  const tag = (o: number) => String.fromCharCode(file[o], file[o + 1], file[o + 2], file[o + 3]);
+  if (tag(0) !== 'RIFF' || tag(8) !== 'WAVE') return file;
+  let o = 12, rate = 0, ch = 0, fmt = 0, bits = 0, data = -1, size = 0;
+  while (o + 8 <= file.length) {
+    const id = tag(o), n = v.getUint32(o + 4, true);
+    if (id === 'fmt ') {
+      fmt = v.getUint16(o + 8, true);
+      ch = v.getUint16(o + 10, true);
+      rate = v.getUint32(o + 12, true);
+      bits = v.getUint16(o + 22, true);
+    }
+    if (id === 'data') {
+      data = o + 8;
+      size = Math.min(n, file.length - data);
+      break;
+    }
+    o += 8 + n + (n & 1);
+  }
+  if (fmt !== 1 || bits !== 16 || ch < 1 || !rate || data < 0) return file;
+  const frames = Math.floor(size / (2 * ch));
+  const pcm = new Int16Array(frames * ch);
+  for (let i = 0; i < pcm.length; i++) pcm[i] = v.getInt16(data + 2 * i, true);
+  const ramp = Math.min(Math.round(rate * 0.015), frames >> 1);
+  for (let i = 0; i < ramp; i++) {
+    const g = Math.sin(((i + 0.5) / ramp) * (Math.PI / 2)) ** 2;
+    for (let c = 0; c < ch; c++) {
+      pcm[i * ch + c] = Math.round(pcm[i * ch + c] * g);
+      const e = (frames - 1 - i) * ch + c;
+      pcm[e] = Math.round(pcm[e] * g);
+    }
+  }
+  const lead = Math.round(rate * 0.05) * ch;
+  const bytes = (lead + pcm.length) * 2;
+  const out = new Uint8Array(44 + bytes);
+  const w = new DataView(out.buffer);
+  const put = (at: number, s: string) => [...s].forEach((c, i) => w.setUint8(at + i, c.charCodeAt(0)));
+  put(0, 'RIFF');
+  w.setUint32(4, 36 + bytes, true);
+  put(8, 'WAVEfmt ');
+  w.setUint32(16, 16, true);
+  w.setUint16(20, 1, true);
+  w.setUint16(22, ch, true);
+  w.setUint32(24, rate, true);
+  w.setUint32(28, rate * ch * 2, true);
+  w.setUint16(32, ch * 2, true);
+  w.setUint16(34, 16, true);
+  put(36, 'data');
+  w.setUint32(40, bytes, true);
+  for (let i = 0; i < pcm.length; i++) w.setInt16(44 + 2 * (lead + i), pcm[i], true);
+  return out;
+}
