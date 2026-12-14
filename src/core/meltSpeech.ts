@@ -6,7 +6,7 @@
  * Имена — как при учёбе (Ашем, Элоким — `heSpoken`), знаки кантилляции не читаются.
  */
 import { useEffect, useReducer, useRef } from 'react';
-import { partHash } from './speech';
+import { SOUND, partHash, softEdges } from './speech';
 import { heSpoken } from './tanakhNarration';
 import { speakHe, useHeVoice } from './heSpeech';
 
@@ -23,9 +23,10 @@ function recording(slug: string, text: string): Promise<string> {
   let p = ready.get(key);
   if (!p) {
     p = partHash('he', text)
-      .then((h) => fetch(`${BASE}/tts/he/${slug}/${h}.wav`))
-      .then((r) => (r.ok ? r.blob() : Promise.reject(new Error(String(r.status)))))
-      .then((b) => URL.createObjectURL(b));
+      .then((h) => fetch(`${BASE}/tts/he/${slug}/${h}.wav?c=${SOUND}`))
+      .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
+      // soft edges: a sound that starts at full loudness clicks as the player starts (src/core/speech.ts, softEdges)
+      .then((b) => URL.createObjectURL(new Blob([softEdges(new Uint8Array(b)) as BlobPart], { type: 'audio/wav' })));
     p.catch(() => ready.delete(key));
     ready.set(key, p);
   }

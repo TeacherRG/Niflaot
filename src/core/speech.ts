@@ -308,6 +308,14 @@ export function declick(pcm: Int16Array, rate: number): Int16Array {
  * and out. Done by the page on every file it plays (src/core/listen.ts, src/core/heSpeech.ts), so the stored recordings
  * need no new take; anything else (not a 16-bit PCM WAV) is returned as it is.
  */
+/**
+ * The version of the recorded sound, `?c=` of every recording's address (the worker ignores it). The browser keeps a recording a
+ * year (immutable), so a sound cleaned on the server reaches a listener who has the old file only under a new address.
+ * Every voice of the site sends it — «Слушать», «Святой язык», «Тающий стих», «Хедер» (14.12.2026: the last three sent none,
+ * and the phone kept playing the files of November with their clicks, while the server already had clean ones).
+ */
+export const SOUND = 6;
+
 export function softEdges(file: Uint8Array): Uint8Array {
   if (file.length < 44) return file;
   const v = new DataView(file.buffer, file.byteOffset, file.byteLength);
