@@ -3868,6 +3868,7 @@ const he: Partial<Messages> = {
   'lib.blitzBest': "שיא חדש!",
   'lib.trainH': "אימונים",
   'lib.progH': "ההתקדמות שלכם",
+  'lib.progMore': "פרטי ההתקדמות והתעודות",
   'lib.statExams': "מבחנים עברתם",
   'lib.statDue': "לחזור היום",
   'lib.tab.learn': "לימוד",

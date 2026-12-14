@@ -259,10 +259,12 @@ function Home({ lib, store, kids, due, onRun, onCheck, onStore }: { lib: Library
       </header>
 
       <section className="lib-hero" aria-label={t('lib.progH')}>
-        <div className="lib-prog">
+        <a className="lib-prog" href="#/academy/f/library" title={t('lib.progMore')}>
           <p className="lib-prog-top">
             <b>{t('lib.progH')}</b>
-            <span>{pct}%</span>
+            <span>
+              {pct}% <i aria-hidden="true">›</i>
+            </span>
           </p>
           <span className="lib-bar" aria-hidden="true">
             <span style={{ width: `${pct}%` }} />
@@ -280,7 +282,7 @@ function Home({ lib, store, kids, due, onRun, onCheck, onStore }: { lib: Library
               </li>
             )}
           </ul>
-        </div>
+        </a>
         {p.finished ? (
           <a className="lib-cert" href={`#/academy/lib-${lib.id}${kids ? '-k' : ''}`}>
             <span aria-hidden="true">🎓</span>

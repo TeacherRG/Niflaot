@@ -4011,6 +4011,7 @@ const en: Messages = {
   'lib.blitzBest': "A new record!",
   'lib.trainH': "Training",
   'lib.progH': "Your progress",
+  'lib.progMore': "Progress details and certificates",
   'lib.statExams': "exams passed",
   'lib.statDue': "to review today",
   'lib.tab.learn': "Study",

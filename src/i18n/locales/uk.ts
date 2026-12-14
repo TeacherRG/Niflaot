@@ -4034,6 +4034,7 @@ const uk: Partial<Messages> = {
   'lib.blitzBest': "Новий рекорд!",
   'lib.trainH': "Тренування",
   'lib.progH': "Ваш поступ",
+  'lib.progMore': "Подробиці поступу та сертифікати",
   'lib.statExams': "іспитів складено",
   'lib.statDue': "повторити сьогодні",
   'lib.tab.learn': "Навчання",
