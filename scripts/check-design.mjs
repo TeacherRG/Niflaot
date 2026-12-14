@@ -4,7 +4,7 @@
  * no horizontal scroll of the page; buttons and link-buttons ≥ 44 × 44 px (a link inside a sentence does not count);
  * text ≥ 12 px; at most one primary button (`.btn` without `ghost`) on the first screen; no JavaScript errors;
  * a toggle (`aria-expanded`) has an arrow or words. Each finding: page, width, what and where.
- * Run: node scripts/check-design.mjs [route…]   (SHOTS=<folder> — screenshots; PORT=<n> — the port of vite).
+ * Run: node scripts/check-design.mjs [route[@kids]…]   (SHOTS=<folder> — screenshots; PORT=<n> — the port of vite).
  * Not in `npm run check`: it needs a browser.
  */
 import { spawn, execSync } from 'node:child_process';
@@ -27,7 +27,10 @@ const ROUTES = [
 ];
 const WIDTHS = [360, 375, 390, 412, 430];
 const only = process.argv.slice(2);
-const routes = only.length ? ROUTES.filter(([r]) => only.includes(r)) : ROUTES;
+// a route that is not in ROUTES is checked as it is: `#/neviim` (adults) or `#/neviim@kids`
+const routes = only.length
+  ? only.flatMap((a) => { const [r, m] = a.split('@'); const known = ROUTES.filter(([x, mode]) => x === r && (!m || mode === m)); return known.length ? known : [[r, m || 'adults', {}]]; })
+  : ROUTES;
 
 const kid = spawn('npx', ['vite', '--port', String(SITE), '--strictPort'], { stdio: 'ignore', detached: true });
 const stop = () => { try { process.kill(-kid.pid, 'SIGTERM'); } catch {} };
