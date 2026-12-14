@@ -4107,6 +4107,7 @@ const ru = {
   'lib.blitzBest': "Новый рекорд!",
   'lib.trainH': "Тренировки",
   'lib.progH': "Ваш прогресс",
+  'lib.progMore': "Подробности прогресса и сертификаты",
   'lib.statExams': "экзаменов сдано",
   'lib.statDue': "повторить сегодня",
   'lib.tab.learn': "Учёба",
