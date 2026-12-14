@@ -37,6 +37,17 @@ const codex = (book: string, ref: string) =>
     .replace(/יְהוָה/g, 'ה׳')
     .trim();
 const SRC: Record<string, string> = { tora: codex('Deuteronomy', '33:4'), vayikra: codex('Leviticus', '1:1') };
+// пирог и яйцо — из отрывков дня Пророков (Tanach with Nikkud): Имя אֲדֹנָי יְהוִה → אֲדֹ-נָי ה׳
+const navi = (date: string, b: string, c: number, vs: number[]) => {
+  const d = JSON.parse(readFileSync(`public/tanakh/${date}.json`, 'utf8')) as { neviim: { verses: { b: string; c: number; v: number; he: string }[] } };
+  return vs
+    .map((v) => d.neviim.verses.find((x) => x.b === b && x.c === c && x.v === v)!.he.replace(/׃$/, ''))
+    .join(' ')
+    .replace(/אֲדֹנָי יְהֹוִה|אֲדֹנָי יְהוִה/g, 'אֲדֹ-נָי ה׳');
+};
+SRC.cake = navi('2028-06-20', 'isaiah', 50, [4, 5]);
+SRC.egg = navi('2029-01-04', 'ezekiel', 3, [3]);
+if (CH_VERSES.filter((v) => v.listen).length !== 2) fail('two listening cards');
 
 for (const v of CH_VERSES) {
   if (SRC[v.id] && SRC[v.id].normalize('NFD') !== v.full.normalize('NFD')) fail(`${v.id}: text ≠ codex\n  ${v.full}\n  ${SRC[v.id]}`);
@@ -92,6 +103,10 @@ if (s.m[id][0] !== 2 || s.m[id][1] !== 112) fail('forgot → one box down, tomor
 // путь стиха: все кусочки, все фразы, весь стих
 for (let vi = 0; vi < CH_VERSES.length; vi++) {
   const v = CH_VERSES[vi];
+  if (v.listen) {
+    if (nextNew(emptyStore(), vi) || verseLesson(emptyStore(), vi, 1)[0]?.k !== 'listen' || !v.note) fail(`${v.id}: a listening card`);
+    continue;
+  }
   let x = emptyStore();
   const seq: string[] = [];
   for (let k = 0; k < 40; k++) {

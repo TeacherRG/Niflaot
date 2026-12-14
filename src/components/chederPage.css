@@ -121,7 +121,7 @@ html:has(.chd) .top { flex: none; }
 }
 
 /* выбор стиха */
-.chd-verses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 1fr auto; gap: 12px; }
+.chd-verses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 1fr auto auto; gap: 12px; }
 .chd-vcard {
   min-height: 0;
   display: flex;
@@ -364,3 +364,16 @@ html:has(.chd) .top { flex: none; }
 .chd-show:has(.chd-opts) .chd-big.letter { font-size: min(34cqh, 40cqw); }
 .chd-where { width: min(60%, 240px); height: 8px; border-radius: 4px; background: #e2e8f0; overflow: hidden; }
 .chd-where i { display: block; height: 100%; background: #4a2a9a; border-radius: 4px; }
+
+/* карточки «Слушаем» (пирог, яйцо) — две рядом, под просьбой */
+.chd-vcard.side.listen { grid-column: auto; background: linear-gradient(160deg, #fff1f6, #f6c9d8); }
+.chd-vcard.listen .chd-vhe { display: none; }
+/* длинный стих — мельче, чтобы весь был на экране */
+.chd-chunks.long { font-size: max(18px, min(7.5cqh, 6.5cqw)); gap: 4px 6px; }
+/* телефон боком: три стиха в ряд, под ними — две карточки «Слушаем» */
+@media (max-height: 520px) {
+  .chd-verses { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: 1fr auto; gap: 8px; }
+  .chd-vcard,
+  .chd-vcard.side { grid-column: span 2; }
+  .chd-vcard.side.listen { grid-column: span 3; }
+}
