@@ -967,7 +967,16 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
     setView(next);
     saveView(next);
   };
-  const [playerMin, setPlayerMin] = useState(false);
+  /* folded by default — a small ▶ in the bottom-left corner that does not cover the text; the reader's choice is kept on this device */
+  const [playerMin, setPlayerMinState] = useState(() => {
+    try { return localStorage.getItem('niflaot:siddur-player-min') !== '0'; } catch { return true; }
+  });
+  const setPlayerMin = (next: (m: boolean) => boolean) =>
+    setPlayerMinState((m) => {
+      const v = next(m);
+      try { localStorage.setItem('niflaot:siddur-player-min', v ? '1' : '0'); } catch { /* private mode */ }
+      return v;
+    });
   const scrollTo = (id: string) => {
     const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
     document.getElementById(id)?.scrollIntoView({ behavior, block: 'start' });
