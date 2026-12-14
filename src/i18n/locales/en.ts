@@ -4142,7 +4142,7 @@ const en: Messages = {
   "ps.loadError": "The lesson could not be loaded. Check your connection and reload the page.",
   "ps.prev": "Previous pasuk",
   "ps.next": "Next pasuk",
-  "ps.note": "The sources are retold from their texts; not yet checked by a rabbi.",
+  "ps.note": "The sources are retold from their texts.",
   "ps.puzzle": "🧩 Put the pasuk together, right to left",
   "ps.puzzleHow": "Tap the words in order — the first word is on the right, as in a Torah scroll.",
   "ps.puzzleDone": "Mazal tov! The pasuk is complete.",
