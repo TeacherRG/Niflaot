@@ -741,9 +741,12 @@ export function TanakhPage({ section, date }: { section: Section; date?: string 
           {/* под отрывком — блоки, которые раскрываются по нажатию: граф раскрыт, остальное свёрнуто (выбор помнится) */}
           {sec && !plan.annual && (
             <div className="tk-folds">
-              <Fold id="graph" title={t('graph.title')} open>
-                <VersesGraph verses={sec.verses} atlas={atlas} keys={keys} />
-              </Fold>
+              {/* граф — только в Невиим (владелец, 14.12.2026: «убери граф с Ктувим») */}
+              {section === 'neviim' && (
+                <Fold id="graph" title={t('graph.title')} open>
+                  <VersesGraph verses={sec.verses} atlas={atlas} keys={keys} />
+                </Fold>
+              )}
               {/* в Теґилим «Кто и где» не нужен (владелец, 06.12.2026) */}
               {!sec.verses.every((v) => v.b === 'psalms') && (
                 <Fold id="atlas" title={t('atlas.title')} he="מִי וְאֵיפֹה" open={false}>

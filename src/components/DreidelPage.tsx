@@ -202,7 +202,7 @@ function HomeLinks() {
   const { t } = useI18n();
   return (
     <div className="dreidel-ways">
-      <a className="btn" href="#/dreidel/solo" title={t('dr.soloP')}><IconScreen />{t('dr.solo')}</a>
+      <a className="btn ghost" href="#/dreidel/solo" title={t('dr.soloP')}><IconScreen />{t('dr.solo')}</a>
       <RulesLink />
     </div>
   );
@@ -1181,8 +1181,8 @@ function DreidelOffline({ kind, home }: { kind: 'bots' | 'local'; home?: boolean
       <GameBoard view={view} me offline={kind} onSpin={() => current && spin(current.pid)} onSettled={settled} />
       <div className="dreidel-host-actions">
         {room.phase === 'final' && <button className="btn dreidel-primary" onClick={play}>{t('dr.again')}</button>}
-        {local && <button className="btn" onClick={addPlayer}>{t('dr.addPlayer')}</button>}
-        <button className="btn" onClick={() => setRoom(null)}>{t('dr.newGame')}</button>
+        {local && <button className="btn ghost" onClick={addPlayer}>{t('dr.addPlayer')}</button>}
+        <button className="btn ghost" onClick={() => setRoom(null)}>{t('dr.newGame')}</button>
       </div>
       {home && <HomeLinks />}
       {hintNode}
