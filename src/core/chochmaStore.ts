@@ -71,6 +71,16 @@ export interface ChStore {
   fx: Record<string, number>;
   /** контрольные: номер занятия → % верных */
   ctl: Record<string, number>;
+  /** профиль знаний (входная диагностика, src/core/chochmaDiag.ts): блок → [уровень 0–3, когда пройден (с)];
+   * отдельно от способностей — уровней заданий */
+  kp?: Partial<Record<KBlock, [number, number]>>;
+}
+/** блоки диагностики знаний — как `BLOCKS` в chochmaDiag.ts (здесь — без него: хранилище берёт и сервер) */
+export type KBlock = 'heb' | 'cal' | 'tan' | 'teh' | 'read';
+export const KBLOCKS: KBlock[] = ['heb', 'cal', 'tan', 'teh', 'read'];
+/** записать итог блока */
+export function setKnowledge(s: ChStore, b: KBlock, level: number, ts = nowSec()): ChStore {
+  return { ...s, kp: { ...s.kp, [b]: [Math.max(0, Math.min(3, Math.round(level))), ts] } };
 }
 export const emptyStore = (): ChStore => ({ lv: {}, mx: {}, d: {}, od: [], n: 0, ld: [], mk: [], fx: {}, ctl: {} });
 const nowSec = () => Math.floor(Date.now() / 1000);
@@ -144,6 +154,11 @@ export function normStore(v: unknown): ChStore {
   s.mk = s.mk.filter((m) => !(s.fx[mkKey(m)] >= (m[3] ?? 0)));
   if (o.ctl && typeof o.ctl === 'object')
     for (const [k, x] of Object.entries(o.ctl)) if (/^\d+$/.test(k) && typeof x === 'number' && x >= 0 && x <= 100) s.ctl[k] = x;
+  if (o.kp && typeof o.kp === 'object')
+    for (const b of KBLOCKS) {
+      const e = (o.kp as Record<string, unknown>)[b];
+      if (Array.isArray(e) && e.length === 2 && Number.isInteger(e[0]) && e[0] >= 0 && e[0] <= 3 && typeof e[1] === 'number' && Number.isFinite(e[1])) (s.kp ??= {})[b] = [e[0], e[1]];
+    }
   // самый высокий — и из дней (старая запись без mx), и не ниже нынешнего
   for (const t of TASKS) {
     const m = Math.max(s.mx[t] ?? 0, s.lv[t] ?? 0, ...Object.values(s.d).map((x) => x[t]?.[2] ?? 0));
@@ -255,6 +270,13 @@ export function mergeChochma(a: ChStore, b: ChStore): ChStore {
     .sort((x, y) => byTime(x, y) || (mkKey(x) < mkKey(y) ? -1 : 1))
     .slice(-MISTAKES_MAX);
   for (const k of new Set([...Object.keys(a.ctl), ...Object.keys(b.ctl)])) out.ctl[k] = Math.max(a.ctl[k] ?? 0, b.ctl[k] ?? 0);
+  // профиль знаний: по блоку — более поздняя диагностика (при равном времени — больший уровень: слияние перестановочно)
+  for (const k of KBLOCKS) {
+    const x = a.kp?.[k];
+    const y = b.kp?.[k];
+    const e = !x ? y : !y ? x : y[1] > x[1] || (y[1] === x[1] && y[0] > x[0]) ? y : x;
+    if (e) (out.kp ??= {})[k] = e;
+  }
   return compact(out);
 }
 

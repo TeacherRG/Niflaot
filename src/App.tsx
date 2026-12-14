@@ -372,7 +372,7 @@ function Site() {
           ) : slug === 'melt' ? (
             <MeltPage key={route} id={view || undefined} n={variant} />
           ) : slug === 'chochma' && chochmaShown() ? (
-            <ChochmaPage key={route} view={view || undefined} />
+            <ChochmaPage key={route} view={view || undefined} variant={variant || undefined} />
           ) : slug === 'books' && view === 'quartets' ? (
             <LibraryQuartets />
           ) : slug === 'books' ? (

@@ -261,3 +261,29 @@
 }
 .hp-tier-n{color:color-mix(in srgb,var(--gold-deep) 80%,#000)}
 a.hp-btn{text-decoration:none}
+
+/* входная диагностика знаний и «Мои знания Торы» */
+.hp-dg-offer{margin:0 0 18px;padding:16px 18px;border:2px solid var(--gold);border-radius:16px;background:var(--gold-soft, #fdf6e3)}
+.hp-dg-offer h2{margin:0 0 6px;font-size:19px}
+.hp-dg-offer p{margin:0 0 10px}
+.hp-dg-note{font-size:13px;color:var(--muted);margin:8px 0 0 !important}
+.hp-dg-show{font-size:44px;text-align:center;margin:6px 0 12px;line-height:1.5}
+.hp-dg-he{font-size:24px;line-height:1.6}
+.hp-dg-n{font-size:22px}
+.hp-dg-read{font-size:18px}
+.hp-dg-ref{font-size:13px;color:var(--muted);text-align:center;margin:-4px 0 10px}
+.hp-dg-step{margin-inline-start:auto;font-size:13px;color:var(--muted)}
+.hp-kp-sec{margin:0 0 22px}
+.hp-kp{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}
+.hp-kp li{display:grid;grid-template-columns:34px 1fr auto auto;align-items:center;gap:4px 10px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card, #fff)}
+.hp-kp li.none{opacity:.75}
+.hp-kp-l{grid-row:span 2;font-size:24px;color:var(--tchelet-deep);text-align:center}
+.hp-kp-name{font-weight:600;text-align:start}
+.hp-kp-lv{font-size:14px;color:var(--muted);text-align:end}
+.hp-kp .hp-bar{grid-column:2 / 4}
+.hp-kp-btn{grid-row:span 2;grid-column:4;grid-row-start:1;font:inherit;font-size:13px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:none;cursor:pointer;color:inherit}
+.hp-why-h{margin:10px 0 4px;font-weight:600}
+.hp-why{margin:0 0 8px;padding-inline-start:20px}
+.hp-why li.on{font-weight:600}
+.hp-src{font-size:13px;margin:8px 0 0;color:var(--muted)}
+.hp-src a{color:inherit}
