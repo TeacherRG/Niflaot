@@ -8,6 +8,7 @@
  */
 import { SOUND, partHash, softEdges } from './speech';
 import { ashkenazi, type Pron } from './cheder';
+import { softStop, steady } from './audioOut';
 
 /** произношение иврита: «a» — ашкеназское (по умолчанию), «s» — сефардское; ставит страница из настроек родителя */
 let pron: Pron = 'a';
@@ -50,9 +51,8 @@ export function onSpeaking(f: (on: boolean) => void) {
 
 export function stopCheder() {
   turn++;
-  try {
-    audio?.pause();
-  } catch {}
+  // плавно: оборванная на середине волна — щелчок (src/core/audioOut.ts)
+  softStop(audio);
   try {
     if (canSpeak()) speechSynthesis.cancel();
   } catch {}
@@ -118,6 +118,7 @@ export function say(text: string, slow = false, lang: ChLang = 'he'): Promise<vo
         a.playbackRate = slow ? 0.8 : 1;
         a.onended = finish;
         a.onerror = finish;
+        steady(a);
         a.play().catch(finish);
       },
       () => {

@@ -9,6 +9,7 @@ import { useEffect, useReducer, useRef } from 'react';
 import { SOUND, partHash, softEdges } from './speech';
 import { heSpoken } from './tanakhNarration';
 import { speakHe, useHeVoice } from './heSpeech';
+import { softStop, steady } from './audioOut';
 
 const BASE = (import.meta.env?.VITE_ASSISTANT_URL ?? '').replace(/\/$/, '');
 
@@ -48,7 +49,7 @@ const tell = (s: SayState, who: number) => {
 /** stop whatever a verse is saying */
 export function stopMelt() {
   turn++;
-  audio?.pause();
+  softStop(audio);
   try {
     speechSynthesis?.cancel();
   } catch {}
@@ -76,6 +77,7 @@ function say(textId: string, he: string): number {
     audio ??= new Audio();
     audio.src = url;
     audio.onended = () => tell('idle', me);
+    steady(audio);
     audio.play().then(
       () => tell('play', me),
       () => tell('idle', me),
