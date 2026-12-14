@@ -500,6 +500,8 @@ export const DOVE = {
   remember: D('А ты помнишь, как это сказать?', 'Do you remember how to say it?', 'Weißt du noch, wie man das sagt?'),
   self: D('А теперь попробуй сам!', 'Now try it by yourself!', 'Jetzt versuch es ganz allein!'),
   whatNext: D('А что дальше?', 'And what comes next?', 'Und wie geht es weiter?'),
+  fromStart: D('Слушаем с самого начала!', "Let's listen from the very beginning!", 'Wir hören von ganz vorne!'),
+  newWord: D('А теперь — новое слово!', 'And now — a new word!', 'Und jetzt — ein neues Wort!'),
   letter: D('Это буква', 'This is the letter', 'Das ist der Buchstabe'),
   where: D('Где буква', 'Where is the letter', 'Wo ist der Buchstabe'),
   same: D('Найди такую же букву!', 'Find the same letter!', 'Finde denselben Buchstaben!'),
