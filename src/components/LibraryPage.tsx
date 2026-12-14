@@ -202,6 +202,30 @@ export function LibraryPage({ view }: { view?: string }) {
 }
 
 /** the course page: the progress, the two ways, the review and the five shelves */
+type Tab = 'learn' | 'shelves' | 'train';
+const TAB_KEY = 'niflaot:library-tab';
+const readTab = (): Tab => {
+  try {
+    const v = localStorage.getItem(TAB_KEY);
+    return v === 'shelves' || v === 'train' ? v : 'learn';
+  } catch {
+    return 'learn';
+  }
+};
+
+/** what «Продолжить» will open, in words: «Полка 2 «Гаоны и ришоним» · Знакомство: книги 1–4» */
+function runLabel(lib: Library, run: Run, kids: boolean, t: T, lang: Lang): string {
+  if (run.kind === 'review') return t('lib.review');
+  if (!('shelf' in run) || run.shelf === undefined) return '';
+  const head = t('lib.shelfN', { n: run.shelf + 1, total: lib.shelves.length }) + ' «' + lib.shelves[run.shelf].t[lang] + '»';
+  if (run.kind === 'exam') return `${head} · ${t('lib.exam')}`;
+  if (run.kind === 'lesson') {
+    const ref = lessonsOf(lib, run.shelf, kids)[run.idx];
+    if (ref) return `${head} · ${t(lessonT(ref, kids) as never, introRange(lib, run.shelf, kids, ref))}`;
+  }
+  return head;
+}
+
 function Home({ lib, store, kids, due, onRun, onCheck, onStore }: { lib: Library; store: LibStore; kids: boolean; due: number; onRun: (r: Run) => void; onCheck: () => void; onStore: (s: LibStore) => void }) {
   const { t, locale } = useI18n();
   const lang = locale as Lang;
@@ -209,6 +233,18 @@ function Home({ lib, store, kids, due, onRun, onCheck, onStore }: { lib: Library
   const started = p.learned > 0 || Object.keys(store.l).some((k) => k.startsWith(lib.id + ':')) || Object.keys(store.L ?? {}).some((k) => k.startsWith(lib.id + ':')) || p.exams.some(Boolean) || Object.keys(store.p ?? {}).length > 0;
   const knows = p.passed > 0 || lib.shelves.some((_, i) => placed(store, lib, i, kids));
   const next = nextStep(lib, store, kids);
+  const cur = currentShelf(lib, store, kids);
+  const [tab, setTabState] = useState<Tab>(readTab);
+  const setTab = (v: Tab) => {
+    setTabState(v);
+    try {
+      localStorage.setItem(TAB_KEY, v);
+    } catch {
+      /* private mode */
+    }
+  };
+  const pct = Math.round((100 * p.learned) / Math.max(1, p.books));
+  const card = (b: LibBook) => <BookCard lib={lib} b={b} kids={kids} learned={bookLearned(store, b)} />;
   return (
     <>
       <header className="lib-head">
@@ -220,97 +256,144 @@ function Home({ lib, store, kids, due, onRun, onCheck, onStore }: { lib: Library
           </span>
         </h1>
         <p className="lib-lead">{t(kids ? 'lib.leadKids' : 'lib.lead', { books: p.books, shelves: p.shelves })}</p>
-        <ul className="lib-stats">
-          <li>
-            <b>
-              {p.learned}
-              <small>/{p.books}</small>
-            </b>
-            <span>{t('lib.statBooks')}</span>
-          </li>
-          <li>
-            <b>
-              {p.passed}
-              <small>/{p.shelves}</small>
-            </b>
-            <span>{t('lib.statShelves')}</span>
-          </li>
-          <li>
-            <b>{p.next >= 0 ? lib.shelves[p.next].t[lang] : '🎓'}</b>
-            <span>{t(p.next >= 0 ? 'lib.statNext' : 'lib.statDone')}</span>
-          </li>
-        </ul>
-        <div className="lib-ways">
-          <button type="button" className="btn lib-way" onClick={() => onRun(next)}>
-            <b>{t(started ? 'lib.continue' : 'lib.learn')}</b>
-            <small>{t(started ? 'lib.continueSub' : 'lib.learnSub')}</small>
-          </button>
-          <button type="button" className="btn ghost lib-way" onClick={onCheck}>
-            <b>{t('lib.know')}</b>
-            <small>{t('lib.knowSub')}</small>
-          </button>
-        </div>
-        {!started && (
-          <button type="button" className="btn lib-place-btn" onClick={() => onRun({ kind: 'placement' })}>
-            <b>🧭 {t('lib.placeT')}</b>
-            <small>{t('lib.placeP')}</small>
-          </button>
-        )}
-        <AddCourse course="library" />
       </header>
-      <LevelLine store={store} onStore={onStore} />
 
-      {due > 0 && (
-        <button type="button" className="lib-review" onClick={() => onRun({ kind: 'review' })}>
-          <span aria-hidden="true">↻</span>
-          <b>{t('lib.reviewT', { n: due })}</b>
-          <small>{t('lib.reviewP')}</small>
-        </button>
-      )}
-      <BookOfDay lib={lib} store={store} kids={kids} onStore={onStore} />
-      <section className="lib-train">
-        <h2>{t('lib.trainH')}</h2>
-        <a className="lib-train-btn" href="#/book-groups">
-          <span aria-hidden="true">📚</span>
-          <b>{t('lib.bgT')}</b>
-          <small>{t('lib.bgP')}</small>
-        </a>
-        <a className="lib-train-btn" href="#/books/quartets">
-          <span aria-hidden="true">🖨</span>
-          <b>{t('lib.qtT')}</b>
-          <small>{t('lib.qtP')}</small>
-        </a>
-        {knows && (
-          <button type="button" className="lib-train-btn" onClick={() => onRun({ kind: 'blitz' })}>
-            <span aria-hidden="true">⚡</span>
-            <b>{t('lib.blitzT', { sec: BLITZ_SEC })}</b>
-            <small>{store.bz ? t('lib.blitzP', { best: store.bz }) : t('lib.blitzP0')}</small>
-          </button>
-        )}
-      </section>
-      {p.finished && (
-        <a className="lib-cert" href={`#/academy/lib-${lib.id}${kids ? '-k' : ''}`}>
-          <span aria-hidden="true">🎓</span>
-          <b>{t('lib.certT')}</b>
-          <small>{t('lib.certOpen')} →</small>
-        </a>
-      )}
-
-      <LibraryTree lib={lib} store={store} card={(b) => <BookCard lib={lib} b={b} kids={kids} learned={bookLearned(store, b)} />} />
-      <ol className="lib-shelves">
-        {lib.shelves.map((s, i) => (
-          <Fragment key={i}>
-            {s.section && (
-              <li className="lib-section">
-                <small>{t('lib.section')}</small>
-                <b>{s.section[locale as Lang]}</b>
+      <section className="lib-hero" aria-label={t('lib.progH')}>
+        <div className="lib-prog">
+          <p className="lib-prog-top">
+            <b>{t('lib.progH')}</b>
+            <span>{pct}%</span>
+          </p>
+          <span className="lib-bar" aria-hidden="true">
+            <span style={{ width: `${pct}%` }} />
+          </span>
+          <ul className="lib-meters">
+            <li>
+              <b>{p.learned}</b>/{p.books} {t('lib.statBooks')}
+            </li>
+            <li>
+              <b>{p.passed}</b>/{p.shelves} {t('lib.statExams')}
+            </li>
+            {due > 0 && (
+              <li className="due">
+                <b>{due}</b> {t('lib.statDue')}
               </li>
             )}
-            <ShelfCard lib={lib} shelf={i} store={store} kids={kids} onRun={onRun} />
-          </Fragment>
+          </ul>
+        </div>
+        {p.finished ? (
+          <a className="lib-cert" href={`#/academy/lib-${lib.id}${kids ? '-k' : ''}`}>
+            <span aria-hidden="true">🎓</span>
+            <b>{t('lib.certT')}</b>
+            <small>{t('lib.certOpen')} →</small>
+          </a>
+        ) : (
+          <button type="button" className="btn lib-go" onClick={() => onRun(next)}>
+            <b>{t(started ? 'lib.continue' : 'lib.learn')}</b>
+            <small>{started ? runLabel(lib, next, kids, t, lang) : t('lib.learnSub')}</small>
+          </button>
+        )}
+        <div className="lib-alt">
+          {!started && (
+            <button type="button" className="lib-link" onClick={() => onRun({ kind: 'placement' })}>
+              🧭 {t('lib.placeT')}
+            </button>
+          )}
+          <button type="button" className="lib-link" onClick={onCheck}>
+            {t('lib.know')} →
+          </button>
+        </div>
+        <AddCourse course="library" />
+      </section>
+
+      <nav className="lib-tabs" aria-label={lib.title[lang]}>
+        {(['learn', 'shelves', 'train'] as Tab[]).map((k) => (
+          <button key={k} type="button" className={tab === k ? 'on' : ''} aria-pressed={tab === k} onClick={() => setTab(k)}>
+            {t(`lib.tab.${k}` as never)}
+          </button>
         ))}
-      </ol>
-      <p className="lib-note">{t('lib.note')}</p>
+      </nav>
+
+      {tab === 'learn' && (
+        <div className="lib-pane">
+          {due > 0 && (
+            <button type="button" className="lib-review" onClick={() => onRun({ kind: 'review' })}>
+              <span aria-hidden="true">↻</span>
+              <b>{t('lib.reviewT', { n: due })}</b>
+              <small>{t('lib.reviewP')}</small>
+              <i aria-hidden="true">→</i>
+            </button>
+          )}
+          {cur >= 0 && (
+            <>
+              <h2 className="lib-h2">{t('lib.nowShelf')}</h2>
+              <ol className="lib-shelves">
+                <ShelfCard lib={lib} shelf={cur} store={store} kids={kids} onRun={onRun} open />
+              </ol>
+            </>
+          )}
+          <BookOfDay lib={lib} store={store} kids={kids} onStore={onStore} />
+          <LevelLine store={store} onStore={onStore} />
+          <p className="lib-more">
+            <button type="button" className="lib-link" onClick={() => setTab('shelves')}>
+              {t('lib.allShelves', { n: p.shelves })} →
+            </button>
+          </p>
+        </div>
+      )}
+
+      {tab === 'shelves' && (
+        <div className="lib-pane">
+          <LibraryTree lib={lib} store={store} card={card} folded />
+          <ol className="lib-shelves">
+            {lib.shelves.map((s, i) => (
+              <Fragment key={i}>
+                {s.section && (
+                  <li className="lib-section">
+                    <small>{t('lib.section')}</small>
+                    <b>{s.section[locale as Lang]}</b>
+                  </li>
+                )}
+                <ShelfCard lib={lib} shelf={i} store={store} kids={kids} onRun={onRun} open={i === cur} />
+              </Fragment>
+            ))}
+          </ol>
+          <p className="lib-note">{t('lib.note')}</p>
+        </div>
+      )}
+
+      {tab === 'train' && (
+        <div className="lib-pane lib-train">
+          <p className="lib-sub">{t('lib.trainP')}</p>
+          <button type="button" className={`lib-train-btn${knows ? ' main' : ' off'}`} onClick={() => knows && onRun({ kind: 'blitz' })} aria-disabled={!knows}>
+            <span aria-hidden="true">⚡</span>
+            <b>{t('lib.blitzT', { sec: BLITZ_SEC })}</b>
+            <small>{knows ? (store.bz ? t('lib.blitzP', { best: store.bz }) : t('lib.blitzP0')) : t('lib.blitzLocked')}</small>
+          </button>
+          <a className="lib-train-btn" href="#/book-groups">
+            <span aria-hidden="true">📚</span>
+            <b>{t('lib.bgT')}</b>
+            <small>{t('lib.bgP')}</small>
+          </a>
+          {due > 0 && (
+            <button type="button" className="lib-train-btn" onClick={() => onRun({ kind: 'review' })}>
+              <span aria-hidden="true">↻</span>
+              <b>{t('lib.reviewT', { n: due })}</b>
+              <small>{t('lib.reviewShort')}</small>
+            </button>
+          )}
+          <button type="button" className="lib-train-btn" onClick={onCheck}>
+            <span aria-hidden="true">★</span>
+            <b>{t('lib.trainExams')}</b>
+            <small>{t('lib.knowSub')}</small>
+          </button>
+          <a className="lib-train-btn" href="#/books/quartets">
+            <span aria-hidden="true">🖨</span>
+            <b>{t('lib.qtT')}</b>
+            <small>{t('lib.qtP')}</small>
+          </a>
+        </div>
+      )}
     </>
   );
 }
@@ -433,7 +516,13 @@ function introRange(lib: Library, shelf: number, kids: boolean, ref: LessonRef) 
   return { a: a + 1, b };
 }
 
-function ShelfCard({ lib, shelf, store, kids, onRun }: { lib: Library; shelf: number; store: LibStore; kids: boolean; onRun: (r: Run) => void }) {
+/** the shelf being studied now: the first neither passed nor known; −1 — all done */
+function currentShelf(lib: Library, store: LibStore, kids: boolean) {
+  return lib.shelves.findIndex((_, i) => !examPassed(store, lib, i, kids) && !placed(store, lib, i, kids));
+}
+
+/** A shelf: the head with the state in words (always seen); the books in a row of horizontal titles, the lessons and the exam — when opened */
+function ShelfCard({ lib, shelf, store, kids, onRun, open: open0 = false }: { lib: Library; shelf: number; store: LibStore; kids: boolean; onRun: (r: Run) => void; open?: boolean }) {
   const { t, locale } = useI18n();
   const lang = locale as Lang;
   const s = lib.shelves[shelf];
@@ -443,57 +532,115 @@ function ShelfCard({ lib, shelf, store, kids, onRun }: { lib: Library; shelf: nu
   const learned = books.filter((b) => bookLearned(store, b)).length;
   const lessons = lessonsOf(lib, shelf, kids);
   const known = placed(store, lib, shelf, kids);
+  const best = examBest(store, lib, shelf, kids);
+  const allDone = lessons.every((_, k) => lessonDone(store, lib, shelf, kids, k));
+  const [shown, setShown] = useState(open0);
+  const [card, setCard] = useState<LibBook | null>(null);
+  const id = `lib-shelf-${shelf}`;
+  const state = passed ? t('lib.st.passed', { pct: best }) : known ? t('lib.st.known') : !open ? t('lib.st.locked', { n: shelf }) : allDone ? t('lib.readyExam') : learned || lessons.some((_, k) => lessonDone(store, lib, shelf, kids, k)) ? t('lib.st.now') : t('lib.st.open');
+  const stateCls = passed || known ? 'ok' : !open ? 'lock' : allDone ? 'ready' : '';
   return (
-    <li className={`lib-shelf ${tone(lib, shelf)}${open ? '' : ' locked'}${passed ? ' passed' : ''}`}>
-      <a className="lib-shelf-top" href={`#/books/${shelf + 1}`}>
-        <span className="lib-shelf-n">{passed ? '✓' : shelf + 1}</span>
+    <li className={`lib-shelf ${tone(lib, shelf)}${open ? '' : ' locked'}${passed ? ' passed' : ''}${shown ? ' shown' : ''}`}>
+      <button type="button" className="lib-shelf-top" aria-expanded={shown} aria-controls={id} onClick={() => setShown(!shown)}>
+        <span className="lib-shelf-n" aria-hidden="true">
+          {passed ? '✓' : !open ? '🔒' : shelf + 1}
+        </span>
         <span className="lib-shelf-name">
           <b>{s.t[lang]}</b>
           <span className="he" lang="he">
             {s.he}
           </span>
         </span>
-        <small>{learned > 0 ? <Learned>{t('lib.learnedOf', { n: learned, total: books.length })}</Learned> : t('lib.learnedOf', { n: learned, total: books.length })}</small>
-      </a>
-      <a className="lib-spines" href={`#/books/${shelf + 1}`} aria-label={t('lib.cardsOf', { shelf: s.t[lang] })}>
-        {books.map((b) => (
-          <span key={b.id} className={`lib-spine${bookLearned(store, b) ? ' on' : ''}`} title={b.t[lang]}>
-            <span className="he" lang="he">
-              {b.he}
-            </span>
+        <i className="lib-chev" aria-hidden="true">
+          ▾
+        </i>
+        <span className="lib-shelf-meta">
+          <span className="lib-bar sm" aria-hidden="true">
+            <span style={{ width: `${(100 * learned) / Math.max(1, books.length)}%` }} />
           </span>
+          <small>{learned > 0 ? <Learned>{t('lib.learnedOf', { n: learned, total: books.length })}</Learned> : t('lib.learnedOf', { n: learned, total: books.length })}</small>
+          <small className={`lib-state ${stateCls}`}>{state}</small>
+        </span>
+      </button>
+      <div className="lib-spines" aria-hidden="true">
+        {books.map((b) => (
+          <span key={b.id} className={`lib-spine${bookLearned(store, b) ? ' on' : ''}`} />
         ))}
-      </a>
-      <ol className="lib-steps">
-        {lessons.map((ref, idx) => {
-          const done = lessonDone(store, lib, shelf, kids, idx);
-          return (
-            <li key={`${ref.k}${ref.part}`}>
-              <button type="button" className={`lib-step${done ? ' done' : ''}`} disabled={!open} onClick={() => onRun({ kind: 'lesson', shelf, idx })}>
-                <i aria-hidden="true">{done ? '✓' : idx + 1}</i>
-                {t(lessonT(ref, kids) as never, introRange(lib, shelf, kids, ref))}
+      </div>
+      {shown && (
+        <div className="lib-shelf-body" id={id}>
+          {!passed && open && allDone && (
+            <button type="button" className="btn lib-exam-go" onClick={() => onRun({ kind: 'exam', shelf })}>
+              <b>🎓 {t('lib.readyExam')}</b>
+              <small>{t('lib.readyExamP', { pct: Math.round(EXAM_PASS * 100) })}</small>
+            </button>
+          )}
+          <h3 className="lib-h3">{t('lib.lessonsH')}</h3>
+          {!open && <p className="lib-lock">🔒 {t('lib.lockWhy', { n: shelf, shelf: lib.shelves[shelf - 1]?.t[lang] ?? '' })}</p>}
+          {known && !passed && <p className="lib-known">✓ {t('lib.known')}</p>}
+          <ol className="lib-steps">
+            {lessons.map((ref, idx) => {
+              const done = lessonDone(store, lib, shelf, kids, idx);
+              return (
+                <li key={`${ref.k}${ref.part}`}>
+                  <button type="button" className={`lib-step${done ? ' done' : ''}`} disabled={!open} onClick={() => onRun({ kind: 'lesson', shelf, idx })}>
+                    <i aria-hidden="true">{done ? '✓' : idx + 1}</i>
+                    <span>{t(lessonT(ref, kids) as never, introRange(lib, shelf, kids, ref))}</span>
+                  </button>
+                </li>
+              );
+            })}
+            <li>
+              <button type="button" className={`lib-step exam${passed ? ' done' : ''}`} onClick={() => onRun({ kind: 'exam', shelf })}>
+                <i aria-hidden="true">{passed ? '🎓' : '★'}</i>
+                <span>
+                  {t('lib.exam')}
+                  {best > 0 && <small> · {best}%</small>}
+                  {!open && <small> · {t('lib.examAnyTime')}</small>}
+                </span>
               </button>
             </li>
-          );
-        })}
-        <li>
-          <button type="button" className={`lib-step exam${passed ? ' done' : ''}`} onClick={() => onRun({ kind: 'exam', shelf })}>
-            <i aria-hidden="true">{passed ? '🎓' : '★'}</i>
-            {t('lib.exam')}
-            {examBest(store, lib, shelf, kids) > 0 && <small> · {examBest(store, lib, shelf, kids)}%</small>}
-          </button>
-        </li>
-        {(passed || known) && (
-          <li>
-            <button type="button" className="lib-step" onClick={() => onRun({ kind: 'chain', shelf })}>
-              <i aria-hidden="true">⇅</i>
-              {t('lib.chainT')}
-            </button>
-          </li>
-        )}
-      </ol>
-      {known && !passed && <p className="lib-known">✓ {t('lib.known')}</p>}
-      {!open && <p className="lib-lock">{t('lib.locked')}</p>}
+            {(passed || known) && (
+              <li>
+                <button type="button" className="lib-step" onClick={() => onRun({ kind: 'chain', shelf })}>
+                  <i aria-hidden="true">⇅</i>
+                  <span>{t('lib.chainT')}</span>
+                </button>
+              </li>
+            )}
+          </ol>
+          <details className="lib-bookfold">
+            <summary>
+              <h3 className="lib-h3">{t('lib.booksH', { n: books.length })}</h3>
+            </summary>
+          <ul className="lib-books">
+            {books.map((b) => {
+              const on = bookLearned(store, b);
+              return (
+                <li key={b.id}>
+                  <button type="button" className={`lib-book${on ? ' on' : ''}`} onClick={() => setCard(b)}>
+                    <span className="lib-book-t">
+                      <b>{b.t[lang]}</b>
+                      <small>{b.a[lang]}</small>
+                    </span>
+                    <span className="he" lang="he">
+                      {b.he}
+                    </span>
+                    <i className={`lib-chip${on ? ' ok' : ''}`}>{t(on ? 'lib.learnedOne' : 'lib.bk.new')}</i>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+          </details>
+          <a className="lib-all-cards" href={`#/books/${shelf + 1}`}>
+            {t('lib.cardsOf', { shelf: s.t[lang] })} →
+          </a>
+        </div>
+      )}
+      <Sheet open={!!card} onClose={() => setCard(null)} title={card ? card.t[lang] : ''} closeLabel={t('ln.close')}>
+        {card && <BookCard lib={lib} b={card} kids={kids} learned={bookLearned(store, card)} compact />}
+      </Sheet>
     </li>
   );
 }

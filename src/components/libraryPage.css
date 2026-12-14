@@ -335,3 +335,120 @@ a.lt-node.out:hover,a.lt-node.out:focus-visible{border-color:var(--tchelet);colo
 .qt-foot{text-align:center;color:#777;font-size:9pt}
 @media screen and (max-width:640px){.qt-sheet{transform:scale(.55);transform-origin:top center;margin-bottom:-160mm}}
 @media print{.qt-sheet{margin:0 auto}.qt-view .sheet-paper{font-size:9.5pt;line-height:1.4}.qt .p-logo-main{height:54px}.qt .p-logos-partners img{height:30px}.qt-head h1{font-size:20pt}.qt-list li{font-size:8.5pt}.qt-list li i{width:18px;height:18px;font-size:8pt}.qt-rules h2,.qt-list h2{font-size:11.5pt;margin:8px 0 3px}.qt-foot{display:none}}
+
+/* ── Редизайн страницы курса (14.12.2026): прогресс и одно главное действие, вкладки «Учёба · Полки · Тренировки»,
+   полки-аккордеоны с книгами по горизонтали, меньше рамок и теней, вторичный текст контрастнее ── */
+.lib{--muted:color-mix(in srgb,var(--ink) 70%,var(--surface))}
+.lib-head{gap:8px;margin:6px 0 12px}
+.lib-lead{font-size:15px}
+.lib-hero{display:grid;gap:10px;margin:0 0 16px;padding:14px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+.lib-prog{display:grid;gap:6px}
+.lib-prog-top{display:flex;justify-content:space-between;align-items:baseline;margin:0;font-size:15px}
+.lib-prog-top span{font-weight:700;color:var(--gold-deep);font-size:18px}
+.lib-bar{display:block;height:10px;border-radius:999px;background:var(--line-soft,var(--line));overflow:hidden}
+.lib-bar>span{display:block;height:100%;min-width:3px;border-radius:inherit;background:linear-gradient(90deg,var(--gold),var(--ok));transition:width .6s ease}
+.lib-bar.sm{height:6px}
+.lib-bar.sm>span{background:var(--lib,var(--gold))}
+.lib-meters{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--muted)}
+.lib-meters b{color:var(--ink);font-size:16px}
+.lib-meters .due b{color:var(--gold-deep)}
+.lib-go{display:grid;gap:2px;justify-items:start;text-align:start;width:100%;padding:14px 18px;min-height:64px}
+.lib-go b{font-size:18px}
+.lib-go small{font-weight:500;opacity:.9;font-size:14px;line-height:1.3}
+.lib-alt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px}
+.lib-link{border:0;background:none;padding:4px 0;font:inherit;font-weight:600;font-size:15px;color:var(--tchelet-deep);cursor:pointer;text-align:start}
+.lib-link:hover{text-decoration:underline}
+.lib-hero .add-course{margin:0}
+.lib-hero .lib-cert{margin:0}
+
+.lib-tabs{position:sticky;top:calc(62px + var(--sat,0px));z-index:4;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0 0 14px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--line) 45%,var(--surface));box-shadow:0 1px 0 var(--line)}
+.lib-tabs button{border:0;border-radius:999px;padding:9px 6px;background:none;font:inherit;font-weight:600;font-size:15px;color:var(--ink);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lib-tabs button.on{background:var(--night);color:#fff}
+.lib-pane{display:grid;gap:14px}
+.lib-pane>*{margin-block:0}
+.lib-h2{margin:4px 0 -6px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-deep)}
+.lib-sub{margin:0;color:var(--muted);font-size:15px}
+.lib-more{text-align:center}
+.lib-review{grid-template-columns:auto 1fr auto;margin:0;border-width:1px}
+.lib-review>i{grid-row:span 2;font-style:normal;font-size:20px;color:var(--gold-deep)}
+
+/* the shelf — an accordion */
+.lib-shelves{gap:10px}
+.lib-shelf{gap:0;padding:0;overflow:hidden;border-inline-start-width:5px}
+.lib-shelf.locked{opacity:1}
+.lib-shelf-top{grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;gap:6px 10px;width:100%;padding:12px 14px 10px;border:0;background:none;font:inherit;text-align:start;cursor:pointer}
+.lib-shelf-top:hover,.lib-shelf-top:focus-visible{background:color-mix(in srgb,var(--lib-soft) 50%,transparent)}
+.lib-shelf.locked .lib-shelf-n{background:color-mix(in srgb,var(--muted) 30%,var(--surface));color:var(--ink);font-size:15px}
+.lib-chev{font-style:normal;color:var(--muted);transition:transform .25s ease}
+.lib-shelf.shown .lib-chev{transform:rotate(180deg)}
+.lib-shelf-meta{grid-column:2/4;display:grid;grid-template-columns:1fr;gap:4px}
+.lib-shelf-meta small{white-space:normal}
+.lib-shelf-meta>small:not(.lib-state){font-size:13px;color:var(--muted)}
+.lib-state{justify-self:start;padding:2px 9px;border-radius:999px;background:var(--lib-soft);color:var(--lib-deep);font-size:12.5px;font-weight:600}
+.lib-state.ok{background:var(--ok-soft);color:var(--ok-deep)}
+.lib-state.lock{background:color-mix(in srgb,var(--line) 60%,var(--surface));color:var(--ink)}
+.lib-state.ready{background:var(--gold-soft);color:var(--gold-deep)}
+/* the spines: only a picture of the shelf (the titles are in the list) */
+.lib-spines{gap:3px;padding:0 14px;height:30px;overflow:hidden;border-bottom:3px solid color-mix(in srgb,var(--lib) 55%,#8a6a3a)}
+.lib-spine{width:auto;flex:1 1 0;min-width:6px;max-width:26px;height:22px;border-radius:3px 3px 0 0}
+.lib-spine:nth-child(3n){height:18px}
+.lib-spine:nth-child(4n+1){height:26px}
+.lib-shelf-body{display:grid;gap:10px;padding:12px 14px 14px}
+.lib-h3{margin:4px 0 0;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.lib-books{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--line-soft,var(--line))}
+.lib-book{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:2px 10px;align-items:center;width:100%;padding:9px 2px;border:0;border-bottom:1px solid var(--line-soft,var(--line));background:none;font:inherit;color:var(--ink);text-align:start;cursor:pointer}
+.lib-book:hover,.lib-book:focus-visible{background:color-mix(in srgb,var(--lib-soft) 45%,transparent)}
+.lib-book-t{grid-row:span 2;display:grid;gap:1px;min-width:0}
+.lib-book-t b{font-size:15.5px;line-height:1.3}
+.lib-book-t small{font-size:13px;color:var(--muted);line-height:1.3}
+.lib-book .he{justify-self:end;font-size:16px;color:var(--lib-deep);direction:rtl;max-width:42vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lib-chip{justify-self:end;font-style:normal;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--line) 55%,var(--surface));color:var(--ink)}
+.lib-chip.ok{background:var(--ok-soft);color:var(--ok-deep)}
+.lib-steps{display:grid;gap:0;flex-wrap:nowrap}
+.lib-step{display:flex;width:100%;gap:10px;padding:8px 4px;border:0;border-bottom:1px solid var(--line-soft,var(--line));border-radius:0;background:none;font-size:15px;text-align:start}
+.lib-step span{flex:1}
+.lib-step.exam{font-weight:700;color:var(--lib-deep)}
+.lib-step.exam i{background:var(--lib-soft);color:var(--lib-deep)}
+.lib-step:disabled{opacity:.6}
+.lib-steps li:last-child .lib-step{border-bottom:0}
+.lib-exam-go{display:grid;gap:2px;justify-items:start;text-align:start;width:100%;background:var(--gold-deep);border-color:var(--gold-deep)}
+.lib-exam-go small{font-weight:500;opacity:.9}
+.lib-lock,.lib-known{margin:0;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--line) 35%,var(--surface));font-size:14px;color:var(--ink)}
+.lib-known{background:var(--ok-soft)}
+.lib-all-cards{justify-self:start;font-weight:600;font-size:15px}
+.lib-section{margin-top:8px}
+
+/* trainings */
+.lib-train{display:grid;gap:10px}
+.lib-train-btn{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;text-align:start;text-decoration:none;cursor:pointer}
+.lib-train-btn>span{grid-row:span 2;font-size:24px}
+.lib-train-btn small{color:var(--muted);font-size:13.5px}
+.lib-train-btn.main{border:2px solid var(--gold);background:var(--gold-soft)}
+.lib-train-btn.off{cursor:default}
+.lib-train-btn.off>span,.lib-train-btn.off b{opacity:.6}
+.lib-train-btn:hover:not(.off){background:color-mix(in srgb,var(--gold-soft) 60%,var(--surface))}
+
+/* the chain, folded */
+.lt{margin:0;padding:0;border:1px solid var(--line);background:var(--surface)}
+.lt>:not(.lt-fold):not(h2){margin-inline:14px}
+.lt>h2{margin:14px 14px 4px}
+.lt>.lt-note{margin-bottom:14px}
+.lt-fold{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;width:100%;padding:12px 14px;border:0;background:linear-gradient(180deg,color-mix(in srgb,var(--gold-soft) 55%,var(--surface)),var(--surface));font:inherit;color:var(--ink);text-align:start;cursor:pointer;border-radius:inherit}
+.lt-fold span{display:grid;gap:2px}
+.lt-fold b{font-size:18px}
+.lt-fold small{color:var(--muted);font-size:13.5px}
+.lt-fold i{font-style:normal;color:var(--gold-deep);transition:transform .25s ease}
+.lt:not(.folded) .lt-fold i{transform:rotate(180deg)}
+.lt:not(.folded) .lt-fold{margin-bottom:8px}
+@media (prefers-reduced-motion:reduce){.lib-chev,.lt-fold i,.lib-bar>span{transition:none}}
+.lib-steps .lib-step{--lift:0px;box-shadow:none;transform:none}
+.lib-steps .lib-step:hover:not(:disabled){background:color-mix(in srgb,var(--lib-soft) 50%,transparent)}
+.lib-go{animation:lib-press .45s ease .25s both}
+.lib-bookfold>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:6px 0}
+.lib-bookfold>summary::-webkit-details-marker{display:none}
+.lib-bookfold>summary::after{content:"▾";color:var(--muted);transition:transform .25s ease}
+.lib-bookfold[open]>summary::after{transform:rotate(180deg)}
+.lib-bookfold>summary .lib-h3{margin:0}
+@media (prefers-reduced-motion:reduce){.lib-go{animation:none}}
+html[data-theme="dark"] .lib-tabs button.on{background:var(--tchelet-deep)}
+.lib-state{text-wrap:balance}
