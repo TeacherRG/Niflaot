@@ -489,6 +489,7 @@ const de: Messages = {
   'siddur.listen': "Anhören",
   'siddur.tapAudio': "▶ Anhören — die Stimme des Vorbeters, die Wörter leuchten mit. Tipp auf ein Wort — es geht von dort weiter.",
   'siddur.fs': "Vollbild",
+  'siddur.rotate': "Dreh dein Handy quer — die Zeilen werden länger, Wörter mit Übersetzung und Umschrift haben mehr Platz",
   'siddur.tip.play': "Anhören: die Stimme des Vorbeters, die Wörter leuchten mit",
   'siddur.tip.stop': "Lesen beenden",
   'siddur.tip.rate': "Lesetempo — tippen zum Ändern",

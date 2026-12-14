@@ -5240,7 +5240,7 @@ html.tabbed .sd-v .rd-audio-float{bottom:calc(61px + var(--sab));padding-bottom:
 .sd-v .rd-audio-float .btn.ghost,.sd-v .rd-audio-float .sd-rate-button{background:transparent;border:1px solid var(--sd-rule);color:var(--sd-ink)}
 .sd-v .rd-audio-float .rd-stop-sq{background:var(--sd-soft)}
 .sd-player-fold{border:0;background:none;color:var(--sd-soft);font-size:26px;line-height:1;cursor:pointer;border-radius:50%}
-.sd-v .rd-audio-float.sd-player-min{left:auto;right:12px;padding:6px;border:1px solid var(--sd-rule);border-radius:999px;gap:4px}
+.sd-v .rd-audio-float.sd-player-min{left:max(12px, env(safe-area-inset-left));right:auto;padding:6px;border:1px solid var(--sd-rule);border-radius:999px;gap:4px}
 html.tabbed .sd-v .rd-audio-float.sd-player-min{bottom:calc(72px + var(--sab))}
 .sd-v .rd-audio-float.sd-player-min>button:not(:first-child):not(.sd-player-fold){display:none}
 .sd-v .rd-audio-float.sd-player-min .rd-lbl{display:none}
@@ -5899,3 +5899,10 @@ p.my-lead-goal{padding:0;color:var(--ok-deep,var(--ink))}
 .rd-cmd-big{font-size:1.35em;line-height:.4;color:var(--gold-deep,#9a7420)}
 .rd-w.rd-cmd .rd-gl-w,.rd-w.rd-cmd .rd-tr-w,.rd-tr .rd-w.rd-cmd{text-transform:uppercase;letter-spacing:.03em;font-weight:700;color:var(--gold-deep,#9a7420)}
 @media print{.rd-w.rd-cmd{background:none}.rd-cmd-n{background:none;color:#000;border:1px solid #000;box-shadow:none}}
+
+/* сидур: «Поверните телефон» — только телефон вертикально */
+.sd-rotate{display:none;align-items:center;gap:10px;margin:0 0 12px;padding:8px 10px 8px 12px;border-radius:12px;background:var(--tchelet-soft);color:var(--tchelet-deep);font-size:14px;line-height:1.4}
+.sd-rotate>span:nth-child(2){flex:1}
+.sd-rotate-ico{font-size:18px;white-space:nowrap}
+@media (max-width:640px) and (orientation:portrait){.sd-rotate{display:flex}}
+html.sd-fullscreen .sd-rotate,html.sd-fullscreen-fallback .sd-rotate{display:none}

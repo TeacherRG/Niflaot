@@ -489,6 +489,7 @@ const en: Messages = {
   'siddur.listen': "Listen",
   'siddur.tapAudio': "▶ Listen — the reader's voice; the words light up as he reads. Tap a word to start from it.",
   'siddur.fs': "Full screen",
+  'siddur.rotate': "Turn your phone sideways — the lines get longer and the words with translation and transliteration fit better",
   'siddur.tip.play': "Listen: the reader's voice, the words light up as he reads",
   'siddur.tip.stop': "Stop reading",
   'siddur.tip.rate': "Reading speed — tap to change",

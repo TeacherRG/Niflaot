@@ -1022,6 +1022,7 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
           <>
             <p className="rd-hint no-print">{t(withAudio ? 'siddur.tapAudio' : 'shn.tap')}</p>
             {allInserts ? <p className="sd-auto no-print">{t('siddur.allNote')}</p> : shown && <TodayLine prayer={prayer} conds={shown} torah={torah} compact />}
+            <RotateHint />
             {(prayer === 'hallel' || prayer === 'musaf') && <SideBack side={prayer} />}
             <article className="shacharit-text">
               {sections.map((section, si) => (
@@ -1242,6 +1243,45 @@ function TodayLine({ prayer, conds, torah, compact = false }: { prayer: Prayer; 
       <b>{t('siddur.td.lead')}</b>
       {days.length > 0 && <> · {days.join(', ')}</>}
       {parts.length > 0 && <>: {parts.join('; ')}.</>}
+    </p>
+  );
+}
+
+/**
+ * «Поверните телефон» (владелец, 14.12.2026): телефон вертикально — строки короткие, слова с транслитом и переводом
+ * не помещаются в ряд; боком — длиннее. Только на телефоне в вертикальном положении (CSS), «×» — больше не показывать
+ * на этом устройстве (`niflaot:siddur-rotate`).
+ */
+const ROTATE_KEY = 'niflaot:siddur-rotate';
+function RotateHint() {
+  const { t } = useI18n();
+  const [off, setOff] = useState(() => {
+    try {
+      return localStorage.getItem(ROTATE_KEY) === 'no';
+    } catch {
+      return false;
+    }
+  });
+  if (off) return null;
+  return (
+    <p className="sd-rotate no-print" role="note">
+      <span className="sd-rotate-ico" aria-hidden="true">
+        📱⟲
+      </span>
+      <span>{t('siddur.rotate')}</span>
+      <button
+        type="button"
+        className="sd-today-x"
+        aria-label={t('menu.close')}
+        onClick={() => {
+          setOff(true);
+          try {
+            localStorage.setItem(ROTATE_KEY, 'no');
+          } catch {}
+        }}
+      >
+        ×
+      </button>
     </p>
   );
 }
