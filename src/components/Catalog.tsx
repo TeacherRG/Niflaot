@@ -33,7 +33,9 @@ import { certName, hebFinals, hebGuess, hebOnly, readMyName, saveMyName, SEFARIA
  */
 function GamesTile({ adults = false }: { adults?: boolean }) {
   const { t } = useI18n();
-  const games = useGames();
+  // на главной плитка открывается на «Цепочке», дрейдл — за ней (владелец, 14.12.2026)
+  const all = useGames();
+  const games = [...all.filter((g) => g.href === '#/chain'), ...all.filter((g) => g.href !== '#/chain')];
   const start = Math.max(0, games.findIndex((g) => !g.done));
   const [page, setPage] = useState(start);
   const box = useRef<HTMLDivElement>(null);
