@@ -1034,7 +1034,7 @@ p.calc .he{font-family:var(--f-he);font-size:1.2em;font-weight:700;color:var(--i
 .facts-card-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:10px}
 .facts-card-actions a{color:var(--tchelet);font-size:14px;font-weight:700;text-decoration:none}
 .facts-card-actions a:hover{text-decoration:underline}
-.fact{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--tc-line);border-radius:8px;box-shadow:var(--shadow);padding:16px 18px;display:grid;gap:10px;scroll-margin-top:80px}
+.fact{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--tc-line);border-radius:8px;box-shadow:var(--shadow);padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;scroll-margin-top:80px;min-width:0}
 .fact-src{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
 .fact-src .h-badge{position:static}
 .fact-q{margin:0;font-family:var(--f-display);font-size:19px;line-height:1.3;color:var(--ink);text-align:center}
@@ -5911,3 +5911,53 @@ p.my-lead-goal{padding:0;color:var(--ok-deep,var(--ink))}
 .sd-rotate-ico{font-size:18px;white-space:nowrap}
 @media (max-width:640px) and (orientation:portrait){.sd-rotate{display:flex}}
 html.sd-fullscreen .sd-rotate,html.sd-fullscreen-fallback .sd-rotate{display:none}
+
+/* ── Дизайн-кодекс (docs/DESIGN-CODE.md, п. 4, 12): область нажатия ≥ 44 × 44 px, текст ≥ 12 px — 14.12.2026 ── */
+.btn{min-height:44px}
+.fact-share{min-width:44px;min-height:44px}
+.fact details>summary,.mz-sec details>summary,.mz details>summary,.lib details>summary{min-height:44px;display:flex;align-items:center;gap:8px}
+.fact details>summary::before,.mz details>summary::before{content:"▸";font-size:.85em;transition:transform .15s}
+.fact details[open]>summary::before,.mz details[open]>summary::before{transform:rotate(90deg)}
+.fact details>summary::-webkit-details-marker,.mz details>summary::-webkit-details-marker{display:none}
+.tk-vbtn{width:44px;height:44px}
+.tk-w-btns button,.tk-w-learn,.tk-w-know,.tk-w-share{min-height:44px;min-width:44px}
+.add-course-on,.add-course-off{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding-inline:4px}
+.tk-view-btn,.rd-send-btn,.rd-arrow{min-height:44px}
+.rd-send-btn,.rd-arrow{min-width:44px}
+.rd-arrow{height:44px}
+.rd-more-btn{min-height:44px}
+.sd-fullscreen-btn,.sd-fullscreen-btn[class]{width:44px;height:44px;min-width:44px}
+.sd-today-x{width:44px;height:44px}
+.sd-minyan-head{min-height:44px}
+.wd-help{width:44px;height:44px}
+.wd-fit-btn{min-height:44px}
+.clk2-chip{min-height:44px}
+.clk2-chip.icon{min-width:44px;justify-content:center}
+.mz-more{display:inline-flex;align-items:center;min-height:44px}
+/* в строке текста и на клавиатуре 44 px закрыли бы соседние слова и клавиши — там не меньше 32 px (кодекс, п. 4, исключение) */
+.tk-beacon::before{content:"";position:absolute;inset:min(0px,calc(50% - 16px));border-radius:50%}
+.wd-krow{gap:3px}
+.wd-key.wide{flex:1.2 1 0}
+/* текст не мельче 12 px */
+.eyebrow,.wing-tag,.ta-kind,.clk2-date .clk2-hsub{font-size:12px}
+.fact-side-l,.tk-words-src,.ta-credit{font-size:12px}
+.tk-st-by{font-size:12px;letter-spacing:.08em}
+.fact-atb{font-size:max(.62em,12px)}
+.wd-try{font-size:12px}
+@media (max-width:420px){.clk2-date .clk2-hsub{font-size:12px}}
+.fact-legend{font-size:12px}
+.daily-rules summary{min-height:44px;display:flex;align-items:center}
+.tk-step small,.gk-clock-t small{font-size:12px}
+.tk-mode button{min-height:44px}
+.tk-print-btn{min-height:44px;min-width:44px}
+.listen-lang button{min-height:44px}
+.rd-audio-float .btn{min-height:44px}
+.sd-today-c summary{min-height:44px}
+.mz small{font-size:12px}
+.clk2-tool small{font-size:12px}
+.rd-more-btn::after{content:" ▾";font-size:.85em}
+.rd-more-btn[aria-expanded="true"]::after{content:" ▴"}
+.wd-krow{gap:2px}
+.wd-key.wide{flex:1.05 1 0}
+/* узкий телефон: клавиатура — почти во всю ширину экрана, клавиши ≥ 32 px */
+@media (max-width:420px){.wd-keys{margin-inline:-20px}}
