@@ -49,10 +49,13 @@ export function LibraryTree({
   lib,
   store,
   card,
+  folded,
 }: {
   lib: Library;
   store: LibStore;
   card: (b: LibBook) => ReactNode;
+  /** свёрнута, пока читатель её не раскроет (заголовок и прогресс видны всегда) */
+  folded?: boolean;
 }) {
   const { t, locale } = useI18n();
   const lang = locale as Lang;
@@ -60,6 +63,7 @@ export function LibraryTree({
   const b = open ? book(lib, open) : null;
   const narrow = useNarrow();
   const [tierOpen, setTierOpen] = useState<number | null>(null);
+  const [shown, setShown] = useState(!folded);
   // карта прогресса: какие книги курса в ярусе изучены
   const tierBooks = (i: number) =>
     [...TREE[i].nodes, ...(TREE[i].groups ?? []).flatMap((g) => g.nodes)]
@@ -127,8 +131,19 @@ export function LibraryTree({
   };
 
   return (
-    <section className="lt" aria-labelledby="lt-h">
-      <h2 id="lt-h">{t("lib.tree.h")}</h2>
+    <section className={`lt${shown ? "" : " folded"}`} aria-labelledby="lt-h">
+      {folded ? (
+        <button type="button" className="lt-fold" aria-expanded={shown} onClick={() => setShown(!shown)}>
+          <span>
+            <b id="lt-h">{t("lib.tree.h")}</b>
+            <small>{t("lib.tree.mine", { n: mine, total: allIds.length })}</small>
+          </span>
+          <i aria-hidden="true">▾</i>
+        </button>
+      ) : (
+        <h2 id="lt-h">{t("lib.tree.h")}</h2>
+      )}
+      {shown && <>
       <p className="lt-lead">{t("lib.tree.tap")}</p>
       <p className="lt-mine">
         <span className="lt-mine-bar" aria-hidden="true">
@@ -232,6 +247,7 @@ export function LibraryTree({
       <p className="lt-note">
         {t("lib.tree.lead")} {t("lib.tree.note")}
       </p>
+      </>}
       <Sheet
         open={!!b}
         onClose={() => setOpen(null)}
