@@ -124,6 +124,11 @@ const T: Record<string, L3> = {
   },
   heard: { ru: 'Послушали!', en: 'We listened!', de: 'Zugehört!' },
   listenCard: { ru: 'Слушаем', en: 'Listen', de: 'Zuhören' },
+  pause: { ru: 'Пауза', en: 'Pause', de: 'Pause' },
+  play: { ru: 'Дальше', en: 'Play', de: 'Weiter' },
+  restart: { ru: 'Сначала', en: 'Restart', de: 'Von vorn' },
+  slower: { ru: 'Медленнее', en: 'Slower', de: 'Langsamer' },
+  faster: { ru: 'Быстрее', en: 'Faster', de: 'Schneller' },
   titlePage: { ru: 'Таблица букв и огласовок · Тания', en: 'Letters and vowel signs · Tanya', de: 'Buchstaben und Vokalzeichen · Tanja' },
   noVoice: {
     ru: 'На этом устройстве нет голоса иврита и нет связи с сервером озвучки — читайте слова ребёнку сами.',
@@ -1055,19 +1060,52 @@ async function runStep(step: Step, c: Ctl, store: ChStore, lang: Lang, today: nu
     return;
   }
 
-  // карточка «Слушаем» (пирог, яйцо): голубка читает медленно, слова светятся; можно ещё раз; без заучивания
+  /*
+   * Карточка «Слушаем» (пирог, яйцо) — с проигрывателем (владелец, 14.12.2026: «добавь проигрыватель в „Послушай“»): голубка читает,
+   * слово светится; ⏸ — пауза на этом слове, ▶ — дальше с него, ⏮ — с начала, 🐢 / 🐇 — медленно или обычно. Без заучивания.
+   */
   if (step.k === 'listen') {
     const last = v.chunks.length - 1;
-    c.ui({ chunks: view(() => true) });
+    let pos = 0;
+    let slow = true;
+    const show = (i: number) => c.ui((u) => ({ ...u, chunks: view(() => true, (j) => j === i) }));
+    show(-1);
     await c.dove(DOVE.listen);
-    await readChunks(0, last, true);
-    for (let k = 0; k < 3; k++) {
-      const a = await c.ask([
-        { id: 'again', label: <>🔊 {tr('again')}</> },
-        { id: 'ok', label: <>✓ {tr('heard')}</>, main: true },
-      ]);
-      if (a !== 'again') break;
-      await readChunks(0, last);
+    const speedBtn = (): Btn => ({ id: 'speed', label: slow ? <>🐇 {tr('faster')}</> : <>🐢 {tr('slower')}</> });
+    for (;;) {
+      // играет: кнопки работают во время чтения
+      let pressed: string | null = null;
+      void c
+        .ask([{ id: 'start', label: <>⏮ {tr('restart')}</> }, speedBtn(), { id: 'pause', label: <>⏸ {tr('pause')}</>, main: true }])
+        .then((id) => {
+          pressed = id;
+          stopCheder();
+        })
+        .catch(() => {});
+      while (pos <= last && !pressed) {
+        show(pos);
+        await c.say(spokenOf(v.chunks[pos]), slow);
+        if (!pressed) pos++;
+      }
+      const got = pressed as string | null;
+      if (got === 'start') pos = 0;
+      if (got === 'speed') slow = !slow;
+      if (got === 'start' || got === 'speed') continue;
+      // пауза или конец
+      const done = pos > last;
+      show(done ? -1 : pos);
+      const a = await c.ask(
+        done
+          ? [{ id: 'start', label: <>🔊 {tr('again')}</> }, speedBtn(), { id: 'ok', label: <>✓ {tr('heard')}</>, main: true }]
+          : [{ id: 'start', label: <>⏮ {tr('restart')}</> }, speedBtn(), { id: 'play', label: <>▶ {tr('play')}</>, main: true }],
+      );
+      if (a === 'ok') break;
+      if (a === 'start') pos = 0;
+      if (a === 'speed') {
+        slow = !slow;
+        if (done) pos = 0;
+      }
+      if (a === 'play' && done) pos = 0;
     }
     await praise();
     return;

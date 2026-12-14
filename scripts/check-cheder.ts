@@ -19,6 +19,7 @@ import {
   touch,
   verseId,
   verseLesson,
+  verseSay,
   weekDone,
   dayKey,
   type ChStore,
@@ -63,7 +64,8 @@ for (const v of CH_VERSES) {
 if (CH_VERSES.filter((v) => v.main).length !== 2) fail('two main verses');
 for (const t of chederTexts('he')) {
   const bare = t.replace(/[֑-ׇ]/g, '');
-  if (/ה׳|יהוה|אלהים|א-ל|ש-די|שדי/.test(bare) || /[a-zA-Zа-яА-Я]/.test(t)) fail(`voice says a Name / not Hebrew: ${t}`);
+  // Имена голос говорит полностью, как в молитве (владелец, 14.12.2026: «это для обучения»), но не буквами и не заменами
+  if (/ה׳|יהוה|א-ל|ש-די|השם|אדושם|קל שקי/.test(bare) || /[a-zA-Zа-яА-Я]/.test(t)) fail(`voice: a Name spelled, a substitute or not Hebrew: ${t}`);
 }
 for (const lang of ['ru', 'en', 'de'] as const) {
   const xs = chederTexts(lang);
@@ -71,6 +73,8 @@ for (const lang of ['ru', 'en', 'de'] as const) {
   for (const t of xs) if (/[א-ת]/.test(t) || /\bGott\b|\bGod\b|Бог/.test(t)) fail(`${lang}: Hebrew or a Name in a prompt: ${t}`);
 }
 if (CH_VERSES.some((v) => v.chunks.some((c) => /ה׳|-/.test(c.he) && !c.say))) fail('a chunk with a Name has no `say`');
+const said = (id: string) => verseSay(CH_VERSES.find((v) => v.id === id)!);
+if (!said('vayikra').includes('אֲדֹנָי') || !said('bakasha').includes('וְאֵל שַׁדַּי') || !said('cake').startsWith('אֲדֹנָי אֱלֹהִים')) fail('the Names are said in full');
 if (new Set(CH_LETTERS.map((l) => l.he)).size !== 27) fail('27 letters');
 if (new Set(CH_LETTERS.map((l) => l.word)).size !== 27) fail('each letter — its own word');
 // некошерных животных не берём (владелец, 14.12.2026)
@@ -135,7 +139,7 @@ void spokenOf;
 
 // ашкеназское чтение для голоса
 {
-  const { ashkenazi, verseSay } = await import('../src/core/cheder');
+  const { ashkenazi } = await import('../src/core/cheder');
   const want: [string, string][] = [
     ['אָלֶף', 'אַלֶף'],
     ['תָו', 'סוֹף'],
