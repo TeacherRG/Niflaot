@@ -133,6 +133,22 @@ if (!weekDone(w, sun + 4)) fail('week of 5 days');
 if (weekDone({ ...w, d: { [dayKey(sun)]: 1 } }, sun + 4)) fail('one day is no week');
 void spokenOf;
 
+// ашкеназское чтение для голоса
+{
+  const { ashkenazi, verseSay } = await import('../src/core/cheder');
+  const want: [string, string][] = [
+    ['אָלֶף', 'אַלֶף'],
+    ['תָו', 'סוֹף'],
+    ['מֹשֶׁה', 'מֹישֶׁה'],
+    ['תּוֹרָה', 'תּוֹירֹה'],
+    ['מֵם', 'מֵים'],
+    ['קְהִלַּת', 'קְהִלַּס'],
+    ['כַּף סוֹפִית', 'כּוֹף סוֹפִיס'],
+  ];
+  for (const [a, b] of want) if (ashkenazi(a) !== b) fail(`ashkenazi(${a}) = ${ashkenazi(a)}, want ${b}`);
+  if (!chederTexts('he').includes(ashkenazi(verseSay(CH_VERSES[0])))) fail('ashkenazi texts are not in the voice file');
+}
+
 if (bad) {
   console.error(`check-cheder: ${bad} problem(s)`);
   process.exit(1);

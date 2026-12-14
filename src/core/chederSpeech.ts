@@ -7,6 +7,11 @@
  * исполняется, когда фраза кончилась или её оборвали (`stopCheder`).
  */
 import { partHash, softEdges } from './speech';
+import { ashkenazi, type Pron } from './cheder';
+
+/** произношение иврита: «a» — ашкеназское (по умолчанию), «s» — сефардское; ставит страница из настроек родителя */
+let pron: Pron = 'a';
+export const setPron = (p: Pron) => void (pron = p);
 
 const BASE = (import.meta.env?.VITE_ASSISTANT_URL ?? '').replace(/\/$/, '');
 const SLUG = 'cheder';
@@ -81,6 +86,7 @@ function browser(lang: ChLang, text: string, slow: boolean, me: number, finish: 
 
 /** сказать фразу: иврит (`he`) или подсказку голубки на языке сайта; `slow` — медленнее (новое слово) */
 export function say(text: string, slow = false, lang: ChLang = 'he'): Promise<void> {
+  if (lang === 'he' && pron === 'a') text = ashkenazi(text);
   stopCheder();
   const me = turn;
   return new Promise<void>((resolve) => {
