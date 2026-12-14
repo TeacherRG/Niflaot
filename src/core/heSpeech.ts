@@ -7,7 +7,7 @@
  */
 import { useEffect, useState } from 'react';
 import type { Item } from './lashon';
-import { partHash } from './speech';
+import { partHash, softEdges } from './speech';
 import { alefBet } from './alefBet';
 
 /** тренажёр «Алеф-бет»: ключ `ab:<буква>` → название и слог */
@@ -68,8 +68,9 @@ function recording(item: Item, text: string): Promise<string> {
   if (!p) {
     p = partHash('he', text)
       .then((h) => fetch(`${BASE}/tts/he/${lashonSlug(item.key)}/${h}.wav`))
-      .then((r) => (r.ok ? r.blob() : Promise.reject(new Error(String(r.status)))))
-      .then((b) => URL.createObjectURL(b));
+      .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
+      // soft edges: a sound that starts at full loudness clicks as the player starts (src/core/speech.ts, softEdges)
+      .then((b) => URL.createObjectURL(new Blob([softEdges(new Uint8Array(b)) as BlobPart], { type: 'audio/wav' })));
     p.catch(() => ready.delete(text));
     ready.set(text, p);
   }
@@ -94,9 +95,24 @@ export function sayItem(item: Item, auto = false) {
       try {
         speechSynthesis?.cancel();
       } catch {}
-      audio ??= new Audio();
-      audio.src = url;
-      audio.play().catch(() => {});
+      const a = (audio ??= new Audio());
+      const go = () => {
+        if (me !== turn) return;
+        a.volume = 1;
+        a.src = url;
+        a.play().catch(() => {});
+      };
+      // the sound before is still playing (a quick tap on the next letter): cut in the middle of a sound is a click —
+      // it fades out in 40 ms first (on an iPhone the volume is read-only: there it is cut at once)
+      if (a.paused || a.ended) return go();
+      const from = performance.now();
+      const step = () => {
+        const k = 1 - (performance.now() - from) / 40;
+        if (k <= 0 || me !== turn) return a.pause(), go();
+        a.volume = k * k;
+        requestAnimationFrame(step);
+      };
+      step();
     },
     () => me === turn && speakHe(text),
   );

@@ -4,7 +4,7 @@
  * recorded by Gemini TTS for the first listener, then kept and served to everyone).
  */
 import { ASSISTANT_URL } from './assistant';
-import type { Narration } from './speech';
+import { softEdges, type Narration } from './speech';
 
 /** the site's root (as in src/core/tanakh.ts): the build uses relative paths, the code lives in /assets/ */
 const up = '..';
@@ -83,7 +83,8 @@ export async function fetchPart(lang: string, slug: string, h: string, signal?: 
       throw new ListenError('error');
     }
     if (r.ok) {
-      const blob = await r.blob();
+      // soft edges: a recording that starts at full loudness clicks as the player starts (see softEdges)
+      const blob = new Blob([softEdges(new Uint8Array(await r.arrayBuffer())) as BlobPart], { type: 'audio/wav' });
       const url = URL.createObjectURL(blob);
       // the sound itself, for the light of the heard word (src/core/listenFollow.ts): the site's CSP lets no fetch of a blob:
       blobs.set(url, blob);

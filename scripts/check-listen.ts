@@ -6,7 +6,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { heSpoken, heWord, tanakhLang, tanakhNarration, type SpokenDay } from '../src/core/tanakhNarration';
 import { pausesOf, wordAt, wordStarts } from '../src/core/listenFollow';
-import { partHash } from '../src/core/speech';
+import { partHash, softEdges } from '../src/core/speech';
 import { allPassages } from '../src/core/hemshech';
 import { hemshechNarration } from '../src/core/hemshechNarration';
 import { aliyahItems, hebrewGroups, heReading, textHebrew, textTranslation } from '../src/core/readingNarration';
@@ -153,6 +153,29 @@ const part = { h: '', label: '', text: 'Глава один. Стих стих',
 const at = wordAt(part, { starts: [0, 1, 2, 3] }, 2.5);
 if (!at || at.k !== 'x|t' || at.j !== 0 || at.n !== 2) fail(`wordAt ${JSON.stringify(at)}`);
 if (wordAt(part, { starts: [0, 1, 2, 3] }, 0.5) !== null) fail('a heading lights nothing');
+
+// soft edges for playback (14.12.2026: «Хаф» of «Алеф-бет» starts at 13 473 in its first 6 ms — a click as the player starts)
+{
+  const rate = 24000, n = rate;
+  const pcm = new Int16Array(n).map((_, i) => Math.round(13000 * Math.sin(i / 3)));
+  const wav = new Uint8Array(44 + n * 2);
+  const v = new DataView(wav.buffer);
+  const put = (o: number, s: string) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  put(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); put(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true);
+  v.setUint16(22, 1, true); v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  put(36, 'data'); v.setUint32(40, n * 2, true);
+  pcm.forEach((x, i) => v.setInt16(44 + 2 * i, x, true));
+  const out = softEdges(wav);
+  const w = new DataView(out.buffer);
+  const len = w.getUint32(40, true) / 2;
+  const at = (i: number) => w.getInt16(44 + 2 * i, true);
+  const lead = rate * 0.05;
+  if (len !== n + lead || w.getUint32(4, true) !== 36 + len * 2) fail(`softEdges: the header does not match the data (${len})`);
+  if (at(0) !== 0 || at(lead - 1) !== 0) fail('softEdges: no silence before the sound');
+  if (Math.abs(at(lead)) > 50 || Math.abs(at(len - 1)) > 50) fail('softEdges: the sound starts or ends on a jump');
+  if (at(lead + rate / 2) !== pcm[rate / 2]) fail('softEdges: the middle of the sound is changed');
+  if (softEdges(new Uint8Array([1, 2, 3])).length !== 3) fail('softEdges: not a WAV must stay as it is');
+}
 
 if (failed) {
   console.error(`✗ «Слушать» с подсветкой: ${failed} problems`);
