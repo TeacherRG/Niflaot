@@ -12,6 +12,7 @@
  */
 import { isAdmin } from '../admin/github';
 import { shabbatPreview } from './shabbat';
+import { addActiveMinute, installMinuteSender } from './activeTime';
 
 const ENDPOINT = 'https://niflaot.goatcounter.com/count';
 const SCRIPT = 'https://gc.zgo.at/count.js';
@@ -160,7 +161,10 @@ function installActiveTime() {
   setInterval(() => {
     if (document.hidden || !lastActivity || Date.now() - lastActivity > 90_000) return;
     track('active_minute');
+    // GoatCounter keeps one such event per session: the number of minutes goes to our own counter («Наше сообщество»)
+    addActiveMinute();
   }, 60_000);
+  installMinuteSender();
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) activity();
   });

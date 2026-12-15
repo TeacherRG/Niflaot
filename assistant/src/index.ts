@@ -27,7 +27,7 @@ import { QuizRoom, quizRoute, type QuizEnv } from './quiz';
 import { DreidelRoom, dreidelRoute, type DreidelEnv } from './dreidel';
 import { GeminiGate, Narrator, ttsRoute, type TtsEnv } from './tts';
 import { analyticsRoute } from './analytics';
-import { communityRoute } from './community';
+import { communityRoute, minutesRoute } from './community';
 
 export { PushHub, Accounts, QuizRoom, DreidelRoom, Narrator, GeminiGate };
 
@@ -220,7 +220,12 @@ export default {
     if (path === '/community') {
       // public and aggregated (countries and hours, see community.ts), but only for the site's own pages
       if (!originOk(req.headers.get('Origin'), env)) return new Response('Forbidden', { status: 403, headers });
-      const r = await communityRoute(req, env, ctx);
+      const r = await communityRoute(req, env, (today, weekStart) => accounts(env).minutesTotals(today, weekStart), ctx);
+      return new Response(r.body, { status: r.status, headers: { ...headers, ...Object.fromEntries(r.headers) } });
+    }
+    if (path === '/community/minutes') {
+      if (!originOk(req.headers.get('Origin'), env)) return new Response('Forbidden', { status: 403, headers });
+      const r = await minutesRoute(req, env, (day, ip, m) => accounts(env).addMinutes(day, ip, m), await ipHash(req));
       return new Response(r.body, { status: r.status, headers: { ...headers, ...Object.fromEntries(r.headers) } });
     }
     if (path.startsWith('/push/')) return pushRoute(req, env, path.slice(5), headers);
