@@ -6231,3 +6231,33 @@ html[data-theme="dark"] .ln-tabs button.on{background:var(--tchelet-deep)}
 .ln-about>summary::after{content:'▾';transition:transform .2s}
 .ln-about[open]>summary::after{transform:rotate(180deg)}
 .ln-about .ws-lead{margin-top:0}
+/* «Святой язык»: статусы — изучается · на повторении · освоено · нужна практика (владелец, 15.12.2026) */
+.lash{--st-learning:#7c8db5;--st-review:var(--tchelet-deep);--st-mastered:var(--ok-deep);--st-practice:var(--gold-deep)}
+.ln-status{display:grid;gap:6px}
+.ln-status-bar{display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--line);gap:2px}
+.ln-status-bar span{flex-basis:0;min-width:6px}
+.ln-status ul{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;padding:0;list-style:none;font-size:13px}
+.ln-status li{display:inline-flex;align-items:center;gap:5px}
+.ln-status li i{width:10px;height:10px;border-radius:50%}
+.ln-status>small{font-size:12px;color:var(--muted);line-height:1.35}
+.ln-st-learning,.ln-dot-learning{background:var(--st-learning)}
+.ln-st-review,.ln-dot-review{background:var(--st-review)}
+.ln-st-mastered,.ln-dot-mastered{background:var(--st-mastered)}
+.ln-st-practice,.ln-dot-practice{background:var(--st-practice)}
+i.ln-st{font-style:normal;font-size:12px;font-weight:600;color:#fff;padding:2px 8px;border-radius:999px;white-space:nowrap;justify-self:end}
+/* «Читать Танах» по уровню: знакомые слова — сплошной зелёной чертой, новые — золотым пунктиром (владелец, 15.12.2026) */
+.ry-w.known{box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--ok-deep) 55%,transparent)}
+.ry-w.new{text-decoration:underline dotted var(--gold-deep) 2px;text-underline-offset:6px;color:var(--gold-deep)}
+.ry-legend{margin:2px 0 6px;display:flex;gap:12px;font-size:13px;color:var(--muted)}
+.ry-legend .ry-w{cursor:default;font-size:13px}
+.ry-levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 8px}
+.ry-levels button{display:grid;gap:2px;min-height:56px;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font:inherit;color:var(--ink);cursor:pointer;text-align:center}
+.ry-levels button.on{border-color:var(--tchelet-deep);box-shadow:inset 0 0 0 1px var(--tchelet-deep);background:var(--tchelet-soft)}
+.ry-levels b{font-size:14px;line-height:1.2}
+.ry-levels small{font-size:12px;color:var(--muted)}
+.ry-learn{min-height:44px;margin-inline-start:6px}
+.ry-added{font-size:12px;color:var(--ok-deep)}
+@media (max-width:420px){.ry-levels{grid-template-columns:1fr}.ry-levels button{min-height:44px;grid-template-columns:1fr auto;align-items:center;text-align:start}}
+/* дизайн-кодекс: «Начать» и «Экзамен» на пути — область нажатия ≥ 44 px невидимым ::before */
+.ln-go::before,.ln-exam-btn::before{content:'';position:absolute;inset:-10px -4px}
+.ln-exam-btn{position:relative}

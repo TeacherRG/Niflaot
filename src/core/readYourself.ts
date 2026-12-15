@@ -17,6 +17,8 @@ export interface ReadWord {
   n: string;
   /** ending (pronoun suffix code) */
   suf: string;
+  /** known to the learner (a name — known) */
+  k: boolean;
 }
 export interface ReadVerse {
   key: string;
@@ -25,6 +27,8 @@ export interface ReadVerse {
   words: ReadWord[];
   tr: string;
   ref: string;
+  /** the share of the known words (names not counted), 0–1 */
+  share: number;
 }
 
 /** how many days back the verses are looked for, and how long a verse may be */
@@ -33,6 +37,16 @@ export const READ_MIN = 3;
 export const READ_MAX = 12;
 /** verses in one sitting */
 export const READ_SESSION = 5;
+/**
+ * The levels of «Читать Танах» (владелец, 15.12.2026: «отрывки по уровню с подсветкой знакомых слов»): every word known,
+ * at least 80 %, at least 60 % — the unknown ones are marked and a tap gives their parse.
+ */
+export const READ_LEVELS = [1, 0.8, 0.6] as const;
+/** the level to start with: the hardest one that has a whole sitting, else the easiest that has any */
+export function levelFor(verses: ReadVerse[]): number {
+  for (const l of READ_LEVELS) if (verses.filter((v) => v.share >= l).length >= READ_SESSION) return l;
+  return [...READ_LEVELS].reverse().find((l) => verses.some((v) => v.share >= l)) ?? READ_LEVELS[0];
+}
 
 const CANT = /[֑-ֽ֯׀׃-׆]/g;
 
@@ -44,11 +58,11 @@ const tokens = (he: string) =>
     .filter(Boolean);
 
 /**
- * The verses of the last `READ_DAYS` days of the cycle (up to today) whose every word is known (`known(strong)`); names are
- * allowed, a Name of the Al-mighty, a ketiv or an unparsed word — not. The translation in the site's language; a day not yet
+ * The verses of the last `READ_DAYS` days of the cycle (up to today) where at least `min` of the words are known
+ * (`known(strong)`); names are allowed, a Name of the Al-mighty, a ketiv or an unparsed word — not. The translation in the site's language; a day not yet
  * translated — in English.
  */
-export async function readableVerses(known: (id: string) => boolean, lang: Tr, today = localToday()): Promise<ReadVerse[]> {
+export async function readableVerses(known: (id: string) => boolean, lang: Tr, today = localToday(), min = 1): Promise<ReadVerse[]> {
   const dates = CYCLE.filter((d) => d.date <= today).slice(-READ_DAYS).map((d) => d.date);
   const out: ReadVerse[] = [];
   await Promise.all(
@@ -70,14 +84,16 @@ export async function readableVerses(known: (id: string) => boolean, lang: Tr, t
             else {
               const [pre, num, suf = ''] = c.split('|');
               const n = MERGED[num] ?? num;
-              if (n === 'H' || (n !== 'n' && !known(n))) ok = false;
-              else words.push({ he: he[i], pre, n, suf });
+              if (n === 'H' || n === '0' || !n) ok = false;
+              else words.push({ he: he[i], pre, n, suf, k: n === 'n' || known(n) });
             }
           }
           const tr = (lang !== 'en' && x[lang]) || x.en;
-          if (!ok || !tr || words.every((w) => w.n === 'n')) continue;
+          const real = words.filter((w) => w.n !== 'n');
+          const share = real.length ? real.filter((w) => w.k).length / real.length : 0;
+          if (!ok || !tr || !real.length || share < min) continue;
           const book = BOOKS.find((b) => b.slug === x.b);
-          out.push({ key, date, sec, words, tr: tr.replace(/<[^>]+>/g, ''), ref: `${book ? book.name[lang] : x.b} ${x.c}${lang === 'de' ? ',' : ':'}${x.v}` });
+          out.push({ key, date, sec, words, tr: tr.replace(/<[^>]+>/g, ''), ref: `${book ? book.name[lang] : x.b} ${x.c}${lang === 'de' ? ',' : ':'}${x.v}`, share });
         }
       }
     }),

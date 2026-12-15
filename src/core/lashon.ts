@@ -34,7 +34,7 @@ import { earn } from './coins';
 import { localToday } from './tanakh';
 import { letterSyllable, syllables, TRANSLIT_WORDS, wordTranslit } from './lashonRead';
 import { carriers, type PForm, type PVerse } from './lashonForms';
-import { LASHON_EVENT as EVENT, dayNo, readCourse, remember, writeCourse, type Answers, type CourseStore } from './lashonStore';
+import { LASHON_EVENT as EVENT, MASTERED, dayNo, readCourse, remember, writeCourse, type Answers, type CourseStore } from './lashonStore';
 
 /** Одно, что учим: буква или слово (фраза). */
 export interface Item {
@@ -698,7 +698,7 @@ export function isRight(ex: Exercise, answer: string[] | string): boolean {
 
 export { LASHON_KEY, readCourse, type CourseStore } from './lashonStore';
 
-export { dayNo, WEAK_MAX } from './lashonStore';
+export { dayNo, WEAK_MAX, MASTERED, STRONG_MAX } from './lashonStore';
 /** warm-up questions before a lesson */
 export const WARM = 2;
 /** a word answered right comes back in a warm-up not earlier than after this many days (spacing) */
@@ -712,16 +712,44 @@ export const WEAK_ID = 'weak';
  * The items to bring back (spaced, mixed retrieval): met in the course, not in `except`; the missed ones first (more
  * misses — sooner), then those answered right longest ago (at least `SPACING` days); `n` of them.
  */
+/**
+ * The interval of a review by the strength (right answers in a row, `CourseStore.k`): new to it — `SPACING` days, then 4, 8,
+ * 16, 32 — a well known word comes back seldom, a missed one at once (владелец, 15.12.2026).
+ */
+export const GAPS = [SPACING, SPACING, 4, 8, 16, 32];
+export const gapOf = (s: CourseStore, key: string) => GAPS[Math.min(GAPS.length - 1, Number(s.k?.[key]) || 0)];
+/** a right answer slower than this (ms) does not make the item stronger: a choice — 8 s, gathering a word or a verse — 25 s */
+export const SLOW_PICK = 8000;
+export const SLOW_BUILD = 25000;
+
 export function dueItems(items: Item[], s: CourseStore, n: number, except: Item[] = [], today = dayNo()): Item[] {
   const skip = new Set(except.map((x) => x.key));
   const seen = new Set<string>();
   return items
     .filter((it) => s.s[it.key] && !skip.has(it.key) && !seen.has(it.key) && (seen.add(it.key), true))
-    .map((it) => ({ it, w: Number(s.w[it.key]) || 0, age: today - (Number(s.s[it.key]) || 0) }))
-    .filter((x) => x.w > 0 || x.age >= SPACING)
-    .sort((a, b) => b.w - a.w || b.age - a.age)
+    .map((it) => ({ it, w: Number(s.w[it.key]) || 0, late: today - (Number(s.s[it.key]) || 0) - gapOf(s, it.key) }))
+    .filter((x) => x.w > 0 || x.late >= 0)
+    .sort((a, b) => b.w - a.w || b.late - a.late)
     .slice(0, n)
     .map((x) => x.it);
+}
+/**
+ * The status of a letter / word (владелец, 15.12.2026): «новое» — not met; «нужна практика» — missed lately; «освоено» —
+ * right `MASTERED` times in a row, not slowly; «на повторении» — twice and more; else «изучается».
+ */
+export type Status = 'new' | 'learning' | 'review' | 'mastered' | 'practice';
+export const STATUSES: Exclude<Status, 'new'>[] = ['learning', 'review', 'mastered', 'practice'];
+export function statusOf(s: CourseStore, key: string): Status {
+  if (!s.s[key]) return 'new';
+  if ((Number(s.w[key]) || 0) > 0) return 'practice';
+  const k = Number(s.k?.[key]) || 0;
+  return k >= MASTERED ? 'mastered' : k >= 2 ? 'review' : 'learning';
+}
+/** the statuses of items (each key once) */
+export function statusCount(items: Item[], s: CourseStore): Record<Status, number> {
+  const out: Record<Status, number> = { new: 0, learning: 0, review: 0, mastered: 0, practice: 0 };
+  for (const key of new Set(items.map((x) => x.key))) out[statusOf(s, key)]++;
+  return out;
 }
 /** «Трудные»: the items missed lately, the most missed first */
 export const weakItems = (items: Item[], s: CourseStore) =>
@@ -742,22 +770,22 @@ export const xpTotal = (s: CourseStore) => Object.values(s.xp).reduce((a, n) => 
 export type { Answers } from './lashonStore';
 
 /** A lesson finished: its new items are met (or the unit has one more review), the answers remembered, today — the points. */
-export function finishLesson(unit: Unit, part: Item[] | null, xp: number, answers: Answers = {}) {
+export function finishLesson(unit: Unit, part: Item[] | null, xp: number, answers: Answers = {}, slow: Record<string, boolean> = {}) {
   const s = readCourse();
   if (part?.length) for (const it of part) s.s[it.key] = Math.max(Number(s.s[it.key]) || 0, 1);
   else if (!unit.id.startsWith(WEAK_ID)) s.r[unit.id] = Math.min(REVIEWS, reviewsOf(s, unit) + 1);
-  remember(s, answers);
+  remember(s, answers, dayNo(), slow);
   save(s, xp);
   // a lesson with new letters / words — once
   if (part?.length) earn('answer', `ln:${unit.id}:${part[0].key}`);
 }
 
 /** «Экзамен» сдан: все буквы / слова юнита — встречались, повторения — пройдены (следующий юнит открыт), сегодня — очки. */
-export function passExam(unit: Unit, answers: Answers = {}) {
+export function passExam(unit: Unit, answers: Answers = {}, slow: Record<string, boolean> = {}) {
   const s = readCourse();
   for (const it of unit.items) s.s[it.key] = Math.max(Number(s.s[it.key]) || 0, 1);
   s.r[unit.id] = REVIEWS;
-  remember(s, answers);
+  remember(s, answers, dayNo(), slow);
   save(s, XP_EXAM);
   earn('answer', `lx:${unit.id}`);
 }

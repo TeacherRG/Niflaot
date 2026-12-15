@@ -64,6 +64,12 @@ import {
   weakUnit,
   WARM,
   SPACING,
+  SLOW_BUILD,
+  SLOW_PICK,
+  STATUSES,
+  statusCount,
+  statusOf,
+  type Status,
   dayNo,
   core,
 } from '../core/lashon';
@@ -239,7 +245,8 @@ export function LashonPage() {
   /** a long path in blocks of 10 units, folded; the block with the unit to go on with is open */
   // the unit being learnt: the last one begun and not finished, else the first to go on with — only its block is unfolded
   const active = (() => {
-    const begun = words.filter((u) => progressOf(u, store, knownOf(u)) > 0 && !isDone(u, store, knownOf(u))).at(-1);
+    // the earliest begun and not finished (the levels open in order; a late Aramaic level met through a word of an earlier one is not «where you are»)
+    const begun = words.find((u) => progressOf(u, store, knownOf(u)) > 0 && !isDone(u, store, knownOf(u)));
     return begun ?? (words[0] ? nextUnit(words, store, knownOf(words[0])) : undefined);
   })();
   const blocks = (list: Unit[]) => {
@@ -332,6 +339,8 @@ export function LashonPage() {
   const routeItems = routeUnit ? trackItems(routeUnit) : [];
   const due = routeUnit ? dueItems(routeItems, store, 999) : [];
   const weakAll = weakItems(routeItems, store);
+  const routeStatus = statusCount(routeItems, store);
+  const routeMet = STATUSES.reduce((k, x) => k + routeStatus[x], 0);
   const metWords = new Set(words.flatMap((u) => u.items).filter((it) => store.s[it.key]).map((it) => it.key)).size;
   const tabs: LnTab[] = [...(reads ? [] : (['abc'] as const)), ...(forms.length ? (['forms'] as const) : []), 'words', ...(adults && wordDict ? (['read'] as const) : [])];
   const tab: LnTab = tabs.includes(tabPick as LnTab) ? (tabPick as LnTab) : route && tabs.includes(route.tab) ? route.tab : 'words';
@@ -403,6 +412,23 @@ export function LashonPage() {
               <small>{t('ln.total')}</small>
             </span>
           </div>
+          {/* what the learner really knows of this part: «изучается · на повторении · освоено · нужна практика» (владелец, 15.12.2026) */}
+          {routeMet > 0 && (
+            <div className="ln-status">
+              <span className="ln-status-bar" role="img" aria-label={STATUSES.map((x) => `${t(`ln.st.${x}`)}: ${routeStatus[x]}`).join(', ')}>
+                {STATUSES.map((x) => routeStatus[x] > 0 && <span key={x} className={`ln-st-${x}`} style={{ flexGrow: routeStatus[x] }} />)}
+              </span>
+              <ul>
+                {STATUSES.map((x) => (
+                  <li key={x}>
+                    <i className={`ln-dot-${x}`} aria-hidden="true" />
+                    {t(`ln.st.${x}`)} <b>{routeStatus[x]}</b>
+                  </li>
+                ))}
+              </ul>
+              <small>{t('ln.st.note')}</small>
+            </div>
+          )}
           {(due.length >= 3 || weakAll.length >= 3) && (
             <p className="ln-route-more">
               {due.length >= 3 && (
@@ -604,7 +630,7 @@ export function LashonPage() {
       </div>
       <Colophon />
       <Sheet open={!!dict} onClose={() => setDict(null)} title={dict ? `${t('ln.dict')} · ${unitTitle(dict.unit)}` : ''} closeLabel={t('menu.close')}>
-        {dict && <Dictionary unit={dict.unit} mark={dict.mark} met={(k) => !!store.s[k]} />}
+        {dict && <Dictionary unit={dict.unit} mark={dict.mark} met={(k) => !!store.s[k]} status={(k) => statusOf(store, k)} />}
       </Sheet>
       {run && <Lesson key={`${run.unit.id}-${run.part?.[0]?.key}-${run.exam}`} unit={run.unit} part={run.part} hard={run.hard} exam={run.exam} warm={run.warm} known={knownOf(run.unit)} adults={adults} onClose={() => setRun(null)} />}
     </>
@@ -669,7 +695,7 @@ const abcKey = (he: string) => he.replace(/[^א-ת]/g, '').replace(/[ךםןףץ]
 
 /** «Словарь урока»: every word of a unit in the alef-bet order, under its first letter — Hebrew, translation, root; ✓ — met
  *  in the course; the found word is marked */
-function Dictionary({ unit, mark, met }: { unit: Unit; mark?: string; met: (key: string) => boolean }) {
+function Dictionary({ unit, mark, met, status }: { unit: Unit; mark?: string; met: (key: string) => boolean; status: (key: string) => Status }) {
   const { t } = useI18n();
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -715,8 +741,8 @@ function Dictionary({ unit, mark, met }: { unit: Unit; mark?: string; met: (key:
                   )}
                 </span>
                 {met(it.key) && (
-                  <i className="ln-dict-met" title={t('ln.dictMet')}>
-                    ✓
+                  <i className={`ln-st ln-st-${status(it.key)}`} title={t('ln.dictMet')}>
+                    {t(`ln.st.${status(it.key) as 'learning'}`)}
                   </i>
                 )}
               </li>
@@ -737,6 +763,9 @@ function Lesson({ unit, part, hard, exam, warm, known, adults, onClose }: { unit
   });
   /** the first answer for each letter / word — remembered after the lesson (spacing, «Трудные»); the missed — shown at the end */
   const answers = useRef<Answers>({});
+  /** answered right, but slowly — the item does not get stronger (the review comes sooner); `shown` — when the exercise appeared */
+  const slow = useRef<Record<string, boolean>>({});
+  const shown = useRef(Date.now());
   const missed = useRef<Item[]>([]);
   const [failed, setFailed] = useState(false);
   const [i, setI] = useState(0);
@@ -772,6 +801,9 @@ function Lesson({ unit, part, hard, exam, warm, known, adults, onClose }: { unit
   }, [onClose]);
 
   const ex = queue[i];
+  useEffect(() => {
+    shown.current = Date.now();
+  }, [i]);
   const next = () => {
     setState('answer');
     setRequeued(false);
@@ -782,7 +814,7 @@ function Lesson({ unit, part, hard, exam, warm, known, adults, onClose }: { unit
     else if (i + 1 < queue.length) setI(i + 1);
     else if (exam) {
       const before = xpToday(readCourse());
-      passExam(unit, answers.current);
+      passExam(unit, answers.current, slow.current);
       // adults: the words of a unit passed at once — «Знаю» in «Мои слова» (the review there confirms them)
       let added = 0;
       let reviewed = 0;
@@ -796,7 +828,7 @@ function Lesson({ unit, part, hard, exam, warm, known, adults, onClose }: { unit
     } else {
       const xp = mistakes ? XP : XP_PERFECT;
       const before = xpToday(readCourse());
-      finishLesson(unit, part, xp, answers.current);
+      finishLesson(unit, part, xp, answers.current, slow.current);
       // adults: the new words of the lesson go to «Мои слова» — the review there counts for the certificate
       let added = 0;
       let reviewed = 0;
@@ -834,6 +866,7 @@ function Lesson({ unit, part, hard, exam, warm, known, adults, onClose }: { unit
       const it = ex.t === 'build' ? (ex.verse ? ex.word : ex.item) : ex.t === 'intro' || ex.t === 'match' ? undefined : ex.item;
       if (it && !(it.key in answers.current)) {
         answers.current[it.key] = right;
+        if (right && Date.now() - shown.current > (ex.t === 'build' ? SLOW_BUILD : SLOW_PICK)) slow.current[it.key] = true;
         if (!right) missed.current.push(it);
       }
     }
