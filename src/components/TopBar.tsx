@@ -5,7 +5,10 @@ import { track } from '../core/analytics';
 import { UI_LOCALES, useI18n, type UiLocale } from '../i18n';
 import { Icon, useDismiss, useUI } from './ui';
 import { loadConfig, useAccount } from '../core/account';
-import { currentLink, noShare, type Ref } from '../core/site';
+import { SITE_URL, currentLink, noShare, type Ref } from '../core/site';
+import { sectionOf } from '../core/sections';
+import { installSection } from './SectionShortcut';
+import type { MessageKey } from '../i18n/locales/ru';
 import { NIFLAOT_MARK } from '../core/partners';
 import { HebrewDay } from './HebrewDay';
 import { useHabit } from '../core/habit';
@@ -138,7 +141,13 @@ export function ShareButton({ label, className = '' }: { label?: boolean; classN
   const close = useCallback(() => (track('share'), setOpen(false)), []);
   useDismiss(open, root, () => setOpen(false));
   if (noShare(location.hash)) return null;
-  const link = (ref: Ref) => currentLink(location.hash, ref, locale, (slug) => !!findLesson(slug));
+  // inside a section (Сидур, игры…) the link is that section's shortcut, `?app=<id>` (src/core/sections.ts): «Установить» on the
+  // friend's phone puts that section's own icon
+  const sec = sectionOf(location.hash);
+  const link = (ref: Ref) => {
+    const base = currentLink(location.hash, ref, locale, (slug) => !!findLesson(slug));
+    return sec && base.startsWith(`${SITE_URL}/?`) ? base.replace(`${SITE_URL}/?`, `${SITE_URL}/?app=${sec.id}&`) : base;
+  };
   // the page's own title, without the site's name at the end
   const title = () => document.title.split(' · ')[0];
   // what goes with the link: the page's promo, else its title
@@ -194,6 +203,14 @@ export function ShareButton({ label, className = '' }: { label?: boolean; classN
               <span className="name">{t('share.mail')}</span>
             </a>
           </li>
+          {sec && (
+            <li>
+              <button role="menuitem" onClick={() => (setOpen(false), installSection(sec, location.hash.replace(/^#\/?/, '')))}>
+                <span className="code">📲</span>
+                <span className="name">{t('my.iconOf', { name: t(`sec.${sec.id}` as MessageKey) })}</span>
+              </button>
+            </li>
+          )}
           <li>
             <button role="menuitem" onClick={copy}>
               <Icon name={copied ? 'check' : 'link'} size={16} />

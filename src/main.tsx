@@ -1,5 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { loadMySet } from './core/sections';
 import { I18nProvider } from './i18n';
 import { App } from './App';
 import { applyDraft } from './admin/github';
@@ -58,6 +59,13 @@ if (crawlerPage) {
   // offline use and the daily reminder (public/sw.js); not in development, where the files change all the time
   // the installed app looks for a new version when it comes back to the screen (src/core/appUpdate.ts)
   if (import.meta.env.PROD) installServiceWorker();
+
+  // «Мои разделы» (src/core/sections.ts): the site opened at its home, and the person keeps a set of sections — the set
+  // instead of the home (the home is one tap away). Not a section's shortcut (`?app=`), not a static page.
+  if (!location.hash.replace(/^#\/?/, '') && location.pathname === '/' && !new URLSearchParams(location.search).has('app')) {
+    const mine = loadMySet();
+    if (mine.start && mine.s.length) history.replaceState(history.state, '', '#/my');
+  }
 
   createRoot(document.getElementById('root')!).render(
     <StrictMode>

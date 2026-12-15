@@ -1,0 +1,41 @@
+/* «Мои разделы» (#/my) and the shortcut bar of a section (SectionShortcut.tsx) */
+.my-lead{margin:6px 0 0;color:var(--muted)}
+.my-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:18px}
+.my-tile{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);background:var(--my-bg)}
+.my-tile-a{position:relative;display:flex;flex-direction:column;gap:4px;min-height:150px;padding:18px 18px 12px;color:#fff;text-decoration:none}
+.my-tile-a::after{content:'→';position:absolute;inset-inline-end:16px;top:16px;font-size:20px;opacity:.8}
+.my-icon{font-size:30px;line-height:1}
+.my-name{font-size:22px;font-weight:700;line-height:1.15;margin-top:6px}
+.my-he{align-self:flex-start;font-size:18px;opacity:.85}
+.my-sub{margin-top:auto;font-size:13.5px;line-height:1.3;opacity:.92}
+.my-pin{min-height:44px;border:0;border-top:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.14);color:#fff;font:inherit;font-size:14px;cursor:pointer}
+.my-pin:hover,.my-pin:focus-visible{background:rgba(0,0,0,.26)}
+.my-tile.gm-c0{--my-bg:linear-gradient(135deg,#1E3A8A,#3B5BCC)}
+.my-tile.gm-c1{--my-bg:linear-gradient(135deg,#0F766E,#14A39A)}
+.my-tile.gm-c2{--my-bg:linear-gradient(135deg,#9A3412,#D9622B)}
+.my-tile.gm-c3{--my-bg:linear-gradient(135deg,#6B21A8,#9D4EDD)}
+.my-tile.gm-c4{--my-bg:linear-gradient(135deg,#7C2D12,#B45309)}
+.my-tile.gm-c5{--my-bg:linear-gradient(135deg,#166534,#2E9B54)}
+.my-tile.gm-c6{--my-bg:linear-gradient(135deg,#8A6414,#C79A2A)}
+.my-tile.gm-c7{--my-bg:linear-gradient(135deg,#9F1239,#D6456B)}
+.my-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px}
+.my-start{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.my-start input{width:20px;height:20px}
+.my-note{margin:8px 0 0;color:var(--ok-deep, var(--muted))}
+.my-edit{margin-top:22px;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:4px 14px}
+.my-edit summary{min-height:44px;display:flex;align-items:center;gap:6px;font-weight:600;cursor:pointer;list-style:none}
+.my-edit summary::-webkit-details-marker{display:none}
+.my-edit[open] summary span{transform:rotate(180deg)}
+.my-hint{margin:0 0 10px;color:var(--muted);font-size:14px}
+.my-chips{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:12px}
+.my-chip{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.my-chip.on{border-color:var(--tchelet-deep);background:var(--tchelet-soft);font-weight:600}
+.my-all{margin:22px 0 0}
+.my-all a{display:inline-flex;align-items:center;min-height:44px}
+@media (max-width:640px){
+  .my-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .my-tile-a{min-height:128px;padding:14px 12px 10px}
+  .my-name{font-size:18px}
+  .my-sub{font-size:12.5px}
+  .my-pin{font-size:13px}
+}

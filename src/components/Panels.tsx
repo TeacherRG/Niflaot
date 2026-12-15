@@ -389,7 +389,7 @@ export function Panels() {
               {link('#/koelet', num('ק', true), t('koelet.title'), t('koelet.menuSub'))}
             </>
           ))}
-          {group(<Icon name="grid" />, t('menu.misc'), t('menu.miscSub'), starts('#/facts', '#/daily', '#/quiz', '#/shabbat-table', '#/digest', '#/zip', '#/patches', '#/groups', '#/book-groups', '#/word-day', '#/ladder', '#/melt', '#/chain', '#/dreidel', '#/games', '#/coins', '#/leaders', '#/reviews', '#/clock', '#/calc', '#/cheder'), (
+          {group(<Icon name="grid" />, t('menu.misc'), t('menu.miscSub'), starts('#/facts', '#/daily', '#/quiz', '#/shabbat-table', '#/digest', '#/zip', '#/patches', '#/groups', '#/book-groups', '#/word-day', '#/ladder', '#/melt', '#/chain', '#/dreidel', '#/games', '#/coins', '#/leaders', '#/reviews', '#/clock', '#/calc', '#/cheder', '#/my'), (
             <>
               {lessonSlug && link(`#/${lessonSlug}/print`, <Icon name="print" />, t('print.button'))}
               {link('#/shabbat-table', <Icon name="print" />, t('table.title'), t('table.menuSub'))}
@@ -417,6 +417,7 @@ export function Panels() {
                   {link('#/dreidel', num('נ', true), t('dr.title'), t('dr.menuSub'))}
                 </div>
               </details>
+              {link('#/my', num('📌'), t('my.title'), t('my.menuSub'))}
               {link('#/cheder', num('🚂'), t('chd.title'), t('chd.menuSub'))}
               {link('#/facts', <Icon name="hash" />, t('facts.title'), t('facts.menuSub'))}
               {link('#/calc', num('🧮'), t('calc.title'), t('calc.menuSub'))}

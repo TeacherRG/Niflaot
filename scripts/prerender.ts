@@ -39,6 +39,7 @@ import { alefBet } from '../src/core/alefBet';
 import { NARRATION_VERSION } from '../src/core/speech';
 import type { Word } from '../src/core/words';
 import { SITE_URL, staticPath, type StaticPage } from '../src/core/site';
+import { SECTIONS } from '../src/core/sections';
 import { FREE_FEATURES } from '../src/core/freeFeatures';
 import { EXAMPLES, OPS, SIGN, answer, solve } from '../src/core/mentalMath';
 import { KEYBOARD, VALUES } from '../src/core/gematria';
@@ -1711,6 +1712,37 @@ for (const { lang, ui } of LANGS) {
     ).map(([k, url]) => ({ name: s(ui, k as keyof Ui), url, icons: [{ src: '/icons/icon-192.png?v=3', sizes: '192x192' }] })),
   };
   writeFileSync(`${DIST}/manifest${lang === 'ru' ? '' : `-${lang}`}.webmanifest`, `${JSON.stringify(manifest, null, 2)}\n`);
+}
+
+/* ───── section shortcuts: a manifest per section (src/core/sections.ts) ───── */
+
+// «Ярлык раздела» (owner, 15.12.2026): a link `/?app=<id>#/<route>` takes this manifest — «Установить» puts its own icon
+// «Сидур», «Игры»… on the phone, opening that section. Own `id` — a separate app beside «Niflaot»; scope — the whole site.
+for (const { lang, ui } of LANGS) {
+  for (const sec of SECTIONS) {
+    const name = s(ui, `sec.${sec.id}` as keyof Ui);
+    const manifest = {
+      id: `/?app=${sec.id}`,
+      name: `${name} · Niflaot`,
+      short_name: name,
+      description: s(ui, `sec.${sec.id}.sub` as keyof Ui),
+      lang,
+      dir: 'ltr',
+      start_url: `/?app=${sec.id}&lang=${lang}&ref=app#/${sec.route}`,
+      scope: '/',
+      display: 'standalone',
+      orientation: 'any',
+      background_color: '#141A33',
+      theme_color: '#141A33',
+      categories: ['education', 'books'],
+      icons: [
+        { src: '/icons/icon-192.png?v=3', sizes: '192x192', type: 'image/png', purpose: 'any' },
+        { src: '/icons/icon-512.png?v=3', sizes: '512x512', type: 'image/png', purpose: 'any' },
+        { src: '/icons/maskable-512.png?v=3', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+      ],
+    };
+    writeFileSync(`${DIST}/manifest-sec-${sec.id}${lang === 'ru' ? '' : `-${lang}`}.webmanifest`, `${JSON.stringify(manifest, null, 2)}\n`);
+  }
 }
 
 /* ───── the privacy policy as a plain page: /privacy/ (Google Play, the Android app) ───── */
