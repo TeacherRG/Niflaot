@@ -27,6 +27,7 @@ import { QuizRoom, quizRoute, type QuizEnv } from './quiz';
 import { DreidelRoom, dreidelRoute, type DreidelEnv } from './dreidel';
 import { GeminiGate, Narrator, ttsRoute, type TtsEnv } from './tts';
 import { analyticsRoute } from './analytics';
+import { communityRoute } from './community';
 
 export { PushHub, Accounts, QuizRoom, DreidelRoom, Narrator, GeminiGate };
 
@@ -215,6 +216,12 @@ export default {
       if (!originOk(req.headers.get('Origin'), env)) return new Response('Forbidden', { status: 403, headers });
       const r = await analyticsRoute(req, env);
       return new Response(r.body, { status: r.status, headers: { ...headers, 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...Object.fromEntries(r.headers) } });
+    }
+    if (path === '/community') {
+      // public and aggregated (countries and hours, see community.ts), but only for the site's own pages
+      if (!originOk(req.headers.get('Origin'), env)) return new Response('Forbidden', { status: 403, headers });
+      const r = await communityRoute(req, env, ctx);
+      return new Response(r.body, { status: r.status, headers: { ...headers, ...Object.fromEntries(r.headers) } });
     }
     if (path.startsWith('/push/')) return pushRoute(req, env, path.slice(5), headers);
     if (path.startsWith('/account/')) return accountRoute(req, env, path.slice(8), headers);

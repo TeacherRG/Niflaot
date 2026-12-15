@@ -5988,3 +5988,40 @@ html.tabbed .sec-bar{bottom:calc(72px + var(--sab, 0px))}
 @media (max-width:400px){.grp-tile small{font-size:12px}}
 .bp-more summary,.bp-all>summary{min-height:44px;display:flex;align-items:center}
 .tour-replay{min-height:44px;display:inline-flex;align-items:center}
+
+/* «Наше сообщество» (15.12.2026): the 🌍 button in the head of the home feed and its window (CommunitySheet.tsx) */
+.a-tick-lead{display:flex;align-items:center;gap:6px;min-width:0;flex:1 1 auto}
+.a-tick-comm{position:relative;display:grid;place-items:center;width:30px;height:30px;flex:none;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--surface);font-size:15px;line-height:1;cursor:pointer}
+.a-tick-comm:hover{border-color:var(--gold-line)}
+/* the touch area is 44 × 44, the button itself stays small (as .tk-beacon) */
+.a-tick-comm::before{content:"";position:absolute;inset:-7px}
+@media (max-width:640px){
+  .a-tick-comm{width:26px;height:26px;font-size:13px}
+  .a-tick-comm::before{inset:-9px}
+}
+.cm{display:grid;gap:12px}
+.cm-lead{margin:0;font:700 18px/1.3 var(--f-display);color:var(--ink);font-variant-numeric:lining-nums}
+.cm-map{display:block;width:100%;height:auto;border-radius:12px;background:var(--tchelet-bg)}
+.cm-land{fill:var(--line);stroke:none}
+.cm-dot{fill:var(--gold-deep);fill-opacity:.88}
+.cm-halo{fill:var(--gold-deep);fill-opacity:.16}
+.cm-top{border:1px solid var(--line-soft);border-radius:12px;background:var(--surface)}
+.cm-top summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;cursor:pointer;list-style:none;font:700 16px/1.2 var(--f-body);color:var(--ink)}
+.cm-top summary::-webkit-details-marker{display:none}
+.cm-flags{display:inline-flex;gap:2px;margin-inline-start:auto}
+.cm-caret{color:var(--muted);transition:transform .15s}
+.cm-top[open] .cm-caret{transform:rotate(180deg)}
+.cm-list{list-style:none;margin:0;padding:2px 14px 4px;display:grid}
+.cm-list li{display:grid;grid-template-columns:24px minmax(0,1fr) 64px 36px;align-items:center;gap:8px;min-height:36px;font-size:15px;border-top:1px solid var(--line-soft)}
+.cm-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cm-bar{height:6px;border-radius:3px;background:var(--tchelet-bg);overflow:hidden}
+.cm-bar i{display:block;height:100%;border-radius:3px;background:var(--gold-deep)}
+.cm-n{text-align:end;font-weight:700;font-variant-numeric:tabular-nums}
+.cm-together{margin:4px 0 0;text-align:center;font:700 17px/1.3 var(--f-display);color:var(--ink)}
+.cm-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cm-tile{display:grid;justify-items:center;padding:12px 6px;border-radius:14px;background:var(--surface);border:1px solid var(--line-soft);text-align:center}
+.cm-tile b{font:700 28px/1.1 var(--f-display);color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+.cm-tile span{font-size:14px;color:var(--muted)}
+.cm-tile small{margin-top:4px;font-size:13px;line-height:1.25;color:var(--muted)}
+.cm-note,.cm-credit,.cm-state{margin:0;font-size:13px;line-height:1.4;color:var(--muted);text-align:center}
+.cm-top .cm-note{padding:2px 14px 10px;text-align:start}

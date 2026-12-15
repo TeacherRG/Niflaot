@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Fragment, Suspense, lazy, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useI18n } from '../i18n';
 import { Slogan } from './Slogan';
 import { LESSONS, LESSON_GROUPS, cardsOnly, weekParsha, type Lesson } from '../lessons';
@@ -19,6 +19,9 @@ import { CoursesCard } from './CoursesCard';
 import { MiniMenorah, StreakPill, useGames } from './GamesList';
 import { useHabit } from '../core/habit';
 import { Dedication } from './Dedication';
+
+/** «Наше сообщество» — the window from the button in the feed; its code (and the world map) is loaded when the button is pressed */
+const CommunitySheet = lazy(() => import('./CommunitySheet'));
 import { NUMS, collectFacts, factQ, type Fact } from '../core/facts';
 import { displayNames } from '../core/names';
 import { headOf, loadDict, nextWords, today, unlearnedWords, useWordStore, type Dict, type WordLang } from '../core/words';
@@ -215,21 +218,37 @@ function HomeTicker() {
       localStorage.setItem(TICKER_KEY, k);
     } catch {}
   };
+  const [community, setCommunity] = useState(false);
   const head = (
     <>
       <h2 id="a-tick-h" className="sr-only">
         {t(TICKER_LABEL[kind])}
       </h2>
-      <div className="a-tick-switch" role="group" aria-label={t('home.tickerChoose')}>
-        {(['gematria', 'words', 'verse'] as const).map((k) => (
-          <button key={k} type="button" aria-pressed={kind === k} onClick={() => choose(k)}>
-            {t(TICKER_LABEL[k])}
-          </button>
-        ))}
+      <div className="a-tick-lead">
+        <div className="a-tick-switch" role="group" aria-label={t('home.tickerChoose')}>
+          {(['gematria', 'words', 'verse'] as const).map((k) => (
+            <button key={k} type="button" aria-pressed={kind === k} onClick={() => choose(k)}>
+              {t(TICKER_LABEL[k])}
+            </button>
+          ))}
+        </div>
+        {/* «Наше сообщество» (owner, 15.12.2026: «как у Hevanti»): where people learn and how many hours together — a window, not a page */}
+        <button type="button" className="a-tick-comm" onClick={() => setCommunity(true)} aria-haspopup="dialog" aria-label={t('community.open')} title={t('community.open')}>
+          <span aria-hidden="true">🌍</span>
+        </button>
       </div>
     </>
   );
-  return kind === 'words' ? <WordsTicker head={head} /> : kind === 'verse' ? <VerseTicker head={head} /> : <GematriaTicker head={head} />;
+  return (
+    <>
+      {kind === 'words' ? <WordsTicker head={head} /> : kind === 'verse' ? <VerseTicker head={head} /> : <GematriaTicker head={head} />}
+      {community && (
+        <Suspense fallback={null}>
+          <CommunitySheet open onClose={() => setCommunity(false)} />
+        </Suspense>
+      )}
+    </>
+  );
 }
 
 /**
