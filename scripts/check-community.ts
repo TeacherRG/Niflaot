@@ -20,8 +20,10 @@ const realFetch = globalThis.fetch;
 globalThis.fetch = (async (input: RequestInfo | URL) => {
   const url = new URL(String(input));
   calls.push(url);
-  const body = url.pathname.endsWith('/stats/locations')
-    ? { stats: [{ id: 'AT', count: 41 }, { id: 'UA', count: 38 }, { id: 'LV', count: 2 }, { id: 'IL', count: 3 }, { id: 'xx', count: 9 }, { id: 'US', count: 0 }] }
+  const body = url.pathname.endsWith('/stats/total')
+    ? { total: Date.parse(url.searchParams.get('start') ?? '') < Date.parse('2026-12-01') ? 7900 : 120, total_events: Date.parse(url.searchParams.get('start') ?? '') < Date.parse('2026-12-01') ? 166 : 20 }
+    : url.pathname.endsWith('/stats/locations')
+    ? { stats: [{ id: 'AT', count: 1657 }, { id: 'UA', count: 2174 }, { id: 'LV', count: 9 }, { id: 'IL', count: 10 }, { id: 'xx', count: 9 }, { id: 'US', count: 0 }] }
     : { hits: [] };
   return new Response(JSON.stringify(body), { status: 200, headers: { 'Content-Type': 'application/json' } });
 }) as typeof fetch;
@@ -34,12 +36,13 @@ const data = await collect({ GOATCOUNTER_API_KEY: 'test' }, async (today, weekSt
 globalThis.fetch = realFetch;
 
 const places = calls.find((u) => u.pathname.endsWith('/stats/locations'));
-ok(!!places && places.searchParams.get('include_paths') === 'new-device' && places.searchParams.get('path_by_name') === 'true', 'countries: counted by the new-device event');
+ok(!!places && !places.searchParams.has('include_paths'), 'countries: by all the visits, not only by one event');
 ok(!calls.some((u) => u.pathname.endsWith('/stats/hits')), 'hours: not from GoatCounter (it counts an event once per session, not per minute)');
 ok(JSON.stringify(asked) === '[["2026-12-15","2026-12-09"]]', `hours: our own counter, today and the last 7 days (asked ${JSON.stringify(asked)})`);
-ok(data.countries.map((c) => c.id).join() === 'AT,UA,IL', 'a country shows from 3 devices (LV with 2 stays out), the biggest first, no bad codes');
+ok(data.countries.map((c) => c.id).join() === 'UA,AT,IL', 'a country shows from 10 visits (LV with 9 stays out), the biggest first, no bad codes');
 ok(data.countriesTotal === 4, 'countriesTotal counts every country with a device (AT, UA, LV, IL; not «xx», not a zero)');
 ok(data.hours.today === 5.7 && data.hours.week === Math.round(((342 + 6 * HISTORY_DAY_MINUTES) / 60) * 10) / 10 && data.hours.all === Math.round(((6780 + HISTORY_MINUTES) / 60) * 10) / 10, `hours = minutes / 60, one decimal (got ${JSON.stringify(data.hours)})`);
+ok(data.visits.all === 7734 && data.visits.today === 100 && data.visits.week === 100, `visits = visitors minus event visitors (got ${JSON.stringify(data.visits)})`);
 ok(data.updated === '2026-12-15T13:00:00.000Z', 'counted up to the full hour');
 
 // ── the minutes: a batch is a number 1…MAX_BATCH, nothing else reaches the counter ─────────────────────────────────────────────

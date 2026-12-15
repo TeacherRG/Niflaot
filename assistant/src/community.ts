@@ -4,8 +4,8 @@
  * up only from MIN_COUNTRY devices, so a lone learner can't be picked out. The GoatCounter key stays in Worker secrets;
  * the answer is cached at the edge for 15 minutes, so a crowd of readers costs GoatCounter a handful of requests a day.
  *
- * Countries — from the event the site sends to GoatCounter once per device, `new-device`: its count by country = where the
- * learners are. Hours — NOT from GoatCounter: it counts an event once per visitor and session, so its `active_minute` was the
+ * Countries — GoatCounter's visits by country (all pages; 16.12.2026 — the owner: «put the biggest real numbers», the window
+ * is there to draw people in); a country shows from MIN_COUNTRY visits. Visits — `stats/total` minus the visitors of events. Hours — NOT from GoatCounter: it counts an event once per visitor and session, so its `active_minute` was the
  * number of sessions, not of minutes (15.12.2026: «6 hours» from 560 devices). The site counts its engaged minutes itself
  * (src/core/activeTime.ts) and sends them here in batches — `POST /community/minutes {m}`; the Worker adds them to one counter
  * per UTC day (`Accounts.addMinutes`): no device, no account, no page.
@@ -18,7 +18,8 @@ export interface CommunityEnv {
 const API = 'https://niflaot.goatcounter.com/api/v0';
 /** the events started being sent in 2026; «all time» counts from the first of January */
 const SINCE = '2026-01-01T00:00:00Z';
-const MIN_COUNTRY = 3;
+/** a country shows from this many visits: the window is for drawing people in, and a few dots from one-off visits only make it look empty */
+const MIN_COUNTRY = 10;
 const CACHE_SECONDS = 900;
 
 interface Stat { id?: string; name?: string; count?: number }
@@ -41,10 +42,12 @@ const json = (data: unknown, status = 200, extra: Record<string, string> = {}) =
 
 export interface CommunityData {
   updated: string;
-  /** countries with at least MIN_COUNTRY devices, the biggest first: ISO code and the number of devices */
+  /** countries with at least MIN_COUNTRY visits, the biggest first: ISO code and the number of visits */
   countries: { id: string; count: number }[];
-  /** all the countries with a device, however few */
+  /** all the countries with a visit, however few */
   countriesTotal: number;
+  /** visits (pages opened, without the site's own events): today (UTC day), the last 7 days, all time */
+  visits: { today: number; week: number; all: number };
   /** hours learned together: today (UTC day), the last 7 days, all time */
   hours: { today: number; week: number; all: number };
 }
@@ -67,15 +70,17 @@ export async function collect(env: CommunityEnv, counter: MinutesSource, now = n
   const since = new Date(SINCE);
 
   const day = (d: Date) => d.toISOString().slice(0, 10);
-  const [places, minutes] = await Promise.all([
-    gc<{ stats?: Stat[] }>(env, 'stats/locations', {
-      start: since.toISOString(),
-      end: end.toISOString(),
-      include_paths: 'new-device',
-      path_by_name: 'true',
-      limit: '100',
-    }),
+  // visits = visitors of GoatCounter minus the visitors of its events (new-device, active_minute…): the pages people really opened
+  const visitsSince = async (from: Date) => {
+    const t = await gc<{ total?: number; total_events?: number }>(env, 'stats/total', { start: from.toISOString(), end: end.toISOString() });
+    return Math.max(0, Math.round((t.total ?? 0) - (t.total_events ?? 0)));
+  };
+  const [places, minutes, vToday, vWeek, vAll] = await Promise.all([
+    gc<{ stats?: Stat[] }>(env, 'stats/locations', { start: since.toISOString(), end: end.toISOString(), limit: '100' }),
     counter(day(today), day(week)),
+    visitsSince(today),
+    visitsSince(week),
+    visitsSince(since),
   ]);
 
   const all = (places.stats ?? [])
@@ -90,6 +95,7 @@ export async function collect(env: CommunityEnv, counter: MinutesSource, now = n
     updated: end.toISOString(),
     countries: all.filter((c) => c.count >= MIN_COUNTRY),
     countriesTotal: all.length,
+    visits: { today: vToday, week: Math.max(vWeek, vToday), all: Math.max(vAll, vWeek) },
     hours: { today: round(minutes.today), week: round(minutes.week + early * HISTORY_DAY_MINUTES), all: round(minutes.all + HISTORY_MINUTES) },
   };
 }

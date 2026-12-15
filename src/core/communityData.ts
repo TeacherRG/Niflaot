@@ -8,6 +8,8 @@ export interface Community {
   countries: { id: string; count: number }[];
   /** all the countries with a device, however few */
   countriesTotal: number;
+  /** visits: today, this week, since the start (answers kept from before this field was added have none) */
+  visits: { today: number; week: number; all: number } | null;
   /** hours learned together: today, this week, since the start */
   hours: { today: number; week: number; all: number };
 }
@@ -29,7 +31,12 @@ export function normCommunity(raw: unknown): Community | null {
   const week = num(r.hours.week, 1e9);
   const all = num(r.hours.all, 1e9);
   if (total === null || today === null || week === null || all === null) return null;
-  return { updated: r.updated, countries: countries.sort((a, b) => b.count - a.count), countriesTotal: total, hours: { today, week, all } };
+  const v = (r as { visits?: Community['visits'] }).visits;
+  const vt = num(v?.today, 1e10);
+  const vw = num(v?.week, 1e10);
+  const va = num(v?.all, 1e10);
+  const visits = vt !== null && vw !== null && va !== null ? { today: vt, week: vw, all: va } : null;
+  return { updated: r.updated, countries: countries.sort((a, b) => b.count - a.count), countriesTotal: total, visits, hours: { today, week, all } };
 }
 
 /** 🇦🇹 from «AT»: two regional-indicator letters */
@@ -50,3 +57,6 @@ export function countryName(code: string, locale: string): string {
 export function formatHours(h: number, locale: string): string {
   return new Intl.NumberFormat(locale, { maximumFractionDigits: h < 100 ? 1 : 0 }).format(h);
 }
+
+/** the hours are shown once they are a real number: a small one would only put a newcomer off */
+export const MIN_HOURS_SHOWN = 100;
