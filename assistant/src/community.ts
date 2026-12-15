@@ -5,7 +5,7 @@
  * the answer is cached at the edge for 15 minutes, so a crowd of readers costs GoatCounter a handful of requests a day.
  *
  * Countries — GoatCounter's visits by country (all pages; 16.12.2026 — the owner: «put the biggest real numbers», the window
- * is there to draw people in); a country shows from MIN_COUNTRY visits. Visits — `stats/total` minus the visitors of events. Hours — NOT from GoatCounter: it counts an event once per visitor and session, so its `active_minute` was the
+ * is there to draw people in); a country shows from MIN_COUNTRY visits. Visits — `stats/total`, as on the GoatCounter dashboard. Hours — NOT from GoatCounter: it counts an event once per visitor and session, so its `active_minute` was the
  * number of sessions, not of minutes (15.12.2026: «6 hours» from 560 devices). The site counts its engaged minutes itself
  * (src/core/activeTime.ts) and sends them here in batches — `POST /community/minutes {m}`; the Worker adds them to one counter
  * per UTC day (`Accounts.addMinutes`): no device, no account, no page.
@@ -70,10 +70,10 @@ export async function collect(env: CommunityEnv, counter: MinutesSource, now = n
   const since = new Date(SINCE);
 
   const day = (d: Date) => d.toISOString().slice(0, 10);
-  // visits = visitors of GoatCounter minus the visitors of its events (new-device, active_minute…): the pages people really opened
+  // visits = GoatCounter's own «visits» (`total`), the same number as on its dashboard (the owner, 15.12.2026: 7993)
   const visitsSince = async (from: Date) => {
-    const t = await gc<{ total?: number; total_events?: number }>(env, 'stats/total', { start: from.toISOString(), end: end.toISOString() });
-    return Math.max(0, Math.round((t.total ?? 0) - (t.total_events ?? 0)));
+    const t = await gc<{ total?: number }>(env, 'stats/total', { start: from.toISOString(), end: end.toISOString() });
+    return Math.max(0, Math.round(t.total ?? 0));
   };
   const [places, minutes, vToday, vWeek, vAll] = await Promise.all([
     gc<{ stats?: Stat[] }>(env, 'stats/locations', { start: since.toISOString(), end: end.toISOString(), limit: '100' }),
