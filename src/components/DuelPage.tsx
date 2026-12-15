@@ -7,7 +7,7 @@ import { useMode } from '../core/mode';
 import { useAccount } from '../core/account';
 import { markStudied } from '../core/habit';
 import { track } from '../core/analytics';
-import { feedback } from '../core/fx';
+import { celebrate, feedback, flash, setSound, sfx, soundOn, still } from '../core/fx';
 import type { Ref } from '../core/site';
 import { REACTIONS, validCode, type DuelView, type SeatView } from '../core/duel';
 import type { QuizDeck } from '../core/quizGame';
@@ -227,91 +227,181 @@ interface HalfProps {
   /** two halves on one phone: the other's name and score on this half */
   local?: boolean;
   flip?: boolean;
+  /** this half makes the sounds (on one phone — only one of the two, not twice) */
+  sound?: boolean;
 }
 
-function Half({ v, offset, act, local, flip }: HalfProps) {
+/** A number that runs up to its new value (the score). */
+function useRunning(to: number) {
+  const [n, setN] = useState(to);
+  const from = useRef(to);
+  useEffect(() => {
+    if (still() || from.current === to) {
+      from.current = to;
+      return setN(to);
+    }
+    const start = performance.now();
+    const a = from.current;
+    let raf = 0;
+    const step = (t: number) => {
+      const k = Math.min(1, (t - start) / 700);
+      setN(Math.round(a + (to - a) * (1 - (1 - k) ** 3)));
+      if (k < 1) raf = requestAnimationFrame(step);
+      else from.current = to;
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [to]);
+  return n;
+}
+
+/** The clock of a statement: a ring that runs out, the seconds inside; the last five — red, with a tick. */
+function Clock({ left, span }: { left: number; span: number }) {
+  const sec = Math.ceil(left / 1000);
+  const R = 20;
+  const C = 2 * Math.PI * R;
+  return (
+    <span className={'duel-clock' + (sec <= 5 ? ' urgent' : '')} aria-label={`${sec}`}>
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r={R} className="bg" />
+        <circle cx="24" cy="24" r={R} className="fg" style={{ strokeDasharray: C, strokeDashoffset: C * (1 - left / span) }} />
+      </svg>
+      <b key={sec <= 5 ? sec : 'n'} className="num">{sec}</b>
+    </span>
+  );
+}
+
+function Half({ v, offset, act, local, flip, sound = true }: HalfProps) {
   const { t } = useI18n();
   const live = v.phase === 'question' || v.phase === 'reveal';
   const now = useNow(live) + offset;
   const me = v.me!;
   const st = v.st;
-  const before = st && now < st.shown;
+  const before = !!st && now < st.shown;
   const left = st ? Math.max(0, st.deadline - now) : 0;
   const span = st ? st.deadline - st.shown : 1;
-  const btn = useRef<HTMLDivElement>(null);
-  // a sound and a flash when the answers open
+  const count = st ? Math.ceil((st.shown - now) / 1000) : 0;
+  const secs = Math.ceil(left / 1000);
+  const score = useRunning(me.score);
+  const card = useRef<HTMLDivElement>(null);
+  const [picked, setPicked] = useState<{ i: number; v: boolean } | null>(null);
+  const [streak, setStreak] = useState(0);
+  const say = (fx: Parameters<typeof sfx>[0]) => sound && sfx(fx);
+
+  // the countdown before a statement: a tick a second, «go» when it opens
+  const lastCount = useRef(0);
+  useEffect(() => {
+    if (v.phase !== 'question' || !st) return;
+    if (before && count !== lastCount.current) {
+      lastCount.current = count;
+      say('tick');
+    } else if (!before && lastCount.current) {
+      lastCount.current = 0;
+      say('go');
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [before, count, v.phase]);
+  // the last five seconds tick
+  const lastSec = useRef(0);
+  useEffect(() => {
+    if (v.phase === 'question' && !before && !me.done && secs <= 5 && secs > 0 && secs !== lastSec.current) {
+      lastSec.current = secs;
+      say('urgent');
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [secs, v.phase, before, me.done]);
+  // the answers open: the sound, the flash, a streak of right answers
   const shownFor = useRef(-1);
   useEffect(() => {
-    if (v.phase === 'reveal' && v.reveal && shownFor.current !== v.i) {
-      shownFor.current = v.i;
-      if (me.pick !== undefined) feedback(me.pick === v.reveal.t ? 'right' : 'wrong', 0, null);
-      if (me.pick === v.reveal.t) markStudied();
-    }
+    if (v.phase !== 'reveal' || !v.reveal || shownFor.current === v.i) return;
+    shownFor.current = v.i;
+    const right = me.pick === v.reveal.t;
+    const next = right ? streak + 1 : 0;
+    setStreak(next);
+    if (me.pick !== undefined && sound) feedback(right ? (next >= 3 ? 'combo' : 'right') : 'wrong', next, card.current);
+    else if (me.pick !== undefined) flash(card.current, right ? 'right' : 'wrong');
+    if (right) markStudied();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [v.phase, v.i, v.reveal, me.pick]);
+  // a new game — the streak from nothing
+  useEffect(() => setStreak(0), [v.game]);
+
+  const answer = (x: boolean) => {
+    setPicked({ i: v.i, v: x });
+    say('lock');
+    act({ t: 'answer', i: v.i, v: x });
+  };
+  const mine = picked?.i === v.i ? picked.v : me.pick;
+  const truth = v.reveal?.t;
+
   return (
     <section className={'duel-half' + (flip ? ' flip' : '')}>
       <header className="duel-bar">
         <span className="duel-me">
-          {me.name} <b className="num">{me.score}</b>
+          {me.name} <b className="num duel-score">{score}</b>
         </span>
+        {streak >= 2 && v.phase !== 'final' && (
+          <span className="duel-streak" key={streak}>
+            🔥 {t('duel.streak', { n: streak })}
+          </span>
+        )}
         {local && v.them && (
           <span className="duel-other">
             {v.them.name} <b className="num">{v.them.score}</b>
           </span>
         )}
         <span className="duel-count">{t('duel.of', { i: v.i + 1, n: v.n })}</span>
+        {v.phase === 'question' && !before && st && <Clock left={left} span={span} />}
       </header>
-      {st && (
-        <div className="duel-card">
-          {v.phase === 'question' && !before && (
-            <div className="duel-time" aria-hidden="true">
-              <i style={{ transform: `scaleX(${left / span})` }} className={left < 5000 ? 'low' : ''} />
-            </div>
-          )}
-          {before ? (
-            <p className="duel-ready">
-              {t('duel.getReady')} <b className="num">{Math.ceil((st.shown - now) / 1000)}</b>
-            </p>
-          ) : (
-            <>
-              <p className="duel-q">
-                <Text s={st.q} />
-              </p>
-              {st.among && (
-                <p className="duel-among">
-                  {st.among.map((x, k) => (
-                    <span key={k}>
-                      {k > 0 && ' · '}
-                      <Text s={x} />
-                    </span>
-                  ))}
-                </p>
-              )}
-              <p className="duel-o">
-                <Text s={st.o} />
-              </p>
-            </>
-          )}
+      {v.n > 0 && v.phase !== 'final' && (
+        <div className="duel-dots-row" aria-hidden="true">
+          {Array.from({ length: v.n }, (_, k) => (
+            <i key={k} className={k < v.i ? 'past' : k === v.i ? 'now' : ''} />
+          ))}
         </div>
       )}
+      {st && v.phase !== 'final' && (
+        before ? (
+          <div className="duel-countdown" aria-live="polite">
+            <span>{t('duel.getReady')}</span>
+            <b key={count} className="num">{count}</b>
+          </div>
+        ) : (
+          <div ref={card} key={`${v.game}:${v.i}`} className={'duel-card in' + (v.phase === 'reveal' ? (mine === undefined ? ' late' : mine === truth ? ' ok' : ' bad') : '') + (v.phase === 'question' && secs <= 5 && !me.done ? ' hurry' : '')}>
+            <p className="duel-q">
+              <Text s={st.q} />
+            </p>
+            {st.among && (
+              <p className="duel-among">
+                {st.among.map((x, k) => (
+                  <span key={k}>
+                    {k > 0 && ' · '}
+                    <Text s={x} />
+                  </span>
+                ))}
+              </p>
+            )}
+            <p className="duel-o">
+              <Text s={st.o} />
+            </p>
+            {v.phase === 'reveal' && truth !== undefined && <span className={'duel-stamp ' + (truth ? 'yes' : 'no')}>{truth ? t('duel.true') : t('duel.false')}</span>}
+            {v.phase === 'reveal' && !!me.got && <span className="duel-fly num">+{me.got}</span>}
+          </div>
+        )
+      )}
       {v.phase === 'question' && !before && (
-        <div className="duel-buttons" ref={btn}>
-          {me.done ? (
-            <p className="duel-wait">{local ? t('duel.answeredMe') : t('duel.waitThem')}</p>
-          ) : (
-            <>
-              <button type="button" className="duel-tf yes" onClick={() => act({ t: 'answer', i: v.i, v: true })}>
-                ✓ {t('duel.true')}
-              </button>
-              <button type="button" className="duel-tf no" onClick={() => act({ t: 'answer', i: v.i, v: false })}>
-                ✗ {t('duel.false')}
-              </button>
-            </>
-          )}
+        <div className="duel-buttons">
+          <button type="button" className={'duel-tf yes' + (mine === true ? ' chosen' : mine === false ? ' dim' : '')} disabled={mine !== undefined} onClick={() => answer(true)}>
+            ✓ {t('duel.true')}
+          </button>
+          <button type="button" className={'duel-tf no' + (mine === false ? ' chosen' : mine === true ? ' dim' : '')} disabled={mine !== undefined} onClick={() => answer(false)}>
+            ✗ {t('duel.false')}
+          </button>
+          {mine !== undefined && <p className="duel-wait">{local || !v.them ? t('duel.answeredMe') : t('duel.waitThem')}</p>}
         </div>
       )}
       {v.phase === 'reveal' && v.reveal && <Reveal v={v} act={act} me={me} />}
-      {v.phase === 'final' && <Final v={v} act={act} local={local} />}
+      {v.phase === 'final' && <Final v={v} act={act} local={local} sound={sound} />}
     </section>
   );
 }
@@ -324,17 +414,12 @@ function Reveal({ v, act, me }: { v: DuelView; act: HalfProps['act']; me: SeatVi
     <div className={'duel-reveal ' + (me.pick === undefined ? 'late' : right ? 'ok' : 'bad')}>
       <p className="duel-verdict">
         <b>{me.pick === undefined ? t('duel.late') : right ? t('duel.right') : t('duel.wrong')}</b>
-        {!!me.got && <span className="duel-plus num">+{me.got}</span>}
       </p>
-      <p className="duel-truth">
-        {r.t ? t('duel.isTrue') : t('duel.isFalse')}
-        {!r.t && (
-          <>
-            {' · '}
-            {t('duel.rightAns')} <b><Text s={r.right} /></b>
-          </>
-        )}
-      </p>
+      {!r.t && (
+        <p className="duel-truth">
+          {t('duel.rightAns')} <b><Text s={r.right} /></b>
+        </p>
+      )}
       {r.ex && (
         <p className="duel-ex">
           <Text s={r.ex} />
@@ -347,16 +432,30 @@ function Reveal({ v, act, me }: { v: DuelView; act: HalfProps['act']; me: SeatVi
   );
 }
 
-function Final({ v, act, local }: { v: DuelView; act: HalfProps['act']; local?: boolean }) {
+function Final({ v, act, local, sound }: { v: DuelView; act: HalfProps['act']; local?: boolean; sound?: boolean }) {
   const { t } = useI18n();
+  const adults = useMode() === 'adults';
   const me = v.me!;
   const them = v.them;
-  const head = !them ? t('duel.soloScore', { n: me.score }) : me.score === them.score ? t('duel.draw') : t('duel.win', { name: me.score > them.score ? me.name : them.name });
   const rights = v.log?.filter((x) => x.me === x.t).length ?? 0;
+  const won = !them || me.score >= them.score;
+  const head = !them ? t('duel.soloScore', { n: me.score }) : me.score === them.score ? t('duel.draw') : t('duel.win', { name: me.score > them.score ? me.name : them.name });
+  const score = useRunning(me.score);
+  // the end: fanfares and confetti — the more right answers, the more
+  const done = useRef(-1);
+  useEffect(() => {
+    if (done.current === v.game || !sound) return;
+    done.current = v.game;
+    const great = rights === v.n || (them ? me.score > them.score : rights >= Math.ceil(v.n * 0.7));
+    feedback(rights === v.n ? 'perfect' : 'finish', 0, null);
+    if (!still()) celebrate(great ? 'grand' : rights >= v.n / 2 ? 'big' : 'small', adults);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [v.game]);
   return (
     <div className="duel-final">
-      <p className="duel-cup" aria-hidden="true">{!them || me.score >= them.score ? '🏆' : '🌱'}</p>
+      <p className={'duel-cup' + (won ? ' won' : '')} aria-hidden="true">{won ? '🏆' : '🌱'}</p>
       <h2>{head}</h2>
+      <p className="duel-big num">{score}</p>
       <p className="duel-sum">
         {t('duel.rights', { n: rights, of: v.n })}
         {them && (
@@ -393,6 +492,17 @@ function Final({ v, act, local }: { v: DuelView; act: HalfProps['act']; local?: 
   );
 }
 
+/** 🔊 / 🔇 — the sounds of the games (shared with «Святой язык» and the other games). */
+function SoundToggle() {
+  const { t } = useI18n();
+  const [on, setOn] = useState(soundOn());
+  return (
+    <button type="button" className="duel-sound" aria-pressed={on} aria-label={t(on ? 'duel.soundOff' : 'duel.soundOn')} title={t(on ? 'duel.soundOff' : 'duel.soundOn')} onClick={() => { setSound(!on); setOn(!on); }}>
+      {on ? '🔊' : '🔇'}
+    </button>
+  );
+}
+
 /* ───────── on this device: alone or two on one phone ───────── */
 
 function LocalGame({ deckId, solo }: { deckId: string; solo: boolean }) {
@@ -412,13 +522,15 @@ function LocalGame({ deckId, solo }: { deckId: string; solo: boolean }) {
   if (solo)
     return (
       <div className="duel-board solo">
+        <SoundToggle />
         <Half v={a} offset={0} act={(m) => game.act('a', m)} />
       </div>
     );
   const b = game.viewOf(LOCAL_PIDS[1])!;
   return (
     <div className="duel-board two">
-      <Half v={b} offset={0} act={(m) => game.act('b', m)} local flip />
+      <SoundToggle />
+      <Half v={b} offset={0} act={(m) => game.act('b', m)} local flip sound={false} />
       <Half v={a} offset={0} act={(m) => game.act('a', m)} local />
     </div>
   );
@@ -491,6 +603,12 @@ function TheirHalf({ v, offset }: { v: DuelView; offset: number }) {
   const thinking = v.phase === 'question' && v.st && now >= v.st.shown && !them.done;
   const shown = v.phase === 'reveal' && them.pick !== undefined;
   const right = shown && v.reveal && them.pick === v.reveal.t;
+  // the friend answered / sent a reaction — a soft click on this phone
+  const was = useRef({ done: them.done, r: them.react?.[1] });
+  useEffect(() => {
+    if ((them.done && !was.current.done) || (them.react && them.react[1] !== was.current.r)) sfx(them.done && !was.current.done ? 'lock' : 'pop');
+    was.current = { done: them.done, r: them.react?.[1] };
+  }, [them.done, them.react]);
   return (
     <section className={'duel-them' + (them.done ? ' done' : '') + (shown ? (right ? ' ok' : ' bad') : '')} aria-live="polite">
       <header className="duel-bar">
@@ -543,6 +661,7 @@ function Reactions({ v, send }: { v: DuelView; send: (m: object) => void }) {
           {e}
         </button>
       ))}
+      <SoundToggle />
       <Bubble r={v.me?.react} />
     </div>
   );
