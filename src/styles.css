@@ -6162,3 +6162,43 @@ html:has(.wd-play) .top{flex:none}
 .wd-play .wd-key.wide.enter{flex:1.6 1 0;max-width:96px}
 @media (max-width:440px){.wd .wd-hd .wd-lives{display:none}.wd-lives-n{display:inline}}
 .wd-howto .wd-rules{padding:0;margin:0 0 10px}
+
+/* ───────── «Четвёрки»: редизайн, как «Слово дня» (владелец, 15.12.2026: «сделай так же редизайн Четвёрок»).
+   Пока идёт партия (.grp-play), страница — колонка высотой с экран: шапка одной строкой (ошибки, время, ⚙, ?), строка видов групп,
+   поле 4 × 4 — по свободному месту (найденные группы — полосами в тех же рядах), строка состояния постоянной высоты, кнопки внизу.
+   Правила и сложность — в окнах; нижняя панель сайта спрятана (gameFocus.ts). */
+html:has(.grp-play){height:100%}
+html:has(.grp-play) body{height:100%;box-sizing:border-box;padding-bottom:0}
+html:has(.grp-play) #root{height:100%;display:flex;flex-direction:column}
+html:has(.grp-play) .top{flex:none}
+.grp.grp-play{flex:1 1 auto;min-height:520px;width:100%;max-width:600px;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;padding:6px 10px calc(8px + var(--sab, 0px))}
+.grp-over .grp-hd{margin-bottom:6px}
+.grp-hd .grp-lives{display:inline-flex;gap:2px;font-size:0}
+.grp-hd .grp-lives span{font-size:13px}
+.grp-hd .grp-lives span:not(.on){color:color-mix(in srgb,var(--bad,#c0392b) 45%,var(--line))}
+.grp .wd-tools .wd-help{position:relative;width:36px;height:36px;font-size:16px;display:grid;place-items:center;padding:0}
+.grp .wd-tools .wd-help::before{content:"";position:absolute;inset:-4px}
+.grp-play .grp-kinds-top{flex:none;margin:0;font-size:12.5px;gap:4px 6px}
+.grp-play .grp-kinds-top span:first-child{color:var(--muted)}
+.grp-field{flex:1 1 0;min-height:240px;container-type:size;display:flex;align-items:center;justify-content:center}
+.grp-play .grp-board{--gap:7px;--r:min(96px,calc((100cqh - 3 * var(--gap)) / 4));margin:0;width:100%;height:calc(4 * var(--r) + 3 * var(--gap));gap:var(--gap);grid-template-rows:repeat(4,var(--r))}
+.grp-play .grp-tile{min-height:0;height:100%;border-radius:12px;box-shadow:0 2px 0 var(--line);padding:4px 3px}
+.grp-play .grp-tile:active:not(:disabled){transform:translateY(2px);box-shadow:none}
+.grp-play .grp-tile .he{font-size:clamp(18px,calc(var(--r) * .3),28px);line-height:1.15}
+.grp-play .grp-tile.on{box-shadow:0 2px 0 #000}
+.grp-play .grp-board .grp-solved{grid-column:1 / -1;display:flex;flex-direction:column;justify-content:center;padding:4px 10px;border-radius:12px;min-height:0;overflow:hidden}
+.grp-play .grp-board .grp-solved b{font-size:13px}
+.grp-play .grp-board .grp-solved-w{font-size:clamp(16px,calc(var(--r) * .26),22px);gap:2px 14px}
+.grp-status{flex:none;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+.grp-status .zip-how{margin:0;font-size:14px}
+.grp-status .gk-adapt{margin:0;padding:6px 10px;font-size:13px}
+.grp-actions{flex:none;display:flex;gap:8px;justify-content:center}
+.grp-actions .btn{min-height:46px;margin:0;flex:1 1 0;max-width:180px;padding-inline:10px;white-space:nowrap}
+.grp-actions .grp-go{flex:1.3 1 0}
+@media (max-width:400px){.grp-act-l{display:none}.grp-actions .btn:first-child{flex:0 0 52px}}
+.grp-howto h3{margin:14px 0 4px;font-size:16px}
+.grp-howto .grp-kinds{padding:0;margin:0 0 12px}
+.grp-howto .btn{margin-top:4px}
+@media (max-height:620px){.grp-play .grp-kinds-top{display:none}}
+@media (prefers-reduced-motion:reduce){.grp-play .grp-tile{transition:none}}
+@media (max-width:440px){.grp-play .grp-kinds-top{flex-wrap:nowrap}.grp-play .grp-kinds-top span:first-child{display:none}.grp-play .grp-kinds-top span{padding:3px 8px;white-space:nowrap}}

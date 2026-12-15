@@ -3,7 +3,7 @@ import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
 import { Colophon } from './Colophon';
 import { Sheet } from './ui';
-import { useGameFocus } from '../core/gameFocus';
+import { FocusGame } from '../core/gameFocus';
 import { useMode } from '../core/mode';
 import { markStudied, todayIso } from '../core/habit';
 import { earn } from '../core/coins';
@@ -599,10 +599,4 @@ export function WordDayPage() {
     </>
   );
 
-}
-
-/** the game is being played: the site's bottom bar steps aside (src/core/gameFocus.ts) */
-function FocusGame({ active }: { active: boolean }) {
-  useGameFocus(active);
-  return null;
 }

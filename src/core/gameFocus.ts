@@ -29,3 +29,9 @@ export const useIsGameFocus = () =>
     () => on > 0,
     () => false,
   );
+
+/** a component form of `useGameFocus` — for pages that decide in their JSX */
+export function FocusGame({ active }: { active: boolean }) {
+  useGameFocus(active);
+  return null;
+}

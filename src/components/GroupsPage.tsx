@@ -13,7 +13,9 @@ import { pageLink, type Ref } from '../core/site';
 import { gematria } from '../core/gematria';
 import { loadDict, type Dict, type WordLang } from '../core/words';
 import { WinHero } from './GameWin';
-import { Coach, DailyAdapt, DifficultyPicker, GameClock, HebrewBadge, clockText, useCoach, useDifficulty, useGameClock, type CoachStep, type Difficulty } from './GameKit';
+import { Sheet } from './ui';
+import { FocusGame } from '../core/gameFocus';
+import { Coach, DailyAdapt, DifficultySeg, HebrewBadge, clockText, useCoach, useDifficulty, useGameClock, type CoachStep, type Difficulty } from './GameKit';
 import {
   MISTAKES,
   dayNumber,
@@ -43,8 +45,8 @@ const COACH: CoachStep[] = [
   { sel: '.grp-kinds-top', t: 'grp.c.kinds.t', b: 'grp.c.kinds.b' },
   { sel: '.grp-go', t: 'grp.c.check.t', b: 'grp.c.check.b' },
   { sel: '.grp-lives', t: 'grp.c.lives.t', b: 'grp.c.lives.b' },
-  { sel: '.grp .gk-clock', t: 'grp.c.clock.t', b: 'grp.c.clock.b' },
-  { sel: '.grp .gk-set', t: 'grp.c.level.t', b: 'grp.c.level.b' },
+  { sel: '.grp-time', t: 'grp.c.clock.t', b: 'grp.c.clock.b' },
+  { sel: '.grp-set-btn', t: 'grp.c.level.t', b: 'grp.c.level.b' },
 ];
 const showTr = () => {
   try {
@@ -72,6 +74,8 @@ export function GroupsPage() {
   const [mix, setMix] = useState(0);
   const [tr, setTr] = useState(showTr);
   const [copied, setCopied] = useState(false);
+  const [rules, setRules] = useState(false);
+  const [settings, setSettings] = useState(false);
   const [coach, openCoach, closeCoach] = useCoach('niflaot:groups-coach');
   const [diff, setDiff] = useDifficulty('groups');
   const [clockStart] = useState(() => (store.cur?.d === today ? (store.cur.ms ?? 0) : 0));
@@ -211,151 +215,190 @@ export function GroupsPage() {
   // shown after the game: the groups not found, in their order
   const rest = played.done ? puzzle.groups.map((_, k) => k).filter((k) => !played.found.includes(k)) : [];
 
+  const what = { easy: t('grp.d.easy', { m: LIMIT.easy }), normal: t('grp.d.normal', { m: LIMIT.normal }), hard: t('grp.d.hard', { m: LIMIT.hard }) };
+  const limit = LIMIT[diff] * 60000;
+  const over = ms >= limit;
+  const lives = MISTAKES - played.mistakes;
+  const kinds = (
+    <p className="grp-kinds-top">
+      <span>{t('grp.kindsShort')}</span>
+      <span className="c1">{t('grp.ks.topic')}</span>
+      <span className="c3">{t('grp.ks.root')}</span>
+      <span className="c4">{t('grp.ks.gem')}</span>
+    </p>
+  );
+
   return (
     <>
       <TopBar title={t('grp.title')} />
-      <div className="wrap zip grp">
-        <header className="tk-head">
-          <h1>
-            {t('grp.title')}{' '}
-            <span className="he" lang="he">
-              רְבִיעִיּוֹת
-            </span>
+      <div className={`wrap zip grp${played.done ? ' grp-over' : ' grp-play'}`}>
+        <FocusGame active={!played.done} />
+        {/* шапка игры одной строкой — как в «Слове дня» (владелец, 15.12.2026: «сделай так же редизайн Четвёрок») */}
+        <header className="wd-hd grp-hd">
+          <h1 className="wd-h1">
+            {t('grp.title')} <span className="wd-no">{t('grp.no', { n })}</span>
           </h1>
-          <p className="ws-lead">
-            <HebrewBadge need="letters" /> {t('grp.lead')}
-          </p>
-          {/* виды групп — сразу на виду, и на телефоне (владелец, 08.12.2026: «непонятно, что темы не только гематрий») */}
-          <p className="grp-kinds-top">
-            <span>{t('grp.kindsShort')}</span>
-            <span className="c1">{t('grp.ks.topic')}</span>
-            <span className="c3">{t('grp.ks.root')}</span>
-            <span className="c4">{t('grp.ks.gem')}</span>
-          </p>
-        </header>
-        {!played.done && <DailyAdapt game="groups" today={today} value={diff} onChange={setDiff} what={{ easy: t('grp.d.easy', { m: LIMIT.easy }), normal: t('grp.d.normal', { m: LIMIT.normal }), hard: t('grp.d.hard', { m: LIMIT.hard }) }} />}
-
-        <div className="zip-bar">
-          <span className="zip-level">{t('grp.no', { n })}</span>
-          <span className="zip-ref grp-lives" aria-label={t('grp.mistakesLeft', { k: MISTAKES - played.mistakes })}>
-            {t('grp.mistakesLeftShort')}{' '}
+          <span className="grp-lives" role="img" aria-label={t('grp.mistakesLeft', { k: lives })} title={t('grp.mistakesLeft', { k: lives })}>
             {Array.from({ length: MISTAKES }, (_, i) => (
-              <span key={i} className={i < MISTAKES - played.mistakes ? 'on' : ''} aria-hidden="true">
+              <span key={i} className={i < lives ? 'on' : ''} aria-hidden="true">
                 ●
               </span>
             ))}
           </span>
-          <button type="button" className="wd-help" onClick={openCoach} aria-label={t('gk.how')} title={t('gk.how')}>
-            ?
-          </button>
-        </div>
-        <GameClock ms={ms} limit={LIMIT[diff] * 60000} done={played.done} />
-        <div className="grp-found">
-          {played.found.map(solved)}
-          {rest.map(solved)}
-        </div>
+          <span
+            className={`wd-time grp-time${over ? ' over' : limit - ms < limit / 4 ? ' low' : ''}`}
+            role="timer"
+            aria-label={t('gk.clockLabel', { t: clockText(ms), of: clockText(limit) })}
+            title={t('gk.clockLabel', { t: clockText(ms), of: clockText(limit) })}
+          >
+            ⏱ {clockText(ms)}
+          </span>
+          <span className="wd-tools">
+            <button type="button" className="wd-help grp-set-btn" onClick={() => setSettings(true)} aria-label={t('wd.settings')} title={t('wd.settings')}>
+              ⚙
+            </button>
+            <button type="button" className="wd-help grp-rules-btn" onClick={() => setRules(true)} aria-label={t('wd.rules')} title={t('wd.rules')}>
+              ?
+            </button>
+          </span>
+          {!played.done && (
+            <span className={`wd-clockbar${over ? ' over' : ''}`} aria-hidden="true">
+              <i style={{ width: `${Math.max(0, 1 - ms / limit) * 100}%` }} />
+            </span>
+          )}
+        </header>
 
         {!played.done && (
           <>
-            <div className={`grp-board${shake ? ' shake' : ''}`} role="group" aria-label={t('grp.boardLabel')}>
-              {board.map(tile)}
+            {kinds}
+            <div className="grp-field">
+              <div className={`grp-board${shake ? ' shake' : ''}${trOn ? ' tr' : ''}`} role="group" aria-label={t('grp.boardLabel')}>
+                {played.found.map(solved)}
+                {board.map(tile)}
+              </div>
             </div>
-            <p className="zip-how" role="status" aria-live="polite">
-              {msg || t('grp.how', { k: sel.length })}
-            </p>
-            <div className="zip-actions">
-              <button className="btn" onClick={() => setMix((m) => m + 1)}>
-                ⤨ {t('grp.shuffle')}
+            <div className="grp-status">
+              <DailyAdapt game="groups" today={today} value={diff} onChange={setDiff} what={what} />
+              <p className="zip-how" role="status" aria-live="polite">
+                {msg || (over ? t('wd.overShort') : t('grp.how', { k: sel.length }))}
+              </p>
+            </div>
+            <div className="grp-actions">
+              <button className="btn ghost" onClick={() => setMix((m) => m + 1)} aria-label={t('grp.shuffle')} title={t('grp.shuffle')}>
+                ⤨ <span className="grp-act-l">{t('grp.shuffle')}</span>
               </button>
-              <button className="btn" onClick={() => setSel([])} disabled={!sel.length}>
+              <button className="btn ghost" onClick={() => setSel([])} disabled={!sel.length}>
                 {t('grp.clear')}
               </button>
-              <button className="btn gold grp-go" onClick={submit} disabled={sel.length !== 4}>
+              <button className="btn grp-go" onClick={submit} disabled={sel.length !== 4}>
                 {t('grp.check')}
               </button>
             </div>
-            {diff === 'normal' && (
-              <label className="grp-trs">
-                <input type="checkbox" checked={tr} onChange={(e) => setTranslations(e.target.checked)} /> {t('grp.showTr')}
-              </label>
-            )}
           </>
         )}
 
         {played.done && (
-          <section className="zip-win" aria-live="polite">
-            <WinHero
-              game="groups"
-              dare={() => share(true)}
-              outcome={played.won ? (played.mistakes ? 'won' : 'perfect') : 'lost'}
-              title={played.won ? t(played.mistakes ? 'grp.won' : 'grp.perfect') : t('grp.lostH')}
-              stats={[
-                { icon: '✖', label: t('win.mistakes'), value: played.mistakes },
-                { icon: '⏱', label: t('win.time'), value: Math.round(ms / 1000), show: (v: number) => clockText(v * 1000) },
-              ]}
-            />
-            <pre className="grp-squares" aria-hidden="true">
-              {squares(puzzle, guesses)}
-            </pre>
-            <p className="zip-win-stats">{t('grp.stats', st)}</p>
-            <h3>{t('grp.explain')}</h3>
-            {puzzle.groups.map((g, k) => (
-              <div key={k} className={`grp-ex c${k + 1}`}>
-                <b>{label(g)}</b>
-                <small>{t(`grp.kind.${g.kind}`)}</small>
-                <ul>
-                  {g.ids.map((id) => {
-                    const w = word(id);
-                    return (
-                      <li key={id}>
-                        <a href={`#/words/${id}`}>
-                          <span className="he" lang="he">
-                            {shown(w)}
-                          </span>{' '}
-                          — {dict.tr[id]}
-                        </a>
-                        {g.kind === 'gem' && (
-                          <small dir="ltr">
-                            {' '}
-                            {sumOf(shown(w))} = {valueOf(w)}
-                          </small>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            ))}
-            <div className="share-btns zip-share">
-              <button className="btn gold" onClick={() => share()}>
-                {copied ? t('final.copied') : `📤 ${t('grp.share')}`}
-              </button>
-              <a className="btn ghost" href={`https://wa.me/?text=${encodeURIComponent(shareText('wa'))}`} target="_blank" rel="noopener">
-                WhatsApp
-              </a>
+          <>
+            <div className="grp-found">
+              {played.found.map(solved)}
+              {rest.map(solved)}
             </div>
-            <p className="zip-how">{t('grp.tomorrow')}</p>
-          </section>
+            <section className="zip-win" aria-live="polite">
+              <WinHero
+                game="groups"
+                dare={() => share(true)}
+                outcome={played.won ? (played.mistakes ? 'won' : 'perfect') : 'lost'}
+                title={played.won ? t(played.mistakes ? 'grp.won' : 'grp.perfect') : t('grp.lostH')}
+                stats={[
+                  { icon: '✖', label: t('win.mistakes'), value: played.mistakes },
+                  { icon: '⏱', label: t('win.time'), value: Math.round(ms / 1000), show: (v: number) => clockText(v * 1000) },
+                ]}
+              />
+              <pre className="grp-squares" aria-hidden="true">
+                {squares(puzzle, guesses)}
+              </pre>
+              <p className="zip-win-stats">{t('grp.stats', st)}</p>
+              <h3>{t('grp.explain')}</h3>
+              {puzzle.groups.map((g, k) => (
+                <div key={k} className={`grp-ex c${k + 1}`}>
+                  <b>{label(g)}</b>
+                  <small>{t(`grp.kind.${g.kind}`)}</small>
+                  <ul>
+                    {g.ids.map((id) => {
+                      const w = word(id);
+                      return (
+                        <li key={id}>
+                          <a href={`#/words/${id}`}>
+                            <span className="he" lang="he">
+                              {shown(w)}
+                            </span>{' '}
+                            — {dict.tr[id]}
+                          </a>
+                          {g.kind === 'gem' && (
+                            <small dir="ltr">
+                              {' '}
+                              {sumOf(shown(w))} = {valueOf(w)}
+                            </small>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
+              <div className="share-btns zip-share">
+                <button className="btn gold" onClick={() => share()}>
+                  {copied ? t('final.copied') : `📤 ${t('grp.share')}`}
+                </button>
+                <a className="btn ghost" href={`https://wa.me/?text=${encodeURIComponent(shareText('wa'))}`} target="_blank" rel="noopener">
+                  WhatsApp
+                </a>
+              </div>
+              <p className="zip-how">{t('grp.tomorrow')}</p>
+            </section>
+          </>
         )}
+      </div>
 
-        <DifficultyPicker value={diff} onChange={setDiff} what={{ easy: t('grp.d.easy', { m: LIMIT.easy }), normal: t('grp.d.normal', { m: LIMIT.normal }), hard: t('grp.d.hard', { m: LIMIT.hard }) }} />
-        <section className="pt-legend">
-          <h2>{t('patches.rulesH')}</h2>
-          <ul className="pt-rules">
+      <Sheet open={rules} onClose={() => setRules(false)} title={t('wd.howtoH')} closeLabel={t('menu.close')}>
+        <div className="wd-howto grp-howto">
+          <p>
+            <HebrewBadge need="letters" />
+          </p>
+          <p>{t('grp.lead')}</p>
+          <ul className="pt-rules wd-rules">
             {(['grp.rule1', 'grp.rule2', 'grp.rule3'] as const).map((i) => (
               <li key={i}>{t(i)}</li>
             ))}
           </ul>
-          <h2>{t('grp.kindsH')}</h2>
+          <h3>{t('grp.kindsH')}</h3>
           <ul className="pt-rules grp-kinds">
             <li className="c1">{t('grp.kind.topic')}</li>
             <li className="c3">{t('grp.kind.root')}</li>
             <li className="c4">{t('grp.kind.gem')}</li>
           </ul>
-        </section>
-      </div>
+          <button
+            type="button"
+            className="btn ghost"
+            onClick={() => {
+              setRules(false);
+              setTimeout(openCoach, 150);
+            }}
+          >
+            {t('wd.rulesStep')}
+          </button>
+        </div>
+      </Sheet>
+      <Sheet open={settings} onClose={() => setSettings(false)} title={t('wd.settings')} closeLabel={t('menu.close')}>
+        <DifficultySeg value={diff} onChange={setDiff} what={what} />
+        {diff === 'normal' && (
+          <label className="grp-trs">
+            <input type="checkbox" checked={tr} onChange={(e) => setTranslations(e.target.checked)} /> {t('grp.showTr')}
+          </label>
+        )}
+      </Sheet>
       <Coach steps={COACH} open={coach} onClose={closeCoach} />
-      <Colophon />
+      {played.done && <Colophon />}
     </>
   );
 }
