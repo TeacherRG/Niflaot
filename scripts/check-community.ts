@@ -2,7 +2,7 @@
  * «Наше сообщество» (src/core/community.ts, assistant/src/community.ts): the answer is checked on both ends, with no network —
  * GoatCounter is a stub. Run: npx tsx scripts/check-community.ts (part of `npm run check`).
  */
-import { collect, HISTORY_MINUTES, minutesRoute, MAX_BATCH } from '../assistant/src/community';
+import { collect, HISTORY_DAY_MINUTES, HISTORY_MINUTES, minutesRoute, MAX_BATCH } from '../assistant/src/community';
 import { countryName, flag, formatHours, normCommunity } from '../src/core/communityData';
 import { LAND, LATLNG, MAP_H, MAP_W, project } from '../src/core/worldMap';
 
@@ -39,7 +39,7 @@ ok(!calls.some((u) => u.pathname.endsWith('/stats/hits')), 'hours: not from Goat
 ok(JSON.stringify(asked) === '[["2026-12-15","2026-12-09"]]', `hours: our own counter, today and the last 7 days (asked ${JSON.stringify(asked)})`);
 ok(data.countries.map((c) => c.id).join() === 'AT,UA,IL', 'a country shows from 3 devices (LV with 2 stays out), the biggest first, no bad codes');
 ok(data.countriesTotal === 4, 'countriesTotal counts every country with a device (AT, UA, LV, IL; not «xx», not a zero)');
-ok(data.hours.today === 5.7 && data.hours.week === 5.7 && data.hours.all === Math.round(((6780 + HISTORY_MINUTES) / 60) * 10) / 10, `hours = minutes / 60, one decimal (got ${JSON.stringify(data.hours)})`);
+ok(data.hours.today === 5.7 && data.hours.week === Math.round(((342 + 6 * HISTORY_DAY_MINUTES) / 60) * 10) / 10 && data.hours.all === Math.round(((6780 + HISTORY_MINUTES) / 60) * 10) / 10, `hours = minutes / 60, one decimal (got ${JSON.stringify(data.hours)})`);
 ok(data.updated === '2026-12-15T13:00:00.000Z', 'counted up to the full hour');
 
 // ── the minutes: a batch is a number 1…MAX_BATCH, nothing else reaches the counter ─────────────────────────────────────────────
@@ -79,3 +79,11 @@ if (failed) {
   process.exit(1);
 }
 console.log('check-community: ok');
+
+// a week fully after the counter started: no estimate in it
+globalThis.fetch = (async () => new Response(JSON.stringify({ stats: [] }), { status: 200 })) as typeof fetch;
+const later = await collect({ GOATCOUNTER_API_KEY: 'test' }, async () => ({ today: 60, week: 600, all: 6000 }), new Date('2026-12-30T10:00:00Z'));
+if (later.hours.week !== 10) {
+  console.error(`✗ a week after the counter's start is counted as is (got ${later.hours.week})`);
+  process.exit(1);
+}

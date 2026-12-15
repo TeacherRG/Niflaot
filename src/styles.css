@@ -6041,3 +6041,6 @@ html.tabbed .sec-bar{bottom:calc(72px + var(--sab, 0px))}
   .a-tick-lead .a-tick-ico{display:none}
   .a-tick-lead .a-tick-switch button{padding:4px 6px}
 }
+/* «Наше сообщество»: у числа — подпись «147 учеников» (15.12.2026) */
+.cm-list li{grid-template-columns:24px minmax(0,1fr) 48px auto}
+.cm-n{white-space:nowrap;font-size:14px}

@@ -311,7 +311,7 @@ function CommunityTicker({ head }: { head: ReactNode }) {
         key: k,
         main: (
           <>
-            <b className="a-tick-n">{formatHours(data.hours[k], locale)}</b> {t('community.hoursUnit')}
+            <b className="a-tick-n">{formatHours(data.hours[k], locale)}</b> {t('community.hoursStudy')}
           </>
         ),
         sub: t(label),
@@ -321,7 +321,7 @@ function CommunityTicker({ head }: { head: ReactNode }) {
         key: c.id,
         main: (
           <>
-            <span aria-hidden="true">{flag(c.id)}</span> {countryName(c.id, locale)} · <b className="a-tick-n">{c.count}</b>
+            <span aria-hidden="true">{flag(c.id)}</span> {countryName(c.id, locale)} · <b className="a-tick-n">{t('community.learners', { n: c.count })}</b>
           </>
         ),
       });
