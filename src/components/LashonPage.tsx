@@ -64,12 +64,24 @@ import {
   weakUnit,
   WARM,
   SPACING,
+  SLOW_BUILD,
+  SLOW_PICK,
+  STATUSES,
+  statusCount,
+  statusOf,
+  type Status,
   dayNo,
   core,
 } from '../core/lashon';
 
 type T = ReturnType<typeof useI18n>['t'];
 /** the lessons of a unit done: a bar */
+/** the sections of the page — tabs (владелец, 15.12.2026); the choice — `niflaot:lashon-tab`, on this device only */
+type LnTab = 'abc' | 'forms' | 'words' | 'read';
+const TAB_KEY = 'niflaot:lashon-tab';
+/** a lesson takes about this many minutes */
+const LESSON_MIN = 4;
+
 const Bar = ({ k, n }: { k: number; n: number }) => (
   <span className="tk-words-bar ln-ubar" role="img" aria-label={`${k}/${n}`}>
     <span style={{ width: `${(100 * k) / n}%` }} />
@@ -118,6 +130,13 @@ export function LashonPage() {
   const [reading, setReading] = useState(false);
   // the Alef-bet trainer, open on the whole screen
   const [ab, setAb] = useState(false);
+  const [tabPick, setTabPick] = useState<string | null>(() => {
+    try {
+      return localStorage.getItem(TAB_KEY);
+    } catch {
+      return null;
+    }
+  });
   useEffect(() => {
     let live = true;
     const lang = (locale === 'en' || locale === 'de' ? locale : 'ru') as WordLang;
@@ -226,7 +245,8 @@ export function LashonPage() {
   /** a long path in blocks of 10 units, folded; the block with the unit to go on with is open */
   // the unit being learnt: the last one begun and not finished, else the first to go on with — only its block is unfolded
   const active = (() => {
-    const begun = words.filter((u) => progressOf(u, store, knownOf(u)) > 0 && !isDone(u, store, knownOf(u))).at(-1);
+    // the earliest begun and not finished (the levels open in order; a late Aramaic level met through a word of an earlier one is not «where you are»)
+    const begun = words.find((u) => progressOf(u, store, knownOf(u)) > 0 && !isDone(u, store, knownOf(u)));
     return begun ?? (words[0] ? nextUnit(words, store, knownOf(words[0])) : undefined);
   })();
   const blocks = (list: Unit[]) => {
@@ -302,6 +322,37 @@ export function LashonPage() {
     </ol>
   );
 
+  // «Мой учебный маршрут» (владелец, 15.12.2026: «превратить каталог в маршрут»): the one next step of the whole course —
+  // the letters, then reading, then the words; a track begun later wins over an earlier one never touched
+  const routes: { tab: LnTab; list: Unit[]; unit?: Unit }[] = [
+    ...(reads ? [] : [{ tab: 'abc' as const, list: abc }, { tab: 'abc' as const, list: read }]),
+    { tab: 'words' as const, list: words, unit: active },
+  ];
+  const touched = (list: Unit[]) => list.some((u) => progressOf(u, store, knownOf(u)) > 0);
+  const route = routes
+    .map((r) => ({ ...r, unit: r.unit ?? (r.list[0] ? nextUnit(r.list, store, knownOf(r.list[0])) : undefined) }))
+    .find((r, k, all) => r.unit && (touched(r.list) || !all.slice(k + 1).some((x) => touched(x.list))));
+  const routeUnit = route?.unit;
+  const trackName = (u: Unit) =>
+    u.track === 'abc' ? t('ln.abc') : u.track === 'read' ? t('ln.read') : u.track === 'forms' ? t('ln.forms') : t(adults ? 'ln.tanakh' : 'ln.torah');
+  // «Повторить»: the items of the route's own track whose time has come (a lesson mixes one kind only)
+  const routeItems = routeUnit ? trackItems(routeUnit) : [];
+  const due = routeUnit ? dueItems(routeItems, store, 999) : [];
+  const weakAll = weakItems(routeItems, store);
+  const routeStatus = statusCount(routeItems, store);
+  const routeMet = STATUSES.reduce((k, x) => k + routeStatus[x], 0);
+  const metWords = new Set(words.flatMap((u) => u.items).filter((it) => store.s[it.key]).map((it) => it.key)).size;
+  const tabs: LnTab[] = [...(reads ? [] : (['abc'] as const)), ...(forms.length ? (['forms'] as const) : []), 'words', ...(adults && wordDict ? (['read'] as const) : [])];
+  const tab: LnTab = tabs.includes(tabPick as LnTab) ? (tabPick as LnTab) : route && tabs.includes(route.tab) ? route.tab : 'words';
+  const pickTab = (x: LnTab) => {
+    setTabPick(x);
+    try {
+      localStorage.setItem(TAB_KEY, x);
+    } catch {
+      /* private mode */
+    }
+  };
+
   return (
     <>
       <TopBar title={t('ln.title')} />
@@ -314,28 +365,92 @@ export function LashonPage() {
               לשון הקודש
             </span>
           </h1>
-          <p className="ws-lead">{t(adults ? (reads ? 'ln.leadAdultsReads' : 'ln.leadAdults') : reads ? 'ln.leadReads' : 'ln.lead')}</p>
+          {/* how the course is built — folded: the route below is the first thing to see (владелец, 15.12.2026) */}
+          <details className="ln-about">
+            <summary>{t('ln.route.about')}</summary>
+            <p className="ws-lead">{t(adults ? (reads ? 'ln.leadAdultsReads' : 'ln.leadAdults') : reads ? 'ln.leadReads' : 'ln.lead')}</p>
+          </details>
           <AddCourse course="lashon" />
         </header>
 
-        <section className="ln-stats" aria-label={t('ln.statsLbl')}>
-          <span className="ln-stat">
-            <b>{adults ? '' : '🔥 '}{habit.streak}</b>
-            <small>{t('ln.streak')}</small>
-          </span>
-          <span className="ln-stat ln-goal">
-            <b>{today >= GOAL ? t('ln.goalDone') : t('ln.goal', { xp: today, goal: GOAL })}</b>
-            <span className="tk-words-bar" role="img" aria-label={`${Math.min(100, Math.round((100 * today) / GOAL))}%`}>
-              <span style={{ width: `${Math.min(100, (100 * today) / GOAL)}%` }} />
+        <section className="ln-route" aria-label={t('ln.route.h')}>
+          <p className="ln-route-eyebrow">{t('ln.route.h')}</p>
+          {routeUnit ? (
+            <>
+              <h2>
+                <small>{trackName(routeUnit)}</small>
+                <span className={routeUnit.track === 'abc' || (routeUnit.track === 'read' && readKind(routeUnit) === 'sy') ? 'he' : undefined} lang={routeUnit.track === 'abc' || (routeUnit.track === 'read' && readKind(routeUnit) === 'sy') ? 'he' : undefined}>
+                  {unitTitle(routeUnit)}
+                </span>
+              </h2>
+              <p className="ln-route-what">
+                {stepLabel(routeUnit)} · {t('ln.route.min', { n: LESSON_MIN })}
+              </p>
+              <Bar k={progressOf(routeUnit, store, knownOf(routeUnit))} n={1} />
+              <button type="button" className="btn ln-route-go" onClick={() => start(routeUnit)}>
+                {t(progressOf(routeUnit, store, knownOf(routeUnit)) > 0 || metWords > 0 ? 'ln.route.go' : 'ln.route.start')}
+              </button>
+            </>
+          ) : (
+            <p className="ln-route-what">{t(!adults || tanakh ? 'ln.route.done' : 'ln.loading')}</p>
+          )}
+          <div className="ln-route-stats">
+            <span>
+              <b>{habit.streak}</b>
+              <small>{t('ln.streak')}</small>
             </span>
-          </span>
-          <span className="ln-stat">
-            <b>{adults ? '' : '⚡ '}{xpTotal(store)}</b>
-            <small>{t('ln.total')}</small>
-          </span>
+            <span>
+              <b>{metWords}</b>
+              <small>{t(adults ? 'ln.route.met' : 'ln.route.metKids')}</small>
+            </span>
+            <span>
+              <b>{today >= GOAL ? '✓' : `${today}/${GOAL}`}</b>
+              <small>{t('ln.route.goal')}</small>
+            </span>
+            <span>
+              <b>{xpTotal(store)}</b>
+              <small>{t('ln.total')}</small>
+            </span>
+          </div>
+          {/* what the learner really knows of this part: «изучается · на повторении · освоено · нужна практика» (владелец, 15.12.2026) */}
+          {routeMet > 0 && (
+            <div className="ln-status">
+              <span className="ln-status-bar" role="img" aria-label={STATUSES.map((x) => `${t(`ln.st.${x}`)}: ${routeStatus[x]}`).join(', ')}>
+                {STATUSES.map((x) => routeStatus[x] > 0 && <span key={x} className={`ln-st-${x}`} style={{ flexGrow: routeStatus[x] }} />)}
+              </span>
+              <ul>
+                {STATUSES.map((x) => (
+                  <li key={x}>
+                    <i className={`ln-dot-${x}`} aria-hidden="true" />
+                    {t(`ln.st.${x}`)} <b>{routeStatus[x]}</b>
+                  </li>
+                ))}
+              </ul>
+              <small>{t('ln.st.note')}</small>
+            </div>
+          )}
+          {(due.length >= 3 || weakAll.length >= 3) && (
+            <p className="ln-route-more">
+              {due.length >= 3 && (
+                <button type="button" className="btn ghost" onClick={() => routeUnit && setRun({ unit: weakUnit(routeUnit.track, due, routeItems), part: null })}>
+                  {t('ln.route.due', { n: due.length })}
+                </button>
+              )}
+              {weakAll.length >= 3 && <small>{t('ln.route.weak', { n: weakAll.length })}</small>}
+            </p>
+          )}
         </section>
 
+        <nav className="ln-tabs" role="tablist" aria-label={t('ln.route.tabs')}>
+          {tabs.map((x) => (
+            <button key={x} type="button" role="tab" aria-selected={tab === x} className={tab === x ? 'on' : ''} onClick={() => pickTab(x)}>
+              {t(`ln.tab.${x}`)}
+            </button>
+          ))}
+        </nav>
+
         {/* the Alef-bet trainer — first: all the letters on one screen, a tap — the card and the voice (owner, 30.11.2026) */}
+        {tab === 'abc' && (
         <button type="button" className="ln-ab-open" onClick={() => setAb(true)}>
           <span className="he" lang="he" aria-hidden="true">
             אבג
@@ -345,9 +460,10 @@ export function LashonPage() {
             <small>{t('ab.openSub')}</small>
           </span>
         </button>
+        )}
         {ab && <AlefBet onClose={() => setAb(false)} />}
 
-        {!reads && (
+        {tab === 'abc' && (
           <section className="ln-track">
             <h2 className="tw-h2">
               {t('ln.abc')} <small>{t('ln.abcSub')}</small>
@@ -357,7 +473,7 @@ export function LashonPage() {
           </section>
         )}
 
-        {!reads && (
+        {tab === 'abc' && (
           <section className="ln-track">
             <h2 className="tw-h2">
               {t('ln.read')} <small>{t('ln.readSub')}</small>
@@ -414,7 +530,7 @@ export function LashonPage() {
           </section>
         )}
 
-        {forms.length > 0 && (
+        {tab === 'forms' && (
           <section className="ln-track">
             <h2 className="tw-h2">
               {t('ln.forms')}
@@ -442,7 +558,7 @@ export function LashonPage() {
           </section>
         )}
 
-        {groups.length > 0 && (
+        {tab === 'words' && groups.length > 0 && (
           <section className="ln-track">
             <h2 className="tw-h2">
               {t('ln.grH')}
@@ -453,7 +569,7 @@ export function LashonPage() {
           </section>
         )}
 
-        {adults && wordDict && (
+        {tab === 'read' && wordDict && (
           <section className="ln-track ry-track">
             <h2 className="tw-h2">
               {t('ry.title')}
@@ -469,6 +585,7 @@ export function LashonPage() {
           </section>
         )}
 
+        {tab === 'words' && (
         <section className="ln-track">
           <h2 className="tw-h2">
             {t(adults ? 'ln.tanakh' : 'ln.torah')} <small>{t(adults ? 'ln.tanakhSub' : 'ln.torahSub')}</small>
@@ -499,6 +616,7 @@ export function LashonPage() {
             <p className="ln-group">{t('ln.loading')}</p>
           )}
         </section>
+        )}
 
         <p className="ac-fac-links">
           {adults ? (
@@ -512,7 +630,7 @@ export function LashonPage() {
       </div>
       <Colophon />
       <Sheet open={!!dict} onClose={() => setDict(null)} title={dict ? `${t('ln.dict')} · ${unitTitle(dict.unit)}` : ''} closeLabel={t('menu.close')}>
-        {dict && <Dictionary unit={dict.unit} mark={dict.mark} met={(k) => !!store.s[k]} />}
+        {dict && <Dictionary unit={dict.unit} mark={dict.mark} met={(k) => !!store.s[k]} status={(k) => statusOf(store, k)} />}
       </Sheet>
       {run && <Lesson key={`${run.unit.id}-${run.part?.[0]?.key}-${run.exam}`} unit={run.unit} part={run.part} hard={run.hard} exam={run.exam} warm={run.warm} known={knownOf(run.unit)} adults={adults} onClose={() => setRun(null)} />}
     </>
@@ -577,7 +695,7 @@ const abcKey = (he: string) => he.replace(/[^א-ת]/g, '').replace(/[ךםןףץ]
 
 /** «Словарь урока»: every word of a unit in the alef-bet order, under its first letter — Hebrew, translation, root; ✓ — met
  *  in the course; the found word is marked */
-function Dictionary({ unit, mark, met }: { unit: Unit; mark?: string; met: (key: string) => boolean }) {
+function Dictionary({ unit, mark, met, status }: { unit: Unit; mark?: string; met: (key: string) => boolean; status: (key: string) => Status }) {
   const { t } = useI18n();
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -623,8 +741,8 @@ function Dictionary({ unit, mark, met }: { unit: Unit; mark?: string; met: (key:
                   )}
                 </span>
                 {met(it.key) && (
-                  <i className="ln-dict-met" title={t('ln.dictMet')}>
-                    ✓
+                  <i className={`ln-st ln-st-${status(it.key)}`} title={t('ln.dictMet')}>
+                    {t(`ln.st.${status(it.key) as 'learning'}`)}
                   </i>
                 )}
               </li>
@@ -645,6 +763,9 @@ function Lesson({ unit, part, hard, exam, warm, known, adults, onClose }: { unit
   });
   /** the first answer for each letter / word — remembered after the lesson (spacing, «Трудные»); the missed — shown at the end */
   const answers = useRef<Answers>({});
+  /** answered right, but slowly — the item does not get stronger (the review comes sooner); `shown` — when the exercise appeared */
+  const slow = useRef<Record<string, boolean>>({});
+  const shown = useRef(Date.now());
   const missed = useRef<Item[]>([]);
   const [failed, setFailed] = useState(false);
   const [i, setI] = useState(0);
@@ -680,6 +801,9 @@ function Lesson({ unit, part, hard, exam, warm, known, adults, onClose }: { unit
   }, [onClose]);
 
   const ex = queue[i];
+  useEffect(() => {
+    shown.current = Date.now();
+  }, [i]);
   const next = () => {
     setState('answer');
     setRequeued(false);
@@ -690,7 +814,7 @@ function Lesson({ unit, part, hard, exam, warm, known, adults, onClose }: { unit
     else if (i + 1 < queue.length) setI(i + 1);
     else if (exam) {
       const before = xpToday(readCourse());
-      passExam(unit, answers.current);
+      passExam(unit, answers.current, slow.current);
       // adults: the words of a unit passed at once — «Знаю» in «Мои слова» (the review there confirms them)
       let added = 0;
       let reviewed = 0;
@@ -704,7 +828,7 @@ function Lesson({ unit, part, hard, exam, warm, known, adults, onClose }: { unit
     } else {
       const xp = mistakes ? XP : XP_PERFECT;
       const before = xpToday(readCourse());
-      finishLesson(unit, part, xp, answers.current);
+      finishLesson(unit, part, xp, answers.current, slow.current);
       // adults: the new words of the lesson go to «Мои слова» — the review there counts for the certificate
       let added = 0;
       let reviewed = 0;
@@ -742,6 +866,7 @@ function Lesson({ unit, part, hard, exam, warm, known, adults, onClose }: { unit
       const it = ex.t === 'build' ? (ex.verse ? ex.word : ex.item) : ex.t === 'intro' || ex.t === 'match' ? undefined : ex.item;
       if (it && !(it.key in answers.current)) {
         answers.current[it.key] = right;
+        if (right && Date.now() - shown.current > (ex.t === 'build' ? SLOW_BUILD : SLOW_PICK)) slow.current[it.key] = true;
         if (!right) missed.current.push(it);
       }
     }

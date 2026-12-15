@@ -3,8 +3,18 @@ import { useI18n } from '../i18n';
 import { markStudied } from '../core/habit';
 import { earn } from '../core/coins';
 import { celebrate, feedback } from '../core/fx';
-import { meaningOptions, readableVerses, READ_SESSION, type ReadVerse, type ReadWord } from '../core/readYourself';
-import type { Dict } from '../core/words';
+import { levelFor, meaningOptions, readableVerses, READ_LEVELS, READ_SESSION, type ReadVerse, type ReadWord } from '../core/readYourself';
+import { inDeck, markLearn, useWordStore, type Dict } from '../core/words';
+
+const LEVEL_KEY = 'niflaot:ry-level';
+const savedLevel = () => {
+  try {
+    const n = Number(localStorage.getItem(LEVEL_KEY));
+    return (READ_LEVELS as readonly number[]).includes(n) ? n : null;
+  } catch {
+    return null;
+  }
+};
 
 const PRE = ['c', 'i', 'b', 'k', 'l', 'm', 's', 'd'] as const;
 
@@ -19,20 +29,62 @@ export function ReadYourself({ dict, known, onClose }: { dict: Dict; known: (id:
   const [word, setWord] = useState<number | null>(null);
   const [sel, setSel] = useState<string | null>(null);
   const [right, setRight] = useState(0);
+  // the level: chosen by the learner, else the hardest with a whole sitting (`levelFor`)
+  const [level, setLevel] = useState<number | null>(savedLevel);
+  const [started, setStarted] = useState(false);
   useEffect(() => {
     let live = true;
-    readableVerses(known, locale).then((v) => live && setAll(v));
+    readableVerses(known, locale, undefined, READ_LEVELS.at(-1)).then((v) => live && setAll(v));
     return () => {
       live = false;
     };
     // the deck is read once, at the start of the sitting
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [locale]);
-  const session = useMemo(() => (all ? [...all].sort(() => Math.random() - 0.5).slice(0, READ_SESSION) : []), [all]);
+  const lv = level ?? (all ? levelFor(all) : READ_LEVELS[0]);
+  const fit = useMemo(() => (all ? all.filter((v) => v.share >= lv) : []), [all, lv]);
+  // the easier verses of the level first: the closer to the level, the more new words to meet
+  const session = useMemo(() => [...fit].sort(() => Math.random() - 0.5).slice(0, READ_SESSION), [fit]);
+  const pick = (l: number) => {
+    setLevel(l);
+    try {
+      localStorage.setItem(LEVEL_KEY, String(l));
+    } catch {
+      /* private mode */
+    }
+  };
   const v = session[k];
   const options = useMemo(() => (v && all ? meaningOptions(v, all.map((x) => x.tr)) : []), [v, all]);
 
   if (!all) return <p className="ln-group">{t('ln.loading')}</p>;
+  // before the sitting: the level («все слова знакомы · ≥ 80 % · ≥ 60 %») and how many verses each has
+  if (!started)
+    return (
+      <div className="ry">
+        <p className="ln-ask">{t('ry.levelH')}</p>
+        <div className="ry-levels" role="radiogroup" aria-label={t('ry.levelH')}>
+          {READ_LEVELS.map((l) => {
+            const n = all.filter((v) => v.share >= l).length;
+            return (
+              <button key={l} type="button" role="radio" aria-checked={lv === l} className={lv === l ? 'on' : ''} onClick={() => pick(l)}>
+                <b>{t(l === 1 ? 'ry.level1' : 'ry.levelP', { p: Math.round(l * 100) })}</b>
+                <small>{t('ry.levelN', { n })}</small>
+              </button>
+            );
+          })}
+        </div>
+        <p className="ln-hint">{t('ry.levelP2')}</p>
+        <div className="ry-bar">
+          <button type="button" className="btn ghost" onClick={onClose}>
+            {t('ry.back')}
+          </button>
+          <button type="button" className="btn" disabled={!session.length} onClick={() => setStarted(true)}>
+            {t('ry.go')}
+          </button>
+        </div>
+        {!session.length && <p className="ln-hint">{t('ry.none')}</p>}
+      </div>
+    );
   if (!session.length)
     return (
       <div className="ry">
@@ -77,11 +129,16 @@ export function ReadYourself({ dict, known, onClose }: { dict: Dict; known: (id:
       </p>
       <div className="ry-verse he" lang="he" dir="rtl">
         {v.words.map((w, i) => (
-          <button key={i} type="button" className={`ry-w${word === i ? ' on' : ''}`} onClick={() => setWord(word === i ? null : i)}>
+          <button key={i} type="button" className={`ry-w ${w.k ? 'known' : 'new'}${word === i ? ' on' : ''}`} onClick={() => setWord(word === i ? null : i)}>
             {w.he}
           </button>
         ))}
       </div>
+      {v.words.some((w) => !w.k) && (
+        <p className="ry-legend">
+          <span className="ry-w known">{t('ry.known')}</span> <span className="ry-w new">{t('ry.new')}</span>
+        </p>
+      )}
       <p className="ry-help" aria-live="polite">
         {word != null ? <WordHelp w={v.words[word]} dict={dict} /> : t('ry.tap')}
       </p>
@@ -116,9 +173,10 @@ export function ReadYourself({ dict, known, onClose }: { dict: Dict; known: (id:
   );
 }
 
-/** the parse of a word: prefixes, the word, its translation, the ending */
+/** the parse of a word: prefixes, the word, its translation, the ending; a new word — «Учу» puts it into «Мои слова» */
 function WordHelp({ w, dict }: { w: ReadWord; dict: Dict }) {
   const { t } = useI18n();
+  const deck = useWordStore();
   const pre = PRE.filter((p) => w.pre.includes(p)).map((p) => t(`wp.pre.${p}`));
   if (w.n === 'n') return <>{t('wp.name')}</>;
   const word = dict.words[(dict.rank.get(w.n) ?? 0) - 1];
@@ -133,6 +191,18 @@ function WordHelp({ w, dict }: { w: ReadWord; dict: Dict }) {
       )}{' '}
       — {dict.tr[w.n] ?? '…'}
       {suf && <> + {suf}</>}
+      {!w.k && word && dict.tr[w.n] && (
+        <>
+          {' '}
+          {inDeck(deck, w.n) ? (
+            <small className="ry-added">✓ {t('ry.added')}</small>
+          ) : (
+            <button type="button" className="btn ghost ry-learn" onClick={() => markLearn(w.n)}>
+              ＋ {t('ry.learn')}
+            </button>
+          )}
+        </>
+      )}
     </>
   );
 }
