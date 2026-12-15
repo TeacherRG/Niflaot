@@ -81,7 +81,7 @@ export async function collect(env: CommunityEnv, counter: MinutesSource, now = n
   };
   const [places, devices, minutes, vToday, vWeek, vAll] = await Promise.all([
     gc<{ stats?: Stat[] }>(env, 'stats/locations', { start: since.toISOString(), end: end.toISOString(), limit: '100' }),
-    gc<{ stats?: Stat[] }>(env, 'stats/locations', { start: since.toISOString(), end: end.toISOString(), limit: '300', include_paths: 'new-device', path_by_name: 'true' }),
+    gc<{ stats?: Stat[] }>(env, 'stats/locations', { start: since.toISOString(), end: end.toISOString(), limit: '100', include_paths: 'new-device', path_by_name: 'true' }),
     counter(day(today), day(week)),
     visitsSince(today),
     visitsSince(week),
