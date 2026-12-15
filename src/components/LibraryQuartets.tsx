@@ -3,7 +3,8 @@ import { useI18n } from '../i18n';
 import { useMode } from '../core/mode';
 import { JEWISH } from '../library/jewish';
 import { whenLabel, type Lang } from '../core/library';
-import { cardLetter, quartetColor, quartetsOf, type DeckKind } from '../core/libraryQuartets';
+import { CARD, cardLetter, cardTitle, quartetColor, quartetsOf, type DeckKind } from '../core/libraryQuartets';
+import { HebrewRuns } from './Hebrew';
 import type { CSSProperties } from 'react';
 import { NIFLAOT_LOGO, PRINT_PARTNERS } from '../core/partners';
 import { routeLink } from '../core/site';
@@ -119,8 +120,12 @@ export function LibraryQuartets() {
               <li key={k}>{t(k)}</li>
             ))}
           </ul>
-          <h2>{t('qt.fishH')}</h2>
-          <p>{t('qt.fish')}</p>
+          {opt.deck === 'themes' && (
+            <>
+              <h2>{t('qt.fishH')}</h2>
+              <p>{t('qt.fish')}</p>
+            </>
+          )}
         </section>
         <section className="qt-list">
           <h2>{t('qt.listH')}</h2>
@@ -129,7 +134,7 @@ export function LibraryQuartets() {
               <li key={q.n} style={tint(q.n)}>
                 <i>{q.n}</i>
                 <b>{q.name[lang]}</b>
-                <span>{q.books.map((b, k) => `${cardLetter(k, lang)} ${b.t[lang]}`).join(' · ')}</span>
+                <span>{q.books.map((b, k) => `${cardLetter(k, lang)} ${cardTitle(b, lang)}`).join(' · ')}</span>
               </li>
             ))}
           </ol>
@@ -152,16 +157,18 @@ export function LibraryQuartets() {
                   <b className="he" lang="he">
                     {b.he}
                   </b>
-                  <h3>{b.t[lang]}</h3>
-                  <p>{b.a[lang]}</p>
-                  <p className="qt-when">{whenLabel(b, lang, kids)}</p>
+                  <h3>{cardTitle(b, lang)}</h3>
+                  <p>{CARD[b.id]?.a?.[lang] ?? b.a[lang]}</p>
+                  <p className="qt-when">{CARD[b.id]?.when?.[lang] ?? whenLabel(b, lang, kids)}</p>
                   <p className="qt-place">{b.pl[lang]}</p>
-                  <p className="qt-fact">{b.f[lang]}</p>
+                  <p className="qt-fact">
+                    <HebrewRuns text={b.f[lang]} />
+                  </p>
                 </div>
                 <ul>
                   {q.books.map((x, j) => (
                     <li key={x.id} className={x.id === b.id ? 'me' : ''}>
-                      <b>{q.n}{cardLetter(j, lang)}</b> {x.t[lang]}
+                      <b>{q.n}{cardLetter(j, lang)}</b> {cardTitle(x, lang)}
                     </li>
                   ))}
                 </ul>
