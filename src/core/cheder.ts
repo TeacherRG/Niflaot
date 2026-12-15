@@ -32,7 +32,7 @@ export const CH_LETTERS: ChLetter[] = [
     tr: T('олень', 'deer', 'Hirsch'),
   },
   {
-    he: 'ב',
+    he: 'בּ',
     name: 'בֵּית',
     word: 'בַּיִת',
     emoji: '🏠',
@@ -95,7 +95,7 @@ export const CH_LETTERS: ChLetter[] = [
     tr: T('рука', 'hand', 'Hand'),
   },
   {
-    he: 'כ',
+    he: 'כּ',
     name: 'כַּף',
     word: 'כּוֹכָב',
     emoji: '⭐',
@@ -137,7 +137,7 @@ export const CH_LETTERS: ChLetter[] = [
     tr: T('облако', 'cloud', 'Wolke'),
   },
   {
-    he: 'פ',
+    he: 'פּ',
     name: 'פֵּא',
     word: 'פֶּרַח',
     emoji: '🌸',
@@ -165,14 +165,14 @@ export const CH_LETTERS: ChLetter[] = [
     tr: T('паровозик', 'train', 'Zug'),
   },
   {
-    he: 'ש',
+    he: 'שׁ',
     name: 'שִׁין',
     word: 'שֶׁמֶשׁ',
     emoji: '☀️',
     tr: T('солнце', 'sun', 'Sonne'),
   },
   {
-    he: 'ת',
+    he: 'תּ',
     name: 'תָּו',
     word: 'תַּפּוּחַ',
     emoji: '🍎',
@@ -701,7 +701,9 @@ export const seen = (s: ChStore, id: string) => !!s.m[id];
 
 /* ───────── что делать дальше ───────── */
 
-export const letterId = (i: number) => `l:${CH_LETTERS[i].he}`;
+/** ключ прогресса — буква без точки: בּ, כּ, פּ, תּ, שׁ показываются с дагешем / точкой (владелец, 15.12.2026), прогресс прежний */
+export const letterBase = (he: string) => he.replace(/[\u0591-\u05C7]/g, '');
+export const letterId = (i: number) => `l:${letterBase(CH_LETTERS[i].he)}`;
 export const chunkId = (v: ChVerse, i: number) => `c:${v.id}:${i}`;
 export const phraseId = (v: ChVerse, i: number) => `p:${v.id}:${i}`;
 export const verseId = (v: ChVerse) => `v:${v.id}`;

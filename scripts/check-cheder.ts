@@ -87,7 +87,14 @@ for (const l of CH_LETTERS) {
 for (const l of CH_LETTERS) {
   const first = l.word.replace(/[֑-ׇ]/g, '');
   const want = { ך: 'ך', ם: 'ם', ן: 'ן', ף: 'ף', ץ: 'ץ' }[l.he];
-  if (want ? !first.endsWith(want) : first[0] !== l.he) fail(`${l.he}: the word ${l.word} does not ${want ? 'end' : 'start'} with it`);
+  const w0 = [...l.word.normalize('NFC')].slice(0, 3).join('');
+  if (want ? !first.endsWith(want) : first[0] !== l.he[0] || (l.he.length > 1 && !w0.includes(l.he[1]))) fail(`${l.he}: the word ${l.word} does not ${want ? 'end' : 'start'} with it`);
+}
+
+// буквы, у которых в начале слова есть точка, — с точкой и в карточке (владелец, 15.12.2026: «вейс, а не бейс»)
+for (const l of CH_LETTERS) {
+  const dot = [...l.word].slice(1, 4).find((c) => c === '\u05BC' || c === '\u05C1');
+  if (dot && l.word[0] === l.he[0] && 'בכפתש'.includes(l.word[0]) && !l.he.includes(dot)) fail(`${l.he}: the word ${l.word} begins with ${l.word[0]}${dot} — show the letter so`);
 }
 
 // повторение: вспомнил — дальше, забыл — шаг назад (не с начала)
