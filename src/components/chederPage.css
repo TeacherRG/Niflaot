@@ -1,4 +1,4 @@
-/* «Весёлый паровозик — к хедеру» (#/cheder, ChederPage.tsx).
+/* «Весёлый паровозик — едем в хедер» (#/cheder, ChederPage.tsx).
    Всё — на одном экране, без прокрутки (владелец, 14.12.2026: «критично важно для ребёнка»): страница — колонка высотой с экран
    (как главная взрослых: html, body, #root — 100 %, без вычитания пикселей — работает и с «Крупным текстом»), размеры внутри —
    от размера области (container queries). Дизайн — docs/DESIGN-CODE.md: шкала отступов 4/8/12/16/24, главная кнопка — `.btn`,
@@ -84,6 +84,8 @@ html:has(.chd) .top { flex: none; }
 .chd-bubble b { font-family: var(--chd-he); font-size: 22px; line-height: 1.2; color: var(--tchelet, #2b4f95); }
 .chd-starcount { flex: none; display: flex; align-items: center; gap: 4px; padding: 0 12px; height: 48px; border-radius: 14px; background: #fff4d6; border: 1px solid #f0d58f; font-size: 20px; }
 .chd-starcount b { color: #8a5a00; font-weight: 800; }
+button.chd-starcount { cursor: pointer; font: inherit; font-size: 20px; color: inherit; }
+.chd-starcount.on { background: #ffe39a; border-color: #d9a93a; }
 
 /* тело — всё оставшееся место; размеры внутри — от него */
 .chd-body { flex: 1 1 0; min-height: 0; container-type: size; display: flex; flex-direction: column; }
@@ -378,16 +380,9 @@ html:has(.chd) .top { flex: none; }
   .chd-vcard.side.listen { grid-column: span 3; }
 }
 
-/* пятая плитка — титульный лист Тании (во всю ширину) */
-.chd-tiles { grid-template-rows: 1fr 1fr 0.7fr; }
-.chd-tile.wide { grid-column: 1 / -1; flex-direction: row; gap: 12px; }
+/* четвёртая плитка — «Буквы и огласовки» (титульный лист Тании); «Мои звёздочки» — по кнопке ⭐ вверху */
 .chd-tile.paper { background: linear-gradient(160deg, #fffdf9, #eadfca); }
-.chd-tile.wide .chd-tile-big { font-size: min(9cqh, 11cqw); color: #1a1816; }
-.chd-tile.wide .chd-tile-he { display: none; }
-@container (min-aspect-ratio: 3/2) {
-  .chd-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: 1fr 0.45fr; }
-  .chd-tile.wide .chd-tile-big { font-size: min(18cqh, 6cqw); }
-}
+.chd-tile.paper .chd-tile-big { color: #1a1816; }
 
 /* «Ликутей амарим»: лист и карточка буквы */
 .tp { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: 6px; }

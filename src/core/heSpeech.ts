@@ -9,6 +9,7 @@ import { useEffect, useState } from 'react';
 import type { Item } from './lashon';
 import { SOUND, partHash, softEdges } from './speech';
 import { alefBet } from './alefBet';
+import { steady } from './audioOut';
 
 /** тренажёр «Алеф-бет»: ключ `ab:<буква>` → название и слог */
 const AB = new Map(alefBet('ru').map((x) => [x.key, x.say]));
@@ -100,6 +101,7 @@ export function sayItem(item: Item, auto = false) {
         if (me !== turn) return;
         a.volume = 1;
         a.src = url;
+        steady(a);
         a.play().catch(() => {});
       };
       // the sound before is still playing (a quick tap on the next letter): cut in the middle of a sound is a click —

@@ -1,5 +1,5 @@
 /**
- * `#/cheder` — «Весёлый паровозик — к хедеру» (владелец, 14.12.2026; меню → «Разное»): приложение для ребёнка 3 лет перед
+ * `#/cheder` — «Весёлый паровозик — едем в хедер» (владелец, 14.12.2026; меню → «Разное»): приложение для ребёнка 3 лет перед
  * Хахнасат ле-хедер. Ребёнок не читает — всё ведёт голос голубки (src/core/chederSpeech.ts): подсказки — на языке сайта (как озвучка
  * Пророков и Писаний), иврит — записями, как в «Святом языке». Слушай — смотри — повтори — вместе — вспомни сам.
  * **Всё — на одном экране, без прокрутки** (владелец, 14.12.2026: «критично важно для ребёнка»): страница — колонка высотой с экран,
@@ -71,9 +71,9 @@ function save(s: ChStore) {
 type Lang = 'ru' | 'en' | 'de';
 const T: Record<string, L3> = {
   title: {
-    ru: 'Весёлый паровозик — к хедеру',
-    en: 'The Happy Train — ready for cheder',
-    de: 'Die fröhliche Eisenbahn — bereit für den Cheder',
+    ru: 'Весёлый паровозик — едем в хедер',
+    en: 'The Happy Train — Off to Cheder',
+    de: 'Die fröhliche Eisenbahn — Ab in den Cheder',
   },
   letters: { ru: 'Буквы', en: 'Letters', de: 'Buchstaben' },
   verses: { ru: 'Стихи', en: 'Verses', de: 'Verse' },
@@ -240,9 +240,16 @@ export function ChederPage() {
               )}
             </span>
           </button>
-          <span className="chd-starcount" aria-label={`${tr('stars')}: ${store.s}`}>
+          {/* «Мои звёздочки» — по нажатию на счёт звёзд, не плиткой (владелец, 15.12.2026: на главной — только 4 плитки) */}
+          <button
+            type="button"
+            className={`chd-starcount${screen.k === 'stars' ? ' on' : ''}`}
+            onClick={() => go(screen.k === 'stars' ? { k: 'home' } : { k: 'stars' })}
+            aria-label={`${tr('stars')}: ${store.s}`}
+            title={tr('stars')}
+          >
             <span aria-hidden="true">⭐</span> <b>{store.s}</b>
-          </span>
+          </button>
           <button type="button" className="chd-round" onClick={toggleFull} aria-label={tr('full')} title={tr('full')}>
             {full ? '✕' : '⛶'}
           </button>
@@ -254,9 +261,8 @@ export function ChederPage() {
               <Tile color="amber" big="א ב" he="אָלֶף־בֵּית" label={tr('letters')} onClick={() => start('letters')} />
               <Tile color="green" big="📖" he="פְּסוּקִים" label={tr('verses')} onClick={() => go({ k: 'verses' })} />
               <Tile color="pink" big="🎤" he="חֲזוֹר אַחֲרַי" label={tr('echo')} onClick={() => start('echo')} />
-              <Tile color="sky" big="⭐" he="הַכּוֹכָבִים שֶׁלִּי" label={tr('stars')} onClick={() => go({ k: 'stars' })} />
               <Tile
-                color="paper wide"
+                color="paper"
                 big="אָ בּ שׁ"
                 he="הַנְּקֻדּוֹת"
                 label={tr('titlePage')}
