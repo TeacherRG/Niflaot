@@ -43,6 +43,8 @@ const ROUTES = [
   ['#/ladder', 'kids', { 'niflaot:hebrew': 'none' }],
   ['#/chain/tribes', 'adults', {}],
   ['#/chain/tribes', 'kids', { 'niflaot:hebrew': 'none' }],
+  ['#/melt/shema', 'adults', {}],
+  ['#/melt/pr3/5', 'kids', { 'niflaot:hebrew': 'none' }],
 ];
 const WIDTHS = [360, 375, 390, 412, 430];
 /** buttons that sit inside a line of text or on a keyboard: 44 px would cover the neighbours — the codex allows 32 */

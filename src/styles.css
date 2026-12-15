@@ -6276,3 +6276,39 @@ html:has(.ch-play) .top{flex:none}
 @media (max-width:340px){.ch-count small{display:none}}
 @media (max-width:400px){.ch-hd .ch-h1{font-size:18px}.ch-hd .ch-h1 .wd-no{display:none}}
 @media (max-height:700px){.ch-play .ch-link{min-height:42px;padding:4px 10px}.ch-play .ch-he{font-size:21px}.ch-play .ch-new-he{font-size:32px}}
+
+/* ───────── «Тающий стих»: редизайн, как «Слово дня», «Четвёрки», «Лестница слов» и «Цепочка» (владелец, 15.12.2026: «сделай так же
+   редизайн Тающего стиха»). Пока идёт партия (.ml-play), страница — колонка высотой с экран: шапка одной строкой (← ко всем стихам,
+   название, ⚙, ?), уровни 0–5, стих по свободному месту (прокручивается внутри себя), строка подсказки, внизу — ♥, «Подсмотреть» и
+   плитки / буквы, итог уровня — там же. Настройки, правила и «Мои стихи» — в окнах; нижняя панель сайта спрятана (gameFocus.ts). */
+html:has(.ml-play){height:100%}
+html:has(.ml-play) body{height:100%;box-sizing:border-box;padding-bottom:0}
+html:has(.ml-play) #root{height:100%;display:flex;flex-direction:column}
+html:has(.ml-play) .top{flex:none}
+.ml.ml-play{flex:1 1 auto;min-height:520px;width:100%;max-width:680px;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;padding:6px 10px calc(8px + var(--sab, 0px))}
+.mlg-hd .mlg-h1{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.mlg-hd .wd-tools{margin-inline-start:0}
+.ml-play .wd-hd .wd-help{position:relative;width:36px;height:36px;font-size:16px;display:grid;place-items:center;padding:0;flex:none;text-decoration:none}
+.ml-play .wd-hd .wd-help::before{content:"";position:absolute;inset:-4px}
+.ml-play .ml-steps{flex:none;margin:0;gap:5px}
+.ml-play .ml-steps li{min-width:28px;height:28px;font-size:12px}
+.mlg-main{flex:1 1 0;min-height:140px;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;justify-content:safe center;gap:6px;padding:2px;scrollbar-width:thin}
+.mlg-main .ml-gist,.mlg-main .ml-ref{margin:0;text-align:center;font-size:14px}
+.mlg-main .ml-verse{margin:0}
+.mlg-main .ml-trans{margin:4px auto 0}
+.mlg-main .ml-say,.mlg-main > button{align-self:center}
+.ml-play .mlg-status{flex:none;margin:0;min-height:36px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px}
+.mlg-foot{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px}
+.mlg-foot .ml-tools{margin:0}
+.mlg-foot .ml-go{margin:0;width:100%;max-width:420px}
+.mlg-foot .ml-tiles{margin:0;gap:6px}
+.mlg-foot .ml-tile{font-size:21px;padding:5px 11px;min-height:44px}
+.mlg-foot .ml-keys{margin:0;gap:5px}
+.mlg-foot .ml-key{min-width:40px;height:46px}
+.mlg-foot .ml-key small{font-size:12px}
+.mlg-foot .ml-result{margin:0;width:100%;box-sizing:border-box;padding:10px 12px}
+.mlg-foot .ml-result .ml-res-h{margin:0 0 6px}
+.mlg-foot .ml-result p{margin:0 0 6px}
+.mlg-units-h{margin:14px 0 4px;font-size:15px}
+@media (max-height:700px){.ml-play .ml-verse{font-size:26px;line-height:1.6;padding:10px 8px}.ml-play .ml-steps li{min-width:26px;height:26px}}
+.mlg-main .ml-say-row{margin:0;text-align:center}
