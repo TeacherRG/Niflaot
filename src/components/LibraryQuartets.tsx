@@ -197,6 +197,7 @@ export function LibraryQuartets() {
                     </li>
                   ))}
                 </ul>
+                <small className="qt-copy">©niflaot.app</small>
               </article>
             ))}
           </section>
