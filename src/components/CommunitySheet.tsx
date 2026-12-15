@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useI18n } from '../i18n';
 import { Sheet } from './ui';
-import { countryName, flag, formatHours, loadCommunity, savedCommunity, type Community } from '../core/community';
+import { countryName, flag, formatHours, loadCommunity, MIN_HOURS_SHOWN, savedCommunity, type Community } from '../core/community';
 import { LAND, LATLNG, MAP_H, MAP_W, project } from '../core/worldMap';
 
 const TOP = 10;
@@ -80,6 +80,12 @@ export default function CommunitySheet({ open, onClose }: { open: boolean; onClo
           </p>
         ) : (
           <>
+            {data.visits && (
+              <div className="cm-hero">
+                <b>{formatHours(data.visits.all, locale)}</b>
+                <span>{t('community.visitsAll')}</span>
+              </div>
+            )}
             <p className="cm-lead">{t('community.lead', { n: data.countriesTotal })}</p>
             <WorldMap countries={data.countries} label={t('community.mapAlt', { n: data.countriesTotal })} />
             {top.length > 0 && (
@@ -105,7 +111,7 @@ export default function CommunitySheet({ open, onClose }: { open: boolean; onClo
                       <span className="cm-bar" aria-hidden="true">
                         <i style={{ width: `${Math.max(4, Math.round((c.count / biggest) * 100))}%` }} />
                       </span>
-                      <span className="cm-n">{t('community.learners', { n: c.count })}</span>
+                      <span className="cm-n">{t('community.visitsN', { n: c.count })}</span>
                     </li>
                   ))}
                 </ol>
@@ -114,15 +120,23 @@ export default function CommunitySheet({ open, onClose }: { open: boolean; onClo
             )}
             <h3 className="cm-together">{t('community.together')}</h3>
             <div className="cm-tiles">
-              {([['today', 'community.today'], ['week', 'community.week'], ['all', 'community.all']] as const).map(([k, label]) => (
-                <div className="cm-tile" key={k}>
-                  <b>{formatHours(data.hours[k], locale)}</b>
+              {data.visits &&
+                ([['today', 'community.today'], ['week', 'community.week']] as const).map(([k, label]) => (
+                  <div className="cm-tile" key={k}>
+                    <b>{formatHours(data.visits![k], locale)}</b>
+                    <span>{t('community.visitsUnit')}</span>
+                    <small>{t(label)}</small>
+                  </div>
+                ))}
+              {data.hours.all >= MIN_HOURS_SHOWN && (
+                <div className="cm-tile">
+                  <b>{formatHours(Math.round(data.hours.all), locale)}</b>
                   <span>{t('community.hoursUnit')}</span>
-                  <small>{t(label)}</small>
+                  <small>{t('community.hoursAll')}</small>
                 </div>
-              ))}
+              )}
             </div>
-            <p className="cm-note">{t('community.note')}</p>
+            {data.hours.all >= MIN_HOURS_SHOWN && <p className="cm-note">{t('community.note')}</p>}
           </>
         )}
         <p className="cm-credit">{t('community.credit')}</p>
