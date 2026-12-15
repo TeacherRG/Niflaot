@@ -1580,9 +1580,10 @@ function ParentPanel({
 
 /** «Загрузки для родителей» (владелец, 15.12.2026): памятка — скачать и распечатать, цветные Тания и алеф-бет — распечатать (#/cheder/print/<вид>) */
 function Downloads({ lang }: { lang: Lang }) {
+  const { ui } = useI18n();
   const tr = (k: keyof typeof T) => T[k][lang];
   const items = [
-    { kind: 'memo', t: tr('dlMemo'), p: tr('dlMemoP'), thumb: <img src={`/${memoFile(lang).replace('.jpg', '-thumb.webp')}`} alt="" />, file: `/${memoFile(lang)}` },
+    { kind: 'memo', t: tr('dlMemo'), p: tr('dlMemoP'), thumb: <img src={`/${memoFile(ui).replace('.jpg', '-thumb.webp')}`} alt="" />, file: `/${memoFile(ui)}` },
     { kind: 'tanya', t: tr('dlTanya'), p: tr('dlTanyaP'), thumb: <span style={{ color: '#2563eb' }}>תניא</span> },
     { kind: 'abc', t: tr('dlAbc'), p: tr('dlAbcP'), thumb: <span><span style={{ color: '#dc2626' }}>א</span><span style={{ color: '#2563eb' }}>בּ</span></span> },
   ];

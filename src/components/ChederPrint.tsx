@@ -33,7 +33,7 @@ function pron(): Pron {
 }
 
 export function ChederPrint({ kind }: { kind: PrintKind }) {
-  const { locale } = useI18n();
+  const { locale, ui } = useI18n();
   const lang: Lang = locale === 'en' || locale === 'de' ? locale : 'ru';
   useEffect(() => {
     const was = document.title;
@@ -55,7 +55,7 @@ export function ChederPrint({ kind }: { kind: PrintKind }) {
       <div className={`chp-sheet chp-${kind}`}>
         <div className="chp-body">
           {kind === 'memo' ? (
-            <img src={`/${memoFile(lang)}`} alt={TX.memo[lang]} />
+            <img src={`/${memoFile(ui)}`} alt={TX.memo[lang]} />
           ) : kind === 'tanya' ? (
             <ChederTitle lang={lang} pron={p} dove={() => {}} print />
           ) : (
