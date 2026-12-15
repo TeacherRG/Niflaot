@@ -6202,3 +6202,32 @@ html:has(.grp-play) .top{flex:none}
 @media (max-height:620px){.grp-play .grp-kinds-top{display:none}}
 @media (prefers-reduced-motion:reduce){.grp-play .grp-tile{transition:none}}
 @media (max-width:440px){.grp-play .grp-kinds-top{flex-wrap:nowrap}.grp-play .grp-kinds-top span:first-child{display:none}.grp-play .grp-kinds-top span{padding:3px 8px;white-space:nowrap}}
+
+/* «Святой язык»: «Мой учебный маршрут» и вкладки разделов (владелец, 15.12.2026) */
+.ln-route{margin:6px 0 14px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);display:grid;gap:8px}
+.ln-route-eyebrow{margin:0;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-deep)}
+.ln-route h2{margin:0;display:grid;gap:2px;font-size:22px;line-height:1.25}
+.ln-route h2 small{font-size:13px;font-weight:600;color:var(--muted)}
+.ln-route h2 .he{font-size:26px}
+.ln-route-what{margin:0;font-size:14px;color:var(--muted)}
+.ln-route-go{justify-self:start;min-height:48px;padding-inline:22px;font-size:17px}
+.ln-route-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:4px;padding-top:10px;border-top:1px solid var(--line)}
+.ln-route-stats span{display:grid;justify-items:center;text-align:center;gap:2px}
+.ln-route-stats b{font-size:18px}
+.ln-route-stats small{font-size:12px;line-height:1.2;color:var(--muted)}
+.ln-route-more{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.ln-route-more .btn{min-height:44px}
+.ln-route-more small{font-size:13px;color:var(--muted)}
+.ln-tabs{position:sticky;top:calc(62px + var(--sat,0px));z-index:4;display:flex;gap:4px;margin:0 0 14px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--line) 45%,var(--surface));box-shadow:0 1px 0 var(--line);overflow-x:auto;scrollbar-width:none}
+.ln-tabs::-webkit-scrollbar{display:none}
+.ln-tabs button{flex:1 0 auto;min-height:44px;border:0;border-radius:999px;padding:8px 12px;background:none;font:inherit;font-weight:600;font-size:15px;color:var(--ink);cursor:pointer;white-space:nowrap}
+.ln-tabs button.on{background:var(--night);color:#fff}
+html[data-theme="dark"] .ln-tabs button.on{background:var(--tchelet-deep)}
+@media (max-width:420px){.ln-tabs button{font-size:14px;padding:8px 10px}.ln-route-stats b{font-size:16px}}
+.ln-route h2 .he{justify-self:start}
+.ln-about{margin:4px 0 6px}
+.ln-about>summary{display:inline-flex;align-items:center;gap:6px;min-height:44px;cursor:pointer;font-weight:600;color:var(--tchelet-deep);list-style:none}
+.ln-about>summary::-webkit-details-marker{display:none}
+.ln-about>summary::after{content:'▾';transition:transform .2s}
+.ln-about[open]>summary::after{transform:rotate(180deg)}
+.ln-about .ws-lead{margin-top:0}
