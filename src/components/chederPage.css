@@ -324,13 +324,12 @@ button.chd-starcount { cursor: pointer; font: inherit; font-size: 20px; color: i
 
 /* листание слов стиха: свайп и ‹ › (следующее слово — левее, как в иврите) */
 .chd-swipe { position: relative; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.chd-topnav { flex: none; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.chd-topnav .chd-paint-btn { position: static; }
 .chd-arrow {
-  position: absolute;
-  top: 50%;
-  z-index: 1;
+  flex: none;
   width: 48px;
   height: 48px;
-  margin-top: -24px;
   border-radius: 50%;
   border: 2px solid var(--line, #dde3ef);
   background: #ffffffe6;
@@ -340,10 +339,7 @@ button.chd-starcount { cursor: pointer; font: inherit; font-size: 20px; color: i
   line-height: 1;
   cursor: pointer;
 }
-.chd-arrow.next { left: 0; }
-.chd-arrow.prev { right: 0; }
 .chd-arrow:focus-visible { outline: 3px solid #4a2a9a; outline-offset: 2px; }
-.chd-swipe .chd-big { margin: 0 52px; }
 .chd-peek { border: 0; cursor: pointer; font: inherit; font-family: var(--chd-he); font-weight: 900; font-size: min(32cqh, 18cqw); }
 .chd-peek.in-next { animation: chd-in-next 0.25s ease-out; }
 .chd-peek.in-prev { animation: chd-in-prev 0.25s ease-out; }
@@ -356,7 +352,6 @@ button.chd-starcount { cursor: pointer; font: inherit; font-size: 20px; color: i
   .chd-peek.in-next,
   .chd-peek.in-prev { animation: none; }
 }
-.chd-swipe .chd-chunks { padding: 0 52px; }
 
 /* одна буква — на всю сцену (владелец, 14.12.2026: «буквы очень маленькие, нужно на весь экран») */
 .chd-show:has(.chd-big.letter) { gap: 0; }
@@ -706,3 +701,24 @@ button.chd-starcount { cursor: pointer; font: inherit; font-size: 20px; color: i
 .chd-show { position: relative; }
 .abc-paint { cursor: default; }
 .abc-paint-area { flex: 1 1 0; min-height: 0; width: 100%; display: flex; flex-direction: column; container-type: size; }
+
+/* стрелки — вверху, слова стиха и буква — на всю остальную сцену (владелец, 15.12.2026) */
+.chd-show:has(.chd-topnav) { justify-content: flex-start; }
+.chd-show:has(.chd-topnav) > .chd-big,
+.chd-show:has(.chd-topnav) > .chd-peekbox,
+.chd-show:has(.chd-topnav) > .chd-chunks { margin-block: auto; }
+.chd-chunks { flex: 1 1 0; min-height: 0; width: 100%; overflow: hidden; }
+.chd-chunk { padding: 0.05em 0.4em; border-radius: 0.5em; }
+.chd-topnav ~ .chd-big.letter,
+.chd-topnav ~ .chd-peek.letter { font-size: min(66cqh, 92cqw); }
+.chd-peekbox { flex: 1 1 0; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.chd-peekbox > .chd-big { white-space: nowrap; flex: none; margin: 0; }
+/* телефон боком: стрелки — по бокам, поверх сцены, чтобы слова заняли всю высоту */
+@media (orientation: landscape) and (max-height: 520px) {
+  .chd-topnav { position: absolute; inset: 0; z-index: 2; pointer-events: none; padding: 0 2px; }
+  .chd-topnav > * { pointer-events: auto; }
+  .chd-topnav .chd-paint-btn { position: absolute; top: 6px; left: 56px; }
+  .chd-show:has(.chd-topnav) > .chd-chunks,
+  .chd-show:has(.chd-topnav) > .chd-peekbox { padding-inline: 54px; }
+  .chd-show:has(.chd-topnav) { justify-content: center; }
+}
