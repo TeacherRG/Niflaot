@@ -19,6 +19,7 @@ import { CoursesCard } from './CoursesCard';
 import { MiniMenorah, StreakPill, useGames } from './GamesList';
 import { useHabit } from '../core/habit';
 import { Dedication } from './Dedication';
+import { countryName, flag, formatHours, loadCommunity, savedCommunity, type Community } from '../core/community';
 
 /** «Наше сообщество» — the window from the button in the feed; its code (and the world map) is loaded when the button is pressed */
 const CommunitySheet = lazy(() => import('./CommunitySheet'));
@@ -192,33 +193,57 @@ function AdultsHome() {
  * the animation moves it by one list); ⏸ stops it (moving content needs a pause — WCAG 2.2.2; on a phone there is no hover),
  * so does the mouse or focus; a tap opens the equality in «Знаете ли вы?» (#/facts/<id>); «reduce motion» — a still list.
  */
-type TickerKind = 'gematria' | 'words' | 'verse';
+type TickerKind = 'community' | 'gematria' | 'words' | 'verse';
 const TICKER_KEY = 'niflaot:home-ticker';
-const TICKER_LABEL = { gematria: 'home.gematria', words: 'words.mine', verse: 'home.myVerse' } as const;
+const TICKERS: readonly TickerKind[] = ['community', 'gematria', 'words', 'verse'];
+const TICKER_LABEL = { community: 'community.tab', gematria: 'home.gematria', words: 'words.mine', verse: 'home.myVerse' } as const;
+/** on a phone the four tabs fit in one line: «Слова», «Стих» (owner, 15.12.2026: «чтобы поместилось название сообщество») */
+const TICKER_SHORT: Partial<Record<TickerKind, 'home.tickWordsS' | 'home.tickVerseS'>> = { words: 'home.tickWordsS', verse: 'home.tickVerseS' };
+/** the feed changes by itself (owner, 15.12.2026): each tab stays 3 hours, the next visit after that shows the next one */
+const TICKER_HOURS = 3;
+const tickerSlot = (now = Date.now()) => Math.floor(now / (TICKER_HOURS * 3600_000));
+/**
+ * Which tab to show now: `niflaot:home-ticker` = {i: index in TICKERS, s: the 3-hour slot it was shown in}. The first visit —
+ * «Наше сообщество»; a visit in a later slot — the next tab (one step per visit, so the reader sees all four in turn); a tab the
+ * reader picked holds till the slot ends. The old value (just the name) counts as no record.
+ */
 const readTicker = (): TickerKind => {
+  const slot = tickerSlot();
+  let rec: { i?: unknown; s?: unknown } | null = null;
   try {
-    const k = localStorage.getItem(TICKER_KEY);
-    return k === 'words' || k === 'verse' ? k : 'gematria';
-  } catch {
-    return 'gematria';
+    rec = JSON.parse(localStorage.getItem(TICKER_KEY) || 'null');
+  } catch {}
+  let i = 0;
+  if (rec && typeof rec === 'object' && typeof rec.i === 'number' && typeof rec.s === 'number') {
+    i = ((Math.floor(rec.i) % TICKERS.length) + TICKERS.length) % TICKERS.length;
+    if (slot > rec.s) i = (i + 1) % TICKERS.length;
   }
+  saveTicker(i, slot);
+  return TICKERS[i];
+};
+const saveTicker = (i: number, s = tickerSlot()) => {
+  try {
+    localStorage.setItem(TICKER_KEY, JSON.stringify({ i, s }));
+  } catch {}
 };
 
 /**
- * The running feed on the adults' home — the player chooses what runs in it (owner, 31.10.2026): «Гематрии» (the lessons'
- * equalities) or «Мои слова» (the words of Tanakh the player is learning and hasn't learned yet). The choice —
- * `niflaot:home-ticker`, only on this device.
+ * The running feed on the adults' home — four tabs: «Наше сообщество», «Гематрии», «Мои слова», «Мой стих Торы». They change by
+ * themselves every 3 hours (`readTicker`); the reader can still pick one. Only on this device.
  */
 function HomeTicker() {
   const { t } = useI18n();
   const [kind, setKind] = useState<TickerKind>(readTicker);
   const choose = (k: TickerKind) => {
     setKind(k);
-    try {
-      localStorage.setItem(TICKER_KEY, k);
-    } catch {}
+    saveTicker(TICKERS.indexOf(k));
   };
-  const [community, setCommunity] = useState(false);
+  // a page left open past the end of the slot moves on, too
+  useEffect(() => {
+    const ms = (tickerSlot() + 1) * TICKER_HOURS * 3600_000 - Date.now() + 1000;
+    const id = setTimeout(() => setKind(readTicker()), Math.min(ms, 2 ** 31 - 1));
+    return () => clearTimeout(id);
+  }, [kind]);
   const head = (
     <>
       <h2 id="a-tick-h" className="sr-only">
@@ -226,28 +251,112 @@ function HomeTicker() {
       </h2>
       <div className="a-tick-lead">
         <div className="a-tick-switch" role="group" aria-label={t('home.tickerChoose')}>
-          {(['gematria', 'words', 'verse'] as const).map((k) => (
+          {TICKERS.map((k) => (
             <button key={k} type="button" aria-pressed={kind === k} onClick={() => choose(k)}>
-              {t(TICKER_LABEL[k])}
+              {k === 'community' && <span className="a-tick-ico" aria-hidden="true">🌍 </span>}
+              {TICKER_SHORT[k] ? (
+                <>
+                  <span className="a-tick-full">{t(TICKER_LABEL[k])}</span>
+                  <span className="a-tick-short" aria-hidden="true">
+                    {t(TICKER_SHORT[k])}
+                  </span>
+                </>
+              ) : (
+                t(TICKER_LABEL[k])
+              )}
             </button>
           ))}
         </div>
-        {/* «Наше сообщество» (owner, 15.12.2026: «как у Hevanti»): where people learn and how many hours together — a window, not a page */}
-        <button type="button" className="a-tick-comm" onClick={() => setCommunity(true)} aria-haspopup="dialog" aria-label={t('community.open')} title={t('community.open')}>
-          <span aria-hidden="true">🌍</span>
-        </button>
       </div>
     </>
   );
+  return kind === 'community' ? (
+    <CommunityTicker head={head} />
+  ) : kind === 'words' ? (
+    <WordsTicker head={head} />
+  ) : kind === 'verse' ? (
+    <VerseTicker head={head} />
+  ) : (
+    <GematriaTicker head={head} />
+  );
+}
+
+/**
+ * «Наше сообщество» as a feed (owner, 15.12.2026: the first tab): how many countries, the hours learned together (today, this week,
+ * since the start) and the countries with their flags, running like the gematria; a tap opens the window with the world map
+ * (CommunitySheet). The numbers — `src/core/community.ts`, the last answer kept on the device.
+ */
+function CommunityTicker({ head }: { head: ReactNode }) {
+  const { t, locale } = useI18n();
+  const [paused, setPaused] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [data, setData] = useState<Community | null>(savedCommunity);
+  const [state, setState] = useState<'loading' | 'offline'>('loading');
+  useEffect(() => {
+    let live = true;
+    loadCommunity().then((d) => {
+      if (!live) return;
+      if (d) setData(d);
+      else setState('offline');
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
+  const rows: { key: string; main: ReactNode; sub?: string }[] = [];
+  if (data) {
+    rows.push({ key: 'lead', main: <>🌍 {t('community.lead', { n: data.countriesTotal })}</>, sub: t('community.together') });
+    for (const [k, label] of [['today', 'community.today'], ['week', 'community.week'], ['all', 'community.all']] as const)
+      rows.push({
+        key: k,
+        main: (
+          <>
+            <b className="a-tick-n">{formatHours(data.hours[k], locale)}</b> {t('community.hoursUnit')}
+          </>
+        ),
+        sub: t(label),
+      });
+    for (const c of data.countries)
+      rows.push({
+        key: c.id,
+        main: (
+          <>
+            <span aria-hidden="true">{flag(c.id)}</span> {countryName(c.id, locale)} · <b className="a-tick-n">{c.count}</b>
+          </>
+        ),
+      });
+  }
+  const row = (r: (typeof rows)[number], copy: boolean) => (
+    <li key={`${copy ? 'b' : 'a'}${r.key}`} aria-hidden={copy || undefined}>
+      <button type="button" className="a-tick-btn" onClick={() => setOpen(true)} tabIndex={copy ? -1 : undefined} aria-haspopup="dialog">
+        <span>{r.main}</span>
+        {r.sub && <span className="a-tick-g">{r.sub}</span>}
+      </button>
+    </li>
+  );
   return (
-    <>
-      {kind === 'words' ? <WordsTicker head={head} /> : kind === 'verse' ? <VerseTicker head={head} /> : <GematriaTicker head={head} />}
-      {community && (
+    <section className={`a-tick${paused ? ' paused' : ''}`} aria-labelledby="a-tick-h">
+      <TickHead paused={paused} setPaused={setPaused}>
+        {head}
+      </TickHead>
+      {rows.length ? (
+        <TickWin paused={paused} secs={rows.length * 4}>
+          <ul>
+            {rows.map((r) => row(r, false))}
+            {rows.map((r) => row(r, true))}
+          </ul>
+        </TickWin>
+      ) : (
+        <p className="a-tick-empty" role="status">
+          {t(state === 'loading' ? 'community.loading' : 'community.soon')}
+        </p>
+      )}
+      {open && (
         <Suspense fallback={null}>
-          <CommunitySheet open onClose={() => setCommunity(false)} />
+          <CommunitySheet open onClose={() => setOpen(false)} />
         </Suspense>
       )}
-    </>
+    </section>
   );
 }
 
