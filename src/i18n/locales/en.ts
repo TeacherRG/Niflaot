@@ -72,6 +72,8 @@ const en: Messages = {
   'mode.kidsShort': "8+ · games and riddles on the Torah portions",
   'mode.adultsShort': "Torah, Prophets and Writings, Tanya, Mishneh Torah, siddur",
   'mode.start': "Start",
+  'mode.myT': "Don't need everything?",
+  'mode.myP': "Pick what speaks to you: the Siddur, Tehillim, games… and use only that. The whole site stays in the menu.",
   'mode.menu': "Mode",
   'mode.change': "change",
   'home.adultsH1': "Learn every day",
