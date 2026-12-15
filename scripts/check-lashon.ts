@@ -34,7 +34,7 @@ function checkEx(u: Unit, ex: Exercise, where: string) {
       return;
     case 'pick': {
       const keys = ex.options.map((o) => o.key);
-      const lbl = ex.options.map((o) => (ex.ask === 'tr' ? core(o.tr) : (ex.ask === 'he' || ex.ask === 'look') ? core(o.he) : ex.ask === 'value' ? String(o.value) : o.sound));
+      const lbl = ex.options.map((o) => (ex.ask === 'tr' ? core(o.tr) : (ex.ask === 'he' || ex.ask === 'look' || ex.ask === 'hear') ? core(o.he) : ex.ask === 'value' ? String(o.value) : o.sound));
       if (ex.options.length !== 4 || new Set(keys).size !== 4 || new Set(lbl).size !== 4) err(`${where}: «выбрать» (${ex.ask}) ${ex.item.he} — не 4 разных варианта: ${lbl.join(' | ')}`);
       if (keys.filter((k) => k === ex.item.key).length !== 1 || !isRight(ex, ex.item.key)) err(`${where}: «выбрать» ${ex.item.he} — верный не один`);
       // reading: no two options read the same (or are called the same) — both would be right
@@ -44,8 +44,9 @@ function checkEx(u: Unit, ex: Exercise, where: string) {
       return;
     }
     case 'match': {
-      if (ex.pairs.length < 3 || ex.pairs.length > 5) err(`${where}: «пары» — ${ex.pairs.length}`);
-      if (new Set(ex.pairs.map((p) => core(p.tr))).size !== ex.pairs.length || new Set(ex.pairs.map((p) => p.he)).size !== ex.pairs.length)
+      // the letters: all the lesson's letters (6) at the end of a lesson; by the name or by the sound
+      if (ex.pairs.length < 3 || ex.pairs.length > (u.track === 'abc' ? 6 : 5)) err(`${where}: «пары» — ${ex.pairs.length}`);
+      if (new Set(ex.pairs.map((p) => core((ex.by === 'sound' ? p.sound : p.tr) ?? ''))).size !== ex.pairs.length || new Set(ex.pairs.map((p) => p.he)).size !== ex.pairs.length)
         err(`${where}: «пары» — одинаковые: ${ex.pairs.map((p) => `${p.he}=${p.tr}`).join(', ')}`);
       return;
     }
