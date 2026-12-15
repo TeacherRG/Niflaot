@@ -509,6 +509,7 @@ export const DOVE = {
   same: D('Найди такую же букву!', 'Find the same letter!', 'Finde denselben Buchstaben!'),
   starts: D('С какой буквы начинается слово', 'Which letter begins the word', 'Mit welchem Buchstaben beginnt das Wort'),
   again: D('Ничего страшного! Попробуем ещё раз.', 'That’s all right! Let’s try again.', 'Macht nichts! Wir versuchen es noch einmal.'),
+  word: D('Это слово', 'This is the word', 'Das ist das Wort'),
   thisIs: D('Это буква', 'This is the letter', 'Das ist der Buchstabe'),
   whole: D('А теперь — весь стих!', 'Now the whole verse!', 'Jetzt der ganze Vers!'),
   rest: D('Очень хорошо! Можно отдохнуть.', 'Very good! You can rest now.', 'Sehr gut! Jetzt darfst du ausruhen.'),
@@ -628,12 +629,17 @@ export interface ChStore {
   wk: string[];
   /** настройки родителя: новых букв за занятие, пауза на повтор (с), произношение: «a» — ашкеназское, «s» — сефардское */
   o: { n: 1 | 2; pause: 3 | 5; pron: Pron };
+  /** буквы (номер в Алеф-Бет), которые ребёнок уже раскрасил пальчиком */
+  pt?: number[];
 }
 
 /** «Сразу — на следующий день — через 3 дня — через неделю — потом раз в неделю»: коробка → дней до повтора */
 export const INTERVALS = [0, 1, 3, 7, 7, 7, 7];
 export const KNOWN = 3;
 const MAX_BOX = 6;
+
+/** буква раскрашена — больше раскраску не предлагать */
+export const markPainted = (s: ChStore, i: number): ChStore => (s.pt?.includes(i) ? s : { ...s, pt: [...(s.pt ?? []), i] });
 
 export const dayNum = (d = new Date()) => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
 export const dayKey = (n: number) => new Date(n * 86400000).toISOString().slice(0, 10);
@@ -661,6 +667,7 @@ export function normStore(x: unknown): ChStore {
     st: Number.isFinite(o.st) ? Number(o.st) : 0,
     wk: Array.isArray(o.wk) ? o.wk.filter((w) => typeof w === 'string') : [],
     o: { n: o.o?.n === 2 ? 2 : 1, pause: o.o?.pause === 3 ? 3 : 5, pron: o.o?.pron === 's' ? 's' : 'a' },
+    pt: Array.isArray(o.pt) ? [...new Set(o.pt.filter((i) => Number.isInteger(i) && i >= 0))] : [],
   };
 }
 

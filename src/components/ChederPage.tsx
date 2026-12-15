@@ -25,6 +25,7 @@ import {
   dayNum,
   emptyStore,
   introduce,
+  markPainted,
   isDue,
   known,
   letterId,
@@ -79,6 +80,7 @@ const T: Record<string, L3> = {
   },
   letters: { ru: 'Буквы', en: 'Letters', de: 'Buchstaben' },
   painted: { ru: 'Готово!', en: 'Done!', de: 'Fertig!' },
+  paintBtn: { ru: 'Разукрасить', en: 'Colour it', de: 'Ausmalen' },
   paintIt: { ru: 'Разукрась букву пальчиком', en: 'Colour the letter with your finger', de: 'Mal den Buchstaben mit dem Finger an' },
   downloads: { ru: 'Загрузки для родителей', en: 'Downloads for parents', de: 'Downloads für Eltern' },
   dlMemo: { ru: 'Памятка «Ахнасат ле-хедер»', en: 'Leaflet «Hachnasat le-Cheder»', de: 'Merkblatt «Hachnasat le-Cheder»' },
@@ -548,6 +550,8 @@ function Lesson({
   const uiRef = useRef(ui);
   uiRef.current = ui;
   const items = swipeItems(steps[n], lang);
+  /** что говорила голубка до листания: после «Дальше заниматься» — вернуть */
+  const lastBubble = useRef<Bubble | null>(null);
   const baseIdx = () => {
     const step = steps[n];
     if (step?.k === 'letterNew' || step?.k === 'letterGame') return step.i;
@@ -562,6 +566,9 @@ function Lesson({
     if (peekRef.current === null) peekSeq.current++;
     peekRef.current = i;
     setPeek({ i, dir });
+    // голубка называет то, что на экране, а не букву занятия (владелец, 15.12.2026: «вверху гимель, а на карточке тет»)
+    const w = items[i];
+    setBubble(w.letter ? { text: DOVE.letter.t[lang], he: w.say[0] } : { text: DOVE.word.t[lang], he: w.he });
     void sayAll(items[i].say);
   };
   const move = (d: 1 | -1) => {
@@ -570,11 +577,33 @@ function Lesson({
     const cur = peekRef.current ?? baseIdx();
     showWord(Math.max(0, Math.min(last, cur + d)), d);
   };
+  /*
+   * «🎨 Разукрасить» — у каждой буквы на экране, в любой момент (владелец, 15.12.2026: «нет кнопок разукрасить, то показывает, то убирает»):
+   * занятие встаёт на паузу, как при листании, буква — на всю сцену; «Готово!» — назад к букве, «Дальше заниматься» — к занятию.
+   */
+  const [free, setFree] = useState<string | null>(null);
+  const paintNow = () => {
+    if (!items) return;
+    const i = peekRef.current ?? baseIdx();
+    if (!items[i]?.letter) return;
+    if (peekRef.current === null) showWord(i, 1);
+    sayRun++;
+    stopCheder();
+    setFree(items[i].he);
+  };
+  const paintDone = () => {
+    const he = free;
+    setFree(null);
+    const i = CH_LETTERS.findIndex((l) => l.he === he);
+    if (i >= 0) update((s) => markPainted(s, i));
+  };
   const resume = () => {
+    setFree(null);
     sayRun++;
     stopCheder();
     peekRef.current = null;
     setPeek(null);
+    if (lastBubble.current) setBubble(lastBubble.current);
     const r = resumers.current;
     resumers.current = [];
     r.forEach((f) => f());
@@ -609,7 +638,8 @@ function Lesson({
       say: (he, slow) => speak(he, slow),
       dove: async (d, he) => {
         await gate();
-        setBubble({ text: d.t[lang], he });
+        lastBubble.current = { text: d.t[lang], he };
+        setBubble(lastBubble.current);
         await speak(d.t[lang], false, lang);
         if (he) await c.say(he);
       },
@@ -723,7 +753,18 @@ function Lesson({
           </div>
         </div>
       ) : (
-        <Stage ui={ui} onAnswer={(id) => answer.current?.(id)} words={items} peek={peek} onMove={move} onResume={resume} tr={tr} />
+        <Stage
+          ui={ui}
+          onAnswer={(id) => answer.current?.(id)}
+          words={items}
+          peek={peek}
+          onMove={move}
+          onResume={resume}
+          tr={tr}
+          free={free}
+          onPaint={paintNow}
+          onPainted={paintDone}
+        />
       )}
     </section>
   );
@@ -737,7 +778,13 @@ function Stage({
   onMove,
   onResume,
   tr,
+  free,
+  onPaint,
+  onPainted,
 }: {
+  free: string | null;
+  onPaint: () => void;
+  onPainted: () => void;
   ui: Ui;
   onAnswer: (id: string) => void;
   words: Word[] | null;
@@ -785,12 +832,32 @@ function Stage({
       </button>
     </>
   );
+  const paintBtn = (
+    <button type="button" className="chd-paint-btn" onClick={onPaint}>
+      <span aria-hidden="true">🎨</span> {tr('paintBtn')}
+    </button>
+  );
+  if (free) {
+    return (
+      <div className="chd-stage">
+        <div className="chd-show">
+          <PaintLetter key={free} he={free} label={tr('paintIt')} onDone={() => {}} />
+        </div>
+        <div className="chd-btns">
+          <button type="button" className="btn chd-btn" onClick={onPainted}>
+            ✓ {tr('painted')}
+          </button>
+        </div>
+      </div>
+    );
+  }
   if (words && peek) {
     const w = words[peek.i];
     return (
       <div className="chd-stage">
         <div className="chd-show chd-swipe" {...swipe} aria-label={tr('swipe')}>
           {arrows}
+          {w.letter && paintBtn}
           {w.emoji && (
             <div className="chd-emoji" aria-hidden="true">
               {w.emoji}
@@ -831,6 +898,7 @@ function Stage({
     <div className="chd-stage">
       <div className={`chd-show${words ? ' chd-swipe' : ''}`} {...swipe}>
         {!ui.opts && !ui.paint && arrows}
+        {words && ui.letter && ui.big && !ui.opts && !ui.paint && paintBtn}
         {ui.paint && <PaintLetter key={ui.paint} he={ui.paint} label={tr('paintIt')} onDone={() => onAnswer('painted')} />}
         {ui.emoji && (
           <div className="chd-emoji" aria-hidden="true">
@@ -916,6 +984,7 @@ async function runStep(step: Step, c: Ctl, store: ChStore, lang: Lang, today: nu
     await c.dove(DOVE.paint, l.name);
     const painted = await c.ask([{ id: 'ok', label: <>✓ {tr('painted')}</>, main: true }]);
     if (painted === 'stop') return;
+    update((s) => markPainted(s, step.i));
     await praise();
     await c.dove(DOVE.repeatLetter);
     c.ui({
@@ -938,6 +1007,16 @@ async function runStep(step: Step, c: Ctl, store: ChStore, lang: Lang, today: nu
 
   if (step.k === 'letterGame') {
     const l = CH_LETTERS[step.i];
+    // букву, выученную до раскраски, ребёнок ещё не раскрашивал — сначала раскрасить (владелец, 15.12.2026: «где разукрашка буквы?»)
+    if (!store.pt?.includes(step.i)) {
+      c.ui({ paint: l.he });
+      await c.dove(DOVE.paint, l.name);
+      const painted = await c.ask([{ id: 'ok', label: <>✓ {tr('painted')}</>, main: true }]);
+      if (painted === 'stop') return;
+      update((s) => markPainted(s, step.i));
+      await praise();
+      c.ui({});
+    }
     const pool = CH_LETTERS.map((_, i) => i).filter((i) => i !== step.i);
     const seenPool = pool.filter((i) => seen(store, letterId(i)));
     const others = shuffle(seenPool.length >= 2 ? seenPool : pool).slice(0, 2);
