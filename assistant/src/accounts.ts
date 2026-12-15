@@ -21,8 +21,11 @@ import { balance as coinBalance, normCoins, type CoinStore } from '../../src/cor
 import { botRows, isBotNick, placeOf } from '../../src/core/leaderBots';
 import { REPLY_MAX, REVIEW_MAX, REVIEW_MIN, REVIEWS_SHOWN, cleanReview, hasLink, summarizeStars, validStars, type BotVerdict, type Review, type ReviewList } from '../../src/core/reviewRules';
 import { moderateReview } from './moderate';
+import { learnersCount } from './community';
 
 export interface MailEnv {
+  /** GoatCounter, read only: the admin's count of learners (community.ts, learnersCount) */
+  GOATCOUNTER_API_KEY?: string;
   RESEND_API_KEY?: string;
   /** e.g. «Нифлаот <noreply@mychitas.app>» — the domain must be verified at Resend */
   MAIL_FROM?: string;
@@ -730,7 +733,7 @@ export class Accounts extends DurableObject<MailEnv> {
     }
     if (path === '/stats') {
       if (!(await this.admin(req))) return fail('admin', 403);
-      return json(this.stats());
+      return json({ ...this.stats(), learners: await learnersCount(this.env) });
     }
 
     // the common tzedakah box: anyone sees it; a signed-in player also sees their own part of the round
