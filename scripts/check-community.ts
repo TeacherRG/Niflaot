@@ -2,7 +2,7 @@
  * «Наше сообщество» (src/core/community.ts, assistant/src/community.ts): the answer is checked on both ends, with no network —
  * GoatCounter is a stub. Run: npx tsx scripts/check-community.ts (part of `npm run check`).
  */
-import { collect } from '../assistant/src/community';
+import { collect, minutesRoute, MAX_BATCH } from '../assistant/src/community';
 import { countryName, flag, formatHours, normCommunity } from '../src/core/communityData';
 import { LAND, LATLNG, MAP_H, MAP_W, project } from '../src/core/worldMap';
 
@@ -22,20 +22,38 @@ globalThis.fetch = (async (input: RequestInfo | URL) => {
   calls.push(url);
   const body = url.pathname.endsWith('/stats/locations')
     ? { stats: [{ id: 'AT', count: 41 }, { id: 'UA', count: 38 }, { id: 'LV', count: 2 }, { id: 'IL', count: 3 }, { id: 'xx', count: 9 }, { id: 'US', count: 0 }] }
-    : { hits: [{ path: 'active_minute', count: url.searchParams.get('start')!.startsWith('2026-01-01') ? 6780 : 342 }] };
+    : { hits: [] };
   return new Response(JSON.stringify(body), { status: 200, headers: { 'Content-Type': 'application/json' } });
 }) as typeof fetch;
 
-const data = await collect({ GOATCOUNTER_API_KEY: 'test' }, new Date('2026-12-15T13:40:00Z'));
+const asked: string[][] = [];
+const data = await collect({ GOATCOUNTER_API_KEY: 'test' }, async (today, weekStart) => {
+  asked.push([today, weekStart]);
+  return { today: 342, week: 342, all: 6780 };
+}, new Date('2026-12-15T13:40:00Z'));
 globalThis.fetch = realFetch;
 
 const places = calls.find((u) => u.pathname.endsWith('/stats/locations'));
 ok(!!places && places.searchParams.get('include_paths') === 'new-device' && places.searchParams.get('path_by_name') === 'true', 'countries: counted by the new-device event');
-ok(calls.filter((u) => u.pathname.endsWith('/stats/hits') && u.searchParams.get('include_paths') === 'active_minute').length === 3, 'hours: today, week and all time — three requests');
+ok(!calls.some((u) => u.pathname.endsWith('/stats/hits')), 'hours: not from GoatCounter (it counts an event once per session, not per minute)');
+ok(JSON.stringify(asked) === '[["2026-12-15","2026-12-09"]]', `hours: our own counter, today and the last 7 days (asked ${JSON.stringify(asked)})`);
 ok(data.countries.map((c) => c.id).join() === 'AT,UA,IL', 'a country shows from 3 devices (LV with 2 stays out), the biggest first, no bad codes');
 ok(data.countriesTotal === 4, 'countriesTotal counts every country with a device (AT, UA, LV, IL; not «xx», not a zero)');
 ok(data.hours.today === 5.7 && data.hours.week === 5.7 && data.hours.all === 113, `hours = minutes / 60, one decimal (got ${JSON.stringify(data.hours)})`);
 ok(data.updated === '2026-12-15T13:00:00.000Z', 'counted up to the full hour');
+
+// ── the minutes: a batch is a number 1…MAX_BATCH, nothing else reaches the counter ─────────────────────────────────────────────
+const added: number[] = [];
+const post = (body: unknown, method = 'POST') =>
+  minutesRoute(new Request('https://w/community/minutes', { method, body: method === 'POST' ? JSON.stringify(body) : undefined }), {}, async (_d, _ip, m) => {
+    added.push(m);
+    return m;
+  }, 'hash');
+ok((await post({ m: 5 })).status === 200 && added.join() === '5', 'a batch of 5 minutes is counted');
+for (const bad of [{ m: 0 }, { m: -1 }, { m: 2.5 }, { m: MAX_BATCH + 1 }, { m: '5' }, {}, null])
+  ok((await post(bad)).status === 400, `a bad batch is refused: ${JSON.stringify(bad)}`);
+ok((await post(null, 'GET')).status === 405, 'minutes: POST only');
+ok(added.length === 1, 'refused batches add nothing');
 
 // ── the site: only a well-formed answer is used ───────────────────────────────────────────────────────────────────────────────
 const good = normCommunity(JSON.parse(JSON.stringify(data)));

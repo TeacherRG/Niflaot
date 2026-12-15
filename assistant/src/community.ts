@@ -2,11 +2,13 @@
  * «Наше сообщество» — the public, aggregated side of the visit statistics (GoatCounter): in which countries people learn
  * and how many hours they have learned together. No names, no cities, no single visit: only counts, and a country shows
  * up only from MIN_COUNTRY devices, so a lone learner can't be picked out. The GoatCounter key stays in Worker secrets;
- * the answer is cached at the edge for an hour, so a crowd of readers costs GoatCounter a handful of requests a day.
+ * the answer is cached at the edge for 15 minutes, so a crowd of readers costs GoatCounter a handful of requests a day.
  *
- * The numbers come from the events the site sends (src/core/analytics.ts):
- *   `new-device`    — once per device: its count by country = where the learners are;
- *   `active_minute` — one per minute of engaged use: its count / 60 = hours learned together (approximate).
+ * Countries — from the event the site sends to GoatCounter once per device, `new-device`: its count by country = where the
+ * learners are. Hours — NOT from GoatCounter: it counts an event once per visitor and session, so its `active_minute` was the
+ * number of sessions, not of minutes (15.12.2026: «6 hours» from 560 devices). The site counts its engaged minutes itself
+ * (src/core/activeTime.ts) and sends them here in batches — `POST /community/minutes {m}`; the Worker adds them to one counter
+ * per UTC day (`Accounts.addMinutes`): no device, no account, no page.
  */
 export interface CommunityEnv {
   GOATCOUNTER_API_KEY?: string;
@@ -17,10 +19,14 @@ const API = 'https://niflaot.goatcounter.com/api/v0';
 /** the events started being sent in 2026; «all time» counts from the first of January */
 const SINCE = '2026-01-01T00:00:00Z';
 const MIN_COUNTRY = 3;
-const CACHE_SECONDS = 3600;
+const CACHE_SECONDS = 900;
 
 interface Stat { id?: string; name?: string; count?: number }
-interface Hit { path?: string; count?: number }
+/** minutes counted by the Worker's own counter (Accounts.minutesTotals) */
+export type MinutesTotals = { today: number; week: number; all: number };
+export type MinutesSource = (today: string, weekStart: string) => Promise<MinutesTotals>;
+/** one batch from a page: the client sends every few minutes, so more than this is not a real batch */
+export const MAX_BATCH = 30;
 
 const json = (data: unknown, status = 200, extra: Record<string, string> = {}) =>
   new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json', ...extra } });
@@ -43,19 +49,7 @@ async function gc<T>(env: CommunityEnv, endpoint: string, params: Record<string,
   return res.json() as Promise<T>;
 }
 
-/** minutes of engaged use in a period: how many `active_minute` events came */
-async function minutes(env: CommunityEnv, start: Date, end: Date): Promise<number> {
-  const body = await gc<{ hits?: Hit[] }>(env, 'stats/hits', {
-    start: start.toISOString(),
-    end: end.toISOString(),
-    include_paths: 'active_minute',
-    path_by_name: 'true',
-    limit: '5',
-  });
-  return (body.hits ?? []).filter((h) => h.path === 'active_minute' || h.path === '/active_minute').reduce((a, h) => a + (h.count ?? 0), 0);
-}
-
-export async function collect(env: CommunityEnv, now = new Date()): Promise<CommunityData> {
+export async function collect(env: CommunityEnv, counter: MinutesSource, now = new Date()): Promise<CommunityData> {
   const end = new Date(now);
   end.setUTCMinutes(0, 0, 0);
   const today = new Date(end);
@@ -64,7 +58,8 @@ export async function collect(env: CommunityEnv, now = new Date()): Promise<Comm
   week.setUTCDate(week.getUTCDate() - 6);
   const since = new Date(SINCE);
 
-  const [places, mToday, mWeek, mAll] = await Promise.all([
+  const day = (d: Date) => d.toISOString().slice(0, 10);
+  const [places, minutes] = await Promise.all([
     gc<{ stats?: Stat[] }>(env, 'stats/locations', {
       start: since.toISOString(),
       end: end.toISOString(),
@@ -72,9 +67,7 @@ export async function collect(env: CommunityEnv, now = new Date()): Promise<Comm
       path_by_name: 'true',
       limit: '100',
     }),
-    minutes(env, today, end),
-    minutes(env, week, end),
-    minutes(env, since, end),
+    counter(day(today), day(week)),
   ]);
 
   const all = (places.stats ?? [])
@@ -86,11 +79,23 @@ export async function collect(env: CommunityEnv, now = new Date()): Promise<Comm
     updated: end.toISOString(),
     countries: all.filter((c) => c.count >= MIN_COUNTRY),
     countriesTotal: all.length,
-    hours: { today: round(mToday), week: round(mWeek), all: round(mAll) },
+    hours: { today: round(minutes.today), week: round(minutes.week), all: round(minutes.all) },
   };
 }
 
-export async function communityRoute(req: Request, env: CommunityEnv, ctx: { waitUntil(p: Promise<unknown>): void }): Promise<Response> {
+/** a batch of engaged minutes from a page: the number only; the IP — as a hash, to cap one address a day */
+export async function minutesRoute(req: Request, env: CommunityEnv, add: (day: string, ip: string, m: number) => Promise<number>, ipHash: string): Promise<Response> {
+  if (req.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
+  const ip = req.headers.get('CF-Connecting-IP') ?? 'unknown';
+  if (env.LIMITER && !(await env.LIMITER.limit({ key: `minutes:${ip}` })).success) return json({ error: 'rate_limited' }, 429, { 'Retry-After': '60' });
+  const body = (await req.json().catch(() => null)) as { m?: unknown } | null;
+  const m = body?.m;
+  if (typeof m !== 'number' || !Number.isInteger(m) || m < 1 || m > MAX_BATCH) return json({ error: 'bad_batch' }, 400);
+  const added = await add(new Date().toISOString().slice(0, 10), ipHash, m);
+  return json({ ok: true, added }, 200, { 'Cache-Control': 'no-store' });
+}
+
+export async function communityRoute(req: Request, env: CommunityEnv, counter: MinutesSource, ctx: { waitUntil(p: Promise<unknown>): void }): Promise<Response> {
   if (req.method !== 'GET') return json({ error: 'method_not_allowed' }, 405);
   if (!env.GOATCOUNTER_API_KEY) return json({ error: 'community_not_configured' }, 503, { 'Cache-Control': 'no-store' });
 
@@ -104,7 +109,7 @@ export async function communityRoute(req: Request, env: CommunityEnv, ctx: { wai
   if (env.LIMITER && !(await env.LIMITER.limit({ key: `community:${ip}` })).success) return json({ error: 'rate_limited' }, 429, { 'Retry-After': '60' });
 
   try {
-    const data = await collect(env);
+    const data = await collect(env, counter);
     const res = json(data, 200, { 'Cache-Control': `public, max-age=${CACHE_SECONDS}` });
     ctx.waitUntil(cache.put(key, res.clone()));
     return res;

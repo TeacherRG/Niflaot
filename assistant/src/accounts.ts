@@ -136,6 +136,9 @@ async function sendMail(env: MailEnv, to: string, m: { subject: string; text: st
 
 /* ───── the Durable Object ───── */
 
+/** a family or a class shares an address: generous, but one address can't fill the counter */
+export const MINUTES_PER_IP = 3000;
+
 export class Accounts extends DurableObject<MailEnv> {
   private sql = this.ctx.storage.sql;
 
@@ -173,6 +176,8 @@ export class Accounts extends DurableObject<MailEnv> {
         sent INTEGER NOT NULL, PRIMARY KEY(email, frequency, issue));
       CREATE TABLE IF NOT EXISTS reviews (id TEXT PRIMARY KEY, user TEXT UNIQUE NOT NULL, stars INTEGER NOT NULL, text TEXT NOT NULL,
         lang TEXT NOT NULL, at INTEGER NOT NULL, status TEXT NOT NULL, reply TEXT, reply_at INTEGER);
+      CREATE TABLE IF NOT EXISTS active_minutes (day TEXT PRIMARY KEY, m INTEGER NOT NULL);
+      CREATE TABLE IF NOT EXISTS active_ip (day TEXT NOT NULL, ip TEXT NOT NULL, m INTEGER NOT NULL, PRIMARY KEY (day, ip));
       CREATE TABLE IF NOT EXISTS review_bot (id TEXT PRIMARY KEY, v TEXT NOT NULL, why TEXT NOT NULL, by TEXT NOT NULL, at INTEGER NOT NULL);
     `);
   }
@@ -522,6 +527,28 @@ export class Accounts extends DurableObject<MailEnv> {
     const token = random(32);
     this.sql.exec('INSERT INTO sessions (hash, user, expires) VALUES (?, ?, ?)', await sha(token), u.id, Date.now() + SESSION_TTL);
     return json({ token, ...this.me(u) });
+  }
+
+  /**
+   * «Наше сообщество»: minutes of engaged use, one counter per UTC day — no device, no account, no page. The IP comes as a hash
+   * and only caps what one address adds in a day (`MINUTES_PER_IP`); those rows go a few days later.
+   * Returns how many minutes were counted.
+   */
+  addMinutes(day: string, ipHash: string, m: number): number {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !Number.isInteger(m) || m < 1) return 0;
+    const used = this.one<{ m: number }>('SELECT m FROM active_ip WHERE day = ? AND ip = ?', day, ipHash)?.m ?? 0;
+    const add = Math.min(m, MINUTES_PER_IP - used);
+    if (add <= 0) return 0;
+    this.sql.exec('INSERT INTO active_ip (day, ip, m) VALUES (?, ?, ?) ON CONFLICT(day, ip) DO UPDATE SET m = m + excluded.m', day, ipHash, add);
+    this.sql.exec('INSERT INTO active_minutes (day, m) VALUES (?, ?) ON CONFLICT(day) DO UPDATE SET m = m + excluded.m', day, add);
+    this.sql.exec('DELETE FROM active_ip WHERE day < ?', new Date(Date.parse(day) - 3 * 864e5).toISOString().slice(0, 10));
+    return add;
+  }
+
+  /** minutes counted: on `today`, from `weekStart` to today, and all days */
+  minutesTotals(today: string, weekStart: string): { today: number; week: number; all: number } {
+    const sum = (where: string, ...args: string[]) => this.one<{ n: number | null }>(`SELECT SUM(m) AS n FROM active_minutes ${where}`, ...args)?.n ?? 0;
+    return { today: sum('WHERE day = ?', today), week: sum('WHERE day >= ? AND day <= ?', weekStart, today), all: sum('') };
   }
 
   async fetch(req: Request): Promise<Response> {
