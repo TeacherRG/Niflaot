@@ -877,6 +877,6 @@ export function weekDone(s: ChStore, today: number): boolean {
 /** рассказать стих сам: сколько кусочков вспомнил без подсказки */
 export const selfScore = (hints: boolean[]) => hints.filter((h) => !h).length;
 
-/** памятка на языке интерфейса: ru, uk — картинка владельца, en — его английская, de и he — та же с немецким / ивритским текстом (15.12.2026) */
+/** памятка на языке интерфейса: ru — картинка владельца, en — его английская, de, he и uk — та же с немецким / ивритским / украинским текстом (15.12.2026) */
 export const memoFile = (ui: string) =>
-  ui === 'en' || ui === 'de' || ui === 'he' ? `cheder/hachnasat-le-cheder-${ui}.jpg` : 'cheder/ahnasat-le-cheder.jpg';
+  ui === 'en' || ui === 'de' || ui === 'he' || ui === 'uk' ? `cheder/hachnasat-le-cheder-${ui}.jpg` : 'cheder/ahnasat-le-cheder.jpg';
