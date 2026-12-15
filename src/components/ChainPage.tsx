@@ -16,6 +16,8 @@ import { ALLOWED, INTERVALS, bare, firstKey, letterCount, loadView, noNikud, sav
 import { CHAIN_GROUPS, CHAIN_LISTS, chainList, trOf, type ChainLang, type ChainList } from '../core/chainLists';
 import { chainDueParts, chainLearned, chainTiles, finishStep, loadChain, partId, saveChain, startStep, type ChainOutcome, type ChainStore } from '../core/chain';
 import { MemorySettings } from './MemorySettings';
+import { Sheet } from './ui';
+import { FocusGame } from '../core/gameFocus';
 
 const ALEPH_BET = [...'אבגדהוזחטיכלמנסעפצקרשת'];
 const ROWS = [ALEPH_BET.slice(0, 8), ALEPH_BET.slice(8, 15), ALEPH_BET.slice(15)];
@@ -259,7 +261,7 @@ function Game({ list, p, store, setStore }: { list: ChainList; p: number; store:
     const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
     setHiding(true);
     // the chain hides where the reader sees it: back to its top first
-    document.querySelector('.ch-whole')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    document.querySelector('.ch-main')?.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
     setTimeout(() => {
       setHiding(false);
       setPhase('show');
@@ -274,6 +276,8 @@ function Game({ list, p, store, setStore }: { list: ChainList; p: number; store:
   const [bad, setBad] = useState<string | null>(null);
   const [result, setResult] = useState<{ outcome: ChainOutcome; errors: number; days: number } | null>(null);
   const [peek, setPeek] = useState(false);
+  const [rules, setRules] = useState(false);
+  const [settings, setSettings] = useState(false);
 
   const letters = view.input === 'letters';
   const tiles = useMemo(() => chainTiles(he, step, POOL, `${unit}:${step}:${round}`), [he, step, unit, round]);
@@ -418,197 +422,255 @@ function Game({ list, p, store, setStore }: { list: ChainList; p: number; store:
     );
   };
 
+  const over = !!result && (result.outcome === 'learned' || result.outcome === 'review' || result.outcome === 'practice');
+  const mainRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    // a new phase starts at the top of the chain
+    if (phase !== 'recall') mainRef.current?.scrollTo({ top: 0 });
+  }, [phase, step]);
+
+  const status = phase === 'whole' ? t(step > 1 ? 'ch.wholeOn' : 'ch.wholeP', { n })
+    : phase === 'show' && !result ? (step === 1 ? t('ch.showFirst') : t('ch.showP', { n: step }))
+    : phase === 'look' ? t('ch.lookP', { n: step })
+    : recall ? (letters ? t('ch.howLetters') : t('ch.howTiles'))
+    : '';
+
+  const resultBox = result && (
+    <div className={`ml-result ${result.outcome === 'step' ? 'level' : result.outcome}`} role="status">
+      {result.outcome === 'step' && (
+        <>
+          <p className="ml-res-h">{t('ch.passed', { n: step, m: n })}</p>
+          <button type="button" className="btn primary" onClick={() => restart(step + 1, 'show', 0)}>
+            {t('ch.next')}
+          </button>
+        </>
+      )}
+      {result.outcome === 'fail' && (
+        <>
+          <p className="ml-res-h">{t('ch.failed', { m: ALLOWED })}</p>
+          <button type="button" className="btn primary" onClick={() => restart(step, 'look', round + 1)}>
+            {t('ch.lookAgain')}
+          </button>
+          <button type="button" className="btn ghost" onClick={() => restart(step, 'recall', round + 1)}>
+            {t('ml.again')}
+          </button>
+        </>
+      )}
+      {result.outcome === 'forgot' && (
+        <>
+          <p className="ml-res-h">{t('ch.forgot')}</p>
+          <button type="button" className="btn primary" onClick={() => restart(n, 'look', round + 1)}>
+            {t('ch.lookAgain')}
+          </button>
+        </>
+      )}
+      {over && (
+        <>
+          <WinHero
+            game="chain"
+            outcome={result.errors ? 'won' : 'perfect'}
+            title={t(result.outcome === 'learned' ? 'ch.learned' : 'ml.reviewOk')}
+            stats={[
+              { icon: '♥', label: t('win.lives'), value: Math.max(0, 3 - result.errors) },
+              ...(result.outcome !== 'practice' && result.days ? [{ icon: '📅', label: t('win.days'), value: result.days }] : []),
+            ]}
+          />
+          <p>{result.outcome === 'practice' ? t('ch.practiceP') : result.outcome === 'learned' ? t('ch.learnedP') : t('ml.reviewP', { n: result.days })}</p>
+          {nextPart >= 0 && (
+            <a className="btn primary" href={`#/chain/${list.id}/${nextPart + 1}`}>
+              {t('ch.nextPart')}
+            </a>
+          )}
+          <a className="btn ghost" href="#/chain">
+            {t('ch.all')}
+          </a>
+        </>
+      )}
+    </div>
+  );
+
+  if (over)
+    return (
+      <>
+        <TopBar title={t('ch.title')} />
+        <div className={`wrap zip ml ch ch-over${view.big ? ' ml-bigv' : ''}`}>
+          <Head title={list.title[lang]} he={list.he} lead={sub} back={back} />
+          <ol className="ch-chain">{part.items.map((_, i) => link(i, true))}</ol>
+          {resultBox}
+          <MemorySettings view={view} set={setView} />
+        </div>
+        <Colophon />
+      </>
+    );
+
+  const stepLabel = review ? t('ch.reviewAll', { n }) : rush ? t('ch.wholeH', { n }) : t('ch.stepOf', { n: step, m: n });
   return (
     <>
       <TopBar title={t('ch.title')} />
-      <div className={`wrap zip ml ch${view.big ? ' ml-bigv' : ''}`}>
-        <Head title={list.title[lang]} he={list.he} lead={sub} back={back} />
-
-        <div className="ch-bar" aria-label={t('ch.stepOf', { n: step, m: n })}>
-          <span>{review ? t('ch.reviewAll', { n }) : rush ? t('ch.wholeH', { n }) : t('ch.stepOf', { n: step, m: n })}</span>
-          <span className="ch-dots" aria-hidden="true">
-            {part.items.map((_, i) => (
-              <span key={i} className={review || (!rush && i < step - 1) || (i === step - 1 && passed) ? 'on' : i === step - 1 ? 'now' : undefined} />
-            ))}
+      <div className={`wrap zip ml ch ch-play${view.big ? ' ml-bigv' : ''}`}>
+        <FocusGame active />
+        {/* шапка игры одной строкой — как в «Слове дня», «Четвёрках» и «Лестнице слов» (владелец, 15.12.2026: «сделай так же редизайн Цепочки») */}
+        <header className="wd-hd ch-hd">
+          <a className="wd-help ch-back" href={back} aria-label={t('ch.all')} title={t('ch.all')}>
+            ←
+          </a>
+          <h1 className="wd-h1 ch-h1" title={sub ? `${list.title[lang]} · ${sub}` : list.title[lang]}>
+            {list.title[lang]}
+            {sub && list.parts.length > 1 && <span className="wd-no">{sub}</span>}
+          </h1>
+          <span className="ch-count" role="status" aria-label={stepLabel} title={stepLabel}>
+            🔗 {review || rush ? n : step}
+            <small> / {n}</small>
           </span>
-        </div>
-
-        {phase === 'whole' && (
-          <div className="ch-whole">
-            <p className="ch-new-h">{t('ch.wholeH', { n })}</p>
-            <p className="ml-how">{t(step > 1 ? 'ch.wholeOn' : 'ch.wholeP', { n })}</p>
-            <ol className={`ch-chain${hiding ? ' ch-hiding' : ''}`}>{part.items.map((_, i) => link(i, !hiding))}</ol>
-            <button type="button" className="btn primary ml-go" onClick={hideWhole} disabled={hiding}>
-              {step > 1 ? t('ch.wholeGoOn', { n: step }) : t('ch.wholeGo')}
+          <span className="wd-tools">
+            <button type="button" className="wd-help ch-set-btn" onClick={() => setSettings(true)} aria-label={t('ml.set')} title={t('ml.set')}>
+              ⚙
             </button>
-            {n > 1 && step < n && (
-              <button
-                type="button"
-                className="btn ghost ch-whole-btn"
-                disabled={hiding}
-                onClick={() => {
-                  setRush(true);
-                  restart(n, 'recall');
-                }}
-              >
-                ⚡ {t('ch.rush', { n })}
-              </button>
-            )}
-          </div>
-        )}
+            <button type="button" className="wd-help" onClick={() => setRules(true)} aria-label={t('wd.rules')} title={t('wd.rules')}>
+              ?
+            </button>
+          </span>
+        </header>
+        <span className="ch-dots" aria-hidden="true">
+          {part.items.map((_, i) => (
+            <span key={i} className={review || (!rush && i < step - 1) || (i === step - 1 && passed) ? 'on' : i === step - 1 ? 'now' : undefined} />
+          ))}
+        </span>
 
-        {phase === 'show' && !result && (
-          <div className="ch-new">
-            <p className="ch-new-h">{step === 1 ? t('ch.first') : t('ch.newLink', { n: step })}</p>
-            <p className="ch-new-he he" lang="he" dir="rtl">
-              {show(item[0])}
-            </p>
-            {view.tr && (
-              <p className="ml-tr ch-new-tr" lang={trLang}>
-                {read(item[0])}
+        <div ref={mainRef} className={`ch-main${phase === 'show' && !result ? ' center' : ''}`}>
+          {phase === 'whole' && (
+            <div className="ch-whole">
+              <p className="ch-new-h">{t('ch.wholeH', { n })}</p>
+              <ol className={`ch-chain${hiding ? ' ch-hiding' : ''}`}>{part.items.map((_, i) => link(i, !hiding))}</ol>
+            </div>
+          )}
+          {phase === 'show' && !result && (
+            <div className="ch-new">
+              <p className="ch-new-h">{step === 1 ? t('ch.first') : t('ch.newLink', { n: step })}</p>
+              <p className="ch-new-he he" lang="he" dir="rtl">
+                {show(item[0])}
               </p>
-            )}
-            {view.trans && <p className="ch-new-t"><TrText s={trOf(item, lang)} /></p>}
-            <p className="ml-how">{step === 1 ? t('ch.showFirst') : t('ch.showP', { n: step })}</p>
-            <button type="button" className="btn primary ml-go" onClick={() => setPhase('recall')}>
-              {step === 1 ? t('ch.go1') : t('ch.go', { n: step })}
-            </button>
-            <button type="button" className="btn ghost ch-whole-btn" onClick={() => setPhase('whole')}>
-              👁 {t('ch.wholeBtn')}
-            </button>
-          </div>
-        )}
-
-        {(phase === 'look' || phase === 'recall') && (
-          <>
-            <p className="ml-how">
-              {phase === 'look' ? t('ch.lookP', { n: step }) : result ? '' : letters ? t('ch.howLetters') : t('ch.howTiles')}
-            </p>
+              {view.tr && (
+                <p className="ml-tr ch-new-tr" lang={trLang}>
+                  {read(item[0])}
+                </p>
+              )}
+              {view.trans && <p className="ch-new-t"><TrText s={trOf(item, lang)} /></p>}
+            </div>
+          )}
+          {(phase === 'look' || phase === 'recall') && (
             <ol ref={chainRef} className={`ch-chain${shake ? ' shake' : ''}`}>
               {part.items.slice(0, step).map((_, i) => link(i, phase === 'look' || peek || passed))}
             </ol>
-          </>
-        )}
-
-        {phase === 'look' && (
-          <button type="button" className="btn primary ml-go" onClick={() => setPhase('recall')}>
-            {t('ch.goAgain')}
-          </button>
-        )}
-
-        {recall && (
-          <div className="ch-dock">
-          <div className="ml-tools">
-            <span className="ml-lives" aria-label={t('ml.lives', { n: Math.max(0, lives) })} title={t('ml.lives', { n: Math.max(0, lives) })}>
-              {[...Array(ALLOWED + 1).keys()].map((i) => (
-                <span key={i} className={i < lives ? 'on' : 'off'} aria-hidden="true">
-                  ♥
-                </span>
-              ))}
-            </span>
-            <button
-              type="button"
-              className={`btn ghost ml-peek${peek ? ' on' : ''}`}
-              disabled={busy && !peek}
-              onPointerDown={startPeek}
-              onPointerUp={() => setPeek(false)}
-              onPointerLeave={() => setPeek(false)}
-              onPointerCancel={() => setPeek(false)}
-              onContextMenu={(e) => e.preventDefault()}
-              onKeyDown={(e) => (e.key === ' ' || e.key === 'Enter') && (e.preventDefault(), startPeek())}
-              onKeyUp={() => setPeek(false)}
-              title={t('ch.peekD')}
-            >
-              👁 {t('ml.peek')}
-            </button>
-          </div>
-          {letters ? (
-          <div className="ml-keys" dir="rtl" aria-label={t('ml.keys')}>
-            {ROWS.map((row, i) => (
-              <div key={i} className="ml-keyrow">
-                {row.map((c) => (
-                  <button key={c} type="button" className={`ml-key he${bad === c ? ' bad' : ''}`} lang="he" disabled={busy} onClick={() => type(c)} aria-label={letterName(c, locale)} title={heLevel === 'reads' ? undefined : letterName(c, locale)}>
-                    {c}
-                    {heLevel === 'none' && <small>{letterName(c, locale)}</small>}
-                  </button>
-                ))}
-              </div>
-            ))}
-          </div>
-          ) : (
-          <div className="ml-tiles" dir="rtl">
-            {tiles.map((w, i) => (
-              <button key={i} type="button" className={`ml-tile he${bad === `t${i}` ? ' bad' : ''}`} lang="he" disabled={used.has(i) || busy} onClick={() => press(i)}>
-                {show(w)}
-                {view.tr && (
-                  <small className="ml-tr" lang={trLang} dir="ltr">
-                    {read(w)}
-                  </small>
-                )}
-              </button>
-            ))}
-          </div>
           )}
-          </div>
-        )}
+        </div>
 
-        {result ? (
-          <div className={`ml-result ${result.outcome === 'step' ? 'level' : result.outcome}`} role="status">
-            {result.outcome === 'step' && (
-              <>
-                <p className="ml-res-h">{t('ch.passed', { n: step, m: n })}</p>
-                <button type="button" className="btn primary" onClick={() => restart(step + 1, 'show', 0)}>
-                  {t('ch.next')}
-                </button>
-              </>
-            )}
-            {result.outcome === 'fail' && (
-              <>
-                <p className="ml-res-h">{t('ch.failed', { m: ALLOWED })}</p>
-                <button type="button" className="btn primary" onClick={() => restart(step, 'look', round + 1)}>
-                  {t('ch.lookAgain')}
-                </button>
-                <button type="button" className="btn ghost" onClick={() => restart(step, 'recall', round + 1)}>
-                  {t('ml.again')}
-                </button>
-              </>
-            )}
-            {result.outcome === 'forgot' && (
-              <>
-                <p className="ml-res-h">{t('ch.forgot')}</p>
-                <button type="button" className="btn primary" onClick={() => restart(n, 'look', round + 1)}>
-                  {t('ch.lookAgain')}
-                </button>
-              </>
-            )}
-            {(result.outcome === 'learned' || result.outcome === 'review' || result.outcome === 'practice') && (
-              <>
-                <WinHero
-              game="chain"
-                  outcome={result.errors ? 'won' : 'perfect'}
-                  title={t(result.outcome === 'learned' ? 'ch.learned' : 'ml.reviewOk')}
-                  stats={[
-                    { icon: '♥', label: t('win.lives'), value: Math.max(0, 3 - result.errors) },
-                    ...(result.outcome !== 'practice' && result.days ? [{ icon: '📅', label: t('win.days'), value: result.days }] : []),
-                  ]}
-                />
-                <p>{result.outcome === 'practice' ? t('ch.practiceP') : result.outcome === 'learned' ? t('ch.learnedP') : t('ml.reviewP', { n: result.days })}</p>
-                {nextPart >= 0 && (
-                  <a className="btn primary" href={`#/chain/${list.id}/${nextPart + 1}`}>
-                    {t('ch.nextPart')}
-                  </a>
-                )}
-                <a className="btn ghost" href="#/chain">
-                  {t('ch.all')}
-                </a>
-              </>
-            )}
-          </div>
-        ) : null}
+        {status && <p className="ch-status">{status}</p>}
 
-        <MemorySettings view={view} set={setView} />
+        <div className="ch-foot">
+          {phase === 'whole' && (
+            <>
+              <button type="button" className="btn primary ml-go" onClick={hideWhole} disabled={hiding}>
+                {step > 1 ? t('ch.wholeGoOn', { n: step }) : t('ch.wholeGo')}
+              </button>
+              {n > 1 && step < n && (
+                <button
+                  type="button"
+                  className="btn ghost ch-whole-btn"
+                  disabled={hiding}
+                  onClick={() => {
+                    setRush(true);
+                    restart(n, 'recall');
+                  }}
+                >
+                  ⚡ {t('ch.rush', { n })}
+                </button>
+              )}
+            </>
+          )}
+          {phase === 'show' && !result && (
+            <>
+              <button type="button" className="btn primary ml-go" onClick={() => setPhase('recall')}>
+                {step === 1 ? t('ch.go1') : t('ch.go', { n: step })}
+              </button>
+              <button type="button" className="btn ghost ch-whole-btn" onClick={() => setPhase('whole')}>
+                👁 {t('ch.wholeBtn')}
+              </button>
+            </>
+          )}
+          {phase === 'look' && (
+            <button type="button" className="btn primary ml-go" onClick={() => setPhase('recall')}>
+              {t('ch.goAgain')}
+            </button>
+          )}
+          {recall && (
+            <div className="ch-dock">
+              <div className="ml-tools">
+                <span className="ml-lives" aria-label={t('ml.lives', { n: Math.max(0, lives) })} title={t('ml.lives', { n: Math.max(0, lives) })}>
+                  {[...Array(ALLOWED + 1).keys()].map((i) => (
+                    <span key={i} className={i < lives ? 'on' : 'off'} aria-hidden="true">
+                      ♥
+                    </span>
+                  ))}
+                </span>
+                <button
+                  type="button"
+                  className={`btn ghost ml-peek${peek ? ' on' : ''}`}
+                  disabled={busy && !peek}
+                  onPointerDown={startPeek}
+                  onPointerUp={() => setPeek(false)}
+                  onPointerLeave={() => setPeek(false)}
+                  onPointerCancel={() => setPeek(false)}
+                  onContextMenu={(e) => e.preventDefault()}
+                  onKeyDown={(e) => (e.key === ' ' || e.key === 'Enter') && (e.preventDefault(), startPeek())}
+                  onKeyUp={() => setPeek(false)}
+                  title={t('ch.peekD')}
+                >
+                  👁 {t('ml.peek')}
+                </button>
+              </div>
+              {letters ? (
+                <div className="ml-keys" dir="rtl" aria-label={t('ml.keys')}>
+                  {ROWS.map((row, i) => (
+                    <div key={i} className="ml-keyrow">
+                      {row.map((c) => (
+                        <button key={c} type="button" className={`ml-key he${bad === c ? ' bad' : ''}`} lang="he" disabled={busy} onClick={() => type(c)} aria-label={letterName(c, locale)} title={heLevel === 'reads' ? undefined : letterName(c, locale)}>
+                          {c}
+                          {heLevel === 'none' && <small>{letterName(c, locale)}</small>}
+                        </button>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="ml-tiles" dir="rtl">
+                  {tiles.map((w, i) => (
+                    <button key={i} type="button" className={`ml-tile he${bad === `t${i}` ? ' bad' : ''}`} lang="he" disabled={used.has(i) || busy} onClick={() => press(i)}>
+                      {show(w)}
+                      {view.tr && (
+                        <small className="ml-tr" lang={trLang} dir="ltr">
+                          {read(w)}
+                        </small>
+                      )}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+          {resultBox}
+        </div>
       </div>
-      <Colophon />
+      <Sheet open={rules} onClose={() => setRules(false)} title={t('wd.howtoH')} closeLabel={t('menu.close')}>
+        <div className="wd-howto">
+          <p>{t('ch.lead')}</p>
+          {sub && <p className="zip-how">{sub}</p>}
+          <p>{t('ch.peekD')}</p>
+        </div>
+      </Sheet>
+      <Sheet open={settings} onClose={() => setSettings(false)} title={t('ml.set')} closeLabel={t('menu.close')}>
+        <MemorySettings view={view} set={setView} plain />
+      </Sheet>
     </>
   );
 }

@@ -6235,3 +6235,44 @@ html:has(.wl-play) .top{flex:none}
 .wl-play .wl-gloss small{font-size:12px}
 .wl .wl-gloss small{font-size:12px}
 @media (max-height:700px){.wl-play .wl-tile{width:40px;height:40px;font-size:23px}.wl-play button.wl-tile{position:relative}.wl-play button.wl-tile::before{content:"";position:absolute;inset:-2px}}
+
+/* ───────── «Цепочка»: редизайн, как «Слово дня», «Четвёрки» и «Лестница слов» (владелец, 15.12.2026: «сделай так же редизайн Цепочки»).
+   Пока идёт партия (.ch-play), страница — колонка высотой с экран: шапка одной строкой (← к спискам, название, звено N / M, ⚙, ?),
+   точки звеньев, звенья — по свободному месту и прокручиваются внутри себя, строка подсказки, внизу — кнопки этапа или ♥, «Подсмотреть»
+   и плитки / буквы. Настройки и правила — в окнах; нижняя панель сайта спрятана (gameFocus.ts). */
+html:has(.ch-play){height:100%}
+html:has(.ch-play) body{height:100%;box-sizing:border-box;padding-bottom:0}
+html:has(.ch-play) #root{height:100%;display:flex;flex-direction:column}
+html:has(.ch-play) .top{flex:none}
+.ch.ch-play{flex:1 1 auto;min-height:520px;width:100%;max-width:600px;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;padding:6px 10px calc(8px + var(--sab, 0px))}
+.ch-hd .ch-h1{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.ch-hd .ch-h1 .wd-no{margin-inline-start:6px}
+.ch-hd .wd-tools{margin-inline-start:0}
+.ch-count{font-size:15px;font-weight:700;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ch-count small{font-size:13px;font-weight:600;color:var(--muted)}
+.ch .wd-hd .wd-help{position:relative;width:36px;height:36px;font-size:16px;display:grid;place-items:center;padding:0;flex:none;text-decoration:none}
+.ch .wd-hd .wd-help::before{content:"";position:absolute;inset:-4px}
+.ch-play > .ch-dots{flex:none;align-self:center;max-width:100%;gap:4px}
+.ch-play > .ch-dots span{width:8px;height:8px}
+.ch-main{flex:1 1 0;min-height:140px;overflow-y:auto;overscroll-behavior:contain;padding:2px 2px 6px;scrollbar-width:thin}
+.ch-main.center{display:flex;flex-direction:column;justify-content:safe center}
+.ch-play .ch-whole{margin:0 auto}
+.ch-play .ch-whole .ch-chain{margin:8px 0 0}
+.ch-play .ch-new{margin:0 auto;width:100%;box-sizing:border-box}
+.ch-play .ch-link{scroll-margin:10px}
+.ch-status{flex:none;margin:0;min-height:36px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;color:var(--ink-2)}
+.ch-foot{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px}
+.ch-foot .ml-go,.ch-foot .ch-whole-btn{margin:0;width:100%;max-width:420px}
+.ch-play .ch-dock{position:static;margin:0;padding:0;background:none;border:0;box-shadow:none;width:100%}
+.ch-play .ch-dock .ml-tools{margin:0 0 4px}
+.ch-play .ch-dock .ml-tiles{margin:0;gap:6px}
+.ch-play .ch-dock .ml-tile{font-size:20px;padding:5px 11px;min-height:44px}
+.ch-play .ch-dock .ml-keys{margin:0;gap:5px}
+.ch-play .ch-dock .ml-key{min-width:40px;height:46px}
+.ch-play .ch-dock .ml-key small{font-size:12px}
+.ch-play .ml-result{margin:0;width:100%;box-sizing:border-box;padding:10px 12px}
+.ch-play .ml-result .ml-res-h{margin:0 0 6px}
+.ch-over .ch-chain{margin:10px auto}
+@media (max-width:340px){.ch-count small{display:none}}
+@media (max-width:400px){.ch-hd .ch-h1{font-size:18px}.ch-hd .ch-h1 .wd-no{display:none}}
+@media (max-height:700px){.ch-play .ch-link{min-height:42px;padding:4px 10px}.ch-play .ch-he{font-size:21px}.ch-play .ch-new-he{font-size:32px}}
