@@ -25,6 +25,7 @@ import {
   dayNum,
   emptyStore,
   introduce,
+  markPainted,
   isDue,
   known,
   letterId,
@@ -548,6 +549,8 @@ function Lesson({
   const uiRef = useRef(ui);
   uiRef.current = ui;
   const items = swipeItems(steps[n], lang);
+  /** что говорила голубка до листания: после «Дальше заниматься» — вернуть */
+  const lastBubble = useRef<Bubble | null>(null);
   const baseIdx = () => {
     const step = steps[n];
     if (step?.k === 'letterNew' || step?.k === 'letterGame') return step.i;
@@ -562,6 +565,9 @@ function Lesson({
     if (peekRef.current === null) peekSeq.current++;
     peekRef.current = i;
     setPeek({ i, dir });
+    // голубка называет то, что на экране, а не букву занятия (владелец, 15.12.2026: «вверху гимель, а на карточке тет»)
+    const w = items[i];
+    setBubble(w.letter ? { text: DOVE.letter.t[lang], he: w.say[0] } : { text: DOVE.word.t[lang], he: w.he });
     void sayAll(items[i].say);
   };
   const move = (d: 1 | -1) => {
@@ -575,6 +581,7 @@ function Lesson({
     stopCheder();
     peekRef.current = null;
     setPeek(null);
+    if (lastBubble.current) setBubble(lastBubble.current);
     const r = resumers.current;
     resumers.current = [];
     r.forEach((f) => f());
@@ -609,7 +616,8 @@ function Lesson({
       say: (he, slow) => speak(he, slow),
       dove: async (d, he) => {
         await gate();
-        setBubble({ text: d.t[lang], he });
+        lastBubble.current = { text: d.t[lang], he };
+        setBubble(lastBubble.current);
         await speak(d.t[lang], false, lang);
         if (he) await c.say(he);
       },
@@ -916,6 +924,7 @@ async function runStep(step: Step, c: Ctl, store: ChStore, lang: Lang, today: nu
     await c.dove(DOVE.paint, l.name);
     const painted = await c.ask([{ id: 'ok', label: <>✓ {tr('painted')}</>, main: true }]);
     if (painted === 'stop') return;
+    update((s) => markPainted(s, step.i));
     await praise();
     await c.dove(DOVE.repeatLetter);
     c.ui({
@@ -938,6 +947,16 @@ async function runStep(step: Step, c: Ctl, store: ChStore, lang: Lang, today: nu
 
   if (step.k === 'letterGame') {
     const l = CH_LETTERS[step.i];
+    // букву, выученную до раскраски, ребёнок ещё не раскрашивал — сначала раскрасить (владелец, 15.12.2026: «где разукрашка буквы?»)
+    if (!store.pt?.includes(step.i)) {
+      c.ui({ paint: l.he });
+      await c.dove(DOVE.paint, l.name);
+      const painted = await c.ask([{ id: 'ok', label: <>✓ {tr('painted')}</>, main: true }]);
+      if (painted === 'stop') return;
+      update((s) => markPainted(s, step.i));
+      await praise();
+      c.ui({});
+    }
     const pool = CH_LETTERS.map((_, i) => i).filter((i) => i !== step.i);
     const seenPool = pool.filter((i) => seen(store, letterId(i)));
     const others = shuffle(seenPool.length >= 2 ? seenPool : pool).slice(0, 2);
