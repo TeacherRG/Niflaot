@@ -40,7 +40,8 @@ function GamesTile({ adults = false }: { adults?: boolean }) {
   // на главной плитка открывается на «Цепочке», дрейдл — за ней (владелец, 14.12.2026)
   const all = useGames();
   const games = [...all.filter((g) => g.href === '#/chain'), ...all.filter((g) => g.href !== '#/chain')];
-  const start = Math.max(0, games.findIndex((g) => !g.done));
+  // «Правда или ложь» — без игры дня: плитка открывается на играх дня, не на ней (владелец, 15.12.2026)
+  const start = Math.max(0, games.findIndex((g) => !g.done && g.href !== '#/duel'));
   const [page, setPage] = useState(start);
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
