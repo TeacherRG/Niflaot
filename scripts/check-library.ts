@@ -59,7 +59,8 @@ import {
 
 const errors: string[] = [];
 const fail = (m: string) => errors.push(m);
-const LANGS: Lang[] = ['ru', 'en', 'de'];
+const LANGS: Lang[] = ['ru', 'en', 'de', 'uk'];
+const cyr = (l: Lang) => l === 'ru' || l === 'uk';
 const lib: Library = JEWISH;
 
 // ── данные ──
@@ -79,11 +80,12 @@ for (const b of lib.books) {
       const v = b[f][l];
       if (!v || !v.trim()) fail(`${b.id}.${f}.${l}: empty`);
       if (/[.]$/.test(v) && f !== 'dn' && f !== 'af') fail(`${b.id}.${f}.${l}: no period at the end («${v.slice(-20)}»)`);
-      if (l !== 'ru' && /[а-яё]/i.test(v)) fail(`${b.id}.${f}.${l}: Cyrillic`);
-      if (l === 'ru' && /[a-z]{3}/i.test(v.replace(/\b[IVXLC]+\b/g, ''))) fail(`${b.id}.${f}.${l}: Latin «${v}»`);
-      if (l !== 'ru') for (const e of styleErrors(l, v)) fail(`${b.id}.${f}.${l}: ${e}`);
+      if (!cyr(l) && /[а-яёіїєґ]/i.test(v)) fail(`${b.id}.${f}.${l}: Cyrillic`);
+      if (l === 'uk' && /[ыэъё]/i.test(v)) fail(`${b.id}.${f}.uk: Russian letters «${v}»`);
+      if (cyr(l) && /[a-z]{3}/i.test(v.replace(/\b[IVXLC]+\b/g, ''))) fail(`${b.id}.${f}.${l}: Latin «${v}»`);
+      if (!cyr(l)) for (const e of styleErrors(l as 'en' | 'de', v)) fail(`${b.id}.${f}.${l}: ${e}`);
       // Имена: как в проекте
-      if (/\bGod\b|\bGott\b|\bБог\b|\bГосподь\b/.test(v)) fail(`${b.id}.${f}.${l}: the Name written out`);
+      if (/\bGod\b|\bGott\b|\bБог\b|\bГосподь\b|Бог[аиуо]?\b|Госпо[дн]/.test(v)) fail(`${b.id}.${f}.${l}: the Name written out`);
     }
   const prev = authors.get(b.ak);
   if (prev !== undefined && prev !== b.a.ru) fail(`${b.id}: author key ${b.ak} — «${b.a.ru}» ≠ «${prev}»`);
@@ -94,7 +96,7 @@ for (const b of lib.books) {
     const title = b.t[l].replace(/^(The|Der|Die|Das) /, '').toLowerCase();
     if (title.length > 3 && b.s[l].toLowerCase().includes(title)) fail(`${b.id}.s.${l}: names the book itself`);
     // название не называет автора: иначе вопрос «Какую книгу написал …?» отвечен в самом варианте
-    const author = b.a[l].replace(/^(the|der|die|das|рав|rabbi|раби) /i, '').toLowerCase();
+    const author = b.a[l].replace(/^(the|der|die|das|рав|rabbi|раби|рабі) /i, '').toLowerCase();
     if (author.length > 3 && b.t[l].toLowerCase().includes(author) && !namesAuthor(b)) fail(`${b.id}.t.${l}: the title names its author «${b.a[l]}»`);
   }
 }
@@ -335,14 +337,14 @@ if (levelOf(m4) !== 1 || m4.bd!['jewish:1'] !== 2 || m4.bz !== 9 || m4.L!['jewis
 // «Цепь передачи Торы»: каждый id — книга курса, у каждого узла — иврит и названия на ru/en/de
 for (const n of treeNodes()) {
   if (n.id && !lib.books.some((b) => b.id === n.id)) fail(`tree: no book ${n.id}`);
-  for (const l of ['ru', 'en', 'de'] as const) if (!n.t[l] || (n.sub && !n.sub[l])) fail(`tree: ${n.he} ${l}`);
+  for (const l of LANGS) if (!n.t[l] || (n.sub && !n.sub[l])) fail(`tree: ${n.he} ${l}`);
   if (!/[\u05D0-\u05EA]/.test(n.he)) fail(`tree: ${n.he} not Hebrew`);
 }
-for (const f of [TREE_TOP, ...TREE_FOOT]) for (const l of ['ru', 'en', 'de'] as const) if (!f.t[l] || !f.ref[l]) fail(`tree: quote ${l}`);
+for (const f of [TREE_TOP, ...TREE_FOOT]) for (const l of LANGS) if (!f.t[l] || !f.ref[l]) fail(`tree: quote ${l}`);
 if (TREE.length < 10) fail('tree: tiers');
 
 if (errors.length) {
   console.error(`✗ library: ${errors.length} problems\n  ${[...new Set(errors)].slice(0, 40).join('\n  ')}`);
   process.exit(1);
 }
-console.log(`✓ library: ${lib.books.length} books on ${lib.shelves.length} shelves, ${asked} questions in lessons and exams (ru/en/de, adults and children), review and merge`);
+console.log(`✓ library: ${lib.books.length} books on ${lib.shelves.length} shelves, ${asked} questions in lessons and exams (ru/en/de/uk, adults and children), review and merge`);

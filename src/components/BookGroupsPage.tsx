@@ -12,7 +12,7 @@ import { track } from '../core/analytics';
 import { routeLink, type Ref } from '../core/site';
 import { WinHero } from './GameWin';
 import { JEWISH } from '../library/jewish';
-import { book, whenLabel, type Lang } from '../core/library';
+import { book, libLang, whenLabel } from '../core/library';
 import { MISTAKES, matchOf, replay, rng, shuffle, squares, stats, type GroupsStore, type Guess } from '../core/groups';
 import { bookDayNumber, loadBookGroups, makeBookPuzzle, saveBookGroups, type BookGroup } from '../core/bookGroups';
 
@@ -21,8 +21,8 @@ import { bookDayNumber, loadBookGroups, makeBookPuzzle, saveBookGroups, type Boo
  * четыре: один автор, одна эпоха, одна земля, одна полка. Головоломка в день, одна у всех; четыре ошибки.
  */
 export function BookGroupsPage() {
-  const { t, locale } = useI18n();
-  const lang = locale as Lang;
+  const { t, locale, ui } = useI18n();
+  const lang = libLang(ui, locale);
   const kids = useMode() === 'kids';
   const lib = JEWISH;
   const today = todayIso();
