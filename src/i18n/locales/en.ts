@@ -1894,6 +1894,8 @@ const en: Messages = {
   'wl.back': "Step back",
   'wl.hint': "Hint",
   'wl.giveUp': "Give up",
+  'wl.giveUpQ': "Give up? We'll show the shortest ladder, and today's game will end.",
+  'wl.keepPlaying': "Keep playing",
   'wl.form': "a form found in the Tanakh",
   'wl.won': "Ladder climbed!",
   'wl.perfect': "Brilliant — the shortest way!",

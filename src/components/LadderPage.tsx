@@ -1,7 +1,9 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { WinHero } from './GameWin';
 import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
+import { Sheet } from './ui';
+import { FocusGame } from '../core/gameFocus';
 import { Colophon } from './Colophon';
 import { useMode } from '../core/mode';
 import { markStudied, todayIso } from '../core/habit';
@@ -35,6 +37,9 @@ export function LadderPage() {
   const [msg, setMsg] = useState('');
   const [shake, setShake] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [rules, setRules] = useState(false);
+  const [quit, setQuit] = useState(false);
+  const ladderRef = useRef<HTMLOListElement>(null);
 
   useEffect(() => {
     document.title = `${t('wl.title')} · ${t('app.title')}`;
@@ -141,6 +146,14 @@ export function LadderPage() {
     return () => window.removeEventListener('keydown', on);
   }, [press, back]);
 
+  // the current rung stays in sight: the ladder scrolls inside its own box
+  useEffect(() => {
+    const box = ladderRef.current;
+    const now = box?.querySelector<HTMLElement>('.wl-rung.now');
+    if (!box || !now || box.scrollHeight <= box.clientHeight) return;
+    box.scrollTo({ top: Math.max(0, now.offsetTop - box.clientHeight / 2 + now.offsetHeight / 2), behavior: 'smooth' });
+  }, [path.length]);
+
   if (!dict || !forms || !nodes || !ladder || !cur) {
     return (
       <>
@@ -210,22 +223,35 @@ export function LadderPage() {
   return (
     <>
       <TopBar title={t('wl.title')} />
-      <div className="wrap zip wl">
-        <header className="tk-head">
-          <h1>
-            {t('wl.title')}{' '}
-            <span className="he" lang="he">
-              סֻלַּם מִלִּים
-            </span>
+      <div className={`wrap zip wl${done ? ' wl-over' : ' wl-play'}`}>
+        <FocusGame active={!done} />
+        {/* шапка игры одной строкой — как в «Слове дня» и «Четвёрках» (владелец, 15.12.2026: «сделай так же редизайн Лестницы слов») */}
+        <header className="wd-hd wl-hd">
+          <h1 className="wd-h1">
+            {t('wl.title')} <span className="wd-no">{t('grp.no', { n })}</span>
           </h1>
-          <p className="ws-lead">{t('wl.lead')}</p>
+          <span className="wl-count" role="status" aria-label={t('wl.steps', { k: steps, best: left })} title={t('wl.steps', { k: steps, best: left })}>
+            🪜 {steps}
+            <small> / {left}</small>
+          </span>
+          <span className="wd-tools">
+            {!done && (
+              <button type="button" className="wd-help wl-hint-btn" onClick={hint} aria-label={t('wl.hint')} title={t('wl.hint')}>
+                💡
+              </button>
+            )}
+            {!done && (
+              <button type="button" className="wd-help wl-quit-btn" onClick={() => setQuit(true)} aria-label={t('wl.giveUp')} title={t('wl.giveUp')}>
+                🏳
+              </button>
+            )}
+            <button type="button" className="wd-help" onClick={() => setRules(true)} aria-label={t('wd.rules')} title={t('wd.rules')}>
+              ?
+            </button>
+          </span>
         </header>
-        <div className="zip-bar">
-          <span className="zip-level">{t('grp.no', { n })}</span>
-          <span className="zip-ref">{t('wl.steps', { k: steps, best: left })}</span>
-        </div>
 
-        <ol className={`wl-ladder${shake ? ' shake' : ''}`} aria-label={t('wl.ladderLabel')}>
+        <ol ref={ladderRef} className={`wl-ladder${shake ? ' shake' : ''}`} aria-label={t('wl.ladderLabel')}>
           {path.map((k, i) => {
             const edit = i === path.length - 1 && !done;
             return (
@@ -250,7 +276,7 @@ export function LadderPage() {
 
         {!done && (
           <>
-            <p className={`zip-how${shake ? ' zip-warn' : ''}`} role="status" aria-live="polite">
+            <p className={`zip-how wl-status${shake ? ' zip-warn' : ''}`} role="status" aria-live="polite">
               {msg || t(sel === null ? 'wl.how' : 'wl.howLetter')}
             </p>
             <div className="wd-keys" dir="rtl" aria-label={t('wd.keysLabel')}>
@@ -270,20 +296,12 @@ export function LadderPage() {
                     </button>
                   ))}
                   {i === 2 && (
-                    <button type="button" className="wd-key wide" onClick={back} disabled={path.length < 2} aria-label={t('wl.back')}>
+                    <button type="button" className="wd-key wide wl-back" onClick={back} disabled={path.length < 2} aria-label={t('wl.back')} title={t('wl.back')}>
                       ↶
                     </button>
                   )}
                 </div>
               ))}
-            </div>
-            <div className="zip-actions">
-              <button className="btn" onClick={hint}>
-                💡 {t('wl.hint')}
-              </button>
-              <button className="btn ghost" onClick={giveUp}>
-                {t('wl.giveUp')}
-              </button>
             </div>
           </>
         )}
@@ -345,17 +363,38 @@ export function LadderPage() {
           </section>
         )}
 
-        <section className="pt-legend">
-          <h2>{t('patches.rulesH')}</h2>
-          <ul className="pt-rules">
+      </div>
+      <Sheet open={rules} onClose={() => setRules(false)} title={t('wd.howtoH')} closeLabel={t('menu.close')}>
+        <div className="wd-howto">
+          <p>{t('wl.lead')}</p>
+          <ul className="pt-rules wd-rules">
             {(['wl.rule1', 'wl.rule2', 'wl.rule3', 'wl.rule4'] as const).map((k) => (
               <li key={k}>{t(k)}</li>
             ))}
             <li>{t('wd.rule.finals')}</li>
           </ul>
-        </section>
-      </div>
-      <Colophon />
+        </div>
+      </Sheet>
+      <Sheet open={quit} onClose={() => setQuit(false)} title={t('wl.giveUp')} closeLabel={t('menu.close')}>
+        <div className="wd-howto">
+          <p>{t('wl.giveUpQ')}</p>
+          <div className="zip-actions">
+            <button className="btn" onClick={() => setQuit(false)}>
+              {t('wl.keepPlaying')}
+            </button>
+            <button
+              className="btn ghost"
+              onClick={() => {
+                setQuit(false);
+                giveUp();
+              }}
+            >
+              🏳 {t('wl.giveUp')}
+            </button>
+          </div>
+        </div>
+      </Sheet>
+      {done && <Colophon />}
     </>
   );
 }
