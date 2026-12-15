@@ -1893,6 +1893,8 @@ const de: Messages = {
   'wl.back': "Schritt zurück",
   'wl.hint': "Hinweis",
   'wl.giveUp': "Aufgeben",
+  'wl.giveUpQ': "Aufgeben? Wir zeigen dir die kürzeste Leiter, und das heutige Spiel ist dann vorbei.",
+  'wl.keepPlaying': "Weiterspielen",
   'wl.form': "eine Wortform aus dem Tanach",
   'wl.won': "Leiter geschafft!",
   'wl.perfect': "Großartig — der kürzeste Weg!",

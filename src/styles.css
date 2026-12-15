@@ -6202,3 +6202,36 @@ html:has(.grp-play) .top{flex:none}
 @media (max-height:620px){.grp-play .grp-kinds-top{display:none}}
 @media (prefers-reduced-motion:reduce){.grp-play .grp-tile{transition:none}}
 @media (max-width:440px){.grp-play .grp-kinds-top{flex-wrap:nowrap}.grp-play .grp-kinds-top span:first-child{display:none}.grp-play .grp-kinds-top span{padding:3px 8px;white-space:nowrap}}
+
+/* ───────── «Лестница слов»: редизайн, как «Слово дня» и «Четвёрки» (владелец, 15.12.2026: «сделай так же редизайн Лестницы слов»).
+   Пока идёт партия (.wl-play), страница — колонка высотой с экран: шапка одной строкой (шаги / минимум, 💡, 🏳, ?), лестница —
+   по свободному месту и прокручивается внутри себя (текущая ступенька — в середине), строка состояния, клавиатура внизу.
+   Правила и «Сдаться?» — в окнах; нижняя панель сайта спрятана (gameFocus.ts). */
+html:has(.wl-play){height:100%}
+html:has(.wl-play) body{height:100%;box-sizing:border-box;padding-bottom:0}
+html:has(.wl-play) #root{height:100%;display:flex;flex-direction:column}
+html:has(.wl-play) .top{flex:none}
+.wl.wl-play{flex:1 1 auto;min-height:520px;width:100%;max-width:560px;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;padding:6px 10px calc(8px + var(--sab, 0px))}
+.wl-over .wl-hd{margin-bottom:8px}
+.wl-count{font-size:15px;font-weight:700;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.wl-count small{font-size:13px;font-weight:600;color:var(--muted)}
+.wl .wd-tools .wd-help{position:relative;width:36px;height:36px;font-size:16px;display:grid;place-items:center;padding:0}
+.wl .wd-tools .wd-help::before{content:"";position:absolute;inset:-4px}
+.wl-play .wl-ladder{flex:1 1 0;min-height:150px;width:100%;margin:0 auto;overflow-y:auto;overscroll-behavior:contain;align-content:safe center;padding:4px 2px;scrollbar-width:thin}
+.wl-play .wl-rung{scroll-margin:8px}
+.wl-play .wl-status{flex:none;margin:0;min-height:40px;display:flex;align-items:center;justify-content:center;font-size:14px;text-align:center}
+.wl-play .wd-keys{flex:none;margin:0 -6px;max-width:none;gap:5px}
+.wl-play .wd-krow{gap:4px}
+.wl-play .wd-key{min-height:clamp(44px,6.4svh,54px);font-size:clamp(21px,3.2svh,26px);border-radius:9px;box-shadow:0 2px 0 var(--line);transition:transform .08s,background-color .25s}
+.wl-play .wd-key:active{transform:translateY(2px);box-shadow:none}
+.wl-play .wd-key.wide{font-size:20px;flex:1.35 1 0;max-width:80px;font-family:var(--f-body)}
+.wl-play .wd-key small{font-size:12px}
+@media (max-height:700px){.wl-play .wl-tile{width:36px;height:36px;font-size:21px}.wl-play .wl-rung{padding:3px 8px}}
+@media (max-width:370px){.wl-count small{display:none}}
+@media (prefers-reduced-motion:reduce){.wl-play .wd-key{transition:none}}
+/* дизайн-кодекс: буквы текущей ступеньки — кнопки ≥ 44 px, транслит под словом — ≥ 12 px */
+.wl-play .wl-tile{width:44px;height:44px;font-size:25px}
+.wl-play .wl-gloss{font-size:13px}
+.wl-play .wl-gloss small{font-size:12px}
+.wl .wl-gloss small{font-size:12px}
+@media (max-height:700px){.wl-play .wl-tile{width:40px;height:40px;font-size:23px}.wl-play button.wl-tile{position:relative}.wl-play button.wl-tile::before{content:"";position:absolute;inset:-2px}}
