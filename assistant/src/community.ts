@@ -20,6 +20,8 @@ const API = 'https://niflaot.goatcounter.com/api/v0';
 const SINCE = '2026-01-01T00:00:00Z';
 /** a country shows from this many visits: the window is for drawing people in, and a few dots from one-off visits only make it look empty */
 const MIN_COUNTRY = 10;
+/** the window shows only the biggest countries (the owner, 15.12.2026: «просто 10 пунктов из этой статистики») */
+const MAX_COUNTRIES = 10;
 const CACHE_SECONDS = 900;
 
 interface Stat { id?: string; name?: string; count?: number }
@@ -93,7 +95,7 @@ export async function collect(env: CommunityEnv, counter: MinutesSource, now = n
   for (let d = new Date(week); day(d) < COUNTER_START && d <= today; d.setUTCDate(d.getUTCDate() + 1)) early++;
   return {
     updated: end.toISOString(),
-    countries: all.filter((c) => c.count >= MIN_COUNTRY),
+    countries: all.filter((c) => c.count >= MIN_COUNTRY).slice(0, MAX_COUNTRIES),
     countriesTotal: all.length,
     visits: { today: vToday, week: Math.max(vWeek, vToday), all: Math.max(vAll, vWeek) },
     hours: { today: round(minutes.today), week: round(minutes.week + early * HISTORY_DAY_MINUTES), all: round(minutes.all + HISTORY_MINUTES) },

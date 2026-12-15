@@ -43,6 +43,7 @@ ok(data.countries.map((c) => c.id).join() === 'UA,AT,IL', 'a country shows from 
 ok(data.countriesTotal === 4, 'countriesTotal counts every country with a device (AT, UA, LV, IL; not «xx», not a zero)');
 ok(data.hours.today === 5.7 && data.hours.week === Math.round(((342 + 6 * HISTORY_DAY_MINUTES) / 60) * 10) / 10 && data.hours.all === Math.round(((6780 + HISTORY_MINUTES) / 60) * 10) / 10, `hours = minutes / 60, one decimal (got ${JSON.stringify(data.hours)})`);
 ok(data.visits.all === 7900 && data.visits.today === 120 && data.visits.week === 120, `visits = GoatCounter total as is (got ${JSON.stringify(data.visits)})`);
+ok(data.countries.length <= 10, 'at most 10 countries are let out');
 ok(data.updated === '2026-12-15T13:00:00.000Z', 'counted up to the full hour');
 
 // ── the minutes: a batch is a number 1…MAX_BATCH, nothing else reaches the counter ─────────────────────────────────────────────
