@@ -41,6 +41,8 @@ export function useGames(): GameItem[] {
           ? t('dr.ch.day8')
           : t('dr.ch.until', { n: ch.days });
   const items: Omit<GameItem, 'streak'>[] = [
+    // «Правда или ложь» — хеврута вдвоём (владелец, 15.12.2026: «добавь и на главную»); игры дня у неё нет — «сыграно» не бывает
+    { href: '#/duel', name: t('duel.title'), he: 'אֱמֶת אוֹ שֶׁקֶר', icon: '✓✗', sub: t('duel.tileSub'), done: false, menorah: null, need: 'none' },
     { href: '#/dreidel', name: t('dr.title'), he: 'סְבִיבוֹן', icon: '🕎', sub: drSub, done: !ch, menorah: ch ? candles : null, need: 'none' },
     { href: '#/zip', name: 'Zip', he: 'פָּסוּק', icon: '🧩', sub: t(z.today ? 'home.zipDone' : 'home.zipNew', { n: z.l }), done: z.today, menorah: null, need: 'none' },
     { href: '#/patches', name: t('patches.short'), he: 'טְלָאִים', icon: '🟩', sub: t(p.today ? 'home.patchesDone' : 'home.patchesNew', { n: p.l }), done: p.today, menorah: null, need: 'letters' },

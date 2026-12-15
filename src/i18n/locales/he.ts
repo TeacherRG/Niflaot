@@ -1488,6 +1488,7 @@ const he: Partial<Messages> = {
   'dr.ch.now': "עכשיו — הלילה ה־{n} של חנוכה",
   'duel.title': "אֱמֶת אוֹ שֶׁקֶר",
   'duel.menuSub': "לבד, בזוג בטלפון אחד או עם חברותא ברשת",
+  'duel.tileSub': "עם חברותא או לבד",
   'duel.moreDecks': "פרשות ושבועות אחרים",
   'lq.group.words': "מילים מהתנ״ך — תרגום",
   'lq.group.letters': "אותיות",

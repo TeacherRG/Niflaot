@@ -1513,6 +1513,7 @@ const de: Messages = {
   'dr.ch.now': "Jetzt – die {n}. Nacht von Chanukka",
   'duel.title': "Wahr oder falsch",
   'duel.menuSub': "allein, zu zweit an einem Handy oder mit der Chawruta online",
+  'duel.tileSub': "mit Chawruta oder allein",
   'duel.moreDecks': "Andere Abschnitte und Wochen",
   'duel.q.word': "Was bedeutet das Wort {w}?",
   'duel.q.wordHe': "„{t}“ heißt auf Hebräisch",
