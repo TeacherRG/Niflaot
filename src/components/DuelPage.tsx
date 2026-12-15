@@ -1,0 +1,590 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useI18n } from '../i18n';
+import { TopBar } from './TopBar';
+import { HebrewRuns } from './Hebrew';
+import { QrCode } from './QrCode';
+import { useMode } from '../core/mode';
+import { useAccount } from '../core/account';
+import { markStudied } from '../core/habit';
+import { track } from '../core/analytics';
+import { feedback } from '../core/fx';
+import type { Ref } from '../core/site';
+import { REACTIONS, validCode, type DuelView, type SeatView } from '../core/duel';
+import type { QuizDeck } from '../core/quizGame';
+import type { DeckInfo, DeckKind } from '../core/quizDecks';
+import { createDuel, duelOnline, duelPlayer, duelSet, loadDeck, loadDuelDecks, LOCAL_PIDS, rememberDuelName, saveDuelSet, useDuelRoom, useLocalDuel } from '../core/liveDuel';
+import './duelPage.css';
+
+/**
+ * «Правда или ложь» (`#/duel`; владелец, 15.12.2026: «изучение Торы — хеврута… экран делится на два, и другой видит у
+ * себя, что делает первый»; «может быть и одиночной»). Три способа: одному (`#/duel/solo/<колода>`), вдвоём на одном
+ * телефоне — экран пополам, верхняя половина повёрнута к тому, кто сидит напротив (`#/duel/local/<колода>`), и с хеврутой
+ * онлайн (`#/duel/<код>`): вверху — живая половина хевруты (думает, ответил(а) за 2,3 с, его ответ и очки, реакции),
+ * внизу — своя. Правила — src/core/duel.ts, связь — src/core/liveDuel.ts, сервер — assistant/src/duel.ts.
+ */
+export function DuelPage({ view, variant }: { view?: string; variant?: string }) {
+  const { t } = useI18n();
+  useEffect(() => {
+    document.title = `${t('duel.title')} · ${t('app.title')}`;
+  }, [t]);
+  const code = view?.toUpperCase();
+  return (
+    <>
+      <TopBar title={t('duel.title')} />
+      <main className="duel">
+        {!view ? (
+          <DuelHome />
+        ) : view === 'solo' || view === 'local' ? (
+          <LocalGame deckId={variant ?? ''} solo={view === 'solo'} />
+        ) : !validCode(code) ? (
+          <p className="duel-note">{t('duel.closed')}</p>
+        ) : !duelOnline() ? (
+          <p className="duel-note">{t('duel.offline')}</p>
+        ) : (
+          <OnlineGame code={code!} />
+        )}
+      </main>
+    </>
+  );
+}
+
+// the content language: Ukrainian — Russian, Hebrew — English (as everywhere on the site)
+const contentLang = (locale: string) => (['ru', 'en', 'de'].includes(locale) ? locale : locale === 'uk' ? 'ru' : 'en');
+
+/** the themes in their order on the start page (owner, 15.12.2026: «выбор темы — чтобы знали, о чём будет речь») */
+const THEMES: DeckKind[] = ['torah', 'words', 'letters', 'gematria', 'books', 'kings', 'tanakh', 'hs'];
+const THEME_ICON: Record<DeckKind, string> = { torah: '📜', words: '🔤', letters: 'א', gematria: '🔢', books: '📚', kings: '👑', tanakh: '📖', hs: '🕯️' };
+const Text = ({ s }: { s: string }) => <HebrewRuns text={s} />;
+
+/* ───────── the start page: questions and the way to play ───────── */
+
+function DuelHome() {
+  const { t, locale } = useI18n();
+  const adults = useMode() === 'adults';
+  const [decks, setDecks] = useState<DeckInfo[] | null>(null);
+  const [deck, setDeck] = useState(duelSet().deck ?? '');
+  const [note, setNote] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [code, setCode] = useState('');
+  const [names, setNames] = useState<[string, string]>(duelSet().names ?? ['', '']);
+  const [two, setTwo] = useState(false);
+  useEffect(() => {
+    loadDuelDecks(adults).then(
+      (d) => {
+        setDecks(d);
+        setDeck((cur) => (d.some((x) => x.id === cur) ? cur : (d.find((x) => x.kind === 'torah') ?? d[0])?.id ?? ''));
+      },
+      () => setNote(t('duel.failed')),
+    );
+  }, [adults, t]);
+  const groups = useMemo(() => {
+    return THEMES.map((k) => ({ k, decks: (decks ?? []).filter((d) => d.kind === k).sort((x, y) => (k === 'words' ? x.id.localeCompare(y.id) : 0)) })).filter((g) => g.decks.length);
+  }, [decks]);
+  const lang = contentLang(locale);
+  const theme = decks?.find((d) => d.id === deck)?.kind;
+  const current = groups.find((g) => g.k === theme);
+  // the chosen chapter or week is not the newest — show it beside it
+  const chosenExtra = current && current.k !== 'words' && current.decks[0]?.id !== deck ? current.decks.find((d) => d.id === deck) : undefined;
+  const pick = (id: string) => {
+    setDeck(id);
+    saveDuelSet({ deck: id });
+  };
+  const online = async () => {
+    setBusy(true);
+    setNote('');
+    try {
+      const c = await createDuel(deck, lang);
+      location.hash = `#/duel/${c}`;
+    } catch {
+      setNote(t('duel.offline'));
+    } finally {
+      setBusy(false);
+    }
+  };
+  const local = () => {
+    saveDuelSet({ names });
+    location.hash = `#/duel/local/${deck}`;
+  };
+  const typed = code.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  return (
+    <div className="duel-home">
+      <h1>{t('duel.title')}</h1>
+      <p className="duel-he he" lang="he">
+        אֱמֶת אוֹ שֶׁקֶר
+      </p>
+      <p className="duel-lead">{t('duel.lead')}</p>
+      <section className="duel-step">
+        <h2>{t('duel.theme')}</h2>
+        {!decks && !note && <p className="duel-note">…</p>}
+        <div className="duel-themes">
+          {groups.map((g) => (
+            <button key={g.k} type="button" className={'duel-theme' + (g.k === theme ? ' on' : '')} aria-pressed={g.k === theme} onClick={() => pick(g.decks[0].id)}>
+              <span className="duel-theme-i" aria-hidden="true">{THEME_ICON[g.k]}</span>
+              <b>{t(`lq.group.${g.k}`)}</b>
+              <small>{t(`duel.th.${g.k}`)}</small>
+            </button>
+          ))}
+        </div>
+        {current && current.decks.length > 1 && (
+          <div className="duel-sub">
+            <div className="duel-chips">
+              {current.decks.slice(0, current.k === 'words' ? 3 : 1).concat(chosenExtra ? [chosenExtra] : []).map((d) => (
+                <button key={d.id} type="button" className={'duel-chip' + (d.id === deck ? ' on' : '')} aria-pressed={d.id === deck} onClick={() => pick(d.id)}>
+                  {d.title[lang as 'ru'] ?? d.title.en}
+                </button>
+              ))}
+            </div>
+            {current.k !== 'words' && current.decks.length > 1 && (
+              <details className="duel-more">
+                <summary>{t('duel.moreDecks')} ▾</summary>
+                <div className="duel-chips">
+                  {current.decks.slice(1).map((d) => (
+                    <button key={d.id} type="button" className={'duel-chip' + (d.id === deck ? ' on' : '')} aria-pressed={d.id === deck} onClick={() => pick(d.id)}>
+                      {d.title[lang as 'ru'] ?? d.title.en}
+                    </button>
+                  ))}
+                </div>
+              </details>
+            )}
+          </div>
+        )}
+      </section>
+      <section className="duel-step">
+        <h2>{t('duel.how')}</h2>
+        <div className="duel-ways">
+          <a className={'duel-way' + (deck ? '' : ' off')} href={deck ? `#/duel/solo/${deck}` : undefined}>
+            <span className="duel-way-i" aria-hidden="true">🙋</span>
+            <b>{t('duel.solo')}</b>
+            <small>{t('duel.soloP')}</small>
+          </a>
+          <button type="button" className={'duel-way' + (two ? ' open' : '')} onClick={() => setTwo((x) => !x)} disabled={!deck} aria-expanded={two}>
+            <span className="duel-way-i" aria-hidden="true">👥</span>
+            <b>{t('duel.local')} ▾</b>
+            <small>{t('duel.localP')}</small>
+          </button>
+          {two && (
+            <div className="duel-names">
+              {[0, 1].map((k) => (
+                <label key={k}>
+                  {t('duel.player', { n: k + 1 })}
+                  <input value={names[k]} maxLength={20} placeholder={t('duel.player', { n: k + 1 })} onChange={(e) => setNames((n) => (k ? [n[0], e.target.value] : [e.target.value, n[1]]))} />
+                </label>
+              ))}
+              <button type="button" className="btn" onClick={local}>
+                {t('duel.start')}
+              </button>
+            </div>
+          )}
+          {duelOnline() && (
+            <button type="button" className="duel-way" onClick={online} disabled={!deck || busy}>
+              <span className="duel-way-i" aria-hidden="true">🌐</span>
+              <b>{t('duel.online')}</b>
+              <small>{t('duel.onlineP')}</small>
+            </button>
+          )}
+        </div>
+        {duelOnline() && (
+          <form
+            className="duel-code"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (validCode(typed)) location.hash = `#/duel/${typed}`;
+            }}
+          >
+            <label>
+              {t('duel.haveCode')}
+              <input value={code} onChange={(e) => setCode(e.target.value)} maxLength={5} autoCapitalize="characters" placeholder="ABCDE" />
+            </label>
+            <button type="submit" className="btn ghost" disabled={!validCode(typed)}>
+              {t('duel.join')}
+            </button>
+          </form>
+        )}
+        {note && <p className="duel-note">{note}</p>}
+      </section>
+    </div>
+  );
+}
+
+/* ───────── the clock ───────── */
+
+function useNow(on: boolean) {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    if (!on) return;
+    const i = setInterval(() => setNow(Date.now()), 200);
+    return () => clearInterval(i);
+  }, [on]);
+  return now;
+}
+
+/* ───────── one half of the screen: the statement and the two buttons ───────── */
+
+interface HalfProps {
+  v: DuelView;
+  offset: number;
+  act: (m: { t: string; i?: number; v?: boolean; e?: number }) => void;
+  /** two halves on one phone: the other's name and score on this half */
+  local?: boolean;
+  flip?: boolean;
+}
+
+function Half({ v, offset, act, local, flip }: HalfProps) {
+  const { t } = useI18n();
+  const live = v.phase === 'question' || v.phase === 'reveal';
+  const now = useNow(live) + offset;
+  const me = v.me!;
+  const st = v.st;
+  const before = st && now < st.shown;
+  const left = st ? Math.max(0, st.deadline - now) : 0;
+  const span = st ? st.deadline - st.shown : 1;
+  const btn = useRef<HTMLDivElement>(null);
+  // a sound and a flash when the answers open
+  const shownFor = useRef(-1);
+  useEffect(() => {
+    if (v.phase === 'reveal' && v.reveal && shownFor.current !== v.i) {
+      shownFor.current = v.i;
+      if (me.pick !== undefined) feedback(me.pick === v.reveal.t ? 'right' : 'wrong', 0, null);
+      if (me.pick === v.reveal.t) markStudied();
+    }
+  }, [v.phase, v.i, v.reveal, me.pick]);
+  return (
+    <section className={'duel-half' + (flip ? ' flip' : '')}>
+      <header className="duel-bar">
+        <span className="duel-me">
+          {me.name} <b className="num">{me.score}</b>
+        </span>
+        {local && v.them && (
+          <span className="duel-other">
+            {v.them.name} <b className="num">{v.them.score}</b>
+          </span>
+        )}
+        <span className="duel-count">{t('duel.of', { i: v.i + 1, n: v.n })}</span>
+      </header>
+      {st && (
+        <div className="duel-card">
+          {v.phase === 'question' && !before && (
+            <div className="duel-time" aria-hidden="true">
+              <i style={{ transform: `scaleX(${left / span})` }} className={left < 5000 ? 'low' : ''} />
+            </div>
+          )}
+          {before ? (
+            <p className="duel-ready">
+              {t('duel.getReady')} <b className="num">{Math.ceil((st.shown - now) / 1000)}</b>
+            </p>
+          ) : (
+            <>
+              <p className="duel-q">
+                <Text s={st.q} />
+              </p>
+              {st.among && (
+                <p className="duel-among">
+                  {st.among.map((x, k) => (
+                    <span key={k}>
+                      {k > 0 && ' · '}
+                      <Text s={x} />
+                    </span>
+                  ))}
+                </p>
+              )}
+              <p className="duel-o">
+                <Text s={st.o} />
+              </p>
+            </>
+          )}
+        </div>
+      )}
+      {v.phase === 'question' && !before && (
+        <div className="duel-buttons" ref={btn}>
+          {me.done ? (
+            <p className="duel-wait">{local ? t('duel.answeredMe') : t('duel.waitThem')}</p>
+          ) : (
+            <>
+              <button type="button" className="duel-tf yes" onClick={() => act({ t: 'answer', i: v.i, v: true })}>
+                ✓ {t('duel.true')}
+              </button>
+              <button type="button" className="duel-tf no" onClick={() => act({ t: 'answer', i: v.i, v: false })}>
+                ✗ {t('duel.false')}
+              </button>
+            </>
+          )}
+        </div>
+      )}
+      {v.phase === 'reveal' && v.reveal && <Reveal v={v} act={act} me={me} />}
+      {v.phase === 'final' && <Final v={v} act={act} local={local} />}
+    </section>
+  );
+}
+
+function Reveal({ v, act, me }: { v: DuelView; act: HalfProps['act']; me: SeatView }) {
+  const { t } = useI18n();
+  const r = v.reveal!;
+  const right = me.pick === r.t;
+  return (
+    <div className={'duel-reveal ' + (me.pick === undefined ? 'late' : right ? 'ok' : 'bad')}>
+      <p className="duel-verdict">
+        <b>{me.pick === undefined ? t('duel.late') : right ? t('duel.right') : t('duel.wrong')}</b>
+        {!!me.got && <span className="duel-plus num">+{me.got}</span>}
+      </p>
+      <p className="duel-truth">
+        {r.t ? t('duel.isTrue') : t('duel.isFalse')}
+        {!r.t && (
+          <>
+            {' · '}
+            {t('duel.rightAns')} <b><Text s={r.right} /></b>
+          </>
+        )}
+      </p>
+      {r.ex && (
+        <p className="duel-ex">
+          <Text s={r.ex} />
+        </p>
+      )}
+      <button type="button" className="btn" disabled={me.ready} onClick={() => act({ t: 'next', i: v.i })}>
+        {me.ready ? t('duel.waitNext') : t('duel.next')}
+      </button>
+    </div>
+  );
+}
+
+function Final({ v, act, local }: { v: DuelView; act: HalfProps['act']; local?: boolean }) {
+  const { t } = useI18n();
+  const me = v.me!;
+  const them = v.them;
+  const head = !them ? t('duel.soloScore', { n: me.score }) : me.score === them.score ? t('duel.draw') : t('duel.win', { name: me.score > them.score ? me.name : them.name });
+  const rights = v.log?.filter((x) => x.me === x.t).length ?? 0;
+  return (
+    <div className="duel-final">
+      <p className="duel-cup" aria-hidden="true">{!them || me.score >= them.score ? '🏆' : '🌱'}</p>
+      <h2>{head}</h2>
+      <p className="duel-sum">
+        {t('duel.rights', { n: rights, of: v.n })}
+        {them && (
+          <>
+            {' · '}
+            {me.name} <b className="num">{me.score}</b> — {them.name} <b className="num">{them.score}</b>
+          </>
+        )}
+      </p>
+      <div className="duel-final-btns">
+        <button type="button" className="btn" disabled={me.again} onClick={() => act({ t: 'again' })}>
+          {me.again ? t('duel.waitAgain') : t('duel.again')}
+        </button>
+        <a className="btn ghost" href="#/duel">
+          {t('duel.another')}
+        </a>
+      </div>
+      {!local && v.log && (
+        <details className="duel-log">
+          <summary>{t('duel.log')} ▾</summary>
+          <ol>
+            {v.log.map((x, k) => (
+              <li key={k}>
+                <Text s={x.q} /> — <b><Text s={x.o} /></b>{' '}
+                <span className={x.t ? 'yes' : 'no'}>{x.t ? t('duel.true') : t('duel.false')}</span>{' '}
+                <span aria-label={t('duel.you')}>{x.me === undefined ? '—' : x.me === x.t ? '✓' : '✗'}</span>
+                {them && <span> · {them.name} {x.them === undefined ? '—' : x.them === x.t ? '✓' : '✗'}</span>}
+              </li>
+            ))}
+          </ol>
+        </details>
+      )}
+    </div>
+  );
+}
+
+/* ───────── on this device: alone or two on one phone ───────── */
+
+function LocalGame({ deckId, solo }: { deckId: string; solo: boolean }) {
+  const { t, locale } = useI18n();
+  const { me: account } = useAccount();
+  const [deck, setDeck] = useState<QuizDeck | null>(null);
+  const [err, setErr] = useState(false);
+  useEffect(() => {
+    loadDeck(deckId, contentLang(locale)).then(setDeck, () => setErr(true));
+  }, [deckId, locale]);
+  const saved = duelSet().names ?? ['', ''];
+  const names = solo ? [account?.user.nick || t('duel.you')] : [saved[0].trim() || t('duel.player', { n: 1 }), saved[1].trim() || t('duel.player', { n: 2 })];
+  const game = useLocalDuel(deck, names, solo);
+  if (err) return <p className="duel-note">{t('duel.failed')} — <a href="#/duel">{t('duel.another')}</a></p>;
+  if (!game.ready) return <p className="duel-note">…</p>;
+  const a = game.viewOf(LOCAL_PIDS[0])!;
+  if (solo)
+    return (
+      <div className="duel-board solo">
+        <Half v={a} offset={0} act={(m) => game.act('a', m)} />
+      </div>
+    );
+  const b = game.viewOf(LOCAL_PIDS[1])!;
+  return (
+    <div className="duel-board two">
+      <Half v={b} offset={0} act={(m) => game.act('b', m)} local flip />
+      <Half v={a} offset={0} act={(m) => game.act('a', m)} local />
+    </div>
+  );
+}
+
+/* ───────── online: the friend's live half above, mine below ───────── */
+
+const roomLink = (code: string) => (ref: Ref) => `${location.origin}${location.pathname}?ref=${ref}#/duel/${code}`;
+
+function OnlineGame({ code }: { code: string }) {
+  const { t } = useI18n();
+  const { me: account } = useAccount();
+  const [{ pid, name: was }] = useState(() => duelPlayer(code));
+  const { view, status, error, send, offset } = useDuelRoom(code, pid);
+  const [name, setName] = useState(was || account?.user.nick || '');
+  const joined = !!view?.me;
+  const hello = (n: string) => {
+    if (!n.trim()) return;
+    rememberDuelName(code, pid, n.trim());
+    send({ t: 'hello', name: n.trim() });
+  };
+  // a name from before (a reload, an account): sit down at once
+  useEffect(() => {
+    if (status === 'open' && view && !view.me && (was || account?.user.nick) && view.phase === 'lobby') hello(was || account?.user.nick || '');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [status, !!view]);
+  if (status === 'closed') return <p className="duel-note">{t('duel.closed')} — <a href="#/duel">{t('duel.another')}</a></p>;
+  if (!view) return <p className="duel-note">{status === 'lost' ? t('duel.lost') : '…'}</p>;
+  if (!joined)
+    return (
+      <form
+        className="duel-enter"
+        onSubmit={(e) => {
+          e.preventDefault();
+          hello(name);
+        }}
+      >
+        <h1>{t('duel.title')}</h1>
+        <p className="duel-lead">{t('duel.lead')}</p>
+        {error === 'full' ? (
+          <p className="duel-note">{t('duel.full')}</p>
+        ) : (
+          <>
+            <label>
+              {t('duel.yourName')}
+              <input value={name} onChange={(e) => setName(e.target.value)} maxLength={20} autoComplete="nickname" placeholder={t('duel.namePh')} />
+            </label>
+            <button type="submit" className="btn" disabled={!name.trim()}>
+              {t('duel.enter')}
+            </button>
+          </>
+        )}
+      </form>
+    );
+  return (
+    <div className="duel-board online">
+      {status === 'lost' && <p className="duel-lost">{t('duel.lost')}</p>}
+      {view.phase === 'lobby' ? <Invite code={code} /> : view.them && <TheirHalf v={view} offset={offset.current} />}
+      <Half v={view} offset={offset.current} act={(m) => send(m)} />
+      {view.phase !== 'lobby' && <Reactions v={view} send={send} />}
+    </div>
+  );
+}
+
+/** The friend's half: what they do, live. */
+function TheirHalf({ v, offset }: { v: DuelView; offset: number }) {
+  const { t } = useI18n();
+  const them = v.them!;
+  const now = useNow(v.phase === 'question') + offset;
+  const thinking = v.phase === 'question' && v.st && now >= v.st.shown && !them.done;
+  const shown = v.phase === 'reveal' && them.pick !== undefined;
+  const right = shown && v.reveal && them.pick === v.reveal.t;
+  return (
+    <section className={'duel-them' + (them.done ? ' done' : '') + (shown ? (right ? ' ok' : ' bad') : '')} aria-live="polite">
+      <header className="duel-bar">
+        <span className="duel-me">
+          {them.name} <b className="num">{them.score}</b>
+        </span>
+        <span className="duel-count">{t('duel.chavruta')}</span>
+      </header>
+      <div className="duel-them-state">
+        {v.phase === 'final' ? (
+          <span>{them.again ? t('duel.theyAgain') : '…'}</span>
+        ) : shown ? (
+          <span className="duel-them-pick">
+            {them.pick ? '✓ ' + t('duel.true') : '✗ ' + t('duel.false')}
+            {!!them.got && <b className="duel-plus num">+{them.got}</b>}
+          </span>
+        ) : v.phase === 'reveal' ? (
+          <span>{them.ready ? t('duel.theyNext') : t('duel.late')}</span>
+        ) : them.done ? (
+          <span className="duel-them-seal">🔒 {t('duel.theyAnswered', { s: ((them.ms ?? 0) / 1000).toFixed(1) })}</span>
+        ) : thinking ? (
+          <span className="duel-dots">{t('duel.thinking')}</span>
+        ) : (
+          <span>{t('duel.getReady')}</span>
+        )}
+        <Bubble r={them.react} />
+      </div>
+    </section>
+  );
+}
+
+/** A reaction floats up for 2.5 s. */
+function Bubble({ r }: { r?: [number, number] }) {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    if (!r) return;
+    setShow(true);
+    const tm = setTimeout(() => setShow(false), 2500);
+    return () => clearTimeout(tm);
+  }, [r?.[1]]);
+  return show && r ? <span className="duel-bubble" key={r[1]} aria-hidden="true">{REACTIONS[r[0]]}</span> : null;
+}
+
+function Reactions({ v, send }: { v: DuelView; send: (m: object) => void }) {
+  const { t } = useI18n();
+  return (
+    <div className="duel-reacts" role="group" aria-label={t('duel.react')}>
+      {REACTIONS.map((e, k) => (
+        <button key={k} type="button" onClick={() => send({ t: 'react', e: k })}>
+          {e}
+        </button>
+      ))}
+      <Bubble r={v.me?.react} />
+    </div>
+  );
+}
+
+function Invite({ code }: { code: string }) {
+  const { t } = useI18n();
+  const link = roomLink(code);
+  const [copied, setCopied] = useState(false);
+  const msg = (ref: Ref) => t('duel.inviteMsg', { link: link(ref) });
+  const go = () => track('share');
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(link('copy'));
+      setCopied(true);
+      go();
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      window.prompt(t('share.copy'), link('copy'));
+    }
+  };
+  return (
+    <section className="duel-invite">
+      <h2>{t('duel.invite')}</h2>
+      <p>{t('duel.inviteP')}</p>
+      <div className="duel-invite-row">
+        <QrCode value={link('qr')} size={132} title={t('duel.invite')} />
+        <div>
+          <span className="duel-code-l">{t('duel.code')}</span>
+          <strong className="duel-code-v">{code}</strong>
+        </div>
+      </div>
+      <div className="duel-share">
+        {'share' in navigator && (
+          <button type="button" className="btn" onClick={() => { go(); navigator.share({ text: msg('share') }).catch(() => {}); }}>
+            {t('share.more')}
+          </button>
+        )}
+        <a className="btn ghost" href={'https://wa.me/?text=' + encodeURIComponent(msg('wa'))} target="_blank" rel="noopener noreferrer" onClick={go}>WhatsApp</a>
+        <a className="btn ghost" href={`https://t.me/share/url?url=${encodeURIComponent(link('tg'))}&text=${encodeURIComponent(t('duel.title'))}`} target="_blank" rel="noopener noreferrer" onClick={go}>Telegram</a>
+        <button type="button" className="btn ghost" onClick={copy}>{t(copied ? 'share.copied' : 'share.copy')}</button>
+      </div>
+    </section>
+  );
+}

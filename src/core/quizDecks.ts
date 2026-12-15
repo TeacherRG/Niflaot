@@ -21,10 +21,11 @@ import { allPassages, passageDate } from './hemshech';
 import { validDeck, type QuizDeck, type QuizQuestion } from './quizGame';
 import { JEWISH } from '../library/jewish';
 import { comparable, namesAuthor, programme, type LibBook } from './library';
+import { gematriaQuestions, kingQuestions, letterQuestions, wordQuestions, WORD_LEVELS } from './themeDecks';
 
 export type QuizLang = 'ru' | 'en' | 'de';
 export const QUIZ_LANGS: QuizLang[] = ['ru', 'en', 'de'];
-export type DeckKind = 'torah' | 'tanakh' | 'hs' | 'books';
+export type DeckKind = 'torah' | 'tanakh' | 'hs' | 'books' | 'words' | 'letters' | 'gematria' | 'kings';
 
 export interface DeckInfo {
   id: string;
@@ -183,6 +184,13 @@ export function buildDecks(tanakh: Record<string, DayQuiz>, ui: Record<QuizLang,
       return fixedOrder(qs.length, id).map((k) => qs[k]).slice(0, 80);
     });
   }
+
+  // темы «Правды или лжи» (src/core/themeDecks.ts): слова Танаха по уровням, буквы, гематрии уроков, цари
+  WORD_LEVELS.forEach((lv, k) => add(lv.id, 'words', (lang) => s(lang, `duel.deck.words${k + 1}`), (lang) => wordQuestions(lv, lang, ui[lang])));
+  add('letters', 'letters', (lang) => s(lang, 'duel.deck.letters'), (lang) => letterQuestions(lang, ui[lang]));
+  const lessons = LESSON_GROUPS.flatMap((g) => g.lessons);
+  add('gematria', 'gematria', (lang) => s(lang, 'duel.deck.gematria'), (lang) => gematriaQuestions(lessons, lang, ui[lang]));
+  add('kings', 'kings', (lang) => s(lang, 'duel.deck.kings'), (lang) => kingQuestions(lang, ui[lang]));
 
   return { index, decks };
 }
