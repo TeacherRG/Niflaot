@@ -380,6 +380,24 @@ export function Panels() {
             </>
           ))}
           {admin && link('#/nigun', <Icon name="music" />, t('nigun.title'), t('nigun.menuSub'))}
+          {/* «Игры» — own section of the main menu (owner, 15.12.2026: «игры должны быть в главном меню», было в «Разном») */}
+          {group(<Icon name="grid" />, t('menu.games'), t('menu.gamesSub'), starts('#/games', '#/duel', '#/quiz', '#/daily', '#/zip', '#/patches', '#/groups', '#/book-groups', '#/word-day', '#/ladder', '#/melt', '#/chain', '#/dreidel'), (
+            <>
+              {link('#/games', <Icon name="grid" />, t('games.all'), t('games.allSub'))}
+              {link('#/duel', num('✓✗'), t('duel.title'), t('duel.menuSub'))}
+              {link('#/zip', num('ז', true), t('zip.title'), t('zip.menuSub'))}
+              {link('#/patches', num('י״ב', true), t('patches.title'), t('patches.menuSub'))}
+              {link('#/word-day', num('א', true), t('wd.title'), t('wd.menuSub'))}
+              {link('#/groups', num('ד', true), t('grp.title'), t('grp.menuSub'))}
+              {link('#/book-groups', num('ס', true), t('bg.title'), t('bg.menuSub'))}
+              {link('#/ladder', num('ג', true), t('wl.title'), t('wl.menuSub'))}
+              {link('#/melt', num('פ', true), t('ml.title'), t('ml.menuSub'))}
+              {link('#/chain', num('ש', true), t('ch.title'), t('ch.menuSub'))}
+              {link('#/dreidel', num('נ', true), t('dr.title'), t('dr.menuSub'))}
+              {link('#/daily', num('🔢'), t('daily.title'), t('daily.menuSub'))}
+              {link('#/quiz', <Icon name="phone" />, t('lq.title'), t('lq.menuSub'))}
+            </>
+          ))}
           {/* «Курсы Академии» — the academy's own courses (owner, 27.10.2026): «Тайна Коэлета» so far */}
           {group(<Icon name="award" />, t('menu.courses'), t('menu.coursesSub'), starts('#/koelet', '#/books', '#/chochma', '#/psukim'), (
             <>
@@ -389,34 +407,11 @@ export function Panels() {
               {link('#/koelet', num('ק', true), t('koelet.title'), t('koelet.menuSub'))}
             </>
           ))}
-          {group(<Icon name="grid" />, t('menu.misc'), t('menu.miscSub'), starts('#/facts', '#/daily', '#/quiz', '#/shabbat-table', '#/digest', '#/zip', '#/patches', '#/groups', '#/book-groups', '#/word-day', '#/ladder', '#/melt', '#/chain', '#/dreidel', '#/games', '#/coins', '#/leaders', '#/reviews', '#/clock', '#/calc', '#/cheder', '#/my'), (
+          {group(<Icon name="grid" />, t('menu.misc'), t('menu.miscSub'), starts('#/facts', '#/shabbat-table', '#/digest', '#/coins', '#/leaders', '#/reviews', '#/clock', '#/calc', '#/cheder', '#/my'), (
             <>
               {lessonSlug && link(`#/${lessonSlug}/print`, <Icon name="print" />, t('print.button'))}
               {link('#/shabbat-table', <Icon name="print" />, t('table.title'), t('table.menuSub'))}
               {link('#/digest', <Icon name="print" />, t('digest.title'), t('digest.menuSub'))}
-              {link('#/quiz', <Icon name="phone" />, t('lq.title'), t('lq.menuSub'))}
-              {/* «Игры» — the games of the site in one sub-menu (owner, 09.11.2026) */}
-              <details className="menu-group" open={starts('#/zip', '#/patches', '#/groups', '#/book-groups', '#/word-day', '#/ladder', '#/melt', '#/chain', '#/dreidel', '#/games')}>
-                <summary className="menu-item">
-                  <Icon name="grid" />
-                  <span>
-                    {t('menu.games')}
-                    <small>{t('menu.gamesSub')}</small>
-                  </span>
-                </summary>
-                <div className="menu-sub">
-                  {link('#/games', <Icon name="grid" />, t('games.all'), t('games.allSub'))}
-                  {link('#/zip', num('ז', true), t('zip.title'), t('zip.menuSub'))}
-                  {link('#/patches', num('י״ב', true), t('patches.title'), t('patches.menuSub'))}
-                  {link('#/word-day', num('א', true), t('wd.title'), t('wd.menuSub'))}
-                  {link('#/groups', num('ד', true), t('grp.title'), t('grp.menuSub'))}
-                  {link('#/book-groups', num('ס', true), t('bg.title'), t('bg.menuSub'))}
-                  {link('#/ladder', num('ג', true), t('wl.title'), t('wl.menuSub'))}
-                  {link('#/melt', num('פ', true), t('ml.title'), t('ml.menuSub'))}
-                  {link('#/chain', num('ש', true), t('ch.title'), t('ch.menuSub'))}
-                  {link('#/dreidel', num('נ', true), t('dr.title'), t('dr.menuSub'))}
-                </div>
-              </details>
               {link('#/my', num('📌'), t('my.title'), t('my.menuSub'))}
               {link('#/cheder', num('🚂'), t('chd.title'), t('chd.menuSub'))}
               {link('#/facts', <Icon name="hash" />, t('facts.title'), t('facts.menuSub'))}

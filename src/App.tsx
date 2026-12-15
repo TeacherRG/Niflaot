@@ -116,6 +116,7 @@ const ChochmaPage = page(() => import('./components/ChochmaPage'), 'ChochmaPage'
 const LibraryPage = page(() => import('./components/LibraryPage'), 'LibraryPage');
 const CalcPage = page(() => import('./components/CalcPage'), 'CalcPage');
 const GamesPage = page(() => import('./components/GamesPage'), 'GamesPage');
+const DuelPage = page(() => import('./components/DuelPage'), 'DuelPage');
 const MySetPage = page(() => import('./components/MySetPage'), 'MySetPage');
 const ClockPage = page(() => import('./components/ClockPage'), 'ClockPage');
 const KabbalahPage = page(() => import('./components/KabbalahPage'), 'KabbalahPage');
@@ -361,6 +362,8 @@ function Site() {
             <TorahWordsPage key={route} parsha={view || undefined} />
           ) : slug === 'dreidel' ? (
             <DreidelPage code={view === 'host' ? variant : view} host={view === 'host'} />
+          ) : slug === 'duel' ? (
+            <DuelPage key={route} view={view || undefined} variant={variant || undefined} />
           ) : slug === 'quiz' ? (
             <QuizPage code={view === 'host' ? variant : view} host={view === 'host'} />
           ) : slug === 'nigun' && (NIGUN_PUBLIC || isAdmin()) ? (
@@ -460,8 +463,8 @@ function Site() {
       {/* «Тайна Коэлета» has its own guide (the Keeper) and buttons at the bottom of the game */}
       {/* the game pages: the floating buttons covered the players' coins (owner, 06.12.2026) */}
       {/* on a phone the ✦ lives in the bottom bar (owner, 07.12.2026: «убери кнопку ИИ с экрана, поставь в нижнее меню»); the chat itself is here */}
-      {slug !== 'koelet' && !gated && <Assistant fab={AI_SHOWN && slug !== 'dreidel' && slug !== 'cheder'} />}
-      {slug !== 'koelet' && slug !== 'dreidel' && slug !== 'cheder' && <DonateFab label={t('footer.donate')} />}
+      {slug !== 'koelet' && !gated && <Assistant fab={AI_SHOWN && slug !== 'dreidel' && slug !== 'duel' && slug !== 'cheder'} />}
+      {slug !== 'koelet' && slug !== 'dreidel' && slug !== 'duel' && slug !== 'cheder' && <DonateFab label={t('footer.donate')} />}
       <CoinToast />
       <AlarmRinger />
       {/* «Хохма плиа»: на странице игры, открытой из занятия, — дорога обратно */}

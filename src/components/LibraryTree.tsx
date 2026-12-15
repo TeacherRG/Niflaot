@@ -5,7 +5,7 @@ import { TREE, TREE_FOOT, TREE_TOP, type TreeNode } from "../library/tree";
 import {
   book,
   bookLearned,
-  type Lang,
+  libLang,
   type LibBook,
   type LibStore,
   type Library,
@@ -57,8 +57,8 @@ export function LibraryTree({
   /** свёрнута, пока читатель её не раскроет (заголовок и прогресс видны всегда) */
   folded?: boolean;
 }) {
-  const { t, locale } = useI18n();
-  const lang = locale as Lang;
+  const { t, locale, ui } = useI18n();
+  const lang = libLang(ui, locale);
   const [open, setOpen] = useState<string | null>(null);
   const b = open ? book(lib, open) : null;
   const narrow = useNarrow();

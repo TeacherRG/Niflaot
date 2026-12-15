@@ -58,6 +58,7 @@ import {
   shelfBooks,
   shelfOpen,
   whenLabel,
+  libLang,
   type Ctx,
   type Fact,
   type Lang,
@@ -95,8 +96,8 @@ type Run = { kind: 'lesson'; shelf: number; idx: number } | { kind: 'exam'; shel
  * путь «Хочу выучить» — карточки и уроки-игры полки, потом экзамен; путь «Я знаю» — сразу экзамен любой полки.
  */
 export function LibraryPage({ view }: { view?: string }) {
-  const { t, locale } = useI18n();
-  const lang = locale as Lang;
+  const { t, locale, ui } = useI18n();
+  const lang = libLang(ui, locale);
   const kids = useMode() === 'kids';
   const lib = JEWISH;
   // всё, что выучено до повторения выученного (13.12.2026), — в повторение
@@ -227,8 +228,8 @@ function runLabel(lib: Library, run: Run, kids: boolean, t: T, lang: Lang): stri
 }
 
 function Home({ lib, store, kids, due, onRun, onCheck, onStore }: { lib: Library; store: LibStore; kids: boolean; due: number; onRun: (r: Run) => void; onCheck: () => void; onStore: (s: LibStore) => void }) {
-  const { t, locale } = useI18n();
-  const lang = locale as Lang;
+  const { t, locale, ui } = useI18n();
+  const lang = libLang(ui, locale);
   const p = progressOf(lib, store, kids);
   const started = p.learned > 0 || Object.keys(store.l).some((k) => k.startsWith(lib.id + ':')) || Object.keys(store.L ?? {}).some((k) => k.startsWith(lib.id + ':')) || p.exams.some(Boolean) || Object.keys(store.p ?? {}).length > 0;
   const knows = p.passed > 0 || lib.shelves.some((_, i) => placed(store, lib, i, kids));
@@ -353,7 +354,7 @@ function Home({ lib, store, kids, due, onRun, onCheck, onStore }: { lib: Library
                 {s.section && (
                   <li className="lib-section">
                     <small>{t('lib.section')}</small>
-                    <b>{s.section[locale as Lang]}</b>
+                    <b>{s.section[libLang(ui, locale)]}</b>
                   </li>
                 )}
                 <ShelfCard lib={lib} shelf={i} store={store} kids={kids} onRun={onRun} open={i === cur} />
@@ -421,8 +422,8 @@ function LevelLine({ store, onStore }: { store: LibStore; onStore: (s: LibStore)
 
 /** «Книга дня»: one book a day, the same for all; clues one by one — the era, the place, the time, what it is about, the author */
 function BookOfDay({ lib, store, kids, onStore }: { lib: Library; store: LibStore; kids: boolean; onStore: (s: LibStore) => void }) {
-  const { t, locale } = useI18n();
-  const lang = locale as Lang;
+  const { t, locale, ui } = useI18n();
+  const lang = libLang(ui, locale);
   const today = dayNo();
   const { b, opts } = useMemo(() => bookOfDay(lib, kids, today), [lib, kids, today]);
   const done = store.bd?.[`${lib.id}:${today}${kids ? 'k' : ''}`];
@@ -525,8 +526,8 @@ function currentShelf(lib: Library, store: LibStore, kids: boolean) {
 
 /** A shelf: the head with the state in words (always seen); the books in a row of horizontal titles, the lessons and the exam — when opened */
 function ShelfCard({ lib, shelf, store, kids, onRun, open: open0 = false }: { lib: Library; shelf: number; store: LibStore; kids: boolean; onRun: (r: Run) => void; open?: boolean }) {
-  const { t, locale } = useI18n();
-  const lang = locale as Lang;
+  const { t, locale, ui } = useI18n();
+  const lang = libLang(ui, locale);
   const s = lib.shelves[shelf];
   const books = shelfBooks(lib, shelf, kids);
   const open = shelfOpen(store, lib, shelf, kids);
@@ -649,8 +650,8 @@ function ShelfCard({ lib, shelf, store, kids, onRun, open: open0 = false }: { li
 
 /** `#/books/<n>` — all the cards of a shelf, to read and come back to at any time */
 function ShelfView({ lib, shelf, store, kids, onRun }: { lib: Library; shelf: number; store: LibStore; kids: boolean; onRun: (r: Run) => void }) {
-  const { t, locale } = useI18n();
-  const lang = locale as Lang;
+  const { t, locale, ui } = useI18n();
+  const lang = libLang(ui, locale);
   const s = lib.shelves[shelf];
   const books = shelfBooks(lib, shelf, kids);
   return (
@@ -703,8 +704,8 @@ const nextInShelf = (lib: Library, store: LibStore, kids: boolean, shelf: number
 
 /** The card of a book: the spine with the Hebrew title, the name and what it means, the author, when, where, what it is about. */
 function BookCard({ lib, b, kids, learned, compact }: { lib: Library; b: LibBook; kids: boolean; learned?: boolean; compact?: boolean }) {
-  const { t, locale } = useI18n();
-  const lang = locale as Lang;
+  const { t, locale, ui } = useI18n();
+  const lang = libLang(ui, locale);
   return (
     <article className={`lib-card ${tone(lib, b.shelf)}${compact ? ' compact' : ''}`}>
       <div className="lib-card-spine" aria-hidden="true">
@@ -794,8 +795,8 @@ function firstQuestions(run: Run, ctx: Ctx, store: LibStore, today: number): Que
 }
 
 function Session({ run, ctx, store, onStore, onClose, onNext }: { run: Run; ctx: Ctx; store: LibStore; onStore: (s: LibStore) => void; onClose: () => void; onNext: (r: Run) => void }) {
-  const { t, locale } = useI18n();
-  const lang = locale as Lang;
+  const { t, locale, ui } = useI18n();
+  const lang = libLang(ui, locale);
   const { lib, kids } = ctx;
   const exam = run.kind === 'exam';
   const review = run.kind === 'review';
@@ -1150,8 +1151,8 @@ function Session({ run, ctx, store, onStore, onClose, onNext }: { run: Run; ctx:
 
 /** «Впишите автора» — the hard level */
 function TypeAuthor({ lib, q, typed, setTyped, state, onEnter }: { lib: Library; q: Extract<Question, { t: 'type' }>; typed: string; setTyped: (s: string) => void; state: State; onEnter: () => void }) {
-  const { t, locale } = useI18n();
-  const lang = locale as Lang;
+  const { t, locale, ui } = useI18n();
+  const lang = libLang(ui, locale);
   const b = book(lib, q.b);
   return (
     <>
@@ -1176,8 +1177,8 @@ const quoteT = (b: LibBook, lang: Lang) => `«${b.t[lang]}»`;
 
 /** a question with options: the prompt and the buttons */
 function Ask({ lib, q, kids, sel, state, onPick, easy }: { lib: Library; q: Exclude<Question, { t: 'card' } | { t: 'pairs' } | { t: 'order' } | { t: 'type' }>; kids: boolean; sel: string | null; state: State; onPick: (v: string) => void; easy?: boolean }) {
-  const { t, locale } = useI18n();
-  const lang = locale as Lang;
+  const { t, locale, ui } = useI18n();
+  const lang = libLang(ui, locale);
   const right = answerOf(q, lib);
   const cls = (v: string) => `ln-opt lib-opt${sel === v ? ' sel' : ''}${state !== 'answer' && v === right ? ' right' : ''}${state === 'wrong' && sel === v && v !== right ? ' wrong' : ''}`;
   const btn = (v: string, label: ReactNode) => (
@@ -1271,8 +1272,8 @@ function Ask({ lib, q, kids, sel, state, onPick, easy }: { lib: Library; q: Excl
 
 /** «Собери хронологию»: tap the books from the earliest */
 function Order({ lib, q, kids, order, setOrder, state }: { lib: Library; q: Extract<Question, { t: 'order' }>; kids: boolean; order: string[]; setOrder: (o: string[]) => void; state: State }) {
-  const { t, locale } = useI18n();
-  const lang = locale as Lang;
+  const { t, locale, ui } = useI18n();
+  const lang = libLang(ui, locale);
   const truth = byTime(lib, q.ids);
   return (
     <>
@@ -1310,8 +1311,8 @@ function Order({ lib, q, kids, order, setOrder, state }: { lib: Library; q: Extr
 
 /** «Собери пару»: a title, then its author */
 function Pairs({ lib, q, onDone, done }: { lib: Library; q: Extract<Question, { t: 'pairs' }>; onDone: (miss: number) => void; done: boolean }) {
-  const { t, locale } = useI18n();
-  const lang = locale as Lang;
+  const { t, locale, ui } = useI18n();
+  const lang = libLang(ui, locale);
   const [right] = useState(() => [...q.ids].sort((a, b) => book(lib, a).a[lang].localeCompare(book(lib, b).a[lang])));
   const [pick, setPick] = useState<string | null>(null);
   const [paired, setPaired] = useState<string[]>([]);

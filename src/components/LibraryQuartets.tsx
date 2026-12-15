@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
 import { useMode } from '../core/mode';
 import { JEWISH } from '../library/jewish';
-import { whenLabel, type Lang } from '../core/library';
+import { libLang, whenLabel } from '../core/library';
 import { CARD, cardLetter, cardTitle, quartetColor, quartetsOf, type DeckKind } from '../core/libraryQuartets';
 import { HebrewRuns } from './Hebrew';
 import type { CSSProperties } from 'react';
@@ -22,8 +22,8 @@ const PER_PAGE = 9;
  * ложатся сами). Колода — 40 карт (главные книги полок) или 64 (большая).
  */
 export function LibraryQuartets() {
-  const { t, locale } = useI18n();
-  const lang = locale as Lang;
+  const { t, locale, ui } = useI18n();
+  const lang = libLang(ui, locale);
   const kids = useMode() === 'kids';
   const lib = JEWISH;
   const root = useRef<HTMLDivElement>(null);

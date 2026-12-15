@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
-import { Colophon } from './Colophon';
 import { MiniMenorah, StreakPill, useGames } from './GamesList';
 import { HebrewBadge } from './GameKit';
 import './gamesPage.css';
@@ -10,6 +9,7 @@ import './gamesPage.css';
  * `#/games` — «Игры»: every game of the site as a big tile with its name, Hebrew and today's line (владелец, 09.12.2026:
  * «у нас же столько игр — отдельное окно с плитками большими и там название игры»). The «Игры» button beside the dreidel and
  * «Все игры» in the menu lead here. Below — the other daily things to play (gematria of the day, word — picture, the quiz…).
+ * No lead line and no site footer here (owner, 15.12.2026: «Все игры Нифлаот…», «niflaot.app», «©» — «лишние»).
  */
 export function GamesPage() {
   const { t } = useI18n();
@@ -35,7 +35,6 @@ export function GamesPage() {
               מִשְׂחָקִים
             </span>
           </h1>
-          <p className="gm-lead">{t('games.lead')}</p>
         </header>
         <div className="gm-grid">
           {games.map((g, i) => (
@@ -63,7 +62,6 @@ export function GamesPage() {
           ))}
         </div>
       </div>
-      <Colophon />
     </>
   );
 }

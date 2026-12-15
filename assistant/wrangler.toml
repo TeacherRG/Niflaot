@@ -94,5 +94,14 @@ class_name = "DreidelRoom"
 tag = "v6"
 new_sqlite_classes = ["DreidelRoom"]
 
+# «Правда или ложь» вдвоём — комната на два места; что правда, знает только комната.
+[[durable_objects.bindings]]
+name = "DUEL"
+class_name = "DuelRoom"
+
+[[migrations]]
+tag = "v7"
+new_sqlite_classes = ["DuelRoom"]
+
 [triggers]
 crons = ["1 * * * *"]
