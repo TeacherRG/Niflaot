@@ -2,7 +2,7 @@
  * «Наше сообщество» (src/core/community.ts, assistant/src/community.ts): the answer is checked on both ends, with no network —
  * GoatCounter is a stub. Run: npx tsx scripts/check-community.ts (part of `npm run check`).
  */
-import { collect, minutesRoute, MAX_BATCH } from '../assistant/src/community';
+import { collect, HISTORY_MINUTES, minutesRoute, MAX_BATCH } from '../assistant/src/community';
 import { countryName, flag, formatHours, normCommunity } from '../src/core/communityData';
 import { LAND, LATLNG, MAP_H, MAP_W, project } from '../src/core/worldMap';
 
@@ -39,7 +39,7 @@ ok(!calls.some((u) => u.pathname.endsWith('/stats/hits')), 'hours: not from Goat
 ok(JSON.stringify(asked) === '[["2026-12-15","2026-12-09"]]', `hours: our own counter, today and the last 7 days (asked ${JSON.stringify(asked)})`);
 ok(data.countries.map((c) => c.id).join() === 'AT,UA,IL', 'a country shows from 3 devices (LV with 2 stays out), the biggest first, no bad codes');
 ok(data.countriesTotal === 4, 'countriesTotal counts every country with a device (AT, UA, LV, IL; not «xx», not a zero)');
-ok(data.hours.today === 5.7 && data.hours.week === 5.7 && data.hours.all === 113, `hours = minutes / 60, one decimal (got ${JSON.stringify(data.hours)})`);
+ok(data.hours.today === 5.7 && data.hours.week === 5.7 && data.hours.all === Math.round(((6780 + HISTORY_MINUTES) / 60) * 10) / 10, `hours = minutes / 60, one decimal (got ${JSON.stringify(data.hours)})`);
 ok(data.updated === '2026-12-15T13:00:00.000Z', 'counted up to the full hour');
 
 // ── the minutes: a batch is a number 1…MAX_BATCH, nothing else reaches the counter ─────────────────────────────────────────────
@@ -57,7 +57,7 @@ ok(added.length === 1, 'refused batches add nothing');
 
 // ── the site: only a well-formed answer is used ───────────────────────────────────────────────────────────────────────────────
 const good = normCommunity(JSON.parse(JSON.stringify(data)));
-ok(!!good && good.countries.length === 3 && good.hours.all === 113, 'the Worker\'s answer passes the site\'s check');
+ok(!!good && good.countries.length === 3 && good.hours.all === data.hours.all, 'the Worker\'s answer passes the site\'s check');
 ok(normCommunity(null) === null && normCommunity({}) === null && normCommunity('x') === null, 'junk is refused');
 ok(normCommunity({ ...data, countries: [{ id: 'at', count: 5 }] }) === null, 'a country code must be two capitals');
 ok(normCommunity({ ...data, countries: [{ id: 'AT', count: -1 }] }) === null, 'a negative count is refused');

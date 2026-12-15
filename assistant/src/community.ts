@@ -27,6 +27,11 @@ export type MinutesTotals = { today: number; week: number; all: number };
 export type MinutesSource = (today: string, weekStart: string) => Promise<MinutesTotals>;
 /** one batch from a page: the client sends every few minutes, so more than this is not a real batch */
 export const MAX_BATCH = 30;
+/**
+ * The time before our own counter (it started on 15.12.2026): GoatCounter kept only the sessions, not the minutes, so the
+ * owner set an approximate figure — 200 hours (15.12.2026). Added to «all time» only.
+ */
+export const HISTORY_MINUTES = 200 * 60;
 
 const json = (data: unknown, status = 200, extra: Record<string, string> = {}) =>
   new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json', ...extra } });
@@ -79,7 +84,7 @@ export async function collect(env: CommunityEnv, counter: MinutesSource, now = n
     updated: end.toISOString(),
     countries: all.filter((c) => c.count >= MIN_COUNTRY),
     countriesTotal: all.length,
-    hours: { today: round(minutes.today), week: round(minutes.week), all: round(minutes.all) },
+    hours: { today: round(minutes.today), week: round(minutes.week), all: round(minutes.all + HISTORY_MINUTES) },
   };
 }
 
