@@ -49,7 +49,7 @@ export interface CommunityData {
   /** all the countries with a visit, however few */
   countriesTotal: number;
   /** learners: devices that have opened the site, by the `new-device` event (one per device, sent since 04.11.2026), all countries */
-  learners: number;
+  learners: number | null;
   /** visits (pages opened, without the site's own events): today (UTC day), the last 7 days, all time */
   visits: { today: number; week: number; all: number };
   /** hours learned together: today (UTC day), the last 7 days, all time */
@@ -79,15 +79,17 @@ export async function collect(env: CommunityEnv, counter: MinutesSource, now = n
     const t = await gc<{ total?: number }>(env, 'stats/total', { start: from.toISOString(), end: end.toISOString() });
     return Math.max(0, Math.round(t.total ?? 0));
   };
-  const [places, devices, minutes, vToday, vWeek, vAll] = await Promise.all([
+  const [places, minutes, vToday, vWeek, vAll] = await Promise.all([
     gc<{ stats?: Stat[] }>(env, 'stats/locations', { start: since.toISOString(), end: end.toISOString(), limit: '100' }),
-    gc<{ stats?: Stat[] }>(env, 'stats/locations', { start: since.toISOString(), end: end.toISOString(), limit: '100', include_paths: 'new-device', path_by_name: 'true' }),
     counter(day(today), day(week)),
     visitsSince(today),
     visitsSince(week),
     visitsSince(since),
   ]);
 
+  // learners — after the others: GoatCounter takes about 4 requests a second, and a failure here does not spoil the rest
+  await new Promise((r) => setTimeout(r, 1100));
+  const devices = await gc<{ stats?: Stat[] }>(env, 'stats/locations', { start: since.toISOString(), end: end.toISOString(), limit: '100', include_paths: 'new-device', path_by_name: 'true' }).catch(() => null);
   const all = (places.stats ?? [])
     .filter((s) => /^[A-Z]{2}$/.test(s.id ?? '') && (s.count ?? 0) > 0)
     .map((s) => ({ id: s.id as string, count: s.count as number }))
@@ -100,7 +102,7 @@ export async function collect(env: CommunityEnv, counter: MinutesSource, now = n
     updated: end.toISOString(),
     countries: all.filter((c) => c.count >= MIN_COUNTRY).slice(0, MAX_COUNTRIES),
     countriesTotal: all.length,
-    learners: (devices.stats ?? []).reduce((n, s) => n + (typeof s.count === 'number' && s.count > 0 ? s.count : 0), 0),
+    learners: devices ? (devices.stats ?? []).reduce((n, s) => n + (typeof s.count === 'number' && s.count > 0 ? s.count : 0), 0) : null,
     visits: { today: vToday, week: Math.max(vWeek, vToday), all: Math.max(vAll, vWeek) },
     hours: { today: round(minutes.today), week: round(minutes.week + early * HISTORY_DAY_MINUTES), all: round(minutes.all + HISTORY_MINUTES) },
   };
