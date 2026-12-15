@@ -5,14 +5,13 @@
  */
 import { useEffect } from 'react';
 import { useI18n } from '../i18n';
-import { normStore, type Pron } from '../core/cheder';
+import { memoFile, normStore, type Pron } from '../core/cheder';
 import { ChederTitle } from './ChederTitle';
 import { ChederAbc } from './ChederAbc';
 import './chederPage.css';
 
 export type PrintKind = 'memo' | 'tanya' | 'abc';
 export const PRINT_KINDS: PrintKind[] = ['memo', 'tanya', 'abc'];
-export const MEMO_FILE = 'cheder/ahnasat-le-cheder.jpg';
 /** подпись внизу каждого листа */
 export const PRINT_SIGN = '© niflaot.app';
 
@@ -56,7 +55,7 @@ export function ChederPrint({ kind }: { kind: PrintKind }) {
       <div className={`chp-sheet chp-${kind}`}>
         <div className="chp-body">
           {kind === 'memo' ? (
-            <img src={`/${MEMO_FILE}`} alt={TX.memo[lang]} />
+            <img src={`/${memoFile(lang)}`} alt={TX.memo[lang]} />
           ) : kind === 'tanya' ? (
             <ChederTitle lang={lang} pron={p} dove={() => {}} print />
           ) : (

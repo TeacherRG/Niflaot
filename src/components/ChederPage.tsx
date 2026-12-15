@@ -47,13 +47,13 @@ import {
   type L3,
   type Line,
   type Step,
+  memoFile,
 } from '../core/cheder';
 import { hasVoice, onSpeaking, say, setPron, stopCheder } from '../core/chederSpeech';
 import { celebrate, feedback } from '../core/fx';
 import { useHeVoice } from '../core/heSpeech';
 import { ChederAbc } from './ChederAbc';
 import './chederPage.css';
-import { MEMO_FILE } from './ChederPrint';
 import { PaintLetter } from './ChederPaint';
 
 const KEY = 'niflaot:cheder';
@@ -1582,7 +1582,7 @@ function ParentPanel({
 function Downloads({ lang }: { lang: Lang }) {
   const tr = (k: keyof typeof T) => T[k][lang];
   const items = [
-    { kind: 'memo', t: tr('dlMemo'), p: tr('dlMemoP'), thumb: <img src={`/${MEMO_FILE.replace('.jpg', '-thumb.webp')}`} alt="" />, file: `/${MEMO_FILE}` },
+    { kind: 'memo', t: tr('dlMemo'), p: tr('dlMemoP'), thumb: <img src={`/${memoFile(lang).replace('.jpg', '-thumb.webp')}`} alt="" />, file: `/${memoFile(lang)}` },
     { kind: 'tanya', t: tr('dlTanya'), p: tr('dlTanyaP'), thumb: <span style={{ color: '#2563eb' }}>תניא</span> },
     { kind: 'abc', t: tr('dlAbc'), p: tr('dlAbcP'), thumb: <span><span style={{ color: '#dc2626' }}>א</span><span style={{ color: '#2563eb' }}>בּ</span></span> },
   ];
@@ -1599,7 +1599,7 @@ function Downloads({ lang }: { lang: Lang }) {
             <small>{x.p}</small>
             <div className="chd-dl-btns">
               {x.file && (
-                <a className="btn" href={x.file} download="ahnasat-le-cheder.jpg">
+                <a className="btn" href={x.file} download={x.file?.split('/').pop()}>
                   {tr('download')}
                 </a>
               )}

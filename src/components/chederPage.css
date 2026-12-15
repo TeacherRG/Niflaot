@@ -662,3 +662,24 @@ button.chd-starcount { cursor: pointer; font: inherit; font-size: 20px; color: i
 .chd-paint-colors { flex: none; display: flex; gap: 8px; justify-content: center; }
 .chd-paint-color { width: 44px; height: 44px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px #cbd5e1; cursor: pointer; }
 .chd-paint-color.on { box-shadow: 0 0 0 3px #1f2a44; transform: scale(1.08); }
+
+/* «Стихи» — плитки одного размера, все на экране (владелец, 15.12.2026: «сделай плитки равномерными»):
+   три ряда равной высоты — два стиха, просьба во всю ширину, две карточки «Слушаем»; боком — два ряда */
+.chd-verses { height: 100%; min-height: 0; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.chd-vcard,
+.chd-vcard.side { min-height: 0; margin: 0; overflow: hidden; flex-direction: column; flex-wrap: nowrap; gap: 4px; padding: 6px 8px; }
+.chd-vcard .chd-vemoji,
+.chd-vcard.side .chd-vemoji { font-size: min(7cqh, 13cqw); }
+.chd-vcard .chd-vhe,
+.chd-vcard.side .chd-vhe { font-size: max(16px, min(4.2cqh, 5.2cqw)); }
+.chd-vcard .chd-vstars { font-size: min(18px, 3cqh); }
+.chd-vcard small { font-size: min(15px, 2.6cqh); }
+@media (max-height: 520px) {
+  .chd-verses { grid-template-rows: repeat(2, minmax(0, 1fr)); }
+  .chd-vcard .chd-vemoji,
+  .chd-vcard.side .chd-vemoji { font-size: min(10cqh, 6cqw); }
+  .chd-vcard .chd-vhe,
+  .chd-vcard.side .chd-vhe { font-size: max(15px, min(6.5cqh, 3cqw)); }
+  .chd-vcard .chd-vstars { font-size: min(18px, 6cqh); }
+  .chd-vcard small { font-size: min(15px, 5cqh); }
+}
