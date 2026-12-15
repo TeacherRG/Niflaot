@@ -28,7 +28,7 @@ export const setVibe = (on: boolean) => set(VIBE_KEY, on);
 /** the device can vibrate at all (no button otherwise) */
 export const canVibe = () => typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
 
-export type Fx = 'right' | 'wrong' | 'pair' | 'combo' | 'finish' | 'perfect' | 'goal';
+export type Fx = 'right' | 'wrong' | 'pair' | 'combo' | 'finish' | 'perfect' | 'goal' | 'tick' | 'urgent' | 'go' | 'lock' | 'pop';
 
 /** the notes of each sound: [Hz, start s, length s] */
 const NOTES: Record<Fx, [number, number, number][]> = {
@@ -65,6 +65,18 @@ const NOTES: Record<Fx, [number, number, number][]> = {
     [1175, 0.24, 0.16],
     [1568, 0.36, 0.5],
   ],
+  // a clock and a start (owner, 15.12.2026: «звуковые эффекты, отсчёт времени» — «Правда или ложь»)
+  tick: [[880, 0, 0.05]],
+  urgent: [[1320, 0, 0.09]],
+  go: [
+    [523, 0, 0.12],
+    [1047, 0.12, 0.32],
+  ],
+  lock: [
+    [440, 0, 0.07],
+    [587, 0.05, 0.1],
+  ],
+  pop: [[1175, 0, 0.08]],
 };
 
 const VIBES: Record<Fx, number | number[]> = {
@@ -75,6 +87,11 @@ const VIBES: Record<Fx, number | number[]> = {
   finish: [30, 60, 30, 60, 90],
   perfect: [30, 50, 30, 50, 30, 50, 120],
   goal: [40, 60, 40, 60, 140],
+  tick: 0,
+  urgent: 8,
+  go: 25,
+  lock: 12,
+  pop: 0,
 };
 
 let audio: AudioContext | null = null;
@@ -83,19 +100,31 @@ function play(fx: Fx, pitch = 1) {
     audio ??= new AudioContext();
     const a = audio;
     const now = a.currentTime;
+    const vol = fx === 'tick' || fx === 'pop' ? 0.06 : 0.14;
     for (const [f, at, len] of NOTES[fx]) {
       const o = a.createOscillator();
       const g = a.createGain();
       o.frequency.value = f * pitch;
       o.type = fx === 'wrong' ? 'triangle' : 'sine';
       g.gain.setValueAtTime(0.0001, now + at);
-      g.gain.exponentialRampToValueAtTime(0.14, now + at + 0.02);
+      g.gain.exponentialRampToValueAtTime(vol, now + at + 0.02);
       g.gain.exponentialRampToValueAtTime(0.0001, now + at + len);
       o.connect(g).connect(a.destination);
       o.start(now + at);
       o.stop(now + at + len + 0.02);
     }
   } catch {}
+}
+
+/** Only the sound (and a light vibration, if any) — the clock, a start, a locked answer: nothing flashes. */
+export function sfx(fx: Fx) {
+  if (soundOn()) play(fx);
+  const v = VIBES[fx];
+  if (v && vibeOn() && canVibe()) {
+    try {
+      navigator.vibrate(v);
+    } catch {}
+  }
 }
 
 /**

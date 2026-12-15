@@ -5,7 +5,8 @@
  * page is hidden. The server (assistant/src/community.ts) adds them to one counter per day — no device, no account, no page.
  * Not sent: what isn't sent yet waits on the device (`niflaot:active-min`), a batch at most `MAX` minutes.
  */
-const ASSISTANT_URL: string = import.meta.env.VITE_ASSISTANT_URL ?? '';
+// `import.meta.env` is undefined under tsx (the checks import this through analytics.ts)
+const ASSISTANT_URL: string = import.meta.env?.VITE_ASSISTANT_URL ?? '';
 
 const KEY = 'niflaot:active-min';
 const BATCH = 5;

@@ -1,0 +1,158 @@
+/**
+ * «Правда или ложь» на сайте: колоды, комната вдвоём на сервере (assistant/src/duel.ts) и игра на этом устройстве
+ * (одному или вдвоём на одном телефоне) — по одним правилам src/core/duel.ts. id игрока и имя — в localStorage,
+ * по коду комнаты: перезагрузка возвращает в ту же игру.
+ */
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { again, answer, duelView, join, newDuel, react, ready, tick, type Duel, type DuelView } from './duel';
+import { validDeck, type QuizDeck } from './quizGame';
+import type { DeckInfo } from './quizDecks';
+import { readJSON as read, writeJSON as write } from './storage';
+
+const BASE: string = (import.meta.env.VITE_ASSISTANT_URL ?? '').replace(/\/$/, '');
+export const duelOnline = () => !!BASE;
+const PLAYER = 'niflaot:duel-player';
+const SET = 'niflaot:duel-set';
+
+const root = () => (import.meta.env.DEV ? import.meta.env.BASE_URL : new URL('..', import.meta.url).href).replace(/\/?$/, '/');
+
+/** Колоды — те же, что у «Викторины вместе» (`/quiz/index.json`): детям — Тора и своя «Еврейская библиотека». */
+export async function loadDuelDecks(adults: boolean): Promise<DeckInfo[]> {
+  const res = await fetch(`${root()}quiz/index.json`, { cache: 'no-cache' });
+  if (!res.ok) throw new Error(`quiz index: ${res.status}`);
+  const all = (await res.json()) as DeckInfo[];
+  const today = new Date().toLocaleDateString('sv');
+  const books = (d: DeckInfo) => d.kind !== 'books' || (d.id === 'books-kids') === !adults;
+  // the children: the Torah, their books, letters, gematria and the easy words
+  const kids = (d: DeckInfo) => ['torah', 'books', 'letters', 'gematria'].includes(d.kind) || d.id === 'words-1';
+  return all.filter((d) => (adults || kids(d)) && books(d) && (!d.from || d.from <= today)).reverse();
+}
+
+/** Колода целиком — для игры на этом устройстве. */
+export async function loadDeck(id: string, lang: string): Promise<QuizDeck> {
+  const res = await fetch(`${root()}quiz/${lang}/${id}.json`);
+  const d = res.ok ? validDeck(await res.json()) : null;
+  if (!d) throw new Error('deck');
+  const today = new Date().toLocaleDateString('sv');
+  d.questions = d.questions.filter((q) => !q.d || q.d <= today);
+  return d;
+}
+
+/** Последний выбор: колода, режим, имена — только на этом устройстве. */
+export interface DuelSet {
+  deck?: string;
+  names?: [string, string];
+}
+export const duelSet = () => read<DuelSet>(SET, {});
+export const saveDuelSet = (s: DuelSet) => write(SET, { ...duelSet(), ...s });
+
+export async function createDuel(deck: string, lang: string): Promise<string> {
+  const res = await fetch(`${BASE}/duel/new`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ deck, lang, today: new Date().toLocaleDateString('sv') }) });
+  if (!res.ok) throw new Error(`duel/new: ${res.status}`);
+  return ((await res.json()) as { code: string }).code;
+}
+
+/** id игрока в этой комнате и имя, которое он вводил в прошлый раз. */
+export function duelPlayer(code: string): { pid: string; name: string } {
+  const p = read<{ code?: string; pid?: string; name?: string }>(PLAYER, {});
+  if (p.code === code && p.pid) return { pid: p.pid, name: p.name ?? '' };
+  const pid = Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => (b % 36).toString(36)).join('');
+  write(PLAYER, { code, pid, name: p.name ?? '' });
+  return { pid, name: p.name ?? '' };
+}
+export const rememberDuelName = (code: string, pid: string, name: string) => write(PLAYER, { code, pid, name });
+
+export type Status = 'connecting' | 'open' | 'lost' | 'closed';
+
+/** Связь с комнатой: вид, отправка, состояние; обрыв — переподключение, возвращение на вкладку — сразу. */
+export function useDuelRoom(code: string, pid: string) {
+  const [view, setView] = useState<DuelView | null>(null);
+  const [status, setStatus] = useState<Status>('connecting');
+  const [error, setError] = useState('');
+  const offset = useRef(0);
+  const ws = useRef<WebSocket | null>(null);
+  useEffect(() => {
+    let alive = true;
+    let tries = 0;
+    let ever = false;
+    let timer: ReturnType<typeof setTimeout>;
+    const connect = () => {
+      const s = new WebSocket(`${BASE.replace(/^http/, 'ws')}/duel/ws/${code}?pid=${pid}`);
+      ws.current = s;
+      s.onopen = () => {
+        tries = 0;
+        ever = true;
+        setStatus('open');
+      };
+      s.onmessage = (e) => {
+        const m = JSON.parse(String(e.data));
+        if (m.error) return setError(String(m.error));
+        offset.current = m.now - Date.now();
+        setError('');
+        setView(m);
+      };
+      s.onclose = (e) => {
+        if (!alive) return;
+        if (e.code === 4000 || (!ever && tries >= 2)) return setStatus('closed');
+        setStatus(ever ? 'lost' : 'connecting');
+        timer = setTimeout(connect, Math.min(15000, 1000 * 2 ** tries++));
+      };
+    };
+    connect();
+    const wake = () => {
+      if (document.visibilityState === 'visible' && ws.current && ws.current.readyState > 1) {
+        clearTimeout(timer);
+        connect();
+      }
+    };
+    document.addEventListener('visibilitychange', wake);
+    return () => {
+      alive = false;
+      clearTimeout(timer);
+      document.removeEventListener('visibilitychange', wake);
+      ws.current?.close();
+    };
+  }, [code, pid]);
+  const send = useCallback((m: object) => {
+    if (ws.current?.readyState === 1) ws.current.send(JSON.stringify(m));
+  }, []);
+  return { view, status, error, send, offset };
+}
+
+export const LOCAL_PIDS = ['a', 'b'] as const;
+
+/**
+ * Игра на этом устройстве — одному или вдвоём на одном телефоне: та же комната, что на сервере, но в памяти страницы;
+ * таймер — по часам устройства. `act(pid, сообщение)` — как сообщение по WebSocket.
+ */
+export function useLocalDuel(deck: QuizDeck | null, names: string[], solo: boolean) {
+  const duel = useRef<Duel | null>(null);
+  const [, setN] = useState(0);
+  const bump = () => setN((n) => n + 1);
+  useEffect(() => {
+    if (!deck) return;
+    const now = Date.now();
+    const d = newDuel('LOCAL', '', deck, now, Math.random, solo);
+    names.forEach((n, k) => join(d, LOCAL_PIDS[k], n, now));
+    duel.current = d;
+    bump();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [deck, solo]);
+  useEffect(() => {
+    const t = setInterval(() => {
+      const d = duel.current;
+      if (d && tick(d, Date.now())) bump();
+    }, 250);
+    return () => clearInterval(t);
+  }, []);
+  const act = useCallback((pid: string, m: { t: string; i?: number; v?: boolean; e?: number }) => {
+    const d = duel.current;
+    if (!d) return;
+    const now = Date.now();
+    const ok =
+      m.t === 'answer' ? answer(d, pid, m.i, m.v, now) : m.t === 'next' ? ready(d, pid, m.i, now) : m.t === 'again' ? again(d, pid, now) : m.t === 'react' ? react(d, pid, m.e, now) : false;
+    if (ok) bump();
+  }, []);
+  const viewOf = (pid: string) => (duel.current ? duelView(duel.current, Date.now(), pid) : null);
+  return { viewOf, act, ready: !!duel.current };
+}
