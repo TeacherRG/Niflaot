@@ -55,7 +55,7 @@ export function ModePicker() {
     document.title = `${t('mode.title')} · ${t('app.title')}`;
   }, [t]);
 
-  const start = () => {
+  const start = (toMy = false) => {
     if (!mode) return;
     if (level) setHebrewLevel(level);
     // Tanya and «Мишне Тора» — Hebrew only: not kept for one who doesn't know the letters (src/core/hebrewOnly.ts)
@@ -65,6 +65,11 @@ export function ModePicker() {
     } catch {}
     setMode(mode);
     window.scrollTo(0, 0);
+    // «Мои разделы» instead of the home page: the answers are kept, the tour of the home controls is not started
+    if (toMy) {
+      location.hash = '#/my';
+      return;
+    }
     // the home page opens with the short tour of its controls (src/core/tour.ts)
     startTour();
   };
@@ -156,9 +161,16 @@ export function ModePicker() {
           </>
         )}
         <button className="mode-skip" type="button" onClick={skipCourses}>{t('courses.skip')}</button>
-        <button className="btn mode-start" disabled={!mode} onClick={start}>
+        <button className="btn mode-start" disabled={!mode} onClick={() => start()}>
           {t('mode.start')} →
         </button>
+        <section className="mode-my" aria-labelledby="mode-my-h">
+          <h2 id="mode-my-h">{t('mode.myT')}</h2>
+          <p>{t('mode.myP')}</p>
+          <button className="btn ghost" type="button" disabled={!mode} onClick={() => start(true)}>
+            {t('my.title')} →
+          </button>
+        </section>
         <p className="mode-note">{t('mode.note')}</p>
       </main>
       <Colophon />
