@@ -10,6 +10,7 @@ import { ABC_TABLE, NIKUD_TABLE, nikudExample, nikudOf, shownName, shownSound, t
 import type { Pron } from '../core/cheder';
 import { say, stopCheder } from '../core/chederSpeech';
 import { ChederTitle } from './ChederTitle';
+import { PaintLetter } from './ChederPaint';
 
 type Lang = 'ru' | 'en' | 'de';
 const TX = {
@@ -20,6 +21,9 @@ const TX = {
   sound: { ru: 'Звук', en: 'Sound', de: 'Laut' },
   again: { ru: 'Ещё раз', en: 'Again', de: 'Nochmal' },
   close: { ru: 'Назад к таблице', en: 'Back to the table', de: 'Zurück zur Tabelle' },
+  paint: { ru: 'Разукрасить', en: 'Colour it', de: 'Ausmalen' },
+  paintIt: { ru: 'Разукрась букву пальчиком', en: 'Colour the letter with your finger', de: 'Mal den Buchstaben mit dem Finger an' },
+  done: { ru: 'Готово!', en: 'Done!', de: 'Fertig!' },
 } as const;
 const KEY = 'niflaot:cheder-abc';
 
@@ -44,6 +48,7 @@ export function ChederAbc({ lang, pron, dove, print }: { lang: Lang; pron: Pron;
     }
   });
   const [big, setBig] = useState<Big | null>(null);
+  const [painting, setPainting] = useState(false);
   useEffect(
     () => () => {
       run++;
@@ -54,6 +59,7 @@ export function ChederAbc({ lang, pron, dove, print }: { lang: Lang; pron: Pron;
     run++;
     stopCheder();
     setBig(null);
+    setPainting(false);
     setTab(t);
     try {
       localStorage.setItem(KEY, t);
@@ -70,6 +76,7 @@ export function ChederAbc({ lang, pron, dove, print }: { lang: Lang; pron: Pron;
     run++;
     stopCheder();
     setBig(null);
+    setPainting(false);
   };
 
   return (
@@ -120,7 +127,19 @@ export function ChederAbc({ lang, pron, dove, print }: { lang: Lang; pron: Pron;
             </div>
           </section>
 
-          {big && (
+          {big && painting && big.k === 'l' && (
+            <div className="abc-big abc-paint" role="dialog" aria-modal="true">
+              <div className="abc-paint-area">
+                <PaintLetter key={big.l.g} he={big.l.g} label={TX.paintIt[lang]} onDone={() => {}} />
+              </div>
+              <div className="abc-big-btns">
+                <button type="button" className="btn chd-btn" onClick={() => setPainting(false)}>
+                  ✓ {TX.done[lang]}
+                </button>
+              </div>
+            </div>
+          )}
+          {big && !painting && (
             <div className="abc-big" role="dialog" aria-modal="true" onClick={close}>
               <div className="abc-big-glyph he" lang="he" dir="rtl" style={{ color: big.k === 'l' ? big.l.color : big.n.color }}>
                 {big.k === 'l' ? big.l.g : nikudExample(big.n)}
@@ -142,6 +161,19 @@ export function ChederAbc({ lang, pron, dove, print }: { lang: Lang; pron: Pron;
                 >
                   🔊 {TX.again[lang]}
                 </button>
+                {big.k === 'l' && (
+                  <button
+                    type="button"
+                    className="btn ghost chd-btn"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      stopCheder();
+                      setPainting(true);
+                    }}
+                  >
+                    🎨 {TX.paint[lang]}
+                  </button>
+                )}
                 <button type="button" className="btn chd-btn" onClick={close}>
                   ↩ {TX.close[lang]}
                 </button>

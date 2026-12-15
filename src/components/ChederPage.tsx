@@ -80,6 +80,7 @@ const T: Record<string, L3> = {
   },
   letters: { ru: 'Буквы', en: 'Letters', de: 'Buchstaben' },
   painted: { ru: 'Готово!', en: 'Done!', de: 'Fertig!' },
+  paintBtn: { ru: 'Разукрасить', en: 'Colour it', de: 'Ausmalen' },
   paintIt: { ru: 'Разукрась букву пальчиком', en: 'Colour the letter with your finger', de: 'Mal den Buchstaben mit dem Finger an' },
   downloads: { ru: 'Загрузки для родителей', en: 'Downloads for parents', de: 'Downloads für Eltern' },
   dlMemo: { ru: 'Памятка «Ахнасат ле-хедер»', en: 'Leaflet «Hachnasat le-Cheder»', de: 'Merkblatt «Hachnasat le-Cheder»' },
@@ -576,7 +577,28 @@ function Lesson({
     const cur = peekRef.current ?? baseIdx();
     showWord(Math.max(0, Math.min(last, cur + d)), d);
   };
+  /*
+   * «🎨 Разукрасить» — у каждой буквы на экране, в любой момент (владелец, 15.12.2026: «нет кнопок разукрасить, то показывает, то убирает»):
+   * занятие встаёт на паузу, как при листании, буква — на всю сцену; «Готово!» — назад к букве, «Дальше заниматься» — к занятию.
+   */
+  const [free, setFree] = useState<string | null>(null);
+  const paintNow = () => {
+    if (!items) return;
+    const i = peekRef.current ?? baseIdx();
+    if (!items[i]?.letter) return;
+    if (peekRef.current === null) showWord(i, 1);
+    sayRun++;
+    stopCheder();
+    setFree(items[i].he);
+  };
+  const paintDone = () => {
+    const he = free;
+    setFree(null);
+    const i = CH_LETTERS.findIndex((l) => l.he === he);
+    if (i >= 0) update((s) => markPainted(s, i));
+  };
   const resume = () => {
+    setFree(null);
     sayRun++;
     stopCheder();
     peekRef.current = null;
@@ -731,7 +753,18 @@ function Lesson({
           </div>
         </div>
       ) : (
-        <Stage ui={ui} onAnswer={(id) => answer.current?.(id)} words={items} peek={peek} onMove={move} onResume={resume} tr={tr} />
+        <Stage
+          ui={ui}
+          onAnswer={(id) => answer.current?.(id)}
+          words={items}
+          peek={peek}
+          onMove={move}
+          onResume={resume}
+          tr={tr}
+          free={free}
+          onPaint={paintNow}
+          onPainted={paintDone}
+        />
       )}
     </section>
   );
@@ -745,7 +778,13 @@ function Stage({
   onMove,
   onResume,
   tr,
+  free,
+  onPaint,
+  onPainted,
 }: {
+  free: string | null;
+  onPaint: () => void;
+  onPainted: () => void;
   ui: Ui;
   onAnswer: (id: string) => void;
   words: Word[] | null;
@@ -793,12 +832,32 @@ function Stage({
       </button>
     </>
   );
+  const paintBtn = (
+    <button type="button" className="chd-paint-btn" onClick={onPaint}>
+      <span aria-hidden="true">🎨</span> {tr('paintBtn')}
+    </button>
+  );
+  if (free) {
+    return (
+      <div className="chd-stage">
+        <div className="chd-show">
+          <PaintLetter key={free} he={free} label={tr('paintIt')} onDone={() => {}} />
+        </div>
+        <div className="chd-btns">
+          <button type="button" className="btn chd-btn" onClick={onPainted}>
+            ✓ {tr('painted')}
+          </button>
+        </div>
+      </div>
+    );
+  }
   if (words && peek) {
     const w = words[peek.i];
     return (
       <div className="chd-stage">
         <div className="chd-show chd-swipe" {...swipe} aria-label={tr('swipe')}>
           {arrows}
+          {w.letter && paintBtn}
           {w.emoji && (
             <div className="chd-emoji" aria-hidden="true">
               {w.emoji}
@@ -839,6 +898,7 @@ function Stage({
     <div className="chd-stage">
       <div className={`chd-show${words ? ' chd-swipe' : ''}`} {...swipe}>
         {!ui.opts && !ui.paint && arrows}
+        {words && ui.letter && ui.big && !ui.opts && !ui.paint && paintBtn}
         {ui.paint && <PaintLetter key={ui.paint} he={ui.paint} label={tr('paintIt')} onDone={() => onAnswer('painted')} />}
         {ui.emoji && (
           <div className="chd-emoji" aria-hidden="true">

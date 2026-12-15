@@ -683,3 +683,26 @@ button.chd-starcount { cursor: pointer; font: inherit; font-size: 20px; color: i
   .chd-vcard .chd-vstars { font-size: min(18px, 6cqh); }
   .chd-vcard small { font-size: min(15px, 5cqh); }
 }
+
+/* «🎨 Разукрасить» — у каждой буквы на сцене (владелец, 15.12.2026) */
+.chd-paint-btn {
+  position: absolute;
+  top: 10px;
+  inset-inline-start: 10px;
+  z-index: 3;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 2px solid #f0c75e;
+  background: #fff7e0;
+  color: #5b3a00;
+  font: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  box-shadow: 0 3px 0 #e2b54a;
+  cursor: pointer;
+}
+.chd-paint-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #e2b54a; }
+.chd-show { position: relative; }
+.abc-paint { cursor: default; }
+.abc-paint-area { flex: 1 1 0; min-height: 0; width: 100%; display: flex; flex-direction: column; container-type: size; }
