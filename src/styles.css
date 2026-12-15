@@ -6033,4 +6033,11 @@ html.tabbed .sec-bar{bottom:calc(72px + var(--sab, 0px))}
 /* четыре вкладки ленты: шире места — прокрутка вбок, кнопка паузы их не закрывает */
 .a-tick-lead .a-tick-switch{flex:1 1 auto;overflow-x:auto;scrollbar-width:none}
 .a-tick-lead .a-tick-switch::-webkit-scrollbar{display:none}
-@media (min-width:641px){.a-tick-lead .a-tick-switch button{padding:5px 10px;font-size:14px}}
+@media (min-width:641px){.a-tick-lead .a-tick-switch button{padding:5px 9px;font-size:14px}}
+.a-tick-short{display:none}
+@media (max-width:640px){
+  .a-tick-lead .a-tick-full{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .a-tick-lead .a-tick-short{display:inline}
+  .a-tick-lead .a-tick-ico{display:none}
+  .a-tick-lead .a-tick-switch button{padding:4px 6px}
+}

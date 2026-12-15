@@ -196,7 +196,9 @@ function AdultsHome() {
 type TickerKind = 'community' | 'gematria' | 'words' | 'verse';
 const TICKER_KEY = 'niflaot:home-ticker';
 const TICKERS: readonly TickerKind[] = ['community', 'gematria', 'words', 'verse'];
-const TICKER_LABEL = { community: 'community.title', gematria: 'home.gematria', words: 'words.mine', verse: 'home.myVerse' } as const;
+const TICKER_LABEL = { community: 'community.tab', gematria: 'home.gematria', words: 'words.mine', verse: 'home.myVerse' } as const;
+/** on a phone the four tabs fit in one line: «Слова», «Стих» (owner, 15.12.2026: «чтобы поместилось название сообщество») */
+const TICKER_SHORT: Partial<Record<TickerKind, 'home.tickWordsS' | 'home.tickVerseS'>> = { words: 'home.tickWordsS', verse: 'home.tickVerseS' };
 /** the feed changes by itself (owner, 15.12.2026): each tab stays 3 hours, the next visit after that shows the next one */
 const TICKER_HOURS = 3;
 const tickerSlot = (now = Date.now()) => Math.floor(now / (TICKER_HOURS * 3600_000));
@@ -251,8 +253,17 @@ function HomeTicker() {
         <div className="a-tick-switch" role="group" aria-label={t('home.tickerChoose')}>
           {TICKERS.map((k) => (
             <button key={k} type="button" aria-pressed={kind === k} onClick={() => choose(k)}>
-              {k === 'community' && <span aria-hidden="true">🌍 </span>}
-              {t(TICKER_LABEL[k])}
+              {k === 'community' && <span className="a-tick-ico" aria-hidden="true">🌍 </span>}
+              {TICKER_SHORT[k] ? (
+                <>
+                  <span className="a-tick-full">{t(TICKER_LABEL[k])}</span>
+                  <span className="a-tick-short" aria-hidden="true">
+                    {t(TICKER_SHORT[k])}
+                  </span>
+                </>
+              ) : (
+                t(TICKER_LABEL[k])
+              )}
             </button>
           ))}
         </div>
