@@ -4007,7 +4007,7 @@ const de: Messages = {
   'qt.lv2': "Kenner — mit dem Titel: «Hast du das Tanja?» Keine Codes.",
   'qt.lv3': "Weiser — mit einer Tatsache aus der Beschreibung, dem Datum, dem Ort oder dem Inhalt, ohne den Titel zu nennen: „Das Buch des Alter Rebbe, dessen erster Teil Buch des mittleren Menschen heißt?“ oder „Das Gesetzbuch, das der Alter Rebbe schrieb?“. Fragst du ungenau, ist der Nächste dran.",
   'qt.fishH': "Einfache Variante (für die Familie / für Jüngere)",
-  'qt.fish': "Nimm nur die Quartette 1 bis 12 (48 Karten) — die Grundbücher der jüdischen Tradition, die die ganze Familie kennt.",
+  'qt.fish': "Nimm nur die Quartette 1 bis 12 (48 Karten) — die Grundbücher der jüdischen Tradition, die die ganze Familie kennt. Leg vor dem Spiel die Karten mit den Nummern 13–18 beiseite.",
   'qt.title': "Quartett — ein Kartenspiel",
   'qt.lead': "Die jüdische Bibliothek als Karten: {cards} Karten, {quartets} Quartette. Jedes Quartett hat ein Thema und eine Farbe, jede Karte einen Code in der Ecke (6C). Drucke sie aus, schneide sie aus — und spiele mit der Familie oder der Klasse.",
   'qt.deck': "Spiel",

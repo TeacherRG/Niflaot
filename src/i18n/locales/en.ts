@@ -4007,7 +4007,7 @@ const en: Messages = {
   'qt.lv2': "Expert — by the title: «Do you have the Tanya?» No codes.",
   'qt.lv3': "Sage — by a fact from the description, the date, the place or the content, without saying the title: “The Alter Rebbe’s book whose first part is called the Book of the Intermediate Man?” or “The code of law the Alter Rebbe wrote?”. Ask imprecisely — and the turn passes on.",
   'qt.fishH': "Simplified version (family / for younger players)",
-  'qt.fish': "Use only quartets 1 to 12 (48 cards) — the basic books of the Jewish tradition, familiar to the whole family.",
+  'qt.fish': "Use only quartets 1 to 12 (48 cards) — the basic books of the Jewish tradition, familiar to the whole family. Before playing, remove the cards numbered 13–18 from the deck.",
   'qt.title': "Quartets — a card game",
   'qt.lead': "The Jewish Library in cards: {cards} cards, {quartets} quartets. Every quartet has its own theme and color, every card a code in the corner (6C). Print, cut along the lines — and play with the family or the class.",
   'qt.deck': "Deck",
