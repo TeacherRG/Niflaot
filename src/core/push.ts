@@ -127,7 +127,9 @@ async function savePrefs(lang: Locale) {
   // hour, tz, api, key — for «pushsubscriptionchange» in public/sw.js: the browser replaced the subscription → the worker tells the server itself
   const s = saved();
   const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
-  await c.put(PREFS, new Response(JSON.stringify({ lang, hour: s?.hour, tz, api: ASSISTANT_URL, key: serverKey, mode: currentMode(), wordsDue: wordsDue(), wordsKnownDue: wordsDue(true), zip: zipReminder(localStorage.getItem(ZIP_KEY)), games: dayGamesReminder((k) => localStorage.getItem(k)), anchor: saved()?.anchor, study: streakForReminder() }), { headers: { 'Content-Type': 'application/json' } }));
+  // the coming fasts with their times in the reader's city: «Завтра пост с … до …» (public/sw.js)
+  const fasts = await import('./fastTimes').then((m) => m.fastTimes()).catch(() => []);
+  await c.put(PREFS, new Response(JSON.stringify({ fasts, lang, hour: s?.hour, tz, api: ASSISTANT_URL, key: serverKey, mode: currentMode(), wordsDue: wordsDue(), wordsKnownDue: wordsDue(true), zip: zipReminder(localStorage.getItem(ZIP_KEY)), games: dayGamesReminder((k) => localStorage.getItem(k)), anchor: saved()?.anchor, study: streakForReminder() }), { headers: { 'Content-Type': 'application/json' } }));
 }
 
 /**
@@ -250,7 +252,7 @@ export async function pushLanguage(lang: Locale) {
 
 // the mode changed («Режим · сменить»), or the words of «Мои слова» did: the next messages know it
 if (typeof window !== 'undefined')
-  for (const ev of [MODE_EVENT, 'niflaot:words', ZIP_KEY, WORD_DAY_TILE_KEY, GROUPS_TILE_KEY, LADDER_TILE_KEY, STUDY_EVENT])
+  for (const ev of [MODE_EVENT, 'niflaot:words', ZIP_KEY, WORD_DAY_TILE_KEY, GROUPS_TILE_KEY, LADDER_TILE_KEY, STUDY_EVENT, 'niflaot:place'])
     window.addEventListener(ev, () => {
       if (lastLang) void pushLanguage(lastLang);
     });

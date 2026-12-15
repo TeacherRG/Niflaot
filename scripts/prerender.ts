@@ -46,6 +46,7 @@ import { KEYBOARD, VALUES } from '../src/core/gematria';
 import { ALEPH_BET, FINAL_FORMS, LOOKALIKES, letterName, letterSound } from '../src/core/letterNames';
 import { NUMS, collectFacts, factQ } from '../src/core/facts';
 import { MSG_LOCALES, schedule } from '../src/core/dailyMessage';
+import { fastsAhead } from '../src/core/fastDays';
 import { displayNames } from '../src/core/names';
 import { buildTags } from '../src/core/tags';
 import ru from '../src/i18n/locales/ru';
@@ -1865,7 +1866,8 @@ const readMinutes = (date: string, loc: 'ru' | 'en' | 'de') => {
 const days = schedule(yesterday, 62, SITE_URL, readMinutes);
 writeFileSync(
   `${DIST}/daily-message.json`,
-  JSON.stringify({ updated: today, fallback: Object.fromEntries(MSG_LOCALES.map((l) => [l, LANGS.find((x) => x.lang === l)!.ui['push.fallback']])), days }),
+  // the coming fasts (src/core/fastDays.ts): public/sw.js names the fast even for a reader whose site hasn't saved their times yet
+  JSON.stringify({ updated: today, fasts: Object.fromEntries(fastsAhead(yesterday, 120).map((f) => [f.d, f.id])), fallback: Object.fromEntries(MSG_LOCALES.map((l) => [l, LANGS.find((x) => x.lang === l)!.ui['push.fallback']])), days }),
 );
 
 for (const lang of QUIZ_LANGS) {

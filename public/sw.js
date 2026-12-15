@@ -350,11 +350,95 @@ async function todaysMessage(lang, mode) {
   return { title: f.title, body: f.body, url: `${location.origin}/?lang=${lang}&ref=push#/${adults ? 'neviim' : 'daily'}` };
 }
 
+/* ───── the fast reminder (src/core/fastDays.ts; the server pushes the evening before and at 7:00 on the day) ───── */
+
+const FAST_NAME = {
+  ru: { gedaliah: 'Пост Гедальи', tevet10: 'Пост 10 Тевета', esther: 'Пост Эстер', tammuz17: 'Пост 17 Тамуза' },
+  en: { gedaliah: 'The Fast of Gedaliah', tevet10: 'The Fast of the 10th of Tevet', esther: 'The Fast of Esther', tammuz17: 'The Fast of the 17th of Tammuz' },
+  de: { gedaliah: 'Fasten Gedalja', tevet10: 'Fasten des 10. Tewet', esther: 'Fasten Esther', tammuz17: 'Fasten des 17. Tammus' },
+};
+const FAST_TEXT = {
+  ru: {
+    eveT: 'Завтра — {name}',
+    eveB: 'Пост — с {s} до {e} (от рассвета до выхода звёзд).',
+    eveN: 'Пост — от рассвета до выхода звёзд.',
+    dayT: 'Сегодня — {name}',
+    dayB: 'Пост длится до {e} (выход звёзд). Начался в {s}.',
+    dayN: 'Пост длится до выхода звёзд.',
+    more: 'Время — для вашего города; сверяйтесь с календарём общины. В Минху — «Анейну» и чтение Торы, они уже в сидуре.',
+  },
+  en: {
+    eveT: 'Tomorrow — {name}',
+    eveB: 'The fast is from {s} to {e} (dawn to nightfall).',
+    eveN: 'The fast is from dawn to nightfall.',
+    dayT: 'Today — {name}',
+    dayB: 'The fast lasts until {e} (nightfall). It began at {s}.',
+    dayN: 'The fast lasts until nightfall.',
+    more: 'Times for your city; check your community calendar. At Mincha — Aneinu and the Torah reading, already in the siddur.',
+  },
+  de: {
+    eveT: 'Morgen — {name}',
+    eveB: 'Gefastet wird von {s} bis {e} (Morgendämmerung bis Nachteinbruch).',
+    eveN: 'Gefastet wird von der Morgendämmerung bis zum Nachteinbruch.',
+    dayT: 'Heute — {name}',
+    dayB: 'Das Fasten dauert bis {e} (Nachteinbruch). Es begann um {s}.',
+    dayN: 'Das Fasten dauert bis zum Nachteinbruch.',
+    more: 'Zeiten für deine Stadt; vergleiche mit dem Kalender deiner Gemeinde. Zu Mincha — Anejnu und die Toralesung, schon im Siddur.',
+  },
+};
+const FAST_SHOWN = '/__niflaot/fast-shown';
+const shiftDate = (iso, n) => new Date(Date.parse(`${iso}T12:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
+
+/** a fast reminder due now and not shown yet: the evening before (from 20:00 — the server's hour; the daily push at 19 must not take it) or the morning of the day (before 12:00) */
+async function fastMessage(lang, p) {
+  const today = localDate();
+  const hour = new Date().getHours();
+  let list = Array.isArray(p.fasts) ? p.fasts : [];
+  const find = (d) => list.find((f) => f && f.d === d);
+  let slot = null;
+  let f = null;
+  if (hour < 12 && find(today)) [slot, f] = ['morning', find(today)];
+  else if (hour >= 20 && find(shiftDate(today, 1))) [slot, f] = ['eve', find(shiftDate(today, 1))];
+  if (!f) {
+    // the site hasn't saved the times yet: the fast from /daily-message.json, without times
+    const hit = await caches.match('/daily-message.json', ANY);
+    const all = hit ? await hit.json().catch(() => null) : null;
+    list = Object.entries(all?.fasts || {}).map(([d, id]) => ({ d, id }));
+    if (hour < 12 && find(today)) [slot, f] = ['morning', find(today)];
+    else if (hour >= 20 && find(shiftDate(today, 1))) [slot, f] = ['eve', find(shiftDate(today, 1))];
+  }
+  if (!f) return null;
+  const key = `${f.d}:${slot}`;
+  const c = await caches.open('niflaot-prefs');
+  const shown = await c.match(FAST_SHOWN).then((r) => (r ? r.text() : '')).catch(() => '');
+  if (shown === key) return null;
+  await c.put(FAST_SHOWN, new Response(key));
+  const T = FAST_TEXT[lang] || FAST_TEXT.ru;
+  const name = (FAST_NAME[lang] || FAST_NAME.ru)[f.id] || '';
+  const fill = (x) => x.replace('{name}', name).replace('{s}', f.s).replace('{e}', f.e);
+  const times = f.s && f.e;
+  const title = fill(slot === 'eve' ? T.eveT : T.dayT);
+  const body = [fill(slot === 'eve' ? (times ? T.eveB : T.eveN) : times ? T.dayB : T.dayN), T.more].join('\n');
+  return { title, body, url: `${location.origin}/?lang=${lang}&ref=push#/${slot === 'eve' ? 'clock' : 'reading/siddur'}` };
+}
+
 self.addEventListener('push', (e) => {
   e.waitUntil(
     (async () => {
       const p = await prefs();
       const lang = ['ru', 'en', 'de'].includes(p.lang) ? p.lang : 'ru';
+      const fast = await fastMessage(lang, p).catch(() => null);
+      if (fast)
+        await self.registration.showNotification(fast.title, {
+          body: fast.body,
+          lang,
+          icon: '/icons/icon-192.png?v=3',
+          badge: '/icons/icon-192.png?v=3',
+          tag: 'niflaot-fast',
+          data: { url: fast.url },
+        });
+      // a push for the fast alone (not the reader's own hour): no second, daily message
+      if (fast && new Date().getHours() !== p.hour) return;
       const m = await todaysMessage(lang, p.mode);
       // «учу» — все, что пора; «знаю» — не больше 25 в день (DAILY_KNOWN в src/core/words.ts)
       const dueOf = (a) => (Array.isArray(a) ? a.filter((d) => d <= dayNumber()).length : 0);

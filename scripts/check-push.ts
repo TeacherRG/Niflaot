@@ -158,8 +158,49 @@ if (habitStats(new Set(['2026-10-18']), '2026-10-20', 1).repair) err('habit: a s
 hs = st(['2026-10-01'], '2026-10-22');
 if (hs.repair || !hs.back) err(`habit: «С возвращением» ${JSON.stringify(hs)}`);
 
+// The fast reminder (src/core/fastDays.ts): the table = @hebcal's public daytime fasts, the evening reminder after Shabbat /
+// Yom Tov in the cities of the readers, the morning at 7, the texts of the service worker
+{
+  const { FAST_DAYS, fastPushDue, fastEveHour } = await import('../src/core/fastDays');
+  const { HebrewCalendar, flags, Location, HDate } = await import('@hebcal/core');
+  const { dayTimes } = await import('../src/core/hebcal');
+  const ID: Record<string, string> = { 'Tzom Gedaliah': 'gedaliah', "Asara B'Tevet": 'tevet10', "Ta'anit Esther": 'esther', 'Tzom Tammuz': 'tammuz17' };
+  const want: Record<string, string> = {};
+  for (const e of HebrewCalendar.calendar({ start: new Date(2026, 8, 1), end: new Date(2036, 11, 31), il: false, noModern: true }))
+    if (e.getFlags() & flags.MINOR_FAST && ID[e.getDesc()]) want[e.getDate().greg().toISOString().slice(0, 10)] = ID[e.getDesc()];
+  if (JSON.stringify(want) !== JSON.stringify(FAST_DAYS)) err('fasts: the table of src/core/fastDays.ts differs from @hebcal');
+  const last = Object.keys(FAST_DAYS).at(-1)!;
+  if (Date.parse(last) - Date.now() < 365 * 864e5) console.warn(`⚠ fasts: the table ends ${last} — add the next years`);
+  void Location; void HDate;
+  // the evening before: after the end of Shabbat / Yom Tov (the sun 8.5° below) in these cities
+  const cities: [string, number, number, string][] = [
+    ['Vienna', 48.21, 16.37, 'Europe/Vienna'], ['Berlin', 52.52, 13.4, 'Europe/Berlin'], ['Kyiv', 50.45, 30.52, 'Europe/Kyiv'],
+    ['Jerusalem', 31.78, 35.22, 'Asia/Jerusalem'], ['New York', 40.71, -74.01, 'America/New_York'], ['Moscow', 55.76, 37.62, 'Europe/Moscow'],
+  ];
+  for (const [d, id] of Object.entries(FAST_DAYS)) {
+    const h = fastEveHour(d, id);
+    const eve = new Date(Date.parse(`${d}T12:00:00Z`) - 864e5).toISOString().slice(0, 10);
+    if (h === 20) continue;
+    for (const [name, lat, lon, tz] of cities) {
+      const end = dayTimes(eve, lat, lon, tz).shabbatEnd;
+      const at = Date.parse(`${eve}T00:00:00Z`);
+      const hourThere = end ? Number(new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', hourCycle: 'h23' }).format(end)) : 99;
+      if (hourThere >= h) err(`fasts: ${d} ${id} — the evening reminder at ${h}:00 comes before the end of Shabbat / Yom Tov in ${name}`);
+      void at;
+    }
+  }
+  const due = (date: string, hour: number) => JSON.stringify(fastPushDue(date, hour));
+  if (due('2026-12-19', 21) !== JSON.stringify({ slot: 'eve', fast: '2026-12-20', id: 'tevet10' })) err('fasts: 10 Tevet 5787 — the evening (Motzaei Shabbat) at 21:00');
+  if (due('2026-12-19', 20) !== 'null') err('fasts: no reminder at 20:00 on Shabbat');
+  if (due('2026-12-20', 7) !== JSON.stringify({ slot: 'morning', fast: '2026-12-20', id: 'tevet10' })) err('fasts: the morning of 10 Tevet at 7:00');
+  if (due('2027-03-21', 20) !== JSON.stringify({ slot: 'eve', fast: '2027-03-22', id: 'esther' })) err('fasts: the Fast of Esther — the evening before at 20:00');
+  if (due('2026-12-16', 7) !== 'null') err('fasts: a weekday without a fast');
+  for (const k of ['FAST_NAME', 'FAST_TEXT', 'niflaot-fast']) if (!sw.includes(k)) err(`fasts: public/sw.js has no ${k}`);
+  for (const id of new Set(Object.values(FAST_DAYS))) for (const l of ['ru', 'en', 'de']) if (!new RegExp(`${l}: \\{[^\\n]*${id}:`).test(sw)) err(`fasts: sw.js — no name of ${id} in ${l}`);
+}
+
 if (errors.length) {
   console.error(errors.map((e) => '✗ ' + e).join('\n'));
   process.exit(1);
 }
-console.log('✓ daily reminder: VAPID signature, Shabbat rules, push services, hours, anchors, service worker, study streak');
+console.log('✓ daily reminder: VAPID signature, Shabbat rules, push services, hours, anchors, service worker, study streak, fast reminders');
