@@ -22,6 +22,8 @@ globalThis.fetch = (async (input: RequestInfo | URL) => {
   calls.push(url);
   const body = url.pathname.endsWith('/stats/total')
     ? { total: Date.parse(url.searchParams.get('start') ?? '') < Date.parse('2026-12-01') ? 7900 : 120, total_events: Date.parse(url.searchParams.get('start') ?? '') < Date.parse('2026-12-01') ? 166 : 20 }
+    : url.pathname.endsWith('/stats/locations') && url.searchParams.get('include_paths') === 'new-device'
+    ? { stats: [{ id: 'UA', count: 147 }, { id: 'AT', count: 87 }, { id: 'LV', count: 2 }, { id: 'US', count: 0 }] }
     : url.pathname.endsWith('/stats/locations')
     ? { stats: [{ id: 'AT', count: 1657 }, { id: 'UA', count: 2174 }, { id: 'LV', count: 9 }, { id: 'IL', count: 10 }, { id: 'xx', count: 9 }, { id: 'US', count: 0 }] }
     : { hits: [] };
@@ -35,7 +37,7 @@ const data = await collect({ GOATCOUNTER_API_KEY: 'test' }, async (today, weekSt
 }, new Date('2026-12-15T13:40:00Z'));
 globalThis.fetch = realFetch;
 
-const places = calls.find((u) => u.pathname.endsWith('/stats/locations'));
+const places = calls.find((u) => u.pathname.endsWith('/stats/locations') && !u.searchParams.has('include_paths'));
 ok(!!places && !places.searchParams.has('include_paths'), 'countries: by all the visits, not only by one event');
 ok(!calls.some((u) => u.pathname.endsWith('/stats/hits')), 'hours: not from GoatCounter (it counts an event once per session, not per minute)');
 ok(JSON.stringify(asked) === '[["2026-12-15","2026-12-09"]]', `hours: our own counter, today and the last 7 days (asked ${JSON.stringify(asked)})`);
@@ -43,6 +45,7 @@ ok(data.countries.map((c) => c.id).join() === 'UA,AT,IL', 'a country shows from 
 ok(data.countriesTotal === 4, 'countriesTotal counts every country with a device (AT, UA, LV, IL; not «xx», not a zero)');
 ok(data.hours.today === 5.7 && data.hours.week === Math.round(((342 + 6 * HISTORY_DAY_MINUTES) / 60) * 10) / 10 && data.hours.all === Math.round(((6780 + HISTORY_MINUTES) / 60) * 10) / 10, `hours = minutes / 60, one decimal (got ${JSON.stringify(data.hours)})`);
 ok(data.visits.all === 7900 && data.visits.today === 120 && data.visits.week === 120, `visits = GoatCounter total as is (got ${JSON.stringify(data.visits)})`);
+ok(data.learners === 236, `learners = all the devices of the new-device event, every country (got ${data.learners})`);
 ok(data.countries.length <= 10, 'at most 10 countries are let out');
 ok(data.updated === '2026-12-15T13:00:00.000Z', 'counted up to the full hour');
 
@@ -62,6 +65,7 @@ ok(added.length === 1, 'refused batches add nothing');
 // ── the site: only a well-formed answer is used ───────────────────────────────────────────────────────────────────────────────
 const good = normCommunity(JSON.parse(JSON.stringify(data)));
 ok(!!good && good.countries.length === 3 && good.hours.all === data.hours.all, 'the Worker\'s answer passes the site\'s check');
+ok(good?.learners === 236 && normCommunity({ ...data, learners: undefined })?.learners === null, 'learners: passed on, or null in an old answer');
 ok(normCommunity(null) === null && normCommunity({}) === null && normCommunity('x') === null, 'junk is refused');
 ok(normCommunity({ ...data, countries: [{ id: 'at', count: 5 }] }) === null, 'a country code must be two capitals');
 ok(normCommunity({ ...data, countries: [{ id: 'AT', count: -1 }] }) === null, 'a negative count is refused');
