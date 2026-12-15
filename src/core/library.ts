@@ -14,8 +14,10 @@
  * Ничего от себя: всё — из данных книг.
  */
 
-export type Lang = 'ru' | 'en' | 'de';
+export type Lang = 'ru' | 'en' | 'de' | 'uk';
 export type L3 = Record<Lang, string>;
+/** язык текстов курса: украинский интерфейс — украинский (переведён весь курс, 15.12.2026), иначе — язык содержимого */
+export const libLang = (ui: string, locale: string): Lang => (ui === 'uk' ? 'uk' : (locale as Lang));
 
 /** exact — год; approx — около; range — период; trad — по традиции (годы «Седер олам»); disputed — спорно: без вопросов «когда» */
 export type DateKind = 'exact' | 'approx' | 'range' | 'trad' | 'disputed';
@@ -99,7 +101,7 @@ export const jewishYear = (y: number) => (y < 0 ? 3761 + y : y + 3760);
 const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI'];
 export const centuryOf = (y: number) => (y > 0 ? Math.ceil(y / 100) : -Math.ceil(-y / 100));
 const ord = (n: number) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? 'th' : n % 10 === 1 ? 'st' : n % 10 === 2 ? 'nd' : n % 10 === 3 ? 'rd' : 'th'}`;
-const BCE: L3 = { ru: ' до н. э.', en: ' BCE', de: ' v. d. Z.' };
+const BCE: L3 = { ru: ' до н. э.', en: ' BCE', de: ' v. d. Z.', uk: ' до н. е.' };
 
 /** «XII век», «XII–XIII века», «XIII век до н. э.» */
 export function centuryLabel(from: number, to: number, lang: Lang): string {
@@ -107,10 +109,11 @@ export function centuryLabel(from: number, to: number, lang: Lang): string {
   const b = centuryOf(to);
   const bce = b < 0 ? BCE[lang] : a < 0 ? '' : '';
   const name = (c: number) => (lang === 'en' ? ord(Math.abs(c)) : lang === 'de' ? `${Math.abs(c)}.` : ROMAN[Math.abs(c)]);
-  if (a === b) return lang === 'ru' ? `${name(a)} век${bce}` : lang === 'en' ? `${name(a)} century${bce}` : `${name(a)} Jahrhundert${bce}`;
+  const word = lang === 'ru' ? (one: boolean) => (one ? ' век' : ' века') : lang === 'uk' ? () => ' століття' : lang === 'en' ? (one: boolean) => (one ? ' century' : ' centuries') : () => ' Jahrhundert';
+  if (a === b) return `${name(a)}${word(true)}${bce}`;
   // через границу эры — каждая часть со своим «до н. э.»
   const left = a < 0 && b > 0 ? `${name(a)}${BCE[lang]}` : name(a);
-  return lang === 'ru' ? `${left}–${name(b)} века${bce}` : lang === 'en' ? `${left}–${name(b)} centuries${bce}` : `${left}–${name(b)} Jahrhundert${bce}`;
+  return `${left}–${name(b)}${word(false)}${bce}`;
 }
 
 const yr = (y: number, lang: Lang) => (y < 0 ? `${-y}${BCE[lang]}` : String(y));
@@ -328,15 +331,17 @@ export function askType(c: Ctx, r: () => number, b: LibBook): Question {
 }
 const typeable = (b: LibBook) => !namesAuthor(b) && (b.at === 'author' || b.at === 'compiler') && nameWords(b.a.ru).length > 0;
 
-const STOP = new Set(['рабби', 'рав', 'рабейну', 'раббейну', 'ребе', 'rabbi', 'rav', 'rabbeinu', 'rebbe', 'rabbejnu', 'из', 'бен', 'бар', 'ben', 'bar', 'of', 'from', 'aus', 'von', 'the', 'der', 'die', 'и', 'and', 'und', 'га', 'ha', 'hа']);
 /** слово имени для сравнения: строчные, ґ → г, ё → е, без знаков */
-const norm = (w: string) => w.toLowerCase().replace(/ґ/g, 'г').replace(/ё/g, 'е').replace(/[ʼ'’"«»().,;:—–-]/g, ' ');
+const norm = (w: string) => w.toLowerCase().replace(/ґ/g, 'г').replace(/ё/g, 'е').replace(/[іїы]/g, 'и').replace(/є/g, 'е').replace(/э/g, 'е').replace(/[ʼ'’"«»().,;:—–-]/g, ' ');
+const STOP = new Set(
+  ['рабі', 'раббі', 'рабейну', 'з', 'із', 'та', 'рабби', 'рав', 'рабейну', 'раббейну', 'ребе', 'rabbi', 'rav', 'rabbeinu', 'rebbe', 'rabbejnu', 'из', 'бен', 'бар', 'ben', 'bar', 'of', 'from', 'aus', 'von', 'the', 'der', 'die', 'и', 'and', 'und', 'га', 'ha', 'hа'].map((w) => norm(w).trim()),
+);
 export const nameWords = (x: string) => norm(x).split(/\s+/).filter((w) => w.length >= 3 && !STOP.has(w));
 /** вписанный автор засчитан: каждое значимое слово — из имени автора (на любом языке), и хоть одно слово есть */
 export function typedRight(input: string, b: LibBook): boolean {
   const said = nameWords(input);
   if (!said.length) return false;
-  const known = new Set([...nameWords(b.a.ru), ...nameWords(b.a.en), ...nameWords(b.a.de), ...nameWords(b.af.ru), ...nameWords(b.af.en), ...nameWords(b.af.de)]);
+  const known = new Set([...nameWords(b.a.ru), ...nameWords(b.a.en), ...nameWords(b.a.de), ...nameWords(b.a.uk), ...nameWords(b.af.ru), ...nameWords(b.af.en), ...nameWords(b.af.de), ...nameWords(b.af.uk)]);
   return said.every((w) => known.has(w));
 }
 
