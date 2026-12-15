@@ -211,6 +211,8 @@ export async function deleteAccount() {
 
 export interface UserStats {
   total: number;
+  /** learners — devices that opened the site (GoatCounter «new-device», all countries); null — GoatCounter did not answer */
+  learners?: number | null;
   unfinished: number;
   adults: number;
   children: number;
