@@ -1,0 +1,63 @@
+/**
+ * «Наше сообщество» (src/core/community.ts, assistant/src/community.ts): the answer is checked on both ends, with no network —
+ * GoatCounter is a stub. Run: npx tsx scripts/check-community.ts (part of `npm run check`).
+ */
+import { collect } from '../assistant/src/community';
+import { countryName, flag, formatHours, normCommunity } from '../src/core/communityData';
+import { LAND, LATLNG, MAP_H, MAP_W, project } from '../src/core/worldMap';
+
+let failed = 0;
+const ok = (cond: boolean, what: string) => {
+  if (!cond) {
+    failed++;
+    console.error(`✗ ${what}`);
+  }
+};
+
+// ── the Worker: what it asks GoatCounter and what it lets out ─────────────────────────────────────────────────────────────────
+const calls: URL[] = [];
+const realFetch = globalThis.fetch;
+globalThis.fetch = (async (input: RequestInfo | URL) => {
+  const url = new URL(String(input));
+  calls.push(url);
+  const body = url.pathname.endsWith('/stats/locations')
+    ? { stats: [{ id: 'AT', count: 41 }, { id: 'UA', count: 38 }, { id: 'LV', count: 2 }, { id: 'IL', count: 3 }, { id: 'xx', count: 9 }, { id: 'US', count: 0 }] }
+    : { hits: [{ path: 'active_minute', count: url.searchParams.get('start')!.startsWith('2026-01-01') ? 6780 : 342 }] };
+  return new Response(JSON.stringify(body), { status: 200, headers: { 'Content-Type': 'application/json' } });
+}) as typeof fetch;
+
+const data = await collect({ GOATCOUNTER_API_KEY: 'test' }, new Date('2026-12-15T13:40:00Z'));
+globalThis.fetch = realFetch;
+
+const places = calls.find((u) => u.pathname.endsWith('/stats/locations'));
+ok(!!places && places.searchParams.get('include_paths') === 'new-device' && places.searchParams.get('path_by_name') === 'true', 'countries: counted by the new-device event');
+ok(calls.filter((u) => u.pathname.endsWith('/stats/hits') && u.searchParams.get('include_paths') === 'active_minute').length === 3, 'hours: today, week and all time — three requests');
+ok(data.countries.map((c) => c.id).join() === 'AT,UA,IL', 'a country shows from 3 devices (LV with 2 stays out), the biggest first, no bad codes');
+ok(data.countriesTotal === 4, 'countriesTotal counts every country with a device (AT, UA, LV, IL; not «xx», not a zero)');
+ok(data.hours.today === 5.7 && data.hours.week === 5.7 && data.hours.all === 113, `hours = minutes / 60, one decimal (got ${JSON.stringify(data.hours)})`);
+ok(data.updated === '2026-12-15T13:00:00.000Z', 'counted up to the full hour');
+
+// ── the site: only a well-formed answer is used ───────────────────────────────────────────────────────────────────────────────
+const good = normCommunity(JSON.parse(JSON.stringify(data)));
+ok(!!good && good.countries.length === 3 && good.hours.all === 113, 'the Worker\'s answer passes the site\'s check');
+ok(normCommunity(null) === null && normCommunity({}) === null && normCommunity('x') === null, 'junk is refused');
+ok(normCommunity({ ...data, countries: [{ id: 'at', count: 5 }] }) === null, 'a country code must be two capitals');
+ok(normCommunity({ ...data, countries: [{ id: 'AT', count: -1 }] }) === null, 'a negative count is refused');
+ok(normCommunity({ ...data, hours: { today: NaN, week: 1, all: 1 } }) === null, 'NaN hours are refused');
+ok(normCommunity({ ...data, countries: [{ id: 'UA', count: 3 }, { id: 'AT', count: 9 }] })?.countries[0].id === 'AT', 'sorted by count');
+
+// ── small helpers and the map ──────────────────────────────────────────────────────────────────────────────────────────────
+ok(flag('AT') === '🇦🇹' && flag('il') === '' && flag('UA') === '🇺🇦', 'flag from the ISO code');
+ok(countryName('AT', 'en') === 'Austria' && countryName('AT', 'ru') === 'Австрия' && countryName('AT', 'de') === 'Österreich', 'country names by the language of the site');
+ok(formatHours(5.74, 'ru') === '5,7' && formatHours(1034.2, 'en') === '1,034', 'hours: a decimal while small, whole later');
+ok(LAND.startsWith('M') && LAND.length > 20000, 'the land path is there');
+const [ax, ay] = project(LATLNG.AT[0], LATLNG.AT[1]);
+ok(ax > 520 && ax < 560 && ay > 100 && ay < 140, `Austria lies in the middle of Europe on the map (${ax.toFixed(0)}, ${ay.toFixed(0)})`);
+ok(project(84, -180)[0] === 0 && project(84, -180)[1] === 0 && Math.round(project(-58, 180)[0]) === MAP_W && Math.round(project(-58, 180)[1] * 10) / 10 === MAP_H, 'the corners of the window');
+ok(['AT', 'UA', 'US', 'IL', 'DE', 'RU', 'AR'].every((c) => LATLNG[c]), 'the countries of our learners have a place');
+
+if (failed) {
+  console.error(`\ncheck-community: ${failed} failed`);
+  process.exit(1);
+}
+console.log('check-community: ok');
