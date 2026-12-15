@@ -48,6 +48,8 @@ export interface CommunityData {
   countries: { id: string; count: number }[];
   /** all the countries with a visit, however few */
   countriesTotal: number;
+  /** learners: devices that have opened the site, by the `new-device` event (one per device, sent since 04.11.2026), all countries */
+  learners: number;
   /** visits (pages opened, without the site's own events): today (UTC day), the last 7 days, all time */
   visits: { today: number; week: number; all: number };
   /** hours learned together: today (UTC day), the last 7 days, all time */
@@ -77,8 +79,9 @@ export async function collect(env: CommunityEnv, counter: MinutesSource, now = n
     const t = await gc<{ total?: number }>(env, 'stats/total', { start: from.toISOString(), end: end.toISOString() });
     return Math.max(0, Math.round(t.total ?? 0));
   };
-  const [places, minutes, vToday, vWeek, vAll] = await Promise.all([
+  const [places, devices, minutes, vToday, vWeek, vAll] = await Promise.all([
     gc<{ stats?: Stat[] }>(env, 'stats/locations', { start: since.toISOString(), end: end.toISOString(), limit: '100' }),
+    gc<{ stats?: Stat[] }>(env, 'stats/locations', { start: since.toISOString(), end: end.toISOString(), limit: '300', include_paths: 'new-device', path_by_name: 'true' }),
     counter(day(today), day(week)),
     visitsSince(today),
     visitsSince(week),
@@ -97,6 +100,7 @@ export async function collect(env: CommunityEnv, counter: MinutesSource, now = n
     updated: end.toISOString(),
     countries: all.filter((c) => c.count >= MIN_COUNTRY).slice(0, MAX_COUNTRIES),
     countriesTotal: all.length,
+    learners: (devices.stats ?? []).reduce((n, s) => n + (typeof s.count === 'number' && s.count > 0 ? s.count : 0), 0),
     visits: { today: vToday, week: Math.max(vWeek, vToday), all: Math.max(vAll, vWeek) },
     hours: { today: round(minutes.today), week: round(minutes.week + early * HISTORY_DAY_MINUTES), all: round(minutes.all + HISTORY_MINUTES) },
   };
