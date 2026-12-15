@@ -1842,6 +1842,9 @@ a.tk-step:hover{background:var(--tchelet-soft)}
 .ln-new{display:inline-block;padding:3px 12px;border-radius:99px;background:var(--tchelet-soft);color:var(--tchelet);font-family:var(--f-body);font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
 .ln-prompt{display:grid;justify-items:center;gap:6px;text-align:center}
 .ln-say{display:block;margin:2px auto 0;font-size:22px;padding:4px 14px;min-height:40px}
+/* «Какую букву вы слышите?»: a big 🔊 instead of the letter */
+.ln-hear{display:flex;align-items:center;gap:10px;margin:4px auto;font-size:30px;padding:10px 22px;min-height:64px;border-radius:16px}
+.ln-hear span{font-size:15px}
 .ln-prompt img{width:min(220px,60vw);aspect-ratio:4/3;object-fit:cover;border-radius:12px}
 .ln-he{font-family:var(--f-he);font-size:34px;line-height:1.35;text-align:center;margin:0}
 .ln-he.big{font-size:54px}

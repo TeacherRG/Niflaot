@@ -910,7 +910,7 @@ function Lesson({ unit, part, hard, exam, warm, known, adults, onClose }: { unit
       <div className="ln-body" aria-live="polite">
         {ex.t === 'intro' && (unit.track === 'forms' ? <FormIntro item={ex.item} /> : <Intro item={ex.item} letter={unit.track === 'abc'} read={unit.track === 'read' ? readKind(unit) : undefined} />)}
         {ex.t === 'pick' && <Pick ex={ex} letter={unit.track === 'abc'} read={unit.track === 'read' ? readKind(unit) : undefined} sel={sel} state={state} onPick={setSel} />}
-        {ex.t === 'match' && <Match key={i} pairs={ex.pairs} onMiss={() => (!exam && setMistakes((n) => n + 1), feedback('wrong'))} onPair={() => feedback('pair')} onDone={(miss) => (pairsAnswered(ex.pairs, miss), answer(true))} />}
+        {ex.t === 'match' && <Match key={i} pairs={ex.pairs} by={ex.by} onMiss={() => (!exam && setMistakes((n) => n + 1), feedback('wrong'))} onPair={() => feedback('pair')} onDone={(miss) => (pairsAnswered(ex.pairs, miss), answer(true))} />}
         {ex.t === 'build' && <Build ex={ex} built={built} state={state} onBuilt={setBuilt} />}
         {ex.t === 'gap' && <Gap ex={ex} sel={sel} state={state} onPick={setSel} />}
         {ex.t === 'root' && <Root ex={ex} sel={sel} state={state} onPick={setSel} />}
@@ -1127,22 +1127,39 @@ function Intro({ item, letter, read }: { item: Item; letter: boolean; read?: Rea
   );
 }
 
-const ASK: Record<string, MessageKey> = { tr: 'ln.q.tr', he: 'ln.q.he', value: 'ln.q.value', sound: 'ln.q.sound', look: 'ln.q.look' };
+const ASK: Record<string, MessageKey> = { tr: 'ln.q.tr', he: 'ln.q.he', value: 'ln.q.value', sound: 'ln.q.sound', look: 'ln.q.look', hear: 'ln.q.hear' };
 
 /** «Чтение»: the questions — a vowel point (its name, where it is, its sound), a syllable or a word (how it is read, where it is written) */
 const READ_ASK: Record<string, MessageKey> = { 'nk-tr': 'ln.q.vname', 'nk-he': 'ln.q.vhe', 'nk-sound': 'ln.q.vsound', tr: 'ln.q.read', he: 'ln.q.findRead' };
 
 function Pick({ ex, letter, read, sel, state, onPick }: { ex: Extract<Exercise, { t: 'pick' }>; letter: boolean; read?: ReadKind; sel: string | null; state: State; onPick: (k: string) => void }) {
   const { t } = useI18n();
-  const he = ex.ask === 'he' || ex.ask === 'look';
-  const q = read ? (READ_ASK[`${read === 'nk' ? 'nk-' : ''}${ex.ask}`] ?? ASK[ex.ask]) : letter && ex.ask === 'tr' ? 'ln.q.name' : ASK[ex.ask];
+  const can = useCanSay();
+  // «Послушайте»: no voice on the device — the name is shown instead, as in «Найдите букву»
+  const hear = ex.ask === 'hear' && can;
+  const he = ex.ask === 'he' || ex.ask === 'look' || ex.ask === 'hear';
+  const q = read ? (READ_ASK[`${read === 'nk' ? 'nk-' : ''}${ex.ask}`] ?? ASK[ex.ask]) : letter && ex.ask === 'tr' ? 'ln.q.name' : ex.ask === 'hear' && !can ? ASK.he : ASK[ex.ask];
+  useEffect(() => {
+    if (hear) sayItem(ex.item);
+  }, [hear, ex]);
   return (
     <>
       <p className="ln-ask">
         {ex.warm && <span className="ln-new ln-warm">{t('ln.warm')}</span>}
         {t(q)}
       </p>
-      {ex.ask === 'he' ? <p className="ln-tr-big">{ex.item.tr}</p> : <Prompt item={ex.item} letter={letter || !!read} big={ex.ask === 'look'} />}
+      {hear ? (
+        <div className="ln-prompt">
+          <button type="button" className="btn ln-hear" onClick={() => sayItem(ex.item)} aria-label={t('ln.say')}>
+            🔊 <span>{t('ln.hearAgain')}</span>
+          </button>
+          {state !== 'answer' && <p className="ln-tr-big">{ex.item.tr}</p>}
+        </div>
+      ) : ex.ask === 'he' || ex.ask === 'hear' ? (
+        <p className="ln-tr-big">{ex.item.tr}</p>
+      ) : (
+        <Prompt item={ex.item} letter={letter || !!read} big={ex.ask === 'look'} />
+      )}
       <div className={`ln-opts${he ? ' he-opts' : ''}`}>
         {ex.options.map((o) => {
           const mark = state === 'answer' ? (sel === o.key ? ' sel' : '') : o.key === ex.item.key ? ' right' : sel === o.key ? ' wrong' : '';
@@ -1168,8 +1185,9 @@ function Pick({ ex, letter, read, sel, state, onPick }: { ex: Extract<Exercise, 
 }
 
 /** «Найдите пары»: the Hebrew on one side, the translations on the other; a right pair goes grey, a wrong one shakes */
-function Match({ pairs, onMiss, onPair, onDone }: { pairs: Item[]; onMiss: () => void; onPair: () => void; onDone: (miss: string[]) => void }) {
+function Match({ pairs, by, onMiss, onPair, onDone }: { pairs: Item[]; by?: 'sound'; onMiss: () => void; onPair: () => void; onDone: (miss: string[]) => void }) {
   const { t } = useI18n();
+  const can = useCanSay();
   const [left] = useState(() => [...pairs].sort(() => Math.random() - 0.5));
   const [right] = useState(() => [...pairs].sort(() => Math.random() - 0.5));
   const [a, setA] = useState<string | null>(null);
@@ -1202,11 +1220,12 @@ function Match({ pairs, onMiss, onPair, onDone }: { pairs: Item[]; onMiss: () =>
   const cls = (k: string, side: string | null) => `ln-opt${ok.includes(k) ? ' gone' : bad.includes(k) && side === k ? ' wrong shake' : side === k ? ' sel' : ''}`;
   return (
     <>
-      <p className="ln-ask">{t('ln.q.match')}</p>
+      <p className="ln-ask">{t(by === 'sound' ? 'ln.q.matchSound' : 'ln.q.match')}</p>
+      {can && <p className="ln-hint">{t('ln.matchSay')}</p>}
       <div className="ln-match">
         <div>
           {left.map((x) => (
-            <button key={x.key} type="button" className={`${cls(x.key, a)} he-opt`} disabled={ok.includes(x.key)} onClick={() => setA(x.key)}>
+            <button key={x.key} type="button" className={`${cls(x.key, a)} he-opt`} disabled={ok.includes(x.key)} onClick={() => (setA(x.key), can && sayOf(x) && sayItem(x))}>
               <span className="he" lang="he">
                 {x.he}
               </span>
@@ -1216,7 +1235,7 @@ function Match({ pairs, onMiss, onPair, onDone }: { pairs: Item[]; onMiss: () =>
         <div>
           {right.map((x) => (
             <button key={x.key} type="button" className={cls(x.key, b)} disabled={ok.includes(x.key)} onClick={() => setB(x.key)}>
-              {x.tr}
+              {by === 'sound' ? x.sound : x.tr}
             </button>
           ))}
         </div>

@@ -311,14 +311,15 @@ export function alike(a: { tr: string; he: string }, b: { tr: string; he: string
   return x.some((m) => y.some((n) => m.includes(n) || n.includes(m)));
 }
 
-export type Ask = 'tr' | 'he' | 'value' | 'sound' | 'look';
+/** `hear` — letters: the name is said aloud, pick the letter (no voice on the device — the name is shown) */
+export type Ask = 'tr' | 'he' | 'value' | 'sound' | 'look' | 'hear';
 export type Exercise =
   /** a new word or letter: just look (and «Дальше») */
   | { t: 'intro'; item: Item }
   /** pick one of four: `ask` — what the options are (tr — the translation / name, he — the Hebrew, value, sound) */
   | { t: 'pick'; item: Item; ask: Ask; options: Item[]; warm?: boolean }
-  /** tap the pairs: Hebrew ↔ translation */
-  | { t: 'match'; pairs: Item[] }
+  /** tap the pairs: Hebrew ↔ translation (letters: ↔ the name; `by: 'sound'` — ↔ the sound); a tap on the Hebrew says it */
+  | { t: 'match'; pairs: Item[]; by?: 'sound' }
   /** put the letters (or the words of a phrase / of a verse — `verse`; the syllables of a word — `syl`) in order; `tiles` — shuffled, with one or two extra */
   | { t: 'build'; item: Item; words: boolean; answer: string[]; tiles: string[]; verse?: Verse; word?: Item; syl?: boolean }
   /** one letter of the word hidden — pick it */
@@ -341,7 +342,7 @@ export const clusters = (he: string) => he.match(/[\u05D0-\u05EA][\u0591-\u05C7]
 const tileable = (he: string) => /^[\u05D0-\u05EA\u0591-\u05BD\u05BF-\u05C7]+$/.test(he) && clusters(he).length >= 2 && clusters(he).length <= 8;
 const phrase = (he: string) => he.split(' ').filter(Boolean);
 
-const label = (x: Item, ask: Ask) => (ask === 'tr' ? core(x.tr) : ask === 'he' || ask === 'look' ? core(x.he) : ask === 'value' ? String(x.value) : core(x.sound ?? ''));
+const label = (x: Item, ask: Ask) => (ask === 'tr' ? core(x.tr) : ask === 'he' || ask === 'look' || ask === 'hear' ? core(x.he) : ask === 'value' ? String(x.value) : core(x.sound ?? ''));
 
 /** Similar-looking Hebrew words: rank by shared letter pairs, then shared letters. */
 function visualSimilarity(a: string, b: string): number {
@@ -375,13 +376,16 @@ function pick(item: Item, unit: Unit, ask: Ask): Exercise | null {
   return others.length === 3 || (known && others.length >= 1) ? { t: 'pick', item, ask, options: shuffle([item, ...others]) } : null;
 }
 
-function match(unit: Unit): Exercise | null {
+function match(unit: Unit, by?: 'sound', max = 5): Exercise | null {
   const pairs: Item[] = [];
+  // two pairs with the same right side (ט and ת — both «т») could not be told apart
+  const side = (x: Item) => core((by === 'sound' ? x.sound : x.tr) ?? '');
   for (const w of shuffle(unit.items)) {
-    if (pairs.length === 5) break;
-    if (!pairs.some((p) => (unit.track === 'words' ? alike(p, w) : core(p.tr) === core(w.tr)))) pairs.push(w);
+    if (pairs.length === max) break;
+    if (by === 'sound' && !w.sound) continue;
+    if (!pairs.some((p) => (unit.track === 'words' ? alike(p, w) : side(p) === side(w)))) pairs.push(w);
   }
-  return pairs.length >= 3 ? { t: 'match', pairs } : null;
+  return pairs.length >= 3 ? { t: 'match', pairs, ...(by ? { by } : {}) } : null;
 }
 
 function build(item: Item, unit: Unit): Exercise | null {
@@ -603,7 +607,12 @@ function drill(unit: Unit, level: number): Exercise[] {
       // One gentle word-recognition question replaces the former verse-order puzzle.
       if (!abc && i === items.length - 1) out.push(pick(it, unit, 'look'));
     });
-    out.push(abc ? pick(items[items.length - 1], unit, 'he') : match(unit));
+    if (unit.track === 'abc') {
+      // the letters (owner, 15.12.2026: «нет упражнений — найти пары, при нажатии на букву звучит название»): hear a name —
+      // find the letter; then all the lesson's letters in pairs — by the name, and by the sound
+      const last = items[items.length - 1];
+      out.push(pick(shuffle(items.slice(0, -1))[0] ?? last, unit, 'hear'), match(unit, undefined, 6), pick(last, unit, 'he'), match(unit, 'sound', 6));
+    } else out.push(abc ? pick(items[items.length - 1], unit, 'he') : match(unit));
     return out.filter((x): x is Exercise => !!x);
   }
   const hard = level >= 3;
@@ -615,7 +624,7 @@ function drill(unit: Unit, level: number): Exercise[] {
         : kind === 'rw'
           ? [(it) => pick(it, unit, 'tr'), (it) => build(it, unit), (it) => pick(it, unit, 'he')]
           : abc
-    ? [(it) => pick(it, unit, 'tr'), (it) => pick(it, unit, 'he'), (it) => pick(it, unit, 'sound')]
+    ? [(it) => pick(it, unit, 'tr'), (it) => pick(it, unit, 'hear'), (it) => pick(it, unit, 'he'), (it) => pick(it, unit, 'sound')]
     : [
         (it) => pick(it, unit, 'tr'),
         (it) => pick(it, unit, 'he'),
@@ -635,6 +644,9 @@ function drill(unit: Unit, level: number): Exercise[] {
   const ex = out.filter((x): x is Exercise => !!x);
   const m = match(unit);
   if (m) ex.splice(Math.floor(ex.length / 2), 0, m);
+  // the letters: one more pairs game — the letter and its sound
+  const ms = unit.track === 'abc' ? match(unit, 'sound') : null;
+  if (ms) ex.push(ms);
   return ex;
 }
 
