@@ -34,7 +34,7 @@ async function sayAll(texts: string[]) {
   }
 }
 
-export function ChederTitle({ lang, pron, dove }: { lang: Lang; pron: Pron; dove: (d: Line, he: string) => void }) {
+export function ChederTitle({ lang, pron, dove, print }: { lang: Lang; pron: Pron; dove: (d: Line, he: string) => void; print?: boolean }) {
   const a = pron === 'a';
   const [mode, setMode] = useState(0);
   const [focus, setFocus] = useState<Focus>({ k: 'letter', c: 'ל', show: 'ל' });
@@ -167,7 +167,7 @@ export function ChederTitle({ lang, pron, dove }: { lang: Lang; pron: Pron; dove
         </div>
       </div>
 
-      <div className="tp-panel">
+      {!print && <div className="tp-panel">
         <div className="tp-focus">
           <button type="button" className={`tp-glyph he${pop === 'focus' ? ' pop' : ''}`} lang="he" dir="rtl" onClick={again} title={TX.repeat[lang]}>
             <span style={{ color: focus.k === 'letter' ? LETTER_COLOR[focus.c] : focus.n.color }}>{focus.k === 'letter' ? focus.show : syllable(focus.c, focus.n)}</span>
@@ -208,7 +208,7 @@ export function ChederTitle({ lang, pron, dove }: { lang: Lang; pron: Pron; dove
             🎨 <small>{TX.mode[lang][mode]}</small>
           </button>
         </div>
-      </div>
+      </div>}
     </div>
   );
 }

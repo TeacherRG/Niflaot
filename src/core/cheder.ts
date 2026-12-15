@@ -503,6 +503,8 @@ export const DOVE = {
   fromStart: D('Слушаем с самого начала!', "Let's listen from the very beginning!", 'Wir hören von ganz vorne!'),
   newWord: D('А теперь — новое слово!', 'And now — a new word!', 'Und jetzt — ein neues Wort!'),
   letter: D('Это буква', 'This is the letter', 'Das ist der Buchstabe'),
+  paint: D('Давай разукрасим букву! Проведи пальчиком.', 'Let’s colour the letter! Rub it with your finger.', 'Wir malen den Buchstaben an! Fahr mit dem Finger darüber.'),
+  repeatLetter: D('Как красиво! А теперь повторим букву.', 'How beautiful! Now let’s say the letter.', 'Wie schön! Jetzt sagen wir den Buchstaben.'),
   where: D('Где буква', 'Where is the letter', 'Wo ist der Buchstabe'),
   same: D('Найди такую же букву!', 'Find the same letter!', 'Finde denselben Buchstaben!'),
   starts: D('С какой буквы начинается слово', 'Which letter begins the word', 'Mit welchem Buchstaben beginnt das Wort'),

@@ -53,6 +53,8 @@ import { celebrate, feedback } from '../core/fx';
 import { useHeVoice } from '../core/heSpeech';
 import { ChederAbc } from './ChederAbc';
 import './chederPage.css';
+import { MEMO_FILE } from './ChederPrint';
+import { PaintLetter } from './ChederPaint';
 
 const KEY = 'niflaot:cheder';
 function load(): ChStore {
@@ -76,6 +78,29 @@ const T: Record<string, L3> = {
     de: 'Die fröhliche Eisenbahn — Ab in den Cheder',
   },
   letters: { ru: 'Буквы', en: 'Letters', de: 'Buchstaben' },
+  painted: { ru: 'Готово!', en: 'Done!', de: 'Fertig!' },
+  paintIt: { ru: 'Разукрась букву пальчиком', en: 'Colour the letter with your finger', de: 'Mal den Buchstaben mit dem Finger an' },
+  downloads: { ru: 'Загрузки для родителей', en: 'Downloads for parents', de: 'Downloads für Eltern' },
+  dlMemo: { ru: 'Памятка «Ахнасат ле-хедер»', en: 'Leaflet «Hachnasat le-Cheder»', de: 'Merkblatt «Hachnasat le-Cheder»' },
+  dlMemoP: {
+    ru: 'Когда и как подготовиться, что взять с собой, как проходит церемония — на одном листе (на русском).',
+    en: 'When and how to prepare, what to bring, how the ceremony goes — on one page (in Russian).',
+    de: 'Wann und wie vorbereiten, was mitbringen, wie die Zeremonie abläuft — auf einem Blatt (auf Russisch).',
+  },
+  dlTanya: { ru: 'Титульный лист Тании — в цвете', en: 'The Tanya title page — in colour', de: 'Titelblatt des Tanja — in Farbe' },
+  dlTanyaP: {
+    ru: 'Каждая буква своим цветом — повесить на стену или взять в хедер.',
+    en: 'Every letter in its own colour — for the wall or to take to cheder.',
+    de: 'Jeder Buchstabe in seiner Farbe — für die Wand oder für den Cheder.',
+  },
+  dlAbc: { ru: 'Алеф-бет и огласовки — в цвете', en: 'Alef-bet and vowel signs — in colour', de: 'Alef-Bet und Vokalzeichen — in Farbe' },
+  dlAbcP: {
+    ru: 'Все буквы, конечные и 12 огласовок — таблица на лист A4.',
+    en: 'All the letters, the final forms and 12 vowel signs — a table on an A4 page.',
+    de: 'Alle Buchstaben, Endformen und 12 Vokalzeichen — eine Tabelle auf A4.',
+  },
+  download: { ru: '⬇ Скачать', en: '⬇ Download', de: '⬇ Herunterladen' },
+  printIt: { ru: '🖨 Распечатать / PDF', en: '🖨 Print / PDF', de: '🖨 Drucken / PDF' },
   verses: { ru: 'Стихи', en: 'Verses', de: 'Verse' },
   echo: {
     ru: 'Повторяй за мной',
@@ -152,6 +177,7 @@ type Screen =
   | { k: 'stars' }
   | { k: 'parent' }
   | { k: 'title' }
+  | { k: 'downloads' }
   | {
       k: 'lesson';
       steps: Step[];
@@ -250,6 +276,15 @@ export function ChederPage() {
           >
             <span aria-hidden="true">⭐</span> <b>{store.s}</b>
           </button>
+          <button
+            type="button"
+            className="chd-round"
+            onClick={() => go(screen.k === 'downloads' ? { k: 'home' } : { k: 'downloads' })}
+            aria-label={tr('downloads')}
+            title={tr('downloads')}
+          >
+            📥
+          </button>
           <button type="button" className="chd-round" onClick={toggleFull} aria-label={tr('full')} title={tr('full')}>
             {full ? '✕' : '⛶'}
           </button>
@@ -321,6 +356,8 @@ export function ChederPage() {
           )}
 
           {screen.k === 'stars' && <Achievements store={store} lang={lang} />}
+
+          {screen.k === 'downloads' && <Downloads lang={lang} />}
 
           {screen.k === 'title' && <ChederAbc lang={lang} pron={store.o.pron} dove={(d, he) => setBubble({ text: d.t[lang], he })} />}
 
@@ -418,6 +455,8 @@ interface Ui {
   hiBig?: boolean;
   /** одна буква — на всю сцену */
   letter?: boolean;
+  /** «Давай разукрасим»: полая буква, ребёнок закрашивает её пальцем */
+  paint?: string;
 }
 
 class Stop extends Error {}
@@ -721,7 +760,7 @@ function Stage({
     window.addEventListener('keydown', k);
     return () => window.removeEventListener('keydown', k);
   }, [words, onMove]);
-  const swipe = words
+  const swipe = words && !ui.paint
     ? {
         onPointerDown: (e: RPointerEvent) => void (from.current = { x: e.clientX, y: e.clientY }),
         onPointerCancel: () => void (from.current = null),
@@ -791,7 +830,8 @@ function Stage({
   return (
     <div className="chd-stage">
       <div className={`chd-show${words ? ' chd-swipe' : ''}`} {...swipe}>
-        {!ui.opts && arrows}
+        {!ui.opts && !ui.paint && arrows}
+        {ui.paint && <PaintLetter key={ui.paint} he={ui.paint} label={tr('paintIt')} onDone={() => onAnswer('painted')} />}
         {ui.emoji && (
           <div className="chd-emoji" aria-hidden="true">
             {ui.emoji}
@@ -871,6 +911,13 @@ async function runStep(step: Step, c: Ctl, store: ChStore, lang: Lang, today: nu
 
   if (step.k === 'letterNew') {
     const l = CH_LETTERS[step.i];
+    // первое задание — разукрасить полую букву пальчиком (владелец, 15.12.2026), потом — повторить её
+    c.ui({ paint: l.he });
+    await c.dove(DOVE.paint, l.name);
+    const painted = await c.ask([{ id: 'ok', label: <>✓ {tr('painted')}</>, main: true }]);
+    if (painted === 'stop') return;
+    await praise();
+    await c.dove(DOVE.repeatLetter);
     c.ui({
       big: l.he,
       emoji: l.emoji,
@@ -1527,6 +1574,42 @@ function ParentPanel({
         <p className="chd-note">{p('mic')}</p>
         <p className="chd-note">{p('ceremony')}</p>
       </Fold>
+    </div>
+  );
+}
+
+/** «Загрузки для родителей» (владелец, 15.12.2026): памятка — скачать и распечатать, цветные Тания и алеф-бет — распечатать (#/cheder/print/<вид>) */
+function Downloads({ lang }: { lang: Lang }) {
+  const tr = (k: keyof typeof T) => T[k][lang];
+  const items = [
+    { kind: 'memo', t: tr('dlMemo'), p: tr('dlMemoP'), thumb: <img src={`/${MEMO_FILE.replace('.jpg', '-thumb.webp')}`} alt="" />, file: `/${MEMO_FILE}` },
+    { kind: 'tanya', t: tr('dlTanya'), p: tr('dlTanyaP'), thumb: <span style={{ color: '#2563eb' }}>תניא</span> },
+    { kind: 'abc', t: tr('dlAbc'), p: tr('dlAbcP'), thumb: <span><span style={{ color: '#dc2626' }}>א</span><span style={{ color: '#2563eb' }}>בּ</span></span> },
+  ];
+  return (
+    <div className="chd-dl">
+      <h2 className="sr-only">{tr('downloads')}</h2>
+      {items.map((x) => (
+        <div key={x.kind} className="chd-dl-card">
+          <div className="chd-dl-thumb he" lang="he" aria-hidden="true">
+            {x.thumb}
+          </div>
+          <div className="chd-dl-text">
+            <b>{x.t}</b>
+            <small>{x.p}</small>
+            <div className="chd-dl-btns">
+              {x.file && (
+                <a className="btn" href={x.file} download="ahnasat-le-cheder.jpg">
+                  {tr('download')}
+                </a>
+              )}
+              <a className={`btn${x.file ? ' ghost' : ''}`} href={`#/cheder/print/${x.kind}`}>
+                {tr('printIt')}
+              </a>
+            </div>
+          </div>
+        </div>
+      ))}
     </div>
   );
 }
