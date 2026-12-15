@@ -396,6 +396,9 @@ function ModeCard() {
       <LearnLangPicker />
       <LookPicker />
       <GameSwitch />
+      <a className="btn ghost tour-replay" href="#/my">
+        📌 {t('my.acc')}
+      </a>
       <button className="btn ghost tour-replay" onClick={startTour}>
         {t('tour.replay')}
       </button>

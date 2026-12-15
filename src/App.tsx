@@ -6,6 +6,7 @@ import { TURIM_DAYS, hasDaily, seriesOf, turimDayFor, type DailySeries } from '.
 import { localToday } from './core/tanakh';
 import { Catalog } from './components/Catalog';
 import { ModePicker } from './components/ModePicker';
+import { SectionBar } from './components/SectionShortcut';
 import { isReader, savedMode, useSavedMode } from './core/mode';
 import { noticeDue } from './core/monthNotice';
 import { savedHebrewLevel } from './core/hebrewLevel';
@@ -115,6 +116,7 @@ const ChochmaPage = page(() => import('./components/ChochmaPage'), 'ChochmaPage'
 const LibraryPage = page(() => import('./components/LibraryPage'), 'LibraryPage');
 const CalcPage = page(() => import('./components/CalcPage'), 'CalcPage');
 const GamesPage = page(() => import('./components/GamesPage'), 'GamesPage');
+const MySetPage = page(() => import('./components/MySetPage'), 'MySetPage');
 const ClockPage = page(() => import('./components/ClockPage'), 'ClockPage');
 const KabbalahPage = page(() => import('./components/KabbalahPage'), 'KabbalahPage');
 const CoinsPage = page(() => import('./components/CoinsPage'), 'CoinsPage');
@@ -385,6 +387,8 @@ function Site() {
             <LibraryPage key={route} view={view || undefined} />
           ) : slug === 'chain' ? (
             <ChainPage key={route} id={view || undefined} part={variant} />
+          ) : slug === 'my' && !variant ? (
+            <MySetPage key={view ?? ''} ids={view || undefined} />
           ) : slug === 'games' && !view ? (
             <GamesPage />
           ) : slug === 'calc' && !view ? (
@@ -472,6 +476,7 @@ function Site() {
       )}
       {/* the tour after the onboarding: only on the home page, once the mode is chosen */}
       <Tour home={!slug && mode !== null && !gated} />
+      {!gated && <SectionBar />}
       <TabBar slug={slug} view={view} ai={slug !== 'koelet' && !gated} />
       {isAdmin() && slug !== 'admin' && view !== 'print' && (
         <a className="admin-fab" href={lesson ? `#/admin/${lesson.slug}` : '#/admin'} title="Редактор текстов" aria-label="Править">

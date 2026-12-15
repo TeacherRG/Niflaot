@@ -6,6 +6,7 @@ import de from './locales/de';
 import he from './locales/he';
 import uk from './locales/uk';
 import { STATIC_PAGES } from '../core/site';
+import { appSection, manifestHref } from '../core/sections';
 import { setUiLang } from './uiLang';
 import { pushLanguage } from '../core/push';
 
@@ -78,7 +79,10 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     // «install on the phone»: the app's name and shortcuts in the same language (manifests — scripts/prerender.ts)
     // the daily reminder in the same language (src/core/push.ts)
     pushLanguage(locale);
-    document.querySelector('link[rel="manifest"]')?.setAttribute('href', `/manifest${locale === 'ru' ? '' : `-${locale}`}.webmanifest`);
+    // a section's shortcut (`?app=siddur`, src/core/sections.ts) — that section's manifest and name: «Установить» puts «Сидур» on the phone
+    document.querySelector('link[rel="manifest"]')?.setAttribute('href', manifestHref(locale));
+    const sec = appSection();
+    if (sec) document.querySelector('meta[name="apple-mobile-web-app-title"]')?.setAttribute('content', String(MESSAGES[ui][`sec.${sec.id}` as MessageKey] ?? ru[`sec.${sec.id}` as MessageKey]));
     // the language goes into the address (?lang=ru): the browser's «listen to this page» and a shared link open the
     // page anew, without this browser's settings — and must get it in the same language
     try {
