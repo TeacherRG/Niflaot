@@ -32,7 +32,7 @@ export const CH_LETTERS: ChLetter[] = [
     tr: T('олень', 'deer', 'Hirsch'),
   },
   {
-    he: 'ב',
+    he: 'בּ',
     name: 'בֵּית',
     word: 'בַּיִת',
     emoji: '🏠',
@@ -95,7 +95,7 @@ export const CH_LETTERS: ChLetter[] = [
     tr: T('рука', 'hand', 'Hand'),
   },
   {
-    he: 'כ',
+    he: 'כּ',
     name: 'כַּף',
     word: 'כּוֹכָב',
     emoji: '⭐',
@@ -137,7 +137,7 @@ export const CH_LETTERS: ChLetter[] = [
     tr: T('облако', 'cloud', 'Wolke'),
   },
   {
-    he: 'פ',
+    he: 'פּ',
     name: 'פֵּא',
     word: 'פֶּרַח',
     emoji: '🌸',
@@ -165,14 +165,14 @@ export const CH_LETTERS: ChLetter[] = [
     tr: T('паровозик', 'train', 'Zug'),
   },
   {
-    he: 'ש',
+    he: 'שׁ',
     name: 'שִׁין',
     word: 'שֶׁמֶשׁ',
     emoji: '☀️',
     tr: T('солнце', 'sun', 'Sonne'),
   },
   {
-    he: 'ת',
+    he: 'תּ',
     name: 'תָּו',
     word: 'תַּפּוּחַ',
     emoji: '🍎',
@@ -503,6 +503,8 @@ export const DOVE = {
   fromStart: D('Слушаем с самого начала!', "Let's listen from the very beginning!", 'Wir hören von ganz vorne!'),
   newWord: D('А теперь — новое слово!', 'And now — a new word!', 'Und jetzt — ein neues Wort!'),
   letter: D('Это буква', 'This is the letter', 'Das ist der Buchstabe'),
+  paint: D('Давай разукрасим букву! Проведи пальчиком.', 'Let’s colour the letter! Rub it with your finger.', 'Wir malen den Buchstaben an! Fahr mit dem Finger darüber.'),
+  repeatLetter: D('Как красиво! А теперь повторим букву.', 'How beautiful! Now let’s say the letter.', 'Wie schön! Jetzt sagen wir den Buchstaben.'),
   where: D('Где буква', 'Where is the letter', 'Wo ist der Buchstabe'),
   same: D('Найди такую же букву!', 'Find the same letter!', 'Finde denselben Buchstaben!'),
   starts: D('С какой буквы начинается слово', 'Which letter begins the word', 'Mit welchem Buchstaben beginnt das Wort'),
@@ -701,7 +703,9 @@ export const seen = (s: ChStore, id: string) => !!s.m[id];
 
 /* ───────── что делать дальше ───────── */
 
-export const letterId = (i: number) => `l:${CH_LETTERS[i].he}`;
+/** ключ прогресса — буква без точки: בּ, כּ, פּ, תּ, שׁ показываются с дагешем / точкой (владелец, 15.12.2026), прогресс прежний */
+export const letterBase = (he: string) => he.replace(/[\u0591-\u05C7]/g, '');
+export const letterId = (i: number) => `l:${letterBase(CH_LETTERS[i].he)}`;
 export const chunkId = (v: ChVerse, i: number) => `c:${v.id}:${i}`;
 export const phraseId = (v: ChVerse, i: number) => `p:${v.id}:${i}`;
 export const verseId = (v: ChVerse) => `v:${v.id}`;
@@ -872,3 +876,7 @@ export function weekDone(s: ChStore, today: number): boolean {
 
 /** рассказать стих сам: сколько кусочков вспомнил без подсказки */
 export const selfScore = (hints: boolean[]) => hints.filter((h) => !h).length;
+
+/** памятка на языке интерфейса: ru, uk — картинка владельца, en — его английская, de и he — та же с немецким / ивритским текстом (15.12.2026) */
+export const memoFile = (ui: string) =>
+  ui === 'en' || ui === 'de' || ui === 'he' ? `cheder/hachnasat-le-cheder-${ui}.jpg` : 'cheder/ahnasat-le-cheder.jpg';

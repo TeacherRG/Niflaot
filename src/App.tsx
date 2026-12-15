@@ -94,6 +94,7 @@ const RambamDeck = page(() => import('./components/RambamDeck'), 'RambamDeck');
 const DictionaryPage = page<'DictionaryPage', object>(() => import('./components/DictionaryPage'), 'DictionaryPage');
 const MezuzahPage = page(() => import('./components/MezuzahPage'), 'MezuzahPage');
 const ChederPage = page(() => import('./components/ChederPage'), 'ChederPage');
+const ChederPrint = page(() => import('./components/ChederPrint'), 'ChederPrint');
 const HalachaWordsPage = page<'HalachaWordsPage', object>(() => import('./components/HalachaWordsPage'), 'HalachaWordsPage');
 const AcademyPage = page(() => import('./components/AcademyPage'), 'AcademyPage');
 const QuizPage = page(() => import('./components/QuizPage'), 'QuizPage');
@@ -318,6 +319,8 @@ function Site() {
             <MezuzahPage />
           ) : slug === 'cheder' && !view ? (
             <ChederPage />
+          ) : slug === 'cheder' && view === 'print' && (variant === 'memo' || variant === 'tanya' || variant === 'abc') ? (
+            <ChederPrint kind={variant} />
           ) : slug === 'halacha-words' && !view ? (
             <HalachaWordsPage />
           ) : slug === 'words' ? (

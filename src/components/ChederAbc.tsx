@@ -34,7 +34,7 @@ async function sayAll(texts: string[]) {
   }
 }
 
-export function ChederAbc({ lang, pron, dove }: { lang: Lang; pron: Pron; dove: (d: Line, he: string) => void }) {
+export function ChederAbc({ lang, pron, dove, print }: { lang: Lang; pron: Pron; dove: (d: Line, he: string) => void; print?: boolean }) {
   const a = pron === 'a';
   const [tab, setTab] = useState<'table' | 'tanya'>(() => {
     try {
@@ -74,15 +74,15 @@ export function ChederAbc({ lang, pron, dove }: { lang: Lang; pron: Pron; dove: 
 
   return (
     <div className="abc">
-      <div className="abc-tabs" role="tablist">
+      {!print && <div className="abc-tabs" role="tablist">
         {(['table', 'tanya'] as const).map((t) => (
           <button key={t} type="button" role="tab" aria-selected={tab === t} className={`abc-tab${tab === t ? ' on' : ''}`} onClick={() => pick(t)}>
             {t === 'table' ? '🔤' : '📖'} {TX[t][lang]}
           </button>
         ))}
-      </div>
+      </div>}
 
-      {tab === 'tanya' ? (
+      {tab === 'tanya' && !print ? (
         <ChederTitle lang={lang} pron={pron} dove={dove} />
       ) : (
         <div className="abc-table">

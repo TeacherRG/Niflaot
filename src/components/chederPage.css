@@ -626,3 +626,60 @@ button.chd-starcount { cursor: pointer; font: inherit; font-size: 20px; color: i
   .abc-tabs { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; width: 96px; }
   .abc-tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 14px; }
 }
+
+/* «Загрузки» (#/cheder, экран downloads) и лист печати (#/cheder/print/<вид>, ChederPrint.tsx) — владелец, 15.12.2026 */
+.chd-dl { display: flex; flex-direction: column; gap: 8px; overflow-y: auto; }
+.chd-dl-card { display: flex; align-items: center; gap: 12px; padding: 10px; background: #fff; border: 1px solid #e6dfd3; border-radius: 16px; }
+.chd-dl-thumb { flex: none; width: 72px; height: 80px; border-radius: 10px; display: grid; place-items: center; overflow: hidden; background: #fcf8f0; border: 1px solid #e6dfd3; font-family: var(--chd-he); font-weight: 900; font-size: 26px; }
+.chd-dl-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.chd-dl-text { flex: 1 1 0; min-width: 0; }
+.chd-dl-text b { display: block; font-size: 16px; line-height: 1.25; }
+.chd-dl-text small { display: block; font-size: 13px; color: #475569; line-height: 1.3; margin-top: 2px; }
+.chd-dl-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chd-dl-btns .btn { min-height: 44px; padding: 6px 12px; font-size: 14px; text-decoration: none; }
+
+.chp { --chd-he: 'Frank Ruhl Libre', 'Noto Serif Hebrew', serif; max-width: 210mm; margin: 0 auto; padding: 12px; color: #1a1816; font-family: 'Rubik', system-ui, sans-serif; }
+.chp-bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; margin-bottom: 12px; }
+.chp-bar .btn { min-height: 44px; text-decoration: none; }
+.chp-sheet { width: 100%; aspect-ratio: 194 / 281; display: flex; flex-direction: column; gap: 6px; background: #fff; box-shadow: 0 2px 12px #1f2a4426; padding: 10px; box-sizing: border-box; }
+.chp-body { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; container-type: size; }
+.chp-body > * { flex: 1 1 0; min-height: 0; }
+.chp-memo .chp-body img { width: 100%; height: 100%; object-fit: contain; }
+.chp-sign { flex: none; text-align: center; font-size: 13px; font-weight: 600; color: #475569; letter-spacing: 0.04em; }
+.chp .tp-big, .chp .tp-nk, .chp .abc-cell, .chp .abc-ncell { cursor: default; }
+@media print {
+  html:has(.chp) .top, html:has(.chp) .tabbar, html:has(.chp) footer, html:has(.chp) .colophon, html:has(.chp) .review-plaque { display: none !important; }
+  .chp { max-width: none; padding: 0; }
+  .chp-sheet { box-shadow: none; padding: 0; height: 281mm; aspect-ratio: auto; }
+  .chp * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* «Давай разукрасим!» — полая буква, закрашивать пальцем (ChederPaint.tsx) */
+.chd-show:has(.chd-paint) { gap: 4px; }
+.chd-paint { flex: 1 1 0; min-height: 0; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.chd-paint-box { flex: 1 1 0; min-height: 0; width: 100%; position: relative; }
+.chd-paint-canvas { position: absolute; inset: 0; touch-action: none; cursor: crosshair; }
+.chd-paint-colors { flex: none; display: flex; gap: 8px; justify-content: center; }
+.chd-paint-color { width: 44px; height: 44px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px #cbd5e1; cursor: pointer; }
+.chd-paint-color.on { box-shadow: 0 0 0 3px #1f2a44; transform: scale(1.08); }
+
+/* «Стихи» — плитки одного размера, все на экране (владелец, 15.12.2026: «сделай плитки равномерными»):
+   три ряда равной высоты — два стиха, просьба во всю ширину, две карточки «Слушаем»; боком — два ряда */
+.chd-verses { height: 100%; min-height: 0; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.chd-vcard,
+.chd-vcard.side { min-height: 0; margin: 0; overflow: hidden; flex-direction: column; flex-wrap: nowrap; gap: 4px; padding: 6px 8px; }
+.chd-vcard .chd-vemoji,
+.chd-vcard.side .chd-vemoji { font-size: min(7cqh, 13cqw); }
+.chd-vcard .chd-vhe,
+.chd-vcard.side .chd-vhe { font-size: max(16px, min(4.2cqh, 5.2cqw)); }
+.chd-vcard .chd-vstars { font-size: min(18px, 3cqh); }
+.chd-vcard small { font-size: min(15px, 2.6cqh); }
+@media (max-height: 520px) {
+  .chd-verses { grid-template-rows: repeat(2, minmax(0, 1fr)); }
+  .chd-vcard .chd-vemoji,
+  .chd-vcard.side .chd-vemoji { font-size: min(10cqh, 6cqw); }
+  .chd-vcard .chd-vhe,
+  .chd-vcard.side .chd-vhe { font-size: max(15px, min(6.5cqh, 3cqw)); }
+  .chd-vcard .chd-vstars { font-size: min(18px, 6cqh); }
+  .chd-vcard small { font-size: min(15px, 5cqh); }
+}
