@@ -37,6 +37,14 @@ export function GamesPage() {
           </h1>
         </header>
         <div className="gm-grid">
+          {/* «Правда или ложь» — одному, вдвоём или с хеврутой (владелец, 15.12.2026: «её нет на сайте» — была только в меню). */}
+          <a href="#/duel" className="gm-tile gm-c7">
+            <span className="gm-icon" aria-hidden="true">✓✗</span>
+            <span className="gm-name">{t('duel.title')}</span>
+            <span className="gm-he he" lang="he">אֱמֶת אוֹ שֶׁקֶר</span>
+            <span className="gm-sub">{t('duel.menuSub')}</span>
+            <HebrewBadge need="none" />
+          </a>
           {games.map((g, i) => (
             <a key={g.href} href={g.href} className={'gm-tile gm-c' + (i % 8) + (g.done ? ' done' : '')}>
               <span className="gm-icon" aria-hidden="true">{g.icon}</span>
