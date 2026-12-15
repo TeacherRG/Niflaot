@@ -10,7 +10,7 @@
  * Микрофона нет нарочно: сайт не включает распознавание речи (CLAUDE.md, «Разрешения браузера») — ребёнок говорит вслух,
  * а большая кнопка «Я повторил!» ведёт дальше; пауза и так кончается сама.
  */
-import { useEffect, useRef, useState, type ReactNode, type PointerEvent as RPointerEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type PointerEvent as RPointerEvent } from 'react';
 import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
 import {
@@ -770,6 +770,31 @@ function Lesson({
   );
 }
 
+/** самый крупный шрифт (16–640 px), при котором el помещается в box (el — сама коробка: по прокрутке) */
+function fitText(el: HTMLElement | null, boxOf: (el: HTMLElement) => HTMLElement) {
+  if (!el) return;
+  const box = boxOf(el);
+  const fits = () =>
+    box === el
+      ? el.scrollHeight <= el.clientHeight + 1 && el.scrollWidth <= el.clientWidth + 1
+      : el.offsetWidth <= box.clientWidth && el.offsetHeight <= box.clientHeight;
+  const fit = () => {
+    let lo = 16;
+    let hi = 640;
+    while (hi - lo > 1) {
+      const m = (lo + hi) >> 1;
+      el.style.fontSize = `${m}px`;
+      if (fits()) lo = m;
+      else hi = m;
+    }
+    el.style.fontSize = `${lo}px`;
+  };
+  fit();
+  const ro = new ResizeObserver(fit);
+  ro.observe(box);
+  return () => ro.disconnect();
+}
+
 function Stage({
   ui,
   onAnswer,
@@ -797,6 +822,16 @@ function Stage({
    * Свайп по сцене: иврит читается справа налево, следующее слово стоит левее — палец ведёт вправо (слово приходит слева),
    * как листают еврейскую книгу; левая стрелка ‹ — тоже следующее. С клавиатуры — ← и →.
    */
+  /* слова стиха и слово при листании — самым крупным шрифтом, при котором всё помещается на сцене (владелец, 15.12.2026) */
+  const fitRef = useRef<HTMLDivElement>(null);
+  const peekRef = useRef<HTMLButtonElement>(null);
+  const chunkKey = ui.chunks?.map((c) => (c.show ? c.he : '*') + (c.hi ? '!' : '')).join('|') ?? '';
+  useLayoutEffect(() => fitText(fitRef.current, (el) => el), [chunkKey]);
+  const peekKey = words && peek ? words[peek.i].he : '';
+  const bigRef = useRef<HTMLDivElement>(null);
+  const bigKey = ui.letter && ui.big && !ui.opts ? ui.big : '';
+  useLayoutEffect(() => fitText(bigKey ? bigRef.current : null, (el) => el.parentElement!), [bigKey]);
+  useLayoutEffect(() => fitText(peekKey ? peekRef.current : null, (el) => el.parentElement!), [peekKey]);
   const from = useRef<{ x: number; y: number } | null>(null);
   useEffect(() => {
     if (!words) return;
@@ -822,21 +857,23 @@ function Stage({
         },
       }
     : {};
-  const arrows = words && (
-    <>
-      <button type="button" className="chd-arrow next" onClick={() => onMove(1)} aria-label={tr('nextWord')} title={tr('nextWord')}>
-        ‹
-      </button>
-      <button type="button" className="chd-arrow prev" onClick={() => onMove(-1)} aria-label={tr('prevWord')} title={tr('prevWord')}>
-        ›
-      </button>
-    </>
-  );
   const paintBtn = (
     <button type="button" className="chd-paint-btn" onClick={onPaint}>
       <span aria-hidden="true">🎨</span> {tr('paintBtn')}
     </button>
   );
+  const nav = (paint: boolean) =>
+    words && (
+      <div className="chd-topnav">
+        <button type="button" className="chd-arrow next" onClick={() => onMove(1)} aria-label={tr('nextWord')} title={tr('nextWord')}>
+          ‹
+        </button>
+        {paint && paintBtn}
+        <button type="button" className="chd-arrow prev" onClick={() => onMove(-1)} aria-label={tr('prevWord')} title={tr('prevWord')}>
+          ›
+        </button>
+      </div>
+    );
   if (free) {
     return (
       <div className="chd-stage">
@@ -856,23 +893,25 @@ function Stage({
     return (
       <div className="chd-stage">
         <div className="chd-show chd-swipe" {...swipe} aria-label={tr('swipe')}>
-          {arrows}
-          {w.letter && paintBtn}
+          {nav(!!w.letter)}
           {w.emoji && (
             <div className="chd-emoji" aria-hidden="true">
               {w.emoji}
             </div>
           )}
-          <button
-            key={peek.i}
-            type="button"
-            className={`chd-big chd-peek he hi${w.letter ? ' letter' : ''} ${peek.dir > 0 ? 'in-next' : 'in-prev'}`}
-            lang="he"
-            dir="rtl"
-            onClick={() => void sayAll(w.say)}
-          >
-            {w.he}
-          </button>
+          <div className="chd-peekbox">
+            <button
+              key={peek.i}
+              ref={peekRef}
+              type="button"
+              className={`chd-big chd-peek he hi${w.letter ? ' letter' : ''} ${peek.dir > 0 ? 'in-next' : 'in-prev'}`}
+              lang="he"
+              dir="rtl"
+              onClick={() => void sayAll(w.say)}
+            >
+              {w.he}
+            </button>
+          </div>
           <div className="chd-sub">{w.tr}</div>
           {words.length <= 12 ? (
             <div className="chd-dots" dir="rtl" aria-label={`${peek.i + 1} / ${words.length}`} role="img">
@@ -897,21 +936,27 @@ function Stage({
   return (
     <div className="chd-stage">
       <div className={`chd-show${words ? ' chd-swipe' : ''}`} {...swipe}>
-        {!ui.opts && !ui.paint && arrows}
-        {words && ui.letter && ui.big && !ui.opts && !ui.paint && paintBtn}
+        {!ui.opts && !ui.paint && nav(!!(ui.letter && ui.big))}
         {ui.paint && <PaintLetter key={ui.paint} he={ui.paint} label={tr('paintIt')} onDone={() => onAnswer('painted')} />}
         {ui.emoji && (
           <div className="chd-emoji" aria-hidden="true">
             {ui.emoji}
           </div>
         )}
-        {ui.big && (
-          <div className={`chd-big he${ui.hiBig ? ' hi' : ''}${ui.letter ? ' letter' : ''}`} lang="he" dir="rtl">
-            {ui.big}
-          </div>
-        )}
+        {ui.big &&
+          (bigKey ? (
+            <div className="chd-peekbox">
+              <div ref={bigRef} className={`chd-big he${ui.hiBig ? ' hi' : ''} letter`} lang="he" dir="rtl">
+                {ui.big}
+              </div>
+            </div>
+          ) : (
+            <div className={`chd-big he${ui.hiBig ? ' hi' : ''}${ui.letter ? ' letter' : ''}`} lang="he" dir="rtl">
+              {ui.big}
+            </div>
+          ))}
         {ui.chunks && (
-          <div className={`chd-chunks he${ui.chunks.length > 8 ? ' long' : ''}`} lang="he" dir="rtl">
+          <div ref={fitRef} className={`chd-chunks he${ui.chunks.length > 8 ? ' long' : ''}`} lang="he" dir="rtl">
             {ui.chunks.map((c) => (
               <span key={c.n} className={`chd-chunk${c.hi ? ' hi' : ''}${c.show ? '' : ' hidden'}`}>
                 {c.show ? c.he : '⭐'}
