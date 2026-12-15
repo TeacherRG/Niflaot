@@ -460,3 +460,11 @@ html[data-theme="dark"] .lib-tabs button.on{background:var(--tchelet-deep)}
 a.lib-prog{color:inherit;text-decoration:none;border-radius:12px;margin:-6px;padding:6px}
 a.lib-prog:hover,a.lib-prog:focus-visible{background:color-mix(in srgb,var(--gold-soft) 45%,transparent)}
 .lib-prog-top i{font-style:normal;color:var(--muted);margin-inline-start:2px}
+/* «Скачать PDF» (src/core/domPdf.ts): на время снимка страница выглядит как печать */
+.qt-pdf .sheet-paper.qt{width:184mm;max-width:none;margin:0;padding:0;box-shadow:none;border-radius:0;font-size:9.5pt;line-height:1.4}
+.qt-pdf .qt-sheet{transform:none;margin:0 auto}
+.qt-pdf .qt .p-logo-main{height:54px}.qt-pdf .qt .p-logos-partners img{height:30px}.qt-pdf .qt-head h1{font-size:20pt}
+.qt-pdf .qt-list li{font-size:8.5pt}.qt-pdf .qt-list li i{width:18px;height:18px;font-size:8pt}
+.qt-pdf .qt-rules h2,.qt-pdf .qt-list h2{font-size:11.5pt;margin:8px 0 3px}
+.qt-pdf-wait{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(255,255,255,.92);color:#141a33;font-size:18px;font-weight:700}
+.qt-pdf-err{flex-basis:100%;margin:0;color:var(--bad-deep)}

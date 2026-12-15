@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
 import { useMode } from '../core/mode';
 import { JEWISH } from '../library/jewish';
@@ -26,6 +26,26 @@ export function LibraryQuartets() {
   const lang = locale as Lang;
   const kids = useMode() === 'kids';
   const lib = JEWISH;
+  const root = useRef<HTMLDivElement>(null);
+  const [pdf, setPdf] = useState<'idle' | 'busy' | 'error'>('idle');
+  const savePdf = async () => {
+    const el = root.current;
+    if (!el || pdf === 'busy') return;
+    setPdf('busy');
+    el.classList.add('qt-pdf');
+    try {
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const parts = [...el.querySelectorAll<HTMLElement>('.sheet-paper.qt, .qt-sheet')];
+      const { elementsToPdf, saveFile } = await import('../core/domPdf');
+      const blob = await elementsToPdf(parts);
+      el.classList.remove('qt-pdf');
+      await saveFile(new File([blob], `niflaot-quartets-${opt.deck}.pdf`, { type: 'application/pdf' }));
+      setPdf('idle');
+    } catch {
+      el.classList.remove('qt-pdf');
+      setPdf('error');
+    }
+  };
   const [opt, setOpt] = useState<Options>(() => {
     try {
       const o = JSON.parse(localStorage.getItem(OPTS_KEY) ?? '{}');
@@ -56,7 +76,7 @@ export function LibraryQuartets() {
   for (let i = 0; i < cards.length; i += PER_PAGE) pages.push(cards.slice(i, i + PER_PAGE));
 
   return (
-    <div className="print-view qt-view">
+    <div className="print-view qt-view" ref={root}>
       <div className="print-bar no-print">
         <a className="btn ghost" href="#/books">
           {t('print.back')}
@@ -78,11 +98,16 @@ export function LibraryQuartets() {
             {t('qt.backs')}
           </label>
         </div>
-        <button className="btn" onClick={() => window.print()}>
+        <button className="btn" onClick={savePdf} disabled={pdf === 'busy'}>
+          {pdf === 'busy' ? t('qt.pdfBusy') : t('qt.pdf')}
+        </button>
+        <button className="btn ghost" onClick={() => window.print()}>
           <Icon name="print" size={18} />
           {t('print.print')}
         </button>
+        {pdf === 'error' && <p className="qt-pdf-err" role="alert">{t('qt.pdfErr')}</p>}
       </div>
+      {pdf === 'busy' && <div className="qt-pdf-wait" role="status">{t('qt.pdfBusy')}</div>}
 
       <article className="sheet-paper qt">
         <header className="qt-head">
