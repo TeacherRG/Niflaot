@@ -32,6 +32,9 @@ export const MAX_BATCH = 30;
  * owner set an approximate figure — 200 hours (15.12.2026). Added to «all time» only.
  */
 export const HISTORY_MINUTES = 200 * 60;
+/** our counter starts on this day; before it — the owner's estimate, 25 hours a week (15.12.2026), for «this week» only */
+export const COUNTER_START = '2026-12-15';
+export const HISTORY_DAY_MINUTES = Math.round((25 * 60) / 7);
 
 const json = (data: unknown, status = 200, extra: Record<string, string> = {}) =>
   new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json', ...extra } });
@@ -80,11 +83,14 @@ export async function collect(env: CommunityEnv, counter: MinutesSource, now = n
     .map((s) => ({ id: s.id as string, count: s.count as number }))
     .sort((a, b) => b.count - a.count);
   const round = (m: number) => Math.round((m / 60) * 10) / 10;
+  // the days of the last 7 that were before our counter: they count by the estimate, so the week isn't a near-empty one
+  let early = 0;
+  for (let d = new Date(week); day(d) < COUNTER_START && d <= today; d.setUTCDate(d.getUTCDate() + 1)) early++;
   return {
     updated: end.toISOString(),
     countries: all.filter((c) => c.count >= MIN_COUNTRY),
     countriesTotal: all.length,
-    hours: { today: round(minutes.today), week: round(minutes.week), all: round(minutes.all + HISTORY_MINUTES) },
+    hours: { today: round(minutes.today), week: round(minutes.week + early * HISTORY_DAY_MINUTES), all: round(minutes.all + HISTORY_MINUTES) },
   };
 }
 

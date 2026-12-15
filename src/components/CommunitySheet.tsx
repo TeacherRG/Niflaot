@@ -105,7 +105,7 @@ export default function CommunitySheet({ open, onClose }: { open: boolean; onClo
                       <span className="cm-bar" aria-hidden="true">
                         <i style={{ width: `${Math.max(4, Math.round((c.count / biggest) * 100))}%` }} />
                       </span>
-                      <span className="cm-n">{c.count}</span>
+                      <span className="cm-n">{t('community.learners', { n: c.count })}</span>
                     </li>
                   ))}
                 </ol>
