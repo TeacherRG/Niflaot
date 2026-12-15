@@ -5974,3 +5974,17 @@ html.tabbed .sec-bar{bottom:calc(72px + var(--sab, 0px))}
 .sec-bar .btn{white-space:nowrap}
 .sec-bar-x{min-width:44px;min-height:44px;font-size:22px}
 @media print{.sec-bar{display:none}}
+/* ── Дизайн-кодекс, второй прогон (15.12.2026): «12 псуким», «Академия», Тания и Рамбам, «Четвёрки», аккаунт ── */
+.p12-nav .p12-chip{min-width:44px;height:44px}
+.p12 .seg button,.add-course-btn{min-height:44px}
+.my-tabs a{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.my-more{display:inline-flex;align-items:center;min-height:44px}
+.rm-arrow,.rm-full{min-width:44px;height:44px}
+.rm-focus-btn{min-height:44px}
+/* номер галахи / абзаца стоит в строке текста — область нажатия шире невидимо, текст не раздвигается */
+.rm-n{position:relative}
+.rm-n::before{content:"";position:absolute;inset:-10px -8px}
+.grp-tile small{font-size:12px}
+@media (max-width:400px){.grp-tile small{font-size:12px}}
+.bp-more summary,.bp-all>summary{min-height:44px;display:flex;align-items:center}
+.tour-replay{min-height:44px;display:inline-flex;align-items:center}

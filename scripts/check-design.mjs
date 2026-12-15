@@ -25,6 +25,16 @@ const ROUTES = [
   ['#/books', 'kids', { 'niflaot:library-tab': 'learn' }],
   ['#/books/2', 'adults', {}],
   ['#/cheder', 'kids', {}],
+  ['#/psukim', 'adults', {}],
+  ['#/psukim', 'kids', {}],
+  ['#/psukim/1', 'adults', {}],
+  ['#/academy', 'adults', {}],
+  ['#/academy', 'kids', {}],
+  ['#/tanya', 'adults', {}],
+  ['#/rambam', 'adults', {}],
+  ['#/groups', 'adults', {}],
+  ['#/groups', 'kids', {}],
+  ['#/account', 'adults', {}],
 ];
 const WIDTHS = [360, 375, 390, 412, 430];
 /** buttons that sit inside a line of text or on a keyboard: 44 px would cover the neighbours — the codex allows 32 */
