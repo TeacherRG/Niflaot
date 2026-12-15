@@ -8,7 +8,7 @@
  * изданное после смерти, так и названы (`at: 'teaching'`, «издано посмертно»); время создания и первое издание — раздельно;
  * книги, которые уже стоят на полках курса («Тания», «Шулхан арух Ґарав», «Тора ор», «Ликутей Тора», «Ликутей сихот»),
  * здесь не повторяются. Где наполнение даёт только век, диапазон больше 60 лет — на экране век, не выдуманные годы.
- * Сверить (наполнение само это просит): «Амира ле-нохри» — какое издание, «Кунтрес ґа-авода» — годы, «Сидур им Дах» —
+ * Сверить (наполнение само это просит): «Амира ле-нохри» — какое издание, «Сидур им Дах» —
  * первое издание. Id — с `c-`.
  */
 import type { AuthorType, DateKind, L3, LibBook, Shelf } from '../core/library';
@@ -846,11 +846,11 @@ const ROWS: Row[] = [
     t: { ru: 'Кунтрес ґа-авода', en: 'Kuntres HaAvodah', de: 'Kuntres Haawoda' },
     mean: { ru: '«Трактат о служении»', en: '"Tract on Divine Service"', de: '„Abhandlung über den Dienst"' },
     ak: 'rashab',
-    d: ['range', 1901, 1920],
+    d: ['exact', 1909, 1909],
     dn: {
-      ru: 'Начало XX века; издан в 1910-х годах (годы нужно сверить)',
-      en: 'Early 20th century; printed in the 1910s (the years still to be checked)',
-      de: 'Anfang 20. Jahrhundert; in den 1910er-Jahren gedruckt (die Jahre sind noch zu prüfen)',
+      ru: 'Написан в 1909 году',
+      en: 'Written in 1909',
+      de: '1909 geschrieben',
     },
     pl: RU,
     s: {

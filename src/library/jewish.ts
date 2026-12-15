@@ -477,9 +477,9 @@ export const JEWISH: Library = {
       },
       m: { ru: 'Талмуд всё время сверяет Мишну с ней — так раскрывается закон', en: 'The Talmud constantly checks the Mishnah against it — and so the law is revealed', de: 'Der Talmud prüft die Mischna immer wieder an ihr — so wird das Gesetz deutlich' },
       f: {
-        ru: 'Барайта рабби Ишмаэля — тринадцать правил толкования Торы — стоит в утренней молитве',
-        en: 'The Baraita of Rabbi Yishmael — the thirteen rules for expounding the Torah — is part of the morning prayer',
-        de: 'Die Baraita Rabbi Jischmaels — die dreizehn Regeln der Toraauslegung — steht im Morgengebet',
+        ru: 'Учение танаим, не вошедшее в Мишну; например, барайта о 48 качествах, которыми приобретается Тора',
+        en: 'Teachings of the Tannaim that did not enter the Mishnah — for example, the baraita on the 48 qualities by which the Torah is acquired',
+        de: 'Lehren der Tannaim, die nicht in die Mischna kamen — zum Beispiel die Baraita über die 48 Eigenschaften, durch die man die Tora erwirbt',
       },
     },
     {
