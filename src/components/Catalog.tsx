@@ -19,7 +19,7 @@ import { CoursesCard } from './CoursesCard';
 import { MiniMenorah, StreakPill, useGames } from './GamesList';
 import { useHabit } from '../core/habit';
 import { Dedication } from './Dedication';
-import { countryName, flag, formatHours, loadCommunity, savedCommunity, type Community } from '../core/community';
+import { countryName, flag, formatHours, loadCommunity, MIN_HOURS_SHOWN, savedCommunity, type Community } from '../core/community';
 
 /** «Наше сообщество» — the window from the button in the feed; its code (and the world map) is loaded when the button is pressed */
 const CommunitySheet = lazy(() => import('./CommunitySheet'));
@@ -305,23 +305,44 @@ function CommunityTicker({ head }: { head: ReactNode }) {
   }, []);
   const rows: { key: string; main: ReactNode; sub?: string }[] = [];
   if (data) {
-    rows.push({ key: 'lead', main: <>🌍 {t('community.lead', { n: data.countriesTotal })}</>, sub: t('community.together') });
-    for (const [k, label] of [['today', 'community.today'], ['week', 'community.week'], ['all', 'community.all']] as const)
+    if (data.visits)
       rows.push({
-        key: k,
+        key: 'visits',
         main: (
           <>
-            <b className="a-tick-n">{formatHours(data.hours[k], locale)}</b> {t('community.hoursStudy')}
+            🌍 <b className="a-tick-n">{formatHours(data.visits.all, locale)}</b> {t('community.visitsAll')}
           </>
         ),
-        sub: t(label),
+        sub: t('community.lead', { n: data.countriesTotal }),
+      });
+    else rows.push({ key: 'lead', main: <>🌍 {t('community.lead', { n: data.countriesTotal })}</>, sub: t('community.together') });
+    if (data.visits)
+      for (const [k, label] of [['week', 'community.week'], ['today', 'community.today']] as const)
+        rows.push({
+          key: k,
+          main: (
+            <>
+              <b className="a-tick-n">{formatHours(data.visits[k], locale)}</b> {t('community.visitsUnit')}
+            </>
+          ),
+          sub: t(label),
+        });
+    if (data.hours.all >= MIN_HOURS_SHOWN)
+      rows.push({
+        key: 'hours',
+        main: (
+          <>
+            <b className="a-tick-n">{formatHours(Math.round(data.hours.all), locale)}</b> {t('community.hoursStudy')}
+          </>
+        ),
+        sub: t('community.hoursAll'),
       });
     for (const c of data.countries)
       rows.push({
         key: c.id,
         main: (
           <>
-            <span aria-hidden="true">{flag(c.id)}</span> {countryName(c.id, locale)} · <b className="a-tick-n">{t('community.learners', { n: c.count })}</b>
+            <span aria-hidden="true">{flag(c.id)}</span> {countryName(c.id, locale)} · <b className="a-tick-n">{t('community.visitsN', { n: c.count })}</b>
           </>
         ),
       });

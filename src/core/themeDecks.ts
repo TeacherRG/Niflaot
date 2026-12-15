@@ -1,0 +1,132 @@
+/**
+ * Колоды-темы «Правды или лжи» и «Викторины вместе» (владелец, 15.12.2026: «выбор темы — книги, слова лёгкие, средние,
+ * сложные, перевод… что у нас ещё есть?»). Ничего не пишется заново — всё из данных сайта, уже проверенных `npm run check`:
+ * - **Слова Танаха** (`words-1` 1–300, `words-2` 301–1500, `words-3` 1501–конец): «Что значит слово?» и «Как на иврите?» —
+ *   перевод проекта (src/tanakh/words/<язык>.json), неверные варианты — слова того же уровня и той же части речи;
+ * - **Буквы** (`letters`): название и гематрия каждой буквы (src/core/letterNames.ts, src/core/gematria.ts);
+ * - **Гематрии уроков** (`gematria`): равенства ленты «Знаете ли вы?» (src/core/facts.ts) — число слова; неверные — рядом;
+ * - **Цари** (`kings`): царь Йеґуды или Израиля и сколько правил (src/tanakh/atlas/timeline.json).
+ * Выбор и порядок — постоянные (от строки), одинаковые на всех языках; в колоде — не больше MAX_QUESTIONS.
+ */
+import WORDS from '../tanakh/words.json';
+import TR_RU from '../tanakh/words/ru.json';
+import TR_EN from '../tanakh/words/en.json';
+import TR_DE from '../tanakh/words/de.json';
+import TIMELINE from '../tanakh/atlas/timeline.json';
+import { ALEPH_BET, letterName } from './letterNames';
+import { gematria } from './gematria';
+import { headOf, type Word } from './words';
+import { PEOPLES } from './groups';
+import { collectFacts } from './facts';
+import { displayNames } from './names';
+import { MAX_QUESTIONS, type QuizQuestion } from './quizGame';
+import type { Lesson } from '../lessons';
+
+type Lang = 'ru' | 'en' | 'de';
+const TR: Record<Lang, Record<string, string>> = { ru: TR_RU, en: TR_EN, de: TR_DE };
+
+function seeded(seed: string) {
+  let h = 2166136261;
+  for (const ch of seed) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+  return () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 2 ** 32;
+}
+function mixed<T>(xs: T[], seed: string): T[] {
+  const r = seeded(seed);
+  return xs.map((x) => [r(), x] as const).sort((a, b) => a[0] - b[0]).map(([, x]) => x);
+}
+/** вопрос с верным первым → варианты в постоянном перемешанном порядке */
+function q(text: string, opts: string[], seed: string, ex?: string): QuizQuestion {
+  const order = mixed(opts.map((_, i) => i), seed);
+  return { q: text, o: order.map((i) => opts[i]), a: order.indexOf(0), ...(ex ? { ex } : {}) };
+}
+const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ''));
+
+/* ───── words of Tanakh ───── */
+
+export const WORD_LEVELS = [
+  { id: 'words-1', from: 0, to: 300 },
+  { id: 'words-2', from: 300, to: 1500 },
+  { id: 'words-3', from: 1500, to: Infinity },
+] as const;
+
+/** a translation fit for an option: not a note («(указывает…)»), short, in all three languages */
+const usable = (id: string) => (['ru', 'en', 'de'] as Lang[]).every((l) => { const t = TR[l][id]; return !!t && !t.startsWith('(') && t.length <= 70; });
+/** two translations that contain one another («сказать» / «сказать, говорить») can't stand side by side */
+const alike = (a: string, b: string) => a.includes(b) || b.includes(a);
+
+export function wordQuestions(level: (typeof WORD_LEVELS)[number], lang: Lang, ui: Record<string, unknown>): QuizQuestion[] {
+  const all = (WORDS as unknown as { words: Word[] }).words;
+  const pool = all.slice(level.from, level.to).filter((w) => usable(w.id) && !PEOPLES.has(w.id) && (level.id === 'words-3' || !w.aram));
+  const chosen = mixed(pool, level.id).slice(0, MAX_QUESTIONS);
+  const out: QuizQuestion[] = [];
+  chosen.forEach((w, k) => {
+    // three others of the same part of speech, their translations unlike the word's and each other's in every language
+    const others: Word[] = [];
+    for (const x of mixed(pool, `${level.id}:${w.id}`)) {
+      if (others.length === 3) break;
+      if (x.id === w.id || x.pos !== w.pos || headOf(x) === headOf(w)) continue;
+      if ((['ru', 'en', 'de'] as Lang[]).some((l) => [w, ...others].some((y) => alike(TR[l][y.id], TR[l][x.id])))) continue;
+      others.push(x);
+    }
+    if (others.length < 3) return;
+    const set = [w, ...others];
+    // easy words — always «what does it mean?»; then every other one the other way round
+    const back = level.id !== 'words-1' && k % 2 === 1;
+    out.push(
+      back
+        ? q(fill(String(ui['duel.q.wordHe']), { t: TR[lang][w.id] }), set.map(headOf), `${level.id}:${w.id}`)
+        : q(fill(String(ui['duel.q.word']), { w: headOf(w) }), set.map((x) => TR[lang][x.id]), `${level.id}:${w.id}`),
+    );
+  });
+  return out;
+}
+
+/* ───── letters ───── */
+
+export function letterQuestions(lang: Lang, ui: Record<string, unknown>): QuizQuestion[] {
+  const out: QuizQuestion[] = [];
+  const near = (k: number) => mixed(ALEPH_BET.filter((_, j) => j !== k), `l:${k}`).slice(0, 3);
+  ALEPH_BET.forEach((c, k) => {
+    const others = near(k);
+    out.push(q(fill(String(ui['duel.q.letterName']), { c }), [c, ...others].map((x) => letterName(x, lang)), `ln:${c}`));
+    out.push(q(fill(String(ui['duel.q.letterValue']), { c }), [c, ...others].map((x) => String(gematria(x))), `lv:${c}`));
+  });
+  return out;
+}
+
+/* ───── gematria of the lessons ───── */
+
+export function gematriaQuestions(lessons: Lesson[], lang: Lang, ui: Record<string, unknown>): QuizQuestion[] {
+  const seen = new Set<string>();
+  const out: QuizQuestion[] = [];
+  for (const f of collectFacts(lessons)) {
+    // a Name written otherwise on the screen (ה׳, אלקים) has another number — such equalities are not asked
+    if (f.kind !== 'eq' || f.kolel || seen.has(f.q) || gematria(f.q) !== f.v || f.v < 20 || displayNames(f.q) !== f.q) continue;
+    seen.add(f.q);
+    const wrong = mixed([f.v - 10, f.v + 10, f.v - 1, f.v + 1, f.v + 100, f.v - 100].filter((x) => x > 0), `g:${f.q}`).slice(0, 3);
+    const tx = f.lesson.texts[lang] ?? f.lesson.texts.ru!;
+    out.push(q(fill(String(ui['duel.q.gem']), { w: displayNames(f.q) }), [f.v, ...wrong].map(String), `g:${f.q}`, String(tx.title).replace(/<[^>]+>/g, '')));
+  }
+  return mixed(out, 'gematria').slice(0, MAX_QUESTIONS);
+}
+
+/* ───── kings ───── */
+
+type King = { lane: string; he: string; t: Record<Lang, string>; r: Record<Lang, string> };
+
+export function kingQuestions(lang: Lang, ui: Record<string, unknown>): QuizQuestion[] {
+  const kings = (TIMELINE as unknown as { kings: King[] }).kings;
+  const lanes: Record<string, string> = { judah: String(ui['duel.k.judah']), israel: String(ui['duel.k.israel']), united: String(ui['duel.k.united']) };
+  const out: QuizQuestion[] = [];
+  // two kings of one name (Йеґорам, Йоаш — one in each kingdom): «which kingdom?» would have two answers
+  const twice = (k: King) => kings.filter((x) => x.t.ru === k.t.ru).length > 1;
+  for (const k of kings) {
+    if (!lanes[k.lane] || twice(k)) continue;
+    const name = `${k.t[lang]} (${k.he})`;
+    const others = Object.keys(lanes).filter((l) => l !== k.lane);
+    out.push(q(fill(String(ui['duel.q.kingOf']), { k: name }), [k.lane, ...others].map((l) => lanes[l]), `kl:${k.he}`));
+    const years = mixed([...new Set(kings.map((x) => x.r[lang]))].filter((r) => r !== k.r[lang]), `ky:${k.he}`).slice(0, 3);
+    if (years.length === 3) out.push(q(fill(String(ui['duel.q.kingYears']), { k: name }), [k.r[lang], ...years], `ky:${k.he}`));
+  }
+  return mixed(out, 'kings').slice(0, MAX_QUESTIONS);
+}

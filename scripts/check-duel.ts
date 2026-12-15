@@ -1,0 +1,94 @@
+/**
+ * «Правда или ложь» (src/core/duel.ts): утверждения из колод «Викторины вместе», правила комнаты вдвоём и одному,
+ * что видит каждый экран (правда — только после ответов). Запускается в `npm run check`.
+ */
+import { readdirSync, readFileSync } from 'node:fs';
+import ru from '../src/i18n/locales/ru';
+import en from '../src/i18n/locales/en';
+import de from '../src/i18n/locales/de';
+import type { DayQuiz } from '../src/core/quizDecks';
+import { buildDecks } from '../src/core/quizDecks';
+import { again, answer, DISCUSS_MS, duelView, join, newDuel, QUESTION_MS, ready, START_MS, statementsOf, tick, type Duel } from '../src/core/duel';
+import { validDeck, type QuizQuestion } from '../src/core/quizGame';
+
+let errors = 0;
+const fail = (m: string) => {
+  errors++;
+  console.error('✗ duel:', m);
+};
+const ok = (c: unknown, m: string) => { if (!c) fail(m); };
+
+let seed = 7;
+const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
+
+// 1. statements from every real deck: half true, the claim is one of the options, a false claim is a wrong option
+const dir = 'src/tanakh/quiz';
+const tanakh = Object.fromEntries(readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => [f.slice(0, -5), JSON.parse(readFileSync(`${dir}/${f}`, 'utf8')) as DayQuiz]));
+const decks = buildDecks(tanakh, { ru, en, de } as never);
+let n = 0;
+for (const lang of ['ru', 'en', 'de'] as const)
+  for (const d of decks.decks[lang]) {
+    const v = validDeck(d);
+    if (!v) { fail(`${lang}/${d.id}: not a valid deck`); continue; }
+    for (let k = 0; k < 3; k++) {
+      const st = statementsOf(v.questions, 10, rnd);
+      const t = st.filter((s) => s.t).length;
+      ok(st.length === Math.min(10, v.questions.length), `${lang}/${d.id}: ${st.length} statements`);
+      ok(t === Math.ceil(st.length / 2) || v.questions.some((q) => q.o.length < 2), `${lang}/${d.id}: true ${t} of ${st.length}`);
+      for (const s of st) {
+        const same = v.questions.filter((x) => x.q === s.q);
+        ok(same.length === 1 || (s.among && s.among.includes(s.o)), `${lang}/${d.id}: «${s.q}» is asked of many — no options shown`);
+        const q = same.length === 1 ? same[0] : same.find((x) => JSON.stringify(x.o) === JSON.stringify(s.among))!;
+        ok(q, `${lang}/${d.id}: claim not among options`);
+        if (q) ok(s.t === (q.o[q.a] === s.o) && s.right === q.o[q.a], `${lang}/${d.id}: «${s.q}» — truth mixed up`);
+      }
+      n += st.length;
+    }
+  }
+ok(n > 100, `only ${n} statements`);
+
+// 2. the room for two
+const qs: QuizQuestion[] = Array.from({ length: 20 }, (_, k) => ({ q: `Q${k}`, o: ['A', 'B', 'C'], a: k % 3 }));
+const deck = { id: 'test-deck', title: 'T', questions: qs };
+let now = 1_000_000;
+const d: Duel = newDuel('ABCDE', 'ru', deck, now, rnd);
+ok(join(d, 'p1', 'Рувен', now) === 'ok' && d.phase === 'lobby', 'one player is not enough');
+ok(join(d, 'p1', 'Рувен', now) === 'same', 'a reconnect is "same"');
+ok(join(d, 'p2', 'Шимон', now) === 'ok' && d.phase === 'question' && d.shown === now + START_MS, 'the second player starts the game after the countdown');
+ok(join(d, 'p3', 'Леви', now) === 'full', 'a third player gets in');
+ok(!answer(d, 'p1', 0, true, now), 'an answer before the statement is shown');
+now += START_MS + 1000;
+const v1 = duelView(d, now, 'p1');
+ok(v1.st && !v1.reveal && JSON.stringify(v1).indexOf('"t":') < 0 && !JSON.stringify(v1).includes('right'), 'the truth leaks before the answers');
+const truth = d.st[0].t;
+ok(answer(d, 'p1', 0, truth, now), 'p1 answers');
+ok(!answer(d, 'p1', 0, !truth, now), 'p1 answers twice');
+const v2 = duelView(d, now, 'p2');
+ok(v2.them?.done && v2.them.pick === undefined && v2.them.got === undefined, "p2 sees that p1 answered, not what");
+ok(d.seats[0].score === 100 + Math.round((100 * (QUESTION_MS - 1000)) / QUESTION_MS), `score ${d.seats[0].score}`);
+ok(answer(d, 'p2', 0, !truth, now + 500) && d.phase === 'reveal', 'both answered — reveal');
+const v3 = duelView(d, now, 'p2');
+ok(v3.reveal?.t === truth && v3.them?.pick === truth && v3.me?.got === 0, 'after the answers both picks are shown');
+ok(ready(d, 'p1', 0, now) && d.phase === 'reveal', 'one "next" is not enough');
+ok(ready(d, 'p2', 0, now) && d.phase === 'question' && d.i === 1, 'both "next" — the next statement');
+now = d.deadline + 1;
+ok(tick(d, now) && d.phase === 'reveal', 'time is up — reveal');
+now += DISCUSS_MS + 1;
+ok(tick(d, now) && d.phase === 'question' && d.i === 2, 'discussion time is up — the next statement');
+while (d.phase !== 'final') { now = d.deadline + 1; tick(d, now); }
+ok(d.i === d.st.length - 1, 'the game ends after the last statement');
+const fv = duelView(d, now, 'p1');
+ok(fv.log?.length === 10 && fv.log[0].me === truth && fv.log[0].them === !truth, 'the final log');
+ok(again(d, 'p1', now) && d.phase === 'final', 'one "again" is not enough');
+ok(again(d, 'p2', now) && d.phase === 'question' && d.game === 2 && d.seats.every((s) => s.score === 0), 'both "again" — a new game');
+
+// 3. alone
+const s = newDuel('LOCAL', '', deck, now, rnd, true);
+ok(join(s, 'a', 'Я', now) === 'ok' && s.phase === 'question', 'alone: starts with one player');
+ok(join(s, 'b', 'Он', now) === 'full', 'alone: a second player gets in');
+now += START_MS;
+ok(answer(s, 'a', 0, s.st[0].t, now) && s.phase === 'reveal', 'alone: one answer opens it');
+ok(ready(s, 'a', 0, now) && s.i === 1, 'alone: one "next" is enough');
+
+if (errors) process.exit(1);
+console.log(`✓ duel: ${n} statements from the quiz decks, the room for two and alone`);
