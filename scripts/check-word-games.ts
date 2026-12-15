@@ -9,7 +9,7 @@
 import { readFileSync } from 'node:fs';
 import { gematria } from '../src/core/gematria';
 import { PEOPLES, PLAIN, fits, makePuzzle, pools, replay, shown, skeleton, valueOf, stats, type Puzzle } from '../src/core/groups';
-import { answers, answerOf, display, keyLetter, score, squares, wordStats, LENGTH } from '../src/core/wordDay';
+import { answers, answerOf, display, keyLetter, lookalikeFix, score, squares, wordStats, LENGTH } from '../src/core/wordDay';
 import { buildForms, formsFile, FORMS_FILE } from './word-day-forms';
 import { AVOID, LEN, hintNext, ladderStats, ladderWords, makeLadder, neighbours, oneApart, rungs, shortest } from '../src/core/ladder';
 import type { Word } from '../src/core/words';
@@ -143,6 +143,14 @@ const ls = ladderStats({ '2026-12-10': [3, 0], '2026-12-11': [4, 1], '2026-12-13
 if (ls.streak !== 0 || ls.won !== 2 || ls.played !== 3) err(`ladder: stats ${JSON.stringify(ls)}`);
 const ls2 = ladderStats({ '2026-12-10': [3, 0], '2026-12-11': [4, 1], '2026-12-13': [3, 0] }, '2026-12-14');
 if (ls2.streak !== 3) err(`ladder: streak over Shabbat ${JSON.stringify(ls2)}`);
+
+// ——— «Слово дня»: a look-alike letter (владелец, 15.12.2026: набрал איכח — «איכה есть такое слово») ———
+{
+  const f4 = new Set<string>(JSON.parse(readFileSync(FORMS_FILE, 'utf8')));
+  const fix = lookalikeFix('איכח', (w) => f4.has(w));
+  if (fix?.word !== 'איכה') err(`word-day: איכח should suggest איכה, got ${JSON.stringify(fix)}`);
+  if (lookalikeFix('אנוש', () => false)) err('word-day: no suggestion when no word fits');
+}
 
 // ——— the texts ———
 const keys = Object.keys(ru).filter((k) => /^(grp|wd|wl)\./.test(k) || /^home\.(wd|grp|wl)/.test(k));

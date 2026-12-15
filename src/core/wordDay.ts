@@ -140,3 +140,31 @@ export function wordStats(d: Record<string, number>, today: string) {
 /** does `cand` fit every guess so far — each guess would get the same colours (and it is not a guess already) */
 export const fits = (cand: string, guesses: string[], answer: string) =>
   !guesses.includes(cand) && guesses.every((g) => score(g, cand).join() === score(g, answer).join());
+
+/**
+ * Letters that look alike on a small key (владелец, 15.12.2026: набрал «איכח» вместо «איכה» — «такого слова нет»): ה / ח / ת, ב / כ,
+ * ד / ר, ו / ז / י, ג / נ, ס / ם, ע / צ.
+ */
+export const LOOKALIKE: string[][] = [
+  ['ה', 'ח', 'ת'],
+  ['ב', 'כ'],
+  ['ד', 'ר'],
+  ['ו', 'ז', 'י'],
+  ['ג', 'נ'],
+  ['ס', 'מ'],
+  ['ע', 'צ'],
+];
+/** a word that is not in the Tanakh → the word it may have been meant to be: one look-alike letter swapped (the first found) */
+export function lookalikeFix(typed: string, ok: (w: string) => boolean, prefer?: (w: string) => boolean): { word: string; at: number; from: string; to: string } | null {
+  const found: { word: string; at: number; from: string; to: string }[] = [];
+  [...typed].forEach((c, i) => {
+    for (const set of LOOKALIKE)
+      if (set.includes(c))
+        for (const to of set)
+          if (to !== c) {
+            const w = typed.slice(0, i) + to + typed.slice(i + 1);
+            if (ok(w)) found.push({ word: w, at: i, from: c, to });
+          }
+  });
+  return found.find((f) => prefer?.(f.word)) ?? found[0] ?? null;
+}

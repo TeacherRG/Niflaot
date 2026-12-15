@@ -2,10 +2,12 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
 import { Colophon } from './Colophon';
+import { Sheet } from './ui';
+import { useGameFocus } from '../core/gameFocus';
 import { useMode } from '../core/mode';
 import { markStudied, todayIso } from '../core/habit';
 import { earn } from '../core/coins';
-import { celebrate, feedback } from '../core/fx';
+import { celebrate, feedback, flash } from '../core/fx';
 import { copyText } from '../core/format';
 import { track } from '../core/analytics';
 import { pageLink, type Ref } from '../core/site';
@@ -15,7 +17,7 @@ import { readHebrew } from '../core/translit';
 import { inDeck, loadDict, markKnown, markLearn, useWordStore, type Dict, type WordLang } from '../core/words';
 import { rng, shuffle, skeleton } from '../core/groups';
 import { WinHero } from './GameWin';
-import { Coach, DailyAdapt, DifficultyPicker, GameClock, HebrewBadge, clockText, useCoach, useDifficulty, useGameClock, type CoachStep, type Difficulty } from './GameKit';
+import { Coach, DailyAdapt, DifficultySeg, HebrewBadge, clockText, useCoach, useDifficulty, useGameClock, type CoachStep, type Difficulty } from './GameKit';
 import {
   ALEPH_BET,
   LENGTH,
@@ -28,6 +30,7 @@ import {
   keyLetter,
   keyMarks,
   loadForms,
+  lookalikeFix,
   loadWordDay,
   saveWordDay,
   score,
@@ -49,8 +52,8 @@ const COACH: CoachStep[] = [
   { sel: '.wd-legend', t: 'wd.c.colors.t', b: 'wd.c.colors.b' },
   { sel: '.wd-fit-btn', t: 'wd.c.fit.t', b: 'wd.c.fit.b' },
   { sel: '.wd-hint-btn', t: 'wd.c.hint.t', b: 'wd.c.hint.b' },
-  { sel: '.wd .gk-clock', t: 'wd.c.clock.t', b: 'wd.c.clock.b' },
-  { sel: '.wd .gk-set', t: 'wd.c.level.t', b: 'wd.c.level.b' },
+  { sel: '.wd-time', t: 'wd.c.clock.t', b: 'wd.c.clock.b' },
+  { sel: '.wd-set-btn', t: 'wd.c.level.t', b: 'wd.c.level.b' },
 ];
 /** hints: 1 — what the word means, 2 — and its first (rightmost) letter */
 const HINTS = 2;
@@ -69,16 +72,20 @@ export function WordDayPage() {
   const [forms, setForms] = useState<Set<string> | null>(null);
   const [store, setStore] = useState<WordDayStore>(loadWordDay);
   const [typed, setTyped] = useState('');
-  const [msg, setMsg] = useState('');
+  // a refusal: the text and, for a word not in the Tanakh, the word with one look-alike letter swapped (ה / ח …)
+  const [msg, setMsgState] = useState<{ text: string; fix?: string } | null>(null);
+  const setMsg = useCallback((text: string, fix?: string) => setMsgState(text ? { text, fix } : null), []);
+  const [rules, setRules] = useState(false);
+  const [settings, setSettings] = useState(false);
   const [shake, setShake] = useState(false);
   const [copied, setCopied] = useState(false);
   const [showFit, setShowFit] = useState(false);
   // a refusal shows as a pop-up over the board (владелец, 10.12.2026: «зависло… должны быть всплывающие окна»), gone in 4 s
   useEffect(() => {
     if (!msg) return;
-    const id = setTimeout(() => setMsg(''), 4000);
+    const id = setTimeout(() => setMsg(''), msg.fix ? 8000 : 4000);
     return () => clearTimeout(id);
-  }, [msg]);
+  }, [msg, setMsg]);
   const [coach, openCoach, closeCoach] = useCoach(COACH_KEY);
   const [diff, setDiff] = useDifficulty('word-day');
   const [clockStart] = useState(() => (store.cur?.d === today ? (store.cur.ms ?? 0) : 0));
@@ -133,10 +140,11 @@ export function WordDayPage() {
       return;
     }
     if (!forms.has(typed) && !known.has(typed)) {
+      const show = (w: string) => [...w].map((c, i) => display(c, i)).join('');
+      const fix = lookalikeFix(typed, (w) => forms.has(w) || known.has(w), (w) => known.has(w) || bySkel.has(w));
       setMsg(
-        t('wd.unknownW', {
-          w: [...typed].map((c, i) => display(c, i)).join(''),
-        }),
+        (fix ? t('wd.unknownShort', { w: show(typed) }) : t('wd.unknownW', { w: show(typed) })) + (fix ? ' ' + t('wd.maybe', { w: show(fix.word), to: display(fix.to, fix.at), from: display(fix.from, fix.at) }) : ''),
+        fix?.word,
       );
       setShake(true);
       setTimeout(() => setShake(false), 450);
@@ -161,7 +169,7 @@ export function WordDayPage() {
       feedback(g.length <= 2 ? 'perfect' : 'finish');
     } else feedback(over ? 'wrong' : 'pair', 0, null);
     if (over) markStudied();
-  }, [done, forms, typed, known, guesses, answer, store, today, adults, hints, t]);
+  }, [done, forms, typed, known, bySkel, guesses, answer, store, today, adults, hints, t, setMsg, ms]);
 
   const takeHint = () => {
     if (done || hints >= HINTS) return;
@@ -171,6 +179,7 @@ export function WordDayPage() {
     };
     saveWordDay(rec);
     setStore(rec);
+    requestAnimationFrame(() => flash(document.querySelector('.wd-hintbox'), 'pop'));
   };
 
   const press = useCallback(
@@ -182,7 +191,7 @@ export function WordDayPage() {
       else if (typed.length >= LENGTH) setMsg(t('wd.full', { n: LENGTH }));
       else setTyped((s) => (s.length < LENGTH ? s + k : s));
     },
-    [done, submit, typed, t],
+    [done, submit, typed, t, setMsg],
   );
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
@@ -235,148 +244,178 @@ export function WordDayPage() {
     }
   };
 
-  const rows = Array.from({ length: TRIES }, (_, r) => {
+  const rows = Array.from({ length: done ? guesses.length : TRIES }, (_, r) => {
     const g = guesses[r] ?? (r === guesses.length && !done ? typed : '');
     const m = guesses[r] ? score(guesses[r], answer) : null;
+    const now = r === guesses.length && !done;
+    const winRow = won && guesses[r] === answer;
     return (
-      <div key={r} className={`wd-rowwrap${r === guesses.length && !done ? ' now' : ''}`}>
+      <div key={r} className={`wd-rowwrap${now ? ' now' : ''}`}>
         <span className="wd-try">{t('wd.try', { n: r + 1 })}</span>
-      <div className={`wd-row${r === guesses.length && shake ? ' shake' : ''}`} dir="rtl">
-        {Array.from({ length: LENGTH }, (_, i) => (
-          <span key={i} className={`wd-cell${m ? ` ${m[i]} rev` : g[i] ? ' typed' : ''}`} style={m ? { animationDelay: `${i * 0.12}s` } : undefined} lang="he">
-            {g[i] ? display(g[i], i) : ''}
-          </span>
-        ))}
-      </div>
+        <div className={`wd-row${now && shake ? ' shake' : ''}${winRow ? ' win' : ''}`} dir="rtl">
+          {Array.from({ length: LENGTH }, (_, i) => (
+            <span key={i} className={`wd-cell${m ? ` ${m[i]} rev` : g[i] ? ' typed' : ''}`} style={m ? { animationDelay: `${i * 0.12}s` } : undefined} lang="he">
+              {g[i] ? display(g[i], i) : ''}
+            </span>
+          ))}
+        </div>
       </div>
     );
   });
   const markName = { g: t('wd.mark.g'), y: t('wd.mark.y'), b: t('wd.mark.b') };
+  const what = { easy: t('wd.d.easy', { m: LIMIT.easy }), normal: t('wd.d.normal', { m: LIMIT.normal }), hard: t('wd.d.hard', { m: LIMIT.hard }) };
+  const limit = LIMIT[diff] * 60000;
+  const over = ms >= limit;
+  const left = TRIES - guesses.length;
+  const legend = (
+    <span className="wd-legend">
+      <span>
+        <i className="wd-dot g" />
+        {t('wd.mark.g')}
+      </span>
+      <span>
+        <i className="wd-dot y" />
+        {t('wd.mark.y')}
+      </span>
+      <span>
+        <i className="wd-dot b" />
+        {t('wd.mark.b')}
+      </span>
+    </span>
+  );
+  // the last guess: its word and the letters by colour — one short block under the board
+  const last = guesses[guesses.length - 1] ?? '';
+  const lastMarks = last ? score(last, answer) : [];
+  const lastWord = last ? bySkel.get(last) : undefined;
+  const byMark = (k: 'g' | 'y' | 'b') => {
+    const ls = [...last].map((c, i) => (lastMarks[i] === k ? display(c, i) : '')).filter(Boolean);
+    return ls.length ? (
+      <span className="wd-fb-k" title={t(`wd.mark.${k}`)}>
+        <small aria-hidden="true">{{ g: '✓', y: '↔', b: '✗' }[k]}</small>
+        <span className="sr-only">{t(`wd.mark.${k}`)}:</span>
+        {ls.map((c, i) => (
+          <b key={i} className={`wd-fb-c ${k}`} lang="he">
+            {c}
+          </b>
+        ))}
+      </span>
+    ) : null;
+  };
+  // «Какие слова подходят?»: easy — open by itself after a guess, normal — by 🔎, hard — none
+  const fitOpen = diff !== 'hard' && (showFit || (diff === 'easy' && guesses.length > 0));
 
   return (
     <>
       <TopBar title={t('wd.title')} />
-      <div className="wrap zip wd">
-        <header className="tk-head">
-          <h1>
-            {t('wd.title')}{' '}
-            <span className="he" lang="he">
-              מִלַּת הַיּוֹם
-            </span>
+      <div className={`wrap zip wd${done ? ' wd-over' : ' wd-play'}`}>
+        <FocusGame active={!done} />
+        <header className="wd-hd">
+          <h1 className="wd-h1">
+            {t('wd.title')} <span className="wd-no">{t('grp.no', { n })}</span>
           </h1>
-          <p className="ws-lead">
-            <HebrewBadge need="letters" /> {t('wd.lead', { n: LENGTH, k: TRIES })}
-          </p>
-        </header>
-        {!done && <DailyAdapt game="word-day" today={today} value={diff} onChange={setDiff} what={{ easy: t('wd.d.easy', { m: LIMIT.easy }), normal: t('wd.d.normal', { m: LIMIT.normal }), hard: t('wd.d.hard', { m: LIMIT.hard }) }} />}
-        <div className="zip-bar wd-bar-top">
-          <span className="zip-level">{t('grp.no', { n })}</span>
-          <span
-            className="wd-lives"
-            role="img"
-            aria-label={t('wd.livesLabel', {
-              k: TRIES - guesses.length,
-              n: TRIES,
-            })}
-            title={t('wd.livesLabel', { k: TRIES - guesses.length, n: TRIES })}
-          >
+          <span className="wd-lives-n" aria-hidden="true">
+            ♥ {left}
+          </span>
+          <span className="wd-lives" role="img" aria-label={t('wd.livesLabel', { k: left, n: TRIES })} title={t('wd.livesLabel', { k: left, n: TRIES })}>
             {Array.from({ length: TRIES }, (_, i) => (
-              <i key={i} className={i < TRIES - guesses.length ? 'on' : ''} aria-hidden="true">
+              <i key={i} className={i < left ? 'on' : ''} aria-hidden="true">
                 ♥
               </i>
             ))}
           </span>
-          {!done && hints < HINTS && (
-            <button
-              type="button"
-              className="wd-help wd-hint-btn"
-              onClick={takeHint}
-              aria-label={t(hints ? 'wd.hint2' : 'wd.hint1')}
-              title={t(hints ? 'wd.hint2' : 'wd.hint1')}
-            >
-              💡
+          <span
+            className={`wd-time${over ? ' over' : limit - ms < limit / 4 ? ' low' : ''}`}
+            role="timer"
+            aria-label={t('gk.clockLabel', { t: clockText(ms), of: clockText(limit) })}
+            title={over ? t('wd.overShort') : t('gk.clockLabel', { t: clockText(ms), of: clockText(limit) })}
+          >
+            ⏱ {clockText(ms)}
+          </span>
+          <span className="wd-tools">
+            {!done && hints < HINTS && (
+              <button type="button" className="wd-help wd-hint-btn" onClick={takeHint} aria-label={t(hints ? 'wd.hint2' : 'wd.hint1')} title={t(hints ? 'wd.hint2' : 'wd.hint1')}>
+                💡
+              </button>
+            )}
+            <button type="button" className="wd-help wd-set-btn" onClick={() => setSettings(true)} aria-label={t('wd.settings')} title={t('wd.settings')}>
+              ⚙
             </button>
+            <button type="button" className="wd-help wd-rules-btn" onClick={() => setRules(true)} aria-label={t('wd.rules')} title={t('wd.rules')}>
+              ?
+            </button>
+          </span>
+          {!done && (
+            <span className={`wd-clockbar${over ? ' over' : ''}`} aria-hidden="true">
+              <i style={{ width: `${Math.max(0, 1 - ms / limit) * 100}%` }} />
+            </span>
           )}
-          <button type="button" className="wd-help" onClick={openCoach} aria-label={t('wd.howtoH')} title={t('wd.howtoH')}>
-            ?
-          </button>
-        </div>
+        </header>
 
-        <GameClock ms={ms} limit={LIMIT[diff] * 60000} done={done} />
-        <div className="wd-grid" role="grid" aria-label={t('wd.gridLabel')}>
-          {rows}
+        <div className="wd-board">
+          <div className="wd-grid" role="grid" aria-label={t('wd.gridLabel')}>
+            {rows}
+          </div>
           {msg && (
             <div className="wd-toast" role="alert" onClick={() => setMsg('')}>
-              {msg}
+              {msg.text}
+              {msg.fix && (
+                <button
+                  type="button"
+                  className="btn gold wd-toast-fix"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setTyped(msg.fix!);
+                    setMsg('');
+                  }}
+                >
+                  {t('wd.maybeGo', { w: [...msg.fix].map((c, i) => display(c, i)).join('') })}
+                </button>
+              )}
             </div>
           )}
         </div>
-        {!done && hints > 0 && (
-          <p className="wd-hintbox">
-            💡 {t('wd.hintMeaning')} <b>{dict.tr[word.id]}</b>
-            {hints > 1 && (
-              <>
-                {' · '}
-                {t('wd.hintFirst')}{' '}
-                <span className="he" lang="he">
-                  {display(answer[0], 0)}
-                </span>
-              </>
-            )}
-          </p>
-        )}
-        {!done &&
-          (() => {
-            const g = guesses[guesses.length - 1] ?? '';
-            const m = g ? score(g, answer) : [];
-            const w = g ? bySkel.get(g) : undefined;
-            const by = (k: 'g' | 'y' | 'b') => {
-              const ls = [...g].map((c, i) => (m[i] === k ? display(c, i) : '')).filter(Boolean);
-              return ls.length
-                ? ls.map((c, i) => (
-                    <b key={i} className={`wd-fb-c ${k}`} lang="he">
-                      {c}
-                    </b>
-                  ))
-                : null;
-            };
-            return (
-              <div className="wd-fb" aria-live="polite">
-                {g && (
-                  <>
-                    <p>
-                      <span className="he" lang="he">
-                        {w?.he ?? [...g].map((c, i) => display(c, i)).join('')}
-                      </span>{' '}
-                      — {w && diff !== 'hard' ? t('wd.fb.word', { tr: w.tr }) : t('wd.fb.form')} {t('wd.fb.other')}
-                    </p>
-                    <p className="wd-fb-l">
-                      {by('g') && (
-                        <span className="wd-fb-k">
-                          {t('wd.fb.g')} {by('g')}
-                        </span>
-                      )}
-                      {by('y') && (
-                        <span className="wd-fb-k">
-                          {t('wd.fb.y')} {by('y')}
-                        </span>
-                      )}
-                      {by('b') && (
-                        <span className="wd-fb-k">
-                          {t('wd.fb.b')} {by('b')}
-                        </span>
-                      )}
-                    </p>
-                  </>
+
+        {!done && (
+          <div className={`wd-info${hints > 0 && fitOpen && last ? ' tall' : ''}`} aria-live="polite">
+            {over && <p className="wd-over-note">⏱ {t('wd.overShort')}</p>}
+            {!guesses.length && <DailyAdapt game="word-day" today={today} value={diff} onChange={setDiff} what={what} />}
+            {hints > 0 && (
+              <p className="wd-hintbox">
+                <span aria-hidden="true">💡</span>
+                <span className="sr-only">{t('wd.hintMeaning')}</span>
+                <b>{dict.tr[word.id]}</b>
+                {hints > 1 && (
+                  <span className="wd-hint-first">
+                    {t('wd.hintFirst')}{' '}
+                    <span className="he" lang="he">
+                      {display(answer[0], 0)}
+                    </span>
+                  </span>
                 )}
-                {diff === 'hard' ? null : !showFit && (diff !== 'easy' || !guesses.length) ? (
-                  <button type="button" className="btn ghost wd-fit-btn" onClick={() => setShowFit(true)}>
-                    🔎 {t('wd.fit')}
-                  </button>
-                ) : fitting.length ? (
-                  <>
-                    <p className="wd-fit-p">{t(guesses.length ? 'wd.fitP' : 'wd.fitStart')}</p>
-                    <ul className="wd-fit">
+              </p>
+            )}
+            {last ? (
+              <div className="wd-fb">
+                <p className="wd-fb-w">
+                  <span className="he" lang="he">
+                    {lastWord?.he ?? [...last].map((c, i) => display(c, i)).join('')}
+                  </span>{' '}
+                  — {lastWord && diff !== 'hard' ? t('wd.fb.word', { tr: lastWord.tr }) : t('wd.fb.form')}
+                </p>
+                <p className="wd-fb-l">
+                  {byMark('g')}
+                  {byMark('y')}
+                  {byMark('b')}
+                </p>
+              </div>
+            ) : (
+              legend
+            )}
+            {diff !== 'hard' &&
+              (fitOpen ? (
+                <div className="wd-fitbox">
+                  {fitting.length ? (
+                    <ul className="wd-fit" aria-label={t(guesses.length ? 'wd.fitP' : 'wd.fitStart')}>
                       {fitting.map((x) => (
                         <li key={x.id}>
                           <button type="button" onClick={() => setTyped(skeleton(x.he))}>
@@ -388,32 +427,21 @@ export function WordDayPage() {
                         </li>
                       ))}
                     </ul>
-                  </>
-                ) : (
-                  <p className="wd-fit-p">{t('wd.fitNone')}</p>
-                )}
-              </div>
-            );
-          })()}
-        {!done && (
-          <p className={`zip-how${shake ? ' zip-warn' : ''}`} role="status" aria-live="polite">
-            {
-              <span className="wd-legend">
-                <span>
-                  <i className="wd-dot g" />
-                  {t('wd.mark.g')}
-                </span>
-                <span>
-                  <i className="wd-dot y" />
-                  {t('wd.mark.y')}
-                </span>
-                <span>
-                  <i className="wd-dot b" />
-                  {t('wd.mark.b')}
-                </span>
-              </span>
-            }
-          </p>
+                  ) : (
+                    <p className="wd-fit-p">{t('wd.fitNone')}</p>
+                  )}
+                  {diff !== 'easy' && (
+                    <button type="button" className="wd-fit-x" onClick={() => setShowFit(false)} aria-label={t('wd.fitHide')} title={t('wd.fitHide')}>
+                      ×
+                    </button>
+                  )}
+                </div>
+              ) : (
+                <button type="button" className="wd-fit-btn" onClick={() => setShowFit(true)}>
+                  🔎 {t('wd.fit')}
+                </button>
+              ))}
+          </div>
         )}
 
         {!done && (
@@ -433,15 +461,16 @@ export function WordDayPage() {
                     {level === 'none' && <small>{letterName(c, locale)}</small>}
                   </button>
                 ))}
+                {/* ⌫ ends the second row, «Ввод» the third — one above the other, every letter key ≥ 32 px even at 360 px */}
+                {i === 1 && (
+                  <button type="button" className="wd-key wd-del" onClick={() => press('del')} aria-label={t('wd.del')}>
+                    ⌫
+                  </button>
+                )}
                 {i === 2 && (
-                  <>
-                    <button type="button" className="wd-key wide" onClick={() => press('del')} aria-label={t('wd.del')}>
-                      ⌫
-                    </button>
-                    <button type="button" className="wd-key wide enter" onClick={() => press('enter')}>
-                      {t('wd.enter')}
-                    </button>
-                  </>
+                  <button type="button" className="wd-key wide enter" onClick={() => press('enter')}>
+                    {t('wd.enter')}
+                  </button>
                 )}
               </div>
             ))}
@@ -528,10 +557,14 @@ export function WordDayPage() {
             <p className="zip-how">{t('grp.tomorrow')}</p>
           </section>
         )}
+      </div>
 
-        <DifficultyPicker value={diff} onChange={setDiff} what={{ easy: t('wd.d.easy', { m: LIMIT.easy }), normal: t('wd.d.normal', { m: LIMIT.normal }), hard: t('wd.d.hard', { m: LIMIT.hard }) }} />
-        <section className="pt-legend">
-          <h2>{t('patches.rulesH')}</h2>
+      <Sheet open={rules} onClose={() => setRules(false)} title={t('wd.howtoH')} closeLabel={t('menu.close')}>
+        <div className="wd-howto">
+          <p>
+            <HebrewBadge need="letters" />
+          </p>
+          <p>{t('wd.lead', { n: LENGTH, k: TRIES })}</p>
           <ul className="pt-rules wd-rules">
             <li>
               <span className="wd-cell g">א</span> {t('wd.rule.g')}
@@ -544,11 +577,32 @@ export function WordDayPage() {
             </li>
             <li>{t('wd.rule.words')}</li>
             <li>{t('wd.rule.finals')}</li>
+            <li>{t('wd.howto4')}</li>
           </ul>
-        </section>
-      </div>
+          <button
+            type="button"
+            className="btn ghost"
+            onClick={() => {
+              setRules(false);
+              setTimeout(openCoach, 150);
+            }}
+          >
+            {t('wd.rulesStep')}
+          </button>
+        </div>
+      </Sheet>
+      <Sheet open={settings} onClose={() => setSettings(false)} title={t('wd.settings')} closeLabel={t('menu.close')}>
+        <DifficultySeg value={diff} onChange={setDiff} what={what} />
+      </Sheet>
       <Coach steps={COACH} open={coach} onClose={closeCoach} />
-      <Colophon />
+      {done && <Colophon />}
     </>
   );
+
+}
+
+/** the game is being played: the site's bottom bar steps aside (src/core/gameFocus.ts) */
+function FocusGame({ active }: { active: boolean }) {
+  useGameFocus(active);
+  return null;
 }

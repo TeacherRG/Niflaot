@@ -6053,3 +6053,112 @@ html.tabbed .sec-bar{bottom:calc(72px + var(--sab, 0px))}
 .mode-my h2{margin:0 0 4px;font:700 17px/1.25 var(--f-display);color:var(--ink)}
 .mode-my p{margin:0 0 12px;font-size:14px;line-height:1.4;color:var(--muted)}
 .mode-my .btn{min-height:44px}
+
+/* ───────── «Слово дня»: редизайн (владелец, 15.12.2026: «игровое поле, подсказки и клавиатура — на одном экране, без прокрутки»).
+   Пока идёт партия (.wd-play), страница — колонка высотой с экран: шапка игры одной строкой, поле (клетки — по свободному месту,
+   container queries), полоса подсказок постоянной высоты (без скачков), клавиатура внизу; нижняя панель сайта спрятана (gameFocus.ts). */
+html:has(.wd-play){height:100%}
+html:has(.wd-play) body{height:100%;box-sizing:border-box;padding-bottom:0}
+html:has(.wd-play) #root{height:100%;display:flex;flex-direction:column}
+html:has(.wd-play) .top{flex:none}
+.wd.wd-play{flex:1 1 auto;min-height:540px;width:100%;max-width:560px;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;padding:6px 10px calc(8px + var(--sab, 0px))}
+.wd-hd{position:relative;flex:none;display:flex;align-items:center;gap:6px 10px;padding:0 0 7px;border-bottom:1px solid var(--line)}
+.wd-h1{margin:0;font-family:var(--f-display);font-size:21px;line-height:1.1;color:var(--ink);white-space:nowrap}
+.wd-no{font-family:var(--f-body);font-size:12px;font-weight:700;color:var(--muted);vertical-align:middle;padding:2px 7px;border-radius:99px;background:var(--line-soft,#eee6d3)}
+.wd .wd-hd .wd-lives{font-size:13px;gap:1px;margin:0}
+.wd-lives-n{display:none;font-size:14px;font-weight:700;color:#C8463D;white-space:nowrap}
+.wd-time{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink-2);white-space:nowrap}
+.wd-time.low{color:var(--gold-deep,#8a6516)}
+.wd-time.over{color:var(--muted)}
+.wd-tools{display:flex;gap:4px;margin-inline-start:auto}
+.wd .wd-tools .wd-help{position:relative;width:38px;height:38px;font-size:16px;display:grid;place-items:center;padding:0}
+.wd .wd-tools .wd-help::before{content:"";position:absolute;inset:-3px}
+.wd-clockbar{position:absolute;inset-inline:0;bottom:-1px;height:3px;border-radius:2px;overflow:hidden}
+.wd-clockbar i{display:block;height:100%;background:var(--ok-deep,#4E9F57);transition:width .5s linear}
+.wd-time.low ~ .wd-clockbar i{background:var(--gold,#C9A227)}
+@media (max-width:400px){.wd .wd-hd .wd-lives{display:none}.wd-lives-n{display:inline}.wd-h1{font-size:19px}}
+
+/* the board: the cells as big as the free place allows */
+.wd-play .wd-board{position:relative;flex:1 1 0;min-height:200px;container-type:size;display:flex;align-items:center;justify-content:center}
+.wd-board{--gap:6px;--c:min(64px,calc((100cqh - 5 * var(--gap)) / 6),calc((100cqw - 84px - 3 * var(--gap)) / 4))}
+.wd-over .wd-board{--c:46px;position:relative;display:flex;justify-content:center;margin:8px 0}
+.wd .wd-grid{margin:0;display:grid;grid-template-columns:max-content max-content;column-gap:10px;row-gap:var(--gap);align-items:center;justify-content:center;position:static}
+.wd .wd-rowwrap{display:contents}
+.wd .wd-try{position:static;transform:none;font-size:12px;text-align:end;color:var(--muted)}
+.wd .wd-rowwrap.now .wd-try{color:var(--tchelet-deep);font-weight:700}
+.wd .wd-row{grid-template-columns:repeat(4,var(--c));gap:var(--gap)}
+.wd .wd-cell{width:var(--c);height:var(--c);font-size:calc(var(--c) * .52);border-radius:calc(var(--c) * .18);transition:background-color .2s,border-color .2s}
+.wd .wd-rowwrap.now .wd-cell{border-color:color-mix(in srgb,var(--tchelet-deep) 45%,var(--line))}
+.wd .wd-rowwrap.now .wd-cell.typed{border-color:var(--tchelet-deep);box-shadow:0 2px 0 color-mix(in srgb,var(--tchelet-deep) 30%,transparent)}
+.wd .wd-row.win{animation:wd-jump .55s ease .65s both}
+@keyframes wd-jump{30%{transform:translateY(-10px)}60%{transform:translateY(2px)}100%{transform:none}}
+.wd .wd-toast{width:min(94%,360px)}
+.wd-toast-fix{display:block;margin:10px auto 0;font-family:var(--f-he),var(--f-body)}
+
+/* the strip under the board: always the same height — nothing jumps when a hint appears */
+.wd-info{flex:none;height:104px;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;font-size:13.5px;color:var(--ink-2)}
+@media (min-height:820px){.wd-info{height:120px}}
+@media (max-height:700px){.wd-info{height:92px}}
+.wd-info > *{max-width:100%}
+.wd-info .gk-adapt{margin:0;padding:6px 10px;font-size:13px}
+.wd-over-note{margin:0;font-size:12px;color:var(--muted)}
+.wd .wd-hintbox{margin:0;font-size:14px;padding:2px 10px;border-radius:99px;background:color-mix(in srgb,var(--gold) 14%,transparent)}
+.wd .wd-hintbox .he{font-size:18px}
+.wd .wd-fb{margin:0;max-width:100%;font-size:13.5px}
+.wd .wd-fb p{margin:0;line-height:1.35}
+.wd-fb-w{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wd .wd-fb .he{font-size:17px}
+.wd .wd-fb-l{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 10px;margin-top:2px}
+.wd .wd-fb-k{margin:0;gap:3px}
+.wd .wd-fb-k small{font-size:12px;color:var(--muted)}
+.wd .wd-fb-c{width:22px;height:22px;font-size:15px;border-radius:5px}
+.wd .wd-legend{font-size:12.5px}
+.wd .wd-fit-btn{margin:0;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 16px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;position:relative}
+.wd .wd-fit-btn::before{content:"";position:absolute;inset:-2px}
+.wd-fitbox{position:relative;display:flex;align-items:center;gap:4px;width:100%}
+.wd .wd-fit{flex:1;min-width:0;margin:0;display:flex;flex-wrap:nowrap;justify-content:safe center;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 2px}
+.wd .wd-fit::-webkit-scrollbar{display:none}
+.wd .wd-fit li{flex:none}
+.wd .wd-fit button{padding:2px 10px;min-height:44px;justify-content:center;border-radius:12px;animation:wd-chip .25s ease both}
+.wd .wd-fit .he{font-size:17px;line-height:1.2}
+.wd .wd-fit small{font-size:12px}
+@keyframes wd-chip{from{opacity:0;transform:translateY(4px)}}
+.wd-fit-x{flex:none;width:32px;height:44px;border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer}
+.wd .wd-fit-p{margin:0;font-size:12.5px}
+
+/* the keyboard: under the thumb, the letters big (ה and ח must not be confused) */
+.wd-play .wd-keys{flex:none;margin:0 -6px;max-width:none;gap:5px}
+.wd-play .wd-krow{gap:4px}
+.wd-play .wd-key{min-height:clamp(42px,6.4svh,54px);font-size:clamp(21px,3.2svh,26px);border-radius:9px;box-shadow:0 2px 0 var(--line);transition:transform .08s,background-color .25s}
+.wd-play .wd-key:active{transform:translateY(2px);box-shadow:none}
+.wd-play .wd-key.wide{font-size:15px;flex:1.35 1 0;max-width:80px}
+.wd-play .wd-key.enter{font-weight:700;box-shadow:0 2px 0 #000}
+.wd-play .wd-key small{font-size:12px}
+@media (max-width:420px){.wd-play .wd-keys{margin-inline:-6px}}
+@media (prefers-reduced-motion:reduce){.wd .wd-row.win,.wd .wd-fit button{animation:none}.wd-play .wd-key{transition:none}}
+
+/* the settings sheet: «Легко | Обычно | Трудно» */
+.gk-seg-wrap{display:flex;flex-direction:column;align-items:center;gap:8px}
+.gk-seg-h{margin:0;font-weight:700}
+.seg.gk-seg{margin:0;flex-wrap:nowrap;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.seg.gk-seg button{min-height:44px;padding:6px 16px;border:0;background:none;font-weight:600}
+.seg.gk-seg button.on{background:var(--night);color:var(--gold-2)}
+.gk-seg-what{margin:0;font-size:13.5px;color:var(--ink-2);text-align:center;max-width:32em}
+.wd-howto .wd-rules li{margin:6px 0}
+.wd-hd{column-gap:6px}
+.wd .wd-tools .wd-help{width:36px;height:36px}
+.wd .wd-tools .wd-help::before{inset:-4px}
+.wd-toast-fix{font-family:var(--f-body)}
+@media (max-width:370px){.wd-h1{font-size:18px}.wd-no{padding:2px 5px}}
+.wd-info{justify-content:safe center}
+.wd .wd-fb-l{flex-wrap:nowrap;gap:2px 12px}
+.wd .wd-fb-k small{font-size:14px;font-weight:700}
+/* a hint taken (the player asked for it) — the strip grows once, the cells give the place */
+.wd-info.tall{height:136px}
+.wd .wd-hintbox{display:flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%;box-sizing:border-box}
+.wd .wd-hintbox b{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.wd-hint-first{flex:none;padding-inline-start:6px;border-inline-start:1px solid var(--line);font-size:13px}
+.wd-play .wd-key.wd-del{font-family:var(--f-body);font-size:18px}
+.wd-play .wd-key.wide.enter{flex:1.6 1 0;max-width:96px}
+@media (max-width:440px){.wd .wd-hd .wd-lives{display:none}.wd-lives-n{display:inline}}
+.wd-howto .wd-rules{padding:0;margin:0 0 10px}

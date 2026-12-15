@@ -5,6 +5,7 @@ import { useMode } from '../core/mode';
 import { LEARN_ROUTE, useLearnLang } from '../core/learnLang';
 import { LESSON_GROUPS, findLesson, weekParsha } from '../lessons';
 import { Icon, Sheet, useUI } from './ui';
+import { useIsGameFocus } from '../core/gameFocus';
 
 type Tab = { href: string; label: string; icon: ReactNode; here: boolean };
 
@@ -23,7 +24,9 @@ export function TabBar({ slug, view, ai = true }: { slug: string; view?: string;
   const adults = useMode() === 'adults';
   const learn = useLearnLang();
   const [printing, setPrinting] = useState(false);
-  const shown = !(slug === 'admin' || slug === 'mode' || view === 'print' || (slug === 'quiz' && view === 'host') || (slug === 'dreidel' && view === 'host') || slug === 'koelet' || slug === 'cheder' || (slug === 'duel' && !!view));
+  // a game played full-screen (src/core/gameFocus.ts: «Слово дня») — no bar under the keyboard
+  const focus = useIsGameFocus();
+  const shown = !focus && !(slug === 'admin' || slug === 'mode' || view === 'print' || (slug === 'quiz' && view === 'host') || (slug === 'dreidel' && view === 'host') || slug === 'koelet' || slug === 'cheder' || (slug === 'duel' && !!view));
   useEffect(() => {
     document.documentElement.classList.toggle('tabbed', shown);
     return () => document.documentElement.classList.remove('tabbed');

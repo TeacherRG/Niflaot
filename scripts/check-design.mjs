@@ -35,6 +35,8 @@ const ROUTES = [
   ['#/groups', 'adults', {}],
   ['#/groups', 'kids', {}],
   ['#/account', 'adults', {}],
+  ['#/word-day', 'adults', { 'niflaot:word-day-coach': '1' }],
+  ['#/word-day', 'kids', { 'niflaot:word-day-coach': '1', 'niflaot:hebrew': 'none' }],
 ];
 const WIDTHS = [360, 375, 390, 412, 430];
 /** buttons that sit inside a line of text or on a keyboard: 44 px would cover the neighbours — the codex allows 32 */

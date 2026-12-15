@@ -126,6 +126,24 @@ export function DifficultyPicker({ value, onChange, what }: { value: Difficulty;
   );
 }
 
+/** «Сложность» as a compact switch «Легко | Обычно | Трудно», the chosen one's line under it (the redesign of «Слово дня», 15.12.2026) */
+export function DifficultySeg({ value, onChange, what }: { value: Difficulty; onChange: (d: Difficulty) => void; what: Record<Difficulty, string> }) {
+  const { t } = useI18n();
+  return (
+    <div className="gk-seg-wrap">
+      <p className="gk-seg-h">{t('gk.level')}</p>
+      <div className="seg gk-seg" role="radiogroup" aria-label={t('gk.level')}>
+        {DIFFICULTIES.map((d) => (
+          <button key={d} type="button" role="radio" aria-checked={d === value} className={d === value ? 'on' : ''} onClick={() => onChange(d)}>
+            {t(`gk.d.${d}` as MessageKey)}
+          </button>
+        ))}
+      </div>
+      <p className="gk-seg-what">{what[value]}</p>
+    </div>
+  );
+}
+
 /* ───────── the game follows the player (src/core/gameAdapt.ts) ───────── */
 
 /**
