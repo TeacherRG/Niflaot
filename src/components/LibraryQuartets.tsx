@@ -196,8 +196,8 @@ export function LibraryQuartets() {
                       <b>{q.n}{cardLetter(j, lang)}</b> {cardTitle(x, lang)}
                     </li>
                   ))}
+                  <small className="qt-copy">©niflaot.app</small>
                 </ul>
-                <small className="qt-copy">©niflaot.app</small>
               </article>
             ))}
           </section>
