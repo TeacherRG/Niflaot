@@ -8,6 +8,8 @@ export interface Community {
   countries: { id: string; count: number }[];
   /** all the countries with a device, however few */
   countriesTotal: number;
+  /** learners — devices that opened the site, all countries (answers from before this field have none) */
+  learners: number | null;
   /** visits: today, this week, since the start (answers kept from before this field was added have none) */
   visits: { today: number; week: number; all: number } | null;
   /** hours learned together: today, this week, since the start */
@@ -36,7 +38,8 @@ export function normCommunity(raw: unknown): Community | null {
   const vw = num(v?.week, 1e10);
   const va = num(v?.all, 1e10);
   const visits = vt !== null && vw !== null && va !== null ? { today: vt, week: vw, all: va } : null;
-  return { updated: r.updated, countries: countries.sort((a, b) => b.count - a.count), countriesTotal: total, visits, hours: { today, week, all } };
+  const learners = num((r as { learners?: unknown }).learners, 1e9);
+  return { updated: r.updated, countries: countries.sort((a, b) => b.count - a.count), countriesTotal: total, learners, visits, hours: { today, week, all } };
 }
 
 /** 🇦🇹 from «AT»: two regional-indicator letters */

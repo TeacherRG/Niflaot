@@ -1526,6 +1526,7 @@ const uk: Partial<Messages> = {
   'dr.ch.now': "Зараз — {n}-а ніч Хануки",
   'duel.title': "Правда чи брехня",
   'duel.menuSub': "самому, удвох на одному телефоні або з хеврутою онлайн",
+  'duel.tileSub': "з хеврутою або самому",
   'duel.moreDecks': "Інші глави й тижні",
   'duel.q.word': "Що означає слово {w}?",
   'duel.q.wordHe': "«{t}» івритом —",
