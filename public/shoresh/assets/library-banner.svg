@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 150" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="420" y2="150" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6EFE2"/>
+      <stop offset="100%" stop-color="#EAE0CE"/>
+    </linearGradient>
+    <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5E8B6E"/>
+      <stop offset="100%" stop-color="#3A634A"/>
+    </linearGradient>
+  </defs>
+  <rect width="420" height="150" rx="18" fill="url(#bgGrad)"/>
+  <circle cx="95" cy="72" r="52" fill="#E8C794" opacity="0.28"/>
+  <rect x="275" y="18" width="125" height="118" rx="10" fill="#DFD3BE" stroke="#C5B69C" stroke-width="1.5"/>
+  <line x1="275" y1="56" x2="400" y2="56" stroke="#C5B69C" stroke-width="2"/>
+  <line x1="275" y1="94" x2="400" y2="94" stroke="#C5B69C" stroke-width="2"/>
+  <rect x="286" y="26" width="11" height="30" rx="2" fill="#C2593F"/>
+  <rect x="299" y="30" width="9" height="26" rx="2" fill="#3F6E58"/>
+  <rect x="310" y="24" width="13" height="32" rx="2" fill="#26547C"/>
+  <rect x="325" y="29" width="10" height="27" rx="2" fill="#B8741E"/>
+  <rect x="342" y="27" width="12" height="29" rx="2" fill="#8D5B4C"/>
+  <rect x="356" y="31" width="10" height="25" rx="2" fill="#4D7C66"/>
+  <rect x="288" y="65" width="12" height="29" rx="2" fill="#26547C"/>
+  <rect x="302" y="68" width="10" height="26" rx="2" fill="#C2593F"/>
+  <rect x="314" y="63" width="14" height="31" rx="2" fill="#B8741E"/>
+  <rect x="333" y="67" width="10" height="27" rx="2" fill="#3F6E58"/>
+  <path d="M95 136 C95 110, 92 92, 95 68" stroke="#6E4E37" stroke-width="6" stroke-linecap="round"/>
+  <path d="M95 92 C78 82, 68 74, 58 64" stroke="#6E4E37" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M95 84 C112 72, 124 66, 134 56" stroke="#6E4E37" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M95 132 C82 138, 70 142, 58 144" stroke="#856248" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M95 132 C108 138, 120 142, 132 144" stroke="#856248" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M95 134 C95 140, 93 144, 91 147" stroke="#856248" stroke-width="2" stroke-linecap="round"/>
+  <ellipse cx="95" cy="52" rx="38" ry="24" fill="url(#leafGrad)" opacity="0.9"/>
+  <ellipse cx="64" cy="64" rx="24" ry="16" fill="#4E7C60" opacity="0.88"/>
+  <ellipse cx="126" cy="62" rx="25" ry="16" fill="#689677" opacity="0.88"/>
+  <rect x="165" y="26" width="88" height="32" rx="9" fill="#FFFFFF" stroke="#D8CEBC" stroke-width="1.5"/>
+  <text x="209" y="47" text-anchor="middle" font-family="Frank Ruhl Libre, serif" font-size="18" font-weight="900" fill="#1F2421">שׁ - ר - שׁ</text>
+  <rect x="172" y="68" width="76" height="28" rx="8" fill="#FFFFFF" stroke="#D8CEBC" stroke-width="1.5"/>
+  <text x="210" y="86" text-anchor="middle" font-family="Frank Ruhl Libre, serif" font-size="15" font-weight="700" fill="#C2593F">כ - ת - ב</text>
+  <rect x="162" y="104" width="94" height="28" rx="8" fill="#FFFFFF" stroke="#D8CEBC" stroke-width="1.5"/>
+  <text x="209" y="122" text-anchor="middle" font-family="Frank Ruhl Libre, serif" font-size="15" font-weight="700" fill="#26547C">ס - פ - ר</text>
+</svg>

@@ -1,0 +1,165 @@
+/* ============================================================================
+ * ШОРЕШ-ЛАБ • СОВРЕМЕННАЯ БИБЛИОТЕЧНАЯ ТЕМА (WARM EDITORIAL PALETTE)
+ * ============================================================================ */
+
+:root {
+    --bg-parchment: #F8F6F1;
+    --bg-sidebar: #F2EFE7;
+    --bg-card: #FFFFFF;
+    --border-sand: #E5DFD2;
+    --border-strong: #D2C9B8;
+    --ink-primary: #1F2421;
+    --ink-secondary: #5B615D;
+    --ink-muted: #8A8F8B;
+    --accent-terracotta: #C2593F;
+    --accent-terracotta-hover: #A94830;
+    --accent-terracotta-soft: #F9EAE6;
+    --accent-olive: #3F6E58;
+    --accent-olive-soft: #E9F3EE;
+    --accent-sapphire: #26547C;
+    --accent-sapphire-soft: #EAF1F8;
+    --accent-ochre: #B8741E;
+    --accent-ochre-soft: #FCF3E6;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-parchment);
+    color: var(--ink-primary);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+.hebrew-font {
+    font-family: 'Heebo', 'Frank Ruhl Libre', sans-serif;
+    direction: rtl;
+}
+
+.hebrew-serif {
+    font-family: 'Frank Ruhl Libre', serif;
+    direction: rtl;
+}
+
+/* Благородное цветовое кодирование морфем под пергаментный фон */
+.morpheme-root {
+    color: #1A1D1B;
+    font-weight: 900;
+}
+
+.morpheme-prefix {
+    color: #26547C;
+    font-weight: 700;
+}
+
+.morpheme-infix {
+    color: #2E6F52;
+    font-weight: 700;
+}
+
+.morpheme-suffix {
+    color: #B8741E;
+    font-weight: 700;
+}
+
+/* Стили боковой навигации */
+.sidebar-nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.65rem 0.9rem;
+    border-radius: 0.85rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    transition: all 0.18s ease;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.sidebar-nav-btn:hover {
+    background-color: rgba(255, 255, 255, 0.75);
+    color: var(--ink-primary);
+}
+
+.sidebar-nav-btn.active {
+    background-color: #FFFFFF;
+    color: var(--ink-primary);
+    font-weight: 800;
+    box-shadow: 0 2px 8px rgba(31, 36, 33, 0.06);
+    border: 1px solid var(--border-sand);
+}
+
+.sidebar-nav-btn.active .nav-icon-wrap {
+    background-color: var(--accent-terracotta);
+    color: #FFFFFF;
+}
+
+.nav-icon-wrap {
+    width: 1.85rem;
+    height: 1.85rem;
+    border-radius: 0.55rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(31, 36, 33, 0.05);
+    color: var(--ink-secondary);
+    transition: all 0.18s ease;
+    shrink: 0;
+}
+
+@keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(194, 89, 63, 0.22); }
+    50% { box-shadow: 0 0 0 10px rgba(194, 89, 63, 0); }
+}
+
+.core-atom {
+    animation: pulseGlow 3s infinite;
+}
+
+@keyframes mentorPulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(194, 89, 63, 0.45); }
+    50% { transform: scale(1.03); box-shadow: 0 0 0 9px rgba(194, 89, 63, 0); }
+}
+
+.tutorial-highlight {
+    animation: mentorPulse 1.8s infinite;
+    outline: 3px solid var(--accent-terracotta) !important;
+    outline-offset: 2px;
+    z-index: 20;
+}
+
+.slot-active {
+    border-color: var(--accent-sapphire) !important;
+    background-color: var(--accent-sapphire-soft) !important;
+    transform: scale(1.03);
+}
+
+.draggable-chip {
+    touch-action: manipulation;
+    user-select: none;
+    transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.draggable-chip:active {
+    transform: scale(0.95);
+}
+
+/* Тонкие скроллбары в тон бумаги */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #EFECE4;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #CFC7B6;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #B5AC99;
+}
