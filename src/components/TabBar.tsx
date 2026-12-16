@@ -26,7 +26,7 @@ export function TabBar({ slug, view, ai = true }: { slug: string; view?: string;
   const [printing, setPrinting] = useState(false);
   // a game played full-screen (src/core/gameFocus.ts: «Слово дня») — no bar under the keyboard
   const focus = useIsGameFocus();
-  const shown = !focus && !(slug === 'admin' || slug === 'mode' || view === 'print' || (slug === 'quiz' && view === 'host') || (slug === 'dreidel' && view === 'host') || slug === 'koelet' || slug === 'cheder' || (slug === 'duel' && !!view));
+  const shown = !focus && !(slug === 'admin' || slug === 'mode' || view === 'print' || (slug === 'quiz' && view === 'host') || (slug === 'dreidel' && view === 'host') || slug === 'koelet' || slug === 'cheder' || ((slug === 'duel' || slug === 'chain-duel') && !!view));
   useEffect(() => {
     document.documentElement.classList.toggle('tabbed', shown);
     return () => document.documentElement.classList.remove('tabbed');

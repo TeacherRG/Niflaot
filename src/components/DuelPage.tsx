@@ -2,19 +2,17 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
 import { HebrewRuns } from './Hebrew';
-import { QrCode } from './QrCode';
 import { useMode } from '../core/mode';
 import { useAccount } from '../core/account';
 import { markStudied } from '../core/habit';
 import { earn, useGame } from '../core/coins';
 import { localToday } from '../core/tanakh';
-import { track } from '../core/analytics';
-import { celebrate, feedback, flash, setSound, sfx, soundOn, still } from '../core/fx';
-import type { Ref } from '../core/site';
+import { celebrate, feedback, flash, sfx, still } from '../core/fx';
 import { REACTIONS, validCode, type DuelView, type SeatView } from '../core/duel';
 import type { QuizDeck } from '../core/quizGame';
 import type { DeckInfo, DeckKind } from '../core/quizDecks';
 import { createDuel, duelOnline, duelPlayer, duelSet, loadDeck, loadDuelDecks, LOCAL_PIDS, rememberDuelName, saveDuelSet, useDuelRoom, useLocalDuel } from '../core/liveDuel';
+import { Bubble, Clock, contentLang, Invite, SoundToggle, useNow, useRunning } from './DuelParts';
 import './duelPage.css';
 
 /**
@@ -50,8 +48,6 @@ export function DuelPage({ view, variant }: { view?: string; variant?: string })
   );
 }
 
-// the content language: Ukrainian — Russian, Hebrew — English (as everywhere on the site)
-const contentLang = (locale: string) => (['ru', 'en', 'de'].includes(locale) ? locale : locale === 'uk' ? 'ru' : 'en');
 
 /** the themes in their order on the start page (owner, 15.12.2026: «выбор темы — чтобы знали, о чём будет речь») */
 const THEMES: DeckKind[] = ['torah', 'words', 'gematria', 'books', 'kings', 'tanakh', 'hs'];
@@ -204,18 +200,6 @@ function DuelHome() {
   );
 }
 
-/* ───────── the clock ───────── */
-
-function useNow(on: boolean) {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    if (!on) return;
-    const i = setInterval(() => setNow(Date.now()), 200);
-    return () => clearInterval(i);
-  }, [on]);
-  return now;
-}
-
 /* ───────── one half of the screen: the statement and the two buttons ───────── */
 
 interface HalfProps {
@@ -227,46 +211,6 @@ interface HalfProps {
   flip?: boolean;
   /** this half makes the sounds (on one phone — only one of the two, not twice) */
   sound?: boolean;
-}
-
-/** A number that runs up to its new value (the score). */
-function useRunning(to: number) {
-  const [n, setN] = useState(to);
-  const from = useRef(to);
-  useEffect(() => {
-    if (still() || from.current === to) {
-      from.current = to;
-      return setN(to);
-    }
-    const start = performance.now();
-    const a = from.current;
-    let raf = 0;
-    const step = (t: number) => {
-      const k = Math.min(1, (t - start) / 700);
-      setN(Math.round(a + (to - a) * (1 - (1 - k) ** 3)));
-      if (k < 1) raf = requestAnimationFrame(step);
-      else from.current = to;
-    };
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
-  }, [to]);
-  return n;
-}
-
-/** The clock of a statement: a ring that runs out, the seconds inside; the last five — red, with a tick. */
-function Clock({ left, span }: { left: number; span: number }) {
-  const sec = Math.ceil(left / 1000);
-  const R = 20;
-  const C = 2 * Math.PI * R;
-  return (
-    <span className={'duel-clock' + (sec <= 5 ? ' urgent' : '')} aria-label={`${sec}`}>
-      <svg viewBox="0 0 48 48" aria-hidden="true">
-        <circle cx="24" cy="24" r={R} className="bg" />
-        <circle cx="24" cy="24" r={R} className="fg" style={{ strokeDasharray: C, strokeDashoffset: C * (1 - left / span) }} />
-      </svg>
-      <b key={sec <= 5 ? sec : 'n'} className="num">{sec}</b>
-    </span>
-  );
 }
 
 function Half({ v, offset, act, local, flip, sound = true }: HalfProps) {
@@ -504,17 +448,6 @@ function Final({ v, act, local, sound }: { v: DuelView; act: HalfProps['act']; l
   );
 }
 
-/** 🔊 / 🔇 — the sounds of the games (shared with «Святой язык» and the other games). */
-function SoundToggle() {
-  const { t } = useI18n();
-  const [on, setOn] = useState(soundOn());
-  return (
-    <button type="button" className="duel-sound" aria-pressed={on} aria-label={t(on ? 'duel.soundOff' : 'duel.soundOn')} title={t(on ? 'duel.soundOff' : 'duel.soundOn')} onClick={() => { setSound(!on); setOn(!on); }}>
-      {on ? '🔊' : '🔇'}
-    </button>
-  );
-}
-
 /* ───────── on this device: alone or two on one phone ───────── */
 
 function LocalGame({ deckId, solo }: { deckId: string; solo: boolean }) {
@@ -549,8 +482,6 @@ function LocalGame({ deckId, solo }: { deckId: string; solo: boolean }) {
 }
 
 /* ───────── online: the friend's live half above, mine below ───────── */
-
-const roomLink = (code: string) => (ref: Ref) => `${location.origin}${location.pathname}?ref=${ref}#/duel/${code}`;
 
 function OnlineGame({ code }: { code: string }) {
   const { t } = useI18n();
@@ -652,18 +583,6 @@ function TheirHalf({ v, offset }: { v: DuelView; offset: number }) {
   );
 }
 
-/** A reaction floats up for 2.5 s. */
-function Bubble({ r }: { r?: [number, number] }) {
-  const [show, setShow] = useState(false);
-  useEffect(() => {
-    if (!r) return;
-    setShow(true);
-    const tm = setTimeout(() => setShow(false), 2500);
-    return () => clearTimeout(tm);
-  }, [r?.[1]]);
-  return show && r ? <span className="duel-bubble" key={r[1]} aria-hidden="true">{REACTIONS[r[0]]}</span> : null;
-}
-
 function Reactions({ v, send }: { v: DuelView; send: (m: object) => void }) {
   const { t } = useI18n();
   return (
@@ -676,46 +595,5 @@ function Reactions({ v, send }: { v: DuelView; send: (m: object) => void }) {
       <SoundToggle />
       <Bubble r={v.me?.react} />
     </div>
-  );
-}
-
-function Invite({ code }: { code: string }) {
-  const { t } = useI18n();
-  const link = roomLink(code);
-  const [copied, setCopied] = useState(false);
-  const msg = (ref: Ref) => t('duel.inviteMsg', { link: link(ref) });
-  const go = () => track('share');
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(link('copy'));
-      setCopied(true);
-      go();
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      window.prompt(t('share.copy'), link('copy'));
-    }
-  };
-  return (
-    <section className="duel-invite">
-      <h2>{t('duel.invite')}</h2>
-      <p>{t('duel.inviteP')}</p>
-      <div className="duel-invite-row">
-        <QrCode value={link('qr')} size={132} title={t('duel.invite')} />
-        <div>
-          <span className="duel-code-l">{t('duel.code')}</span>
-          <strong className="duel-code-v">{code}</strong>
-        </div>
-      </div>
-      <div className="duel-share">
-        {'share' in navigator && (
-          <button type="button" className="btn" onClick={() => { go(); navigator.share({ text: msg('share') }).catch(() => {}); }}>
-            {t('share.more')}
-          </button>
-        )}
-        <a className="btn ghost" href={'https://wa.me/?text=' + encodeURIComponent(msg('wa'))} target="_blank" rel="noopener noreferrer" onClick={go}>WhatsApp</a>
-        <a className="btn ghost" href={`https://t.me/share/url?url=${encodeURIComponent(link('tg'))}&text=${encodeURIComponent(t('duel.title'))}`} target="_blank" rel="noopener noreferrer" onClick={go}>Telegram</a>
-        <button type="button" className="btn ghost" onClick={copy}>{t(copied ? 'share.copied' : 'share.copy')}</button>
-      </div>
-    </section>
   );
 }

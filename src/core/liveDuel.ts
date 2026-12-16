@@ -65,9 +65,12 @@ export const rememberDuelName = (code: string, pid: string, name: string) => wri
 
 export type Status = 'connecting' | 'open' | 'lost' | 'closed';
 
-/** Связь с комнатой: вид, отправка, состояние; обрыв — переподключение, возвращение на вкладку — сразу. */
-export function useDuelRoom(code: string, pid: string) {
-  const [view, setView] = useState<DuelView | null>(null);
+/** Связь с комнатой «Правды или лжи». */
+export const useDuelRoom = (code: string, pid: string) => useRoom<DuelView>('duel', code, pid);
+
+/** Связь с комнатой (`/<path>/ws/<код>`): вид, отправка, состояние; обрыв — переподключение, возвращение на вкладку — сразу. */
+export function useRoom<V extends { now: number }>(path: string, code: string, pid: string) {
+  const [view, setView] = useState<V | null>(null);
   const [status, setStatus] = useState<Status>('connecting');
   const [error, setError] = useState('');
   const offset = useRef(0);
@@ -78,7 +81,7 @@ export function useDuelRoom(code: string, pid: string) {
     let ever = false;
     let timer: ReturnType<typeof setTimeout>;
     const connect = () => {
-      const s = new WebSocket(`${BASE.replace(/^http/, 'ws')}/duel/ws/${code}?pid=${pid}`);
+      const s = new WebSocket(`${BASE.replace(/^http/, 'ws')}/${path}/ws/${code}?pid=${pid}`);
       ws.current = s;
       s.onopen = () => {
         tries = 0;
@@ -113,7 +116,7 @@ export function useDuelRoom(code: string, pid: string) {
       document.removeEventListener('visibilitychange', wake);
       ws.current?.close();
     };
-  }, [code, pid]);
+  }, [path, code, pid]);
   const send = useCallback((m: object) => {
     if (ws.current?.readyState === 1) ws.current.send(JSON.stringify(m));
   }, []);

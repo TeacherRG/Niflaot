@@ -1,0 +1,125 @@
+import { useEffect, useRef, useState } from 'react';
+import { useI18n } from '../i18n';
+import type { MessageKey } from '../i18n/locales/ru';
+import { QrCode } from './QrCode';
+import { track } from '../core/analytics';
+import { setSound, soundOn, still } from '../core/fx';
+import type { Ref } from '../core/site';
+import { REACTIONS } from '../core/duel';
+
+/** Общее для игр вдвоём — «Правда или ложь» (DuelPage.tsx) и «Цепочка вдвоём» (ChainDuelPage.tsx). */
+
+// the content language: Ukrainian — Russian, Hebrew — English (as everywhere on the site)
+export const contentLang = (locale: string) => (['ru', 'en', 'de'].includes(locale) ? locale : locale === 'uk' ? 'ru' : 'en');
+/* ───────── the clock ───────── */
+
+export function useNow(on: boolean) {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    if (!on) return;
+    const i = setInterval(() => setNow(Date.now()), 200);
+    return () => clearInterval(i);
+  }, [on]);
+  return now;
+}
+/** A number that runs up to its new value (the score). */
+export function useRunning(to: number) {
+  const [n, setN] = useState(to);
+  const from = useRef(to);
+  useEffect(() => {
+    if (still() || from.current === to) {
+      from.current = to;
+      return setN(to);
+    }
+    const start = performance.now();
+    const a = from.current;
+    let raf = 0;
+    const step = (t: number) => {
+      const k = Math.min(1, (t - start) / 700);
+      setN(Math.round(a + (to - a) * (1 - (1 - k) ** 3)));
+      if (k < 1) raf = requestAnimationFrame(step);
+      else from.current = to;
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [to]);
+  return n;
+}
+
+/** The clock of a statement: a ring that runs out, the seconds inside; the last five — red, with a tick. */
+export function Clock({ left, span }: { left: number; span: number }) {
+  const sec = Math.ceil(left / 1000);
+  const R = 20;
+  const C = 2 * Math.PI * R;
+  return (
+    <span className={'duel-clock' + (sec <= 5 ? ' urgent' : '')} aria-label={`${sec}`}>
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r={R} className="bg" />
+        <circle cx="24" cy="24" r={R} className="fg" style={{ strokeDasharray: C, strokeDashoffset: C * (1 - left / span) }} />
+      </svg>
+      <b key={sec <= 5 ? sec : 'n'} className="num">{sec}</b>
+    </span>
+  );
+}
+/** 🔊 / 🔇 — the sounds of the games (shared with «Святой язык» and the other games). */
+export function SoundToggle() {
+  const { t } = useI18n();
+  const [on, setOn] = useState(soundOn());
+  return (
+    <button type="button" className="duel-sound" aria-pressed={on} aria-label={t(on ? 'duel.soundOff' : 'duel.soundOn')} title={t(on ? 'duel.soundOff' : 'duel.soundOn')} onClick={() => { setSound(!on); setOn(!on); }}>
+      {on ? '🔊' : '🔇'}
+    </button>
+  );
+}
+const roomLink = (code: string, path = 'duel') => (ref: Ref) => `${location.origin}${location.pathname}?ref=${ref}#/${path}/${code}`;
+/** A reaction floats up for 2.5 s. */
+export function Bubble({ r }: { r?: [number, number] }) {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    if (!r) return;
+    setShow(true);
+    const tm = setTimeout(() => setShow(false), 2500);
+    return () => clearTimeout(tm);
+  }, [r?.[1]]);
+  return show && r ? <span className="duel-bubble" key={r[1]} aria-hidden="true">{REACTIONS[r[0]]}</span> : null;
+}
+export function Invite({ code, path = 'duel', msgKey = 'duel.inviteMsg', title }: { code: string; path?: string; msgKey?: MessageKey; title?: string }) {
+  const { t } = useI18n();
+  const link = roomLink(code, path);
+  const [copied, setCopied] = useState(false);
+  const msg = (ref: Ref) => t(msgKey, { link: link(ref) });
+  const go = () => track('share');
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(link('copy'));
+      setCopied(true);
+      go();
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      window.prompt(t('share.copy'), link('copy'));
+    }
+  };
+  return (
+    <section className="duel-invite">
+      <h2>{t('duel.invite')}</h2>
+      <p>{t('duel.inviteP')}</p>
+      <div className="duel-invite-row">
+        <QrCode value={link('qr')} size={132} title={t('duel.invite')} />
+        <div>
+          <span className="duel-code-l">{t('duel.code')}</span>
+          <strong className="duel-code-v">{code}</strong>
+        </div>
+      </div>
+      <div className="duel-share">
+        {'share' in navigator && (
+          <button type="button" className="btn" onClick={() => { go(); navigator.share({ text: msg('share') }).catch(() => {}); }}>
+            {t('share.more')}
+          </button>
+        )}
+        <a className="btn ghost" href={'https://wa.me/?text=' + encodeURIComponent(msg('wa'))} target="_blank" rel="noopener noreferrer" onClick={go}>WhatsApp</a>
+        <a className="btn ghost" href={`https://t.me/share/url?url=${encodeURIComponent(link('tg'))}&text=${encodeURIComponent(title ?? t('duel.title'))}`} target="_blank" rel="noopener noreferrer" onClick={go}>Telegram</a>
+        <button type="button" className="btn ghost" onClick={copy}>{t(copied ? 'share.copied' : 'share.copy')}</button>
+      </div>
+    </section>
+  );
+}

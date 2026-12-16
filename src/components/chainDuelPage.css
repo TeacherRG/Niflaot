@@ -1,0 +1,78 @@
+/* «Цепочка вдвоём» — src/components/ChainDuelPage.tsx; основа — duelPage.css («Правда или ложь»). */
+.cd-part { margin-top: 8px; }
+.cd-alone { text-align: center; margin: 8px 0 0; }
+.cd-alone a { display: inline-flex; min-height: 44px; align-items: center; }
+.cd-half { overflow-y: auto; }
+.cd-hearts { color: var(--bad-deep, #b23b2e); letter-spacing: 2px; font-size: 1rem; }
+.cd-hearts i { font-style: normal; transition: opacity .3s; }
+.cd-hearts i.lost { opacity: .2; }
+
+/* the chain to look at: number, Hebrew, translation — two columns on a wide screen */
+.cd-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.cd-links li { display: grid; grid-template-columns: 28px 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center; padding: 6px 10px; border-radius: 12px; background: var(--plain, #fff); border: 1.5px solid var(--line-soft, #dcd6c8); }
+.cd-links.in li { animation: cd-in .35s ease-out backwards; }
+.cd-links.in li:nth-child(2) { animation-delay: .05s; } .cd-links.in li:nth-child(3) { animation-delay: .1s; } .cd-links.in li:nth-child(4) { animation-delay: .15s; }
+.cd-links.in li:nth-child(5) { animation-delay: .2s; } .cd-links.in li:nth-child(n+6) { animation-delay: .25s; }
+.cd-links b { grid-row: span 2; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--gold); color: var(--tchelet-deep); font-size: .9rem; }
+.cd-links .he { font-size: 1.2rem; line-height: 1.4; }
+.cd-links small { color: var(--muted); font-size: .85rem; line-height: 1.25; }
+.cd-go { align-self: center; min-width: 200px; }
+@keyframes cd-in { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* the chain being put back: a row of numbered slots, joined by a thin gold line */
+.cd-slots { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.cd-slots li { min-width: 44px; min-height: 40px; padding: 2px 8px; display: flex; gap: 6px; align-items: center; border-radius: 10px; border: 1.5px dashed var(--line-soft, #cfc8b8); color: var(--muted); font-size: .95rem; }
+.cd-slots li b { font-size: .75rem; color: var(--muted); }
+.cd-slots li.now { border-style: solid; border-color: var(--tchelet-deep); background: var(--tchelet-soft); color: var(--tchelet-deep); font-weight: 700; }
+.cd-slots li.got { border-style: solid; border-color: var(--ok-deep, #2a7448); background: color-mix(in srgb, var(--ok-deep, #2a7448) 12%, transparent); color: var(--ink); animation: cd-in .3s ease-out; }
+.cd-slots .he { font-size: 1.05rem; }
+.cd-ask { margin: 0; text-align: center; color: var(--muted); font-size: .95rem; }
+
+/* the tiles */
+.cd-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.cd-tile { min-height: 52px; padding: 6px 8px; border-radius: 14px; border: 1.5px solid var(--line-soft, #dcd6c8); background: var(--plain, #fff); color: var(--ink); font: inherit; cursor: pointer; display: grid; gap: 1px; justify-items: center; box-shadow: 0 3px 0 rgb(0 0 0 / .12); transition: transform .08s, opacity .25s; }
+.cd-tile:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 rgb(0 0 0 / .12); }
+.cd-tile .he { font-size: 1.2rem; line-height: 1.35; }
+.cd-tile small { color: var(--muted); font-size: .78rem; line-height: 1.2; }
+.cd-tile:disabled { opacity: .18; cursor: default; box-shadow: none; }
+.cd-tiles.hurry .cd-tile:not(:disabled) { border-color: var(--bad-deep, #b23b2e); }
+
+/* the friend's strip */
+.cd-them-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: center; }
+.cd-them-bar { display: flex; gap: 3px; }
+.cd-them-bar i { width: 16px; height: 10px; border-radius: 3px; background: var(--line-soft, #dcd6c8); transition: background .3s; }
+.cd-them-bar i.got { background: var(--ok-deep, #2a7448); }
+.cd-decoys { margin: 8px 0 0; color: var(--muted); font-size: .9rem; }
+
+/* two on one phone: each half small — tighter */
+.duel-board.two .cd-half { justify-content: flex-start; gap: 8px; }
+.duel-board.two .cd-links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+.duel-board.two .cd-links li { padding: 3px 6px; }
+.duel-board.two .cd-links small { font-size: .75rem; }
+.duel-board.two .cd-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.duel-board.two .cd-tile { min-height: 46px; padding: 4px; }
+@media (max-width: 420px) {
+  .cd-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cd-links.in li, .cd-slots li.got { animation: none; }
+}
+.cd .duel-board:not(.online) .duel-bar { padding-inline-end: 52px; }
+.cd-tile small, .cd-links small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.cd-half .duel-bar { white-space: nowrap; }
+.cd-half .cd-go { position: sticky; top: 0; z-index: 1; }
+
+/* two on one phone: the page is exactly the screen, each half scrolls inside itself */
+html:has(.cd .duel-board.two) .duel { height: calc(100svh - 56px); min-height: 0; }
+.cd .duel-board.two { min-height: 0; }
+.cd .duel-board.two .cd-half { flex: 1 1 0; overflow-y: auto; padding: 8px 12px; }
+.cd .duel-board.two .duel-count { display: none; }
+.cd .duel-board.two .cd-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cd .duel-board.two .cd-links li { grid-template-columns: 22px 1fr; column-gap: 6px; }
+.cd .duel-board.two .cd-links b { width: 22px; height: 22px; font-size: .75rem; border-width: 1.5px; }
+.cd .duel-board.two .cd-links .he { font-size: 1rem; }
+.cd .duel-board.two .cd-slots li { min-height: 32px; min-width: 36px; padding: 1px 6px; }
+.cd .duel-board.two .cd-ask { display: none; }
+.cd .duel-board.two .cd-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+.cd .duel-board.two .cd-tile { min-height: 44px; padding: 3px; }
+.cd .duel-board.two .cd-tile small { -webkit-line-clamp: 1; font-size: .75rem; }
