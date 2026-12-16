@@ -11,7 +11,7 @@ import { CHAIN_GROUPS, CHAIN_LISTS, chainList, type ChainLang } from '../core/ch
 import { LIVES, REACTIONS, validCode, type ChainDuelView, type SeatView } from '../core/chainDuel';
 import { duelPlayer, rememberDuelName } from '../core/liveDuel';
 import { chainOnline, chainSet, createChainDuel, LOCAL_PIDS, saveChainSet, useChainRoom, useLocalChain, type ChainMsg } from '../core/liveChain';
-import { Bubble, Clock, contentLang, Invite, SoundToggle, useNow, useRunning } from './DuelParts';
+import { Bubble, Clock, contentLang, Invite, KEYS_LEFT, KEYS_RIGHT, type Keys, SoundToggle, useKeys, useNow, useRunning, watchSides } from './DuelParts';
 import './duelPage.css';
 import './chainDuelPage.css';
 
@@ -213,6 +213,8 @@ interface HalfProps {
   local?: boolean;
   flip?: boolean;
   sound?: boolean;
+  /** keys of this player at a computer: ← / → over the tiles, ↓ — take it */
+  keys?: Keys;
 }
 
 const Hearts = ({ misses }: { misses: number }) => (
@@ -223,7 +225,7 @@ const Hearts = ({ misses }: { misses: number }) => (
   </span>
 );
 
-function Half({ v, offset, act, local, flip, sound = true }: HalfProps) {
+function Half({ v, offset, act, local, flip, sound = true, keys }: HalfProps) {
   const { t } = useI18n();
   const live = v.phase === 'show' || v.phase === 'recall';
   const now = useNow(live) + offset;
@@ -284,6 +286,24 @@ function Half({ v, offset, act, local, flip, sound = true }: HalfProps) {
   }, [me.n, me.miss?.[1], v.game]);
 
   const placed = new Set(me.got);
+  // at a computer: a cursor over the tiles — ← / → (A / D) move it, ↓ (S) takes the tile; before — «remembered», after — «again»
+  const [cur, setCur] = useState(0);
+  const free = (v.tiles ?? []).map((_, k) => k).filter((k) => !placed.has(k));
+  const at = free.includes(cur) ? cur : (free.find((k) => k > cur) ?? free[free.length - 1] ?? 0);
+  const keyState = useRef({ v, before, free, at, act });
+  keyState.current = { v, before, free, at, act };
+  useKeys(keys, (which) => {
+    const k = keyState.current;
+    const me = k.v.me!;
+    if (k.v.phase === 'recall' && !me.done && k.free.length) {
+      const i = k.free.indexOf(k.at);
+      if (which === 'n') k.act({ t: 'pick', k: k.at });
+      else setCur(k.free[(i + (which === 'f' ? 1 : -1) + k.free.length) % k.free.length]);
+    } else if (which === 'n') {
+      if (k.v.phase === 'show' && !k.before && !me.ready) k.act({ t: 'ready' });
+      else if (k.v.phase === 'final' && !me.again) k.act({ t: 'again' });
+    }
+  });
   return (
     <section className={'duel-half cd-half' + (flip ? ' flip' : '')}>
       <header className="duel-bar">
@@ -309,6 +329,7 @@ function Half({ v, offset, act, local, flip, sound = true }: HalfProps) {
         <>
           <button type="button" className="btn cd-go" disabled={me.ready} onClick={() => act({ t: 'ready' })}>
             {me.ready ? (v.them && !v.them.ready ? t('duel.waitThem') : '…') : t('cd.remembered')}
+            {keys && !me.ready && <kbd className="duel-key">{keys.label[2]}</kbd>}
           </button>
           <ol className="cd-links in">
             {v.links.map((x, k) => (
@@ -341,7 +362,7 @@ function Half({ v, offset, act, local, flip, sound = true }: HalfProps) {
               <p className="cd-ask">{t('cd.ask', { n: me.n + 1 })}</p>
               <div ref={tiles} className={'cd-tiles' + (secs <= 5 ? ' hurry' : '')}>
                 {v.tiles.map((x, k) => (
-                  <button key={`${v.game}:${k}`} type="button" className="cd-tile" disabled={placed.has(k)} onClick={() => act({ t: 'pick', k })}>
+                  <button key={`${v.game}:${k}`} type="button" className={'cd-tile' + (keys && k === at ? ' kbd' : '')} disabled={placed.has(k)} onClick={() => act({ t: 'pick', k })}>
                     <span className="he" lang="he">{x.he}</span>
                     <small>{x.tr}</small>
                   </button>
@@ -352,6 +373,7 @@ function Half({ v, offset, act, local, flip, sound = true }: HalfProps) {
         </>
       )}
       {v.phase === 'final' && <Final v={v} act={act} local={local} sound={sound} />}
+      {keys && v.phase !== 'final' && <p className="duel-keys">{t('cd.keys', { a: keys.label[0], b: keys.label[1], n: keys.label[2] })}</p>}
     </section>
   );
 }
@@ -444,21 +466,23 @@ function LocalGame({ list, part, solo }: { list: string; part: number; solo: boo
     [solo],
   );
   const game = useLocalChain(list, part, chainLang(locale), names, solo);
+  // keys by where the half is: the left one (or the upper one) — A / D / S, the other — the arrows
+  const [bLeft, setBLeft] = useState(true);
   if (!game.ready) return <p className="duel-note">…</p>;
   const a = game.viewOf(LOCAL_PIDS[0])!;
   if (solo)
     return (
       <div className="duel-board solo">
         <SoundToggle />
-        <Half v={a} offset={0} act={(m) => game.act('a', m)} />
+        <Half v={a} offset={0} act={(m) => game.act('a', m)} keys={KEYS_RIGHT} />
       </div>
     );
   const b = game.viewOf(LOCAL_PIDS[1])!;
   return (
-    <div className="duel-board two">
+    <div className="duel-board two" ref={(el) => watchSides(el, setBLeft)}>
       <SoundToggle />
-      <Half v={b} offset={0} act={(m) => game.act('b', m)} local flip sound={false} />
-      <Half v={a} offset={0} act={(m) => game.act('a', m)} local />
+      <Half v={b} offset={0} act={(m) => game.act('b', m)} local flip sound={false} keys={bLeft ? KEYS_LEFT : KEYS_RIGHT} />
+      <Half v={a} offset={0} act={(m) => game.act('a', m)} local keys={bLeft ? KEYS_RIGHT : KEYS_LEFT} />
     </div>
   );
 }

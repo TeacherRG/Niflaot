@@ -76,3 +76,8 @@ html:has(.cd .duel-board.two) .duel { height: calc(100svh - 56px); min-height: 0
 .cd .duel-board.two .cd-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
 .cd .duel-board.two .cd-tile { min-height: 44px; padding: 3px; }
 .cd .duel-board.two .cd-tile small { -webkit-line-clamp: 1; font-size: .75rem; }
+
+/* at a computer: the tile under this player's cursor (← / → or A / D, ↓ or S takes it) */
+@media (hover: hover) and (pointer: fine) {
+  .cd-tile.kbd:not(:disabled) { border-color: var(--tchelet-deep); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tchelet-deep) 30%, transparent), 0 3px 0 rgb(0 0 0 / .12); }
+}

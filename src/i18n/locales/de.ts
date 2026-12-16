@@ -1615,6 +1615,7 @@ const de: Messages = {
   'duel.inviteP': "Schick den Link — sobald deine Chawruta beitritt, beginnt das Spiel",
   'duel.inviteMsg': "Spielen wir „Wahr oder falsch“ über die Tora? Komm: {link}",
   'cd.title': "Kette zu zweit",
+  'cd.keys': "Tasten: {a} {b} — Kachel wählen · {n} — nehmen",
   'cd.menuSub': "die Kette ansehen — wer sie schneller aus dem Gedächtnis legt",
   'cd.tileSub': "wer sie schneller legt",
   'cd.lead': "Zuerst seht ihr beide die ganze Kette, dann verschwindet sie — leg sie aus dem Gedächtnis, Glied für Glied. Ein Glied bringt 100 Punkte, die ganze Kette bis zu 100 dazu für Tempo; ein Fehler kostet 30, nach {lives} Fehlern reißt die Kette.",

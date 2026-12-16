@@ -12,7 +12,7 @@ import { REACTIONS, validCode, type DuelView, type SeatView } from '../core/duel
 import type { QuizDeck } from '../core/quizGame';
 import type { DeckInfo, DeckKind } from '../core/quizDecks';
 import { createDuel, duelOnline, duelPlayer, duelSet, loadDeck, loadDuelDecks, LOCAL_PIDS, rememberDuelName, saveDuelSet, useDuelRoom, useLocalDuel } from '../core/liveDuel';
-import { Bubble, Clock, contentLang, Invite, SoundToggle, useNow, useRunning } from './DuelParts';
+import { Bubble, Clock, contentLang, Invite, KEYS_LEFT, KEYS_RIGHT, type Keys, SoundToggle, useKeys, useNow, useRunning, watchSides } from './DuelParts';
 import './duelPage.css';
 
 /**
@@ -215,16 +215,6 @@ interface HalfProps {
   keys?: Keys;
 }
 
-/** a player's keys on one computer: true, false, next (`KeyboardEvent.code`) and how they look */
-interface Keys {
-  t: string[];
-  f: string[];
-  n: string[];
-  label: [string, string, string];
-}
-const KEYS_LEFT: Keys = { t: ['KeyA'], f: ['KeyD'], n: ['KeyS'], label: ['A', 'D', 'S'] };
-const KEYS_RIGHT: Keys = { t: ['ArrowLeft'], f: ['ArrowRight'], n: ['ArrowDown', 'Enter'], label: ['←', '→', '↓'] };
-
 function Half({ v, offset, act, local, flip, sound = true, keys }: HalfProps) {
   const { t } = useI18n();
   const live = v.phase === 'question' || v.phase === 'reveal';
@@ -291,26 +281,13 @@ function Half({ v, offset, act, local, flip, sound = true, keys }: HalfProps) {
   // at a computer: each player answers with own keys
   const keyState = useRef({ v, before, mine, answer, act });
   keyState.current = { v, before, mine, answer, act };
-  useEffect(() => {
-    if (!keys) return;
-    const on = (e: KeyboardEvent) => {
-      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
-      const el = e.target as HTMLElement | null;
-      if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable)) return;
-      const k = keyState.current;
-      const tf = keys.t.includes(e.code) ? true : keys.f.includes(e.code) ? false : undefined;
-      if (tf !== undefined) {
-        e.preventDefault();
-        if (k.v.phase === 'question' && !k.before && k.mine === undefined) k.answer(tf);
-      } else if (keys.n.includes(e.code)) {
-        e.preventDefault();
-        if (k.v.phase === 'reveal' && !k.v.me!.ready) k.act({ t: 'next', i: k.v.i });
-        else if (k.v.phase === 'final' && !k.v.me!.again) k.act({ t: 'again' });
-      }
-    };
-    window.addEventListener('keydown', on);
-    return () => window.removeEventListener('keydown', on);
-  }, [keys]);
+  useKeys(keys, (which) => {
+    const k = keyState.current;
+    if (which !== 'n') {
+      if (k.v.phase === 'question' && !k.before && k.mine === undefined) k.answer(which === 't');
+    } else if (k.v.phase === 'reveal' && !k.v.me!.ready) k.act({ t: 'next', i: k.v.i });
+    else if (k.v.phase === 'final' && !k.v.me!.again) k.act({ t: 'again' });
+  });
 
   return (
     <section className={'duel-half' + (flip ? ' flip' : '')}>
@@ -488,22 +465,6 @@ function Final({ v, act, local, sound }: { v: DuelView; act: HalfProps['act']; l
 }
 
 /* ───────── on this device: alone or two on one device ───────── */
-
-/** which half is on the left: side by side — by position, one above the other — the upper (first) one */
-const sideWatch = new WeakMap<HTMLElement, () => void>();
-function watchSides(el: HTMLElement | null, set: (bLeft: boolean) => void) {
-  if (!el || sideWatch.has(el)) return;
-  const check = () => {
-    const [b, a] = el.querySelectorAll<HTMLElement>(':scope > .duel-half');
-    if (!a || !b) return;
-    const rb = b.getBoundingClientRect();
-    const ra = a.getBoundingClientRect();
-    set(Math.abs(rb.left - ra.left) < 4 ? true : rb.left < ra.left);
-  };
-  sideWatch.set(el, check);
-  new ResizeObserver(check).observe(el);
-  check();
-}
 
 function LocalGame({ deckId, solo }: { deckId: string; solo: boolean }) {
   const { t, locale } = useI18n();
