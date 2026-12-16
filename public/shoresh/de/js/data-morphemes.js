@@ -59,6 +59,7 @@ const PALETTE_INFIX2 = [
 const PALETTE_SUFFIXES = [
     { val: 'ת', hint: '-et' },
     { val: 'ה', hint: '-a / Richt.' },
+    { val: 'יה', hint: '-ija (Ort)' },
     { val: 'ים', hint: '-im' },
     { val: 'ות', hint: '-ot (abstr.)' },
     { val: 'ן', hint: '-an (Täter)' },

@@ -144,7 +144,9 @@ function speakCurrentLiveWord() {
     } else {
         const { prefix, infix1, infix2, suffix, dropped1, dropped2, dropped3, dropped4 } = state.slots;
         const [r1, r2, r3, r4] = state.currentRoot.letters;
-        const raw = prefix + (dropped1 ? '' : r1) + infix1 + (dropped2 ? '' : r2) + infix2 + (dropped3 ? '' : r3) + (r4 && !dropped4 ? r4 : '') + suffix;
+        const raw = r4
+            ? prefix + (dropped1 ? '' : r1) + infix1 + (dropped2 ? '' : r2) + (dropped3 ? '' : r3) + infix2 + (dropped4 ? '' : r4) + suffix
+            : prefix + (dropped1 ? '' : r1) + infix1 + (dropped2 ? '' : r2) + infix2 + (dropped3 ? '' : r3) + suffix;
         speakHebrew(raw);
     }
 }

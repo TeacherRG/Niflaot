@@ -8,7 +8,7 @@ import en from '../src/i18n/locales/en';
 import de from '../src/i18n/locales/de';
 import type { DayQuiz } from '../src/core/quizDecks';
 import { buildDecks } from '../src/core/quizDecks';
-import { again, answer, DISCUSS_MS, duelView, join, newDuel, QUESTION_MS, ready, START_MS, statementsOf, tick, type Duel } from '../src/core/duel';
+import { again, answer, DISCUSS_MS, duelView, join, localView, newDuel, QUESTION_MS, ready, START_MS, statementsOf, tick, type Duel } from '../src/core/duel';
 import { validDeck, type QuizQuestion } from '../src/core/quizGame';
 
 let errors = 0;
@@ -46,6 +46,26 @@ for (const lang of ['ru', 'en', 'de'] as const)
     }
   }
 ok(n > 100, `only ${n} statements`);
+
+// 1b. the friend's site in another language: every screen shows the statement in its own language, the truth kept
+let local = 0;
+for (const d of decks.decks.ru) {
+  const v = validDeck(d)!;
+  const room = newDuel('ABCDE', 'ru', v, 0, rnd);
+  for (const lang of ['en', 'de'] as const) {
+    const other = validDeck(decks.decks[lang].find((x) => x.id === d.id))!;
+    room.st.forEach((s, i) => {
+      room.i = i;
+      room.phase = 'reveal';
+      const view = localView(duelView(room, 0), other);
+      const q = other.questions[s.k!];
+      ok(view.st?.q === q.q && view.st.o === q.o[s.n!] && view.reveal?.right === q.o[q.a], `${lang}/${d.id}: statement not in ${lang}`);
+      ok((view.st!.o === view.reveal!.right) === s.t, `${lang}/${d.id}: truth lost in ${lang}`);
+      local++;
+    });
+  }
+}
+ok(local > 100, `only ${local} statements shown in another language`);
 
 // 2. the room for two
 const qs: QuizQuestion[] = Array.from({ length: 20 }, (_, k) => ({ q: `Q${k}`, o: ['A', 'B', 'C'], a: k % 3 }));

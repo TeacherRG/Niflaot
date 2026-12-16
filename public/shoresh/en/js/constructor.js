@@ -273,17 +273,59 @@ function toggleRootDrop(charIndex) {
     if (state.mode === 'tutorial') checkTutorialStepProgress();
 }
 
-function selectMorpheme(slotType, value) {
-    state.slots[slotType] = (state.slots[slotType] === value) ? '' : value;
+// Какие морфемы можно поставить в ячейку: в середину корня — только ו или י,
+// в начало — приставки, в конец — окончания.
+function slotAccepts(slot, value) {
+    if (slot === 'prefix') return PALETTE_PREFIXES.some(m => m.val === value);
+    if (slot === 'suffix') return PALETTE_SUFFIXES.some(m => m.val === value);
+    if (slot === 'infix1') return PALETTE_INFIX1.some(m => m.val === value);
+    if (slot === 'infix2') return PALETTE_INFIX2.some(m => m.val === value);
+    return false;
+}
+
+function refuseSlot(slot, value) {
+    const msg = slot.startsWith('infix')
+        ? 'Only ו or י go between the root letters — «' + value + '» cannot go here.'
+        : slot === 'prefix'
+            ? '«' + value + '» is not a prefix — take one from the «Prefixes» palette.'
+            : '«' + value + '» is not an ending — take one from the «Endings» palette.';
+    showToast(msg, 'error');
+}
+
+// Ячейка, выбранная нажатием: следующая нажатая морфема встанет в неё.
+function setTargetSlot(slot) {
+    state.targetSlot = slot;
+    ['prefix', 'infix1', 'infix2', 'suffix'].forEach(s => {
+        const el = document.getElementById('slot-' + s);
+        if (el) el.classList.toggle('slot-target', s === slot);
+    });
+}
+
+function placeMorpheme(slot, value) {
+    state.slots[slot] = (state.slots[slot] === value) ? '' : value;
+    setTargetSlot(null);
     renderWorkspace();
     if (state.mode === 'tutorial') checkTutorialStepProgress();
+}
+
+function selectMorpheme(slotType, value) {
+    const target = state.targetSlot;
+    if (target && target !== slotType) {
+        if (slotAccepts(target, value)) return placeMorpheme(target, value);
+        refuseSlot(target, value);
+        return;
+    }
+    placeMorpheme(slotType, value);
 }
 
 function clearSingleSlot(slotType) {
     if (state.slots[slotType]) {
         state.slots[slotType] = '';
+        setTargetSlot(null);
         renderWorkspace();
         if (state.mode === 'tutorial') checkTutorialStepProgress();
+    } else {
+        setTargetSlot(state.targetSlot === slotType ? null : slotType);
     }
 }
 
@@ -295,6 +337,7 @@ function selectVowelScheme(schemeId) {
 
 function resetSlots() {
     state.slots = { prefix: '', infix1: '', infix2: '', suffix: '', dropped1: false, dropped2: false, dropped3: false, dropped4: false, scheme: 'paal_past' };
+    setTargetSlot(null);
     renderVowelSchemeButtons();
     renderWorkspace();
 }
@@ -309,18 +352,25 @@ function allowDrop(ev) {
     ev.currentTarget.classList.add('slot-active');
 }
 
+function leaveDrop(ev) {
+    ev.currentTarget.classList.remove('slot-active');
+}
+
+// Морфема встаёт туда, куда её бросили, а не в ячейку своей палитры.
 function handleDrop(ev, targetSlot) {
     ev.preventDefault();
     ev.currentTarget.classList.remove('slot-active');
-    if (state.draggedItem) {
-        if (state.draggedItem.type === targetSlot || (targetSlot.startsWith('infix') && state.draggedItem.type.startsWith('infix'))) {
-            state.slots[targetSlot] = state.draggedItem.val;
-        } else {
-            state.slots[state.draggedItem.type] = state.draggedItem.val;
-        }
-        renderWorkspace();
-        if (state.mode === 'tutorial') checkTutorialStepProgress();
+    const item = state.draggedItem;
+    state.draggedItem = null;
+    if (!item) return;
+    if (!slotAccepts(targetSlot, item.val)) {
+        refuseSlot(targetSlot, item.val);
+        return;
     }
+    state.slots[targetSlot] = item.val;
+    setTargetSlot(null);
+    renderWorkspace();
+    if (state.mode === 'tutorial') checkTutorialStepProgress();
 }
 
 function renderWorkspace() {
@@ -358,8 +408,8 @@ function renderWorkspace() {
     const match = findMatchingWord();
     let htmlWord = '';
 
-    if (match && showNikkud) {
-        const np = match.nikkudParts;
+    if (match) {
+        const np = showNikkud ? match.nikkudParts : Object.fromEntries(Object.entries(match.nikkudParts).map(([k, v]) => [k, stripNikkud(v)]));
         htmlWord = `
             <span class="morpheme-prefix">${np.p}</span><span class="morpheme-root">${np.r1}</span><span class="morpheme-infix">${np.i1}</span><span class="morpheme-root">${np.r2}</span><span class="morpheme-infix">${np.i2}</span><span class="morpheme-root">${np.r3}${np.r4 || ''}</span><span class="morpheme-suffix">${np.s}</span>
         `;
@@ -387,9 +437,9 @@ function renderWorkspace() {
     document.getElementById('live-word-preview').innerHTML = htmlWord;
 }
 
-function findMatchingWord() {
+function slotTwins() {
     const { prefix, infix1, infix2, suffix, dropped1, dropped2, dropped3, dropped4 } = state.slots;
-    return state.currentRoot.words.find(w =>
+    return state.currentRoot.words.filter(w =>
         w.prefix === prefix &&
         w.infix1 === infix1 &&
         w.infix2 === infix2 &&
@@ -399,6 +449,17 @@ function findMatchingWord() {
         Boolean(w.dropped3) === Boolean(dropped3) &&
         Boolean(w.dropped4) === Boolean(dropped4)
     );
+}
+
+// одни и те же буквы дают два слова (מִסְפָּר и מְסַפֵּר) — решает огласовка
+function findMatchingWord(strict) {
+    const twins = slotTwins();
+    if (twins.length < 2) return twins[0];
+    return twins.find(w => w.scheme === state.slots.scheme) || (strict ? null : twins[0]);
+}
+
+function stripNikkud(text) {
+    return (text || '').replace(/[\u0591-\u05C7]/g, '');
 }
 
 function handleWorkspaceAction() {
@@ -413,8 +474,12 @@ function handleWorkspaceAction() {
         return;
     }
 
-    const match = findMatchingWord();
+    const match = findMatchingWord(true);
     if (!match) {
+        if (slotTwins().length > 1) {
+            showToast('These letters make more than one word — choose the vowel pattern (nikud)!', 'info');
+            return;
+        }
         showToast('There is no such word in this root’s family. Try changing the prefix, insertions or ending!', 'error');
         return;
     }
@@ -513,6 +578,9 @@ function revealHint(wordId) {
     if (w.infix2) hints.push(`insertion «${w.infix2}» in ins.2`);
     if (w.suffix) hints.push(`ending «${w.suffix}»`);
     if (hints.length === 0) hints.push('bare root without prefixes or insertions');
+    const sameSlots = state.currentRoot.words.filter(o => o.prefix === w.prefix && o.infix1 === w.infix1 && o.infix2 === w.infix2 && o.suffix === w.suffix && Boolean(o.dropped1) === Boolean(w.dropped1) && Boolean(o.dropped2) === Boolean(w.dropped2) && Boolean(o.dropped3) === Boolean(w.dropped3) && Boolean(o.dropped4) === Boolean(w.dropped4));
+    const vs = VOWEL_SCHEMES.find(v => v.id === w.scheme);
+    if (sameSlots.length > 1 && vs) hints.push(`vowel pattern «${vs.name}»`);
 
     const hintBox = document.getElementById('hint-box-' + wordId);
     if (hintBox) {

@@ -1555,6 +1555,7 @@ const he: Partial<Messages> = {
   'duel.waitAgain': "מחכים לחברותא…",
   'duel.another': "שאלות אחרות",
   'duel.log': "כל המשפטים",
+  'duel.theyDone': "סיים/ה: {n} מתוך {of} נכון",
   'duel.you': "אתם",
   'duel.closed': "אין משחק עם קוד כזה — אולי הוא כבר הסתיים",
   'duel.offline': "המשחק ברשת לא זמין כרגע — שחקו לבד או בזוג במכשיר אחד",

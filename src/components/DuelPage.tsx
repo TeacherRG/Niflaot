@@ -8,7 +8,7 @@ import { markStudied } from '../core/habit';
 import { earn, useGame } from '../core/coins';
 import { localToday } from '../core/tanakh';
 import { celebrate, feedback, flash, sfx, still } from '../core/fx';
-import { REACTIONS, validCode, type DuelView, type SeatView } from '../core/duel';
+import { REACTIONS, localView, validCode, type DuelView, type SeatView } from '../core/duel';
 import type { QuizDeck } from '../core/quizGame';
 import type { DeckInfo, DeckKind } from '../core/quizDecks';
 import { createDuel, duelOnline, duelPlayer, duelSet, loadDeck, loadDuelDecks, LOCAL_PIDS, rememberDuelName, saveDuelSet, useDuelRoom, useLocalDuel } from '../core/liveDuel';
@@ -420,18 +420,35 @@ function Final({ v, act, local, sound }: { v: DuelView; act: HalfProps['act']; l
   }, [v.game]);
   return (
     <div className="duel-final">
-      <p className={'duel-cup' + (won ? ' won' : '')} aria-hidden="true">{won ? '🏆' : '🌱'}</p>
+      <p className={'duel-cup' + (won ? ' won' : '')} aria-hidden="true">{!them ? '🏆' : me.score === them.score ? '🤝' : won ? '🏆' : '🤝'}</p>
       <h2>{head}</h2>
-      <p className="duel-big num">{score}</p>
-      <p className="duel-sum">
-        {t('duel.rights', { n: rights, of: v.n })}
-        {them && (
-          <>
-            {' · '}
-            {me.name} <b className="num">{me.score}</b> — {them.name} <b className="num">{them.score}</b>
-          </>
-        )}
-      </p>
+      {them ? (
+        // two: a small table — who, points, right answers; the winner first, «you» marked (owner, 16.12.2026: the big
+        // number under «X wins!» was the loser's own score — read as the winner's)
+        <ol className="duel-table">
+          {[
+            { s: me, r: rights, mine: true },
+            { s: them, r: v.log?.filter((x) => x.them === x.t).length ?? 0, mine: false },
+          ]
+            .sort((a, b) => b.s.score - a.s.score)
+            .map(({ s, r, mine }, k) => (
+              <li key={k} className={(mine ? 'mine' : '') + (k === 0 && me.score !== them.score ? ' top' : '')}>
+                <span className="duel-table-who">
+                  {k === 0 && me.score !== them.score ? '🏆 ' : ''}
+                  {s.name}
+                  {mine && <small> ({t('duel.you')})</small>}
+                </span>
+                <b className="num">{mine ? score : s.score}</b>
+                <small className="duel-table-r">{t('duel.rights', { n: r, of: v.n })}</small>
+              </li>
+            ))}
+        </ol>
+      ) : (
+        <>
+          <p className="duel-big num">{score}</p>
+          <p className="duel-sum">{t('duel.rights', { n: rights, of: v.n })}</p>
+        </>
+      )}
       {game && (
         <p className={'duel-coin' + (coin === 'won' ? ' won' : '')}>
           🪙 {coin === 'won' ? t('duel.coinWon', { n: Math.ceil(v.n * WIN_SHARE), of: v.n }) : coin === 'had' ? t('duel.coinHad') : t('duel.coinHint', { n: Math.ceil(v.n * WIN_SHARE), of: v.n })}
@@ -502,10 +519,24 @@ function LocalGame({ deckId, solo }: { deckId: string; solo: boolean }) {
 /* ───────── online: the friend's live half above, mine below ───────── */
 
 function OnlineGame({ code }: { code: string }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const { me: account } = useAccount();
   const [{ pid, name: was }] = useState(() => duelPlayer(code));
-  const { view, status, error, send, offset } = useDuelRoom(code, pid);
+  const { view: raw, status, error, send, offset } = useDuelRoom(code, pid);
+  // the friend's site may be in another language: the statements — from the deck in mine
+  const lang = contentLang(locale);
+  const deckId = raw?.deck;
+  const [deck, setDeck] = useState<QuizDeck | null>(null);
+  useEffect(() => {
+    if (!deckId || !raw || raw.lang === lang) return setDeck(null);
+    let live = true;
+    loadDeck(deckId, lang).then((d) => live && setDeck(d), () => {});
+    return () => {
+      live = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [deckId, lang, raw?.lang]);
+  const view = raw && deck && deck.id === raw.deck ? localView(raw, deck) : raw;
   const [name, setName] = useState(was || account?.user.nick || '');
   const joined = !!view?.me;
   const hello = (n: string) => {
@@ -580,7 +611,7 @@ function TheirHalf({ v, offset }: { v: DuelView; offset: number }) {
       </header>
       <div className="duel-them-state">
         {v.phase === 'final' ? (
-          <span>{them.again ? t('duel.theyAgain') : '…'}</span>
+          <span>{them.again ? t('duel.theyAgain') : t('duel.theyDone', { n: v.log?.filter((x) => x.them === x.t).length ?? 0, of: v.n })}</span>
         ) : shown ? (
           <span className="duel-them-pick">
             {them.pick ? '✓ ' + t('duel.true') : '✗ ' + t('duel.false')}
