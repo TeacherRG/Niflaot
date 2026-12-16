@@ -2570,6 +2570,7 @@ const uk: Partial<Messages> = {
   'tanakh.restToday': 'Сьогодні читання немає — Шабат або свято. Ось наступний уривок.',
   'tanakh.day': 'День {n} з {total}',
   'tanakh.readingTime': '≈ {n} хв читання',
+  'tanakh.readingShort': "≈ {n} хв",
   'tanakh.post.title': 'Пророки і Писання · уривок дня',
   'tanakh.post.withComm': 'з поясненнями ≈ {n} хв',
   'tanakh.post.pdf': '📄 Уривок дня для друку · {date}',

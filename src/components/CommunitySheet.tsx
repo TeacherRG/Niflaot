@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useI18n } from '../i18n';
 import { Sheet } from './ui';
+import { isAdmin } from '../admin/github';
 import { countryName, flag, formatHours, loadCommunity, MIN_HOURS_SHOWN, savedCommunity, type Community } from '../core/community';
 import { LAND, LATLNG, MAP_H, MAP_W, project } from '../core/worldMap';
 
@@ -41,6 +42,7 @@ function WorldMap({ countries, label }: { countries: Community['countries']; lab
  */
 export default function CommunitySheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { t, locale } = useI18n();
+  const admin = isAdmin();
   const [data, setData] = useState<Community | null>(savedCommunity);
   const [state, setState] = useState<'loading' | 'ready' | 'offline'>(data ? 'ready' : 'loading');
 
@@ -121,14 +123,15 @@ export default function CommunitySheet({ open, onClose }: { open: boolean; onClo
             <h3 className="cm-together">{t('community.together')}</h3>
             <div className="cm-tiles">
               {data.visits &&
-                ([['today', 'community.today'], ['week', 'community.week']] as const).map(([k, label]) => (
+                // «сегодня» и часы учёбы — только админу (владелец, 16.12.2026)
+                ((admin ? [['today', 'community.today'], ['week', 'community.week']] : [['week', 'community.week']]) as ['today' | 'week', 'community.today' | 'community.week'][]).map(([k, label]) => (
                   <div className="cm-tile" key={k}>
                     <b>{formatHours(data.visits![k], locale)}</b>
                     <span>{t('community.visitsUnit')}</span>
                     <small>{t(label)}</small>
                   </div>
                 ))}
-              {data.hours.all >= MIN_HOURS_SHOWN && (
+              {admin && data.hours.all >= MIN_HOURS_SHOWN && (
                 <div className="cm-tile">
                   <b>{formatHours(Math.round(data.hours.all), locale)}</b>
                   <span>{t('community.hoursUnit')}</span>
@@ -136,7 +139,7 @@ export default function CommunitySheet({ open, onClose }: { open: boolean; onClo
                 </div>
               )}
             </div>
-            {data.hours.all >= MIN_HOURS_SHOWN && <p className="cm-note">{t('community.note')}</p>}
+            {admin && data.hours.all >= MIN_HOURS_SHOWN && <p className="cm-note">{t('community.note')}</p>}
           </>
         )}
         <p className="cm-credit">{t('community.credit')}</p>

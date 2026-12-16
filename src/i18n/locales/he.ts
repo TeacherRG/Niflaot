@@ -2497,6 +2497,7 @@ const he: Partial<Messages> = {
   'tanakh.restToday': "היום אין קריאה — שבת או חג. הנה הקטע הבא.",
   'tanakh.day': "יום {n} מתוך {total}",
   'tanakh.readingTime': "≈ {n} דק׳ קריאה",
+  'tanakh.readingShort': "≈ {n} דק׳",
   'tanakh.post.title': "נביאים וכתובים · הקטע של היום",
   'tanakh.post.withComm': "עם מפרשים ≈ {n} דק׳",
   'tanakh.post.pdf': "📄 הקטע של היום להדפסה · {date}",

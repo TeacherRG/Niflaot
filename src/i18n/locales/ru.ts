@@ -2568,6 +2568,7 @@ const ru = {
   'tanakh.restToday': 'Сегодня чтения нет — Шабат или праздник. Вот следующий отрывок.',
   'tanakh.day': 'День {n} из {total}',
   'tanakh.readingTime': '≈ {n} мин чтения',
+  'tanakh.readingShort': "≈ {n} мин",
   'tanakh.post.title': 'Пророки и Писания · отрывок дня',
   'tanakh.post.withComm': 'с объяснениями ≈ {n} мин',
   'tanakh.post.pdf': '📄 Отрывок дня для печати · {date}',
