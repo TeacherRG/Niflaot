@@ -1,0 +1,216 @@
+{
+ "neviim": [
+  {
+   "ref": "judges 3:1",
+   "q": {
+    "ru": "Зачем, по словам стиха, Г-сподь оставил в стране народы?",
+    "en": "According to the verse, why did the L-rd leave the nations in the land?",
+    "de": "Warum ließ der Ewige nach dem Vers die Völker im Land übrig?"
+   },
+   "o": [
+    {
+     "ru": "Чтобы испытать ими Израиль",
+     "en": "To test Israel by them",
+     "de": "Um Israel durch sie zu prüfen"
+    },
+    {
+     "ru": "Чтобы они платили Израилю дань",
+     "en": "So that they would pay Israel tribute",
+     "de": "Damit sie Israel Tribut zahlen"
+    },
+    {
+     "ru": "Потому что они заключили союз с Йеґошуа",
+     "en": "Because they had made a covenant with Joshua",
+     "de": "Weil sie einen Bund mit Jehoschua geschlossen hatten"
+    }
+   ]
+  },
+  {
+   "ref": "judges 3:3",
+   "q": {
+    "ru": "Сколько правителей филистимлян названо среди оставленных народов?",
+    "en": "How many principalities of the Philistines are named among the nations that were left?",
+    "de": "Wie viele Fürsten der Philister werden unter den übrig gelassenen Völkern genannt?"
+   },
+   "o": [
+    {
+     "ru": "Пять",
+     "en": "Five",
+     "de": "Fünf"
+    },
+    {
+     "ru": "Три",
+     "en": "Three",
+     "de": "Drei"
+    },
+    {
+     "ru": "Семь",
+     "en": "Seven",
+     "de": "Sieben"
+    },
+    {
+     "ru": "Двенадцать",
+     "en": "Twelve",
+     "de": "Zwölf"
+    }
+   ]
+  },
+  {
+   "ref": "judges 3:4",
+   "q": {
+    "ru": "Что, по словам Мецудат Давид, должно было проверить испытание?",
+    "en": "According to Metzudat David, what was the test meant to show?",
+    "de": "Was sollte die Prüfung nach Mezudat David zeigen?"
+   },
+   "o": [
+    {
+     "ru": "Не пойдут ли они за идолами этих народов",
+     "en": "Whether they would refrain from going after the idols of these nations",
+     "de": "Ob sie den Götzen dieser Völker nicht nachgehen würden"
+    },
+    {
+     "ru": "Смогут ли они построить Храм",
+     "en": "Whether they could build the Temple",
+     "de": "Ob sie den Tempel bauen könnten"
+    },
+    {
+     "ru": "Сумеют ли они разделить землю по жребию",
+     "en": "Whether they could divide the land by lot",
+     "de": "Ob sie das Land durch das Los aufteilen könnten"
+    }
+   ]
+  },
+  {
+   "ref": "judges 3:8",
+   "q": {
+    "ru": "Сколько лет сыны Израиля служили Кушан-Ришатаиму?",
+    "en": "For how many years were the Israelites subject to Cushan-rishathaim?",
+    "de": "Wie viele Jahre dienten die Kinder Israels Kuschan-Rischatajim?"
+   },
+   "o": [
+    {
+     "ru": "Восемь",
+     "en": "Eight",
+     "de": "Acht"
+    },
+    {
+     "ru": "Сорок",
+     "en": "Forty",
+     "de": "Vierzig"
+    },
+    {
+     "ru": "Восемнадцать",
+     "en": "Eighteen",
+     "de": "Achtzehn"
+    }
+   ]
+  }
+ ],
+ "ketuvim": [
+  {
+   "ref": "psalms 41:2",
+   "q": {
+    "ru": "Как, по словам Мецудат Давид, «внимательный к бедному» даёт ему цдаку?",
+    "en": "According to Metzudat David, how does one who is “thoughtful of the wretched” give him tzedakah?",
+    "de": "Wie gibt nach Mezudat David der, „der an den Armen denkt“, ihm Zedaka?"
+   },
+   "o": [
+    {
+     "ru": "С разумением, чтобы не пристыдить его",
+     "en": "With thought, so as not to shame him",
+     "de": "Mit Verstand, um ihn nicht zu beschämen"
+    },
+    {
+     "ru": "Открыто, при всех",
+     "en": "Openly, in front of everyone",
+     "de": "Offen, vor allen Leuten"
+    },
+    {
+     "ru": "Только раз в год",
+     "en": "Only once a year",
+     "de": "Nur einmal im Jahr"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 41:2",
+   "q": {
+    "ru": "Как Раши объясняет слово «бедный» (даль) в этом стихе?",
+    "en": "How does Rashi explain the word “wretched” (dal) in this verse?",
+    "de": "Wie erklärt Raschi das Wort „Armer“ (dal) in diesem Vers?"
+   },
+   "o": [
+    {
+     "ru": "Больной, которого навещают",
+     "en": "A sick person whom one visits",
+     "de": "Ein Kranker, den man besucht"
+    },
+    {
+     "ru": "Сирота",
+     "en": "An orphan",
+     "de": "Eine Waise"
+    },
+    {
+     "ru": "Пленник",
+     "en": "A captive",
+     "de": "Ein Gefangener"
+    },
+    {
+     "ru": "Путник",
+     "en": "A traveler",
+     "de": "Ein Reisender"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 41:5",
+   "q": {
+    "ru": "Что, по словам Мецудат Давид, значит «исцели мою душу»?",
+    "en": "According to Metzudat David, what does “heal me” (my soul) mean?",
+    "de": "Was bedeutet nach Mezudat David „heile meine Seele“?"
+   },
+   "o": [
+    {
+     "ru": "Прости мой грех",
+     "en": "Forgive my iniquity",
+     "de": "Vergib meine Schuld"
+    },
+    {
+     "ru": "Избавь меня от врагов",
+     "en": "Save me from my enemies",
+     "de": "Rette mich vor meinen Feinden"
+    },
+    {
+     "ru": "Дай мне долгую жизнь",
+     "en": "Give me a long life",
+     "de": "Gib mir ein langes Leben"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 41:6",
+   "q": {
+    "ru": "Чего ждали враги Давида?",
+    "en": "What were David's enemies waiting for?",
+    "de": "Worauf warteten Davids Feinde?"
+   },
+   "o": [
+    {
+     "ru": "Когда он умрёт и пропадёт его имя",
+     "en": "For him to die and his name to perish",
+     "de": "Dass er stirbt und sein Name vergeht"
+    },
+    {
+     "ru": "Когда он отдаст им своё царство",
+     "en": "For him to hand his kingdom over to them",
+     "de": "Dass er ihnen sein Königreich übergibt"
+    },
+    {
+     "ru": "Когда он попросит у них мира",
+     "en": "For him to ask them for peace",
+     "de": "Dass er sie um Frieden bittet"
+    }
+   ]
+  }
+ ]
+}
