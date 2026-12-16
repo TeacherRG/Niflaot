@@ -1049,7 +1049,10 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
                 setMinyan,
               }}
             />
-            {status === 'ready' && data && <SiddurInfo tip={withAudio ? 'siddur.tapAudio' : 'shn.tap'} />}
+            {status === 'ready' && data && <SiddurInfo
+                tip={withAudio ? 'siddur.tapAudio' : 'shn.tap'}
+                today={allInserts ? <p className="sd-today">{t('siddur.allNote')}</p> : shown ? <TodayLine prayer={prayer} conds={shown} torah={torah} /> : null}
+              />}
             <button type="button" className="sd-fullscreen-btn" onClick={() => void toggleFullscreen()} aria-label={t('siddur.fs')} title={t('siddur.fs')} aria-pressed={isFullscreen}>
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
@@ -1068,7 +1071,6 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
         </header>
         {status === 'ready' && data && (
           <>
-            {allInserts ? <p className="sd-auto no-print">{t('siddur.allNote')}</p> : shown && <TodayLine prayer={prayer} conds={shown} torah={torah} compact />}
             {(prayer === 'hallel' || prayer === 'musaf') && <SideBack side={prayer} />}
             <article className="shacharit-text">
               {sections.map((section, si) => (
@@ -1298,7 +1300,7 @@ function TodayLine({ prayer, conds, torah, compact = false }: { prayer: Prayer; 
  * Подсказки страницы — в кнопке «ⓘ» рядом с «На весь экран», не на экране (владелец, 16.12.2026: «на экране постоянно
  * они не должны быть»): как слушать и нажимать на слова, а на телефоне вертикально — «Поверните телефон боком».
  */
-function SiddurInfo({ tip }: { tip: MessageKey }) {
+function SiddurInfo({ tip, today }: { tip: MessageKey; today?: React.ReactNode }) {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -1312,6 +1314,7 @@ function SiddurInfo({ tip }: { tip: MessageKey }) {
       </button>
       {open && (
         <div className="lang-list tk-print-list tk-info-list sd-info-list" role="dialog" aria-label={t('tanakh.info')}>
+          {today}
           <p>{t(tip)}</p>
           {portrait && <p>📱⟲ {t('siddur.rotate')}</p>}
         </div>

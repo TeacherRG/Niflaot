@@ -6528,3 +6528,11 @@ html[data-theme="dark"] .rw-root{color:#fff}
 .sd-info-btn span{font-family:system-ui,sans-serif;font-size:20px;line-height:1}
 .sd-info-list{inset-inline-end:0;inset-inline-start:auto;top:calc(100% + 6px);width:min(320px,86vw);z-index:30}
 .sd-info-list p+p{margin-top:8px}
+
+/* два столбца — ровные края с обеих сторон (владелец, 16.12.2026: «сделай столбцы ровными по краям») */
+.shacharit-page .sd-cols>.shacharit-line,.shacharit-page .sd-cols .sd-col-tr,.shacharit-page .sd-cols .sd-col-gl,
+.rd-cols .rd-col-tr,.rd-cols .rd-col-gl,.rd-cols .rd-col-he{text-align:justify;text-justify:inter-word;hyphens:none}
+.shacharit-page .sd-cols>.shacharit-line:not(.he),.rd-cols .rd-col-l>*{text-align-last:left}
+.shacharit-page .sd-cols>.shacharit-line.he,.rd-cols .rd-col-he{text-align-last:right}
+.sd-info-list .sd-today{margin:0;padding:0;border:0;background:none;font-size:14px;line-height:1.45}
+@media (min-width:900px){.rd-corner .sd-fullscreen-btn:not(.sd-info-btn)[class]{width:auto;white-space:nowrap}}
