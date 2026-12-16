@@ -752,6 +752,8 @@ export function TanakhPage({ section, date }: { section: Section; date?: string 
               </button>
             ))}
           </div>
+          {/* в грамматическом разборе — только сам разбор: без вида текста, прослушивания и блоков внизу (владелец, 16.12.2026: «мешает») */}
+          {mode !== 'grammar' && (
           <div className="tk-tools no-print">
             <ViewMenu view={view} setView={setView} soon={soon} />
             <a className="lang-btn tk-print-btn tk-search-btn" href="#/search" aria-label={t('search.title')} title={t('search.title')}>
@@ -761,9 +763,10 @@ export function TanakhPage({ section, date }: { section: Section; date?: string 
             {/* на телефоне «Печать» — в нижней панели (владелец, 16.12.2026: «она и так есть внизу») */}
             {sec && <PrintMenu other={other} both={printBoth} setBoth={setPrintBoth} />}
           </div>
+          )}
           {missing && <p className="tk-note">{t(want === 'de' ? 'tanakh.deMissing' : 'tanakh.ruMissing')}</p>}
           {/* «Слушать»: the translation and Metzudat David read aloud (src/core/tanakhNarration.ts) */}
-          {sec && content && (
+          {sec && content && mode !== 'grammar' && (
             <>
               <ListenBar
                 key={`${section}-${day.date}-${spoken}-${listenLang}`}
@@ -800,7 +803,7 @@ export function TanakhPage({ section, date }: { section: Section; date?: string 
 
           {sec && <DoneCheck section={section} date={day.date} today={today} plan={plan} />}
           {/* под отрывком — блоки, которые раскрываются по нажатию: граф раскрыт, остальное свёрнуто (выбор помнится) */}
-          {sec && !plan.annual && (
+          {sec && !plan.annual && mode !== 'grammar' && (
             <div className="tk-folds">
               {/* граф — только в Невиим (владелец, 14.12.2026: «убери граф с Ктувим») */}
               {section === 'neviim' && (
@@ -845,7 +848,7 @@ export function TanakhPage({ section, date }: { section: Section; date?: string 
               </a>
             )}
           </nav>
-          {livings.size > 0 && (
+          {livings.size > 0 && mode !== 'grammar' && (
             <p className="tk-note no-print">
               {t('living.credit')}{' '}
               <a href={LIVING_SITE} target="_blank" rel="noopener">
