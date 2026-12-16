@@ -443,96 +443,72 @@ function renderAlchemistStage() {
     const [r1, r2, r3, r4] = r.letters;
     const isQuad = Boolean(r4);
 
-    // Цветной предпросмотр морфем как в основном конструкторе
-    const coloredPreview = isQuad
-        ? `<span class="text-blue-400">${s.prefix}</span><span class="text-white">${r1}</span><span class="text-emerald-400">${s.infix1}</span><span class="text-white">${r2}${r3}</span><span class="text-emerald-400">${s.infix2}</span><span class="text-white">${r4}</span><span class="text-amber-400">${s.suffix}</span>`
-        : `<span class="text-blue-400">${s.prefix}</span><span class="text-white">${r1}</span><span class="text-emerald-400">${s.infix1}</span><span class="text-white">${r2}</span><span class="text-emerald-400">${s.infix2}</span><span class="text-white">${r3}</span><span class="text-amber-400">${s.suffix}</span>`;
+    // Слово — одной строкой справа налево: приставка, буквы корня со слотами вставок между ними, окончание
+    const slot = (name, kind) => s[name]
+        ? `<button onclick="alchClearSlot('${name}')" class="alc-slot alc-${kind} on" title="Remove">${s[name]}</button>`
+        : `<span class="alc-slot alc-${kind}" aria-hidden="true"></span>`;
+    const letter = l => `<span class="alc-letter">${l}</span>`;
+    const row = isQuad
+        ? [slot('prefix', 'pre'), letter(r1), slot('infix1', 'ins'), letter(r2), letter(r3), slot('infix2', 'ins'), letter(r4), slot('suffix', 'suf')]
+        : [slot('prefix', 'pre'), letter(r1), slot('infix1', 'ins'), letter(r2), slot('infix2', 'ins'), letter(r3), slot('suffix', 'suf')];
 
     const plainPreview = s.prefix + r1 + s.infix1 + r2 + (isQuad ? r3 + s.infix2 + r4 : s.infix2 + r3) + s.suffix;
+    const coloredPreview = isQuad
+        ? `<span class="alc-c-pre">${s.prefix}</span>${r1}<span class="alc-c-ins">${s.infix1}</span>${r2}${r3}<span class="alc-c-ins">${s.infix2}</span>${r4}<span class="alc-c-suf">${s.suffix}</span>`
+        : `<span class="alc-c-pre">${s.prefix}</span>${r1}<span class="alc-c-ins">${s.infix1}</span>${r2}<span class="alc-c-ins">${s.infix2}</span>${r3}<span class="alc-c-suf">${s.suffix}</span>`;
     const freeSkipReady = gameState.alchFoundIds.size >= 2;
+
+    const chip = (name, kind, val, hint) => `<button onclick="alchSetMorph('${name}','${val}')" class="alc-chip alc-${kind}${s[name] === val ? ' on' : ''}"><span class="alc-chip-he">${val}</span>${hint ? `<small>${hint}</small>` : ''}</button>`;
+    const insChips = name => chip(name, 'ins', 'ו', '') + chip(name, 'ins', 'י', '');
 
     const stage = document.getElementById('game-stage-body');
     stage.innerHTML = `
-        <div class="max-w-2xl mx-auto">
-            <div class="flex flex-wrap items-center justify-between gap-2 bg-emerald-50 border border-emerald-200 rounded-2xl p-4 mb-4">
-                <div>
-                    <div class="text-[11px] font-bold uppercase text-emerald-700">Alchemist’s active root (Lv. ${r.level}):</div>
-                    <div class="text-sm font-extrabold text-slate-900">${r.meaning}</div>
+        <div class="alc">
+            <div class="alc-head">
+                <div class="alc-meaning">
+                    <small>Root · level ${r.level}</small>
+                    <b>${r.meaning}</b>
                 </div>
-                <div class="flex items-center gap-2">
-                    <span class="text-xs font-bold text-emerald-800 bg-white px-3 py-1 rounded-full border border-emerald-200">
-                        Built: ${gameState.alchFoundIds.size} / ${r.words.length}
-                    </span>
-                    <button onclick="setupAlchemistRoot(true)" class="text-xs font-bold bg-slate-900 text-white px-3 py-1.5 rounded-xl hover:bg-slate-800 transition">
-                        ${freeSkipReady ? 'Next root ↻' : 'Change (-5s) ↻'}
-                    </button>
+                <div class="alc-count" title="Words built">${gameState.alchFoundIds.size} / ${r.words.length}</div>
+                <button onclick="setupAlchemistRoot(true)" class="alc-skip">${freeSkipReady ? 'Next root ↻' : 'Change (-5s) ↻'}</button>
+            </div>
+
+            <div class="alc-board">
+                <div class="alc-row" dir="rtl">${row.join('')}</div>
+                <div class="alc-legend"><i class="alc-pre"></i>prefix <i class="alc-ins"></i>infix <i class="alc-suf"></i>suffix</div>
+                <div class="alc-word">
+                    <span dir="rtl">${coloredPreview}</span>
+                    <button onclick="speakHebrew('${plainPreview}')" title="Play the assembled word" class="alc-say">${iconHtml('volume', 'w-5 h-5')}</button>
                 </div>
             </div>
 
-            <!-- Mini slots with color coding and audio -->
-            <div dir="rtl" class="bg-slate-900 text-white rounded-2xl p-5 text-center mb-4">
-                <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
-                    <button onclick="alchClearSlot('prefix')" class="px-3 py-2 rounded-xl border border-blue-400 bg-blue-950/60 text-blue-300 hebrew-serif text-2xl font-bold">
-                        ${s.prefix || 'pref.'}
-                    </button>
-                    <span class="hebrew-serif text-3xl font-black text-amber-300">${r.display}</span>
-                    <button onclick="alchClearSlot('infix1')" class="px-2.5 py-2 rounded-xl border border-emerald-400 bg-emerald-950/60 text-emerald-300 hebrew-serif text-xl font-bold">
-                        ${s.infix1 || 'ins.1'}
-                    </button>
-                    <button onclick="alchClearSlot('infix2')" class="px-2.5 py-2 rounded-xl border border-emerald-400 bg-emerald-950/60 text-emerald-300 hebrew-serif text-xl font-bold">
-                        ${s.infix2 || 'ins.2'}
-                    </button>
-                    <button onclick="alchClearSlot('suffix')" class="px-3 py-2 rounded-xl border border-amber-400 bg-amber-950/60 text-amber-300 hebrew-serif text-2xl font-bold">
-                        ${s.suffix || 'suff.'}
-                    </button>
-                </div>
-                <div class="flex items-center justify-center gap-3">
-                    <div class="hebrew-serif text-4xl font-black tracking-wide">${coloredPreview}</div>
-                    <button onclick="speakHebrew('${plainPreview}')" title="Play the assembled word" class="w-9 h-9 rounded-xl bg-blue-600 hover:bg-blue-500 text-white flex items-center justify-center text-sm">${iconHtml('volume', 'w-4 h-4')}</button>
-                </div>
+            <div class="alc-pal">
+                <section class="alc-sec alc-pre">
+                    <h4>Prefix <small>at the start of the word</small></h4>
+                    <div class="alc-chips" dir="rtl">${PALETTE_PREFIXES.map(m => chip('prefix', 'pre', m.val, m.hint)).join('')}</div>
+                </section>
+                <section class="alc-sec alc-ins">
+                    <h4>Insertion <small>between the root letters</small></h4>
+                    <div class="alc-ins-row"><span>after the 1st letter</span><div class="alc-chips" dir="rtl">${insChips('infix1')}</div></div>
+                    <div class="alc-ins-row"><span>${isQuad ? 'after the 3rd letter' : 'after the 2nd letter'}</span><div class="alc-chips" dir="rtl">${insChips('infix2')}</div></div>
+                </section>
+                <section class="alc-sec alc-suf">
+                    <h4>Ending <small>at the end of the word</small></h4>
+                    <div class="alc-chips" dir="rtl">${PALETTE_SUFFIXES.map(m => chip('suffix', 'suf', m.val, m.hint)).join('')}</div>
+                </section>
             </div>
 
-            <!-- Synchronized full palette of morphemes -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-4 text-xs">
-                <div class="p-2.5 rounded-xl bg-blue-50 border border-blue-100">
-                    <div class="font-bold text-blue-700 mb-1">Prefixes:</div>
-                    <div class="flex flex-wrap gap-1" dir="rtl">
-                        ${PALETTE_PREFIXES.map(m => `<button onclick="alchSetMorph('prefix','${m.val}')" class="px-2 py-1 rounded bg-white border border-blue-200 font-bold text-blue-700 hebrew-font hover:bg-blue-600 hover:text-white">${m.val}</button>`).join('')}
-                    </div>
-                </div>
-                <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-100">
-                    <div class="font-bold text-emerald-700 mb-1">Infixes (1 / 2):</div>
-                    <div class="flex flex-wrap gap-1">
-                        <button onclick="alchSetMorph('infix1','ו')" class="px-2 py-1 rounded bg-white border border-emerald-200 font-bold text-emerald-700">1: ו</button>
-                        <button onclick="alchSetMorph('infix1','י')" class="px-2 py-1 rounded bg-white border border-emerald-200 font-bold text-emerald-700">1: י</button>
-                        <button onclick="alchSetMorph('infix2','ו')" class="px-2 py-1 rounded bg-white border border-emerald-200 font-bold text-emerald-700">2: ו</button>
-                        <button onclick="alchSetMorph('infix2','י')" class="px-2 py-1 rounded bg-white border border-emerald-200 font-bold text-emerald-700">2: י</button>
-                    </div>
-                </div>
-                <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-100">
-                    <div class="font-bold text-amber-700 mb-1">Suffixes:</div>
-                    <div class="flex flex-wrap gap-1" dir="rtl">
-                        ${PALETTE_SUFFIXES.map(m => `<button onclick="alchSetMorph('suffix','${m.val}')" class="px-2 py-1 rounded bg-white border border-amber-200 font-bold text-amber-700 hebrew-font hover:bg-amber-600 hover:text-white">${m.val}</button>`).join('')}
-                    </div>
-                </div>
+            <div class="alc-actions">
+                <button onclick="alchResetSlots()" class="alc-clear">Clear</button>
+                <button onclick="alchSubmitWord()" class="alc-go">${iconHtml('flask', 'w-5 h-5')} Smelt the word!</button>
             </div>
 
-            <div class="flex items-center justify-between gap-2 mb-4">
-                <button onclick="alchResetSlots()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
-                    Clear slots
-                </button>
-                <button onclick="alchSubmitWord()" class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-md transition">
-                    ${iconHtml('flask', 'w-4 h-4 inline mr-1')} Smelt the word!
-                </button>
-            </div>
-
-            <!-- Words built in this round -->
-            <div class="flex flex-wrap gap-2">
+            <div class="alc-found">
                 ${r.words.map(w => {
                     const done = gameState.alchFoundIds.has(w.id);
                     return done
-                        ? `<span onclick="speakHebrew('${w.plain}')" class="cursor-pointer px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-900 text-xs font-extrabold hebrew-font">${iconHtml('volume', 'w-3.5 h-3.5 inline mr-1')} ${w.plain} (${w.meaning})</span>`
-                        : `<span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-500 text-xs font-semibold">${w.meaning}</span>`;
+                        ? `<button onclick="speakHebrew('${w.plain}')" class="alc-w done"><span class="hebrew-font">${w.plain}</span> ${w.meaning}</button>`
+                        : `<span class="alc-w">${w.meaning}</span>`;
                 }).join('')}
             </div>
         </div>

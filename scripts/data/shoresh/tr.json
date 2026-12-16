@@ -7,18 +7,6 @@
   "de": "!-- Canvas-Spielfeld --",
   "en": "!-- Canvas game field --"
  },
- "!-- Мини-слоты с цветовым кодированием и озвучкой --": {
-  "de": "!-- Mini-Slots mit Farbcodierung und Audio --",
-  "en": "!-- Mini slots with color coding and audio --"
- },
- "!-- Синхронизированная полная палитра морфем --": {
-  "de": "!-- Synchronisierte vollständige Morphem-Palette --",
-  "en": "!-- Synchronized full palette of morphemes --"
- },
- "!-- Собранные в этом раунде слова --": {
-  "de": "!-- In dieser Runde gebaute Wörter --",
-  "en": "!-- Words built in this round --"
- },
  "!-- Чек-лист морфем, которые нужно скушать --": {
   "de": "!-- Checkliste der Morpheme zum Fressen --",
   "en": "!-- Checklist of morphemes to eat --"
@@ -207,6 +195,10 @@
   "de": "-it (Fahrz.)",
   "en": "-it (vehicle)"
  },
+ "-ия (место)": {
+  "de": "-ija (Ort)",
+  "en": "-iya (place)"
+ },
  "-он": {
   "de": "-on",
   "en": "-on"
@@ -224,20 +216,20 @@
   "en": ". Dictionary:"
  },
  "1-я Алеф (פ״א)": {
-  "en": "1st Alef (פ״א)",
-  "de": "1. Alef (פ״א)"
+  "de": "1. Alef (פ״א)",
+  "en": "1st Alef (פ״א)"
  },
  "1-я Йод (נפ״יו)": {
-  "en": "1st Yud (נפ״יו)",
-  "de": "1. Jud (נפ״יו)"
+  "de": "1. Jud (נפ״יו)",
+  "en": "1st Yud (נפ״יו)"
  },
  "1-я Йод + 3-я Аин (נפ״יו)": {
-  "en": "1st Yud + 3rd Ayin (נפ״יו)",
-  "de": "1. Jud + 3. Ajin (נפ״יו)"
+  "de": "1. Jud + 3. Ajin (נפ״יו)",
+  "en": "1st Yud + 3rd Ayin (נפ״יו)"
  },
  "1-я Йод + 3-я Алеф (נפ״יו + ל״א)": {
-  "en": "1st Yud + 3rd Alef (נפ״יו + ל״א)",
-  "de": "1. Jud + 3. Alef (נפ״יו + ל״א)"
+  "de": "1. Jud + 3. Alef (נפ״יו + ל״א)",
+  "en": "1st Yud + 3rd Alef (נפ״יו + ל״א)"
  },
  "1-я Нун (חפ״ן)": {
   "de": "1. Buchstabe Nun (חפ״ן)",
@@ -248,12 +240,12 @@
   "en": "1st Nun + 3rd Nun (חפ״ן)"
  },
  "1-я буква י выпадает, в конец добавляется окончание -ת.": {
-  "en": "The 1st letter י drops out and the ending -ת is added at the end.",
-  "de": "Der 1. Buchstabe י fällt weg, am Ende kommt die Endung -ת dazu."
+  "de": "Der 1. Buchstabe י fällt weg, am Ende kommt die Endung -ת dazu.",
+  "en": "The 1st letter י drops out and the ending -ת is added at the end."
  },
  "1-я буква י выпадает, в конце добавляется -ת.": {
-  "en": "The 1st letter י drops out, -ת is added at the end.",
-  "de": "Der 1. Buchstabe י fällt weg, am Ende kommt -ת dazu."
+  "de": "Der 1. Buchstabe י fällt weg, am Ende kommt -ת dazu.",
+  "en": "The 1st letter י drops out, -ת is added at the end."
  },
  "1-я буква נ на месте.": {
   "de": "Der 1. Buchstabe נ bleibt an seinem Platz.",
@@ -316,28 +308,28 @@
   "en": "3 and 4 letters • prefixes • suffixes"
  },
  "3-я Алеф (ל״א)": {
-  "en": "3rd Alef (ל״א)",
-  "de": "3. Alef (ל״א)"
+  "de": "3. Alef (ל״א)",
+  "en": "3rd Alef (ל״א)"
  },
  "3-я Хей (ל״ה)": {
   "de": "3. Buchstabe He (ל״ה)",
   "en": "3rd letter Hey (ל״ה)"
  },
  "3-я буква ה выпадает и заменяется окончанием -וֹת.": {
-  "en": "The 3rd letter ה drops out and is replaced by the ending -וֹת.",
-  "de": "Der 3. Buchstabe ה fällt weg und wird durch die Endung -וֹת ersetzt."
+  "de": "Der 3. Buchstabe ה fällt weg und wird durch die Endung -וֹת ersetzt.",
+  "en": "The 3rd letter ה drops out and is replaced by the ending -וֹת."
  },
  "3-я буква ה выпадает перед -וֹת.": {
-  "en": "The 3rd letter ה drops out before -וֹת.",
-  "de": "Der 3. Buchstabe ה fällt vor -וֹת weg."
+  "de": "Der 3. Buchstabe ה fällt vor -וֹת weg.",
+  "en": "The 3rd letter ה drops out before -וֹת."
  },
  "3-я буква ה заменяется окончанием -וֹת.": {
-  "en": "The 3rd letter ה is replaced by the ending -וֹת.",
-  "de": "Der 3. Buchstabe ה wird durch die Endung -וֹת ersetzt."
+  "de": "Der 3. Buchstabe ה wird durch die Endung -וֹת ersetzt.",
+  "en": "The 3rd letter ה is replaced by the ending -וֹת."
  },
  "3-я гортанная (ל״ע)": {
-  "en": "3rd guttural (ל״ע)",
-  "de": "3. Kehllaut (ל״ע)"
+  "de": "3. Kehllaut (ל״ע)",
+  "en": "3rd guttural (ל״ע)"
  },
  "3. Внутренняя вставка (ו / י):": {
   "de": "3. Innere Einfügung (ו / י):",
@@ -364,8 +356,8 @@
   "en": "4-letter roots (מרובעים)"
  },
  "4-буквенный корень (слияние ש + דרג «ступень/ранг»).": {
-  "en": "4-letter root (ש + דרג «step / rank» merged).",
-  "de": "4-buchstabige Wurzel (ש + דרג «Stufe / Rang» verschmolzen)."
+  "de": "4-buchstabige Wurzel (ש + דרג «Stufe / Rang» verschmolzen).",
+  "en": "4-letter root (ש + דרג «step / rank» merged)."
  },
  "4-буквенный корень (מרובעים)": {
   "de": "Vierbuchstabige Wurzel (מרובעים)",
@@ -439,9 +431,21 @@
   "de": "» in Einf.2",
   "en": "» in ins.2"
  },
+ "» не бывает окончанием — возьмите его из палитры «Окончания».": {
+  "de": "» ist keine Endung — nimm eine aus der Palette «Endungen».",
+  "en": "» is not an ending — take one from the «Endings» palette."
+ },
+ "» не бывает приставкой — возьмите её из палитры «Приставки».": {
+  "de": "» ist keine Vorsilbe — nimm eine aus der Palette «Vorsilben».",
+  "en": "» is not a prefix — take one from the «Prefixes» palette."
+ },
  "» не подходит к этому слову! -1 жизнь": {
   "de": "“ passt nicht zu diesem Wort! -1 Leben",
   "en": "” doesn’t fit this word! -1 life"
+ },
+ "» сюда не встанет.": {
+  "de": "» passt hier nicht hin.",
+  "en": "» cannot go here."
  },
  "» уже выплавлено! Собери другое слово этого корня.": {
   "de": "“ wurde schon geschmolzen! Bau ein anderes Wort dieser Wurzel.",
@@ -455,17 +459,13 @@
   "de": "Abstrakte Nomen auf -ות: wir bauen הִתְקַדְּמוּת",
   "en": "Abstract nouns in -ות: building הִתְקַדְּמוּת"
  },
- "Активный корень алхимика (Ур.": {
-  "de": "Aktive Wurzel des Alchemisten (Stufe",
-  "en": "Alchemist’s active root (Lv."
- },
  "Анализировать, оперировать, анализ": {
   "de": "Analysieren, operieren, Analyse",
   "en": "Analyzing, operating, analysis"
  },
  "Антоним к פָּתוּחַ (открыто).": {
-  "en": "Antonym of פָּתוּחַ (open).",
-  "de": "Gegenteil von פָּתוּחַ (offen)."
+  "de": "Gegenteil von פָּתוּחַ (offen).",
+  "en": "Antonym of פָּתוּחַ (open)."
  },
  "Апгрейдить, улучшать версию (4 буквы)": {
   "de": "Upgraden, eine Version verbessern (4 Buchstaben)",
@@ -616,8 +616,8 @@
   "en": "Binyan Pa’al (past)"
  },
  "Биньян Пааль (Прош. вр., ל״א)": {
-  "en": "Binyan Pa’al (past tense, ל״א)",
-  "de": "Binyan Pa’al (Vergangenheit, ל״א)"
+  "de": "Binyan Pa’al (Vergangenheit, ל״א)",
+  "en": "Binyan Pa’al (past tense, ל״א)"
  },
  "Биньян Пааль (Прош. вр., ל״ה)": {
   "de": "Binjan Pa’al (Verg., ל״ה)",
@@ -648,8 +648,8 @@
   "en": "Binyan Pu’al (4-letter)"
  },
  "Биньян Пуаль (Прилагательное)": {
-  "en": "Binyan Pu’al (adjective)",
-  "de": "Binyan Pu’al (Adjektiv)"
+  "de": "Binyan Pu’al (Adjektiv)",
+  "en": "Binyan Pu’al (adjective)"
  },
  "Биньян Пуаль (Причастие)": {
   "de": "Binjan Pu’al (Partizip)",
@@ -684,8 +684,8 @@
   "en": "Binyan Huf’al (adverb)"
  },
  "Биньян Хуфаль (Прилагательное)": {
-  "en": "Binyan Huf’al (adjective)",
-  "de": "Binyan Huf’al (Adjektiv)"
+  "de": "Binyan Huf’al (Adjektiv)",
+  "en": "Binyan Huf’al (adjective)"
  },
  "Благодарить / признаваться, спасибо": {
   "de": "Danken / gestehen, danke",
@@ -860,20 +860,20 @@
   "en": "In roots whose first letter is **נ** (for example, **נ-פ-ל** — “to fall”), when a prefix comes before the נ, the letter נ “drops out” (assimilates)!"
  },
  "В основе корня ה переходит в йод перед -וֹן.": {
-  "en": "In the stem the root ה turns into yud before -וֹן.",
-  "de": "Im Stamm wird das Wurzel-ה vor -וֹן zu Jud."
+  "de": "Im Stamm wird das Wurzel-ה vor -וֹן zu Jud.",
+  "en": "In the stem the root ה turns into yud before -וֹן."
  },
  "В прошедшем времени 1-я буква י на месте.": {
-  "en": "In the past tense the 1st letter י stays in place.",
-  "de": "In der Vergangenheit bleibt der 1. Buchstabe י erhalten."
+  "de": "In der Vergangenheit bleibt der 1. Buchstabe י erhalten.",
+  "en": "In the past tense the 1st letter י stays in place."
  },
  "В прошедшем времени 3-я буква ה остаётся.": {
   "de": "In der Vergangenheit bleibt der 3. Buchstabe ה.",
   "en": "In the past tense, the 3rd letter ה stays."
  },
  "В прошедшем времени 3-я буква ה сохраняется.": {
-  "en": "In the past tense the 3rd letter ה is kept.",
-  "de": "In der Vergangenheit bleibt der 3. Buchstabe ה erhalten."
+  "de": "In der Vergangenheit bleibt der 3. Buchstabe ה erhalten.",
+  "en": "In the past tense the 3rd letter ה is kept."
  },
  "В пустых корнях средняя ו в прошедшем и настоящем времени выпадает.": {
   "de": "Bei hohlen Wurzeln fällt das mittlere ו in Vergangenheit und Gegenwart weg.",
@@ -1012,8 +1012,8 @@
   "en": "Question 1 of 10"
  },
  "Вопрос, просьба, анкета": {
-  "en": "Question, request, questionnaire",
-  "de": "Frage, Bitte, Fragebogen"
+  "de": "Frage, Bitte, Fragebogen",
+  "en": "Question, request, questionnaire"
  },
  "Восходить (о солнце), восход, восток": {
   "de": "Aufgehen (von der Sonne), Sonnenaufgang, Osten",
@@ -1080,8 +1080,8 @@
   "en": "Infix ו (sound “o”) after the 1st root letter."
  },
  "Вставка ו + окончание ж.р. -ת.": {
-  "en": "Inserted ו + feminine ending -ת.",
-  "de": "Eingefügtes ו + weibliche Endung -ת."
+  "de": "Eingefügtes ו + weibliche Endung -ת.",
+  "en": "Inserted ו + feminine ending -ת."
  },
  "Вставка ו + окончание женского рода -ָה.": {
   "de": "Einschub ו + weibliche Endung -ָה.",
@@ -1100,8 +1100,8 @@
   "en": "Insertion ו after the 1st letter."
  },
  "Вставка ו после 2-й буквы корня.": {
-  "en": "Inserted ו after the 2nd root letter.",
-  "de": "Eingefügtes ו nach dem 2. Wurzelbuchstaben."
+  "de": "Eingefügtes ו nach dem 2. Wurzelbuchstaben.",
+  "en": "Inserted ו after the 2nd root letter."
  },
  "Вставка וֹ + окончание мн.ч. -ים.": {
   "de": "Einschub וֹ + Pluralendung -ים.",
@@ -1124,16 +1124,16 @@
   "en": "Infix וּ + ending -ָה."
  },
  "Вставка וּ + окончание женского рода -ָה.": {
-  "en": "Inserted וּ + feminine ending -ָה.",
-  "de": "Eingefügtes וּ + weibliche Endung -ָה."
+  "de": "Eingefügtes וּ + weibliche Endung -ָה.",
+  "en": "Inserted וּ + feminine ending -ָה."
  },
  "Вставка וּ + финальный йод.": {
-  "en": "Inserted וּ + final yud.",
-  "de": "Eingefügtes וּ + End-Jud."
+  "de": "Eingefügtes וּ + End-Jud.",
+  "en": "Inserted וּ + final yud."
  },
  "Вставка וּ между 3-й и 4-й согласными корня.": {
-  "en": "Inserted וּ between the 3rd and 4th root consonants.",
-  "de": "Eingefügtes וּ zwischen dem 3. und 4. Wurzelkonsonanten."
+  "de": "Eingefügtes וּ zwischen dem 3. und 4. Wurzelkonsonanten.",
+  "en": "Inserted וּ between the 3rd and 4th root consonants."
  },
  "Вставка וּ между 3-й и 4-й согласными.": {
   "de": "Einfügung וּ zwischen dem 3. und 4. Konsonanten.",
@@ -1144,8 +1144,8 @@
   "en": "Infix וּ after the 2nd root letter."
  },
  "Вставка י + окончание -ָה после выпадения 3-й ה.": {
-  "en": "Inserted י + ending -ָה after the 3rd ה drops out.",
-  "de": "Eingefügtes י + Endung -ָה, nachdem das 3. ה weggefallen ist."
+  "de": "Eingefügtes י + Endung -ָה, nachdem das 3. ה weggefallen ist.",
+  "en": "Inserted י + ending -ָה after the 3rd ה drops out."
  },
  "Вставка י + окончание -ָה при выпадении 3-й ה.": {
   "de": "Einschub י + Endung -ָה, wenn das 3. ה wegfällt.",
@@ -1172,8 +1172,8 @@
   "en": "To shake out / youth, young people"
  },
  "Вторичный 4-буквенный корень от аббревиатуры עַד כָּאן («до сих пор»).": {
-  "en": "A secondary 4-letter root from the abbreviation עַד כָּאן («up to here»).",
-  "de": "Eine abgeleitete 4-buchstabige Wurzel aus der Abkürzung עַד כָּאן («bis hierher»)."
+  "de": "Eine abgeleitete 4-buchstabige Wurzel aus der Abkürzung עַד כָּאן («bis hierher»).",
+  "en": "A secondary 4-letter root from the abbreviation עַד כָּאן («up to here»)."
  },
  "Вторичный 4-буквенный корень от слова תּוֹכְנִית (программа).": {
   "de": "Abgeleitete vierbuchstabige Wurzel vom Wort תּוֹכְנִית (Programm).",
@@ -1260,8 +1260,8 @@
   "en": "To wipe, towel, Negev (south)"
  },
  "Выход, результат, издание, экспорт": {
-  "en": "Exit, result, edition, export",
-  "de": "Ausgang, Ergebnis, Ausgabe, Export"
+  "de": "Ausgang, Ergebnis, Ausgabe, Export",
+  "en": "Exit, result, edition, export"
  },
  "Выходить, результат": {
   "de": "Hinausgehen, Ergebnis",
@@ -1636,8 +1636,8 @@
   "en": "Closing, frame"
  },
  "Закрытие, затвор, рамка": {
-  "en": "Closing, lock, frame",
-  "de": "Schließen, Verschluss, Rahmen"
+  "de": "Schließen, Verschluss, Rahmen",
+  "en": "Closing, lock, frame"
  },
  "Заманивать в ловушку, капкан (4 буквы)": {
   "de": "In eine Falle locken, Falle (4 Buchstaben)",
@@ -1712,8 +1712,8 @@
   "en": "Being angry, anger"
  },
  "Знание, наука, информация, новость": {
-  "en": "Knowledge, science, information, news",
-  "de": "Wissen, Wissenschaft, Information, Nachricht"
+  "de": "Wissen, Wissenschaft, Information, Nachricht",
+  "en": "Knowledge, science, information, news"
  },
  "Знать, наука": {
   "de": "Wissen, Wissenschaft",
@@ -1736,8 +1736,8 @@
   "en": "Gold, golden"
  },
  "Зрение, взгляд, показ, зеркало": {
-  "en": "Sight, look, showing, mirror",
-  "de": "Sehen, Blick, Vorführung, Spiegel"
+  "de": "Sehen, Blick, Vorführung, Spiegel",
+  "en": "Sight, look, showing, mirror"
  },
  "Игра": {
   "de": "Spiel",
@@ -1788,8 +1788,8 @@
   "en": "Verbal noun (קְטִילָה)"
  },
  "Имя действия Хифиль (הוֹקְטָלָה)": {
-  "en": "Hif’il action noun (הוֹקְטָלָה)",
-  "de": "Verbalsubstantiv Hif’il (הוֹקְטָלָה)"
+  "de": "Verbalsubstantiv Hif’il (הוֹקְטָלָה)",
+  "en": "Hif’il action noun (הוֹקְטָלָה)"
  },
  "Имя действия Хифиль (ע״ו)": {
   "de": "Handlungsnomen Hif’il (ע״ו)",
@@ -1812,8 +1812,8 @@
   "en": "Verbal noun from the verb לשמור."
  },
  "Имя действия с вставкой י и окончанием -ָה.": {
-  "en": "Action noun with inserted י and ending -ָה.",
-  "de": "Verbalsubstantiv mit eingefügtem י und Endung -ָה."
+  "de": "Verbalsubstantiv mit eingefügtem י und Endung -ָה.",
+  "en": "Action noun with inserted י and ending -ָה."
  },
  "Имя действия.": {
   "de": "Handlungsnomen.",
@@ -1848,8 +1848,8 @@
   "en": "Nif’al infinitive (לְהִי-)"
  },
  "Инфинитив Пааль": {
-  "en": "Infinitive Pa’al",
-  "de": "Infinitiv Pa’al"
+  "de": "Infinitiv Pa’al",
+  "en": "Infinitive Pa’al"
  },
  "Инфинитив Пааль (חפ״ן)": {
   "de": "Infinitiv Pa’al (חפ״ן)",
@@ -1860,8 +1860,8 @@
   "en": "Pa’al infinitive (לִקְטוֹל)"
  },
  "Инфинитив Пааль (ל״א)": {
-  "en": "Infinitive Pa’al (ל״א)",
-  "de": "Infinitiv Pa’al (ל״א)"
+  "de": "Infinitiv Pa’al (ל״א)",
+  "en": "Infinitive Pa’al (ל״א)"
  },
  "Инфинитив Пиэль": {
   "de": "Infinitiv Pi’el",
@@ -1912,12 +1912,12 @@
   "en": "Infinitive Hif’il (ע״ו)"
  },
  "Инфинитив корней 1-й Йод": {
-  "en": "Infinitive of 1st-Yud roots",
-  "de": "Infinitiv der Wurzeln mit 1. Jud"
+  "de": "Infinitiv der Wurzeln mit 1. Jud",
+  "en": "Infinitive of 1st-Yud roots"
  },
  "Инфинитив корней 1-й Йод (נפ״יו)": {
-  "en": "Infinitive of 1st-Yud roots (נפ״יו)",
-  "de": "Infinitiv der Wurzeln mit 1. Jud (נפ״יו)"
+  "de": "Infinitiv der Wurzeln mit 1. Jud (נפ״יו)",
+  "en": "Infinitive of 1st-Yud roots (נפ״יו)"
  },
  "Инфинитив корней 3-й Хей (ל״ה)": {
   "de": "Infinitiv der Wurzeln mit 3. He (ל״ה)",
@@ -2076,20 +2076,24 @@
   "en": "Root + ending -ָה."
  },
  "Корень + окончание женского рода -ָה.": {
-  "en": "Root + feminine ending -ָה.",
-  "de": "Wurzel + weibliche Endung -ָה."
+  "de": "Wurzel + weibliche Endung -ָה.",
+  "en": "Root + feminine ending -ָה."
  },
  "Корень + окончание мужского рода множественного числа -ים.": {
   "de": "Wurzel + männliche Pluralendung -ים.",
   "en": "Root + masculine plural ending -ים."
  },
  "Корень + продуктивный суффикс -וֹן (-он).": {
-  "en": "Root + the productive suffix -וֹן (-on).",
-  "de": "Wurzel + die häufige Nachsilbe -וֹן (-on)."
+  "de": "Wurzel + die häufige Nachsilbe -וֹן (-on).",
+  "en": "Root + the productive suffix -וֹן (-on)."
  },
  "Корень + суффикс -וֹן.": {
   "de": "Wurzel + Nachsilbe -וֹן.",
   "en": "Root + suffix -וֹן."
+ },
+ "Корень · уровень": {
+  "de": "Wurzel · Stufe",
+  "en": "Root · level"
  },
  "Корень образован от заимствованного слова «телефон» (ט-ל-פ-ן).": {
   "de": "Die Wurzel ist aus dem Lehnwort „Telefon“ gebildet (ט-ל-פ-ן).",
@@ -2179,6 +2183,10 @@
   "de": "Manövrieren, Manöver (4 Buchstaben)",
   "en": "Maneuvering, maneuver (4 letters)"
  },
+ "Между буквами корня ставятся только ו или י — «": {
+  "de": "Zwischen die Wurzelbuchstaben kommen nur ו oder י — «",
+  "en": "Only ו or י go between the root letters — «"
+ },
  "Мелко рубить, котлета, нарезка": {
   "de": "Fein hacken, Frikadelle, Aufschnitt",
   "en": "To chop finely, patty, cold cuts"
@@ -2236,16 +2244,16 @@
   "en": "Mishkal מְקוֹלָה (ע״ו)"
  },
  "Мишкаль מִקְטֶה (ל״ה)": {
-  "en": "Mishkal מִקְטֶה (ל״ה)",
-  "de": "Mischkal מִקְטֶה (ל״ה)"
+  "de": "Mischkal מִקְטֶה (ל״ה)",
+  "en": "Mishkal מִקְטֶה (ל״ה)"
  },
  "Мишкаль מִקְטֶלֶת": {
   "de": "Mischkal מִקְטֶלֶת",
   "en": "Mishkal מִקְטֶלֶת"
  },
  "Мишкаль מִקְטַלַת": {
-  "en": "Mishkal מִקְטַלַת",
-  "de": "Mischkal מִקְטַלַת"
+  "de": "Mischkal מִקְטַלַת",
+  "en": "Mishkal מִקְטַלַת"
  },
  "Мишкаль מִקְטָל": {
   "de": "Mischkal מִקְטָל",
@@ -2288,8 +2296,8 @@
   "en": "Mishkal מַקְטָל (חפ״ן)"
  },
  "Мишкаль מַקְטָל (נפ״יו)": {
-  "en": "Mishkal מַקְטָל (נפ״יו)",
-  "de": "Mischkal מַקְטָל (נפ״יו)"
+  "de": "Mischkal מַקְטָל (נפ״יו)",
+  "en": "Mishkal מַקְטָל (נפ״יו)"
  },
  "Мишкаль מַקְטָלָה": {
   "de": "Mischkal מַקְטָלָה",
@@ -2316,8 +2324,8 @@
   "en": "Mishkal מוֹקְטָל (1st Yod → ו)"
  },
  "Мишкаль מוֹקְטָל (נפ״יו)": {
-  "en": "Mishkal מוֹקְטָל (נפ״יו)",
-  "de": "Mischkal מוֹקְטָל (נפ״יו)"
+  "de": "Mischkal מוֹקְטָל (נפ״יו)",
+  "en": "Mishkal מוֹקְטָל (נפ״יו)"
  },
  "Мишкаль קְטִילָה": {
   "de": "Mischkal קְטִילָה",
@@ -2340,12 +2348,12 @@
   "en": "Mishkal קְטוֹלָה"
  },
  "Мишкаль קְטוּלָה": {
-  "en": "Mishkal קְטוּלָה",
-  "de": "Mischkal קְטוּלָה"
+  "de": "Mischkal קְטוּלָה",
+  "en": "Mishkal קְטוּלָה"
  },
  "Мишкаль קִטְיָן (ל״ה)": {
-  "en": "Mishkal קִטְיָן (ל״ה)",
-  "de": "Mischkal קִטְיָן (ל״ה)"
+  "de": "Mischkal קִטְיָן (ל״ה)",
+  "en": "Mishkal קִטְיָן (ל״ה)"
  },
  "Мишкаль קִטְלִיָּה (Место)": {
   "de": "Mischkal קִטְלִיָּה (Ort)",
@@ -2392,16 +2400,16 @@
   "en": "Mishkal תַּקְטִילָה"
  },
  "Мишкаль תַּקְטוּל": {
-  "en": "Mishkal תַּקְטוּל",
-  "de": "Mischkal תַּקְטוּל"
+  "de": "Mischkal תַּקְטוּל",
+  "en": "Mishkal תַּקְטוּל"
  },
  "Мишкаль תּוֹכְנִית": {
   "de": "Mischkal תּוֹכְנִית",
   "en": "Mishkal תּוֹכְנִית"
  },
  "Мишкаль תּוֹקְטָלָה (נפ״יו)": {
-  "en": "Mishkal תּוֹקְטָלָה (נפ״יו)",
-  "de": "Mischkal תּוֹקְטָלָה (נפ״יו)"
+  "de": "Mischkal תּוֹקְטָלָה (נפ״יו)",
+  "en": "Mishkal תּוֹקְטָלָה (נפ״יו)"
  },
  "Множественное число (4-букв.)": {
   "de": "Plural (4 Buchstaben)",
@@ -2412,8 +2420,8 @@
   "en": "Plural -ים"
  },
  "Множественное число ж.р. -וֹת": {
-  "en": "Feminine plural -וֹת",
-  "de": "Plural feminin -וֹת"
+  "de": "Plural feminin -וֹת",
+  "en": "Feminine plural -וֹת"
  },
  "Модель настоящего времени обозначает судью.": {
   "de": "Das Präsensmuster bezeichnet den Richter.",
@@ -2428,8 +2436,8 @@
   "en": "Pattern:"
  },
  "Модернизация, апгрейд, повышение класса": {
-  "en": "Modernization, upgrade, raising the level",
-  "de": "Modernisierung, Upgrade, Höherstufung"
+  "de": "Modernisierung, Upgrade, Höherstufung",
+  "en": "Modernization, upgrade, raising the level"
  },
  "Молиться, молитва, молитвенник": {
   "de": "Beten, Gebet, Gebetbuch",
@@ -2480,8 +2488,8 @@
   "en": "Washing, bathing"
  },
  "На современном письме корневая א часто опускается после ל.": {
-  "en": "In modern writing the root letter א is often dropped after ל.",
-  "de": "In moderner Schreibweise fällt das Wurzel-א nach ל oft weg."
+  "de": "In moderner Schreibweise fällt das Wurzel-א nach ל oft weg.",
+  "en": "In modern writing the root letter א is often dropped after ל."
  },
  "На экране появляется «заросшее» приставками и суффиксами слово без огласовок. Кликайте только по": {
   "de": "Auf dem Bildschirm erscheint ein mit Vorsilben und Endungen „überwuchertes“ Wort ohne Vokalzeichen. Klick nur auf die",
@@ -2600,8 +2608,8 @@
   "en": "To bore, boredom, boring (4 letters)"
  },
  "Наст. вр. женского рода -ת": {
-  "en": "Present tense, feminine -ת",
-  "de": "Gegenwart, feminin -ת"
+  "de": "Gegenwart, feminin -ת",
+  "en": "Present tense, feminine -ת"
  },
  "Наст. время / Деятель (קוֹטֵל)": {
   "de": "Präsens / Handelnder (קוֹטֵל)",
@@ -2640,8 +2648,8 @@
   "en": "To be lacking, shortage, minus"
  },
  "Немая 3-я буква א сохраняется на письме.": {
-  "en": "The silent 3rd letter א stays in writing.",
-  "de": "Der stumme 3. Buchstabe א bleibt in der Schrift erhalten."
+  "de": "Der stumme 3. Buchstabe א bleibt in der Schrift erhalten.",
+  "en": "The silent 3rd letter א stays in writing."
  },
  "Нести / жениться, президент, тема": {
   "de": "Tragen / heiraten, Präsident, Thema",
@@ -2712,8 +2720,8 @@
   "en": "To hug, embrace"
  },
  "Обновление данных, актуальность": {
-  "en": "Updating data, being up to date",
-  "de": "Aktualisierung, Aktualität"
+  "de": "Aktualisierung, Aktualität",
+  "en": "Updating data, being up to date"
  },
  "Обновлять данные, апдейт (4 буквы)": {
   "de": "Daten aktualisieren, Update (4 Buchstaben)",
@@ -2828,8 +2836,8 @@
   "en": "The ending -ן (-an) denotes a profession."
  },
  "Окончание множественного числа -וֹת.": {
-  "en": "Plural ending -וֹת.",
-  "de": "Pluralendung -וֹת."
+  "de": "Pluralendung -וֹת.",
+  "en": "Plural ending -וֹת."
  },
  "Окончание множественного числа мужского рода -ים.": {
   "de": "Pluralendung männlich -ים.",
@@ -2888,8 +2896,8 @@
   "en": "Emptying, empty"
  },
  "Организация, устройство, мероприятие": {
-  "en": "Organization, arrangement, event",
-  "de": "Organisation, Einrichtung, Veranstaltung"
+  "de": "Organisation, Einrichtung, Veranstaltung",
+  "en": "Organization, arrangement, event"
  },
  "Организовывать, организация (4 буквы)": {
   "de": "Organisieren, Organisation (4 Buchstaben)",
@@ -2924,8 +2932,8 @@
   "en": "To found, foundation, founder"
  },
  "Особый инфинитив (לֹאמַר / לוֹמַר)": {
-  "en": "Special infinitive (לֹאמַר / לוֹמַר)",
-  "de": "Besonderer Infinitiv (לֹאמַר / לוֹמַר)"
+  "de": "Besonderer Infinitiv (לֹאמַר / לוֹמַר)",
+  "en": "Special infinitive (לֹאמַר / לוֹמַר)"
  },
  "Оставаться лишним, преимущество, лишний": {
   "de": "Übrig bleiben, Vorteil, überflüssig",
@@ -2956,8 +2964,8 @@
   "en": "From the verb לְהָקִים (to found): prefix הֲ- + ending -ָה."
  },
  "Отбеливать, белый, луна": {
-  "en": "To whiten, white, moon",
-  "de": "Weiß machen, weiß, Mond"
+  "de": "Weiß machen, weiß, Mond",
+  "en": "To whiten, white, moon"
  },
  "Ответить": {
   "de": "Antworten",
@@ -3056,8 +3064,8 @@
   "en": "To deny, refute, denial"
  },
  "Отсюда термин גִּזְרַת הַשְּׁלֵמִים («целые корни»).": {
-  "en": "Hence the term גִּזְרַת הַשְּׁלֵמִים («whole roots»).",
-  "de": "Daher der Begriff גִּזְרַת הַשְּׁלֵמִים («vollständige Wurzeln»)."
+  "de": "Daher der Begriff גִּזְרַת הַשְּׁלֵמִים («vollständige Wurzeln»).",
+  "en": "Hence the term גִּזְרַת הַשְּׁלֵמִים («whole roots»)."
  },
  "Отталкивать, отражать удар": {
   "de": "Abstoßen, einen Schlag abwehren",
@@ -3107,13 +3115,13 @@
   "de": "Lösche Vorsilbe und Endung, setze den Einschub **י** in den Slot **Ein.2** und füge die bernsteinfarbene Endung **ה** ans Wortende!",
   "en": "Clear the prefix and ending, put the infix **י** in slot **inf.2** and add the amber ending **ה** at the end of the word!"
  },
+ "Очистить": {
+  "de": "Leeren",
+  "en": "Clear"
+ },
  "Очистить поиск": {
   "de": "Suche leeren",
   "en": "Clear search"
- },
- "Очистить слоты": {
-  "de": "Slots leeren",
-  "en": "Clear slots"
  },
  "Очистить ✕": {
   "de": "Leeren ✕",
@@ -3252,8 +3260,8 @@
   "en": "Baking, bakery, pastry"
  },
  "Писание (Танах), хрестоматия": {
-  "en": "Scripture (Tanakh), reader",
-  "de": "die Schrift (Tanach), Lesebuch"
+  "de": "die Schrift (Tanach), Lesebuch",
+  "en": "Scripture (Tanakh), reader"
  },
  "Писать, текст": {
   "de": "Schreiben, Text",
@@ -3432,16 +3440,16 @@
   "en": "Buying, purchase"
  },
  "Покупка, приобретение, шопинг": {
-  "en": "Purchase, acquisition, shopping",
-  "de": "Kauf, Erwerb, Einkaufen"
+  "de": "Kauf, Erwerb, Einkaufen",
+  "en": "Purchase, acquisition, shopping"
  },
  "Поле, арена, сельскохозяйственный": {
   "de": "Feld, Arena, landwirtschaftlich",
   "en": "Field, arena, agricultural"
  },
  "Полные квесты (48)": {
-  "en": "Full quests (48)",
-  "de": "Vollständige Quests (48)"
+  "de": "Vollständige Quests (48)",
+  "en": "Full quests (48)"
  },
  "Полный квест": {
   "de": "Volle Quest",
@@ -3468,8 +3476,8 @@
   "en": "To help, assistance, help"
  },
  "Помощь, поддержка, содействие": {
-  "en": "Help, support, assistance",
-  "de": "Hilfe, Unterstützung, Beistand"
+  "de": "Hilfe, Unterstützung, Beistand",
+  "en": "Help, support, assistance"
  },
  "Понимать, разум": {
   "de": "Verstehen, Verstand",
@@ -3488,8 +3496,8 @@
   "en": "To spoil, break, breakdown (4 letters)"
  },
  "Порядок, организация, серия, режим": {
-  "en": "Order, organization, series, routine",
-  "de": "Ordnung, Organisation, Reihe, Ablauf"
+  "de": "Ordnung, Organisation, Reihe, Ablauf",
+  "en": "Order, organization, series, routine"
  },
  "Посещать / критиковать, визит, критика": {
   "de": "Besuchen / kritisieren, Besuch, Kritik",
@@ -3624,12 +3632,12 @@
   "en": "Adjective with the suffix -ִי"
  },
  "Прилагательное קָטֵל": {
-  "en": "Adjective קָטֵל",
-  "de": "Adjektiv קָטֵל"
+  "de": "Adjektiv קָטֵל",
+  "en": "Adjective קָטֵל"
  },
  "Прилагательное קָטוֹל": {
-  "en": "Adjective קָטוֹל",
-  "de": "Adjektiv קָטוֹל"
+  "de": "Adjektiv קָטוֹל",
+  "en": "Adjective קָטוֹל"
  },
  "Примеры:": {
   "de": "Beispiele:",
@@ -3644,8 +3652,8 @@
   "en": "Nature, time, qualities"
  },
  "Присоединять, присоединяться, ювелир": {
-  "en": "To join, to attach, goldsmith",
-  "de": "Verbinden, sich anschließen, Goldschmied"
+  "de": "Verbinden, sich anschließen, Goldschmied",
+  "en": "To join, to attach, goldsmith"
  },
  "Прист.": {
   "de": "Präf.",
@@ -3692,8 +3700,8 @@
   "en": "Prefix of place/action מַ-."
  },
  "Приставка ה- + вставка ו + окончание -ָה.": {
-  "en": "Prefix ה- + inserted ו + ending -ָה.",
-  "de": "Vorsilbe ה- + eingefügtes ו + Endung -ָה."
+  "de": "Vorsilbe ה- + eingefügtes ו + Endung -ָה.",
+  "en": "Prefix ה- + inserted ו + ending -ָה."
  },
  "Приставка הִ- + вставка י после 2-й буквы корня — фирменный знак Хифиль.": {
   "de": "Präfix הִ- + Einschub י nach dem 2. Wurzelbuchstaben — das Markenzeichen von Hif’il.",
@@ -3792,16 +3800,16 @@
   "en": "Prefix לִ + vowel ו."
  },
  "Приставка לִ- + вставка ו перед финальной א.": {
-  "en": "Prefix לִ- + inserted ו before the final א.",
-  "de": "Vorsilbe לִ- + eingefügtes ו vor dem End-א."
+  "de": "Vorsilbe לִ- + eingefügtes ו vor dem End-א.",
+  "en": "Prefix לִ- + inserted ו before the final א."
  },
  "Приставка לִ- + вставка ו.": {
   "de": "Vorsilbe לִ- + Einschub ו.",
   "en": "Prefix לִ- + infix ו."
  },
  "Приставка לִ- + огласовка ו.": {
-  "en": "Prefix לִ- + vowel ו.",
-  "de": "Vorsilbe לִ- + Vokal ו."
+  "de": "Vorsilbe לִ- + Vokal ו.",
+  "en": "Prefix לִ- + vowel ו."
  },
  "Приставка לִ- перед корневой ל.": {
   "de": "Vorsilbe לִ- vor dem Wurzelbuchstaben ל.",
@@ -3836,12 +3844,12 @@
   "en": "Prefix מ — creating a noun (מִכְתָּב)"
  },
  "Приставка מ- + вставка ו после выпавшей 1-й י.": {
-  "en": "Prefix מ- + inserted ו after the dropped 1st י.",
-  "de": "Vorsilbe מ- + eingefügtes ו nach dem weggefallenen 1. י."
+  "de": "Vorsilbe מ- + eingefügtes ו nach dem weggefallenen 1. י.",
+  "en": "Prefix מ- + inserted ו after the dropped 1st י."
  },
  "Приставка מ- + корень.": {
-  "en": "Prefix מ- + root.",
-  "de": "Vorsilbe מ- + Wurzel."
+  "de": "Vorsilbe מ- + Wurzel.",
+  "en": "Prefix מ- + root."
  },
  "Приставка מ- перед корнем.": {
   "de": "Vorsilbe מ- vor der Wurzel.",
@@ -3872,8 +3880,8 @@
   "en": "Prefix מְ- + infix וֹ + ending -ָה."
  },
  "Приставка מְ- + корень.": {
-  "en": "Prefix מְ- + root.",
-  "de": "Vorsilbe מְ- + Wurzel."
+  "de": "Vorsilbe מְ- + Wurzel.",
+  "en": "Prefix מְ- + root."
  },
  "Приставка מְ- + согласная ו.": {
   "de": "Vorsilbe מְ- + Konsonant ו.",
@@ -3896,16 +3904,16 @@
   "en": "Prefix מְ- before the root."
  },
  "Приставка מִ- + корень מ-כ-ר. Не путать с מֻכָּר (знакомый) — это корень נ-כ-ר.": {
-  "en": "Prefix מִ- + root מ-כ-ר. Do not confuse with מֻכָּר (familiar) — that is the root נ-כ-ר.",
-  "de": "Präfix מִ- + Wurzel מ-כ-ר. Nicht verwechseln mit מֻכָּר (bekannt) — das ist die Wurzel נ-כ-ר."
+  "de": "Präfix מִ- + Wurzel מ-כ-ר. Nicht verwechseln mit מֻכָּר (bekannt) — das ist die Wurzel נ-כ-ר.",
+  "en": "Prefix מִ- + root מ-כ-ר. Do not confuse with מֻכָּר (familiar) — that is the root נ-כ-ר."
  },
  "Приставка מִ- + корень.": {
   "de": "Vorsilbe מִ- + Wurzel.",
   "en": "Prefix מִ- + root."
  },
  "Приставка מִ- + окончание -ת.": {
-  "en": "Prefix מִ- + ending -ת.",
-  "de": "Vorsilbe מִ- + Endung -ת."
+  "de": "Vorsilbe מִ- + Endung -ת.",
+  "en": "Prefix מִ- + ending -ת."
  },
  "Приставка מִ- + окончание женского рода -ת.": {
   "de": "Vorsilbe מִ- + weibliche Endung -ת.",
@@ -3932,8 +3940,8 @@
   "en": "Prefix מַ- + infix י."
  },
  "Приставка מַ- + корень.": {
-  "en": "Prefix מַ- + root.",
-  "de": "Vorsilbe מַ- + Wurzel."
+  "de": "Vorsilbe מַ- + Wurzel.",
+  "en": "Prefix מַ- + root."
  },
  "Приставка מַ- + окончание женского рода -ָה.": {
   "de": "Vorsilbe מַ- + weibliche Endung -ָה.",
@@ -3960,8 +3968,8 @@
   "en": "The prefix מַ- forms tools: what you open with — a key!"
  },
  "Приставка מַ- поглощает 1-ю букву י.": {
-  "en": "The prefix מַ- absorbs the 1st letter י.",
-  "de": "Die Vorsilbe מַ- verschluckt den 1. Buchstaben י."
+  "de": "Die Vorsilbe מַ- verschluckt den 1. Buchstaben י.",
+  "en": "The prefix מַ- absorbs the 1st letter י."
  },
  "Приставка מַ- поглощает 1-ю букву נ + окончание -ָה.": {
   "de": "Das Präfix מַ- verschluckt den 1. Buchstaben נ + Endung -ָה.",
@@ -3972,8 +3980,8 @@
   "en": "The prefix מַ- absorbs the 1st letter נ: the result is מַפָּל."
  },
  "Приставка מַ- превращает действие речи в текст-статью.": {
-  "en": "The prefix מַ- turns the act of speaking into a written text, an article.",
-  "de": "Die Vorsilbe מַ- macht aus dem Sprechen einen Text, einen Artikel."
+  "de": "Die Vorsilbe מַ- macht aus dem Sprechen einen Text, einen Artikel.",
+  "en": "The prefix מַ- turns the act of speaking into a written text, an article."
  },
  "Приставка מַ-.": {
   "de": "Vorsilbe מַ-.",
@@ -4004,8 +4012,8 @@
   "en": "Prefix נָ- + the preserved root letter ו."
  },
  "Приставка ת- + вставка ו + окончание -ָה.": {
-  "en": "Prefix ת- + inserted ו + ending -ָה.",
-  "de": "Vorsilbe ת- + eingefügtes ו + Endung -ָה."
+  "de": "Vorsilbe ת- + eingefügtes ו + Endung -ָה.",
+  "en": "Prefix ת- + inserted ו + ending -ָה."
  },
  "Приставка ת- + вставка ו + суффикс -ִית.": {
   "de": "Vorsilbe ת- + Einschub ו + Nachsilbe -ִית.",
@@ -4016,8 +4024,8 @@
   "en": "Prefix תְּ- + infix וּ + ending -ָה."
  },
  "Приставка תַ- + вставка וּ.": {
-  "en": "Prefix תַ- + inserted וּ.",
-  "de": "Vorsilbe תַ- + eingefügtes וּ."
+  "de": "Vorsilbe תַ- + eingefügtes וּ.",
+  "en": "Prefix תַ- + inserted וּ."
  },
  "Приставка תַ- + вставка י + окончание -ָה.": {
   "de": "Vorsilbe תַ- + Einschub י + Endung -ָה.",
@@ -4060,8 +4068,8 @@
   "en": "Check the build"
  },
  "Проверка, контроль, инспекция": {
-  "en": "Checking, control, inspection",
-  "de": "Prüfung, Kontrolle, Inspektion"
+  "de": "Prüfung, Kontrolle, Inspektion",
+  "en": "Checking, control, inspection"
  },
  "Проверять, проверка": {
   "de": "Prüfen, Prüfung",
@@ -4084,8 +4092,8 @@
   "en": "Selling, sale"
  },
  "Продажа, торговля": {
-  "en": "Sale, trade",
-  "de": "Verkauf, Handel"
+  "de": "Verkauf, Handel",
+  "en": "Sale, trade"
  },
  "Продвигать на рынке, маркетинг, рынок": {
   "de": "Vermarkten, Marketing, Markt",
@@ -4308,8 +4316,8 @@
   "en": "To be jealous, envy, jealousy"
  },
  "Резать, отрезать, указ": {
-  "en": "To cut, to cut off, decree",
-  "de": "Schneiden, abschneiden, Erlass"
+  "de": "Schneiden, abschneiden, Erlass",
+  "en": "To cut, to cut off, decree"
  },
  "Резать, разрез, срез": {
   "de": "Schneiden, Schnitt, Querschnitt",
@@ -4332,8 +4340,8 @@
   "en": "To renovate an apartment, renovation"
  },
  "Речь, высказывание, статья": {
-  "en": "Speech, utterance, article",
-  "de": "Rede, Aussage, Artikel"
+  "de": "Rede, Aussage, Artikel",
+  "en": "Speech, utterance, article"
  },
  "Речь, наука, текст": {
   "de": "Sprache, Wissenschaft, Text",
@@ -4364,8 +4372,8 @@
   "en": "Giving birth, child"
  },
  "Рост, величина, увеличение": {
-  "en": "Growth, size, increase",
-  "de": "Wachstum, Größe, Vergrößerung"
+  "de": "Wachstum, Größe, Vergrößerung",
+  "en": "Growth, size, increase"
  },
  "Ругать, оскорблять, брань": {
   "de": "Schimpfen, beleidigen, Beschimpfung",
@@ -4448,8 +4456,8 @@
   "en": "Segolate noun קֶטֶל"
  },
  "Сеголатное сущ. קֹטֶל": {
-  "en": "Segolate noun קֹטֶל",
-  "de": "Segolat-Substantiv קֹטֶל"
+  "de": "Segolat-Substantiv קֹטֶל",
+  "en": "Segolate noun קֹטֶל"
  },
  "Сейчас корень стоит в чистом виде — это глагол **כָּתַב** (*ката́в* — «он писал»). Нажми на кнопку **«Озвучить»**, чтобы послушать его, а затем нажми **«Дальше →»**!": {
   "de": "Gerade steht die Wurzel in reiner Form — das ist das Verb **כָּתַב** (*katáw* — „er schrieb“). Drück auf **„Vorlesen“**, um es zu hören, und dann auf **„Weiter →“**!",
@@ -4476,8 +4484,8 @@
   "en": "To honk, beep, tweet/chirp (4 letters)"
  },
  "Сидение, заседание, поселение": {
-  "en": "Sitting, session, settlement",
-  "de": "Sitzen, Sitzung, Siedlung"
+  "de": "Sitzen, Sitzung, Siedlung",
+  "en": "Sitting, session, settlement"
  },
  "Сидеть, проживать": {
   "de": "Sitzen, wohnen",
@@ -4572,8 +4580,8 @@
   "en": "To serve in the army, army, military"
  },
  "Слух, слушание, послушание": {
-  "en": "Hearing, listening, obedience",
-  "de": "Hören, Zuhören, Gehorsam"
+  "de": "Hören, Zuhören, Gehorsam",
+  "en": "Hearing, listening, obedience"
  },
  "Слышать, слушать": {
   "de": "Hören, zuhören",
@@ -4639,9 +4647,9 @@
   "de": "Gebaute Wortform:",
   "en": "Assembled word form:"
  },
- "Собрано:": {
-  "de": "Gebaut:",
-  "en": "Built:"
+ "Собрано слов": {
+  "de": "Gebaute Wörter",
+  "en": "Words built"
  },
  "Собрать": {
   "de": "Zusammensetzen",
@@ -4772,8 +4780,8 @@
   "en": "To shear wool/mow the lawn, haircut"
  },
  "Строительство, здание, конструкция": {
-  "en": "Building, structure, construction",
-  "de": "Bauen, Gebäude, Konstruktion"
+  "de": "Bauen, Gebäude, Konstruktion",
+  "en": "Building, structure, construction"
  },
  "Строить, здание": {
   "de": "Bauen, Gebäude",
@@ -4816,8 +4824,8 @@
   "en": "The suffix -ִית (-it) is the standard marker of language names."
  },
  "Суффикс -וֹן": {
-  "en": "Suffix -וֹן",
-  "de": "Nachsilbe -וֹן"
+  "de": "Nachsilbe -וֹן",
+  "en": "Suffix -וֹן"
  },
  "Суффикс -ן (-ан) обозначает исполнителя действия.": {
   "de": "Die Endung -ן (-an) bezeichnet den, der die Handlung ausführt.",
@@ -4828,8 +4836,8 @@
   "en": "The suffix -ן (-an) denotes the bearer of a quality."
  },
  "Суффикс -ן (-ан) при чередовании 3-й ה в йод.": {
-  "en": "Suffix -ן (-an), with the 3rd ה changing into yud.",
-  "de": "Nachsilbe -ן (-an), dabei wird das 3. ה zu Jud."
+  "de": "Nachsilbe -ן (-an), dabei wird das 3. ה zu Jud.",
+  "en": "Suffix -ן (-an), with the 3rd ה changing into yud."
  },
  "Суффикс языков -ִית": {
   "de": "Sprachen-Nachsilbe -ִית",
@@ -4848,8 +4856,8 @@
   "en": "A noun from binyan Pi’el."
  },
  "Существительное с суффиксом -וֹן": {
-  "en": "Noun with the suffix -וֹן",
-  "de": "Substantiv mit der Nachsilbe -וֹן"
+  "de": "Substantiv mit der Nachsilbe -וֹן",
+  "en": "Noun with the suffix -וֹן"
  },
  "Существительное קְטֵלָה": {
   "de": "Nomen קְטֵלָה",
@@ -4860,12 +4868,12 @@
   "en": "Noun קְטָלָה"
  },
  "Существительное קִטְלָה": {
-  "en": "Noun קִטְלָה",
-  "de": "Substantiv קִטְלָה"
+  "de": "Substantiv קִטְלָה",
+  "en": "Noun קִטְלָה"
  },
  "Существительное קֶטְלָה": {
-  "en": "Noun קֶטְלָה",
-  "de": "Substantiv קֶטְלָה"
+  "de": "Substantiv קֶטְלָה",
+  "en": "Noun קֶטְלָה"
  },
  "Существительное קַטָּל": {
   "de": "Nomen קַטָּל",
@@ -4876,8 +4884,8 @@
   "en": "Noun קָטָל"
  },
  "Существительное קָטוֹל": {
-  "en": "Noun קָטוֹל",
-  "de": "Substantiv קָטוֹל"
+  "de": "Substantiv קָטוֹל",
+  "en": "Noun קָטוֹל"
  },
  "Существительное קֻטְלָה": {
   "de": "Substantiv קֻטְלָה",
@@ -5087,6 +5095,10 @@
   "de": "Nimm die Vorsilbe **מ** weg, setz die grüne Einfügung **י** in das Feld **Einf.2** und füg die bernsteinfarbene Endung **ה** ans Wortende an!",
   "en": "Remove the prefix **מ**, put the green insertion **י** in the **ins.2** slot and add the amber ending **ה** to the end of the word!"
  },
+ "Убрать": {
+  "de": "Entfernen",
+  "en": "Remove"
+ },
  "Увлажнять, влажность, влажный": {
   "de": "Befeuchten, Feuchtigkeit, feucht",
   "en": "To moisten, humidity, humid"
@@ -5124,8 +5136,8 @@
   "en": "Lengthening, long, length"
  },
  "Узнавать, знакомый, чужой": {
-  "en": "To recognize, familiar, foreign",
-  "de": "Erkennen, bekannt, fremd"
+  "de": "Erkennen, bekannt, fremd",
+  "en": "To recognize, familiar, foreign"
  },
  "Укорачивать, короткий, краткость": {
   "de": "Verkürzen, kurz, Kürze",
@@ -5424,8 +5436,8 @@
   "en": "To kiss / arm, kiss, weapon"
  },
  "Целостность, мир, оплата, совершенство": {
-  "en": "Wholeness, peace, payment, perfection",
-  "de": "Ganzheit, Frieden, Bezahlung, Vollkommenheit"
+  "de": "Ganzheit, Frieden, Bezahlung, Vollkommenheit",
+  "en": "Wholeness, peace, payment, perfection"
  },
  "Целый (שלמים)": {
   "de": "Regelmäßig (שלמים)",
@@ -5500,8 +5512,8 @@
   "en": "To sneeze, sneeze"
  },
  "Чтение, призыв, чтение вслух": {
-  "en": "Reading, calling, reading aloud",
-  "de": "Lesen, Rufen, Vorlesen"
+  "de": "Lesen, Rufen, Vorlesen",
+  "en": "Reading, calling, reading aloud"
  },
  "Что такое Шореш (Корень) в иврите?": {
   "de": "Was ist ein Schoresch (Wurzel) im Hebräischen?",
@@ -5510,6 +5522,10 @@
  "Чтобы назвать сам процесс («писание, правописание»), иврит использует модель **קְטִילָה**: вставка **י** после 2-й буквы + окончание **ה**.": {
   "de": "Um den Vorgang selbst zu benennen („das Schreiben, die Rechtschreibung“), nutzt das Hebräische das Muster **קְטִילָה**: Einfügung **י** nach dem 2. Buchstaben + Endung **ה**.",
   "en": "To name the process itself (“writing, spelling”), Hebrew uses the pattern **קְטִילָה**: the insertion **י** after the 2nd letter + the ending **ה**."
+ },
+ "Чтобы поставить букву в нужное место: перетащите её прямо в ячейку — или нажмите на пустую ячейку, а потом на букву в палитре": {
+  "de": "So kommt ein Buchstabe an die richtige Stelle: zieh ihn direkt ins Feld — oder tippe auf ein leeres Feld und dann auf den Buchstaben in der Palette",
+  "en": "To put a letter in the right place: drag it straight into the slot — or tap an empty slot, then the letter in the palette"
  },
  "Чтобы превратить прошедшее время «писал» (**כָּתַב**) в настоящее «пишет» (**כּוֹתֵב**), иврит вставляет гласную букву **ו** (звук «о») прямо внутрь корня — **после 1-й буквы**.": {
   "de": "Um die Vergangenheit „schrieb“ (**כָּתַב**) in die Gegenwart „schreibt“ (**כּוֹתֵב**) zu verwandeln, fügt das Hebräische den Vokalbuchstaben **ו** (Laut „o“) direkt in die Wurzel ein — **nach dem 1. Buchstaben**.",
@@ -5595,6 +5611,10 @@
   "de": "Betreiben, Betreiber (4 Buchstaben)",
   "en": "Operating, operator (4 letters)"
  },
+ "Эти буквы дают несколько слов — выберите огласовку (схему никуда)!": {
+  "de": "Diese Buchstaben ergeben mehr als ein Wort — wähle das Vokalmuster (Nikud)!",
+  "en": "These letters make more than one word — choose the vowel pattern (nikud)!"
+ },
  "Ядро корня (3 буквы)": {
   "de": "Wurzelkern (3 Buchstaben)",
   "en": "Root core (3 letters)"
@@ -5640,28 +5660,28 @@
   "en": "address, inscription"
  },
  "аза́р": {
-  "en": "azar",
-  "de": "asar"
+  "de": "asar",
+  "en": "azar"
  },
  "аккуратный, организованный": {
-  "en": "tidy, organized",
-  "de": "ordentlich, organisiert"
+  "de": "ordentlich, organisiert",
+  "en": "tidy, organized"
  },
  "ама́р": {
-  "en": "amar",
-  "de": "amar"
+  "de": "amar",
+  "en": "amar"
  },
  "амира́": {
-  "en": "amira",
-  "de": "amira"
+  "de": "amira",
+  "en": "amira"
  },
  "анкета, опросник, бланк теста": {
-  "en": "questionnaire, survey, test form",
-  "de": "Fragebogen, Umfrage, Testbogen"
+  "de": "Fragebogen, Umfrage, Testbogen",
+  "en": "questionnaire, survey, test form"
  },
  "апгрейд, модернизация, улучшение": {
-  "en": "upgrade, modernization, improvement",
-  "de": "Upgrade, Modernisierung, Verbesserung"
+  "de": "Upgrade, Modernisierung, Verbesserung",
+  "en": "upgrade, modernization, improvement"
  },
  "аса́": {
   "de": "asá",
@@ -5688,20 +5708,20 @@
   "en": "ba"
  },
  "бада́к": {
-  "en": "badak",
-  "de": "badak"
+  "de": "badak",
+  "en": "badak"
  },
  "базовый глагол": {
   "de": "Grundverb",
   "en": "basic verb"
  },
  "бана́": {
-  "en": "bana",
-  "de": "bana"
+  "de": "bana",
+  "en": "bana"
  },
  "бдика́": {
-  "en": "bdika",
-  "de": "bdika"
+  "de": "bdika",
+  "en": "bdika"
  },
  "библиотека": {
   "de": "Bibliothek",
@@ -5712,28 +5732,36 @@
   "en": "librarian"
  },
  "бинья́н": {
-  "en": "binyan",
-  "de": "binjan"
+  "de": "binjan",
+  "en": "binyan"
  },
  "блюдо, кушанье": {
   "de": "Gericht, Speise",
   "en": "dish, food"
  },
  "боде́к": {
-  "en": "bodek",
-  "de": "bodek"
+  "de": "bodek",
+  "en": "bodek"
  },
  "большой, великий": {
-  "en": "big, great",
-  "de": "groß, bedeutend"
+  "de": "groß, bedeutend",
+  "en": "big, great"
  },
  "бонэ́": {
-  "en": "bone",
-  "de": "bone"
+  "de": "bone",
+  "en": "bone"
  },
  "буквы корня": {
   "de": "Buchstaben der Wurzel",
   "en": "root letters"
+ },
+ "в конец слова": {
+  "de": "ans Wortende",
+  "en": "at the end of the word"
+ },
+ "в начало слова": {
+  "de": "an den Wortanfang",
+  "en": "at the start of the word"
  },
  "важный, значимый": {
   "de": "wichtig, bedeutend",
@@ -5756,16 +5784,16 @@
   "en": "thing, word, matter"
  },
  "вид, облик / зеркало (мар’а́)": {
-  "en": "appearance, look / mirror (mar’a)",
-  "de": "Aussehen, Anblick / Spiegel (mar’a)"
+  "de": "Aussehen, Anblick / Spiegel (mar’a)",
+  "en": "appearance, look / mirror (mar’a)"
  },
  "видеть, смотреть (инфинитив)": {
-  "en": "to see, to look (infinitive)",
-  "de": "sehen, schauen (Infinitiv)"
+  "de": "sehen, schauen (Infinitiv)",
+  "en": "to see, to look (infinitive)"
  },
  "видит (наст. вр.)": {
-  "en": "sees (present tense)",
-  "de": "sieht (Gegenwart)"
+  "de": "sieht (Gegenwart)",
+  "en": "sees (present tense)"
  },
  "внутри слова:": {
   "de": "im Wort:",
@@ -5780,8 +5808,8 @@
   "en": "revival, rebirth"
  },
  "вопрос": {
-  "en": "question",
-  "de": "Frage"
+  "de": "Frage",
+  "en": "question"
  },
  "вперёд!": {
   "de": "vorwärts!",
@@ -5798,6 +5826,10 @@
  "вставать (инфинитив)": {
   "de": "aufstehen (Infinitiv)",
   "en": "to stand up (infinitive)"
+ },
+ "вставка": {
+  "de": "Einschub",
+  "en": "infix"
  },
  "вставка «": {
   "de": "Einfügung «",
@@ -5816,40 +5848,40 @@
   "en": "dropped"
  },
  "высказывание, заявление": {
-  "en": "statement, declaration",
-  "de": "Aussage, Erklärung"
+  "de": "Aussage, Erklärung",
+  "en": "statement, declaration"
  },
  "выход (табличка «Выход»)": {
-  "en": "exit (the Exit sign)",
-  "de": "Ausgang (das Schild «Ausgang»)"
+  "de": "Ausgang (das Schild «Ausgang»)",
+  "en": "exit (the Exit sign)"
  },
  "выходит (наст. вр.)": {
-  "en": "goes out (present tense)",
-  "de": "geht hinaus (Gegenwart)"
+  "de": "geht hinaus (Gegenwart)",
+  "en": "goes out (present tense)"
  },
  "выходить, выйти (инфинитив)": {
-  "en": "to go out, to exit (infinitive)",
-  "de": "hinausgehen (Infinitiv)"
+  "de": "hinausgehen (Infinitiv)",
+  "en": "to go out, to exit (infinitive)"
  },
  "гада́ль": {
-  "en": "gadal",
-  "de": "gadal"
+  "de": "gadal",
+  "en": "gadal"
  },
  "гадо́ль": {
-  "en": "gadol",
-  "de": "gadol"
+  "de": "gadol",
+  "en": "gadol"
  },
  "гипотеза, мнение, предположение": {
   "de": "Hypothese, Meinung, Annahme",
   "en": "hypothesis, opinion, assumption"
  },
  "го́дель": {
-  "en": "godel",
-  "de": "godel"
+  "de": "godel",
+  "en": "godel"
  },
  "говорит (наст. вр.)": {
-  "en": "says (present tense)",
-  "de": "sagt (Gegenwart)"
+  "de": "sagt (Gegenwart)",
+  "en": "says (present tense)"
  },
  "говорит (наст. вр.) / пустыня (мидба́р)": {
   "de": "spricht (Präs.) / Wüste (midbár)",
@@ -5888,8 +5920,8 @@
   "en": "dibúr"
  },
  "дисциплина, послушание": {
-  "en": "discipline, obedience",
-  "de": "Disziplin, Gehorsam"
+  "de": "Disziplin, Gehorsam",
+  "en": "discipline, obedience"
  },
  "доставка, привоз, приведение": {
   "de": "Lieferung, Herbeibringen",
@@ -5924,20 +5956,20 @@
   "en": "loaded from the dictionary into the builder!"
  },
  "закрывает (наст. вр.)": {
-  "en": "closes (present tense)",
-  "de": "schließt (Gegenwart)"
+  "de": "schließt (Gegenwart)",
+  "en": "closes (present tense)"
  },
  "закрывать (инфинитив)": {
-  "en": "to close (infinitive)",
-  "de": "schließen (Infinitiv)"
+  "de": "schließen (Infinitiv)",
+  "en": "to close (infinitive)"
  },
  "закрытый / закрыто": {
-  "en": "closed",
-  "de": "geschlossen"
+  "de": "geschlossen",
+  "en": "closed"
  },
  "заседание, собрание / иешива": {
-  "en": "session, meeting / yeshiva",
-  "de": "Sitzung, Versammlung / Jeschiwa"
+  "de": "Sitzung, Versammlung / Jeschiwa",
+  "en": "session, meeting / yeshiva"
  },
  "звонит (наст. вр.)": {
   "de": "telefoniert (Präs.)",
@@ -5948,20 +5980,20 @@
   "en": "to phone (infinitive)"
  },
  "здание / глагольная порода (биньян)": {
-  "en": "building / verb pattern (binyan)",
-  "de": "Gebäude / Verbstamm (Binjan)"
+  "de": "Gebäude / Verbstamm (Binjan)",
+  "en": "building / verb pattern (binyan)"
  },
  "знает (наст. вр.)": {
-  "en": "knows (present tense)",
-  "de": "weiß (Gegenwart)"
+  "de": "weiß (Gegenwart)",
+  "en": "knows (present tense)"
  },
  "знаменитый, известный": {
   "de": "berühmt, bekannt",
   "en": "famous, well-known"
  },
  "знать (инфинитив)": {
-  "en": "to know (infinitive)",
-  "de": "wissen (Infinitiv)"
+  "de": "wissen (Infinitiv)",
+  "en": "to know (infinitive)"
  },
  "и (Ктива)": {
   "de": "i (Ktiwa)",
@@ -6000,16 +6032,16 @@
   "en": "Hebrew (language)"
  },
  "идеальный, совершенный": {
-  "en": "ideal, perfect",
-  "de": "ideal, vollkommen"
+  "de": "ideal, vollkommen",
+  "en": "ideal, perfect"
  },
  "идке́н": {
-  "en": "idken",
-  "de": "idken"
+  "de": "idken",
+  "en": "idken"
  },
  "идку́н": {
-  "en": "idkun",
-  "de": "idkun"
+  "de": "idkun",
+  "en": "idkun"
  },
  "идти, ходить (инфинитив)": {
   "de": "gehen, laufen (Infinitiv)",
@@ -6036,20 +6068,20 @@
   "en": "institute, institution"
  },
  "интервью, собеседование": {
-  "en": "interview, job interview",
-  "de": "Interview, Vorstellungsgespräch"
+  "de": "Interview, Vorstellungsgespräch",
+  "en": "interview, job interview"
  },
  "инфинитив": {
   "de": "Infinitiv",
   "en": "infinitive"
  },
  "ирге́н": {
-  "en": "irgen",
-  "de": "irgen"
+  "de": "irgen",
+  "en": "irgen"
  },
  "иргу́н": {
-  "en": "irgun",
-  "de": "irgun"
+  "de": "irgun",
+  "en": "irgun"
  },
  "использование, применение": {
   "de": "Gebrauch, Anwendung",
@@ -6064,12 +6096,12 @@
   "en": "yetalpén"
  },
  "йециа́": {
-  "en": "yetzia",
-  "de": "jezia"
+  "de": "jezia",
+  "en": "yetzia"
  },
  "йешива́": {
-  "en": "yeshiva",
-  "de": "jeschiwa"
+  "de": "jeschiwa",
+  "en": "yeshiva"
  },
  "йи (буд.)": {
   "de": "ji (Fut.)",
@@ -6100,20 +6132,20 @@
   "en": "yishmór"
  },
  "йодэ́а": {
-  "en": "yode’a",
-  "de": "jode’a"
+  "de": "jode’a",
+  "en": "yode’a"
  },
  "йоха́ль": {
   "de": "jochál",
   "en": "yochál"
  },
  "йоцэ́": {
-  "en": "yotze",
-  "de": "joze"
+  "de": "joze",
+  "en": "yotze"
  },
  "йоше́в": {
-  "en": "yoshev",
-  "de": "joschew"
+  "de": "joschew",
+  "en": "yoshev"
  },
  "када́м": {
   "de": "kadám",
@@ -6132,16 +6164,16 @@
   "en": "kam"
  },
  "кана́": {
-  "en": "kana",
-  "de": "kana"
+  "de": "kana",
+  "en": "kana"
  },
  "кара́": {
-  "en": "kara",
-  "de": "kara"
+  "de": "kara",
+  "en": "kara"
  },
  "кару́й": {
-  "en": "karuy",
-  "de": "karuj"
+  "de": "karuj",
+  "en": "karuy"
  },
  "ката́в": {
   "de": "katáw",
@@ -6180,16 +6212,16 @@
   "en": "books (pl.)"
  },
  "книйо́т": {
-  "en": "kniyot",
-  "de": "knijot"
+  "de": "knijot",
+  "en": "kniyot"
  },
  "книса́": {
   "de": "knisá",
   "en": "knisá"
  },
  "кния́": {
-  "en": "kniya",
-  "de": "knija"
+  "de": "knija",
+  "en": "kniya"
  },
  "компьютер (вычислитель)": {
   "de": "Computer (Rechner)",
@@ -6212,8 +6244,8 @@
   "en": "computerizes (pres.)"
  },
  "конэ́": {
-  "en": "kone",
-  "de": "kone"
+  "de": "kone",
+  "en": "kone"
  },
  "корень из 3 или 4 букв": {
   "de": "Wurzel aus 3 oder 4 Buchstaben",
@@ -6224,16 +6256,16 @@
   "en": "root letters"
  },
  "корэ́": {
-  "en": "kore",
-  "de": "kore"
+  "de": "kore",
+  "en": "kore"
  },
  "коте́в": {
   "de": "kotéw",
   "en": "kotév"
  },
  "криа́": {
-  "en": "kria",
-  "de": "kria"
+  "de": "kria",
+  "en": "kria"
  },
  "ктива́": {
   "de": "ktiwá",
@@ -6252,8 +6284,8 @@
   "en": "la’avór"
  },
  "лаазо́р": {
-  "en": "la’azor",
-  "de": "la’asor"
+  "de": "la’asor",
+  "en": "la’azor"
  },
  "лаасо́т": {
   "de": "la’asót",
@@ -6268,8 +6300,8 @@
   "en": "lavó"
  },
  "лада́ат": {
-  "en": "lada’at",
-  "de": "lada’at"
+  "de": "lada’at",
+  "en": "lada’at"
  },
  "лаку́м": {
   "de": "lakúm",
@@ -6288,24 +6320,24 @@
   "en": "lachshóv"
  },
  "лацэ́т": {
-  "en": "latzet",
-  "de": "lazet"
+  "de": "lazet",
+  "en": "latzet"
  },
  "лаше́вет": {
-  "en": "lashevet",
-  "de": "laschewet"
+  "de": "laschewet",
+  "en": "lashevet"
  },
  "ле - а - е (Инф. 4-букв.)": {
   "de": "le - a - e (Inf. 4 Buchst.)",
   "en": "le - a - e (Inf. 4-letter)"
  },
  "леадке́н": {
-  "en": "le’adken",
-  "de": "le’adken"
+  "de": "le’adken",
+  "en": "le’adken"
  },
  "леарге́н": {
-  "en": "le’argen",
-  "de": "le’argen"
+  "de": "le’argen",
+  "en": "le’argen"
  },
  "ледабе́р": {
   "de": "ledabér",
@@ -6320,8 +6352,8 @@
   "en": "lemachshév"
  },
  "лесадэ́р": {
-  "en": "lesader",
-  "de": "lesader"
+  "de": "lesader",
+  "en": "lesader"
  },
  "лесапе́р": {
   "de": "lesapér",
@@ -6360,8 +6392,8 @@
   "en": "lehaví"
  },
  "лехагди́ль": {
-  "en": "lehagdil",
-  "de": "lehagdil"
+  "de": "lehagdil",
+  "en": "lehagdil"
  },
  "лехаки́м": {
   "de": "lehakím",
@@ -6396,12 +6428,12 @@
   "en": "lehishtamésh"
  },
  "лешадре́г": {
-  "en": "leshadreg",
-  "de": "leschadreg"
+  "de": "leschadreg",
+  "en": "leshadreg"
  },
  "лешале́м": {
-  "en": "leshalem",
-  "de": "leschalem"
+  "de": "leschalem",
+  "en": "leshalem"
  },
  "леэхо́ль": {
   "de": "leechól",
@@ -6412,32 +6444,32 @@
   "en": "li/le (inf.)"
  },
  "ливдо́к": {
-  "en": "livdok",
-  "de": "liwdok"
+  "de": "liwdok",
+  "en": "livdok"
  },
  "ливно́т": {
-  "en": "livnot",
-  "de": "liwnot"
+  "de": "liwnot",
+  "en": "livnot"
  },
  "лигдо́ль": {
-  "en": "ligdol",
-  "de": "ligdol"
+  "de": "ligdol",
+  "en": "ligdol"
  },
  "ликно́т": {
-  "en": "liknot",
-  "de": "liknot"
+  "de": "liknot",
+  "en": "liknot"
  },
  "ликро́": {
-  "en": "likro",
-  "de": "likro"
+  "de": "likro",
+  "en": "likro"
  },
  "лильмо́д": {
   "de": "lilmód",
   "en": "lilmód"
  },
  "лимко́р": {
-  "en": "limkor",
-  "de": "limkor"
+  "de": "limkor",
+  "en": "limkor"
  },
  "лимуди́м": {
   "de": "limudím",
@@ -6448,12 +6480,12 @@
   "en": "linpól"
  },
  "лир’о́т": {
-  "en": "lir’ot",
-  "de": "lir’ot"
+  "de": "lir’ot",
+  "en": "lir’ot"
  },
  "лисго́р": {
-  "en": "lisgor",
-  "de": "lisgor"
+  "de": "lisgor",
+  "en": "lisgor"
  },
  "лифто́ах": {
   "de": "liftóach",
@@ -6464,8 +6496,8 @@
   "en": "lichtóv"
  },
  "лишмо́а": {
-  "en": "lishmoa",
-  "de": "lischmoa"
+  "de": "lischmoa",
+  "en": "lishmoa"
  },
  "лишмо́р": {
   "de": "lischmór",
@@ -6476,12 +6508,12 @@
   "en": "lishpót"
  },
  "лиш’о́ль": {
-  "en": "lish’ol",
-  "de": "lisch’ol"
+  "de": "lisch’ol",
+  "en": "lish’ol"
  },
  "лома́р": {
-  "en": "lomar",
-  "de": "lomar"
+  "de": "lomar",
+  "en": "lomar"
  },
  "ломе́д": {
   "de": "loméd",
@@ -6508,8 +6540,8 @@
   "en": "ma’avár"
  },
  "маама́р": {
-  "en": "ma’amar",
-  "de": "ma’amar"
+  "de": "ma’amar",
+  "en": "ma’amar"
  },
  "мааси́": {
   "de": "ma’así",
@@ -6528,8 +6560,8 @@
   "en": "mavó"
  },
  "мада́": {
-  "en": "mada",
-  "de": "mada"
+  "de": "mada",
+  "en": "mada"
  },
  "мако́м": {
   "de": "makóm",
@@ -6540,8 +6572,8 @@
   "en": "mapál"
  },
  "мар’э́": {
-  "en": "mar’e",
-  "de": "mar’e"
+  "de": "mar’e",
+  "en": "mar’e"
  },
  "масби́р": {
   "de": "masbír",
@@ -6556,8 +6588,8 @@
   "en": "maftéach"
  },
  "маха́р": {
-  "en": "machar",
-  "de": "machar"
+  "de": "machar",
+  "en": "machar"
  },
  "махала́х": {
   "de": "mahalách",
@@ -6603,6 +6635,10 @@
   "de": "medabér",
   "en": "medabér"
  },
+ "между буквами корня": {
+  "de": "zwischen die Wurzelbuchstaben",
+  "en": "between the root letters"
+ },
  "меламе́д": {
   "de": "melaméd",
   "en": "melaméd"
@@ -6624,8 +6660,8 @@
   "en": "place (lit. “where one stands”)"
  },
  "месуда́р": {
-  "en": "mesudar",
-  "de": "mesudar"
+  "de": "mesudar",
+  "en": "mesudar"
  },
  "метальпе́н": {
   "de": "metalpén",
@@ -6648,20 +6684,20 @@
   "en": "meturgám"
  },
  "меудка́н": {
-  "en": "me’udkan",
-  "de": "me’udkan"
+  "de": "me’udkan",
+  "en": "me’udkan"
  },
  "меурга́н": {
-  "en": "me’urgan",
-  "de": "me’urgan"
+  "de": "me’urgan",
+  "en": "me’urgan"
  },
  "мефурса́м": {
   "de": "mefursám",
   "en": "mefursám"
  },
  "мехира́": {
-  "en": "mechira",
-  "de": "mechira"
+  "de": "mechira",
+  "en": "mechira"
  },
  "мехона́": {
   "de": "mechoná",
@@ -6676,36 +6712,36 @@
   "en": "mechuván"
  },
  "мешудра́г": {
-  "en": "meshudrag",
-  "de": "meschudrag"
+  "de": "meschudrag",
+  "en": "meshudrag"
  },
  "мивда́к": {
-  "en": "mivdak",
-  "de": "miwdak"
+  "de": "miwdak",
+  "en": "mivdak"
  },
  "мивнэ́": {
-  "en": "mivne",
-  "de": "miwne"
+  "de": "miwne",
+  "en": "mivne"
  },
  "микра́": {
-  "en": "mikra",
-  "de": "mikra"
+  "de": "mikra",
+  "en": "mikra"
  },
  "мимка́р": {
-  "en": "mimkár",
-  "de": "mimkár"
+  "de": "mimkár",
+  "en": "mimkár"
  },
  "мир, здравствуйте, благополучие": {
-  "en": "peace, hello, well-being",
-  "de": "Frieden, Hallo, Wohlergehen"
+  "de": "Frieden, Hallo, Wohlergehen",
+  "en": "peace, hello, well-being"
  },
  "мисге́рет": {
-  "en": "misgeret",
-  "de": "misgeret"
+  "de": "misgeret",
+  "en": "misgeret"
  },
  "мисда́р": {
-  "en": "misdar",
-  "de": "misdar"
+  "de": "misdar",
+  "en": "misdar"
  },
  "миспа́р": {
   "de": "mispár",
@@ -6736,8 +6772,8 @@
   "en": "michshúv"
  },
  "мишма́ат": {
-  "en": "mishma’at",
-  "de": "mischma’at"
+  "de": "mischma’at",
+  "en": "mishma’at"
  },
  "мишма́р": {
   "de": "mischmár",
@@ -6760,24 +6796,24 @@
   "en": "mishtamésh"
  },
  "модернизировать, улучшать (инф.)": {
-  "en": "to modernize, to improve (inf.)",
-  "de": "modernisieren, verbessern (Inf.)"
+  "de": "modernisieren, verbessern (Inf.)",
+  "en": "to modernize, to improve (inf.)"
  },
  "мохе́р": {
-  "en": "mocher",
-  "de": "mocher"
+  "de": "mocher",
+  "en": "mocher"
  },
  "моша́в": {
-  "en": "moshav",
-  "de": "moschaw"
+  "de": "moschaw",
+  "en": "moshav"
  },
  "мукда́м": {
   "de": "mukdám",
   "en": "mukdám"
  },
  "мушла́м": {
-  "en": "mushlam",
-  "de": "muschlam"
+  "de": "muschlam",
+  "en": "mushlam"
  },
  "мысль, идея": {
   "de": "Gedanke, Idee",
@@ -6788,12 +6824,12 @@
   "en": "thinking (process)"
  },
  "наводить порядок, устроить (инф.)": {
-  "en": "to put in order, to arrange (inf.)",
-  "de": "ordnen, einrichten (Inf.)"
+  "de": "ordnen, einrichten (Inf.)",
+  "en": "to put in order, to arrange (inf.)"
  },
  "названный (в честь кого-то)": {
-  "en": "named (after someone)",
-  "de": "benannt (nach jemandem)"
+  "de": "benannt (nach jemandem)",
+  "en": "named (after someone)"
  },
  "написанный / написано": {
   "de": "geschrieben / es steht geschrieben",
@@ -6820,8 +6856,8 @@
   "en": "natán"
  },
  "наука": {
-  "en": "science",
-  "de": "Wissenschaft"
+  "de": "Wissenschaft",
+  "en": "science"
  },
  "нафа́л": {
   "de": "nafál",
@@ -6880,16 +6916,16 @@
   "en": "glutton, eater"
  },
  "обновление, апдейт, сводка новостей": {
-  "en": "update, news summary",
-  "de": "Update, Aktualisierung, Nachrichtenüberblick"
+  "de": "Update, Aktualisierung, Nachrichtenüberblick",
+  "en": "update, news summary"
  },
  "обновлять, держать в курсе (инф.)": {
-  "en": "to update, to keep informed (inf.)",
-  "de": "aktualisieren, auf dem Laufenden halten (Inf.)"
+  "de": "aktualisieren, auf dem Laufenden halten (Inf.)",
+  "en": "to update, to keep informed (inf.)"
  },
  "обновлённый, актуальный": {
-  "en": "updated, up to date",
-  "de": "aktualisiert, aktuell"
+  "de": "aktualisiert, aktuell",
+  "en": "updated, up to date"
  },
  "объяснение, разъяснение": {
   "de": "Erklärung, Erläuterung",
@@ -6911,25 +6947,29 @@
   "de": "owér",
   "en": "ovér"
  },
+ "огласовка «": {
+  "de": "Vokalmuster «",
+  "en": "vowel pattern «"
+ },
  "озе́р": {
-  "en": "ozer",
-  "de": "oser"
+  "de": "oser",
+  "en": "ozer"
  },
  "озе́рет": {
-  "en": "ozeret",
-  "de": "oseret"
+  "de": "oseret",
+  "en": "ozeret"
  },
- "оконч.": {
-  "de": "End.",
-  "en": "suff."
+ "окончание": {
+  "de": "Endung",
+  "en": "suffix"
  },
  "окончание «": {
   "de": "Endung «",
   "en": "ending «"
  },
  "оме́р": {
-  "en": "omer",
-  "de": "omer"
+  "de": "omer",
+  "en": "omer"
  },
  "он будет есть (буд. вр.)": {
   "de": "er wird essen (Fut.)",
@@ -6944,8 +6984,8 @@
   "en": "he will learn (fut.)"
  },
  "он видел / увидел": {
-  "en": "he saw",
-  "de": "er sah"
+  "de": "er sah",
+  "en": "he saw"
  },
  "он вошёл / входит": {
   "de": "er trat ein / tritt ein",
@@ -6960,12 +7000,12 @@
   "en": "he will stand up (fut.)"
  },
  "он вырос / рос": {
-  "en": "he grew / was growing",
-  "de": "er wuchs"
+  "de": "er wuchs",
+  "en": "he grew / was growing"
  },
  "он вышел": {
-  "en": "he went out",
-  "de": "er ging hinaus"
+  "de": "er ging hinaus",
+  "en": "he went out"
  },
  "он дал / подарил": {
   "de": "er gab / schenkte",
@@ -6984,28 +7024,28 @@
   "en": "he ate / has eaten"
  },
  "он закрыл": {
-  "en": "he closed",
-  "de": "er schloss"
+  "de": "er schloss",
+  "en": "he closed"
  },
  "он знал": {
-  "en": "he knew",
-  "de": "er wusste"
+  "de": "er wusste",
+  "en": "he knew"
  },
  "он использовал": {
   "de": "er benutzte",
   "en": "he used"
  },
  "он купил": {
-  "en": "he bought",
-  "de": "er kaufte"
+  "de": "er kaufte",
+  "en": "he bought"
  },
  "он напишет (буд. вр.)": {
   "de": "er wird schreiben (Fut.)",
   "en": "he will write (fut.)"
  },
  "он обновил (информацию)": {
-  "en": "he updated (the information)",
-  "de": "er aktualisierte (die Information)"
+  "de": "er aktualisierte (die Information)",
+  "en": "he updated (the information)"
  },
  "он объяснил": {
   "de": "er erklärte",
@@ -7016,8 +7056,8 @@
   "en": "he published / advertised"
  },
  "он организовал": {
-  "en": "he organized",
-  "de": "er organisierte"
+  "de": "er organisierte",
+  "en": "he organized"
  },
  "он открыл": {
   "de": "er öffnete",
@@ -7044,12 +7084,12 @@
   "en": "he will phone (fut.)"
  },
  "он помог": {
-  "en": "he helped",
-  "de": "er half"
+  "de": "er half",
+  "en": "he helped"
  },
  "он построил": {
-  "en": "he built",
-  "de": "er baute"
+  "de": "er baute",
+  "en": "he built"
  },
  "он преуспел / смог": {
   "de": "er hatte Erfolg / schaffte es",
@@ -7064,16 +7104,16 @@
   "en": "he came / comes"
  },
  "он проверил": {
-  "en": "he checked",
-  "de": "er prüfte"
+  "de": "er prüfte",
+  "en": "he checked"
  },
  "он программировал": {
   "de": "er programmierte",
   "en": "he programmed"
  },
  "он продал": {
-  "en": "he sold",
-  "de": "er verkaufte"
+  "de": "er verkaufte",
+  "en": "he sold"
  },
  "он продвинулся": {
   "de": "er kam voran",
@@ -7092,28 +7132,28 @@
   "en": "he did / was doing"
  },
  "он сидел / проживал": {
-  "en": "he sat / lived",
-  "de": "er saß / wohnte"
+  "de": "er saß / wohnte",
+  "en": "he sat / lived"
  },
  "он сказал": {
-  "en": "he said",
-  "de": "er sagte"
+  "de": "er sagte",
+  "en": "he said"
  },
  "он слышал / услышал": {
-  "en": "he heard",
-  "de": "er hörte"
+  "de": "er hörte",
+  "en": "he heard"
  },
  "он спросил": {
-  "en": "he asked",
-  "de": "er fragte"
+  "de": "er fragte",
+  "en": "he asked"
  },
  "он судил": {
   "de": "er richtete",
   "en": "he judged"
  },
  "он улучшил / проапгрейдил": {
-  "en": "he improved / upgraded",
-  "de": "er verbesserte / rüstete auf"
+  "de": "er verbesserte / rüstete auf",
+  "en": "he improved / upgraded"
  },
  "он упадёт (буд. вр.)": {
   "de": "er wird fallen (Fut.)",
@@ -7128,24 +7168,24 @@
   "en": "he learned / studied"
  },
  "он читал / позвал": {
-  "en": "he read / called",
-  "de": "er las / rief"
+  "de": "er las / rief",
+  "en": "he read / called"
  },
  "он шёл / ушёл": {
   "de": "er ging / ging weg",
   "en": "he walked / went away"
  },
  "организация (учреждение / процесс)": {
-  "en": "organization (an institution / a process)",
-  "de": "Organisation (Einrichtung / Vorgang)"
+  "de": "Organisation (Einrichtung / Vorgang)",
+  "en": "organization (an institution / a process)"
  },
  "организованный (тур / группа)": {
-  "en": "organized (tour / group)",
-  "de": "organisiert (Reise / Gruppe)"
+  "de": "organisiert (Reise / Gruppe)",
+  "en": "organized (tour / group)"
  },
  "организовывать (инфинитив)": {
-  "en": "to organize (infinitive)",
-  "de": "organisieren (Infinitiv)"
+  "de": "organisieren (Infinitiv)",
+  "en": "to organize (infinitive)"
  },
  "основание, создание, возведение": {
   "de": "Gründung, Errichtung, Aufbau",
@@ -7296,32 +7336,32 @@
   "en": "writes (pres., m.)"
  },
  "платить, оплачивать (инф. Пиэль)": {
-  "en": "to pay (Pi’el infinitive)",
-  "de": "bezahlen (Infinitiv Pi’el)"
+  "de": "bezahlen (Infinitiv Pi’el)",
+  "en": "to pay (Pi’el infinitive)"
  },
  "платёж, оплата": {
-  "en": "payment",
-  "de": "Zahlung, Bezahlung"
+  "de": "Zahlung, Bezahlung",
+  "en": "payment"
  },
  "подарок": {
   "de": "Geschenk",
   "en": "gift"
  },
  "покупает / покупатель": {
-  "en": "buys / buyer",
-  "de": "kauft / Käufer"
+  "de": "kauft / Käufer",
+  "en": "buys / buyer"
  },
  "покупать, купить (инфинитив)": {
-  "en": "to buy (infinitive)",
-  "de": "kaufen (Infinitiv)"
+  "de": "kaufen (Infinitiv)",
+  "en": "to buy (infinitive)"
  },
  "покупка (ед.ч.)": {
-  "en": "purchase (sg.)",
-  "de": "Kauf (Sg.)"
+  "de": "Kauf (Sg.)",
+  "en": "purchase (sg.)"
  },
  "покупки, шопинг (мн.ч.)": {
-  "en": "purchases, shopping (pl.)",
-  "de": "Einkäufe, Shopping (Pl.)"
+  "de": "Einkäufe, Shopping (Pl.)",
+  "en": "purchases, shopping (pl.)"
  },
  "полезный, прикладной": {
   "de": "nützlich, angewandt",
@@ -7336,28 +7376,40 @@
   "en": "user / uses"
  },
  "помогает / помощник, ассистент": {
-  "en": "helps / helper, assistant",
-  "de": "hilft / Helfer, Assistent"
+  "de": "hilft / Helfer, Assistent",
+  "en": "helps / helper, assistant"
  },
  "помогать (инфинитив)": {
-  "en": "to help (infinitive)",
-  "de": "helfen (Infinitiv)"
+  "de": "helfen (Infinitiv)",
+  "en": "to help (infinitive)"
  },
  "помощница / домработница": {
-  "en": "(female) helper / housekeeper",
-  "de": "Helferin / Haushaltshilfe"
+  "de": "Helferin / Haushaltshilfe",
+  "en": "(female) helper / housekeeper"
  },
  "помощь (עֶזְרָה רִאשׁוֹנָה — первая помощь)": {
-  "en": "help (עֶזְרָה רִאשׁוֹנָה — first aid)",
-  "de": "Hilfe (עֶזְרָה רִאשׁוֹנָה — Erste Hilfe)"
+  "de": "Hilfe (עֶזְרָה רִאשׁוֹנָה — Erste Hilfe)",
+  "en": "help (עֶזְרָה רִאשׁוֹנָה — first aid)"
  },
  "порядок, строй / Пасхальный седер": {
-  "en": "order, arrangement / Passover Seder",
-  "de": "Ordnung, Reihenfolge / Pessach-Seder"
+  "de": "Ordnung, Reihenfolge / Pessach-Seder",
+  "en": "order, arrangement / Passover Seder"
+ },
+ "после 1-й буквы": {
+  "de": "nach dem 1. Buchstaben",
+  "en": "after the 1st letter"
+ },
+ "после 2-й буквы": {
+  "de": "nach dem 2. Buchstaben",
+  "en": "after the 2nd letter"
+ },
+ "после 3-й буквы": {
+  "de": "nach dem 3. Buchstaben",
+  "en": "after the 3rd letter"
  },
  "построение, смотр, орден": {
-  "en": "formation, parade, order (of knights)",
-  "de": "Aufstellung, Appell, Orden"
+  "de": "Aufstellung, Appell, Orden",
+  "en": "formation, parade, order (of knights)"
  },
  "поступок, деяние, дело": {
   "de": "Tat, Handlung, Sache",
@@ -7391,9 +7443,9 @@
   "de": "bringen (Inf.)",
   "en": "to bring (inf.)"
  },
- "прист.": {
-  "de": "Präf.",
-  "en": "pref."
+ "приставка": {
+  "de": "Vorsilbe",
+  "en": "prefix"
  },
  "приставка «": {
   "de": "Vorsilbe «",
@@ -7408,16 +7460,16 @@
   "en": "eating, meal (process)"
  },
  "проверка, медицинский анализ": {
-  "en": "check, medical test",
-  "de": "Prüfung, medizinische Untersuchung"
+  "de": "Prüfung, medizinische Untersuchung",
+  "en": "check, medical test"
  },
  "проверяет / инспектор, тестировщик": {
-  "en": "checks / inspector, tester",
-  "de": "prüft / Prüfer, Tester"
+  "de": "prüft / Prüfer, Tester",
+  "en": "checks / inspector, tester"
  },
  "проверять, протестировать (инф.)": {
-  "en": "to check, to test (inf.)",
-  "de": "prüfen, testen (Inf.)"
+  "de": "prüfen, testen (Inf.)",
+  "en": "to check, to test (inf.)"
  },
  "программа, план, передача": {
   "de": "Programm, Plan, Sendung",
@@ -7440,20 +7492,20 @@
   "en": "progress, advancement"
  },
  "продавать (инфинитив)": {
-  "en": "to sell (infinitive)",
-  "de": "verkaufen (Infinitiv)"
+  "de": "verkaufen (Infinitiv)",
+  "en": "to sell (infinitive)"
  },
  "продажа, распродажа": {
-  "en": "sale, clearance sale",
-  "de": "Verkauf, Ausverkauf"
+  "de": "Verkauf, Ausverkauf",
+  "en": "sale, clearance sale"
  },
  "продажа, товар на продажу": {
-  "en": "sale, goods for sale",
-  "de": "Verkauf, Ware zum Verkauf"
+  "de": "Verkauf, Ware zum Verkauf",
+  "en": "sale, goods for sale"
  },
  "продаёт / продавец": {
-  "en": "sells / seller",
-  "de": "verkauft / Verkäufer"
+  "de": "verkauft / Verkäufer",
+  "en": "sells / seller"
  },
  "продвигать, приветствовать (инф.)": {
   "de": "fördern, begrüßen (Inf.)",
@@ -7500,8 +7552,8 @@
   "en": "to publish, to advertise (inf.)"
  },
  "раа́": {
-  "en": "ra’a",
-  "de": "ra’a"
+  "de": "ra’a",
+  "en": "ra’a"
  },
  "работа, труд": {
   "de": "Arbeit, Mühe",
@@ -7528,12 +7580,12 @@
   "en": "development, evolution"
  },
  "размер, величина": {
-  "en": "size, magnitude",
-  "de": "Größe, Ausmaß"
+  "de": "Größe, Ausmaß",
+  "en": "size, magnitude"
  },
  "рамка, формат, система": {
-  "en": "frame, format, system",
-  "de": "Rahmen, Format, System"
+  "de": "Rahmen, Format, System",
+  "en": "frame, format, system"
  },
  "рано, ранний": {
   "de": "früh",
@@ -7552,16 +7604,16 @@
   "en": "to tell / to cut hair (inf. Pi’el)"
  },
  "расти, вырасти (инфинитив)": {
-  "en": "to grow, to grow up (infinitive)",
-  "de": "wachsen, aufwachsen (Infinitiv)"
+  "de": "wachsen, aufwachsen (Infinitiv)",
+  "en": "to grow, to grow up (infinitive)"
  },
  "реайо́н": {
-  "en": "re’ayon",
-  "de": "re’ajon"
+  "de": "re’ajon",
+  "en": "re’ayon"
  },
  "результат, итог, счёт в игре": {
-  "en": "result, outcome, game score",
-  "de": "Ergebnis, Resultat, Spielstand"
+  "de": "Ergebnis, Resultat, Spielstand",
+  "en": "result, outcome, game score"
  },
  "результат:": {
   "de": "Ergebnis:",
@@ -7576,20 +7628,20 @@
   "en": "speech, speaking"
  },
  "роэ́": {
-  "en": "ro’e",
-  "de": "ro’e"
+  "de": "ro’e",
+  "en": "ro’e"
  },
  "с": {
   "de": "s",
   "en": "s"
  },
  "сага́р": {
-  "en": "sagar",
-  "de": "sagar"
+  "de": "sagar",
+  "en": "sagar"
  },
  "сагу́р": {
-  "en": "sagur",
-  "de": "sagur"
+  "de": "sagur",
+  "en": "sagur"
  },
  "сафра́н": {
   "de": "safrán",
@@ -7608,24 +7660,24 @@
   "en": "séfer"
  },
  "серия, сериал, цикл": {
-  "en": "series, TV series, cycle",
-  "de": "Reihe, Serie, Zyklus"
+  "de": "Reihe, Serie, Zyklus",
+  "en": "series, TV series, cycle"
  },
  "сиденье, кресло / мошав (посёлок)": {
-  "en": "seat, chair / moshav (village)",
-  "de": "Sitz, Sessel / Moschaw (Dorf)"
+  "de": "Sitz, Sessel / Moschaw (Dorf)",
+  "en": "seat, chair / moshav (village)"
  },
  "сидеть, садиться (инфинитив)": {
-  "en": "to sit, to sit down (infinitive)",
-  "de": "sitzen, sich setzen (Infinitiv)"
+  "de": "sitzen, sich setzen (Infinitiv)",
+  "en": "to sit, to sit down (infinitive)"
  },
  "сидит (наст. вр.)": {
-  "en": "sits (present tense)",
-  "de": "sitzt (Gegenwart)"
+  "de": "sitzt (Gegenwart)",
+  "en": "sits (present tense)"
  },
  "сидра́": {
-  "en": "sidra",
-  "de": "sidra"
+  "de": "sidra",
+  "en": "sidra"
  },
  "сипу́р": {
   "de": "sipúr",
@@ -7636,8 +7688,8 @@
   "en": "sifriyá"
  },
  "сказать (инфинитив)": {
-  "en": "to say (infinitive)",
-  "de": "sagen (Infinitiv)"
+  "de": "sagen (Infinitiv)",
+  "en": "to say (infinitive)"
  },
  "словоформ": {
   "de": "Wortformen",
@@ -7648,56 +7700,56 @@
   "en": "attendant (in a synagogue) / sun (shémesh)"
  },
  "слух, молва, весть": {
-  "en": "rumor, report, news",
-  "de": "Gerücht, Kunde, Nachricht"
+  "de": "Gerücht, Kunde, Nachricht",
+  "en": "rumor, report, news"
  },
  "слышать, слушать (инфинитив)": {
-  "en": "to hear, to listen (infinitive)",
-  "de": "hören, zuhören (Infinitiv)"
+  "de": "hören, zuhören (Infinitiv)",
+  "en": "to hear, to listen (infinitive)"
  },
  "слышит / слушатель": {
-  "en": "hears / listener",
-  "de": "hört / Zuhörer"
+  "de": "hört / Zuhörer",
+  "en": "hears / listener"
  },
  "соге́р": {
-  "en": "soger",
-  "de": "soger"
+  "de": "soger",
+  "en": "soger"
  },
  "сообщение, уведомление, объявление": {
-  "en": "message, notification, announcement",
-  "de": "Mitteilung, Benachrichtigung, Bekanntmachung"
+  "de": "Mitteilung, Benachrichtigung, Bekanntmachung",
+  "en": "message, notification, announcement"
  },
  "сохранённый / забронировано": {
   "de": "bewahrt / reserviert",
   "en": "kept / reserved"
  },
  "спрашивает (наст. вр.)": {
-  "en": "asks (present tense)",
-  "de": "fragt (Gegenwart)"
+  "de": "fragt (Gegenwart)",
+  "en": "asks (present tense)"
  },
  "спрашивать (инфинитив)": {
-  "en": "to ask (infinitive)",
-  "de": "fragen (Infinitiv)"
+  "de": "fragen (Infinitiv)",
+  "en": "to ask (infinitive)"
  },
  "статья, очерк, трактат": {
-  "en": "article, essay, treatise",
-  "de": "Artikel, Aufsatz, Abhandlung"
+  "de": "Artikel, Aufsatz, Abhandlung",
+  "en": "article, essay, treatise"
  },
  "стража, караул, гвардия": {
   "de": "Wache, Wachposten, Garde",
   "en": "guard, watch, guards unit"
  },
  "строение, структура, конструкция": {
-  "en": "structure, framework, construction",
-  "de": "Bauwerk, Struktur, Konstruktion"
+  "de": "Bauwerk, Struktur, Konstruktion",
+  "en": "structure, framework, construction"
  },
  "строит / строитель": {
-  "en": "builds / builder",
-  "de": "baut / Bauarbeiter"
+  "de": "baut / Bauarbeiter",
+  "en": "builds / builder"
  },
  "строить (инфинитив)": {
-  "en": "to build (infinitive)",
-  "de": "bauen (Infinitiv)"
+  "de": "bauen (Infinitiv)",
+  "en": "to build (infinitive)"
  },
  "судебный процесс / предложение (фраза)": {
   "de": "Prozess / Satz (Phrase)",
@@ -7728,8 +7780,8 @@
   "en": "congress, conference, convention"
  },
  "сэ́дер": {
-  "en": "seder",
-  "de": "seder"
+  "de": "seder",
+  "en": "seder"
  },
  "таасия́": {
   "de": "ta’asijá",
@@ -7748,8 +7800,8 @@
   "en": "targúm"
  },
  "ташлу́м": {
-  "en": "tashlum",
-  "de": "taschlum"
+  "de": "taschlum",
+  "en": "tashlum"
  },
  "те́лефон": {
   "de": "télefon",
@@ -7768,8 +7820,8 @@
   "en": "telephones (pl.)"
  },
  "тест, испытание, контрольная работа": {
-  "en": "test, trial, exam",
-  "de": "Test, Prüfung, Klassenarbeit"
+  "de": "Test, Prüfung, Klassenarbeit",
+  "en": "test, trial, exam"
  },
  "ти/та": {
   "de": "ti/ta",
@@ -7800,8 +7852,8 @@
   "en": "tochnít"
  },
  "тоцаа́": {
-  "en": "totza’a",
-  "de": "toza’a"
+  "de": "toza’a",
+  "en": "totza’a"
  },
  "убрать": {
   "de": "entfernen",
@@ -7824,12 +7876,12 @@
   "en": "uvdá"
  },
  "увеличивать, масштабировать (инф.)": {
-  "en": "to enlarge, to scale up (inf.)",
-  "de": "vergrößern, skalieren (Inf.)"
+  "de": "vergrößern, skalieren (Inf.)",
+  "en": "to enlarge, to scale up (inf.)"
  },
  "улучшенный, обновлённой версии": {
-  "en": "improved, upgraded version",
-  "de": "verbessert, aufgerüstete Version"
+  "de": "verbessert, aufgerüstete Version",
+  "en": "improved, upgraded version"
  },
  "успех, удача": {
   "de": "Erfolg, Glück",
@@ -7960,8 +8012,8 @@
   "en": "move, step, course of a process"
  },
  "ходаа́": {
-  "en": "hoda’a",
-  "de": "hoda’a"
+  "de": "hoda’a",
+  "en": "hoda’a"
  },
  "ходьба, прогулка пешком": {
   "de": "Gehen, Spaziergang",
@@ -7976,8 +8028,8 @@
   "en": "choshév"
  },
  "целый, полный, невредимый": {
-  "en": "whole, complete, unharmed",
-  "de": "ganz, vollständig, unversehrt"
+  "de": "ganz, vollständig, unversehrt",
+  "en": "whole, complete, unharmed"
  },
  "число, номер": {
   "de": "Zahl, Nummer",
@@ -7992,36 +8044,36 @@
   "en": "bare root without prefixes or insertions"
  },
  "читает / читатель": {
-  "en": "reads / reader",
-  "de": "liest / Leser"
+  "de": "liest / Leser",
+  "en": "reads / reader"
  },
  "читать, звать (инфинитив)": {
-  "en": "to read, to call (infinitive)",
-  "de": "lesen, rufen (Infinitiv)"
+  "de": "lesen, rufen (Infinitiv)",
+  "en": "to read, to call (infinitive)"
  },
  "чтение, призыв, возглас": {
-  "en": "reading, call, exclamation",
-  "de": "Lesung, Aufruf, Ausruf"
+  "de": "Lesung, Aufruf, Ausruf",
+  "en": "reading, call, exclamation"
  },
  "что делать? (": {
   "de": "was tun? (",
   "en": "to do what? ("
  },
  "шаа́ль": {
-  "en": "sha’al",
-  "de": "scha’al"
+  "de": "scha’al",
+  "en": "sha’al"
  },
  "шале́м": {
-  "en": "shalem",
-  "de": "schalem"
+  "de": "schalem",
+  "en": "shalem"
  },
  "шало́м": {
-  "en": "shalom",
-  "de": "schalom"
+  "de": "schalom",
+  "en": "shalom"
  },
  "шама́": {
-  "en": "shama",
-  "de": "schama"
+  "de": "schama",
+  "en": "shama"
  },
  "шама́р": {
   "de": "schamár",
@@ -8040,20 +8092,20 @@
   "en": "shafát"
  },
  "шеэла́": {
-  "en": "she’ela",
-  "de": "sche’ela"
+  "de": "sche’ela",
+  "en": "she’ela"
  },
  "шеэло́н": {
-  "en": "she’elon",
-  "de": "sche’elon"
+  "de": "sche’elon",
+  "en": "she’elon"
  },
  "шидре́г": {
-  "en": "shidreg",
-  "de": "schidreg"
+  "de": "schidreg",
+  "en": "shidreg"
  },
  "шидру́г": {
-  "en": "shidrug",
-  "de": "schidrug"
+  "de": "schidrug",
+  "en": "shidrug"
  },
  "шиму́ш": {
   "de": "schimúsch",
@@ -8068,12 +8120,12 @@
   "en": "shmirá"
  },
  "шмуа́": {
-  "en": "shmua",
-  "de": "schmua"
+  "de": "schmua",
+  "en": "shmua"
  },
  "шоме́а": {
-  "en": "shome’a",
-  "de": "schome’a"
+  "de": "schome’a",
+  "en": "shome’a"
  },
  "шоме́р": {
   "de": "schomér",
@@ -8084,8 +8136,8 @@
   "en": "shofét"
  },
  "шоэ́ль": {
-  "en": "sho’el",
-  "de": "scho’el"
+  "de": "scho’el",
+  "en": "sho’el"
  },
  "ь - и - а (Действие)": {
   "de": "ə - i - a (Handlung)",
@@ -8096,8 +8148,8 @@
   "en": "ə - o - e (Mishkal)"
  },
  "эзра́": {
-  "en": "ezra",
-  "de": "esra"
+  "de": "esra",
+  "en": "ezra"
  },
  "юридический, правовой": {
   "de": "juristisch, rechtlich",
@@ -8108,20 +8160,20 @@
   "en": "yavó"
  },
  "яда́": {
-  "en": "yada",
-  "de": "jada"
+  "de": "jada",
+  "en": "yada"
  },
  "яку́м": {
   "de": "jakúm",
   "en": "yakúm"
  },
  "яца́": {
-  "en": "yatza",
-  "de": "jaza"
+  "de": "jaza",
+  "en": "yatza"
  },
  "яша́в": {
-  "en": "yashav",
-  "de": "jaschaw"
+  "de": "jaschaw",
+  "en": "yashav"
  },
  "ו (о/у)": {
   "de": "ו (o/u)",
@@ -8162,37 +8214,5 @@
  "❌ Не совсем так. Правильный разбор:": {
   "de": "❌ Nicht ganz. Die richtige Zerlegung:",
   "en": "❌ Not quite. The correct breakdown:"
- },
- "Эти буквы дают несколько слов — выберите огласовку (схему никуда)!": {
-  "en": "These letters make more than one word — choose the vowel pattern (nikud)!",
-  "de": "Diese Buchstaben ergeben mehr als ein Wort — wähle das Vokalmuster (Nikud)!"
- },
- "огласовка «": {
-  "en": "vowel pattern «",
-  "de": "Vokalmuster «"
- },
- "-ия (место)": {
-  "en": "-iya (place)",
-  "de": "-ija (Ort)"
- },
- "Чтобы поставить букву в нужное место: перетащите её прямо в ячейку — или нажмите на пустую ячейку, а потом на букву в палитре": {
-  "en": "To put a letter in the right place: drag it straight into the slot — or tap an empty slot, then the letter in the palette",
-  "de": "So kommt ein Buchstabe an die richtige Stelle: zieh ihn direkt ins Feld — oder tippe auf ein leeres Feld und dann auf den Buchstaben in der Palette"
- },
- "Между буквами корня ставятся только ו или י — «": {
-  "en": "Only ו or י go between the root letters — «",
-  "de": "Zwischen die Wurzelbuchstaben kommen nur ו oder י — «"
- },
- "» сюда не встанет.": {
-  "en": "» cannot go here.",
-  "de": "» passt hier nicht hin."
- },
- "» не бывает приставкой — возьмите её из палитры «Приставки».": {
-  "en": "» is not a prefix — take one from the «Prefixes» palette.",
-  "de": "» ist keine Vorsilbe — nimm eine aus der Palette «Vorsilben»."
- },
- "» не бывает окончанием — возьмите его из палитры «Окончания».": {
-  "en": "» is not an ending — take one from the «Endings» palette.",
-  "de": "» ist keine Endung — nimm eine aus der Palette «Endungen»."
  }
 }
