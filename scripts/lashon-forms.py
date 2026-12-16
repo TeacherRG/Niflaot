@@ -93,12 +93,15 @@ VERB_CODES = {
     ('w', '3ms'): 'w3m', ('w', '3fs'): 'wt', ('w', '2ms'): 'wt', ('w', '1cs'): 'w1', ('w', '3mp'): 'w3p', ('w', '1cp'): 'w1p',
     ('i', '3ms'): 'i3m', ('i', '3fs'): 'it', ('i', '2ms'): 'it', ('i', '1cs'): 'i1', ('i', '1cp'): 'i1p', ('i', '3mp'): 'i3p',
     ('p', '3fs'): 'p3f', ('p', '2ms'): 'p2m', ('p', '1cs'): 'p1', ('p', '3cp'): 'p3p', ('p', '1cp'): 'p1p', ('p', '2mp'): 'p2p',
+    # וְ + прошедшее = будущее или повеление (вав переводящий прошедшего; в разборе OSHB — время q; владелец, 16.12.2026)
+    ('q', '3ms'): 'q3m', ('q', '2ms'): 'q2m', ('q', '1cs'): 'q1', ('q', '3cp'): 'q3p', ('q', '2mp'): 'q2p',
 }
 # буквы формы: спереди (приставка лица / вав + приставка), на конце (окончание лица); проверка по буквам — не по разбору
 VERB_SHAPE = {
     'w3m': ('וי', ''), 'wt': ('ות', ''), 'w1': ('וא', ''), 'w3p': ('וי', 'ו'), 'w1p': ('ונ', ''),
     'i3m': ('י', ''), 'it': ('ת', ''), 'i1': ('א', ''), 'i1p': ('נ', ''), 'i3p': ('י', 'ו'),
     'p3f': ('', 'ה'), 'p2m': ('', 'ת'), 'p1': ('', 'תי'), 'p3p': ('', 'ו'), 'p1p': ('', 'נו'), 'p2p': ('', 'תם'),
+    'q3m': ('ו', ''), 'q2m': ('ו', 'ת'), 'q1': ('ו', 'תי'), 'q3p': ('ו', 'ו'), 'q2p': ('ו', 'תם'),
 }
 
 
@@ -111,7 +114,10 @@ def shape_ok(code: str, L: str) -> bool:
     if not L.startswith(pre) or not L.endswith(suf) or len(L) < len(pre) + len(suf) + 2:
         return False
     # «он / она будет» — не со множественным окончанием ־ו / ־נה
-    if code in ('i3m', 'it', 'w3m', 'wt') and (L.endswith('ו') or L.endswith('נה')):
+    if code in ('i3m', 'it', 'w3m', 'wt', 'q3m') and (L.endswith('ו') or L.endswith('נה')):
+        return False
+    # «и он …» — не с окончанием другого лица (וְהָלַכְתָּ — «ты»)
+    if code == 'q3m' and (L.endswith('ת') or L.endswith('תי') or L.endswith('תם')):
         return False
     return True
 
@@ -243,7 +249,7 @@ def oshb_verbs() -> dict[str, list[tuple[str, str, str, bool, dict]]]:
                 t, pgn, qal = verb[0][2], verb[0][3:6], verb[0][1] == 'q'
                 pre = [x for x in segs[: segs.index(verb[0])]]
                 plain = not segs[segs.index(verb[0]) + 1:]
-                if (t == 'w' and pre == ['C']) or (t in 'ip' and not pre):
+                if (t in 'wq' and pre == ['C']) or (t in 'ip' and not pre):
                     code = VERB_CODES.get((t, pgn), '')
             ext: dict = {}
             if len(segs) >= 2 and segs[-1].startswith('Sp') and segs[-2] in ('R', 'To') and len(lem) >= len(segs) - 1:
@@ -374,7 +380,8 @@ def main() -> None:
                                 hit = oc
                                 if plain and onum in ok_verb and re.fullmatch('[א-ת\u05B0-\u05C7]+', w):
                                     pre, suf = VERB_SHAPE[oc]
-                                    vforms[oc].setdefault(no_lead_dagesh(w), (onum, len(pre), len(suf)))
+                                    # וּ спереди — шурук, не точка от слова перед ним: не убирать
+                                    vforms[oc].setdefault(w if w.startswith('ו') else no_lead_dagesh(w), (onum, len(pre), len(suf)))
                             pure = re.fullmatch('[א-ת\u05B0-\u05C7]+', w)
                             if 'pp' in ex:
                                 code, bare, n = ex['pp']
@@ -413,7 +420,7 @@ def main() -> None:
                     vbs.append(hit)
                 marks = {k: x for k, x in ext.items() if any(x)}
                 # …תֶּם «вы …-ли» и повелительное — редки в коротких стихах: для них стих может быть длиннее (до VERSE_LONG слов)
-                most = VERSE_P2P if 'p2p' in vbs else VERSE_LONG if 'im' in marks or 'bf' in marks else VERSE_MAX
+                most = VERSE_P2P if {'p2p', 'q2m', 'q2p'} & set(vbs) else VERSE_LONG if 'im' in marks or 'bf' in marks else VERSE_MAX
                 # «Найди в стихе»: короткий стих переведённого дня, в нём — слово с приставкой
                 if (
                     VERSE_MIN <= len(words) <= most

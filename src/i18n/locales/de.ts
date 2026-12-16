@@ -3222,7 +3222,7 @@ const de: Messages = {
   'gm.say': "Wort anhören",
   'gm.root': "Wurzel",
   'ln.vbH': "Das Verb im Text",
-  'ln.vbSub': "Wer und wann — an den Buchstaben: יֹאמַר „er wird sagen“, וַיֹּאמֶר „und er sagte“, אָמַרְתִּי „ich sagte“. Am besten nach den ersten 200 Wörtern.",
+  'ln.vbSub': "Wer und wann — an den Buchstaben: יֹאמַר „er wird sagen“, וַיֹּאמֶר „und er sagte“, אָמַרְתִּי „ich sagte“, וְאָמַרְתָּ „und du sollst sagen“. Am besten nach den ersten 200 Wörtern.",
   'ln.newVerb': "Eine neue Verbform",
   'ln.findVerbIs': "Diese Form:",
   'ln.q.findVerb': "Finde im Vers ein Verb in der Form",

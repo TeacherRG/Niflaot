@@ -126,7 +126,7 @@ const SUFFIX_UNITS: SuffixCode[][] = [['1cs', '2ms', '3ms', '3fs'], ['1cp', '2mp
  * самая частая форма рассказа в Пророках), прошедшее (буквы на конце). Формы — простого биньяна (каль), настоящие, из Пророков
  * и Писаний; время и лицо — по разбору Open Scriptures (scripts/lashon-forms.py).
  */
-export type VerbCode = 'i3m' | 'it' | 'i1' | 'i1p' | 'i3p' | 'w3m' | 'wt' | 'w1' | 'w3p' | 'w1p' | 'p3f' | 'p2m' | 'p1' | 'p3p' | 'p1p' | 'p2p';
+export type VerbCode = 'i3m' | 'it' | 'i1' | 'i1p' | 'i3p' | 'w3m' | 'wt' | 'w1' | 'w3p' | 'w1p' | 'p3f' | 'p2m' | 'p1' | 'p3p' | 'p1p' | 'p2p' | 'q3m' | 'q2m' | 'q1' | 'q3p' | 'q2p';
 export const VERBS: { code: VerbCode; he: string; tr: L; note: L }[] = [
   {
     code: 'i3m', he: 'י…', tr: T('«он будет …»', '“he will …”', '„er wird …“'),
@@ -195,6 +195,31 @@ export const VERBS: { code: VerbCode; he: string; tr: L; note: L }[] = [
   {
     code: 'p2p', he: '…תֶּם', tr: T('«вы …-ли»', '“you (many) …-ed”', '„ihr habt …“'),
     note: T('־תֶּם на конце — «вы», как в אַתֶּם: אֲמַרְתֶּם «вы сказали», עֲשִׂיתֶם «вы сделали».', '־תֶּם at the end — “you” (many), as in אַתֶּם: אֲמַרְתֶּם “you said”, עֲשִׂיתֶם “you did”.', '־תֶּם am Ende — „ihr“, wie in אַתֶּם: אֲמַרְתֶּם „ihr sagtet“, עֲשִׂיתֶם „ihr tatet“.'),
+  },
+  // וְ + прошедшее = будущее или повеление (владелец, 16.12.2026: юнит после замечания методиста — без него ученик переводит וְאָמַרְתָּ «и ты сказал»)
+  {
+    code: 'q3m', he: 'וְ…', tr: T('«и он будет …» (וְ + прошедшее)', '“and he will …” (וְ + past)', '„und er wird …“ (וְ + Vergangenheit)'),
+    note: T(
+      'Вав переводящий — и у прошедшего: וְ (или וּ) спереди, а форма — прошедшего времени (без буквы лица спереди). Тогда это будущее: וְהָיָה «и будет», וְאָמַר «и скажет». Сравните: וַיֹּאמֶר — «и сказал» (будущее → прошлое), וְאָמַר — «и скажет» (прошлое → будущее). Так в Пророках продолжают обещание или приказ.',
+      'The converting vav works on the past too: וְ (or וּ) in front, and the form is a past one (no letter of the person in front). Then it is the future: וְהָיָה “and it will be”, וְאָמַר “and he will say”. Compare: וַיֹּאמֶר “and he said” (future → past), וְאָמַר “and he will say” (past → future). The Prophets use it to carry on a promise or a command.',
+      'Das umkehrende Waw gibt es auch bei der Vergangenheit: וְ (oder וּ) vorne, und die Form ist eine Vergangenheitsform (ohne Personenbuchstaben vorne). Dann ist es Zukunft: וְהָיָה „und es wird sein“, וְאָמַר „und er wird sagen“. Vergleiche: וַיֹּאמֶר „und er sagte“ (Zukunft → Vergangenheit), וְאָמַר „und er wird sagen“ (Vergangenheit → Zukunft). So setzen die Propheten ein Versprechen oder einen Befehl fort.',
+    ),
+  },
+  {
+    code: 'q2m', he: 'וְ…תָּ', tr: T('«и ты …» — повеление или будущее', '“and you shall …” — a command or the future', '„und du sollst …“ — Befehl oder Zukunft'),
+    note: T('וְ спереди и ־תָּ на конце — чаще всего приказ, продолжение повеления: וְאָמַרְתָּ «и скажи / и скажешь», וְעָשִׂיתָ «и сделай». Не «и ты сказал»!', 'וְ in front and ־תָּ at the end — most often a command, carrying on an order: וְאָמַרְתָּ “and you shall say”, וְעָשִׂיתָ “and you shall do”. Not “and you said”!', 'וְ vorne und ־תָּ am Ende — meist ein Befehl, die Fortsetzung einer Anweisung: וְאָמַרְתָּ „und du sollst sagen“, וְעָשִׂיתָ „und du sollst tun“. Nicht „und du sagtest“!'),
+  },
+  {
+    code: 'q1', he: 'וְ…תִּי', tr: T('«и я …» — будущее', '“and I will …” — the future', '„und ich werde …“ — Zukunft'),
+    note: T('וְ спереди и ־תִּי на конце — «и я буду …»: וְנָתַתִּי «и Я дам», וְהָיִיתִי «и буду». Так звучат обещания в Пророках.', 'וְ in front and ־תִּי at the end — “and I will …”: וְנָתַתִּי “and I will give”, וְהָיִיתִי “and I will be”. This is how promises sound in the Prophets.', 'וְ vorne und ־תִּי am Ende — „und ich werde …“: וְנָתַתִּי „und Ich werde geben“, וְהָיִיתִי „und ich werde sein“. So klingen Versprechen bei den Propheten.'),
+  },
+  {
+    code: 'q3p', he: 'וְ…וּ', tr: T('«и они будут …»', '“and they will …”', '„und sie werden …“ (viele)'),
+    note: T('וְ спереди и ־וּ на конце, без י спереди — «и они будут»: וְהָיוּ «и будут», וְיָדְעוּ «и узнают». С י спереди (וַיֹּאמְרוּ) — это уже прошлое «и сказали».', 'וְ in front and ־וּ at the end, with no י in front — “and they will”: וְהָיוּ “and they will be”, וְיָדְעוּ “and they will know”. With a י in front (וַיֹּאמְרוּ) it is the past “and they said”.', 'וְ vorne und ־וּ am Ende, ohne י vorne — „und sie werden“: וְהָיוּ „und sie werden sein“, וְיָדְעוּ „und sie werden erkennen“. Mit י vorne (וַיֹּאמְרוּ) ist es Vergangenheit: „und sie sagten“.'),
+  },
+  {
+    code: 'q2p', he: 'וְ…תֶּם', tr: T('«и вы …» — повеление или будущее', '“and you (many) shall …”', '„und ihr sollt …“'),
+    note: T('וְ спереди и ־תֶּם на конце — «и сделайте / и будете»: וַעֲשִׂיתֶם «и сделайте», וִהְיִיתֶם «и будете». Перед шва вав — וִ или וּ, перед хатафом — с его гласной (וַ).', 'וְ in front and ־תֶּם at the end — “and you shall …”: וַעֲשִׂיתֶם “and you shall do”, וִהְיִיתֶם “and you shall be”. Before a sheva the vav is וִ or וּ, before a chataf it takes its vowel (וַ).', 'וְ vorne und ־תֶּם am Ende — „und ihr sollt …“: וַעֲשִׂיתֶם „und ihr sollt tun“, וִהְיִיתֶם „und ihr werdet sein“. Vor einem Schwa ist das Waw וִ oder וּ, vor einem Chataf bekommt es dessen Vokal (וַ).'),
   },
 ];
 
@@ -361,6 +386,8 @@ const VERB_UNITS: VerbCode[][] = [
   ['w3m', 'wt', 'w1', 'w3p', 'w1p'],
   // …תֶּם «вы …-ли» (владелец, 01.12.2026): стих — подлиннее, до 18 слов (scripts/lashon-forms.py, VERSE_P2P)
   ['p3f', 'p2m', 'p1', 'p3p', 'p1p', 'p2p'],
+  // וְ + прошедшее = будущее или повеление (после прошедшего: сначала узнать форму, потом — как её меняет וְ)
+  ['q3m', 'q2m', 'q1', 'q3p', 'q2p'],
 ];
 /** an item of «Глагол в тексте» (the key `vb:<code>`) */
 export const isVerb = (it: Pick<Item, 'key'>) => it.key.startsWith('vb:');

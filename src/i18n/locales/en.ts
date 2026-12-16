@@ -3222,7 +3222,7 @@ const en: Messages = {
   'gm.say': "Listen to the word",
   'gm.root': "Root",
   'ln.vbH': "The verb in the text",
-  'ln.vbSub': "Who and when — by the letters: יֹאמַר “he will say”, וַיֹּאמֶר “and he said”, אָמַרְתִּי “I said”. Best after the first 200 words.",
+  'ln.vbSub': "Who and when — by the letters: יֹאמַר “he will say”, וַיֹּאמֶר “and he said”, אָמַרְתִּי “I said”, וְאָמַרְתָּ “and you shall say”. Best after the first 200 words.",
   'ln.newVerb': "A new verb form",
   'ln.findVerbIs': "This form:",
   'ln.q.findVerb': "Find in the verse a verb in the form",

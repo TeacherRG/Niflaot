@@ -214,10 +214,10 @@ for (const locale of ['ru', 'en', 'de'] as const) {
       }
       if (!su[0].verses?.some((v) => carriers(v as PVerse, it).length)) err(`окончания ${locale}: нет стиха с ${it.he}`);
     }
-    // «Глагол в тексте»: 3 юнита (будущее, вав переводящий, прошедшее); у формы — буквы лица спереди / на конце, как в подписи;
+    // «Глагол в тексте»: 4 юнита (будущее, вав переводящий, прошедшее, וְ + прошедшее); у формы — буквы лица спереди / на конце, как в подписи;
     // основа — глагол с инфинитивом; у каждой формы есть стих
     const vu = fu.filter((u) => u.id.startsWith('vb-'));
-    if (vu.length !== 3) err(`глагол ${locale}: юнитов ${vu.length}`);
+    if (vu.length !== 4) err(`глагол ${locale}: юнитов ${vu.length}`);
     const fin = (x: string) => x.replace(/[^א-ת]/g, '').replace(/ך/g, 'כ').replace(/ם/g, 'מ').replace(/ן/g, 'נ').replace(/ף/g, 'פ').replace(/ץ/g, 'צ');
     for (const it of vu.flatMap((u) => u.items)) {
       const [front, back = ''] = it.he.split('…').map(fin);
@@ -229,6 +229,10 @@ for (const locale of ['ru', 'en', 'de'] as const) {
       if (!vu[0].verses?.some((v) => carriers(v as PVerse, it).length)) err(`глагол ${locale}: нет стиха с ${it.he}`);
     }
     if (!vu.some((u) => u.items.some((x) => x.key === 'vb:p2p'))) err(`глагол ${locale}: нет формы …תֶּם`);
+    // וְ + прошедшее: вав без патаха с точкой (не וַיּ), у «и он …» — без буквы лица спереди
+    for (const it of vu.flatMap((u) => u.items).filter((x) => x.key.startsWith('vb:q')))
+      for (const f of it.forms ?? []) if (/^ו\u05B7[יתאנ]\u05BC/.test(f.he) || /^ו\u05B8א/.test(f.he)) err(`глагол ${locale}: ${f.he} — это вав будущего, не וְ + прошедшее`);
+    if (!vu.some((u) => u.items.some((x) => x.key === 'vb:q2m'))) err(`глагол ${locale}: нет формы וְ…תָּ`);
     // «Предлоги с окончаниями»: 3 юнита; у формы — значение по лицу, окончание на конце; вопрос «что значит» — 4 разных ответа
     const pu = fu.filter((u) => u.id.startsWith('pp-'));
     if (pu.length !== 3) err(`предлоги ${locale}: юнитов ${pu.length}`);
