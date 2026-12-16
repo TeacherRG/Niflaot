@@ -3138,7 +3138,7 @@
  },
  {
   "head": "מִסְפָּרַיִם",
-  "root": "גזר",
+  "root": "ספר",
   "ru": "ножницы",
   "en": "scissors",
   "de": "Schere"
@@ -5012,7 +5012,7 @@
  },
  {
   "head": "חֶלְבּוֹן",
-  "root": "לבן",
+  "root": "חלב",
   "ru": "белок",
   "en": "protein; egg white",
   "de": "Eiweiß"
@@ -5201,7 +5201,7 @@
  },
  {
   "head": "הִצְטָרֵף",
-  "root": "צטרף",
+  "root": "צרף",
   "ru": "присоединяться",
   "en": "to join",
   "de": "sich anschließen",
@@ -5209,7 +5209,7 @@
  },
  {
   "head": "הִצְטָרְפוּת",
-  "root": "צטרף",
+  "root": "צרף",
   "ru": "присоединение",
   "en": "joining",
   "de": "Beitritt"
@@ -6571,5 +6571,737 @@
   "ru": "сердечный, задушевный",
   "en": "cordial, heartfelt",
   "de": "herzlich"
+ },
+ {
+  "head": "קָרָא",
+  "root": "קרא",
+  "ru": "читать; звать",
+  "en": "to read; to call",
+  "de": "lesen; rufen",
+  "inf": "לִקְרוֹא"
+ },
+ {
+  "head": "קוֹרֵא",
+  "root": "קרא",
+  "ru": "читатель",
+  "en": "reader",
+  "de": "Leser"
+ },
+ {
+  "head": "קָרָא",
+  "root": "קרא",
+  "ru": "читать; звать",
+  "en": "to read; to call",
+  "de": "lesen; rufen",
+  "inf": "לִקְרוֹא"
+ },
+ {
+  "head": "קְרִיאָה",
+  "root": "קרא",
+  "ru": "чтение; призыв, возглас",
+  "en": "reading; call, cry",
+  "de": "Lesen; Ruf"
+ },
+ {
+  "head": "מִקְרָא",
+  "root": "קרא",
+  "ru": "Писание; чтение",
+  "en": "Scripture; reading",
+  "de": "Schrift; Lesung"
+ },
+ {
+  "head": "קָרוּי",
+  "root": "קרא",
+  "ru": "названный",
+  "en": "called, named",
+  "de": "genannt"
+ },
+ {
+  "head": "שָׁמַע",
+  "root": "שמע",
+  "ru": "слышать, слушать; слушаться",
+  "en": "to hear, to listen; to obey",
+  "de": "hören; gehorchen",
+  "inf": "לִשְׁמוֹעַ"
+ },
+ {
+  "head": "שׁוֹמֵעַ",
+  "root": "שמע",
+  "ru": "слушатель",
+  "en": "listener",
+  "de": "Zuhörer"
+ },
+ {
+  "head": "שָׁמַע",
+  "root": "שמע",
+  "ru": "слышать, слушать; слушаться",
+  "en": "to hear, to listen; to obey",
+  "de": "hören; gehorchen",
+  "inf": "לִשְׁמוֹעַ"
+ },
+ {
+  "head": "שְׁמוּעָה",
+  "root": "שמע",
+  "ru": "слух, молва, весть",
+  "en": "rumor, report, news",
+  "de": "Gerücht, Kunde"
+ },
+ {
+  "head": "מִשְׁמַעַת",
+  "root": "שמע",
+  "ru": "дисциплина, послушание",
+  "en": "discipline, obedience",
+  "de": "Disziplin, Gehorsam"
+ },
+ {
+  "head": "אָמַר",
+  "root": "אמר",
+  "ru": "сказать, говорить",
+  "en": "to say",
+  "de": "sagen",
+  "inf": "לוֹמַר"
+ },
+ {
+  "head": "אָמַר",
+  "root": "אמר",
+  "ru": "сказать, говорить",
+  "en": "to say",
+  "de": "sagen",
+  "inf": "לוֹמַר"
+ },
+ {
+  "head": "אָמַר",
+  "root": "אמר",
+  "ru": "сказать, говорить",
+  "en": "to say",
+  "de": "sagen",
+  "inf": "לוֹמַר"
+ },
+ {
+  "head": "אֲמִירָה",
+  "root": "אמר",
+  "ru": "высказывание, заявление",
+  "en": "saying, statement",
+  "de": "Aussage, Äußerung"
+ },
+ {
+  "head": "מַאֲמָר",
+  "root": "אמר",
+  "ru": "статья, очерк; изречение",
+  "en": "article, essay; saying",
+  "de": "Artikel, Abhandlung; Ausspruch"
+ },
+ {
+  "head": "שָׁאַל",
+  "root": "שאל",
+  "ru": "спрашивать; просить; брать взаймы",
+  "en": "to ask; to request; to borrow",
+  "de": "fragen; bitten; leihen",
+  "inf": "לִשְׁאוֹל"
+ },
+ {
+  "head": "שָׁאַל",
+  "root": "שאל",
+  "ru": "спрашивать; просить; брать взаймы",
+  "en": "to ask; to request; to borrow",
+  "de": "fragen; bitten; leihen",
+  "inf": "לִשְׁאוֹל"
+ },
+ {
+  "head": "שָׁאַל",
+  "root": "שאל",
+  "ru": "спрашивать; просить; брать взаймы",
+  "en": "to ask; to request; to borrow",
+  "de": "fragen; bitten; leihen",
+  "inf": "לִשְׁאוֹל"
+ },
+ {
+  "head": "שְׁאֵלָה",
+  "root": "שאל",
+  "ru": "вопрос; просьба",
+  "en": "question; request",
+  "de": "Frage; Bitte"
+ },
+ {
+  "head": "שְׁאֵלוֹן",
+  "root": "שאל",
+  "ru": "анкета, опросник",
+  "en": "questionnaire",
+  "de": "Fragebogen"
+ },
+ {
+  "head": "סָגַר",
+  "root": "סגר",
+  "ru": "закрывать, запирать",
+  "en": "to close, to shut",
+  "de": "schließen, verschließen",
+  "inf": "לִסְגּוֹר"
+ },
+ {
+  "head": "סָגַר",
+  "root": "סגר",
+  "ru": "закрывать, запирать",
+  "en": "to close, to shut",
+  "de": "schließen, verschließen",
+  "inf": "לִסְגּוֹר"
+ },
+ {
+  "head": "סָגַר",
+  "root": "סגר",
+  "ru": "закрывать, запирать",
+  "en": "to close, to shut",
+  "de": "schließen, verschließen",
+  "inf": "לִסְגּוֹר"
+ },
+ {
+  "head": "סָגוּר",
+  "root": "סגר",
+  "ru": "закрытый",
+  "en": "closed",
+  "de": "geschlossen"
+ },
+ {
+  "head": "מִסְגֶּרֶת",
+  "root": "סגר",
+  "ru": "рамка; рамки, система",
+  "en": "frame; framework",
+  "de": "Rahmen"
+ },
+ {
+  "head": "עָזַר",
+  "root": "עזר",
+  "ru": "помогать",
+  "en": "to help",
+  "de": "helfen",
+  "inf": "לַעֲזוֹר"
+ },
+ {
+  "head": "עוֹזֵר",
+  "root": "עזר",
+  "ru": "помощник, ассистент",
+  "en": "helper, assistant",
+  "de": "Helfer, Assistent"
+ },
+ {
+  "head": "עָזַר",
+  "root": "עזר",
+  "ru": "помогать",
+  "en": "to help",
+  "de": "helfen",
+  "inf": "לַעֲזוֹר"
+ },
+ {
+  "head": "עֶזְרָה",
+  "root": "עזר",
+  "ru": "помощь",
+  "en": "help, aid",
+  "de": "Hilfe"
+ },
+ {
+  "head": "עוֹזֶרֶת",
+  "root": "עזר",
+  "ru": "домработница; помощница",
+  "en": "housekeeper; assistant",
+  "de": "Haushaltshilfe; Assistentin"
+ },
+ {
+  "head": "גָּדַל",
+  "root": "גדל",
+  "ru": "расти; становиться великим",
+  "en": "to grow; to become great",
+  "de": "wachsen; groß werden",
+  "inf": "לִגְדּוֹל"
+ },
+ {
+  "head": "גָּדוֹל",
+  "root": "גדל",
+  "ru": "большой, великий",
+  "en": "big, great",
+  "de": "groß"
+ },
+ {
+  "head": "גָּדַל",
+  "root": "גדל",
+  "ru": "расти; становиться великим",
+  "en": "to grow; to become great",
+  "de": "wachsen; groß werden",
+  "inf": "לִגְדּוֹל"
+ },
+ {
+  "head": "גֹּדֶל",
+  "root": "גדל",
+  "ru": "величина, размер; величие",
+  "en": "size; greatness",
+  "de": "Größe"
+ },
+ {
+  "head": "הִגְדִּיל",
+  "root": "גדל",
+  "ru": "увеличивать; возвеличивать",
+  "en": "to enlarge, to increase; to magnify",
+  "de": "vergrößern, erhöhen",
+  "inf": "לְהַגְדִּיל"
+ },
+ {
+  "head": "קָנָה",
+  "root": "קנה",
+  "ru": "покупать, приобретать",
+  "en": "to buy, to acquire",
+  "de": "kaufen, erwerben",
+  "inf": "לִקְנוֹת"
+ },
+ {
+  "head": "קוֹנֶה",
+  "root": "קנה",
+  "ru": "покупатель",
+  "en": "buyer, customer",
+  "de": "Käufer"
+ },
+ {
+  "head": "קָנָה",
+  "root": "קנה",
+  "ru": "покупать, приобретать",
+  "en": "to buy, to acquire",
+  "de": "kaufen, erwerben",
+  "inf": "לִקְנוֹת"
+ },
+ {
+  "head": "קְנִיָּה",
+  "root": "קנה",
+  "ru": "покупка",
+  "en": "purchase",
+  "de": "Kauf, Einkauf"
+ },
+ {
+  "head": "קְנִיָּה",
+  "root": "קנה",
+  "ru": "покупка",
+  "en": "purchase",
+  "de": "Kauf, Einkauf"
+ },
+ {
+  "head": "מָכַר",
+  "root": "מכר",
+  "ru": "продавать",
+  "en": "to sell",
+  "de": "verkaufen",
+  "inf": "לִמְכּוֹר"
+ },
+ {
+  "head": "מוֹכֵר",
+  "root": "מכר",
+  "ru": "продавец",
+  "en": "seller, salesman",
+  "de": "Verkäufer"
+ },
+ {
+  "head": "מָכַר",
+  "root": "מכר",
+  "ru": "продавать",
+  "en": "to sell",
+  "de": "verkaufen",
+  "inf": "לִמְכּוֹר"
+ },
+ {
+  "head": "מְכִירָה",
+  "root": "מכר",
+  "ru": "продажа",
+  "en": "sale",
+  "de": "Verkauf"
+ },
+ {
+  "head": "מֻכָּר",
+  "root": "נכר",
+  "ru": "знакомый, известный",
+  "en": "familiar, known",
+  "de": "bekannt"
+ },
+ {
+  "head": "יָשַׁב",
+  "root": "ישב",
+  "ru": "сидеть; жить, обитать",
+  "en": "to sit; to dwell",
+  "de": "sitzen; wohnen",
+  "inf": "לָשֶׁבֶת"
+ },
+ {
+  "head": "יָשַׁב",
+  "root": "ישב",
+  "ru": "сидеть; жить, обитать",
+  "en": "to sit; to dwell",
+  "de": "sitzen; wohnen",
+  "inf": "לָשֶׁבֶת"
+ },
+ {
+  "head": "יָשַׁב",
+  "root": "ישב",
+  "ru": "сидеть; жить, обитать",
+  "en": "to sit; to dwell",
+  "de": "sitzen; wohnen",
+  "inf": "לָשֶׁבֶת"
+ },
+ {
+  "head": "יְשִׁיבָה",
+  "root": "ישב",
+  "ru": "заседание; иешива",
+  "en": "meeting, session; yeshiva",
+  "de": "Sitzung; Jeschiwa"
+ },
+ {
+  "head": "מוֹשָׁב",
+  "root": "ישב",
+  "ru": "сиденье; поселение, мошав",
+  "en": "seat; settlement, moshav",
+  "de": "Sitz; Siedlung, Moschaw"
+ },
+ {
+  "head": "יָצָא",
+  "root": "יצא",
+  "ru": "выходить",
+  "en": "to go out, to exit",
+  "de": "hinausgehen",
+  "inf": "לָצֵאת"
+ },
+ {
+  "head": "יָצָא",
+  "root": "יצא",
+  "ru": "выходить",
+  "en": "to go out, to exit",
+  "de": "hinausgehen",
+  "inf": "לָצֵאת"
+ },
+ {
+  "head": "יָצָא",
+  "root": "יצא",
+  "ru": "выходить",
+  "en": "to go out, to exit",
+  "de": "hinausgehen",
+  "inf": "לָצֵאת"
+ },
+ {
+  "head": "יְצִיאָה",
+  "root": "יצא",
+  "ru": "выход",
+  "en": "exit, departure",
+  "de": "Ausgang, Auszug"
+ },
+ {
+  "head": "תּוֹצָאָה",
+  "root": "יצא",
+  "ru": "результат, итог; следствие",
+  "en": "result, outcome; consequence",
+  "de": "Ergebnis, Folge"
+ },
+ {
+  "head": "רָאָה",
+  "root": "ראה",
+  "ru": "видеть",
+  "en": "to see",
+  "de": "sehen",
+  "inf": "לִרְאוֹת"
+ },
+ {
+  "head": "רָאָה",
+  "root": "ראה",
+  "ru": "видеть",
+  "en": "to see",
+  "de": "sehen",
+  "inf": "לִרְאוֹת"
+ },
+ {
+  "head": "רָאָה",
+  "root": "ראה",
+  "ru": "видеть",
+  "en": "to see",
+  "de": "sehen",
+  "inf": "לִרְאוֹת"
+ },
+ {
+  "head": "מַרְאֶה",
+  "root": "ראה",
+  "ru": "вид, облик; видение",
+  "en": "appearance, sight; vision",
+  "de": "Aussehen, Anblick"
+ },
+ {
+  "head": "רֵאָיוֹן",
+  "root": "ראה",
+  "ru": "интервью, собеседование",
+  "en": "interview",
+  "de": "Interview, Vorstellungsgespräch"
+ },
+ {
+  "head": "בָּנָה",
+  "root": "בנה",
+  "ru": "строить",
+  "en": "to build",
+  "de": "bauen",
+  "inf": "לִבְנוֹת"
+ },
+ {
+  "head": "בּוֹנֶה",
+  "root": "בנה",
+  "ru": "строитель",
+  "en": "builder",
+  "de": "Erbauer, Bauarbeiter"
+ },
+ {
+  "head": "בָּנָה",
+  "root": "בנה",
+  "ru": "строить",
+  "en": "to build",
+  "de": "bauen",
+  "inf": "לִבְנוֹת"
+ },
+ {
+  "head": "בִּנְיָן",
+  "root": "בנה",
+  "ru": "здание, постройка; глагольная порода",
+  "en": "building; verb stem",
+  "de": "Gebäude; Verbstamm"
+ },
+ {
+  "head": "מִבְנֶה",
+  "root": "בנה",
+  "ru": "строение, структура",
+  "en": "structure, building",
+  "de": "Bau, Struktur"
+ },
+ {
+  "head": "שָׁלוֹם",
+  "root": "שלם",
+  "ru": "мир; благополучие; приветствие",
+  "en": "peace; well-being; greeting",
+  "de": "Frieden; Wohlergehen; Gruß"
+ },
+ {
+  "head": "שָׁלֵם",
+  "root": "שלם",
+  "ru": "целый, полный, совершенный",
+  "en": "whole, complete",
+  "de": "ganz, vollständig"
+ },
+ {
+  "head": "שִׁלֵּם",
+  "root": "שלם",
+  "ru": "платить; воздавать",
+  "en": "to pay; to repay",
+  "de": "bezahlen; vergelten",
+  "inf": "לְשַׁלֵּם"
+ },
+ {
+  "head": "תַּשְׁלוּם",
+  "root": "שלם",
+  "ru": "платеж, оплата",
+  "en": "payment",
+  "de": "Zahlung"
+ },
+ {
+  "head": "מֻשְׁלָם",
+  "root": "שלם",
+  "ru": "совершенный, идеальный",
+  "en": "perfect",
+  "de": "vollkommen, perfekt"
+ },
+ {
+  "head": "בָּדַק",
+  "root": "בדק",
+  "ru": "проверять; осматривать",
+  "en": "to check, to examine",
+  "de": "prüfen, untersuchen",
+  "inf": "לִבְדּוֹק"
+ },
+ {
+  "head": "בּוֹדֵק",
+  "root": "בדק",
+  "ru": "проверяющий, инспектор; тестировщик",
+  "en": "inspector, checker; tester",
+  "de": "Prüfer; Tester"
+ },
+ {
+  "head": "בָּדַק",
+  "root": "בדק",
+  "ru": "проверять; осматривать",
+  "en": "to check, to examine",
+  "de": "prüfen, untersuchen",
+  "inf": "לִבְדּוֹק"
+ },
+ {
+  "head": "בְּדִיקָה",
+  "root": "בדק",
+  "ru": "проверка; анализ",
+  "en": "check, examination; test",
+  "de": "Prüfung, Untersuchung"
+ },
+ {
+  "head": "מִבְדָּק",
+  "root": "בדק",
+  "ru": "тест, испытание",
+  "en": "test, exam",
+  "de": "Test, Prüfung"
+ },
+ {
+  "head": "יָדַע",
+  "root": "ידע",
+  "ru": "знать",
+  "en": "to know",
+  "de": "wissen, kennen",
+  "inf": "לָדַעַת"
+ },
+ {
+  "head": "יָדַע",
+  "root": "ידע",
+  "ru": "знать",
+  "en": "to know",
+  "de": "wissen, kennen",
+  "inf": "לָדַעַת"
+ },
+ {
+  "head": "יָדַע",
+  "root": "ידע",
+  "ru": "знать",
+  "en": "to know",
+  "de": "wissen, kennen",
+  "inf": "לָדַעַת"
+ },
+ {
+  "head": "מַדָּע",
+  "root": "ידע",
+  "ru": "наука; знание",
+  "en": "science; knowledge",
+  "de": "Wissenschaft; Wissen"
+ },
+ {
+  "head": "הוֹדָעָה",
+  "root": "ידע",
+  "ru": "сообщение, объявление",
+  "en": "announcement, message, notice",
+  "de": "Mitteilung, Nachricht"
+ },
+ {
+  "head": "סֵדֶר",
+  "root": "סדר",
+  "ru": "порядок; пасхальный седер",
+  "en": "order; Seder",
+  "de": "Ordnung; Seder"
+ },
+ {
+  "head": "סִדֵּר",
+  "root": "סדר",
+  "ru": "упорядочивать, устраивать",
+  "en": "to arrange, to put in order",
+  "de": "ordnen, einrichten",
+  "inf": "לְסַדֵּר"
+ },
+ {
+  "head": "מְסֻדָּר",
+  "root": "סדר",
+  "ru": "упорядоченный, аккуратный",
+  "en": "orderly, organized, tidy",
+  "de": "ordentlich, geordnet"
+ },
+ {
+  "head": "סִדְרָה",
+  "root": "סדר",
+  "ru": "серия, ряд; недельная глава",
+  "en": "series; weekly Torah portion",
+  "de": "Serie, Reihe; Wochenabschnitt"
+ },
+ {
+  "head": "מִסְדָּר",
+  "root": "סדר",
+  "ru": "построение, смотр; орден",
+  "en": "parade, inspection; order",
+  "de": "Appell; Orden"
+ },
+ {
+  "head": "אִרְגֵּן",
+  "root": "ארגן",
+  "ru": "организовывать",
+  "en": "to organize",
+  "de": "organisieren",
+  "inf": "לְאַרְגֵּן"
+ },
+ {
+  "head": "אִרְגֵּן",
+  "root": "ארגן",
+  "ru": "организовывать",
+  "en": "to organize",
+  "de": "organisieren",
+  "inf": "לְאַרְגֵּן"
+ },
+ {
+  "head": "אִרְגּוּן",
+  "root": "ארגן",
+  "ru": "организация",
+  "en": "organization",
+  "de": "Organisation"
+ },
+ {
+  "head": "מְאֻרְגָּן",
+  "root": "ארגן",
+  "ru": "организованный",
+  "en": "organized",
+  "de": "organisiert"
+ },
+ {
+  "head": "עִדְכֵּן",
+  "root": "עדכן",
+  "ru": "обновлять, держать в курсе",
+  "en": "to update",
+  "de": "aktualisieren",
+  "inf": "לְעַדְכֵּן"
+ },
+ {
+  "head": "עִדְכֵּן",
+  "root": "עדכן",
+  "ru": "обновлять, держать в курсе",
+  "en": "to update",
+  "de": "aktualisieren",
+  "inf": "לְעַדְכֵּן"
+ },
+ {
+  "head": "עִדְכּוּן",
+  "root": "עדכן",
+  "ru": "обновление",
+  "en": "update",
+  "de": "Aktualisierung"
+ },
+ {
+  "head": "מְעֻדְכָּן",
+  "root": "עדכן",
+  "ru": "обновленный, актуальный",
+  "en": "updated, up-to-date",
+  "de": "aktualisiert, aktuell"
+ },
+ {
+  "head": "שִׁדְרֵג",
+  "root": "שדרג",
+  "ru": "модернизировать, улучшать",
+  "en": "to upgrade",
+  "de": "aufrüsten, verbessern",
+  "inf": "לְשַׁדְרֵג"
+ },
+ {
+  "head": "שִׁדְרֵג",
+  "root": "שדרג",
+  "ru": "модернизировать, улучшать",
+  "en": "to upgrade",
+  "de": "aufrüsten, verbessern",
+  "inf": "לְשַׁדְרֵג"
+ },
+ {
+  "head": "שִׁדְרוּג",
+  "root": "שדרג",
+  "ru": "модернизация, улучшение",
+  "en": "upgrade",
+  "de": "Upgrade, Aufwertung"
+ },
+ {
+  "head": "מְשֻׁדְרָג",
+  "root": "שדרג",
+  "ru": "модернизированный, улучшенный",
+  "en": "upgraded",
+  "de": "aufgerüstet, verbessert"
  }
 ]
