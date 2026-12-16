@@ -2020,7 +2020,9 @@ function BaseQ({ ex, sel, state, onPick }: { ex: Extract<Exercise, { t: 'base' }
 
 /** the «Шорашим» tab: «Шореш-Лаб» in an <iframe> as tall as the screen under the top bar and the tabs (its own scroll inside) */
 function ShoreshLab() {
-  const { t, locale } = useI18n();
+  const { t, locale, ui } = useI18n();
+  // Russian, English, German (scripts/shoresh-i18n.ts writes en/, de/); Ukrainian sees Russian, Hebrew — English, as the rest of the content
+  const src = `/shoresh/${locale === 'ru' ? '' : `${locale}/`}index.html`;
   const frame = useRef<HTMLIFrameElement>(null);
   useEffect(() => {
     const fit = () => {
@@ -2035,12 +2037,12 @@ function ShoreshLab() {
     <section className="ln-track ln-roots">
       <p className="ln-roots-lead">
         {t('ln.roots.lead')}
-        {locale !== 'ru' && <> {t('ln.roots.ruOnly')}</>}{' '}
-        <a href="/shoresh/index.html" target="_blank" rel="noopener">
+        {ui !== locale && <> {t('ln.roots.ruOnly')}</>}{' '}
+        <a href={src} target="_blank" rel="noopener">
           {t('ln.roots.open')}
         </a>
       </p>
-      <iframe ref={frame} className="ln-roots-frame" src="/shoresh/index.html" title={t('ln.tab.roots')} />
+      <iframe ref={frame} key={src} className="ln-roots-frame" src={src} title={t('ln.tab.roots')} />
     </section>
   );
 }

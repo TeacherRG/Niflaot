@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shoresh-Lab • Hebrew Word-Building Library</title>
+    <link rel="stylesheet" href="../css/fonts.css">
+    <link rel="stylesheet" href="../css/tailwind.css">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row bg-[#F8F6F1] text-[#1F2421]">
+
+    <!-- ===================================================================== -->
+    <!-- БОКОВАЯ ПАНЕЛЬ НАВИГАЦИИ (SIDEBAR)                                    -->
+    <!-- ===================================================================== -->
+    <aside class="w-full lg:w-64 xl:w-72 bg-[#F2EFE7] border-b lg:border-b-0 lg:border-r border-[#E5DFD2] lg:min-h-screen lg:sticky lg:top-0 z-40 flex flex-col justify-between shrink-0">
+        <div>
+            <!-- Логотип библиотеки -->
+            <div class="px-5 py-4 lg:py-6 flex items-center justify-between lg:justify-start gap-3 border-b border-[#E5DFD2]">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-[#1F2421] text-[#F8F6F1] flex items-center justify-center font-black text-xl hebrew-serif shadow-sm shrink-0">
+                        שׁ
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="hebrew-serif text-lg font-black text-[#1F2421] leading-none">שׁוֹרֶשׁ־לָאבּ</span>
+                        </div>
+                        <h1 class="text-xs font-extrabold uppercase tracking-wider text-[#5B615D] mt-0.5">
+                            Shoresh-Lab • Library
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Мобильный индикатор монет -->
+                <div class="flex lg:hidden items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-[#E5DFD2] text-xs font-extrabold text-[#B8741E]">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/></svg>
+                    <span id="mobile-coins-mirror">15</span>
+                </div>
+            </div>
+
+            <!-- Селектор уровня сложности -->
+            <div class="px-4 pt-4 pb-2">
+                <label for="header-level-select" class="block text-[10px] font-bold uppercase tracking-wider text-[#8A8F8B] px-1 mb-1.5">
+                    Program level
+                </label>
+                <select id="header-level-select" onchange="setGlobalLevel(Number(this.value))"
+                        aria-label="Difficulty level"
+                        class="w-full text-xs font-extrabold px-3 py-2.5 rounded-xl bg-white text-[#1F2421] border border-[#D2C9B8] cursor-pointer focus:outline-none focus:border-[#C2593F] shadow-2xs">
+                    <option value="1">Lv. 1 • Beginner (A1)</option>
+                    <option value="2">Lv. 2 • Basic (A2)</option>
+                    <option value="3">Lv. 3 • Advanced (B1)</option>
+                    <option value="4">Lv. 4 • Master (B2/C1)</option>
+                </select>
+            </div>
+
+            <!-- Навигация по 6 разделам -->
+            <nav class="px-3 py-2 flex lg:flex-col gap-1.5 overflow-x-auto">
+                <button onclick="switchMode('tutorial')" id="tab-tutorial" class="sidebar-nav-btn active">
+                    <span class="nav-icon-wrap">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                    </span>
+                    <span>1. Learn</span>
+                </button>
+
+                <button onclick="switchMode('practice')" id="tab-practice" class="sidebar-nav-btn">
+                    <span class="nav-icon-wrap">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15c6.667-6 13.333 0 20-6"/><path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/><path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"/><path d="m17 6-2.5-2.5"/><path d="m7 18 2.5 2.5"/></svg>
+                    </span>
+                    <span>2. Practice</span>
+                </button>
+
+                <button onclick="switchMode('exam')" id="tab-exam" class="sidebar-nav-btn">
+                    <span class="nav-icon-wrap">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                    </span>
+                    <span>3. Exam</span>
+                </button>
+
+                <button onclick="switchMode('roots100')" id="tab-roots100" class="sidebar-nav-btn">
+                    <span class="nav-icon-wrap">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                    </span>
+                    <span>4. 619 roots</span>
+                </button>
+
+                <button onclick="switchMode('games')" id="tab-games" class="sidebar-nav-btn">
+                    <span class="nav-icon-wrap">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="2"/></svg>
+                    </span>
+                    <span>5. Games</span>
+                </button>
+
+                <button onclick="switchMode('dictionary')" id="tab-dictionary" class="sidebar-nav-btn">
+                    <span class="nav-icon-wrap">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                    </span>
+                    <span>6. Dictionary (7 123)</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Нижний блок статистики и баланса в сайдбаре -->
+        <div class="hidden lg:block p-4 m-3 rounded-2xl bg-white border border-[#E5DFD2] shadow-2xs">
+            <div class="flex items-center justify-between text-xs font-bold text-[#5B615D] mb-2">
+                <span>Your progress</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FCF3E6] text-[#B8741E] font-extrabold">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/></svg>
+                    <span id="header-coins-text">15</span> coins
+                </span>
+            </div>
+            <div id="save-stats-text" class="text-xs font-extrabold text-[#1F2421]">Lessons: 0/14 • Words: 1</div>
+            <div class="mt-2 pt-2 border-t border-[#F2EFE7] flex items-center justify-between text-[11px] text-[#8A8F8B]">
+                <span>Base: 7 123 word forms</span>
+                <button onclick="openResetModal()" class="text-[#8A8F8B] hover:text-[#C2593F] font-semibold transition">
+                    Reset
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ===================================================================== -->
+    <!-- ОСНОВНАЯ РАБОЧАЯ ОБЛАСТЬ                                              -->
+    <!-- ===================================================================== -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+        <!-- Верхняя редакционная плашка-баннер (Editorial Header Card) -->
+        <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-5">
+            <div class="bg-white rounded-3xl border border-[#E5DFD2] p-4 sm:p-5 shadow-2xs flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex-1">
+                    <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#F9EAE6] text-[#C2593F]">
+                            Hebrew Root Lab
+                        </span>
+                        <span class="text-[11px] font-semibold text-[#5B615D]">
+                            619 roots • 7 123 word forms • he-IL audio
+                        </span>
+                    </div>
+                    <h2 class="text-lg sm:text-xl font-black text-[#1F2421] tracking-tight">
+                        Word-building constructor and dictionary of word families
+                    </h2>
+                    <p class="text-xs text-[#5B615D] mt-1 max-w-2xl">
+                        Build words from three- and four-letter roots, break down morphemes without vowel points, and grow your vocabulary from basic level up to B2/C1.
+                    </p>
+                </div>
+                <img src="../assets/library-banner.svg" alt="Illustration of Hebrew roots and library" class="w-full md:w-72 h-24 object-cover rounded-2xl border border-[#E5DFD2] shrink-0">
+            </div>
+        </div>
+
+        <!-- Модальное окно подтверждения сброса прогресса -->
+        <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-[#1F2421]/50 backdrop-blur-xs flex items-center justify-center p-4">
+            <div class="bg-white rounded-3xl border border-[#E5DFD2] p-6 max-w-sm w-full shadow-2xl">
+                <h3 class="text-lg font-black text-[#1F2421]">Reset all progress?</h3>
+                <p class="text-xs sm:text-sm text-[#5B615D] mt-2">
+                    This will clear completed dialogue-lesson steps, unlocked words in word families and exam records for all levels.
+                </p>
+                <div class="flex justify-end gap-2 mt-5">
+                    <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl bg-[#F2EFE7] hover:bg-[#E5DFD2] text-[#1F2421] text-xs font-bold transition">
+                        Cancel
+                    </button>
+                    <button onclick="confirmResetProgress()" class="px-4 py-2 rounded-xl bg-[#C2593F] hover:bg-[#A94830] text-white text-xs font-extrabold transition">
+                        Yes, reset
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Контейнер всплывающих уведомлений -->
+        <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+        <!-- ===================================================================== -->
+        <!-- РЕЖИМЫ 1 И 2: ОБУЧЕНИЕ (ДИАЛОГ) И ПРАКТИКА                            -->
+        <!-- ===================================================================== -->
+        <main id="view-workspace" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+            <!-- ЛЕВАЯ КОЛОНКА (4 колонки): Диалог Наставника ИЛИ Панель Практики -->
+            <div class="lg:col-span-4 flex flex-col gap-4">
+
+                <!-- БЛОК А: ИНТЕРАКТИВНЫЙ ДИАЛОГ С НАСТАВНИКОМ (14 ШАГОВ) -->
+                <div id="panel-tutorial-dialog" class="bg-white rounded-3xl border border-[#D8CEBC] p-5 shadow-2xs flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between border-b border-[#F2EFE7] pb-3.5 mb-3.5">
+                            <div class="flex items-center gap-3">
+                                <img src="../assets/mentor-dan.svg" alt="Moreh Dan" class="w-11 h-11 rounded-2xl border border-[#E5DFD2] shrink-0">
+                                <div>
+                                    <div class="text-sm font-extrabold text-[#1F2421]">Moreh Dan • Mentor</div>
+                                    <div class="text-[11px] text-[#C2593F] font-semibold">Interactive course (14 lessons)</div>
+                                </div>
+                            </div>
+                            <div class="flex flex-col items-end gap-1">
+                                <span id="tutorial-step-badge" class="text-xs font-extrabold bg-[#F9EAE6] text-[#C2593F] px-2.5 py-1 rounded-lg border border-[#C2593F]/20">
+                                    Step 1 / 14
+                                </span>
+                                <span id="tutorial-level-tag" class="text-[10px] font-bold px-2 py-0.5 rounded bg-[#E9F3EE] text-[#2E6F52]">
+                                    Level 1
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="w-full bg-[#F2EFE7] h-2 rounded-full mb-3 overflow-hidden">
+                            <div id="tutorial-progress-bar" class="bg-[#C2593F] h-2 rounded-full transition-all duration-500" style="width: 7%"></div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-1 mb-4" id="tutorial-steps-dots"></div>
+                        <div id="dialog-messages" class="space-y-3 max-h-[340px] overflow-y-auto pr-1"></div>
+                    </div>
+
+                    <div class="mt-4 pt-3.5 border-t border-[#F2EFE7] flex flex-col gap-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <button onclick="prevTutorialStep()" id="btn-tut-prev" class="px-3 py-2 rounded-xl text-xs font-bold bg-[#F2EFE7] text-[#5B615D] hover:bg-[#E5DFD2] transition disabled:opacity-40">
+                                ← Back
+                            </button>
+                            <button onclick="autoCompleteCurrentStep()" id="btn-tut-demo" class="px-3 py-2 rounded-xl text-xs font-semibold bg-[#FCF3E6] text-[#B8741E] border border-[#B8741E]/25 hover:bg-[#F7E8D0] transition inline-flex items-center gap-1">
+                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+                                <span>Show me how</span>
+                            </button>
+                            <button onclick="nextTutorialStep()" id="btn-tut-next" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-[#C2593F] text-white hover:bg-[#A94830] shadow-2xs transition">
+                                Next →
+                            </button>
+                        </div>
+                        <button onclick="switchMode('practice')" class="w-full py-2.5 rounded-xl text-xs font-bold text-[#2E6F52] bg-[#E9F3EE] hover:bg-[#DCECE4] border border-[#2E6F52]/20 transition">
+                            Go to practice (Build + Analyze) →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- БЛОК Б: ПАНЕЛЬ ПРАКТИКИ (Видна в режиме "2. Практика") -->
+                <div id="panel-practice-sidebar" class="hidden flex-col gap-4">
+                    <div class="bg-white rounded-2xl border border-[#E5DFD2] p-2 shadow-2xs grid grid-cols-2 gap-1.5">
+                        <button onclick="setPracticeSubmode('build')" id="submode-btn-build" class="py-2 px-3 rounded-xl text-xs font-extrabold bg-[#1F2421] text-white shadow-2xs transition flex items-center justify-center gap-1.5">
+                            <span>Build a word</span>
+                        </button>
+                        <button onclick="setPracticeSubmode('deconstruct')" id="submode-btn-deconstruct" class="py-2 px-3 rounded-xl text-xs font-bold bg-[#F2EFE7] text-[#5B615D] hover:text-[#1F2421] transition flex items-center justify-center gap-1.5">
+                            <span>Analyze a word</span>
+                        </button>
+                    </div>
+
+                    <div id="practice-root-card" class="bg-white rounded-3xl border border-[#E5DFD2] p-4 sm:p-5 shadow-2xs">
+                        <div class="flex items-center justify-between mb-2.5">
+                            <span id="practice-level-label" class="text-xs font-extrabold uppercase tracking-wider text-[#26547C] bg-[#EAF1F8] px-2.5 py-1 rounded-lg">
+                                Level 1 roots
+                            </span>
+                            <button onclick="nextChallengeRoot()" class="text-xs font-semibold text-[#5B615D] hover:text-[#C2593F] bg-[#F2EFE7] px-2.5 py-1 rounded-lg transition">
+                                Next root ↻
+                            </button>
+                        </div>
+
+                        <div class="flex flex-wrap gap-1.5 mb-3.5" id="featured-roots-list"></div>
+
+                        <div class="p-3.5 rounded-2xl bg-[#F8F6F1] border border-[#E5DFD2] flex items-center justify-between gap-2">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                                    <span class="text-[11px] text-[#5B615D] font-medium">Meaning:</span>
+                                    <span id="current-root-gizra" class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#F9EAE6] text-[#C2593F] border border-[#C2593F]/20">
+                                        Regular (שלמים)
+                                    </span>
+                                </div>
+                                <div id="current-root-meaning" class="text-sm font-bold text-[#1F2421]">Letter, writing, text</div>
+                            </div>
+                            <div id="current-root-badge" class="hebrew-serif text-xl sm:text-2xl font-black tracking-wider bg-white px-3 py-2 rounded-xl border-2 border-[#1F2421] shadow-2xs text-[#1F2421] shrink-0">
+                                כ-ת-ב
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="practice-nest-card" class="bg-white rounded-3xl border border-[#E5DFD2] p-4 sm:p-5 shadow-2xs flex-1 flex flex-col">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-sm font-extrabold text-[#1F2421]">The root’s word family</h3>
+                            <span id="progress-counter" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#E9F3EE] text-[#2E6F52]">1 / 6</span>
+                        </div>
+                        <p class="text-xs text-[#5B615D] mb-3">Build all derived words in the constructor on the right:</p>
+
+                        <div id="collected-words-list" class="space-y-2.5 flex-1 overflow-y-auto max-h-[340px] pr-1"></div>
+
+                        <button onclick="switchMode('exam')" class="mt-4 w-full py-2.5 rounded-xl bg-[#1F2421] hover:bg-[#323834] text-white text-xs font-extrabold shadow-2xs transition flex items-center justify-center gap-1.5">
+                            <span>Take the level exam</span>
+                            <span id="exam-btn-lvl-num">1</span>
+                        </button>
+                    </div>
+
+                    <div id="practice-deconstruct-info" class="hidden bg-white rounded-3xl border border-[#E5DFD2] p-4 sm:p-5 shadow-2xs">
+                        <h3 class="text-sm font-extrabold text-[#1F2421] mb-2">How the Deconstructor works</h3>
+                        <p class="text-xs text-[#5B615D] leading-relaxed mb-3">
+                            When reading real Hebrew texts without vowel points, the key skill is to instantly strip away grammatical prefixes and suffixes in order to see the <strong>root of 3 or 4 letters</strong>.
+                        </p>
+                        <div class="space-y-2 text-xs">
+                            <div class="p-2.5 rounded-xl bg-[#EAF1F8] text-[#26547C] font-medium">
+                                1. Choose the root, prefix, insertions and ending that make up the word on the screen.
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-[#E9F3EE] text-[#2E6F52] font-medium">
+                                2. Press “Check analysis” to see the color scheme and hear the pronunciation.
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-[#F2EFE7] flex items-center justify-between text-xs font-bold">
+                            <span class="text-[#5B615D]">Words analyzed:</span>
+                            <span id="deconstruct-solved-badge" class="px-2.5 py-1 rounded-full bg-[#E9F3EE] text-[#2E6F52]">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Компактная легенда цветов -->
+                <div class="bg-white rounded-3xl border border-[#E5DFD2] p-4 shadow-2xs">
+                    <div class="text-xs font-bold text-[#1F2421] mb-2.5">Morpheme color code:</div>
+                    <div class="grid grid-cols-2 gap-1.5 text-[11px]">
+                        <div class="px-2.5 py-1.5 rounded-xl bg-[#F2EFE7] font-bold text-[#1F2421] flex items-center justify-between">
+                            <span>Root (3–4)</span><span class="hebrew-font text-sm">כ ת ב</span>
+                        </div>
+                        <div class="px-2.5 py-1.5 rounded-xl bg-[#EAF1F8] font-bold text-[#26547C] flex items-center justify-between">
+                            <span>Prefix</span><span class="hebrew-font text-sm">מ ל ה ת</span>
+                        </div>
+                        <div class="px-2.5 py-1.5 rounded-xl bg-[#E9F3EE] font-bold text-[#2E6F52] flex items-center justify-between">
+                            <span>Insertion</span><span class="hebrew-font text-sm">ו י</span>
+                        </div>
+                        <div class="px-2.5 py-1.5 rounded-xl bg-[#FCF3E6] font-bold text-[#B8741E] flex items-center justify-between">
+                            <span>Ending</span><span class="hebrew-font text-sm">ה ת ות ים</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ПРАВАЯ КОЛОНКА (8 колонок): АТОМ-КОНСТРУКТОР ИЛИ ДЕКОНСТРУКТОР -->
+            <div class="lg:col-span-8 flex flex-col gap-4">
+
+                <!-- КОНТЕЙНЕР 1: АТОМ-КОНСТРУКТОР -->
+                <div id="arena-constructor-wrapper" class="flex flex-col gap-4">
+                    <div class="bg-white rounded-3xl border border-[#E5DFD2] p-4 sm:p-6 shadow-2xs">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <div>
+                                <span id="workspace-mode-badge" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#C2593F] bg-[#F9EAE6] px-3 py-1 rounded-full">
+                                    Interactive course with mentor Moreh Dan
+                                </span>
+                                <h2 id="workspace-title" class="text-lg sm:text-xl font-extrabold text-[#1F2421] mt-1.5">Word-Building Atom Constructor</h2>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <label class="flex items-center gap-1.5 text-xs font-semibold text-[#5B615D] bg-[#F2EFE7] px-3 py-2 rounded-xl cursor-pointer select-none">
+                                    <input type="checkbox" id="toggle-nikkud" checked onchange="renderWorkspace()" class="rounded text-[#C2593F] focus:ring-0">
+                                    <span>Nikkud (vowel points)</span>
+                                </label>
+                                <button onclick="resetSlots()" class="text-xs font-semibold text-[#5B615D] hover:text-[#C2593F] bg-[#F2EFE7] hover:bg-[#F9EAE6] px-3 py-2 rounded-xl transition">
+                                    Clear ✕
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- ЗОНА СЛОТОВ RTL -->
+                        <div class="bg-[#F8F6F1] rounded-2xl border-2 border-dashed border-[#D2C9B8] p-4 sm:p-6 mb-4">
+                            <div class="text-center text-[11px] font-bold text-[#8A8F8B] uppercase tracking-widest mb-3">
+                                ← Reading and building direction in Hebrew (right to left) ←
+                            </div>
+
+                            <div dir="rtl" class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 my-1">
+                                <!-- СЛОТ 1: ПРИСТАВКА -->
+                                <div id="slot-prefix"
+                                     ondragover="allowDrop(event)"
+                                     ondrop="handleDrop(event, 'prefix')"
+                                     onclick="clearSingleSlot('prefix')"
+                                     class="w-20 sm:w-24 h-24 sm:h-28 rounded-2xl border-2 border-dashed border-[#26547C]/40 bg-white flex flex-col items-center justify-center cursor-pointer hover:border-[#26547C] transition relative group">
+                                    <span class="text-[10px] font-sans font-bold text-[#26547C] uppercase absolute top-2">Prefix</span>
+                                    <div id="slot-prefix-val" class="hebrew-serif text-3xl sm:text-4xl font-bold text-[#26547C] mt-2">—</div>
+                                    <span class="text-[9px] font-sans text-[#8A8F8B] opacity-0 group-hover:opacity-100 absolute bottom-1.5">remove</span>
+                                </div>
+
+                                <!-- ЯДРО КОРНЯ (3 ИЛИ 4 СОГЛАСНЫЕ + ВСТАВКИ) -->
+                                <div class="flex items-center gap-1 sm:gap-1.5 bg-white px-2.5 sm:px-4 py-3 rounded-2xl border-2 border-[#1F2421] shadow-sm core-atom relative">
+                                    <span id="core-atom-label" class="text-[10px] font-sans font-extrabold text-[#1F2421] uppercase tracking-wider absolute -top-3 bg-[#E9C46A] px-2.5 py-0.5 rounded-full">Root core (3 letters)</span>
+
+                                    <!-- Буква 1 -->
+                                    <button type="button" onclick="toggleRootDrop(1)" id="root-char-btn-1"
+                                            title="Click to hide/restore the 1st root letter"
+                                            class="relative flex flex-col items-center justify-center px-1.5 py-1 rounded-xl border border-transparent hover:border-[#C2593F]/40 hover:bg-[#F9EAE6]/50 transition cursor-pointer">
+                                        <span id="root-char-1" class="hebrew-serif text-3xl sm:text-5xl font-black text-[#1F2421] transition-all">כ</span>
+                                        <span id="root-drop-badge-1" class="hidden text-[9px] font-sans font-bold text-[#C2593F] bg-[#F9EAE6] px-1 rounded mt-0.5">dropped</span>
+                                    </button>
+
+                                    <!-- СЛОТ ВСТАВКИ 1 -->
+                                    <div id="slot-infix1"
+                                         ondragover="allowDrop(event)"
+                                         ondrop="handleDrop(event, 'infix1')"
+                                         onclick="clearSingleSlot('infix1')"
+                                         class="w-10 sm:w-12 h-20 rounded-xl border-2 border-dashed border-[#2E6F52]/40 bg-[#E9F3EE]/50 flex flex-col items-center justify-center cursor-pointer hover:border-[#2E6F52] transition">
+                                        <span class="text-[9px] font-sans font-bold text-[#2E6F52]">ins.1</span>
+                                        <div id="slot-infix1-val" class="hebrew-serif text-2xl sm:text-3xl font-bold text-[#2E6F52]">·</div>
+                                    </div>
+
+                                    <!-- Буква 2 -->
+                                    <button type="button" onclick="toggleRootDrop(2)" id="root-char-btn-2"
+                                            title="Click to hide/restore the 2nd root letter"
+                                            class="relative flex flex-col items-center justify-center px-1.5 py-1 rounded-xl border border-transparent hover:border-[#C2593F]/40 hover:bg-[#F9EAE6]/50 transition cursor-pointer">
+                                        <span id="root-char-2" class="hebrew-serif text-3xl sm:text-5xl font-black text-[#1F2421] transition-all">ת</span>
+                                        <span id="root-drop-badge-2" class="hidden text-[9px] font-sans font-bold text-[#C2593F] bg-[#F9EAE6] px-1 rounded mt-0.5">dropped</span>
+                                    </button>
+
+                                    <!-- СЛОТ ВСТАВКИ 2 -->
+                                    <div id="slot-infix2"
+                                         ondragover="allowDrop(event)"
+                                         ondrop="handleDrop(event, 'infix2')"
+                                         onclick="clearSingleSlot('infix2')"
+                                         class="w-10 sm:w-12 h-20 rounded-xl border-2 border-dashed border-[#2E6F52]/40 bg-[#E9F3EE]/50 flex flex-col items-center justify-center cursor-pointer hover:border-[#2E6F52] transition">
+                                        <span class="text-[9px] font-sans font-bold text-[#2E6F52]">ins.2</span>
+                                        <div id="slot-infix2-val" class="hebrew-serif text-2xl sm:text-3xl font-bold text-[#2E6F52]">·</div>
+                                    </div>
+
+                                    <!-- Буква 3 -->
+                                    <button type="button" onclick="toggleRootDrop(3)" id="root-char-btn-3"
+                                            title="Click to hide/restore the 3rd root letter"
+                                            class="relative flex flex-col items-center justify-center px-1.5 py-1 rounded-xl border border-transparent hover:border-[#C2593F]/40 hover:bg-[#F9EAE6]/50 transition cursor-pointer">
+                                        <span id="root-char-3" class="hebrew-serif text-3xl sm:text-5xl font-black text-[#1F2421] transition-all">ב</span>
+                                        <span id="root-drop-badge-3" class="hidden text-[9px] font-sans font-bold text-[#C2593F] bg-[#F9EAE6] px-1 rounded mt-0.5">dropped</span>
+                                    </button>
+
+                                    <!-- Буква 4 (Мерубаим) -->
+                                    <button type="button" onclick="toggleRootDrop(4)" id="root-char-btn-4"
+                                            title="4th consonant of a four-letter root (Meruba’im)"
+                                            class="hidden relative flex flex-col items-center justify-center px-1.5 py-1 rounded-xl border-2 border-[#C2593F]/30 bg-[#F9EAE6]/40 hover:border-[#C2593F] transition cursor-pointer">
+                                        <span id="root-char-4" class="hebrew-serif text-3xl sm:text-5xl font-black text-[#1F2421] transition-all">ם</span>
+                                        <span id="root-drop-badge-4" class="hidden text-[9px] font-sans font-bold text-[#C2593F] bg-[#F9EAE6] px-1 rounded mt-0.5">dropped</span>
+                                    </button>
+                                </div>
+
+                                <!-- СЛОТ 4: ОКОНЧАНИЕ -->
+                                <div id="slot-suffix"
+                                     ondragover="allowDrop(event)"
+                                     ondrop="handleDrop(event, 'suffix')"
+                                     onclick="clearSingleSlot('suffix')"
+                                     class="w-20 sm:w-24 h-24 sm:h-28 rounded-2xl border-2 border-dashed border-[#B8741E]/40 bg-white flex flex-col items-center justify-center cursor-pointer hover:border-[#B8741E] transition relative group">
+                                    <span class="text-[10px] font-sans font-bold text-[#B8741E] uppercase absolute top-2">Ending</span>
+                                    <div id="slot-suffix-val" class="hebrew-serif text-3xl sm:text-4xl font-bold text-[#B8741E] mt-2">—</div>
+                                    <span class="text-[9px] font-sans text-[#8A8F8B] opacity-0 group-hover:opacity-100 absolute bottom-1.5">remove</span>
+                                </div>
+                            </div>
+
+                            <div class="text-center text-[11px] text-[#5B615D] mt-3">
+                                Hint for weak roots (חפ״ן / ע״ו / ל״ה): click a root letter in the frame if it drops out
+                            </div>
+                            <div class="mt-3 pt-3 border-t border-[#E5DFD2] flex flex-wrap items-center justify-center gap-2">
+                                <span class="text-xs font-bold text-[#C2593F] uppercase tracking-wider">Vowel pattern (Nikkud):</span>
+                                <div id="selected-vowel-scheme" class="px-3.5 py-1 rounded-xl bg-[#F9EAE6] border border-[#C2593F]/25 text-[#C2593F] font-bold text-xs">
+                                    a - a (Pa’al past)
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ЖИВОЙ ПРЕДПРОСМОТР, ОЗВУЧКА TTS И КНОПКА ПРОВЕРКИ -->
+                        <div class="bg-[#1F2421] text-[#F8F6F1] rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
+                            <div class="text-center sm:text-left">
+                                <div class="text-[11px] text-[#B5AC99] uppercase tracking-wider font-semibold">Assembled word form:</div>
+                                <div class="flex items-center justify-center sm:justify-start gap-2.5 mt-1">
+                                    <div id="live-word-preview" class="hebrew-serif text-4xl sm:text-5xl tracking-wide bg-white/10 px-5 py-1.5 rounded-xl inline-block"></div>
+                                    <button onclick="speakCurrentLiveWord()" title="Pronounce the word in Hebrew (TTS)" class="w-11 h-11 rounded-xl bg-[#C2593F] hover:bg-[#A94830] text-white flex items-center justify-center shadow-sm transition transform active:scale-95">
+                                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                                    </button>
+                                </div>
+                                <div id="live-word-hint" class="text-xs text-[#CFC7B6] mt-1.5">
+                                    Follow the mentor’s instructions or build a word to check
+                                </div>
+                            </div>
+
+                            <button id="btn-check-word" onclick="handleWorkspaceAction()" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[#3F6E58] hover:bg-[#2E5744] text-white font-extrabold text-sm shadow-sm transition transform active:scale-95 flex items-center justify-center gap-2">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Check the build</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ПАЛИТРА ДЕТАЛЕЙ КОНСТРУКТОРА -->
+                    <div class="bg-white rounded-3xl border border-[#E5DFD2] p-4 sm:p-5 shadow-2xs">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs sm:text-sm font-extrabold text-[#1F2421]">Palette of word-building morphemes (click or drag)</h3>
+                            <span class="text-[11px] text-[#8A8F8B] hidden sm:inline">3 and 4 letters • prefixes • suffixes</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                            <div class="p-3.5 rounded-2xl bg-[#EAF1F8]/60 border border-[#26547C]/15">
+                                <div class="text-[11px] font-extrabold text-[#26547C] uppercase tracking-wider mb-2">1. Prefixes (start of word)</div>
+                                <div id="palette-prefixes" class="flex flex-wrap gap-1.5" dir="rtl"></div>
+                            </div>
+
+                            <div class="p-3.5 rounded-2xl bg-[#E9F3EE]/60 border border-[#2E6F52]/15">
+                                <div class="text-[11px] font-extrabold text-[#2E6F52] uppercase tracking-wider mb-2">2. Insertions inside the root (Matres lectionis)</div>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <div>
+                                        <div class="text-[10px] font-semibold text-[#2E6F52] mb-1">After letter 1 (ins.1):</div>
+                                        <div id="palette-infix1" class="flex gap-1.5" dir="rtl"></div>
+                                    </div>
+                                    <div>
+                                        <div class="text-[10px] font-semibold text-[#2E6F52] mb-1">After letter 2 / 3 (ins.2):</div>
+                                        <div id="palette-infix2" class="flex gap-1.5" dir="rtl"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="p-3.5 rounded-2xl bg-[#FCF3E6]/60 border border-[#B8741E]/15">
+                                <div class="text-[11px] font-extrabold text-[#B8741E] uppercase tracking-wider mb-2">3. Endings and suffixes (end of word)</div>
+                                <div id="palette-suffixes" class="flex flex-wrap gap-1.5" dir="rtl"></div>
+                            </div>
+
+                            <div class="p-3.5 rounded-2xl bg-[#F9EAE6]/50 border border-[#C2593F]/15">
+                                <div class="text-[11px] font-extrabold text-[#C2593F] uppercase tracking-wider mb-2">4. Vowel pattern (sound)</div>
+                                <div class="grid grid-cols-2 gap-1.5" id="vowel-schemes-buttons"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- КОНТЕЙНЕР 2: РЕЖИМ «РАЗБЕРИ СЛОВО» (ДЕКОНСТРУКТОР) -->
+                <div id="arena-deconstructor-wrapper" class="hidden flex-col gap-4">
+                    <div class="bg-white rounded-3xl border border-[#E5DFD2] p-5 sm:p-7 shadow-2xs">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <div>
+                                <span class="inline-flex items-center gap-1.5 text-xs font-bold text-[#C2593F] bg-[#F9EAE6] px-3 py-1 rounded-full">
+                                    Reverse morpheme analysis
+                                </span>
+                                <h2 class="text-lg sm:text-xl font-extrabold text-[#1F2421] mt-1.5">Identify the root and grammatical morphemes</h2>
+                            </div>
+                            <button onclick="nextDeconstructWord()" class="px-3.5 py-2 rounded-xl bg-[#F2EFE7] hover:bg-[#E5DFD2] text-[#1F2421] text-xs font-bold transition">
+                                Another word ↻
+                            </button>
+                        </div>
+
+                        <div class="bg-[#1F2421] text-[#F8F6F1] rounded-2xl p-6 text-center shadow-sm mb-5">
+                            <div class="text-xs text-[#B5AC99] uppercase tracking-wider font-semibold">Word from the dictionary of Level <span id="dec-lvl-num">1</span> (no color hints):</div>
+                            <div class="flex items-center justify-center gap-3 my-3">
+                                <div id="dec-target-word" class="hebrew-serif text-5xl sm:text-6xl font-black tracking-wide bg-white/10 px-7 py-2.5 rounded-2xl">
+                                    מִכְתָּב
+                                </div>
+                                <button onclick="speakDeconstructWord()" title="Listen to the word" class="w-12 h-12 rounded-2xl bg-[#C2593F] hover:bg-[#A94830] text-white flex items-center justify-center shadow-sm transition">
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                                </button>
+                            </div>
+                            <div id="dec-target-meaning" class="text-sm sm:text-base font-bold text-[#E9C46A]">
+                                Meaning: “letter (mail)”
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+                            <div class="p-4 rounded-2xl bg-[#F8F6F1] border border-[#E5DFD2]">
+                                <label class="block text-xs font-extrabold text-[#1F2421] uppercase tracking-wider mb-2">
+                                    1. Choose the root (Shoresh):
+                                </label>
+                                <div id="dec-root-options" class="flex flex-wrap gap-2" dir="rtl"></div>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-[#EAF1F8]/60 border border-[#26547C]/15">
+                                <label class="block text-xs font-extrabold text-[#26547C] uppercase tracking-wider mb-2">
+                                    2. Prefix at the start of the word:
+                                </label>
+                                <div id="dec-prefix-options" class="flex flex-wrap gap-1.5" dir="rtl"></div>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-[#E9F3EE]/60 border border-[#2E6F52]/15">
+                                <label class="block text-xs font-extrabold text-[#2E6F52] uppercase tracking-wider mb-2">
+                                    3. Inner insertion (ו / י):
+                                </label>
+                                <div id="dec-infix-options" class="flex flex-wrap gap-2"></div>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-[#FCF3E6]/60 border border-[#B8741E]/15">
+                                <label class="block text-xs font-extrabold text-[#B8741E] uppercase tracking-wider mb-2">
+                                    4. Ending / suffix:
+                                </label>
+                                <div id="dec-suffix-options" class="flex flex-wrap gap-1.5" dir="rtl"></div>
+                            </div>
+                        </div>
+
+                        <div id="dec-feedback-box" class="hidden mb-4 p-4 rounded-2xl border"></div>
+
+                        <div class="flex flex-wrap items-center justify-end gap-3">
+                            <button id="btn-dec-check" onclick="checkDeconstructAnswer()" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#3F6E58] hover:bg-[#2E5744] text-white font-extrabold text-sm shadow-2xs transition">
+                                Check analysis
+                            </button>
+                            <button id="btn-dec-next" onclick="nextDeconstructWord()" class="hidden w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#C2593F] hover:bg-[#A94830] text-white font-extrabold text-sm shadow-2xs transition">
+                                Next word →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- ===================================================================== -->
+        <!-- РЕЖИМ 3: ЭКЗАМЕН                                                      -->
+        <!-- ===================================================================== -->
+        <section id="view-exam" class="hidden flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6">
+            <div id="exam-intro-card" class="bg-white rounded-3xl border border-[#E5DFD2] p-6 sm:p-10 shadow-2xs text-center">
+                <div class="w-16 h-16 rounded-2xl bg-[#FCF3E6] text-[#B8741E] flex items-center justify-center mx-auto mb-4 border border-[#B8741E]/20">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-black text-[#1F2421]">Final exam • <span id="exam-intro-level-name" class="text-[#C2593F]">Level 1 (Beginner)</span></h2>
+                <p class="text-sm text-[#5B615D] max-w-xl mx-auto mt-2">
+                    A set of <strong>10 practical tasks</strong>: live word building from 3- and 4-letter roots in a mini-constructor and morpheme analysis with audio.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-xl mx-auto my-6 text-left">
+                    <div class="p-3.5 rounded-2xl bg-[#F8F6F1] border border-[#E5DFD2]">
+                        <div class="text-xs font-bold text-[#8A8F8B] uppercase">Tasks</div>
+                        <div class="text-lg font-extrabold text-[#1F2421] mt-0.5">10 questions</div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-[#F8F6F1] border border-[#E5DFD2]">
+                        <div class="text-xs font-bold text-[#8A8F8B] uppercase">Pass mark</div>
+                        <div class="text-lg font-extrabold text-[#2E6F52] mt-0.5">80% (8 of 10)</div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-[#F8F6F1] border border-[#E5DFD2]">
+                        <div class="text-xs font-bold text-[#8A8F8B] uppercase">Your record</div>
+                        <div id="exam-best-record" class="text-lg font-extrabold text-[#C2593F] mt-0.5">No attempts</div>
+                    </div>
+                </div>
+
+                <button onclick="startExam()" class="px-8 py-4 rounded-2xl bg-[#C2593F] hover:bg-[#A94830] text-white font-extrabold text-base shadow-sm transition transform active:scale-95">
+                    Start exam →
+                </button>
+            </div>
+
+            <div id="exam-active-card" class="hidden bg-white rounded-3xl border border-[#E5DFD2] p-5 sm:p-8 shadow-2xs">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#F2EFE7] mb-6">
+                    <div class="flex items-center gap-3">
+                        <span id="exam-q-counter" class="px-3 py-1 rounded-xl bg-[#1F2421] text-white text-xs font-extrabold">Question 1 of 10</span>
+                        <span id="exam-q-type-badge" class="px-3 py-1 rounded-xl bg-[#F9EAE6] text-[#C2593F] text-xs font-bold">Practical build</span>
+                    </div>
+                    <div class="flex items-center gap-4 text-xs font-bold">
+                        <span class="text-[#2E6F52]">Points: <span id="exam-score-live">0</span></span>
+                        <span class="text-[#5B615D]">Time: <span id="exam-timer">00:00</span></span>
+                    </div>
+                </div>
+
+                <div id="exam-question-body"></div>
+                <div id="exam-feedback-box" class="hidden mt-5 p-4 rounded-2xl border"></div>
+
+                <div class="mt-6 pt-4 border-t border-[#F2EFE7] flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <button onclick="abortExam()" class="text-xs font-semibold text-[#8A8F8B] hover:text-[#C2593F] transition">
+                            Quit exam
+                        </button>
+                        <button id="btn-exam-coin-hint" onclick="buyExamHint()" class="px-3 py-1.5 rounded-xl bg-[#FCF3E6] hover:bg-[#F7E8D0] text-[#B8741E] text-xs font-extrabold border border-[#B8741E]/25 transition">
+                            Hint (10 coins)
+                        </button>
+                    </div>
+                    <div class="flex gap-2">
+                        <button id="btn-exam-submit" onclick="submitExamAnswer()" class="px-6 py-3 rounded-xl bg-[#3F6E58] hover:bg-[#2E5744] text-white font-extrabold text-sm shadow-2xs transition">
+                            Answer
+                        </button>
+                        <button id="btn-exam-next" onclick="nextExamQuestion()" class="hidden px-6 py-3 rounded-xl bg-[#C2593F] hover:bg-[#A94830] text-white font-extrabold text-sm shadow-2xs transition">
+                            Next question →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="exam-result-card" class="hidden bg-white rounded-3xl border border-[#E5DFD2] p-6 sm:p-10 shadow-2xs text-center">
+                <div id="exam-result-icon" class="w-16 h-16 rounded-2xl bg-[#E9F3EE] text-[#2E6F52] flex items-center justify-center mx-auto mb-3"></div>
+                <h2 id="exam-result-title" class="text-2xl sm:text-3xl font-black text-[#1F2421]">Exam passed!</h2>
+                <p id="exam-result-subtitle" class="text-sm text-[#5B615D] mt-1">Excellent command of Hebrew word-building patterns.</p>
+
+                <div class="my-6 inline-flex items-center gap-6 bg-[#F8F6F1] px-8 py-4 rounded-2xl border border-[#E5DFD2]">
+                    <div>
+                        <div class="text-xs font-bold text-[#8A8F8B] uppercase">Result</div>
+                        <div id="exam-final-score" class="text-3xl font-black text-[#2E6F52]">9 / 10</div>
+                    </div>
+                    <div class="h-10 w-px bg-[#E5DFD2]"></div>
+                    <div>
+                        <div class="text-xs font-bold text-[#8A8F8B] uppercase">Time</div>
+                        <div id="exam-final-time" class="text-3xl font-black text-[#1F2421]">01:45</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-3 mt-4">
+                    <button onclick="startExam()" class="px-6 py-3 rounded-xl bg-[#1F2421] text-white font-bold text-sm hover:bg-[#323834] transition">
+                        Try again ↻
+                    </button>
+                    <button id="btn-exam-levelup" onclick="promoteToNextLevel()" class="px-6 py-3 rounded-xl bg-[#3F6E58] text-white font-extrabold text-sm hover:bg-[#2E5744] shadow-2xs transition">
+                        Go to the next level →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- РЕЖИМ 4: КАТАЛОГ 619 ЧАСТОТНЫХ КОРНЕЙ ИВРИТА                          -->
+        <!-- ===================================================================== -->
+        <section id="view-roots100" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="bg-white rounded-3xl border border-[#E5DFD2] p-5 sm:p-6 shadow-2xs mb-5">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-[#1F2421]">619 key Hebrew roots (שורשים)</h2>
+                        <p class="text-xs sm:text-sm text-[#5B615D] mt-1">Including 3-letter and 4-letter roots (Meruba’im). Click a root to open it in the constructor.</p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input type="text" id="root-search" oninput="filterRoots100()" placeholder="Search by meaning or letters..." class="px-3.5 py-2 rounded-xl border border-[#D2C9B8] text-xs sm:text-sm focus:outline-none focus:border-[#C2593F]">
+                        <select id="root-level-filter" onchange="filterRoots100()" class="px-3.5 py-2 rounded-xl border border-[#D2C9B8] text-xs sm:text-sm bg-white">
+                            <option value="all">All levels (1–4)</option>
+                            <option value="detailed">Full quests (28)</option>
+                            <option value="quad">4-letter roots (מרובעים)</option>
+                            <option value="1">Level 1: Beginner</option>
+                            <option value="2">Level 2: Basic</option>
+                            <option value="3">Level 3: Advanced</option>
+                            <option value="4">Level 4: Master</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div id="roots-100-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- РЕЖИМ 5: ИГРОВАЯ ЛАБОРАТОРИЯ (4 МИНИ-ИГРЫ)                            -->
+        <!-- ===================================================================== -->
+        <section id="view-games" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6">
+            <div id="games-lobby">
+                <div class="bg-white rounded-3xl border border-[#E5DFD2] p-6 sm:p-8 shadow-2xs mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#B8741E] bg-[#FCF3E6] px-3 py-1 rounded-full mb-2">
+                            <span>Word-building game lab</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-black text-[#1F2421]">Train the root in a game</h2>
+                        <p class="text-xs sm:text-sm text-[#5B615D] mt-1">
+                            Earn coins, set records and develop instant recognition of Hebrew roots. Difficulty adapts to the level chosen in the side menu.
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 bg-[#1F2421] text-[#F8F6F1] px-5 py-3.5 rounded-2xl shadow-sm shrink-0">
+                        <div class="w-10 h-10 rounded-xl bg-[#FCF3E6]/15 text-[#E9C46A] flex items-center justify-center">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/></svg>
+                        </div>
+                        <div>
+                            <div class="text-[10px] uppercase tracking-wider text-[#B5AC99] font-bold">Coin balance</div>
+                            <div id="lobby-coins-count" class="text-2xl font-black text-[#E9C46A]">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Игра 1 -->
+                    <div class="bg-white rounded-3xl border border-[#E5DFD2] hover:border-[#26547C] p-6 shadow-2xs hover:shadow-sm transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="w-12 h-12 rounded-2xl bg-[#EAF1F8] text-[#26547C] flex items-center justify-center">
+                                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                                </span>
+                                <span id="best-game-sniper" class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#F2EFE7] text-[#5B615D]">Record: 0</span>
+                            </div>
+                            <h3 class="text-lg font-black text-[#1F2421]">1. Root Hunter</h3>
+                            <p class="text-xs text-[#5B615D] mt-1.5 leading-relaxed">
+                                A word “overgrown” with prefixes and suffixes appears on the screen without vowel points. Click only on the <strong>root letters</strong>, cutting away the grammatical morphemes.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-[#F2EFE7]">
+                            <div class="text-[11px] font-semibold text-[#26547C] mb-3">60 seconds • Streaks and time bonus</div>
+                            <button onclick="startMiniGame('sniper')" class="w-full py-3 rounded-xl bg-[#26547C] hover:bg-[#1D4160] text-white font-extrabold text-sm shadow-2xs transition">
+                                Play →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Игра 2 -->
+                    <div class="bg-white rounded-3xl border border-[#E5DFD2] hover:border-[#C2593F] p-6 shadow-2xs hover:shadow-sm transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="w-12 h-12 rounded-2xl bg-[#F9EAE6] text-[#C2593F] flex items-center justify-center">
+                                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                                </span>
+                                <span id="best-game-odd" class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#F2EFE7] text-[#5B615D]">Record: 0</span>
+                            </div>
+                            <h3 class="text-lg font-black text-[#1F2421]">2. Family or stranger?</h3>
+                            <p class="text-xs text-[#5B615D] mt-1.5 leading-relaxed">
+                                You see 4 words: three are relatives from one root, and the fourth hides behind a similar prefix. Find the “stranger”.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-[#F2EFE7]">
+                            <div class="text-[11px] font-semibold text-[#C2593F] mb-3">3 lives • 10 speed rounds</div>
+                            <button onclick="startMiniGame('odd')" class="w-full py-3 rounded-xl bg-[#C2593F] hover:bg-[#A94830] text-white font-extrabold text-sm shadow-2xs transition">
+                                Play →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Игра 3 -->
+                    <div class="bg-white rounded-3xl border border-[#E5DFD2] hover:border-[#2E6F52] p-6 shadow-2xs hover:shadow-sm transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="w-12 h-12 rounded-2xl bg-[#E9F3EE] text-[#2E6F52] flex items-center justify-center">
+                                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg>
+                                </span>
+                                <span id="best-game-alchemist" class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#F2EFE7] text-[#5B615D]">Record: 0</span>
+                            </div>
+                            <h3 class="text-lg font-black text-[#1F2421]">3. Word Alchemist</h3>
+                            <p class="text-xs text-[#5B615D] mt-1.5 leading-relaxed">
+                                Blitz build: you get a root and a palette of morphemes. In 60 seconds, forge as many real words of this family as you can.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-[#F2EFE7]">
+                            <div class="text-[11px] font-semibold text-[#2E6F52] mb-3">+5 sec for each word • Combo x2</div>
+                            <button onclick="startMiniGame('alchemist')" class="w-full py-3 rounded-xl bg-[#3F6E58] hover:bg-[#2E5744] text-white font-extrabold text-sm shadow-2xs transition">
+                                Play →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Игра 4 -->
+                    <div class="bg-white rounded-3xl border border-[#E5DFD2] hover:border-[#B8741E] p-6 shadow-2xs hover:shadow-sm transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="w-12 h-12 rounded-2xl bg-[#FCF3E6] text-[#B8741E] flex items-center justify-center">
+                                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+                                </span>
+                                <span id="best-game-snake" class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#F2EFE7] text-[#5B615D]">Record: 0</span>
+                            </div>
+                            <h3 class="text-lg font-black text-[#1F2421]">4. Morpheme Snake</h3>
+                            <p class="text-xs text-[#5B615D] mt-1.5 leading-relaxed">
+                                Steer the chain across the field (arrows / WASD / swipe) and collect the <strong>word’s needed morphemes</strong> (prefix, root, insertions, ending), dodging the traps.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-[#F2EFE7]">
+                            <div class="text-[11px] font-semibold text-[#B8741E] mb-3">Build a body from morphemes • 3 lives</div>
+                            <button onclick="startMiniGame('snake')" class="w-full py-3 rounded-xl bg-[#B8741E] hover:bg-[#9B6016] text-white font-extrabold text-sm shadow-2xs transition">
+                                Play →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Активная игровая арена -->
+            <div id="games-arena" class="hidden bg-white rounded-3xl border border-[#E5DFD2] p-5 sm:p-8 shadow-2xs">
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#F2EFE7] mb-6">
+                    <div class="flex items-center gap-2.5">
+                        <button onclick="exitMiniGame()" class="px-3 py-1.5 rounded-xl bg-[#F2EFE7] hover:bg-[#E5DFD2] text-[#1F2421] text-xs font-bold transition">
+                            ← To the games lobby
+                        </button>
+                        <h3 id="game-active-title" class="text-base sm:text-lg font-black text-[#1F2421]">Root Hunter</h3>
+                    </div>
+                    <div class="flex items-center gap-3 text-xs sm:text-sm font-extrabold">
+                        <span id="game-hud-lives" class="hidden inline-flex items-center gap-1"></span>
+                        <span id="game-hud-streak" class="px-2.5 py-1 rounded-lg bg-[#FCF3E6] text-[#B8741E]">Streak: 0</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-[#E9F3EE] text-[#2E6F52]">Score: <span id="game-hud-score">0</span></span>
+                        <button id="btn-game-buy-time" onclick="buyGameExtraTime()" title="Add +15 seconds for 15 coins" class="px-2.5 py-1 rounded-lg bg-[#E9C46A] hover:bg-[#DFB654] text-[#1F2421] text-xs font-extrabold transition">
+                            +15s (15 coins)
+                        </button>
+                        <span id="game-hud-timer-box" class="px-2.5 py-1 rounded-lg bg-[#1F2421] text-[#F8F6F1]"><span id="game-hud-timer">60</span>s</span>
+                    </div>
+                </div>
+
+                <div id="game-stage-body"></div>
+            </div>
+
+            <!-- Итоги раунда мини-игры -->
+            <div id="games-gameover" class="hidden bg-white rounded-3xl border border-[#E5DFD2] p-6 sm:p-10 shadow-2xs text-center">
+                <div class="w-16 h-16 rounded-2xl bg-[#FCF3E6] text-[#B8741E] flex items-center justify-center mx-auto mb-3">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                </div>
+                <h2 id="gameover-title" class="text-2xl sm:text-3xl font-black text-[#1F2421]">Round complete!</h2>
+                <p id="gameover-subtitle" class="text-sm text-[#5B615D] mt-1">Great training for your morpheme sense.</p>
+
+                <div class="my-6 inline-flex flex-wrap justify-center items-center gap-6 bg-[#F8F6F1] px-8 py-4 rounded-2xl border border-[#E5DFD2]">
+                    <div>
+                        <div class="text-xs font-bold text-[#8A8F8B] uppercase">Points scored</div>
+                        <div id="gameover-score" class="text-3xl font-black text-[#26547C]">0</div>
+                    </div>
+                    <div class="h-10 w-px bg-[#E5DFD2]"></div>
+                    <div>
+                        <div class="text-xs font-bold text-[#8A8F8B] uppercase">Earned</div>
+                        <div id="gameover-coins" class="text-3xl font-black text-[#B8741E]">+0 coins</div>
+                    </div>
+                    <div class="h-10 w-px bg-[#E5DFD2]"></div>
+                    <div>
+                        <div class="text-xs font-bold text-[#8A8F8B] uppercase">Best record</div>
+                        <div id="gameover-best" class="text-3xl font-black text-[#2E6F52]">0</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-3 mt-4">
+                    <button onclick="restartCurrentMiniGame()" class="px-6 py-3 rounded-xl bg-[#C2593F] hover:bg-[#A94830] text-white font-extrabold text-sm shadow-2xs transition">
+                        Play again ↻
+                    </button>
+                    <button onclick="exitMiniGame()" class="px-6 py-3 rounded-xl bg-[#F2EFE7] hover:bg-[#E5DFD2] text-[#1F2421] font-bold text-sm transition">
+                        Choose another game
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- РЕЖИМ 6: ИНТЕРАКТИВНЫЙ СЛОВАРЬ СЛОВ И КОРНЕЙ С ПОИСКОМ                -->
+        <!-- ===================================================================== -->
+        <section id="view-dictionary" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="bg-white rounded-3xl border border-[#E5DFD2] p-5 sm:p-7 shadow-2xs mb-5">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#26547C] bg-[#EAF1F8] px-3 py-1 rounded-full mb-2">
+                            <span>Hebrew word-building dictionary</span>
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-black text-[#1F2421]">Smart dictionary by word, root and translation</h2>
+                        <p class="text-xs sm:text-sm text-[#5B615D] mt-1">
+                            Search in English or Hebrew (with or without vowel points), listen to pronunciation, analyze morphemes and load any root into the constructor.
+                        </p>
+                    </div>
+
+                    <!-- Статистика словаря (фактические цифры) -->
+                    <div class="flex items-center gap-4 bg-[#F8F6F1] border border-[#E5DFD2] px-5 py-3.5 rounded-2xl shrink-0">
+                        <div>
+                            <div class="text-[10px] font-bold uppercase text-[#8A8F8B]">Total in base</div>
+                            <div id="dict-total-badge" class="text-base sm:text-lg font-black text-[#1F2421]">7 123 word forms</div>
+                        </div>
+                        <div class="h-8 w-px bg-[#E5DFD2]"></div>
+                        <div>
+                            <div class="text-[10px] font-bold uppercase text-[#8A8F8B]">Target B2–C1</div>
+                            <div class="text-base sm:text-lg font-black text-[#2E6F52]">~6 500</div>
+                        </div>
+                        <div class="h-8 w-px bg-[#E5DFD2]"></div>
+                        <div>
+                            <div class="text-[10px] font-bold uppercase text-[#8A8F8B]">Found</div>
+                            <div id="dict-found-badge" class="text-base sm:text-lg font-black text-[#C2593F]">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Панель поиска и фильтров -->
+                <div class="mt-5 grid grid-cols-1 md:grid-cols-12 gap-3">
+                    <div class="md:col-span-6 relative">
+                        <input type="text" id="dict-search-input" oninput="renderDictionary()"
+                               placeholder="Enter a Hebrew word (מכתב), a root (כ-ת-ב) or a translation (letter, doctor, computer)..."
+                               class="w-full pl-10 pr-9 py-3 rounded-2xl border border-[#D2C9B8] focus:border-[#C2593F] text-sm font-medium focus:outline-none transition bg-[#F8F6F1]/50 focus:bg-white">
+                        <span class="absolute left-3.5 top-3.5 text-[#8A8F8B]">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                        </span>
+                        <button onclick="clearDictionarySearch()" title="Clear search" class="absolute right-3 top-3 text-[#8A8F8B] hover:text-[#1F2421] text-xs font-bold px-1.5 py-0.5 rounded">
+                            ✕
+                        </button>
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <select id="dict-category-filter" onchange="renderDictionary()" class="w-full px-3.5 py-3 rounded-2xl border border-[#D2C9B8] text-xs sm:text-sm font-semibold bg-white focus:border-[#C2593F] focus:outline-none">
+                            <option value="all">All topics</option>
+                            <option value="speech">Speech, science, text</option>
+                            <option value="action">Action and movement</option>
+                            <option value="daily">Everyday life, work, society</option>
+                            <option value="nature">Nature, time, qualities</option>
+                        </select>
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <select id="dict-level-filter" onchange="renderDictionary()" class="w-full px-3.5 py-3 rounded-2xl border border-[#D2C9B8] text-xs sm:text-sm font-semibold bg-white focus:border-[#C2593F] focus:outline-none">
+                            <option value="all">All levels (1–4)</option>
+                            <option value="1">Level 1 (A1)</option>
+                            <option value="2">Level 2 (A2)</option>
+                            <option value="3">Level 3 (B1)</option>
+                            <option value="4">Level 4 (B2/C1)</option>
+                        </select>
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <select id="dict-type-filter" onchange="renderDictionary()" class="w-full px-3.5 py-3 rounded-2xl border border-[#D2C9B8] text-xs sm:text-sm font-semibold bg-white focus:border-[#C2593F] focus:outline-none">
+                            <option value="all">All words</option>
+                            <option value="detailed">With full analysis (182)</option>
+                            <option value="quad">4-letter roots</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Быстрый фильтр по буквам алфавита иврита (Алеф-Бет) -->
+                <div class="mt-4 pt-3.5 border-t border-[#F2EFE7]">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[11px] font-bold text-[#8A8F8B] uppercase tracking-wider">Filter by the 1st root letter (א–ת):</span>
+                        <button onclick="setDictLetterFilter('')" id="dict-letter-clear" class="hidden text-[11px] font-bold text-[#C2593F] hover:underline">
+                            Reset letter ✕
+                        </button>
+                    </div>
+                    <div id="dict-alphabet-bar" dir="rtl" class="flex flex-wrap gap-1"></div>
+                </div>
+            </div>
+
+            <!-- Результаты поиска словаря -->
+            <div id="dict-results-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+            <!-- Пагинация / Показать ещё -->
+            <div id="dict-load-more-wrap" class="hidden mt-6 text-center">
+                <button onclick="loadMoreDictionaryItems()" class="px-6 py-3 rounded-2xl bg-[#1F2421] hover:bg-[#323834] text-white text-xs sm:text-sm font-extrabold shadow-2xs transition">
+                    Show more words ↓
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- ПОДКЛЮЧЕНИЕ МОДУЛЬНЫХ СКРИПТОВ В СТРОГОМ ПОРЯДКЕ -->
+    <script src="js/icons.js"></script>
+    <script src="js/data-morphemes.js"></script>
+    <script src="js/data-roots.js"></script>
+    <script src="js/data-lessons.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/constructor.js"></script>
+    <script src="js/deconstructor.js"></script>
+    <script src="js/exam.js"></script>
+    <script src="js/games.js"></script>
+    <script src="js/dictionary.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
