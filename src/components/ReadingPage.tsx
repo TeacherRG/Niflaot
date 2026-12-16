@@ -716,7 +716,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
             </>
           ) : null}
           {haazinu && <p className="ac-lead">{t('reading.haazinuAbout')}</p>}
-          {rambanLetter && <p className="ac-lead">{t(letter!.lead)}</p>}
+          {letter?.lead && <p className="ac-lead">{t(letter.lead)}</p>}
           {level === 'none' && (
             <p className="rd-note">
               {t('reading.noLetters')} <a href="#/letters">{t('abc.title')}</a>
@@ -1216,7 +1216,8 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
             </a>
           </p>
         )}
-        {source && (
+        {/* the Ten Commandments — no line: the text is public domain and named in «О проекте» (owner, 16.12.2026) */}
+        {source?.title && (
           <p className="rd-credit">
             {t('reading.credit')}{' '}
             <a href={source.url} target="_blank" rel="noopener">

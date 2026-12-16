@@ -411,7 +411,7 @@ let textsGloss = 0;
   for (const x of READING_TEXTS) {
     if (x.id === 'ramban') continue;
     const d = JSON.parse(readFileSync(`public/reading/${x.file}.json`, 'utf8')) as { verses: string[]; gloss: Record<string, string[][]>; titleHe: string; source: string; sourceTitle: string };
-    if (!d.verses?.length || !d.titleHe || !d.source || !d.sourceTitle) errors.push(`${x.id}: нет текста, названия или источника`);
+    if (!d.verses?.length || !d.titleHe || (x.id !== 'dibrot' && (!d.source || !d.sourceTitle))) errors.push(`${x.id}: нет текста, названия или источника`);
     d.verses.forEach((v, i) => {
       for (const w of v.split(/\s+/)) {
         if (!/[\u05D0-\u05EA]/.test(w) || /["'\u05F3\u05F4]/.test(w)) continue;

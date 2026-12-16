@@ -1,0 +1,6575 @@
+[
+ {
+  "head": "כָּתַב",
+  "root": "כתב",
+  "ru": "писать",
+  "en": "to write",
+  "de": "schreiben",
+  "inf": "לִכְתּוֹב"
+ },
+ {
+  "head": "כָּתַב",
+  "root": "כתב",
+  "ru": "писать",
+  "en": "to write",
+  "de": "schreiben",
+  "inf": "לִכְתּוֹב"
+ },
+ {
+  "head": "כָּתַב",
+  "root": "כתב",
+  "ru": "писать",
+  "en": "to write",
+  "de": "schreiben",
+  "inf": "לִכְתּוֹב"
+ },
+ {
+  "head": "כְּתִיבָה",
+  "root": "כתב",
+  "ru": "письмо, писание; правописание",
+  "en": "writing; spelling",
+  "de": "Schreiben; Schreibweise"
+ },
+ {
+  "head": "כְּתוֹבֶת",
+  "root": "כתב",
+  "ru": "адрес; надпись",
+  "en": "address; inscription",
+  "de": "Adresse; Inschrift"
+ },
+ {
+  "head": "כַּתְבָן",
+  "root": "כתב",
+  "ru": "машинистка, наборщик; переписчик",
+  "en": "typist; copyist",
+  "de": "Schreibkraft; Abschreiber"
+ },
+ {
+  "head": "מִכְתָּב",
+  "root": "כתב",
+  "ru": "письмо",
+  "en": "letter",
+  "de": "Brief"
+ },
+ {
+  "head": "הִתְכַּתְּבוּת",
+  "root": "כתב",
+  "ru": "переписка",
+  "en": "correspondence",
+  "de": "Briefwechsel"
+ },
+ {
+  "head": "לָמַד",
+  "root": "למד",
+  "ru": "учиться, изучать",
+  "en": "to learn, to study",
+  "de": "lernen",
+  "inf": "לִלְמוֹד"
+ },
+ {
+  "head": "לָמַד",
+  "root": "למד",
+  "ru": "учиться, изучать",
+  "en": "to learn, to study",
+  "de": "lernen",
+  "inf": "לִלְמוֹד"
+ },
+ {
+  "head": "לִמּוּד",
+  "root": "למד",
+  "ru": "учеба, изучение",
+  "en": "study, learning",
+  "de": "Lernen, Studium"
+ },
+ {
+  "head": "לָמַד",
+  "root": "למד",
+  "ru": "учиться, изучать",
+  "en": "to learn, to study",
+  "de": "lernen",
+  "inf": "לִלְמוֹד"
+ },
+ {
+  "head": "תַּלְמִיד",
+  "root": "למד",
+  "ru": "ученик",
+  "en": "student, pupil",
+  "de": "Schüler"
+ },
+ {
+  "head": "שָׁמַר",
+  "root": "שמר",
+  "ru": "охранять, беречь, соблюдать",
+  "en": "to guard, to keep, to observe",
+  "de": "bewachen, bewahren, einhalten",
+  "inf": "לִשְׁמוֹר"
+ },
+ {
+  "head": "שָׁמוּר",
+  "root": "שמר",
+  "ru": "сохраненный, хранимый; забронированный",
+  "en": "kept, preserved; reserved",
+  "de": "bewahrt; reserviert"
+ },
+ {
+  "head": "שָׁמַר",
+  "root": "שמר",
+  "ru": "охранять, беречь, соблюдать",
+  "en": "to guard, to keep, to observe",
+  "de": "bewachen, bewahren, einhalten",
+  "inf": "לִשְׁמוֹר"
+ },
+ {
+  "head": "פָּתַח",
+  "root": "פתח",
+  "ru": "открывать",
+  "en": "to open",
+  "de": "öffnen",
+  "inf": "לִפְתּוֹחַ"
+ },
+ {
+  "head": "פָּתַח",
+  "root": "פתח",
+  "ru": "открывать",
+  "en": "to open",
+  "de": "öffnen",
+  "inf": "לִפְתּוֹחַ"
+ },
+ {
+  "head": "פְּתִיחָה",
+  "root": "פתח",
+  "ru": "открытие; вступление",
+  "en": "opening; introduction",
+  "de": "Eröffnung; Einleitung"
+ },
+ {
+  "head": "הִתְפַּתְּחוּת",
+  "root": "פתח",
+  "ru": "развитие",
+  "en": "development",
+  "de": "Entwicklung"
+ },
+ {
+  "head": "הִתְפַּתֵּחַ",
+  "root": "פתח",
+  "ru": "развиваться",
+  "en": "to develop",
+  "de": "sich entwickeln",
+  "inf": "לְהִתְפַּתֵּחַ"
+ },
+ {
+  "head": "אָכַל",
+  "root": "אכל",
+  "ru": "есть",
+  "en": "to eat",
+  "de": "essen",
+  "inf": "לֶאֱכוֹל"
+ },
+ {
+  "head": "אָכַל",
+  "root": "אכל",
+  "ru": "есть",
+  "en": "to eat",
+  "de": "essen",
+  "inf": "לֶאֱכוֹל"
+ },
+ {
+  "head": "אָכַל",
+  "root": "אכל",
+  "ru": "есть",
+  "en": "to eat",
+  "de": "essen",
+  "inf": "לֶאֱכוֹל"
+ },
+ {
+  "head": "אַכְלָן",
+  "root": "אכל",
+  "ru": "обжора, едок",
+  "en": "glutton, big eater",
+  "de": "Vielfraß"
+ },
+ {
+  "head": "סִפּוּר",
+  "root": "ספר",
+  "ru": "рассказ, история",
+  "en": "story",
+  "de": "Geschichte, Erzählung"
+ },
+ {
+  "head": "סִפְרִיָּה",
+  "root": "ספר",
+  "ru": "библиотека",
+  "en": "library",
+  "de": "Bibliothek"
+ },
+ {
+  "head": "סַפְרָן",
+  "root": "ספר",
+  "ru": "библиотекарь",
+  "en": "librarian",
+  "de": "Bibliothekar"
+ },
+ {
+  "head": "סֵפֶר",
+  "root": "ספר",
+  "ru": "книга",
+  "en": "book",
+  "de": "Buch"
+ },
+ {
+  "head": "חָשַׁב",
+  "root": "חשב",
+  "ru": "думать",
+  "en": "to think",
+  "de": "denken",
+  "inf": "לַחְשׁוֹב"
+ },
+ {
+  "head": "חָשַׁב",
+  "root": "חשב",
+  "ru": "думать",
+  "en": "to think",
+  "de": "denken",
+  "inf": "לַחְשׁוֹב"
+ },
+ {
+  "head": "מַחְשֵׁב",
+  "root": "חשב",
+  "ru": "компьютер",
+  "en": "computer",
+  "de": "Computer"
+ },
+ {
+  "head": "מַחְשְׁבוֹן",
+  "root": "חשב",
+  "ru": "калькулятор",
+  "en": "calculator",
+  "de": "Taschenrechner"
+ },
+ {
+  "head": "חֲשִׁיבָה",
+  "root": "חשב",
+  "ru": "мышление",
+  "en": "thinking",
+  "de": "Denken"
+ },
+ {
+  "head": "מְכוֹנִית",
+  "root": "כון",
+  "ru": "автомобиль",
+  "en": "car",
+  "de": "Auto"
+ },
+ {
+  "head": "תָּכְנִית",
+  "root": "כון",
+  "ru": "программа, план; передача",
+  "en": "program, plan; broadcast",
+  "de": "Programm, Plan; Sendung"
+ },
+ {
+  "head": "כִּוֵּן",
+  "root": "כון",
+  "ru": "направлять, настраивать",
+  "en": "to direct, to aim, to adjust",
+  "de": "richten, einstellen",
+  "inf": "לְכַוֵּן"
+ },
+ {
+  "head": "כִּוּוּן",
+  "root": "כון",
+  "ru": "направление; настройка",
+  "en": "direction; adjustment",
+  "de": "Richtung; Einstellung"
+ },
+ {
+  "head": "עָבַר",
+  "root": "עבר",
+  "ru": "проходить, переходить",
+  "en": "to pass, to cross",
+  "de": "vorbeigehen, überqueren",
+  "inf": "לַעֲבוֹר"
+ },
+ {
+  "head": "עָבַר",
+  "root": "עבר",
+  "ru": "проходить, переходить",
+  "en": "to pass, to cross",
+  "de": "vorbeigehen, überqueren",
+  "inf": "לַעֲבוֹר"
+ },
+ {
+  "head": "עִבְרִית",
+  "root": "עבר",
+  "ru": "иврит",
+  "en": "Hebrew (language)",
+  "de": "Hebräisch"
+ },
+ {
+  "head": "הַעֲבָרָה",
+  "root": "עבר",
+  "ru": "передача; перевод (денег)",
+  "en": "transfer",
+  "de": "Übertragung; Überweisung"
+ },
+ {
+  "head": "הֶעֱבִיר",
+  "root": "עבר",
+  "ru": "передавать, переводить, переносить",
+  "en": "to transfer, to move",
+  "de": "übertragen, überweisen",
+  "inf": "לְהַעֲבִיר"
+ },
+ {
+  "head": "תְּקוּמָה",
+  "root": "קום",
+  "ru": "возрождение, восстановление",
+  "en": "revival, rebirth",
+  "de": "Wiedererstehung"
+ },
+ {
+  "head": "קָם",
+  "root": "קום",
+  "ru": "вставать",
+  "en": "to rise, to get up",
+  "de": "aufstehen",
+  "inf": "לָקוּם"
+ },
+ {
+  "head": "הֵקִים",
+  "root": "קום",
+  "ru": "основывать, создавать; поднимать",
+  "en": "to establish, to set up; to raise",
+  "de": "gründen, errichten; aufrichten",
+  "inf": "לְהָקִים"
+ },
+ {
+  "head": "הִתְקַדֵּם",
+  "root": "קדם",
+  "ru": "продвигаться",
+  "en": "to advance, to progress",
+  "de": "vorankommen",
+  "inf": "לְהִתְקַדֵּם"
+ },
+ {
+  "head": "הִתְקַדֵּם",
+  "root": "קדם",
+  "ru": "продвигаться",
+  "en": "to advance, to progress",
+  "de": "vorankommen",
+  "inf": "לְהִתְקַדֵּם"
+ },
+ {
+  "head": "מִתְקַדֵּם",
+  "root": "קדם",
+  "ru": "продвинутый",
+  "en": "advanced",
+  "de": "fortgeschritten"
+ },
+ {
+  "head": "הִתְקַדְּמוּת",
+  "root": "קדם",
+  "ru": "прогресс, продвижение",
+  "en": "progress, advancement",
+  "de": "Fortschritt"
+ },
+ {
+  "head": "קָדִימָה",
+  "root": "קדם",
+  "ru": "вперед",
+  "en": "forward",
+  "de": "vorwärts"
+ },
+ {
+  "head": "מֻקְדָּם",
+  "root": "קדם",
+  "ru": "ранний",
+  "en": "early",
+  "de": "früh"
+ },
+ {
+  "head": "מְתַרְגֵּם",
+  "root": "תרגם",
+  "ru": "переводчик",
+  "en": "translator",
+  "de": "Übersetzer"
+ },
+ {
+  "head": "תַּרְגּוּם",
+  "root": "תרגם",
+  "ru": "перевод",
+  "en": "translation",
+  "de": "Übersetzung"
+ },
+ {
+  "head": "מְתַרְגֵּם",
+  "root": "תרגם",
+  "ru": "переводчик",
+  "en": "translator",
+  "de": "Übersetzer"
+ },
+ {
+  "head": "טִלְפֵּן",
+  "root": "טלפן",
+  "ru": "звонить по телефону",
+  "en": "to phone, to call",
+  "de": "anrufen",
+  "inf": "לְטַלְפֵּן"
+ },
+ {
+  "head": "טִלְפֵּן",
+  "root": "טלפן",
+  "ru": "звонить по телефону",
+  "en": "to phone, to call",
+  "de": "anrufen",
+  "inf": "לְטַלְפֵּן"
+ },
+ {
+  "head": "טִלְפֵּן",
+  "root": "טלפן",
+  "ru": "звонить по телефону",
+  "en": "to phone, to call",
+  "de": "anrufen",
+  "inf": "לְטַלְפֵּן"
+ },
+ {
+  "head": "טֶלֶפוֹן",
+  "root": "טלפן",
+  "ru": "телефон",
+  "en": "telephone",
+  "de": "Telefon"
+ },
+ {
+  "head": "טִלְפֵּן",
+  "root": "טלפן",
+  "ru": "звонить по телефону",
+  "en": "to phone, to call",
+  "de": "anrufen",
+  "inf": "לְטַלְפֵּן"
+ },
+ {
+  "head": "טֶלֶפוֹן",
+  "root": "טלפן",
+  "ru": "телефон",
+  "en": "telephone",
+  "de": "Telefon"
+ },
+ {
+  "head": "נָפַל",
+  "root": "נפל",
+  "ru": "падать",
+  "en": "to fall",
+  "de": "fallen",
+  "inf": "לִנְפּוֹל"
+ },
+ {
+  "head": "נָפַל",
+  "root": "נפל",
+  "ru": "падать",
+  "en": "to fall",
+  "de": "fallen",
+  "inf": "לִנְפּוֹל"
+ },
+ {
+  "head": "נָפַל",
+  "root": "נפל",
+  "ru": "падать",
+  "en": "to fall",
+  "de": "fallen",
+  "inf": "לִנְפּוֹל"
+ },
+ {
+  "head": "מַעֲשִׂי",
+  "root": "עשה",
+  "ru": "практический",
+  "en": "practical",
+  "de": "praktisch"
+ },
+ {
+  "head": "עָשָׂה",
+  "root": "עשה",
+  "ru": "делать",
+  "en": "to do, to make",
+  "de": "tun, machen",
+  "inf": "לַעֲשׂוֹת"
+ },
+ {
+  "head": "תַּעֲשִׂיָּה",
+  "root": "עשה",
+  "ru": "промышленность",
+  "en": "industry",
+  "de": "Industrie"
+ },
+ {
+  "head": "מִחְשׁוּב",
+  "root": "מחשב",
+  "ru": "компьютеризация",
+  "en": "computerization",
+  "de": "Computerisierung"
+ },
+ {
+  "head": "מִחְשֵׁב",
+  "root": "מחשב",
+  "ru": "компьютеризировать",
+  "en": "to computerize",
+  "de": "computerisieren",
+  "inf": "לְמַחְשֵׁב"
+ },
+ {
+  "head": "מְמֻחְשָׁב",
+  "root": "מחשב",
+  "ru": "компьютеризированный",
+  "en": "computerized",
+  "de": "computerisiert"
+ },
+ {
+  "head": "הִתְמַחְשְׁבוּת",
+  "root": "מחשב",
+  "ru": "переход на компьютеры, цифровизация",
+  "en": "computerization, digitalization",
+  "de": "Digitalisierung"
+ },
+ {
+  "head": "הִשְׁתַּמֵּשׁ",
+  "root": "שמש",
+  "ru": "пользоваться, использовать",
+  "en": "to use",
+  "de": "benutzen",
+  "inf": "לְהִשְׁתַּמֵּשׁ"
+ },
+ {
+  "head": "מִשְׁתַּמֵּשׁ",
+  "root": "שמש",
+  "ru": "пользователь",
+  "en": "user",
+  "de": "Benutzer"
+ },
+ {
+  "head": "שִׁמּוּשִׁי",
+  "root": "שמש",
+  "ru": "полезный, прикладной",
+  "en": "useful, practical",
+  "de": "nützlich, praktisch"
+ },
+ {
+  "head": "בָּא",
+  "root": "בוא",
+  "ru": "приходить",
+  "en": "to come",
+  "de": "kommen",
+  "inf": "לָבוֹא"
+ },
+ {
+  "head": "הֵבִיא",
+  "root": "בוא",
+  "ru": "приносить, привозить",
+  "en": "to bring",
+  "de": "bringen",
+  "inf": "לְהָבִיא"
+ },
+ {
+  "head": "דָּבָר",
+  "root": "דבר",
+  "ru": "слово; вещь, дело",
+  "en": "word; thing, matter",
+  "de": "Wort; Sache"
+ },
+ {
+  "head": "הָלַךְ",
+  "root": "הלך",
+  "ru": "идти, ходить",
+  "en": "to go, to walk",
+  "de": "gehen",
+  "inf": "לָלֶכֶת"
+ },
+ {
+  "head": "עָבַד",
+  "root": "עבד",
+  "ru": "работать; служить",
+  "en": "to work; to serve",
+  "de": "arbeiten; dienen",
+  "inf": "לַעֲבוֹד"
+ },
+ {
+  "head": "מַעְבָּדָה",
+  "root": "עבד",
+  "ru": "лаборатория",
+  "en": "laboratory",
+  "de": "Labor"
+ },
+ {
+  "head": "עֻבְדָּה",
+  "root": "עבד",
+  "ru": "факт",
+  "en": "fact",
+  "de": "Tatsache"
+ },
+ {
+  "head": "שׁוֹפֵט",
+  "root": "שפט",
+  "ru": "судья",
+  "en": "judge",
+  "de": "Richter"
+ },
+ {
+  "head": "שָׁפַט",
+  "root": "שפט",
+  "ru": "судить",
+  "en": "to judge",
+  "de": "richten, urteilen",
+  "inf": "לִשְׁפּוֹט"
+ },
+ {
+  "head": "מִשְׁפָּטִי",
+  "root": "שפט",
+  "ru": "юридический, правовой",
+  "en": "legal, judicial",
+  "de": "rechtlich, juristisch"
+ },
+ {
+  "head": "הִסְבִּיר",
+  "root": "סבר",
+  "ru": "объяснять",
+  "en": "to explain",
+  "de": "erklären",
+  "inf": "לְהַסְבִּיר"
+ },
+ {
+  "head": "הִסְבִּיר",
+  "root": "סבר",
+  "ru": "объяснять",
+  "en": "to explain",
+  "de": "erklären",
+  "inf": "לְהַסְבִּיר"
+ },
+ {
+  "head": "הִסְבִּיר",
+  "root": "סבר",
+  "ru": "объяснять",
+  "en": "to explain",
+  "de": "erklären",
+  "inf": "לְהַסְבִּיר"
+ },
+ {
+  "head": "הֶסְבֵּר",
+  "root": "סבר",
+  "ru": "объяснение",
+  "en": "explanation",
+  "de": "Erklärung"
+ },
+ {
+  "head": "סְבָרָה",
+  "root": "סבר",
+  "ru": "мнение, предположение; логическое рассуждение",
+  "en": "opinion, supposition; reasoning",
+  "de": "Meinung, Annahme; Überlegung"
+ },
+ {
+  "head": "נִכְנַס",
+  "root": "כנס",
+  "ru": "входить",
+  "en": "to enter",
+  "de": "eintreten, hineingehen",
+  "inf": "לְהִכָּנֵס"
+ },
+ {
+  "head": "כְּנִיסָה",
+  "root": "כנס",
+  "ru": "вход",
+  "en": "entrance, entry",
+  "de": "Eingang"
+ },
+ {
+  "head": "הַכְנָסָה",
+  "root": "כנס",
+  "ru": "доход; ввод, внесение",
+  "en": "income; bringing in",
+  "de": "Einkommen; Einführung"
+ },
+ {
+  "head": "פִּרְסֵם",
+  "root": "פרסם",
+  "ru": "публиковать; рекламировать",
+  "en": "to publish; to advertise",
+  "de": "veröffentlichen; werben",
+  "inf": "לְפַרְסֵם"
+ },
+ {
+  "head": "פִּרְסֵם",
+  "root": "פרסם",
+  "ru": "публиковать; рекламировать",
+  "en": "to publish; to advertise",
+  "de": "veröffentlichen; werben",
+  "inf": "לְפַרְסֵם"
+ },
+ {
+  "head": "פִּרְסוּם",
+  "root": "פרסם",
+  "ru": "публикация; реклама",
+  "en": "publication; advertising",
+  "de": "Veröffentlichung; Werbung"
+ },
+ {
+  "head": "מְפֻרְסָם",
+  "root": "פרסם",
+  "ru": "известный, знаменитый",
+  "en": "famous, well-known",
+  "de": "berühmt"
+ },
+ {
+  "head": "הִצְלִיחַ",
+  "root": "צלח",
+  "ru": "преуспевать, удаваться",
+  "en": "to succeed",
+  "de": "Erfolg haben",
+  "inf": "לְהַצְלִיחַ"
+ },
+ {
+  "head": "הִצְלִיחַ",
+  "root": "צלח",
+  "ru": "преуспевать, удаваться",
+  "en": "to succeed",
+  "de": "Erfolg haben",
+  "inf": "לְהַצְלִיחַ"
+ },
+ {
+  "head": "מַצְלִיחַ",
+  "root": "צלח",
+  "ru": "успешный",
+  "en": "successful",
+  "de": "erfolgreich"
+ },
+ {
+  "head": "הַצְלָחָה",
+  "root": "צלח",
+  "ru": "успех",
+  "en": "success",
+  "de": "Erfolg"
+ },
+ {
+  "head": "תִּכְנֵת",
+  "root": "תכנת",
+  "ru": "программировать",
+  "en": "to program",
+  "de": "programmieren",
+  "inf": "לְתַכְנֵת"
+ },
+ {
+  "head": "תִּכְנֵת",
+  "root": "תכנת",
+  "ru": "программировать",
+  "en": "to program",
+  "de": "programmieren",
+  "inf": "לְתַכְנֵת"
+ },
+ {
+  "head": "תִּכְנוּת",
+  "root": "תכנת",
+  "ru": "программирование",
+  "en": "programming",
+  "de": "Programmieren"
+ },
+ {
+  "head": "נָתַן",
+  "root": "נתן",
+  "ru": "давать",
+  "en": "to give",
+  "de": "geben",
+  "inf": "לָתֵת"
+ },
+ {
+  "head": "נָתַן",
+  "root": "נתן",
+  "ru": "давать",
+  "en": "to give",
+  "de": "geben",
+  "inf": "לָתֵת"
+ },
+ {
+  "head": "נְתִינָה",
+  "root": "נתן",
+  "ru": "дарение, отдача",
+  "en": "giving",
+  "de": "Geben"
+ },
+ {
+  "head": "לִמּוּד",
+  "root": "למד",
+  "ru": "учеба, изучение",
+  "en": "study, learning",
+  "de": "Lernen, Studium"
+ },
+ {
+  "head": "תָּכְנִית",
+  "root": "כון",
+  "ru": "программа, план; передача",
+  "en": "program, plan; broadcast",
+  "de": "Programm, Plan; Sendung"
+ },
+ {
+  "head": "שִׁמּוּשׁ",
+  "root": "שמש",
+  "ru": "использование, применение",
+  "en": "use, usage",
+  "de": "Gebrauch, Benutzung"
+ },
+ {
+  "head": "אִרְגֵּן",
+  "root": "ארגן",
+  "ru": "организовывать",
+  "en": "to organize",
+  "de": "organisieren",
+  "inf": "לְאַרְגֵּן"
+ },
+ {
+  "head": "אִרְגֵּן",
+  "root": "ארגן",
+  "ru": "организовывать",
+  "en": "to organize",
+  "de": "organisieren",
+  "inf": "לְאַרְגֵּן"
+ },
+ {
+  "head": "עִדְכֵּן",
+  "root": "עדכן",
+  "ru": "обновлять",
+  "en": "to update",
+  "de": "aktualisieren",
+  "inf": "לְעַדְכֵּן"
+ },
+ {
+  "head": "עִדְכֵּן",
+  "root": "עדכן",
+  "ru": "обновлять",
+  "en": "to update",
+  "de": "aktualisieren",
+  "inf": "לְעַדְכֵּן"
+ },
+ {
+  "head": "עִדְכּוּן",
+  "root": "עדכן",
+  "ru": "обновление",
+  "en": "update",
+  "de": "Aktualisierung"
+ },
+ {
+  "head": "קוֹנֶה",
+  "root": "קנה",
+  "ru": "покупатель",
+  "en": "buyer",
+  "de": "Käufer"
+ },
+ {
+  "head": "קְנִיָּה",
+  "root": "קנה",
+  "ru": "покупка",
+  "en": "purchase",
+  "de": "Kauf, Einkauf"
+ },
+ {
+  "head": "יְצִיאָה",
+  "root": "יצא",
+  "ru": "выход",
+  "en": "exit, going out",
+  "de": "Ausgang"
+ },
+ {
+  "head": "אָהוּב",
+  "root": "אהב",
+  "ru": "любимый",
+  "en": "beloved, loved",
+  "de": "geliebt"
+ },
+ {
+  "head": "יָכֹל",
+  "root": "יכל",
+  "ru": "мочь",
+  "en": "to be able, can",
+  "de": "können"
+ },
+ {
+  "head": "יְכֹלֶת",
+  "root": "יכל",
+  "ru": "способность, возможность",
+  "en": "ability, capability",
+  "de": "Fähigkeit"
+ },
+ {
+  "head": "צֹרֶךְ",
+  "root": "צרך",
+  "ru": "потребность, нужда",
+  "en": "need",
+  "de": "Bedürfnis"
+ },
+ {
+  "head": "מִצְרָךְ",
+  "root": "צרך",
+  "ru": "товар первой необходимости",
+  "en": "commodity, staple",
+  "de": "Bedarfsgut"
+ },
+ {
+  "head": "לְקִיחָה",
+  "root": "לקח",
+  "ru": "взятие",
+  "en": "taking",
+  "de": "Nehmen"
+ },
+ {
+  "head": "תַּשְׁלוּם",
+  "root": "שלם",
+  "ru": "платеж, оплата",
+  "en": "payment",
+  "de": "Zahlung"
+ },
+ {
+  "head": "גֹּדֶל",
+  "root": "גדל",
+  "ru": "величина, размер; величие",
+  "en": "size; greatness",
+  "de": "Größe"
+ },
+ {
+  "head": "קַטְנוּת",
+  "root": "קטן",
+  "ru": "малость, мелочность",
+  "en": "smallness, pettiness",
+  "de": "Kleinheit"
+ },
+ {
+  "head": "הַקְטָנָה",
+  "root": "קטן",
+  "ru": "уменьшение",
+  "en": "reduction, decrease",
+  "de": "Verkleinerung"
+ },
+ {
+  "head": "חֹדֶשׁ",
+  "root": "חדש",
+  "ru": "месяц; новомесячье",
+  "en": "month; new moon",
+  "de": "Monat; Neumond"
+ },
+ {
+  "head": "חִדּוּשׁ",
+  "root": "חדש",
+  "ru": "новшество; обновление; новая мысль",
+  "en": "innovation; renewal; novel idea",
+  "de": "Neuerung; Erneuerung"
+ },
+ {
+  "head": "מִשְׁאָל",
+  "root": "שאל",
+  "ru": "опрос, референдум",
+  "en": "poll, referendum",
+  "de": "Umfrage, Volksabstimmung"
+ },
+ {
+  "head": "מְגוּרִים",
+  "root": "גור",
+  "ru": "жилье, проживание",
+  "en": "residence, housing",
+  "de": "Wohnung, Wohnen"
+ },
+ {
+  "head": "דִּיּוּר",
+  "root": "גור",
+  "ru": "жилье",
+  "en": "housing",
+  "de": "Wohnraum"
+ },
+ {
+  "head": "נְסִיעָה",
+  "root": "נסע",
+  "ru": "поездка",
+  "en": "trip, ride",
+  "de": "Fahrt, Reise"
+ },
+ {
+  "head": "טָס",
+  "root": "טוס",
+  "ru": "лететь",
+  "en": "to fly",
+  "de": "fliegen",
+  "inf": "לָטוּס"
+ },
+ {
+  "head": "מָטוֹס",
+  "root": "טוס",
+  "ru": "самолет",
+  "en": "airplane",
+  "de": "Flugzeug"
+ },
+ {
+  "head": "טִיסָה",
+  "root": "טוס",
+  "ru": "полет, рейс",
+  "en": "flight",
+  "de": "Flug"
+ },
+ {
+  "head": "רִיצָה",
+  "root": "רוץ",
+  "ru": "бег",
+  "en": "running, run",
+  "de": "Lauf, Laufen"
+ },
+ {
+  "head": "שִׂחֵק",
+  "root": "שחק",
+  "ru": "играть",
+  "en": "to play",
+  "de": "spielen",
+  "inf": "לְשַׂחֵק"
+ },
+ {
+  "head": "שַׂחְקָן",
+  "root": "שחק",
+  "ru": "актер; игрок",
+  "en": "actor; player",
+  "de": "Schauspieler; Spieler"
+ },
+ {
+  "head": "שִׁירָה",
+  "root": "שיר",
+  "ru": "пение; поэзия",
+  "en": "singing; poetry",
+  "de": "Gesang; Dichtung"
+ },
+ {
+  "head": "רִקּוּד",
+  "root": "רקד",
+  "ru": "танец",
+  "en": "dance",
+  "de": "Tanz"
+ },
+ {
+  "head": "רַקְדָן",
+  "root": "רקד",
+  "ru": "танцор",
+  "en": "dancer",
+  "de": "Tänzer"
+ },
+ {
+  "head": "צְחוֹק",
+  "root": "צחק",
+  "ru": "смех",
+  "en": "laughter",
+  "de": "Lachen"
+ },
+ {
+  "head": "מַצְחִיק",
+  "root": "צחק",
+  "ru": "смешной",
+  "en": "funny",
+  "de": "lustig"
+ },
+ {
+  "head": "בְּכִיָּה",
+  "root": "בכה",
+  "ru": "плач",
+  "en": "weeping, crying",
+  "de": "Weinen"
+ },
+ {
+  "head": "מַפְחִיד",
+  "root": "פחד",
+  "ru": "страшный, пугающий",
+  "en": "scary, frightening",
+  "de": "beängstigend"
+ },
+ {
+  "head": "בָּטוּחַ",
+  "root": "בטח",
+  "ru": "уверенный; надежный, безопасный",
+  "en": "sure, confident; safe, secure",
+  "de": "sicher"
+ },
+ {
+  "head": "עוֹזֵר",
+  "root": "עזר",
+  "ru": "помощник",
+  "en": "helper, assistant",
+  "de": "Helfer, Assistent"
+ },
+ {
+  "head": "מַקְבִּיל",
+  "root": "קבל",
+  "ru": "параллельный",
+  "en": "parallel",
+  "de": "parallel"
+ },
+ {
+  "head": "חִכּוּי",
+  "root": "חכה",
+  "ru": "ожидание",
+  "en": "waiting",
+  "de": "Warten"
+ },
+ {
+  "head": "מְצִיאָה",
+  "root": "מצא",
+  "ru": "находка",
+  "en": "find, bargain",
+  "de": "Fund"
+ },
+ {
+  "head": "הַמְצָאָה",
+  "root": "מצא",
+  "ru": "изобретение",
+  "en": "invention",
+  "de": "Erfindung"
+ },
+ {
+  "head": "אָבְדָן",
+  "root": "אבד",
+  "ru": "потеря, утрата",
+  "en": "loss",
+  "de": "Verlust"
+ },
+ {
+  "head": "חִיפּוּשׂ",
+  "root": "חפש",
+  "ru": "поиск",
+  "en": "search",
+  "de": "Suche"
+ },
+ {
+  "head": "מְבֻקָּשׁ",
+  "root": "בקש",
+  "ru": "разыскиваемый; востребованный",
+  "en": "wanted, sought after",
+  "de": "gesucht"
+ },
+ {
+  "head": "זִיכָּרוֹן",
+  "root": "זכר",
+  "ru": "память; воспоминание",
+  "en": "memory",
+  "de": "Gedächtnis, Erinnerung"
+ },
+ {
+  "head": "מַזְכִּיר",
+  "root": "זכר",
+  "ru": "секретарь",
+  "en": "secretary",
+  "de": "Sekretär"
+ },
+ {
+  "head": "שַׁכְחָן",
+  "root": "שכח",
+  "ru": "забывчивый человек",
+  "en": "forgetful person",
+  "de": "vergesslicher Mensch"
+ },
+ {
+  "head": "הֲבָנָה",
+  "root": "בין",
+  "ru": "понимание",
+  "en": "understanding",
+  "de": "Verständnis"
+ },
+ {
+  "head": "הַגָּדָה",
+  "root": "הגד",
+  "ru": "сказание, рассказ; Агада",
+  "en": "telling; Haggadah",
+  "de": "Erzählung; Haggada"
+ },
+ {
+  "head": "הַחְלָטָה",
+  "root": "חלט",
+  "ru": "решение",
+  "en": "decision",
+  "de": "Entscheidung"
+ },
+ {
+  "head": "מֻחְלָט",
+  "root": "חלט",
+  "ru": "абсолютный, окончательный",
+  "en": "absolute, definite",
+  "de": "absolut, endgültig"
+ },
+ {
+  "head": "בְּחִירָה",
+  "root": "בחר",
+  "ru": "выбор",
+  "en": "choice",
+  "de": "Wahl"
+ },
+ {
+  "head": "בְּחִירוֹת",
+  "root": "בחר",
+  "ru": "выборы",
+  "en": "elections",
+  "de": "Wahlen"
+ },
+ {
+  "head": "נִסָּיוֹן",
+  "root": "נסה",
+  "ru": "опыт; попытка; испытание",
+  "en": "experience; attempt; trial",
+  "de": "Erfahrung; Versuch; Prüfung"
+ },
+ {
+  "head": "מֻצְלָח",
+  "root": "צלח",
+  "ru": "удачный, успешный",
+  "en": "successful",
+  "de": "erfolgreich"
+ },
+ {
+  "head": "נִכְשַׁל",
+  "root": "כשל",
+  "ru": "терпеть неудачу, провалиться; спотыкаться",
+  "en": "to fail; to stumble",
+  "de": "scheitern; stolpern",
+  "inf": "לְהִיכָּשֵׁל"
+ },
+ {
+  "head": "כִּישָּׁלוֹן",
+  "root": "כשל",
+  "ru": "неудача, провал",
+  "en": "failure",
+  "de": "Misserfolg"
+ },
+ {
+  "head": "הֵחֵל",
+  "root": "חלל",
+  "ru": "начинать",
+  "en": "to begin",
+  "de": "beginnen",
+  "inf": "לְהָחֵל"
+ },
+ {
+  "head": "הַתְחָלָה",
+  "root": "חלל",
+  "ru": "начало",
+  "en": "beginning",
+  "de": "Anfang"
+ },
+ {
+  "head": "מוּגְמָר",
+  "root": "גמר",
+  "ru": "законченный, готовый",
+  "en": "finished, complete",
+  "de": "fertig, vollendet"
+ },
+ {
+  "head": "סִיֵּם",
+  "root": "סים",
+  "ru": "заканчивать, завершать",
+  "en": "to finish, to complete",
+  "de": "beenden, abschließen",
+  "inf": "לְסַיֵּם"
+ },
+ {
+  "head": "סִיּוּם",
+  "root": "סים",
+  "ru": "окончание, завершение; сиюм",
+  "en": "end, completion; siyum",
+  "de": "Abschluss, Ende; Sijum"
+ },
+ {
+  "head": "הֶמְשֵׁךְ",
+  "root": "משך",
+  "ru": "продолжение",
+  "en": "continuation",
+  "de": "Fortsetzung"
+ },
+ {
+  "head": "מְשִׁיכָה",
+  "root": "משך",
+  "ru": "тяга, притяжение; снятие денег",
+  "en": "pull, attraction; withdrawal",
+  "de": "Anziehung; Abhebung"
+ },
+ {
+  "head": "עֲצִירָה",
+  "root": "עצר",
+  "ru": "остановка",
+  "en": "stop",
+  "de": "Halt, Anhalten"
+ },
+ {
+  "head": "מְהִירוּת",
+  "root": "מהר",
+  "ru": "скорость, быстрота",
+  "en": "speed",
+  "de": "Geschwindigkeit"
+ },
+ {
+  "head": "מַעֲלִית",
+  "root": "עלה",
+  "ru": "лифт",
+  "en": "elevator",
+  "de": "Aufzug"
+ },
+ {
+  "head": "יְרִידָה",
+  "root": "ירד",
+  "ru": "спуск; снижение",
+  "en": "descent; decline",
+  "de": "Abstieg; Rückgang"
+ },
+ {
+  "head": "תִּקּוּן",
+  "root": "תקן",
+  "ru": "исправление, починка; тикун",
+  "en": "repair, correction; tikkun",
+  "de": "Reparatur, Berichtigung"
+ },
+ {
+  "head": "רְחִיצָה",
+  "root": "רחץ",
+  "ru": "мытье, купание",
+  "en": "washing, bathing",
+  "de": "Waschen, Baden"
+ },
+ {
+  "head": "הַבַּיְתָה",
+  "root": "בית",
+  "ru": "домой",
+  "en": "home, homeward",
+  "de": "nach Hause"
+ },
+ {
+  "head": "בֵּיתִי",
+  "root": "בית",
+  "ru": "домашний",
+  "en": "domestic, homemade",
+  "de": "häuslich, hausgemacht"
+ },
+ {
+  "head": "יָמִינָה",
+  "root": "ימן",
+  "ru": "направо",
+  "en": "to the right",
+  "de": "nach rechts"
+ },
+ {
+  "head": "עִתּוֹן",
+  "root": "עתן",
+  "ru": "газета",
+  "en": "newspaper",
+  "de": "Zeitung"
+ },
+ {
+  "head": "עִתּוֹנַאי",
+  "root": "עתן",
+  "ru": "журналист",
+  "en": "journalist",
+  "de": "Journalist"
+ },
+ {
+  "head": "עִתּוֹנוּת",
+  "root": "עתן",
+  "ru": "журналистика, пресса",
+  "en": "journalism, press",
+  "de": "Journalismus, Presse"
+ },
+ {
+  "head": "מִסְפֵּר",
+  "root": "מספר",
+  "ru": "нумеровать",
+  "en": "to number",
+  "de": "nummerieren",
+  "inf": "לְמַסְפֵּר"
+ },
+ {
+  "head": "מִסְפּוּר",
+  "root": "מספר",
+  "ru": "нумерация",
+  "en": "numbering",
+  "de": "Nummerierung"
+ },
+ {
+  "head": "כַּפְתּוֹר",
+  "root": "כפתר",
+  "ru": "пуговица; кнопка",
+  "en": "button",
+  "de": "Knopf"
+ },
+ {
+  "head": "כִּפְתֵּר",
+  "root": "כפתר",
+  "ru": "застегивать",
+  "en": "to button",
+  "de": "zuknöpfen",
+  "inf": "לְכַפְתֵּר"
+ },
+ {
+  "head": "תִּחְזֵק",
+  "root": "תחזק",
+  "ru": "обслуживать, содержать в порядке",
+  "en": "to maintain",
+  "de": "instand halten",
+  "inf": "לְתַחְזֵק"
+ },
+ {
+  "head": "תִּחְזֵק",
+  "root": "תחזק",
+  "ru": "обслуживать, содержать в порядке",
+  "en": "to maintain",
+  "de": "instand halten",
+  "inf": "לְתַחְזֵק"
+ },
+ {
+  "head": "תַּחְזוּקָה",
+  "root": "תחזק",
+  "ru": "техобслуживание, содержание",
+  "en": "maintenance",
+  "de": "Wartung, Instandhaltung"
+ },
+ {
+  "head": "שִׁכְפֵּל",
+  "root": "שכפל",
+  "ru": "копировать, дублировать",
+  "en": "to duplicate, to copy",
+  "de": "vervielfältigen, kopieren",
+  "inf": "לְשַׁכְפֵּל"
+ },
+ {
+  "head": "שִׁכְפֵּל",
+  "root": "שכפל",
+  "ru": "копировать, дублировать",
+  "en": "to duplicate, to copy",
+  "de": "vervielfältigen, kopieren",
+  "inf": "לְשַׁכְפֵּל"
+ },
+ {
+  "head": "שִׁכְפּוּל",
+  "root": "שכפל",
+  "ru": "копирование, дублирование",
+  "en": "duplication, copying",
+  "de": "Vervielfältigung"
+ },
+ {
+  "head": "תַּאֲרִיךְ",
+  "root": "תארך",
+  "ru": "дата",
+  "en": "date",
+  "de": "Datum"
+ },
+ {
+  "head": "תִּאֲרֵךְ",
+  "root": "תארך",
+  "ru": "датировать",
+  "en": "to date",
+  "de": "datieren",
+  "inf": "לְתַאֲרֵךְ"
+ },
+ {
+  "head": "בִּזְבֵּז",
+  "root": "בזבז",
+  "ru": "тратить впустую, растрачивать",
+  "en": "to waste",
+  "de": "verschwenden",
+  "inf": "לְבַזְבֵּז"
+ },
+ {
+  "head": "בִּזְבֵּז",
+  "root": "בזבז",
+  "ru": "тратить впустую, растрачивать",
+  "en": "to waste",
+  "de": "verschwenden",
+  "inf": "לְבַזְבֵּז"
+ },
+ {
+  "head": "בִּזְבּוּז",
+  "root": "בזבז",
+  "ru": "расточительство, напрасная трата",
+  "en": "waste",
+  "de": "Verschwendung"
+ },
+ {
+  "head": "בִּלְבֵּל",
+  "root": "בלבל",
+  "ru": "путать, сбивать с толку",
+  "en": "to confuse",
+  "de": "verwirren",
+  "inf": "לְבַלְבֵּל"
+ },
+ {
+  "head": "בִּלְבֵּל",
+  "root": "בלבל",
+  "ru": "путать, сбивать с толку",
+  "en": "to confuse",
+  "de": "verwirren",
+  "inf": "לְבַלְבֵּל"
+ },
+ {
+  "head": "בִּלְבּוּל",
+  "root": "בלבל",
+  "ru": "путаница, замешательство",
+  "en": "confusion",
+  "de": "Verwirrung"
+ },
+ {
+  "head": "צִלְצֵל",
+  "root": "צלצל",
+  "ru": "звонить",
+  "en": "to ring",
+  "de": "klingeln, läuten",
+  "inf": "לְצַלְצֵל"
+ },
+ {
+  "head": "שִׁחְרֵר",
+  "root": "שחרר",
+  "ru": "освобождать",
+  "en": "to free, to release",
+  "de": "befreien, freilassen",
+  "inf": "לְשַׁחְרֵר"
+ },
+ {
+  "head": "שִׁחְרֵר",
+  "root": "שחרר",
+  "ru": "освобождать",
+  "en": "to free, to release",
+  "de": "befreien, freilassen",
+  "inf": "לְשַׁחְרֵר"
+ },
+ {
+  "head": "תִּכְנֵן",
+  "root": "תכנן",
+  "ru": "планировать",
+  "en": "to plan",
+  "de": "planen",
+  "inf": "לְתַכְנֵן"
+ },
+ {
+  "head": "תִּכְנֵן",
+  "root": "תכנן",
+  "ru": "планировать",
+  "en": "to plan",
+  "de": "planen",
+  "inf": "לְתַכְנֵן"
+ },
+ {
+  "head": "תִּכְנוּן",
+  "root": "תכנן",
+  "ru": "планирование",
+  "en": "planning",
+  "de": "Planung"
+ },
+ {
+  "head": "חוֹקֵר",
+  "root": "חקר",
+  "ru": "исследователь; следователь",
+  "en": "researcher; investigator",
+  "de": "Forscher; Ermittler"
+ },
+ {
+  "head": "מִבְדָּק",
+  "root": "בדק",
+  "ru": "проверка, испытание",
+  "en": "test, inspection",
+  "de": "Prüfung, Kontrolle"
+ },
+ {
+  "head": "נִיתּוּחַ",
+  "root": "נתח",
+  "ru": "операция; анализ",
+  "en": "surgery; analysis",
+  "de": "Operation; Analyse"
+ },
+ {
+  "head": "מְנַתֵּחַ",
+  "root": "נתח",
+  "ru": "хирург; аналитик",
+  "en": "surgeon; analyst",
+  "de": "Chirurg; Analytiker"
+ },
+ {
+  "head": "פָּתַר",
+  "root": "פתר",
+  "ru": "решать; толковать (сон)",
+  "en": "to solve; to interpret",
+  "de": "lösen; deuten",
+  "inf": "לִפְתּוֹר"
+ },
+ {
+  "head": "פִּתְרוֹן",
+  "root": "פתר",
+  "ru": "решение; толкование",
+  "en": "solution; interpretation",
+  "de": "Lösung; Deutung"
+ },
+ {
+  "head": "פָּתוּר",
+  "root": "פתר",
+  "ru": "решенный",
+  "en": "solved",
+  "de": "gelöst"
+ },
+ {
+  "head": "הוֹכָחָה",
+  "root": "יכח",
+  "ru": "доказательство",
+  "en": "proof",
+  "de": "Beweis"
+ },
+ {
+  "head": "הַסְכָּמָה",
+  "root": "סכם",
+  "ru": "согласие; одобрение",
+  "en": "agreement, consent; approbation",
+  "de": "Zustimmung, Einverständnis"
+ },
+ {
+  "head": "סְכוּם",
+  "root": "סכם",
+  "ru": "сумма",
+  "en": "sum, amount",
+  "de": "Summe, Betrag"
+ },
+ {
+  "head": "תִּקְשׁוֹרֶת",
+  "root": "קשר",
+  "ru": "связь, коммуникация; средства массовой информации",
+  "en": "communication; media",
+  "de": "Kommunikation; Medien"
+ },
+ {
+  "head": "בִּיטּוּי",
+  "root": "בטא",
+  "ru": "выражение; произношение",
+  "en": "expression; pronunciation",
+  "de": "Ausdruck; Aussprache"
+ },
+ {
+  "head": "צִיֵּן",
+  "root": "צין",
+  "ru": "отмечать, указывать",
+  "en": "to mark, to note",
+  "de": "kennzeichnen, erwähnen",
+  "inf": "לְצַיֵּן"
+ },
+ {
+  "head": "מְצוּיָּן",
+  "root": "צין",
+  "ru": "отличный",
+  "en": "excellent",
+  "de": "ausgezeichnet"
+ },
+ {
+  "head": "מִבְחָן",
+  "root": "בחן",
+  "ru": "экзамен, тест",
+  "en": "test, exam",
+  "de": "Prüfung, Test"
+ },
+ {
+  "head": "בְּחִינָה",
+  "root": "בחן",
+  "ru": "экзамен, проверка; аспект",
+  "en": "examination; aspect",
+  "de": "Prüfung; Aspekt"
+ },
+ {
+  "head": "תֵּאוּר",
+  "root": "תאר",
+  "ru": "описание",
+  "en": "description",
+  "de": "Beschreibung"
+ },
+ {
+  "head": "תּוֹאַר",
+  "root": "תאר",
+  "ru": "титул, звание; степень; облик",
+  "en": "title; degree; appearance",
+  "de": "Titel; Grad; Aussehen"
+ },
+ {
+  "head": "תַּצּוּגָה",
+  "root": "יצג",
+  "ru": "выставка, показ; дисплей",
+  "en": "exhibition, display",
+  "de": "Ausstellung, Anzeige"
+ },
+ {
+  "head": "נָצִיג",
+  "root": "יצג",
+  "ru": "представитель",
+  "en": "representative",
+  "de": "Vertreter"
+ },
+ {
+  "head": "הַשְׁעָרָה",
+  "root": "שער",
+  "ru": "гипотеза, предположение",
+  "en": "hypothesis, assumption",
+  "de": "Hypothese, Vermutung"
+ },
+ {
+  "head": "חִידּוּד",
+  "root": "חדד",
+  "ru": "заострение; уточнение; острота",
+  "en": "sharpening; clarification; witticism",
+  "de": "Schärfung; Präzisierung"
+ },
+ {
+  "head": "נִימּוּק",
+  "root": "נמק",
+  "ru": "довод, обоснование",
+  "en": "reason, argument",
+  "de": "Begründung"
+ },
+ {
+  "head": "מְנוּמָּק",
+  "root": "נמק",
+  "ru": "обоснованный",
+  "en": "reasoned, justified",
+  "de": "begründet"
+ },
+ {
+  "head": "צִיטֵּט",
+  "root": "צטט",
+  "ru": "цитировать",
+  "en": "to quote",
+  "de": "zitieren",
+  "inf": "לְצַטֵּט"
+ },
+ {
+  "head": "צִיטּוּט",
+  "root": "צטט",
+  "ru": "цитата; цитирование",
+  "en": "quotation",
+  "de": "Zitat"
+ },
+ {
+  "head": "תִּקְשֵׁר",
+  "root": "תקשר",
+  "ru": "общаться, поддерживать связь",
+  "en": "to communicate",
+  "de": "kommunizieren",
+  "inf": "לְתַקְשֵׁר"
+ },
+ {
+  "head": "תִּקְשֵׁר",
+  "root": "תקשר",
+  "ru": "общаться, поддерживать связь",
+  "en": "to communicate",
+  "de": "kommunizieren",
+  "inf": "לְתַקְשֵׁר"
+ },
+ {
+  "head": "דָּחוּף",
+  "root": "דחף",
+  "ru": "срочный",
+  "en": "urgent",
+  "de": "dringend"
+ },
+ {
+  "head": "דְּחִיפָה",
+  "root": "דחף",
+  "ru": "толчок; импульс",
+  "en": "push; impulse",
+  "de": "Stoß; Antrieb"
+ },
+ {
+  "head": "תָּפוּס",
+  "root": "תפס",
+  "ru": "занятый; пойманный",
+  "en": "occupied, taken; caught",
+  "de": "besetzt; gefangen"
+ },
+ {
+  "head": "הָפוּךְ",
+  "root": "הפך",
+  "ru": "перевернутый, обратный",
+  "en": "reversed, upside down",
+  "de": "umgekehrt"
+ },
+ {
+  "head": "שִׁינּוּי",
+  "root": "שנה",
+  "ru": "изменение",
+  "en": "change",
+  "de": "Änderung"
+ },
+ {
+  "head": "שׁוֹנֶה",
+  "root": "שנה",
+  "ru": "другой, отличающийся",
+  "en": "different",
+  "de": "anders, verschieden"
+ },
+ {
+  "head": "גִּילּוּי",
+  "root": "גלה",
+  "ru": "открытие; раскрытие",
+  "en": "discovery; revelation",
+  "de": "Entdeckung; Offenbarung"
+ },
+ {
+  "head": "תַּגְלִית",
+  "root": "גלה",
+  "ru": "открытие",
+  "en": "discovery",
+  "de": "Entdeckung"
+ },
+ {
+  "head": "כִּיסּוּי",
+  "root": "כסה",
+  "ru": "покрытие, покрывало; крышка",
+  "en": "cover, covering",
+  "de": "Abdeckung, Decke"
+ },
+ {
+  "head": "הֶחְבִּיא",
+  "root": "חבא",
+  "ru": "прятать",
+  "en": "to hide",
+  "de": "verstecken",
+  "inf": "לְהַחְבִּיא"
+ },
+ {
+  "head": "מַחְבּוֹא",
+  "root": "חבא",
+  "ru": "тайник, укрытие",
+  "en": "hiding place",
+  "de": "Versteck"
+ },
+ {
+  "head": "הֲגָנָה",
+  "root": "גנן",
+  "ru": "защита, оборона",
+  "en": "defense, protection",
+  "de": "Verteidigung, Schutz"
+ },
+ {
+  "head": "הַתְקָפָה",
+  "root": "תקף",
+  "ru": "нападение, атака",
+  "en": "attack",
+  "de": "Angriff"
+ },
+ {
+  "head": "תּוֹקֶף",
+  "root": "תקף",
+  "ru": "сила, действие; срок действия",
+  "en": "force; validity",
+  "de": "Kraft; Gültigkeit"
+ },
+ {
+  "head": "נִיצָּחוֹן",
+  "root": "נצח",
+  "ru": "победа",
+  "en": "victory",
+  "de": "Sieg"
+ },
+ {
+  "head": "נִיצּוּל",
+  "root": "נצל",
+  "ru": "использование; эксплуатация",
+  "en": "use; exploitation",
+  "de": "Ausnutzung; Ausbeutung"
+ },
+ {
+  "head": "בְּרִיחָה",
+  "root": "ברח",
+  "ru": "бегство, побег",
+  "en": "escape, flight",
+  "de": "Flucht"
+ },
+ {
+  "head": "רְדִיפָה",
+  "root": "רדף",
+  "ru": "преследование, погоня",
+  "en": "pursuit; persecution",
+  "de": "Verfolgung"
+ },
+ {
+  "head": "מַעֲקָב",
+  "root": "עקב",
+  "ru": "наблюдение, слежение",
+  "en": "tracking, follow-up",
+  "de": "Beobachtung, Verfolgung"
+ },
+ {
+  "head": "קְפִיצָה",
+  "root": "קפץ",
+  "ru": "прыжок",
+  "en": "jump",
+  "de": "Sprung"
+ },
+ {
+  "head": "שְׂחִיָּה",
+  "root": "שחה",
+  "ru": "плавание",
+  "en": "swimming",
+  "de": "Schwimmen"
+ },
+ {
+  "head": "טִיֵּל",
+  "root": "טיל",
+  "ru": "гулять, путешествовать",
+  "en": "to stroll, to travel",
+  "de": "spazieren, reisen",
+  "inf": "לְטַיֵּל"
+ },
+ {
+  "head": "טִיּוּל",
+  "root": "טיל",
+  "ru": "прогулка, поездка, экскурсия",
+  "en": "trip, hike",
+  "de": "Ausflug, Wanderung"
+ },
+ {
+  "head": "נְהִיגָה",
+  "root": "נהג",
+  "ru": "вождение",
+  "en": "driving",
+  "de": "Fahren"
+ },
+ {
+  "head": "חֲנָיָה",
+  "root": "חנה",
+  "ru": "стоянка, парковка",
+  "en": "parking",
+  "de": "Parken, Parkplatz"
+ },
+ {
+  "head": "חֲצִיָּה",
+  "root": "חצה",
+  "ru": "переход, пересечение",
+  "en": "crossing",
+  "de": "Überquerung"
+ },
+ {
+  "head": "פְּנִיָּה",
+  "root": "פנה",
+  "ru": "поворот; обращение",
+  "en": "turn; appeal, request",
+  "de": "Abbiegung; Anfrage"
+ },
+ {
+  "head": "סוֹבֵב",
+  "root": "סבב",
+  "ru": "вращать, поворачивать",
+  "en": "to turn, to rotate",
+  "de": "drehen",
+  "inf": "לְסוֹבֵב"
+ },
+ {
+  "head": "סִיבּוּב",
+  "root": "סבב",
+  "ru": "оборот, поворот; раунд",
+  "en": "turn, rotation; round",
+  "de": "Drehung; Runde"
+ },
+ {
+  "head": "סִיבָּה",
+  "root": "סבב",
+  "ru": "причина",
+  "en": "reason, cause",
+  "de": "Grund, Ursache"
+ },
+ {
+  "head": "מַחְזוֹר",
+  "root": "חזר",
+  "ru": "цикл, круг; махзор",
+  "en": "cycle; holiday prayer book",
+  "de": "Zyklus; Machsor"
+ },
+ {
+  "head": "הִשְׁאִיר",
+  "root": "שאר",
+  "ru": "оставлять",
+  "en": "to leave behind",
+  "de": "zurücklassen",
+  "inf": "לְהַשְׁאִיר"
+ },
+ {
+  "head": "עֲזִיבָה",
+  "root": "עזב",
+  "ru": "уход, оставление",
+  "en": "leaving, departure",
+  "de": "Verlassen, Weggang"
+ },
+ {
+  "head": "שְׂכִירוּת",
+  "root": "שכר",
+  "ru": "аренда, наем",
+  "en": "rent, lease",
+  "de": "Miete, Pacht"
+ },
+ {
+  "head": "חָסַךְ",
+  "root": "חסך",
+  "ru": "экономить, беречь; удерживать",
+  "en": "to save; to spare",
+  "de": "sparen; ersparen",
+  "inf": "לַחְסוֹךְ"
+ },
+ {
+  "head": "חִיסָּכוֹן",
+  "root": "חסך",
+  "ru": "экономия; сбережения",
+  "en": "saving; savings",
+  "de": "Ersparnis, Sparen"
+ },
+ {
+  "head": "הִשְׁקִיעַ",
+  "root": "שקע",
+  "ru": "вкладывать, инвестировать; погружать",
+  "en": "to invest; to sink",
+  "de": "investieren; versenken",
+  "inf": "לְהַשְׁקִיעַ"
+ },
+ {
+  "head": "הַשְׁקָעָה",
+  "root": "שקע",
+  "ru": "вложение, инвестиция",
+  "en": "investment",
+  "de": "Investition"
+ },
+ {
+  "head": "שְׁקִיעָה",
+  "root": "שקע",
+  "ru": "закат; погружение",
+  "en": "sunset; sinking",
+  "de": "Sonnenuntergang; Sinken"
+ },
+ {
+  "head": "הִרְוִיחַ",
+  "root": "רוח",
+  "ru": "зарабатывать, получать прибыль",
+  "en": "to earn, to profit",
+  "de": "verdienen, gewinnen",
+  "inf": "לְהַרְוִיחַ"
+ },
+ {
+  "head": "חִיּוּבִי",
+  "root": "חיב",
+  "ru": "положительный",
+  "en": "positive",
+  "de": "positiv"
+ },
+ {
+  "head": "זְכִיָּה",
+  "root": "זכה",
+  "ru": "выигрыш, победа",
+  "en": "win",
+  "de": "Gewinn, Sieg"
+ },
+ {
+  "head": "אִישּׁוּר",
+  "root": "אשר",
+  "ru": "подтверждение, разрешение",
+  "en": "confirmation, approval",
+  "de": "Bestätigung, Genehmigung"
+ },
+ {
+  "head": "אוֹשֶׁר",
+  "root": "אשר",
+  "ru": "счастье",
+  "en": "happiness",
+  "de": "Glück"
+ },
+ {
+  "head": "בִּיטּוּל",
+  "root": "בטל",
+  "ru": "отмена; пренебрежение; битуль",
+  "en": "cancellation; nullification",
+  "de": "Aufhebung; Annullierung"
+ },
+ {
+  "head": "מְבוּטָּל",
+  "root": "בטל",
+  "ru": "отмененный; ничтожный",
+  "en": "cancelled; negligible",
+  "de": "abgesagt; unbedeutend"
+ },
+ {
+  "head": "דְּחִיָּה",
+  "root": "דחה",
+  "ru": "отсрочка; отказ",
+  "en": "postponement; rejection",
+  "de": "Aufschub; Ablehnung"
+ },
+ {
+  "head": "קְבִיעָה",
+  "root": "קבע",
+  "ru": "установление; утверждение",
+  "en": "determination; statement",
+  "de": "Festlegung; Feststellung"
+ },
+ {
+  "head": "תֵּאֵם",
+  "root": "תאם",
+  "ru": "согласовывать, координировать",
+  "en": "to coordinate",
+  "de": "abstimmen, koordinieren",
+  "inf": "לְתָאֵם"
+ },
+ {
+  "head": "תֵּאוּם",
+  "root": "תאם",
+  "ru": "согласование, координация",
+  "en": "coordination",
+  "de": "Abstimmung, Koordination"
+ },
+ {
+  "head": "מַתְאִים",
+  "root": "תאם",
+  "ru": "подходящий",
+  "en": "suitable",
+  "de": "passend"
+ },
+ {
+  "head": "שׁוּתָּף",
+  "root": "שתף",
+  "ru": "партнер, соучастник",
+  "en": "partner",
+  "de": "Partner, Teilhaber"
+ },
+ {
+  "head": "שִׁיתּוּף",
+  "root": "שתף",
+  "ru": "участие, сотрудничество",
+  "en": "sharing, cooperation",
+  "de": "Beteiligung, Zusammenarbeit"
+ },
+ {
+  "head": "מְנַהֵל",
+  "root": "נהל",
+  "ru": "директор, управляющий",
+  "en": "manager, director",
+  "de": "Leiter, Direktor"
+ },
+ {
+  "head": "נִיהוּל",
+  "root": "נהל",
+  "ru": "управление",
+  "en": "management",
+  "de": "Leitung, Verwaltung"
+ },
+ {
+  "head": "פְּעִילוּת",
+  "root": "פעל",
+  "ru": "деятельность, активность",
+  "en": "activity",
+  "de": "Tätigkeit, Aktivität"
+ },
+ {
+  "head": "יִיצּוּר",
+  "root": "יצר",
+  "ru": "производство",
+  "en": "production",
+  "de": "Herstellung, Produktion"
+ },
+ {
+  "head": "מוּצָר",
+  "root": "יצר",
+  "ru": "продукт, изделие",
+  "en": "product",
+  "de": "Produkt"
+ },
+ {
+  "head": "אַסְפָּקָה",
+  "root": "ספק",
+  "ru": "снабжение, поставка",
+  "en": "supply",
+  "de": "Versorgung, Lieferung"
+ },
+ {
+  "head": "הִזְמִין",
+  "root": "זמן",
+  "ru": "приглашать; заказывать",
+  "en": "to invite; to order",
+  "de": "einladen; bestellen",
+  "inf": "לְהַזְמִין"
+ },
+ {
+  "head": "הַזְמָנָה",
+  "root": "זמן",
+  "ru": "приглашение; заказ",
+  "en": "invitation; order",
+  "de": "Einladung; Bestellung"
+ },
+ {
+  "head": "מַחְלָקָה",
+  "root": "חלק",
+  "ru": "отдел, отделение",
+  "en": "department, ward",
+  "de": "Abteilung"
+ },
+ {
+  "head": "אוֹסֶף",
+  "root": "אסף",
+  "ru": "собрание, коллекция",
+  "en": "collection",
+  "de": "Sammlung"
+ },
+ {
+  "head": "פִּזּוּר",
+  "root": "פזר",
+  "ru": "рассеивание, разбрасывание",
+  "en": "scattering, dispersal",
+  "de": "Zerstreuung, Verteilung"
+ },
+ {
+  "head": "מְפֻזָּר",
+  "root": "פזר",
+  "ru": "рассеянный, разбросанный",
+  "en": "scattered; absent-minded",
+  "de": "verstreut; zerstreut"
+ },
+ {
+  "head": "מְסֻדָּר",
+  "root": "סדר",
+  "ru": "упорядоченный, аккуратный",
+  "en": "orderly, tidy",
+  "de": "ordentlich, geordnet"
+ },
+ {
+  "head": "כְּבִיסָה",
+  "root": "כבס",
+  "ru": "стирка; белье",
+  "en": "laundry, washing",
+  "de": "Wäsche, Waschen"
+ },
+ {
+  "head": "מְכוֹנַת כְּבִיסָה",
+  "root": "כבס",
+  "ru": "стиральная машина",
+  "en": "washing machine",
+  "de": "Waschmaschine"
+ },
+ {
+  "head": "גִּהֵץ",
+  "root": "גהץ",
+  "ru": "гладить (утюгом)",
+  "en": "to iron",
+  "de": "bügeln",
+  "inf": "לְגַהֵץ"
+ },
+ {
+  "head": "מַגְהֵץ",
+  "root": "גהץ",
+  "ru": "утюг",
+  "en": "iron",
+  "de": "Bügeleisen"
+ },
+ {
+  "head": "גִּהוּץ",
+  "root": "גהץ",
+  "ru": "глажка",
+  "en": "ironing",
+  "de": "Bügeln"
+ },
+ {
+  "head": "מַאֲפִיָּה",
+  "root": "אפה",
+  "ru": "пекарня",
+  "en": "bakery",
+  "de": "Bäckerei"
+ },
+ {
+  "head": "אֲפִיָּה",
+  "root": "אפה",
+  "ru": "выпечка, печение",
+  "en": "baking",
+  "de": "Backen"
+ },
+ {
+  "head": "טָעִים",
+  "root": "טעם",
+  "ru": "вкусный",
+  "en": "tasty, delicious",
+  "de": "lecker"
+ },
+ {
+  "head": "עֲיֵפוּת",
+  "root": "עיף",
+  "ru": "усталость",
+  "en": "tiredness, fatigue",
+  "de": "Müdigkeit"
+ },
+ {
+  "head": "בְּרִיאוּת",
+  "root": "ברא",
+  "ru": "здоровье",
+  "en": "health",
+  "de": "Gesundheit"
+ },
+ {
+  "head": "הִגְדִּיר",
+  "root": "גדר",
+  "ru": "определять",
+  "en": "to define",
+  "de": "definieren, bestimmen",
+  "inf": "לְהַגְדִּיר"
+ },
+ {
+  "head": "הַגְדָּרָה",
+  "root": "גדר",
+  "ru": "определение",
+  "en": "definition",
+  "de": "Definition"
+ },
+ {
+  "head": "חֹם",
+  "root": "חמם",
+  "ru": "тепло, жара; температура",
+  "en": "heat, warmth; fever",
+  "de": "Wärme, Hitze; Fieber"
+ },
+ {
+  "head": "קֵרֵר",
+  "root": "קרר",
+  "ru": "охлаждать",
+  "en": "to cool, to chill",
+  "de": "kühlen",
+  "inf": "לְקָרֵר"
+ },
+ {
+  "head": "מְקָרֵר",
+  "root": "קרר",
+  "ru": "холодильник",
+  "en": "refrigerator",
+  "de": "Kühlschrank"
+ },
+ {
+  "head": "הִרְטִיב",
+  "root": "רטב",
+  "ru": "увлажнять, мочить",
+  "en": "to wet, to moisten",
+  "de": "nass machen, befeuchten",
+  "inf": "לְהַרְטִיב"
+ },
+ {
+  "head": "רָטֹב",
+  "root": "רטב",
+  "ru": "мокрый, влажный",
+  "en": "wet",
+  "de": "nass"
+ },
+ {
+  "head": "רְטִיבוּת",
+  "root": "רטב",
+  "ru": "влажность, сырость",
+  "en": "moisture, dampness",
+  "de": "Feuchtigkeit"
+ },
+ {
+  "head": "מִלּוּי",
+  "root": "מלא",
+  "ru": "наполнение; исполнение",
+  "en": "filling; fulfillment",
+  "de": "Füllung; Erfüllung"
+ },
+ {
+  "head": "רוֹקֵן",
+  "root": "ריק",
+  "ru": "опустошать",
+  "en": "to empty",
+  "de": "leeren",
+  "inf": "לְרוֹקֵן"
+ },
+ {
+  "head": "הֲקַלָּה",
+  "root": "קלל",
+  "ru": "облегчение; послабление",
+  "en": "relief; easing",
+  "de": "Erleichterung"
+ },
+ {
+  "head": "גֹּבַהּ",
+  "root": "גבה",
+  "ru": "высота, рост",
+  "en": "height",
+  "de": "Höhe"
+ },
+ {
+  "head": "נָמוּךְ",
+  "root": "נמך",
+  "ru": "низкий",
+  "en": "low, short",
+  "de": "niedrig, klein"
+ },
+ {
+  "head": "הִנְמִיךְ",
+  "root": "נמך",
+  "ru": "понижать, опускать",
+  "en": "to lower",
+  "de": "senken",
+  "inf": "לְהַנְמִיךְ"
+ },
+ {
+  "head": "הֵצַר",
+  "root": "צרר",
+  "ru": "сужать; сожалеть",
+  "en": "to narrow; to regret",
+  "de": "verengen; bedauern",
+  "inf": "לְהָצֵר"
+ },
+ {
+  "head": "אָרֹךְ",
+  "root": "ארך",
+  "ru": "длинный",
+  "en": "long",
+  "de": "lang"
+ },
+ {
+  "head": "אֹרֶךְ",
+  "root": "ארך",
+  "ru": "длина",
+  "en": "length",
+  "de": "Länge"
+ },
+ {
+  "head": "קִצּוּר",
+  "root": "קצר",
+  "ru": "сокращение, краткое изложение",
+  "en": "abbreviation, summary",
+  "de": "Abkürzung, Kurzfassung"
+ },
+ {
+  "head": "חֹזֶק",
+  "root": "חזק",
+  "ru": "сила, крепость",
+  "en": "strength",
+  "de": "Stärke, Kraft"
+ },
+ {
+  "head": "נֶחֱלַשׁ",
+  "root": "חלש",
+  "ru": "ослабевать",
+  "en": "to weaken, to grow weak",
+  "de": "schwach werden",
+  "inf": "לְהֵחָלֵשׁ"
+ },
+ {
+  "head": "חֻלְשָׁה",
+  "root": "חלש",
+  "ru": "слабость",
+  "en": "weakness",
+  "de": "Schwäche"
+ },
+ {
+  "head": "יֹפִי",
+  "root": "יפה",
+  "ru": "красота",
+  "en": "beauty",
+  "de": "Schönheit"
+ },
+ {
+  "head": "כִּעֵר",
+  "root": "כער",
+  "ru": "уродовать",
+  "en": "to make ugly",
+  "de": "verunstalten",
+  "inf": "לְכַעֵר"
+ },
+ {
+  "head": "מְכֹעָר",
+  "root": "כער",
+  "ru": "некрасивый, уродливый",
+  "en": "ugly",
+  "de": "hässlich"
+ },
+ {
+  "head": "צְמִיחָה",
+  "root": "צמח",
+  "ru": "рост, произрастание",
+  "en": "growth",
+  "de": "Wachstum"
+ },
+ {
+  "head": "פְּרִיחָה",
+  "root": "פרח",
+  "ru": "цветение; сыпь",
+  "en": "blossoming; rash",
+  "de": "Blüte; Ausschlag"
+ },
+ {
+  "head": "מַשָּׁב",
+  "root": "נשב",
+  "ru": "порыв (ветра)",
+  "en": "gust, breeze",
+  "de": "Windstoß, Hauch"
+ },
+ {
+  "head": "זְרִיחָה",
+  "root": "זרח",
+  "ru": "восход",
+  "en": "sunrise",
+  "de": "Sonnenaufgang"
+ },
+ {
+  "head": "הַגְשָׁמָה",
+  "root": "גשם",
+  "ru": "осуществление",
+  "en": "realization, fulfillment",
+  "de": "Verwirklichung"
+ },
+ {
+  "head": "קָפוּא",
+  "root": "קפא",
+  "ru": "замерзший, замороженный",
+  "en": "frozen",
+  "de": "gefroren"
+ },
+ {
+  "head": "קִפָּאוֹן",
+  "root": "קפא",
+  "ru": "застой, оцепенение; замерзание",
+  "en": "stagnation, freeze",
+  "de": "Stillstand, Erstarrung"
+ },
+ {
+  "head": "רְתִיחָה",
+  "root": "רתח",
+  "ru": "кипение",
+  "en": "boiling",
+  "de": "Kochen, Sieden"
+ },
+ {
+  "head": "תַּבְעֵרָה",
+  "root": "בער",
+  "ru": "пожар",
+  "en": "fire, blaze",
+  "de": "Brand, Feuer"
+ },
+ {
+  "head": "כַּבַּאי",
+  "root": "כבה",
+  "ru": "пожарный",
+  "en": "firefighter",
+  "de": "Feuerwehrmann"
+ },
+ {
+  "head": "כִּבּוּי",
+  "root": "כבה",
+  "ru": "тушение, гашение",
+  "en": "extinguishing, turning off",
+  "de": "Löschen, Ausschalten"
+ },
+ {
+  "head": "רוֹעֵשׁ",
+  "root": "רעש",
+  "ru": "шумный",
+  "en": "noisy, loud",
+  "de": "laut"
+ },
+ {
+  "head": "נְעִימוּת",
+  "root": "נעם",
+  "ru": "приятность",
+  "en": "pleasantness",
+  "de": "Annehmlichkeit"
+ },
+ {
+  "head": "אֲמִתִּי",
+  "root": "אמת",
+  "ru": "настоящий, истинный",
+  "en": "real, true, genuine",
+  "de": "echt, wahr"
+ },
+ {
+  "head": "שַׁקְרָן",
+  "root": "שקר",
+  "ru": "лжец",
+  "en": "liar",
+  "de": "Lügner"
+ },
+ {
+  "head": "תִּשְׁדֵּר",
+  "root": "תשדר",
+  "ru": "передавать (сигнал), транслировать",
+  "en": "to transmit, to broadcast",
+  "de": "übertragen, senden",
+  "inf": "לְתַשְׁדֵּר"
+ },
+ {
+  "head": "תִּשְׁדֵּר",
+  "root": "תשדר",
+  "ru": "передавать (сигнал), транслировать",
+  "en": "to transmit, to broadcast",
+  "de": "übertragen, senden",
+  "inf": "לְתַשְׁדֵּר"
+ },
+ {
+  "head": "תַּשְׁדִּיר",
+  "root": "תשדר",
+  "ru": "рекламный ролик; сообщение по радио",
+  "en": "broadcast message, commercial",
+  "de": "Werbespot, Durchsage"
+ },
+ {
+  "head": "אִבְחֵן",
+  "root": "אבחן",
+  "ru": "диагностировать",
+  "en": "to diagnose",
+  "de": "diagnostizieren",
+  "inf": "לְאַבְחֵן"
+ },
+ {
+  "head": "אִבְחֵן",
+  "root": "אבחן",
+  "ru": "диагностировать",
+  "en": "to diagnose",
+  "de": "diagnostizieren",
+  "inf": "לְאַבְחֵן"
+ },
+ {
+  "head": "אִבְחוּן",
+  "root": "אבחן",
+  "ru": "диагностика, диагноз",
+  "en": "diagnosis",
+  "de": "Diagnose"
+ },
+ {
+  "head": "סִבְסֵד",
+  "root": "סבסד",
+  "ru": "субсидировать",
+  "en": "to subsidize",
+  "de": "subventionieren",
+  "inf": "לְסַבְסֵד"
+ },
+ {
+  "head": "סִבְסֵד",
+  "root": "סבסד",
+  "ru": "субсидировать",
+  "en": "to subsidize",
+  "de": "subventionieren",
+  "inf": "לְסַבְסֵד"
+ },
+ {
+  "head": "סִבְסוּד",
+  "root": "סבסד",
+  "ru": "субсидия",
+  "en": "subsidy",
+  "de": "Subvention"
+ },
+ {
+  "head": "תִּמְרֵן",
+  "root": "תמרן",
+  "ru": "маневрировать",
+  "en": "to maneuver",
+  "de": "manövrieren",
+  "inf": "לְתַמְרֵן"
+ },
+ {
+  "head": "תִּמְרֵן",
+  "root": "תמרן",
+  "ru": "маневрировать",
+  "en": "to maneuver",
+  "de": "manövrieren",
+  "inf": "לְתַמְרֵן"
+ },
+ {
+  "head": "תִּמְרוּן",
+  "root": "תמרן",
+  "ru": "маневр",
+  "en": "maneuver",
+  "de": "Manöver"
+ },
+ {
+  "head": "שִׁדְרֵג",
+  "root": "שדרג",
+  "ru": "модернизировать, улучшать",
+  "en": "to upgrade",
+  "de": "aufrüsten, verbessern",
+  "inf": "לְשַׁדְרֵג"
+ },
+ {
+  "head": "שִׁדְרֵג",
+  "root": "שדרג",
+  "ru": "модернизировать, улучшать",
+  "en": "to upgrade",
+  "de": "aufrüsten, verbessern",
+  "inf": "לְשַׁדְרֵג"
+ },
+ {
+  "head": "שִׁדְרוּג",
+  "root": "שדרג",
+  "ru": "модернизация, улучшение",
+  "en": "upgrade",
+  "de": "Aufwertung, Upgrade"
+ },
+ {
+  "head": "תִּפְעֵל",
+  "root": "תפעל",
+  "ru": "эксплуатировать, управлять (работой)",
+  "en": "to operate, to run",
+  "de": "betreiben, bedienen",
+  "inf": "לְתַפְעֵל"
+ },
+ {
+  "head": "תִּפְעֵל",
+  "root": "תפעל",
+  "ru": "эксплуатировать, управлять (работой)",
+  "en": "to operate, to run",
+  "de": "betreiben, bedienen",
+  "inf": "לְתַפְעֵל"
+ },
+ {
+  "head": "תִּפְעוּל",
+  "root": "תפעל",
+  "ru": "эксплуатация, управление",
+  "en": "operation, running",
+  "de": "Betrieb, Bedienung"
+ },
+ {
+  "head": "קִטְלֵג",
+  "root": "קטלג",
+  "ru": "каталогизировать",
+  "en": "to catalog",
+  "de": "katalogisieren",
+  "inf": "לְקַטְלֵג"
+ },
+ {
+  "head": "קִטְלֵג",
+  "root": "קטלג",
+  "ru": "каталогизировать",
+  "en": "to catalog",
+  "de": "katalogisieren",
+  "inf": "לְקַטְלֵג"
+ },
+ {
+  "head": "קִטְלוּג",
+  "root": "קטלג",
+  "ru": "каталогизация",
+  "en": "cataloging",
+  "de": "Katalogisierung"
+ },
+ {
+  "head": "תַּרְבּוּת",
+  "root": "תרבת",
+  "ru": "культура",
+  "en": "culture",
+  "de": "Kultur"
+ },
+ {
+  "head": "תִּרְבֵּת",
+  "root": "תרבת",
+  "ru": "окультуривать, воспитывать",
+  "en": "to cultivate, to civilize",
+  "de": "kultivieren, zivilisieren",
+  "inf": "לְתַרְבֵּת"
+ },
+ {
+  "head": "מִסְגֵּר",
+  "root": "מסגר",
+  "ru": "обрамлять, вставлять в рамку",
+  "en": "to frame",
+  "de": "einrahmen",
+  "inf": "לְמַסְגֵּר"
+ },
+ {
+  "head": "אִפְשֵׁר",
+  "root": "אפשר",
+  "ru": "позволять, давать возможность",
+  "en": "to enable, to allow",
+  "de": "ermöglichen",
+  "inf": "לְאַפְשֵׁר"
+ },
+ {
+  "head": "אֶפְשָׁרוּת",
+  "root": "אפשר",
+  "ru": "возможность",
+  "en": "possibility, option",
+  "de": "Möglichkeit"
+ },
+ {
+  "head": "שִׁכְנֵעַ",
+  "root": "שכנע",
+  "ru": "убеждать",
+  "en": "to convince, to persuade",
+  "de": "überzeugen",
+  "inf": "לְשַׁכְנֵעַ"
+ },
+ {
+  "head": "שִׁכְנֵעַ",
+  "root": "שכנע",
+  "ru": "убеждать",
+  "en": "to convince, to persuade",
+  "de": "überzeugen",
+  "inf": "לְשַׁכְנֵעַ"
+ },
+ {
+  "head": "שִׁכְנוּעַ",
+  "root": "שכנע",
+  "ru": "убеждение",
+  "en": "persuasion; conviction",
+  "de": "Überzeugung"
+ },
+ {
+  "head": "צִמְצֵם",
+  "root": "צמצם",
+  "ru": "сокращать, ограничивать",
+  "en": "to reduce, to limit",
+  "de": "verringern, einschränken",
+  "inf": "לְצַמְצֵם"
+ },
+ {
+  "head": "צִמְצֵם",
+  "root": "צמצם",
+  "ru": "сокращать, ограничивать",
+  "en": "to reduce, to limit",
+  "de": "verringern, einschränken",
+  "inf": "לְצַמְצֵם"
+ },
+ {
+  "head": "צִמְצוּם",
+  "root": "צמצם",
+  "ru": "сокращение, ограничение; цимцум",
+  "en": "reduction, contraction",
+  "de": "Verringerung, Einschränkung"
+ },
+ {
+  "head": "חֹק",
+  "root": "חקק",
+  "ru": "закон; установление",
+  "en": "law, statute",
+  "de": "Gesetz"
+ },
+ {
+  "head": "דִּיּוּן",
+  "root": "דון",
+  "ru": "обсуждение, дискуссия",
+  "en": "discussion, debate",
+  "de": "Diskussion, Beratung"
+ },
+ {
+  "head": "יוֹעֵץ",
+  "root": "יעץ",
+  "ru": "советник, консультант",
+  "en": "adviser, consultant",
+  "de": "Berater"
+ },
+ {
+  "head": "נְאוּם",
+  "root": "נאם",
+  "ru": "речь, выступление",
+  "en": "speech",
+  "de": "Rede"
+ },
+ {
+  "head": "הַכְרָזָה",
+  "root": "כרז",
+  "ru": "объявление, заявление",
+  "en": "announcement, declaration",
+  "de": "Ankündigung, Erklärung"
+ },
+ {
+  "head": "כְּרָזָה",
+  "root": "כרז",
+  "ru": "плакат",
+  "en": "poster",
+  "de": "Plakat"
+ },
+ {
+  "head": "פֵּרוּשׁ",
+  "root": "פרש",
+  "ru": "толкование, комментарий; значение",
+  "en": "interpretation, commentary; meaning",
+  "de": "Auslegung, Kommentar; Bedeutung"
+ },
+ {
+  "head": "פַּרְשָׁן",
+  "root": "פרש",
+  "ru": "толкователь, комментатор",
+  "en": "commentator, interpreter",
+  "de": "Kommentator, Ausleger"
+ },
+ {
+  "head": "בֵּאוּר",
+  "root": "באר",
+  "ru": "разъяснение, комментарий",
+  "en": "explanation, commentary",
+  "de": "Erklärung, Kommentar"
+ },
+ {
+  "head": "שִׁבֵּחַ",
+  "root": "שבח",
+  "ru": "хвалить; улучшать",
+  "en": "to praise; to improve",
+  "de": "loben; verbessern",
+  "inf": "לְשַׁבֵּחַ"
+ },
+ {
+  "head": "מְשֻׁבָּח",
+  "root": "שבח",
+  "ru": "превосходный, отборный",
+  "en": "excellent, choice",
+  "de": "vorzüglich, erlesen"
+ },
+ {
+  "head": "גִּנָּה",
+  "root": "גנה",
+  "ru": "осуждать, порицать",
+  "en": "to condemn, to denounce",
+  "de": "verurteilen, tadeln",
+  "inf": "לְגַנּוֹת"
+ },
+ {
+  "head": "גִּנּוּי",
+  "root": "גנה",
+  "ru": "осуждение, порицание",
+  "en": "condemnation",
+  "de": "Verurteilung, Tadel"
+ },
+ {
+  "head": "בִּקֵּר",
+  "root": "בקר",
+  "ru": "посещать; критиковать",
+  "en": "to visit; to criticize",
+  "de": "besuchen; kritisieren",
+  "inf": "לְבַקֵּר"
+ },
+ {
+  "head": "בִּקּוּר",
+  "root": "בקר",
+  "ru": "посещение, визит",
+  "en": "visit",
+  "de": "Besuch"
+ },
+ {
+  "head": "בִּקֹּרֶת",
+  "root": "בקר",
+  "ru": "критика; проверка, контроль",
+  "en": "criticism; inspection",
+  "de": "Kritik; Kontrolle"
+ },
+ {
+  "head": "הִתְלוֹנֵן",
+  "root": "לון",
+  "ru": "жаловаться",
+  "en": "to complain",
+  "de": "sich beschweren",
+  "inf": "לְהִתְלוֹנֵן"
+ },
+ {
+  "head": "תְּלוּנָה",
+  "root": "לון",
+  "ru": "жалоба",
+  "en": "complaint",
+  "de": "Beschwerde"
+ },
+ {
+  "head": "נִחֵם",
+  "root": "נחם",
+  "ru": "утешать",
+  "en": "to comfort, to console",
+  "de": "trösten",
+  "inf": "לְנַחֵם"
+ },
+ {
+  "head": "עוֹדֵד",
+  "root": "עדד",
+  "ru": "подбадривать, поощрять",
+  "en": "to encourage",
+  "de": "ermutigen",
+  "inf": "לְעוֹדֵד"
+ },
+ {
+  "head": "עִדּוּד",
+  "root": "עדד",
+  "ru": "поощрение, ободрение",
+  "en": "encouragement",
+  "de": "Ermutigung"
+ },
+ {
+  "head": "הִרְהֵר",
+  "root": "הרהר",
+  "ru": "размышлять, раздумывать",
+  "en": "to ponder, to reflect",
+  "de": "nachdenken, grübeln",
+  "inf": "לְהַרְהֵר"
+ },
+ {
+  "head": "הִרְהוּר",
+  "root": "הרהר",
+  "ru": "раздумье, мысль",
+  "en": "thought, reflection",
+  "de": "Gedanke, Nachdenken"
+ },
+ {
+  "head": "סִוֵּג",
+  "root": "סוג",
+  "ru": "классифицировать",
+  "en": "to classify",
+  "de": "einordnen, klassifizieren",
+  "inf": "לְסַוֵּג"
+ },
+ {
+  "head": "סִוּוּג",
+  "root": "סוג",
+  "ru": "классификация",
+  "en": "classification",
+  "de": "Klassifizierung"
+ },
+ {
+  "head": "נִסֵּחַ",
+  "root": "נסח",
+  "ru": "формулировать",
+  "en": "to formulate, to word",
+  "de": "formulieren",
+  "inf": "לְנַסֵּחַ"
+ },
+ {
+  "head": "נִסּוּחַ",
+  "root": "נסח",
+  "ru": "формулировка",
+  "en": "wording, formulation",
+  "de": "Formulierung"
+ },
+ {
+  "head": "נֹסַח",
+  "root": "נסח",
+  "ru": "текст, версия, нусах",
+  "en": "version, text; rite",
+  "de": "Fassung, Wortlaut; Ritus"
+ },
+ {
+  "head": "דִּוֵּחַ",
+  "root": "דוח",
+  "ru": "сообщать, отчитываться",
+  "en": "to report",
+  "de": "berichten, melden",
+  "inf": "לְדַוֵּחַ"
+ },
+ {
+  "head": "דִּוּוּחַ",
+  "root": "דוח",
+  "ru": "отчетность, сообщение",
+  "en": "reporting",
+  "de": "Berichterstattung, Meldung"
+ },
+ {
+  "head": "דּוּ״חַ",
+  "root": "דוח",
+  "ru": "отчет; штраф",
+  "en": "report; ticket, fine",
+  "de": "Bericht; Strafzettel"
+ },
+ {
+  "head": "שִׁדֵּר",
+  "root": "שדר",
+  "ru": "передавать (по радио, ТВ), транслировать",
+  "en": "to broadcast, to transmit",
+  "de": "senden, übertragen",
+  "inf": "לְשַׁדֵּר"
+ },
+ {
+  "head": "שִׁדּוּר",
+  "root": "שדר",
+  "ru": "передача, трансляция",
+  "en": "broadcast",
+  "de": "Sendung, Übertragung"
+ },
+ {
+  "head": "שַׁדְּרָן",
+  "root": "שדר",
+  "ru": "диктор, ведущий",
+  "en": "broadcaster, announcer",
+  "de": "Sprecher, Moderator"
+ },
+ {
+  "head": "קִפֵּל",
+  "root": "קפל",
+  "ru": "складывать, сгибать",
+  "en": "to fold",
+  "de": "falten",
+  "inf": "לְקַפֵּל"
+ },
+ {
+  "head": "קִפּוּל",
+  "root": "קפל",
+  "ru": "складывание; складка",
+  "en": "folding; fold",
+  "de": "Falten; Falte"
+ },
+ {
+  "head": "מְקֻפָּל",
+  "root": "קפל",
+  "ru": "сложенный",
+  "en": "folded",
+  "de": "gefaltet"
+ },
+ {
+  "head": "כָּרַךְ",
+  "root": "כרך",
+  "ru": "обертывать; переплетать",
+  "en": "to wrap; to bind",
+  "de": "einwickeln; binden",
+  "inf": "לִכְרֹךְ"
+ },
+ {
+  "head": "כְּרִיכָה",
+  "root": "כרך",
+  "ru": "переплет; обертывание",
+  "en": "binding; wrapping",
+  "de": "Einband; Einwickeln"
+ },
+ {
+  "head": "עֲטִיפָה",
+  "root": "עטף",
+  "ru": "обертка, упаковка",
+  "en": "wrapping, wrapper",
+  "de": "Verpackung, Hülle"
+ },
+ {
+  "head": "הִדְבִּיק",
+  "root": "דבק",
+  "ru": "клеить; догонять; заражать",
+  "en": "to stick, to glue; to catch up; to infect",
+  "de": "kleben; einholen; anstecken",
+  "inf": "לְהַדְבִּיק"
+ },
+ {
+  "head": "מַדְבֵּקָה",
+  "root": "דבק",
+  "ru": "наклейка",
+  "en": "sticker",
+  "de": "Aufkleber"
+ },
+ {
+  "head": "גְּזִירָה",
+  "root": "גזר",
+  "ru": "вырезание; указ, постановление",
+  "en": "cutting; decree",
+  "de": "Ausschneiden; Erlass"
+ },
+ {
+  "head": "מִסְפָּרַיִם",
+  "root": "גזר",
+  "ru": "ножницы",
+  "en": "scissors",
+  "de": "Schere"
+ },
+ {
+  "head": "חִתּוּךְ",
+  "root": "חתך",
+  "ru": "разрез, резание",
+  "en": "cut, cutting",
+  "de": "Schnitt, Schneiden"
+ },
+ {
+  "head": "צְבִיעָה",
+  "root": "צבע",
+  "ru": "окраска, крашение",
+  "en": "painting, dyeing",
+  "de": "Färben, Anstreichen"
+ },
+ {
+  "head": "צִיּוּר",
+  "root": "ציר",
+  "ru": "рисунок, картина; рисование",
+  "en": "drawing, painting",
+  "de": "Zeichnung, Bild; Malen"
+ },
+ {
+  "head": "פִּסֵּל",
+  "root": "פסל",
+  "ru": "ваять",
+  "en": "to sculpt",
+  "de": "bildhauern, meißeln",
+  "inf": "לְפַסֵּל"
+ },
+ {
+  "head": "נִגֵּן",
+  "root": "נגן",
+  "ru": "играть (на инструменте)",
+  "en": "to play (an instrument)",
+  "de": "spielen (ein Instrument)",
+  "inf": "לְנַגֵּן"
+ },
+ {
+  "head": "צִלֵּם",
+  "root": "צלם",
+  "ru": "фотографировать, снимать",
+  "en": "to photograph, to film",
+  "de": "fotografieren, filmen",
+  "inf": "לְצַלֵּם"
+ },
+ {
+  "head": "צִלּוּם",
+  "root": "צלם",
+  "ru": "фотография, снимок; съемка",
+  "en": "photograph; photography",
+  "de": "Foto, Aufnahme"
+ },
+ {
+  "head": "קָלַט",
+  "root": "קלט",
+  "ru": "воспринимать, улавливать, впитывать",
+  "en": "to absorb, to take in, to grasp",
+  "de": "aufnehmen, erfassen",
+  "inf": "לִקְלֹט"
+ },
+ {
+  "head": "הַקְלָטָה",
+  "root": "קלט",
+  "ru": "запись (звука)",
+  "en": "recording",
+  "de": "Aufnahme"
+ },
+ {
+  "head": "קְלִיטָה",
+  "root": "קלט",
+  "ru": "восприятие, поглощение; абсорбция (репатриантов)",
+  "en": "absorption, reception",
+  "de": "Aufnahme, Eingliederung"
+ },
+ {
+  "head": "שְׁמִטָּה",
+  "root": "שמט",
+  "ru": "шмита, субботний год; списание долгов",
+  "en": "sabbatical year, shmitah; release of debts",
+  "de": "Schmitta, Brachjahr; Schuldenerlass"
+ },
+ {
+  "head": "מִתְלֶה",
+  "root": "תלה",
+  "ru": "вешалка",
+  "en": "hanger, coat rack",
+  "de": "Kleiderbügel, Garderobe"
+ },
+ {
+  "head": "הִתְעוֹרֵר",
+  "root": "עור",
+  "ru": "просыпаться, пробуждаться",
+  "en": "to wake up, to awaken",
+  "de": "aufwachen, erwachen",
+  "inf": "לְהִתְעוֹרֵר"
+ },
+ {
+  "head": "לְחִיצָה",
+  "root": "לחץ",
+  "ru": "нажатие, сжатие",
+  "en": "pressing, press; squeeze",
+  "de": "Druck, Drücken"
+ },
+ {
+  "head": "מַזְגָן",
+  "root": "מזג",
+  "ru": "кондиционер",
+  "en": "air conditioner",
+  "de": "Klimaanlage"
+ },
+ {
+  "head": "טַבְלָה",
+  "root": "טבל",
+  "ru": "таблица",
+  "en": "table, chart",
+  "de": "Tabelle"
+ },
+ {
+  "head": "שְׁטִיפָה",
+  "root": "שטף",
+  "ru": "мытье, ополаскивание",
+  "en": "rinsing, washing",
+  "de": "Spülen, Waschen"
+ },
+ {
+  "head": "נִגֵּב",
+  "root": "נגב",
+  "ru": "вытирать",
+  "en": "to wipe, to dry",
+  "de": "abwischen, abtrocknen",
+  "inf": "לְנַגֵּב"
+ },
+ {
+  "head": "מַגֶּבֶת",
+  "root": "נגב",
+  "ru": "полотенце",
+  "en": "towel",
+  "de": "Handtuch"
+ },
+ {
+  "head": "סֵרֵק",
+  "root": "סרק",
+  "ru": "расчесывать; сканировать",
+  "en": "to comb; to scan",
+  "de": "kämmen; scannen",
+  "inf": "לְסָרֵק"
+ },
+ {
+  "head": "סְרִיקָה",
+  "root": "סרק",
+  "ru": "расчесывание; сканирование",
+  "en": "combing; scanning",
+  "de": "Kämmen; Scannen"
+ },
+ {
+  "head": "מַחְבֶּרֶת",
+  "root": "חבר",
+  "ru": "тетрадь",
+  "en": "notebook, exercise book",
+  "de": "Heft"
+ },
+ {
+  "head": "פְּגִישָׁה",
+  "root": "פגש",
+  "ru": "встреча",
+  "en": "meeting",
+  "de": "Treffen"
+ },
+ {
+  "head": "מִפְגָּשׁ",
+  "root": "פגש",
+  "ru": "встреча, место встречи",
+  "en": "meeting, gathering",
+  "de": "Treffen, Treffpunkt"
+ },
+ {
+  "head": "הִתְחַתֵּן",
+  "root": "חתן",
+  "ru": "жениться, выходить замуж",
+  "en": "to marry",
+  "de": "heiraten",
+  "inf": "לְהִתְחַתֵּן"
+ },
+ {
+  "head": "חֲתוּנָּה",
+  "root": "חתן",
+  "ru": "свадьба",
+  "en": "wedding",
+  "de": "Hochzeit"
+ },
+ {
+  "head": "הִתְגָּרֵשׁ",
+  "root": "גרש",
+  "ru": "разводиться",
+  "en": "to divorce",
+  "de": "sich scheiden lassen",
+  "inf": "לְהִתְגָּרֵשׁ"
+ },
+ {
+  "head": "גֵּירוּשִׁין",
+  "root": "גרש",
+  "ru": "развод",
+  "en": "divorce",
+  "de": "Scheidung"
+ },
+ {
+  "head": "גָּרוּשׁ",
+  "root": "גרש",
+  "ru": "разведенный",
+  "en": "divorced",
+  "de": "geschieden"
+ },
+ {
+  "head": "אֵירוּחַ",
+  "root": "ארח",
+  "ru": "гостеприимство, прием гостей",
+  "en": "hospitality, hosting",
+  "de": "Gastfreundschaft, Bewirtung"
+ },
+ {
+  "head": "שְׁכוּנָה",
+  "root": "שכן",
+  "ru": "район, квартал",
+  "en": "neighborhood",
+  "de": "Wohnviertel"
+ },
+ {
+  "head": "אֶזְרָחוּת",
+  "root": "אזרח",
+  "ru": "гражданство",
+  "en": "citizenship",
+  "de": "Staatsbürgerschaft"
+ },
+ {
+  "head": "נָסִיךְ",
+  "root": "נסך",
+  "ru": "принц, князь",
+  "en": "prince",
+  "de": "Prinz, Fürst"
+ },
+ {
+  "head": "צְבָאִי",
+  "root": "צבא",
+  "ru": "военный",
+  "en": "military",
+  "de": "militärisch"
+ },
+ {
+  "head": "פִּיקָּדוֹן",
+  "root": "פקד",
+  "ru": "вклад, депозит, залог",
+  "en": "deposit",
+  "de": "Einlage, Pfand"
+ },
+ {
+  "head": "תְּמִיכָה",
+  "root": "תמך",
+  "ru": "поддержка",
+  "en": "support",
+  "de": "Unterstützung"
+ },
+ {
+  "head": "תּוֹמֵךְ",
+  "root": "תמך",
+  "ru": "сторонник",
+  "en": "supporter",
+  "de": "Unterstützer"
+ },
+ {
+  "head": "סִיּוּעַ",
+  "root": "סיע",
+  "ru": "помощь, содействие",
+  "en": "assistance, aid",
+  "de": "Hilfe, Unterstützung"
+ },
+ {
+  "head": "טִיפֵּל",
+  "root": "טפל",
+  "ru": "ухаживать, заботиться; лечить",
+  "en": "to take care of; to treat",
+  "de": "pflegen; behandeln",
+  "inf": "לְטַפֵּל"
+ },
+ {
+  "head": "טִיפּוּל",
+  "root": "טפל",
+  "ru": "уход, лечение",
+  "en": "care, treatment",
+  "de": "Pflege, Behandlung"
+ },
+ {
+  "head": "מְטַפֵּל",
+  "root": "טפל",
+  "ru": "терапевт, сиделка",
+  "en": "therapist, caregiver",
+  "de": "Therapeut, Betreuer"
+ },
+ {
+  "head": "בֵּירוּר",
+  "root": "ברר",
+  "ru": "выяснение",
+  "en": "clarification, inquiry",
+  "de": "Klärung"
+ },
+ {
+  "head": "וִידֵּא",
+  "root": "ודא",
+  "ru": "убеждаться, удостоверяться",
+  "en": "to make sure, to verify",
+  "de": "sich vergewissern, überprüfen",
+  "inf": "לְוַדֵּא"
+ },
+ {
+  "head": "וַדָּאוּת",
+  "root": "ודא",
+  "ru": "уверенность, достоверность",
+  "en": "certainty",
+  "de": "Gewissheit"
+ },
+ {
+  "head": "שִׁיפֵּר",
+  "root": "שפר",
+  "ru": "улучшать",
+  "en": "to improve",
+  "de": "verbessern",
+  "inf": "לְשַׁפֵּר"
+ },
+ {
+  "head": "שִׁיפּוּר",
+  "root": "שפר",
+  "ru": "улучшение",
+  "en": "improvement",
+  "de": "Verbesserung"
+ },
+ {
+  "head": "מְשׁוּפָּר",
+  "root": "שפר",
+  "ru": "улучшенный",
+  "en": "improved",
+  "de": "verbessert"
+ },
+ {
+  "head": "קִלְקֵל",
+  "root": "קלקל",
+  "ru": "портить, ломать",
+  "en": "to spoil, to break",
+  "de": "verderben, kaputt machen",
+  "inf": "לְקַלְקֵל"
+ },
+ {
+  "head": "קִלְקוּל",
+  "root": "קלקל",
+  "ru": "порча, поломка",
+  "en": "damage, breakdown",
+  "de": "Schaden, Panne"
+ },
+ {
+  "head": "חִילּוּף",
+  "root": "חלף",
+  "ru": "замена, смена",
+  "en": "replacement, exchange",
+  "de": "Austausch, Wechsel"
+ },
+ {
+  "head": "תַּחֲלִיף",
+  "root": "חלף",
+  "ru": "заменитель",
+  "en": "substitute",
+  "de": "Ersatz"
+ },
+ {
+  "head": "תּוֹרֵם",
+  "root": "תרם",
+  "ru": "жертвователь, донор",
+  "en": "donor",
+  "de": "Spender"
+ },
+ {
+  "head": "הַשְׁוָאָה",
+  "root": "שוה",
+  "ru": "сравнение",
+  "en": "comparison",
+  "de": "Vergleich"
+ },
+ {
+  "head": "שִׁוְיוֹן",
+  "root": "שוה",
+  "ru": "равенство",
+  "en": "equality",
+  "de": "Gleichheit"
+ },
+ {
+  "head": "הֶעֱדִיף",
+  "root": "עדף",
+  "ru": "предпочитать",
+  "en": "to prefer",
+  "de": "bevorzugen",
+  "inf": "לְהַעֲדִיף"
+ },
+ {
+  "head": "עֲדִיפוּת",
+  "root": "עדף",
+  "ru": "предпочтение, приоритет",
+  "en": "priority, preference",
+  "de": "Vorrang, Vorzug"
+ },
+ {
+  "head": "עוֹדֶף",
+  "root": "עדף",
+  "ru": "излишек; сдача",
+  "en": "surplus; change",
+  "de": "Überschuss; Wechselgeld"
+ },
+ {
+  "head": "תְּאוּרָה",
+  "root": "אור",
+  "ru": "освещение",
+  "en": "lighting",
+  "de": "Beleuchtung"
+ },
+ {
+  "head": "חֹשֶׁךְ",
+  "root": "חשך",
+  "ru": "тьма, темнота",
+  "en": "darkness",
+  "de": "Dunkelheit"
+ },
+ {
+  "head": "מַבְרִיק",
+  "root": "ברק",
+  "ru": "блестящий",
+  "en": "shiny, brilliant",
+  "de": "glänzend, brillant"
+ },
+ {
+  "head": "זְרִימָה",
+  "root": "זרם",
+  "ru": "течение, поток",
+  "en": "flow",
+  "de": "Strömung, Fluss"
+ },
+ {
+  "head": "טִפְטֵף",
+  "root": "טפטף",
+  "ru": "капать",
+  "en": "to drip",
+  "de": "tropfen",
+  "inf": "לְטַפְטֵף"
+ },
+ {
+  "head": "טִפְטֵף",
+  "root": "טפטף",
+  "ru": "капать",
+  "en": "to drip",
+  "de": "tropfen",
+  "inf": "לְטַפְטֵף"
+ },
+ {
+  "head": "טִפְטוּף",
+  "root": "טפטף",
+  "ru": "капание",
+  "en": "dripping",
+  "de": "Tropfen"
+ },
+ {
+  "head": "נָבַט",
+  "root": "נבט",
+  "ru": "прорастать",
+  "en": "to sprout",
+  "de": "keimen",
+  "inf": "לִנְבֹּט"
+ },
+ {
+  "head": "הַנְבָּטָה",
+  "root": "נבט",
+  "ru": "проращивание",
+  "en": "germination",
+  "de": "Keimung"
+ },
+ {
+  "head": "קָטִיף",
+  "root": "קטף",
+  "ru": "сбор урожая",
+  "en": "harvest",
+  "de": "Ernte"
+ },
+ {
+  "head": "זְרִיעָה",
+  "root": "זרע",
+  "ru": "посев",
+  "en": "sowing",
+  "de": "Aussaat"
+ },
+ {
+  "head": "חֲרִישָׁה",
+  "root": "חרש",
+  "ru": "пахота",
+  "en": "plowing",
+  "de": "Pflügen"
+ },
+ {
+  "head": "רָקוּב",
+  "root": "רקב",
+  "ru": "гнилой",
+  "en": "rotten",
+  "de": "faul"
+ },
+ {
+  "head": "רִיקָּבוֹן",
+  "root": "רקב",
+  "ru": "гниение, гниль",
+  "en": "rot, decay",
+  "de": "Fäulnis"
+ },
+ {
+  "head": "פְּרֵידָה",
+  "root": "פרד",
+  "ru": "расставание, прощание",
+  "en": "parting, farewell",
+  "de": "Abschied, Trennung"
+ },
+ {
+  "head": "מוּפְרָד",
+  "root": "פרד",
+  "ru": "отделенный, раздельный",
+  "en": "separated, separate",
+  "de": "getrennt"
+ },
+ {
+  "head": "אִיחֵד",
+  "root": "אחד",
+  "ru": "объединять",
+  "en": "to unite",
+  "de": "vereinigen",
+  "inf": "לְאַחֵד"
+ },
+ {
+  "head": "אִיחוּד",
+  "root": "אחד",
+  "ru": "объединение, союз",
+  "en": "union, unification",
+  "de": "Vereinigung"
+ },
+ {
+  "head": "הַפְחָתָה",
+  "root": "פחת",
+  "ru": "уменьшение, снижение",
+  "en": "reduction",
+  "de": "Verringerung"
+ },
+ {
+  "head": "הוֹסָפָה",
+  "root": "יסף",
+  "ru": "добавление",
+  "en": "addition",
+  "de": "Zusatz"
+ },
+ {
+  "head": "מִיעוּט",
+  "root": "מעט",
+  "ru": "меньшинство; уменьшение",
+  "en": "minority; reduction",
+  "de": "Minderheit; Verringerung"
+ },
+ {
+  "head": "רוֹב",
+  "root": "רבה",
+  "ru": "большинство; обилие",
+  "en": "majority; abundance",
+  "de": "Mehrheit; Fülle"
+ },
+ {
+  "head": "הִתְמִיד",
+  "root": "תמד",
+  "ru": "упорствовать, постоянно продолжать",
+  "en": "to persevere",
+  "de": "beharren, durchhalten",
+  "inf": "לְהַתְמִיד"
+ },
+ {
+  "head": "הַתְמָדָה",
+  "root": "תמד",
+  "ru": "упорство, усердие",
+  "en": "perseverance",
+  "de": "Ausdauer"
+ },
+ {
+  "head": "עֲתִידִי",
+  "root": "עתד",
+  "ru": "будущий",
+  "en": "future",
+  "de": "zukünftig"
+ },
+ {
+  "head": "הִתְפַּלֵּא",
+  "root": "פלא",
+  "ru": "удивляться",
+  "en": "to be amazed, to wonder",
+  "de": "sich wundern",
+  "inf": "לְהִתְפַּלֵּא"
+ },
+ {
+  "head": "הַרְגָּשָׁה",
+  "root": "רגש",
+  "ru": "чувство, ощущение",
+  "en": "feeling",
+  "de": "Gefühl"
+ },
+ {
+  "head": "נִרְגַּע",
+  "root": "רגע",
+  "ru": "успокаиваться",
+  "en": "to calm down",
+  "de": "sich beruhigen",
+  "inf": "לְהֵרָגַע"
+ },
+ {
+  "head": "רָגוּעַ",
+  "root": "רגע",
+  "ru": "спокойный",
+  "en": "calm",
+  "de": "ruhig"
+ },
+ {
+  "head": "עָצוּב",
+  "root": "עצב",
+  "ru": "грустный",
+  "en": "sad",
+  "de": "traurig"
+ },
+ {
+  "head": "עִיצּוּב",
+  "root": "עצב",
+  "ru": "оформление, дизайн",
+  "en": "design, shaping",
+  "de": "Gestaltung, Design"
+ },
+ {
+  "head": "הִתְבַּיֵּשׁ",
+  "root": "בוש",
+  "ru": "стыдиться",
+  "en": "to be ashamed",
+  "de": "sich schämen",
+  "inf": "לְהִתְבַּיֵּשׁ"
+ },
+ {
+  "head": "בַּיְשָׁן",
+  "root": "בוש",
+  "ru": "застенчивый",
+  "en": "shy",
+  "de": "schüchtern"
+ },
+ {
+  "head": "קַנַּאי",
+  "root": "קנא",
+  "ru": "фанатик, ревнитель",
+  "en": "zealot",
+  "de": "Eiferer"
+ },
+ {
+  "head": "תִּחְקֵר",
+  "root": "תחקר",
+  "ru": "расследовать, проводить разбор",
+  "en": "to investigate, to debrief",
+  "de": "untersuchen, nachbesprechen",
+  "inf": "לְתַחְקֵר"
+ },
+ {
+  "head": "תִּחְקֵר",
+  "root": "תחקר",
+  "ru": "расследовать, проводить разбор",
+  "en": "to investigate, to debrief",
+  "de": "untersuchen, nachbesprechen",
+  "inf": "לְתַחְקֵר"
+ },
+ {
+  "head": "תַּחְקִיר",
+  "root": "תחקר",
+  "ru": "расследование, разбор",
+  "en": "inquiry, debriefing",
+  "de": "Untersuchung, Nachbesprechung"
+ },
+ {
+  "head": "מִלְכֵּד",
+  "root": "מלכד",
+  "ru": "минировать, ставить ловушку",
+  "en": "to booby-trap",
+  "de": "verminen",
+  "inf": "לְמַלְכֵּד"
+ },
+ {
+  "head": "מִלְכֵּד",
+  "root": "מלכד",
+  "ru": "минировать, ставить ловушку",
+  "en": "to booby-trap",
+  "de": "verminen",
+  "inf": "לְמַלְכֵּד"
+ },
+ {
+  "head": "מַלְכּוֹדֶת",
+  "root": "מלכד",
+  "ru": "ловушка, капкан",
+  "en": "trap",
+  "de": "Falle"
+ },
+ {
+  "head": "שִׁרְבֵּט",
+  "root": "שרבט",
+  "ru": "черкать, рисовать каракули",
+  "en": "to scribble, to doodle",
+  "de": "kritzeln",
+  "inf": "לְשַׁרְבֵּט"
+ },
+ {
+  "head": "שִׁרְבֵּט",
+  "root": "שרבט",
+  "ru": "черкать, рисовать каракули",
+  "en": "to scribble, to doodle",
+  "de": "kritzeln",
+  "inf": "לְשַׁרְבֵּט"
+ },
+ {
+  "head": "שִׁרְבּוּט",
+  "root": "שרבט",
+  "ru": "каракули, набросок",
+  "en": "scribble, doodle",
+  "de": "Gekritzel"
+ },
+ {
+  "head": "פִּעְנֵחַ",
+  "root": "פענח",
+  "ru": "расшифровывать",
+  "en": "to decipher",
+  "de": "entschlüsseln",
+  "inf": "לְפַעְנֵחַ"
+ },
+ {
+  "head": "פִּעְנֵחַ",
+  "root": "פענח",
+  "ru": "расшифровывать",
+  "en": "to decipher",
+  "de": "entschlüsseln",
+  "inf": "לְפַעְנֵחַ"
+ },
+ {
+  "head": "פִּעְנוּחַ",
+  "root": "פענח",
+  "ru": "расшифровка",
+  "en": "deciphering, decoding",
+  "de": "Entschlüsselung"
+ },
+ {
+  "head": "תִּדְלֵק",
+  "root": "תדלק",
+  "ru": "заправлять топливом",
+  "en": "to refuel",
+  "de": "tanken",
+  "inf": "לְתַדְלֵק"
+ },
+ {
+  "head": "תִּדְלֵק",
+  "root": "תדלק",
+  "ru": "заправлять топливом",
+  "en": "to refuel",
+  "de": "tanken",
+  "inf": "לְתַדְלֵק"
+ },
+ {
+  "head": "תִּדְלוּק",
+  "root": "תדלק",
+  "ru": "заправка",
+  "en": "refueling",
+  "de": "Tanken"
+ },
+ {
+  "head": "מִחְזֵר",
+  "root": "מחזר",
+  "ru": "перерабатывать вторсырье",
+  "en": "to recycle",
+  "de": "recyceln",
+  "inf": "לְמַחְזֵר"
+ },
+ {
+  "head": "מִחְזֵר",
+  "root": "מחזר",
+  "ru": "перерабатывать вторсырье",
+  "en": "to recycle",
+  "de": "recyceln",
+  "inf": "לְמַחְזֵר"
+ },
+ {
+  "head": "תִּקְצֵב",
+  "root": "תקצב",
+  "ru": "выделять бюджет",
+  "en": "to budget",
+  "de": "budgetieren",
+  "inf": "לְתַקְצֵב"
+ },
+ {
+  "head": "תִּקְצֵב",
+  "root": "תקצב",
+  "ru": "выделять бюджет",
+  "en": "to budget",
+  "de": "budgetieren",
+  "inf": "לְתַקְצֵב"
+ },
+ {
+  "head": "תַּקְצִיב",
+  "root": "תקצב",
+  "ru": "бюджет",
+  "en": "budget",
+  "de": "Budget, Haushalt"
+ },
+ {
+  "head": "סִנְכְּרֵן",
+  "root": "סנכר",
+  "ru": "синхронизировать",
+  "en": "to synchronize",
+  "de": "synchronisieren",
+  "inf": "לְסַנְכְּרֵן"
+ },
+ {
+  "head": "סִנְכְּרֵן",
+  "root": "סנכר",
+  "ru": "синхронизировать",
+  "en": "to synchronize",
+  "de": "synchronisieren",
+  "inf": "לְסַנְכְּרֵן"
+ },
+ {
+  "head": "פִּרְנֵס",
+  "root": "פרנס",
+  "ru": "кормить, содержать",
+  "en": "to provide for, to support",
+  "de": "ernähren, versorgen",
+  "inf": "לְפַרְנֵס"
+ },
+ {
+  "head": "פִּרְנֵס",
+  "root": "פרנס",
+  "ru": "кормить, содержать",
+  "en": "to provide for, to support",
+  "de": "ernähren, versorgen",
+  "inf": "לְפַרְנֵס"
+ },
+ {
+  "head": "פַּרְנָסָה",
+  "root": "פרנס",
+  "ru": "заработок, пропитание",
+  "en": "livelihood",
+  "de": "Lebensunterhalt"
+ },
+ {
+  "head": "קִרְצֵף",
+  "root": "קרצף",
+  "ru": "скрести, тереть щеткой",
+  "en": "to scrub",
+  "de": "schrubben",
+  "inf": "לְקַרְצֵף"
+ },
+ {
+  "head": "קִרְצֵף",
+  "root": "קרצף",
+  "ru": "скрести, тереть щеткой",
+  "en": "to scrub",
+  "de": "schrubben",
+  "inf": "לְקַרְצֵף"
+ },
+ {
+  "head": "קִרְצוּף",
+  "root": "קרצף",
+  "ru": "чистка щеткой",
+  "en": "scrubbing",
+  "de": "Schrubben"
+ },
+ {
+  "head": "טִאטֵא",
+  "root": "טאטא",
+  "ru": "подметать",
+  "en": "to sweep",
+  "de": "fegen",
+  "inf": "לְטַאטֵא"
+ },
+ {
+  "head": "טִאטֵא",
+  "root": "טאטא",
+  "ru": "подметать",
+  "en": "to sweep",
+  "de": "fegen",
+  "inf": "לְטַאטֵא"
+ },
+ {
+  "head": "הִתְגַּעְגֵּעַ",
+  "root": "געגע",
+  "ru": "скучать, тосковать",
+  "en": "to miss, to long for",
+  "de": "sich sehnen, vermissen",
+  "inf": "לְהִתְגַּעְגֵּעַ"
+ },
+ {
+  "head": "הִתְגַּעְגֵּעַ",
+  "root": "געגע",
+  "ru": "скучать, тосковать",
+  "en": "to miss, to long for",
+  "de": "sich sehnen, vermissen",
+  "inf": "לְהִתְגַּעְגֵּעַ"
+ },
+ {
+  "head": "גַּעְגּוּעַ",
+  "root": "געגע",
+  "ru": "тоска",
+  "en": "longing",
+  "de": "Sehnsucht"
+ },
+ {
+  "head": "שִׁעֲשֵׁעַ",
+  "root": "שעשע",
+  "ru": "развлекать, забавлять",
+  "en": "to amuse, to entertain",
+  "de": "unterhalten, belustigen",
+  "inf": "לְשַׁעֲשֵׁעַ"
+ },
+ {
+  "head": "שִׁעֲשֵׁעַ",
+  "root": "שעשע",
+  "ru": "развлекать, забавлять",
+  "en": "to amuse, to entertain",
+  "de": "unterhalten, belustigen",
+  "inf": "לְשַׁעֲשֵׁעַ"
+ },
+ {
+  "head": "שַׁעֲשׁוּעַ",
+  "root": "שעשע",
+  "ru": "развлечение, забава",
+  "en": "amusement, delight",
+  "de": "Vergnügen, Spaß"
+ },
+ {
+  "head": "דִּגְדֵּג",
+  "root": "דגדג",
+  "ru": "щекотать",
+  "en": "to tickle",
+  "de": "kitzeln",
+  "inf": "לְדַגְדֵּג"
+ },
+ {
+  "head": "דִּגְדֵּג",
+  "root": "דגדג",
+  "ru": "щекотать",
+  "en": "to tickle",
+  "de": "kitzeln",
+  "inf": "לְדַגְדֵּג"
+ },
+ {
+  "head": "דִּגְדּוּג",
+  "root": "דגדג",
+  "ru": "щекотка",
+  "en": "tickling",
+  "de": "Kitzeln"
+ },
+ {
+  "head": "תִּיעֵד",
+  "root": "תעד",
+  "ru": "документировать",
+  "en": "to document",
+  "de": "dokumentieren",
+  "inf": "לְתַעֵד"
+ },
+ {
+  "head": "תִּיעוּד",
+  "root": "תעד",
+  "ru": "документирование, документация",
+  "en": "documentation",
+  "de": "Dokumentation"
+ },
+ {
+  "head": "סָקַר",
+  "root": "סכר",
+  "ru": "обозревать, делать обзор",
+  "en": "to survey, to review",
+  "de": "überblicken, untersuchen",
+  "inf": "לִסְקֹר"
+ },
+ {
+  "head": "סְקִירָה",
+  "root": "סכר",
+  "ru": "обзор",
+  "en": "review, survey",
+  "de": "Überblick"
+ },
+ {
+  "head": "תַּחֲזִית",
+  "root": "חזה",
+  "ru": "прогноз",
+  "en": "forecast",
+  "de": "Vorhersage"
+ },
+ {
+  "head": "הֲגִיָּה",
+  "root": "הגה",
+  "ru": "произношение",
+  "en": "pronunciation",
+  "de": "Aussprache"
+ },
+ {
+  "head": "לְחִישָׁה",
+  "root": "לחש",
+  "ru": "шепот",
+  "en": "whisper",
+  "de": "Flüstern"
+ },
+ {
+  "head": "אַזְעָקָה",
+  "root": "זעק",
+  "ru": "тревога, сирена",
+  "en": "alarm, siren",
+  "de": "Alarm, Sirene"
+ },
+ {
+  "head": "בֵּרַךְ",
+  "root": "ברך",
+  "ru": "благословлять; поздравлять",
+  "en": "to bless; to congratulate",
+  "de": "segnen; gratulieren",
+  "inf": "לְבָרֵךְ"
+ },
+ {
+  "head": "גִּידֵּף",
+  "root": "גדף",
+  "ru": "поносить, богохульствовать",
+  "en": "to revile, to blaspheme",
+  "de": "lästern, schmähen",
+  "inf": "לְגַדֵּף"
+ },
+ {
+  "head": "גִּידּוּף",
+  "root": "גדף",
+  "ru": "брань, богохульство",
+  "en": "abuse, blasphemy",
+  "de": "Beschimpfung, Lästerung"
+ },
+ {
+  "head": "שִׁידֵּל",
+  "root": "שדל",
+  "ru": "уговаривать",
+  "en": "to persuade, to coax",
+  "de": "überreden",
+  "inf": "לְשַׁדֵּל"
+ },
+ {
+  "head": "הִשְׁתַּדֵּל",
+  "root": "שדל",
+  "ru": "стараться",
+  "en": "to try, to strive",
+  "de": "sich bemühen",
+  "inf": "לְהִשְׁתַּדֵּל"
+ },
+ {
+  "head": "שַׁדְּלָן",
+  "root": "שדל",
+  "ru": "лоббист",
+  "en": "lobbyist",
+  "de": "Lobbyist"
+ },
+ {
+  "head": "הַכְחָשָׁה",
+  "root": "כחש",
+  "ru": "отрицание, опровержение",
+  "en": "denial",
+  "de": "Leugnung, Dementi"
+ },
+ {
+  "head": "עֲתִירָה",
+  "root": "עתר",
+  "ru": "петиция, ходатайство",
+  "en": "petition",
+  "de": "Petition, Antrag"
+ },
+ {
+  "head": "עִרְעֵר",
+  "root": "ערער",
+  "ru": "обжаловать; подрывать",
+  "en": "to appeal; to undermine",
+  "de": "Berufung einlegen; untergraben",
+  "inf": "לְעַרְעֵר"
+ },
+ {
+  "head": "עִרְעוּר",
+  "root": "ערער",
+  "ru": "апелляция, обжалование",
+  "en": "appeal",
+  "de": "Berufung"
+ },
+ {
+  "head": "חֲתִימָה",
+  "root": "חתם",
+  "ru": "подпись",
+  "en": "signature",
+  "de": "Unterschrift"
+ },
+ {
+  "head": "חוֹתֶמֶת",
+  "root": "חתם",
+  "ru": "печать, штамп",
+  "en": "stamp, seal",
+  "de": "Stempel"
+ },
+ {
+  "head": "רְשִׁימָה",
+  "root": "רשם",
+  "ru": "список; заметка",
+  "en": "list; note",
+  "de": "Liste; Notiz"
+ },
+ {
+  "head": "רוֹשֶׁם",
+  "root": "רשם",
+  "ru": "впечатление",
+  "en": "impression",
+  "de": "Eindruck"
+ },
+ {
+  "head": "צְלִילָה",
+  "root": "צלל",
+  "ru": "ныряние, дайвинг",
+  "en": "diving",
+  "de": "Tauchen"
+ },
+ {
+  "head": "צוֹלֶלֶת",
+  "root": "צלל",
+  "ru": "подводная лодка",
+  "en": "submarine",
+  "de": "U-Boot"
+ },
+ {
+  "head": "מָצוֹף",
+  "root": "צוף",
+  "ru": "буй, поплавок",
+  "en": "buoy, float",
+  "de": "Boje, Schwimmer"
+ },
+ {
+  "head": "גְּלִישָׁה",
+  "root": "גלש",
+  "ru": "катание на лыжах или волнах; серфинг в сети",
+  "en": "skiing, surfing",
+  "de": "Skifahren, Surfen"
+ },
+ {
+  "head": "גּוֹלֵשׁ",
+  "root": "גלש",
+  "ru": "серфер, лыжник; пользователь сети",
+  "en": "surfer, skier; web user",
+  "de": "Surfer, Skifahrer; Internetnutzer"
+ },
+ {
+  "head": "רַכֶּבֶת",
+  "root": "רכב",
+  "ru": "поезд",
+  "en": "train",
+  "de": "Zug"
+ },
+ {
+  "head": "חֲתִירָה",
+  "root": "חתר",
+  "ru": "гребля; стремление",
+  "en": "rowing; striving",
+  "de": "Rudern; Streben"
+ },
+ {
+  "head": "נְחִיתָה",
+  "root": "נחת",
+  "ru": "посадка, приземление",
+  "en": "landing",
+  "de": "Landung"
+ },
+ {
+  "head": "נְסִיקָה",
+  "root": "נסק",
+  "ru": "взлет",
+  "en": "takeoff, ascent",
+  "de": "Start, Aufstieg"
+ },
+ {
+  "head": "מִסְעָדָה",
+  "root": "סעד",
+  "ru": "ресторан",
+  "en": "restaurant",
+  "de": "Restaurant"
+ },
+ {
+  "head": "קְצִיצָה",
+  "root": "קצץ",
+  "ru": "котлета",
+  "en": "patty, meatball",
+  "de": "Frikadelle"
+ },
+ {
+  "head": "טְחִינָה",
+  "root": "טחן",
+  "ru": "помол; тхина",
+  "en": "grinding; tahini",
+  "de": "Mahlen; Tahini"
+ },
+ {
+  "head": "בָּחַשׁ",
+  "root": "בחש",
+  "ru": "мешать, помешивать",
+  "en": "to stir",
+  "de": "umrühren",
+  "inf": "לִבְחֹשׁ"
+ },
+ {
+  "head": "בְּחִישָׁה",
+  "root": "בחש",
+  "ru": "помешивание",
+  "en": "stirring",
+  "de": "Umrühren"
+ },
+ {
+  "head": "צְלִיָּה",
+  "root": "צלה",
+  "ru": "жарка на огне; жаркое",
+  "en": "roasting, grilling",
+  "de": "Braten, Grillen"
+ },
+ {
+  "head": "טִיגֵּן",
+  "root": "טגן",
+  "ru": "жарить на сковороде",
+  "en": "to fry",
+  "de": "braten",
+  "inf": "לְטַגֵּן"
+ },
+ {
+  "head": "טִיגּוּן",
+  "root": "טגן",
+  "ru": "жарка",
+  "en": "frying",
+  "de": "Braten"
+ },
+ {
+  "head": "מְטוּגָּן",
+  "root": "טגן",
+  "ru": "жареный",
+  "en": "fried",
+  "de": "gebraten"
+ },
+ {
+  "head": "קִילֵּף",
+  "root": "קלף",
+  "ru": "чистить от кожуры",
+  "en": "to peel",
+  "de": "schälen",
+  "inf": "לְקַלֵּף"
+ },
+ {
+  "head": "קְלִיפָּה",
+  "root": "קלף",
+  "ru": "кожура, скорлупа; шелуха",
+  "en": "peel, shell, husk",
+  "de": "Schale"
+ },
+ {
+  "head": "סָחַט",
+  "root": "סחט",
+  "ru": "выжимать; вымогать",
+  "en": "to squeeze, to wring; to extort",
+  "de": "auspressen; erpressen",
+  "inf": "לִסְחוֹט"
+ },
+ {
+  "head": "סְחִיטָה",
+  "root": "סחט",
+  "ru": "выжимание; вымогательство",
+  "en": "squeezing; extortion",
+  "de": "Auspressen; Erpressung"
+ },
+ {
+  "head": "מַסְחֵטָה",
+  "root": "סחט",
+  "ru": "соковыжималка",
+  "en": "juicer",
+  "de": "Saftpresse"
+ },
+ {
+  "head": "סָרַג",
+  "root": "סרג",
+  "ru": "вязать",
+  "en": "to knit",
+  "de": "stricken",
+  "inf": "לִסְרוֹג"
+ },
+ {
+  "head": "סְרִיגָה",
+  "root": "סרג",
+  "ru": "вязание",
+  "en": "knitting",
+  "de": "Stricken"
+ },
+ {
+  "head": "סְרִיג",
+  "root": "סרג",
+  "ru": "трикотаж, вязаная вещь",
+  "en": "knitwear, knitted garment",
+  "de": "Strickware"
+ },
+ {
+  "head": "צְבִירָה",
+  "root": "צבר",
+  "ru": "накопление",
+  "en": "accumulation",
+  "de": "Ansammlung"
+ },
+ {
+  "head": "פֵּירֵק",
+  "root": "פרק",
+  "ru": "разбирать; разгружать; распускать",
+  "en": "to dismantle, to take apart; to unload; to dissolve",
+  "de": "zerlegen; abladen; auflösen",
+  "inf": "לְפָרֵק"
+ },
+ {
+  "head": "פֵּירוּק",
+  "root": "פרק",
+  "ru": "разборка; роспуск, распад",
+  "en": "dismantling; dissolution",
+  "de": "Zerlegung; Auflösung"
+ },
+ {
+  "head": "מַקְדֵּחָה",
+  "root": "קדח",
+  "ru": "дрель",
+  "en": "drill",
+  "de": "Bohrmaschine"
+ },
+ {
+  "head": "קַדַּחַת",
+  "root": "קדח",
+  "ru": "лихорадка",
+  "en": "fever",
+  "de": "Fieber"
+ },
+ {
+  "head": "דּוֹפֶק",
+  "root": "דפק",
+  "ru": "пульс",
+  "en": "pulse",
+  "de": "Puls"
+ },
+ {
+  "head": "דְּפִיקָה",
+  "root": "דפק",
+  "ru": "стук",
+  "en": "knock",
+  "de": "Klopfen"
+ },
+ {
+  "head": "שִׁיפֵּץ",
+  "root": "שפץ",
+  "ru": "ремонтировать, обновлять",
+  "en": "to renovate",
+  "de": "renovieren",
+  "inf": "לְשַׁפֵּץ"
+ },
+ {
+  "head": "שִׁיפּוּץ",
+  "root": "שפץ",
+  "ru": "ремонт",
+  "en": "renovation",
+  "de": "Renovierung"
+ },
+ {
+  "head": "צִיוּד",
+  "root": "ציד",
+  "ru": "оборудование, снаряжение",
+  "en": "equipment",
+  "de": "Ausrüstung"
+ },
+ {
+  "head": "חִיסֵּן",
+  "root": "חסן",
+  "ru": "прививать, вакцинировать; укреплять",
+  "en": "to vaccinate, to immunize; to strengthen",
+  "de": "impfen; stärken",
+  "inf": "לְחַסֵּן"
+ },
+ {
+  "head": "חִיסּוּן",
+  "root": "חסן",
+  "ru": "прививка, вакцинация",
+  "en": "vaccination, immunization",
+  "de": "Impfung"
+ },
+ {
+  "head": "חוֹסֶן",
+  "root": "חסן",
+  "ru": "сила, стойкость; запас",
+  "en": "strength, resilience; store",
+  "de": "Stärke, Widerstandskraft"
+ },
+ {
+  "head": "זִיהֵם",
+  "root": "זהם",
+  "ru": "загрязнять; заражать",
+  "en": "to pollute; to infect",
+  "de": "verschmutzen; infizieren",
+  "inf": "לְזַהֵם"
+ },
+ {
+  "head": "זִיהוּם",
+  "root": "זהם",
+  "ru": "загрязнение; инфекция",
+  "en": "pollution; infection",
+  "de": "Verschmutzung; Infektion"
+ },
+ {
+  "head": "מְזוֹהָם",
+  "root": "זהם",
+  "ru": "загрязненный; зараженный",
+  "en": "polluted; infected",
+  "de": "verschmutzt; infiziert"
+ },
+ {
+  "head": "טִיהֵר",
+  "root": "טהר",
+  "ru": "очищать",
+  "en": "to purify, to cleanse",
+  "de": "reinigen",
+  "inf": "לְטַהֵר"
+ },
+ {
+  "head": "פָּצוּעַ",
+  "root": "פצע",
+  "ru": "раненый",
+  "en": "wounded, injured",
+  "de": "verwundet, verletzt"
+ },
+ {
+  "head": "תַּחְבּוֹשֶׁת",
+  "root": "חבש",
+  "ru": "повязка, бинт",
+  "en": "bandage",
+  "de": "Verband"
+ },
+ {
+  "head": "חוֹבֵשׁ",
+  "root": "חבש",
+  "ru": "санитар, фельдшер",
+  "en": "medic, paramedic",
+  "de": "Sanitäter"
+ },
+ {
+  "head": "הִשְׁתַּעֵל",
+  "root": "שעל",
+  "ru": "кашлять",
+  "en": "to cough",
+  "de": "husten",
+  "inf": "לְהִשְׁתַּעֵל"
+ },
+ {
+  "head": "שִׁיעוּל",
+  "root": "שעל",
+  "ru": "кашель",
+  "en": "cough",
+  "de": "Husten"
+ },
+ {
+  "head": "הִתְעַטֵּשׁ",
+  "root": "עטש",
+  "ru": "чихать",
+  "en": "to sneeze",
+  "de": "niesen",
+  "inf": "לְהִתְעַטֵּשׁ"
+ },
+ {
+  "head": "עִיטוּשׁ",
+  "root": "עטש",
+  "ru": "чихание",
+  "en": "sneeze",
+  "de": "Niesen"
+ },
+ {
+  "head": "גֵּירֵד",
+  "root": "גרד",
+  "ru": "чесать; скоблить",
+  "en": "to scratch; to scrape",
+  "de": "kratzen; schaben",
+  "inf": "לְגָרֵד"
+ },
+ {
+  "head": "גֵּירוּד",
+  "root": "גרד",
+  "ru": "зуд; почесывание",
+  "en": "itch; scratching",
+  "de": "Juckreiz; Kratzen"
+ },
+ {
+  "head": "נִיפֵּחַ",
+  "root": "נפח",
+  "ru": "надувать; раздувать",
+  "en": "to inflate, to blow up; to exaggerate",
+  "de": "aufblasen; übertreiben",
+  "inf": "לְנַפֵּחַ"
+ },
+ {
+  "head": "עֲרֵבוּת",
+  "root": "ערב",
+  "ru": "поручительство, гарантия",
+  "en": "guarantee, surety",
+  "de": "Bürgschaft"
+ },
+ {
+  "head": "הַלְוָאָה",
+  "root": "לוה",
+  "ru": "ссуда, заем",
+  "en": "loan",
+  "de": "Darlehen"
+ },
+ {
+  "head": "לִיוּוּי",
+  "root": "לוה",
+  "ru": "сопровождение",
+  "en": "accompaniment, escort",
+  "de": "Begleitung"
+ },
+ {
+  "head": "פֵּירָעוֹן",
+  "root": "פרע",
+  "ru": "погашение, оплата долга",
+  "en": "repayment",
+  "de": "Rückzahlung"
+ },
+ {
+  "head": "הַפְרָעָה",
+  "root": "פרע",
+  "ru": "помеха, нарушение; расстройство",
+  "en": "disturbance, interruption; disorder",
+  "de": "Störung"
+ },
+ {
+  "head": "פִּיצָּה",
+  "root": "פצה",
+  "ru": "возмещать, компенсировать",
+  "en": "to compensate",
+  "de": "entschädigen",
+  "inf": "לְפַצּוֹת"
+ },
+ {
+  "head": "פִּיצּוּי",
+  "root": "פצה",
+  "ru": "компенсация, возмещение",
+  "en": "compensation",
+  "de": "Entschädigung"
+ },
+ {
+  "head": "תּוֹבֵעַ",
+  "root": "תבע",
+  "ru": "истец; прокурор",
+  "en": "plaintiff; prosecutor",
+  "de": "Kläger; Staatsanwalt"
+ },
+ {
+  "head": "כִּיבּוּשׁ",
+  "root": "כבש",
+  "ru": "завоевание; оккупация",
+  "en": "conquest; occupation",
+  "de": "Eroberung; Besatzung"
+ },
+ {
+  "head": "שִׁילְטוֹן",
+  "root": "שלט",
+  "ru": "власть, правление",
+  "en": "rule, government, regime",
+  "de": "Herrschaft, Regierung"
+ },
+ {
+  "head": "יִיסֵּד",
+  "root": "יסד",
+  "ru": "основывать",
+  "en": "to found, to establish",
+  "de": "gründen",
+  "inf": "לְיַיסֵּד"
+ },
+ {
+  "head": "מְיַיסֵּד",
+  "root": "יסד",
+  "ru": "основатель",
+  "en": "founder",
+  "de": "Gründer"
+ },
+ {
+  "head": "קִיֵּים",
+  "root": "קים",
+  "ru": "исполнять; поддерживать, сохранять",
+  "en": "to fulfill, to keep; to maintain",
+  "de": "erfüllen; aufrechterhalten",
+  "inf": "לְקַיֵּים"
+ },
+ {
+  "head": "תִּיוֵּךְ",
+  "root": "תוך",
+  "ru": "посредничать",
+  "en": "to mediate, to act as a broker",
+  "de": "vermitteln",
+  "inf": "לְתַוֵּךְ"
+ },
+ {
+  "head": "תָּוֶוךְ",
+  "root": "תוך",
+  "ru": "середина",
+  "en": "middle, midst",
+  "de": "Mitte"
+ },
+ {
+  "head": "גִּישֵּׁר",
+  "root": "גשר",
+  "ru": "наводить мост; примирять",
+  "en": "to bridge; to mediate",
+  "de": "überbrücken; vermitteln",
+  "inf": "לְגַשֵּׁר"
+ },
+ {
+  "head": "גֶּשֶׁר",
+  "root": "גשר",
+  "ru": "мост",
+  "en": "bridge",
+  "de": "Brücke"
+ },
+ {
+  "head": "גִּישׁוּר",
+  "root": "גשר",
+  "ru": "посредничество, медиация",
+  "en": "mediation, bridging",
+  "de": "Vermittlung"
+ },
+ {
+  "head": "שִׁיקֵּף",
+  "root": "שקף",
+  "ru": "отражать",
+  "en": "to reflect",
+  "de": "widerspiegeln",
+  "inf": "לְשַׁקֵּף"
+ },
+ {
+  "head": "שָׁקוּף",
+  "root": "שקף",
+  "ru": "прозрачный",
+  "en": "transparent",
+  "de": "durchsichtig"
+ },
+ {
+  "head": "שְׁקִיפוּת",
+  "root": "שקף",
+  "ru": "прозрачность",
+  "en": "transparency",
+  "de": "Durchsichtigkeit, Transparenz"
+ },
+ {
+  "head": "סִנְוֵר",
+  "root": "סנור",
+  "ru": "ослеплять",
+  "en": "to dazzle, to blind",
+  "de": "blenden",
+  "inf": "לְסַנְוֵר"
+ },
+ {
+  "head": "סִנְווּר",
+  "root": "סנור",
+  "ru": "ослепление",
+  "en": "dazzle, blinding",
+  "de": "Blendung"
+ },
+ {
+  "head": "עִמְעֵם",
+  "root": "עמם",
+  "ru": "приглушать, затемнять",
+  "en": "to dim, to muffle",
+  "de": "dämpfen, abdunkeln",
+  "inf": "לְעַמְעֵם"
+ },
+ {
+  "head": "חִסְפֵּס",
+  "root": "חספס",
+  "ru": "делать шершавым",
+  "en": "to roughen",
+  "de": "aufrauen",
+  "inf": "לְחַסְפֵּס"
+ },
+ {
+  "head": "מְחוּסְפָּס",
+  "root": "חספס",
+  "ru": "шершавый, грубый",
+  "en": "rough, coarse",
+  "de": "rau"
+ },
+ {
+  "head": "עִיגֵּל",
+  "root": "עגל",
+  "ru": "округлять",
+  "en": "to round",
+  "de": "runden",
+  "inf": "לְעַגֵּל"
+ },
+ {
+  "head": "עִיגּוּל",
+  "root": "עגל",
+  "ru": "круг; округление",
+  "en": "circle; rounding",
+  "de": "Kreis; Rundung"
+ },
+ {
+  "head": "רִיבֵּעַ",
+  "root": "רבע",
+  "ru": "возводить в квадрат",
+  "en": "to square",
+  "de": "quadrieren",
+  "inf": "לְרַבֵּעַ"
+ },
+ {
+  "head": "רִיבּוּעַ",
+  "root": "רבע",
+  "ru": "квадрат",
+  "en": "square",
+  "de": "Quadrat"
+ },
+ {
+  "head": "שִׁילֵּשׁ",
+  "root": "שלש",
+  "ru": "утраивать",
+  "en": "to triple",
+  "de": "verdreifachen",
+  "inf": "לְשַׁלֵּשׁ"
+ },
+ {
+  "head": "מְשׁוּלָּשׁ",
+  "root": "שלש",
+  "ru": "треугольник",
+  "en": "triangle",
+  "de": "Dreieck"
+ },
+ {
+  "head": "יִישֵּׁר",
+  "root": "ישר",
+  "ru": "выпрямлять, выравнивать",
+  "en": "to straighten, to align",
+  "de": "begradigen, ausrichten",
+  "inf": "לְיַישֵּׁר"
+ },
+ {
+  "head": "יוֹשֶׁר",
+  "root": "ישר",
+  "ru": "честность, прямота",
+  "en": "honesty, integrity",
+  "de": "Ehrlichkeit, Redlichkeit"
+ },
+ {
+  "head": "עִיקֵּם",
+  "root": "עקם",
+  "ru": "искривлять, гнуть",
+  "en": "to bend, to twist",
+  "de": "verbiegen",
+  "inf": "לְעַקֵּם"
+ },
+ {
+  "head": "הֶעֱמִיק",
+  "root": "עמק",
+  "ru": "углублять; вникать",
+  "en": "to deepen; to delve",
+  "de": "vertiefen",
+  "inf": "לְהַעֲמִיק"
+ },
+ {
+  "head": "עָמוֹק",
+  "root": "עמק",
+  "ru": "глубокий",
+  "en": "deep",
+  "de": "tief"
+ },
+ {
+  "head": "שָׁטוּחַ",
+  "root": "שטח",
+  "ru": "плоский, ровный",
+  "en": "flat",
+  "de": "flach"
+ },
+ {
+  "head": "הַגְבָּלָה",
+  "root": "גבל",
+  "ru": "ограничение",
+  "en": "restriction, limitation",
+  "de": "Beschränkung"
+ },
+ {
+  "head": "קִיצוֹנִי",
+  "root": "קצה",
+  "ru": "крайний; экстремистский",
+  "en": "extreme; outermost",
+  "de": "extrem; äußerst"
+ },
+ {
+  "head": "מִרְכֵּז",
+  "root": "מרכז",
+  "ru": "центрировать; сосредоточивать",
+  "en": "to center; to concentrate",
+  "de": "zentrieren; bündeln",
+  "inf": "לְמַרְכֵּז"
+ },
+ {
+  "head": "מֶרְכָּזִי",
+  "root": "מרכז",
+  "ru": "центральный",
+  "en": "central",
+  "de": "zentral"
+ },
+ {
+  "head": "הִפְנִים",
+  "root": "פנם",
+  "ru": "усваивать, принимать внутрь",
+  "en": "to internalize",
+  "de": "verinnerlichen",
+  "inf": "לְהַפְנִים"
+ },
+ {
+  "head": "חִיצוֹנִי",
+  "root": "חוץ",
+  "ru": "внешний",
+  "en": "external, outer",
+  "de": "äußerlich"
+ },
+ {
+  "head": "הֵאֵט",
+  "root": "אטט",
+  "ru": "замедлять",
+  "en": "to slow down",
+  "de": "verlangsamen",
+  "inf": "לְהָאֵט"
+ },
+ {
+  "head": "אִיטִּי",
+  "root": "אטט",
+  "ru": "медленный",
+  "en": "slow",
+  "de": "langsam"
+ },
+ {
+  "head": "נוֹזֵל",
+  "root": "נזל",
+  "ru": "жидкость",
+  "en": "liquid, fluid",
+  "de": "Flüssigkeit"
+ },
+ {
+  "head": "נַזֶּלֶת",
+  "root": "נזל",
+  "ru": "насморк",
+  "en": "runny nose",
+  "de": "Schnupfen"
+ },
+ {
+  "head": "נְשִׁירָה",
+  "root": "נשר",
+  "ru": "опадание, выпадение; отсев",
+  "en": "shedding, falling off; dropping out",
+  "de": "Abfallen; Ausfall"
+ },
+ {
+  "head": "חֶלְבּוֹן",
+  "root": "לבן",
+  "ru": "белок",
+  "en": "protein; egg white",
+  "de": "Eiweiß"
+ },
+ {
+  "head": "הִשְׁחִיר",
+  "root": "שחר",
+  "ru": "чернеть; чернить",
+  "en": "to blacken, to turn black",
+  "de": "schwärzen; schwarz werden",
+  "inf": "לְהַשְׁחִיר"
+ },
+ {
+  "head": "יָרָק",
+  "root": "ירק",
+  "ru": "овощ",
+  "en": "vegetable",
+  "de": "Gemüse"
+ },
+ {
+  "head": "כָּחוֹל",
+  "root": "כחל",
+  "ru": "синий",
+  "en": "blue",
+  "de": "blau"
+ },
+ {
+  "head": "כְּחַלְחַל",
+  "root": "כחל",
+  "ru": "голубоватый, синеватый",
+  "en": "bluish",
+  "de": "bläulich"
+ },
+ {
+  "head": "הִצְהִיב",
+  "root": "צהב",
+  "ru": "желтеть",
+  "en": "to turn yellow",
+  "de": "gelb werden",
+  "inf": "לְהַצְהִיב"
+ },
+ {
+  "head": "צָהוֹב",
+  "root": "צהב",
+  "ru": "желтый",
+  "en": "yellow",
+  "de": "gelb"
+ },
+ {
+  "head": "תַּרְגִּיל",
+  "root": "תרגל",
+  "ru": "упражнение",
+  "en": "exercise, drill",
+  "de": "Übung"
+ },
+ {
+  "head": "אִפְיֵן",
+  "root": "אפין",
+  "ru": "характеризовать",
+  "en": "to characterize",
+  "de": "charakterisieren",
+  "inf": "לְאַפְיֵן"
+ },
+ {
+  "head": "אִפְיֵן",
+  "root": "אפין",
+  "ru": "характеризовать",
+  "en": "to characterize",
+  "de": "charakterisieren",
+  "inf": "לְאַפְיֵן"
+ },
+ {
+  "head": "אִפְיוּן",
+  "root": "אפין",
+  "ru": "характеристика",
+  "en": "characterization",
+  "de": "Charakterisierung"
+ },
+ {
+  "head": "תִּמְחֵר",
+  "root": "תמחר",
+  "ru": "устанавливать цену, калькулировать",
+  "en": "to price",
+  "de": "Preis festlegen, kalkulieren",
+  "inf": "לְתַמְחֵר"
+ },
+ {
+  "head": "תִּמְחֵר",
+  "root": "תמחר",
+  "ru": "устанавливать цену, калькулировать",
+  "en": "to price",
+  "de": "Preis festlegen, kalkulieren",
+  "inf": "לְתַמְחֵר"
+ },
+ {
+  "head": "תִּמְחוּר",
+  "root": "תמחר",
+  "ru": "ценообразование, калькуляция",
+  "en": "pricing",
+  "de": "Preisgestaltung"
+ },
+ {
+  "head": "תִּקְצֵר",
+  "root": "תקצר",
+  "ru": "кратко излагать, резюмировать",
+  "en": "to summarize",
+  "de": "zusammenfassen",
+  "inf": "לְתַקְצֵר"
+ },
+ {
+  "head": "תִּקְצֵר",
+  "root": "תקצר",
+  "ru": "кратко излагать, резюмировать",
+  "en": "to summarize",
+  "de": "zusammenfassen",
+  "inf": "לְתַקְצֵר"
+ },
+ {
+  "head": "תַּקְצִיר",
+  "root": "תקצר",
+  "ru": "краткое изложение, резюме",
+  "en": "summary, abstract",
+  "de": "Zusammenfassung"
+ },
+ {
+  "head": "תִּחְמֵן",
+  "root": "תחמן",
+  "ru": "хитрить, ловчить",
+  "en": "to scheme, to trick",
+  "de": "tricksen",
+  "inf": "לְתַחְמֵן"
+ },
+ {
+  "head": "תִּחְמֵן",
+  "root": "תחמן",
+  "ru": "хитрить, ловчить",
+  "en": "to scheme, to trick",
+  "de": "tricksen",
+  "inf": "לְתַחְמֵן"
+ },
+ {
+  "head": "תַּחְמוּן",
+  "root": "תחמן",
+  "ru": "хитрость, уловка",
+  "en": "trickery, scheming",
+  "de": "Trickserei"
+ },
+ {
+  "head": "אִתְגֵּר",
+  "root": "אתגר",
+  "ru": "бросать вызов",
+  "en": "to challenge",
+  "de": "herausfordern",
+  "inf": "לְאַתְגֵּר"
+ },
+ {
+  "head": "אִתְגֵּר",
+  "root": "אתגר",
+  "ru": "бросать вызов",
+  "en": "to challenge",
+  "de": "herausfordern",
+  "inf": "לְאַתְגֵּר"
+ },
+ {
+  "head": "שִׁכְלֵל",
+  "root": "שכלל",
+  "ru": "совершенствовать",
+  "en": "to perfect, to improve",
+  "de": "vervollkommnen",
+  "inf": "לְשַׁכְלֵל"
+ },
+ {
+  "head": "שִׁכְלֵל",
+  "root": "שכלל",
+  "ru": "совершенствовать",
+  "en": "to perfect, to improve",
+  "de": "vervollkommnen",
+  "inf": "לְשַׁכְלֵל"
+ },
+ {
+  "head": "שִׁכְלוּל",
+  "root": "שכלל",
+  "ru": "усовершенствование",
+  "en": "improvement, refinement",
+  "de": "Verbesserung"
+ },
+ {
+  "head": "הִצְטָרֵף",
+  "root": "צטרף",
+  "ru": "присоединяться",
+  "en": "to join",
+  "de": "sich anschließen",
+  "inf": "לְהִצְטָרֵף"
+ },
+ {
+  "head": "הִצְטָרְפוּת",
+  "root": "צטרף",
+  "ru": "присоединение",
+  "en": "joining",
+  "de": "Beitritt"
+ },
+ {
+  "head": "גִּלְגֵּל",
+  "root": "גלגל",
+  "ru": "катить, вращать",
+  "en": "to roll",
+  "de": "rollen",
+  "inf": "לְגַלְגֵּל"
+ },
+ {
+  "head": "נִדְנֵד",
+  "root": "נדנד",
+  "ru": "качать; надоедать",
+  "en": "to swing, to rock; to nag",
+  "de": "schaukeln; nerven",
+  "inf": "לְנַדְנֵד"
+ },
+ {
+  "head": "נִדְנֵד",
+  "root": "נדנד",
+  "ru": "качать; надоедать",
+  "en": "to swing, to rock; to nag",
+  "de": "schaukeln; nerven",
+  "inf": "לְנַדְנֵד"
+ },
+ {
+  "head": "נַדְנֵדָה",
+  "root": "נדנד",
+  "ru": "качели",
+  "en": "swing",
+  "de": "Schaukel"
+ },
+ {
+  "head": "צִחְצֵחַ",
+  "root": "צחצח",
+  "ru": "чистить до блеска, полировать",
+  "en": "to polish, to brush",
+  "de": "polieren, putzen",
+  "inf": "לְצַחְצֵחַ"
+ },
+ {
+  "head": "צִחְצֵחַ",
+  "root": "צחצח",
+  "ru": "чистить до блеска, полировать",
+  "en": "to polish, to brush",
+  "de": "polieren, putzen",
+  "inf": "לְצַחְצֵחַ"
+ },
+ {
+  "head": "צִחְצוּחַ",
+  "root": "צחצח",
+  "ru": "чистка, полировка",
+  "en": "polishing, brushing",
+  "de": "Polieren"
+ },
+ {
+  "head": "פִּטְפֵּט",
+  "root": "פטפט",
+  "ru": "болтать",
+  "en": "to chatter",
+  "de": "plaudern",
+  "inf": "לְפַטְפֵּט"
+ },
+ {
+  "head": "פִּטְפֵּט",
+  "root": "פטפט",
+  "ru": "болтать",
+  "en": "to chatter",
+  "de": "plaudern",
+  "inf": "לְפַטְפֵּט"
+ },
+ {
+  "head": "פַּטְפְּטָן",
+  "root": "פטפט",
+  "ru": "болтун",
+  "en": "chatterbox",
+  "de": "Plappermaul"
+ },
+ {
+  "head": "צִפְצוּף",
+  "root": "צפצף",
+  "ru": "писк, свист; гудок",
+  "en": "beep, whistle; honk",
+  "de": "Piepen, Pfeifen; Hupen"
+ },
+ {
+  "head": "רִשְׁרֵשׁ",
+  "root": "רשרש",
+  "ru": "шуршать",
+  "en": "to rustle",
+  "de": "rascheln",
+  "inf": "לְרַשְׁרֵשׁ"
+ },
+ {
+  "head": "רִשְׁרֵשׁ",
+  "root": "רשרש",
+  "ru": "шуршать",
+  "en": "to rustle",
+  "de": "rascheln",
+  "inf": "לְרַשְׁרֵשׁ"
+ },
+ {
+  "head": "רִשְׁרוּשׁ",
+  "root": "רשרש",
+  "ru": "шорох, шелест",
+  "en": "rustle",
+  "de": "Rascheln"
+ },
+ {
+  "head": "נִצְנֵץ",
+  "root": "נצנץ",
+  "ru": "мерцать, сверкать",
+  "en": "to sparkle, to twinkle",
+  "de": "funkeln",
+  "inf": "לְנַצְנֵץ"
+ },
+ {
+  "head": "נִצְנֵץ",
+  "root": "נצנץ",
+  "ru": "мерцать, сверкать",
+  "en": "to sparkle, to twinkle",
+  "de": "funkeln",
+  "inf": "לְנַצְנֵץ"
+ },
+ {
+  "head": "נִצְנוּץ",
+  "root": "נצנץ",
+  "ru": "мерцание, блеск",
+  "en": "sparkle, twinkle",
+  "de": "Funkeln"
+ },
+ {
+  "head": "טִלְטֵל",
+  "root": "טלטל",
+  "ru": "трясти, встряхивать; переносить",
+  "en": "to shake, to toss; to carry about",
+  "de": "schütteln; herumtragen",
+  "inf": "לְטַלְטֵל"
+ },
+ {
+  "head": "טִלְטֵל",
+  "root": "טלטל",
+  "ru": "трясти, встряхивать; переносить",
+  "en": "to shake, to toss; to carry about",
+  "de": "schütteln; herumtragen",
+  "inf": "לְטַלְטֵל"
+ },
+ {
+  "head": "טִלְטוּל",
+  "root": "טלטל",
+  "ru": "тряска, встряска; потрясение",
+  "en": "shaking; upheaval",
+  "de": "Erschütterung"
+ },
+ {
+  "head": "תְּפִילָּה",
+  "root": "פלל",
+  "ru": "молитва",
+  "en": "prayer",
+  "de": "Gebet"
+ },
+ {
+  "head": "קִידֵּשׁ",
+  "root": "קדש",
+  "ru": "освящать; произносить кидуш",
+  "en": "to sanctify; to make kiddush",
+  "de": "heiligen; Kiddusch sagen",
+  "inf": "לְקַדֵּשׁ"
+ },
+ {
+  "head": "קִידּוּשׁ",
+  "root": "קדש",
+  "ru": "освящение; кидуш",
+  "en": "sanctification; kiddush",
+  "de": "Heiligung; Kiddusch"
+ },
+ {
+  "head": "חֲגִיגָה",
+  "root": "חגג",
+  "ru": "празднование, торжество",
+  "en": "celebration, festivity",
+  "de": "Feier"
+ },
+ {
+  "head": "צָם",
+  "root": "צום",
+  "ru": "поститься",
+  "en": "to fast",
+  "de": "fasten",
+  "inf": "לָצוּם"
+ },
+ {
+  "head": "נָדִיר",
+  "root": "נדר",
+  "ru": "редкий",
+  "en": "rare",
+  "de": "selten"
+ },
+ {
+  "head": "הֶסְפֵּד",
+  "root": "ספד",
+  "ru": "надгробная речь, оплакивание",
+  "en": "eulogy",
+  "de": "Trauerrede"
+ },
+ {
+  "head": "בִּישֵּׂר",
+  "root": "בשר",
+  "ru": "возвещать, сообщать весть",
+  "en": "to announce, to bring tidings",
+  "de": "verkünden",
+  "inf": "לְבַשֵּׂר"
+ },
+ {
+  "head": "חָרַז",
+  "root": "חרז",
+  "ru": "нанизывать; рифмовать",
+  "en": "to string, to thread; to rhyme",
+  "de": "auffädeln; reimen",
+  "inf": "לַחֲרוֹז"
+ },
+ {
+  "head": "הִתְנַגֵּד",
+  "root": "נגד",
+  "ru": "возражать, противиться",
+  "en": "to oppose, to object",
+  "de": "sich widersetzen",
+  "inf": "לְהִתְנַגֵּד"
+ },
+ {
+  "head": "נִגּוּד",
+  "root": "נגד",
+  "ru": "противоположность, контраст",
+  "en": "contrast, opposition",
+  "de": "Gegensatz"
+ },
+ {
+  "head": "תְּמִיהָה",
+  "root": "תמה",
+  "ru": "удивление, недоумение",
+  "en": "wonder, puzzlement",
+  "de": "Verwunderung"
+ },
+ {
+  "head": "גִּילֵּם",
+  "root": "גלם",
+  "ru": "воплощать; играть роль",
+  "en": "to embody; to play a role",
+  "de": "verkörpern",
+  "inf": "לְגַלֵּם"
+ },
+ {
+  "head": "גּוֹלֶם",
+  "root": "גלם",
+  "ru": "куколка; голем; неуч",
+  "en": "pupa; golem; boor",
+  "de": "Puppe; Golem; Tölpel"
+ },
+ {
+  "head": "גְּלָמִי",
+  "root": "גלם",
+  "ru": "сырой, необработанный",
+  "en": "raw, crude",
+  "de": "roh"
+ },
+ {
+  "head": "סִימֵּל",
+  "root": "סמל",
+  "ru": "символизировать",
+  "en": "to symbolize",
+  "de": "symbolisieren",
+  "inf": "לְסַמֵּל"
+ },
+ {
+  "head": "רַמְזוֹר",
+  "root": "רמז",
+  "ru": "светофор",
+  "en": "traffic light",
+  "de": "Ampel"
+ },
+ {
+  "head": "הִיסֵּס",
+  "root": "הסס",
+  "ru": "колебаться",
+  "en": "to hesitate",
+  "de": "zögern",
+  "inf": "לְהַסֵּס"
+ },
+ {
+  "head": "הִיסּוּס",
+  "root": "הסס",
+  "ru": "колебание, нерешительность",
+  "en": "hesitation",
+  "de": "Zögern"
+ },
+ {
+  "head": "הִתְחָרֵט",
+  "root": "חרט",
+  "ru": "сожалеть, раскаиваться",
+  "en": "to regret",
+  "de": "bereuen",
+  "inf": "לְהִתְחָרֵט"
+ },
+ {
+  "head": "זָז",
+  "root": "זוז",
+  "ru": "двигаться",
+  "en": "to move",
+  "de": "sich bewegen",
+  "inf": "לָזוּז"
+ },
+ {
+  "head": "הֵזִיז",
+  "root": "זוז",
+  "ru": "сдвигать, двигать",
+  "en": "to move, to shift",
+  "de": "bewegen, verschieben",
+  "inf": "לְהָזִיז"
+ },
+ {
+  "head": "תְּזוּזָה",
+  "root": "זוז",
+  "ru": "движение, сдвиг",
+  "en": "movement, shift",
+  "de": "Bewegung"
+ },
+ {
+  "head": "נָע",
+  "root": "נוע",
+  "ru": "двигаться, колебаться",
+  "en": "to move, to sway",
+  "de": "sich bewegen",
+  "inf": "לָנוּעַ"
+ },
+ {
+  "head": "תְּנוּעָה",
+  "root": "נוע",
+  "ru": "движение; гласная",
+  "en": "movement; vowel",
+  "de": "Bewegung; Vokal"
+ },
+ {
+  "head": "מָנוֹעַ",
+  "root": "נוע",
+  "ru": "мотор, двигатель",
+  "en": "engine, motor",
+  "de": "Motor"
+ },
+ {
+  "head": "סוֹעֵר",
+  "root": "סער",
+  "ru": "бурный, штормовой",
+  "en": "stormy, turbulent",
+  "de": "stürmisch"
+ },
+ {
+  "head": "רְעִידָה",
+  "root": "רעד",
+  "ru": "дрожь, сотрясение",
+  "en": "trembling, tremor",
+  "de": "Zittern, Beben"
+ },
+ {
+  "head": "נִיעֵר",
+  "root": "נער",
+  "ru": "встряхивать, вытряхивать",
+  "en": "to shake, to shake out",
+  "de": "schütteln, ausschütteln",
+  "inf": "לְנַעֵר"
+ },
+ {
+  "head": "נוֹעַר",
+  "root": "נער",
+  "ru": "молодежь, юность",
+  "en": "youth",
+  "de": "Jugend"
+ },
+ {
+  "head": "חִיבֵּק",
+  "root": "חבק",
+  "ru": "обнимать",
+  "en": "to hug, to embrace",
+  "de": "umarmen",
+  "inf": "לְחַבֵּק"
+ },
+ {
+  "head": "חִיבּוּק",
+  "root": "חבק",
+  "ru": "объятие",
+  "en": "hug, embrace",
+  "de": "Umarmung"
+ },
+ {
+  "head": "נִישֵּׁק",
+  "root": "נשק",
+  "ru": "целовать",
+  "en": "to kiss",
+  "de": "küssen",
+  "inf": "לְנַשֵּׁק"
+ },
+ {
+  "head": "לִיטֵּף",
+  "root": "לטף",
+  "ru": "гладить, ласкать",
+  "en": "to stroke, to caress",
+  "de": "streicheln",
+  "inf": "לְלַטֵּף"
+ },
+ {
+  "head": "לִיטוּף",
+  "root": "לטף",
+  "ru": "поглаживание, ласка",
+  "en": "caress, stroking",
+  "de": "Streicheln"
+ },
+ {
+  "head": "מְחָאָה",
+  "root": "מחא",
+  "ru": "протест",
+  "en": "protest",
+  "de": "Protest"
+ },
+ {
+  "head": "כְּרִיעָה",
+  "root": "כרע",
+  "ru": "коленопреклонение, поклон",
+  "en": "kneeling, bowing",
+  "de": "Kniefall, Verbeugung"
+ },
+ {
+  "head": "שְׁכָבָה",
+  "root": "שכב",
+  "ru": "слой",
+  "en": "layer",
+  "de": "Schicht"
+ },
+ {
+  "head": "זָקוּף",
+  "root": "זקף",
+  "ru": "прямой, выпрямленный",
+  "en": "upright, erect",
+  "de": "aufrecht"
+ },
+ {
+  "head": "כָּפוּף",
+  "root": "כפף",
+  "ru": "согнутый; подчиненный",
+  "en": "bent; subordinate",
+  "de": "gebeugt; untergeordnet"
+ },
+ {
+  "head": "מְתִיחָה",
+  "root": "מתח",
+  "ru": "растяжение, натяжение; розыгрыш",
+  "en": "stretching; prank",
+  "de": "Dehnung; Streich"
+ },
+ {
+  "head": "הִרְפָּה",
+  "root": "רפה",
+  "ru": "ослаблять, отпускать",
+  "en": "to loosen, to let go",
+  "de": "lockern, loslassen",
+  "inf": "לְהַרְפּוֹת"
+ },
+ {
+  "head": "רָפוּי",
+  "root": "רפה",
+  "ru": "ослабленный, вялый",
+  "en": "loose, slack",
+  "de": "locker, schlaff"
+ },
+ {
+  "head": "סְחִיבָה",
+  "root": "סחב",
+  "ru": "волочение; затягивание",
+  "en": "dragging; delay",
+  "de": "Schleppen; Verzögerung"
+ },
+ {
+  "head": "גְּרִירָה",
+  "root": "גרר",
+  "ru": "буксировка",
+  "en": "towing",
+  "de": "Abschleppen"
+ },
+ {
+  "head": "הֲדִיפָה",
+  "root": "הדף",
+  "ru": "отталкивание, толчок",
+  "en": "pushing, thrust",
+  "de": "Stoß"
+ },
+ {
+  "head": "אָץ",
+  "root": "אוץ",
+  "ru": "торопиться, спешить",
+  "en": "to hurry",
+  "de": "eilen",
+  "inf": "לָאוּץ"
+ },
+ {
+  "head": "הֵאִיץ",
+  "root": "אוץ",
+  "ru": "ускорять, торопить",
+  "en": "to accelerate, to urge",
+  "de": "beschleunigen, antreiben",
+  "inf": "לְהָאִיץ"
+ },
+ {
+  "head": "הַאֲצָה",
+  "root": "אוץ",
+  "ru": "ускорение",
+  "en": "acceleration",
+  "de": "Beschleunigung"
+ },
+ {
+  "head": "עָקַף",
+  "root": "עקף",
+  "ru": "обходить, обгонять",
+  "en": "to bypass, to overtake",
+  "de": "umgehen, überholen",
+  "inf": "לַעֲקוֹף"
+ },
+ {
+  "head": "עֲקִיפָה",
+  "root": "עקף",
+  "ru": "обгон, обход",
+  "en": "overtaking, bypassing",
+  "de": "Überholen"
+ },
+ {
+  "head": "עוֹקֵף",
+  "root": "עקף",
+  "ru": "обходной",
+  "en": "bypassing",
+  "de": "umfahrend"
+ },
+ {
+  "head": "חִילֵּץ",
+  "root": "חלץ",
+  "ru": "спасать, вызволять",
+  "en": "to rescue, to extricate",
+  "de": "retten, befreien",
+  "inf": "לְחַלֵּץ"
+ },
+ {
+  "head": "חִילּוּץ",
+  "root": "חלץ",
+  "ru": "спасение, вызволение",
+  "en": "rescue",
+  "de": "Rettung, Bergung"
+ },
+ {
+  "head": "אוֹפַנַּיִם",
+  "root": "אפן",
+  "ru": "велосипед",
+  "en": "bicycle",
+  "de": "Fahrrad"
+ },
+ {
+  "head": "אוֹפְנָה",
+  "root": "אפן",
+  "ru": "мода",
+  "en": "fashion",
+  "de": "Mode"
+ },
+ {
+  "head": "צֵירֵף",
+  "root": "צרף",
+  "ru": "присоединять, прилагать",
+  "en": "to attach, to add",
+  "de": "beifügen, anschließen",
+  "inf": "לְצָרֵף"
+ },
+ {
+  "head": "צֵירוּף",
+  "root": "צרף",
+  "ru": "сочетание; присоединение",
+  "en": "combination, phrase",
+  "de": "Verbindung"
+ },
+ {
+  "head": "צוֹרֵף",
+  "root": "צרף",
+  "ru": "ювелир",
+  "en": "goldsmith, jeweler",
+  "de": "Goldschmied"
+ },
+ {
+  "head": "נִיתֵּק",
+  "root": "נתק",
+  "ru": "отключать, разрывать",
+  "en": "to disconnect, to cut off",
+  "de": "trennen, abtrennen",
+  "inf": "לְנַתֵּק"
+ },
+ {
+  "head": "נִיתּוּק",
+  "root": "נתק",
+  "ru": "отключение, разрыв",
+  "en": "disconnection",
+  "de": "Trennung"
+ },
+ {
+  "head": "עוֹמֶס",
+  "root": "עמס",
+  "ru": "нагрузка, груз",
+  "en": "load, burden",
+  "de": "Last, Belastung"
+ },
+ {
+  "head": "אֲרִיזָה",
+  "root": "ארז",
+  "ru": "упаковка",
+  "en": "packing, packaging",
+  "de": "Verpackung"
+ },
+ {
+  "head": "מִידָּה",
+  "root": "מדד",
+  "ru": "мера, размер; черта характера",
+  "en": "measure, size; trait",
+  "de": "Maß, Größe; Eigenschaft"
+ },
+ {
+  "head": "הוֹזִיל",
+  "root": "זול",
+  "ru": "удешевлять, снижать цену",
+  "en": "to reduce the price",
+  "de": "verbilligen",
+  "inf": "לְהוֹזִיל"
+ },
+ {
+  "head": "הוֹזָלָה",
+  "root": "זול",
+  "ru": "удешевление, снижение цен",
+  "en": "price reduction",
+  "de": "Verbilligung"
+ },
+ {
+  "head": "הִתְיַיקֵּר",
+  "root": "יקר",
+  "ru": "дорожать",
+  "en": "to become more expensive",
+  "de": "teurer werden",
+  "inf": "לְהִתְיַיקֵּר"
+ },
+ {
+  "head": "יוֹקֶר",
+  "root": "יקר",
+  "ru": "дороговизна; честь",
+  "en": "high cost; honor",
+  "de": "Teuerung; Ehre"
+ },
+ {
+  "head": "הִתְעַשֵּׁר",
+  "root": "עשר",
+  "ru": "богатеть",
+  "en": "to get rich",
+  "de": "reich werden",
+  "inf": "לְהִתְעַשֵּׁר"
+ },
+ {
+  "head": "עוֹשֶׁר",
+  "root": "עשר",
+  "ru": "богатство",
+  "en": "wealth",
+  "de": "Reichtum"
+ },
+ {
+  "head": "עוֹנִי",
+  "root": "עני",
+  "ru": "бедность",
+  "en": "poverty",
+  "de": "Armut"
+ },
+ {
+  "head": "מִתְנַדֵּב",
+  "root": "נדב",
+  "ru": "доброволец, волонтер",
+  "en": "volunteer",
+  "de": "Freiwilliger"
+ },
+ {
+  "head": "נְדִיבוּת",
+  "root": "נדב",
+  "ru": "щедрость",
+  "en": "generosity",
+  "de": "Großzügigkeit"
+ },
+ {
+  "head": "קִיבֵּץ",
+  "root": "קבץ",
+  "ru": "собирать",
+  "en": "to gather, to collect",
+  "de": "sammeln",
+  "inf": "לְקַבֵּץ"
+ },
+ {
+  "head": "קְבוּצָה",
+  "root": "קבץ",
+  "ru": "группа, команда",
+  "en": "group, team",
+  "de": "Gruppe, Mannschaft"
+ },
+ {
+  "head": "קִיבּוּץ",
+  "root": "קבץ",
+  "ru": "кибуц; собирание",
+  "en": "kibbutz; gathering",
+  "de": "Kibbuz; Sammlung"
+ },
+ {
+  "head": "אִיגֵּד",
+  "root": "אגד",
+  "ru": "объединять, связывать",
+  "en": "to unite, to bind together",
+  "de": "vereinigen, zusammenbinden",
+  "inf": "לְאַגֵּד"
+ },
+ {
+  "head": "אִיגּוּד",
+  "root": "אגד",
+  "ru": "союз, объединение",
+  "en": "union, association",
+  "de": "Verband"
+ },
+ {
+  "head": "נוֹשֵׂא",
+  "root": "נשא",
+  "ru": "тема, предмет; носитель",
+  "en": "subject, topic; carrier",
+  "de": "Thema; Träger"
+ },
+ {
+  "head": "פִּיטֵּר",
+  "root": "פטר",
+  "ru": "увольнять",
+  "en": "to fire, to dismiss",
+  "de": "entlassen",
+  "inf": "לְפַטֵּר"
+ },
+ {
+  "head": "פִּיטּוּרִים",
+  "root": "פטר",
+  "ru": "увольнение",
+  "en": "dismissal",
+  "de": "Entlassung"
+ },
+ {
+  "head": "תַּעֲסוּקָה",
+  "root": "עסק",
+  "ru": "занятость, трудоустройство",
+  "en": "employment",
+  "de": "Beschäftigung"
+ },
+ {
+  "head": "סוֹחֵר",
+  "root": "סחר",
+  "ru": "торговец, купец",
+  "en": "merchant, trader",
+  "de": "Händler"
+ },
+ {
+  "head": "יִיבֵּא",
+  "root": "יבא",
+  "ru": "импортировать, ввозить",
+  "en": "to import",
+  "de": "einführen, importieren",
+  "inf": "לְיַיבֵּא"
+ },
+ {
+  "head": "יְבוּאָן",
+  "root": "יבא",
+  "ru": "импортер",
+  "en": "importer",
+  "de": "Importeur"
+ },
+ {
+  "head": "שִׁיוֵּק",
+  "root": "שוק",
+  "ru": "продвигать на рынке, сбывать",
+  "en": "to market",
+  "de": "vermarkten",
+  "inf": "לְשַׁוֵּק"
+ },
+ {
+  "head": "שִׁיוּוּק",
+  "root": "שוק",
+  "ru": "маркетинг, сбыт",
+  "en": "marketing",
+  "de": "Vermarktung"
+ },
+ {
+  "head": "דִּימֵּם",
+  "root": "דמם",
+  "ru": "кровоточить",
+  "en": "to bleed",
+  "de": "bluten",
+  "inf": "לְדַמֵּם"
+ },
+ {
+  "head": "זֵיעָה",
+  "root": "זעה",
+  "ru": "пот",
+  "en": "sweat",
+  "de": "Schweiß"
+ },
+ {
+  "head": "הַרְדָּמָה",
+  "root": "רדם",
+  "ru": "наркоз, анестезия; усыпление",
+  "en": "anesthesia",
+  "de": "Narkose, Betäubung"
+ },
+ {
+  "head": "הִזְדַּקֵּן",
+  "root": "זקן",
+  "ru": "стареть",
+  "en": "to grow old, to age",
+  "de": "altern",
+  "inf": "לְהִזְדַּקֵּן"
+ },
+ {
+  "head": "הִתְבַּגֵּר",
+  "root": "בגר",
+  "ru": "взрослеть",
+  "en": "to mature, to grow up",
+  "de": "erwachsen werden",
+  "inf": "לְהִתְבַּגֵּר"
+ },
+ {
+  "head": "מְבוּגָּר",
+  "root": "בגר",
+  "ru": "взрослый",
+  "en": "adult",
+  "de": "erwachsen"
+ },
+ {
+  "head": "בַּגְרוּת",
+  "root": "בגר",
+  "ru": "зрелость; аттестат зрелости",
+  "en": "maturity; matriculation",
+  "de": "Reife; Abitur"
+ },
+ {
+  "head": "נְבִילָה",
+  "root": "נבל",
+  "ru": "увядание",
+  "en": "wilting, withering",
+  "de": "Welken"
+ },
+ {
+  "head": "הַשְׁקָיָה",
+  "root": "שקה",
+  "ru": "орошение, полив",
+  "en": "irrigation, watering",
+  "de": "Bewässerung"
+ },
+ {
+  "head": "גִּיוֵּן",
+  "root": "גון",
+  "ru": "разнообразить",
+  "en": "to diversify, to vary",
+  "de": "variieren",
+  "inf": "לְגַוֵּן"
+ },
+ {
+  "head": "גָּוֶון",
+  "root": "גון",
+  "ru": "оттенок, цвет",
+  "en": "shade, hue",
+  "de": "Farbton"
+ },
+ {
+  "head": "מְגוּוָּן",
+  "root": "גון",
+  "ru": "разнообразный",
+  "en": "varied, diverse",
+  "de": "vielfältig"
+ },
+ {
+  "head": "לִכְלֵךְ",
+  "root": "לכלך",
+  "ru": "пачкать",
+  "en": "to dirty, to soil",
+  "de": "beschmutzen",
+  "inf": "לְלַכְלֵךְ"
+ },
+ {
+  "head": "לִכְלֵךְ",
+  "root": "לכלך",
+  "ru": "пачкать",
+  "en": "to dirty, to soil",
+  "de": "beschmutzen",
+  "inf": "לְלַכְלֵךְ"
+ },
+ {
+  "head": "לִכְלוּךְ",
+  "root": "לכלך",
+  "ru": "грязь",
+  "en": "dirt",
+  "de": "Schmutz"
+ },
+ {
+  "head": "בִּלְגֵּן",
+  "root": "בלגן",
+  "ru": "устраивать беспорядок",
+  "en": "to make a mess",
+  "de": "Unordnung machen",
+  "inf": "לְבַלְגֵּן"
+ },
+ {
+  "head": "בִּלְגֵּן",
+  "root": "בלגן",
+  "ru": "устраивать беспорядок",
+  "en": "to make a mess",
+  "de": "Unordnung machen",
+  "inf": "לְבַלְגֵּן"
+ },
+ {
+  "head": "חִיסָּרוֹן",
+  "root": "חסר",
+  "ru": "недостаток, минус",
+  "en": "disadvantage, drawback",
+  "de": "Nachteil"
+ },
+ {
+  "head": "חוֹסֶר",
+  "root": "חסר",
+  "ru": "недостаток, нехватка",
+  "en": "lack, shortage",
+  "de": "Mangel"
+ },
+ {
+  "head": "מְיוּתָּר",
+  "root": "יתר",
+  "ru": "лишний, ненужный",
+  "en": "superfluous, unnecessary",
+  "de": "überflüssig"
+ },
+ {
+  "head": "מִיתֵּן",
+  "root": "מתן",
+  "ru": "смягчать, умерять",
+  "en": "to moderate, to tone down",
+  "de": "mäßigen, abschwächen",
+  "inf": "לְמַתֵּן"
+ },
+ {
+  "head": "מָתוּן",
+  "root": "מתן",
+  "ru": "умеренный, сдержанный",
+  "en": "moderate",
+  "de": "gemäßigt"
+ },
+ {
+  "head": "מְתִינוּת",
+  "root": "מתן",
+  "ru": "умеренность, сдержанность",
+  "en": "moderation",
+  "de": "Mäßigung"
+ },
+ {
+  "head": "הִקְצִין",
+  "root": "קצן",
+  "ru": "обострять, радикализировать",
+  "en": "to radicalize, to intensify",
+  "de": "radikalisieren, verschärfen",
+  "inf": "לְהַקְצִין"
+ },
+ {
+  "head": "אִפְסֵן",
+  "root": "אפסן",
+  "ru": "хранить на складе",
+  "en": "to store",
+  "de": "lagern",
+  "inf": "לְאַפְסֵן"
+ },
+ {
+  "head": "אִפְסֵן",
+  "root": "אפסן",
+  "ru": "хранить на складе",
+  "en": "to store",
+  "de": "lagern",
+  "inf": "לְאַפְסֵן"
+ },
+ {
+  "head": "אִפְסוּן",
+  "root": "אפסן",
+  "ru": "складирование, хранение",
+  "en": "storage",
+  "de": "Lagerung"
+ },
+ {
+  "head": "תַּשְׁלוּם",
+  "root": "תשלם",
+  "ru": "платеж, оплата",
+  "en": "payment",
+  "de": "Zahlung"
+ },
+ {
+  "head": "כִּרְסוּם",
+  "root": "כרסם",
+  "ru": "грызение; разъедание",
+  "en": "gnawing; erosion",
+  "de": "Nagen; Aushöhlung"
+ },
+ {
+  "head": "תַּחְבִּיר",
+  "root": "תחבר",
+  "ru": "синтаксис",
+  "en": "syntax",
+  "de": "Syntax"
+ },
+ {
+  "head": "מִלְמֵל",
+  "root": "מלמל",
+  "ru": "бормотать",
+  "en": "to mumble, to mutter",
+  "de": "murmeln",
+  "inf": "לְמַלְמֵל"
+ },
+ {
+  "head": "מִלְמֵל",
+  "root": "מלמל",
+  "ru": "бормотать",
+  "en": "to mumble, to mutter",
+  "de": "murmeln",
+  "inf": "לְמַלְמֵל"
+ },
+ {
+  "head": "מִלְמוּל",
+  "root": "מלמל",
+  "ru": "бормотание",
+  "en": "mumbling",
+  "de": "Gemurmel"
+ },
+ {
+  "head": "צִמְרֵר",
+  "root": "צמרר",
+  "ru": "вызывать дрожь, вызывать мурашки",
+  "en": "to give the shivers",
+  "de": "schaudern lassen",
+  "inf": "לְצַמְרֵר"
+ },
+ {
+  "head": "צְמַרְמוֹרֶת",
+  "root": "צמרר",
+  "ru": "дрожь, озноб, мурашки",
+  "en": "shiver, chill",
+  "de": "Schauder, Gänsehaut"
+ },
+ {
+  "head": "גִּמְגֵּם",
+  "root": "גמגם",
+  "ru": "заикаться",
+  "en": "to stutter",
+  "de": "stottern",
+  "inf": "לְגַמְגֵּם"
+ },
+ {
+  "head": "גִּמְגֵּם",
+  "root": "גמגם",
+  "ru": "заикаться",
+  "en": "to stutter",
+  "de": "stottern",
+  "inf": "לְגַמְגֵּם"
+ },
+ {
+  "head": "גִּמְגּוּם",
+  "root": "גמגם",
+  "ru": "заикание",
+  "en": "stutter",
+  "de": "Stottern"
+ },
+ {
+  "head": "פִּרְפֵּר",
+  "root": "פרפר",
+  "ru": "трепетать, биться",
+  "en": "to flutter, to twitch",
+  "de": "flattern, zappeln",
+  "inf": "לְפַרְפֵּר"
+ },
+ {
+  "head": "כִּיכֵּב",
+  "root": "ככב",
+  "ru": "блистать, играть главную роль",
+  "en": "to star",
+  "de": "die Hauptrolle spielen",
+  "inf": "לְכַכֵּב"
+ },
+ {
+  "head": "יַרְחוֹן",
+  "root": "ירח",
+  "ru": "ежемесячник",
+  "en": "monthly magazine",
+  "de": "Monatszeitschrift"
+ },
+ {
+  "head": "מְעוּנָּן",
+  "root": "ענן",
+  "ru": "облачный",
+  "en": "cloudy",
+  "de": "bewölkt"
+ },
+ {
+  "head": "עֲנָנוּת",
+  "root": "ענן",
+  "ru": "облачность",
+  "en": "cloudiness",
+  "de": "Bewölkung"
+ },
+ {
+  "head": "מֻשְׁלָג",
+  "root": "שלג",
+  "ru": "заснеженный",
+  "en": "snow-covered",
+  "de": "verschneit"
+ },
+ {
+  "head": "מְגִילָּה",
+  "root": "גלל",
+  "ru": "свиток",
+  "en": "scroll",
+  "de": "Schriftrolle"
+ },
+ {
+  "head": "חוֹף",
+  "root": "חוף",
+  "ru": "берег, пляж",
+  "en": "shore, beach",
+  "de": "Ufer, Strand"
+ },
+ {
+  "head": "יַעַר",
+  "root": "יער",
+  "ru": "лес",
+  "en": "forest",
+  "de": "Wald"
+ },
+ {
+  "head": "יִיעוּר",
+  "root": "יער",
+  "ru": "лесонасаждение",
+  "en": "afforestation",
+  "de": "Aufforstung"
+ },
+ {
+  "head": "שָׂדֶה",
+  "root": "שדה",
+  "ru": "поле",
+  "en": "field",
+  "de": "Feld"
+ },
+ {
+  "head": "כַּפְרִי",
+  "root": "כפר",
+  "ru": "сельский, деревенский",
+  "en": "rural",
+  "de": "ländlich"
+ },
+ {
+  "head": "עִירוֹנִי",
+  "root": "עיר",
+  "ru": "городской",
+  "en": "urban",
+  "de": "städtisch"
+ },
+ {
+  "head": "עִירִיָּה",
+  "root": "עיר",
+  "ru": "муниципалитет, мэрия",
+  "en": "municipality",
+  "de": "Stadtverwaltung"
+ },
+ {
+  "head": "בַּנְק",
+  "root": "בנק",
+  "ru": "банк",
+  "en": "bank",
+  "de": "Bank"
+ },
+ {
+  "head": "בַּנְקַאי",
+  "root": "בנק",
+  "ru": "банкир",
+  "en": "banker",
+  "de": "Bankier"
+ },
+ {
+  "head": "בַּנְקָאוּת",
+  "root": "בנק",
+  "ru": "банковское дело",
+  "en": "banking",
+  "de": "Bankwesen"
+ },
+ {
+  "head": "כַּסְפִּי",
+  "root": "כסף",
+  "ru": "денежный, финансовый",
+  "en": "monetary, financial",
+  "de": "finanziell"
+ },
+ {
+  "head": "כַּסְפּוֹמָט",
+  "root": "כסף",
+  "ru": "банкомат",
+  "en": "ATM",
+  "de": "Geldautomat"
+ },
+ {
+  "head": "זָהוּב",
+  "root": "זהב",
+  "ru": "золотистый",
+  "en": "golden",
+  "de": "golden"
+ },
+ {
+  "head": "נִיחֵשׁ",
+  "root": "נחש",
+  "ru": "угадывать, гадать",
+  "en": "to guess",
+  "de": "raten",
+  "inf": "לְנַחֵשׁ"
+ },
+ {
+  "head": "נְחוֹשֶׁת",
+  "root": "נחש",
+  "ru": "медь",
+  "en": "copper",
+  "de": "Kupfer"
+ },
+ {
+  "head": "אֶבֶן",
+  "root": "אבן",
+  "ru": "камень",
+  "en": "stone",
+  "de": "Stein"
+ },
+ {
+  "head": "מְאוּבָּן",
+  "root": "אבן",
+  "ru": "окаменелый",
+  "en": "fossilized",
+  "de": "versteinert"
+ },
+ {
+  "head": "הִצְפִּין",
+  "root": "צפן",
+  "ru": "шифровать; направляться на север",
+  "en": "to encrypt; to head north",
+  "de": "verschlüsseln; nach Norden ziehen",
+  "inf": "לְהַצְפִּין"
+ },
+ {
+  "head": "צוֹפֶן",
+  "root": "צפן",
+  "ru": "шифр, код",
+  "en": "code, cipher",
+  "de": "Code, Chiffre"
+ },
+ {
+  "head": "הִדְרִים",
+  "root": "דרם",
+  "ru": "направляться на юг",
+  "en": "to head south",
+  "de": "nach Süden ziehen",
+  "inf": "לְהַדְרִים"
+ },
+ {
+  "head": "דְּרוֹמִי",
+  "root": "דרם",
+  "ru": "южный",
+  "en": "southern",
+  "de": "südlich"
+ },
+ {
+  "head": "צִידֵּד",
+  "root": "צדד",
+  "ru": "поддерживать, быть на стороне",
+  "en": "to side with, to support",
+  "de": "unterstützen",
+  "inf": "לְצַדֵּד"
+ },
+ {
+  "head": "צְדָדִי",
+  "root": "צדד",
+  "ru": "боковой, побочный",
+  "en": "lateral, side",
+  "de": "seitlich"
+ },
+ {
+  "head": "בִּטְנָה",
+  "root": "בטן",
+  "ru": "подкладка",
+  "en": "lining",
+  "de": "Futter"
+ },
+ {
+  "head": "רָאשִׁי",
+  "root": "ראש",
+  "ru": "главный",
+  "en": "main, chief",
+  "de": "hauptsächlich"
+ },
+ {
+  "head": "רִיגֵּל",
+  "root": "רגל",
+  "ru": "шпионить",
+  "en": "to spy",
+  "de": "spionieren",
+  "inf": "לְרַגֵּל"
+ },
+ {
+  "head": "הֶרְגֵּל",
+  "root": "רגל",
+  "ru": "привычка",
+  "en": "habit",
+  "de": "Gewohnheit"
+ },
+ {
+  "head": "עִיֵּין",
+  "root": "עין",
+  "ru": "просматривать, вникать",
+  "en": "to peruse, to study",
+  "de": "durchsehen, nachlesen",
+  "inf": "לְעַיֵּין"
+ },
+ {
+  "head": "אִיזֵּן",
+  "root": "אזן",
+  "ru": "уравновешивать, балансировать",
+  "en": "to balance",
+  "de": "ausgleichen",
+  "inf": "לְאַזֵּן"
+ },
+ {
+  "head": "אוֹזֶן",
+  "root": "אזן",
+  "ru": "ухо",
+  "en": "ear",
+  "de": "Ohr"
+ },
+ {
+  "head": "אִיזּוּן",
+  "root": "אזן",
+  "ru": "равновесие, баланс",
+  "en": "balance",
+  "de": "Gleichgewicht"
+ },
+ {
+  "head": "לְבָבִי",
+  "root": "לבב",
+  "ru": "сердечный, задушевный",
+  "en": "cordial, heartfelt",
+  "de": "herzlich"
+ }
+]
