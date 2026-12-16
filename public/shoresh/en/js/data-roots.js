@@ -474,13 +474,13 @@ const DETAILED_ROOTS = [
     // === 9. מ-כ-ר (Продавать, продажа, знакомый) — 5 слов ===
     {
         id: 'mkr', level: 2, letters: ['מ', 'כ', 'ר'], display: 'מ-כ-ר',
-        meaning: 'Sale, trade, acquaintance', category: 'daily',
+        meaning: 'Sale, trade', category: 'daily',
         words: [
             { id: 'makhar', prefix: '', infix1: '', infix2: '', suffix: '', scheme: 'paal_past', plain: 'מכר', nikkudParts: { p: '', r1: 'מָ', i1: '', r2: 'כַ', i2: '', r3: 'ר', r4: '', s: '' }, translit: 'machar', meaning: 'he sold', model: 'Binyan Pa’al (past)', note: 'Pure root.' },
             { id: 'mokher', prefix: '', infix1: 'ו', infix2: '', suffix: '', scheme: 'paal_pres', plain: 'מוכר', nikkudParts: { p: '', r1: 'מ', i1: 'וֹ', r2: 'כֵ', i2: '', r3: 'ר', r4: '', s: '' }, translit: 'mocher', meaning: 'sells / seller', model: 'Binyan Pa’al (pres.)', note: 'Insertion ו after the 1st letter.' },
             { id: 'limkor', prefix: 'ל', infix1: '', infix2: 'ו', suffix: '', scheme: 'paal_inf', plain: 'למכור', nikkudParts: { p: 'לִ', r1: 'מְ', i1: '', r2: 'כּ', i2: 'וֹ', r3: 'ר', r4: '', s: '' }, translit: 'limkor', meaning: 'to sell (infinitive)', model: 'Infinitive Pa’al', note: 'Prefix לִ- + infix ו.' },
             { id: 'mekhira', prefix: '', infix1: '', infix2: 'י', suffix: 'ה', scheme: 'ktiva', plain: 'מכירה', nikkudParts: { p: '', r1: 'מְ', i1: '', r2: 'כִ', i2: 'י', r3: 'רָ', r4: '', s: 'ה' }, translit: 'mechira', meaning: 'sale, clearance sale', model: 'Mishkal קְטִילָה', note: 'Action noun with inserted י and ending -ָה.' },
-            { id: 'mukar', prefix: 'מ', infix1: '', infix2: '', suffix: '', scheme: 'mikhtav', plain: 'מוכר', nikkudParts: { p: 'מֻ', r1: 'כָּ', i1: '', r2: '', i2: '', r3: 'ר', r4: '', s: '' }, translit: 'mukar', meaning: 'familiar, well-known', model: 'Binyan Huf’al (participle)', note: 'Written like מוֹכֵר (seller), but vocalized as מֻכָּר!' }
+            { id: 'mimkar', prefix: 'מ', infix1: '', infix2: '', suffix: '', scheme: 'mikhtav', plain: 'ממכר', nikkudParts: { p: 'מִ', r1: 'מְ', i1: '', r2: 'כָּ', i2: '', r3: 'ר', r4: '', s: '' }, translit: 'mimkár', meaning: 'sale, goods for sale', model: 'Mishkal מִקְטָל', note: 'Prefix מִ- + root מ-כ-ר. Do not confuse with מֻכָּר (familiar) — that is the root נ-כ-ר.' },
         ]
     },
 
@@ -651,6 +651,7 @@ const HUNDRED_ROOTS = [
             { letters: ['ע','ד','כ','ן'], meaning: 'Updating data, update (4 letters)', ex: 'עִדְכֵּן, לְעַדְכֵּן, עִדְכּוּן', cat: 'speech', level: 4, isQuad: true, detailedId: 'adkn' },
             { letters: ['ק','נ','ה'], meaning: 'Buying, purchase', ex: 'קָנָה, קוֹנֶה, קְנִיּוֹת', cat: 'daily', level: 2, detailedId: 'qnh' },
             { letters: ['מ','כ','ר'], meaning: 'Selling, sale', ex: 'מָכַר, מוֹכֵר, מְכִירָה', cat: 'daily', level: 2, detailedId: 'mkr' },
+            { letters: ['נ','כ','ר'], meaning: 'To recognize, familiar, foreign', ex: 'הִכִּיר, מֻכָּר, נָכְרִי', cat: 'speech', level: 2 },
             { letters: ['ד','ב','ר'], meaning: 'Speaking, thing, word', ex: 'דִּבֵּר, מְדַבֵּר, דָּבָר', cat: 'speech', level: 2, detailedId: 'dbr' },
             { letters: ['ל','ב','ש'], meaning: 'Getting dressed, clothing', ex: 'לָבַשׁ, מַלְבּוּשׁ, לְבוּשׁ', cat: 'daily', level: 2 },
             { letters: ['ה','ל','ך'], meaning: 'Going, walking', ex: 'הָלַךְ, הֲלִיכָה, מַהֲלָךְ', cat: 'action', level: 1, detailedId: 'hlk' },
@@ -1098,7 +1099,6 @@ const HUNDRED_ROOTS = [
             { letters: ['מ','מ','ש','ק'], meaning: 'To interface, interface (4 letters)', ex: 'מִמְשֵׁק, מִמְשָׁק', cat: 'speech', level: 4, isQuad: true },
             { letters: ['א','ת','ג','ר'], meaning: 'To challenge, challenge (4 letters)', ex: 'אִתְגֵּר, לְאַתְגֵּר, אֶתְגָּר', cat: 'daily', level: 3, isQuad: true },
             { letters: ['ש','כ','ל','ל'], meaning: 'To upgrade, modernization (4 letters)', ex: 'שִׁכְלֵל, לְשַׁכְלֵל, שִׁכְלוּל', cat: 'speech', level: 3, isQuad: true },
-            { letters: ['צ','ט','ר','ף'], meaning: 'To join, joining (4 letters)', ex: 'הִצְטָרֵף, לְהִצְטָרֵף, הִצְטָרְפוּת', cat: 'action', level: 2, isQuad: true },
             { letters: ['ג','ל','ג','ל'], meaning: 'To roll, wheel, reincarnation (4 letters)', ex: 'גִּלְגֵּל, לְגַלְגֵּל, גַּלְגַּל', cat: 'action', level: 2, isQuad: true },
             { letters: ['נ','ד','נ','ד'], meaning: 'To swing, swing, pester (4 letters)', ex: 'נִדְנֵד, לְנַדְנֵד, נַדְנֵדָה', cat: 'action', level: 2, isQuad: true },
             { letters: ['צ','ח','צ','ח'], meaning: 'To brush teeth/shine shoes, polish (4 letters)', ex: 'צִחְצֵחַ, לְצַחְצֵחַ, צִחְצוּחַ', cat: 'daily', level: 2, isQuad: true },
@@ -1148,7 +1148,7 @@ const HUNDRED_ROOTS = [
             { letters: ['ע','ק','ף'], meaning: 'To overtake, go around, bypass', ex: 'עָקַף, עֲקִיפָה, עוֹקֵף', cat: 'action', level: 3 },
             { letters: ['ח','ל','ץ'], meaning: 'To rescue, save / take off shoes', ex: 'חִילֵּץ, חִילוּץ', cat: 'action', level: 3 },
             { letters: ['א','פ','ן'], meaning: 'To ride a bike, wheel, fashion', ex: 'אוֹפַן, אוֹפַנַּיִם, אוֹפְנָה', cat: 'daily', level: 2 },
-            { letters: ['צ','ר','ף'], meaning: 'To attach, enclose, jeweler', ex: 'צֵירֵף, צֵירוּף, צוֹרֵף', cat: 'daily', level: 2 },
+            { letters: ['צ','ר','ף'], meaning: 'To join, to attach, goldsmith', ex: 'צֵירֵף, הִצְטָרֵף, צוֹרֵף', cat: 'daily', level: 2 },
             { letters: ['נ','ת','ק'], meaning: 'To disconnect, separate, break', ex: 'נִיתֵּק, נִיתּוּק', cat: 'daily', level: 2 },
             { letters: ['ע','מ','ס'], meaning: 'To load, load, traffic jam', ex: 'עָמַס, עוֹמֶס', cat: 'daily', level: 3 },
             { letters: ['א','ר','ז'], meaning: 'To pack, packaging, cedar', ex: 'אָרַז, אֲרִיזָה, אֶרֶז', cat: 'daily', level: 2 },

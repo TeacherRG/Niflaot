@@ -474,13 +474,13 @@ const DETAILED_ROOTS = [
     // === 9. מ-כ-ר (Продавать, продажа, знакомый) — 5 слов ===
     {
         id: 'mkr', level: 2, letters: ['מ', 'כ', 'ר'], display: 'מ-כ-ר',
-        meaning: 'Verkauf, Handel, Bekanntschaft', category: 'daily',
+        meaning: 'Verkauf, Handel', category: 'daily',
         words: [
             { id: 'makhar', prefix: '', infix1: '', infix2: '', suffix: '', scheme: 'paal_past', plain: 'מכר', nikkudParts: { p: '', r1: 'מָ', i1: '', r2: 'כַ', i2: '', r3: 'ר', r4: '', s: '' }, translit: 'machar', meaning: 'er verkaufte', model: 'Binjan Pa’al (Verg.)', note: 'Reine Wurzel.' },
             { id: 'mokher', prefix: '', infix1: 'ו', infix2: '', suffix: '', scheme: 'paal_pres', plain: 'מוכר', nikkudParts: { p: '', r1: 'מ', i1: 'וֹ', r2: 'כֵ', i2: '', r3: 'ר', r4: '', s: '' }, translit: 'mocher', meaning: 'verkauft / Verkäufer', model: 'Binjan Pa’al (Präs.)', note: 'Einfügung ו nach dem 1. Buchstaben.' },
             { id: 'limkor', prefix: 'ל', infix1: '', infix2: 'ו', suffix: '', scheme: 'paal_inf', plain: 'למכור', nikkudParts: { p: 'לִ', r1: 'מְ', i1: '', r2: 'כּ', i2: 'וֹ', r3: 'ר', r4: '', s: '' }, translit: 'limkor', meaning: 'verkaufen (Infinitiv)', model: 'Infinitiv Pa’al', note: 'Vorsilbe לִ- + Einschub ו.' },
             { id: 'mekhira', prefix: '', infix1: '', infix2: 'י', suffix: 'ה', scheme: 'ktiva', plain: 'מכירה', nikkudParts: { p: '', r1: 'מְ', i1: '', r2: 'כִ', i2: 'י', r3: 'רָ', r4: '', s: 'ה' }, translit: 'mechira', meaning: 'Verkauf, Ausverkauf', model: 'Mischkal קְטִילָה', note: 'Verbalsubstantiv mit eingefügtem י und Endung -ָה.' },
-            { id: 'mukar', prefix: 'מ', infix1: '', infix2: '', suffix: '', scheme: 'mikhtav', plain: 'מוכר', nikkudParts: { p: 'מֻ', r1: 'כָּ', i1: '', r2: '', i2: '', r3: 'ר', r4: '', s: '' }, translit: 'mukar', meaning: 'bekannt, vertraut', model: 'Binyan Huf’al (Partizip)', note: 'Wird wie מוֹכֵר (Verkäufer) geschrieben, aber מֻכָּר vokalisiert!' }
+            { id: 'mimkar', prefix: 'מ', infix1: '', infix2: '', suffix: '', scheme: 'mikhtav', plain: 'ממכר', nikkudParts: { p: 'מִ', r1: 'מְ', i1: '', r2: 'כָּ', i2: '', r3: 'ר', r4: '', s: '' }, translit: 'mimkár', meaning: 'Verkauf, Ware zum Verkauf', model: 'Mischkal מִקְטָל', note: 'Präfix מִ- + Wurzel מ-כ-ר. Nicht verwechseln mit מֻכָּר (bekannt) — das ist die Wurzel נ-כ-ר.' },
         ]
     },
 
@@ -651,6 +651,7 @@ const HUNDRED_ROOTS = [
             { letters: ['ע','ד','כ','ן'], meaning: 'Daten aktualisieren, Update (4 Buchstaben)', ex: 'עִדְכֵּן, לְעַדְכֵּן, עִדְכּוּן', cat: 'speech', level: 4, isQuad: true, detailedId: 'adkn' },
             { letters: ['ק','נ','ה'], meaning: 'Kaufen, Kauf', ex: 'קָנָה, קוֹנֶה, קְנִיּוֹת', cat: 'daily', level: 2, detailedId: 'qnh' },
             { letters: ['מ','כ','ר'], meaning: 'Verkaufen, Verkauf', ex: 'מָכַר, מוֹכֵר, מְכִירָה', cat: 'daily', level: 2, detailedId: 'mkr' },
+            { letters: ['נ','כ','ר'], meaning: 'Erkennen, bekannt, fremd', ex: 'הִכִּיר, מֻכָּר, נָכְרִי', cat: 'speech', level: 2 },
             { letters: ['ד','ב','ר'], meaning: 'Sprechen, Sache, Wort', ex: 'דִּבֵּר, מְדַבֵּר, דָּבָר', cat: 'speech', level: 2, detailedId: 'dbr' },
             { letters: ['ל','ב','ש'], meaning: 'Sich anziehen, Kleidung', ex: 'לָבַשׁ, מַלְבּוּשׁ, לְבוּשׁ', cat: 'daily', level: 2 },
             { letters: ['ה','ל','ך'], meaning: 'Gehen, laufen', ex: 'הָלַךְ, הֲלִיכָה, מַהֲלָךְ', cat: 'action', level: 1, detailedId: 'hlk' },
@@ -1098,7 +1099,6 @@ const HUNDRED_ROOTS = [
             { letters: ['מ','מ','ש','ק'], meaning: 'Verknüpfen, Schnittstelle (4 Buchstaben)', ex: 'מִמְשֵׁק, מִמְשָׁק', cat: 'speech', level: 4, isQuad: true },
             { letters: ['א','ת','ג','ר'], meaning: 'Herausfordern, Herausforderung (4 Buchstaben)', ex: 'אִתְגֵּר, לְאַתְגֵּר, אֶתְגָּר', cat: 'daily', level: 3, isQuad: true },
             { letters: ['ש','כ','ל','ל'], meaning: 'Verbessern, Modernisierung (4 Buchstaben)', ex: 'שִׁכְלֵל, לְשַׁכְלֵל, שִׁכְלוּל', cat: 'speech', level: 3, isQuad: true },
-            { letters: ['צ','ט','ר','ף'], meaning: 'Sich anschließen, Beitritt (4 Buchstaben)', ex: 'הִצְטָרֵף, לְהִצְטָרֵף, הִצְטָרְפוּת', cat: 'action', level: 2, isQuad: true },
             { letters: ['ג','ל','ג','ל'], meaning: 'Rollen, Rad, Seelenwanderung (4 Buchstaben)', ex: 'גִּלְגֵּל, לְגַלְגֵּל, גַּלְגַּל', cat: 'action', level: 2, isQuad: true },
             { letters: ['נ','ד','נ','ד'], meaning: 'Schaukeln, Schaukel, nerven (4 Buchstaben)', ex: 'נִדְנֵד, לְנַדְנֵד, נַדְנֵדָה', cat: 'action', level: 2, isQuad: true },
             { letters: ['צ','ח','צ','ח'], meaning: 'Zähne putzen/Schuhe putzen, Politur (4 Buchstaben)', ex: 'צִחְצֵחַ, לְצַחְצֵחַ, צִחְצוּחַ', cat: 'daily', level: 2, isQuad: true },
@@ -1148,7 +1148,7 @@ const HUNDRED_ROOTS = [
             { letters: ['ע','ק','ף'], meaning: 'Überholen, umfahren, Umgehung', ex: 'עָקַף, עֲקִיפָה, עוֹקֵף', cat: 'action', level: 3 },
             { letters: ['ח','ל','ץ'], meaning: 'Retten, befreien / Schuhe ausziehen', ex: 'חִילֵּץ, חִילוּץ', cat: 'action', level: 3 },
             { letters: ['א','פ','ן'], meaning: 'Rad fahren, Rad, Mode', ex: 'אוֹפַן, אוֹפַנַּיִם, אוֹפְנָה', cat: 'daily', level: 2 },
-            { letters: ['צ','ר','ף'], meaning: 'Anschließen, beifügen, Juwelier', ex: 'צֵירֵף, צֵירוּף, צוֹרֵף', cat: 'daily', level: 2 },
+            { letters: ['צ','ר','ף'], meaning: 'Verbinden, sich anschließen, Goldschmied', ex: 'צֵירֵף, הִצְטָרֵף, צוֹרֵף', cat: 'daily', level: 2 },
             { letters: ['נ','ת','ק'], meaning: 'Abschalten, trennen, Bruch', ex: 'נִיתֵּק, נִיתּוּק', cat: 'daily', level: 2 },
             { letters: ['ע','מ','ס'], meaning: 'Beladen, Last, Stau', ex: 'עָמַס, עוֹמֶס', cat: 'daily', level: 3 },
             { letters: ['א','ר','ז'], meaning: 'Verpacken, Verpackung, Zeder', ex: 'אָרַז, אֲרִיזָה, אֶרֶז', cat: 'daily', level: 2 },

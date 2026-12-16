@@ -474,13 +474,13 @@ const DETAILED_ROOTS = [
     // === 9. מ-כ-ר (Продавать, продажа, знакомый) — 5 слов ===
     {
         id: 'mkr', level: 2, letters: ['מ', 'כ', 'ר'], display: 'מ-כ-ר',
-        meaning: 'Продажа, торговля, знакомство', category: 'daily',
+        meaning: 'Продажа, торговля', category: 'daily',
         words: [
             { id: 'makhar', prefix: '', infix1: '', infix2: '', suffix: '', scheme: 'paal_past', plain: 'מכר', nikkudParts: { p: '', r1: 'מָ', i1: '', r2: 'כַ', i2: '', r3: 'ר', r4: '', s: '' }, translit: 'маха́р', meaning: 'он продал', model: 'Биньян Пааль (Прош. вр.)', note: 'Чистый корень.' },
             { id: 'mokher', prefix: '', infix1: 'ו', infix2: '', suffix: '', scheme: 'paal_pres', plain: 'מוכר', nikkudParts: { p: '', r1: 'מ', i1: 'וֹ', r2: 'כֵ', i2: '', r3: 'ר', r4: '', s: '' }, translit: 'мохе́р', meaning: 'продаёт / продавец', model: 'Биньян Пааль (Наст. вр.)', note: 'Вставка ו после 1-й буквы.' },
             { id: 'limkor', prefix: 'ל', infix1: '', infix2: 'ו', suffix: '', scheme: 'paal_inf', plain: 'למכור', nikkudParts: { p: 'לִ', r1: 'מְ', i1: '', r2: 'כּ', i2: 'וֹ', r3: 'ר', r4: '', s: '' }, translit: 'лимко́р', meaning: 'продавать (инфинитив)', model: 'Инфинитив Пааль', note: 'Приставка לִ- + вставка ו.' },
             { id: 'mekhira', prefix: '', infix1: '', infix2: 'י', suffix: 'ה', scheme: 'ktiva', plain: 'מכירה', nikkudParts: { p: '', r1: 'מְ', i1: '', r2: 'כִ', i2: 'י', r3: 'רָ', r4: '', s: 'ה' }, translit: 'мехира́', meaning: 'продажа, распродажа', model: 'Мишкаль קְטִילָה', note: 'Имя действия с вставкой י и окончанием -ָה.' },
-            { id: 'mukar', prefix: 'מ', infix1: '', infix2: '', suffix: '', scheme: 'mikhtav', plain: 'מוכר', nikkudParts: { p: 'מֻ', r1: 'כָּ', i1: '', r2: '', i2: '', r3: 'ר', r4: '', s: '' }, translit: 'мука́р', meaning: 'знакомый, известный', model: 'Биньян Хуфаль (Причастие)', note: 'Пишется как מוֹכֵר (продавец), но огласуется как מֻכָּר!' }
+            { id: 'mimkar', prefix: 'מ', infix1: '', infix2: '', suffix: '', scheme: 'mikhtav', plain: 'ממכר', nikkudParts: { p: 'מִ', r1: 'מְ', i1: '', r2: 'כָּ', i2: '', r3: 'ר', r4: '', s: '' }, translit: 'мимка́р', meaning: 'продажа, товар на продажу', model: 'Мишкаль מִקְטָל', note: 'Приставка מִ- + корень מ-כ-ר. Не путать с מֻכָּר (знакомый) — это корень נ-כ-ר.' },
         ]
     },
 
@@ -651,6 +651,7 @@ const HUNDRED_ROOTS = [
             { letters: ['ע','ד','כ','ן'], meaning: 'Обновлять данные, апдейт (4 буквы)', ex: 'עִדְכֵּן, לְעַדְכֵּן, עִדְכּוּן', cat: 'speech', level: 4, isQuad: true, detailedId: 'adkn' },
             { letters: ['ק','נ','ה'], meaning: 'Покупать, покупка', ex: 'קָנָה, קוֹנֶה, קְנִיּוֹת', cat: 'daily', level: 2, detailedId: 'qnh' },
             { letters: ['מ','כ','ר'], meaning: 'Продавать, продажа', ex: 'מָכַר, מוֹכֵר, מְכִירָה', cat: 'daily', level: 2, detailedId: 'mkr' },
+            { letters: ['נ','כ','ר'], meaning: 'Узнавать, знакомый, чужой', ex: 'הִכִּיר, מֻכָּר, נָכְרִי', cat: 'speech', level: 2 },
             { letters: ['ד','ב','ר'], meaning: 'Говорить, вещь, слово', ex: 'דִּבֵּר, מְדַבֵּר, דָּבָר', cat: 'speech', level: 2, detailedId: 'dbr' },
             { letters: ['ל','ב','ש'], meaning: 'Одеваться, одежда', ex: 'לָבַשׁ, מַלְבּוּשׁ, לְבוּשׁ', cat: 'daily', level: 2 },
             { letters: ['ה','ל','ך'], meaning: 'Идти, ходить', ex: 'הָלַךְ, הֲלִיכָה, מַהֲלָךְ', cat: 'action', level: 1, detailedId: 'hlk' },
@@ -1098,7 +1099,6 @@ const HUNDRED_ROOTS = [
             { letters: ['מ','מ','ש','ק'], meaning: 'Сопрягать, интерфейс (4 буквы)', ex: 'מִמְשֵׁק, מִמְשָׁק', cat: 'speech', level: 4, isQuad: true },
             { letters: ['א','ת','ג','ר'], meaning: 'Бросать вызов, сложная задача (4 буквы)', ex: 'אִתְגֵּר, לְאַתְגֵּר, אֶתְגָּר', cat: 'daily', level: 3, isQuad: true },
             { letters: ['ש','כ','ל','ל'], meaning: 'Совершенствовать, модернизация (4 буквы)', ex: 'שִׁכְלֵל, לְשַׁכְלֵל, שִׁכְלוּל', cat: 'speech', level: 3, isQuad: true },
-            { letters: ['צ','ט','ר','ף'], meaning: 'Присоединяться, присоединение (4 буквы)', ex: 'הִצְטָרֵף, לְהִצְטָרֵף, הִצְטָרְפוּת', cat: 'action', level: 2, isQuad: true },
             { letters: ['ג','ל','ג','ל'], meaning: 'Катить, колесо, реинкарнация (4 буквы)', ex: 'גִּלְגֵּל, לְגַלְגֵּל, גַּלְגַּל', cat: 'action', level: 2, isQuad: true },
             { letters: ['נ','ד','נ','ד'], meaning: 'Качать, качели, надоедать (4 буквы)', ex: 'נִדְנֵד, לְנַדְנֵד, נַדְנֵדָה', cat: 'action', level: 2, isQuad: true },
             { letters: ['צ','ח','צ','ח'], meaning: 'Чистить зубы/обувь, полировка (4 буквы)', ex: 'צִחְצֵחַ, לְצַחְצֵחַ, צִחְצוּחַ', cat: 'daily', level: 2, isQuad: true },
@@ -1148,7 +1148,7 @@ const HUNDRED_ROOTS = [
             { letters: ['ע','ק','ף'], meaning: 'Обгонять, объезжать, обход', ex: 'עָקַף, עֲקִיפָה, עוֹקֵף', cat: 'action', level: 3 },
             { letters: ['ח','ל','ץ'], meaning: 'Выручать, спасать / снимать обувь', ex: 'חִילֵּץ, חִילוּץ', cat: 'action', level: 3 },
             { letters: ['א','פ','ן'], meaning: 'Ездить на велосипеде, колесо, мода', ex: 'אוֹפַן, אוֹפַנַּיִם, אוֹפְנָה', cat: 'daily', level: 2 },
-            { letters: ['צ','ר','ף'], meaning: 'Присоединять, прилагать, ювелир', ex: 'צֵירֵף, צֵירוּף, צוֹרֵף', cat: 'daily', level: 2 },
+            { letters: ['צ','ר','ף'], meaning: 'Присоединять, присоединяться, ювелир', ex: 'צֵירֵף, הִצְטָרֵף, צוֹרֵף', cat: 'daily', level: 2 },
             { letters: ['נ','ת','ק'], meaning: 'Отключать, разъединять, разрыв', ex: 'נִיתֵּק, נִיתּוּק', cat: 'daily', level: 2 },
             { letters: ['ע','מ','ס'], meaning: 'Нагружать, нагрузка, пробка/затор', ex: 'עָמַס, עוֹמֶס', cat: 'daily', level: 3 },
             { letters: ['א','ר','ז'], meaning: 'Упаковывать, упаковка, кедр', ex: 'אָרַז, אֲרִיזָה, אֶרֶז', cat: 'daily', level: 2 },
