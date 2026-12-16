@@ -49,7 +49,8 @@ const letters = (s: string) => fin(s.replace(/[֑-ׇ]/g, '').replace(/[^א-ת ]/
  * книжка — слово есть в Танахе (у ґалахи — по разбору всего Танаха, `in_tanakh` в scripts/fetch-rambam.py), пометка
  * «Мишне Тора» — слово встречается в подготовленных главах. «Учу» / «Знаю» — в общую колоду `niflaot:words`.
  * Третий источник — слова «Шореш-Лаб» (вкладка «Шорашим» «Святого языка»), которых нет ни в словаре Танаха, ни в «Словах ґалахи»
- * (`public/lexicon/shoresh.json`, `scripts/shoresh-lexicon.ts`): у слова — корень; язык Танаха, мишнаитский и современный.
+ * (`public/lexicon/shoresh.json`, `scripts/shoresh-lexicon.ts`): у слова — корень. Книжки у них нет: совпадение букв с формой
+ * Танаха — не то же слово (מַחְשֵׁב «компьютер» и מְחַשֵּׁב в стихе).
  */
 export function DictionaryPage() {
   const { t, locale } = useI18n();
@@ -85,7 +86,7 @@ export function DictionaryPage() {
     for (const [k, [he, tr, tk, inf]] of Object.entries(data.lex)) out.push({ id: 'h:' + k, he, tr, inf, tanakh: !!tk, halacha: true, key: letters(he) });
     const col = lang === 'en' ? 5 : lang === 'de' ? 6 : 4;
     for (const [k, e] of Object.entries(data.sh))
-      out.push({ id: 's:' + k, he: e[0], tr: e[col], inf: e[1] || undefined, root: e[2], tanakh: !!e[3], halacha: false, key: letters(e[0]) });
+      out.push({ id: 's:' + k, he: e[0], tr: e[col], inf: e[1] || undefined, root: e[2], tanakh: false, halacha: false, key: letters(e[0]) });
     return out.sort((a, b) => a.key.localeCompare(b.key, 'he') || a.he.localeCompare(b.he, 'he'));
   }, [data]);
 
@@ -199,7 +200,7 @@ function Row({ e, box }: { e: Entry; box: number }) {
         {e.root && (
           <span className="dict-mt dict-root" title={t('dict.rootsLegend')}>
             √{' '}
-            <span className="he" lang="he">
+            <span className="he" lang="he" dir="rtl">
               {e.root.split('').join('-')}
             </span>
           </span>
