@@ -524,6 +524,8 @@ const PERMISSION_OK: Record<string, RegExp> = {
   'core/push.ts': /^requestPermission$/,
   'core/singing.ts': /^getUserMedia$/,
   'core/keepAwake.ts': /^wakeLock$/,
+  // the compass of «Часы» (Jerusalem, the Moon): Android asks nothing; iPhone Safari — only after «Включить компас»
+  'core/compass.ts': /^(DeviceOrientationEvent|requestPermission)$/,
 };
 const PERMISSION_APIS =
   /\b(getUserMedia|getDisplayMedia|enumerateDevices|geolocation|getCurrentPosition|watchPosition|SpeechRecognition|requestPermission|requestMIDIAccess|DeviceOrientationEvent|DeviceMotionEvent|wakeLock|bluetooth|navigator\.usb|navigator\.serial|navigator\.hid)\b/;

@@ -292,7 +292,8 @@ export const loadView = (): View => {
   if (!TR_MODES.includes(v.tr)) v.tr = 'he';
   if (!PRONS.includes(v.pron)) v.pron = 'ash';
   if (v.trDir !== 'rtl') v.trDir = 'ltr';
-  if (v.trBig !== 'he') v.trBig = 'tr';
+  // под каждым словом иврит всегда крупнее транслита и перевода (владелец, 16.12.2026: «перевод или транслит только меньше иврита»)
+  v.trBig = 'he';
   v.cols = v.cols === true;
   if (!(GLOSS_LANGS as readonly string[]).includes(v.glossLang)) v.glossLang = 'none';
   // язык транслита — всегда язык сайта: отдельного выбора нет (владелец, 01.12.2026: «украинский есть в главном меню языков»)

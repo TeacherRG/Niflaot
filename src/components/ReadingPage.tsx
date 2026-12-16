@@ -22,6 +22,7 @@ import { routeLink } from '../core/site';
 import { readingText } from '../core/readingTexts';
 import { ListenBar } from './ListenBar';
 import { useHideChromeOnScroll } from '../core/readingChrome';
+import { useFitColumns } from '../core/fitColumns';
 import { textHebrew, textKey, textSlug, textTranslation } from '../core/readingNarration';
 import {
   CHAPTERS,
@@ -671,6 +672,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
 
   // the word in the light stays in sight
   const textRef = useRef<HTMLDivElement>(null);
+  useFitColumns(textRef, colsOn, [view.size, view.tr, view.glossLang, view.pron, view.taamim, chapter]);
   useEffect(() => {
     if (active < 0 || !light) return;
     textRef.current?.querySelector(`[data-i="${active}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' });

@@ -49,10 +49,11 @@ function stopMiniGameTimer() {
         gameState.timerId = null;
     }
     if (gameState.snakeLoopId) {
-        clearInterval(gameState.snakeLoopId);
+        clearTimeout(gameState.snakeLoopId);
         gameState.snakeLoopId = null;
     }
     document.removeEventListener('keydown', handleSnakeKeydown);
+    closeSnakeScreen();
 }
 
 function updateGamesLobbyUI() {
@@ -150,6 +151,10 @@ function updateGameHUD() {
     document.getElementById('game-hud-streak').textContent = `Streak: ${gameState.streak}`;
     document.getElementById('game-hud-timer').textContent = Math.max(0, gameState.timeLeft);
     document.getElementById('game-hud-lives').innerHTML = iconHtml('heartFull').repeat(Math.max(0, gameState.lives)) + iconHtml('heartEmpty').repeat(Math.max(0, 3 - gameState.lives));
+    const sl = document.getElementById('snake-lives');
+    if (sl) sl.innerHTML = document.getElementById('game-hud-lives').innerHTML;
+    const ss = document.getElementById('snake-score');
+    if (ss) ss.textContent = gameState.score;
 }
 
 function finishMiniGame() {
@@ -239,19 +244,19 @@ function renderSniperStage() {
                 Meaning hint: “${w.meaning}» (${w.model})
             </div>
 
-            <div dir="rtl" class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 bg-slate-900 p-6 sm:p-8 rounded-3xl shadow-lg mb-5">
+            <div dir="rtl" class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 sh-panel p-6 sm:p-8 rounded-3xl shadow-sm mb-5">
                 ${gameState.sniperChars.map((ch, idx) => {
                     const isSel = gameState.sniperSelectedIndices.has(idx);
                     const isTrueRoot = gameState.sniperTargetIndices.includes(idx);
 
-                    let btnClass = 'bg-white/10 text-white border-white/20 hover:bg-white/20';
+                    let btnClass = 'bg-white text-slate-900 border-slate-300 hover:bg-slate-100';
                     if (gameState.sniperLocked) {
                         if (isTrueRoot) {
                             btnClass = 'bg-emerald-500 text-slate-950 border-emerald-300 scale-105 shadow-lg';
                         } else if (isSel && !isTrueRoot) {
                             btnClass = 'bg-rose-600 text-white border-rose-400 opacity-90';
                         } else {
-                            btnClass = 'bg-white/5 text-slate-500 border-white/10';
+                            btnClass = 'bg-slate-100 text-slate-400 border-slate-200';
                         }
                     } else if (isSel) {
                         btnClass = 'bg-amber-400 text-slate-950 border-amber-300 scale-105 shadow-lg';
@@ -443,100 +448,113 @@ function renderAlchemistStage() {
     const [r1, r2, r3, r4] = r.letters;
     const isQuad = Boolean(r4);
 
-    // Цветной предпросмотр морфем как в основном конструкторе
-    const coloredPreview = isQuad
-        ? `<span class="text-blue-400">${s.prefix}</span><span class="text-white">${r1}</span><span class="text-emerald-400">${s.infix1}</span><span class="text-white">${r2}${r3}</span><span class="text-emerald-400">${s.infix2}</span><span class="text-white">${r4}</span><span class="text-amber-400">${s.suffix}</span>`
-        : `<span class="text-blue-400">${s.prefix}</span><span class="text-white">${r1}</span><span class="text-emerald-400">${s.infix1}</span><span class="text-white">${r2}</span><span class="text-emerald-400">${s.infix2}</span><span class="text-white">${r3}</span><span class="text-amber-400">${s.suffix}</span>`;
+    // Слово — одной строкой справа налево: приставка, буквы корня со слотами вставок между ними, окончание
+    const slot = (name, kind) => s[name]
+        ? `<button onclick="alchClearSlot('${name}')" class="alc-slot alc-${kind} on" title="Remove">${s[name]}</button>`
+        : `<span class="alc-slot alc-${kind}" aria-hidden="true"></span>`;
+    const letter = l => `<span class="alc-letter">${l}</span>`;
+    const row = isQuad
+        ? [slot('prefix', 'pre'), letter(r1), slot('infix1', 'ins'), letter(r2), letter(r3), slot('infix2', 'ins'), letter(r4), slot('suffix', 'suf')]
+        : [slot('prefix', 'pre'), letter(r1), slot('infix1', 'ins'), letter(r2), slot('infix2', 'ins'), letter(r3), slot('suffix', 'suf')];
 
     const plainPreview = s.prefix + r1 + s.infix1 + r2 + (isQuad ? r3 + s.infix2 + r4 : s.infix2 + r3) + s.suffix;
+    const coloredPreview = isQuad
+        ? `<span class="alc-c-pre">${s.prefix}</span>${r1}<span class="alc-c-ins">${s.infix1}</span>${r2}${r3}<span class="alc-c-ins">${s.infix2}</span>${r4}<span class="alc-c-suf">${s.suffix}</span>`
+        : `<span class="alc-c-pre">${s.prefix}</span>${r1}<span class="alc-c-ins">${s.infix1}</span>${r2}<span class="alc-c-ins">${s.infix2}</span>${r3}<span class="alc-c-suf">${s.suffix}</span>`;
     const freeSkipReady = gameState.alchFoundIds.size >= 2;
+
+    const chip = (name, kind, val, hint) => `<button onclick="alchSetMorph('${name}','${val}')" class="alc-chip alc-${kind}${s[name] === val ? ' on' : ''}"><span class="alc-chip-he">${val}</span>${hint ? `<small>${hint}</small>` : ''}</button>`;
+    const insChips = name => chip(name, 'ins', 'ו', '') + chip(name, 'ins', 'י', '');
 
     const stage = document.getElementById('game-stage-body');
     stage.innerHTML = `
-        <div class="max-w-2xl mx-auto">
-            <div class="flex flex-wrap items-center justify-between gap-2 bg-emerald-50 border border-emerald-200 rounded-2xl p-4 mb-4">
-                <div>
-                    <div class="text-[11px] font-bold uppercase text-emerald-700">Alchemist’s active root (Lv. ${r.level}):</div>
-                    <div class="text-sm font-extrabold text-slate-900">${r.meaning}</div>
+        <div class="alc">
+            <div class="alc-head">
+                <div class="alc-meaning">
+                    <small>Root · level ${r.level}</small>
+                    <b>${r.meaning}</b>
                 </div>
-                <div class="flex items-center gap-2">
-                    <span class="text-xs font-bold text-emerald-800 bg-white px-3 py-1 rounded-full border border-emerald-200">
-                        Built: ${gameState.alchFoundIds.size} / ${r.words.length}
-                    </span>
-                    <button onclick="setupAlchemistRoot(true)" class="text-xs font-bold bg-slate-900 text-white px-3 py-1.5 rounded-xl hover:bg-slate-800 transition">
-                        ${freeSkipReady ? 'Next root ↻' : 'Change (-5s) ↻'}
-                    </button>
+                <div class="alc-count" title="Words built">${gameState.alchFoundIds.size} / ${r.words.length}</div>
+                <button onclick="setupAlchemistRoot(true)" class="alc-skip">${freeSkipReady ? 'Next root ↻' : 'Change (-5s) ↻'}</button>
+            </div>
+
+            <div class="alc-board">
+                <div class="alc-row" dir="rtl">${row.join('')}</div>
+                <div class="alc-legend"><i class="alc-pre"></i>prefix <i class="alc-ins"></i>infix <i class="alc-suf"></i>suffix</div>
+                <div class="alc-word">
+                    <span dir="rtl">${coloredPreview}</span>
+                    <button onclick="speakHebrew('${plainPreview}')" title="Play the assembled word" class="alc-say">${iconHtml('volume', 'w-5 h-5')}</button>
                 </div>
             </div>
 
-            <!-- Mini slots with color coding and audio -->
-            <div dir="rtl" class="bg-slate-900 text-white rounded-2xl p-5 text-center mb-4">
-                <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
-                    <button onclick="alchClearSlot('prefix')" class="px-3 py-2 rounded-xl border border-blue-400 bg-blue-950/60 text-blue-300 hebrew-serif text-2xl font-bold">
-                        ${s.prefix || 'pref.'}
-                    </button>
-                    <span class="hebrew-serif text-3xl font-black text-amber-300">${r.display}</span>
-                    <button onclick="alchClearSlot('infix1')" class="px-2.5 py-2 rounded-xl border border-emerald-400 bg-emerald-950/60 text-emerald-300 hebrew-serif text-xl font-bold">
-                        ${s.infix1 || 'ins.1'}
-                    </button>
-                    <button onclick="alchClearSlot('infix2')" class="px-2.5 py-2 rounded-xl border border-emerald-400 bg-emerald-950/60 text-emerald-300 hebrew-serif text-xl font-bold">
-                        ${s.infix2 || 'ins.2'}
-                    </button>
-                    <button onclick="alchClearSlot('suffix')" class="px-3 py-2 rounded-xl border border-amber-400 bg-amber-950/60 text-amber-300 hebrew-serif text-2xl font-bold">
-                        ${s.suffix || 'suff.'}
-                    </button>
-                </div>
-                <div class="flex items-center justify-center gap-3">
-                    <div class="hebrew-serif text-4xl font-black tracking-wide">${coloredPreview}</div>
-                    <button onclick="speakHebrew('${plainPreview}')" title="Play the assembled word" class="w-9 h-9 rounded-xl bg-blue-600 hover:bg-blue-500 text-white flex items-center justify-center text-sm">${iconHtml('volume', 'w-4 h-4')}</button>
-                </div>
+            <div class="alc-tabs" role="tablist">
+                <button onclick="alcGo(0)" class="alc-tab alc-pre" role="tab">Prefix</button>
+                <button onclick="alcGo(1)" class="alc-tab alc-ins" role="tab">Insertion</button>
+                <button onclick="alcGo(2)" class="alc-tab alc-suf" role="tab">Ending</button>
+            </div>
+            <div class="alc-pal" id="alc-pal">
+                <section class="alc-sec alc-pre">
+                    <h4>at the start of the word</h4>
+                    <div class="alc-chips" dir="rtl">${PALETTE_PREFIXES.map(m => chip('prefix', 'pre', m.val, m.hint)).join('')}</div>
+                </section>
+                <section class="alc-sec alc-ins">
+                    <h4>between the root letters</h4>
+                    <div class="alc-ins-row"><span>after the 1st letter</span><div class="alc-chips" dir="rtl">${insChips('infix1')}</div></div>
+                    <div class="alc-ins-row"><span>${isQuad ? 'after the 3rd letter' : 'after the 2nd letter'}</span><div class="alc-chips" dir="rtl">${insChips('infix2')}</div></div>
+                </section>
+                <section class="alc-sec alc-suf">
+                    <h4>at the end of the word</h4>
+                    <div class="alc-chips" dir="rtl">${PALETTE_SUFFIXES.map(m => chip('suffix', 'suf', m.val, m.hint)).join('')}</div>
+                </section>
             </div>
 
-            <!-- Synchronized full palette of morphemes -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-4 text-xs">
-                <div class="p-2.5 rounded-xl bg-blue-50 border border-blue-100">
-                    <div class="font-bold text-blue-700 mb-1">Prefixes:</div>
-                    <div class="flex flex-wrap gap-1" dir="rtl">
-                        ${PALETTE_PREFIXES.map(m => `<button onclick="alchSetMorph('prefix','${m.val}')" class="px-2 py-1 rounded bg-white border border-blue-200 font-bold text-blue-700 hebrew-font hover:bg-blue-600 hover:text-white">${m.val}</button>`).join('')}
-                    </div>
-                </div>
-                <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-100">
-                    <div class="font-bold text-emerald-700 mb-1">Infixes (1 / 2):</div>
-                    <div class="flex flex-wrap gap-1">
-                        <button onclick="alchSetMorph('infix1','ו')" class="px-2 py-1 rounded bg-white border border-emerald-200 font-bold text-emerald-700">1: ו</button>
-                        <button onclick="alchSetMorph('infix1','י')" class="px-2 py-1 rounded bg-white border border-emerald-200 font-bold text-emerald-700">1: י</button>
-                        <button onclick="alchSetMorph('infix2','ו')" class="px-2 py-1 rounded bg-white border border-emerald-200 font-bold text-emerald-700">2: ו</button>
-                        <button onclick="alchSetMorph('infix2','י')" class="px-2 py-1 rounded bg-white border border-emerald-200 font-bold text-emerald-700">2: י</button>
-                    </div>
-                </div>
-                <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-100">
-                    <div class="font-bold text-amber-700 mb-1">Suffixes:</div>
-                    <div class="flex flex-wrap gap-1" dir="rtl">
-                        ${PALETTE_SUFFIXES.map(m => `<button onclick="alchSetMorph('suffix','${m.val}')" class="px-2 py-1 rounded bg-white border border-amber-200 font-bold text-amber-700 hebrew-font hover:bg-amber-600 hover:text-white">${m.val}</button>`).join('')}
-                    </div>
-                </div>
+            <div class="alc-actions">
+                <button onclick="alchResetSlots()" class="alc-clear">Clear</button>
+                <button onclick="alchSubmitWord()" class="alc-go">${iconHtml('flask', 'w-5 h-5')} Smelt the word!</button>
             </div>
 
-            <div class="flex items-center justify-between gap-2 mb-4">
-                <button onclick="alchResetSlots()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
-                    Clear slots
-                </button>
-                <button onclick="alchSubmitWord()" class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-md transition">
-                    ${iconHtml('flask', 'w-4 h-4 inline mr-1')} Smelt the word!
-                </button>
-            </div>
-
-            <!-- Words built in this round -->
-            <div class="flex flex-wrap gap-2">
+            <div class="alc-found">
                 ${r.words.map(w => {
                     const done = gameState.alchFoundIds.has(w.id);
                     return done
-                        ? `<span onclick="speakHebrew('${w.plain}')" class="cursor-pointer px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-900 text-xs font-extrabold hebrew-font">${iconHtml('volume', 'w-3.5 h-3.5 inline mr-1')} ${w.plain} (${w.meaning})</span>`
-                        : `<span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-500 text-xs font-semibold">${w.meaning}</span>`;
+                        ? `<button onclick="speakHebrew('${w.plain}')" class="alc-w done"><span class="hebrew-font">${w.plain}</span> ${w.meaning}</button>`
+                        : `<span class="alc-w">${w.meaning}</span>`;
                 }).join('')}
             </div>
         </div>
-    `;
+    `;    alcBindPal();
+}
+
+/* Палитры — три страницы со свайпом вбок (владелец, 16.12.2026: «не листать, а свайпом влево-вправо»); страница помнится между нажатиями */
+function alcBindPal() {
+    const pal = document.getElementById('alc-pal');
+    if (!pal) return;
+    const page = gameState.alcPage || 0;
+    pal.scrollLeft = page * pal.clientWidth;
+    alcMarkTab(page);
+    let t = null;
+    pal.addEventListener('scroll', () => {
+        clearTimeout(t);
+        t = setTimeout(() => {
+            const p = Math.round(pal.scrollLeft / Math.max(1, pal.clientWidth));
+            gameState.alcPage = Math.max(0, Math.min(2, p));
+            alcMarkTab(gameState.alcPage);
+        }, 60);
+    }, { passive: true });
+}
+
+function alcMarkTab(page) {
+    document.querySelectorAll('.alc-tab').forEach((b, i) => {
+        b.classList.toggle('on', i === page);
+        b.setAttribute('aria-selected', i === page ? 'true' : 'false');
+    });
+}
+
+function alcGo(page) {
+    gameState.alcPage = page;
+    const pal = document.getElementById('alc-pal');
+    if (pal) pal.scrollTo({ left: page * pal.clientWidth, behavior: 'smooth' });
+    alcMarkTab(page);
 }
 
 function alchSetMorph(slot, val) {
@@ -597,28 +615,149 @@ function alchSubmitWord() {
 /* ============================================================================
  * ИГРА 4: МОРФЕМНАЯ ЗМЕЙКА (СЪЕДАЙ ЧАСТИ СЛОВА, ОБЪЕЗЖАЙ ЛОВУШКИ)
  * ============================================================================ */
+/* Змейка — на весь экран (владелец, 16.12.2026: «чёрная, ничего не видно, слишком быстро с самого начала, всё мелкое,
+ * нужно переходить в полноэкранный режим»): своё окно поверх приложения, страница сайта разворачивает iframe на весь экран
+ * ({shoresh: 'full'}); светлое поле, клетка — по свободному месту (не меньше ~36 px); змейка стоит, пока игрок не выберет
+ * направление, ползёт медленно (SNAKE_SLOW) и ускоряется с каждым собранным словом до SNAKE_FAST. */
+const SNAKE_SLOW = 520;
+const SNAKE_FAST = 220;
+const SNAKE_STEP = 35;
+
+function snakeDelay() {
+    return Math.max(SNAKE_FAST, SNAKE_SLOW - gameState.snakeWordsBuilt * SNAKE_STEP - (state.level - 1) * 10);
+}
+
+function snakeFull(on) {
+    try { if (window.parent !== window) window.parent.postMessage({ shoresh: 'full', on }, location.origin); } catch (e) {}
+}
+
+function closeSnakeScreen() {
+    const el = document.getElementById('snake-screen');
+    if (!el) return;
+    el.remove();
+    document.documentElement.classList.remove('snk-on');
+    window.removeEventListener('resize', fitSnakeBoard);
+    snakeFull(false);
+}
+
 function initSnakeGame() {
     gameState.snakeWordsBuilt = 0;
     gameState.lives = 3;
     gameState.score = 0;
     gameState.streak = 0;
+    gameState.snakeStarted = false;
+    gameState.snakePaused = false;
     updateGameHUD();
 
-    // Стартовая позиция змейки (3 сегмента в центре)
+    openSnakeScreen();
+    // Клетка — по свободному месту: на телефоне ~10 × 12, на компьютере до 16 × 12
+    const area = document.getElementById('snake-board');
+    const w = area.clientWidth, h = area.clientHeight;
+    const cell = Math.max(34, Math.min(64, Math.floor(Math.min(w / 9, h / 9))));
+    gameState.snakeCols = Math.max(8, Math.min(16, Math.floor(w / cell)));
+    gameState.snakeRows = Math.max(8, Math.min(16, Math.floor(h / cell)));
+
+    const cx = Math.floor(gameState.snakeCols / 2), cy = Math.floor(gameState.snakeRows / 2);
     gameState.snakeBody = [
-        { x: 7, y: 6, label: 'שׁ', type: 'head' },
-        { x: 8, y: 6, label: 'שׁ', type: 'tail' },
-        { x: 9, y: 6, label: '·', type: 'tail' }
+        { x: cx, y: cy, label: 'שׁ', type: 'head' },
+        { x: cx + 1, y: cy, label: '·', type: 'tail' }
     ];
     gameState.snakeDir = { x: -1, y: 0 };
     gameState.snakeNextDir = { x: -1, y: 0 };
 
     document.addEventListener('keydown', handleSnakeKeydown);
     setupSnakeWordTarget(true);
+    fitSnakeBoard();
+}
 
-    // Скорость плавно растет от уровня и числа собранных слов
-    const baseInterval = Math.max(150, 250 - state.level * 15);
-    gameState.snakeLoopId = setInterval(tickSnakeGame, baseInterval);
+function snakeLoop() {
+    gameState.snakeLoopId = setTimeout(() => {
+        gameState.snakeLoopId = null;
+        if (gameState.currentGame !== 'snake' || gameState.snakePaused) return;
+        tickSnakeGame();
+        if (gameState.currentGame === 'snake' && gameState.snakeStarted && !gameState.snakePaused) snakeLoop();
+    }, snakeDelay());
+}
+
+function startSnakeIfWaiting() {
+    if (gameState.snakeStarted) return;
+    gameState.snakeStarted = true;
+    const hint = document.getElementById('snake-wait');
+    if (hint) hint.remove();
+    snakeLoop();
+}
+
+function toggleSnakePause() {
+    if (!gameState.snakeStarted) return;
+    gameState.snakePaused = !gameState.snakePaused;
+    const btn = document.getElementById('snake-pause');
+    if (btn) btn.textContent = gameState.snakePaused ? '▶' : '❚❚';
+    const board = document.getElementById('snake-board');
+    if (board) board.classList.toggle('paused', gameState.snakePaused);
+    if (!gameState.snakePaused && !gameState.snakeLoopId) snakeLoop();
+}
+
+function openSnakeScreen() {
+    closeSnakeScreen();
+    const el = document.createElement('div');
+    el.id = 'snake-screen';
+    el.className = 'snk';
+    el.innerHTML = `
+        <div class="snk-top">
+            <button onclick="exitMiniGame()" class="snk-exit">← Exit</button>
+            <span id="snake-lives" class="snk-lives"></span>
+            <span class="snk-score">Score: <b id="snake-score">0</b></span>
+            <button id="snake-pause" onclick="toggleSnakePause()" class="snk-pause" title="Pause">❚❚</button>
+        </div>
+        <div id="snake-task" class="snk-task"></div>
+        <div id="snake-checklist" class="snk-list" dir="rtl"></div>
+        <div id="snake-board" class="snk-board">
+            <canvas id="snake-canvas"></canvas>
+            <div id="snake-wait" class="snk-wait">Press an arrow or swipe — the snake will start crawling</div>
+        </div>
+        <div class="snk-pad">
+            <button onclick="setSnakeDirection(-1, 0)" class="snk-key l" aria-label="Left">◀</button>
+            <button onclick="setSnakeDirection(0, -1)" class="snk-key u" aria-label="Up">▲</button>
+            <button onclick="setSnakeDirection(0, 1)" class="snk-key d" aria-label="Down">▼</button>
+            <button onclick="setSnakeDirection(1, 0)" class="snk-key r" aria-label="Right">▶</button>
+        </div>
+    `;
+    document.body.appendChild(el);
+    document.documentElement.classList.add('snk-on');
+    snakeFull(true);
+
+    // Свайп — по всему полю
+    const board = el.querySelector('#snake-board');
+    board.addEventListener('touchstart', (e) => {
+        if (e.touches.length > 0) gameState.snakeTouchStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    }, { passive: true });
+    board.addEventListener('touchend', (e) => {
+        if (!gameState.snakeTouchStart || e.changedTouches.length === 0) return;
+        const dx = e.changedTouches[0].clientX - gameState.snakeTouchStart.x;
+        const dy = e.changedTouches[0].clientY - gameState.snakeTouchStart.y;
+        gameState.snakeTouchStart = null;
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 20) return;
+        if (Math.abs(dx) > Math.abs(dy)) setSnakeDirection(dx > 0 ? 1 : -1, 0);
+        else setSnakeDirection(0, dy > 0 ? 1 : -1);
+    }, { passive: true });
+    board.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
+    window.addEventListener('resize', fitSnakeBoard);
+}
+
+/** canvas — по размеру поля, чётко на любом экране (devicePixelRatio) */
+function fitSnakeBoard() {
+    const board = document.getElementById('snake-board');
+    const canvas = document.getElementById('snake-canvas');
+    if (!board || !canvas) return;
+    const cell = Math.floor(Math.min(board.clientWidth / gameState.snakeCols, board.clientHeight / gameState.snakeRows));
+    const w = cell * gameState.snakeCols, h = cell * gameState.snakeRows;
+    const dpr = window.devicePixelRatio || 1;
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    gameState.snakeCell = cell;
+    drawSnakeCanvas();
 }
 
 function setupSnakeWordTarget(isFirst = false) {
@@ -643,7 +782,7 @@ function setupSnakeWordTarget(isFirst = false) {
     if (picked.word.prefix) {
         pieces.push({ text: picked.word.prefix, type: 'prefix', role: 'Prefix', collected: false });
     }
-    pieces.push({ text: picked.root.letters.join('-'), type: 'root', role: 'Root', collected: false });
+    pieces.push({ text: picked.root.letters.join(''), type: 'root', role: 'Root', collected: false });
     if (picked.word.infix1) {
         pieces.push({ text: picked.word.infix1, type: 'infix', role: 'Infix 1', collected: false });
     }
@@ -713,9 +852,9 @@ function spawnSnakeMorphemes() {
         { text: 'ה', type: 'suffix' },
         { text: 'ון', type: 'suffix' },
         { text: 'ית', type: 'suffix' },
-        { text: 'ג-ד-ל', type: 'root' },
-        { text: 'ה-ל-ך', type: 'root' },
-        { text: 'ד-ב-ר', type: 'root' }
+        { text: 'גדל', type: 'root' },
+        { text: 'הלך', type: 'root' },
+        { text: 'דבר', type: 'root' }
     ];
 
     const usedTexts = new Set(gameState.snakeNeededPieces.map(p => p.text));
@@ -739,29 +878,36 @@ function spawnSnakeMorphemes() {
 
 function handleSnakeKeydown(e) {
     if (gameState.currentGame !== 'snake') return;
-    const key = e.key;
-    const d = gameState.snakeDir;
-
-    if ((key === 'ArrowUp' || key === 'w' || key === 'W' || key === 'ц' || key === 'Ц') && d.y !== 1) {
-        e.preventDefault();
-        gameState.snakeNextDir = { x: 0, y: -1 };
-    } else if ((key === 'ArrowDown' || key === 's' || key === 'S' || key === 'ы' || key === 'Ы') && d.y !== -1) {
-        e.preventDefault();
-        gameState.snakeNextDir = { x: 0, y: 1 };
-    } else if ((key === 'ArrowLeft' || key === 'a' || key === 'A' || key === 'ф' || key === 'Ф') && d.x !== 1) {
-        e.preventDefault();
-        gameState.snakeNextDir = { x: -1, y: 0 };
-    } else if ((key === 'ArrowRight' || key === 'd' || key === 'D' || key === 'в' || key === 'В') && d.x !== -1) {
-        e.preventDefault();
-        gameState.snakeNextDir = { x: 1, y: 0 };
-    }
+    const k = e.key;
+    const dirs = {
+        ArrowUp: [0, -1], w: [0, -1], W: [0, -1], 'ц': [0, -1], 'Ц': [0, -1],
+        ArrowDown: [0, 1], s: [0, 1], S: [0, 1], 'ы': [0, 1], 'Ы': [0, 1],
+        ArrowLeft: [-1, 0], a: [-1, 0], A: [-1, 0], 'ф': [-1, 0], 'Ф': [-1, 0],
+        ArrowRight: [1, 0], d: [1, 0], D: [1, 0], 'в': [1, 0], 'В': [1, 0]
+    };
+    if (k === ' ' || k === 'p' || k === 'P') { e.preventDefault(); toggleSnakePause(); return; }
+    if (k === 'Escape') { exitMiniGame(); return; }
+    const d = dirs[k];
+    if (!d) return;
+    e.preventDefault();
+    setSnakeDirection(d[0], d[1]);
 }
 
 function setSnakeDirection(dx, dy) {
     if (gameState.currentGame !== 'snake') return;
     const d = gameState.snakeDir;
-    if (dx === -d.x && dy === -d.y) return; // no 180-degree U-turn
+    // запрет разворота на 180 градусов
+    if (gameState.snakeStarted && dx === -d.x && dy === -d.y) return;
     gameState.snakeNextDir = { x: dx, y: dy };
+    if (!gameState.snakeStarted) {
+        // первый ход в сторону хвоста — хвост переносится за голову
+        if (dx === -d.x && dy === -d.y) {
+            const head = gameState.snakeBody[0];
+            gameState.snakeBody = [head, { x: (head.x - dx + gameState.snakeCols) % gameState.snakeCols, y: (head.y - dy + gameState.snakeRows) % gameState.snakeRows, label: '·', type: 'tail' }];
+        }
+        gameState.snakeDir = { x: dx, y: dy };
+        startSnakeIfWaiting();
+    }
 }
 
 function tickSnakeGame() {
@@ -785,14 +931,16 @@ function tickSnakeGame() {
             return;
         }
         showToast('Hit your tail! -1 life', 'error');
-        // Сбрасываем змейку в центр
+        // Сбрасываем змейку в центр — и ждём, пока игрок снова выберет направление
+        const cx = Math.floor(gameState.snakeCols / 2), cy = Math.floor(gameState.snakeRows / 2);
         gameState.snakeBody = [
-            { x: 7, y: 6, label: 'שׁ', type: 'head' },
-            { x: 8, y: 6, label: '·', type: 'tail' }
+            { x: cx, y: cy, label: 'שׁ', type: 'head' },
+            { x: cx + 1, y: cy, label: '·', type: 'tail' }
         ];
         gameState.snakeDir = { x: -1, y: 0 };
         gameState.snakeNextDir = { x: -1, y: 0 };
-        drawSnakeCanvas();
+        gameState.snakeStarted = false;
+        renderSnakeUI();
         return;
     }
 
@@ -864,73 +1012,22 @@ function tickSnakeGame() {
 
 function renderSnakeUI() {
     const w = gameState.snakeTargetWord;
-    const r = gameState.snakeTargetRoot;
-    const stage = document.getElementById('game-stage-body');
-
-    stage.innerHTML = `
-        <div class="max-w-3xl mx-auto">
-            <!-- Task on top -->
-            <div class="bg-slate-900 text-white rounded-2xl p-4 mb-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-md">
-                <div>
-                    <div class="text-[11px] font-bold uppercase tracking-wider text-amber-400">
-                        Build the word with the snake (Words built: ${gameState.snakeWordsBuilt})
-                    </div>
-                    <div class="text-base sm:text-lg font-black mt-0.5">
-                        Meaning: <span class="text-emerald-300">«${w.meaning}»</span>
-                        <span class="text-xs font-normal text-slate-400 ml-1">(${w.model})</span>
-                    </div>
-                </div>
-                <button onclick="speakHebrew('${w.plain}')" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shrink-0">
-                    ${iconHtml('volume', 'w-4 h-4 inline mr-1')} Sound hint
-                </button>
-            </div>
-
-            <!-- Checklist of morphemes to eat -->
-            <div id="snake-checklist" class="flex flex-wrap items-center justify-center gap-2 mb-4" dir="rtl"></div>
-
-            <!-- Canvas game field -->
-            <div class="flex justify-center">
-                <div class="relative rounded-2xl overflow-hidden border-4 border-slate-800 shadow-xl bg-slate-950 touch-none" id="snake-canvas-wrap">
-                    <canvas id="snake-canvas" width="576" height="432" class="max-w-full h-auto block"></canvas>
-                </div>
-            </div>
-
-            <!-- On-screen D-pad for phones and tablets -->
-            <div class="mt-4 flex flex-col items-center gap-1.5 sm:hidden">
-                <button onclick="setSnakeDirection(0, -1)" class="w-14 h-12 rounded-xl bg-slate-200 active:bg-slate-300 font-black text-lg">▲</button>
-                <div class="flex gap-3">
-                    <button onclick="setSnakeDirection(-1, 0)" class="w-14 h-12 rounded-xl bg-slate-200 active:bg-slate-300 font-black text-lg">◀</button>
-                    <button onclick="setSnakeDirection(0, 1)" class="w-14 h-12 rounded-xl bg-slate-200 active:bg-slate-300 font-black text-lg">▼</button>
-                    <button onclick="setSnakeDirection(1, 0)" class="w-14 h-12 rounded-xl bg-slate-200 active:bg-slate-300 font-black text-lg">▶</button>
-                </div>
-            </div>
-            <div class="text-center text-[11px] text-slate-400 mt-2 hidden sm:block">
-                Controls: arrow keys or WASD • Walls are open (the snake comes out on the other side)
-            </div>
+    const task = document.getElementById('snake-task');
+    if (!task) return;
+    task.innerHTML = `
+        <div class="snk-goal">
+            <small>Build the word · words built: ${gameState.snakeWordsBuilt}</small>
+            <b>«${w.meaning}»</b>
         </div>
+        <button onclick="speakHebrew('${w.plain}')" class="snk-say" title="Sound hint">${iconHtml('volume', 'w-5 h-5')}</button>
     `;
-
-    // Поддержка свайпов пальцем по canvas
-    const wrap = document.getElementById('snake-canvas-wrap');
-    if (wrap) {
-        wrap.addEventListener('touchstart', (e) => {
-            if (e.touches.length > 0) {
-                gameState.snakeTouchStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-            }
-        }, { passive: true });
-        wrap.addEventListener('touchend', (e) => {
-            if (!gameState.snakeTouchStart || e.changedTouches.length === 0) return;
-            const dx = e.changedTouches[0].clientX - gameState.snakeTouchStart.x;
-            const dy = e.changedTouches[0].clientY - gameState.snakeTouchStart.y;
-            if (Math.abs(dx) > Math.abs(dy)) {
-                setSnakeDirection(dx > 0 ? 1 : -1, 0);
-            } else if (Math.abs(dy) > 10) {
-                setSnakeDirection(0, dy > 0 ? 1 : -1);
-            }
-            gameState.snakeTouchStart = null;
-        }, { passive: true });
+    if (!gameState.snakeStarted && !document.getElementById('snake-wait')) {
+        const wait = document.createElement('div');
+        wait.id = 'snake-wait';
+        wait.className = 'snk-wait';
+        wait.textContent = 'Press an arrow or swipe — the snake will start crawling';
+        document.getElementById('snake-board').appendChild(wait);
     }
-
     renderSnakeChecklist();
     drawSnakeCanvas();
 }
@@ -938,124 +1035,95 @@ function renderSnakeUI() {
 function renderSnakeChecklist() {
     const box = document.getElementById('snake-checklist');
     if (!box) return;
-    const typeColors = {
-        prefix: 'border-blue-300 bg-blue-50 text-blue-800',
-        root: 'border-slate-800 bg-slate-100 text-slate-950',
-        infix: 'border-emerald-300 bg-emerald-50 text-emerald-800',
-        suffix: 'border-amber-300 bg-amber-50 text-amber-800'
-    };
-
-    box.innerHTML = gameState.snakeNeededPieces.map(p => {
-        if (p.collected) {
-            return `
-                <div class="px-3.5 py-1.5 rounded-xl border-2 border-emerald-500 bg-emerald-500 text-slate-950 font-black text-xs sm:text-sm flex items-center gap-1.5 shadow-sm">
-                    ${iconHtml('check', 'w-4 h-4')}
-                    <span class="hebrew-font text-base">${p.text}</span>
-                    <span class="text-[10px] opacity-80">(${p.role})</span>
-                </div>
-            `;
-        }
-        return `
-            <div class="px-3.5 py-1.5 rounded-xl border-2 border-dashed ${typeColors[p.type] || 'border-slate-300'} font-bold text-xs sm:text-sm flex items-center gap-1.5">
-                <span class="hebrew-font text-base font-black">${p.text}</span>
-                <span class="text-[10px] opacity-75">(${p.role})</span>
-            </div>
-        `;
-    }).join('');
+    box.innerHTML = gameState.snakeNeededPieces.map(p => `
+        <span class="snk-piece ${p.type}${p.collected ? ' done' : ''}">
+            <span class="snk-piece-he">${p.collected ? '✓ ' : ''}${p.text}</span>
+            <small>${p.role}</small>
+        </span>`).join('');
+    const lives = document.getElementById('snake-lives');
+    if (lives) lives.innerHTML = iconHtml('heartFull').repeat(Math.max(0, gameState.lives)) + iconHtml('heartEmpty').repeat(Math.max(0, 3 - gameState.lives));
+    const score = document.getElementById('snake-score');
+    if (score) score.textContent = gameState.score;
 }
 
 function drawSnakeCanvas() {
     const canvas = document.getElementById('snake-canvas');
-    if (!canvas) return;
+    if (!canvas || !gameState.snakeCell) return;
     const ctx = canvas.getContext('2d');
-    const cellW = canvas.width / gameState.snakeCols;
-    const cellH = canvas.height / gameState.snakeRows;
+    const dpr = canvas.width / (gameState.snakeCell * gameState.snakeCols);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const c = gameState.snakeCell;
+    const W = c * gameState.snakeCols, H = c * gameState.snakeRows;
 
-    // Фон и мягкая сетка
-    ctx.fillStyle = '#0f172a';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    // Светлое поле в шахматную клетку — видно каждую клетку
+    ctx.fillStyle = '#EEF5E6';
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#E2EDD6';
+    for (let y = 0; y < gameState.snakeRows; y++)
+        for (let x = (y % 2); x < gameState.snakeCols; x += 2) ctx.fillRect(x * c, y * c, c, c);
 
-    ctx.strokeStyle = '#1e293b';
-    ctx.lineWidth = 1;
-    for (let c = 0; c <= gameState.snakeCols; c++) {
-        ctx.beginPath();
-        ctx.moveTo(c * cellW, 0);
-        ctx.lineTo(c * cellW, canvas.height);
-        ctx.stroke();
-    }
-    for (let r = 0; r <= gameState.snakeRows; r++) {
-        ctx.beginPath();
-        ctx.moveTo(0, r * cellH);
-        ctx.lineTo(canvas.width, r * cellH);
-        ctx.stroke();
-    }
-
-    // Цвета карточек морфем на поле
-    const badgePalette = {
-        prefix: { bg: '#2563eb', border: '#93c5fd', text: '#ffffff' },
-        root:   { bg: '#f8fafc', border: '#fbbf24', text: '#0f172a' },
-        infix:  { bg: '#059669', border: '#6ee7b7', text: '#ffffff' },
-        suffix: { bg: '#d97706', border: '#fcd34d', text: '#ffffff' }
+    const pal = {
+        prefix: { bg: '#2E6BD6', text: '#ffffff' },
+        root:   { bg: '#FFFFFF', text: '#1A1D1B', border: '#C99A2E' },
+        infix:  { bg: '#1F8A5B', text: '#ffffff' },
+        suffix: { bg: '#D9801E', text: '#ffffff' }
     };
-
-    // Отрисовка морфем-еды и ловушек
-    gameState.snakeFoodItems.forEach(item => {
-        const pal = badgePalette[item.type] || badgePalette.prefix;
-        const px = item.x * cellW + 3;
-        const py = item.y * cellH + 3;
-        const w = cellW - 6;
-        const h = cellH - 6;
-
-        ctx.fillStyle = pal.bg;
-        ctx.beginPath();
-        ctx.roundRect(px, py, w, h, 8);
-        ctx.fill();
-
-        ctx.strokeStyle = pal.border;
-        ctx.lineWidth = 2;
-        ctx.stroke();
-
-        ctx.fillStyle = pal.text;
-        ctx.font = item.text.length > 3 ? 'bold 11px Heebo, sans-serif' : '900 16px Heebo, sans-serif';
+    const fitText = (text, max, weight) => {
+        let size = Math.round(c * 0.62);
+        ctx.font = `${weight} ${size}px 'Frank Ruhl Libre', Heebo, serif`;
+        while (size > 10 && ctx.measureText(text).width > max) {
+            size--;
+            ctx.font = `${weight} ${size}px 'Frank Ruhl Libre', Heebo, serif`;
+        }
+    };
+    const label = (text, x, y, color, inset) => {
+        ctx.fillStyle = color;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(item.text, item.x * cellW + cellW / 2, item.y * cellH + cellH / 2 + 1);
+        ctx.direction = 'rtl';
+        fitText(text, c - inset * 2 - 6, 900);
+        ctx.fillText(text, x * c + c / 2, y * c + c / 2 + 1);
+    };
+
+    // Еда: карточки на всю клетку
+    gameState.snakeFoodItems.forEach(item => {
+        const p = pal[item.type] || pal.prefix;
+        const i = 3;
+        ctx.fillStyle = '#00000022';
+        ctx.beginPath(); ctx.roundRect(item.x * c + i, item.y * c + i + 2, c - 2 * i, c - 2 * i, 8); ctx.fill();
+        ctx.fillStyle = p.bg;
+        ctx.beginPath(); ctx.roundRect(item.x * c + i, item.y * c + i, c - 2 * i, c - 2 * i, 8); ctx.fill();
+        if (p.border) { ctx.strokeStyle = p.border; ctx.lineWidth = 2.5; ctx.stroke(); }
+        label(item.text, item.x, item.y, p.text, i);
     });
 
-    // Отрисовка сегментов змейки
-    gameState.snakeBody.forEach((seg, idx) => {
-        const px = seg.x * cellW + 2;
-        const py = seg.y * cellH + 2;
-        const w = cellW - 4;
-        const h = cellH - 4;
-
+    // Змейка: тело — зелёные звенья (с буквами съеденных частей), голова — с глазами
+    for (let idx = gameState.snakeBody.length - 1; idx >= 0; idx--) {
+        const seg = gameState.snakeBody[idx];
+        const i = idx === 0 ? 1 : 3;
+        const x = seg.x * c + i, y = seg.y * c + i, s = c - 2 * i;
         if (idx === 0) {
-            // Голова змейки
-            ctx.fillStyle = '#22c55e';
-            ctx.beginPath();
-            ctx.roundRect(px, py, w, h, 10);
-            ctx.fill();
-
-            ctx.fillStyle = '#052e16';
-            ctx.font = 'bold 18px sans-serif';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillText('שׁ', seg.x * cellW + cellW / 2, seg.y * cellH + cellH / 2 + 1);
+            ctx.fillStyle = '#1B7A3E';
+            ctx.beginPath(); ctx.roundRect(x, y, s, s, s * 0.35); ctx.fill();
+            const d = gameState.snakeDir;
+            const ex = seg.x * c + c / 2 + d.x * c * 0.18, ey = seg.y * c + c / 2 + d.y * c * 0.18;
+            const ox = d.y !== 0 ? c * 0.18 : 0, oy = d.x !== 0 ? c * 0.18 : 0;
+            for (const k of [-1, 1]) {
+                ctx.fillStyle = '#fff';
+                ctx.beginPath(); ctx.arc(ex + ox * k, ey + oy * k, c * 0.12, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = '#10241A';
+                ctx.beginPath(); ctx.arc(ex + ox * k + d.x * c * 0.04, ey + oy * k + d.y * c * 0.04, c * 0.06, 0, Math.PI * 2); ctx.fill();
+            }
         } else {
-            // Сегменты тела с буквами съеденных морфем
-            const pal = badgePalette[seg.type] || { bg: '#16a34a', border: '#86efac', text: '#ffffff' };
-            ctx.fillStyle = seg.type === 'tail' ? '#15803d' : pal.bg;
-            ctx.beginPath();
-            ctx.roundRect(px, py, w, h, 8);
-            ctx.fill();
-
-            if (seg.label && seg.label !== '·') {
-                ctx.fillStyle = seg.type === 'root' ? '#0f172a' : '#ffffff';
-                ctx.font = seg.label.length > 3 ? 'bold 10px Heebo, sans-serif' : '900 14px Heebo, sans-serif';
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText(seg.label, seg.x * cellW + cellW / 2, seg.y * cellH + cellH / 2 + 1);
+            const p = seg.type !== 'tail' ? pal[seg.type] : null;
+            ctx.fillStyle = '#2FA35A';
+            ctx.beginPath(); ctx.roundRect(x, y, s, s, 8); ctx.fill();
+            if (p && seg.label && seg.label !== '·') {
+                ctx.fillStyle = p.bg;
+                ctx.beginPath(); ctx.roundRect(x + 3, y + 3, s - 6, s - 6, 6); ctx.fill();
+                label(seg.label, seg.x, seg.y, p.text, i + 3);
             }
         }
-    });
+    }
 }
+

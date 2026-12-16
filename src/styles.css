@@ -6546,7 +6546,7 @@ html[data-theme="dark"] .rw-root{color:#fff}
 /* «На весь экран» — the app over the whole page, ✕ in the corner */
 html.ln-roots-on{overflow:hidden}
 .ln-roots.full .ln-roots-frame{position:fixed;inset:0;z-index:1000;width:100vw;height:100vh;height:100dvh;margin:0;border:0;border-radius:0}
-.ln-roots-close{position:fixed;z-index:1001;bottom:calc(12px + var(--sab,0px));right:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:#1F2421;font-size:18px;box-shadow:0 2px 8px #0003;cursor:pointer}
+.ln-roots-close{position:fixed;z-index:1001;top:calc(8px + var(--sat,0px));right:8px;width:44px;height:44px;border-radius:50%;border:1px solid #0000001a;background:#ffffffd9;color:#1F2421;font-size:16px;box-shadow:0 1px 4px #0002;cursor:pointer}
 /* Общий словарь: слова «Шореш-Лаб» — корень плашкой */
 .dict-root{background:var(--tchelet-soft);color:var(--tchelet-deep);font-size:12px}
 .dict-root .he{font-size:13px}
@@ -6594,3 +6594,48 @@ html.ln-roots-on{overflow:hidden}
 .kp-hint-x{flex:none;margin-inline-start:auto;width:28px;height:28px;border:0;border-radius:50%;background:none;color:var(--muted);font-size:18px;line-height:1;cursor:pointer;position:relative}
 .kp-hint-x::before{content:"";position:absolute;inset:-8px}
 @media print{html.rd-hide .top,html.rd-hide .tabbar{transform:none}}
+
+/* «Два столбца»: всё место экрана — левому столбцу шрифт подбирает src/core/fitColumns.ts; когда в нём и транслит, и перевод,
+   он шире (владелец, 16.12.2026: «в столбцах главное — чтобы было использовано всё пространство экрана») */
+.sd-cols,.rd-cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.sd-cols:has(.sd-col-tr):has(.sd-col-gl),.rd-cols:has(.rd-col-tr):has(.rd-col-gl){grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+@media (max-width:640px){.shacharit-page .sd-cols .sd-col-tr,.rd-cols .rd-col-tr{hyphens:auto;-webkit-hyphens:auto}}
+/* под каждым словом иврит всегда крупнее (владелец, 16.12.2026), но транслит и перевод — не мельче 12 px (дизайн-кодекс) */
+.sd-v.shacharit-hebig .shacharit-word-tr,.sd-v.shacharit-hebig .shacharit-word-gl,.sd-v.shacharit-hebig .shacharit-word>.shacharit-word-gl{font-size:max(12px,.7em)}
+.sd-v.shacharit-hebig .shacharit-duo .sd-gl-m,.sd-v.shacharit-hebig .shacharit-duo .sd-gl-l,.sd-v.shacharit-hebig .shacharit-duo .sd-gl-xl{font-size:max(12px,.56em)}
+.rd-hebig .rd-tr-w{font-size:max(12px,.72em)}
+.rd-hebig .rd-gl-w{font-size:max(12px,.74em)}
+.rd-hebig .rd-gl-w.rd-gl-m{font-size:max(12px,.64em)}
+.rd-hebig .rd-gl-w.rd-gl-l{font-size:max(12px,.56em)}
+.rd-hebig .rd-gl-w.rd-gl-xl{font-size:max(12px,.48em)}
+
+/* «Часы» → «Компас»: Йерушалаим и Луна (из «Пеле Шаон», 16.12.2026) */
+.clk2-dock{grid-template-columns:repeat(5,minmax(0,1fr))}
+.clk2-emoji{font-size:21px;line-height:22px}
+.cmp{display:grid;justify-items:center;gap:10px;text-align:center}
+.cmp-modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;max-width:360px}
+.cmp-modes button{min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cmp-modes button.on{background:var(--gold-soft);border-color:var(--gold-line);color:var(--ink)}
+.cmp-big{margin:0;font-size:19px;font-weight:700;line-height:1.3}
+.cmp-big.ok{color:var(--gold-deep)}
+.cmp-rose{width:min(100%,320px);height:auto}
+.cmp-face{fill:var(--surface);stroke:var(--line);stroke-width:2}
+.cmp-tick{stroke:var(--gold-line);stroke-width:1.2;stroke-linecap:round}
+.cmp-tick.l{stroke:var(--gold-deep);stroke-width:2.4}
+.cmp-card{font:700 17px var(--f-body,system-ui);fill:var(--ink)}
+.cmp-card.n{fill:#C0392B}
+.cmp-me{fill:var(--gold-deep)}
+.cmp-arrow{stroke:var(--tchelet-deep);stroke-width:5;stroke-linecap:round}
+.cmp-rose.moon .cmp-arrow{stroke:#7A87A8}
+.cmp-arrow.dim{stroke-dasharray:10 8;opacity:.6}
+.cmp-hub{fill:var(--ink)}
+.cmp-jer{fill:var(--gold-deep)}
+.cmp-jer-in{fill:var(--surface)}
+.cmp-moon-lit{fill:#E9EEF7}
+.cmp-moon-dark{fill:#1D2A4A;opacity:.9}
+.cmp-moon-rim{fill:none;stroke:#7A87A8;stroke-width:1.5}
+.cmp-moon.dim{opacity:.5}
+.cmp-line{margin:0;font-size:15px;font-weight:600}
+.cmp-kl{margin:0;padding:8px 12px;border-radius:12px;background:var(--gold-soft);border:1px solid var(--gold-line);font-weight:600}
+.cmp .btn{min-height:48px}
+.cmp .clk-note{margin:0;max-width:34rem}

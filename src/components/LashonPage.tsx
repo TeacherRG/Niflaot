@@ -100,7 +100,8 @@ const Bar = ({ k, n }: { k: number; n: number }) => (
  * three ★ a unit, the points of the day and the streak. A lesson opens over the page: one exercise at a time, «Проверить»,
  * the answer at once; a mistake comes back at the end.
  */
-export function LashonPage() {
+/** `open` — `#/lashon/roots` (меню «Шорашим») и `#/lashon/snake` (плитка змейки на «Играх»): сразу вкладка «Шорашим» */
+export function LashonPage({ open }: { open?: string } = {}) {
   const { t, locale } = useI18n();
   const adults = useMode() === 'adults';
   const store = useCourse();
@@ -137,6 +138,7 @@ export function LashonPage() {
   // the Alef-bet trainer, open on the whole screen
   const [ab, setAb] = useState(false);
   const [tabPick, setTabPick] = useState<string | null>(() => {
+    if (open === 'roots' || open === 'snake') return 'roots';
     try {
       return localStorage.getItem(TAB_KEY);
     } catch {
@@ -616,7 +618,7 @@ export function LashonPage() {
 
         {/* «Шорашим» — «Шореш-Лаб», the lab of roots and word-building (owner, 16.12.2026: «новая вкладка в святом языке — шорашим, примени
             этот код»): a separate plain HTML/JS app, served as it is at /shoresh/ (public/shoresh), in an <iframe> — as «Тайна Коэлета» */}
-        {tab === 'roots' && <ShoreshLab />}
+        {tab === 'roots' && <ShoreshLab start={open === 'snake' ? 'snake' : undefined} />}
 
         {tab === 'read' && wordDict && (
           <section className="ln-track ry-track">
@@ -2027,12 +2029,18 @@ function BaseQ({ ex, sel, state, onPick }: { ex: Extract<Exercise, { t: 'base' }
  * counts a day of study; it sends the balance and the game switch back ({shoresh: 'coins'}). Nothing there costs coins.
  * «На весь экран» — the same iframe over the page (not a new tab: there the app would have no Pelecoin).
  */
-function ShoreshLab() {
+function ShoreshLab({ start }: { start?: 'snake' }) {
   const { t, locale, ui } = useI18n();
   // Russian, English, German (scripts/shoresh-i18n.ts writes en/, de/); Ukrainian sees Russian, Hebrew — English, as the rest of the content
-  const src = `/shoresh/${locale === 'ru' ? '' : `${locale}/`}index.html`;
+  const src = `/shoresh/${locale === 'ru' ? '' : `${locale}/`}index.html${start ? `?game=${start}` : ''}`;
   const frame = useRef<HTMLIFrameElement>(null);
   const [full, setFull] = useState(false);
+  // the snake asks for the whole screen while it plays ({shoresh: 'full'}); then back to what it was
+  const [play, setPlay] = useState(false);
+  const wasFull = useRef(false);
+  const playing = useRef(false);
+  const fullNow = useRef(false);
+  fullNow.current = full;
   const coins = useBalance();
   const game = useGame();
   useEffect(() => {
@@ -2061,7 +2069,16 @@ function ShoreshLab() {
   useEffect(() => {
     const on = (e: MessageEvent) => {
       if (e.origin !== location.origin || e.source !== frame.current?.contentWindow) return;
-      const d = e.data as { shoresh?: string; id?: unknown };
+      const d = e.data as { shoresh?: string; id?: unknown; on?: unknown };
+      if (d?.shoresh === 'full') {
+        const on = d.on === true;
+        if (on === playing.current) return;
+        playing.current = on;
+        if (on) wasFull.current = fullNow.current;
+        setFull(on ? true : wasFull.current);
+        setPlay(on);
+        return;
+      }
       if (d?.shoresh !== 'earn' || typeof d.id !== 'string' || !/^sh:[a-z0-9:-]{1,40}$/.test(d.id)) return;
       markStudied();
       earn('answer', d.id);
@@ -2078,7 +2095,7 @@ function ShoreshLab() {
           {t('ln.roots.open')}
         </button>
       </p>
-      {full && (
+      {full && !play && (
         <button type="button" className="ln-roots-close" onClick={() => setFull(false)} aria-label={t('ln.roots.close')}>
           ✕
         </button>

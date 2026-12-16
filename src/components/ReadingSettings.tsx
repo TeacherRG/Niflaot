@@ -151,15 +151,6 @@ export function ReadingSettings({
               {(['rtl', 'ltr'] as const).map((d) =>
                 item(view.trDir === d, d === 'rtl' ? '←' : '→', t(`reading.trDir.${d}`), t(`reading.trDir.${d}.d`), () => setV({ ...view, trDir: d })),
               )}
-              {withHebrew && (
-                <>
-                  <div className="tk-view-sep" />
-                  <div className="tk-view-head">{t('reading.trBig')}</div>
-                  {(['tr', 'he'] as const).map((b) =>
-                    item(view.trBig === b, b === 'tr' ? `${t('reading.tr.ab')}+` : 'אב+', t(`reading.trBig.${b}`), t(`reading.trBig.${b}.d`), () => setV({ ...view, trBig: b })),
-                  )}
-                </>
-              )}
             </>
           )}
           {siddur && (siddur.allInserts !== null || siddur.minyan !== null) && (

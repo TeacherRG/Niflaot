@@ -331,6 +331,7 @@ export function Panels() {
           {group(<Icon name="chat" />, t('academy.fac.lashon'), t('menu.lashonSub'), starts('#/lashon', '#/pics', '#/torah-words', '#/words', '#/dictionary', '#/letters', '#/english', '#/russian', '#/german'), (
             <>
               {link('#/lashon', num('ל', true), t('ln.title'), t('ln.menuSub'))}
+              {link('#/lashon/roots', num('ש', true), t('ln.tab.roots'), t('ln.roots.menuSub'))}
               {link('#/pics', num('ת', true), t('pic.title'), t('pic.menuSub'))}
               {kids
                 ? link('#/torah-words', <Icon name="cards" />, t('tw.title'), t('tw.menuSub'))
