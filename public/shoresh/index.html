@@ -32,9 +32,9 @@
                 </div>
 
                 <!-- Мобильный индикатор монет -->
-                <div class="flex lg:hidden items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-[#E5DFD2] text-xs font-extrabold text-[#B8741E]">
+                <div class="pele flex lg:hidden items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-[#E5DFD2] text-xs font-extrabold text-[#B8741E]">
                     <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/></svg>
-                    <span id="mobile-coins-mirror">15</span>
+                    <span id="mobile-coins-mirror">0</span>
                 </div>
             </div>
 
@@ -103,9 +103,9 @@
         <div class="hidden lg:block p-4 m-3 rounded-2xl bg-white border border-[#E5DFD2] shadow-2xs">
             <div class="flex items-center justify-between text-xs font-bold text-[#5B615D] mb-2">
                 <span>Ваш прогресс</span>
-                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FCF3E6] text-[#B8741E] font-extrabold">
+                <span class="pele inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FCF3E6] text-[#B8741E] font-extrabold">
                     <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/></svg>
-                    <span id="header-coins-text">15</span> мон.
+                    <span id="header-coins-text">0</span> Pelecoin
                 </span>
             </div>
             <div id="save-stats-text" class="text-xs font-extrabold text-[#1F2421]">Уроков: 0/14 • Слов: 1</div>
@@ -630,7 +630,7 @@
                             Прервать экзамен
                         </button>
                         <button id="btn-exam-coin-hint" onclick="buyExamHint()" class="px-3 py-1.5 rounded-xl bg-[#FCF3E6] hover:bg-[#F7E8D0] text-[#B8741E] text-xs font-extrabold border border-[#B8741E]/25 transition">
-                            Подсказка (10 мон.)
+                            Подсказка
                         </button>
                     </div>
                     <div class="flex gap-2">
@@ -712,15 +712,15 @@
                         </div>
                         <h2 class="text-2xl sm:text-3xl font-black text-[#1F2421]">Тренируй корень в игре</h2>
                         <p class="text-xs sm:text-sm text-[#5B615D] mt-1">
-                            Зарабатывайте монеты, ставьте рекорды и развивайте мгновенное узнавание корней иврита. Сложность подстраивается под выбранный уровень в боковом меню.
+                            Зарабатывайте Pelecoin, ставьте рекорды и развивайте мгновенное узнавание корней иврита. Сложность подстраивается под выбранный уровень в боковом меню.
                         </p>
                     </div>
-                    <div class="flex items-center gap-3 bg-[#1F2421] text-[#F8F6F1] px-5 py-3.5 rounded-2xl shadow-sm shrink-0">
+                    <div class="pele flex items-center gap-3 bg-[#1F2421] text-[#F8F6F1] px-5 py-3.5 rounded-2xl shadow-sm shrink-0">
                         <div class="w-10 h-10 rounded-xl bg-[#FCF3E6]/15 text-[#E9C46A] flex items-center justify-center">
                             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/></svg>
                         </div>
                         <div>
-                            <div class="text-[10px] uppercase tracking-wider text-[#B5AC99] font-bold">Баланс монет</div>
+                            <div class="text-[10px] uppercase tracking-wider text-[#B5AC99] font-bold">Баланс Pelecoin</div>
                             <div id="lobby-coins-count" class="text-2xl font-black text-[#E9C46A]">0</div>
                         </div>
                     </div>
@@ -830,8 +830,8 @@
                         <span id="game-hud-lives" class="hidden inline-flex items-center gap-1"></span>
                         <span id="game-hud-streak" class="px-2.5 py-1 rounded-lg bg-[#FCF3E6] text-[#B8741E]">Серия: 0</span>
                         <span class="px-2.5 py-1 rounded-lg bg-[#E9F3EE] text-[#2E6F52]">Очки: <span id="game-hud-score">0</span></span>
-                        <button id="btn-game-buy-time" onclick="buyGameExtraTime()" title="Добавить +15 секунд за 15 монет" class="px-2.5 py-1 rounded-lg bg-[#E9C46A] hover:bg-[#DFB654] text-[#1F2421] text-xs font-extrabold transition">
-                            +15с (15 мон.)
+                        <button id="btn-game-buy-time" onclick="buyGameExtraTime()" title="Добавить +15 секунд" class="px-2.5 py-1 rounded-lg bg-[#E9C46A] hover:bg-[#DFB654] text-[#1F2421] text-xs font-extrabold transition">
+                            +15с
                         </button>
                         <span id="game-hud-timer-box" class="px-2.5 py-1 rounded-lg bg-[#1F2421] text-[#F8F6F1]"><span id="game-hud-timer">60</span>с</span>
                     </div>
@@ -853,10 +853,10 @@
                         <div class="text-xs font-bold text-[#8A8F8B] uppercase">Набрано очков</div>
                         <div id="gameover-score" class="text-3xl font-black text-[#26547C]">0</div>
                     </div>
-                    <div class="h-10 w-px bg-[#E5DFD2]"></div>
-                    <div>
+                    <div class="pele h-10 w-px bg-[#E5DFD2]"></div>
+                    <div class="pele">
                         <div class="text-xs font-bold text-[#8A8F8B] uppercase">Заработано</div>
-                        <div id="gameover-coins" class="text-3xl font-black text-[#B8741E]">+0 мон.</div>
+                        <div id="gameover-coins" class="text-3xl font-black text-[#B8741E]">+0 Pelecoin</div>
                     </div>
                     <div class="h-10 w-px bg-[#E5DFD2]"></div>
                     <div>
