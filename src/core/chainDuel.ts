@@ -119,6 +119,8 @@ export function newChainDuel(code: string, lang: ChainLang, list: string, part: 
 }
 
 export const seatsNeeded = (d: ChainDuel) => (d.solo ? 1 : 2);
+/** онлайн — до MAX_SEATS друзей (владелец, 16.12.2026: «игры не только на двоих») */
+export const MAX_SEATS = 8;
 export const expired = (d: ChainDuel, now: number) => now >= d.created + ROOM_TTL;
 const seatOf = (d: ChainDuel, pid: string) => d.seats.find((s) => s.pid === pid);
 
@@ -141,7 +143,8 @@ function finish(d: ChainDuel) {
   for (const s of d.seats) delete s.again;
 }
 
-export function join(d: ChainDuel, pid: string, name: unknown, now: number): 'ok' | 'same' | 'full' | 'name' {
+/** Одному — показ сразу; с друзьями — когда первый нажмёт «Начать». `busy` — игра уже идёт. */
+export function join(d: ChainDuel, pid: string, name: unknown, now: number): 'ok' | 'same' | 'full' | 'busy' | 'name' {
   const n = cleanName(name);
   if (!n) return 'name';
   const s = seatOf(d, pid);
@@ -150,10 +153,18 @@ export function join(d: ChainDuel, pid: string, name: unknown, now: number): 'ok
     s.name = n;
     return 'ok';
   }
-  if (d.seats.length >= seatsNeeded(d)) return 'full';
+  if (d.solo ? d.seats.length >= 1 : d.seats.length >= MAX_SEATS) return 'full';
+  if (d.phase !== 'lobby') return 'busy';
   d.seats.push({ pid, name: n, score: 0, got: [], miss: [] });
-  if (d.seats.length === seatsNeeded(d) && d.phase === 'lobby') show(d, now + START_MS);
+  if (d.solo) show(d, now + START_MS);
   return 'ok';
+}
+
+/** «Начать»: только первый за столом и когда друзей хотя бы двое. */
+export function start(d: ChainDuel, pid: string, now: number): boolean {
+  if (d.phase !== 'lobby' || d.seats[0]?.pid !== pid || d.seats.length < seatsNeeded(d)) return false;
+  show(d, now + START_MS);
+  return true;
 }
 
 /** «Запомнил(а)»: нажали все — цепочка прячется, сборка. */
@@ -198,7 +209,7 @@ export function again(d: ChainDuel, pid: string, now: number, rnd = Math.random)
   const s = seatOf(d, pid);
   if (!s || d.phase !== 'final' || s.again) return false;
   s.again = true;
-  if (d.seats.length === seatsNeeded(d) && d.seats.every((x) => x.again)) {
+  if (d.seats.length >= seatsNeeded(d) && d.seats.every((x) => x.again)) {
     Object.assign(d, dealTiles(d.list, d.part, d.lang, rnd));
     d.game++;
     for (const x of d.seats) {
@@ -272,7 +283,10 @@ export interface ChainDuelView {
   tiles?: Tile[];
   decoy?: boolean[];
   me?: MySeat;
+  /** первый из друзей; все — `others` */
   them?: SeatView;
+  others: SeatView[];
+  host: boolean;
   now: number;
 }
 
@@ -285,8 +299,8 @@ function seatView(d: ChainDuel, s: Seat): SeatView {
 
 export function chainDuelView(d: ChainDuel, now: number, pid?: string): ChainDuelView {
   const mine = pid ? seatOf(d, pid) : undefined;
-  const other = d.seats.find((s) => s.pid !== pid);
-  const v: ChainDuelView = { phase: d.phase, code: d.code, list: d.list, part: d.part, lang: d.lang, game: d.game, size: d.links.length, at: d.at, deadline: d.deadline, now };
+  const others = d.seats.filter((s) => s.pid !== pid);
+  const v: ChainDuelView = { phase: d.phase, code: d.code, list: d.list, part: d.part, lang: d.lang, game: d.game, size: d.links.length, at: d.at, deadline: d.deadline, now, others: others.map((s) => seatView(d, s)), host: !!mine && d.seats[0] === mine };
   // the screen keeps it hidden during the countdown (a room sends the view only on events — the links must be in it)
   if (d.phase === 'show' || d.phase === 'final') v.links = d.links;
   if (d.phase === 'recall' || d.phase === 'final') v.tiles = d.tiles;
@@ -295,6 +309,18 @@ export function chainDuelView(d: ChainDuel, now: number, pid?: string): ChainDue
     const last = mine.miss[mine.miss.length - 1];
     v.me = { ...seatView(d, mine), got: mine.got, ...(last ? { miss: last } : {}) };
   }
-  if (other) v.them = seatView(d, other);
+  if (others.length) v.them = v.others[0];
   return v;
+}
+
+/** Тот же вид — на языке этого экрана: подписи звеньев и плиток берутся из списков на его языке (комната — на языке
+ * того, кто её создал; владелец, 16.12.2026: «приглашение не должно влиять на язык»). Иврит остаётся тем же. */
+export function localChainView(v: ChainDuelView, lang: ChainLang): ChainDuelView {
+  if (v.lang === lang) return v;
+  const own = chainList(v.list)?.parts[v.part]?.items ?? [];
+  const tr = (t: Tile): Tile => {
+    const x = own.find((y) => y[0] === t.he) ?? CHAIN_LISTS.flatMap((l) => l.parts.flatMap((p) => p.items)).find((y) => y[0] === t.he);
+    return x ? { he: t.he, tr: trOf(x, lang) } : t;
+  };
+  return { ...v, lang, ...(v.links ? { links: v.links.map(tr) } : {}), ...(v.tiles ? { tiles: v.tiles.map(tr) } : {}) };
 }

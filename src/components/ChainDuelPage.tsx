@@ -8,10 +8,10 @@ import { earn, useGame } from '../core/coins';
 import { localToday } from '../core/tanakh';
 import { celebrate, feedback, flash, sfx, still } from '../core/fx';
 import { CHAIN_GROUPS, CHAIN_LISTS, chainList, type ChainLang } from '../core/chainLists';
-import { LIVES, REACTIONS, validCode, type ChainDuelView, type SeatView } from '../core/chainDuel';
+import { LIVES, REACTIONS, localChainView, validCode, type ChainDuelView, type SeatView } from '../core/chainDuel';
 import { duelPlayer, rememberDuelName } from '../core/liveDuel';
 import { chainOnline, chainSet, createChainDuel, LOCAL_PIDS, saveChainSet, useChainRoom, useLocalChain, type ChainMsg } from '../core/liveChain';
-import { Bubble, Clock, contentLang, Invite, KEYS_LEFT, KEYS_RIGHT, type Keys, SoundToggle, useKeys, useNow, useRunning, watchSides } from './DuelParts';
+import { Bubble, Clock, contentLang, Invite, Lobby, KEYS_LEFT, KEYS_RIGHT, type Keys, SoundToggle, useKeys, useNow, useRunning, watchSides } from './DuelParts';
 import './duelPage.css';
 import './chainDuelPage.css';
 
@@ -107,7 +107,7 @@ function ChainHome() {
     <div className="duel-home">
       <h1>{t('cd.title')}</h1>
       <p className="duel-he he" lang="he">
-        שַׁרְשֶׁרֶת בַּחַבְרוּתָא
+        שַׁרְשֶׁרֶת עִם חֲבֵרִים
       </p>
       <p className="duel-lead">{t('cd.lead', { lives: LIVES })}</p>
       <section className="duel-step">
@@ -384,8 +384,11 @@ function Final({ v, act, local, sound }: { v: ChainDuelView; act: HalfProps['act
   const me = v.me!;
   const them = v.them;
   const whole = me.n >= v.size;
-  const won = !them || me.score >= them.score;
-  const head = !them ? (whole ? t('cd.soloWhole') : t('cd.soloBroke', { n: me.n, of: v.size })) : me.score === them.score ? t('duel.draw') : t('duel.win', { name: me.score > them.score ? me.name : them.name });
+  // everyone at the table by points (owner, 16.12.2026: «игры не только на двоих»)
+  const table = [{ s: me as SeatView, mine: true }, ...v.others.map((s) => ({ s, mine: false }))].sort((a, b) => b.s.score - a.s.score);
+  const tie = table.length > 1 && table[1].s.score === table[0].s.score;
+  const won = !them || me.score >= table[0].s.score;
+  const head = !them ? (whole ? t('cd.soloWhole') : t('cd.soloBroke', { n: me.n, of: v.size })) : tie ? t('duel.draw') : t('duel.win', { name: table[0].s.name });
   const score = useRunning(me.score);
   // the whole chain with at most one mistake — +3 Pelecoin, once a day for this chain; on one phone — the lower half
   const game = useGame();
@@ -401,7 +404,7 @@ function Final({ v, act, local, sound }: { v: ChainDuelView; act: HalfProps['act
     if (done.current === v.game || !sound) return;
     done.current = v.game;
     feedback(whole && !me.misses ? 'perfect' : 'finish', 0, null);
-    if (!still()) celebrate(whole && (them ? me.score > them.score : !me.misses) ? 'grand' : whole ? 'big' : 'small', adults);
+    if (!still()) celebrate(whole && (them ? won && !tie : !me.misses) ? 'grand' : whole ? 'big' : 'small', adults);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [v.game]);
   const name = useChainName(v.list, v.part);
@@ -409,16 +412,25 @@ function Final({ v, act, local, sound }: { v: ChainDuelView; act: HalfProps['act
     <div className="duel-final">
       <p className={'duel-cup' + (won ? ' won' : '')} aria-hidden="true">{won && whole ? '🏆' : whole ? '🔗' : '🌱'}</p>
       <h2>{head}</h2>
-      <p className="duel-big num">{score}</p>
+      {!them && <p className="duel-big num">{score}</p>}
       <p className="duel-sum">
         {t('cd.sum', { n: me.n, of: v.size, m: me.misses })}
-        {them && (
-          <>
-            {' · '}
-            {me.name} <b className="num">{me.score}</b> — {them.name} <b className="num">{them.score}</b>
-          </>
-        )}
       </p>
+      {them && (
+        <ol className="duel-table">
+          {table.map(({ s: x, mine }, k) => (
+            <li key={k} className={(mine ? 'mine' : '') + (k === 0 && !tie ? ' top' : '')}>
+              <span className="duel-table-who">
+                {k === 0 && !tie ? '🏆 ' : table.length > 2 ? `${k + 1}. ` : ''}
+                {x.name}
+                {mine && <small> ({t('duel.you')})</small>}
+              </span>
+              <b className="num">{x.score}</b>
+              <small className="duel-table-r">{t('duel.of', { i: x.n, n: v.size })}</small>
+            </li>
+          ))}
+        </ol>
+      )}
       {game && <p className={'duel-coin' + (coin === 'won' ? ' won' : '')}>🪙 {coin === 'won' ? t('cd.coinWon') : coin === 'had' ? t('cd.coinHad') : t('cd.coinHint')}</p>}
       <div className="duel-final-btns">
         <button type="button" className="btn" disabled={me.again} onClick={() => act({ t: 'again' })}>
@@ -490,10 +502,13 @@ function LocalGame({ list, part, solo }: { list: string; part: number; solo: boo
 /* ───────── online ───────── */
 
 function OnlineGame({ code }: { code: string }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const { me: account } = useAccount();
   const [{ pid, name: was }] = useState(() => duelPlayer(code));
-  const { view, status, error, send, offset } = useChainRoom(code, pid);
+  const { view: raw, status, error, send, offset } = useChainRoom(code, pid);
+  // the friend's room may be in another language: the captions — in mine
+  const lang = chainLang(locale);
+  const view = useMemo(() => (raw ? localChainView(raw, lang) : raw), [raw, lang]);
   const [name, setName] = useState(was || account?.user.nick || '');
   const title = useChainName(view?.list ?? '', view?.part ?? 0);
   const hello = (n: string) => {
@@ -518,8 +533,8 @@ function OnlineGame({ code }: { code: string }) {
       >
         <h1>{t('cd.title')}</h1>
         <p className="duel-lead">{title}</p>
-        {error === 'full' ? (
-          <p className="duel-note">{t('duel.full')}</p>
+        {error === 'full' || error === 'busy' ? (
+          <p className="duel-note">{t(error === 'full' ? 'duel.full' : 'duel.busy')}</p>
         ) : (
           <>
             <label>
@@ -536,7 +551,20 @@ function OnlineGame({ code }: { code: string }) {
   return (
     <div className="duel-board online">
       {status === 'lost' && <p className="duel-lost">{t('duel.lost')}</p>}
-      {view.phase === 'lobby' ? <Invite code={code} path="chain-duel" msgKey="cd.inviteMsg" title={t('cd.title')} /> : view.them && <TheirHalf v={view} />}
+      {view.phase === 'lobby' ? (
+        <>
+          <Invite code={code} path="chain-duel" msgKey="cd.inviteMsg" title={t('cd.title')} />
+          <Lobby me={view.me.name} others={view.others} host={view.host} onStart={() => send({ t: 'start' })} />
+        </>
+      ) : (
+        view.others.length > 0 && (
+          <div className={view.others.length > 1 ? 'duel-friends' : ''}>
+            {view.others.map((s, k) => (
+              <TheirHalf key={k} v={view} them={s} />
+            ))}
+          </div>
+        )
+      )}
       <Half v={view} offset={offset.current} act={(m) => send(m)} />
       {view.phase !== 'lobby' && <Reactions v={view} send={send} />}
     </div>
@@ -544,9 +572,8 @@ function OnlineGame({ code }: { code: string }) {
 }
 
 /** The friend's strip: how many links, how many mistakes — not which (the order would be seen). */
-function TheirHalf({ v }: { v: ChainDuelView }) {
+function TheirHalf({ v, them }: { v: ChainDuelView; them: SeatView }) {
   const { t } = useI18n();
-  const them: SeatView = v.them!;
   const was = useRef({ n: them.n, m: them.misses, r: them.react?.[1] });
   useEffect(() => {
     const w = was.current;

@@ -201,7 +201,7 @@ export async function quizRoute(req: Request, env: QuizEnv, path: string): Promi
   if (deck) deck.questions = opened(deck.questions, hostToday(body.today, Date.now()));
   if (!deck?.questions.length) return new Response('No such deck', { status: 404 });
   const n = GAME_SIZES.includes(body.n as 6) ? (body.n as number) : 12;
-  deck.questions = pickQuestions(deck.questions, n);
+  deck.questions = pickQuestions(deck.questions.map((q, k) => ({ ...q, k })), n);
   const key = randomString(24, 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789');
   for (let k = 0; k < 6; k++) {
     const code = randomString(5, CODE_CHARS);

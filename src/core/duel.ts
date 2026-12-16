@@ -1,5 +1,5 @@
 /**
- * «Правда или ложь» — хеврута вдвоём (владелец, 15.12.2026: «изучение Торы подразумевает хевруту… экран делится на два,
+ * «Правда или ложь» — с друзьями (вдвоём и больше) (владелец, 15.12.2026: «изучение Торы подразумевает хевруту… экран делится на два,
  * и другой видит у себя, что делает первый»). Правила — чистые функции без API Cloudflare: ими живёт комната на сервере
  * (assistant/src/duel.ts, Durable Object DuelRoom), ими же — игра на одном телефоне (src/components/DuelPage.tsx), их
  * проверяет scripts/check-duel.ts.
@@ -106,8 +106,9 @@ export function newDuel(code: string, lang: string, deck: { id: string; title: s
   return { code, lang, deck: { id: deck.id, title: deck.title }, pool: deck.questions, st: statementsOf(deck.questions, DUEL_SIZE, rnd), phase: 'lobby', i: 0, shown: 0, deadline: 0, seats: [], created: now, game: 1, ...(solo ? { solo } : {}) };
 }
 
-/** сколько игроков нужно, чтобы начать */
+/** сколько игроков нужно, чтобы начать; онлайн — до MAX_SEATS друзей (владелец, 16.12.2026: «игры не только на двоих») */
 export const seatsNeeded = (d: Duel) => (d.solo ? 1 : 2);
+export const MAX_SEATS = 8;
 
 export const expired = (d: Duel, now: number) => now >= d.created + ROOM_TTL;
 const seatOf = (d: Duel, pid: string) => d.seats.find((s) => s.pid === pid);
@@ -120,8 +121,9 @@ function ask(d: Duel, i: number, at: number) {
   for (const s of d.seats) delete s.ready;
 }
 
-/** Вошёл игрок. Второй сел — игра начинается через START_MS. `same` — переподключение, сохранять нечего. */
-export function join(d: Duel, pid: string, name: unknown, now: number): 'ok' | 'same' | 'full' | 'name' {
+/** Вошёл игрок. Одному — игра начинается сразу; с друзьями — когда первый (кто создал комнату) нажмёт «Начать».
+ * `same` — переподключение, сохранять нечего; `busy` — игра уже идёт. */
+export function join(d: Duel, pid: string, name: unknown, now: number): 'ok' | 'same' | 'full' | 'busy' | 'name' {
   const n = cleanName(name);
   if (!n) return 'name';
   const s = seatOf(d, pid);
@@ -130,10 +132,18 @@ export function join(d: Duel, pid: string, name: unknown, now: number): 'ok' | '
     s.name = n;
     return 'ok';
   }
-  if (d.seats.length >= seatsNeeded(d)) return 'full';
+  if (d.solo ? d.seats.length >= 1 : d.seats.length >= MAX_SEATS) return 'full';
+  if (d.phase !== 'lobby') return 'busy';
   d.seats.push({ pid, name: n, score: 0, ans: {} });
-  if (d.seats.length === seatsNeeded(d) && d.phase === 'lobby') ask(d, 0, now + START_MS);
+  if (d.solo) ask(d, 0, now + START_MS);
   return 'ok';
+}
+
+/** «Начать»: только первый за столом и когда друзей хотя бы двое — игра начинается через START_MS. */
+export function start(d: Duel, pid: string, now: number): boolean {
+  if (d.phase !== 'lobby' || d.seats[0]?.pid !== pid || d.seats.length < seatsNeeded(d)) return false;
+  ask(d, 0, now + START_MS);
+  return true;
 }
 
 /** Очки за верный ответ: 100 и до 100 за скорость. */
@@ -179,7 +189,7 @@ export function again(d: Duel, pid: string, now: number, rnd = Math.random): boo
   const s = seatOf(d, pid);
   if (!s || d.phase !== 'final' || s.again) return false;
   s.again = true;
-  if (d.seats.length === seatsNeeded(d) && d.seats.every((x) => x.again)) {
+  if (d.seats.length >= seatsNeeded(d) && d.seats.every((x) => x.again)) {
     d.st = statementsOf(d.pool, DUEL_SIZE, rnd);
     d.game++;
     for (const x of d.seats) {
@@ -241,9 +251,13 @@ export interface DuelView {
   /** после ответов: правда ли, верный ответ, пояснение */
   reveal?: { t: boolean; right: string; ex?: string; deadline: number };
   me?: SeatView;
+  /** первый из друзей (вдвоём — другой); все друзья по порядку — `others` */
   them?: SeatView;
-  /** в конце — все утверждения и ответы обоих */
-  log?: { q: string; o: string; t: boolean; right: string; k?: number; n?: number; me?: boolean; them?: boolean }[];
+  others: SeatView[];
+  /** я — первый за столом: «Начать» */
+  host: boolean;
+  /** в конце — все утверждения, мой ответ, ответ первого друга и ответы всех друзей (по порядку `others`) */
+  log?: { q: string; o: string; t: boolean; right: string; k?: number; n?: number; me?: boolean; them?: boolean; oth: (boolean | undefined)[] }[];
   now: number;
 }
 
@@ -264,16 +278,17 @@ function seatView(d: Duel, s: Seat, open: boolean): SeatView {
 /** Вид для игрока `pid` (на одном телефоне — для каждого из двух). */
 export function duelView(d: Duel, now: number, pid?: string): DuelView {
   const mine = pid ? seatOf(d, pid) : undefined;
-  const other = d.seats.find((s) => s.pid !== pid);
+  const others = d.seats.filter((s) => s.pid !== pid);
+  const other = others[0];
   const open = d.phase === 'reveal';
-  const v: DuelView = { phase: d.phase, code: d.code, title: d.deck.title, deck: d.deck.id, lang: d.lang, i: d.i, n: d.st.length, game: d.game, now };
+  const v: DuelView = { phase: d.phase, code: d.code, title: d.deck.title, deck: d.deck.id, lang: d.lang, i: d.i, n: d.st.length, game: d.game, now, others: others.map((s) => seatView(d, s, open)), host: !!mine && d.seats[0] === mine };
   if (mine) v.me = seatView(d, mine, open);
-  if (other) v.them = seatView(d, other, open);
+  if (other) v.them = v.others[0];
   const st = d.st[d.i];
   if ((d.phase === 'question' || open) && st) v.st = { q: st.q, o: st.o, ...(st.among ? { among: st.among } : {}), ...(st.k !== undefined ? { k: st.k, n: st.n } : {}), shown: d.shown, deadline: d.deadline };
   if (open && st) v.reveal = { t: st.t, right: st.right, ...(st.ex ? { ex: st.ex } : {}), deadline: d.deadline };
   if (d.phase === 'final')
-    v.log = d.st.map((x, k) => ({ q: x.q, o: x.o, t: x.t, right: x.right, ...(x.k !== undefined ? { k: x.k, n: x.n } : {}), me: mine?.ans[k]?.[0], them: other?.ans[k]?.[0] }));
+    v.log = d.st.map((x, k) => ({ q: x.q, o: x.o, t: x.t, right: x.right, ...(x.k !== undefined ? { k: x.k, n: x.n } : {}), me: mine?.ans[k]?.[0], them: other?.ans[k]?.[0], oth: others.map((s) => s.ans[k]?.[0]) }));
   return v;
 }
 

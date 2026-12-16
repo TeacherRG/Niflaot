@@ -131,7 +131,7 @@ export function ReadingSettings({
                   // сидур: русский и английский пословный — пока только отрывки Торы (владелец, 11.12.2026: «показывать по выбору в настройках»)
                   ...(siddur
                     ? (['ru', 'en'] as const).map((g) =>
-                        item(view.glossLang === g, g.toUpperCase(), GLOSS_NAME[g], L('Wort für Wort — vorerst nur die Toralesung (Montag, Donnerstag, Rosch Chodesch, Feste)', 'Word by word — so far only the Torah reading (Monday, Thursday, Rosh Chodesh, festivals)', 'Пословно — пока только чтение Торы (понедельник, четверг, Рош ходеш, праздники)', 'Слово за словом — поки лише читання Тори (понеділок, четвер, Рош ходеш, свята)'), () => setV({ ...view, glossLang: g })),
+                        item(view.glossLang === g, g.toUpperCase(), GLOSS_NAME[g], L('Wort für Wort — vorerst nur die Toralesung und Kiddusch Lewana', 'Word by word — so far only the Torah reading and Kiddush Levanah', 'Пословно — пока только чтение Торы и Кидуш Левана', 'Слово за словом — поки лише читання Тори і Кідуш Левана'), () => setV({ ...view, glossLang: g })),
                       )
                     : [])]}
             </>

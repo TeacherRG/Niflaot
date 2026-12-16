@@ -12,7 +12,7 @@ import { REACTIONS, localView, validCode, type DuelView, type SeatView } from '.
 import type { QuizDeck } from '../core/quizGame';
 import type { DeckInfo, DeckKind } from '../core/quizDecks';
 import { createDuel, duelOnline, duelPlayer, duelSet, loadDeck, loadDuelDecks, LOCAL_PIDS, rememberDuelName, saveDuelSet, useDuelRoom, useLocalDuel } from '../core/liveDuel';
-import { Bubble, Clock, contentLang, Invite, KEYS_LEFT, KEYS_RIGHT, type Keys, SoundToggle, useKeys, useNow, useRunning, watchSides } from './DuelParts';
+import { Bubble, Clock, contentLang, Invite, Lobby, KEYS_LEFT, KEYS_RIGHT, type Keys, SoundToggle, useKeys, useNow, useRunning, watchSides } from './DuelParts';
 import './duelPage.css';
 
 /**
@@ -396,8 +396,12 @@ function Final({ v, act, local, sound }: { v: DuelView; act: HalfProps['act']; l
   const me = v.me!;
   const them = v.them;
   const rights = v.log?.filter((x) => x.me === x.t).length ?? 0;
-  const won = !them || me.score >= them.score;
-  const head = !them ? t('duel.soloScore', { n: me.score }) : me.score === them.score ? t('duel.draw') : t('duel.win', { name: me.score > them.score ? me.name : them.name });
+  // everyone at the table: me and the friends, by points (owner, 16.12.2026: «игры не только на двоих»)
+  const table = [{ s: me, r: rights, mine: true }, ...v.others.map((s, k) => ({ s, r: v.log?.filter((x) => x.oth[k] === x.t).length ?? 0, mine: false }))].sort((a, b) => b.s.score - a.s.score);
+  const top = table[0];
+  const tie = table.length > 1 && table[1].s.score === top.s.score;
+  const won = !them || me.score >= top.s.score;
+  const head = !them ? t('duel.soloScore', { n: me.score }) : tie ? t('duel.draw') : t('duel.win', { name: top.s.name });
   const score = useRunning(me.score);
   // 8 of 10 and more — +3 Pelecoin, one per theme a day (owner, 16.12.2026); on one phone — the lower half takes it
   const game = useGame();
@@ -413,35 +417,30 @@ function Final({ v, act, local, sound }: { v: DuelView; act: HalfProps['act']; l
   useEffect(() => {
     if (done.current === v.game || !sound) return;
     done.current = v.game;
-    const great = rights === v.n || (them ? me.score > them.score : rights >= Math.ceil(v.n * 0.7));
+    const great = rights === v.n || (them ? won && !tie : rights >= Math.ceil(v.n * 0.7));
     feedback(rights === v.n ? 'perfect' : 'finish', 0, null);
     if (!still()) celebrate(great ? 'grand' : rights >= v.n / 2 ? 'big' : 'small', adults);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [v.game]);
   return (
     <div className="duel-final">
-      <p className={'duel-cup' + (won ? ' won' : '')} aria-hidden="true">{!them ? '🏆' : me.score === them.score ? '🤝' : won ? '🏆' : '🤝'}</p>
+      <p className={'duel-cup' + (won ? ' won' : '')} aria-hidden="true">{!them ? '🏆' : tie ? '🤝' : won ? '🏆' : '🤝'}</p>
       <h2>{head}</h2>
       {them ? (
         // two: a small table — who, points, right answers; the winner first, «you» marked (owner, 16.12.2026: the big
         // number under «X wins!» was the loser's own score — read as the winner's)
         <ol className="duel-table">
-          {[
-            { s: me, r: rights, mine: true },
-            { s: them, r: v.log?.filter((x) => x.them === x.t).length ?? 0, mine: false },
-          ]
-            .sort((a, b) => b.s.score - a.s.score)
-            .map(({ s, r, mine }, k) => (
-              <li key={k} className={(mine ? 'mine' : '') + (k === 0 && me.score !== them.score ? ' top' : '')}>
-                <span className="duel-table-who">
-                  {k === 0 && me.score !== them.score ? '🏆 ' : ''}
-                  {s.name}
-                  {mine && <small> ({t('duel.you')})</small>}
-                </span>
-                <b className="num">{mine ? score : s.score}</b>
-                <small className="duel-table-r">{t('duel.rights', { n: r, of: v.n })}</small>
-              </li>
-            ))}
+          {table.map(({ s: x, r, mine }, k) => (
+            <li key={k} className={(mine ? 'mine' : '') + (k === 0 && !tie ? ' top' : '')}>
+              <span className="duel-table-who">
+                {k === 0 && !tie ? '🏆 ' : table.length > 2 ? `${k + 1}. ` : ''}
+                {x.name}
+                {mine && <small> ({t('duel.you')})</small>}
+              </span>
+              <b className="num">{mine ? score : x.score}</b>
+              <small className="duel-table-r">{t('duel.rights', { n: r, of: v.n })}</small>
+            </li>
+          ))}
         </ol>
       ) : (
         <>
@@ -471,7 +470,9 @@ function Final({ v, act, local, sound }: { v: DuelView; act: HalfProps['act']; l
                 <Text s={x.q} /> — <b><Text s={x.o} /></b>{' '}
                 <span className={x.t ? 'yes' : 'no'}>{x.t ? t('duel.true') : t('duel.false')}</span>{' '}
                 <span aria-label={t('duel.you')}>{x.me === undefined ? '—' : x.me === x.t ? '✓' : '✗'}</span>
-                {them && <span> · {them.name} {x.them === undefined ? '—' : x.them === x.t ? '✓' : '✗'}</span>}
+                {v.others.map((o, j) => (
+                  <span key={j}> · {o.name} {x.oth[j] === undefined ? '—' : x.oth[j] === x.t ? '✓' : '✗'}</span>
+                ))}
               </li>
             ))}
           </ol>
@@ -562,8 +563,8 @@ function OnlineGame({ code }: { code: string }) {
       >
         <h1>{t('duel.title')}</h1>
         <p className="duel-lead">{t('duel.lead')}</p>
-        {error === 'full' ? (
-          <p className="duel-note">{t('duel.full')}</p>
+        {error === 'full' || error === 'busy' ? (
+          <p className="duel-note">{t(error === 'full' ? 'duel.full' : 'duel.busy')}</p>
         ) : (
           <>
             <label>
@@ -580,7 +581,20 @@ function OnlineGame({ code }: { code: string }) {
   return (
     <div className="duel-board online">
       {status === 'lost' && <p className="duel-lost">{t('duel.lost')}</p>}
-      {view.phase === 'lobby' ? <Invite code={code} /> : view.them && <TheirHalf v={view} offset={offset.current} />}
+      {view.phase === 'lobby' ? (
+        <>
+          <Invite code={code} />
+          <Lobby me={view.me!.name} others={view.others} host={view.host} onStart={() => send({ t: 'start' })} />
+        </>
+      ) : (
+        view.others.length > 0 && (
+          <div className={view.others.length > 1 ? 'duel-friends' : ''}>
+            {view.others.map((s, k) => (
+              <TheirHalf key={k} v={view} them={s} k={k} offset={offset.current} />
+            ))}
+          </div>
+        )
+      )}
       <Half v={view} offset={offset.current} act={(m) => send(m)} />
       {view.phase !== 'lobby' && <Reactions v={view} send={send} />}
     </div>
@@ -588,9 +602,8 @@ function OnlineGame({ code }: { code: string }) {
 }
 
 /** The friend's half: what they do, live. */
-function TheirHalf({ v, offset }: { v: DuelView; offset: number }) {
+function TheirHalf({ v, them, k, offset }: { v: DuelView; them: SeatView; k: number; offset: number }) {
   const { t } = useI18n();
-  const them = v.them!;
   const now = useNow(v.phase === 'question') + offset;
   const thinking = v.phase === 'question' && v.st && now >= v.st.shown && !them.done;
   const shown = v.phase === 'reveal' && them.pick !== undefined;
@@ -611,7 +624,7 @@ function TheirHalf({ v, offset }: { v: DuelView; offset: number }) {
       </header>
       <div className="duel-them-state">
         {v.phase === 'final' ? (
-          <span>{them.again ? t('duel.theyAgain') : t('duel.theyDone', { n: v.log?.filter((x) => x.them === x.t).length ?? 0, of: v.n })}</span>
+          <span>{them.again ? t('duel.theyAgain') : t('duel.theyDone', { n: v.log?.filter((x) => x.oth[k] === x.t).length ?? 0, of: v.n })}</span>
         ) : shown ? (
           <span className="duel-them-pick">
             {them.pick ? '✓ ' + t('duel.true') : '✗ ' + t('duel.false')}

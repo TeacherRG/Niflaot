@@ -8,7 +8,7 @@ import en from '../src/i18n/locales/en';
 import de from '../src/i18n/locales/de';
 import type { DayQuiz } from '../src/core/quizDecks';
 import { buildDecks } from '../src/core/quizDecks';
-import { again, answer, DISCUSS_MS, duelView, join, localView, newDuel, QUESTION_MS, ready, START_MS, statementsOf, tick, type Duel } from '../src/core/duel';
+import { again, answer, DISCUSS_MS, duelView, join, localView, MAX_SEATS, newDuel, QUESTION_MS, ready, start, START_MS, statementsOf, tick, type Duel } from '../src/core/duel';
 import { validDeck, type QuizQuestion } from '../src/core/quizGame';
 
 let errors = 0;
@@ -74,8 +74,11 @@ let now = 1_000_000;
 const d: Duel = newDuel('ABCDE', 'ru', deck, now, rnd);
 ok(join(d, 'p1', 'Рувен', now) === 'ok' && d.phase === 'lobby', 'one player is not enough');
 ok(join(d, 'p1', 'Рувен', now) === 'same', 'a reconnect is "same"');
-ok(join(d, 'p2', 'Шимон', now) === 'ok' && d.phase === 'question' && d.shown === now + START_MS, 'the second player starts the game after the countdown');
-ok(join(d, 'p3', 'Леви', now) === 'full', 'a third player gets in');
+ok(!start(d, 'p1', now), 'one player can start');
+ok(join(d, 'p2', 'Шимон', now) === 'ok' && d.phase === 'lobby', 'the second player is in the lobby — the first starts');
+ok(!start(d, 'p2', now), 'not the first at the table starts');
+ok(start(d, 'p1', now) && d.phase === 'question' && d.shown === now + START_MS, '«Start» — the game after the countdown');
+ok(join(d, 'p3', 'Леви', now) === 'busy', 'a player gets in after the start');
 ok(!answer(d, 'p1', 0, true, now), 'an answer before the statement is shown');
 now += START_MS + 1000;
 const v1 = duelView(d, now, 'p1');
@@ -101,6 +104,24 @@ const fv = duelView(d, now, 'p1');
 ok(fv.log?.length === 10 && fv.log[0].me === truth && fv.log[0].them === !truth, 'the final log');
 ok(again(d, 'p1', now) && d.phase === 'final', 'one "again" is not enough');
 ok(again(d, 'p2', now) && d.phase === 'question' && d.game === 2 && d.seats.every((s) => s.score === 0), 'both "again" — a new game');
+
+// 2b. with friends: up to MAX_SEATS, everyone answers — reveal, everyone «next» — on
+const f: Duel = newDuel('FGHJK', 'ru', deck, now, rnd);
+for (let k = 0; k < MAX_SEATS; k++) ok(join(f, `f${k}`, `Друг ${k}`, now) === 'ok', `friend ${k} gets in`);
+ok(join(f, 'f9', 'Лишний', now) === 'full', 'more than MAX_SEATS at the table');
+ok(start(f, 'f0', now), 'the first starts with friends');
+now += START_MS;
+for (let k = 0; k < MAX_SEATS - 1; k++) answer(f, `f${k}`, 0, true, now);
+ok(f.phase === 'question', 'not everyone answered — still open');
+const fv1 = duelView(f, now, 'f0');
+ok(fv1.others.length === MAX_SEATS - 1 && fv1.host && !duelView(f, now, 'f3').host, 'the view: all friends, the host');
+answer(f, `f${MAX_SEATS - 1}`, 0, false, now);
+ok(f.phase === 'reveal', 'everyone answered — reveal');
+for (let k = 0; k < MAX_SEATS; k++) ready(f, `f${k}`, 0, now);
+ok(f.phase === 'question' && f.i === 1, 'everyone «next» — the next statement');
+while (f.phase !== 'final') { now = f.deadline + 1; tick(f, now); }
+const flog = duelView(f, now, 'f2').log!;
+ok(flog[0].oth.length === MAX_SEATS - 1 && flog[0].oth[0] === true && flog[0].me === true, 'the log has every friend');
 
 // 3. alone
 const s = newDuel('LOCAL', '', deck, now, rnd, true);

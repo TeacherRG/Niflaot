@@ -22,27 +22,48 @@ type Vars = Record<string, string | number>;
 const interpolate = (s: string, vars?: Vars) =>
   vars ? s.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m)) : s;
 
-function detectLocale(): UiLocale {
-  try {
-    const q = new URLSearchParams(location.search).get('lang');
-    if (isUiLocale(q)) return q;
-    // the static pages of other languages: /en/mental-math/, /de/daily/
-    const dir = location.pathname.split('/').filter(Boolean)[0];
-    if (isLocale(dir)) return dir;
-    // …and their Russian versions at the root (/daily/, /letters/): hreflang promises Russian there
-    if (dir && dir in STATIC_PAGES) return 'ru';
-  } catch {}
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (isUiLocale(saved)) return saved;
-  } catch {}
+/** Игры и приглашения в них (владелец, 16.12.2026: «приглашение не должно влиять на язык — брать язык пользователя»):
+ * язык из адреса (`?lang=`, `/en/zip/`) — того, кто прислал ссылку; человеку — его выбранный язык, потом язык браузера.
+ * Машинам (прочитать вслух, PDF постов, поисковики) — по-прежнему язык из адреса. */
+const GAME = /^#\/(?:games|duel|chain-duel|dreidel|quiz|word-day|groups|book-groups|zip|patches|ladder|melt|chain|daily|pics|torah-words)(?:\/|$)/;
+const GAME_PAGE = new Set(['games', 'word-day', 'groups', 'zip', 'daily', 'dreidel', 'quiz']);
+const machine = () =>
+  typeof navigator !== 'undefined' && (navigator.webdriver || /Google-Read-Aloud|bot\b|crawler|spider|Headless|Lighthouse|Google-InspectionTool/i.test(navigator.userAgent));
+
+function browserLocale(): UiLocale | null {
   for (const l of navigator.languages ?? [navigator.language]) {
     let code = l?.slice(0, 2).toLowerCase();
     if (code === 'iw') code = 'he';
     if (isUiLocale(code)) return code;
   }
-  // a browser in another language: English
-  return DEFAULT_LOCALE;
+  return null;
+}
+
+function savedLocale(): UiLocale | null {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (isUiLocale(saved)) return saved;
+  } catch {}
+  return null;
+}
+
+function detectLocale(): UiLocale {
+  try {
+    const parts = location.pathname.split('/').filter(Boolean);
+    const game = GAME.test(location.hash) || GAME_PAGE.has(parts[parts.length - 1] ?? '');
+    if (game && !machine()) {
+      const own = savedLocale() ?? browserLocale();
+      if (own) return own;
+    }
+    const q = new URLSearchParams(location.search).get('lang');
+    if (isUiLocale(q)) return q;
+    // the static pages of other languages: /en/mental-math/, /de/daily/
+    const dir = parts[0];
+    if (isLocale(dir)) return dir;
+    // …and their Russian versions at the root (/daily/, /letters/): hreflang promises Russian there
+    if (dir && dir in STATIC_PAGES) return 'ru';
+  } catch {}
+  return savedLocale() ?? browserLocale() ?? DEFAULT_LOCALE;
 }
 
 interface I18n {

@@ -204,7 +204,7 @@ export function LadderPage() {
       n,
       result: gaveUp ? t('wl.shareLost') : t('wl.shareWon', { k: steps, best: ladder.best }),
       squares: rungs(steps, cur.h, gaveUp),
-      link: routeLink('ladder', ref, locale),
+      link: routeLink('ladder', ref),
     });
   const share = async (dare = false) => {
     const say = (ref: Ref) => (dare ? t('win.dareText') + '\n\n' : '') + shareText(ref);

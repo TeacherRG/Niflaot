@@ -317,6 +317,72 @@
    }
   }
  ],
+ "kiddush-levana": [
+  {
+   "title": "הללו את ה׳ מן השמים",
+   "t": {
+    "ru": "«Ґалелу» — Теґилим 148",
+    "en": "Halelu — Tehillim 148",
+    "de": "«Halelu» — Tehillim 148"
+   }
+  },
+  {
+   "title": "ברכת הלבנה",
+   "t": {
+    "ru": "Благословение на луну",
+    "en": "The blessing over the moon",
+    "de": "Der Segen über den Mond"
+   }
+  },
+  {
+   "title": "ברוך עושך",
+   "t": {
+    "ru": "«Барух осех» и «Шалом алейхем»",
+    "en": "Baruch Osech and Shalom Aleichem",
+    "de": "«Baruch osech» und «Schalom alejchem»"
+   }
+  },
+  {
+   "title": "שיר למעלות",
+   "t": {
+    "ru": "Теґилим 121 и 150",
+    "en": "Tehillim 121 and 150",
+    "de": "Tehillim 121 und 150"
+   }
+  },
+  {
+   "title": "תנא דבי רבי ישמעאל",
+   "t": {
+    "ru": "«Тана дэвей рабби Ишмаэль» и Теґилим 67",
+    "en": "Tana Devei Rabbi Yishmael and Tehillim 67",
+    "de": "«Tana dewej Rabbi Jischmael» und Tehillim 67"
+   }
+  },
+  {
+   "title": "עלינו לשבח",
+   "t": {
+    "ru": "Алейну",
+    "en": "Aleinu",
+    "de": "Alejnu"
+   }
+  },
+  {
+   "title": "קדיש יתום",
+   "t": {
+    "ru": "Кадиш скорбящих",
+    "en": "Mourner's Kaddish",
+    "de": "Kaddisch der Trauernden"
+   }
+  },
+  {
+   "title": "אל תירא",
+   "t": {
+    "ru": "«Аль тира»",
+    "en": "Al Tira",
+    "de": "«Al tira»"
+   }
+  }
+ ],
  "bedtime": [
   {
    "title": "הריני מוחל",

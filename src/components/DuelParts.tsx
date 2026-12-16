@@ -171,3 +171,36 @@ export function watchSides(el: HTMLElement | null, set: (bLeft: boolean) => void
   new ResizeObserver(check).observe(el);
   check();
 }
+
+/* ───────── the lobby: who is at the table, «Start» for the first ───────── */
+
+/** Под приглашением: кто уже за столом (до 8), у первого — «Начать игру» (от двоих), у остальных — кого ждём. */
+export function Lobby({ me, others, host, onStart }: { me: string; others: { name: string }[]; host: boolean; onStart: () => void }) {
+  const { t } = useI18n();
+  const all = (host ? [{ name: me, mine: true }, ...others] : [others[0], { name: me, mine: true }, ...others.slice(1)]).filter(Boolean) as { name: string; mine?: boolean }[];
+  const n = others.length + 1;
+  return (
+    <section className="duel-lobby" aria-live="polite">
+      <p className="duel-lobby-n">{t('duel.atTable', { n })}</p>
+      <ul className="duel-lobby-list">
+        {all.map((p, k) => (
+          <li key={k} className={p.mine ? 'mine' : ''}>
+            {k === 0 ? '⭐ ' : ''}
+            {p.name}
+            {p.mine && <small> ({t('duel.you')})</small>}
+          </li>
+        ))}
+      </ul>
+      {host ? (
+        <>
+          <button type="button" className="btn" disabled={n < 2} onClick={onStart}>
+            {t('duel.startGame')}
+          </button>
+          {n < 2 && <p className="duel-note">{t('duel.needMore')}</p>}
+        </>
+      ) : (
+        <p className="duel-note">{t('duel.waitHost', { name: others[0]?.name ?? '' })}</p>
+      )}
+    </section>
+  );
+}

@@ -12,7 +12,7 @@ import { PRAYERS, type Prayer } from '../core/siddur';
 import { useI18n } from '../i18n';
 import { Icon, useDismiss } from './ui';
 
-export const PRAYER_KEY = { shacharit: 'reading.shacharit', hallel: 'reading.hallel', 'rabbeinu-tam': 'reading.rabbeinuTam', musaf: 'reading.musaf', chanukah: 'reading.chanukah', mincha: 'reading.mincha', maariv: 'reading.maariv', havdalah: 'reading.havdalah', bedtime: 'reading.bedtime', 'tefilat-haderech': 'reading.derech', 'birkat-hamazon': 'reading.birkat', geula: 'reading.geula', beginners: 'reading.beginners', kids: 'reading.kids' } as const;
+export const PRAYER_KEY = { shacharit: 'reading.shacharit', hallel: 'reading.hallel', 'rabbeinu-tam': 'reading.rabbeinuTam', musaf: 'reading.musaf', chanukah: 'reading.chanukah', mincha: 'reading.mincha', maariv: 'reading.maariv', havdalah: 'reading.havdalah', 'kiddush-levana': 'reading.kiddushLevana', bedtime: 'reading.bedtime', 'tefilat-haderech': 'reading.derech', 'birkat-hamazon': 'reading.birkat', geula: 'reading.geula', beginners: 'reading.beginners', kids: 'reading.kids' } as const;
 export type TrLang = 'ru' | 'en' | 'de';
 /** `sub` — часть предыдущего раздела (алии чтения Торы, «После чтения»): в меню её нет, открывается внутри него */
 export type SectionName = { title: string; t?: Partial<Record<TrLang, string>>; sub?: boolean };

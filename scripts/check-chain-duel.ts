@@ -10,11 +10,14 @@ import {
   DECOYS,
   dealTiles,
   join,
+  localChainView,
   LIVES,
+  MAX_SEATS,
   newChainDuel,
   pick,
   ready,
   recallMs,
+  start,
   showMs,
   START_MS,
   tick,
@@ -74,8 +77,9 @@ const play = (d: ChainDuel, pid: string, wrongFirst = 0) => {
 {
   const d = newChainDuel('ABCDE', 'ru', 'tribes', 0, t0, rnd);
   ok(join(d, 'p1', 'Reuven', t0) === 'ok' && d.phase === 'lobby', 'first seat — lobby');
-  ok(join(d, 'p2', 'Shimon', t0) === 'ok' && d.phase === 'show', 'second seat — show');
-  ok(join(d, 'p3', 'Levi', t0) === 'full', 'a third is not let in');
+  ok(join(d, 'p2', 'Shimon', t0) === 'ok' && d.phase === 'lobby', 'second seat — still the lobby');
+  ok(!start(d, 'p2', t0) && start(d, 'p1', t0) && d.phase === 'show', 'the first starts — show');
+  ok(join(d, 'p3', 'Levi', t0) === 'busy', 'nobody gets in after the start');
   ok(join(d, 'p1', 'Reuven', t0) === 'same', 'rejoin is the same');
   ok(!ready(d, 'p1', t0), 'no «ready» before the chain is shown');
   const at = t0 + START_MS;
@@ -109,11 +113,36 @@ const play = (d: ChainDuel, pid: string, wrongFirst = 0) => {
   const d = newChainDuel('ABCDF', 'en', 'months', 0, t0, rnd);
   join(d, 'a', 'A', t0);
   join(d, 'b', 'B', t0);
+  start(d, 'a', t0);
   ok(tick(d, d.at + showMs(d.links.length)) && d.phase === 'recall', 'looking ends by time');
   pick(d, 'a', d.order.indexOf(0), d.at + 100);
   ok(tick(d, d.at + recallMs(d.links.length)) && d.phase === 'final', 'recall ends by time');
   ok(d.seats[0].score === 100 && d.seats[1].score === 0, 'scores when time ran out');
   ok(pick(d, 'a', d.order.indexOf(1), d.at + recallMs(d.links.length) + 10) === false, 'no pick after the end');
+}
+
+// 3b. with friends: up to MAX_SEATS, the game ends when everyone is done
+{
+  const d = newChainDuel('ABCDG', 'ru', 'tribes', 0, t0, rnd);
+  for (let k = 0; k < MAX_SEATS; k++) ok(join(d, `f${k}`, `F${k}`, t0) === 'ok', `friend ${k} gets in`);
+  ok(join(d, 'f9', 'X', t0) === 'full', 'more than MAX_SEATS');
+  ok(start(d, 'f0', t0) && d.phase === 'show', 'start with friends');
+  for (let k = 0; k < MAX_SEATS; k++) ready(d, `f${k}`, d.at);
+  ok(d.phase === 'recall', 'everyone remembered — recall');
+  const v = chainDuelView(d, d.at, 'f1');
+  ok(v.others.length === MAX_SEATS - 1 && !v.host && chainDuelView(d, d.at, 'f0').host, 'the view: all friends, the host');
+  for (let k = 0; k < MAX_SEATS; k++) for (let i = 0; i < d.links.length; i++) pick(d, `f${k}`, d.order.indexOf(i), d.at + 1000);
+  ok(d.phase === 'final', 'everyone done — final');
+}
+
+// 3c. a friend in another language sees the captions in theirs, the Hebrew the same
+{
+  const d = newChainDuel('ABCDH', 'ru', 'tribes', 0, t0, rnd);
+  join(d, 'a', 'A', t0); join(d, 'b', 'B', t0); start(d, 'a', t0);
+  const ru = chainDuelView(d, d.at, 'b');
+  const de = localChainView(ru, 'de');
+  const want = dealTiles('tribes', 0, 'de', rnd).links;
+  ok(de.links!.every((x, k) => x.he === ru.links![k].he && x.tr === want.find((w) => w.he === x.he)?.tr), 'captions not in the friend\'s language');
 }
 
 // 4. alone: one seat starts the game

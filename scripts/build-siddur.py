@@ -127,6 +127,21 @@ DERECH_TEXT = ('<b>יְהִי</b> רָצוֹן מִלְּפָנֶיךָ יְיָ
                'וְתַצִּילֵנוּ מִכַּף כָּל־אוֹיֵב וְאוֹרֵב וְלִסְטִים וְחַיּוֹת רָעוֹת בַּדֶּרֶךְ וּמִכָּל־פּוּרְעָנִיּוֹת הַמִּתְרַגְּשׁוֹת וּבָאוֹת לְעוֹלָם. '
                'וְתִשְׁלַח בְּרָכָה בְּכָל־מַעֲשֵׂה יָדֵינוּ, וְתִתְּנֵנִי לְחֵן וּלְחֶסֶד וּלְרַחֲמִים בְּעֵינֶיךָ וּבְעֵינֵי כָל־רוֹאֵינוּ, '
                'וְתִגְמְלֵנוּ חֲסָדִים טוֹבִים וְתִשְׁמַע קוֹל תְּפִלָּתֵנוּ כִּי אַתָּה שׁוֹמֵעַ תְּפִלַּת כָּל־פֶּה: בָּרוּךְ אַתָּה יְיָ, שׁוֹמֵעַ תְּפִלָּה:')
+# Кидуш Левана (владелец, 16.12.2026: «Кидуш Левона добавь в сидур»): выгрузка `Kiddush Levanah`, строки 0–22, нусах «Теилат Ашем».
+# Указания мелким шрифтом — пометками: 0 — когда (через 7 дней после молада, в нарядной одежде) ⟦kl-how⟧, 2 — взглянуть на луну один раз до
+# благословения ⟦kl-look⟧, 4 и 6 — трижды приподняться на носках и сказать «ברוך עושך…» трижды ⟦kl-dance⟧ и ⟦x3⟧, 8 — «Шалом алейхем» другу
+# и ответ ⟦kl-shalom⟧, 22 — встряхнуть края малого талита ⟦kl-tzitzit⟧; «ג״פ» — ⟦x3⟧ в конце строки. Раввином не проверено.
+KIDDUSH_LEVANA = [(('Kiddush Levanah',), t, a, b) for t, a, b in [
+    ('הללו את ה׳ מן השמים', 0, 2),
+    ('ברכת הלבנה', 2, 4),
+    ('ברוך עושך', 4, 11),
+    ('שיר למעלות', 11, 13),
+    ('תנא דבי רבי ישמעאל', 13, 15),
+    ('עלינו לשבח', 15, 17),
+    ('קדיש יתום', 17, 21),
+    ('אל תירא', 21, 23),
+]]
+KL_NOTE = {0: '⟦kl-how⟧', 2: '⟦kl-look⟧', 4: '⟦kl-dance⟧', 6: '', 22: ''}
 MUSAF_AMIDAH = 'תפילת מוסף'
 MUSAF = [(('Rosh Chodesh',), t, a, b) for t, a, b in [
     ('חצי קדיש', 0, 2),
@@ -193,6 +208,12 @@ TITLES = {
     'קדיש יתום': ('Кадиш скорбящих', "Mourner's Kaddish", 'Kaddisch der Trauernden'),
     'קווה': ('Кавэ', 'Kaveh', 'Kawe'),
     'עלינו לשבח': ('Алейну', 'Aleinu', 'Alejnu'),
+    'הללו את ה׳ מן השמים': ('«Ґалелу» — Теґилим 148', 'Halelu — Tehillim 148', '«Halelu» — Tehillim 148'),
+    'ברכת הלבנה': ('Благословение на луну', 'The blessing over the moon', 'Der Segen über den Mond'),
+    'ברוך עושך': ('«Барух осех» и «Шалом алейхем»', 'Baruch Osech and Shalom Aleichem', '«Baruch osech» und «Schalom alejchem»'),
+    'שיר למעלות': ('Теґилим 121 и 150', 'Tehillim 121 and 150', 'Tehillim 121 und 150'),
+    'תנא דבי רבי ישמעאל': ('«Тана дэвей рабби Ишмаэль» и Теґилим 67', 'Tana Devei Rabbi Yishmael and Tehillim 67', '«Tana dewej Rabbi Jischmael» und Tehillim 67'),
+    'אל תירא': ('«Аль тира»', 'Al Tira', '«Al tira»'),
     'קרבנות': ('Корбанот', 'Korbanot', 'Korbanot'),
     'אשרי': ('Ашрей', 'Ashrei', 'Aschrej'),
     'והוא רחום': ('Ве-ґу рахум', 'Vehu Rachum', 'We-hu rachum'),
@@ -243,7 +264,7 @@ TITLES = {
     'י״ב פסוקים': ('12 псуким Ребе', 'The Rebbe\'s 12 Pesukim', 'Die 12 Pesukim des Rebben'),
     'בריך רחמנא': ('Брих рахамана · коротко после хлеба', 'Brich Rachamana · short blessing after bread', 'Brich Rachamana · kurz nach dem Brot'),
 }
-PRAYERS = {'shacharit': SHACHARIT, 'hallel': HALLEL, 'rabbeinu-tam': RABBEINU_TAM, 'musaf': MUSAF, 'chanukah': CHANUKAH, 'mincha': MINCHA, 'maariv': MAARIV, 'bedtime': BEDTIME, 'tefilat-haderech': DERECH, 'birkat-hamazon': BIRKAT}
+PRAYERS = {'shacharit': SHACHARIT, 'hallel': HALLEL, 'rabbeinu-tam': RABBEINU_TAM, 'musaf': MUSAF, 'chanukah': CHANUKAH, 'mincha': MINCHA, 'maariv': MAARIV, 'kiddush-levana': KIDDUSH_LEVANA, 'bedtime': BEDTIME, 'tefilat-haderech': DERECH, 'birkat-hamazon': BIRKAT}
 # сокращения без огласовок, которые произносят
 KEEP_BARE = {'י״ה', 'בו״ה'}
 MIN_SMALL_RUN = 4
@@ -797,6 +818,17 @@ def main() -> None:
                         raw = '⟦derech-how⟧'
                     if start + j == 1:
                         raw = DERECH_TEXT
+                if name == 'kiddush-levana':
+                    if start + j in KL_NOTE:
+                        raw = KL_NOTE[start + j]  # указание — пометкой у следующей строки (6 — то же, что 4; 22 — у строки 21)
+                    if start + j == 5:
+                        raw += ' ⟦x3⟧'  # «ככה יעשה ג׳ פעמים» — «ברוך עושך…» трижды
+                    if start + j == 8:
+                        raw = re.sub(r'<small>[^<]*</small>:?\s*', '', raw, count=2)
+                        raw = '⟦kl-shalom⟧ ' + raw
+                    if start + j == 21:
+                        raw += ' ⟦kl-tzitzit⟧'
+                    raw = re.sub(r'\s*<small>\s*ג״פ\s*</small>', ' ⟦x3⟧', raw)
                 if name == 'chanukah' and start + j == 0:
                     raw = '⟦chanukah-how⟧'  # указание — пометкой у первого благословения
                 if name == 'musaf':
