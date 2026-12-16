@@ -8162,5 +8162,17 @@
  "❌ Не совсем так. Правильный разбор:": {
   "de": "❌ Nicht ganz. Die richtige Zerlegung:",
   "en": "❌ Not quite. The correct breakdown:"
+ },
+ "Эти буквы дают несколько слов — выберите огласовку (схему никуда)!": {
+  "en": "These letters make more than one word — choose the vowel pattern (nikud)!",
+  "de": "Diese Buchstaben ergeben mehr als ein Wort — wähle das Vokalmuster (Nikud)!"
+ },
+ "огласовка «": {
+  "en": "vowel pattern «",
+  "de": "Vokalmuster «"
+ },
+ "-ия (место)": {
+  "en": "-iya (place)",
+  "de": "-ija (Ort)"
  }
 }

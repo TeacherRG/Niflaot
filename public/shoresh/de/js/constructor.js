@@ -358,8 +358,8 @@ function renderWorkspace() {
     const match = findMatchingWord();
     let htmlWord = '';
 
-    if (match && showNikkud) {
-        const np = match.nikkudParts;
+    if (match) {
+        const np = showNikkud ? match.nikkudParts : Object.fromEntries(Object.entries(match.nikkudParts).map(([k, v]) => [k, stripNikkud(v)]));
         htmlWord = `
             <span class="morpheme-prefix">${np.p}</span><span class="morpheme-root">${np.r1}</span><span class="morpheme-infix">${np.i1}</span><span class="morpheme-root">${np.r2}</span><span class="morpheme-infix">${np.i2}</span><span class="morpheme-root">${np.r3}${np.r4 || ''}</span><span class="morpheme-suffix">${np.s}</span>
         `;
@@ -387,9 +387,9 @@ function renderWorkspace() {
     document.getElementById('live-word-preview').innerHTML = htmlWord;
 }
 
-function findMatchingWord() {
+function slotTwins() {
     const { prefix, infix1, infix2, suffix, dropped1, dropped2, dropped3, dropped4 } = state.slots;
-    return state.currentRoot.words.find(w =>
+    return state.currentRoot.words.filter(w =>
         w.prefix === prefix &&
         w.infix1 === infix1 &&
         w.infix2 === infix2 &&
@@ -399,6 +399,17 @@ function findMatchingWord() {
         Boolean(w.dropped3) === Boolean(dropped3) &&
         Boolean(w.dropped4) === Boolean(dropped4)
     );
+}
+
+// одни и те же буквы дают два слова (מִסְפָּר и מְסַפֵּר) — решает огласовка
+function findMatchingWord(strict) {
+    const twins = slotTwins();
+    if (twins.length < 2) return twins[0];
+    return twins.find(w => w.scheme === state.slots.scheme) || (strict ? null : twins[0]);
+}
+
+function stripNikkud(text) {
+    return (text || '').replace(/[\u0591-\u05C7]/g, '');
 }
 
 function handleWorkspaceAction() {
@@ -413,8 +424,12 @@ function handleWorkspaceAction() {
         return;
     }
 
-    const match = findMatchingWord();
+    const match = findMatchingWord(true);
     if (!match) {
+        if (slotTwins().length > 1) {
+            showToast('Diese Buchstaben ergeben mehr als ein Wort — wähle das Vokalmuster (Nikud)!', 'info');
+            return;
+        }
         showToast('So ein Wort gibt es in der Familie dieser Wurzel nicht. Ändere die Vorsilbe, die Einfügungen oder die Endung!', 'error');
         return;
     }
@@ -513,6 +528,9 @@ function revealHint(wordId) {
     if (w.infix2) hints.push(`Einfügung «${w.infix2}» in Einf.2`);
     if (w.suffix) hints.push(`Endung «${w.suffix}»`);
     if (hints.length === 0) hints.push('reine Wurzel ohne Vorsilben und Einfügungen');
+    const sameSlots = state.currentRoot.words.filter(o => o.prefix === w.prefix && o.infix1 === w.infix1 && o.infix2 === w.infix2 && o.suffix === w.suffix && Boolean(o.dropped1) === Boolean(w.dropped1) && Boolean(o.dropped2) === Boolean(w.dropped2) && Boolean(o.dropped3) === Boolean(w.dropped3) && Boolean(o.dropped4) === Boolean(w.dropped4));
+    const vs = VOWEL_SCHEMES.find(v => v.id === w.scheme);
+    if (sameSlots.length > 1 && vs) hints.push(`Vokalmuster «${vs.name}»`);
 
     const hintBox = document.getElementById('hint-box-' + wordId);
     if (hintBox) {
