@@ -345,6 +345,8 @@ const uk: Partial<Messages> = {
   'dict.f.tanakh': "Словник Танаху",
   'dict.f.halacha': "У «Мішне Торі»",
   'dict.f.only': "Лише в галасі",
+  "dict.f.roots": "Слова коренів",
+  "dict.rootsLegend": "— слово «Шореш-Лаб» і його корінь",
   'dict.search': "Знайти слово — іврит або переклад",
   'dict.abc': "Букви",
   'dict.none': "Таких слів немає.",

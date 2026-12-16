@@ -334,6 +334,8 @@ const en: Messages = {
   'dict.f.tanakh': "Tanakh dictionary",
   'dict.f.halacha': "In the Mishneh Torah",
   'dict.f.only': "Only in halachah",
+  "dict.f.roots": "Root words",
+  "dict.rootsLegend": "— a Shoresh Lab word and its root",
   'dict.search': "Find a word — Hebrew or translation",
   'dict.abc': "Letters",
   'dict.none': "No such words.",

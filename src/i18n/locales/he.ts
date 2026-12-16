@@ -594,6 +594,8 @@ const he: Partial<Messages> = {
   'dict.f.tanakh': "מילון התנ״ך",
   'dict.f.halacha': "במשנה תורה",
   'dict.f.only': "רק בהלכה",
+  "dict.f.roots": "מילים לפי שורשים",
+  "dict.rootsLegend": "— מילה משורש־לאב ושורשהּ",
   'dict.search': "חיפוש מילה — עברית או תרגום",
   'dict.abc': "אותיות",
   'dict.none': "אין מילים כאלה.",

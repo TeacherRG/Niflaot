@@ -334,6 +334,8 @@ const de: Messages = {
   'dict.f.tanakh': "Tanach-Wörterbuch",
   'dict.f.halacha': "In der Mischne Tora",
   'dict.f.only': "Nur in der Halacha",
+  "dict.f.roots": "Wörter der Wurzeln",
+  "dict.rootsLegend": "— ein Wort aus Shoresh Lab und seine Wurzel",
   'dict.search': "Wort suchen — Hebräisch oder Übersetzung",
   'dict.abc': "Buchstaben",
   'dict.none': "Keine solchen Wörter.",

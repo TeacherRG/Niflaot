@@ -343,6 +343,8 @@ const ru = {
   'dict.f.tanakh': "Словарь Танаха",
   'dict.f.halacha': "В «Мишне Торе»",
   'dict.f.only': "Только в ґалахе",
+  "dict.f.roots": "Слова корней",
+  "dict.rootsLegend": "— слово «Шореш-Лаб» и его корень",
   'dict.search': "Найти слово — иврит или перевод",
   'dict.abc': "Буквы",
   'dict.none': "Таких слов нет.",
