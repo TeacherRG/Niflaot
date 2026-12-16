@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type KeyboardEvent } from 'react';
 import { WinHero } from './GameWin';
+import { Sheet } from './ui';
+import { FocusGame } from '../core/gameFocus';
 import { AdaptOffer } from './GameKit';
 import { LEFT_FOR_EASIER, boardBegun, boardDone, leftBoards } from '../core/gameAdapt';
 import { track } from '../core/analytics';
@@ -64,6 +66,8 @@ export function ZipPage() {
   const [lastWarn, setLastWarn] = useState(false);
   const svg = useRef<SVGSVGElement>(null);
   const winCard = useRef<HTMLElement>(null);
+  const verseRef = useRef<HTMLOListElement>(null);
+  const [rules, setRules] = useState(false);
   const drag = useRef(false);
 
   useEffect(() => {
@@ -86,6 +90,12 @@ export function ZipPage() {
     const id = setInterval(() => setSec((s) => s + 1), 1000);
     return () => clearInterval(id);
   }, [line.length > 0, won]);
+
+  // the verse strip is one line: keep the next group of words in view
+  useEffect(() => {
+    const li = verseRef.current?.querySelector<HTMLElement>('li.next');
+    li?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+  }, [line.length, verse]);
 
   if (!verse || !board) {
     return (
@@ -259,101 +269,112 @@ export function ZipPage() {
   return (
     <>
       <TopBar title={t('zip.title')} />
-      <div className="wrap zip">
-        <header className="tk-head">
-          <h1>
-            {t('zip.title')}{' '}
-            <span className="he" lang="he">
-              פָּסוּק
+      <div className={`wrap zip ${won ? 'zip-over' : 'zip-play'}`}>
+        <FocusGame active={!won} />
+        {/* шапка игры одной строкой — как в «Слове дня», «Четвёрках», «Лестнице», «Цепочке» (владелец, 16.12.2026: «сделай так же редизайн Зипа») */}
+        <header className="wd-hd zipg-hd">
+          <h1 className="wd-h1 zipg-h1">
+            Zip{' '}
+            <span className="wd-no" title={t('zip.levelHow')}>
+              {t('zip.level', { k: level, n: MAX_LEVEL })} · {size(level)}
             </span>
           </h1>
-          <p className="ws-lead">{t('zip.lead')}</p>
+          <span className={`zipg-time${line.length && !won ? ' run' : ''}${won ? ' done' : ''}`} role="timer" aria-label={t('zip.time')}>
+            ⏱ {clock(won ? won.sec : sec)}
+            {best !== undefined && <small title={t('zip.best', { time: clock(best) })}> · 🏆 {clock(best)}</small>}
+          </span>
+          <span className="wd-tools">
+            {!won && (
+              <button type="button" className="wd-help zipg-hint" onClick={hint} aria-label={t('zip.hint')} title={t('zip.hint')}>
+                💡{hints > 0 && <i>{hints}</i>}
+              </button>
+            )}
+            <button type="button" className="wd-help" onClick={() => setRules(true)} aria-label={t('wd.rules')} title={t('wd.rules')}>
+              ?
+            </button>
+          </span>
         </header>
         {!won && left >= LEFT_FOR_EASIER && level > 1 && !line.length && (
           <AdaptOffer kind="easier" action={(tt) => tt('ad.levelDown', { k: level - 1 })} onYes={easier} onNo={notNow} />
         )}
 
-        <div className="zip-bar">
-          <span className="zip-level" title={t('zip.levelHow')}>
-            {t('zip.level', { k: level, n: MAX_LEVEL })} · {size(level)}
-          </span>
-          <span className="zip-ref">{title}</span>
-        </div>
-        <div className={`zip-timer${line.length && !won ? ' run' : ''}${won ? ' done' : ''}`} role="timer" aria-label={t('zip.time')}>
-          <span className="zip-clock">⏱ {clock(won ? won.sec : sec)}</span>
-          {best !== undefined && <small>{t('zip.best', { time: clock(best) })}</small>}
-        </div>
+        {!won && (
+          <>
+            <p className="zipg-ref">{title}</p>
+            <ol ref={verseRef} className="zip-verse" dir="rtl" lang="he" aria-label={t('zip.verse')}>
+              {board.nodes.map((x, i) => (
+                <li key={i} className={i < reached ? 'on' : i === reached ? 'next' : undefined}>
+                  <b>{i + 1}</b> <span className="he">{x.words.join(' ')}</span>
+                </li>
+              ))}
+            </ol>
+          </>
+        )}
 
-        <ol className="zip-verse" dir="rtl" lang="he" aria-label={t('zip.verse')}>
-          {board.nodes.map((x, i) => (
-            <li key={i} className={i < reached ? 'on' : i === reached ? 'next' : undefined}>
-              <b>{i + 1}</b> <span className="he">{x.words.join(' ')}</span>
-            </li>
-          ))}
-        </ol>
-
-        <div className={`zip-board-wrap${won ? ' won' : ''}`}>
-          <svg
-            ref={svg}
-            className={`zip-board${won ? ' done' : ''}`}
-            viewBox={`0 0 ${n} ${n}`}
-            role="application"
-            tabIndex={0}
-            aria-label={t('zip.boardLabel', { n: board.nodes.length })}
-            onPointerDown={down}
-            onPointerMove={move}
-            onPointerUp={() => (drag.current = false)}
-            onPointerCancel={() => (drag.current = false)}
-            onKeyDown={key}
-          >
-            {Array.from({ length: n * n }, (_, c) => (
-              <rect key={c} className={line.includes(c) ? 'zc on' : 'zc'} x={(c % n) + 0.04} y={Math.floor(c / n) + 0.04} width={0.92} height={0.92} rx={0.14} />
-            ))}
-            {line.length > 1 && <polyline className="zip-line" points={line.map((c) => center(c).join(',')).join(' ')} />}
-            {line.length === 1 && <circle className="zip-dot" cx={center(line[0])[0]} cy={center(line[0])[1]} r={0.21} />}
-            {board.nodes.map((x, i) => {
-              const [cx, cy] = center(x.cell);
-              return (
-                <g key={i} className={`zip-node${i < reached ? ' on' : i === reached ? ' next' : ''}`}>
-                  <circle cx={cx} cy={cy} r={0.32} />
-                  <text x={cx} y={cy} dy="0.12">
-                    {i + 1}
-                  </text>
-                </g>
-              );
-            })}
-          </svg>
-          {won && (
-            <VerseAssemble
-              key={verse.ref}
-              board={svg.current}
-              n={n}
-              groups={board.nodes.map((x) => ({ cell: x.cell, text: x.words.join(' ') }))}
-              onDone={() => winCard.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-            />
-          )}
+        <div className="zipg-field">
+          <div className={`zip-board-wrap${won ? ' won' : ''}`}>
+            <svg
+              ref={svg}
+              className={`zip-board${won ? ' done' : ''}`}
+              viewBox={`0 0 ${n} ${n}`}
+              role="application"
+              tabIndex={0}
+              aria-label={t('zip.boardLabel', { n: board.nodes.length })}
+              onPointerDown={down}
+              onPointerMove={move}
+              onPointerUp={() => (drag.current = false)}
+              onPointerCancel={() => (drag.current = false)}
+              onKeyDown={key}
+            >
+              {Array.from({ length: n * n }, (_, c) => (
+                <rect key={c} className={line.includes(c) ? 'zc on' : 'zc'} x={(c % n) + 0.04} y={Math.floor(c / n) + 0.04} width={0.92} height={0.92} rx={0.14} />
+              ))}
+              {line.length > 1 && <polyline className="zip-line" points={line.map((c) => center(c).join(',')).join(' ')} />}
+              {line.length === 1 && <circle className="zip-dot" cx={center(line[0])[0]} cy={center(line[0])[1]} r={0.21} />}
+              {board.nodes.map((x, i) => {
+                const [cx, cy] = center(x.cell);
+                return (
+                  <g key={i} className={`zip-node${i < reached ? ' on' : i === reached ? ' next' : ''}`}>
+                    <circle cx={cx} cy={cy} r={0.32} />
+                    <text x={cx} y={cy} dy="0.12">
+                      {i + 1}
+                    </text>
+                  </g>
+                );
+              })}
+            </svg>
+            {won && (
+              <VerseAssemble
+                key={verse.ref}
+                board={svg.current}
+                n={n}
+                groups={board.nodes.map((x) => ({ cell: x.cell, text: x.words.join(' ') }))}
+                onDone={() => winCard.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+              />
+            )}
+          </div>
         </div>
-        {!won &&
-          (lastWarn ? (
-            <p className="zip-how zip-warn" role="status">
-              {t('zip.lastWarn', { n: board.nodes.length, k: n * n - line.length - 1 })}
-            </p>
-          ) : (
-            <p className="zip-how">{line.length ? t('zip.howGo', { k: n * n - line.length }) : t('zip.howStart')}</p>
-          ))}
-
-        <div className="zip-actions">
-          <button className="btn" onClick={() => update(line.slice(0, -1))} disabled={!line.length || !!won}>
-            ↶ {t('zip.undo')}
-          </button>
-          <button className="btn" onClick={restart} disabled={!line.length || !!won}>
-            {t('zip.restart')}
-          </button>
-          <button className="btn" onClick={hint} disabled={!!won}>
-            {t('zip.hint')}
-            {hints > 0 && ` · ${hints}`}
-          </button>
-        </div>
+        {!won && (
+          <>
+            {lastWarn ? (
+              <p className="zip-how zip-warn zipg-status" role="status">
+                {t('zip.lastWarn', { n: board.nodes.length, k: n * n - line.length - 1 })}
+              </p>
+            ) : (
+              <p className="zip-how zipg-status" role="status">
+                {line.length ? t('zip.howGo', { k: n * n - line.length }) : t('zip.howStart')}
+              </p>
+            )}
+            <div className="zip-actions zipg-foot">
+              <button className="btn" onClick={() => update(line.slice(0, -1))} disabled={!line.length}>
+                ↶ {t('zip.undo')}
+              </button>
+              <button className="btn ghost" onClick={restart} disabled={!line.length}>
+                {t('zip.restart')}
+              </button>
+            </div>
+          </>
+        )}
 
         {won && (
           <section className="zip-win" aria-live="polite" ref={winCard}>
@@ -417,9 +438,19 @@ export function ZipPage() {
           </section>
         )}
 
-        <p className="zip-progress">{t('zip.progress', { k: solvedCount, n: pool.length })}</p>
+        {won && <p className="zip-progress">{t('zip.progress', { k: solvedCount, n: pool.length })}</p>}
       </div>
-      <Colophon />
+      <Sheet open={rules} onClose={() => setRules(false)} title={t('wd.howtoH')} closeLabel={t('menu.close')}>
+        <div className="wd-howto">
+          <p>{t('zip.lead')}</p>
+          <ul className="pt-rules wd-rules">
+            <li>{t('zip.levelHow')}</li>
+            <li>{t('zip.lastWarn', { n: board.nodes.length, k: n * n - 1 }).replace(/\s*\([^)]*\)\s*$/, '')}</li>
+          </ul>
+          <p className="zip-how">{t('zip.progress', { k: solvedCount, n: pool.length })}</p>
+        </div>
+      </Sheet>
+      {won && <Colophon />}
     </>
   );
 }

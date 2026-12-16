@@ -41,6 +41,7 @@ const ROUTES = [
   ['#/groups', 'kids', { 'niflaot:groups-coach': '1', 'niflaot:hebrew': 'none' }],
   ['#/ladder', 'adults', {}],
   ['#/ladder', 'kids', { 'niflaot:hebrew': 'none' }],
+  ['#/zip', 'adults', {}],
   ['#/chain/tribes', 'adults', {}],
   ['#/chain/tribes', 'kids', { 'niflaot:hebrew': 'none' }],
   ['#/melt/shema', 'adults', {}],
@@ -106,7 +107,8 @@ for (const [route, mode, extra] of routes) {
       for (let n; (n = walk.nextNode()); ) {
         const el = n.parentElement;
         if (!n.textContent.trim() || !el || !vis(el)) continue;
-        const fs = parseFloat(getComputedStyle(el).fontSize);
+        // text in an SVG with a viewBox: its font-size is in viewBox units — measure the drawn height instead
+        const fs = el.closest('svg') ? Math.round(el.getBoundingClientRect().height * 10) / 10 : parseFloat(getComputedStyle(el).fontSize);
         if (fs < 12 - 0.01) small.set(where(el), fs);
       }
       for (const [k, fs] of small) out.push(`текст ${fs} px < 12: «${k}»`);
