@@ -163,3 +163,6 @@ body {
 ::-webkit-scrollbar-thumb:hover {
     background: #B5AC99;
 }
+
+/* Pelecoin не начисляются (игровой режим выключен или приложение открыто не на сайте) — их не показываем */
+.no-pele .pele{display:none!important}

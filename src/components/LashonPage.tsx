@@ -8,7 +8,8 @@ import { Colophon } from './Colophon';
 import { LESSONS, PARSHIOT, type ParshaId } from '../lessons';
 import { useMode } from '../core/mode';
 import { useHebrewLevel } from '../core/hebrewLevel';
-import { useHabit } from '../core/habit';
+import { markStudied, useHabit } from '../core/habit';
+import { earn, useBalance, useGame } from '../core/coins';
 import { canVibe, celebrate, feedback, setSound as saveSound, setVibe as saveVibe, soundOn, vibeOn } from '../core/fx';
 import { memoImages } from '../core/memo';
 import { FINALS, letterName } from '../core/letterNames';
@@ -2018,31 +2019,70 @@ function BaseQ({ ex, sel, state, onPick }: { ex: Extract<Exercise, { t: 'base' }
   );
 }
 
-/** the «Шорашим» tab: «Шореш-Лаб» in an <iframe> as tall as the screen under the top bar and the tabs (its own scroll inside) */
+/**
+ * the «Шорашим» tab: «Шореш-Лаб» in an <iframe> as tall as the screen under the top bar and the tabs (its own scroll inside).
+ * Its coins are the site's Pelecoin (owner, 16.12.2026: «переделай на наши Пелекоины»): the app posts {shoresh: 'earn', id}
+ * (a lesson of its course, a passed exam, a game of the day — `sh:…`), this page gives +3 by the site's rules (each id once) and
+ * counts a day of study; it sends the balance and the game switch back ({shoresh: 'coins'}). Nothing there costs coins.
+ * «На весь экран» — the same iframe over the page (not a new tab: there the app would have no Pelecoin).
+ */
 function ShoreshLab() {
   const { t, locale, ui } = useI18n();
   // Russian, English, German (scripts/shoresh-i18n.ts writes en/, de/); Ukrainian sees Russian, Hebrew — English, as the rest of the content
   const src = `/shoresh/${locale === 'ru' ? '' : `${locale}/`}index.html`;
   const frame = useRef<HTMLIFrameElement>(null);
+  const [full, setFull] = useState(false);
+  const coins = useBalance();
+  const game = useGame();
   useEffect(() => {
     const fit = () => {
       const el = frame.current;
-      if (el) el.style.height = `${Math.max(480, window.innerHeight - 130)}px`;
+      if (el) el.style.height = full ? '' : `${Math.max(480, window.innerHeight - 130)}px`;
     };
     fit();
     addEventListener('resize', fit);
     return () => removeEventListener('resize', fit);
+  }, [full]);
+  useEffect(() => {
+    if (!full) return;
+    const html = document.documentElement;
+    html.classList.add('ln-roots-on');
+    const esc = (e: KeyboardEvent) => e.key === 'Escape' && setFull(false);
+    addEventListener('keydown', esc);
+    return () => {
+      html.classList.remove('ln-roots-on');
+      removeEventListener('keydown', esc);
+    };
+  }, [full]);
+  // the balance and the switch — to the app, now and whenever it (re)loads
+  const send = () => frame.current?.contentWindow?.postMessage({ shoresh: 'coins', balance: coins, on: game }, location.origin);
+  useEffect(send, [coins, game]);
+  useEffect(() => {
+    const on = (e: MessageEvent) => {
+      if (e.origin !== location.origin || e.source !== frame.current?.contentWindow) return;
+      const d = e.data as { shoresh?: string; id?: unknown };
+      if (d?.shoresh !== 'earn' || typeof d.id !== 'string' || !/^sh:[a-z0-9:-]{1,40}$/.test(d.id)) return;
+      markStudied();
+      earn('answer', d.id);
+    };
+    addEventListener('message', on);
+    return () => removeEventListener('message', on);
   }, []);
   return (
-    <section className="ln-track ln-roots">
+    <section className={`ln-track ln-roots${full ? ' full' : ''}`}>
       <p className="ln-roots-lead">
         {t('ln.roots.lead')}
         {ui !== locale && <> {t('ln.roots.ruOnly')}</>}{' '}
-        <a href={src} target="_blank" rel="noopener">
+        <button type="button" className="ln-roots-open" onClick={() => setFull(true)}>
           {t('ln.roots.open')}
-        </a>
+        </button>
       </p>
-      <iframe ref={frame} key={src} className="ln-roots-frame" src={src} title={t('ln.tab.roots')} />
+      {full && (
+        <button type="button" className="ln-roots-close" onClick={() => setFull(false)} aria-label={t('ln.roots.close')}>
+          ✕
+        </button>
+      )}
+      <iframe ref={frame} key={src} className="ln-roots-frame" src={src} title={t('ln.tab.roots')} onLoad={send} />
     </section>
   );
 }

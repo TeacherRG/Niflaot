@@ -6534,3 +6534,8 @@ html[data-theme="dark"] .rw-root{color:#fff}
 .ln-roots-lead a{display:inline-block;padding:12px 0;margin:-12px 0;font-weight:600}
 .ln-roots-frame{display:block;width:100%;border:1px solid var(--line);border-radius:14px;background:#F8F6F1}
 @media (max-width:640px){.ln-roots-frame{width:calc(100% + 32px);margin:0 -16px;border-radius:0;border-left:0;border-right:0}}
+.ln-roots-open{display:inline-block;padding:12px 4px;margin:-12px 0;border:0;background:none;font:inherit;font-weight:600;color:var(--tchelet-deep);text-decoration:underline;cursor:pointer}
+/* «На весь экран» — the app over the whole page, ✕ in the corner */
+html.ln-roots-on{overflow:hidden}
+.ln-roots.full .ln-roots-frame{position:fixed;inset:0;z-index:1000;width:100vw;height:100vh;height:100dvh;margin:0;border:0;border-radius:0}
+.ln-roots-close{position:fixed;z-index:1001;bottom:calc(12px + var(--sab,0px));right:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:#1F2421;font-size:18px;box-shadow:0 2px 8px #0003;cursor:pointer}

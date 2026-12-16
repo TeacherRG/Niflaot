@@ -8,6 +8,7 @@
  *
  *   npx tsx scripts/shoresh-i18n.ts list      — the segments with no translation (with the line they stand in)
  *   npx tsx scripts/shoresh-i18n.ts build     — write en/ and de/
+ *   npx tsx scripts/shoresh-i18n.ts prune     — drop the translations no segment uses
  *   npx tsx scripts/shoresh-i18n.ts --check   — every segment translated, en/ and de/ up to date, no Cyrillic left, JS parses
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -103,6 +104,17 @@ for (const f of files()) {
   const src = readFileSync(join(ROOT, f), 'utf8');
   for (const l of LANGS) built[join(ROOT, l, f)] = translate(f, src, l, tr, missing);
 }
+
+// translations no segment uses any more (the app changed): `prune` drops them, `--check` complains
+const used = new Set(files().flatMap((f) => segments(readFileSync(join(ROOT, f), 'utf8'), f.endsWith('.html')).map((x) => x.text)));
+const unused = Object.keys(tr).filter((k) => !used.has(k));
+if (mode === 'prune') {
+  for (const k of unused) delete tr[k];
+  writeFileSync(TR, `${JSON.stringify(Object.fromEntries(Object.entries(tr).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))), null, 1)}\n`);
+  console.log(`dropped ${unused.length}`);
+  process.exit(0);
+}
+if (unused.length) errors.push(`${unused.length} translations no longer used — npx tsx scripts/shoresh-i18n.ts prune`);
 
 if (mode === 'list') {
   const ctx: Record<string, string> = {};

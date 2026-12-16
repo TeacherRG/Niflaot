@@ -67,6 +67,7 @@ function renderTutorialPanel() {
 
     if (isCompleted && !state.tutorialCompletedSteps.has(idx)) {
         state.tutorialCompletedSteps.add(idx);
+        shoreshEarn('sh:t:' + idx);
         saveProgress();
     }
 
@@ -139,6 +140,7 @@ function checkTutorialStepProgress() {
     if (stepData.validate(state.slots)) {
         if (!state.tutorialCompletedSteps.has(idx)) {
             state.tutorialCompletedSteps.add(idx);
+            shoreshEarn('sh:t:' + idx);
             if (stepData.autoSetup) {
                 state.slots.scheme = stepData.autoSetup().scheme;
                 renderVowelSchemeButtons();
@@ -519,7 +521,7 @@ function revealHint(wordId) {
             <div class="text-[11px] text-blue-800 bg-blue-50 border border-blue-200 rounded-lg p-2 mt-2 flex items-center justify-between gap-2">
                 <span class="inline-flex items-center gap-1">${iconHtml('bulb', 'w-3.5 h-3.5 text-[#C2593F]')} <span>Nötig: <b>${hints.join(' + ')}</b></span></span>
                 <button onclick="autoAssembleWord('${wordId}')" class="shrink-0 bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold px-2 py-1 rounded text-[10px]">
-                    Bauen (5 Münzen)
+                    Zusammensetzen
                 </button>
             </div>
         `;
@@ -527,7 +529,7 @@ function revealHint(wordId) {
 }
 
 function autoAssembleWord(wordId) {
-    if (!spendCoins(5, 'Automatischer Bau eines Worts der Familie')) return;
+    if (!spendCoins()) return;
     loadWordIntoSlots(wordId);
     handleWorkspaceAction();
 }

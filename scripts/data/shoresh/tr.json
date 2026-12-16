@@ -151,13 +151,9 @@
   "de": ") ist in der Familie schon freigeschaltet!",
   "en": ") is already unlocked in the family!"
  },
- "+0 мон.": {
-  "de": "+0 Münzen",
-  "en": "+0 coins"
- },
- "+15с (15 мон.)": {
-  "de": "+15 s (15 Münzen)",
-  "en": "+15s (15 coins)"
+ "+15с": {
+  "de": "+15s",
+  "en": "+15s"
  },
  "+5 сек за каждое слово • Комбо x2": {
   "de": "+5 Sek. für jedes Wort • Kombo x2",
@@ -411,10 +407,6 @@
   "de": "Abstrakte Nomen auf -ות: wir bauen הִתְקַדְּמוּת",
   "en": "Abstract nouns in -ות: building הִתְקַדְּמוּת"
  },
- "Автосборка слова в гнезде": {
-  "de": "Automatischer Bau eines Worts der Familie",
-  "en": "Auto-build a word in the family"
- },
  "Активный корень алхимика (Ур.": {
   "de": "Aktive Wurzel des Alchemisten (Stufe",
   "en": "Alchemist’s active root (Lv."
@@ -475,9 +467,9 @@
   "de": "Grundverb.",
   "en": "Basic verb."
  },
- "Баланс монет": {
-  "de": "Münzstand",
-  "en": "Coin balance"
+ "Баланс Pelecoin": {
+  "de": "Pelecoin-Guthaben",
+  "en": "Pelecoin balance"
  },
  "Балансировать / слушать, ухо, баланс": {
   "de": "Ausgleichen / zuhören, Ohr, Gleichgewicht",
@@ -1343,9 +1335,9 @@
   "de": "Für die nächste Stufe brauchst du mindestens 8 von 10 Punkten.",
   "en": "To move on to the next level, you need at least 8 out of 10 points."
  },
- "Добавить +15 секунд за 15 монет": {
-  "de": "+15 Sekunden für 15 Münzen dazukaufen",
-  "en": "Add +15 seconds for 15 coins"
+ "Добавить +15 секунд": {
+  "de": "+15 Sekunden dazu",
+  "en": "Add +15 seconds"
  },
  "Добавлять, дополнение": {
   "de": "Hinzufügen, Zusatz",
@@ -1539,10 +1531,6 @@
   "de": "Gefrieren, gefroren",
   "en": "Freezing, frozen"
  },
- "Заморозка времени (+15 сек)": {
-  "de": "Zeit einfrieren (+15 Sek.)",
-  "en": "Time freeze (+15 sec)"
- },
  "Заниматься, нанимать, бизнес, дело": {
   "de": "Sich beschäftigen, anstellen, Geschäft, Sache",
   "en": "To deal with, to employ, business, matter"
@@ -1563,9 +1551,9 @@
   "de": "Tanken, Tankstelle (4 Buchstaben)",
   "en": "To refuel, refueling (4 letters)"
  },
- "Зарабатывайте монеты, ставьте рекорды и развивайте мгновенное узнавание корней иврита. Сложность подстраивается под выбранный уровень в боковом меню.": {
-  "de": "Verdiene Münzen, stell Rekorde auf und lerne, hebräische Wurzeln sofort zu erkennen. Die Schwierigkeit passt sich der Stufe im Seitenmenü an.",
-  "en": "Earn coins, set records and develop instant recognition of Hebrew roots. Difficulty adapts to the level chosen in the side menu."
+ "Зарабатывайте Pelecoin, ставьте рекорды и развивайте мгновенное узнавание корней иврита. Сложность подстраивается под выбранный уровень в боковом меню.": {
+  "de": "Verdiene Pelecoin, stelle Rekorde auf und übe, hebräische Wurzeln sofort zu erkennen. Die Schwierigkeit richtet sich nach der Stufe im Seitenmenü.",
+  "en": "Earn Pelecoin, set records and train instant recognition of Hebrew roots. The difficulty follows the level chosen in the side menu."
  },
  "Зарабатывать, прибыль / ветер": {
   "de": "Verdienen, Gewinn / Wind",
@@ -2443,10 +2431,6 @@
   "de": "Fehlen, Mangel, Minus",
   "en": "To be lacking, shortage, minus"
  },
- "Недостаточно монет! Нужно": {
-  "de": "Nicht genug Münzen! Du brauchst",
-  "en": "Not enough coins! You need"
- },
  "Нести / жениться, президент, тема": {
   "de": "Tragen / heiraten, Präsident, Thema",
   "en": "To carry / to marry, president, topic"
@@ -3135,10 +3119,6 @@
   "de": "Tipp",
   "en": "Hint"
  },
- "Подсказка (10 мон.)": {
-  "de": "Tipp (10 Münzen)",
-  "en": "Hint (10 coins)"
- },
  "Подсказка для слабых корней (חפ״ן / ע״ו / ל״ה): нажмите на букву корня в рамке, если она выпадает": {
   "de": "Tipp für schwache Wurzeln (חפ״ן / ע״ו / ל״ה): Klick auf den Wurzelbuchstaben im Rahmen, wenn er wegfällt",
   "en": "Hint for weak roots (חפ״ן / ע״ו / ל״ה): click a root letter in the frame if it drops out"
@@ -3150,10 +3130,6 @@
  "Подсказка значения: «": {
   "de": "Hinweis zur Bedeutung: „",
   "en": "Meaning hint: “"
- },
- "Подсказка на экзамене": {
-  "de": "Hinweis in der Prüfung",
-  "en": "Exam hint"
  },
  "Подсказка: нужна": {
   "de": "Hinweis: du brauchst",
@@ -4335,9 +4311,9 @@
   "de": "Gebaut:",
   "en": "Built:"
  },
- "Собрать (5 мон.)": {
-  "de": "Bauen (5 Münzen)",
-  "en": "Build (5 coins)"
+ "Собрать": {
+  "de": "Zusammensetzen",
+  "en": "Assemble"
  },
  "Совершенствовать, модернизация (4 буквы)": {
   "de": "Verbessern, Modernisierung (4 Buchstaben)",
@@ -4418,10 +4394,6 @@
  "Спешить, быстрота": {
   "de": "Sich beeilen, Schnelligkeit",
   "en": "Hurrying, speed"
- },
- "Списано": {
-  "de": "Abgebucht:",
-  "en": "Spent"
  },
  "Спотыкаться, провал": {
   "de": "Stolpern, Misserfolg",
@@ -6058,18 +6030,6 @@
  "миштаме́ш": {
   "de": "mischtamésch",
   "en": "mishtamésh"
- },
- "мон.": {
-  "de": "Münzen",
-  "en": "coins"
- },
- "мон. (зарабатывайте в разделе «Игры»).": {
-  "de": "Münzen (verdiene sie im Bereich „Spiele“).",
-  "en": "coins (earn them in the “Games” section)."
- },
- "мон.:": {
-  "de": "Münzen:",
-  "en": "coins:"
  },
  "мукда́м": {
   "de": "mukdám",

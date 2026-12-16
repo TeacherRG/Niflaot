@@ -272,6 +272,7 @@ function finishExam() {
     const score = state.exam.score;
     const passed = score >= Math.ceil(total * 0.8);
 
+    if (passed) shoreshEarn(`sh:x:${state.level}:${todayKey()}`);
     const prevBest = state.exam.bestScores[state.level] || 0;
     if (score > prevBest) {
         state.exam.bestScores[state.level] = score;
@@ -326,7 +327,7 @@ function buyExamHint() {
     if (state.exam.answered) return;
     const q = state.exam.questions[state.exam.currentIndex];
     if (!q) return;
-    if (!spendCoins(10, 'Подсказка на экзамене')) return;
+    if (!spendCoins()) return;
 
     if (q.type === 'build') {
         const parts = [];

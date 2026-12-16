@@ -29,7 +29,8 @@ let state = {
         solvedIds: new Set(),
         checked: false
     },
-    coins: 15,
+    // Pelecoin сайта: баланс присылает страница «Святого языка» (postMessage), своих монет нет
+    coins: 0,
     gameBestScores: { sniper: 0, odd: 0, alchemist: 0, snake: 0 },
     exam: {
         active: false,
@@ -53,7 +54,6 @@ function saveProgress() {
             collectedByRoot: state.collectedByRoot,
             deconstructSolved: Array.from(state.deconstruct.solvedIds),
             examBestScores: state.exam.bestScores,
-            coins: state.coins,
             gameBestScores: state.gameBestScores
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
@@ -74,7 +74,6 @@ function loadProgress() {
         if (data.collectedByRoot && typeof data.collectedByRoot === 'object') state.collectedByRoot = data.collectedByRoot;
         if (Array.isArray(data.deconstructSolved)) state.deconstruct.solvedIds = new Set(data.deconstructSolved);
         if (data.examBestScores) state.exam.bestScores = data.examBestScores;
-        if (typeof data.coins === 'number') state.coins = data.coins;
         if (data.gameBestScores) state.gameBestScores = { ...state.gameBestScores, ...data.gameBestScores };
     } catch (e) {
         console.warn('Error reading progress', e);
@@ -91,6 +90,8 @@ function updateSaveStatsBadge() {
     if (coinsHeader) coinsHeader.textContent = state.coins;
     const coinsLobby = document.getElementById('lobby-coins-count');
     if (coinsLobby) coinsLobby.textContent = state.coins;
+    const coinsMobile = document.getElementById('mobile-coins-mirror');
+    if (coinsMobile) coinsMobile.textContent = state.coins;
 }
 
 function openResetModal() {
@@ -109,7 +110,6 @@ function confirmResetProgress() {
     state.collectedByRoot = { ktv: ['katav'] };
     state.deconstruct.solvedIds = new Set();
     state.exam.bestScores = {};
-    state.coins = 15;
     state.gameBestScores = { sniper: 0, odd: 0, alchemist: 0, snake: 0 };
     closeResetModal();
     updateSaveStatsBadge();
@@ -155,18 +155,53 @@ function speakDeconstructWord() {
     }
 }
 
-function spendCoins(amount, reasonText) {
-    if (state.coins < amount) {
-        showToast(`Not enough coins! You need ${amount} coins (earn them in the “Games” section).`, 'error');
-        return false;
-    }
-    state.coins -= amount;
-    saveProgress();
-    if (reasonText) {
-        showToast(`Spent ${amount} coins: ${reasonText}`, 'info');
-    }
+/**
+ * Pelecoin — монеты сайта niflaot.app. Своих монет у Шореш-Лаба нет: награды уходят странице «Святого языка» (она — родитель
+ * этого iframe и начисляет их по правилам сайта: +3 за каждое id один раз), баланс приходит оттуда же. Платного здесь нет —
+ * подсказки, автосборка и «+15 с» бесплатны, как подсказки на всём сайте.
+ */
+const PELE = { inFrame: window.parent !== window, on: true };
+
+function spendCoins() {
     return true;
 }
+
+// за что Pelecoin уже получены — чтобы не писать «+3» второй раз (сайт и так не даст)
+const PELE_KEY = 'shoresh_lab_pele';
+function peleClaimed() {
+    try {
+        const a = JSON.parse(localStorage.getItem(PELE_KEY) || '[]');
+        return Array.isArray(a) ? a : [];
+    } catch (e) {
+        return [];
+    }
+}
+
+function shoreshEarn(id) {
+    if (!PELE.inFrame || !PELE.on) return false;
+    const claimed = peleClaimed();
+    if (claimed.includes(id)) return false;
+    try {
+        localStorage.setItem(PELE_KEY, JSON.stringify([...claimed, id].slice(-300)));
+    } catch (e) {}
+    try {
+        window.parent.postMessage({ shoresh: 'earn', id }, location.origin);
+        return true;
+    } catch (e) {
+        return false;
+    }
+}
+
+const todayKey = () => new Date().toISOString().slice(0, 10);
+
+window.addEventListener('message', (e) => {
+    if (e.origin !== location.origin || e.source !== window.parent || !e.data || e.data.shoresh !== 'coins') return;
+    state.coins = Number(e.data.balance) || 0;
+    PELE.on = e.data.on !== false;
+    document.documentElement.classList.toggle('no-pele', !PELE.on);
+    updateSaveStatsBadge();
+});
+if (!PELE.inFrame) document.documentElement.classList.add('no-pele');
 
 /**
  * Взвешенный подбор корней для текущего уровня:

@@ -81,7 +81,7 @@ function restartCurrentMiniGame() {
 
 function buyGameExtraTime() {
     if (!gameState.currentGame || gameState.currentGame === 'odd') return;
-    if (!spendCoins(15, 'Time freeze (+15 sec)')) return;
+    if (!spendCoins()) return;
     gameState.timeLeft = Math.min(120, gameState.timeLeft + 15);
     updateGameHUD();
 }
@@ -155,8 +155,8 @@ function updateGameHUD() {
 function finishMiniGame() {
     stopMiniGameTimer();
     const gType = gameState.currentGame;
-    const earnedCoins = Math.max(2, Math.floor(gameState.score / 10));
-    state.coins += earnedCoins;
+    // Pelecoin: +3 за первую игру каждого вида в этот день (страница сайта не даст второй раз)
+    const earnedCoins = gameState.score > 0 && shoreshEarn(`sh:g:${gType}:${todayKey()}`) ? 3 : 0;
 
     const prevBest = state.gameBestScores[gType] || 0;
     const isNewRecord = gameState.score > prevBest;
@@ -171,7 +171,7 @@ function finishMiniGame() {
     document.getElementById('gameover-title').textContent = isNewRecord ? 'New record!' : 'Great game!';
     document.getElementById('gameover-subtitle').textContent = `Difficulty level: ${LEVEL_META[state.level].name}`;
     document.getElementById('gameover-score').textContent = gameState.score;
-    document.getElementById('gameover-coins').textContent = `+${earnedCoins} coins`;
+    document.getElementById('gameover-coins').textContent = `+${earnedCoins} Pelecoin`;
     document.getElementById('gameover-best').textContent = state.gameBestScores[gType];
 }
 
