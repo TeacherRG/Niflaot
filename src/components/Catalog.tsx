@@ -1,4 +1,5 @@
 import { Fragment, Suspense, lazy, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { isAdmin } from '../admin/github';
 import { useI18n } from '../i18n';
 import { Slogan } from './Slogan';
 import { LESSONS, LESSON_GROUPS, cardsOnly, weekParsha, type Lesson } from '../lessons';
@@ -318,7 +319,8 @@ function CommunityTicker({ head }: { head: ReactNode }) {
       });
     else rows.push({ key: 'lead', main: <>🌍 {t('community.lead', { n: data.countriesTotal })}</>, sub: t('community.together') });
     if (data.visits)
-      for (const [k, label] of [['week', 'community.week'], ['today', 'community.today']] as const)
+      // «сегодня» и часы учёбы — только админу (владелец, 16.12.2026)
+      for (const [k, label] of (isAdmin() ? [['week', 'community.week'], ['today', 'community.today']] : [['week', 'community.week']]) as [ 'week' | 'today', 'community.week' | 'community.today'][])
         rows.push({
           key: k,
           main: (
@@ -328,7 +330,7 @@ function CommunityTicker({ head }: { head: ReactNode }) {
           ),
           sub: t(label),
         });
-    if (data.hours.all >= MIN_HOURS_SHOWN)
+    if (data.hours.all >= MIN_HOURS_SHOWN && isAdmin())
       rows.push({
         key: 'hours',
         main: (
