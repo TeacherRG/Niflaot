@@ -1,0 +1,241 @@
+{
+ "neviim": [
+  {
+   "ref": "judges 3:9",
+   "q": {
+    "ru": "Кем приходился Отниэль бен Кназ Калеву?",
+    "en": "How was Othniel son of Kenaz related to Caleb?",
+    "de": "In welcher Beziehung stand Otniel ben Kenas zu Kalew?"
+   },
+   "o": [
+    {
+     "ru": "Младшим братом",
+     "en": "His younger brother",
+     "de": "Sein jüngerer Bruder"
+    },
+    {
+     "ru": "Сыном",
+     "en": "His son",
+     "de": "Sein Sohn"
+    },
+    {
+     "ru": "Тестем",
+     "en": "His father-in-law",
+     "de": "Sein Schwiegervater"
+    },
+    {
+     "ru": "Старшим братом",
+     "en": "His elder brother",
+     "de": "Sein älterer Bruder"
+    }
+   ]
+  },
+  {
+   "ref": "judges 3:13",
+   "q": {
+    "ru": "Какой город захватил Эглон? По словам Раши, это…",
+    "en": "Which city did Eglon occupy? According to Rashi, it is…",
+    "de": "Welche Stadt nahm Eglon ein? Nach Raschi ist das…"
+   },
+   "o": [
+    {
+     "ru": "Йерихо — Город пальм",
+     "en": "Yericho — the City of Palms",
+     "de": "Jericho – die Palmenstadt"
+    },
+    {
+     "ru": "Хеврон",
+     "en": "Hebron",
+     "de": "Chewron"
+    },
+    {
+     "ru": "Бейт-Эль",
+     "en": "Bethel",
+     "de": "Bet-El"
+    },
+    {
+     "ru": "Гилгал",
+     "en": "Gilgal",
+     "de": "Gilgal"
+    }
+   ]
+  },
+  {
+   "ref": "judges 3:16",
+   "q": {
+    "ru": "Почему Эґуд привесил меч на правое бедро, по словам Мецудат Давид?",
+    "en": "According to Metzudat David, why did Ehud gird the dagger on his right thigh?",
+    "de": "Warum gürtete Ehud das Schwert nach Mezudat David an den rechten Oberschenkel?"
+   },
+   "o": [
+    {
+     "ru": "Он был левшой и брал меч левой рукой",
+     "en": "He was left-handed and grasped it with his left hand",
+     "de": "Er war Linkshänder und griff es mit der linken Hand"
+    },
+    {
+     "ru": "Так носили мечи в Моаве",
+     "en": "That was how swords were worn in Moab",
+     "de": "So trug man in Moaw Schwerter"
+    },
+    {
+     "ru": "Чтобы спрятать дань",
+     "en": "To hide the tribute",
+     "de": "Um die Abgabe zu verstecken"
+    },
+    {
+     "ru": "Левое бедро было ранено",
+     "en": "His left thigh was wounded",
+     "de": "Sein linker Oberschenkel war verwundet"
+    }
+   ]
+  },
+  {
+   "ref": "judges 3:14",
+   "q": {
+    "ru": "Сколько лет сыны Израиля служили Эглону, царю Моава?",
+    "en": "For how many years were the Israelites subject to King Eglon of Moab?",
+    "de": "Wie viele Jahre dienten die Kinder Israel Eglon, dem König von Moaw?"
+   },
+   "o": [
+    {
+     "ru": "Восемнадцать",
+     "en": "Eighteen",
+     "de": "Achtzehn"
+    },
+    {
+     "ru": "Сорок",
+     "en": "Forty",
+     "de": "Vierzig"
+    },
+    {
+     "ru": "Восемь",
+     "en": "Eight",
+     "de": "Acht"
+    },
+    {
+     "ru": "Двадцать",
+     "en": "Twenty",
+     "de": "Zwanzig"
+    }
+   ]
+  }
+ ],
+ "ketuvim": [
+  {
+   "ref": "psalms 41:7",
+   "q": {
+    "ru": "Что, по словам Мецудат Давид, делал тот, кто приходил навестить больного?",
+    "en": "According to Metzudat David, what did the one who came to visit do?",
+    "de": "Was tat nach Mezudat David derjenige, der zu Besuch kam?"
+   },
+   "o": [
+    {
+     "ru": "Утешал устами, а выйдя, рассказывал злое",
+     "en": "He comforted with his mouth but spoke evil once outside",
+     "de": "Er tröstete mit dem Mund, erzählte draußen aber Böses"
+    },
+    {
+     "ru": "Молился о его выздоровлении",
+     "en": "He prayed for his recovery",
+     "de": "Er betete für seine Genesung"
+    },
+    {
+     "ru": "Приносил ему хлеб",
+     "en": "He brought him bread",
+     "de": "Er brachte ihm Brot"
+    },
+    {
+     "ru": "Молча сидел рядом",
+     "en": "He sat beside him in silence",
+     "de": "Er saß schweigend bei ihm"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 41:10",
+   "q": {
+    "ru": "Что значит «акев» в этом стихе, по словам Раши?",
+    "en": "According to Rashi, what does \"akev\" mean in this verse?",
+    "de": "Was bedeutet „akew“ in diesem Vers nach Raschi?"
+   },
+   "o": [
+    {
+     "ru": "Засада",
+     "en": "An ambush",
+     "de": "Ein Hinterhalt"
+    },
+    {
+     "ru": "Пята",
+     "en": "A heel",
+     "de": "Eine Ferse"
+    },
+    {
+     "ru": "Награда",
+     "en": "A reward",
+     "de": "Ein Lohn"
+    },
+    {
+     "ru": "Хлеб",
+     "en": "Bread",
+     "de": "Brot"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 41:12",
+   "q": {
+    "ru": "По чему Давид узнает, что Всевышний благоволит к нему?",
+    "en": "By what will David know that G-d is pleased with him?",
+    "de": "Woran erkennt David, dass G-tt Gefallen an ihm hat?"
+   },
+   "o": [
+    {
+     "ru": "Враг не будет ликовать над ним",
+     "en": "His enemy will not shout in triumph over him",
+     "de": "Sein Feind wird nicht über ihn jubeln"
+    },
+    {
+     "ru": "Друзья придут его навестить",
+     "en": "His friends will come to visit him",
+     "de": "Seine Freunde werden ihn besuchen"
+    },
+    {
+     "ru": "Он получит много хлеба",
+     "en": "He will receive much bread",
+     "de": "Er wird viel Brot bekommen"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 41:14",
+   "q": {
+    "ru": "За что, по словам Мецудат Давид, Давид благодарит Б-га в этом стихе?",
+    "en": "According to Metzudat David, what does David thank G-d for in this verse?",
+    "de": "Wofür dankt David G-tt in diesem Vers nach Mezudat David?"
+   },
+   "o": [
+    {
+     "ru": "За то, что Он вложил в него дух говорить эту книгу",
+     "en": "For placing in him the spirit to speak this book",
+     "de": "Dafür, dass Er ihm den Geist gab, dieses Buch zu sprechen"
+    },
+    {
+     "ru": "За победу над Эглоном",
+     "en": "For the victory over Eglon",
+     "de": "Für den Sieg über Eglon"
+    },
+    {
+     "ru": "За царство над Израилем",
+     "en": "For the kingship over Israel",
+     "de": "Für das Königtum über Israel"
+    },
+    {
+     "ru": "За богатство",
+     "en": "For wealth",
+     "de": "Für Reichtum"
+    }
+   ]
+  }
+ ]
+}

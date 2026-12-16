@@ -1,0 +1,211 @@
+{
+ "neviim": [
+  {
+   "ref": "judges 2:1",
+   "q": {
+    "ru": "Кто, по словам Раши («Седер олам»), был ангелом Г-спода, пришедшим в Бохим?",
+    "en": "According to Rashi (Seder Olam), who was the angel of the L-rd who came to Bochim?",
+    "de": "Wer war nach Raschi („Seder Olam“) der Engel des Ewigen, der nach Bochim kam?"
+   },
+   "o": [
+    {
+     "ru": "Пинхас",
+     "en": "Pinchas",
+     "de": "Pinchas"
+    },
+    {
+     "ru": "Калев",
+     "en": "Caleb",
+     "de": "Kalew"
+    },
+    {
+     "ru": "Отниэль",
+     "en": "Othniel",
+     "de": "Otniel"
+    },
+    {
+     "ru": "Элазар",
+     "en": "Eleazar",
+     "de": "Elasar"
+    }
+   ]
+  },
+  {
+   "ref": "judges 2:5",
+   "q": {
+    "ru": "Почему место назвали Бохим?",
+    "en": "Why was the place named Bochim?",
+    "de": "Warum nannte man den Ort Bochim?"
+   },
+   "o": [
+    {
+     "ru": "Из-за плача народа",
+     "en": "Because of the people's weeping",
+     "de": "Wegen des Weinens des Volkes"
+    },
+    {
+     "ru": "Там был похоронен Йеґошуа",
+     "en": "Joshua was buried there",
+     "de": "Dort wurde Jehoschua begraben"
+    },
+    {
+     "ru": "Там стоял Ковчег Завета",
+     "en": "The Ark of the Covenant stood there",
+     "de": "Dort stand die Lade des Bundes"
+    }
+   ]
+  },
+  {
+   "ref": "judges 2:9",
+   "q": {
+    "ru": "Почему, по словам Раши, место погребения Йеґошуа называется Тимнат-Херес?",
+    "en": "According to Rashi, why is Joshua's burial place called Timnath-heres?",
+    "de": "Warum heißt Jehoschuas Grabstätte nach Raschi Timnat-Cheres?"
+   },
+   "o": [
+    {
+     "ru": "На его могиле поставили изображение солнца",
+     "en": "A likeness of the sun was placed on his grave",
+     "de": "Auf sein Grab stellte man ein Bild der Sonne"
+    },
+    {
+     "ru": "Там делали глиняную посуду",
+     "en": "Clay vessels were made there",
+     "de": "Dort stellte man Tongefäße her"
+    },
+    {
+     "ru": "Там стоял жертвенник",
+     "en": "An altar stood there",
+     "de": "Dort stand ein Altar"
+    }
+   ]
+  },
+  {
+   "ref": "judges 2:10",
+   "q": {
+    "ru": "Каким было поколение, поднявшееся после поколения Йеґошуа?",
+    "en": "What was the generation that arose after Joshua's generation like?",
+    "de": "Wie war die Generation, die nach der Generation Jehoschuas aufkam?"
+   },
+   "o": [
+    {
+     "ru": "Оно не знало Г-спода и Его дел для Израиля",
+     "en": "It did not know the L-rd or His deeds for Israel",
+     "de": "Sie kannte den Ewigen und Seine Taten für Israel nicht"
+    },
+    {
+     "ru": "Оно изгнало всех кнаанеев",
+     "en": "It drove out all the Canaanites",
+     "de": "Sie vertrieb alle Kenaaniter"
+    },
+    {
+     "ru": "Оно построило Храм",
+     "en": "It built the Temple",
+     "de": "Sie baute den Tempel"
+    }
+   ]
+  }
+ ],
+ "ketuvim": [
+  {
+   "ref": "psalms 40:4",
+   "q": {
+    "ru": "Какую «новую песнь», по словам Раши, Г-сподь вложил в уста Израиля?",
+    "en": "According to Rashi, what is the “new song” the L-rd put into Israel's mouth?",
+    "de": "Welches „neue Lied“ legte der Ewige Israel nach Raschi in den Mund?"
+   },
+   "o": [
+    {
+     "ru": "Песнь у моря",
+     "en": "The Song of the Sea",
+     "de": "Das Lied am Meer"
+    },
+    {
+     "ru": "Песнь Давида при освящении Храма",
+     "en": "David's song at the dedication of the Temple",
+     "de": "Davids Lied bei der Einweihung des Tempels"
+    },
+    {
+     "ru": "Песнь Дворы",
+     "en": "The Song of Deborah",
+     "de": "Das Lied Dworas"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 40:3",
+   "q": {
+    "ru": "Что такое «гибельная яма», по словам Раши?",
+    "en": "According to Rashi, what is the “miry pit”?",
+    "de": "Was ist nach Raschi die „Grube des Verderbens“?"
+   },
+   "o": [
+    {
+     "ru": "Египетская тюрьма и шум моря",
+     "en": "The prison of Egypt and the roar of the sea",
+     "de": "Das Gefängnis Ägyptens und das Tosen des Meeres"
+    },
+    {
+     "ru": "Яма, куда бросили Йосефа",
+     "en": "The pit into which Joseph was thrown",
+     "de": "Die Grube, in die Josef geworfen wurde"
+    },
+    {
+     "ru": "Пещера, где скрывался Давид",
+     "en": "The cave where David hid",
+     "de": "Die Höhle, in der sich David versteckte"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 40:5",
+   "q": {
+    "ru": "Кто назван счастливым?",
+    "en": "Who is called happy?",
+    "de": "Wer wird glücklich genannt?"
+   },
+   "o": [
+    {
+     "ru": "Тот, кто сделал Г-спода своей опорой",
+     "en": "The man who makes the L-rd his trust",
+     "de": "Der Mann, der den Ewigen zu seinem Vertrauen macht"
+    },
+    {
+     "ru": "Тот, кто обратился к надменным",
+     "en": "The one who turns to the arrogant",
+     "de": "Wer sich den Hochmütigen zuwendet"
+    },
+    {
+     "ru": "Тот, у кого много богатства",
+     "en": "The one who has much wealth",
+     "de": "Wer viel Reichtum hat"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 40:6",
+   "q": {
+    "ru": "Почему, по словам Раши, Израиль задержался в пустыне на сорок лет?",
+    "en": "According to Rashi, why was Israel kept in the desert for forty years?",
+    "de": "Warum wurde Israel nach Raschi vierzig Jahre in der Wüste aufgehalten?"
+   },
+   "o": [
+    {
+     "ru": "Эмореи вырубили деревья и опустошили свою землю",
+     "en": "The Amorites had cut down the trees and laid waste their land",
+     "de": "Die Emoriter hatten die Bäume gefällt und ihr Land verwüstet"
+    },
+    {
+     "ru": "Не хватало воды для пути",
+     "en": "There was not enough water for the journey",
+     "de": "Es gab nicht genug Wasser für den Weg"
+    },
+    {
+     "ru": "Моше ещё не закончил писать Тору",
+     "en": "Moshe had not yet finished writing the Torah",
+     "de": "Mosche hatte die Tora noch nicht fertig geschrieben"
+    }
+   ]
+  }
+ ]
+}
