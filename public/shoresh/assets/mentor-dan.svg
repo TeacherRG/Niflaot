@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88" fill="none">
+  <rect width="88" height="88" rx="24" fill="#F2E7D5"/>
+  <circle cx="44" cy="40" r="24" fill="#E8D5B7" opacity="0.55"/>
+  <path d="M18 82 C20 62, 68 62, 70 82 Z" fill="#C2593F"/>
+  <path d="M36 63 L44 77 L52 63 Z" fill="#F8F6F1"/>
+  <rect x="39" y="45" width="10" height="12" rx="4" fill="#D5A284"/>
+  <ellipse cx="44" cy="36" rx="14.5" ry="16" fill="#DFB093"/>
+  <ellipse cx="29" cy="37" rx="3" ry="5" fill="#D5A284"/>
+  <ellipse cx="59" cy="37" rx="3" ry="5" fill="#D5A284"/>
+  <path d="M29.5 33 C29.5 22, 58.5 22, 58.5 33 C56 27, 32 27, 29.5 33 Z" fill="#2E2623"/>
+  <path d="M29.5 32 C28.5 36, 30 40, 31 42 C31.5 36, 32.5 33, 33.5 31 Z" fill="#2E2623"/>
+  <path d="M58.5 32 C59.5 36, 58 40, 57 42 C56.5 36, 55.5 33, 54.5 31 Z" fill="#2E2623"/>
+  <!-- Кипа -->
+  <path d="M34 21.5 C37 15, 51 15, 54 21.5 C49 23.5, 39 23.5, 34 21.5 Z" fill="#26547C"/>
+  <path d="M36.5 19.5 Q44 17.5 51.5 19.5" stroke="#E9C46A" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+  <path d="M35.5 32.5 Q38.5 31 41.5 32.5" stroke="#2E2623" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M46.5 32.5 Q49.5 31 52.5 32.5" stroke="#2E2623" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="38.5" cy="35.5" r="1.8" fill="#1F2421"/>
+  <circle cx="49.5" cy="35.5" r="1.8" fill="#1F2421"/>
+  <path d="M44 34 L42.8 40.5 L45.3 41" stroke="#B68062" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M39.5 44 Q44 47 48.5 44" stroke="#7A4936" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+  <!-- Борода -->
+  <path d="M30 39 C29.5 51, 35 58, 44 58 C53 58, 58.5 51, 58 39 C56.5 45, 52.5 48.5, 48.5 49.5 C46 47.5, 42 47.5, 39.5 49.5 C35.5 48.5, 31.5 45, 30 39 Z" fill="#3A2F2B"/>
+</svg>
