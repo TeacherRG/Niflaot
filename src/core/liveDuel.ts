@@ -23,9 +23,10 @@ export async function loadDuelDecks(adults: boolean): Promise<DeckInfo[]> {
   const all = (await res.json()) as DeckInfo[];
   const today = new Date().toLocaleDateString('sv');
   const books = (d: DeckInfo) => d.kind !== 'books' || (d.id === 'books-kids') === !adults;
-  // the children: the Torah, their books, letters, gematria and the easy words
-  const kids = (d: DeckInfo) => ['torah', 'books', 'letters', 'gematria'].includes(d.kind) || d.id === 'words-1';
-  return all.filter((d) => (adults || kids(d)) && books(d) && (!d.from || d.from <= today)).reverse();
+  // the children: the Torah, their books, gematria and the words of all three levels
+  const kids = (d: DeckInfo) => ['torah', 'books', 'gematria', 'words'].includes(d.kind);
+  // no letters theme in «Правда или ложь» (owner, 16.12.2026: «убери буквы»; the deck stays for «Викторина вместе»)
+  return all.filter((d) => d.kind !== 'letters' && (adults || kids(d)) && books(d) && (!d.from || d.from <= today)).reverse();
 }
 
 /** Колода целиком — для игры на этом устройстве. */

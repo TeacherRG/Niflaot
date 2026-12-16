@@ -51,8 +51,21 @@ export const WORD_LEVELS = [
 
 /** a translation fit for an option: not a note («(указывает…)»), short, in all three languages */
 const usable = (id: string) => (['ru', 'en', 'de'] as Lang[]).every((l) => { const t = TR[l][id]; return !!t && !t.startsWith('(') && t.length <= 70; });
-/** two translations that contain one another («сказать» / «сказать, говорить») can't stand side by side */
-const alike = (a: string, b: string) => a.includes(b) || b.includes(a);
+/** the meaning words of a translation: no notes in brackets, no short or helper words */
+const STOP = new Set(['быть', 'того', 'тоже', 'very', 'make', 'have', 'sein', 'eine', 'einen', 'sich', 'machen', 'haben']);
+const meaningWords = (t: string) =>
+  t.toLowerCase().replace(/\([^)]*\)/g, ' ').split(/[^\p{L}]+/u).map((x) => x.replace(/^to$/, '')).filter((x) => x.length >= 4 && !STOP.has(x));
+/** two words share a stem: «гнев» / «гнева», «anger» / «angry», «Zorn» / «Zornes» */
+const stem = (a: string, b: string) => {
+  let n = 0;
+  while (n < a.length && n < b.length && a[n] === b[n]) n++;
+  return n >= 4 && n >= Math.min(a.length, b.length) - 2;
+};
+/**
+ * two translations too close in meaning to stand side by side (owner, 16.12.2026: כעס «досада; гнев» beside חרון «ярость, жар
+ * гнева» — «слишком похожие»): one contains the other, or they share a meaning word
+ */
+const alike = (a: string, b: string) => a.includes(b) || b.includes(a) || meaningWords(a).some((x) => meaningWords(b).some((y) => stem(x, y)));
 
 export function wordQuestions(level: (typeof WORD_LEVELS)[number], lang: Lang, ui: Record<string, unknown>): QuizQuestion[] {
   const all = (WORDS as unknown as { words: Word[] }).words;
@@ -65,6 +78,8 @@ export function wordQuestions(level: (typeof WORD_LEVELS)[number], lang: Lang, u
     for (const x of mixed(pool, `${level.id}:${w.id}`)) {
       if (others.length === 3) break;
       if (x.id === w.id || x.pos !== w.pos || headOf(x) === headOf(w)) continue;
+      // one root — one family of meanings (כַּעַס / כָּעַס), never side by side
+      if (x.root && [w, ...others].some((y) => y.root === x.root)) continue;
       if ((['ru', 'en', 'de'] as Lang[]).some((l) => [w, ...others].some((y) => alike(TR[l][y.id], TR[l][x.id])))) continue;
       others.push(x);
     }
