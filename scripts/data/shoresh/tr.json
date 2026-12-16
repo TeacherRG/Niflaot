@@ -8174,5 +8174,25 @@
  "-ия (место)": {
   "en": "-iya (place)",
   "de": "-ija (Ort)"
+ },
+ "Чтобы поставить букву в нужное место: перетащите её прямо в ячейку — или нажмите на пустую ячейку, а потом на букву в палитре": {
+  "en": "To put a letter in the right place: drag it straight into the slot — or tap an empty slot, then the letter in the palette",
+  "de": "So kommt ein Buchstabe an die richtige Stelle: zieh ihn direkt ins Feld — oder tippe auf ein leeres Feld und dann auf den Buchstaben in der Palette"
+ },
+ "Между буквами корня ставятся только ו или י — «": {
+  "en": "Only ו or י go between the root letters — «",
+  "de": "Zwischen die Wurzelbuchstaben kommen nur ו oder י — «"
+ },
+ "» сюда не встанет.": {
+  "en": "» cannot go here.",
+  "de": "» passt hier nicht hin."
+ },
+ "» не бывает приставкой — возьмите её из палитры «Приставки».": {
+  "en": "» is not a prefix — take one from the «Prefixes» palette.",
+  "de": "» ist keine Vorsilbe — nimm eine aus der Palette «Vorsilben»."
+ },
+ "» не бывает окончанием — возьмите его из палитры «Окончания».": {
+  "en": "» is not an ending — take one from the «Endings» palette.",
+  "de": "» ist keine Endung — nimm eine aus der Palette «Endungen»."
  }
 }

@@ -350,7 +350,7 @@
                             <div dir="rtl" class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 my-1">
                                 <!-- СЛОТ 1: ПРИСТАВКА -->
                                 <div id="slot-prefix"
-                                     ondragover="allowDrop(event)"
+                                     ondragover="allowDrop(event)" ondragleave="leaveDrop(event)"
                                      ondrop="handleDrop(event, 'prefix')"
                                      onclick="clearSingleSlot('prefix')"
                                      class="w-20 sm:w-24 h-24 sm:h-28 rounded-2xl border-2 border-dashed border-[#26547C]/40 bg-white flex flex-col items-center justify-center cursor-pointer hover:border-[#26547C] transition relative group">
@@ -373,7 +373,7 @@
 
                                     <!-- СЛОТ ВСТАВКИ 1 -->
                                     <div id="slot-infix1"
-                                         ondragover="allowDrop(event)"
+                                         ondragover="allowDrop(event)" ondragleave="leaveDrop(event)"
                                          ondrop="handleDrop(event, 'infix1')"
                                          onclick="clearSingleSlot('infix1')"
                                          class="w-10 sm:w-12 h-20 rounded-xl border-2 border-dashed border-[#2E6F52]/40 bg-[#E9F3EE]/50 flex flex-col items-center justify-center cursor-pointer hover:border-[#2E6F52] transition">
@@ -391,7 +391,7 @@
 
                                     <!-- СЛОТ ВСТАВКИ 2 -->
                                     <div id="slot-infix2"
-                                         ondragover="allowDrop(event)"
+                                         ondragover="allowDrop(event)" ondragleave="leaveDrop(event)"
                                          ondrop="handleDrop(event, 'infix2')"
                                          onclick="clearSingleSlot('infix2')"
                                          class="w-10 sm:w-12 h-20 rounded-xl border-2 border-dashed border-[#2E6F52]/40 bg-[#E9F3EE]/50 flex flex-col items-center justify-center cursor-pointer hover:border-[#2E6F52] transition">
@@ -418,7 +418,7 @@
 
                                 <!-- СЛОТ 4: ОКОНЧАНИЕ -->
                                 <div id="slot-suffix"
-                                     ondragover="allowDrop(event)"
+                                     ondragover="allowDrop(event)" ondragleave="leaveDrop(event)"
                                      ondrop="handleDrop(event, 'suffix')"
                                      onclick="clearSingleSlot('suffix')"
                                      class="w-20 sm:w-24 h-24 sm:h-28 rounded-2xl border-2 border-dashed border-[#B8741E]/40 bg-white flex flex-col items-center justify-center cursor-pointer hover:border-[#B8741E] transition relative group">
@@ -429,6 +429,9 @@
                             </div>
 
                             <div class="text-center text-[11px] text-[#5B615D] mt-3">
+                                So kommt ein Buchstabe an die richtige Stelle: zieh ihn direkt ins Feld — oder tippe auf ein leeres Feld und dann auf den Buchstaben in der Palette
+                            </div>
+                            <div class="text-center text-[11px] text-[#5B615D] mt-1">
                                 Tipp für schwache Wurzeln (חפ״ן / ע״ו / ל״ה): Klick auf den Wurzelbuchstaben im Rahmen, wenn er wegfällt
                             </div>
                             <div class="mt-3 pt-3 border-t border-[#E5DFD2] flex flex-wrap items-center justify-center gap-2">

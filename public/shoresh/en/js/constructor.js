@@ -273,17 +273,59 @@ function toggleRootDrop(charIndex) {
     if (state.mode === 'tutorial') checkTutorialStepProgress();
 }
 
-function selectMorpheme(slotType, value) {
-    state.slots[slotType] = (state.slots[slotType] === value) ? '' : value;
+// Какие морфемы можно поставить в ячейку: в середину корня — только ו или י,
+// в начало — приставки, в конец — окончания.
+function slotAccepts(slot, value) {
+    if (slot === 'prefix') return PALETTE_PREFIXES.some(m => m.val === value);
+    if (slot === 'suffix') return PALETTE_SUFFIXES.some(m => m.val === value);
+    if (slot === 'infix1') return PALETTE_INFIX1.some(m => m.val === value);
+    if (slot === 'infix2') return PALETTE_INFIX2.some(m => m.val === value);
+    return false;
+}
+
+function refuseSlot(slot, value) {
+    const msg = slot.startsWith('infix')
+        ? 'Only ו or י go between the root letters — «' + value + '» cannot go here.'
+        : slot === 'prefix'
+            ? '«' + value + '» is not a prefix — take one from the «Prefixes» palette.'
+            : '«' + value + '» is not an ending — take one from the «Endings» palette.';
+    showToast(msg, 'error');
+}
+
+// Ячейка, выбранная нажатием: следующая нажатая морфема встанет в неё.
+function setTargetSlot(slot) {
+    state.targetSlot = slot;
+    ['prefix', 'infix1', 'infix2', 'suffix'].forEach(s => {
+        const el = document.getElementById('slot-' + s);
+        if (el) el.classList.toggle('slot-target', s === slot);
+    });
+}
+
+function placeMorpheme(slot, value) {
+    state.slots[slot] = (state.slots[slot] === value) ? '' : value;
+    setTargetSlot(null);
     renderWorkspace();
     if (state.mode === 'tutorial') checkTutorialStepProgress();
+}
+
+function selectMorpheme(slotType, value) {
+    const target = state.targetSlot;
+    if (target && target !== slotType) {
+        if (slotAccepts(target, value)) return placeMorpheme(target, value);
+        refuseSlot(target, value);
+        return;
+    }
+    placeMorpheme(slotType, value);
 }
 
 function clearSingleSlot(slotType) {
     if (state.slots[slotType]) {
         state.slots[slotType] = '';
+        setTargetSlot(null);
         renderWorkspace();
         if (state.mode === 'tutorial') checkTutorialStepProgress();
+    } else {
+        setTargetSlot(state.targetSlot === slotType ? null : slotType);
     }
 }
 
@@ -295,6 +337,7 @@ function selectVowelScheme(schemeId) {
 
 function resetSlots() {
     state.slots = { prefix: '', infix1: '', infix2: '', suffix: '', dropped1: false, dropped2: false, dropped3: false, dropped4: false, scheme: 'paal_past' };
+    setTargetSlot(null);
     renderVowelSchemeButtons();
     renderWorkspace();
 }
@@ -309,18 +352,25 @@ function allowDrop(ev) {
     ev.currentTarget.classList.add('slot-active');
 }
 
+function leaveDrop(ev) {
+    ev.currentTarget.classList.remove('slot-active');
+}
+
+// Морфема встаёт туда, куда её бросили, а не в ячейку своей палитры.
 function handleDrop(ev, targetSlot) {
     ev.preventDefault();
     ev.currentTarget.classList.remove('slot-active');
-    if (state.draggedItem) {
-        if (state.draggedItem.type === targetSlot || (targetSlot.startsWith('infix') && state.draggedItem.type.startsWith('infix'))) {
-            state.slots[targetSlot] = state.draggedItem.val;
-        } else {
-            state.slots[state.draggedItem.type] = state.draggedItem.val;
-        }
-        renderWorkspace();
-        if (state.mode === 'tutorial') checkTutorialStepProgress();
+    const item = state.draggedItem;
+    state.draggedItem = null;
+    if (!item) return;
+    if (!slotAccepts(targetSlot, item.val)) {
+        refuseSlot(targetSlot, item.val);
+        return;
     }
+    state.slots[targetSlot] = item.val;
+    setTargetSlot(null);
+    renderWorkspace();
+    if (state.mode === 'tutorial') checkTutorialStepProgress();
 }
 
 function renderWorkspace() {
