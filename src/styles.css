@@ -6447,3 +6447,4 @@ html:has(.zip-play) .top{flex:none}
 .listen:not(.on) .tk-listen-list,.listen:not(.on) .tk-info-list{inset-inline-start:0;inset-inline-end:auto}
 .tk-info-btn span{display:inline!important;font-family:system-ui,sans-serif}
 @media (max-width:420px){.tk-listen-btn svg{display:none}.tk-listen-btn{padding-inline:9px;gap:4px}.listen:not(.on) .listen-go{padding-inline:12px}.listen:not(.on){gap:6px}}
+html.tabbed:has(.tabbar.adults) .tk-print-menu{display:none}

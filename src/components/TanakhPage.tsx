@@ -434,7 +434,7 @@ function PrintMenu({ other, both, setBoth }: { other: Section; both: boolean; se
   const close = useCallback(() => setOpen(false), []);
   useDismiss(open, root, close);
   return (
-    <div className="tk-print" ref={root}>
+    <div className="tk-print tk-print-menu" ref={root}>
       <button type="button" className="lang-btn tk-print-btn" aria-label={t('print.button')} aria-haspopup="true" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
         <Icon name="print" size={17} />
         <span>{t('print.button')}</span>
@@ -698,7 +698,6 @@ export function TanakhPage({ section, date }: { section: Section; date?: string 
       <div className={`wrap tk${mode === 'grammar' ? ' tk-gr' : ''}`}>
         <article>
           <TanakhMasthead title={title} he={SECTION_HE[section]} route={`${section}/${day.date}`} date={day.date} />
-          <p className="wing-tag adults no-print">{t('wing.adults')}</p>
           <nav className="tk-tabs no-print" aria-label={t('tanakh.sectionsLabel')}>
             {(['neviim', 'ketuvim'] as const).map((s) => (
               <a key={s} href={`#/${s}/${day.date}`} className={s === section ? 'on' : undefined} aria-current={s === section ? 'page' : undefined}>
@@ -759,6 +758,7 @@ export function TanakhPage({ section, date }: { section: Section; date?: string 
               <Icon name="search" size={17} />
               <span>{t('search.short')}</span>
             </a>
+            {/* на телефоне «Печать» — в нижней панели (владелец, 16.12.2026: «она и так есть внизу») */}
             {sec && <PrintMenu other={other} both={printBoth} setBoth={setPrintBoth} />}
           </div>
           {missing && <p className="tk-note">{t(want === 'de' ? 'tanakh.deMissing' : 'tanakh.ruMissing')}</p>}
