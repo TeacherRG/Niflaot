@@ -200,28 +200,35 @@ body {
 .alc-skip { grid-area: s; justify-self: start; min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #D9D4C7; background: #fff; color: #1A1D1B; font-size: 14px; font-weight: 700; }
 @media (min-width: 560px) { .alc-head { grid-template-columns: 1fr auto auto; grid-template-areas: "m c s"; } }
 
-.alc-board { background: #141A2E; border-radius: 18px; padding: 16px 12px 12px; color: #fff; text-align: center; }
+.alc-board { background: #FFFDF7; border: 1px solid #E5DFD2; border-radius: 18px; padding: 16px 12px 12px; color: #1A1D1B; text-align: center; box-shadow: 0 1px 3px #0000000d; }
 .alc-row { display: flex; justify-content: center; align-items: center; gap: 4px; flex-wrap: nowrap; }
-.alc-letter { font-family: 'Frank Ruhl Libre', serif; font-weight: 900; font-size: clamp(34px, 11vw, 48px); line-height: 1; color: #F3C969; padding: 0 2px; }
+.alc-letter { font-family: 'Frank Ruhl Libre', serif; font-weight: 900; font-size: clamp(34px, 11vw, 48px); line-height: 1; color: #1A1D1B; padding: 0 2px; }
 .alc-slot { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 44px; border-radius: 10px; border: 2px dashed; font-family: 'Frank Ruhl Libre', serif; font-weight: 800; font-size: 28px; line-height: 1; padding: 0 4px; background: transparent; }
-.alc-slot.alc-pre { border-color: #6FA0D2; color: #9CC3EC; }
-.alc-slot.alc-ins { border-color: #63C08F; color: #8EE0B5; min-width: 16px; }
-.alc-slot.alc-suf { border-color: #E2A54A; color: #F4C784; }
-.alc-slot.on { border-style: solid; min-width: 40px; background: #ffffff14; cursor: pointer; }
-.alc-legend { margin-top: 10px; font-size: 12px; color: #B9C0D4; display: flex; justify-content: center; gap: 4px 10px; flex-wrap: wrap; }
+.alc-slot.alc-pre { border-color: #7FA6CF; color: var(--pre); }
+.alc-slot.alc-ins { border-color: #7DBE9A; color: var(--ins); min-width: 16px; }
+.alc-slot.alc-suf { border-color: #D9A95E; color: var(--suf); }
+.alc-slot.on { border-style: solid; min-width: 40px; cursor: pointer; }
+.alc-slot.alc-pre.on { background: var(--pre-bg); } .alc-slot.alc-ins.on { background: var(--ins-bg); } .alc-slot.alc-suf.on { background: var(--suf-bg); }
+.alc-legend { margin-top: 10px; font-size: 12px; color: #5B6461; display: flex; justify-content: center; gap: 4px 10px; flex-wrap: wrap; }
 .alc-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-inline-end: 4px; vertical-align: -1px; }
-.alc-legend i.alc-pre { background: #6FA0D2; } .alc-legend i.alc-ins { background: #63C08F; } .alc-legend i.alc-suf { background: #E2A54A; }
-.alc-word { margin-top: 10px; padding-top: 10px; border-top: 1px solid #ffffff1f; display: flex; align-items: center; justify-content: center; gap: 12px; }
-.alc-word > span { font-family: 'Frank Ruhl Libre', serif; font-weight: 800; font-size: 32px; line-height: 1.2; color: #fff; }
-.alc-c-pre { color: #9CC3EC; } .alc-c-ins { color: #8EE0B5; } .alc-c-suf { color: #F4C784; }
+.alc-legend i.alc-pre { background: var(--pre); } .alc-legend i.alc-ins { background: var(--ins); } .alc-legend i.alc-suf { background: var(--suf); }
+.alc-word { margin-top: 10px; padding-top: 10px; border-top: 1px solid #EFEAE0; display: flex; align-items: center; justify-content: center; gap: 12px; }
+.alc-word > span { font-family: 'Frank Ruhl Libre', serif; font-weight: 800; font-size: 32px; line-height: 1.2; color: #1A1D1B; }
+.alc-c-pre { color: var(--pre); } .alc-c-ins { color: var(--ins); } .alc-c-suf { color: var(--suf); }
 .alc-say { width: 44px; height: 44px; border-radius: 12px; background: #2E6BD6; color: #fff; display: inline-flex; align-items: center; justify-content: center; flex: none; }
 
-.alc-pal { display: flex; flex-direction: column; gap: 10px; }
+.alc-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.alc-tab { min-height: 44px; border-radius: 12px; border: 2px solid transparent; background: #EFECE4; color: #5B6461; font-size: 14px; font-weight: 800; }
+.alc-tab.alc-pre.on { background: var(--pre-bg); border-color: var(--pre); color: var(--pre); }
+.alc-tab.alc-ins.on { background: var(--ins-bg); border-color: var(--ins); color: var(--ins); }
+.alc-tab.alc-suf.on { background: var(--suf-bg); border-color: var(--suf); color: var(--suf); }
+.alc-pal { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; border-radius: 14px; direction: ltr; }
+.alc-pal::-webkit-scrollbar { display: none; }
+.alc-pal > .alc-sec { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
 .alc-sec { border-radius: 14px; padding: 10px; }
 .alc-sec.alc-pre { background: var(--pre-bg); } .alc-sec.alc-ins { background: var(--ins-bg); } .alc-sec.alc-suf { background: var(--suf-bg); }
-.alc-sec h4 { margin: 0 0 8px; font-size: 15px; font-weight: 800; }
+.alc-sec h4 { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: #5B6461 !important; }
 .alc-sec.alc-pre h4 { color: var(--pre); } .alc-sec.alc-ins h4 { color: var(--ins); } .alc-sec.alc-suf h4 { color: var(--suf); }
-.alc-sec h4 small { font-size: 12px; font-weight: 600; color: #5B6461; margin-inline-start: 4px; }
 .alc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .alc-chip { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; min-width: 52px; min-height: 48px; padding: 4px 8px; border-radius: 10px; background: #fff; border: 1px solid; cursor: pointer; }
 .alc-chip-he { font-family: 'Frank Ruhl Libre', serif; font-weight: 800; font-size: 22px; line-height: 1.1; direction: rtl; }
@@ -242,3 +249,49 @@ body {
 .alc-w { padding: 6px 10px; border-radius: 10px; background: #EFECE4; color: #5B6461; font-size: 13px; font-weight: 600; }
 .alc-w.done { background: var(--ins-bg); color: #1E4A37; font-weight: 700; min-height: 36px; }
 .alc-w.done .hebrew-font { font-size: 17px; margin-inline-end: 4px; }
+
+/* ================= Светлые панели вместо чёрных (владелец, 16.12.2026: «везде убери чёрный фон») ================= */
+.sh-panel { background: #FFFDF7; border: 1px solid #E5DFD2; color: #1F2421; }
+.sh-panel-label { color: #6B6658; }
+.sh-panel-word { background: #F8F6F1; border: 1px solid #E5DFD2; color: #1F2421; }
+.sh-pele { background: #FCF3E6; border: 1px solid #EBD9B8; color: #1F2421; }
+.sh-pele-n { color: #9A6512; }
+
+/* ================= «Морфемная змейка» — на весь экран, светлое поле ================= */
+html.snk-on, html.snk-on body { overflow: hidden; }
+.snk { position: fixed; inset: 0; z-index: 40; background: #F8F6F1; display: flex; flex-direction: column; gap: 8px;
+  padding: calc(8px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom)); }
+.snk-top { display: flex; align-items: center; gap: 10px; }
+.snk-exit { min-height: 44px; padding: 0 14px; border-radius: 12px; background: #EFECE4; color: #1F2421; font-size: 15px; font-weight: 700; }
+.snk-lives { display: inline-flex; gap: 2px; color: #C2593F; }
+.snk-lives svg { width: 22px; height: 22px; }
+.snk-score { margin-inline-start: auto; font-size: 15px; font-weight: 700; color: #2E6F52; background: #E9F3EE; border-radius: 10px; padding: 6px 10px; }
+.snk-pause { width: 44px; height: 44px; border-radius: 12px; background: #fff; border: 1px solid #E5DFD2; color: #1F2421; font-size: 15px; font-weight: 800; }
+.snk-task { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid #E5DFD2; border-radius: 14px; padding: 8px 10px 8px 14px; }
+.snk-goal { flex: 1; min-width: 0; }
+.snk-goal small { display: block; font-size: 12px; font-weight: 700; color: #6B6658; }
+.snk-goal b { display: block; font-size: 18px; line-height: 1.25; color: #1F2421; }
+.snk-say { width: 44px; height: 44px; flex: none; border-radius: 12px; background: #2E6BD6; color: #fff; display: inline-flex; align-items: center; justify-content: center; }
+.snk-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.snk-piece { display: inline-flex; align-items: baseline; gap: 6px; padding: 4px 10px; border-radius: 10px; border: 2px dashed; background: #fff; }
+.snk-piece-he { font-family: 'Frank Ruhl Libre', serif; font-weight: 900; font-size: 22px; line-height: 1.1; direction: rtl; }
+.snk-piece small { font-size: 12px; font-weight: 600; color: #5B6461; direction: ltr; }
+.snk-piece.prefix { border-color: #7FA6CF; color: #26547C; } .snk-piece.root { border-color: #C99A2E; color: #1A1D1B; }
+.snk-piece.infix { border-color: #7DBE9A; color: #2D6A4F; } .snk-piece.suffix { border-color: #D9A95E; color: #9A5B13; }
+.snk-piece.done { border-style: solid; background: #2FA35A; border-color: #2FA35A; color: #fff; }
+.snk-piece.done small { color: #ffffffd9; }
+.snk-board { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; touch-action: none; }
+.snk-board canvas { display: block; border-radius: 12px; box-shadow: 0 0 0 2px #C9D9B8, 0 2px 8px #0000001a; }
+.snk-board.paused canvas { opacity: .5; }
+.snk-wait { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(86%, 22rem); text-align: center;
+  background: #1F2421e6; color: #fff; font-size: 16px; font-weight: 700; line-height: 1.35; padding: 14px 16px; border-radius: 14px; pointer-events: none; }
+.snk-pad { display: grid; grid-template-columns: repeat(3, 64px); grid-template-rows: repeat(2, 52px); gap: 6px; justify-content: center; }
+.snk-key { border-radius: 14px; background: #fff; border: 1px solid #D9D4C7; box-shadow: 0 3px 0 #D9D4C7; font-size: 22px; font-weight: 900; color: #1F2421; touch-action: manipulation; }
+.snk-key:active { transform: translateY(2px); box-shadow: 0 1px 0 #D9D4C7; background: #EFECE4; }
+.snk-key.u { grid-column: 2; grid-row: 1; } .snk-key.l { grid-column: 1; grid-row: 2; } .snk-key.d { grid-column: 2; grid-row: 2; } .snk-key.r { grid-column: 3; grid-row: 2; }
+@media (pointer: fine) and (min-width: 700px) { .snk-pad { display: none; } }
+@media (max-height: 520px) and (orientation: landscape) {
+  .snk { display: grid; grid-template-columns: 1fr minmax(0, 2fr) auto; grid-template-rows: auto auto 1fr; column-gap: 12px; }
+  .snk-top { grid-column: 1 / -1; } .snk-task { grid-column: 1; grid-row: 2; } .snk-list { grid-column: 1; grid-row: 3; align-content: start; }
+  .snk-board { grid-column: 2; grid-row: 2 / 4; } .snk-pad { grid-column: 3; grid-row: 2 / 4; align-self: center; }
+}

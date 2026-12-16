@@ -2033,6 +2033,12 @@ function ShoreshLab() {
   const src = `/shoresh/${locale === 'ru' ? '' : `${locale}/`}index.html`;
   const frame = useRef<HTMLIFrameElement>(null);
   const [full, setFull] = useState(false);
+  // the snake asks for the whole screen while it plays ({shoresh: 'full'}); then back to what it was
+  const [play, setPlay] = useState(false);
+  const wasFull = useRef(false);
+  const playing = useRef(false);
+  const fullNow = useRef(false);
+  fullNow.current = full;
   const coins = useBalance();
   const game = useGame();
   useEffect(() => {
@@ -2061,7 +2067,16 @@ function ShoreshLab() {
   useEffect(() => {
     const on = (e: MessageEvent) => {
       if (e.origin !== location.origin || e.source !== frame.current?.contentWindow) return;
-      const d = e.data as { shoresh?: string; id?: unknown };
+      const d = e.data as { shoresh?: string; id?: unknown; on?: unknown };
+      if (d?.shoresh === 'full') {
+        const on = d.on === true;
+        if (on === playing.current) return;
+        playing.current = on;
+        if (on) wasFull.current = fullNow.current;
+        setFull(on ? true : wasFull.current);
+        setPlay(on);
+        return;
+      }
       if (d?.shoresh !== 'earn' || typeof d.id !== 'string' || !/^sh:[a-z0-9:-]{1,40}$/.test(d.id)) return;
       markStudied();
       earn('answer', d.id);
@@ -2078,7 +2093,7 @@ function ShoreshLab() {
           {t('ln.roots.open')}
         </button>
       </p>
-      {full && (
+      {full && !play && (
         <button type="button" className="ln-roots-close" onClick={() => setFull(false)} aria-label={t('ln.roots.close')}>
           ✕
         </button>

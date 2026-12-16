@@ -1,20 +1,4 @@
 {
- "!-- Задание сверху --": {
-  "de": "!-- Aufgabe oben --",
-  "en": "!-- Task on top --"
- },
- "!-- Игровое поле Canvas --": {
-  "de": "!-- Canvas-Spielfeld --",
-  "en": "!-- Canvas game field --"
- },
- "!-- Чек-лист морфем, которые нужно скушать --": {
-  "de": "!-- Checkliste der Morpheme zum Fressen --",
-  "en": "!-- Checklist of morphemes to eat --"
- },
- "!-- Экранная крестовина для телефонов и планшетов --": {
-  "de": "!-- Steuerkreuz auf dem Bildschirm für Handys und Tablets --",
-  "en": "!-- On-screen D-pad for phones and tablets --"
- },
  "(без подсказки цветов):": {
   "de": "(ohne Farbhinweise):",
   "en": "(no color hints):"
@@ -418,10 +402,6 @@
  ": живая сборка слов из 3- и 4-буквенных корней в мини-конструкторе и морфемный анализ с озвучкой.": {
   "de": ": Wörter live aus 3- und 4-buchstabigen Wurzeln im Mini-Baukasten bauen und Morpheme mit Sprachausgabe zerlegen.",
   "en": ": live word building from 3- and 4-letter roots in a mini-constructor and morpheme analysis with audio."
- },
- "if (dx === -d.x && dy === -d.y) return; // запрет разворота на 180 градусов": {
-  "de": "if (dx === -d.x && dy === -d.y) return; // keine Wende um 180 Grad",
-  "en": "if (dx === -d.x && dy === -d.y) return; // no 180-degree U-turn"
  },
  "» в вст.1": {
   "de": "» in Einf.1",
@@ -903,6 +883,10 @@
   "de": "Gib ein hebräisches Wort (מכתב), eine Wurzel (כ-ת-ב) oder eine Übersetzung (Brief, Arzt, Computer) ein...",
   "en": "Enter a Hebrew word (מכתב), a root (כ-ת-ב) or a translation (letter, doctor, computer)..."
  },
+ "Вверх": {
+  "en": "Up",
+  "de": "Hoch"
+ },
  "Великолепно! Ты собрал **מְכוֹנִית** (*мехони́т* — «автомобиль»)!": {
   "de": "Großartig! Du hast **מְכוֹנִית** (*mechonít* — „Auto“) gebaut!",
   "en": "Magnificent! You built **מְכוֹנִית** (*mechonít* — “car”)!"
@@ -955,9 +939,17 @@
   "de": "Herrschen, steuern, Fernbedienung, Schild",
   "en": "To rule, control, remote control, sign"
  },
+ "Влево": {
+  "en": "Left",
+  "de": "Links"
+ },
  "Внешний, улица, наружу": {
   "de": "Äußer, Straße, hinaus",
   "en": "External, street, outside"
+ },
+ "Вниз": {
+  "en": "Down",
+  "de": "Runter"
  },
  "Водить машину, вести себя, водитель": {
   "de": "Fahren, sich verhalten, Fahrer",
@@ -1018,6 +1010,10 @@
  "Восходить (о солнце), восход, восток": {
   "de": "Aufgehen (von der Sonne), Sonnenaufgang, Osten",
   "en": "Rising (of the sun), sunrise, east"
+ },
+ "Вправо": {
+  "en": "Right",
+  "de": "Rechts"
  },
  "Вращаться, причина, вокруг": {
   "de": "Sich drehen, Grund, rundherum",
@@ -2539,6 +2535,10 @@
   "de": "Tippe direkt auf den 1. Wurzelbuchstaben **נ** im weißen Block „Wurzelkern“, damit er durchgestrichen wird („wegfällt“), setze die blaue Vorsilbe **י** und den Einschub **ו** in den Slot **Ein.2**!",
   "en": "Tap the 1st root letter **נ** right in the white “Root core” block so it gets crossed out (“drops out”), then put the blue prefix **י** and the infix **ו** in slot **inf.2**!"
  },
+ "Нажмите стрелку или проведите пальцем — змейка поползёт": {
+  "en": "Press an arrow or swipe — the snake will start crawling",
+  "de": "Drück einen Pfeil oder wisch — die Schlange kriecht los"
+ },
  "Нажмите, если 1-я буква выпадает": {
   "de": "Tippe, wenn der 1. Buchstabe wegfällt",
   "en": "Tap if the 1st letter drops out"
@@ -3170,6 +3170,10 @@
  "Патрулировать, патруль (4 буквы)": {
   "de": "Patrouillieren, Patrouille (4 Buchstaben)",
   "en": "To patrol, patrol (4 letters)"
+ },
+ "Пауза": {
+  "en": "Pause",
+  "de": "Pause"
  },
  "Пауль (Прилагательное)": {
   "de": "Pa’ul (Adjektiv)",
@@ -4615,13 +4619,13 @@
   "de": "Sinken, niedrig, Höhe (gering)",
   "en": "Descending, low, height (low)"
  },
- "Собери змейкой слово (Собрано слов:": {
-  "de": "Bau das Wort mit der Schlange (Gebaute Wörter:",
-  "en": "Build the word with the snake (Words built:"
- },
  "Соберите все производные слова в конструкторе справа:": {
   "de": "Bau alle abgeleiteten Wörter im Baukasten rechts:",
   "en": "Build all derived words in the constructor on the right:"
+ },
+ "Соберите слово · собрано слов:": {
+  "en": "Build the word · words built:",
+  "de": "Bau das Wort · gebaute Wörter:"
  },
  "Соберите слово со значением:": {
   "de": "Bau ein Wort mit der Bedeutung:",
@@ -5190,10 +5194,6 @@
  "Упорядочивать, порядок, расписание": {
   "de": "Ordnen, Ordnung, Zeitplan",
   "en": "Arranging, order, schedule"
- },
- "Управление: стрелки клавиатуры или клавиши WASD • Стены прозрачные (змейка выходит с другой стороны)": {
-  "de": "Steuerung: Pfeiltasten oder WASD • Die Wände sind offen (die Schlange kommt auf der anderen Seite heraus)",
-  "en": "Controls: arrow keys or WASD • Walls are open (the snake comes out on the other side)"
  },
  "Управляйте цепочкой на поле (стрелки / WASD / свайп) и собирайте": {
   "de": "Steuere die Kette über das Feld (Pfeile / WASD / Wischen) und sammle die",
@@ -8194,6 +8194,10 @@
  "← В лобби игр": {
   "de": "← Zur Spiele-Lobby",
   "en": "← To the games lobby"
+ },
+ "← Выйти": {
+  "en": "← Exit",
+  "de": "← Beenden"
  },
  "← Назад": {
   "de": "← Zurück",

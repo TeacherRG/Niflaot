@@ -443,16 +443,16 @@
                         </div>
 
                         <!-- ЖИВОЙ ПРЕДПРОСМОТР, ОЗВУЧКА TTS И КНОПКА ПРОВЕРКИ -->
-                        <div class="bg-[#1F2421] text-[#F8F6F1] rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
+                        <div class="sh-panel rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
                             <div class="text-center sm:text-left">
-                                <div class="text-[11px] text-[#B5AC99] uppercase tracking-wider font-semibold">Assembled word form:</div>
+                                <div class="sh-panel-label text-[11px] uppercase tracking-wider font-semibold">Assembled word form:</div>
                                 <div class="flex items-center justify-center sm:justify-start gap-2.5 mt-1">
-                                    <div id="live-word-preview" class="hebrew-serif text-4xl sm:text-5xl tracking-wide bg-white/10 px-5 py-1.5 rounded-xl inline-block"></div>
+                                    <div id="live-word-preview" class="sh-panel-word hebrew-serif text-4xl sm:text-5xl tracking-wide px-5 py-1.5 rounded-xl inline-block"></div>
                                     <button onclick="speakCurrentLiveWord()" title="Pronounce the word in Hebrew (TTS)" class="w-11 h-11 rounded-xl bg-[#C2593F] hover:bg-[#A94830] text-white flex items-center justify-center shadow-sm transition transform active:scale-95">
                                         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
                                     </button>
                                 </div>
-                                <div id="live-word-hint" class="text-xs text-[#CFC7B6] mt-1.5">
+                                <div id="live-word-hint" class="sh-panel-label text-xs mt-1.5">
                                     Follow the mentor’s instructions or build a word to check
                                 </div>
                             </div>
@@ -519,10 +519,10 @@
                             </button>
                         </div>
 
-                        <div class="bg-[#1F2421] text-[#F8F6F1] rounded-2xl p-6 text-center shadow-sm mb-5">
-                            <div class="text-xs text-[#B5AC99] uppercase tracking-wider font-semibold">Word from the dictionary of Level <span id="dec-lvl-num">1</span> (no color hints):</div>
+                        <div class="sh-panel rounded-2xl p-6 text-center shadow-sm mb-5">
+                            <div class="sh-panel-label text-xs uppercase tracking-wider font-semibold">Word from the dictionary of Level <span id="dec-lvl-num">1</span> (no color hints):</div>
                             <div class="flex items-center justify-center gap-3 my-3">
-                                <div id="dec-target-word" class="hebrew-serif text-5xl sm:text-6xl font-black tracking-wide bg-white/10 px-7 py-2.5 rounded-2xl">
+                                <div id="dec-target-word" class="sh-panel-word hebrew-serif text-5xl sm:text-6xl font-black tracking-wide px-7 py-2.5 rounded-2xl">
                                     מִכְתָּב
                                 </div>
                                 <button onclick="speakDeconstructWord()" title="Listen to the word" class="w-12 h-12 rounded-2xl bg-[#C2593F] hover:bg-[#A94830] text-white flex items-center justify-center shadow-sm transition">
@@ -718,13 +718,13 @@
                             Earn Pelecoin, set records and train instant recognition of Hebrew roots. The difficulty follows the level chosen in the side menu.
                         </p>
                     </div>
-                    <div class="pele flex items-center gap-3 bg-[#1F2421] text-[#F8F6F1] px-5 py-3.5 rounded-2xl shadow-sm shrink-0">
+                    <div class="pele sh-pele flex items-center gap-3 px-5 py-3.5 rounded-2xl shadow-sm shrink-0">
                         <div class="w-10 h-10 rounded-xl bg-[#FCF3E6]/15 text-[#E9C46A] flex items-center justify-center">
                             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/></svg>
                         </div>
                         <div>
-                            <div class="text-[10px] uppercase tracking-wider text-[#B5AC99] font-bold">Pelecoin balance</div>
-                            <div id="lobby-coins-count" class="text-2xl font-black text-[#E9C46A]">0</div>
+                            <div class="sh-panel-label text-[10px] uppercase tracking-wider font-bold">Pelecoin balance</div>
+                            <div id="lobby-coins-count" class="sh-pele-n text-2xl font-black">0</div>
                         </div>
                     </div>
                 </div>
