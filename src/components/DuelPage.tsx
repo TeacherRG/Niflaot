@@ -325,8 +325,8 @@ function Half({ v, offset, act, local, flip, sound = true }: HalfProps) {
             )}
             <p className="duel-o">
               <Text s={st.o} />
+              {v.phase === 'reveal' && truth !== undefined && <span className={'duel-stamp ' + (truth ? 'yes' : 'no')}>{truth ? t('duel.true') : t('duel.false')}</span>}
             </p>
-            {v.phase === 'reveal' && truth !== undefined && <span className={'duel-stamp ' + (truth ? 'yes' : 'no')}>{truth ? t('duel.true') : t('duel.false')}</span>}
             {v.phase === 'reveal' && !!me.got && <span className="duel-fly num">+{me.got}</span>}
           </div>
         )

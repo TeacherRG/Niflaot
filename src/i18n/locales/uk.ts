@@ -1591,6 +1591,8 @@ const uk: Partial<Messages> = {
   'duel.isTrue': "Це правда",
   'duel.isFalse': "Це брехня",
   'duel.rightAns': "правильна відповідь:",
+  'lq.exLesson': 'З уроку «{lesson}»',
+  'lq.exRiddle': 'З уроку «{lesson}» — загадка «{riddle}»',
   'duel.next': "Далі",
   'duel.waitNext': "Чекаємо на хевруту…",
   'duel.soloScore': "Ваш рахунок: {n}",

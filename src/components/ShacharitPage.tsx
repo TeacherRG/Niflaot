@@ -6,13 +6,14 @@ import { loadView, saveView, stripTaamim, type View } from '../core/reading';
 import { translitSiddurToken, type TrLang as TranslitLang } from '../core/tehillimTranslit';
 import { GLOSS, glossFor, glossWord, hasGloss, normalizeGlossWord } from '../core/siddurGloss';
 import { markStudied } from '../core/habit';
-import { PRAYERS, type Prayer } from '../core/siddur';
+import { type Prayer } from '../core/siddur';
 import { chanukahDayOf, prayerNow, todaysConds, type SiddurCond } from '../core/siddurDay';
 import { findWord, loadSiddurAudio, textPos, tracksOf, wordAt, type SiddurAudio } from '../core/siddurAudio';
 import { useI18n } from '../i18n';
 import type { MessageKey } from '../i18n/locales/ru';
 import { Colophon } from './Colophon';
 import { TopBar } from './TopBar';
+import { useDismiss } from './ui';
 import { ReadingSettings, useReadingLook } from './ReadingSettings';
 import { GO_KEY, PRAYER_KEY, ReadingMenu, sectionId, type SectionName, type TrLang } from './ReadingMenu';
 
@@ -1048,6 +1049,7 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
                 setMinyan,
               }}
             />
+            {status === 'ready' && data && <SiddurInfo tip={withAudio ? 'siddur.tapAudio' : 'shn.tap'} />}
             <button type="button" className="sd-fullscreen-btn" onClick={() => void toggleFullscreen()} aria-label={t('siddur.fs')} title={t('siddur.fs')} aria-pressed={isFullscreen}>
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
@@ -1060,23 +1062,13 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
         <header className="tk-head">
           <p className="tk-kicker">{t('reading.siddur')}</p>
           <h1>{t(PRAYER_KEY[prayer])}</h1>
-          {/* молитвы — рядом с заголовком, не только в меню (ревью сидура, 07.12.2026) */}
-          <nav className="sd-prayers no-print" aria-label={t('siddur.prayers')}>
-            {PRAYERS.map((p) => (
-              <a key={p} href={`#/reading/siddur/${p}`} aria-current={p === prayer ? 'page' : undefined}>
-                {t(PRAYER_KEY[p])}
-              </a>
-            ))}
-          </nav>
           {status === 'loading' && <p className="rd-note" role="status">{t('reading.shacharitChecking')}</p>}
           {status === 'missing' && <p className="rd-note" role="status">{t('reading.shacharitMissing')}</p>}
           {status === 'error' && <p className="rd-note" role="alert">{t('reading.shacharitError')}</p>}
         </header>
         {status === 'ready' && data && (
           <>
-            <p className="rd-hint no-print">{t(withAudio ? 'siddur.tapAudio' : 'shn.tap')}</p>
             {allInserts ? <p className="sd-auto no-print">{t('siddur.allNote')}</p> : shown && <TodayLine prayer={prayer} conds={shown} torah={torah} compact />}
-            <RotateHint />
             {(prayer === 'hallel' || prayer === 'musaf') && <SideBack side={prayer} />}
             <article className="shacharit-text">
               {sections.map((section, si) => (
@@ -1303,41 +1295,28 @@ function TodayLine({ prayer, conds, torah, compact = false }: { prayer: Prayer; 
 }
 
 /**
- * «Поверните телефон» (владелец, 14.12.2026): телефон вертикально — строки короткие, слова с транслитом и переводом
- * не помещаются в ряд; боком — длиннее. Только на телефоне в вертикальном положении (CSS), «×» — больше не показывать
- * на этом устройстве (`niflaot:siddur-rotate`).
+ * Подсказки страницы — в кнопке «ⓘ» рядом с «На весь экран», не на экране (владелец, 16.12.2026: «на экране постоянно
+ * они не должны быть»): как слушать и нажимать на слова, а на телефоне вертикально — «Поверните телефон боком».
  */
-const ROTATE_KEY = 'niflaot:siddur-rotate';
-function RotateHint() {
+function SiddurInfo({ tip }: { tip: MessageKey }) {
   const { t } = useI18n();
-  const [off, setOff] = useState(() => {
-    try {
-      return localStorage.getItem(ROTATE_KEY) === 'no';
-    } catch {
-      return false;
-    }
-  });
-  if (off) return null;
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const close = useCallback(() => setOpen(false), []);
+  useDismiss(open, root, close);
+  const portrait = typeof matchMedia === 'function' && matchMedia('(orientation: portrait) and (max-width: 640px)').matches;
   return (
-    <p className="sd-rotate no-print" role="note">
-      <span className="sd-rotate-ico" aria-hidden="true">
-        📱⟲
-      </span>
-      <span>{t('siddur.rotate')}</span>
-      <button
-        type="button"
-        className="sd-today-x"
-        aria-label={t('menu.close')}
-        onClick={() => {
-          setOff(true);
-          try {
-            localStorage.setItem(ROTATE_KEY, 'no');
-          } catch {}
-        }}
-      >
-        ×
+    <div className="tk-print sd-info" ref={root}>
+      <button type="button" className="sd-fullscreen-btn sd-info-btn" aria-label={t('tanakh.info')} title={t('tanakh.info')} aria-haspopup="true" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        <span aria-hidden="true">ⓘ</span>
       </button>
-    </p>
+      {open && (
+        <div className="lang-list tk-print-list tk-info-list sd-info-list" role="dialog" aria-label={t('tanakh.info')}>
+          <p>{t(tip)}</p>
+          {portrait && <p>📱⟲ {t('siddur.rotate')}</p>}
+        </div>
+      )}
+    </div>
   );
 }
 
