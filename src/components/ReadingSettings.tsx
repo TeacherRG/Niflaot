@@ -136,7 +136,15 @@ export function ReadingSettings({
                     : [])]}
             </>
           )}
-          {layout && paired && (
+          {layout && paired && withHebrew && (
+            <>
+              <div className="tk-view-sep" />
+              <div className="tk-view-head">{t('reading.cols')}</div>
+              {item(!view.cols, 'אב/ab', t('reading.cols.no'), t('reading.cols.no.d'), () => setV({ ...view, cols: false }))}
+              {item(view.cols, 'ab|אב', t('reading.cols.yes'), t('reading.cols.yes.d'), () => setV({ ...view, cols: true }))}
+            </>
+          )}
+          {layout && paired && !(withHebrew && view.cols) && (
             <>
               <div className="tk-view-sep" />
               <div className="tk-view-head">{t('reading.trDir')}</div>

@@ -6498,3 +6498,27 @@ html[data-theme="dark"] .rw-root{color:#fff}
 .ln-opt.missed{outline:2px dashed var(--ok-deep);outline-offset:-4px}
 .ln-sol-fam{display:flex;flex-direction:column;gap:2px}
 .ln-sol-fam .rw{font-size:20px}
+
+/* «Святое чтение»: два столбца — слева транслит / перевод, справа иврит, строка к строке (владелец, 16.12.2026) */
+.rd-text.rd-cols-on{text-align:start;font-family:var(--f-body)}
+.rd-cols{display:grid;max-width:100%;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:6px 18px;direction:ltr;padding:8px 0;border-bottom:1px solid var(--line-soft,var(--line))}
+.rd-cols:last-child{border-bottom:0}
+.rd-col-l{font-size:.68em;line-height:1.75;text-align:start;overflow-wrap:anywhere;min-width:0}
+.rd-col-l .rd-vn{font-size:.85em}
+.rd-col-tr,.rd-col-gl{display:block}
+.rd-col-gl{color:var(--ink-2);font-size:.92em;margin-top:4px}
+.rd-col-tr+.rd-col-gl{border-top:1px dashed var(--line);padding-top:4px}
+.rd-col-he{font-family:"Noto Serif Hebrew",var(--f-he);text-align:right;line-height:2}
+.sd-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:6px 18px;direction:ltr;align-items:start;margin:4px 0;padding:6px 0;border-bottom:1px solid var(--line-soft,var(--line))}
+.sd-cols>.shacharit-line{text-align:start;text-align-last:start}
+.sd-cols>.shacharit-line.he{text-align:right;text-align-last:right}
+.sd-col-l{font-family:var(--f-body);font-size:1em;line-height:1.7}
+.sd-col-tr,.sd-col-gl{margin:0}
+.sd-col-gl{color:var(--ink-2);font-size:.92em}
+.sd-col-tr+.sd-col-gl{border-top:1px dashed var(--line);padding-top:4px;margin-top:4px}
+.rd-cols .rd-w,.sd-cols .rd-w{border-radius:4px;cursor:pointer}
+@media (max-width:640px){
+  .rd-cols,.sd-cols{gap:4px 10px}
+  .rd-col-l{font-size:.62em}
+  .sd-col-l{font-size:.9em}
+}

@@ -264,6 +264,8 @@ export interface View {
   trDir: 'rtl' | 'ltr';
   /** «транслит и иврит»: что крупнее — транслит или иврит */
   trBig: 'tr' | 'he';
+  /** иврит и транслит / перевод: под каждым словом (подстрочник) или в два столбца — слева транслит / перевод, справа иврит (владелец, 16.12.2026) */
+  cols: boolean;
   /** язык пословного перевода (сидур — de, uk; Теґилим — de; письмо Рамбана — ru, en, de, uk); none — показывать транслитерацию */
   glossLang: 'none' | GlossLang;
   /** размер текста — шаги от обычного (−3 … +6), иврит и транслит вместе (владелец, 26.11.2026) */
@@ -283,12 +285,13 @@ export const SIZE_MAX = 6;
 export const sizeScale = (size: number) => Math.round((1 + 0.12 * size) * 100) / 100;
 export const loadView = (): View => {
   const saved = read<Partial<View>>('niflaot:reading-view', {});
-  const v: View = { taamim: false, big: false, play: 'both', tr: 'he', pron: 'ash', living: true, trDir: 'ltr', trBig: 'tr', glossLang: 'none', size: saved.big ? 3 : 0, bg: 'site', ...saved };
+  const v: View = { taamim: false, big: false, play: 'both', tr: 'he', pron: 'ash', living: true, trDir: 'ltr', trBig: 'tr', cols: false, glossLang: 'none', size: saved.big ? 3 : 0, bg: 'site', ...saved };
   if (!PLAY_MODES.includes(v.play)) v.play = 'both';
   if (!TR_MODES.includes(v.tr)) v.tr = 'he';
   if (!PRONS.includes(v.pron)) v.pron = 'ash';
   if (v.trDir !== 'rtl') v.trDir = 'ltr';
   if (v.trBig !== 'he') v.trBig = 'tr';
+  v.cols = v.cols === true;
   if (!(GLOSS_LANGS as readonly string[]).includes(v.glossLang)) v.glossLang = 'none';
   // язык транслита — всегда язык сайта: отдельного выбора нет (владелец, 01.12.2026: «украинский есть в главном меню языков»)
   delete (v as Partial<View> & { trLang?: unknown }).trLang;

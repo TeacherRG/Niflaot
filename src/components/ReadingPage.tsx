@@ -243,6 +243,8 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
     return any ? out : null;
   }, [glossWanted, sections, toks, glossData, rambanLetter, view.glossLang]);
   const glOn = !!gls;
+  // два столбца (владелец, 16.12.2026): слева транслит / перевод, справа иврит — когда на экране есть и иврит, и что-то к нему
+  const colsOn = view.cols && view.tr !== 'tr' && (view.tr === 'duo' || glOn);
   const heWord = (i: number, w: string) => {
     if (!cmd.get(i)?.first) return w;
     const [a, b] = firstLetter(w);
@@ -1013,14 +1015,16 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
         ) : (
           <article
             className={
-              glOn
+              colsOn
+                ? 'rd-text rd-cols-on'
+                : glOn
                 ? `rd-text rd-tr rd-tr-duo rd-gl rd-gl-${view.tr}${view.trBig === 'he' && view.tr !== 'tr' ? ' rd-hebig' : ''}`
                 : trOn
                   ? `rd-text rd-tr rd-tr-${view.tr}${view.tr === 'duo' && view.trBig === 'he' ? ' rd-hebig' : ''}`
                   : 'rd-text he'
             }
             lang={trOn || glOn ? locale : 'he'}
-            dir={trOn || glOn ? view.trDir : 'rtl'}
+            dir={colsOn ? 'ltr' : trOn || glOn ? view.trDir : 'rtl'}
             ref={textRef}
           >
             {sections?.map((section, si) => {
@@ -1062,6 +1066,57 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
                         }
                       />
                     );
+                    const wcls = (i: number, w: number) =>
+                      `rd-w${!light ? '' : i === active ? ' rd-on' : active > i ? ' rd-past' : ''}${w ? '' : ' rd-paseq'}${cmd.has(i) ? ` rd-cmd${cmd.get(i)!.first ? ' rd-cmd-first' : ''}` : ''}`;
+                    if (colsOn)
+                      return (
+                        <div key={globalVerse} className="rd-v rd-cols">
+                          <div className="rd-col-l" dir="ltr" lang={locale}>
+                            <span className="rd-vn no-speak" aria-hidden="true">{verseNo}</span>{' '}
+                            {view.tr === 'duo' && (
+                              <span className="rd-col-tr">
+                                {toks.map((x, i) =>
+                                  x.v !== globalVerse || !x.w ? null : (
+                                    <Fragment key={i}>
+                                      <span className={wcls(i, x.w)} onClick={() => light && seekAudioToWord(i)}>{trs[i]}</span>{' '}
+                                    </Fragment>
+                                  ),
+                                )}
+                              </span>
+                            )}
+                            {glOn && (
+                              <span className="rd-col-gl" lang={rambanLetter && view.glossLang !== 'none' ? view.glossLang : 'de'}>
+                                {toks.map((x, i) =>
+                                  x.v !== globalVerse || !x.w || !gls?.[i] ? null : (
+                                    <Fragment key={i}>
+                                      <span className={wcls(i, x.w)} onClick={() => light && seekAudioToWord(i)}>{gls[i]}</span>{' '}
+                                    </Fragment>
+                                  ),
+                                )}
+                              </span>
+                            )}
+                          </div>
+                          <div className="rd-col-he he" dir="rtl" lang="he" data-read={rambanLetter ? textKey(globalVerse) : undefined}>
+                            <span className="rd-vn no-speak" aria-hidden="true">{hebrewNumber(verseNo).replace(/[׳״]/g, '')}</span>{' '}
+                            {marks.filter((m) => !m.item.r).map(beacon)}
+                            {toks.map((x, i) =>
+                              x.v !== globalVerse ? null : (
+                                <span key={i} className={marks.some((m) => m.item.r?.[0] === i - first) ? 'rd-bw' : undefined}>
+                                  {marks.filter((m) => m.item.r?.[0] === i - first).map(beacon)}
+                                  {cmd.get(i)?.first && (
+                                    <span className="rd-cmd-n no-speak" aria-label={t('reading.commandment', { n: cmd.get(i)!.n })}>
+                                      {cmd.get(i)!.n}
+                                    </span>
+                                  )}
+                                  <span data-i={i} className={wcls(i, x.w)} onClick={() => light && x.w && seekAudioToWord(i)}>
+                                    {heWord(i, view.taamim ? x.s : stripTaamim(x.s))}
+                                  </span>{' '}
+                                </span>
+                              ),
+                            )}
+                          </div>
+                        </div>
+                      );
                     return (
                       <Fragment key={globalVerse}>
                       <p
