@@ -1615,6 +1615,7 @@ const en: Messages = {
   'duel.inviteP': "Send the link — the game starts as soon as your chavruta joins",
   'duel.inviteMsg': "Let's play True or False on the Torah? Join: {link}",
   'cd.title': "Chain for two",
+  'cd.keys': "Keys: {a} {b} — choose a tile · {n} — take it",
   'cd.menuSub': "look at the chain — who puts it back from memory faster",
   'cd.tileSub': "who puts it back faster",
   'cd.lead': "First you both look at the whole chain, then it hides — put it back from memory, link by link. A link is 100 points, the whole chain — up to 100 more for speed; a mistake is −30, and after {lives} mistakes the chain breaks.",

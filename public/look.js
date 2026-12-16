@@ -15,4 +15,23 @@
   try {
     if (/Android/i.test(navigator.userAgent) && matchMedia('(display-mode: browser)').matches) document.documentElement.classList.add('no-inset');
   } catch (e) {}
+  // An old copy of the page after a new version of the site (the browser or the CDN keeps the HTML up to 10 minutes;
+  // GitHub Pages removes the old /assets/ files at once): the page asks for code that is no longer there and stays on
+  // the static outline forever (16.12.2026: «Цепочка вдвоём» «hangs» on the home outline 10 minutes after a deploy).
+  // A file of /assets/ did not load and the app is not on the screen — the same address once more with `?fresh=`,
+  // past every cache; not more than once a minute (src/main.tsx takes `fresh` out of the address).
+  addEventListener('error', function (e) {
+    var t = e.target, u = t && (t.src || t.href);
+    if (!u || typeof u !== 'string' || u.indexOf('/assets/') < 0) return;
+    var root = document.getElementById('root');
+    if (root && root.firstElementChild && !root.querySelector(':scope > .static')) return;
+    try {
+      var k = 'niflaot:fresh', last = +sessionStorage.getItem(k) || 0;
+      if (Date.now() - last < 60000) return;
+      sessionStorage.setItem(k, String(Date.now()));
+      var q = new URLSearchParams(location.search);
+      q.set('fresh', Date.now().toString(36));
+      location.replace(location.pathname + '?' + q + location.hash);
+    } catch (x) {}
+  }, true);
 })();

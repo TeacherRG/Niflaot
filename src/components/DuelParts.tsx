@@ -123,3 +123,51 @@ export function Invite({ code, path = 'duel', msgKey = 'duel.inviteMsg', title }
     </section>
   );
 }
+
+/* ───────── two at one computer: each player has own keys ───────── */
+
+/** a player's keys: t / f — the two choices (true / false, or ← / → over the tiles), n — the action; `KeyboardEvent.code` and how they look */
+export interface Keys {
+  t: string[];
+  f: string[];
+  n: string[];
+  label: [string, string, string];
+}
+export const KEYS_LEFT: Keys = { t: ['KeyA'], f: ['KeyD'], n: ['KeyS'], label: ['A', 'D', 'S'] };
+export const KEYS_RIGHT: Keys = { t: ['ArrowLeft'], f: ['ArrowRight'], n: ['ArrowDown', 'Enter'], label: ['←', '→', '↓'] };
+
+/** this player's keys; not while typing, not with Ctrl / Alt / ⌘ */
+export function useKeys(keys: Keys | undefined, on: (which: 't' | 'f' | 'n') => void) {
+  const cb = useRef(on);
+  cb.current = on;
+  useEffect(() => {
+    if (!keys) return;
+    const h = (e: KeyboardEvent) => {
+      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+      const el = e.target as HTMLElement | null;
+      if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable)) return;
+      const which = keys.t.includes(e.code) ? 't' : keys.f.includes(e.code) ? 'f' : keys.n.includes(e.code) ? 'n' : null;
+      if (!which) return;
+      e.preventDefault();
+      cb.current(which);
+    };
+    window.addEventListener('keydown', h);
+    return () => window.removeEventListener('keydown', h);
+  }, [keys]);
+}
+
+/** which half is on the left: side by side — by position, one above the other — the upper (first) one */
+const sideWatch = new WeakMap<HTMLElement, () => void>();
+export function watchSides(el: HTMLElement | null, set: (bLeft: boolean) => void) {
+  if (!el || sideWatch.has(el)) return;
+  const check = () => {
+    const [b, a] = el.querySelectorAll<HTMLElement>(':scope > .duel-half');
+    if (!a || !b) return;
+    const rb = b.getBoundingClientRect();
+    const ra = a.getBoundingClientRect();
+    set(Math.abs(rb.left - ra.left) < 4 ? true : rb.left < ra.left);
+  };
+  sideWatch.set(el, check);
+  new ResizeObserver(check).observe(el);
+  check();
+}
