@@ -117,7 +117,7 @@ export function ShabbatCalendar({ bare = false, shabbatOnly = false }: { bare?: 
         ['calendar.sunrise', today.sunrise],
         ['calendar.sunset', today.sunset],
         ...(isErevPesach(dateIso(now)) ? [['clock.t.biurChametz', dayTimes(dateIso(now), place.lat, place.lon, zone).biurChametz] as [Parameters<typeof t>[0], Date | null]] : []),
-      ], evening ? t('calendar.evening') : undefined)}
+      ])}
       {block('shabbat', t('calendar.shabbat'), dateFormatter.format(times.saturday), plainHe(dateIso(times.saturday)), [
         ['calendar.lighting', times.lighting],
         ['calendar.havdalah', times.havdalah],

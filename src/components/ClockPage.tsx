@@ -1,3 +1,4 @@
+import { ClockCompass } from './ClockCompass';
 import { useEffect, useRef, useState } from 'react';
 import { useI18n, uiLang } from '../i18n';
 import type { MessageKey } from '../i18n/locales/ru';
@@ -182,7 +183,7 @@ function shabbatOf(now: Date, spot: Spot) {
  * how long until it, «label on the face»); the city — a chip above; Shabbat, the two alarms, the list of all times and
  * «how we count» — buttons below that open sheets. Rules — src/core/clock.ts, the ring — src/core/alarm.ts.
  */
-type Panel = 'shabbat' | 'wake' | 'study' | 'times' | 'info' | 'city' | 'kabbalah' | null;
+type Panel = 'shabbat' | 'wake' | 'study' | 'times' | 'info' | 'city' | 'kabbalah' | 'compass' | null;
 
 export function ClockPage() {
   const { t, locale, ui } = useI18n();
@@ -328,7 +329,6 @@ export function ClockPage() {
               </span>{' '}
               · {fmt({ weekday: 'short', day: 'numeric', month: 'long' }).format(now)}
             </span>
-            {shown?.tomorrow && <small>{t('calendar.evening')}</small>}
           </p>
           <button type="button" className="clk2-chip icon" onClick={() => setPanel('info')} aria-label={t('clock.info')} title={t('clock.info')}>
             <Icon name="info" size={18} />
@@ -409,6 +409,11 @@ export function ClockPage() {
             <b>{t('clock.dock.study')}</b>
             <small>{alarmText('study')}</small>
           </button>
+          <button type="button" className="clk2-tool" onClick={() => setPanel('compass')}>
+            <span className="clk2-emoji" aria-hidden="true">🧭</span>
+            <b>{t('clock.dock.compass')}</b>
+            <small>{t('clock.dock.compassSub')}</small>
+          </button>
           <button type="button" className="clk2-tool" onClick={() => setPanel('times')}>
             <Icon name="list" size={22} />
             <b>{t('clock.dock.times')}</b>
@@ -462,6 +467,10 @@ export function ClockPage() {
       <Sheet open={panel === 'wake' || panel === 'study'} onClose={() => setPanel(null)} title={t(panel === 'study' ? 'clock.study' : 'clock.alarm')} closeLabel={t('menu.close')}>
         {(panel === 'wake' || panel === 'study') && <AlarmCard kind={panel} now={now} spot={spot} zone={zone} onChange={() => redraw((n) => n + 1)} />}
         <p className="clk-note">{t('clock.limits')}</p>
+      </Sheet>
+
+      <Sheet open={panel === 'compass'} onClose={() => setPanel(null)} title={t('clock.dock.compass')} closeLabel={t('menu.close')}>
+        <ClockCompass open={panel === 'compass'} spot={spot} now={now} />
       </Sheet>
 
       <Sheet open={panel === 'times'} onClose={() => setPanel(null)} title={t('clock.timesH')} closeLabel={t('menu.close')}>
