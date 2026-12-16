@@ -1596,6 +1596,7 @@ const de: Messages = {
   'duel.waitAgain': "Wir warten auf deine Chawruta…",
   'duel.another': "Andere Fragen",
   'duel.log': "Alle Aussagen",
+  'duel.theyDone': "Fertig: {n} von {of} richtig",
   'duel.you': "Du",
   'duel.closed': "Ein Spiel mit diesem Code gibt es nicht — vielleicht ist es schon vorbei",
   'duel.offline': "Das Online-Spiel geht gerade nicht — spiel allein oder zu zweit an einem Gerät",

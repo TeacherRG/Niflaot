@@ -242,3 +242,13 @@ html:has(.duel-board.two) .duel { height: calc(100svh - 56px); min-height: 0; }
   .duel-key { display: inline-block; margin-inline-start: 8px; min-width: 1.6em; padding: 1px 6px; border-radius: 6px; background: rgb(255 255 255 / .22); border: 1px solid rgb(255 255 255 / .45); font: 600 .85rem/1.4 ui-monospace, monospace; vertical-align: middle; }
   .duel-keys { display: block; margin: 0; text-align: center; color: var(--muted); font-size: .8rem; }
 }
+
+/* the end for two: who, points, right answers — the winner first, «you» marked */
+.duel-table { list-style: none; margin: 4px 0; padding: 0; display: grid; gap: 6px; width: min(100%, 360px); }
+.duel-table li { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0 12px; padding: 8px 12px; border-radius: 12px; background: var(--plain, #f4f6f8); text-align: start; }
+.duel-table li.top { background: color-mix(in srgb, var(--gold, #c9a227) 18%, transparent); }
+.duel-table li.mine { outline: 2px solid var(--tchelet-deep); }
+.duel-table-who { font-weight: 600; overflow-wrap: anywhere; }
+.duel-table-who small { font-weight: 400; color: var(--muted); }
+.duel-table li > b { font-size: 1.5rem; color: var(--tchelet-deep); }
+.duel-table-r { grid-column: 1 / -1; color: var(--muted); font-size: 13px; }
