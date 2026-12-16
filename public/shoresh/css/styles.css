@@ -166,3 +166,20 @@ body {
 
 /* Pelecoin не начисляются (игровой режим выключен или приложение открыто не на сайте) — их не показываем */
 .no-pele .pele{display:none!important}
+
+/* Тёмные плашки («Собранная словоформа», экзамен): цвета морфем светлые, корень — белый */
+.bg-\[\#1F2421\] .morpheme-root { color: #FFFFFF; }
+.bg-\[\#1F2421\] .morpheme-prefix { color: #9CC8EE; }
+.bg-\[\#1F2421\] .morpheme-infix { color: #92D9B4; }
+.bg-\[\#1F2421\] .morpheme-suffix { color: #F4BE73; }
+
+/* Палитра морфем — раскрывающиеся группы ▾ */
+.pal-fold > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 44px; margin: -.5rem 0; font-size: 12px !important; }
+.pal-fold > summary::-webkit-details-marker { display: none; }
+.pal-fold > summary::after { content: '▾'; font-size: 16px; transition: transform .2s; }
+.pal-fold:not([open]) > summary::after { transform: rotate(-90deg); }
+.pal-fold[open] > summary { margin-bottom: .5rem; }
+@media (prefers-reduced-motion: reduce) { .pal-fold > summary::after { transition: none; } }
+
+/* Дизайн-кодекс: текст не мельче 12 px */
+.text-\[10px\], .text-\[11px\] { font-size: 12px !important; }

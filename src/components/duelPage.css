@@ -109,8 +109,8 @@ html:has(.duel-board) .duel { max-width: none; padding: 0; display: flex; flex-d
 /* a low screen (a phone on its side): the two halves side by side */
 @media (orientation: landscape) and (max-height: 560px) {
   .duel-board.two { flex-direction: row; }
-  .duel-board.two .duel-half + .duel-half { border-top: none; border-inline-start: 3px dashed var(--gold); }
-  .duel-board.two .duel-half.flip { transform: none; }
+  .duel-board.two .duel-half + .duel-half { border-top: none; border-inline-end: 3px dashed var(--gold); }
+  .duel-board.two .duel-half.flip { transform: none; order: 1; }
   .duel-tf { min-height: 52px; }
   .duel-half { padding: 8px 12px; gap: 6px; }
 }
@@ -229,3 +229,16 @@ html:has(.duel-board.two) .duel { height: calc(100svh - 56px); min-height: 0; }
 .duel-board.two .duel-reveal .duel-verdict { font-size: 1.05rem; }
 .duel-board.two .duel-half:not(.flip) { padding-inline: 12px; }
 .duel-board.two .duel-reveal .duel-truth { font-size: .88rem; }
+
+/* компьютер или планшет боком: половины рядом, слева и справа, никто не перевёрнут; у каждого свои клавиши */
+@media (orientation: landscape) and (min-width: 900px) {
+  .duel-board.two { flex-direction: row; }
+  .duel-board.two .duel-half + .duel-half { border-top: none; border-inline-end: 3px dashed var(--gold); }
+  .duel-board.two .duel-half.flip { transform: none; order: 1; }
+  .duel-board.two .duel-half { padding-inline: 20px; }
+}
+.duel-key, .duel-keys { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .duel-key { display: inline-block; margin-inline-start: 8px; min-width: 1.6em; padding: 1px 6px; border-radius: 6px; background: rgb(255 255 255 / .22); border: 1px solid rgb(255 255 255 / .45); font: 600 .85rem/1.4 ui-monospace, monospace; vertical-align: middle; }
+  .duel-keys { display: block; margin: 0; text-align: center; color: var(--muted); font-size: .8rem; }
+}
