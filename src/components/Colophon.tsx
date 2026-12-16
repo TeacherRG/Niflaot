@@ -47,9 +47,9 @@ export function Colophon({ source, review }: { source?: string; review?: boolean
             </span>
           </a>
           <span className="num site-foot-year">
-            5787 · <span className="he">ה׳תשפ״ז</span>
+            5787
           </span>
-          <span className="site-foot-by">© 2026 {t('app.title')}</span>
+          <span className="site-foot-by">© 2026</span>
           <button type="button" className="site-foot-more" onClick={() => open('about')}>
             {t('about.title')}
           </button>
