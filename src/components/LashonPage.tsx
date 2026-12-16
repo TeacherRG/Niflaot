@@ -82,7 +82,7 @@ import {
 type T = ReturnType<typeof useI18n>['t'];
 /** the lessons of a unit done: a bar */
 /** the sections of the page — tabs (владелец, 15.12.2026); the choice — `niflaot:lashon-tab`, on this device only */
-type LnTab = 'abc' | 'forms' | 'words' | 'read';
+type LnTab = 'abc' | 'forms' | 'words' | 'read' | 'roots';
 const TAB_KEY = 'niflaot:lashon-tab';
 /** a lesson takes about this many minutes */
 const LESSON_MIN = 4;
@@ -369,7 +369,7 @@ export function LashonPage() {
   const routeStatus = statusCount(routeItems, store);
   const routeMet = STATUSES.reduce((k, x) => k + routeStatus[x], 0);
   const metWords = new Set(words.flatMap((u) => u.items).filter((it) => store.s[it.key]).map((it) => it.key)).size;
-  const tabs: LnTab[] = [...(reads ? [] : (['abc'] as const)), ...(forms.length ? (['forms'] as const) : []), 'words', ...(adults && wordDict ? (['read'] as const) : [])];
+  const tabs: LnTab[] = [...(reads ? [] : (['abc'] as const)), ...(forms.length ? (['forms'] as const) : []), 'words', ...(adults && wordDict ? (['read'] as const) : []), 'roots'];
   const tab: LnTab = tabs.includes(tabPick as LnTab) ? (tabPick as LnTab) : route && tabs.includes(route.tab) ? route.tab : 'words';
   const pickTab = (x: LnTab) => {
     setTabPick(x);
@@ -612,6 +612,10 @@ export function LashonPage() {
             {path(roots)}
           </section>
         )}
+
+        {/* «Шорашим» — «Шореш-Лаб», the lab of roots and word-building (owner, 16.12.2026: «новая вкладка в святом языке — шорашим, примени
+            этот код»): a separate plain HTML/JS app, served as it is at /shoresh/ (public/shoresh), in an <iframe> — as «Тайна Коэлета» */}
+        {tab === 'roots' && <ShoreshLab />}
 
         {tab === 'read' && wordDict && (
           <section className="ln-track ry-track">
@@ -2012,5 +2016,32 @@ function BaseQ({ ex, sel, state, onPick }: { ex: Extract<Exercise, { t: 'base' }
         })}
       </div>
     </>
+  );
+}
+
+/** the «Шорашим» tab: «Шореш-Лаб» in an <iframe> as tall as the screen under the top bar and the tabs (its own scroll inside) */
+function ShoreshLab() {
+  const { t, locale } = useI18n();
+  const frame = useRef<HTMLIFrameElement>(null);
+  useEffect(() => {
+    const fit = () => {
+      const el = frame.current;
+      if (el) el.style.height = `${Math.max(480, window.innerHeight - 130)}px`;
+    };
+    fit();
+    addEventListener('resize', fit);
+    return () => removeEventListener('resize', fit);
+  }, []);
+  return (
+    <section className="ln-track ln-roots">
+      <p className="ln-roots-lead">
+        {t('ln.roots.lead')}
+        {locale !== 'ru' && <> {t('ln.roots.ruOnly')}</>}{' '}
+        <a href="/shoresh/index.html" target="_blank" rel="noopener">
+          {t('ln.roots.open')}
+        </a>
+      </p>
+      <iframe ref={frame} className="ln-roots-frame" src="/shoresh/index.html" title={t('ln.tab.roots')} />
+    </section>
   );
 }

@@ -6536,3 +6536,8 @@ html[data-theme="dark"] .rw-root{color:#fff}
 .shacharit-page .sd-cols>.shacharit-line.he,.rd-cols .rd-col-he{text-align-last:right}
 .sd-info-list .sd-today{margin:0;padding:0;border:0;background:none;font-size:14px;line-height:1.45}
 @media (min-width:900px){.rd-corner .sd-fullscreen-btn:not(.sd-info-btn)[class]{width:auto;white-space:nowrap}}
+/* «Шорашим» — «Шореш-Лаб» (public/shoresh) in the tab of «Святой язык» (owner, 16.12.2026) */
+.ln-roots-lead{margin:0 0 10px;font-size:15px;color:var(--muted)}
+.ln-roots-lead a{display:inline-block;padding:12px 0;margin:-12px 0;font-weight:600}
+.ln-roots-frame{display:block;width:100%;border:1px solid var(--line);border-radius:14px;background:#F8F6F1}
+@media (max-width:640px){.ln-roots-frame{width:calc(100% + 32px);margin:0 -16px;border-radius:0;border-left:0;border-right:0}}
