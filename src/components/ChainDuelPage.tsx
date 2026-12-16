@@ -1,0 +1,582 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useI18n } from '../i18n';
+import { TopBar } from './TopBar';
+import { useMode } from '../core/mode';
+import { useAccount } from '../core/account';
+import { markStudied } from '../core/habit';
+import { earn, useGame } from '../core/coins';
+import { localToday } from '../core/tanakh';
+import { celebrate, feedback, flash, sfx, still } from '../core/fx';
+import { CHAIN_GROUPS, CHAIN_LISTS, chainList, type ChainLang } from '../core/chainLists';
+import { LIVES, REACTIONS, validCode, type ChainDuelView, type SeatView } from '../core/chainDuel';
+import { duelPlayer, rememberDuelName } from '../core/liveDuel';
+import { chainOnline, chainSet, createChainDuel, LOCAL_PIDS, saveChainSet, useChainRoom, useLocalChain, type ChainMsg } from '../core/liveChain';
+import { Bubble, Clock, contentLang, Invite, SoundToggle, useNow, useRunning } from './DuelParts';
+import './duelPage.css';
+import './chainDuelPage.css';
+
+/**
+ * «Цепочка вдвоём» (`#/chain-duel`; владелец, 16.12.2026: «Сделай так же «Цепочку» вдвоём»). Как «Правда или ложь»:
+ * одному (`#/chain-duel/solo/<список>/<часть>`), вдвоём на одном телефоне (`…/local/…`, верхняя половина повёрнута) и с
+ * хеврутой онлайн (`#/chain-duel/<код>`: вверху — живая полоса хевруты: сколько звеньев собрал(а) и сколько ошибок,
+ * реакции). Сначала оба смотрят всю цепочку, потом собирают её по памяти из плиток. Правила — src/core/chainDuel.ts,
+ * сервер — assistant/src/chainDuel.ts.
+ */
+export function ChainDuelPage({ view, a, b }: { view?: string; a?: string; b?: string }) {
+  const { t } = useI18n();
+  useEffect(() => {
+    document.title = `${t('cd.title')} · ${t('app.title')}`;
+  }, [t]);
+  const code = view?.toUpperCase();
+  const part = Number(b ?? 0);
+  return (
+    <>
+      <TopBar title={t('cd.title')} />
+      <main className="duel cd">
+        {!view ? (
+          <ChainHome />
+        ) : view === 'solo' || view === 'local' ? (
+          a && chainList(a) && chainList(a)!.parts[part] ? (
+            <LocalGame list={a} part={part} solo={view === 'solo'} />
+          ) : (
+            <p className="duel-note">{t('duel.closed')} — <a href="#/chain-duel">{t('cd.another')}</a></p>
+          )
+        ) : !validCode(code) ? (
+          <p className="duel-note">{t('duel.closed')}</p>
+        ) : !chainOnline() ? (
+          <p className="duel-note">{t('duel.offline')}</p>
+        ) : (
+          <OnlineGame code={code!} />
+        )}
+      </main>
+    </>
+  );
+}
+
+const chainLang = (locale: string) => contentLang(locale) as ChainLang;
+/** what the game is about: the list and its part */
+function useChainName(list: string, part: number) {
+  const { t, locale } = useI18n();
+  const l = chainList(list);
+  if (!l) return '';
+  const lang = chainLang(locale);
+  return l.parts.length > 1 ? `${l.title[lang]} · ${l.parts[part]?.t?.[lang] ?? t('cd.part', { n: part + 1 })}` : l.title[lang];
+}
+
+/* ───────── the start page ───────── */
+
+function ChainHome() {
+  const { t, locale } = useI18n();
+  const lang = chainLang(locale);
+  const set = chainSet();
+  const [list, setList] = useState(set.list && chainList(set.list) ? set.list : 'tribes');
+  const l = chainList(list)!;
+  const [part, setPart] = useState(set.part !== undefined && l.parts[set.part] ? set.part : 0);
+  const [names, setNames] = useState<[string, string]>(set.names ?? ['', '']);
+  const [two, setTwo] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState('');
+  const [code, setCode] = useState('');
+  const pickList = (id: string) => {
+    setList(id);
+    setPart(0);
+    saveChainSet({ list: id, part: 0 });
+  };
+  const pickPart = (p: number) => {
+    setPart(p);
+    saveChainSet({ part: p });
+  };
+  const size = l.parts[part]?.items.length ?? 0;
+  const online = async () => {
+    setBusy(true);
+    setNote('');
+    try {
+      location.hash = `#/chain-duel/${await createChainDuel(list, part, lang)}`;
+    } catch {
+      setNote(t('duel.offline'));
+    } finally {
+      setBusy(false);
+    }
+  };
+  const local = () => {
+    saveChainSet({ names });
+    location.hash = `#/chain-duel/local/${list}/${part}`;
+  };
+  const typed = code.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  return (
+    <div className="duel-home">
+      <h1>{t('cd.title')}</h1>
+      <p className="duel-he he" lang="he">
+        שַׁרְשֶׁרֶת בַּחַבְרוּתָא
+      </p>
+      <p className="duel-lead">{t('cd.lead', { lives: LIVES })}</p>
+      <section className="duel-step">
+        <h2>{t('cd.list')}</h2>
+        <label className="duel-pick">
+          <span className="duel-pick-i" aria-hidden="true">🔗</span>
+          <select value={list} onChange={(e) => pickList(e.target.value)} aria-label={t('cd.list')}>
+            {CHAIN_GROUPS.map((g) => (
+              <optgroup key={g} label={t(`ch.g.${g}`)}>
+                {CHAIN_LISTS.filter((x) => x.g === g).map((x) => (
+                  <option key={x.id} value={x.id}>
+                    {x.title[lang]}
+                  </option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+          <span className="duel-pick-arrow" aria-hidden="true">▾</span>
+        </label>
+        {l.parts.length > 1 && (
+          <label className="duel-pick cd-part">
+            <span className="duel-pick-i" aria-hidden="true">#</span>
+            <select value={part} onChange={(e) => pickPart(Number(e.target.value))} aria-label={t('cd.partL')}>
+              {l.parts.map((p, k) => (
+                <option key={k} value={k}>
+                  {p.t?.[lang] ?? t('cd.part', { n: k + 1 })} · {t('cd.links', { n: p.items.length })}
+                </option>
+              ))}
+            </select>
+            <span className="duel-pick-arrow" aria-hidden="true">▾</span>
+          </label>
+        )}
+        <p className="duel-pick-note">
+          <span className="he" lang="he">{l.he}</span> · {t('cd.links', { n: size })}
+        </p>
+      </section>
+      <section className="duel-step">
+        <h2>{t('duel.how')}</h2>
+        <div className="duel-ways">
+          <a className="duel-way" href={`#/chain-duel/solo/${list}/${part}`}>
+            <span className="duel-way-i" aria-hidden="true">🙋</span>
+            <b>{t('duel.solo')}</b>
+            <small>{t('cd.soloP')}</small>
+          </a>
+          <button type="button" className={'duel-way' + (two ? ' open' : '')} onClick={() => setTwo((x) => !x)} aria-expanded={two}>
+            <span className="duel-way-i" aria-hidden="true">👥</span>
+            <b>{t('duel.local')} ▾</b>
+            <small>{t('duel.localP')}</small>
+          </button>
+          {two && (
+            <div className="duel-names">
+              {[0, 1].map((k) => (
+                <label key={k}>
+                  {t('duel.player', { n: k + 1 })}
+                  <input value={names[k]} maxLength={20} placeholder={t('duel.player', { n: k + 1 })} onChange={(e) => setNames((n) => (k ? [n[0], e.target.value] : [e.target.value, n[1]]))} />
+                </label>
+              ))}
+              <button type="button" className="btn" onClick={local}>
+                {t('duel.start')}
+              </button>
+            </div>
+          )}
+          {chainOnline() && (
+            <button type="button" className="duel-way" onClick={online} disabled={busy}>
+              <span className="duel-way-i" aria-hidden="true">🌐</span>
+              <b>{t('duel.online')}</b>
+              <small>{t('cd.onlineP')}</small>
+            </button>
+          )}
+        </div>
+        {chainOnline() && (
+          <form
+            className="duel-code"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (validCode(typed)) location.hash = `#/chain-duel/${typed}`;
+            }}
+          >
+            <label>
+              {t('duel.haveCode')}
+              <input value={code} onChange={(e) => setCode(e.target.value)} maxLength={5} autoCapitalize="characters" placeholder="ABCDE" />
+            </label>
+            <button type="submit" className="btn ghost" disabled={!validCode(typed)}>
+              {t('duel.join')}
+            </button>
+          </form>
+        )}
+        {note && <p className="duel-note">{note}</p>}
+      </section>
+      <p className="cd-alone">
+        <a href="#/chain">{t('cd.learnAlone')}</a>
+      </p>
+    </div>
+  );
+}
+
+/* ───────── one half: look, then put the chain back ───────── */
+
+interface HalfProps {
+  v: ChainDuelView;
+  offset: number;
+  act: (m: ChainMsg) => void;
+  local?: boolean;
+  flip?: boolean;
+  sound?: boolean;
+}
+
+const Hearts = ({ misses }: { misses: number }) => (
+  <span className="cd-hearts" aria-label={`${LIVES - misses}/${LIVES}`}>
+    {Array.from({ length: LIVES }, (_, k) => (
+      <i key={k} className={k < LIVES - misses ? '' : 'lost'}>♥</i>
+    ))}
+  </span>
+);
+
+function Half({ v, offset, act, local, flip, sound = true }: HalfProps) {
+  const { t } = useI18n();
+  const live = v.phase === 'show' || v.phase === 'recall';
+  const now = useNow(live) + offset;
+  const me = v.me!;
+  const before = v.phase === 'show' && now < v.at;
+  const count = Math.ceil((v.at - now) / 1000);
+  const left = Math.max(0, v.deadline - now);
+  const span = Math.max(1, v.deadline - v.at);
+  const secs = Math.ceil(left / 1000);
+  const score = useRunning(me.score);
+  const say = (fx: Parameters<typeof sfx>[0]) => sound && sfx(fx);
+  const tiles = useRef<HTMLDivElement>(null);
+  const slots = useRef<HTMLOListElement>(null);
+
+  // the countdown: a tick a second, «go» when the chain opens
+  const lastCount = useRef(0);
+  useEffect(() => {
+    if (v.phase !== 'show') return;
+    if (before && count !== lastCount.current) {
+      lastCount.current = count;
+      say('tick');
+    } else if (!before && lastCount.current) {
+      lastCount.current = 0;
+      say('go');
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [before, count, v.phase]);
+  // the last five seconds of putting it back tick
+  const lastSec = useRef(0);
+  useEffect(() => {
+    if (v.phase === 'recall' && !me.done && secs <= 5 && secs > 0 && secs !== lastSec.current) {
+      lastSec.current = secs;
+      say('urgent');
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [secs, v.phase, me.done]);
+  // a link in place — a sound and a flash; a mistake — the tile shakes
+  const was = useRef({ n: me.n, miss: me.miss?.[1] ?? 0, game: v.game });
+  useEffect(() => {
+    const w = was.current;
+    if (w.game !== v.game) {
+      was.current = { n: me.n, miss: me.miss?.[1] ?? 0, game: v.game };
+      return;
+    }
+    if (me.n > w.n) {
+      const slot = slots.current?.children[me.n - 1] as HTMLElement | undefined;
+      if (sound) feedback(me.n >= 3 ? 'combo' : 'right', me.n, slot ?? null);
+      else flash(slot ?? null, 'right');
+      markStudied();
+    }
+    if (me.miss && me.miss[1] !== w.miss) {
+      const tile = tiles.current?.children[me.miss[0]] as HTMLElement | undefined;
+      if (sound) feedback('wrong', 0, tile ?? null);
+      else flash(tile ?? null, 'wrong');
+    }
+    was.current = { n: me.n, miss: me.miss?.[1] ?? 0, game: v.game };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [me.n, me.miss?.[1], v.game]);
+
+  const placed = new Set(me.got);
+  return (
+    <section className={'duel-half cd-half' + (flip ? ' flip' : '')}>
+      <header className="duel-bar">
+        <span className="duel-me">
+          {me.name} <b className="num duel-score">{score}</b>
+        </span>
+        {v.phase === 'recall' && <Hearts misses={me.misses} />}
+        {local && v.them && (
+          <span className="duel-other">
+            {v.them.name} <b className="num">{v.them.score}</b>
+          </span>
+        )}
+        <span className="duel-count">{v.phase === 'show' ? t('cd.look') : v.phase === 'recall' ? t('duel.of', { i: me.n, n: v.size }) : ''}</span>
+        {live && !before && <Clock left={left} span={span} />}
+      </header>
+      {before && (
+        <div className="duel-countdown" aria-live="polite">
+          <span>{t('cd.getReady', { n: v.size })}</span>
+          <b key={count} className="num">{count}</b>
+        </div>
+      )}
+      {v.phase === 'show' && !before && v.links && (
+        <>
+          <button type="button" className="btn cd-go" disabled={me.ready} onClick={() => act({ t: 'ready' })}>
+            {me.ready ? (v.them && !v.them.ready ? t('duel.waitThem') : '…') : t('cd.remembered')}
+          </button>
+          <ol className="cd-links in">
+            {v.links.map((x, k) => (
+              <li key={k}>
+                <b className="num">{k + 1}</b>
+                <span className="he" lang="he">{x.he}</span>
+                <small>{x.tr}</small>
+              </li>
+            ))}
+          </ol>
+        </>
+      )}
+      {v.phase === 'recall' && v.tiles && (
+        <>
+          <ol ref={slots} className="cd-slots" aria-label={t('cd.chain')}>
+            {Array.from({ length: v.size }, (_, k) => {
+              const tile = me.got[k];
+              return (
+                <li key={k} className={tile !== undefined ? 'got' : k === me.n && !me.done ? 'now' : ''}>
+                  <b className="num">{k + 1}</b>
+                  {tile !== undefined ? <span className="he" lang="he">{v.tiles![tile].he}</span> : <span aria-hidden="true">?</span>}
+                </li>
+              );
+            })}
+          </ol>
+          {me.done ? (
+            <p className="duel-wait">{me.n >= v.size ? t('cd.doneMe') : t('cd.brokeMe')} {local || !v.them ? '' : t('duel.waitThem')}</p>
+          ) : (
+            <>
+              <p className="cd-ask">{t('cd.ask', { n: me.n + 1 })}</p>
+              <div ref={tiles} className={'cd-tiles' + (secs <= 5 ? ' hurry' : '')}>
+                {v.tiles.map((x, k) => (
+                  <button key={`${v.game}:${k}`} type="button" className="cd-tile" disabled={placed.has(k)} onClick={() => act({ t: 'pick', k })}>
+                    <span className="he" lang="he">{x.he}</span>
+                    <small>{x.tr}</small>
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
+        </>
+      )}
+      {v.phase === 'final' && <Final v={v} act={act} local={local} sound={sound} />}
+    </section>
+  );
+}
+
+function Final({ v, act, local, sound }: { v: ChainDuelView; act: HalfProps['act']; local?: boolean; sound?: boolean }) {
+  const { t } = useI18n();
+  const adults = useMode() === 'adults';
+  const me = v.me!;
+  const them = v.them;
+  const whole = me.n >= v.size;
+  const won = !them || me.score >= them.score;
+  const head = !them ? (whole ? t('cd.soloWhole') : t('cd.soloBroke', { n: me.n, of: v.size })) : me.score === them.score ? t('duel.draw') : t('duel.win', { name: me.score > them.score ? me.name : them.name });
+  const score = useRunning(me.score);
+  // the whole chain with at most one mistake — +3 Pelecoin, once a day for this chain; on one phone — the lower half
+  const game = useGame();
+  const good = whole && me.misses <= 1;
+  const [coin, setCoin] = useState<'won' | 'had' | null>(null);
+  useEffect(() => {
+    if (!good || !game || (local && !sound)) return;
+    setCoin(earn('answer', `cd:${localToday()}:${v.list}:${v.part}`) ? 'won' : 'had');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [v.game, good]);
+  const done = useRef(-1);
+  useEffect(() => {
+    if (done.current === v.game || !sound) return;
+    done.current = v.game;
+    feedback(whole && !me.misses ? 'perfect' : 'finish', 0, null);
+    if (!still()) celebrate(whole && (them ? me.score > them.score : !me.misses) ? 'grand' : whole ? 'big' : 'small', adults);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [v.game]);
+  const name = useChainName(v.list, v.part);
+  return (
+    <div className="duel-final">
+      <p className={'duel-cup' + (won ? ' won' : '')} aria-hidden="true">{won && whole ? '🏆' : whole ? '🔗' : '🌱'}</p>
+      <h2>{head}</h2>
+      <p className="duel-big num">{score}</p>
+      <p className="duel-sum">
+        {t('cd.sum', { n: me.n, of: v.size, m: me.misses })}
+        {them && (
+          <>
+            {' · '}
+            {me.name} <b className="num">{me.score}</b> — {them.name} <b className="num">{them.score}</b>
+          </>
+        )}
+      </p>
+      {game && <p className={'duel-coin' + (coin === 'won' ? ' won' : '')}>🪙 {coin === 'won' ? t('cd.coinWon') : coin === 'had' ? t('cd.coinHad') : t('cd.coinHint')}</p>}
+      <div className="duel-final-btns">
+        <button type="button" className="btn" disabled={me.again} onClick={() => act({ t: 'again' })}>
+          {me.again ? t('duel.waitAgain') : t('duel.again')}
+        </button>
+        <a className="btn ghost" href="#/chain-duel">
+          {t('cd.another')}
+        </a>
+      </div>
+      {!local && v.links && (
+        <details className="duel-log">
+          <summary>{t('cd.whole', { name })} ▾</summary>
+          <ol className="cd-links">
+            {v.links.map((x, k) => (
+              <li key={k}>
+                <b className="num">{k + 1}</b>
+                <span className="he" lang="he">{x.he}</span>
+                <small>{x.tr}</small>
+              </li>
+            ))}
+          </ol>
+          {v.tiles && v.decoy && (
+            <p className="cd-decoys">
+              {t('cd.decoys')}{' '}
+              {v.tiles.filter((_, k) => v.decoy![k]).map((x, k) => (
+                <span key={k} className="he" lang="he">{x.he} </span>
+              ))}
+            </p>
+          )}
+        </details>
+      )}
+    </div>
+  );
+}
+
+/* ───────── on this device ───────── */
+
+function LocalGame({ list, part, solo }: { list: string; part: number; solo: boolean }) {
+  const { t, locale } = useI18n();
+  const { me: account } = useAccount();
+  const saved = chainSet().names ?? ['', ''];
+  const names = useMemo(
+    () => (solo ? [account?.user.nick || t('duel.you')] : [saved[0].trim() || t('duel.player', { n: 1 }), saved[1].trim() || t('duel.player', { n: 2 })]),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [solo],
+  );
+  const game = useLocalChain(list, part, chainLang(locale), names, solo);
+  if (!game.ready) return <p className="duel-note">…</p>;
+  const a = game.viewOf(LOCAL_PIDS[0])!;
+  if (solo)
+    return (
+      <div className="duel-board solo">
+        <SoundToggle />
+        <Half v={a} offset={0} act={(m) => game.act('a', m)} />
+      </div>
+    );
+  const b = game.viewOf(LOCAL_PIDS[1])!;
+  return (
+    <div className="duel-board two">
+      <SoundToggle />
+      <Half v={b} offset={0} act={(m) => game.act('b', m)} local flip sound={false} />
+      <Half v={a} offset={0} act={(m) => game.act('a', m)} local />
+    </div>
+  );
+}
+
+/* ───────── online ───────── */
+
+function OnlineGame({ code }: { code: string }) {
+  const { t } = useI18n();
+  const { me: account } = useAccount();
+  const [{ pid, name: was }] = useState(() => duelPlayer(code));
+  const { view, status, error, send, offset } = useChainRoom(code, pid);
+  const [name, setName] = useState(was || account?.user.nick || '');
+  const title = useChainName(view?.list ?? '', view?.part ?? 0);
+  const hello = (n: string) => {
+    if (!n.trim()) return;
+    rememberDuelName(code, pid, n.trim());
+    send({ t: 'hello', name: n.trim() });
+  };
+  useEffect(() => {
+    if (status === 'open' && view && !view.me && (was || account?.user.nick) && view.phase === 'lobby') hello(was || account?.user.nick || '');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [status, !!view]);
+  if (status === 'closed') return <p className="duel-note">{t('duel.closed')} — <a href="#/chain-duel">{t('cd.another')}</a></p>;
+  if (!view) return <p className="duel-note">{status === 'lost' ? t('duel.lost') : '…'}</p>;
+  if (!view.me)
+    return (
+      <form
+        className="duel-enter"
+        onSubmit={(e) => {
+          e.preventDefault();
+          hello(name);
+        }}
+      >
+        <h1>{t('cd.title')}</h1>
+        <p className="duel-lead">{title}</p>
+        {error === 'full' ? (
+          <p className="duel-note">{t('duel.full')}</p>
+        ) : (
+          <>
+            <label>
+              {t('duel.yourName')}
+              <input value={name} onChange={(e) => setName(e.target.value)} maxLength={20} autoComplete="nickname" placeholder={t('duel.namePh')} />
+            </label>
+            <button type="submit" className="btn" disabled={!name.trim()}>
+              {t('duel.enter')}
+            </button>
+          </>
+        )}
+      </form>
+    );
+  return (
+    <div className="duel-board online">
+      {status === 'lost' && <p className="duel-lost">{t('duel.lost')}</p>}
+      {view.phase === 'lobby' ? <Invite code={code} path="chain-duel" msgKey="cd.inviteMsg" title={t('cd.title')} /> : view.them && <TheirHalf v={view} />}
+      <Half v={view} offset={offset.current} act={(m) => send(m)} />
+      {view.phase !== 'lobby' && <Reactions v={view} send={send} />}
+    </div>
+  );
+}
+
+/** The friend's strip: how many links, how many mistakes — not which (the order would be seen). */
+function TheirHalf({ v }: { v: ChainDuelView }) {
+  const { t } = useI18n();
+  const them: SeatView = v.them!;
+  const was = useRef({ n: them.n, m: them.misses, r: them.react?.[1] });
+  useEffect(() => {
+    const w = was.current;
+    if (them.n > w.n) sfx('lock');
+    else if (them.misses > w.m || (them.react && them.react[1] !== w.r)) sfx('pop');
+    was.current = { n: them.n, m: them.misses, r: them.react?.[1] };
+  }, [them.n, them.misses, them.react]);
+  return (
+    <section className={'duel-them' + (them.done ? ' done' : '')} aria-live="polite">
+      <header className="duel-bar">
+        <span className="duel-me">
+          {them.name} <b className="num">{them.score}</b>
+        </span>
+        {v.phase === 'recall' && <Hearts misses={them.misses} />}
+        <span className="duel-count">{t('duel.chavruta')}</span>
+      </header>
+      <div className="duel-them-state">
+        {v.phase === 'final' ? (
+          <span>{them.again ? t('duel.theyAgain') : '…'}</span>
+        ) : v.phase === 'show' ? (
+          <span className={them.ready ? 'duel-them-seal' : 'duel-dots'}>{them.ready ? '✓ ' + t('cd.theyReady') : t('cd.theyLook')}</span>
+        ) : (
+          <div className="cd-them-row">
+            <span className="cd-them-bar" aria-hidden="true">
+              {Array.from({ length: v.size }, (_, k) => (
+                <i key={k} className={k < them.n ? 'got' : ''} />
+              ))}
+            </span>
+            <span className="num">
+              {them.done
+                ? them.n >= v.size
+                  ? t('cd.theyDone', { s: ((them.ms ?? 0) / 1000).toFixed(1) })
+                  : t('cd.theyBroke', { n: them.n })
+                : t('duel.of', { i: them.n, n: v.size })}
+            </span>
+          </div>
+        )}
+        <Bubble r={them.react} />
+      </div>
+    </section>
+  );
+}
+
+function Reactions({ v, send }: { v: ChainDuelView; send: (m: object) => void }) {
+  const { t } = useI18n();
+  return (
+    <div className="duel-reacts" role="group" aria-label={t('duel.react')}>
+      {REACTIONS.map((e, k) => (
+        <button key={k} type="button" onClick={() => send({ t: 'react', e: k })}>
+          {e}
+        </button>
+      ))}
+      <SoundToggle />
+      <Bubble r={v.me?.react} />
+    </div>
+  );
+}

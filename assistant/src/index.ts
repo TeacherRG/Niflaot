@@ -26,13 +26,14 @@ import { Accounts, type MailEnv } from './accounts';
 import { QuizRoom, quizRoute, type QuizEnv } from './quiz';
 import { DreidelRoom, dreidelRoute, type DreidelEnv } from './dreidel';
 import { DuelRoom, duelRoute, type DuelEnv } from './duel';
+import { ChainRoom, chainRoute, type ChainEnv } from './chainDuel';
 import { GeminiGate, Narrator, ttsRoute, type TtsEnv } from './tts';
 import { analyticsRoute } from './analytics';
 import { communityRoute, minutesRoute } from './community';
 
-export { PushHub, Accounts, QuizRoom, DreidelRoom, DuelRoom, Narrator, GeminiGate };
+export { PushHub, Accounts, QuizRoom, DreidelRoom, DuelRoom, ChainRoom, Narrator, GeminiGate };
 
-interface Env extends MailEnv, QuizEnv, DreidelEnv, DuelEnv, TtsEnv {
+interface Env extends MailEnv, QuizEnv, DreidelEnv, DuelEnv, ChainEnv, TtsEnv {
   ANTHROPIC_API_KEY: string;
   /** GoatCounter read-only API key; set as a Cloudflare Worker secret. */
   GOATCOUNTER_API_KEY?: string;
@@ -52,6 +53,8 @@ interface Env extends MailEnv, QuizEnv, DreidelEnv, DuelEnv, TtsEnv {
   DREIDEL: DurableObjectNamespace<DreidelRoom>;
   /** «Правда или ложь» вдвоём */
   DUEL: DurableObjectNamespace<DuelRoom>;
+  /** «Цепочка вдвоём» */
+  CHAIN: DurableObjectNamespace<ChainRoom>;
 }
 
 const accounts = (env: Env) => env.ACCOUNTS.get(env.ACCOUNTS.idFromName('main'));
@@ -259,6 +262,17 @@ export default {
           return new Response('Too many requests', { status: 429, headers: { ...headers, 'Retry-After': '60' } });
       }
       const r = await duelRoute(req, env, path.slice('/duel'.length));
+      if (r.status === 101) return r;
+      return new Response(r.body, { status: r.status, headers: { ...headers, 'Content-Type': r.headers.get('Content-Type') ?? 'text/plain', 'Cache-Control': 'no-store' } });
+    }
+    if (path.startsWith('/chain-duel/')) {
+      if (!originOk(req.headers.get('Origin'), env)) return new Response('Forbidden', { status: 403, headers });
+      if (env.LIMITER && path === '/chain-duel/new') {
+        const ip = req.headers.get('CF-Connecting-IP') ?? 'unknown';
+        if (!(await env.LIMITER.limit({ key: `chain:${ip}` })).success)
+          return new Response('Too many requests', { status: 429, headers: { ...headers, 'Retry-After': '60' } });
+      }
+      const r = await chainRoute(req, env, path.slice('/chain-duel'.length));
       if (r.status === 101) return r;
       return new Response(r.body, { status: r.status, headers: { ...headers, 'Content-Type': r.headers.get('Content-Type') ?? 'text/plain', 'Cache-Control': 'no-store' } });
     }

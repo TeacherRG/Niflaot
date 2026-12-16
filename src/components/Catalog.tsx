@@ -41,7 +41,7 @@ function GamesTile({ adults = false }: { adults?: boolean }) {
   const all = useGames();
   const games = [...all.filter((g) => g.href === '#/chain'), ...all.filter((g) => g.href !== '#/chain')];
   // «Правда или ложь» — без игры дня: плитка открывается на играх дня, не на ней (владелец, 15.12.2026)
-  const start = Math.max(0, games.findIndex((g) => !g.done && g.href !== '#/duel'));
+  const start = Math.max(0, games.findIndex((g) => !g.done && g.href !== '#/duel' && g.href !== '#/chain-duel'));
   const [page, setPage] = useState(start);
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {

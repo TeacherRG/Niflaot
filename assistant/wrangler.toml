@@ -103,5 +103,14 @@ class_name = "DuelRoom"
 tag = "v7"
 new_sqlite_classes = ["DuelRoom"]
 
+# «Цепочка вдвоём» — комната на два места; какая плитка чужая, знает только комната.
+[[durable_objects.bindings]]
+name = "CHAIN"
+class_name = "ChainRoom"
+
+[[migrations]]
+tag = "v8"
+new_sqlite_classes = ["ChainRoom"]
+
 [triggers]
 crons = ["1 * * * *"]
