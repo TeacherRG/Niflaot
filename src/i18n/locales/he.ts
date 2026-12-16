@@ -3012,6 +3012,7 @@ const he: Partial<Messages> = {
   'ln.q.hear': "איזו אות אתם שומעים?",
   'ln.q.matchSound': "התאימו את הזוגות: אות — צליל",
   'ln.matchSay': "הקישו על אות — ותשמעו את שמה",
+  'ln.matchSayWord': "הקישו על מילה — ותשמעו אותה",
   'ln.hearAgain': "להאזין שוב",
   'ln.q.build': "בנו את המילה מאותיותיה",
   'ln.q.buildForm': "בנו את המילה מחלקיה",

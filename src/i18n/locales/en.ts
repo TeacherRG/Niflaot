@@ -3119,6 +3119,7 @@ const en: Messages = {
   'ln.q.hear': "Which letter do you hear?",
   'ln.q.matchSound': "Match the pairs: letter — sound",
   'ln.matchSay': "Tap a letter to hear its name",
+  'ln.matchSayWord': "Tap a Hebrew word to hear it",
   'ln.hearAgain': "Listen again",
   'ln.q.build': "Build the word from its letters",
   'ln.q.buildForm': "Build the word from its parts",
