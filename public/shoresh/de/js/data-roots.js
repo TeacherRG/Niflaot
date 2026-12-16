@@ -362,7 +362,267 @@ const DETAILED_ROOTS = [
                     { id: 'matana', prefix: 'מ', infix1: '', infix2: '', suffix: 'ה', dropped1: true, scheme: 'mikhtav', plain: 'מתנה', nikkudParts: { p: 'מַ', r1: '', i1: '', r2: 'תָּ', i2: '', r3: 'נָ', r4: '', s: 'ה' }, translit: 'mataná', meaning: 'Geschenk', model: 'Mischkal מַקְטָלָה (חפ״ן)', note: 'Das Präfix מַ- verschluckt den 1. Buchstaben נ + Endung -ָה.' },
                     { id: 'netina', prefix: '', infix1: '', infix2: 'י', suffix: 'ה', scheme: 'ktiva', plain: 'נתינה', nikkudParts: { p: '', r1: 'נְ', i1: '', r2: 'תִ', i2: 'י', r3: 'נָ', r4: '', s: 'ה' }, translit: 'netiná', meaning: 'Geben, Schenken', model: 'Mischkal קְטִילָה', note: 'Einschub י + Endung -ָה.' }
                 ]
-            }
+            },
+
+            // === ДОПОЛНИТЕЛЬНАЯ БАЗА: ЕЩЁ 20 ПОДРОБНО РАЗОБРАННЫХ КОРНЕЙ ===
+
+    // === 1. ק-ר-א (Читать, звать, призывать) — 6 слов ===
+    {
+        id: 'qra', level: 1, gizra: '3. Alef (ל״א)', letters: ['ק', 'ר', 'א'], display: 'ק-ר-א',
+        meaning: 'Lesen, Rufen, Vorlesen', category: 'speech',
+        words: [
+            { id: 'kara', prefix: '', infix1: '', infix2: '', suffix: '', scheme: 'paal_past', plain: 'קרא', nikkudParts: { p: '', r1: 'קָ', i1: '', r2: 'רָ', i2: '', r3: 'א', r4: '', s: '' }, translit: 'kara', meaning: 'er las / rief', model: 'Binyan Pa’al (Vergangenheit, ל״א)', note: 'Der stumme 3. Buchstabe א bleibt in der Schrift erhalten.' },
+            { id: 'kore', prefix: '', infix1: 'ו', infix2: '', suffix: '', scheme: 'paal_pres', plain: 'קורא', nikkudParts: { p: '', r1: 'ק', i1: 'וֹ', r2: 'רֵ', i2: '', r3: 'א', r4: '', s: '' }, translit: 'kore', meaning: 'liest / Leser', model: 'Binjan Pa’al (Präs.)', note: 'Einschub ו nach dem 1. Wurzelbuchstaben.' },
+            { id: 'likro', prefix: 'ל', infix1: '', infix2: 'ו', suffix: '', scheme: 'paal_inf', plain: 'לקרוא', nikkudParts: { p: 'לִ', r1: 'קְ', i1: '', r2: 'ר', i2: 'וֹ', r3: 'א', r4: '', s: '' }, translit: 'likro', meaning: 'lesen, rufen (Infinitiv)', model: 'Infinitiv Pa’al (ל״א)', note: 'Vorsilbe לִ- + eingefügtes ו vor dem End-א.' },
+            { id: 'kria', prefix: '', infix1: '', infix2: 'י', suffix: 'ה', scheme: 'ktiva', plain: 'קריאה', nikkudParts: { p: '', r1: 'קְ', i1: '', r2: 'רִ', i2: 'י', r3: 'אָ', r4: '', s: 'ה' }, translit: 'kria', meaning: 'Lesung, Aufruf, Ausruf', model: 'Mischkal קְטִילָה', note: 'Verbalnomen: Einschub י + Endung -ָה.' },
+            { id: 'mikra', prefix: 'מ', infix1: '', infix2: '', suffix: '', scheme: 'mikhtav', plain: 'מקרא', nikkudParts: { p: 'מִ', r1: 'קְ', i1: '', r2: 'רָ', i2: '', r3: 'א', r4: '', s: '' }, translit: 'mikra', meaning: 'die Schrift (Tanach), Lesebuch', model: 'Mischkal מִקְטָל', note: 'Vorsilbe מִ- + Wurzel.' },
+            { id: 'karui', prefix: '', infix1: '', infix2: 'ו', suffix: 'י', dropped3: true, scheme: 'katuv', plain: 'קרוי', nikkudParts: { p: '', r1: 'קָ', i1: '', r2: 'ר', i2: 'וּ', r3: '', r4: '', s: 'י' }, translit: 'karuj', meaning: 'benannt (nach jemandem)', model: 'Pa’ul (Passivpartizip)', note: 'Eingefügtes וּ + End-Jud.' }
+        ]
+    },
+
+    // === 2. ש-מ-ע (Слышать, слушать, слух) — 5 слов ===
+    {
+        id: 'shma', level: 1, gizra: '3. Kehllaut (ל״ע)', letters: ['ש', 'מ', 'ע'], display: 'ש-מ-ע',
+        meaning: 'Hören, Zuhören, Gehorsam', category: 'speech',
+        words: [
+            { id: 'shama', prefix: '', infix1: '', infix2: '', suffix: '', scheme: 'paal_past', plain: 'שמע', nikkudParts: { p: '', r1: 'שָׁ', i1: '', r2: 'מַ', i2: '', r3: 'ע', r4: '', s: '' }, translit: 'schama', meaning: 'er hörte', model: 'Binjan Pa’al (Verg.)', note: 'Eine reine dreibuchstabige Wurzel.' },
+            { id: 'shomea', prefix: '', infix1: 'ו', infix2: '', suffix: '', scheme: 'paal_pres', plain: 'שומע', nikkudParts: { p: '', r1: 'שׁ', i1: 'וֹ', r2: 'מֵ', i2: '', r3: 'עַ', r4: '', s: '' }, translit: 'schome’a', meaning: 'hört / Zuhörer', model: 'Binjan Pa’al (Präs.)', note: 'Einschub ו nach dem 1. Wurzelbuchstaben.' },
+            { id: 'lishmoa', prefix: 'ל', infix1: '', infix2: 'ו', suffix: '', scheme: 'paal_inf', plain: 'לשמוע', nikkudParts: { p: 'לִ', r1: 'שְׁ', i1: '', r2: 'מ', i2: 'וֹ', r3: 'עַ', r4: '', s: '' }, translit: 'lischmoa', meaning: 'hören, zuhören (Infinitiv)', model: 'Infinitiv Pa’al', note: 'Vorsilbe לִ- + Einschub ו.' },
+            { id: 'shmua', prefix: '', infix1: '', infix2: 'ו', suffix: 'ה', scheme: 'ktiva', plain: 'שמועה', nikkudParts: { p: '', r1: 'שְׁ', i1: '', r2: 'מ', i2: 'וּ', r3: 'עָ', r4: '', s: 'ה' }, translit: 'schmua', meaning: 'Gerücht, Kunde, Nachricht', model: 'Mischkal קְטוּלָה', note: 'Eingefügtes וּ + weibliche Endung -ָה.' },
+            { id: 'mishmaat', prefix: 'מ', infix1: '', infix2: '', suffix: 'ת', scheme: 'ktovet', plain: 'משמעת', nikkudParts: { p: 'מִ', r1: 'שְׁ', i1: '', r2: 'מַ', i2: '', r3: 'עַ', r4: '', s: 'ת' }, translit: 'mischma’at', meaning: 'Disziplin, Gehorsam', model: 'Mischkal מִקְטַלַת', note: 'Vorsilbe מִ- + Endung -ת.' }
+        ]
+    },
+
+    // === 3. א-מ-ר (Сказать, высказывание, статья) — 5 слов ===
+    {
+        id: 'amr', level: 1, gizra: '1. Alef (פ״א)', letters: ['א', 'מ', 'ר'], display: 'א-מ-ר',
+        meaning: 'Rede, Aussage, Artikel', category: 'speech',
+        words: [
+            { id: 'amar', prefix: '', infix1: '', infix2: '', suffix: '', scheme: 'paal_past', plain: 'אמר', nikkudParts: { p: '', r1: 'אָ', i1: '', r2: 'מַ', i2: '', r3: 'ר', r4: '', s: '' }, translit: 'amar', meaning: 'er sagte', model: 'Binjan Pa’al (Verg.)', note: 'Die Grundform des Verbs.' },
+            { id: 'omer', prefix: '', infix1: 'ו', infix2: '', suffix: '', scheme: 'paal_pres', plain: 'אומר', nikkudParts: { p: '', r1: 'א', i1: 'וֹ', r2: 'מֵ', i2: '', r3: 'ר', r4: '', s: '' }, translit: 'omer', meaning: 'sagt (Gegenwart)', model: 'Binjan Pa’al (Präs.)', note: 'Einfügung ו nach dem 1. Buchstaben.' },
+            { id: 'lomar', prefix: 'ל', infix1: '', infix2: '', suffix: '', dropped1: true, scheme: 'paal_inf', plain: 'לומר', nikkudParts: { p: 'ל', r1: '', i1: '', r2: 'וֹמַ', i2: '', r3: 'ר', r4: '', s: '' }, translit: 'lomar', meaning: 'sagen (Infinitiv)', model: 'Besonderer Infinitiv (לֹאמַר / לוֹמַר)', note: 'In moderner Schreibweise fällt das Wurzel-א nach ל oft weg.' },
+            { id: 'amira', prefix: '', infix1: '', infix2: 'י', suffix: 'ה', scheme: 'ktiva', plain: 'אמירה', nikkudParts: { p: '', r1: 'אֲ', i1: '', r2: 'מִ', i2: 'י', r3: 'רָ', r4: '', s: 'ה' }, translit: 'amira', meaning: 'Aussage, Erklärung', model: 'Mischkal קְטִילָה', note: 'Verbalsubstantiv mit eingefügtem י und Endung -ָה.' },
+            { id: 'maamar', prefix: 'מ', infix1: '', infix2: '', suffix: '', scheme: 'mikhtav', plain: 'מאמר', nikkudParts: { p: 'מַ', r1: 'אֲ', i1: '', r2: 'מָ', i2: '', r3: 'ר', r4: '', s: '' }, translit: 'ma’amar', meaning: 'Artikel, Aufsatz, Abhandlung', model: 'Mischkal מַקְטָל', note: 'Die Vorsilbe מַ- macht aus dem Sprechen einen Text, einen Artikel.' }
+        ]
+    },
+
+    // === 4. ש-א-ל (Спрашивать, вопрос, опросник) — 5 слов ===
+    {
+        id: 'shal', level: 1, letters: ['ש', 'א', 'ל'], display: 'ש-א-ל',
+        meaning: 'Frage, Bitte, Fragebogen', category: 'speech',
+        words: [
+            { id: 'shaal', prefix: '', infix1: '', infix2: '', suffix: '', scheme: 'paal_past', plain: 'שאל', nikkudParts: { p: '', r1: 'שָׁ', i1: '', r2: 'אַ', i2: '', r3: 'ל', r4: '', s: '' }, translit: 'scha’al', meaning: 'er fragte', model: 'Binjan Pa’al (Verg.)', note: 'Reine Wurzel.' },
+            { id: 'shoel', prefix: '', infix1: 'ו', infix2: '', suffix: '', scheme: 'paal_pres', plain: 'שואל', nikkudParts: { p: '', r1: 'שׁ', i1: 'וֹ', r2: 'אֵ', i2: '', r3: 'ל', r4: '', s: '' }, translit: 'scho’el', meaning: 'fragt (Gegenwart)', model: 'Binjan Pa’al (Präs.)', note: 'Einfügung ו nach dem 1. Buchstaben.' },
+            { id: 'lishol', prefix: 'ל', infix1: '', infix2: 'ו', suffix: '', scheme: 'paal_inf', plain: 'לשאול', nikkudParts: { p: 'לִ', r1: 'שְׁ', i1: '', r2: 'א', i2: 'וֹ', r3: 'ל', r4: '', s: '' }, translit: 'lisch’ol', meaning: 'fragen (Infinitiv)', model: 'Infinitiv Pa’al', note: 'Vorsilbe לִ- + Vokal ו.' },
+            { id: 'sheela', prefix: '', infix1: '', infix2: '', suffix: 'ה', scheme: 'ktiva', plain: 'שאלה', nikkudParts: { p: '', r1: 'שְׁ', i1: '', r2: 'אֵ', i2: '', r3: 'לָ', r4: '', s: 'ה' }, translit: 'sche’ela', meaning: 'Frage', model: 'Nomen קְטֵלָה', note: 'Wurzel + weibliche Endung -ָה.' },
+            { id: 'sheelon', prefix: '', infix1: '', infix2: '', suffix: 'ון', scheme: 'ma_e_on', plain: 'שאלון', nikkudParts: { p: '', r1: 'שְׁ', i1: '', r2: 'אֵ', i2: '', r3: 'ל', r4: '', s: 'וֹן' }, translit: 'sche’elon', meaning: 'Fragebogen, Umfrage, Testbogen', model: 'Nachsilbe -וֹן', note: 'Wurzel + die häufige Nachsilbe -וֹן (-on).' }
+        ]
+    },
+
+    // === 5. ס-ג-ר (Закрывать, рамка, закрытый) — 5 слов ===
+    {
+        id: 'sgr', level: 1, letters: ['ס', 'ג', 'ר'], display: 'ס-ג-ר',
+        meaning: 'Schließen, Verschluss, Rahmen', category: 'action',
+        words: [
+            { id: 'sagar', prefix: '', infix1: '', infix2: '', suffix: '', scheme: 'paal_past', plain: 'סגר', nikkudParts: { p: '', r1: 'סָ', i1: '', r2: 'גַ', i2: '', r3: 'ר', r4: '', s: '' }, translit: 'sagar', meaning: 'er schloss', model: 'Binjan Pa’al (Verg.)', note: 'Grundverb.' },
+            { id: 'soger', prefix: '', infix1: 'ו', infix2: '', suffix: '', scheme: 'paal_pres', plain: 'סוגר', nikkudParts: { p: '', r1: 'ס', i1: 'וֹ', r2: 'גֵ', i2: '', r3: 'ר', r4: '', s: '' }, translit: 'soger', meaning: 'schließt (Gegenwart)', model: 'Binjan Pa’al (Präs.)', note: 'Einfügung ו nach dem 1. Buchstaben.' },
+            { id: 'lisgor', prefix: 'ל', infix1: '', infix2: 'ו', suffix: '', scheme: 'paal_inf', plain: 'לסגור', nikkudParts: { p: 'לִ', r1: 'סְ', i1: '', r2: 'גּ', i2: 'וֹ', r3: 'ר', r4: '', s: '' }, translit: 'lisgor', meaning: 'schließen (Infinitiv)', model: 'Infinitiv Pa’al', note: 'Vorsilbe לִ- + Einschub ו.' },
+            { id: 'sagur', prefix: '', infix1: '', infix2: 'ו', suffix: '', scheme: 'katuv', plain: 'סגור', nikkudParts: { p: '', r1: 'סָ', i1: '', r2: 'ג', i2: 'וּ', r3: 'ר', r4: '', s: '' }, translit: 'sagur', meaning: 'geschlossen', model: 'Pa’ul (Passivpartizip)', note: 'Gegenteil von פָּתוּחַ (offen).' },
+            { id: 'misgeret', prefix: 'מ', infix1: '', infix2: '', suffix: 'ת', scheme: 'ktovet', plain: 'מסגרת', nikkudParts: { p: 'מִ', r1: 'סְ', i1: '', r2: 'גֶּ', i2: '', r3: 'רֶ', r4: '', s: 'ת' }, translit: 'misgeret', meaning: 'Rahmen, Format, System', model: 'Mischkal מִקְטֶלֶת', note: 'Vorsilbe מִ- + Endung -ת.' }
+        ]
+    },
+
+    // === 6. ע-ז-ר (Помогать, помощь, помощник) — 5 слов ===
+    {
+        id: 'ezr', level: 1, letters: ['ע', 'ז', 'ר'], display: 'ע-ז-ר',
+        meaning: 'Hilfe, Unterstützung, Beistand', category: 'daily',
+        words: [
+            { id: 'azar', prefix: '', infix1: '', infix2: '', suffix: '', scheme: 'paal_past', plain: 'עזר', nikkudParts: { p: '', r1: 'עָ', i1: '', r2: 'זַ', i2: '', r3: 'ר', r4: '', s: '' }, translit: 'asar', meaning: 'er half', model: 'Binjan Pa’al (Verg.)', note: 'Reine Wurzel.' },
+            { id: 'ozer', prefix: '', infix1: 'ו', infix2: '', suffix: '', scheme: 'paal_pres', plain: 'עוזר', nikkudParts: { p: '', r1: 'ע', i1: 'וֹ', r2: 'זֵ', i2: '', r3: 'ר', r4: '', s: '' }, translit: 'oser', meaning: 'hilft / Helfer, Assistent', model: 'Binjan Pa’al (Präs.)', note: 'Einfügung ו nach dem 1. Buchstaben.' },
+            { id: 'laazor', prefix: 'ל', infix1: '', infix2: 'ו', suffix: '', scheme: 'paal_inf', plain: 'לעזור', nikkudParts: { p: 'לַ', r1: 'עֲ', i1: '', r2: 'ז', i2: 'וֹ', r3: 'ר', r4: '', s: '' }, translit: 'la’asor', meaning: 'helfen (Infinitiv)', model: 'Infinitiv Pa’al', note: 'Vorsilbe לַ- + Einschub ו.' },
+            { id: 'ezra', prefix: '', infix1: '', infix2: '', suffix: 'ה', scheme: 'ktiva', plain: 'עזרה', nikkudParts: { p: '', r1: 'עֶ', i1: '', r2: 'זְ', i2: '', r3: 'רָ', r4: '', s: 'ה' }, translit: 'esra', meaning: 'Hilfe (עֶזְרָה רִאשׁוֹנָה — Erste Hilfe)', model: 'Substantiv קֶטְלָה', note: 'Wurzel + Endung -ָה.' },
+            { id: 'ozeret', prefix: '', infix1: 'ו', infix2: '', suffix: 'ת', scheme: 'ktovet', plain: 'עוזרת', nikkudParts: { p: '', r1: 'ע', i1: 'וֹ', r2: 'זֶ', i2: '', r3: 'רֶ', r4: '', s: 'ת' }, translit: 'oseret', meaning: 'Helferin / Haushaltshilfe', model: 'Gegenwart, feminin -ת', note: 'Eingefügtes ו + weibliche Endung -ת.' }
+        ]
+    },
+
+    // === 7. ג-ד-ל (Расти, большой, рост) — 5 слов ===
+    {
+        id: 'gdl', level: 1, letters: ['ג', 'ד', 'ל'], display: 'ג-ד-ל',
+        meaning: 'Wachstum, Größe, Vergrößerung', category: 'nature',
+        words: [
+            { id: 'gadal', prefix: '', infix1: '', infix2: '', suffix: '', scheme: 'paal_past', plain: 'גדל', nikkudParts: { p: '', r1: 'גָּ', i1: '', r2: 'דַ', i2: '', r3: 'ל', r4: '', s: '' }, translit: 'gadal', meaning: 'er wuchs', model: 'Binjan Pa’al (Verg.)', note: 'Reine Wurzel.' },
+            { id: 'gadol', prefix: '', infix1: '', infix2: 'ו', suffix: '', scheme: 'katuv', plain: 'גדול', nikkudParts: { p: '', r1: 'גָּ', i1: '', r2: 'ד', i2: 'וֹ', r3: 'ל', r4: '', s: '' }, translit: 'gadol', meaning: 'groß, bedeutend', model: 'Adjektiv קָטוֹל', note: 'Eingefügtes ו nach dem 2. Wurzelbuchstaben.' },
+            { id: 'ligdol', prefix: 'ל', infix1: '', infix2: 'ו', suffix: '', scheme: 'paal_inf', plain: 'לגדול', nikkudParts: { p: 'לִ', r1: 'גְ', i1: '', r2: 'דּ', i2: 'וֹ', r3: 'ל', r4: '', s: '' }, translit: 'ligdol', meaning: 'wachsen, aufwachsen (Infinitiv)', model: 'Infinitiv Pa’al', note: 'Vorsilbe לִ- + Einschub ו.' },
+            { id: 'godel', prefix: '', infix1: 'ו', infix2: '', suffix: '', scheme: 'paal_pres', plain: 'גודל', nikkudParts: { p: '', r1: 'גּ', i1: 'וֹ', r2: 'דֶ', i2: '', r3: 'ל', r4: '', s: '' }, translit: 'godel', meaning: 'Größe, Ausmaß', model: 'Segolat-Substantiv קֹטֶל', note: 'Einfügung ו nach dem 1. Buchstaben.' },
+            { id: 'lehagdil', prefix: 'לה', infix1: '', infix2: 'י', suffix: '', scheme: 'hifil', plain: 'להגדיל', nikkudParts: { p: 'לְהַ', r1: 'גְ', i1: '', r2: 'דִּ', i2: 'י', r3: 'ל', r4: '', s: '' }, translit: 'lehagdil', meaning: 'vergrößern, skalieren (Inf.)', model: 'Infinitiv Hif’il (לְהַ-)', note: 'Zusammengesetzte Vorsilbe לה- + Einschub י.' }
+        ]
+    },
+
+    // === 8. ק-נ-ה (Покупать, покупка, покупатель) — 5 слов ===
+    {
+        id: 'qnh', level: 2, gizra: '3. Buchstabe He (ל״ה)', letters: ['ק', 'נ', 'ה'], display: 'ק-נ-ה',
+        meaning: 'Kauf, Erwerb, Einkaufen', category: 'daily',
+        words: [
+            { id: 'kana', prefix: '', infix1: '', infix2: '', suffix: '', scheme: 'paal_past', plain: 'קנה', nikkudParts: { p: '', r1: 'קָ', i1: '', r2: 'נָ', i2: '', r3: 'ה', r4: '', s: '' }, translit: 'kana', meaning: 'er kaufte', model: 'Binjan Pa’al (Verg., ל״ה)', note: 'In der Vergangenheit bleibt der 3. Buchstabe ה erhalten.' },
+            { id: 'kone', prefix: '', infix1: 'ו', infix2: '', suffix: '', scheme: 'paal_pres', plain: 'קונה', nikkudParts: { p: '', r1: 'ק', i1: 'וֹ', r2: 'נֶ', i2: '', r3: 'ה', r4: '', s: '' }, translit: 'kone', meaning: 'kauft / Käufer', model: 'Binjan Pa’al (Präs., ל״ה)', note: 'Einfügung ו nach dem 1. Buchstaben.' },
+            { id: 'liknot', prefix: 'ל', infix1: '', infix2: '', suffix: 'ות', dropped3: true, scheme: 'paal_inf', plain: 'לקנות', nikkudParts: { p: 'לִ', r1: 'קְ', i1: '', r2: 'נ', i2: '', r3: '', r4: '', s: 'וֹת' }, translit: 'liknot', meaning: 'kaufen (Infinitiv)', model: 'Infinitiv auf -וֹת (ל״ה)', note: 'Der 3. Buchstabe ה fällt weg und wird durch die Endung -וֹת ersetzt.' },
+            { id: 'kniya', prefix: '', infix1: '', infix2: 'י', suffix: 'ה', dropped3: true, scheme: 'ktiva', plain: 'קנייה', nikkudParts: { p: '', r1: 'קְ', i1: '', r2: 'נִ', i2: 'יּ', r3: '', r4: '', s: 'ָה' }, translit: 'knija', meaning: 'Kauf (Sg.)', model: 'Mischkal קְטִילָה (ל״ה)', note: 'Eingefügtes י + Endung -ָה, nachdem das 3. ה weggefallen ist.' },
+            { id: 'kniyot', prefix: '', infix1: '', infix2: 'י', suffix: 'ות', dropped3: true, scheme: 'ktiva', plain: 'קניות', nikkudParts: { p: '', r1: 'קְ', i1: '', r2: 'נִ', i2: 'יּ', r3: '', r4: '', s: 'וֹת' }, translit: 'knijot', meaning: 'Einkäufe, Shopping (Pl.)', model: 'Plural feminin -וֹת', note: 'Pluralendung -וֹת.' }
+        ]
+    },
+
+    // === 9. מ-כ-ר (Продавать, продажа, знакомый) — 5 слов ===
+    {
+        id: 'mkr', level: 2, letters: ['מ', 'כ', 'ר'], display: 'מ-כ-ר',
+        meaning: 'Verkauf, Handel, Bekanntschaft', category: 'daily',
+        words: [
+            { id: 'makhar', prefix: '', infix1: '', infix2: '', suffix: '', scheme: 'paal_past', plain: 'מכר', nikkudParts: { p: '', r1: 'מָ', i1: '', r2: 'כַ', i2: '', r3: 'ר', r4: '', s: '' }, translit: 'machar', meaning: 'er verkaufte', model: 'Binjan Pa’al (Verg.)', note: 'Reine Wurzel.' },
+            { id: 'mokher', prefix: '', infix1: 'ו', infix2: '', suffix: '', scheme: 'paal_pres', plain: 'מוכר', nikkudParts: { p: '', r1: 'מ', i1: 'וֹ', r2: 'כֵ', i2: '', r3: 'ר', r4: '', s: '' }, translit: 'mocher', meaning: 'verkauft / Verkäufer', model: 'Binjan Pa’al (Präs.)', note: 'Einfügung ו nach dem 1. Buchstaben.' },
+            { id: 'limkor', prefix: 'ל', infix1: '', infix2: 'ו', suffix: '', scheme: 'paal_inf', plain: 'למכור', nikkudParts: { p: 'לִ', r1: 'מְ', i1: '', r2: 'כּ', i2: 'וֹ', r3: 'ר', r4: '', s: '' }, translit: 'limkor', meaning: 'verkaufen (Infinitiv)', model: 'Infinitiv Pa’al', note: 'Vorsilbe לִ- + Einschub ו.' },
+            { id: 'mekhira', prefix: '', infix1: '', infix2: 'י', suffix: 'ה', scheme: 'ktiva', plain: 'מכירה', nikkudParts: { p: '', r1: 'מְ', i1: '', r2: 'כִ', i2: 'י', r3: 'רָ', r4: '', s: 'ה' }, translit: 'mechira', meaning: 'Verkauf, Ausverkauf', model: 'Mischkal קְטִילָה', note: 'Verbalsubstantiv mit eingefügtem י und Endung -ָה.' },
+            { id: 'mukar', prefix: 'מ', infix1: '', infix2: '', suffix: '', scheme: 'mikhtav', plain: 'מוכר', nikkudParts: { p: 'מֻ', r1: 'כָּ', i1: '', r2: '', i2: '', r3: 'ר', r4: '', s: '' }, translit: 'mukar', meaning: 'bekannt, vertraut', model: 'Binyan Huf’al (Partizip)', note: 'Wird wie מוֹכֵר (Verkäufer) geschrieben, aber מֻכָּר vokalisiert!' }
+        ]
+    },
+
+    // === 10. י-ש-ב (Сидеть, проживать, заседание, поселение) — 5 слов ===
+    {
+        id: 'yshv', level: 2, gizra: '1. Jud (נפ״יו)', letters: ['י', 'ש', 'ב'], display: 'י-ש-ב',
+        meaning: 'Sitzen, Sitzung, Siedlung', category: 'daily',
+        words: [
+            { id: 'yashav', prefix: '', infix1: '', infix2: '', suffix: '', scheme: 'paal_past', plain: 'ישב', nikkudParts: { p: '', r1: 'יָ', i1: '', r2: 'שַׁ', i2: '', r3: 'ב', r4: '', s: '' }, translit: 'jaschaw', meaning: 'er saß / wohnte', model: 'Binjan Pa’al (Verg.)', note: 'In der Vergangenheit bleibt der 1. Buchstabe י erhalten.' },
+            { id: 'yoshev', prefix: '', infix1: 'ו', infix2: '', suffix: '', scheme: 'paal_pres', plain: 'יושב', nikkudParts: { p: '', r1: 'י', i1: 'וֹ', r2: 'שֵׁ', i2: '', r3: 'ב', r4: '', s: '' }, translit: 'joschew', meaning: 'sitzt (Gegenwart)', model: 'Binjan Pa’al (Präs.)', note: 'Einfügung ו nach dem 1. Buchstaben.' },
+            { id: 'lashevet', prefix: 'ל', infix1: '', infix2: '', suffix: 'ת', dropped1: true, scheme: 'ktovet', plain: 'לשבת', nikkudParts: { p: 'לָ', r1: '', i1: '', r2: 'שֶׁ', i2: '', r3: 'בֶ', r4: '', s: 'ת' }, translit: 'laschewet', meaning: 'sitzen, sich setzen (Infinitiv)', model: 'Infinitiv der Wurzeln mit 1. Jud (נפ״יו)', note: 'Der 1. Buchstabe י fällt weg, am Ende kommt die Endung -ת dazu.' },
+            { id: 'yeshiva', prefix: '', infix1: '', infix2: 'י', suffix: 'ה', scheme: 'ktiva', plain: 'ישיבה', nikkudParts: { p: '', r1: 'יְ', i1: '', r2: 'שִׁ', i2: 'י', r3: 'בָ', r4: '', s: 'ה' }, translit: 'jeschiwa', meaning: 'Sitzung, Versammlung / Jeschiwa', model: 'Mischkal קְטִילָה', note: 'Einschub י + Endung -ָה.' },
+            { id: 'moshav', prefix: 'מ', infix1: 'ו', infix2: '', suffix: '', dropped1: true, scheme: 'mikhtav', plain: 'מושב', nikkudParts: { p: 'מ', r1: '', i1: 'וֹ', r2: 'שָׁ', i2: '', r3: 'ב', r4: '', s: '' }, translit: 'moschaw', meaning: 'Sitz, Sessel / Moschaw (Dorf)', model: 'Mischkal מוֹקְטָל (נפ״יו)', note: 'Vorsilbe מ- + eingefügtes ו nach dem weggefallenen 1. י.' }
+        ]
+    },
+
+    // === 11. י-צ-א (Выходить, выход, результат, экспорт) — 5 слов ===
+    {
+        id: 'ytsa', level: 2, gizra: '1. Jud + 3. Alef (נפ״יו + ל״א)', letters: ['י', 'צ', 'א'], display: 'י-צ-א',
+        meaning: 'Ausgang, Ergebnis, Ausgabe, Export', category: 'action',
+        words: [
+            { id: 'yatsa', prefix: '', infix1: '', infix2: '', suffix: '', scheme: 'paal_past', plain: 'יצא', nikkudParts: { p: '', r1: 'יָ', i1: '', r2: 'צָ', i2: '', r3: 'א', r4: '', s: '' }, translit: 'jaza', meaning: 'er ging hinaus', model: 'Binjan Pa’al (Verg.)', note: 'Reine Wurzel.' },
+            { id: 'yotse', prefix: '', infix1: 'ו', infix2: '', suffix: '', scheme: 'paal_pres', plain: 'יוצא', nikkudParts: { p: '', r1: 'י', i1: 'וֹ', r2: 'צֵ', i2: '', r3: 'א', r4: '', s: '' }, translit: 'joze', meaning: 'geht hinaus (Gegenwart)', model: 'Binjan Pa’al (Präs.)', note: 'Einfügung ו nach dem 1. Buchstaben.' },
+            { id: 'latset', prefix: 'ל', infix1: '', infix2: '', suffix: 'ת', dropped1: true, scheme: 'ktovet', plain: 'לצאת', nikkudParts: { p: 'לָ', r1: '', i1: '', r2: 'צֵ', i2: '', r3: 'א', r4: '', s: 'ת' }, translit: 'lazet', meaning: 'hinausgehen (Infinitiv)', model: 'Infinitiv der Wurzeln mit 1. Jud', note: 'Der 1. Buchstabe י fällt weg, am Ende kommt -ת dazu.' },
+            { id: 'yetsia', prefix: '', infix1: '', infix2: 'י', suffix: 'ה', scheme: 'ktiva', plain: 'יציאה', nikkudParts: { p: '', r1: 'יְ', i1: '', r2: 'צִ', i2: 'י', r3: 'אָ', r4: '', s: 'ה' }, translit: 'jezia', meaning: 'Ausgang (das Schild «Ausgang»)', model: 'Mischkal קְטִילָה', note: 'Einschub י + Endung -ָה.' },
+            { id: 'totsaa', prefix: 'ת', infix1: 'ו', infix2: '', suffix: 'ה', dropped1: true, scheme: 'ktiva', plain: 'תוצאה', nikkudParts: { p: 'תּ', r1: '', i1: 'וֹ', r2: 'צָ', i2: '', r3: 'אָ', r4: '', s: 'ה' }, translit: 'toza’a', meaning: 'Ergebnis, Resultat, Spielstand', model: 'Mischkal תּוֹקְטָלָה (נפ״יו)', note: 'Vorsilbe ת- + eingefügtes ו + Endung -ָה.' }
+        ]
+    },
+
+    // === 12. ר-א-ה (Видеть, взгляд, зеркало, интервью) — 5 слов ===
+    {
+        id: 'rah', level: 2, gizra: '3. Buchstabe He (ל״ה)', letters: ['ר', 'א', 'ה'], display: 'ר-א-ה',
+        meaning: 'Sehen, Blick, Vorführung, Spiegel', category: 'nature',
+        words: [
+            { id: 'raa', prefix: '', infix1: '', infix2: '', suffix: '', scheme: 'paal_past', plain: 'ראה', nikkudParts: { p: '', r1: 'רָ', i1: '', r2: 'אָ', i2: '', r3: 'ה', r4: '', s: '' }, translit: 'ra’a', meaning: 'er sah', model: 'Binjan Pa’al (Verg., ל״ה)', note: 'Reine Wurzel.' },
+            { id: 'roe', prefix: '', infix1: 'ו', infix2: '', suffix: '', scheme: 'paal_pres', plain: 'רואה', nikkudParts: { p: '', r1: 'ר', i1: 'וֹ', r2: 'אֶ', i2: '', r3: 'ה', r4: '', s: '' }, translit: 'ro’e', meaning: 'sieht (Gegenwart)', model: 'Binjan Pa’al (Präs.)', note: 'Einfügung ו nach dem 1. Buchstaben.' },
+            { id: 'lirot', prefix: 'ל', infix1: '', infix2: '', suffix: 'ות', dropped3: true, scheme: 'paal_inf', plain: 'לראות', nikkudParts: { p: 'לִ', r1: 'רְ', i1: '', r2: 'א', i2: '', r3: '', r4: '', s: 'וֹת' }, translit: 'lir’ot', meaning: 'sehen, schauen (Infinitiv)', model: 'Infinitiv auf -וֹת (ל״ה)', note: 'Der 3. Buchstabe ה wird durch die Endung -וֹת ersetzt.' },
+            { id: 'mare', prefix: 'מ', infix1: '', infix2: '', suffix: '', scheme: 'mikhtav', plain: 'מראה', nikkudParts: { p: 'מַ', r1: 'רְ', i1: '', r2: 'אֶ', i2: '', r3: 'ה', r4: '', s: '' }, translit: 'mar’e', meaning: 'Aussehen, Anblick / Spiegel (mar’a)', model: 'Mischkal מַקְטֶה (ל״ה)', note: 'Vorsilbe מַ- + Wurzel.' },
+            { id: 'reayon', prefix: '', infix1: '', infix2: '', suffix: 'ון', scheme: 'ma_e_on', plain: 'ראיון', nikkudParts: { p: '', r1: 'רֵ', i1: '', r2: 'אָ', i2: '', r3: 'י', r4: '', s: 'וֹן' }, translit: 're’ajon', meaning: 'Interview, Vorstellungsgespräch', model: 'Substantiv mit der Nachsilbe -וֹן', note: 'Im Stamm wird das Wurzel-ה vor -וֹן zu Jud.' }
+        ]
+    },
+
+    // === 13. ב-נ-ה (Строить, здание, структура) — 5 слов ===
+    {
+        id: 'bnh', level: 2, gizra: '3. Buchstabe He (ל״ה)', letters: ['ב', 'נ', 'ה'], display: 'ב-נ-ה',
+        meaning: 'Bauen, Gebäude, Konstruktion', category: 'daily',
+        words: [
+            { id: 'bana', prefix: '', infix1: '', infix2: '', suffix: '', scheme: 'paal_past', plain: 'בנה', nikkudParts: { p: '', r1: 'בָּ', i1: '', r2: 'נָ', i2: '', r3: 'ה', r4: '', s: '' }, translit: 'bana', meaning: 'er baute', model: 'Binjan Pa’al (Verg., ל״ה)', note: 'Reine Wurzel.' },
+            { id: 'bone', prefix: '', infix1: 'ו', infix2: '', suffix: '', scheme: 'paal_pres', plain: 'בונה', nikkudParts: { p: '', r1: 'בּ', i1: 'וֹ', r2: 'נֶ', i2: '', r3: 'ה', r4: '', s: '' }, translit: 'bone', meaning: 'baut / Bauarbeiter', model: 'Binjan Pa’al (Präs.)', note: 'Einfügung ו nach dem 1. Buchstaben.' },
+            { id: 'livnot', prefix: 'ל', infix1: '', infix2: '', suffix: 'ות', dropped3: true, scheme: 'paal_inf', plain: 'לבנות', nikkudParts: { p: 'לִ', r1: 'בְ', i1: '', r2: 'נ', i2: '', r3: '', r4: '', s: 'וֹת' }, translit: 'liwnot', meaning: 'bauen (Infinitiv)', model: 'Infinitiv auf -וֹת (ל״ה)', note: 'Der 3. Buchstabe ה fällt vor -וֹת weg.' },
+            { id: 'binyan', prefix: '', infix1: '', infix2: '', suffix: 'ן', dropped3: true, scheme: 'paal_past', plain: 'בניין', nikkudParts: { p: '', r1: 'בִּ', i1: '', r2: 'נְ', i2: '', r3: 'יָ', r4: '', s: 'ן' }, translit: 'binjan', meaning: 'Gebäude / Verbstamm (Binjan)', model: 'Mischkal קִטְיָן (ל״ה)', note: 'Nachsilbe -ן (-an), dabei wird das 3. ה zu Jud.' },
+            { id: 'mivne', prefix: 'מ', infix1: '', infix2: '', suffix: '', scheme: 'mikhtav', plain: 'מבנה', nikkudParts: { p: 'מִ', r1: 'בְ', i1: '', r2: 'נֶ', i2: '', r3: 'ה', r4: '', s: '' }, translit: 'miwne', meaning: 'Bauwerk, Struktur, Konstruktion', model: 'Mischkal מִקְטֶה (ל״ה)', note: 'Vorsilbe מִ- + Wurzel.' }
+        ]
+    },
+
+    // === 14. ש-ל-ם (Платить, мир, целый, совершенный) — 5 слов ===
+    {
+        id: 'shlm', level: 2, letters: ['ש', 'ל', 'ם'], display: 'ש-ל-ם',
+        meaning: 'Ganzheit, Frieden, Bezahlung, Vollkommenheit', category: 'daily',
+        words: [
+            { id: 'shalom', prefix: '', infix1: '', infix2: 'ו', suffix: '', scheme: 'katuv', plain: 'שלום', nikkudParts: { p: '', r1: 'שָׁ', i1: '', r2: 'ל', i2: 'וֹ', r3: 'ם', r4: '', s: '' }, translit: 'schalom', meaning: 'Frieden, Hallo, Wohlergehen', model: 'Substantiv קָטוֹל', note: 'Eingefügtes ו nach dem 2. Wurzelbuchstaben.' },
+            { id: 'shalem', prefix: '', infix1: '', infix2: '', suffix: '', scheme: 'paal_past', plain: 'שלם', nikkudParts: { p: '', r1: 'שָׁ', i1: '', r2: 'לֵ', i2: '', r3: 'ם', r4: '', s: '' }, translit: 'schalem', meaning: 'ganz, vollständig, unversehrt', model: 'Adjektiv קָטֵל', note: 'Daher der Begriff גִּזְרַת הַשְּׁלֵמִים («vollständige Wurzeln»).' },
+            { id: 'leshalem', prefix: 'ל', infix1: '', infix2: '', suffix: '', scheme: 'meruba_inf', plain: 'לשלם', nikkudParts: { p: 'לְ', r1: 'שַׁ', i1: '', r2: 'לֵּ', i2: '', r3: 'ם', r4: '', s: '' }, translit: 'leschalem', meaning: 'bezahlen (Infinitiv Pi’el)', model: 'Infinitiv Pi’el', note: 'Vorsilbe לְ- + Wurzel.' },
+            { id: 'tashlum', prefix: 'ת', infix1: '', infix2: 'ו', suffix: '', scheme: 'meruba_n', plain: 'תשלום', nikkudParts: { p: 'תַּ', r1: 'שְׁ', i1: '', r2: 'ל', i2: 'וּ', r3: 'ם', r4: '', s: '' }, translit: 'taschlum', meaning: 'Zahlung, Bezahlung', model: 'Mischkal תַּקְטוּל', note: 'Vorsilbe תַ- + eingefügtes וּ.' },
+            { id: 'mushlam', prefix: 'מ', infix1: '', infix2: '', suffix: '', scheme: 'mikhtav', plain: 'מושלם', nikkudParts: { p: 'מֻ', r1: 'שְׁ', i1: '', r2: 'לָ', i2: '', r3: 'ם', r4: '', s: '' }, translit: 'muschlam', meaning: 'ideal, vollkommen', model: 'Binyan Huf’al (Adjektiv)', note: 'Vorsilbe מ- + Wurzel.' }
+        ]
+    },
+
+    // === 15. ב-ד-ק (Проверять, проверка, осмотр) — 5 слов ===
+    {
+        id: 'bdk', level: 2, letters: ['ב', 'ד', 'ק'], display: 'ב-ד-ק',
+        meaning: 'Prüfung, Kontrolle, Inspektion', category: 'speech',
+        words: [
+            { id: 'badak', prefix: '', infix1: '', infix2: '', suffix: '', scheme: 'paal_past', plain: 'בדק', nikkudParts: { p: '', r1: 'בָּ', i1: '', r2: 'דַ', i2: '', r3: 'ק', r4: '', s: '' }, translit: 'badak', meaning: 'er prüfte', model: 'Binjan Pa’al (Verg.)', note: 'Reine Wurzel.' },
+            { id: 'bodek', prefix: '', infix1: 'ו', infix2: '', suffix: '', scheme: 'paal_pres', plain: 'בודק', nikkudParts: { p: '', r1: 'בּ', i1: 'וֹ', r2: 'דֵ', i2: '', r3: 'ק', r4: '', s: '' }, translit: 'bodek', meaning: 'prüft / Prüfer, Tester', model: 'Binjan Pa’al (Präs.)', note: 'Einfügung ו nach dem 1. Buchstaben.' },
+            { id: 'livdok', prefix: 'ל', infix1: '', infix2: 'ו', suffix: '', scheme: 'paal_inf', plain: 'לבדוק', nikkudParts: { p: 'לִ', r1: 'בְ', i1: '', r2: 'דּ', i2: 'וֹ', r3: 'ק', r4: '', s: '' }, translit: 'liwdok', meaning: 'prüfen, testen (Inf.)', model: 'Infinitiv Pa’al', note: 'Vorsilbe לִ- + Einschub ו.' },
+            { id: 'bdika', prefix: '', infix1: '', infix2: 'י', suffix: 'ה', scheme: 'ktiva', plain: 'בדיקה', nikkudParts: { p: '', r1: 'בְּ', i1: '', r2: 'דִ', i2: 'י', r3: 'קָ', r4: '', s: 'ה' }, translit: 'bdika', meaning: 'Prüfung, medizinische Untersuchung', model: 'Mischkal קְטִילָה', note: 'Einschub י + Endung -ָה.' },
+            { id: 'mivdak', prefix: 'מ', infix1: '', infix2: '', suffix: '', scheme: 'mikhtav', plain: 'מבדק', nikkudParts: { p: 'מִ', r1: 'בְ', i1: '', r2: 'דָּ', i2: '', r3: 'ק', r4: '', s: '' }, translit: 'miwdak', meaning: 'Test, Prüfung, Klassenarbeit', model: 'Mischkal מִקְטָל', note: 'Vorsilbe מִ- + Wurzel.' }
+        ]
+    },
+
+    // === 16. י-ד-ע (Знать, наука, информация, объявление) — 5 слов ===
+    {
+        id: 'yda', level: 2, gizra: '1. Jud + 3. Ajin (נפ״יו)', letters: ['י', 'ד', 'ע'], display: 'י-ד-ע',
+        meaning: 'Wissen, Wissenschaft, Information, Nachricht', category: 'speech',
+        words: [
+            { id: 'yada', prefix: '', infix1: '', infix2: '', suffix: '', scheme: 'paal_past', plain: 'ידע', nikkudParts: { p: '', r1: 'יָ', i1: '', r2: 'דַ', i2: '', r3: 'ע', r4: '', s: '' }, translit: 'jada', meaning: 'er wusste', model: 'Binjan Pa’al (Verg.)', note: 'Reine Wurzel.' },
+            { id: 'yodea', prefix: '', infix1: 'ו', infix2: '', suffix: '', scheme: 'paal_pres', plain: 'יודע', nikkudParts: { p: '', r1: 'י', i1: 'וֹ', r2: 'דֵ', i2: '', r3: 'עַ', r4: '', s: '' }, translit: 'jode’a', meaning: 'weiß (Gegenwart)', model: 'Binjan Pa’al (Präs.)', note: 'Einfügung ו nach dem 1. Buchstaben.' },
+            { id: 'ladaat', prefix: 'ל', infix1: '', infix2: '', suffix: 'ת', dropped1: true, scheme: 'ktovet', plain: 'לדעת', nikkudParts: { p: 'לָ', r1: '', i1: '', r2: 'דַ', i2: '', r3: 'עַ', r4: '', s: 'ת' }, translit: 'lada’at', meaning: 'wissen (Infinitiv)', model: 'Infinitiv der Wurzeln mit 1. Jud (נפ״יו)', note: 'Der 1. Buchstabe י fällt weg, am Ende kommt -ת dazu.' },
+            { id: 'mada', prefix: 'מ', infix1: '', infix2: '', suffix: '', dropped1: true, scheme: 'mikhtav', plain: 'מדע', nikkudParts: { p: 'מַ', r1: '', i1: '', r2: 'דָּ', i2: '', r3: 'ע', r4: '', s: '' }, translit: 'mada', meaning: 'Wissenschaft', model: 'Mischkal מַקְטָל (נפ״יו)', note: 'Die Vorsilbe מַ- verschluckt den 1. Buchstaben י.' },
+            { id: 'hodaat', prefix: 'ה', infix1: 'ו', infix2: '', suffix: 'ה', dropped1: true, scheme: 'ktiva', plain: 'הודעה', nikkudParts: { p: 'ה', r1: '', i1: 'וֹ', r2: 'דָ', i2: '', r3: 'עָ', r4: '', s: 'ה' }, translit: 'hoda’a', meaning: 'Mitteilung, Benachrichtigung, Bekanntmachung', model: 'Verbalsubstantiv Hif’il (הוֹקְטָלָה)', note: 'Vorsilbe ה- + eingefügtes ו + Endung -ָה.' }
+        ]
+    },
+
+    // === 17. ס-ד-ר (Упорядочивать, порядок, расписание, сериал) — 5 слов ===
+    {
+        id: 'sdr', level: 2, letters: ['ס', 'ד', 'ר'], display: 'ס-ד-ר',
+        meaning: 'Ordnung, Organisation, Reihe, Ablauf', category: 'daily',
+        words: [
+            { id: 'seder', prefix: '', infix1: '', infix2: '', suffix: '', scheme: 'ktovet', plain: 'סדר', nikkudParts: { p: '', r1: 'סֵ', i1: '', r2: 'דֶ', i2: '', r3: 'ר', r4: '', s: '' }, translit: 'seder', meaning: 'Ordnung, Reihenfolge / Pessach-Seder', model: 'Segolat-Nomen קֶטֶל', note: 'Reine Wurzel.' },
+            { id: 'lesader', prefix: 'ל', infix1: '', infix2: '', suffix: '', scheme: 'meruba_inf', plain: 'לסדר', nikkudParts: { p: 'לְ', r1: 'סַ', i1: '', r2: 'דֵּ', i2: '', r3: 'ר', r4: '', s: '' }, translit: 'lesader', meaning: 'ordnen, einrichten (Inf.)', model: 'Infinitiv Pi’el', note: 'Vorsilbe לְ- + Wurzel.' },
+            { id: 'mesudar', prefix: 'מ', infix1: '', infix2: '', suffix: '', scheme: 'mikhtav', plain: 'מסודר', nikkudParts: { p: 'מְ', r1: 'סֻ', i1: '', r2: 'דָּ', i2: '', r3: 'ר', r4: '', s: '' }, translit: 'mesudar', meaning: 'ordentlich, organisiert', model: 'Binyan Pu’al (Adjektiv)', note: 'Vorsilbe מְ- + Wurzel.' },
+            { id: 'sidra', prefix: '', infix1: '', infix2: '', suffix: 'ה', scheme: 'ktiva', plain: 'סדרה', nikkudParts: { p: '', r1: 'סִ', i1: '', r2: 'דְ', i2: '', r3: 'רָ', r4: '', s: 'ה' }, translit: 'sidra', meaning: 'Reihe, Serie, Zyklus', model: 'Substantiv קִטְלָה', note: 'Wurzel + Endung -ָה.' },
+            { id: 'misdar', prefix: 'מ', infix1: '', infix2: '', suffix: '', scheme: 'mikhtav', plain: 'מסדר', nikkudParts: { p: 'מִ', r1: 'סְ', i1: '', r2: 'דָּ', i2: '', r3: 'ר', r4: '', s: '' }, translit: 'misdar', meaning: 'Aufstellung, Appell, Orden', model: 'Mischkal מִקְטָל', note: 'Vorsilbe מִ- + Wurzel.' }
+        ]
+    },
+
+    // === 18. א-ר-ג-ן (Организовывать, организация — 4 буквы) — 4 слова ===
+    {
+        id: 'argn', level: 3, gizra: 'Vierbuchstabige Wurzel (מרובעים)', letters: ['א', 'ר', 'ג', 'ן'], display: 'א-ר-ג-ן',
+        meaning: 'Organisation, Einrichtung, Veranstaltung', category: 'daily',
+        words: [
+            { id: 'irgen', prefix: '', infix1: '', infix2: '', suffix: '', scheme: 'paal_past', plain: 'ארגן', nikkudParts: { p: '', r1: 'אִ', i1: '', r2: 'רְ', i2: '', r3: 'גֵּ', r4: 'ן', s: '' }, translit: 'irgen', meaning: 'er organisierte', model: 'Binjan Pi’el (4 Buchst.)', note: 'Vierbuchstabige Wurzel.' },
+            { id: 'leargen', prefix: 'ל', infix1: '', infix2: '', suffix: '', scheme: 'meruba_inf', plain: 'לארגן', nikkudParts: { p: 'לְ', r1: 'אַ', i1: '', r2: 'רְ', i2: '', r3: 'גֵּ', r4: 'ן', s: '' }, translit: 'le’argen', meaning: 'organisieren (Infinitiv)', model: 'Infinitiv Pi’el (4 Buchst.)', note: 'Präfix לְ- + die 4 Wurzelkonsonanten.' },
+            { id: 'irgun', prefix: '', infix1: '', infix2: 'ו', suffix: '', scheme: 'meruba_n', plain: 'ארגון', nikkudParts: { p: '', r1: 'אִ', i1: '', r2: 'רְ', i2: '', r3: 'גּ', r4: 'וּן', s: '' }, translit: 'irgun', meaning: 'Organisation (Einrichtung / Vorgang)', model: 'Mischkal קִטּוּל (4 Buchst.)', note: 'Eingefügtes וּ zwischen dem 3. und 4. Wurzelkonsonanten.' },
+            { id: 'meurgan', prefix: 'מ', infix1: '', infix2: '', suffix: '', scheme: 'meruba_inf', plain: 'מאורגן', nikkudParts: { p: 'מְ', r1: 'אֻ', i1: '', r2: 'רְ', i2: '', r3: 'גָּ', r4: 'ן', s: '' }, translit: 'me’urgan', meaning: 'organisiert (Reise / Gruppe)', model: 'Binjan Pu’al (4 Buchstaben)', note: 'Vorsilbe מְ- vor den 4 Wurzelkonsonanten.' }
+        ]
+    },
+
+    // === 19. ע-ד-כ-ן (Обновлять, апдейт, актуальный — 4 буквы) — 4 слова ===
+    {
+        id: 'adkn', level: 4, gizra: 'Vierbuchstabige Wurzel (מרובעים)', letters: ['ע', 'ד', 'כ', 'ן'], display: 'ע-ד-כ-ן',
+        meaning: 'Aktualisierung, Aktualität', category: 'speech',
+        words: [
+            { id: 'idken', prefix: '', infix1: '', infix2: '', suffix: '', scheme: 'paal_past', plain: 'עדכן', nikkudParts: { p: '', r1: 'עִ', i1: '', r2: 'דְ', i2: '', r3: 'כֵּ', r4: 'ן', s: '' }, translit: 'idken', meaning: 'er aktualisierte (die Information)', model: 'Binjan Pi’el (4 Buchst.)', note: 'Eine abgeleitete 4-buchstabige Wurzel aus der Abkürzung עַד כָּאן («bis hierher»).' },
+            { id: 'leadken', prefix: 'ל', infix1: '', infix2: '', suffix: '', scheme: 'meruba_inf', plain: 'לעדכן', nikkudParts: { p: 'לְ', r1: 'עַ', i1: '', r2: 'דְ', i2: '', r3: 'כֵּ', r4: 'ן', s: '' }, translit: 'le’adken', meaning: 'aktualisieren, auf dem Laufenden halten (Inf.)', model: 'Infinitiv Pi’el (4 Buchst.)', note: 'Vorsilbe לְ- + die 4 Wurzelbuchstaben.' },
+            { id: 'idkun', prefix: '', infix1: '', infix2: 'ו', suffix: '', scheme: 'meruba_n', plain: 'עדכון', nikkudParts: { p: '', r1: 'עִ', i1: '', r2: 'דְ', i2: '', r3: 'כּ', r4: 'וּן', s: '' }, translit: 'idkun', meaning: 'Update, Aktualisierung, Nachrichtenüberblick', model: 'Mischkal קִטּוּל (4 Buchst.)', note: 'Einfügung וּ zwischen dem 3. und 4. Konsonanten.' },
+            { id: 'meudkan', prefix: 'מ', infix1: '', infix2: '', suffix: '', scheme: 'meruba_inf', plain: 'מעודכן', nikkudParts: { p: 'מְ', r1: 'עֻ', i1: '', r2: 'דְ', i2: '', r3: 'כָּ', r4: 'ן', s: '' }, translit: 'me’udkan', meaning: 'aktualisiert, aktuell', model: 'Binjan Pu’al (4 Buchstaben)', note: 'Vorsilbe מְ- vor den 4 Wurzelkonsonanten.' }
+        ]
+    },
+
+    // === 20. ש-ד-ר-ג (Апгрейдить, улучшать версию — 4 буквы) — 4 слова ===
+    {
+        id: 'shdrg', level: 4, gizra: 'Vierbuchstabige Wurzel (מרובעים)', letters: ['ש', 'ד', 'ר', 'ג'], display: 'ש-ד-ר-ג',
+        meaning: 'Modernisierung, Upgrade, Höherstufung', category: 'speech',
+        words: [
+            { id: 'shidreg', prefix: '', infix1: '', infix2: '', suffix: '', scheme: 'paal_past', plain: 'שדרג', nikkudParts: { p: '', r1: 'שִׁ', i1: '', r2: 'דְ', i2: '', r3: 'רֵ', r4: 'ג', s: '' }, translit: 'schidreg', meaning: 'er verbesserte / rüstete auf', model: 'Binjan Pi’el (4 Buchst.)', note: '4-buchstabige Wurzel (ש + דרג «Stufe / Rang» verschmolzen).' },
+            { id: 'leshadreg', prefix: 'ל', infix1: '', infix2: '', suffix: '', scheme: 'meruba_inf', plain: 'לשדרג', nikkudParts: { p: 'לְ', r1: 'שַׁ', i1: '', r2: 'דְ', i2: '', r3: 'רֵ', r4: 'ג', s: '' }, translit: 'leschadreg', meaning: 'modernisieren, verbessern (Inf.)', model: 'Infinitiv Pi’el (4 Buchst.)', note: 'Vorsilbe לְ- + die 4 Wurzelbuchstaben.' },
+            { id: 'shidrug', prefix: '', infix1: '', infix2: 'ו', suffix: '', scheme: 'meruba_n', plain: 'שדרוג', nikkudParts: { p: '', r1: 'שִׁ', i1: '', r2: 'דְ', i2: '', r3: 'ר', r4: 'וּג', s: '' }, translit: 'schidrug', meaning: 'Upgrade, Modernisierung, Verbesserung', model: 'Mischkal קִטּוּל (4 Buchst.)', note: 'Eingefügtes וּ zwischen dem 3. und 4. Wurzelkonsonanten.' },
+            { id: 'meshudrag', prefix: 'מ', infix1: '', infix2: '', suffix: '', scheme: 'meruba_inf', plain: 'משודרג', nikkudParts: { p: 'מְ', r1: 'שֻׁ', i1: '', r2: 'דְ', i2: '', r3: 'רָ', r4: 'ג', s: '' }, translit: 'meschudrag', meaning: 'verbessert, aufgerüstete Version', model: 'Binjan Pu’al (4 Buchstaben)', note: 'Vorsilbe מְ- + die 4 Wurzelbuchstaben.' }
+        ]
+    }
         ];
 
 
@@ -387,20 +647,20 @@ const HUNDRED_ROOTS = [
             { letters: ['ב','ו','א'], meaning: 'Kommen, eintreten (ע״ו)', ex: 'בָּא, לָבוֹא, מָבוֹא', cat: 'action', level: 4, detailedId: 'bwa' },
             // Остальные корни
             { letters: ['פ','ר','ס','ם'], meaning: 'Veröffentlichen, Werbung (4 Buchstaben)', ex: 'פִּרְסֵם, לְפַרְסֵם, פִּרְסוּם', cat: 'speech', level: 3, isQuad: true, detailedId: 'prsm' },
-            { letters: ['א','ר','ג','ן'], meaning: 'Organisieren, Organisation (4 Buchstaben)', ex: 'אִרְגֵּן, לְאַרְגֵּן, אִרְגּוּן', cat: 'daily', level: 3, isQuad: true },
-            { letters: ['ע','ד','כ','ן'], meaning: 'Daten aktualisieren, Update (4 Buchstaben)', ex: 'עִדְכֵּן, לְעַדְכֵּן, עִדְכּוּן', cat: 'speech', level: 4, isQuad: true },
-            { letters: ['ק','נ','ה'], meaning: 'Kaufen, Kauf', ex: 'קָנָה, קוֹנֶה, קְנִיּוֹת', cat: 'daily', level: 2 },
-            { letters: ['מ','כ','ר'], meaning: 'Verkaufen, Verkauf', ex: 'מָכַר, מוֹכֵר, מְכִירָה', cat: 'daily', level: 2 },
+            { letters: ['א','ר','ג','ן'], meaning: 'Organisieren, Organisation (4 Buchstaben)', ex: 'אִרְגֵּן, לְאַרְגֵּן, אִרְגּוּן', cat: 'daily', level: 3, isQuad: true, detailedId: 'argn' },
+            { letters: ['ע','ד','כ','ן'], meaning: 'Daten aktualisieren, Update (4 Buchstaben)', ex: 'עִדְכֵּן, לְעַדְכֵּן, עִדְכּוּן', cat: 'speech', level: 4, isQuad: true, detailedId: 'adkn' },
+            { letters: ['ק','נ','ה'], meaning: 'Kaufen, Kauf', ex: 'קָנָה, קוֹנֶה, קְנִיּוֹת', cat: 'daily', level: 2, detailedId: 'qnh' },
+            { letters: ['מ','כ','ר'], meaning: 'Verkaufen, Verkauf', ex: 'מָכַר, מוֹכֵר, מְכִירָה', cat: 'daily', level: 2, detailedId: 'mkr' },
             { letters: ['ד','ב','ר'], meaning: 'Sprechen, Sache, Wort', ex: 'דִּבֵּר, מְדַבֵּר, דָּבָר', cat: 'speech', level: 2, detailedId: 'dbr' },
             { letters: ['ל','ב','ש'], meaning: 'Sich anziehen, Kleidung', ex: 'לָבַשׁ, מַלְבּוּשׁ, לְבוּשׁ', cat: 'daily', level: 2 },
             { letters: ['ה','ל','ך'], meaning: 'Gehen, laufen', ex: 'הָלַךְ, הֲלִיכָה, מַהֲלָךְ', cat: 'action', level: 1, detailedId: 'hlk' },
-            { letters: ['י','צ','א'], meaning: 'Hinausgehen, Ergebnis', ex: 'יָצָא, יְצִיאָה, תּוֹצָאָה', cat: 'action', level: 2 },
-            { letters: ['י','ש','ב'], meaning: 'Sitzen, wohnen', ex: 'יָשַׁב, לָשֶׁבֶת, מוֹשָׁב', cat: 'daily', level: 2 },
+            { letters: ['י','צ','א'], meaning: 'Hinausgehen, Ergebnis', ex: 'יָצָא, יְצִיאָה, תּוֹצָאָה', cat: 'action', level: 2, detailedId: 'ytsa' },
+            { letters: ['י','ש','ב'], meaning: 'Sitzen, wohnen', ex: 'יָשַׁב, לָשֶׁבֶת, מוֹשָׁב', cat: 'daily', level: 2, detailedId: 'yshv' },
             { letters: ['ע','מ','ד'], meaning: 'Stehen, Position', ex: 'עָמַד, עֶמְדָּה, מַעֲמָד', cat: 'action', level: 2 },
-            { letters: ['א','מ','ר'], meaning: 'Sagen, Aussage', ex: 'אָמַר, אֲמִירָה, מַאֲמָר', cat: 'speech', level: 1 },
-            { letters: ['ש','מ','ע'], meaning: 'Hören, zuhören', ex: 'שָׁמַע, שְׁמוּעָה, מִשְׁמַעַת', cat: 'speech', level: 1 },
-            { letters: ['ר','א','ה'], meaning: 'Sehen, Blick', ex: 'רָאָה, מַרְאֶה, רְאִיָּה', cat: 'nature', level: 2 },
-            { letters: ['י','ד','ע'], meaning: 'Wissen, Wissenschaft', ex: 'יָדַע, מַדָּע, יְדִיעָה', cat: 'speech', level: 2 },
+            { letters: ['א','מ','ר'], meaning: 'Sagen, Aussage', ex: 'אָמַר, אֲמִירָה, מַאֲמָר', cat: 'speech', level: 1, detailedId: 'amr' },
+            { letters: ['ש','מ','ע'], meaning: 'Hören, zuhören', ex: 'שָׁמַע, שְׁמוּעָה, מִשְׁמַעַת', cat: 'speech', level: 1, detailedId: 'shma' },
+            { letters: ['ר','א','ה'], meaning: 'Sehen, Blick', ex: 'רָאָה, מַרְאֶה, רְאִיָּה', cat: 'nature', level: 2, detailedId: 'rah' },
+            { letters: ['י','ד','ע'], meaning: 'Wissen, Wissenschaft', ex: 'יָדַע, מַדָּע, יְדִיעָה', cat: 'speech', level: 2, detailedId: 'yda' },
             { letters: ['א','ה','ב'], meaning: 'Lieben, Liebe', ex: 'אָהַב, אַהֲבָה, אָהוּב', cat: 'daily', level: 1 },
             { letters: ['ר','צ','ה'], meaning: 'Wollen, Wunsch', ex: 'רָצָה, רָצוֹן, מְרוּצֶה', cat: 'daily', level: 1 },
             { letters: ['י','כ','ל'], meaning: 'Können, Fähigkeit', ex: 'יָכוֹל, יְכוֹלֶת', cat: 'nature', level: 2 },
@@ -409,17 +669,17 @@ const HUNDRED_ROOTS = [
             { letters: ['ל','ק','ח'], meaning: 'Nehmen, Kunde', ex: 'לָקַח, לָקוֹחַ, לְקִיחָה', cat: 'action', level: 2 },
             { letters: ['ע','ב','ד'], meaning: 'Arbeiten, Arbeit', ex: 'עָבַד, עֲבוֹדָה, מַעֲבָדָה', cat: 'daily', level: 2, detailedId: 'avd' },
             { letters: ['ש','ת','ה'], meaning: 'Trinken, Getränk', ex: 'שָׁתָה, שְׁתִיָּה, מַשְׁקֶה', cat: 'daily', level: 1 },
-            { letters: ['ש','ל','ם'], meaning: 'Bezahlen, Frieden, ganz', ex: 'שִׁלֵּם, שָׁלוֹם, תַּשְׁלוּם', cat: 'daily', level: 2 },
-            { letters: ['ג','ד','ל'], meaning: 'Wachsen, groß', ex: 'גָּדַל, גָּדוֹל, גּוֹדֶל', cat: 'nature', level: 1 },
+            { letters: ['ש','ל','ם'], meaning: 'Bezahlen, Frieden, ganz', ex: 'שִׁלֵּם, שָׁלוֹם, תַּשְׁלוּם', cat: 'daily', level: 2, detailedId: 'shlm' },
+            { letters: ['ג','ד','ל'], meaning: 'Wachsen, groß', ex: 'גָּדַל, גָּדוֹל, גּוֹדֶל', cat: 'nature', level: 1, detailedId: 'gdl' },
             { letters: ['ק','ט','ן'], meaning: 'Kleiner werden, klein', ex: 'קָטָן, קַטְנוּת, הַקְטָנָה', cat: 'nature', level: 1 },
             { letters: ['ח','ד','ש'], meaning: 'Erneuern, neu, Monat', ex: 'חָדָשׁ, חוֹדֶשׁ, חִדּוּשׁ', cat: 'nature', level: 2 },
             { letters: ['י','ש','ן'], meaning: 'Schlafen / alt', ex: 'יָשֵׁן, שֵׁנָה, יָשָׁן', cat: 'daily', level: 1 },
             { letters: ['ש','ו','ב'], meaning: 'Zurückkehren, Antwort', ex: 'שָׁב, תְּשׁוּבָה, שִׁיבָה', cat: 'action', level: 2 },
-            { letters: ['ש','א','ל'], meaning: 'Fragen, Frage', ex: 'שָׁאַל, שְׁאֵלָה, מִשְׁאָל', cat: 'speech', level: 1 },
+            { letters: ['ש','א','ל'], meaning: 'Fragen, Frage', ex: 'שָׁאַל, שְׁאֵלָה, מִשְׁאָל', cat: 'speech', level: 1, detailedId: 'shal' },
             { letters: ['ע','נ','ה'], meaning: 'Antworten, Antwort', ex: 'עָנָה, מַעֲנֶה, עִנְיָן', cat: 'speech', level: 2 },
-            { letters: ['ק','ר','א'], meaning: 'Lesen, rufen', ex: 'קָרָא, קְרִיאָה, מִקְרָא', cat: 'speech', level: 1 },
-            { letters: ['ס','ג','ר'], meaning: 'Schließen, Rahmen', ex: 'סָגַר, סָגוּר, מִסְגֶּרֶת', cat: 'action', level: 1 },
-            { letters: ['ב','נ','ה'], meaning: 'Bauen, Gebäude', ex: 'בָּנָה, בִּנְיָן, מִבְנֶה', cat: 'daily', level: 2 },
+            { letters: ['ק','ר','א'], meaning: 'Lesen, rufen', ex: 'קָרָא, קְרִיאָה, מִקְרָא', cat: 'speech', level: 1, detailedId: 'qra' },
+            { letters: ['ס','ג','ר'], meaning: 'Schließen, Rahmen', ex: 'סָגַר, סָגוּר, מִסְגֶּרֶת', cat: 'action', level: 1, detailedId: 'sgr' },
+            { letters: ['ב','נ','ה'], meaning: 'Bauen, Gebäude', ex: 'בָּנָה, בִּנְיָן, מִבְנֶה', cat: 'daily', level: 2, detailedId: 'bnh' },
             { letters: ['ג','ו','ר'], meaning: 'Wohnen, leben', ex: 'גָּר, מְגוּרִים, דִּיּוּר', cat: 'daily', level: 1 },
             { letters: ['נ','ס','ע'], meaning: 'Fahren, Reise', ex: 'נָסַע, נְסִיעָה, מַסָּע', cat: 'action', level: 1 },
             { letters: ['ט','ו','ס'], meaning: 'Fliegen, Flugzeug', ex: 'טָס, מָטוֹס, טִיסָה', cat: 'action', level: 2 },
@@ -432,7 +692,7 @@ const HUNDRED_ROOTS = [
             { letters: ['ש','מ','ח'], meaning: 'Sich freuen, Freude', ex: 'שָׂמַח, שִׂמְחָה, שָׂמֵחַ', cat: 'daily', level: 1 },
             { letters: ['פ','ח','ד'], meaning: 'Sich fürchten, Angst', ex: 'פָּחַד, פַּחַד, מַפְחִיד', cat: 'daily', level: 2 },
             { letters: ['ב','ט','ח'], meaning: 'Vertrauen, Sicherheit', ex: 'בָּטַח, בִּטָּחוֹן, בָּטוּחַ', cat: 'daily', level: 3 },
-            { letters: ['ע','ז','ר'], meaning: 'Helfen, Hilfe', ex: 'עָזַר, עֶזְרָה, עוֹזֵר', cat: 'daily', level: 1 },
+            { letters: ['ע','ז','ר'], meaning: 'Helfen, Hilfe', ex: 'עָזַר, עֶזְרָה, עוֹזֵר', cat: 'daily', level: 1, detailedId: 'ezr' },
             { letters: ['ש','ל','ח'], meaning: 'Schicken, Paket', ex: 'שָׁלַח, מִשְׁלוֹחַ, שָׁלִיחַ', cat: 'action', level: 2 },
             { letters: ['ק','ב','ל'], meaning: 'Empfangen, Empfang', ex: 'קִבֵּל, קַבָּלָה, מַקְבִּיל', cat: 'action', level: 2 },
             { letters: ['ח','כ','ה'], meaning: 'Warten, Erwartung', ex: 'חִכָּה, חִכּוּי', cat: 'nature', level: 2 },
@@ -488,7 +748,7 @@ const HUNDRED_ROOTS = [
             { letters: ['ת','כ','נ','ן'], meaning: 'Planen, Planung (4 Buchstaben)', ex: 'תִּכְנֵן, לְתַכְנֵן, תִּכְנוּן', cat: 'speech', level: 3, isQuad: true },
             { letters: ['ת','כ','נ','ת'], meaning: 'Programmieren, Programmierer (4 Buchstaben)', ex: 'תִּכְנֵת, לְתַכְנֵת, מְתַכְנֵת', cat: 'speech', level: 3, isQuad: true, detailedId: 'tkhn' },
             { letters: ['ח','ק','ר'], meaning: 'Forschen, Forschung, Wissenschaftler', ex: 'חָקַר, מֶחְקָר, חוֹקֵר', cat: 'speech', level: 3 },
-            { letters: ['ב','ד','ק'], meaning: 'Prüfen, Prüfung', ex: 'בָּדַק, בְּדִיקָה, מִבְדָּק', cat: 'speech', level: 2 },
+            { letters: ['ב','ד','ק'], meaning: 'Prüfen, Prüfung', ex: 'בָּדַק, בְּדִיקָה, מִבְדָּק', cat: 'speech', level: 2, detailedId: 'bdk' },
             { letters: ['נ','ת','ח'], meaning: 'Analysieren, operieren, Analyse', ex: 'נִתֵּחַ, נִיתּוּחַ, מְנַתֵּחַ', cat: 'speech', level: 3 },
             { letters: ['פ','ת','ר'], meaning: 'Eine Aufgabe lösen, Lösung', ex: 'פָּתַר, פִּתְרוֹן, פָּתוּר', cat: 'speech', level: 2 },
             { letters: ['י','כ','ח'], meaning: 'Beweisen, Beweis', ex: 'הוֹכִיחַ, הוֹכָחָה', cat: 'speech', level: 3 },
@@ -554,7 +814,7 @@ const HUNDRED_ROOTS = [
             { letters: ['ח','ל','ק'], meaning: 'Teilen, Teil, glatt', ex: 'חִלֵּק, חֵלֶק, מַחְלָקָה', cat: 'daily', level: 2 },
             { letters: ['א','ס','ף'], meaning: 'Sammeln, Versammlung, Sammlung', ex: 'אָסַף, אֲסֵפָה, אוֹסֶף', cat: 'daily', level: 2 },
             { letters: ['פ','ז','ר'], meaning: 'Zerstreuen, verstreuen, zerstreut', ex: 'פִּזֵּר, פִּיזּוּר, מְפוּזָּר', cat: 'daily', level: 3 },
-            { letters: ['ס','ד','ר'], meaning: 'Ordnen, Ordnung, Zeitplan', ex: 'סִדֵּר, סֵדֶר, מְסוּדָּר', cat: 'daily', level: 1 },
+            { letters: ['ס','ד','ר'], meaning: 'Ordnen, Ordnung, Zeitplan', ex: 'סִדֵּר, סֵדֶר, מְסוּדָּר', cat: 'daily', level: 1, detailedId: 'sdr' },
             { letters: ['כ','ב','ס'], meaning: 'Waschen, Wäsche, Wäscherei', ex: 'כִּבֵּס, כְּבִיסָה, מְכוֹנַת כְּבִיסָה', cat: 'daily', level: 2 },
             { letters: ['ג','ה','ץ'], meaning: 'Bügeln, Bügeleisen', ex: 'גִּהֵץ, מַגְהֵץ, גִּיהוּץ', cat: 'daily', level: 3 },
             { letters: ['א','פ','ה'], meaning: 'Backen, Bäckerei, Gebäck', ex: 'אָפָה, מַאֲפִיָּה, אֲפִיָּה', cat: 'daily', level: 2 },
@@ -611,7 +871,7 @@ const HUNDRED_ROOTS = [
             { letters: ['א','ב','ח','ן'], meaning: 'Diagnostizieren, Diagnose (4 Buchstaben)', ex: 'אִבְחֵן, לְאַבְחֵן, אִבְחוּן', cat: 'daily', level: 4, isQuad: true },
             { letters: ['ס','ב','ס','ד'], meaning: 'Subventionieren, Subvention (4 Buchstaben)', ex: 'סִבְסֵד, לְסַבְסֵד, סִבְסוּד', cat: 'daily', level: 4, isQuad: true },
             { letters: ['ת','מ','ר','ן'], meaning: 'Manövrieren, Manöver (4 Buchstaben)', ex: 'תִּמְרֵן, לְתַמְרֵן, תַּמְרוּן', cat: 'action', level: 4, isQuad: true },
-            { letters: ['ש','ד','ר','ג'], meaning: 'Upgraden, eine Version verbessern (4 Buchstaben)', ex: 'שִׁדְרֵג, לְשַׁדְרֵג, שִׁדְרוּג', cat: 'speech', level: 3, isQuad: true },
+            { letters: ['ש','ד','ר','ג'], meaning: 'Upgraden, eine Version verbessern (4 Buchstaben)', ex: 'שִׁדְרֵג, לְשַׁדְרֵג, שִׁדְרוּג', cat: 'speech', level: 3, isQuad: true, detailedId: 'shdrg' },
             { letters: ['ת','פ','ע','ל'], meaning: 'Betreiben, Betreiber (4 Buchstaben)', ex: 'תִּפְעֵל, לְתַפְעֵל, תִּפְעוּל', cat: 'daily', level: 4, isQuad: true },
             { letters: ['ק','ט','ל','ג'], meaning: 'Katalogisieren, Katalog (4 Buchstaben)', ex: 'קִטְלֵג, לְקַטְלֵג, קִטְלוּג', cat: 'speech', level: 4, isQuad: true },
             { letters: ['ת','ר','ב','ת'], meaning: 'Kultivieren, Kultur (4 Buchstaben)', ex: 'תַּרְבּוּת, לְתַרְבֵּת', cat: 'speech', level: 3, isQuad: true },
@@ -645,7 +905,7 @@ const HUNDRED_ROOTS = [
             { letters: ['כ','ר','ך'], meaning: 'Binden (ein Buch), Band, einwickeln', ex: 'כָּרַךְ, כְּרִיכָה, כֶּרֶךְ', cat: 'action', level: 3 },
             { letters: ['ע','ט','ף'], meaning: 'Einwickeln, Umschlag, Hülle', ex: 'עָטַף, מַעֲטָפָה, עֲטִיפָה', cat: 'action', level: 2 },
             { letters: ['ד','ב','ק'], meaning: 'Kleben, haften, Kleber', ex: 'הִדְבִּיק, דֶּבֶק, מַדְבֵּקָה', cat: 'action', level: 2 },
-            { letters: ['ג','ז','ר'], meaning: 'Ausschneiden, Schere, zuschneiden', ex: 'גָּזַר, גְּזִירָה, מִסְפָּרַיִם', cat: 'action', level: 2 },
+            { letters: ['ג','ז','ר'], meaning: 'Schneiden, abschneiden, Erlass', ex: 'גָּזַר, גְּזֵרָה, גֶּזֶר', cat: 'action', level: 2 },
             { letters: ['ח','ת','ך'], meaning: 'Schneiden, Schnitt, Querschnitt', ex: 'חָתַךְ, חֲתִיכָה, חִיתּוּךְ', cat: 'action', level: 2 },
             { letters: ['צ','ב','ע'], meaning: 'Färben, Farbe, Anstrich', ex: 'צָבַע, צֶבַע, צְבִיעָה', cat: 'action', level: 1 },
             { letters: ['צ','י','ר'], meaning: 'Zeichnen, Maler, Zeichnung', ex: 'צִיֵּר, צַיָּר, צִיּוּר', cat: 'action', level: 1 },
@@ -823,7 +1083,7 @@ const HUNDRED_ROOTS = [
             { letters: ['נ','ז','ל'], meaning: 'Rinnen, tropfen, Flüssigkeit, Schnupfen', ex: 'נָזַל, נוֹזֵל, נַזֶּלֶת', cat: 'nature', level: 3 },
             { letters: ['ג','ז','ז'], meaning: 'Wolle scheren/Rasen mähen, Haarschnitt', ex: 'גָּזַז, גֵּז', cat: 'nature', level: 4 },
             { letters: ['נ','ש','ר'], meaning: 'Abfallen (Blätter/Haare), Adler', ex: 'נָשַׁר, נְשִׁירָה, נֶשֶׁר', cat: 'nature', level: 3 },
-            { letters: ['ל','ב','ן'], meaning: 'Bleichen, weiß, Eiweiß', ex: 'הִלְבִּין, לָבָן, חֶלְבּוֹן', cat: 'nature', level: 1 },
+            { letters: ['ל','ב','ן'], meaning: 'Weiß machen, weiß, Mond', ex: 'הִלְבִּין, לָבָן, לְבָנָה', cat: 'nature', level: 1 },
             { letters: ['ש','ח','ר'], meaning: 'Schwarz werden, schwarz, Morgendämmerung', ex: 'הִשְׁחִיר, שָׁחוֹר, שַׁחַר', cat: 'nature', level: 1 },
             { letters: ['א','ד','ם'], meaning: 'Rot werden, rot, Mensch, Erde', ex: 'הֶאֱדִים, אָדוֹם, אָדָם', cat: 'nature', level: 1 },
             { letters: ['י','ר','ק'], meaning: 'Grün werden, grün, Gemüse', ex: 'יָרוֹק, יְרָקוֹת', cat: 'nature', level: 1 },
