@@ -823,6 +823,7 @@ const he: Partial<Messages> = {
   'reading.failed': "לא הצלחנו לטעון את הפרק. בדקו את החיבור וטענו את הדף מחדש.",
   'reading.audioCredit': "הקלטות התהלים — כל הזכויות שמורות ל",
   'reading.more': "עוד",
+  'reading.aboutText': "על הטקסט",
   'reading.less': "פחות",
   'reading.tipClose': "לסגור את הטיפ",
   'reading.credit': "טקסט —",

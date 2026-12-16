@@ -163,6 +163,8 @@ export interface HaazinuText {
   he: string;
   source: string;
   v: string[];
+  /** пословный перевод (build-reading-texts.py): по стиху — перевод каждого куска с буквами */
+  gloss?: Partial<Record<'ru' | 'en' | 'de' | 'uk', string[][]>>;
 }
 
 let index: Promise<ReadingIndex> | undefined;

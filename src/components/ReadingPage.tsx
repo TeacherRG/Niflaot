@@ -21,6 +21,7 @@ import { shareFiles, type ShareBlock, type ShareDoc } from '../core/readingShare
 import { routeLink } from '../core/site';
 import { readingText } from '../core/readingTexts';
 import { ListenBar } from './ListenBar';
+import { useHideChromeOnScroll } from '../core/readingChrome';
 import { textHebrew, textKey, textSlug, textTranslation } from '../core/readingNarration';
 import {
   CHAPTERS,
@@ -202,13 +203,17 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
     });
   }, [toks, trLang, view.tr, view.pron]);
   const trOn = view.tr !== 'he';
-  // пословный немецкий перевод — у Теґилим (не у «Аазину»); загружается по главам
+  // свой пословный перевод на 4 языках — у письма Рамбана, «Основ веры» и «Аазину» (владелец, 16.12.2026: «добавь перевод Аазину»);
+  // у Теґилим — немецкий, загружается по главам
+  const ownGloss = rambanLetter || haazinu;
   const [glossData, setGlossData] = useState<Map<number, string[][]>>(new Map());
   // письмо Рамбана — пословно на четырёх языках (владелец, 06.12.2026: «подстрочным, как сидур и Теилим»), Теґилим — по-немецки
-  const glossWanted = !haazinu && (rambanLetter ? view.glossLang !== 'none' : view.glossLang === 'de');
+  const [hintSeen, setHintSeen] = useState(() => { try { return localStorage.getItem('niflaot:living-hint') === '1'; } catch { return false; } });
+  useHideChromeOnScroll();
+  const glossWanted = ownGloss ? view.glossLang !== 'none' : view.glossLang === 'de';
   const glossChapters = useMemo(() => [...new Set((sections ?? []).map((s) => s.chapter))].join(','), [sections]);
   useEffect(() => {
-    if (!glossWanted || !glossChapters || rambanLetter) return;
+    if (!glossWanted || !glossChapters || ownGloss) return;
     let live = true;
     const cs = glossChapters.split(',').map(Number);
     Promise.all(cs.map((c) => loadGloss(c).then((v) => [c, v] as const, () => null))).then((all) => {
@@ -217,7 +222,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
     return () => {
       live = false;
     };
-  }, [glossWanted, glossChapters, rambanLetter]);
+  }, [glossWanted, glossChapters, ownGloss]);
   /** перевод каждого куска страницы (undefined — нет перевода): по стиху — куски с буквами по порядку */
   const gls = useMemo(() => {
     if (!glossWanted || !sections) return null;
@@ -236,12 +241,12 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
         continue;
       }
       const [c, n] = where[x.v] ?? [0, 0];
-      const g = (rambanLetter ? (view.glossLang === 'none' ? undefined : sections[0]?.gloss?.[view.glossLang]) : glossData.get(c))?.[n - (rambanLetter ? sections[0].firstVerse : 1)]?.[j++];
+      const g = (ownGloss ? (view.glossLang === 'none' ? undefined : sections[0]?.gloss?.[view.glossLang]) : glossData.get(c))?.[n - (ownGloss ? sections[0].firstVerse : 1)]?.[j++];
       if (g !== undefined) any = true;
       out.push(g);
     }
     return any ? out : null;
-  }, [glossWanted, sections, toks, glossData, rambanLetter, view.glossLang]);
+  }, [glossWanted, sections, toks, glossData, ownGloss, view.glossLang]);
   const glOn = !!gls;
   // два столбца (владелец, 16.12.2026): слева транслит / перевод, справа иврит — когда на экране есть и иврит, и что-то к нему
   const colsOn = view.cols && view.tr !== 'tr' && (view.tr === 'duo' || glOn);
@@ -547,7 +552,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
         .then((h) => {
           if (!live) return;
           setSource({ title: 'Sefaria · Deuteronomy 32', url: h.source });
-          setSections([{ chapter: h.chapter, firstVerse: 1, verses: h.v }]);
+          setSections([{ chapter: h.chapter, firstVerse: 1, verses: h.v, gloss: h.gloss }]);
         })
         .catch(() => live && setFailed(true));
     } else {
@@ -688,7 +693,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
                 <span className="rd-send-lbl">{t('reading.send')}</span>
               </button>
             )}
-            <ReadingSettings view={view} setV={setV} audio={tracks.length > 0} onBoth={() => setTip(true)} layout letter={rambanLetter} />
+            <ReadingSettings view={view} setV={setV} audio={tracks.length > 0} onBoth={() => setTip(true)} layout letter={ownGloss} />
           </div>
         </div>
         <header className="tk-head">
@@ -700,23 +705,26 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
             <span className="he">{rambanLetter ? displayHebrewTitle : haazinu ? 'הַאֲזִינוּ' : single ? `תְּהִלִּים ${hebrewNumber(c)}` : 'תְּהִלִּים'}</span>
           </h1>
           {mine && <p className="rd-now">{t('reading.mineHeader', { n: myPsalms.length })}</p>}
+          {/* на телефоне вступление свёрнуто целиком — место под текст (владелец, 16.12.2026: «максимум текста на экране») */}
           {haazinu ? (
-            <p className="ac-lead">{t('reading.haazinuLead')}</p>
-          ) : !rambanLetter ? (
             <>
-              {(['why', 'zriz', 'so'] as const).map((k, n) => (
-                <p key={k} id={n ? `rd-lead-${k}` : undefined} className={`ac-lead rd-lead${n ? ` rd-lead-more${leadOpen ? ' open' : ''}` : ''}`}>
-                  <b>{t(`reading.${k}H`)}</b> {t(`reading.${k}`)}
-                </p>
-              ))}
-              {/* на телефоне виден только первый абзац — остальные по «Подробнее» */}
-              <button type="button" className="rd-more-btn no-print" aria-expanded={leadOpen} aria-controls="rd-lead-zriz rd-lead-so" onClick={() => setLeadOpen((o) => !o)}>
-                {t(leadOpen ? 'reading.less' : 'reading.more')}
-              </button>
+              <p id="rd-lead-a" className={`ac-lead rd-lead-more${leadOpen ? ' open' : ''}`}>{t('reading.haazinuLead')}</p>
+              <p id="rd-lead-b" className={`ac-lead rd-lead-more${leadOpen ? ' open' : ''}`}>{t('reading.haazinuAbout')}</p>
             </>
-          ) : null}
-          {haazinu && <p className="ac-lead">{t('reading.haazinuAbout')}</p>}
-          {letter?.lead && <p className="ac-lead">{t(letter.lead)}</p>}
+          ) : rambanLetter ? (
+            letter?.lead ? <p id="rd-lead-a" className={`ac-lead rd-lead-more${leadOpen ? ' open' : ''}`}>{t(letter.lead)}</p> : null
+          ) : (
+            (['why', 'zriz', 'so'] as const).map((k, n) => (
+              <p key={k} id={n ? `rd-lead-${k}` : 'rd-lead-a'} className={`ac-lead rd-lead rd-lead-more${leadOpen ? ' open' : ''}`}>
+                <b>{t(`reading.${k}H`)}</b> {t(`reading.${k}`)}
+              </p>
+            ))
+          )}
+          {(!rambanLetter || !!letter?.lead) && (
+          <button type="button" className="rd-more-btn no-print" aria-expanded={leadOpen} aria-controls="rd-lead-a" onClick={() => setLeadOpen((o) => !o)}>
+            {t(leadOpen ? 'reading.less' : 'reading.aboutText')}
+          </button>
+          )}
           {level === 'none' && (
             <p className="rd-note">
               {t('reading.noLetters')} <a href="#/letters">{t('abc.title')}</a>
@@ -924,9 +932,13 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
             </button>
           </p>
         )}
-        {livings.size > 0 && (
+        {livings.size > 0 && !hintSeen && (
           <p className="rd-hint kp-hint no-print">
             <span className="kp-dot" aria-hidden="true" /> {t('living.hint')}
+            {/* прочитали — можно убрать: на телефоне каждая строка над текстом на счету */}
+            <button type="button" className="kp-hint-x" aria-label={t('menu.close')} onClick={() => { setHintSeen(true); try { localStorage.setItem('niflaot:living-hint', '1'); } catch { /* приватный режим */ } }}>
+              ×
+            </button>
           </p>
         )}
         {tip && tracks.length > 0 && view.play === 'both' && (
@@ -1031,14 +1043,14 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
               const verseOffset = sections.slice(0, si).reduce((sum, previous) => sum + previous.verses.length, 0);
               return (
                 <section key={`${si}-${section.chapter}-${section.firstVerse}`}>
-                  {!rambanLetter && (si === 0 || sections[si - 1].chapter !== section.chapter || section.firstVerse === 1) && (
+                  {!rambanLetter && !haazinu && (si === 0 || sections[si - 1].chapter !== section.chapter || section.firstVerse === 1) && (
                     <>
                       {mine && (
                         <p className="rd-for" dir="auto">
                           {section.label ? t('reading.readFor', { name: section.label }) : t('reading.nameNotSet')}
                         </p>
                       )}
-                      <h2 className="rd-ch">
+                      <h2 className={`rd-ch${single ? ' rd-ch-dup' : ''}`}>
                         {trOn || glOn ? `${t('reading.book')} ${section.chapter} · ` : ''}
                         <span className="he" lang="he">פֶּרֶק {hebrewNumber(section.chapter)}</span>
                       </h2>
@@ -1085,7 +1097,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
                               </span>
                             )}
                             {glOn && (
-                              <span className="rd-col-gl" lang={rambanLetter && view.glossLang !== 'none' ? view.glossLang : 'de'}>
+                              <span className="rd-col-gl" lang={ownGloss && view.glossLang !== 'none' ? view.glossLang : 'de'}>
                                 {toks.map((x, i) =>
                                   x.v !== globalVerse || !x.w || !gls?.[i] ? null : (
                                     <Fragment key={i}>
@@ -1146,7 +1158,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
                                   <>
                                     {view.tr !== 'he' && <span className="rd-tr-w">{trs[i]}</span>}
                                     {x.w > 0 && (
-                                      <span className={`rd-gl-w${glossSize(gls?.[i] ?? '')}`} lang="de" dir="ltr">
+                                      <span className={`rd-gl-w${glossSize(gls?.[i] ?? '')}`} lang={ownGloss && view.glossLang !== 'none' ? view.glossLang : 'de'} dir="ltr">
                                         {gls ? gls[i] || '\u00a0' : '…'}
                                       </span>
                                     )}

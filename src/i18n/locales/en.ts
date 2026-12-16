@@ -836,6 +836,7 @@ const en: Messages = {
   'reading.failed': "Could not load the chapter. Check the connection and reload the page.",
   'reading.audioCredit': "Tehillim recordings — all rights belong to",
   'reading.more': "Read more",
+  'reading.aboutText': "About this text",
   'reading.less': "Show less",
   'reading.tipClose': "Close the tip",
   'reading.credit': "Text —",

@@ -847,6 +847,7 @@ const uk: Partial<Messages> = {
   'reading.failed': "Не вдалося завантажити розділ. Перевірте з'єднання й оновіть сторінку.",
   'reading.audioCredit': "Аудіозаписи Тегілім — усі права належать",
   'reading.more': "Докладніше",
+  'reading.aboutText': "Про текст",
   'reading.less': "Згорнути",
   'reading.tipClose': "Закрити підказку",
   'reading.credit': "Текст —",
