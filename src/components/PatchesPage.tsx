@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react';
 import { WinHero } from './GameWin';
+import { Sheet } from './ui';
+import { FocusGame } from '../core/gameFocus';
 import { AdaptOffer } from './GameKit';
 import { LEFT_FOR_EASIER, boardBegun, boardDone, leftBoards } from '../core/gameAdapt';
 import { useI18n } from '../i18n';
@@ -82,6 +84,7 @@ export function PatchesPage() {
   const [won, setWon] = useState<{ sec: number; mistakes: number; hints: number; from: number; to: number; record: boolean } | null>(null);
   const [cursor, setCursor] = useState<number | null>(null);
   const [anchor, setAnchor] = useState<number | null>(null);
+  const [rules, setRules] = useState(false);
   const svg = useRef<SVGSVGElement>(null);
   const winCard = useRef<HTMLElement>(null);
 
@@ -282,15 +285,32 @@ export function PatchesPage() {
   return (
     <>
       <TopBar title={t('patches.title')} />
-      <div className="wrap zip patches">
-        <header className="tk-head">
-          <h1>
-            {t('patches.title')}{' '}
-            <span className="he" lang="he">
-              טְלָאִים
+      <div className={`wrap zip patches ${won ? 'zip-over' : 'zip-play'}`}>
+        <FocusGame active={!won} />
+        <header className="wd-hd zipg-hd">
+          <h1 className="wd-h1 zipg-h1">
+            {t('patches.short')}{' '}
+            <span className="wd-no" title={`${t('zip.level', { k: level, n: MAX_LEVEL })} · ${t('patches.levelHow')}`} aria-label={t('zip.level', { k: level, n: MAX_LEVEL })}>
+              {level}/{MAX_LEVEL} · {size(level)}
             </span>
           </h1>
-          <p className="ws-lead">{t('patches.lead')}</p>
+          <span className={`zipg-time${started && !won ? ' run' : ''}${won ? ' done' : ''}`} role="timer" aria-label={t('zip.time')}>
+            ⏱ {clock(won ? won.sec : sec)}
+            {best !== undefined && <small title={t('zip.best', { time: clock(best) })}> · 🏆 {clock(best)}</small>}
+          </span>
+          <span className="pt-miss" title={t('patches.mistakes', { k: won ? won.mistakes : mistakes })} aria-label={t('patches.mistakes', { k: won ? won.mistakes : mistakes })}>
+            ✖ {won ? won.mistakes : mistakes}
+          </span>
+          <span className="wd-tools">
+            {!won && (
+              <button type="button" className="wd-help zipg-hint" onClick={hint} aria-label={t('zip.hint')} title={t('zip.hint')}>
+                💡{hints > 0 && <i>{hints}</i>}
+              </button>
+            )}
+            <button type="button" className="wd-help" onClick={() => setRules(true)} aria-label={t('wd.rules')} title={t('wd.rules')}>
+              ?
+            </button>
+          </span>
         </header>
         {!won && !started && left >= LEFT_FOR_EASIER && level > 1 && (
           <AdaptOffer kind="easier" action={(tt) => tt('ad.levelDown', { k: level - 1 })} onYes={easier} onNo={() => (boardDone('patches'), setLeft(0))} />
@@ -304,20 +324,7 @@ export function PatchesPage() {
           ))}
         </div>
 
-        <div className="zip-bar">
-          <span className="zip-level" title={t('patches.levelHow')}>
-            {t('zip.level', { k: level, n: MAX_LEVEL })} · {size(level)}
-          </span>
-          <span className="zip-ref">
-            {t('patches.mistakes', { k: won ? won.mistakes : mistakes })}
-            {(won ? won.hints : hints) > 0 && ` · ${t('patches.hintsUsed', { k: won ? won.hints : hints })}`}
-          </span>
-        </div>
-        <div className={`zip-timer${started && !won ? ' run' : ''}${won ? ' done' : ''}`} role="timer" aria-label={t('zip.time')}>
-          <span className="zip-clock">⏱ {clock(won ? won.sec : sec)}</span>
-          {best !== undefined && <small>{t('zip.best', { time: clock(best) })}</small>}
-        </div>
-
+        <div className="zipg-field">
         <div className="zip-board-wrap">
           <svg
             ref={svg}
@@ -385,33 +392,27 @@ export function PatchesPage() {
             {cursor !== null && !won && <rect className="pt-cursor" x={(cursor % n) + 0.03} y={Math.floor(cursor / n) + 0.03} width={0.94} height={0.94} rx={0.1} />}
           </svg>
         </div>
-
-        {!won && (
-          <p className={`zip-how${msg && bad ? ' zip-warn' : ''}`} role="status" aria-live="polite">
-            {msg || (rects.length ? t('patches.howGo', { k: n * n - covered }) : t('patches.howStart'))}
-          </p>
-        )}
-
-        <div className="zip-actions">
-          <button className="btn" onClick={undo} disabled={!history.length || !!won}>
-            ↶ {t('zip.undo')}
-          </button>
-          <button className="btn" onClick={restart} disabled={!rects.length || !!won}>
-            {t('patches.reset')}
-          </button>
-          <button className="btn" onClick={hint} disabled={!!won}>
-            {t('zip.hint')}
-            {hints > 0 && ` · ${hints}`}
-          </button>
         </div>
 
-        {!won && mistakes >= TOO_MANY && level > 1 && (
-          <p className="pt-easier" role="status">
-            {t('patches.tooMany')}{' '}
-            <button className="btn ghost" onClick={easier}>
-              {t('patches.easier', { k: level - 1 })}
+        {!won && (
+          <div className={`zip-how zipg-status${msg && bad ? ' zip-warn' : ''}`} role="status" aria-live="polite">
+            <span>{msg || (rects.length ? t('patches.howGo', { k: n * n - covered }) : t('patches.howStart'))}</span>
+            {mistakes >= TOO_MANY && level > 1 && (
+              <button className="btn ghost pt-easier-btn" onClick={easier}>
+                {t('patches.easier', { k: level - 1 })}
+              </button>
+            )}
+          </div>
+        )}
+        {!won && (
+          <div className="zip-actions zipg-foot">
+            <button className="btn" onClick={undo} disabled={!history.length}>
+              ↶ {t('zip.undo')}
             </button>
-          </p>
+            <button className="btn ghost" onClick={restart} disabled={!rects.length}>
+              {t('patches.reset')}
+            </button>
+          </div>
         )}
 
         {won && (
@@ -469,67 +470,73 @@ export function PatchesPage() {
           </section>
         )}
 
-        <section className="pt-legend" aria-label={t('patches.rulesH')}>
-          <h2>{t('patches.rulesH')}</h2>
-          <ul className="pt-rules">
-            {(['patches.rule1', 'patches.rule2', 'patches.rule3', 'patches.rule4'] as const).map((i) => (
-              <li key={i}>{t(i)}</li>
-            ))}
-          </ul>
-          <h2>{t('patches.legend')}</h2>
-          <ul>
-            {(['square', 'tall', 'wide', 'any'] as Shape[]).map((s) => (
-              <li key={s}>
-                <svg viewBox="0 0 1 1" width="22" height="22" aria-hidden="true">
-                  <ShapeMark shape={s} x={0.5} y={0.5} s={0.8} />
-                </svg>
-                {t(`patches.shape.${s}`)}
-              </li>
-            ))}
-          </ul>
-          <h2>{t('patches.cluesH')}</h2>
-          <ul className="pt-kinds">
-            <li>
-              <b className="he" lang="he">
-                ח
-              </b>{' '}
-              {t('patches.clueLetter')}
-            </li>
-            <li>
-              <svg viewBox="0 0 1 1" width="22" height="22" aria-hidden="true">
-                <ShapeMark shape="tall" x={0.5} y={0.5} s={0.8} />
-              </svg>
-              {t('patches.clueShape')}
-            </li>
-            <li>
-              <svg viewBox="0 0 1 1" width="22" height="22" aria-hidden="true">
-                <circle className="pt-blank" cx={0.5} cy={0.5} r={0.4} />
-                <text className="pt-q" transform="translate(0.5 0.5) scale(0.02)" dy="2">
-                  ?
-                </text>
-              </svg>
-              {t('patches.clueNone')}
-            </li>
-          </ul>
-          <p className="pt-help">{t('patches.help')}</p>
-        </section>
-        <details className="pt-values">
-          <summary>{t('patches.values')}</summary>
-          <ul dir="rtl">
-            {LETTER_VALUES.map(([ch, v]) => (
-              <li key={ch}>
-                <span className="he" lang="he">
-                  {ch}
-                </span>
-                <small>{v}</small>
-              </li>
-            ))}
-          </ul>
-          <p>{t('patches.valuesNote')}</p>
-        </details>
-        <p className="zip-progress">{t('patches.progress', { k: state.g })}</p>
+        {won && <p className="zip-progress">{t('patches.progress', { k: state.g })}</p>}
       </div>
-      <Colophon />
+      <Sheet open={rules} onClose={() => setRules(false)} title={t('wd.howtoH')} closeLabel={t('menu.close')}>
+        <div className="wd-howto">
+          <p>{t('patches.lead')}</p>
+          <section className="pt-legend" aria-label={t('patches.rulesH')}>
+            <h2>{t('patches.rulesH')}</h2>
+            <ul className="pt-rules">
+              {(['patches.rule1', 'patches.rule2', 'patches.rule3', 'patches.rule4'] as const).map((i) => (
+                <li key={i}>{t(i)}</li>
+              ))}
+            </ul>
+            <h2>{t('patches.legend')}</h2>
+            <ul>
+              {(['square', 'tall', 'wide', 'any'] as Shape[]).map((s) => (
+                <li key={s}>
+                  <svg viewBox="0 0 1 1" width="22" height="22" aria-hidden="true">
+                    <ShapeMark shape={s} x={0.5} y={0.5} s={0.8} />
+                  </svg>
+                  {t(`patches.shape.${s}`)}
+                </li>
+              ))}
+            </ul>
+            <h2>{t('patches.cluesH')}</h2>
+            <ul className="pt-kinds">
+              <li>
+                <b className="he" lang="he">
+                  ח
+                </b>{' '}
+                {t('patches.clueLetter')}
+              </li>
+              <li>
+                <svg viewBox="0 0 1 1" width="22" height="22" aria-hidden="true">
+                  <ShapeMark shape="tall" x={0.5} y={0.5} s={0.8} />
+                </svg>
+                {t('patches.clueShape')}
+              </li>
+              <li>
+                <svg viewBox="0 0 1 1" width="22" height="22" aria-hidden="true">
+                  <circle className="pt-blank" cx={0.5} cy={0.5} r={0.4} />
+                  <text className="pt-q" transform="translate(0.5 0.5) scale(0.02)" dy="2">
+                    ?
+                  </text>
+                </svg>
+                {t('patches.clueNone')}
+              </li>
+            </ul>
+            <p className="pt-help">{t('patches.help')}</p>
+          </section>
+          <details className="pt-values">
+            <summary>{t('patches.values')}</summary>
+            <ul dir="rtl">
+              {LETTER_VALUES.map(([ch, v]) => (
+                <li key={ch}>
+                  <span className="he" lang="he">
+                    {ch}
+                  </span>
+                  <small>{v}</small>
+                </li>
+              ))}
+            </ul>
+            <p>{t('patches.valuesNote')}</p>
+          </details>
+          <p className="zip-how">{t('patches.progress', { k: state.g })}</p>
+        </div>
+      </Sheet>
+      {won && <Colophon />}
     </>
   );
 }

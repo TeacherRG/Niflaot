@@ -6406,3 +6406,17 @@ html:has(.zip-play) .top{flex:none}
 @media (max-width:400px){.zipg-h1{font-size:19px}.zipg-time small{display:none}}
 @media (max-width:360px){.zipg-h1 .wd-no{padding:2px 5px}}
 @media (max-height:700px){.zip-play .zip-verse li .he{font-size:17px}.zipg-ref{display:none}}
+
+/* «Лоскуты гематрии»: редизайн (владелец, 16.12.2026: «сделай так же редизайн Лоскутов гематрии») — та же раскладка, что у Zip (.zip-play,
+   .zipg-*): шапка одной строкой (уровень, время, ✖ ошибки, 💡, ?), режим «Лёгкий / Сложный» — узкой полосой, поле — по свободному месту,
+   строка подсказки, «↶ Отменить · Сбросить»; правила, формы, виды подсказок и значения букв — в окне «?». */
+.pt-miss{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink-2);white-space:nowrap}
+.zip-play .pt-modes{flex:none;margin:0;gap:6px}
+.zip-play .pt-mode{flex-direction:row;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:4px 8px;text-align:center}
+.zip-play .pt-mode b{font-size:14px}
+.zip-play .pt-mode small{display:none}
+.zip-over .pt-modes{display:none}
+.patches .zipg-status{flex-wrap:wrap;gap:4px 10px}
+.patches .pt-easier-btn{min-height:44px;padding:4px 12px}
+.wd-howto .pt-legend{margin:14px 0 8px}
+@media (max-width:400px){.pt-miss{font-size:14px}}
