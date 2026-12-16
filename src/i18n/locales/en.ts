@@ -2547,6 +2547,7 @@ const en: Messages = {
   'tanakh.restToday': 'There is no reading today — Shabbat or a holiday. Here is the next passage.',
   'tanakh.day': 'Day {n} of {total}',
   'tanakh.readingTime': '≈ {n} min read',
+  'tanakh.readingShort': "≈ {n} min",
   'tanakh.post.title': 'Prophets and Writings · today’s passage',
   'tanakh.post.withComm': 'with commentary ≈ {n} min',
   'tanakh.post.pdf': '📄 Today’s passage to print · {date}',

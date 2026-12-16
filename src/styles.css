@@ -6448,3 +6448,13 @@ html:has(.zip-play) .top{flex:none}
 .tk-info-btn span{display:inline!important;font-family:system-ui,sans-serif}
 @media (max-width:420px){.tk-listen-btn svg{display:none}.tk-listen-btn{padding-inline:9px;gap:4px}.listen:not(.on) .listen-go{padding-inline:12px}.listen:not(.on){gap:6px}}
 html.tabbed:has(.tabbar.adults) .tk-print-menu{display:none}
+
+/* Пророки и Писания: раздел и стихи — на вкладках, заголовок под ними на экране не повторяется (владелец, 16.12.2026); в печати — есть */
+@media screen{.tk-head .tk-h1{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}}
+.tk-dayrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px}
+.tk-dayrow .tk-day{margin:0}
+.tk-dayrow .add-course{margin:0}
+.tk-dayrow{gap:4px 8px}
+.tk-dayrow .tk-day{white-space:nowrap}
+.tk-dayrow .add-course{gap:4px 10px;flex-wrap:nowrap}
+@media (max-width:420px){.tk-dayrow .tk-day,.tk-dayrow .add-course{font-size:12.5px}.tk-dayrow .add-course{gap:4px 6px}}

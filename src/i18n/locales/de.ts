@@ -2547,6 +2547,7 @@ const de: Messages = {
   'tanakh.restToday': 'Heute gibt es keine Lesung – Schabbat oder Feiertag. Hier ist der nächste Abschnitt.',
   'tanakh.day': 'Tag {n} von {total}',
   'tanakh.readingTime': '≈ {n} Min. Lesezeit',
+  'tanakh.readingShort': "≈ {n} Min.",
   'tanakh.post.title': 'Propheten und Schriften · Abschnitt des Tages',
   'tanakh.post.withComm': 'mit Erklärungen ≈ {n} Min.',
   'tanakh.post.pdf': '📄 Abschnitt des Tages zum Drucken · {date}',

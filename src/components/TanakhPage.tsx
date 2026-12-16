@@ -730,19 +730,23 @@ export function TanakhPage({ section, date }: { section: Section; date?: string 
           </nav>
 
           <header className="tk-head">
-            <h1>
+            {/* раздел и стихи — уже на вкладках выше: на экране заголовок только для экранного чтения и печати (владелец, 16.12.2026: «лишние слова») */}
+            <h1 className="tk-h1">
               {title}{' '}
               <span className="he" lang="he">
                 {SECTION_HE[section]}
               </span>
             </h1>
-            <p className="tk-range">{range}</p>
-            <p className="tk-day">
-              {t('tanakh.day', { n: index + 1, total: cycle.length })}
-              {sec && <> · {t('tanakh.readingTime', { n: readingMinutes(sec.verses, he, tr, view) })}</>}
-            </p>
+            <p className="tk-range tk-h1">{range}</p>
+            {/* день цикла и «В моих курсах» — одной строкой */}
+            <div className="tk-dayrow">
+              <p className="tk-day" title={sec ? t('tanakh.readingTime', { n: readingMinutes(sec.verses, he, tr, view) }) : undefined}>
+                {t('tanakh.day', { n: index + 1, total: cycle.length })}
+                {sec && <> · {t('tanakh.readingShort', { n: readingMinutes(sec.verses, he, tr, view) })}</>}
+              </p>
+              <AddCourse course={section} />
+            </div>
             {!date && !exact && <p className="tk-note">{t('tanakh.restToday')}</p>}
-            <AddCourse course={section} />
           </header>
 
           <div className="tk-mode no-print" role="tablist" aria-label={t('tanakh.modeLabel')}>
