@@ -52,7 +52,7 @@ export function sayOf(item: Item): string | undefined {
 export function lashonSlug(key: string): string {
   if (/^[\u05D0-\u05EA]$/.test(key) || key.startsWith('ab:')) return 'lashon-abc';
   if (/^(nk|sy):/.test(key)) return 'lashon-read';
-  const n = key.replace(/^rw:/, '');
+  const n = key.replace(/^(rw|rf):/, '');
   if (/^\d+$/.test(n)) return `lashon-w${Number(n) % 16}`;
   return 'lashon-torah';
 }

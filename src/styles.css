@@ -1910,6 +1910,14 @@ a.tk-step:hover{background:var(--tchelet-soft)}
 .ln-line.words .ln-tile .he,.ln-line.words~.ln-bank .ln-tile .he{font-size:22px}
 .ln-tile small{color:var(--muted);font-size:11px}
 .ln-tile.used{visibility:hidden}
+/* «Собери слово» (16.12.2026): a tile out of place after a wrong try; after the right answer — the parts by their role */
+.ln-tile.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--surface))}
+.ln-tile.part-root,.ln-tile.part-pre,.ln-tile.part-suf{border-color:var(--gold-deep);background:color-mix(in srgb,var(--gold) 22%,var(--surface))}
+.ln-tile.part-base{border-color:var(--tchelet-deep);background:color-mix(in srgb,var(--tchelet) 12%,var(--surface))}
+.ln-root-tag{font-weight:700;color:var(--gold-deep);letter-spacing:.04em}
+.ln-build-hint{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--gold) 16%,var(--surface));font-size:15px;line-height:1.45}
+.ln-build-parts{margin:10px 0 0;font-size:16px;line-height:1.6}
+.ln-build-parts .ln-form b,.ln-build-parts b.he{color:var(--gold-deep)}
 .ln-dict-btn{margin-top:4px;border:0;background:none;padding:2px 4px;color:var(--tchelet-deep);font-size:12.5px;font-weight:700;text-decoration:underline;cursor:pointer}
 .ln-search{position:relative;margin:4px 0 14px}
 .ln-search input{width:100%;box-sizing:border-box;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:15px}
@@ -6458,3 +6466,35 @@ html.tabbed:has(.tabbar.adults) .tk-print-menu{display:none}
 .tk-dayrow .tk-day{white-space:nowrap}
 .tk-dayrow .add-course{gap:4px 10px;flex-wrap:nowrap}
 @media (max-width:420px){.tk-dayrow .tk-day,.tk-dayrow .add-course{font-size:12.5px}.tk-dayrow .add-course{gap:4px 6px}}
+
+/* «Семья корня» — карточка слова: формы глагола и другие слова корня */
+.ln-family{margin:8px auto 0;width:min(100%,360px);text-align:start;font-size:15px}
+.ln-family-h{margin:0 0 4px;font-weight:600;color:var(--muted)}
+.ln-family ul{margin:0;padding-inline-start:18px}
+.ln-family li{margin:2px 0}
+.ln-family .he{font-size:19px}
+/* «Семья корня» — слово как конструкция: корень жирно чёрным, изменения цветом (владелец, 16.12.2026) */
+.rw{white-space:nowrap}
+.rw-root{color:#111;font-weight:800}
+.rw-v{color:var(--tchelet-deep)}
+.rw-pre{color:var(--gold-deep)}
+.rw-suf{color:var(--ok-deep)}
+.rw-mid{color:#8A3F9E}
+html[data-theme="dark"] .rw-root{color:#fff}
+.rw-box{display:inline-flex;flex-direction:column;align-items:center;gap:6px}
+.rw-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px;font-size:13px;font-family:inherit}
+.rw-key::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:4px;vertical-align:-1px}
+.rw-k-root::before{background:#111}.rw-k-v::before{background:var(--tchelet-deep)}.rw-k-pre::before{background:var(--gold-deep)}
+.rw-k-suf::before{background:var(--ok-deep)}.rw-k-mid::before{background:#8A3F9E}
+.ln-rw-big .rw{font-size:52px;line-height:1.5}
+.ln-build-parts .rw-box{display:flex;margin:0 auto 8px}
+.ln-build-parts .rw{font-size:34px}
+.ln-family .rw{font-size:20px}
+.ln-fam-root{text-align:center;font-size:30px;font-weight:800;margin:0 0 10px;letter-spacing:.05em}
+.ln-fam{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ln-fam-w{min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.ln-fam-w .he{font-size:26px}
+.ln-fam-w small{font-size:12px;opacity:.85;line-height:1.2}
+.ln-opt.missed{outline:2px dashed var(--ok-deep);outline-offset:-4px}
+.ln-sol-fam{display:flex;flex-direction:column;gap:2px}
+.ln-sol-fam .rw{font-size:20px}

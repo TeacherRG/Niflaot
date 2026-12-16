@@ -16,7 +16,7 @@ import { answerWord, torahWords, useStars } from '../core/torahWords';
 import { readKind, readWordUnits, syllableUnits, syllables, syllablesAndWords, vowelUnits } from '../core/lashonRead';
 import { type Dict, exampleOf, inDeck, loadDict, loadExamples, markKnown, markLearn, readWordStore, reviewFromCourse, useWordStore, type WordLang } from '../core/words';
 import { NoTanakh } from './NoTanakh';
-import { formKind, formUnits, loadForms, type FormKind, type PForm } from '../core/lashonForms';
+import { formKind, formUnits, loadForms, VERBS, type FormKind, type PForm } from '../core/lashonForms';
 import { sayItem, sayOf, useCanSay } from '../core/heSpeech';
 import { AlefBet } from './AlefBet';
 import { ReadYourself } from './ReadYourself';
@@ -47,6 +47,10 @@ import {
   nextUnit,
   tanakhUnits,
   groupUnits,
+  rootUnits,
+  rootRoles,
+  clusters,
+  deckId,
   torahUnits,
   VERSE_FIND_MAX,
   torahVerses,
@@ -147,12 +151,14 @@ export function LashonPage() {
     });
     if (adults)
       // the words and their example verses (for «Составьте стих»); the first 500 — with how they are read
-      Promise.all([loadDict(lang), loadExamples(lang)]).then(([d, ex]) => {
+      Promise.all([loadDict(lang), loadExamples(lang), loadForms()]).then(([d, ex, fm]) => {
         if (!live) return;
         const verse = (id: string) => verseOf(exampleOf(ex, id), lang, VERSE_FIND_MAX);
         setTanakh(tanakhUnits(d, verse, locale));
         // «Слова по темам»: семья, тело, время, Храм… (владелец, 01.12.2026)
         setGroups(groupUnits(d, verse, locale));
+        // «Семья корня» — последняя ступень (владелец, 16.12.2026)
+        setRoots(rootUnits(d, verse, fm?.vforms ?? {}));
       });
     return () => {
       live = false;
@@ -164,6 +170,7 @@ export function LashonPage() {
   const read = useMemo(() => (reads ? [] : [...vowels, ...syllablesAndWords(syls, readWords)]), [reads, vowels, syls, readWords]);
   const words = adults ? tanakh ?? [] : torah;
   const [groups, setGroups] = useState<Unit[]>([]);
+  const [roots, setRoots] = useState<Unit[]>([]);
   // «Формы» → «Приставки»: real forms of the Prophets and Writings (public/lashon/forms.json, loaded apart)
   const [forms, setForms] = useState<Unit[]>([]);
   useEffect(() => {
@@ -173,7 +180,7 @@ export function LashonPage() {
       live = false;
     };
   }, [locale]);
-  const units = useMemo(() => [...abc, ...read, ...forms, ...words, ...groups], [abc, read, forms, words, groups]);
+  const units = useMemo(() => [...abc, ...read, ...forms, ...words, ...groups, ...roots], [abc, read, forms, words, groups, roots]);
   const [run, setRun] = useState<{ unit: Unit; part: Item[] | null; hard?: boolean; exam?: boolean; warm?: Item[] } | null>(null);
   /** «Словарь урока»: the words of a unit (and the one found by the search — marked) */
   const [dict, setDict] = useState<{ unit: Unit; mark?: string } | null>(null);
@@ -223,6 +230,8 @@ export function LashonPage() {
       ? u.items.map((x) => x.he).join(' · ')
       : u.id.startsWith('gr-')
       ? t(`ln.gr.${u.id.slice(3)}` as MessageKey)
+      : u.id.startsWith('rf-')
+      ? [...new Set(u.items.map((x) => x.root!))].map((r) => [...r].join('־')).join(' · ')
       : u.track === 'abc'
       ? `${u.items[0].he}–${u.items.filter((x) => !FINALS[x.key]).at(-1)!.he}${u.items.some((x) => FINALS[x.key]) ? ' · ךםןףץ' : ''}`
       : adults
@@ -592,6 +601,17 @@ export function LashonPage() {
           </section>
         )}
 
+        {tab === 'words' && roots.length > 0 && (
+          <section className="ln-track">
+            <h2 className="tw-h2">
+              {t('ln.rfH')}
+            </h2>
+            <p className="ws-lead">{t('ln.rfSub')}</p>
+            {weak(roots)}
+            {path(roots)}
+          </section>
+        )}
+
         {tab === 'read' && wordDict && (
           <section className="ln-track ry-track">
             <h2 className="tw-h2">
@@ -661,6 +681,8 @@ export function LashonPage() {
 }
 
 type State = 'answer' | 'right' | 'wrong';
+/** the answers of «Семья корня» under the numbers of «Мои слова» */
+const deckAnswers = <T,>(a: Record<string, T>) => Object.fromEntries(Object.entries(a).map(([k, v]) => [deckId(k), v])) as Record<string, T>;
 
 /**
  * One lesson over the page: the exercises one by one; a wrong one comes back once at the end. An `exam` — the whole unit,
@@ -795,6 +817,8 @@ function Lesson({ unit, part, hard, exam, warm, known, adults, onClose }: { unit
   const [state, setState] = useState<State>('answer');
   const [sel, setSel] = useState<string | null>(null);
   const [built, setBuilt] = useState<number[]>([]);
+  /** «Собери слово»: wrong tries before the answer counts — a hint after each, the third one counts as a mistake */
+  const [tries, setTries] = useState(0);
   const [mistakes, setMistakes] = useState(0);
   const [firstTry, setFirstTry] = useState(0);
   const [combo, setCombo] = useState(0);
@@ -832,6 +856,7 @@ function Lesson({ unit, part, hard, exam, warm, known, adults, onClose }: { unit
     setRequeued(false);
     setSel(null);
     setBuilt([]);
+    setTries(0);
     setNearly(false);
     if (exam && mistakes > EXAM_LIVES) setFailed(true);
     else if (i + 1 < queue.length) setI(i + 1);
@@ -844,8 +869,8 @@ function Lesson({ unit, part, hard, exam, warm, known, adults, onClose }: { unit
       if (adults && unit.track === 'words') {
         const s = readWordStore();
         // the words already in «Мои слова» — the exam's answers are their review
-        reviewed = reviewFromCourse(answers.current, s);
-        for (const it of unit.items) if (!inDeck(s, it.key)) (markKnown(it.key), added++);
+        reviewed = reviewFromCourse(deckAnswers(answers.current), s);
+        for (const it of unit.items) if (!inDeck(s, deckId(it.key))) (markKnown(deckId(it.key)), added++);
       }
       setDone({ xp: XP_EXAM, added, reviewed, goal: before < GOAL && before + XP_EXAM >= GOAL });
     } else {
@@ -858,8 +883,8 @@ function Lesson({ unit, part, hard, exam, warm, known, adults, onClose }: { unit
       if (adults && unit.track === 'words') {
         const s = readWordStore();
         // the words already in «Мои слова» (reviews, «Повторим», «Трудные») — the lesson's answers are their review
-        reviewed = reviewFromCourse(answers.current, s);
-        if (part) for (const it of part) if (!inDeck(s, it.key)) (markLearn(it.key), added++);
+        reviewed = reviewFromCourse(deckAnswers(answers.current), s);
+        if (part) for (const it of part) if (!inDeck(s, deckId(it.key))) (markLearn(deckId(it.key)), added++);
       }
       setDone({ xp, added, reviewed, goal: before < GOAL && before + xp >= GOAL });
     }
@@ -873,7 +898,7 @@ function Lesson({ unit, part, hard, exam, warm, known, adults, onClose }: { unit
       if (miss.includes(it.key)) missed.current.push(it);
     }
   };
-  const answer = (right: boolean) => {
+  const answer = (right: boolean, helped = false) => {
     setState(right ? 'right' : 'wrong');
     const run = right ? combo + 1 : 0;
     setCombo(run);
@@ -884,12 +909,12 @@ function Lesson({ unit, part, hard, exam, warm, known, adults, onClose }: { unit
     } else feedback(right ? 'right' : 'wrong', run);
     if (!retried.current.has(ex)) {
       asked.current++;
-      if (right) setFirstTry((n) => n + 1);
+      if (right && !helped) setFirstTry((n) => n + 1);
       // the item asked: a verse — its word of the lesson (a verse without one is not a word to remember)
       const it = ex.t === 'build' ? (ex.verse ? ex.word : ex.item) : ex.t === 'intro' || ex.t === 'match' ? undefined : ex.item;
       if (it && !(it.key in answers.current)) {
         answers.current[it.key] = right;
-        if (right && Date.now() - shown.current > (ex.t === 'build' ? SLOW_BUILD : SLOW_PICK)) slow.current[it.key] = true;
+        if (right && (helped || Date.now() - shown.current > (ex.t === 'build' ? SLOW_BUILD : SLOW_PICK))) slow.current[it.key] = true;
         if (!right) missed.current.push(it);
       }
     }
@@ -908,12 +933,28 @@ function Lesson({ unit, part, hard, exam, warm, known, adults, onClose }: { unit
     if (!ex || ex.t === 'intro' || ex.t === 'match') return;
     if (ex.t === 'build') {
       const words = built.map((k) => ex.tiles[k]);
+      const right = isRight(ex, words);
+      // a word (not a verse): a wrong try is marked and hinted, the answer not shown — the learner tries again (twice)
+      if (!right && !ex.verse && !exam && tries < 2) {
+        setTries(tries + 1);
+        feedback('wrong');
+        return;
+      }
       setNearly(nearlyRight(ex, words));
-      answer(isRight(ex, words));
+      answer(right, right && tries > 0);
+    } else if (ex.t === 'family') {
+      const right = isRight(ex, built.map((k) => ex.options[k].key));
+      // a wrong gathering is marked and hinted, twice — then the answer
+      if (!right && !exam && tries < 2) {
+        setTries(tries + 1);
+        feedback('wrong');
+        return;
+      }
+      answer(right, right && tries > 0);
     }
     else if (sel != null) answer(isRight(ex, sel));
   };
-  const ready = ex && (ex.t === 'build' ? built.length > 0 : sel != null);
+  const ready = ex && (ex.t === 'build' || ex.t === 'family' ? built.length > 0 : sel != null);
   // the end: a fanfare and confetti — the more, the better the lesson went
   useEffect(() => {
     if (!done) return;
@@ -1059,9 +1100,10 @@ function Lesson({ unit, part, hard, exam, warm, known, adults, onClose }: { unit
         {ex.t === 'intro' && (unit.track === 'forms' ? <FormIntro item={ex.item} /> : <Intro item={ex.item} letter={unit.track === 'abc'} read={unit.track === 'read' ? readKind(unit) : undefined} />)}
         {ex.t === 'pick' && <Pick ex={ex} letter={unit.track === 'abc'} read={unit.track === 'read' ? readKind(unit) : undefined} sel={sel} state={state} onPick={setSel} />}
         {ex.t === 'match' && <Match key={i} pairs={ex.pairs} by={ex.by} onMiss={() => (!exam && setMistakes((n) => n + 1), feedback('wrong'))} onPair={() => feedback('pair')} onDone={(miss) => (pairsAnswered(ex.pairs, miss), answer(true))} />}
-        {ex.t === 'build' && <Build ex={ex} built={built} state={state} onBuilt={setBuilt} />}
+        {ex.t === 'build' && <Build key={i} ex={ex} built={built} state={state} tries={tries} onBuilt={setBuilt} />}
         {ex.t === 'gap' && <Gap ex={ex} sel={sel} state={state} onPick={setSel} />}
         {ex.t === 'root' && <Root ex={ex} sel={sel} state={state} onPick={setSel} />}
+        {ex.t === 'family' && <Family key={i} ex={ex} picked={built} state={state} tries={tries} onPick={setBuilt} />}
         {ex.t === 'find' && <Find ex={ex} sel={sel} state={state} onPick={setSel} />}
         {ex.t === 'prefix' && <PrefixQ ex={ex} sel={sel} state={state} onPick={setSel} />}
         {ex.t === 'base' && <BaseQ ex={ex} sel={sel} state={state} onPick={setSel} />}
@@ -1128,10 +1170,21 @@ function Solution({ ex, t }: { ex: Exercise; t: T }) {
         {!ex.prefix && <> — {ex.item.tr}</>}
       </span>
     );
-  if (ex.t === 'prefix' || ex.t === 'base')
+  if (ex.t === 'family')
+    return (
+      <span className="ln-sol ln-sol-fam">
+        {ex.options.filter((o) => ex.right.includes(o.key)).map((o) => (
+          <span key={o.key}>
+            <RootWord he={o.he} root={ex.root} /> — {o.tr}
+          </span>
+        ))}
+      </span>
+    );
+  const form = ex.t === 'build' ? ex.form : ex.t === 'prefix' || ex.t === 'base' ? ex.form : undefined;
+  if (form)
     return (
       <span className="ln-sol">
-        <FormSplit form={ex.form} /> — {formGloss(ex.item, ex.form)}
+        <FormSplit form={form} /> — {formGloss(ex.item, form)}
       </span>
     );
   const he = ex.t === 'gap' ? ex.item.he : ex.t === 'root' ? ex.item.root! : ex.item.he;
@@ -1235,7 +1288,13 @@ function Intro({ item, letter, read }: { item: Item; letter: boolean; read?: Rea
       <p className="ln-ask">
         <span className="ln-new">{t(letter ? 'ln.newLetter' : 'ln.new')}</span>
       </p>
-      <Prompt item={item} letter={letter} big />
+      {item.family && item.root && rootRoles(clusters(item.he), item.root) ? (
+        <p className="ln-prompt ln-rw-big">
+          <RootWord he={item.he} root={item.root} legend />
+        </p>
+      ) : (
+        <Prompt item={item} letter={letter} big />
+      )}
       <Say item={item} />
       <p className="ln-intro-tr">{item.tr}</p>
       {letter && (
@@ -1256,9 +1315,23 @@ function Intro({ item, letter, read }: { item: Item; letter: boolean; read?: Rea
         <p className="ln-intro-meta">
           {t('ln.rootOf')}{' '}
           <span className="he" lang="he">
-            {item.root}
+            {item.family ? [...item.root].join('־') : item.root}
           </span>
         </p>
+      )}
+      {/* «Семья корня»: the verb's real forms and the other words of the root */}
+      {item.verbs && <VerbForms verbs={item.verbs} root={item.root ?? ''} />}
+      {item.family && item.family.length > 0 && (
+        <div className="ln-family">
+          <p className="ln-family-h">{t('ln.rfFamily')}</p>
+          <ul>
+            {item.family.map((f) => (
+              <li key={f.he}>
+                <RootWord he={f.he} root={item.root ?? ''} /> — {f.tr}
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
       {/* a word is remembered in its sentence: the short verse with it, as it stands in the Tanakh */}
       {item.verse && (
@@ -1272,6 +1345,24 @@ function Intro({ item, letter, read }: { item: Item; letter: boolean; read?: Rea
         </blockquote>
       )}
     </>
+  );
+}
+
+/** «и он сказал: וַיֹּאמֶר · он скажет: יֹאמַר» — the forms as they stand in Tanakh */
+function VerbForms({ verbs, root }: { verbs: [string, string][]; root: string }) {
+  const { t, locale } = useI18n();
+  const lang = locale === 'en' || locale === 'de' ? locale : 'ru';
+  return (
+    <div className="ln-family">
+      <p className="ln-family-h">{t('ln.rfVerbs')}</p>
+      <ul>
+        {verbs.map(([he, code]) => (
+          <li key={he}>
+            <RootWord he={he} root={root} /> — {code === 'past' ? t('ln.rfPast') : VERBS.find((v) => v.code === code)?.tr[lang] ?? ''}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -1393,9 +1484,12 @@ function Match({ pairs, by, onMiss, onPair, onDone }: { pairs: Item[]; by?: 'sou
 }
 
 /** «Соберите слово» / «Расставьте слова»: tap a tile to put it in the line (right to left), tap it there to take it back */
-function Build({ ex, built, state, onBuilt }: { ex: Extract<Exercise, { t: 'build' }>; built: number[]; state: State; onBuilt: (b: number[]) => void }) {
+function Build({ ex, built, state, tries, onBuilt }: { ex: Extract<Exercise, { t: 'build' }>; built: number[]; state: State; tries: number; onBuilt: (b: number[]) => void }) {
   const { t, locale } = useI18n();
   const level = useHebrewLevel();
+  const kind = ex.form ? formKind(ex.item) : ex.roles ? 'root' : 'letters';
+  // after a wrong try: the tiles that stand in a wrong place are marked; the second hint — the first part is put in place
+  const bad = (pos: number) => tries > 0 && state === 'answer' && ex.tiles[built[pos]] !== ex.answer[pos];
   const tile = (k: number) => (
     <>
       <span className="he" lang="he">
@@ -1404,11 +1498,12 @@ function Build({ ex, built, state, onBuilt }: { ex: Extract<Exercise, { t: 'buil
       {level === 'none' && !ex.words && !ex.syl && <small>{letterName(ex.tiles[k][0], locale)}</small>}
     </>
   );
+  const rootLetters = ex.root ? [...ex.root].join('־') : '';
   return (
     <>
-      <p className="ln-ask">{t(ex.verse ? 'ln.q.verse' : ex.syl ? 'ln.q.syl' : ex.words ? 'ln.q.order' : 'ln.q.build')}</p>
+      <p className="ln-ask">{t(ex.verse ? 'ln.q.verse' : ex.syl ? 'ln.q.syl' : ex.words ? 'ln.q.order' : ex.form ? 'ln.q.buildForm' : 'ln.q.build')}</p>
       <p className="ln-tr-big">
-        {ex.item.tr}
+        {ex.form ? formGloss(ex.item, ex.form) : ex.item.tr}
         {ex.item.mean && <small className="ln-ref">{ex.item.mean}</small>}
         {ex.verse && (
           <small className="ln-ref">
@@ -1416,6 +1511,14 @@ function Build({ ex, built, state, onBuilt }: { ex: Extract<Exercise, { t: 'buil
           </small>
         )}
       </p>
+      {ex.root && (
+        <p className="ln-hint">
+          {t('ln.rootOf')}{' '}
+          <span className="he ln-root-tag" lang="he">
+            {rootLetters}
+          </span>
+        </p>
+      )}
       {ex.word && (
         <p className="ln-hint">
           {t('ln.verseWord')}{' '}
@@ -1432,8 +1535,14 @@ function Build({ ex, built, state, onBuilt }: { ex: Extract<Exercise, { t: 'buil
         </div>
       )}
       <div className={`ln-line${ex.words ? ' words' : ''}`} dir="rtl" aria-label={t('ln.line')}>
-        {built.map((k) => (
-          <button key={k} type="button" className="ln-tile" disabled={state !== 'answer'} onClick={() => onBuilt(built.filter((x) => x !== k))}>
+        {built.map((k, pos) => (
+          <button
+            key={k}
+            type="button"
+            className={`ln-tile${bad(pos) ? ' bad' : ''}${state === 'right' && ex.roles ? ` part-${ex.roles[pos]}` : ''}`}
+            disabled={state !== 'answer'}
+            onClick={() => onBuilt(built.filter((x) => x !== k))}
+          >
             {tile(k)}
           </button>
         ))}
@@ -1445,8 +1554,76 @@ function Build({ ex, built, state, onBuilt }: { ex: Extract<Exercise, { t: 'buil
           </button>
         ))}
       </div>
-      <small className="ln-hint">{t('ln.rtl')}</small>
+      {state === 'answer' && tries > 0 ? (
+        <p className="ln-build-hint" role="status">
+          {t('ln.bh.wrong')}{' '}
+          {tries === 1
+            ? kind === 'pf'
+              ? t('ln.bh.pre')
+              : kind === 'sf'
+                ? t('ln.bh.suf')
+                : kind === 'root'
+                  ? t('ln.bh.root', { root: rootLetters })
+                  : t('ln.bh.letters')
+            : <>
+                {t('ln.bh.first')}{' '}
+                <span className="he" lang="he">
+                  {ex.answer[0]}
+                </span>
+              </>}
+        </p>
+      ) : state === 'right' && ex.roles ? (
+        <BuildParts ex={ex} />
+      ) : (
+        <small className="ln-hint">{t('ln.rtl')}</small>
+      )}
     </>
+  );
+}
+
+/** a word built right: what its parts are — the prefix and the word, the stem and the ending (and the word of the dictionary), the root */
+function BuildParts({ ex }: { ex: Extract<Exercise, { t: 'build' }> }) {
+  const { t } = useI18n();
+  const f = ex.form;
+  if (!f)
+    return (
+      <p className="ln-build-parts">
+        <RootWord he={ex.item.he} root={ex.root ?? ''} legend />
+        {t('ln.bh.rootIs')}{' '}
+        <span className="he ln-root-tag" lang="he">
+          {[...(ex.root ?? '')].join('־')}
+        </span>{' '}
+        — {t('ln.bh.rootNote')}
+      </p>
+    );
+  const pre = ex.roles?.[0] === 'pre';
+  return (
+    <p className="ln-build-parts">
+      <FormSplit form={f} /> ={' '}
+      {pre ? (
+        <>
+          <b className="he" lang="he">
+            {ex.answer.slice(0, -1).join(' + ')}
+          </b>{' '}
+          {ex.item.tr} +{' '}
+          <span className="he" lang="he">
+            {f.base}
+          </span>{' '}
+          «{f.tr.split(/[,;]/)[0]}»
+        </>
+      ) : (
+        <>
+          <span className="he" lang="he">
+            {f.base}
+          </span>{' '}
+          «{f.tr.split(/[,;]/)[0]}» +{' '}
+          <b className="he" lang="he">
+            {ex.answer[1]}
+          </b>{' '}
+          {ex.item.tr}
+        </>
+      )}
+    </p>
   );
 }
 
@@ -1504,6 +1681,114 @@ function Root({ ex, sel, state, onPick }: { ex: Extract<Exercise, { t: 'root' }>
           );
         })}
       </div>
+    </>
+  );
+}
+
+/**
+ * A word as a construction (владелец, 16.12.2026: «корень — жирно чёрным, все изменения цветные: огласовки, приставки,
+ * окончания»): the root's letters bold black; the vowel points, the letters before the root, after it and between its
+ * letters — each in its colour. The root not seen in the word (לָלֶכֶת) — the word plain. `legend` — what the colours are.
+ */
+function RootWord({ he, root, legend }: { he: string; root: string; legend?: boolean }) {
+  const { t } = useI18n();
+  const cs = clusters(he);
+  const roles = root ? rootRoles(cs, root) : undefined;
+  if (!roles)
+    return (
+      <span className="he" lang="he">
+        {he}
+      </span>
+    );
+  const first = roles.indexOf('root');
+  const last = roles.lastIndexOf('root');
+  const kinds = cs.map((_, k) => (roles[k] === 'root' ? 'root' : k < first ? 'pre' : k > last ? 'suf' : 'mid'));
+  const used = new Set<string>(kinds);
+  const word = (
+    <span className="rw he" lang="he" dir="rtl">
+      {cs.map((c, k) => {
+        // the shin / sin dot belongs to the letter; the vowel points and the dagesh — a change, in colour
+        const dots = c.slice(1).replace(/[^\u05C1\u05C2]/g, '');
+        const marks = c.slice(1).replace(/[\u05C1\u05C2]/g, '');
+        if (marks) used.add('v');
+        return (
+          <span key={k} className="rw-c">
+            <span className={`rw-${kinds[k]}`}>{c[0] + dots}</span>
+            {marks && <span className="rw-v">{marks}</span>}
+          </span>
+        );
+      })}
+    </span>
+  );
+  if (!legend) return word;
+  return (
+    <span className="rw-box">
+      {word}
+      <span className="rw-legend">
+        {(['root', 'v', 'pre', 'mid', 'suf'] as const)
+          .filter((k) => used.has(k))
+          .map((k) => (
+            <span key={k} className={`rw-key rw-k-${k}`}>
+              {t(`ln.rw.${k}`)}
+            </span>
+          ))}
+      </span>
+    </span>
+  );
+}
+
+/**
+ * «Соберите все слова с корнем …»: tap the words; a wrong try — the words of another root among the chosen ones red, a hint;
+ * after the answer — every word as a construction, with its translation.
+ */
+function Family({ ex, picked, state, tries, onPick }: { ex: Extract<Exercise, { t: 'family' }>; picked: number[]; state: State; tries: number; onPick: (b: number[]) => void }) {
+  const { t } = useI18n();
+  const rootLetters = [...ex.root].join('־');
+  const wrongPicked = picked.some((k) => !ex.right.includes(ex.options[k].key));
+  return (
+    <>
+      <p className="ln-ask">{t('ln.q.family')}</p>
+      <p className="ln-fam-root he" lang="he">
+        {rootLetters}
+      </p>
+      <div className="ln-fam">
+        {ex.options.map((o, k) => {
+          const on = picked.includes(k);
+          const right = ex.right.includes(o.key);
+          const mark =
+            state === 'answer'
+              ? on ? (tries > 0 && !right ? ' wrong shake' : ' sel') : ''
+              : right ? (on ? ' right' : ' missed') : on ? ' wrong' : '';
+          return (
+            <button
+              key={o.key}
+              type="button"
+              className={`ln-opt ln-fam-w${mark}`}
+              disabled={state !== 'answer'}
+              aria-pressed={on}
+              onClick={() => onPick(on ? picked.filter((x) => x !== k) : [...picked, k])}
+            >
+              {state === 'answer' ? (
+                <span className="he" lang="he">
+                  {o.he}
+                </span>
+              ) : (
+                <>
+                  {right ? <RootWord he={o.he} root={ex.root} /> : <span className="he" lang="he">{o.he}</span>}
+                  <small>{o.tr}</small>
+                </>
+              )}
+            </button>
+          );
+        })}
+      </div>
+      {state === 'answer' && tries > 0 ? (
+        <p className="ln-build-hint" role="status">
+          {wrongPicked ? t('ln.fam.other') : t('ln.fam.more')} {tries > 1 && t('ln.fam.look', { root: rootLetters })}
+        </p>
+      ) : (
+        state === 'answer' && <small className="ln-hint">{t('ln.fam.hint')}</small>
+      )}
     </>
   );
 }

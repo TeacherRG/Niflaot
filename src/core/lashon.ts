@@ -28,6 +28,7 @@ import type { Lesson } from '../lessons/types';
 import { BOOKS } from './tanakhCycle';
 import { VALUES } from './gematria';
 import { WORD_GROUPS } from './wordGroups';
+import { FAMILIES_PER_UNIT, ROOT_FAMILIES } from './rootFamilies';
 import { ALEPH_BET, FINAL_FORMS, FINALS, LOOKALIKES, letterName, letterSound } from './letterNames';
 import { markStudied } from './habit';
 import { earn } from './coins';
@@ -58,6 +59,9 @@ export interface Item {
   noTanakh?: boolean;
   /** «Формы» → «Приставки» (src/core/lashonForms.ts): настоящие формы с этой приставкой */
   forms?: PForm[];
+  /** «Семья корня»: другие слова того же корня (иврит и перевод) и настоящие формы глагола — [форма, код VERBS] */
+  family?: { he: string; tr: string }[];
+  verbs?: [string, string][];
 }
 export interface Verse {
   /** слова стиха на иврите (слова через макаф — одна плитка), без ׃ */
@@ -287,6 +291,54 @@ export function groupUnits(dict: Dict, verse: (id: string) => Verse | undefined 
   return units.filter((u) => u.items.length >= 6);
 }
 
+/** the key of a «Семья корня» word in the course store: `rf:<номер>` — the stage teaches the family even when the word is known */
+export const RF = 'rf:';
+/** the number of the word in «Мои слова» */
+export const deckId = (key: string) => (key.startsWith(RF) ? key.slice(RF.length) : key);
+/** the last stage of the adults' words — «Семья корня» */
+export const ROOT_STAGE = 200;
+/** the codes of the real verb forms shown on the card of a verb (forms.json `vforms`) */
+const FAMILY_VERBS = ['w3m', 'i3m'] as const;
+
+/**
+ * «Семья корня» (src/core/rootFamilies.ts): a unit — 3 families of the most frequent roots; a word — with the root (for
+ * «Соберите слово» the root's letters light up), the other words of its family, and a verb — its real forms in Tanakh.
+ */
+export function rootUnits(
+  dict: Dict,
+  verse: (id: string) => Verse | undefined = () => undefined,
+  vforms: Record<string, [string, string, ...unknown[]][]> = {},
+): Unit[] {
+  const byId = new Map(dict.words.map((w) => [w.id, w]));
+  const fams = ROOT_FAMILIES.map((f) => ({
+    root: f.root,
+    words: f.ids.map((id) => byId.get(id)).filter((w): w is NonNullable<typeof w> => !!w && !!dict.tr[w.id]),
+  })).filter((f) => f.words.length >= 2);
+  const all: Item[] = [];
+  const units: Unit[] = [];
+  for (let g = 0; g < fams.length; ) {
+    // a short tail goes to the last unit: no unit of one family
+    const end = fams.length - (g + FAMILIES_PER_UNIT) < FAMILIES_PER_UNIT ? fams.length : g + FAMILIES_PER_UNIT;
+    const items = fams.slice(g, (g = end)).flatMap((f) =>
+      f.words.map((w): Item => {
+        const verbs: [string, string][] = FAMILY_VERBS.flatMap((code) => (vforms[code] ?? []).filter((x) => x[1] === w.id).map((x): [string, string] => [x[0], code]));
+        // the verb's headword — «он …» of the past (כָּתַב): the root is seen in it even when the infinitive hides it (לָלֶכֶת)
+        if (w.pos?.startsWith('v') && w.he !== headOf(w)) verbs.unshift([w.he, 'past']);
+        return {
+          key: RF + w.id, he: headOf(w), tr: dict.tr[w.id], root: f.root, verse: verse(w.id),
+          family: f.words.filter((x) => x !== w).map((x) => ({ he: headOf(x), tr: dict.tr[x.id] })),
+          ...(verbs.length ? { verbs } : {}),
+          ...(notInTanakh(w) ? { noTanakh: true } : {}),
+        };
+      }),
+    );
+    all.push(...items);
+    units.push({ id: `rf-${units.length + 1}`, track: 'words', n: units.length + 1, items, size: 5, stage: ROOT_STAGE, pool: [] });
+  }
+  units.forEach((u) => (u.pool = [...u.items, ...all.filter((x) => !u.items.includes(x))]));
+  return units;
+}
+
 // ——— the exercises ———
 
 /** a translation or a word to compare: no quotes, brackets, punctuation, vowel points or case */
@@ -312,6 +364,7 @@ export function alike(a: { tr: string; he: string }, b: { tr: string; he: string
 }
 
 /** `hear` — letters: the name is said aloud, pick the letter (no voice on the device — the name is shown) */
+export type PartRole = 'root' | 'other' | 'pre' | 'base' | 'suf';
 export type Ask = 'tr' | 'he' | 'value' | 'sound' | 'look' | 'hear';
 export type Exercise =
   /** a new word or letter: just look (and «Дальше») */
@@ -321,11 +374,20 @@ export type Exercise =
   /** tap the pairs: Hebrew ↔ translation (letters: ↔ the name; `by: 'sound'` — ↔ the sound); a tap on the Hebrew says it */
   | { t: 'match'; pairs: Item[]; by?: 'sound' }
   /** put the letters (or the words of a phrase / of a verse — `verse`; the syllables of a word — `syl`) in order; `tiles` — shuffled, with one or two extra */
-  | { t: 'build'; item: Item; words: boolean; answer: string[]; tiles: string[]; verse?: Verse; word?: Item; syl?: boolean }
+  | {
+      t: 'build'; item: Item; words: boolean; answer: string[]; tiles: string[]; verse?: Verse; word?: Item; syl?: boolean;
+      /**
+       * «Собери слово» — как устроено слово (владелец, 16.12.2026): у частей `answer` — их роль: буквы корня (`root`, слово с
+       * корнем словаря), приставка и слово после неё (`pre` / `base`, ступень «Приставки»), основа и окончание (`base` / `suf`, «Окончания»)
+       */
+      roles?: PartRole[]; root?: string; form?: PForm;
+    }
   /** one letter of the word hidden — pick it */
   | { t: 'gap'; item: Item; at: number; parts: string[]; options: string[] }
   /** adults: the root of the word */
   | { t: 'root'; item: Item; options: string[] }
+  /** «Семья корня»: tap all the words of the root `root` among the words of other roots; `right` — their keys */
+  | { t: 'family'; item: Item; root: string; options: Item[]; right: string[] }
   /**
    * «Найди в стихе»: tap the word of the lesson in a real verse, in the form it stands there (owner, 28.11.2026: the card shows
    * לָבוֹא, the verse — יָבֹאוּ); «Формы» — a word with this prefix. `right` — the words that count.
@@ -405,7 +467,56 @@ function build(item: Item, unit: Unit): Exercise | null {
   const answer = clusters(item.he);
   const bases = new Set(answer.map((c) => c[0]));
   const extra = [...new Set(shuffle(unit.pool.flatMap((w) => clusters(w.he))).filter((c) => !bases.has(c[0])))].slice(0, 2);
-  return { t: 'build', item, words: false, answer, tiles: shuffle([...answer, ...extra]) };
+  const roles = unit.track === 'words' && item.root ? rootRoles(answer, item.root) : undefined;
+  return { t: 'build', item, words: false, answer, tiles: shuffle([...answer, ...extra]), ...(roles ? { roles, root: item.root } : {}) };
+}
+
+/** a final letter as the plain one (ך → כ): a root is written with the plain letters */
+const plain = (c: string) => ({ ך: 'כ', ם: 'מ', ן: 'נ', ף: 'פ', ץ: 'צ' })[c] ?? c;
+/**
+ * Which letters of the word are its root (the dictionary's root, BDB — its letters stand in the word in order): matched from the
+ * end, so that a ל of the infinitive (לִשְׁלֹחַ) is not taken for the root's; no match — no roles (the word is built as before).
+ */
+export function rootRoles(parts: string[], root: string): PartRole[] | undefined {
+  const r = [...root.replace(/[^א-ת]/g, '')].map(plain);
+  if (r.length < 2) return undefined;
+  const roles: PartRole[] = parts.map(() => 'other');
+  let k = r.length - 1;
+  for (let i = parts.length - 1; i >= 0 && k >= 0; i--) if (plain(parts[i][0]) === r[k]) (roles[i] = 'root'), k--;
+  return k < 0 ? roles : undefined;
+}
+
+/**
+ * «Собери слово» на ступенях «Приставки» и «Окончания» (владелец, 16.12.2026): настоящая форма Пророков и Писаний из её частей —
+ * приставка (у пары — каждая буква отдельно) и слово целиком, или основа и окончание; лишние плитки — приставки / окончания той же
+ * ступени. Одна тема — одно задание: глаголы, предлоги и биньяны так не собираются.
+ */
+export function buildForm(item: Item, unit: Unit, form = formOf(item)): Exercise | null {
+  const kind = item.key.slice(0, 2);
+  if (!form || (kind !== 'pf' && kind !== 'sf') || !tileable(form.he)) return null;
+  const cs = clusters(form.he);
+  const split = (f: PForm) => {
+    const c = clusters(f.he);
+    if (kind === 'pf') return f.pre > 0 && f.pre < c.length ? { parts: [...c.slice(0, f.pre), c.slice(f.pre).join('')], roles: [...c.slice(0, f.pre).map((): PartRole => 'pre'), 'base' as PartRole] } : null;
+    const n = f.suf ?? 0;
+    return n > 0 && n < c.length ? { parts: [c.slice(0, -n).join(''), c.slice(-n).join('')], roles: ['base', 'suf'] as PartRole[] } : null;
+  };
+  const me = split(form);
+  if (!me || cs.length < 2) return null;
+  // the wrong tiles: the prefixes / endings of the other items of the step, as their real forms have them
+  const mine = new Set(me.parts.map(letters));
+  const extra: string[] = [];
+  for (const it of shuffle(unit.pool)) {
+    if (extra.length >= 2) break;
+    if (it.key === item.key || it.key.slice(0, 2) !== kind) continue;
+    const f = it.forms?.length ? shuffle(it.forms)[0] : undefined;
+    const o = f && split(f);
+    if (!o) continue;
+    const piece = kind === 'pf' ? o.parts[0] : o.parts[1];
+    if (!mine.has(letters(piece)) && !extra.some((x) => letters(x) === letters(piece))) extra.push(piece);
+  }
+  if (!extra.length) return null;
+  return { t: 'build', item, words: false, answer: me.parts, tiles: shuffle([...me.parts, ...extra]), roles: me.roles, form };
 }
 
 /** a letter that looks like `c` (or any other), keeping c's vowel points */
@@ -502,16 +613,16 @@ function formsDrill(unit: Unit, level: number): Exercise[] {
   const out: (Exercise | null)[] = [];
   if (level <= 1) {
     const seen = unit.seen && new Set(unit.seen);
-    unit.items.forEach((it) => {
+    unit.items.forEach((it, i) => {
       const u = seen ? { ...unit, seen: new Set(seen.add(it.key)) } : unit;
-      out.push({ t: 'intro', item: it }, prefixEx(it, u) ?? pick(it, u, 'tr'), baseEx(it, u));
+      out.push({ t: 'intro', item: it }, prefixEx(it, u) ?? pick(it, u, 'tr'), (i % 2 ? buildForm(it, u) : null) ?? baseEx(it, u));
     });
     out.push(match(unit));
     // a unit of six (…תֶּם joined the past) — one verse, else the lesson is longer than 20
     for (const it of shuffle(unit.items).slice(0, unit.items.length > 5 ? 1 : 2)) out.push(findPrefix(it, unit));
     return out.filter((x): x is Exercise => !!x);
   }
-  const kinds: ((it: Item) => Exercise | null)[] = [(it) => prefixEx(it, unit), (it) => baseEx(it, unit), (it) => findPrefix(it, unit), (it) => pick(it, unit, 'he')];
+  const kinds: ((it: Item) => Exercise | null)[] = [(it) => prefixEx(it, unit), (it) => buildForm(it, unit) ?? baseEx(it, unit), (it) => findPrefix(it, unit), (it) => pick(it, unit, 'he')];
   let k = level >= 3 ? 1 : 0;
   for (const it of shuffle(unit.items)) out.push(kinds[k++ % kinds.length](it) ?? pick(it, unit, 'tr'));
   // a unit of three prefixes (מ כ ש) — round again until the lesson is long enough
@@ -544,6 +655,35 @@ export function makeLesson(unit: Unit, part: Item[] | null, hard = false, warm: 
   return [...warmUp(u, warm), ...lessonBody(u, part, hard)];
 }
 function lessonBody(unit: Unit, part: Item[] | null, hard: boolean): Exercise[] {
+  const ex = lessonCore(unit, part, hard);
+  // «Семья корня»: at the end — gather all the words of a root met so far (the lesson's and the earlier ones of the unit)
+  if (unit.id.startsWith('rf-')) {
+    const upTo = part?.length ? unit.items.slice(0, unit.items.indexOf(part.at(-1)!) + 1) : unit.items;
+    const roots = [...new Set((part?.length ? part : shuffle(unit.items)).map((x) => x.root!))].slice(0, part?.length ? 2 : 1);
+    for (const r of roots) {
+      const f = familyEx(r, upTo.filter((x) => x.root === r), unit);
+      // a lesson stays within 20 exercises, with «Повторим» before it
+      if (f && ex.length + WARM < 20) ex.push(f);
+    }
+  }
+  return ex;
+}
+/**
+ * «Соберите все слова с корнем …» (владелец, 16.12.2026: «интерактивный конструктор — собери все слова с этим корнем»): the
+ * words of the root met so far and words of other roots, the closest first — ones that share a letter of the root.
+ */
+export function familyEx(root: string, members: Item[], unit: Unit): Exercise | null {
+  if (members.length < 2) return null;
+  const rl = new Set([...root].map(plain));
+  const shares = (x: Item) => clusters(x.he).filter((c) => rl.has(plain(c[0]))).length;
+  const others = shuffle(unit.pool.filter((x) => x.root && x.root !== root && !members.some((m) => alike(m, x))))
+    .sort((a, b) => shares(b) - shares(a))
+    .filter((x, i, xs) => xs.findIndex((y) => core(y.he) === core(x.he)) === i)
+    .slice(0, Math.max(3, 6 - members.length));
+  if (others.length < 2) return null;
+  return { t: 'family', item: members[0], root, options: shuffle([...members, ...others]), right: members.map((x) => x.key) };
+}
+function lessonCore(unit: Unit, part: Item[] | null, hard: boolean): Exercise[] {
   if (part?.length) {
     const ex = drill({ ...unit, items: part }, 1);
     // one verse with a new word — unless the lesson is already long (a short remainder joined it)
@@ -685,6 +825,8 @@ export function isRight(ex: Exercise, answer: string[] | string): boolean {
       return answer === ex.parts[ex.at];
     case 'root':
       return answer === ex.item.root;
+    case 'family':
+      return Array.isArray(answer) && answer.length === ex.right.length && ex.right.every((k) => answer.includes(k));
     case 'find':
       return typeof answer === 'string' && ex.right.includes(Number(answer));
     case 'prefix':
