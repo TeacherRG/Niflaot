@@ -6594,3 +6594,17 @@ html.ln-roots-on{overflow:hidden}
 .kp-hint-x{flex:none;margin-inline-start:auto;width:28px;height:28px;border:0;border-radius:50%;background:none;color:var(--muted);font-size:18px;line-height:1;cursor:pointer;position:relative}
 .kp-hint-x::before{content:"";position:absolute;inset:-8px}
 @media print{html.rd-hide .top,html.rd-hide .tabbar{transform:none}}
+
+/* «Два столбца»: всё место экрана — левому столбцу шрифт подбирает src/core/fitColumns.ts; когда в нём и транслит, и перевод,
+   он шире (владелец, 16.12.2026: «в столбцах главное — чтобы было использовано всё пространство экрана») */
+.sd-cols,.rd-cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.sd-cols:has(.sd-col-tr):has(.sd-col-gl),.rd-cols:has(.rd-col-tr):has(.rd-col-gl){grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+@media (max-width:640px){.shacharit-page .sd-cols .sd-col-tr,.rd-cols .rd-col-tr{hyphens:auto;-webkit-hyphens:auto}}
+/* под каждым словом иврит всегда крупнее (владелец, 16.12.2026), но транслит и перевод — не мельче 12 px (дизайн-кодекс) */
+.sd-v.shacharit-hebig .shacharit-word-tr,.sd-v.shacharit-hebig .shacharit-word-gl,.sd-v.shacharit-hebig .shacharit-word>.shacharit-word-gl{font-size:max(12px,.7em)}
+.sd-v.shacharit-hebig .shacharit-duo .sd-gl-m,.sd-v.shacharit-hebig .shacharit-duo .sd-gl-l,.sd-v.shacharit-hebig .shacharit-duo .sd-gl-xl{font-size:max(12px,.56em)}
+.rd-hebig .rd-tr-w{font-size:max(12px,.72em)}
+.rd-hebig .rd-gl-w{font-size:max(12px,.74em)}
+.rd-hebig .rd-gl-w.rd-gl-m{font-size:max(12px,.64em)}
+.rd-hebig .rd-gl-w.rd-gl-l{font-size:max(12px,.56em)}
+.rd-hebig .rd-gl-w.rd-gl-xl{font-size:max(12px,.48em)}

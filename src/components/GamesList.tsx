@@ -53,6 +53,8 @@ export function useGames(): GameItem[] {
     { href: '#/ladder', name: t('wl.title'), he: 'סֻלַּם מִלִּים', icon: '🪜', sub: t(wl.today ? (wl.won ? 'home.wlWon' : 'home.wlLost') : 'home.wlNew'), done: wl.today, menorah: null, need: 'reads' },
     { href: '#/melt', name: t('ml.title'), he: 'בְּעַל פֶּה', icon: '📜', sub: ml.due ? t('home.mlDue', { n: ml.due }) : ml.learned ? t('home.mlDone', { n: ml.learned }) : t('home.mlNew'), done: ml.today && !ml.due, menorah: null, need: 'letters' },
     { href: '#/chain', name: t('ch.title'), he: 'שַׁרְשֶׁרֶת', icon: '🔗', sub: chn.due ? t('home.chDue', { n: chn.due }) : chn.learned ? t('home.chDone', { n: chn.learned }) : t('home.chNew'), done: chn.today && !chn.due, menorah: null, need: 'letters' },
+    // «Морфемная змейка» из «Шорашим» (владелец, 16.12.2026: «змейка — плитку в разделе игр»): открывает вкладку и сразу игру
+    { href: '#/lashon/snake', name: t('snk.title'), he: 'נָחָשׁ', icon: '🐍', sub: t('snk.tileSub'), done: false, menorah: null, need: 'letters' },
   ];
   // серия по каждой игре (src/core/gameStreak.ts); у дрейдла — нет
   return items.map((g) => {

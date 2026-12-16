@@ -283,7 +283,7 @@ html.snk-on, html.snk-on body { overflow: hidden; }
 .snk-board { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; touch-action: none; }
 .snk-board canvas { display: block; border-radius: 12px; box-shadow: 0 0 0 2px #C9D9B8, 0 2px 8px #0000001a; }
 .snk-board.paused canvas { opacity: .5; }
-.snk-wait { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(86%, 22rem); text-align: center;
+.snk-wait { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); width: min(86%, 22rem); text-align: center;
   background: #1F2421e6; color: #fff; font-size: 16px; font-weight: 700; line-height: 1.35; padding: 14px 16px; border-radius: 14px; pointer-events: none; }
 .snk-pad { display: grid; grid-template-columns: repeat(3, 64px); grid-template-rows: repeat(2, 52px); gap: 6px; justify-content: center; }
 .snk-key { border-radius: 14px; background: #fff; border: 1px solid #D9D4C7; box-shadow: 0 3px 0 #D9D4C7; font-size: 22px; font-weight: 900; color: #1F2421; touch-action: manipulation; }

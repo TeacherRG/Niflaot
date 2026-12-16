@@ -2,6 +2,7 @@ import '@fontsource/frank-ruhl-libre/400.css';
 import '@fontsource/noto-serif-hebrew/hebrew-400.css';
 import { useKeepAwake } from '../core/keepAwake';
 import { useHideChromeOnScroll } from '../core/readingChrome';
+import { useFitColumns } from '../core/fitColumns';
 import { Fragment, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { loadView, saveView, stripTaamim, type View } from '../core/reading';
 import { translitSiddurToken, type TrLang as TranslitLang } from '../core/tehillimTranslit';
@@ -852,6 +853,7 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
   const [hl, setHl] = useState<'stopped' | 'playing' | 'paused'>('stopped');
   useKeepAwake(hl === 'playing');
   useHideChromeOnScroll();
+  useFitColumns(readerRef, view.cols, [view.size, view.tr, view.glossLang, view.pron, view.taamim, prayer]);
   const [rate, setRate] = useState(1);
   const remainingMs = useRef<number | null>(null);
   const deadline = useRef(0);
