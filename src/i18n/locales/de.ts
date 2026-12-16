@@ -3118,6 +3118,7 @@ const de: Messages = {
   'ln.q.hear': "Welchen Buchstaben hörst du?",
   'ln.q.matchSound': "Finde die Paare: Buchstabe — Laut",
   'ln.matchSay': "Tipp auf einen Buchstaben — du hörst seinen Namen",
+  'ln.matchSayWord': "Tipp auf ein hebräisches Wort — du hörst es",
   'ln.hearAgain': "Noch einmal hören",
   'ln.q.build': "Bau das Wort aus Buchstaben",
   'ln.q.buildForm': "Bau das Wort aus seinen Teilen",

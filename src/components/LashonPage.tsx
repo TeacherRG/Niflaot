@@ -76,6 +76,7 @@ import {
   type Status,
   dayNo,
   core,
+  TANAKH_ARAM_STAGE,
 } from '../core/lashon';
 
 type T = ReturnType<typeof useI18n>['t'];
@@ -199,7 +200,7 @@ export function LashonPage() {
   // before it — «Повторим»: the hard and the longest not seen of the earlier lessons of the track (spaced, mixed retrieval);
   // a review starts with the hard and the old ones of the unit itself
   // «Чтение»: only the same kind — the vowel points, the syllables or the words (a name of a sign is not «how it is read»)
-  const trackItems = (u: Unit) => (u.track === 'abc' ? abc : u.track === 'read' ? read.filter((x) => readKind(x) === readKind(u)) : u.track === 'forms' ? forms : words).flatMap((x) => x.items);
+  const trackItems = (u: Unit) => (u.track === 'abc' ? abc : u.track === 'read' ? read.filter((x) => readKind(x) === readKind(u)) : u.track === 'forms' ? forms : words.filter((x) => (x.stage === TANAKH_ARAM_STAGE) === (u.stage === TANAKH_ARAM_STAGE))).flatMap((x) => x.items);
   const start = (unit: Unit) => {
     const part = nextPart(unit, store, knownOf(unit));
     const warm = dueItems(trackItems(unit), store, WARM, part.length ? part : unit.items);
@@ -1464,7 +1465,7 @@ function Match({ pairs, by, onMiss, onPair, onDone }: { pairs: Item[]; by?: 'sou
   return (
     <>
       <p className="ln-ask">{t(by === 'sound' ? 'ln.q.matchSound' : 'ln.q.match')}</p>
-      {can && <p className="ln-hint">{t('ln.matchSay')}</p>}
+      {can && <p className="ln-hint">{t(pairs.every((p) => /^[\u0590-\u05ff]+$/.test(p.key)) ? 'ln.matchSay' : 'ln.matchSayWord')}</p>}
       <div className="ln-match">
         <div>
           {left.map((x) => (

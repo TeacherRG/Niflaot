@@ -399,6 +399,8 @@ for (const [w, want] of [
       const a = u.items.filter((x) => aram.has(x.key)).length;
       if (i < firstAram && a) err(`уроки: арамейское слово в ${u.id}`);
       if (i >= firstAram && (a !== u.items.length || u.stage !== 6)) err(`уроки: ${u.id} — в арамейской части не только арамейские слова`);
+      // варианты ответов и пары — тоже не вперемешку (владелец, 16.12.2026: «не путать арамейский с ивритом»)
+      if (u.pool.some((x) => aram.has(x.key) !== (u.stage === 6))) err(`уроки: ${u.id} — в вариантах ответа ${u.stage === 6 ? 'ивритское' : 'арамейское'} слово`);
     });
   }
   const first = nextPart(tu[0], readCourse(), none);
