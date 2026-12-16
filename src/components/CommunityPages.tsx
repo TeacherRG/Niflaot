@@ -107,6 +107,7 @@ export function UsersPage({ token }: { token: string }) {
                 <div><b className="num">{data.active[30]}</b><span>за 30 дней</span></div>
               </div>
               <ul className="us-list">
+                {typeof data.learners === 'number' && <li>Учеников всего (устройств, открывших сайт; GoatCounter «new-device», с 04.11.2026) — <b>{data.learners}</b></li>}
                 <li>Новых: за сутки — <b>{data.joined[1]}</b>, за 7 дней — <b>{data.joined[7]}</b>, за 30 дней — <b>{data.joined[30]}</b></li>
                 <li>14+ — <b>{data.adults}</b>, дети с согласием родителя — <b>{data.children}</b>, ждут согласия — <b>{data.pending}</b></li>
                 <li>Сохраняют прогресс на сервере — <b>{data.withProgress}</b></li>

@@ -10,7 +10,7 @@
  */
 import { LESSONS } from '../src/lessons';
 import { torahWords } from '../src/core/torahWords';
-import { abcUnits, alike, clusters, core, isRight, nearlyRight, finishLesson, isDone, isOpen, makeExam, makeLesson, newItems, nextPart, passExam, readCourse, EXAM_ITEMS, dueItems, weakItems, weakUnit, dayNo, SPACING, WARM, type CourseStore, torahVerses, verseOf, VERSE_MAX, VERSE_MAX_KIDS, VERSE_MIN, type Item, type Known, tanakhUnits, torahUnits, groupUnits, WORD_GROUPS, type Exercise, type Unit } from '../src/core/lashon';
+import { abcUnits, statusOf, statusCount, gapOf, MASTERED, STRONG_MAX, alike, clusters, core, isRight, nearlyRight, finishLesson, isDone, isOpen, makeExam, makeLesson, newItems, nextPart, passExam, readCourse, EXAM_ITEMS, dueItems, weakItems, weakUnit, dayNo, SPACING, WARM, type CourseStore, torahVerses, verseOf, VERSE_MAX, VERSE_MAX_KIDS, VERSE_MIN, type Item, type Known, tanakhUnits, torahUnits, groupUnits, WORD_GROUPS, type Exercise, type Unit } from '../src/core/lashon';
 import { exampleOf, type Dict, type Word } from '../src/core/words';
 import { readWordUnits, syllableUnits, syllables, vowelUnits, TRANSLIT_WORDS } from '../src/core/lashonRead';
 import { readFileSync } from 'node:fs';
@@ -378,7 +378,7 @@ const m = mergeSnapshots(
   { 'niflaot:lashon': JSON.stringify({ s: { 'א': 1, 'ב': 20750 }, r: { 'abc-1': 2, 't-1': 1 }, xp: { '2026-10-25': 20 }, w: { 'ב': 1 } }) },
   { 'niflaot:lashon': JSON.stringify({ s: { '559': 1, 'ב': 20752 }, r: { 'abc-1': 1, 't-2': 2 }, xp: { '2026-10-25': 10, '2026-10-24': 15 } }) },
 );
-if (m['niflaot:lashon'] !== JSON.stringify({ s: { 'א': 1, 'ב': 20752, '559': 1 }, r: { 'abc-1': 2, 't-1': 1, 't-2': 2 }, xp: { '2026-10-25': 20, '2026-10-24': 15 }, w: { 'ב': 1 } })) err(`слияние «Святой язык»: ${m['niflaot:lashon']}`);
+if (m['niflaot:lashon'] !== JSON.stringify({ s: { 'א': 1, 'ב': 20752, '559': 1 }, r: { 'abc-1': 2, 't-1': 1, 't-2': 2 }, xp: { '2026-10-25': 20, '2026-10-24': 15 }, w: { 'ב': 1 }, k: {} })) err(`слияние «Святой язык»: ${m['niflaot:lashon']}`);
 
 // повторение с интервалами и «Трудные»: ошибка запоминается, верный ответ её снимает; отвеченное сегодня — не раньше чем через SPACING дня
 {
@@ -399,6 +399,38 @@ if (m['niflaot:lashon'] !== JSON.stringify({ s: { 'א': 1, 'ב': 20752, '559': 1
   finishLesson(weakUnit('abc', [a], u.items), null, 10, { [a.key]: true });
   s = readCourse();
   if (s.w[a.key] || s.r[u.id] || Object.keys(s.r).length) err(`«Трудные»: верный ответ не снял ошибку или урок засчитан как повторение юнита: ${JSON.stringify(s)}`);
+}
+
+// сила и статусы (владелец, 15.12.2026): верно и быстро — сила +1 и интервал длиннее; верно, но медленно — сила та же; ошибка — 0;
+// «освоено» — MASTERED верных подряд; статусы и интервалы — по силе
+{
+  const { remember } = await import('../src/core/lashonStore');
+  const st: CourseStore = { s: {}, r: {}, xp: {}, w: {}, k: {} };
+  const d0 = dayNo();
+  remember(st, { x: true }, d0);
+  if (statusOf(st, 'x') !== 'learning' || statusOf(st, 'y') !== 'new') err(`статусы: после первого ответа ${statusOf(st, 'x')}`);
+  remember(st, { x: true }, d0, { x: true });
+  if (st.k.x !== 1) err(`скорость: медленный верный ответ изменил силу: ${st.k.x}`);
+  for (let k = 0; k < MASTERED; k++) remember(st, { x: true }, d0);
+  if (statusOf(st, 'x') !== 'mastered' || st.k.x !== STRONG_MAX) err(`статусы: после ${MASTERED + 1} верных — ${statusOf(st, 'x')}, сила ${st.k.x}`);
+  const it = { key: 'x' } as Item;
+  if (dueItems([it], st, 1, [], d0 + 10).length || !dueItems([it], st, 1, [], d0 + gapOf(st, 'x')).length) err('интервалы: освоенное слово вернулось раньше срока или не вернулось');
+  remember(st, { x: false }, d0);
+  if (statusOf(st, 'x') !== 'practice' || st.k.x) err(`статусы: ошибка не сбросила силу: ${statusOf(st, 'x')}`);
+  if (!dueItems([it], st, 1, [], d0).length) err('интервалы: ошибка не вернула слово сразу');
+  const c = statusCount([it, it, { key: 'z' } as Item], st);
+  if (c.practice !== 1 || c.new !== 1) err(`статусы: подсчёт ${JSON.stringify(c)}`);
+  const merged = JSON.parse(mergeSnapshots({ 'niflaot:lashon': JSON.stringify({ s: {}, r: {}, xp: {}, w: {}, k: { a: 3 } }) }, { 'niflaot:lashon': JSON.stringify({ s: {}, r: {}, xp: {}, w: {}, k: { a: 1, b: 2 } }) })['niflaot:lashon']);
+  if (merged.k.a !== 3 || merged.k.b !== 2) err(`слияние силы: ${JSON.stringify(merged.k)}`);
+}
+
+// «Читать Танах» по уровню: уровень — самый трудный, где есть целое занятие, иначе самый лёгкий, где хоть что-то есть
+{
+  const { levelFor, READ_LEVELS, READ_SESSION } = await import('../src/core/readYourself');
+  const v = (share: number) => ({ share }) as never;
+  if (levelFor(Array.from({ length: READ_SESSION }, () => v(1))) !== 1) err('«Читать Танах»: все стихи знакомы — уровень не 100 %');
+  if (levelFor([v(1), ...Array.from({ length: READ_SESSION }, () => v(0.85))]) !== 0.8) err('«Читать Танах»: уровень 80 % не выбран');
+  if (levelFor([v(0.7)]) !== READ_LEVELS.at(-1)) err('«Читать Танах»: один стих 70 % — не самый лёгкий уровень');
 }
 
 // связь «Святой язык — уроки» ↔ «Мои слова» (владелец, 02.11.2026): ответы курса — повторение слов колоды (пора — вспомнил / забыл;
