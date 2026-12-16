@@ -204,5 +204,15 @@
   "achsa": {"n": "Achsah", "d": "Caleb’s daughter. He promised her in marriage to whoever would take Kiriath-sepher; Othniel took it. She asked her father for springs of water — and received the upper and the lower springs (1:12–15)."},
   "otniel": {"n": "Othniel", "d": "Son of Kenaz, Caleb’s younger brother; he took Kiriath-sepher (Debir) and received Achsah as his wife (1:13). Later the first of the judges, who saved Israel from Cushan-rishathaim (3:9–11)."},
   "kenaz": {"n": "Kenaz", "d": "Father of Othniel (1:13)."},
-  "keini": {"n": "Kenites", "d": "Descendants of Yitro, Moshe’s father-in-law (Rashi on 1:16). They went up from the City of Palms (Jericho) with the people of Judah and settled in the wilderness of Judah, south of Arad (1:16)."}
+  "keini": {"n": "Kenites", "d": "Descendants of Yitro, Moshe’s father-in-law (Rashi on 1:16). They went up from the City of Palms (Jericho) with the people of Judah and settled in the wilderness of Judah, south of Arad (1:16)."},
+  "luz-chitti": {"n": "Luz", "d": "A town built in the land of the Hittites by the man who showed the House of Joseph the way into Bethel; he named it Luz, the former name of Bethel (1:26). Rashi: neither Sennacherib nor Nebuchadnezzar touched it."},
+  "akko": {"n": "Acco", "d": "A coastal town in the north, in the portion of Asher; the Asherites did not dispossess its inhabitants and lived among the Canaanites (1:31–32)."},
+  "bochim": {"n": "Bochim", "d": "The place to which the messenger of the L-rd came up from Gilgal and rebuked the people; they wept, and the place was named Bochim, “weepers” (2:1–5). Rashi, from Seder Olam: the messenger was Pinchas."},
+  "yedutun": {"n": "Jeduthun", "d": "One of the Levite singers in David's time (I Chronicles 16:41); his name heads Tehillim 39. Rashi: it was also the name of a musical instrument, and the Midrash reads it as the decrees (datot) of hardship issued against Israel."},
+  "kushan-rishatayim": {"n": "Cushan-rishathaim", "d": "King of Aram-naharaim, into whose hand the L-rd gave Israel for serving idols; Israel served him eight years until Othniel defeated him (3:8–10)."},
+  "aram-naharayim": {"n": "Aram-naharaim", "d": "“Aram of the two rivers” — a land in northern Mesopotamia, home of Rebekah and Laban; its king Cushan-rishathaim oppressed Israel for eight years (3:8–10)."},
+  "amalek": {"n": "Amalek", "d": "A people descended from Esau (Genesis 36:12), the first to attack Israel after the Exodus (Exodus 17). Together with Ammon it helped Eglon king of Moab take the City of Palms (3:13)."},
+  "eglon-king": {"n": "Eglon", "d": "King of Moab, whom the L-rd strengthened over Israel because of its sins; Israel served him eighteen years until Ehud killed him (3:12–22)."},
+  "gera": {"n": "Gera", "d": "Father of the judge Ehud, of the tribe of Benjamin (3:15)."},
+  "ehud": {"n": "Ehud", "d": "Son of Gera of the tribe of Benjamin, a left-handed man; he brought tribute to Eglon king of Moab, killed him with a hidden sword and saved Israel (3:15–30)."}
 }

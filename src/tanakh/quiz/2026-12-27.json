@@ -1,0 +1,216 @@
+{
+ "neviim": [
+  {
+   "ref": "judges 1:26",
+   "q": {
+    "ru": "Как назвал свой новый город человек, показавший вход в Бейт-Эль?",
+    "en": "What did the man who showed the way into Bethel name his new city?",
+    "de": "Wie nannte der Mann, der den Eingang nach Bet-El gezeigt hatte, seine neue Stadt?"
+   },
+   "o": [
+    {
+     "ru": "Луз",
+     "en": "Luz",
+     "de": "Lus"
+    },
+    {
+     "ru": "Хеврон",
+     "en": "Hebron",
+     "de": "Chewron"
+    },
+    {
+     "ru": "Гезер",
+     "en": "Gezer",
+     "de": "Geser"
+    },
+    {
+     "ru": "Хорма",
+     "en": "Hormah",
+     "de": "Chorma"
+    }
+   ]
+  },
+  {
+   "ref": "judges 1:28",
+   "q": {
+    "ru": "Что сделал Израиль с кнаанеями, когда усилился?",
+    "en": "What did Israel do with the Canaanites when it gained the upper hand?",
+    "de": "Was tat Israel mit den Kenaanitern, als es stark wurde?"
+   },
+   "o": [
+    {
+     "ru": "Обложил их податью, но не изгнал",
+     "en": "Subjected them to forced labor but did not dispossess them",
+     "de": "Machte sie fronpflichtig, vertrieb sie aber nicht"
+    },
+    {
+     "ru": "Изгнал их всех",
+     "en": "Dispossessed all of them",
+     "de": "Vertrieb sie alle"
+    },
+    {
+     "ru": "Заключил с ними союз и ушёл",
+     "en": "Made a covenant with them and left",
+     "de": "Schloss einen Bund mit ihnen und zog weg"
+    }
+   ]
+  },
+  {
+   "ref": "judges 1:32",
+   "q": {
+    "ru": "Почему, по словам Мецудат Давид, сыны Ашера жили среди кнаанеев, а не наоборот?",
+    "en": "According to Metzudat David, why did the Asherites dwell among the Canaanites and not the reverse?",
+    "de": "Warum wohnten nach Mezudat David die Söhne Aschers mitten unter den Kenaanitern und nicht umgekehrt?"
+   },
+   "o": [
+    {
+     "ru": "Вначале, когда могли, они их не изгнали, и те стали властвовать в земле",
+     "en": "At first, when they could, they did not dispossess them, and they came to rule the land",
+     "de": "Am Anfang, als sie es konnten, vertrieben sie sie nicht, und diese herrschten dann im Land"
+    },
+    {
+     "ru": "Кнаанеи заплатили им большую подать",
+     "en": "The Canaanites paid them a large tribute",
+     "de": "Die Kenaaniter zahlten ihnen eine große Abgabe"
+    },
+    {
+     "ru": "Так велел им Йеґошуа",
+     "en": "Joshua commanded them so",
+     "de": "Jehoschua befahl es ihnen so"
+    }
+   ]
+  },
+  {
+   "ref": "judges 1:34",
+   "q": {
+    "ru": "Куда эмореи оттеснили сынов Дана?",
+    "en": "Where did the Amorites press the Danites?",
+    "de": "Wohin drängten die Emoriter die Söhne Dans?"
+   },
+   "o": [
+    {
+     "ru": "В горы",
+     "en": "Into the hill country",
+     "de": "Ins Bergland"
+    },
+    {
+     "ru": "В долину",
+     "en": "Into the plain",
+     "de": "In die Ebene"
+    },
+    {
+     "ru": "За Ярден",
+     "en": "Across the Jordan",
+     "de": "Über den Jarden"
+    },
+    {
+     "ru": "К морю",
+     "en": "To the sea",
+     "de": "Ans Meer"
+    }
+   ]
+  }
+ ],
+ "ketuvim": [
+  {
+   "ref": "psalms 39:2",
+   "q": {
+    "ru": "Чего, по словам Мецудат Давид, опасался Давид, если закричит при нечестивом?",
+    "en": "According to Metzudat David, what did David fear if he cried out before the wicked man?",
+    "de": "Was befürchtete David nach Mezudat David, wenn er vor dem Frevler schreien würde?"
+   },
+   "o": [
+    {
+     "ru": "Что тот обрадуется его беде",
+     "en": "That he would rejoice at his distress",
+     "de": "Dass er sich über seine Not freuen würde"
+    },
+    {
+     "ru": "Что тот его ударит",
+     "en": "That he would strike him",
+     "de": "Dass er ihn schlagen würde"
+    },
+    {
+     "ru": "Что тот расскажет царю",
+     "en": "That he would tell the king",
+     "de": "Dass er es dem König erzählen würde"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 39:6",
+   "q": {
+    "ru": "Как Мецудат Давид объясняет слова «дни в несколько пядей»?",
+    "en": "How does Metzudat David explain \"made my life just handbreadths long\"?",
+    "de": "Wie erklärt Mezudat David die Worte „ein paar Handbreit an Tagen“?"
+   },
+   "o": [
+    {
+     "ru": "Дни отмерены, как вещь, которую меряют пядью",
+     "en": "The days are measured out like a thing measured by the handbreadth",
+     "de": "Die Tage sind abgemessen wie etwas, das man mit der Handbreite misst"
+    },
+    {
+     "ru": "Дни очень длинные",
+     "en": "The days are very long",
+     "de": "Die Tage sind sehr lang"
+    },
+    {
+     "ru": "Дни неизвестны никому",
+     "en": "No one knows the days",
+     "de": "Niemand kennt die Tage"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 39:7",
+   "q": {
+    "ru": "Почему, по словам Мецудат Давид, человек не знает, кто соберёт его богатство?",
+    "en": "According to Metzudat David, why does a man not know who will gather in his wealth?",
+    "de": "Warum weiß der Mensch nach Mezudat David nicht, wer seinen Reichtum einsammeln wird?"
+   },
+   "o": [
+    {
+     "ru": "Он может умереть, и соберёт другой",
+     "en": "He may die, and another will gather it",
+     "de": "Er könnte sterben, und ein anderer sammelt es ein"
+    },
+    {
+     "ru": "Его ограбят разбойники",
+     "en": "Robbers will steal it",
+     "de": "Räuber werden es stehlen"
+    },
+    {
+     "ru": "Он забудет, где его спрятал",
+     "en": "He will forget where he hid it",
+     "de": "Er wird vergessen, wo er es versteckt hat"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 39:14",
+   "q": {
+    "ru": "Почему, по словам Мецудат Давид, Давид просит укрепиться прежде смерти?",
+    "en": "According to Metzudat David, why does David ask to recover before he dies?",
+    "de": "Warum bittet David nach Mezudat David, sich vor dem Tod zu erholen?"
+   },
+   "o": [
+    {
+     "ru": "После смерти человек свободен от Торы и заповедей",
+     "en": "After death a person is free of the Torah and the commandments",
+     "de": "Nach dem Tod ist der Mensch frei von der Tora und den Mizwot"
+    },
+    {
+     "ru": "Чтобы увидеть Храм",
+     "en": "To see the Temple",
+     "de": "Um den Tempel zu sehen"
+    },
+    {
+     "ru": "Чтобы победить врагов",
+     "en": "To defeat his enemies",
+     "de": "Um seine Feinde zu besiegen"
+    }
+   ]
+  }
+ ]
+}
