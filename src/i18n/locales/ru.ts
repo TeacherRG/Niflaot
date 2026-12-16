@@ -845,6 +845,7 @@ const ru = {
   'reading.failed': "Не удалось загрузить главу. Проверьте соединение и обновите страницу.",
   'reading.audioCredit': "Аудиозаписи Теґилим — все права принадлежат",
   'reading.more': "Подробнее",
+  'reading.aboutText': "О тексте",
   'reading.less': "Свернуть",
   'reading.tipClose': "Закрыть подсказку",
   'reading.credit': "Текст —",

@@ -6549,3 +6549,47 @@ html.ln-roots-on{overflow:hidden}
 /* Общий словарь: слова «Шореш-Лаб» — корень плашкой */
 .dict-root{background:var(--tchelet-soft);color:var(--tchelet-deep);font-size:12px}
 .dict-root .he{font-size:13px}
+
+/* ===== «Святое чтение» и сидур на телефоне — больше текста на экране (владелец, 16.12.2026: «увеличить полезную площадь
+   чтения, не ухудшая читаемость», особенно в «два столбца»). Панели сайта уезжают при прокрутке вниз (`html.rd-hide`,
+   readingChrome.ts), вступление свёрнуто, поля, рамки и промежутки — меньше. Только ≤ 640 px. ===== */
+@media (max-width:640px){
+  .top,.tabbar{transition:transform .22s ease}
+  html.rd-hide .top{transform:translateY(-110%)}
+  html.rd-hide .tabbar{transform:translateY(110%)}
+  html.rd-hide .rd-corner{--rd-corner-top:var(--sat)}
+  html.rd-hide.tabbed .rd-audio-float{bottom:calc(8px + var(--sab))}
+  html.rd-hide.tabbed .sd-v .rd-audio-float{bottom:0;padding-bottom:calc(6px + var(--sab))}
+  html.rd-hide.tabbed .sd-v .rd-audio-float.sd-player-min{bottom:max(4px,var(--sab));padding-bottom:4px}
+  /* строка «☰ Разделы · ⚙ Настройки» — тоньше */
+  .wrap.rd .rd-corner{margin:0 0 2px;padding:4px 0 6px;background:linear-gradient(var(--paper) 0,var(--paper) 80%,transparent)}
+  /* шапка: без надписи над заголовком, заголовок меньше, вступление — по кнопке «О тексте» */
+  .wrap.rd .tk-head{margin:0 0 4px;padding:0}
+  .wrap.rd .tk-head .tk-kicker{display:none}
+  .wrap.rd .tk-head h1{margin:0;font-size:22px;line-height:1.2}
+  .wrap.rd .tk-head .ac-lead{margin:4px 0}
+  .wrap.rd .rd-more-btn{margin:0;font-size:14px}
+  .wrap.rd .rd-bar{margin:4px 0}
+  .wrap.rd .kp-hint{font-size:12.5px;line-height:1.4;margin:2px 0 4px;display:flex;gap:6px;align-items:flex-start}
+  .wrap.rd .rd-text{padding-block:6px}
+  .wrap.rd .rd-ch{margin:0 0 2px}
+  /* у одной главы заголовок над текстом повторяет заголовок страницы; номер стиха слева повторяет номер справа */
+  .wrap.rd .rd-ch-dup{display:none}
+  .rd-cols .rd-col-l>.rd-vn{display:none}
+  /* два столбца: уже промежутки, перевод переносится по слогам — меньше «дыр» в строке по ширине */
+  .rd-cols,.sd-cols{gap:2px 8px}
+  .rd-cols{padding:5px 0}
+  .sd-cols{margin:2px 0;padding:4px 0}
+  .rd-cols .rd-col-gl,.shacharit-page .sd-cols .sd-col-gl{hyphens:auto;-webkit-hyphens:auto}
+  .rd-col-gl{margin-top:2px}
+  .rd-col-tr+.rd-col-gl,.sd-col-tr+.sd-col-gl{padding-top:2px;margin-top:2px}
+  /* сидур: лист — во всю ширину экрана, без двойной рамки и больших полей */
+  .sd-v .shacharit-text{margin-inline:-12px}
+  .sd-v .shacharit-section,.sd-v-premium .shacharit-section{margin:8px 0;padding:8px 8px 10px;border-radius:10px;box-shadow:none}
+  .sd-v .shacharit-section h2{margin:0 0 6px;padding-bottom:4px;font-size:1.1rem}
+  .sd-v .shacharit-prayer.sd-sep{margin-bottom:6px}
+  .sd-v .shacharit-word,.sd-v .shacharit-pair{margin-bottom:6px}
+}
+.kp-hint-x{flex:none;margin-inline-start:auto;width:28px;height:28px;border:0;border-radius:50%;background:none;color:var(--muted);font-size:18px;line-height:1;cursor:pointer;position:relative}
+.kp-hint-x::before{content:"";position:absolute;inset:-8px}
+@media print{html.rd-hide .top,html.rd-hide .tabbar{transform:none}}

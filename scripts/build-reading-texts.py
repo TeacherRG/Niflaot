@@ -11,7 +11,9 @@ import json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-IDS = ['ani-maamin', 'bitachon', 'dibrot', 'noach']
+IDS = ['ani-maamin', 'bitachon', 'dibrot', 'noach', 'haazinu']
+# у «Аазину» текст — public/reading/torah/haazinu.json (`v`), перевод пишется туда же, в `gloss`
+PATHS = {'haazinu': 'torah/haazinu.json'}
 LANGS = ['ru', 'en', 'de', 'uk']
 MACROS = {
     '@am': ['אני | я | I | ich | я', 'מאמין | верю | believe | glaube | вірю',
@@ -28,7 +30,7 @@ MACROS = {
 
 
 def letters(s: str) -> str:
-    return re.sub(r'[^א-ת־]', '', s)
+    return re.sub(r'[^א-ת־]', '', s.replace('-', '־'))
 
 
 def chunks(v: str) -> list[str]:
@@ -73,13 +75,14 @@ def find_marks(id_: str, verses: list[str]) -> list[list[int]]:
 
 errors = 0
 for id_ in IDS:
-    out = ROOT / 'public' / 'reading' / f'{id_}.json'
+    out = ROOT / 'public' / 'reading' / PATHS.get(id_, f'{id_}.json')
     data = json.loads(out.read_text(encoding='utf8'))
+    data_verses = data['verses'] if 'verses' in data else data['v']
     paras = parse(ROOT / 'scripts' / 'data' / 'reading-texts' / f'{id_}.txt')
-    if len(paras) != len(data['verses']):
-        sys.exit(f'{id_}: абзацев в переводе {len(paras)}, в тексте {len(data["verses"])}')
+    if len(paras) != len(data_verses):
+        sys.exit(f'{id_}: абзацев в переводе {len(paras)}, в тексте {len(data_verses)}')
     gloss = {l: [] for l in LANGS}
-    for i, (v, rows) in enumerate(zip(data['verses'], paras)):
+    for i, (v, rows) in enumerate(zip(data_verses, paras)):
         ch = chunks(v)
         if len(ch) != len(rows):
             print(f'{id_} {i + 1}: слов в тексте {len(ch)}, в переводе {len(rows)}')

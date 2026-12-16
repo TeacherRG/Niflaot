@@ -836,6 +836,7 @@ const de: Messages = {
   'reading.failed': "Das Kapitel konnte nicht geladen werden. Prüf die Verbindung und lade die Seite neu.",
   'reading.audioCredit': "Aufnahmen von Tehillim – alle Rechte liegen bei",
   'reading.more': "Mehr lesen",
+  'reading.aboutText': "Über diesen Text",
   'reading.less': "Weniger",
   'reading.tipClose': "Hinweis schließen",
   'reading.credit': "Text –",

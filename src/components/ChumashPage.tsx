@@ -16,6 +16,7 @@ import { dayOfWeek, loadComm, loadTorahWords, type TorahWords, PARSHA_COUNT, par
 import type { TorahBook } from '../core/torahReading';
 import { WordPop } from './WordPop';
 import { ListenBar } from './ListenBar';
+import { useHideChromeOnScroll } from '../core/readingChrome';
 import { aliyahItems, chumashSlug, hebrewGroups, verseKey } from '../core/readingNarration';
 
 /** воскресенье для названий дней недели */
@@ -116,6 +117,7 @@ export function ChumashPage({ parsha, day }: { parsha?: string; day?: string }) 
   );
   const [text, setText] = useState<{ p: number; a: Aliyah; verses: [string, string][] }[] | null>(null);
   const [failed, setFailed] = useState(false);
+  useHideChromeOnScroll();
   useEffect(() => {
     let live = true;
     setText(null);
