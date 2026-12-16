@@ -9,6 +9,8 @@ import { markStudied, todayIso } from '../core/habit';
 import { earn } from '../core/coins';
 import { celebrate, feedback } from '../core/fx';
 import { MemorySettings as Settings } from './MemorySettings';
+import { FocusGame } from '../core/gameFocus';
+import { Sheet } from './ui';
 import { keyLetter } from '../core/wordDay';
 import { letterName } from '../core/letterNames';
 import { useHebrewLevel } from '../core/hebrewLevel';
@@ -586,6 +588,8 @@ function Game({ text, index, store, setStore }: { text: MeltText; index: number;
   const [bad, setBad] = useState<string | null>(null);
   const [result, setResult] = useState<{ outcome: Outcome; errors: number; days: number } | null>(null);
   const [peek, setPeek] = useState(false);
+  const [rules, setRules] = useState(false);
+  const [settings, setSettings] = useState(false);
 
   const letters = view.input === 'letters';
   const hidden = useMemo(() => hiddenAt(unit, words.length, level, round), [unit, words.length, level, round]);
@@ -714,10 +718,13 @@ function Game({ text, index, store, setStore }: { text: MeltText; index: number;
     return '·'.repeat(Math.min(letterCount(w), 6));
   };
 
-  return (
-    <>
-      <TopBar title={t('ml.title')} />
-      <div className={`wrap zip ml${view.big ? ' ml-bigv' : ''}`}>
+  const over = !!result && (result.outcome === 'learned' || result.outcome === 'review' || result.outcome === 'practice');
+  const title = bk ? t(bk.verse, { r: `${bookChapter(text.id)}:${index + 1}` }) : text.title[lang];
+  if (over)
+    return (
+      <>
+        <TopBar title={t('ml.title')} />
+        <div className={`wrap zip ml ml-over${view.big ? ' ml-bigv' : ''}`}>
         <header className="tk-head">
           <p className="ml-crumb">
             <a href="#/melt">← {t('ml.all')}</a>
@@ -758,10 +765,6 @@ function Game({ text, index, store, setStore }: { text: MeltText; index: number;
             </li>
           ))}
         </ol>
-        <p className="ml-how">
-          {level === 0 ? t('ml.readP') : letters ? t(level >= 4 ? 'ml.howLettersN' : 'ml.howLetters') : level >= LEVELS ? t('ml.hintNone') : level === 4 ? t('ml.hintFirst') : t('ml.howL')}
-        </p>
-
         <div className={`ml-verse he${shake ? ' shake' : ''}`} lang="he" dir="rtl">
           {words.map((w, i) => {
             const gone = !reading && hidden.has(i) && !filled.has(i);
@@ -786,6 +789,166 @@ function Game({ text, index, store, setStore }: { text: MeltText; index: number;
           </p>
         )}
 
+        {level === 0 ? (
+          <button type="button" className="btn primary ml-go" onClick={() => finish(0, 0)}>
+            {t('ml.start')}
+          </button>
+        ) : result ? (
+          <div className={`ml-result ${result.outcome}`} role="status">
+            {result.outcome === 'level' && (
+              <>
+                <p className="ml-res-h">{t('ml.passed', { n: level })}</p>
+                <p>{t(level + 1 >= LEVELS ? 'ml.nextLast' : 'ml.nextP', { n: level + 1 })}</p>
+                <button type="button" className="btn primary" onClick={() => reset(level + 1, 0)}>
+                  {t('ml.next')}
+                </button>
+              </>
+            )}
+            {result.outcome === 'fail' && (
+              <>
+                <p className="ml-res-h">{t('ml.failed', { n: result.errors, m: ALLOWED })}</p>
+                <button type="button" className="btn primary" onClick={() => reset(level, round + 1)}>
+                  {t('ml.again')}
+                </button>
+                {level > 1 && (
+                  <button type="button" className="btn ghost" onClick={() => reset(level - 1, round + 1)}>
+                    {t('ml.easier')}
+                  </button>
+                )}
+                <button type="button" className="btn ghost" onClick={() => reset(0, round + 1)}>
+                  {t('ml.reread')}
+                </button>
+              </>
+            )}
+            {result.outcome === 'forgot' && (
+              <>
+                <p className="ml-res-h">{t('ml.forgot')}</p>
+                <button type="button" className="btn primary" onClick={() => reset(LEVELS - 1, round + 1)}>
+                  {t('ml.again')}
+                </button>
+              </>
+            )}
+            {(result.outcome === 'learned' || result.outcome === 'review' || result.outcome === 'practice') && (
+              <>
+                <WinHero
+              game="melt"
+                  outcome={result.errors ? 'won' : 'perfect'}
+                  title={t(result.outcome === 'learned' ? 'ml.learned' : 'ml.reviewOk')}
+                  stats={[
+                    { icon: '♥', label: t('win.lives'), value: Math.max(0, 3 - result.errors) },
+                    ...(result.outcome !== 'practice' && result.days ? [{ icon: '📅', label: t('win.days'), value: result.days }] : []),
+                  ]}
+                />
+                <p>{result.outcome === 'practice' ? t('ml.practiceP') : result.outcome === 'learned' ? t('ml.learnedP') : t('ml.reviewP', { n: result.days })}</p>
+                {nextHref && (
+                  <a className="btn primary" href={nextHref}>
+                    {t('ml.nextVerse')}
+                  </a>
+                )}
+                <a className="btn ghost" href="#/melt">
+                  {t('ml.all')}
+                </a>
+              </>
+            )}
+          </div>
+        ) : letters ? (
+          <div className="ml-keys" dir="rtl" aria-label={t('ml.keys')}>
+            {ROWS.map((row, i) => (
+              <div key={i} className="ml-keyrow">
+                {row.map((c) => (
+                  <button key={c} type="button" className={`ml-key he${bad === c ? ' bad' : ''}`} lang="he" disabled={busy} onClick={() => type(c)} aria-label={letterName(c, locale)} title={heLevel === 'reads' ? undefined : letterName(c, locale)}>
+                    {c}
+                    {heLevel === 'none' && <small>{letterName(c, locale)}</small>}
+                  </button>
+                ))}
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="ml-tiles" dir="rtl">
+            {tiles.map((w, i) => (
+              <button key={i} type="button" className={`ml-tile he${bad === `t${i}` ? ' bad' : ''}`} lang="he" disabled={used.has(i) || busy} onClick={() => press(i)}>
+                {show(w)}
+                {view.tr && (
+                  <small className="ml-tr" lang={trLang} dir="ltr">
+                    {translitToken(w, trLang)}
+                  </small>
+                )}
+              </button>
+            ))}
+          </div>
+        )}
+
+        <Settings view={view} set={setView} />
+        </div>
+        <Colophon />
+      </>
+    );
+
+  return (
+    <>
+      <TopBar title={t('ml.title')} />
+      <div className={`wrap zip ml ml-play${view.big ? ' ml-bigv' : ''}`}>
+        <FocusGame active />
+        {/* шапка игры одной строкой — как в «Слове дня», «Четвёрках», «Лестнице» и «Цепочке» (владелец, 15.12.2026: «сделай так же редизайн Тающего стиха») */}
+        <header className="wd-hd mlg-hd">
+          <a className="wd-help" href="#/melt" aria-label={t('ml.all')} title={t('ml.all')}>
+            ←
+          </a>
+          <h1 className="wd-h1 mlg-h1" title={title}>
+            {title}
+          </h1>
+          <span className="wd-tools">
+            <button type="button" className="wd-help mlg-set-btn" onClick={() => setSettings(true)} aria-label={t('ml.set')} title={t('ml.set')}>
+              ⚙
+            </button>
+            <button type="button" className="wd-help" onClick={() => setRules(true)} aria-label={t('wd.rules')} title={t('wd.rules')}>
+              ?
+            </button>
+          </span>
+        </header>
+        <ol className="ml-steps" aria-label={t('ml.levels')}>
+          {[...Array(LEVELS + 1).keys()].map((l) => (
+            <li key={l} aria-current={l === level ? 'step' : undefined} className={l < level || (l === level && result && result.outcome !== 'fail' && result.outcome !== 'forgot') ? 'done' : l === level ? 'now' : undefined}>
+              {l === 0 ? t('ml.level0') : l}
+            </li>
+          ))}
+        </ol>
+        <div className="mlg-main">
+          {text.gist && <p className="ml-gist">{text.gist[lang]}</p>}
+          {text.ref[lang] && <p className="ml-ref">{text.ref[lang]}</p>}
+        <div className={`ml-verse he${shake ? ' shake' : ''}`} lang="he" dir="rtl">
+          {words.map((w, i) => {
+            const gone = !reading && hidden.has(i) && !filled.has(i);
+            const cur = !reading && !result && order[k] === i;
+            return (
+              <span key={i} className={`ml-w${gone ? ' gone' : ''}${cur ? ' cur' : ''}${!reading && filled.has(i) ? ' put' : ''}`}>
+                {gone ? <span className={`ml-slot${letters ? ' dots' : ''}`}>{slot(w)}</span> : show(w)}
+                {view.tr && !gone && (
+                  <small className="ml-tr" lang={trLang} dir="ltr">
+                    {translitToken(w, trLang)}
+                  </small>
+                )}
+              </span>
+            );
+          })}
+        </div>
+        {(reading || !!result) && <SayButton id={text.id} he={text.units[index].he} />}
+        {tr && view.trans && (
+          <p className="ml-trans">
+            {tr}
+            {jps && <small className="ml-jps"> {t('ml.prJps')}</small>}
+          </p>
+        )}
+
+        </div>
+        {!result && (
+          <p className="ml-how mlg-status">
+          {level === 0 ? t('ml.readP') : letters ? t(level >= 4 ? 'ml.howLettersN' : 'ml.howLetters') : level >= LEVELS ? t('ml.hintNone') : level === 4 ? t('ml.hintFirst') : t('ml.howL')}
+        </p>
+        )}
+
+        <div className="mlg-foot">
         {level > 0 && !result && (
           <div className="ml-tools">
             <span className="ml-lives" aria-label={t('ml.lives', { n: Math.max(0, lives) })} title={t('ml.lives', { n: Math.max(0, lives) })}>
@@ -903,9 +1066,42 @@ function Game({ text, index, store, setStore }: { text: MeltText; index: number;
           </div>
         )}
 
-        <Settings view={view} set={setView} />
+        </div>
       </div>
-      <Colophon />
+      <Sheet open={rules} onClose={() => setRules(false)} title={t('wd.howtoH')} closeLabel={t('menu.close')}>
+        <div className="wd-howto">
+          <p>{t('ml.lead')}</p>
+          <p><b>👁 {t('ml.peek')}.</b> {t('ml.peekD')}</p>
+        <h3 className="mlg-units-h">{t('ml.units')}</h3>
+        {isBook ? (
+          mine.includes(unit) ? (
+            mine.length > 1 && (
+              <nav className="ml-units" aria-label={t('ml.units')}>
+                {mine.map((u) => (
+                  <a key={u} href={`#/melt/${u.split(':')[0]}/${Number(u.split(':')[1]) + 1}`} aria-current={u === unit ? 'page' : undefined} className={learned(store.u[u]) ? 'done' : undefined}>
+                    {learned(store.u[u]) ? '🏆' : ''}
+                    {bookRef(u)}
+                  </a>
+                ))}
+              </nav>
+            )
+          ) : null
+        ) : text.units.length > 1 && (
+          <nav className="ml-units" aria-label={t('ml.units')}>
+            {text.units.map((_, i) => (
+              <a key={i} href={`#/melt/${text.id}/${i + 1}`} aria-current={i === index ? 'page' : undefined} className={learned(store.u[unitId(text.id, i)]) ? 'done' : undefined}>
+                {learned(store.u[unitId(text.id, i)]) ? '🏆' : ''}
+                {t('ml.verse', { n: i + 1 })}
+              </a>
+            ))}
+          </nav>
+        )}
+
+        </div>
+      </Sheet>
+      <Sheet open={settings} onClose={() => setSettings(false)} title={t('ml.set')} closeLabel={t('menu.close')}>
+        <Settings view={view} set={setView} plain />
+      </Sheet>
     </>
   );
 }

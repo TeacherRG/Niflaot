@@ -665,7 +665,7 @@ function Game({ list, p, store, setStore }: { list: ChainList; p: number; store:
         <div className="wd-howto">
           <p>{t('ch.lead')}</p>
           {sub && <p className="zip-how">{sub}</p>}
-          <p>{t('ch.peekD')}</p>
+          <p><b>👁 {t('ml.peek')}.</b> {t('ch.peekD')}</p>
         </div>
       </Sheet>
       <Sheet open={settings} onClose={() => setSettings(false)} title={t('ml.set')} closeLabel={t('menu.close')}>
