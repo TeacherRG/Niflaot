@@ -259,7 +259,12 @@ export function tanakhUnits(dict: Dict, verse: (id: string) => Verse | undefined
   const arams = items.filter((it) => aram.has(it.key));
   for (let g = 0; g * TANAKH_GROUP < arams.length; g++) push(arams.slice(g * TANAKH_GROUP, (g + 1) * TANAKH_GROUP), TANAKH_ARAM_STAGE);
   // варианты ответов — из своего уровня и всех прошлых (+ следующий)
-  out.forEach((u, g) => (u.pool = [...u.items, ...items.slice(0, (g + 2) * TANAKH_GROUP)]));
+  // Hebrew levels draw only on Hebrew words, the Aramaic ones — on Aramaic (владелец, 16.12.2026: «не путать арамейский с ивритом»)
+  out.forEach((u) => {
+    const own = u.stage === TANAKH_ARAM_STAGE ? arams : hebrew;
+    const g = Math.floor(own.indexOf(u.items[0]) / TANAKH_GROUP);
+    u.pool = [...u.items, ...own.slice(0, (g + 2) * TANAKH_GROUP)];
+  });
   return out;
 }
 
