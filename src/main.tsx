@@ -35,6 +35,13 @@ import './styles.css';
 // the address and replace the full retelling and the search title with the game's buttons.
 const crawlerPage = isSearchBot() && !location.hash && !!document.querySelector('#root > .static');
 
+// public/look.js came back past the caches with `?fresh=` (an old copy of the page after a deploy) — out of the address
+if (new URLSearchParams(location.search).has('fresh')) {
+  const q = new URLSearchParams(location.search);
+  q.delete('fresh');
+  history.replaceState(history.state, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
+}
+
 if (crawlerPage) {
   document.documentElement.classList.add('crawler');
 } else {
