@@ -10,10 +10,11 @@
  */
 import { LESSONS } from '../src/lessons';
 import { torahWords } from '../src/core/torahWords';
-import { abcUnits, statusOf, statusCount, gapOf, MASTERED, STRONG_MAX, alike, clusters, core, isRight, nearlyRight, finishLesson, isDone, isOpen, makeExam, makeLesson, newItems, nextPart, passExam, readCourse, EXAM_ITEMS, dueItems, weakItems, weakUnit, dayNo, SPACING, WARM, type CourseStore, torahVerses, verseOf, VERSE_MAX, VERSE_MAX_KIDS, VERSE_MIN, type Item, type Known, tanakhUnits, torahUnits, groupUnits, WORD_GROUPS, type Exercise, type Unit } from '../src/core/lashon';
+import { abcUnits, statusOf, statusCount, gapOf, MASTERED, STRONG_MAX, alike, clusters, core, isRight, nearlyRight, finishLesson, isDone, isOpen, makeExam, makeLesson, newItems, nextPart, passExam, readCourse, EXAM_ITEMS, dueItems, weakItems, weakUnit, dayNo, SPACING, WARM, type CourseStore, torahVerses, verseOf, VERSE_MAX, VERSE_MAX_KIDS, VERSE_MIN, type Item, type Known, tanakhUnits, torahUnits, groupUnits, WORD_GROUPS, rootUnits, rootRoles, deckId, ROOT_STAGE, type Exercise, type Unit } from '../src/core/lashon';
 import { exampleOf, type Dict, type Word } from '../src/core/words';
 import { readWordUnits, syllableUnits, syllables, vowelUnits, TRANSLIT_WORDS } from '../src/core/lashonRead';
 import { readFileSync } from 'node:fs';
+import { ROOT_FAMILIES } from '../src/core/rootFamilies';
 import { carriers, formUnits, type PVerse } from '../src/core/lashonForms';
 import { mergeSnapshots } from '../src/core/sync';
 import { SOURCES, translation } from '../src/sources';
@@ -304,6 +305,34 @@ for (const locale of ['ru', 'en', 'de'] as const) {
   if (gu.length !== WORD_GROUPS.length) err(`темы ${locale}: ${gu.length} из ${WORD_GROUPS.length}`);
   for (const u of gu) if (u.items.length < 12 || new Set(u.items.map((x) => x.key)).size !== u.items.length) err(`темы ${locale}: ${u.id} — ${u.items.length} слов`);
   checkUnits(gu, `темы ${locale}`);
+  // «Семья корня»: каждое слово семьи — в словаре, с этим корнем, переведено, без Имён; буквы корня видны в слове; задания
+  {
+    const byId = new Map(words.map((w) => [w.id, w]));
+    const seen = new Set<string>();
+    for (const f of ROOT_FAMILIES) {
+      if (f.ids.length < 2) err(`семья корня: ${f.root} — меньше двух слов`);
+      for (const id of f.ids) {
+        const w = byId.get(id);
+        if (!w) err(`семья корня ${f.root}: нет слова ${id}`);
+        else if (w.root !== f.root || w.aram) err(`семья корня ${f.root}: у ${w.he} (${id}) корень ${w.root}${w.aram ? ', арамейское' : ''}`);
+        if (!TR[locale][id]) err(`семья корня ${f.root} ${locale}: нет перевода ${id}`);
+        if (seen.has(id)) err(`семья корня: ${id} — дважды`);
+        seen.add(id);
+      }
+    }
+    const vforms = JSON.parse(readFileSync('public/lashon/forms.json', 'utf8')).vforms;
+    const ru = rootUnits(dict, (id) => verseOf(exampleOf(ex, id), locale), vforms);
+    if (!ru.length || ru.some((u) => u.stage !== ROOT_STAGE)) err(`семья корня ${locale}: юнитов ${ru.length}`);
+    for (const it of ru.flatMap((u) => u.items)) {
+      if (/[׳-]/.test(it.he) || ![it.he, ...(it.verbs ?? []).filter((v) => v[1] === 'past').map((v) => v[0])].some((h) => rootRoles(clusters(h), it.root!))) err(`семья корня ${locale}: в ${it.he} не видно корня ${it.root}`);
+      if (!it.family?.length || it.family.some((x) => x.he === it.he)) err(`семья корня ${locale}: у ${it.he} нет семьи`);
+      if (deckId(it.key) === it.key) err(`семья корня ${locale}: ключ ${it.key} без rf:`);
+    }
+    if (!ru.flatMap((u) => u.items).some((x) => x.verbs?.length)) err(`семья корня ${locale}: нет форм глагола`);
+    const built = ru.flatMap((u) => makeLesson(u, null, true)).filter((x): x is Extract<Exercise, { t: 'build' }> => x.t === 'build' && !!x.roles);
+    if (!built.length) err(`семья корня ${locale}: нет «Соберите слово» с корнем`);
+    checkUnits(ru, `семья корня ${locale}`);
+  }
   // транслит: у первых TRANSLIT_WORDS слов Танаха — чтение (кроме Имён), латиницей / кириллицей, без иврита
   const tl = tanakhUnits(dict, undefined, locale).flatMap((u) => u.items);
   const withTr = tl.slice(0, TRANSLIT_WORDS).filter((x) => x.translit);

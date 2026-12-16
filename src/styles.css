@@ -1910,6 +1910,14 @@ a.tk-step:hover{background:var(--tchelet-soft)}
 .ln-line.words .ln-tile .he,.ln-line.words~.ln-bank .ln-tile .he{font-size:22px}
 .ln-tile small{color:var(--muted);font-size:11px}
 .ln-tile.used{visibility:hidden}
+/* «Собери слово» (16.12.2026): a tile out of place after a wrong try; after the right answer — the parts by their role */
+.ln-tile.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--surface))}
+.ln-tile.part-root,.ln-tile.part-pre,.ln-tile.part-suf{border-color:var(--gold-deep);background:color-mix(in srgb,var(--gold) 22%,var(--surface))}
+.ln-tile.part-base{border-color:var(--tchelet-deep);background:color-mix(in srgb,var(--tchelet) 12%,var(--surface))}
+.ln-root-tag{font-weight:700;color:var(--gold-deep);letter-spacing:.04em}
+.ln-build-hint{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--gold) 16%,var(--surface));font-size:15px;line-height:1.45}
+.ln-build-parts{margin:10px 0 0;font-size:16px;line-height:1.6}
+.ln-build-parts .ln-form b,.ln-build-parts b.he{color:var(--gold-deep)}
 .ln-dict-btn{margin-top:4px;border:0;background:none;padding:2px 4px;color:var(--tchelet-deep);font-size:12.5px;font-weight:700;text-decoration:underline;cursor:pointer}
 .ln-search{position:relative;margin:4px 0 14px}
 .ln-search input{width:100%;box-sizing:border-box;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:15px}
@@ -6448,3 +6456,9 @@ html:has(.zip-play) .top{flex:none}
 .tk-info-btn span{display:inline!important;font-family:system-ui,sans-serif}
 @media (max-width:420px){.tk-listen-btn svg{display:none}.tk-listen-btn{padding-inline:9px;gap:4px}.listen:not(.on) .listen-go{padding-inline:12px}.listen:not(.on){gap:6px}}
 html.tabbed:has(.tabbar.adults) .tk-print-menu{display:none}
+/* «Семья корня» — карточка слова: формы глагола и другие слова корня */
+.ln-family{margin:8px auto 0;width:min(100%,360px);text-align:start;font-size:15px}
+.ln-family-h{margin:0 0 4px;font-weight:600;color:var(--muted)}
+.ln-family ul{margin:0;padding-inline-start:18px}
+.ln-family li{margin:2px 0}
+.ln-family .he{font-size:19px}
