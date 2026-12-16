@@ -8,7 +8,7 @@ import { markStudied } from '../core/habit';
 import { earn, useGame } from '../core/coins';
 import { localToday } from '../core/tanakh';
 import { celebrate, feedback, flash, sfx, still } from '../core/fx';
-import { REACTIONS, validCode, type DuelView, type SeatView } from '../core/duel';
+import { REACTIONS, localView, validCode, type DuelView, type SeatView } from '../core/duel';
 import type { QuizDeck } from '../core/quizGame';
 import type { DeckInfo, DeckKind } from '../core/quizDecks';
 import { createDuel, duelOnline, duelPlayer, duelSet, loadDeck, loadDuelDecks, LOCAL_PIDS, rememberDuelName, saveDuelSet, useDuelRoom, useLocalDuel } from '../core/liveDuel';
@@ -502,10 +502,24 @@ function LocalGame({ deckId, solo }: { deckId: string; solo: boolean }) {
 /* ───────── online: the friend's live half above, mine below ───────── */
 
 function OnlineGame({ code }: { code: string }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const { me: account } = useAccount();
   const [{ pid, name: was }] = useState(() => duelPlayer(code));
-  const { view, status, error, send, offset } = useDuelRoom(code, pid);
+  const { view: raw, status, error, send, offset } = useDuelRoom(code, pid);
+  // the friend's site may be in another language: the statements — from the deck in mine
+  const lang = contentLang(locale);
+  const deckId = raw?.deck;
+  const [deck, setDeck] = useState<QuizDeck | null>(null);
+  useEffect(() => {
+    if (!deckId || !raw || raw.lang === lang) return setDeck(null);
+    let live = true;
+    loadDeck(deckId, lang).then((d) => live && setDeck(d), () => {});
+    return () => {
+      live = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [deckId, lang, raw?.lang]);
+  const view = raw && deck && deck.id === raw.deck ? localView(raw, deck) : raw;
   const [name, setName] = useState(was || account?.user.nick || '');
   const joined = !!view?.me;
   const hello = (n: string) => {

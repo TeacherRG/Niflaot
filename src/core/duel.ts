@@ -29,6 +29,10 @@ export interface Statement {
   ex?: string;
   /** вопрос без своих вариантов ничего не значит («Что написано раньше?») — варианты, из которых выбирают */
   among?: string[];
+  /** номер вопроса в колоде и номер утверждаемого варианта — по ним каждый экран показывает утверждение на своём языке
+   * (колоды на ru/en/de одинаковы по порядку — scripts/check-quiz.ts) */
+  k?: number;
+  n?: number;
 }
 
 /** утверждений в одной игре */
@@ -57,8 +61,9 @@ export function statementsOf(qs: QuizQuestion[], n = DUEL_SIZE, rnd = Math.rando
   return pick.map((q, k) => {
     const wrong = q.o.map((_, i) => i).filter((i) => i !== q.a);
     const t = truth[k] || !wrong.length;
-    const o = t ? q.o[q.a] : q.o[wrong[Math.floor(rnd() * wrong.length)]];
-    return { q: q.q, o, t, right: q.o[q.a], ...(q.ex ? { ex: q.ex } : {}), ...((seen.get(q.q) ?? 0) > 1 ? { among: q.o } : {}) };
+    const n = t ? q.a : wrong[Math.floor(rnd() * wrong.length)];
+    const o = q.o[n];
+    return { q: q.q, o, t, right: q.o[q.a], k: qs.indexOf(q), n, ...(q.ex ? { ex: q.ex } : {}), ...((seen.get(q.q) ?? 0) > 1 ? { among: q.o } : {}) };
   });
 }
 
@@ -226,17 +231,19 @@ export interface DuelView {
   phase: Phase;
   code: string;
   title: string;
+  /** колода — чтобы экран взял её на своём языке */
+  deck?: string;
   lang: string;
   i: number;
   n: number;
   game: number;
-  st?: { q: string; o: string; among?: string[]; shown: number; deadline: number };
+  st?: { q: string; o: string; among?: string[]; k?: number; n?: number; shown: number; deadline: number };
   /** после ответов: правда ли, верный ответ, пояснение */
   reveal?: { t: boolean; right: string; ex?: string; deadline: number };
   me?: SeatView;
   them?: SeatView;
   /** в конце — все утверждения и ответы обоих */
-  log?: { q: string; o: string; t: boolean; right: string; me?: boolean; them?: boolean }[];
+  log?: { q: string; o: string; t: boolean; right: string; k?: number; n?: number; me?: boolean; them?: boolean }[];
   now: number;
 }
 
@@ -259,13 +266,33 @@ export function duelView(d: Duel, now: number, pid?: string): DuelView {
   const mine = pid ? seatOf(d, pid) : undefined;
   const other = d.seats.find((s) => s.pid !== pid);
   const open = d.phase === 'reveal';
-  const v: DuelView = { phase: d.phase, code: d.code, title: d.deck.title, lang: d.lang, i: d.i, n: d.st.length, game: d.game, now };
+  const v: DuelView = { phase: d.phase, code: d.code, title: d.deck.title, deck: d.deck.id, lang: d.lang, i: d.i, n: d.st.length, game: d.game, now };
   if (mine) v.me = seatView(d, mine, open);
   if (other) v.them = seatView(d, other, open);
   const st = d.st[d.i];
-  if ((d.phase === 'question' || open) && st) v.st = { q: st.q, o: st.o, ...(st.among ? { among: st.among } : {}), shown: d.shown, deadline: d.deadline };
+  if ((d.phase === 'question' || open) && st) v.st = { q: st.q, o: st.o, ...(st.among ? { among: st.among } : {}), ...(st.k !== undefined ? { k: st.k, n: st.n } : {}), shown: d.shown, deadline: d.deadline };
   if (open && st) v.reveal = { t: st.t, right: st.right, ...(st.ex ? { ex: st.ex } : {}), deadline: d.deadline };
   if (d.phase === 'final')
-    v.log = d.st.map((x, k) => ({ q: x.q, o: x.o, t: x.t, right: x.right, me: mine?.ans[k]?.[0], them: other?.ans[k]?.[0] }));
+    v.log = d.st.map((x, k) => ({ q: x.q, o: x.o, t: x.t, right: x.right, ...(x.k !== undefined ? { k: x.k, n: x.n } : {}), me: mine?.ans[k]?.[0], them: other?.ans[k]?.[0] }));
   return v;
+}
+
+/** Тот же вид — на языке этого экрана: тексты утверждения, ответа и пояснения берутся из колоды на его языке
+ * (у хевруты сайт может быть на другом языке; владелец, 16.12.2026). Нет номеров или колода не та — как прислано. */
+export function localView(v: DuelView, deck: { title: string; questions: QuizQuestion[] } | null): DuelView {
+  if (!deck) return v;
+  const qs = deck.questions;
+  const at = (k?: number, n?: number) => (k !== undefined && n !== undefined && qs[k] && qs[k].o[n] !== undefined ? qs[k] : null);
+  const out: DuelView = { ...v, title: deck.title };
+  const sq = v.st && at(v.st.k, v.st.n);
+  if (v.st && sq) {
+    out.st = { ...v.st, q: sq.q, o: sq.o[v.st.n!], ...(v.st.among ? { among: sq.o } : {}) };
+    if (v.reveal) out.reveal = { ...v.reveal, right: sq.o[sq.a], ex: sq.ex };
+  }
+  if (v.log)
+    out.log = v.log.map((x) => {
+      const q = at(x.k, x.n);
+      return q ? { ...x, q: q.q, o: q.o[x.n!], right: q.o[q.a] } : x;
+    });
+  return out;
 }
