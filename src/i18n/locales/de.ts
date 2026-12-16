@@ -1168,6 +1168,7 @@ const de: Messages = {
   'listen.btnText': 'Text anhören',
   'listen.langLabel': "Was vorgelesen wird",
   'listen.langTr': "Übersetzung",
+  'tanakh.info': "So nutzt du diese Seite",
   'listen.play': 'Abspielen',
   'listen.pause': 'Pause',
   'listen.prev': 'Vorheriger Teil',

@@ -1,3 +1,4 @@
+import type { MessageKey } from '../i18n/locales/ru';
 import { ListenBar } from './ListenBar';
 import { AddCourse } from './AddCourse';
 import { readKey, tanakhLang, tanakhNarration, tanakhSlug } from '../core/tanakhNarration';
@@ -433,7 +434,7 @@ function PrintMenu({ other, both, setBoth }: { other: Section; both: boolean; se
   const close = useCallback(() => setOpen(false), []);
   useDismiss(open, root, close);
   return (
-    <div className="tk-print" ref={root}>
+    <div className="tk-print tk-print-menu" ref={root}>
       <button type="button" className="lang-btn tk-print-btn" aria-label={t('print.button')} aria-haspopup="true" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
         <Icon name="print" size={17} />
         <span>{t('print.button')}</span>
@@ -454,6 +455,70 @@ function PrintMenu({ other, both, setBoth }: { other: Section; both: boolean; se
           >
             <Icon name="print" size={16} /> {t('print.button')}
           </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** «Слушать отрывок»: на каком языке — одной кнопкой со списком (владелец, 16.12.2026: «всё в одну строчку») */
+function ListenLangMenu({ lang, setLang }: { lang: 'tr' | 'he'; setLang: (l: 'tr' | 'he') => void }) {
+  const { t } = useI18n();
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const close = useCallback(() => setOpen(false), []);
+  useDismiss(open, root, close);
+  const name = (l: 'tr' | 'he') => (l === 'he' ? <span lang="he">עברית</span> : t('listen.langTr'));
+  return (
+    <div className="tk-print" ref={root}>
+      <button type="button" className="lang-btn tk-print-btn tk-listen-btn" aria-label={t('listen.langLabel')} title={t('listen.langLabel')} aria-haspopup="true" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        <Icon name="globe" size={16} />
+        <span>{name(lang)}</span>
+        <span aria-hidden="true">▾</span>
+      </button>
+      {open && (
+        <ul className="lang-list tk-listen-list" role="listbox" aria-label={t('listen.langLabel')}>
+          {(['tr', 'he'] as const).map((l) => (
+            <li key={l}>
+              <button
+                type="button"
+                role="option"
+                aria-selected={lang === l}
+                className={lang === l ? 'on' : ''}
+                onClick={() => {
+                  setLang(l);
+                  close();
+                }}
+              >
+                {name(l)}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+/** «ⓘ» рядом со «Слушать отрывок»: подсказки к тексту (слова на иврите, маячки) — вместо строк над стихами */
+function InfoMenu({ hints }: { hints: { key: MessageKey; dot?: boolean }[] }) {
+  const { t } = useI18n();
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const close = useCallback(() => setOpen(false), []);
+  useDismiss(open, root, close);
+  return (
+    <div className="tk-print" ref={root}>
+      <button type="button" className="lang-btn tk-print-btn tk-info-btn" aria-label={t('tanakh.info')} title={t('tanakh.info')} aria-haspopup="true" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        <span aria-hidden="true">ⓘ</span>
+      </button>
+      {open && (
+        <div className="lang-list tk-print-list tk-info-list" role="dialog" aria-label={t('tanakh.info')}>
+          {hints.map((h) => (
+            <p key={h.key} className={h.dot ? 'kp-hint' : undefined}>
+              {h.dot && <span className="kp-dot" aria-hidden="true" />} {t(h.key)}
+            </p>
+          ))}
         </div>
       )}
     </div>
@@ -617,6 +682,15 @@ export function TanakhPage({ section, date }: { section: Section; date?: string 
   // shown — the site's language
   const spoken = content ? tanakhLang(content, want ?? locale) : 'en';
   const isToday = day.date === today;
+  // подсказки к тексту — в кнопке «ⓘ» рядом со «Слушать отрывок» (владелец, 16.12.2026: «убери это в кнопку информация»)
+  const hints: { key: MessageKey; dot?: boolean }[] =
+    !sec || mode === 'grammar'
+      ? []
+      : [
+          ...(he && parsed?.[section].v ? [{ key: (touchOnly() ? 'wp.hintTouch' : 'wp.hint') as MessageKey }] : []),
+          ...(keys && sec.verses.some((v) => keys[`${v.b} ${v.c}:${v.v}`]) ? [{ key: 'keys.hint' as MessageKey, dot: true }] : []),
+          ...(livings.size > 0 ? [{ key: 'living.hintDay' as MessageKey, dot: true }] : []),
+        ];
 
   return (
     <>
@@ -624,7 +698,6 @@ export function TanakhPage({ section, date }: { section: Section; date?: string 
       <div className={`wrap tk${mode === 'grammar' ? ' tk-gr' : ''}`}>
         <article>
           <TanakhMasthead title={title} he={SECTION_HE[section]} route={`${section}/${day.date}`} date={day.date} />
-          <p className="wing-tag adults no-print">{t('wing.adults')}</p>
           <nav className="tk-tabs no-print" aria-label={t('tanakh.sectionsLabel')}>
             {(['neviim', 'ketuvim'] as const).map((s) => (
               <a key={s} href={`#/${s}/${day.date}`} className={s === section ? 'on' : undefined} aria-current={s === section ? 'page' : undefined}>
@@ -685,20 +758,13 @@ export function TanakhPage({ section, date }: { section: Section; date?: string 
               <Icon name="search" size={17} />
               <span>{t('search.short')}</span>
             </a>
+            {/* на телефоне «Печать» — в нижней панели (владелец, 16.12.2026: «она и так есть внизу») */}
             {sec && <PrintMenu other={other} both={printBoth} setBoth={setPrintBoth} />}
           </div>
           {missing && <p className="tk-note">{t(want === 'de' ? 'tanakh.deMissing' : 'tanakh.ruMissing')}</p>}
           {/* «Слушать»: the translation and Metzudat David read aloud (src/core/tanakhNarration.ts) */}
           {sec && content && (
             <>
-              {/* what is read: the translation with Metzudat David, or the Hebrew verses (owner, 02.12.2026) */}
-              <div className="listen-lang no-print" role="group" aria-label={t('listen.langLabel')}>
-                {(['tr', 'he'] as const).map((l) => (
-                  <button key={l} type="button" className={listenLang === l ? 'on' : ''} aria-pressed={listenLang === l} onClick={() => setListenLang(l)}>
-                    {l === 'he' ? <span lang="he">עברית</span> : t('listen.langTr')}
-                  </button>
-                ))}
-              </div>
               <ListenBar
                 key={`${section}-${day.date}-${spoken}-${listenLang}`}
                 slug={tanakhSlug(section, day.date)}
@@ -707,6 +773,12 @@ export function TanakhPage({ section, date }: { section: Section; date?: string 
                 passage
                 follow
                 load={() => tanakhNarration(content, section, listenLang === 'he' ? 'he' : spoken)}
+                extra={
+                  <>
+                    <ListenLangMenu lang={listenLang} setLang={setListenLang} />
+                    {hints.length > 0 && <InfoMenu hints={hints} />}
+                  </>
+                }
               />
             </>
           )}
@@ -719,17 +791,6 @@ export function TanakhPage({ section, date }: { section: Section; date?: string 
             <TanakhGrammar verses={sec.verses} date={day.date} section={section} parse={parsed?.[section].v} tr={tr} />
           ) : (
             <>
-              {he && parsed?.[section].v && <p className="tk-hint no-print">{t(touchOnly() ? 'wp.hintTouch' : 'wp.hint')}</p>}
-              {keys && sec.verses.some((v) => keys[`${v.b} ${v.c}:${v.v}`]) && (
-                <p className="tk-hint kp-hint no-print">
-                  <span className="kp-dot" aria-hidden="true" /> {t('keys.hint')}
-                </p>
-              )}
-              {livings.size > 0 && (
-                <p className="tk-hint kp-hint no-print">
-                  <span className="kp-dot" aria-hidden="true" /> {t('living.hintDay')}
-                </p>
-              )}
               <Verses verses={sec.verses} he={he} tr={tr} md={view.md} rashi={view.rashi} parse={parsed?.[section].v} atlas={atlas?.v} keys={keys} living={livings} notes={{ section, date: day.date }} />
               {livings.size > 0 && <LivingPop />}
               {he && parsed?.[section].v && <WordPop />}

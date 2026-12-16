@@ -1154,6 +1154,7 @@ const he: Partial<Messages> = {
   'listen.btnText': 'להאזין לטקסט',
   'listen.langLabel': "מה לקרוא בקול",
   'listen.langTr': "תרגום",
+  'tanakh.info': "איך משתמשים בדף",
   'listen.play': "השמעה",
   'listen.pause': "השהיה",
   'listen.prev': "החלק הקודם",

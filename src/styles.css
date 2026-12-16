@@ -6426,3 +6426,25 @@ html:has(.zip-play) .top{flex:none}
 .ln-fold>summary small{line-height:1.35}
 .ln-fold>.ln-fold-in{padding:0 8px 12px}
 .ln-fold>.ln-fold-in>.ln-path{padding:0}
+
+/* «Слушать отрывок» — одной строкой: кнопка, язык прослушивания ▾, «ⓘ» с подсказками к тексту (владелец, 16.12.2026) */
+.listen:not(.on){flex-wrap:nowrap;gap:8px}
+.listen:not(.on) .listen-go{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk-listen-btn,.tk-info-btn{min-height:44px;gap:6px;white-space:nowrap}
+.tk-info-btn{min-width:44px;padding:6px 10px;font-size:20px;line-height:1;justify-content:center}
+.tk-listen-btn [lang="he"]{font-family:'Frank Ruhl Libre',serif;font-size:1.05rem}
+.tk-listen-list{min-width:160px}
+.tk-listen-list button{display:block;width:100%;min-height:44px;padding:8px 12px;border:0;border-radius:8px;background:transparent;font:inherit;font-size:15px;color:var(--ink);text-align:start;cursor:pointer}
+.tk-listen-list button.on{background:var(--tchelet-soft);color:var(--tchelet-deep);font-weight:700}
+.tk-listen-list button [lang="he"]{font-family:'Frank Ruhl Libre',serif;font-size:1.1rem}
+.tk-info-list{min-width:0;width:min(360px,100%)}
+.tk-info-list p{margin:0;font-size:14px;line-height:1.45;color:var(--ink-2)}
+.tk-info-list .kp-dot{width:9px;height:9px;margin-inline-end:4px;vertical-align:1px}
+@media (max-width:420px){.tk-print-btn.tk-listen-btn span{display:inline}.tk-listen-btn{padding-inline:10px}}
+/* списки открываются под строкой, от её начала — не уходят за край экрана */
+.listen:not(.on){position:relative}
+.listen:not(.on) .tk-print{position:static}
+.listen:not(.on) .tk-listen-list,.listen:not(.on) .tk-info-list{inset-inline-start:0;inset-inline-end:auto}
+.tk-info-btn span{display:inline!important;font-family:system-ui,sans-serif}
+@media (max-width:420px){.tk-listen-btn svg{display:none}.tk-listen-btn{padding-inline:9px;gap:4px}.listen:not(.on) .listen-go{padding-inline:12px}.listen:not(.on){gap:6px}}
+html.tabbed:has(.tabbar.adults) .tk-print-menu{display:none}
