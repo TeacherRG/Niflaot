@@ -48,6 +48,8 @@ import {
   tanakhUnits,
   groupUnits,
   rootUnits,
+  rootRoles,
+  clusters,
   deckId,
   torahUnits,
   VERSE_FIND_MAX,
@@ -940,10 +942,19 @@ function Lesson({ unit, part, hard, exam, warm, known, adults, onClose }: { unit
       }
       setNearly(nearlyRight(ex, words));
       answer(right, right && tries > 0);
+    } else if (ex.t === 'family') {
+      const right = isRight(ex, built.map((k) => ex.options[k].key));
+      // a wrong gathering is marked and hinted, twice — then the answer
+      if (!right && !exam && tries < 2) {
+        setTries(tries + 1);
+        feedback('wrong');
+        return;
+      }
+      answer(right, right && tries > 0);
     }
     else if (sel != null) answer(isRight(ex, sel));
   };
-  const ready = ex && (ex.t === 'build' ? built.length > 0 : sel != null);
+  const ready = ex && (ex.t === 'build' || ex.t === 'family' ? built.length > 0 : sel != null);
   // the end: a fanfare and confetti — the more, the better the lesson went
   useEffect(() => {
     if (!done) return;
@@ -1092,6 +1103,7 @@ function Lesson({ unit, part, hard, exam, warm, known, adults, onClose }: { unit
         {ex.t === 'build' && <Build key={i} ex={ex} built={built} state={state} tries={tries} onBuilt={setBuilt} />}
         {ex.t === 'gap' && <Gap ex={ex} sel={sel} state={state} onPick={setSel} />}
         {ex.t === 'root' && <Root ex={ex} sel={sel} state={state} onPick={setSel} />}
+        {ex.t === 'family' && <Family key={i} ex={ex} picked={built} state={state} tries={tries} onPick={setBuilt} />}
         {ex.t === 'find' && <Find ex={ex} sel={sel} state={state} onPick={setSel} />}
         {ex.t === 'prefix' && <PrefixQ ex={ex} sel={sel} state={state} onPick={setSel} />}
         {ex.t === 'base' && <BaseQ ex={ex} sel={sel} state={state} onPick={setSel} />}
@@ -1156,6 +1168,16 @@ function Solution({ ex, t }: { ex: Exercise; t: T }) {
           {ex.right.map((i) => ex.verse.words[i]).join(', ')}
         </span>
         {!ex.prefix && <> — {ex.item.tr}</>}
+      </span>
+    );
+  if (ex.t === 'family')
+    return (
+      <span className="ln-sol ln-sol-fam">
+        {ex.options.filter((o) => ex.right.includes(o.key)).map((o) => (
+          <span key={o.key}>
+            <RootWord he={o.he} root={ex.root} /> — {o.tr}
+          </span>
+        ))}
       </span>
     );
   const form = ex.t === 'build' ? ex.form : ex.t === 'prefix' || ex.t === 'base' ? ex.form : undefined;
@@ -1266,7 +1288,13 @@ function Intro({ item, letter, read }: { item: Item; letter: boolean; read?: Rea
       <p className="ln-ask">
         <span className="ln-new">{t(letter ? 'ln.newLetter' : 'ln.new')}</span>
       </p>
-      <Prompt item={item} letter={letter} big />
+      {item.family && item.root && rootRoles(clusters(item.he), item.root) ? (
+        <p className="ln-prompt ln-rw-big">
+          <RootWord he={item.he} root={item.root} legend />
+        </p>
+      ) : (
+        <Prompt item={item} letter={letter} big />
+      )}
       <Say item={item} />
       <p className="ln-intro-tr">{item.tr}</p>
       {letter && (
@@ -1292,17 +1320,14 @@ function Intro({ item, letter, read }: { item: Item; letter: boolean; read?: Rea
         </p>
       )}
       {/* «Семья корня»: the verb's real forms and the other words of the root */}
-      {item.verbs && <VerbForms verbs={item.verbs} />}
+      {item.verbs && <VerbForms verbs={item.verbs} root={item.root ?? ''} />}
       {item.family && item.family.length > 0 && (
         <div className="ln-family">
           <p className="ln-family-h">{t('ln.rfFamily')}</p>
           <ul>
             {item.family.map((f) => (
               <li key={f.he}>
-                <span className="he" lang="he">
-                  {f.he}
-                </span>{' '}
-                — {f.tr}
+                <RootWord he={f.he} root={item.root ?? ''} /> — {f.tr}
               </li>
             ))}
           </ul>
@@ -1324,7 +1349,7 @@ function Intro({ item, letter, read }: { item: Item; letter: boolean; read?: Rea
 }
 
 /** «и он сказал: וַיֹּאמֶר · он скажет: יֹאמַר» — the forms as they stand in Tanakh */
-function VerbForms({ verbs }: { verbs: [string, string][] }) {
+function VerbForms({ verbs, root }: { verbs: [string, string][]; root: string }) {
   const { t, locale } = useI18n();
   const lang = locale === 'en' || locale === 'de' ? locale : 'ru';
   return (
@@ -1333,10 +1358,7 @@ function VerbForms({ verbs }: { verbs: [string, string][] }) {
       <ul>
         {verbs.map(([he, code]) => (
           <li key={he}>
-            <span className="he" lang="he">
-              {he}
-            </span>{' '}
-            — {code === 'past' ? t('ln.rfPast') : VERBS.find((v) => v.code === code)?.tr[lang] ?? ''}
+            <RootWord he={he} root={root} /> — {code === 'past' ? t('ln.rfPast') : VERBS.find((v) => v.code === code)?.tr[lang] ?? ''}
           </li>
         ))}
       </ul>
@@ -1566,6 +1588,7 @@ function BuildParts({ ex }: { ex: Extract<Exercise, { t: 'build' }> }) {
   if (!f)
     return (
       <p className="ln-build-parts">
+        <RootWord he={ex.item.he} root={ex.root ?? ''} legend />
         {t('ln.bh.rootIs')}{' '}
         <span className="he ln-root-tag" lang="he">
           {[...(ex.root ?? '')].join('־')}
@@ -1658,6 +1681,114 @@ function Root({ ex, sel, state, onPick }: { ex: Extract<Exercise, { t: 'root' }>
           );
         })}
       </div>
+    </>
+  );
+}
+
+/**
+ * A word as a construction (владелец, 16.12.2026: «корень — жирно чёрным, все изменения цветные: огласовки, приставки,
+ * окончания»): the root's letters bold black; the vowel points, the letters before the root, after it and between its
+ * letters — each in its colour. The root not seen in the word (לָלֶכֶת) — the word plain. `legend` — what the colours are.
+ */
+function RootWord({ he, root, legend }: { he: string; root: string; legend?: boolean }) {
+  const { t } = useI18n();
+  const cs = clusters(he);
+  const roles = root ? rootRoles(cs, root) : undefined;
+  if (!roles)
+    return (
+      <span className="he" lang="he">
+        {he}
+      </span>
+    );
+  const first = roles.indexOf('root');
+  const last = roles.lastIndexOf('root');
+  const kinds = cs.map((_, k) => (roles[k] === 'root' ? 'root' : k < first ? 'pre' : k > last ? 'suf' : 'mid'));
+  const used = new Set<string>(kinds);
+  const word = (
+    <span className="rw he" lang="he" dir="rtl">
+      {cs.map((c, k) => {
+        // the shin / sin dot belongs to the letter; the vowel points and the dagesh — a change, in colour
+        const dots = c.slice(1).replace(/[^\u05C1\u05C2]/g, '');
+        const marks = c.slice(1).replace(/[\u05C1\u05C2]/g, '');
+        if (marks) used.add('v');
+        return (
+          <span key={k} className="rw-c">
+            <span className={`rw-${kinds[k]}`}>{c[0] + dots}</span>
+            {marks && <span className="rw-v">{marks}</span>}
+          </span>
+        );
+      })}
+    </span>
+  );
+  if (!legend) return word;
+  return (
+    <span className="rw-box">
+      {word}
+      <span className="rw-legend">
+        {(['root', 'v', 'pre', 'mid', 'suf'] as const)
+          .filter((k) => used.has(k))
+          .map((k) => (
+            <span key={k} className={`rw-key rw-k-${k}`}>
+              {t(`ln.rw.${k}`)}
+            </span>
+          ))}
+      </span>
+    </span>
+  );
+}
+
+/**
+ * «Соберите все слова с корнем …»: tap the words; a wrong try — the words of another root among the chosen ones red, a hint;
+ * after the answer — every word as a construction, with its translation.
+ */
+function Family({ ex, picked, state, tries, onPick }: { ex: Extract<Exercise, { t: 'family' }>; picked: number[]; state: State; tries: number; onPick: (b: number[]) => void }) {
+  const { t } = useI18n();
+  const rootLetters = [...ex.root].join('־');
+  const wrongPicked = picked.some((k) => !ex.right.includes(ex.options[k].key));
+  return (
+    <>
+      <p className="ln-ask">{t('ln.q.family')}</p>
+      <p className="ln-fam-root he" lang="he">
+        {rootLetters}
+      </p>
+      <div className="ln-fam">
+        {ex.options.map((o, k) => {
+          const on = picked.includes(k);
+          const right = ex.right.includes(o.key);
+          const mark =
+            state === 'answer'
+              ? on ? (tries > 0 && !right ? ' wrong shake' : ' sel') : ''
+              : right ? (on ? ' right' : ' missed') : on ? ' wrong' : '';
+          return (
+            <button
+              key={o.key}
+              type="button"
+              className={`ln-opt ln-fam-w${mark}`}
+              disabled={state !== 'answer'}
+              aria-pressed={on}
+              onClick={() => onPick(on ? picked.filter((x) => x !== k) : [...picked, k])}
+            >
+              {state === 'answer' ? (
+                <span className="he" lang="he">
+                  {o.he}
+                </span>
+              ) : (
+                <>
+                  {right ? <RootWord he={o.he} root={ex.root} /> : <span className="he" lang="he">{o.he}</span>}
+                  <small>{o.tr}</small>
+                </>
+              )}
+            </button>
+          );
+        })}
+      </div>
+      {state === 'answer' && tries > 0 ? (
+        <p className="ln-build-hint" role="status">
+          {wrongPicked ? t('ln.fam.other') : t('ln.fam.more')} {tries > 1 && t('ln.fam.look', { root: rootLetters })}
+        </p>
+      ) : (
+        state === 'answer' && <small className="ln-hint">{t('ln.fam.hint')}</small>
+      )}
     </>
   );
 }

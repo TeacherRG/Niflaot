@@ -51,6 +51,14 @@ function checkEx(u: Unit, ex: Exercise, where: string) {
         err(`${where}: «пары» — одинаковые: ${ex.pairs.map((p) => `${p.he}=${p.tr}`).join(', ')}`);
       return;
     }
+    case 'family': {
+      const keys = ex.options.map((o) => o.key);
+      if (new Set(ex.options.map((o) => o.he)).size !== keys.length) err(`${where}: «семья» ${ex.root} — одинаковые слова`);
+      if (ex.right.length < 2 || ex.right.some((k) => !keys.includes(k))) err(`${where}: «семья» ${ex.root} — верных ${ex.right.length}`);
+      for (const o of ex.options) if ((o.root === ex.root) !== ex.right.includes(o.key)) err(`${where}: «семья» ${ex.root} — ${o.he} (${o.root}) не на своём месте`);
+      if (keys.length - ex.right.length < 2) err(`${where}: «семья» ${ex.root} — мало чужих слов`);
+      break;
+    }
     case 'build': {
       const bag = [...ex.tiles];
       for (const a of ex.answer) {
@@ -59,8 +67,9 @@ function checkEx(u: Unit, ex: Exercise, where: string) {
         else bag.splice(k, 1);
       }
       const made = ex.words ? ex.answer.join(' ') : ex.answer.join('');
-      if (made !== ex.item.he) err(`${where}: «собери» ${ex.item.he} — из ответа выходит ${made}`);
-      if (!ex.words && /[׳\-־]/.test(ex.item.he)) err(`${where}: «собери» — Имя по буквам: ${ex.item.he}`);
+      if (made !== (ex.form?.he ?? ex.item.he)) err(`${where}: «собери» ${ex.form?.he ?? ex.item.he} — из ответа выходит ${made}`);
+      if (ex.roles && ex.roles.length !== ex.answer.length) err(`${where}: «собери» ${ex.item.he} — частей ${ex.answer.length}, ролей ${ex.roles.length}`);
+      if (!ex.words && /[׳\-־]/.test(ex.form?.he ?? ex.item.he)) err(`${where}: «собери» — Имя по буквам: ${ex.form?.he ?? ex.item.he}`);
       if (!isRight(ex, ex.answer)) err(`${where}: «собери» ${ex.item.he} — ответ не засчитан`);
       if (nearlyRight(ex, ex.answer)) err(`${where}: «собери» ${ex.item.he} — точный ответ помечен «почти»`);
       return;
@@ -331,6 +340,7 @@ for (const locale of ['ru', 'en', 'de'] as const) {
     if (!ru.flatMap((u) => u.items).some((x) => x.verbs?.length)) err(`семья корня ${locale}: нет форм глагола`);
     const built = ru.flatMap((u) => makeLesson(u, null, true)).filter((x): x is Extract<Exercise, { t: 'build' }> => x.t === 'build' && !!x.roles);
     if (!built.length) err(`семья корня ${locale}: нет «Соберите слово» с корнем`);
+    if (!ru.some((u) => makeLesson(u, u.items.slice(0, 5)).some((x) => x.t === 'family'))) err(`семья корня ${locale}: нет «Соберите все слова с корнем»`);
     checkUnits(ru, `семья корня ${locale}`);
   }
   // транслит: у первых TRANSLIT_WORDS слов Танаха — чтение (кроме Имён), латиницей / кириллицей, без иврита

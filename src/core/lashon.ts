@@ -386,6 +386,8 @@ export type Exercise =
   | { t: 'gap'; item: Item; at: number; parts: string[]; options: string[] }
   /** adults: the root of the word */
   | { t: 'root'; item: Item; options: string[] }
+  /** «Семья корня»: tap all the words of the root `root` among the words of other roots; `right` — their keys */
+  | { t: 'family'; item: Item; root: string; options: Item[]; right: string[] }
   /**
    * «Найди в стихе»: tap the word of the lesson in a real verse, in the form it stands there (owner, 28.11.2026: the card shows
    * לָבוֹא, the verse — יָבֹאוּ); «Формы» — a word with this prefix. `right` — the words that count.
@@ -653,6 +655,35 @@ export function makeLesson(unit: Unit, part: Item[] | null, hard = false, warm: 
   return [...warmUp(u, warm), ...lessonBody(u, part, hard)];
 }
 function lessonBody(unit: Unit, part: Item[] | null, hard: boolean): Exercise[] {
+  const ex = lessonCore(unit, part, hard);
+  // «Семья корня»: at the end — gather all the words of a root met so far (the lesson's and the earlier ones of the unit)
+  if (unit.id.startsWith('rf-')) {
+    const upTo = part?.length ? unit.items.slice(0, unit.items.indexOf(part.at(-1)!) + 1) : unit.items;
+    const roots = [...new Set((part?.length ? part : shuffle(unit.items)).map((x) => x.root!))].slice(0, part?.length ? 2 : 1);
+    for (const r of roots) {
+      const f = familyEx(r, upTo.filter((x) => x.root === r), unit);
+      // a lesson stays within 20 exercises, with «Повторим» before it
+      if (f && ex.length + WARM < 20) ex.push(f);
+    }
+  }
+  return ex;
+}
+/**
+ * «Соберите все слова с корнем …» (владелец, 16.12.2026: «интерактивный конструктор — собери все слова с этим корнем»): the
+ * words of the root met so far and words of other roots, the closest first — ones that share a letter of the root.
+ */
+export function familyEx(root: string, members: Item[], unit: Unit): Exercise | null {
+  if (members.length < 2) return null;
+  const rl = new Set([...root].map(plain));
+  const shares = (x: Item) => clusters(x.he).filter((c) => rl.has(plain(c[0]))).length;
+  const others = shuffle(unit.pool.filter((x) => x.root && x.root !== root && !members.some((m) => alike(m, x))))
+    .sort((a, b) => shares(b) - shares(a))
+    .filter((x, i, xs) => xs.findIndex((y) => core(y.he) === core(x.he)) === i)
+    .slice(0, Math.max(3, 6 - members.length));
+  if (others.length < 2) return null;
+  return { t: 'family', item: members[0], root, options: shuffle([...members, ...others]), right: members.map((x) => x.key) };
+}
+function lessonCore(unit: Unit, part: Item[] | null, hard: boolean): Exercise[] {
   if (part?.length) {
     const ex = drill({ ...unit, items: part }, 1);
     // one verse with a new word — unless the lesson is already long (a short remainder joined it)
@@ -794,6 +825,8 @@ export function isRight(ex: Exercise, answer: string[] | string): boolean {
       return answer === ex.parts[ex.at];
     case 'root':
       return answer === ex.item.root;
+    case 'family':
+      return Array.isArray(answer) && answer.length === ex.right.length && ex.right.every((k) => answer.includes(k));
     case 'find':
       return typeof answer === 'string' && ex.right.includes(Number(answer));
     case 'prefix':
