@@ -6522,3 +6522,9 @@ html[data-theme="dark"] .rw-root{color:#fff}
   .rd-col-l{font-size:.62em}
   .sd-col-l{font-size:.9em}
 }
+
+/* сидур: подсказки — в «ⓘ» (владелец, 16.12.2026) */
+.sd-info{position:relative;flex:none}
+.sd-info-btn span{font-family:system-ui,sans-serif;font-size:20px;line-height:1}
+.sd-info-list{inset-inline-end:0;inset-inline-start:auto;top:calc(100% + 6px);width:min(320px,86vw);z-index:30}
+.sd-info-list p+p{margin-top:8px}
