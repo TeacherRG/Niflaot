@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useI18n } from '../i18n';
 import { uiLang } from '../i18n/uiLang';
 import { fetchPart, forgetPart, partBlob, ListenError, loadNarration, silence } from '../core/listen';
@@ -27,6 +27,7 @@ export function ListenBar({
   passage,
   btn,
   follow,
+  extra,
 }: {
   slug: string;
   lang: string;
@@ -38,6 +39,8 @@ export function ListenBar({
   btn?: MessageKey;
   /** light the word that is heard (the parts say which elements they read — `seg`; src/core/listenFollow.ts) */
   follow?: boolean;
+  /** buttons in the same line as «Слушать» (the passage of the day: language, info) — shown even without a recording */
+  extra?: ReactNode;
 }) {
   const { t, ui } = useI18n();
   const [nar, setNar] = useState<Narration | null>(null);
@@ -109,7 +112,7 @@ export function ListenBar({
     return () => cancelAnimationFrame(frame);
   }, [follow, nar, status]);
 
-  if (!nar) return null;
+  if (!nar) return extra ? <div className="listen no-speak">{extra}</div> : null;
   const parts = nar.parts;
   const btnKey: MessageKey = btn ?? (passage ? 'listen.btnPassage' : 'listen.btn');
 
@@ -243,6 +246,7 @@ export function ListenBar({
         <button type="button" className="btn listen-go" onClick={start}>
           🎧 {t(btnKey)}
         </button>
+        {extra}
       </div>
     );
 

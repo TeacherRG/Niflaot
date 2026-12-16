@@ -1180,6 +1180,7 @@ const uk: Partial<Messages> = {
   'listen.btnText': 'Слухати текст',
   'listen.langLabel': "Що читати вголос",
   'listen.langTr': "Переклад",
+  'tanakh.info': "Як користуватися сторінкою",
   'listen.play': 'Слухати',
   'listen.pause': 'Пауза',
   'listen.prev': 'Попередня частина',
