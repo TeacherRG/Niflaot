@@ -6341,6 +6341,7 @@ html:has(.ml-play) .top{flex:none}
 .ln-tabs button.on{background:var(--night);color:#fff}
 html[data-theme="dark"] .ln-tabs button.on{background:var(--tchelet-deep)}
 @media (max-width:420px){.ln-tabs button{font-size:14px;padding:8px 10px}.ln-route-stats b{font-size:16px}}
+@media (max-width:640px){.ln-tabs{flex-wrap:wrap;border-radius:18px;overflow:visible}.ln-tabs button{flex:1 1 auto;min-width:0;padding:6px 10px;white-space:normal;line-height:1.15;border-radius:14px}}
 .ln-route h2 .he{justify-self:start}
 .ln-about{margin:4px 0 6px}
 .ln-about>summary{display:inline-flex;align-items:center;gap:6px;min-height:44px;cursor:pointer;font-weight:600;color:var(--tchelet-deep);list-style:none}
