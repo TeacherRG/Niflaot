@@ -68,7 +68,7 @@ function problems(o: Out) {
   for (const [k, [he, inf, root, , ru, en, de]] of Object.entries(o)) {
     if (!/[ְ-ׇ]/.test(he)) bad.push(`${k}: без огласовок`);
     if (inf && !inf.startsWith('ל')) bad.push(`${k}: инфинитив без ל`);
-    if (!/^[א-ת]{2,4}$/.test(root)) bad.push(`${k}: корень «${root}»`);
+    if (!/^[א-ת]{2,5}$/.test(root)) bad.push(`${k}: корень «${root}»`);
     for (const [l, t] of [['ru', ru], ['en', en], ['de', de]] as const) {
       if (!t?.trim()) bad.push(`${k}: нет перевода ${l}`);
       else if (BAD.some((r) => r.test(t))) bad.push(`${k}: ${l} «${t}»`);

@@ -973,7 +973,7 @@
  },
  {
   "head": "דִּיּוּר",
-  "root": "גור",
+  "root": "דור",
   "ru": "жилье",
   "en": "housing",
   "de": "Wohnraum"
@@ -1171,7 +1171,7 @@
  },
  {
   "head": "הַגָּדָה",
-  "root": "הגד",
+  "root": "נגד",
   "ru": "сказание, рассказ; Агада",
   "en": "telling; Haggadah",
   "de": "Erzählung; Haggada"
@@ -3958,7 +3958,7 @@
  },
  {
   "head": "סִנְכְּרֵן",
-  "root": "סנכר",
+  "root": "סנכרן",
   "ru": "синхронизировать",
   "en": "to synchronize",
   "de": "synchronisieren",
@@ -3966,7 +3966,7 @@
  },
  {
   "head": "סִנְכְּרֵן",
-  "root": "סנכר",
+  "root": "סנכרן",
   "ru": "синхронизировать",
   "en": "to synchronize",
   "de": "synchronisieren",
@@ -4120,7 +4120,7 @@
  },
  {
   "head": "סָקַר",
-  "root": "סכר",
+  "root": "סקר",
   "ru": "обозревать, делать обзор",
   "en": "to survey, to review",
   "de": "überblicken, untersuchen",
@@ -4128,7 +4128,7 @@
  },
  {
   "head": "סְקִירָה",
-  "root": "סכר",
+  "root": "סקר",
   "ru": "обзор",
   "en": "review, survey",
   "de": "Überblick"
@@ -4752,7 +4752,7 @@
   "inf": "לְתַוֵּךְ"
  },
  {
-  "head": "תָּוֶוךְ",
+  "head": "תָּוֶךְ",
   "root": "תוך",
   "ru": "середина",
   "en": "middle, midst",
@@ -4819,7 +4819,7 @@
  },
  {
   "head": "עִמְעֵם",
-  "root": "עמם",
+  "root": "עמעם",
   "ru": "приглушать, затемнять",
   "en": "to dim, to muffle",
   "de": "dämpfen, abdunkeln",
@@ -6017,7 +6017,7 @@
  },
  {
   "head": "זֵיעָה",
-  "root": "זעה",
+  "root": "יזע",
   "ru": "пот",
   "en": "sweat",
   "de": "Schweiß"
@@ -6082,14 +6082,14 @@
   "inf": "לְגַוֵּן"
  },
  {
-  "head": "גָּוֶון",
+  "head": "גָּוֶן",
   "root": "גון",
   "ru": "оттенок, цвет",
   "en": "shade, hue",
   "de": "Farbton"
  },
  {
-  "head": "מְגוּוָּן",
+  "head": "מְגֻוָּן",
   "root": "גון",
   "ru": "разнообразный",
   "en": "varied, diverse",
@@ -6210,7 +6210,7 @@
  },
  {
   "head": "תַּשְׁלוּם",
-  "root": "תשלם",
+  "root": "שלם",
   "ru": "платеж, оплата",
   "en": "payment",
   "de": "Zahlung"
@@ -6224,7 +6224,7 @@
  },
  {
   "head": "תַּחְבִּיר",
-  "root": "תחבר",
+  "root": "חבר",
   "ru": "синтаксис",
   "en": "syntax",
   "de": "Syntax"
