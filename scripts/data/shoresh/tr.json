@@ -563,6 +563,10 @@
   "de": "Schwangerschaft, Bauch, Futter (Stoff)",
   "en": "Pregnancy, belly, lining"
  },
+ "Беседовать, разговор, куст": {
+  "de": "Sich unterhalten, Gespräch, Strauch",
+  "en": "To converse, conversation, bush"
+ },
  "Беспокоиться, забота, тревога": {
   "de": "Sich sorgen, Sorge, Unruhe",
   "en": "Worrying, care, anxiety"
@@ -714,6 +718,10 @@
  "Болеть, болезнь": {
   "de": "Krank sein, Krankheit",
   "en": "Being ill, illness"
+ },
+ "Болтать попусту, трещать, болтовня (4 буквы)": {
+  "de": "Quatschen, plappern, Gequatsche (4 Buchstaben)",
+  "en": "To chatter, to babble, chatter (4 letters)"
  },
  "Болтать, болтовня, болтун (4 буквы)": {
   "de": "Plaudern, Geplauder, Plappermaul (4 Buchstaben)",
@@ -1311,9 +1319,9 @@
   "de": "Hungern, Hunger, hungrig",
   "en": "Starving, hunger, hungry"
  },
- "Гора, горный, забеременеть": {
-  "de": "Berg, gebirgig, schwanger werden",
-  "en": "Mountain, mountainous, to conceive"
+ "Гора, горы, горный": {
+  "de": "Berg, Berge, gebirgig",
+  "en": "Mountain, mountains, mountainous"
  },
  "Гордиться, гордый, гордость": {
   "de": "Stolz sein, stolz, Stolz",
@@ -1751,9 +1759,9 @@
   "de": "Spiele-Labor der Wortbildung",
   "en": "Word-building game lab"
  },
- "Идти (о снеге), снег, снеговик": {
-  "de": "Schneien, Schnee, Schneemann",
-  "en": "To fall (of snow), snow, snowman"
+ "Идти (о снеге), снег, заснеженный": {
+  "de": "Schneien, Schnee, verschneit",
+  "en": "To snow, snow, snowy"
  },
  "Идти, ходить": {
   "de": "Gehen, laufen",
@@ -1818,10 +1826,6 @@
  "Инвестировать, тонуть, закат": {
   "de": "Investieren, versinken, Sonnenuntergang",
   "en": "Investing, sinking, sunset"
- },
- "Инсценировать, инсценировка (4 буквы)": {
-  "de": "Inszenieren, Inszenierung (4 Buchstaben)",
-  "en": "To stage, staging (4 letters)"
  },
  "Интерактивный курс (14 уроков)": {
   "de": "Interaktiver Kurs (14 Lektionen)",
@@ -2591,6 +2595,10 @@
   "de": "Richtungsadverbien (He ha-Megama): wir bauen קָדִימָה",
   "en": "Adverbs of direction (Hei ha-megamah): building קָדִימָה"
  },
+ "Наскучить, скука, скучный (4 буквы)": {
+  "de": "Langweilen, Langeweile, langweilig (4 Buchstaben)",
+  "en": "To bore, boredom, boring (4 letters)"
+ },
  "Наст. вр. женского рода -ת": {
   "en": "Present tense, feminine -ת",
   "de": "Gegenwart, feminin -ת"
@@ -2723,9 +2731,9 @@
   "de": "Überblicken, Umfrage, Überblick",
   "en": "To survey, poll, overview"
  },
- "Обострять, крайний, экстремальный, офицер": {
-  "de": "Verschärfen, äußerst, extrem, Offizier",
-  "en": "To sharpen, extreme, extremist, officer"
+ "Обострять, радикализация, офицер": {
+  "de": "Verschärfen, Radikalisierung, Offizier",
+  "en": "To aggravate, radicalization, officer"
  },
  "Обрамлять, рамка, столяр (4 буквы)": {
   "de": "Einrahmen, Rahmen, Tischler (4 Buchstaben)",
@@ -2867,10 +2875,6 @@
   "de": "Eine Schuld begleichen / die Ordnung stören",
   "en": "To pay off a debt / disturb order"
  },
- "Оплачивать по частям, рассрочка (4 буквы)": {
-  "de": "In Raten zahlen, Ratenzahlung (4 Buchstaben)",
-  "en": "To pay in installments, installment plan (4 letters)"
- },
  "Определите точное значение и модель этой словоформы:": {
   "de": "Bestimme die genaue Bedeutung und das Muster dieser Wortform:",
   "en": "Determine the exact meaning and pattern of this word form:"
@@ -2991,9 +2995,9 @@
   "de": "Öffnen, Anfang",
   "en": "Opening, beginning"
  },
- "Открывать, обнаруживать, волна": {
-  "de": "Aufdecken, entdecken, Welle",
-  "en": "Uncovering, discovering, wave"
+ "Открывать, обнаруживать, открытие": {
+  "de": "Aufdecken, entdecken, Entdeckung",
+  "en": "To uncover, to discover, discovery"
  },
  "Открытие, начало, проём": {
   "de": "Öffnung, Anfang, Durchgang",
@@ -3155,6 +3159,10 @@
   "de": "Parken, Parkplatz, Lager",
   "en": "Parking, parking lot, camp"
  },
+ "Патрулировать, патруль (4 буквы)": {
+  "de": "Patrouillieren, Patrouille (4 Buchstaben)",
+  "en": "To patrol, patrol (4 letters)"
+ },
  "Пауль (Прилагательное)": {
   "de": "Pa’ul (Adjektiv)",
   "en": "Pa’ul (adjective)"
@@ -3227,9 +3235,9 @@
   "de": "Hinübergehen, Vergangenheit, Hebräisch",
   "en": "Crossing, past, Hebrew"
  },
- "Песок, будничный, заграница": {
-  "de": "Sand, alltäglich, Ausland",
-  "en": "Sand, mundane, abroad"
+ "Песок, пески, дюны": {
+  "de": "Sand, Sande, Dünen",
+  "en": "Sand, sands, dunes"
  },
  "Песочница": {
   "de": "Sandkasten",
@@ -3255,9 +3263,9 @@
   "de": "Brief, Schrift, Text",
   "en": "Letter, writing, text"
  },
- "Пить, напиток": {
-  "de": "Trinken, Getränk",
-  "en": "Drinking, drink"
+ "Пить, напиток, пир": {
+  "de": "Trinken, Getränk, Festmahl",
+  "en": "To drink, drink, feast"
  },
  "Пишется как מִסְפָּר (число), но огласуется как מְסַפֵּר!": {
   "de": "Wird wie מִסְפָּר (Zahl) geschrieben, aber als מְסַפֵּר vokalisiert!",
@@ -3366,6 +3374,10 @@
  "Подсказка: обратите внимание на модель «": {
   "de": "Hinweis: achte auf das Muster „",
   "en": "Hint: look at the pattern “"
+ },
+ "Подсчитывать, вести расчёт, счёт (4 буквы)": {
+  "de": "Berechnen, abrechnen, Rechnung (4 Buchstaben)",
+  "en": "To calculate, to reckon, account (4 letters)"
  },
  "Подтверждать истину, правда": {
   "de": "Die Wahrheit bestätigen, Wahrheit",
@@ -4135,9 +4147,9 @@
   "de": "Widersprechen / verbergen, Widerspruch, Geheimnis",
   "en": "To contradict / hide, contradiction, secret"
  },
- "Противостоять, против, противоположный": {
-  "de": "Gegenüberstehen, gegen, gegenüberliegend",
-  "en": "To oppose, against, opposite"
+ "Противостоять / рассказывать, против, рассказ (Агада)": {
+  "de": "Sich widersetzen / erzählen, gegen, Erzählung (Aggada)",
+  "en": "To oppose / to tell, against, telling (Aggadah)"
  },
  "Прощать, извинение, прощение": {
   "de": "Vergeben, Entschuldigung, Vergebung",
@@ -4479,17 +4491,9 @@
   "de": "Blau werden, blau, hellblau",
   "en": "To turn blue, blue, light blue"
  },
- "Синхронизировать (4 буквы)": {
-  "de": "Synchronisieren (4 Buchstaben)",
-  "en": "To synchronize (4 letters)"
- },
  "Сказать, высказывание": {
   "de": "Sagen, Aussage",
   "en": "Saying, statement"
- },
- "Сказать, легенда": {
-  "de": "Erzählen, Legende",
-  "en": "Telling, legend"
  },
  "Складывать, сгибать, складка": {
   "de": "Falten, biegen, Falte",
@@ -4682,10 +4686,6 @@
  "Соседствовать, сосед, район": {
   "de": "Benachbart sein, Nachbar, Viertel",
   "en": "To neighbor, neighbor, neighborhood"
- },
- "Составлять синтаксис / связывать (4 буквы)": {
-  "de": "Satzbau bilden / verknüpfen (4 Buchstaben)",
-  "en": "To build syntax / to link (4 letters)"
  },
  "Составная приставка инфинитива Нифаль להי-.": {
   "de": "Zusammengesetztes Infinitivpräfix von Nif’al להי-.",
@@ -5047,9 +5047,9 @@
   "de": "Schütteln, wiegen, Erschütterung (4 Buchstaben)",
   "en": "To shake, rock, shock (4 letters)"
  },
- "Тускнеть, приглушать, тусклый, народ": {
-  "de": "Verblassen, dämpfen, trüb, Volk",
-  "en": "To dim, muffle, dim, people"
+ "Тусклый, приглушённый / народ": {
+  "de": "Trüb, gedämpft / Volk",
+  "en": "Dim, muted / people"
  },
  "Тянуть, продолжение": {
   "de": "Ziehen, Fortsetzung",
@@ -5339,9 +5339,9 @@
   "de": "Präzisieren, schärfen, scharf",
   "en": "Clarifying, sharpening, sharp"
  },
- "Утраивать, треугольник, три, вторник": {
-  "de": "Verdreifachen, Dreieck, drei, Dienstag",
-  "en": "To triple, triangle, three, Tuesday"
+ "Утраивать, треугольник, третий": {
+  "de": "Verdreifachen, Dreieck, dritter",
+  "en": "To triple, triangle, third"
  },
  "Утяжелять / уважать, тяжёлый, уважение": {
   "de": "Beschweren / ehren, schwer, Ehre",
