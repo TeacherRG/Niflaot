@@ -1578,6 +1578,8 @@ const de: Messages = {
   'duel.isTrue': "Das ist wahr",
   'duel.isFalse': "Das ist falsch",
   'duel.rightAns': "die richtige Antwort:",
+  'lq.exLesson': 'Aus der Lektion „{lesson}“',
+  'lq.exRiddle': 'Aus der Lektion „{lesson}“ — Rätsel „{riddle}“',
   'duel.next': "Weiter",
   'duel.waitNext': "Wir warten auf deine Chawruta…",
   'duel.soloScore': "Dein Ergebnis: {n}",

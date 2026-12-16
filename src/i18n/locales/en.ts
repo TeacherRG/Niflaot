@@ -1578,6 +1578,8 @@ const en: Messages = {
   'duel.isTrue': "It is true",
   'duel.isFalse': "It is false",
   'duel.rightAns': "the right answer:",
+  'lq.exLesson': 'From the lesson “{lesson}”',
+  'lq.exRiddle': 'From the lesson “{lesson}” — the riddle “{riddle}”',
   'duel.next': "Next",
   'duel.waitNext': "Waiting for your chavruta…",
   'duel.soloScore': "Your score: {n}",

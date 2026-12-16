@@ -199,3 +199,33 @@ html:has(.duel-board) .duel { max-width: none; padding: 0; display: flex; flex-d
 .duel-pick-note { margin: 6px 2px 0; color: var(--muted); font-size: .9rem; }
 .duel-coin { margin: 4px 0 12px; font-size: .95rem; color: var(--muted); }
 .duel-coin.won { color: var(--gold-deep); font-weight: 700; }
+
+/* после ответа — всё в своей половине экрана (владелец, 16.12.2026: «после ответа не вмещается в один экран»):
+   печать — в строке ответа, итог — одной строкой «Верно! · Дальше», откуда вопрос — мелко под ней */
+.duel-o .duel-stamp { margin: 0 0 0 12px; vertical-align: middle; font-size: .8rem; padding: 2px 8px; border-width: 2.5px; }
+[dir="rtl"] .duel-o .duel-stamp { margin: 0 12px 0 0; }
+.duel-reveal { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 14px; padding: 8px 12px; }
+.duel-reveal .duel-verdict { font-size: 1.15rem; }
+.duel-reveal .btn { min-height: 44px; padding: 8px 22px; }
+.duel-reveal .duel-truth, .duel-reveal .duel-ex { flex-basis: 100%; line-height: 1.35; }
+.duel-reveal .duel-ex { font-size: .8rem; }
+.duel-board.two .duel-half { overflow-y: auto; gap: 8px; padding-block: 8px; }
+.duel-board.two .duel-card { padding: 12px 12px 10px; }
+.duel-board.two .duel-q { margin: 2px 0 6px; font-size: 1rem; line-height: 1.35; }
+.duel-board.two .duel-o { font-size: 1.2rem; }
+.duel-reveal .btn { order: 1; }
+.duel-reveal .duel-truth, .duel-reveal .duel-ex { order: 2; }
+/* двое на одном телефоне: страница — ровно экран, половины поровну; длинное — прокрутка внутри своей половины */
+html:has(.duel-board.two) .duel { height: calc(100svh - 56px); min-height: 0; }
+.duel-board.two { min-height: 0; }
+.duel-board.two .duel-half { flex: 1 1 0; justify-content: safe center; }
+.duel-board.two .duel-dots-row { display: none; }
+.duel-board.two .duel-half > * { flex-shrink: 0; }
+/* после ответа карточка сжимается: вопрос мельче, ответ с печатью — главное */
+.duel-board.two .duel-card:is(.ok, .bad, .late) { padding: 8px 10px; }
+.duel-board.two .duel-card:is(.ok, .bad, .late) .duel-q { font-size: .85rem; color: var(--muted); margin: 0 0 4px; }
+.duel-board.two .duel-card:is(.ok, .bad, .late) .duel-o { font-size: 1.02rem; }
+.duel-board.two .duel-bar { font-size: .85rem; gap: 8px; }
+.duel-board.two .duel-reveal .duel-verdict { font-size: 1.05rem; }
+.duel-board.two .duel-half:not(.flip) { padding-inline: 12px; }
+.duel-board.two .duel-reveal .duel-truth { font-size: .88rem; }

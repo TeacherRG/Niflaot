@@ -1537,6 +1537,8 @@ const he: Partial<Messages> = {
   'duel.isTrue': "זה אמת",
   'duel.isFalse': "זה שקר",
   'duel.rightAns': "התשובה הנכונה:",
+  'lq.exLesson': 'מתוך השיעור ״{lesson}״',
+  'lq.exRiddle': 'מתוך השיעור ״{lesson}״ — החידה ״{riddle}״',
   'duel.next': "הלאה",
   'duel.waitNext': "מחכים לחברותא…",
   'duel.soloScore': "הניקוד שלכם: {n}",

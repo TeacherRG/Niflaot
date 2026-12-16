@@ -73,7 +73,8 @@ function shuffled(q: string, opts: string[], seed: string, ex?: string, d?: stri
   return { q, o: order.map((i) => opts[i]), a: order.indexOf(0), ...(ex ? { ex } : {}), ...(d ? { d } : {}) };
 }
 
-function lessonQuestions(l: Lesson, lang: QuizLang, cardQ: string): QuizQuestion[] {
+/** `from(lesson, riddle?)` — откуда вопрос, понятной фразой: «Из урока «…» — загадка «…»» */
+function lessonQuestions(l: Lesson, lang: QuizLang, cardQ: string, from: (lesson: string, riddle?: string) => string): QuizQuestion[] {
   const tx = l.texts[lang] ?? l.texts.ru!;
   const out: QuizQuestion[] = [];
   for (const rq of readQuestions(l)) {
@@ -81,7 +82,7 @@ function lessonQuestions(l: Lesson, lang: QuizLang, cardQ: string): QuizQuestion
       const items = tx.cards?.items ?? [];
       const card = items[rq.card];
       if (!card) continue;
-      out.push({ q: `${cardQ} «${displayNames(card.card)}»`, o: rq.opts.map((k) => plain(items[k].verse)), a: rq.c, ex: plain(tx.title) });
+      out.push({ q: `${cardQ} «${displayNames(card.card)}»`, o: rq.opts.map((k) => plain(items[k].verse)), a: rq.c, ex: from(plain(tx.title)) });
     }
   }
   // the choice steps of every riddle — also in a lesson with cards (its investigation)
@@ -91,7 +92,7 @@ function lessonQuestions(l: Lesson, lang: QuizLang, cardQ: string): QuizQuestion
       const st = tx.riddles[ri].steps[si];
       const opts = s.opts.map((o, k) => displayNames(o.h) + (st.opts?.[k] ? ` — ${plain(st.opts[k])}` : ''));
       const right = opts[s.c];
-      const q = shuffled(plain(st.q), [right, ...opts.filter((_, k) => k !== s.c)], `${l.slug}:r${ri}s${si}`, `${plain(tx.title)} · ${plain(tx.riddles[ri].title)}`);
+      const q = shuffled(plain(st.q), [right, ...opts.filter((_, k) => k !== s.c)], `${l.slug}:r${ri}s${si}`, from(plain(tx.title), plain(tx.riddles[ri].title)));
       out.push(q);
     }),
   );
@@ -129,7 +130,12 @@ export function buildDecks(tanakh: Record<string, DayQuiz>, ui: Record<QuizLang,
       `torah-${g.id}`,
       'torah',
       (lang) => `${s(lang, 'lq.deckTorah')} ${name[lang]}`,
-      (lang) => lessons.flatMap((l) => lessonQuestions(l, lang, s(lang, 'rc.cardQ'))),
+      (lang) =>
+        lessons.flatMap((l) =>
+          lessonQuestions(l, lang, s(lang, 'rc.cardQ'), (lesson, riddle) =>
+            (riddle ? s(lang, 'lq.exRiddle').replace('{riddle}', riddle) : s(lang, 'lq.exLesson')).replace('{lesson}', lesson),
+          ),
+        ),
     );
   }
 

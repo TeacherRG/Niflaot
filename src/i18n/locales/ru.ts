@@ -1589,6 +1589,8 @@ const ru = {
   'duel.isTrue': "Это правда",
   'duel.isFalse': "Это ложь",
   'duel.rightAns': "верный ответ:",
+  'lq.exLesson': 'Из урока «{lesson}»',
+  'lq.exRiddle': 'Из урока «{lesson}» — загадка «{riddle}»',
   'duel.next': "Дальше",
   'duel.waitNext': "Ждём хевруту…",
   'duel.soloScore': "Ваш счёт: {n}",
