@@ -683,10 +683,6 @@
   "en": "Binyan Huf’al (adjective)",
   "de": "Binyan Huf’al (Adjektiv)"
  },
- "Биньян Хуфаль (Причастие)": {
-  "en": "Binyan Huf’al (participle)",
-  "de": "Binyan Huf’al (Partizip)"
- },
  "Благодарить / признаваться, спасибо": {
   "de": "Danken / gestehen, danke",
   "en": "To thank / confess, thanks"
@@ -3267,10 +3263,6 @@
   "de": "Wird wie מִסְפָּר (Zahl) geschrieben, aber als מְסַפֵּר vokalisiert!",
   "en": "Written like מִסְפָּר (number), but vocalized as מְסַפֵּר!"
  },
- "Пишется как מוֹכֵר (продавец), но огласуется как מֻכָּר!": {
-  "en": "Written like מוֹכֵר (seller), but vocalized as מֻכָּר!",
-  "de": "Wird wie מוֹכֵר (Verkäufer) geschrieben, aber מֻכָּר vokalisiert!"
- },
  "Пишется одинаково для глагола «ест» и существительного «еда».": {
   "de": "Wird gleich geschrieben für das Verb „isst“ und das Nomen „Essen“.",
   "en": "Written the same for the verb “eats” and the noun “food”."
@@ -3639,13 +3631,9 @@
   "de": "Natur, Zeit, Eigenschaften",
   "en": "Nature, time, qualities"
  },
- "Присоединять, прилагать, ювелир": {
-  "de": "Anschließen, beifügen, Juwelier",
-  "en": "To attach, enclose, jeweler"
- },
- "Присоединяться, присоединение (4 буквы)": {
-  "de": "Sich anschließen, Beitritt (4 Buchstaben)",
-  "en": "To join, joining (4 letters)"
+ "Присоединять, присоединяться, ювелир": {
+  "en": "To join, to attach, goldsmith",
+  "de": "Verbinden, sich anschließen, Goldschmied"
  },
  "Прист.": {
   "de": "Präf.",
@@ -3895,6 +3883,10 @@
   "de": "Vorsilbe מְ- vor der Wurzel.",
   "en": "Prefix מְ- before the root."
  },
+ "Приставка מִ- + корень מ-כ-ר. Не путать с מֻכָּר (знакомый) — это корень נ-כ-ר.": {
+  "en": "Prefix מִ- + root מ-כ-ר. Do not confuse with מֻכָּר (familiar) — that is the root נ-כ-ר.",
+  "de": "Präfix מִ- + Wurzel מ-כ-ר. Nicht verwechseln mit מֻכָּר (bekannt) — das ist die Wurzel נ-כ-ר."
+ },
  "Приставка מִ- + корень.": {
   "de": "Vorsilbe מִ- + Wurzel.",
   "en": "Prefix מִ- + root."
@@ -4079,9 +4071,9 @@
   "de": "Verkaufen, Verkauf",
   "en": "Selling, sale"
  },
- "Продажа, торговля, знакомство": {
-  "en": "Sale, trade, acquaintance",
-  "de": "Verkauf, Handel, Bekanntschaft"
+ "Продажа, торговля": {
+  "en": "Sale, trade",
+  "de": "Verkauf, Handel"
  },
  "Продвигать на рынке, маркетинг, рынок": {
   "de": "Vermarkten, Marketing, Markt",
@@ -5131,6 +5123,10 @@
   "de": "Verlängern, lang, Länge",
   "en": "Lengthening, long, length"
  },
+ "Узнавать, знакомый, чужой": {
+  "en": "To recognize, familiar, foreign",
+  "de": "Erkennen, bekannt, fremd"
+ },
  "Укорачивать, короткий, краткость": {
   "de": "Verkürzen, kurz, Kürze",
   "en": "Shortening, short, brevity"
@@ -5959,10 +5955,6 @@
   "en": "knows (present tense)",
   "de": "weiß (Gegenwart)"
  },
- "знакомый, известный": {
-  "en": "familiar, well-known",
-  "de": "bekannt, vertraut"
- },
  "знаменитый, известный": {
   "de": "berühmt, bekannt",
   "en": "famous, well-known"
@@ -6699,6 +6691,10 @@
   "en": "mikra",
   "de": "mikra"
  },
+ "мимка́р": {
+  "en": "mimkár",
+  "de": "mimkár"
+ },
  "мир, здравствуйте, благополучие": {
   "en": "peace, hello, well-being",
   "de": "Frieden, Hallo, Wohlergehen"
@@ -6774,10 +6770,6 @@
  "моша́в": {
   "en": "moshav",
   "de": "moschaw"
- },
- "мука́р": {
-  "en": "mukar",
-  "de": "mukar"
  },
  "мукда́м": {
   "de": "mukdám",
@@ -7454,6 +7446,10 @@
  "продажа, распродажа": {
   "en": "sale, clearance sale",
   "de": "Verkauf, Ausverkauf"
+ },
+ "продажа, товар на продажу": {
+  "en": "sale, goods for sale",
+  "de": "Verkauf, Ware zum Verkauf"
  },
  "продаёт / продавец": {
   "en": "sells / seller",
