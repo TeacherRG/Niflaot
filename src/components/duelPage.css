@@ -197,3 +197,5 @@ html:has(.duel-board) .duel { max-width: none; padding: 0; display: flex; flex-d
 .duel-pick select:focus { outline: none; }
 .duel-pick-arrow { position: absolute; inset-inline-end: 14px; pointer-events: none; color: var(--tchelet-deep); }
 .duel-pick-note { margin: 6px 2px 0; color: var(--muted); font-size: .9rem; }
+.duel-coin { margin: 4px 0 12px; font-size: .95rem; color: var(--muted); }
+.duel-coin.won { color: var(--gold-deep); font-weight: 700; }

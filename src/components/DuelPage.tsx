@@ -6,6 +6,8 @@ import { QrCode } from './QrCode';
 import { useMode } from '../core/mode';
 import { useAccount } from '../core/account';
 import { markStudied } from '../core/habit';
+import { earn, useGame } from '../core/coins';
+import { localToday } from '../core/tanakh';
 import { track } from '../core/analytics';
 import { celebrate, feedback, flash, setSound, sfx, soundOn, still } from '../core/fx';
 import type { Ref } from '../core/site';
@@ -60,6 +62,8 @@ const short = (title: string) => {
   const s = m ? m[1] : title;
   return s.charAt(0).toUpperCase() + s.slice(1);
 };
+/** the share of right answers that earns Pelecoin: 8 of 10 */
+const WIN_SHARE = 0.8;
 const Text = ({ s }: { s: string }) => <HebrewRuns text={s} />;
 
 /* ───────── the start page: questions and the way to play ───────── */
@@ -435,6 +439,15 @@ function Final({ v, act, local, sound }: { v: DuelView; act: HalfProps['act']; l
   const won = !them || me.score >= them.score;
   const head = !them ? t('duel.soloScore', { n: me.score }) : me.score === them.score ? t('duel.draw') : t('duel.win', { name: me.score > them.score ? me.name : them.name });
   const score = useRunning(me.score);
+  // 8 of 10 and more — +3 Pelecoin, one per theme a day (owner, 16.12.2026); on one phone — the lower half takes it
+  const game = useGame();
+  const good = rights >= Math.ceil(v.n * WIN_SHARE);
+  const [coin, setCoin] = useState<'won' | 'had' | null>(null);
+  useEffect(() => {
+    if (!good || !game || (local && !sound)) return;
+    setCoin(earn('answer', `du:${localToday()}:${v.title}`) ? 'won' : 'had');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [v.game, good]);
   // the end: fanfares and confetti — the more right answers, the more
   const done = useRef(-1);
   useEffect(() => {
@@ -459,6 +472,11 @@ function Final({ v, act, local, sound }: { v: DuelView; act: HalfProps['act']; l
           </>
         )}
       </p>
+      {game && (
+        <p className={'duel-coin' + (coin === 'won' ? ' won' : '')}>
+          🪙 {coin === 'won' ? t('duel.coinWon', { n: Math.ceil(v.n * WIN_SHARE), of: v.n }) : coin === 'had' ? t('duel.coinHad') : t('duel.coinHint', { n: Math.ceil(v.n * WIN_SHARE), of: v.n })}
+        </p>
+      )}
       <div className="duel-final-btns">
         <button type="button" className="btn" disabled={me.again} onClick={() => act({ t: 'again' })}>
           {me.again ? t('duel.waitAgain') : t('duel.again')}
