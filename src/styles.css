@@ -6420,3 +6420,9 @@ html:has(.zip-play) .top{flex:none}
 .patches .pt-easier-btn{min-height:44px;padding:4px 12px}
 .wd-howto .pt-legend{margin:14px 0 8px}
 @media (max-width:400px){.pt-miss{font-size:14px}}
+
+/* «Святой язык»: части «Чтения» и «Грамматики» — выпадающими (владелец, 16.12.2026: «всё это должно быть выпадающими элементами») */
+.ln-fold>summary b{font-size:16px}
+.ln-fold>summary small{line-height:1.35}
+.ln-fold>.ln-fold-in{padding:0 8px 12px}
+.ln-fold>.ln-fold-in>.ln-path{padding:0}

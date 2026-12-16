@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { AddCourse } from './AddCourse';
 import { Sheet } from './ui';
 import { useI18n } from '../i18n';
@@ -269,6 +269,23 @@ export function LashonPage() {
       );
     });
   };
+  /** a part of the path folded (owner, 16.12.2026: «всё это должно быть выпадающими элементами»): title, how far, open while it is being learnt */
+  const fold = (key: string, h: string, sub: string, list: Unit[], body: ReactNode) => {
+    const done = list.filter((u) => isDone(u, store, knownOf(u))).length;
+    const learning = list.some((u) => progressOf(u, store, knownOf(u)) > 0 && !isDone(u, store, knownOf(u)));
+    return (
+      <details key={key} className={`ln-block ln-fold${done === list.length ? ' full' : ''}`} open={learning}>
+        <summary>
+          <b>{h}</b>
+          <small>
+            {sub} · {t('ln.blockDone', { k: done, n: list.length })}
+          </small>
+          <Bar k={done} n={list.length} />
+        </summary>
+        <div className="ln-fold-in">{body}</div>
+      </details>
+    );
+  };
   const path = (list: Unit[], all: Unit[] = list) => (
     <ol className="ln-path">
       {list.map((u) => {
@@ -517,14 +534,17 @@ export function LashonPage() {
             {(['nk', 'sy'] as const).map((k) => {
               const list = read.filter((u) => (k === 'nk' ? readKind(u) === 'nk' : readKind(u) !== 'nk'));
               return list.length ? (
-                <div key={k} className="ln-stage">
-                  <h3>
-                    {t(`ln.${k}H`)} <small>{t(`ln.${k}Sub`)}</small>
-                  </h3>
-                  {/* «Трудные» — of one kind: the signs, the syllables or the words */}
-                  {k === 'nk' ? weak(list) : (['sy', 'rw'] as const).map((r) => <Fragment key={r}>{weak(list.filter((u) => readKind(u) === r))}</Fragment>)}
-                  {path(list)}
-                </div>
+                fold(
+                  k,
+                  t(`ln.${k}H`),
+                  t(`ln.${k}Sub`),
+                  list,
+                  <>
+                    {/* «Трудные» — of one kind: the signs, the syllables or the words */}
+                    {k === 'nk' ? weak(list) : (['sy', 'rw'] as const).map((r) => <Fragment key={r}>{weak(list.filter((u) => readKind(u) === r))}</Fragment>)}
+                    {path(list)}
+                  </>,
+                )
               ) : null;
             })}
           </section>
@@ -546,13 +566,16 @@ export function LashonPage() {
             ].map(([id, h, sub]) => {
               const list = forms.filter((u) => id.split('|').some((x) => u.id.startsWith(x)));
               return list.length ? (
-                <div className="ln-stage" key={id}>
-                  <h3>
-                    {h} <small>{sub}</small>
-                  </h3>
-                  {weak(list)}
-                  {path(list)}
-                </div>
+                fold(
+                  id,
+                  h,
+                  sub,
+                  list,
+                  <>
+                    {weak(list)}
+                    {path(list)}
+                  </>,
+                )
               ) : null;
             })}
           </section>
