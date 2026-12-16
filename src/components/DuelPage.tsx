@@ -211,9 +211,21 @@ interface HalfProps {
   flip?: boolean;
   /** this half makes the sounds (on one phone — only one of the two, not twice) */
   sound?: boolean;
+  /** keys of this player at a computer */
+  keys?: Keys;
 }
 
-function Half({ v, offset, act, local, flip, sound = true }: HalfProps) {
+/** a player's keys on one computer: true, false, next (`KeyboardEvent.code`) and how they look */
+interface Keys {
+  t: string[];
+  f: string[];
+  n: string[];
+  label: [string, string, string];
+}
+const KEYS_LEFT: Keys = { t: ['KeyA'], f: ['KeyD'], n: ['KeyS'], label: ['A', 'D', 'S'] };
+const KEYS_RIGHT: Keys = { t: ['ArrowLeft'], f: ['ArrowRight'], n: ['ArrowDown', 'Enter'], label: ['←', '→', '↓'] };
+
+function Half({ v, offset, act, local, flip, sound = true, keys }: HalfProps) {
   const { t } = useI18n();
   const live = v.phase === 'question' || v.phase === 'reveal';
   const now = useNow(live) + offset;
@@ -276,6 +288,30 @@ function Half({ v, offset, act, local, flip, sound = true }: HalfProps) {
   const mine = picked?.i === v.i ? picked.v : me.pick;
   const truth = v.reveal?.t;
 
+  // at a computer: each player answers with own keys
+  const keyState = useRef({ v, before, mine, answer, act });
+  keyState.current = { v, before, mine, answer, act };
+  useEffect(() => {
+    if (!keys) return;
+    const on = (e: KeyboardEvent) => {
+      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+      const el = e.target as HTMLElement | null;
+      if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable)) return;
+      const k = keyState.current;
+      const tf = keys.t.includes(e.code) ? true : keys.f.includes(e.code) ? false : undefined;
+      if (tf !== undefined) {
+        e.preventDefault();
+        if (k.v.phase === 'question' && !k.before && k.mine === undefined) k.answer(tf);
+      } else if (keys.n.includes(e.code)) {
+        e.preventDefault();
+        if (k.v.phase === 'reveal' && !k.v.me!.ready) k.act({ t: 'next', i: k.v.i });
+        else if (k.v.phase === 'final' && !k.v.me!.again) k.act({ t: 'again' });
+      }
+    };
+    window.addEventListener('keydown', on);
+    return () => window.removeEventListener('keydown', on);
+  }, [keys]);
+
   return (
     <section className={'duel-half' + (flip ? ' flip' : '')}>
       <header className="duel-bar">
@@ -335,15 +371,18 @@ function Half({ v, offset, act, local, flip, sound = true }: HalfProps) {
         <div className="duel-buttons">
           <button type="button" className={'duel-tf yes' + (mine === true ? ' chosen' : mine === false ? ' dim' : '')} disabled={mine !== undefined} onClick={() => answer(true)}>
             ✓ {t('duel.true')}
+            {keys && <kbd className="duel-key">{keys.label[0]}</kbd>}
           </button>
           <button type="button" className={'duel-tf no' + (mine === false ? ' chosen' : mine === true ? ' dim' : '')} disabled={mine !== undefined} onClick={() => answer(false)}>
             ✗ {t('duel.false')}
+            {keys && <kbd className="duel-key">{keys.label[1]}</kbd>}
           </button>
           {mine !== undefined && <p className="duel-wait">{local || !v.them ? t('duel.answeredMe') : t('duel.waitThem')}</p>}
         </div>
       )}
       {v.phase === 'reveal' && v.reveal && <Reveal v={v} act={act} me={me} />}
       {v.phase === 'final' && <Final v={v} act={act} local={local} sound={sound} />}
+      {keys && v.phase !== 'final' && <p className="duel-keys">{t('duel.keys', { t: keys.label[0], f: keys.label[1], n: keys.label[2] })}</p>}
     </section>
   );
 }
@@ -448,7 +487,23 @@ function Final({ v, act, local, sound }: { v: DuelView; act: HalfProps['act']; l
   );
 }
 
-/* ───────── on this device: alone or two on one phone ───────── */
+/* ───────── on this device: alone or two on one device ───────── */
+
+/** which half is on the left: side by side — by position, one above the other — the upper (first) one */
+const sideWatch = new WeakMap<HTMLElement, () => void>();
+function watchSides(el: HTMLElement | null, set: (bLeft: boolean) => void) {
+  if (!el || sideWatch.has(el)) return;
+  const check = () => {
+    const [b, a] = el.querySelectorAll<HTMLElement>(':scope > .duel-half');
+    if (!a || !b) return;
+    const rb = b.getBoundingClientRect();
+    const ra = a.getBoundingClientRect();
+    set(Math.abs(rb.left - ra.left) < 4 ? true : rb.left < ra.left);
+  };
+  sideWatch.set(el, check);
+  new ResizeObserver(check).observe(el);
+  check();
+}
 
 function LocalGame({ deckId, solo }: { deckId: string; solo: boolean }) {
   const { t, locale } = useI18n();
@@ -461,6 +516,8 @@ function LocalGame({ deckId, solo }: { deckId: string; solo: boolean }) {
   const saved = duelSet().names ?? ['', ''];
   const names = solo ? [account?.user.nick || t('duel.you')] : [saved[0].trim() || t('duel.player', { n: 1 }), saved[1].trim() || t('duel.player', { n: 2 })];
   const game = useLocalDuel(deck, names, solo);
+  // keys by where the half is: the left one (or the upper one) — A / D, the other — the arrows
+  const [bLeft, setBLeft] = useState(true);
   if (err) return <p className="duel-note">{t('duel.failed')} — <a href="#/duel">{t('duel.another')}</a></p>;
   if (!game.ready) return <p className="duel-note">…</p>;
   const a = game.viewOf(LOCAL_PIDS[0])!;
@@ -468,15 +525,15 @@ function LocalGame({ deckId, solo }: { deckId: string; solo: boolean }) {
     return (
       <div className="duel-board solo">
         <SoundToggle />
-        <Half v={a} offset={0} act={(m) => game.act('a', m)} />
+        <Half v={a} offset={0} act={(m) => game.act('a', m)} keys={KEYS_RIGHT} />
       </div>
     );
   const b = game.viewOf(LOCAL_PIDS[1])!;
   return (
-    <div className="duel-board two">
+    <div className="duel-board two" ref={(el) => watchSides(el, setBLeft)}>
       <SoundToggle />
-      <Half v={b} offset={0} act={(m) => game.act('b', m)} local flip sound={false} />
-      <Half v={a} offset={0} act={(m) => game.act('a', m)} local />
+      <Half v={b} offset={0} act={(m) => game.act('b', m)} local flip sound={false} keys={bLeft ? KEYS_LEFT : KEYS_RIGHT} />
+      <Half v={a} offset={0} act={(m) => game.act('a', m)} local keys={bLeft ? KEYS_RIGHT : KEYS_LEFT} />
     </div>
   );
 }
