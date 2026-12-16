@@ -35,11 +35,11 @@ const T = (ru: string, en: string, de: string): L => ({ ru, en, de });
 export const PREFIXES: { code: PrefixCode; he: string; tr: L; note: L }[] = [
   {
     code: 'c', he: 'וְ', tr: T('«и»', '“and”', '„und“'),
-    note: T('Перед ב, מ, פ и перед буквой со шва читается «у»: וּ.', 'Before ב, מ, פ and before a letter with sheva it is read “u”: וּ.', 'Vor ב, מ, פ und vor einem Buchstaben mit Schwa liest man „u“: וּ.'),
+    note: T('Перед ב, מ, פ и перед буквой со шва читается «у»: וּ; перед יְ — «ви»: וִיהִי «и будет».', 'Before ב, מ, פ and before a letter with sheva it is read “u”: וּ; before יְ — “vi”: וִיהִי “and it shall be”.', 'Vor ב, מ, פ und vor einem Buchstaben mit Schwa liest man „u“: וּ; vor יְ — „wi“: וִיהִי „und es wird sein“.'),
   },
   {
     code: 'd', he: 'הַ', tr: T('артикль «этот, тот самый»', 'the article “the”', 'der Artikel „der, die, das“'),
-    note: T('После הַ следующая буква обычно с точкой внутри — удваивается: הַמֶּלֶךְ «этот царь».', 'After הַ the next letter usually gets a dot — it is doubled: הַמֶּלֶךְ “the king”.', 'Nach הַ bekommt der nächste Buchstabe meist einen Punkt — er wird verdoppelt: הַמֶּלֶךְ „der König“.'),
+    note: T('После הַ следующая буква обычно с точкой внутри — удваивается: הַמֶּלֶךְ «этот царь». Перед א, ע, ר точки нет, а ה — с камацем: הָאָרֶץ, הָעָם. Не спутайте с הֲ вопроса: הֲלֹא «разве не?».', 'After הַ the next letter usually gets a dot — it is doubled: הַמֶּלֶךְ “the king”. Before א, ע, ר there is no dot and the ה takes kamatz: הָאָרֶץ, הָעָם. Do not mix it up with the question הֲ: הֲלֹא “is it not?”.', 'Nach הַ bekommt der nächste Buchstabe meist einen Punkt — er wird verdoppelt: הַמֶּלֶךְ „der König“. Vor א, ע, ר gibt es keinen Punkt, und das ה hat Kamaz: הָאָרֶץ, הָעָם. Nicht verwechseln mit dem Frage-הֲ: הֲלֹא „etwa nicht?“.'),
   },
   {
     code: 'b', he: 'בְּ', tr: T('«в, на, с (помощью)»', '“in, on, with”', '„in, an, mit“'),
@@ -51,15 +51,15 @@ export const PREFIXES: { code: PrefixCode; he: string; tr: L; note: L }[] = [
   },
   {
     code: 'm', he: 'מִ', tr: T('«из, от»', '“from, out of”', '„aus, von“'),
-    note: T('Часто следующая буква удваивается: מִבַּיִת; перед א, ע, ר — מֵ: מֵאֶרֶץ.', 'Often the next letter is doubled: מִבַּיִת; before א, ע, ר — מֵ: מֵאֶרֶץ.', 'Oft wird der nächste Buchstabe verdoppelt: מִבַּיִת; vor א, ע, ר — מֵ: מֵאֶרֶץ.'),
+    note: T('Часто следующая буква удваивается: מִבַּיִת; перед гортанными и ר (א, ה, ח, ע, ר) удвоения нет, и обычно — מֵ: מֵאֶרֶץ, מֵעִיר.', 'Often the next letter is doubled: מִבַּיִת; before the throat letters and ר (א, ה, ח, ע, ר) there is no doubling, and usually — מֵ: מֵאֶרֶץ, מֵעִיר.', 'Oft wird der nächste Buchstabe verdoppelt: מִבַּיִת; vor den Kehllauten und ר (א, ה, ח, ע, ר) gibt es keine Verdopplung, meist — מֵ: מֵאֶרֶץ, מֵעִיר.'),
   },
   {
     code: 'k', he: 'כְּ', tr: T('«как, подобно»', '“like, as”', '„wie“'),
-    note: T('כַּ с патахом — «как этот»: כָּעָם «как народ».', 'כַּ with patach — “like the”: כָּעָם “like the people”.', 'כַּ mit Patach — „wie das“: כָּעָם „wie das Volk“.'),
+    note: T('כַּ с патахом — «как этот»: כַּיּוֹם «как в этот день»; перед א, ע, ר — כָּ: כָּעָם «как народ».', 'כַּ with patach — “like the”: כַּיּוֹם “as on the day”; before א, ע, ר — כָּ: כָּעָם “like the people”.', 'כַּ mit Patach — „wie der“: כַּיּוֹם „wie am Tag“; vor א, ע, ר — כָּ: כָּעָם „wie das Volk“.'),
   },
   {
     code: 's', he: 'שֶׁ', tr: T('«который, что»', '“who, which, that”', '„der, welcher, dass“'),
-    note: T('В Танахе редкая: в Коэлет, Шир ґа-ширим и Теґилим. Обычно вместо неё — отдельное слово אֲשֶׁר.', 'Rare in Tanakh: in Kohelet, Shir HaShirim and Tehillim. Usually the separate word אֲשֶׁר stands instead.', 'Im Tanach selten: in Kohelet, Schir haSchirim und Tehillim. Meist steht stattdessen das Wort אֲשֶׁר.'),
+    note: T('В Танахе редкая: чаще всего в Коэлет, Шир ґа-ширим и Теґилим (бывает и שַׁ, как в Шофтим 5:7). Обычно вместо неё — отдельное слово אֲשֶׁר.', 'Rare in Tanakh: most often in Kohelet, Shir HaShirim and Tehillim (it can also be שַׁ, as in Shoftim 5:7). Usually the separate word אֲשֶׁר stands instead.', 'Im Tanach selten: am häufigsten in Kohelet, Schir haSchirim und Tehillim (auch als שַׁ, wie in Schoftim 5,7). Meist steht stattdessen das Wort אֲשֶׁר.'),
   },
   { code: 'cd', he: 'וְהַ', tr: T('«и» + артикль', '“and the”', '„und der/die/das“'), note: T('Две приставки подряд: сначала ו, потом ה.', 'Two prefixes in a row: first ו, then ה.', 'Zwei Vorsilben hintereinander: erst ו, dann ה.') },
   { code: 'cb', he: 'וּבְ', tr: T('«и в»', '“and in”', '„und in“'), note: T('ו перед ב читается «у»: וּבְ.', 'ו before ב is read “u”: וּבְ.', 'ו vor ב liest man „u“: וּבְ.') },
@@ -83,7 +83,7 @@ export const SUFFIXES: { code: SuffixCode; he: string; tr: L; note: L }[] = [
   },
   {
     code: '2fs', he: '־ךְ', tr: T('«твой» (к женщине)', '“your” (to a woman)', '„dein“ (zu einer Frau)'),
-    note: T('Та же ך, но без гласной под ней: בֵּיתֵךְ «твой дом» — так говорят женщине или городу, Циону.', 'The same ך, but with no vowel under it: בֵּיתֵךְ “your house” — said to a woman, or to a city, to Zion.', 'Dasselbe ך, aber ohne Vokal darunter: בֵּיתֵךְ „dein Haus“ — so spricht man zu einer Frau oder zu einer Stadt, zu Zion.'),
+    note: T('Та же ך, но со шва — без звука: בֵּיתֵךְ «твой дом» — так говорят женщине или городу, Циону.', 'The same ך, but with a silent sheva: בֵּיתֵךְ “your house” — said to a woman, or to a city, to Zion.', 'Dasselbe ך, aber mit stummem Schwa: בֵּיתֵךְ „dein Haus“ — so spricht man zu einer Frau oder zu einer Stadt, zu Zion.'),
   },
   {
     code: '3ms', he: '־וֹ', tr: T('«его»', '“his”', '„sein“'),
@@ -178,7 +178,7 @@ export const VERBS: { code: VerbCode; he: string; tr: L; note: L }[] = [
   },
   {
     code: 'p2m', he: '…תָּ', tr: T('«ты …-л»', '“you …-ed”', '„du hast …“'),
-    note: T('־תָּ на конце — «ты» (к мужчине): אָמַרְתָּ «ты сказал», הָלַכְתָּ «ты пошёл».', '־תָּ at the end — “you” (to a man): אָמַרְתָּ “you said”, הָלַכְתָּ “you went”.', '־תָּ am Ende — „du“ (zu einem Mann): אָמַרְתָּ „du sagtest“, הָלַכְתָּ „du gingst“.'),
+    note: T('־תָּ на конце — «ты» (к мужчине): אָמַרְתָּ «ты сказал», הָלַכְתָּ «ты пошёл». Осторожно: с וְ спереди прошедшее в Пророках часто значит будущее или повеление — וְאָמַרְתָּ «и скажешь», וְהָיָה «и будет».', '־תָּ at the end — “you” (to a man): אָמַרְתָּ “you said”, הָלַכְתָּ “you went”. Careful: with וְ in front, the past in the Prophets often means the future or a command — וְאָמַרְתָּ “and you shall say”, וְהָיָה “and it shall be”.', '־תָּ am Ende — „du“ (zu einem Mann): אָמַרְתָּ „du sagtest“, הָלַכְתָּ „du gingst“. Vorsicht: mit וְ vorne bedeutet die Vergangenheit bei den Propheten oft Zukunft oder Befehl — וְאָמַרְתָּ „und du sollst sagen“, וְהָיָה „und es wird sein“.'),
   },
   {
     code: 'p1', he: '…תִּי', tr: T('«я …-л»', '“I …-ed”', '„ich habe …“'),
@@ -272,15 +272,15 @@ export const BINYANS: { code: BinyanCode; he: string; tr: L; note: L }[] = [
   },
   {
     code: 'p', he: 'פִּעֵל', tr: T('действие с силой, много раз', 'a strong or repeated action', 'eine starke oder wiederholte Handlung'),
-    note: T('Хирик под первой буквой и точка (дагеш) во второй: דִּבֶּר «говорил», צִוָּה «повелел», בִּקֵּשׁ «искал».', 'Chirik under the first letter and a dot (dagesh) in the second: דִּבֶּר “spoke”, צִוָּה “commanded”, בִּקֵּשׁ “sought”.', 'Chirik unter dem ersten Buchstaben und ein Punkt (Dagesch) im zweiten: דִּבֶּר „redete“, צִוָּה „gebot“, בִּקֵּשׁ „suchte“.'),
+    note: T('Хирик под первой буквой и точка (дагеш) во второй: דִּבֶּר «говорил», צִוָּה «повелел», בִּקֵּשׁ «искал». Если вторая — ר или гортанная, точки нет, а под первой — цере: בֵּרַךְ «благословил».', 'Chirik under the first letter and a dot (dagesh) in the second: דִּבֶּר “spoke”, צִוָּה “commanded”, בִּקֵּשׁ “sought”. If the second letter is ר or a throat letter, there is no dot and the first takes tsere: בֵּרַךְ “blessed”.', 'Chirik unter dem ersten Buchstaben und ein Punkt (Dagesch) im zweiten: דִּבֶּר „redete“, צִוָּה „gebot“, בִּקֵּשׁ „suchte“. Ist der zweite ein ר oder ein Kehllaut, gibt es keinen Punkt, und der erste hat Zere: בֵּרַךְ „segnete“.'),
   },
   {
     code: 'h', he: 'הִפְעִיל', tr: T('заставить, сделать так, чтобы…', 'to cause, to make it happen', 'veranlassen, bewirken'),
-    note: T('הִ (הֵ) спереди: הִכָּה «поразил», הִגִּיד «рассказал», הוֹשִׁיעַ «спас». Сравните: בָּא «пришёл» — הֵבִיא «привёл».', 'הִ (הֵ) in front: הִכָּה “struck”, הִגִּיד “told”, הוֹשִׁיעַ “saved”. Compare: בָּא “came” — הֵבִיא “brought”.', 'הִ (הֵ) vorne: הִכָּה „schlug“, הִגִּיד „erzählte“, הוֹשִׁיעַ „rettete“. Vergleiche: בָּא „kam“ — הֵבִיא „brachte“.'),
+    note: T('הִ (הֵ, הוֹ) спереди: הִכָּה «поразил», הִגִּיד «рассказал», הוֹשִׁיעַ «спас». Сравните: בָּא «пришёл» — הֵבִיא «привёл».', 'הִ (הֵ, הוֹ) in front: הִכָּה “struck”, הִגִּיד “told”, הוֹשִׁיעַ “saved”. Compare: בָּא “came” — הֵבִיא “brought”.', 'הִ (הֵ, הוֹ) vorne: הִכָּה „schlug“, הִגִּיד „erzählte“, הוֹשִׁיעַ „rettete“. Vergleiche: בָּא „kam“ — הֵבִיא „brachte“.'),
   },
   {
     code: 't', he: 'הִתְפַּעֵל', tr: T('сам себя, сам с собой', 'oneself, to oneself', 'sich selbst'),
-    note: T('הִתְ спереди и точка в середине: הִתְפַּלֵּל «молился», הִתְהַלֵּךְ «ходил (сам)». Перед ש, ס, צ буквы меняются местами: הִשְׁתַּחֲוָה.', 'הִתְ in front and a dot in the middle: הִתְפַּלֵּל “prayed”, הִתְהַלֵּךְ “walked about”. Before ש, ס, צ the letters swap: הִשְׁתַּחֲוָה.', 'הִתְ vorne und ein Punkt in der Mitte: הִתְפַּלֵּל „betete“, הִתְהַלֵּךְ „ging umher“. Vor ש, ס, צ tauschen die Buchstaben: הִשְׁתַּחֲוָה.'),
+    note: T('הִתְ спереди и точка в середине: הִתְפַּלֵּל «молился», הִתְהַלֵּךְ «ходил (сам)». Перед ש, ס буквы меняются местами: הִשְׁתַּחֲוָה; перед צ ещё и ת становится ט: הִצְטַיַּדְנוּ «мы запаслись».', 'הִתְ in front and a dot in the middle: הִתְפַּלֵּל “prayed”, הִתְהַלֵּךְ “walked about”. Before ש, ס the letters swap: הִשְׁתַּחֲוָה; before צ the ת also becomes ט: הִצְטַיַּדְנוּ “we took provisions”.', 'הִתְ vorne und ein Punkt in der Mitte: הִתְפַּלֵּל „betete“, הִתְהַלֵּךְ „ging umher“. Vor ש, ס tauschen die Buchstaben: הִשְׁתַּחֲוָה; vor צ wird das ת außerdem zu ט: הִצְטַיַּדְנוּ „wir versorgten uns“.'),
   },
 ];
 /** the units: the simple one, נִפְעַל and פִּעֵל; then הִפְעִיל and הִתְפַּעֵל */
@@ -291,7 +291,7 @@ BINYANS.push(
   },
   {
     code: 'H', he: 'הָפְעַל', tr: T('ґуфаль: «его заставили, с ним так сделали» (от ґифиля)', 'huf’al: “he was made to” (of hif’il)', 'Huf’al: „man ließ ihn …“ (vom Hif’il)'),
-    note: T('Страдательный ґифиль: הֻ или הָ спереди — הֻגַּד «было рассказано», הָשְׁלַךְ «был брошен»; причастие — מֻ: מֻשְׁלָךְ «брошенный».', 'The passive of hif’il: הֻ or הָ in front — הֻגַּד “was told”, הָשְׁלַךְ “was thrown”; the participle — מֻ: מֻשְׁלָךְ “thrown”.', 'Das Passiv des Hif’il: הֻ oder הָ vorne — הֻגַּד „wurde erzählt“, הָשְׁלַךְ „wurde geworfen“; das Partizip — מֻ: מֻשְׁלָךְ „geworfen“.'),
+    note: T('Страдательный ґифиль: הֻ или הָ спереди (הָ здесь читается «о» — камац катан) — הֻגַּד «было рассказано», הָשְׁלַךְ «был брошен»; причастие — מֻ: מֻשְׁלָךְ «брошенный».', 'The passive of hif’il: הֻ or הָ in front (here הָ is read “o” — kamatz katan) — הֻגַּד “was told”, הָשְׁלַךְ “was thrown”; the participle — מֻ: מֻשְׁלָךְ “thrown”.', 'Das Passiv des Hif’il: הֻ oder הָ vorne (hier wird הָ „o“ gelesen — Kamaz katan) — הֻגַּד „wurde erzählt“, הָשְׁלַךְ „wurde geworfen“; das Partizip — מֻ: מֻשְׁלָךְ „geworfen“.'),
   },
 );
 const BINYAN_UNITS: BinyanCode[][] = [['q', 'N', 'p'], ['h', 't'], ['P', 'H']];
@@ -311,7 +311,7 @@ export const FUTURES: { code: FutureCode; he: string; tr: L; note: L }[] = [
   },
   {
     code: 'h', he: 'יַפְעִיל', tr: T('ґифиль: «заставит, сделает так, чтобы…»', 'hif’il: “he will cause”', 'Hif’il: „er wird veranlassen“'),
-    note: T('Патах под буквой лица, часто י перед последней буквой: יַגִּיד «расскажет», וַיַּשְׁלֵךְ «и бросил».', 'Patach under the letter in front, often a י before the last letter: יַגִּיד “he will tell”, וַיַּשְׁלֵךְ “and he threw”.', 'Patach unter dem Buchstaben vorne, oft ein י vor dem letzten Buchstaben: יַגִּיד „er wird erzählen“, וַיַּשְׁלֵךְ „und er warf“.'),
+    note: T('Патах под буквой лица (у некоторых глаголов — יָ или יוֹ: יָבִיא, יוֹשִׁיעַ), часто י перед последней буквой: יַגִּיד «расскажет», וַיַּשְׁלֵךְ «и бросил».', 'Patach under the letter in front (in some verbs — יָ or יוֹ: יָבִיא, יוֹשִׁיעַ), often a י before the last letter: יַגִּיד “he will tell”, וַיַּשְׁלֵךְ “and he threw”.', 'Patach unter dem Buchstaben vorne (bei manchen Verben — יָ oder יוֹ: יָבִיא, יוֹשִׁיעַ), oft ein י vor dem letzten Buchstaben: יַגִּיד „er wird erzählen“, וַיַּשְׁלֵךְ „und er warf“.'),
   },
   {
     code: 't', he: 'יִתְפַּעֵל', tr: T('ґитпаэль: «сам себя»', 'hitpa’el: “himself”', 'Hitpa’el: „sich selbst“'),
@@ -336,7 +336,7 @@ export const IMPERS: { code: ImperCode; he: string; tr: L; note: L }[] = [
   },
   {
     code: 'vah', he: 'שִׁמְעָה', tr: T('«ну-ка, сделай!» (просьба)', '“please do!” (a plea)', '„tu doch!“ (eine Bitte)'),
-    note: T('־ָה на конце — мягче и настойчивее: שִׁמְעָה «услышь же!», קוּמָה «встань же!» — так часто обращаются к Всевышнему в Теґилим.', '־ָה at the end — softer and more urgent: שִׁמְעָה “do hear!”, קוּמָה “do arise!” — often how Tehillim turns to G-d.', '־ָה am Ende — sanfter und dringender: שִׁמְעָה „höre doch!“, קוּמָה „steh doch auf!“ — so wendet sich Tehillim oft an G-tt.'),
+    note: T('־ָה на конце — усиленная просьба: שִׁמְעָה «услышь же!», קוּמָה «встань же!» — так часто обращаются к Всевышнему в Теґилим.', '־ָה at the end — a stronger plea: שִׁמְעָה “do hear!”, קוּמָה “do arise!” — often how Tehillim turns to G-d.', '־ָה am Ende — eine verstärkte Bitte: שִׁמְעָה „höre doch!“, קוּמָה „steh doch auf!“ — so wendet sich Tehillim oft an G-tt.'),
   },
 ];
 IMPERS.push(

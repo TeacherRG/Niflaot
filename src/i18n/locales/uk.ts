@@ -3276,6 +3276,7 @@ const uk: Partial<Messages> = {
   'ln.gr.body': "Тіло і душа",
   'ln.gr.time': "Час",
   'ln.gr.temple': "Храм і служіння",
+  'ln.gr.siddur': "Сидур — слова молитви",
   'ln.gr.nature': "Земля і небо",
   'ln.gr.animals': "Тварини",
   'ln.gr.kingdom': "Царство і війна",

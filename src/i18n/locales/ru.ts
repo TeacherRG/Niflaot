@@ -3274,6 +3274,7 @@ const ru = {
   'ln.gr.body': "Тело и душа",
   'ln.gr.time': "Время",
   'ln.gr.temple': "Храм и служение",
+  'ln.gr.siddur': "Сидур — слова молитвы",
   'ln.gr.nature': "Земля и небо",
   'ln.gr.animals': "Животные",
   'ln.gr.kingdom': "Царство и война",

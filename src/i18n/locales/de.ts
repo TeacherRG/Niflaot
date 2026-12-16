@@ -3253,6 +3253,7 @@ const de: Messages = {
   'ln.gr.body': "Körper und Seele",
   'ln.gr.time': "Zeit",
   'ln.gr.temple': "Der Tempel und der Dienst",
+  'ln.gr.siddur': "Der Siddur — Wörter des Gebets",
   'ln.gr.nature': "Erde und Himmel",
   'ln.gr.animals': "Tiere",
   'ln.gr.kingdom': "Königreich und Krieg",

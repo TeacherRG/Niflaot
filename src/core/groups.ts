@@ -10,7 +10,7 @@
 
 import { gematria } from './gematria';
 import { headOf, type Word } from './words';
-import { WORD_GROUPS } from './wordGroups';
+import { TOPIC_ONLY_LESSON, WORD_GROUPS } from './wordGroups';
 
 export const GROUPS_KEY = 'niflaot:groups';
 export const GROUPS_START = '2026-12-08';
@@ -96,7 +96,7 @@ export interface Pools {
 export function pools(words: Word[], tr: Record<string, string>): Pools {
   const ok = (w: Word) => usable(w) && !!tr[w.id];
   const byId = new Map(words.map((w) => [w.id, w]));
-  const topics = WORD_GROUPS.map((g) => ({ id: g.id, words: g.ids.map((id) => byId.get(id)).filter((w): w is Word => !!w && ok(w)) })).filter((g) => g.words.length >= 6);
+  const topics = WORD_GROUPS.filter((g) => !TOPIC_ONLY_LESSON.has(g.id)).map((g) => ({ id: g.id, words: g.ids.map((id) => byId.get(id)).filter((w): w is Word => !!w && ok(w)) })).filter((g) => g.words.length >= 6);
   const root = new Map<string, Word[]>();
   const gem = new Map<number, Word[]>();
   words.slice(0, RANK).forEach((w) => {

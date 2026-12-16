@@ -3145,6 +3145,7 @@ const he: Partial<Messages> = {
   'ln.gr.body': "גוף ונפש",
   'ln.gr.time': "זמן",
   'ln.gr.temple': "המקדש והעבודה",
+  'ln.gr.siddur': "הסידור — מילות התפילה",
   'ln.gr.nature': "ארץ ושמיים",
   'ln.gr.animals': "בעלי חיים",
   'ln.gr.kingdom': "מלכות ומלחמה",
