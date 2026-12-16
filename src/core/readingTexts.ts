@@ -9,7 +9,8 @@ export interface ReadingText {
   id: string;
   file: string;
   title: MessageKey;
-  lead: MessageKey;
+  /** the line under the title; none — no line (the Ten Commandments: owner, 16.12.2026) */
+  lead?: MessageKey;
   /** буква в меню */
   mark: string;
 }
@@ -17,7 +18,7 @@ export interface ReadingText {
 export const READING_TEXTS: ReadingText[] = [
   { id: 'ani-maamin', file: 'ani-maamin', title: 'reading.aniMaamin', lead: 'reading.aniMaaminLead', mark: 'א' },
   { id: 'bitachon', file: 'bitachon', title: 'reading.bitachon', lead: 'reading.bitachonLead', mark: 'ב' },
-  { id: 'dibrot', file: 'dibrot', title: 'reading.dibrot', lead: 'reading.dibrotLead', mark: 'י' },
+  { id: 'dibrot', file: 'dibrot', title: 'reading.dibrot', mark: 'י' },
   { id: 'noach', file: 'noach', title: 'reading.noach', lead: 'reading.noachLead', mark: 'נ' },
   { id: 'ramban', file: 'ramban-letter', title: 'reading.rambanLetter', lead: 'reading.rambanLetterLead', mark: 'ר' },
 ];
