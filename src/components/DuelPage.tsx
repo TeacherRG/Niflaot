@@ -52,8 +52,14 @@ export function DuelPage({ view, variant }: { view?: string; variant?: string })
 const contentLang = (locale: string) => (['ru', 'en', 'de'].includes(locale) ? locale : locale === 'uk' ? 'ru' : 'en');
 
 /** the themes in their order on the start page (owner, 15.12.2026: «выбор темы — чтобы знали, о чём будет речь») */
-const THEMES: DeckKind[] = ['torah', 'words', 'letters', 'gematria', 'books', 'kings', 'tanakh', 'hs'];
-const THEME_ICON: Record<DeckKind, string> = { torah: '📜', words: '🔤', letters: 'א', gematria: '🔢', books: '📚', kings: '👑', tanakh: '📖', hs: '🕯️' };
+const THEMES: DeckKind[] = ['torah', 'words', 'gematria', 'books', 'kings', 'tanakh', 'hs'];
+const THEME_ICON: Partial<Record<DeckKind, string>> = { torah: '📜', words: '🔤', gematria: '🔢', books: '📚', kings: '👑', tanakh: '📖', hs: '🕯️' };
+/** the deck title without its theme — the theme is the group's label: «Слова Танаха: лёгкие (1–300)» → «Лёгкие (1–300)» */
+const short = (title: string) => {
+  const m = /^[^:·]+?(?::| ·) (.+)$/.exec(title);
+  const s = m ? m[1] : title;
+  return s.charAt(0).toUpperCase() + s.slice(1);
+};
 const Text = ({ s }: { s: string }) => <HebrewRuns text={s} />;
 
 /* ───────── the start page: questions and the way to play ───────── */
@@ -82,9 +88,6 @@ function DuelHome() {
   }, [decks]);
   const lang = contentLang(locale);
   const theme = decks?.find((d) => d.id === deck)?.kind;
-  const current = groups.find((g) => g.k === theme);
-  // the chosen chapter or week is not the newest — show it beside it
-  const chosenExtra = current && current.k !== 'words' && current.decks[0]?.id !== deck ? current.decks.find((d) => d.id === deck) : undefined;
   const pick = (id: string) => {
     setDeck(id);
     saveDuelSet({ deck: id });
@@ -116,37 +119,28 @@ function DuelHome() {
       <section className="duel-step">
         <h2>{t('duel.theme')}</h2>
         {!decks && !note && <p className="duel-note">…</p>}
-        <div className="duel-themes">
-          {groups.map((g) => (
-            <button key={g.k} type="button" className={'duel-theme' + (g.k === theme ? ' on' : '')} aria-pressed={g.k === theme} onClick={() => pick(g.decks[0].id)}>
-              <span className="duel-theme-i" aria-hidden="true">{THEME_ICON[g.k]}</span>
-              <b>{t(`lq.group.${g.k}`)}</b>
-              <small>{t(`duel.th.${g.k}`)}</small>
-            </button>
-          ))}
-        </div>
-        {current && current.decks.length > 1 && (
-          <div className="duel-sub">
-            <div className="duel-chips">
-              {current.decks.slice(0, current.k === 'words' ? 3 : 1).concat(chosenExtra ? [chosenExtra] : []).map((d) => (
-                <button key={d.id} type="button" className={'duel-chip' + (d.id === deck ? ' on' : '')} aria-pressed={d.id === deck} onClick={() => pick(d.id)}>
-                  {d.title[lang as 'ru'] ?? d.title.en}
-                </button>
-              ))}
-            </div>
-            {current.k !== 'words' && current.decks.length > 1 && (
-              <details className="duel-more">
-                <summary>{t('duel.moreDecks')} ▾</summary>
-                <div className="duel-chips">
-                  {current.decks.slice(1).map((d) => (
-                    <button key={d.id} type="button" className={'duel-chip' + (d.id === deck ? ' on' : '')} aria-pressed={d.id === deck} onClick={() => pick(d.id)}>
-                      {d.title[lang as 'ru'] ?? d.title.en}
-                    </button>
+        {/* one dropdown: theme groups, and inside each — its decks (words — by level); owner, 16.12.2026 */}
+        {decks && (
+          <label className="duel-pick">
+            <span className="duel-pick-i" aria-hidden="true">{theme ? THEME_ICON[theme] : ''}</span>
+            <select value={deck} onChange={(e) => pick(e.target.value)} aria-label={t('duel.theme')}>
+              {groups.map((g) => (
+                <optgroup key={g.k} label={t(`lq.group.${g.k}`)}>
+                  {g.decks.map((d) => (
+                    <option key={d.id} value={d.id}>
+                      {short(d.title[lang as 'ru'] ?? d.title.en)}
+                    </option>
                   ))}
-                </div>
-              </details>
-            )}
-          </div>
+                </optgroup>
+              ))}
+            </select>
+            <span className="duel-pick-arrow" aria-hidden="true">▾</span>
+          </label>
+        )}
+        {theme && (
+          <p className="duel-pick-note">
+            <b>{t(`lq.group.${theme}`)}</b> · {t(`duel.th.${theme}`)}
+          </p>
         )}
       </section>
       <section className="duel-step">

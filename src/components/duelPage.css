@@ -188,3 +188,12 @@ html:has(.duel-board) .duel { max-width: none; padding: 0; display: flex; flex-d
   .duel-countdown b, .duel-card.in, .duel-card.hurry, .duel-card.bad, .duel-stamp, .duel-fly, .duel-tf.chosen, .duel-cup.won, .duel-streak, .duel-clock.urgent b, .duel-them.done .duel-them-state { animation: none; }
   .duel-fly { display: none; }
 }
+
+/* выбор темы — один выпадающий список (владелец, 16.12.2026) */
+.duel-pick { position: relative; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 14px; border-radius: 14px; border: 1.5px solid var(--tchelet-deep); background: var(--plain, #fff); cursor: pointer; }
+.duel-pick:focus-within { box-shadow: 0 0 0 3px var(--tchelet-soft); }
+.duel-pick-i { font-size: 1.4rem; line-height: 1; flex: none; }
+.duel-pick select { flex: 1; min-width: 0; min-height: 50px; appearance: none; -webkit-appearance: none; border: 0; background: transparent; color: inherit; font: inherit; font-size: 1rem; font-weight: 600; padding-inline-end: 24px; cursor: pointer; text-overflow: ellipsis; }
+.duel-pick select:focus { outline: none; }
+.duel-pick-arrow { position: absolute; inset-inline-end: 14px; pointer-events: none; color: var(--tchelet-deep); }
+.duel-pick-note { margin: 6px 2px 0; color: var(--muted); font-size: .9rem; }
