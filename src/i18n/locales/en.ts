@@ -1657,6 +1657,7 @@ const en: Messages = {
   'ct.wrongMe': "You typed {v}, the answer is {n}",
   'ct.lateMe': "Time is up — it is {n}",
   'ct.whyLink': "Why so?",
+  'ct.whyClose': "Close and back to the game",
   'ct.sec': "s",
   'ct.next': "Next",
   'ct.toEnd': "Results",

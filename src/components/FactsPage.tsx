@@ -208,7 +208,7 @@ const loadGenesis = () =>
     throw e;
   }));
 
-function FactCard({ f, here, genesis }: { f: Fact; here?: boolean; genesis?: Record<string, string> }) {
+function FactCard({ f, here, genesis, inline }: { f: Fact; here?: boolean; genesis?: Record<string, string>; inline?: boolean }) {
   const { t, pick, locale } = useI18n();
   // глава и стих в скобках у «В Торе» (владелец, 17.12.2026: «подписать каждую гематрию, какая глава в скобочках — (Ноах 6:9)»)
   const place = useMemo(() => {
@@ -341,7 +341,7 @@ function FactCard({ f, here, genesis }: { f: Fact; here?: boolean; genesis?: Rec
       )}
       {sides && <Count sides={sides} v={f.kind === 'eq' ? f.v : 0} />}
       <div className="fact-foot">
-        <a href={why}>{t('facts.why')} →</a>
+        {!inline && <a href={why}>{t('facts.why')} →</a>}
         <span className="fact-src">{text.title}</span>
         <button
           className="btn ghost fact-share"
@@ -362,6 +362,28 @@ function FactCard({ f, here, genesis }: { f: Fact; here?: boolean; genesis?: Rec
  * what it means and «Чему это учит?»; «Почему так?» leads to the lesson where it is explained.
  */
 /** `at` — the fact a shared link points to (`#/facts/<id>`), or `daily` («Гематрия дня», `#/daily`): the feed opens on it. */
+/**
+ * Одна карточка ленты внутри окна — для игр (владелец, 17.12.2026: «нажимаю «Почему так?», потом «назад» — игра начинается
+ * заново»): игра остаётся на месте, а ссылки «Почему так?» на урок в карточке нет — она увела бы из игры.
+ */
+export function FactOne({ id }: { id: string }) {
+  const f = useMemo(() => collectFacts(LESSONS).find((x) => x.id === id), [id]);
+  const [genesis, setGenesis] = useState<Record<string, string>>();
+  useEffect(() => {
+    let live = true;
+    loadGenesis().then((g) => live && setGenesis(g), () => {});
+    return () => {
+      live = false;
+    };
+  }, []);
+  if (!f) return null;
+  return (
+    <div className="facts facts-one">
+      <FactCard f={f} genesis={genesis} inline />
+    </div>
+  );
+}
+
 export function FactsPage({ at }: { at?: string }) {
   const { t } = useI18n();
   const lessons = useMemo(() => lessonsByNearness(), []);

@@ -1670,6 +1670,7 @@ const uk: Partial<Messages> = {
   'ct.wrongMe': "Ви вписали {v}, а правильно — {n}",
   'ct.lateMe': "Час вийшов — правильно {n}",
   'ct.whyLink': "Чому так?",
+  'ct.whyClose': "Закрити й повернутися до гри",
   'ct.sec': "с",
   'ct.next': "Далі",
   'ct.toEnd': "Підсумки",

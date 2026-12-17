@@ -65,3 +65,8 @@
 .ct-log small { color: var(--muted); }
 .ct-log-g { grid-column: 1 / -1; color: var(--muted); font-size: .85rem; }
 .ct-log-g a { display: inline-block; padding: 4px 0; }
+/* «Почему так?» — кнопка-ссылка, окно поверх игры */
+.ct-why-btn { background: none; border: 0; padding: 0 4px; color: var(--tchelet-deep); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; min-height: 44px; }
+.ct-log-g .ct-why-btn { min-height: 0; padding: 0; }
+.facts-one { margin: 0; }
+.facts-one .fact { margin: 0; box-shadow: none; }
