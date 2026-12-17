@@ -666,10 +666,16 @@ function initSnakeGame() {
     updateGameHUD();
 
     openSnakeScreen();
+    // Сначала задание и части слова (они занимают место над полем), потом — размер клетки по тому, что осталось
+    gameState.snakeCols = 9; gameState.snakeRows = 9;
+    gameState.snakeBody = [{ x: 4, y: 4, label: 'שׁ', type: 'head' }, { x: 5, y: 4, label: '·', type: 'tail' }];
+    gameState.snakeDir = { x: -1, y: 0 };
+    gameState.snakeNextDir = { x: -1, y: 0 };
+    setupSnakeWordTarget(true);
     // Клетка — по свободному месту: на телефоне ~10 × 12, на компьютере до 16 × 12
     const area = document.getElementById('snake-board');
     const w = area.clientWidth, h = area.clientHeight;
-    const cell = Math.max(34, Math.min(64, Math.floor(Math.min(w / 9, h / 9))));
+    const cell = Math.max(32, Math.min(64, Math.floor(Math.min(w / 9, h / 9))));
     gameState.snakeCols = Math.max(8, Math.min(16, Math.floor(w / cell)));
     gameState.snakeRows = Math.max(8, Math.min(16, Math.floor(h / cell)));
 
@@ -678,11 +684,9 @@ function initSnakeGame() {
         { x: cx, y: cy, label: 'שׁ', type: 'head' },
         { x: cx + 1, y: cy, label: '·', type: 'tail' }
     ];
-    gameState.snakeDir = { x: -1, y: 0 };
-    gameState.snakeNextDir = { x: -1, y: 0 };
+    spawnSnakeMorphemes();
 
     document.addEventListener('keydown', handleSnakeKeydown);
-    setupSnakeWordTarget(true);
     fitSnakeBoard();
 }
 
@@ -780,7 +784,7 @@ function openSnakeScreen() {
     el.innerHTML = `
         <div class="snk-top">
             <button onclick="exitMiniGame()" class="snk-exit">← Выйти</button>
-            <span id="snake-lives" class="snk-lives"></span>
+            <span id="snake-lives" class="snk-lives" aria-label="Жизни"></span>
             <span class="snk-score">Очки: <b id="snake-score">0</b></span>
             <button id="snake-words-btn" onclick="toggleSnakePause()" class="snk-words-btn" aria-expanded="false" title="Собранные слова">📜 <b id="snake-built">0</b> ▾</button>
             <button id="snake-pause" onclick="toggleSnakePause()" class="snk-pause" title="Пауза">❚❚</button>
@@ -788,10 +792,13 @@ function openSnakeScreen() {
         <div id="snake-task" class="snk-task"></div>
         <div id="snake-checklist" class="snk-list" dir="rtl"></div>
         <div id="snake-msg" class="snk-msg" role="status" aria-live="polite"></div>
-        <div id="snake-board" class="snk-board">
-            <canvas id="snake-canvas"></canvas>
-            <div id="snake-words" class="snk-words" hidden></div>
-            <div id="snake-wait" class="snk-wait">Нажмите стрелку или проведите пальцем — змейка поползёт</div>
+        <div class="snk-shell">
+            <div id="snake-board" class="snk-board">
+                <canvas id="snake-canvas"></canvas>
+                <div id="snake-words" class="snk-words" hidden></div>
+                <div id="snake-wait" class="snk-wait">Нажмите стрелку или проведите пальцем — змейка поползёт</div>
+            </div>
+            <div class="snk-progress"><i id="snake-progress"></i></div>
         </div>
         <div class="snk-pad">
             <button onclick="setSnakeDirection(-1, 0)" class="snk-key l" aria-label="Влево">◀</button>
@@ -1162,10 +1169,10 @@ function renderSnakeUI() {
     if (!task) return;
     task.innerHTML = `
         <div class="snk-goal">
-            <small>Соберите слово · собрано слов: ${gameState.snakeWordsBuilt}${(gameState.snakeTargetNew || []).length ? ' · ✦ новая морфема' : ''}</small>
-            <b>«${w.meaning}»</b>
+            <small>Собери слово · собрано слов: ${gameState.snakeWordsBuilt}${(gameState.snakeTargetNew || []).length ? ' · ✦ новая морфема' : ''}</small>
+            <b>${w.meaning}</b>
         </div>
-        <button onclick="speakHebrew('${w.plain}')" class="snk-say" title="Подсказка звука">${iconHtml('volume', 'w-5 h-5')}</button>
+        <button onclick="speakHebrew('${w.plain}')" class="snk-say" title="Подсказка звука" aria-label="Послушать слово">${iconHtml('volume', 'w-6 h-6')}</button>
     `;
     const built = document.getElementById('snake-built');
     if (built) built.textContent = gameState.snakeHistory.length;
@@ -1193,13 +1200,18 @@ function renderSnakeUI() {
 function renderSnakeChecklist() {
     const box = document.getElementById('snake-checklist');
     if (!box) return;
-    box.innerHTML = gameState.snakeNeededPieces.map(p => `
-        <span class="snk-piece ${p.type}${p.collected ? ' done' : ''}${p.fresh ? ' fresh' : ''}">
-            <span class="snk-piece-he">${p.collected ? '✓ ' : ''}${p.text}</span>
+    const next = gameState.snakeNeededPieces.findIndex(p => !p.collected);
+    box.style.setProperty('--n', gameState.snakeNeededPieces.length);
+    box.innerHTML = gameState.snakeNeededPieces.map((p, i) => `
+        <span class="snk-piece ${p.type}${p.collected ? ' done' : ''}${i === next ? ' active' : ''}${p.fresh ? ' fresh' : ''}">
             <small>${p.fresh ? '✦ ' : ''}${p.role}</small>
+            <span class="snk-piece-he">${p.text}</span>
         </span>`).join('');
+    const got = gameState.snakeNeededPieces.filter(p => p.collected).length;
+    const bar = document.getElementById('snake-progress');
+    if (bar) bar.style.width = (gameState.snakeNeededPieces.length ? got / gameState.snakeNeededPieces.length * 100 : 0) + '%';
     const lives = document.getElementById('snake-lives');
-    if (lives) lives.innerHTML = iconHtml('heartFull').repeat(Math.max(0, gameState.lives)) + iconHtml('heartEmpty').repeat(Math.max(0, 3 - gameState.lives));
+    if (lives) lives.textContent = '♥'.repeat(Math.max(0, gameState.lives)) + '♡'.repeat(Math.max(0, 3 - gameState.lives));
     const score = document.getElementById('snake-score');
     if (score) score.textContent = gameState.score;
 }
@@ -1213,25 +1225,30 @@ function drawSnakeCanvas() {
     const c = gameState.snakeCell;
     const W = c * gameState.snakeCols, H = c * gameState.snakeRows;
 
-    // Светлое поле в шахматную клетку — видно каждую клетку
-    ctx.fillStyle = '#EEF5E6';
-    ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = '#E2EDD6';
+    // Мятное поле: клетки — светлые скруглённые плитки
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#D9EADC';
+    ctx.beginPath(); ctx.roundRect(0, 0, W, H, Math.min(16, c * 0.4)); ctx.fill();
+    const gap = Math.max(2, Math.round(c * 0.07)), cr = Math.max(3, c * 0.14);
     for (let y = 0; y < gameState.snakeRows; y++)
-        for (let x = (y % 2); x < gameState.snakeCols; x += 2) ctx.fillRect(x * c, y * c, c, c);
+        for (let x = 0; x < gameState.snakeCols; x++) {
+            ctx.fillStyle = (x + y) % 2 ? 'rgba(255,255,255,.24)' : 'rgba(255,255,255,.42)';
+            ctx.beginPath(); ctx.roundRect(x * c + gap / 2, y * c + gap / 2, c - gap, c - gap, cr); ctx.fill();
+        }
 
+    const grad = (x, y, s, a1, a2) => { const g = ctx.createLinearGradient(x, y, x + s, y + s); g.addColorStop(0, a1); g.addColorStop(1, a2); return g; };
     const pal = {
-        prefix: { bg: '#2E6BD6', text: '#ffffff' },
-        root:   { bg: '#FFFFFF', text: '#1A1D1B', border: '#C99A2E' },
-        infix:  { bg: '#1F8A5B', text: '#ffffff' },
-        suffix: { bg: '#D9801E', text: '#ffffff' }
+        prefix: { a: '#F6C96C', b: '#E9A43E', text: '#ffffff', ring: '#FFF4D6', shade: '#B7803255' },
+        root:   { a: '#FFFEFA', b: '#F2E7C7', text: '#252B2B', ring: '#D6B04C', shade: '#B7803240' },
+        infix:  { a: '#7FA6EC', b: '#477DE0', text: '#ffffff', ring: '#E6EEFF', shade: '#2F5BB045' },
+        suffix: { a: '#F59B77', b: '#E86F50', text: '#ffffff', ring: '#FFE6DC', shade: '#B4503855' }
     };
     const fitText = (text, max, weight) => {
-        let size = Math.round(c * 0.62);
-        ctx.font = `${weight} ${size}px 'Frank Ruhl Libre', Heebo, serif`;
+        let size = Math.round(c * 0.6);
+        ctx.font = `${weight} ${size}px Arial, 'Frank Ruhl Libre', sans-serif`;
         while (size > 10 && ctx.measureText(text).width > max) {
             size--;
-            ctx.font = `${weight} ${size}px 'Frank Ruhl Libre', Heebo, serif`;
+            ctx.font = `${weight} ${size}px Arial, 'Frank Ruhl Libre', sans-serif`;
         }
     };
     const label = (text, x, y, color, inset) => {
@@ -1242,44 +1259,51 @@ function drawSnakeCanvas() {
         fitText(text, c - inset * 2 - 6, 900);
         ctx.fillText(text, x * c + c / 2, y * c + c / 2 + 1);
     };
+    const tile = (x, y, s, r, p) => {
+        ctx.fillStyle = p.shade;
+        ctx.beginPath(); ctx.roundRect(x, y + 3, s, s, r); ctx.fill();
+        ctx.fillStyle = grad(x, y, s, p.a, p.b);
+        ctx.beginPath(); ctx.roundRect(x, y, s, s, r); ctx.fill();
+        ctx.strokeStyle = p.ring; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = 'rgba(255,255,255,.35)';
+        ctx.beginPath(); ctx.roundRect(x + 3, y + 2, s - 6, Math.max(2, s * 0.12), s * 0.06); ctx.fill();
+    };
 
-    // Еда: карточки на всю клетку
+    // Еда: фишки на всю клетку
     gameState.snakeFoodItems.forEach(item => {
         const p = pal[item.type] || pal.prefix;
-        const i = 3;
-        ctx.fillStyle = '#00000022';
-        ctx.beginPath(); ctx.roundRect(item.x * c + i, item.y * c + i + 2, c - 2 * i, c - 2 * i, 8); ctx.fill();
-        ctx.fillStyle = p.bg;
-        ctx.beginPath(); ctx.roundRect(item.x * c + i, item.y * c + i, c - 2 * i, c - 2 * i, 8); ctx.fill();
-        if (p.border) { ctx.strokeStyle = p.border; ctx.lineWidth = 2.5; ctx.stroke(); }
+        const i = Math.max(2, c * 0.06);
+        tile(item.x * c + i, item.y * c + i, c - 2 * i, c * 0.28, p);
         label(item.text, item.x, item.y, p.text, i);
     });
 
-    // Змейка: тело — зелёные звенья (с буквами съеденных частей), голова — с глазами
+    // Змейка: зелёные звенья с бликом (съеденные части — фишками на спине), голова — с глазами
     for (let idx = gameState.snakeBody.length - 1; idx >= 0; idx--) {
         const seg = gameState.snakeBody[idx];
-        const i = idx === 0 ? 1 : 3;
+        const i = idx === 0 ? Math.max(1, c * 0.03) : Math.max(2, c * 0.06);
         const x = seg.x * c + i, y = seg.y * c + i, s = c - 2 * i;
+        ctx.fillStyle = '#0B674B38';
+        ctx.beginPath(); ctx.roundRect(x, y + 3, s, s, s * 0.3); ctx.fill();
+        ctx.fillStyle = idx === 0 ? grad(x, y, s, '#26B982', '#08714C') : grad(x, y, s, '#24A979', '#08734E');
+        ctx.beginPath(); ctx.roundRect(x, y, s, s, s * 0.3); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,.3)';
+        ctx.beginPath(); ctx.roundRect(x + 3, y + 2, s - 6, Math.max(2, s * 0.12), s * 0.06); ctx.fill();
         if (idx === 0) {
-            ctx.fillStyle = '#1B7A3E';
-            ctx.beginPath(); ctx.roundRect(x, y, s, s, s * 0.35); ctx.fill();
             const d = gameState.snakeDir;
-            const ex = seg.x * c + c / 2 + d.x * c * 0.18, ey = seg.y * c + c / 2 + d.y * c * 0.18;
-            const ox = d.y !== 0 ? c * 0.18 : 0, oy = d.x !== 0 ? c * 0.18 : 0;
+            const ex = seg.x * c + c / 2 + d.x * c * 0.16, ey = seg.y * c + c / 2 + d.y * c * 0.16;
+            const ox = d.y !== 0 ? c * 0.17 : 0, oy = d.x !== 0 ? c * 0.17 : 0;
             for (const k of [-1, 1]) {
                 ctx.fillStyle = '#fff';
-                ctx.beginPath(); ctx.arc(ex + ox * k, ey + oy * k, c * 0.12, 0, Math.PI * 2); ctx.fill();
-                ctx.fillStyle = '#10241A';
-                ctx.beginPath(); ctx.arc(ex + ox * k + d.x * c * 0.04, ey + oy * k + d.y * c * 0.04, c * 0.06, 0, Math.PI * 2); ctx.fill();
+                ctx.beginPath(); ctx.ellipse(ex + ox * k, ey + oy * k, c * 0.11, c * 0.13, 0, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = '#263A37';
+                ctx.beginPath(); ctx.arc(ex + ox * k + d.x * c * 0.04, ey + oy * k + d.y * c * 0.04, c * 0.055, 0, Math.PI * 2); ctx.fill();
             }
         } else {
             const p = seg.type !== 'tail' ? pal[seg.type] : null;
-            ctx.fillStyle = '#2FA35A';
-            ctx.beginPath(); ctx.roundRect(x, y, s, s, 8); ctx.fill();
             if (p && seg.label && seg.label !== '·') {
-                ctx.fillStyle = p.bg;
-                ctx.beginPath(); ctx.roundRect(x + 3, y + 3, s - 6, s - 6, 6); ctx.fill();
-                label(seg.label, seg.x, seg.y, p.text, i + 3);
+                const j = Math.max(3, s * 0.12);
+                tile(x + j, y + j, s - 2 * j, s * 0.2, p);
+                label(seg.label, seg.x, seg.y, p.text, i + j);
             }
         }
     }
