@@ -2,8 +2,10 @@
  * «Курс сойфера» (owner, 13.12.2026: «курс — „Кесет ґа-Софер“, и форма букв по Алтер Ребе, как „Мишне Тора“, со слайдами
  * к каждому симану»). The text — public/sofer/text/<unit>.json, the plan of 3 months — public/sofer/plan.json (scripts/fetch-sofer.py):
  * Keset HaSofer, simanim 1–28 (`k1` … `k28`), and after siman 5 — the forms of the letters of the Alter Rebbe, Shulchan Arukh
- * HaRav, Orach Chayim 36 (`ar36`) and the Mishnah Berurah on it (`mb36`); after Keset 28 — the writing of tefillin, Shulchan Arukh HaRav
- * and Mishnah Berurah, Orach Chayim 32 (`ar32`, `mb32`). A portion a study day (no Shabbat, festivals, 9 Av — restDays.ts), counted from SOFER_START.
+ * HaRav, Orach Chayim 36 (`ar36`). A portion a study day (no Shabbat, festivals, 9 Av — restDays.ts), counted from SOFER_START.
+ * Parallel tracks, by choice (owner, 17.12.2026: «выставить это параллельно и выбрать по желанию») — spread over the same days:
+ * `ar` — Shulchan Arukh HaRav 32, the writing of tefillin (`ar32`); `mb` — the Mishnah Berurah 36 and 32 (`mb36`, `mb32`);
+ * the choice — localStorage `niflaot:sofer-tracks` = JSON array of track ids, synced.
  * The slides — one deck a unit (siman): public/sofer/slides/<unit>/slides.json, the images in R2 under `sofer-<unit>/`
  * (scripts/rambam-make-slides.ts, src/sofer/decks/<unit>.json); `hl` — the se'ifim (section numbers `n`).
  * «Я прочитал(а)» — localStorage `niflaot:sofer-done` = {<day number>: time in s, unchecked — negative}, synced.
@@ -15,8 +17,7 @@ import { earn } from './coins';
 import { addDays, restReason } from './restDays';
 import type { Slide } from './rambam';
 
-/** the first day of the course; at first 3 months — 77 study days (owner, 13.12.2026: «на 3 месяца»); with the Mishnah Berurah 36
- * and 32 and the Alter Rebbe 32 (owner, 17.12.2026) — 175 days, until July 2027; the first 25 days did not move */
+/** the first day of the course — 3 months, 77 study days (owner, 13.12.2026: «на 3 месяца»); the parallel tracks end with it */
 export const SOFER_START = '2026-12-14';
 
 export interface SoferUnit {
@@ -29,7 +30,46 @@ export interface SoferUnit {
 export interface SoferPlan {
   units: { id: string; where: string; title: string; src: 'keset' | 'sah' | 'mb'; n: number }[];
   /** a day: unit, from [section n, part], to [section n, part] — inclusive */
-  days: { u: string; a: [number, number]; b: [number, number] }[];
+  days: SoferDay[];
+  /** parallel tracks: `days[i]` — the track's portion on course day i + 1 (one or more units) */
+  tracks?: { id: SoferTrack; units: string[]; days: SoferDay[][] }[];
+}
+export type SoferDay = { u: string; a: [number, number]; b: [number, number] };
+export type SoferTrack = 'ar' | 'mb';
+export const SOFER_TRACKS: SoferTrack[] = ['ar', 'mb'];
+export const SOFER_TRACKS_KEY = 'niflaot:sofer-tracks';
+const TRACKS_EVENT = 'niflaot:sofer-tracks';
+export function readSoferTracks(): SoferTrack[] {
+  try {
+    const x = JSON.parse(localStorage.getItem(SOFER_TRACKS_KEY) ?? '[]');
+    return Array.isArray(x) ? SOFER_TRACKS.filter((t) => x.includes(t)) : [];
+  } catch {
+    return [];
+  }
+}
+export function useSoferTracks(): [SoferTrack[], (t: SoferTrack, on: boolean) => void] {
+  const [s, set] = useState(readSoferTracks);
+  useEffect(() => {
+    const on = () => set(readSoferTracks());
+    window.addEventListener(TRACKS_EVENT, on);
+    window.addEventListener('storage', on);
+    window.addEventListener('niflaot:account-synced', on);
+    return () => {
+      window.removeEventListener(TRACKS_EVENT, on);
+      window.removeEventListener('storage', on);
+      window.removeEventListener('niflaot:account-synced', on);
+    };
+  }, []);
+  const toggle = useCallback((t: SoferTrack, on: boolean) => {
+    const x = new Set(readSoferTracks());
+    if (on) x.add(t);
+    else x.delete(t);
+    try {
+      localStorage.setItem(SOFER_TRACKS_KEY, JSON.stringify(SOFER_TRACKS.filter((k) => x.has(k))));
+    } catch {}
+    window.dispatchEvent(new Event(TRACKS_EVENT));
+  }, []);
+  return [s, toggle];
 }
 
 const get = <T,>(path: string): Promise<T | null> =>
@@ -65,7 +105,7 @@ export function dayOn(iso: string): number {
 }
 
 /** the part of a unit a day covers: its sections, each with only the parts of the day */
-export function slice(unit: SoferUnit, day: SoferPlan['days'][number]): SoferUnit['sections'] {
+export function slice(unit: SoferUnit, day: SoferDay): SoferUnit['sections'] {
   const key = (n: number, p: number) => n * 1000 + p;
   const a = key(...day.a);
   const b = key(...day.b);

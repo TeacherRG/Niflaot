@@ -7,7 +7,7 @@ import { civilDate, jewishDate } from '../core/hebrewDate';
 import { localToday } from '../core/tanakh';
 import { setOtherPage } from '../core/assistant';
 import { heNum, slideSrc, type Slide } from '../core/rambam';
-import { dateOfDay, dayOn, loadPlan, loadSoferSlides, loadUnit, slice, useSoferDone, type SoferPlan, type SoferUnit } from '../core/sofer';
+import { SOFER_TRACKS, dateOfDay, dayOn, loadPlan, loadSoferSlides, loadUnit, slice, useSoferDone, useSoferTracks, type SoferDay, type SoferPlan, type SoferTrack, type SoferUnit } from '../core/sofer';
 import { useFocus, useSlideSync } from './slideSync';
 
 /** the text keeps only <b> (scripts/fetch-sofer.py) — shown without innerHTML */
@@ -21,9 +21,57 @@ function Bold({ html }: { html: string }) {
   return <>{out}</>;
 }
 
+const h1Of = (u: SoferUnit) => (u.src === 'mb' ? 'sofer.h1Mb' : u.src === 'sah' ? (u.id === 'ar36' ? 'sofer.h1Sah' : 'sofer.h1Tef') : 'sofer.h1');
+const creditOf = (u: SoferUnit) => (u.src === 'mb' ? 'sofer.creditMb' : u.src === 'sah' ? 'sofer.creditSah' : 'sofer.credit');
+const TRACK_LABEL = { ar: 'sofer.trackAr', mb: 'sofer.trackMb' } as const;
+
+/** the portions of the chosen parallel tracks on a day (owner, 17.12.2026: «параллельно и выбрать по желанию») — text alone */
+function useExtras(plan: SoferPlan | null | undefined, chosen: SoferTrack[], day: number) {
+  const parts = (plan?.tracks ?? []).filter((tr) => chosen.includes(tr.id)).flatMap((tr) => (tr.days[day - 1] ?? []).map((d) => ({ track: tr.id, d })));
+  const key = parts.map((p) => p.d.u).join();
+  const [units, setUnits] = useState<Record<string, SoferUnit | null>>({});
+  useEffect(() => {
+    let live = true;
+    for (const id of new Set(parts.map((p) => p.d.u)))
+      if (!(id in units)) loadUnit(id).then((u) => live && setUnits((x) => ({ ...x, [id]: u })));
+    return () => {
+      live = false;
+    };
+  }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
+  return parts.map((p) => ({ ...p, unit: units[p.d.u] }));
+}
+
+function Extra({ unit, d }: { unit: SoferUnit; d: SoferDay }) {
+  const { t } = useI18n();
+  const sections = slice(unit, d);
+  return (
+    <section className="sofer-extra">
+      <h2 className="sofer-extra-h">{t(h1Of(unit))}</h2>
+      <p className="rm-he he" lang="he">
+        {unit.where} · {unit.title}
+      </p>
+      {sections.map((s) => (
+        <div key={s.n} className="sc-sec" lang="he" dir="rtl">
+          {s.parts.map((p, i) => (
+            <p key={i} className="he">
+              {i === 0 && (
+                <>
+                  <b className="rm-n sofer-n">{s.letter}</b>{' '}
+                </>
+              )}
+              <Bold html={p} />
+            </p>
+          ))}
+        </div>
+      ))}
+      <p className="rm-credit">{t(creditOf(unit), { n: unit.id.replace(/\D/g, '') })}</p>
+    </section>
+  );
+}
+
 /**
  * `#/sofer[/<day>]` — «Курс сойфера» (src/core/sofer.ts): «Кесет ґа-Софер» and the Alter Rebbe's forms of the letters in
- * 175 study days (first 77; the Mishnah Berurah and the Alter Rebbe 32 added 17.12.2026). The layout of «Мишне Тора — глава в день»: the Hebrew text on the right, the slides of the siman on the left,
+ * 77 study days; by choice, in parallel — the Alter Rebbe 32 and the Mishnah Berurah 36 and 32 (tracks, 17.12.2026). The layout of «Мишне Тора — глава в день»: the Hebrew text on the right, the slides of the siman on the left,
  * following each other (slideSync, `data-h` — the se'if). A unit without slides yet — the text alone.
  */
 export function SoferPage({ day: asked }: { day?: number }) {
@@ -33,6 +81,7 @@ export function SoferPage({ day: asked }: { day?: number }) {
   const [unit, setUnit] = useState<SoferUnit | null | undefined>(undefined);
   const [slides, setSlides] = useState<Slide[] | null>(null);
   const [done, mark] = useSoferDone();
+  const [chosen, choose] = useSoferTracks();
   const focus = useFocus();
   const total = plan?.days.length ?? 0;
   const day = Math.max(1, Math.min(total || 1, asked ?? dayOn(today)));
@@ -55,9 +104,11 @@ export function SoferPage({ day: asked }: { day?: number }) {
   }, [entry?.u]);
 
   const sections = unit && entry ? slice(unit, entry) : [];
+  const extras = useExtras(plan, chosen, day);
+  const hasTracks = !!plan?.tracks?.length;
   const date = total ? dateOfDay(day) : today;
   useEffect(() => {
-    document.title = `${t('sofer.title')} · ${t('sofer.dayOf', { n: day, m: total || 175 })} · ${t('app.title')}`;
+    document.title = `${t('sofer.title')} · ${t('sofer.dayOf', { n: day, m: total || 77 })} · ${t('app.title')}`;
   }, [day, total, t]);
   useEffect(() => {
     if (!unit || !sections.length) return;
@@ -66,10 +117,11 @@ export function SoferPage({ day: asked }: { day?: number }) {
       context: () =>
         `Page: «Курс сойфера» — the laws of a sofer, day ${day} of ${total}: ${unit.where} — ${unit.title}. Hebrew text (${unit.src === 'sah' ? 'Shulchan Arukh HaRav of the Alter Rebbe, Kehot' : unit.src === 'mb' ? 'Mishnah Berurah of the Chafetz Chaim' : 'Keset HaSofer, R. Shlomo Ganzfried, 1871'}).\n\n` +
         sections.map((s) => `${s.letter}. ${s.title ? s.title + '\n' : ''}${s.parts.join(' ').replace(/<[^>]*>/g, '')}`).join('\n\n') +
+        extras.map((x) => (x.unit ? `\n\nAlso today (a parallel track): ${x.unit.where} — ${x.unit.title}\n` + slice(x.unit, x.d).map((s) => `${s.letter}. ${s.parts.join(' ').replace(/<[^>]*>/g, '')}`).join('\n\n') : '')).join('') +
         (slides ? `\n\nThe project's slides explaining it:\n${slides.map((s) => `[${s.hl ? s.hl.join('–') : '—'}] ${s.title}: ${s.text}`).join('\n')}` : ''),
     });
     return () => setOtherPage(null);
-  }, [unit, slides, day]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [unit, slides, day, extras.map((x) => x.d.u + !!x.unit).join()]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const imgOf = (img: string) => slideSrc(`sofer-${entry?.u}`, img);
   const labelOf = (n: number) => unit?.sections.find((s) => s.n === n)?.letter ?? heNum(n);
@@ -115,7 +167,7 @@ export function SoferPage({ day: asked }: { day?: number }) {
         )}
         <header className="tk-head rm-head">
           <p className="tk-kicker">{t('sofer.kicker')}</p>
-          <h1>{t(unit?.src === 'mb' ? 'sofer.h1Mb' : unit?.src === 'sah' ? (unit.id === 'ar36' ? 'sofer.h1Sah' : 'sofer.h1Tef') : 'sofer.h1')}</h1>
+          <h1>{t(unit ? h1Of(unit) : 'sofer.h1')}</h1>
           {unit && (
             <p className="rm-he he" lang="he">
               {unit.where} · {unit.title}
@@ -123,6 +175,18 @@ export function SoferPage({ day: asked }: { day?: number }) {
           )}
         </header>
         <AddCourse course="sofer" />
+        {hasTracks && (
+          <fieldset className="sofer-tracks no-print">
+            <legend>{t('sofer.tracks')}</legend>
+            {SOFER_TRACKS.map((id) => (
+              <label key={id} className={chosen.includes(id) ? 'sofer-track on' : 'sofer-track'}>
+                <input type="checkbox" checked={chosen.includes(id)} onChange={(e) => choose(id, e.target.checked)} />
+                <span>{t(TRACK_LABEL[id])}</span>
+              </label>
+            ))}
+            <small>{t('sofer.tracksNote')}</small>
+          </fieldset>
+        )}
         {plan === null || unit === null ? (
           <p className="tk-note">{t('sofer.notReady')}</p>
         ) : !unit || !entry ? (
@@ -203,7 +267,8 @@ export function SoferPage({ day: asked }: { day?: number }) {
                     </div>
                   );
                 })}
-                <p className="rm-credit">{t(unit.src === 'mb' ? 'sofer.creditMb' : unit.src === 'sah' ? 'sofer.creditSah' : 'sofer.credit', { n: unit.id.replace(/\D/g, '') })}</p>
+                <p className="rm-credit">{t(creditOf(unit), { n: unit.id.replace(/\D/g, '') })}</p>
+                {extras.map((x) => (x.unit ? <Extra key={x.track + x.d.u} unit={x.unit} d={x.d} /> : null))}
                 <label className="tk-done rm-done">
                   <input type="checkbox" checked={isDone} onChange={(e) => mark(day, e.target.checked)} />
                   <span>{t('sofer.done')}</span>

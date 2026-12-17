@@ -8,7 +8,8 @@ import { addDays, restReason } from '../src/core/restDays';
 import { SOFER_START } from '../src/core/sofer';
 
 type Unit = { id: string; sections: { n: number; parts: string[] }[] };
-type Plan = { units: { id: string; n: number }[]; days: { u: string; a: [number, number]; b: [number, number] }[] };
+type Day = { u: string; a: [number, number]; b: [number, number] };
+type Plan = { units: { id: string; n: number }[]; days: Day[]; tracks?: { id: string; units: string[]; days: Day[][] }[] };
 const json = <T,>(p: string): T => JSON.parse(readFileSync(p, 'utf8')) as T;
 const plan = json<Plan>('public/sofer/plan.json');
 const units = new Map(plan.units.map((u) => [u.id, json<Unit>(`public/sofer/text/${u.id}.json`)]));
@@ -40,9 +41,14 @@ export function soferAhead(today: string): { text: string; slides: string; missi
 function check(): string[] {
   const errs: string[] = [];
   if (plan.days.length < 60) errs.push(`only ${plan.days.length} days`);
-  // every part of every unit — exactly once, in order
+  // every part of every unit — exactly once, in order: the main days, then each parallel track (as long as the main plan)
   const seen: string[] = [];
-  for (const d of plan.days) {
+  const trackUnits = new Set((plan.tracks ?? []).flatMap((t) => t.units));
+  for (const t of plan.tracks ?? []) {
+    if (t.days.length !== plan.days.length) errs.push(`track ${t.id}: ${t.days.length} days, not ${plan.days.length}`);
+    if (t.days.some((d) => !d.length)) errs.push(`track ${t.id}: an empty day`);
+  }
+  for (const d of [...plan.days, ...(plan.tracks ?? []).flatMap((t) => t.days.flat())]) {
     const u = units.get(d.u);
     if (!u) { errs.push(`day of unknown unit ${d.u}`); continue; }
     const key = (n: number, p: number) => n * 1000 + p;
@@ -50,7 +56,8 @@ function check(): string[] {
     if (a > b) errs.push(`${d.u}: day from ${d.a} after ${d.b}`);
     for (const s of u.sections) s.parts.forEach((_, p) => { const k = key(s.n, p); if (k >= a && k <= b) seen.push(`${u.id}:${k}`); });
   }
-  const all = plan.units.flatMap((pu) => units.get(pu.id)!.sections.flatMap((s) => s.parts.map((_, p) => `${pu.id}:${s.n * 1000 + p}`)));
+  const order = [...plan.units.filter((u) => !trackUnits.has(u.id)), ...(plan.tracks ?? []).flatMap((t) => t.units.map((id) => plan.units.find((u) => u.id === id)!))];
+  const all = order.flatMap((pu) => units.get(pu.id)!.sections.flatMap((s) => s.parts.map((_, p) => `${pu.id}:${s.n * 1000 + p}`)));
   if (seen.join() !== all.join()) errs.push(`the days do not cover the text exactly once in order (${seen.length} of ${all.length})`);
   for (const [id, u] of units) {
     if (!u.sections.length || u.sections.some((s) => !s.parts.length || s.parts.some((p) => !p.trim()))) errs.push(`${id}: empty section`);

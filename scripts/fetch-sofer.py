@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-«Курс сойфера» — «Кесет ґа-Софер» (р. Шломо Ганцфрид, Унгвар 1871) за 3 месяца, с формами букв по Алтер Ребе.
+«Курс сойфера» — «Кесет ґа-Софер» (р. Шломо Ганцфрид, Унгвар 1871) за 3 месяца, с формами букв по Алтер Ребе;
+по желанию, параллельно — Алтер Ребе 32 и Мишна Брура 36 и 32.
 
   python3 scripts/fetch-sofer.py            # → public/sofer/text/<unit>.json and public/sofer/plan.json
 
@@ -9,11 +10,12 @@ Text — the open Sefaria export (storage.googleapis.com/sefaria-export):
   · the forms of the letters of the Alter Rebbe — Shulchan Arukh HaRav, Orach Chayim 36 «דין דקדוק כתיבתן»
     («זו היא תמונת האותיות»), Hebrew «Kehot Publication Society» — CC BY-NC (© Kehot): unit `ar36`, put after siman 5
     («צורות האותיות») — 36:2, the letters one by one, is split into a section per letter.
-  · Shulchan Arukh HaRav, Orach Chayim 32 «דין כתיבת התפילין» (Kehot, CC BY-NC): unit `ar32`, after Keset 28;
-  · Mishnah Berurah (R. Yisrael Meir HaKohen, Warsaw 1884–1907 — Public Domain; the Sefaria text «merged», digitized from
-    mishnaberura.eu5.org, license «unknown» — a plain transcription of a public-domain work), simanim 36 and 32
-    (owner, 17.12.2026: «Мишна Брура и Алтер Ребе — нужны 32 и 36 симаны»): `mb36` — right after `ar36` (the same siman,
-    the forms of the letters), `mb32` — after `ar32`. A section — a se'if katan, its opening words in bold.
+Parallel tracks, by choice (owner, 17.12.2026: «нужны 32 и 36 симаны», then «выставить это параллельно и выбрать по
+желанию») — each spread over the same DAYS days, a portion a day next to the main one:
+  · track `ar`: Shulchan Arukh HaRav, Orach Chayim 32 «דין כתיבת התפילין» (Kehot, CC BY-NC) — unit `ar32`;
+  · track `mb`: Mishnah Berurah (R. Yisrael Meir HaKohen, Warsaw 1884–1907 — Public Domain; the Sefaria text «merged»,
+    digitized from mishnaberura.eu5.org, license «unknown» — a plain transcription of a public-domain work), simanim 36
+    then 32 — units `mb36`, `mb32`. A section — a se'if katan, its opening words in bold.
 (Mikdash Me'at is not in the open export — not taken for now.)
 (The English of Keset HaSofer on Sefaria — J. T. Friedman, only simanim 1–4, license «unknown» — is not taken.)
 
@@ -34,8 +36,8 @@ SAH = 'Halakhah/Shulchan Arukh HaRav/Shulchan Arukh HaRav/Hebrew/Kehot Publicati
 MB = 'Halakhah/Shulchan Arukh/Commentary/Mishnah Berurah/Mishnah Berurah/Hebrew/merged.json'
 OUT = Path(__file__).resolve().parent.parent / 'public' / 'sofer'
 PART = 110  # words — longer se'ifim are cut at the end of a sentence
-DAYS = 77  # study days of the first plan (Keset + ar36, 14.12.2026 – 14.03.2027) — TARGET is fitted to it; the units added
-# later (mb36, ar32, mb32) are cut with the same TARGET, so the days already given keep their numbers and portions
+DAYS = 77  # study days of the main plan (Keset + ar36, 14.12.2026 – 14.03.2027) — TARGET is fitted to it; each parallel
+# track is spread over exactly the same DAYS days
 AR_AFTER = 5  # the Alter Rebbe's forms of the letters — after this siman
 
 GER = {1: 'א', 2: 'ב', 3: 'ג', 4: 'ד', 5: 'ה', 6: 'ו', 7: 'ז', 8: 'ח', 9: 'ט', 10: 'י', 20: 'כ', 30: 'ל', 40: 'מ', 50: 'נ',
@@ -216,29 +218,59 @@ def plan(units: list[dict], TARGET: float) -> list[dict]:
     return days
 
 
+def spread(units: list[dict], n: int) -> list[list[dict]]:
+    """a parallel track: its parts over exactly n days, as even in words as can be; a day — one or more {u, a, b} (it may
+    end one unit and begin the next)"""
+    flat = [(u['id'], s['n'], p, words(t)) for u in units for s in u['sections'] for p, t in enumerate(s['parts'])]
+    total = sum(x[3] for x in flat)
+    assert len(flat) >= n, 'fewer parts than days'
+    days: list[list] = [[] for _ in range(n)]
+    cum, prev = 0, 0
+    for i, it in enumerate(flat):
+        rest = len(flat) - i
+        ideal = int((cum + it[3] / 2) * n / total)
+        d = max(prev, n - rest, min(ideal, prev + 1, n - 1))
+        days[d].append(it)
+        prev, cum = d, cum + it[3]
+    out = []
+    for items in days:
+        entries: list[dict] = []
+        for u, sn, p, _ in items:
+            if entries and entries[-1]['u'] == u:
+                entries[-1]['b'] = [sn, p]
+            else:
+                entries.append({'u': u, 'a': [sn, p], 'b': [sn, p]})
+        out.append(entries)
+    return out
+
+
 def main() -> None:
     ks = keset()
-    first = ks[:AR_AFTER] + [alter_rebbe()] + ks[AR_AFTER:]
+    main_units = ks[:AR_AFTER] + [alter_rebbe()] + ks[AR_AFTER:]
     ar32 = alter_rebbe_plain(32)
-    # the order: Keset 1–5, the forms of the letters (Alter Rebbe 36, Mishnah Berurah 36), Keset 6–28, the writing of tefillin (Alter Rebbe 32, Mishnah Berurah 32)
-    units = ks[:AR_AFTER] + [alter_rebbe(), mishnah_berurah(36, 'דין דקדוק כתיבתן')] + ks[AR_AFTER:] + [ar32, mishnah_berurah(32, ar32['title'])]
+    tracks = [('ar', [ar32]), ('mb', [mishnah_berurah(36, 'דין דקדוק כתיבתן'), mishnah_berurah(32, ar32['title'])])]
+    units = main_units + [u for _, us in tracks for u in us]
     (OUT / 'text').mkdir(parents=True, exist_ok=True)
     for u in units:
         (OUT / 'text' / f'{u["id"]}.json').write_text(json.dumps(u, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     lo, hi = 10.0, 200.0
-    for _ in range(40):  # the largest TARGET that still gives the first plan at least DAYS days
+    for _ in range(40):  # the largest TARGET that still gives at least DAYS days
         mid = (lo + hi) / 2
-        lo, hi = (mid, hi) if len(plan(first, mid)) >= DAYS else (lo, mid)
-    while len(plan(first, lo)) > DAYS:
+        lo, hi = (mid, hi) if len(plan(main_units, mid)) >= DAYS else (lo, mid)
+    while len(plan(main_units, lo)) > DAYS:
         lo += 0.05
-    days = plan(units, lo)
+    days = plan(main_units, lo)
     index = {
         'units': [{'id': u['id'], 'where': u['where'], 'title': u['title'], 'src': u['src'], 'n': len(u['sections'])} for u in units],
         'days': days,
+        'tracks': [{'id': tid, 'units': [u['id'] for u in us], 'days': spread(us, len(days))} for tid, us in tracks],
     }
     (OUT / 'plan.json').write_text(json.dumps(index, ensure_ascii=False) + '\n', encoding='utf-8')
-    total = sum(words(t) for u in units for s in u['sections'] for t in s['parts'])
-    print(f'{len(units)} units, {total} words, {len(days)} days (≈ {lo:.0f} words a day) → {OUT}')
+    total = sum(words(t) for u in main_units for s in u['sections'] for t in s['parts'])
+    print(f'{len(main_units)} units, {total} words, {len(days)} days (≈ {lo:.0f} words a day) → {OUT}')
+    for tid, us in tracks:
+        w = sum(words(t) for u in us for s in u['sections'] for t in s['parts'])
+        print(f'  track {tid}: {"+".join(u["id"] for u in us)}, {w} words, ≈ {w / len(days):.0f} a day')
 
 
 if __name__ == '__main__':

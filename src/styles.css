@@ -4428,6 +4428,16 @@ html:has(.clk2.day) body{background:linear-gradient(180deg,#CFE3F7 0%,#E9F1FA 45
 .rm-w:hover{background:var(--tchelet-soft)}
 .rm-en{margin:4px 0 6px;font-size:14.5px;line-height:1.5;color:var(--ink-2)}
 .rm-credit{margin:16px 0 0;font-size:12.5px;color:var(--muted)}
+/* «Курс сойфера»: parallel tracks by choice (SoferPage) */
+.sofer-tracks{margin:16px 0;padding:10px 14px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.sofer-tracks legend{padding:0 6px;font-size:13px;font-weight:700;color:var(--muted)}
+.sofer-track{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-size:14.5px}
+.sofer-track.on{border-color:var(--tchelet-line);background:var(--tchelet-soft);font-weight:600}
+.sofer-track input{width:18px;height:18px;margin:0;accent-color:var(--tchelet)}
+.sofer-tracks small{flex-basis:100%;font-size:12.5px;color:var(--muted)}
+.sofer-extra{margin:22px 0 0;padding:16px 0 0;border-top:2px solid var(--line)}
+.sofer-extra-h{margin:0 0 4px;font-size:1.15rem}
+.sofer-n{cursor:default}
 .rm-done{display:flex;justify-content:center;gap:10px;align-items:center;font-size:17px;font-weight:700;cursor:pointer}
 .rm-done input{width:22px;height:22px;accent-color:var(--tchelet)}
 /* рядом: компьютер или телефон боком — каждая половина со своей прокруткой */
