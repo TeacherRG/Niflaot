@@ -13,7 +13,7 @@ import { halfOf, type Spot } from '../core/clock';
 const POINTS = ['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw'] as const;
 const CARD = ['N', 'E', 'S', 'W'];
 
-export function ClockCompass({ open, spot, now, start = 'jer' }: { open: boolean; spot: Spot | null; now: Date; start?: 'jer' | 'moon' }) {
+export function ClockCompass({ open, spot, now, start = 'jer', inSiddur }: { open: boolean; spot: Spot | null; now: Date; start?: 'jer' | 'moon'; /** открыт из самого Кидуш Левана — без ссылки на него */ inSiddur?: boolean }) {
   const { t, ui } = useI18n();
   const [mode, setMode] = useState<'jer' | 'moon'>(start);
   const { heading, state, enable } = useHeading(open && !!spot);
@@ -120,7 +120,13 @@ export function ClockCompass({ open, spot, now, start = 'jer' }: { open: boolean
             {t('cmp.illum', { n: Math.round(lit * 100) })}
           </p>
           <p className="cmp-kl">
-            {klLine} <a href="#/reading/siddur/kiddush-levana">{t('reading.kiddushLevana')} →</a>
+            {klLine}
+            {!inSiddur && (
+              <>
+                {' '}
+                <a href="#/reading/siddur/kiddush-levana">{t('reading.kiddushLevana')} →</a>
+              </>
+            )}
           </p>
           <p className="clk-note">{t('cmp.klNote')}</p>
         </>

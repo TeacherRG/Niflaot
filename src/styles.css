@@ -6645,3 +6645,4 @@ html.ln-roots-on{overflow:hidden}
 /* левый столбец (транслит, перевод) — по левому краю, без растяжки по ширине (владелец, 16.12.2026); иврит — по ширине, как был */
 .shacharit-page .sd-cols>.shacharit-line:not(.he),.shacharit-page .sd-cols .sd-col-tr,.shacharit-page .sd-cols .sd-col-gl,
 .rd-cols .rd-col-l,.rd-cols .rd-col-tr,.rd-cols .rd-col-gl{text-align:left;text-align-last:left}
+.sd-compass-btn>span{font-size:18px;line-height:1}

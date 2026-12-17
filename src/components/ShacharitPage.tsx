@@ -17,6 +17,7 @@ import { Colophon } from './Colophon';
 import { TopBar } from './TopBar';
 import { useDismiss } from './ui';
 import { ReadingSettings, useReadingLook } from './ReadingSettings';
+import { SiddurCompass } from './SiddurCompass';
 import { GO_KEY, PRAYER_KEY, ReadingMenu, sectionId, type SectionName, type TrLang } from './ReadingMenu';
 import { capFirst, latinGap } from '../core/glossPunct';
 
@@ -1060,6 +1061,7 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
                 tip={withAudio ? 'siddur.tapAudio' : 'shn.tap'}
                 today={allInserts ? <p className="sd-today">{t('siddur.allNote')}</p> : shown ? <TodayLine prayer={prayer} conds={shown} torah={torah} /> : null}
               />}
+            <SiddurCompass moon={prayer === 'kiddush-levana'} />
             <button type="button" className="sd-fullscreen-btn" onClick={() => void toggleFullscreen()} aria-label={t('siddur.fs')} title={t('siddur.fs')} aria-pressed={isFullscreen}>
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
