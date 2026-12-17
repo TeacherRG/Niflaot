@@ -3,7 +3,7 @@ import '@fontsource/noto-serif-hebrew/hebrew-400.css';
 import { useKeepAwake } from '../core/keepAwake';
 import { useHideChromeOnScroll } from '../core/readingChrome';
 import { useFitColumns } from '../core/fitColumns';
-import { Fragment, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, lazy, memo, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { loadView, saveView, stripTaamim, type View } from '../core/reading';
 import { translitSiddurToken, type TrLang as TranslitLang } from '../core/tehillimTranslit';
 import { GLOSS, glossFor, glossWord, hasGloss, normalizeGlossWord } from '../core/siddurGloss';
@@ -15,7 +15,9 @@ import { useI18n } from '../i18n';
 import type { MessageKey } from '../i18n/locales/ru';
 import { Colophon } from './Colophon';
 import { TopBar } from './TopBar';
-import { useDismiss } from './ui';
+import { Sheet, useDismiss } from './ui';
+
+const SiddurCompass = lazy(() => import('./SiddurCompass'));
 import { ReadingSettings, useReadingLook } from './ReadingSettings';
 import { GO_KEY, PRAYER_KEY, ReadingMenu, sectionId, type SectionName, type TrLang } from './ReadingMenu';
 import { capFirst, latinGap } from '../core/glossPunct';
@@ -1060,6 +1062,7 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
                 tip={withAudio ? 'siddur.tapAudio' : 'shn.tap'}
                 today={allInserts ? <p className="sd-today">{t('siddur.allNote')}</p> : shown ? <TodayLine prayer={prayer} conds={shown} torah={torah} /> : null}
               />}
+            <CompassButton moon={prayer === 'kiddush-levana'} />
             <button type="button" className="sd-fullscreen-btn" onClick={() => void toggleFullscreen()} aria-label={t('siddur.fs')} title={t('siddur.fs')} aria-pressed={isFullscreen}>
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
@@ -1327,6 +1330,22 @@ function SiddurInfo({ tip, today }: { tip: MessageKey; today?: React.ReactNode }
         </div>
       )}
     </div>
+  );
+}
+
+/** 🧭 — компас «Часов» в окне: Йерушалаим, в Кидуш Левана — Луна */
+function CompassButton({ moon }: { moon: boolean }) {
+  const { t } = useI18n();
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button type="button" className="sd-fullscreen-btn sd-info-btn" aria-label={t('clock.dock.compass')} title={t('clock.dock.compass')} onClick={() => setOpen(true)}>
+        <span aria-hidden="true">🧭</span>
+      </button>
+      <Sheet open={open} onClose={() => setOpen(false)} title={t('clock.dock.compass')} closeLabel={t('menu.close')}>
+        <Suspense fallback={<p className="clk-note">…</p>}>{open && <SiddurCompass moon={moon} />}</Suspense>
+      </Sheet>
+    </>
   );
 }
 
