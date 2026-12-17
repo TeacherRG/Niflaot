@@ -4,7 +4,9 @@ import { renderFactCard, shareOrSave, type FactAnswerPart } from '../core/shareC
 import { useI18n } from '../i18n';
 import { LESSONS, lessonsByNearness } from '../lessons';
 import { TEACHERS, teacherOf } from '../lessons/teachers';
-import { collectFacts, factMeaning, numberMeaning, sidesOf, withoutCalc, type Fact, type Side } from '../core/facts';
+import { collectFacts, factMeaning, factVerse, numberMeaning, sidesOf, withoutCalc, type Fact, type Side } from '../core/facts';
+import { PARSHIOT } from '../lessons/parshiot';
+import { root } from '../core/reading';
 import { VALUES } from '../core/gematria';
 import { HebrewRuns } from './Hebrew';
 import { displayNames } from '../core/names';
@@ -215,8 +217,27 @@ function Count({ sides, v }: { sides: Side[]; v: number }) {
   );
 }
 
-function FactCard({ f, here }: { f: Fact; here?: boolean }) {
+/** Берешит целиком — найти стих загадки по её словам (`factVerse`); пока не загружен — место по источникам урока */
+let genesisText: Promise<Record<string, string>> | null = null;
+const loadGenesis = () =>
+  (genesisText ??= fetch(`${root()}reading/torah/text/Genesis.json`).then((r) => {
+    if (!r.ok) throw new Error(String(r.status));
+    return r.json() as Promise<Record<string, string>>;
+  }).catch((e) => {
+    genesisText = null;
+    throw e;
+  }));
+
+function FactCard({ f, here, genesis }: { f: Fact; here?: boolean; genesis?: Record<string, string> }) {
   const { t, pick, locale } = useI18n();
+  // глава и стих в скобках у «В Торе» (владелец, 17.12.2026: «подписать каждую гематрию, какая глава в скобочках — (Ноах 6:9)»)
+  const place = useMemo(() => {
+    const at = factVerse(f, genesis);
+    if (!at) return '';
+    const p = PARSHIOT[at.parsha];
+    const name = p.name[locale] ?? p.name.ru;
+    return ` (${name} ${at.c}${locale === 'de' ? ',' : ':'}${at.v})`;
+  }, [f, genesis, locale]);
   const text = pick(f.lesson.texts).value;
   const who = teacherOf(f.lesson);
   const base = `#/${f.lesson.slug}`;
@@ -224,6 +245,9 @@ function FactCard({ f, here }: { f: Fact; here?: boolean }) {
   // what the answer means — not just the number: the pair's explanation and «Чему это учит?» (owner, 01.11.2026)
   const meaning = factMeaning(f, text);
   const sides = f.kind === 'eq' ? sidesOf(f) : undefined;
+  // подпись стороны: место — у «В Торе», а нет её — у «Бааль ґа-Турим объясняет»
+  const sideLabel = (x: Side) =>
+    (x.torah ? t('facts.inTorah') : t('facts.explains', { who: t(`teacher.${who}.short`) })) + (x.torah || !sides!.some((y) => y.torah) ? place : '');
   // the number stands just above — the line starts with what follows it: «480 − 40: столько лет…»
   const what = numberMeaning(f, text)
     ?.replace(new RegExp(`^${f.kind === 'eq' ? f.v : ''}\\s*(?:=|:|—)\\s*`), '')
@@ -249,14 +273,14 @@ function FactCard({ f, here }: { f: Fact; here?: boolean }) {
           ? sides!.map(
               (x, k): FactAnswerPart => ({
                 op: k ? '=' : undefined,
-                label: x.torah ? t('facts.inTorah') : t('facts.explains', { who: t(`teacher.${who}.short`) }),
+                label: sideLabel(x),
                 he: (x.atbash ? `${voc(x.atbash)} ← ${ATBASH} ← ` : '') + x.he.split(' + ').map(voc).join(' + '),
                 gloss: x.atbash ? `${gloss(x.atbash)} → ${t('facts.atbash')} → ${gloss(x.he)}` : gloss(x.he),
                 num: x.kolel ? `${x.sum} + ${x.kolel} (${t(x.kolel > 1 ? 'facts.kolelWords' : 'facts.kolel')}) = ${f.v}` : String(f.v),
               }),
             )
           : [
-              { label: t('facts.inTorah'), he: voc(f.from), gloss: gloss(f.from) },
+              { label: t('facts.inTorah') + place, he: voc(f.from), gloss: gloss(f.from) },
               { op: '↓', label: t(`facts.from.${f.take}`), he: voc(f.word), gloss: gloss(f.word) },
             ];
       // plain text; each run of Hebrew words isolated right-to-left (U+2067…U+2069), as <HebrewRuns> on the screen —
@@ -308,13 +332,13 @@ function FactCard({ f, here }: { f: Fact; here?: boolean }) {
           sides={sides!}
           gloss={text.glossary}
           v={f.v}
-          labels={sides!.map((x) => (x.torah ? t('facts.inTorah') : t('facts.explains', { who: t(`teacher.${who}.short`) })))}
+          labels={sides!.map(sideLabel)}
           what={what}
         />
       ) : (
         <div className="fact-ans fact-sides">
           <div className="fact-side torah">
-            <span className="fact-side-l">{t('facts.inTorah')}</span>
+            <span className="fact-side-l">{t('facts.inTorah') + place}</span>
             <Words he={f.from} gloss={text.glossary} mark={f.take === 'all' ? undefined : f.take} />
           </div>
           <span className="fact-take">↓ {t(`facts.from.${f.take}`)}</span>
@@ -367,6 +391,14 @@ export function FactsPage({ at }: { at?: string }) {
     return lessons.flatMap((l) => all.filter((f) => f.lesson === l));
   }, [lessons]);
   const showCards = at === 'cards';
+  const [genesis, setGenesis] = useState<Record<string, string>>();
+  useEffect(() => {
+    let live = true;
+    loadGenesis().then((g) => live && setGenesis(g), () => {});
+    return () => {
+      live = false;
+    };
+  }, []);
 
   useEffect(() => {
     document.title = `${t('facts.title')} · ${t('app.title')}`;
@@ -398,7 +430,7 @@ export function FactsPage({ at }: { at?: string }) {
             <DailyCard />
             <main className="facts">
               {facts.map((f) => (
-                <FactCard key={f.id} f={f} here={f.id === at} />
+                <FactCard key={f.id} f={f} here={f.id === at} genesis={genesis} />
               ))}
             </main>
           </>
