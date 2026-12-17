@@ -669,6 +669,7 @@ function initSnakeGame() {
     // Сначала задание и части слова (они занимают место над полем), потом — размер клетки по тому, что осталось
     gameState.snakeCols = 9; gameState.snakeRows = 9;
     gameState.snakeBody = [{ x: 4, y: 4, label: 'שׁ', type: 'head' }, { x: 5, y: 4, label: '·', type: 'tail' }];
+    gameState.snakeEaten = [];
     gameState.snakeDir = { x: -1, y: 0 };
     gameState.snakeNextDir = { x: -1, y: 0 };
     setupSnakeWordTarget(true);
@@ -677,9 +678,10 @@ function initSnakeGame() {
     const w = area.clientWidth, h = area.clientHeight;
     // Поле — во всё свободное место (владелец, 17.12.2026: «сделай поле максимально большим»): по короткой стороне 9 клеток,
     // по длинной — сколько поместится, клетка 32–56 px
-    const cell = Math.max(32, Math.min(56, Math.floor(Math.min(w, h) / 9)));
-    gameState.snakeCols = Math.max(8, Math.min(22, Math.floor(w / cell)));
-    gameState.snakeRows = Math.max(8, Math.min(22, Math.floor(h / cell)));
+    // 17.12.2026: «поле побольше, можно прямоугольным» — по короткой стороне 11 клеток (клетка 28–52 px), по длинной — сколько влезет
+    const cell = Math.max(28, Math.min(52, Math.floor(Math.min(w, h) / 11)));
+    gameState.snakeCols = Math.max(8, Math.min(26, Math.floor(w / cell)));
+    gameState.snakeRows = Math.max(8, Math.min(26, Math.floor(h / cell)));
 
     const cx = Math.floor(gameState.snakeCols / 2), cy = Math.floor(gameState.snakeRows / 2);
     gameState.snakeBody = [
@@ -953,12 +955,7 @@ function setupSnakeWordTarget(isFirst = false) {
 
     gameState.snakeNeededPieces = pieces;
 
-    // Сбрасываем длину змейки до головы + хвоста для нового слова (чтобы не заполнить всё поле)
-    const head = gameState.snakeBody[0] || { x: 7, y: 6 };
-    gameState.snakeBody = [
-        { x: head.x, y: head.y, label: 'שׁ', type: 'head' },
-        { x: (head.x + 1) % gameState.snakeCols, y: head.y, label: '·', type: 'tail' }
-    ];
+    // Змейка не сжимается на новом слове: каждая съеденная часть остаётся в ней (владелец, 17.12.2026: «змейка при съедании должна увеличиваться»)
 
     spawnSnakeMorphemes();
     renderSnakeUI();
@@ -1067,10 +1064,21 @@ function setSnakeDirection(dx, dy) {
     if (gameState.snakeStarted && dx === -d.x && dy === -d.y) return;
     gameState.snakeNextDir = { x: dx, y: dy };
     if (!gameState.snakeStarted) {
-        // первый ход в сторону хвоста — хвост переносится за голову
+        // первый ход в сторону хвоста: короткая змейка — хвост переносится за голову, длинная — разворачивается (голова там, где был хвост)
         if (dx === -d.x && dy === -d.y) {
-            const head = gameState.snakeBody[0];
-            gameState.snakeBody = [head, { x: (head.x - dx + gameState.snakeCols) % gameState.snakeCols, y: (head.y - dy + gameState.snakeRows) % gameState.snakeRows, label: '·', type: 'tail' }];
+            const body = gameState.snakeBody;
+            const head = body[0];
+            if (body.length <= 2) {
+                gameState.snakeBody = [head, { x: (head.x - dx + gameState.snakeCols) % gameState.snakeCols, y: (head.y - dy + gameState.snakeRows) % gameState.snakeRows, label: '·', type: 'tail' }];
+            } else {
+                const pos = body.map(b => ({ x: b.x, y: b.y })).reverse();
+                gameState.snakeBody = body.map((b, i) => ({ ...b, x: pos[i].x, y: pos[i].y }));
+                const a = pos[0], b2 = pos[1];
+                const ddx = ((a.x - b2.x + gameState.snakeCols + 1) % gameState.snakeCols) - 1;
+                const ddy = ((a.y - b2.y + gameState.snakeRows + 1) % gameState.snakeRows) - 1;
+                // выбранное направление ведёт в тело — тогда туда, куда смотрит новая голова
+                if ((ddx || ddy) && dx === -ddx && dy === -ddy) { dx = ddx; dy = ddy; gameState.snakeNextDir = { x: dx, y: dy }; }
+            }
         }
         gameState.snakeDir = { x: dx, y: dy };
         startSnakeIfWaiting();
@@ -1098,6 +1106,7 @@ function tickSnakeGame() {
             return;
         }
         snakeSay('You hit the tail! −1 life. Choose a direction and the snake will crawl again.', 'error');
+        gameState.snakeEaten = [];
         // Сбрасываем змейку в центр — и ждём, пока игрок снова выберет направление
         const cx = Math.floor(gameState.snakeCols / 2), cy = Math.floor(gameState.snakeRows / 2);
         gameState.snakeBody = [
@@ -1120,6 +1129,7 @@ function tickSnakeGame() {
         if (eaten.isTarget) {
             ateTarget = true;
             gameState.snakeNeededPieces[eaten.targetIdx].collected = true;
+            gameState.snakeEaten.unshift({ label: eaten.text, type: gameState.snakeNeededPieces[eaten.targetIdx].type });
             gameState.streak++;
             const pts = 15 + gameState.streak * 2;
             gameState.score += pts;
@@ -1139,6 +1149,7 @@ function tickSnakeGame() {
                 const isNew = snakeRemember(gameState.snakeTargetRoot, gameState.snakeTargetWord);
                 gameState.snakeHistory.push({ root: gameState.snakeTargetRoot, word: gameState.snakeTargetWord, isNew });
                 // Передышка: змейка ждёт направления, на поле — собранное слово, чтобы его разглядеть
+                snakeGrowTo(nextX, nextY);
                 gameState.snakeStarted = false;
                 gameState.snakeWaitText = 'done';
                 snakeSay(isNew ? `Word built and added to the root’s collection! +30 points` : `Word built! +30 points`, 'success');
@@ -1163,12 +1174,13 @@ function tickSnakeGame() {
     const newHead = { x: nextX, y: nextY, label: 'שׁ', type: 'head' };
     const newBody = [newHead];
 
-    // Переносим метки съеденных морфем на сегменты тела змейки
-    const collectedLabels = gameState.snakeNeededPieces
-        .filter(p => p.collected)
-        .map(p => ({ label: p.text, type: p.type }));
+    // Тело — все съеденные части (последняя — у головы): каждая часть удлиняет змейку на клетку; не длиннее трети поля
+    const maxLen = Math.max(6, Math.floor(gameState.snakeCols * gameState.snakeRows / 3));
+    if (gameState.snakeEaten.length > maxLen - 1) gameState.snakeEaten.length = maxLen - 1;
+    const collectedLabels = gameState.snakeEaten;
 
-    const targetLen = Math.max(2, collectedLabels.length + 1);
+    // голова, съеденные части, кончик хвоста
+    const targetLen = collectedLabels.length + 2;
     for (let i = 0; i < targetLen - 1; i++) {
         const prevSeg = gameState.snakeBody[i] || gameState.snakeBody[gameState.snakeBody.length - 1];
         const info = collectedLabels[i] || { label: '·', type: 'tail' };
@@ -1180,6 +1192,18 @@ function tickSnakeGame() {
         renderSnakeChecklist();
     }
     drawSnakeCanvas();
+}
+
+// голова — на клетку (nextX, nextY), тело — по съеденным частям (как обычный шаг)
+function snakeGrowTo(nextX, nextY) {
+    const body = [{ x: nextX, y: nextY, label: 'שׁ', type: 'head' }];
+    const labels = gameState.snakeEaten;
+    for (let i = 0; i < labels.length + 1; i++) {
+        const prev = gameState.snakeBody[i] || gameState.snakeBody[gameState.snakeBody.length - 1];
+        const info = labels[i] || { label: '·', type: 'tail' };
+        body.push({ x: prev.x, y: prev.y, label: info.label, type: info.type });
+    }
+    gameState.snakeBody = body;
 }
 
 function renderSnakeUI() {

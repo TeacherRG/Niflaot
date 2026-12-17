@@ -57,6 +57,14 @@ function switchMode(newMode) {
     if (viewDictionary) viewDictionary.classList.add('hidden');
     if (typeof stopMiniGameTimer === 'function') stopMiniGameTimer();
 
+    const practice = newMode === 'practice';
+    document.body.classList.toggle('pr-on', practice);
+    if (typeof closePracticeSheet === 'function') closePracticeSheet();
+    ['pr-top', 'pr-task', 'pr-actions', 'pr-more'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('hidden', !practice);
+    });
+
     if (newMode === 'tutorial') {
         viewWorkspace.classList.remove('hidden');
         panelTutorial.classList.remove('hidden');
@@ -65,11 +73,9 @@ function switchMode(newMode) {
         document.getElementById('workspace-mode-badge').textContent = 'Интерактивный курс с наставником Море Даном';
         document.getElementById('workspace-title').textContent = 'Учебный Атом-Конструктор';
         startTutorialStep(state.tutorialStepIdx);
-    } else if (newMode === 'practice') {
+    } else if (practice) {
         viewWorkspace.classList.remove('hidden');
         panelTutorial.classList.add('hidden');
-        panelPractice.classList.remove('hidden');
-        panelPractice.classList.add('flex');
         document.getElementById('workspace-mode-badge').textContent = `Практика • ${LEVEL_META[state.level].name}`;
         document.getElementById('workspace-title').textContent = 'Свободная сборка гнезда слов';
         loadLevelFirstRoot();
@@ -91,32 +97,19 @@ function switchMode(newMode) {
 
 function setPracticeSubmode(submode, silent = false) {
     state.practiceSubmode = submode;
-    const btnBuild = document.getElementById('submode-btn-build');
-    const btnDec = document.getElementById('submode-btn-deconstruct');
-    const arenaBuild = document.getElementById('arena-constructor-wrapper');
-    const arenaDec = document.getElementById('arena-deconstructor-wrapper');
-    const rootCard = document.getElementById('practice-root-card');
-    const nestCard = document.getElementById('practice-nest-card');
-    const decInfo = document.getElementById('practice-deconstruct-info');
-
-    if (submode === 'build') {
-        btnBuild.className = 'py-2 px-3 rounded-xl text-xs font-extrabold bg-[#1F2421] text-white shadow-sm transition flex items-center justify-center gap-1.5';
-        btnDec.className = 'py-2 px-3 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1.5';
-        arenaBuild.classList.remove('hidden');
-        arenaDec.classList.add('hidden');
-        rootCard.classList.remove('hidden');
-        nestCard.classList.remove('hidden');
-        decInfo.classList.add('hidden');
-    } else {
-        btnDec.className = 'py-2 px-3 rounded-xl text-xs font-extrabold bg-[#C2593F] text-white shadow-sm transition flex items-center justify-center gap-1.5';
-        btnBuild.className = 'py-2 px-3 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1.5';
-        arenaBuild.classList.add('hidden');
-        arenaDec.classList.remove('hidden');
-        rootCard.classList.add('hidden');
-        nestCard.classList.add('hidden');
-        decInfo.classList.remove('hidden');
-        if (!silent) nextDeconstructWord();
-    }
+    const build = submode === 'build';
+    [['submode-btn-build', build], ['submode-btn-deconstruct', !build]].forEach(([id, on]) => {
+        const b = document.getElementById(id);
+        if (!b) return;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    document.getElementById('arena-constructor-wrapper').classList.toggle('hidden', !build);
+    const dec = document.getElementById('arena-deconstructor-wrapper');
+    dec.classList.toggle('hidden', build);
+    dec.classList.toggle('flex', !build);
+    if (!build && !silent) nextDeconstructWord();
+    if (build && state.mode === 'practice' && typeof renderPracticeTask === 'function') renderPracticeTask();
 }
 
 function setGlobalLevel(lvl) {
@@ -129,7 +122,6 @@ function setGlobalLevel(lvl) {
         sel.className = `text-xs font-extrabold px-2.5 py-1 rounded-lg border cursor-pointer focus:outline-none ${meta.badgeClass}`;
     }
 
-    document.getElementById('practice-level-label').textContent = `Корни Уровня ${lvl}`;
     document.getElementById('exam-btn-lvl-num').textContent = lvl;
     document.getElementById('exam-intro-level-name').textContent = meta.name;
     saveProgress();

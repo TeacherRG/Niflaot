@@ -173,7 +173,7 @@
         <main id="view-workspace" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
 
             <!-- ЛЕВАЯ КОЛОНКА (4 колонки): Диалог Наставника ИЛИ Панель Практики -->
-            <div class="lg:col-span-4 flex flex-col gap-4">
+            <div id="ws-left" class="lg:col-span-4 flex flex-col gap-4">
 
                 <!-- БЛОК А: ИНТЕРАКТИВНЫЙ ДИАЛОГ С НАСТАВНИКОМ (14 ШАГОВ) -->
                 <div id="panel-tutorial-dialog" class="bg-white rounded-3xl border border-[#D8CEBC] p-5 shadow-2xs flex flex-col justify-between">
@@ -223,79 +223,8 @@
                     </div>
                 </div>
 
-                <!-- БЛОК Б: ПАНЕЛЬ ПРАКТИКИ (Видна в режиме "2. Практика") -->
-                <div id="panel-practice-sidebar" class="hidden flex-col gap-4">
-                    <div class="bg-white rounded-2xl border border-[#E5DFD2] p-2 shadow-2xs grid grid-cols-2 gap-1.5">
-                        <button onclick="setPracticeSubmode('build')" id="submode-btn-build" class="py-2 px-3 rounded-xl text-xs font-extrabold bg-[#1F2421] text-white shadow-2xs transition flex items-center justify-center gap-1.5">
-                            <span>Сборка слова</span>
-                        </button>
-                        <button onclick="setPracticeSubmode('deconstruct')" id="submode-btn-deconstruct" class="py-2 px-3 rounded-xl text-xs font-bold bg-[#F2EFE7] text-[#5B615D] hover:text-[#1F2421] transition flex items-center justify-center gap-1.5">
-                            <span>Разбери слово</span>
-                        </button>
-                    </div>
-
-                    <div id="practice-root-card" class="bg-white rounded-3xl border border-[#E5DFD2] p-4 sm:p-5 shadow-2xs">
-                        <div class="flex items-center justify-between mb-2.5">
-                            <span id="practice-level-label" class="text-xs font-extrabold uppercase tracking-wider text-[#26547C] bg-[#EAF1F8] px-2.5 py-1 rounded-lg">
-                                Корни Уровня 1
-                            </span>
-                            <button onclick="nextChallengeRoot()" class="text-xs font-semibold text-[#5B615D] hover:text-[#C2593F] bg-[#F2EFE7] px-2.5 py-1 rounded-lg transition">
-                                Следующий корень ↻
-                            </button>
-                        </div>
-
-                        <div class="flex flex-wrap gap-1.5 mb-3.5" id="featured-roots-list"></div>
-
-                        <div class="p-3.5 rounded-2xl bg-[#F8F6F1] border border-[#E5DFD2] flex items-center justify-between gap-2">
-                            <div>
-                                <div class="flex flex-wrap items-center gap-1.5 mb-1">
-                                    <span class="text-[11px] text-[#5B615D] font-medium">Значение:</span>
-                                    <span id="current-root-gizra" class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#F9EAE6] text-[#C2593F] border border-[#C2593F]/20">
-                                        Целый (שלמים)
-                                    </span>
-                                </div>
-                                <div id="current-root-meaning" class="text-sm font-bold text-[#1F2421]">Письмо, запись, текст</div>
-                            </div>
-                            <div id="current-root-badge" class="hebrew-serif text-xl sm:text-2xl font-black tracking-wider bg-white px-3 py-2 rounded-xl border-2 border-[#1F2421] shadow-2xs text-[#1F2421] shrink-0">
-                                כ-ת-ב
-                            </div>
-                        </div>
-                    </div>
-
-                    <div id="practice-nest-card" class="bg-white rounded-3xl border border-[#E5DFD2] p-4 sm:p-5 shadow-2xs flex-1 flex flex-col">
-                        <div class="flex items-center justify-between mb-2">
-                            <h3 class="text-sm font-extrabold text-[#1F2421]">Гнездо слов корня</h3>
-                            <span id="progress-counter" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#E9F3EE] text-[#2E6F52]">1 / 6</span>
-                        </div>
-                        <p class="text-xs text-[#5B615D] mb-3">Соберите все производные слова в конструкторе справа:</p>
-
-                        <div id="collected-words-list" class="space-y-2.5 flex-1 overflow-y-auto max-h-[340px] pr-1"></div>
-
-                        <button onclick="switchMode('exam')" class="mt-4 w-full py-2.5 rounded-xl bg-[#1F2421] hover:bg-[#323834] text-white text-xs font-extrabold shadow-2xs transition flex items-center justify-center gap-1.5">
-                            <span>Сдать экзамен Уровня</span>
-                            <span id="exam-btn-lvl-num">1</span>
-                        </button>
-                    </div>
-
-                    <div id="practice-deconstruct-info" class="hidden bg-white rounded-3xl border border-[#E5DFD2] p-4 sm:p-5 shadow-2xs">
-                        <h3 class="text-sm font-extrabold text-[#1F2421] mb-2">Как работает Деконструктор</h3>
-                        <p class="text-xs text-[#5B615D] leading-relaxed mb-3">
-                            При чтении реальных текстов на иврите без огласовок главное умение — мгновенно отсекать служебные приставки и суффиксы, чтобы увидеть <strong>корень из 3 или 4 букв</strong>.
-                        </p>
-                        <div class="space-y-2 text-xs">
-                            <div class="p-2.5 rounded-xl bg-[#EAF1F8] text-[#26547C] font-medium">
-                                1. Выберите корень, приставку, вставки и окончание, из которых построено слово на экране.
-                            </div>
-                            <div class="p-2.5 rounded-xl bg-[#E9F3EE] text-[#2E6F52] font-medium">
-                                2. Нажмите «Проверить разбор», чтобы увидеть цветовую схему и послушать произношение.
-                            </div>
-                        </div>
-                        <div class="mt-4 pt-3 border-t border-[#F2EFE7] flex items-center justify-between text-xs font-bold">
-                            <span class="text-[#5B615D]">Разобрано слов:</span>
-                            <span id="deconstruct-solved-badge" class="px-2.5 py-1 rounded-full bg-[#E9F3EE] text-[#2E6F52]">0</span>
-                        </div>
-                    </div>
-                </div>
+                <!-- БЛОК Б (практика) — в правой колонке: #pr-top, листы #pr-nest и #pr-ref -->
+                <div id="panel-practice-sidebar" class="hidden"></div>
 
                 <!-- Компактная легенда цветов -->
                 <div class="bg-white rounded-3xl border border-[#E5DFD2] p-4 shadow-2xs">
@@ -318,13 +247,35 @@
             </div>
 
             <!-- ПРАВАЯ КОЛОНКА (8 колонок): АТОМ-КОНСТРУКТОР ИЛИ ДЕКОНСТРУКТОР -->
-            <div class="lg:col-span-8 flex flex-col gap-4">
+            <div id="ws-right" class="lg:col-span-8 flex flex-col gap-4">
+                <!-- ПРАКТИКА: заголовок, режим и корень — одной полосой (видна только в «2. Практика») -->
+                <div id="pr-top" class="pr-top hidden">
+                    <div class="pr-head">
+                        <h2>Практика иврита</h2>
+                        <span id="pr-stats" class="pr-stats"></span>
+                    </div>
+                    <div class="pr-seg" role="tablist" aria-label="Что делать">
+                        <button type="button" role="tab" id="submode-btn-build" onclick="setPracticeSubmode('build')">Собрать слово</button>
+                        <button type="button" role="tab" id="submode-btn-deconstruct" onclick="setPracticeSubmode('deconstruct')">Разобрать слово</button>
+                    </div>
+                </div>
 
                 <!-- КОНТЕЙНЕР 1: АТОМ-КОНСТРУКТОР -->
                 <div id="arena-constructor-wrapper" class="flex flex-col gap-4">
-                    <div class="bg-white rounded-3xl border border-[#E5DFD2] p-4 sm:p-6 shadow-2xs">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                            <div>
+                    <div class="ws-card bg-white rounded-3xl border border-[#E5DFD2] p-4 sm:p-6 shadow-2xs">
+                        <div id="pr-task" class="pr-task hidden">
+                            <div id="pr-root-row" class="pr-root">
+                                <label for="pr-root-select" class="pr-kicker">Корень</label>
+                                <select id="pr-root-select" onchange="selectRootById(this.value)"></select>
+                            </div>
+                            <div class="pr-goal">
+                                <span class="pr-goal-txt">Собери: <b id="pr-goal-text"></b></span>
+                                <button type="button" onclick="showPracticeHint()" class="pr-link">Подсказка</button>
+                                <button type="button" onclick="nextPracticeTarget()" class="pr-icon" title="Другое слово" aria-label="Другое слово">↻</button>
+                            </div>
+                        </div>
+                        <div class="ws-head flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <div class="ws-titles">
                                 <span id="workspace-mode-badge" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#C2593F] bg-[#F9EAE6] px-3 py-1 rounded-full">
                                     Интерактивный курс с наставником Море Даном
                                 </span>
@@ -342,8 +293,8 @@
                         </div>
 
                         <!-- ЗОНА СЛОТОВ RTL -->
-                        <div class="bg-[#F8F6F1] rounded-2xl border-2 border-dashed border-[#D2C9B8] p-4 sm:p-6 mb-4">
-                            <div class="text-center text-[11px] font-bold text-[#8A8F8B] uppercase tracking-widest mb-3">
+                        <div class="ws-slots bg-[#F8F6F1] rounded-2xl border-2 border-dashed border-[#D2C9B8] p-4 sm:p-6 mb-4">
+                            <div class="ws-help text-center text-[11px] font-bold text-[#8A8F8B] uppercase tracking-widest mb-3">
                                 ← Направление чтения и сборки в иврите (Справа налево) ←
                             </div>
 
@@ -428,13 +379,14 @@
                                 </div>
                             </div>
 
-                            <div class="text-center text-[11px] text-[#5B615D] mt-3">
+                            <div class="pr-legend" aria-hidden="true"><span class="s">окончание</span><span class="r">корень и вставки</span><span class="p">приставка</span></div>
+                            <div class="ws-help text-center text-[11px] text-[#5B615D] mt-3">
                                 Чтобы поставить букву в нужное место: перетащите её прямо в ячейку — или нажмите на пустую ячейку, а потом на букву в палитре
                             </div>
-                            <div class="text-center text-[11px] text-[#5B615D] mt-1">
+                            <div class="ws-help text-center text-[11px] text-[#5B615D] mt-1">
                                 Подсказка для слабых корней (חפ״ן / ע״ו / ל״ה): нажмите на букву корня в рамке, если она выпадает
                             </div>
-                            <div class="mt-3 pt-3 border-t border-[#E5DFD2] flex flex-wrap items-center justify-center gap-2">
+                            <div class="ws-vowel mt-3 pt-3 border-t border-[#E5DFD2] flex flex-wrap items-center justify-center gap-2">
                                 <span class="text-xs font-bold text-[#C2593F] uppercase tracking-wider">Схема огласовок (Никуд):</span>
                                 <div id="selected-vowel-scheme" class="px-3.5 py-1 rounded-xl bg-[#F9EAE6] border border-[#C2593F]/25 text-[#C2593F] font-bold text-xs">
                                     а - а (Пааль прош.)
@@ -443,11 +395,12 @@
                         </div>
 
                         <!-- ЖИВОЙ ПРЕДПРОСМОТР, ОЗВУЧКА TTS И КНОПКА ПРОВЕРКИ -->
-                        <div class="sh-panel rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
+                        <div class="ws-preview sh-panel rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
                             <div class="text-center sm:text-left">
                                 <div class="sh-panel-label text-[11px] uppercase tracking-wider font-semibold">Собранная словоформа:</div>
                                 <div class="flex items-center justify-center sm:justify-start gap-2.5 mt-1">
                                     <div id="live-word-preview" class="sh-panel-word hebrew-serif text-4xl sm:text-5xl tracking-wide px-5 py-1.5 rounded-xl inline-block"></div>
+                                    <button type="button" onclick="resetSlots()" title="Очистить" aria-label="Очистить" class="pr-clear">✕</button>
                                     <button onclick="speakCurrentLiveWord()" title="Озвучить слово на иврите (TTS)" class="w-11 h-11 rounded-xl bg-[#C2593F] hover:bg-[#A94830] text-white flex items-center justify-center shadow-sm transition transform active:scale-95">
                                         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
                                     </button>
@@ -462,23 +415,43 @@
                                 <span>Проверить сборку</span>
                             </button>
                         </div>
+
+                        <!-- Практика: ответ, «Выбрать части слова» и «Проверить» -->
+                        <div id="pr-feedback" class="pr-feedback hidden" role="status" aria-live="polite"></div>
+                        <div id="pr-actions" class="pr-actions hidden">
+                            <button type="button" id="pr-parts-btn" onclick="openPracticeSheet('parts')" class="pr-btn ghost">Выбрать части слова</button>
+                            <button type="button" id="pr-check-btn" onclick="handleWorkspaceAction()" class="pr-btn">Проверить</button>
+                            <button type="button" id="pr-next-btn" onclick="nextPracticeTarget(true)" class="pr-btn hidden">Следующее слово →</button>
+                        </div>
                     </div>
 
-                    <!-- ПАЛИТРА ДЕТАЛЕЙ КОНСТРУКТОРА -->
-                    <div class="bg-white rounded-3xl border border-[#E5DFD2] p-4 sm:p-5 shadow-2xs">
-                        <div class="flex items-center justify-between mb-3">
+                    <!-- Практика: справочник и гнездо — по нажатию -->
+                    <div id="pr-more" class="pr-more hidden">
+                        <button type="button" onclick="openPracticeSheet('ref')">Справочник: как образуются слова?</button>
+                        <button type="button" onclick="openPracticeSheet('nest')">Все слова корня <b id="pr-nest-count"></b></button>
+                    </div>
+
+                    <!-- ПАЛИТРА ДЕТАЛЕЙ КОНСТРУКТОРА (в практике — лист снизу «Выбрать части слова») -->
+                    <div id="palette-card" class="bg-white rounded-3xl border border-[#E5DFD2] p-4 sm:p-5 shadow-2xs">
+                        <div class="pr-sheet-head">
+                            <b>Части слова</b>
+                            <span id="pr-sheet-preview" class="hebrew-serif" dir="rtl"></span>
+                            <label class="pr-nik"><input type="checkbox" id="pr-nikkud" checked onchange="document.getElementById('toggle-nikkud').checked = this.checked; renderWorkspace()"> Никуд</label>
+                            <button type="button" onclick="closePracticeSheet()" class="pr-btn small">Готово</button>
+                        </div>
+                        <div class="pal-head flex items-center justify-between mb-3">
                             <h3 class="text-xs sm:text-sm font-extrabold text-[#1F2421]">Палитра словообразовательных морфем (клик или перетаскивание)</h3>
                             <span class="text-[11px] text-[#8A8F8B] hidden sm:inline">3 и 4 буквы • приставки • суффиксы</span>
                         </div>
 
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                        <div class="pal-grid grid grid-cols-1 md:grid-cols-2 gap-3.5">
                             <details class="p-3.5 rounded-2xl bg-[#EAF1F8]/60 border border-[#26547C]/15 pal-fold" open>
-                                <summary class="text-[11px] font-extrabold text-[#26547C] uppercase tracking-wider">1. Приставки (начало слова)</summary>
+                                <summary class="text-[11px] font-extrabold text-[#26547C] uppercase tracking-wider">1. Приставки — в начале слова</summary>
                                 <div id="palette-prefixes" class="flex flex-wrap gap-1.5" dir="rtl"></div>
                             </details>
 
                             <details class="p-3.5 rounded-2xl bg-[#E9F3EE]/60 border border-[#2E6F52]/15 pal-fold">
-                                <summary class="text-[11px] font-extrabold text-[#2E6F52] uppercase tracking-wider">2. Вставки внутрь корня (Матер лекционис)</summary>
+                                <summary class="text-[11px] font-extrabold text-[#2E6F52] uppercase tracking-wider">2. Вставки — внутри корня (ו / י)</summary>
                                 <div class="grid grid-cols-2 gap-2">
                                     <div>
                                         <div class="text-[10px] font-semibold text-[#2E6F52] mb-1">После 1-й буквы (вст.1):</div>
@@ -492,91 +465,75 @@
                             </details>
 
                             <details class="p-3.5 rounded-2xl bg-[#FCF3E6]/60 border border-[#B8741E]/15 pal-fold">
-                                <summary class="text-[11px] font-extrabold text-[#B8741E] uppercase tracking-wider">3. Окончания и суффиксы (конец слова)</summary>
+                                <summary class="text-[11px] font-extrabold text-[#B8741E] uppercase tracking-wider">3. Окончания — в конце слова</summary>
                                 <div id="palette-suffixes" class="flex flex-wrap gap-1.5" dir="rtl"></div>
                             </details>
 
                             <details class="p-3.5 rounded-2xl bg-[#F9EAE6]/50 border border-[#C2593F]/15 pal-fold">
-                                <summary class="text-[11px] font-extrabold text-[#C2593F] uppercase tracking-wider">4. Схема огласовок (звучание)</summary>
+                                <summary class="text-[11px] font-extrabold text-[#C2593F] uppercase tracking-wider">4. Огласовки — как звучит слово</summary>
                                 <div class="grid grid-cols-2 gap-1.5" id="vowel-schemes-buttons"></div>
                             </details>
                         </div>
                     </div>
                 </div>
 
-                <!-- КОНТЕЙНЕР 2: РЕЖИМ «РАЗБЕРИ СЛОВО» (ДЕКОНСТРУКТОР) -->
+                <!-- КОНТЕЙНЕР 2: «РАЗОБРАТЬ СЛОВО» — раскрасить буквы слова по частям -->
                 <div id="arena-deconstructor-wrapper" class="hidden flex-col gap-4">
-                    <div class="bg-white rounded-3xl border border-[#E5DFD2] p-5 sm:p-7 shadow-2xs">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                            <div>
-                                <span class="inline-flex items-center gap-1.5 text-xs font-bold text-[#C2593F] bg-[#F9EAE6] px-3 py-1 rounded-full">
-                                    Обратный морфемный анализ
-                                </span>
-                                <h2 class="text-lg sm:text-xl font-extrabold text-[#1F2421] mt-1.5">Выделите корень и служебные морфемы</h2>
+                    <div class="ws-card bg-white rounded-3xl border border-[#E5DFD2] p-4 sm:p-6 shadow-2xs">
+                        <div class="pr-task">
+                            <div class="pr-task-root">
+                                <span class="pr-kicker">Разбираем слово</span>
+                                <span id="dec-target-meaning"></span>
                             </div>
-                            <button onclick="nextDeconstructWord()" class="px-3.5 py-2 rounded-xl bg-[#F2EFE7] hover:bg-[#E5DFD2] text-[#1F2421] text-xs font-bold transition">
-                                Другое слово ↻
+                            <div class="pr-goal">
+                                <span class="pr-goal-txt">Разобрано: <b id="deconstruct-solved-badge">0</b></span>
+                                <button type="button" onclick="nextDeconstructWord()" class="pr-icon" title="Другое слово" aria-label="Другое слово">↻</button>
+                            </div>
+                        </div>
+                        <div class="dec-word">
+                            <div id="dec-letters" class="dec-letters" dir="rtl"></div>
+                            <button type="button" onclick="speakDeconstructWord()" title="Послушать слово" aria-label="Послушать слово" class="pr-say">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
                             </button>
                         </div>
-
-                        <div class="sh-panel rounded-2xl p-6 text-center shadow-sm mb-5">
-                            <div class="sh-panel-label text-xs uppercase tracking-wider font-semibold">Слово из словаря Уровня <span id="dec-lvl-num">1</span> (без подсказки цветов):</div>
-                            <div class="flex items-center justify-center gap-3 my-3">
-                                <div id="dec-target-word" class="sh-panel-word hebrew-serif text-5xl sm:text-6xl font-black tracking-wide px-7 py-2.5 rounded-2xl">
-                                    מִכְתָּב
-                                </div>
-                                <button onclick="speakDeconstructWord()" title="Послушать слово" class="w-12 h-12 rounded-2xl bg-[#C2593F] hover:bg-[#A94830] text-white flex items-center justify-center shadow-sm transition">
-                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-                                </button>
-                            </div>
-                            <div id="dec-target-meaning" class="text-sm sm:text-base font-bold text-[#E9C46A]">
-                                Значение: «письмо (почтовое)»
-                            </div>
+                        <p class="pr-help">Выберите цвет и нажимайте на буквы слова:</p>
+                        <div id="dec-brushes" class="dec-brushes"></div>
+                        <div id="dec-feedback-box" class="pr-feedback hidden" role="status" aria-live="polite"></div>
+                        <div class="pr-actions">
+                            <button type="button" id="dec-clear" onclick="clearDeconstructPaint()" class="pr-btn ghost">Стереть</button>
+                            <button type="button" id="btn-dec-check" onclick="checkDeconstructAnswer()" class="pr-btn">Проверить</button>
+                            <button type="button" id="btn-dec-next" onclick="nextDeconstructWord()" class="pr-btn hidden">Следующее слово →</button>
                         </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
-                            <div class="p-4 rounded-2xl bg-[#F8F6F1] border border-[#E5DFD2]">
-                                <label class="block text-xs font-extrabold text-[#1F2421] uppercase tracking-wider mb-2">
-                                    1. Выберите корень (Шореш):
-                                </label>
-                                <div id="dec-root-options" class="flex flex-wrap gap-2" dir="rtl"></div>
-                            </div>
-
-                            <div class="p-4 rounded-2xl bg-[#EAF1F8]/60 border border-[#26547C]/15">
-                                <label class="block text-xs font-extrabold text-[#26547C] uppercase tracking-wider mb-2">
-                                    2. Приставка в начале слова:
-                                </label>
-                                <div id="dec-prefix-options" class="flex flex-wrap gap-1.5" dir="rtl"></div>
-                            </div>
-
-                            <div class="p-4 rounded-2xl bg-[#E9F3EE]/60 border border-[#2E6F52]/15">
-                                <label class="block text-xs font-extrabold text-[#2E6F52] uppercase tracking-wider mb-2">
-                                    3. Внутренняя вставка (ו / י):
-                                </label>
-                                <div id="dec-infix-options" class="flex flex-wrap gap-2"></div>
-                            </div>
-
-                            <div class="p-4 rounded-2xl bg-[#FCF3E6]/60 border border-[#B8741E]/15">
-                                <label class="block text-xs font-extrabold text-[#B8741E] uppercase tracking-wider mb-2">
-                                    4. Окончание / суффикс:
-                                </label>
-                                <div id="dec-suffix-options" class="flex flex-wrap gap-1.5" dir="rtl"></div>
-                            </div>
-                        </div>
-
-                        <div id="dec-feedback-box" class="hidden mb-4 p-4 rounded-2xl border"></div>
-
-                        <div class="flex flex-wrap items-center justify-end gap-3">
-                            <button id="btn-dec-check" onclick="checkDeconstructAnswer()" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#3F6E58] hover:bg-[#2E5744] text-white font-extrabold text-sm shadow-2xs transition">
-                                Проверить разбор
-                            </button>
-                            <button id="btn-dec-next" onclick="nextDeconstructWord()" class="hidden w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#C2593F] hover:bg-[#A94830] text-white font-extrabold text-sm shadow-2xs transition">
-                                Следующее слово →
-                            </button>
-                        </div>
+                    </div>
+                    <div class="pr-more">
+                        <button type="button" onclick="openPracticeSheet('ref')">Справочник: как образуются слова?</button>
                     </div>
                 </div>
             </div>
+
+            <!-- Практика: затемнение и листы (одновременно открыт один) -->
+            <div id="pr-backdrop" class="pr-backdrop hidden" onclick="closePracticeSheet()"></div>
+            <section id="pr-ref" class="pr-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="pr-ref-title">
+                <div class="pr-sheet-head">
+                    <b id="pr-ref-title">Как образуются слова?</b>
+                    <button type="button" onclick="closePracticeSheet()" class="pr-btn small">Закрыть</button>
+                </div>
+                <div class="pr-tabs" role="tablist">
+                    <button type="button" role="tab" data-ref="prefix" onclick="renderReference('prefix')">Приставки</button>
+                    <button type="button" role="tab" data-ref="infix" onclick="renderReference('infix')">Вставки</button>
+                    <button type="button" role="tab" data-ref="suffix" onclick="renderReference('suffix')">Окончания</button>
+                    <button type="button" role="tab" data-ref="vowel" onclick="renderReference('vowel')">Огласовки</button>
+                </div>
+                <div id="pr-ref-body" class="pr-sheet-body"></div>
+            </section>
+            <section id="pr-nest" class="pr-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="pr-nest-title">
+                <div class="pr-sheet-head">
+                    <b id="pr-nest-title">Все слова от корня</b>
+                    <button type="button" onclick="closePracticeSheet()" class="pr-btn small">Закрыть</button>
+                </div>
+                <div id="pr-nest-body" class="pr-sheet-body"></div>
+                <button type="button" onclick="closePracticeSheet(); switchMode('exam')" class="pr-btn ghost pr-exam">Сдать экзамен уровня <span id="exam-btn-lvl-num">1</span></button>
+            </section>
         </main>
 
         <!-- ===================================================================== -->
@@ -989,6 +946,7 @@
     <script src="js/state.js"></script>
     <script src="js/constructor.js"></script>
     <script src="js/deconstructor.js"></script>
+    <script src="js/practice.js"></script>
     <script src="js/exam.js"></script>
     <script src="js/games.js"></script>
     <script src="js/dictionary.js"></script>

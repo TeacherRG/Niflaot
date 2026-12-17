@@ -1,116 +1,182 @@
 /**
  * ============================================================================
- * МОДУЛЬ 6: ДЕКОНСТРУКТОР («РАЗБЕРИ СЛОВО» — ОБРАТНЫЙ МОРФЕМНЫЙ АНАЛИЗ)
+ * МОДУЛЬ 6: «РАЗОБРАТЬ СЛОВО» — РАСКРАСИТЬ БУКВЫ ПО ЧАСТЯМ
  * ============================================================================
+ * Слово показывается буквами без огласовок. Игрок выбирает цвет (корень, приставка,
+ * вставка, окончание) и нажимает на буквы. Какая буква чья — из полей слова в базе
+ * (приставка, буквы корня, вставки, окончание, выпавшие буквы), в том же порядке,
+ * что в конструкторе. Буква полного написания (י / ו для звука), которой нет в
+ * полях слова, засчитывается при любом цвете.
  */
+
+const DEC_BRUSHES = [
+    { id: 'r', name: 'Root', sub: 'core of the word' },
+    { id: 'p', name: 'Prefix', sub: 'at the start' },
+    { id: 'i', name: 'Insertion', sub: 'inside the root' },
+    { id: 's', name: 'Ending', sub: 'at the end' }
+];
+
+const DEC_FINALS = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' };
+const decBase = ch => DEC_FINALS[ch] || ch;
+const decLetters = t => Array.from(stripNikkud(t)).filter(c => c >= 'א' && c <= 'ת');
+
+// части слова по порядку: [буква, роль]
+function decFieldSequence(root, w) {
+    const [r1, r2, r3, r4] = root.letters;
+    const seq = [];
+    const add = (txt, role) => decLetters(txt || '').forEach(c => seq.push([c, role]));
+    const pre = w.prefix || '';
+    const metathesis = ['הת', 'מת', 'להת', 'ית'].includes(pre) && ['ש', 'ס', 'צ', 'ז'].includes(r1) && !w.dropped1;
+    if (metathesis) {
+        add(pre.slice(0, -1), 'p');
+        add(r1, 'r');
+        add('ת', 'p');
+    } else {
+        add(pre, 'p');
+        if (!w.dropped1) add(r1, 'r');
+    }
+    add(w.infix1, 'i');
+    if (!w.dropped2) add(r2, 'r');
+    if (r4) {
+        if (!w.dropped3) add(r3, 'r');
+        add(w.infix2, 'i');
+        if (!w.dropped4) add(r4, 'r');
+    } else {
+        add(w.infix2, 'i');
+        if (!w.dropped3) add(r3, 'r');
+    }
+    add(w.suffix, 's');
+    return seq;
+}
+
+// буквы слова и их роли: выравнивание полей слова с его написанием (самая длинная общая цепочка)
+function decExpected(root, w) {
+    const plain = decLetters(w.plain);
+    const seq = decFieldSequence(root, w);
+    const n = plain.length, m = seq.length;
+    const L = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+    for (let a = n - 1; a >= 0; a--) {
+        for (let b = m - 1; b >= 0; b--) {
+            L[a][b] = decBase(plain[a]) === decBase(seq[b][0]) ? L[a + 1][b + 1] + 1 : Math.max(L[a + 1][b], L[a][b + 1]);
+        }
+    }
+    const roles = new Array(n).fill('m');
+    let a = 0, b = 0;
+    while (a < n && b < m) {
+        if (decBase(plain[a]) === decBase(seq[b][0])) {
+            roles[a] = seq[b][1];
+            a++; b++;
+        } else if (L[a + 1][b] >= L[a][b + 1]) a++;
+        else b++;
+    }
+    return { letters: plain, roles };
+}
 
 function nextDeconstructWord() {
     const poolRoots = getWeightedRootsForCurrentLevel();
     const allItems = [];
     poolRoots.forEach(r => r.words.forEach(w => allItems.push({ root: r, word: w })));
+    const fresh = allItems.filter(it => !state.deconstruct.solvedIds.has(it.word.id));
+    const pool = fresh.length ? fresh : allItems;
+    const prev = state.deconstruct.currentItem;
+    let picked = pool[Math.floor(Math.random() * pool.length)];
+    if (prev && pool.length > 1 && picked.word.id === prev.word.id) picked = pool[(pool.indexOf(picked) + 1) % pool.length];
 
-    const picked = allItems[Math.floor(Math.random() * allItems.length)];
-    state.deconstruct.currentItem = picked;
-    state.deconstruct.selectedRootId = '';
-    state.deconstruct.selectedPrefix = '';
-    state.deconstruct.selectedInfix = '';
-    state.deconstruct.selectedSuffix = '';
+    const exp = decExpected(picked.root, picked.word);
+    state.deconstruct.currentItem = { ...picked, exp };
+    state.deconstruct.paint = new Array(exp.letters.length).fill('');
+    state.deconstruct.brush = state.deconstruct.brush || 'r';
     state.deconstruct.checked = false;
+    document.getElementById('arena-deconstructor-wrapper').classList.remove('dec-done');
 
-    document.getElementById('dec-lvl-num').textContent = state.level;
-    document.getElementById('dec-target-word').textContent = picked.word.plain;
-    document.getElementById('dec-target-meaning').textContent = `Meaning: “${picked.word.meaning}»`;
-    document.getElementById('dec-feedback-box').classList.add('hidden');
-    document.getElementById('btn-dec-check').classList.remove('hidden');
-    document.getElementById('btn-dec-next').classList.add('hidden');
+    document.getElementById('dec-target-meaning').textContent = `«${picked.word.meaning}»`;
     document.getElementById('deconstruct-solved-badge').textContent = state.deconstruct.solvedIds.size;
-
-    const otherRoots = DETAILED_ROOTS.filter(r => r.id !== picked.root.id).sort(() => Math.random() - 0.5).slice(0, 3);
-    const rootChoices = [picked.root, ...otherRoots].sort(() => Math.random() - 0.5);
-
-    document.getElementById('dec-root-options').innerHTML = rootChoices.map(r => `
-        <button onclick="setDecChoice('selectedRootId', '${r.id}', this, 'dec-root-opt')" class="dec-root-opt hebrew-font px-3.5 py-2 rounded-xl border-2 border-slate-200 bg-white font-black text-base hover:border-slate-500 transition">
-            ${r.display}
-        </button>
-    `).join('');
-
-    const prefixes = ['', 'מ', 'ל', 'י', 'ת', 'ה', 'נ', 'הת', 'מת', 'להת', 'לה', 'להי'];
-    document.getElementById('dec-prefix-options').innerHTML = prefixes.map(p => `
-        <button onclick="setDecChoice('selectedPrefix', '${p}', this, 'dec-pref-opt')" class="dec-pref-opt px-2.5 py-1.5 rounded-xl border ${p === '' ? 'border-blue-600 bg-blue-600 text-white' : 'border-blue-200 bg-white text-blue-700'} font-bold text-sm hebrew-font transition">
-            ${p === '' ? 'None' : p}
-        </button>
-    `).join('');
-
-    const infixes = [
-        { val: '', label: 'None' },
-        { val: 'ו', label: 'ו (o/u)' },
-        { val: 'י', label: 'י (i)' }
-    ];
-    document.getElementById('dec-infix-options').innerHTML = infixes.map(inf => `
-        <button onclick="setDecChoice('selectedInfix', '${inf.val}', this, 'dec-inf-opt')" class="dec-inf-opt px-3 py-1.5 rounded-xl border ${inf.val === '' ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-emerald-200 bg-white text-emerald-700'} font-bold text-xs transition">
-            ${inf.label}
-        </button>
-    `).join('');
-
-    const suffixes = ['', 'ת', 'ה', 'ים', 'ות', 'ן', 'י', 'ון', 'ית', 'אי'];
-    document.getElementById('dec-suffix-options').innerHTML = suffixes.map(s => `
-        <button onclick="setDecChoice('selectedSuffix', '${s}', this, 'dec-suf-opt')" class="dec-suf-opt px-2.5 py-1.5 rounded-xl border ${s === '' ? 'border-amber-600 bg-amber-600 text-white' : 'border-amber-200 bg-white text-amber-700'} font-bold text-sm hebrew-font transition">
-            ${s === '' ? 'None' : s}
-        </button>
-    `).join('');
+    const fb = document.getElementById('dec-feedback-box');
+    fb.className = 'pr-feedback hidden';
+    fb.innerHTML = '';
+    document.getElementById('btn-dec-check').classList.remove('hidden');
+    document.getElementById('dec-clear').classList.remove('hidden');
+    document.getElementById('btn-dec-next').classList.add('hidden');
+    renderDecBrushes();
+    renderDecLetters();
 }
 
-function setDecChoice(field, val, btnEl, groupClass) {
+function renderDecBrushes() {
+    const box = document.getElementById('dec-brushes');
+    if (!box) return;
+    box.innerHTML = DEC_BRUSHES.map(b => `
+        <button type="button" role="radio" aria-checked="${state.deconstruct.brush === b.id}" onclick="setDecBrush('${b.id}')"
+                class="dec-brush ${b.id}${state.deconstruct.brush === b.id ? ' on' : ''}">
+            <b>${b.name}</b><small>${b.sub}</small>
+        </button>`).join('');
+}
+
+function setDecBrush(id) {
+    state.deconstruct.brush = id;
+    renderDecBrushes();
+}
+
+function renderDecLetters(result) {
+    const item = state.deconstruct.currentItem;
+    if (!item) return;
+    const box = document.getElementById('dec-letters');
+    box.style.setProperty('--n', item.exp.letters.length);
+    box.innerHTML = item.exp.letters.map((ch, k) => {
+        const role = state.deconstruct.paint[k];
+        const mark = result ? (result[k] === true ? '<i class="ok">✓</i>' : result[k] === false ? '<i class="no">✗</i>' : '') : '';
+        const label = role ? DEC_BRUSHES.find(b => b.id === role).name : 'not coloured';
+        return `<button type="button" onclick="paintDecLetter(${k})" class="dec-letter ${role || 'none'}" aria-label="${ch}: ${label}"${state.deconstruct.checked ? ' disabled' : ''}>
+            <span class="hebrew-serif">${ch}</span>${mark}</button>`;
+    }).join('');
+}
+
+function paintDecLetter(k) {
     if (state.deconstruct.checked) return;
-    state.deconstruct[field] = val;
-    document.querySelectorAll('.' + groupClass).forEach(b => {
-        b.classList.remove('bg-slate-900', 'bg-blue-600', 'bg-emerald-600', 'bg-amber-600', 'text-white', 'border-slate-900');
-        if (groupClass === 'dec-root-opt') b.classList.add('bg-white', 'border-slate-200', 'text-slate-900');
-        if (groupClass === 'dec-pref-opt') b.classList.add('bg-white', 'border-blue-200', 'text-blue-700');
-        if (groupClass === 'dec-inf-opt') b.classList.add('bg-white', 'border-emerald-200', 'text-emerald-700');
-        if (groupClass === 'dec-suf-opt') b.classList.add('bg-white', 'border-amber-200', 'text-amber-700');
-    });
-    btnEl.classList.remove('bg-white', 'text-slate-900', 'text-blue-700', 'text-emerald-700', 'text-amber-700');
-    if (groupClass === 'dec-root-opt') btnEl.classList.add('bg-slate-900', 'text-white', 'border-slate-900');
-    if (groupClass === 'dec-pref-opt') btnEl.classList.add('bg-blue-600', 'text-white');
-    if (groupClass === 'dec-inf-opt') btnEl.classList.add('bg-emerald-600', 'text-white');
-    if (groupClass === 'dec-suf-opt') btnEl.classList.add('bg-amber-600', 'text-white');
+    const brush = state.deconstruct.brush;
+    state.deconstruct.paint[k] = state.deconstruct.paint[k] === brush ? '' : brush;
+    renderDecLetters();
+}
+
+function clearDeconstructPaint() {
+    if (state.deconstruct.checked) return;
+    state.deconstruct.paint = state.deconstruct.paint.map(() => '');
+    renderDecLetters();
 }
 
 function checkDeconstructAnswer() {
     const item = state.deconstruct.currentItem;
     if (!item) return;
-    if (!state.deconstruct.selectedRootId) {
-        showToast('First choose the root (shoresh) of this word!', 'error');
+    const { roles } = item.exp;
+    const paint = state.deconstruct.paint;
+    const fb = document.getElementById('dec-feedback-box');
+    const empty = roles.some((r, k) => r !== 'm' && !paint[k]);
+    if (empty) {
+        fb.className = 'pr-feedback info';
+        fb.textContent = 'Colour every letter of the word — each letter belongs to some part.';
         return;
     }
-
-    const expectedInfix = item.word.infix1 || item.word.infix2 || '';
-    const isCorrect =
-        state.deconstruct.selectedRootId === item.root.id &&
-        state.deconstruct.selectedPrefix === item.word.prefix &&
-        state.deconstruct.selectedInfix === expectedInfix &&
-        state.deconstruct.selectedSuffix === item.word.suffix;
-
+    const result = roles.map((r, k) => (r === 'm' ? null : paint[k] === r));
+    const ok = result.every(x => x !== false);
     state.deconstruct.checked = true;
-    const fb = document.getElementById('dec-feedback-box');
-    fb.classList.remove('hidden');
 
-    const np = item.word.nikkudParts;
-    const coloredWord = `<span class="hebrew-serif text-3xl mx-2"><span class="morpheme-prefix">${np.p}</span><span class="morpheme-root">${np.r1}</span><span class="morpheme-infix">${np.i1}</span><span class="morpheme-root">${np.r2}</span><span class="morpheme-infix">${np.i2}</span><span class="morpheme-root">${np.r3}${np.r4 || ''}</span><span class="morpheme-suffix">${np.s}</span></span>`;
-
-    if (isCorrect) {
-        state.deconstruct.solvedIds.add(item.word.id);
+    const w = item.word;
+    const hasMater = roles.includes('m');
+    const word = `<span class="hebrew-serif pr-fb-word" dir="rtl">${coloredWordHtml(w)}</span> <span class="pr-fb-tr">[${escHtml(w.translit)}]</span>`;
+    const parts = `<details class="pr-how"><summary>How is it formed?</summary>${wordPartsList(w, item.root)}${hasMater ? '<p>A letter without colour is full spelling: it shows the sound and is not one of the word parts.</p>' : ''}<p>${escHtml(w.note)}</p></details>`;
+    if (ok) {
+        state.deconstruct.solvedIds.add(w.id);
         saveProgress();
         document.getElementById('deconstruct-solved-badge').textContent = state.deconstruct.solvedIds.size;
-        fb.className = 'mb-4 p-4 rounded-2xl border border-emerald-300 bg-emerald-50 text-emerald-950 text-xs sm:text-sm';
-        fb.innerHTML = `<div class="font-extrabold text-emerald-700 mb-1">✅ Exact morpheme breakdown! ${coloredWord} (${item.word.translit})</div><div>Pattern: <b>${item.word.model}</b>. ${item.word.note}</div>`;
-        speakHebrew(item.word.plain);
+        fb.className = 'pr-feedback ok';
+        fb.innerHTML = `<b>Correct!</b> ${word}${parts}`;
+        speakHebrew(w.plain);
     } else {
-        fb.className = 'mb-4 p-4 rounded-2xl border border-rose-300 bg-rose-50 text-rose-950 text-xs sm:text-sm';
-        fb.innerHTML = `<div class="font-extrabold text-rose-700 mb-1">❌ Not quite. The correct breakdown: ${coloredWord} (${item.word.translit})</div><div>Root: <b>${item.root.display}</b>, prefix: <b>${item.word.prefix || 'none'}</b>, infix: <b>${expectedInfix || 'none'}</b>, suffix: <b>${item.word.suffix || 'none'}</b>. ${item.word.note}</div>`;
+        fb.className = 'pr-feedback bad';
+        fb.innerHTML = `<b>Not quite.</b> Correct: ${word} — root <b class="hebrew-font" dir="rtl">${item.root.display}</b>.${parts}`;
     }
-
+    renderDecLetters(result);
+    document.getElementById('arena-deconstructor-wrapper').classList.add('dec-done');
     document.getElementById('btn-dec-check').classList.add('hidden');
+    document.getElementById('dec-clear').classList.add('hidden');
     document.getElementById('btn-dec-next').classList.remove('hidden');
 }
