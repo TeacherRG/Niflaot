@@ -6686,3 +6686,8 @@ html.ln-roots-on{overflow:hidden}
   .rd-corner>.sd-reader-actions .rd-set .rd-set-lbl{display:none}
 }
 .cmp-live{margin:6px 0 0;text-align:center;font-weight:600;color:var(--ok-deep,#2e7d32)}
+.cmp-modes:has(.cmp-info-btn){grid-template-columns:1fr 1fr 44px;max-width:404px}
+.cmp-modes .cmp-info-btn{width:44px;padding:0;font-family:system-ui,sans-serif;font-size:20px;font-weight:400}
+.cmp-modes .cmp-info-btn.on{background:var(--gold-soft);border-color:var(--gold-line)}
+.cmp-info{width:100%;max-width:404px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface)}
+.cmp-info .clk-note{margin:0}.cmp-info .clk-note+.clk-note{margin-top:6px}
