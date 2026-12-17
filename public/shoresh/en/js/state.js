@@ -219,3 +219,64 @@ function getWeightedRootsForCurrentLevel(filterFn = null) {
     // Возвращаем массив с весовым дублированием текущего уровня (3x), чтобы ~75% выборок приходилось на актуальную сложность
     return [...currentLvlRoots, ...currentLvlRoots, ...currentLvlRoots, ...prevLvlRoots];
 }
+
+
+/* ───── Звуки игр (владелец, 17.12.2026: «змейке — звуки: съела правильное — хороший звук, плохое — плохой»).
+ * Web Audio, без файлов; только после касания или клавиши. Общая настройка звука игр сайта — `niflaot:lashon-sound`
+ * (src/core/fx.ts, та же страница-источник), вибрация — `niflaot:lashon-vibe`. ───── */
+let shSfxCtx = null;
+function shSoundOn() { try { return localStorage.getItem('niflaot:lashon-sound') !== '0'; } catch (e) { return true; } }
+function shVibeOn() { try { return localStorage.getItem('niflaot:lashon-vibe') !== '0'; } catch (e) { return true; } }
+function setShSound(on) { try { localStorage.setItem('niflaot:lashon-sound', on ? '1' : '0'); } catch (e) {} }
+/** вызвать на касании: после него браузер разрешает звук */
+function shAudio() {
+    try {
+        shSfxCtx = shSfxCtx || new (window.AudioContext || window.webkitAudioContext)();
+        if (shSfxCtx.state === 'suspended') shSfxCtx.resume();
+    } catch (e) { shSfxCtx = null; }
+    return shSfxCtx;
+}
+function shTone(ctx, f0, f1, at, len, type, vol) {
+    const t = ctx.currentTime + at;
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(f0, t);
+    if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + len);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    o.connect(g).connect(ctx.destination);
+    o.start(t);
+    o.stop(t + len + 0.02);
+}
+/** eat — нужная часть (n — сколько подряд: каждая на полтона выше), word — слово собрано, bad — лишняя часть,
+ *  crash — в свой хвост, over — жизни кончились, go — змейка поползла */
+function shSfx(kind, n) {
+    if (shVibeOn() && navigator.vibrate) {
+        if (kind === 'bad') navigator.vibrate(90);
+        else if (kind === 'crash') navigator.vibrate([60, 40, 60]);
+        else if (kind === 'over') navigator.vibrate(220);
+    }
+    if (!shSoundOn()) return;
+    const ctx = shAudio();
+    if (!ctx) return;
+    const up = Math.pow(2, Math.min(10, Math.max(0, (n || 1) - 1)) / 12);
+    if (kind === 'eat') {
+        shTone(ctx, 660 * up, 660 * up, 0, 0.09, 'sine', 0.22);
+        shTone(ctx, 990 * up, 1320 * up, 0.07, 0.14, 'triangle', 0.18);
+    } else if (kind === 'word') {
+        [523, 659, 784, 1047].forEach((f, i) => shTone(ctx, f, f, i * 0.09, 0.22, 'triangle', 0.2));
+        shTone(ctx, 1568, 1568, 0.36, 0.35, 'sine', 0.12);
+    } else if (kind === 'bad') {
+        shTone(ctx, 240, 110, 0, 0.32, 'square', 0.12);
+        shTone(ctx, 180, 90, 0.05, 0.3, 'sawtooth', 0.08);
+    } else if (kind === 'crash') {
+        shTone(ctx, 160, 50, 0, 0.4, 'sawtooth', 0.16);
+        shTone(ctx, 90, 40, 0, 0.45, 'sine', 0.3);
+    } else if (kind === 'over') {
+        [392, 330, 262, 196].forEach((f, i) => shTone(ctx, f, f * 0.97, i * 0.18, 0.3, 'triangle', 0.18));
+    } else if (kind === 'go') {
+        shTone(ctx, 440, 660, 0, 0.1, 'sine', 0.12);
+    }
+}

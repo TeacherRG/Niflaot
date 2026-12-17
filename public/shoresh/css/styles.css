@@ -421,3 +421,5 @@ html.snk-on #toast-container { display: none; }
   .snk-pad { grid-template-columns: repeat(3, 52px); grid-template-rows: repeat(2, 50px); gap: 6px; }
 }
 @media (max-height: 520px) and (orientation: landscape) { .snk-goal small { letter-spacing: 0; text-transform: none; } }
+/* 🔊 / 🔇 змейки — видна всегда, и на телефоне (владелец, 17.12.2026: «звуки змейке») */
+.snk-top .snk-pause.snk-sound { display: inline-flex; align-items: center; justify-content: center; font-size: 18px; }

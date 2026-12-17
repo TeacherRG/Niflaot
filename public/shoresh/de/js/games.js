@@ -709,9 +709,23 @@ function closeSnakeCard() {
     wait.textContent = 'Drück einen Pfeil oder wisch — die Schlange kriecht los';
 }
 
+/** 🔊 / 🔇 — общая настройка звука игр сайта */
+function toggleSnakeSound() {
+    setShSound(!shSoundOn());
+    snakeSoundBtn();
+    if (shSoundOn()) { shAudio(); shSfx('eat', 1); }
+}
+function snakeSoundBtn() {
+    const b = document.getElementById('snake-sound');
+    if (!b) return;
+    b.textContent = shSoundOn() ? '🔊' : '🔇';
+    b.setAttribute('aria-pressed', String(shSoundOn()));
+}
+
 function startSnakeIfWaiting() {
     if (gameState.snakeStarted) return;
     gameState.snakeStarted = true;
+    shSfx('go');
     const hint = document.getElementById('snake-wait');
     if (hint) hint.remove();
     snakeLoop();
@@ -798,6 +812,7 @@ function openSnakeScreen() {
             <span id="snake-lives" class="snk-lives" aria-label="Leben"></span>
             <span class="snk-score">Punkte: <b id="snake-score">0</b></span>
             <button id="snake-words-btn" onclick="toggleSnakePause()" class="snk-words-btn" aria-expanded="false" title="Gebaute Wörter">📜 <b id="snake-built">0</b> ▾</button>
+            <button id="snake-sound" onclick="toggleSnakeSound()" class="snk-pause snk-sound" title="Ton" aria-label="Ton" aria-pressed="true">🔊</button>
             <button id="snake-pause" onclick="toggleSnakePause()" class="snk-pause" title="Pause">❚❚</button>
         </div>
         <div id="snake-task" class="snk-task"></div>
@@ -820,6 +835,7 @@ function openSnakeScreen() {
         </div>
     `;
     document.body.appendChild(el);
+    snakeSoundBtn();
     document.documentElement.classList.add('snk-on');
     snakeFull(true);
 
@@ -1061,6 +1077,7 @@ function handleSnakeKeydown(e) {
 
 function setSnakeDirection(dx, dy) {
     if (gameState.currentGame !== 'snake') return;
+    shAudio();
     if (gameState.snakePaused) toggleSnakePause(false);
     const d = gameState.snakeDir;
     // запрет разворота на 180 градусов
@@ -1093,6 +1110,7 @@ function tickSnakeGame() {
         gameState.lives--;
         gameState.streak = 0;
         updateGameHUD();
+        shSfx(gameState.lives <= 0 ? 'over' : 'crash');
         if (gameState.lives <= 0) {
             finishMiniGame();
             return;
@@ -1121,6 +1139,7 @@ function tickSnakeGame() {
             ateTarget = true;
             gameState.snakeNeededPieces[eaten.targetIdx].collected = true;
             gameState.streak++;
+            shSfx(gameState.snakeNeededPieces.every(p => p.collected) ? 'word' : 'eat', gameState.streak);
             const pts = 15 + gameState.streak * 2;
             gameState.score += pts;
             updateGameHUD();
@@ -1151,6 +1170,7 @@ function tickSnakeGame() {
             gameState.streak = 0;
             updateGameHUD();
             gameState.snakeFoodItems.splice(foodIdx, 1);
+            shSfx(gameState.lives <= 0 ? 'over' : 'bad');
             if (gameState.lives <= 0) {
                 finishMiniGame();
                 return;
