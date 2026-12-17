@@ -383,11 +383,12 @@ export function Panels() {
           ))}
           {admin && link('#/nigun', <Icon name="music" />, t('nigun.title'), t('nigun.menuSub'))}
           {/* «Игры» — own section of the main menu (owner, 15.12.2026: «игры должны быть в главном меню», было в «Разном») */}
-          {group(<Icon name="grid" />, t('menu.games'), t('menu.gamesSub'), starts('#/games', '#/duel', '#/chain-duel', '#/quiz', '#/daily', '#/zip', '#/patches', '#/groups', '#/book-groups', '#/word-day', '#/ladder', '#/melt', '#/chain', '#/dreidel'), (
+          {group(<Icon name="grid" />, t('menu.games'), t('menu.gamesSub'), starts('#/games', '#/duel', '#/chain-duel', '#/count', '#/quiz', '#/daily', '#/zip', '#/patches', '#/groups', '#/book-groups', '#/word-day', '#/ladder', '#/melt', '#/chain', '#/dreidel'), (
             <>
               {link('#/games', <Icon name="grid" />, t('games.all'), t('games.allSub'))}
               {link('#/duel', num('✓✗'), t('duel.title'), t('duel.menuSub'))}
               {link('#/chain-duel', num('🔗'), t('cd.title'), t('cd.menuSub'))}
+              {link('#/count', num('⏱'), t('ct.title'), t('ct.menuSub'))}
               {link('#/zip', num('ז', true), t('zip.title'), t('zip.menuSub'))}
               {link('#/patches', num('י״ב', true), t('patches.title'), t('patches.menuSub'))}
               {link('#/word-day', num('א', true), t('wd.title'), t('wd.menuSub'))}
@@ -410,11 +411,12 @@ export function Panels() {
               {link('#/koelet', num('ק', true), t('koelet.title'), t('koelet.menuSub'))}
             </>
           ))}
-          {group(<Icon name="grid" />, t('menu.misc'), t('menu.miscSub'), starts('#/facts', '#/shabbat-table', '#/digest', '#/coins', '#/leaders', '#/reviews', '#/clock', '#/calc', '#/cheder', '#/my'), (
+          {group(<Icon name="grid" />, t('menu.misc'), t('menu.miscSub'), starts('#/facts', '#/shabbat-table', '#/digest', '#/print', '#/coins', '#/leaders', '#/reviews', '#/clock', '#/calc', '#/cheder', '#/my'), (
             <>
               {lessonSlug && link(`#/${lessonSlug}/print`, <Icon name="print" />, t('print.button'))}
               {link('#/shabbat-table', <Icon name="print" />, t('table.title'), t('table.menuSub'))}
               {link('#/digest', <Icon name="print" />, t('digest.title'), t('digest.menuSub'))}
+              {link('#/print', <Icon name="print" />, t('pa.title'), t('pa.menuSub'))}
               {link('#/my', num('📌'), t('my.title'), t('my.menuSub'))}
               {link('#/cheder', num('🚂'), t('chd.title'), t('chd.menuSub'))}
               {link('#/facts', <Icon name="hash" />, t('facts.title'), t('facts.menuSub'))}

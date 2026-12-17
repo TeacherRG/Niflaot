@@ -1,0 +1,67 @@
+/* «Посчитай, кто быстрей» — src/components/CountPage.tsx; основа — duelPage.css («Правда или ложь»). */
+.ct-half { overflow-y: auto; }
+.ct-levels { display: grid; gap: 8px; }
+.ct-level { display: grid; grid-template-columns: 36px 1fr; column-gap: 10px; align-items: center; text-align: start; min-height: 56px; padding: 8px 12px; border-radius: 14px; border: 1.5px solid var(--line-soft, #dcd6c8); background: var(--plain, #fff); color: var(--ink); font: inherit; cursor: pointer; }
+.ct-level-i { grid-row: span 2; font-size: 1.5rem; text-align: center; }
+.ct-level small { color: var(--muted); font-size: .85rem; }
+.ct-level.on { border-color: var(--tchelet-deep); background: var(--tchelet-soft); box-shadow: inset 0 0 0 1px var(--tchelet-deep); }
+.ct-why { margin: 12px 0 0; }
+.ct-why summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; }
+.ct-why p { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
+
+/* the word to count */
+.ct-word { display: grid; justify-items: center; gap: 2px; padding: 14px 12px; border-radius: 18px; background: var(--plain, #fff); border: 1.5px solid var(--line-soft, #dcd6c8); text-align: center; }
+.ct-q { color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; }
+.ct-word .he { font-size: clamp(2rem, 9vw, 3.2rem); line-height: 1.5; color: var(--ink); }
+.ct-word small { color: var(--muted); font-size: .9rem; }
+.ct-typed { font-size: 2rem; font-weight: 800; color: var(--tchelet-deep); min-width: 3ch; border-bottom: 2px solid var(--tchelet-deep); }
+.ct-typed.empty { color: var(--line-soft, #cfc8b8); }
+.ct-n { font-size: 2rem; font-weight: 800; color: var(--gold-deep); }
+.ct-word.right { border-color: var(--ok-deep, #2a7448); }
+.ct-tries { margin: 0; text-align: center; color: var(--muted); font-size: .95rem; }
+
+/* the keypad */
+.ct-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 320px; width: 100%; margin: 0 auto; }
+.ct-pad button { min-height: 52px; border-radius: 14px; border: 1.5px solid var(--line-soft, #dcd6c8); background: var(--plain, #fff); color: var(--ink); font: inherit; font-size: 1.35rem; font-weight: 700; cursor: pointer; box-shadow: 0 3px 0 rgb(0 0 0 / .12); transition: transform .08s; }
+.ct-pad button:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 rgb(0 0 0 / .12); }
+.ct-pad button:disabled { opacity: .35; cursor: default; }
+.ct-pad .ct-ok { background: var(--night, #141a33); color: #fff; border-color: var(--night, #141a33); }
+
+/* the answer */
+.ct-reveal { display: grid; gap: 8px; justify-items: center; text-align: center; }
+.ct-verdict { margin: 0; font-weight: 700; }
+.ct-verdict.ok { color: var(--ok-deep, #2a7448); }
+.ct-verdict.bad { color: var(--bad-deep, #b23b2e); }
+.ct-eq { margin: 0; font-size: 1.3rem; padding: 6px 12px; border-radius: 12px; background: var(--tchelet-soft); color: var(--tchelet-deep); }
+.ct-thought { margin: 0; line-height: 1.45; max-width: 36em; }
+.ct-why-link { display: inline-flex; min-height: 44px; align-items: center; }
+.ct-them { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 12px; justify-content: center; color: var(--muted); font-size: .9rem; }
+.ct-them .ok { color: var(--ok-deep, #2a7448); }
+
+/* the friends while counting */
+.ct-friends { display: flex; flex-wrap: wrap; gap: 6px; }
+.ct-friend { position: relative; display: inline-flex; gap: 6px; align-items: baseline; padding: 6px 10px; border-radius: 12px; background: var(--plain, #fff); border: 1.5px solid var(--line-soft, #dcd6c8); font-size: .9rem; }
+.ct-friend small { color: var(--muted); }
+.ct-friend.ok { border-color: var(--ok-deep, #2a7448); }
+.ct-friend.ok small { color: var(--ok-deep, #2a7448); }
+.ct-friend.out { opacity: .6; }
+
+/* the letters' values */
+.ct-abc { margin-top: 4px; }
+.ct-abc summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; justify-content: center; color: var(--tchelet-deep); font-weight: 600; }
+.ct-abc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 4px; direction: rtl; }
+.ct-abc-c { display: grid; justify-items: center; padding: 4px 2px; border-radius: 10px; background: var(--plain, #fff); border: 1px solid var(--line-soft, #dcd6c8); }
+.ct-abc-c b { font-size: 1.25rem; line-height: 1.3; }
+.ct-abc-c small { font-size: .8rem; color: var(--muted); }
+.ct-abc-c .ct-abc-n { font-size: .72rem; }
+.ct-abc-f { margin: 6px 0 0; text-align: center; color: var(--muted); font-size: .85rem; }
+
+/* the end */
+.ct-record { color: var(--gold-deep); }
+.ct-log { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; text-align: start; }
+.ct-log li { display: grid; grid-template-columns: 1fr auto auto; gap: 2px 10px; align-items: baseline; padding: 6px 10px; border-radius: 12px; background: var(--plain, #fff); border: 1.5px solid var(--line-soft, #dcd6c8); }
+.ct-log li.ok { border-color: color-mix(in srgb, var(--ok-deep, #2a7448) 50%, transparent); }
+.ct-log .he { font-size: 1.2rem; }
+.ct-log small { color: var(--muted); }
+.ct-log-g { grid-column: 1 / -1; color: var(--muted); font-size: .85rem; }
+.ct-log-g a { display: inline-block; padding: 4px 0; }

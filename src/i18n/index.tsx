@@ -25,7 +25,7 @@ const interpolate = (s: string, vars?: Vars) =>
 /** Игры и приглашения в них (владелец, 16.12.2026: «приглашение не должно влиять на язык — брать язык пользователя»):
  * язык из адреса (`?lang=`, `/en/zip/`) — того, кто прислал ссылку; человеку — его выбранный язык, потом язык браузера.
  * Машинам (прочитать вслух, PDF постов, поисковики) — по-прежнему язык из адреса. */
-const GAME = /^#\/(?:games|duel|chain-duel|dreidel|quiz|word-day|groups|book-groups|zip|patches|ladder|melt|chain|daily|pics|torah-words)(?:\/|$)/;
+const GAME = /^#\/(?:games|duel|chain-duel|count|dreidel|quiz|word-day|groups|book-groups|zip|patches|ladder|melt|chain|daily|pics|torah-words)(?:\/|$)/;
 const GAME_PAGE = new Set(['games', 'word-day', 'groups', 'zip', 'daily', 'dreidel', 'quiz']);
 const machine = () =>
   typeof navigator !== 'undefined' && (navigator.webdriver || /Google-Read-Aloud|bot\b|crawler|spider|Headless|Lighthouse|Google-InspectionTool/i.test(navigator.userAgent));

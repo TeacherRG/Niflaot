@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { SITE_HOST, routeLink } from '../core/site';
 import { renderFactCard, shareOrSave, type FactAnswerPart } from '../core/shareCard';
+import { shortGloss } from '../core/glossShort';
 import { useI18n } from '../i18n';
 import { LESSONS, lessonsByNearness } from '../lessons';
 import { TEACHERS, teacherOf } from '../lessons/teachers';
@@ -137,27 +138,6 @@ function EqLines({ sides, gloss, v, labels, what }: { sides: Side[]; gloss: Reco
 /** The translation itself, without the note after «—» outside quotes: «Синай — гора, где была дана Тора» → «Синай»;
  * «шаве» — «равный» → «равный» (the reading first, then the translation). */
 const ATBASH = 'א״ת ב״ש';
-
-function shortGloss(g: string) {
-  const parts: string[] = [];
-  let depth = 0;
-  let from = 0;
-  for (let i = 0; i < g.length; i++) {
-    const c = g[i];
-    if ('«„“'.includes(c) && !(c === '“' && depth)) depth++;
-    else if ('»”'.includes(c) || (c === '“' && depth)) depth = Math.max(0, depth - 1);
-    else if (!depth && g.startsWith(' — ', i)) {
-      parts.push(g.slice(from, i));
-      from = i + 3;
-    }
-  }
-  parts.push(g.slice(from));
-  const q = (x: string) => /^[«„“"].*[»”“"]$/.test(x.trim());
-  if (parts.length > 1 && q(parts[0]) && q(parts[1])) return parts[1];
-  // «маим — вода», «Давид — царь»: a reading or a name with a short meaning — both; a long explanation after it — cut
-  if (parts.length === 2 && !q(parts[0]) && parts[1].trim().split(/\s+/).length <= 3) return g;
-  return parts[0];
-}
 
 /** A translation in «…» — once: some glossary entries already carry their own quotes. */
 const quoted = (s: string) => `«${s.replace(/^[«"“„]+|[»"”“]+$/g, '')}»`;

@@ -112,5 +112,14 @@ class_name = "ChainRoom"
 tag = "v8"
 new_sqlite_classes = ["ChainRoom"]
 
+# «Посчитай, кто быстрей» — комната до 8 мест; число слова экраны видят только после ответа.
+[[durable_objects.bindings]]
+name = "COUNT"
+class_name = "CountRoom"
+
+[[migrations]]
+tag = "v9"
+new_sqlite_classes = ["CountRoom"]
+
 [triggers]
 crons = ["1 * * * *"]
