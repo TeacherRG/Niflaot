@@ -675,9 +675,11 @@ function initSnakeGame() {
     // Клетка — по свободному месту: на телефоне ~10 × 12, на компьютере до 16 × 12
     const area = document.getElementById('snake-board');
     const w = area.clientWidth, h = area.clientHeight;
-    const cell = Math.max(32, Math.min(64, Math.floor(Math.min(w / 9, h / 9))));
-    gameState.snakeCols = Math.max(8, Math.min(16, Math.floor(w / cell)));
-    gameState.snakeRows = Math.max(8, Math.min(16, Math.floor(h / cell)));
+    // Поле — во всё свободное место (владелец, 17.12.2026: «сделай поле максимально большим»): по короткой стороне 9 клеток,
+    // по длинной — сколько поместится, клетка 32–56 px
+    const cell = Math.max(32, Math.min(56, Math.floor(Math.min(w, h) / 9)));
+    gameState.snakeCols = Math.max(8, Math.min(22, Math.floor(w / cell)));
+    gameState.snakeRows = Math.max(8, Math.min(22, Math.floor(h / cell)));
 
     const cx = Math.floor(gameState.snakeCols / 2), cy = Math.floor(gameState.snakeRows / 2);
     gameState.snakeBody = [
@@ -721,8 +723,9 @@ function toggleSnakePause(force) {
     const on = typeof force === 'boolean' ? force : !gameState.snakePaused;
     if (on === gameState.snakePaused) return;
     gameState.snakePaused = on;
-    const btn = document.getElementById('snake-pause');
-    if (btn) { btn.textContent = on ? '▶' : '❚❚'; btn.title = on ? 'Продолжить' : 'Пауза'; }
+    document.querySelectorAll('#snake-pause, #snake-pause-pad').forEach(btn => {
+        btn.textContent = on ? '▶' : '❚❚'; btn.title = on ? 'Продолжить' : 'Пауза'; btn.setAttribute('aria-label', btn.title);
+    });
     const board = document.getElementById('snake-board');
     if (board) board.classList.toggle('paused', on);
     const panel = document.getElementById('snake-words');
@@ -813,6 +816,7 @@ function openSnakeScreen() {
             <button onclick="setSnakeDirection(0, -1)" class="snk-key u" aria-label="Вверх">▲</button>
             <button onclick="setSnakeDirection(0, 1)" class="snk-key d" aria-label="Вниз">▼</button>
             <button onclick="setSnakeDirection(1, 0)" class="snk-key r" aria-label="Вправо">▶</button>
+            <button id="snake-pause-pad" onclick="toggleSnakePause()" class="snk-key p" title="Пауза" aria-label="Пауза">❚❚</button>
         </div>
     `;
     document.body.appendChild(el);
