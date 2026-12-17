@@ -347,3 +347,24 @@ html.snk-on #toast-container { display: none; }
 .exb-k::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:4px;vertical-align:-1px;border:2px solid}
 .exb-k-p{color:#26547C}.exb-k-i{color:#2E6F52}.exb-k-s{color:#B8741E}
 .exb-tip{font-size:12px;color:#5B615D}
+/* «Охотник за корнями»: слово — всегда одной строкой, буквы по ширине */
+.snp-row{display:flex;flex-wrap:nowrap;justify-content:center;gap:6px;padding:16px 10px;container-type:inline-size}
+.snp-ch{flex:0 1 auto;width:min(64px,calc((100cqw - (var(--n) - 1) * 6px) / var(--n)));aspect-ratio:4/5;min-width:36px;font-size:min(44px,calc((100cqw - (var(--n) - 1) * 6px) / var(--n) * .7))}
+/* Конструктор на телефоне: приставка — корень — окончание одной строкой, слово видно целиком */
+@media (max-width:640px){
+  .ws-row{flex-wrap:nowrap;gap:4px}
+  .ws-row #slot-prefix,.ws-row #slot-suffix{width:44px;height:60px;border-radius:12px;flex:0 0 auto}
+  .ws-row{margin-top:18px!important}
+  .ws-row #slot-prefix>span,.ws-row #slot-suffix>span{display:none}
+  .ws-row #slot-prefix>span:last-child,.ws-row #slot-suffix>span:last-child{display:none}
+  .ws-row #slot-prefix-val,.ws-row #slot-suffix-val{font-size:24px;margin-top:0}
+  .ws-row .core-atom{padding:10px 4px 6px;gap:2px;flex:0 1 auto;min-width:0}
+  .ws-row .core-atom #core-atom-label{font-size:9px;padding:1px 6px;white-space:nowrap}
+  .ws-row .core-atom button{padding:2px 1px}
+  .ws-row .core-atom [id^="root-char-"]:not([id*="btn"]):not([id*="badge"]){font-size:28px}
+  .ws-row #slot-infix1,.ws-row #slot-infix2{width:26px;height:52px;border-radius:8px}
+  .ws-row #slot-infix1>span,.ws-row #slot-infix2>span{font-size:9px}
+  .ws-row #slot-infix1-val,.ws-row #slot-infix2-val{font-size:20px}
+}
+/* На телефоне шапка «Лаборатории» — коротко: без описания и картинки (они повторялись над каждым окном) */
+@media (max-width:640px){.sh-hero p,.sh-hero img{display:none}.sh-hero h2{font-size:16px}}

@@ -257,7 +257,7 @@ function renderSniperStage() {
                 Подсказка значения: «${w.meaning}» (${w.model})
             </div>
 
-            <div dir="rtl" class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 sh-panel p-6 sm:p-8 rounded-3xl shadow-sm mb-5">
+            <div dir="rtl" class="snp-row sh-panel rounded-3xl shadow-sm mb-5" style="--n:${gameState.sniperChars.length}">
                 ${gameState.sniperChars.map((ch, idx) => {
                     const isSel = gameState.sniperSelectedIndices.has(idx);
                     const isTrueRoot = gameState.sniperTargetIndices.includes(idx);
@@ -277,7 +277,7 @@ function renderSniperStage() {
 
                     return `
                         <button onclick="toggleSniperChar(${idx})"
-                                class="w-14 h-16 sm:w-16 sm:h-20 rounded-2xl hebrew-serif text-4xl sm:text-5xl font-black transition transform active:scale-95 flex items-center justify-center border-2 ${btnClass}">
+                                class="snp-ch rounded-2xl hebrew-serif font-black transition transform active:scale-95 flex items-center justify-center border-2 ${btnClass}">
                             ${ch}
                         </button>
                     `;
