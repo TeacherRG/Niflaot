@@ -5,6 +5,15 @@
 .ct-level-i { grid-row: span 2; font-size: 1.5rem; text-align: center; }
 .ct-level small { color: var(--muted); font-size: .85rem; }
 .ct-level.on { border-color: var(--tchelet-deep); background: var(--tchelet-soft); box-shadow: inset 0 0 0 1px var(--tchelet-deep); }
+.ct-fold > summary { list-style: none; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 14px; border-radius: 14px; border: 1.5px solid var(--line-soft, #dcd6c8); background: var(--plain, #fff); cursor: pointer; }
+.ct-fold > summary::-webkit-details-marker { display: none; }
+.ct-fold > summary h2 { margin: 0; font-size: 1.05rem; flex: none; }
+.ct-fold-now { flex: 1; min-width: 0; text-align: end; color: var(--muted); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ct-fold-arrow { flex: none; transition: transform .2s; }
+.ct-fold[open] > summary { border-color: var(--tchelet-deep); }
+.ct-fold[open] .ct-fold-arrow { transform: rotate(180deg); }
+.ct-fold > :not(summary) { margin-top: 8px; }
+@media (prefers-reduced-motion: reduce) { .ct-fold-arrow { transition: none; } }
 .ct-why { margin: 12px 0 0; }
 .ct-why summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; }
 .ct-why p { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
