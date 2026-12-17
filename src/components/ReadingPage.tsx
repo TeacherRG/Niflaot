@@ -1,7 +1,7 @@
 import '@fontsource/noto-serif-hebrew/400.css';
 import { useKeepAwake } from '../core/keepAwake';
 import { punctuateGloss } from '../core/glossPunct';
-import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useI18n, uiLang } from '../i18n';
 import { TopBar } from './TopBar';
 import { Colophon } from './Colophon';
@@ -13,7 +13,7 @@ import { earn } from '../core/coins';
 import { useHebrewLevel } from '../core/hebrewLevel';
 import { resumeVoice, setVoicePitch } from '../core/voicePitch';
 import { isAdmin } from '../admin/github';
-import { LIVING_SITE, hasLiving, loadLiving, rememberLiving, type Living } from '../core/living';
+import { hasLiving, loadLiving, rememberLiving, type Living } from '../core/living';
 import { LivingBeacon, LivingPop } from './LivingPop';
 import { ReadingSettings, useReadingLook } from './ReadingSettings';
 import { ReadingMenu } from './ReadingMenu';
@@ -253,6 +253,16 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
   const glOn = !!gls;
   // два столбца (владелец, 16.12.2026): слева транслит / перевод, справа иврит — когда на экране есть и иврит, и что-то к нему
   const colsOn = view.cols && view.tr !== 'tr' && (view.tr === 'duo' || glOn);
+  /** two columns: a long word joined by maqaf may break after it, else it is wider than its column (owner, 17.12.2026) */
+  const maqafBreaks = (w: ReactNode) =>
+    typeof w === 'string' && w.includes('־')
+      ? w.split('־').map((part, k, all) => (
+          <Fragment key={k}>
+            {part}
+            {k < all.length - 1 && <>־<wbr /></>}
+          </Fragment>
+        ))
+      : w;
   const heWord = (i: number, w: string) => {
     if (!cmd.get(i)?.first) return w;
     const [a, b] = firstLetter(w);
@@ -1117,7 +1127,8 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
                             {marks.filter((m) => !m.item.r).map(beacon)}
                             {toks.map((x, i) =>
                               x.v !== globalVerse ? null : (
-                                <span key={i} className={marks.some((m) => m.item.r?.[0] === i - first) ? 'rd-bw' : undefined}>
+                                <Fragment key={i}>
+                                <span className={marks.some((m) => m.item.r?.[0] === i - first) ? 'rd-bw' : undefined}>
                                   {marks.filter((m) => m.item.r?.[0] === i - first).map(beacon)}
                                   {cmd.get(i)?.first && (
                                     <span className="rd-cmd-n no-speak" aria-label={t('reading.commandment', { n: cmd.get(i)!.n })}>
@@ -1125,9 +1136,10 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
                                     </span>
                                   )}
                                   <span data-i={i} className={wcls(i, x.w)} onClick={() => light && x.w && seekAudioToWord(i)}>
-                                    {heWord(i, view.taamim ? x.s : stripTaamim(x.s))}
-                                  </span>{' '}
-                                </span>
+                                    {maqafBreaks(heWord(i, view.taamim ? x.s : stripTaamim(x.s)))}
+                                  </span>
+                                </span>{' '}
+                                </Fragment>
                               ),
                             )}
                           </div>
@@ -1146,7 +1158,8 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
                         {marks.filter((m) => !m.item.r).map(beacon)}
                         {toks.map((x, i) =>
                           x.v !== globalVerse ? null : (
-                            <span key={i} className={marks.some((m) => m.item.r?.[0] === i - first) ? 'rd-bw' : undefined}>
+                            <Fragment key={i}>
+                            <span className={marks.some((m) => m.item.r?.[0] === i - first) ? 'rd-bw' : undefined}>
                               {marks.filter((m) => m.item.r?.[0] === i - first).map(beacon)}
                               {cmd.get(i)?.first && (
                                 <span className="rd-cmd-n no-speak" aria-label={t('reading.commandment', { n: cmd.get(i)!.n })}>
@@ -1184,8 +1197,9 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
                                     </span>
                                   </>
                                 )}
-                              </span>{' '}
-                            </span>
+                              </span>
+                            </span>{' '}
+                            </Fragment>
                           ),
                         )}
                       </p>
@@ -1216,24 +1230,10 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
             );
           })}
 
-        {!haazinu && tracks.length > 0 && (
-          <p className="rd-credit">
-            {t('reading.audioCredit')}{' '}
-            <a href="https://talkingtehillim.com/" target="_blank" rel="noopener">
-              talkingtehillim.com
-            </a>
-          </p>
-        )}
-        {livings.size > 0 && (
-          <p className="rd-credit">
-            {t('living.credit')}{' '}
-            <a href={LIVING_SITE} target="_blank" rel="noopener">
-              nafshi.org
-            </a>
-          </p>
-        )}
+        {/* the recordings (talkingtehillim.com), the thoughts to the verses (nafshi.org) and the text of Tehillim — in «О проекте»
+            (owner, 17.12.2026: «убери это всё в «О проекте»») */}
         {/* the Ten Commandments — no line: the text is public domain and named in «О проекте» (owner, 16.12.2026) */}
-        {source?.title && (
+        {source?.title && !/Ta'amei Hamikra/i.test(source.title) && (
           <p className="rd-credit">
             {t('reading.credit')}{' '}
             <a href={source.url} target="_blank" rel="noopener">

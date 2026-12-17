@@ -6659,3 +6659,13 @@ html.ln-roots-on{overflow:hidden}
 .pa-more{font-size:13px;color:var(--muted);margin-top:4px}
 .pa-more a{display:inline-block;padding:6px 0}
 .pa-note{color:var(--muted);font-size:13px;margin:16px 0}
+
+/* «Два столбца» (владелец, 17.12.2026: «исправь вёрстку» — иврит налезал на перевод): ивритский столбец не уже своего самого
+   длинного слова, перевод тогда сжимается; после макафа можно перенести (<wbr> в ReadingPage.tsx / ShacharitPage.tsx) */
+.sd-cols,.rd-cols{grid-template-columns:minmax(0,1fr) minmax(min-content,1fr)}
+.sd-cols:has(.sd-col-tr):has(.sd-col-gl),.rd-cols:has(.rd-col-tr):has(.rd-col-gl){grid-template-columns:minmax(0,1.2fr) minmax(min-content,1fr)}
+/* the sticky «☰ Разделы · ⚙» row covers the text across the whole width (the text runs to the screen's edge on a phone —
+   it showed at the sides and between the buttons) */
+@media screen{.rd-corner{border-image:linear-gradient(var(--paper) 0,var(--paper) 62%,transparent) fill 0 / 0 / 0 100vw}}
+/* the translation column: words without their own side padding — even spaces */
+.rd-cols .rd-col-l .rd-w,.sd-cols .sd-col-l .rd-w{padding-inline:0}
