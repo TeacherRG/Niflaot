@@ -699,6 +699,14 @@ function snakeLoop() {
     }, snakeDelay());
 }
 
+/** ✕ на карточке собранного слова: карточка уходит, змейка ждёт стрелку (владелец, 17.12.2026: «провести пальцем не помогает») */
+function closeSnakeCard() {
+    const wait = document.getElementById('snake-wait');
+    if (!wait) return;
+    wait.className = 'snk-wait';
+    wait.textContent = 'Press an arrow or swipe — the snake will start crawling';
+}
+
 function startSnakeIfWaiting() {
     if (gameState.snakeStarted) return;
     gameState.snakeStarted = true;
@@ -813,7 +821,7 @@ function openSnakeScreen() {
 
     // Свайп — по всему полю
     const board = el.querySelector('#snake-board');
-    const inPanel = (e) => e.target.closest && e.target.closest('#snake-words, #snake-wait');
+    const inPanel = (e) => e.target.closest && e.target.closest('#snake-words, .snk-wait-x, .snk-wait button');
     board.addEventListener('touchstart', (e) => {
         if (inPanel(e)) { gameState.snakeTouchStart = null; return; }
         if (e.touches.length > 0) gameState.snakeTouchStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
@@ -1186,7 +1194,7 @@ function renderSnakeUI() {
         const last = gameState.snakeHistory[gameState.snakeHistory.length - 1];
         if (gameState.snakeWaitText === 'done' && last) {
             wait.className = 'snk-wait done';
-            wait.innerHTML = `<p class="snw-label">✓ Word built</p>${snakeWordCard(last, true)}<p class="snk-wait-go">Press an arrow or swipe — next word</p>`;
+            wait.innerHTML = `<button class="snk-wait-x" onclick="closeSnakeCard()" aria-label="Close" title="Close">✕</button><p class="snw-label">✓ Word built</p>${snakeWordCard(last, true)}<p class="snk-wait-go">Press an arrow or swipe — next word</p>`;
         } else {
             wait.className = 'snk-wait';
             wait.textContent = 'Press an arrow or swipe — the snake will start crawling';

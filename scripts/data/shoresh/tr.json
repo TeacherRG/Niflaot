@@ -8266,5 +8266,9 @@
  "❌ Не совсем так. Правильный разбор:": {
   "de": "❌ Nicht ganz. Die richtige Zerlegung:",
   "en": "❌ Not quite. The correct breakdown:"
+ },
+ "Закрыть": {
+  "en": "Close",
+  "de": "Schließen"
  }
 }
