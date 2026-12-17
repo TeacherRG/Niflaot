@@ -6646,3 +6646,11 @@ html.ln-roots-on{overflow:hidden}
 .shacharit-page .sd-cols>.shacharit-line:not(.he),.shacharit-page .sd-cols .sd-col-tr,.shacharit-page .sd-cols .sd-col-gl,
 .rd-cols .rd-col-l,.rd-cols .rd-col-tr,.rd-cols .rd-col-gl{text-align:left;text-align-last:left}
 .sd-compass-btn>span{font-size:18px;line-height:1}
+/* аватарка (владелец, 17.12.2026): на кнопке аккаунта, в шапке «Аккаунта», выбор — сеткой */
+.acc-chip-av{font-size:18px;line-height:1}
+.acc-head-av{display:inline-grid;place-items:center;width:1.6em;height:1.6em;margin-inline-end:.35em;border-radius:50%;background:var(--tchelet-soft);border:2px solid var(--gold-line);font-size:.9em;vertical-align:middle}
+.acc-avatars{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px;margin:4px 0 8px}
+.acc-avatars button{display:grid;place-items:center;aspect-ratio:1;min-height:48px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font-size:26px;line-height:1;cursor:pointer;transition:transform .1s}
+.acc-avatars button:hover{border-color:var(--tchelet)}
+.acc-avatars button.on{border-color:var(--gold);background:var(--tchelet-soft);box-shadow:0 0 0 2px var(--gold);transform:scale(1.06)}
+@media (prefers-reduced-motion:reduce){.acc-avatars button{transition:none}}

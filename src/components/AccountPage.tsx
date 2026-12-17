@@ -34,6 +34,8 @@ import { TopBar } from './TopBar';
 import { trialEnd } from '../core/gate';
 import { inTelegram } from '../core/telegram';
 import { Colophon } from './Colophon';
+import { Icon } from './ui';
+import { AVATARS, setAvatar, useAvatar } from '../core/avatar';
 
 /** the server's error code → the text for the player */
 function useErr() {
@@ -579,6 +581,33 @@ export function SignInPage() {
   );
 }
 
+/** «Аватар» (owner, 17.12.2026): a sign of the set — on the account button at the top of every page; with an account — on all devices. */
+function HeadAvatar() {
+  const avatar = useAvatar();
+  return avatar ? <span className="acc-head-av" aria-hidden="true">{avatar}</span> : null;
+}
+
+function AvatarCard() {
+  const { t } = useI18n();
+  const avatar = useAvatar();
+  return (
+    <section className="acc-card acc-avatar">
+      <h2>{avatar || '🙂'} {t('acc.avatar')}</h2>
+      <div className="acc-avatars" role="radiogroup" aria-label={t('acc.avatar')}>
+        <button type="button" role="radio" aria-checked={!avatar} className={!avatar ? 'on' : ''} onClick={() => setAvatar('')} aria-label={t('acc.avatarNone')} title={t('acc.avatarNone')}>
+          <Icon name="user" size={22} />
+        </button>
+        {AVATARS.map((a) => (
+          <button key={a} type="button" role="radio" aria-checked={avatar === a} className={avatar === a ? 'on' : ''} onClick={() => setAvatar(a)}>
+            {a}
+          </button>
+        ))}
+      </div>
+      <p className="acc-note">{t('acc.avatarNote')}</p>
+    </section>
+  );
+}
+
 /** «Классы» are hidden for now (the server and `#/class/<id>` stay); true brings the section back to the profile. */
 const SHOW_CLASSES = false;
 
@@ -602,10 +631,14 @@ export function AccountPage() {
       <TopBar title={t('acc.title')} />
       <div className="wrap acc">
         <header className="partners-head">
-          <h1>{u?.nick ?? t('acc.title')}</h1>
+          <h1>
+            <HeadAvatar />
+            {u?.nick ?? t('acc.title')}
+          </h1>
           {u && <p>{u.email}</p>}
         </header>
         <main>
+          <AvatarCard />
           <ModeCard />
           <section className="acc-card">
             <h2>🔔 {t('push.title')}</h2>

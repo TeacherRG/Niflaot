@@ -6,11 +6,12 @@
  */
 
 /** the synced localStorage keys: exact names, and `niflaot:lesson:<slug>` */
-export const SYNC_KEYS = ['niflaot:daily', 'niflaot:tanakh-quiz', 'niflaot:hemshech', 'niflaot:nigun', 'niflaot:hemshech-done', 'niflaot:tanakh-done', 'niflaot:turim-done', 'niflaot:rambam-done', 'niflaot:tanya-done', 'niflaot:sofer-done', 'niflaot:psukim-done', 'niflaot:words', 'niflaot:halacha-words', 'niflaot:notes', 'niflaot:torah-words', 'niflaot:torah-read', 'niflaot:lashon', 'niflaot:zip', 'niflaot:patches', 'niflaot:study-days', 'niflaot:coins', 'niflaot:library', 'niflaot:chochma', 'niflaot:chochma-games', 'niflaot:push-want', 'niflaot:mode', 'niflaot:courses', 'niflaot:hebrew', 'niflaot:lang', 'niflaot:math-level'];
+export const SYNC_KEYS = ['niflaot:daily', 'niflaot:tanakh-quiz', 'niflaot:hemshech', 'niflaot:nigun', 'niflaot:hemshech-done', 'niflaot:tanakh-done', 'niflaot:turim-done', 'niflaot:rambam-done', 'niflaot:tanya-done', 'niflaot:sofer-done', 'niflaot:psukim-done', 'niflaot:words', 'niflaot:halacha-words', 'niflaot:notes', 'niflaot:torah-words', 'niflaot:torah-read', 'niflaot:lashon', 'niflaot:zip', 'niflaot:patches', 'niflaot:study-days', 'niflaot:coins', 'niflaot:library', 'niflaot:chochma', 'niflaot:chochma-games', 'niflaot:push-want', 'niflaot:mode', 'niflaot:courses', 'niflaot:hebrew', 'niflaot:lang', 'niflaot:math-level', 'niflaot:avatar'];
 export const LESSON_PREFIX = 'niflaot:lesson:';
 export const isSynced = (k: string) => SYNC_KEYS.includes(k) || k.startsWith(LESSON_PREFIX);
 
 import { mergeCoinStores, normCoins } from './coinsRules';
+import { mergeAvatar } from './avatarRules';
 import { mergeLibrary, normStore as normLibrary } from './library';
 import { mergeChochma, normStore as normChochma } from './chochmaStore';
 import { mergePractice, normPractice } from './chochmaGames';
@@ -209,6 +210,7 @@ export function mergeSnapshots(local: Snapshot, remote: Snapshot): Snapshot {
     else if (k === 'niflaot:chochma') out[k] = JSON.stringify(mergeChochma(normChochma(parse(a)), normChochma(parse(b))));
     else if (k === 'niflaot:chochma-games') out[k] = JSON.stringify(mergePractice(normPractice(parse(a)), normPractice(parse(b))));
     else if (k === 'niflaot:push-want') out[k] = mergePushWant(a, b);
+    else if (k === 'niflaot:avatar') out[k] = mergeAvatar(a, b);
     else if (k === 'niflaot:tanakh-done' || k === 'niflaot:hemshech-done' || k === 'niflaot:turim-done' || k === 'niflaot:rambam-done' || k === 'niflaot:tanya-done' || k === 'niflaot:sofer-done' || k === 'niflaot:psukim-done') out[k] = mergeDone(a, b);
     else out[k] = a;
   }

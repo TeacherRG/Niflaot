@@ -12,6 +12,7 @@ import type { MessageKey } from '../i18n/locales/ru';
 import { NIFLAOT_MARK } from '../core/partners';
 import { HebrewDay } from './HebrewDay';
 import { useHabit } from '../core/habit';
+import { useAvatar } from '../core/avatar';
 import { findLesson } from '../lessons';
 
 /** One button showing the current language; opens a list of all languages in their own names. */
@@ -72,6 +73,7 @@ function AccountChip() {
   }, []);
   const nick = me?.user.nick ?? (token || mail ? undefined : t('acc.title'));
   const h = useHabit();
+  const avatar = useAvatar();
   // the study streak by the avatar: lit — studied today; dim — the streak still holds, today not yet; out — broken / not started
   const state = h.today ? 'on' : h.streak > 0 ? 'wait' : 'out';
   const streak = h.streak > 0 ? t('habit.streak', { n: h.streak }) : '';
@@ -83,7 +85,7 @@ function AccountChip() {
         <Flame />
         {h.streak > 0 && <b>{h.streak}</b>}
       </span>
-      <Icon name="user" size={18} />
+      {avatar ? <span className="acc-chip-av" aria-hidden="true">{avatar}</span> : <Icon name="user" size={18} />}
       <span className="acc-chip-name">{token ? (nick ?? '…') : t('acc.chipGuest')}</span>
     </a>
   );
