@@ -4,7 +4,7 @@
  * (`useRoom` в src/core/liveDuel.ts), как и id игрока и имя.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { again, chainDuelView, join, newChainDuel, pick, react, ready, tick, type ChainDuel, type ChainDuelView } from './chainDuel';
+import { again, chainDuelView, join, newChainDuel, pick, react, ready, start, tick, type ChainDuel, type ChainDuelView } from './chainDuel';
 import type { ChainLang } from './chainLists';
 import { duelOnline, useRoom } from './liveDuel';
 import { readJSON as read, writeJSON as write } from './storage';
@@ -42,6 +42,7 @@ export function useLocalChain(list: string, part: number, lang: ChainLang, names
     const now = Date.now();
     const d = newChainDuel('LOCAL', lang, list, part, now, Math.random, solo);
     names.forEach((n, k) => join(d, LOCAL_PIDS[k], n, now));
+    start(d, LOCAL_PIDS[0], now);
     duel.current = d;
     bump();
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -19,6 +19,8 @@ export interface QuizQuestion {
   ex?: string;
   /** день отрывка (YYYY-MM-DD): до него вопрос в игру не берётся */
   d?: string;
+  /** номер вопроса в колоде (открытой на сегодня) — по нему телефон игрока показывает вопрос на своём языке */
+  k?: number;
 }
 
 /** Колода на одном языке — файл сайта `/quiz/<язык>/<id>.json` (собирает scripts/prerender.ts из src/core/quizDecks.ts). */
@@ -60,8 +62,9 @@ export function validDeck(x: unknown): QuizDeck | null {
     if (!Number.isInteger(q.a) || q.a < 0 || q.a >= q.o.length) return null;
     if (q.ex !== undefined && !str(q.ex, 200)) return null;
     if (q.d !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(q.d)) return null;
+    if (q.k !== undefined && (!Number.isInteger(q.k) || q.k < 0 || q.k >= MAX_QUESTIONS)) return null;
   }
-  return { id: d.id, title: d.title, questions: d.questions.map(({ q, o, a, ex, d }) => ({ q, o, a, ...(ex ? { ex } : {}), ...(d ? { d } : {}) })) };
+  return { id: d.id, title: d.title, questions: d.questions.map(({ q, o, a, ex, d, k }) => ({ q, o, a, ...(ex ? { ex } : {}), ...(d ? { d } : {}), ...(k !== undefined ? { k } : {})})) };
 }
 
 /**
@@ -202,7 +205,9 @@ export interface View {
   /** номер вопроса (с 0) и всего */
   i: number;
   n: number;
-  q?: { q: string; o: string[]; deadline: number };
+  q?: { q: string; o: string[]; deadline: number; k?: number };
+  /** колода — чтобы телефон игрока взял вопрос на своём языке */
+  deck?: string;
   /** после вопроса: верный вариант, сколько выбрали каждый, пояснение */
   reveal?: { a: number; counts: number[]; ex?: string };
   /** игроков и сколько уже ответили */
@@ -227,6 +232,7 @@ export function view(r: Room, now: number, pid?: string): View {
     phase: r.phase,
     code: r.code,
     title: r.deck.title,
+    deck: r.deck.id,
     lang: r.lang,
     i: r.i,
     n: r.qs.length,
@@ -236,7 +242,7 @@ export function view(r: Room, now: number, pid?: string): View {
     top: r.phase === 'reveal' || r.phase === 'final' ? ranked.slice(0, 10).map(([, p]) => ({ name: p.name, score: p.score })) : [],
     now,
   };
-  if (open) v.q = { q: q.q, o: q.o, deadline: r.deadline };
+  if (open) v.q = { q: q.q, o: q.o, deadline: r.deadline, ...(q.k !== undefined ? { k: q.k } : {}) };
   if (r.phase === 'reveal') {
     const counts = q.o.map(() => 0);
     for (const p of Object.values(r.players)) if (p.ans[r.i]) counts[p.ans[r.i][0]]++;
@@ -250,4 +256,12 @@ export function view(r: Room, now: number, pid?: string): View {
     if (r.phase === 'reveal') v.me.got = a ? a[1] : 0;
   }
   return v;
+}
+
+/** Вид игрока — на языке его телефона: вопрос, варианты и пояснение — из колоды на его языке (колоды на ru/en/de
+ * одинаковы по порядку; владелец, 16.12.2026: «приглашение не должно влиять на язык»). Не та колода — как прислано. */
+export function localQuizView(v: View, deck: QuizDeck | null): View {
+  const x = deck && v.q?.k !== undefined ? deck.questions[v.q.k] : undefined;
+  if (!x || !v.q || x.o.length !== v.q.o.length || (v.reveal && x.a !== v.reveal.a)) return v;
+  return { ...v, q: { ...v.q, q: x.q, o: x.o }, ...(v.reveal ? { reveal: { ...v.reveal, ex: x.ex } } : {}) };
 }

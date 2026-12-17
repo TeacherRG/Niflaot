@@ -230,7 +230,7 @@ for (const prayer of PRAYERS) {
   const siddur = JSON.parse(readFileSync(new URL(`../public/reading/siddur/${prayer}-he.json`, import.meta.url), 'utf8')) as {
     sections: { title: string; lines: string[] }[];
   };
-  if (siddur.sections.length < (prayer === 'shacharit' ? 10 : prayer === 'chanukah' ? 1 : prayer === 'rabbeinu-tam' ? 2 : prayer === 'tefilat-haderech' || prayer === 'geula' ? 1 : prayer === 'kids' ? 4 : prayer === 'havdalah' ? 2 : 3)) errors.push(`${prayer}: ${siddur.sections.length} разделов`);
+  if (siddur.sections.length < (prayer === 'shacharit' ? 10 : prayer === 'chanukah' ? 1 : prayer === 'rabbeinu-tam' ? 2 : prayer === 'tefilat-haderech' || prayer === 'geula' ? 1 : prayer === 'kids' ? 4 : prayer === 'havdalah' ? 2 : prayer === 'kiddush-levana' ? 8 : 3)) errors.push(`${prayer}: ${siddur.sections.length} разделов`);
   siddurSections.push(`${prayer} ${siddur.sections.length}`);
   for (const sec of siddur.sections)
     for (const raw of sec.lines) {
@@ -310,13 +310,13 @@ for (const [w, want, pron] of sefSample) if (translitSiddurToken(w, 'ru', pron) 
 
 // пословный перевод сидура (`src/core/siddurGloss.ts`, немецкий и украинский): у каждого слова разделов с переводом — значение, Имена — G-tt / Б-г
 let glossed = 0;
-for (const [prayer, files] of [...Object.entries(GLOSS.de), ...Object.entries(GLOSS.uk)]) {
+for (const [prayer, files] of [...Object.entries(GLOSS.de), ...Object.entries(GLOSS.uk), ...Object.entries(GLOSS.ru), ...Object.entries(GLOSS.en)]) {
   const siddur = JSON.parse(readFileSync(new URL(`../public/reading/siddur/${prayer}-he.json`, import.meta.url), 'utf8')) as {
     sections: { key: string; lines: string[] }[];
   };
   for (const file of files ?? []) {
     const glossary = JSON.parse(readFileSync(new URL(`../public${file.url}`, import.meta.url), 'utf8')) as Record<string, string>;
-    for (const [k, v] of Object.entries(glossary)) if (/\bGott\b|Götter|(^|[^А-Яа-яІіЇїЄєҐґ'-])(Бог|Господ)/.test(v)) errors.push(`${file.url}: ${k} — «${v}» (Имена — G-tt, Б-г, Г-сподь)`);
+    for (const [k, v] of Object.entries(glossary)) if (/\bGott\b|Götter|\bGod\b|\bLord\b|(^|[^А-Яа-яІіЇїЄєҐґЁё'-])(Бог|Господ)/.test(v)) errors.push(`${file.url}: ${k} — «${v}» (Имена — G-tt, Б-г, Г-сподь)`);
     const missing = new Set<string>();
     const used = new Set<string>();
     for (const sec of siddur.sections) {

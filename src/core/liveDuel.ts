@@ -4,7 +4,7 @@
  * по коду комнаты: перезагрузка возвращает в ту же игру.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { again, answer, duelView, join, newDuel, react, ready, tick, type Duel, type DuelView } from './duel';
+import { again, answer, duelView, join, newDuel, react, ready, start, tick, type Duel, type DuelView } from './duel';
 import { validDeck, type QuizDeck } from './quizGame';
 import type { DeckInfo } from './quizDecks';
 import { readJSON as read, writeJSON as write } from './storage';
@@ -138,6 +138,7 @@ export function useLocalDuel(deck: QuizDeck | null, names: string[], solo: boole
     const now = Date.now();
     const d = newDuel('LOCAL', '', deck, now, Math.random, solo);
     names.forEach((n, k) => join(d, LOCAL_PIDS[k], n, now));
+    start(d, LOCAL_PIDS[0], now);
     duel.current = d;
     bump();
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -11,9 +11,9 @@ import type { Prayer } from './siddur';
 export type GlossFile = { url: string; sections?: string[] };
 
 export const GLOSS: Record<GlossLang, Partial<Record<Prayer, GlossFile[]>>> = {
-  // русского и английского пословного у сидура нет (они есть у письма Рамбана)
-  ru: {},
-  en: {},
+  // русский и английский пословный у сидура — пока чтение Торы и Кидуш Левана (владелец, 16.12.2026: «переводы добавить»)
+  ru: { 'kiddush-levana': [{ url: '/reading/siddur/kiddush-levana-ru.json' }] },
+  en: { 'kiddush-levana': [{ url: '/reading/siddur/kiddush-levana-en.json' }] },
   de: {
     shacharit: [
       { url: '/reading/siddur/morning-blessings-de.json', sections: ['Shacharit/Upon Arising', 'Shacharit/Morning Blessings'] },
@@ -46,6 +46,7 @@ export const GLOSS: Record<GlossLang, Partial<Record<Prayer, GlossFile[]>>> = {
     geula: [{ url: '/reading/siddur/geula-de.json' }],
     // Авдала и «Ве-йитен леха» (12.12.2026; написан Claude — не проверено носителем языка)
     havdalah: [{ url: '/reading/siddur/havdalah-de.json' }],
+    'kiddush-levana': [{ url: '/reading/siddur/kiddush-levana-de.json' }],
   },
   uk: {
     // Шахарит — от «Модэ ани» до благословений Шма (владелец, 30.11.2026), потом — весь
@@ -77,6 +78,7 @@ export const GLOSS: Record<GlossLang, Partial<Record<Prayer, GlossFile[]>>> = {
     geula: [{ url: '/reading/siddur/geula-uk.json' }],
     // Авдала и «Ве-йитен леха» (12.12.2026; написан Claude — не проверено носителем языка)
     havdalah: [{ url: '/reading/siddur/havdalah-uk.json' }],
+    'kiddush-levana': [{ url: '/reading/siddur/kiddush-levana-uk.json' }],
   },
 };
 

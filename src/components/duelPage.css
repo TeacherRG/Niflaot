@@ -252,3 +252,16 @@ html:has(.duel-board.two) .duel { height: calc(100svh - 56px); min-height: 0; }
 .duel-table-who small { font-weight: 400; color: var(--muted); }
 .duel-table li > b { font-size: 1.5rem; color: var(--tchelet-deep); }
 .duel-table-r { grid-column: 1 / -1; color: var(--muted); font-size: 13px; }
+
+/* ───── с друзьями: лобби и полоса друзей (владелец, 16.12.2026: «игры не только на двоих») ───── */
+.duel-lobby { padding: 12px 16px 16px; text-align: center; background: var(--tchelet-soft); border-bottom: 3px solid var(--gold); }
+.duel-lobby-n { margin: 0 0 8px; font-weight: 600; }
+.duel-lobby-list { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.duel-lobby-list li { padding: 6px 12px; border-radius: 999px; background: var(--card, #fff); border: 1px solid var(--line-soft, #ddd); }
+.duel-lobby-list li.mine { border-color: var(--gold); font-weight: 600; }
+.duel-friends { flex: 0 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; border-bottom: 3px solid var(--gold); }
+.duel-friends > .duel-them { border-bottom: 0; border-inline-end: 1px solid var(--line-soft, #ddd); padding: 8px 10px; }
+.duel-friends > .duel-them .duel-bar { font-size: .9rem; }
+.duel-friends > .duel-them .duel-them-state { min-height: 40px; font-size: .95rem; }
+.duel-friends > .duel-them .duel-them-pick { font-size: 1rem; }
+@media (max-width: 640px) { .duel-friends { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); } }

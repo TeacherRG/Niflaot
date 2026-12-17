@@ -1,5 +1,5 @@
 /**
- * «Цепочка вдвоём» (src/core/chainDuel.ts — правила): комната — Durable Object ChainRoom, по одному на код, два места,
+ * «Цепочка вдвоём» (src/core/chainDuel.ts — правила): комната — Durable Object ChainRoom, по одному на код, до MAX_SEATS мест,
  * как у «Правды или лжи» (./duel.ts). Цепочка — из списков сайта (src/core/chainLists.ts, собраны в воркер), не из
  * запроса; какая плитка чужая — знает только комната. Через ROOM_TTL комната стирает всё.
  *
@@ -17,6 +17,7 @@ import {
   pick,
   react,
   ready,
+  start,
   tick,
   validCode,
   validLang,
@@ -117,7 +118,8 @@ export class ChainRoom extends DurableObject<ChainEnv> {
       if (res === 'same') return this.broadcast();
       if (res !== 'ok') ws.send(JSON.stringify({ error: res }));
       changed = res === 'ok';
-    } else if (m.t === 'pick') changed = !!pick(d, pid, m.k, now);
+    } else if (m.t === 'start') changed = start(d, pid, now);
+    else if (m.t === 'pick') changed = !!pick(d, pid, m.k, now);
     else if (m.t === 'ready') changed = ready(d, pid, now);
     else if (m.t === 'again') changed = again(d, pid, now);
     else if (m.t === 'react') {

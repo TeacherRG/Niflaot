@@ -365,6 +365,7 @@ export function Panels() {
                   {link('#/reading/siddur/mincha', num('מ', true), t('reading.mincha'))}
                   {link('#/reading/siddur/maariv', num('ע', true), t('reading.maariv'))}
                   {link('#/reading/siddur/havdalah', num('ה', true), t('reading.havdalah'))}
+                  {link('#/reading/siddur/kiddush-levana', num('ל', true), t('reading.kiddushLevana'))}
                   {link('#/reading/siddur/bedtime', num('ל', true), t('reading.bedtime'))}
                   {link('#/reading/siddur/tefilat-haderech', num('ד', true), t('reading.derech'))}
                   {link('#/reading/siddur/birkat-hamazon', num('ב', true), t('reading.birkat'))}

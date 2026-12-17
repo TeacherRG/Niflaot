@@ -90,7 +90,7 @@ export const DREIDEL: SeoText & { letters: Record<'nun' | 'gimel' | 'hei' | 'shi
   },
 };
 
-export const SIDDUR: SeoText & { prayersH: T; prayer: Record<'shacharit' | 'hallel' | 'rabbeinu-tam' | 'musaf' | 'chanukah' | 'mincha' | 'maariv' | 'havdalah' | 'bedtime' | 'tefilat-haderech' | 'birkat-hamazon' | 'geula' | 'beginners' | 'kids', T> } = {
+export const SIDDUR: SeoText & { prayersH: T; prayer: Record<'shacharit' | 'hallel' | 'rabbeinu-tam' | 'musaf' | 'chanukah' | 'mincha' | 'maariv' | 'havdalah' | 'kiddush-levana' | 'bedtime' | 'tefilat-haderech' | 'birkat-hamazon' | 'geula' | 'beginners' | 'kids', T> } = {
   title: {
     ru: 'Сидур онлайн с транслитом и переводом — нусах Хабад',
     en: 'Siddur online with transliteration and translation — Chabad',
@@ -138,6 +138,7 @@ export const SIDDUR: SeoText & { prayersH: T; prayer: Record<'shacharit' | 'hall
     'rabbeinu-tam': { ru: 'Тфилин Рабейну Там — после Шахарита', en: 'Rabbeinu Tam tefillin — after Shacharit', de: 'Tefillin nach Rabbenu Tam — nach Schacharit' },
     musaf: { ru: 'Мусаф Рош ходеш — после Шахарита', en: 'Musaf of Rosh Chodesh — after Shacharit', de: 'Mussaf für Rosch Chodesch — nach Schacharit' },
     chanukah: { ru: 'Зажигание ханукальных свечей — благословения и «Ґа-нерот галалу»', en: 'Lighting the Chanukah candles — the blessings and Haneirot Halalu', de: 'Anzünden der Chanukka-Lichter — die Segenssprüche und «Ha-Nerot Halalu»' },
+    'kiddush-levana': { ru: 'Кидуш Левана — благословение на новую луну', en: 'Kiddush Levanah — the blessing over the new moon', de: 'Kiddusch Lewana — der Segen über den neuen Mond' },
     'tefilat-haderech': { ru: 'Тфилат ґа-дерех — молитва в дорогу', en: "Tefilat HaDerech — the Traveler's Prayer", de: 'Tefilat ha-Derech — das Reisegebet' },
     havdalah: { ru: 'Авдала и «Ве-йитен леха» — на исходе Шабата', en: 'Havdalah and Veyiten Lecha — at the end of Shabbat', de: 'Hawdala und «We-jiten lecha» — am Ausgang des Schabbats' },
     geula: { ru: 'Благословения при раскрытии Машиаха', en: 'Blessings upon the revelation of Moshiach', de: 'Segenssprüche bei der Offenbarung des Moschiach' },

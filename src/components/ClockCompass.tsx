@@ -119,7 +119,9 @@ export function ClockCompass({ open, spot, now, start = 'jer' }: { open: boolean
             {below ? t('cmp.below') : t('cmp.moonLine', { dir: dir(moon.azimuth), deg: deg(moon.azimuth), alt: Math.round(moon.altitude) })} ·{' '}
             {t('cmp.illum', { n: Math.round(lit * 100) })}
           </p>
-          <p className="cmp-kl">{klLine}</p>
+          <p className="cmp-kl">
+            {klLine} <a href="#/reading/siddur/kiddush-levana">{t('reading.kiddushLevana')} →</a>
+          </p>
           <p className="clk-note">{t('cmp.klNote')}</p>
         </>
       )}

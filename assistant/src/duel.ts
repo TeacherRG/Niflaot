@@ -1,5 +1,5 @@
 /**
- * «Правда или ложь» вдвоём (src/core/duel.ts — правила): комната — Durable Object DuelRoom, по одному на код, два места.
+ * «Правда или ложь» вдвоём (src/core/duel.ts — правила): комната — Durable Object DuelRoom, по одному на код, до MAX_SEATS мест; начинает первый.
  * Оба игрока подключаются по WebSocket (hibernation); что правда — знает только комната и открывает после ответов.
  * Через ROOM_TTL комната закрывает соединения и стирает всё — имена нигде не остаются.
  *
@@ -20,6 +20,7 @@ import {
   opened,
   react,
   ready,
+  start,
   tick,
   validCode,
   validDeck,
@@ -124,7 +125,8 @@ export class DuelRoom extends DurableObject<DuelEnv> {
       if (res === 'same') return this.broadcast();
       if (res !== 'ok') ws.send(JSON.stringify({ error: res }));
       changed = res === 'ok';
-    } else if (m.t === 'answer') changed = answer(d, pid, m.i, m.v, now);
+    } else if (m.t === 'start') changed = start(d, pid, now);
+    else if (m.t === 'answer') changed = answer(d, pid, m.i, m.v, now);
     else if (m.t === 'next') changed = ready(d, pid, m.i, now);
     else if (m.t === 'again') changed = again(d, pid, now);
     else if (m.t === 'react') {

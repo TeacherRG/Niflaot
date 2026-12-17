@@ -6,7 +6,9 @@ import { QrCode } from './QrCode';
 import { HebrewRuns } from './Hebrew';
 import { useMode } from '../core/mode';
 import { routeLink, SITE_HOST } from '../core/site';
-import { GAME_SIZES, validCode, type View } from '../core/quizGame';
+import { GAME_SIZES, localQuizView, validCode, type QuizDeck, type View } from '../core/quizGame';
+import { loadDeck } from '../core/liveDuel';
+import { contentLang } from './DuelParts';
 import type { DeckInfo, DeckKind, QuizLang } from '../core/quizDecks';
 import { createRoom, hostKey, loadDecks, playerId, quizAvailable, rememberName, useCountdown, useRoom } from '../core/liveQuiz';
 import { markStudied } from '../core/habit';
@@ -377,14 +379,14 @@ function Options({ v, pick, onPick, big }: { v: View; pick?: number; onPick?: (k
 }
 
 function Host({ code }: { code: string }) {
-  const { t, locale } = useI18n();
+  const { t } = useI18n();
   const key = hostKey(code);
   const { view: v, status, send, offset } = useRoom(code, `role=host&key=${encodeURIComponent(key ?? '')}`);
   const left = useCountdown(v?.phase === 'question' ? v.q?.deadline : undefined, offset);
   if (!key) return <p className="quiz-note">{t('lq.notHost')}</p>;
   const cmd = (c: string) => send({ t: 'cmd', cmd: c });
   if (!v) return <Connection status={status} />;
-  const link = routeLink(`quiz/${code}`, 'quiz', locale);
+  const link = routeLink(`quiz/${code}`, 'quiz');
   return (
     <div className="quiz-screen" lang={v.lang}>
       <Connection status={status} />
@@ -448,11 +450,26 @@ function Host({ code }: { code: string }) {
 }
 
 function Player({ code }: { code: string }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const me = useMemo(() => playerId(code), [code]);
   const [name, setName] = useState(me.name);
   const [joined, setJoined] = useState(false);
-  const { view: v, status, error, send } = useRoom(code, `role=player&pid=${me.pid}`);
+  const { view: raw, status, error, send } = useRoom(code, `role=player&pid=${me.pid}`);
+  // the host's screen may be in another language: on my phone — the question in mine (owner, 16.12.2026)
+  const lang = contentLang(locale);
+  const [deck, setDeck] = useState<QuizDeck | null>(null);
+  const deckId = raw?.deck;
+  const other = !!raw && raw.lang !== lang;
+  useEffect(() => {
+    if (!deckId || !other) return setDeck(null);
+    let live = true;
+    loadDeck(deckId, lang).then((d) => live && setDeck(d), () => {});
+    return () => {
+      live = false;
+    };
+  }, [deckId, lang, other]);
+  const v = raw && deck && deck.id === raw.deck ? localQuizView(raw, deck) : raw;
+  const shownLang = raw && deck && v !== raw ? lang : raw?.lang;
   const inGame = !!v?.me;
   // back in the same room (a reload): the server knows the player — say hello again with the same name
   useEffect(() => {
@@ -488,7 +505,7 @@ function Player({ code }: { code: string }) {
     );
   const m = v.me;
   return (
-    <div className="quiz-screen" lang={v.lang}>
+    <div className="quiz-screen" lang={shownLang}>
       <Connection status={status} error={error} />
       <p className="quiz-me">
         <b>{m.name}</b> · {t('lq.score', { n: m.score })}
