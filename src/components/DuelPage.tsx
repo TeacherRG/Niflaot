@@ -230,6 +230,10 @@ function Half({ v, offset, act, local, flip, sound = true, keys }: HalfProps) {
   const card = useRef<HTMLDivElement>(null);
   const [picked, setPicked] = useState<{ i: number; v: boolean } | null>(null);
   const [streak, setStreak] = useState(0);
+  // how each statement went for me: the dots of the progress row are coloured by it
+  const [marks, setMarks] = useState<('ok' | 'bad' | 'late')[]>([]);
+  // alone or online — the half is the whole screen: a big card, big buttons at the thumb, the tally
+  const full = !local;
   const say = (fx: Parameters<typeof sfx>[0]) => sound && sfx(fx);
 
   // the countdown before a statement: a tick a second, «go» when it opens
@@ -262,13 +266,25 @@ function Half({ v, offset, act, local, flip, sound = true, keys }: HalfProps) {
     const right = me.pick === v.reveal.t;
     const next = right ? streak + 1 : 0;
     setStreak(next);
+    setMarks((m) => {
+      const c = m.slice();
+      c[v.i] = me.pick === undefined ? 'late' : right ? 'ok' : 'bad';
+      return c;
+    });
     if (me.pick !== undefined && sound) feedback(right ? (next >= 3 ? 'combo' : 'right') : 'wrong', next, card.current);
     else if (me.pick !== undefined) flash(card.current, right ? 'right' : 'wrong');
     if (right) markStudied();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [v.phase, v.i, v.reveal, me.pick]);
   // a new game — the streak from nothing
-  useEffect(() => setStreak(0), [v.game]);
+  useEffect(() => {
+    setStreak(0);
+    setMarks([]);
+  }, [v.game]);
+  const rights = marks.filter((x) => x === 'ok').length;
+  const misses = marks.filter((x) => x && x !== 'ok').length;
+  // online with friends: everybody's score in one row, the leader first
+  const ranks = !local && v.others.length > 0 ? [{ ...me, mine: true }, ...v.others.map((o) => ({ ...o, mine: false }))].sort((x, y) => y.score - x.score) : null;
 
   const answer = (x: boolean) => {
     setPicked({ i: v.i, v: x });
@@ -290,7 +306,7 @@ function Half({ v, offset, act, local, flip, sound = true, keys }: HalfProps) {
   });
 
   return (
-    <section className={'duel-half' + (flip ? ' flip' : '')}>
+    <section className={'duel-half' + (flip ? ' flip' : '') + (full ? ' full' : '')}>
       <header className="duel-bar">
         <span className="duel-me">
           {me.name} <b className="num duel-score">{score}</b>
@@ -311,9 +327,29 @@ function Half({ v, offset, act, local, flip, sound = true, keys }: HalfProps) {
       {v.n > 0 && v.phase !== 'final' && (
         <div className="duel-dots-row" aria-hidden="true">
           {Array.from({ length: v.n }, (_, k) => (
-            <i key={k} className={k < v.i ? 'past' : k === v.i ? 'now' : ''} />
+            <i key={k} className={(k < v.i || (k === v.i && v.phase === 'reveal')) && marks[k] ? marks[k] : k < v.i ? 'past' : k === v.i ? 'now' : ''} />
           ))}
         </div>
+      )}
+      {full && v.phase !== 'final' && (
+        <div className="duel-info">
+          {v.title && <span className="duel-topic">{v.title}</span>}
+          <span className="duel-tally num" aria-label={`${t('duel.right')} ${rights}, ${t('duel.wrong')} ${misses}`}>
+            <span className="yes">✓ {rights}</span>
+            <span className="no">✗ {misses}</span>
+          </span>
+        </div>
+      )}
+      {ranks && v.phase !== 'final' && (
+        <ol className="duel-ranks">
+          {ranks.map((p, k) => (
+            <li key={k} className={p.mine ? 'mine' : ''}>
+              <span aria-hidden="true">{k < 3 ? ['🥇', '🥈', '🥉'][k] : k + 1}</span>
+              <span className="duel-ranks-n">{p.name}</span>
+              <b className="num">{p.score}</b>
+            </li>
+          ))}
+        </ol>
       )}
       {st && v.phase !== 'final' && (
         before ? (
@@ -347,11 +383,11 @@ function Half({ v, offset, act, local, flip, sound = true, keys }: HalfProps) {
       {v.phase === 'question' && !before && (
         <div className="duel-buttons">
           <button type="button" className={'duel-tf yes' + (mine === true ? ' chosen' : mine === false ? ' dim' : '')} disabled={mine !== undefined} onClick={() => answer(true)}>
-            ✓ {t('duel.true')}
+            <span className="duel-tf-i" aria-hidden="true">✓</span> {t('duel.true')}
             {keys && <kbd className="duel-key">{keys.label[0]}</kbd>}
           </button>
           <button type="button" className={'duel-tf no' + (mine === false ? ' chosen' : mine === true ? ' dim' : '')} disabled={mine !== undefined} onClick={() => answer(false)}>
-            ✗ {t('duel.false')}
+            <span className="duel-tf-i" aria-hidden="true">✗</span> {t('duel.false')}
             {keys && <kbd className="duel-key">{keys.label[1]}</kbd>}
           </button>
           {mine !== undefined && <p className="duel-wait">{local || !v.them ? t('duel.answeredMe') : t('duel.waitThem')}</p>}
@@ -371,6 +407,7 @@ function Reveal({ v, act, me }: { v: DuelView; act: HalfProps['act']; me: SeatVi
   return (
     <div className={'duel-reveal ' + (me.pick === undefined ? 'late' : right ? 'ok' : 'bad')}>
       <p className="duel-verdict">
+        <span className="duel-verdict-i" aria-hidden="true">{me.pick === undefined ? '⏱' : right ? '✓' : '✗'}</span>
         <b>{me.pick === undefined ? t('duel.late') : right ? t('duel.right') : t('duel.wrong')}</b>
       </p>
       {!r.t && (

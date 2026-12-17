@@ -265,3 +265,65 @@ html:has(.duel-board.two) .duel { height: calc(100svh - 56px); min-height: 0; }
 .duel-friends > .duel-them .duel-them-state { min-height: 40px; font-size: .95rem; }
 .duel-friends > .duel-them .duel-them-pick { font-size: 1rem; }
 @media (max-width: 640px) { .duel-friends { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); } }
+
+/* ───── одному и с друзьями онлайн: своя половина — весь экран (владелец, 17.12.2026: «пустой экран большая часть — увеличить
+   кнопки, добавить информации»): карточка растягивается и крупнее, кнопки «Правда / Ложь» — большие, внизу под пальцем;
+   строка темы и счёт ✓ / ✗, точки 10 утверждений — зелёные и красные по ответам; онлайн — счёт всех игроков ───── */
+.duel-dots-row i.ok { background: var(--ok-deep, #2a7448); }
+.duel-dots-row i.bad { background: var(--bad-deep, #b23b2e); }
+.duel-dots-row i.late { background: var(--muted, #888); }
+.duel-half.full { padding-bottom: max(16px, env(safe-area-inset-bottom)); gap: 12px; }
+.duel-half.full .duel-dots-row { gap: 6px; }
+.duel-half.full .duel-dots-row i { flex: 1; max-width: 44px; height: 8px; border-radius: 4px; }
+.duel-info { display: flex; align-items: center; gap: 10px; font-size: .9rem; color: var(--muted); }
+.duel-topic { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.duel-tally { display: flex; gap: 10px; margin-inline-start: auto; font-weight: 700; font-size: 1rem; }
+.duel-tally .yes { color: var(--ok-deep, #2a7448); }
+.duel-tally .no { color: var(--bad-deep, #b23b2e); }
+.duel-ranks { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.duel-ranks li { flex: none; display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--plain, #fff); border: 1.5px solid var(--line-soft, #dcd6c8); font-size: .95rem; }
+.duel-ranks li.mine { border-color: var(--gold-deep, #b08a2e); background: color-mix(in srgb, var(--gold, #c9a227) 16%, var(--plain, #fff)); font-weight: 600; }
+.duel-ranks-n { max-width: 9em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.duel-ranks b { color: var(--tchelet-deep); }
+
+.duel-half.full .duel-countdown { flex: 1 1 auto; align-content: center; }
+.duel-half.full .duel-countdown b { font-size: 8rem; }
+.duel-half.full .duel-card { flex: 1 1 auto; min-height: 220px; display: flex; flex-direction: column; justify-content: center; padding: 28px 20px; border-width: 2px; border-radius: 24px; }
+.duel-half.full .duel-q { font-size: 1.3rem; margin: 0 0 18px; }
+.duel-half.full .duel-among { font-size: 1rem; }
+.duel-half.full .duel-o { font-size: clamp(1.7rem, 7vw, 2.6rem); line-height: 1.25; overflow-wrap: anywhere; }
+.duel-half.full .duel-o .duel-stamp { display: block; width: fit-content; margin: 18px auto 0; font-size: 1.3rem; padding: 4px 16px; border-width: 3px; }
+.duel-half.full .duel-fly { font-size: 3rem; }
+
+.duel-half.full .duel-buttons { gap: 14px; }
+.duel-half.full .duel-tf { min-height: clamp(110px, 17svh, 160px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 22px; font-size: 1.5rem; box-shadow: 0 6px 0 rgb(0 0 0 / .2); }
+.duel-half.full .duel-tf:active { transform: translateY(5px); box-shadow: 0 1px 0 rgb(0 0 0 / .2); }
+.duel-half.full .duel-tf-i { font-size: 2.6rem; line-height: 1; }
+.duel-half.full .duel-wait { margin: 2px 0 0; }
+
+/* после ответа: итог — крупно, пояснение, «Дальше» — во всю ширину внизу, на месте кнопок */
+.duel-half.full .duel-reveal { flex-direction: column; align-items: stretch; gap: 10px; padding: 16px; border-radius: 22px; }
+.duel-half.full .duel-reveal .duel-verdict { justify-content: center; font-size: 1.6rem; }
+.duel-verdict-i { display: none; }
+.duel-half.full .duel-verdict-i { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; color: #fff; background: var(--muted, #888); font-size: 1.1rem; }
+.duel-half.full .duel-reveal.ok .duel-verdict-i { background: var(--ok-deep, #2a7448); }
+.duel-half.full .duel-reveal.bad .duel-verdict-i { background: var(--bad-deep, #b23b2e); }
+.duel-half.full .duel-reveal .duel-truth { font-size: 1.1rem; }
+.duel-half.full .duel-reveal .duel-ex { font-size: .95rem; }
+.duel-half.full .duel-reveal .btn { order: 3; width: 100%; min-height: 64px; font-size: 1.3rem; border-radius: 18px; }
+.duel-half.full .duel-final { flex: 1 1 auto; align-content: center; }
+
+/* телефон боком — карточка и кнопки ниже, чтобы всё вошло */
+@media (orientation: landscape) and (max-height: 560px) {
+  .duel-half.full .duel-card { min-height: 120px; padding: 14px; }
+  .duel-half.full .duel-o { font-size: 1.6rem; }
+  .duel-half.full .duel-tf { min-height: 64px; flex-direction: row; font-size: 1.25rem; }
+  .duel-half.full .duel-tf-i { font-size: 1.5rem; }
+  .duel-half.full .duel-countdown b { font-size: 4rem; }
+}
+/* отступ под 🔊 — только у строки счёта, карточка и кнопки — по центру */
+.duel-board.solo .duel-half.full { padding-inline-end: 16px; }
+.duel-board.solo .duel-half.full .duel-bar { padding-inline-end: 52px; }
+/* счёт всех — переносится, а не прокручивается: до 8 игроков видны сразу */
+.duel-ranks { flex-wrap: wrap; justify-content: center; overflow: visible; }
+.duel-ranks li { padding: 4px 10px; font-size: .9rem; }
