@@ -36,6 +36,8 @@ import { certName, hebFinals, hebGuess, hebOnly, readMyName, saveMyName, SEFARIA
  * Around Hanukkah (from a month before to the eighth day) it opens on the dreidel, otherwise on the first game not played today.
  * `adults` — the book-like tile of the adults' home.
  */
+const MAX_DOTS = 5
+
 function GamesTile({ adults = false }: { adults?: boolean }) {
   const { t } = useI18n();
   // на главной плитка открывается на «Цепочке», дрейдл — за ней (владелец, 14.12.2026)
@@ -74,11 +76,19 @@ function GamesTile({ adults = false }: { adults?: boolean }) {
           ),
         )}
       </div>
-      <div className="g-dots">
-        {games.map((g, i) => (
-          <button key={g.href} type="button" aria-current={i === page ? 'true' : undefined} aria-label={t('home.gamesPick', { name: g.name })} onClick={() => go(i)} />
-        ))}
-      </div>
+      {/* Игр больше пяти — счётчик «2 / 12» вместо ряда точек: 12 точек шире половины плитки на телефоне
+          и залезали на соседнюю (владелец, 17.12.2026). Нажатие — следующая игра. */}
+      {games.length > MAX_DOTS ? (
+        <button type="button" className="g-count num" aria-label={t('home.gamesPick', { name: games[(page + 1) % games.length].name })} onClick={() => go((page + 1) % games.length)}>
+          {page + 1}/{games.length}
+        </button>
+      ) : (
+        <div className="g-dots">
+          {games.map((g, i) => (
+            <button key={g.href} type="button" aria-current={i === page ? 'true' : undefined} aria-label={t('home.gamesPick', { name: g.name })} onClick={() => go(i)} />
+          ))}
+        </div>
+      )}
     </div>
   );
 }
