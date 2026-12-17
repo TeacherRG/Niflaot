@@ -3713,6 +3713,9 @@ html.tabbed .rd-tip{bottom:calc(150px + var(--sab))}
 .g-dots{position:absolute;top:10px;inset-inline-end:12px;display:flex;gap:6px;z-index:1}
 .g-dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.45);cursor:pointer}
 .g-dots button[aria-current]{background:#fff;width:18px;border-radius:4px}
+.g-count{position:absolute;top:8px;inset-inline-end:8px;z-index:1;min-width:44px;height:24px;padding:0 8px;border:0;border-radius:12px;background:rgba(0,0,0,.22);color:#fff;font-size:12px;font-weight:700;line-height:24px;cursor:pointer;white-space:nowrap}
+.g-count::before{content:'';position:absolute;inset:-10px 0}
+.g-dots{max-width:calc(100% - 24px);overflow:hidden}
 .h-games{flex:1 1 100%}
 .h-games .g-pages{border-radius:10px}
 .h-games .g-slide{border-radius:0}
