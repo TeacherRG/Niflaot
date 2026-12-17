@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SID = ROOT / 'public' / 'reading' / 'siddur'
 LIST = json.loads((ROOT / 'scripts' / 'siddur-audio-list.json').read_text(encoding='utf-8'))
-BASE = 'https://pub-17bc5757762c4b4d98f8017e0fba2220.r2.dev/siddur-audio/'
+BASE = 'https://files.niflaot.app/siddur-audio/'
 SOURCE = 'https://thetalkingsiddur.com/audios/'
 # названия плейлистов, которых нет в нашем тексте теми же словами
 ALIAS = {

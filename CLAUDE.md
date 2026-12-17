@@ -88,8 +88,10 @@
 
 - **Сайт — https://niflaot.app** (был niflaot.mychitas.app; решил владелец, 17.11.2026). Адрес — `SITE_HOST` в `src/core/site.ts`,
   `public/CNAME`, `index.html`, `scripts/indexnow.mjs`, `SITE_URL` в `assistant/wrangler.toml`. **Почта проекта — `office@niflaot.app`**
-  (владелец, 17.11.2026; была Office@mychitas.app). Остаются: отправитель кодов `noreply@mychitas.app` (`MAIL_FROM`; домен подтверждён
-  в Resend) и страница пожертвований mychitas.app/donate. **Названия и ссылки MyChitas на сайте больше нет** (владелец, 24.11.2026:
+  (владелец, 17.11.2026; была Office@mychitas.app). Отправитель кодов — `noreply@niflaot.app` (`MAIL_FROM`; домен niflaot.app подтверждён в Resend 17.12.2026,
+  до того был `noreply@mychitas.app`). Остаётся страница пожертвований mychitas.app/donate. **DNS niflaot.app — в Cloudflare** (с 17.12.2026,
+  был Namecheap): сайт — A/CNAME на GitHub Pages без прокси, почта — Namecheap Private Email. **Бакет R2 niflaot-rambam — `https://files.niflaot.app`**
+  (свой домен, 17.12.2026; был `https://pub-17bc5757762c4b4d98f8017e0fba2220.r2.dev` — его держит только CSP и `public/sw.js` для старых записей в кэше). **Названия и ссылки MyChitas на сайте больше нет** (владелец, 24.11.2026:
   подвал, превью, заголовки, «О проекте», правила, «Всё бесплатно», «©» в печати и в картинках Memo — «© niflaot.app 5787»,
   JSON-LD publisher — Niflaot, игра «Тайна Коэлета»); не возвращать. Может быть — в «Партнёрах» (MyChitas, детский Хитас), если решит владелец.
 - **Старый адрес отвечает годами** (QR на бумаге, сертификаты, посты, подкасты, установленные приложения) — Cloudflare Worker
