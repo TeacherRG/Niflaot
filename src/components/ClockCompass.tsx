@@ -130,6 +130,7 @@ export function ClockCompass({ open, spot, now, start = 'jer', klLink = true }: 
           🧭 {t('cmp.enable')}
         </button>
       )}
+      {state === 'on' && heading != null && <p className="cmp-live">{t('cmp.live', { deg: Math.round(heading) % 360 })}</p>}
       <p className="clk-note">{state === 'none' || state === 'denied' ? t('cmp.noSensor') : t('cmp.hold')}</p>
     </div>
   );

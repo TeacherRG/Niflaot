@@ -3861,6 +3861,7 @@ const de: Messages = {
   'cmp.klNote': "Nach Chabad-Brauch: ab 7 Tagen nach dem Molad bis zur Monatsmitte, nachts, wenn der Mond zu sehen ist; nicht am Vorabend von Schabbat und Feiertag; im Aw — nach Tischa beAw, im Tischri — nach Jom Kippur. Frag den Rabbi deiner Gemeinde.",
   'cmp.enable': "Kompass einschalten",
   'cmp.hold': "Halte das Handy flach, Bildschirm nach oben. Neben Metall und Magneten irrt der Kompass.",
+  'cmp.live': '✓ Der Kompass funktioniert: das Handy zeigt auf {deg}°',
   'cmp.noSensor': "Dieses Gerät hat keinen Kompass — such die Richtung selbst: Norden ist oben.",
   'cmp.p.n': "Norden",
   'cmp.p.ne': "Nordosten",

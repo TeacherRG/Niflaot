@@ -3861,6 +3861,7 @@ const en: Messages = {
   'cmp.klNote': "By Chabad custom: from 7 days after the molad until mid-month, at night when the Moon is seen; not on the eve of Shabbat or a festival; in Av — after Tishah B'Av, in Tishrei — after Yom Kippur. Check with your community rabbi.",
   'cmp.enable': "Turn on the compass",
   'cmp.hold': "Hold the phone flat, screen up. Near metal and magnets the compass is off.",
+  'cmp.live': '✓ The compass is working: the phone points to {deg}°',
   'cmp.noSensor': "This device has no compass — find the direction yourself: north is up.",
   'cmp.p.n': "north",
   'cmp.p.ne': "northeast",

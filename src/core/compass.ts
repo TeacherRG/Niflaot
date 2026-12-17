@@ -4,6 +4,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
  * Компас телефона для «Часов» (владелец, 16.12.2026: «возьми из Пеле Шаон компас на Йерушалаим и Луну»). Android (Chrome) —
  * событие deviceorientationabsolute, без запроса; iPhone — webkitCompassHeading, и Safari спрашивает разрешение — только
  * по нажатию «Включить компас». Нет датчика за 3 с — «none»: страница показывает направление по сторонам света.
+ * Окно сразу слушает датчик (владелец, 17.12.2026: «двигаю телефоном — стрелка не меняется»: новый Chrome на Android тоже знает
+ * `requestPermission`, и компас ждал кнопки); кнопка появляется, только если за 1,5 с данных нет, а разрешение спросить можно.
  * Данные датчика не сохраняются и никуда не уходят.
  */
 export type CompassState = 'idle' | 'ask' | 'on' | 'none' | 'denied';
@@ -17,7 +19,7 @@ export function useHeading(open: boolean) {
   const smooth = useRef<{ x: number; y: number } | null>(null);
   const stop = useRef<(() => void) | null>(null);
 
-  const listen = useCallback(() => {
+  const listen = useCallback((ask = false) => {
     stop.current?.();
     smooth.current = null;
     let got = false;
@@ -44,7 +46,7 @@ export function useHeading(open: boolean) {
     };
     window.addEventListener('deviceorientationabsolute', onAbs);
     window.addEventListener('deviceorientation', onRel);
-    const timer = setTimeout(() => !got && setState('none'), 3000);
+    const timer = setTimeout(() => !got && setState(ask ? 'ask' : 'none'), ask ? 1500 : 3000);
     stop.current = () => {
       clearTimeout(timer);
       window.removeEventListener('deviceorientationabsolute', onAbs);
@@ -62,8 +64,7 @@ export function useHeading(open: boolean) {
     }
     const DOE = (typeof window !== 'undefined' ? window.DeviceOrientationEvent : undefined) as IosOrientation | undefined;
     if (!DOE) setState('none');
-    else if (typeof DOE.requestPermission === 'function') setState('ask');
-    else listen();
+    else listen(typeof DOE.requestPermission === 'function');
     return () => {
       stop.current?.();
       stop.current = null;

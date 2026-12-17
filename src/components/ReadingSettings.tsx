@@ -79,9 +79,9 @@ export function ReadingSettings({
   );
   return (
     <div className="tk-view rd-set no-print no-speak" ref={root}>
-      <button type="button" className="lang-btn tk-view-btn" aria-haspopup="true" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+      <button type="button" className="lang-btn tk-view-btn" aria-haspopup="true" aria-expanded={open} title={t('reading.view')} onClick={() => setOpen((o) => !o)}>
         <span aria-hidden="true">⚙</span>
-        <span>
+        <span className="rd-set-lbl">
           {t('reading.view')}
           <small>
             {' · '}
