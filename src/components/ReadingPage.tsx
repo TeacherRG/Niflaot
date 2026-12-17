@@ -1,5 +1,6 @@
 import '@fontsource/noto-serif-hebrew/400.css';
 import { useKeepAwake } from '../core/keepAwake';
+import { punctuateGloss } from '../core/glossPunct';
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useI18n, uiLang } from '../i18n';
 import { TopBar } from './TopBar';
@@ -246,7 +247,8 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
       if (g !== undefined) any = true;
       out.push(g);
     }
-    return any ? out : null;
+    // знаки и заглавные, как в русском, украинском, немецком: «׃» — точка, после точки и в начале стиха — большая буква (17.12.2026)
+    return any ? punctuateGloss(out, toks) : null;
   }, [glossWanted, sections, toks, glossData, ownGloss, view.glossLang]);
   const glOn = !!gls;
   // два столбца (владелец, 16.12.2026): слева транслит / перевод, справа иврит — когда на экране есть и иврит, и что-то к нему
