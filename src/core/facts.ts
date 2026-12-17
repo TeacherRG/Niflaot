@@ -10,6 +10,7 @@ import { swapWord } from './gematriaMethods';
 import { asPhrase, letterStepError, plainWord } from './letterPuzzle';
 import { displayNames } from './names';
 import type { Lesson, LessonText } from '../lessons/types';
+import type { ParshaId } from '../lessons/parshiot';
 
 export type Take = 'first' | 'last' | 'all';
 
@@ -154,6 +155,93 @@ function inVerse(he: string, verse: string) {
   const w = verse.split(/[\s־]+/).map(plainWord).map((x) => x.replace(/^ו(?=.{3})/, '')).join(' ');
   const h = he.split(/[\s־+]+/).filter(Boolean).map(plainWord);
   return [h, [h[0].replace(/^ו(?=.{3})/, ''), ...h.slice(1)]].some((x) => ` ${w} `.includes(` ${x.join(' ')} `) || ` ${verse.split(/[\s־]+/).map(plainWord).join(' ')} `.includes(` ${x.join(' ')} `));
+}
+
+/** Genesis chapter and verse in a source id: «bht-6-11-2» (Бааль ґа-Турим на 6:11), «gen-6-9», «gen-6-9-only». */
+const GEN_ID = /^(?:bht|gen|torah-gen)-(\d+)-(\d+)/;
+/** The first verses of the portions of Genesis (the lessons are on Genesis so far). */
+const GEN_PARSHIOT: [ParshaId, number, number][] = [
+  ['bereshit', 1, 1], ['noach', 6, 9], ['lech-lecha', 12, 1], ['vayera', 18, 1], ['chayei-sarah', 23, 1], ['toldot', 25, 19],
+  ['vayetze', 28, 10], ['vayishlach', 32, 4], ['vayeshev', 37, 1], ['miketz', 41, 1], ['vayigash', 44, 18], ['vayechi', 47, 28],
+];
+const genParsha = (c: number, v: number) => [...GEN_PARSHIOT].reverse().find(([, pc, pv]) => c > pc || (c === pc && v >= pv))?.[0];
+
+/**
+ * Where in the Torah the card's words are (owner, 17.12.2026: «в ленте гематрии подписать каждую гематрию — какая глава в скобочках:
+ * (Ноах 6:9)»): the verse of its Memo pair; else of its riddle — the verse quoted in the lesson with these words, else the first
+ * verse the riddle's commentary is on. No verse of Genesis — undefined.
+ */
+export function factVerse(f: Fact, genesis?: Readonly<Record<string, string>>): { parsha: ParshaId; c: number; v: number } | undefined {
+  const guess = guessVerse(f);
+  if (!genesis || f.mi !== undefined) return guess;
+  // a riddle: the verse of the portion that has these words, the nearest to the guess (the riddle's quotes may be on a verse nearby)
+  const torah = f.kind === 'eq' ? sidesOf(f).find((x) => x.torah) : undefined;
+  const words = f.kind === 'eq' ? (torah && (torah.atbash ?? torah.he)) : f.from;
+  if (!words) return guess;
+  const want = verseWords(words);
+  const parsha = guess?.parsha ?? f.lesson.parsha;
+  const i = GEN_PARSHIOT.findIndex(([p]) => p === parsha);
+  if (i < 0) return guess;
+  const [, c0, v0] = GEN_PARSHIOT[i];
+  const end = GEN_PARSHIOT[i + 1];
+  const near = guess ? guess.c * 1000 + guess.v : c0 * 1000 + v0;
+  let best: { parsha: ParshaId; c: number; v: number } | undefined;
+  for (const [cv, text] of Object.entries(genesis)) {
+    const [c, v] = cv.split(':').map(Number);
+    if (c < c0 || (c === c0 && v < v0) || (end && (c > end[1] || (c === end[1] && v >= end[2])))) continue;
+    const have = new Set(verseWords(text));
+    if (!want.every((w) => have.has(w))) continue;
+    if (!best || Math.abs(c * 1000 + v - near) < Math.abs(best.c * 1000 + best.v - near)) best = { parsha, c, v };
+  }
+  return best ?? guess;
+}
+
+/** Words of a verse for the search: no vowels and cantillation, no ו in front, אלקים — as written in the Torah. */
+const verseWords = (s: string) =>
+  s
+    .replace(/[\u0591-\u05BD\u05BF-\u05C7]/g, '')
+    .split(/[\s־׃]+/)
+    .filter(Boolean)
+    .map((w) => plainWord(w).replace(/^ו(?=..)/, '').replace(/^אלק/, 'אלה'));
+
+function guessVerse(f: Fact): { parsha: ParshaId; c: number; v: number } | undefined {
+  const l = f.lesson;
+  const at = (id?: string) => {
+    const m = id && GEN_ID.exec(id);
+    if (!m) return undefined;
+    const c = Number(m[1]);
+    const v = Number(m[2]);
+    const parsha = genParsha(c, v);
+    return parsha && { parsha, c, v };
+  };
+  if (f.mi !== undefined) {
+    const got = at(l.memo?.items[f.mi]?.source);
+    if (got) return got;
+  }
+  if (f.ri === undefined) return undefined;
+  const r = l.riddles[f.ri];
+  const words = f.kind === 'eq' ? (sidesOf(f)[0]?.atbash ?? sidesOf(f)[0]?.he ?? f.q) : f.from;
+  // the lesson quotes the verse with its place: «<span class="he">…</span>».<sup data-src="gen-7-4"> or «(<span class="he">…</span>, 17:2)»
+  const text = l.texts.ru ?? Object.values(l.texts)[0];
+  const rt = text?.riddles[f.ri];
+  if (rt)
+    for (const h of [rt.cond, rt.reveal.p, ...rt.lessons.map((x) => x.b)]) {
+      for (const m of h.matchAll(/<span class="he">([^<]*)<\/span>[^<]{0,4}<sup data-src="((?:gen|torah-gen)-[^"]+)"/g))
+        if (inVerse(words, m[1]) || inVerse(m[1], words)) {
+          const got = at(m[2]);
+          if (got) return got;
+        }
+      for (const m of h.matchAll(/<span class="he">([^<]*)<\/span>,? \(?(\d+):(\d+)/g))
+        if (inVerse(words, m[1]) || inVerse(m[1], words)) {
+          const got = at(`gen-${m[2]}-${m[3]}`);
+          if (got) return got;
+        }
+    }
+  for (const id of [...(r.quotes?.flat() ?? []), ...(r.sources ?? [])]) {
+    const got = at(id);
+    if (got) return got;
+  }
+  return undefined;
 }
 
 /** The Memo pair about exactly these words (its Torah words or its gematria), or with the same letter hint. */
