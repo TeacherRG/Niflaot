@@ -115,10 +115,6 @@
   "de": ") bildet Namen von **Fahrzeugen und Sprachen**. Nehmen wir die hohle Wurzel **כ-ו-ן**.",
   "en": ") forms the names of **vehicles and languages**. Let’s take the hollow root **כ-ו-ן**."
  },
- ") собрано! +30 бонус!": {
-  "de": ") gebaut! +30 Bonus!",
-  "en": ") built! +30 bonus!"
- },
  ") уже открыто в гнезде!": {
   "de": ") ist in der Familie schon freigeschaltet!",
   "en": ") is already unlocked in the family!"
@@ -419,9 +415,9 @@
   "de": "» ist keine Vorsilbe — nimm eine aus der Palette «Vorsilben».",
   "en": "» is not a prefix — take one from the «Prefixes» palette."
  },
- "» не подходит к этому слову! -1 жизнь": {
-  "de": "“ passt nicht zu diesem Wort! -1 Leben",
-  "en": "” doesn’t fit this word! -1 life"
+ "» не подходит к этому слову! −1 жизнь": {
+  "de": "» passt nicht zu diesem Wort! −1 Leben",
+  "en": "» doesn’t fit this word! −1 life"
  },
  "» сюда не встанет.": {
   "de": "» passt hier nicht hin.",
@@ -884,8 +880,8 @@
   "en": "Enter a Hebrew word (מכתב), a root (כ-ת-ב) or a translation (letter, doctor, computer)..."
  },
  "Вверх": {
-  "en": "Up",
-  "de": "Hoch"
+  "de": "Hoch",
+  "en": "Up"
  },
  "Великолепно! Ты собрал **מְכוֹנִית** (*мехони́т* — «автомобиль»)!": {
   "de": "Großartig! Du hast **מְכוֹנִית** (*mechonít* — „Auto“) gebaut!",
@@ -940,16 +936,16 @@
   "en": "To rule, control, remote control, sign"
  },
  "Влево": {
-  "en": "Left",
-  "de": "Links"
+  "de": "Links",
+  "en": "Left"
  },
  "Внешний, улица, наружу": {
   "de": "Äußer, Straße, hinaus",
   "en": "External, street, outside"
  },
  "Вниз": {
-  "en": "Down",
-  "de": "Runter"
+  "de": "Runter",
+  "en": "Down"
  },
  "Водить машину, вести себя, водитель": {
   "de": "Fahren, sich verhalten, Fahrer",
@@ -1012,8 +1008,8 @@
   "en": "Rising (of the sun), sunrise, east"
  },
  "Вправо": {
-  "en": "Right",
-  "de": "Rechts"
+  "de": "Rechts",
+  "en": "Right"
  },
  "Вращаться, причина, вокруг": {
   "de": "Sich drehen, Grund, rundherum",
@@ -1030,6 +1026,10 @@
  "Все слова": {
   "de": "Alle Wörter",
   "en": "All words"
+ },
+ "Все собранные слова ▾": {
+  "de": "Alle gebauten Wörter ▾",
+  "en": "All words built ▾"
  },
  "Все темы": {
   "de": "Alle Themen",
@@ -1430,10 +1430,6 @@
  "Деревня, сельский / отрицать": {
   "de": "Dorf, ländlich / leugnen",
   "en": "Village, rural / to deny"
- },
- "Деталь «": {
-  "de": "Teil „",
-  "en": "Piece “"
  },
  "Дешеветь, дешёвый, удешевление": {
   "de": "Billiger werden, billig, Verbilligung",
@@ -2536,8 +2532,12 @@
   "en": "Tap the 1st root letter **נ** right in the white “Root core” block so it gets crossed out (“drops out”), then put the blue prefix **י** and the infix **ו** in slot **inf.2**!"
  },
  "Нажмите стрелку или проведите пальцем — змейка поползёт": {
-  "en": "Press an arrow or swipe — the snake will start crawling",
-  "de": "Drück einen Pfeil oder wisch — die Schlange kriecht los"
+  "de": "Drück einen Pfeil oder wisch — die Schlange kriecht los",
+  "en": "Press an arrow or swipe — the snake will start crawling"
+ },
+ "Нажмите стрелку или проведите пальцем — следующее слово": {
+  "de": "Drück einen Pfeil oder wische — nächstes Wort",
+  "en": "Press an arrow or swipe — next word"
  },
  "Нажмите, если 1-я буква выпадает": {
   "de": "Tippe, wenn der 1. Buchstabe wegfällt",
@@ -3172,8 +3172,8 @@
   "en": "To patrol, patrol (4 letters)"
  },
  "Пауза": {
-  "en": "Pause",
-  "de": "Pause"
+  "de": "Pause",
+  "en": "Pause"
  },
  "Пауль (Прилагательное)": {
   "de": "Pa’ul (Adjektiv)",
@@ -3423,6 +3423,10 @@
   "de": "Noch nicht ganz richtig — schau in die blaue Aufgabenkarte des Mentors!",
   "en": "Not quite right yet — check the mentor’s blue task card!"
  },
+ "Пока ни одного слова. Соберите все части слова из задания — оно появится здесь.": {
+  "de": "Noch kein Wort. Sammle alle Teile des Wortes aus der Aufgabe, dann erscheint es hier.",
+  "en": "No words yet. Collect all parts of the word in the task, and it will appear here."
+ },
  "Показать ещё слова ↓": {
   "de": "Mehr Wörter zeigen ↓",
   "en": "Show more words ↓"
@@ -3514,6 +3518,14 @@
  "После 2-й / 3-й буквы (вст.2):": {
   "de": "Nach dem 2. / 3. Buchstaben (Einf.2):",
   "en": "After letter 2 / 3 (ins.2):"
+ },
+ "Последнее слово": {
+  "de": "Letztes Wort",
+  "en": "Last word"
+ },
+ "Послушать": {
+  "de": "Anhören",
+  "en": "Listen"
  },
  "Послушать слово": {
   "de": "Wort anhören",
@@ -4111,6 +4123,10 @@
   "de": "Fortschritt, Vorankommen, vorwärts",
   "en": "Advancement, progress, forward"
  },
+ "Продолжить": {
+  "de": "Weiter",
+  "en": "Continue"
+ },
  "Продуктивный суффикс **ית** (": {
   "de": "Die produktive Endung **ית** (",
   "en": "The productive suffix **ית** ("
@@ -4563,6 +4579,10 @@
   "de": "Wort aus dem Wörterbuch der Stufe",
   "en": "Word from the dictionary of Level"
  },
+ "Слово собрано! +30 очков": {
+  "de": "Wort gebaut! +30 Punkte",
+  "en": "Word built! +30 points"
+ },
  "Словообразовательная модель от корня": {
   "de": "Wortbildungsmuster von der Wurzel",
   "en": "Word-formation pattern from the root"
@@ -4624,8 +4644,8 @@
   "en": "Build all derived words in the constructor on the right:"
  },
  "Соберите слово · собрано слов:": {
-  "en": "Build the word · words built:",
-  "de": "Bau das Wort · gebaute Wörter:"
+  "de": "Bau das Wort · gebaute Wörter:",
+  "en": "Build the word · words built:"
  },
  "Соберите слово со значением:": {
   "de": "Bau ein Wort mit der Bedeutung:",
@@ -4643,17 +4663,29 @@
   "de": "Sammeln, Versammlung, Sammlung",
   "en": "Gathering, meeting, collection"
  },
- "Собрана морфема «": {
-  "de": "Morphem gesammelt „",
-  "en": "Morpheme collected “"
+ "Собрана часть «": {
+  "de": "Teil «",
+  "en": "Part «"
  },
  "Собранная словоформа:": {
   "de": "Gebaute Wortform:",
   "en": "Assembled word form:"
  },
+ "Собранные слова": {
+  "de": "Gebaute Wörter",
+  "en": "Words built"
+ },
+ "Собранные слова:": {
+  "de": "Gebaute Wörter:",
+  "en": "Words built:"
+ },
  "Собрано слов": {
   "de": "Gebaute Wörter",
   "en": "Words built"
+ },
+ "Собрано слов:": {
+  "de": "Gebaute Wörter:",
+  "en": "Words built:"
  },
  "Собрать": {
   "de": "Zusammensetzen",
@@ -4763,9 +4795,9 @@
   "de": "Waschen, Wäsche, Wäscherei",
   "en": "Laundering, laundry, laundromat"
  },
- "Столкновение с хвостом! -1 жизнь": {
-  "de": "Gegen den Schwanz gestoßen! -1 Leben",
-  "en": "Hit your tail! -1 life"
+ "Столкновение с хвостом! −1 жизнь. Выберите направление — змейка поползёт снова.": {
+  "de": "Zusammenstoß mit dem Schwanz! −1 Leben. Wähle eine Richtung, dann kriecht die Schlange weiter.",
+  "en": "You hit the tail! −1 life. Choose a direction and the snake will crawl again."
  },
  "Стоять, позиция": {
   "de": "Stehen, Position",
@@ -5454,6 +5486,10 @@
  "Цитировать, цитата": {
   "de": "Zitieren, Zitat",
   "en": "Quoting, quotation"
+ },
+ "Часть «": {
+  "de": "Teil «",
+  "en": "Part «"
  },
  "Чернеть, чёрный, рассвет": {
   "de": "Schwarz werden, schwarz, Morgendämmerung",
@@ -6246,6 +6282,10 @@
  "конэ́": {
   "de": "kone",
   "en": "kone"
+ },
+ "корень": {
+  "de": "Wurzel",
+  "en": "root"
  },
  "корень из 3 или 4 букв": {
   "de": "Wurzel aus 3 oder 4 Buchstaben",
@@ -8196,8 +8236,8 @@
   "en": "← To the games lobby"
  },
  "← Выйти": {
-  "en": "← Exit",
-  "de": "← Beenden"
+  "de": "← Beenden",
+  "en": "← Exit"
  },
  "← Назад": {
   "de": "← Zurück",
@@ -8211,9 +8251,17 @@
   "de": "⏱ -5 Sekunden für vorzeitigen Wurzelwechsel (bau 2 Wörter für einen kostenlosen Wechsel)",
   "en": "⏱ -5 seconds for changing the root early (build 2 words for a free change)"
  },
+ "▶ Продолжить": {
+  "de": "▶ Weiter",
+  "en": "▶ Continue"
+ },
  "✅ Точный морфемный разбор!": {
   "de": "✅ Genaue Zerlegung in Morpheme!",
   "en": "✅ Exact morpheme breakdown!"
+ },
+ "✓ Собрано слово": {
+  "de": "✓ Wort gebaut",
+  "en": "✓ Word built"
  },
  "❌ Не совсем так. Правильный разбор:": {
   "de": "❌ Nicht ganz. Die richtige Zerlegung:",

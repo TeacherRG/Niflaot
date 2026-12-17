@@ -40,6 +40,8 @@ let gameState = {
     snakeNeededPieces: [], // [{ text, type, label, collected }]
     snakeFoodItems: [],    // [{ x, y, text, type, isTarget, targetIdx }]
     snakeWordsBuilt: 0,
+    snakeHistory: [],      // [{ root, word }]
+    snakeWaitText: '',
     snakeTouchStart: null
 };
 
@@ -178,6 +180,16 @@ function finishMiniGame() {
     document.getElementById('gameover-score').textContent = gameState.score;
     document.getElementById('gameover-coins').textContent = `+${earnedCoins} Pelecoin`;
     document.getElementById('gameover-best').textContent = state.gameBestScores[gType];
+    // Змейка: какие слова собраны за игру
+    let words = document.getElementById('gameover-words');
+    if (!words) {
+        words = document.createElement('div');
+        words.id = 'gameover-words';
+        document.getElementById('gameover-best').closest('.my-6').after(words);
+    }
+    const list = gType === 'snake' ? gameState.snakeHistory : [];
+    words.className = list.length ? 'snw-over' : 'hidden';
+    words.innerHTML = list.length ? `<p class="snw-label">Gebaute Wörter: ${list.length}</p>${list.map(h => snakeWordCard(h, false)).join('')}` : '';
 }
 
 /* ============================================================================
@@ -637,11 +649,14 @@ function closeSnakeScreen() {
     el.remove();
     document.documentElement.classList.remove('snk-on');
     window.removeEventListener('resize', fitSnakeBoard);
+    document.removeEventListener('visibilitychange', snakeVisibility);
+    clearTimeout(gameState.snakeMsgId);
     snakeFull(false);
 }
 
 function initSnakeGame() {
     gameState.snakeWordsBuilt = 0;
+    gameState.snakeHistory = [];
     gameState.lives = 3;
     gameState.score = 0;
     gameState.streak = 0;
@@ -687,14 +702,72 @@ function startSnakeIfWaiting() {
     snakeLoop();
 }
 
-function toggleSnakePause() {
-    if (!gameState.snakeStarted) return;
-    gameState.snakePaused = !gameState.snakePaused;
+/* Пауза — она же «Собранные слова» (владелец, 17.12.2026: «всплывающие окна закрывают кнопки управления; не видно предыдущего
+ * собранного слова — в выпадающем меню и во время паузы»): окно внутри поля, кнопки управления не закрывает. */
+function toggleSnakePause(force) {
+    const on = typeof force === 'boolean' ? force : !gameState.snakePaused;
+    if (on === gameState.snakePaused) return;
+    gameState.snakePaused = on;
     const btn = document.getElementById('snake-pause');
-    if (btn) btn.textContent = gameState.snakePaused ? '▶' : '❚❚';
+    if (btn) { btn.textContent = on ? '▶' : '❚❚'; btn.title = on ? 'Weiter' : 'Pause'; }
     const board = document.getElementById('snake-board');
-    if (board) board.classList.toggle('paused', gameState.snakePaused);
-    if (!gameState.snakePaused && !gameState.snakeLoopId) snakeLoop();
+    if (board) board.classList.toggle('paused', on);
+    const panel = document.getElementById('snake-words');
+    if (on) renderSnakeWords();
+    if (panel) panel.hidden = !on;
+    const words = document.getElementById('snake-words-btn');
+    if (words) words.setAttribute('aria-expanded', String(on));
+    if (!on && gameState.snakeStarted && !gameState.snakeLoopId) snakeLoop();
+}
+
+/** Слово по частям цветом: приставка, буквы корня, вставки, окончание */
+function snakeWordHtml(w) {
+    const n = w.nikkudParts;
+    if (!n) return `<span class="snw-r">${w.plain}</span>`;
+    const part = (t, c) => t ? `<span class="snw-${c}">${t}</span>` : '';
+    return part(n.p, 'p') + part(n.r1, 'r') + part(n.i1, 'i') + part(n.r2, 'r') + part(n.i2, 'i') + part(n.r3, 'r') + part(n.r4, 'r') + part(n.s, 's');
+}
+
+function snakeWordCard(h, big) {
+    const w = h.word;
+    return `<div class="snw-card${big ? ' big' : ''}">
+        <button onclick="speakHebrew('${w.plain}')" class="snw-say" title="Anhören" aria-label="Anhören">${iconHtml('volume', 'w-5 h-5')}</button>
+        <div class="snw-main">
+            <span class="snw-he" dir="rtl" lang="he">${snakeWordHtml(w)}</span>
+            <span class="snw-tr">${w.translit || ''}</span>
+            <span class="snw-mean">${w.meaning}</span>
+            <small>Wurzel ${h.root.display || h.root.letters.join('-')}</small>
+        </div>
+    </div>`;
+}
+
+function renderSnakeWords() {
+    const panel = document.getElementById('snake-words');
+    if (!panel) return;
+    const list = gameState.snakeHistory;
+    const last = list[list.length - 1];
+    panel.innerHTML = `
+        <div class="snw-head"><b>Pause</b><span>Gebaute Wörter: ${list.length}</span></div>
+        ${last ? `<p class="snw-label">Letztes Wort</p>${snakeWordCard(last, true)}`
+               : '<p class="snw-empty">Noch kein Wort. Sammle alle Teile des Wortes aus der Aufgabe, dann erscheint es hier.</p>'}
+        ${list.length > 1 ? `<details class="snw-all"><summary>Alle gebauten Wörter ▾</summary>
+            ${list.slice(0, -1).reverse().map(h => snakeWordCard(h, false)).join('')}</details>` : ''}
+        <div class="snw-legend"><span class="snw-p">Vorsilbe</span><span class="snw-r">Wurzel</span><span class="snw-i">Einschub</span><span class="snw-s">Endung</span></div>
+        <button onclick="toggleSnakePause(false)" class="snw-go">▶ Weiter</button>`;
+}
+
+/** Сообщение под заданием — вместо всплывающих окон, которые закрывали кнопки */
+function snakeSay(text, type = 'info') {
+    const el = document.getElementById('snake-msg');
+    if (!el) return;
+    el.className = `snk-msg ${type}`;
+    el.textContent = text;
+    clearTimeout(gameState.snakeMsgId);
+    gameState.snakeMsgId = setTimeout(() => { el.textContent = ''; el.className = 'snk-msg'; }, 4000);
+}
+
+function snakeVisibility() {
+    if (document.hidden && gameState.currentGame === 'snake' && gameState.snakeStarted) toggleSnakePause(true);
 }
 
 function openSnakeScreen() {
@@ -707,12 +780,15 @@ function openSnakeScreen() {
             <button onclick="exitMiniGame()" class="snk-exit">← Beenden</button>
             <span id="snake-lives" class="snk-lives"></span>
             <span class="snk-score">Punkte: <b id="snake-score">0</b></span>
+            <button id="snake-words-btn" onclick="toggleSnakePause()" class="snk-words-btn" aria-expanded="false" title="Gebaute Wörter">📜 <b id="snake-built">0</b> ▾</button>
             <button id="snake-pause" onclick="toggleSnakePause()" class="snk-pause" title="Pause">❚❚</button>
         </div>
         <div id="snake-task" class="snk-task"></div>
         <div id="snake-checklist" class="snk-list" dir="rtl"></div>
+        <div id="snake-msg" class="snk-msg" role="status" aria-live="polite"></div>
         <div id="snake-board" class="snk-board">
             <canvas id="snake-canvas"></canvas>
+            <div id="snake-words" class="snk-words" hidden></div>
             <div id="snake-wait" class="snk-wait">Drück einen Pfeil oder wisch — die Schlange kriecht los</div>
         </div>
         <div class="snk-pad">
@@ -728,7 +804,9 @@ function openSnakeScreen() {
 
     // Свайп — по всему полю
     const board = el.querySelector('#snake-board');
+    const inPanel = (e) => e.target.closest && e.target.closest('#snake-words, #snake-wait');
     board.addEventListener('touchstart', (e) => {
+        if (inPanel(e)) { gameState.snakeTouchStart = null; return; }
         if (e.touches.length > 0) gameState.snakeTouchStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
     }, { passive: true });
     board.addEventListener('touchend', (e) => {
@@ -740,8 +818,9 @@ function openSnakeScreen() {
         if (Math.abs(dx) > Math.abs(dy)) setSnakeDirection(dx > 0 ? 1 : -1, 0);
         else setSnakeDirection(0, dy > 0 ? 1 : -1);
     }, { passive: true });
-    board.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
+    board.addEventListener('touchmove', (e) => { if (!inPanel(e)) e.preventDefault(); }, { passive: false });
     window.addEventListener('resize', fitSnakeBoard);
+    document.addEventListener('visibilitychange', snakeVisibility);
 }
 
 /** canvas — по размеру поля, чётко на любом экране (devicePixelRatio) */
@@ -887,6 +966,7 @@ function handleSnakeKeydown(e) {
     };
     if (k === ' ' || k === 'p' || k === 'P') { e.preventDefault(); toggleSnakePause(); return; }
     if (k === 'Escape') { exitMiniGame(); return; }
+    if (k === 'Enter' && gameState.snakePaused) { e.preventDefault(); toggleSnakePause(false); return; }
     const d = dirs[k];
     if (!d) return;
     e.preventDefault();
@@ -895,6 +975,7 @@ function handleSnakeKeydown(e) {
 
 function setSnakeDirection(dx, dy) {
     if (gameState.currentGame !== 'snake') return;
+    if (gameState.snakePaused) toggleSnakePause(false);
     const d = gameState.snakeDir;
     // запрет разворота на 180 градусов
     if (gameState.snakeStarted && dx === -d.x && dy === -d.y) return;
@@ -930,7 +1011,7 @@ function tickSnakeGame() {
             finishMiniGame();
             return;
         }
-        showToast('Gegen den Schwanz gestoßen! -1 Leben', 'error');
+        snakeSay('Zusammenstoß mit dem Schwanz! −1 Leben. Wähle eine Richtung, dann kriecht die Schlange weiter.', 'error');
         // Сбрасываем змейку в центр — и ждём, пока игрок снова выберет направление
         const cx = Math.floor(gameState.snakeCols / 2), cy = Math.floor(gameState.snakeRows / 2);
         gameState.snakeBody = [
@@ -957,7 +1038,7 @@ function tickSnakeGame() {
             const pts = 15 + gameState.streak * 2;
             gameState.score += pts;
             updateGameHUD();
-            showToast(`Morphem gesammelt „${eaten.text}» (+${pts} Punkte)`, 'success');
+            snakeSay(`Teil «${eaten.text}» (+${pts} Punkte)`, 'success');
 
             // Удаляем съеденную морфему с поля
             gameState.snakeFoodItems.splice(foodIdx, 1);
@@ -969,7 +1050,11 @@ function tickSnakeGame() {
                 gameState.score += 30;
                 updateGameHUD();
                 speakHebrew(gameState.snakeTargetWord.plain);
-                showToast(`Das Wort «${gameState.snakeTargetWord.plain}» (${gameState.snakeTargetWord.meaning}) gebaut! +30 Bonus!`, 'success');
+                gameState.snakeHistory.push({ root: gameState.snakeTargetRoot, word: gameState.snakeTargetWord });
+                // Передышка: змейка ждёт направления, на поле — собранное слово, чтобы его разглядеть
+                gameState.snakeStarted = false;
+                gameState.snakeWaitText = 'done';
+                snakeSay(`Wort gebaut! +30 Punkte`, 'success');
                 setupSnakeWordTarget(false);
                 return;
             }
@@ -983,7 +1068,7 @@ function tickSnakeGame() {
                 finishMiniGame();
                 return;
             }
-            showToast(`Teil „${eaten.text}“ passt nicht zu diesem Wort! -1 Leben`, 'error');
+            snakeSay(`Teil «${eaten.text}» passt nicht zu diesem Wort! −1 Leben`, 'error');
         }
     }
 
@@ -1021,12 +1106,24 @@ function renderSnakeUI() {
         </div>
         <button onclick="speakHebrew('${w.plain}')" class="snk-say" title="Hörhinweis">${iconHtml('volume', 'w-5 h-5')}</button>
     `;
-    if (!gameState.snakeStarted && !document.getElementById('snake-wait')) {
-        const wait = document.createElement('div');
-        wait.id = 'snake-wait';
-        wait.className = 'snk-wait';
-        wait.textContent = 'Drück einen Pfeil oder wisch — die Schlange kriecht los';
-        document.getElementById('snake-board').appendChild(wait);
+    const built = document.getElementById('snake-built');
+    if (built) built.textContent = gameState.snakeHistory.length;
+    if (!gameState.snakeStarted) {
+        let wait = document.getElementById('snake-wait');
+        if (!wait) {
+            wait = document.createElement('div');
+            wait.id = 'snake-wait';
+            document.getElementById('snake-board').appendChild(wait);
+        }
+        const last = gameState.snakeHistory[gameState.snakeHistory.length - 1];
+        if (gameState.snakeWaitText === 'done' && last) {
+            wait.className = 'snk-wait done';
+            wait.innerHTML = `<p class="snw-label">✓ Wort gebaut</p>${snakeWordCard(last, true)}<p class="snk-wait-go">Drück einen Pfeil oder wische — nächstes Wort</p>`;
+        } else {
+            wait.className = 'snk-wait';
+            wait.textContent = 'Drück einen Pfeil oder wisch — die Schlange kriecht los';
+        }
+        gameState.snakeWaitText = '';
     }
     renderSnakeChecklist();
     drawSnakeCanvas();
