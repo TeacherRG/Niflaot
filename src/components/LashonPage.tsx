@@ -83,7 +83,7 @@ import {
 type T = ReturnType<typeof useI18n>['t'];
 /** the lessons of a unit done: a bar */
 /** the sections of the page — tabs (владелец, 15.12.2026); the choice — `niflaot:lashon-tab`, on this device only */
-type LnTab = 'abc' | 'forms' | 'words' | 'read' | 'roots';
+type LnTab = 'abc' | 'forms' | 'words' | 'read';
 const TAB_KEY = 'niflaot:lashon-tab';
 /** a lesson takes about this many minutes */
 const LESSON_MIN = 4;
@@ -100,7 +100,7 @@ const Bar = ({ k, n }: { k: number; n: number }) => (
  * three ★ a unit, the points of the day and the streak. A lesson opens over the page: one exercise at a time, «Проверить»,
  * the answer at once; a mistake comes back at the end.
  */
-/** `open` — `#/lashon/roots` (меню «Шорашим») и `#/lashon/snake` (плитка змейки на «Играх»): сразу вкладка «Шорашим» */
+/** `open` — `#/lashon/roots` (меню «Шорашим») и `#/lashon/snake` (плитка змейки на «Играх»): страница «Шорашим» — «Шореш-Лаб» в iframe */
 export function LashonPage({ open }: { open?: string } = {}) {
   const { t, locale } = useI18n();
   const adults = useMode() === 'adults';
@@ -138,7 +138,6 @@ export function LashonPage({ open }: { open?: string } = {}) {
   // the Alef-bet trainer, open on the whole screen
   const [ab, setAb] = useState(false);
   const [tabPick, setTabPick] = useState<string | null>(() => {
-    if (open === 'roots' || open === 'snake') return 'roots';
     try {
       return localStorage.getItem(TAB_KEY);
     } catch {
@@ -372,7 +371,7 @@ export function LashonPage({ open }: { open?: string } = {}) {
   const routeStatus = statusCount(routeItems, store);
   const routeMet = STATUSES.reduce((k, x) => k + routeStatus[x], 0);
   const metWords = new Set(words.flatMap((u) => u.items).filter((it) => store.s[it.key]).map((it) => it.key)).size;
-  const tabs: LnTab[] = [...(reads ? [] : (['abc'] as const)), ...(forms.length ? (['forms'] as const) : []), 'words', ...(adults && wordDict ? (['read'] as const) : []), 'roots'];
+  const tabs: LnTab[] = [...(reads ? [] : (['abc'] as const)), ...(forms.length ? (['forms'] as const) : []), 'words', ...(adults && wordDict ? (['read'] as const) : [])];
   const tab: LnTab = tabs.includes(tabPick as LnTab) ? (tabPick as LnTab) : route && tabs.includes(route.tab) ? route.tab : 'words';
   const pickTab = (x: LnTab) => {
     setTabPick(x);
@@ -382,6 +381,25 @@ export function LashonPage({ open }: { open?: string } = {}) {
       /* private mode */
     }
   };
+
+  // «Шорашим» — своя страница из главного меню (#/lashon/roots, змейка — #/lashon/snake), не вкладка курса (владелец, 17.12.2026)
+  if (open === 'roots' || open === 'snake')
+    return (
+      <>
+        <TopBar title={t('ln.tab.roots')} />
+        <div className={`wrap lash${adults ? ' adults' : ''}`}>
+          <header className="tk-head">
+            <h1>
+              {t('ln.tab.roots')}{' '}
+              <span className="he" lang="he">
+                שורשים
+              </span>
+            </h1>
+          </header>
+          <ShoreshLab start={open === 'snake' ? 'snake' : undefined} />
+        </div>
+      </>
+    );
 
   return (
     <>
@@ -615,10 +633,6 @@ export function LashonPage({ open }: { open?: string } = {}) {
             {path(roots)}
           </section>
         )}
-
-        {/* «Шорашим» — «Шореш-Лаб», the lab of roots and word-building (owner, 16.12.2026: «новая вкладка в святом языке — шорашим, примени
-            этот код»): a separate plain HTML/JS app, served as it is at /shoresh/ (public/shoresh), in an <iframe> — as «Тайна Коэлета» */}
-        {tab === 'roots' && <ShoreshLab start={open === 'snake' ? 'snake' : undefined} />}
 
         {tab === 'read' && wordDict && (
           <section className="ln-track ry-track">

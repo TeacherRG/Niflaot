@@ -328,3 +328,6 @@ html.snk-on #toast-container { display: none; }
   .snk-msg { grid-column: 1; grid-row: 4; align-self: start; }
   .snk-board { grid-column: 2; grid-row: 2 / 5; } .snk-pad { grid-column: 3; grid-row: 2 / 5; align-self: center; }
 }
+/* Змейка: новое слово в коллекции, новая морфема в задании */
+.snw-card .snw-new{color:#2f7d4f;font-weight:700}
+.snk-piece.fresh{box-shadow:0 0 0 2px #c9a227}
