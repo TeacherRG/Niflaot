@@ -3862,6 +3862,7 @@ const en: Messages = {
   'cmp.enable': "Turn on the compass",
   'cmp.hold': "Hold the phone flat, screen up. Near metal and magnets the compass is off.",
   'cmp.live': '✓ The compass is working: the phone points to {deg}°',
+  'cmp.relative': 'This window gets only rotation from the phone, not north. Open the page in Chrome or reinstall the icon from Chrome (⋮ → “Install app”).',
   'cmp.noSensor': "This device has no compass — find the direction yourself: north is up.",
   'cmp.p.n': "north",
   'cmp.p.ne': "northeast",

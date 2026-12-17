@@ -74,7 +74,7 @@ export function ClockCompass({ open, spot, now, start = 'jer', klLink = true }: 
       {info && (
         <div className="cmp-info">
           <p className="clk-note">{mode === 'jer' ? t('cmp.jerNote') : t('cmp.klNote')}</p>
-          <p className="clk-note">{state === 'none' || state === 'denied' ? t('cmp.noSensor') : t('cmp.hold')}</p>
+          <p className="clk-note">{state === 'none' || state === 'denied' || state === 'relative' ? t('cmp.noSensor') : t('cmp.hold')}</p>
             </div>
       )}
       <p className={`cmp-big${ok ? ' ok' : ''}`} aria-live="polite">
@@ -139,6 +139,7 @@ export function ClockCompass({ open, spot, now, start = 'jer', klLink = true }: 
           🧭 {t('cmp.enable')}
         </button>
       )}
+      {state === 'relative' && <p className="cmp-kl">{t('cmp.relative')}</p>}
       {state === 'on' && heading != null && <p className="cmp-live">{t('cmp.live', { deg: Math.round(heading) % 360 })}</p>}
     </div>
   );

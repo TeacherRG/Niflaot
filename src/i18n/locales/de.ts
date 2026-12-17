@@ -3862,6 +3862,7 @@ const de: Messages = {
   'cmp.enable': "Kompass einschalten",
   'cmp.hold': "Halte das Handy flach, Bildschirm nach oben. Neben Metall und Magneten irrt der Kompass.",
   'cmp.live': '✓ Der Kompass funktioniert: das Handy zeigt auf {deg}°',
+  'cmp.relative': 'Dieses Fenster bekommt vom Handy nur die Drehung, nicht Norden. Öffne die Seite in Chrome oder installiere das Symbol neu aus Chrome (⋮ → „App installieren“).',
   'cmp.noSensor': "Dieses Gerät hat keinen Kompass — such die Richtung selbst: Norden ist oben.",
   'cmp.p.n': "Norden",
   'cmp.p.ne': "Nordosten",

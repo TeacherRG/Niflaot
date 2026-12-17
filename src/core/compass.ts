@@ -8,7 +8,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
  * `requestPermission`, и компас ждал кнопки); кнопка появляется, только если за 1,5 с данных нет, а разрешение спросить можно.
  * Данные датчика не сохраняются и никуда не уходят.
  */
-export type CompassState = 'idle' | 'ask' | 'on' | 'none' | 'denied';
+export type CompassState = 'idle' | 'ask' | 'on' | 'none' | 'denied' | 'relative';
 
 type IosOrientation = typeof DeviceOrientationEvent & { requestPermission?: () => Promise<'granted' | 'denied'> };
 type Ev = DeviceOrientationEvent & { webkitCompassHeading?: number };
@@ -23,6 +23,8 @@ export function useHeading(open: boolean) {
     stop.current?.();
     smooth.current = null;
     let got = false;
+    // браузер отдаёт только поворот без севера (часть встроенных браузеров и окон «На экран Домой») — компасом это не служит
+    let rel = false;
     const take = (deg: number) => {
       got = true;
       const a = (deg * Math.PI) / 180;
@@ -43,10 +45,11 @@ export function useHeading(open: boolean) {
       const ev = e as Ev;
       if (typeof ev.webkitCompassHeading === 'number') take((ev.webkitCompassHeading + screenAngle()) % 360);
       else if (ev.absolute && ev.alpha != null) take((360 - ev.alpha + screenAngle()) % 360);
+      else if (ev.alpha != null) rel = true;
     };
     window.addEventListener('deviceorientationabsolute', onAbs);
     window.addEventListener('deviceorientation', onRel);
-    const timer = setTimeout(() => !got && setState(ask ? 'ask' : 'none'), ask ? 1500 : 3000);
+    const timer = setTimeout(() => !got && setState(rel ? 'relative' : ask ? 'ask' : 'none'), ask ? 1500 : 3000);
     stop.current = () => {
       clearTimeout(timer);
       window.removeEventListener('deviceorientationabsolute', onAbs);
