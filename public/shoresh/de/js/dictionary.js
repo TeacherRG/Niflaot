@@ -66,7 +66,7 @@ function generateMorphologicalFamily(r) {
             { plain: `מ${r1}י${r3Sofit}`, display: `מֵ${r1}ִי${r3Sofit}`, model: 'Hif’il Präsens (ע״ו)', suffixMeaning: ' (Hif’il Präs.)' }
         );
     } else if (isLamedHeh) {
-        // Корни на 3-ю Хей (ל״ה), напр. ע-ש-ה, ב-נ-ה, ק-נ-ה
+        // Корни на 3-ю Ґей (ל״ה), напр. ע-ש-ה, ב-נ-ה, ק-נ-ה
         forms.push(
             { plain: `${r1}${r2}ה`, display: `${r1}ָ${r2}ָה`, model: 'Binjan Pa’al (Verg., ל״ה)', suffixMeaning: ' (Verg.)' },
             { plain: `${r1}ו${r2}ה`, display: `${r1}וֹ${r2}ֶה`, model: 'Binjan Pa’al (Präs., ל״ה)', suffixMeaning: ' (Präs.)' },

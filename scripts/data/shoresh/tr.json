@@ -19,7 +19,7 @@
   "de": "(intensive Handlung, Präs.)",
   "en": "(intensive action, pres.)"
  },
- "(инфинитив Хифиль)": {
+ "(инфинитив Ґифиль)": {
   "de": "(Hif’il-Infinitiv)",
   "en": "(Hif’il infinitive)"
  },
@@ -51,7 +51,7 @@
   "de": "(Präs. / Handelnder)",
   "en": "(pres. / doer)"
  },
- "(наст. вр. Хифиль)": {
+ "(наст. вр. Ґифиль)": {
   "de": "(Hif’il Präs.)",
   "en": "(Hif’il pres.)"
  },
@@ -291,10 +291,6 @@
   "de": "3. Alef (ל״א)",
   "en": "3rd Alef (ל״א)"
  },
- "3-я Хей (ל״ה)": {
-  "de": "3. Buchstabe He (ל״ה)",
-  "en": "3rd letter Hey (ל״ה)"
- },
  "3-я буква ה выпадает и заменяется окончанием -וֹת.": {
   "de": "Der 3. Buchstabe ה fällt weg und wird durch die Endung -וֹת ersetzt.",
   "en": "The 3rd letter ה drops out and is replaced by the ending -וֹת."
@@ -310,6 +306,10 @@
  "3-я гортанная (ל״ע)": {
   "de": "3. Kehllaut (ל״ע)",
   "en": "3rd guttural (ל״ע)"
+ },
+ "3-я Ґей (ל״ה)": {
+  "de": "3. Buchstabe He (ל״ה)",
+  "en": "3rd letter Hey (ל״ה)"
  },
  "3. Внутренняя вставка (ו / י):": {
   "de": "3. Innere Einfügung (ו / י):",
@@ -639,31 +639,31 @@
   "de": "Binjan Pu’al (Passiv, 4 Buchst.)",
   "en": "Binyan Pu’al (passive, 4-letter)"
  },
- "Биньян Хитпаэль (Наст. вр.)": {
+ "Биньян Ґитпаэль (Наст. вр.)": {
   "de": "Binjan Hitpa’el (Präs.)",
   "en": "Binyan Hitpa’el (pres.)"
  },
- "Биньян Хитпаэль (Прош. вр.)": {
+ "Биньян Ґитпаэль (Прош. вр.)": {
   "de": "Binjan Hitpa’el (Verg.)",
   "en": "Binyan Hitpa’el (past)"
  },
- "Биньян Хифиль (1-я Йод → ו)": {
+ "Биньян Ґифиль (1-я Йод → ו)": {
   "de": "Binjan Hif’il (1. Jod → ו)",
   "en": "Binyan Hif’il (1st Yod → ו)"
  },
- "Биньян Хифиль (Наст. вр.)": {
+ "Биньян Ґифиль (Наст. вр.)": {
   "de": "Binjan Hif’il (Präs.)",
   "en": "Binyan Hif’il (pres.)"
  },
- "Биньян Хифиль (Прош. вр.)": {
+ "Биньян Ґифиль (Прош. вр.)": {
   "de": "Binjan Hif’il (Verg.)",
   "en": "Binyan Hif’il (past)"
  },
- "Биньян Хуфаль (Наречие)": {
+ "Биньян Ґуфаль (Наречие)": {
   "de": "Binjan Huf’al (Adverb)",
   "en": "Binyan Huf’al (adverb)"
  },
- "Биньян Хуфаль (Прилагательное)": {
+ "Биньян Ґуфаль (Прилагательное)": {
   "de": "Binyan Huf’al (Adjektiv)",
   "en": "Binyan Huf’al (adjective)"
  },
@@ -727,7 +727,7 @@
   "de": "Bravo! Gebautes Wort:",
   "en": "Bravo! Word built:"
  },
- "Браво! Ты собрал **הִתְקַדְּמוּת** (*хиткадму́т* — «прогресс»)!": {
+ "Браво! Ты собрал **הִתְקַדְּמוּת** (*ґиткадму́т* — «прогресс»)!": {
   "de": "Bravo! Du hast **הִתְקַדְּמוּת** (*hitkadmút* — „Fortschritt“) gebaut!",
   "en": "Bravo! You built **הִתְקַדְּמוּת** (*hitkadmút* — “progress”)!"
  },
@@ -971,7 +971,7 @@
   "de": "Quadrieren, Quadrat, Viertel",
   "en": "To square, square, quarter"
  },
- "Возвратный инфинитив Хитпаэль: собираем לְהִתְקַדֵּם": {
+ "Возвратный инфинитив Ґитпаэль: собираем לְהִתְקַדֵּם": {
   "de": "Reflexiver Infinitiv im Hitpa’el: wir bauen לְהִתְקַדֵּם",
   "en": "Reflexive infinitive of Hitpa’el: building לְהִתְקַדֵּם"
  },
@@ -987,7 +987,7 @@
   "de": "Leiten, Kopf, Kapitel, erster",
   "en": "To head, head, chapter, first"
  },
- "Возьмём корень **ק-ד-ם** («продвижение») и соберём возвратный глагол **לְהִתְקַדֵּם** (*лехиткаде́м* — «продвигаться»). В инфинитиве биньяна Хитпаэль используется составная приставка **להת**.": {
+ "Возьмём корень **ק-ד-ם** («продвижение») и соберём возвратный глагол **לְהִתְקַדֵּם** (*леґиткаде́м* — «продвигаться»). В инфинитиве биньяна Ґитпаэль используется составная приставка **להת**.": {
   "de": "Nehmen wir die Wurzel **ק-ד-ם** („Fortschritt“) und bauen das reflexive Verb **לְהִתְקַדֵּם** (*lehitkadém* — „vorankommen“). Im Infinitiv des Binjan Hitpa’el steht die zusammengesetzte Vorsilbe **להת**.",
   "en": "Let’s take the root **ק-ד-ם** (“advance”) and build the reflexive verb **לְהִתְקַדֵּם** (*lehitkadém* — “to advance”). The infinitive of binyan Hitpa’el uses the compound prefix **להת**."
  },
@@ -1647,6 +1647,10 @@
   "de": "Schließen, Verschluss, Rahmen",
   "en": "Closing, lock, frame"
  },
+ "Закрыть": {
+  "en": "Close",
+  "de": "Schließen"
+ },
  "Заманивать в ловушку, капкан (4 буквы)": {
   "de": "In eine Falle locken, Falle (4 Buchstaben)",
   "en": "To trap, snare (4 letters)"
@@ -1795,14 +1799,6 @@
   "de": "Verbalnomen (קְטִילָה)",
   "en": "Verbal noun (קְטִילָה)"
  },
- "Имя действия Хифиль (הוֹקְטָלָה)": {
-  "de": "Verbalsubstantiv Hif’il (הוֹקְטָלָה)",
-  "en": "Hif’il action noun (הוֹקְטָלָה)"
- },
- "Имя действия Хифиль (ע״ו)": {
-  "de": "Handlungsnomen Hif’il (ע״ו)",
-  "en": "Action noun Hif’il (ע״ו)"
- },
  "Имя действия от биньяна Пиэль (לְקַדֵּם — продвигать).": {
   "de": "Handlungsnomen vom Binjan Pi’el (לְקַדֵּם — fördern).",
   "en": "Action noun from Binyan Pi’el (לְקַדֵּם — to promote)."
@@ -1822,6 +1818,14 @@
  "Имя действия с вставкой י и окончанием -ָה.": {
   "de": "Verbalsubstantiv mit eingefügtem י und Endung -ָה.",
   "en": "Action noun with inserted י and ending -ָה."
+ },
+ "Имя действия Ґифиль (הוֹקְטָלָה)": {
+  "de": "Verbalsubstantiv Hif’il (הוֹקְטָלָה)",
+  "en": "Hif’il action noun (הוֹקְטָלָה)"
+ },
+ "Имя действия Ґифиль (ע״ו)": {
+  "de": "Handlungsnomen Hif’il (ע״ו)",
+  "en": "Action noun Hif’il (ע״ו)"
  },
  "Имя действия.": {
   "de": "Handlungsnomen.",
@@ -1847,7 +1851,7 @@
   "de": "Infinitiv (Pa’al)",
   "en": "Infinitive (Pa’al)"
  },
- "Инфинитив (Шем ха-поаль)": {
+ "Инфинитив (Шем ґа-поаль)": {
   "de": "Infinitiv (Schem ha-Po’al)",
   "en": "Infinitive (Shem ha-po’al)"
  },
@@ -1887,38 +1891,6 @@
   "de": "Pi’el-Infinitiv (לְקַטֵּל)",
   "en": "Pi’el infinitive (לְקַטֵּל)"
  },
- "Инфинитив Хитпаэль (4-букв.)": {
-  "de": "Hitpa’el-Infinitiv (4 Buchst.)",
-  "en": "Hitpa’el infinitive (4-letter)"
- },
- "Инфинитив Хитпаэль (метатеза)": {
-  "de": "Infinitiv Hitpa’el (Metathese)",
-  "en": "Infinitive Hitpa’el (metathesis)"
- },
- "Инфинитив Хитпаэль (לְהִתְ-)": {
-  "de": "Infinitiv Hitpa’el (לְהִתְ-)",
-  "en": "Infinitive Hitpa’el (לְהִתְ-)"
- },
- "Инфинитив Хифиль": {
-  "de": "Infinitiv Hif’il",
-  "en": "Hif’il infinitive"
- },
- "Инфинитив Хифиль (לְהַ-)": {
-  "de": "Infinitiv Hif’il (לְהַ-)",
-  "en": "Infinitive Hif’il (לְהַ-)"
- },
- "Инфинитив Хифиль (לְהַקְטִיל)": {
-  "de": "Hif’il-Infinitiv (לְהַקְטִיל)",
-  "en": "Hif’il infinitive (לְהַקְטִיל)"
- },
- "Инфинитив Хифиль (לְהוֹ-)": {
-  "de": "Hif’il-Infinitiv (לְהוֹ-)",
-  "en": "Hif’il infinitive (לְהוֹ-)"
- },
- "Инфинитив Хифиль (ע״ו)": {
-  "de": "Infinitiv Hif’il (ע״ו)",
-  "en": "Infinitive Hif’il (ע״ו)"
- },
  "Инфинитив корней 1-й Йод": {
   "de": "Infinitiv der Wurzeln mit 1. Jud",
   "en": "Infinitive of 1st-Yud roots"
@@ -1927,7 +1899,7 @@
   "de": "Infinitiv der Wurzeln mit 1. Jud (נפ״יו)",
   "en": "Infinitive of 1st-Yud roots (נפ״יו)"
  },
- "Инфинитив корней 3-й Хей (ל״ה)": {
+ "Инфинитив корней 3-й Ґей (ל״ה)": {
   "de": "Infinitiv der Wurzeln mit 3. He (ל״ה)",
   "en": "Infinitive of 3rd-Hey roots (ל״ה)"
  },
@@ -1946,6 +1918,38 @@
  "Инфинитив с выпадением 1-й ה": {
   "de": "Infinitiv mit Wegfall des 1. ה",
   "en": "Infinitive with the 1st ה dropped"
+ },
+ "Инфинитив Ґитпаэль (4-букв.)": {
+  "de": "Hitpa’el-Infinitiv (4 Buchst.)",
+  "en": "Hitpa’el infinitive (4-letter)"
+ },
+ "Инфинитив Ґитпаэль (метатеза)": {
+  "de": "Infinitiv Hitpa’el (Metathese)",
+  "en": "Infinitive Hitpa’el (metathesis)"
+ },
+ "Инфинитив Ґитпаэль (לְהִתְ-)": {
+  "de": "Infinitiv Hitpa’el (לְהִתְ-)",
+  "en": "Infinitive Hitpa’el (לְהִתְ-)"
+ },
+ "Инфинитив Ґифиль": {
+  "de": "Infinitiv Hif’il",
+  "en": "Hif’il infinitive"
+ },
+ "Инфинитив Ґифиль (לְהַ-)": {
+  "de": "Infinitiv Hif’il (לְהַ-)",
+  "en": "Infinitive Hif’il (לְהַ-)"
+ },
+ "Инфинитив Ґифиль (לְהַקְטִיל)": {
+  "de": "Hif’il-Infinitiv (לְהַקְטִיל)",
+  "en": "Hif’il infinitive (לְהַקְטִיל)"
+ },
+ "Инфинитив Ґифиль (לְהוֹ-)": {
+  "de": "Hif’il-Infinitiv (לְהוֹ-)",
+  "en": "Hif’il infinitive (לְהוֹ-)"
+ },
+ "Инфинитив Ґифиль (ע״ו)": {
+  "de": "Infinitiv Hif’il (ע״ו)",
+  "en": "Infinitive Hif’il (ע״ו)"
  },
  "Искать, поиск": {
   "de": "Suchen, Suche",
@@ -2231,11 +2235,11 @@
   "de": "Mischkal הִתְקַטְּלוּת (4 Buchstaben)",
   "en": "Mishkal הִתְקַטְּלוּת (4-letter)"
  },
- "Мишкаль הֶקְטֵל (Хифиль)": {
+ "Мишкаль הֶקְטֵל (Ґифиль)": {
   "de": "Mischkal הֶקְטֵל (Hif’il)",
   "en": "Mishkal הֶקְטֵל (Hif’il)"
  },
- "Мишкаль הַקְטָלָה (Хифиль)": {
+ "Мишкаль הַקְטָלָה (Ґифиль)": {
   "de": "Mischkal הַקְטָלָה (Hif’il)",
   "en": "Mishkal הַקְטָלָה (Hif’il)"
  },
@@ -2607,7 +2611,7 @@
   "de": "Richtungsadverb (הֵא הַמְּגַמָּה)",
   "en": "Adverb of direction (הֵא הַמְּגַמָּה)"
  },
- "Наречия направления (Хей ха-мегама): собираем קָדִימָה": {
+ "Наречия направления (Ґей ґа-мегама): собираем קָדִימָה": {
   "de": "Richtungsadverbien (He ha-Megama): wir bauen קָדִימָה",
   "en": "Adverbs of direction (Hei ha-megamah): building קָדִימָה"
  },
@@ -2627,7 +2631,7 @@
   "de": "Pi’el Präsens (מְקַטֵּל)",
   "en": "Pi’el present (מְקַטֵּל)"
  },
- "Наст. время Хифиль (ע״ו)": {
+ "Наст. время Ґифиль (ע״ו)": {
   "de": "Hif’il Präsens (ע״ו)",
   "en": "Hif’il present (ע״ו)"
  },
@@ -3023,7 +3027,7 @@
   "de": "Tolles Training für dein Morphem-Gespür.",
   "en": "Great training for your morpheme sense."
  },
- "Отлично! **לְהִתְקַדֵּם** (*лехиткаде́м* — «продвигаться») собран!": {
+ "Отлично! **לְהִתְקַדֵּם** (*леґиткаде́м* — «продвигаться») собран!": {
   "de": "Toll! **לְהִתְקַדֵּם** (*lehitkadém* — „vorankommen“) ist gebaut!",
   "en": "Excellent! **לְהִתְקַדֵּם** (*lehitkadém* — “to advance”) is built!"
  },
@@ -3715,7 +3719,7 @@
   "de": "Vorsilbe ה- + eingefügtes ו + Endung -ָה.",
   "en": "Prefix ה- + inserted ו + ending -ָה."
  },
- "Приставка הִ- + вставка י после 2-й буквы корня — фирменный знак Хифиль.": {
+ "Приставка הִ- + вставка י после 2-й буквы корня — фирменный знак Ґифиль.": {
   "de": "Präfix הִ- + Einschub י nach dem 2. Wurzelbuchstaben — das Markenzeichen von Hif’il.",
   "en": "Prefix הִ- + infix י after the 2nd root letter — the trademark of Hif’il."
  },
@@ -3723,7 +3727,7 @@
   "de": "Präfix הִ- + Einschub י.",
   "en": "Prefix הִ- + infix י."
  },
- "Приставка הֶ- без вставки י образует существительное от Хифиль.": {
+ "Приставка הֶ- без вставки י образует существительное от Ґифиль.": {
   "de": "Das Präfix הֶ- ohne Einschub י bildet ein Substantiv von Hif’il.",
   "en": "The prefix הֶ- without the infix י forms a noun from Hif’il."
  },
@@ -4007,7 +4011,7 @@
   "de": "Vorsilbe מָ- + Vokal וֹ.",
   "en": "Prefix מָ- + vowel וֹ."
  },
- "Приставка מת- (мит-) — маркер настоящего времени в Хитпаэль.": {
+ "Приставка מת- (мит-) — маркер настоящего времени в Ґитпаэль.": {
   "de": "Die Vorsilbe מת- (mit-) zeigt im Hitpa’el die Gegenwart an.",
   "en": "The prefix מת- (mit-) marks the present tense in Hitpa’el."
  },
@@ -4731,13 +4735,13 @@
   "de": "Zusammengesetztes Infinitivpräfix von Nif’al להי-.",
   "en": "Compound Nif’al infinitive prefix להי-."
  },
- "Составная приставка инфинитива Хифиль לה- + вставка י.": {
-  "de": "Zusammengesetztes Infinitivpräfix von Hif’il לה- + Einschub י.",
-  "en": "Compound Hif’il infinitive prefix לה- + infix י."
- },
  "Составная приставка инфинитива возвратного биньяна להת-.": {
   "de": "Zusammengesetzte Infinitiv-Vorsilbe des rückbezüglichen Binjan להת-.",
   "en": "Compound infinitive prefix of the reflexive binyan להת-."
+ },
+ "Составная приставка инфинитива Ґифиль לה- + вставка י.": {
+  "de": "Zusammengesetztes Infinitivpräfix von Hif’il לה- + Einschub י.",
+  "en": "Compound Hif’il infinitive prefix לה- + infix י."
  },
  "Составная приставка לה- + вставка י после выпавшей средней ו.": {
   "de": "Zusammengesetzte Vorsilbe לה- + Einschub י nach dem weggefallenen mittleren ו.",
@@ -5423,14 +5427,6 @@
   "de": "Loben, Lob, Verbesserung",
   "en": "To praise, praise, improvement"
  },
- "Хитпаэль (Наст. вр. / Сущ.)": {
-  "de": "Hitpa’el (Präs. / Nomen)",
-  "en": "Hitpa’el (pres. / noun)"
- },
- "Хитпаэль с метатезой (הִשְׁתַּ-)": {
-  "de": "Hitpa’el mit Metathese (הִשְׁתַּ-)",
-  "en": "Hitpa’el with metathesis (הִשְׁתַּ-)"
- },
  "Хитрить, обходить правила (4 буквы)": {
   "de": "Tricksen, Regeln umgehen (4 Buchstaben)",
   "en": "To trick, get around the rules (4 letters)"
@@ -5495,7 +5491,7 @@
   "de": "Kratzen, ritzen, Juckreiz",
   "en": "To scratch, scrape, itch"
  },
- "Четырёхбуквенные корни всегда спрягаются в биньянах Пиэль, Пуаль или Хитпаэль.": {
+ "Четырёхбуквенные корни всегда спрягаются в биньянах Пиэль, Пуаль или Ґитпаэль.": {
   "de": "Vierbuchstabige Wurzeln werden immer im Binjan Pi’el, Pu’al oder Hitpa’el konjugiert.",
   "en": "Four-letter roots are always conjugated in Binyan Pi’el, Pu’al or Hitpa’el."
  },
@@ -6035,11 +6031,11 @@
   "de": "i - a (Ort/Gegenstand)",
   "en": "i - a (Place/Object)"
  },
- "и - а - е (Хитпаэль)": {
+ "и - а - е (Ґитпаэль)": {
   "de": "i - a - e (Hitpa’el)",
   "en": "i - a - e (Hitpa’el)"
  },
- "и - и (Хифиль)": {
+ "и - и (Ґифиль)": {
   "de": "i - i (Hif’il)",
   "en": "i - i (Hif’il)"
  },
@@ -6411,57 +6407,9 @@
   "de": "lefarsém",
   "en": "lefarsém"
  },
- "леха-": {
-  "de": "leha-",
-  "en": "leha-"
- },
- "лехаави́р": {
-  "de": "lehaawír",
-  "en": "lehaavír"
- },
  "лехаве́н": {
   "de": "lechawén",
   "en": "lechavén"
- },
- "лехави́": {
-  "de": "lehawí",
-  "en": "lehaví"
- },
- "лехагди́ль": {
-  "de": "lehagdil",
-  "en": "lehagdil"
- },
- "лехаки́м": {
-  "de": "lehakím",
-  "en": "lehakím"
- },
- "лехасби́р": {
-  "de": "lehasbír",
-  "en": "lehasbír"
- },
- "лехацли́ах": {
-  "de": "lehazlíach",
-  "en": "lehatzlíach"
- },
- "лехи-": {
-  "de": "lehi-",
-  "en": "lehi-"
- },
- "лехикане́с": {
-  "de": "lehikanés",
-  "en": "lehikanés"
- },
- "лехит-": {
-  "de": "lehit-",
-  "en": "lehit-"
- },
- "лехиткаде́м": {
-  "de": "lehitkadém",
-  "en": "lehitkadém"
- },
- "лехиштаме́ш": {
-  "de": "lehischtamésch",
-  "en": "lehishtamésh"
  },
  "лешадре́г": {
   "de": "leschadreg",
@@ -6474,6 +6422,54 @@
  "леэхо́ль": {
   "de": "leechól",
   "en": "leechól"
+ },
+ "леґа-": {
+  "de": "leha-",
+  "en": "leha-"
+ },
+ "леґаави́р": {
+  "de": "lehaawír",
+  "en": "lehaavír"
+ },
+ "леґави́": {
+  "de": "lehawí",
+  "en": "lehaví"
+ },
+ "леґагди́ль": {
+  "de": "lehagdil",
+  "en": "lehagdil"
+ },
+ "леґаки́м": {
+  "de": "lehakím",
+  "en": "lehakím"
+ },
+ "леґасби́р": {
+  "de": "lehasbír",
+  "en": "lehasbír"
+ },
+ "леґацли́ах": {
+  "de": "lehazlíach",
+  "en": "lehatzlíach"
+ },
+ "леґи-": {
+  "de": "lehi-",
+  "en": "lehi-"
+ },
+ "леґикане́с": {
+  "de": "lehikanés",
+  "en": "lehikanés"
+ },
+ "леґит-": {
+  "de": "lehit-",
+  "en": "lehit-"
+ },
+ "леґиткаде́м": {
+  "de": "lehitkadém",
+  "en": "lehitkadém"
+ },
+ "леґиштаме́ш": {
+  "de": "lehischtamésch",
+  "en": "lehishtamésh"
  },
  "ли/ле (инф.)": {
   "de": "li/le (Inf.)",
@@ -6627,10 +6623,6 @@
   "de": "machar",
   "en": "machar"
  },
- "махала́х": {
-  "de": "mahalách",
-  "en": "mahalách"
- },
  "махо́н": {
   "de": "machón",
   "en": "machón"
@@ -6658,6 +6650,10 @@
  "машинист, наборщик текста": {
   "de": "Schreibkraft, Schriftsetzer",
   "en": "typist, typesetter"
+ },
+ "маґала́х": {
+  "de": "mahalách",
+  "en": "mahalách"
  },
  "ме - о - ит (Транспорт)": {
   "de": "me - o - it (Fahrzeug)",
@@ -7951,38 +7947,6 @@
   "de": "Tatsache",
   "en": "fact"
  },
- "хаавара́": {
-  "de": "ha’awará",
-  "en": "ha’avará"
- },
- "хаваа́": {
-  "de": "hawaá",
-  "en": "havaá"
- },
- "хакама́": {
-  "de": "hakamá",
-  "en": "hakamá"
- },
- "хала́х": {
-  "de": "halách",
-  "en": "halách"
- },
- "халиха́": {
-  "de": "halichá",
-  "en": "halichá"
- },
- "хапала́": {
-  "de": "hapalá",
-  "en": "hapalá"
- },
- "хахнаса́": {
-  "de": "hachnasá",
-  "en": "hachnasá"
- },
- "хацлаха́": {
-  "de": "hazlachá",
-  "en": "hatzlachá"
- },
  "хаша́в": {
   "de": "chascháw",
   "en": "chasháv"
@@ -7995,69 +7959,17 @@
   "de": "chaschúw",
   "en": "chashúv"
  },
- "хесбе́р": {
-  "de": "hesbér",
-  "en": "hesbér"
- },
  "хешбо́н": {
   "de": "cheschbón",
   "en": "cheshbón"
- },
- "хи/ха": {
-  "de": "hi/ha",
-  "en": "hi/ha"
- },
- "хисби́р": {
-  "de": "hisbír",
-  "en": "hisbír"
- },
- "хит-": {
-  "de": "hit-",
-  "en": "hit-"
- },
- "хиткаде́м": {
-  "de": "hitkadém",
-  "en": "hitkadém"
- },
- "хиткадму́т": {
-  "de": "hitkadmút",
-  "en": "hitkadmút"
- },
- "хиткатву́т": {
-  "de": "hitkatwút",
-  "en": "hitkatvút"
- },
- "хитмахшеву́т": {
-  "de": "hitmachschewút",
-  "en": "hitmachshevút"
- },
- "хитпатху́т": {
-  "de": "hitpatchút",
-  "en": "hitpatchút"
- },
- "хицли́ах": {
-  "de": "hizlíach",
-  "en": "hitzlíach"
- },
- "хиштаме́ш": {
-  "de": "hischtamésch",
-  "en": "hishtamésh"
  },
  "ход, шаг, течение процесса": {
   "de": "Zug, Schritt, Verlauf eines Vorgangs",
   "en": "move, step, course of a process"
  },
- "ходаа́": {
-  "de": "hoda’a",
-  "en": "hoda’a"
- },
  "ходьба, прогулка пешком": {
   "de": "Gehen, Spaziergang",
   "en": "walking, a walk"
- },
- "холе́х": {
-  "de": "holéch",
-  "en": "holéch"
  },
  "хоше́в": {
   "de": "choschéw",
@@ -8211,6 +8123,98 @@
   "de": "jaschaw",
   "en": "yashav"
  },
+ "Ґитпаэль (Наст. вр. / Сущ.)": {
+  "de": "Hitpa’el (Präs. / Nomen)",
+  "en": "Hitpa’el (pres. / noun)"
+ },
+ "Ґитпаэль с метатезой (הִשְׁתַּ-)": {
+  "de": "Hitpa’el mit Metathese (הִשְׁתַּ-)",
+  "en": "Hitpa’el with metathesis (הִשְׁתַּ-)"
+ },
+ "ґаавара́": {
+  "de": "ha’awará",
+  "en": "ha’avará"
+ },
+ "ґаваа́": {
+  "de": "hawaá",
+  "en": "havaá"
+ },
+ "ґакама́": {
+  "de": "hakamá",
+  "en": "hakamá"
+ },
+ "ґала́х": {
+  "de": "halách",
+  "en": "halách"
+ },
+ "ґалиха́": {
+  "de": "halichá",
+  "en": "halichá"
+ },
+ "ґапала́": {
+  "de": "hapalá",
+  "en": "hapalá"
+ },
+ "ґахнаса́": {
+  "de": "hachnasá",
+  "en": "hachnasá"
+ },
+ "ґацлаха́": {
+  "de": "hazlachá",
+  "en": "hatzlachá"
+ },
+ "ґесбе́р": {
+  "de": "hesbér",
+  "en": "hesbér"
+ },
+ "ґи/ґа": {
+  "de": "hi/ha",
+  "en": "hi/ha"
+ },
+ "ґисби́р": {
+  "de": "hisbír",
+  "en": "hisbír"
+ },
+ "ґит-": {
+  "de": "hit-",
+  "en": "hit-"
+ },
+ "ґиткаде́м": {
+  "de": "hitkadém",
+  "en": "hitkadém"
+ },
+ "ґиткадму́т": {
+  "de": "hitkadmút",
+  "en": "hitkadmút"
+ },
+ "ґиткатву́т": {
+  "de": "hitkatwút",
+  "en": "hitkatvút"
+ },
+ "ґитмахшеву́т": {
+  "de": "hitmachschewút",
+  "en": "hitmachshevút"
+ },
+ "ґитпатху́т": {
+  "de": "hitpatchút",
+  "en": "hitpatchút"
+ },
+ "ґицли́ах": {
+  "de": "hizlíach",
+  "en": "hitzlíach"
+ },
+ "ґиштаме́ш": {
+  "de": "hischtamésch",
+  "en": "hishtamésh"
+ },
+ "ґодаа́": {
+  "de": "hoda’a",
+  "en": "hoda’a"
+ },
+ "ґоле́х": {
+  "de": "holéch",
+  "en": "holéch"
+ },
  "ו (о/у)": {
   "de": "ו (o/u)",
   "en": "ו (o/u)"
@@ -8266,9 +8270,5 @@
  "❌ Не совсем так. Правильный разбор:": {
   "de": "❌ Nicht ganz. Die richtige Zerlegung:",
   "en": "❌ Not quite. The correct breakdown:"
- },
- "Закрыть": {
-  "en": "Close",
-  "de": "Schließen"
  }
 }

@@ -967,13 +967,20 @@ function setupSnakeWordTarget(isFirst = false) {
 function spawnSnakeMorphemes() {
     const items = [];
     const occupied = new Set(gameState.snakeBody.map(s => `${s.x},${s.y}`));
+    // Не ближе 3 клеток к голове (с учётом перехода через край): иначе первый же шаг «съедал» часть слова незаметно —
+    // владелец, 17.12.2026: «нужно было съесть приставку, а этого не было»
+    const head = gameState.snakeBody[0] || { x: 0, y: 0 };
+    const near = (x, y) => {
+        const dx = Math.abs(x - head.x), dy = Math.abs(y - head.y);
+        return Math.min(dx, gameState.snakeCols - dx) + Math.min(dy, gameState.snakeRows - dy) < 3;
+    };
 
     function getFreeCell() {
-        for (let tries = 0; tries < 200; tries++) {
+        for (let tries = 0; tries < 400; tries++) {
             const x = Math.floor(Math.random() * gameState.snakeCols);
             const y = Math.floor(Math.random() * gameState.snakeRows);
             const key = `${x},${y}`;
-            if (!occupied.has(key)) {
+            if (!occupied.has(key) && (tries > 300 || !near(x, y))) {
                 occupied.add(key);
                 return { x, y };
             }
