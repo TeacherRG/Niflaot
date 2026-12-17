@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useAccount } from '../core/account';
 import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
 import { Colophon } from './Colophon';
@@ -452,7 +453,8 @@ function Host({ code }: { code: string }) {
 function Player({ code }: { code: string }) {
   const { t, locale } = useI18n();
   const me = useMemo(() => playerId(code), [code]);
-  const [name, setName] = useState(me.name);
+  const { me: account } = useAccount();
+  const [name, setName] = useState(me.name || account?.user.nick || '');
   const [joined, setJoined] = useState(false);
   const { view: raw, status, error, send } = useRoom(code, `role=player&pid=${me.pid}`);
   // the host's screen may be in another language: on my phone — the question in mine (owner, 16.12.2026)
@@ -475,6 +477,17 @@ function Player({ code }: { code: string }) {
   useEffect(() => {
     if (status === 'open' && (joined || inGame) && name.trim()) send({ t: 'hello', name });
   }, [status]); // eslint-disable-line react-hooks/exhaustive-deps
+  // with an account — straight in under the nick, no form (owner, 17.12.2026: «зарегистрированному не нужно заполнять имя»)
+  const auto = useRef(false);
+  useEffect(() => {
+    const nick = account?.user.nick;
+    if (auto.current || !nick || status !== 'open' || !raw || raw.me || raw.phase === 'final') return;
+    auto.current = true;
+    const n = me.name || nick;
+    rememberName(code, me.pid, n);
+    setJoined(true);
+    send({ t: 'hello', name: n });
+  }, [status, !!raw, account?.user.nick]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!v) return <Connection status={status} />;
   if (!v.me)

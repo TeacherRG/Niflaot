@@ -974,16 +974,19 @@ function DreidelPlayer({ code, seat, onSeat, hostView, onNext }: { code: string;
     else if (error === 'name') hint({ title: t('dr.h.nameT'), body: t('dr.h.name'), then: focusName(seat ? '.dreidel-seat' : '') });
   }, [error]);
   // The host always plays: their seat joins by itself when the name is known (the account's nick or the name from before).
+  // A friend with an account joins by the link at once, under the nick (owner, 17.12.2026: «зарегистрированному не нужно
+  // заполнять имя»); without an account — the form.
   const autoSent = useRef<DreidelView | null>(null);
   useEffect(() => {
-    if (!seat || status !== 'open' || !view || view.me || view.phase !== 'lobby' || autoSent.current) return;
+    if (status !== 'open' || !view || view.me || view.phase !== 'lobby' || autoSent.current) return;
+    if (!seat && !account?.user.nick) return;
     if (!withAccount && !name.trim()) return;
     autoSent.current = view;
     const n = name.trim() || account?.user.nick || '';
     if (n) saveDreidelName(code, n);
     setJoined(true);
     send({ t: 'hello', name: n });
-  }, [seat, status, view, withAccount]);
+  }, [seat, status, view, withAccount, account?.user.nick]);
   useEffect(() => { if (status !== 'open') autoSent.current = null; }, [status]);
   if (behind && hostView) return <GameBoard view={hostView} onNext={onNext} />;
   if (seat && view && !view.me && view.phase !== 'lobby') return null;
