@@ -1,3 +1,4 @@
+import { AVATAR_KEY } from './avatarRules';
 import { track } from './analytics';
 /**
  * «Войти» — the account (server: assistant/src/accounts.ts). Since 02.11.2026 the site opens only signed in (src/core/gate.ts:
@@ -257,7 +258,8 @@ function snapshot(): Snapshot {
   try {
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i)!;
-      if (isSynced(k)) s[k] = localStorage.getItem(k)!;
+      // a child's photo stays on the device (owner, 17.12.2026)
+      if (isSynced(k) && !(k === AVATAR_KEY && state.me?.user.age !== 'adult')) s[k] = localStorage.getItem(k)!;
     }
   } catch {}
   return s;

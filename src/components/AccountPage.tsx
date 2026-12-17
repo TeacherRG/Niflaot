@@ -35,7 +35,7 @@ import { trialEnd } from '../core/gate';
 import { inTelegram } from '../core/telegram';
 import { Colophon } from './Colophon';
 import { Icon } from './ui';
-import { AVATARS, setAvatar, useAvatar } from '../core/avatar';
+import { avatarFromFile, setAvatar, useAvatar } from '../core/avatar';
 
 /** the server's error code → the text for the player */
 function useErr() {
@@ -581,29 +581,58 @@ export function SignInPage() {
   );
 }
 
-/** «Аватар» (owner, 17.12.2026): a sign of the set — on the account button at the top of every page; with an account — on all devices. */
 function HeadAvatar() {
   const avatar = useAvatar();
-  return avatar ? <span className="acc-head-av" aria-hidden="true">{avatar}</span> : null;
+  return avatar ? <img className="acc-head-av" src={avatar} alt="" width={56} height={56} /> : null;
 }
 
+/** «Аватар» (owner, 17.12.2026: «загрузка с телефона, с компьютера»): one's own picture — on the account button at the top of every page; an adult's account — on all devices. */
 function AvatarCard() {
   const { t } = useI18n();
+  const { me } = useAccount();
   const avatar = useAvatar();
+  const [err, setErr] = useState('');
+  const [busy, setBusy] = useState(false);
+  const pick = async (f: File | undefined) => {
+    if (!f) return;
+    setErr('');
+    setBusy(true);
+    try {
+      if (!setAvatar(await avatarFromFile(f))) setErr(t('acc.avatarFull'));
+    } catch {
+      setErr(t('acc.avatarBad'));
+    } finally {
+      setBusy(false);
+    }
+  };
   return (
     <section className="acc-card acc-avatar">
-      <h2>{avatar || '🙂'} {t('acc.avatar')}</h2>
-      <div className="acc-avatars" role="radiogroup" aria-label={t('acc.avatar')}>
-        <button type="button" role="radio" aria-checked={!avatar} className={!avatar ? 'on' : ''} onClick={() => setAvatar('')} aria-label={t('acc.avatarNone')} title={t('acc.avatarNone')}>
-          <Icon name="user" size={22} />
-        </button>
-        {AVATARS.map((a) => (
-          <button key={a} type="button" role="radio" aria-checked={avatar === a} className={avatar === a ? 'on' : ''} onClick={() => setAvatar(a)}>
-            {a}
-          </button>
-        ))}
+      <h2>{t('acc.avatar')}</h2>
+      <div className="acc-avatar-row">
+        <span className="acc-avatar-big">{avatar ? <img src={avatar} alt={t('acc.avatar')} width={96} height={96} /> : <Icon name="user" size={40} />}</span>
+        <div className="acc-avatar-btns">
+          <label className={`btn${busy ? ' busy' : ''}`}>
+            📷 {t(avatar ? 'acc.avatarChange' : 'acc.avatarUpload')}
+            <input
+              type="file"
+              accept="image/*"
+              hidden
+              disabled={busy}
+              onChange={(e) => {
+                void pick(e.target.files?.[0]);
+                e.target.value = '';
+              }}
+            />
+          </label>
+          {avatar && (
+            <button type="button" className="btn ghost" onClick={() => setAvatar('')}>
+              {t('acc.avatarRemove')}
+            </button>
+          )}
+        </div>
       </div>
-      <p className="acc-note">{t('acc.avatarNote')}</p>
+      {err && <p className="acc-err" role="alert">{err}</p>}
+      <p className="acc-note">{t(me?.user.age === 'child' ? 'acc.avatarNoteKid' : 'acc.avatarNote')}</p>
     </section>
   );
 }

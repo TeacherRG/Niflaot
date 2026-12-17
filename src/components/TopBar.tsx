@@ -85,7 +85,7 @@ function AccountChip() {
         <Flame />
         {h.streak > 0 && <b>{h.streak}</b>}
       </span>
-      {avatar ? <span className="acc-chip-av" aria-hidden="true">{avatar}</span> : <Icon name="user" size={18} />}
+      {avatar ? <img className="acc-chip-av" src={avatar} alt="" width={24} height={24} /> : <Icon name="user" size={18} />}
       <span className="acc-chip-name">{token ? (nick ?? '…') : t('acc.chipGuest')}</span>
     </a>
   );
