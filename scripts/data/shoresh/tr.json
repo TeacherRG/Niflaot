@@ -8382,5 +8382,9 @@
  "🔒 Ещё не собрано": {
   "de": "🔒 Noch nicht gebaut",
   "en": "🔒 Not built yet"
+ },
+ "Поделиться": {
+  "en": "Share",
+  "de": "Teilen"
  }
 }
