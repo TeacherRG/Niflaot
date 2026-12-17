@@ -3,7 +3,7 @@ import { AddCourse } from './AddCourse';
 import { Sheet } from './ui';
 import { useI18n } from '../i18n';
 import type { MessageKey } from '../i18n/locales/ru';
-import { TopBar } from './TopBar';
+import { ShareButton, TopBar } from './TopBar';
 import { Colophon } from './Colophon';
 import { LESSONS, PARSHIOT, type ParshaId } from '../lessons';
 import { useMode } from '../core/mode';
@@ -2057,6 +2057,8 @@ function ShoreshLab({ start }: { start?: 'snake' }) {
   fullNow.current = full;
   const coins = useBalance();
   const game = useGame();
+  // «Поделиться» из самой игры (📤 в змейке): на весь экран верхней панели сайта не видно — открываем то же меню здесь
+  const share = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const fit = () => {
       const el = frame.current;
@@ -2093,6 +2095,10 @@ function ShoreshLab({ start }: { start?: 'snake' }) {
         setPlay(on);
         return;
       }
+      if (d?.shoresh === 'share') {
+        share.current?.querySelector<HTMLButtonElement>('.share-btn')?.click();
+        return;
+      }
       if (d?.shoresh !== 'earn' || typeof d.id !== 'string' || !/^sh:[a-z0-9:-]{1,40}$/.test(d.id)) return;
       markStudied();
       earn('answer', d.id);
@@ -2113,6 +2119,11 @@ function ShoreshLab({ start }: { start?: 'snake' }) {
         <button type="button" className="ln-roots-close" onClick={() => setFull(false)} aria-label={t('ln.roots.close')}>
           ✕
         </button>
+      )}
+      {play && (
+        <div ref={share} className="ln-roots-share">
+          <ShareButton />
+        </div>
       )}
       <iframe ref={frame} key={src} className="ln-roots-frame" src={src} title={t('ln.tab.roots')} onLoad={send} />
     </section>

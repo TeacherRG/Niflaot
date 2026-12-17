@@ -179,6 +179,19 @@ function peleClaimed() {
     }
 }
 
+// «Поделиться» изнутри приложения: на весь экран верхняя панель сайта не видна — меню открывает страница сайта
+function shoreshShare() {
+    if (PELE.inFrame) {
+        try {
+            window.parent.postMessage({ shoresh: 'share' }, location.origin);
+            return;
+        } catch (e) {}
+    }
+    const url = location.href;
+    if (navigator.share) navigator.share({ title: document.title, url }).catch(() => {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
+}
+
 function shoreshEarn(id) {
     if (!PELE.inFrame || !PELE.on) return false;
     const claimed = peleClaimed();

@@ -800,6 +800,7 @@ function openSnakeScreen() {
             <span id="snake-lives" class="snk-lives" aria-label="Lives"></span>
             <span class="snk-score">Score: <b id="snake-score">0</b></span>
             <button id="snake-words-btn" onclick="toggleSnakePause()" class="snk-words-btn" aria-expanded="false" title="Words built">📜 <b id="snake-built">0</b> ▾</button>
+            <button onclick="shoreshShare()" class="snk-share" title="Share" aria-label="Share">📤</button>
             <button id="snake-pause" onclick="toggleSnakePause()" class="snk-pause" title="Pause">❚❚</button>
         </div>
         <div id="snake-task" class="snk-task"></div>

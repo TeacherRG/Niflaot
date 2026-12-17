@@ -6669,3 +6669,8 @@ html.ln-roots-on{overflow:hidden}
 @media screen{.rd-corner{border-image:linear-gradient(var(--paper) 0,var(--paper) 62%,transparent) fill 0 / 0 / 0 100vw}}
 /* the translation column: words without their own side padding — even spaces */
 .rd-cols .rd-col-l .rd-w,.sd-cols .sd-col-l .rd-w{padding-inline:0}
+
+/* «Поделиться» из змейки на весь экран: меню сайта у правого верхнего угла, сама кнопка — в игре (📤) */
+.ln-roots-share{position:fixed;z-index:1002;top:calc(60px + var(--sat,0px));right:12px;width:0;height:0}
+.ln-roots-share .share-btn{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.ln-roots-share .share-list{position:absolute;right:0;top:0}
