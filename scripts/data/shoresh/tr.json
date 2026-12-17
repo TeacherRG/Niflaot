@@ -1571,6 +1571,10 @@
   "de": "Spenden, Freiwilliger, großzügig",
   "en": "To donate, volunteer, generous"
  },
+ "Жизни": {
+  "en": "Lives",
+  "de": "Leben"
+ },
  "Жить, жизнь": {
   "de": "Leben, Leben",
   "en": "Living, life"
@@ -4631,13 +4635,13 @@
   "de": "Sinken, niedrig, Höhe (gering)",
   "en": "Descending, low, height (low)"
  },
+ "Собери слово · собрано слов:": {
+  "en": "Build the word · words built:",
+  "de": "Bau das Wort · Wörter gebaut:"
+ },
  "Соберите все производные слова в конструкторе справа:": {
   "de": "Bau alle abgeleiteten Wörter im Baukasten rechts:",
   "en": "Build all derived words in the constructor on the right:"
- },
- "Соберите слово · собрано слов:": {
-  "de": "Bau das Wort · gebaute Wörter:",
-  "en": "Build the word · words built:"
  },
  "Соберите слово со значением:": {
   "de": "Bau ein Wort mit der Bedeutung:",
