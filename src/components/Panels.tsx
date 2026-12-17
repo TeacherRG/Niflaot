@@ -410,11 +410,12 @@ export function Panels() {
               {link('#/koelet', num('ק', true), t('koelet.title'), t('koelet.menuSub'))}
             </>
           ))}
-          {group(<Icon name="grid" />, t('menu.misc'), t('menu.miscSub'), starts('#/facts', '#/shabbat-table', '#/digest', '#/coins', '#/leaders', '#/reviews', '#/clock', '#/calc', '#/cheder', '#/my'), (
+          {group(<Icon name="grid" />, t('menu.misc'), t('menu.miscSub'), starts('#/facts', '#/shabbat-table', '#/digest', '#/print', '#/coins', '#/leaders', '#/reviews', '#/clock', '#/calc', '#/cheder', '#/my'), (
             <>
               {lessonSlug && link(`#/${lessonSlug}/print`, <Icon name="print" />, t('print.button'))}
               {link('#/shabbat-table', <Icon name="print" />, t('table.title'), t('table.menuSub'))}
               {link('#/digest', <Icon name="print" />, t('digest.title'), t('digest.menuSub'))}
+              {link('#/print', <Icon name="print" />, t('pa.title'), t('pa.menuSub'))}
               {link('#/my', num('📌'), t('my.title'), t('my.menuSub'))}
               {link('#/cheder', num('🚂'), t('chd.title'), t('chd.menuSub'))}
               {link('#/facts', <Icon name="hash" />, t('facts.title'), t('facts.menuSub'))}

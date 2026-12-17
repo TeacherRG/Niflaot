@@ -103,6 +103,7 @@ const DreidelPage = page(() => import('./components/DreidelPage'), 'DreidelPage'
 const NigunPage = page(() => import('./components/NigunPage'), 'NigunPage');
 const ShabbatTable = page(() => import('./components/ShabbatTable'), 'ShabbatTable');
 const WeekDigest = page(() => import('./components/WeekDigest'), 'WeekDigest');
+const PrintArchivePage = page(() => import('./components/PrintArchivePage'), 'PrintArchivePage');
 const ZipPage = page(() => import('./components/ZipPage'), 'ZipPage');
 const PatchesPage = page(() => import('./components/PatchesPage'), 'PatchesPage');
 const GroupsPage = page(() => import('./components/GroupsPage'), 'GroupsPage');
@@ -407,6 +408,8 @@ function Site() {
             <ClockPage />
           ) : slug === 'koelet' ? (
             <KoeletPage />
+          ) : slug === 'print' && !view ? (
+            <PrintArchivePage />
           ) : slug === 'shabbat-table' ? (
             <ShabbatTable key={route} parsha={view || undefined} />
           ) : slug === 'digest' && (!view || /^\d{4}-\d{2}-\d{2}$/.test(view)) ? (

@@ -65,7 +65,7 @@ export function TabBar({ slug, view, ai = true }: { slug: string; view?: string;
   return (
     <nav className={`tabbar no-print${adults ? ' adults' : ''}`} aria-label={t('tab.label')}>
       {adults && (
-        <button type="button" className="tab" aria-haspopup="dialog" aria-expanded={printing} aria-current={view === 'print' || slug === 'shabbat-table' || slug === 'digest' ? 'page' : undefined} onClick={() => setPrinting(true)}>
+        <button type="button" className="tab" aria-haspopup="dialog" aria-expanded={printing} aria-current={view === 'print' || slug === 'shabbat-table' || slug === 'digest' || slug === 'print' ? 'page' : undefined} onClick={() => setPrinting(true)}>
           <span className="tab-ic">
             <Icon name="print" />
           </span>
@@ -136,6 +136,7 @@ function PrintSheet({ open, onClose, slug, view }: { open: boolean; onClose: () 
         {item('#/turim', t('turim.title'))}
         {item('#/shabbat-table', t('table.title'), t('table.menuSub'))}
         {item('#/digest', t('digest.title'), t('digest.menuSub'))}
+        {item('#/print', t('pa.title'), t('pa.menuSub'))}
         {weekLesson && item(`#/${weekLesson.slug}/print`, t('tab.printLesson'), t('tab.printLessonSub'))}
         {weekMemo && item(`#/${weekMemo.slug}/print/memo`, t('tab.printMemo'), t('tab.printMemoSub'))}
         <p className="print-sheet-note">{t('tab.printNote')}</p>
