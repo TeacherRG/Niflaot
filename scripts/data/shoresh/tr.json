@@ -1,11 +1,11 @@
 {
- "(без подсказки цветов):": {
-  "de": "(ohne Farbhinweise):",
-  "en": "(no color hints):"
- },
  "(буд. вр.)": {
   "de": "(Fut.)",
   "en": "(fut.)"
+ },
+ "(буква внутри корня) — ו или י между буквами корня. Чаще всего подсказывает звук «о», «у» или «и».": {
+  "de": "(Buchstabe in der Wurzel) — ו oder י zwischen Wurzelbuchstaben. Meist zeigt er den Laut «o», «u» oder «i».",
+  "en": "(letter inside the root) — ו or י between root letters. Mostly it shows the sound «o», «u» or «i»."
  },
  "(возвратный инфинитив)": {
   "de": "(reflexiver Infinitiv)",
@@ -43,6 +43,14 @@
   "de": "(Ort / Ergebnis)",
   "en": "(place / result)"
  },
+ "(морфема в конце слова) — буквы после корня: женский род, множественное число, предмет, место…": {
+  "de": "(Morphem am Wortende) — Buchstaben nach der Wurzel: weiblich, Mehrzahl, Gegenstand, Ort…",
+  "en": "(morpheme at the end of the word) — letters after the root: feminine, plural, object, place…"
+ },
+ "(морфема в начале слова) — буквы перед корнем. Они меняют вид слова: «делать», «он будет», «место» и т. п.": {
+  "de": "(Morphem am Wortanfang) — Buchstaben vor der Wurzel. Sie ändern die Wortart: «tun», «er wird», «Ort» usw.",
+  "en": "(morpheme at the start of the word) — letters before the root. They change the kind of word: «to do», «he will», «place» and so on."
+ },
  "(наст. вр. / деятель)": {
   "de": "(Präs. / Handelnder)",
   "en": "(pres. / doer)"
@@ -58,6 +66,10 @@
  "(наст. вр.)": {
   "de": "(Präs.)",
   "en": "(pres.)"
+ },
+ "(никуд) — точки и чёрточки при буквах. Одни и те же буквы с другими огласовками звучат иначе и дают другое слово.": {
+  "de": "(Nikud) — Punkte und Striche an den Buchstaben. Dieselben Buchstaben mit anderen Vokalen klingen anders und ergeben ein anderes Wort.",
+  "en": "(nikud) — dots and dashes by the letters. The same letters with other vowels sound different and make another word."
  },
  "(он сделает, буд. вр.)": {
   "de": "(er wird tun, Fut.)",
@@ -127,21 +139,9 @@
   "de": "+5 Sek. für jedes Wort • Kombo x2",
   "en": "+5 sec for each word • Combo x2"
  },
- ", вставка:": {
-  "de": ", Infix:",
-  "en": ", infix:"
- },
- ", окончание:": {
-  "de": ", Endung:",
-  "en": ", suffix:"
- },
  ", отсекая служебные морфемы.": {
   "de": "und trenne die Hilfsmorpheme ab.",
   "en": ", cutting away the grammatical morphemes."
- },
- ", приставка:": {
-  "de": ", Präfix:",
-  "en": ", prefix:"
  },
  "-а / направл.": {
   "de": "-a / Richt.",
@@ -231,14 +231,6 @@
   "de": "Der 1. Buchstabe נ bleibt an seinem Platz.",
   "en": "The 1st letter נ stays in place."
  },
- "1. Выберите корень (Шореш):": {
-  "de": "1. Wähle die Wurzel (Schoresch):",
-  "en": "1. Choose the root (Shoresh):"
- },
- "1. Выберите корень, приставку, вставки и окончание, из которых построено слово на экране.": {
-  "de": "1. Wähle die Wurzel, Vorsilbe, Einfügungen und Endung, aus denen das Wort auf dem Bildschirm besteht.",
-  "en": "1. Choose the root, prefix, insertions and ending that make up the word on the screen."
- },
  "1. Обучение": {
   "de": "1. Lernen",
   "en": "1. Learn"
@@ -247,9 +239,9 @@
   "de": "1. Wurzeljäger",
   "en": "1. Root Hunter"
  },
- "1. Приставки (начало слова)": {
-  "de": "1. Vorsilben (Wortanfang)",
-  "en": "1. Prefixes (start of word)"
+ "1. Приставки — в начале слова": {
+  "de": "1. Vorsilben — am Wortanfang",
+  "en": "1. Prefixes — at the start of the word"
  },
  "10 вопросов": {
   "de": "10 Fragen",
@@ -259,21 +251,13 @@
   "de": "10 praktischen Aufgaben",
   "en": "10 practical tasks"
  },
- "2. Вставки внутрь корня (Матер лекционис)": {
-  "de": "2. Einfügungen in die Wurzel (Matres lectionis)",
-  "en": "2. Insertions inside the root (Matres lectionis)"
- },
- "2. Нажмите «Проверить разбор», чтобы увидеть цветовую схему и послушать произношение.": {
-  "de": "2. Drück auf „Zerlegung prüfen“, um das Farbschema zu sehen und die Aussprache zu hören.",
-  "en": "2. Press “Check analysis” to see the color scheme and hear the pronunciation."
+ "2. Вставки — внутри корня (ו / י)": {
+  "de": "2. Einschübe — in der Wurzel (ו / י)",
+  "en": "2. Infixes — inside the root (ו / י)"
  },
  "2. Практика": {
   "de": "2. Üben",
   "en": "2. Practice"
- },
- "2. Приставка в начале слова:": {
-  "de": "2. Vorsilbe am Wortanfang:",
-  "en": "2. Prefix at the start of the word:"
  },
  "2. Семья или чужак?": {
   "de": "2. Familie oder Fremder?",
@@ -311,13 +295,9 @@
   "de": "3. Buchstabe He (ל״ה)",
   "en": "3rd letter Hey (ל״ה)"
  },
- "3. Внутренняя вставка (ו / י):": {
-  "de": "3. Innere Einfügung (ו / י):",
-  "en": "3. Inner insertion (ו / י):"
- },
- "3. Окончания и суффиксы (конец слова)": {
-  "de": "3. Endungen und Suffixe (Wortende)",
-  "en": "3. Endings and suffixes (end of word)"
+ "3. Окончания — в конце слова": {
+  "de": "3. Endungen — am Wortende",
+  "en": "3. Endings — at the end of the word"
  },
  "3. Словесный Алхимик": {
   "de": "3. Wort-Alchemist",
@@ -359,13 +339,9 @@
   "de": "4. Morphem-Schlange",
   "en": "4. Morpheme Snake"
  },
- "4. Окончание / суффикс:": {
-  "de": "4. Endung / Suffix:",
-  "en": "4. Ending / suffix:"
- },
- "4. Схема огласовок (звучание)": {
-  "de": "4. Vokalschema (Klang)",
-  "en": "4. Vowel pattern (sound)"
+ "4. Огласовки — как звучит слово": {
+  "de": "4. Vokalzeichen — wie das Wort klingt",
+  "en": "4. Vowel marks — how the word sounds"
  },
  "5. Игры": {
   "de": "5. Spiele",
@@ -398,6 +374,14 @@
  ": живая сборка слов из 3- и 4-буквенных корней в мини-конструкторе и морфемный анализ с озвучкой.": {
   "de": ": Wörter live aus 3- und 4-buchstabigen Wurzeln im Mini-Baukasten bauen und Morpheme mit Sprachausgabe zerlegen.",
   "en": ": live word building from 3- and 4-letter roots in a mini-constructor and morpheme analysis with audio."
+ },
+ "«Подсказка»": {
+  "de": "«Hinweis»",
+  "en": "«Hint»"
+ },
+ "· собрано": {
+  "de": "· gebaut",
+  "en": "· built"
  },
  "· ✦ новая морфема": {
   "en": "· ✦ new morpheme",
@@ -787,6 +771,10 @@
   "de": "Futur einer hohlen Wurzel (ע״ו)",
   "en": "Future tense of a hollow root (ע״ו)"
  },
+ "Буква без цвета — полное написание: она подсказывает звук и не относится к частям слова.": {
+  "de": "Ein Buchstabe ohne Farbe ist volle Schreibung: er zeigt den Laut und gehört zu keinem Wortteil.",
+  "en": "A letter without colour is full spelling: it shows the sound and is not one of the word parts."
+ },
  "Буква корня выпадает? Нажмите на неё.": {
   "en": "Does a root letter drop out? Tap it.",
   "de": "Fällt ein Wurzelbuchstabe aus? Tippe darauf."
@@ -1031,9 +1019,21 @@
   "de": "Zeit:",
   "en": "Time:"
  },
+ "Все": {
+  "de": "Alle",
+  "en": "All"
+ },
  "Все слова": {
   "de": "Alle Wörter",
   "en": "All words"
+ },
+ "Все слова корня": {
+  "de": "Alle Wörter der Wurzel",
+  "en": "All words of the root"
+ },
+ "Все слова от корня": {
+  "de": "Alle Wörter der Wurzel",
+  "en": "All words from the root"
  },
  "Все собранные слова ▾": {
   "de": "Alle gebauten Wörter ▾",
@@ -1171,6 +1171,10 @@
   "de": "Einschub י + Endung ה (-a) bilden ein Nomen des Vorgangs.",
   "en": "Infix י + ending ה (-a) form a noun of process."
  },
+ "Вставки": {
+  "de": "Einschübe",
+  "en": "Infixes"
+ },
  "Встречать, встреча": {
   "de": "Treffen, Treffen",
   "en": "To meet, meeting"
@@ -1207,6 +1211,10 @@
   "de": "Wähle eine der Antworten!",
   "en": "Choose one of the answers!"
  },
+ "Выберите цвет и нажимайте на буквы слова:": {
+  "de": "Wähle eine Farbe und tippe auf die Buchstaben:",
+  "en": "Pick a colour and tap the letters of the word:"
+ },
  "Выбирать, выборы": {
   "de": "Wählen, Wahlen",
   "en": "Choosing, elections"
@@ -1219,9 +1227,9 @@
   "de": "Anderes Spiel wählen",
   "en": "Choose another game"
  },
- "Выделите корень и служебные морфемы": {
-  "de": "Finde die Wurzel und die Hilfsmorpheme",
-  "en": "Identify the root and grammatical morphemes"
+ "Выбрать части слова": {
+  "de": "Wortteile wählen",
+  "en": "Choose word parts"
  },
  "Выжимать (сок/бельё), соковыжималка": {
   "de": "Auspressen (Saft/Wäsche), Saftpresse",
@@ -1311,10 +1319,6 @@
   "de": "Familie",
   "en": "Family"
  },
- "Гнездо слов корня": {
-  "de": "Wortfamilie der Wurzel",
-  "en": "The root’s word family"
- },
  "Гнить, гниль": {
   "de": "Faulen, Fäulnis",
   "en": "To rot, rot"
@@ -1350,6 +1354,10 @@
  "Готовить к будущему, будущее": {
   "de": "Für die Zukunft vorbereiten, Zukunft",
   "en": "To prepare for the future, future"
+ },
+ "Готово": {
+  "de": "Fertig",
+  "en": "Done"
  },
  "Град (погода)": {
   "de": "Hagel (Wetter)",
@@ -1491,9 +1499,9 @@
   "de": "Andere Wörter dieser Wurzel:",
   "en": "Other words of this root:"
  },
- "Другое слово ↻": {
-  "de": "Anderes Wort ↻",
-  "en": "Another word ↻"
+ "Другое слово": {
+  "de": "Anderes Wort",
+  "en": "Another word"
  },
  "Дублировать, копия (4 буквы)": {
   "de": "Duplizieren, Kopie (4 Buchstaben)",
@@ -1731,18 +1739,6 @@
   "de": "Wissen, Wissenschaft",
   "en": "Knowing, science"
  },
- "Значение:": {
-  "de": "Bedeutung:",
-  "en": "Meaning:"
- },
- "Значение: «": {
-  "de": "Bedeutung: „",
-  "en": "Meaning: “"
- },
- "Значение: «письмо (почтовое)»": {
-  "de": "Bedeutung: „Brief (Post)“",
-  "en": "Meaning: “letter (mail)”"
- },
  "Золото, золотой": {
   "de": "Gold, golden",
   "en": "Gold, golden"
@@ -1778,6 +1774,10 @@
  "Идти, ходить": {
   "de": "Gehen, laufen",
   "en": "Going, walking"
+ },
+ "Из этих букв получается несколько слов — их различает звучание. Откройте «Выбрать части слова» → «Огласовки» и выберите нужную.": {
+  "de": "Aus diesen Buchstaben entstehen mehrere Wörter — der Klang unterscheidet sie. Öffne «Wortteile wählen» → «Vokalzeichen» und wähle.",
+  "en": "These letters make several words — the sound tells them apart. Open «Choose word parts» → «Vowel marks» and pick one."
  },
  "Измерять, мерить, размер, индекс": {
   "de": "Messen, Größe, Index",
@@ -1987,9 +1987,13 @@
   "de": "Zum Üben →",
   "en": "To practice →"
  },
- "Как работает Деконструктор": {
-  "de": "So funktioniert der Zerleger",
-  "en": "How the Deconstructor works"
+ "Как образовано?": {
+  "de": "Wie ist es gebildet?",
+  "en": "How is it formed?"
+ },
+ "Как образуются слова?": {
+  "de": "Wie entstehen Wörter?",
+  "en": "How are words formed?"
  },
  "Каменеть, камень, драгоценный камень": {
   "de": "Versteinern, Stein, Edelstein",
@@ -2118,14 +2122,6 @@
  "Кормить семью, зарабатывать на жизнь (4 буквы)": {
   "de": "Die Familie ernähren, den Lebensunterhalt verdienen (4 Buchstaben)",
   "en": "To provide for a family, earn a living (4 letters)"
- },
- "Корни Уровня": {
-  "de": "Wurzeln der Stufe",
-  "en": "Roots of Level"
- },
- "Корни Уровня 1": {
-  "de": "Wurzeln der Stufe 1",
-  "en": "Level 1 roots"
  },
  "Край, конец, предел": {
   "de": "Rand, Ende, Grenze",
@@ -2551,6 +2547,10 @@
   "de": "Tippe direkt auf den 1. Wurzelbuchstaben **נ** im weißen Block „Wurzelkern“, damit er durchgestrichen wird („wegfällt“), setze die blaue Vorsilbe **י** und den Einschub **ו** in den Slot **Ein.2**!",
   "en": "Tap the 1st root letter **נ** right in the white “Root core” block so it gets crossed out (“drops out”), then put the blue prefix **י** and the infix **ו** in slot **inf.2**!"
  },
+ "Нажмите ещё раз — и перейдём к следующему корню.": {
+  "de": "Tippe noch einmal — weiter zur nächsten Wurzel.",
+  "en": "Tap again to go to the next root."
+ },
  "Нажмите стрелку или проведите пальцем — змейка поползёт": {
   "de": "Drück einen Pfeil oder wisch — die Schlange kriecht los",
   "en": "Press an arrow or swipe — the snake will start crawling"
@@ -2651,6 +2651,10 @@
   "de": "Anfangen / Raum",
   "en": "Beginning / space"
  },
+ "Не совсем.": {
+  "de": "Nicht ganz.",
+  "en": "Not quite."
+ },
  "Не удалось сохранить в localStorage": {
   "de": "Speichern in localStorage fehlgeschlagen",
   "en": "Could not save to localStorage"
@@ -2667,13 +2671,13 @@
   "de": "Tragen / heiraten, Präsident, Thema",
   "en": "To carry / to marry, president, topic"
  },
- "Нет": {
-  "de": "Keine",
-  "en": "None"
- },
  "Нет попыток": {
   "de": "Keine Versuche",
   "en": "No attempts"
+ },
+ "Никуд": {
+  "de": "Nikud",
+  "en": "Nikud"
  },
  "Никуд (огласовки)": {
   "de": "Nikud (Vokalzeichen)",
@@ -2682,6 +2686,10 @@
  "Ничего не найдено по запросу «": {
   "de": "Nichts gefunden für „",
   "en": "Nothing found for “"
+ },
+ "Но задание —": {
+  "de": "Aber die Aufgabe ist",
+  "en": "But the task is"
  },
  "Новое в Этапе 3: Четырёхбуквенные корни (מרובעים) — לְתַרְגֵּם": {
   "de": "Neu in Stufe 3: Vier-Buchstaben-Wurzeln (מרובעים) — לְתַרְגֵּם",
@@ -2699,9 +2707,9 @@
   "de": "Du brauchst noch Übung",
   "en": "More practice needed"
  },
- "Нужна:": {
-  "de": "Nötig:",
-  "en": "Needed:"
+ "Нужны части:": {
+  "de": "Nötige Teile:",
+  "en": "Parts needed:"
  },
  "Нумеровать, нумерация (4 буквы)": {
   "de": "Nummerieren, Nummerierung (4 Buchstaben)",
@@ -2759,10 +2767,6 @@
   "de": "Einrahmen, Rahmen, Tischler (4 Buchstaben)",
   "en": "Framing, frame, carpenter (4 letters)"
  },
- "Обратный морфемный анализ": {
-  "de": "Umgekehrte Morphemanalyse",
-  "en": "Reverse morpheme analysis"
- },
  "Обслуживать, техобслуживание (4 буквы)": {
   "de": "Warten, Wartung (4 Buchstaben)",
   "en": "Servicing, maintenance (4 letters)"
@@ -2794,6 +2798,14 @@
  "Обязывать, долг, положительный": {
   "de": "Verpflichten, Schuld, positiv",
   "en": "Obligating, debt, positive"
+ },
+ "Огласовка:": {
+  "de": "Vokale:",
+  "en": "Vowels:"
+ },
+ "Огласовки": {
+  "de": "Vokale",
+  "en": "Vowels"
  },
  "Одеваться, одежда": {
   "de": "Sich anziehen, Kleidung",
@@ -2850,6 +2862,10 @@
  "Окончание множественного числа мужского рода -ים.": {
   "de": "Pluralendung männlich -ים.",
   "en": "Masculine plural ending -ים."
+ },
+ "Окончания": {
+  "de": "Endungen",
+  "en": "Endings"
  },
  "Окончания (Софит): имя действия (כְּתִיבָה)": {
   "de": "Endungen (Sofit): Verbalsubstantiv (כְּתִיבָה)",
@@ -3567,6 +3583,10 @@
   "de": "Schwitzen, Schweiß",
   "en": "To sweat, sweat"
  },
+ "Правильно:": {
+  "de": "Richtig:",
+  "en": "Correct:"
+ },
  "Править, правительство": {
   "de": "Regieren, Regierung",
   "en": "Governing, government"
@@ -3578,6 +3598,10 @@
  "Праздновать, праздник, торжество": {
   "de": "Feiern, Feiertag, Feier",
   "en": "To celebrate, holiday, celebration"
+ },
+ "Практика иврита": {
+  "de": "Hebräisch üben",
+  "en": "Hebrew practice"
  },
  "Практика •": {
   "de": "Üben •",
@@ -3603,6 +3627,10 @@
   "de": "Darstellen, Ausstellung, Vertreter",
   "en": "Presenting, exhibition, representative"
  },
+ "Предыдущее слово": {
+  "de": "Vorheriges Wort",
+  "en": "Previous word"
+ },
  "Преклонять колени, падать духом": {
   "de": "Niederknien, den Mut verlieren",
   "en": "To kneel, lose heart"
@@ -3622,10 +3650,6 @@
  "При добавлении суффикса -ִי третья буква ה выпадает.": {
   "de": "Kommt die Nachsilbe -ִי dazu, fällt der dritte Buchstabe ה weg.",
   "en": "When the suffix -ִי is added, the third letter ה drops out."
- },
- "При чтении реальных текстов на иврите без огласовок главное умение — мгновенно отсекать служебные приставки и суффиксы, чтобы увидеть": {
-  "de": "Beim Lesen echter hebräischer Texte ohne Vokalzeichen ist das Wichtigste, Vorsilben und Endungen sofort abzutrennen, um die",
-  "en": "When reading real Hebrew texts without vowel points, the key skill is to instantly strip away grammatical prefixes and suffixes in order to see the"
  },
  "Приближаться, близкий, родственник": {
   "de": "Sich nähern, nah, Verwandter",
@@ -4051,6 +4075,10 @@
   "de": "Vorsilbe תַ- + Einschub י bilden ein Nomen (Schüler).",
   "en": "Prefix תַ- + infix י form a noun (student)."
  },
+ "Приставки": {
+  "de": "Vorsilben",
+  "en": "Prefixes"
+ },
  "Приходить, входить (ע״ו)": {
   "de": "Kommen, eintreten (ע״ו)",
   "en": "Coming, entering (ע״ו)"
@@ -4071,9 +4099,9 @@
   "de": "Versuchen, Erfahrung",
   "en": "Trying, experience"
  },
- "Проверить разбор": {
-  "de": "Zerlegung prüfen",
-  "en": "Check analysis"
+ "Проверить": {
+  "de": "Prüfen",
+  "en": "Check"
  },
  "Проверить сборку": {
   "de": "Bau prüfen",
@@ -4239,9 +4267,9 @@
   "de": "Regenbogen, Bogen (Waffe), Schütze",
   "en": "Rainbow, bow (weapon), archer"
  },
- "Разбери слово": {
-  "de": "Wort zerlegen",
-  "en": "Analyze a word"
+ "Разбираем слово": {
+  "de": "Wir zerlegen das Wort",
+  "en": "Taking the word apart"
  },
  "Разбирать на части / разгружать, глава": {
   "de": "Zerlegen / entladen, Kapitel",
@@ -4271,9 +4299,13 @@
   "de": "Abwechseln, Farbton, Vielfalt",
   "en": "To diversify, shade, variety"
  },
- "Разобрано слов:": {
-  "de": "Zerlegte Wörter:",
-  "en": "Words analyzed:"
+ "Разобрано:": {
+  "de": "Zerlegt:",
+  "en": "Done:"
+ },
+ "Разобрать слово": {
+  "de": "Wort zerlegen",
+  "en": "Take a word apart"
  },
  "Разъяснять, комментарий, колодец": {
   "de": "Erläutern, Kommentar, Brunnen",
@@ -4282,6 +4314,10 @@
  "Ранить, рана, раненый": {
   "de": "Verwunden, Wunde, verwundet",
   "en": "To wound, wound, wounded"
+ },
+ "Раскрасьте все буквы слова — каждая буква принадлежит какой-то части.": {
+  "de": "Färbe alle Buchstaben — jeder Buchstabe gehört zu einem Teil.",
+  "en": "Colour every letter of the word — each letter belongs to some part."
  },
  "Рассеивать, разбрасывать, рассеянный": {
   "de": "Zerstreuen, verstreuen, zerstreut",
@@ -4407,10 +4443,6 @@
   "de": "Bäume pflanzen, Plantage, Setzling",
   "en": "To plant trees, plantation, seedling"
  },
- "Сборка слова": {
-  "de": "Wort bauen",
-  "en": "Build a word"
- },
  "Сборка тела из морфем • 3 жизни": {
   "de": "Körper aus Morphemen bauen • 3 Leben",
   "en": "Build a body from morphemes • 3 lives"
@@ -4463,9 +4495,9 @@
   "de": "Beugen, unterordnen, untergeordnet",
   "en": "To bend, subordinate, subordinate"
  },
- "Сдать экзамен Уровня": {
-  "de": "Prüfung der Stufe ablegen",
-  "en": "Take the level exam"
+ "Сдать экзамен уровня": {
+  "de": "Prüfung der Stufe",
+  "en": "Take the exam of level"
  },
  "Сеголатное сущ. קֶטֶל": {
   "de": "Segolat-Nomen קֶטֶל",
@@ -4543,6 +4575,10 @@
   "de": "Beobachten, folgen, Spur",
   "en": "Tracking, following, trace"
  },
+ "Следующее слово": {
+  "de": "Nächstes Wort",
+  "en": "Next word"
+ },
  "Следующее слово →": {
   "de": "Nächstes Wort →",
   "en": "Next word →"
@@ -4550,6 +4586,10 @@
  "Следующий вопрос →": {
   "de": "Nächste Frage →",
   "en": "Next question →"
+ },
+ "Следующий корень →": {
+  "de": "Nächste Wurzel →",
+  "en": "Next root →"
  },
  "Следующий корень ↻": {
   "de": "Nächste Wurzel ↻",
@@ -4567,13 +4607,13 @@
   "de": "Wörterbuch der Wurzelfamilie",
   "en": "Root family dictionary"
  },
+ "Слово": {
+  "de": "Wort",
+  "en": "Word"
+ },
  "Слово «": {
   "de": "Das Wort «",
   "en": "The word «"
- },
- "Слово из словаря Уровня": {
-  "de": "Wort aus dem Wörterbuch der Stufe",
-  "en": "Word from the dictionary of Level"
  },
  "Слово собрано и добавлено в коллекцию корня! +30 очков": {
   "en": "Word built and added to the root’s collection! +30 points",
@@ -4631,10 +4671,6 @@
   "de": "Ausrüsten / jagen, Ausrüstung, Jagd",
   "en": "To equip / hunt, equipment, hunting"
  },
- "Сначала выберите корень (Шореш) этого слова!": {
-  "de": "Wähle zuerst die Wurzel (Schoresch) dieses Wortes!",
-  "en": "First choose the root (shoresh) of this word!"
- },
  "Снижаться, низкий, высота (малая)": {
   "de": "Sinken, niedrig, Höhe (gering)",
   "en": "Descending, low, height (low)"
@@ -4643,9 +4679,9 @@
   "en": "Build the word · words built:",
   "de": "Bau das Wort · Wörter gebaut:"
  },
- "Соберите все производные слова в конструкторе справа:": {
-  "de": "Bau alle abgeleiteten Wörter im Baukasten rechts:",
-  "en": "Build all derived words in the constructor on the right:"
+ "Собери:": {
+  "de": "Baue:",
+  "en": "Build:"
  },
  "Соберите слово со значением:": {
   "de": "Bau ein Wort mit der Bedeutung:",
@@ -4687,9 +4723,17 @@
   "de": "Gebaute Wörter:",
   "en": "Words built:"
  },
- "Собрать": {
-  "de": "Zusammensetzen",
-  "en": "Assemble"
+ "Собрать за меня": {
+  "de": "Für mich bauen",
+  "en": "Build it for me"
+ },
+ "Собрать слово": {
+  "de": "Wort bauen",
+  "en": "Build a word"
+ },
+ "Собрать это слово": {
+  "de": "Dieses Wort bauen",
+  "en": "Build this word"
  },
  "Совершенствовать, модернизация (4 буквы)": {
   "de": "Verbessern, Modernisierung (4 Buchstaben)",
@@ -4771,6 +4815,10 @@
   "de": "Stolpern, Misserfolg",
   "en": "Stumbling, failure"
  },
+ "Справочник: как образуются слова?": {
+  "de": "Hilfe: wie entstehen Wörter?",
+  "en": "Guide: how are words formed?"
+ },
  "Спрашивать, вопрос": {
   "de": "Fragen, Frage",
   "en": "Asking, question"
@@ -4790,6 +4838,10 @@
  "Стареть, старый, старик, борода": {
   "de": "Alt werden, alt, alter Mann, Bart",
   "en": "To grow old, old, old man, beard"
+ },
+ "Стереть": {
+  "de": "Löschen",
+  "en": "Erase"
  },
  "Стирать, стирка, прачечная": {
   "de": "Waschen, Wäsche, Wäscherei",
@@ -4967,6 +5019,10 @@
   "de": "So ein Wort gibt es in dieser Familie nicht! Versuch eine andere Kombination.",
   "en": "There is no such word in this family! Try another combination."
  },
+ "Такого слова от этого корня нет. Поменяйте части слова или нажмите": {
+  "de": "Diese Wurzel hat kein solches Wort. Ändere die Teile oder tippe auf",
+  "en": "This root has no such word. Change the parts or tap"
+ },
  "Танцевать, танец": {
   "de": "Tanzen, Tanz",
   "en": "Dancing, dance"
@@ -5014,6 +5070,10 @@
  "Течь, поток, течение, ток": {
   "de": "Fließen, Strom, Strömung, elektrischer Strom",
   "en": "To flow, stream, current, electric current"
+ },
+ "Тоже слово этого корня — засчитано.": {
+  "de": "Auch ein Wort dieser Wurzel — gezählt.",
+  "en": "Also a word of this root — counted."
  },
  "Толкать, срочный, импульс": {
   "de": "Schieben, dringend, Impuls",
@@ -5467,10 +5527,6 @@
   "de": "Regelmäßig (שלמים)",
   "en": "Regular (שלמים)"
  },
- "Цель:": {
-  "de": "Ziel:",
-  "en": "Goal:"
- },
  "Центрировать, центр, центральный (4 буквы)": {
   "de": "Zentrieren, Zentrum, zentral (4 Buchstaben)",
   "en": "To center, center, central (4 letters)"
@@ -5478,6 +5534,10 @@
  "Цитировать, цитата": {
   "de": "Zitieren, Zitat",
   "en": "Quoting, quotation"
+ },
+ "Части слова": {
+  "de": "Wortteile",
+  "en": "Word parts"
  },
  "Часть «": {
   "de": "Teil «",
@@ -5542,6 +5602,10 @@
  "Чтение, призыв, чтение вслух": {
   "de": "Lesen, Rufen, Vorlesen",
   "en": "Reading, calling, reading aloud"
+ },
+ "Что делать": {
+  "de": "Was tun",
+  "en": "What to do"
  },
  "Что такое Шореш (Корень) в иврите?": {
   "de": "Was ist ein Schoresch (Wurzel) im Hebräischen?",
@@ -5787,6 +5851,14 @@
   "de": "ans Wortende",
   "en": "at the end of the word"
  },
+ "в конце": {
+  "de": "am Ende",
+  "en": "at the end"
+ },
+ "в начале": {
+  "de": "am Anfang",
+  "en": "at the start"
+ },
  "в начало слова": {
   "de": "an den Wortanfang",
   "en": "at the start of the word"
@@ -5823,6 +5895,10 @@
   "de": "sieht (Gegenwart)",
   "en": "sees (present tense)"
  },
+ "внутри корня": {
+  "de": "in der Wurzel",
+  "en": "inside the root"
+ },
  "внутри слова:": {
   "de": "im Wort:",
   "en": "inside the word:"
@@ -5842,6 +5918,10 @@
  "вперёд!": {
   "de": "vorwärts!",
   "en": "forward!"
+ },
+ "все слова собраны!": {
+  "de": "alle Wörter gebaut!",
+  "en": "all words built!"
  },
  "вст.1": {
   "de": "Einf.1",
@@ -6279,13 +6359,17 @@
   "de": "Wurzel",
   "en": "root"
  },
- "корень из 3 или 4 букв": {
-  "de": "Wurzel aus 3 oder 4 Buchstaben",
-  "en": "root of 3 or 4 letters"
+ "корень и вставки": {
+  "de": "Wurzel und Einschübe",
+  "en": "root and infixes"
  },
  "корневым буквам": {
   "de": "Wurzelbuchstaben",
   "en": "root letters"
+ },
+ "корней ·": {
+  "de": "Wurzeln ·",
+  "en": "roots ·"
  },
  "корэ́": {
   "de": "kore",
@@ -6899,9 +6983,9 @@
   "de": "nachón",
   "en": "nachón"
  },
- "нет": {
-  "de": "keins",
-  "en": "none"
+ "не раскрашена": {
+  "de": "nicht gefärbt",
+  "en": "not coloured"
  },
  "нетина́": {
   "de": "netiná",
@@ -6978,10 +7062,6 @@
  "ове́р": {
   "de": "owér",
   "en": "ovér"
- },
- "огласовка «": {
-  "de": "Vokalmuster «",
-  "en": "vowel pattern «"
  },
  "озе́р": {
   "de": "oser",
@@ -7219,6 +7299,10 @@
   "de": "organisieren (Infinitiv)",
   "en": "to organize (infinitive)"
  },
+ "основа слова": {
+  "de": "Kern des Wortes",
+  "en": "core of the word"
+ },
  "основание, создание, возведение": {
   "de": "Gründung, Errichtung, Aufbau",
   "en": "founding, creation, erection"
@@ -7431,9 +7515,17 @@
   "de": "nach dem 1. Buchstaben",
   "en": "after the 1st letter"
  },
+ "после 1-й буквы корня ·": {
+  "de": "nach dem 1. Wurzelbuchstaben ·",
+  "en": "after the 1st root letter ·"
+ },
  "после 2-й буквы": {
   "de": "nach dem 2. Buchstaben",
   "en": "after the 2nd letter"
+ },
+ "после 2-й буквы корня ·": {
+  "de": "nach dem 2. Wurzelbuchstaben ·",
+  "en": "after the 2nd root letter ·"
  },
  "после 3-й буквы": {
   "de": "nach dem 3. Buchstaben",
@@ -7723,6 +7815,14 @@
   "de": "sagen (Infinitiv)",
   "en": "to say (infinitive)"
  },
+ "слов · ✓": {
+  "de": "Wörter · ✓",
+  "en": "words · ✓"
+ },
+ "слов корня": {
+  "de": "Wörter der Wurzel",
+  "en": "words of the root"
+ },
  "словоформ": {
   "de": "Wortformen",
   "en": "word forms"
@@ -7742,6 +7842,10 @@
  "слышит / слушатель": {
   "de": "hört / Zuhörer",
   "en": "hears / listener"
+ },
+ "собраны!": {
+  "de": "sind gebaut!",
+  "en": "are built!"
  },
  "соге́р": {
   "de": "soger",
@@ -7987,10 +8091,6 @@
   "de": "reine Wurzel ohne Infixe",
   "en": "a pure root without infixes"
  },
- "чистый корень без приставок и вставок": {
-  "de": "reine Wurzel ohne Vorsilben und Einfügungen",
-  "en": "bare root without prefixes or insertions"
- },
  "читает / читатель": {
   "de": "liest / Leser",
   "en": "reads / reader"
@@ -8215,13 +8315,29 @@
   "de": "holéch",
   "en": "holéch"
  },
- "ו (о/у)": {
-  "de": "ו (o/u)",
-  "en": "ו (o/u)"
+ "— в конце слова": {
+  "de": "— am Wortende",
+  "en": "— at the end of the word"
  },
- "י (и)": {
-  "de": "י (i)",
-  "en": "י (i)"
+ "— в начале слова": {
+  "de": "— am Wortanfang",
+  "en": "— at the start of the word"
+ },
+ "— выпадает буква №": {
+  "de": "— fällt weg: Buchstabe Nr.",
+  "en": "— drops out: letter no."
+ },
+ "— корень": {
+  "de": "— Wurzel",
+  "en": "— root"
+ },
+ "— после 1-й буквы корня": {
+  "de": "— nach dem 1. Wurzelbuchstaben",
+  "en": "— after the 1st root letter"
+ },
+ "— после 2-й буквы корня": {
+  "de": "— nach dem 2. Wurzelbuchstaben",
+  "en": "— after the 2nd root letter"
  },
  "• 4 буквы": {
   "de": "• 4 Buchstaben",
@@ -8255,10 +8371,6 @@
   "de": "▶ Weiter",
   "en": "▶ Continue"
  },
- "✅ Точный морфемный разбор!": {
-  "de": "✅ Genaue Zerlegung in Morpheme!",
-  "en": "✅ Exact morpheme breakdown!"
- },
  "✓ Собрано слово": {
   "de": "✓ Wort gebaut",
   "en": "✓ Word built"
@@ -8267,8 +8379,8 @@
   "en": "✓ new word — added to the root’s collection",
   "de": "✓ neues Wort — in der Sammlung der Wurzel"
  },
- "❌ Не совсем так. Правильный разбор:": {
-  "de": "❌ Nicht ganz. Die richtige Zerlegung:",
-  "en": "❌ Not quite. The correct breakdown:"
+ "🔒 Ещё не собрано": {
+  "de": "🔒 Noch nicht gebaut",
+  "en": "🔒 Not built yet"
  }
 }

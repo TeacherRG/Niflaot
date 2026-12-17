@@ -198,14 +198,7 @@ function updateCoreLettersUI(rootObj) {
 }
 
 function renderFeaturedRootsButtons() {
-    const container = document.getElementById('featured-roots-list');
-    const levelRoots = DETAILED_ROOTS.filter(r => r.level === state.level);
-    container.innerHTML = levelRoots.map(r => `
-        <button onclick="selectRootById('${r.id}')"
-                class="hebrew-font px-3 py-1.5 rounded-xl text-sm font-bold border transition ${state.currentRoot.id === r.id ? 'bg-[#1F2421] text-white border-[#1F2421] shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:border-slate-400'}">
-            ${r.display}
-        </button>
-    `).join('');
+    renderPracticeTop();
 }
 
 function renderVowelSchemeButtons() {
@@ -248,22 +241,19 @@ function getCollectedSetForRoot(rootObj) {
 function loadRootIntoWorkspace(rootObj) {
     state.currentRoot = rootObj;
     getCollectedSetForRoot(rootObj);
-
-    document.getElementById('current-root-meaning').textContent = rootObj.meaning;
-    document.getElementById('current-root-badge').textContent = rootObj.display;
-
-    const gizraBadge = document.getElementById('current-root-gizra');
-    if (gizraBadge) {
-        gizraBadge.textContent = rootObj.gizra || 'Целый (שלמים)';
-        gizraBadge.className = rootObj.gizra
-            ? 'text-[10px] font-bold px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 border border-rose-200'
-            : 'text-[10px] font-bold px-2 py-0.5 rounded-md bg-purple-100 text-purple-800 border border-purple-200';
-    }
+    state.prTarget = pickPracticeTarget();
+    state.prNestIdx = 0;
+    state.prDoneShown = false;
 
     updateCoreLettersUI(rootObj);
     resetSlots();
     renderFeaturedRootsButtons();
     renderCollectedWords();
+    if (state.mode === 'practice') {
+        practiceFeedback(null);
+        practiceShowNext(false);
+        renderPracticeTask();
+    }
 }
 
 function toggleRootDrop(charIndex) {
@@ -435,6 +425,11 @@ function renderWorkspace() {
     }
 
     document.getElementById('live-word-preview').innerHTML = htmlWord;
+    if (typeof syncSheetPreview === 'function') syncSheetPreview();
+    if (state.mode === 'practice' && typeof practiceFeedback === 'function' && !state.prKeepFeedback) {
+        practiceFeedback(null);
+        practiceShowNext(false);
+    }
 }
 
 function slotTwins() {
@@ -474,6 +469,13 @@ function handleWorkspaceAction() {
         return;
     }
 
+    if (state.mode === 'practice') {
+        state.prKeepFeedback = true;
+        practiceCheck();
+        state.prKeepFeedback = false;
+        return;
+    }
+
     const match = findMatchingWord(true);
     if (!match) {
         if (slotTwins().length > 1) {
@@ -502,50 +504,8 @@ function handleWorkspaceAction() {
 }
 
 function renderCollectedWords() {
-    const list = document.getElementById('collected-words-list');
-    const total = state.currentRoot.words.length;
-    const collectedSet = getCollectedSetForRoot(state.currentRoot);
-    document.getElementById('progress-counter').textContent = `${collectedSet.size} / ${total}`;
-
-    list.innerHTML = state.currentRoot.words.map(w => {
-        const isUnlocked = collectedSet.has(w.id);
-        const np = w.nikkudParts;
-        if (isUnlocked) {
-            return `
-                <div onclick="loadWordIntoSlots('${w.id}')" class="p-3 rounded-xl border border-emerald-200 bg-emerald-50/40 hover:bg-emerald-50 cursor-pointer transition">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-md">${w.model}</span>
-                        <div class="flex items-center gap-1.5">
-                            <span class="hebrew-serif text-2xl tracking-wide">
-                                <span class="morpheme-prefix">${np.p}</span><span class="morpheme-root">${np.r1}</span><span class="morpheme-infix">${np.i1}</span><span class="morpheme-root">${np.r2}</span><span class="morpheme-infix">${np.i2}</span><span class="morpheme-root">${np.r3}${np.r4 || ''}</span><span class="morpheme-suffix">${np.s}</span>
-                            </span>
-                            <button onclick="event.stopPropagation(); speakHebrew('${w.plain}')" title="Озвучить" class="w-7 h-7 rounded-lg bg-white border border-emerald-200 hover:bg-blue-50 text-xs flex items-center justify-center">${iconHtml('volume', 'w-3.5 h-3.5')}</button>
-                        </div>
-                    </div>
-                    <div class="mt-1 flex items-baseline justify-between gap-2">
-                        <span class="text-xs sm:text-sm font-bold text-slate-900">${w.meaning}</span>
-                        <span class="text-[11px] font-semibold text-slate-500">[${w.translit}]</span>
-                    </div>
-                    <p class="text-[11px] text-slate-600 mt-1 leading-snug">${w.note}</p>
-                </div>
-            `;
-        } else {
-            return `
-                <div class="p-3 rounded-xl border border-dashed border-slate-300 bg-slate-50/70 flex flex-col gap-1.5">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <div class="text-[10px] font-bold text-slate-400 uppercase">Цель: ${w.model}</div>
-                            <div class="text-xs font-bold text-slate-800 mt-0.5">${w.meaning}</div>
-                        </div>
-                        <button onclick="revealHint('${w.id}')" class="text-xs font-bold text-blue-600 hover:underline px-2 py-1 shrink-0">
-                            Подсказка
-                        </button>
-                    </div>
-                    <div id="hint-box-${w.id}" class="hidden"></div>
-                </div>
-            `;
-        }
-    }).join('');
+    renderNest();
+    if (typeof renderPracticeTask === 'function') renderPracticeTask();
 }
 
 function loadWordIntoSlots(wordId) {
@@ -564,36 +524,6 @@ function loadWordIntoSlots(wordId) {
     };
     renderVowelSchemeButtons();
     renderWorkspace();
-}
-
-function revealHint(wordId) {
-    const w = state.currentRoot.words.find(item => item.id === wordId);
-    if (!w) return;
-    let hints = [];
-    if (w.dropped1) hints.push('убрать 1-ю букву корня');
-    if (w.dropped2) hints.push('убрать 2-ю букву корня');
-    if (w.dropped3) hints.push('убрать 3-ю букву корня');
-    if (w.prefix) hints.push(`приставка «${w.prefix}»`);
-    if (w.infix1) hints.push(`вставка «${w.infix1}» в вст.1`);
-    if (w.infix2) hints.push(`вставка «${w.infix2}» в вст.2`);
-    if (w.suffix) hints.push(`окончание «${w.suffix}»`);
-    if (hints.length === 0) hints.push('чистый корень без приставок и вставок');
-    const sameSlots = state.currentRoot.words.filter(o => o.prefix === w.prefix && o.infix1 === w.infix1 && o.infix2 === w.infix2 && o.suffix === w.suffix && Boolean(o.dropped1) === Boolean(w.dropped1) && Boolean(o.dropped2) === Boolean(w.dropped2) && Boolean(o.dropped3) === Boolean(w.dropped3) && Boolean(o.dropped4) === Boolean(w.dropped4));
-    const vs = VOWEL_SCHEMES.find(v => v.id === w.scheme);
-    if (sameSlots.length > 1 && vs) hints.push(`огласовка «${vs.name}»`);
-
-    const hintBox = document.getElementById('hint-box-' + wordId);
-    if (hintBox) {
-        hintBox.classList.remove('hidden');
-        hintBox.innerHTML = `
-            <div class="text-[11px] text-blue-800 bg-blue-50 border border-blue-200 rounded-lg p-2 mt-2 flex items-center justify-between gap-2">
-                <span class="inline-flex items-center gap-1">${iconHtml('bulb', 'w-3.5 h-3.5 text-[#C2593F]')} <span>Нужна: <b>${hints.join(' + ')}</b></span></span>
-                <button onclick="autoAssembleWord('${wordId}')" class="shrink-0 bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold px-2 py-1 rounded text-[10px]">
-                    Собрать
-                </button>
-            </div>
-        `;
-    }
 }
 
 function autoAssembleWord(wordId) {
