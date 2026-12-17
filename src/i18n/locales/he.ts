@@ -1616,6 +1616,7 @@ const he: Partial<Messages> = {
   'ct.wrongMe': "הקלדתם {v}, והתשובה — {n}",
   'ct.lateMe': "הזמן נגמר — התשובה {n}",
   'ct.whyLink': "למה?",
+  'ct.whyClose': "סגירה וחזרה למשחק",
   'ct.sec': "שנ׳",
   'ct.next': "הלאה",
   'ct.toEnd': "תוצאות",

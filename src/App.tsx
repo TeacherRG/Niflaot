@@ -49,7 +49,7 @@ const MemoPage = page(() => import('./components/MemoPage'), 'MemoPage');
 const CardsPage = page(() => import('./components/CardsPage'), 'CardsPage');
 const ReadPage = page(() => import('./components/ReadPage'), 'ReadPage');
 const TurimDailyPage = page(() => import('./components/TurimDailyPage'), 'TurimDailyPage');
-const FactsPage = page(() => import('./components/FactsPage'), 'FactsPage');
+const FactsPage = page(() => import('./components/FactsPage').then((m) => ({ FactsPage: m.FactsPage })), 'FactsPage');
 const DailyPage = page(() => import('./components/DailyPage'), 'DailyPage');
 const PartnersPage = page(() => import('./components/PartnersPage'), 'PartnersPage');
 const TeacherPage = page(() => import('./components/TeacherPage'), 'TeacherPage');

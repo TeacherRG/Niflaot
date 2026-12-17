@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
+import { Sheet } from './ui';
 import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
 import { useMode } from '../core/mode';
@@ -359,6 +360,38 @@ function Half({ v, offset, act, local, flip, sound = true, keys }: HalfProps) {
   );
 }
 
+const FactOne = lazy(() => import('./FactsPage').then((m) => ({ default: m.FactOne })));
+
+/**
+ * «Почему так?» — карточка ленты в окне поверх игры (владелец, 17.12.2026: «прочитал, нажимаю назад — меня выкидывает из
+ * игры, она начинается заново»): игра живёт только в памяти страницы, поэтому со страницы не уходим; «назад» телефона
+ * закрывает окно (шаг в истории без смены адреса — hashchange не срабатывает).
+ */
+function WhyLink({ id, className }: { id: string; className?: string }) {
+  const { t } = useI18n();
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    history.pushState({ ctWhy: 1 }, '');
+    const back = () => setOpen(false);
+    addEventListener('popstate', back);
+    return () => {
+      removeEventListener('popstate', back);
+      if (history.state?.ctWhy) history.back();
+    };
+  }, [open]);
+  return (
+    <>
+      <button type="button" className={'ct-why-btn' + (className ? ' ' + className : '')} onClick={() => setOpen(true)}>
+        {t('ct.whyLink')} →
+      </button>
+      <Sheet open={open} onClose={() => setOpen(false)} title={t('ct.whyLink')} closeLabel={t('ct.whyClose')}>
+        <Suspense fallback={<p className="ct-why-wait">…</p>}>{open && <FactOne id={id} />}</Suspense>
+      </Sheet>
+    </>
+  );
+}
+
 /** After the word: its number, the equality of the lesson and what it teaches; «Next». */
 function Reveal({ v, act, local }: { v: CountView; act: HalfProps['act']; local?: boolean }) {
   const { t, locale } = useI18n();
@@ -375,7 +408,7 @@ function Reveal({ v, act, local }: { v: CountView; act: HalfProps['act']; local?
         <>
           <p className="ct-eq he" lang="he">{w.e}</p>
           {w.t[lang] && <p className="ct-thought">{w.t[lang]}</p>}
-          <a className="ct-why-link" href={`#/facts/${w.f}`}>{t('ct.whyLink')} →</a>
+          <WhyLink id={w.f} className="ct-why-link" />
         </>
       )}
       {v.others.length > 0 && !local && (
@@ -464,7 +497,7 @@ function Final({ v, act, local, sound }: { v: CountView; act: HalfProps['act']; 
                   <span className="he" lang="he">{w.d}</span>
                   <b className="num">{w.n}</b>
                   <small>{ms >= 0 ? `✓ ${secs(ms)} ${t('ct.sec')}` : '✗'}</small>
-                  <span className="ct-log-g">«{w.g[lang]}» · <a href={`#/facts/${w.f}`}>{t('ct.whyLink')}</a></span>
+                  <span className="ct-log-g">«{w.g[lang]}» · <WhyLink id={w.f} /></span>
                 </li>
               );
             })}
