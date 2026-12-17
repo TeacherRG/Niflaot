@@ -18,6 +18,7 @@ import { TopBar } from './TopBar';
 import { useDismiss } from './ui';
 import { ReadingSettings, useReadingLook } from './ReadingSettings';
 import { GO_KEY, PRAYER_KEY, ReadingMenu, sectionId, type SectionName, type TrLang } from './ReadingMenu';
+import { capFirst, latinGap } from '../core/glossPunct';
 
 /** Только слова молитвы — собирает `scripts/build-siddur.py` из JSON сидура (без указаний и пояснений). */
 const textUrl = (prayer: Prayer) => `/reading/siddur/${prayer}-he.json`;
@@ -149,7 +150,7 @@ function splitLines(sections: ShacharitText['sections'], shown: Shown): Line[][]
           } else if (!visible()) ti++;
           else {
             const prev = words.at(-1);
-            if (prev) start = /[:.]/.test(prev.gap);
+            if (prev) start = /[:.?!]/.test(prev.gap);
             // «׃» (соф пасук) — не часть слова, а конец стиха: «:» в иврите, точка в транслите и переводе
             const sof = m[0].endsWith('׃');
             words.push({ i: n++, pos: section.extra ? -1 : textPos(section.src ?? si, (section.off ?? 0) + li, ti++), he: sof ? m[0].slice(0, -1) : m[0], gap: sof ? ':' : '', start: start || big, ...(pending.length ? { notes: pending } : {}), ...(big ? { big } : {}) });
@@ -332,8 +333,10 @@ const PrayerLine = memo(function PrayerLine({ line, tr, lang, pron, taamim, dir,
     () => (tr === 'he' ? [] : line.words.map((w) => (w.start ? cap : (x: string) => x)(translitSiddurToken(stripTaamim(w.he), lang, pron)))),
     [line, tr, lang, pron],
   );
-  const gap = (k: number) => (k === line.words.length - 1 ? line.words[k].gap.replace(/:$/, '.') : line.words[k].gap);
-  const gloss = (w: Word, k: number) => (w.big ? cap : (x: string) => x)(glossOf(glossary, line.words, k));
+  // в переводе и транслите — знаки, как в русском, украинском, немецком: «:» иврита — точка (кроме «сказано:»), после неё и в начале
+  // абзаца — большая буква (владелец, 17.12.2026)
+  const gap = (k: number) => latinGap(line.words[k].gap, line.words[k].he);
+  const gloss = (w: Word, k: number) => (w.big || w.start ? capFirst : (x: string) => x)(glossOf(glossary, line.words, k));
   const cls = (w: Word) => `rd-w${w.big ? ' sd-big' : ''}${w.i === active ? ' rd-on' : dim && (past || (active >= 0 && w.i < active)) ? ' rd-past' : ''}`;
   const heLine = (
     <div className="shacharit-line he" dir="rtl" lang="he">
@@ -377,7 +380,7 @@ const PrayerLine = memo(function PrayerLine({ line, tr, lang, pron, taamim, dir,
               {groups.map((g) => {
                 const head = g.find((k) => glossOf(glossary, line.words, k) !== '') ?? g[0];
                 const first = line.words[g[0]];
-                const text = (line.words[head].big || first.big ? cap : (x: string) => x)(glossOf(glossary, line.words, head));
+                const text = (line.words[head].big || first.big || first.start ? capFirst : (x: string) => x)(glossOf(glossary, line.words, head));
                 if (!text) return null;
                 const on = g.some((k) => line.words[k].i === active);
                 const last = line.words[g[g.length - 1]];
@@ -385,7 +388,7 @@ const PrayerLine = memo(function PrayerLine({ line, tr, lang, pron, taamim, dir,
                 return (
                   <Fragment key={first.i}>
                     <span className={`rd-w${on ? ' rd-on' : done ? ' rd-past' : ''}`} onClick={() => onTap(first.i)}>
-                      {text + gap(g[g.length - 1])}
+                      {(first.pre ?? '') + text + gap(g[g.length - 1])}
                     </span>{' '}
                   </Fragment>
                 );
@@ -445,7 +448,7 @@ const PrayerLine = memo(function PrayerLine({ line, tr, lang, pron, taamim, dir,
           );
         const head = g.find((k) => glossOf(glossary, line.words, k) !== '') ?? g[0];
         const last = g[g.length - 1];
-        const text = (line.words[head].big || first.big ? cap : (x: string) => x)(glossOf(glossary, line.words, head));
+        const text = (line.words[head].big || first.big || first.start ? capFirst : (x: string) => x)(glossOf(glossary, line.words, head));
         const gl = (
           <span className={`shacharit-word-${tr === 'he' ? 'tr' : 'gl'} shacharit-pair-gl${glSize(text)}`} dir="ltr" lang={glossLang}>
             {tr === 'he' ? (first.pre ?? '') + text + gap(last) : text}
