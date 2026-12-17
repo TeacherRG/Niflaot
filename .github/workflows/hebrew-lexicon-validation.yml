@@ -14,12 +14,12 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.x'
       - run: npm ci
@@ -29,7 +29,7 @@ jobs:
       - run: python scripts/fetch-words.py infinitives
       - run: npm run build:hebrew-lexicon
       - run: python -m py_compile scripts/fetch-words.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: canonical-hebrew-lexicon-preview
           path: |
