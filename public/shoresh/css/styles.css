@@ -423,3 +423,12 @@ html.snk-on #toast-container { display: none; }
 @media (max-height: 520px) and (orientation: landscape) { .snk-goal small { letter-spacing: 0; text-transform: none; } }
 /* 🔊 / 🔇 змейки — видна всегда, и на телефоне (владелец, 17.12.2026: «звуки змейке») */
 .snk-top .snk-pause.snk-sound { display: inline-flex; align-items: center; justify-content: center; font-size: 18px; }
+/* «Поделиться» (владелец, 17.12.2026: «кнопки везде») — в шапке, в игре, в змейке */
+.sh-share { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; min-height: 40px; padding: 0; border-radius: 12px; border: 1px solid #E5DFD2; background: #fff; color: #1F2421; cursor: pointer; flex: none; }
+.sh-share:hover { border-color: #B8741E; color: #B8741E; }
+.sh-brand > .pele { margin-inline-start: auto; }
+.sh-share-brand { margin-inline-start: 8px; }
+@media (min-width: 1024px) { .sh-share-brand { margin-inline-start: auto; } }
+/* на весь экран внутри сайта: справа вверху — его ✕ */
+html.sh-full .sh-brand { padding-right: 64px; }
+.snk-top .snk-pause.snk-share { display: inline-flex; align-items: center; justify-content: center; }

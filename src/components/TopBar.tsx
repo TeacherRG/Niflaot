@@ -135,13 +135,17 @@ export function usePageShareText(text: string | null) {
   }, [text]);
 }
 
-export function ShareButton({ label, className = '' }: { label?: boolean; className?: string }) {
+/** `ask` — a number: each new value opens the menu (the «Шорашим» app asks from its iframe); `bare` — the menu only, no button of its own */
+export function ShareButton({ label, className = '', ask, bare }: { label?: boolean; className?: string; ask?: number; bare?: boolean }) {
   const { t, locale } = useI18n();
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const close = useCallback(() => (track('share'), setOpen(false)), []);
   useDismiss(open, root, () => setOpen(false));
+  useEffect(() => {
+    if (ask) setOpen(true);
+  }, [ask]);
   if (noShare(location.hash)) return null;
   // inside a section (Сидур, игры…) the link is that section's shortcut, `?app=<id>` (src/core/sections.ts): «Установить» on the
   // friend's phone puts that section's own icon
@@ -167,7 +171,7 @@ export function ShareButton({ label, className = '' }: { label?: boolean; classN
   };
   return (
     <div className={`langpick sharepick ${className}`} ref={root}>
-      {label ? (
+      {bare ? null : label ? (
         <button className="btn ghost hero-help" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
           <Icon name="share" size={18} />
           {t('share.btn')}

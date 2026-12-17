@@ -75,6 +75,7 @@ function exitMiniGame() {
     document.getElementById('games-arena').classList.add('hidden');
     document.getElementById('games-gameover').classList.add('hidden');
     updateGamesLobbyUI();
+    shWhere();
 }
 
 function restartCurrentMiniGame() {
@@ -109,6 +110,7 @@ function startMiniGame(gameType) {
         alchemist: '3. Wort-Alchemist',
         snake: '4. Morphem-Schlange'
     };
+    shWhere();
     document.getElementById('game-active-title').textContent = titles[gameType] || 'Spiel';
     updateGameHUD();
 
@@ -812,6 +814,7 @@ function openSnakeScreen() {
             <span id="snake-lives" class="snk-lives" aria-label="Leben"></span>
             <span class="snk-score">Punkte: <b id="snake-score">0</b></span>
             <button id="snake-words-btn" onclick="toggleSnakePause()" class="snk-words-btn" aria-expanded="false" title="Gebaute Wörter">📜 <b id="snake-built">0</b> ▾</button>
+            ${shShareBtn('snk-pause snk-share')}
             <button id="snake-sound" onclick="toggleSnakeSound()" class="snk-pause snk-sound" title="Ton" aria-label="Ton" aria-pressed="true">🔊</button>
             <button id="snake-pause" onclick="toggleSnakePause()" class="snk-pause" title="Pause">❚❚</button>
         </div>

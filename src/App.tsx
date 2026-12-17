@@ -342,7 +342,7 @@ function Site() {
           ) : slug === 'verse' && view && !variant ? (
             <VersePage id={view} />
           ) : slug === 'lashon' ? (
-            <LashonPage open={view} />
+            <LashonPage open={view} place={variant || undefined} />
           ) : slug === 'reading' && !variant && READING_TEXTS.some((x) => x.id === view) ? (
             <ReadingPage key={route} chapter={view} />
           ) : slug === 'reading' && view === 'chumash' ? (

@@ -3,7 +3,7 @@ import { AddCourse } from './AddCourse';
 import { Sheet } from './ui';
 import { useI18n } from '../i18n';
 import type { MessageKey } from '../i18n/locales/ru';
-import { TopBar } from './TopBar';
+import { ShareButton, TopBar } from './TopBar';
 import { Colophon } from './Colophon';
 import { LESSONS, PARSHIOT, type ParshaId } from '../lessons';
 import { useMode } from '../core/mode';
@@ -101,7 +101,7 @@ const Bar = ({ k, n }: { k: number; n: number }) => (
  * the answer at once; a mistake comes back at the end.
  */
 /** `open` — `#/lashon/roots` (меню «Шорашим») и `#/lashon/snake` (плитка змейки на «Играх»): страница «Шорашим» — «Шореш-Лаб» в iframe */
-export function LashonPage({ open }: { open?: string } = {}) {
+export function LashonPage({ open, place }: { open?: string; place?: string } = {}) {
   const { t, locale } = useI18n();
   const adults = useMode() === 'adults';
   const store = useCourse();
@@ -396,7 +396,7 @@ export function LashonPage({ open }: { open?: string } = {}) {
               </span>
             </h1>
           </header>
-          <ShoreshLab start={open === 'snake' ? 'snake' : undefined} />
+          <ShoreshLab start={open === 'snake' ? 'snake' : place} />
         </div>
       </>
     );
@@ -2043,10 +2043,17 @@ function BaseQ({ ex, sel, state, onPick }: { ex: Extract<Exercise, { t: 'base' }
  * counts a day of study; it sends the balance and the game switch back ({shoresh: 'coins'}). Nothing there costs coins.
  * «На весь экран» — the same iframe over the page (not a new tab: there the app would have no Pelecoin).
  */
-function ShoreshLab({ start }: { start?: 'snake' }) {
+/** places of «Шорашим» a link can open (`#/lashon/roots/<место>`): its sections and its games */
+const SH_MODES = ['tutorial', 'practice', 'exam', 'roots100', 'games', 'dictionary'];
+const SH_GAMES = ['sniper', 'odd', 'alchemist', 'snake'];
+
+function ShoreshLab({ start }: { start?: string }) {
   const { t, locale, ui } = useI18n();
   // Russian, English, German (scripts/shoresh-i18n.ts writes en/, de/); Ukrainian sees Russian, Hebrew — English, as the rest of the content
-  const src = `/shoresh/${locale === 'ru' ? '' : `${locale}/`}index.html${start ? `?game=${start}` : ''}`;
+  const at = start && SH_GAMES.includes(start) ? `?game=${start}` : start && SH_MODES.includes(start) ? `?mode=${start}` : '';
+  const src = `/shoresh/${locale === 'ru' ? '' : `${locale}/`}index.html${at}`;
+  // «Поделиться» from inside the app (owner, 17.12.2026: «на весь экран невозможно поделиться — кнопки везде»): it asks, the site's menu opens
+  const [ask, setAsk] = useState(0);
   const frame = useRef<HTMLIFrameElement>(null);
   const [full, setFull] = useState(false);
   // the snake asks for the whole screen while it plays ({shoresh: 'full'}); then back to what it was
@@ -2080,6 +2087,9 @@ function ShoreshLab({ start }: { start?: 'snake' }) {
   // the balance and the switch — to the app, now and whenever it (re)loads
   const send = () => frame.current?.contentWindow?.postMessage({ shoresh: 'coins', balance: coins, on: game }, location.origin);
   useEffect(send, [coins, game]);
+  // full screen: the app leaves room for the ✕ at its top right
+  const sendFrame = () => frame.current?.contentWindow?.postMessage({ shoresh: 'frame', full }, location.origin);
+  useEffect(sendFrame, [full]);
   useEffect(() => {
     const on = (e: MessageEvent) => {
       if (e.origin !== location.origin || e.source !== frame.current?.contentWindow) return;
@@ -2091,6 +2101,16 @@ function ShoreshLab({ start }: { start?: 'snake' }) {
         if (on) wasFull.current = fullNow.current;
         setFull(on ? true : wasFull.current);
         setPlay(on);
+        return;
+      }
+      // where the app is now — the address follows (no reload: replaceState fires no hashchange), so «Поделиться» links right there
+      if (d?.shoresh === 'where' || d?.shoresh === 'share') {
+        const p = (d as { place?: unknown }).place;
+        if (typeof p === 'string' && [...SH_MODES, ...SH_GAMES].includes(p) && /^#\/lashon\/(roots|snake)/.test(location.hash)) {
+          const next = p === 'tutorial' ? '#/lashon/roots' : `#/lashon/roots/${p}`;
+          if (location.hash !== next) history.replaceState(history.state, '', next);
+        }
+        if (d.shoresh === 'share') setAsk((n) => n + 1);
         return;
       }
       if (d?.shoresh !== 'earn' || typeof d.id !== 'string' || !/^sh:[a-z0-9:-]{1,40}$/.test(d.id)) return;
@@ -2114,7 +2134,10 @@ function ShoreshLab({ start }: { start?: 'snake' }) {
           ✕
         </button>
       )}
-      <iframe ref={frame} key={src} className="ln-roots-frame" src={src} title={t('ln.tab.roots')} onLoad={send} />
+      <div className={`ln-roots-share${full ? (play ? ' play' : ' full') : ''}`}>
+        <ShareButton ask={ask} bare />
+      </div>
+      <iframe ref={frame} key={src} className="ln-roots-frame" src={src} title={t('ln.tab.roots')} onLoad={() => (send(), sendFrame())} />
     </section>
   );
 }

@@ -196,6 +196,11 @@ function shoreshEarn(id) {
 
 const todayKey = () => new Date().toISOString().slice(0, 10);
 
+// сайт развернул приложение на весь экран: справа вверху — его ✕, шапке нужен отступ под него
+window.addEventListener('message', (e) => {
+    if (e.origin !== location.origin || e.source !== window.parent || !e.data || e.data.shoresh !== 'frame') return;
+    document.documentElement.classList.toggle('sh-full', e.data.full === true);
+});
 window.addEventListener('message', (e) => {
     if (e.origin !== location.origin || e.source !== window.parent || !e.data || e.data.shoresh !== 'coins') return;
     state.coins = Number(e.data.balance) || 0;
@@ -279,4 +284,39 @@ function shSfx(kind, n) {
     } else if (kind === 'go') {
         shTone(ctx, 440, 660, 0, 0.1, 'sine', 0.12);
     }
+}
+
+
+/* ───── «Поделиться» (владелец, 17.12.2026: «в Шорашим на весь экран невозможно поделиться — расставь кнопки везде»).
+ * Кнопки в шапке, в игре и в змейке. Внутри сайта — сайт открывает своё меню (WhatsApp, Telegram, почта, ссылка) и ведёт адрес
+ * за приложением (`{shoresh: 'where' | 'share', place}` → `#/lashon/roots/<место>`, ShoreshLab в LashonPage.tsx).
+ * Открытое само по себе (`/shoresh/`) — меню телефона или копия ссылки `?mode=` / `?game=`. ───── */
+const SH_GAMES = ['sniper', 'odd', 'alchemist', 'snake'];
+const SH_SHARE_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+function shPlace() {
+    if (typeof gameState !== 'undefined' && gameState.currentGame && state.mode === 'games') return gameState.currentGame;
+    return state.mode || 'tutorial';
+}
+const shInSite = () => window.parent !== window;
+function shWhere() {
+    if (shInSite()) try { window.parent.postMessage({ shoresh: 'where', place: shPlace() }, location.origin); } catch (e) {}
+}
+function shShare() {
+    const place = shPlace();
+    // змейка не ползёт, пока выбирают, куда отправить
+    if (typeof gameState !== 'undefined' && gameState.currentGame === 'snake' && gameState.snakeStarted && typeof toggleSnakePause === 'function') toggleSnakePause(true);
+    if (shInSite()) {
+        try { window.parent.postMessage({ shoresh: 'share', place }, location.origin); return; } catch (e) {}
+    }
+    const url = new URL(location.href);
+    url.search = '';
+    if (place !== 'tutorial') url.searchParams.set(SH_GAMES.includes(place) ? 'game' : 'mode', place);
+    if (navigator.share) { navigator.share({ title: document.title, url: url.href }).catch(() => {}); return; }
+    const done = () => (typeof showToast === 'function' ? showToast('Link copied', 'success') : null);
+    if (navigator.clipboard) navigator.clipboard.writeText(url.href).then(done, () => window.prompt('Share', url.href));
+    else window.prompt('Share', url.href);
+}
+/** кнопка «Поделиться» — разметкой (вставляется в шапки) */
+function shShareBtn(cls) {
+    return `<button type="button" onclick="shShare()" class="sh-share ${cls || ''}" title="Share" aria-label="Share">${SH_SHARE_ICON}</button>`;
 }

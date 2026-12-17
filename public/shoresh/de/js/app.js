@@ -20,6 +20,9 @@ window.onload = function() {
     setGlobalLevel(state.level);
     startTutorialStep(state.tutorialStepIdx);
     // ?game=snake — сразу игра (плитка «Морфемная змейка» на странице «Игры» сайта)
+    // ?mode=exam — сразу раздел (ссылка «Поделиться»: #/lashon/roots/<раздел>)
+    const startMode = new URLSearchParams(location.search).get('mode');
+    if (['practice', 'exam', 'roots100', 'games', 'dictionary'].includes(startMode)) switchMode(startMode);
     const startGame = new URLSearchParams(location.search).get('game');
     if (['sniper', 'odd', 'alchemist', 'snake'].includes(startGame)) {
         switchMode('games');
@@ -29,6 +32,7 @@ window.onload = function() {
 
 function switchMode(newMode) {
     state.mode = newMode;
+    shWhere();
     clearTutorialHighlights();
 
     const tabs = ['tutorial', 'practice', 'exam', 'roots100', 'games', 'dictionary'];

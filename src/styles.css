@@ -6655,3 +6655,8 @@ html.ln-roots-on{overflow:hidden}
 .acc-avatar-btns{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .acc-avatar-btns label.btn{cursor:pointer}
 .acc-avatar-btns label.btn.busy{opacity:.6;pointer-events:none}
+/* «Поделиться» из «Шорашим» (владелец, 17.12.2026): меню сайта открывается по кнопке внутри приложения — у правого верхнего угла */
+.ln-roots{position:relative}
+.ln-roots-share{position:absolute;top:0;right:0;width:0;height:0;z-index:30}
+.ln-roots-share.full,.ln-roots-share.play{position:fixed;top:calc(56px + var(--sat,0px));right:12px;z-index:1002}
+.ln-roots-share .share-list{inset-inline:auto 0;z-index:1003}
