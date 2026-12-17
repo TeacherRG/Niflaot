@@ -36,6 +36,7 @@ let gameState = {
     snakeDir: { x: -1, y: 0 },
     snakeNextDir: { x: -1, y: 0 },
     snakeTargetWord: null,
+    snakeTargetNew: [],    // new morphemes of the task (not in collected words)
     snakeTargetRoot: null,
     snakeNeededPieces: [], // [{ text, type, label, collected }]
     snakeFoodItems: [],    // [{ x, y, text, type, isTarget, targetIdx }]
@@ -737,6 +738,7 @@ function snakeWordCard(h, big) {
             <span class="snw-tr">${w.translit || ''}</span>
             <span class="snw-mean">${w.meaning}</span>
             <small>Wurzel ${h.root.display || h.root.letters.join('-')}</small>
+            ${h.isNew ? '<small class="snw-new">✓ neues Wort — in der Sammlung der Wurzel</small>' : ''}
         </div>
     </div>`;
 }
@@ -839,37 +841,95 @@ function fitSnakeBoard() {
     drawSnakeCanvas();
 }
 
-function setupSnakeWordTarget(isFirst = false) {
-    // Выбираем слова, у которых есть минимум 2-3 морфемы (корень + приставка/вставка/окончание)
-    const weightedRoots = getWeightedRootsForCurrentLevel(r => r.id !== 'shmsh');
-    const pool = [];
-    weightedRoots.forEach(r => {
+/* Змейка учит тому, чего игрок ещё не знает (владелец, 17.12.2026: «запоминать сыгранные слова, передавать в Шорашим, чтобы не
+ * повторялось, и предлагать следующие морфемы»): собранное слово уходит в коллекцию корня (state.collectedByRoot — та же, что в
+ * конструкторе), а задание — сначала слово с морфемой, которой нет ни в одном собранном слове, потом просто не собранное. */
+function snakeAffixes(w) {
+    const out = [];
+    if (w.prefix) out.push('p:' + w.prefix);
+    if (w.infix1) out.push('i:' + w.infix1);
+    if (w.infix2) out.push('i:' + w.infix2);
+    if (w.suffix) out.push('s:' + w.suffix);
+    return out;
+}
+
+function snakeKnown() {
+    const words = new Set(), morphs = new Set();
+    DETAILED_ROOTS.forEach(r => {
+        const got = state.collectedByRoot[r.id];
+        if (!Array.isArray(got)) return;
         r.words.forEach(w => {
-            const hasAffix = Boolean(w.prefix || w.infix1 || w.infix2 || w.suffix);
-            if (hasAffix && !w.dropped1 && !w.dropped2 && !w.dropped3 && !w.dropped4) {
-                pool.push({ root: r, word: w });
-            }
+            if (!got.includes(w.id)) return;
+            words.add(r.id + ':' + w.id);
+            snakeAffixes(w).forEach(m => morphs.add(m));
         });
     });
+    return { words, morphs };
+}
 
-    const picked = pool[Math.floor(Math.random() * pool.length)];
+function snakePool(roots) {
+    const pool = [];
+    roots.forEach(r => {
+        r.words.forEach(w => {
+            const hasAffix = Boolean(w.prefix || w.infix1 || w.infix2 || w.suffix);
+            if (hasAffix && !w.dropped1 && !w.dropped2 && !w.dropped3 && !w.dropped4) pool.push({ root: r, word: w });
+        });
+    });
+    return pool;
+}
+
+function pickSnakeWord() {
+    const known = snakeKnown();
+    const played = new Set(gameState.snakeHistory.map(h => h.root.id + ':' + h.word.id));
+    const key = x => x.root.id + ':' + x.word.id;
+    const fresh = x => !known.words.has(key(x)) && !played.has(key(x));
+    const newMorph = x => snakeAffixes(x.word).some(m => !known.morphs.has(m));
+    const any = list => list.length ? list[Math.floor(Math.random() * list.length)] : null;
+    const notShmsh = r => r.id !== 'shmsh';
+    const here = snakePool(getWeightedRootsForCurrentLevel(notShmsh));
+    const next = snakePool(DETAILED_ROOTS.filter(r => notShmsh(r) && r.level === state.level + 1));
+    const lower = snakePool(DETAILED_ROOTS.filter(r => notShmsh(r) && r.level <= state.level));
+    const pick =
+        any(here.filter(x => fresh(x) && newMorph(x))) ||
+        any(here.filter(fresh)) ||
+        any(lower.filter(fresh)) ||
+        any(next.filter(x => fresh(x) && newMorph(x))) ||
+        any(next.filter(fresh)) ||
+        any(here.filter(x => !played.has(key(x)))) ||
+        any(here);
+    return { ...pick, isNew: !known.words.has(key(pick)), newMorphs: snakeAffixes(pick.word).filter(m => !known.morphs.has(m)) };
+}
+
+/** Собранное слово — в коллекцию корня Шореш-Лаба; true, если его там ещё не было */
+function snakeRemember(root, word) {
+    const set = getCollectedSetForRoot(root);
+    const isNew = !set.has(word.id);
+    set.add(word.id);
+    state.collectedByRoot[root.id] = Array.from(set);
+    saveProgress();
+    return isNew;
+}
+
+function setupSnakeWordTarget(isFirst = false) {
+    const picked = pickSnakeWord();
     gameState.snakeTargetRoot = picked.root;
     gameState.snakeTargetWord = picked.word;
+    gameState.snakeTargetNew = picked.newMorphs;
 
     // Разбиваем слово на съедобные морфемы-детали
     const pieces = [];
     if (picked.word.prefix) {
-        pieces.push({ text: picked.word.prefix, type: 'prefix', role: 'Vorsilbe', collected: false });
+        pieces.push({ text: picked.word.prefix, type: 'prefix', role: 'Vorsilbe', collected: false, fresh: picked.newMorphs.includes('p:' + picked.word.prefix) });
     }
     pieces.push({ text: picked.root.letters.join(''), type: 'root', role: 'Die Wurzel', collected: false });
     if (picked.word.infix1) {
-        pieces.push({ text: picked.word.infix1, type: 'infix', role: 'Infix 1', collected: false });
+        pieces.push({ text: picked.word.infix1, type: 'infix', role: 'Infix 1', collected: false, fresh: picked.newMorphs.includes('i:' + picked.word.infix1) });
     }
     if (picked.word.infix2) {
-        pieces.push({ text: picked.word.infix2, type: 'infix', role: 'Infix 2', collected: false });
+        pieces.push({ text: picked.word.infix2, type: 'infix', role: 'Infix 2', collected: false, fresh: picked.newMorphs.includes('i:' + picked.word.infix2) });
     }
     if (picked.word.suffix) {
-        pieces.push({ text: picked.word.suffix, type: 'suffix', role: 'Endung', collected: false });
+        pieces.push({ text: picked.word.suffix, type: 'suffix', role: 'Endung', collected: false, fresh: picked.newMorphs.includes('s:' + picked.word.suffix) });
     }
 
     gameState.snakeNeededPieces = pieces;
@@ -1050,11 +1110,12 @@ function tickSnakeGame() {
                 gameState.score += 30;
                 updateGameHUD();
                 speakHebrew(gameState.snakeTargetWord.plain);
-                gameState.snakeHistory.push({ root: gameState.snakeTargetRoot, word: gameState.snakeTargetWord });
+                const isNew = snakeRemember(gameState.snakeTargetRoot, gameState.snakeTargetWord);
+                gameState.snakeHistory.push({ root: gameState.snakeTargetRoot, word: gameState.snakeTargetWord, isNew });
                 // Передышка: змейка ждёт направления, на поле — собранное слово, чтобы его разглядеть
                 gameState.snakeStarted = false;
                 gameState.snakeWaitText = 'done';
-                snakeSay(`Wort gebaut! +30 Punkte`, 'success');
+                snakeSay(isNew ? `Wort gebaut und in die Sammlung der Wurzel aufgenommen! +30 Punkte` : `Wort gebaut! +30 Punkte`, 'success');
                 setupSnakeWordTarget(false);
                 return;
             }
@@ -1101,7 +1162,7 @@ function renderSnakeUI() {
     if (!task) return;
     task.innerHTML = `
         <div class="snk-goal">
-            <small>Bau das Wort · gebaute Wörter: ${gameState.snakeWordsBuilt}</small>
+            <small>Bau das Wort · gebaute Wörter: ${gameState.snakeWordsBuilt}${(gameState.snakeTargetNew || []).length ? ' · ✦ neues Morphem' : ''}</small>
             <b>«${w.meaning}»</b>
         </div>
         <button onclick="speakHebrew('${w.plain}')" class="snk-say" title="Hörhinweis">${iconHtml('volume', 'w-5 h-5')}</button>
@@ -1133,9 +1194,9 @@ function renderSnakeChecklist() {
     const box = document.getElementById('snake-checklist');
     if (!box) return;
     box.innerHTML = gameState.snakeNeededPieces.map(p => `
-        <span class="snk-piece ${p.type}${p.collected ? ' done' : ''}">
+        <span class="snk-piece ${p.type}${p.collected ? ' done' : ''}${p.fresh ? ' fresh' : ''}">
             <span class="snk-piece-he">${p.collected ? '✓ ' : ''}${p.text}</span>
-            <small>${p.role}</small>
+            <small>${p.fresh ? '✦ ' : ''}${p.role}</small>
         </span>`).join('');
     const lives = document.getElementById('snake-lives');
     if (lives) lives.innerHTML = iconHtml('heartFull').repeat(Math.max(0, gameState.lives)) + iconHtml('heartEmpty').repeat(Math.max(0, 3 - gameState.lives));

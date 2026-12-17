@@ -8266,5 +8266,17 @@
  "❌ Не совсем так. Правильный разбор:": {
   "de": "❌ Nicht ganz. Die richtige Zerlegung:",
   "en": "❌ Not quite. The correct breakdown:"
+ },
+ "✓ новое слово — в коллекции корня": {
+  "en": "✓ new word — added to the root’s collection",
+  "de": "✓ neues Wort — in der Sammlung der Wurzel"
+ },
+ "Слово собрано и добавлено в коллекцию корня! +30 очков": {
+  "en": "Word built and added to the root’s collection! +30 points",
+  "de": "Wort gebaut und in die Sammlung der Wurzel aufgenommen! +30 Punkte"
+ },
+ "· ✦ новая морфема": {
+  "en": "· ✦ new morpheme",
+  "de": "· ✦ neues Morphem"
  }
 }
