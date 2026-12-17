@@ -60,6 +60,27 @@ function startExam() {
     renderExamQuestion();
 }
 
+const EXAM_PREFIXES = ['מ','ל','י','ת','ה','נ','הת','מת','להת','ית','לה','מה','להי'];
+const EXAM_INFIXES = ['ו','י'];
+const EXAM_SUFFIXES = ['ת','ה','ים','ות','ן','י','ון','ית','אי'];
+
+function examSelect(slot, label, list, empty) {
+    return `<select id="ex-sel-${slot}" class="exb-sel exb-sel-${slot} hebrew-font" aria-label="${label}" title="${label}" onchange="examPick('${slot}', this.value)">
+        <option value="">${empty}</option>
+        ${list.map(m => `<option value="${m}">${m}</option>`).join('')}
+    </select>`;
+}
+
+function examRootBtn(q, idx) {
+    return `<button type="button" onclick="examToggleDrop(${idx})" id="ex-root-btn-${idx}" title="Tap if this root letter drops out" class="exb-root hebrew-serif"><span id="ex-root-char-${idx}">${q.root.letters[idx - 1]}</span></button>`;
+}
+
+function examPick(slot, val) {
+    if (state.exam.answered) return;
+    state.exam.slots[slot] = val;
+    updateExamMiniSlots();
+}
+
 function renderExamQuestion() {
     const qIdx = state.exam.currentIndex;
     const q = state.exam.questions[qIdx];
@@ -87,61 +108,27 @@ function renderExamQuestion() {
                 <p class="text-xs text-slate-500 mt-0.5">Pattern: ${q.word.model}</p>
             </div>
 
-            <div dir="rtl" class="bg-slate-50 border-2 border-dashed border-slate-300 rounded-2xl p-4 flex flex-wrap items-center justify-center gap-2 my-4">
-                <div onclick="examClearSlot('prefix')" class="w-16 h-20 rounded-xl border-2 border-blue-300 bg-white flex flex-col items-center justify-center cursor-pointer">
-                    <span class="text-[9px] font-sans text-blue-500 font-bold">Pref.</span>
-                    <span id="ex-slot-prefix" class="hebrew-serif text-2xl font-bold text-blue-600">—</span>
+            <div class="exb">
+                <div id="ex-word" class="exb-word hebrew-serif" dir="rtl"></div>
+                <div class="exb-row" dir="rtl">
+                    ${examSelect('prefix', 'Prefix', EXAM_PREFIXES, '—')}
+                    ${examRootBtn(q, 1)}
+                    ${examSelect('infix1', 'Insert after the 1st letter', EXAM_INFIXES, '·')}
+                    ${examRootBtn(q, 2)}
+                    ${examSelect('infix2', 'Insert after the 2nd letter', EXAM_INFIXES, '·')}
+                    ${examRootBtn(q, 3)}
+                    ${isQuad ? `<span class="exb-root exb-quad hebrew-serif">${q.root.letters[3]}</span>` : ''}
+                    ${examSelect('suffix', 'Ending', EXAM_SUFFIXES, '—')}
                 </div>
-                <div class="flex items-center gap-1.5 bg-white px-3 py-2 rounded-xl border-2 border-slate-900">
-                    <button type="button" onclick="examToggleDrop(1)" id="ex-root-btn-1" title="Tap if the 1st letter drops out" class="px-1.5 py-0.5 rounded-lg hover:bg-rose-50 transition">
-                        <span id="ex-root-char-1" class="hebrew-serif text-3xl font-black">${q.root.letters[0]}</span>
-                    </button>
-                    <div onclick="examClearSlot('infix1')" class="w-10 h-14 rounded-lg border border-emerald-300 bg-emerald-50/50 flex flex-col items-center justify-center cursor-pointer">
-                        <span class="text-[8px] font-sans text-emerald-600">ins.1</span>
-                        <span id="ex-slot-infix1" class="hebrew-serif text-xl font-bold text-emerald-600">·</span>
-                    </div>
-                    <button type="button" onclick="examToggleDrop(2)" id="ex-root-btn-2" title="Tap if the 2nd letter drops out" class="px-1.5 py-0.5 rounded-lg hover:bg-rose-50 transition">
-                        <span id="ex-root-char-2" class="hebrew-serif text-3xl font-black">${q.root.letters[1]}</span>
-                    </button>
-                    <div onclick="examClearSlot('infix2')" class="w-10 h-14 rounded-lg border border-emerald-300 bg-emerald-50/50 flex flex-col items-center justify-center cursor-pointer">
-                        <span class="text-[8px] font-sans text-emerald-600">ins.2</span>
-                        <span id="ex-slot-infix2" class="hebrew-serif text-xl font-bold text-emerald-600">·</span>
-                    </div>
-                    <button type="button" onclick="examToggleDrop(3)" id="ex-root-btn-3" title="Tap if the 3rd letter drops out" class="px-1.5 py-0.5 rounded-lg hover:bg-rose-50 transition">
-                        <span id="ex-root-char-3" class="hebrew-serif text-3xl font-black">${q.root.letters[2]}</span>
-                    </button>
-                    ${isQuad ? `<span class="hebrew-serif text-3xl font-black text-purple-900">${q.root.letters[3]}</span>` : ''}
+                <div class="exb-legend">
+                    <span class="exb-k exb-k-p">prefix</span>
+                    <span class="exb-k exb-k-i">infix</span>
+                    <span class="exb-k exb-k-s">suffix</span>
                 </div>
-                <div onclick="examClearSlot('suffix')" class="w-16 h-20 rounded-xl border-2 border-amber-300 bg-white flex flex-col items-center justify-center cursor-pointer">
-                    <span class="text-[9px] font-sans text-amber-500 font-bold">Suff.</span>
-                    <span id="ex-slot-suffix" class="hebrew-serif text-2xl font-bold text-amber-600">—</span>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-                <div class="p-2.5 rounded-xl bg-blue-50/60 border border-blue-100">
-                    <div class="font-bold text-blue-700 mb-1.5">Prefixes:</div>
-                    <div class="flex flex-wrap gap-1" dir="rtl">
-                        ${['מ','ל','י','ת','ה','נ','הת','מת','להת','ית','לה','מה','להי'].map(m => `<button onclick="examSetMorph('prefix','${m}')" class="px-2 py-1 rounded bg-white border border-blue-200 font-bold text-blue-700 hebrew-font hover:bg-blue-600 hover:text-white">${m}</button>`).join('')}
-                    </div>
-                </div>
-                <div class="p-2.5 rounded-xl bg-emerald-50/60 border border-emerald-100">
-                    <div class="font-bold text-emerald-700 mb-1.5">Infixes (1 / 2):</div>
-                    <div class="flex flex-wrap gap-1">
-                        <button onclick="examSetMorph('infix1','ו')" class="px-2 py-1 rounded bg-white border border-emerald-200 font-bold text-emerald-700">1: ו</button>
-                        <button onclick="examSetMorph('infix1','י')" class="px-2 py-1 rounded bg-white border border-emerald-200 font-bold text-emerald-700">1: י</button>
-                        <button onclick="examSetMorph('infix2','ו')" class="px-2 py-1 rounded bg-white border border-emerald-200 font-bold text-emerald-700">2: ו</button>
-                        <button onclick="examSetMorph('infix2','י')" class="px-2 py-1 rounded bg-white border border-emerald-200 font-bold text-emerald-700">2: י</button>
-                    </div>
-                </div>
-                <div class="p-2.5 rounded-xl bg-amber-50/60 border border-amber-100">
-                    <div class="font-bold text-amber-700 mb-1.5">Suffixes:</div>
-                    <div class="flex flex-wrap gap-1" dir="rtl">
-                        ${['ת','ה','ים','ות','ן','י','ון','ית','אי'].map(m => `<button onclick="examSetMorph('suffix','${m}')" class="px-2 py-1 rounded bg-white border border-amber-200 font-bold text-amber-700 hebrew-font hover:bg-amber-600 hover:text-white">${m}</button>`).join('')}
-                    </div>
-                </div>
+                <div class="exb-tip">Does a root letter drop out? Tap it.</div>
             </div>
         `;
+        updateExamMiniSlots();
     } else {
         document.getElementById('exam-q-type-badge').textContent = 'Morpheme analysis of the word';
         const np = q.word.nikkudParts;
@@ -189,10 +176,23 @@ function examClearSlot(slot) {
 }
 
 function updateExamMiniSlots() {
-    document.getElementById('ex-slot-prefix').textContent = state.exam.slots.prefix || '—';
-    document.getElementById('ex-slot-infix1').textContent = state.exam.slots.infix1 || '·';
-    document.getElementById('ex-slot-infix2').textContent = state.exam.slots.infix2 || '·';
-    document.getElementById('ex-slot-suffix').textContent = state.exam.slots.suffix || '—';
+    const s = state.exam.slots;
+    const q = state.exam.questions[state.exam.currentIndex];
+    ['prefix', 'infix1', 'infix2', 'suffix'].forEach(k => {
+        const el = document.getElementById('ex-sel-' + k);
+        if (el) {
+            el.value = s[k] || '';
+            el.classList.toggle('on', Boolean(s[k]));
+        }
+    });
+    const box = document.getElementById('ex-word');
+    if (!box || !q) return;
+    const L = q.root.letters;
+    const r = i => (s['dropped' + i] ? '' : L[i - 1]);
+    const span = (cls, t) => (t ? `<span class="${cls}">${t}</span>` : '');
+    box.innerHTML = span('morpheme-prefix', s.prefix) + span('morpheme-root', r(1)) + span('morpheme-infix', s.infix1)
+        + span('morpheme-root', r(2)) + span('morpheme-infix', s.infix2) + span('morpheme-root', r(3) + (L[3] || ''))
+        + span('morpheme-suffix', s.suffix);
 }
 
 function selectExamOption(optId, btnEl) {
@@ -321,6 +321,7 @@ function examToggleDrop(idx) {
             ch.classList.remove('line-through', 'opacity-30', 'text-rose-600');
         }
     }
+    updateExamMiniSlots();
 }
 
 function buyExamHint() {

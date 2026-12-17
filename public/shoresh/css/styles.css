@@ -331,3 +331,19 @@ html.snk-on #toast-container { display: none; }
 /* Змейка: новое слово в коллекции, новая морфема в задании */
 .snw-card .snw-new{color:#2f7d4f;font-weight:700}
 .snk-piece.fresh{box-shadow:0 0 0 2px #c9a227}
+/* Экзамен: сборка слова — слово целиком и одна строка выпадающих списков */
+.exb{background:#F8F6F0;border:1px solid #E5DFD2;border-radius:16px;padding:12px 4px;margin:12px 0;display:flex;flex-direction:column;align-items:center;gap:10px}
+.exb-word{font-size:clamp(34px,11vw,52px);line-height:1.25;font-weight:700;white-space:nowrap;min-height:1.25em;color:#1F2421}
+.exb-row{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:3px;max-width:100%}
+.exb-root{font-size:28px;font-weight:900;line-height:1;color:#1F2421;min-width:24px;min-height:44px;padding:0 1px;border-radius:8px;background:none;border:0;cursor:pointer}
+.exb-root:hover{background:#F9EAE6}
+.exb-quad{color:#5b2a86;display:inline-flex;align-items:center}
+.exb-sel{appearance:none;-webkit-appearance:none;height:44px;min-width:44px;padding:0 6px;border-radius:10px;border:2px dashed;background:#fff;font-size:20px;font-weight:700;text-align:center;text-align-last:center;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0h8L4 5z' fill='%238A8F8B'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:50% calc(100% - 3px)}
+.exb-sel-prefix{border-color:#8fb3d6;color:#26547C}
+.exb-sel-infix1,.exb-sel-infix2{border-color:#8cc5a8;color:#2E6F52;min-width:40px;padding:0 2px}
+.exb-sel-suffix{border-color:#e0b878;color:#B8741E}
+.exb-sel.on{border-style:solid;background:#FFFDF7}
+.exb-legend{display:flex;gap:10px;font-size:12px;font-weight:700}
+.exb-k::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:4px;vertical-align:-1px;border:2px solid}
+.exb-k-p{color:#26547C}.exb-k-i{color:#2E6F52}.exb-k-s{color:#B8741E}
+.exb-tip{font-size:12px;color:#5B615D}

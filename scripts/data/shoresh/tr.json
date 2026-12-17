@@ -399,6 +399,10 @@
   "de": ": Wörter live aus 3- und 4-buchstabigen Wurzeln im Mini-Baukasten bauen und Morpheme mit Sprachausgabe zerlegen.",
   "en": ": live word building from 3- and 4-letter roots in a mini-constructor and morpheme analysis with audio."
  },
+ "· ✦ новая морфема": {
+  "en": "· ✦ new morpheme",
+  "de": "· ✦ neues Morphem"
+ },
  "» в вст.1": {
   "de": "» in Einf.1",
   "en": "» in ins.1"
@@ -783,6 +787,10 @@
   "de": "Futur einer hohlen Wurzel (ע״ו)",
   "en": "Future tense of a hollow root (ע״ו)"
  },
+ "Буква корня выпадает? Нажмите на неё.": {
+  "en": "Does a root letter drop out? Tap it.",
+  "de": "Fällt ein Wurzelbuchstabe aus? Tippe darauf."
+ },
  "Буксировать, тащить, эвакуатор": {
   "de": "Abschleppen, ziehen, Abschleppwagen",
   "en": "To tow, pull, tow truck"
@@ -1071,6 +1079,14 @@
   "de": "Einfügung in die Wurzel: Gegenwart (כּוֹתֵב)",
   "en": "Insertion inside the root: present tense (כּוֹתֵב)"
  },
+ "Вставка после 1-й буквы": {
+  "en": "Insert after the 1st letter",
+  "de": "Einschub nach dem 1. Buchstaben"
+ },
+ "Вставка после 2-й буквы": {
+  "en": "Insert after the 2nd letter",
+  "de": "Einschub nach dem 2. Buchstaben"
+ },
  "Вставка ו (звук «о») после 1-й буквы корня.": {
   "de": "Einschub ו (Laut „o“) nach dem 1. Wurzelbuchstaben.",
   "en": "Infix ו (sound “o”) after the 1st root letter."
@@ -1154,10 +1170,6 @@
  "Вставка י + окончание ה (-а) образуют существительное процесса.": {
   "de": "Einschub י + Endung ה (-a) bilden ein Nomen des Vorgangs.",
   "en": "Infix י + ending ה (-a) form a noun of process."
- },
- "Вставки (1 / 2):": {
-  "de": "Infixe (1 / 2):",
-  "en": "Infixes (1 / 2):"
  },
  "Встречать, встреча": {
   "de": "Treffen, Treffen",
@@ -2539,17 +2551,9 @@
   "de": "Drück einen Pfeil oder wische — nächstes Wort",
   "en": "Press an arrow or swipe — next word"
  },
- "Нажмите, если 1-я буква выпадает": {
-  "de": "Tippe, wenn der 1. Buchstabe wegfällt",
-  "en": "Tap if the 1st letter drops out"
- },
- "Нажмите, если 2-я буква выпадает": {
-  "de": "Tippe, wenn der 2. Buchstabe wegfällt",
-  "en": "Tap if the 2nd letter drops out"
- },
- "Нажмите, если 3-я буква выпадает": {
-  "de": "Tippe, wenn der 3. Buchstabe wegfällt",
-  "en": "Tap if the 3rd letter drops out"
+ "Нажмите, если эта буква корня выпадает": {
+  "en": "Tap if this root letter drops out",
+  "de": "Tippe, wenn dieser Wurzelbuchstabe ausfällt"
  },
  "Нажмите, чтобы скрыть/вернуть 1-ю букву корня": {
   "de": "Klick, um den 1. Wurzelbuchstaben aus-/einzublenden",
@@ -2815,10 +2819,6 @@
   "de": "Mit Eisen beschlagen, Eisen (4 Buchstaben)",
   "en": "To clad with iron, iron (4 letters)"
  },
- "Оконч.": {
-  "de": "End.",
-  "en": "Suff."
- },
  "Окончание": {
   "de": "Endung",
   "en": "Ending"
@@ -2846,10 +2846,6 @@
  "Окончания (Софит): имя действия (כְּתִיבָה)": {
   "de": "Endungen (Sofit): Verbalsubstantiv (כְּתִיבָה)",
   "en": "Endings (Sofit): action noun (כְּתִיבָה)"
- },
- "Окончания:": {
-  "de": "Endungen:",
-  "en": "Suffixes:"
  },
  "Округлять, круг, круглый": {
   "de": "Abrunden, Kreis, rund",
@@ -3671,10 +3667,6 @@
   "de": "Verbinden, sich anschließen, Goldschmied",
   "en": "To join, to attach, goldsmith"
  },
- "Прист.": {
-  "de": "Präf.",
-  "en": "Pref."
- },
  "Приставка": {
   "de": "Vorsilbe",
   "en": "Prefix"
@@ -4050,10 +4042,6 @@
  "Приставка תַ- + вставка י образуют существительное (ученик).": {
   "de": "Vorsilbe תַ- + Einschub י bilden ein Nomen (Schüler).",
   "en": "Prefix תַ- + infix י form a noun (student)."
- },
- "Приставки:": {
-  "de": "Präfixe:",
-  "en": "Prefixes:"
  },
  "Приходить, входить (ע״ו)": {
   "de": "Kommen, eintreten (ע״ו)",
@@ -4578,6 +4566,10 @@
  "Слово из словаря Уровня": {
   "de": "Wort aus dem Wörterbuch der Stufe",
   "en": "Word from the dictionary of Level"
+ },
+ "Слово собрано и добавлено в коллекцию корня! +30 очков": {
+  "en": "Word built and added to the root’s collection! +30 points",
+  "de": "Wort gebaut und in die Sammlung der Wurzel aufgenommen! +30 Punkte"
  },
  "Слово собрано! +30 очков": {
   "de": "Wort gebaut! +30 Punkte",
@@ -8263,20 +8255,12 @@
   "de": "✓ Wort gebaut",
   "en": "✓ Word built"
  },
- "❌ Не совсем так. Правильный разбор:": {
-  "de": "❌ Nicht ganz. Die richtige Zerlegung:",
-  "en": "❌ Not quite. The correct breakdown:"
- },
  "✓ новое слово — в коллекции корня": {
   "en": "✓ new word — added to the root’s collection",
   "de": "✓ neues Wort — in der Sammlung der Wurzel"
  },
- "Слово собрано и добавлено в коллекцию корня! +30 очков": {
-  "en": "Word built and added to the root’s collection! +30 points",
-  "de": "Wort gebaut und in die Sammlung der Wurzel aufgenommen! +30 Punkte"
- },
- "· ✦ новая морфема": {
-  "en": "· ✦ new morpheme",
-  "de": "· ✦ neues Morphem"
+ "❌ Не совсем так. Правильный разбор:": {
+  "de": "❌ Nicht ganz. Die richtige Zerlegung:",
+  "en": "❌ Not quite. The correct breakdown:"
  }
 }
