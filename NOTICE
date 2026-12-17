@@ -50,8 +50,11 @@ Open licences
 - Tanya with vowels © Kehot Publication Society (kehot.com) — CC BY-NC, via Sefaria
   (the words of the Tanya, 1796, are public domain; the licence covers this edition).
 - Keset HaSofer by Rabbi Shlomo Ganzfried (Ungvar 1871) — public domain, via Sefaria.
-- Shulchan Arukh HaRav, Orach Chayim 36 (forms of the letters) © Kehot Publication Society —
-  CC BY-NC, via Sefaria (the Sofer course, #/sofer; the slides are the project's own work).
+- Shulchan Arukh HaRav, Orach Chayim 32 and 36 (writing tefillin; forms of the letters)
+  © Kehot Publication Society — CC BY-NC, via Sefaria (the Sofer course, #/sofer; the slides
+  are the project's own work).
+- Mishnah Berurah by Rabbi Yisrael Meir HaKohen (Warsaw 1884–1907), Orach Chayim 32 and 36 —
+  public domain, via Sefaria (the Sofer course, #/sofer).
 - Open Scriptures Hebrew Bible (lemmas, morphology) — CC BY 4.0.
 - Sefaria translations of other sources — each under the licence named in
   src/sources/sefaria.json.

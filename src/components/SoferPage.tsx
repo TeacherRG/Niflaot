@@ -23,7 +23,7 @@ function Bold({ html }: { html: string }) {
 
 /**
  * `#/sofer[/<day>]` — «Курс сойфера» (src/core/sofer.ts): «Кесет ґа-Софер» and the Alter Rebbe's forms of the letters in
- * 77 study days. The layout of «Мишне Тора — глава в день»: the Hebrew text on the right, the slides of the siman on the left,
+ * 175 study days (first 77; the Mishnah Berurah and the Alter Rebbe 32 added 17.12.2026). The layout of «Мишне Тора — глава в день»: the Hebrew text on the right, the slides of the siman on the left,
  * following each other (slideSync, `data-h` — the se'if). A unit without slides yet — the text alone.
  */
 export function SoferPage({ day: asked }: { day?: number }) {
@@ -57,14 +57,14 @@ export function SoferPage({ day: asked }: { day?: number }) {
   const sections = unit && entry ? slice(unit, entry) : [];
   const date = total ? dateOfDay(day) : today;
   useEffect(() => {
-    document.title = `${t('sofer.title')} · ${t('sofer.dayOf', { n: day, m: total || 77 })} · ${t('app.title')}`;
+    document.title = `${t('sofer.title')} · ${t('sofer.dayOf', { n: day, m: total || 175 })} · ${t('app.title')}`;
   }, [day, total, t]);
   useEffect(() => {
     if (!unit || !sections.length) return;
     setOtherPage({
       kind: 'hemshech',
       context: () =>
-        `Page: «Курс сойфера» — the laws of a sofer, day ${day} of ${total}: ${unit.where} — ${unit.title}. Hebrew text (${unit.src === 'sah' ? 'Shulchan Arukh HaRav of the Alter Rebbe, Kehot' : 'Keset HaSofer, R. Shlomo Ganzfried, 1871'}).\n\n` +
+        `Page: «Курс сойфера» — the laws of a sofer, day ${day} of ${total}: ${unit.where} — ${unit.title}. Hebrew text (${unit.src === 'sah' ? 'Shulchan Arukh HaRav of the Alter Rebbe, Kehot' : unit.src === 'mb' ? 'Mishnah Berurah of the Chafetz Chaim' : 'Keset HaSofer, R. Shlomo Ganzfried, 1871'}).\n\n` +
         sections.map((s) => `${s.letter}. ${s.title ? s.title + '\n' : ''}${s.parts.join(' ').replace(/<[^>]*>/g, '')}`).join('\n\n') +
         (slides ? `\n\nThe project's slides explaining it:\n${slides.map((s) => `[${s.hl ? s.hl.join('–') : '—'}] ${s.title}: ${s.text}`).join('\n')}` : ''),
     });
@@ -115,7 +115,7 @@ export function SoferPage({ day: asked }: { day?: number }) {
         )}
         <header className="tk-head rm-head">
           <p className="tk-kicker">{t('sofer.kicker')}</p>
-          <h1>{t(unit?.src === 'sah' ? 'sofer.h1Sah' : 'sofer.h1')}</h1>
+          <h1>{t(unit?.src === 'mb' ? 'sofer.h1Mb' : unit?.src === 'sah' ? (unit.id === 'ar36' ? 'sofer.h1Sah' : 'sofer.h1Tef') : 'sofer.h1')}</h1>
           {unit && (
             <p className="rm-he he" lang="he">
               {unit.where} · {unit.title}
@@ -203,7 +203,7 @@ export function SoferPage({ day: asked }: { day?: number }) {
                     </div>
                   );
                 })}
-                <p className="rm-credit">{t(unit.src === 'sah' ? 'sofer.creditSah' : 'sofer.credit')}</p>
+                <p className="rm-credit">{t(unit.src === 'mb' ? 'sofer.creditMb' : unit.src === 'sah' ? 'sofer.creditSah' : 'sofer.credit', { n: unit.id.replace(/\D/g, '') })}</p>
                 <label className="tk-done rm-done">
                   <input type="checkbox" checked={isDone} onChange={(e) => mark(day, e.target.checked)} />
                   <span>{t('sofer.done')}</span>

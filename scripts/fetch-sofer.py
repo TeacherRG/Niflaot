@@ -9,6 +9,12 @@ Text — the open Sefaria export (storage.googleapis.com/sefaria-export):
   · the forms of the letters of the Alter Rebbe — Shulchan Arukh HaRav, Orach Chayim 36 «דין דקדוק כתיבתן»
     («זו היא תמונת האותיות»), Hebrew «Kehot Publication Society» — CC BY-NC (© Kehot): unit `ar36`, put after siman 5
     («צורות האותיות») — 36:2, the letters one by one, is split into a section per letter.
+  · Shulchan Arukh HaRav, Orach Chayim 32 «דין כתיבת התפילין» (Kehot, CC BY-NC): unit `ar32`, after Keset 28;
+  · Mishnah Berurah (R. Yisrael Meir HaKohen, Warsaw 1884–1907 — Public Domain; the Sefaria text «merged», digitized from
+    mishnaberura.eu5.org, license «unknown» — a plain transcription of a public-domain work), simanim 36 and 32
+    (owner, 17.12.2026: «Мишна Брура и Алтер Ребе — нужны 32 и 36 симаны»): `mb36` — right after `ar36` (the same siman,
+    the forms of the letters), `mb32` — after `ar32`. A section — a se'if katan, its opening words in bold.
+(Mikdash Me'at is not in the open export — not taken for now.)
 (The English of Keset HaSofer on Sefaria — J. T. Friedman, only simanim 1–4, license «unknown» — is not taken.)
 
 A unit: {id, where, title, src, sections: [{n, letter, title?, parts: [text, …]}]} — a section is a se'if (in `ar36` — a se'if
@@ -25,19 +31,27 @@ from pathlib import Path
 BASE = 'https://storage.googleapis.com/sefaria-export/json/'
 KESET = 'Halakhah/Acharonim/Keset HaSofer/Hebrew/Keset Hasofer, Ungvar 1871.json'
 SAH = 'Halakhah/Shulchan Arukh HaRav/Shulchan Arukh HaRav/Hebrew/Kehot Publication Society.json'
+MB = 'Halakhah/Shulchan Arukh/Commentary/Mishnah Berurah/Mishnah Berurah/Hebrew/merged.json'
 OUT = Path(__file__).resolve().parent.parent / 'public' / 'sofer'
 PART = 110  # words — longer se'ifim are cut at the end of a sentence
-DAYS = 77  # study days in 3 months (14.12.2026 – 14.03.2027) — TARGET is fitted to it
+DAYS = 77  # study days of the first plan (Keset + ar36, 14.12.2026 – 14.03.2027) — TARGET is fitted to it; the units added
+# later (mb36, ar32, mb32) are cut with the same TARGET, so the days already given keep their numbers and portions
 AR_AFTER = 5  # the Alter Rebbe's forms of the letters — after this siman
 
-GER = {1: 'א', 2: 'ב', 3: 'ג', 4: 'ד', 5: 'ה', 6: 'ו', 7: 'ז', 8: 'ח', 9: 'ט', 10: 'י', 20: 'כ', 30: 'ל'}
+GER = {1: 'א', 2: 'ב', 3: 'ג', 4: 'ד', 5: 'ה', 6: 'ו', 7: 'ז', 8: 'ח', 9: 'ט', 10: 'י', 20: 'כ', 30: 'ל', 40: 'מ', 50: 'נ',
+       60: 'ס', 70: 'ע', 80: 'פ', 90: 'צ', 100: 'ק', 200: 'ר', 300: 'ש', 400: 'ת'}
 
 
 def he_num(n: int) -> str:
+    out = ''
+    for h in (400, 300, 200, 100):
+        while n >= h:
+            out += GER[h]
+            n -= h
     if n in (15, 16):
-        return 'ט' + GER[n - 9]
+        return out + 'ט' + GER[n - 9]
     tens, ones = n - n % 10, n % 10
-    return (GER.get(tens, '') if tens else '') + (GER[ones] if ones else '')
+    return out + (GER.get(tens, '') if tens else '') + (GER[ones] if ones else '')
 
 
 def load(path: str):
@@ -126,6 +140,59 @@ def alter_rebbe() -> dict:
     }
 
 
+_sah = None
+
+
+def sah_oc():
+    global _sah
+    _sah = _sah or load(SAH)['text']['Orach Chayim']['']
+    return _sah
+
+
+def alter_rebbe_plain(siman: int) -> dict:
+    """a siman of the Shulchan Arukh HaRav se'if by se'if; the title — the bold head of se'if 1 («…ובו פ' סעיפים»)"""
+    seifim = [clean(x) for x in sah_oc()[siman - 1]]
+    m = re.match(r'^<b>(.*?)</b>\s*(.*)$', seifim[0])
+    title = re.sub(r'\s*ובו [^:]*סעיפים:?$', '', m.group(1)).strip().rstrip(':') if m else ''
+    if m:
+        seifim[0] = m.group(2)
+    return {
+        'id': f'ar{siman}',
+        'where': f'שלחן ערוך הרב · אורח חיים · סימן {he_num(siman)}',
+        'title': title,
+        'src': 'sah',
+        'sections': [{'n': k, 'letter': he_num(k), 'parts': split(x)} for k, x in enumerate(seifim, 1) if x],
+    }
+
+
+_mb = None
+
+
+def mishnah_berurah(siman: int, title: str) -> dict:
+    """a siman of the Mishnah Berurah: a section — a se'if katan «(א) דיבור המתחיל - …», the opening words in bold"""
+    global _mb
+    if _mb is None:
+        t = load(MB)['text']
+        _mb = t[''] if isinstance(t, dict) else t
+    secs = []
+    for k, raw in enumerate(_mb[siman - 1], 1):
+        x = clean(raw)
+        if not x:
+            continue
+        x = re.sub(r'^\([^)]{1,4}\)\s*', '', x)
+        m = re.match(r'^([^-–]{1,80}?)\s+[-–]\s+(.*)$', x)
+        if m and '<b>' not in m.group(1):
+            x = f'<b>{m.group(1).strip()}</b> — {m.group(2).strip()}'
+        secs.append({'n': k, 'letter': he_num(k), 'parts': split(x)})
+    return {
+        'id': f'mb{siman}',
+        'where': f'משנה ברורה · אורח חיים · סימן {he_num(siman)}',
+        'title': title,
+        'src': 'mb',
+        'sections': secs,
+    }
+
+
 def plan(units: list[dict], TARGET: float) -> list[dict]:
     days = []
     for u in units:
@@ -151,18 +218,20 @@ def plan(units: list[dict], TARGET: float) -> list[dict]:
 
 def main() -> None:
     ks = keset()
-    units = ks[:AR_AFTER] + [alter_rebbe()] + ks[AR_AFTER:]
+    first = ks[:AR_AFTER] + [alter_rebbe()] + ks[AR_AFTER:]
+    ar32 = alter_rebbe_plain(32)
+    # the order: Keset 1–5, the forms of the letters (Alter Rebbe 36, Mishnah Berurah 36), Keset 6–28, the writing of tefillin (Alter Rebbe 32, Mishnah Berurah 32)
+    units = ks[:AR_AFTER] + [alter_rebbe(), mishnah_berurah(36, 'דין דקדוק כתיבתן')] + ks[AR_AFTER:] + [ar32, mishnah_berurah(32, ar32['title'])]
     (OUT / 'text').mkdir(parents=True, exist_ok=True)
     for u in units:
         (OUT / 'text' / f'{u["id"]}.json').write_text(json.dumps(u, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     lo, hi = 10.0, 200.0
-    for _ in range(40):  # the largest TARGET that still gives at least DAYS days
+    for _ in range(40):  # the largest TARGET that still gives the first plan at least DAYS days
         mid = (lo + hi) / 2
-        lo, hi = (mid, hi) if len(plan(units, mid)) >= DAYS else (lo, mid)
-    days = plan(units, lo)
-    while len(days) > DAYS:
+        lo, hi = (mid, hi) if len(plan(first, mid)) >= DAYS else (lo, mid)
+    while len(plan(first, lo)) > DAYS:
         lo += 0.05
-        days = plan(units, lo)
+    days = plan(units, lo)
     index = {
         'units': [{'id': u['id'], 'where': u['where'], 'title': u['title'], 'src': u['src'], 'n': len(u['sections'])} for u in units],
         'days': days,
