@@ -404,3 +404,20 @@ html.snk-on #toast-container { display: none; }
   .sh-level label{margin:0;white-space:nowrap}
   .sh-level select{width:auto;padding-top:6px;padding-bottom:6px}
 }
+/* ✕ на карточке собранного слова змейки */
+.snk-wait.done { padding-top: 14px; }
+.snk-wait-x { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent;
+  font-size: 20px; line-height: 1; color: #5B615D; cursor: pointer; }
+.snk-wait-x:hover, .snk-wait-x:focus-visible { background: #F2EFE7; color: #1F2421; }
+/* Змейка: пауза — у стрелок, поле — во всё место (владелец, 17.12.2026) */
+.snk-key.p { grid-column: 3; grid-row: 1; font-size: 18px; }
+.snk-top .snk-pause { display: none; }
+@media (pointer: fine) and (min-width: 700px) { .snk-top .snk-pause { display: inline-flex; align-items: center; justify-content: center; } }
+.snk-shell { padding: 4px; gap: 4px; border-radius: 18px; }
+@media (max-height: 520px) and (orientation: landscape) {
+  .snk { grid-template-columns: minmax(190px, 0.62fr) minmax(0, 2fr) auto; column-gap: 8px; padding: calc(6px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left)); }
+  .snk-top { gap: 6px; } .snk-exit, .snk-words-btn { padding: 0 8px; font-size: 14px; }
+  .snk-shell { padding: 4px; }
+  .snk-pad { grid-template-columns: repeat(3, 52px); grid-template-rows: repeat(2, 50px); gap: 6px; }
+}
+@media (max-height: 520px) and (orientation: landscape) { .snk-goal small { letter-spacing: 0; text-transform: none; } }

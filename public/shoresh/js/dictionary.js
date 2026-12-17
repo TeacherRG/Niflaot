@@ -44,7 +44,7 @@ function generateMorphologicalFamily(r) {
             { plain: `י${r1}${r2}${r3}${r4Sofit}`, display: `יְ${r1}ַ${r2}ְ${r3}ֵ${r4Sofit}`, model: 'Будущее время Пиэль (4-букв.)', suffixMeaning: ' (он сделает, буд. вр.)' },
             { plain: `${r1}${r2}${r3}ו${r4Sofit}`, display: `${r1}ִ${r2}ְ${r3}וּ${r4Sofit}`, model: 'Мишкаль קִטּוּל (4-букв.)', suffixMeaning: ' (результат / процесс)' },
             { plain: `מ${r1}${r2}${r3}ו${r4Sofit}`, display: `מְ${r1}ֻ${r2}ְ${r3}ָ${r4Sofit}`, model: 'Биньян Пуаль (Страд., 4-букв.)', suffixMeaning: ' (страд. причастие)' },
-            { plain: `להת${r1}${r2}${r3}${r4Sofit}`, display: `לְהִתְ${r1}ַ${r2}ְ${r3}ֵ${r4Sofit}`, model: 'Инфинитив Хитпаэль (4-букв.)', suffixMeaning: ' (возвратный инфинитив)' }
+            { plain: `להת${r1}${r2}${r3}${r4Sofit}`, display: `לְהִתְ${r1}ַ${r2}ְ${r3}ֵ${r4Sofit}`, model: 'Инфинитив Ґитпаэль (4-букв.)', suffixMeaning: ' (возвратный инфинитив)' }
         );
         return forms;
     }
@@ -62,11 +62,11 @@ function generateMorphologicalFamily(r) {
             { plain: `ל${r1}${r2}${r3Sofit}`, display: `לָ${r1}${r2}ּ${r3Sofit}`, model: 'Инфинитив пустого корня (ע״ו)', suffixMeaning: ' (инфинитив)' },
             { plain: `י${r1}${r2}${r3Sofit}`, display: `יָ${r1}${r2}ּ${r3Sofit}`, model: 'Будущее время (ע״ו)', suffixMeaning: ' (буд. вр.)' },
             { plain: `מ${r1}ו${r3Sofit}`, display: `מָ${r1}וֹ${r3Sofit}`, model: 'Мишкаль מָקוֹם (Место/предмет)', suffixMeaning: ' (место / результат)' },
-            { plain: `לה${r1}י${r3Sofit}`, display: `לְהָ${r1}ִי${r3Sofit}`, model: 'Инфинитив Хифиль (ע״ו)', suffixMeaning: ' (каузативный инфинитив)' },
-            { plain: `מ${r1}י${r3Sofit}`, display: `מֵ${r1}ִי${r3Sofit}`, model: 'Наст. время Хифиль (ע״ו)', suffixMeaning: ' (наст. вр. Хифиль)' }
+            { plain: `לה${r1}י${r3Sofit}`, display: `לְהָ${r1}ִי${r3Sofit}`, model: 'Инфинитив Ґифиль (ע״ו)', suffixMeaning: ' (каузативный инфинитив)' },
+            { plain: `מ${r1}י${r3Sofit}`, display: `מֵ${r1}ִי${r3Sofit}`, model: 'Наст. время Ґифиль (ע״ו)', suffixMeaning: ' (наст. вр. Ґифиль)' }
         );
     } else if (isLamedHeh) {
-        // Корни на 3-ю Хей (ל״ה), напр. ע-ש-ה, ב-נ-ה, ק-נ-ה
+        // Корни на 3-ю Ґей (ל״ה), напр. ע-ש-ה, ב-נ-ה, ק-נ-ה
         forms.push(
             { plain: `${r1}${r2}ה`, display: `${r1}ָ${r2}ָה`, model: 'Биньян Пааль (Прош. вр., ל״ה)', suffixMeaning: ' (прош. вр.)' },
             { plain: `${r1}ו${r2}ה`, display: `${r1}וֹ${r2}ֶה`, model: 'Биньян Пааль (Наст. вр., ל״ה)', suffixMeaning: ' (наст. вр.)' },
@@ -92,8 +92,8 @@ function generateMorphologicalFamily(r) {
             { plain: `${r1}${r2}${r3Sofit}`, display: `${r1}ָ${r2}ַ${r3Sofit}`, model: 'Биньян Пааль (Прош. вр.)', suffixMeaning: ' (прош. вр.)' },
             { plain: `${r1}ו${r2}${r3Sofit}`, display: `${r1}וֹ${r2}ֵ${r3Sofit}`, model: 'Биньян Пааль (Наст. вр.)', suffixMeaning: ' (наст. вр.)' },
             { plain: `מו${r2}${r3Sofit}`, display: `מוֹ${r2}ָ${r3Sofit}`, model: 'Мишкаль מוֹקְטָל (1-я Йод → ו)', suffixMeaning: ' (место / результат)' },
-            { plain: `הו${r2}י${r3Sofit}`, display: `הוֹ${r2}ִי${r3Sofit}`, model: 'Биньян Хифиль (1-я Йод → ו)', suffixMeaning: ' (каузативное действие)' },
-            { plain: `להו${r2}י${r3Sofit}`, display: `לְהוֹ${r2}ִי${r3Sofit}`, model: 'Инфинитив Хифиль (לְהוֹ-)', suffixMeaning: ' (инфинитив Хифиль)' },
+            { plain: `הו${r2}י${r3Sofit}`, display: `הוֹ${r2}ִי${r3Sofit}`, model: 'Биньян Ґифиль (1-я Йод → ו)', suffixMeaning: ' (каузативное действие)' },
+            { plain: `להו${r2}י${r3Sofit}`, display: `לְהוֹ${r2}ִי${r3Sofit}`, model: 'Инфинитив Ґифиль (לְהוֹ-)', suffixMeaning: ' (инфинитив Ґифиль)' },
             { plain: `${r1}${r2}י${r3}ה`, display: `${r1}ְ${r2}ִ${r3}ָה`, model: 'Имя действия (קְטִילָה)', suffixMeaning: ' (процесс / действие)' }
         );
     } else {
@@ -109,7 +109,7 @@ function generateMorphologicalFamily(r) {
             { plain: `ל${r1}${r2}${r3Sofit}`, display: `לְ${r1}ַ${r2}ֵּ${r3Sofit}`, model: 'Инфинитив Пиэль (לְקַטֵּל)', suffixMeaning: ' (интенсивное действие, инф.)' },
             { plain: `מ${r1}${r2}${r3Sofit}`, display: `מְ${r1}ַ${r2}ֵּ${r3Sofit}`, model: 'Наст. время Пиэль (מְקַטֵּל)', suffixMeaning: ' (интенсивное действие, наст.)' },
             { plain: `${r1}${r2}ו${r3Sofit}`, display: `${r1}ִ${r2}ּוּ${r3Sofit}`, model: 'Мишкаль קִטּוּל (Сущ. Пиэль)', suffixMeaning: ' (результат действия)' },
-            { plain: `לה${r1}${r2}י${r3Sofit}`, display: `לְהַ${r1}ְ${r2}ִי${r3Sofit}`, model: 'Инфинитив Хифиль (לְהַקְטִיל)', suffixMeaning: ' (каузативное действие, инф.)' }
+            { plain: `לה${r1}${r2}י${r3Sofit}`, display: `לְהַ${r1}ְ${r2}ִי${r3Sofit}`, model: 'Инфинитив Ґифиль (לְהַקְטִיל)', suffixMeaning: ' (каузативное действие, инф.)' }
         );
     }
 

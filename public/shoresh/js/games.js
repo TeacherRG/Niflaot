@@ -675,9 +675,11 @@ function initSnakeGame() {
     // Клетка — по свободному месту: на телефоне ~10 × 12, на компьютере до 16 × 12
     const area = document.getElementById('snake-board');
     const w = area.clientWidth, h = area.clientHeight;
-    const cell = Math.max(32, Math.min(64, Math.floor(Math.min(w / 9, h / 9))));
-    gameState.snakeCols = Math.max(8, Math.min(16, Math.floor(w / cell)));
-    gameState.snakeRows = Math.max(8, Math.min(16, Math.floor(h / cell)));
+    // Поле — во всё свободное место (владелец, 17.12.2026: «сделай поле максимально большим»): по короткой стороне 9 клеток,
+    // по длинной — сколько поместится, клетка 32–56 px
+    const cell = Math.max(32, Math.min(56, Math.floor(Math.min(w, h) / 9)));
+    gameState.snakeCols = Math.max(8, Math.min(22, Math.floor(w / cell)));
+    gameState.snakeRows = Math.max(8, Math.min(22, Math.floor(h / cell)));
 
     const cx = Math.floor(gameState.snakeCols / 2), cy = Math.floor(gameState.snakeRows / 2);
     gameState.snakeBody = [
@@ -699,6 +701,14 @@ function snakeLoop() {
     }, snakeDelay());
 }
 
+/** ✕ на карточке собранного слова: карточка уходит, змейка ждёт стрелку (владелец, 17.12.2026: «провести пальцем не помогает») */
+function closeSnakeCard() {
+    const wait = document.getElementById('snake-wait');
+    if (!wait) return;
+    wait.className = 'snk-wait';
+    wait.textContent = 'Нажмите стрелку или проведите пальцем — змейка поползёт';
+}
+
 function startSnakeIfWaiting() {
     if (gameState.snakeStarted) return;
     gameState.snakeStarted = true;
@@ -713,8 +723,9 @@ function toggleSnakePause(force) {
     const on = typeof force === 'boolean' ? force : !gameState.snakePaused;
     if (on === gameState.snakePaused) return;
     gameState.snakePaused = on;
-    const btn = document.getElementById('snake-pause');
-    if (btn) { btn.textContent = on ? '▶' : '❚❚'; btn.title = on ? 'Продолжить' : 'Пауза'; }
+    document.querySelectorAll('#snake-pause, #snake-pause-pad').forEach(btn => {
+        btn.textContent = on ? '▶' : '❚❚'; btn.title = on ? 'Продолжить' : 'Пауза'; btn.setAttribute('aria-label', btn.title);
+    });
     const board = document.getElementById('snake-board');
     if (board) board.classList.toggle('paused', on);
     const panel = document.getElementById('snake-words');
@@ -805,6 +816,7 @@ function openSnakeScreen() {
             <button onclick="setSnakeDirection(0, -1)" class="snk-key u" aria-label="Вверх">▲</button>
             <button onclick="setSnakeDirection(0, 1)" class="snk-key d" aria-label="Вниз">▼</button>
             <button onclick="setSnakeDirection(1, 0)" class="snk-key r" aria-label="Вправо">▶</button>
+            <button id="snake-pause-pad" onclick="toggleSnakePause()" class="snk-key p" title="Пауза" aria-label="Пауза">❚❚</button>
         </div>
     `;
     document.body.appendChild(el);
@@ -813,7 +825,7 @@ function openSnakeScreen() {
 
     // Свайп — по всему полю
     const board = el.querySelector('#snake-board');
-    const inPanel = (e) => e.target.closest && e.target.closest('#snake-words, #snake-wait');
+    const inPanel = (e) => e.target.closest && e.target.closest('#snake-words, .snk-wait-x, .snk-wait button');
     board.addEventListener('touchstart', (e) => {
         if (inPanel(e)) { gameState.snakeTouchStart = null; return; }
         if (e.touches.length > 0) gameState.snakeTouchStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
@@ -955,13 +967,20 @@ function setupSnakeWordTarget(isFirst = false) {
 function spawnSnakeMorphemes() {
     const items = [];
     const occupied = new Set(gameState.snakeBody.map(s => `${s.x},${s.y}`));
+    // Не ближе 3 клеток к голове (с учётом перехода через край): иначе первый же шаг «съедал» часть слова незаметно —
+    // владелец, 17.12.2026: «нужно было съесть приставку, а этого не было»
+    const head = gameState.snakeBody[0] || { x: 0, y: 0 };
+    const near = (x, y) => {
+        const dx = Math.abs(x - head.x), dy = Math.abs(y - head.y);
+        return Math.min(dx, gameState.snakeCols - dx) + Math.min(dy, gameState.snakeRows - dy) < 3;
+    };
 
     function getFreeCell() {
-        for (let tries = 0; tries < 200; tries++) {
+        for (let tries = 0; tries < 400; tries++) {
             const x = Math.floor(Math.random() * gameState.snakeCols);
             const y = Math.floor(Math.random() * gameState.snakeRows);
             const key = `${x},${y}`;
-            if (!occupied.has(key)) {
+            if (!occupied.has(key) && (tries > 300 || !near(x, y))) {
                 occupied.add(key);
                 return { x, y };
             }
@@ -1186,7 +1205,7 @@ function renderSnakeUI() {
         const last = gameState.snakeHistory[gameState.snakeHistory.length - 1];
         if (gameState.snakeWaitText === 'done' && last) {
             wait.className = 'snk-wait done';
-            wait.innerHTML = `<p class="snw-label">✓ Собрано слово</p>${snakeWordCard(last, true)}<p class="snk-wait-go">Нажмите стрелку или проведите пальцем — следующее слово</p>`;
+            wait.innerHTML = `<button class="snk-wait-x" onclick="closeSnakeCard()" aria-label="Закрыть" title="Закрыть">✕</button><p class="snw-label">✓ Собрано слово</p>${snakeWordCard(last, true)}<p class="snk-wait-go">Нажмите стрелку или проведите пальцем — следующее слово</p>`;
         } else {
             wait.className = 'snk-wait';
             wait.textContent = 'Нажмите стрелку или проведите пальцем — змейка поползёт';

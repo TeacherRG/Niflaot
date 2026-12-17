@@ -13,8 +13,8 @@ const VOWEL_SCHEMES = [
     { id: 'ktiva',     name: 'ь - и - а (Действие)', label: 'כְּתִיבָה' },
     { id: 'mikhtav',   name: 'и - а (Место/Предмет)', label: 'מִכְתָּב' },
     { id: 'katuv',     name: 'а - у (Пауль/Страд.)', label: 'כָּתוּב' },
-    { id: 'hifil',     name: 'и - и (Хифиль)', label: 'הִסְבִּיר' },
-    { id: 'hitpael',   name: 'и - а - е (Хитпаэль)', label: 'הִתְקַדֵּם' },
+    { id: 'hifil',     name: 'и - и (Ґифиль)', label: 'הִסְבִּיר' },
+    { id: 'hitpael',   name: 'и - а - е (Ґитпаэль)', label: 'הִתְקַדֵּם' },
     { id: 'megama',    name: 'а - и - а (Направление)', label: 'קָדִימָה' },
     { id: 'ma_e_on',   name: 'ма - е - он (Прибор)', label: 'מַחְשְׁבוֹן' },
     { id: 'me_o_it',   name: 'ме - о - ит (Транспорт)', label: 'מְכוֹנִית' },
@@ -35,15 +35,15 @@ const PALETTE_PREFIXES = [
     { val: 'ל', hint: 'ли/ле (инф.)' },
     { val: 'י', hint: 'йи (буд.)' },
     { val: 'ת', hint: 'ти/та' },
-    { val: 'ה', hint: 'хи/ха' },
+    { val: 'ה', hint: 'ґи/ґа' },
     { val: 'נ', hint: 'ни (нифаль)' },
-    { val: 'הת', hint: 'хит-' },
+    { val: 'הת', hint: 'ґит-' },
     { val: 'מת', hint: 'мит-' },
-    { val: 'להת', hint: 'лехит-' },
+    { val: 'להת', hint: 'леґит-' },
     { val: 'ית', hint: 'йит-' },
-    { val: 'לה', hint: 'леха-' },
+    { val: 'לה', hint: 'леґа-' },
     { val: 'מה', hint: 'ма-' },
-    { val: 'להי', hint: 'лехи-' }
+    { val: 'להי', hint: 'леґи-' }
 ];
 
 const PALETTE_INFIX1 = [
