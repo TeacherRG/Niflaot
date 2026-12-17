@@ -93,7 +93,7 @@ export const loadTerms = (lang: RambamLang = 'ru') => load<RambamTerms>(`rambam/
  * The slide images live in Cloudflare R2 (bucket `niflaot-rambam`, public URL): ≈ 1 MB a chapter, ≈ 1 GB a cycle — too much for
  * GitHub Pages. In git they wait in rambam-slides/<id>/ (not on the site); .github/workflows/rambam-slides.yml puts them in R2.
  */
-export const SLIDES_URL = 'https://pub-17bc5757762c4b4d98f8017e0fba2220.r2.dev/';
+export const SLIDES_URL = 'https://files.niflaot.app/';
 export const slideSrc = (id: string, img: string) => `${SLIDES_URL}${id}/${img}`;
 
 /** a word of the text → its key in the dictionary (as `key` in scripts/fetch-rambam.py) */

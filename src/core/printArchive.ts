@@ -31,8 +31,8 @@ export interface PrintWeek {
   parts: PrintPart[];
 }
 
-/** The public address of the R2 bucket niflaot-rambam (the same as SLIDES_URL in src/core/rambam.ts — not imported: the workflow's script runs in Node). */
-export const PRINT_URL = 'https://pub-17bc5757762c4b4d98f8017e0fba2220.r2.dev/print/';
+/** The public address of the R2 bucket niflaot-rambam (its domain files.niflaot.app, 17.12.2026) (the same as SLIDES_URL in src/core/rambam.ts — not imported: the workflow's script runs in Node). */
+export const PRINT_URL = 'https://files.niflaot.app/print/';
 export const pdfKey = (w: PrintWeek, lang: PrintLang) => `week/${w.shabbat}-${lang}.pdf`;
 export const pdfUrl = (w: PrintWeek, lang: PrintLang) => PRINT_URL + pdfKey(w, lang);
 

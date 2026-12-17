@@ -1,7 +1,7 @@
 # Publishes the AI assistant (assistant/, Cloudflare Worker) — by hand from the Actions tab
 # and on every push to main that changes assistant/.
 # Needs repository secrets CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID and ANTHROPIC_API_KEY.
-# Registration (login codes by email): secret RESEND_API_KEY and, if the sender is not noreply@mychitas.app,
+# Registration (login codes by email): secret RESEND_API_KEY and, if the sender is not noreply@niflaot.app,
 # variable MAIL_FROM (e.g. «Нифлаот <noreply@your-domain>»; the domain must be verified at Resend).
 # «Слушать» (lessons read aloud by Gemini TTS): secret GEMINI_API_KEY (Google AI Studio → Get API key).
 # The worker's address is printed at the end of the "Deploy" step; put it into the variable ASSISTANT_URL.
@@ -54,7 +54,7 @@ jobs:
           command: deploy${{ vars.GOOGLE_CLIENT_ID && format(' --var GOOGLE_CLIENT_ID:{0}', vars.GOOGLE_CLIENT_ID) || '' }}
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          MAIL_FROM: ${{ vars.MAIL_FROM || 'Нифлаот <noreply@mychitas.app>' }}
+          MAIL_FROM: ${{ vars.MAIL_FROM || 'Нифлаот <noreply@niflaot.app>' }}
       # registration turns on when the repository has the secret RESEND_API_KEY
       - name: Mail key for login codes
         if: ${{ env.HAS_RESEND == 'true' }}

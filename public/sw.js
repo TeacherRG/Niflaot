@@ -27,7 +27,9 @@ const AUDIO = 'niflaot-reading-audio';
 const AUDIO_MAX = 80;
 const KEEP = [READ, AUDIO, 'niflaot-prefs'];
 // the siddur's recordings (thetalkingsiddur.com, copied to R2 — src/core/siddurAudio.ts)
-const R2_AUDIO = 'https://pub-17bc5757762c4b4d98f8017e0fba2220.r2.dev/siddur-audio/';
+// files.niflaot.app — the bucket's own domain (17.12.2026); the old r2.dev address — for recordings cached before it
+const R2_AUDIO = 'https://files.niflaot.app/siddur-audio/';
+const R2_AUDIO_OLD = 'https://pub-17bc5757762c4b4d98f8017e0fba2220.r2.dev/siddur-audio/';
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
@@ -74,7 +76,7 @@ async function keepReading(name) {
   }
 }
 
-const isAudio = (url) => (url.origin === location.origin && url.pathname.startsWith('/reading/') && url.pathname.endsWith('.mp3')) || url.href.startsWith(R2_AUDIO);
+const isAudio = (url) => (url.origin === location.origin && url.pathname.startsWith('/reading/') && url.pathname.endsWith('.mp3')) || url.href.startsWith(R2_AUDIO) || url.href.startsWith(R2_AUDIO_OLD);
 
 // a part of a saved recording, as the player asked (Range: bytes=a-b); no Range — the whole file
 async function fromSaved(req, res) {

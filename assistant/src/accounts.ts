@@ -27,7 +27,7 @@ export interface MailEnv {
   /** GoatCounter, read only: the admin's count of learners (community.ts, learnersCount) */
   GOATCOUNTER_API_KEY?: string;
   RESEND_API_KEY?: string;
-  /** e.g. «Нифлаот <noreply@mychitas.app>» — the domain must be verified at Resend */
+  /** e.g. «Нифлаот <noreply@niflaot.app>» — the domain must be verified at Resend */
   MAIL_FROM?: string;
   /** the site, for links in the emails */
   SITE_URL?: string;
