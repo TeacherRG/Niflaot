@@ -6642,3 +6642,6 @@ html.ln-roots-on{overflow:hidden}
 .cmp-kl{margin:0;padding:8px 12px;border-radius:12px;background:var(--gold-soft);border:1px solid var(--gold-line);font-weight:600}
 .cmp .btn{min-height:48px}
 .cmp .clk-note{margin:0;max-width:34rem}
+/* левый столбец (транслит, перевод) — по левому краю, без растяжки по ширине (владелец, 16.12.2026); иврит — по ширине, как был */
+.shacharit-page .sd-cols>.shacharit-line:not(.he),.shacharit-page .sd-cols .sd-col-tr,.shacharit-page .sd-cols .sd-col-gl,
+.rd-cols .rd-col-l,.rd-cols .rd-col-tr,.rd-cols .rd-col-gl{text-align:left;text-align-last:left}
