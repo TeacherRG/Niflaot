@@ -9,6 +9,7 @@ import { ModePicker } from './components/ModePicker';
 import { SectionBar } from './components/SectionShortcut';
 import { isReader, savedMode, useSavedMode } from './core/mode';
 import { noticeDue } from './core/monthNotice';
+import { fastNoticeDue } from './core/fastDays';
 import { savedHebrewLevel } from './core/hebrewLevel';
 import { ShabbatRest, useShabbatRest } from './components/ShabbatRest';
 import { isAdmin } from './admin/github';
@@ -125,6 +126,7 @@ const ClockPage = page(() => import('./components/ClockPage'), 'ClockPage');
 const KabbalahPage = page(() => import('./components/KabbalahPage'), 'KabbalahPage');
 const CoinsPage = page(() => import('./components/CoinsPage'), 'CoinsPage');
 const MonthNotice = page(() => import('./components/MonthNotice'), 'MonthNotice');
+const FastNotice = page(() => import('./components/FastNotice'), 'FastNotice');
 const KoeletPage = page(() => import('./components/KoeletPage'), 'KoeletPage');
 const Admin = page(() => import('./components/Admin'), 'Admin');
 
@@ -249,6 +251,7 @@ function Site() {
   const noProfile = !!token && !!me?.user && !me.user.nick;
   // «Итоги месяца» — checked once per visit (the study days are light: habit.ts)
   const notice = useMemo(() => (isReader() ? null : noticeDue()), []);
+  const fastNotice = useMemo(() => (isReader() || notice ? null : fastNoticeDue()), [notice]);
   const gated = (noProfile || (!token && !trial)) && mail !== false && !isReader() && !isOpenRoute(slug, view);
   useFirstVisitHelp(open, !!lesson && !gated);
   // who is learning: asked on the home page until chosen (not of machines), and at #/mode
@@ -484,6 +487,12 @@ function Site() {
       {notice && !gated && view !== 'print' && slug !== 'admin' && !(slug === 'academy' && view === 'report') && (
         <Suspense fallback={null}>
           <MonthNotice month={notice} />
+        </Suspense>
+      )}
+      {/* «Завтра / сегодня — пост»: once the day before (from noon) and once on the fast day */}
+      {fastNotice && !gated && view !== 'print' && slug !== 'admin' && (
+        <Suspense fallback={null}>
+          <FastNotice {...fastNotice} />
         </Suspense>
       )}
       {/* the tour after the onboarding: only on the home page, once the mode is chosen */}

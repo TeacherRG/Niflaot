@@ -55,3 +55,27 @@ export function fastsAhead(from: string, days = 400): { d: string; id: FastId }[
   const end = new Date(Date.parse(`${from}T12:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
   return LIST.filter(([d]) => d >= from && d <= end).map(([d, id]) => ({ d, id }));
 }
+
+/**
+ * The window «Завтра — пост» / «Сегодня — пост» on the site (owner, 19.12.2026: «времена постов — всплывающим окном,
+ * уведомлением и во временах»): the eve — from 12:00 of the day before, the day — the whole fast day (FastNotice.tsx
+ * itself stays closed once the fast is over). Once per slot on this device (`niflaot:fast-notice` = «<date>:<slot>»).
+ */
+export const FAST_NOTICE_KEY = 'niflaot:fast-notice';
+export function fastNoticeDue(now = new Date()): { d: string; id: FastId; slot: 'eve' | 'day' } | null {
+  const p = (n: number) => String(n).padStart(2, '0');
+  const today = `${now.getFullYear()}-${p(now.getMonth() + 1)}-${p(now.getDate())}`;
+  let hit: { d: string; id: FastId; slot: 'eve' | 'day' } | null = null;
+  if (FAST_DAYS[today]) hit = { d: today, id: FAST_DAYS[today], slot: 'day' };
+  else if (now.getHours() >= 12 && FAST_DAYS[nextDay(today)]) hit = { d: nextDay(today), id: FAST_DAYS[nextDay(today)], slot: 'eve' };
+  if (!hit) return null;
+  try {
+    if (localStorage.getItem(FAST_NOTICE_KEY) === `${hit.d}:${hit.slot}`) return null;
+  } catch {}
+  return hit;
+}
+export function fastNoticeSeen(d: string, slot: string) {
+  try {
+    localStorage.setItem(FAST_NOTICE_KEY, `${d}:${slot}`);
+  } catch {}
+}
