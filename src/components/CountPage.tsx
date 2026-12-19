@@ -67,12 +67,15 @@ function CountHome() {
   const [level, setLevel] = useState<Level>(set.level ?? 1);
   const [names, setNames] = useState<[string, string]>(set.names ?? ['', '']);
   const [two, setTwo] = useState(false);
+  const [lvOpen, setLvOpen] = useState(false);
+  const [howOpen, setHowOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState('');
   const [code, setCode] = useState('');
   const pick = (l: Level) => {
     setLevel(l);
     saveCountSet({ level: l });
+    setLvOpen(false);
   };
   const online = async () => {
     setBusy(true);
@@ -98,8 +101,14 @@ function CountHome() {
         מִי יְחַשֵּׁב מַהֵר יוֹתֵר
       </p>
       <p className="duel-lead">{t('ct.lead', { n: ROUNDS })}</p>
-      <section className="duel-step">
-        <h2>{t('ct.level')}</h2>
+      <details className="duel-step ct-fold" open={lvOpen} onToggle={(e) => setLvOpen(e.currentTarget.open)}>
+        <summary>
+          <h2>{t('ct.level')}</h2>
+          <span className="ct-fold-now">
+            <span aria-hidden="true">{['🌱', '🔥', '👑'][level - 1]}</span> {t(`ct.lv${level}` as 'ct.lv1')}
+          </span>
+          <span className="ct-fold-arrow" aria-hidden="true">▾</span>
+        </summary>
         <div className="ct-levels" role="radiogroup" aria-label={t('ct.level')}>
           {LEVELS.map((l) => (
             <button key={l} type="button" role="radio" aria-checked={level === l} className={'ct-level' + (level === l ? ' on' : '')} onClick={() => pick(l)}>
@@ -109,10 +118,14 @@ function CountHome() {
             </button>
           ))}
         </div>
-        {best && <p className="duel-pick-note">{t('ct.best', { s: best.s, r: best.r, n: ROUNDS, t: secs(best.ms) })}</p>}
-      </section>
-      <section className="duel-step">
-        <h2>{t('duel.how')}</h2>
+      </details>
+      {best && <p className="duel-pick-note">{t('ct.best', { s: best.s, r: best.r, n: ROUNDS, t: secs(best.ms) })}</p>}
+      <details className="duel-step ct-fold" open={howOpen} onToggle={(e) => setHowOpen(e.currentTarget.open)}>
+        <summary>
+          <h2>{t('duel.how')}</h2>
+          <span className="ct-fold-now" aria-hidden="true">⏱ 👥{countOnline() ? ' 🌐' : ''}</span>
+          <span className="ct-fold-arrow" aria-hidden="true">▾</span>
+        </summary>
         <div className="duel-ways">
           <a className="duel-way" href={`#/count/solo/${level}`}>
             <span className="duel-way-i" aria-hidden="true">⏱</span>
@@ -162,8 +175,8 @@ function CountHome() {
             </button>
           </form>
         )}
-        {note && <p className="duel-note">{note}</p>}
-      </section>
+      </details>
+      {note && <p className="duel-note">{note}</p>}
       <details className="ct-why">
         <summary>{t('ct.whyH')} ▾</summary>
         <p>{t('ct.why')}</p>
