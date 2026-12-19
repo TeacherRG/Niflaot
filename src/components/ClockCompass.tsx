@@ -3,6 +3,7 @@ import { useI18n, uiLang } from '../i18n';
 import type { MessageKey } from '../i18n/locales/ru';
 import { compassPoint, jerusalemBearing, moonPosition, nextKiddushLevana } from '../core/moon';
 import { useHeading } from '../core/compass';
+import { isAdmin } from '../admin/github';
 import { halfOf, type Spot } from '../core/clock';
 
 /**
@@ -142,7 +143,7 @@ export function ClockCompass({ open, spot, now, start = 'jer', klLink = true }: 
         </button>
       )}
       {state === 'relative' && <p className="cmp-kl">{t('cmp.relative')}</p>}
-      {state !== 'on' && state !== 'idle' && diag && <p className="cmp-diag">{diag}</p>}
+      {isAdmin() && state !== 'on' && state !== 'idle' && diag && <p className="cmp-diag">{diag}</p>}
       {state === 'on' && heading != null && <p className="cmp-live">{t('cmp.live', { deg: Math.round(heading) % 360 })}</p>}
     </div>
   );

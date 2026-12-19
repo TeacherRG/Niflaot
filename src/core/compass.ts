@@ -55,7 +55,7 @@ export function useHeading(open: boolean) {
   const [state, setState] = useState<CompassState>('idle');
   const smooth = useRef<{ x: number; y: number } | null>(null);
   const stop = useRef<(() => void) | null>(null);
-  // что пришло от телефона — служебная строка под розой, пока компас молчит (владелец, 19.12.2026: в Chrome компас стоит)
+  // что пришло от телефона — служебная строка под розой (только админу), пока компас молчит (владелец, 19.12.2026: в Chrome компас стоит)
   const [diag, setDiag] = useState('');
 
   const listen = useCallback((ask = false) => {
