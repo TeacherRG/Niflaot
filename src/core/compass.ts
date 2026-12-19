@@ -6,12 +6,49 @@ import { useCallback, useEffect, useRef, useState } from 'react';
  * по нажатию «Включить компас». Нет датчика за 3 с — «none»: страница показывает направление по сторонам света.
  * Окно сразу слушает датчик (владелец, 17.12.2026: «двигаю телефоном — стрелка не меняется»: новый Chrome на Android тоже знает
  * `requestPermission`, и компас ждал кнопки); кнопка появляется, только если за 1,5 с данных нет, а разрешение спросить можно.
+ * Chrome (владелец, 19.12.2026: «компас в хроме не работает»): кроме deviceorientationabsolute слушаем и AbsoluteOrientationSensor
+ * (Generic Sensor API — там, где событие не приходит или приходит без alpha); датчики запрещены в настройках сайта — «denied»
+ * с подсказкой, где разрешить; «Включить компас» — всегда, когда данных нет: запускает всё заново по нажатию.
  * Данные датчика не сохраняются и никуда не уходят.
  */
 export type CompassState = 'idle' | 'ask' | 'on' | 'none' | 'denied' | 'relative';
 
 type IosOrientation = typeof DeviceOrientationEvent & { requestPermission?: () => Promise<'granted' | 'denied'> };
 type Ev = DeviceOrientationEvent & { webkitCompassHeading?: number };
+type OrientationSensor = EventTarget & { quaternion?: number[] | null; start(): void; stop(): void };
+type SensorCtor = new (o: { frequency: number; referenceFrame?: 'device' | 'screen' }) => OrientationSensor;
+
+/** куда смотрит верх экрана (или камера, если телефон стоит), по кватерниону «экран → восток-север-верх»; null — не понять */
+export function headingOfQuaternion([x, y, z, w]: number[]): number | null {
+  // поворот вектора v кватернионом q: v' = q v q⁻¹
+  const rot = (vx: number, vy: number, vz: number) => {
+    const tx = 2 * (y * vz - z * vy), ty = 2 * (z * vx - x * vz), tz = 2 * (x * vy - y * vx);
+    return [vx + w * tx + (y * tz - z * ty), vy + w * ty + (z * tx - x * tz), vz + w * tz + (x * ty - y * tx)];
+  };
+  let [e, n] = rot(0, 1, 0);
+  if (Math.hypot(e, n) < 0.35) [e, n] = rot(0, 0, -1);
+  if (Math.hypot(e, n) < 0.2) return null;
+  return ((Math.atan2(e, n) * 180) / Math.PI + 360) % 360;
+}
+
+/** Chrome: датчики движения запрещены в настройках сайта */
+async function sensorsBlocked(): Promise<boolean> {
+  try {
+    const q = navigator.permissions?.query;
+    if (!q) return false;
+    for (const name of ['magnetometer', 'accelerometer', 'gyroscope']) {
+      try {
+        const r = await navigator.permissions.query({ name } as unknown as PermissionDescriptor);
+        if (r.state === 'denied') return true;
+      } catch {
+        /* браузер не знает такого имени — не мешает */
+      }
+    }
+  } catch {
+    /* нет Permissions API */
+  }
+  return false;
+}
 
 export function useHeading(open: boolean) {
   const [heading, setHeading] = useState<number | null>(null);
@@ -23,9 +60,13 @@ export function useHeading(open: boolean) {
     stop.current?.();
     smooth.current = null;
     let got = false;
+    // кто первым дал север — тот и ведёт стрелку (два источника не спорят)
+    let src: 'ev' | 'sensor' | null = null;
     // браузер отдаёт только поворот без севера (часть встроенных браузеров и окон «На экран Домой») — компасом это не служит
     let rel = false;
-    const take = (deg: number) => {
+    const take = (deg: number, from: 'ev' | 'sensor' = 'ev') => {
+      if (src && src !== from) return;
+      src = from;
       got = true;
       const a = (deg * Math.PI) / 180;
       const s = smooth.current;
@@ -49,9 +90,34 @@ export function useHeading(open: boolean) {
     };
     window.addEventListener('deviceorientationabsolute', onAbs);
     window.addEventListener('deviceorientation', onRel);
-    const timer = setTimeout(() => !got && setState(rel ? 'relative' : ask ? 'ask' : 'none'), ask ? 1500 : 3000);
+    let sensor: OrientationSensor | null = null;
+    const Ctor = (window as unknown as { AbsoluteOrientationSensor?: SensorCtor }).AbsoluteOrientationSensor;
+    if (Ctor) {
+      try {
+        sensor = new Ctor({ frequency: 30, referenceFrame: 'screen' });
+        const s = sensor;
+        s.addEventListener('reading', () => {
+          const h = s.quaternion ? headingOfQuaternion(s.quaternion) : null;
+          if (h != null) take(h, 'sensor');
+        });
+        s.addEventListener('error', () => {});
+        s.start();
+      } catch {
+        sensor = null;
+      }
+    }
+    const timer = setTimeout(async () => {
+      if (got) return;
+      if (await sensorsBlocked()) return !got && setState('denied');
+      if (!got) setState(rel ? 'relative' : ask ? 'ask' : 'none');
+    }, ask ? 1500 : 3000);
     stop.current = () => {
       clearTimeout(timer);
+      try {
+        sensor?.stop();
+      } catch {
+        /* уже остановлен */
+      }
       window.removeEventListener('deviceorientationabsolute', onAbs);
       window.removeEventListener('deviceorientation', onRel);
     };
