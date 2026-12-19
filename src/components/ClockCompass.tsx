@@ -3,6 +3,7 @@ import { useI18n, uiLang } from '../i18n';
 import type { MessageKey } from '../i18n/locales/ru';
 import { compassPoint, jerusalemBearing, moonPosition, nextKiddushLevana } from '../core/moon';
 import { useHeading } from '../core/compass';
+import { isAdmin } from '../admin/github';
 import { halfOf, type Spot } from '../core/clock';
 
 /**
@@ -18,7 +19,7 @@ export function ClockCompass({ open, spot, now, start = 'jer', klLink = true }: 
   const [mode, setMode] = useState<'jer' | 'moon'>(start);
   // пояснения — в кнопке «ⓘ», не на экране (владелец, 17.12.2026: «убери это в кнопку информации»)
   const [info, setInfo] = useState(false);
-  const { heading, state, enable } = useHeading(open && !!spot);
+  const { heading, state, enable, diag } = useHeading(open && !!spot);
   const tick = Math.floor(now.getTime() / 10_000);
   const moon = useMemo(() => (spot ? moonPosition(new Date(tick * 10_000), spot.lat, spot.lon) : null), [spot, tick]);
   const jer = useMemo(() => (spot ? jerusalemBearing(spot.lat, spot.lon) : null), [spot]);
@@ -74,7 +75,7 @@ export function ClockCompass({ open, spot, now, start = 'jer', klLink = true }: 
       {info && (
         <div className="cmp-info">
           <p className="clk-note">{mode === 'jer' ? t('cmp.jerNote') : t('cmp.klNote')}</p>
-          <p className="clk-note">{state === 'none' || state === 'denied' || state === 'relative' ? t('cmp.noSensor') : t('cmp.hold')}</p>
+          <p className="clk-note">{t('cmp.hold')}</p>
             </div>
       )}
       <p className={`cmp-big${ok ? ' ok' : ''}`} aria-live="polite">
@@ -134,12 +135,15 @@ export function ClockCompass({ open, spot, now, start = 'jer', klLink = true }: 
           </p>
         </>
       )}
-      {state === 'ask' && (
+      {state === 'denied' && <p className="cmp-kl">{t('cmp.denied')}</p>}
+      {state === 'none' && <p className="cmp-kl">{t('cmp.off')}</p>}
+      {(state === 'ask' || state === 'none' || state === 'denied' || state === 'relative') && (
         <button type="button" className="btn" onClick={enable}>
           🧭 {t('cmp.enable')}
         </button>
       )}
       {state === 'relative' && <p className="cmp-kl">{t('cmp.relative')}</p>}
+      {isAdmin() && state !== 'on' && state !== 'idle' && diag && <p className="cmp-diag">{diag}</p>}
       {state === 'on' && heading != null && <p className="cmp-live">{t('cmp.live', { deg: Math.round(heading) % 360 })}</p>}
     </div>
   );
