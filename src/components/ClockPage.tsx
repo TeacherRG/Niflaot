@@ -3,6 +3,7 @@ import { ClockCompass } from './ClockCompass';
 import { useEffect, useRef, useState } from 'react';
 import { useI18n, uiLang } from '../i18n';
 import type { MessageKey } from '../i18n/locales/ru';
+import { fastOf } from '../core/fastTimes';
 import { TopBar } from './TopBar';
 import { Icon, Sheet, useDismiss } from './ui';
 import { CityPicker } from './ShabbatCalendar';
@@ -251,6 +252,9 @@ export function ClockPage() {
   // the day as an ordinary number — not everyone reads the letters as numbers (owner, 17.11.2026)
   const hd = hebrewDayMonth(hebIso, ui);
   const sh = spot && shabbatOf(now, spot);
+  // a fast today or tomorrow: its start and end in «Времена» (owner, 19.12.2026); after nightfall of the fast day — gone
+  const fastRaw = fastOf(todayIso, spot);
+  const fast = fastRaw && !(fastRaw.e && !fastRaw.tomorrow && fastRaw.e <= now) ? fastRaw : null;
   // Erev Pesach: the last time to burn chametz (5 hours of the day, by the Alter Rebbe), floored to the minute
   const chametzAt = shown && spot && isErevPesach(shown.iso) ? dayTimes(shown.iso, spot.lat, spot.lon, spot.zone).biurChametz : null;
   const chametz = chametzAt && new Date(Math.floor(chametzAt.getTime() / MIN) * MIN);
@@ -392,7 +396,14 @@ export function ClockPage() {
             </div>
           )}
         </div>
-        {shown && !pop && <p className="clk2-hint">{t('clock.hint')}</p>}
+        {fast && !pop ? (
+          <button type="button" className="clk2-fastbar" onClick={() => setPanel('times')}>
+            {t(fast.tomorrow ? 'fast.eveT' : 'fast.dayT', { name: t(`fast.name.${fast.id}` as MessageKey) })}
+            {fast.s && fast.e && ` · ${hm(fast.s)}–${hm(fast.e)}`}
+          </button>
+        ) : (
+          shown && !pop && <p className="clk2-hint">{t('clock.hint')}</p>
+        )}
 
         <nav className="clk2-dock" aria-label={t('clock.title')}>
           <button type="button" className={`clk2-tool shabbat${shabbatOn ? ' live' : ''}`} onClick={() => setPanel('shabbat')}>
@@ -480,6 +491,19 @@ export function ClockPage() {
       <Sheet open={panel === 'times'} onClose={() => setPanel(null)} title={t('clock.timesH')} closeLabel={t('menu.close')}>
         {shown ? (
           <div className="clk-times">
+            {fast && (
+              <div className="clk-fast">
+                <b>{t(fast.tomorrow ? 'fast.eveT' : 'fast.dayT', { name: t(`fast.name.${fast.id}` as MessageKey) })}</b>
+                {fast.s && fast.e ? (
+                  <span>
+                    {t('fast.start')} — <time dateTime={fast.s.toISOString()}>{hm(fast.s)}</time> · {t('fast.end')} —{' '}
+                    <time dateTime={fast.e.toISOString()}>{hm(fast.e)}</time>
+                  </span>
+                ) : (
+                  <span>{t('fast.noTimes')}</span>
+                )}
+              </div>
+            )}
             {shown.tomorrow && <p className="clk-tomorrow">{t('clock.tomorrow', { date: dayText(new Date(now.getTime() + 24 * 60 * MIN)) })}</p>}
             <ul>
               {TIME_IDS.map((id) => {
