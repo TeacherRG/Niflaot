@@ -18,7 +18,7 @@ export function ClockCompass({ open, spot, now, start = 'jer', klLink = true }: 
   const [mode, setMode] = useState<'jer' | 'moon'>(start);
   // пояснения — в кнопке «ⓘ», не на экране (владелец, 17.12.2026: «убери это в кнопку информации»)
   const [info, setInfo] = useState(false);
-  const { heading, state, enable } = useHeading(open && !!spot);
+  const { heading, state, enable, diag } = useHeading(open && !!spot);
   const tick = Math.floor(now.getTime() / 10_000);
   const moon = useMemo(() => (spot ? moonPosition(new Date(tick * 10_000), spot.lat, spot.lon) : null), [spot, tick]);
   const jer = useMemo(() => (spot ? jerusalemBearing(spot.lat, spot.lon) : null), [spot]);
@@ -142,6 +142,7 @@ export function ClockCompass({ open, spot, now, start = 'jer', klLink = true }: 
         </button>
       )}
       {state === 'relative' && <p className="cmp-kl">{t('cmp.relative')}</p>}
+      {state !== 'on' && state !== 'idle' && diag && <p className="cmp-diag">{diag}</p>}
       {state === 'on' && heading != null && <p className="cmp-live">{t('cmp.live', { deg: Math.round(heading) % 360 })}</p>}
     </div>
   );

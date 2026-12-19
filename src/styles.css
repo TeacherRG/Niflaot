@@ -6640,6 +6640,7 @@ html.ln-roots-on{overflow:hidden}
 .cmp-moon.dim{opacity:.5}
 .cmp-line{margin:0;font-size:15px;font-weight:600}
 .cmp-kl{margin:0;padding:8px 12px;border-radius:12px;background:var(--gold-soft);border:1px solid var(--gold-line);font-weight:600}
+.cmp-diag{margin:4px 0 0;font:12px/1.4 ui-monospace,monospace;color:var(--muted);text-align:center}
 .cmp .btn{min-height:48px}
 .cmp .clk-note{margin:0;max-width:34rem}
 /* левый столбец (транслит, перевод) — по левому краю, без растяжки по ширине (владелец, 16.12.2026); иврит — по ширине, как был */

@@ -55,11 +55,17 @@ export function useHeading(open: boolean) {
   const [state, setState] = useState<CompassState>('idle');
   const smooth = useRef<{ x: number; y: number } | null>(null);
   const stop = useRef<(() => void) | null>(null);
+  // что пришло от телефона — служебная строка под розой, пока компас молчит (владелец, 19.12.2026: в Chrome компас стоит)
+  const [diag, setDiag] = useState('');
 
   const listen = useCallback((ask = false) => {
     stop.current?.();
     smooth.current = null;
     let got = false;
+    const n = { abs: 0, absNull: 0, rel: 0, relNull: 0, sensor: 'none' };
+    const report = () =>
+      setDiag(`abs ${n.abs}/${n.absNull} · rel ${n.rel}/${n.relNull} · sensor ${n.sensor} · perm ${typeof (window.DeviceOrientationEvent as IosOrientation | undefined)?.requestPermission === 'function' ? 'ask' : '-'}`);
+    const diagTimer = setInterval(report, 1000);
     // кто первым дал север — тот и ведёт стрелку (два источника не спорят)
     let src: 'ev' | 'sensor' | null = null;
     // браузер отдаёт только поворот без севера (часть встроенных браузеров и окон «На экран Домой») — компасом это не служит
@@ -79,11 +85,14 @@ export function useHeading(open: boolean) {
     const screenAngle = () => (screen.orientation?.angle ?? 0) || 0;
     const onAbs = (e: Event) => {
       const ev = e as Ev;
-      if (ev.alpha == null) return;
+      n.abs++;
+      if (ev.alpha == null) return void n.absNull++;
       take((360 - ev.alpha + screenAngle()) % 360);
     };
     const onRel = (e: Event) => {
       const ev = e as Ev;
+      n.rel++;
+      if (ev.alpha == null) n.relNull++;
       if (typeof ev.webkitCompassHeading === 'number') take((ev.webkitCompassHeading + screenAngle()) % 360);
       else if (ev.absolute && ev.alpha != null) take((360 - ev.alpha + screenAngle()) % 360);
       else if (ev.alpha != null) rel = true;
@@ -96,13 +105,16 @@ export function useHeading(open: boolean) {
       try {
         sensor = new Ctor({ frequency: 30, referenceFrame: 'screen' });
         const s = sensor;
+        n.sensor = 'start';
+        s.addEventListener('activate', () => (n.sensor = 'on'));
         s.addEventListener('reading', () => {
           const h = s.quaternion ? headingOfQuaternion(s.quaternion) : null;
           if (h != null) take(h, 'sensor');
         });
-        s.addEventListener('error', () => {});
+        s.addEventListener('error', (e) => (n.sensor = (e as Event & { error?: { name?: string } }).error?.name ?? 'error'));
         s.start();
-      } catch {
+      } catch (e) {
+        n.sensor = (e as Error)?.name ?? 'error';
         sensor = null;
       }
     }
@@ -113,6 +125,7 @@ export function useHeading(open: boolean) {
     }, ask ? 1500 : 3000);
     stop.current = () => {
       clearTimeout(timer);
+      clearInterval(diagTimer);
       try {
         sensor?.stop();
       } catch {
@@ -152,5 +165,5 @@ export function useHeading(open: boolean) {
     }
   }, [listen]);
 
-  return { heading, state, enable };
+  return { heading, state, enable, diag };
 }
