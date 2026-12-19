@@ -113,6 +113,7 @@ BOOK = {
     'Menachot': ('Talmud/Bavli/Seder Kodashim/Menachot/', 'Менахот', 'Talmud'),
     'Hosea': ('Tanakh/Prophets/Hosea/', 'Ґошеа', 'Prophets'),
     'Judges': ('Tanakh/Prophets/Judges/', 'Шофтим', 'Prophets'),
+    'Esther': ('Tanakh/Writings/Esther/', 'Эстер', 'Writings'),
     'Zephaniah': ('Tanakh/Prophets/Zephaniah/', 'Цфанья', 'Prophets'),
 }
 
@@ -680,6 +681,20 @@ SOURCES.update({
     **{f'bht-{c}-{v}-{k + 1}': bht_one(c, v, k) for c, v, k in [(47, 28, 0), (47, 28, 1), (47, 28, 3), (47, 29, 1), (47, 29, 3), (49, 2, 1), (49, 10, 1), (49, 21, 1)]},
 })
 
+# «Нифлаот Ребе» · Ваехи (`25-rebbe-vayechi`): «Ликутей сихот», т. 25, Ваехи 2 — «Биньямин — волк, терзающий» (Берешит 49:27, Раши),
+# Шофтим 21:21, Шмуэль I 14:47, Эстер 8:1, 8:7, Берешит Раба 99:3, Берешит 50:19–20
+SOURCES.update({
+    'rashi-49-27': rashi(49, 27, 0),
+    'rashi-49-27-2': rashi(49, 27, 1),
+    'rashi-49-27-3': rashi(49, 27, 2),
+    'judges-21-21': ('Judges', 21, 21, 21),
+    'samuel1-14-47': ('I Samuel', 14, 47, 47),
+    'esther-8-1': ('Esther', 8, 1, 1),
+    'esther-8-7': ('Esther', 8, 7, 7),
+    'bereshit-rabbah-99-3': rabbah('Bereshit Rabbah', 'Берешит Раба', 'Bereshit Rabbah', 'Bereschit Rabba', 99, 3, BR_DE),
+    'gen-50-20': ('Genesis', 50, 19, 20),
+})
+
 # «Бааль ґа-Турим по дням» (src/core/turimDaily.ts): the verse of every Baal HaTurim comment, one verse each — `torah-<ch>-<v>`,
 # with vowel points (Tanach with Nikkud) and the Names as on Sefaria
 SOURCES['torah-26-20-22'] = ('Genesis', 26, 20, 22)
@@ -750,7 +765,7 @@ DE_NAME = {
     'Genesis': 'Bereschit', 'Exodus': 'Schemot', 'Leviticus': 'Wajikra', 'Numbers': 'Bamidbar', 'Deuteronomy': 'Dewarim', 'Ezekiel': 'Jecheskel', 'Amos': 'Amos', 'I Chronicles': 'Diwre HaJamim I',
     'I Samuel': 'Schmuel I', 'II Samuel': 'Schmuel II', 'Nehemiah': 'Nechemja', 'Horayot': 'Horajot', 'I Kings': 'I Könige', 'II Kings': 'Melachim II', 'Isaiah': 'Jeschajahu', 'Jeremiah': 'Jirmejahu', 'Micah': 'Micha', 'Obadiah': 'Owadja', 'Psalms': 'Tehillim', 'Job': 'Ijob', 'Proverbs': 'Mischle', 'Ecclesiastes': 'Kohelet',
     'Berakhot': 'Berachot', 'Shabbat': 'Schabbat', 'Yevamot': 'Jewamot', 'Sotah': 'Sota', 'Chullin': 'Chullin',
-    'Sukkah': 'Sukka', 'Chagigah': 'Chagiga', 'Megillah': 'Megilla', 'Ketubot': 'Ketubbot', 'Yoma': 'Joma', 'Nedarim': 'Nedarim', 'Bava Metzia': 'Bawa Mezia', 'Bava Batra': 'Bawa Batra', 'Shevuot': 'Schewuot', 'Sanhedrin': 'Sanhedrin', 'Niddah': 'Nidda', 'Zevachim': 'Sewachim', 'Menachot': 'Menachot', 'Hosea': 'Hoschea', 'Judges': 'Schoftim', 'Zephaniah': 'Zefanja',
+    'Sukkah': 'Sukka', 'Chagigah': 'Chagiga', 'Megillah': 'Megilla', 'Ketubot': 'Ketubbot', 'Yoma': 'Joma', 'Nedarim': 'Nedarim', 'Bava Metzia': 'Bawa Mezia', 'Bava Batra': 'Bawa Batra', 'Shevuot': 'Schewuot', 'Sanhedrin': 'Sanhedrin', 'Niddah': 'Nidda', 'Zevachim': 'Sewachim', 'Menachot': 'Menachot', 'Hosea': 'Hoschea', 'Judges': 'Schoftim', 'Esther': 'Ester', 'Zephaniah': 'Zefanja',
 }
 
 _cache = {}

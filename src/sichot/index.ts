@@ -32,6 +32,14 @@ export const SICHOT: SichaMeta[] = [
     src: { he: 'לקוטי שיחות, כרך ל, ויגש (א)', ru: '«Ликутей сихот», т. 30, Ваигаш, беседа 1 (5732, 5745)' },
     lesson: '23-rebbe-vayigash',
   },
+  {
+    id: 'ls-25-vayechi-2',
+    parsha: 'vayechi',
+    date: '2026-12-20',
+    title: { he: 'בנימין זאב יטרף — עבודת התשובה', ru: 'Волк, который терзает' },
+    src: { he: 'לקוטי שיחות, כרך כה, ויחי (ב)', ru: '«Ликутей сихот», т. 25, Ваехи, беседа 2 (10 тевета 5744)' },
+    lesson: '25-rebbe-vayechi',
+  },
 ];
 export const sichaById = (id?: string) => SICHOT.find((s) => s.id === id);
 /** the talk of this week: the last whose day has come (none yet — the first) */
