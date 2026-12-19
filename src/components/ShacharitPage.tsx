@@ -1,3 +1,4 @@
+import { askSensors } from '../core/compass';
 import '@fontsource/frank-ruhl-libre/400.css';
 import '@fontsource/noto-serif-hebrew/hebrew-400.css';
 import { useKeepAwake } from '../core/keepAwake';
@@ -1339,7 +1340,10 @@ function CompassButton({ moon }: { moon: boolean }) {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" className="sd-fullscreen-btn sd-info-btn" aria-label={t('clock.dock.compass')} title={t('clock.dock.compass')} onClick={() => setOpen(true)}>
+      <button type="button" className="sd-fullscreen-btn sd-info-btn" aria-label={t('clock.dock.compass')} title={t('clock.dock.compass')} onClick={() => {
+          void askSensors();
+          setOpen(true);
+        }}>
         <span aria-hidden="true">🧭</span>
       </button>
       <Sheet open={open} onClose={() => setOpen(false)} title={t('clock.dock.compass')} closeLabel={t('menu.close')}>
