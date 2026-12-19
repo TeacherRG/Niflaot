@@ -50,6 +50,46 @@ async function sensorsBlocked(): Promise<boolean> {
   return false;
 }
 
+/** iPhone / iPad: там запрос разрешения — окно Safari, его не задаём при любом нажатии, только по кнопке компаса */
+const isIos = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let granted = false;
+/** открытые компасы — после разрешения слушают датчики заново */
+const onGrant = new Set<() => void>();
+
+/**
+ * Попросить у браузера датчики движения — только из нажатия (иначе браузер откажет). Новый Chrome на Android
+ * без этого не даёт ни севера, ни датчика (владелец, 19.12.2026: строка «sensor NotAllowedError · perm ask»).
+ */
+export async function askSensors(): Promise<boolean> {
+  const DOE = (typeof window !== 'undefined' ? window.DeviceOrientationEvent : undefined) as IosOrientation | undefined;
+  if (!DOE?.requestPermission) return true;
+  if (granted) return true;
+  try {
+    granted = (await DOE.requestPermission()) === 'granted';
+  } catch {
+    granted = false;
+  }
+  if (granted) onGrant.forEach((f) => f());
+  return granted;
+}
+
+/**
+ * Chrome на Android: разрешение на датчики — с первого нажатия на сайте (владелец, 19.12.2026: «как только открылась вкладка —
+ * запрос к Chrome»; без нажатия браузер запрос не принимает). Один раз за заход; на iPhone — нет (там окно Safari).
+ */
+export function primeSensors() {
+  if (typeof window === 'undefined' || isIos()) return;
+  const DOE = window.DeviceOrientationEvent as IosOrientation | undefined;
+  if (typeof DOE?.requestPermission !== 'function') return;
+  const once = () => {
+    window.removeEventListener('pointerup', once, true);
+    window.removeEventListener('keyup', once, true);
+    void askSensors();
+  };
+  window.addEventListener('pointerup', once, true);
+  window.addEventListener('keyup', once, true);
+}
+
 export function useHeading(open: boolean) {
   const [heading, setHeading] = useState<number | null>(null);
   const [state, setState] = useState<CompassState>('idle');
@@ -120,7 +160,7 @@ export function useHeading(open: boolean) {
     }
     const timer = setTimeout(async () => {
       if (got) return;
-      if (await sensorsBlocked()) return !got && setState('denied');
+      if (!ask && (await sensorsBlocked())) return !got && setState('denied');
       if (!got) setState(rel ? 'relative' : ask ? 'ask' : 'none');
     }, ask ? 1500 : 3000);
     stop.current = () => {
@@ -146,8 +186,11 @@ export function useHeading(open: boolean) {
     }
     const DOE = (typeof window !== 'undefined' ? window.DeviceOrientationEvent : undefined) as IosOrientation | undefined;
     if (!DOE) setState('none');
-    else listen(typeof DOE.requestPermission === 'function');
+    else listen(typeof DOE.requestPermission === 'function' && !granted);
+    const again = () => listen();
+    onGrant.add(again);
     return () => {
+      onGrant.delete(again);
       stop.current?.();
       stop.current = null;
     };
@@ -155,14 +198,8 @@ export function useHeading(open: boolean) {
 
   /** iPhone: по нажатию — разрешение Safari, потом компас */
   const enable = useCallback(async () => {
-    const DOE = window.DeviceOrientationEvent as IosOrientation | undefined;
-    try {
-      const r = DOE?.requestPermission ? await DOE.requestPermission() : 'granted';
-      if (r === 'granted') listen();
-      else setState('denied');
-    } catch {
-      setState('denied');
-    }
+    if (await askSensors()) listen();
+    else setState('denied');
   }, [listen]);
 
   return { heading, state, enable, diag };

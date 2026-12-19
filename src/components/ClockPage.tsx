@@ -1,3 +1,4 @@
+import { askSensors } from '../core/compass';
 import { ClockCompass } from './ClockCompass';
 import { useEffect, useRef, useState } from 'react';
 import { useI18n, uiLang } from '../i18n';
@@ -409,7 +410,10 @@ export function ClockPage() {
             <b>{t('clock.dock.study')}</b>
             <small>{alarmText('study')}</small>
           </button>
-          <button type="button" className="clk2-tool" onClick={() => setPanel('compass')}>
+          <button type="button" className="clk2-tool" onClick={() => {
+            void askSensors();
+            setPanel('compass');
+          }}>
             <span className="clk2-emoji" aria-hidden="true">🧭</span>
             <b>{t('clock.dock.compass')}</b>
             <small>{t('clock.dock.compassSub')}</small>

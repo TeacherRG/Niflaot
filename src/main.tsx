@@ -24,6 +24,7 @@ import { installAnalytics } from './core/analytics';
 import { installPrompt } from './core/install';
 import { startAccountSync, takeGoogleReturn } from './core/account';
 import { initTelegram } from './core/telegram';
+import { primeSensors } from './core/compass';
 import { installServiceWorker } from './core/appUpdate';
 import { isSearchBot } from './core/shabbat';
 import { takeMovedProgress } from './core/migrate';
@@ -49,6 +50,7 @@ if (crawlerPage) {
   takeMovedProgress();
   // opened as a Telegram Mini App: Telegram's address → ours, before anything reads it (src/core/telegram.ts)
   initTelegram();
+  primeSensors();
   // back from «Войти через Google»: the token out of the address, the page the person was on (src/core/account.ts)
   takeGoogleReturn();
   // the admin's unpublished text edits are shown on the site in their browser
