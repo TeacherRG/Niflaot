@@ -3878,7 +3878,7 @@ const de: Messages = {
   'cmp.live': '✓ Der Kompass funktioniert: das Handy zeigt auf {deg}°',
   'cmp.relative': "Das Handy gibt nur die Drehung, nicht Norden. Beweg das Handy in einer Acht (Kompass kalibrieren), prüf in Chrome Website-Einstellungen → Bewegungssensoren und tipp „Kompass einschalten“.",
   'cmp.off': "Der Kompass antwortet nicht. In Chrome: ⋮ → Einstellungen → Website-Einstellungen → Bewegungssensoren — für niflaot.app erlauben, dann „Kompass einschalten“. Kein Sensor im Gerät — Norden ist oben auf der Rose.",
-  'cmp.denied': "Chrome hat dieser Seite die Bewegungssensoren verboten. ⋮ → Einstellungen → Website-Einstellungen → Bewegungssensoren → niflaot.app erlauben, dann „Kompass einschalten“.",
+  'cmp.denied': "Bewegungssensoren sind in Chrome ausgeschaltet. ⋮ → Einstellungen → Website-Einstellungen → Bewegungssensoren → einschalten. Dann „Kompass einschalten“.",
   'cmp.noSensor': "Dieses Gerät hat keinen Kompass — such die Richtung selbst: Norden ist oben.",
   'cmp.p.n': "Norden",
   'cmp.p.ne': "Nordosten",

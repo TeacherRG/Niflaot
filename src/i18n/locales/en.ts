@@ -3878,7 +3878,7 @@ const en: Messages = {
   'cmp.live': '✓ The compass is working: the phone points to {deg}°',
   'cmp.relative': "The phone gives only rotation, not north. Move the phone in a figure eight (compass calibration), check Chrome Site settings → Motion sensors, and tap “Turn on the compass”.",
   'cmp.off': "The compass isn't answering. In Chrome: ⋮ → Settings → Site settings → Motion sensors — allow niflaot.app, then tap “Turn on the compass”. No sensor on this device — north is up on the rose.",
-  'cmp.denied': "Chrome has blocked motion sensors for this page. ⋮ → Settings → Site settings → Motion sensors → allow niflaot.app, then “Turn on the compass”.",
+  'cmp.denied': "Motion sensors are turned off in Chrome. ⋮ → Settings → Site settings → Motion sensors → turn on. Then tap “Turn on the compass”.",
   'cmp.noSensor': "This device has no compass — find the direction yourself: north is up.",
   'cmp.p.n': "north",
   'cmp.p.ne': "northeast",
