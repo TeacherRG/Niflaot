@@ -8,7 +8,8 @@ import { earn, useGame } from '../core/coins';
 import { localToday } from '../core/tanakh';
 import { celebrate, feedback, flash, sfx, still } from '../core/fx';
 import { CHAIN_GROUPS, CHAIN_LISTS, chainList, type ChainLang } from '../core/chainLists';
-import { LIVES, REACTIONS, localChainView, validCode, type ChainDuelView, type SeatView } from '../core/chainDuel';
+import { FAMILY, LIVES, REACTIONS, localChainView, validCode, type ChainDuelView, type SeatView } from '../core/chainDuel';
+import { decodeFamily, encodeFamily, loadFamilies } from '../core/chainFamily';
 import { duelPlayer, rememberDuelName } from '../core/liveDuel';
 import { chainOnline, chainSet, createChainDuel, LOCAL_PIDS, saveChainSet, useChainRoom, useLocalChain, type ChainMsg } from '../core/liveChain';
 import { Bubble, Clock, contentLang, Invite, Lobby, KEYS_LEFT, KEYS_RIGHT, type Keys, SoundToggle, useKeys, useNow, useRunning, watchSides } from './DuelParts';
@@ -28,7 +29,8 @@ export function ChainDuelPage({ view, a, b }: { view?: string; a?: string; b?: s
     document.title = `${t('cd.title')} · ${t('app.title')}`;
   }, [t]);
   const code = view?.toUpperCase();
-  const part = Number(b ?? 0);
+  const fam = a === FAMILY && decodeFamily(b) ? b : undefined;
+  const part = fam ? 0 : Number(b ?? 0);
   return (
     <>
       <TopBar title={t('cd.title')} />
@@ -36,8 +38,8 @@ export function ChainDuelPage({ view, a, b }: { view?: string; a?: string; b?: s
         {!view ? (
           <ChainHome />
         ) : view === 'solo' || view === 'local' ? (
-          a && chainList(a) && chainList(a)!.parts[part] ? (
-            <LocalGame list={a} part={part} solo={view === 'solo'} />
+          fam || (a && chainList(a) && chainList(a)!.parts[part]) ? (
+            <LocalGame list={a!} part={part} fam={fam} solo={view === 'solo'} />
           ) : (
             <p className="duel-note">{t('duel.closed')} — <a href="#/chain-duel">{t('cd.another')}</a></p>
           )
@@ -55,8 +57,9 @@ export function ChainDuelPage({ view, a, b }: { view?: string; a?: string; b?: s
 
 const chainLang = (locale: string) => contentLang(locale) as ChainLang;
 /** what the game is about: the list and its part */
-function useChainName(list: string, part: number) {
+function useChainName(list: string, part: number, fam?: string) {
   const { t, locale } = useI18n();
+  if (list === FAMILY) return decodeFamily(fam)?.t || t('ch.my.title');
   const l = chainList(list);
   if (!l) return '';
   const lang = chainLang(locale);
@@ -69,15 +72,33 @@ function ChainHome() {
   const { t, locale } = useI18n();
   const lang = chainLang(locale);
   const set = chainSet();
-  const [list, setList] = useState(set.list && chainList(set.list) ? set.list : 'tribes');
-  const l = chainList(list)!;
-  const [part, setPart] = useState(set.part !== undefined && l.parts[set.part] ? set.part : 0);
+  // own family chains (owner, 21.12.2026: «продублируй в цепочке с друзьями»): value `my:<code>`
+  const fams = useMemo(loadFamilies, []);
+  const famCodes = fams.map(encodeFamily);
+  const startFam = set.list === FAMILY && set.fam && decodeFamily(set.fam) ? set.fam : undefined;
+  const [list, setList] = useState(startFam ? FAMILY : set.list && chainList(set.list) ? set.list : 'tribes');
+  const [fam, setFam] = useState<string | undefined>(startFam);
+  const family = list === FAMILY && fam ? decodeFamily(fam) : null;
+  const l = chainList(list);
+  const [part, setPart] = useState(set.part !== undefined && l?.parts[set.part] ? set.part : 0);
   const [names, setNames] = useState<[string, string]>(set.names ?? ['', '']);
   const [two, setTwo] = useState(false);
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState('');
   const [code, setCode] = useState('');
   const pickList = (id: string) => {
+    if (id === 'my:new') {
+      location.hash = '#/chain/my/new';
+      return;
+    }
+    if (id.startsWith('my:')) {
+      const f = id.slice(3);
+      setList(FAMILY);
+      setFam(f);
+      setPart(0);
+      saveChainSet({ list: FAMILY, fam: f, part: 0 });
+      return;
+    }
     setList(id);
     setPart(0);
     saveChainSet({ list: id, part: 0 });
@@ -86,12 +107,13 @@ function ChainHome() {
     setPart(p);
     saveChainSet({ part: p });
   };
-  const size = l.parts[part]?.items.length ?? 0;
+  const size = family ? family.n.length : (l?.parts[part]?.items.length ?? 0);
+  const path = family ? `${FAMILY}/${fam}` : `${list}/${part}`;
   const online = async () => {
     setBusy(true);
     setNote('');
     try {
-      location.hash = `#/chain-duel/${await createChainDuel(list, part, lang)}`;
+      location.hash = `#/chain-duel/${await createChainDuel(list, part, lang, family ? fam : undefined)}`;
     } catch {
       setNote(t('duel.offline'));
     } finally {
@@ -100,7 +122,7 @@ function ChainHome() {
   };
   const local = () => {
     saveChainSet({ names });
-    location.hash = `#/chain-duel/local/${list}/${part}`;
+    location.hash = `#/chain-duel/local/${path}`;
   };
   const typed = code.toUpperCase().replace(/[^A-Z0-9]/g, '');
   return (
@@ -114,7 +136,16 @@ function ChainHome() {
         <h2>{t('cd.list')}</h2>
         <label className="duel-pick">
           <span className="duel-pick-i" aria-hidden="true">🔗</span>
-          <select value={list} onChange={(e) => pickList(e.target.value)} aria-label={t('cd.list')}>
+          <select value={family ? `my:${fam}` : list} onChange={(e) => pickList(e.target.value)} aria-label={t('cd.list')}>
+            <optgroup label={t('ch.my.mine')}>
+              {fams.map((f, k) => (
+                <option key={famCodes[k]} value={`my:${famCodes[k]}`}>
+                  👪 {f.t || t('ch.my.title')}
+                </option>
+              ))}
+              {family && !famCodes.includes(fam!) && <option value={`my:${fam}`}>👪 {family.t || t('ch.my.title')}</option>}
+              <option value="my:new">＋ {t('ch.my.new')}</option>
+            </optgroup>
             {CHAIN_GROUPS.map((g) => (
               <optgroup key={g} label={t(`ch.g.${g}`)}>
                 {CHAIN_LISTS.filter((x) => x.g === g).map((x) => (
@@ -127,7 +158,7 @@ function ChainHome() {
           </select>
           <span className="duel-pick-arrow" aria-hidden="true">▾</span>
         </label>
-        {l.parts.length > 1 && (
+        {l && l.parts.length > 1 && (
           <label className="duel-pick cd-part">
             <span className="duel-pick-i" aria-hidden="true">#</span>
             <select value={part} onChange={(e) => pickPart(Number(e.target.value))} aria-label={t('cd.partL')}>
@@ -140,14 +171,26 @@ function ChainHome() {
             <span className="duel-pick-arrow" aria-hidden="true">▾</span>
           </label>
         )}
-        <p className="duel-pick-note">
-          <span className="he" lang="he">{l.he}</span> · {t('cd.links', { n: size })}
-        </p>
+        {family ? (
+          <p className="duel-pick-note">
+            <span dir="auto">{family.n.join(' → ')}</span> · {t('cd.links', { n: size })}
+            {famCodes.includes(fam!) && (
+              <>
+                <br />
+                <a href={`#/chain/my/e${famCodes.indexOf(fam!)}`}>✎ {t('ch.my.change')}</a>
+              </>
+            )}
+          </p>
+        ) : (
+          <p className="duel-pick-note">
+            <span className="he" lang="he">{l?.he}</span> · {t('cd.links', { n: size })}
+          </p>
+        )}
       </section>
       <section className="duel-step">
         <h2>{t('duel.how')}</h2>
         <div className="duel-ways">
-          <a className="duel-way" href={`#/chain-duel/solo/${list}/${part}`}>
+          <a className="duel-way" href={`#/chain-duel/solo/${path}`}>
             <span className="duel-way-i" aria-hidden="true">🙋</span>
             <b>{t('duel.solo')}</b>
             <small>{t('cd.soloP')}</small>
@@ -175,6 +218,7 @@ function ChainHome() {
               <span className="duel-way-i" aria-hidden="true">🌐</span>
               <b>{t('duel.online')}</b>
               <small>{t('cd.onlineP')}</small>
+              {family && <small>{t('cd.myOnline')}</small>}
             </button>
           )}
         </div>
@@ -216,6 +260,10 @@ interface HalfProps {
   /** keys of this player at a computer: ← / → over the tiles, ↓ — take it */
   keys?: Keys;
 }
+
+/** a link: Hebrew — right to left; a family name — as it was typed */
+const Word = ({ v, he }: { v: ChainDuelView; he: string }) =>
+  v.fam ? <span className="ch-name" dir="auto">{he}</span> : <span className="he" lang="he">{he}</span>;
 
 const Hearts = ({ misses }: { misses: number }) => (
   <span className="cd-hearts" aria-label={`${LIVES - misses}/${LIVES}`}>
@@ -335,8 +383,8 @@ function Half({ v, offset, act, local, flip, sound = true, keys }: HalfProps) {
             {v.links.map((x, k) => (
               <li key={k}>
                 <b className="num">{k + 1}</b>
-                <span className="he" lang="he">{x.he}</span>
-                <small>{x.tr}</small>
+                <Word v={v} he={x.he} />
+                {x.tr && <small>{x.tr}</small>}
               </li>
             ))}
           </ol>
@@ -350,7 +398,7 @@ function Half({ v, offset, act, local, flip, sound = true, keys }: HalfProps) {
               return (
                 <li key={k} className={tile !== undefined ? 'got' : k === me.n && !me.done ? 'now' : ''}>
                   <b className="num">{k + 1}</b>
-                  {tile !== undefined ? <span className="he" lang="he">{v.tiles![tile].he}</span> : <span aria-hidden="true">?</span>}
+                  {tile !== undefined ? <Word v={v} he={v.tiles![tile].he} /> : <span aria-hidden="true">?</span>}
                 </li>
               );
             })}
@@ -363,8 +411,8 @@ function Half({ v, offset, act, local, flip, sound = true, keys }: HalfProps) {
               <div ref={tiles} className={'cd-tiles' + (secs <= 5 ? ' hurry' : '')}>
                 {v.tiles.map((x, k) => (
                   <button key={`${v.game}:${k}`} type="button" className={'cd-tile' + (keys && k === at ? ' kbd' : '')} disabled={placed.has(k)} onClick={() => act({ t: 'pick', k })}>
-                    <span className="he" lang="he">{x.he}</span>
-                    <small>{x.tr}</small>
+                    <Word v={v} he={x.he} />
+                    {x.tr && <small>{x.tr}</small>}
                   </button>
                 ))}
               </div>
@@ -395,7 +443,7 @@ function Final({ v, act, local, sound }: { v: ChainDuelView; act: HalfProps['act
   const good = whole && me.misses <= 1;
   const [coin, setCoin] = useState<'won' | 'had' | null>(null);
   useEffect(() => {
-    if (!good || !game || (local && !sound)) return;
+    if (!good || !game || (local && !sound) || v.fam) return;
     setCoin(earn('answer', `cd:${localToday()}:${v.list}:${v.part}`) ? 'won' : 'had');
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [v.game, good]);
@@ -407,7 +455,7 @@ function Final({ v, act, local, sound }: { v: ChainDuelView; act: HalfProps['act
     if (!still()) celebrate(whole && (them ? won && !tie : !me.misses) ? 'grand' : whole ? 'big' : 'small', adults);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [v.game]);
-  const name = useChainName(v.list, v.part);
+  const name = useChainName(v.list, v.part, v.fam);
   return (
     <div className="duel-final">
       <p className={'duel-cup' + (won ? ' won' : '')} aria-hidden="true">{won && whole ? '🏆' : whole ? '🔗' : '🌱'}</p>
@@ -447,8 +495,8 @@ function Final({ v, act, local, sound }: { v: ChainDuelView; act: HalfProps['act
             {v.links.map((x, k) => (
               <li key={k}>
                 <b className="num">{k + 1}</b>
-                <span className="he" lang="he">{x.he}</span>
-                <small>{x.tr}</small>
+                <Word v={v} he={x.he} />
+                {x.tr && <small>{x.tr}</small>}
               </li>
             ))}
           </ol>
@@ -468,7 +516,7 @@ function Final({ v, act, local, sound }: { v: ChainDuelView; act: HalfProps['act
 
 /* ───────── on this device ───────── */
 
-function LocalGame({ list, part, solo }: { list: string; part: number; solo: boolean }) {
+function LocalGame({ list, part, solo, fam }: { list: string; part: number; solo: boolean; fam?: string }) {
   const { t, locale } = useI18n();
   const { me: account } = useAccount();
   const saved = chainSet().names ?? ['', ''];
@@ -477,7 +525,7 @@ function LocalGame({ list, part, solo }: { list: string; part: number; solo: boo
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [solo],
   );
-  const game = useLocalChain(list, part, chainLang(locale), names, solo);
+  const game = useLocalChain(list, part, chainLang(locale), names, solo, fam);
   // keys by where the half is: the left one (or the upper one) — A / D / S, the other — the arrows
   const [bLeft, setBLeft] = useState(true);
   if (!game.ready) return <p className="duel-note">…</p>;
@@ -510,7 +558,7 @@ function OnlineGame({ code }: { code: string }) {
   const lang = chainLang(locale);
   const view = useMemo(() => (raw ? localChainView(raw, lang) : raw), [raw, lang]);
   const [name, setName] = useState(was || account?.user.nick || '');
-  const title = useChainName(view?.list ?? '', view?.part ?? 0);
+  const title = useChainName(view?.list ?? '', view?.part ?? 0, view?.fam);
   const hello = (n: string) => {
     if (!n.trim()) return;
     rememberDuelName(code, pid, n.trim());

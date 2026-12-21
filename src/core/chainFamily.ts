@@ -5,6 +5,8 @@
  */
 import type { ChainItem, ChainList } from './chainLists';
 
+/** localStorage of the page; the worker (which also builds this file) has none */
+const ls = () => (globalThis as { localStorage?: { getItem(k: string): string | null; setItem(k: string, v: string): void } }).localStorage;
 export interface Family {
   /** the title, e.g. «Семья Коэн»; empty — the default one */
   t: string;
@@ -84,7 +86,7 @@ export const FAMILIES_MAX = 20;
 /** the saved chains of this device; the old single chain (before 21.12.2026) — a list of one */
 export function loadFamilies(): Family[] {
   try {
-    const raw: unknown = JSON.parse(localStorage.getItem(FAMILY_KEY) ?? 'null');
+    const raw: unknown = JSON.parse(ls()?.getItem(FAMILY_KEY) ?? 'null');
     const all = (Array.isArray(raw) ? raw : raw ? [raw] : []).map(normFamily).filter((f): f is Family => !!f);
     const seen = new Set<string>();
     return all.filter((f) => !seen.has(encodeFamily(f)) && !!seen.add(encodeFamily(f))).slice(0, FAMILIES_MAX);
@@ -94,7 +96,7 @@ export function loadFamilies(): Family[] {
 }
 export function saveFamilies(list: Family[]) {
   try {
-    localStorage.setItem(FAMILY_KEY, JSON.stringify(list.slice(0, FAMILIES_MAX)));
+    ls()?.setItem(FAMILY_KEY, JSON.stringify(list.slice(0, FAMILIES_MAX)));
   } catch {
     /* private mode */
   }

@@ -13,6 +13,7 @@
  */
 import { CHAIN_LISTS, chainList, trOf, type ChainLang } from './chainLists';
 import { cleanName } from './quizGame';
+import { decodeFamily } from './chainFamily';
 
 export { CODE_CHARS, validCode, validPid, cleanName } from './quizGame';
 
@@ -73,9 +74,14 @@ export interface ChainDuel {
   created: number;
   game: number;
   solo?: boolean;
+  /** «Моя семья» (list `my`): код цепочки из ссылки — имена знает только эта комната, стирается вместе с ней */
+  fam?: string;
 }
 
-export const validList = (list: unknown, part: unknown): boolean => {
+/** «Моя семья» — своя цепочка имён (владелец, 21.12.2026: «продублируй в цепочке с друзьями»): list `my`, part 0, код — `fam` */
+export const FAMILY = 'my';
+export const validList = (list: unknown, part: unknown, fam?: unknown): boolean => {
+  if (list === FAMILY) return part === 0 && typeof fam === 'string' && !!decodeFamily(fam);
   const l = typeof list === 'string' ? chainList(list) : undefined;
   return !!l && Number.isInteger(part) && (part as number) >= 0 && (part as number) < l.parts.length && l.parts[part as number].items.length >= 3;
 };
@@ -84,7 +90,17 @@ export const validLang = (x: unknown): x is ChainLang => x === 'ru' || x === 'en
 const bare = (w: string) => w.replace(/[^א-ת]/g, '');
 
 /** Плитки: звенья и DECOYS чужих звеньев (из других частей и списков, не с теми же буквами), вперемешку. */
-export function dealTiles(list: string, part: number, lang: ChainLang, rnd = Math.random): { links: Tile[]; tiles: Tile[]; order: number[] } {
+export function dealTiles(list: string, part: number, lang: ChainLang, rnd = Math.random, fam?: string): { links: Tile[]; tiles: Tile[]; order: number[] } {
+  if (list === FAMILY) {
+    // a family: only its own names — strangers would be other people's names (the order is what is learned)
+    const links = decodeFamily(fam)!.n.map((he) => ({ he, tr: '' }));
+    const order = links.map((_, k) => k);
+    for (let k = order.length - 1; k > 0; k--) {
+      const j = Math.floor(rnd() * (k + 1));
+      [order[k], order[j]] = [order[j], order[k]];
+    }
+    return { links, tiles: order.map((o) => links[o]), order };
+  }
   const l = chainList(list)!;
   const items = l.parts[part].items;
   const links = items.map((x) => ({ he: x[0], tr: trOf(x, lang) }));
@@ -114,8 +130,8 @@ export function dealTiles(list: string, part: number, lang: ChainLang, rnd = Mat
   return { links, tiles, order };
 }
 
-export function newChainDuel(code: string, lang: ChainLang, list: string, part: number, now: number, rnd = Math.random, solo = false): ChainDuel {
-  return { code, lang, list, part, ...dealTiles(list, part, lang, rnd), phase: 'lobby', at: 0, deadline: 0, seats: [], created: now, game: 1, ...(solo ? { solo } : {}) };
+export function newChainDuel(code: string, lang: ChainLang, list: string, part: number, now: number, rnd = Math.random, solo = false, fam?: string): ChainDuel {
+  return { code, lang, list, part, ...dealTiles(list, part, lang, rnd, fam), phase: 'lobby', at: 0, deadline: 0, seats: [], created: now, game: 1, ...(solo ? { solo } : {}), ...(list === FAMILY && fam ? { fam } : {}) };
 }
 
 export const seatsNeeded = (d: ChainDuel) => (d.solo ? 1 : 2);
@@ -210,7 +226,7 @@ export function again(d: ChainDuel, pid: string, now: number, rnd = Math.random)
   if (!s || d.phase !== 'final' || s.again) return false;
   s.again = true;
   if (d.seats.length >= seatsNeeded(d) && d.seats.every((x) => x.again)) {
-    Object.assign(d, dealTiles(d.list, d.part, d.lang, rnd));
+    Object.assign(d, dealTiles(d.list, d.part, d.lang, rnd, d.fam));
     d.game++;
     for (const x of d.seats) {
       x.score = 0;
@@ -271,6 +287,8 @@ export interface ChainDuelView {
   code: string;
   list: string;
   part: number;
+  /** «Моя семья»: код цепочки (имена и название) */
+  fam?: string;
   lang: ChainLang;
   game: number;
   /** звеньев в цепочке */
@@ -300,7 +318,7 @@ function seatView(d: ChainDuel, s: Seat): SeatView {
 export function chainDuelView(d: ChainDuel, now: number, pid?: string): ChainDuelView {
   const mine = pid ? seatOf(d, pid) : undefined;
   const others = d.seats.filter((s) => s.pid !== pid);
-  const v: ChainDuelView = { phase: d.phase, code: d.code, list: d.list, part: d.part, lang: d.lang, game: d.game, size: d.links.length, at: d.at, deadline: d.deadline, now, others: others.map((s) => seatView(d, s)), host: !!mine && d.seats[0] === mine };
+  const v: ChainDuelView = { phase: d.phase, code: d.code, list: d.list, part: d.part, ...(d.fam ? { fam: d.fam } : {}), lang: d.lang, game: d.game, size: d.links.length, at: d.at, deadline: d.deadline, now, others: others.map((s) => seatView(d, s)), host: !!mine && d.seats[0] === mine };
   // the screen keeps it hidden during the countdown (a room sends the view only on events — the links must be in it)
   if (d.phase === 'show' || d.phase === 'final') v.links = d.links;
   if (d.phase === 'recall' || d.phase === 'final') v.tiles = d.tiles;
@@ -316,7 +334,7 @@ export function chainDuelView(d: ChainDuel, now: number, pid?: string): ChainDue
 /** Тот же вид — на языке этого экрана: подписи звеньев и плиток берутся из списков на его языке (комната — на языке
  * того, кто её создал; владелец, 16.12.2026: «приглашение не должно влиять на язык»). Иврит остаётся тем же. */
 export function localChainView(v: ChainDuelView, lang: ChainLang): ChainDuelView {
-  if (v.lang === lang) return v;
+  if (v.lang === lang || v.list === FAMILY) return v;
   const own = chainList(v.list)?.parts[v.part]?.items ?? [];
   const tr = (t: Tile): Tile => {
     const x = own.find((y) => y[0] === t.he) ?? CHAIN_LISTS.flatMap((l) => l.parts.flatMap((p) => p.items)).find((y) => y[0] === t.he);

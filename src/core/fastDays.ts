@@ -7,6 +7,8 @@
  * Tisha b'Av and Yom Kippur are not here: they begin the evening before, the message would be different.
  * The table ends in 2036 — check-push.ts warns a year before.
  */
+/** localStorage of the page; the worker (which also builds this file) has none */
+const ls = () => (globalThis as { localStorage?: { getItem(k: string): string | null; setItem(k: string, v: string): void } }).localStorage;
 export type FastId = 'gedaliah' | 'tevet10' | 'esther' | 'tammuz17';
 
 const LIST: [string, FastId][] = [
@@ -70,12 +72,12 @@ export function fastNoticeDue(now = new Date()): { d: string; id: FastId; slot: 
   else if (now.getHours() >= 12 && FAST_DAYS[nextDay(today)]) hit = { d: nextDay(today), id: FAST_DAYS[nextDay(today)], slot: 'eve' };
   if (!hit) return null;
   try {
-    if (localStorage.getItem(FAST_NOTICE_KEY) === `${hit.d}:${hit.slot}`) return null;
+    if (ls()?.getItem(FAST_NOTICE_KEY) === `${hit.d}:${hit.slot}`) return null;
   } catch {}
   return hit;
 }
 export function fastNoticeSeen(d: string, slot: string) {
   try {
-    localStorage.setItem(FAST_NOTICE_KEY, `${d}:${slot}`);
+    ls()?.setItem(FAST_NOTICE_KEY, `${d}:${slot}`);
   } catch {}
 }
