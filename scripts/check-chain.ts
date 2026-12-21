@@ -4,7 +4,7 @@
  * the tiles hold the chain and at most two strangers; the texts of the page exist in all languages.
  */
 import { readFileSync } from 'node:fs';
-import { CHAIN_GROUPS, CHAIN_LISTS } from '../src/core/chainLists';
+import { CHAIN_GROUPS, CHAIN_LISTS, CHAIN_TR } from '../src/core/chainLists';
 import { chainDueParts, chainLearned, chainTiles, finishStep, startStep, type ChainStore } from '../src/core/chain';
 import { INTERVALS, bare, dayOf, firstKey, isName } from '../src/core/melt';
 import { chainTile } from '../src/core/zipReminder';
@@ -46,6 +46,15 @@ for (const l of CHAIN_LISTS) {
       seen.add(bare(w));
     }
   }
+}
+
+// «Ребеим Хабада»: each name is read as people call it, every word with a capital letter (owner, 21.12.2026)
+for (const [w] of CHAIN_LISTS.find((l) => l.id === 'rebbeim')!.parts.flatMap((p) => p.items)) {
+  const tr = CHAIN_TR[w];
+  if (!tr) fail(`rebbeim: «${w}» — no reading`);
+  else
+    for (const [lng, r] of Object.entries(tr))
+      for (const part of r.split(/[\s-]+/)) if (!/^(ми|мі|mi|ґа|га)$/.test(part) && !/^[A-ZА-ЯЁІЇЄҐ]/.test(part)) fail(`rebbeim ${lng}: «${r}» — «${part}» not capital`);
 }
 
 // the kings — as in the chronology (after Shlomo)
