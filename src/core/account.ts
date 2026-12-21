@@ -49,7 +49,7 @@ export interface ClassView {
 }
 
 /** the last exchange of progress with the account (this tab only): when, and whether it went through */
-export type SyncStatus = { at: number; ok: boolean } | null;
+export type SyncStatus = { at: number; ok: boolean; big?: boolean } | null;
 /** `google` — the OAuth client id when «Войти через Google» is on; `googleBusy` / `googleErr` — the sign-in coming back from Google */
 type State = { token: string | null; me: Me | null; mail: boolean | null; google: string | null; googleBusy: boolean; googleErr: string | null; sync: SyncStatus };
 let state: State = (() => {
@@ -273,8 +273,9 @@ async function push() {
   try {
     await api('/progress', { method: 'PUT', body: { data: s, summary: summary(s) } });
   } catch (e) {
-    // nothing is lost: the progress stays on this device and goes with the next try (every 30 s)
-    set({ sync: { at: Date.now(), ok: false } });
+    // nothing is lost: the progress stays on this device and goes with the next try (every 30 s);
+    // 413 — more progress than the account keeps: said in the account window, not hidden (21.12.2026)
+    set({ sync: { at: Date.now(), ok: false, big: e instanceof AccountError && e.status === 413 } });
     throw e;
   }
   lastPushed = raw;

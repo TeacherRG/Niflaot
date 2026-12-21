@@ -50,7 +50,8 @@ export interface MailEnv {
 const CODE_TTL = 10 * 60_000;
 const CODE_TRIES = 5;
 const SESSION_TTL = 180 * 864e5;
-const MAX_PROGRESS = 256 * 1024;
+// a Durable Object SQLite value holds up to 2 MB; 256 KB was too little for a reader of many courses (21.12.2026)
+const MAX_PROGRESS = 1536 * 1024;
 /** the parent's consent email: not more often than once in 2 minutes and 5 times a day per account */
 const CONSENT_GAP = 2 * 60_000;
 const CONSENT_PER_DAY = 5;

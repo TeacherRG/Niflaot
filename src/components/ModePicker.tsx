@@ -8,6 +8,7 @@ import { hebrewOnlyOk } from '../core/hebrewOnly';
 import { shownCourses, PACES, PLAN_YEARS, defaultCourses, savedCourses, setCourses, type Course, type Pace, type PlanYears } from '../core/courses';
 import { Colophon } from './Colophon';
 import { TopBar } from './TopBar';
+import { useAccount } from '../core/account';
 
 /**
  * The onboarding — one window on the first visit instead of the home page (and at `#/mode`): short questions,
@@ -28,6 +29,7 @@ const hebrewBrowser = () => {
 
 export function ModePicker() {
   const { t } = useI18n();
+  const acc = useAccount();
   const saved = useSavedMode();
   const [mode, pickMode] = useState<Mode | null>(saved);
   const [level, pickLevel] = useState<HebrewLevel | null>(savedHebrewLevel);
@@ -83,6 +85,13 @@ export function ModePicker() {
         <p className="mode-brand">
           {t('mode.brand')} · <span className="mode-promise">{t('home.promise')}</span>
         </p>
+        {/* a returning reader on a new device (or after the app was reinstalled — its storage is gone with it): the streak
+            and progress come back only after signing in (owner, 21.12.2026: «удалились дни, когда я удалил приложение») */}
+        {!acc.token && acc.mail !== false && (
+          <a className="mode-back" href="#/account">
+            <b>{t('mode.backT')}</b> {t('mode.backP')} →
+          </a>
+        )}
         {hebrewBrowser() && (
           <a className="mode-he" href="#/english" dir="rtl" lang="he">
             <b>דוברי עברית?</b> לומדים אנגלית, רוסית או גרמנית דרך התנ״ך — האותיות והמילים השכיחות בנביאים ובכתובים ←

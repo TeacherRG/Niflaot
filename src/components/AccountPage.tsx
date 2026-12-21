@@ -245,7 +245,7 @@ function SyncLine() {
     <>
       {sync && !sync.ok ? (
         <p className="acc-err" role="status">
-          {t('acc.syncFailed', { time: time! })}
+          {t(sync.big ? 'acc.syncBig' : 'acc.syncFailed', { time: time! })}
         </p>
       ) : (
         <p className="acc-ok">
