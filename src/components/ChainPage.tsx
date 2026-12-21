@@ -18,6 +18,9 @@ import { chainDueParts, chainLearned, chainTiles, finishStep, loadChain, partId,
 import { MemorySettings } from './MemorySettings';
 import { Sheet } from './ui';
 import { FocusGame } from '../core/gameFocus';
+import { FAMILY_MAX, FAMILY_MIN, NAME_MAX, TITLE_MAX, decodeFamily, encodeFamily, familyList, familyTiles, loadFamily, normFamily, saveFamily } from '../core/chainFamily';
+import { SITE_URL, type Ref } from '../core/site';
+import { track } from '../core/analytics';
 
 const ALEPH_BET = [...'אבגדהוזחטיכלמנסעפצקרשת'];
 const ROWS = [ALEPH_BET.slice(0, 8), ALEPH_BET.slice(8, 15), ALEPH_BET.slice(15)];
@@ -61,6 +64,11 @@ export function ChainPage({ id, part }: { id?: string; part?: string }) {
   }, [t, list, lang]);
 
   if (!id) return <Home store={store} />;
+  if (id === 'my') {
+    if (!part) return <FamilyEditor />;
+    const f = decodeFamily(part);
+    if (f) return <Game key={part} list={familyList(f, t('ch.my.title'))} p={0} store={store} setStore={setStore} family={part} />;
+  }
   if (!list)
     return (
       <>
@@ -142,6 +150,13 @@ function Home({ store }: { store: ChainStore }) {
           ) : (
             <p className="zip-how">{t(Object.keys(store.u).length ? 'ch.dueNone' : 'ch.dueFirst')}</p>
           )}
+        </section>
+        <section className="ml-box ch-my-box">
+          <h2>{t('ch.my.h')}</h2>
+          <p className="zip-how">{t('ch.my.p')}</p>
+          <a className="btn ghost" href="#/chain/my">
+            👪 {t(loadFamily() ? 'ch.my.open' : 'ch.my.make')}
+          </a>
         </section>
         {CHAIN_GROUPS.map((g) => (
           <section key={g} className="ml-box">
@@ -228,7 +243,11 @@ function Parts({ list, store }: { list: ChainList; store: ChainStore }) {
 
 type Phase = 'whole' | 'show' | 'look' | 'recall';
 
-function Game({ list, p, store, setStore }: { list: ChainList; p: number; store: ChainStore; setStore: (s: ChainStore) => void }) {
+function Game({ list, p, store: shared, setStore: setShared, family }: { list: ChainList; p: number; store: ChainStore; setStore: (s: ChainStore) => void; family?: string }) {
+  // «Моя семья»: progress only for this visit — the names are not kept in the chain's store, no coins
+  const [own, setOwn] = useState<ChainStore>({ u: {} });
+  const store = family ? own : shared;
+  const setStore = family ? setOwn : setShared;
   const { t, locale, ui } = useI18n();
   const lang = locale as ChainLang;
   const adults = useMode() === 'adults';
@@ -240,7 +259,7 @@ function Game({ list, p, store, setStore }: { list: ChainList; p: number; store:
   const he = useMemo(() => part.items.map((x) => x[0]), [part]);
   // the way to answer is the chain's own (owner, 09.12.2026: «изначально — выбирать из списка слов; печатать — более сложный уровень»):
   // «Первые буквы», chosen in «Тающий стих», does not switch the chain to typing
-  const [view, setViewState] = useState<MeltView>(() => ({ ...loadView(), input: chainInput() }));
+  const [view, setViewState] = useState<MeltView>(() => (family ? { ...loadView(), input: 'tiles', tr: false, trans: false, nikud: true } : { ...loadView(), input: chainInput() }));
   const setView = (v: Partial<MeltView>) =>
     setViewState((x) => {
       const nv = { ...x, ...v };
@@ -280,7 +299,9 @@ function Game({ list, p, store, setStore }: { list: ChainList; p: number; store:
   const [settings, setSettings] = useState(false);
 
   const letters = view.input === 'letters';
-  const tiles = useMemo(() => chainTiles(he, step, POOL, `${unit}:${step}:${round}`), [he, step, unit, round]);
+  const tiles = useMemo(() => (family ? familyTiles(he, step, round + 1) : chainTiles(he, step, POOL, `${unit}:${step}:${round}`)), [he, step, unit, round, family]);
+  /** the text of a link: Hebrew — right to left; a family name — as it was typed */
+  const word = family ? { className: 'ch-name', dir: 'auto' as const } : { className: 'he', lang: 'he', dir: 'rtl' as const };
   const trLang: TrLang = ui === 'uk' ? 'uk' : lang;
   const show = (w: string) => (view.nikud ? w : noNikud(w));
   const read = (w: string) =>
@@ -312,17 +333,17 @@ function Game({ list, p, store, setStore }: { list: ChainList; p: number; store:
 
   const finish = (errs: number) => {
     const r = finishStep(store, unit, n, step, errs, today);
-    saveChain(r.store);
+    if (!family) saveChain(r.store);
     setStore(r.store);
     setPeek(false);
     const after = r.store.u[unit];
     if (r.outcome !== 'fail' && r.outcome !== 'forgot') markStudied();
     if (r.outcome === 'learned') {
-      earn('answer', `ch:${unit}`);
+      if (!family) earn('answer', `ch:${unit}`);
       feedback('perfect');
       celebrate('big', adults);
     } else if (r.outcome === 'review') {
-      earn('answer', `ch:${unit}:${after[1]}`);
+      if (!family) earn('answer', `ch:${unit}:${after[1]}`);
       feedback('finish');
       celebrate('small', adults);
     } else if (r.outcome === 'step' || r.outcome === 'practice') feedback('finish');
@@ -346,7 +367,7 @@ function Game({ list, p, store, setStore }: { list: ChainList; p: number; store:
   };
   const press = (i: number) => {
     if (busy || used.has(i)) return;
-    if (bare(tiles[i]) === bare(he[k])) {
+    if (family ? tiles[i] === he[k] : bare(tiles[i]) === bare(he[k])) {
       setUsed(new Set(used).add(i));
       right();
     } else {
@@ -386,7 +407,7 @@ function Game({ list, p, store, setStore }: { list: ChainList; p: number; store:
 
   const nextPart = list.parts.findIndex((_, i) => i !== p && !chainLearned(store.u[partId(list.id, i)]));
   const item = part.items[step - 1];
-  const back = list.parts.length > 1 ? `#/chain/${list.id}` : '#/chain';
+  const back = family ? '#/chain/my' : list.parts.length > 1 ? `#/chain/${list.id}` : '#/chain';
   const sub = list.parts.length > 1 ? part.t?.[lang] : list.note?.[lang];
 
   /** one link on the screen: the Hebrew, how it reads, the translation */
@@ -402,7 +423,7 @@ function Game({ list, p, store, setStore }: { list: ChainList; p: number; store:
         <span className="ch-body">
           {visible ? (
             <>
-              <span className="ch-he he" lang="he" dir="rtl">
+              <span {...word} className={`ch-he ${word.className}`}>
                 {show(x[0])}
               </span>
               {view.tr && (
@@ -472,13 +493,19 @@ function Game({ list, p, store, setStore }: { list: ChainList; p: number; store:
             title={t(result.outcome === 'learned' ? 'ch.learned' : 'ml.reviewOk')}
             stats={[
               { icon: '♥', label: t('win.lives'), value: Math.max(0, 3 - result.errors) },
-              ...(result.outcome !== 'practice' && result.days ? [{ icon: '📅', label: t('win.days'), value: result.days }] : []),
+              ...(!family && result.outcome !== 'practice' && result.days ? [{ icon: '📅', label: t('win.days'), value: result.days }] : []),
             ]}
           />
-          <p>{result.outcome === 'practice' ? t('ch.practiceP') : result.outcome === 'learned' ? t('ch.learnedP') : t('ml.reviewP', { n: result.days })}</p>
-          {nextPart >= 0 && (
+          <p>{family ? t('ch.my.done') : result.outcome === 'practice' ? t('ch.practiceP') : result.outcome === 'learned' ? t('ch.learnedP') : t('ml.reviewP', { n: result.days })}</p>
+          {family && <FamilyShare code={family} />}
+          {!family && nextPart >= 0 && (
             <a className="btn primary" href={`#/chain/${list.id}/${nextPart + 1}`}>
               {t('ch.nextPart')}
+            </a>
+          )}
+          {family && (
+            <a className="btn ghost" href="#/chain/my">
+              ✎ {t('ch.my.edit')}
             </a>
           )}
           <a className="btn ghost" href="#/chain">
@@ -497,7 +524,7 @@ function Game({ list, p, store, setStore }: { list: ChainList; p: number; store:
           <Head title={list.title[lang]} he={list.he} lead={sub} back={back} />
           <ol className="ch-chain">{part.items.map((_, i) => link(i, true))}</ol>
           {resultBox}
-          <MemorySettings view={view} set={setView} />
+          {!family && <MemorySettings view={view} set={setView} />}
         </div>
         <Colophon />
       </>
@@ -523,9 +550,11 @@ function Game({ list, p, store, setStore }: { list: ChainList; p: number; store:
             <small> / {n}</small>
           </span>
           <span className="wd-tools">
-            <button type="button" className="wd-help ch-set-btn" onClick={() => setSettings(true)} aria-label={t('ml.set')} title={t('ml.set')}>
-              ⚙
-            </button>
+            {!family && (
+              <button type="button" className="wd-help ch-set-btn" onClick={() => setSettings(true)} aria-label={t('ml.set')} title={t('ml.set')}>
+                ⚙
+              </button>
+            )}
             <button type="button" className="wd-help" onClick={() => setRules(true)} aria-label={t('wd.rules')} title={t('wd.rules')}>
               ?
             </button>
@@ -547,7 +576,7 @@ function Game({ list, p, store, setStore }: { list: ChainList; p: number; store:
           {phase === 'show' && !result && (
             <div className="ch-new">
               <p className="ch-new-h">{step === 1 ? t('ch.first') : t('ch.newLink', { n: step })}</p>
-              <p className="ch-new-he he" lang="he" dir="rtl">
+              <p {...word} className={`ch-new-he ${word.className}`}>
                 {show(item[0])}
               </p>
               {view.tr && (
@@ -643,9 +672,9 @@ function Game({ list, p, store, setStore }: { list: ChainList; p: number; store:
                   ))}
                 </div>
               ) : (
-                <div className="ml-tiles" dir="rtl">
+                <div className="ml-tiles" dir={family ? 'auto' : 'rtl'}>
                   {tiles.map((w, i) => (
-                    <button key={i} type="button" className={`ml-tile he${bad === `t${i}` ? ' bad' : ''}`} lang="he" disabled={used.has(i) || busy} onClick={() => press(i)}>
+                    <button key={i} type="button" {...word} className={`ml-tile ${word.className}${bad === `t${i}` ? ' bad' : ''}`} disabled={used.has(i) || busy} onClick={() => press(i)}>
                       {show(w)}
                       {view.tr && (
                         <small className="ml-tr" lang={trLang} dir="ltr">
@@ -663,7 +692,7 @@ function Game({ list, p, store, setStore }: { list: ChainList; p: number; store:
       </div>
       <Sheet open={rules} onClose={() => setRules(false)} title={t('wd.howtoH')} closeLabel={t('menu.close')}>
         <div className="wd-howto">
-          <p>{t('ch.lead')}</p>
+          <p>{t(family ? 'ch.my.lead' : 'ch.lead')}</p>
           {sub && <p className="zip-how">{sub}</p>}
           <p><b>👁 {t('ml.peek')}.</b> {t('ch.peekD')}</p>
         </div>
@@ -692,6 +721,128 @@ function TrText({ s }: { s: string }) {
           </Fragment>
         );
       })}
+    </>
+  );
+}
+
+/** the link to a family chain: no `?lang` — it opens in the friend's own language */
+const familyLink = (code: string, ref: Ref) => `${SITE_URL}/?ref=${ref}#/chain/my/${code}`;
+
+/** «Отправить как игру»: the names go only in the link (owner, 21.12.2026: «кому захочет — тому и пошлёт») */
+function FamilyShare({ code }: { code: string }) {
+  const { t } = useI18n();
+  const [copied, setCopied] = useState(false);
+  const native = typeof navigator !== 'undefined' && 'share' in navigator;
+  const msg = (ref: Ref) => t('ch.my.msg', { link: familyLink(code, ref) });
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(familyLink(code, 'copy'));
+      setCopied(true);
+      track('share');
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      window.prompt(t('share.copy'), familyLink(code, 'copy'));
+    }
+  };
+  return (
+    <div className="ch-my-share" role="group" aria-label={t('ch.my.send')}>
+      <p className="ch-my-h">📤 {t('ch.my.send')}</p>
+      <div className="ch-my-btns">
+        {native && (
+          <button
+            type="button"
+            className="btn primary"
+            onClick={() => {
+              track('share');
+              navigator.share({ text: t('ch.my.msg', { link: '' }).trim(), url: familyLink(code, 'share') }).catch(() => {});
+            }}
+          >
+            {t('share.more')}
+          </button>
+        )}
+        <a className="btn ghost" href={'https://wa.me/?text=' + encodeURIComponent(msg('wa'))} target="_blank" rel="noopener noreferrer" onClick={() => track('share')}>
+          WhatsApp
+        </a>
+        <a className="btn ghost" href={`https://t.me/share/url?url=${encodeURIComponent(familyLink(code, 'tg'))}&text=${encodeURIComponent(t('ch.my.msg', { link: '' }).trim())}`} target="_blank" rel="noopener noreferrer" onClick={() => track('share')}>
+          Telegram
+        </a>
+        <button type="button" className="btn ghost" onClick={copy}>
+          {t(copied ? 'share.copied' : 'share.copy')}
+        </button>
+      </div>
+      <p className="ch-my-note">🔒 {t('ch.my.private')}</p>
+    </div>
+  );
+}
+
+/** `#/chain/my` — «Моя семья»: the names 1, 2, 3… in order; kept only on this device */
+function FamilyEditor() {
+  const { t } = useI18n();
+  const saved = useMemo(loadFamily, []);
+  const [title, setTitle] = useState(saved?.t ?? '');
+  const [names, setNames] = useState<string[]>(() => {
+    const n = saved?.n ?? [];
+    return n.length >= 5 ? n : [...n, ...Array(5 - n.length).fill('')];
+  });
+  const [tried, setTried] = useState(false);
+  const fam = normFamily({ t: title, n: names });
+  const filled = names.filter((x) => x.trim()).length;
+  const twice = filled >= FAMILY_MIN && !fam;
+  const code = fam ? encodeFamily(fam) : '';
+  const set = (i: number, v: string) => setNames(names.map((x, j) => (j === i ? v : x)));
+  const play = () => {
+    setTried(true);
+    if (!fam) return;
+    saveFamily(fam);
+    location.hash = `#/chain/my/${code}`;
+  };
+  return (
+    <>
+      <TopBar title={t('ch.title')} />
+      <div className="wrap zip ml ch-my">
+        <Head title={t('ch.my.h')} lead={t('ch.my.lead')} back="#/chain" />
+        <section className="ml-box">
+          <label className="ch-my-row">
+            <span>{t('ch.my.titleL')}</span>
+            <input type="text" value={title} maxLength={TITLE_MAX} placeholder={t('ch.my.title')} onChange={(e) => setTitle(e.target.value)} dir="auto" />
+          </label>
+          <p className="zip-how">{t('ch.my.order')}</p>
+          <ol className="ch-my-names">
+            {names.map((x, i) => (
+              <li key={i}>
+                <span className="ch-num">{i + 1}</span>
+                <input
+                  type="text"
+                  value={x}
+                  maxLength={NAME_MAX}
+                  dir="auto"
+                  placeholder={t('ch.my.nameP', { n: i + 1 })}
+                  aria-label={t('ch.my.nameP', { n: i + 1 })}
+                  onChange={(e) => set(i, e.target.value)}
+                />
+                {names.length > FAMILY_MIN && (
+                  <button type="button" className="wd-help" aria-label={t('ch.my.remove')} title={t('ch.my.remove')} onClick={() => setNames(names.filter((_, j) => j !== i))}>
+                    ×
+                  </button>
+                )}
+              </li>
+            ))}
+          </ol>
+          {names.length < FAMILY_MAX && (
+            <button type="button" className="btn ghost" onClick={() => setNames([...names, ''])}>
+              ＋ {t('ch.my.add')}
+            </button>
+          )}
+          {(tried || twice) && !fam && <p className="ch-my-err" role="alert">{t(twice ? 'ch.my.twice' : 'ch.my.few', { n: FAMILY_MIN })}</p>}
+          <p>
+            <button type="button" className="btn primary" onClick={play}>
+              ▶ {t('ch.my.play')}
+            </button>
+          </p>
+        </section>
+        {fam && <FamilyShare code={code} />}
+      </div>
+      <Colophon />
     </>
   );
 }
