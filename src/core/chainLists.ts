@@ -443,14 +443,14 @@ export const CHAIN_LISTS: ChainList[] = [
       {
         items: [
           ['בַּעַל שֵׁם טוֹב', 'Бааль Шем Тов · 1698–1760 · во главе 1734–1760', 'The Baal Shem Tov · 1698–1760 · led 1734–1760', 'Der Baal Schem Tow · 1698–1760 · führte 1734–1760'],
-          ['רַבִּי דּוֹב בֶּער מִמֶּזְרִיטְשׁ', 'Магид из Межерича — рабби Дов-Бер · ≈ 1704–1772 · во главе 1760–1772', 'The Maggid of Mezritch — Rabbi DovBer · c. 1704–1772 · led 1760–1772', 'Der Maggid von Mesritsch — Rabbi Dowber · um 1704–1772 · führte 1760–1772'],
+          ['רַבִּי דּוֹב בֶּער מִמֶּזְרִיטְשׁ', 'Магид из Межерича — Раби Дов-Бер · ≈ 1704–1772 · во главе 1760–1772', 'The Maggid of Mezritch — Rabbi DovBer · c. 1704–1772 · led 1760–1772', 'Der Maggid von Mesritsch — Rabbi Dowber · um 1704–1772 · führte 1760–1772'],
           ['אַדְמוּ״ר הַזָּקֵן', 'Алтер Ребе · 1745–1812 · Ребе 1772–1812', 'The Alter Rebbe · 1745–1812 · Rebbe 1772–1812', 'Der Alter Rebbe · 1745–1812 · Rebbe 1772–1812'],
           ['אַדְמוּ״ר הָאֶמְצָעִי', 'Мителер Ребе · 1773–1827 · Ребе 1813–1827', 'The Mitteler Rebbe · 1773–1827 · Rebbe 1813–1827', 'Der Mitteler Rebbe · 1773–1827 · Rebbe 1813–1827'],
           ['צֶמַח צֶדֶק', 'Цемах Цедек · 1789–1866 · Ребе 1828–1866', 'The Tzemach Tzedek · 1789–1866 · Rebbe 1828–1866', 'Der Zemach Zedek · 1789–1866 · Rebbe 1828–1866'],
           ['אַדְמוּ״ר מַהֲרַ״שׁ', 'Ребе Маґараш · 1834–1882 · Ребе 1866–1882', 'The Rebbe Maharash · 1834–1882 · Rebbe 1866–1882', 'Der Rebbe Maharasch · 1834–1882 · Rebbe 1866–1882'],
           ['אַדְמוּ״ר מַהֲרַשַׁ״ב', 'Ребе Рашаб · 1860–1920 · Ребе 1882–1920', 'The Rebbe Rashab · 1860–1920 · Rebbe 1882–1920', 'Der Rebbe Raschab · 1860–1920 · Rebbe 1882–1920'],
           ['אַדְמוּ״ר מַהֲרַיַּ״ץ', 'Ребе Раяц · 1880–1950 · Ребе 1920–1950', 'The Rebbe Rayatz · 1880–1950 · Rebbe 1920–1950', 'Der Rebbe Rajaz · 1880–1950 · Rebbe 1920–1950'],
-          ['רַבִּי מְנַחֵם מֶנְדְּל', 'Любавичский Ребе — рабби Менахем-Мендл · Ребе с 1951 и до сегодня', 'The Lubavitcher Rebbe — Rabbi Menachem Mendel · Rebbe from 1951 to this day', 'Der Lubawitscher Rebbe — Rabbi Menachem Mendel · Rebbe seit 1951 bis heute'],
+          ['רַבִּי מְנַחֵם מֶנְדְּל', 'Любавичский Ребе — Раби Менахем-Мендл · Ребе с 1951 и до сегодня', 'The Lubavitcher Rebbe — Rabbi Menachem Mendel · Rebbe from 1951 to this day', 'Der Lubawitscher Rebbe — Rabbi Menachem Mendel · Rebbe seit 1951 bis heute'],
         ],
       },
     ],
@@ -786,5 +786,21 @@ export const CHAIN_LISTS: ChainList[] = [
     ],
   },
 ];
+/**
+ * How a name of «Ребеим Хабада» is read — as people call them, every word with a capital letter (owner, 21.12.2026: «Адмур Рашаб»,
+ * «Раби Дов-Бер ми-Межрич»; the transliteration engine reads acronyms letter by letter). Other links — `translitToken`.
+ */
+export const CHAIN_TR: Record<string, Record<'ru' | 'uk' | 'en' | 'de', string>> = {
+  'בַּעַל שֵׁם טוֹב': { ru: 'Бааль Шем Тов', uk: 'Бааль Шем Тов', en: 'Baal Shem Tov', de: 'Baal Schem Tow' },
+  'רַבִּי דּוֹב בֶּער מִמֶּזְרִיטְשׁ': { ru: 'Раби Дов-Бер ми-Межрич', uk: 'Рабі Дов-Бер мі-Межиріч', en: 'Rabbi DovBer mi-Mezritch', de: 'Rabbi Dowber mi-Mesritsch' },
+  'אַדְמוּ״ר הַזָּקֵן': { ru: 'Адмур ґа-Закен', uk: 'Адмур га-Закен', en: 'Admur HaZaken', de: 'Admur HaSaken' },
+  'אַדְמוּ״ר הָאֶמְצָעִי': { ru: 'Адмур ґа-Эмцаи', uk: 'Адмур га-Емцаї', en: "Admur HaEmtza'i", de: 'Admur HaEmzai' },
+  'צֶמַח צֶדֶק': { ru: 'Цемах Цедек', uk: 'Цемах Цедек', en: 'Tzemach Tzedek', de: 'Zemach Zedek' },
+  'אַדְמוּ״ר מַהֲרַ״שׁ': { ru: 'Адмур Маґараш', uk: 'Адмур Магараш', en: 'Admur Maharash', de: 'Admur Maharasch' },
+  'אַדְמוּ״ר מַהֲרַשַׁ״ב': { ru: 'Адмур Рашаб', uk: 'Адмур Рашаб', en: 'Admur Rashab', de: 'Admur Raschab' },
+  'אַדְמוּ״ר מַהֲרַיַּ״ץ': { ru: 'Адмур Раяц', uk: 'Адмур Раяц', en: 'Admur Rayatz', de: 'Admur Rajaz' },
+  'רַבִּי מְנַחֵם מֶנְדְּל': { ru: 'Раби Менахем-Мендл', uk: 'Рабі Менахем-Мендл', en: 'Rabbi Menachem Mendel', de: 'Rabbi Menachem Mendel' },
+};
+
 export const chainList = (id: string) => CHAIN_LISTS.find((x) => x.id === id);
 export const trOf = (item: ChainItem, lang: ChainLang) => item[lang === 'ru' ? 1 : lang === 'en' ? 2 : 3];

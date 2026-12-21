@@ -13,7 +13,7 @@ import { translitToken, type TrLang } from '../core/tehillimTranslit';
 import { keyLetter } from '../core/wordDay';
 import { letterName } from '../core/letterNames';
 import { ALLOWED, INTERVALS, bare, firstKey, letterCount, loadView, noNikud, saveView, type MeltView } from '../core/melt';
-import { CHAIN_GROUPS, CHAIN_LISTS, chainList, trOf, type ChainLang, type ChainList } from '../core/chainLists';
+import { CHAIN_GROUPS, CHAIN_LISTS, CHAIN_TR, chainList, trOf, type ChainLang, type ChainList } from '../core/chainLists';
 import { chainDueParts, chainLearned, chainTiles, finishStep, loadChain, partId, saveChain, startStep, type ChainOutcome, type ChainStore } from '../core/chain';
 import { MemorySettings } from './MemorySettings';
 import { Sheet } from './ui';
@@ -305,6 +305,7 @@ function Game({ list, p, store: shared, setStore: setShared, family }: { list: C
   const trLang: TrLang = ui === 'uk' ? 'uk' : lang;
   const show = (w: string) => (view.nikud ? w : noNikud(w));
   const read = (w: string) =>
+    CHAIN_TR[w]?.[trLang] ??
     w
       .split(/\s+/)
       .map((x) => translitToken(x, trLang))
