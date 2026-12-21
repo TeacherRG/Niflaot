@@ -6704,3 +6704,15 @@ html.ln-roots-on{overflow:hidden}
 .fast-times dt{font-size:13px;color:var(--ink-2)}
 .fast-times dd{margin:2px 0 0;font-family:var(--f-num);font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
 .fast-push{margin:0;font-size:14px;font-weight:600}
+
+/* «🔊 Прослушать страницу» (src/components/PageListen.tsx): the button in the top bar and the player at the bottom */
+.page-listen-btn{border-color:var(--line);border-radius:999px;background:var(--surface);width:34px;height:34px;font-size:16px;line-height:1;position:relative}
+.page-listen-btn::before{content:'';position:absolute;inset:-5px}
+.page-listen-btn.on{background:var(--tchelet-soft);border-color:var(--tchelet)}
+.page-listen{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + var(--sab, 0px));z-index:60;width:min(560px,calc(100% - 16px));
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.18);padding:8px 10px}
+.page-listen .listen{margin:0}
+.page-listen-msg{display:flex;align-items:center;gap:8px;justify-content:space-between;margin:0;font-size:14px;color:var(--muted)}
+html.tabbed .page-listen{bottom:calc(72px + var(--sab, 0px))}
+@media (max-width:640px){.top .page-listen-btn{width:30px;height:30px;font-size:14px}}
+@media (max-width:350px){.top .page-listen-btn{display:none}}
