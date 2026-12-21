@@ -78,17 +78,44 @@ export function familyTiles(items: string[], step: number, seed: number): string
   return tiles;
 }
 
-export function loadFamily(): Family | null {
+/** how many own chains a device keeps */
+export const FAMILIES_MAX = 20;
+
+/** the saved chains of this device; the old single chain (before 21.12.2026) — a list of one */
+export function loadFamilies(): Family[] {
   try {
-    return normFamily(JSON.parse(localStorage.getItem(FAMILY_KEY) ?? 'null'));
+    const raw: unknown = JSON.parse(localStorage.getItem(FAMILY_KEY) ?? 'null');
+    const all = (Array.isArray(raw) ? raw : raw ? [raw] : []).map(normFamily).filter((f): f is Family => !!f);
+    const seen = new Set<string>();
+    return all.filter((f) => !seen.has(encodeFamily(f)) && !!seen.add(encodeFamily(f))).slice(0, FAMILIES_MAX);
   } catch {
-    return null;
+    return [];
   }
 }
-export function saveFamily(f: Family) {
+export function saveFamilies(list: Family[]) {
   try {
-    localStorage.setItem(FAMILY_KEY, JSON.stringify(f));
+    localStorage.setItem(FAMILY_KEY, JSON.stringify(list.slice(0, FAMILIES_MAX)));
   } catch {
     /* private mode */
   }
+}
+/** the place of a chain in the list, by its names and title; -1 — not saved */
+export function familyIndex(list: Family[], f: Family): number {
+  const code = encodeFamily(f);
+  return list.findIndex((x) => encodeFamily(x) === code);
+}
+/** puts a chain in place `at` (a new one, -1 — first in the list); returns the list */
+export function putFamily(list: Family[], f: Family, at: number): Family[] {
+  const rest = list.filter((x, i) => i !== at && encodeFamily(x) !== encodeFamily(f));
+  if (at < 0 || at >= list.length) return [f, ...rest].slice(0, FAMILIES_MAX);
+  const out = [...rest];
+  out.splice(Math.min(at, out.length), 0, f);
+  return out;
+}
+/** the address of the editor: `e<place>` or `new` — never a valid chain code (shorter than 4) or «new» */
+export const editHash = (i: number) => (i < 0 ? '#/chain/my/new' : `#/chain/my/e${i}`);
+export function editIndex(part: string | undefined): number | null {
+  if (part === 'new') return -1;
+  const m = part ? /^e(\d{1,2})$/.exec(part) : null;
+  return m ? Number(m[1]) : null;
 }
