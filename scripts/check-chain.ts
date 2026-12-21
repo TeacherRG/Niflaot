@@ -8,7 +8,7 @@ import { CHAIN_GROUPS, CHAIN_LISTS, CHAIN_TR } from '../src/core/chainLists';
 import { chainDueParts, chainLearned, chainTiles, finishStep, startStep, type ChainStore } from '../src/core/chain';
 import { INTERVALS, bare, dayOf, firstKey, isName } from '../src/core/melt';
 import { chainTile } from '../src/core/zipReminder';
-import { decodeFamily, encodeFamily, familyTiles, normFamily } from '../src/core/chainFamily';
+import { decodeFamily, editIndex, encodeFamily, familyIndex, familyTiles, normFamily, putFamily } from '../src/core/chainFamily';
 import ru from '../src/i18n/locales/ru';
 import en from '../src/i18n/locales/en';
 import de from '../src/i18n/locales/de';
@@ -128,6 +128,17 @@ if (tile.due !== 1 || tile.learned !== 1) fail(`chainTile: ${JSON.stringify(tile
   if (JSON.stringify(back) !== JSON.stringify(f)) fail('family: the link does not come back');
   if (decodeFamily('!!') || decodeFamily('e30') || normFamily({ n: ['a', 'b'] }) || normFamily({ n: ['Моше', 'моше', 'Sara'] })) fail('family: a bad one passed');
   if (!/^[A-Za-z0-9_-]+$/.test(encodeFamily(f))) fail('family: the code is not base64url');
+  // several own chains: the editor addresses are never a chain code
+  for (const x of ['new', 'e0', 'e19']) if (decodeFamily(x)) fail(`family: «${x}» reads as a chain`);
+  if (editIndex('new') !== -1 || editIndex('e3') !== 3 || editIndex(encodeFamily(f)) !== null) fail('family: editIndex');
+  const g = { t: 'Б', n: ['Аарон', 'Мирьям', 'Моше'] };
+  let fams = putFamily([], f, -1);
+  fams = putFamily(fams, g, -1);
+  if (fams.length !== 2 || familyIndex(fams, g) !== 0 || familyIndex(fams, f) !== 1) fail('family: a new chain goes first');
+  if (putFamily(fams, g, -1).length !== 2) fail('family: the same chain twice');
+  const g2 = { ...g, n: [...g.n, 'Элазар'] };
+  fams = putFamily(fams, g2, 0);
+  if (fams.length !== 2 || familyIndex(fams, g2) !== 0 || familyIndex(fams, g) !== -1) fail('family: an edit stays in its place');
   for (let step = 1; step <= f.n.length; step++) {
     const t = familyTiles(f.n, step, 1);
     if (!f.n.slice(0, step).every((w) => t.includes(w)) || t.length !== Math.min(f.n.length, step >= 3 ? step + 2 : step)) fail(`family tiles step ${step}: ${t}`);

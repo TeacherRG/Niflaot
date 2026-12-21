@@ -6744,3 +6744,15 @@ html.tabbed .page-listen{bottom:calc(72px + var(--sab, 0px))}
 .ch-over .ml-result{width:100%;box-sizing:border-box}
 /* итог «Цепочки» / «Тающего стиха» с классом learned — не общий значок `.learned` (тот — inline-flex и nowrap) */
 .ml-result.learned{display:flex;white-space:normal;font-weight:inherit;color:inherit}
+/* «🏆 … выучена наизусть» в карточке списка переносится, а не раздвигает страницу (21.12.2026) */
+.learned{white-space:normal;max-width:100%}
+.ml-card-state .learned{display:inline}
+.ml-card-state{overflow-wrap:anywhere;min-width:0}
+/* «Мои цепочки» — список своих цепочек семьи */
+.ch-my-list{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:12px}
+.ch-my-item{border:1px solid var(--line-soft,#e7e0d0);border-radius:14px;padding:12px 14px;background:var(--plain,#fff);min-width:0}
+.ch-my-play{display:block;color:inherit;text-decoration:none;min-width:0}
+.ch-my-play b{display:block;font-size:17px}
+.ch-my-play span{display:block;font-size:14px;color:var(--muted);overflow-wrap:anywhere;margin-top:2px}
+.ch-my-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.ch-my-acts .btn{min-height:44px}

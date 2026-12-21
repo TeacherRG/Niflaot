@@ -18,7 +18,7 @@ import { chainDueParts, chainLearned, chainTiles, finishStep, loadChain, partId,
 import { MemorySettings } from './MemorySettings';
 import { Sheet } from './ui';
 import { FocusGame } from '../core/gameFocus';
-import { FAMILY_MAX, FAMILY_MIN, NAME_MAX, TITLE_MAX, decodeFamily, encodeFamily, familyList, familyTiles, loadFamily, normFamily, saveFamily } from '../core/chainFamily';
+import { FAMILY_MAX, FAMILY_MIN, NAME_MAX, TITLE_MAX, decodeFamily, editHash, editIndex, encodeFamily, familyIndex, familyList, familyTiles, loadFamilies, normFamily, putFamily, saveFamilies, type Family } from '../core/chainFamily';
 import { SITE_URL, type Ref } from '../core/site';
 import { track } from '../core/analytics';
 
@@ -65,7 +65,9 @@ export function ChainPage({ id, part }: { id?: string; part?: string }) {
 
   if (!id) return <Home store={store} />;
   if (id === 'my') {
-    if (!part) return <FamilyEditor />;
+    if (!part) return <FamilyHome />;
+    const at = editIndex(part);
+    if (at !== null) return <FamilyEditor key={part} at={at} />;
     const f = decodeFamily(part);
     if (f) return <Game key={part} list={familyList(f, t('ch.my.title'))} p={0} store={store} setStore={setStore} family={part} />;
   }
@@ -155,7 +157,7 @@ function Home({ store }: { store: ChainStore }) {
           <h2>{t('ch.my.h')}</h2>
           <p className="zip-how">{t('ch.my.p')}</p>
           <a className="btn ghost" href="#/chain/my">
-            👪 {t(loadFamily() ? 'ch.my.open' : 'ch.my.make')}
+            👪 {t(loadFamilies().length ? 'ch.my.open' : 'ch.my.make')}
           </a>
         </section>
         {CHAIN_GROUPS.map((g) => (
@@ -504,11 +506,7 @@ function Game({ list, p, store: shared, setStore: setShared, family }: { list: C
               {t('ch.nextPart')}
             </a>
           )}
-          {family && (
-            <a className="btn ghost" href="#/chain/my">
-              ✎ {t('ch.my.edit')}
-            </a>
-          )}
+          {family && <FamilyKeep code={family} />}
           <a className="btn ghost" href="#/chain">
             {t('ch.all')}
           </a>
@@ -777,9 +775,89 @@ function FamilyShare({ code }: { code: string }) {
 }
 
 /** `#/chain/my` — «Моя семья»: the names 1, 2, 3… in order; kept only on this device */
-function FamilyEditor() {
+/** the end of a family game: change the names; a chain that came by link — first kept on this device */
+function FamilyKeep({ code }: { code: string }) {
   const { t } = useI18n();
-  const saved = useMemo(loadFamily, []);
+  const f = useMemo(() => decodeFamily(code), [code]);
+  const [saved, setSaved] = useState(() => (f ? familyIndex(loadFamilies(), f) >= 0 : true));
+  const keep = () => {
+    let list = loadFamilies();
+    let i = f ? familyIndex(list, f) : -1;
+    if (f && i < 0) {
+      list = putFamily(list, f, -1);
+      saveFamilies(list);
+      i = 0;
+    }
+    return i;
+  };
+  return (
+    <>
+      <button type="button" className="btn ghost" onClick={() => (location.hash = editHash(keep()))}>
+        ✎ {t('ch.my.edit')}
+      </button>
+      {!saved && (
+        <button type="button" className="btn ghost" onClick={() => (keep(), setSaved(true))}>
+          ⭐ {t('ch.my.keep')}
+        </button>
+      )}
+      {saved && <a href="#/chain/my">{t('ch.my.mine')}</a>}
+    </>
+  );
+}
+
+/** `#/chain/my`: the own chains of this device — play, change, delete, a new one */
+function FamilyHome() {
+  const { t } = useI18n();
+  const [list, setList] = useState<Family[]>(loadFamilies);
+  if (!list.length) return <FamilyEditor at={-1} />;
+  const del = (i: number) => {
+    const f = list[i];
+    if (!window.confirm(t('ch.my.delQ', { t: f.t || t('ch.my.title') }))) return;
+    const next = list.filter((_, j) => j !== i);
+    saveFamilies(next);
+    setList(next);
+  };
+  return (
+    <>
+      <TopBar title={t('ch.title')} />
+      <div className="wrap zip ml ch-my">
+        <Head title={t('ch.my.mine')} lead={t('ch.my.listP')} back="#/chain" />
+        <section className="ml-box">
+          <ul className="ch-my-list">
+            {list.map((f, i) => (
+              <li key={encodeFamily(f)} className="ch-my-item">
+                <a className="ch-my-play" href={`#/chain/my/${encodeFamily(f)}`}>
+                  <b dir="auto">{f.t || t('ch.my.title')}</b>
+                  <span dir="auto">{f.n.join(' → ')}</span>
+                </a>
+                <div className="ch-my-acts">
+                  <a className="btn primary" href={`#/chain/my/${encodeFamily(f)}`}>
+                    ▶ {t('ch.my.play')}
+                  </a>
+                  <a className="btn ghost" href={editHash(i)}>
+                    ✎ {t('ch.my.change')}
+                  </a>
+                  <button type="button" className="wd-help" aria-label={t('ch.my.del')} title={t('ch.my.del')} onClick={() => del(i)}>
+                    🗑
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <a className="btn ghost" href={editHash(-1)}>
+            ＋ {t('ch.my.new')}
+          </a>
+        </section>
+      </div>
+      <Colophon />
+    </>
+  );
+}
+
+function FamilyEditor({ at }: { at: number }) {
+  const { t } = useI18n();
+  const all = useMemo(loadFamilies, []);
+  const saved = at >= 0 ? all[at] : undefined;
   const [title, setTitle] = useState(saved?.t ?? '');
   const [names, setNames] = useState<string[]>(() => {
     const n = saved?.n ?? [];
@@ -794,14 +872,19 @@ function FamilyEditor() {
   const play = () => {
     setTried(true);
     if (!fam) return;
-    saveFamily(fam);
+    saveFamilies(putFamily(all, fam, saved ? at : -1));
     location.hash = `#/chain/my/${code}`;
+  };
+  const remove = () => {
+    if (!saved || !window.confirm(t('ch.my.delQ', { t: saved.t || t('ch.my.title') }))) return;
+    saveFamilies(all.filter((_, j) => j !== at));
+    location.hash = '#/chain/my';
   };
   return (
     <>
       <TopBar title={t('ch.title')} />
       <div className="wrap zip ml ch-my">
-        <Head title={t('ch.my.h')} lead={t('ch.my.lead')} back="#/chain" />
+        <Head title={t(saved ? 'ch.my.editH' : 'ch.my.h')} lead={t('ch.my.lead')} back={all.length ? '#/chain/my' : '#/chain'} />
         <section className="ml-box">
           <label className="ch-my-row">
             <span>{t('ch.my.titleL')}</span>
@@ -837,9 +920,16 @@ function FamilyEditor() {
           {(tried || twice) && !fam && <p className="ch-my-err" role="alert">{t(twice ? 'ch.my.twice' : 'ch.my.few', { n: FAMILY_MIN })}</p>}
           <p>
             <button type="button" className="btn primary" onClick={play}>
-              ▶ {t('ch.my.play')}
+              ▶ {t(saved ? 'ch.my.savePlay' : 'ch.my.play')}
             </button>
           </p>
+          {saved && (
+            <p>
+              <button type="button" className="btn ghost" onClick={remove}>
+                🗑 {t('ch.my.del')}
+              </button>
+            </p>
+          )}
         </section>
         {fam && <FamilyShare code={code} />}
       </div>
