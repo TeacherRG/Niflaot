@@ -425,6 +425,37 @@ export const CHAIN_LISTS: ChainList[] = [
     ],
   },
   {
+    // владелец, 21.12.2026: «цепочка — история Ребеим Хабада, с Бааль Шем Това; у 7-го Ребе — не годы жизни, а с 1951 и до сегодня»
+    id: 'rebbeim',
+    g: 'more',
+    title: {
+      ru: 'Ребеим Хабада',
+      en: 'The Rebbes of Chabad',
+      de: 'Die Rebbes von Chabad',
+    },
+    he: 'רַבּוֹתֵינוּ נְשִׂיאֵינוּ',
+    note: {
+      ru: 'от Бааль Шем Това: годы жизни и годы, когда был Ребе; у Ребе — с 10 швата 5711 (1951) и до сегодня',
+      en: 'from the Baal Shem Tov: the years of life and the years as Rebbe; the Rebbe — from 10 Shevat 5711 (1951) to this day',
+      de: 'vom Baal Schem Tow an: die Lebensjahre und die Jahre als Rebbe; der Rebbe — vom 10. Schwat 5711 (1951) bis heute',
+    },
+    parts: [
+      {
+        items: [
+          ['בַּעַל שֵׁם טוֹב', 'Бааль Шем Тов · 1698–1760 · во главе 1734–1760', 'The Baal Shem Tov · 1698–1760 · led 1734–1760', 'Der Baal Schem Tow · 1698–1760 · führte 1734–1760'],
+          ['רַבִּי דּוֹב בֶּער מִמֶּזְרִיטְשׁ', 'Магид из Межерича — рабби Дов-Бер · ≈ 1704–1772 · во главе 1760–1772', 'The Maggid of Mezritch — Rabbi DovBer · c. 1704–1772 · led 1760–1772', 'Der Maggid von Mesritsch — Rabbi Dowber · um 1704–1772 · führte 1760–1772'],
+          ['אַדְמוּ״ר הַזָּקֵן', 'Алтер Ребе · 1745–1812 · Ребе 1772–1812', 'The Alter Rebbe · 1745–1812 · Rebbe 1772–1812', 'Der Alter Rebbe · 1745–1812 · Rebbe 1772–1812'],
+          ['אַדְמוּ״ר הָאֶמְצָעִי', 'Мителер Ребе · 1773–1827 · Ребе 1813–1827', 'The Mitteler Rebbe · 1773–1827 · Rebbe 1813–1827', 'Der Mitteler Rebbe · 1773–1827 · Rebbe 1813–1827'],
+          ['צֶמַח צֶדֶק', 'Цемах Цедек · 1789–1866 · Ребе 1828–1866', 'The Tzemach Tzedek · 1789–1866 · Rebbe 1828–1866', 'Der Zemach Zedek · 1789–1866 · Rebbe 1828–1866'],
+          ['אַדְמוּ״ר מַהֲרַ״שׁ', 'Ребе Маґараш · 1834–1882 · Ребе 1866–1882', 'The Rebbe Maharash · 1834–1882 · Rebbe 1866–1882', 'Der Rebbe Maharasch · 1834–1882 · Rebbe 1866–1882'],
+          ['אַדְמוּ״ר מַהֲרַשַׁ״ב', 'Ребе Рашаб · 1860–1920 · Ребе 1882–1920', 'The Rebbe Rashab · 1860–1920 · Rebbe 1882–1920', 'Der Rebbe Raschab · 1860–1920 · Rebbe 1882–1920'],
+          ['אַדְמוּ״ר מַהֲרַיַּ״ץ', 'Ребе Раяц · 1880–1950 · Ребе 1920–1950', 'The Rebbe Rayatz · 1880–1950 · Rebbe 1920–1950', 'Der Rebbe Rajaz · 1880–1950 · Rebbe 1920–1950'],
+          ['רַבִּי מְנַחֵם מֶנְדְּל', 'Любавичский Ребе — рабби Менахем-Мендл · Ребе с 1951 и до сегодня', 'The Lubavitcher Rebbe — Rabbi Menachem Mendel · Rebbe from 1951 to this day', 'Der Lubawitscher Rebbe — Rabbi Menachem Mendel · Rebbe seit 1951 bis heute'],
+        ],
+      },
+    ],
+  },
+  {
     id: 'library',
     g: 'books',
     title: {

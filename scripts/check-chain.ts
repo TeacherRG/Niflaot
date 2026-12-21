@@ -8,6 +8,7 @@ import { CHAIN_GROUPS, CHAIN_LISTS } from '../src/core/chainLists';
 import { chainDueParts, chainLearned, chainTiles, finishStep, startStep, type ChainStore } from '../src/core/chain';
 import { INTERVALS, bare, dayOf, firstKey, isName } from '../src/core/melt';
 import { chainTile } from '../src/core/zipReminder';
+import { decodeFamily, encodeFamily, familyTiles, normFamily } from '../src/core/chainFamily';
 import ru from '../src/i18n/locales/ru';
 import en from '../src/i18n/locales/en';
 import de from '../src/i18n/locales/de';
@@ -109,6 +110,20 @@ r = finishStep(r.store, 'a', N, N, 3, at(9));
 if (r.outcome !== 'forgot' || chainLearned(r.store.u.a) || startStep(r.store.u.a, N) !== N) fail('a failed review — the last link again, then the chain');
 const tile = chainTile(JSON.stringify(s), at(1));
 if (tile.due !== 1 || tile.learned !== 1) fail(`chainTile: ${JSON.stringify(tile)}`);
+
+// «Моя семья»: the link carries the names and comes back the same; bad links and too few / twice the same names — nothing
+{
+  const f = normFamily({ t: 'Семья Коэн', n: ['Авраґам', ' Sara ', 'דָּוִד', '', 'Лея'] })!;
+  if (!f || f.n.join('|') !== 'Авраґам|Sara|דָּוִד|Лея') fail(`family: ${JSON.stringify(f)}`);
+  const back = decodeFamily(encodeFamily(f));
+  if (JSON.stringify(back) !== JSON.stringify(f)) fail('family: the link does not come back');
+  if (decodeFamily('!!') || decodeFamily('e30') || normFamily({ n: ['a', 'b'] }) || normFamily({ n: ['Моше', 'моше', 'Sara'] })) fail('family: a bad one passed');
+  if (!/^[A-Za-z0-9_-]+$/.test(encodeFamily(f))) fail('family: the code is not base64url');
+  for (let step = 1; step <= f.n.length; step++) {
+    const t = familyTiles(f.n, step, 1);
+    if (!f.n.slice(0, step).every((w) => t.includes(w)) || t.length !== Math.min(f.n.length, step >= 3 ? step + 2 : step)) fail(`family tiles step ${step}: ${t}`);
+  }
+}
 
 // the texts of the page
 const keys = Object.keys(ru).filter((k) => k.startsWith('ch.') || k.startsWith('home.ch'));

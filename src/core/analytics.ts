@@ -33,7 +33,8 @@ function currentPath(): string {
     ? location.hash.replace(/^#\/?/, '').split('?')[0]
     : location.pathname.split('/').filter(Boolean).pop() ?? '';
   // «Викторина вместе»: one path for every room, not one per room code
-  return `/${route.replace(/\/+$/, '').replace(/^(quiz(?:\/host)?)\/[A-Z0-9]{5}$/, '$1/room')}`;
+  // «Моя семья» в «Цепочке»: имена — в самой ссылке, в счётчик они не идут
+  return `/${route.replace(/\/+$/, '').replace(/^(quiz(?:\/host)?)\/[A-Z0-9]{5}$/, '$1/room').replace(/^chain\/my\/.+$/, 'chain/my/link')}`;
 }
 
 const SEEN_KEY = 'niflaot:gc-device';

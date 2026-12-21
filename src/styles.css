@@ -6724,3 +6724,23 @@ html.tabbed .page-listen{bottom:calc(72px + var(--sab, 0px))}
 /* онбординг: «Уже учились у нас? Войдите» — для нового устройства и после переустановки приложения (21.12.2026) */
 .mode-back{display:block;max-width:560px;margin:0 auto 14px;padding:12px 14px;min-height:44px;border:2px solid var(--tchelet);border-radius:14px;background:var(--tchelet-soft);color:var(--ink);font-size:15px;text-decoration:none}
 .mode-back b{color:var(--tchelet-deep)}
+
+/* «Цепочка» — «Моя семья» (владелец, 21.12.2026): свои имена, форма и «Отправить как игру» */
+.ch-name{font-family:var(--serif,inherit);font-weight:600;unicode-bidi:plaintext}
+.ch-he.ch-name{font-size:21px}
+.ch-new-he.ch-name{font-size:34px}
+.ml-tile.ch-name{font-size:18px}
+.ch-my-names{list-style:none;padding:0;margin:8px 0 12px;display:grid;gap:8px}
+.ch-my-names li{display:flex;align-items:center;gap:8px}
+.ch-my-names input,.ch-my-row input{flex:1;min-width:0;min-height:44px;font:inherit;font-size:17px;padding:8px 12px;border:1.5px solid var(--line,#d9d2c3);border-radius:10px;background:var(--paper,#fff);color:var(--ink)}
+.ch-my-names .wd-help{flex:none}
+.ch-my-row{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;font-weight:600}
+.ch-my-err{color:var(--bad-deep,#9b2c2c);font-weight:600}
+.ch-my-share{margin:16px 0;padding:14px 16px;border:1.5px dashed var(--gold,#c9a14a);border-radius:14px;background:var(--warm-soft,#fffaf0);text-align:start}
+.ch-my-h{font-weight:700;margin:0 0 10px}
+.ch-my-btns{display:flex;flex-wrap:wrap;gap:8px}
+.ch-my-note{font-size:14px;color:var(--muted);margin:10px 0 0}
+.ml-result .ch-my-share{align-self:stretch;margin:4px 0;box-sizing:border-box;max-width:100%}
+.ch-over .ml-result{width:100%;box-sizing:border-box}
+/* итог «Цепочки» / «Тающего стиха» с классом learned — не общий значок `.learned` (тот — inline-flex и nowrap) */
+.ml-result.learned{display:flex;white-space:normal;font-weight:inherit;color:inherit}
