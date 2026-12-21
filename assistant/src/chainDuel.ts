@@ -82,9 +82,9 @@ export class ChainRoom extends DurableObject<ChainEnv> {
       const d = await this.load();
       if (d && !expired(d, now)) return new Response('busy', { status: 409 });
       if (d) await this.wipe();
-      const { code, lang, list, part } = (await req.json()) as { code: string; lang: unknown; list: unknown; part: unknown };
-      if (!validList(list, part) || !validLang(lang)) return new Response('bad chain', { status: 400 });
-      this.duel = newChainDuel(code, lang, list as string, part as number, now);
+      const { code, lang, list, part, fam } = (await req.json()) as { code: string; lang: unknown; list: unknown; part: unknown; fam?: unknown };
+      if (!validList(list, part, fam) || !validLang(lang)) return new Response('bad chain', { status: 400 });
+      this.duel = newChainDuel(code, lang, list as string, part as number, now, Math.random, false, typeof fam === 'string' ? fam : undefined);
       await this.save();
       return new Response('ok');
     }
@@ -156,14 +156,14 @@ export async function chainRoute(req: Request, env: ChainEnv, path: string): Pro
   }
   if (path !== '/new' || req.method !== 'POST') return new Response('Not found', { status: 404 });
   const raw = await req.text().catch(() => '');
-  if (raw.length > 256) return new Response('Too large', { status: 413 });
-  let body: { list?: unknown; part?: unknown; lang?: unknown };
+  if (raw.length > 4400) return new Response('Too large', { status: 413 });
+  let body: { list?: unknown; part?: unknown; lang?: unknown; fam?: unknown };
   try { body = JSON.parse(raw); } catch { return new Response('Bad request', { status: 400 }); }
   const lang = validLang(body.lang) ? body.lang : 'ru';
-  if (!validList(body.list, body.part)) return new Response('No such chain', { status: 404 });
+  if (!validList(body.list, body.part, body.fam)) return new Response('No such chain', { status: 404 });
   for (let k = 0; k < 6; k++) {
     const code = randomString(5, CODE_CHARS);
-    const r = await env.CHAIN.get(env.CHAIN.idFromName(code)).fetch('https://chain/init', { method: 'POST', body: JSON.stringify({ code, lang, list: body.list, part: body.part }) });
+    const r = await env.CHAIN.get(env.CHAIN.idFromName(code)).fetch('https://chain/init', { method: 'POST', body: JSON.stringify({ code, lang, list: body.list, part: body.part, fam: body.fam }) });
     if (r.ok) return Response.json({ code });
     if (r.status !== 409) return new Response('Error', { status: 500 });
   }

@@ -18,6 +18,7 @@ import { chainDueParts, chainLearned, chainTiles, finishStep, loadChain, partId,
 import { MemorySettings } from './MemorySettings';
 import { Sheet } from './ui';
 import { FocusGame } from '../core/gameFocus';
+import { saveChainSet } from '../core/liveChain';
 import { FAMILY_MAX, FAMILY_MIN, NAME_MAX, TITLE_MAX, decodeFamily, editHash, editIndex, encodeFamily, familyIndex, familyList, familyTiles, loadFamilies, normFamily, putFamily, saveFamilies, type Family } from '../core/chainFamily';
 import { SITE_URL, type Ref } from '../core/site';
 import { track } from '../core/analytics';
@@ -800,6 +801,9 @@ function FamilyKeep({ code }: { code: string }) {
           ⭐ {t('ch.my.keep')}
         </button>
       )}
+      <a className="btn ghost" href="#/chain-duel" onClick={() => saveChainSet({ list: 'my', fam: code, part: 0 })}>
+        👥 {t('ch.my.friends')}
+      </a>
       {saved && <a href="#/chain/my">{t('ch.my.mine')}</a>}
     </>
   );
@@ -836,6 +840,9 @@ function FamilyHome() {
                   </a>
                   <a className="btn ghost" href={editHash(i)}>
                     ✎ {t('ch.my.change')}
+                  </a>
+                  <a className="btn ghost" href="#/chain-duel" onClick={() => saveChainSet({ list: 'my', fam: encodeFamily(f), part: 0 })}>
+                    👥 {t('ch.my.friends')}
                   </a>
                   <button type="button" className="wd-help" aria-label={t('ch.my.del')} title={t('ch.my.del')} onClick={() => del(i)}>
                     🗑

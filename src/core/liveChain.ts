@@ -17,13 +17,15 @@ const SET = 'niflaot:chain-duel-set';
 export interface ChainSet {
   list?: string;
   part?: number;
+  /** «Моя семья»: код цепочки (list `my`) */
+  fam?: string;
   names?: [string, string];
 }
 export const chainSet = () => read<ChainSet>(SET, {});
 export const saveChainSet = (s: ChainSet) => write(SET, { ...chainSet(), ...s });
 
-export async function createChainDuel(list: string, part: number, lang: ChainLang): Promise<string> {
-  const res = await fetch(`${BASE}/chain-duel/new`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ list, part, lang }) });
+export async function createChainDuel(list: string, part: number, lang: ChainLang, fam?: string): Promise<string> {
+  const res = await fetch(`${BASE}/chain-duel/new`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ list, part, lang, ...(fam ? { fam } : {}) }) });
   if (!res.ok) throw new Error(`chain-duel/new: ${res.status}`);
   return ((await res.json()) as { code: string }).code;
 }
@@ -34,19 +36,19 @@ export const LOCAL_PIDS = ['a', 'b'] as const;
 export type ChainMsg = { t: string; k?: number; e?: number };
 
 /** Игра на этом устройстве: та же комната в памяти страницы, таймер — по часам устройства. */
-export function useLocalChain(list: string, part: number, lang: ChainLang, names: string[], solo: boolean) {
+export function useLocalChain(list: string, part: number, lang: ChainLang, names: string[], solo: boolean, fam?: string) {
   const duel = useRef<ChainDuel | null>(null);
   const [, setN] = useState(0);
   const bump = () => setN((n) => n + 1);
   useEffect(() => {
     const now = Date.now();
-    const d = newChainDuel('LOCAL', lang, list, part, now, Math.random, solo);
+    const d = newChainDuel('LOCAL', lang, list, part, now, Math.random, solo, fam);
     names.forEach((n, k) => join(d, LOCAL_PIDS[k], n, now));
     start(d, LOCAL_PIDS[0], now);
     duel.current = d;
     bump();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [list, part, lang, solo]);
+  }, [list, part, lang, solo, fam]);
   useEffect(() => {
     const t = setInterval(() => {
       const d = duel.current;

@@ -25,6 +25,7 @@ import {
   validList,
   type ChainDuel,
 } from '../src/core/chainDuel';
+import { encodeFamily } from '../src/core/chainFamily';
 
 let errors = 0;
 const fail = (m: string) => {
@@ -152,6 +153,21 @@ const play = (d: ChainDuel, pid: string, wrongFirst = 0) => {
   ready(d, 'a', d.at);
   play(d, 'a');
   ok(d.phase === 'final' && d.seats[0].got.length === d.links.length, 'solo — final after the whole chain');
+}
+
+// 5. «Моя семья»: only its own names, no strangers; the code is checked; «Ещё раз» deals the same names
+{
+  const fam = encodeFamily({ t: 'Коэн', n: ['Аврагам', 'Sarah', 'יצחק', 'Ривка'] });
+  ok(validList('my', 0, fam) && !validList('my', 0, 'xx') && !validList('my', 1, fam) && !validList('my', 0), 'family: validList');
+  const d = newChainDuel('LOCAL', 'ru', 'my', 0, t0, rnd, true, fam);
+  ok(d.links.map((x) => x.he).join() === 'Аврагам,Sarah,יצחק,Ривка' && d.tiles.length === 4 && d.order.every((o) => o >= 0), 'family: links = names, no decoys');
+  ok(chainDuelView(d, t0).fam === fam && localChainView(chainDuelView(d, t0), 'de').links === chainDuelView(d, t0).links, 'family: view keeps the code, no translation');
+  join(d, 'a', 'Solo', t0);
+  ready(d, 'a', d.at);
+  play(d, 'a');
+  ok(d.phase === 'final', 'family: playable');
+  again(d, 'a', t0 + 1, rnd);
+  ok(d.tiles.length === 4 && d.order.every((o) => o >= 0), 'family: again deals the same names');
 }
 
 if (errors) {

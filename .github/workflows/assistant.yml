@@ -12,7 +12,7 @@ on:
   push:
     branches: [main]
     # the worker also bundles these files of the site; a change of this workflow redeploys too
-    paths: ['assistant/**', '.github/workflows/assistant.yml', 'src/core/gematria.ts', 'src/core/sync.ts', 'src/core/library.ts', 'src/core/chochmaStore.ts', 'src/core/chochmaGames.ts', 'src/core/coinsRules.ts', 'src/core/quizGame.ts', 'src/core/dreidelRules.ts', 'src/core/duel.ts', 'src/core/chainDuel.ts', 'src/core/chainLists.ts', 'src/core/countDuel.ts', 'src/core/countWords.json', 'src/core/leaderBots.ts', 'src/core/reviewRules.ts', 'src/core/fastDays.ts', 'src/core/speech.ts', 'src/core/tanakhNarration.ts', 'src/core/names.ts', 'src/core/tanakhCycle.ts', 'src/tanakh/books.json']
+    paths: ['assistant/**', '.github/workflows/assistant.yml', 'src/core/gematria.ts', 'src/core/sync.ts', 'src/core/library.ts', 'src/core/chochmaStore.ts', 'src/core/chochmaGames.ts', 'src/core/coinsRules.ts', 'src/core/quizGame.ts', 'src/core/dreidelRules.ts', 'src/core/duel.ts', 'src/core/chainDuel.ts', 'src/core/chainLists.ts', 'src/core/chainFamily.ts', 'src/core/countDuel.ts', 'src/core/countWords.json', 'src/core/leaderBots.ts', 'src/core/reviewRules.ts', 'src/core/fastDays.ts', 'src/core/speech.ts', 'src/core/tanakhNarration.ts', 'src/core/names.ts', 'src/core/tanakhCycle.ts', 'src/tanakh/books.json']
 
 concurrency:
   group: assistant
