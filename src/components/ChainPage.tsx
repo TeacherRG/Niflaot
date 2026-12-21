@@ -550,6 +550,11 @@ function Game({ list, p, store: shared, setStore: setShared, family }: { list: C
             <small> / {n}</small>
           </span>
           <span className="wd-tools">
+            {family && (
+              <a className="wd-help" href="#/chain-duel" onClick={() => saveChainSet({ list: 'my', fam: family, part: 0 })} aria-label={t('ch.my.playFriends')} title={t('ch.my.playFriends')}>
+                👥
+              </a>
+            )}
             {!family && (
               <button type="button" className="wd-help ch-set-btn" onClick={() => setSettings(true)} aria-label={t('ml.set')} title={t('ml.set')}>
                 ⚙
@@ -882,6 +887,14 @@ function FamilyEditor({ at }: { at: number }) {
     saveFamilies(putFamily(all, fam, saved ? at : -1));
     location.hash = `#/chain/my/${code}`;
   };
+  /** saved — and on to «Цепочка с друзьями» with this chain chosen */
+  const friends = () => {
+    setTried(true);
+    if (!fam) return;
+    saveFamilies(putFamily(all, fam, saved ? at : -1));
+    saveChainSet({ list: 'my', fam: code, part: 0 });
+    location.hash = '#/chain-duel';
+  };
   const remove = () => {
     if (!saved || !window.confirm(t('ch.my.delQ', { t: saved.t || t('ch.my.title') }))) return;
     saveFamilies(all.filter((_, j) => j !== at));
@@ -925,11 +938,15 @@ function FamilyEditor({ at }: { at: number }) {
             </button>
           )}
           {(tried || twice) && !fam && <p className="ch-my-err" role="alert">{t(twice ? 'ch.my.twice' : 'ch.my.few', { n: FAMILY_MIN })}</p>}
-          <p>
+          <div className="ch-my-go">
             <button type="button" className="btn primary" onClick={play}>
-              ▶ {t(saved ? 'ch.my.savePlay' : 'ch.my.play')}
+              ▶ {t(saved ? 'ch.my.savePlay' : 'ch.my.alone')}
             </button>
-          </p>
+            <button type="button" className="btn ghost" onClick={friends}>
+              👥 {t('ch.my.playFriends')}
+            </button>
+            <small>{t('ch.my.friendsP')}</small>
+          </div>
           {saved && (
             <p>
               <button type="button" className="btn ghost" onClick={remove}>
