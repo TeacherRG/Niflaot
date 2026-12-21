@@ -5,7 +5,6 @@ import { track } from '../core/analytics';
 import { UI_LOCALES, useI18n, type UiLocale } from '../i18n';
 import { Icon, useDismiss, useUI } from './ui';
 import { loadConfig, useAccount } from '../core/account';
-import { PageListenButton } from './PageListen';
 import { SITE_URL, currentLink, noShare, type Ref } from '../core/site';
 import { sectionOf } from '../core/sections';
 import { installSection } from './SectionShortcut';
@@ -243,7 +242,6 @@ export function TopBar({ title, children, wide, share = true }: { title: string;
         </a>
         {/* the game's progress (riddle steps, timer, score) — its own row under the brand (QA, 10.11.2026: it wrapped anyhow) */}
         {children && <div className="top-game">{children}</div>}
-        <PageListenButton />
         {share && <ShareButton />}
         <CoinChip />
         <AccountChip />

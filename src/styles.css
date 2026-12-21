@@ -6716,3 +6716,11 @@ html.ln-roots-on{overflow:hidden}
 html.tabbed .page-listen{bottom:calc(72px + var(--sab, 0px))}
 @media (max-width:640px){.top .page-listen-btn{width:30px;height:30px;font-size:14px}}
 @media (max-width:350px){.top .page-listen-btn{display:none}}
+
+/* онбординг: «Уже учились у нас? Войдите» — для нового устройства и после переустановки приложения (21.12.2026) */
+.mode-back{display:block;max-width:560px;margin:0 auto 14px;padding:12px 14px;min-height:44px;border:2px solid var(--tchelet);border-radius:14px;background:var(--tchelet-soft);color:var(--ink);font-size:15px;text-decoration:none}
+.mode-back b{color:var(--tchelet-deep)}
+
+/* онбординг: «Уже учились у нас? Войдите» — для нового устройства и после переустановки приложения (21.12.2026) */
+.mode-back{display:block;max-width:560px;margin:0 auto 14px;padding:12px 14px;min-height:44px;border:2px solid var(--tchelet);border-radius:14px;background:var(--tchelet-soft);color:var(--ink);font-size:15px;text-decoration:none}
+.mode-back b{color:var(--tchelet-deep)}
