@@ -5,7 +5,9 @@
  *   GET /tts/<lang>/<slug>/<hash>.wav — one part of a lesson (`SITE_URL/tts/<lang>/<slug>.json`, scripts/prerender.ts)
  *   or of a passage of the day (`<slug>` = `neviim-<date>` / `ketuvim-<date>`, built from `SITE_URL/tanakh/<date>.json`
  *   by src/core/tanakhNarration.ts — the same code as the page). The text never comes from the request: nobody can make
- *   the worker speak (and pay for) other texts, and a changed text has a new hash.
+ *   the worker speak (and pay for) other texts, and a changed text has a new hash. One exception: «🔊 Прослушать страницу»
+ *   (`POST /tts/<lang>/page`, slug `page`) — the page sends its own text, from the site's Origin, through the rate limit and
+ *   with a daily budget of its own (PAGE_DAILY).
  *
  * Three pieces:
  *  - `ttsRoute` — the address, the site's Origin and our rate limit for a new recording, the answer to the browser;
@@ -24,7 +26,7 @@
  */
 import { DurableObject } from 'cloudflare:workers';
 import { parseTanakhSlug, tanakhLang, tanakhNarration, type SpokenDay } from '../../src/core/tanakhNarration';
-import { declick, dropouts, forVoice, healDropouts, MAX_DROPOUTS, narrowBand, takesOf } from '../../src/core/speech';
+import { declick, dropouts, forVoice, healDropouts, MAX_DROPOUTS, MAX_PART, narrowBand, partHash, takesOf } from '../../src/core/speech';
 
 export interface TtsEnv {
   SITE_URL?: string;
@@ -35,6 +37,8 @@ export interface TtsEnv {
   TTS_VOICE?: string;
   /** Gemini requests a day for the Hebrew cards of «Святой язык» (default HE_DAILY) */
   TTS_HE_DAILY?: string;
+  /** Gemini requests a day for «🔊 Прослушать страницу» (any page of the site; default PAGE_DAILY) */
+  TTS_PAGE_DAILY?: string;
   /** tests only (scripts/check-tts.ts): a local stand-in for Gemini's API */
   GEMINI_BASE?: string;
   NARRATOR: DurableObjectNamespace<Narrator>;
@@ -53,6 +57,16 @@ const MAX_TEXT = 4000;
 const CHUNK = 1024 * 1024;
 /** Gemini requests a day for the Hebrew cards (each new card — a request); beyond it the page uses the browser's voice */
 const HE_DAILY = 40;
+/**
+ * «🔊 Прослушать страницу» (owner, 21.12.2026: «кнопка прослушать на любой странице»): the page's own text, sent by the page
+ * (`POST /tts/<lang>/page`), so it is the one place where the text comes from a request. Its recordings are kept like any
+ * other (the next listener of the same text hears it at once), but new ones have a daily budget of their own — they
+ * never eat the lessons' limit — and a request carries at most PAGE_PARTS parts.
+ */
+const PAGE_DAILY = 150;
+const PAGE_PARTS = 60;
+/** texts kept for the page recordings (oldest dropped beyond it) */
+const PAGE_TEXTS = 20000;
 /** a take with at most this many dropouts is taken at once (a clean take has 0–2) */
 const CLEAN = 2;
 /** a per-minute limit: wait at most this long, this many times, before answering «busy» */
@@ -114,6 +128,8 @@ export async function ttsRoute(
   headers: Record<string, string>,
   mayGenerate: () => Promise<boolean>,
 ): Promise<Response> {
+  const page = path.match(/^\/(ru|en|de|he)\/page$/);
+  if (page) return pageTexts(req, env, page[1], headers, mayGenerate);
   const m = path.match(/^\/(ru|en|de|he)\/([a-z0-9-]{1,64})\/([0-9a-f]{16})\.(wav|mp3)$/);
   if (!m) return new Response('Not found', { status: 404, headers });
   if (req.method !== 'GET') return new Response('Method not allowed', { status: 405, headers: { ...headers, Allow: 'GET' } });
@@ -147,6 +163,21 @@ export async function ttsRoute(
   });
 }
 
+/** `POST /tts/<lang>/page {parts: string[]}` → `{h: string[]}`: the page's parts are kept, their addresses returned */
+async function pageTexts(req: Request, env: TtsEnv, lang: string, headers: Record<string, string>, mayGenerate: () => Promise<boolean>): Promise<Response> {
+  const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...headers, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+  if (req.method !== 'POST') return new Response('Method not allowed', { status: 405, headers: { ...headers, Allow: 'POST' } });
+  if (!env.GEMINI_API_KEY) return new Response('off', { status: 503, headers });
+  const body = await req.json<{ parts?: unknown }>().catch(() => null);
+  const parts = body?.parts;
+  if (!Array.isArray(parts) || !parts.length || parts.length > PAGE_PARTS || !parts.every((p) => typeof p === 'string' && p.trim() && p.length <= MAX_PART))
+    return json({ error: 'bad parts' }, 400);
+  if (!(await mayGenerate())) return new Response('busy', { status: 429, headers: { ...headers, 'Retry-After': '60', 'Cache-Control': 'no-store' } });
+  const stub = env.NARRATOR.get(env.NARRATOR.idFromName(`${lang}/page`));
+  const r = await stub.fetch(`https://narrator/${lang}/page/add`, { method: 'POST', body: JSON.stringify({ parts }) });
+  return json(await r.json(), r.status);
+}
+
 /* ───────────────────────────── the recordings ───────────────────────────── */
 
 /** The recordings of one lesson in one language. A part is recorded once, however many listeners wait for it. */
@@ -163,6 +194,8 @@ export class Narrator extends DurableObject<TtsEnv> {
     this.sql.exec('CREATE TABLE IF NOT EXISTS wide (key TEXT PRIMARY KEY)');
     // recordings whose mouth clicks were taken out (`declick`): a file stored before 10.12.2026 is cleaned once and saved back
     this.sql.exec('CREATE TABLE IF NOT EXISTS clean (key TEXT PRIMARY KEY)');
+    // «Прослушать страницу» (only in the object `<lang>/page`): the texts the pages sent, by their address
+    this.sql.exec('CREATE TABLE IF NOT EXISTS texts (h TEXT PRIMARY KEY, text TEXT NOT NULL, at INTEGER NOT NULL)');
   }
 
   private load(key: string): Uint8Array | null {
@@ -228,6 +261,19 @@ export class Narrator extends DurableObject<TtsEnv> {
   async fetch(req: Request): Promise<Response> {
     const url = new URL(req.url);
     const [, lang, slug, hash] = url.pathname.split('/');
+    if (slug === 'page' && hash === 'add' && req.method === 'POST') {
+      const { parts } = await req.json<{ parts: string[] }>();
+      const now = Date.now();
+      const hs: string[] = [];
+      for (const text of parts) {
+        const h = await partHash(lang, text);
+        this.sql.exec('INSERT OR REPLACE INTO texts (h, text, at) VALUES (?, ?, ?)', h, text, now);
+        hs.push(h);
+      }
+      const n = this.sql.exec<{ n: number }>('SELECT COUNT(*) AS n FROM texts').one().n;
+      if (n > PAGE_TEXTS) this.sql.exec('DELETE FROM texts WHERE h IN (SELECT h FROM texts ORDER BY at LIMIT ?)', n - PAGE_TEXTS);
+      return new Response(JSON.stringify({ h: hs }), { headers: { 'Content-Type': 'application/json' } });
+    }
     const voice = this.env.TTS_VOICE || DEFAULT_VOICE;
     const key = `${hash}-${voice}-s${VERSION_OF[lang] ?? VERSION}`;
     const send = (file: Uint8Array) => new Response(file, { headers: { 'Content-Length': String(file.length) } });
@@ -264,6 +310,11 @@ export class Narrator extends DurableObject<TtsEnv> {
       fetch(`${site}${path}`)
         .then((r) => (r.ok ? r.json<T>() : null))
         .catch(() => null);
+    if (slug === 'page') {
+      const row = this.sql.exec<{ text: string }>('SELECT text FROM texts WHERE h = ?', hash).toArray()[0];
+      if (!row) throw new NotFound();
+      return row.text;
+    }
     const day = parseTanakhSlug(slug);
     let parts: Part[] | undefined;
     if (day) {
@@ -302,7 +353,7 @@ export class Narrator extends DurableObject<TtsEnv> {
 
   private async speak(lang: string, text: string, voice: string, slug: string): Promise<Pcm> {
     const gate = this.env.GATE.get(this.env.GATE.idFromName('weur'), { locationHint: 'weur' });
-    const r = await gate.fetch('https://gate/speak', { method: 'POST', body: JSON.stringify({ lang, text, voice, cards: lang === 'he' && slug.startsWith('lashon') }) });
+    const r = await gate.fetch('https://gate/speak', { method: 'POST', body: JSON.stringify({ lang, text, voice, cards: lang === 'he' && slug.startsWith('lashon'), page: slug === 'page' }) });
     if (r.ok) return { pcm: new Int16Array(await r.arrayBuffer()), rate: Number(r.headers.get('X-Rate')) || 24000 };
     const e = await r.json<{ quota?: 'day' | 'minute'; retry?: number; reason?: string; error?: string }>().catch(() => ({}) as { error?: string });
     if ('quota' in e && e.quota) throw new Quota(e.quota, e.retry ?? 60, e.reason ?? 'quota');
@@ -318,7 +369,7 @@ export class Narrator extends DurableObject<TtsEnv> {
  */
 export class GeminiGate extends DurableObject<TtsEnv> {
   async fetch(req: Request): Promise<Response> {
-    const { lang, text, voice, cards } = await req.json<{ lang: string; text: string; voice: string; cards?: boolean }>();
+    const { lang, text, voice, cards, page } = await req.json<{ lang: string; text: string; voice: string; cards?: boolean; page?: boolean }>();
     const json = (body: unknown, status: number) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
     const store = this.ctx.storage;
     const now = Date.now();
@@ -328,6 +379,14 @@ export class GeminiGate extends DurableObject<TtsEnv> {
       const key = `he:${new Date(now).toISOString().slice(0, 10)}`;
       const used = (await store.get<number>(key)) ?? 0;
       if (used >= Number(this.env.TTS_HE_DAILY ?? HE_DAILY)) return json({ quota: 'day', retry: secondsToUtcMidnight(now), reason: 'he budget' }, 503);
+      await store.put(key, used + 1);
+    }
+
+    // «Прослушать страницу» — its own daily budget, apart from the lessons and passages
+    if (page) {
+      const key = `page:${new Date(now).toISOString().slice(0, 10)}`;
+      const used = (await store.get<number>(key)) ?? 0;
+      if (used >= Number(this.env.TTS_PAGE_DAILY ?? PAGE_DAILY)) return json({ quota: 'day', retry: secondsToUtcMidnight(now), reason: 'page budget' }, 503);
       await store.put(key, used + 1);
     }
 

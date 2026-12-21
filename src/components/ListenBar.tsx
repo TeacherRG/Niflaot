@@ -28,6 +28,9 @@ export function ListenBar({
   btn,
   follow,
   extra,
+  auto,
+  onClose,
+  doneKey,
 }: {
   slug: string;
   lang: string;
@@ -41,6 +44,12 @@ export function ListenBar({
   follow?: boolean;
   /** buttons in the same line as «Слушать» (the passage of the day: language, info) — shown even without a recording */
   extra?: ReactNode;
+  /** start at once, without «Слушать» (the page's own player opened by «🔊» — src/components/PageListen.tsx) */
+  auto?: boolean;
+  /** ✕ closes the whole player, not only the playing */
+  onClose?: () => void;
+  /** the words at the end (default — the lesson's) */
+  doneKey?: MessageKey;
 }) {
   const { t, ui } = useI18n();
   const [nar, setNar] = useState<Narration | null>(null);
@@ -111,6 +120,15 @@ export function ListenBar({
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
   }, [follow, nar, status]);
+
+  // the player opened by a tap: plays as soon as the parts are known
+  const autoRef = useRef(auto);
+  useEffect(() => {
+    if (!nar || !autoRef.current) return;
+    autoRef.current = false;
+    startRef.current?.();
+  }, [nar]);
+  const startRef = useRef<(() => void) | null>(null);
 
   if (!nar) return extra ? <div className="listen no-speak">{extra}</div> : null;
   const parts = nar.parts;
@@ -220,6 +238,7 @@ export function ListenBar({
     a.play().catch(() => {}).finally(() => URL.revokeObjectURL(s));
     play(status === 'done' ? 0 : at);
   };
+  startRef.current = start;
   const pause = () => {
     audio.current?.pause();
     setStatus('paused');
@@ -233,6 +252,7 @@ export function ListenBar({
     audio.current?.pause();
     setStatus('off');
     lightWord(null);
+    onClose?.();
   };
   const nextSpeed = () => {
     const k = (speed + 1) % SPEEDS.length;
@@ -299,7 +319,7 @@ export function ListenBar({
           </button>
         </p>
       )}
-      {status === 'done' && <p className="listen-msg">{t('listen.done')}</p>}
+      {status === 'done' && <p className="listen-msg">{t(doneKey ?? 'listen.done')}</p>}
     </div>
   );
 }

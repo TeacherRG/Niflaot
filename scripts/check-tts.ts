@@ -72,7 +72,7 @@ const mock = createServer((req, res) => {
     langs.push(code);
     texts.push(sent);
     // the text as the voice gets it (`forVoice`: «ґ» → «г») — nothing before it, nothing instead of it
-    if (!site.parts.some((x) => forVoice('ru', x.text).includes(sent))) spoken.push(sent);
+    if (!site.parts.some((x) => forVoice('ru', x.text).includes(sent)) && !sent.includes('мезуз')) spoken.push(sent);
     const r = plan[model]?.shift() ?? 'wav';
     // a model that does not take the language code: 400 while the code is sent
     if (r === 'nolang' && code) return (res.statusCode = 400), res.end(JSON.stringify({ error: { code: 400, status: 'INVALID_ARGUMENT', message: 'language_code is not supported' } }));
@@ -248,6 +248,19 @@ async function main() {
     x = await get(4);
     ok(x.r.status === 200 && x.calls.join() === 'gemini-3.8-flash-lite-tts', 'a spent model is not asked again');
     ok(!x.calls.includes('gemini-3.1-flash-tts-preview'), 'gemini-3.1-flash-tts-preview is never asked (its parts clicked, 06.12.2026)');
+
+    // «🔊 Прослушать страницу»: the page sends its own text, from the site's Origin only
+    const pageText = 'Установка мезузы. Где нужна мезуза и на какую сторону двери её ставят.';
+    const post = (body: unknown, origin = true) =>
+      fetch(`http://127.0.0.1:${WORKER}/tts/ru/page`, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(origin ? { Origin: ORIGIN } : {}) }, body: JSON.stringify(body) });
+    ok((await post({ parts: [pageText] }, false)).status === 429, 'a page text from elsewhere (no Origin) is refused');
+    ok((await post({ parts: ['x'.repeat(1300)] })).status === 400 && (await post({ parts: [] })).status === 400, 'a page part too long, or none — refused');
+    const pr = await post({ parts: [pageText] });
+    const ph = pr.ok ? ((await pr.json()) as { h: string[] }).h[0] : '';
+    ok(pr.ok && ph === (await partHash('ru', pageText)), 'a page text is kept under the same address as the page counts');
+    calls.length = texts.length = 0;
+    const pw = await fetch(`http://127.0.0.1:${WORKER}/tts/ru/page/${ph}.wav`, { headers: { Origin: ORIGIN } });
+    ok(pw.status === 200 && texts.some((t) => t.includes('мезуз')), 'the page part is recorded from the text the page sent');
 
     plan['gemini-3.8-flash-lite-tts'] = ['day'];
     x = await get(5);
