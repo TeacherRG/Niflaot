@@ -6756,3 +6756,6 @@ html.tabbed .page-listen{bottom:calc(72px + var(--sab, 0px))}
 .ch-my-play span{display:block;font-size:14px;color:var(--muted);overflow-wrap:anywhere;margin-top:2px}
 .ch-my-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
 .ch-my-acts .btn{min-height:44px}
+/* «Моя семья»: одному или с друзьями */
+.ch-my-go{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.ch-my-go small{flex-basis:100%;color:var(--muted);font-size:13px}
