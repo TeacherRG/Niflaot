@@ -529,7 +529,8 @@ function VerseAssemble({ board, n, groups, onDone }: { board: SVGSVGElement | nu
       anims.forEach((a) => a.cancel());
     };
   }, []);
-  const words = groups.reduce((a, g) => a + g.text.split(' ').length, 0);
+  // the verse has its vowel points and a maqaf between some words: both words of such a pair count (a long verse — smaller)
+  const words = groups.reduce((a, g) => a + g.text.split(/[ ־]+/).length, 0);
   return (
     <div ref={box} className={`zip-verse-fly${landed ? ' landed' : ''}${words > 16 ? ' long' : ''}`} dir="rtl" lang="he" aria-hidden="true">
       <p>

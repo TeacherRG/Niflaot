@@ -1,14 +1,18 @@
 /**
  * «Zip — стих Торы» (src/core/zip.ts; часть npm run check):
  *  - стихи — только с комментарием Бааль ґа-Турима из уроков, у каждого — иврит, перевод на ru/en/de, ссылка на урок;
+ *  - каждый стих — с огласовками (владелец, 22.12.2026: «все стихи Торы должны быть огласованы»): у каждого слова огласовка,
+ *    ктива в скобках нет (читается кери), Имена — как в уроках (ה׳, אֱלֹקִים), из какого бы источника ни пришёл стих;
  *  - на каждом уровне у каждого стиха поле решаемо: скрытый путь проходит все клетки ровно раз, соседними шагами,
  *    числа на нём — по порядку, 1 — в начале, последнее — в конце; слова стиха разложены по числам все и по порядку;
  *    само решение проходит через `canStep` и `solved`, а «Подсказка» ведёт по нему;
  *  - выбор стиха: каждый следующий — другой, пока не собраны все; уровни: без подсказок — выше, с 3+ — ниже;
  *  - слияние (src/core/sync.ts): все собранные стихи, уровень — больший.
  */
-import { LEVELS, MAX_LEVEL, adjacent, canStep, stepBlock, reachedCount, hintLine, makeBoard, nextLevel, pickVerse, recordWin, solved, verseTranslation, zipPool, type ZipState } from '../src/core/zip';
+import { LEVELS, MAX_LEVEL, adjacent, canStep, stepBlock, reachedCount, hintLine, makeBoard, nextLevel, pickVerse, recordWin, solved, verseTranslation, voweled, zipPool, zipWords, type ZipState } from '../src/core/zip';
 import { mergeSnapshots } from '../src/core/sync';
+import { lessonNames } from '../src/core/names';
+import { SOURCES } from '../src/sources';
 
 const errors: string[] = [];
 const err = (m: string) => errors.push(m);
@@ -21,6 +25,10 @@ for (const z of pool) {
   if (!z.bht.length || !z.bht.every((id) => id.startsWith('bht-'))) err(`${z.ref}: нет Бааль ґа-Турима`);
   if (!/^#\/[\w-]+\/read\/\d+$/.test(z.link)) err(`${z.ref}: ссылка ${z.link}`);
   if (z.words.some((w) => /[<>]/.test(w))) err(`${z.ref}: разметка в словах`);
+  const verse = z.words.join(' ');
+  if (!voweled(z.words)) err(`${z.ref}: стих без огласовок — ${verse}`);
+  if (/[[\]]/.test(verse)) err(`${z.ref}: ктив и кери в скобках — в игре только то, что читается: ${verse}`);
+  if (lessonNames(verse) !== verse || z.words.some((w) => /^[והבכלמש]*יהוה$/.test(w.replace(/[\u0591-\u05C7]/g, '')))) err(`${z.ref}: Имя не как в уроках — ${verse}`);
   for (const l of ['ru', 'en', 'de'] as const) if (!verseTranslation(z, l).trim()) err(`${z.ref}: нет перевода ${l}`);
   for (let level = 1; level <= MAX_LEVEL; level++) {
     const b = makeBoard(z, level);
@@ -59,6 +67,12 @@ for (const z of pool) {
   }
 }
 
+// no verse is left out of the game for want of vowel points: every verse of Genesis in the sources has them
+for (const [id, src] of Object.entries(SOURCES))
+  if (src.kind.en === 'Torah' && /^Genesis /.test(src.ref)) src.he.forEach((he, i) => voweled(zipWords(he)) || err(`${id}, строка ${i + 1}: стих без огласовок — в игру не попадёт (python3 scripts/vocalize-sources.py)`));
+// the written word goes, the read one stays; the Names — as in the lessons
+if (zipWords('עַמִּים וישתחו [וְיִשְׁתַּחֲווּ] לְךָ וַיהוָה אֱלֹהֵי אָבִי׃').join(' ') !== 'עַמִּים וְיִשְׁתַּחֲווּ לְךָ וַה׳ אֱלֹקֵי אָבִי׃') err('слова стиха: кери и Имена');
+
 // a different verse every visit, until all are solved
 let s: ZipState = { l: 1, d: {} };
 const seen = new Set<string>();
@@ -89,4 +103,4 @@ if (errors.length) {
   console.error(`Zip — стих Торы: ${errors.length} ошибок\n` + errors.slice(0, 30).join('\n'));
   process.exit(1);
 }
-console.log(`Zip — стих Торы: ${pool.length} стихов × ${MAX_LEVEL} уровней — поля решаемы, стихи не повторяются`);
+console.log(`Zip — стих Торы: ${pool.length} стихов × ${MAX_LEVEL} уровней — поля решаемы, стихи не повторяются, все с огласовками`);

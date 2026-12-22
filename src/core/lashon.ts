@@ -36,6 +36,7 @@ import { localToday } from './tanakh';
 import { letterSyllable, syllables, TRANSLIT_WORDS, wordTranslit } from './lashonRead';
 import { carriers, type PForm, type PVerse } from './lashonForms';
 import { LASHON_EVENT as EVENT, MASTERED, dayNo, readCourse, remember, writeCourse, type Answers, type CourseStore } from './lashonStore';
+import { readForm } from './names';
 
 /** Одно, что учим: буква или слово (фраза). */
 export interface Item {
@@ -124,9 +125,12 @@ export function torahVerses(lessons: Lesson[], source: (id: string) => TorahSour
       if (!s?.torah || !at) continue;
       const book = s.title.replace(/\s[\d:,.–-]+$/, '');
       s.he.forEach((he, k) => {
-        const words = he.replace(/[׃׀]/g, ' ').split(/\s+/).filter(Boolean);
+        // the verse has its vowel points (owner, 22.12.2026: «все стихи Торы должны быть огласованы»): the word that is read,
+        // not the written one before it; words joined by a maqaf — one tile, but each is a word of the verse's length
+        const words = readForm(he).replace(/[׃׀]/g, ' ').split(/\s+/).filter(Boolean);
         const tr = (s.tr[k] ?? '').replace(/<[^>]+>/g, '').trim();
-        if (words.length < VERSE_MIN || words.length > VERSE_MAX_KIDS || !tr) return;
+        const count = words.join(' ').split(/[\s־]+/).length;
+        if (count < VERSE_MIN || count > VERSE_MAX_KIDS || !tr) return;
         const ref = `${book} ${at[1]}${lang === 'de' ? ',' : ':'}${Number(at[2]) + k}`;
         const list = out.get(l.parsha) ?? [];
         if (!list.some((v) => v.ref === ref)) list.push({ words, tr, ref });
@@ -206,10 +210,19 @@ export function torahUnits(words: TorahWord[], verses: Map<string, Verse[]> = ne
   const items = words.map((w): Item & { parsha: string } => ({ key: w.key, he: w.he, tr: w.tr, translit: w.translit, img: w.img, parsha: w.parsha }));
   return [...new Set(items.map((w) => w.parsha))].map((p, i) => {
     const ws = items.filter((w) => w.parsha === p);
-    const inVerse = (it: Item, v: Verse) => ` ${v.words.join(' ')} `.includes(` ${it.he} `);
+    // the verse has vowel points, the word of the lesson has none: they are compared by letters; a word joined to another
+    // by a maqaf stands in their common tile (`form` — the word itself, as the verse has it)
+    const place = (it: Item, v: Verse) => {
+      const want = it.he.split(' ').map(letters);
+      const flat = v.words.flatMap((w, tile) => w.split('־').filter(Boolean).map((part) => ({ tile, part })));
+      for (let k = 0; k + want.length <= flat.length; k++) if (want.every((w, n) => letters(flat[k + n].part) === w)) return flat.slice(k, k + want.length);
+      return null;
+    };
     for (const v of verses.get(p) ?? []) {
-      const it = [...ws].sort((a, b) => b.he.length - a.he.length).find((x) => !x.verse && inVerse(x, v));
-      if (it) it.verse = { ...v, at: v.words.indexOf(it.he) };
+      const it = [...ws].sort((a, b) => b.he.length - a.he.length).find((x) => !x.verse && place(x, v));
+      const at = it && place(it, v);
+      // a phrase of several words has no tile of its own (`at` −1), as before
+      if (it && at) it.verse = at.length === 1 ? { ...v, at: at[0].tile, form: at[0].part } : { ...v, at: -1 };
     }
     const all = verses.get(p) ?? [];
     return { id: `tw-${p}`, track: 'words', n: i + 1, parsha: p, items: ws, size: 6, pool: [...ws, ...items], verses: all };

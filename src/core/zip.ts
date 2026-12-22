@@ -11,6 +11,7 @@
 import { SOURCES, translation } from '../sources';
 import { lessonsByNearness } from '../lessons';
 import type { Locale } from '../i18n';
+import { hasVowels, lessonNames, readForm } from './names';
 
 import { ZIP_KEY } from './zipReminder';
 export { ZIP_KEY };
@@ -48,9 +49,20 @@ export interface ZipVerse {
 
 const RANGE = /^Genesis (\d+):(\d+)(?:-(\d+))?$/;
 
+/**
+ * The words of a verse as the game shows them — always with vowel points (owner, 22.12.2026: «все стихи Торы должны быть
+ * огласованы»): the word that is read without the written one before it (`readForm`), the Names as in the lessons, whichever
+ * source the verse comes from (`lessonNames`: in `torah-*` they stand as in the Tanakh). Words joined by a maqaf are one word.
+ */
+export const zipWords = (he: string) => lessonNames(readForm(he.replace(/<[^>]+>/g, ''))).split(/\s+/).filter(Boolean);
+
+/** every word of the verse has its vowel points (the Name written ה׳ has none) */
+export const voweled = (words: string[]) => words.every((w) => hasVowels(w) || !/[א-ת]/.test(w.replace('ה׳', '')));
+
 /** All verses with Baal HaTurim in the lessons, the portion of the week first. */
 export function zipPool(): ZipVerse[] {
-  // the Torah verses we have the text of: 'Genesis 1:4' → [source, line]; a source of one verse wins over a range
+  // the Torah verses we have the text of: 'Genesis 1:4' → [source, line]; a source of one verse wins over a range.
+  // Only a verse with vowel points is a verse of the game: one without them is not taken (scripts/check-zip.ts — none is).
   const text = new Map<string, [string, number, boolean]>();
   for (const [id, s] of Object.entries(SOURCES)) {
     const m = s.kind.en === 'Torah' ? RANGE.exec(s.ref) : null;
@@ -60,6 +72,7 @@ export function zipPool(): ZipVerse[] {
     for (let v = a; v <= b; v++) {
       const key = `Genesis ${ch}:${v}`;
       const single = a === b;
+      if (!voweled(zipWords(s.he[v - a]))) continue;
       if (!text.has(key) || (single && !text.get(key)![2])) text.set(key, [id, v - a, single]);
     }
   }
@@ -74,8 +87,9 @@ export function zipPool(): ZipVerse[] {
         const ref = `Genesis ${m[1]}:${m[2]}`;
         const t = text.get(ref);
         if (!t) continue;
-        const words = SOURCES[t[0]].he[t[1]].replace(/<[^>]+>/g, '').split(/\s+/).filter(Boolean);
-        if (words.length < 4) continue;
+        const words = zipWords(SOURCES[t[0]].he[t[1]]);
+        // a verse of four words and more (words joined by a maqaf are counted apart, as before the vowel points)
+        if (words.join(' ').split(/[\s־]+/).length < 4) continue;
         const have = out.get(ref);
         if (have) {
           if (!have.bht.includes(id)) have.bht.push(id);

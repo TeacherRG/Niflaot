@@ -8,6 +8,9 @@
  *  - every lesson section has a footnote (except the sections listed in the riddle's `noSource`);
  *    a commentary lesson places the commentator's words (`quotes`) — every comment once, in a section citing it
  *  - every source exists in src/sources/sefaria.json; non-Torah sources have a Russian translation;
+ *  - every verse of the Tanakh among the sources (Torah, Prophets, Writings) has its vowel points (owner, 22.12.2026:
+ *    «все стихи Торы должны быть огласованы»; scripts/vocalize-sources.py); the Names in a lesson's verse — as in the
+ *    lessons, the same that `lessonNames` (src/core/names.ts) makes of the Tanakh's own text
  *    every source has a German one (Sefaria's or the project's, src/sources/de.ts);
  *    the project's English (src/sources/en.ts) has as many segments as the original
  *  - every lesson has texts in every language of src/i18n/config.ts
@@ -42,6 +45,7 @@ import { METHOD_EXAMPLES, exampleValue, gematriaBy, isNotarikon } from '../src/c
 import { coachResult } from '../src/core/coach';
 import { letterStepError, plainWord, tapStepError } from '../src/core/letterPuzzle';
 import { SOURCES, parseQuote } from '../src/sources';
+import { hasVowels, lessonNames, readForm } from '../src/core/names';
 import { PROJECT_RU } from '../src/sources/ru';
 import { PROJECT_DE } from '../src/sources/de';
 import { PROJECT_EN } from '../src/sources/en';
@@ -273,7 +277,8 @@ for (const lesson of LESSONS) {
   if (!c) continue;
   const where = (k: number) => `${lesson.slug} · cards ${k + 1}`;
   if (c.items.length !== 12) err(`${lesson.slug} · cards: ${c.items.length} pairs, 12 expected`);
-  const plain = (x: string) => x.replace(/[\u0591-\u05C7]/g, '').replace(/[^א-ת׳ ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  // the verse has vowel points and a maqaf between words, the card has neither: letters only, a maqaf is a space
+  const plain = (x: string) => x.replace(/\u05BE/g, ' ').replace(/[\u0591-\u05C7]/g, '').replace(/[^א-ת׳ ]+/g, ' ').replace(/\s+/g, ' ').trim();
   c.items.forEach((it, k) => {
     const src = SOURCES[it.source];
     if (!src) err(`${where(k)}: source ${it.source} is not in sefaria.json`);
@@ -400,6 +405,31 @@ for (const lesson of LESSONS) checkSanitizer(lesson.slug, lesson.texts);
 checkSanitizer('ui', { ru: ruUi, en: enUi, de: deUi });
 for (const [k, v] of entries(PUBLISHED)) if (sanitizeHtml(v) !== v) err(`src/content/overrides.json: ${k} — unsafe or unknown markup (it is dropped on the site)`);
 checkHtml('sources', SOURCES);
+
+// the verses of the Tanakh — always with vowel points: a line is a verse, every word of it has a point (the Name written
+// ה׳ has none; a written word — ктив — stands without them before the read one in brackets: «שילה [שִׁילוֹ]»)
+{
+  const verseOf = new Map<string, string>(); // 'Genesis 1:4' → the verse as the Tanakh has it (`torah-*`, «по дням»)
+  for (const [id, src] of Object.entries(SOURCES)) {
+    if (!['Torah', 'Prophets', 'Writings'].includes(src.kind.en)) continue;
+    const at = /^(.+ \d+):(\d+)(?:-(\d+))?$/.exec(src.ref);
+    src.he.forEach((he, i) => {
+      const words = he.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean);
+      const bare = words.filter((w, k) => /[א-ת]/.test(w.replace('ה׳', '')) && !hasVowels(w) && !(words[k + 1] ?? '').startsWith('['));
+      if (bare.length) err(`sources: ${id} (${src.ref}), строка ${i + 1} — стих без огласовок: ${bare.slice(0, 4).join(' ')}… — python3 scripts/vocalize-sources.py`);
+      if (id.startsWith('torah-') && at && src.he.length === Number(at[3] ?? at[2]) - Number(at[2]) + 1) verseOf.set(`${at[1]}:${Number(at[2]) + i}`, he);
+    });
+  }
+  // the same verse in a lesson's source and as the Tanakh has it: the lesson's Names are what `lessonNames` makes
+  for (const [id, src] of Object.entries(SOURCES)) {
+    const at = id.startsWith('torah-') ? null : /^(.+ \d+):(\d+)(?:-(\d+))?$/.exec(src.ref);
+    if (!at || src.kind.en !== 'Torah' || src.he.length !== Number(at[3] ?? at[2]) - Number(at[2]) + 1) continue;
+    src.he.forEach((he, i) => {
+      const same = verseOf.get(`${at[1]}:${Number(at[2]) + i}`);
+      if (same && lessonNames(readForm(same)) !== readForm(he)) err(`sources: ${id}, строка ${i + 1} — стих не тот же, что в ${at[1]}:${Number(at[2]) + i} «по дням» (Имена — как в уроках): ${he}`);
+    });
+  }
+}
 checkHtml('sources.ru', PROJECT_RU);
 checkHtml('sources.de', PROJECT_DE);
 checkHtml('sources.en', PROJECT_EN);
