@@ -85,7 +85,8 @@ html:has(.cd .duel-board.two) .duel { height: calc(100svh - 56px); min-height: 0
 /* «Цепочка»: способы игры — плитками 2 × 2 (владелец, 22.12.2026) */
 .cd-tiles { grid-template-columns: 1fr 1fr; grid-auto-flow: row dense; gap: 10px; }
 .cd-tiles .duel-way { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr; justify-items: center; align-content: start; text-align: center; padding: 14px 10px; min-height: 0; row-gap: 4px; }
-.cd-tiles .duel-way-i { grid-row: auto; font-size: 2rem; line-height: 1.1; }
+.cd-tiles .duel-way-i { display: none; } /* без значков (владелец, 22.12.2026) */
+.cd-tiles .duel-way { grid-template-rows: auto 1fr; }
 .cd-tiles .duel-way b { font-size: 1rem; line-height: 1.25; }
 .cd-tiles .duel-way small { font-size: .82rem; line-height: 1.35; }
 .cd-tiles .duel-names { grid-column: 1 / -1; }
