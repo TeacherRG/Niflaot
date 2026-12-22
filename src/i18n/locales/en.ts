@@ -1695,6 +1695,8 @@ const en: Messages = {
   'cd.progress': "links learned: {n} of {of}",
   'cd.soloP': "look at the whole chain and put it back against the clock",
   'cd.onlineP': "Each on their own phone, 2 to 8 players — you see how many links your friends have",
+  'cd.localS': "one phone between you, each has a half",
+  'cd.onlineS': "each on their own phone, up to 8 players",
   'cd.another': "Another chain",
   'cd.look': "remember",
   'cd.getReady': "A chain of {n} links is about to open…",
