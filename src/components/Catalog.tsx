@@ -54,25 +54,35 @@ function GamesTile({ adults = false }: { adults?: boolean }) {
   return (
     <div className={`games ${adults ? 'a-games' : 'h-games'}`} role="group" aria-roledescription="carousel" aria-label={t('home.games')}>
       <div className="g-pages" ref={box} onScroll={(e) => setPage(Math.round(e.currentTarget.scrollLeft / Math.max(1, e.currentTarget.clientWidth)))}>
+        {/* Название игры — её ссылка, остальная плитка — страница всех игр (владелец, 22.12.2026: «при нажатии на любую точку
+            плитки игры, кроме названия игры, — переход на страницу всех игр»); ссылка на #/games закрывает плитку (`.g-all`). */}
         {games.map((g, i) =>
           adults ? (
-            <a key={g.href} className="a-tile a-zip g-slide" href={g.href} aria-label={`${t('home.games')}: ${g.name}. ${g.sub}`} tabIndex={i === page ? 0 : -1}>
+            <div key={g.href} className="a-tile a-zip g-slide g-split">
+              <a className="g-all" href="#/games" aria-label={t('games.all')} tabIndex={i === page ? 0 : -1} />
               <span className="a-tile-k">
                 {t('home.games')} <StreakPill s={g.streak} small />
               </span>
-              <span className="a-tile-t">{g.name}</span>
+              <a className="a-tile-t g-name" href={g.href} aria-label={`${g.name}. ${g.sub}`} tabIndex={i === page ? 0 : -1}>
+                {g.name}
+              </a>
               <span className="a-tile-he he">{g.he}</span>
               {g.menorah !== null && <MiniMenorah n={g.menorah} />}
               <span className="a-zip-s">{g.sub}</span>
-            </a>
+            </div>
           ) : (
-            <a key={g.href} className="h-daily h-zip g-slide" href={g.href} tabIndex={i === page ? 0 : -1}>
+            <div key={g.href} className="h-daily h-zip g-slide g-split">
+              <a className="g-all" href="#/games" aria-label={t('games.all')} tabIndex={i === page ? 0 : -1} />
               <span className="h-daily-title">
-                {g.icon} {t('home.games')} · <span className={g.name === 'Zip' ? 'num' : undefined}>{g.name}</span> <StreakPill s={g.streak} small />
+                {g.icon} {t('home.games')} ·{' '}
+                <a className={'g-name' + (g.name === 'Zip' ? ' num' : '')} href={g.href} tabIndex={i === page ? 0 : -1}>
+                  {g.name}
+                </a>{' '}
+                <StreakPill s={g.streak} small />
               </span>
               {g.menorah !== null && <MiniMenorah n={g.menorah} />}
               <span className="h-daily-sub">{g.sub} →</span>
-            </a>
+            </div>
           ),
         )}
       </div>

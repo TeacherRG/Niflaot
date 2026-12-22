@@ -19,7 +19,6 @@ export function GamesPage() {
   }, [t]);
   const more = [
     { href: '#/daily', name: t('daily.title'), sub: t('daily.menuSub'), icon: '🔢' },
-    { href: '#/pics', name: t('pic.title'), sub: t('pic.menuSub'), icon: '🖼️' },
     { href: '#/facts', name: t('facts.title'), sub: t('facts.menuSub'), icon: '💡' },
     { href: '#/quiz', name: t('lq.title'), sub: t('lq.menuSub'), icon: '📱' },
     { href: '#/calc', name: t('calc.title'), sub: t('calc.menuSub'), icon: '🧮' },

@@ -7,6 +7,7 @@ import { formatTime } from '../core/format';
 import { SOURCES, sourceLabel } from '../sources';
 import { HebrewRuns } from './Hebrew';
 import { Icon, Sheet } from './ui';
+import { WinHero } from './GameWin';
 import { EASY, usePairsGame, type Card } from '../core/usePairsGame';
 
 /**
@@ -307,8 +308,16 @@ export function Memo({ lesson, memo, text, at }: { lesson: Lesson; memo: MemoDat
 
       {screen === 'end' && (
         <div className="memo-end">
-          <div className="memo-bravo">{t('memo.bravo')}</div>
-          <p>{t('memo.allFound', { n: pairs.length, moves, time: formatTime(ms) })}</p>
+          {/* общий экран победы игр (владелец, 22.12.2026: Memo — «согласно общему дизайну игр»); без лишнего хода — кубок */}
+          <WinHero
+            outcome={moves <= pairs.length + 2 ? 'perfect' : 'won'}
+            title={t('memo.bravo')}
+            stats={[
+              { icon: '🃏', label: t('win.pairs'), value: pairs.length },
+              { icon: '👆', label: t('win.moves'), value: moves },
+              { icon: '⏱', label: t('win.time'), value: Math.round(ms / 1000), show: (v) => formatTime(v * 1000) },
+            ]}
+          />
           <div className="memo-review">
             <h3>{t('memo.review')}</h3>
             <ul>
@@ -316,7 +325,7 @@ export function Memo({ lesson, memo, text, at }: { lesson: Lesson; memo: MemoDat
                 <li key={p}>
                   {images[p] && <img src={images[p]} alt="" loading="lazy" />}
                   <span>
-                    <b>{text.items[p].title}.</b> {text.items[p].moral}
+                    <b>{/[.!?…]$/.test(text.items[p].title) ? text.items[p].title : text.items[p].title + '.'}</b> {text.items[p].moral}
                   </span>
                 </li>
               ))}

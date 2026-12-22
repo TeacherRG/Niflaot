@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AllGamesLink } from './GamesList';
 import { WinHero } from './GameWin';
 import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
@@ -227,6 +228,7 @@ export function LadderPage() {
         <FocusGame active={!done} />
         {/* шапка игры одной строкой — как в «Слове дня» и «Четвёрках» (владелец, 15.12.2026: «сделай так же редизайн Лестницы слов») */}
         <header className="wd-hd wl-hd">
+          <AllGamesLink icon />
           <h1 className="wd-h1">
             {t('wl.title')} <span className="wd-no">{t('grp.no', { n })}</span>
           </h1>

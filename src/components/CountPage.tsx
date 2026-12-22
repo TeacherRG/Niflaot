@@ -1,4 +1,5 @@
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
+import { AllGamesLink } from './GamesList';
 import { Sheet } from './ui';
 import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
@@ -98,6 +99,7 @@ function CountHome() {
   const best = countBest(level);
   return (
     <div className="duel-home">
+      <AllGamesLink />
       <h1>{t('ct.title')}</h1>
       <p className="duel-he he" lang="he">
         מִי יְחַשֵּׁב מַהֵר יוֹתֵר
@@ -702,7 +704,8 @@ function OnlineGame({ code }: { code: string }) {
           hello(name);
         }}
       >
-        <h1>{t('ct.title')}</h1>
+        <AllGamesLink />
+      <h1>{t('ct.title')}</h1>
         <p className="duel-lead">{t(`ct.lv${view.level}` as 'ct.lv1')}</p>
         {error === 'full' || error === 'busy' ? (
           <p className="duel-note">{t(error === 'full' ? 'duel.full' : 'duel.busy')}</p>

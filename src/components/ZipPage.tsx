@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type KeyboardEvent } from 'react';
+import { AllGamesLink } from './GamesList';
 import { WinHero } from './GameWin';
 import { Sheet } from './ui';
 import { FocusGame } from '../core/gameFocus';
@@ -273,6 +274,7 @@ export function ZipPage() {
         <FocusGame active={!won} />
         {/* шапка игры одной строкой — как в «Слове дня», «Четвёрках», «Лестнице», «Цепочке» (владелец, 16.12.2026: «сделай так же редизайн Зипа») */}
         <header className="wd-hd zipg-hd">
+          <AllGamesLink icon />
           <h1 className="wd-h1 zipg-h1">
             Zip{' '}
             <span className="wd-no" title={t('zip.levelHow')}>

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react';
+import { AllGamesLink } from './GamesList';
 import { WinHero } from './GameWin';
 import { Sheet } from './ui';
 import { FocusGame } from '../core/gameFocus';
@@ -288,6 +289,7 @@ export function PatchesPage() {
       <div className={`wrap zip patches ${won ? 'zip-over' : 'zip-play'}`}>
         <FocusGame active={!won} />
         <header className="wd-hd zipg-hd">
+          <AllGamesLink icon />
           <h1 className="wd-h1 zipg-h1">
             {t('patches.short')}{' '}
             <span className="wd-no" title={`${t('zip.level', { k: level, n: MAX_LEVEL })} · ${t('patches.levelHow')}`} aria-label={t('zip.level', { k: level, n: MAX_LEVEL })}>
