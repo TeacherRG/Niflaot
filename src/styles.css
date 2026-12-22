@@ -4775,7 +4775,12 @@ html.rm-focus .rm-split:not(.solo) .rm-tools>:not(.rm-focus-btn){display:none}
 /* Карточка слова (замечания владельца, 02.12.2026): сверху вниз, без двух краёв; части слова — цветом, разбор — плашками, которые не рвутся */
 :root{--gm-pre:#1f6fb2;--gm-pre-soft:#e3effa;--gm-suf:#c2410c;--gm-suf-soft:#fdeee4}
 @media screen{html[data-theme="dark"]{--gm-pre:#7cb8ef;--gm-pre-soft:#1c3247;--gm-suf:#fb923c;--gm-suf-soft:#3d2616}}
-.gm-bar{margin:0 0 10px}
+.gm-bar{margin:0 0 10px;display:flex;flex-wrap:wrap;align-items:center;gap:0 8px}
+.gm-bar .gm-modes{margin-bottom:0}
+.gm-bar{position:relative}
+.gm-bar .tk-print{position:static}
+.gm-bar .tk-info-list{inset-inline-start:0;inset-inline-end:auto;width:min(360px,100%)}
+.gm-bar .tk-hint{flex-basis:100%;margin-top:6px}
 .gm-modes{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--paper);width:max-content;max-width:100%;margin-bottom:6px}
 .gm-modes button{border:0;border-radius:9px;padding:7px 14px;background:transparent;color:var(--muted);font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
 .gm-modes button.on{background:var(--surface);color:var(--tchelet-deep);box-shadow:0 1px 3px #0002}
