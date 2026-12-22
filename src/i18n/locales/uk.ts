@@ -1696,6 +1696,7 @@ const uk: Partial<Messages> = {
   'ct.toEnd': "Підсумки",
   'ct.soloHead': "Правильно {r} з {n}",
   'ct.time': "Час: {t} с",
+  'ct.timeLabel': "час",
   'ct.record': "Новий рекорд!",
   'ct.words': "Слова цієї гри",
   'ct.another': "Інший рівень",

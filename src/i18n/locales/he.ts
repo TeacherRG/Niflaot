@@ -1642,6 +1642,7 @@ const he: Partial<Messages> = {
   'ct.toEnd': "תוצאות",
   'ct.soloHead': "{r} מתוך {n} נכון",
   'ct.time': "זמן: {t} שניות",
+  'ct.timeLabel': "זמן",
   'ct.record': "שיא חדש!",
   'ct.words': "המילים של המשחק",
   'ct.another': "רמה אחרת",

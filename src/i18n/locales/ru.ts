@@ -1694,6 +1694,7 @@ const ru = {
   'ct.toEnd': "Итоги",
   'ct.soloHead': "Верно {r} из {n}",
   'ct.time': "Время: {t} с",
+  'ct.timeLabel': "время",
   'ct.record': "Новый рекорд!",
   'ct.words': "Слова этой игры",
   'ct.another': "Другой уровень",
