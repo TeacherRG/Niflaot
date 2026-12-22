@@ -372,6 +372,8 @@ function Site() {
             <DuelPage key={route} view={view || undefined} variant={variant || undefined} />
           ) : slug === 'count' ? (
             <CountPage key={route} view={view || undefined} a={variant || undefined} />
+          ) : (slug === 'chain' || slug === 'chain-duel') && !view ? (
+            <ChainDuelPage key="chain-home" />
           ) : slug === 'chain-duel' ? (
             <ChainDuelPage key={route} view={view || undefined} a={variant || undefined} b={route.split('/')[3] || undefined} />
           ) : slug === 'quiz' ? (

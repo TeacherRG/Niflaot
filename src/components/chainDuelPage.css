@@ -1,7 +1,7 @@
 /* «Цепочка вдвоём» — src/components/ChainDuelPage.tsx; основа — duelPage.css («Правда или ложь»). */
 .cd-part { margin-top: 8px; }
-.cd-alone { text-align: center; margin: 8px 0 0; }
-.cd-alone a { display: inline-flex; min-height: 44px; align-items: center; }
+.cd-due ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.cd-due a { display: inline-flex; min-height: 44px; align-items: center; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--tchelet); color: var(--ink); text-decoration: none; font-weight: 600; }
 .cd-half { overflow-y: auto; }
 .cd-hearts { color: var(--bad-deep, #b23b2e); letter-spacing: 2px; font-size: 1rem; }
 .cd-hearts i { font-style: normal; transition: opacity .3s; }

@@ -10,6 +10,8 @@ import { celebrate, feedback, flash, sfx, still } from '../core/fx';
 import { CHAIN_GROUPS, CHAIN_LISTS, chainList, type ChainLang } from '../core/chainLists';
 import { FAMILY, LIVES, REACTIONS, localChainView, validCode, type ChainDuelView, type SeatView } from '../core/chainDuel';
 import { decodeFamily, encodeFamily, loadFamilies } from '../core/chainFamily';
+import { chainDueParts, chainLearned, loadChain, partId } from '../core/chain';
+import { todayIso } from '../core/habit';
 import { duelPlayer, rememberDuelName } from '../core/liveDuel';
 import { chainOnline, chainSet, createChainDuel, LOCAL_PIDS, saveChainSet, useChainRoom, useLocalChain, type ChainMsg } from '../core/liveChain';
 import { Bubble, Clock, contentLang, Invite, Lobby, KEYS_LEFT, KEYS_RIGHT, type Keys, SoundToggle, useKeys, useNow, useRunning, watchSides } from './DuelParts';
@@ -17,7 +19,8 @@ import './duelPage.css';
 import './chainDuelPage.css';
 
 /**
- * «Цепочка вдвоём» (`#/chain-duel`; владелец, 16.12.2026: «Сделай так же «Цепочку» вдвоём»). Как «Правда или ложь»:
+ * «Цепочка» — одна игра (владелец, 22.12.2026: «сделай только один… оставь только ссылку, которая просто цепочка»): стартовая
+ * страница — `#/chain` (App.tsx), учить одному — `#/chain/<список>/<часть>` (ChainPage.tsx). Прежде — «Цепочка вдвоём» (`#/chain-duel`; владелец, 16.12.2026: «Сделай так же «Цепочку» вдвоём»). Как «Правда или ложь»:
  * одному (`#/chain-duel/solo/<список>/<часть>`), вдвоём на одном телефоне (`…/local/…`, верхняя половина повёрнута) и с
  * хеврутой онлайн (`#/chain-duel/<код>`: вверху — живая полоса хевруты: сколько звеньев собрал(а) и сколько ошибок,
  * реакции). Сначала оба смотрят всю цепочку, потом собирают её по памяти из плиток. Правила — src/core/chainDuel.ts,
@@ -28,6 +31,10 @@ export function ChainDuelPage({ view, a, b }: { view?: string; a?: string; b?: s
   useEffect(() => {
     document.title = `${t('cd.title')} · ${t('app.title')}`;
   }, [t]);
+  // the old address of the start page (`#/chain-duel`) — the one game now lives at `#/chain`
+  useEffect(() => {
+    if (!view && location.hash.startsWith('#/chain-duel')) history.replaceState(null, '', '#/chain');
+  }, [view]);
   const code = view?.toUpperCase();
   const fam = a === FAMILY && decodeFamily(b) ? b : undefined;
   const part = fam ? 0 : Number(b ?? 0);
@@ -41,7 +48,7 @@ export function ChainDuelPage({ view, a, b }: { view?: string; a?: string; b?: s
           fam || (a && chainList(a) && chainList(a)!.parts[part]) ? (
             <LocalGame list={a!} part={part} fam={fam} solo={view === 'solo'} />
           ) : (
-            <p className="duel-note">{t('duel.closed')} — <a href="#/chain-duel">{t('cd.another')}</a></p>
+            <p className="duel-note">{t('duel.closed')} — <a href="#/chain">{t('cd.another')}</a></p>
           )
         ) : !validCode(code) ? (
           <p className="duel-note">{t('duel.closed')}</p>
@@ -108,6 +115,12 @@ function ChainHome() {
     saveChainSet({ part: p });
   };
   const size = family ? family.n.length : (l?.parts[part]?.items.length ?? 0);
+  // the learning game of «Цепочка»: link by link, reviews (src/core/chain.ts)
+  const store = useMemo(loadChain, []);
+  const due = chainDueParts(store, todayIso());
+  const ps = l ? store.u[partId(l.id, part)] : undefined;
+  const got = l && !family ? (chainLearned(ps) ? size : Math.min(ps?.[0] ?? 0, size)) : 0;
+  const learnHref = family ? `#/chain/my/${fam}` : l && l.parts.length > 1 ? `#/chain/${list}/${part + 1}` : `#/chain/${list}`;
   const path = family ? `${FAMILY}/${fam}` : `${list}/${part}`;
   const online = async () => {
     setBusy(true);
@@ -129,9 +142,27 @@ function ChainHome() {
     <div className="duel-home">
       <h1>{t('cd.title')}</h1>
       <p className="duel-he he" lang="he">
-        שַׁרְשֶׁרֶת עִם חֲבֵרִים
+        שַׁרְשֶׁרֶת
       </p>
       <p className="duel-lead">{t('cd.lead', { lives: LIVES })}</p>
+      {due.length > 0 && (
+        <section className="duel-step cd-due">
+          <h2>{t('ml.dueH')}</h2>
+          <ul>
+            {due.map((u) => {
+              const [lid, i] = u.split(':');
+              const dl = chainList(lid);
+              if (!dl) return null;
+              const name = dl.parts.length > 1 ? `${dl.title[lang]} · ${dl.parts[Number(i)]?.t?.[lang] ?? t('cd.part', { n: Number(i) + 1 })}` : dl.title[lang];
+              return (
+                <li key={u}>
+                  <a href={dl.parts.length > 1 ? `#/chain/${lid}/${Number(i) + 1}` : `#/chain/${lid}`}>↻ {name}</a>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
       <section className="duel-step">
         <h2>{t('cd.list')}</h2>
         <label className="duel-pick">
@@ -184,15 +215,21 @@ function ChainHome() {
         ) : (
           <p className="duel-pick-note">
             <span className="he" lang="he">{l?.he}</span> · {t('cd.links', { n: size })}
+            {got > 0 && <> · {t('cd.progress', { n: got, of: size })}</>}
           </p>
         )}
       </section>
       <section className="duel-step">
         <h2>{t('duel.how')}</h2>
         <div className="duel-ways">
-          <a className="duel-way" href={`#/chain-duel/solo/${path}`}>
+          <a className="duel-way" href={learnHref}>
             <span className="duel-way-i" aria-hidden="true">🙋</span>
-            <b>{t('duel.solo')}</b>
+            <b>{t('cd.learnT')}</b>
+            <small>{t('cd.learnP')}</small>
+          </a>
+          <a className="duel-way" href={`#/chain-duel/solo/${path}`}>
+            <span className="duel-way-i" aria-hidden="true">⏱</span>
+            <b>{t('cd.timedT')}</b>
             <small>{t('cd.soloP')}</small>
           </a>
           <button type="button" className={'duel-way' + (two ? ' open' : '')} onClick={() => setTwo((x) => !x)} aria-expanded={two}>
@@ -241,9 +278,6 @@ function ChainHome() {
         )}
         {note && <p className="duel-note">{note}</p>}
       </section>
-      <p className="cd-alone">
-        <a href="#/chain">{t('cd.learnAlone')}</a>
-      </p>
     </div>
   );
 }
@@ -568,7 +602,7 @@ function OnlineGame({ code }: { code: string }) {
     if (status === 'open' && view && !view.me && (was || account?.user.nick) && view.phase === 'lobby') hello(was || account?.user.nick || '');
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status, !!view]);
-  if (status === 'closed') return <p className="duel-note">{t('duel.closed')} — <a href="#/chain-duel">{t('cd.another')}</a></p>;
+  if (status === 'closed') return <p className="duel-note">{t('duel.closed')} — <a href="#/chain">{t('cd.another')}</a></p>;
   if (!view) return <p className="duel-note">{status === 'lost' ? t('duel.lost') : '…'}</p>;
   if (!view.me)
     return (

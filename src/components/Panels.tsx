@@ -387,7 +387,7 @@ export function Panels() {
             <>
               {link('#/games', <Icon name="grid" />, t('games.all'), t('games.allSub'))}
               {link('#/duel', num('✓✗'), t('duel.title'), t('duel.menuSub'))}
-              {link('#/chain-duel', num('🔗'), t('cd.title'), t('cd.menuSub'))}
+              {link('#/chain', num('🔗'), t('cd.title'), t('cd.menuSub'))}
               {link('#/count', num('⏱'), t('ct.title'), t('ct.menuSub'))}
               {link('#/zip', num('ז', true), t('zip.title'), t('zip.menuSub'))}
               {link('#/patches', num('י״ב', true), t('patches.title'), t('patches.menuSub'))}
@@ -396,7 +396,6 @@ export function Panels() {
               {link('#/book-groups', num('ס', true), t('bg.title'), t('bg.menuSub'))}
               {link('#/ladder', num('ג', true), t('wl.title'), t('wl.menuSub'))}
               {link('#/melt', num('פ', true), t('ml.title'), t('ml.menuSub'))}
-              {link('#/chain', num('ש', true), t('ch.title'), t('ch.menuSub'))}
               {link('#/dreidel', num('נ', true), t('dr.title'), t('dr.menuSub'))}
               {link('#/daily', num('🔢'), t('daily.title'), t('daily.menuSub'))}
               {link('#/quiz', <Icon name="phone" />, t('lq.title'), t('lq.menuSub'))}
