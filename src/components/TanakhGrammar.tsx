@@ -9,6 +9,7 @@
  * частям (приставки — синие, окончание — оранжевое), чтение и 🔊; основная форма, перевод и корень; разбор — плашками, которые не рвутся;
  * приставки и окончание — плашками тех же цветов, что в слове.
  */
+import { InfoMenu } from './InfoMenu';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useI18n } from '../i18n';
 import { analyze, holyName, loadMorph, type Analysis, type DayMorph, type NameNote } from '../core/morph';
@@ -171,7 +172,9 @@ export function TanakhGrammar({ verses, date, section, parse, tr }: { verses: Da
             </button>
           ))}
         </div>
-        <p className="tk-hint">{t(mode === 'tap' ? 'gm.hintTap' : 'gr.hint')}</p>
+        {/* что в разборе и откуда — в «ⓘ», не на экране (владелец, 22.12.2026) */}
+        <InfoMenu hints={[{ key: 'gr.hint' }]} />
+        {mode === 'tap' && <p className="tk-hint">{t('gm.hintTap')}</p>}
       </div>
       {verses.map((v) => {
         const key = `${v.b} ${v.c}:${v.v}`;
