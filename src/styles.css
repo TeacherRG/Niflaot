@@ -2104,6 +2104,9 @@ p.ln-hint .he{font-family:var(--f-he);font-size:18px;color:var(--ink)}
 .tk .fn{font-size:.78em;color:var(--muted)}
 .tk-sources{margin-top:18px;font-size:12.5px;color:var(--muted)}
 .tk-sources a{margin-inline-end:12px;color:var(--tchelet)}
+.tk-src-row{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.tk-src-row .tk-print{position:static}
+.tk-src-row .tk-info-list{inset-inline-start:0;inset-inline-end:auto;top:auto;bottom:calc(100% + 6px);width:min(360px,100%)}
 .tk-cycle{font-size:12.5px;color:var(--muted)}
 @media (max-width:420px){.tk-he{font-size:21px}.tk-st p.he{font-size:17px}}
 /* «В два столбца»: the translation on the left, the Hebrew on the right, verse by verse and comment by comment */

@@ -1194,6 +1194,7 @@ const ru = {
   'listen.langLabel': "Что читать вслух",
   'listen.langTr': "Перевод",
   'tanakh.info': "Как пользоваться страницей",
+  'tanakh.sourcesInfo': "Источники и лицензии",
   'listen.play': 'Слушать',
   'listen.pause': 'Пауза',
   'listen.prev': 'Предыдущая часть',

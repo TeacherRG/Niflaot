@@ -1184,6 +1184,7 @@ const de: Messages = {
   'listen.langLabel': "Was vorgelesen wird",
   'listen.langTr': "Übersetzung",
   'tanakh.info': "So nutzt du diese Seite",
+  'tanakh.sourcesInfo': "Quellen und Lizenzen",
   'listen.play': 'Abspielen',
   'listen.pause': 'Pause',
   'listen.prev': 'Vorheriger Teil',

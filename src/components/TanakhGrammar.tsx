@@ -173,8 +173,7 @@ export function TanakhGrammar({ verses, date, section, parse, tr }: { verses: Da
           ))}
         </div>
         {/* что в разборе и откуда — в «ⓘ», не на экране (владелец, 22.12.2026) */}
-        <InfoMenu hints={[{ key: 'gr.hint' }]} />
-        {mode === 'tap' && <p className="tk-hint">{t('gm.hintTap')}</p>}
+        <InfoMenu hints={mode === 'tap' ? [{ key: 'gm.hintTap' }, { key: 'gr.hint' }] : [{ key: 'gr.hint' }]} />
       </div>
       {verses.map((v) => {
         const key = `${v.b} ${v.c}:${v.v}`;
