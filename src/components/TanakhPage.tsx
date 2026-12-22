@@ -160,27 +160,35 @@ function ViewMenu({ view, setView, soon }: { view: View; setView: (v: View) => v
 
 
 /** The sources and licenses under a section, and its link to Sefaria (the link only on screen). */
-function Sources({ sec, tr }: { sec: SectionDay; tr: Tr | null }) {
+function Sources({ sec, tr, cycle }: { sec: SectionDay; tr: Tr | null; cycle?: string }) {
   const { t } = useI18n();
   const v = sec.versions;
+  const text = (
+    <>
+      {t('tanakh.sourceHe')} — {v.he?.title} ({v.he?.license}), Sefaria.{' '}
+      {t('tanakh.sourceEn')} — {v.en?.title} ({v.en?.license}), Sefaria.{' '}
+      {(v.md || v.rashi) && <>{t('tanakh.sourceComm', { title: (v.md ?? v.rashi)!.title ?? '' })} </>}
+      {v.rashiEn && <>{t('tanakh.sourceRashiEn', { title: v.rashiEn.title ?? '' })} </>}
+      {tr === 'en' && <>{t('tanakh.sourceEnMd')} </>}
+      {tr === 'ru' && <>{t('tanakh.sourceRu')} </>}
+      {tr === 'de' && <>{t('tanakh.sourceDe')} </>}
+    </>
+  );
+  // источники и лицензии — в «ⓘ» (владелец, 22.12.2026); в печати — строкой, как было
   return (
     <footer className="tk-sources">
-      <p>
-        {t('tanakh.sourceHe')} — {v.he?.title} ({v.he?.license}), Sefaria.{' '}
-        {t('tanakh.sourceEn')} — {v.en?.title} ({v.en?.license}), Sefaria.{' '}
-        {(v.md || v.rashi) && <>{t('tanakh.sourceComm', { title: (v.md ?? v.rashi)!.title ?? '' })} </>}
-        {v.rashiEn && <>{t('tanakh.sourceRashiEn', { title: v.rashiEn.title ?? '' })} </>}
-        {tr === 'en' && <>{t('tanakh.sourceEnMd')} </>}
-        {tr === 'ru' && <>{t('tanakh.sourceRu')} </>}
-        {tr === 'de' && <>{t('tanakh.sourceDe')} </>}
-      </p>
-      <p className="no-print">
+      <p className="print-only">{text}</p>
+      <div className="tk-src-row no-print">
+        <InfoMenu label="tanakh.sourcesInfo">
+          {cycle && <p>{cycle}</p>}
+          <p>{text}</p>
+        </InfoMenu>
         {sec.refs.map((r) => (
           <a key={r.url} href={r.url} target="_blank" rel="noopener">
             {t('tanakh.onSefaria')} ↗
           </a>
         ))}
-      </p>
+      </div>
     </footer>
   );
 }
@@ -660,6 +668,8 @@ export function TanakhPage({ section, date }: { section: Section; date?: string 
   const spoken = content ? tanakhLang(content, want ?? locale) : 'en';
   const isToday = day.date === today;
   // подсказки к тексту — в кнопке «ⓘ» рядом со «Слушать отрывок» (владелец, 16.12.2026: «убери это в кнопку информация»)
+  // о трёхлетнем цикле — в «ⓘ» внизу, рядом с источниками (владелец, 22.12.2026)
+  const cycleText = t(plan.annual ? 'tanakh.personalCycle' : 'tanakh.cycle', { start: civilDate(cycle[0].date, locale), end: civilDate(cycle[cycle.length - 1].date, locale), days: cycle.length });
   const hints: { key: MessageKey; dot?: boolean }[] =
     !sec || mode === 'grammar'
       ? []
@@ -837,7 +847,7 @@ export function TanakhPage({ section, date }: { section: Section; date?: string 
               </a>
             </p>
           )}
-          {sec && <Sources sec={sec} tr={tr} />}
+          {sec && <Sources sec={sec} tr={tr} cycle={cycleText} />}
           {printBoth && content?.[other] && (
             <section className="tk-print-other print-only">
               <header className="tk-head">
@@ -853,9 +863,6 @@ export function TanakhPage({ section, date }: { section: Section; date?: string 
               <Sources sec={content[other]} tr={tr} />
             </section>
           )}
-          <p className="tk-cycle no-print">
-            {t(plan.annual ? 'tanakh.personalCycle' : 'tanakh.cycle', { start: civilDate(cycle[0].date, locale), end: civilDate(cycle[cycle.length - 1].date, locale), days: cycle.length })}
-          </p>
         </article>
       </div>
       <Colophon />

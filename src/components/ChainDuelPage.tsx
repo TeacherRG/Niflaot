@@ -221,7 +221,8 @@ function ChainHome() {
       </section>
       <section className="duel-step">
         <h2>{t('duel.how')}</h2>
-        <div className="duel-ways">
+        {/* четыре способа — плитками 2 × 2 (владелец, 22.12.2026) */}
+        <div className="duel-ways cd-tiles">
           <a className="duel-way" href={learnHref}>
             <span className="duel-way-i" aria-hidden="true">🙋</span>
             <b>{t('cd.learnT')}</b>
@@ -235,7 +236,7 @@ function ChainHome() {
           <button type="button" className={'duel-way' + (two ? ' open' : '')} onClick={() => setTwo((x) => !x)} aria-expanded={two}>
             <span className="duel-way-i" aria-hidden="true">👥</span>
             <b>{t('duel.local')} ▾</b>
-            <small>{t('duel.localP')}</small>
+            <small>{t('cd.localS')}</small>
           </button>
           {two && (
             <div className="duel-names">
@@ -254,7 +255,7 @@ function ChainHome() {
             <button type="button" className="duel-way" onClick={online} disabled={busy}>
               <span className="duel-way-i" aria-hidden="true">🌐</span>
               <b>{t('duel.online')}</b>
-              <small>{t('cd.onlineP')}</small>
+              <small>{t('cd.onlineS')}</small>
               {family && <small>{t('cd.myOnline')}</small>}
             </button>
           )}
