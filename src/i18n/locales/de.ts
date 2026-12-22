@@ -1721,6 +1721,8 @@ const de: Messages = {
   'cd.soloWhole': "Die ganze Kette liegt!",
   'cd.soloBroke': "{n} von {of} gelegt",
   'cd.sum': "Glieder: {n} von {of} · Fehler: {m}",
+  'cd.statLinks': "Glieder",
+  'cd.statMiss': "Fehler: {m}",
   'cd.coinWon': "+3 Pelecoin — die ganze Kette liegt!",
   'cd.coinHad': "Pelecoin für diese Kette heute schon bekommen",
   'cd.coinHint': "Die ganze Kette mit höchstens einem Fehler — +3 Pelecoin",

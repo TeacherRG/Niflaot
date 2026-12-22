@@ -222,7 +222,7 @@ function ChainHome() {
       <section className="duel-step">
         <h2>{t('duel.how')}</h2>
         {/* четыре способа — плитками 2 × 2 (владелец, 22.12.2026) */}
-        <div className="duel-ways cd-tiles">
+        <div className="duel-ways cd-ways">
           <a className="duel-way" href={learnHref}>
             <span className="duel-way-i" aria-hidden="true">🙋</span>
             <b>{t('cd.learnT')}</b>
@@ -387,34 +387,51 @@ function Half({ v, offset, act, local, flip, sound = true, keys }: HalfProps) {
       else if (k.v.phase === 'final' && !me.again) k.act({ t: 'again' });
     }
   });
+  const name = useChainName(v.list, v.part, v.fam);
+  const initial = [...me.name.trim()][0]?.toUpperCase() ?? '?';
   return (
     <section className={'duel-half cd-half' + (flip ? ' flip' : '')}>
-      <header className="duel-bar">
-        <span className="duel-me">
-          {me.name} <b className="num duel-score">{score}</b>
+      <header className="dg-hud">
+        <span className="dg-ava" aria-hidden="true">{initial}</span>
+        <span className="dg-who">
+          <span className="dg-name">{me.name}</span>
+          <b className="num dg-score">★ {score}</b>
         </span>
         {v.phase === 'recall' && <Hearts misses={me.misses} />}
         {local && v.them && (
-          <span className="duel-other">
+          <span className="dg-other">
             {v.them.name} <b className="num">{v.them.score}</b>
           </span>
         )}
-        <span className="duel-count">{v.phase === 'show' ? t('cd.look') : v.phase === 'recall' ? t('duel.of', { i: me.n, n: v.size }) : ''}</span>
-        {live && !before && <Clock left={left} span={span} />}
+        {v.phase !== 'final' && (
+          <span className="dg-count num">
+            {v.phase === 'recall' ? (
+              <>
+                {me.n}
+                <small>/{v.size}</small>
+              </>
+            ) : (
+              <small>🔗 {v.size}</small>
+            )}
+          </span>
+        )}
+        <span className="dg-clock">{live && !before && <Clock left={left} span={span} />}</span>
       </header>
+      {v.phase !== 'final' && (
+        <p className="dg-level">
+          {name}
+          {v.phase === 'show' && !before && <b> · {t('cd.look')}</b>}
+        </p>
+      )}
       {before && (
-        <div className="duel-countdown" aria-live="polite">
+        <div className="duel-countdown dg-countdown" aria-live="polite">
           <span>{t('cd.getReady', { n: v.size })}</span>
           <b key={count} className="num">{count}</b>
         </div>
       )}
       {v.phase === 'show' && !before && v.links && (
         <>
-          <button type="button" className="btn cd-go" disabled={me.ready} onClick={() => act({ t: 'ready' })}>
-            {me.ready ? (v.them && !v.them.ready ? t('duel.waitThem') : '…') : t('cd.remembered')}
-            {keys && !me.ready && <kbd className="duel-key">{keys.label[2]}</kbd>}
-          </button>
-          <ol className="cd-links in">
+          <ol className="cd-links in dg-chain">
             {v.links.map((x, k) => (
               <li key={k}>
                 <b className="num">{k + 1}</b>
@@ -423,11 +440,15 @@ function Half({ v, offset, act, local, flip, sound = true, keys }: HalfProps) {
               </li>
             ))}
           </ol>
+          <button type="button" className="btn cd-go" disabled={me.ready} onClick={() => act({ t: 'ready' })}>
+            {me.ready ? (v.them && !v.them.ready ? t('duel.waitThem') : '…') : `${t('cd.remembered')} →`}
+            {keys && !me.ready && <kbd className="duel-key">{keys.label[2]}</kbd>}
+          </button>
         </>
       )}
       {v.phase === 'recall' && v.tiles && (
         <>
-          <ol ref={slots} className="cd-slots" aria-label={t('cd.chain')}>
+          <ol ref={slots} className="cd-slots dg-chain" aria-label={t('cd.chain')}>
             {Array.from({ length: v.size }, (_, k) => {
               const tile = me.got[k];
               return (
@@ -439,7 +460,12 @@ function Half({ v, offset, act, local, flip, sound = true, keys }: HalfProps) {
             })}
           </ol>
           {me.done ? (
-            <p className="duel-wait">{me.n >= v.size ? t('cd.doneMe') : t('cd.brokeMe')} {local || !v.them ? '' : t('duel.waitThem')}</p>
+            <p className={'duel-wait dg-done ' + (me.n >= v.size ? 'ok' : 'bad')}>
+              <span className="dg-v-i" aria-hidden="true">{me.n >= v.size ? '★' : '💡'}</span>
+              <span>
+                <b>{me.n >= v.size ? t('cd.doneMe') : t('cd.brokeMe')}</b> {local || !v.them ? '' : t('duel.waitThem')}
+              </span>
+            </p>
           ) : (
             <>
               <p className="cd-ask">{t('cd.ask', { n: me.n + 1 })}</p>
@@ -492,13 +518,13 @@ function Final({ v, act, local, sound }: { v: ChainDuelView; act: HalfProps['act
   }, [v.game]);
   const name = useChainName(v.list, v.part, v.fam);
   return (
-    <div className="duel-final">
-      <p className={'duel-cup' + (won ? ' won' : '')} aria-hidden="true">{won && whole ? '🏆' : whole ? '🔗' : '🌱'}</p>
-      <h2>{head}</h2>
-      {!them && <p className="duel-big num">{score}</p>}
-      <p className="duel-sum">
-        {t('cd.sum', { n: me.n, of: v.size, m: me.misses })}
-      </p>
+    <div className="duel-final dg-final">
+      <div className={'dg-hero' + (won ? ' won' : '')}>
+        <p className={'duel-cup' + (won ? ' won' : '')} aria-hidden="true">{won && whole ? '🏆' : whole ? '🔗' : '🌱'}</p>
+        <h2>{head}</h2>
+        {!them && <p className="duel-big num">{score}</p>}
+        <p className="dg-hero-sub">{name}</p>
+      </div>
       {them && (
         <ol className="duel-table">
           {table.map(({ s: x, mine }, k) => (
@@ -514,36 +540,65 @@ function Final({ v, act, local, sound }: { v: ChainDuelView; act: HalfProps['act
           ))}
         </ol>
       )}
-      {game && <p className={'duel-coin' + (coin === 'won' ? ' won' : '')}>🪙 {coin === 'won' ? t('cd.coinWon') : coin === 'had' ? t('cd.coinHad') : t('cd.coinHint')}</p>}
+      <ul className="dg-stats">
+        <li>
+          <b className="num">
+            {me.n}/{v.size}
+          </b>
+          <small>{t('cd.statLinks')}</small>
+        </li>
+        <li>
+          <b className="num">♥ {LIVES - me.misses}</b>
+          <small>{t('cd.statMiss', { m: me.misses })}</small>
+        </li>
+        {game && coin === 'won' && (
+          <li className="won">
+            <b className="num">🪙 +3</b>
+            <small>Pelecoin</small>
+          </li>
+        )}
+      </ul>
+      {game && !v.fam && <p className={'duel-coin' + (coin === 'won' ? ' won' : '')}>{coin === 'won' ? t('cd.coinWon') : coin === 'had' ? t('cd.coinHad') : t('cd.coinHint')}</p>}
       <div className="duel-final-btns">
         <button type="button" className="btn" disabled={me.again} onClick={() => act({ t: 'again' })}>
           {me.again ? t('duel.waitAgain') : t('duel.again')}
         </button>
-        <a className="btn ghost" href="#/chain-duel">
+        <a className="btn ghost" href="#/chain">
           {t('cd.another')}
         </a>
       </div>
       {!local && v.links && (
-        <details className="duel-log">
-          <summary>{t('cd.whole', { name })} ▾</summary>
-          <ol className="cd-links">
-            {v.links.map((x, k) => (
-              <li key={k}>
-                <b className="num">{k + 1}</b>
-                <Word v={v} he={x.he} />
-                {x.tr && <small>{x.tr}</small>}
-              </li>
-            ))}
+        <section className="dg-review">
+          <div className="dg-review-hd">
+            <h3>{t('cd.whole', { name })}</h3>
+          </div>
+          <ol className="dg-log">
+            {v.links.map((x, k) => {
+              const st = k < me.n ? 'ok' : k === me.n && !whole ? 'bad' : 'late';
+              return (
+                <li key={k} className={st}>
+                  <span className="dg-log-n num">{k + 1}</span>
+                  <div className="dg-log-b">
+                    <b>
+                      <Word v={v} he={x.he} />
+                    </b>
+                    {x.tr && <small className="dg-log-q">{x.tr}</small>}
+                  </div>
+                </li>
+              );
+            })}
           </ol>
           {v.tiles && v.decoy && (
             <p className="cd-decoys">
               {t('cd.decoys')}{' '}
               {v.tiles.filter((_, k) => v.decoy![k]).map((x, k) => (
-                <span key={k} className="he" lang="he">{x.he} </span>
+                <span key={k} className="dg-chip no">
+                  <Word v={v} he={x.he} />
+                </span>
               ))}
             </p>
           )}
-        </details>
+        </section>
       )}
     </div>
   );
