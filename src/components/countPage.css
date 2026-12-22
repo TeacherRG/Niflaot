@@ -79,3 +79,81 @@
 .ct-log-g .ct-why-btn { min-height: 0; padding: 0; }
 .facts-one { margin: 0; }
 .facts-one .fact { margin: 0; box-shadow: none; }
+
+/* ═════ новый игровой экран (владелец, 22.12.2026: «другие игры модернизируй по промту для «Правды или лжи»»):
+   HUD, полоса 8 слов, карточка-центр, клавиатура карточками, ответ и итог — как в duelPage.css (`.duel.ct`). ═════ */
+.duel.ct .ct-word.dg-card { gap: 4px; padding: 18px 16px 16px; border: 0; border-radius: 24px; background: var(--dg-card); box-shadow: var(--dg-shadow); }
+.duel.ct .ct-word.dg-card::before { content: ''; display: block; width: 44%; height: 4px; margin: -18px auto 8px; border-radius: 0 0 4px 4px; background: linear-gradient(90deg, transparent, var(--gold, #c9a227), transparent); }
+.duel.ct .ct-word .he { color: var(--dg-ink); font-size: clamp(2.2rem, 10vw, 3.4rem); }
+.duel.ct .ct-typed { min-width: 4ch; padding: 2px 14px; border: 0; border-radius: 14px; font-size: 2.1rem; color: var(--dg-ink); background: color-mix(in srgb, var(--dg-ink) 7%, transparent); box-shadow: inset 0 -3px 0 var(--dg-ink); }
+.duel.ct .ct-typed.empty { color: color-mix(in srgb, var(--dg-ink) 30%, transparent); }
+.duel.ct .ct-n { padding: 2px 14px; border-radius: 14px; color: var(--dg-gold); background: color-mix(in srgb, var(--gold, #c9a227) 16%, transparent); }
+.duel.ct .ct-word.right { box-shadow: var(--dg-shadow), 0 0 0 3px var(--dg-ok); }
+.duel.ct .ct-word.open:not(.right) { box-shadow: var(--dg-shadow), 0 0 0 3px color-mix(in srgb, var(--dg-bad) 55%, transparent); }
+.duel.ct .ct-tries { font-size: 14px; }
+
+/* the keypad: soft cards, OK — the one main button */
+.duel.ct .ct-pad { gap: 10px; max-width: 360px; }
+.duel.ct .ct-pad button { min-height: 56px; border: 0; border-radius: 16px; font-size: 1.45rem; color: var(--dg-ink); background: var(--dg-card); box-shadow: var(--dg-shadow-s); transition: transform .1s, box-shadow .15s; }
+.duel.ct .ct-pad button:active:not(:disabled) { transform: scale(.95); box-shadow: var(--dg-shadow-s); }
+@media (hover: hover) { .duel.ct .ct-pad button:hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--dg-shadow); } }
+.duel.ct .ct-pad .ct-ok { color: #fff; background: linear-gradient(160deg, color-mix(in srgb, var(--dg-ok) 72%, #fff), var(--dg-ok)); }
+
+/* the answer: a card with a coloured edge, the button last */
+.duel.ct .dg-reveal { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; justify-items: stretch; text-align: start; padding: 14px 16px; border-radius: 20px; background: var(--dg-card); box-shadow: var(--dg-shadow-s); border-inline-start: 5px solid var(--dg-ink); }
+.duel.ct .dg-reveal.ok { border-color: var(--dg-ok); background: color-mix(in srgb, var(--dg-ok) 7%, var(--dg-card)); }
+.duel.ct .dg-reveal.late { border-color: var(--muted); }
+.duel.ct .dg-reveal .dg-verdict b { font-size: 17px; }
+.duel.ct .dg-reveal .ct-eq { justify-self: start; }
+.duel.ct .dg-reveal .ct-thought { font-size: 14px; color: var(--muted); }
+.duel.ct .dg-reveal .ct-why-link { justify-self: start; }
+.duel.ct .dg-reveal .ct-them { justify-content: flex-start; }
+.duel.ct .dg-reveal > * { order: 0; }
+.duel.ct .dg-reveal > .btn { order: 1; width: 100%; min-height: 50px; }
+
+/* the end */
+.duel.ct .dg-hero .ct-record { color: var(--gold, #e0bb4c); }
+.duel.ct .dg-stats { grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); }
+.ct-log-w { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.ct-log-w .he { font-size: 1.3rem; color: var(--dg-ink); }
+.ct-log-w .num { color: var(--dg-gold); }
+.duel.ct .dg-log .ct-why-btn { min-height: 0; padding: 0; font-size: 13px; }
+.duel.ct .dg-seg { margin: 0; flex-wrap: nowrap; }
+.duel.ct .dg-seg button { min-height: 40px; }
+.duel.ct .dg-seg button:disabled { opacity: .45; cursor: default; }
+
+/* alone: the sound over the HUD only */
+.duel.ct .duel-board.solo .duel-half, .duel.ct .duel-board.online > .duel-half { gap: 12px; padding-top: 10px; }
+.duel.ct .duel-board.solo .dg-hud { padding-inline-end: 48px; }
+
+/* two on one phone — smaller */
+.duel.ct .duel-board.two .dg-level { display: none; }
+.duel.ct .duel-board.two .dg-hud { min-height: 40px; gap: 8px; }
+.duel.ct .duel-board.two .dg-ava { width: 28px; height: 28px; font-size: 14px; }
+.duel.ct .duel-board.two .dg-score { font-size: 16px; }
+.duel.ct .duel-board.two .dg-count { font-size: 17px; }
+.duel.ct .duel-board.two .dg-clock, .duel.ct .duel-board.two .dg-clock .duel-clock { width: 42px; height: 42px; }
+.duel.ct .duel-board.two .ct-word.dg-card { padding: 10px 12px; border-radius: 18px; }
+.duel.ct .duel-board.two .ct-word.dg-card::before { margin-top: -10px; }
+.duel.ct .duel-board.two .ct-word .he { font-size: clamp(1.6rem, 7vw, 2.4rem); line-height: 1.3; }
+.duel.ct .duel-board.two .ct-pad { gap: 6px; }
+.duel.ct .duel-board.two .ct-pad button { min-height: 44px; font-size: 1.2rem; }
+.duel.ct .duel-board.two .dg-progress li { height: 5px; }
+.duel.ct .duel-board.two > .duel-sound { top: 50%; left: 50%; inset-inline-end: auto; transform: translate(-50%, -50%); min-width: 40px; min-height: 40px; box-shadow: var(--dg-shadow-s); }
+@media (orientation: landscape) and (max-height: 560px), (orientation: landscape) and (min-width: 900px) { .duel.ct .duel-board.two > .duel-sound { top: 6px; transform: translateX(-50%); } }
+
+/* the start page — paper and shadows */
+.duel.ct .duel-home h1 { color: var(--dg-ink); }
+.duel.ct .duel-he { color: var(--dg-gold); }
+.duel.ct .duel-way, .duel.ct .ct-fold > summary, .duel.ct .ct-level { border: 0; border-radius: 18px; background: var(--dg-card); box-shadow: var(--dg-shadow-s); }
+.duel.ct .ct-level.on { box-shadow: var(--dg-shadow-s), 0 0 0 2px var(--dg-ink); background: color-mix(in srgb, var(--dg-ink) 6%, var(--dg-card)); }
+.duel.ct .ct-fold[open] > summary, .duel.ct .duel-way:hover:not(:disabled), .duel.ct .duel-way.open { box-shadow: var(--dg-shadow), 0 0 0 2px var(--dg-ink); }
+@media (prefers-reduced-motion: reduce) { .duel.ct .ct-pad button { transition: none; } }
+/* two on one phone: everything of a half within its half — no label, no hint line, lower keys */
+.duel.ct .duel-board.two .duel-half { gap: 6px; }
+.duel.ct .duel-board.two .ct-q, .duel.ct .duel-board.two .ct-tries { display: none; }
+.duel.ct .duel-board.two .ct-word.dg-card { gap: 0; padding: 6px 12px 8px; }
+.duel.ct .duel-board.two .ct-word.dg-card::before { display: none; }
+.duel.ct .duel-board.two .ct-typed, .duel.ct .duel-board.two .ct-n { font-size: 1.6rem; padding: 0 12px; }
+.duel.ct .duel-board.two .ct-pad button { min-height: 40px; border-radius: 12px; }
+.duel.ct .duel-board.two .dg-reveal .ct-eq { font-size: 1.1rem; }

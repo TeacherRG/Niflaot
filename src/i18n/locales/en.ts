@@ -1683,6 +1683,7 @@ const en: Messages = {
   'ct.toEnd': "Results",
   'ct.soloHead': "{r} of {n} right",
   'ct.time': "Time: {t} s",
+  'ct.timeLabel': "time",
   'ct.record': "New record!",
   'ct.words': "The words of this game",
   'ct.another': "Another level",

@@ -57,6 +57,8 @@ export function CountPage({ view, a }: { view?: string; a?: string }) {
 }
 
 const ctLang = (locale: string) => contentLang(locale) as CountLang;
+type Mark = 'ok' | 'bad' | 'late';
+const initial = (name: string) => [...name.trim()][0]?.toUpperCase() ?? '?';
 const secs = (ms: number) => (ms / 1000).toFixed(1);
 
 /* ───────── the start page ───────── */
@@ -296,6 +298,35 @@ function Half({ v, offset, act, local, flip, sound = true, keys }: HalfProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [me.right, me.misses, v.round, v.game]);
   const send = () => typed && act({ t: 'answer', v: Number(typed) });
+  // the answer opens: the mark of the round in the progress line, the points of the round, a streak of right words
+  const [marks, setMarks] = useState<Mark[]>([]);
+  const [streak, setStreak] = useState(0);
+  const [bestStreak, setBestStreak] = useState(0);
+  const [got, setGot] = useState(0);
+  const scoreAt = useRef(0);
+  const shownFor = useRef(-1);
+  useEffect(() => {
+    if (v.phase !== 'reveal' || shownFor.current === v.round) return;
+    shownFor.current = v.round;
+    const next = me.right ? streak + 1 : 0;
+    setStreak(next);
+    setBestStreak((b) => Math.max(b, next));
+    setGot(me.score - scoreAt.current);
+    scoreAt.current = me.score;
+    setMarks((m) => {
+      const x = [...m];
+      x[v.round] = me.right ? 'ok' : me.last !== undefined || me.misses ? 'bad' : 'late';
+      return x;
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [v.phase, v.round]);
+  useEffect(() => {
+    setMarks([]);
+    setStreak(0);
+    setBestStreak(0);
+    scoreAt.current = 0;
+    shownFor.current = -1;
+  }, [v.game]);
   // solo at a computer: the number from the keyboard
   const keyState = useRef({ v, typed, done, before });
   keyState.current = { v, typed, done, before };
@@ -323,27 +354,53 @@ function Half({ v, offset, act, local, flip, sound = true, keys }: HalfProps) {
 
   return (
     <section className={'duel-half ct-half' + (flip ? ' flip' : '')}>
-      <header className="duel-bar">
-        <span className="duel-me">
-          {me.name} <b className="num duel-score">{score}</b>
+      <header className="dg-hud">
+        <span className="dg-ava" aria-hidden="true">{initial(me.name)}</span>
+        <span className="dg-who">
+          <span className="dg-name">{me.name}</span>
+          <b className="num dg-score">★ {score}</b>
         </span>
+        {streak >= 2 && v.phase !== 'final' && (
+          <span className="dg-streak" key={streak} title={t('duel.streak', { n: streak })}>
+            🔥 {streak}
+          </span>
+        )}
         {local && v.others[0] && (
-          <span className="duel-other">
+          <span className="dg-other">
             {v.others[0].name} <b className="num">{v.others[0].score}</b>
           </span>
         )}
-        <span className="duel-count">{v.phase === 'final' ? '' : t('duel.of', { i: v.round + 1, n: v.rounds })}</span>
-        {v.phase === 'count' && !before && <Clock left={left} span={span} />}
+        {v.phase !== 'final' && (
+          <span className="dg-count num">
+            {v.round + 1}
+            <small>/{v.rounds}</small>
+          </span>
+        )}
+        {v.phase === 'count' && !before && (
+          <span className="dg-clock">
+            <Clock left={left} span={span} />
+          </span>
+        )}
       </header>
+      {v.phase !== 'final' && (
+        <>
+          <p className="dg-level">{t(`ct.lv${v.level}` as 'ct.lv1')}</p>
+          <ol className="dg-progress" aria-hidden="true">
+            {Array.from({ length: v.rounds }, (_, k) => (
+              <li key={k} className={marks[k] ?? (k === v.round ? 'now' : '')} />
+            ))}
+          </ol>
+        </>
+      )}
       {before && (
-        <div className="duel-countdown" aria-live="polite">
+        <div className="duel-countdown dg-countdown" aria-live="polite">
           <span>{t('ct.getReady', { n: v.round + 1 })}</span>
           <b key={count} className="num">{count}</b>
         </div>
       )}
       {(v.phase === 'count' && !before) || v.phase === 'reveal' ? (
         <>
-          <div ref={box} className={'ct-word' + (v.phase === 'reveal' ? ' open' : '') + (me.right ? ' right' : '')}>
+          <div ref={box} className={'ct-word dg-card' + (v.phase === 'reveal' ? ' open' : '') + (me.right ? ' right' : '')}>
             <span className="ct-q">{t('ct.q')}</span>
             <b className="he" lang="he">{w.d}</b>
             <small>«{w.g[lang]}»</small>
@@ -364,11 +421,11 @@ function Half({ v, offset, act, local, flip, sound = true, keys }: HalfProps) {
                 <Keypad value={typed} set={setTyped} onOk={send} />
               </>
             ))}
-          {v.phase === 'reveal' && <Reveal v={v} act={act} local={local} />}
+          {v.phase === 'reveal' && <Reveal v={v} act={act} local={local} got={got} />}
         </>
       ) : null}
       {v.phase === 'count' && !before && !local && <LetterValues />}
-      {v.phase === 'final' && <Final v={v} act={act} local={local} sound={sound} />}
+      {v.phase === 'final' && <Final v={v} act={act} local={local} sound={sound} best={bestStreak} />}
     </section>
   );
 }
@@ -406,16 +463,19 @@ function WhyLink({ id, className }: { id: string; className?: string }) {
 }
 
 /** After the word: its number, the equality of the lesson and what it teaches; «Next». */
-function Reveal({ v, act, local }: { v: CountView; act: HalfProps['act']; local?: boolean }) {
+function Reveal({ v, act, local, got }: { v: CountView; act: HalfProps['act']; local?: boolean; got: number }) {
   const { t, locale } = useI18n();
   const lang = ctLang(locale);
   const w = COUNT_WORDS[v.word];
   const me = v.me!;
   const last = v.round + 1 >= v.rounds;
   return (
-    <div className="ct-reveal">
-      <p className={'ct-verdict' + (me.right ? ' ok' : ' bad')}>
-        {me.right ? t('ct.rightMe', { s: secs(me.ms ?? 0) }) : me.last !== undefined ? t('ct.wrongMe', { v: me.last, n: w.n }) : t('ct.lateMe', { n: w.n })}
+    <div className={'ct-reveal dg-reveal ' + (me.right ? 'ok' : me.last !== undefined ? 'bad' : 'late')} aria-live="polite">
+      <p className="dg-verdict">
+        <span className="dg-v-i" aria-hidden="true">{me.right ? '★' : me.last !== undefined ? '💡' : '⏱'}</span>
+        <b>{me.right ? t('ct.rightMe', { s: secs(me.ms ?? 0) }) : me.last !== undefined ? t('ct.wrongMe', { v: me.last, n: w.n }) : t('ct.lateMe', { n: w.n })}</b>
+        {me.right && got > 0 && <span className="dg-pts num">+{got}</span>}
+        {!me.right && <small>{t('duel.encourage')}</small>}
       </p>
       {!local && (
         <>
@@ -433,14 +493,14 @@ function Reveal({ v, act, local }: { v: CountView; act: HalfProps['act']; local?
           ))}
         </ul>
       )}
-      <button type="button" className="btn" disabled={me.next} onClick={() => act({ t: 'next', r: v.round })}>
-        {me.next ? t('duel.waitThem') : last ? t('ct.toEnd') : t('ct.next')}
+      <button type="button" className="btn dg-next" disabled={me.next} onClick={() => act({ t: 'next', r: v.round })}>
+        {me.next ? t('duel.waitThem') : last ? t('ct.toEnd') : `${t('ct.next')} →`}
       </button>
     </div>
   );
 }
 
-function Final({ v, act, local, sound }: { v: CountView; act: HalfProps['act']; local?: boolean; sound?: boolean }) {
+function Final({ v, act, local, sound, best }: { v: CountView; act: HalfProps['act']; local?: boolean; sound?: boolean; best: number }) {
   const { t, locale } = useI18n();
   const lang = ctLang(locale);
   const adults = useMode() === 'adults';
@@ -451,12 +511,22 @@ function Final({ v, act, local, sound }: { v: CountView; act: HalfProps['act']; 
   const won = !them || me.score >= table[0].s.score;
   const right = me.total;
   const time = (me.log ?? []).reduce((a, ms) => a + (ms >= 0 ? ms : roundMs(v.level)), 0);
-  const head = !them ? t('ct.soloHead', { r: right, n: v.rounds }) : tie ? t('duel.draw') : t('duel.win', { name: table[0].s.name });
+  const good = right >= Math.ceil(v.rounds * 0.75);
+  const head = !them
+    ? right === v.rounds
+      ? t('duel.perfect')
+      : good
+        ? t('duel.great')
+        : right >= v.rounds / 2
+          ? t('duel.good')
+          : t('duel.keepGoing')
+    : tie
+      ? t('duel.draw')
+      : t('duel.win', { name: table[0].s.name });
   const score = useRunning(me.score);
   // the record alone, and +3 Pelecoin from 6 of 8 right — once a day for each level; on one phone — the lower half
   const [record, setRecord] = useState(false);
   const game = useGame();
-  const good = right >= Math.ceil(v.rounds * 0.75);
   const [coin, setCoin] = useState<'won' | 'had' | null>(null);
   const done = useRef(-1);
   useEffect(() => {
@@ -468,12 +538,21 @@ function Final({ v, act, local, sound }: { v: CountView; act: HalfProps['act']; 
     if (!still()) celebrate(right === v.rounds ? 'grand' : good ? 'big' : 'small', adults);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [v.game]);
+  const [only, setOnly] = useState(false);
+  const words = (v.words ?? []).map((k, i) => ({ w: COUNT_WORDS[k], ms: me.log?.[i] ?? -1, i }));
+  const mistakes = words.filter((x) => x.ms < 0).length;
+  const shown = words.filter((x) => !only || x.ms < 0);
   return (
-    <div className="duel-final">
-      <p className={'duel-cup' + (won ? ' won' : '')} aria-hidden="true">{won && good ? '🏆' : good ? '⭐' : '🌱'}</p>
-      <h2>{head}</h2>
-      {!them && <p className="duel-big num">{score}</p>}
-      {!them && <p className="duel-sum">{t('ct.time', { t: secs(time) })}{record && <b className="ct-record"> · {t('ct.record')}</b>}</p>}
+    <div className="duel-final dg-final">
+      <div className={'dg-hero' + (won ? ' won' : '')}>
+        <p className={'duel-cup' + (won ? ' won' : '')} aria-hidden="true">{!them ? (good ? '🏆' : right >= v.rounds / 2 ? '⭐' : '🌱') : tie ? '🤝' : won ? '🏆' : '🤝'}</p>
+        <h2>{head}</h2>
+        {!them && <p className="duel-big num">{score}</p>}
+        <p className="dg-hero-sub">
+          {t(`ct.lv${v.level}` as 'ct.lv1')}
+          {record && <b className="ct-record"> · {t('ct.record')}</b>}
+        </p>
+      </div>
       {them && (
         <ol className="duel-table">
           {table.map(({ s: x, mine }, k) => (
@@ -489,7 +568,31 @@ function Final({ v, act, local, sound }: { v: CountView; act: HalfProps['act']; 
           ))}
         </ol>
       )}
-      {game && !local && <p className={'duel-coin' + (coin === 'won' ? ' won' : '')}>🪙 {coin === 'won' ? t('ct.coinWon') : coin === 'had' ? t('ct.coinHad') : t('ct.coinHint')}</p>}
+      <ul className="dg-stats">
+        <li>
+          <b className="num">
+            {right}/{v.rounds}
+          </b>
+          <small>{t('duel.rightsShort')}</small>
+        </li>
+        <li>
+          <b className="num">
+            {Math.round(time / 1000)} {t('ct.sec')}
+          </b>
+          <small>{t('ct.timeLabel')}</small>
+        </li>
+        <li>
+          <b className="num">🔥 {best}</b>
+          <small>{t('duel.bestStreak')}</small>
+        </li>
+        {game && coin === 'won' && (
+          <li className="won">
+            <b className="num">🪙 +3</b>
+            <small>Pelecoin</small>
+          </li>
+        )}
+      </ul>
+      {game && !local && <p className={'duel-coin' + (coin === 'won' ? ' won' : '')}>{coin === 'won' ? t('ct.coinWon') : coin === 'had' ? t('ct.coinHad') : t('ct.coinHint')}</p>}
       <div className="duel-final-btns">
         <button type="button" className="btn" disabled={me.again} onClick={() => act({ t: 'again' })}>
           {me.again ? t('duel.waitAgain') : t('duel.again')}
@@ -499,23 +602,41 @@ function Final({ v, act, local, sound }: { v: CountView; act: HalfProps['act']; 
         </a>
       </div>
       {!local && v.words && (
-        <details className="duel-log" open={!them}>
-          <summary>{t('ct.words')} ▾</summary>
-          <ol className="ct-log">
-            {v.words.map((k, i) => {
-              const w = COUNT_WORDS[k];
-              const ms = me.log?.[i] ?? -1;
-              return (
+        <section className="dg-review">
+          <div className="dg-review-hd">
+            <h3>{t('ct.words')}</h3>
+            <div className="seg dg-seg" role="group">
+              <button type="button" className={only ? '' : 'on'} aria-pressed={!only} onClick={() => setOnly(false)}>
+                {t('duel.all')}
+              </button>
+              <button type="button" className={only ? 'on' : ''} aria-pressed={only} onClick={() => setOnly(true)} disabled={!mistakes}>
+                {t('duel.mistakes', { n: mistakes })}
+              </button>
+            </div>
+          </div>
+          {only && !mistakes ? (
+            <p className="duel-note">{t('duel.noMistakes')}</p>
+          ) : (
+            <ol className="dg-log">
+              {shown.map(({ w, ms, i }) => (
                 <li key={i} className={ms >= 0 ? 'ok' : 'bad'}>
-                  <span className="he" lang="he">{w.d}</span>
-                  <b className="num">{w.n}</b>
-                  <small>{ms >= 0 ? `✓ ${secs(ms)} ${t('ct.sec')}` : '✗'}</small>
-                  <span className="ct-log-g">«{w.g[lang]}» · <WhyLink id={w.f} /></span>
+                  <span className="dg-log-n num">{i + 1}</span>
+                  <div className="dg-log-b">
+                    <span className="ct-log-w">
+                      <b className="he" lang="he">{w.d}</b>
+                      <b className="num">= {w.n}</b>
+                    </span>
+                    <span className="dg-log-q">«{w.g[lang]}»</span>
+                    <span className="dg-log-a">
+                      <span className={'dg-chip ' + (ms >= 0 ? 'yes' : 'no')}>{ms >= 0 ? `✓ ${secs(ms)} ${t('ct.sec')}` : '✗'}</span>
+                      <WhyLink id={w.f} />
+                    </span>
+                  </div>
                 </li>
-              );
-            })}
-          </ol>
-        </details>
+              ))}
+            </ol>
+          )}
+        </section>
       )}
     </div>
   );

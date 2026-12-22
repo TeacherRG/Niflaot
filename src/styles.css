@@ -6767,3 +6767,66 @@ html.tabbed .page-listen{bottom:calc(72px + var(--sab, 0px))}
 /* «Моя семья»: одному или с друзьями */
 .ch-my-go{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
 .ch-my-go small{flex-basis:100%;color:var(--muted);font-size:13px}
+
+/* ═════ Единый игровой вид ежедневных игр (владелец, 22.12.2026: «другие игры модернизируй дизайн по промту для «Правды или лжи»»):
+   «Слово дня», «Четвёрки», «Лестница», Zip, «Лоскуты», «Тающий стих», «Цепочка» (учить) — та же семья, что `.duel.tf` (duelPage.css):
+   пергамент, полночно-синий, золото; шапка игры — карточкой-HUD с тенью вместо черты; кнопки-инструменты — круглые; клавиши и плитки —
+   мягкие карточки без «ступеньки»; экран победы (`WinHero`, все игры) — синий «герой» и плитки итога карточками.
+   Правила, поля и логика игр не меняются — только вид. ═════ */
+:is(.wd-play, .grp-play, .wl-play, .zip-play, .ml-play, .ch-play) {
+  --dg-paper: color-mix(in srgb, var(--gold, #c9a227) 10%, var(--plain, #fff));
+  --dg-ink: var(--tchelet-deep);
+  --dg-card: var(--plain, #fff);
+  --dg-shadow: 0 1px 2px rgb(20 26 51 / .07), 0 10px 28px rgb(20 26 51 / .09);
+  --dg-shadow-s: 0 1px 2px rgb(20 26 51 / .06), 0 4px 12px rgb(20 26 51 / .06);
+}
+html:not([data-bg]):has(:is(.wd-play, .grp-play, .wl-play, .zip-play, .ml-play, .ch-play)) body { background: linear-gradient(180deg, color-mix(in srgb, var(--gold, #c9a227) 10%, var(--plain, #fff)), var(--plain, #fff) 75%); }
+
+/* the HUD: the game's own line as a card, the time bar inside it */
+:is(.wd-play, .grp-play, .wl-play, .zip-play, .ml-play, .ch-play) .wd-hd { margin-top: 2px; padding: 8px 10px 10px 14px; border: 0; border-radius: 18px; background: var(--dg-card); box-shadow: var(--dg-shadow-s); }
+:is(.wd-play, .grp-play, .wl-play, .zip-play, .ml-play, .ch-play) .wd-h1 { color: var(--dg-ink); }
+:is(.wd-play, .grp-play, .wl-play, .zip-play, .ml-play, .ch-play) .wd-no { color: var(--dg-ink); background: color-mix(in srgb, var(--dg-ink) 9%, transparent); }
+:is(.wd-play, .grp-play, .wl-play, .zip-play, .ml-play, .ch-play) .wd-clockbar { inset-inline: 14px; bottom: 4px; height: 4px; background: color-mix(in srgb, var(--dg-ink) 9%, transparent); }
+:is(.wd-play, .grp-play, .wl-play, .zip-play, .ml-play, .ch-play) .wd-help { border: 0; border-radius: 50%; background: color-mix(in srgb, var(--dg-ink) 7%, var(--dg-card)); color: var(--dg-ink); box-shadow: none; transition: transform .1s, background-color .2s; }
+:is(.wd-play, .grp-play, .wl-play, .zip-play, .ml-play, .ch-play) .wd-help:hover { background: color-mix(in srgb, var(--dg-ink) 13%, var(--dg-card)); }
+:is(.wd-play, .grp-play, .wl-play, .zip-play, .ml-play, .ch-play) .wd-help:active { transform: scale(.93); }
+
+/* keys and tiles: soft cards */
+:is(.wd-play, .wl-play) .wd-key { border: 0; border-radius: 11px; background: var(--dg-card); color: var(--dg-ink); box-shadow: var(--dg-shadow-s); }
+:is(.wd-play, .wl-play) .wd-key:active { transform: scale(.94); box-shadow: var(--dg-shadow-s); }
+:is(.wd-play, .wl-play) .wd-key.enter { color: #fff; background: linear-gradient(160deg, color-mix(in srgb, var(--dg-ink) 70%, #fff), var(--dg-ink)); box-shadow: var(--dg-shadow-s); }
+.grp-play .grp-tile { border: 0; border-radius: 14px; background: var(--dg-card); box-shadow: var(--dg-shadow-s); color: var(--dg-ink); transition: transform .12s, box-shadow .2s, background-color .2s; }
+.grp-play .grp-tile.on { color: #fff; background: linear-gradient(160deg, color-mix(in srgb, var(--dg-ink) 70%, #fff), var(--dg-ink)); box-shadow: var(--dg-shadow); }
+.grp-play .grp-tile.on :is(small, .grp-tr) { color: rgb(255 255 255 / .82); }
+.grp-play .grp-tile:active:not(:disabled) { transform: scale(.95); }
+.grp-play .grp-solved { border-radius: 14px; box-shadow: var(--dg-shadow-s); }
+:is(.ml-play, .ch-play) .ml-tile, :is(.ml-play, .ch-play) .ml-key { border: 0; background: var(--dg-card); color: var(--dg-ink); box-shadow: var(--dg-shadow-s); }
+:is(.ml-play, .ch-play) .ml-tile:active, :is(.ml-play, .ch-play) .ml-key:active { transform: scale(.95); }
+.wl-play button.wl-tile { border: 0; background: var(--dg-card); box-shadow: var(--dg-shadow-s); }
+@media (hover: hover) {
+  :is(.wd-play, .wl-play) .wd-key:hover, .grp-play .grp-tile:hover:not(:disabled), :is(.ml-play, .ch-play) :is(.ml-tile, .ml-key):hover { box-shadow: var(--dg-shadow); }
+}
+@media (prefers-reduced-motion: reduce) { :is(.wd-play, .grp-play, .wl-play, .zip-play, .ml-play, .ch-play) .wd-help, .grp-play .grp-tile { transition: none; } }
+
+/* the win screen of every game (WinHero): the blue «hero» card, the tiles — cards */
+.gw { position: relative; padding: 18px 14px 16px; border-radius: 24px; color: #fff; background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--tchelet-deep) 75%, #fff) 0%, var(--tchelet-deep) 45%, var(--night, #141a33) 100%); box-shadow: 0 1px 2px rgb(20 26 51 / .07), 0 10px 28px rgb(20 26 51 / .12); }
+.gw.perfect, .gw.won { background: radial-gradient(90% 70% at 50% 0%, color-mix(in srgb, var(--gold, #c9a227) 50%, transparent) 0%, transparent 60%), radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--tchelet-deep) 75%, #fff) 0%, var(--tchelet-deep) 45%, var(--night, #141a33) 100%); }
+.gw .gw-title { color: #fff; }
+.gw .gw-sub { color: rgb(255 255 255 / .8); }
+.gw .gw-tiles { gap: 8px; }
+.gw .gw-tile { border: 0; border-radius: 16px; background: rgb(255 255 255 / .1); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .14); }
+.gw .gw-tile b { color: #fff; }
+.gw .gw-tile small { color: rgb(255 255 255 / .72); }
+.gw .gw-tile.coins { background: color-mix(in srgb, var(--gold, #c9a227) 26%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold, #c9a227) 60%, transparent); }
+.gw .gw-tile.coins b { color: var(--gold-2, #f0d78c); }
+.gw .gw-record { color: var(--night, #141a33); }
+.gw .gw-dare { box-shadow: 0 4px 14px rgb(0 0 0 / .25); }
+.gw .gw-dare { color: var(--night, #141a33); background: linear-gradient(160deg, var(--gold-2, #f0d78c), var(--gold, #c9a227)); }
+/* the HUD card must not be wider than the phone: the inner padding comes out of the line, not on top of it */
+:is(.wd-play, .grp-play, .wl-play, .zip-play, .ml-play, .ch-play) .wd-hd { padding: 6px 6px 9px 10px; min-width: 0; }
+:is(.wd-play, .grp-play, .wl-play, .zip-play, .ml-play, .ch-play) .wd-hd > * { min-width: 0; }
+@media (max-width: 400px) { :is(.wd-play, .grp-play, .wl-play, .zip-play, .ml-play, .ch-play) .wd-hd { padding-inline: 8px 4px; column-gap: 4px; } }
+/* «Четвёрки»: a long translation does not widen its column past the phone (was: tiles up to 387 px on a 360 px screen) */
+.grp-board{grid-template-columns:repeat(4,minmax(0,1fr))}
+.grp-board .grp-tile{min-width:0;overflow:hidden}
+.grp-board .grp-tile small{max-width:100%;overflow-wrap:anywhere}
