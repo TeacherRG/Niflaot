@@ -1085,6 +1085,7 @@ const ru = {
   'memo.tabMemo': 'Memo-игра',
   'memo.tileName': 'Memo — найди пару',
   'memo.tileSub': 'Пары урока главы {p}',
+  'memo.inLesson': 'Читать в уроке «{t}» →',
   'memo.tabsLabel': 'Игры урока',
   'memo.title': 'Memo: найди пару',
   'memo.goal': 'Цель: найти пары «картинка — слова Торы» и узнать, что увидел в этих словах Бааль ґа-Турим.',

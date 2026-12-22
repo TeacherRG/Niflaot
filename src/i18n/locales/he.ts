@@ -1061,6 +1061,7 @@ const he: Partial<Messages> = {
   'memo.tabMemo': "משחק הזיכרון",
   'memo.tileName': 'זיכרון — מצאו זוג',
   'memo.tileSub': 'זוגות מהשיעור של פרשת {p}',
+  'memo.inLesson': 'לקרוא בשיעור ״{t}״ ←',
   'memo.tabsLabel': "משחקי השיעור",
   'memo.title': "משחק זיכרון: מצאו את הזוג",
   'memo.goal': "המטרה: להתאים כל תמונה למילות התורה שלה ולגלות מה ראה בהן בעל הטורים.",

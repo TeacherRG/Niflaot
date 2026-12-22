@@ -1075,6 +1075,7 @@ const de: Messages = {
   'memo.tabMemo': 'Memo-Spiel',
   'memo.tileName': 'Memo — finde das Paar',
   'memo.tileSub': 'Paare aus der Lektion zu {p}',
+  'memo.inLesson': 'In der Lektion «{t}» lesen →',
   'memo.tabsLabel': 'Spiele der Lektion',
   'memo.title': 'Memo: Finde das Paar',
   'memo.goal': 'Ziel: Finde zu jedem Bild seine Worte der Tora und entdecke, was der Baal HaTurim darin gesehen hat.',
