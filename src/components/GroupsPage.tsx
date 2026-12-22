@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { AllGamesLink } from './GamesList';
 import { useI18n } from '../i18n';
 import type { MessageKey } from '../i18n/locales/ru';
 import { TopBar } from './TopBar';
@@ -235,6 +236,7 @@ export function GroupsPage() {
         <FocusGame active={!played.done} />
         {/* шапка игры одной строкой — как в «Слове дня» (владелец, 15.12.2026: «сделай так же редизайн Четвёрок») */}
         <header className="wd-hd grp-hd">
+          <AllGamesLink icon />
           <h1 className="wd-h1">
             {t('grp.title')} <span className="wd-no">{t('grp.no', { n })}</span>
           </h1>

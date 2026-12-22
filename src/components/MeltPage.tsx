@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { AllGamesLink } from './GamesList';
 import { Learned } from './Learned';
 import { WinHero } from './GameWin';
 import { useI18n } from '../i18n';
@@ -249,6 +250,7 @@ function Home({ store, setStore }: { store: MeltStore; setStore: (s: MeltStore) 
       <TopBar title={t('ml.title')} />
       <div className="wrap zip ml">
         <header className="tk-head">
+          <AllGamesLink />
           <h1>
             {t('ml.title')}{' '}
             <span className="he" lang="he" dir="rtl">

@@ -4,6 +4,7 @@ import { todayIso } from '../core/habit';
 import { chanukahNow } from '../core/chanukah';
 import { gameStreak, STREAK_GAMES, type GameStreak } from '../core/gameStreak';
 
+import { LESSONS, PARSHIOT, weekParsha } from '../lessons';
 import type { GameHebrew } from './GameKit';
 
 /** `need` — the Hebrew a game needs (a badge on «Игры»; владелец, 10.12.2026: «значки — знаем иврит, не знаем иврит») */
@@ -11,7 +12,7 @@ export type GameItem = { href: string; name: string; he: string; icon: string; s
 
 /** The games of the site with today's line each — the «Игры» tile of the home pages and the «Игры» page (#/games). */
 export function useGames(): GameItem[] {
-  const { t } = useI18n();
+  const { t, locale, ui } = useI18n();
   const read = (k: string) => {
     try {
       return localStorage.getItem(k);
@@ -28,6 +29,10 @@ export function useGames(): GameItem[] {
   const wl = ladderTile(read(LADDER_TILE_KEY), today);
   const ml = meltTile(read(MELT_TILE_KEY), today);
   const chn = chainTile(read(CHAIN_TILE_KEY), today);
+  // Memo-игра урока главы недели (владелец, 22.12.2026: «игру мемо поставь на страницу игр»); нет Memo у главы — последняя с Memo
+  const wp = weekParsha(today);
+  const memoLesson = LESSONS.find((l) => l.parsha === wp && l.memo) ?? [...LESSONS].reverse().find((l) => l.memo);
+  const memoParsha = memoLesson ? PARSHIOT[memoLesson.parsha] : undefined;
   const ch = chanukahNow();
   // the candles lit this evening: tonight's (before the evening) or now's; the eighth day — all eight
   const candles = ch ? (ch.kind === 'day8' ? 8 : ch.kind === 'until' ? 0 : ch.n) : 0;
@@ -53,6 +58,11 @@ export function useGames(): GameItem[] {
     { href: '#/ladder', name: t('wl.title'), he: 'סֻלַּם מִלִּים', icon: '🪜', sub: t(wl.today ? (wl.won ? 'home.wlWon' : 'home.wlLost') : 'home.wlNew'), done: wl.today, menorah: null, need: 'reads' },
     { href: '#/melt', name: t('ml.title'), he: 'בְּעַל פֶּה', icon: '📜', sub: ml.due ? t('home.mlDue', { n: ml.due }) : ml.learned ? t('home.mlDone', { n: ml.learned }) : t('home.mlNew'), done: ml.today && !ml.due, menorah: null, need: 'letters' },
     { href: '#/chain', name: t('ch.title'), he: 'שַׁרְשֶׁרֶת', icon: '🔗', sub: chn.due ? t('home.chDue', { n: chn.due }) : chn.learned ? t('home.chDone', { n: chn.learned }) : t('home.chNew'), done: chn.today && !chn.due, menorah: null, need: 'letters' },
+    ...(memoLesson && memoParsha
+      ? [{ href: `#/${memoLesson.slug}/memo`, name: t('memo.tileName'), he: 'זִכָּרוֹן', icon: '🃏', sub: t('memo.tileSub', { p: ui === 'he' ? memoParsha.he : ((memoParsha.name as Record<string, string>)[locale] ?? memoParsha.name.ru) }), done: false, menorah: null, need: 'none' as GameHebrew }]
+      : []),
+    // «Слово — картинка» — плиткой, как другие игры (владелец, 22.12.2026: «переведи в плитку игру угадай картинку»)
+    { href: '#/pics', name: t('pic.title'), he: 'מִלָּה וּתְמוּנָה', icon: '🖼️', sub: t('pic.menuSub'), done: false, menorah: null, need: 'none' },
     // «Морфемная змейка» из «Шорашим» (владелец, 16.12.2026: «змейка — плитку в разделе игр»): открывает вкладку и сразу игру
     { href: '#/lashon/snake', name: t('snk.title'), he: 'נָחָשׁ', icon: '🐍', sub: t('snk.tileSub'), done: false, menorah: null, need: 'letters' },
   ];
@@ -96,3 +106,20 @@ export function MiniMenorah({ n }: { n: number }) {
   );
 }
 
+
+/**
+ * «← Все игры» над названием игры — на страницах игр (владелец, 22.12.2026: «над словом Цепочка — кнопка игры и переход на
+ * страницу игры; и так в других»). `icon` — круглая кнопка 🎲 в шапке одноэкранной игры (там нет места над названием).
+ */
+export function AllGamesLink({ icon }: { icon?: boolean }) {
+  const { t } = useI18n();
+  return icon ? (
+    <a className="wd-help all-games-i" href="#/games" aria-label={t('games.all')} title={t('games.all')}>
+      <span aria-hidden="true">🎲</span>
+    </a>
+  ) : (
+    <a className="all-games" href="#/games">
+      <span aria-hidden="true">←</span> {t('games.all')}
+    </a>
+  );
+}

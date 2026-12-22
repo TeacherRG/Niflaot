@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { AllGamesLink } from './GamesList';
 import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
 import { Colophon } from './Colophon';
@@ -310,6 +311,7 @@ export function WordDayPage() {
       <div className={`wrap zip wd${done ? ' wd-over' : ' wd-play'}`}>
         <FocusGame active={!done} />
         <header className="wd-hd">
+          <AllGamesLink icon />
           <h1 className="wd-h1">
             {t('wd.title')} <span className="wd-no">{t('grp.no', { n })}</span>
           </h1>

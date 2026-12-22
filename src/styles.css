@@ -6830,3 +6830,56 @@ html:not([data-bg]):has(:is(.wd-play, .grp-play, .wl-play, .zip-play, .ml-play, 
 .grp-board{grid-template-columns:repeat(4,minmax(0,1fr))}
 .grp-board .grp-tile{min-width:0;overflow:hidden}
 .grp-board .grp-tile small{max-width:100%;overflow-wrap:anywhere}
+
+/* ═════ Memo-игра — в общем игровом виде (владелец, 22.12.2026: «игру мемо поставь на страницу игр согласно общему дизайну игр»):
+   пергамент, игра — карточкой с тенью, шаги — мягкими карточками, строка счёта — HUD-полосой, экран победы — общий `WinHero`. ═════ */
+.memo-g {
+  --dg-ink: var(--tchelet-deep);
+  --dg-card: var(--plain, #fff);
+  --dg-shadow: 0 1px 2px rgb(20 26 51 / .07), 0 10px 28px rgb(20 26 51 / .09);
+  --dg-shadow-s: 0 1px 2px rgb(20 26 51 / .06), 0 4px 12px rgb(20 26 51 / .06);
+}
+html:not([data-bg]):has(.memo-g) body { background: linear-gradient(180deg, color-mix(in srgb, var(--gold, #c9a227) 10%, var(--plain, #fff)), var(--plain, #fff) 75%); }
+.memo-g .memo-page-head h1 { color: var(--dg-ink); }
+.memo-g .memo { border: 0; border-radius: 22px; background: var(--dg-card); box-shadow: var(--dg-shadow); padding: 20px 16px 22px; }
+.memo-g .memo-head h2 { color: var(--dg-ink); }
+.memo-g .memo-step { border: 0; border-radius: 16px; background: var(--dg-card); box-shadow: var(--dg-shadow-s); }
+.memo-g .memo-step:hover { box-shadow: var(--dg-shadow); }
+.memo-g .memo-step-n { background: linear-gradient(135deg, var(--tchelet), var(--tchelet-deep)); }
+.memo-g .memo-stats { gap: 6px; margin-bottom: 14px; padding: 6px 6px 6px 14px; border-radius: 18px; background: var(--dg-card); box-shadow: var(--dg-shadow-s); color: var(--dg-ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+.memo-g .memo-stats > span { padding: 4px 8px; }
+.memo-g .memo-stats .btn { margin-inline-start: auto; }
+.memo-g .mc-back, .memo-g .mc-face { border-radius: 12px; }
+.memo-g .mc:not(:disabled) .mc-back { box-shadow: inset 0 0 0 4px #1F3A72, inset 0 0 0 5px var(--gold-2), 0 3px 10px rgb(20 26 51 / .18); }
+.memo-g .mc-face { box-shadow: var(--dg-shadow-s); }
+.memo-g .memo-legend li, .memo-g .memo-review li { border: 0; border-radius: 12px; background: var(--dg-card); box-shadow: var(--dg-shadow-s); }
+.memo-g .memo-legend li.found { background: var(--ok-soft); }
+.memo-g .memo-example { border-radius: 16px; }
+.memo-g .memo-end .gw { width: 100%; max-width: 620px; }
+@media (max-width: 400px) {
+  .memo-g .memo { padding: 16px 10px 18px; border-radius: 18px; }
+  .memo-g .memo-stats { padding-inline-start: 8px; font-size: 13px; }
+}
+
+/* «← Все игры» над названием игры (владелец, 22.12.2026) и 🎲 в шапке одноэкранной игры */
+.all-games{display:inline-flex;align-items:center;gap:6px;min-height:36px;margin:10px 0 0;padding:6px 14px;border-radius:999px;background:var(--plain,#fff);color:var(--tchelet-deep);font-size:14px;font-weight:700;text-decoration:none;box-shadow:0 1px 2px rgb(20 26 51 / .06),0 4px 12px rgb(20 26 51 / .06);position:relative}
+.all-games::before{content:'';position:absolute;inset:-4px 0}
+.all-games:hover{color:var(--tchelet)}
+.all-games + h1, .all-games + .memo-page-head, .all-games + header{margin-top:6px}
+.all-games-i{display:grid;place-items:center;text-decoration:none;font-size:17px;margin-inline-end:2px}
+
+/* Плитка «Игры» на главной: название — ссылка на игру, остальная плитка — «Все игры» (владелец, 22.12.2026) */
+.g-split{position:relative}
+.g-split .g-all{position:absolute;inset:0;z-index:0;border-radius:inherit}
+.g-split .g-all:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.g-split .g-name{position:relative;z-index:1;align-self:flex-start;color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;text-decoration-color:rgb(255 255 255 / .55)}
+.g-split .g-name::before{content:'';position:absolute;inset:-8px -6px}
+.g-split .g-name:hover{text-decoration-color:currentColor}
+.g-split:hover .a-tile-t{text-decoration:underline}
+@media (max-width:430px){
+  .wd-hd:has(.all-games-i) .wd-h1 .wd-no{display:none}
+  .wd-hd .all-games-i{width:36px;height:36px;font-size:15px}
+}
+/* тексты плитки «Игры» не ловят нажатие — оно доходит до «Все игры»; ловит только название игры */
+.g-split > :not(.g-all){pointer-events:none}
+.g-split .g-name{pointer-events:auto}

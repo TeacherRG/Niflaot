@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { AllGamesLink } from './GamesList';
 import { useI18n } from '../i18n';
 import type { Lesson, MemoData } from '../lessons/types';
 import { TopBar } from './TopBar';
@@ -18,8 +19,9 @@ export function MemoPage({ lesson, memo, at }: { lesson: Lesson; memo: MemoData;
   return (
     <>
       <TopBar title={text.title} />
-      <div className="wrap">
+      <div className="wrap memo-g">
         {textLocale !== locale && <div className="fallback-note">{t('catalog.fallback')}</div>}
+        <AllGamesLink />
         <div className="memo-page-head">
           <div className="heb gold-text">{lesson.hebrewTitle}</div>
           <h1>{text.title}</h1>

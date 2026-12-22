@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { AllGamesLink } from './GamesList';
 import { useI18n } from '../i18n';
 import type { MessageKey } from '../i18n/locales/ru';
 import { TopBar } from './TopBar';
@@ -139,6 +140,7 @@ export function BookGroupsPage() {
       <TopBar title={t('bg.title')} />
       <div className="wrap zip grp bg">
         <header className="tk-head">
+          <AllGamesLink />
           <h1>
             {t('bg.title')}{' '}
             <span className="he" lang="he">

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { AllGamesLink } from './GamesList';
 import { WinHero } from './GameWin';
 import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
@@ -50,6 +51,7 @@ export function PicWordsPage() {
       <TopBar title={t('pic.title')} />
       <div className="wrap tw pw">
         <header className="tk-head">
+          <AllGamesLink />
           <h1>
             {t('pic.title')}{' '}
             <span className="he" lang="he">
