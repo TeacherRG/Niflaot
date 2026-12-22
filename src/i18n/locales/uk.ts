@@ -1087,6 +1087,7 @@ const uk: Partial<Messages> = {
   'memo.tabMemo': 'Memo-гра',
   'memo.tileName': 'Memo — знайди пару',
   'memo.tileSub': 'Пари уроку глави {p}',
+  'memo.inLesson': 'Читати в уроці «{t}» →',
   'memo.tabsLabel': 'Ігри уроку',
   'memo.title': 'Memo: знайди пару',
   'memo.goal': 'Мета: знайти пари «картинка — слова Тори» і дізнатися, що побачив у цих словах Бааль га-Турім.',

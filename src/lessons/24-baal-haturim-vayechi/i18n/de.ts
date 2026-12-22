@@ -83,6 +83,7 @@ const de: LessonText = {
     'שבועות השנה': '„die Wochen des Jahres“',
     'ימי המבול': '„die Tage der Sintflut“',
     'בנימין זאב יטרף': '„Binjamin ist ein reißender Wolf“',
+    'בבקר יאכל עד ולערב יחלק': '„am Morgen frisst er die Beute, und am Abend verteilt er“',
     'ואלהים פקד יפקד אתכם': '„und G-tt wird sich eurer gewiss annehmen“',
     'פקוד': '„pakod“ — „sich annehmen, gedenken“; und „fehlen“',
     'ב': 'der Buchstabe Bet, 2',
@@ -400,7 +401,7 @@ const de: LessonText = {
       {
         title: 'Sonne und Mond',
         caption: 'Die Sonne und eine Mondsichel',
-        verse: '„Binjamin ist ein reißender Wolf“',
+        verse: '„am Morgen frisst er die Beute, und am Abend verteilt er“',
         quote: 'Die ersten Buchstaben nach den Namen — 365, wie die Tage der Sonne; die letzten Buchstaben der Segen — 354, wie die Tage des Mondes.',
         explain: 'Zähl die ersten Buchstaben der Wörter nach den Namen der Stämme zusammen — du bekommst 365; die letzten Buchstaben der Segen — 354. Solange Sonne und Mond scheinen, bleibt das Volk Israel ein Volk.',
         moral: 'Das Volk Israel ist ewig, wie die Lichter am Himmel.',

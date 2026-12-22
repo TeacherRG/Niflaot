@@ -8,6 +8,7 @@ import { SOURCES, sourceLabel } from '../sources';
 import { HebrewRuns } from './Hebrew';
 import { Icon, Sheet } from './ui';
 import { WinHero } from './GameWin';
+import { dailyEntries } from '../core/turimDaily';
 import { EASY, usePairsGame, type Card } from '../core/usePairsGame';
 
 /**
@@ -15,10 +16,25 @@ import { EASY, usePairsGame, type Card } from '../core/usePairsGame';
  * board every picture of the game is explained («Что на картинках»); a found pair opens its explanation.
  */
 
+/**
+ * Where in our lesson this comment is read: the riddle of «Читать» that quotes it (`#/<slug>/read/N`), else the day of
+ * «по дням» (`#/<slug>/day/N`), else the lesson to read.
+ */
+function lessonPlace(lesson: Lesson, source: string): string {
+  const base = `#/${lesson.slug}`;
+  const id = (q: string) => q.split(':')[0];
+  const ri = lesson.riddles.findIndex((r) => r.quotes?.some((sec) => sec.some((q) => id(q) === source)));
+  if (ri >= 0) return `${base}/read/${ri + 1}`;
+  const di = dailyEntries(lesson).findIndex((d) => d.quotes?.some((q) => id(q) === source) || (d.memo !== undefined && lesson.memo?.items[d.memo]?.source === source));
+  if (di >= 0) return `${base}/day/${Math.floor(di / 2) + 1}`;
+  return `${base}/read`;
+}
+
 /** One comment explained: picture, the Torah words, the commentary, «Знаете ли вы?», the numbers, «Чему это учит?». */
-export function MemoInfo({ item, text, n, img, here }: { item: MemoItem; text: MemoItemText; n: number; img?: string; here?: boolean }) {
-  const { t, locale } = useI18n();
+export function MemoInfo({ item, text, n, img, here, lesson }: { item: MemoItem; text: MemoItemText; n: number; img?: string; here?: boolean; lesson: Lesson }) {
+  const { t, locale, pick } = useI18n();
   const src = SOURCES[item.source];
+  const lessonTitle = pick(lesson.texts).value.title;
   return (
     <div className={`mi${here ? ' here' : ''}`} id={here !== undefined ? `memo-pair-${n}` : undefined}>
       <div className="mi-top">
@@ -36,11 +52,11 @@ export function MemoInfo({ item, text, n, img, here }: { item: MemoItem; text: M
           {displayNames(item.quote)}
         </p>
         <p className="mi-quote-tr">{text.quote}</p>
-        {src && (
-          <a className="mi-src" href={src.url} target="_blank" rel="noopener">
-            {sourceLabel(src, locale).title}
-          </a>
-        )}
+        {/* ссылка — на наш урок, где разобран этот комментарий, а не на Sefaria (владелец, 22.12.2026) */}
+        <a className="mi-src" href={lessonPlace(lesson, item.source)}>
+          {t('memo.inLesson', { t: lessonTitle })}
+          {src && <small> · {sourceLabel(src, locale).title}</small>}
+        </a>
       </div>
       <div className="mi-block">
         <h4>{t('memo.know')}</h4>
@@ -250,7 +266,7 @@ export function Memo({ lesson, memo, text, at }: { lesson: Lesson; memo: MemoDat
         <>
           <div className="memo-study">
             {memo.items.map((it, k) => (
-              <MemoInfo key={k} item={it} text={text.items[k]} n={k + 1} img={images[k]} here={at === k + 1} />
+              <MemoInfo key={k} lesson={lesson} item={it} text={text.items[k]} n={k + 1} img={images[k]} here={at === k + 1} />
             ))}
           </div>
           <div className="memo-links">
@@ -352,7 +368,7 @@ export function Memo({ lesson, memo, text, at }: { lesson: Lesson; memo: MemoDat
       <Sheet open={shown !== null} onClose={closeInfo} title={t('memo.found')} closeLabel={t('menu.close')}>
         {shown !== null && (
           <>
-            <MemoInfo item={memo.items[shown]} text={text.items[shown]} n={shown + 1} img={images[shown]} />
+            <MemoInfo lesson={lesson} item={memo.items[shown]} text={text.items[shown]} n={shown + 1} img={images[shown]} />
             <button className="btn memo-next" data-autofocus onClick={closeInfo}>
               {found.length === pairs.length ? t('memo.finish') : t('memo.next')} →
             </button>

@@ -1075,6 +1075,7 @@ const en: Messages = {
   'memo.tabMemo': 'Memo game',
   'memo.tileName': 'Memo — find the pair',
   'memo.tileSub': 'Pairs from the lesson of {p}',
+  'memo.inLesson': 'Read in the lesson «{t}» →',
   'memo.tabsLabel': 'Games of the lesson',
   'memo.title': 'Memo: find the pair',
   'memo.goal': 'Goal: match each picture with its Torah words and discover what the Baal HaTurim saw in them.',
