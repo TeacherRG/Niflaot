@@ -32,7 +32,9 @@ from pathlib import Path
 BASE = 'https://storage.googleapis.com/sefaria-export/json/'
 OUT = Path(__file__).resolve().parent.parent / 'src' / 'sources' / 'sefaria.json'
 
-TANAKH_HE = 'Hebrew/Tanach with Text Only.json'
+# стихи Танаха — всегда с огласовками (владелец, 22.12.2026: «все стихи Торы должны быть огласованы»; 08.12.2026: «везде Тора
+# с огласовками»): «Tanach with Nikkud», без знаков кантилляции. Прежние стихи («Tanach with Text Only») огласованы
+# scripts/vocalize-sources.py; правило сторожит check-lessons.ts
 TANAKH_NIKKUD = 'Hebrew/Tanach with Nikkud.json'
 TANAKH_EN = 'English/The Holy Scriptures A New Translation JPS 1917.json'
 TORAH_RU = 'English/Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru].json'
@@ -790,20 +792,31 @@ def daf_index(daf):  # '61a' → 120 (Sefaria Talmud arrays start at 1a)
 MARKS = '\u0591-\u05C7'
 HOLY = re.compile(r'^[והבכלמש]*אלה(ים|יכם|יכן|ינו|יך|יו|יה|יהם|י)$')
 
+def letter_at(w, k):
+    """where the k-th letter (from 0) of a word stands in it — its vowel points come after it"""
+    seen = -1
+    for j, ch in enumerate(w):
+        if '\u05D0' <= ch <= '\u05EA':
+            seen += 1
+            if seen == k:
+                return j
+    return len(w)
+
 def respect_names(s):
-    """יהוה → ה׳; אלהים and its forms → אלקים (also with vowel points); «ה׳ צבאות» → «ה׳ צב-אות».
-    «אלהי זהב» (an idol) is left as is."""
+    """יהוה → ה׳; אלהים and its forms → אלקים; «ה׳ צבאות» → «ה׳ צב-אות». In a verse with vowel points the points stay:
+    לַיהוָה → לַה׳ (the prefix as written), אֱלֹהִים → אֱלֹקִים, צְבָאוֹת → צְבָ-אוֹת. «אלהי זהב» (an idol) is left as is."""
     # words joined by a maqaf (U+05BE, inside MARKS) are separate words: «דִּי־הֲוָה» is not the Name
     words = re.split(r'([^א-ת' + MARKS + r'׳״]+|\u05BE)', s)
     for i, w in enumerate(words):
         plain = re.sub('[' + MARKS + ']', '', w)
         if re.fullmatch('[והבכלמש]*יהוה', plain):  # the Name, perhaps with a prefix — not «ירמיהוה…» glued in a scan
-            words[i] = plain.replace('יהוה', 'ה׳')
+            # the prefix stays as written; so does the end of the verse (׃ — it is inside MARKS)
+            words[i] = w[:letter_at(w, len(plain) - 4)] + 'ה׳' + ('׃' if w.endswith('׃') else '')
         elif plain == 'צבאות' and i >= 2 and (
             re.sub('[' + MARKS + ']', '', words[i - 2]) in ('ה׳', 'בה׳', 'לה׳', 'אלקי', 'אלהי')
             or (re.sub('[' + MARKS + ']', '', words[i - 2]) in ('ה', 'בה', 'לה') and words[i - 1].startswith("'"))):
             # «ה׳ צבאות» — the Name Tzevaot is written with a hyphen
-            words[i] = 'צב-אות'
+            words[i] = w[:letter_at(w, 2)] + '-' + w[letter_at(w, 2):]
         elif HOLY.match(plain) and not (plain.endswith('אלהי') and i + 2 < len(words) and re.sub('[' + MARKS + ']', '', words[i + 2]) == 'זהב'):
             # replace the ה of אלה… with ק, keeping vowel points
             pos = plain.index('אלה') + 2
@@ -845,8 +858,10 @@ def clean(s, lang, names=True):
     s = re.sub(r'\s+', ' ', s).strip()
     if lang == 'he' and names:
         s = respect_names(s)
-        # the Name Adnut, marked in the Tanach text with a joiner (א‍דני): written with a hyphen, like ה׳
-        s = s.replace('א\u200dדני', 'אד-ני')
+        # the Name Adnut, marked in the Tanach text with a joiner (א‍דני): written with a hyphen, like ה׳ —
+        # with vowel points too (אֲדֹ-נָי); a joiner left anywhere else is not a letter and goes
+        s = re.sub('(א[' + MARKS + ']*)\u200d([' + MARKS + ']*ד[' + MARKS + ']*)(?=נ)', r'\1\2-', s)
+        s = s.replace('\u200d', '')
     if lang == 'ru':
         s = re.sub(r'\bБог(а|у|ом|е)?\b', lambda m: 'Б-г' + (m.group(1) or ''), s)
         s = re.sub(r'\bГосподь\b', 'Г-сподь', s)
@@ -874,7 +889,7 @@ def tanakh_or_talmud(book, sec, a, b):
         ru_d = None
         de_d = load(folder + BAVLI_DE)
     else:
-        he_d, en_d = load(folder + TANAKH_HE), load(folder + TANAKH_EN)
+        he_d, en_d = load(folder + TANAKH_NIKKUD), load(folder + TANAKH_EN)
         pick = lambda d: d['text'][sec - 1][a - 1:b]
         ru_d = load(folder + TORAH_RU) if kind == 'Torah' else None
         de_f = TORAH_DE if kind == 'Torah' else BOOK_DE.get(book, BERNFELD_DE)
@@ -981,8 +996,6 @@ if __name__ == '__main__':
             he, en, ru, de, versions, t_ru, t_en, t_de, ref_parts = [], [], [], [], {}, [], [], [], []
             for (book, sec, a, b) in pieces:
                 kind, ru_name, he_d, en_d, ru_d, de_d, pick = tanakh_or_talmud(book, sec, a, b)
-                if sid.startswith('torah-'):  # «по дням»: стих с огласовками, как на странице Невиим и Ктувим
-                    he_d = load(BOOK[book][0] + TANAKH_NIKKUD)
                 he += pick(he_d); en += pick(en_d)
                 if ru_d is not None: ru += pick(ru_d)
                 if de is not None:
