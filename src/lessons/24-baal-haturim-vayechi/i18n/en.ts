@@ -83,6 +83,7 @@ const en: LessonText = {
     'שבועות השנה': '“the weeks of the year”',
     'ימי המבול': '“the days of the Flood”',
     'בנימין זאב יטרף': '“Binyamin is a ravenous wolf”',
+    'בבקר יאכל עד ולערב יחלק': '“in the morning he devours the prey, and in the evening he divides”',
     'ואלהים פקד יפקד אתכם': '“and G-d will surely remember you”',
     'פקוד': '“pakod” — “to remember”; and “to be lacking”',
     'ב': 'the letter bet, 2',
@@ -400,7 +401,7 @@ const en: LessonText = {
       {
         title: 'The sun and the moon',
         caption: 'The sun and a crescent moon',
-        verse: '“Binyamin is a ravenous wolf”',
+        verse: '“in the morning he devours the prey, and in the evening he divides”',
         quote: 'The first letters after the names — 365, like the days of the sun; the last letters of the blessings — 354, like the days of the moon.',
         explain: 'Add up the first letters of the words after the tribes’ names — you get 365; the last letters of the blessings — 354. As long as the sun and moon shine, the people of Israel will remain a nation.',
         moral: 'The people of Israel are eternal, like the lights of heaven.',
