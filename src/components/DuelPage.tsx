@@ -10,6 +10,9 @@ import { localToday } from '../core/tanakh';
 import { celebrate, feedback, flash, sfx, still } from '../core/fx';
 import { REACTIONS, localView, validCode, type DuelView, type SeatView } from '../core/duel';
 import type { QuizDeck } from '../core/quizGame';
+import { LESSON_GROUPS } from '../lessons';
+import { lessonArt } from '../core/art';
+import { memoHasColor, memoImages } from '../core/memo';
 import type { DeckInfo, DeckKind } from '../core/quizDecks';
 import { createDuel, duelOnline, duelPlayer, duelSet, loadDeck, loadDuelDecks, LOCAL_PIDS, rememberDuelName, saveDuelSet, useDuelRoom, useLocalDuel } from '../core/liveDuel';
 import { Bubble, Clock, contentLang, Invite, Lobby, KEYS_LEFT, KEYS_RIGHT, type Keys, SoundToggle, useKeys, useNow, useRunning, watchSides } from './DuelParts';
@@ -31,7 +34,7 @@ export function DuelPage({ view, variant }: { view?: string; variant?: string })
   return (
     <>
       <TopBar title={t('duel.title')} />
-      <main className="duel">
+      <main className="duel tf">
         {!view ? (
           <DuelHome />
         ) : view === 'solo' || view === 'local' ? (
@@ -61,6 +64,19 @@ const short = (title: string) => {
 /** the share of right answers that earns Pelecoin: 8 of 10 */
 const WIN_SHARE = 0.8;
 const Text = ({ s }: { s: string }) => <HebrewRuns text={s} />;
+/** The pictures of a Torah deck: the lessons' heroes and the colour Memo sets of the portion — a picture per statement
+ *  (the redesign, owner 22.12.2026: «историческая иллюстрация»); other themes — none. */
+function deckArt(deck?: string): { src: string; framed?: boolean }[] {
+  const g = deck?.startsWith('torah-') ? LESSON_GROUPS.find((x) => x.id === deck.slice(6)) : undefined;
+  if (!g) return [];
+  const ls = [...g.lessons, ...g.rebbe];
+  const pics: { src: string; framed?: boolean }[] = ls.flatMap((l) => lessonArt(l, 'hero') ?? []).map((src) => ({ src }));
+  // Memo pictures carry a white frame with captions (portion, number, ©) — the card shows the picture inside it
+  for (const l of ls) if (memoHasColor(l)) pics.push(...memoImages(l).map((src) => ({ src, framed: true })));
+  return pics;
+}
+type Mark = 'ok' | 'bad' | 'late';
+const initial = (name: string) => [...name.trim()][0]?.toUpperCase() ?? '?';
 
 /* ───────── the start page: questions and the way to play ───────── */
 
@@ -230,6 +246,9 @@ function Half({ v, offset, act, local, flip, sound = true, keys }: HalfProps) {
   const card = useRef<HTMLDivElement>(null);
   const [picked, setPicked] = useState<{ i: number; v: boolean } | null>(null);
   const [streak, setStreak] = useState(0);
+  const [best, setBest] = useState(0);
+  const [marks, setMarks] = useState<Mark[]>([]);
+  const art = useMemo(() => deckArt(v.deck), [v.deck]);
   const say = (fx: Parameters<typeof sfx>[0]) => sound && sfx(fx);
 
   // the countdown before a statement: a tick a second, «go» when it opens
@@ -262,13 +281,23 @@ function Half({ v, offset, act, local, flip, sound = true, keys }: HalfProps) {
     const right = me.pick === v.reveal.t;
     const next = right ? streak + 1 : 0;
     setStreak(next);
+    setBest((b) => Math.max(b, next));
+    setMarks((m) => {
+      const x = [...m];
+      x[v.i] = me.pick === undefined ? 'late' : right ? 'ok' : 'bad';
+      return x;
+    });
     if (me.pick !== undefined && sound) feedback(right ? (next >= 3 ? 'combo' : 'right') : 'wrong', next, card.current);
     else if (me.pick !== undefined) flash(card.current, right ? 'right' : 'wrong');
     if (right) markStudied();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [v.phase, v.i, v.reveal, me.pick]);
   // a new game — the streak from nothing
-  useEffect(() => setStreak(0), [v.game]);
+  useEffect(() => {
+    setStreak(0);
+    setBest(0);
+    setMarks([]);
+  }, [v.game]);
 
   const answer = (x: boolean) => {
     setPicked({ i: v.i, v: x });
@@ -289,40 +318,59 @@ function Half({ v, offset, act, local, flip, sound = true, keys }: HalfProps) {
     else if (k.v.phase === 'final' && !k.v.me!.again) k.act({ t: 'again' });
   });
 
+  const reveal = v.phase === 'reveal';
+  const pic = art.length ? art[v.i % art.length] : undefined;
+  const asking = (v.phase === 'question' && !before) || reveal;
   return (
     <section className={'duel-half' + (flip ? ' flip' : '')}>
-      <header className="duel-bar">
-        <span className="duel-me">
-          {me.name} <b className="num duel-score">{score}</b>
+      {/* the HUD: who, score, streak — and the question / total and the clock */}
+      <header className="dg-hud">
+        <span className="dg-ava" aria-hidden="true">{initial(me.name)}</span>
+        <span className="dg-who">
+          <span className="dg-name">{me.name}</span>
+          <b className="num dg-score">★ {score}</b>
         </span>
         {streak >= 2 && v.phase !== 'final' && (
-          <span className="duel-streak" key={streak}>
-            🔥 {t('duel.streak', { n: streak })}
+          <span className="dg-streak" key={streak} title={t('duel.streak', { n: streak })}>
+            🔥 <b className="num">{streak}</b>
           </span>
         )}
         {local && v.them && (
-          <span className="duel-other">
+          <span className="dg-other">
             {v.them.name} <b className="num">{v.them.score}</b>
           </span>
         )}
-        <span className="duel-count">{t('duel.of', { i: v.i + 1, n: v.n })}</span>
-        {v.phase === 'question' && !before && st && <Clock left={left} span={span} />}
+        {v.phase !== 'final' && v.n > 0 && (
+          <span className="dg-count num" aria-label={t('duel.of', { i: v.i + 1, n: v.n })}>
+            {v.i + 1}
+            <small>/{v.n}</small>
+          </span>
+        )}
+        <span className="dg-clock">{v.phase === 'question' && !before && st && <Clock left={left} span={span} />}</span>
       </header>
-      {v.n > 0 && v.phase !== 'final' && (
-        <div className="duel-dots-row" aria-hidden="true">
-          {Array.from({ length: v.n }, (_, k) => (
-            <i key={k} className={k < v.i ? 'past' : k === v.i ? 'now' : ''} />
-          ))}
-        </div>
+      {v.phase !== 'final' && v.n > 0 && (
+        <>
+          {!local && <p className="dg-level">{v.title}</p>}
+          <ol className="dg-progress" aria-hidden="true">
+            {Array.from({ length: v.n }, (_, k) => (
+              <li key={k} className={marks[k] ?? (k === v.i ? 'now' : '')} />
+            ))}
+          </ol>
+        </>
       )}
       {st && v.phase !== 'final' && (
         before ? (
-          <div className="duel-countdown" aria-live="polite">
+          <div className="duel-countdown dg-countdown" aria-live="polite">
             <span>{t('duel.getReady')}</span>
             <b key={count} className="num">{count}</b>
           </div>
         ) : (
-          <div ref={card} key={`${v.game}:${v.i}`} className={'duel-card in' + (v.phase === 'reveal' ? (mine === undefined ? ' late' : mine === truth ? ' ok' : ' bad') : '') + (v.phase === 'question' && secs <= 5 && !me.done ? ' hurry' : '')}>
+          <div ref={card} key={`${v.game}:${v.i}`} className={'duel-card in dg-card' + (reveal ? (mine === undefined ? ' late' : mine === truth ? ' ok' : ' bad') : '') + (v.phase === 'question' && secs <= 5 && !me.done ? ' hurry' : '')}>
+            {pic && (
+              <div className={'dg-art' + (pic.framed ? ' framed' : '')}>
+                <img src={pic.src} alt="" loading="lazy" decoding="async" />
+              </div>
+            )}
             <p className="duel-q">
               <Text s={st.q} />
             </p>
@@ -338,27 +386,29 @@ function Half({ v, offset, act, local, flip, sound = true, keys }: HalfProps) {
             )}
             <p className="duel-o">
               <Text s={st.o} />
-              {v.phase === 'reveal' && truth !== undefined && <span className={'duel-stamp ' + (truth ? 'yes' : 'no')}>{truth ? t('duel.true') : t('duel.false')}</span>}
             </p>
-            {v.phase === 'reveal' && !!me.got && <span className="duel-fly num">+{me.got}</span>}
+            {reveal && !!me.got && <span className="duel-fly num">+{me.got}</span>}
           </div>
         )
       )}
-      {v.phase === 'question' && !before && (
-        <div className="duel-buttons">
-          <button type="button" className={'duel-tf yes' + (mine === true ? ' chosen' : mine === false ? ' dim' : '')} disabled={mine !== undefined} onClick={() => answer(true)}>
-            ✓ {t('duel.true')}
-            {keys && <kbd className="duel-key">{keys.label[0]}</kbd>}
-          </button>
-          <button type="button" className={'duel-tf no' + (mine === false ? ' chosen' : mine === true ? ' dim' : '')} disabled={mine !== undefined} onClick={() => answer(false)}>
-            ✗ {t('duel.false')}
-            {keys && <kbd className="duel-key">{keys.label[1]}</kbd>}
-          </button>
-          {mine !== undefined && <p className="duel-wait">{local || !v.them ? t('duel.answeredMe') : t('duel.waitThem')}</p>}
+      {asking && (
+        <div className={'duel-buttons' + (reveal ? ' shown' : '')}>
+          {[true, false].map((x, k) => {
+            const state = reveal ? (x === truth ? ' correct' : mine === x ? ' wrong' : ' dim') : mine === x ? ' chosen' : mine !== undefined ? ' dim' : '';
+            return (
+              <button key={k} type="button" className={'duel-tf ' + (x ? 'yes' : 'no') + state} disabled={mine !== undefined || reveal} aria-pressed={mine === x} onClick={() => answer(x)}>
+                <span className="dg-tf-i" aria-hidden="true">{x ? '✓' : '✗'}</span>
+                <span className="dg-tf-t">{x ? t('duel.true') : t('duel.false')}</span>
+                {reveal && mine === x && <small className="dg-tf-you">{t('duel.yourPick')}</small>}
+                {keys && !reveal && <kbd className="duel-key">{keys.label[k]}</kbd>}
+              </button>
+            );
+          })}
+          {v.phase === 'question' && mine !== undefined && <p className="duel-wait">{local || !v.them ? t('duel.answeredMe') : t('duel.waitThem')}</p>}
         </div>
       )}
-      {v.phase === 'reveal' && v.reveal && <Reveal v={v} act={act} me={me} />}
-      {v.phase === 'final' && <Final v={v} act={act} local={local} sound={sound} />}
+      {reveal && v.reveal && <Reveal v={v} act={act} me={me} />}
+      {v.phase === 'final' && <Final v={v} act={act} local={local} sound={sound} best={best} />}
       {keys && v.phase !== 'final' && <p className="duel-keys">{t('duel.keys', { t: keys.label[0], f: keys.label[1], n: keys.label[2] })}</p>}
     </section>
   );
@@ -367,11 +417,15 @@ function Half({ v, offset, act, local, flip, sound = true, keys }: HalfProps) {
 function Reveal({ v, act, me }: { v: DuelView; act: HalfProps['act']; me: SeatView }) {
   const { t } = useI18n();
   const r = v.reveal!;
-  const right = me.pick === r.t;
+  const late = me.pick === undefined;
+  const right = !late && me.pick === r.t;
   return (
-    <div className={'duel-reveal ' + (me.pick === undefined ? 'late' : right ? 'ok' : 'bad')}>
-      <p className="duel-verdict">
-        <b>{me.pick === undefined ? t('duel.late') : right ? t('duel.right') : t('duel.wrong')}</b>
+    <div className={'duel-reveal dg-reveal ' + (late ? 'late' : right ? 'ok' : 'bad')} aria-live="polite">
+      <p className="dg-verdict">
+        <span className="dg-v-i" aria-hidden="true">{late ? '⏱' : right ? '★' : '💡'}</span>
+        <b>{late ? t('duel.late') : right ? t('duel.right') : t('duel.wrong')}</b>
+        {right && !!me.got && <span className="dg-pts num">+{me.got}</span>}
+        {!right && <small>{t('duel.encourage')}</small>}
       </p>
       {!r.t && (
         <p className="duel-truth">
@@ -383,14 +437,14 @@ function Reveal({ v, act, me }: { v: DuelView; act: HalfProps['act']; me: SeatVi
           <Text s={r.ex} />
         </p>
       )}
-      <button type="button" className="btn" disabled={me.ready} onClick={() => act({ t: 'next', i: v.i })}>
-        {me.ready ? t('duel.waitNext') : t('duel.next')}
+      <button type="button" className="btn dg-next" disabled={me.ready} onClick={() => act({ t: 'next', i: v.i })}>
+        {me.ready ? t('duel.waitNext') : `${t('duel.next')} →`}
       </button>
     </div>
   );
 }
 
-function Final({ v, act, local, sound }: { v: DuelView; act: HalfProps['act']; local?: boolean; sound?: boolean }) {
+function Final({ v, act, local, sound, best }: { v: DuelView; act: HalfProps['act']; local?: boolean; sound?: boolean; best: number }) {
   const { t } = useI18n();
   const adults = useMode() === 'adults';
   const me = v.me!;
@@ -401,8 +455,9 @@ function Final({ v, act, local, sound }: { v: DuelView; act: HalfProps['act']; l
   const top = table[0];
   const tie = table.length > 1 && table[1].s.score === top.s.score;
   const won = !them || me.score >= top.s.score;
-  const head = !them ? t('duel.soloScore', { n: me.score }) : tie ? t('duel.draw') : t('duel.win', { name: top.s.name });
+  const head = !them ? (rights === v.n ? t('duel.perfect') : rights >= Math.ceil(v.n * WIN_SHARE) ? t('duel.great') : rights >= v.n / 2 ? t('duel.good') : t('duel.keepGoing')) : tie ? t('duel.draw') : t('duel.win', { name: top.s.name });
   const score = useRunning(me.score);
+  const pct = v.n ? Math.round((rights / v.n) * 100) : 0;
   // 8 of 10 and more — +3 Pelecoin, one per theme a day (owner, 16.12.2026); on one phone — the lower half takes it
   const game = useGame();
   const good = rights >= Math.ceil(v.n * WIN_SHARE);
@@ -422,13 +477,19 @@ function Final({ v, act, local, sound }: { v: DuelView; act: HalfProps['act']; l
     if (!still()) celebrate(great ? 'grand' : rights >= v.n / 2 ? 'big' : 'small', adults);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [v.game]);
+  const [only, setOnly] = useState(false);
+  const mistakes = v.log?.filter((x) => x.me !== x.t).length ?? 0;
+  const log = (v.log ?? []).map((x, k) => ({ x, k })).filter(({ x }) => !only || x.me !== x.t);
   return (
-    <div className="duel-final">
-      <p className={'duel-cup' + (won ? ' won' : '')} aria-hidden="true">{!them ? '🏆' : tie ? '🤝' : won ? '🏆' : '🤝'}</p>
-      <h2>{head}</h2>
-      {them ? (
-        // two: a small table — who, points, right answers; the winner first, «you» marked (owner, 16.12.2026: the big
-        // number under «X wins!» was the loser's own score — read as the winner's)
+    <div className="duel-final dg-final">
+      <div className={'dg-hero' + (won ? ' won' : '')}>
+        <p className={'duel-cup' + (won ? ' won' : '')} aria-hidden="true">{!them ? (good ? '🏆' : rights >= v.n / 2 ? '⭐' : '🌱') : tie ? '🤝' : won ? '🏆' : '🤝'}</p>
+        <h2>{head}</h2>
+        {!them && <p className="duel-big num">{score}</p>}
+        {!them && <p className="dg-hero-sub">{v.title}</p>}
+      </div>
+      {them && (
+        // two and more: a small table — who, points, right answers; the winner first, «you» marked (owner, 16.12.2026)
         <ol className="duel-table">
           {table.map(({ s: x, r, mine }, k) => (
             <li key={k} className={(mine ? 'mine' : '') + (k === 0 && !tie ? ' top' : '')}>
@@ -442,15 +503,32 @@ function Final({ v, act, local, sound }: { v: DuelView; act: HalfProps['act']; l
             </li>
           ))}
         </ol>
-      ) : (
-        <>
-          <p className="duel-big num">{score}</p>
-          <p className="duel-sum">{t('duel.rights', { n: rights, of: v.n })}</p>
-        </>
       )}
+      <ul className="dg-stats">
+        <li>
+          <b className="num">{pct}%</b>
+          <small>{t('duel.accuracy')}</small>
+        </li>
+        <li>
+          <b className="num">
+            {rights}/{v.n}
+          </b>
+          <small>{t('duel.rightsShort')}</small>
+        </li>
+        <li>
+          <b className="num">🔥 {best}</b>
+          <small>{t('duel.bestStreak')}</small>
+        </li>
+        {game && coin === 'won' && (
+          <li className="won">
+            <b className="num">🪙 +3</b>
+            <small>Pelecoin</small>
+          </li>
+        )}
+      </ul>
       {game && (
         <p className={'duel-coin' + (coin === 'won' ? ' won' : '')}>
-          🪙 {coin === 'won' ? t('duel.coinWon', { n: Math.ceil(v.n * WIN_SHARE), of: v.n }) : coin === 'had' ? t('duel.coinHad') : t('duel.coinHint', { n: Math.ceil(v.n * WIN_SHARE), of: v.n })}
+          {coin === 'won' ? t('duel.coinWon', { n: Math.ceil(v.n * WIN_SHARE), of: v.n }) : coin === 'had' ? t('duel.coinHad') : t('duel.coinHint', { n: Math.ceil(v.n * WIN_SHARE), of: v.n })}
         </p>
       )}
       <div className="duel-final-btns">
@@ -462,21 +540,56 @@ function Final({ v, act, local, sound }: { v: DuelView; act: HalfProps['act']; l
         </a>
       </div>
       {!local && v.log && (
-        <details className="duel-log">
-          <summary>{t('duel.log')} ▾</summary>
-          <ol>
-            {v.log.map((x, k) => (
-              <li key={k}>
-                <Text s={x.q} /> — <b><Text s={x.o} /></b>{' '}
-                <span className={x.t ? 'yes' : 'no'}>{x.t ? t('duel.true') : t('duel.false')}</span>{' '}
-                <span aria-label={t('duel.you')}>{x.me === undefined ? '—' : x.me === x.t ? '✓' : '✗'}</span>
-                {v.others.map((o, j) => (
-                  <span key={j}> · {o.name} {x.oth[j] === undefined ? '—' : x.oth[j] === x.t ? '✓' : '✗'}</span>
-                ))}
-              </li>
-            ))}
-          </ol>
-        </details>
+        <section className="dg-review">
+          <div className="dg-review-hd">
+            <h3>{t('duel.review')}</h3>
+            <div className="seg dg-seg" role="group">
+              <button type="button" className={only ? '' : 'on'} aria-pressed={!only} onClick={() => setOnly(false)}>
+                {t('duel.all')}
+              </button>
+              <button type="button" className={only ? 'on' : ''} aria-pressed={only} onClick={() => setOnly(true)} disabled={!mistakes}>
+                {t('duel.mistakes', { n: mistakes })}
+              </button>
+            </div>
+          </div>
+          {only && !mistakes ? (
+            <p className="duel-note">{t('duel.noMistakes')}</p>
+          ) : (
+            <ol className="dg-log">
+              {log.map(({ x, k }) => {
+                const st: Mark = x.me === undefined ? 'late' : x.me === x.t ? 'ok' : 'bad';
+                return (
+                  <li key={k} className={st}>
+                    <span className="dg-log-n num" aria-label={t(st === 'ok' ? 'duel.right' : st === 'bad' ? 'duel.wrong' : 'duel.late')}>
+                      {st === 'ok' ? '✓' : st === 'bad' ? '✗' : '–'}
+                    </span>
+                    <div className="dg-log-b">
+                      <small className="dg-log-q">
+                        {k + 1}. <Text s={x.q} />
+                      </small>
+                      <b>
+                        <Text s={x.o} />
+                      </b>
+                      <span className="dg-log-a">
+                        <span className={'dg-chip ' + (x.t ? 'yes' : 'no')}>{x.t ? t('duel.true') : t('duel.false')}</span>
+                        {!x.t && (
+                          <span>
+                            {t('duel.rightAns')} <b><Text s={x.right} /></b>
+                          </span>
+                        )}
+                        {v.others.map((o, j) => (
+                          <span key={j} className="dg-log-o">
+                            {o.name} {x.oth[j] === undefined ? '–' : x.oth[j] === x.t ? '✓' : '✗'}
+                          </span>
+                        ))}
+                      </span>
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          )}
+        </section>
       )}
     </div>
   );

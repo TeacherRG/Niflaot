@@ -126,6 +126,9 @@ function ParshaPicker({ groups, selected, week, onPick }: { groups: Group[]; sel
  * (and «Читать»), the adults' — «Читать» / «Прочитать» only. Today's passages (src/core/todayStudy.ts) show their verses and ✓
  * when done; the data loads when the menu opens.
  */
+/** значки уроков в меню — тонкими линиями, без смайликов (владелец, 22.12.2026) */
+const GAME_ICON: Record<string, 'search' | 'cards' | 'book' | 'calendar' | 'hash'> = { '🔎': 'search', '🃏': 'cards', '📖': 'book', '📅': 'calendar', '🔢': 'hash' };
+
 export function Panels() {
   const { t, pick, locale } = useI18n();
   const { panel, open, lessonSlug } = useUI();
@@ -204,7 +207,7 @@ export function Panels() {
   const games = (l: Lesson, named: boolean) =>
     (lessonGames(l) ?? []).map((game, k) => (
       <a key={game.href} href={game.href} onClick={close} className="menu-item menu-game" aria-current={isHere(game.href) ? 'page' : undefined}>
-        {num(game.icon)}
+        <Icon name={GAME_ICON[game.icon] ?? 'book'} />
         {named && k === 0 ? (
           <span>
             {pick(l.texts).value.title}
@@ -227,7 +230,7 @@ export function Panels() {
             // «Беседы Ребе по дням» — как «Бааль ґа-Турим по дням»
             hasDaily(l) && (
               <a key={`${l.slug}/day`} href={`#/${l.slug}/day`} onClick={close} className="menu-item menu-game" aria-current={isHere(`#/${l.slug}/day`) ? 'page' : undefined}>
-                {num('📅')}
+                {<Icon name="calendar" />}
                 <span>{t('turim.menuRebbe')}</span>
               </a>
             ),
@@ -259,7 +262,7 @@ export function Panels() {
             // «Тора с Бааль ґа-Турим» по дням — как отрывок дня Пророков и Писаний; весь урок — ниже
             hasDaily(l) && (
               <a key={`${l.slug}/day`} href={`#/${l.slug}/day`} onClick={close} className="menu-item menu-game" aria-current={isHere(`#/${l.slug}/day`) ? 'page' : undefined}>
-                {num('📅')}
+                {<Icon name="calendar" />}
                 <span>{t('turim.menu')}</span>
               </a>
             ),
@@ -354,7 +357,7 @@ export function Panels() {
                 </summary>
                 <div className="menu-sub">
                   <a href="#/reading/siddur" onClick={close} className="menu-item">
-                    {num('⏱', true)}
+                    {<Icon name="bell" />}
                     <span>{t('reading.siddurNow')}</span>
                   </a>
                   {link('#/reading/siddur/shacharit', num('ש', true), t('reading.shacharit'))}
@@ -387,8 +390,8 @@ export function Panels() {
             <>
               {link('#/games', <Icon name="grid" />, t('games.all'), t('games.allSub'))}
               {link('#/duel', num('✓✗'), t('duel.title'), t('duel.menuSub'))}
-              {link('#/chain', num('🔗'), t('cd.title'), t('cd.menuSub'))}
-              {link('#/count', num('⏱'), t('ct.title'), t('ct.menuSub'))}
+              {link('#/chain', <Icon name="link" />, t('cd.title'), t('cd.menuSub'))}
+              {link('#/count', <Icon name="calc" />, t('ct.title'), t('ct.menuSub'))}
               {link('#/zip', num('ז', true), t('zip.title'), t('zip.menuSub'))}
               {link('#/patches', num('י״ב', true), t('patches.title'), t('patches.menuSub'))}
               {link('#/word-day', num('א', true), t('wd.title'), t('wd.menuSub'))}
@@ -397,7 +400,7 @@ export function Panels() {
               {link('#/ladder', num('ג', true), t('wl.title'), t('wl.menuSub'))}
               {link('#/melt', num('פ', true), t('ml.title'), t('ml.menuSub'))}
               {link('#/dreidel', num('נ', true), t('dr.title'), t('dr.menuSub'))}
-              {link('#/daily', num('🔢'), t('daily.title'), t('daily.menuSub'))}
+              {link('#/daily', <Icon name="hash" />, t('daily.title'), t('daily.menuSub'))}
               {link('#/quiz', <Icon name="phone" />, t('lq.title'), t('lq.menuSub'))}
             </>
           ))}
@@ -416,14 +419,14 @@ export function Panels() {
               {link('#/shabbat-table', <Icon name="print" />, t('table.title'), t('table.menuSub'))}
               {link('#/digest', <Icon name="print" />, t('digest.title'), t('digest.menuSub'))}
               {link('#/print', <Icon name="print" />, t('pa.title'), t('pa.menuSub'))}
-              {link('#/my', num('📌'), t('my.title'), t('my.menuSub'))}
-              {link('#/cheder', num('🚂'), t('chd.title'), t('chd.menuSub'))}
+              {link('#/my', <Icon name="pin" />, t('my.title'), t('my.menuSub'))}
+              {link('#/cheder', <Icon name="heart" />, t('chd.title'), t('chd.menuSub'))}
               {link('#/facts', <Icon name="hash" />, t('facts.title'), t('facts.menuSub'))}
-              {link('#/calc', num('🧮'), t('calc.title'), t('calc.menuSub'))}
+              {link('#/calc', <Icon name="calc" />, t('calc.title'), t('calc.menuSub'))}
               {link('#/clock', <Icon name="bell" />, t('clock.title'), t('clock.menuSub'))}
               {game && link('#/coins', <Icon name="award" />, t('coins.name'), t('coins.menuSub'))}
-              {link('#/leaders', num('🏆'), t('leaders.title'), t('leaders.menuSub'))}
-              {link('#/reviews', num('💬'), t('rv.title'), t('rv.menuSub'))}
+              {link('#/leaders', <Icon name="award" />, t('leaders.title'), t('leaders.menuSub'))}
+              {link('#/reviews', <Icon name="chat" />, t('rv.title'), t('rv.menuSub'))}
             </>
           ))}
           {/* the children: how to play, my Hebrew and mental math */}
