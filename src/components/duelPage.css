@@ -269,7 +269,7 @@ html:has(.duel-board.two) .duel { height: calc(100svh - 56px); min-height: 0; }
 /* ═════ «Правда или ложь» — редизайн игры (владелец, 22.12.2026: ТЗ «Complete Game UX/UI Redesign»): пергамент,
    полночно-синий и королевский синий, золото наград; HUD, полоса вопросов, карточка-центр, большие кнопки, итог с плитками
    и разбором. Только этот экран — `.duel.tf`; «Цепочка» и «Посчитай» берут общие `duel-*` как были. ═════ */
-.duel.tf {
+.duel.tf, .duel.cd {
   --dg-paper: color-mix(in srgb, var(--gold, #c9a227) 10%, var(--plain, #fff));
   --dg-ink: var(--tchelet-deep);
   --dg-ok: var(--ok-deep, #2a7448);
@@ -279,7 +279,7 @@ html:has(.duel-board.two) .duel { height: calc(100svh - 56px); min-height: 0; }
   --dg-shadow: 0 1px 2px rgb(20 26 51 / .07), 0 10px 28px rgb(20 26 51 / .09);
   --dg-shadow-s: 0 1px 2px rgb(20 26 51 / .06), 0 4px 12px rgb(20 26 51 / .06);
 }
-html:has(.duel.tf .duel-board) .duel.tf { background: linear-gradient(180deg, var(--dg-paper), var(--plain, #fff) 70%); }
+html:has(:is(.duel.tf, .duel.cd) .duel-board) :is(.duel.tf, .duel.cd) { background: linear-gradient(180deg, var(--dg-paper), var(--plain, #fff) 70%); }
 
 /* the HUD */
 .dg-hud { display: flex; align-items: center; gap: 10px; min-height: 52px; }
@@ -322,8 +322,8 @@ html:has(.duel.tf .duel-board) .duel.tf { background: linear-gradient(180deg, va
 .duel.tf .duel-fly { color: var(--dg-gold); text-shadow: 0 2px 10px color-mix(in srgb, var(--gold, #c9a227) 50%, transparent); }
 
 /* the countdown */
-.duel.tf .dg-countdown { background: var(--dg-card); border-radius: 24px; box-shadow: var(--dg-shadow); padding: 36px 0; }
-.duel.tf .dg-countdown b { font-size: 92px; color: var(--dg-gold); }
+:is(.duel.tf, .duel.cd) .dg-countdown { background: var(--dg-card); border-radius: 24px; box-shadow: var(--dg-shadow); padding: 36px 0; }
+:is(.duel.tf, .duel.cd) .dg-countdown b { font-size: 92px; color: var(--dg-gold); }
 
 /* the answer buttons: large, soft colours, no 3D step */
 .duel.tf .duel-buttons { gap: 14px; }
@@ -369,8 +369,8 @@ html:has(.duel.tf .duel-board) .duel.tf { background: linear-gradient(180deg, va
 .dg-stats small { font-size: 12px; color: var(--muted); }
 .dg-stats li.won { box-shadow: var(--dg-shadow-s), 0 0 0 2px var(--gold, #c9a227); }
 .dg-stats li.won b { color: var(--dg-gold); }
-.duel.tf .dg-final .duel-coin { margin: 0; }
-.duel.tf .dg-final .duel-final-btns .btn { min-height: 50px; }
+:is(.duel.tf, .duel.cd) .dg-final .duel-coin { margin: 0; }
+:is(.duel.tf, .duel.cd) .dg-final .duel-final-btns .btn { min-height: 50px; }
 .dg-review { width: 100%; text-align: start; margin-top: 4px; }
 .dg-review-hd { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
 .dg-review-hd h3 { margin: 0; font-size: 18px; }
@@ -451,3 +451,5 @@ html:has(.duel.tf .duel-board) .duel.tf { background: linear-gradient(180deg, va
 .duel.tf .duel-tf { min-width: 0; padding-inline: 8px; }
 .duel.tf .dg-tf-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 480px) { .duel.tf .duel-key { display: none; } }
+.dg-score { white-space: nowrap; }
+.dg-who { flex: none; }

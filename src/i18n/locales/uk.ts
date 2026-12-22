@@ -1734,6 +1734,8 @@ const uk: Partial<Messages> = {
   'cd.soloWhole': "Увесь ланцюжок зібрано!",
   'cd.soloBroke': "Зібрано {n} з {of}",
   'cd.sum': "Ланок: {n} з {of} · помилок: {m}",
+  'cd.statLinks': "ланок",
+  'cd.statMiss': "помилок: {m}",
   'cd.coinWon': "+3 Pelecoin — увесь ланцюжок зібрано!",
   'cd.coinHad': "Pelecoin за цей ланцюжок сьогодні вже отримано",
   'cd.coinHint': "Увесь ланцюжок не більше ніж з однією помилкою — +3 Pelecoin",

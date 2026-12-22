@@ -83,10 +83,84 @@ html:has(.cd .duel-board.two) .duel { height: calc(100svh - 56px); min-height: 0
 }
 
 /* «Цепочка»: способы игры — плитками 2 × 2 (владелец, 22.12.2026) */
-.cd-tiles { grid-template-columns: 1fr 1fr; grid-auto-flow: row dense; gap: 10px; }
-.cd-tiles .duel-way { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr; justify-items: center; align-content: start; text-align: center; padding: 14px 10px; min-height: 0; row-gap: 4px; }
-.cd-tiles .duel-way-i { display: none; } /* без значков (владелец, 22.12.2026) */
-.cd-tiles .duel-way { grid-template-rows: auto 1fr; }
-.cd-tiles .duel-way b { font-size: 1rem; line-height: 1.25; }
-.cd-tiles .duel-way small { font-size: .82rem; line-height: 1.35; }
-.cd-tiles .duel-names { grid-column: 1 / -1; }
+.cd-ways { grid-template-columns: 1fr 1fr; grid-auto-flow: row dense; gap: 10px; }
+.cd-ways .duel-way { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr; justify-items: center; align-content: start; text-align: center; padding: 14px 10px; min-height: 0; row-gap: 4px; }
+.cd-ways .duel-way-i { display: none; } /* без значков (владелец, 22.12.2026) */
+.cd-ways .duel-way { grid-template-rows: auto 1fr; }
+.cd-ways .duel-way b { font-size: 1rem; line-height: 1.25; }
+.cd-ways .duel-way small { font-size: .82rem; line-height: 1.35; }
+.cd-ways .duel-names { grid-column: 1 / -1; }
+
+/* ═════ «Цепочка» — тот же новый игровой экран, что «Правда или ложь» (владелец, 22.12.2026: «сделай так же редизайн Цепочки»):
+   HUD (`dg-hud`), тема строкой, цепочка — карточкой со звеньями, плитки — карточки с тенью, итог — «герой», плитки, вся цепочка. ═════ */
+.duel.cd .duel-board.solo .duel-half, .duel.cd .duel-board.online > .duel-half { gap: 12px; padding-top: 10px; }
+.cd .duel-board:not(.online) .dg-hud { padding-inline-end: 48px; }
+.duel.cd .cd-hearts { flex: none; color: var(--dg-bad); font-size: 17px; }
+.duel.cd .dg-level b { color: var(--dg-gold); font-weight: 700; }
+
+/* the chain to look at — one card, the links joined by a gold line */
+.duel.cd .cd-links.dg-chain { position: relative; display: grid; grid-template-columns: 1fr; gap: 0; padding: 14px 14px 14px 12px; border-radius: 22px; background: var(--dg-card); box-shadow: var(--dg-shadow); }
+.duel.cd .cd-links.dg-chain li { position: relative; border: 0; background: none; padding: 7px 4px; border-radius: 0; }
+.duel.cd .cd-links.dg-chain li + li { border-top: 1px solid color-mix(in srgb, var(--dg-ink) 8%, transparent); }
+.duel.cd .cd-links.dg-chain li:not(:last-child) b::after { content: ''; position: absolute; top: 38px; inset-inline-start: 17px; width: 2px; height: calc(100% - 26px); background: color-mix(in srgb, var(--gold, #c9a227) 55%, transparent); }
+.duel.cd .cd-links.dg-chain b { width: 30px; height: 30px; border: 0; color: #fff; background: linear-gradient(145deg, color-mix(in srgb, var(--dg-ink) 70%, #fff), var(--dg-ink)); font-size: 14px; }
+.duel.cd .cd-links.dg-chain .he, .duel.cd .cd-links.dg-chain .ch-name { font-size: 22px; line-height: 1.3; color: var(--dg-ink); }
+.duel.cd .cd-links.dg-chain small { font-size: 13px; }
+@media (min-width: 700px) { .duel.cd .duel-board:not(.two) .cd-links.dg-chain { grid-template-columns: 1fr 1fr; column-gap: 20px; } .duel.cd .duel-board:not(.two) .cd-links.dg-chain li:nth-child(2) { border-top: 0; } .duel.cd .duel-board:not(.two) .cd-links.dg-chain b::after { display: none; } }
+.duel.cd .cd-go { position: sticky; bottom: 8px; top: auto; align-self: stretch; min-height: 54px; font-size: 18px; box-shadow: var(--dg-shadow); }
+
+/* the chain being put back: numbered places in a card; filled — green, the next — gold */
+.duel.cd .cd-slots.dg-chain { padding: 12px; gap: 6px; border-radius: 20px; background: var(--dg-card); box-shadow: var(--dg-shadow-s); }
+.duel.cd .cd-slots li { min-height: 42px; padding: 2px 10px; border-radius: 12px; border: 0; background: color-mix(in srgb, var(--dg-ink) 6%, transparent); }
+.duel.cd .cd-slots li b { color: var(--muted); font-size: 12px; }
+.duel.cd .cd-slots li.now { background: color-mix(in srgb, var(--gold, #c9a227) 18%, transparent); box-shadow: 0 0 0 2px var(--gold, #c9a227); color: var(--dg-gold); }
+.duel.cd .cd-slots li.got { background: color-mix(in srgb, var(--dg-ok) 13%, transparent); color: var(--ink); }
+.duel.cd .cd-slots li.got b { color: var(--dg-ok); }
+.duel.cd .cd-slots .he { font-size: 18px; }
+.duel.cd .cd-ask { font-size: 16px; font-weight: 600; color: var(--dg-ink); }
+
+/* the tiles: cards with a soft shadow, no 3D step */
+.duel.cd .cd-tiles { gap: 10px; }
+.duel.cd .cd-tile { min-height: 64px; border: 0; border-radius: 18px; background: var(--dg-card); box-shadow: var(--dg-shadow-s), inset 0 0 0 1.5px color-mix(in srgb, var(--dg-ink) 14%, transparent); transition: transform .12s, opacity .25s, box-shadow .2s; }
+.duel.cd .cd-tile:active:not(:disabled) { transform: scale(.96); box-shadow: var(--dg-shadow-s), inset 0 0 0 2px var(--dg-ink); }
+@media (hover: hover) { .duel.cd .cd-tile:hover:not(:disabled) { transform: translateY(-2px); box-shadow: var(--dg-shadow), inset 0 0 0 2px var(--dg-ink); } }
+.duel.cd .cd-tile .he, .duel.cd .cd-tile .ch-name { font-size: 21px; color: var(--dg-ink); }
+.duel.cd .cd-tile:disabled { opacity: .15; box-shadow: none; }
+.duel.cd .cd-tiles.hurry .cd-tile:not(:disabled) { box-shadow: var(--dg-shadow-s), inset 0 0 0 2px var(--dg-bad); }
+@media (hover: hover) and (pointer: fine) { .duel.cd .cd-tile.kbd:not(:disabled) { box-shadow: var(--dg-shadow), inset 0 0 0 2.5px var(--dg-ink), 0 0 0 3px color-mix(in srgb, var(--dg-ink) 25%, transparent); } }
+
+/* the chain is done / broke */
+.duel.cd .dg-done { display: flex; align-items: center; gap: 10px; justify-content: center; margin: 4px 0; padding: 12px 14px; border-radius: 18px; background: var(--dg-card); box-shadow: var(--dg-shadow-s); color: var(--ink); text-align: start; }
+.duel.cd .dg-done.ok .dg-v-i { color: #fff; background: var(--dg-ok); }
+
+/* the end: the whole chain as cards — the links that were put back green */
+.duel.cd .dg-log li { grid-template-columns: 30px 1fr; align-items: center; }
+.duel.cd .dg-log .he, .duel.cd .dg-log .ch-name { font-size: 19px; }
+.duel.cd .dg-log li.late .dg-log-n { background: color-mix(in srgb, var(--dg-ink) 55%, transparent); }
+.duel.cd .dg-log li.late { border-color: color-mix(in srgb, var(--dg-ink) 25%, transparent); }
+.duel.cd .cd-decoys { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.duel.cd .cd-decoys .dg-chip { font-weight: 600; font-size: 15px; }
+
+/* two on one phone: compact */
+.duel.cd .duel-board.two .dg-level { display: none; }
+.duel.cd .duel-board.two .dg-hud { min-height: 40px; gap: 8px; }
+.duel.cd .duel-board.two .dg-ava { width: 28px; height: 28px; font-size: 14px; }
+.duel.cd .duel-board.two .dg-score { font-size: 16px; }
+.duel.cd .duel-board.two .dg-count { font-size: 17px; }
+.duel.cd .duel-board.two .dg-clock, .duel.cd .duel-board.two .dg-clock .duel-clock { width: 42px; height: 42px; }
+.duel.cd .duel-board.two .cd-links.dg-chain { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 8px; column-gap: 8px; }
+.duel.cd .duel-board.two .cd-links.dg-chain li { padding: 3px 2px; }
+.duel.cd .duel-board.two .cd-links.dg-chain li:nth-child(2) { border-top: 0; }
+.duel.cd .duel-board.two .cd-links.dg-chain b { width: 22px; height: 22px; font-size: 12px; }
+.duel.cd .duel-board.two .cd-links.dg-chain b::after { display: none; }
+.duel.cd .duel-board.two .cd-links.dg-chain .he { font-size: 17px; }
+.duel.cd .duel-board.two .cd-go { min-height: 46px; font-size: 16px; }
+.duel.cd .duel-board.two .cd-slots.dg-chain { padding: 6px; gap: 4px; }
+.duel.cd .duel-board.two .cd-slots li { min-height: 32px; padding: 1px 6px; }
+.duel.cd .duel-board.two .cd-tile { min-height: 46px; border-radius: 14px; }
+.duel.cd .duel-board.two .cd-tile .he { font-size: 17px; }
+.duel.cd .duel-board.two > .duel-sound { top: 50%; left: 50%; inset-inline-end: auto; transform: translate(-50%, -50%); min-width: 40px; min-height: 40px; box-shadow: var(--dg-shadow-s); }
+.duel.cd .duel-board.two .dg-hud { padding-inline-end: 0; }
+@media (orientation: landscape) and (max-height: 560px), (orientation: landscape) and (min-width: 900px) { .duel.cd .duel-board.two > .duel-sound { top: 6px; transform: translateX(-50%); } }
+@media (max-width: 480px) { .duel.cd .duel-key { display: none; } }
+@media (prefers-reduced-motion: reduce) { .duel.cd .cd-tile { transition: none; } }

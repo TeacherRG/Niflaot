@@ -1680,6 +1680,8 @@ const he: Partial<Messages> = {
   'cd.soloWhole': "כל השרשרת חזרה!",
   'cd.soloBroke': "הוחזרו {n} מתוך {of}",
   'cd.sum': "חוליות: {n} מתוך {of} · טעויות: {m}",
+  'cd.statLinks': "חוליות",
+  'cd.statMiss': "טעויות: {m}",
   'cd.coinWon': "‏+3 Pelecoin — כל השרשרת חזרה!",
   'cd.coinHad': "‏Pelecoin על השרשרת הזאת כבר התקבלו היום",
   'cd.coinHint': "כל השרשרת עם טעות אחת לכל היותר — ‎+3 Pelecoin",

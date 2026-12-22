@@ -1721,6 +1721,8 @@ const en: Messages = {
   'cd.soloWhole': "The whole chain is back!",
   'cd.soloBroke': "{n} of {of} put back",
   'cd.sum': "Links: {n} of {of} · mistakes: {m}",
+  'cd.statLinks': "links",
+  'cd.statMiss': "mistakes: {m}",
   'cd.coinWon': "+3 Pelecoin — the whole chain is back!",
   'cd.coinHad': "Pelecoin for this chain already earned today",
   'cd.coinHint': "The whole chain with at most one mistake — +3 Pelecoin",

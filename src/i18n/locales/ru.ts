@@ -1732,6 +1732,8 @@ const ru = {
   'cd.soloWhole': "Вся цепочка собрана!",
   'cd.soloBroke': "Собрано {n} из {of}",
   'cd.sum': "Звеньев: {n} из {of} · ошибок: {m}",
+  'cd.statLinks': "звеньев",
+  'cd.statMiss': "ошибок: {m}",
   'cd.coinWon': "+3 Pelecoin — вся цепочка собрана!",
   'cd.coinHad': "Pelecoin за эту цепочку сегодня уже получены",
   'cd.coinHint': "Вся цепочка не больше чем с одной ошибкой — +3 Pelecoin",
