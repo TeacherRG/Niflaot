@@ -52,7 +52,9 @@ export function readPractice(): Practice {
 }
 /** the game of a route (`#/zip`, `#/chain/history/2`), or null */
 export function gameOfRoute(hash: string): CourseGame | null {
-  const slug = hash.replace(/^#\/?/, '').split(/[/?]/)[0];
+  const raw = hash.replace(/^#\/?/, '').split(/[/?]/)[0];
+  // «Цепочка» на время, вдвоём и с друзьями — та же игра «Цепочка» (одна игра с 22.12.2026)
+  const slug = raw === 'chain-duel' ? 'chain' : raw;
   return COURSE_GAMES.find((g) => g.id === slug) ?? null;
 }
 /** записать: сегодня сыграна игра (зовёт markStudied); возвращает, изменилось ли */

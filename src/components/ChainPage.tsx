@@ -13,8 +13,8 @@ import { translitToken, type TrLang } from '../core/tehillimTranslit';
 import { keyLetter } from '../core/wordDay';
 import { letterName } from '../core/letterNames';
 import { ALLOWED, INTERVALS, bare, firstKey, letterCount, loadView, noNikud, saveView, type MeltView } from '../core/melt';
-import { CHAIN_GROUPS, CHAIN_LISTS, CHAIN_TR, chainList, trOf, type ChainLang, type ChainList } from '../core/chainLists';
-import { chainDueParts, chainLearned, chainTiles, finishStep, loadChain, partId, saveChain, startStep, type ChainOutcome, type ChainStore } from '../core/chain';
+import { CHAIN_LISTS, CHAIN_TR, chainList, trOf, type ChainLang, type ChainList } from '../core/chainLists';
+import { chainLearned, chainTiles, finishStep, loadChain, partId, saveChain, startStep, type ChainOutcome, type ChainStore } from '../core/chain';
 import { MemorySettings } from './MemorySettings';
 import { Sheet } from './ui';
 import { FocusGame } from '../core/gameFocus';
@@ -45,12 +45,6 @@ function saveChainInput(v: MeltView['input']) {
 /** every item of every list — the strange tiles */
 const POOL = CHAIN_LISTS.flatMap((l) => l.parts.flatMap((p) => p.items.map((x) => x[0])));
 
-/** how a part is named in lists: «Сыновья Яакова» or «Книги Танаха · Пророки» */
-function partName(list: ChainList, p: number, lang: ChainLang) {
-  const t = list.parts[p]?.t;
-  return t ? `${list.title[lang]} · ${t[lang]}` : list.title[lang];
-}
-
 /**
  * `#/chain[/<list>[/<part>]]` — «Цепочка» (src/core/chain.ts): a list learned in order, link by link — the weekly portions, the books
  * of Tanakh, the sons of Yaakov, the kings, the blessings of the Amidah, the months, the plagues, the sefirot (src/core/chainLists.ts).
@@ -64,7 +58,6 @@ export function ChainPage({ id, part }: { id?: string; part?: string }) {
     document.title = `${list ? list.title[lang] + ' · ' : ''}${t('ch.title')} · ${t('app.title')}`;
   }, [t, list, lang]);
 
-  if (!id) return <Home store={store} />;
   if (id === 'my') {
     if (!part) return <FamilyHome />;
     const at = editIndex(part);
@@ -109,89 +102,6 @@ function Head({ title, he, lead, back }: { title: string; he?: string; lead?: st
       </h1>
       {lead && <p className="ws-lead">{lead}</p>}
     </header>
-  );
-}
-
-/** how far a list is: links mastered of all links, parts learned */
-function progressOf(list: ChainList, store: ChainStore) {
-  let got = 0;
-  let all = 0;
-  let learned = 0;
-  list.parts.forEach((p, i) => {
-    const s = store.u[partId(list.id, i)];
-    all += p.items.length;
-    got += chainLearned(s) ? p.items.length : Math.min(s?.[0] ?? 0, p.items.length);
-    if (chainLearned(s)) learned++;
-  });
-  return { got, all, learned };
-}
-
-function Home({ store }: { store: ChainStore }) {
-  const { t, locale } = useI18n();
-  const lang = locale as ChainLang;
-  const due = chainDueParts(store, todayIso());
-  return (
-    <>
-      <TopBar title={t('ch.title')} />
-      <div className="wrap zip ml">
-        <Head title={t('ch.title')} he="שַׁרְשֶׁרֶת" lead={t('ch.lead')} />
-        <section className="ml-box">
-          <h2>{t('ml.dueH')}</h2>
-          {due.length ? (
-            <ul className="ml-due">
-              {due.map((u) => {
-                const [lid, i] = u.split(':');
-                const l = chainList(lid);
-                if (!l) return null;
-                return (
-                  <li key={u}>
-                    <a href={l.parts.length > 1 ? `#/chain/${lid}/${Number(i) + 1}` : `#/chain/${lid}`}>↻ {partName(l, Number(i), lang)}</a>
-                  </li>
-                );
-              })}
-            </ul>
-          ) : (
-            <p className="zip-how">{t(Object.keys(store.u).length ? 'ch.dueNone' : 'ch.dueFirst')}</p>
-          )}
-        </section>
-        <section className="ml-box ch-my-box">
-          <h2>{t('ch.my.h')}</h2>
-          <p className="zip-how">{t('ch.my.p')}</p>
-          <a className="btn ghost" href="#/chain/my">
-            👪 {t(loadFamilies().length ? 'ch.my.open' : 'ch.my.make')}
-          </a>
-        </section>
-        {CHAIN_GROUPS.map((g) => (
-          <section key={g} className="ml-box">
-            <h2>{t(`ch.g.${g}` as 'ch.g.tanakh')}</h2>
-            <ul className="ml-texts">
-              {CHAIN_LISTS.filter((l) => l.g === g).map((l) => {
-                const pr = progressOf(l, store);
-                const all = pr.learned === l.parts.length;
-                return (
-                  <li key={l.id}>
-                    <a className={`ml-card${all ? ' done' : ''}`} href={`#/chain/${l.id}`}>
-                      <span className="ml-card-t">
-                        {l.title[lang]}
-                      </span>
-                      <span className="ml-card-he he" lang="he">
-                        {l.he}
-                      </span>
-                      <span className="ml-card-s">
-                        {t('ch.links', { n: pr.all })}
-                        {pr.got > 0 && !all && <> · <Learned>{t('ch.got', { n: pr.got })}</Learned></>}
-                      </span>
-                      <CardState done={all} started={pr.got > 0} />
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        ))}
-      </div>
-      <Colophon />
-    </>
   );
 }
 
@@ -551,7 +461,7 @@ function Game({ list, p, store: shared, setStore: setShared, family }: { list: C
           </span>
           <span className="wd-tools">
             {family && (
-              <a className="wd-help" href="#/chain-duel" onClick={() => saveChainSet({ list: 'my', fam: family, part: 0 })} aria-label={t('ch.my.playFriends')} title={t('ch.my.playFriends')}>
+              <a className="wd-help" href="#/chain" onClick={() => saveChainSet({ list: 'my', fam: family, part: 0 })} aria-label={t('ch.my.playFriends')} title={t('ch.my.playFriends')}>
                 👥
               </a>
             )}
@@ -806,7 +716,7 @@ function FamilyKeep({ code }: { code: string }) {
           ⭐ {t('ch.my.keep')}
         </button>
       )}
-      <a className="btn ghost" href="#/chain-duel" onClick={() => saveChainSet({ list: 'my', fam: code, part: 0 })}>
+      <a className="btn ghost" href="#/chain" onClick={() => saveChainSet({ list: 'my', fam: code, part: 0 })}>
         👥 {t('ch.my.friends')}
       </a>
       {saved && <a href="#/chain/my">{t('ch.my.mine')}</a>}
@@ -846,7 +756,7 @@ function FamilyHome() {
                   <a className="btn ghost" href={editHash(i)}>
                     ✎ {t('ch.my.change')}
                   </a>
-                  <a className="btn ghost" href="#/chain-duel" onClick={() => saveChainSet({ list: 'my', fam: encodeFamily(f), part: 0 })}>
+                  <a className="btn ghost" href="#/chain" onClick={() => saveChainSet({ list: 'my', fam: encodeFamily(f), part: 0 })}>
                     👥 {t('ch.my.friends')}
                   </a>
                   <button type="button" className="wd-help" aria-label={t('ch.my.del')} title={t('ch.my.del')} onClick={() => del(i)}>
@@ -893,7 +803,7 @@ function FamilyEditor({ at }: { at: number }) {
     if (!fam) return;
     saveFamilies(putFamily(all, fam, saved ? at : -1));
     saveChainSet({ list: 'my', fam: code, part: 0 });
-    location.hash = '#/chain-duel';
+    location.hash = '#/chain';
   };
   const remove = () => {
     if (!saved || !window.confirm(t('ch.my.delQ', { t: saved.t || t('ch.my.title') }))) return;
