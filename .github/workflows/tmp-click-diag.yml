@@ -4,6 +4,8 @@ on:
     branches: [ccr-3253ee8d-3l964e]
     paths: [scripts/tmp-click-diag.ts, .github/workflows/tmp-click-diag.yml]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   diag:
     runs-on: ubuntu-latest
@@ -13,6 +15,10 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version: 22 }
       - run: npm ci
-      - run: npx tsx scripts/tmp-click-diag.ts
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with: { name: diag, path: diag }
+      - run: DAYS=2026-12-21 npx tsx scripts/tmp-click-diag.ts > /dev/null
+      - name: Push two recordings for a listening test
+        run: |
+          mkdir -p tmp-diag
+          cp diag/ketuvim-2026-12-21-1.wav diag/neviim-2026-12-21-2.wav tmp-diag/
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add tmp-diag && git commit -m "tmp: recordings for a listening test" && git push
