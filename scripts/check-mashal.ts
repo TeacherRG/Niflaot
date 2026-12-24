@@ -79,6 +79,9 @@ for (const m of MAAMARIM) {
     if (new Set([b.right, ...b.wrong]).size !== 3) err(`${at}: the options of the question repeat`);
     own(b.why, `${at} break.why`);
     quote(b.he, b.part, 'break');
+    // the words of the chapter the answer stands on are translated too: the game is open to a reader who does not read Hebrew
+    own(b.tr, `${at} break.tr`);
+    if (typeof b.tr === 'string' && (!b.tr.startsWith('«') || b.tr.length > 160)) err(`${at}: break.tr — a translation in «», up to 160 characters`);
     own(c.life, `${at} life`);
     if (words(c.life) > 55) err(`${at}: life is ${words(c.life)} words (≤ 55)`);
     for (const id of PROFESSIONS) {

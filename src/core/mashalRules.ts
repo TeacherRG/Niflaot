@@ -32,6 +32,8 @@ export interface MashalBreak {
   why: string;
   /** слова главы, на которых стоит ответ */
   he: string;
+  /** их перевод — в «», как `mashal.tr` (игра открыта и тому, кто не читает на иврите) */
+  tr: string;
   /** часть текста дня, где эти слова */
   part: number;
 }

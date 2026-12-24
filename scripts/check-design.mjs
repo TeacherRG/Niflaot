@@ -36,6 +36,7 @@ const ROUTES = [
   ['#/maamar/bati-5727/3', 'adults', {}],
   ['#/mashal/bati-5727/4', 'adults', {}],
   ['#/mashal/bati-5727/4', 'adults', { 'niflaot:profession': '{"id":"dev"}' }],
+  ['#/mashal/bati-5727/4', 'adults', { 'niflaot:profession': '{"id":"doctor"}', 'niflaot:mashal-run': '{"k":"bati-5727:4","step":3,"far":4,"ok":false,"no":[],"m":{"dev":4},"seen":["dev","doctor"]}' }],
   ['#/mashal/bati-5727/10', 'kids', { 'niflaot:profession': '{"id":"home"}', 'niflaot:hebrew': 'none' }],
   ['#/games', 'adults', {}],
   ['#/groups', 'adults', {}],
