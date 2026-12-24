@@ -20,6 +20,7 @@ import { useLetterHelp } from './letterHelp';
 import { neededLetters } from '../core/letterNames';
 import { lessonArt } from '../core/art';
 import { displayNames } from '../core/names';
+import { cardHe, withVerses } from '../core/cardNikud';
 
 /** «⏱ ≈ 1 мин · ●●○ средний»: average time and difficulty of a step (or of the whole riddle). */
 function Estimate({ time, level }: { time: string; level: 1 | 2 | 3 }) {
@@ -72,7 +73,7 @@ export function Riddle({ lesson, text, ri, S, update, running, onNavigate }: Pro
   const solved = firstOpen >= r.steps.length;
 
   // footnotes: numbered in reading order; before the riddle is solved the sources are hidden, so no marks
-  const fn = footnotes([rt.cond, rt.reveal.p, ...rt.lessons.map((l) => l.b)], solved ? (r.sources ?? []) : [], ri, t('sources.footnote'));
+  const fn = footnotes([withVerses(lesson.slug, rt.cond), rt.reveal.p, ...rt.lessons.map((l) => l.b)], solved ? (r.sources ?? []) : [], ri, t('sources.footnote'));
   const [condHtml, revealHtml, ...lessonHtml] = fn.html;
   const quotes = sectionQuotes(r, rt);
 
@@ -147,7 +148,7 @@ export function Riddle({ lesson, text, ri, S, update, running, onNavigate }: Pro
             return (
               <button key={w} className="word" onClick={() => update((d) => void (d.open[key] = !d.open[key]))}>
                 <span className="w" lang="he">
-                  {w}
+                  {cardHe(lesson.slug, w)}
                 </span>
                 {help.level === 'none' && text.translit?.[w] && <span className="tr">{text.translit[w]}</span>}
                 <span className="t">{text.glossary[w] ?? ''}</span>

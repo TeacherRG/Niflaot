@@ -13,6 +13,7 @@ import { useMode } from '../core/mode';
 import { CardsCheck, TalkCheck } from './ReadCheck';
 import { cardRef } from '../core/cardRef';
 import { ListenBar } from './ListenBar';
+import { withVerses } from '../core/cardNikud';
 
 /**
  * One chapter of the Rebbe's talk (a riddle of the investigation), all of it at once: the question on the verse,
@@ -23,7 +24,7 @@ function TalkChapter({ lesson, text, ri }: { lesson: Lesson; text: LessonText; r
   const textLocale = pick(lesson.texts).locale;
   const r = lesson.riddles[ri];
   const rt = text.riddles[ri];
-  const fn = footnotes([rt.cond, rt.reveal.p, ...rt.lessons.map((l) => l.b)], r.sources ?? [], ri, t('sources.footnote'));
+  const fn = footnotes([withVerses(lesson.slug, rt.cond), rt.reveal.p, ...rt.lessons.map((l) => l.b)], r.sources ?? [], ri, t('sources.footnote'));
   const [condHtml, revealHtml, ...lessonHtml] = fn.html;
   return (
     <section className="riddle read-riddle" id={`riddle-${ri + 1}`}>
@@ -122,7 +123,7 @@ export function CardsReadPage({ lesson, cards, mode: asked }: { lesson: Lesson; 
               </>
             ) : mode === 'read' ? (
               <div className="memo-study">
-                {cards?.items.map((it, k) => items[k] && <CardInfo key={k} item={it} text={items[k]} n={k + 1} />)}
+                {cards?.items.map((it, k) => items[k] && <CardInfo key={k} item={it} text={items[k]} n={k + 1} slug={lesson.slug} />)}
               </div>
             ) : (
               <div className="poems">

@@ -1,7 +1,7 @@
 import { useMode } from '../core/mode';
 import { useState, type ReactNode } from 'react';
 import { memoImages } from '../core/memo';
-import { displayNames } from '../core/names';
+import { cardHe } from '../core/cardNikud';
 import { renderTextCard, shareOrSave, type TextCardSection } from '../core/shareCard';
 import { SITE_HOST, routeLink } from '../core/site';
 import { useI18n } from '../i18n';
@@ -103,7 +103,7 @@ export function CardFeed({ lessons }: { lessons: Lesson[] }) {
                   title: itemText.title,
                   filename: `${lesson.slug}-memo-${k + 1}`,
                   sections: [
-                    { heading: '', text: displayNames(item.verse), hebrew: true },
+                    { heading: '', text: cardHe(lesson.slug, item.verse), hebrew: true },
                     { heading: itemText.title, text: itemText.verse },
                     { heading: t('facts.cardWhy'), text: itemText.caption },
                   ],
@@ -117,7 +117,7 @@ export function CardFeed({ lessons }: { lessons: Lesson[] }) {
                 back={
                   <>
                     <h3>{itemText.title}</h3>
-                    <p className="he" lang="he" dir="rtl">{displayNames(item.verse)}</p>
+                    <p className="he" lang="he" dir="rtl">{cardHe(lesson.slug, item.verse)}</p>
                     <p>{itemText.verse}</p>
                     <p>{itemText.caption}</p>
                   </>
@@ -139,7 +139,7 @@ export function CardFeed({ lessons }: { lessons: Lesson[] }) {
                   title: itemText.title,
                   filename: `${lesson.slug}-rebbe-${k + 1}`,
                   sections: [
-                    { heading: '', text: displayNames(item.verse), hebrew: true },
+                    { heading: '', text: cardHe(lesson.slug, item.verse), hebrew: true },
                     { heading: '', text: itemText.verse },
                     { heading: t('cards.rebbe'), text: itemText.card },
                     { heading: cardRef(item, t), text: itemText.horaah },
@@ -148,7 +148,7 @@ export function CardFeed({ lessons }: { lessons: Lesson[] }) {
                 front={
                   <>
                     <h3>{itemText.title}</h3>
-                    <p className="he" lang="he" dir="rtl">{displayNames(item.verse)}</p>
+                    <p className="he" lang="he" dir="rtl">{cardHe(lesson.slug, item.verse)}</p>
                     <p>{itemText.verse}</p>
                   </>
                 }
@@ -175,7 +175,7 @@ export function CardFeed({ lessons }: { lessons: Lesson[] }) {
                   title: itemText.title,
                   filename: `${lesson.slug}-poem-${k + 1}`,
                   sections: [
-                    { heading: '', text: displayNames(item.verse), hebrew: true },
+                    { heading: '', text: cardHe(lesson.slug, item.verse), hebrew: true },
                     { heading: '', text: itemText.poem.join('\n') },
                   ],
                 }}
@@ -187,7 +187,7 @@ export function CardFeed({ lessons }: { lessons: Lesson[] }) {
                 }
                 back={
                   <>
-                    <p className="he" lang="he" dir="rtl">{displayNames(item.verse)}</p>
+                    <p className="he" lang="he" dir="rtl">{cardHe(lesson.slug, item.verse)}</p>
                     <p>{itemText.verse}</p>
                   </>
                 }

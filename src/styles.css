@@ -1165,7 +1165,8 @@ p.calc .he{font-family:var(--f-he);font-size:1.2em;font-weight:700;color:var(--i
 .memo-legend img{width:45px;height:60px;object-fit:cover;border-radius:4px;flex:none}
 .memo-legend b{display:block;font-size:14.5px}
 .mc-words{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:8px 6px;width:100%;height:100%;background:var(--gold-soft);text-align:center}
-.mc-verse{font-family:var(--f-he);font-weight:700;font-size:clamp(14px,3.8vw,20px);line-height:1.2;color:var(--ink);overflow-wrap:anywhere}
+/* слова карточки — с огласовками: строкам нужно место под знаки (24.12.2026) */
+.mc-verse{font-family:var(--f-he);font-weight:700;font-size:clamp(14px,3.8vw,20px);line-height:1.32;color:var(--ink);overflow-wrap:anywhere}
 .mc-tr{font-size:clamp(10px,2.6vw,12.5px);line-height:1.25;color:var(--ink-2)}
 .memo-end{text-align:center;display:grid;gap:10px;justify-items:center;padding:6px 0}
 .memo-bravo{font-family:var(--f-display);font-weight:700;font-size:clamp(38px,9vw,54px);color:var(--gold);line-height:1}
@@ -1320,7 +1321,7 @@ p.calc .he{font-family:var(--f-he);font-size:1.2em;font-weight:700;color:var(--i
 .mc-expl{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:8px 6px;width:100%;height:100%;background:var(--tchelet-soft);text-align:center;font-size:clamp(10.5px,2.8vw,13px);line-height:1.28;color:var(--ink);overflow:hidden}
 .mc-expl-mark{color:var(--gold);font-size:14px;line-height:1}
 .rc-ls{margin:6px 0 0;font-size:13.5px;color:var(--muted);font-style:italic}
-.rc-review-he{flex:none;min-width:64px;max-width:40%;font-family:var(--f-he);font-weight:700;font-size:16px;line-height:1.2;text-align:center;direction:rtl}
+.rc-review-he{flex:none;min-width:64px;max-width:40%;font-family:var(--f-he);font-weight:700;font-size:16px;line-height:1.32;text-align:center;direction:rtl}
 .pm-expl-mark{font-size:14px}
 .pm-expl-t{font-size:14px;line-height:1.3;padding:0 6px}
 @media print{.pm-expl-t{font-size:12.5px}}
@@ -1426,8 +1427,9 @@ a.partner:hover{border-color:var(--gold-line);box-shadow:0 8px 22px -14px rgba(2
 
 /* «Гематрия дня» */
 .daily-card{text-align:center;display:grid;gap:10px;justify-items:center}
-.daily-word{font-size:clamp(48px,14vw,76px);font-weight:700;line-height:1.1;color:var(--ink)}
-.daily-gloss{color:var(--muted);font-size:16px;margin-top:-6px}
+/* слово дня — с огласовками: строкам и переводу под ним нужно место под знаки (24.12.2026) */
+.daily-word{font-size:clamp(48px,14vw,76px);font-weight:700;line-height:1.22;color:var(--ink)}
+.daily-gloss{color:var(--muted);font-size:16px;margin-top:2px}
 .daily-tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
 .daily-tiles span{display:grid;justify-items:center;min-width:42px;padding:6px 8px;border:1px solid var(--gold-line);border-radius:8px;background:var(--gold-soft)}
 .daily-tiles b{font-family:var(--f-he);font-size:24px;font-weight:500;line-height:1.1}

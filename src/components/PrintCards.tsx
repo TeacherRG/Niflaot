@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useI18n } from '../i18n';
 import type { Lesson, RebbeCardsData } from '../lessons/types';
-import { displayNames } from '../core/names';
+import { cardHe } from '../core/cardNikud';
 import { cardsOnly } from '../lessons';
 import { SITE_HOST } from '../core/site';
 import { Icon } from './ui';
@@ -101,7 +101,7 @@ export function PrintCards({ lesson, cards }: { lesson: Lesson; cards: RebbeCard
             <CardPage title={t('cards.verseCards')}>
               {cards.items.map((it, k) => (
                 <div key={k} className="pm-card pm-words">
-                  <span className="pm-verse he">{displayNames(it.verse)}</span>
+                  <span className="pm-verse he">{cardHe(lesson.slug, it.verse)}</span>
                   <span className="pm-tr">{ct.items[k].verse}</span>
                   <span className="pm-copy">© niflaot.app 5787</span>
                 </div>
@@ -123,7 +123,7 @@ export function PrintCards({ lesson, cards }: { lesson: Lesson; cards: RebbeCard
           <section className="pm-info">
             <h2>{t('memo.explanations')}</h2>
             {cards.items.map((it, k) => (
-              <CardInfo key={k} item={it} text={ct.items[k]} n={k + 1} />
+              <CardInfo key={k} item={it} text={ct.items[k]} n={k + 1} slug={lesson.slug} />
             ))}
           </section>
         )}

@@ -2,11 +2,14 @@
  * Огласовки для карточек «Знаете ли вы?» (владелец, 08.12.2026: «везде Тора с огласовками»): слова Торы — из Ленинградского
  * кодекса (`public/reading/torah/text/`, без знаков кантилляции), слова комментария — вручную, `src/core/factNikudExtra.json`.
  * Пишет `src/core/factNikud.json` = {слово без огласовок: с огласовками}. `--check` — только проверить, что всё на месте.
+ * Буквы — как в уроке (по ним считают); слово, которое стоит одно, — с точкой в первой букве בגדכפת (`standalone`,
+ * как на карточках уроков — src/core/cardNikud.ts).
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { LESSONS } from '../src/lessons';
 import { collectFacts, sidesOf } from '../src/core/facts';
 import { factPhrases, plainHe, stripTaamim } from '../src/core/factNikud';
+import { standalone } from '../src/core/cardNikud';
 
 const BOOKS = ['Genesis', 'Exodus', 'Leviticus', 'Numbers', 'Deuteronomy'];
 const verses: [string, string[], string[]][] = []; // ref, voweled words, plain words
@@ -48,7 +51,7 @@ const out: Record<string, string> = {};
 const miss: string[] = [];
 for (const [p, torah] of want) {
   if (/^[א-ת]$/.test(p)) continue; // a single letter
-  if (extra[p]) { out[p] = extra[p]; continue; }
+  if (extra[p]) { out[p] = standalone(extra[p]); continue; }
   const ws = p.split(' ').map(plainHe);
   let hit: string | undefined;
   const close = near.get(p) ?? new Map<string, number>();
@@ -58,8 +61,15 @@ for (const [p, torah] of want) {
       for (let i = 0; i + ws.length <= pw.length && !hit; i++) if (ws.every((w, k) => pw[i + k] === w)) hit = vw.slice(i, i + ws.length).join(' ');
       if (hit) break;
     }
-  if (hit) out[p] = hit;
+  if (hit) out[p] = standalone(hit);
   else miss.push(p);
+}
+// only vowels are added: the letters on screen are the letters that are counted (לפוסלו מכהונה — with its ו)
+const lettersOf = (x: string) => plainHe(x).replace(/[^א-ת ]/g, '').replace(/(^| )([והבכלמש]*)יהוה(?= |$)/g, '$1$2ה').replace(/אלק/g, 'אלה');
+const other = Object.entries(out).filter(([p, v]) => lettersOf(v) !== lettersOf(p));
+if (other.length) {
+  console.error(`fact-nikud: буквы не те (${other.length}) — с огласовками слово пишется так же, как в уроке:\n  ${other.map(([p, v]) => `${p} → ${v}`).join('\n  ')}`);
+  process.exit(1);
 }
 if (miss.length && !process.env.PARTIAL) {
   console.error(`fact-nikud: нет огласовок (${miss.length}) — добавить в src/core/factNikudExtra.json:\n  ${miss.join('\n  ')}`);
