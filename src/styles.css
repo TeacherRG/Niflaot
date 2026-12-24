@@ -1262,12 +1262,16 @@ p.calc .he{font-family:var(--f-he);font-size:1.2em;font-weight:700;color:var(--i
 @media print{
   .sheet-paper.pm{font-size:10pt}
   .pm-head p{font-size:9.5pt}
-  .pp{font-size:8.6pt;line-height:1.33;padding-bottom:6px;margin-bottom:6px}
-  .sheet-paper .pp h3{font-size:11pt}
-  .pp-verse{font-size:11pt}
-  .pp-verse-tr,.pp-cap{font-size:8pt}
-  .pp-quote .he{font-size:10pt}
-  .pp-eq{font-size:9.3pt}
+  /* компактнее (владелец, 24.12.2026: у Ваехи объяснения не помещались на 2 страницы — третья почти пустая) */
+  .pp{font-size:8.2pt;line-height:1.27;padding-bottom:5px;margin-bottom:5px}
+  .pp p{margin-top:2px}
+  .pp-quote{margin-top:3px}
+  .pp-calc{margin-top:2px}
+  .sheet-paper .pp h3{font-size:10.5pt}
+  .pp-verse{font-size:10.5pt;line-height:1.25}
+  .pp-verse-tr,.pp-cap{font-size:7.8pt}
+  .pp-quote .he{font-size:9.5pt;line-height:1.35}
+  .pp-eq{font-size:8.8pt;line-height:1.3}
   .pp-note,.pp-kind,.pp-src{font-size:7.8pt}
   .pp-k{font-size:6.8pt}
   .pp-img{width:38px;height:51px}
