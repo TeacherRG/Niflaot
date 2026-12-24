@@ -335,8 +335,15 @@ function quotaOf(body: string): { daily: boolean; retry?: number; reason: string
     const details = (JSON.parse(body) as { error?: { message?: string; details?: { violations?: { quotaId?: string; quotaValue?: string }[]; retryDelay?: string }[] } }).error;
     const v = (details?.details ?? []).flatMap((d) => d.violations ?? []);
     const reason = v.map((x) => `${x.quotaId ?? ''} limit ${x.quotaValue ?? '?'}`.trim()).join('; ') || details?.message?.slice(0, 200) || 'quota';
-    const retry = Number((details?.details ?? []).find((d) => d.retryDelay)?.retryDelay?.replace(/s$/, ''));
-    return { daily: /PerDay/i.test(reason), retry: Number.isFinite(retry) ? Math.ceil(retry) : undefined, reason };
+    const delay = Number((details?.details ?? []).find((d) => d.retryDelay)?.retryDelay?.replace(/s$/, ''));
+    // Interactions API отвечает без violations, словами: «limit: 100 requests per day on Tier 1. Please retry in 8h18m33s»
+    const msg = details?.message ?? '';
+    const m = /retry in (?:(\d+)h)?(?:(\d+)m)?(?:([\d.]+)s)?/i.exec(msg);
+    const told = m && (m[1] || m[2] || m[3]) ? Number(m[1] ?? 0) * 3600 + Number(m[2] ?? 0) * 60 + Math.ceil(Number(m[3] ?? 0)) : NaN;
+    const retry = Number.isFinite(delay) ? Math.ceil(delay) : Number.isFinite(told) ? told : undefined;
+    // дневной лимит: так названа квота, так сказано словами — или ждать велено дольше четверти часа
+    const daily = /per\s*day/i.test(reason) || /per\s*day/i.test(msg) || (retry ?? 0) > 900;
+    return { daily, retry, reason };
   } catch {
     return { daily: false, reason: body.slice(0, 200) };
   }
@@ -801,6 +808,13 @@ function check() {
       }
       const he = judge('הֲרֵי הוּא הַמֶּלֶךְ', 'הרי הוא המלך', 'he'), heBad = judge('הֲרֵי הוּא הַמֶּלֶךְ', 'שלום לכם ילדים', 'he');
       if (!he.ok || heBad.ok) errors.push('проверка «услышано = текст»: иврит');
+      // лимиты Gemini: дневной — запись останавливается сразу, минутный — ждёт
+      const day = quotaOf(JSON.stringify({ error: { code: 429, message: 'Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 8h18m33s or upgrade your tier at https://aistudio.google.com/rate-limit.' } }));
+      const minute = quotaOf(JSON.stringify({ error: { code: 429, message: 'Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per minute on Tier 1). Please retry in 27s.' } }));
+      const named = quotaOf(JSON.stringify({ error: { message: 'quota', details: [{ violations: [{ quotaId: 'GenerateRequestsPerDayPerProjectPerModel', quotaValue: '100' }] }, { retryDelay: '41s' }] } }));
+      if (!day.daily || day.retry !== 8 * 3600 + 18 * 60 + 33) errors.push('лимит Gemini: дневной лимит, названный словами, не узнан');
+      if (minute.daily || minute.retry !== 27) errors.push('лимит Gemini: минутный лимит принят за дневной');
+      if (!named.daily || named.retry !== 41) errors.push('лимит Gemini: дневная квота по названию не узнана');
     }
     for (const [w, to] of Object.entries(STRESS)) if (to.replace(/\u0301/g, '') !== w || (to.match(/\u0301/g) ?? []).length !== 1) errors.push(`лист произношения: «${w}» → «${to}»`);
     const cards = (m.mashal ?? []).map((d) => JSON.parse(readFileSync(`public/maamarim/${m.id}/mashal/${dayFile(d)}.json`, 'utf8')) as VoicedCard);
