@@ -25708,6 +25708,102 @@
    }
   }
  },
+ "ex-4-2": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Шмот 4:2",
+   "en": "Exodus 4:2",
+   "de": "Schemot 4,2"
+  },
+  "ref": "Exodus 4:2",
+  "url": "https://www.sefaria.org/Exodus_4.2",
+  "he": [
+   "וַיֹּאמֶר אֵלָיו ה׳ מזה [מַה־] [זֶּה] בְיָדֶךָ וַיֹּאמֶר מַטֶּה׃"
+  ],
+  "en": [
+   "And the L-rd said unto him: ‘What is that in thy hand?’ And he said: ‘A rod.’"
+  ],
+  "ru": [
+   "И сказал ему Г-сподь: Что у тебя в руке? И сказал: Посох."
+  ],
+  "de": [
+   "Da sprach <i>G-tt</i> zu ihm: Was ist dies in deiner Hand? Er sprach: Ein Stab."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "ex-4-17": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Шмот 4:17",
+   "en": "Exodus 4:17",
+   "de": "Schemot 4,17"
+  },
+  "ref": "Exodus 4:17",
+  "url": "https://www.sefaria.org/Exodus_4.17",
+  "he": [
+   "וְאֶת־הַמַּטֶּה הַזֶּה תִּקַּח בְּיָדֶךָ אֲשֶׁר תַּעֲשֶׂה־בּוֹ אֶת־הָאֹתֹת׃"
+  ],
+  "en": [
+   "And thou shalt take in thy hand this rod, wherewith thou shalt do the signs.’"
+  ],
+  "ru": [
+   "И этот посох возьми с собой — с его помощью ты будешь совершать чудеса."
+  ],
+  "de": [
+   "Und diesen Stab nimmst du in deine Hand, mit welchem du die Zeichen vollbringen sollst."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
  "ex-3-2": {
   "kind": {
    "ru": "Тора",
