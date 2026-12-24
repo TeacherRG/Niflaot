@@ -32,6 +32,8 @@ const ROUTES = [
   ['#/academy', 'kids', {}],
   ['#/tanya', 'adults', {}],
   ['#/rambam', 'adults', {}],
+  ['#/maamar', 'adults', {}],
+  ['#/maamar/bati-5727/3', 'adults', {}],
   ['#/groups', 'adults', {}],
   ['#/groups', 'kids', {}],
   ['#/account', 'adults', {}],

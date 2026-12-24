@@ -11,6 +11,7 @@ import { allPassages, passageDate } from '../src/core/hemshech';
 import { LESSONS, PARSHIOT } from '../src/lessons';
 import { rambamAhead, tanyaAhead, tanyaMissing } from './check-rambam';
 import { soferAhead } from './check-sofer';
+import { maamarAhead } from './check-maamar';
 
 /** две недели — 12 учебных дней (вс–пт) */
 const TARGET = 12;
@@ -144,6 +145,14 @@ if (sf.text >= today) {
   const ok = n >= 13 || sf.slides >= sf.text;
   if (!ok) behind++;
   out.push(`  ${ok ? '✓' : '⚠'} Курс сойфера — слайды: до ${sf.slides} — ${n} дн. вперёд${ok ? '' : `  → готовить: src/sofer/decks/<симан>.json → rambam-make-slides.ts <симан> (${sf.missing.join(', ')})`}`);
+}
+// «Маамар — глава в день» (src/maamarim): слайды каждого дня, который ещё впереди, — заранее (как у Тании)
+for (const mm of maamarAhead(today)) {
+  if (mm.last < today) continue;
+  const ok = !mm.missing.length;
+  if (!ok) behind++;
+  out.push(`  ${ok ? '✓' : '⚠'} Маамар «${mm.id}» — слайды: ${ok ? `все дни до ${mm.last}` : `нет у ${mm.missing.length} дн.  → готовить: src/maamarim/pages/${mm.id}-<NN>.json → tanya-make-pages.ts maamar:${mm.id}-<NN> (или PDF владельца → fetch-maamar.py slides)`}`);
+  if (!ok) out.push(`    без слайдов: ${mm.missing.slice(0, 6).join(', ')}${mm.missing.length > 6 ? '…' : ''}`);
 }
 if (lastShabbat < today) out.push(`  ⚠ В src/lessons/parshiot.ts нет главы этой недели — добавить следующую.`);
 out.push(behind ? `Отстаёт: ${behind}. Скажи владельцу и предложи подготовить (сначала то, что кончается раньше).` : 'Всё готово на 2 недели вперёд.');

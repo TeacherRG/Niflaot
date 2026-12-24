@@ -1,0 +1,237 @@
+import { useEffect, useState, type CSSProperties } from 'react';
+import { useI18n } from '../i18n';
+import { TopBar } from './TopBar';
+import { Colophon } from './Colophon';
+import { civilDate, jewishDate } from '../core/hebrewDate';
+import { localToday } from '../core/tanakh';
+import { setOtherPage } from '../core/assistant';
+import { heNum, slideSrc, type Slide } from '../core/rambam';
+import { dateOfDay, dayOn, doneKey, loadMaamarSlides, loadMaamarText, slidesDir, useMaamarDone, type MaamarText } from '../core/maamar';
+import { currentMaamar, maamarById, maamarLang, type Maamar, type MaamarDay } from '../maamarim';
+import { useFocus, useSlideSync } from './slideSync';
+import './maamarPage.css';
+
+/** what a day is, in words: «Вступление», «Маамар Ребе Раяца, 5710», «Маамар Ребе, глава א» */
+function dayKind(d: MaamarDay, t: ReturnType<typeof useI18n>['t']) {
+  return d.kind === 'rebbe' ? t('maamar.kind.rebbe', { n: d.letter ?? '' }) : t(d.kind === 'ryz' ? 'maamar.kind.ryz' : 'maamar.kind.intro');
+}
+
+/**
+ * `#/maamar[/<id>[/<day>]]` — «Маамар — глава в день» (src/maamarim, src/core/maamar.ts): a maamar cut into study days — its text
+ * on the right, the slides explaining it on the left, following each other (slideSync; `data-h` — the part of the day's text),
+ * as «Тания — урок в день». Without a day — the day of the common plan (before its start — day 1). All the days are open.
+ * The text is Hebrew (the introduction — the project's own, in the language of the content); the slides — in Russian for now.
+ */
+export function MaamarPage({ id, day: asked }: { id?: string; day?: number }) {
+  const { t, locale } = useI18n();
+  const lang = maamarLang(locale);
+  const today = localToday();
+  const m: Maamar = maamarById(id) ?? currentMaamar();
+  const total = m.days.length;
+  const planDay = dayOn(m, today);
+  const day = Math.max(1, Math.min(total, asked ?? planDay));
+  const meta = m.days[day - 1];
+  const [text, setText] = useState<MaamarText | null | undefined>(undefined);
+  const [slides, setSlides] = useState<Slide[] | null>(null);
+  const [done, mark] = useMaamarDone();
+  const focus = useFocus();
+  const { active, lit, textBox, track, aside, goSlide, onTrack, openUnit } = useSlideSync(slides, `${m.id}:${day}`);
+
+  useEffect(() => {
+    let live = true;
+    setText(undefined);
+    setSlides(null);
+    loadMaamarText(m.id, day, lang).then((x) => live && setText(x));
+    loadMaamarSlides(m.id, day).then((x) => live && setSlides(x));
+    return () => {
+      live = false;
+    };
+  }, [m.id, day, lang]);
+
+  const date = dateOfDay(m, day);
+  useEffect(() => {
+    document.title = `${m.title[lang]} · ${t('maamar.dayOf', { n: day, m: total })} · ${t('app.title')}`;
+  }, [m, day, total, lang, t]);
+  useEffect(() => {
+    if (!text) return;
+    const kindEn =
+      meta.kind === 'rebbe' ? `the Rebbe's maamar, section ${meta.letter}` : meta.kind === 'ryz' ? 'chapter 17 of the maamar of the Rebbe Rayatz (5710)' : 'an introduction';
+    setOtherPage({
+      kind: 'hemshech',
+      context: () =>
+        `Page: «${m.title.en}» — ${m.said.en}; day ${day} of ${total}: ${kindEn} — ${meta.title.en}. ${text.lang === 'he' ? `Hebrew text (${text.where}).` : "The project's own introduction."}\n\n` +
+        text.sections.map((s) => `${s.letter}. ${s.title ? s.title + '\n' : ''}${s.paras.join('\n')}`).join('\n\n') +
+        (slides ? `\n\nThe slides explaining it:\n${slides.map((s) => `[${s.hl ? s.hl.join('–') : '—'}] ${s.title}: ${s.text}`).join('\n')}` : ''),
+    });
+    return () => setOtherPage(null);
+  }, [text, slides, day]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const imgOf = (img: string) => slideSrc(slidesDir(m.id, day), img);
+  const unit = (hl: [number, number]) => (hl[0] === hl[1] ? heNum(hl[0]) : `${heNum(hl[0])}–${heNum(hl[1])}`);
+  const isDone = (n: number) => (done[doneKey(m.id, n)] ?? 0) > 0;
+  const href = (n: number) => `#/maamar/${m.id}/${n}`;
+  const he = text?.lang === 'he';
+
+  return (
+    <>
+      <TopBar title={t('maamar.title')} />
+      <div className="wrap tk rm mm">
+        <nav className="tk-dates no-print" aria-label={t('maamar.nav')}>
+          {day > 1 ? (
+            <a className="tk-step prev" href={href(day - 1)} aria-label={t('maamar.prev')} title={t('maamar.prev')}>
+              <span aria-hidden="true">‹</span>
+              <small>{t('maamar.dayShort', { n: day - 1 })}</small>
+            </a>
+          ) : (
+            <span className="tk-step prev" />
+          )}
+          <div className="tk-date">
+            <b>{t('maamar.dayOf', { n: day, m: total })}</b>
+            <span>{civilDate(date, locale)}</span>
+            <span className="tk-hdate he" lang="he">
+              {jewishDate(date)}
+            </span>
+            {day !== planDay && (
+              <a className="tk-today" href="#/maamar">
+                {t('maamar.toToday')}
+              </a>
+            )}
+          </div>
+          {day < total ? (
+            <a className="tk-step next" href={href(day + 1)} aria-label={t('maamar.next')} title={t('maamar.next')}>
+              <span aria-hidden="true">›</span>
+              <small>{t('maamar.dayShort', { n: day + 1 })}</small>
+            </a>
+          ) : (
+            <span className="tk-step next" />
+          )}
+        </nav>
+        <header className="tk-head rm-head">
+          <p className="tk-kicker">{t('maamar.kicker')}</p>
+          <h1>{m.title[lang]}</h1>
+          <p className="rm-he he" lang="he">
+            {m.he}
+          </p>
+          <p className="sc-src mm-sub">
+            <b>{dayKind(meta, t)}.</b> {meta.title[lang]}
+          </p>
+        </header>
+        {text === undefined ? (
+          <p className="tk-note">{t('rm.loading')}</p>
+        ) : text === null ? (
+          <p className="tk-note">{t('maamar.notReady')}</p>
+        ) : (
+          <>
+            {slides && (
+              <p className="rm-rotate no-print">
+                <span aria-hidden="true">⟲</span> {t('rm.rotate')}
+              </p>
+            )}
+            <div className={slides ? 'rm-split' : 'rm-split solo'} style={slides?.[0] ? ({ '--rm-ar': `${slides[0].w} / ${slides[0].h}` } as CSSProperties) : undefined}>
+              {slides && (
+                <aside className="rm-slides" aria-label={t('maamar.slides')} ref={aside}>
+                  <div className="rm-track" ref={track} onScroll={onTrack} dir="ltr">
+                    {slides.map((s, k) => (
+                      <figure key={s.img} className="rm-slide">
+                        <img src={imgOf(s.img)} width={s.w} height={s.h} alt={`${s.title}. ${s.text}`} loading={k < 2 ? 'eager' : 'lazy'} decoding="async" />
+                      </figure>
+                    ))}
+                  </div>
+                  <div className="rm-ctl">
+                    <button type="button" className="rm-arrow" onClick={() => goSlide(Math.max(0, active - 1))} disabled={active === 0} aria-label={t('rm.slidePrev')}>
+                      ‹
+                    </button>
+                    <span className="rm-cap">
+                      <b>
+                        {active + 1} / {slides.length}
+                      </b>
+                      {slides[active]?.hl && (
+                        <>
+                          {' · '}
+                          {t('maamar.part')}{' '}
+                          <bdi className="he" lang="he">
+                            {unit(slides[active].hl!)}
+                          </bdi>
+                        </>
+                      )}
+                    </span>
+                    <a className="rm-full" href={imgOf(slides[active]?.img ?? '')} target="_blank" rel="noopener" aria-label={t('rm.full')} title={t('rm.full')}>
+                      ⤢
+                    </a>
+                    <button type="button" className="rm-arrow" onClick={() => goSlide(Math.min(slides.length - 1, active + 1))} disabled={active === slides.length - 1} aria-label={t('rm.slideNext')}>
+                      ›
+                    </button>
+                  </div>
+                </aside>
+              )}
+              <section className="rm-text sc-text" ref={textBox}>
+                <div className="rm-tools no-print">
+                  <span className="rm-where he" lang="he">
+                    {text.where}
+                  </span>
+                  {slides && (
+                    <button type="button" className="rm-focus-btn" onClick={focus.toggle} aria-pressed={focus.on} title={focus.on ? t('rm.focusExit') : t('rm.focus')}>
+                      <span aria-hidden="true">{focus.on ? '✕' : '⛶'}</span>
+                      <span className="rm-focus-l">{focus.on ? t('rm.focusExit') : t('rm.focus')}</span>
+                    </button>
+                  )}
+                </div>
+                {text.sections.map((s) => {
+                  const on = lit && s.n >= lit[0] && s.n <= lit[1];
+                  return (
+                    <div key={s.n} className={`rm-h sc-sec${on ? ' on' : ''}${he ? '' : ' mm-own'}`} data-h={s.n} lang={text.lang} dir={he ? 'rtl' : 'ltr'}>
+                      {s.title && <h2 className={he ? 'sc-title he' : 'sc-title'}>{s.title}</h2>}
+                      {s.paras.map((p, i) => (
+                        <p key={i} className={he ? 'he' : undefined}>
+                          {i === 0 && (
+                            <>
+                              <button type="button" className="rm-n" onClick={() => openUnit(s.n)} aria-label={t('maamar.partN', { n: s.letter })}>
+                                {s.letter}
+                              </button>{' '}
+                            </>
+                          )}
+                          {p}
+                        </p>
+                      ))}
+                    </div>
+                  );
+                })}
+                <p className="rm-credit">{t(text.src === 'rebbe' ? 'maamar.credit.rebbe' : text.src === 'ryz' ? 'maamar.credit.ryz' : 'maamar.credit.intro')}</p>
+                <label className="tk-done rm-done">
+                  <input type="checkbox" checked={isDone(day)} onChange={(e) => mark(m.id, day, e.target.checked)} />
+                  <span>{t('maamar.done')}</span>
+                </label>
+                {day < total && (
+                  <p className="mm-next no-print">
+                    <a href={href(day + 1)}>{t('maamar.nextDay', { n: day + 1 })} →</a>
+                  </p>
+                )}
+              </section>
+            </div>
+          </>
+        )}
+        <details className="mm-days no-print">
+          <summary>
+            {t('maamar.allDays', { m: total })} <span aria-hidden="true">▾</span>
+          </summary>
+          <ol>
+            {m.days.map((d, k) => (
+              <li key={k}>
+                <a href={href(k + 1)} aria-current={k + 1 === day ? 'page' : undefined}>
+                  <span className="mm-n">{isDone(k + 1) ? '✓' : k + 1}</span>
+                  <span className="mm-t">
+                    <b>{d.title[lang]}</b>
+                    <small>
+                      {dayKind(d, t)} · {civilDate(dateOfDay(m, k + 1), locale)}
+                    </small>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </details>
+      </div>
+      <Colophon />
+    </>
+  );
+}
