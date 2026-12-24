@@ -58,7 +58,9 @@ export function useSlideSync(slides: SyncSlide[] | null, key: string) {
   const goSlide = useCallback((k: number, fromText = false) => {
     const el = track.current;
     if (!el) return;
-    const left = el.clientWidth * k * (document.dir === 'rtl' ? -1 : 1);
+    // by the strip's own direction, not the page's: the strip is always left to right (`dir="ltr"`), and on the Hebrew
+    // interface the page's «rtl» sent it to a negative place — the arrows, a tap on a part and the text turned nothing
+    const left = el.clientWidth * k * (getComputedStyle(el).direction === 'rtl' ? -1 : 1);
     if (Math.abs(el.scrollLeft - left) < 3) return;
     if (fromText) auto.current.slide = Date.now() + 2500;
     // a neighbour — smoothly; far away — at once (a smooth run over many snapped slides takes seconds)

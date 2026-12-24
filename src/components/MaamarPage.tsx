@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { Fragment, useEffect, useState, type CSSProperties } from 'react';
 import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
 import { Colophon } from './Colophon';
@@ -21,6 +21,9 @@ function dayKind(d: MaamarDay, t: ReturnType<typeof useI18n>['t']) {
  * on the right, the slides explaining it on the left, following each other (slideSync; `data-h` — the part of the day's text),
  * as «Тания — урок в день». Without a day — the day of the common plan (before its start — day 1). All the days are open.
  * The text is Hebrew (the introduction — the project's own, in the language of the content); the slides — in Russian for now.
+ * The explanation covers the whole day, slide after slide: the caption names the slide and its parts («слайд 1 из 3 · части א–ב»),
+ * a line under the tools says how the slides turn, and where the text passes to the next slide a line names it and opens it
+ * (owner, 24.12.2026: «перевод есть только для первых двух букв — почему дальше нет?» — «1 / 3 · часть א–ב» read as «only these»).
  * `part` (`#/maamar/<id>/<day>/<part>`) — a part of the day's text the reader was sent to (the game «Профессиональная притча»,
  * MashalPage.tsx, links to the words its question stands on): the page scrolls to it and marks it.
  */
@@ -88,6 +91,15 @@ export function MaamarPage({ id, day: asked, part }: { id?: string; day?: number
 
   const imgOf = (img: string) => slideSrc(slidesDir(m.id, day), img);
   const unit = (hl: [number, number]) => (hl[0] === hl[1] ? heNum(hl[0]) : `${heNum(hl[0])}–${heNum(hl[1])}`);
+  /** the first slide that explains a part of the text (−1 — none) */
+  const slideOfPart = (n: number) => slides?.findIndex((x) => x.hl && n >= x.hl[0] && n <= x.hl[1]) ?? -1;
+  /** the last slide that goes on about the parts slide `k` opens (two slides on one part: «слайды 4–5 из 5») */
+  const opens = new Set(text ? text.sections.map((x) => slideOfPart(x.n)) : []);
+  const lastOf = (k: number) => {
+    let j = k;
+    while (slides && j + 1 < slides.length && !opens.has(j + 1)) j++;
+    return j;
+  };
   const isDone = (n: number) => (done[doneKey(m.id, n)] ?? 0) > 0;
   const href = (n: number) => `#/maamar/${m.id}/${n}`;
   const he = text?.lang === 'he';
@@ -162,16 +174,16 @@ export function MaamarPage({ id, day: asked, part }: { id?: string; day?: number
                       ‹
                     </button>
                     <span className="rm-cap">
-                      <b>
-                        {active + 1} / {slides.length}
-                      </b>
+                      <b>{t('maamar.slideOf', { n: active + 1, m: slides.length })}</b>
                       {slides[active]?.hl && (
                         <>
                           {' · '}
-                          {t('maamar.part')}{' '}
-                          <bdi className="he" lang="he">
-                            {unit(slides[active].hl!)}
-                          </bdi>
+                          <span className="mm-cap-p">
+                            {t(slides[active].hl![0] === slides[active].hl![1] ? 'maamar.part' : 'maamar.parts')}{' '}
+                            <bdi className="he" lang="he">
+                              {unit(slides[active].hl!)}
+                            </bdi>
+                          </span>
                         </>
                       )}
                     </span>
@@ -185,6 +197,7 @@ export function MaamarPage({ id, day: asked, part }: { id?: string; day?: number
                 </aside>
               )}
               <section className="rm-text sc-text" ref={textBox}>
+                {slides && slides.length > 1 && <p className="mm-hint no-print">{t('maamar.hint', { m: slides.length })}</p>}
                 <div className="rm-tools no-print">
                   <span className="rm-where he" lang="he">
                     {text.where}
@@ -196,10 +209,29 @@ export function MaamarPage({ id, day: asked, part }: { id?: string; day?: number
                     </button>
                   )}
                 </div>
-                {text.sections.map((s) => {
+                {text.sections.map((s, i) => {
                   const on = lit && s.n >= lit[0] && s.n <= lit[1];
+                  // where the text passes to the next slide of the explanation, a line says so and opens it
+                  const k = slideOfPart(s.n);
+                  const next = k > 0 && (i === 0 || slideOfPart(text.sections[i - 1].n) !== k) ? slides![k] : null;
                   return (
-                    <div key={s.n} className={`rm-h sc-sec${on ? ' on' : ''}${he ? '' : ' mm-own'}${s.n === part ? ' mm-go' : ''}`} data-h={s.n} lang={text.lang} dir={he ? 'rtl' : 'ltr'}>
+                    <Fragment key={s.n}>
+                      {next?.hl && (
+                        <button type="button" className={`mm-more no-print${active === k ? ' on' : ''}`} onClick={() => goSlide(k, true)} dir={ui === 'he' ? 'rtl' : 'ltr'}>
+                          <span>
+                            {t(next.hl[0] === next.hl[1] ? 'maamar.moreOne' : 'maamar.moreMany')}{' '}
+                            <bdi className="he" lang="he">
+                              {unit(next.hl)}
+                            </bdi>
+                            {' — '}
+                            {lastOf(k) > k ? t('maamar.slidesOf', { a: k + 1, b: lastOf(k) + 1, m: slides!.length }) : t('maamar.slideOf', { n: k + 1, m: slides!.length })}
+                          </span>
+                          <span aria-hidden="true" dir="ltr">
+                            {active === k ? '▴' : ui === 'he' ? '‹' : '›'}
+                          </span>
+                        </button>
+                      )}
+                    <div className={`rm-h sc-sec${on ? ' on' : ''}${he ? '' : ' mm-own'}${s.n === part ? ' mm-go' : ''}`} data-h={s.n} lang={text.lang} dir={he ? 'rtl' : 'ltr'}>
                       {s.title && <h2 className={he ? 'sc-title he' : 'sc-title'}>{s.title}</h2>}
                       {s.paras.map((p, i) => (
                         <p key={i} className={he ? 'he' : undefined}>
@@ -214,6 +246,7 @@ export function MaamarPage({ id, day: asked, part }: { id?: string; day?: number
                         </p>
                       ))}
                     </div>
+                    </Fragment>
                   );
                 })}
                 <p className="rm-credit">{t(text.src === 'rebbe' ? 'maamar.credit.rebbe' : text.src === 'ryz' ? 'maamar.credit.ryz' : 'maamar.credit.intro')}</p>

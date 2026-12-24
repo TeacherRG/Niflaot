@@ -280,7 +280,7 @@ export function Panels() {
             <Icon name="home" />
             <span>{t('menu.home')}</span>
           </a>
-          {group(<Icon name="spark" />, t('menu.chassidut'), t('menu.chassidutSub'), inRebbe || starts('#/hemshech', '#/tanya', '#/sicha', '#/maamar', '#/mashal'), (
+          {group(<Icon name="spark" />, t('menu.chassidut'), t('menu.chassidutSub'), inRebbe || starts('#/hemshech', '#/tanya', '#/sicha', '#/maamar'), (
             <>
               {rebbeGroups.length > 0 && (
                 <details className="menu-group" open={inRebbe}>
@@ -295,7 +295,6 @@ export function Panels() {
                 </details>
               )}
               {!kids && heOk && link('#/maamar', num('ב', true), t('maamar.menu'), t('maamar.menuSub'))}
-              {!kids && link('#/mashal', num('מ', true), t('pm.menu'), t('pm.menuSub'))}
               {!kids && heOk && link('#/sicha', num('ש', true), t('sicha.menu'), currentSicha(localToday()).title.ru)}
               {link('#/hemshech', <Icon name="book" />, t('menu.hemshech'), today && 'title' in today.hs ? today.hs.title : t('hs.short'), !!today && 'title' in today.hs && today.hs.done)}
               {heOk && link('#/tanya', num('ת', true), t('tanya.menu'), t('tanya.menuSub'))}
@@ -388,7 +387,7 @@ export function Panels() {
           ))}
           {admin && link('#/nigun', <Icon name="music" />, t('nigun.title'), t('nigun.menuSub'))}
           {/* «Игры» — own section of the main menu (owner, 15.12.2026: «игры должны быть в главном меню», было в «Разном») */}
-          {group(<Icon name="grid" />, t('menu.games'), '', starts('#/games', '#/duel', '#/chain-duel', '#/count', '#/quiz', '#/daily', '#/zip', '#/patches', '#/groups', '#/book-groups', '#/word-day', '#/ladder', '#/melt', '#/chain', '#/dreidel'), (
+          {group(<Icon name="grid" />, t('menu.games'), '', starts('#/games', '#/duel', '#/chain-duel', '#/count', '#/quiz', '#/daily', '#/zip', '#/patches', '#/groups', '#/book-groups', '#/word-day', '#/ladder', '#/melt', '#/chain', '#/dreidel', '#/mashal'), (
             <>
               {link('#/games', <Icon name="grid" />, t('games.all'), t('games.allSub'))}
               {link('#/duel', num('✓✗'), t('duel.title'), t('duel.menuSub'))}
@@ -401,6 +400,8 @@ export function Panels() {
               {link('#/book-groups', num('ס', true), t('bg.title'), t('bg.menuSub'))}
               {link('#/ladder', num('ג', true), t('wl.title'), t('wl.menuSub'))}
               {link('#/melt', num('פ', true), t('ml.title'), t('ml.menuSub'))}
+              {/* «Профессиональная притча» — только среди игр, не в «Хасидуте» (владелец, 24.12.2026: «не надо смешивать»); как плитка «Игр» — взрослым и пока по-русски */}
+              {!kids && locale === 'ru' && link('#/mashal', num('מ', true), t('pm.menu'), t('pm.menuSub'))}
               {link('#/dreidel', num('נ', true), t('dr.title'), t('dr.menuSub'))}
               {link('#/daily', <Icon name="hash" />, t('daily.title'), t('daily.menuSub'))}
               {link('#/quiz', <Icon name="phone" />, t('lq.title'), t('lq.menuSub'))}
