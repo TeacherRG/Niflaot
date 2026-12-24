@@ -1,10 +1,13 @@
 import { useI18n } from '../i18n';
-import { GROUPS_TILE_KEY, LADDER_TILE_KEY, MELT_TILE_KEY, meltTile, CHAIN_TILE_KEY, chainTile, PATCHES_KEY, WORD_DAY_TILE_KEY, ZIP_KEY, dayGameTile, ladderTile, patchesTile, zipTile } from '../core/zipReminder';
+import { BOOK_GROUPS_TILE_KEY, GROUPS_TILE_KEY, groupsTile, LADDER_TILE_KEY, MELT_TILE_KEY, meltTile, CHAIN_TILE_KEY, chainTile, MASHAL_TILE_KEY, mashalTile, PATCHES_KEY, WORD_DAY_TILE_KEY, ZIP_KEY, dayGameTile, ladderTile, patchesTile, zipTile } from '../core/zipReminder';
 import { todayIso } from '../core/habit';
 import { chanukahNow } from '../core/chanukah';
 import { gameStreak, STREAK_GAMES, type GameStreak } from '../core/gameStreak';
 
 import { LESSONS, PARSHIOT, weekParsha } from '../lessons';
+import { MAAMARIM } from '../maamarim';
+import { useMode } from '../core/mode';
+import { useHebrewLevel } from '../core/hebrewLevel';
 import type { GameHebrew } from './GameKit';
 
 /** `need` — the Hebrew a game needs (a badge on «Игры»; владелец, 10.12.2026: «значки — знаем иврит, не знаем иврит») */
@@ -13,6 +16,8 @@ export type GameItem = { href: string; name: string; he: string; icon: string; s
 /** The games of the site with today's line each — the «Игры» tile of the home pages and the «Игры» page (#/games). */
 export function useGames(): GameItem[] {
   const { t, locale, ui } = useI18n();
+  const mode = useMode();
+  const noLetters = useHebrewLevel() === 'none';
   const read = (k: string) => {
     try {
       return localStorage.getItem(k);
@@ -24,8 +29,10 @@ export function useGames(): GameItem[] {
   const z = zipTile(read(ZIP_KEY), today);
   const p = patchesTile(read(PATCHES_KEY), today);
   const wd = dayGameTile(read(WORD_DAY_TILE_KEY), today);
-  const gr = dayGameTile(read(GROUPS_TILE_KEY), today);
-  const bg = dayGameTile(read('niflaot:book-groups'), today);
+  // «Четвёрки» — одна игра, два вида: слова Танаха и книги; плитка одна (groupsTile), вид меняется на странице игры (GroupsModes)
+  const grp = groupsTile(read(GROUPS_TILE_KEY), read(BOOK_GROUPS_TILE_KEY), today, noLetters);
+  const grState = (x: { today: boolean; won: boolean }) => t(!x.today ? 'home.grpSt.new' : x.won ? 'home.grpSt.won' : 'home.grpSt.lost');
+  const grSub = !grp.words.today && !grp.books.today ? t('home.grpNew') : grp.words.won && grp.books.won ? t('home.grpAll') : t('home.grpMix', { w: grState(grp.words), b: grState(grp.books) });
   const wl = ladderTile(read(LADDER_TILE_KEY), today);
   const ml = meltTile(read(MELT_TILE_KEY), today);
   const chn = chainTile(read(CHAIN_TILE_KEY), today);
@@ -33,6 +40,21 @@ export function useGames(): GameItem[] {
   const wp = weekParsha(today);
   const memoLesson = LESSONS.find((l) => l.parsha === wp && l.memo) ?? [...LESSONS].reverse().find((l) => l.memo);
   const memoParsha = memoLesson ? PARSHIOT[memoLesson.parsha] : undefined;
+  // «Профессиональная притча» — игра к главам маамара (владелец, 24.12.2026: «игра на странице игр отдельной плиткой?»):
+  // плитка ведёт к первому ещё не сыгранному дню. Взрослым (как пункт меню «Хасидут») и там, где карточки читаются, —
+  // они пока только по-русски (русский и украинский сайт).
+  const pmMaamar = [...MAAMARIM].reverse().find((m) => m.mashal?.length);
+  const pm = pmMaamar ? mashalTile(read(MASHAL_TILE_KEY), today, pmMaamar.id, pmMaamar.mashal ?? []) : null;
+  const pmDays = pmMaamar?.mashal ?? [];
+  const pmSub = !pm
+    ? ''
+    : pm.next === null
+      ? t('pm.tileAll')
+      : pm.today
+        ? t('pm.tileToday', { n: pm.next })
+        : pm.played
+          ? t('pm.tileNext', { n: pm.next, m: pmDays.length })
+          : t('pm.tileNew');
   const ch = chanukahNow();
   // the candles lit this evening: tonight's (before the evening) or now's; the eighth day — all eight
   const candles = ch ? (ch.kind === 'day8' ? 8 : ch.kind === 'until' ? 0 : ch.n) : 0;
@@ -53,11 +75,13 @@ export function useGames(): GameItem[] {
     { href: '#/zip', name: 'Zip', he: 'פָּסוּק', icon: '🧩', sub: t(z.today ? 'home.zipDone' : 'home.zipNew', { n: z.l }), done: z.today, menorah: null, need: 'none' },
     { href: '#/patches', name: t('patches.short'), he: 'טְלָאִים', icon: '🟩', sub: t(p.today ? 'home.patchesDone' : 'home.patchesNew', { n: p.l }), done: p.today, menorah: null, need: 'letters' },
     { href: '#/word-day', name: t('wd.title'), he: 'מִלַּת הַיּוֹם', icon: '🔤', sub: t(wd.today ? (wd.won ? 'home.wdWon' : 'home.wdLost') : 'home.wdNew'), done: wd.today, menorah: null, need: 'letters' },
-    { href: '#/groups', name: t('grp.title'), he: 'רְבִיעִיּוֹת', icon: '🟪', sub: t(gr.today ? (gr.won ? 'home.grpWon' : 'home.grpLost') : 'home.grpNew'), done: gr.today, menorah: null, need: 'letters' },
-    { href: '#/book-groups', name: t('bg.title'), he: 'סְפָרִים', icon: '📚', sub: t(bg.today ? (bg.won ? 'bg.tileWon' : 'bg.tileLost') : 'bg.tileNew'), done: bg.today, menorah: null, need: 'none' },
+    { href: grp.href, name: t('grp.title'), he: 'רְבִיעִיּוֹת', icon: '🟪', sub: grSub, done: grp.done, menorah: null, need: noLetters ? 'none' : 'letters' },
     { href: '#/ladder', name: t('wl.title'), he: 'סֻלַּם מִלִּים', icon: '🪜', sub: t(wl.today ? (wl.won ? 'home.wlWon' : 'home.wlLost') : 'home.wlNew'), done: wl.today, menorah: null, need: 'reads' },
     { href: '#/melt', name: t('ml.title'), he: 'בְּעַל פֶּה', icon: '📜', sub: ml.due ? t('home.mlDue', { n: ml.due }) : ml.learned ? t('home.mlDone', { n: ml.learned }) : t('home.mlNew'), done: ml.today && !ml.due, menorah: null, need: 'letters' },
     { href: '#/chain', name: t('ch.title'), he: 'שַׁרְשֶׁרֶת', icon: '🔗', sub: chn.due ? t('home.chDue', { n: chn.due }) : chn.learned ? t('home.chDone', { n: chn.learned }) : t('home.chNew'), done: chn.today && !chn.due, menorah: null, need: 'letters' },
+    ...(pmMaamar && pm && mode === 'adults' && locale === 'ru'
+      ? [{ href: `#/mashal/${pmMaamar.id}/${pm.next ?? pmDays[pmDays.length - 1]}`, name: t('pm.tileName'), he: 'מָשָׁל', icon: '💼', sub: pmSub, done: pm.today || pm.next === null, menorah: null, need: 'none' as GameHebrew }]
+      : []),
     ...(memoLesson && memoParsha
       ? [{ href: `#/${memoLesson.slug}/memo`, name: t('memo.tileName'), he: 'זִכָּרוֹן', icon: '🃏', sub: t('memo.tileSub', { p: ui === 'he' ? memoParsha.he : ((memoParsha.name as Record<string, string>)[locale] ?? memoParsha.name.ru) }), done: false, menorah: null, need: 'none' as GameHebrew }]
       : []),
@@ -68,9 +92,45 @@ export function useGames(): GameItem[] {
   ];
   // серия по каждой игре (src/core/gameStreak.ts); у дрейдла — нет
   return items.map((g) => {
-    const id = g.href.slice(2);
+    // оба вида «Четвёрок» — одна игра и одна серия
+    const id = g.href === '#/book-groups' ? 'groups' : g.href.slice(2);
     return { ...g, streak: STREAK_GAMES.includes(id) ? gameStreak(id, today) : null };
   });
+}
+
+/**
+ * «Слова · Книги» — два вида одной игры «Четвёрки» (владелец, 24.12.2026: «соедини плитку „Четвёрки: книги“ в „Четвёрки“»):
+ * на «Играх» у них одна плитка, вид меняется здесь, на странице игры. ✓ — этот вид сегодня уже сыгран.
+ */
+export function GroupsModes({ now }: { now: 'words' | 'books' }) {
+  const { t } = useI18n();
+  const today = todayIso();
+  const played = (k: string) => {
+    try {
+      return dayGameTile(localStorage.getItem(k), today).today;
+    } catch {
+      return false;
+    }
+  };
+  const modes = [
+    { id: 'words', href: '#/groups', done: played(GROUPS_TILE_KEY) },
+    { id: 'books', href: '#/book-groups', done: played(BOOK_GROUPS_TILE_KEY) },
+  ] as const;
+  return (
+    <nav className="seg grp-modes" aria-label={t('grp.modes')}>
+      {modes.map((m) => (
+        <a key={m.id} href={m.href} className={m.id === now ? 'on' : ''} aria-current={m.id === now ? 'page' : undefined} title={m.done ? t('grp.modePlayed') : undefined}>
+          {t(`grp.mode.${m.id}`)}
+          {m.done && (
+            <span className="grp-mode-ok">
+              <span aria-hidden="true">✓</span>
+              <span className="sr-only"> — {t('grp.modePlayed')}</span>
+            </span>
+          )}
+        </a>
+      ))}
+    </nav>
+  );
 }
 
 /** «🔥 5 дней подряд» на плитке игры; сегодня ещё не сыграно — «не прервите сегодня» */

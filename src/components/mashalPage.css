@@ -2,6 +2,9 @@
    Цвет со смыслом: золото — слова маамара, тхелет — притча из работы читателя. */
 .wrap.msh{max-width:680px;padding-bottom:8px}
 .msh-head{display:grid;gap:4px;margin:10px 0 12px}
+/* «← Все игры» и путь назад к главе — одной строкой (на 360 px — двумя) */
+.msh-nav{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}
+.msh-nav .all-games{margin:4px 0}
 .msh-back{justify-self:start;display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;color:var(--tchelet);text-decoration:none}
 .msh-back:hover{text-decoration:underline}
 .msh-kicker{margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}

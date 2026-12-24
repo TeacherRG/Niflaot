@@ -37,6 +37,7 @@ const ROUTES = [
   ['#/mashal/bati-5727/4', 'adults', {}],
   ['#/mashal/bati-5727/4', 'adults', { 'niflaot:profession': '{"id":"dev"}' }],
   ['#/mashal/bati-5727/10', 'kids', { 'niflaot:profession': '{"id":"home"}', 'niflaot:hebrew': 'none' }],
+  ['#/games', 'adults', {}],
   ['#/groups', 'adults', {}],
   ['#/groups', 'kids', {}],
   ['#/account', 'adults', {}],
@@ -44,6 +45,9 @@ const ROUTES = [
   ['#/word-day', 'kids', { 'niflaot:word-day-coach': '1', 'niflaot:hebrew': 'none' }],
   ['#/groups', 'adults', { 'niflaot:groups-coach': '1' }],
   ['#/groups', 'kids', { 'niflaot:groups-coach': '1', 'niflaot:hebrew': 'none' }],
+  // «Четвёрки»: книги — второй вид той же игры (переключатель «Слова · Книги»)
+  ['#/book-groups', 'adults', {}],
+  ['#/book-groups', 'kids', {}],
   ['#/ladder', 'adults', {}],
   ['#/ladder', 'kids', { 'niflaot:hebrew': 'none' }],
   ['#/zip', 'adults', {}],

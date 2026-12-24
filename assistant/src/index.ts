@@ -221,8 +221,32 @@ async function chat(env: Env, input: { messages: Turn[]; context: string }, writ
 }
 
 /**
+ * Does the model's key work? «Профессиональная притча» offers «Другая профессия» only when it does (GET /mashal):
+ * on 24.12.2026 the key of the repository turned out to be refused (401), and the page went on offering an input that
+ * could only fail. A list of models costs nothing; the answer is kept in this isolate for 10 minutes (a deploy starts
+ * new isolates, so a replaced key is seen at once). Anything but «the key is refused» counts as «works».
+ */
+let modelState: { ok: boolean; until: number } | null = null;
+const MODEL_STATE_MS = 10 * 60_000;
+const keyRefused = (e: unknown) => e instanceof Anthropic.AuthenticationError || e instanceof Anthropic.PermissionDeniedError;
+async function modelReady(env: Env): Promise<boolean> {
+  if (!env.ANTHROPIC_API_KEY) return false;
+  if (modelState && Date.now() < modelState.until) return modelState.ok;
+  try {
+    await new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 0, timeout: 8000 }).models.list({ limit: 1 });
+    modelState = { ok: true, until: Date.now() + MODEL_STATE_MS };
+  } catch (e) {
+    // the API being down for a moment is not «the key is refused»: ask again soon
+    modelState = keyRefused(e) ? { ok: false, until: Date.now() + MODEL_STATE_MS } : { ok: true, until: Date.now() + 60_000 };
+    if (!modelState.ok) console.warn('model key refused:', e instanceof Anthropic.APIError ? e.status : e);
+  }
+  return modelState.ok;
+}
+
+/**
  * «Профессиональная притча» (mashal.ts): one answer of the model — the JSON text; null — it declined.
- * Throws Error('busy') when the model is overloaded or rate-limited (the page then offers the ready parables).
+ * Throws Error('busy') when the model is overloaded or rate-limited (the page then offers the ready parables),
+ * Error('off') when the key is refused.
  */
 async function composeParable(env: Env, system: string, user: string): Promise<string | null> {
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 1, timeout: 45_000 });
@@ -241,6 +265,10 @@ async function composeParable(env: Env, system: string, user: string): Promise<s
     return block && block.type === 'text' ? block.text : '';
   } catch (e) {
     if (e instanceof Anthropic.RateLimitError || e instanceof Anthropic.InternalServerError || e instanceof Anthropic.APIConnectionError) throw new Error('busy');
+    if (keyRefused(e)) {
+      modelState = { ok: false, until: Date.now() + MODEL_STATE_MS };
+      throw new Error('off');
+    }
     throw e;
   }
 }
@@ -269,7 +297,8 @@ export default {
     if (path === '/mashal') {
       // a new parable costs a call to the model: only from the site's pages, through the rate limit
       if (!originOk(req.headers.get('Origin'), env)) return new Response('Forbidden', { status: 403, headers });
-      if (env.LIMITER) {
+      // GET only says whether parables are composed now — the page asks it before it offers «Другая профессия»
+      if (env.LIMITER && req.method !== 'GET') {
         const ip = req.headers.get('CF-Connecting-IP') ?? 'unknown';
         if (!(await env.LIMITER.limit({ key: `mashal:${ip}` })).success)
           return new Response('Too many requests', { status: 429, headers: { ...headers, 'Retry-After': '60' } });
@@ -278,6 +307,7 @@ export default {
       const r = await mashalRoute(req, env, {
         ip: await ipHash(req),
         card: (maamar, day) => siteCard(env, maamar, day),
+        ready: () => modelReady(env),
         compose: (system, user) => composeParable(env, system, user),
         store: {
           get: (key) => acc.mashalGet(key),

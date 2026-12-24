@@ -12,9 +12,11 @@ MAIL_FROM = "Нифлаот <noreply@niflaot.app>"
 # Each question is paid (up to 6 model calls) — raise it when the site grows, together with the limit in Billing.
 CHAT_DAILY_LIMIT = "1000"
 # «Профессиональная притча» (src/mashal.ts): parables composed by the model a day for everyone together (UTC day);
-# each is one paid call, kept afterwards for everyone who asks for the same profession. "0" switches the composing off
-# (the page then offers the six ready professions).
-MASHAL_DAILY_LIMIT = "300"
+# each is one paid call, kept afterwards for everyone who asks for the same profession. "0" switches the composing off:
+# GET /mashal then answers {ai: false} and the page offers only the six ready professions (no «Другая профессия»).
+# Switched off for now — the owner, 24.12.2026: «сделай пока без ИИ» (the model's key of the repository is refused, 401).
+# To switch on again: a working ANTHROPIC_API_KEY in the repository secrets, then "300" here.
+MASHAL_DAILY_LIMIT = "0"
 
 # «Слушать» (src/tts.ts): the Gemini TTS model and its male voice; changing the voice records everything anew.
 TTS_MODEL = "gemini-3.8-flash-tts"
