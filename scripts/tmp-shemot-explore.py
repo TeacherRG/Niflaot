@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""Временный разведчик выгрузки Sefaria для урока «Бааль ґа-Турим: Шмот» (в main не идёт): из облачной среды выгрузка закрыта,
-поэтому запускается в GitHub Actions и печатает в лог, что где лежит."""
+"""Временный разведчик выгрузки Sefaria для урока «Бааль ґа-Турим: Шмот» (в main не идёт), заход 2."""
 import importlib.util, json, re, sys, traceback
 from pathlib import Path
 
@@ -16,85 +15,100 @@ def safe(f, *a):
     try:
         return f(*a)
     except Exception as e:  # noqa
-        print('!! failed:', a, repr(e)[:300], flush=True)
-        traceback.print_exc(limit=1)
+        print('!! failed:', repr(e)[:300], flush=True)
+        traceback.print_exc(limit=2)
 
-LS = [
-    "Tanakh/Rishonim on Tanakh/Kitzur Ba'al HaTurim/Torah/Kitzur Ba'al HaTurim on Exodus/Hebrew/",
-    "Tanakh/Rishonim on Tanakh/Kitzur Ba'al HaTurim/Torah/Kitzur Ba'al HaTurim on Exodus/English/",
-    'Tanakh/Rishonim on Tanakh/Rashi/Torah/Rashi on Exodus/Hebrew/',
-    'Tanakh/Rishonim on Tanakh/Rashi/Torah/Rashi on Exodus/English/',
-    'Tanakh/Torah/Exodus/Hebrew/',
-    'Tanakh/Torah/Exodus/English/',
-    'Tanakh/Writings/Ruth/English/',
-    'Liturgy/Haggadah/',
-    'Liturgy/Haggadah/Pesach Haggadah/Hebrew/',
-    'Liturgy/Haggadah/Pesach Haggadah/English/',
-    'Midrash/Aggadah/Midrash Rabbah/Shemot Rabbah/Hebrew/',
-    'Midrash/Aggadah/Midrash Rabbah/Shemot Rabbah/English/',
-    'Midrash/Aggadah/Midrash Rabbah/Vayikra Rabbah/Hebrew/',
-    'Midrash/Aggadah/Midrash Rabbah/Vayikra Rabbah/English/',
-    'Midrash/Aggadah/Pirkei DeRabbi Eliezer/Hebrew/',
-    'Midrash/Aggadah/Pirkei DeRabbi Eliezer/English/',
-    'Mishnah/Seder Nezikin/Mishnah Eduyot/Hebrew/',
-    'Mishnah/Seder Nezikin/Mishnah Eduyot/English/',
-]
-for p in LS:
-    section('ls ' + p)
-    safe(fs.cmd_ls, p)
+def dump(tag, obj):
+    print(f'<<<{tag} ' + json.dumps(obj, ensure_ascii=False) + f' {tag}>>>', flush=True)
 
-BHT = "Tanakh/Rishonim on Tanakh/Kitzur Ba'al HaTurim/Torah/Kitzur Ba'al HaTurim on Exodus/"
-section('BHT Exodus 1-6 (Hebrew, On Your Way) — JSON')
-def bht_dump():
-    d = fs.load(BHT + 'Hebrew/On Your Way.json')
+def talmud(tractate_folder, daf, a, b):
+    out = {}
+    for lang, f in (('he', fs.BAVLI_HE), ('en', fs.BAVLI_EN), ('de', fs.BAVLI_DE)):
+        d = fs.load(tractate_folder + f)
+        out[lang] = d['text'][fs.daf_index(daf)][a:b + 1]
+        out[lang + '_meta'] = fs.meta(d)
+    return out
+
+section('Berakhot 8a:29-33, 8b:1-3')
+safe(lambda: dump('BER8A', talmud('Talmud/Bavli/Seder Zeraim/Berakhot/', '8a', 28, 40)))
+safe(lambda: dump('BER8B', talmud('Talmud/Bavli/Seder Zeraim/Berakhot/', '8b', 0, 5)))
+section('Sotah 12b:1-3, 11b:1')
+safe(lambda: dump('SOT12B', talmud('Talmud/Bavli/Seder Nashim/Sotah/', '12b', 0, 3)))
+safe(lambda: dump('SOT11B', talmud('Talmud/Bavli/Seder Nashim/Sotah/', '11b', 0, 0)))
+
+section('Pesach Haggadah — Magid / The Ten Plagues')
+def haggadah():
+    he = fs.load('Liturgy/Haggadah/Pesach Haggadah/Hebrew/Pesach Haggadah.json')
+    print('he meta', json.dumps(fs.meta(he), ensure_ascii=False))
+    print('Magid keys:', list(he['text']['Magid'].keys()))
+    out = {'he': he['text']['Magid']['The Ten Plagues']}
+    for name in ('Sefaria Edition', 'Koren Publishers, Jerusalem, 2013', 'Sefaria Community Translation', 'Mendes, London, 1862'):
+        try:
+            d = fs.load(f'Liturgy/Haggadah/Pesach Haggadah/English/{name}.json')
+            out[name] = d['text']['Magid'].get('The Ten Plagues')
+            out[name + ' meta'] = fs.meta(d)
+        except Exception as e:  # noqa
+            print('no', name, repr(e)[:120])
+    dump('HAGGADAH', out)
+safe(haggadah)
+
+section('Shemot Rabbah 1:8, 8:3, 5:6 (he, en, de)')
+def rabbah():
+    MR = 'Midrash/Aggadah/Midrash Rabbah/Shemot Rabbah/'
+    he = fs.load(MR + 'Hebrew/Midrash Rabbah -- TE.json')
+    en = fs.load(MR + 'English/The Sefaria Midrash Rabbah, 2022.json')
+    de = fs.load(MR + 'English/Der Midrach Schemot Rabba. Zum ersten Male ins Deutsche übertragen von Dr. August Wünsche. Leipzig 1882 [de].json')
+    out = {}
+    for c, p in ((0, 7), (7, 2), (4, 5)):
+        g = lambda d: (d['text'][c][p] if c < len(d['text']) and p < len(d['text'][c]) else None)
+        out[f'{c + 1}:{p + 1}'] = {'he': g(he), 'en': g(en), 'de': g(de)}
+    out['meta'] = {'he': fs.meta(he), 'en': fs.meta(en), 'de': fs.meta(de)}
+    dump('RABBAH', out)
+safe(rabbah)
+
+section('BHT Exodus — English (Sefaria Community Translation), what there is')
+def bht_en():
+    BHT = "Tanakh/Rishonim on Tanakh/Kitzur Ba'al HaTurim/Torah/Kitzur Ba'al HaTurim on Exodus/"
+    d = fs.load(BHT + 'English/Sefaria Community Translation.json')
     print('meta', json.dumps(fs.meta(d), ensure_ascii=False))
     out = {}
-    for c in range(0, 6):
-        for v, x in enumerate(d['text'][c]):
-            if x: out[f'{c + 1}:{v + 1}'] = x if isinstance(x, list) else [x]
-    print('<<<BHT ' + json.dumps(out, ensure_ascii=False) + ' BHT>>>')
-safe(bht_dump)
+    for path, txt in fs._walk(d['text']):
+        if txt.strip(): out['.'.join(str(x + 1) for x in path)] = txt
+    dump('BHTEN', out)
+safe(bht_en)
 
-RASHI = 'Tanakh/Rishonim on Tanakh/Rashi/Torah/Rashi on Exodus/'
-RASHI_ED = "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934.json"
-VERSES = ['1:1', '1:7', '1:10', '1:11', '1:13', '1:14', '2:1', '2:2', '2:5', '2:6', '3:2', '3:7', '3:14', '3:18', '3:20', '4:2', '4:17', '4:20', '5:3']
-section('Rashi on Exodus (Rosenbaum-Silbermann) — JSON')
-def rashi_dump():
-    he, en = fs.load(RASHI + 'Hebrew/' + RASHI_ED), fs.load(RASHI + 'English/' + RASHI_ED)
-    print('meta he', json.dumps(fs.meta(he), ensure_ascii=False), 'en', json.dumps(fs.meta(en), ensure_ascii=False))
+section('Mishnah Eduyot 2:10, PdRE 40:2 (he, en)')
+def misc():
     out = {}
-    for r in VERSES:
-        c, v = map(int, r.split(':'))
-        out[r] = {'he': he['text'][c - 1][v - 1], 'en': en['text'][c - 1][v - 1]}
-    print('<<<RASHI ' + json.dumps(out, ensure_ascii=False) + ' RASHI>>>')
-safe(rashi_dump)
+    d = fs.load('Mishnah/Seder Nezikin/Mishnah Eduyot/Hebrew/Torat Emet 357.json')
+    out['eduyot-he'] = d['text'][1][9]
+    for name in ('Mishnah Yomit by Dr. Joshua Kulp', 'Mischnajot mit deutscher Übersetzung und Erklärung. Berlin 1887-1933 [de]'):
+        e = fs.load(f'Mishnah/Seder Nezikin/Mishnah Eduyot/English/{name}.json')
+        out['eduyot ' + name] = e['text'][1][9]; out['eduyot meta ' + name] = fs.meta(e)
+    p = fs.load('Midrash/Aggadah/Pirkei DeRabbi Eliezer/Hebrew/Pirke DeRabbi Eliezer, Sefaria Vocalized Edition.json')
+    out['pdre-40-he'] = p['text'][39][:4]
+    pe = fs.load('Midrash/Aggadah/Pirkei DeRabbi Eliezer/English/Pirke de Rabbi Eliezer, trans. Rabbi Gerald Friedlander, London, 1916.json')
+    out['pdre-40-en'] = pe['text'][39][:4]
+    dump('MISC', out)
+safe(misc)
 
-FIND = [
-    ('Talmud/Bavli/Seder Zeraim/Berakhot/' + fs.BAVLI_HE, ['מקרא', 'ואחד', 'תרגום']),
-    ('Talmud/Bavli/Seder Nashim/Sotah/' + fs.BAVLI_HE, ['בכרס', 'אחד']),
-    ('Talmud/Bavli/Seder Nashim/Sotah/' + fs.BAVLI_HE, ['בפה', 'רך']),
-    ('Talmud/Bavli/Seder Nashim/Sotah/' + fs.BAVLI_HE, ['מגלולי']),
-    ('Talmud/Bavli/Seder Nashim/Sotah/' + fs.BAVLI_HE, ['מתרוסס']),
-    ('Talmud/Bavli/Seder Moed/Megillah/' + fs.BAVLI_HE, ['בתיה']),
-    ('Midrash/Aggadah/Midrash Rabbah/Shemot Rabbah', ['בכרס']),
-    ('Midrash/Aggadah/Midrash Rabbah/Shemot Rabbah', ['ארבעים', 'סאה']),
-    ('Midrash/Aggadah/Midrash Rabbah/Shemot Rabbah', ['באח']),
-    ('Midrash/Aggadah/Midrash Rabbah/Shemot Rabbah', ['שלא', 'שנו', 'שמם']),
-    ('Midrash/Aggadah/Midrash Rabbah/Vayikra Rabbah', ['שנו', 'שמם']),
-    ('Midrash/Aggadah/Midrash Rabbah/Vayikra Rabbah', ['שינו', 'שמם']),
-    ('Midrash/Aggadah/Pirkei DeRabbi Eliezer', ['המטה', 'חנוך']),
-    ('Mishnah/Seder Nezikin/Mishnah Eduyot', ['משפט', 'המצר']),
-    ('Liturgy/Haggadah/Pesach Haggadah', ['סימנים']),
-    ('Liturgy/Haggadah/Pesach Haggadah', ['ארבע', 'מכות']),
-]
-for book, words in FIND:
-    section('find ' + book + ' ' + ' '.join(words))
-    safe(fs.cmd_find, book, words)
-
-section('verses')
+section('verses: Exodus (he nikkud, en JPS 1917, ru, de Hirsch), Ruth 1:1, Proverbs 4:2')
 def verses():
-    for book, c, v in [('Tanakh/Writings/Ruth/', 1, 1), ('Tanakh/Writings/Proverbs/', 4, 2), ('Tanakh/Writings/Psalms/', 91, 15), ('Tanakh/Torah/Exodus/', 4, 2), ('Tanakh/Torah/Exodus/', 3, 18), ('Tanakh/Torah/Exodus/', 27, 10)]:
-        d = fs.load(book + fs.TANAKH_NIKKUD)
-        print(book, c, v, d['text'][c - 1][v - 1])
+    out = {}
+    E = 'Tanakh/Torah/Exodus/'
+    he, en, ru, de = fs.load(E + fs.TANAKH_NIKKUD), fs.load(E + fs.TANAKH_EN), fs.load(E + fs.TORAH_RU), fs.load(E + fs.TORAH_DE)
+    for r in ['1:1', '1:7', '1:9', '1:10', '1:13', '1:14', '2:1', '2:2', '2:5', '2:6', '3:2', '3:3', '3:4', '3:7', '3:16', '3:18', '3:20', '4:2', '4:17', '5:3', '27:10']:
+        c, v = map(int, r.split(':'))
+        g = lambda d: d['text'][c - 1][v - 1]
+        out['Exodus ' + r] = {'he': g(he), 'en': g(en), 'ru': g(ru), 'de': g(de)}
+    for book, c, v in (('Tanakh/Writings/Ruth/', 1, 1), ('Tanakh/Writings/Proverbs/', 4, 2), ('Tanakh/Writings/Psalms/', 91, 15)):
+        h, e = fs.load(book + fs.TANAKH_NIKKUD), fs.load(book + fs.TANAKH_EN)
+        x = {'he': h['text'][c - 1][v - 1], 'en': e['text'][c - 1][v - 1]}
+        try:
+            b = fs.load(book + fs.BERNFELD_DE); x['de'] = b['text'][c - 1][v - 1]
+        except Exception as ex:  # noqa
+            x['de'] = 'ERR ' + repr(ex)[:80]
+        out[book + f'{c}:{v}'] = x
+    dump('VERSES', out)
 safe(verses)
 print('\ndone', flush=True)
