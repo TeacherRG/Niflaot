@@ -10,6 +10,12 @@
     "t": "1027ubr",
     "g": "8f31826304"
    },
+   "s1": {
+    "f": "D00_STEP1_VO-8425785213.mp3",
+    "d": 4.8,
+    "t": "q68taz",
+    "g": "8425785213"
+   },
    "s1v": {
     "f": "D00_STEP1_VERSE_VO-2e422af1b9.mp3",
     "d": 4.8,
@@ -173,6 +179,84 @@
     "d": 21.4,
     "t": "1m1zy01",
     "g": "15f68abb97"
+   }
+  },
+  "02": {
+   "intro": {
+    "f": "D02_INTRO_VO-5ba9588650.mp3",
+    "d": 10.3,
+    "t": "xd6txh",
+    "g": "5ba9588650"
+   },
+   "tr": {
+    "f": "D02_TRANSLATION_VO-377d841cbc.mp3",
+    "d": 9.7,
+    "t": "zyold4",
+    "g": "377d841cbc"
+   },
+   "parable": {
+    "f": "D02_PARABLE_VO-7ec8f6225b.mp3",
+    "d": 20.3,
+    "t": "pvxjg0",
+    "g": "7ec8f6225b"
+   }
+  },
+  "04": {
+   "idea": {
+    "f": "D04_THOUGHT_VO-8f7104ef07.mp3",
+    "d": 11.5,
+    "t": "1x27ubb",
+    "g": "8f7104ef07"
+   },
+   "life": {
+    "f": "D04_CONCLUSION_VO-c2c9f23823.mp3",
+    "d": 18.9,
+    "t": "z1z3l7",
+    "g": "c2c9f23823"
+   }
+  },
+  "05": {
+   "he": {
+    "f": "D05_MAAMAR_HE_VO-7d00b44c69.mp3",
+    "d": 7.9,
+    "t": "1lgeym",
+    "g": "7d00b44c69"
+   },
+   "tr": {
+    "f": "D05_TRANSLATION_VO-31e09aee92.mp3",
+    "d": 6.9,
+    "t": "wjqxj8",
+    "g": "31e09aee92"
+   },
+   "parable": {
+    "f": "D05_PARABLE_VO-8018d7c033.mp3",
+    "d": 24.5,
+    "t": "gvk5n5",
+    "g": "8018d7c033"
+   },
+   "pro:dev": {
+    "f": "D05_PROFESSION_DEV_VO-b449a985d8.mp3",
+    "d": 41.6,
+    "t": "19i933",
+    "g": "b449a985d8"
+   },
+   "pro:teacher": {
+    "f": "D05_PROFESSION_TEACHER_VO-221b1b44c4.mp3",
+    "d": 33.7,
+    "t": "1cfj1hp",
+    "g": "221b1b44c4"
+   },
+   "pro:business": {
+    "f": "D05_PROFESSION_BUSINESS_VO-786307bb29.mp3",
+    "d": 37.9,
+    "t": "p7s1vz",
+    "g": "786307bb29"
+   },
+   "pro:home": {
+    "f": "D05_PROFESSION_HOME_VO-f26b104a1b.mp3",
+    "d": 31.9,
+    "t": "5bq6ii",
+    "g": "f26b104a1b"
    }
   }
  }
