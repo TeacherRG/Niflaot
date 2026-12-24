@@ -658,7 +658,16 @@ async function record(j: Job, o: { qa: boolean; dry: boolean; dir: string }): Pr
   const b = best!;
   b.takes = takes;
   if (b.why) return b;
-  if (!o.dry) await upload(`mashal-audio/${maamarId}/${j.file}`, b.mp3);
+  if (!o.dry) {
+    await upload(`mashal-audio/${maamarId}/${j.file}`, b.mp3);
+    // запись должна открываться по адресу, который получит страница
+    let seen: number | null = null;
+    for (let i = 0; i < 4 && !seen; i++) {
+      if (i) await sleep(2500);
+      seen = await stored(`${AUDIO_BASE}${maamarId}/${j.file}`);
+    }
+    if (!seen) return { ...b, why: 'файл выложен, но не открывается по адресу хранилища' };
+  }
   return { ...b, entry: { f: j.file, d: b.sec!, t: textStamp(j.text), g: j.g } };
 }
 

@@ -8,11 +8,14 @@ import { localToday } from '../core/tanakh';
 import { heNum } from '../core/rambam';
 import { setOtherPage } from '../core/assistant';
 import { feedback, flash, still } from '../core/fx';
+import { useKeepAwake } from '../core/keepAwake';
 import { useHebrewOnlyOk } from '../core/hebrewOnly';
 import { dayOn } from '../core/maamar';
 import { MAAMARIM, maamarById, maamarLang, maamarTr, type Maamar, type MaamarDay } from '../maamarim';
-import { PROFESSIONS, cleanProfession, shuffled, type MashalCard, type ProParable } from '../core/mashalRules';
-import { askParable, clearRun, loadMashalCard, mashalKey, readRun, saveProfession, saveRun, useAiReady, useMashalDone, useProfession, type Profession } from '../core/mashal';
+import { PROFESSIONS, cleanProfession, shuffled, type MashalCard, type ProId, type ProParable } from '../core/mashalRules';
+import { askParable, clearRun, loadMashalAudio, loadMashalCard, mashalKey, readRun, readVoiceMode, saveProfession, saveRun, saveVoiceMode, useAiReady, useMashalDone, useProfession, type Profession } from '../core/mashal';
+import { answerCues, dayLength, dayVoiced, findAudio, optionId, startCue, stepCues, wrongCue, type AudioManifest, type Cue, type VoiceStep } from '../core/mashalAudio';
+import { useVoiceQueue, type Clip, type VoiceQueue, type VoiceState } from '../core/voiceQueue';
 import './mashalPage.css';
 
 type T = ReturnType<typeof useI18n>['t'];
@@ -93,6 +96,32 @@ function ProPicker({ current, seen = [], onPick }: { current: Profession | null;
   );
 }
 
+const SOUNDING = new Set(['loading', 'playing', 'gap']);
+/** the voice is on this place of the screen right now */
+const sounding = (v: VoiceState, key: string) => v.key === key && SOUNDING.has(v.status);
+
+/**
+ * «Прослушать» — a small button by a piece of text: the voice reads this piece alone (the owner's score: several short
+ * buttons rather than one long track). While it sounds, the same button is the pause.
+ */
+function Say({ what, clips, voice, vq, tag }: { what: string; clips: Clip[]; voice: VoiceState; vq: VoiceQueue; tag: string }) {
+  const { t } = useI18n();
+  if (!clips.length) return null;
+  const mine = voice.tag === tag;
+  const on = mine && SOUNDING.has(voice.status);
+  return (
+    <button
+      type="button"
+      className={`msh-say${on ? ' on' : ''}`}
+      aria-label={`${t(on ? 'pm.voice.pause' : 'pm.voice.hear')}: ${what}`}
+      title={t(on ? 'pm.voice.pause' : 'pm.voice.hear')}
+      onClick={() => (on ? vq.pause() : mine && voice.status === 'paused' ? vq.resume() : vq.play(clips, tag))}
+    >
+      <span aria-hidden="true">{on ? '❚❚' : '▶'}</span>
+    </button>
+  );
+}
+
 /**
  * `#/mashal[/<маамар>[/<день>]]` — «Профессиональная притча»: игра к главе дня маамара (src/core/mashalRules.ts, mashal.ts).
  * Сначала — «Начало»: что это за игра, пять шагов одной строкой, профессия. Дальше один шаг на экране: притча самой главы
@@ -105,9 +134,14 @@ function ProPicker({ current, seen = [], onPick }: { current: Profession | null;
  * профессий. Без дня — день общего плана (до начала — первый).
  * Игра идёт на переводе, поэтому уровень иврита её не закрывает; ссылки на саму главу видит тот, кому глава открыта.
  * Где остановились — `niflaot:mashal-run` (на первом экране — «Продолжить»).
+ * **Аудиоквест** (владелец, 24.12.2026: «только голосовой аудиоквест по выбору пользователя в начале»): на первом экране —
+ * «Читать | Слушать». В режиме «Слушать» шаг, открытый нажатием, читает голос — готовые записи (src/core/mashalAudio.ts):
+ * вступление дня, слова главы, перевод, притча, история профессии, вопрос с вариантами, объяснение, мысль дня и шаг на
+ * сегодня; у каждого куска — своя «Прослушать». Музыки и звуков игры в этом режиме нет — только голос; после вариантов
+ * ответа и в «парах» он молчит. Запись сделана по тексту на экране: текст изменили — место молчит, пока не запишут заново.
  */
 export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
-  const { t, locale } = useI18n();
+  const { t, locale, ui } = useI18n();
   const lang = maamarLang(locale);
   const m = maamarById(id) ?? withGame();
   const days = m.mashal ?? [];
@@ -139,6 +173,10 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
   const [q, setQ] = useState<{ no: number[]; ok: boolean }>({ no: [], ok: false });
   const [seen, setSeen] = useState<string[]>(() => saved?.seen ?? []);
   const [ai, setAi] = useState<{ key: string; state: 'wait' | 'not' | 'busy' | 'off' | 'fail' } | { key: string; state: 'ok'; parable: ProParable } | null>(null);
+  /** the audio quest: the list of ready recordings, the reader's choice «Читать / Слушать» and the voice itself */
+  const [audio, setAudio] = useState<AudioManifest | null>(null);
+  const [listen, setListen] = useState(readVoiceMode);
+  const [voice, vq] = useVoiceQueue();
   const box = useRef<HTMLElement>(null);
   const moved = useRef(false);
   /** where the card just chosen stood: it flies from there to its place by the idea */
@@ -154,6 +192,14 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
       live = false;
     };
   }, [m.id, day]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    let live = true;
+    void loadMashalAudio(m.id).then((x) => live && setAudio(x));
+    return () => {
+      live = false;
+    };
+  }, [m.id]);
 
   // a profession of the reader's own: the server composes its parable from the day's card (while the first step is being read)
   const own = profession && 'own' in profession ? profession.own : null;
@@ -171,6 +217,12 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
   const parable: ProParable | null = !card || !profession ? null : 'id' in profession ? (card.pro[profession.id] ?? null) : ai?.key === own && ai.state === 'ok' ? ai.parable : null;
   const mine = profession ? proKey(profession) : '';
   const matched = Math.min(pairs, joined);
+  // the recordings are Russian, and so are the game's own lines they read: the audio quest is offered on the Russian site
+  const hasVoice = ui === 'ru' && !!audio && Object.keys(audio.files).length > 0;
+  const canVoice = hasVoice && !!card && dayVoiced(audio, card, day);
+  const voiceOn = listen && canVoice;
+  const readyPro = profession && 'id' in profession ? profession.id : null;
+  useKeepAwake(voiceOn && SOUNDING.has(voice.status));
 
   useEffect(() => {
     document.title = `${t('pm.title')} · ${m.title[lang]}, ${t('maamar.dayShort', { n: day })} · ${t('app.title')}`;
@@ -258,6 +310,7 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
 
   const go = (s: Step) => {
     moved.current = true;
+    if (voiceOn) vq.unlock();
     setStep(s);
     setFar((x) => (s > x ? s : x));
     setHit(false);
@@ -269,6 +322,7 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
   const begin = (fresh = false) => {
     if (!profession) return;
     moved.current = true;
+    if (voiceOn) vq.unlock();
     if (fresh || !cont) {
       clearRun();
       setSaved(null);
@@ -299,6 +353,7 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
     }
     if (!started) return;
     moved.current = true;
+    if (voiceOn) vq.unlock();
     setPicking(false);
     if (!same && step > 2) setStep(2);
   };
@@ -308,6 +363,7 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
   };
   const back = () => {
     moved.current = true;
+    if (voiceOn) vq.unlock();
     if (step === 1) setStarted(false);
     else go((step - 1) as Step);
   };
@@ -315,12 +371,15 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
     if (k === matched) {
       flew.current = el.getBoundingClientRect();
       moved.current = true;
-      feedback(matched + 1 === pairs ? 'pair' : 'right', matched + 1, null);
+      // the audio quest is the voice alone: no sounds of the game; the last pair — and the voice says so
+      if (!voiceOn) feedback(matched + 1 === pairs ? 'pair' : 'right', matched + 1, null);
+      else if (matched + 1 === pairs) say(cuesOf(3, { joined: true }), 'step3');
       setTried([]);
       setHit(true);
       setJoined(matched + 1);
     } else {
-      feedback('wrong', 0, el);
+      if (voiceOn) flash(el, 'wrong');
+      else feedback('wrong', 0, el);
       setHit(false);
       setTried((x) => (x.includes(k) ? x : [...x, k]));
     }
@@ -333,6 +392,73 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
     () => (card ? shuffled([{ text: card.break.right, ok: true }, ...card.break.wrong.map((text) => ({ text, ok: false }))], `${m.id}:${day}:${card.break.right}`) : []),
     [card, m.id, day],
   );
+  // ——— the audio quest: what the voice reads on a step, in the order of the screen ———
+  /** the lines of the game by their keys — for the audio module, which knows them as plain strings */
+  const tx = (key: string) => t(key as Parameters<T>[0]);
+  const clipsOf = (cues: Cue[]): Clip[] =>
+    cues.flatMap((c) => {
+      const a = findAudio(audio, c.day, c.id, c.text);
+      return a ? [{ key: c.id, src: a.src, gap: c.gap, d: a.d }] : [];
+    });
+  const cuesOf = (s: VoiceStep, over: { joined?: boolean } = {}): Cue[] =>
+    card
+      ? stepCues(s, card, day, {
+          t: tx,
+          verse: meta.kind === 'intro',
+          pro: readyPro,
+          joined: over.joined ?? matched === pairs,
+          options: options.map((o) => o.text),
+          ok: q.ok,
+          missed: q.no.length > 0,
+        })
+      : [];
+  const say = (cues: Cue[], tag: string) => vq.play(clipsOf(cues), tag);
+  /** one piece of the step — its «Прослушать» */
+  const piece = (s: VoiceStep, ...ids: string[]) => clipsOf(cuesOf(s).filter((c) => ids.includes(c.id)));
+  // a step opened by the reader's tap is read aloud from its beginning; a page just opened keeps silent (▶ starts it)
+  useEffect(() => {
+    if (!voiceOn || !inGame) return vq.stop();
+    if (moved.current) say(cuesOf(step), `step${step}`);
+  }, [voiceOn, inGame, step, step === 2 ? mine : '']); // eslint-disable-line react-hooks/exhaustive-deps
+  /** «Читать | Слушать» on the first screen; choosing «Слушать» lets the voice say what the game is */
+  const choose = (on: boolean) => {
+    saveVoiceMode(on);
+    setListen(on);
+    if (on && canVoice) {
+      vq.unlock();
+      say([startCue(tx)], 'start');
+    } else vq.stop();
+  };
+  /** the player of the step: ▶ reads it from the beginning, ❚❚ pauses, ▶ again goes on */
+  const playStep = () => {
+    if (SOUNDING.has(voice.status)) return vq.pause();
+    if (voice.status === 'paused' || voice.status === 'error') return vq.resume();
+    vq.unlock();
+    say(cuesOf(step), `step${step}`);
+  };
+  const againStep = () => {
+    vq.unlock();
+    say(cuesOf(step), `step${step}`);
+  };
+  /** the class of a piece of text the voice is reading right now */
+  const on = (...keys: string[]) => (voiceOn && keys.some((k) => sounding(voice, k)) ? ' msh-on' : '');
+  /** what sounds now, in the words of the screen */
+  const nowName = (): string => {
+    const k = voice.key;
+    if (k === 'intro') return t('pm.voice.b.intro');
+    if (k === 'he') return t(meta.kind === 'intro' ? 'pm.s1.verse' : 'pm.s1.he');
+    if (k === 'bhe') return t('pm.break.src');
+    if (k === 'tr' || k === 'btr') return t('pm.s1.tr');
+    if (k === 'parable') return t('pm.s1.what');
+    if (k.startsWith('pro:')) return t(`pm.eyes.${k.slice(4) as ProId}`);
+    if (k.startsWith('opt:')) return t('pm.voice.b.opt', { n: options.findIndex((o) => optionId(o.text) === k) + 1, m: options.length });
+    if (k === 'why' || k === 'right' || k === 'right2') return t('pm.voice.b.why');
+    if (k === 'idea') return t('pm.life.idea');
+    if (k === 'life') return t('pm.life.step');
+    if (k === 'q:limit' || k === 'q:said') return t('pm.voice.b.q');
+    return stepName(step);
+  };
+  const minutes = card && canVoice ? Math.max(1, Math.round(dayLength(audio, card, day, { t: tx, verse: meta.kind === 'intro', pro: readyPro }) / 60)) : 0;
   const chapter = (part?: number) => `#/maamar/${m.id}/${day}${part ? `/${part}` : ''}`;
   /** where the words stand — «Маамар Ребе, глава ב · часть ה»; for a reader the chapter is open to — a link to that part */
   const where = (n: number) => {
@@ -413,6 +539,30 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
                 </li>
               ))}
             </ol>
+            {hasVoice && (
+              <div className="msh-mode">
+                <h3 className="msh-h3" id="msh-mode">
+                  {t('pm.voice.h')}
+                </h3>
+                <div className="seg gk-seg" role="group" aria-labelledby="msh-mode">
+                  <button type="button" className={listen ? '' : 'on'} aria-pressed={!listen} onClick={() => choose(false)}>
+                    {t('pm.voice.read')}
+                  </button>
+                  <button type="button" className={listen ? 'on' : ''} aria-pressed={listen} onClick={() => choose(true)}>
+                    {t('pm.voice.listen')}
+                  </button>
+                </div>
+                <p className="msh-note" role="status">
+                  {!listen ? t('pm.voice.readP') : canVoice ? t('pm.voice.p', { n: minutes }) : t('pm.voice.notYet')}
+                </p>
+                {voiceOn && (
+                  <p className="msh-about">
+                    <Say what={t('pm.voice.about')} clips={clipsOf([startCue(tx)])} voice={voice} vq={vq} tag="start" />
+                    <span>{t('pm.voice.about')}</span>
+                  </p>
+                )}
+              </div>
+            )}
             <h3 className="msh-h3" id="msh-pro">
               {t('pm.pro.h')}
             </h3>
@@ -429,7 +579,7 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
             {profession && (
               <div className="msh-act">
                 <button type="button" className="btn" onClick={() => begin()}>
-                  {cont ? t('pm.intro.resume', { n: cont, m: STEPS.length }) : t('pm.intro.go')}
+                  {cont ? t('pm.intro.resume', { n: cont, m: STEPS.length }) : t(voiceOn ? 'pm.voice.go' : 'pm.intro.go')}
                   {GO}
                 </button>
               </div>
@@ -481,28 +631,69 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
                   </button>
                 )}
               </p>
+              {voiceOn && (
+                <div className={`msh-voice${SOUNDING.has(voice.status) ? ' on' : ''}`} role="group" aria-label={t('pm.voice.bar')}>
+                  <button type="button" className="msh-vplay" onClick={playStep} aria-label={t(SOUNDING.has(voice.status) ? 'pm.voice.pause' : 'pm.voice.play')}>
+                    <span aria-hidden="true">{SOUNDING.has(voice.status) ? '❚❚' : '▶'}</span>
+                  </button>
+                  <p className="msh-vnow" role="status">
+                    {voice.status === 'error' ? (
+                      t('pm.voice.error')
+                    ) : voice.status === 'loading' ? (
+                      t('pm.voice.loading')
+                    ) : voice.status === 'playing' || voice.status === 'gap' || voice.status === 'paused' ? (
+                      <>
+                        <small>{t(voice.status === 'paused' ? 'pm.voice.paused' : 'pm.voice.now')}</small> <b>{nowName()}</b>
+                      </>
+                    ) : voice.status === 'ended' ? (
+                      t((step === 3 && matched < pairs) || (step === 4 && !q.ok) ? 'pm.voice.silent' : 'pm.voice.ended')
+                    ) : (
+                      t('pm.voice.idle')
+                    )}
+                  </p>
+                  {voice.status !== 'idle' && voice.status !== 'ended' && (
+                    <button type="button" className="msh-vagain" onClick={againStep} aria-label={t('pm.voice.again')} title={t('pm.voice.again')}>
+                      <span aria-hidden="true">↻</span>
+                    </button>
+                  )}
+                </div>
+              )}
               {step === 1 ? (
                 <>
                   <h2 id="msh-h" tabIndex={-1}>
                     {t('pm.step.1')}
                   </h2>
-                  <p className="msh-lead">{t('pm.s1.lead')}</p>
+                  {voiceOn && card.intro && (
+                    <p className={`msh-introline${on('intro')}`} lang="ru" dir="ltr">
+                      {card.intro}
+                    </p>
+                  )}
+                  <p className={`msh-lead${on('s1', 's1v')}`}>{t('pm.s1.lead')}</p>
                   <figure className="msh-quote">
-                    <small className="msh-cap gold">{t(meta.kind === 'intro' ? 'pm.s1.verse' : 'pm.s1.he')}</small>
-                    <blockquote className="he" lang="he" dir="rtl">
+                    <small className="msh-cap gold">
+                      {t(meta.kind === 'intro' ? 'pm.s1.verse' : 'pm.s1.he')}
+                      {voiceOn && <Say what={t(meta.kind === 'intro' ? 'pm.s1.verse' : 'pm.s1.he')} clips={piece(1, 'he')} voice={voice} vq={vq} tag="he" />}
+                    </small>
+                    <blockquote className={`he${on('he')}`} lang="he" dir="rtl">
                       {card.mashal.he}
                     </blockquote>
                     <figcaption>
-                      <small className="msh-cap gold">{t('pm.s1.tr')}</small>
-                      <span className="msh-tr" lang="ru" dir="ltr">
+                      <small className="msh-cap gold">
+                        {t('pm.s1.tr')}
+                        {voiceOn && <Say what={t('pm.s1.tr')} clips={piece(1, 'tr')} voice={voice} vq={vq} tag="tr" />}
+                      </small>
+                      <span className={`msh-tr${on('tr')}`} lang="ru" dir="ltr">
                         {card.mashal.tr}
                       </span>
                       {where(card.mashal.part)}
                     </figcaption>
                   </figure>
                   <div className="msh-part">
-                    <small className="msh-cap">{t('pm.s1.what')}</small>
-                    <p className="msh-text" lang="ru" dir="ltr">
+                    <small className="msh-cap">
+                      {t('pm.s1.what')}
+                      {voiceOn && <Say what={t('pm.s1.what')} clips={piece(1, 'parable')} voice={voice} vq={vq} tag="parable" />}
+                    </small>
+                    <p className={`msh-text${on('parable')}`} lang="ru" dir="ltr">
                       {card.mashal.text}
                     </p>
                   </div>
@@ -519,9 +710,9 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
                   </h2>
                   {parable ? (
                     <>
-                      <p className="msh-lead">{t('pm.s2.lead')}</p>
+                      <p className={`msh-lead${on('s2')}`}>{t('pm.s2.lead')}</p>
                       <div className="msh-part">
-                        <div className="msh-yours" lang="ru" dir="ltr">
+                        <div className={`msh-yours${readyPro ? on(`pro:${readyPro}`) : ''}`} lang="ru" dir="ltr">
                           {parable.text.split(/\n{2,}/).map((x, i) => (
                             <p key={i} className="msh-text">
                               {x}
@@ -529,6 +720,7 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
                           ))}
                         </div>
                         <p className="msh-note">{own ? t('pm.ai') : t('pm.ours')}</p>
+                        {voiceOn && !piece(2, `pro:${readyPro}`).length && <p className="msh-note">{t('pm.voice.noStory')}</p>}
                       </div>
                       {after === 3 && <p className="msh-task">{t('pm.s2.task', { m: pairs })}</p>}
                       <div className="msh-act">
@@ -555,7 +747,7 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
                   <h2 id="msh-h" tabIndex={-1}>
                     {t('pm.step.3')}
                   </h2>
-                  <p className="msh-lead">{t(matched < pairs ? 'pm.match.lead' : 'pm.match.done')}</p>
+                  <p className={`msh-lead${on('pairs', 'pairs-done')}`}>{t(matched < pairs ? 'pm.match.lead' : 'pm.match.done')}</p>
                   {matched < pairs && (
                     <details className="msh-recall">
                       <summary>
@@ -638,7 +830,7 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
                   <h2 id="msh-h" tabIndex={-1}>
                     {stepName(4)}
                   </h2>
-                  <p className="msh-lead">{t(card.break.kind === 'limit' ? 'pm.break.lead.limit' : 'pm.break.lead.said')}</p>
+                  <p className={`msh-lead${on('q:limit', 'q:said')}`}>{t(card.break.kind === 'limit' ? 'pm.break.lead.limit' : 'pm.break.lead.said')}</p>
                   <div className="msh-opts">
                     {options.map((o, k) => {
                       const no = q.no.includes(k);
@@ -646,14 +838,18 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
                         <button
                           key={k}
                           type="button"
-                          className={`msh-opt${q.ok ? (o.ok ? ' yes' : ' off') : no ? ' tried' : ''}`}
+                          className={`msh-opt${q.ok ? (o.ok ? ' yes' : ' off') : no ? ' tried' : ''}${on(optionId(o.text))}`}
                           lang="ru"
                           dir="ltr"
                           aria-disabled={q.ok || no}
                           onClick={(e) => {
                             if (q.ok || no) return;
                             moved.current = true;
-                            feedback(o.ok ? 'right' : 'wrong', 1, e.currentTarget);
+                            if (voiceOn) {
+                              // the voice alone answers: «Верно» with the explanation and the words of the chapter, or a calm «подумайте ещё»
+                              flash(e.currentTarget, o.ok ? 'right' : 'wrong');
+                              say(o.ok ? answerCues(card, day, { t: tx, missed: q.no.length > 0 }) : [wrongCue(tx)], o.ok ? 'answer' : 'wrong');
+                            } else feedback(o.ok ? 'right' : 'wrong', 1, e.currentTarget);
                             setQ((x) => (o.ok ? { ...x, ok: true } : { ...x, no: [...x.no, k] }));
                           }}
                         >
@@ -664,21 +860,24 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
                     })}
                   </div>
                   {!q.ok ? (
-                    <p className="msh-hint" role="status">
+                    <p className={`msh-hint${on('wrong')}`} role="status">
                       {q.no.length ? t('pm.break.no') : '\u00a0'}
                     </p>
                   ) : (
                     <>
                       <div className="msh-why" role="status">
-                        <p lang="ru" dir="ltr">
+                        <p className={on('right', 'right2', 'why').trim() || undefined} lang="ru" dir="ltr">
                           <b>{t(q.no.length ? 'pm.break.right2' : 'pm.break.right')}</b> {card.break.why}
                         </p>
-                        <small className="msh-cap gold">{t('pm.break.src')}</small>
-                        <blockquote className="he" lang="he" dir="rtl">
+                        <small className="msh-cap gold">
+                          {t('pm.break.src')}
+                          {voiceOn && <Say what={t('pm.break.src')} clips={piece(4, 'bhe', 'btr')} voice={voice} vq={vq} tag="bhe" />}
+                        </small>
+                        <blockquote className={`he${on('bhe')}`} lang="he" dir="rtl">
                           {card.break.he}
                         </blockquote>
                         {card.break.tr && (
-                          <span className="msh-tr" lang="ru" dir="ltr">
+                          <span className={`msh-tr${on('btr')}`} lang="ru" dir="ltr">
                             {card.break.tr}
                           </span>
                         )}
@@ -698,14 +897,20 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
                     {t('pm.step.5')}
                   </h2>
                   <div className="msh-part">
-                    <small className="msh-cap gold">{t('pm.life.idea')}</small>
-                    <p className="msh-idea" lang="ru" dir="ltr">
+                    <small className="msh-cap gold">
+                      {t('pm.life.idea')}
+                      {voiceOn && <Say what={t('pm.life.idea')} clips={piece(5, 'idea')} voice={voice} vq={vq} tag="idea" />}
+                    </small>
+                    <p className={`msh-idea${on('idea')}`} lang="ru" dir="ltr">
                       {card.idea}
                     </p>
                   </div>
                   <div className="msh-part">
-                    <small className="msh-cap">{t('pm.life.step')}</small>
-                    <p className="msh-text" lang="ru" dir="ltr">
+                    <small className="msh-cap">
+                      {t('pm.life.step')}
+                      {voiceOn && <Say what={t('pm.life.step')} clips={piece(5, 'life')} voice={voice} vq={vq} tag="life" />}
+                    </small>
+                    <p className={`msh-text${on('life')}`} lang="ru" dir="ltr">
                       {card.life}
                     </p>
                     <p className="msh-note">{t('pm.life.note')}</p>
@@ -743,7 +948,10 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
                 </>
               )}
             </section>
-            <p className="msh-credit">{t(meta.kind === 'rebbe' ? 'pm.credit.rebbe' : meta.kind === 'ryz' ? 'pm.credit.ryz' : 'pm.credit.intro')}</p>
+            <p className="msh-credit">
+              {t(meta.kind === 'rebbe' ? 'pm.credit.rebbe' : meta.kind === 'ryz' ? 'pm.credit.ryz' : 'pm.credit.intro')}
+              {voiceOn && <> {t('pm.voice.credit')}</>}
+            </p>
           </>
         )}
 

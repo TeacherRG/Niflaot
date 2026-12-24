@@ -5,6 +5,7 @@
  * {"<маамар>:<день>": время в с}: синхронизируются, как `niflaot:maamar-done`.
  * История для своей профессии — сервер проекта (assistant/src/mashal.ts): POST /mashal; ответ помнится на устройстве.
  * Где остановились — `niflaot:mashal-run` (одна игра, последняя): только на устройстве.
+ * Аудиоквест — список готовых записей `…/mashal/audio.json` и выбор «Читать / Слушать» `niflaot:mashal-voice` (на устройстве).
  */
 import { useCallback, useEffect, useState } from 'react';
 import { root } from './tanakh';
@@ -13,12 +14,43 @@ import { earn } from './coins';
 import { ASSISTANT_URL } from './assistant';
 import { dayFile } from '../maamarim';
 import { cardStamp, cleanProfession, parableProblems, professionKey, PROFESSIONS, type MashalCard, type ProId, type ProParable } from './mashalRules';
+import type { AudioManifest } from './mashalAudio';
 
 export const loadMashalCard = (id: string, day: number): Promise<MashalCard | null> =>
   fetch(`${root()}maamarim/${id}/mashal/${dayFile(day)}.json`).then(
     (r) => (r.ok ? (r.json() as Promise<MashalCard>).catch(() => null) : null),
     () => null,
   );
+
+// ——— аудиоквест: список готовых записей голоса и выбор «Читать / Слушать» ———
+/** список записей маамара (public/maamarim/<маамар>/mashal/audio.json); нет его — null: игра без голоса */
+const audioLists = new Map<string, Promise<AudioManifest | null>>();
+export function loadMashalAudio(id: string): Promise<AudioManifest | null> {
+  let p = audioLists.get(id);
+  if (!p) {
+    p = fetch(`${root()}maamarim/${id}/mashal/audio.json`).then(
+      (r) => (r.ok ? (r.json() as Promise<AudioManifest>).then((m) => (m && m.v === 1 && typeof m.base === 'string' && m.files ? m : null)).catch(() => null) : null),
+      () => null,
+    );
+    audioLists.set(id, p);
+  }
+  return p;
+}
+/** как играть: читать или слушать (аудиоквест) — выбор на первом экране игры; только на устройстве */
+export const MASHAL_VOICE_KEY = 'niflaot:mashal-voice';
+export function readVoiceMode(): boolean {
+  try {
+    return localStorage.getItem(MASHAL_VOICE_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+export function saveVoiceMode(on: boolean) {
+  try {
+    if (on) localStorage.setItem(MASHAL_VOICE_KEY, '1');
+    else localStorage.removeItem(MASHAL_VOICE_KEY);
+  } catch {}
+}
 
 // ——— профессия ———
 export const PROFESSION_KEY = 'niflaot:profession';
