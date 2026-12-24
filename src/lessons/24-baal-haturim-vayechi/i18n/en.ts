@@ -40,7 +40,7 @@ const en: LessonText = {
     'ראובן בכרי אתה': '“Reuven, you are my firstborn”',
     'שכם': '“shechem” — “portion” (and the city of Shechem)',
     'אחד': '“one”',
-    'שכם אחד': '“one portion” (“shechem echad”)',
+    'שכם אחד': '“one portion” (“shechem achad”)',
     'ואני נתתי לך שכם אחד על אחיך': '“and I give you one portion above your brothers”',
     'בחלק בכורה': '“in the share of the firstborn”',
     'חלק אחד': '“one share”',
@@ -107,7 +107,7 @@ const en: LessonText = {
     'ידך': 'yadecha',
     'ראובן': 'Reuven',
     'שכם': 'shechem',
-    'אחד': 'echad',
+    'אחד': 'achad',
     'ושמעו': 'veshim’u',
     'בני': 'bnei',
     'יעקב': 'Yaakov',
@@ -195,7 +195,7 @@ const en: LessonText = {
       ],
       reveal: {
         h: 'The birthright passed to Yosef',
-        p: '“Reuven” = 259 = “lo bechor,” “not a firstborn,” and “shechem echad” = 373 = “b’chelek bechorah,” “in the share of the firstborn”: the firstborn’s double portion passed to Yosef — his sons became two tribes. And the name Yosef itself, written with its letters in full, = 233 = “bechorah,” “the birthright.”',
+        p: '“Reuven” = 259 = “lo bechor,” “not a firstborn,” and “shechem achad” = 373 = “b’chelek bechorah,” “in the share of the firstborn”: the firstborn’s double portion passed to Yosef — his sons became two tribes. And the name Yosef itself, written with its letters in full, = 233 = “bechorah,” “the birthright.”',
       },
       lessons: [
         {

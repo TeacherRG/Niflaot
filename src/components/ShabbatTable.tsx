@@ -2,7 +2,8 @@ import { useEffect } from 'react';
 import { Html, useI18n, type Locale } from '../i18n';
 import { LESSON_GROUPS, PARSHIOT, weekParsha, type Lesson, type ParshaId } from '../lessons';
 import { teacherOf } from '../lessons/teachers';
-import { displayNames } from '../core/names';
+import { cardHe } from '../core/cardNikud';
+import { HebrewRuns } from './Hebrew';
 import { stripFootnotes } from '../sources/footnotes';
 import { tableSheet } from '../core/shabbatTable';
 import { useMode } from '../core/mode';
@@ -12,12 +13,12 @@ import { PrintMasthead } from './PrintBrand';
 import { NotFound } from './PageStates';
 import { SLOGAN_HE, Slogan } from './Slogan';
 
-/** Torah words in Hebrew with their translation under them. */
-function Verse({ he, tr }: { he: string; tr: string }) {
+/** Torah words in Hebrew (with the vowels of the lesson's cards) and their translation under them. */
+function Verse({ slug, he, tr }: { slug: string; he: string; tr: string }) {
   return (
     <p className="st-verse">
       <span className="he" lang="he" dir="rtl">
-        {displayNames(he)}
+        {cardHe(slug, he)}
       </span>
       <span className="st-tr">«{tr}»</span>
     </p>
@@ -57,7 +58,7 @@ function RebbePoem({ lesson, k, adults }: { lesson: Lesson; k: number; adults: b
   const c = pick(lesson.texts).value.cards!.items[k];
   return (
     <li className="st-item">
-      <Verse he={lesson.cards!.items[k].verse} tr={c.verse} />
+      <Verse slug={lesson.slug} he={lesson.cards!.items[k].verse} tr={c.verse} />
       {adults ? (
         <p className="st-prose">
           <b>{c.card}.</b> {c.horaah}
@@ -82,11 +83,11 @@ function Gematria({ lesson, k }: { lesson: Lesson; k: number }) {
     <li className="st-item">
       <h4>{tx.title}</h4>
       <div className="st-gline">
-        <Verse he={m.verse} tr={tx.verse} />
+        <Verse slug={lesson.slug} he={m.verse} tr={tx.verse} />
         {m.gematria!.map((g, j) => (
           <p key={j} className="st-eq" dir="rtl">
             <span className="he" lang="he">
-              {displayNames(g.a)}
+              {cardHe(lesson.slug, g.a)}
             </span>
             <span className="st-op">=</span>
             <b className="num">{g.v}</b>
@@ -94,14 +95,17 @@ function Gematria({ lesson, k }: { lesson: Lesson; k: number }) {
               <>
                 <span className="st-op">=</span>
                 <span className="he" lang="he">
-                  {displayNames(g.b)}
+                  {cardHe(lesson.slug, g.b)}
                 </span>
               </>
             )}
           </p>
         ))}
       </div>
-      <p>{tx.explain}</p>
+      {/* иврит в объяснении — отдельными вставками справа налево: иначе «נא ידך = 51 + 34 = 85» читается задом наперёд */}
+      <p>
+        <HebrewRuns text={tx.explain} />
+      </p>
       <p className="st-moral">
         <b>{t('memo.learn')}</b> {tx.moral}
       </p>

@@ -178,15 +178,20 @@ for (const locale of ['ru', 'en', 'de'] as const) {
     return x && { torah: x.kind.en === 'Torah', ref: x.ref, title: x.title[locale] ?? x.title.en, he: x.he, tr: locale !== 'en' && tr === x.en ? [] : tr! };
   };
   const twu = torahUnits(torahWords(LESSONS, locale), torahVerses(LESSONS, source, locale));
+  // the words of the lessons' cards have their vowels (src/core/cardNikud.ts); the key — progress, the lesson's glossary — has none
+  for (const it of twu.flatMap((u) => u.items))
+    if ((!/[\u05B0-\u05BC\u05C1\u05C2\u05C7]/.test(it.he) && !/^[והבכלמש]?ה׳$/.test(it.he)) || /[\u0591-\u05C7]/.test(it.key)) err(`слова Торы ${locale}: «${it.key}» — на карточке должны быть огласовки, в ключе — нет`);
   const kidsVerse = twu.flatMap((u) => u.items).filter((it) => it.verse);
   if (kidsVerse.length < 8) err(`слова Торы ${locale}: стихов для «Составьте стих» — ${kidsVerse.length}`);
   for (const it of kidsVerse) {
     const v = it.verse!;
     if (v.words.length < VERSE_MIN || v.words.length > VERSE_MAX_KIDS || !v.tr.trim() || /</.test(v.tr) || !/\d[:,]\d/.test(v.ref))
       err(`слова Торы ${locale}: стих ${v.ref} к ${it.he} — не тот`);
-    // the verse has vowel points, the word of the lesson has none: by letters, words joined by a maqaf apart
-    const plainVerse = v.words.flatMap((w) => w.split('־')).map((w) => w.replace(/[\u0591-\u05C7]/g, '')).join(' ');
-    if (!` ${plainVerse} `.includes(` ${it.he} `)) err(`слова Торы ${locale}: в стихе ${v.ref} нет слова ${it.he}`);
+    // the verse and the word of the lesson are compared by letters (the word of a card stands alone: the dot of its first
+    // letter is back — src/core/cardNikud.ts), words joined by a maqaf apart
+    const plain = (w: string) => w.replace(/[\u0591-\u05C7]/g, '');
+    const plainVerse = v.words.flatMap((w) => w.split('־')).map(plain).join(' ');
+    if (!` ${plainVerse} `.includes(` ${plain(it.he)} `)) err(`слова Торы ${locale}: в стихе ${v.ref} нет слова ${it.he}`);
     if (v.words.some((w) => !/[\u05B0-\u05BC\u05C1\u05C2\u05C7]/.test(w) && w !== 'ה׳') || /[[\]]/.test(v.words.join(' '))) err(`слова Торы ${locale}: стих ${v.ref} без огласовок — ${v.words.join(' ')}`);
   }
   // Verse examples remain available on word introductions, but are no longer forced as a difficult exercise.

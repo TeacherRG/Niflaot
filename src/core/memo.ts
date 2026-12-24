@@ -28,19 +28,25 @@ export function memoImages(lesson: Lesson, print = false): string[] {
 /** Whether the lesson's Memo has a colour set (memo/color/NN.webp). */
 export const memoHasColor = (lesson: Lesson) => pictures(COLOR, `-${lesson.slug}/memo/color/`).length > 0;
 
-/** «בראשית ברא = 913 + 203 = 1116» — the sum of a phrase word by word (shown with respectful Names). */
-export function sumLine(phrase: string) {
+/** How a phrase of a pair is written out: with the lesson's vowels (`cardHe`), else — with respectful Names. */
+type Show = (he: string) => string;
+
+/**
+ * «בְּרֵאשִׁית בָּרָא = 913 + 203 = 1116» — the sum of a phrase word by word. The numbers are counted by the letters of the
+ * lesson; `show` only writes the phrase out (with vowels, with respectful Names).
+ */
+export function sumLine(phrase: string, show: Show = displayNames) {
   const words = phrase.split(/\s+/).filter(Boolean);
   const parts = words.map(gematria);
-  return `${displayNames(phrase)} = ${parts.length > 1 ? `${parts.join(' + ')} = ` : ''}${gematria(phrase)}`;
+  return `${show(phrase)} = ${parts.length > 1 ? `${parts.join(' + ')} = ` : ''}${gematria(phrase)}`;
 }
 
 /** The lines of a gematria: each side with its sum. */
-export const gematriaLines = (g: MemoGematria) => [sumLine(g.a), ...(g.b ? [sumLine(g.b)] : [])];
+export const gematriaLines = (g: MemoGematria, show: Show = displayNames) => [sumLine(g.a, show), ...(g.b ? [sumLine(g.b, show)] : [])];
 
-/** «בראשית ברא אלקים → ת · א · ם → אמת» */
-export function lettersLine(l: MemoLetters) {
+/** «בְּרֵאשִׁית בָּרָא אֱלֹקִים → ת · א · ם → אֱמֶת»: the letters taken stay letters. */
+export function lettersLine(l: MemoLetters, show: Show = displayNames) {
   const tiles = phraseTiles(l.from);
   const taken = [...expectedTiles(tiles, l.take as Take)].map((i) => tiles[i].c);
-  return `${displayNames(l.from)} → ${taken.join(' · ')} → ${l.word}`;
+  return `${show(l.from)} → ${taken.join(' · ')} → ${show(l.word)}`;
 }

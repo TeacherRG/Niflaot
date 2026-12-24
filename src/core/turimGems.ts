@@ -2,6 +2,7 @@ import { LESSONS } from '../lessons';
 import type { Lesson, LessonText } from '../lessons/types';
 import { NUMS, collectFacts, factMeaning, factQ, type Fact } from './facts';
 import { plainWord } from './letterPuzzle';
+import { vocSide } from './factNikud';
 import type { DayEntry } from './turimDaily';
 
 /**
@@ -60,5 +61,5 @@ export function gemThought(f: EqFact, text: LessonText | undefined): string {
 /** the other equalities with the same number — in all the lessons */
 export const sameNumber = (f: EqFact) => allEqFacts().filter((g) => g.v === f.v && g.id !== f.id);
 
-/** the equality as one line: «וילך = 66 = בו ביום» */
-export const gemLine = (f: EqFact) => [factQ(f), String(f.v), ...f.rest.filter((p) => !NUMS.test(p))].join(' = ');
+/** the equality as one line, with the vowels of the feed «Знаете ли вы?»: «וַיֵּלֶךְ = 66 = בּוֹ בַּיּוֹם» */
+export const gemLine = (f: EqFact) => [vocSide(factQ(f)), String(f.v), ...f.rest.filter((p) => !NUMS.test(p)).map(vocSide)].join(' = ');

@@ -184,7 +184,7 @@ const en: LessonText = {
     },
     {
       title: 'Teshuvah that snatches',
-      cond: `<p>The verse “Binyamin is a wolf that snatches” opens the sixth portion of Vayechi. And that portion ends with Yosef’s words to his brothers:</p><p class="verse" dir="rtl" lang="he">ואתם חשבתם עלי רעה אלקים חשבה לטובה</p><p>“You meant evil against me, but G-d meant it for good — to bring about, as it is this day, to keep a great people alive.”<sup data-src="gen-50-20"></sup> What links the beginning and the end — and what does it mean for our time?</p>`,
+      cond: `<p>The verse “Binyamin is a wolf that snatches” opens the sixth portion of Vayechi. And that portion ends with Yosef’s words to his brothers:</p><p class="verse" dir="rtl" lang="he">ואתם חשבתם עלי רעה אלקים חשבה לטבה</p><p>“You meant evil against me, but G-d meant it for good — to bring about, as it is this day, to keep a great people alive.”<sup data-src="gen-50-20"></sup> What links the beginning and the end — and what does it mean for our time?</p>`,
       steps: [
         {
           q: 'What does Chassidut call Binyamin — in contrast to Yosef, the “supernal tzaddik”?',

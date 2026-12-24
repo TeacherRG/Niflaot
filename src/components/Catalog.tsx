@@ -25,7 +25,7 @@ import { countryName, flag, formatHours, loadCommunity, MIN_HOURS_SHOWN, savedCo
 /** «Наше сообщество» — the window from the button in the feed; its code (and the world map) is loaded when the button is pressed */
 const CommunitySheet = lazy(() => import('./CommunitySheet'));
 import { NUMS, collectFacts, factQ, type Fact } from '../core/facts';
-import { displayNames } from '../core/names';
+import { vocSide } from '../core/factNikud';
 import { headOf, loadDict, nextWords, today, unlearnedWords, useWordStore, type Dict, type WordLang } from '../core/words';
 import { certName, hebFinals, hebGuess, hebOnly, readMyName, saveMyName, SEFARIA_BOOKS, versesFor, type MyName, type MyVerses, type Verse } from '../core/myVerse';
 
@@ -793,7 +793,7 @@ function GematriaTicker({ head }: { head: ReactNode }) {
             {[factQ(f), ...f.rest].map((p, i) => (
               <Fragment key={i}>
                 {i > 0 && <span className="a-tick-eq"> = </span>}
-                {NUMS.test(p) ? <b className="a-tick-n">{p}</b> : <span className="he">{displayNames(p)}</span>}
+                {NUMS.test(p) ? <b className="a-tick-n">{p}</b> : <span className="he">{vocSide(p)}</span>}
               </Fragment>
             ))}
           </span>
