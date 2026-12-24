@@ -3,7 +3,8 @@
  * У каждой карточки — все поля; цитаты на иврите действительно стоят в тексте дня (сравнение по буквам) и не длиннее
  * 15 слов; части текста существуют; пар 3–4; у каждой готовой профессии — притча не длиннее 90 слов и столько же образов,
  * сколько пар; Имена — как на сайте; варианты вопроса разные; дни с карточками = `mashal` маамара; реестр
- * docs/MASHAL-CARDS.md свежий; правила профессии (cleanProfession) и ключи интерфейса `pm.*` на пяти языках.
+ * docs/MASHAL-CARDS.md свежий; правила профессии (cleanProfession), плитка игры (mashalTile) и ключи интерфейса `pm.*`
+ * на пяти языках.
  * Притча от ИИ (assistant/src/mashal.ts) — без сети: карточка, хранилище и модель — подставные; что уходит модели, что от неё
  * принимается, что хранится, бюджет дня и одного IP, отказ на «не профессию».
  */
@@ -11,6 +12,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { MAAMARIM, dayFile } from '../src/maamarim';
 import { FULL_NAME, PAIRS_MAX, PAIRS_MIN, PARABLE_SYSTEM, PROFESSIONS, cardStamp, cleanProfession, heLetters, notWork, parableKey, parableProblems, parablePrompt, professionKey, readParable, shuffled, type MashalCard } from '../src/core/mashalRules';
 import { MASHAL_PER_IP, mashalRoute, type MashalDeps, type MashalKept } from '../assistant/src/mashal';
+import { mashalTile } from '../src/core/zipReminder';
 import { buildDoc, cardOf, DOC } from './mashal-cards';
 import ru from '../src/i18n/locales/ru';
 import en from '../src/i18n/locales/en';
@@ -277,6 +279,19 @@ if (parableProblems({ ...ok, text: ok.text.replace('дело', 'богатое �
   } finally {
     console.warn = silent;
   }
+}
+
+// the tile on «Игры» and on the home pages (GamesList.tsx): the first day not played yet
+{
+  const days = [1, 2, 3, 4];
+  const noon = (iso: string) => Math.floor(new Date(`${iso}T12:00:00`).getTime() / 1000);
+  const eq = (got: unknown, want: unknown, what: string) => JSON.stringify(got) === JSON.stringify(want) || err(`tile: ${what} — ${JSON.stringify(got)}, expected ${JSON.stringify(want)}`);
+  eq(mashalTile(null, '2027-01-05', 'm', days), { next: 1, played: 0, today: false }, 'nothing played');
+  eq(mashalTile('{broken', '2027-01-05', 'm', days), { next: 1, played: 0, today: false }, 'a broken record');
+  eq(mashalTile(JSON.stringify({ 'm:1': noon('2027-01-03'), 'm:2': noon('2027-01-05') }), '2027-01-05', 'm', days), { next: 3, played: 2, today: true }, 'two days, one of them today');
+  eq(mashalTile(JSON.stringify({ 'm:1': noon('2027-01-03'), 'm:3': noon('2027-01-04') }), '2027-01-05', 'm', days), { next: 2, played: 2, today: false }, 'a day skipped');
+  eq(mashalTile(JSON.stringify({ 'm:1': -noon('2027-01-05'), 'other:1': noon('2027-01-05') }), '2027-01-05', 'm', days), { next: 1, played: 0, today: false }, 'a mark taken off and another maamar');
+  eq(mashalTile(JSON.stringify(Object.fromEntries(days.map((d) => [`m:${d}`, noon('2027-01-04')]))), '2027-01-05', 'm', days), { next: null, played: 4, today: false }, 'all played');
 }
 
 // the interface strings: every pm.* key of the Russian file is there in the other four

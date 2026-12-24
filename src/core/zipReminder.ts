@@ -88,6 +88,27 @@ export function chainTile(raw: string | null, today: string): { due: number; lea
 }
 
 /**
+ * «Профессиональная притча» (#/mashal) — the line of its tile: the first day of the maamar the reader hasn't played yet.
+ * `raw` — niflaot:mashal-done = {"<маамар>:<день>": время, с; снятая — со знаком минус}. Without `mashal.ts`: the tile
+ * sits on the home pages.
+ */
+export const MASHAL_TILE_KEY = 'niflaot:mashal-done';
+export function mashalTile(raw: string | null, today: string, id: string, days: number[]): { next: number | null; played: number; today: boolean } {
+  let x: Record<string, unknown> = {};
+  try {
+    const s = JSON.parse(raw ?? 'null');
+    if (s && typeof s === 'object') x = s;
+  } catch {}
+  const at = (d: number) => Number(x[`${id}:${d}`]) || 0;
+  const local = (sec: number) => {
+    const t = new Date(sec * 1000);
+    return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+  };
+  const done = days.filter((d) => at(d) > 0);
+  return { next: days.find((d) => at(d) <= 0) ?? null, played: done.length, today: done.some((d) => local(at(d)) === today) };
+}
+
+/**
  * For the reminder (public/sw.js, GAMES_LINE; owner, 13.12.2026: «привлечение»): the games of the day this player has ever played and
  * the day each was last played — «Слово дня» (wd), «Четвёрки» (gr), «Лестница слов» (wl). A game never played is not named.
  */

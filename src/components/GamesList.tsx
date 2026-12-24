@@ -1,10 +1,12 @@
 import { useI18n } from '../i18n';
-import { GROUPS_TILE_KEY, LADDER_TILE_KEY, MELT_TILE_KEY, meltTile, CHAIN_TILE_KEY, chainTile, PATCHES_KEY, WORD_DAY_TILE_KEY, ZIP_KEY, dayGameTile, ladderTile, patchesTile, zipTile } from '../core/zipReminder';
+import { GROUPS_TILE_KEY, LADDER_TILE_KEY, MELT_TILE_KEY, meltTile, CHAIN_TILE_KEY, chainTile, MASHAL_TILE_KEY, mashalTile, PATCHES_KEY, WORD_DAY_TILE_KEY, ZIP_KEY, dayGameTile, ladderTile, patchesTile, zipTile } from '../core/zipReminder';
 import { todayIso } from '../core/habit';
 import { chanukahNow } from '../core/chanukah';
 import { gameStreak, STREAK_GAMES, type GameStreak } from '../core/gameStreak';
 
 import { LESSONS, PARSHIOT, weekParsha } from '../lessons';
+import { MAAMARIM } from '../maamarim';
+import { useMode } from '../core/mode';
 import type { GameHebrew } from './GameKit';
 
 /** `need` — the Hebrew a game needs (a badge on «Игры»; владелец, 10.12.2026: «значки — знаем иврит, не знаем иврит») */
@@ -13,6 +15,7 @@ export type GameItem = { href: string; name: string; he: string; icon: string; s
 /** The games of the site with today's line each — the «Игры» tile of the home pages and the «Игры» page (#/games). */
 export function useGames(): GameItem[] {
   const { t, locale, ui } = useI18n();
+  const mode = useMode();
   const read = (k: string) => {
     try {
       return localStorage.getItem(k);
@@ -33,6 +36,21 @@ export function useGames(): GameItem[] {
   const wp = weekParsha(today);
   const memoLesson = LESSONS.find((l) => l.parsha === wp && l.memo) ?? [...LESSONS].reverse().find((l) => l.memo);
   const memoParsha = memoLesson ? PARSHIOT[memoLesson.parsha] : undefined;
+  // «Профессиональная притча» — игра к главам маамара (владелец, 24.12.2026: «игра на странице игр отдельной плиткой?»):
+  // плитка ведёт к первому ещё не сыгранному дню. Взрослым (как пункт меню «Хасидут») и там, где карточки читаются, —
+  // они пока только по-русски (русский и украинский сайт).
+  const pmMaamar = [...MAAMARIM].reverse().find((m) => m.mashal?.length);
+  const pm = pmMaamar ? mashalTile(read(MASHAL_TILE_KEY), today, pmMaamar.id, pmMaamar.mashal ?? []) : null;
+  const pmDays = pmMaamar?.mashal ?? [];
+  const pmSub = !pm
+    ? ''
+    : pm.next === null
+      ? t('pm.tileAll')
+      : pm.today
+        ? t('pm.tileToday', { n: pm.next })
+        : pm.played
+          ? t('pm.tileNext', { n: pm.next, m: pmDays.length })
+          : t('pm.tileNew');
   const ch = chanukahNow();
   // the candles lit this evening: tonight's (before the evening) or now's; the eighth day — all eight
   const candles = ch ? (ch.kind === 'day8' ? 8 : ch.kind === 'until' ? 0 : ch.n) : 0;
@@ -58,6 +76,9 @@ export function useGames(): GameItem[] {
     { href: '#/ladder', name: t('wl.title'), he: 'סֻלַּם מִלִּים', icon: '🪜', sub: t(wl.today ? (wl.won ? 'home.wlWon' : 'home.wlLost') : 'home.wlNew'), done: wl.today, menorah: null, need: 'reads' },
     { href: '#/melt', name: t('ml.title'), he: 'בְּעַל פֶּה', icon: '📜', sub: ml.due ? t('home.mlDue', { n: ml.due }) : ml.learned ? t('home.mlDone', { n: ml.learned }) : t('home.mlNew'), done: ml.today && !ml.due, menorah: null, need: 'letters' },
     { href: '#/chain', name: t('ch.title'), he: 'שַׁרְשֶׁרֶת', icon: '🔗', sub: chn.due ? t('home.chDue', { n: chn.due }) : chn.learned ? t('home.chDone', { n: chn.learned }) : t('home.chNew'), done: chn.today && !chn.due, menorah: null, need: 'letters' },
+    ...(pmMaamar && pm && mode === 'adults' && locale === 'ru'
+      ? [{ href: `#/mashal/${pmMaamar.id}/${pm.next ?? pmDays[pmDays.length - 1]}`, name: t('pm.tileName'), he: 'מָשָׁל', icon: '💼', sub: pmSub, done: pm.today || pm.next === null, menorah: null, need: 'none' as GameHebrew }]
+      : []),
     ...(memoLesson && memoParsha
       ? [{ href: `#/${memoLesson.slug}/memo`, name: t('memo.tileName'), he: 'זִכָּרוֹן', icon: '🃏', sub: t('memo.tileSub', { p: ui === 'he' ? memoParsha.he : ((memoParsha.name as Record<string, string>)[locale] ?? memoParsha.name.ru) }), done: false, menorah: null, need: 'none' as GameHebrew }]
       : []),

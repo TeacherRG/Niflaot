@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
 import { Colophon } from './Colophon';
+import { AllGamesLink } from './GamesList';
 import { localToday } from '../core/tanakh';
 import { heNum } from '../core/rambam';
 import { setOtherPage } from '../core/assistant';
@@ -221,11 +222,14 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
       <TopBar title={t('pm.title')} />
       <div className="wrap msh">
         <header className="msh-head">
-          {canRead && (
-            <a className="msh-back" href={chapter()}>
-              {t('pm.back', { title: m.title[lang], n: day })}
-            </a>
-          )}
+          <nav className="msh-nav no-print">
+            <AllGamesLink />
+            {canRead && (
+              <a className="msh-back" href={chapter()}>
+                {t('pm.back', { title: m.title[lang], n: day })}
+              </a>
+            )}
+          </nav>
           <p className="msh-kicker">{t('pm.kicker')}</p>
           <h1>{t('pm.title')}</h1>
           <p className="msh-sub">

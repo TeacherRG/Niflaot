@@ -37,6 +37,7 @@ const ROUTES = [
   ['#/mashal/bati-5727/4', 'adults', {}],
   ['#/mashal/bati-5727/4', 'adults', { 'niflaot:profession': '{"id":"dev"}' }],
   ['#/mashal/bati-5727/10', 'kids', { 'niflaot:profession': '{"id":"home"}', 'niflaot:hebrew': 'none' }],
+  ['#/games', 'adults', {}],
   ['#/groups', 'adults', {}],
   ['#/groups', 'kids', {}],
   ['#/account', 'adults', {}],
