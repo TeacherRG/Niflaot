@@ -1,7 +1,8 @@
 /**
  * «Маамар — глава в день» (владелец, 24.12.2026: «открой новый пункт в хасидуте… одна глава — один день учёбы, и я даю сразу
  * готовые слайды»): маамар, разрезанный на дни. Текст дня — public/maamarim/<id>/text/<NN>.json, слайды —
- * public/maamarim/<id>/slides/<NN>/slides.json, картинки — в R2 под `maamar-<id>-<NN>/` (как у «Мишне Тора»).
+ * public/maamarim/<id>/slides/<NN>/slides.json, картинки — в R2 под `maamar-<id>-<NN>/` (как у «Мишне Тора»);
+ * перевод текста дня — public/maamarim/<id>/tr/<язык>/<NN>.json (те же части, что у текста).
  * Логика (день ↔ дата, «Я прочитал(а)») — src/core/maamar.ts; страница — MaamarPage.tsx.
  * Чистый модуль: его берут и проверки (scripts/check-maamar.ts).
  */
@@ -26,6 +27,8 @@ export interface Maamar {
   days: MaamarDay[];
   /** дни, к которым есть карточка игры «Профессиональная притча» (public/maamarim/<id>/mashal/<NN>.json; src/core/mashalRules.ts) */
   mashal?: number[];
+  /** языки, на которых есть перевод текста маамара (у каждого дня с ивритом — public/maamarim/<id>/tr/<язык>/<NN>.json) */
+  tr?: MaamarLang[];
 }
 
 /**
@@ -59,6 +62,8 @@ export const BATI_5727: Maamar = {
     { kind: 'rebbe', letter: 'יא', title: { ru: 'Сокровище — каждому воину', en: 'The treasure — to every soldier', de: 'Der Schatz — für jeden Soldaten' } },
   ],
   mashal: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+  // рабочий перевод владельца (24.12.2026): глава 17 и все одиннадцать глав маамара Ребе — дни 2–13
+  tr: ['ru'],
 };
 
 export const MAAMARIM: Maamar[] = [BATI_5727];
@@ -67,5 +72,13 @@ export const maamarById = (id?: string) => MAAMARIM.find((m) => m.id === id);
 export const currentMaamar = () => MAAMARIM[MAAMARIM.length - 1];
 /** язык содержания: украинский сайт — русское, иврит и остальные — английское (как у уроков) */
 export const maamarLang = (locale: string): MaamarLang => (locale === 'ru' || locale === 'uk' ? 'ru' : locale === 'de' ? 'de' : 'en');
+/**
+ * Язык, на котором у маамара есть перевод текста для этого читателя (язык содержания сайта), или null. С переводом маамар
+ * читают и те, кто ещё не читает на иврите (src/core/hebrewOnly.ts): страница открывается им сразу в переводе.
+ */
+export const maamarTr = (m: Maamar | undefined, locale: string): MaamarLang | null => {
+  const lang = maamarLang(locale);
+  return m?.tr?.includes(lang) ? lang : null;
+};
 /** `03` — номер дня в именах файлов */
 export const dayFile = (n: number) => String(n).padStart(2, '0');

@@ -10,7 +10,7 @@ import { setOtherPage } from '../core/assistant';
 import { feedback, flash, still } from '../core/fx';
 import { useHebrewOnlyOk } from '../core/hebrewOnly';
 import { dayOn } from '../core/maamar';
-import { MAAMARIM, maamarById, maamarLang, type Maamar, type MaamarDay } from '../maamarim';
+import { MAAMARIM, maamarById, maamarLang, maamarTr, type Maamar, type MaamarDay } from '../maamarim';
 import { PROFESSIONS, cleanProfession, shuffled, type MashalCard, type ProParable } from '../core/mashalRules';
 import { askParable, clearRun, loadMashalCard, mashalKey, readRun, saveProfession, saveRun, useAiReady, useMashalDone, useProfession, type Profession } from '../core/mashal';
 import './mashalPage.css';
@@ -115,7 +115,9 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
   const day = Math.max(1, Math.min(total, asked ?? [...days].reverse().find((d) => d <= plan) ?? days[0] ?? 1));
   const meta = m.days[day - 1];
   const next = days.find((d) => d > day);
-  const canRead = useHebrewOnlyOk();
+  // the chapter's text is open to one who reads Hebrew — and to everyone once the maamar is translated into his language
+  const heOk = useHebrewOnlyOk();
+  const canRead = heOk || !!maamarTr(m, locale);
   const profession = useProfession();
   const [done, mark] = useMashalDone();
   const [card, setCard] = useState<MashalCard | null | undefined>(undefined);

@@ -34,6 +34,10 @@ const ROUTES = [
   ['#/rambam', 'adults', {}],
   ['#/maamar', 'adults', {}],
   ['#/maamar/bati-5727/3', 'adults', {}],
+  // перевод рядом с текстом: два столбца (день 3 — по умолчанию), только перевод, только иврит; «Не знаю букв» — сразу перевод
+  ['#/maamar/bati-5727/11', 'adults', { 'niflaot:maamar-view': 'tr' }],
+  ['#/maamar/bati-5727/8', 'adults', { 'niflaot:maamar-view': 'he' }],
+  ['#/maamar/bati-5727/5', 'adults', { 'niflaot:hebrew': 'none' }],
   ['#/mashal/bati-5727/4', 'adults', {}],
   ['#/mashal/bati-5727/4', 'adults', { 'niflaot:profession': '{"id":"dev"}' }],
   ['#/mashal/bati-5727/4', 'adults', { 'niflaot:profession': '{"id":"doctor"}', 'niflaot:mashal-run': '{"k":"bati-5727:4","step":3,"far":4,"ok":false,"no":[],"m":{"dev":4},"seen":["dev","doctor"]}' }],

@@ -19,6 +19,7 @@ import { useToday } from '../core/useToday';
 import { isAdmin } from '../admin/github';
 import { todayChapter } from '../core/rambam';
 import { currentSicha } from '../sichot';
+import { currentMaamar, maamarTr } from '../maamarim';
 import { localToday } from '../core/tanakh';
 
 /** «Маахалот асурот 13» — today's chapter of the Rambam cycle, the menu line under «Мишне Тора» */
@@ -294,7 +295,7 @@ export function Panels() {
                   <div className="menu-sub">{sichot}</div>
                 </details>
               )}
-              {!kids && heOk && link('#/maamar', num('ב', true), t('maamar.menu'), t('maamar.menuSub'))}
+              {!kids && (heOk || !!maamarTr(currentMaamar(), locale)) && link('#/maamar', num('ב', true), t('maamar.menu'), t('maamar.menuSub'))}
               {!kids && heOk && link('#/sicha', num('ש', true), t('sicha.menu'), currentSicha(localToday()).title.ru)}
               {link('#/hemshech', <Icon name="book" />, t('menu.hemshech'), today && 'title' in today.hs ? today.hs.title : t('hs.short'), !!today && 'title' in today.hs && today.hs.done)}
               {heOk && link('#/tanya', num('ת', true), t('tanya.menu'), t('tanya.menuSub'))}
