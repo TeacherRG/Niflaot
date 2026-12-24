@@ -353,7 +353,10 @@ function RambamWord({ dict, box }: { dict: RambamDict | null; box: React.RefObje
    * слева напротив — её перевод; дальше — термин и «Учу» / «Знаю».
    */
   return createPortal(
-    <div className="wp rm-pop rmw" ref={pop} style={pos} role="dialog" aria-label={open.word}>
+    <div className="wp rm-pop rmw" ref={pop} style={pos} role="dialog" aria-label={open.word} onClick={(e) => (e.target as HTMLElement).closest('.wp-btns button') && setTimeout(() => setOpen(null), 180)}>
+      <button type="button" className="wp-x" aria-label={t('menu.close')} onClick={() => setOpen(null)}>
+        ×
+      </button>
       <div className="rmw-row rmw-top">
         <span className="he rmw-he" lang="he" dir="rtl">
           {open.word}

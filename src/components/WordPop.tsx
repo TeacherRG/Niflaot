@@ -219,7 +219,10 @@ export function WordPop({ torah = false }: { torah?: boolean } = {}) {
   );
   // in <body>: the window is placed in page coordinates, not inside the column of the text
   return createPortal(
-    <div ref={box} className="wp no-print" role="dialog" aria-label={open.word} style={pos}>
+    <div ref={box} className="wp no-print" role="dialog" aria-label={open.word} style={pos} onClick={(e) => (e.target as HTMLElement).closest('.wp-btns button') && setTimeout(() => setOpen(null), 180)}>
+      <button type="button" className="wp-x" aria-label={t('menu.close')} onClick={() => setOpen(null)}>
+        ×
+      </button>
       <p className="wp-word">
         <small className="wp-label">{verseLabel}</small>
         <span className="he" lang="he" dir="rtl">
