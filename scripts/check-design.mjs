@@ -45,6 +45,9 @@ const ROUTES = [
   ['#/word-day', 'kids', { 'niflaot:word-day-coach': '1', 'niflaot:hebrew': 'none' }],
   ['#/groups', 'adults', { 'niflaot:groups-coach': '1' }],
   ['#/groups', 'kids', { 'niflaot:groups-coach': '1', 'niflaot:hebrew': 'none' }],
+  // «Четвёрки»: книги — второй вид той же игры (переключатель «Слова · Книги»)
+  ['#/book-groups', 'adults', {}],
+  ['#/book-groups', 'kids', {}],
   ['#/ladder', 'adults', {}],
   ['#/ladder', 'kids', { 'niflaot:hebrew': 'none' }],
   ['#/zip', 'adults', {}],

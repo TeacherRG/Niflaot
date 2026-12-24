@@ -94,6 +94,38 @@ export function useMashalDone(): [Record<string, number>, (id: string, day: numb
 // ——— притча своей профессии: сервер проекта ———
 /** есть ли у сайта сервер, который составит притчу для любой профессии */
 export const AI_PARABLES = !!ASSISTANT_URL;
+const server = () => `${ASSISTANT_URL.replace(/\/$/, '')}/mashal`;
+/**
+ * Составляет ли сервер притчи прямо сейчас (GET /mashal → {ai}: лимит не «0» и ключ ИИ работает). «Другая профессия»
+ * предлагается только тогда: поле, которое может ответить лишь отказом, — обещание, которого сайт не держит
+ * (24.12.2026 ключ сервера оказался отклонён, а поле стояло). Спрашивается раз за заход на страницу.
+ */
+let ready: Promise<boolean> | null = null;
+const READY_EVENT = 'niflaot:mashal-ready';
+export const aiReady = (): Promise<boolean> =>
+  (ready ??= !AI_PARABLES
+    ? Promise.resolve(false)
+    : fetch(server())
+        .then((r) => (r.ok ? (r.json() as Promise<{ ai?: boolean }>) : null))
+        .then(
+          (x) => x?.ai === true,
+          () => false,
+        ));
+/** null — ещё не знаем (поле пока не показывается) */
+export function useAiReady(): boolean | null {
+  const [x, set] = useState<boolean | null>(AI_PARABLES ? null : false);
+  useEffect(() => {
+    let live = true;
+    const ask = () => void aiReady().then((v) => live && set(v));
+    ask();
+    window.addEventListener(READY_EVENT, ask);
+    return () => {
+      live = false;
+      window.removeEventListener(READY_EVENT, ask);
+    };
+  }, []);
+  return x;
+}
 const AI_KEY = 'niflaot:mashal-ai';
 const AI_KEEP = 24;
 type AiStore = Record<string, ProParable & { t: number }>;
@@ -107,7 +139,8 @@ function readAi(): AiStore {
     return {};
   }
 }
-export type Asked = { ok: true; parable: ProParable } | { ok: false; why: 'not' | 'busy' | 'fail' };
+/** not — «это не профессия»; busy — лимит дня или модель занята; off — притчи сейчас не составляются; fail — не получилось */
+export type Asked = { ok: true; parable: ProParable } | { ok: false; why: 'not' | 'busy' | 'off' | 'fail' };
 /**
  * Притча для профессии, которой нет среди готовых: сервер составляет её по карточке дня (карточку он берёт с сайта сам —
  * от нас уходят только маамар, день и слово профессии). Ответ проверяется ещё раз здесь и помнится на устройстве.
@@ -117,13 +150,19 @@ export async function askParable(id: string, day: number, profession: string, ca
   const key = aiId(id, day, card, profession);
   const had = readAi()[key];
   if (had && !parableProblems(had, pairs).length) return { ok: true, parable: { text: had.text, pairs: had.pairs } };
-  if (!AI_PARABLES) return { ok: false, why: 'fail' };
+  if (!AI_PARABLES) return { ok: false, why: 'off' };
   try {
-    const res = await fetch(`${ASSISTANT_URL.replace(/\/$/, '')}/mashal`, {
+    const res = await fetch(server(), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ maamar: id, day, lang: 'ru', profession }),
     });
+    if (res.status === 503 && ((await res.json().catch(() => null)) as { error?: string } | null)?.error === 'off') {
+      // сервер больше не составляет притч: поле «Другая профессия» убирается и у выбора профессии
+      ready = Promise.resolve(false);
+      window.dispatchEvent(new Event(READY_EVENT));
+      return { ok: false, why: 'off' };
+    }
     if (res.status === 429 || res.status === 503) return { ok: false, why: 'busy' };
     if (!res.ok) return { ok: false, why: 'fail' };
     const out = (await res.json()) as { ok?: boolean; text?: string; pairs?: string[] };

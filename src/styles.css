@@ -6877,6 +6877,9 @@ html:not([data-bg]):has(.memo-g) body { background: linear-gradient(180deg, colo
 .all-games:hover{color:var(--tchelet)}
 .all-games + h1, .all-games + .memo-page-head, .all-games + header{margin-top:6px}
 .all-games-i{display:grid;place-items:center;text-decoration:none;font-size:17px;margin-inline-end:2px}
+/* 🎲 в шапке на телефоне — 36 px: область нажатия расширена до 44 px, как у ⚙ и ? рядом */
+.wd-hd .all-games-i{position:relative}
+.wd-hd .all-games-i::before{content:"";position:absolute;inset:-4px}
 
 /* Плитка «Игры» на главной: название — ссылка на игру, остальная плитка — «Все игры» (владелец, 22.12.2026) */
 .g-split{position:relative}
@@ -6893,3 +6896,16 @@ html:not([data-bg]):has(.memo-g) body { background: linear-gradient(180deg, colo
 /* тексты плитки «Игры» не ловят нажатие — оно доходит до «Все игры»; ловит только название игры */
 .g-split > :not(.g-all){pointer-events:none}
 .g-split .g-name{pointer-events:auto}
+
+/* «Четвёрки»: «Слова · Книги» — два вида одной игры, на «Играх» у них одна плитка (владелец, 24.12.2026). Переключатель —
+   сразу под шапкой игры; во время партии слов он входит в колонку высотой с экран и не растягивается. */
+.seg.grp-modes{flex:none;align-self:center;margin:0 auto}
+.seg.grp-modes a{display:flex;align-items:center;justify-content:center;gap:5px;min-width:96px;min-height:44px;box-sizing:border-box;padding:4px 18px}
+.grp-mode-ok{font-weight:700;color:var(--ok-deep,#1f7a4d)}
+.seg.grp-modes a.on .grp-mode-ok{color:inherit}
+.grp-over .seg.grp-modes{margin:4px auto 10px}
+.bg .tk-head .seg.grp-modes{margin:12px 0 2px}
+/* «Четвёрки»: книги — длинное название («Йерусалимский», «Вавилонский») переносится по слогам, а не обрезается краем плитки
+   (с 22.12.2026 плитка не шире своей колонки) */
+.bg-tile span:first-child{max-width:100%;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
+@media (max-width:440px){.bg-tile span:first-child{font-size:13.5px}}

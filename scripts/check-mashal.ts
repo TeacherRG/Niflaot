@@ -160,15 +160,17 @@ if (parableProblems({ ...ok, text: ok.text.replace('дело', 'богатое �
 
   // the route
   type Call = { system: string; user: string };
-  const world = (over: Partial<{ answers: (string | null | Error)[]; limit: string; card: MashalCard | null; getFails: boolean }> = {}) => {
+  const world = (over: Partial<{ answers: (string | null | Error)[]; limit: string; card: MashalCard | null; getFails: boolean; ready: boolean }> = {}) => {
     const kept = new Map<string, MashalKept>();
     const calls: Call[] = [];
     const day = new Map<string, number>();
+    const spent = { n: 0 };
     let total = 0;
     const answers = over.answers ?? [JSON.stringify(good)];
     const deps = (ip = 'ip-1'): MashalDeps => ({
       ip,
       card: async () => (over.card === undefined ? card : over.card),
+      ready: async () => over.ready ?? true,
       compose: async (system, user) => {
         calls.push({ system, user });
         const a = answers[Math.min(calls.length - 1, answers.length - 1)];
@@ -184,6 +186,7 @@ if (parableProblems({ ...ok, text: ok.text.replace('дело', 'богатое �
         budget: async (_day, who, limit, perIp) => {
           if (total >= limit || (day.get(who) ?? 0) >= perIp) return false;
           total++;
+          spent.n++;
           day.set(who, (day.get(who) ?? 0) + 1);
           return true;
         },
@@ -191,9 +194,9 @@ if (parableProblems({ ...ok, text: ok.text.replace('дело', 'богатое �
     });
     const ask = async (body: unknown, ip?: string, method = 'POST') => {
       const res = await mashalRoute(new Request('https://x/mashal', { method, body: method === 'POST' ? (typeof body === 'string' ? body : JSON.stringify(body)) : undefined }), { MASHAL_DAILY_LIMIT: over.limit }, deps(ip));
-      return { status: res.status, body: (await res.json().catch(() => null)) as { ok?: boolean; text?: string; pairs?: string[]; error?: string } | null };
+      return { status: res.status, body: (await res.json().catch(() => null)) as { ok?: boolean; text?: string; pairs?: string[]; error?: string; ai?: boolean } | null };
     };
-    return { ask, calls, kept };
+    return { ask, calls, kept, spent };
   };
   const q = (profession: string, more: object = {}) => ({ maamar: m.id, day: 4, lang: 'ru', profession, ...more });
 
@@ -223,7 +226,22 @@ if (parableProblems({ ...ok, text: ok.text.replace('дело', 'богатое �
       if (r.status !== status || w.calls.length) err(`route: ${what} → ${r.status}, model calls ${w.calls.length}`);
     }
     w = world();
-    if ((await w.ask(q('бухгалтер'), undefined, 'GET')).status !== 405) err('route: GET is not refused');
+    if ((await w.ask(q('бухгалтер'), undefined, 'PUT')).status !== 405) err('route: PUT is not refused');
+
+    // GET: «are parables composed now?» — what the page asks before it offers «Другая профессия»
+    r = await world().ask(null, undefined, 'GET');
+    if (r.status !== 200 || r.body?.ai !== true) err(`route: GET with a working model → ${r.status} ${JSON.stringify(r.body)}`);
+    if ((await world({ limit: '0' }).ask(null, undefined, 'GET')).body?.ai !== false) err('route: GET says «composed» though the limit is 0');
+    if ((await world({ ready: false }).ask(null, undefined, 'GET')).body?.ai !== false) err('route: GET says «composed» though the model\'s key is refused');
+    // the key is refused: the model is not asked, the day's budget is not spent, the kept parables are still given
+    w = world({ ready: false });
+    r = await w.ask(q('бухгалтер'));
+    if (r.status !== 503 || r.body?.error !== 'off' || w.calls.length || w.spent.n) err(`route: a refused key → ${r.status} ${JSON.stringify(r.body)}, calls ${w.calls.length}, budget ${w.spent.n}`);
+    w.kept.set(parableKey(m.id, 4, 'ru', card, 'бухгалтер'), { ok: true, ...good });
+    if ((await w.ask(q('бухгалтер'))).body?.ok !== true) err('route: a kept parable is not given while the key is refused');
+    w = world({ answers: [new Error('off')] });
+    r = await w.ask(q('бухгалтер'));
+    if (r.status !== 503 || r.body?.error !== 'off' || w.kept.size) err(`route: the key refused while composing → ${r.status} ${JSON.stringify(r.body)}`);
     w = world({ card: null });
     r = await w.ask(q('бухгалтер'));
     if (r.status !== 404 || w.calls.length) err(`route: no card → ${r.status}`);
@@ -265,9 +283,12 @@ if (parableProblems({ ...ok, text: ok.text.replace('дело', 'богатое �
     for (const p of trades) last = (await w.ask(q(p))).status;
     if (last !== 429 || w.calls.length !== MASHAL_PER_IP) err(`route: one IP composed ${w.calls.length} parables (limit ${MASHAL_PER_IP})`);
     if ((await w.ask(q('печник'), 'ip-2')).status !== 200) err('route: another IP is stopped by the first one');
+    // switched off (the limit is «0»): «off», like a refused key — the model is not asked, the kept parables are still given
     w = world({ limit: '0' });
     r = await w.ask(q('бухгалтер'));
-    if (r.status !== 429 || w.calls.length) err('route: switched off (limit 0) but the model is asked');
+    if (r.status !== 503 || r.body?.error !== 'off' || w.calls.length || w.spent.n) err(`route: switched off (limit 0) → ${r.status} ${JSON.stringify(r.body)}, calls ${w.calls.length}`);
+    w.kept.set(parableKey(m.id, 4, 'ru', card, 'бухгалтер'), { ok: true, ...good });
+    if ((await w.ask(q('бухгалтер'))).body?.ok !== true) err('route: a kept parable is not given while the composing is switched off');
     w = world({ getFails: true });
     r = await w.ask(q('бухгалтер'));
     if (r.status !== 503 || w.calls.length) err('route: without the store the model is asked');

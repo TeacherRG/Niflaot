@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { AllGamesLink } from './GamesList';
+import { AllGamesLink, GroupsModes } from './GamesList';
 import { useI18n } from '../i18n';
 import type { MessageKey } from '../i18n/locales/ru';
 import { TopBar } from './TopBar';
@@ -269,6 +269,7 @@ export function GroupsPage() {
             </span>
           )}
         </header>
+        <GroupsModes now="words" />
 
         {!played.done && (
           <>

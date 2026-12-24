@@ -4,6 +4,8 @@
  * „программист“ — ему объясняется, как программисту»).
  *
  * POST /mashal {maamar, day, lang, profession} → {ok: true, text, pairs} | {ok: false} («this is not a profession»).
+ * GET /mashal → {ai}: can a parable be composed now (the limit is not «0» and the model's key works) — the page offers
+ * «Другая профессия» only then: an input that cannot answer is a promise the site does not keep.
  *
  * The page sends the word of the profession and nothing else about the reader. Everything said about the Torah stays
  * on the day's card, which the Worker takes from the site itself (never from the request): the model only finds images
@@ -34,10 +36,12 @@ export interface MashalStore {
 }
 export interface MashalDeps {
   store: MashalStore;
-  /** the model: the text of its answer; null — it declined. Throws `busy` when the model is overloaded */
+  /** the model: the text of its answer; null — it declined. Throws `busy` when the model is overloaded, `off` — its key is refused */
   compose(system: string, user: string): Promise<string | null>;
   /** the day's card from the site; null — there is none */
   card(maamar: string, day: number): Promise<MashalCard | null>;
+  /** can the model be asked now: false — its key is refused (or there is none), so nothing new is composed */
+  ready(): Promise<boolean>;
   /** the client's IP, hashed */
   ip: string;
 }
@@ -64,8 +68,14 @@ export async function siteCard(env: MashalEnv, maamar: string, day: number): Pro
   return c;
 }
 
+/** parables composed a day for everyone together; 0 — the composing is switched off */
+const dailyLimit = (env: MashalEnv) => (env.MASHAL_DAILY_LIMIT === undefined || env.MASHAL_DAILY_LIMIT === '' ? MASHAL_DAILY : Number(env.MASHAL_DAILY_LIMIT) || 0);
+const OFF = () => json({ error: 'off' }, 503, { 'Retry-After': '600' });
+
 export async function mashalRoute(req: Request, env: MashalEnv, deps: MashalDeps): Promise<Response> {
-  if (req.method !== 'POST') return json({ error: 'method' }, 405, { Allow: 'POST' });
+  // «is a parable for any profession composed now?» — nothing about the reader; browsers keep the answer for 5 minutes
+  if (req.method === 'GET') return json({ ai: dailyLimit(env) > 0 && (await deps.ready().catch(() => true)) }, 200, { 'Cache-Control': 'public, max-age=300' });
+  if (req.method !== 'POST') return json({ error: 'method' }, 405, { Allow: 'GET, POST' });
   const raw = await req.text().catch(() => '');
   if (raw.length > MAX_BODY) return json({ error: 'large' }, 413);
   let body: { maamar?: unknown; day?: unknown; lang?: unknown; profession?: unknown } | null = null;
@@ -91,8 +101,10 @@ export async function mashalRoute(req: Request, env: MashalEnv, deps: MashalDeps
   if (kept === undefined) return json({ error: 'busy' }, 503, { 'Retry-After': '60' });
   if (kept) return json(kept.ok ? { ok: true, text: kept.text, pairs: kept.pairs } : { ok: false });
 
-  const limit = env.MASHAL_DAILY_LIMIT === undefined || env.MASHAL_DAILY_LIMIT === '' ? MASHAL_DAILY : Number(env.MASHAL_DAILY_LIMIT) || 0;
-  const allowed = limit > 0 && (await deps.store.budget(new Date().toISOString().slice(0, 10), deps.ip, limit, MASHAL_PER_IP).catch(() => null));
+  const limit = dailyLimit(env);
+  // switched off, or the model's key is refused: nothing is asked and the day's budget is not spent (the kept parables above are still given)
+  if (limit <= 0 || !(await deps.ready().catch(() => true))) return OFF();
+  const allowed = await deps.store.budget(new Date().toISOString().slice(0, 10), deps.ip, limit, MASHAL_PER_IP).catch(() => null);
   if (allowed === null) return json({ error: 'busy' }, 503, { 'Retry-After': '60' });
   if (!allowed) return json({ error: 'daily' }, 429, { 'Retry-After': '3600' });
 
@@ -106,6 +118,7 @@ export async function mashalRoute(req: Request, env: MashalEnv, deps: MashalDeps
       answer = await deps.compose(system, attempt ? `${user}\n\nYour previous answer was not accepted: ${problems.join('; ')}. Write it anew, keeping every rule.` : user);
     } catch (e) {
       console.warn('mashal:', e instanceof Error ? e.message : e);
+      if (e instanceof Error && e.message === 'off') return OFF();
       return e instanceof Error && e.message === 'busy' ? json({ error: 'busy' }, 503, { 'Retry-After': '60' }) : json({ error: 'failed' }, 502);
     }
     const read = readParable(answer, pairs);

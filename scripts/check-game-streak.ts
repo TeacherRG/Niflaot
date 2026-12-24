@@ -1,9 +1,11 @@
 /**
  * Серия по каждой игре (src/core/gameStreak.ts) — в `npm run check`: дни из журнала курса и из записей игр, Шабат не рвёт серию,
- * сегодня не сыграно — серия жива до конца дня, пропуск будня — рвёт; лучшая серия; вехи; тексты на всех языках.
+ * сегодня не сыграно — серия жива до конца дня, пропуск будня — рвёт; лучшая серия; вехи; тексты на всех языках.;
+ * «Четвёрки» — слова и книги: одна серия и одна плитка (groupsTile)
  */
 import { gameDays, streakOf, milestoneOf, STREAK_GAMES } from '../src/core/gameStreak';
 import { CG_KEY } from '../src/core/chochmaGames';
+import { groupsTile } from '../src/core/zipReminder';
 import ru from '../src/i18n/locales/ru';
 import en from '../src/i18n/locales/en';
 import de from '../src/i18n/locales/de';
@@ -42,8 +44,30 @@ eq('chain days', [...gameDays('chain', get)], ['2026-12-13']);
 eq('broken storage', [...gameDays('zip', () => '{not json')], []);
 eq('games', STREAK_GAMES.length, 7);
 
+// «Четвёрки» — одна игра в двух видах (слова и книги, одна плитка на «Играх»): день засчитывает любой из них
+const both: Record<string, string> = { ...store, 'niflaot:book-groups': JSON.stringify({ d: { '2026-12-13': [0, 1], '2026-12-11': [4, 0] } }) };
+eq('groups days with the books', [...gameDays('groups', (k) => both[k] ?? null)].sort(), ['2026-12-10', '2026-12-11', '2026-12-13']);
+eq('the books do not count for another game', [...gameDays('word-day', (k) => both[k] ?? null)], ['2026-12-09']);
+// плитка: к виду, который сегодня не сыгран, — сначала слова; «не знаю букв» — всегда книги; ✓ — сыграны оба
+const T = '2026-12-13';
+const day = (r: [number, number]) => JSON.stringify({ d: { [T]: r } });
+const tile = (w: string | null, b: string | null, no = false) => {
+  const x = groupsTile(w, b, T, no);
+  return [x.href, x.done];
+};
+eq('tile: nothing played', tile(null, null), ['#/groups', false]);
+eq('tile: the words played', tile(day([1, 1]), null), ['#/book-groups', false]);
+eq('tile: the words lost', tile(day([4, 0]), null), ['#/book-groups', false]);
+eq('tile: the books played', tile(null, day([0, 1])), ['#/groups', false]);
+eq('tile: both played', tile(day([0, 1]), day([4, 0])), ['#/groups', true]);
+eq('tile: another day does not count', tile(JSON.stringify({ d: { '2026-12-11': [0, 1] } }), null), ['#/groups', false]);
+eq('tile: no letters', tile(null, null, true), ['#/book-groups', false]);
+eq('tile: no letters, the books played', tile(null, day([0, 1]), true), ['#/book-groups', false]);
+eq('tile: a broken record', tile('{broken', 'null'), ['#/groups', false]);
+
 for (const [l, m] of Object.entries({ ru, en, de, he, uk }) as [string, Record<string, unknown>][])
-  for (const k of ['win.gameStreak', 'gs.on', 'gs.keep', 'gs.mile']) if (!m[k]) errors.push(`${l}: no ${k}`);
+  for (const k of ['win.gameStreak', 'gs.on', 'gs.keep', 'gs.mile', 'home.grpNew', 'home.grpAll', 'home.grpMix', 'home.grpSt.new', 'home.grpSt.won', 'home.grpSt.lost', 'grp.modes', 'grp.mode.words', 'grp.mode.books', 'grp.modePlayed'])
+    if (!m[k]) errors.push(`${l}: no ${k}`);
 
 if (errors.length) {
   console.error(errors.join('\n'));

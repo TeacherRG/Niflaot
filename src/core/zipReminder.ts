@@ -60,6 +60,18 @@ export function dayGameTile(raw: string | null, today: string): { today: boolean
     return { today: false, won: false };
   }
 }
+/** «Четвёрки: книги» (src/core/bookGroups.ts) — второй вид той же игры: на «Играх» у них одна плитка */
+export const BOOK_GROUPS_TILE_KEY = 'niflaot:book-groups';
+/**
+ * Плитка «Четвёрки» — одна на оба вида игры, слова Танаха и книги (владелец, 24.12.2026: «соедини плитку „Четвёрки: книги“ в
+ * „Четвёрки“ — на странице будет снова 14 плиток»). Ведёт к виду, который сегодня ещё не сыгран, — сначала слова; тому, кто не
+ * знает букв, — всегда книги (они без иврита). `done` — сыграны оба.
+ */
+export function groupsTile(wordsRaw: string | null, booksRaw: string | null, today: string, noLetters: boolean) {
+  const words = dayGameTile(wordsRaw, today);
+  const books = dayGameTile(booksRaw, today);
+  return { words, books, href: noLetters || (words.today && !books.today) ? '#/book-groups' : '#/groups', done: words.today && books.today };
+}
 
 /** The «Игры» tile of «Тающий стих» (src/core/melt.ts; read here without the texts): verses to review today, learned, played today. */
 export const MELT_TILE_KEY = 'niflaot:melt';

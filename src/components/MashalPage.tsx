@@ -11,7 +11,7 @@ import { useHebrewOnlyOk } from '../core/hebrewOnly';
 import { dayOn } from '../core/maamar';
 import { MAAMARIM, maamarById, maamarLang, type Maamar, type MaamarDay } from '../maamarim';
 import { PROFESSIONS, cleanProfession, shuffled, type MashalCard, type ProParable } from '../core/mashalRules';
-import { AI_PARABLES, askParable, loadMashalCard, mashalKey, saveProfession, useMashalDone, useProfession, type Profession } from '../core/mashal';
+import { askParable, loadMashalCard, mashalKey, saveProfession, useAiReady, useMashalDone, useProfession, type Profession } from '../core/mashal';
 import './mashalPage.css';
 
 type T = ReturnType<typeof useI18n>['t'];
@@ -24,9 +24,10 @@ const dayKind = (d: MaamarDay, t: T) => (d.kind === 'rebbe' ? t('maamar.kind.reb
 const withGame = (): Maamar => [...MAAMARIM].reverse().find((m) => m.mashal?.length) ?? MAAMARIM[MAAMARIM.length - 1];
 const nameOf = (p: Profession, t: T) => ('id' in p ? t(`pm.pro.${p.id}`) : p.own);
 
-/** The profession: six ready ones as tiles and — when the site has its server — any other one, in a word or two. */
+/** The profession: six ready ones as tiles and — while the server says it composes parables — any other one, in a word or two. */
 function ProPicker({ current, onPick }: { current: Profession | null; onPick: (p: Profession) => void }) {
   const { t } = useI18n();
+  const ai = useAiReady();
   const [own, setOwn] = useState(current && 'own' in current ? current.own : '');
   const [bad, setBad] = useState(false);
   const send = (e: FormEvent) => {
@@ -44,7 +45,7 @@ function ProPicker({ current, onPick }: { current: Profession | null; onPick: (p
           </button>
         ))}
       </div>
-      {AI_PARABLES && (
+      {ai && (
         <details className="msh-other" open={!!current && 'own' in current}>
           <summary>
             {t('pm.pro.other')} <span aria-hidden="true">▾</span>
@@ -105,7 +106,7 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
   const [matched, setMatched] = useState(0);
   const [miss, setMiss] = useState<number | null>(null);
   const [picked, setPicked] = useState<number | null>(null);
-  const [ai, setAi] = useState<{ key: string; state: 'wait' | 'not' | 'busy' | 'fail' } | { key: string; state: 'ok'; parable: ProParable } | null>(null);
+  const [ai, setAi] = useState<{ key: string; state: 'wait' | 'not' | 'busy' | 'off' | 'fail' } | { key: string; state: 'ok'; parable: ProParable } | null>(null);
   const box = useRef<HTMLElement>(null);
   const moved = useRef(false);
 
@@ -343,7 +344,7 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
                   ) : (
                     <>
                       <p className="msh-err" role="alert">
-                        {t(aiState === 'not' ? 'pm.ai.not' : aiState === 'busy' ? 'pm.ai.busy' : 'pm.ai.fail')}
+                        {t(aiState === 'not' ? 'pm.ai.not' : aiState === 'busy' ? 'pm.ai.busy' : aiState === 'off' ? 'pm.ai.off' : 'pm.ai.fail')}
                       </p>
                       <ProPicker current={aiState === 'not' ? profession : null} onPick={pick} />
                     </>
