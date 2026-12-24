@@ -42,6 +42,11 @@ export interface MashalCard {
   day: number;
   /** мысль главы одной фразой */
   idea: string;
+  /**
+   * вступление аудиоквеста — реплика владельца из его «Голосовой партитуры» (режиссёрский текст, не слова маамара):
+   * звучит перед притчей главы и в режиме «Слушать» стоит на экране (src/core/mashalAudio.ts)
+   */
+  intro?: string;
   mashal: { he: string; tr: string; text: string; part: number };
   pairs: MashalPair[];
   break: MashalBreak;
