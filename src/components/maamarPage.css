@@ -1,0 +1,24 @@
+/* «Маамар — глава в день» (MaamarPage.tsx): то, чего нет у общих классов «Мишне Тора» / Тании (.tk, .rm-*, .sc-*) */
+.mm .mm-sub{margin:2px 0 6px;font-size:16px;line-height:1.4;color:var(--ink-2)}
+.mm .mm-sub b{color:var(--gold-deep)}
+/* вступление — текст проекта, не иврит */
+.mm .mm-own p{margin:0 0 .6em;font-size:17px;line-height:1.6}
+.mm .mm-own .sc-title{font-family:var(--f-display);font-size:20px}
+.mm .mm-next{margin:14px 0 0;text-align:center}
+.mm .mm-next a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-weight:700;color:var(--tchelet)}
+.mm-days{margin:22px 0 0;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.mm-days summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:0 16px;font-weight:700;cursor:pointer;list-style:none}
+.mm-days summary::-webkit-details-marker{display:none}
+.mm-days[open] summary span{transform:rotate(180deg)}
+.mm-days ol{margin:0;padding:0 8px 8px;list-style:none}
+.mm-days li+li{border-top:1px solid var(--line)}
+.mm-days a{display:grid;grid-template-columns:34px 1fr;align-items:center;gap:10px;min-height:52px;padding:6px 8px;border-radius:10px;color:inherit;text-decoration:none}
+.mm-days a:hover{background:var(--tchelet-soft)}
+.mm-days a[aria-current]{background:var(--gold-soft)}
+.mm-n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--gold);color:var(--gold-deep);font-weight:700;font-size:14px}
+.mm-t{display:grid;gap:1px;min-width:0}
+.mm-t b{font-size:16px;line-height:1.3}
+.mm-t small{font-size:12.5px;color:var(--muted)}
+/* область нажатия ≥ 44 px (дизайн-кодекс): номер части в тексте вступления (шрифт меньше, чем у иврита) и «К дню по плану» */
+.mm .mm-own .rm-n::before{inset:-13px -11px}
+.mm .tk-today{display:inline-flex;align-items:center;min-height:44px;padding:0 12px}

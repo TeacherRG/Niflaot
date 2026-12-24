@@ -38,6 +38,7 @@ import { useI18n } from './i18n';
 
 import { SITE_HOST, STATIC_PAGES, type StaticPage } from './core/site';
 import { sichaById } from './sichot';
+import { maamarById } from './maamarim';
 
 /** Every page but the catalog loads on demand: the first screen gets only its own code. */
 const page = <K extends string, P>(load: () => Promise<Record<K, ComponentType<P>>>, name: K) =>
@@ -92,6 +93,7 @@ const RambamPage = page(() => import('./components/RambamPage'), 'RambamPage');
 const SoferPage = page(() => import('./components/SoferPage'), 'SoferPage');
 const PsukimPage = page(() => import('./components/PsukimPage'), 'PsukimPage');
 const SichaPage = page(() => import('./components/SichaPage'), 'SichaPage');
+const MaamarPage = page(() => import('./components/MaamarPage'), 'MaamarPage');
 const RambamDeck = page(() => import('./components/RambamDeck'), 'RambamDeck');
 const DictionaryPage = page<'DictionaryPage', object>(() => import('./components/DictionaryPage'), 'DictionaryPage');
 const MezuzahPage = page(() => import('./components/MezuzahPage'), 'MezuzahPage');
@@ -322,6 +324,8 @@ function Site() {
             <PsukimPage key={route} n={view ? Number(view) : undefined} />
           ) : slug === 'sicha' && !variant && (!view || sichaById(view)) ? (
             <SichaPage key={route} id={view || undefined} />
+          ) : slug === 'maamar' && (!view || maamarById(view)) && (!variant || /^\d{1,2}$/.test(variant)) ? (
+            <MaamarPage key={route} id={view || undefined} day={variant ? Number(variant) : undefined} />
           ) : slug === 'dictionary' && !view ? (
             <DictionaryPage />
           ) : slug === 'mezuzah' && !view ? (

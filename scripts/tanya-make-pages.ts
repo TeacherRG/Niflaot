@@ -2,10 +2,16 @@
  * «Тания — урок в день»: pages of a book-encyclopedia for a day's portion, drawn by the project (instead of a Gemini Notebook deck).
  *
  *   npx tsx scripts/tanya-make-pages.ts <id> [--png]
+ *   npx tsx scripts/tanya-make-pages.ts maamar:<maamar>-<NN> [--png]     «Маамар — глава в день» (maamar:bati-5727-03)
  *
  * <id> — the portion (la-3-8). Input — src/tanya/pages/<id>.json, written by hand from the text of the portion only.
  * Output — rambam-slides/tanya-<id>/NN.webp (1376 × 768 shape, drawn at 2× for print; rambam-slides.yml puts them in R2)
  * and public/tanya/slides/<id>/slides.json (hl, title, text). --png — also the PNGs in .cache/tanya-pages/<id>/.
+ * A day of a maamar: input — src/maamarim/pages/<maamar>-<NN>.json, output — rambam-slides/maamar-<maamar>-<NN>/ and
+ * public/maamarim/<maamar>/slides/<NN>/slides.json; its file names the lines of the page itself — "label" (the large «Глава №1»),
+ * "sub" (beside it), "running" (top right), "footer" (bottom left), "year".
+ *
+ * What a page must be — the owner's prompt, docs/SLIDES-PROMPT.md (24.12.2026; for the Tanya and for the maamarim alike).
  *
  * Fonts (once, not in package.json): npm i --no-save @fontsource/pt-serif @fontsource/pt-sans-narrow
  *
@@ -30,10 +36,13 @@ import { createRequire } from 'node:module';
 import { chromium } from 'playwright';
 
 const root = new URL('../', import.meta.url).pathname;
-const [id, ...rest] = process.argv.slice(2);
-const file = `${root}src/tanya/pages/${id}.json`;
+const [arg, ...rest] = process.argv.slice(2);
+// «maamar:bati-5727-03» — a day of a maamar; otherwise — a portion of the Tanya
+const mm = /^maamar:([a-z0-9-]+)-(\d\d)$/.exec(arg ?? '');
+const id = mm ? `${mm[1]}-${mm[2]}` : arg;
+const file = mm ? `${root}src/maamarim/pages/${id}.json` : `${root}src/tanya/pages/${id}.json`;
 if (!id || !existsSync(file)) {
-  console.error(`usage: npx tsx scripts/tanya-make-pages.ts <id> — no ${file}`);
+  console.error(`usage: npx tsx scripts/tanya-make-pages.ts <id> | maamar:<maamar>-<NN> — no ${file}`);
   process.exit(1);
 }
 const png = rest.includes('--png');
@@ -45,9 +54,14 @@ type Block = {
   table?: { caption?: string; head: string[]; rows: string[][] }; quote?: Quote; main?: string;
 };
 type Page = { hl: [number, number]; title: string; text: string; blocks: Block[]; quote?: Quote };
-type Book = { chapter: number; date: string; part: string; pages: Page[] };
+type Book = { chapter: number; date: string; part: string; pages: Page[]; label?: string; sub?: string; running?: string; footer?: string; year?: string };
 const book: Book = JSON.parse(readFileSync(file, 'utf8'));
-const year = book.date.match(/\d{4}/)?.[0] ?? '5787';
+const year = book.year ?? book.date?.match(/\d{4}/)?.[0] ?? '5787';
+// the lines of the page: the Tanya's own, or the ones the file names
+const label = book.label ?? `Глава №${book.chapter}`;
+const subLine = book.sub ?? book.date;
+const running = book.running ?? `Тания · ${book.part} · глава ${book.chapter}`;
+const footerLine = book.footer ?? 'Тания — урок в день';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 // Б-г, Г-сподь do not break at the hyphen (U+2060, as joinNames on the site)
@@ -86,11 +100,11 @@ function grouped(bs: Block[]) {
 }
 function pageHtml(p: Page, n: number) {
   return `<section class="page" data-n="${n}"><div class="in">
-    <header><div class="ch">Глава №${book.chapter}<span class="dt">${esc(book.date)}</span></div><div class="pt">Тания · ${esc(book.part)} · глава ${book.chapter}</div></header>
+    <header><div class="ch">${esc(label)}<span class="dt">${esc(subLine)}</span></div><div class="pt">${esc(running)}</div></header>
     <h2>${rich(p.title)}</h2>
     <div class="cols"><div class="pool">${grouped(p.blocks)}</div></div>
     ${p.quote ? quoteHtml(p.quote, true) : ''}
-    <footer><span>Тания — урок в день</span><span class="c">© Niflaot.app ${year}</span><span>стр. ${n} из ${book.pages.length}</span></footer>
+    <footer><span>${esc(footerLine)}</span><span class="c">© Niflaot.app ${year}</span><span>стр. ${n} из ${book.pages.length}</span></footer>
   </div></section>`;
 }
 
@@ -167,7 +181,7 @@ footer .c{font-family:'Serif';font-weight:700;color:var(--ink)}
 `;
 
 const html = `<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>${css}</style></head><body>${book.pages.map((p, i) => pageHtml(p, i + 1)).join('')}</body></html>`;
-const cache = `${root}.cache/tanya-pages/${id}`;
+const cache = `${root}.cache/${mm ? 'maamar' : 'tanya'}-pages/${id}`;
 mkdirSync(cache, { recursive: true });
 writeFileSync(`${cache}/pages.html`, html);
 
@@ -220,7 +234,7 @@ const ks: { n: number; k: number }[] = await page.evaluate(`(() => {
   }
   return out;
 })()`);
-const outDir = `${root}rambam-slides/tanya-${id}`;
+const outDir = mm ? `${root}rambam-slides/maamar-${id}` : `${root}rambam-slides/tanya-${id}`;
 mkdirSync(outDir, { recursive: true });
 const pngs: string[] = [];
 for (let i = 0; i < book.pages.length; i++) {
@@ -236,7 +250,7 @@ const conv = spawnSync(
 );
 if (conv.status) process.exit(conv.status);
 
-const jsonDir = `${root}public/tanya/slides/${id}`;
+const jsonDir = mm ? `${root}public/maamarim/${mm[1]}/slides/${mm[2]}` : `${root}public/tanya/slides/${id}`;
 mkdirSync(jsonDir, { recursive: true });
 const json = { slides: book.pages.map((p, i) => ({ img: `${String(i + 1).padStart(2, '0')}.webp`, w: 1376, h: 768, hl: p.hl, title: plain(p.title), text: plain(p.text) })) };
 writeFileSync(`${jsonDir}/slides.json`, `${JSON.stringify(json, null, 1)}\n`);
