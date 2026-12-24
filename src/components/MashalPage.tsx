@@ -96,12 +96,13 @@ function ProPicker({ current, seen = [], onPick }: { current: Profession | null;
 /**
  * `#/mashal[/<маамар>[/<день>]]` — «Профессиональная притча»: игра к главе дня маамара (src/core/mashalRules.ts, mashal.ts).
  * Сначала — «Начало»: что это за игра, пять шагов одной строкой, профессия. Дальше один шаг на экране: притча самой главы
- * (слова главы, перевод, пересказ — подписаны порознь) → та же мысль на языке профессии читателя → «соедините пары»
- * (все мысли главы на экране; к каждой, сверху вниз, — её образ из притчи читателя: верный встаёт на своё место) →
+ * (слова главы, перевод, пересказ — подписаны порознь) → та же мысль историей из работы читателя → «соедините пары»
+ * (все мысли главы на экране; к каждой, сверху вниз, — её образ из притчи самой главы: верный встаёт на своё место) →
  * вопрос со словами главы → мысль дня и шаг на сегодня. На каждом шаге — «назад», «Шаг N из 5» и профессия со «сменить»:
- * новая профессия не сбрасывает пройденное, а возвращает к шагу 2 (вопрос и вывод второй раз не проходят).
- * Всё, что сказано о Торе, — из карточки дня (public/maamarim/<маамар>/mashal/<NN>.json); притча профессии — готовая или
- * составленная ИИ по этой карточке — только подбирает образы. Без дня — день общего плана (до начала — первый).
+ * новая профессия не сбрасывает пройденное — открывается только её история (шаг 2), пары, вопрос и вывод второй раз не проходят.
+ * Всё, что сказано о Торе, — из карточки дня (public/maamarim/<маамар>/mashal/<NN>.json). Истории шести профессий — тексты
+ * владельца (24.12.2026): образов для пар в них нет, поэтому пары соединяют на притче самой главы — одинаково для всех
+ * профессий. Без дня — день общего плана (до начала — первый).
  * Игра идёт на переводе, поэтому уровень иврита её не закрывает; ссылки на саму главу видит тот, кому глава открыта.
  * Где остановились — `niflaot:mashal-run` (на первом экране — «Продолжить»).
  */
@@ -129,8 +130,8 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
   const [step, setStep] = useState<Step>(1);
   const [far, setFar] = useState<Step>(1);
   const [picking, setPicking] = useState(false);
-  /** pairs already joined, by profession: a profession looked at before comes back with its pairs in place */
-  const [joined, setJoined] = useState<Record<string, number>>({});
+  /** pairs already joined: the thoughts of the chapter with the images of its own parable — the same for every profession */
+  const [joined, setJoined] = useState(0);
   /** the cards tried in vain for the idea in hand */
   const [tried, setTried] = useState<number[]>([]);
   const [hit, setHit] = useState(false);
@@ -169,7 +170,7 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
   const aiState = own ? (ai?.key === own ? ai.state : 'wait') : null;
   const parable: ProParable | null = !card || !profession ? null : 'id' in profession ? (card.pro[profession.id] ?? null) : ai?.key === own && ai.state === 'ok' ? ai.parable : null;
   const mine = profession ? proKey(profession) : '';
-  const matched = Math.min(pairs, joined[mine] ?? 0);
+  const matched = Math.min(pairs, joined);
 
   useEffect(() => {
     document.title = `${t('pm.title')} · ${m.title[lang]}, ${t('maamar.dayShort', { n: day })} · ${t('app.title')}`;
@@ -183,7 +184,7 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
         `Everything said about the Torah here comes from the day's card, written from the chapter's own text; the professional parable only finds images for it.\n` +
         `The idea of the day: ${card.idea}\nThe chapter's own parable: ${card.mashal.tr} — ${card.mashal.text}\n` +
         card.pairs.map((p) => `· ${p.m} ↔ ${p.n}`).join('\n') +
-        (parable ? `\nThe reader's parable (${profession ? nameOf(profession, t) : ''}): ${parable.text}` : '') +
+        (parable ? `\nThe same thought as a story from the reader's work (${profession ? nameOf(profession, t) : ''}; the project's text, not the maamar's): ${parable.text}` : '') +
         (q.ok ? `\nWhere the parable ends: ${card.break.right} ${card.break.why}` : '\nThe question «where does the parable end?» is not answered yet — do not give its answer.') +
         `\nThe project's conclusion: ${card.life}`,
     });
@@ -197,7 +198,7 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
 
   // where the reader is — remembered on the device, to go on after leaving
   useEffect(() => {
-    if (started) saveRun({ k: mashalKey(m.id, day), step, far, ok: q.ok, no: q.no, m: joined, seen });
+    if (started) saveRun({ k: mashalKey(m.id, day), step, far, ok: q.ok, no: q.no, j: joined, seen });
   }, [started, step, far, q, joined, seen, m.id, day]);
 
   // the right answer to the question: the words of the chapter it stands on come into view
@@ -219,7 +220,7 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
     el.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
   }, [step, picking, started]);
 
-  // «Соедините пары»: the card chosen flies to its place by the idea; the last pair — and the images of the chapter's own parable come out
+  // «Соедините пары»: the card chosen flies to its place by the idea; the last pair — and all of them answer together
   useLayoutEffect(() => {
     const from = flew.current;
     flew.current = null;
@@ -238,7 +239,7 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
         );
       } catch {}
     }
-    if (matched === pairs) flash(el.querySelectorAll('.msh-slot.src'), 'pop');
+    if (matched === pairs) flash(el.querySelectorAll('.msh-slot.got'), 'pop');
   }, [matched, pairs]);
   // …and the idea in hand with its cards stays on the screen (a phone: the list grows by a line or two with every pair)
   useEffect(() => {
@@ -274,7 +275,7 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
       setStep(1);
       setFar(1);
       setQ({ no: [], ok: false });
-      setJoined({});
+      setJoined(0);
       setSeen([]);
       setTried([]);
       setHit(false);
@@ -282,13 +283,13 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
       setStep(saved.step as Step);
       setFar(saved.far as Step);
       setQ({ no: saved.no, ok: saved.ok });
-      setJoined(saved.m);
+      setJoined(saved.j);
       setSeen(saved.seen);
     }
     setBegan(true);
     setStarted(true);
   };
-  /** a profession is chosen: on the first screen it is only marked; in the game the reader comes back to «Ваша притча» */
+  /** a profession is chosen: on the first screen it is only marked; in the game the reader comes back to its story (step 2) */
   const pick = (p: Profession) => {
     const same = !!profession && proKey(profession) === proKey(p);
     if (!same) {
@@ -317,7 +318,7 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
       feedback(matched + 1 === pairs ? 'pair' : 'right', matched + 1, null);
       setTried([]);
       setHit(true);
-      setJoined((x) => ({ ...x, [mine]: matched + 1 }));
+      setJoined(matched + 1);
     } else {
       feedback('wrong', 0, el);
       setHit(false);
@@ -325,7 +326,9 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
     }
   };
 
-  const order = useMemo(() => shuffled(Array.from({ length: pairs }, (_, k) => k), `${m.id}:${day}:${parable?.pairs.join('|') ?? ''}`), [pairs, m.id, day, parable]);
+  const order = useMemo(() => shuffled(Array.from({ length: pairs }, (_, k) => k), `${m.id}:${day}:${card?.pairs.map((p) => p.m).join('|') ?? ''}`), [pairs, m.id, day, card]);
+  /** after the story of a profession: the pairs, and when they are joined already (another profession is being looked at) — on to where the reader was */
+  const after: Step = matched < pairs ? 3 : q.ok ? 5 : 4;
   const options = useMemo(
     () => (card ? shuffled([{ text: card.break.right, ok: true }, ...card.break.wrong.map((text) => ({ text, ok: false }))], `${m.id}:${day}:${card.break.right}`) : []),
     [card, m.id, day],
@@ -518,15 +521,19 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
                     <>
                       <p className="msh-lead">{t('pm.s2.lead')}</p>
                       <div className="msh-part">
-                        <p className="msh-text msh-yours" lang="ru" dir="ltr">
-                          {parable.text}
-                        </p>
+                        <div className="msh-yours" lang="ru" dir="ltr">
+                          {parable.text.split(/\n{2,}/).map((x, i) => (
+                            <p key={i} className="msh-text">
+                              {x}
+                            </p>
+                          ))}
+                        </div>
                         <p className="msh-note">{own ? t('pm.ai') : t('pm.ours')}</p>
                       </div>
-                      <p className="msh-task">{t('pm.s2.task', { m: pairs })}</p>
+                      {after === 3 && <p className="msh-task">{t('pm.s2.task', { m: pairs })}</p>}
                       <div className="msh-act">
-                        <button type="button" className="btn" onClick={() => go(3)}>
-                          {t('pm.go.match')}{GO}
+                        <button type="button" className="btn" onClick={() => go(after)}>
+                          {t(after === 3 ? 'pm.go.match' : after === 4 ? 'pm.go.break' : 'pm.go.lifeAgain')}{GO}
                         </button>
                       </div>
                     </>
@@ -548,86 +555,81 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
                   <h2 id="msh-h" tabIndex={-1}>
                     {t('pm.step.3')}
                   </h2>
-                  {!parable ? (
-                    <div className="msh-act">
-                      <button type="button" className="btn" onClick={() => go(2)}>
-                        {t('pm.step.2')}{GO}
-                      </button>
+                  <p className="msh-lead">{t(matched < pairs ? 'pm.match.lead' : 'pm.match.done')}</p>
+                  {matched < pairs && (
+                    <details className="msh-recall">
+                      <summary>
+                        {t('pm.match.recall')} <span aria-hidden="true">▾</span>
+                      </summary>
+                      <p className="msh-text" lang="ru" dir="ltr">
+                        {card.mashal.text}
+                      </p>
+                    </details>
+                  )}
+                  <div className={`msh-match${matched === pairs ? ' all' : ''}`}>
+                    <div className="msh-col">
+                      <h3 className="msh-cap gold">{t('pm.match.ideas')}</h3>
+                      <ol className="msh-board">
+                        {card.pairs.map((p, k) => {
+                          const st = k < matched ? 'done' : k === matched ? 'now' : 'next';
+                          return (
+                            <li key={k} className={st} aria-current={st === 'now' ? 'step' : undefined}>
+                              <span className="msh-bn" aria-hidden="true">
+                                {st === 'done' ? '✓' : k + 1}
+                              </span>
+                              <div className="msh-bb" lang="ru" dir="ltr">
+                                {st !== 'done' && <small className={st === 'now' ? 'msh-bs' : 'sr-only'}>{t(st === 'now' ? 'pm.match.now' : 'pm.match.next')}</small>}
+                                <p className="msh-bt">{p.n}</p>
+                                {st === 'done' ? (
+                                  <p className="msh-slot got" data-slot={k}>
+                                    <small>{t('pm.match.thMashal')}</small> {p.m}
+                                  </p>
+                                ) : st === 'now' ? (
+                                  <p className="msh-slot wait">{t('pm.match.slot')}</p>
+                                ) : null}
+                              </div>
+                            </li>
+                          );
+                        })}
+                      </ol>
                     </div>
-                  ) : (
-                    <>
-                      <p className="msh-lead">{t(matched < pairs ? 'pm.match.lead' : 'pm.match.done')}</p>
-                      <div className={`msh-match${matched === pairs ? ' all' : ''}`}>
-                        <div className="msh-col">
-                          <h3 className="msh-cap gold">{t('pm.match.ideas')}</h3>
-                          <ol className="msh-board">
-                            {card.pairs.map((p, k) => {
-                              const st = k < matched ? 'done' : k === matched ? 'now' : 'next';
-                              return (
-                                <li key={k} className={st} aria-current={st === 'now' ? 'step' : undefined}>
-                                  <span className="msh-bn" aria-hidden="true">
-                                    {st === 'done' ? '✓' : k + 1}
-                                  </span>
-                                  <div className="msh-bb" lang="ru" dir="ltr">
-                                    {st !== 'done' && <small className={st === 'now' ? 'msh-bs' : 'sr-only'}>{t(st === 'now' ? 'pm.match.now' : 'pm.match.next')}</small>}
-                                    <p className="msh-bt">{p.n}</p>
-                                    {st === 'done' ? (
-                                      <p className="msh-slot got" data-slot={k}>
-                                        <small>{t('pm.match.thYours')}</small> {parable.pairs[k]}
-                                      </p>
-                                    ) : st === 'now' ? (
-                                      <p className="msh-slot wait">{t('pm.match.slot')}</p>
-                                    ) : null}
-                                    {matched === pairs && (
-                                      <p className="msh-slot src">
-                                        <small>{t('pm.match.thMashal')}</small> {p.m}
-                                      </p>
-                                    )}
-                                  </div>
-                                </li>
-                              );
-                            })}
-                          </ol>
+                    {matched < pairs && (
+                      <div className="msh-col msh-cards">
+                        <h3 className="msh-cap blue">{t('pm.match.images')}</h3>
+                        <div className="msh-opts">
+                          {order
+                            .filter((k) => k >= matched)
+                            .map((k) => (
+                              <button key={k} type="button" className={`msh-opt${tried.includes(k) ? ' tried' : ''}`} lang="ru" dir="ltr" onClick={(e) => join(k, e.currentTarget)}>
+                                {card.pairs[k].m}
+                              </button>
+                            ))}
                         </div>
-                        {matched < pairs && (
-                          <div className="msh-col msh-cards">
-                            <h3 className="msh-cap blue">{t('pm.match.images')}</h3>
-                            <div className="msh-opts">
-                              {order
-                                .filter((k) => k >= matched)
-                                .map((k) => (
-                                  <button key={k} type="button" className={`msh-opt${tried.includes(k) ? ' tried' : ''}`} lang="ru" dir="ltr" onClick={(e) => join(k, e.currentTarget)}>
-                                    {parable.pairs[k]}
-                                  </button>
-                                ))}
-                            </div>
-                            <p className={`msh-hint${hit ? ' ok' : ''}`} role="status">
-                              {tried.length ? t('pm.match.no') : hit ? t('pm.match.yes', { n: matched, m: pairs }) : '\u00a0'}
-                            </p>
-                          </div>
-                        )}
+                        <p className={`msh-hint${hit ? ' ok' : ''}`} role="status">
+                          {tried.length ? t('pm.match.no') : hit ? t('pm.match.yes', { n: matched, m: pairs }) : '\u00a0'}
+                        </p>
                       </div>
-                      {matched === pairs && (
-                        <>
-                          <div className="msh-alt">
-                            <button
-                              type="button"
-                              className="msh-link"
-                              onClick={() => {
-                                setHit(false);
-                                setJoined((x) => ({ ...x, [mine]: 0 }));
-                              }}
-                            >
-                              {t('pm.match.again')}
-                            </button>
-                          </div>
-                          <div className="msh-act">
-                            <button type="button" className="btn" onClick={() => go(q.ok ? 5 : 4)}>
-                              {t(q.ok ? 'pm.go.lifeAgain' : 'pm.go.break')}{GO}
-                            </button>
-                          </div>
-                        </>
-                      )}
+                    )}
+                  </div>
+                  {matched === pairs && (
+                    <>
+                      <div className="msh-alt">
+                        <button
+                          type="button"
+                          className="msh-link"
+                          onClick={() => {
+                            setHit(false);
+                            setJoined(0);
+                          }}
+                        >
+                          {t('pm.match.again')}
+                        </button>
+                      </div>
+                      <div className="msh-act">
+                        <button type="button" className="btn" onClick={() => go(q.ok ? 5 : 4)}>
+                          {t(q.ok ? 'pm.go.lifeAgain' : 'pm.go.break')}{GO}
+                        </button>
+                      </div>
                     </>
                   )}
                 </>

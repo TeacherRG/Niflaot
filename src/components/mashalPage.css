@@ -73,7 +73,8 @@ a.msh-where{display:inline-flex;align-items:center;gap:4px;justify-self:start;mi
 .msh-src{font-weight:700;color:var(--warm-text)}
 
 /* притча читателя — тхелет */
-.msh-yours{padding:12px 14px;border:1px solid var(--tchelet-line);border-radius:12px;background:var(--tchelet-soft)}
+/* история профессии: до трёх абзацев (тексты владельца, 24.12.2026) */
+.msh-yours{display:grid;gap:10px;padding:12px 14px;border:1px solid var(--tchelet-line);border-radius:12px;background:var(--tchelet-soft)}
 
 /* действие шага: одна главная кнопка во всю ширину — на телефоне она стоит у низа экрана, пока шаг читают; остальное — ссылками */
 .msh-act{display:grid}
@@ -135,8 +136,12 @@ a.msh-where{display:inline-flex;align-items:center;gap:4px;justify-self:start;mi
 .msh-slot.wait{border:2px dashed var(--tchelet-line);background:var(--surface);color:var(--tchelet);font-size:14px;font-weight:600}
 .msh-slot.got{border:1px solid var(--ok);background:var(--ok-soft);position:relative;z-index:2}
 .msh-slot.got small{color:var(--ok)}
-.msh-slot.src{border:1px solid var(--gold-line);background:var(--gold-soft)}
-.msh-slot.src small{color:var(--warm-text)}
+/* «Напомнить притчу маамара» — над парами: притча была на шаге 1 */
+.msh-recall{border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.msh-recall summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 12px;font-size:15px;font-weight:700;color:var(--tchelet);cursor:pointer;list-style:none}
+.msh-recall summary::-webkit-details-marker{display:none}
+.msh-recall[open] summary span{transform:rotate(180deg)}
+.msh-recall .msh-text{margin:0 12px 12px;font-size:16px;line-height:1.5}
 .msh-opts{display:grid;gap:8px}
 .msh-opt{min-height:52px;padding:10px 14px;border:1px solid var(--tchelet-line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px;line-height:1.4;text-align:start;cursor:pointer;overflow-wrap:break-word}
 .msh-opt:hover{border-color:var(--tchelet)}
