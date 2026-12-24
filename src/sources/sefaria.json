@@ -25228,6 +25228,1451 @@
    }
   }
  },
+ "ex-1-1": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Шмот 1:1",
+   "en": "Exodus 1:1",
+   "de": "Schemot 1,1"
+  },
+  "ref": "Exodus 1:1",
+  "url": "https://www.sefaria.org/Exodus_1.1",
+  "he": [
+   "וְאֵלֶּה שְׁמוֹת בְּנֵי יִשְׂרָאֵל הַבָּאִים מִצְרָיְמָה אֵת יַעֲקֹב אִישׁ וּבֵיתוֹ בָּאוּ׃"
+  ],
+  "en": [
+   "NOW THESE are the names of the sons of Israel, who came into Egypt with Jacob; every man came with his household:"
+  ],
+  "ru": [
+   "И вот имена сыновей Йисраэля, пришедших в Египет с Йааковом — каждый пришел с семьей:"
+  ],
+  "de": [
+   "Und dies sind die Namen der Söhne Jisraels, die nach Mizrajim kamen; mit Jaakob kam jeder und sein Haus."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "ex-1-7": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Шмот 1:7",
+   "en": "Exodus 1:7",
+   "de": "Schemot 1,7"
+  },
+  "ref": "Exodus 1:7",
+  "url": "https://www.sefaria.org/Exodus_1.7",
+  "he": [
+   "וּבְנֵי יִשְׂרָאֵל פָּרוּ וַיִּשְׁרְצוּ וַיִּרְבּוּ וַיַּעַצְמוּ בִּמְאֹד מְאֹד וַתִּמָּלֵא הָאָרֶץ אֹתָם׃"
+  ],
+  "en": [
+   "And the children of Israel were fruitful, and increased abundantly, and multiplied, and waxed exceeding mighty; and the land was filled with them."
+  ],
+  "ru": [
+   "А сыны Израиля расплодились, и размножились, и воскишели, и усилились чрезвычайно, и наполнилась ими земля."
+  ],
+  "de": [
+   "Jisraels Söhne waren fruchtbar gewesen an zahlreichen Geburten, sie wurden in großem Übermaß viel und stark; das Land wurde ihrer voll."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "ex-1-10": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Шмот 1:10",
+   "en": "Exodus 1:10",
+   "de": "Schemot 1,10"
+  },
+  "ref": "Exodus 1:10",
+  "url": "https://www.sefaria.org/Exodus_1.10",
+  "he": [
+   "הָבָה נִתְחַכְּמָה לוֹ פֶּן־יִרְבֶּה וְהָיָה כִּי־תִקְרֶאנָה מִלְחָמָה וְנוֹסַף גַּם־הוּא עַל־שֹׂנְאֵינוּ וְנִלְחַם־בָּנוּ וְעָלָה מִן־הָאָרֶץ׃"
+  ],
+  "en": [
+   "come, let us deal wisely with them, lest they multiply, and it come to pass, that, when there befalleth us any war, they also join themselves unto our enemies, and fight against us, and get them up out of the land.’"
+  ],
+  "ru": [
+   "Давайте поступим с ним хитростью, чтобы он (больше) не умножался, а то случится война, он перейдет на сторону врага, и будет воевать с нами, и покинет страну."
+  ],
+  "de": [
+   "wohlan, wir wollen ihm mit Klugheit begegnen, es könnte sich vermehren, und dann, wenn die Ereignisse Krieg bringen, sich auch zu unseren Feinden schlagen, oder auch uns bekämpfen und aus seinem Lande heraufziehen."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "ex-1-14": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Шмот 1:14",
+   "en": "Exodus 1:14",
+   "de": "Schemot 1,14"
+  },
+  "ref": "Exodus 1:14",
+  "url": "https://www.sefaria.org/Exodus_1.14",
+  "he": [
+   "וַיְמָרְרוּ אֶת־חַיֵּיהֶם בַּעֲבֹדָה קָשָׁה בְּחֹמֶר וּבִלְבֵנִים וּבְכָל־עֲבֹדָה בַּשָּׂדֶה אֵת כָּל־עֲבֹדָתָם אֲשֶׁר־עָבְדוּ בָהֶם בְּפָרֶךְ׃"
+  ],
+  "en": [
+   "And they made their lives bitter with hard service, in mortar and in brick, and in all manner of service in the field; in all their service, wherein they made them serve with rigour."
+  ],
+  "ru": [
+   "И отравляли им жизнь тяжким трудом над глиной и кирпичами, и всяким трудом в поле, и всякой изнурительной работой, которую их заставляли делать."
+  ],
+  "de": [
+   "Sie verbitterten ihr Leben mit harter Arbeit in Lehm und in Ziegeln und mit jeglicher Arbeit auf dem Felde, verbitterten alle ihre Arbeiten, die sie durch sie mit Härte ausführen ließen."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "ex-2-1": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Шмот 2:1",
+   "en": "Exodus 2:1",
+   "de": "Schemot 2,1"
+  },
+  "ref": "Exodus 2:1",
+  "url": "https://www.sefaria.org/Exodus_2.1",
+  "he": [
+   "וַיֵּלֶךְ אִישׁ מִבֵּית לֵוִי וַיִּקַּח אֶת־בַּת־לֵוִי׃"
+  ],
+  "en": [
+   "And there went a man of the house of Levi, and took to wife a daughter of Levi."
+  ],
+  "ru": [
+   "И пошел (один) человек из дома Леви, и взял (в жены) дочь Леви."
+  ],
+  "de": [
+   "Da ging ein Mann aus dem Hause Levi und nahm die Tochter Levis."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "ex-2-2": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Шмот 2:2",
+   "en": "Exodus 2:2",
+   "de": "Schemot 2,2"
+  },
+  "ref": "Exodus 2:2",
+  "url": "https://www.sefaria.org/Exodus_2.2",
+  "he": [
+   "וַתַּהַר הָאִשָּׁה וַתֵּלֶד בֵּן וַתֵּרֶא אֹתוֹ כִּי־טוֹב הוּא וַתִּצְפְּנֵהוּ שְׁלֹשָׁה יְרָחִים׃"
+  ],
+  "en": [
+   "And the woman conceived, and bore a son; and when she saw him that he was a goodly child, she hid him three months."
+  ],
+  "ru": [
+   "И зачала (та) женщина, и родила сына, и увидела, что он хорош, и скрывала его три месяца."
+  ],
+  "de": [
+   "Die Frau ward Mutter und gebar einen Sohn. Da sie sah, daß er gut sei, verbarg sie ihn drei Monde."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "ex-2-5": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Шмот 2:5",
+   "en": "Exodus 2:5",
+   "de": "Schemot 2,5"
+  },
+  "ref": "Exodus 2:5",
+  "url": "https://www.sefaria.org/Exodus_2.5",
+  "he": [
+   "וַתֵּרֶד בַּת־פַּרְעֹה לִרְחֹץ עַל־הַיְאֹר וְנַעֲרֹתֶיהָ הֹלְכֹת עַל־יַד הַיְאֹר וַתֵּרֶא אֶת־הַתֵּבָה בְּתוֹךְ הַסּוּף וַתִּשְׁלַח אֶת־אֲמָתָהּ וַתִּקָּחֶהָ"
+  ],
+  "en": [
+   "And the daughter of Pharaoh came down to bathe in the river; and her maidens walked along by the river-side; and she saw the ark among the flags, and sent her handmaid to fetch it."
+  ],
+  "ru": [
+   "И сошла дочь фараона купаться в Ниле, а ее служанки гуляли вдоль Нила, и увидела корзину в тростнике, и послала свою рабыню, и (та) взяла ее."
+  ],
+  "de": [
+   "Da ging die Tochter Pharaos hinab zu baden an dem Flusse, und ihre Dienerinnen wandelten am Ufer des Flusses. Sie sah das Kästchen in Mitte des Schilfes, schickte ihre Magd hin und ließ es holen."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "ex-3-7": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Шмот 3:7",
+   "en": "Exodus 3:7",
+   "de": "Schemot 3,7"
+  },
+  "ref": "Exodus 3:7",
+  "url": "https://www.sefaria.org/Exodus_3.7",
+  "he": [
+   "וַיֹּאמֶר ה׳ רָאֹה רָאִיתִי אֶת־עֳנִי עַמִּי אֲשֶׁר בְּמִצְרָיִם וְאֶת־צַעֲקָתָם שָׁמַעְתִּי מִפְּנֵי נֹגְשָׂיו כִּי יָדַעְתִּי אֶת־מַכְאֹבָיו׃"
+  ],
+  "en": [
+   "And the L-rd said: ‘I have surely seen the affliction of My people that are in Egypt, and have heard their cry by reason of their taskmasters; for I know their pains;"
+  ],
+  "ru": [
+   "И сказал Г-сподь: Увидел я угнетение народа моего в Египте, и услышал вопль его от притеснителей, ибо мне ведома его боль."
+  ],
+  "de": [
+   "Da sprach <i>G-tt</i>: Ich habe das Elend meines Volkes, welches in Mizrajim ist, wohl gesehen, und ihr Geschrei habe ich gehört wegen ihrer Dränger; denn ich habe seine Leiden erkannt;"
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "ex-3-18": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Шмот 3:18",
+   "en": "Exodus 3:18",
+   "de": "Schemot 3,18"
+  },
+  "ref": "Exodus 3:18",
+  "url": "https://www.sefaria.org/Exodus_3.18",
+  "he": [
+   "וְשָׁמְעוּ לְקֹלֶךָ וּבָאתָ אַתָּה וְזִקְנֵי יִשְׂרָאֵל אֶל־מֶלֶךְ מִצְרַיִם וַאֲמַרְתֶּם אֵלָיו ה׳ אֱלֹקֵי הָעִבְרִיִּים נִקְרָה עָלֵינוּ וְעַתָּה נֵלֲכָה־נָּא דֶּרֶךְ שְׁלֹשֶׁת יָמִים בַּמִּדְבָּר וְנִזְבְּחָה לַה׳ אֱלֹקֵינוּ׃"
+  ],
+  "en": [
+   "And they shall hearken to thy voice. And thou shalt come, thou and the elders of Israel, unto the king of Egypt, and ye shall say unto him: The L-rd, the G-d of the Hebrews, hath met with us. And now let us go, we pray thee, three days’journey into the wilderness, that we may sacrifice to the L-rd our G-d."
+  ],
+  "ru": [
+   "И послушают тебя, и пойдешь ты вместе со старейшинами Израиля к царю Египта, и вы ему скажете: Г-сподь, Б-г иврим, явился нам. Позволь же нам пойти в пустыню на три дня пути и принести жертву Г-споду, Б-гу нашему."
+  ],
+  "de": [
+   "Sie werden auf deine Stimme hören und du kommst dann, du und die Ältesten Jisraels, zum König von Mizrajim, und ihr saget zu ihm: <i>G-tt</i>, der G-tt der Ibrer, ist über uns gefügt worden, und nun lasse uns doch einen Weg von drei Tagen in die Wüste gehen, und <i>G-tt</i>, unserm G-tt, ein Opfer bringen!"
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "ex-3-20": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Шмот 3:20",
+   "en": "Exodus 3:20",
+   "de": "Schemot 3,20"
+  },
+  "ref": "Exodus 3:20",
+  "url": "https://www.sefaria.org/Exodus_3.20",
+  "he": [
+   "וְשָׁלַחְתִּי אֶת־יָדִי וְהִכֵּיתִי אֶת־מִצְרַיִם בְּכֹל נִפְלְאֹתַי אֲשֶׁר אֶעֱשֶׂה בְּקִרְבּוֹ וְאַחֲרֵי־כֵן יְשַׁלַּח אֶתְכֶם׃"
+  ],
+  "en": [
+   "And I will put forth My hand, and smite Egypt with all My wonders which I will do in the midst thereof. And after that he will let you go."
+  ],
+  "ru": [
+   "Но протяну я руку и нанесу удар по Египту, творя в нем чудеса, и тогда (фараон) вас отпустит."
+  ],
+  "de": [
+   "dann werde ich meine Hand ausstrecken und Mizrajim mit allen meinen Wundern schlagen, die ich in seiner Mitte vollbringen werde; danach wird er euch fortschicken."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "ex-4-2": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Шмот 4:2",
+   "en": "Exodus 4:2",
+   "de": "Schemot 4,2"
+  },
+  "ref": "Exodus 4:2",
+  "url": "https://www.sefaria.org/Exodus_4.2",
+  "he": [
+   "וַיֹּאמֶר אֵלָיו ה׳ מזה [מַה־] [זֶּה] בְיָדֶךָ וַיֹּאמֶר מַטֶּה׃"
+  ],
+  "en": [
+   "And the L-rd said unto him: ‘What is that in thy hand?’ And he said: ‘A rod.’"
+  ],
+  "ru": [
+   "И сказал ему Г-сподь: Что у тебя в руке? И сказал: Посох."
+  ],
+  "de": [
+   "Da sprach <i>G-tt</i> zu ihm: Was ist dies in deiner Hand? Er sprach: Ein Stab."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "ex-4-17": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Шмот 4:17",
+   "en": "Exodus 4:17",
+   "de": "Schemot 4,17"
+  },
+  "ref": "Exodus 4:17",
+  "url": "https://www.sefaria.org/Exodus_4.17",
+  "he": [
+   "וְאֶת־הַמַּטֶּה הַזֶּה תִּקַּח בְּיָדֶךָ אֲשֶׁר תַּעֲשֶׂה־בּוֹ אֶת־הָאֹתֹת׃"
+  ],
+  "en": [
+   "And thou shalt take in thy hand this rod, wherewith thou shalt do the signs.’"
+  ],
+  "ru": [
+   "И этот посох возьми с собой — с его помощью ты будешь совершать чудеса."
+  ],
+  "de": [
+   "Und diesen Stab nimmst du in deine Hand, mit welchem du die Zeichen vollbringen sollst."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "ex-3-2": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Шмот 3:2–4",
+   "en": "Exodus 3:2–4",
+   "de": "Schemot 3,2–4"
+  },
+  "ref": "Exodus 3:2-4",
+  "url": "https://www.sefaria.org/Exodus_3.2-4",
+  "he": [
+   "וַיֵּרָא מַלְאַךְ ה׳ אֵלָיו בְּלַבַּת־אֵשׁ מִתּוֹךְ הַסְּנֶה וַיַּרְא וְהִנֵּה הַסְּנֶה בֹּעֵר בָּאֵשׁ וְהַסְּנֶה אֵינֶנּוּ אֻכָּל׃",
+   "וַיֹּאמֶר מֹשֶׁה אָסֻרָה־נָּא וְאֶרְאֶה אֶת־הַמַּרְאֶה הַגָּדֹל הַזֶּה מַדּוּעַ לֹא־יִבְעַר הַסְּנֶה׃",
+   "וַיַּרְא ה׳ כִּי סָר לִרְאוֹת וַיִּקְרָא אֵלָיו אֱלֹקִים מִתּוֹךְ הַסְּנֶה וַיֹּאמֶר מֹשֶׁה מֹשֶׁה וַיֹּאמֶר הִנֵּנִי׃"
+  ],
+  "en": [
+   "And the angel of the L-rd appeared unto him in a flame of fire out of the midst of a bush; and he looked, and, behold, the bush burned with fire, and the bush was not consumed.",
+   "And Moses said: ‘I will turn aside now, and see this great sight, why the bush is not burnt.’",
+   "And when the L-rd saw that he turned aside to see, G-d called unto him out of the midst of the bush, and said: ‘Moses, Moses.’ And he said: ‘Here am I.’"
+  ],
+  "ru": [
+   "И явился ему посланник Г-спода в пламени огня из среды куста, и увидел он: вот куст горит, и куст не пожирается (огнем).",
+   "И сказал Моше: Пойду посмотрю на это удивительное зрелище — почему не сгорает куст?",
+   "И увидел Г-сподь, что Моше пришел посмотреть, и позвал его Б-г из куста, и сказал: Моше, Моше! И сказал: Вот я."
+  ],
+  "de": [
+   "Da ward ihm ein Engel G-ttes sichtbar im Herzen eines Feuers aus der Mitte des Dornbusches. Er sah, und siehe, der Dornbusch brennt in dem Feuer und der Dornbusch wird nicht verzehrt!",
+   "Ich will doch hingehen, sprach Mosche, und diese große Erscheinung sehen. Warum verbrennt nicht der Dornbusch?",
+   "Als <i>G-tt</i> sah, daß er hinging, um zu sehen, rief G-tt ihm aus der Mitte des Dornbusches zu und sprach: Mosche, Mosche! Er sprach: Hier bin ich!"
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "bht-ex-1-7": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Шмот 1:7",
+   "en": "Ba'al HaTurim, Exodus 1:7",
+   "de": "Baal HaTurim, Schemot 1,7"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Exodus 1:7",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Exodus_1.7",
+  "he": [
+   "<b>פרו וישרצו וירבו ויעצמו במאד מאד</b> ששה לשונות הן כנגד ששה שהיו יולדות בכרס אחד:"
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  }
+ },
+ "bht-ex-1-14": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Шмот 1:14",
+   "en": "Ba'al HaTurim, Exodus 1:14",
+   "de": "Baal HaTurim, Schemot 1,14"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Exodus 1:14",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Exodus_1.14",
+  "he": [
+   "<b>בחמר</b> חסר והוא אותיות ברמ\"ח איברים. ד' מיני ענויין בפסוק וימררו את חייהם בעבודה קשה בחמר ובלבנים ובכל עבודה בשדה את כל עבודתם אשר עבדו בהם בפרך. לכך היתה כל מכה ומכה של ד' מכות ולמ\"ד של ה' מכות חשיב נמי ויעבידו מצרים את בני ישראל בפרך:"
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  }
+ },
+ "bht-ex-2-1": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Шмот 2:1",
+   "en": "Ba'al HaTurim, Exodus 2:1",
+   "de": "Baal HaTurim, Schemot 2,1"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Exodus 2:1",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Exodus_2.1",
+  "he": [
+   "<b>וילך איש</b> ב' במסורה הכא ואידך וילך איש מבית לחם יהודה ע\"י הליכה זו בא גואל הראשון וע\"י אותה הליכה יבא הגואל האחרון שהוא משיח בן דוד:"
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  },
+  "fixes": [
+   [
+    "יע\". אותה הליכה",
+    "וע\"י אותה הליכה"
+   ]
+  ]
+ },
+ "bht-ex-3-20": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Шмот 3:20",
+   "en": "Ba'al HaTurim, Exodus 3:20",
+   "de": "Baal HaTurim, Schemot 3,20"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Exodus 3:20",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Exodus_3.20",
+  "he": [
+   "<b>אשר אעשה בקרבו</b> אשר גי' דצ\"ך עד\"ש באח\"ב שבקרבו היו רשומות. המכות:"
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  }
+ },
+ "bht-ex-4-2": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Шмот 4:2",
+   "en": "Ba'al HaTurim, Exodus 4:2",
+   "de": "Baal HaTurim, Schemot 4,2"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Exodus 4:2",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Exodus_4.2",
+  "he": [
+   "<b>מזה בידך</b> מזה מ' זה שבידך שארבעים סאה משקלו. ד\"א מ' שנה יהיו ז\"ה פי' י\"ב שבטים בידך. אמר לו הקב\"ה לא תזוח דעתך אם אין אתה עושה שליחותי המטה הזה עושה שליחותי:"
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  }
+ },
+ "bht-ex-4-17": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Шмот 4:17",
+   "en": "Ba'al HaTurim, Exodus 4:17",
+   "de": "Baal HaTurim, Schemot 4,17"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Exodus 4:17",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Exodus_4.17",
+  "he": [
+   "<b>המטה</b> ה' תגין על הה\"א (נ\"א על הטי\"ת). לומר שהוא צדיק תשיעי שהיה המטה בידו אדם חנוך נח שם אברהם יצחק יעקב יוסף:"
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  }
+ },
+ "bht-ex-5-3": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Шмот 5:3",
+   "en": "Ba'al HaTurim, Exodus 5:3",
+   "de": "Baal HaTurim, Schemot 5,3"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Exodus 5:3",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Exodus_5.3",
+  "he": [
+   "<b>נקרא</b> [בה\"א] (אולי קאי אלעיל ג' י\"ח) בגי' שנה רמז לו עשר מכות יהיו בו בשנה אחת:"
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  }
+ },
+ "bht-ex-1-1-1": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Шмот 1:1",
+   "en": "Ba'al HaTurim, Exodus 1:1",
+   "de": "Baal HaTurim, Schemot 1,1"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Exodus 1:1:1",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Exodus_1.1.1",
+  "he": [
+   "<b>ואלה שמות בני ישראל.</b> ר\"ת <b>ו</b>אדם <b>א</b>שר <b>ל</b>ומד <b>ה</b>סדר <b>ש</b>נים <b>מ</b>קרא <b>ו</b>אחד <b>ת</b>רגום <b>ב</b>קול <b>נ</b>עים <b>י</b>שיר <b>י</b>חיה <b>ש</b>נים <b>ר</b>בות <b>א</b>רוכים <b>ל</b>עולם:"
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  }
+ },
+ "bht-ex-1-1-2": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Шмот 1:1",
+   "en": "Ba'al HaTurim, Exodus 1:1",
+   "de": "Baal HaTurim, Schemot 1,1"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Exodus 1:1:2",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Exodus_1.1.2",
+  "he": [
+   "<b>ואלה שמות בני ישראל הבאים</b> ר\"ת שביה שאף כשהיו בשביה שמות בני ישראל לא שינו שמותם שבשביל ד' דברים נגאלו ממצרים בשביל שלא שינו את שמותם וכו' וגם כן ואלה ו' מוסיף על ענין ראשון וימת יוסף ואלה שמות שצוה להם שלא ישנו שמותם ואמר להם אף על פי ששינו שמי צפנת פענח אתם אל תשנו שמותיכם:"
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  }
+ },
+ "bht-ex-1-1-3": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Шмот 1:1",
+   "en": "Ba'al HaTurim, Exodus 1:1",
+   "de": "Baal HaTurim, Schemot 1,1"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Exodus 1:1:3",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Exodus_1.1.3",
+  "he": [
+   "<b> את יעקב איש</b> ס\"ת שבת לומר לך שבשביל שבת ומילה ששמרו במצרים נגאלו. הפסוק מתחיל בוא\"ו ומסיים בוא\"ו כנגד י\"ב שבטים משל לבונה פלטרין בעמוד א' ונפל וחזר ובנה בשני עמודים ונפל בג' עמודים ונפל מה עשה בנאו בי\"ב עמודים ועמד כך אברהם ויצחק יצא מהם פסולת עד י\"ב שבטים שלא היה בהם פסולת וזהו ווי העמודים שהם עמודי העולם:"
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  }
+ },
+ "bht-ex-1-10-1": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Шмот 1:10",
+   "en": "Ba'al HaTurim, Exodus 1:10",
+   "de": "Baal HaTurim, Schemot 1,10"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Exodus 1:10:1",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Exodus_1.10.1",
+  "he": [
+   "<b>הבה נתחכמה</b> הבה עולה י\"ב כלו' שנתחכם על י\"ב שבטים:"
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  }
+ },
+ "bht-ex-2-2-1": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Шмот 2:2",
+   "en": "Ba'al HaTurim, Exodus 2:2",
+   "de": "Baal HaTurim, Schemot 2,2"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Exodus 2:2:1",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Exodus_2.2.1",
+  "he": [
+   "<b>כי טוב הוא</b> ה' תגין ב' בטי\"ת ואחד בוא\"ו וב' בב' לומר שעתיד לקבל חמשה חומשי תורה שנאמר עליה כי לקח טוב נתתי לכם:"
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  }
+ },
+ "bht-ex-2-5-1": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Шмот 2:5",
+   "en": "Ba'al HaTurim, Exodus 2:5",
+   "de": "Baal HaTurim, Schemot 2,5"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Exodus 2:5:1",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Exodus_2.5.1",
+  "he": [
+   "<b>ותרד בת פרעה</b> ס\"ת דתה מלמד ששינתה דתה שהלכה להתגייר:"
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  }
+ },
+ "bht-ex-3-7-1": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Бааль ґа-Турим, Шмот 3:7",
+   "en": "Ba'al HaTurim, Exodus 3:7",
+   "de": "Baal HaTurim, Schemot 3,7"
+  },
+  "ref": "Kitzur Ba'al HaTurim on Exodus 3:7:1",
+  "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Exodus_3.7.1",
+  "he": [
+   "<b>ראה ראיתי</b> כ' בה' כנגד ה' עבודות. בפרך. מרר. לחץ. עינוי. עבודה קשה. וכנגדם ה\"פ סנה בפרשה:"
+  ],
+  "en": [],
+  "versions": {
+   "he": {
+    "title": "On Your Way",
+    "license": "Public Domain",
+    "source": "http://mobile.tora.ws/"
+   },
+   "en": {
+    "title": "Sefaria Community Translation",
+    "license": "CC0",
+    "source": "https://www.sefaria.org"
+   }
+  }
+ },
+ "rashi-ex-1-1": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Раши, Шмот 1:1",
+   "en": "Rashi, Exodus 1:1",
+   "de": "Raschi, Schemot 1,1"
+  },
+  "ref": "Rashi on Exodus 1:1:1",
+  "url": "https://www.sefaria.org/Rashi_on_Exodus_1.1.1",
+  "he": [
+   "<b>ואלה שמות בני ישראל.</b> אַעַ\"פִּ שֶׁמְּנָאָן בְּחַיֵּיהֶם בִּשְׁמוֹתָם, חָזַר וּמְנָאָם בְּמִיתָתָם, לְהוֹדִיעַ חִבָּתָם, שֶׁנִּמְשְׁלוּ לְכוֹכָבִים, שֶׁמּוֹצִיאָם וּמַכְנִיסָם בְּמִסְפַּר וּבִשְׁמוֹתָם (שמות רבה), שֶׁנֶּ' \"הַמּוֹצִיא בְמִסְפָּר צְבָאָם לְכֻלָּם בְּשֵׁם יִקְרָא\" (ישעיהו מ'):"
+  ],
+  "en": [
+   "ואלה שמות בני ישראל NOW THESE ARE THE NAMES OF THE CHILDREN OF ISRAEL — Although scripture has already enumerated them by name whilst they were living, when they went down into Egypt (Genesis 46:8-27), it again enumerates them when it tells us of their death, thus showing how dear they were to G-d — that they are compared to the stars which also G-d brings out and brings in by number and name when they cease to shine, as it is said, (Isaiah 40:26) “He bringeth out their host by number, He calleth them all by name” (Exodus Rabbah 1:3; Tanchuma Yashan 1:1:2)."
+  ],
+  "versions": {
+   "he": {
+    "title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+    "license": "Public Domain",
+    "source": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
+   },
+   "en": {
+    "title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+    "license": "Public Domain",
+    "source": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
+   }
+  }
+ },
+ "rashi-ex-1-7": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Раши, Шмот 1:7",
+   "en": "Rashi, Exodus 1:7",
+   "de": "Raschi, Schemot 1,7"
+  },
+  "ref": "Rashi on Exodus 1:7:2",
+  "url": "https://www.sefaria.org/Rashi_on_Exodus_1.7.2",
+  "he": [
+   "<b>וישרצו.</b> שֶׁהָיוּ יוֹלְדוֹת שִׁשָּׁה בְּכָרֵס אֶחָד (שם):"
+  ],
+  "en": [
+   "וישרצו AND THEY INCREASED ABUNDANTLY (more lit., they swarmed, a word used of the prolificness of reptiles) — they bore six children at one birth (the six words from פרו to מאד suggest or imply the number six) (Midrash Tanchuma, Shemot 5)."
+  ],
+  "versions": {
+   "he": {
+    "title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+    "license": "Public Domain",
+    "source": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
+   },
+   "en": {
+    "title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+    "license": "Public Domain",
+    "source": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
+   }
+  }
+ },
+ "rashi-ex-2-2": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Раши, Шмот 2:2",
+   "en": "Rashi, Exodus 2:2",
+   "de": "Raschi, Schemot 2,2"
+  },
+  "ref": "Rashi on Exodus 2:2:1",
+  "url": "https://www.sefaria.org/Rashi_on_Exodus_2.2.1",
+  "he": [
+   "<b>כי טוב הוא.</b> כְּשֶׁנּוֹלַד נִתְמַלֵּא הַבַּיִת כֻּלּוֹ אוֹרָה (סוטה י\"ב):"
+  ],
+  "en": [
+   "כי טוב הוא THAT HE WAS GOODLY — When he was born the whole house became filled with light (Sotah 12a)."
+  ],
+  "versions": {
+   "he": {
+    "title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+    "license": "Public Domain",
+    "source": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
+   },
+   "en": {
+    "title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+    "license": "Public Domain",
+    "source": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
+   }
+  }
+ },
+ "rashi-ex-3-2": {
+  "kind": {
+   "ru": "Комментарий",
+   "en": "Commentary",
+   "de": "Kommentar"
+  },
+  "title": {
+   "ru": "Раши, Шмот 3:2",
+   "en": "Rashi, Exodus 3:2",
+   "de": "Raschi, Schemot 3,2"
+  },
+  "ref": "Rashi on Exodus 3:2:2",
+  "url": "https://www.sefaria.org/Rashi_on_Exodus_3.2.2",
+  "he": [
+   "<b>מתוך הסנה.</b> וְלֹא אִילָן אַחֵר, מִשּׁוּם \"עִמּוֹ אָנֹכִי בְצָרָה\" (תהילים צא טו):"
+  ],
+  "en": [
+   "מתוך הסנה OUT OF THE MIDST OF A BUSH (a thornbush) — and not from any other tree, in accordance with the idea (Psalms 91:15) “I will be with him in trouble” (Midrash Tanchuma, Shemot 14)."
+  ],
+  "versions": {
+   "he": {
+    "title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+    "license": "Public Domain",
+    "source": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
+   },
+   "en": {
+    "title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+    "license": "Public Domain",
+    "source": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
+   }
+  }
+ },
+ "berakhot-8a-30": {
+  "kind": {
+   "ru": "Гемара",
+   "en": "Gemara",
+   "de": "Gemara"
+  },
+  "title": {
+   "ru": "Брахот 8а–8б",
+   "en": "Berakhot 8a–8b",
+   "de": "Berachot 8a–8b"
+  },
+  "ref": "Berakhot 8a:30-8b:1",
+  "url": "https://www.sefaria.org/Berakhot_8a.30-8b.1",
+  "he": [
+   "אמר רב הונא בר יהודה אמר רבי אמי לעולם ישלים אדם פרשיותיו עם הצבור שנים מקרא ואחד תרגום",
+   "ואפילו עטרות ודיבן שכל המשלים פרשיותיו עם הצבור מאריכין לו ימיו ושנותיו"
+  ],
+  "en": [
+   "<b>Rav Huna bar Yehuda said</b> that <b>Rabbi Ami said: A person should always complete his</b> Torah <b>portions with the congregation.</b> The congregation reads a particular Torah portion every Shabbat, and during the week prior to each Shabbat, one is required to read the <b>Bible</b> text of the weekly portion <b>twice and</b> the <b>translation once.</b>",
+   "This applies to every verse, <b>even</b> a verse like: <b>“Atarot and Divon</b> and Yazer and Nimra and Ḥeshbon and Elaleh and Sevam and Nevo and Beon” (Numbers 32:3). While that verse is comprised entirely of names of places that are identical in Hebrew and Aramaic, one is nevertheless required to read the verse twice and its translation once, <b>as one who completes his</b> Torah <b>portions with the congregation</b> is rewarded that <b>his days and years are extended.</b>"
+  ],
+  "de": [
+   "R. Hona b. Jehuda sagte im Namen R. Amis: Stets beende man seinen Wochenabschnitt zusammen mit der Gemeinde, zweimal den Text und einmal die Übersetzung,",
+   "selbst A͑taroth und Dibon, denn dem, der seinen Wochenabschnitt mit der Gemeinde beendet, werden Tage und Jahre verlängert."
+  ],
+  "versions": {
+   "he": {
+    "title": "William Davidson Edition - Aramaic",
+    "license": "CC-BY-NC",
+    "source": "https://www.korenpub.com/koren_en_usd/koren/talmud/koren-talmud-bavli-no/mskt-brkvt.html"
+   },
+   "en": {
+    "title": "William Davidson Edition - English",
+    "license": "CC-BY-NC",
+    "source": "https://korenpub.com/collections/the-noe-edition-koren-talmud-bavli-1"
+   },
+   "de": {
+    "title": "Talmud Bavli. German trans. by Lazarus Goldschmidt, 1929 [de]",
+    "license": "Public Domain",
+    "source": "https://www.nli.org.il/he/books/NNL_ALEPH001042448/NLI"
+   }
+  }
+ },
+ "sotah-12b": {
+  "kind": {
+   "ru": "Гемара",
+   "en": "Gemara",
+   "de": "Gemara"
+  },
+  "title": {
+   "ru": "Сота 12б",
+   "en": "Sotah 12b",
+   "de": "Sota 12b"
+  },
+  "ref": "Sotah 12b:2",
+  "url": "https://www.sefaria.org/Sotah_12b.2",
+  "he": [
+   "ותרד בת פרעה לרחוץ על היאר אמר רבי יוחנן משום רבי שמעון בן יוחי מלמד שירדה לרחוץ מגלולי אביה וכן הוא אומר אם רחץ ה׳ את צואת בנות ציון וגו׳"
+  ],
+  "en": [
+   "The verse states: <b>“And the daughter of Pharaoh came down to bathe [<i>lirḥotz</i>] in the river”</b> (Exodus 2:5). <b>Rabbi Yoḥanan says in the name of Rabbi Shimon ben Yoḥai:</b> This <b>teaches that she came down</b> to the river <b>to cleanse</b> herself <b>from</b> the impurity of <b>her father’s idols,</b> as she was immersing herself as part of the conversion process. <b>And similarly it states: “When the L-rd shall have washed [<i>raḥatz</i>] away the filth of the daughters of Zion,</b> and shall have purged the blood of Jerusalem from the midst thereof, by the spirit of judgment, and by the spirit of destruction” (Isaiah 4:4). This washing clearly refers to the purging of spiritual sins, rather than bathing for the sake of cleanliness."
+  ],
+  "de": [
+   "<i>Da stieg die Tochter des Pareo͑ hinab, um sich im Flusse zu waschen</i>. R. Joḥanan sagte im Namen des R. Šimo͑n b. Joḥaj: Dies lehrt, daß sie hinabgestiegen war, um sich vom Götzenschmutze ihres Vaterhauses zu reinigen, denn es heißt:<i>wenn der Herr den Unflat der Töchter Çijons gewaschen &amp;c</i>."
+  ],
+  "versions": {
+   "he": {
+    "title": "William Davidson Edition - Aramaic",
+    "license": "CC-BY-NC",
+    "source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+   },
+   "en": {
+    "title": "William Davidson Edition - English",
+    "license": "CC-BY-NC",
+    "source": "https://korenpub.com/collections/the-noe-edition-koren-talmud-bavli-1"
+   },
+   "de": {
+    "title": "Talmud Bavli. German trans. by Lazarus Goldschmidt, 1929 [de]",
+    "license": "Public Domain",
+    "source": "https://www.nli.org.il/he/books/NNL_ALEPH001042448/NLI"
+   }
+  }
+ },
+ "ruth-1-1": {
+  "kind": {
+   "ru": "Писания",
+   "en": "Writings",
+   "de": "Schriften"
+  },
+  "title": {
+   "ru": "Рут 1:1",
+   "en": "Ruth 1:1",
+   "de": "Rut 1,1"
+  },
+  "ref": "Ruth 1:1",
+  "url": "https://www.sefaria.org/Ruth_1.1",
+  "he": [
+   "וַיְהִי בִּימֵי שְׁפֹט הַשֹּׁפְטִים וַיְהִי רָעָב בָּאָרֶץ וַיֵּלֶךְ אִישׁ מִבֵּית לֶחֶם יְהוּדָה לָגוּר בִּשְׂדֵי מוֹאָב הוּא וְאִשְׁתּוֹ וּשְׁנֵי בָנָיו׃"
+  ],
+  "en": [
+   "AND IT came to pass in the days when the judges judged, that there was a famine in the land. And a certain man of Beth-lehem in Judah went to sojourn in the field of Moab, he, and his wife, and his two sons."
+  ],
+  "de": [
+   "In der Zeit, in der die Richter [in Israel] regierten, herrschte einst Hungersnot im Lande. Ein Mann aus Betlehem in Judäa wanderte aus, um im Gefilde Moab zu wohnen, er und seine Frau und seine beiden Söhne."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "de": {
+    "title": "Die Heilige Schrift, trans. Dr. Simon Bernfeld, Berlin, 1902 - German [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/  "
+   }
+  }
+ },
+ "prov-4-2": {
+  "kind": {
+   "ru": "Писания",
+   "en": "Writings",
+   "de": "Schriften"
+  },
+  "title": {
+   "ru": "Мишлей 4:2",
+   "en": "Proverbs 4:2",
+   "de": "Mischle 4,2"
+  },
+  "ref": "Proverbs 4:2",
+  "url": "https://www.sefaria.org/Proverbs_4.2",
+  "he": [
+   "כִּי לֶקַח טוֹב נָתַתִּי לָכֶם תּוֹרָתִי אַל־תַּעֲזֹבוּ׃"
+  ],
+  "en": [
+   "For I give you a good taking; Forsake ye not my teaching."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   }
+  }
+ },
+ "haggadah-simanim": {
+  "kind": {
+   "ru": "Агада",
+   "en": "Haggadah",
+   "de": "Haggada"
+  },
+  "title": {
+   "ru": "Пасхальная Агада, «Десять казней»",
+   "en": "Pesach Haggadah, The Ten Plagues",
+   "de": "Pessach-Haggada, Die zehn Plagen"
+  },
+  "ref": "Pesach Haggadah, Magid, The Ten Plagues 17",
+  "url": "https://www.sefaria.org/Pesach_Haggadah,_Magid,_The_Ten_Plagues_17",
+  "he": [
+   "רַבִּי יְהוּדָה הָיָה נוֹתֵן בָּהֶם סִמָּנִים: דְּצַ\"ךְ עֲדַ\"שׁ בְּאַחַ\"ב."
+  ],
+  "en": [
+   "Rabbi Yehuda was accustomed to giving [the plagues] mnemonics: <i>Detsakh</i> [the Hebrew initials of the first three plagues], <i>Adash</i> [the Hebrew initials of the second three plagues], <i>Beachav</i> [the Hebrew initials of the last four plagues]."
+  ],
+  "versions": {
+   "he": {
+    "title": "Pesach Haggadah",
+    "license": "Public Domain",
+    "source": "http://www.daat.ac.il/daat/shabat/pesach/hagada-2.htm"
+   },
+   "en": {
+    "title": "Sefaria Edition",
+    "license": "CC0",
+    "source": "http://www.sefaria.org/sefaria-edition"
+   }
+  }
+ },
+ "haggadah-four-plagues": {
+  "kind": {
+   "ru": "Агада",
+   "en": "Haggadah",
+   "de": "Haggada"
+  },
+  "title": {
+   "ru": "Пасхальная Агада, «Десять казней»",
+   "en": "Pesach Haggadah, The Ten Plagues",
+   "de": "Pessach-Haggada, Die zehn Plagen"
+  },
+  "ref": "Pesach Haggadah, Magid, The Ten Plagues 19",
+  "url": "https://www.sefaria.org/Pesach_Haggadah,_Magid,_The_Ten_Plagues_19",
+  "he": [
+   "רַבִּי אֱלִיעֶזֶר אוֹמֵר: מִנַּיִן שֶׁכָּל־מַכָּה וּמַכָּה שֶׁהֵבִיא הַקָּדוֹשׁ בָּרוּךְ הוּא עַל הַמִּצְרִים בְּמִצְרַיִם הָיְתָה שֶׁל אַרְבַּע מַכּוֹת? שֶׁנֶּאֱמַר: יְשַׁלַּח־בָּם חֲרוֹן אַפּוֹ, עֶבְרָה וָזַעַם וְצָרָה, מִשְׁלַחַת מַלְאֲכֵי רָעִים. עֶבְרָה – אַחַת, וָזַעַם – שְׁתַּיִם, וְצָרָה – שָׁלֹשׁ, מִשְׁלַחַת מַלְאֲכֵי רָעִים – אַרְבַּע. אֱמוֹר מֵעַתָּה: בְּמִצְרַיִם לָקוּ אַרְבָּעִים מַכּוֹת וְעַל הַיָּם לָקוּ מָאתַיִם מַכּוֹת."
+  ],
+  "en": [
+   "Rabbi Eliezer says, \"From where [can you derive] that every plague that the Holy One, blessed be He, brought upon the Egyptians in Egypt was [composed] of four plagues? As it is stated (Psalms 78:49): 'He sent upon them the fierceness of His anger, wrath, and fury, and trouble, a sending of messengers of evil.' 'Wrath' [corresponds to] one; 'and fury' [brings it to] two; 'and trouble' [brings it to] three; 'a sending of messengers of evil' [brings it to] four. You can say from here that in Egypt, they were struck with forty plagues and at the Sea, they were struck with two hundred plagues.\""
+  ],
+  "versions": {
+   "he": {
+    "title": "Pesach Haggadah",
+    "license": "Public Domain",
+    "source": "http://www.daat.ac.il/daat/shabat/pesach/hagada-2.htm"
+   },
+   "en": {
+    "title": "Sefaria Edition",
+    "license": "CC0",
+    "source": "http://www.sefaria.org/sefaria-edition"
+   }
+  }
+ },
+ "shemot-rabbah-8-3": {
+  "kind": {
+   "ru": "Мидраш",
+   "en": "Midrash",
+   "de": "Midrasch"
+  },
+  "title": {
+   "ru": "Шмот Раба 8:3",
+   "en": "Shemot Rabbah 8:3",
+   "de": "Schemot Rabba 8,3"
+  },
+  "ref": "Shemot Rabbah 8:3",
+  "url": "https://www.sefaria.org/Shemot_Rabbah_8.3",
+  "he": [
+   "לֵךְ וְהִפָּרַע מִמֶּנּוּ, אָמַר לוֹ הֵיאַךְ אָבִיא עָלָיו עֶשֶׂר מַכּוֹת, אָמַר לוֹ (שמות ד, יז): וְאֶת הַמַּטֶּה הַזֶּה תִּקַּח בְּיָדֶךָ. אָמַר רַבִּי יְהוּדָה הַמַּטֶּה מִשְׁקַל אַרְבָּעִים סְאָה הָיָה וְשֶׁל סְנַפְּרִינוּן הָיָה, וְעֶשֶׂר מַכּוֹת חֲקוּקוֹת עָלָיו נוֹטָרִיקוֹן, דצ\"ך, עד\"ש, באח\"ב. אָמַר לוֹ הַקָּדוֹשׁ בָּרוּךְ הוּא בַּטַכְסִיס הַזֶּה הָבֵא עָלָיו אֶת הַמַּכּוֹת. וְאַהֲרֹן אָחִיךָ יִהְיֶה נְבִיאֶךָ, כְּשֵׁם שֶׁהַדּוֹרֵשׁ יוֹשֵׁב וְדוֹרֵשׁ וְהָאָמוֹרָא אוֹמֵר לְפָנָיו, כָּךְ אַתָּה תְּדַבֵּר אֶת כָּל אֲשֶׁר אֲצַוֶּךָֹּ וְאַהֲרֹן אָחִיךָ יְדַבֵּר אֶל פַּרְעֹה, וְעַל יְדֵי שְׁנֵיהֶם נַעֲשׂוּ כָּל הַדְּבָרִים, שֶׁנֶּאֱמַר (שמות יא, י): וּמשֶׁה וְאַהֲרֹן עָשׂוּ אֶת כָּל הַמֹּפְתִים הָאֵלֶּה."
+  ],
+  "en": [
+   "‘Go and exact retribution from him’ – he said to Him: ‘How will I bring upon him ten plagues?’ He said to him: “You shall take in your hand this staff” (Exodus 4:17). Rabbi Yehuda said: The weight of the staff was forty <i>se’a</i>, and it was made of sapphire, and the ten plagues were etched on it in acronym form, <i>detzakh adash be’aḥav</i>. The Holy One blessed be He said to him: ‘In this order, bring the plagues upon him.’ “And Aaron your brother will be your prophet” – just as the lecturer sits and lectures and the <i>amora</i> speaks before him, so too, “you shall speak everything that I command you; and Aaron your brother will speak to Pharaoh” (Exodus 7:2), and all the matters were accomplished by the two of them, as it is stated: “Moses and Aaron performed all these wonders” (Exodus 11:10)."
+  ],
+  "de": [
+   "geh und und übe Strafe an ihm aus. Wie kann ich aber, fragte Mosche, die zehn Plagen über ihn bringen? G-tt antwortete: „Nimm diesen Stab in deine Hand“. R. Jehuda sagte: Der Stab hatte ein Gewicht von 40 Sea, und war ein Saphir, und es waren die zehn Plagen mit den Anfangsbuchstaben darauf eingegraben, nämlich: דצ\"ך. עד\"ש. באח\"ב. In dieser Reihenfolge sprach G-tt zu ihm, führe die Plagen über ihn herbei, „und dein Bruder Aaron soll dein Prophet sein“. Sowie der Vortragende sitzt und auslegt und der Amora vor ihm spricht, „so sollst auch du alles reden, was ich dir befehle, und dein Bruder Aaron soll es zu Pharao reden“. Auf diese Weise werden beide alles ausführen, wie es heißt Ex. 11:10: „Mosche und Aaron verrichteten alle diese Wunder“."
+  ],
+  "versions": {
+   "he": {
+    "title": "merged",
+    "license": null,
+    "source": "https://www.sefaria.org/Shemot_Rabbah"
+   },
+   "en": {
+    "title": "The Sefaria Midrash Rabbah, 2022",
+    "license": "CC-BY",
+    "source": "https://www.sefaria.org/texts"
+   },
+   "de": {
+    "title": "Der Midrach Schemot Rabba. Zum ersten Male ins Deutsche übertragen von Dr. August Wünsche. Leipzig 1882 [de]",
+    "license": null,
+    "source": "https://www.nli.org.il/he/books/NNL_ALEPH990010396710205171/NLI"
+   }
+  }
+ },
  "torah-26-20-22": {
   "kind": {
    "ru": "Тора",
@@ -25913,6 +27358,54 @@
     "title": "Raschis Pentateuchkommentar, trans. Rabb. Dr. Selig Bamberger, Hamburg, 1922. Edited by Igor Itkin [de]",
     "license": "Public Domain",
     "source": "http://sammlungen.ub.uni-frankfurt.de/freimann/content/titleinfo/7716358"
+   }
+  }
+ },
+ "torah-ex-3-18": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Шмот 3:18",
+   "en": "Exodus 3:18",
+   "de": "Schemot 3,18"
+  },
+  "ref": "Exodus 3:18",
+  "url": "https://www.sefaria.org/Exodus_3.18",
+  "he": [
+   "וְשָׁמְעוּ לְקֹלֶךָ וּבָאתָ אַתָּה וְזִקְנֵי יִשְׂרָאֵל אֶל־מֶלֶךְ מִצְרַיִם וַאֲמַרְתֶּם אֵלָיו יְהוָה אֱלֹהֵי הָעִבְרִיִּים נִקְרָה עָלֵינוּ וְעַתָּה נֵלֲכָה־נָּא דֶּרֶךְ שְׁלֹשֶׁת יָמִים בַּמִּדְבָּר וְנִזְבְּחָה לַיהוָה אֱלֹהֵינוּ׃"
+  ],
+  "en": [
+   "And they shall hearken to thy voice. And thou shalt come, thou and the elders of Israel, unto the king of Egypt, and ye shall say unto him: The L-rd, the G-d of the Hebrews, hath met with us. And now let us go, we pray thee, three days’journey into the wilderness, that we may sacrifice to the L-rd our G-d."
+  ],
+  "ru": [
+   "И послушают тебя, и пойдешь ты вместе со старейшинами Израиля к царю Египта, и вы ему скажете: Г-сподь, Б-г иврим, явился нам. Позволь же нам пойти в пустыню на три дня пути и принести жертву Г-споду, Б-гу нашему."
+  ],
+  "de": [
+   "Sie werden auf deine Stimme hören und du kommst dann, du und die Ältesten Jisraels, zum König von Mizrajim, und ihr saget zu ihm: <i>G-tt</i>, der G-tt der Ibrer, ist über uns gefügt worden, und nun lasse uns doch einen Weg von drei Tagen in die Wüste gehen, und <i>G-tt</i>, unserm G-tt, ein Opfer bringen!"
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
    }
   }
  },
@@ -33332,6 +34825,582 @@
   ],
   "de": [
    "Naftali, ein rehgleicher Bote, erzeugt schön gegliederte Reden."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "torah-ex-1-7": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Шмот 1:7",
+   "en": "Exodus 1:7",
+   "de": "Schemot 1,7"
+  },
+  "ref": "Exodus 1:7",
+  "url": "https://www.sefaria.org/Exodus_1.7",
+  "he": [
+   "וּבְנֵי יִשְׂרָאֵל פָּרוּ וַיִּשְׁרְצוּ וַיִּרְבּוּ וַיַּעַצְמוּ בִּמְאֹד מְאֹד וַתִּמָּלֵא הָאָרֶץ אֹתָם׃"
+  ],
+  "en": [
+   "And the children of Israel were fruitful, and increased abundantly, and multiplied, and waxed exceeding mighty; and the land was filled with them."
+  ],
+  "ru": [
+   "А сыны Израиля расплодились, и размножились, и воскишели, и усилились чрезвычайно, и наполнилась ими земля."
+  ],
+  "de": [
+   "Jisraels Söhne waren fruchtbar gewesen an zahlreichen Geburten, sie wurden in großem Übermaß viel und stark; das Land wurde ihrer voll."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "torah-ex-1-14": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Шмот 1:14",
+   "en": "Exodus 1:14",
+   "de": "Schemot 1,14"
+  },
+  "ref": "Exodus 1:14",
+  "url": "https://www.sefaria.org/Exodus_1.14",
+  "he": [
+   "וַיְמָרְרוּ אֶת־חַיֵּיהֶם בַּעֲבֹדָה קָשָׁה בְּחֹמֶר וּבִלְבֵנִים וּבְכָל־עֲבֹדָה בַּשָּׂדֶה אֵת כָּל־עֲבֹדָתָם אֲשֶׁר־עָבְדוּ בָהֶם בְּפָרֶךְ׃"
+  ],
+  "en": [
+   "And they made their lives bitter with hard service, in mortar and in brick, and in all manner of service in the field; in all their service, wherein they made them serve with rigour."
+  ],
+  "ru": [
+   "И отравляли им жизнь тяжким трудом над глиной и кирпичами, и всяким трудом в поле, и всякой изнурительной работой, которую их заставляли делать."
+  ],
+  "de": [
+   "Sie verbitterten ihr Leben mit harter Arbeit in Lehm und in Ziegeln und mit jeglicher Arbeit auf dem Felde, verbitterten alle ihre Arbeiten, die sie durch sie mit Härte ausführen ließen."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "torah-ex-2-1": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Шмот 2:1",
+   "en": "Exodus 2:1",
+   "de": "Schemot 2,1"
+  },
+  "ref": "Exodus 2:1",
+  "url": "https://www.sefaria.org/Exodus_2.1",
+  "he": [
+   "וַיֵּלֶךְ אִישׁ מִבֵּית לֵוִי וַיִּקַּח אֶת־בַּת־לֵוִי׃"
+  ],
+  "en": [
+   "And there went a man of the house of Levi, and took to wife a daughter of Levi."
+  ],
+  "ru": [
+   "И пошел (один) человек из дома Леви, и взял (в жены) дочь Леви."
+  ],
+  "de": [
+   "Da ging ein Mann aus dem Hause Levi und nahm die Tochter Levis."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "torah-ex-3-20": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Шмот 3:20",
+   "en": "Exodus 3:20",
+   "de": "Schemot 3,20"
+  },
+  "ref": "Exodus 3:20",
+  "url": "https://www.sefaria.org/Exodus_3.20",
+  "he": [
+   "וְשָׁלַחְתִּי אֶת־יָדִי וְהִכֵּיתִי אֶת־מִצְרַיִם בְּכֹל נִפְלְאֹתַי אֲשֶׁר אֶעֱשֶׂה בְּקִרְבּוֹ וְאַחֲרֵי־כֵן יְשַׁלַּח אֶתְכֶם׃"
+  ],
+  "en": [
+   "And I will put forth My hand, and smite Egypt with all My wonders which I will do in the midst thereof. And after that he will let you go."
+  ],
+  "ru": [
+   "Но протяну я руку и нанесу удар по Египту, творя в нем чудеса, и тогда (фараон) вас отпустит."
+  ],
+  "de": [
+   "dann werde ich meine Hand ausstrecken und Mizrajim mit allen meinen Wundern schlagen, die ich in seiner Mitte vollbringen werde; danach wird er euch fortschicken."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "torah-ex-4-2": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Шмот 4:2",
+   "en": "Exodus 4:2",
+   "de": "Schemot 4,2"
+  },
+  "ref": "Exodus 4:2",
+  "url": "https://www.sefaria.org/Exodus_4.2",
+  "he": [
+   "וַיֹּאמֶר אֵלָיו יְהוָה מזה [מַה־] [זֶּה] בְיָדֶךָ וַיֹּאמֶר מַטֶּה׃"
+  ],
+  "en": [
+   "And the L-rd said unto him: ‘What is that in thy hand?’ And he said: ‘A rod.’"
+  ],
+  "ru": [
+   "И сказал ему Г-сподь: Что у тебя в руке? И сказал: Посох."
+  ],
+  "de": [
+   "Da sprach <i>G-tt</i> zu ihm: Was ist dies in deiner Hand? Er sprach: Ein Stab."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "torah-ex-4-17": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Шмот 4:17",
+   "en": "Exodus 4:17",
+   "de": "Schemot 4,17"
+  },
+  "ref": "Exodus 4:17",
+  "url": "https://www.sefaria.org/Exodus_4.17",
+  "he": [
+   "וְאֶת־הַמַּטֶּה הַזֶּה תִּקַּח בְּיָדֶךָ אֲשֶׁר תַּעֲשֶׂה־בּוֹ אֶת־הָאֹתֹת׃"
+  ],
+  "en": [
+   "And thou shalt take in thy hand this rod, wherewith thou shalt do the signs.’"
+  ],
+  "ru": [
+   "И этот посох возьми с собой — с его помощью ты будешь совершать чудеса."
+  ],
+  "de": [
+   "Und diesen Stab nimmst du in deine Hand, mit welchem du die Zeichen vollbringen sollst."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "torah-ex-5-3": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Шмот 5:3",
+   "en": "Exodus 5:3",
+   "de": "Schemot 5,3"
+  },
+  "ref": "Exodus 5:3",
+  "url": "https://www.sefaria.org/Exodus_5.3",
+  "he": [
+   "וַיֹּאמְרוּ אֱלֹהֵי הָעִבְרִים נִקְרָא עָלֵינוּ נֵלֲכָה נָּא דֶּרֶךְ שְׁלֹשֶׁת יָמִים בַּמִּדְבָּר וְנִזְבְּחָה לַיהוָה אֱלֹהֵינוּ פֶּן־יִפְגָּעֵנוּ בַּדֶּבֶר אוֹ בֶחָרֶב׃"
+  ],
+  "en": [
+   "And they said: ‘The G-d of the Hebrews hath met with us. Let us go, we pray thee, three days’journey into the wilderness, and sacrifice unto the L-rd our G-d; lest He fall upon us with pestilence, or with the sword.’"
+  ],
+  "ru": [
+   "И сказали: Нам явился Б-г иврим. Пойдем же мы в пустыню на три дня пути и принесем жертвы Г-споду, Б-гу нашему, чтобы не поразил он нас мором или мечом!"
+  ],
+  "de": [
+   "Sie sprachen darauf: Der G-tt der Ibrim ist über uns hingerufen worden. Lass uns doch einen Weg von drei Tagen in die Wüste gehen und <i>G-tt</i>, unserem G-tte, Opfer bringen; er könnte uns sonst mit Pest oder Schwert heimsuchen."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "torah-ex-1-1": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Шмот 1:1",
+   "en": "Exodus 1:1",
+   "de": "Schemot 1,1"
+  },
+  "ref": "Exodus 1:1",
+  "url": "https://www.sefaria.org/Exodus_1.1",
+  "he": [
+   "וְאֵלֶּה שְׁמוֹת בְּנֵי יִשְׂרָאֵל הַבָּאִים מִצְרָיְמָה אֵת יַעֲקֹב אִישׁ וּבֵיתוֹ בָּאוּ׃"
+  ],
+  "en": [
+   "NOW THESE are the names of the sons of Israel, who came into Egypt with Jacob; every man came with his household:"
+  ],
+  "ru": [
+   "И вот имена сыновей Йисраэля, пришедших в Египет с Йааковом — каждый пришел с семьей:"
+  ],
+  "de": [
+   "Und dies sind die Namen der Söhne Jisraels, die nach Mizrajim kamen; mit Jaakob kam jeder und sein Haus."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "torah-ex-1-10": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Шмот 1:10",
+   "en": "Exodus 1:10",
+   "de": "Schemot 1,10"
+  },
+  "ref": "Exodus 1:10",
+  "url": "https://www.sefaria.org/Exodus_1.10",
+  "he": [
+   "הָבָה נִתְחַכְּמָה לוֹ פֶּן־יִרְבֶּה וְהָיָה כִּי־תִקְרֶאנָה מִלְחָמָה וְנוֹסַף גַּם־הוּא עַל־שֹׂנְאֵינוּ וְנִלְחַם־בָּנוּ וְעָלָה מִן־הָאָרֶץ׃"
+  ],
+  "en": [
+   "come, let us deal wisely with them, lest they multiply, and it come to pass, that, when there befalleth us any war, they also join themselves unto our enemies, and fight against us, and get them up out of the land.’"
+  ],
+  "ru": [
+   "Давайте поступим с ним хитростью, чтобы он (больше) не умножался, а то случится война, он перейдет на сторону врага, и будет воевать с нами, и покинет страну."
+  ],
+  "de": [
+   "wohlan, wir wollen ihm mit Klugheit begegnen, es könnte sich vermehren, und dann, wenn die Ereignisse Krieg bringen, sich auch zu unseren Feinden schlagen, oder auch uns bekämpfen und aus seinem Lande heraufziehen."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "torah-ex-2-2": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Шмот 2:2",
+   "en": "Exodus 2:2",
+   "de": "Schemot 2,2"
+  },
+  "ref": "Exodus 2:2",
+  "url": "https://www.sefaria.org/Exodus_2.2",
+  "he": [
+   "וַתַּהַר הָאִשָּׁה וַתֵּלֶד בֵּן וַתֵּרֶא אֹתוֹ כִּי־טוֹב הוּא וַתִּצְפְּנֵהוּ שְׁלֹשָׁה יְרָחִים׃"
+  ],
+  "en": [
+   "And the woman conceived, and bore a son; and when she saw him that he was a goodly child, she hid him three months."
+  ],
+  "ru": [
+   "И зачала (та) женщина, и родила сына, и увидела, что он хорош, и скрывала его три месяца."
+  ],
+  "de": [
+   "Die Frau ward Mutter und gebar einen Sohn. Da sie sah, daß er gut sei, verbarg sie ihn drei Monde."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "torah-ex-2-5": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Шмот 2:5",
+   "en": "Exodus 2:5",
+   "de": "Schemot 2,5"
+  },
+  "ref": "Exodus 2:5",
+  "url": "https://www.sefaria.org/Exodus_2.5",
+  "he": [
+   "וַתֵּרֶד בַּת־פַּרְעֹה לִרְחֹץ עַל־הַיְאֹר וְנַעֲרֹתֶיהָ הֹלְכֹת עַל־יַד הַיְאֹר וַתֵּרֶא אֶת־הַתֵּבָה בְּתוֹךְ הַסּוּף וַתִּשְׁלַח אֶת־אֲמָתָהּ וַתִּקָּחֶהָ"
+  ],
+  "en": [
+   "And the daughter of Pharaoh came down to bathe in the river; and her maidens walked along by the river-side; and she saw the ark among the flags, and sent her handmaid to fetch it."
+  ],
+  "ru": [
+   "И сошла дочь фараона купаться в Ниле, а ее служанки гуляли вдоль Нила, и увидела корзину в тростнике, и послала свою рабыню, и (та) взяла ее."
+  ],
+  "de": [
+   "Da ging die Tochter Pharaos hinab zu baden an dem Flusse, und ihre Dienerinnen wandelten am Ufer des Flusses. Sie sah das Kästchen in Mitte des Schilfes, schickte ihre Magd hin und ließ es holen."
+  ],
+  "versions": {
+   "he": {
+    "title": "Tanach with Nikkud",
+    "license": "Public Domain",
+    "source": "http://www.tanach.us/Tanach.xml"
+   },
+   "en": {
+    "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+    "license": "Public Domain",
+    "source": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/"
+   },
+   "ru": {
+    "title": "Russian Torah translation, by Dmitri Slivniak, Ph.D., edited by Dr. Itzhak Streshinsky. Da Project, 2011 [ru]",
+    "license": "CC-BY-NC",
+    "source": "https://dadada.live/books"
+   },
+   "de": {
+    "title": "Der Pentateuch, übersetzt und erläutert von Samson Raphael Hirsch. Frankfurt am Main, 1867-1878 [de]",
+    "license": "Public Domain",
+    "source": "https://www.talmud.de/tlmd/tanach/"
+   }
+  }
+ },
+ "torah-ex-3-7": {
+  "kind": {
+   "ru": "Тора",
+   "en": "Torah",
+   "de": "Tora"
+  },
+  "title": {
+   "ru": "Шмот 3:7",
+   "en": "Exodus 3:7",
+   "de": "Schemot 3,7"
+  },
+  "ref": "Exodus 3:7",
+  "url": "https://www.sefaria.org/Exodus_3.7",
+  "he": [
+   "וַיֹּאמֶר יְהוָה רָאֹה רָאִיתִי אֶת־עֳנִי עַמִּי אֲשֶׁר בְּמִצְרָיִם וְאֶת־צַעֲקָתָם שָׁמַעְתִּי מִפְּנֵי נֹגְשָׂיו כִּי יָדַעְתִּי אֶת־מַכְאֹבָיו׃"
+  ],
+  "en": [
+   "And the L-rd said: ‘I have surely seen the affliction of My people that are in Egypt, and have heard their cry by reason of their taskmasters; for I know their pains;"
+  ],
+  "ru": [
+   "И сказал Г-сподь: Увидел я угнетение народа моего в Египте, и услышал вопль его от притеснителей, ибо мне ведома его боль."
+  ],
+  "de": [
+   "Da sprach <i>G-tt</i>: Ich habe das Elend meines Volkes, welches in Mizrajim ist, wohl gesehen, und ihr Geschrei habe ich gehört wegen ihrer Dränger; denn ich habe seine Leiden erkannt;"
   ],
   "versions": {
    "he": {

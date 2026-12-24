@@ -72,6 +72,24 @@ def rashi(ch, v, k, de_k=None):
     return ('custom', f'Раши, Берешит {ch}:{v}', f'Rashi, Genesis {ch}:{v}', f'Raschi, Bereschit {ch},{v}', f'Rashi on Genesis {ch}:{v}:{k + 1}', 'Commentary',
             RASHI + 'Hebrew/' + RASHI_ED, RASHI + 'English/' + RASHI_ED, (RASHI + 'English/' + RASHI_DE, [ch - 1, v - 1, k if de_k is None else de_k]), [ch - 1, v - 1, k])
 
+# The other books of the Torah: the id names the book after the kind of source — «bht-ex-1-10-1», «rashi-ex-1-7»,
+# «torah-ex-3-20» (ids without a book are Genesis; the same rule — src/core/torahPlace.ts)
+TORAH_TAG = {'Exodus': 'ex', 'Leviticus': 'lev', 'Numbers': 'num', 'Deuteronomy': 'deut'}
+TORAH_NAME = {'Exodus': ('Шмот', 'Schemot'), 'Leviticus': ('Ваикра', 'Wajikra'), 'Numbers': ('Бемидбар', 'Bamidbar'), 'Deuteronomy': ('Дварим', 'Dewarim')}
+# Kitzur Ba'al HaTurim on a book: the comments on chapter ch, verse v — all of them, or only comment k (0-based)
+def bht_in(book, ch, v, k=None):
+    folder = f"Tanakh/Rishonim on Tanakh/Kitzur Ba'al HaTurim/Torah/Kitzur Ba'al HaTurim on {book}/"
+    ru, de = TORAH_NAME[book]
+    return ('custom', f'Бааль ґа-Турим, {ru} {ch}:{v}', f"Ba'al HaTurim, {book} {ch}:{v}", f'Baal HaTurim, {de} {ch},{v}',
+            f"Kitzur Ba'al HaTurim on {book} {ch}:{v}" + ('' if k is None else f':{k + 1}'), 'Commentary',
+            folder + 'Hebrew/On Your Way.json', folder + 'English/Sefaria Community Translation.json', None, [ch - 1, v - 1] + ([] if k is None else [k]))
+# Rashi on a book: one comment (0-based); Sefaria has no German Rashi beyond Genesis — the project's own (src/sources/de.ts)
+def rashi_in(book, ch, v, k):
+    folder = f'Tanakh/Rishonim on Tanakh/Rashi/Torah/Rashi on {book}/'
+    ru, de = TORAH_NAME[book]
+    return ('custom', f'Раши, {ru} {ch}:{v}', f'Rashi, {book} {ch}:{v}', f'Raschi, {de} {ch},{v}', f'Rashi on {book} {ch}:{v}:{k + 1}', 'Commentary',
+            folder + 'Hebrew/' + RASHI_ED, folder + 'English/' + RASHI_ED, None, [ch - 1, v - 1, k])
+
 BOOK = {
     'Genesis': ('Tanakh/Torah/Genesis/', 'Берешит', 'Torah'),
     'Exodus': ('Tanakh/Torah/Exodus/', 'Шмот', 'Torah'),
@@ -116,6 +134,7 @@ BOOK = {
     'Hosea': ('Tanakh/Prophets/Hosea/', 'Ґошеа', 'Prophets'),
     'Judges': ('Tanakh/Prophets/Judges/', 'Шофтим', 'Prophets'),
     'Esther': ('Tanakh/Writings/Esther/', 'Эстер', 'Writings'),
+    'Ruth': ('Tanakh/Writings/Ruth/', 'Рут', 'Writings'),
     'Zephaniah': ('Tanakh/Prophets/Zephaniah/', 'Цфанья', 'Prophets'),
 }
 
@@ -697,6 +716,33 @@ SOURCES.update({
     'gen-50-20': ('Genesis', 50, 19, 20),
 })
 
+# «Бааль ґа-Турим: Шмот» (`26-baal-haturim-shemot`) — первый урок книги Шмот: комментарии на Шмот 1:1–5:3 (английского
+# «Кицур Бааль ґа-Турим» к этим стихам на Sefaria нет — переводы проекта), Раши, Брахот 8а–б (дважды Писание и один раз
+# перевод), Сота 12б (дочь фараона), Рут 1:1, Мишлей 4:2, Пасхальная Агада (знаки рабби Йеґуды; рабби Элиэзер — каждая казнь
+# из четырёх) и Шмот Раба 8:3 (посох: сорок сэа, на нём вырезаны казни)
+HAGGADAH = 'Liturgy/Haggadah/Pesach Haggadah/'
+def haggadah_plagues(k):
+    return ('custom', 'Пасхальная Агада, «Десять казней»', 'Pesach Haggadah, The Ten Plagues', 'Pessach-Haggada, Die zehn Plagen',
+            f'Pesach Haggadah, Magid, The Ten Plagues {k + 1}', 'Haggadah', HAGGADAH + 'Hebrew/Pesach Haggadah.json', HAGGADAH + 'English/Sefaria Edition.json', None,
+            ['Magid', 'The Ten Plagues', k])
+SOURCES.update({
+    **{f'ex-{c}-{v}': ('Exodus', c, v, v) for c, v in [(1, 1), (1, 7), (1, 10), (1, 14), (2, 1), (2, 2), (2, 5), (3, 7), (3, 18), (3, 20), (4, 2), (4, 17)]},
+    'ex-3-2': ('Exodus', 3, 2, 4),
+    **{f'bht-ex-{c}-{v}': bht_in('Exodus', c, v) for c, v in [(1, 7), (1, 14), (2, 1), (3, 20), (4, 2), (4, 17), (5, 3)]},
+    **{f'bht-ex-{c}-{v}-{k + 1}': bht_in('Exodus', c, v, k) for c, v, k in [(1, 1, 0), (1, 1, 1), (1, 1, 2), (1, 10, 0), (2, 2, 0), (2, 5, 0), (3, 7, 0)]},
+    'rashi-ex-1-1': rashi_in('Exodus', 1, 1, 0),
+    'rashi-ex-1-7': rashi_in('Exodus', 1, 7, 1),
+    'rashi-ex-2-2': rashi_in('Exodus', 2, 2, 0),
+    'rashi-ex-3-2': rashi_in('Exodus', 3, 2, 1),
+    'berakhot-8a-30': [('Berakhot', '8a', 29, 29), ('Berakhot', '8b', 0, 0)],
+    'sotah-12b': ('Sotah', '12b', 1, 1),
+    'ruth-1-1': ('Ruth', 1, 1, 1),
+    'prov-4-2': ('Proverbs', 4, 2, 2),
+    'haggadah-simanim': haggadah_plagues(16),
+    'haggadah-four-plagues': haggadah_plagues(18),
+    'shemot-rabbah-8-3': rabbah('Shemot Rabbah', 'Шмот Раба', 'Shemot Rabbah', 'Schemot Rabba', 8, 3, SR_DE),
+})
+
 # «Бааль ґа-Турим по дням» (src/core/turimDaily.ts): the verse of every Baal HaTurim comment, one verse each — `torah-<ch>-<v>`,
 # with vowel points (Tanach with Nikkud) and the Names as on Sefaria
 SOURCES['torah-26-20-22'] = ('Genesis', 26, 20, 22)
@@ -712,9 +758,15 @@ SOURCES.update({
     'rashi-31-17': rashi(31, 17, 0),
     'rashi-32-2': rashi(32, 2, 0),
 })
+# «נקרה» — слово стиха 3:18, о котором комментарий, записанный на Sefaria у 5:3 (там в Торе — «נקרא»): день «по дням» — на 3:18
+SOURCES.setdefault('torah-ex-3-18', ('Exodus', 3, 18, 18))
+_BOOK_OF_TAG = {tag: book for book, tag in TORAH_TAG.items()}
 for _id in [k for k in SOURCES if k.startswith('bht-')]:
-    _c, _v = map(int, _id.split('-')[1:3])
-    SOURCES.setdefault(f'torah-{_c}-{_v}', ('Genesis', _c, _v, _v))
+    _p = _id.split('-')[1:]
+    _book, _tag = ('Genesis', '') if _p[0].isdigit() else (_BOOK_OF_TAG[_p[0]], _p[0] + '-')
+    if _tag: _p = _p[1:]
+    _c, _v = int(_p[0]), int(_p[1])
+    SOURCES.setdefault(f'torah-{_tag}{_c}-{_v}', (_book, _c, _v, _v))
 
 # Misprints of an edition, corrected in the Hebrew (shown on the site as «исправлена опечатка: X → Y»):
 # only an obvious letter slip that the commentary itself contradicts (חמם — the word of the verse is חמס).
@@ -722,6 +774,7 @@ FIXES = {
     'bht-6-11-2': [('חמם', 'חמס')],
     'bht-25-27': [('משכנכנסו', 'משנכנסו')],
     'bht-45-24-2': [('אליהם אל תרגזו', 'אלהם אל תרגזו')],
+    'bht-ex-2-1': [('יע". אותה הליכה', 'וע"י אותה הליכה')],
 }
 
 # Gematriot of a comment that don't add up in our spelling are not quoted (CLAUDE.md: a number that doesn't add up
@@ -759,15 +812,15 @@ KIND = {
     'Torah': ('Тора', 'Torah'), 'Prophets': ('Пророки', 'Prophets'), 'Writings': ('Писания', 'Writings'),
     'Talmud': ('Гемара', 'Gemara'), 'Midrash': ('Мидраш', 'Midrash'), 'Chasidut': ('Хасидут', 'Chassidut'), 'Zohar': ('Зоґар', 'Zohar'),
     'Commentary': ('Комментарий', 'Commentary'), 'Targum': ('Таргум', 'Targum'),
-    'Halakhah': ('Ґалаха', 'Halachah'), 'Mishnah': ('Мишна', 'Mishnah'),
+    'Halakhah': ('Ґалаха', 'Halachah'), 'Mishnah': ('Мишна', 'Mishnah'), 'Haggadah': ('Агада', 'Haggadah'),
 }
 EN_BOOK = {'I Kings': 'I Kings', 'II Kings': 'II Kings'}
-KIND_DE = {'Torah': 'Tora', 'Prophets': 'Propheten', 'Writings': 'Schriften', 'Talmud': 'Gemara', 'Midrash': 'Midrasch', 'Chasidut': 'Chassidut', 'Zohar': 'Sohar', 'Commentary': 'Kommentar', 'Targum': 'Targum', 'Halakhah': 'Halacha', 'Mishnah': 'Mischna'}
+KIND_DE = {'Torah': 'Tora', 'Prophets': 'Propheten', 'Writings': 'Schriften', 'Talmud': 'Gemara', 'Midrash': 'Midrasch', 'Chasidut': 'Chassidut', 'Zohar': 'Sohar', 'Commentary': 'Kommentar', 'Targum': 'Targum', 'Halakhah': 'Halacha', 'Mishnah': 'Mischna', 'Haggadah': 'Haggada'}
 DE_NAME = {
     'Genesis': 'Bereschit', 'Exodus': 'Schemot', 'Leviticus': 'Wajikra', 'Numbers': 'Bamidbar', 'Deuteronomy': 'Dewarim', 'Ezekiel': 'Jecheskel', 'Amos': 'Amos', 'I Chronicles': 'Diwre HaJamim I',
     'I Samuel': 'Schmuel I', 'II Samuel': 'Schmuel II', 'Nehemiah': 'Nechemja', 'Horayot': 'Horajot', 'I Kings': 'I Könige', 'II Kings': 'Melachim II', 'Isaiah': 'Jeschajahu', 'Jeremiah': 'Jirmejahu', 'Micah': 'Micha', 'Obadiah': 'Owadja', 'Psalms': 'Tehillim', 'Job': 'Ijob', 'Proverbs': 'Mischle', 'Ecclesiastes': 'Kohelet',
     'Berakhot': 'Berachot', 'Shabbat': 'Schabbat', 'Yevamot': 'Jewamot', 'Sotah': 'Sota', 'Chullin': 'Chullin',
-    'Sukkah': 'Sukka', 'Chagigah': 'Chagiga', 'Megillah': 'Megilla', 'Ketubot': 'Ketubbot', 'Yoma': 'Joma', 'Nedarim': 'Nedarim', 'Bava Metzia': 'Bawa Mezia', 'Bava Batra': 'Bawa Batra', 'Shevuot': 'Schewuot', 'Sanhedrin': 'Sanhedrin', 'Niddah': 'Nidda', 'Zevachim': 'Sewachim', 'Menachot': 'Menachot', 'Hosea': 'Hoschea', 'Judges': 'Schoftim', 'Esther': 'Ester', 'Zephaniah': 'Zefanja',
+    'Sukkah': 'Sukka', 'Chagigah': 'Chagiga', 'Megillah': 'Megilla', 'Ketubot': 'Ketubbot', 'Yoma': 'Joma', 'Nedarim': 'Nedarim', 'Bava Metzia': 'Bawa Mezia', 'Bava Batra': 'Bawa Batra', 'Shevuot': 'Schewuot', 'Sanhedrin': 'Sanhedrin', 'Niddah': 'Nidda', 'Zevachim': 'Sewachim', 'Menachot': 'Menachot', 'Hosea': 'Hoschea', 'Judges': 'Schoftim', 'Ruth': 'Rut', 'Esther': 'Ester', 'Zephaniah': 'Zefanja',
 }
 
 _cache = {}

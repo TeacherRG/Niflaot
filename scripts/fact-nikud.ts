@@ -10,6 +10,7 @@ import { LESSONS } from '../src/lessons';
 import { collectFacts, sidesOf } from '../src/core/facts';
 import { factPhrases, plainHe, stripTaamim } from '../src/core/factNikud';
 import { standalone } from '../src/core/cardNikud';
+import { placeOfId } from '../src/core/torahPlace';
 
 const BOOKS = ['Genesis', 'Exodus', 'Leviticus', 'Numbers', 'Deuteronomy'];
 const verses: [string, string[], string[]][] = []; // ref, voweled words, plain words
@@ -27,8 +28,9 @@ const refsOf = (l: (typeof LESSONS)[number]) => {
   const r = new Map<string, number>();
   const ids = [...l.riddles.flatMap((x) => x.sources ?? []), ...(l.daily ?? []).map((d) => d.verse), ...(l.memo?.items ?? []).map((it) => it.source)];
   for (const id of ids) {
-    const m = /^(?:gen|bht|torah|rashi)-(\d+)-(\d+)/.exec(id);
-    if (m) for (let d = -3; d <= 3; d++) { const k = `Genesis ${m[1]}:${+m[2] + d}`; r.set(k, Math.min(r.get(k) ?? 9, Math.abs(d))); }
+    // the verse of the lesson's own book: «bht-6-9-1» — Genesis 6:9, «bht-ex-3-20», «ex-3-20», «torah-ex-3-18» — Exodus
+    const m = placeOfId(id);
+    if (m) for (let d = -3; d <= 3; d++) { const k = `${m.book} ${m.c}:${m.v + d}`; r.set(k, Math.min(r.get(k) ?? 9, Math.abs(d))); }
   }
   return r;
 };

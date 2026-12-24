@@ -11,6 +11,8 @@ import { asPhrase, letterStepError, plainWord } from './letterPuzzle';
 import { displayNames } from './names';
 import type { Lesson, LessonText } from '../lessons/types';
 import type { ParshaId } from '../lessons/parshiot';
+import { PARSHIOT } from '../lessons/parshiot';
+import { bookOfParshaId, bookTag, parshaAt, parshaRange, placeOfId, type TorahBook } from './torahPlace';
 
 export type Take = 'first' | 'last' | 'all';
 
@@ -104,7 +106,7 @@ const torahOf = (l: Lesson) => [
     [r.cond, ...r.lessons.map((x) => x.b)].flatMap((h) => [
       ...[...h.matchAll(/<p class="verse"[^>]*>([^<]*)<\/p>/g)].map((m) => m[1]),
       // a verse quoted in a section, with its Torah source right after: «<span class="he">…</span>».<sup data-src="gen-7-4">
-      ...[...h.matchAll(/<span class="he">([^<]*)<\/span>[^<]{0,4}<sup data-src="(?:gen|exod|lev|num|deut|torah)-/g)].map((m) => m[1]),
+      ...[...h.matchAll(/<span class="he">([^<]*)<\/span>[^<]{0,4}<sup data-src="(?:gen|ex|lev|num|deut|torah)-/g)].map((m) => m[1]),
       // a verse of the chapter by its place: «(<span class="he">וארבה אותך</span>, 17:2)»
       ...[...h.matchAll(/<span class="he">([^<]*)<\/span>,? \(?\d+:\d+/g)].map((m) => m[1]),
     ]),
@@ -157,39 +159,46 @@ function inVerse(he: string, verse: string) {
   return [h, [h[0].replace(/^ו(?=.{3})/, ''), ...h.slice(1)]].some((x) => ` ${w} `.includes(` ${x.join(' ')} `) || ` ${verse.split(/[\s־]+/).map(plainWord).join(' ')} `.includes(` ${x.join(' ')} `));
 }
 
-/** Genesis chapter and verse in a source id: «bht-6-11-2» (Бааль ґа-Турим на 6:11), «gen-6-9», «gen-6-9-only». */
-const GEN_ID = /^(?:bht|gen|torah-gen)-(\d+)-(\d+)/;
-/** The first verses of the portions of Genesis (the lessons are on Genesis so far). */
-const GEN_PARSHIOT: [ParshaId, number, number][] = [
-  ['bereshit', 1, 1], ['noach', 6, 9], ['lech-lecha', 12, 1], ['vayera', 18, 1], ['chayei-sarah', 23, 1], ['toldot', 25, 19],
-  ['vayetze', 28, 10], ['vayishlach', 32, 4], ['vayeshev', 37, 1], ['miketz', 41, 1], ['vayigash', 44, 18], ['vayechi', 47, 28],
-];
-const genParsha = (c: number, v: number) => [...GEN_PARSHIOT].reverse().find(([, pc, pv]) => c > pc || (c === pc && v >= pv))?.[0];
+/** The portions the site has lessons on (ids of src/lessons/parshiot.ts). */
+const KNOWN = Object.keys(PARSHIOT) as ParshaId[];
+/** The book of the Torah a lesson is on (by its portion); Genesis — for a lesson of no portion of the list. */
+export const lessonBook = (l: Lesson): TorahBook => bookOfParshaId(l.parsha) ?? 'Genesis';
 
 /**
  * Where in the Torah the card's words are (owner, 17.12.2026: «в ленте гематрии подписать каждую гематрию — какая глава в скобочках:
  * (Ноах 6:9)»): the verse of its Memo pair; else of its riddle — the verse quoted in the lesson with these words, else the first
- * verse the riddle's commentary is on. No verse of Genesis — undefined.
+ * verse the riddle's commentary is on. No verse of the lesson's book — undefined. `text` — the whole book of the lesson
+ * (`lessonBook`; public/reading/torah/text/<book>.json), «chapter:verse» → the verse.
  */
-export function factVerse(f: Fact, genesis?: Readonly<Record<string, string>>): { parsha: ParshaId; c: number; v: number } | undefined {
+export function factVerse(f: Fact, text?: Readonly<Record<string, string>>): { parsha: ParshaId; c: number; v: number } | undefined {
   const guess = guessVerse(f);
-  if (!genesis || f.mi !== undefined) return guess;
-  // a riddle: the verse of the portion that has these words, the nearest to the guess (the riddle's quotes may be on a verse nearby)
+  if (!text) return guess;
   const torah = f.kind === 'eq' ? sidesOf(f).find((x) => x.torah) : undefined;
   const words = f.kind === 'eq' ? (torah && (torah.atbash ?? torah.he)) : f.from;
   if (!words) return guess;
   const want = verseWords(words);
+  if (f.mi !== undefined) {
+    // a Memo pair: the verse its comment is on — unless the words are not there (the comment «נקרה = שנה» is printed at 5:3,
+    // where the Torah writes נקרא; the word itself stands in 3:18): then, as for a riddle, the nearest verse with them
+    const at = guess && text[`${guess.c}:${guess.v}`];
+    if (!at) return guess;
+    // there — also with a letter in front: «לעפרן» of 23:16 is the pair's עפרן, «לאב המון» of 17:4 — its אב המון
+    const have = verseWords(at);
+    const there = (w: string) => have.some((x) => x === w || (x.endsWith(w) && x.length - w.length <= 2 && [...x.slice(0, -w.length)].every((c) => 'ושהבלכמ'.includes(c))));
+    if (want.every(there)) return guess;
+  }
+  // the verse of the portion that has these words, the nearest to the guess (the riddle's quotes may be on a verse nearby)
   const parsha = guess?.parsha ?? f.lesson.parsha;
-  const i = GEN_PARSHIOT.findIndex(([p]) => p === parsha);
-  if (i < 0) return guess;
-  const [, c0, v0] = GEN_PARSHIOT[i];
-  const end = GEN_PARSHIOT[i + 1];
+  const range = parshaRange(parsha);
+  if (!range || range.book !== lessonBook(f.lesson)) return guess;
+  const [c0, v0] = range.from;
+  const end = range.end;
   const near = guess ? guess.c * 1000 + guess.v : c0 * 1000 + v0;
   let best: { parsha: ParshaId; c: number; v: number } | undefined;
-  for (const [cv, text] of Object.entries(genesis)) {
+  for (const [cv, verse] of Object.entries(text)) {
     const [c, v] = cv.split(':').map(Number);
-    if (c < c0 || (c === c0 && v < v0) || (end && (c > end[1] || (c === end[1] && v >= end[2])))) continue;
-    const have = new Set(verseWords(text));
+    if (c < c0 || (c === c0 && v < v0) || (end && (c > end[0] || (c === end[0] && v >= end[1])))) continue;
+    const have = new Set(verseWords(verse));
     if (!want.every((w) => have.has(w))) continue;
     if (!best || Math.abs(c * 1000 + v - near) < Math.abs(best.c * 1000 + best.v - near)) best = { parsha, c, v };
   }
@@ -206,13 +215,13 @@ const verseWords = (s: string) =>
 
 function guessVerse(f: Fact): { parsha: ParshaId; c: number; v: number } | undefined {
   const l = f.lesson;
+  const book = lessonBook(l);
+  // a verse of the lesson's own book: the commentary on it («bht-6-11-2», «bht-ex-1-10-1») or the verse itself («gen-6-9», «ex-3-20»)
   const at = (id?: string) => {
-    const m = id && GEN_ID.exec(id);
-    if (!m) return undefined;
-    const c = Number(m[1]);
-    const v = Number(m[2]);
-    const parsha = genParsha(c, v);
-    return parsha && { parsha, c, v };
+    const m = id ? placeOfId(id) : undefined;
+    if (!m || m.book !== book || (m.kind !== 'bht' && m.kind !== 'verse')) return undefined;
+    const parsha = parshaAt(book, m.c, m.v, KNOWN);
+    return parsha && { parsha, c: m.c, v: m.v };
   };
   if (f.mi !== undefined) {
     const got = at(l.memo?.items[f.mi]?.source);
@@ -226,14 +235,14 @@ function guessVerse(f: Fact): { parsha: ParshaId; c: number; v: number } | undef
   const rt = text?.riddles[f.ri];
   if (rt)
     for (const h of [rt.cond, rt.reveal.p, ...rt.lessons.map((x) => x.b)]) {
-      for (const m of h.matchAll(/<span class="he">([^<]*)<\/span>[^<]{0,4}<sup data-src="((?:gen|torah-gen)-[^"]+)"/g))
+      for (const m of h.matchAll(/<span class="he">([^<]*)<\/span>[^<]{0,4}<sup data-src="((?:gen|ex|lev|num|deut)-[^"]+)"/g))
         if (inVerse(words, m[1]) || inVerse(m[1], words)) {
           const got = at(m[2]);
           if (got) return got;
         }
       for (const m of h.matchAll(/<span class="he">([^<]*)<\/span>,? \(?(\d+):(\d+)/g))
         if (inVerse(words, m[1]) || inVerse(m[1], words)) {
-          const got = at(`gen-${m[2]}-${m[3]}`);
+          const got = at(`${bookTag(book)}-${m[2]}-${m[3]}`);
           if (got) return got;
         }
     }
@@ -326,7 +335,8 @@ export function collectFacts(lessons: Lesson[]): Fact[] {
         fa.rest = [String(fb.v), ...fa.rest.filter((p) => !NUMS.test(p)), fb.q, ...fb.rest.filter((p) => !NUMS.test(p))];
         out.splice(b, 1);
       }
-      for (const s of r.steps) if (s.t === 'lt') addLt(s.from, s.take, s.a, { ri });
+      // a letter hint is a card «В Торе …»: not a step on words that are not the Torah's («שנים מקרא ואחד תרגום» of the Talmud)
+      for (const s of r.steps) if (s.t === 'lt' && !s.notTorah) addLt(s.from, s.take, s.a, { ri });
     });
     // two equalities of one riddle with the same value are one fact: «פרצוף + גאוה = 471 = זנב + תאוה»
     for (let i = first; i < out.length; i++) {

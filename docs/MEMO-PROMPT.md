@@ -55,3 +55,24 @@ The 12 pictures:
 11. Two bearded brothers embracing; above them a row of six small dots.
 12. A document with a wax seal and a ribbon (blank, no writing).
 ```
+
+## Шмот (`26-baal-haturim-shemot`)
+
+В общей части для этого листа — «the land of Israel and ancient Egypt in biblical times». Число предметов —
+смысл пары: проверить на готовом листе № 2 (две свечи), № 3 (шесть малышей), № 4 (двенадцать камней),
+№ 7 (пять корон), № 10 (двенадцать долей круга), № 11 (десять знаков: 3, 3 и 4), № 12 (девять звёзд).
+
+```
+1. A blank name tag — a small wooden tablet with only wavy lines — hanging on a short chain of five links.
+2. Exactly two Shabbat candles in simple candlesticks on a small table, both burning with calm flames.
+3. Exactly six happy swaddled babies lying side by side in one row.
+4. A royal crown at the top; below it exactly twelve round stones arranged in three rows of four.
+5. A wall of clay bricks half built; next to it a wooden brick mould and a small pile of straw. No people.
+6. A bearded man in a long tunic with a walking stick walking along a winding road towards distant hills and a rising sun.
+7. An open scroll on two wooden rollers with only wavy lines; above it exactly five small crowns in a row.
+8. A covered wicker basket floating among tall reeds on gentle river waves.
+9. A low thorn bush on rocky desert ground with flames rising from it; the bush is whole and leafy, not burnt.
+10. A big circle divided like a wheel into exactly twelve equal empty segments, a small sun in the centre.
+11. A wooden staff standing upright; on it exactly ten small simple notches from top to bottom, in groups of three, three and four.
+12. A shepherd's staff leaning diagonally; around it exactly nine five-pointed stars.
+```
