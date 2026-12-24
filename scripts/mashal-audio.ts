@@ -42,8 +42,11 @@ const opt = (name: string) => {
 
 const API = process.env.GEMINI_BASE || 'https://generativelanguage.googleapis.com';
 const KEY = process.env.GEMINI_API_KEY ?? '';
-/** как у «Слушать» на сайте (assistant/src/tts.ts): у каждой модели свой дневной лимит */
-const TTS_MODELS = (process.env.MASHAL_TTS_MODELS ?? 'gemini-3.8-flash-tts,gemini-3.8-flash-lite-tts').split(',').filter(Boolean);
+/**
+ * Одна модель на все записи: у рассказчика один голос на 13 дней. Её дневной лимит — общий со «Слушать» на сайте
+ * (assistant/src/tts.ts); кончился — запись останавливается и продолжается следующим запуском с того же места.
+ */
+const TTS_MODELS = (process.env.MASHAL_TTS_MODELS ?? 'gemini-3.8-flash-tts').split(',').filter(Boolean);
 /** кто слушает запись и записывает её словами (проверка) */
 const QA_MODELS = (process.env.MASHAL_QA_MODELS ?? 'gemini-3.8-flash,gemini-3.7-flash,gemini-2.5-flash').split(',').filter(Boolean);
 const VOICE = process.env.MASHAL_VOICE ?? 'Charon';
@@ -61,7 +64,7 @@ const QA_MIN = { he: 0.62 } as const;
 const t = (key: string) => {
   const s = (ru as unknown as Record<string, unknown>)[key];
   if (typeof s !== 'string') throw new Error(`no string ${key}`);
-  return s.replace(/\u00ad/g, '');
+  return s;
 };
 
 /* ───────────────────────────── что и как сказать ───────────────────────────── */
@@ -564,12 +567,30 @@ interface Verdict {
   ok: boolean;
   why?: string;
 }
+/** расстояние Левенштейна */
+function distance(a: string, b: string): number {
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const row = [i];
+    for (let j = 1; j <= b.length; j++) row[j] = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = row;
+  }
+  return prev[b.length];
+}
+/** то же слово, записанное чуть иначе: «которым» — «котором», «слова» — «словами» (короткие слова — только точно) */
+const sameWord = (a: string, b: string) =>
+  a === b || (Math.min(a.length, b.length) >= 4 && a !== `не${b}` && b !== `не${a}` && distance(a, b) <= Math.max(1, Math.floor(Math.max(a.length, b.length) * 0.3)));
+const charSim = (a: string, b: string) => (a.length + b.length ? (2 * lcsText(a, b)) / (a.length + b.length) : 1);
+/** сколько подряд слов текста может не найтись в услышанном (и лишних — в услышанном): дальше — пропущена или добавлена фраза */
+const RUN_MAX = 2;
 /**
- * Услышанное против текста. Русское место: слов текста, которых нет в услышанном, и лишних услышанных слов — не больше
- * нескольких (имена и термины распознающая модель пишет по-своему); латиница в услышанном — прочитанная вслух режиссура.
+ * Услышанное против текста. Русское место: слова выравниваются по порядку; несовпавший кусок текста против несовпавшего
+ * куска услышанного сверяется по буквам — имена и термины распознающая модель пишет по-своему («маамара» — «Омара»),
+ * это не ошибка записи. Ошибка — когда в записи нет фразы текста (подряд не нашлось больше двух слов) или есть лишняя
+ * (так звучит прочитанная вслух режиссура), и когда таких мест слишком много. Латиница в услышанном — режиссура.
  * Слова маамара на иврите сверяются по буквам «на слух»: распознавание пишет их без огласовок и по-своему.
  */
-function judge(said: string, heard: string, lang: 'ru' | 'he'): Verdict {
+export function judge(said: string, heard: string, lang: 'ru' | 'he'): Verdict {
   if (lang === 'he') {
     const a = soundsHe(said), b = soundsHe(heard);
     if (!a.length || !b.length) return { score: 0, ok: false, why: 'в записи не услышан иврит' };
@@ -578,13 +599,46 @@ function judge(said: string, heard: string, lang: 'ru' | 'he'): Verdict {
   }
   const a = wordsRu(said), b = wordsRu(heard);
   if (!a.length || !b.length) return { score: 0, ok: false, why: 'в записи не услышано слов' };
-  const l = lcs(a, b);
-  const score = (2 * l) / (a.length + b.length);
-  const allowed = (n: number) => (n <= 3 ? 0 : n <= 8 ? 1 : Math.max(3, Math.ceil(n * 0.15)));
   const latin = b.filter((w) => /^[a-z]+$/.test(w)).length;
+  // короткая реплика («Верно.», «Теперь верно.») — слово в слово: «верно» и «неверно» различаются двумя буквами
+  if (a.length <= 3) return a.join(' ') === b.join(' ') ? { score: 1, ok: true } : { score: lcs(a, b) / Math.max(a.length, b.length), ok: false, why: 'короткая реплика услышана иначе' };
+  // выравнивание по порядку: самая длинная общая цепочка слов (слово может быть записано чуть иначе)
+  const W = b.length + 1;
+  const dp = new Uint16Array((a.length + 1) * W);
+  for (let i = a.length - 1; i >= 0; i--)
+    for (let j = b.length - 1; j >= 0; j--) dp[i * W + j] = sameWord(a[i], b[j]) ? dp[(i + 1) * W + j + 1] + 1 : Math.max(dp[(i + 1) * W + j], dp[i * W + j + 1]);
+  let i = 0, j = 0, same = 0, soft = 0, lost = 0, added = 0, lostRun = 0, addedRun = 0;
+  const gap = (miss: string[], extra: string[]) => {
+    if (!miss.length && !extra.length) return;
+    // тот же кусок, услышанный иначе: буквы совпали больше чем наполовину
+    if (miss.length && extra.length && charSim(miss.join(''), extra.join('')) >= 0.6) {
+      soft += miss.length;
+      return;
+    }
+    lost += miss.length;
+    added += extra.length;
+    lostRun = Math.max(lostRun, miss.length);
+    addedRun = Math.max(addedRun, extra.length);
+  };
+  let miss: string[] = [], extra: string[] = [];
+  while (i < a.length && j < b.length) {
+    if (sameWord(a[i], b[j]) && dp[i * W + j] === dp[(i + 1) * W + j + 1] + 1) {
+      gap(miss, extra);
+      miss = [];
+      extra = [];
+      same++;
+      i++;
+      j++;
+    } else if (dp[(i + 1) * W + j] >= dp[i * W + j + 1]) miss.push(a[i++]);
+    else extra.push(b[j++]);
+  }
+  gap([...miss, ...a.slice(i)], [...extra, ...b.slice(j)]);
+  const score = (same + soft) / Math.max(a.length, same + soft + added);
   if (latin >= 2 && !a.some((w) => /^[a-z]+$/.test(w))) return { score, ok: false, why: `в записи слышны нерусские слова (${latin}) — похоже, прочитана режиссура` };
-  if (a.length - l > allowed(a.length)) return { score, ok: false, why: `в записи нет ${a.length - l} слов текста из ${a.length}` };
-  if (b.length - l > allowed(b.length)) return { score, ok: false, why: `в записи ${b.length - l} лишних слов` };
+  const few = (n: number) => (n <= 3 ? 0 : Math.max(1, Math.ceil(n * 0.08)));
+  if (lostRun > RUN_MAX || lost > few(a.length)) return { score, ok: false, why: `в записи нет ${lost} слов текста из ${a.length}${lostRun > RUN_MAX ? ` (подряд — ${lostRun})` : ''}` };
+  if (addedRun > RUN_MAX || added > few(a.length)) return { score, ok: false, why: `в записи ${added} лишних слов${addedRun > RUN_MAX ? ` (подряд — ${addedRun})` : ''}` };
+  if (soft > Math.max(2, Math.ceil(a.length * 0.25))) return { score, ok: false, why: `в записи иначе услышано ${soft} слов из ${a.length}` };
   return { score, ok: true };
 }
 const countWords = (s: string) => s.replace(/<[^>]+>/g, ' ').split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w)).length;
@@ -687,6 +741,7 @@ function list() {
 /** проверка без сети: слова для голоса и список записей */
 function check() {
   const errors: string[] = [];
+  let judged = false;
   const warn: string[] = [];
   let fresh = 0, total = 0;
   for (const m of MAAMARIM.filter((x) => x.mashal?.length)) {
@@ -723,6 +778,29 @@ function check() {
         if (Math.abs(a.length - b.length) > 4) errors.push(`${at}: в словах для голоса ${b.length} слов, на экране ${a.length}`);
       }
       if (countWords(j.say) > 170) errors.push(`${at}: ${countWords(j.say)} слов — слишком длинное место для одной записи`);
+    }
+    if (!judged) {
+      judged = true;
+      const long = 'Он пишет отказоустойчивую систему: запасной узел, повтор запроса, журнал ошибок. Сбой всё равно случается — и именно тогда видно, зачем это писалось. Система не просто выстояла: из сбоя она вышла сильнее, чем была до него. Так строят то, что должно работать годами.';
+      const cases: [string, string, boolean, string][] = [
+        ['Сначала — образ, которым сама глава объясняет свою мысль. Слова маама́ра:', 'Сначала образ, в котором сама глава объясняет свою мысль словами Омара.', true, 'термин услышан по-своему'],
+        ['Не э́то. Подумайте ещё — и выберите другой ответ.', 'Нет подумайте еще и выберите другой ответ', true, '«не это» услышано слитно'],
+        [long, long.toLowerCase().replace(/[.,:—]/g, ''), true, 'тот же текст без знаков'],
+        [long, long.replace(' Сбой всё равно случается — и именно тогда видно, зачем это писалось.', ''), false, 'пропущена фраза'],
+        [long, `Говори тепло и спокойно, как рассказчик. ${long}`, false, 'добавлена фраза'],
+        [long, `Conversational storytelling, warm. ${long}`, false, 'прочитана режиссура'],
+        [long, long.split(' ').slice(0, 20).join(' '), false, 'запись оборвана'],
+        ['Верно.', 'Верно!', true, 'короткая реплика'],
+        ['Верно.', 'Неверно.', false, '«верно» — «неверно»'],
+        ['Теперь верно.', 'Теперь неверно', false, '«теперь верно» — «теперь неверно»'],
+        ['Только одно из трёх сказано в главе. Какое?', 'Только одно из трёх не сказано в главе. Какое?', true, 'одно лишнее слово — в пределах'],
+      ];
+      for (const [said, heard, want, name] of cases) {
+        const v = judge(said, heard, 'ru');
+        if (v.ok !== want) errors.push(`проверка «услышано = текст»: случай «${name}» — ${v.ok ? 'принято' : `отклонено (${v.why})`}, а должно быть наоборот`);
+      }
+      const he = judge('הֲרֵי הוּא הַמֶּלֶךְ', 'הרי הוא המלך', 'he'), heBad = judge('הֲרֵי הוּא הַמֶּלֶךְ', 'שלום לכם ילדים', 'he');
+      if (!he.ok || heBad.ok) errors.push('проверка «услышано = текст»: иврит');
     }
     for (const [w, to] of Object.entries(STRESS)) if (to.replace(/\u0301/g, '') !== w || (to.match(/\u0301/g) ?? []).length !== 1) errors.push(`лист произношения: «${w}» → «${to}»`);
     const cards = (m.mashal ?? []).map((d) => JSON.parse(readFileSync(`public/maamarim/${m.id}/mashal/${dayFile(d)}.json`, 'utf8')) as VoicedCard);
