@@ -140,8 +140,9 @@ function EqLines({ sides, gloss, v, labels, what }: { sides: Side[]; gloss: Reco
  * «шаве» — «равный» → «равный» (the reading first, then the translation). */
 const ATBASH = 'א״ת ב״ש';
 
-/** A translation in «…» — once: some glossary entries already carry their own quotes. */
-const quoted = (s: string) => `«${s.replace(/^[«"“„]+|[»"”“]+$/g, '')}»`;
+/** A translation in «…» — once: a glossary entry that carries its own quotes stays as it is («плен» («швия») got a stray
+ * closing quote when only its first one was taken off). */
+const quoted = (s: string) => (/[«»"“”„]/.test(s) ? s.trim() : `«${s.trim()}»`);
 
 /** One side of an equality: who says it («В Торе» / «Бааль ґа-Турим объясняет»), the Hebrew with its own translation right
  * under it, and the number of exactly these words — every box reads by itself (owner, 08.12.2026: a Hebrew phrase, «=», and

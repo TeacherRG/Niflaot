@@ -32,16 +32,22 @@ const inText = (text: string, phrase: string) => ` ${words(text).join(' ')} `.in
 export const gemPhrase = (f: EqFact) => f.q.split(' + ')[0];
 
 /**
- * The equalities of each comment of a lesson's week: a Memo pair — its own; the lesson's own `daily` — the equalities whose
- * words stand in the comment's verse or in the commentator's words. Each equality — once, at its first comment.
+ * The equalities of each comment of a lesson's week: a Memo pair — its own; the lesson's own `daily` — the equality of a Memo
+ * pair stands at the comment the pair is on (its `source` among the day's quotes: «אשר = 501» is the comment on 3:20, though
+ * the word also stands in the commentator's words on 1:1 and in the verse 1:14), the others — where their words stand in the
+ * comment's verse or in the commentator's words. Each equality — once, at its first comment.
  */
 export function entryFacts(lesson: Lesson, entries: DayEntry[], texts: (e: DayEntry) => string[]): EqFact[][] {
   const facts = allEqFacts().filter((f) => f.lesson === lesson);
   const used = new Set<string>();
-  return entries.map((e) =>
-    facts.filter((f) => {
+  const home = facts.map((f) => {
+    const src = f.mi !== undefined ? lesson.memo?.items[f.mi]?.source : undefined;
+    return src ? entries.findIndex((e) => e.quotes?.some((q) => q.split(':')[0] === src)) : -1;
+  });
+  return entries.map((e, k) =>
+    facts.filter((f, i) => {
       if (used.has(f.id)) return false;
-      const ok = e.memo !== undefined ? f.mi === e.memo : texts(e).some((t) => inText(t, gemPhrase(f)));
+      const ok = e.memo !== undefined ? f.mi === e.memo : home[i] >= 0 ? home[i] === k : texts(e).some((t) => inText(t, gemPhrase(f)));
       if (ok) used.add(f.id);
       return ok;
     }),

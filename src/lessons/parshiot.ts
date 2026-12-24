@@ -18,6 +18,7 @@ export const PARSHIOT = {
   miketz: { he: 'מקץ', name: { ru: 'Микец', en: 'Miketz', de: 'Mikez' }, year: 5787, heYear: 'ה׳תשפ״ז', shabbat: '2026-12-12' },
   vayigash: { he: 'ויגש', name: { ru: 'Ваигаш', en: 'Vayigash', de: 'Wajigasch' }, year: 5787, heYear: 'ה׳תשפ״ז', shabbat: '2026-12-19' },
   vayechi: { he: 'ויחי', name: { ru: 'Ваехи', en: 'Vayechi', de: 'Wajechi' }, year: 5787, heYear: 'ה׳תשפ״ז', shabbat: '2026-12-26' },
+  shemot: { he: 'שמות', name: { ru: 'Шмот', en: 'Shemot', de: 'Schemot' }, year: 5787, heYear: 'ה׳תשפ״ז', shabbat: '2027-01-02' },
 } satisfies Record<
   string,
   { he: string; name: Partial<Record<Locale, string>> & { ru: string }; year: number; heYear: string; shabbat: string }

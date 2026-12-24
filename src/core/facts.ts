@@ -172,12 +172,22 @@ export const lessonBook = (l: Lesson): TorahBook => bookOfParshaId(l.parsha) ?? 
  */
 export function factVerse(f: Fact, text?: Readonly<Record<string, string>>): { parsha: ParshaId; c: number; v: number } | undefined {
   const guess = guessVerse(f);
-  if (!text || f.mi !== undefined) return guess;
-  // a riddle: the verse of the portion that has these words, the nearest to the guess (the riddle's quotes may be on a verse nearby)
+  if (!text) return guess;
   const torah = f.kind === 'eq' ? sidesOf(f).find((x) => x.torah) : undefined;
   const words = f.kind === 'eq' ? (torah && (torah.atbash ?? torah.he)) : f.from;
   if (!words) return guess;
   const want = verseWords(words);
+  if (f.mi !== undefined) {
+    // a Memo pair: the verse its comment is on — unless the words are not there (the comment «נקרה = שנה» is printed at 5:3,
+    // where the Torah writes נקרא; the word itself stands in 3:18): then, as for a riddle, the nearest verse with them
+    const at = guess && text[`${guess.c}:${guess.v}`];
+    if (!at) return guess;
+    // there — also with a letter in front: «לעפרן» of 23:16 is the pair's עפרן, «לאב המון» of 17:4 — its אב המון
+    const have = verseWords(at);
+    const there = (w: string) => have.some((x) => x === w || (x.endsWith(w) && x.length - w.length <= 2 && [...x.slice(0, -w.length)].every((c) => 'ושהבלכמ'.includes(c))));
+    if (want.every(there)) return guess;
+  }
+  // the verse of the portion that has these words, the nearest to the guess (the riddle's quotes may be on a verse nearby)
   const parsha = guess?.parsha ?? f.lesson.parsha;
   const range = parshaRange(parsha);
   if (!range || range.book !== lessonBook(f.lesson)) return guess;
@@ -325,7 +335,8 @@ export function collectFacts(lessons: Lesson[]): Fact[] {
         fa.rest = [String(fb.v), ...fa.rest.filter((p) => !NUMS.test(p)), fb.q, ...fb.rest.filter((p) => !NUMS.test(p))];
         out.splice(b, 1);
       }
-      for (const s of r.steps) if (s.t === 'lt') addLt(s.from, s.take, s.a, { ri });
+      // a letter hint is a card «В Торе …»: not a step on words that are not the Torah's («שנים מקרא ואחד תרגום» of the Talmud)
+      for (const s of r.steps) if (s.t === 'lt' && !s.notTorah) addLt(s.from, s.take, s.a, { ri });
     });
     // two equalities of one riddle with the same value are one fact: «פרצוף + גאוה = 471 = זנב + תאוה»
     for (let i = first; i < out.length; i++) {

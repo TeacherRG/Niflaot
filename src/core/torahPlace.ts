@@ -50,7 +50,7 @@ export function placeOfId(id: string): TorahPlace | undefined {
 export const torahVerseId = (book: TorahBook, c: number, v: number) => (book === 'Genesis' ? `torah-${c}-${v}` : `torah-${bookTag(book)}-${c}-${v}`);
 
 /**
- * The first verse of every weekly portion (ids — as in `TORAH_BOOKS`, src/core/academy.ts; scripts/check-lessons.ts
+ * The first verse of every weekly portion (ids — as in `TORAH_BOOKS`, src/core/academy.ts; scripts/check-academy.ts
  * compares the two lists and checks the verses against @hebcal/leyning).
  */
 export const PARSHA_START: Record<TorahBook, readonly (readonly [string, number, number])[]> = {
