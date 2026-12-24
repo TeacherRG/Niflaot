@@ -4,6 +4,7 @@
  * Профессия — `niflaot:profession` = {id?, own?}: только на устройстве. Отметки — `niflaot:mashal-done` =
  * {"<маамар>:<день>": время в с}: синхронизируются, как `niflaot:maamar-done`.
  * Притча для своей профессии — сервер проекта (assistant/src/mashal.ts): POST /mashal; ответ помнится на устройстве.
+ * Где остановились — `niflaot:mashal-run` (одна игра, последняя): только на устройстве.
  */
 import { useCallback, useEffect, useState } from 'react';
 import { root } from './tanakh';
@@ -89,6 +90,55 @@ export function useMashalDone(): [Record<string, number>, (id: string, day: numb
     earn('answer', `pm:${id}:${day}`);
   }, []);
   return [s, mark];
+}
+
+// ——— где остановились ———
+/**
+ * Начатая игра дня: шаг, на котором читатель и до которого дошёл, ответ на вопрос (найден ли верный и какие варианты уже
+ * отброшены), сколько пар соединено у каждой профессии и какие профессии сегодня уже смотрели. Вышел посреди игры —
+ * на первом экране «Продолжить». Помнится одна игра — последняя; только на устройстве.
+ */
+export const MASHAL_RUN_KEY = 'niflaot:mashal-run';
+export interface MashalRun {
+  /** `<маамар>:<день>` */
+  k: string;
+  step: number;
+  far: number;
+  ok: boolean;
+  no: number[];
+  m: Record<string, number>;
+  seen: string[];
+}
+const int = (x: unknown, lo: number, hi: number) => (typeof x === 'number' && Number.isInteger(x) ? Math.max(lo, Math.min(hi, x)) : lo);
+export function readRun(id: string, day: number): MashalRun | null {
+  try {
+    const s = JSON.parse(localStorage.getItem(MASHAL_RUN_KEY) ?? 'null');
+    if (!s || typeof s !== 'object' || s.k !== mashalKey(id, day)) return null;
+    const far = int(s.far, 1, 5);
+    const m: Record<string, number> = {};
+    if (s.m && typeof s.m === 'object') for (const [key, n] of Object.entries(s.m).slice(0, 24)) m[String(key).slice(0, 60)] = int(n, 0, 12);
+    return {
+      k: s.k,
+      step: Math.min(int(s.step, 1, 5), far),
+      far,
+      ok: s.ok === true,
+      no: Array.isArray(s.no) ? s.no.filter((x: unknown) => typeof x === 'number' && Number.isInteger(x) && x >= 0 && x < 8).slice(0, 8) : [],
+      m,
+      seen: Array.isArray(s.seen) ? s.seen.filter((x: unknown) => typeof x === 'string').map((x: string) => x.slice(0, 60)).slice(0, 24) : [],
+    };
+  } catch {
+    return null;
+  }
+}
+export function saveRun(r: MashalRun) {
+  try {
+    localStorage.setItem(MASHAL_RUN_KEY, JSON.stringify(r));
+  } catch {}
+}
+export function clearRun() {
+  try {
+    localStorage.removeItem(MASHAL_RUN_KEY);
+  } catch {}
 }
 
 // ——— притча своей профессии: сервер проекта ———

@@ -41,7 +41,7 @@ export function buildDoc(): string {
       out.push('| Притча | В маамаре |', '|---|---|', ...c.pairs.map((p) => `| ${p.m} | ${p.n} |`), '');
       out.push(`**${c.break.kind === 'limit' ? 'Где притча кончается?' : 'Что из этого сказано в главе?'}**`, '');
       out.push(`- верно: ${c.break.right}`, ...c.break.wrong.map((w) => `- неверно: ${w}`), '');
-      out.push(`Почему: ${c.break.why}`, '', `Слова главы (часть ${c.break.part}): ${c.break.he}`, '');
+      out.push(`Почему: ${c.break.why}`, '', `Слова главы (часть ${c.break.part}): ${c.break.he}`, '', `Перевод: ${c.break.tr}`, '');
       out.push(`**Вывод проекта.** ${c.life}`, '');
       out.push('<details><summary>Притчи профессий</summary>', '');
       for (const id of PROFESSIONS) {
