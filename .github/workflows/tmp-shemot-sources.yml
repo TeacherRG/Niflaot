@@ -1,19 +1,39 @@
-# ВРЕМЕННО — удалить перед слиянием. Выгрузка Sefaria закрыта из облачной среды, поэтому разведка источников урока
-# «Бааль ґа-Турим: Шмот» и загрузка их в src/sources/sefaria.json идут здесь, по пушу в ветку урока.
+# ВРЕМЕННО — удалить перед слиянием. Выгрузка Sefaria закрыта из облачной среды, поэтому новые источники урока
+# «Бааль ґа-Турим: Шмот» скачиваются здесь, по пушу scripts/fetch-sources.py в ветку урока, и кладутся в ту же ветку.
 name: tmp · Shemot sources (delete before merge)
 on:
   push:
     branches: [claude/shemot-baal-haturim]
     paths:
-      - scripts/tmp-shemot-explore.py
+      - scripts/fetch-sources.py
       - .github/workflows/tmp-shemot-sources.yml
 permissions:
-  contents: read
+  contents: write
 jobs:
-  explore:
+  fetch:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - name: Explore the Sefaria export
-        run: python3 scripts/tmp-shemot-explore.py
+      - name: Fetch the sources that sefaria.json does not have yet
+        run: |
+          ids=$(python3 - <<'PY'
+          import importlib.util, json
+          from pathlib import Path
+          spec = importlib.util.spec_from_file_location('fs', 'scripts/fetch-sources.py')
+          fs = importlib.util.module_from_spec(spec); spec.loader.exec_module(fs)
+          kept = json.loads(Path('src/sources/sefaria.json').read_text(encoding='utf-8'))
+          print(' '.join(k for k in fs.SOURCES if k not in kept))
+          PY
+          )
+          echo "new: $ids"
+          if [ -z "$ids" ]; then echo "nothing to fetch"; exit 0; fi
+          python3 scripts/fetch-sources.py only $ids
+      - name: Commit sefaria.json to the branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/sources/sefaria.json
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "Источники урока «Бааль ґа-Турим: Шмот» из выгрузки Sefaria (sefaria.json)"
+          git push

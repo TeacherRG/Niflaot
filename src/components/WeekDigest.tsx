@@ -8,6 +8,7 @@ import { HS_SENTENCES, TK_SENTENCES, digestWeek, digestWeeks, firstLines, firstS
 import { NIGUN_PUBLIC } from '../nigun/public';
 import { isAdmin } from '../admin/github';
 import { SITE_HOST } from '../core/site';
+import { bookOfParshaId, torahBookName } from '../core/torahPlace';
 import { civilDate, jewishDate } from '../core/hebrewDate';
 import { Icon } from './ui';
 import { TanakhMasthead } from './PrintBrand';
@@ -77,8 +78,6 @@ function Quote({ v, lang, label }: { v: DayVerse; lang: Lang; label?: string }) 
   );
 }
 
-/** the book of the portions (all lessons so far are in Bereshit) — as on the day page */
-const TORAH_BOOK: Record<Lang, string> = { ru: 'Берешит', en: 'Bereishit', de: 'Bereschit' };
 const CYCLE_BY_DATE = new Map(CYCLE.map((d) => [d.date, d]));
 const HE_NAME: Record<Section, string> = { neviim: 'נביאים', ketuvim: 'כתובים' };
 
@@ -125,7 +124,8 @@ function TurimWeek({ sunday, lang }: { sunday: string; lang: Lang }) {
   const { t } = useI18n();
   const tw = turimWeek(sunday, lang);
   if (!tw) return null;
-  const book = TORAH_BOOK[lang];
+  // the book of the week's portion — as on the day page («Берешит», «Шмот»)
+  const book = torahBookName(bookOfParshaId(tw.parsha) ?? 'Genesis', lang);
   return (
     <section className="wd-sec wd-turim">
       <SectionHead icon="✡" title={t('turim.h1')} sub={t('digest.turimSub', { parsha: PARSHIOT[tw.parsha].name[lang] ?? PARSHIOT[tw.parsha].name.ru })} he="בעל הטורים" />

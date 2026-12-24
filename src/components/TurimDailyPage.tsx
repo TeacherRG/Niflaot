@@ -8,6 +8,7 @@ import { markCalcs } from '../core/calcLines';
 import { displayNames } from '../core/names';
 import { localToday } from '../core/tanakh';
 import { civilDate, hebrewNumber, jewishDate } from '../core/hebrewDate';
+import { TORAH_BOOK_HE, bookOfParshaId, torahBookName } from '../core/torahPlace';
 import { PER_DAY, TURIM_DAYS, dailyEntries, dayEntries, doneKey, seriesOf, turimDate, turimDays, turimIsDone, useTurimDone, type DayEntry } from '../core/turimDaily';
 import { TopBar } from './TopBar';
 import { Colophon } from './Colophon';
@@ -100,8 +101,8 @@ const weekday = (iso: string, locale: string) => {
 };
 const shortDate = (iso: string, locale: string) =>
   new Intl.DateTimeFormat(uiLang(locale), { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`));
-const BOOK = { ru: 'Берешит', en: 'Bereishit', de: 'Bereschit' } as const;
-const bookName = (locale: string) => BOOK[(locale in BOOK ? locale : 'en') as keyof typeof BOOK];
+/** the book of the Torah the lesson is on, in the reader's language («Берешит», «Шмот») */
+const bookName = (lesson: Lesson, locale: string) => torahBookName(bookOfParshaId(lesson.parsha) ?? 'Genesis', locale);
 
 /** ‹ / › at the corners of the date bar: the previous / next day (across portions). */
 function Step({ to, dir }: { to?: { href: string; date: string }; dir: 'prev' | 'next' }) {
@@ -223,9 +224,9 @@ function Entry({ lesson, e, num, text, tr, chapter, same, gems }: { lesson: Less
     <>
       {chapter && (
         <h2 className="tk-chapter">
-          {bookName(locale)} · {t('tanakh.chapter', { n: ch })}{' '}
+          {bookName(lesson, locale)} · {t('tanakh.chapter', { n: ch })}{' '}
           <span className="he" lang="he">
-            בראשית {hebrewNumber(ch).replace(/[׳״]/g, '')}
+            {TORAH_BOOK_HE[bookOfParshaId(lesson.parsha) ?? 'Genesis']} {hebrewNumber(ch).replace(/[׳״]/g, '')}
           </span>
         </h2>
       )}
@@ -299,7 +300,7 @@ export function TurimDailyPage({ lesson, n }: { lesson: Lesson; n: number }) {
   const tr = trOf(view);
   const isToday = date === today;
   const title = t(rebbe ? 'turim.h1Rebbe' : 'turim.h1');
-  const refs = (l: Lesson, d: number) => `${bookName(locale)} ${[...new Set(dayEntries(l, d).map((e) => e.ref))].join(', ')}`;
+  const refs = (l: Lesson, d: number) => `${bookName(l, locale)} ${[...new Set(dayEntries(l, d).map((e) => e.ref))].join(', ')}`;
 
   useEffect(() => {
     document.title = `${title} · ${parshaName} · ${weekday(date, locale)} · ${t('app.title')}`;

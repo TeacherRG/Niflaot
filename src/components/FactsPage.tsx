@@ -5,7 +5,8 @@ import { shortGloss } from '../core/glossShort';
 import { useI18n } from '../i18n';
 import { LESSONS, lessonsByNearness } from '../lessons';
 import { TEACHERS, teacherOf } from '../lessons/teachers';
-import { collectFacts, factMeaning, factVerse, numberMeaning, sidesOf, withoutCalc, type Fact, type Side } from '../core/facts';
+import { collectFacts, factMeaning, factVerse, lessonBook, numberMeaning, sidesOf, withoutCalc, type Fact, type Side } from '../core/facts';
+import type { TorahBook } from '../core/torahPlace';
 import { PARSHIOT } from '../lessons/parshiot';
 import { root } from '../core/reading';
 import { VALUES } from '../core/gematria';
@@ -197,27 +198,46 @@ function Count({ sides, v }: { sides: Side[]; v: number }) {
   );
 }
 
-/** Берешит целиком — найти стих загадки по её словам (`factVerse`); пока не загружен — место по источникам урока */
-let genesisText: Promise<Record<string, string>> | null = null;
-const loadGenesis = () =>
-  (genesisText ??= fetch(`${root()}reading/torah/text/Genesis.json`).then((r) => {
-    if (!r.ok) throw new Error(String(r.status));
-    return r.json() as Promise<Record<string, string>>;
-  }).catch((e) => {
-    genesisText = null;
-    throw e;
-  }));
+/** Книги Торы уроков целиком — найти стих загадки по её словам (`factVerse`); пока не загружены — место по источникам урока */
+type TorahTexts = Partial<Record<TorahBook, Record<string, string>>>;
+const torahText = new Map<TorahBook, Promise<Record<string, string>>>();
+const loadTorah = (book: TorahBook) => {
+  let p = torahText.get(book);
+  if (!p) {
+    p = fetch(`${root()}reading/torah/text/${book}.json`).then((r) => {
+      if (!r.ok) throw new Error(String(r.status));
+      return r.json() as Promise<Record<string, string>>;
+    });
+    p.catch(() => torahText.delete(book));
+    torahText.set(book, p);
+  }
+  return p;
+};
+/** The texts of the books these facts are in (each loaded once), as they arrive. */
+function useTorahTexts(facts: readonly Fact[]): TorahTexts {
+  const books = useMemo(() => [...new Set(facts.map((f) => lessonBook(f.lesson)))].sort().join(','), [facts]);
+  const [texts, setTexts] = useState<TorahTexts>({});
+  useEffect(() => {
+    let live = true;
+    for (const b of books.split(',').filter(Boolean) as TorahBook[])
+      loadTorah(b).then((x) => live && setTexts((t) => (t[b] ? t : { ...t, [b]: x })), () => {});
+    return () => {
+      live = false;
+    };
+  }, [books]);
+  return texts;
+}
 
-function FactCard({ f, here, genesis, inline }: { f: Fact; here?: boolean; genesis?: Record<string, string>; inline?: boolean }) {
+function FactCard({ f, here, torah, inline }: { f: Fact; here?: boolean; torah?: TorahTexts; inline?: boolean }) {
   const { t, pick, locale } = useI18n();
   // глава и стих в скобках у «В Торе» (владелец, 17.12.2026: «подписать каждую гематрию, какая глава в скобочках — (Ноах 6:9)»)
   const place = useMemo(() => {
-    const at = factVerse(f, genesis);
+    const at = factVerse(f, torah?.[lessonBook(f.lesson)]);
     if (!at) return '';
     const p = PARSHIOT[at.parsha];
     const name = p.name[locale] ?? p.name.ru;
     return ` (${name} ${at.c}${locale === 'de' ? ',' : ':'}${at.v})`;
-  }, [f, genesis, locale]);
+  }, [f, torah, locale]);
   const text = pick(f.lesson.texts).value;
   const who = teacherOf(f.lesson);
   const base = `#/${f.lesson.slug}`;
@@ -368,18 +388,11 @@ function FactCard({ f, here, genesis, inline }: { f: Fact; here?: boolean; genes
  */
 export function FactOne({ id }: { id: string }) {
   const f = useMemo(() => collectFacts(LESSONS).find((x) => x.id === id), [id]);
-  const [genesis, setGenesis] = useState<Record<string, string>>();
-  useEffect(() => {
-    let live = true;
-    loadGenesis().then((g) => live && setGenesis(g), () => {});
-    return () => {
-      live = false;
-    };
-  }, []);
+  const torah = useTorahTexts(useMemo(() => (f ? [f] : []), [f]));
   if (!f) return null;
   return (
     <div className="facts facts-one">
-      <FactCard f={f} genesis={genesis} inline />
+      <FactCard f={f} torah={torah} inline />
     </div>
   );
 }
@@ -393,14 +406,7 @@ export function FactsPage({ at }: { at?: string }) {
     return lessons.flatMap((l) => all.filter((f) => f.lesson === l));
   }, [lessons]);
   const showCards = at === 'cards';
-  const [genesis, setGenesis] = useState<Record<string, string>>();
-  useEffect(() => {
-    let live = true;
-    loadGenesis().then((g) => live && setGenesis(g), () => {});
-    return () => {
-      live = false;
-    };
-  }, []);
+  const torah = useTorahTexts(facts);
 
   useEffect(() => {
     document.title = `${t('facts.title')} · ${t('app.title')}`;
@@ -432,7 +438,7 @@ export function FactsPage({ at }: { at?: string }) {
             <DailyCard />
             <main className="facts">
               {facts.map((f) => (
-                <FactCard key={f.id} f={f} here={f.id === at} genesis={genesis} />
+                <FactCard key={f.id} f={f} here={f.id === at} torah={torah} />
               ))}
             </main>
           </>
