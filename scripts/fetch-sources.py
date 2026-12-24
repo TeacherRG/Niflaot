@@ -726,7 +726,7 @@ def haggadah_plagues(k):
             f'Pesach Haggadah, Magid, The Ten Plagues {k + 1}', 'Haggadah', HAGGADAH + 'Hebrew/Pesach Haggadah.json', HAGGADAH + 'English/Sefaria Edition.json', None,
             ['Magid', 'The Ten Plagues', k])
 SOURCES.update({
-    **{f'ex-{c}-{v}': ('Exodus', c, v, v) for c, v in [(1, 1), (1, 7), (1, 10), (1, 14), (2, 1), (2, 2), (2, 5), (3, 7), (3, 18), (3, 20)]},
+    **{f'ex-{c}-{v}': ('Exodus', c, v, v) for c, v in [(1, 1), (1, 7), (1, 10), (1, 14), (2, 1), (2, 2), (2, 5), (3, 7), (3, 18), (3, 20), (4, 2), (4, 17)]},
     'ex-3-2': ('Exodus', 3, 2, 4),
     **{f'bht-ex-{c}-{v}': bht_in('Exodus', c, v) for c, v in [(1, 7), (1, 14), (2, 1), (3, 20), (4, 2), (4, 17), (5, 3)]},
     **{f'bht-ex-{c}-{v}-{k + 1}': bht_in('Exodus', c, v, k) for c, v, k in [(1, 1, 0), (1, 1, 1), (1, 1, 2), (1, 10, 0), (2, 2, 0), (2, 5, 0), (3, 7, 0)]},
