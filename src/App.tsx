@@ -94,6 +94,7 @@ const SoferPage = page(() => import('./components/SoferPage'), 'SoferPage');
 const PsukimPage = page(() => import('./components/PsukimPage'), 'PsukimPage');
 const SichaPage = page(() => import('./components/SichaPage'), 'SichaPage');
 const MaamarPage = page(() => import('./components/MaamarPage'), 'MaamarPage');
+const MashalPage = page(() => import('./components/MashalPage'), 'MashalPage');
 const RambamDeck = page(() => import('./components/RambamDeck'), 'RambamDeck');
 const DictionaryPage = page<'DictionaryPage', object>(() => import('./components/DictionaryPage'), 'DictionaryPage');
 const MezuzahPage = page(() => import('./components/MezuzahPage'), 'MezuzahPage');
@@ -307,7 +308,7 @@ function Site() {
           ) : slug === 'math' && (!view || OPS.includes(view as Op)) ? (
             <MathPage op={(view as Op) || 'add'} />
           ) : isHebrewOnlyRoute(slug, view) && !heOk ? (
-            <HebrewOnlyGate />
+            <HebrewOnlyGate game={slug === 'maamar' && (!view || maamarById(view)?.mashal?.length) ? `#/mashal${view ? `/${view}${/^\d{1,2}$/.test(variant ?? '') ? `/${variant}` : ''}` : ''}` : undefined} />
           ) : slug === 'tanya' && view === 'ka-6' && !variant ? (
             <TanyaKaPage />
           ) : slug === 'tanya' && (!view || /^\d{4}-\d{2}-\d{2}$/.test(view)) && !variant ? (
@@ -325,7 +326,9 @@ function Site() {
           ) : slug === 'sicha' && !variant && (!view || sichaById(view)) ? (
             <SichaPage key={route} id={view || undefined} />
           ) : slug === 'maamar' && (!view || maamarById(view)) && (!variant || /^\d{1,2}$/.test(variant)) ? (
-            <MaamarPage key={route} id={view || undefined} day={variant ? Number(variant) : undefined} />
+            <MaamarPage key={route} id={view || undefined} day={variant ? Number(variant) : undefined} part={Number(route.split('/')[3]) || undefined} />
+          ) : slug === 'mashal' && (!view || maamarById(view)?.mashal?.length) && (!variant || /^\d{1,2}$/.test(variant)) ? (
+            <MashalPage key={route} id={view || undefined} day={variant ? Number(variant) : undefined} />
           ) : slug === 'dictionary' && !view ? (
             <DictionaryPage />
           ) : slug === 'mezuzah' && !view ? (

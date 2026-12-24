@@ -1,0 +1,133 @@
+/* «Профессиональная притча» (MashalPage.tsx): один шаг на экране, телефон — первым (docs/DESIGN-CODE.md).
+   Цвет со смыслом: золото — слова маамара, тхелет — притча из работы читателя. */
+.wrap.msh{max-width:680px;padding-bottom:8px}
+.msh-head{display:grid;gap:4px;margin:10px 0 12px}
+.msh-back{justify-self:start;display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;color:var(--tchelet);text-decoration:none}
+.msh-back:hover{text-decoration:underline}
+.msh-kicker{margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.msh-head h1{margin:0;font-family:var(--f-display);font-size:clamp(28px,7.4vw,38px);line-height:1.05}
+.msh-sub{margin:4px 0 0;font-size:15px;line-height:1.45;color:var(--ink-2)}
+.msh-sub b{color:var(--warm-text)}
+.msh-chip{display:inline-block;margin-inline-start:8px;padding:1px 9px;border-radius:99px;background:var(--ok-soft);color:var(--ok);font-size:12.5px;font-weight:700;white-space:nowrap}
+.msh-note{margin:0;font-size:13px;line-height:1.45;color:var(--muted)}
+
+/* профессия читателя */
+.msh-pro{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;margin:-10px 0 -6px;font-size:16px;color:var(--tchelet)}
+.msh-pro b{overflow-wrap:anywhere}
+.msh-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0;border:0;background:none;font:inherit;font-size:14.5px;font-weight:700;color:var(--tchelet);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* шаги 1–5: кружки, пройденные — с галочкой, к ним можно вернуться */
+.msh-steps{display:flex;margin:-8px -8px -4px;padding:0;list-style:none}
+.msh-steps li{flex:1;position:relative;display:grid;place-items:center}
+.msh-steps li+li::before{content:"";position:absolute;inset-inline-start:calc(-50% + 18px);inset-inline-end:calc(50% + 18px);top:50%;height:2px;background:var(--line)}
+.msh-dot{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;font:inherit;cursor:pointer;position:relative}
+.msh-dot:disabled{cursor:default}
+.msh-dot i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--muted);font-style:normal;font-weight:700;font-size:14px;font-family:var(--f-num)}
+.msh-dot.was i{border-color:var(--gold);color:var(--warm-text);background:var(--gold-soft)}
+.msh-dot.on i{border-color:var(--night);background:var(--night);color:#fff;box-shadow:0 0 0 3px var(--gold-soft)}
+
+/* карточка шага */
+.msh-card{display:grid;gap:12px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow);min-width:0}
+.msh-card h2{margin:0;font-family:var(--f-display);font-size:26px;line-height:1.12;outline:none}
+.msh-lead{margin:0;font-size:15px;line-height:1.5;color:var(--ink-2)}
+.msh-text{margin:0;font-size:17px;line-height:1.6;overflow-wrap:break-word}
+.msh-idea{margin:0;padding-inline-start:12px;border-inline-start:3px solid var(--gold);font-family:var(--f-display);font-size:21px;font-weight:600;line-height:1.3}
+
+/* слова маамара — золото */
+.msh-quote{display:grid;gap:8px;margin:0;padding:12px 14px;border:1px solid var(--gold-line);border-radius:12px;background:var(--gold-soft)}
+.msh-quote blockquote,.msh-why blockquote{margin:0;font-family:var(--f-he);font-size:22px;line-height:1.55;color:var(--ink);text-align:right}
+.msh-quote figcaption{display:grid;gap:4px}
+.msh-tr{font-size:16px;line-height:1.45;font-style:italic;color:var(--ink-2)}
+.msh-where,.msh-src{margin:0;font-size:13px;line-height:1.4;color:var(--muted)}
+.msh-where .he{font-size:15px}
+a.msh-where{display:inline-flex;align-items:center;gap:4px;justify-self:start;min-height:44px;margin-block:-8px -12px;font-weight:600;color:var(--tchelet);text-decoration:underline;text-underline-offset:3px}
+.msh-src{font-weight:700;color:var(--warm-text)}
+
+/* притча читателя — тхелет */
+.msh-yours{padding:12px 14px;border:1px solid var(--tchelet-line);border-radius:12px;background:var(--tchelet-soft)}
+
+/* действие шага: одна главная кнопка во всю ширину — на телефоне она стоит у низа экрана, пока шаг читают; остальное — ссылками */
+.msh-act{display:grid}
+.msh-act .btn{width:100%;min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font-size:16px}
+.msh-alt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px;margin-block:-8px}
+.msh-more{display:inline-flex;align-items:center;min-height:44px;font-size:14.5px;font-weight:700;color:var(--tchelet);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:640px){
+  .msh-card{overflow:clip}
+  .msh-act{position:sticky;bottom:0;z-index:4;margin:0 -16px -16px;padding:10px 16px calc(10px + var(--sab));border-top:1px solid var(--line);background:var(--surface)}
+  html.tabbed .msh-act{bottom:calc(60px + var(--sab));padding-bottom:10px}
+}
+
+/* выбор профессии */
+.msh-pick{display:grid;gap:12px}
+.msh-tiles{display:grid;grid-template-columns:1fr;gap:8px}
+@media (min-width:420px){.msh-tiles{grid-template-columns:1fr 1fr}}
+.msh-tile{min-height:52px;padding:8px 10px;border:1px solid var(--tchelet-line);border-radius:12px;background:var(--tchelet-bg);color:var(--ink);font:inherit;font-size:16px;font-weight:700;line-height:1.2;cursor:pointer;overflow-wrap:anywhere}
+.msh-tile:hover{border-color:var(--tchelet)}
+.msh-tile[aria-pressed="true"]{border-color:var(--tchelet);background:var(--tchelet-soft);box-shadow:inset 0 0 0 1px var(--tchelet)}
+.msh-other{border:1px solid var(--line);border-radius:12px}
+.msh-other summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:0 14px;font-weight:700;cursor:pointer;list-style:none}
+.msh-other summary::-webkit-details-marker{display:none}
+.msh-other[open] summary span{transform:rotate(180deg)}
+.msh-other>:not(summary){margin:0 14px 12px}
+.msh-own{display:grid;gap:8px}
+.msh-own input{min-height:48px;padding:0 12px;border:1px solid var(--ring);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px;min-width:0}
+.msh-own input[aria-invalid="true"]{border-color:var(--bad)}
+.msh-own .btn{min-height:48px}
+.msh-err{margin:0;font-size:14.5px;line-height:1.45;color:var(--bad);font-weight:600}
+.msh-wait{display:flex;align-items:center;gap:10px;margin:0;min-height:72px;font-size:15px;color:var(--ink-2)}
+.msh-spin{flex:none;width:20px;height:20px;border-radius:50%;border:3px solid var(--tchelet-line);border-top-color:var(--tchelet);animation:msh-spin 1s linear infinite}
+@keyframes msh-spin{to{transform:rotate(360deg)}}
+
+/* «Соедините» и вопрос: варианты — большие кнопки */
+.msh-n{display:grid;gap:4px;padding:12px 14px;border:1px solid var(--gold-line);border-radius:12px;background:var(--gold-soft)}
+.msh-n small{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--warm-text)}
+.msh-n p{margin:0;font-size:17px;line-height:1.45;font-weight:600}
+.msh-ask{margin:0 0 -4px;font-size:14px;font-weight:700;color:var(--tchelet)}
+.msh-opts{display:grid;gap:8px}
+.msh-opt{min-height:52px;padding:10px 14px;border:1px solid var(--tchelet-line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px;line-height:1.4;text-align:start;cursor:pointer;overflow-wrap:break-word}
+.msh-opt:hover{border-color:var(--tchelet)}
+.msh-opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.msh-opt.yes{border-color:var(--ok);background:var(--ok-soft);font-weight:600}
+.msh-opt.off{opacity:.62}
+.msh-opt[aria-disabled="true"]{cursor:default}
+.msh-hint{margin:-4px 0 0;min-height:21px;font-size:14px;color:var(--bad);font-weight:600}
+.msh-ok{margin:0;font-size:15px;font-weight:700;color:var(--ok)}
+.msh-rows{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.msh-rows li{display:grid;gap:5px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+.msh-rows b{font-size:16px;line-height:1.35}
+.msh-row{padding-inline-start:10px;font-size:15px;line-height:1.4}
+.msh-row small{font-size:13px;font-weight:700}
+.msh-row.y{border-inline-start:3px solid var(--tchelet)}
+.msh-row.y small{color:var(--tchelet)}
+.msh-row.m{border-inline-start:3px solid var(--gold)}
+.msh-row.m small{color:var(--warm-text)}
+.msh-why{display:grid;gap:8px;padding:12px 14px;border:1px solid var(--gold-line);border-radius:12px;background:var(--gold-soft)}
+.msh-why p{margin:0;font-size:16px;line-height:1.55}
+
+.msh-credit{margin:10px 2px 0;font-size:12.5px;line-height:1.45;color:var(--muted)}
+
+/* дни игры */
+.msh-days{margin:18px 0 0;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.msh-days summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:0 16px;font-weight:700;cursor:pointer;list-style:none}
+.msh-days summary::-webkit-details-marker{display:none}
+.msh-days[open] summary span{transform:rotate(180deg)}
+.msh-days ol{margin:0;padding:0 8px 8px;list-style:none}
+.msh-days li+li{border-top:1px solid var(--line)}
+.msh-days a{display:grid;grid-template-columns:34px 1fr;align-items:center;gap:10px;min-height:52px;padding:6px 8px;border-radius:10px;color:inherit;text-decoration:none}
+.msh-days a:hover{background:var(--tchelet-soft)}
+.msh-days a[aria-current]{background:var(--gold-soft)}
+.msh-dn{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--gold);color:var(--warm-text);font-weight:700;font-size:14px}
+.msh-dt{display:grid;gap:1px;min-width:0}
+.msh-dt b{font-size:16px;line-height:1.3}
+.msh-dt small{font-size:12.5px;color:var(--muted)}
+
+@media (min-width:700px){
+  .msh-card{padding:22px 24px;gap:14px}
+  .msh-tiles{grid-template-columns:repeat(3,1fr)}
+  .msh-act{justify-items:center}
+  .msh-act .btn{width:auto;min-width:280px}
+  .msh-own{grid-template-columns:1fr auto}
+}
+@media (prefers-reduced-motion:reduce){.msh-spin{animation:none;border-top-color:var(--tchelet-line)}}
+@media print{.msh-steps,.msh-act,.msh-alt,.msh-days,.msh-link,.msh-more,.msh-back{display:none!important}}
+

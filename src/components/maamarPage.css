@@ -22,3 +22,11 @@
 /* область нажатия ≥ 44 px (дизайн-кодекс): номер части в тексте вступления (шрифт меньше, чем у иврита) и «К дню по плану» */
 .mm .mm-own .rm-n::before{inset:-13px -11px}
 .mm .tk-today{display:inline-flex;align-items:center;min-height:44px;padding:0 12px}
+/* игра «Профессиональная притча» к этому дню (MashalPage.tsx): карточка-ссылка под «Я прочитал(а)» */
+.mm .mm-game{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;margin:14px 0 0;padding:12px 14px;border:1px solid var(--tchelet-line);border-radius:14px;background:var(--tchelet-bg);color:inherit;text-decoration:none;text-align:start;font-family:var(--f-body)}
+.mm .mm-game:hover{border-color:var(--tchelet)}
+.mm .mm-game b{font-size:16px;line-height:1.3}
+.mm .mm-game small{grid-column:1;font-size:13.5px;line-height:1.4;color:var(--muted)}
+.mm .mm-game span{grid-row:1 / span 2;grid-column:2;font-weight:700;color:var(--tchelet);white-space:nowrap}
+/* часть, на которую привела ссылка из игры (#/maamar/<id>/<день>/<часть>) */
+.mm .rm-h.mm-go{background:var(--gold-soft);box-shadow:inset 0 0 0 1px var(--gold-line)}

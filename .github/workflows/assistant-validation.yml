@@ -7,6 +7,7 @@ on:
       - 'src/core/quizGame.ts'
       - 'src/core/speech.ts'
       - 'src/core/tanakhNarration.ts'
+      - 'src/core/mashalRules.ts'
       - 'scripts/check-tts.ts'
       - '.github/workflows/assistant-validation.yml'
 
