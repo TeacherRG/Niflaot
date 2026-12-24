@@ -159,7 +159,7 @@
   "shchem": {"n": "Schechem", "d": "Eine Stadt im Bergland Efrajims, zwischen den Bergen Ewal und Gerisim. Dort wurden die Gebeine Josefs begraben (24,32), und dort schloss Jehoschua mit dem Volk einen Bund (24,25); eine der Zufluchtsstädte (20,7)."},
   "beer-sheva": {"n": "Be’er-Scheva"},
   "shilo": {"n": "Schilo", "d": "Eine Stadt im Erbe Efrajims, wo Jehoschua das Zelt der Begegnung aufstellte (18,1). Dort wurde das Los für die sieben Stämme geworfen; der Mischkan stand 369 Jahre in Schilo (Sewachim 118b)."},
-  "tzor": {"n": "Zor"},
+  "tzor": {"n": "Zor", "d": "Eine reiche Stadt an der Küste des Meeres, nördlich des Landes Israel; die Grenze von Aschers Erbteil reichte „bis zur befestigten Stadt Zor“ (Jehoschua 19,29). Die „Tochter Zor“ kommt mit einer Gabe (Tehillim 45,13): nach Mezudat David ist das die Gemeinde von Zor – die Reichsten und Angesehensten unter den Völkern."},
   "beit-lechem": {"n": "Bet-Lechem"},
   "shomron": {"n": "Schomron"},
   "dameshek": {"n": "Damaskus"},
@@ -237,5 +237,6 @@
   "sinai": {"n": "Sinai", "d": "Der Berg in der Wüste, auf dem Israel die Tora gegeben wurde (Schemot 19–20). Im Lied Deworas „zerflossen“ die Berge vor dem Ewigen – „dieser Sinai“ (5,5); Mezudat David: Wie der ganze Berg Sinai bebte, so bebten alle aus Furcht vor dem Ewigen, der für Israel kämpft."},
   "machir": {"n": "Machir", "d": "Der Erstgeborene Menasches und Vater Gilads; seine Nachkommen erhielten Gilad und Baschan jenseits des Jarden (Jehoschua 17,1). Im Lied Deworas „zogen aus Machir Gesetzgeber hinab“ (5,14) – nach Mezudat David zogen die Fürsten von den Söhnen Machirs in den Krieg gegen Sisra."},
   "meroz": {"n": "Meros", "d": "Ein Ort nahe am Schlachtfeld des Krieges gegen Sisra: Seine Bewohner kamen Israel nicht zu Hilfe, und im Lied Deworas werden sie verflucht (5,23). Mezudat David: ein Ort, der Meros heißt. Raschi (Moed Katan 16a): Manche sagen, es war ein Stern, andere – ein angesehener Mann; er war nahe am Ort des Krieges und kam nicht. Wo Meros lag, ist nicht bekannt."},
-  "ofir": {"n": "Ofir", "d": "Ein Land, aus dem man Gold brachte (Melachim I 9,28); „Gold von Ofir“ ist das beste Gold (Tehillim 45,10). Raschi: Schmuck aus Gold, das aus Ofir kommt. Wo dieses Land lag, ist nicht sicher bekannt."}
+  "ofir": {"n": "Ofir", "d": "Ein Land, aus dem man Gold brachte (Melachim I 9,28); „Gold von Ofir“ ist das beste Gold (Tehillim 45,10). Raschi: Schmuck aus Gold, das aus Ofir kommt. Wo dieses Land lag, ist nicht sicher bekannt."},
+  "midyan": {"n": "Midjan", "d": "Ein Volk, Nachkommen Midjans, des Sohnes von Awraham und Ketura (Bereschit 25,2). In den Tagen Mosches kämpfte Israel gegen Midjan (Bamidbar 31); Jehoschua erwähnt seine Fürsten (13,21). Nach vierzig Jahren Ruhe gab der Ewige Israel sieben Jahre lang in die Hand Midjans (6,1): Zusammen mit Amalek und den Söhnen des Ostens vernichteten sie den Ertrag des Landes bis nach Asa hin."}
 }

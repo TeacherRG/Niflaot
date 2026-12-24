@@ -159,7 +159,7 @@
   "shchem": {"n": "Shechem", "d": "A city in the hill country of Ephraim, between Mount Ebal and Mount Gerizim. Yosef's bones were buried there (24:32), and there Joshua made a covenant with the people (24:25); one of the cities of refuge (20:7)."},
   "beer-sheva": {"n": "Beersheba"},
   "shilo": {"n": "Shiloh", "d": "A town in Ephraim's portion where Joshua set up the Tent of Meeting (18:1). The lots for the seven tribes were cast there; the Mishkan stood at Shiloh for 369 years (Zevachim 118b)."},
-  "tzor": {"n": "Tyre"},
+  "tzor": {"n": "Tyre", "d": "A wealthy city on the seacoast, north of the Land of Israel; the boundary of Asher's portion reached “the fortified city of Tyre” (Joshua 19:29). The “Tyrian lass” comes with gifts (Psalms 45:13): according to Metzudat David, this is the community of Tyre — the wealthiest and most distinguished of the peoples."},
   "beit-lechem": {"n": "Bethlehem"},
   "shomron": {"n": "Samaria"},
   "dameshek": {"n": "Damascus"},
@@ -237,5 +237,6 @@
   "sinai": {"n": "Sinai", "d": "The mountain in the wilderness on which the Torah was given to Israel (Exodus 19–20). In the Song of Deborah the mountains quaked before the L-rd — “Him of Sinai” (5:5); Metzudat David: as the whole of Mount Sinai trembled, so did all tremble for fear of the L-rd, who fights for Israel."},
   "machir": {"n": "Machir", "d": "The first-born of Manasseh and father of Gilead; his descendants received Gilead and Bashan across the Jordan (Joshua 17:1). In the Song of Deborah “from Machir came down leaders” (5:14) — according to Metzudat David, the chiefs of the sons of Machir went down to the war against Sisera."},
   "meroz": {"n": "Meroz", "d": "A place near the battlefield of the war against Sisera: its inhabitants did not come to the aid of Israel, and in the Song of Deborah they are cursed (5:23). Metzudat David: a place called Meroz. Rashi (Moed Katan 16a): some say it was a star, others — an important man; he was near the place of the war and did not come. Where Meroz was is not known."},
-  "ofir": {"n": "Ophir", "d": "A land from which gold was brought (I Kings 9:28); “gold of Ophir” is the finest gold (Psalms 45:10). Rashi: ornaments of gold that comes from Ophir. Where this land lay is not known for certain."}
+  "ofir": {"n": "Ophir", "d": "A land from which gold was brought (I Kings 9:28); “gold of Ophir” is the finest gold (Psalms 45:10). Rashi: ornaments of gold that comes from Ophir. Where this land lay is not known for certain."},
+  "midyan": {"n": "Midian", "d": "A people descended from Midian, son of Avraham and Keturah (Genesis 25:2). In the days of Moshe Israel fought Midian (Numbers 31); Joshua mentions its chiefs (13:21). After forty years of quiet the L-rd delivered Israel into the hands of Midian for seven years (6:1): together with Amalek and the Kedemites they destroyed the produce of the land all the way to Azzah."}
 }
