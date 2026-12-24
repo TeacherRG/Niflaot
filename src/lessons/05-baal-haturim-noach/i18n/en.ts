@@ -88,7 +88,7 @@ const en: LessonText = {
     'היין': 'hayayin',
     'יהיה': 'yihyeh',
     'שפה': 'safah',
-    'אחת': 'achat',
+    'אחת': 'echat',
     'שרה': 'Sarah',
   },
   riddles: [
@@ -348,7 +348,7 @@ const en: LessonText = {
       ],
       reveal: {
         h: 'The holy language and Sarah the prophetess',
-        p: '“Safah achat” is 794, and with the kolel 795, like “lashon ha-kodesh”, the holy language: before the tower everyone spoke the holy language. The name “Sarah” in atbash becomes “bgtz” — 95, like “Yiskah”: the Sages say that Yiskah is Sarah.',
+        p: '“Safah echat” is 794, and with the kolel 795, like “lashon ha-kodesh”, the holy language: before the tower everyone spoke the holy language. The name “Sarah” in atbash becomes “bgtz” — 95, like “Yiskah”: the Sages say that Yiskah is Sarah.',
       },
       lessons: [
         {

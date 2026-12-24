@@ -40,7 +40,7 @@ const de: LessonText = {
     'ראובן בכרי אתה': '„Reuwen, du bist mein Erstgeborener“',
     'שכם': '„Schechem“ — „Anteil“ (und die Stadt Schechem)',
     'אחד': '„einen“',
-    'שכם אחד': '„einen Anteil“ („Schechem echad“)',
+    'שכם אחד': '„einen Anteil“ („Schechem achad“)',
     'ואני נתתי לך שכם אחד על אחיך': '„und ich gebe dir einen Anteil mehr als deinen Brüdern“',
     'בחלק בכורה': '„im Anteil der Erstgeburt“',
     'חלק אחד': '„ein Anteil“',
@@ -107,7 +107,7 @@ const de: LessonText = {
     'ידך': 'jadecha',
     'ראובן': 'Reuwen',
     'שכם': 'schechem',
-    'אחד': 'echad',
+    'אחד': 'achad',
     'ושמעו': 'weschim’u',
     'בני': 'bnej',
     'יעקב': 'Jaakow',
@@ -195,7 +195,7 @@ const de: LessonText = {
       ],
       reveal: {
         h: 'Die Erstgeburt ging an Josef',
-        p: '„Reuwen“ = 259 = „lo bechor“, „kein Erstgeborener“, und „Schechem echad“ = 373 = „bechelek bechora“, „im Anteil der Erstgeburt“: Der doppelte Anteil des Erstgeborenen ging an Josef — seine Söhne wurden zwei Stämme. Und der Name Josef selbst, mit vollen Buchstaben geschrieben, = 233 = „Bechora“, „die Erstgeburt“.',
+        p: '„Reuwen“ = 259 = „lo bechor“, „kein Erstgeborener“, und „Schechem achad“ = 373 = „bechelek bechora“, „im Anteil der Erstgeburt“: Der doppelte Anteil des Erstgeborenen ging an Josef — seine Söhne wurden zwei Stämme. Und der Name Josef selbst, mit vollen Buchstaben geschrieben, = 233 = „Bechora“, „die Erstgeburt“.',
       },
       lessons: [
         {

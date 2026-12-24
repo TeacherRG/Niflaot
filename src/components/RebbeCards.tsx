@@ -1,6 +1,6 @@
 import { useI18n } from '../i18n';
 import type { Lesson, RebbeCard, RebbeCardText, RebbeCardsData, RebbeCardsText } from '../lessons/types';
-import { displayNames } from '../core/names';
+import { cardHe } from '../core/cardNikud';
 import { cardsOnly } from '../lessons';
 import { formatTime } from '../core/format';
 import { SOURCES, sourceLabel, translation } from '../sources';
@@ -15,7 +15,7 @@ import { cardRef } from '../core/cardRef';
  */
 
 /** One pair explained: the verse (whole, with translation), the Rebbe's explanation, the practical lesson, where to learn it. */
-export function CardInfo({ item, text, n }: { item: RebbeCard; text: RebbeCardText; n: number }) {
+export function CardInfo({ item, text, n, slug }: { item: RebbeCard; text: RebbeCardText; n: number; slug: string }) {
   const { t, locale } = useI18n();
   const src = SOURCES[item.source];
   const tr = src && translation(src, item.source, locale);
@@ -24,7 +24,7 @@ export function CardInfo({ item, text, n }: { item: RebbeCard; text: RebbeCardTe
       <div className="mi-head">
         <span className="mi-n num">{n}</span>
         <h3>{text.title}</h3>
-        <div className="mi-verse he">{displayNames(item.verse)}</div>
+        <div className="mi-verse he">{cardHe(slug, item.verse)}</div>
         <div className="mi-verse-tr">{text.verse}</div>
       </div>
       {src && (
@@ -57,10 +57,10 @@ export function CardInfo({ item, text, n }: { item: RebbeCard; text: RebbeCardTe
 }
 
 /** The face of a card: the Torah words with a translation, or the Rebbe's explanation in one line. */
-function Face({ card, item, text }: { card: Card; item: RebbeCard; text: RebbeCardText }) {
+function Face({ card, item, text, slug }: { card: Card; item: RebbeCard; text: RebbeCardText; slug: string }) {
   return card.a ? (
     <span className="mc-words">
-      <span className="mc-verse he">{displayNames(item.verse)}</span>
+      <span className="mc-verse he">{cardHe(slug, item.verse)}</span>
       <span className="mc-tr">{text.verse}</span>
     </span>
   ) : (
@@ -93,7 +93,7 @@ export function RebbeCards({ lesson, cards: data, text }: { lesson: Lesson; card
             <span key={String(a)} className="mc mc-sample">
               <span className="mc-in">
                 <span className="mc-face">
-                  <Face card={{ p: 0, a }} item={data.items[0]} text={text.items[0]} />
+                  <Face card={{ p: 0, a }} item={data.items[0]} text={text.items[0]} slug={lesson.slug} />
                 </span>
               </span>
             </span>
@@ -168,7 +168,7 @@ export function RebbeCards({ lesson, cards: data, text }: { lesson: Lesson; card
         <>
           <div className="memo-study">
             {data.items.map((it, k) => (
-              <CardInfo key={k} item={it} text={text.items[k]} n={k + 1} />
+              <CardInfo key={k} item={it} text={text.items[k]} n={k + 1} slug={lesson.slug} />
             ))}
           </div>
           <div className="memo-links">
@@ -206,7 +206,7 @@ export function RebbeCards({ lesson, cards: data, text }: { lesson: Lesson; card
                   aria-label={
                     isOpen
                       ? c.a
-                        ? t('cards.cardVerse', { words: `${displayNames(item.verse)} — ${tx.verse}` })
+                        ? t('cards.cardVerse', { words: `${cardHe(lesson.slug, item.verse)} — ${tx.verse}` })
                         : t('cards.cardExpl', { text: tx.card })
                       : t('memo.closed')
                   }
@@ -216,7 +216,7 @@ export function RebbeCards({ lesson, cards: data, text }: { lesson: Lesson; card
                       <span>✦</span>
                     </span>
                     <span className="mc-face" aria-hidden="true">
-                      <Face card={c} item={item} text={tx} />
+                      <Face card={c} item={item} text={tx} slug={lesson.slug} />
                     </span>
                   </span>
                 </button>
@@ -235,7 +235,7 @@ export function RebbeCards({ lesson, cards: data, text }: { lesson: Lesson; card
             <ul>
               {pairs.map((p) => (
                 <li key={p}>
-                  <span className="rc-review-he he">{displayNames(data.items[p].verse)}</span>
+                  <span className="rc-review-he he">{cardHe(lesson.slug, data.items[p].verse)}</span>
                   <span>
                     <b>{text.items[p].title}.</b> <HebrewRuns text={text.items[p].horaah} />
                   </span>
@@ -266,7 +266,7 @@ export function RebbeCards({ lesson, cards: data, text }: { lesson: Lesson; card
       <Sheet open={shown !== null} onClose={closeInfo} title={t('memo.found')} closeLabel={t('menu.close')}>
         {shown !== null && (
           <>
-            <CardInfo item={data.items[shown]} text={text.items[shown]} n={shown + 1} />
+            <CardInfo item={data.items[shown]} text={text.items[shown]} n={shown + 1} slug={lesson.slug} />
             <button className="btn memo-next" data-autofocus onClick={closeInfo}>
               {found.length === pairs.length ? t('memo.finish') : t('memo.next')} →
             </button>

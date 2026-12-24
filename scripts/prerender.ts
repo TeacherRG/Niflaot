@@ -48,6 +48,8 @@ import { NUMS, collectFacts, factQ } from '../src/core/facts';
 import { MSG_LOCALES, schedule } from '../src/core/dailyMessage';
 import { fastsAhead } from '../src/core/fastDays';
 import { displayNames } from '../src/core/names';
+import { cardHe, withVerses } from '../src/core/cardNikud';
+import { vocSide } from '../src/core/factNikud';
 import { buildTags } from '../src/core/tags';
 import ru from '../src/i18n/locales/ru';
 import en from '../src/i18n/locales/en';
@@ -473,7 +475,7 @@ ${tx.riddles
   .map(
     (r, ri) => {
       const quotes = sectionQuotes(l.riddles[ri], r);
-      return `<section><h2>${esc(plain(r.title))}</h2><p>${esc(plain(r.cond))}</p>${r.lessons
+      return `<section><h2>${esc(plain(r.title))}</h2><p>${esc(plain(withVerses(l.slug, r.cond)))}</p>${r.lessons
       .map((s, k) => `<h3>${esc(plain(s.h))}</h3>${quotes.lessons[k]
         .map((q) => {
           const v = quoteView(q, lang);
@@ -487,7 +489,7 @@ ${tx.riddles
 ${(tx.cards?.items ?? [])
   .map(
     (c, k) =>
-      `<section><h2>${esc(plain(c.title))}</h2><p class="he">${esc(displayNames(l.cards!.items[k].verse))}</p><p>${esc(plain(c.verse))}</p><p>${esc(plain(c.explain))}</p><p>${esc(plain(c.horaah))}</p></section>`,
+      `<section><h2>${esc(plain(c.title))}</h2><p class="he">${esc(cardHe(l.slug, l.cards!.items[k].verse))}</p><p>${esc(plain(c.verse))}</p><p>${esc(plain(c.explain))}</p><p>${esc(plain(c.horaah))}</p></section>`,
   )
   .join('\n')}
 <p>${esc(plain(tx.practice))}</p></article>
@@ -596,7 +598,7 @@ function factsPage(lang: 'ru' | 'en' | 'de', ui: Ui): Page {
   const root = lang === 'ru' ? '../' : '../../';
   const url = `${SITE_URL}${staticPath('facts', lang)}`;
   const facts = collectFacts(LESSONS);
-  const he = (w: string) => `<span class="he">${esc(displayNames(w))}</span>`;
+  const he = (w: string) => `<span class="he">${esc(vocSide(w))}</span>`;
   const item = (f: (typeof facts)[number]) => {
     const tx = f.lesson.texts[lang] ?? f.lesson.texts.ru!;
     const gl = (w: string) => w.split(' + ').map((x) => tx.glossary[x]).filter(Boolean).join(' + ');
@@ -1952,7 +1954,7 @@ for (const x of READING_TEXTS) {
     ...readWordUnits(dict, 'ru'),
     ...tanakhUnits(dict),
   ].flatMap((u) => u.items);
-  for (const w of torahWords(LESSONS, 'ru')) items.push({ key: w.key, he: w.he, tr: w.tr });
+  for (const w of torahWords(LESSONS, 'ru')) items.push({ key: w.key, he: w.he, say: w.say, tr: w.tr });
   for (const x of alefBet('ru')) items.push({ key: x.key, he: x.he, tr: x.name });
   const files = new Map<string, Map<string, string>>();
   for (const it of items) {

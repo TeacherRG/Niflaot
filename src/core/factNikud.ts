@@ -34,6 +34,9 @@ export const voc = (he: string) => {
   return v ? names(v) : displayNames(he);
 };
 
+/** A side of an equality with vowels — word by word where it is a sum of two: «זנב + תאוה». */
+export const vocSide = (side: string) => side.split(' + ').map(voc).join(' + ');
+
 /** Hebrew inside a sentence of the card («Слово ויתנכר = 686…»): a known phrase or word gets its vowels. */
 export const vocText = (s: string) =>
   s.replace(/[א-ת]+(?:[ ־][א-ת]+)*/g, (run) => (MAP[run] ? voc(run) : run.split(' ').map((w) => (MAP[w] ? voc(w) : w)).join(' ')));

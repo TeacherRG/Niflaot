@@ -3,6 +3,7 @@ import { useI18n } from '../i18n';
 import type { Lesson, MemoData, MemoItem, MemoItemText } from '../lessons/types';
 import { gematriaLines, lettersLine, memoHasColor, memoImages } from '../core/memo';
 import { displayNames } from '../core/names';
+import { cardHe } from '../core/cardNikud';
 import { SITE_HOST } from '../core/site';
 import { Icon } from './ui';
 import { PrintMasthead } from './PrintBrand';
@@ -36,9 +37,11 @@ function CardPage({ title, children }: { title: string; children: React.ReactNod
  * picture), the Torah words; then run-in paragraphs: the commentary (Hebrew and its translation), «Знаете ли вы?», the
  * numbers, «Чему это учит?». Fits a column of half the page; never cut between columns or pages.
  */
-function PrintPair({ item, text, n, img, caption }: { item: MemoItem; text: MemoItemText; n: number; img?: string; caption: boolean }) {
+function PrintPair({ item, text, n, img, caption, slug }: { item: MemoItem; text: MemoItemText; n: number; img?: string; caption: boolean; slug: string }) {
   const { t, locale } = useI18n();
   const src = SOURCES[item.source];
+  // слова Торы пары и стороны её равенств — с огласовками урока; слова комментатора — как в издании
+  const he = (s: string) => cardHe(slug, s);
   return (
     <div className="pp">
       <div className="pp-top">
@@ -49,7 +52,7 @@ function PrintPair({ item, text, n, img, caption }: { item: MemoItem; text: Memo
             {text.title}
           </h3>
           {caption && <div className="pp-cap">{text.caption}</div>}
-          <div className="pp-verse he">{displayNames(item.verse)}</div>
+          <div className="pp-verse he">{he(item.verse)}</div>
           <div className="pp-verse-tr">{text.verse}</div>
         </div>
       </div>
@@ -70,7 +73,7 @@ function PrintPair({ item, text, n, img, caption }: { item: MemoItem; text: Memo
           <b className="pp-k">{t('memo.gematria')}</b>
           {item.gematria.map((g, k) => (
             <div key={k}>
-              {gematriaLines(g).map((l, j) => (
+              {gematriaLines(g, he).map((l, j) => (
                 <div key={j} className="pp-eq">
                   <HebrewRuns text={l} />
                 </div>
@@ -92,7 +95,7 @@ function PrintPair({ item, text, n, img, caption }: { item: MemoItem; text: Memo
               <span className="pp-kind">
                 <HebrewRuns text={t(`memo.kind.${l.kind}`)} />
               </span>{' '}
-              <HebrewRuns text={lettersLine(l)} />
+              <HebrewRuns text={lettersLine(l, he)} />
             </div>
           ))}
         </div>
@@ -198,7 +201,7 @@ export function PrintMemo({ lesson, memo }: { lesson: Lesson; memo: MemoData }) 
             <h2>{t('memo.explanations')}</h2>
             <div className="pm-cols">
               {memo.items.map((it, k) => (
-                <PrintPair key={k} item={it} text={mt.items[k]} n={k + 1} img={images[k]} caption={opt.cards} />
+                <PrintPair key={k} item={it} text={mt.items[k]} n={k + 1} img={images[k]} caption={opt.cards} slug={lesson.slug} />
               ))}
             </div>
           </section>
@@ -236,7 +239,7 @@ export function PrintMemo({ lesson, memo }: { lesson: Lesson; memo: MemoData }) 
             <section key={k} className="pm-color">
               <img src={line[k]} alt={mt.items[k].caption} />
               <p>
-                {k + 1}. {mt.items[k].title} — <span className="he">{displayNames(it.verse)}</span>
+                {k + 1}. {mt.items[k].title} — <span className="he">{cardHe(lesson.slug, it.verse)}</span>
               </p>
             </section>
           ))}
