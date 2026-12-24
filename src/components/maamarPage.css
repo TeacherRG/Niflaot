@@ -39,3 +39,42 @@
 html.rm-focus .mm .mm-hint{display:none}
 /* подпись слайда переносится только между «слайд 1 из 3» и «части א–ב» */
 .mm .rm-cap b,.mm .rm-cap .mm-cap-p{white-space:nowrap}
+/* перевод рядом с текстом (владелец, 24.12.2026: «сделай параллельный перевод в столбик маамара»): слева перевод, справа
+   иврит — часть к части, как стих и перевод у Пророков; размеры постоянные (длинная проза — один кегль на всю страницу).
+   Переключатель над текстом — «Иврит и перевод · Иврит · Перевод». */
+/* переключатель — в строке инструментов текста, перед «На весь экран»; в режиме «на весь экран» (телефон боком) строка
+   инструментов разобрана (display:contents) и скрыта — переключатель остаётся первой строкой текста */
+.mm .rm-tools{align-items:center}
+.mm .mm-view{margin:0;font-family:var(--f-body)}
+.mm .mm-view button{flex:1 1 auto;white-space:nowrap}
+html.rm-focus .mm .rm-split:not(.solo) .rm-tools>.mm-view{display:flex;margin:0 0 6px}
+/* черта между столбцами — посередине промежутка: иврит по ширине её не касается */
+.mm .rm-h.mm-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;align-items:start;direction:ltr}
+.mm .mm-col-l{min-width:0;padding-inline-end:12px;margin-inline-end:-12px;border-inline-end:1px solid var(--line);font-family:var(--f-body);font-size:16px;line-height:1.55;color:var(--ink-2);text-align:left;overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
+.mm .mm-col-l p{margin:0 0 .6em}
+.mm .mm-col-l p:last-child,.mm .mm-col-he p.he:last-child{margin-bottom:0}
+.mm .mm-col-he{min-width:0}
+/* номер части в столбце иврита: на телефоне шрифт меньше — область нажатия всё равно ≥ 44 px (дизайн-кодекс) */
+.mm .mm-cols .rm-n::before{inset:-13px -11px}
+/* только перевод: как вступление проекта — обычный текст слева направо */
+.mm .mm-tr p{hyphens:auto;-webkit-hyphens:auto}
+@media (max-width:640px){
+  /* телефон: столбцы узкие — отступы части меньше, иврит по правому краю (в 2–3 слова на строку выключка по ширине рвёт строку) */
+  .mm .rm-h.mm-cols{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:14px;padding-inline:4px;margin-inline:-4px}
+  .mm .mm-col-l{padding-inline-end:7px;margin-inline-end:-7px;font-size:14px;line-height:1.5}
+  .mm .mm-col-he p.he{font-size:19px;line-height:1.65;text-align:right}
+  .mm .mm-view{width:100%}
+  .mm .mm-view button{padding-inline:8px}
+}
+/* телефон боком и «на весь экран»: текст — в узкой колонке рядом со слайдом */
+@media (orientation:landscape) and (max-height:500px){
+  .mm .rm-h.mm-cols{column-gap:14px}
+  .mm .mm-col-l{padding-inline-end:7px;margin-inline-end:-7px;font-size:13.5px;line-height:1.45}
+  .mm .mm-col-he p.he{font-size:17px;line-height:1.6;text-align:right}
+  html.rm-focus .mm .mm-view button{min-height:36px;padding-block:4px}
+}
+@media print{
+  .mm .rm-h.mm-cols{break-inside:auto}
+  .mm .mm-col-l{font-size:10.5pt;line-height:1.4}
+  .mm .mm-col-he p.he{font-size:13pt;line-height:1.5}
+}

@@ -6,8 +6,24 @@ import { civilDate, jewishDate } from '../core/hebrewDate';
 import { localToday } from '../core/tanakh';
 import { setOtherPage } from '../core/assistant';
 import { heNum, slideSrc, type Slide } from '../core/rambam';
-import { dateOfDay, dayOn, doneKey, loadMaamarSlides, loadMaamarText, slidesDir, useMaamarDone, type MaamarText } from '../core/maamar';
-import { currentMaamar, maamarById, maamarLang, type Maamar, type MaamarDay } from '../maamarim';
+import {
+  dateOfDay,
+  dayOn,
+  doneKey,
+  loadMaamarSlides,
+  loadMaamarText,
+  loadMaamarTr,
+  MAAMAR_VIEWS,
+  readMaamarView,
+  saveMaamarView,
+  slidesDir,
+  useMaamarDone,
+  type MaamarText,
+  type MaamarTr,
+  type MaamarView,
+} from '../core/maamar';
+import { currentMaamar, maamarById, maamarLang, maamarTr, type Maamar, type MaamarDay } from '../maamarim';
+import { useHebrewOnlyOk } from '../core/hebrewOnly';
 import { useFocus, useSlideSync } from './slideSync';
 import './maamarPage.css';
 
@@ -26,6 +42,10 @@ function dayKind(d: MaamarDay, t: ReturnType<typeof useI18n>['t']) {
  * (owner, 24.12.2026: «перевод есть только для первых двух букв — почему дальше нет?» — «1 / 3 · часть א–ב» read as «only these»).
  * `part` (`#/maamar/<id>/<day>/<part>`) — a part of the day's text the reader was sent to (the game «Профессиональная притча»,
  * MashalPage.tsx, links to the words its question stands on): the page scrolls to it and marks it.
+ * A day with a translation (src/maamarim: `tr`; the owner's working translation into Russian, 24.12.2026: «сделай параллельный
+ * перевод в столбик») shows it beside the text, part by part — the translation on the left, the Hebrew on the right, as on
+ * the Prophets' page; a switch above the text leaves only the Hebrew or only the translation (`niflaot:maamar-view`, this
+ * device). One who doesn't read Hebrew yet (src/core/hebrewOnly.ts) gets the translation alone until he chooses otherwise.
  */
 export function MaamarPage({ id, day: asked, part }: { id?: string; day?: number; part?: number }) {
   const { t, locale, ui } = useI18n();
@@ -38,6 +58,11 @@ export function MaamarPage({ id, day: asked, part }: { id?: string; day?: number
   const meta = m.days[day - 1];
   const [text, setText] = useState<MaamarText | null | undefined>(undefined);
   const [slides, setSlides] = useState<Slide[] | null>(null);
+  // the translation of the day's Hebrew text, where the maamar has one in the reader's language (the introduction is the project's own text)
+  const trLang = meta.kind === 'intro' ? null : maamarTr(m, locale);
+  const [tr, setTr] = useState<MaamarTr | null>(null);
+  const [chosen, setChosen] = useState<MaamarView | null>(readMaamarView);
+  const heOk = useHebrewOnlyOk();
   const [done, mark] = useMaamarDone();
   const focus = useFocus();
   const { active, lit, textBox, track, aside, goSlide, onTrack, openUnit } = useSlideSync(slides, `${m.id}:${day}`);
@@ -46,12 +71,14 @@ export function MaamarPage({ id, day: asked, part }: { id?: string; day?: number
     let live = true;
     setText(undefined);
     setSlides(null);
+    setTr(null);
     loadMaamarText(m.id, day, lang).then((x) => live && setText(x));
     loadMaamarSlides(m.id, day).then((x) => live && setSlides(x));
+    if (trLang) loadMaamarTr(m.id, day, trLang).then((x) => live && setTr(x));
     return () => {
       live = false;
     };
-  }, [m.id, day, lang]);
+  }, [m.id, day, lang, trLang]);
 
   // the part the address names: once the text (and then the slides) is on screen, it comes under the slide — or to the top of the text column
   useEffect(() => {
@@ -84,10 +111,14 @@ export function MaamarPage({ id, day: asked, part }: { id?: string; day?: number
       context: () =>
         `Page: «${m.title.en}» — ${m.said.en}; day ${day} of ${total}: ${kindEn} — ${meta.title.en}. ${text.lang === 'he' ? `Hebrew text (${text.where}).` : "The project's own introduction."}\n\n` +
         text.sections.map((s) => `${s.letter}. ${s.title ? s.title + '\n' : ''}${s.paras.join('\n')}`).join('\n\n') +
+        (text.lang === 'he' && tr
+          ? `\n\nA working translation of it (${tr.lang}), part by part — the Hebrew is the text, the translation only helps to follow it:\n` +
+            text.sections.map((s) => `${s.letter}. ${(tr.parts[s.n] ?? []).join(' ')}`).join('\n')
+          : '') +
         (slides ? `\n\nThe slides explaining it:\n${slides.map((s) => `[${s.hl ? s.hl.join('–') : '—'}] ${s.title}: ${s.text}`).join('\n')}` : ''),
     });
     return () => setOtherPage(null);
-  }, [text, slides, day]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [text, slides, tr, day]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const imgOf = (img: string) => slideSrc(slidesDir(m.id, day), img);
   const unit = (hl: [number, number]) => (hl[0] === hl[1] ? heNum(hl[0]) : `${heNum(hl[0])}–${heNum(hl[1])}`);
@@ -103,6 +134,13 @@ export function MaamarPage({ id, day: asked, part }: { id?: string; day?: number
   const isDone = (n: number) => (done[doneKey(m.id, n)] ?? 0) > 0;
   const href = (n: number) => `#/maamar/${m.id}/${n}`;
   const he = text?.lang === 'he';
+  // how the text is shown: with a translation — the reader's choice (side by side until he chose; one who doesn't read Hebrew — the translation)
+  const hasTr = he && !!tr;
+  const view: MaamarView = !hasTr ? 'he' : (chosen ?? (heOk ? 'cols' : 'tr'));
+  const pick = (v: MaamarView) => {
+    setChosen(v);
+    saveMaamarView(v);
+  };
 
   return (
     <>
@@ -202,6 +240,15 @@ export function MaamarPage({ id, day: asked, part }: { id?: string; day?: number
                   <span className="rm-where he" lang="he">
                     {text.where}
                   </span>
+                  {hasTr && (
+                    <div className="tk-mode mm-view" role="group" aria-label={t('maamar.view')}>
+                      {MAAMAR_VIEWS.map((v) => (
+                        <button key={v} type="button" className={view === v ? 'on' : undefined} aria-pressed={view === v} onClick={() => pick(v)}>
+                          {t(`maamar.view.${v}`)}
+                        </button>
+                      ))}
+                    </div>
+                  )}
                   {slides && (
                     <button type="button" className="rm-focus-btn" onClick={focus.toggle} aria-pressed={focus.on} title={focus.on ? t('rm.focusExit') : t('rm.focus')}>
                       <span aria-hidden="true">{focus.on ? '✕' : '⛶'}</span>
@@ -214,6 +261,28 @@ export function MaamarPage({ id, day: asked, part }: { id?: string; day?: number
                   // where the text passes to the next slide of the explanation, a line says so and opens it
                   const k = slideOfPart(s.n);
                   const next = k > 0 && (i === 0 || slideOfPart(text.sections[i - 1].n) !== k) ? slides![k] : null;
+                  // this part's translation; a part without one is shown as the text alone
+                  const ru = hasTr ? tr!.parts[s.n] : undefined;
+                  const mode: MaamarView = ru ? view : 'he';
+                  const state = `${on ? ' on' : ''}${s.n === part ? ' mm-go' : ''}`;
+                  const num = (
+                    <>
+                      <button type="button" className="rm-n" onClick={() => openUnit(s.n)} aria-label={t('maamar.partN', { n: s.letter })}>
+                        {s.letter}
+                      </button>{' '}
+                    </>
+                  );
+                  const own = (
+                    <>
+                      {s.title && <h2 className={he ? 'sc-title he' : 'sc-title'}>{s.title}</h2>}
+                      {s.paras.map((p, i) => (
+                        <p key={i} className={he ? 'he' : undefined}>
+                          {i === 0 && num}
+                          {p}
+                        </p>
+                      ))}
+                    </>
+                  );
                   return (
                     <Fragment key={s.n}>
                       {next?.hl && (
@@ -231,25 +300,39 @@ export function MaamarPage({ id, day: asked, part }: { id?: string; day?: number
                           </span>
                         </button>
                       )}
-                    <div className={`rm-h sc-sec${on ? ' on' : ''}${he ? '' : ' mm-own'}${s.n === part ? ' mm-go' : ''}`} data-h={s.n} lang={text.lang} dir={he ? 'rtl' : 'ltr'}>
-                      {s.title && <h2 className={he ? 'sc-title he' : 'sc-title'}>{s.title}</h2>}
-                      {s.paras.map((p, i) => (
-                        <p key={i} className={he ? 'he' : undefined}>
-                          {i === 0 && (
-                            <>
-                              <button type="button" className="rm-n" onClick={() => openUnit(s.n)} aria-label={t('maamar.partN', { n: s.letter })}>
-                                {s.letter}
-                              </button>{' '}
-                            </>
-                          )}
-                          {p}
-                        </p>
-                      ))}
-                    </div>
+                      {mode === 'cols' ? (
+                        // side by side: the translation on the left, the Hebrew on the right — whatever the direction of the interface
+                        <div className={`rm-h sc-sec mm-cols${state}`} data-h={s.n}>
+                          <div className="mm-col-l" lang={tr!.lang} dir="ltr">
+                            {ru!.map((p, i) => (
+                              <p key={i}>{p}</p>
+                            ))}
+                          </div>
+                          <div className="mm-col-he" lang="he" dir="rtl">
+                            {own}
+                          </div>
+                        </div>
+                      ) : mode === 'tr' ? (
+                        <div className={`rm-h sc-sec mm-own mm-tr${state}`} data-h={s.n} lang={tr!.lang} dir="ltr">
+                          {ru!.map((p, i) => (
+                            <p key={i}>
+                              {i === 0 && num}
+                              {p}
+                            </p>
+                          ))}
+                        </div>
+                      ) : (
+                        <div className={`rm-h sc-sec${he ? '' : ' mm-own'}${state}`} data-h={s.n} lang={text.lang} dir={he ? 'rtl' : 'ltr'}>
+                          {own}
+                        </div>
+                      )}
                     </Fragment>
                   );
                 })}
-                <p className="rm-credit">{t(text.src === 'rebbe' ? 'maamar.credit.rebbe' : text.src === 'ryz' ? 'maamar.credit.ryz' : 'maamar.credit.intro')}</p>
+                <p className="rm-credit">
+                  {t(text.src === 'rebbe' ? 'maamar.credit.rebbe' : text.src === 'ryz' ? 'maamar.credit.ryz' : 'maamar.credit.intro')}
+                  {hasTr && ` ${t('maamar.tr.credit')}`}
+                </p>
                 <label className="tk-done rm-done">
                   <input type="checkbox" checked={isDone(day)} onChange={(e) => mark(m.id, day, e.target.checked)} />
                   <span>{t('maamar.done')}</span>

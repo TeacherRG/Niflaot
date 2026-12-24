@@ -2,10 +2,13 @@
  * «Маамар — глава в день» (src/maamarim, src/core/maamar.ts, scripts/fetch-maamar.py): every day of every maamar has its text;
  * the Hebrew is Hebrew, the project's introduction is there in ru / en / de with the same parts; the slides of a day (if any)
  * have their images, a title and a text, point inside the day's parts and leave no part without a slide; the plan of days.
+ * A maamar with a translation (`tr` in src/maamarim; public/maamarim/<id>/tr/<lang>/<NN>.json): every day of Hebrew text has
+ * one, part for part; plain text, the Names as the site writes them, no Hebrew but a combination of letters, a length that fits
+ * its part; no translation file without a day.
  * `maamarAhead(today)` — which days from today on have no slides yet (ahead.ts).
  */
-import { existsSync, readFileSync } from 'node:fs';
-import { MAAMARIM, dayFile, type MaamarLang } from '../src/maamarim';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { MAAMARIM, dayFile, maamarTr, type MaamarLang } from '../src/maamarim';
 import { dateOfDay, dayOn, pickText, slidesDir } from '../src/core/maamar';
 import { hasVowels } from '../src/core/names';
 import type { Slide } from '../src/core/rambam';
@@ -14,6 +17,8 @@ type Section = { n: number; letter: string; title?: string; paras: string[] };
 type Raw = { id: string; where: string; src: 'intro' | 'ryz' | 'rebbe'; sections?: Section[]; i18n?: Partial<Record<MaamarLang, Section[]>> };
 const json = <T,>(p: string): T | null => (existsSync(p) ? (JSON.parse(readFileSync(p, 'utf8')) as T) : null);
 const textOf = (id: string, n: number) => json<Raw>(`public/maamarim/${id}/text/${dayFile(n)}.json`);
+const trOf = (id: string, lang: MaamarLang, n: number) => json<{ id?: string; lang?: string; sections?: { n: number; paras: string[] }[] }>(`public/maamarim/${id}/tr/${lang}/${dayFile(n)}.json`);
+const words = (x: string[]) => x.join(' ').split(/\s+/).filter(Boolean).length;
 const slidesOf = (id: string, n: number) => json<{ slides: Slide[] }>(`public/maamarim/${id}/slides/${dayFile(n)}/slides.json`)?.slides ?? null;
 
 /** the Names as the site writes them in its own texts (Б-г, Г-сподь, G-d, L-rd, G-tt; Б-жественный) */
@@ -64,6 +69,36 @@ function check(): string[] {
         });
       }
       for (const lang of ['ru', 'en', 'de'] as const) if (!pickText(raw as never, lang)?.sections.length) errors.push(`${at(n)}: pickText gives nothing for «${lang}»`);
+      // the translation of a day of Hebrew text: the same parts, plain text, the site's spelling of the Names
+      for (const lang of m.tr ?? []) {
+        const tr = trOf(m.id, lang, n);
+        const where = `${at(n)} translation «${lang}»`;
+        if (!raw.sections) {
+          if (tr) errors.push(`${where}: a translation of a day that is not Hebrew text`);
+          continue;
+        }
+        if (!tr?.sections) {
+          errors.push(`${where}: no file public/maamarim/${m.id}/tr/${lang}/${dayFile(n)}.json`);
+          continue;
+        }
+        if (tr.lang !== lang) errors.push(`${where}: the file says «${tr.lang}»`);
+        if (tr.sections.length !== raw.sections.length) errors.push(`${where}: ${tr.sections.length} parts, the text has ${raw.sections.length}`);
+        tr.sections.forEach((x, i) => {
+          const he = raw.sections![i];
+          const part = `${where} part ${he?.letter ?? i + 1}`;
+          if (!he || x.n !== he.n) return void errors.push(`${part}: its number ${x.n} is not the text's`);
+          if (!Array.isArray(x.paras) || !x.paras.length || x.paras.some((p) => typeof p !== 'string' || !p.trim() || p !== p.trim())) return void errors.push(`${part}: an empty paragraph or spaces around one`);
+          const text = x.paras.join(' ');
+          if (/[<>]|&[a-z#]/i.test(text)) errors.push(`${part}: markup — the translation is plain text`);
+          if (NAMES[lang].test(text)) errors.push(`${part}: a Name in full (Б-г, Г-сподь, Б-жественный)`);
+          if (/[\u0300-\u036f]/.test(text)) errors.push(`${part}: a stress mark`);
+          if (/ {2}|\s[.,;:!?»)]|[«(]\s/.test(text)) errors.push(`${part}: a stray space`);
+          // Hebrew inside the translation — only a combination of letters the text speaks of (שקר → קרש), never a phrase left untranslated
+          for (const w of text.match(/[\u0590-\u05FF]+(?:[\s־][\u0590-\u05FF]+)*/g) ?? []) if (w.length > 4) errors.push(`${part}: Hebrew left in the translation — «${w}»`);
+          const ratio = words(x.paras) / words(he.paras);
+          if (ratio < 0.5 || ratio > 3) errors.push(`${part}: ${words(x.paras)} words for ${words(he.paras)} words of text — not this part's translation?`);
+        });
+      }
       const slides = slidesOf(m.id, n);
       if (!slides) return;
       const covered = new Set<number>();
@@ -79,6 +114,17 @@ function check(): string[] {
       const missed = first.map((_, i) => i + 1).filter((p) => !covered.has(p));
       if (missed.length) errors.push(`${at(n)}: no slide for parts ${missed.join(', ')}`);
     });
+    // no translation file without a day, no language the maamar doesn't name; who reads it: the content language only
+    const trDir = `public/maamarim/${m.id}/tr`;
+    for (const lang of existsSync(trDir) ? readdirSync(trDir) : []) {
+      if (!(m.tr ?? []).includes(lang as MaamarLang)) errors.push(`maamar ${m.id}: translation folder «${lang}» the maamar doesn't name (tr in src/maamarim)`);
+      for (const f of readdirSync(`${trDir}/${lang}`)) {
+        const n = Number(f.replace('.json', ''));
+        if (!/^\d\d\.json$/.test(f) || !(n >= 1 && n <= m.days.length)) errors.push(`maamar ${m.id}: translation file ${lang}/${f} without a day`);
+      }
+    }
+    for (const l of ['ru', 'uk', 'en', 'de', 'he'])
+      if (!!maamarTr(m, l) !== (m.tr ?? []).includes(l === 'uk' ? 'ru' : l === 'he' ? 'en' : (l as MaamarLang))) errors.push(`maamar ${m.id}: maamarTr for the interface «${l}»`);
     // the plan: day 1 on the start, a day of rest shows the next study day, before the start — day 1
     if (dateOfDay(m, 1) !== m.start) errors.push(`maamar ${m.id}: the start ${m.start} is not a study day`);
     if (dayOn(m, '2000-01-01') !== 1 || dayOn(m, dateOfDay(m, m.days.length)) !== m.days.length || dayOn(m, '2100-01-01') !== m.days.length) errors.push(`maamar ${m.id}: dayOn at the edges`);
@@ -98,5 +144,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   }
   const days = MAAMARIM.reduce((a, m) => a + m.days.length, 0);
   const withSlides = MAAMARIM.reduce((a, m) => a + m.days.filter((_, k) => slidesOf(m.id, k + 1)).length, 0);
-  console.log(`maamar: OK (${MAAMARIM.length} maamar, ${days} days, slides for ${withSlides})`);
+  const translated = MAAMARIM.reduce((a, m) => a + (m.tr ?? []).reduce((b, l) => b + m.days.filter((_, k) => trOf(m.id, l, k + 1)).length, 0), 0);
+  console.log(`maamar: OK (${MAAMARIM.length} maamar, ${days} days, slides for ${withSlides}, translated days: ${translated})`);
 }

@@ -38,7 +38,7 @@ import { useI18n } from './i18n';
 
 import { SITE_HOST, STATIC_PAGES, type StaticPage } from './core/site';
 import { sichaById } from './sichot';
-import { maamarById } from './maamarim';
+import { currentMaamar, maamarById, maamarTr } from './maamarim';
 
 /** Every page but the catalog loads on demand: the first screen gets only its own code. */
 const page = <K extends string, P>(load: () => Promise<Record<K, ComponentType<P>>>, name: K) =>
@@ -226,7 +226,7 @@ export function App() {
 }
 
 function Site() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const route = useRoute();
   useCopySignature();
   useEffect(installFootnoteNavigation, []);
@@ -259,8 +259,10 @@ function Site() {
   useFirstVisitHelp(open, !!lesson && !gated);
   // who is learning: asked on the home page until chosen (not of machines), and at #/mode
   const mode = useSavedMode();
-  // Hebrew-only sections (Chumash, Rambam, Tanya, the sicha text) — after the letters are learned (src/core/hebrewOnly.ts)
+  // Hebrew-only sections (Chumash, Rambam, Tanya, the sicha text) — after the letters are learned (src/core/hebrewOnly.ts);
+  // a maamar translated into the reader's language is not one of them: its page opens in the translation
   const heOk = useHebrewOnlyOk();
+  const translated = slug === 'maamar' && !!maamarTr(maamarById(view) ?? currentMaamar(), locale);
   // the account brought progress from another device: the home page is drawn again from it
   const [pulled, setPulled] = useState(0);
   useEffect(() => onPulled(() => setPulled((n) => n + 1)), []);
@@ -307,7 +309,7 @@ function Site() {
             <LettersPage />
           ) : slug === 'math' && (!view || OPS.includes(view as Op)) ? (
             <MathPage op={(view as Op) || 'add'} />
-          ) : isHebrewOnlyRoute(slug, view) && !heOk ? (
+          ) : isHebrewOnlyRoute(slug, view) && !heOk && !translated ? (
             <HebrewOnlyGate game={slug === 'maamar' && (!view || maamarById(view)?.mashal?.length) ? `#/mashal${view ? `/${view}${/^\d{1,2}$/.test(variant ?? '') ? `/${variant}` : ''}` : ''}` : undefined} />
           ) : slug === 'tanya' && view === 'ka-6' && !variant ? (
             <TanyaKaPage />

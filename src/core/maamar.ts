@@ -3,6 +3,8 @@
  * День — учебный (без Шабата, праздников и 9 ава — restDays.ts), считается от `start` маамара; все дни открыты сразу —
  * «сегодняшний» только подсказывает, где идёт общий план (до начала — день 1).
  * Текст дня — public/maamarim/<id>/text/<NN>.json: `sections` — иврит; у вступления проекта — `i18n` (ru / en / de).
+ * Перевод текста дня — public/maamarim/<id>/tr/<язык>/<NN>.json: абзацы перевода по тем же частям (`n`), что у текста;
+ * как его показать — рядом с ивритом, вместо него или не показывать — выбирает читатель (`niflaot:maamar-view`, только на устройстве).
  * «Я прочитал(а)» — localStorage `niflaot:maamar-done` = {"<id>:<день>": время в с, снятая — со знаком минус}, синхронизируется
  * (слияние — как у `tanya-done`).
  */
@@ -48,6 +50,37 @@ export const loadMaamarText = (id: string, day: number, lang: MaamarLang) =>
   get<Raw>(`maamarim/${id}/text/${dayFile(day)}.json`).then((x) => (x ? pickText(x, lang) : null));
 export const loadMaamarSlides = (id: string, day: number) =>
   get<{ slides: Slide[] }>(`maamarim/${id}/slides/${dayFile(day)}/slides.json`).then((x) => x?.slides ?? null);
+/** перевод текста дня: абзацы по номеру части текста */
+export interface MaamarTr {
+  lang: MaamarLang;
+  parts: Record<number, string[]>;
+}
+export const loadMaamarTr = (id: string, day: number, lang: MaamarLang): Promise<MaamarTr | null> =>
+  get<{ sections?: { n: number; paras: string[] }[] }>(`maamarim/${id}/tr/${lang}/${dayFile(day)}.json`).then((x) => {
+    const parts: Record<number, string[]> = {};
+    for (const s of x?.sections ?? []) if (Array.isArray(s.paras) && s.paras.length) parts[s.n] = s.paras;
+    return Object.keys(parts).length ? { lang, parts } : null;
+  });
+
+/** как показан текст дня с переводом: в два столбца (перевод слева, иврит справа), только иврит или только перевод */
+export type MaamarView = 'cols' | 'he' | 'tr';
+export const MAAMAR_VIEWS: MaamarView[] = ['cols', 'he', 'tr'];
+const VIEW_KEY = 'niflaot:maamar-view';
+/** выбор читателя; null — ещё не выбирал (тогда — два столбца, а тому, кто не читает на иврите, — перевод) */
+export function readMaamarView(): MaamarView | null {
+  try {
+    const v = localStorage.getItem(VIEW_KEY) as MaamarView | null;
+    return v && MAAMAR_VIEWS.includes(v) ? v : null;
+  } catch {
+    return null;
+  }
+}
+export function saveMaamarView(v: MaamarView) {
+  try {
+    localStorage.setItem(VIEW_KEY, v);
+  } catch {}
+}
+
 /** папка картинок слайдов дня в R2 (rambam-slides/<она>/ в git) */
 export const slidesDir = (id: string, day: number) => `maamar-${id}-${dayFile(day)}`;
 
