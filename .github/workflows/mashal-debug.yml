@@ -33,6 +33,9 @@ jobs:
           echo '--- /mashal: бухгалтер, день 4'
           curl -sS -m 120 -i -w '\n(time %{time_total} s)\n' -X POST "$W/mashal" -H 'Origin: https://niflaot.app' -H 'Content-Type: application/json' \
             --data '{"maamar":"bati-5727","day":4,"lang":"ru","profession":"бухгалтер"}' | tr -d '\r' | sed -n '1p;/^$/,$p'; echo
+          echo '--- /chat: ИИ-учитель (тот же ключ)'
+          curl -sS -m 90 -i -w '\n(time %{time_total} s)\n' -X POST "$W/chat" -H 'Origin: https://niflaot.app' -H 'Content-Type: application/json' \
+            --data '{"messages":[{"role":"user","content":"Шалом! Ответь одним словом: «работает»."}]}' | tr -d '\r' | sed -n '1p;/^$/,$p' | head -c 1500; echo
       - run: npm ci
       - run: npm ci
         working-directory: assistant
