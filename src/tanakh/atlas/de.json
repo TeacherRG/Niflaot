@@ -95,7 +95,7 @@
   "ashdod": {"n": "Aschdod", "d": "Eine der fünf Städte der Philister an der Küste (11,22; 13,3)."},
   "arnon": {"n": "Bach Arnon", "d": "Ein Fluss, der von Osten ins Salzmeer fließt – die südliche Grenze der Gebiete östlich des Jarden (12,1)."},
   "aroer": {"n": "Aro’er", "d": "Eine Stadt am Ufer des Baches Arnon, die südliche Grenze von Sichons Königreich (12,2)."},
-  "gilad": {"n": "Gilad", "d": "Ein bergiges Gebiet östlich des Jarden; dort siedelten Gad und der halbe Stamm Menasche."},
+  "gilad": {"n": "Gilad", "d": "Ein bergiges Gebiet östlich des Jarden; dort siedelten Gad und der halbe Stamm Menasche. Im Lied Deworas „wohnt Gilad jenseits des Jarden“ (5,17): nach Raschi kam er nicht in den Krieg; nach Mezudat David sind das die Söhne Machirs, die kamen, obwohl sie jenseits des Jarden wohnen."},
   "yabok": {"n": "Bach Jabbok", "d": "Ein Fluss östlich des Jarden, an dem Jaakow mit dem Engel rang (Bereschit 32,23) – die Grenze der Ammoniter (12,2)."},
   "amon": {"n": "Ammon", "d": "Ein Volk, das von Lot abstammt, östlich des Jarden und des Gilad; Israel durfte keinen Krieg gegen es führen (Dewarim 2,19)."},
   "beit-hayeshimot": {"n": "Bet-Jeschimot", "d": "Ein Ort in den Steppen Moaws am Jarden, wo Israel vor dem Übergang lagerte (Bamidbar 33,49)."},
@@ -233,5 +233,9 @@
   "yael": {"n": "Jael", "d": "Die Frau von Chewer, dem Keniter. Sisra floh aus der Schlacht und kehrte in ihr Zelt ein; sie deckte ihn zu, gab ihm Milch zu trinken, und als er eingeschlafen war, tötete sie ihn mit einem Zeltpflock (4,17–21). Dewora pries sie in ihrem Lied (5,24)."},
   "chovav": {"n": "Chowaw", "d": "Der Schwiegervater von Mosche; von seinen Söhnen stammen die Keniter (4,11). Mosche bat ihn, mit Israel in das Land zu ziehen, das der Ewige versprochen hatte (Bamidbar 10,29–32)."},
   "tzaananim": {"n": "Elon-Bezaanannim", "d": "Ein Ort an der Grenze des Gebiets von Naftali (Jehoschua 19,33), bei Kedesch; bis hierher schlug Chewer, der Keniter, sein Zelt auf (4,11). Raschi nach dem Targum Jonatan: eine Ebene mit Sümpfen."},
-  "edom": {"n": "Edom", "d": "Ein Volk, die Nachkommen von Esaw, dem Bruder Jaakows (Bereschit 36,1); ihr Land ist das Gebirge Se’ir südöstlich des Salzmeers. Im Lied Deworas „schritt der Ewige vom Gefilde Edoms einher“ (5,4); Mezudat David: als Israel am Gebirge Se’ir vorbeizog und begann, gegen Sichon und Og zu kämpfen."}
+  "edom": {"n": "Edom", "d": "Ein Volk, die Nachkommen von Esaw, dem Bruder Jaakows (Bereschit 36,1); ihr Land ist das Gebirge Se’ir südöstlich des Salzmeers. Im Lied Deworas „schritt der Ewige vom Gefilde Edoms einher“ (5,4); Mezudat David: als Israel am Gebirge Se’ir vorbeizog und begann, gegen Sichon und Og zu kämpfen."},
+  "sinai": {"n": "Sinai", "d": "Der Berg in der Wüste, auf dem Israel die Tora gegeben wurde (Schemot 19–20). Im Lied Deworas „zerflossen“ die Berge vor dem Ewigen – „dieser Sinai“ (5,5); Mezudat David: Wie der ganze Berg Sinai bebte, so bebten alle aus Furcht vor dem Ewigen, der für Israel kämpft."},
+  "machir": {"n": "Machir", "d": "Der Erstgeborene Menasches und Vater Gilads; seine Nachkommen erhielten Gilad und Baschan jenseits des Jarden (Jehoschua 17,1). Im Lied Deworas „zogen aus Machir Gesetzgeber hinab“ (5,14) – nach Mezudat David zogen die Fürsten von den Söhnen Machirs in den Krieg gegen Sisra."},
+  "meroz": {"n": "Meros", "d": "Ein Ort nahe am Schlachtfeld des Krieges gegen Sisra: Seine Bewohner kamen Israel nicht zu Hilfe, und im Lied Deworas werden sie verflucht (5,23). Mezudat David: ein Ort, der Meros heißt. Raschi (Moed Katan 16a): Manche sagen, es war ein Stern, andere – ein angesehener Mann; er war nahe am Ort des Krieges und kam nicht. Wo Meros lag, ist nicht bekannt."},
+  "ofir": {"n": "Ofir", "d": "Ein Land, aus dem man Gold brachte (Melachim I 9,28); „Gold von Ofir“ ist das beste Gold (Tehillim 45,10). Raschi: Schmuck aus Gold, das aus Ofir kommt. Wo dieses Land lag, ist nicht sicher bekannt."}
 }

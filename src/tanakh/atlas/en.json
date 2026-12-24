@@ -95,7 +95,7 @@
   "ashdod": {"n": "Ashdod", "d": "One of the five Philistine cities on the coast (11:22; 13:3)."},
   "arnon": {"n": "Wadi Arnon", "d": "A river flowing into the Dead Sea from the east — the southern limit of the lands east of the Jordan (12:1)."},
   "aroer": {"n": "Aroer", "d": "A town on the bank of the Wadi Arnon, the southern limit of Sihon's kingdom (12:2)."},
-  "gilad": {"n": "Gilead", "d": "A hilly region east of the Jordan, where Gad and half of Manasseh settled."},
+  "gilad": {"n": "Gilead", "d": "A hilly region east of the Jordan, where Gad and half of Manasseh settled. In the Song of Deborah “Gilead tarried beyond the Jordan” (5:17): according to Rashi, he did not come to the war; according to Metzudat David, these are the sons of Machir, who did come although they dwell beyond the Jordan."},
   "yabok": {"n": "Wadi Jabbok", "d": "A river east of the Jordan, where Yaakov wrestled with the angel (Genesis 32:23) — the border of the Ammonites (12:2)."},
   "amon": {"n": "Ammon", "d": "A people descended from Lot, east of the Jordan and of Gilead; Israel was forbidden to make war on them (Deuteronomy 2:19)."},
   "beit-hayeshimot": {"n": "Beth-jeshimoth", "d": "A place in the steppes of Moab by the Jordan, where Israel camped before crossing (Numbers 33:49)."},
@@ -233,5 +233,9 @@
   "yael": {"n": "Jael", "d": "Wife of Heber the Kenite. Sisera, fleeing from the battle, entered her tent; she covered him, gave him milk to drink, and when he fell asleep she killed him with a tent pin (4:17–21). Deborah praised her in her song (5:24)."},
   "chovav": {"n": "Hobab", "d": "Father-in-law of Moshe; the Kenites are his descendants (4:11). Moshe asked him to come with Israel to the land the L-rd had promised (Numbers 10:29–32)."},
   "tzaananim": {"n": "Elon-bezaanannim", "d": "A place on the border of the territory of Naphtali (Joshua 19:33), near Kedesh; Heber the Kenite pitched his tent as far as this place (4:11). Rashi, following Targum Yonatan: a plain with marshes."},
-  "edom": {"n": "Edom", "d": "A nation descended from Esav, brother of Yaakov (Genesis 36:1); their country is the hill country of Seir, south-east of the Dead Sea. In the Song of Deborah the L-rd “advanced from the country of Edom” (5:4); Metzudat David: when Israel passed by Mount Seir and began to fight Sihon and Og."}
+  "edom": {"n": "Edom", "d": "A nation descended from Esav, brother of Yaakov (Genesis 36:1); their country is the hill country of Seir, south-east of the Dead Sea. In the Song of Deborah the L-rd “advanced from the country of Edom” (5:4); Metzudat David: when Israel passed by Mount Seir and began to fight Sihon and Og."},
+  "sinai": {"n": "Sinai", "d": "The mountain in the wilderness on which the Torah was given to Israel (Exodus 19–20). In the Song of Deborah the mountains quaked before the L-rd — “Him of Sinai” (5:5); Metzudat David: as the whole of Mount Sinai trembled, so did all tremble for fear of the L-rd, who fights for Israel."},
+  "machir": {"n": "Machir", "d": "The first-born of Manasseh and father of Gilead; his descendants received Gilead and Bashan across the Jordan (Joshua 17:1). In the Song of Deborah “from Machir came down leaders” (5:14) — according to Metzudat David, the chiefs of the sons of Machir went down to the war against Sisera."},
+  "meroz": {"n": "Meroz", "d": "A place near the battlefield of the war against Sisera: its inhabitants did not come to the aid of Israel, and in the Song of Deborah they are cursed (5:23). Metzudat David: a place called Meroz. Rashi (Moed Katan 16a): some say it was a star, others — an important man; he was near the place of the war and did not come. Where Meroz was is not known."},
+  "ofir": {"n": "Ophir", "d": "A land from which gold was brought (I Kings 9:28); “gold of Ophir” is the finest gold (Psalms 45:10). Rashi: ornaments of gold that comes from Ophir. Where this land lay is not known for certain."}
 }
