@@ -280,7 +280,7 @@ export function Panels() {
             <Icon name="home" />
             <span>{t('menu.home')}</span>
           </a>
-          {group(<Icon name="spark" />, t('menu.chassidut'), t('menu.chassidutSub'), inRebbe || starts('#/hemshech', '#/tanya', '#/sicha', '#/maamar'), (
+          {group(<Icon name="spark" />, t('menu.chassidut'), t('menu.chassidutSub'), inRebbe || starts('#/hemshech', '#/tanya', '#/sicha', '#/maamar', '#/mashal'), (
             <>
               {rebbeGroups.length > 0 && (
                 <details className="menu-group" open={inRebbe}>
@@ -295,6 +295,7 @@ export function Panels() {
                 </details>
               )}
               {!kids && heOk && link('#/maamar', num('ב', true), t('maamar.menu'), t('maamar.menuSub'))}
+              {!kids && link('#/mashal', num('מ', true), t('pm.menu'), t('pm.menuSub'))}
               {!kids && heOk && link('#/sicha', num('ש', true), t('sicha.menu'), currentSicha(localToday()).title.ru)}
               {link('#/hemshech', <Icon name="book" />, t('menu.hemshech'), today && 'title' in today.hs ? today.hs.title : t('hs.short'), !!today && 'title' in today.hs && today.hs.done)}
               {heOk && link('#/tanya', num('ת', true), t('tanya.menu'), t('tanya.menuSub'))}

@@ -142,6 +142,8 @@ async function sendMail(env: MailEnv, to: string, m: { subject: string; text: st
 
 /** a family or a class shares an address: generous, but one address can't fill the counter */
 export const MINUTES_PER_IP = 3000;
+/** composed parables of «Профессиональная притча» kept at most (the oldest go first) */
+const MASHAL_KEEP = 20000;
 
 export class Accounts extends DurableObject<MailEnv> {
   private sql = this.ctx.storage.sql;
@@ -183,6 +185,8 @@ export class Accounts extends DurableObject<MailEnv> {
       CREATE TABLE IF NOT EXISTS active_minutes (day TEXT PRIMARY KEY, m INTEGER NOT NULL);
       CREATE TABLE IF NOT EXISTS active_ip (day TEXT NOT NULL, ip TEXT NOT NULL, m INTEGER NOT NULL, PRIMARY KEY (day, ip));
       CREATE TABLE IF NOT EXISTS review_bot (id TEXT PRIMARY KEY, v TEXT NOT NULL, why TEXT NOT NULL, by TEXT NOT NULL, at INTEGER NOT NULL);
+      CREATE TABLE IF NOT EXISTS mashal (key TEXT PRIMARY KEY, ok INTEGER NOT NULL, text TEXT NOT NULL, pairs TEXT NOT NULL, profession TEXT NOT NULL, at INTEGER NOT NULL);
+      CREATE TABLE IF NOT EXISTS mashal_day (day TEXT PRIMARY KEY, n INTEGER NOT NULL);
     `);
   }
 
@@ -472,6 +476,7 @@ export class Accounts extends DurableObject<MailEnv> {
     this.sql.exec('DELETE FROM chat_day WHERE day < ?', new Date(now - 90 * 864e5).toISOString().slice(0, 10));
     this.sql.exec('DELETE FROM mail_day WHERE day < ?', new Date(now - 90 * 864e5).toISOString().slice(0, 10));
     this.sql.exec('DELETE FROM ip_day WHERE day < ?', new Date(now - 2 * 864e5).toISOString().slice(0, 10));
+    this.sql.exec('DELETE FROM mashal_day WHERE day < ?', new Date(now - 90 * 864e5).toISOString().slice(0, 10));
     this.sql.exec('DELETE FROM newsletter_unsub_tokens WHERE created < ?', now - 365 * 864e5);
     this.sql.exec('DELETE FROM newsletter_deliveries WHERE sent < ?', now - 2 * 365 * 864e5);
     this.sql.exec('DELETE FROM dreidel_tickets WHERE expires < ?', now);
@@ -547,6 +552,47 @@ export class Accounts extends DurableObject<MailEnv> {
     this.sql.exec('INSERT INTO active_minutes (day, m) VALUES (?, ?) ON CONFLICT(day) DO UPDATE SET m = m + excluded.m', day, add);
     this.sql.exec('DELETE FROM active_ip WHERE day < ?', new Date(Date.parse(day) - 3 * 864e5).toISOString().slice(0, 10));
     return add;
+  }
+
+  /**
+   * «Профессиональная притча» (mashal.ts): a parable composed for a profession on a day's card — kept for everyone who asks for
+   * the same one. No reader, no account, no IP: the key (maamar, day, language, the card's stamp, the word of the profession),
+   * the word as typed, and the parable (or «not a profession»).
+   */
+  mashalGet(key: string): { ok: true; text: string; pairs: string[] } | { ok: false } | null {
+    const r = this.one<{ ok: number; text: string; pairs: string }>('SELECT ok, text, pairs FROM mashal WHERE key = ?', key);
+    if (!r) return null;
+    if (!r.ok) return { ok: false };
+    try {
+      const pairs = JSON.parse(r.pairs);
+      return Array.isArray(pairs) ? { ok: true, text: r.text, pairs: pairs.map(String) } : null;
+    } catch {
+      return null;
+    }
+  }
+
+  mashalPut(key: string, profession: string, value: { ok: true; text: string; pairs: string[] } | { ok: false }): void {
+    if (typeof key !== 'string' || key.length > 160) return;
+    this.sql.exec(
+      `INSERT INTO mashal (key, ok, text, pairs, profession, at) VALUES (?, ?, ?, ?, ?, ?)
+       ON CONFLICT(key) DO UPDATE SET ok = excluded.ok, text = excluded.text, pairs = excluded.pairs, profession = excluded.profession, at = excluded.at`,
+      key, value.ok ? 1 : 0, value.ok ? value.text.slice(0, 1000) : '', JSON.stringify(value.ok ? value.pairs.slice(0, 8).map((p) => p.slice(0, 160)) : []), profession.slice(0, 40), Date.now(),
+    );
+    // the table can't grow without end: the oldest go first
+    const n = this.one<{ n: number }>('SELECT COUNT(*) AS n FROM mashal')?.n ?? 0;
+    if (n > MASHAL_KEEP) this.sql.exec('DELETE FROM mashal WHERE key IN (SELECT key FROM mashal ORDER BY at LIMIT ?)', n - MASHAL_KEEP + 500);
+  }
+
+  /** one more composed parable today — from everyone together (`limit`) and from this IP (`perIp`); false — over a limit */
+  mashalBudget(day: string, ipHash: string, limit: number, perIp: number): boolean {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return false;
+    const n = this.one<{ n: number }>('SELECT n FROM mashal_day WHERE day = ?', day)?.n ?? 0;
+    if (n >= limit) return false;
+    const mine = this.one<{ n: number }>("SELECT n FROM ip_day WHERE kind = 'mashal' AND day = ? AND ip = ?", day, ipHash)?.n ?? 0;
+    if (mine >= perIp) return false;
+    this.sql.exec("INSERT INTO ip_day (kind, day, ip, n) VALUES ('mashal', ?, ?, 1) ON CONFLICT(kind, day, ip) DO UPDATE SET n = n + 1", day, ipHash);
+    this.sql.exec('INSERT INTO mashal_day (day, n) VALUES (?, 1) ON CONFLICT(day) DO UPDATE SET n = n + 1', day);
+    return true;
   }
 
   /** minutes counted: on `today`, from `weekStart` to today, and all days */
@@ -967,7 +1013,7 @@ export class Accounts extends DurableObject<MailEnv> {
       if (!data || typeof data !== 'object' || Array.isArray(data)) return fail('data');
       const clean: Record<string, string> = {};
       for (const [k, v] of Object.entries(data))
-        if (typeof v === 'string' && /^niflaot:(lesson:[a-z0-9-]{1,60}|daily|tanakh-quiz|hemshech|nigun|hemshech-done|tanakh-done|turim-done|rambam-done|tanya-done|maamar-done|sofer-done|psukim-done|words|halacha-words|notes|torah-words|torah-read|lashon|zip|patches|study-days|coins|library|chochma|chochma-games|push-want|mode|courses|hebrew|lang|math-level)$/.test(k)) clean[k] = v;
+        if (typeof v === 'string' && /^niflaot:(lesson:[a-z0-9-]{1,60}|daily|tanakh-quiz|hemshech|nigun|hemshech-done|tanakh-done|turim-done|rambam-done|tanya-done|maamar-done|mashal-done|sofer-done|psukim-done|words|halacha-words|notes|torah-words|torah-read|lashon|zip|patches|study-days|coins|library|chochma|chochma-games|push-want|mode|courses|hebrew|lang|math-level)$/.test(k)) clean[k] = v;
       // merged with what the account already has: a second device that hasn't seen the first one's progress
       // must not overwrite it (each device sends its whole copy)
       const stored = this.one<{ data: string }>('SELECT data FROM progress WHERE user = ?', u.id);

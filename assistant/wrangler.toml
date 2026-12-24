@@ -11,6 +11,10 @@ MAIL_FROM = "Нифлаот <noreply@niflaot.app>"
 # questions to the AI assistant a day from everyone together (UTC day); above it the chat says «come back tomorrow».
 # Each question is paid (up to 6 model calls) — raise it when the site grows, together with the limit in Billing.
 CHAT_DAILY_LIMIT = "1000"
+# «Профессиональная притча» (src/mashal.ts): parables composed by the model a day for everyone together (UTC day);
+# each is one paid call, kept afterwards for everyone who asks for the same profession. "0" switches the composing off
+# (the page then offers the six ready professions).
+MASHAL_DAILY_LIMIT = "300"
 
 # «Слушать» (src/tts.ts): the Gemini TTS model and its male voice; changing the voice records everything anew.
 TTS_MODEL = "gemini-3.8-flash-tts"

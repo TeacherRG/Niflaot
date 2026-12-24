@@ -24,6 +24,8 @@ export interface Maamar {
   /** когда сказан */
   said: Tr;
   days: MaamarDay[];
+  /** дни, к которым есть карточка игры «Профессиональная притча» (public/maamarim/<id>/mashal/<NN>.json; src/core/mashalRules.ts) */
+  mashal?: number[];
 }
 
 /**
@@ -56,6 +58,7 @@ export const BATI_5727: Maamar = {
     { kind: 'rebbe', letter: 'י', title: { ru: 'Свет и Имя: что можно узнать об Источнике', en: 'Light and Name: what can be known of the Source', de: 'Licht und Name: was man von der Quelle wissen kann' } },
     { kind: 'rebbe', letter: 'יא', title: { ru: 'Сокровище — каждому воину', en: 'The treasure — to every soldier', de: 'Der Schatz — für jeden Soldaten' } },
   ],
+  mashal: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
 };
 
 export const MAAMARIM: Maamar[] = [BATI_5727];

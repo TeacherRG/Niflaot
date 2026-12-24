@@ -21,9 +21,11 @@ function dayKind(d: MaamarDay, t: ReturnType<typeof useI18n>['t']) {
  * on the right, the slides explaining it on the left, following each other (slideSync; `data-h` — the part of the day's text),
  * as «Тания — урок в день». Without a day — the day of the common plan (before its start — day 1). All the days are open.
  * The text is Hebrew (the introduction — the project's own, in the language of the content); the slides — in Russian for now.
+ * `part` (`#/maamar/<id>/<day>/<part>`) — a part of the day's text the reader was sent to (the game «Профессиональная притча»,
+ * MashalPage.tsx, links to the words its question stands on): the page scrolls to it and marks it.
  */
-export function MaamarPage({ id, day: asked }: { id?: string; day?: number }) {
-  const { t, locale } = useI18n();
+export function MaamarPage({ id, day: asked, part }: { id?: string; day?: number; part?: number }) {
+  const { t, locale, ui } = useI18n();
   const lang = maamarLang(locale);
   const today = localToday();
   const m: Maamar = maamarById(id) ?? currentMaamar();
@@ -47,6 +49,24 @@ export function MaamarPage({ id, day: asked }: { id?: string; day?: number }) {
       live = false;
     };
   }, [m.id, day, lang]);
+
+  // the part the address names: once the text (and then the slides) is on screen, it comes under the slide — or to the top of the text column
+  useEffect(() => {
+    if (!part || !text) return;
+    const id = window.setTimeout(() => {
+      const box = textBox.current;
+      const el = box?.querySelector<HTMLElement>(`[data-h="${part}"]`);
+      if (!box || !el) return;
+      const own = box.scrollHeight > box.clientHeight + 4;
+      const a = aside.current;
+      const under = own ? box.getBoundingClientRect().top : a ? (parseFloat(getComputedStyle(a).top) || 0) + a.offsetHeight : 60;
+      const by = el.getBoundingClientRect().top - under - 8;
+      if (Math.abs(by) < 3) return;
+      if (own) box.scrollBy({ top: by });
+      else scrollBy({ top: by });
+    }, 400);
+    return () => clearTimeout(id);
+  }, [part, text, slides]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const date = dateOfDay(m, day);
   useEffect(() => {
@@ -179,7 +199,7 @@ export function MaamarPage({ id, day: asked }: { id?: string; day?: number }) {
                 {text.sections.map((s) => {
                   const on = lit && s.n >= lit[0] && s.n <= lit[1];
                   return (
-                    <div key={s.n} className={`rm-h sc-sec${on ? ' on' : ''}${he ? '' : ' mm-own'}`} data-h={s.n} lang={text.lang} dir={he ? 'rtl' : 'ltr'}>
+                    <div key={s.n} className={`rm-h sc-sec${on ? ' on' : ''}${he ? '' : ' mm-own'}${s.n === part ? ' mm-go' : ''}`} data-h={s.n} lang={text.lang} dir={he ? 'rtl' : 'ltr'}>
                       {s.title && <h2 className={he ? 'sc-title he' : 'sc-title'}>{s.title}</h2>}
                       {s.paras.map((p, i) => (
                         <p key={i} className={he ? 'he' : undefined}>
@@ -201,6 +221,16 @@ export function MaamarPage({ id, day: asked }: { id?: string; day?: number }) {
                   <input type="checkbox" checked={isDone(day)} onChange={(e) => mark(m.id, day, e.target.checked)} />
                   <span>{t('maamar.done')}</span>
                 </label>
+                {m.mashal?.includes(day) && (
+                  <a className="mm-game no-print" href={`#/mashal/${m.id}/${day}`} dir={ui === 'he' ? 'rtl' : 'ltr'}>
+                    <b>{t('pm.card.t')}</b>
+                    <small>
+                      {t('pm.card.p')}
+                      {locale !== 'ru' && ` ${t('pm.ruOnly')}`}
+                    </small>
+                    <span>{t('pm.card.go')} →</span>
+                  </a>
+                )}
                 {day < total && (
                   <p className="mm-next no-print">
                     <a href={href(day + 1)}>{t('maamar.nextDay', { n: day + 1 })} →</a>
