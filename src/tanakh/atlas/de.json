@@ -214,5 +214,9 @@
   "amalek": {"n": "Amalek", "d": "Ein Volk, Nachkommen Esaws (Bereschit 36,12), das als erstes Israel nach dem Auszug aus Ägypten angriff (Schmot 17). Zusammen mit Ammon half es Eglon, dem König von Moaw, die Palmenstadt einzunehmen (3,13)."},
   "eglon-king": {"n": "Eglon", "d": "König von Moaw, den der Ewige wegen der Sünden Israels über Israel stark machte; Israel diente ihm achtzehn Jahre, bis Ehud ihn tötete (3,12–22)."},
   "gera": {"n": "Gera", "d": "Vater des Richters Ehud, aus dem Stamm Binjamin (3,15)."},
-  "ehud": {"n": "Ehud", "d": "Sohn Geras aus dem Stamm Binjamin, ein Linkshänder; er brachte Eglon, dem König von Moaw, Tribut, tötete ihn mit einem versteckten Schwert und rettete Israel (3,15–30)."}
+  "ehud": {"n": "Ehud", "d": "Sohn Geras aus dem Stamm Binjamin, ein Linkshänder; er brachte Eglon, dem König von Moaw, Tribut, tötete ihn mit einem versteckten Schwert und rettete Israel (3,15–30)."},
+  "seira": {"n": "Seira", "d": "Der Ort im Land Israel, wohin Ehud entkam, nachdem er Eglon getötet hatte (3,26; Mezudat David). Raschi erklärt das Wort: ein dichter Wald aus dünnen Bäumen, in dem man sich gut verstecken kann."},
+  "shamgar": {"n": "Schamgar", "d": "Schamgar ben Anat; nach Ehud erschlug er sechshundert Philister mit einem Ochsenstachel, und auch er rettete Israel (3,31). Nach Mezudat David war er im Todesjahr Ehuds Richter und starb im selben Jahr. Er wird auch im Lied Deworas erwähnt (5,6)."},
+  "anat": {"n": "Anat", "d": "Schamgar wird „ben Anat“ genannt – Sohn von Anat (3,31; 5,6)."},
+  "korach": {"n": "Korach", "d": "Ein Lewit von den Söhnen Kehats, der sich in der Wüste gegen Mosche und Aharon erhob; die Erde verschlang ihn (Bamidbar 16), „aber die Söhne Korachs starben nicht“ (Bamidbar 26,11). Nach Raschi verfassten sie – Assir, Elkana und Awiassaf – die Lieder mit der Überschrift „der Söhne Korachs“ (Tehillim 42, 44–49, 84–85, 87–88)."}
 }
