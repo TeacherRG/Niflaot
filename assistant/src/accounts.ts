@@ -559,24 +559,19 @@ export class Accounts extends DurableObject<MailEnv> {
    * the same one. No reader, no account, no IP: the key (maamar, day, language, the card's stamp, the word of the profession),
    * the word as typed, and the parable (or «not a profession»).
    */
-  mashalGet(key: string): { ok: true; text: string; pairs: string[] } | { ok: false } | null {
-    const r = this.one<{ ok: number; text: string; pairs: string }>('SELECT ok, text, pairs FROM mashal WHERE key = ?', key);
+  mashalGet(key: string): { ok: true; text: string } | { ok: false } | null {
+    const r = this.one<{ ok: number; text: string }>('SELECT ok, text FROM mashal WHERE key = ?', key);
     if (!r) return null;
-    if (!r.ok) return { ok: false };
-    try {
-      const pairs = JSON.parse(r.pairs);
-      return Array.isArray(pairs) ? { ok: true, text: r.text, pairs: pairs.map(String) } : null;
-    } catch {
-      return null;
-    }
+    return r.ok ? { ok: true, text: r.text } : { ok: false };
   }
 
-  mashalPut(key: string, profession: string, value: { ok: true; text: string; pairs: string[] } | { ok: false }): void {
+  /** the column `pairs` is kept empty: the game joins its pairs on the chapter's own parable (24.12.2026) */
+  mashalPut(key: string, profession: string, value: { ok: true; text: string } | { ok: false }): void {
     if (typeof key !== 'string' || key.length > 160) return;
     this.sql.exec(
       `INSERT INTO mashal (key, ok, text, pairs, profession, at) VALUES (?, ?, ?, ?, ?, ?)
        ON CONFLICT(key) DO UPDATE SET ok = excluded.ok, text = excluded.text, pairs = excluded.pairs, profession = excluded.profession, at = excluded.at`,
-      key, value.ok ? 1 : 0, value.ok ? value.text.slice(0, 1000) : '', JSON.stringify(value.ok ? value.pairs.slice(0, 8).map((p) => p.slice(0, 160)) : []), profession.slice(0, 40), Date.now(),
+      key, value.ok ? 1 : 0, value.ok ? value.text.slice(0, 1000) : '', '[]', profession.slice(0, 40), Date.now(),
     );
     // the table can't grow without end: the oldest go first
     const n = this.one<{ n: number }>('SELECT COUNT(*) AS n FROM mashal')?.n ?? 0;

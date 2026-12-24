@@ -3,14 +3,15 @@
  * has no ready one for (the owner, 24.12.2026: «хасидут для любой профессии на основе нашего API: человек вводит
  * „программист“ — ему объясняется, как программисту»).
  *
- * POST /mashal {maamar, day, lang, profession} → {ok: true, text, pairs} | {ok: false} («this is not a profession»).
+ * POST /mashal {maamar, day, lang, profession} → {ok: true, text} | {ok: false} («this is not a profession»).
  * GET /mashal → {ai}: can a parable be composed now (the limit is not «0» and the model's key works) — the page offers
  * «Другая профессия» only then: an input that cannot answer is a promise the site does not keep.
  *
  * The page sends the word of the profession and nothing else about the reader. Everything said about the Torah stays
- * on the day's card, which the Worker takes from the site itself (never from the request): the model only finds images
- * from the work for the statements already written there, and its answer passes the same checks as the ready parables
- * (parableProblems: length, the number of images, no words about the Torah, no Hebrew, no Name in full, no markup).
+ * on the day's card, which the Worker takes from the site itself (never from the request): the model only tells a story
+ * from the work for the statements already written there, and its answer passes parableProblems (length, no words about
+ * the Torah, no Hebrew, no Name in full, no markup). The pairs of the game are joined on the chapter's own parable, so
+ * the model is asked for the story alone (since 24.12.2026; the column `pairs` of the store stays, empty).
  *
  * A composed parable is kept (Accounts: table `mashal`) and given to everyone who asks for the same profession on the
  * same day's card — one paid call per profession and day. The day's budget of everyone together (MASHAL_DAILY_LIMIT,
@@ -27,7 +28,7 @@ export interface MashalEnv {
   MASHAL_DAILY_LIMIT?: string;
 }
 /** what is kept for a profession on a day's card: the parable, or «not a profession» */
-export type MashalKept = { ok: true; text: string; pairs: string[] } | { ok: false };
+export type MashalKept = { ok: true; text: string } | { ok: false };
 export interface MashalStore {
   get(key: string): Promise<MashalKept | null>;
   put(key: string, profession: string, value: MashalKept): Promise<void>;
@@ -94,12 +95,11 @@ export async function mashalRoute(req: Request, env: MashalEnv, deps: MashalDeps
   const card = await deps.card(maamar, day).catch(() => null);
   if (!card) return json({ error: 'card' }, 404);
   const key = parableKey(maamar, day, lang, card, profession);
-  const pairs = card.pairs.length;
 
   const kept = await deps.store.get(key).catch(() => undefined);
   // without the store nothing is composed: every composition is paid, and the store is also its budget
   if (kept === undefined) return json({ error: 'busy' }, 503, { 'Retry-After': '60' });
-  if (kept) return json(kept.ok ? { ok: true, text: kept.text, pairs: kept.pairs } : { ok: false });
+  if (kept) return json(kept.ok ? { ok: true, text: kept.text } : { ok: false });
 
   const limit = dailyLimit(env);
   // switched off, or the model's key is refused: nothing is asked and the day's budget is not spent (the kept parables above are still given)
@@ -121,10 +121,10 @@ export async function mashalRoute(req: Request, env: MashalEnv, deps: MashalDeps
       if (e instanceof Error && e.message === 'off') return OFF();
       return e instanceof Error && e.message === 'busy' ? json({ error: 'busy' }, 503, { 'Retry-After': '60' }) : json({ error: 'failed' }, 502);
     }
-    const read = readParable(answer, pairs);
+    const read = readParable(answer);
     if (read.ok) {
       // the list of rough words of «Отзывы»: such a parable is not shown, whatever the model thought
-      if (roughWords(`${read.parable.text} ${read.parable.pairs.join(' ')}`).length) problems = ['rough words'];
+      if (roughWords(read.parable.text).length) problems = ['rough words'];
       else parable = read.parable;
     } else if (read.why === 'not') {
       await deps.store.put(key, profession, { ok: false }).catch(() => {});
@@ -136,5 +136,5 @@ export async function mashalRoute(req: Request, env: MashalEnv, deps: MashalDeps
     return json({ error: 'failed' }, 502);
   }
   await deps.store.put(key, profession, { ok: true, ...parable }).catch((e) => console.warn('mashal: not kept —', e instanceof Error ? e.message : e));
-  return json({ ok: true, text: parable.text, pairs: parable.pairs });
+  return json({ ok: true, text: parable.text });
 }

@@ -4,12 +4,12 @@
  *   npx tsx scripts/mashal-cards.ts          пишет файл заново
  *
  * Собирается из карточек дней (public/maamarim/<маамар>/mashal/<NN>.json): мысль главы, притча маамара с цитатой, пары
- * «притча ↔ маамар», вопрос «где притча кончается» со словами главы, вывод проекта и образы готовых профессий.
+ * «притча ↔ маамар», вопрос «где притча кончается» со словами главы, вывод проекта и истории готовых профессий.
  * Руками файл не править: меняется карточка — запустить скрипт (устаревший файл ловит check-mashal.ts).
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { MAAMARIM, dayFile } from '../src/maamarim';
-import { PROFESSIONS, type MashalCard } from '../src/core/mashalRules';
+import { PROFESSIONS, storyParas, type MashalCard } from '../src/core/mashalRules';
 
 export const DOC = 'docs/MASHAL-CARDS.md';
 export const cardOf = (id: string, day: number): MashalCard | null => {
@@ -24,9 +24,12 @@ export function buildDoc(): string {
     '',
     'Собрано `npx tsx scripts/mashal-cards.ts` из `public/maamarim/<маамар>/mashal/<NN>.json`. **Руками не править.**',
     '',
-    '**Статус всех карточек: раввином не проверено.** Карточки написаны проектом только по тексту главы; притчи профессий —',
-    'образы проекта, а не слова маамара. Проверяющему: главное — столбец «В маамаре» (точно ли это сказано в главе),',
-    'вопрос «Где притча кончается?» и «Вывод». Замечания — владельцу; правка — в JSON карточки, потом снова этот скрипт.',
+    '**Статус всех карточек: раввином не проверено.** Притча маамара, пары, вопрос и вывод написаны проектом только по тексту',
+    'главы. «Мысль главы» и истории профессий — тексты владельца (24.12.2026); это истории проекта, а не слова маамара.',
+    'У учителя и инженера в днях 2 и 9–13 — прежние истории проекта: в присланном файле их не было.',
+    'Проверяющему: главное — столбец «В маамаре» (точно ли это сказано в главе), вопрос «Где притча кончается?», «Вывод» и то,',
+    'не говорят ли истории профессий о маамаре больше, чем в нём сказано. Замечания — владельцу; правка — в JSON карточки,',
+    'потом снова этот скрипт.',
     '',
   ];
   for (const m of MAAMARIM) {
@@ -43,11 +46,12 @@ export function buildDoc(): string {
       out.push(`- верно: ${c.break.right}`, ...c.break.wrong.map((w) => `- неверно: ${w}`), '');
       out.push(`Почему: ${c.break.why}`, '', `Слова главы (часть ${c.break.part}): ${c.break.he}`, '', `Перевод: ${c.break.tr}`, '');
       out.push(`**Вывод проекта.** ${c.life}`, '');
-      out.push('<details><summary>Притчи профессий</summary>', '');
+      out.push('<details><summary>Истории профессий</summary>', '');
       for (const id of PROFESSIONS) {
         const p = c.pro[id];
         if (!p) continue;
-        out.push(`**${PRO_RU[id] ?? id}.** ${p.text}`, '', ...p.pairs.map((s, k) => `${k + 1}. ${s} → ${c.pairs[k].n}`), '');
+        const [first, ...rest] = storyParas(p.text);
+        out.push(`**${PRO_RU[id] ?? id}.** ${first ?? ''}`, '', ...rest.flatMap((x) => [x, '']));
       }
       out.push('</details>', '');
     }

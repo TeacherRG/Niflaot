@@ -1,8 +1,9 @@
 /**
  * «Профессиональная притча» (src/core/mashalRules.ts, MashalPage.tsx): карточки дней.
  * У каждой карточки — все поля; цитаты на иврите действительно стоят в тексте дня (сравнение по буквам) и не длиннее
- * 15 слов; части текста существуют; пар 3–4; у каждой готовой профессии — притча не длиннее 90 слов и столько же образов,
- * сколько пар; Имена — как на сайте; варианты вопроса разные; дни с карточками = `mashal` маамара; реестр
+ * 15 слов; части текста существуют; пар 3–4 (их соединяют на притче самой главы: образы и мысли разные и не повторяются);
+ * у каждой готовой профессии — история в 1–3 абзаца, не длиннее 130 слов, без «ты», иврита и разметки; Имена — как на
+ * сайте; варианты вопроса разные; дни с карточками = `mashal` маамара; реестр
  * docs/MASHAL-CARDS.md свежий; правила профессии (cleanProfession), плитка игры (mashalTile) и ключи интерфейса `pm.*`
  * на пяти языках.
  * Притча от ИИ (assistant/src/mashal.ts) — без сети: карточка, хранилище и модель — подставные; что уходит модели, что от неё
@@ -10,7 +11,7 @@
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { MAAMARIM, dayFile } from '../src/maamarim';
-import { FULL_NAME, PAIRS_MAX, PAIRS_MIN, PARABLE_SYSTEM, PROFESSIONS, cardStamp, cleanProfession, heLetters, notWork, parableKey, parableProblems, parablePrompt, professionKey, readParable, shuffled, type MashalCard } from '../src/core/mashalRules';
+import { FULL_NAME, PAIRS_MAX, PAIRS_MIN, PARABLE_SYSTEM, PROFESSIONS, TORAH_WORD, cardStamp, cleanProfession, heLetters, notWork, parableKey, parableProblems, parablePrompt, professionKey, readParable, shuffled, storyOnly, storyParas, storyProblems, type MashalCard } from '../src/core/mashalRules';
 import { MASHAL_PER_IP, mashalRoute, type MashalDeps, type MashalKept } from '../assistant/src/mashal';
 import { mashalTile } from '../src/core/zipReminder';
 import { buildDoc, cardOf, DOC } from './mashal-cards';
@@ -71,6 +72,8 @@ for (const m of MAAMARIM) {
       if (p.n.length > 110 || p.m.length > 110) err(`${at}: pair ${k + 1} is too long`);
     });
     if (new Set(c.pairs.map((p) => p.n)).size !== c.pairs.length) err(`${at}: the same statement twice`);
+    // the pairs are joined on the chapter's own parable: its images are the cards to choose from
+    if (new Set(c.pairs.map((p) => p.m.trim().toLocaleLowerCase('ru'))).size !== c.pairs.length) err(`${at}: the same image of the parable twice`);
     const b = c.break;
     if (b.kind !== 'limit' && b.kind !== 'said') err(`${at}: break.kind ${b.kind}`);
     own(b.right, `${at} break.right`);
@@ -91,10 +94,10 @@ for (const m of MAAMARIM) {
         continue;
       }
       parables++;
-      for (const x of parableProblems(p, c.pairs.length)) err(`${at} ${id}: ${x}`);
+      for (const x of storyProblems(p)) err(`${at} ${id}: ${x}`);
       own(p.text, `${at} ${id} text`);
-      p.pairs.forEach((s, k) => own(s, `${at} ${id} pair ${k + 1}`));
-      if (/\bты\b|\bтебя\b|\bтвой\b/i.test(p.text)) err(`${at} ${id}: «ты» — the parable speaks on «вы»`);
+      if (/(?<![\p{L}])(ты|тебя|тебе|тобой|твой|твоя|твоё|твои)(?![\p{L}])/iu.test(p.text)) err(`${at} ${id}: «ты» — the story speaks on «вы»`);
+      if (/ираат|гиматри/i.test(p.text)) err(`${at} ${id}: spelling (ират шамаим, гематрия)`);
     }
     for (const id of Object.keys(c.pro)) if (!(PROFESSIONS as readonly string[]).includes(id)) err(`${at}: unknown profession «${id}»`);
     // the right answer is not always in the same place
@@ -115,46 +118,62 @@ for (const b of bad) if (b.trim() !== 'врач' && cleanProfession(b) !== null 
 if (cleanProfession('  врач  ') !== 'врач') err('cleanProfession does not trim');
 if (professionKey('ПрограммИст ') !== professionKey('программист')) err('professionKey: case');
 if (professionKey('шофёр') !== professionKey('шофер')) err('professionKey: ё');
-// a parable with a full Name, with markup, too long, with the wrong number of pairs — refused
-const ok = { text: 'Слово за словом вы строите дело: сначала одно, потом другое, и в конце оно стоит крепко и служит людям каждый день без остановки.', pairs: ['раз два три', 'четыре пять', 'шесть семь'] };
-if (parableProblems(ok, 3).length) err(`parableProblems refuses a good parable: ${parableProblems(ok, 3).join('; ')}`);
-if (!parableProblems({ ...ok, text: ok.text + ' Так хочет Бог.' }, 3).length) err('parableProblems accepts a full Name');
-if (!parableProblems({ ...ok, text: ok.text + ' <script>' }, 3).length) err('parableProblems accepts markup');
-if (!parableProblems(ok, 4).length) err('parableProblems accepts a wrong number of pairs');
-if (!parableProblems({ ...ok, text: (ok.text + ' ').repeat(8) }, 3).length) err('parableProblems accepts a long text');
-if (!parableProblems({ ...ok, pairs: ['раз два три', 'раз два три', 'шесть'] }, 3).length) err('parableProblems accepts repeated pairs');
-if (parableProblems({ ...ok, text: ok.text.replace('дело', 'богатое дело') }, 3).length) err('parableProblems: «богатое» is not a Name');
+// a story from the model with a full Name, with markup, too long, with a word about the Torah — refused
+const ok = { text: 'Слово за словом вы строите дело: сначала одно, потом другое, и в конце оно стоит крепко и служит людям каждый день без остановки.' };
+if (parableProblems(ok).length) err(`parableProblems refuses a good story: ${parableProblems(ok).join('; ')}`);
+if (!parableProblems({ text: ok.text + ' Так хочет Бог.' }).length) err('parableProblems accepts a full Name');
+if (!parableProblems({ text: ok.text + ' <script>' }).length) err('parableProblems accepts markup');
+if (!parableProblems({ text: (ok.text + ' ').repeat(8) }).length) err('parableProblems accepts a long text');
+if (!parableProblems({ text: ok.text + ' Так сказано в маамаре.' }).length) err('parableProblems accepts a word about the maamar');
+if (parableProblems({ text: ok.text.replace('дело', 'богатое дело') }).length) err('parableProblems: «богатое» is not a Name');
+// a ready story of a card: paragraphs, the length, the Names; it may say where the comparison ends
+const story = { text: `${ok.text}\n\n${ok.text}\n\nЭто только сравнение: в маамаре речь идёт о большем, чем любая работа человека.` };
+if (storyProblems(story).length) err(`storyProblems refuses a good story: ${storyProblems(story).join('; ')}`);
+if (!storyProblems({ text: story.text + '\n\n' + ok.text }).length) err('storyProblems accepts four paragraphs');
+if (!storyProblems({ text: story.text.replace('\n\n', '\n\n\n') }).length) err('storyProblems accepts a wider gap between paragraphs');
+if (!storyProblems({ text: story.text + ' Так хочет Бог.' }).length) err('storyProblems accepts a full Name');
+if (!storyProblems({ text: story.text + ' שלום' }).length) err('storyProblems accepts Hebrew');
+if (!storyProblems({ text: (ok.text + ' ').repeat(8).trim() }).length) err('storyProblems accepts a long text');
+if (!storyProblems({ ...story, pairs: ['раз'] }).length) err('storyProblems accepts the old `pairs` of a profession');
+if (storyParas(story.text).length !== 3) err('storyParas: three paragraphs');
+if (storyOnly(story.text) !== `${ok.text} ${ok.text}`) err(`storyOnly keeps a paragraph about the maamar: «${storyOnly(story.text)}»`);
 
 // ── a parable from the model (assistant/src/mashal.ts): the card, the store and the model are stand-ins ──
 {
   const m = MAAMARIM.find((x) => x.mashal?.length)!;
   const card = cardOf(m.id, m.mashal![3])!; // a day with four pairs
-  const n = card.pairs.length;
-  const good = { ok: true, text: 'Каждое утро вы открываете книги учёта и сводите приход с расходом. Запас, о котором знает только владелец, лежит отдельно и в обычные дни не трогается. Когда приходит трудный месяц, его достают и отдают тем, кто работает с людьми каждый день.', pairs: Array.from({ length: n }, (_, k) => `образ номер ${['один', 'два', 'три', 'четыре', 'пять'][k]} из работы`) };
+  const good = { ok: true, text: 'Каждое утро вы открываете книги учёта и сводите приход с расходом. Запас, о котором знает только владелец, лежит отдельно и в обычные дни не трогается. Когда приходит трудный месяц, его достают и отдают тем, кто работает с людьми каждый день.' };
 
   // what the model is given
   const { system, user } = parablePrompt(card, 'бухгалтер');
   if (system !== PARABLE_SYSTEM) err('parablePrompt: the system prompt');
   if (!user.includes('<profession>бухгалтер</profession>')) err('parablePrompt: no profession in the prompt');
   for (const p of card.pairs) if (!user.includes(p.n) || !user.includes(p.m)) err('parablePrompt: a statement of the card is missing');
-  if (!user.includes(card.pro.dev.text) || !user.includes(card.pro.home.text)) err('parablePrompt: the examples are missing');
+  // the examples: the stories themselves — without the paragraphs that speak about the maamar or about the comparison
+  for (const id of ['dev', 'home'] as const) {
+    const story = storyOnly(card.pro[id].text);
+    if (!story || !user.includes(story)) err(`parablePrompt: the example «${id}» is missing`);
+    if (TORAH_WORD.test(story)) err(`parablePrompt: the example «${id}» speaks about the Torah`);
+    for (const para of storyParas(card.pro[id].text)) if (TORAH_WORD.test(para) && user.includes(para)) err(`parablePrompt: a paragraph about the maamar goes to the model («${id}»)`);
+  }
+  if (/pairs/i.test(system)) err('parablePrompt: the system prompt still asks for pairs');
   if (user.includes(card.break.right) || user.includes(card.life)) err('parablePrompt: the question and the conclusion are not for the model');
   if (/[\u05d0-\u05ea]/.test(user)) err('parablePrompt: Hebrew in the prompt');
 
   // what is taken from it
-  if (!readParable(JSON.stringify(good), n).ok) err(`readParable refuses a good answer: ${JSON.stringify(readParable(JSON.stringify(good), n))}`);
-  if (!readParable('```json\n' + JSON.stringify(good) + '\n```', n).ok) err('readParable: a fenced answer');
+  if (!readParable(JSON.stringify(good)).ok) err(`readParable refuses a good answer: ${JSON.stringify(readParable(JSON.stringify(good)))}`);
+  if (!readParable('```json\n' + JSON.stringify(good) + '\n```').ok) err('readParable: a fenced answer');
   const no = (answer: string | null, why: string, what: string) => {
-    const r = readParable(answer, n);
+    const r = readParable(answer);
     if (r.ok || r.why !== why) err(`readParable: ${what} → ${JSON.stringify(r)}`);
   };
   no(null, 'not', 'a refusal');
-  no('{"ok":false,"text":"","pairs":[]}', 'not', '«not a profession»');
+  no('{"ok":false,"text":""}', 'not', '«not a profession»');
   no('это не JSON', 'bad', 'not JSON');
   no(JSON.stringify({ ...good, text: good.text + ' Так учит Тора.' }), 'bad', 'a word about the Torah');
   no(JSON.stringify({ ...good, text: good.text + ' Так хочет Бог.' }), 'bad', 'a Name in full');
   no(JSON.stringify({ ...good, text: good.text + ' שלום' }), 'bad', 'Hebrew');
-  no(JSON.stringify({ ...good, pairs: good.pairs.slice(1) }), 'bad', 'a missing image');
+  no(JSON.stringify({ ...good, text: 'Коротко.' }), 'bad', 'a story of one word');
   no(JSON.stringify({ ...good, text: good.text + ' <b>важно</b>' }), 'bad', 'markup');
   if (cardStamp(card) === cardStamp({ ...card, pairs: card.pairs.map((p, k) => (k ? p : { ...p, n: p.n + '!' })) })) err('cardStamp: a changed statement keeps the stamp');
   if (parableKey(m.id, 4, 'ru', card, 'Бухгалтер ') !== parableKey(m.id, 4, 'ru', card, 'бухгалтер')) err('parableKey: the case of the profession');
@@ -197,7 +216,7 @@ if (parableProblems({ ...ok, text: ok.text.replace('дело', 'богатое �
     });
     const ask = async (body: unknown, ip?: string, method = 'POST') => {
       const res = await mashalRoute(new Request('https://x/mashal', { method, body: method === 'POST' ? (typeof body === 'string' ? body : JSON.stringify(body)) : undefined }), { MASHAL_DAILY_LIMIT: over.limit }, deps(ip));
-      return { status: res.status, body: (await res.json().catch(() => null)) as { ok?: boolean; text?: string; pairs?: string[]; error?: string; ai?: boolean } | null };
+      return { status: res.status, body: (await res.json().catch(() => null)) as { ok?: boolean; text?: string; pairs?: unknown; error?: string; ai?: boolean } | null };
     };
     return { ask, calls, kept, spent };
   };
@@ -208,7 +227,7 @@ if (parableProblems({ ...ok, text: ok.text.replace('дело', 'богатое �
   try {
     let w = world();
     let r = await w.ask(q('бухгалтер'));
-    if (r.status !== 200 || r.body?.ok !== true || r.body.text !== good.text || r.body.pairs?.length !== n) err(`route: a good parable → ${r.status} ${JSON.stringify(r.body)}`);
+    if (r.status !== 200 || r.body?.ok !== true || r.body.text !== good.text || 'pairs' in r.body) err(`route: a good story → ${r.status} ${JSON.stringify(r.body)}`);
     if (w.calls.length !== 1 || !w.calls[0].user.includes('<profession>бухгалтер</profession>')) err('route: the model is asked once, with the profession');
     r = await w.ask(q(' Бухгалтер '), 'ip-2');
     if (r.body?.ok !== true || w.calls.length !== 1) err('route: the same profession is composed again instead of being taken from the store');
@@ -255,7 +274,7 @@ if (parableProblems({ ...ok, text: ok.text.replace('дело', 'богатое �
       r = await w.ask(q(bad));
       if (r.status !== 200 || r.body?.ok !== false || w.calls.length) err(`route: «${bad}» → ${r.status} ${JSON.stringify(r.body)}, model calls ${w.calls.length}`);
     }
-    w = world({ answers: ['{"ok":false,"text":"","pairs":[]}'] });
+    w = world({ answers: ['{"ok":false,"text":""}'] });
     r = await w.ask(q('абракадабра'));
     const again = await w.ask(q('абракадабра'), 'ip-2');
     if (r.body?.ok !== false || again.body?.ok !== false || w.calls.length !== 1) err('route: «not a profession» is not kept');
@@ -332,4 +351,4 @@ if (errors.length) {
   console.error(errors.map((e) => '✗ ' + e).join('\n'));
   process.exit(1);
 }
-console.log(`✓ «Профессиональная притча»: ${cards} карточек, ${parables} притч профессий — цитаты стоят в тексте глав, пары, вопросы, Имена; реестр свежий; притча от ИИ — что уходит модели, что принимается, бюджет и хранилище; ${keys.length} строк интерфейса на 5 языках`);
+console.log(`✓ «Профессиональная притча»: ${cards} карточек, ${parables} историй профессий — цитаты стоят в тексте глав, пары, вопросы, Имена; реестр свежий; притча от ИИ — что уходит модели, что принимается, бюджет и хранилище; ${keys.length} строк интерфейса на 5 языках`);

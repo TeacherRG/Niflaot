@@ -3,7 +3,7 @@
  * Правила — mashalRules.ts. Карточка — public/maamarim/<маамар>/mashal/<NN>.json (пока только по-русски).
  * Профессия — `niflaot:profession` = {id?, own?}: только на устройстве. Отметки — `niflaot:mashal-done` =
  * {"<маамар>:<день>": время в с}: синхронизируются, как `niflaot:maamar-done`.
- * Притча для своей профессии — сервер проекта (assistant/src/mashal.ts): POST /mashal; ответ помнится на устройстве.
+ * История для своей профессии — сервер проекта (assistant/src/mashal.ts): POST /mashal; ответ помнится на устройстве.
  * Где остановились — `niflaot:mashal-run` (одна игра, последняя): только на устройстве.
  */
 import { useCallback, useEffect, useState } from 'react';
@@ -95,8 +95,8 @@ export function useMashalDone(): [Record<string, number>, (id: string, day: numb
 // ——— где остановились ———
 /**
  * Начатая игра дня: шаг, на котором читатель и до которого дошёл, ответ на вопрос (найден ли верный и какие варианты уже
- * отброшены), сколько пар соединено у каждой профессии и какие профессии сегодня уже смотрели. Вышел посреди игры —
- * на первом экране «Продолжить». Помнится одна игра — последняя; только на устройстве.
+ * отброшены), сколько пар соединено (пары — на притче самой главы, одни для всех профессий) и какие профессии сегодня уже
+ * смотрели. Вышел посреди игры — на первом экране «Продолжить». Помнится одна игра — последняя; только на устройстве.
  */
 export const MASHAL_RUN_KEY = 'niflaot:mashal-run';
 export interface MashalRun {
@@ -106,7 +106,8 @@ export interface MashalRun {
   far: number;
   ok: boolean;
   no: number[];
-  m: Record<string, number>;
+  /** пар соединено */
+  j: number;
   seen: string[];
 }
 const int = (x: unknown, lo: number, hi: number) => (typeof x === 'number' && Number.isInteger(x) ? Math.max(lo, Math.min(hi, x)) : lo);
@@ -115,15 +116,15 @@ export function readRun(id: string, day: number): MashalRun | null {
     const s = JSON.parse(localStorage.getItem(MASHAL_RUN_KEY) ?? 'null');
     if (!s || typeof s !== 'object' || s.k !== mashalKey(id, day)) return null;
     const far = int(s.far, 1, 5);
-    const m: Record<string, number> = {};
-    if (s.m && typeof s.m === 'object') for (const [key, n] of Object.entries(s.m).slice(0, 24)) m[String(key).slice(0, 60)] = int(n, 0, 12);
+    // a game begun before 24.12.2026 kept the pairs by profession (`m`): the most of them is taken
+    const old = s.m && typeof s.m === 'object' ? Math.max(0, ...Object.values(s.m).slice(0, 24).map((n) => int(n, 0, 12))) : 0;
     return {
       k: s.k,
       step: Math.min(int(s.step, 1, 5), far),
       far,
       ok: s.ok === true,
       no: Array.isArray(s.no) ? s.no.filter((x: unknown) => typeof x === 'number' && Number.isInteger(x) && x >= 0 && x < 8).slice(0, 8) : [],
-      m,
+      j: 'j' in s ? int(s.j, 0, 12) : old,
       seen: Array.isArray(s.seen) ? s.seen.filter((x: unknown) => typeof x === 'string').map((x: string) => x.slice(0, 60)).slice(0, 24) : [],
     };
   } catch {
@@ -196,10 +197,9 @@ export type Asked = { ok: true; parable: ProParable } | { ok: false; why: 'not' 
  * от нас уходят только маамар, день и слово профессии). Ответ проверяется ещё раз здесь и помнится на устройстве.
  */
 export async function askParable(id: string, day: number, profession: string, card: MashalCard): Promise<Asked> {
-  const pairs = card.pairs.length;
   const key = aiId(id, day, card, profession);
   const had = readAi()[key];
-  if (had && !parableProblems(had, pairs).length) return { ok: true, parable: { text: had.text, pairs: had.pairs } };
+  if (had && !parableProblems(had).length) return { ok: true, parable: { text: had.text } };
   if (!AI_PARABLES) return { ok: false, why: 'off' };
   try {
     const res = await fetch(server(), {
@@ -215,10 +215,10 @@ export async function askParable(id: string, day: number, profession: string, ca
     }
     if (res.status === 429 || res.status === 503) return { ok: false, why: 'busy' };
     if (!res.ok) return { ok: false, why: 'fail' };
-    const out = (await res.json()) as { ok?: boolean; text?: string; pairs?: string[] };
+    const out = (await res.json()) as { ok?: boolean; text?: string };
     if (!out.ok) return { ok: false, why: 'not' };
-    const parable = { text: String(out.text ?? ''), pairs: Array.isArray(out.pairs) ? out.pairs.map(String) : [] };
-    if (parableProblems(parable, pairs).length) return { ok: false, why: 'fail' };
+    const parable = { text: String(out.text ?? '') };
+    if (parableProblems(parable).length) return { ok: false, why: 'fail' };
     try {
       const all = readAi();
       all[key] = { ...parable, t: Math.floor(Date.now() / 1000) };
