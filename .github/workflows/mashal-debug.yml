@@ -4,7 +4,6 @@ name: Mashal debug (temporary)
 on:
   push:
     branches: ['claude/mashal-debug']
-  workflow_dispatch:
 
 permissions:
   contents: read
@@ -12,35 +11,21 @@ permissions:
 jobs:
   debug:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with:
-          node-version: 22
-      # что отвечает сам сервер сайта (как страница: с её Origin)
+      # что отвечает сам сервер сайта (как страница: с её Origin); модель не спрашивается
       - name: The live server
         run: |
           W=https://niflaot-assistant.niflaot.workers.dev
-          echo '--- /account/config'
-          curl -sS -m 30 -H 'Origin: https://niflaot.app' "$W/account/config" | head -c 600; echo
-          echo '--- /mashal: не профессия (без карточки и модели)'
+          echo '--- GET /mashal: составляются ли притчи'
+          curl -sS -m 30 -i "$W/mashal" -H 'Origin: https://niflaot.app' | tr -d '\r' | sed -n '1p;/^cache-control/Ip;/^access-control-allow-origin/Ip;/^$/,$p'; echo
+          echo '--- POST /mashal: бухгалтер, день 4'
+          curl -sS -m 60 -i -w '\n(time %{time_total} s)\n' -X POST "$W/mashal" -H 'Origin: https://niflaot.app' -H 'Content-Type: application/json' \
+            --data '{"maamar":"bati-5727","day":4,"lang":"ru","profession":"бухгалтер"}' | tr -d '\r' | sed -n '1p;/^$/,$p'; echo
+          echo '--- POST /mashal: не профессия'
           curl -sS -m 30 -i -X POST "$W/mashal" -H 'Origin: https://niflaot.app' -H 'Content-Type: application/json' \
             --data '{"maamar":"bati-5727","day":4,"lang":"ru","profession":"вор"}' | tr -d '\r' | sed -n '1p;/^$/,$p'; echo
-          echo '--- /mashal: нет такой карточки'
-          curl -sS -m 30 -i -X POST "$W/mashal" -H 'Origin: https://niflaot.app' -H 'Content-Type: application/json' \
-            --data '{"maamar":"bati-5727","day":77,"lang":"ru","profession":"бухгалтер"}' | tr -d '\r' | sed -n '1p;/^$/,$p'; echo
-          echo '--- /mashal: бухгалтер, день 4'
-          curl -sS -m 120 -i -w '\n(time %{time_total} s)\n' -X POST "$W/mashal" -H 'Origin: https://niflaot.app' -H 'Content-Type: application/json' \
-            --data '{"maamar":"bati-5727","day":4,"lang":"ru","profession":"бухгалтер"}' | tr -d '\r' | sed -n '1p;/^$/,$p'; echo
-          echo '--- /chat: ИИ-учитель (тот же ключ)'
-          curl -sS -m 90 -i -w '\n(time %{time_total} s)\n' -X POST "$W/chat" -H 'Origin: https://niflaot.app' -H 'Content-Type: application/json' \
-            --data '{"messages":[{"role":"user","content":"Шалом! Ответь одним словом: «работает»."}]}' | tr -d '\r' | sed -n '1p;/^$/,$p' | head -c 1500; echo
-      - run: npm ci
-      - run: npm ci
-        working-directory: assistant
-      # тот же запрос к модели, что делает сервер, и те же проверки ответа
-      - name: The model
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: npx tsx assistant/debug-mashal.mts
+          echo '--- GET /mashal без Origin'
+          curl -sS -m 30 -o /dev/null -w '%{http_code}\n' "$W/mashal"
+          echo '--- /account/config'
+          curl -sS -m 30 -H 'Origin: https://niflaot.app' "$W/account/config" | head -c 300; echo
