@@ -65,6 +65,8 @@ html.rm-focus .mm .rm-split:not(.solo) .rm-tools>.mm-view{display:flex;margin:0 
   .mm .mm-col-he p.he{font-size:19px;line-height:1.65;text-align:right}
   .mm .mm-view{width:100%}
   .mm .mm-view button{padding-inline:8px}
+  /* «Hebrew and translation · Hebrew · Translation» — на 360 px длиннее строки: подпись переносится, а не раздвигает страницу */
+  .mm .mm-view button{white-space:normal;min-width:0;line-height:1.2}
 }
 /* телефон боком и «на весь экран»: текст — в узкой колонке рядом со слайдом */
 @media (orientation:landscape) and (max-height:500px){
