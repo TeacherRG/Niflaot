@@ -392,6 +392,7 @@ const en: Messages = {
   'maamar.credit.rebbe': "Text — the Lubavitcher Rebbe’s maamar “Basi LeGani” of 5727 (© Kehot Publication Society). Slides — the Niflaot project: an explanation of the chapter’s text only.",
   'maamar.done': "I have read this day",
   'maamar.allDays': "All {m} days of the maamar",
+  'maamar.slidesRu': "The slides are in Russian for now.",
   'maamar.view': "How to show the text",
   'maamar.view.cols': "Hebrew and translation",
   'maamar.view.he': "Hebrew",

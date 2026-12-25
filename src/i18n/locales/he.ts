@@ -658,6 +658,7 @@ const he: Partial<Messages> = {
   'maamar.credit.rebbe': "הטקסט — מאמר ״באתי לגני״ תשכ״ז של הרבי מליובאוויטש (© Kehot Publication Society). השקופיות — של פרויקט נפלאות: הסבר לפי נוסח הפרק בלבד.",
   'maamar.done': "קראתי את היום הזה",
   'maamar.allDays': "כל {m} ימי המאמר",
+  'maamar.slidesRu': "השקופיות בינתיים ברוסית בלבד.",
   'maamar.view': "איך להציג את הטקסט",
   'maamar.view.cols': "עברית ותרגום",
   'maamar.view.he': "עברית",

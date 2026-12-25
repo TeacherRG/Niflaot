@@ -429,6 +429,7 @@ const uk: Partial<Messages> = {
   'maamar.credit.rebbe': "Текст — маамар Любавицького Ребе «Баті ле-гані» 5727 року (© Kehot Publication Society). Слайди — проєкту Ніфлаот: пояснення лише за текстом розділу.",
   'maamar.done': "Я прочитав(ла) цей день",
   'maamar.allDays': "Усі {m} днів маамару",
+  'maamar.slidesRu': "Слайди — поки що російською.",
   'maamar.view': "Як показати текст",
   'maamar.view.cols': "Іврит і переклад",
   'maamar.view.he': "Іврит",

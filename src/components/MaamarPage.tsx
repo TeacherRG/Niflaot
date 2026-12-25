@@ -235,7 +235,11 @@ export function MaamarPage({ id, day: asked, part }: { id?: string; day?: number
                 </aside>
               )}
               <section className="rm-text sc-text" ref={textBox}>
-                {slides && slides.length > 1 && <p className="mm-hint no-print">{t('maamar.hint', { m: slides.length })}</p>}
+                {slides && (slides.length > 1 || ui !== 'ru') && (
+                  <p className="mm-hint no-print">
+                    {[slides.length > 1 && t('maamar.hint', { m: slides.length }), ui !== 'ru' && t('maamar.slidesRu')].filter(Boolean).join(' ')}
+                  </p>
+                )}
                 <div className="rm-tools no-print">
                   <span className="rm-where he" lang="he">
                     {text.where}
