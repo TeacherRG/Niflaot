@@ -14,7 +14,7 @@ import { dayOn } from '../core/maamar';
 import { MAAMARIM, maamarById, maamarLang, maamarTr, type Maamar, type MaamarDay } from '../maamarim';
 import { PROFESSIONS, cleanProfession, shuffled, type MashalCard, type ProId, type ProParable } from '../core/mashalRules';
 import { askParable, clearRun, loadMashalAudio, loadMashalCard, mashalKey, readRun, readVoiceMode, saveProfession, saveRun, saveVoiceMode, useAiReady, useMashalDone, useProfession, type Profession } from '../core/mashal';
-import { answerCues, dayLength, dayVoiced, findAudio, optionId, startCue, stepCues, wrongCue, type AudioManifest, type Cue, type VoiceStep } from '../core/mashalAudio';
+import { answerCues, dayLength, dayVoiced, findAudio, optionId, questOpen, startCue, stepCues, wrongCue, type AudioManifest, type Cue, type VoiceStep } from '../core/mashalAudio';
 import { useVoiceQueue, type Clip, type VoiceQueue, type VoiceState } from '../core/voiceQueue';
 import './mashalPage.css';
 
@@ -217,8 +217,10 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
   const parable: ProParable | null = !card || !profession ? null : 'id' in profession ? (card.pro[profession.id] ?? null) : ai?.key === own && ai.state === 'ok' ? ai.parable : null;
   const mine = profession ? proKey(profession) : '';
   const matched = Math.min(pairs, joined);
-  // the recordings are Russian, and so are the game's own lines they read: the audio quest is offered on the Russian site
-  const hasVoice = ui === 'ru' && !!audio && Object.keys(audio.files).length > 0;
+  // the recordings are Russian, and so are the game's own lines they read: the audio quest is offered on the Russian site —
+  // and only once the whole of it is recorded (the owner, 25.12.2026: «Сделай кнопку слушать, когда всё будет готово»):
+  // until then the page says nothing of it
+  const hasVoice = ui === 'ru' && questOpen(audio);
   const canVoice = hasVoice && !!card && dayVoiced(audio, card, day);
   const voiceOn = listen && canVoice;
   const readyPro = profession && 'id' in profession ? profession.id : null;
@@ -539,7 +541,8 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
                 </li>
               ))}
             </ol>
-            {hasVoice && (
+            {/* «Читать | Слушать» — only where the voice can lead the whole day */}
+            {canVoice ? (
               <div className="msh-mode">
                 <h3 className="msh-h3" id="msh-mode">
                   {t('pm.voice.h')}
@@ -553,7 +556,7 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
                   </button>
                 </div>
                 <p className="msh-note" role="status">
-                  {!listen ? t('pm.voice.readP') : canVoice ? t('pm.voice.p', { n: minutes }) : t('pm.voice.notYet')}
+                  {listen ? t('pm.voice.p', { n: minutes }) : t('pm.voice.readP')}
                 </p>
                 {voiceOn && (
                   <p className="msh-about">
@@ -562,6 +565,15 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
                   </p>
                 )}
               </div>
+            ) : (
+              // the text of this day was changed after its recording: who chose «Слушать» is told why the day is silent
+              hasVoice &&
+              !!card &&
+              listen && (
+                <p className="msh-note" role="status">
+                  {t('pm.voice.notYet')}
+                </p>
+              )
             )}
             <h3 className="msh-h3" id="msh-pro">
               {t('pm.pro.h')}

@@ -10,6 +10,10 @@
  * (Cloudflare R2, `AUDIO_BASE`); в git — только список `public/maamarim/<маамар>/mashal/audio.json`: место → файл,
  * длительность и метка текста `t`. **Страница играет запись, только если метка равна метке текста на экране:** текст
  * изменили — старая запись молчит, пока место не запишут заново (голос не говорит того, чего нет на экране).
+ *
+ * **Выбор «Читать | Слушать» появляется, только когда записано всё** (владелец, 25.12.2026: «Сделай кнопку слушать, когда
+ * всё будет готово»): в списке стоит пометка `ready` — её ставит сценарий записи, когда готовы все места всех дней и
+ * общие реплики (`allRecorded`). До этого игра идёт как прежде, без единого слова об аудиоквесте.
  */
 import { PROFESSIONS, type MashalCard } from './mashalRules';
 
@@ -40,6 +44,11 @@ export interface AudioManifest {
   /** адрес папки записей этого маамара */
   base: string;
   voice: string;
+  /**
+   * аудиоквест маамара записан целиком — выбор «Слушать» открыт. Ставит сценарий записи и больше не снимает: после этого
+   * день с изменённым текстом просто идёт без голоса, пока его не запишут заново (`dayVoiced`)
+   */
+  ready?: boolean;
   /** день («00» — общие реплики игры, «01»…) → место → запись */
   files: Record<string, Record<string, AudioEntry>>;
 }
@@ -109,9 +118,20 @@ export function findAudio(man: AudioManifest | null | undefined, day: number, id
   return e && e.f && e.t === textStamp(text) ? { src: man!.base + e.f, d: e.d } : null;
 }
 
-/** день можно пройти аудиоквестом: записаны притча главы, вопрос с вариантами и вывод (история профессии — у каждой своя) */
+/** записано всё: у каждого места — запись по нынешнему тексту. По этому сценарий записи ставит пометку `ready` */
+export function allRecorded(man: AudioManifest | null | undefined, places: { day: number; id: string; text: string }[]): boolean {
+  return !!man && places.length > 0 && places.every((p) => !!findAudio(man, p.day, p.id, p.text));
+}
+
+/** аудиоквест маамара открыт читателю: записан целиком (до этого на странице нет выбора «Слушать») */
+export const questOpen = (man: AudioManifest | null | undefined): boolean => man?.ready === true;
+
+/**
+ * День можно пройти аудиоквестом: аудиоквест маамара открыт, и у этого дня записаны притча главы, вопрос с вариантами
+ * и вывод (история профессии — у каждой своя).
+ */
 export function dayVoiced(man: AudioManifest | null | undefined, card: VoicedCard, day: number): boolean {
-  if (!man) return false;
+  if (!man || !questOpen(man)) return false;
   const need = dayBlocks(card, day).filter((b) => !b.id.startsWith('pro:'));
   return need.every((b) => !!findAudio(man, day, b.id, b.text));
 }

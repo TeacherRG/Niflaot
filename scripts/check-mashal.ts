@@ -15,7 +15,7 @@ import { MAAMARIM, dayFile } from '../src/maamarim';
 import { FULL_NAME, PAIRS_MAX, PAIRS_MIN, PARABLE_SYSTEM, PROFESSIONS, TORAH_WORD, cardStamp, cleanProfession, heLetters, notWork, parableKey, parableProblems, parablePrompt, professionKey, readParable, shuffled, storyOnly, storyParas, storyProblems, type MashalCard } from '../src/core/mashalRules';
 import { MASHAL_PER_IP, mashalRoute, type MashalDeps, type MashalKept } from '../assistant/src/mashal';
 import { mashalTile } from '../src/core/zipReminder';
-import { commonBlocks, dayBlocks, dayVoiced, findAudio, optionId, startCue, stepCues, textStamp, wrongCue, type AudioManifest } from '../src/core/mashalAudio';
+import { allRecorded, commonBlocks, dayBlocks, dayVoiced, findAudio, optionId, questOpen, startCue, stepCues, textStamp, wrongCue, type AudioManifest } from '../src/core/mashalAudio';
 import { buildDoc, cardOf, DOC } from './mashal-cards';
 import ru from '../src/i18n/locales/ru';
 import en from '../src/i18n/locales/en';
@@ -104,12 +104,20 @@ for (const m of MAAMARIM) {
       const right = dayBlocks(c, day).find((b) => b.text === c.break.right)!;
       if (right.id !== optionId(c.break.right) || /RIGHT|CORRECT|TRUE/i.test(right.name)) err(`${at}: the file name of the right answer gives it away`);
       rightLetters.add(right.name.slice(-4, -3));
-      // a recording made for another text keeps silent
+      // «Слушать» is offered only when everything is recorded (the owner, 25.12.2026: «Сделай кнопку слушать, когда всё будет
+      // готово»): a day with all its own recordings is still not «voiced» until the list carries the mark `ready`
+      const places = dayBlocks(c, day).map((b) => ({ day, id: b.id, text: b.text }));
       const man: AudioManifest = { v: 1, base: 'https://files.niflaot.app/mashal-audio/x/', voice: 'x', files: { [dayFile(day)]: Object.fromEntries(dayBlocks(c, day).map((b) => [b.id, { f: `${b.name}-0000000000.mp3`, d: 3, t: textStamp(b.text) }])) } };
+      if (questOpen(man) || dayVoiced(man, c, day)) err(`${at}: the audio quest is offered before everything is recorded (no mark «ready» in the list)`);
+      if (!allRecorded(man, places)) err(`${at}: a day with all its recordings is not «all recorded»`);
+      if (allRecorded(man, [...places, { day, id: 'none', text: 'x' }]) || allRecorded(man, []) || allRecorded(null, places)) err(`${at}: «all recorded» with a place that has no recording`);
+      man.ready = true;
       if (!dayVoiced(man, c, day)) err(`${at}: a day with all its recordings is not «voiced»`);
+      // a recording made for another text keeps silent
       if (findAudio(man, day, 'idea', c.idea + ' ')) err(`${at}: a recording answers a text it was not made for`);
       man.files[dayFile(day)].idea.t = 'old';
       if (dayVoiced(man, c, day)) err(`${at}: a day with a stale recording counts as «voiced»`);
+      if (allRecorded(man, places)) err(`${at}: «all recorded» with a stale recording`);
     }
     quote(c.mashal.he, c.mashal.part, 'mashal');
     own(c.mashal.tr, `${at} mashal.tr`);

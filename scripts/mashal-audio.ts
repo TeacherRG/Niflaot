@@ -29,7 +29,7 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } fr
 import { promisify } from 'node:util';
 import { MAAMARIM, dayFile } from '../src/maamarim';
 import ru from '../src/i18n/locales/ru';
-import { AUDIO_BASE, COMMON, commonBlocks, dayBlocks, textStamp, type AudioBlock, type AudioEntry, type AudioManifest, type VoicedCard } from '../src/core/mashalAudio';
+import { AUDIO_BASE, COMMON, allRecorded, commonBlocks, dayBlocks, dayVoiced, textStamp, type AudioBlock, type AudioEntry, type AudioManifest, type VoicedCard } from '../src/core/mashalAudio';
 import { declick, dropouts, forVoice, healDropouts, spoken } from '../src/core/speech';
 
 const run = promisify(execFile);
@@ -54,6 +54,13 @@ const VOICE = process.env.MASHAL_VOICE ?? 'Charon';
 const GEN_VERSION = 1;
 const BUCKET = 'niflaot-rambam';
 const OUT = opt('out') ?? 'out/mashal-audio';
+/**
+ * Запросов к голосу за запуск — не больше, чем бы ни просили (владелец, 25.12.2026: «не забирай весь лимит ежедневный,
+ * оставь хотя бы минут 10»): у модели 100 запросов в сутки на весь проект, и из них же записывается «Слушать» сайта.
+ * 60 — запись, не меньше 40 остаётся сайту (запрос — до полутора минут звука). Запуск — один в сутки, после сброса
+ * лимита (09:00 по Вене). Тариф Gemini подняли — число меняет MASHAL_DAY_CAP.
+ */
+const DAY_CAP = Number(process.env.MASHAL_DAY_CAP ?? 60);
 /** запросов к голосу в минуту — не чаще */
 const RPM = Number(process.env.MASHAL_RPM ?? 8);
 const WORKERS = 3;
@@ -190,16 +197,27 @@ const readManifest = (id: string): AudioManifest => {
   const base = `${AUDIO_BASE}${id}/`;
   if (!existsSync(p)) return { v: 1, base, voice: VOICE, files: {} };
   const m = JSON.parse(readFileSync(p, 'utf8')) as AudioManifest;
-  return { v: 1, base, voice: m.voice ?? VOICE, files: m.files ?? {} };
+  return { v: 1, base, voice: m.voice ?? VOICE, ...(m.ready === true ? { ready: true } : {}), files: m.files ?? {} };
 };
-function writeManifest(id: string, man: AudioManifest, jobs: Job[]) {
+/**
+ * Список записей — в файл. Когда записаны все места всех дней и общие реплики, в списке появляется пометка `ready`:
+ * с ней на странице игры открывается выбор «Читать | Слушать» (владелец: «Сделай кнопку слушать, когда всё будет готово»).
+ * Пометка не снимается: изменили потом текст одного дня — без голоса идёт только он.
+ */
+function manifestOf(man: AudioManifest, jobs: Pick<Job, 'day' | 'id' | 'text'>[]): AudioManifest {
   // только записи, сделанные по нынешнему тексту: старая запись изменённого места никому не нужна
   const files: AudioManifest['files'] = {};
   for (const j of jobs) {
     const e = man.files[dayFile(j.day)]?.[j.id];
     if (e && e.t === textStamp(j.text)) (files[dayFile(j.day)] ??= {})[j.id] = e;
   }
-  writeFileSync(manifestPath(id), `${JSON.stringify({ v: 1, base: man.base, voice: man.voice, files }, null, 1)}\n`);
+  const ready = man.ready === true || allRecorded({ ...man, files }, jobs);
+  return { v: 1, base: man.base, voice: man.voice, ...(ready ? { ready: true } : {}), files };
+}
+function writeManifest(id: string, man: AudioManifest, jobs: Job[]) {
+  const out = manifestOf(man, jobs);
+  if (out.ready) man.ready = true;
+  writeFileSync(manifestPath(id), `${JSON.stringify(out, null, 1)}\n`);
 }
 
 /* ───────────────────────────── звук ───────────────────────────── */
@@ -385,6 +403,11 @@ const outline = (x: unknown, depth = 0): unknown =>
   depth > 6 ? '…' : Array.isArray(x) ? x.slice(0, 3).map((y) => outline(y, depth + 1)) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, outline(v, depth + 1)])) : typeof x === 'string' && x.length > 80 ? `${x.slice(0, 60)}… (${x.length})` : x;
 
 let requests = 0;
+/** запросов к голосу за этот запуск — не больше (`--budget`, но не выше DAY_CAP) */
+const capOf = (asked: string | undefined) => Math.max(0, Math.min(Math.floor(Number(asked ?? DAY_CAP)) || 0, DAY_CAP));
+const limit = capOf(opt('budget'));
+/** бюджет запуска исчерпан: новых запросов к голосу нет */
+class Budget extends Error {}
 let lastStart = 0;
 const spent = new Set<string>();
 /** модели, которые не берут запрос с режиссурой (Interactions API): им — только текст */
@@ -411,7 +434,9 @@ async function speak(text: string, style: string, o: { voice?: string; via?: Via
     let waits = 0;
     for (let attempt = 0; attempt < 3; attempt++) {
       const via: Via = o.via ?? (plain.has(model) ? 'generateContent' : 'interactions');
+      if (requests >= limit) throw new Budget(`бюджет запуска (${limit} запросов к голосу) исчерпан`);
       await pace();
+      if (requests >= limit) throw new Budget(`бюджет запуска (${limit} запросов к голосу) исчерпан`);
       requests++;
       const r =
         via === 'interactions'
@@ -695,7 +720,17 @@ async function record(j: Job, o: { qa: boolean; dry: boolean; dir: string }): Pr
   let takes = 0;
   for (; takes < TAKES; ) {
     takes++;
-    const take = await speak(j.say, j.style);
+    let take: Awaited<ReturnType<typeof speak>>;
+    try {
+      take = await speak(j.say, j.style);
+    } catch (e) {
+      // на второй дубль бюджета не хватило: судим по первому
+      if (e instanceof Budget && best) {
+        takes--;
+        break;
+      }
+      throw e;
+    }
     const m = master(take);
     const mp3 = `${o.dir}/${j.file.replace(/\.mp3$/, takes > 1 ? `.take${takes}.mp3` : '.mp3')}`;
     toMp3(m, mp3);
@@ -750,7 +785,7 @@ function check() {
   const errors: string[] = [];
   let judged = false;
   const warn: string[] = [];
-  let fresh = 0, total = 0;
+  let fresh = 0, total = 0, open = 0;
   for (const m of MAAMARIM.filter((x) => x.mashal?.length)) {
     let jobs: Job[];
     try {
@@ -812,6 +847,24 @@ function check() {
       const day = quotaOf(JSON.stringify({ error: { code: 429, message: 'Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 8h18m33s or upgrade your tier at https://aistudio.google.com/rate-limit.' } }));
       const minute = quotaOf(JSON.stringify({ error: { code: 429, message: 'Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per minute on Tier 1). Please retry in 27s.' } }));
       const named = quotaOf(JSON.stringify({ error: { message: 'quota', details: [{ violations: [{ quotaId: 'GenerateRequestsPerDayPerProjectPerModel', quotaValue: '100' }] }, { retryDelay: '41s' }] } }));
+      // запись не забирает весь дневной лимит: больше DAY_CAP запросов за запуск не бывает, о чём бы ни просили
+      if (DAY_CAP > 60 && !process.env.MASHAL_DAY_CAP) errors.push('бюджет запуска: DAY_CAP больше 60 — сайту не остаётся его доли дневного лимита');
+      if (capOf(undefined) !== DAY_CAP || capOf('300') !== DAY_CAP || capOf('7') !== Math.min(7, DAY_CAP) || capOf('abc') !== 0 || capOf('-5') !== 0) errors.push('бюджет запуска: предел запросов считается неверно');
+      // пометка «записано всё»: ставится, когда у каждого места есть запись по нынешнему тексту, и потом не снимается
+      const two = [
+        { day: 1, id: 'idea', text: 'Мысль.' },
+        { day: 1, id: 'life', text: 'Вывод.' },
+      ];
+      const entry = (text: string): AudioEntry => ({ f: 'D01_X_VO-0000000000.mp3', d: 2, t: textStamp(text) });
+      const blank: AudioManifest = { v: 1, base: 'https://files.niflaot.app/mashal-audio/x/', voice: VOICE, files: {} };
+      const half = manifestOf({ ...blank, files: { '01': { idea: entry('Мысль.') } } }, two);
+      const whole = manifestOf({ ...blank, files: { '01': { idea: entry('Мысль.'), life: entry('Вывод.') } } }, two);
+      const edited = manifestOf({ ...whole, files: { '01': { idea: entry('Мысль.'), life: entry('Прежний вывод.') } } }, two);
+      const never = manifestOf({ ...blank, files: { '01': { idea: entry('Мысль.'), life: entry('Прежний вывод.') } } }, two);
+      if (half.ready || Object.keys(half.files['01']).length !== 1) errors.push('пометка «записано всё»: стоит, хотя записано не всё');
+      if (whole.ready !== true) errors.push('пометка «записано всё»: не поставлена, хотя записано всё');
+      if (edited.ready !== true || edited.files['01'].life) errors.push('пометка «записано всё»: после правки текста пометка остаётся, а старая запись уходит из списка');
+      if (never.ready) errors.push('пометка «записано всё»: поставлена по записи прежнего текста');
       if (!day.daily || day.retry !== 8 * 3600 + 18 * 60 + 33) errors.push('лимит Gemini: дневной лимит, названный словами, не узнан');
       if (minute.daily || minute.retry !== 27) errors.push('лимит Gemini: минутный лимит принят за дневной');
       if (!named.daily || named.retry !== 41) errors.push('лимит Gemini: дневная квота по названию не узнана');
@@ -832,12 +885,24 @@ function check() {
           else if (!j) warn.push(`${manifestPath(m.id)}: запись ${day}/${id} — такого места больше нет`);
           else if (!e.f.startsWith(`${j.name}-`)) errors.push(`${manifestPath(m.id)}: запись ${day}/${id} — файл ${e.f} не этого места`);
         }
+      const stale = new Map<number, string[]>();
       for (const j of jobs) {
         total++;
         const e = man.files?.[dayFile(j.day)]?.[j.id];
         if (e && e.t === textStamp(j.text)) {
           fresh++;
           if (e.g && e.g !== j.g) warn.push(`${m.id} день ${j.day} ${j.id}: запись сделана по прежним словам для голоса — перезапишется при следующем запуске`);
+        } else stale.set(j.day, [...(stale.get(j.day) ?? []), j.id]);
+      }
+      // пометка «записано всё» открывает на странице выбор «Слушать»: её ставит сценарий записи, руками — нельзя
+      if (man.ready !== undefined && man.ready !== true) errors.push(`${manifestPath(m.id)}: пометка ready — только true (или её нет)`);
+      if (!man.ready && allRecorded(man, jobs)) errors.push(`${manifestPath(m.id)}: записаны все места, а пометки ready нет — запустите запись, она поставит её`);
+      if (man.ready) {
+        open++;
+        for (const [day, ids] of stale) {
+          const what = day === 0 ? 'общие реплики игры' : `день ${day}`;
+          const silent = day > 0 && !dayVoiced(man, cards[(m.mashal ?? []).indexOf(day)], day);
+          warn.push(`${m.id}, ${what}: текст изменён после записи (${ids.join(', ')}) — ${silent ? 'день идёт без голоса' : 'эти места молчат'}, пока не запущена запись`);
         }
       }
     } else total += jobs.length;
@@ -848,8 +913,8 @@ function check() {
     for (const e of errors) console.error(`✗ ${e}`);
     process.exit(1);
   }
-  if (fresh < total) console.log(`⚠ аудиоквест «Профессиональной притчи»: записано ${fresh} мест из ${total} — остальные молчат, пока не запущена запись (.github/workflows/mashal-audio.yml)`);
-  console.log(`✓ аудиоквест «Профессиональной притчи»: ${total} мест, готовых записей — ${fresh}; слова для голоса, лист произношения, список записей`);
+  if (fresh < total) console.log(`⚠ аудиоквест «Профессиональной притчи»: записано ${fresh} мест из ${total} — остальное дозаписывает .github/workflows/mashal-audio.yml (раз в сутки, не больше ${DAY_CAP} запросов)`);
+  console.log(`✓ аудиоквест «Профессиональной притчи»: ${total} мест, готовых записей — ${fresh}; выбор «Слушать» на сайте — ${open ? 'открыт' : 'закрыт, пока не записано всё'}; слова для голоса, лист произношения, список записей`);
 }
 
 function summary(lines: string[]) {
@@ -866,7 +931,7 @@ async function generate() {
   const all = jobsOf(maamarId);
   const man = readManifest(maamarId);
   const redo = new Set((opt('redo') ?? '').split(',').filter(Boolean));
-  const budget = Number(opt('budget') ?? 1000);
+  const budget = limit;
   const todo: Job[] = [];
   let found = 0;
   for (const j of pick(all)) {
@@ -883,7 +948,8 @@ async function generate() {
     }
     todo.push(j);
   }
-  console.log(`${maamarId}: мест ${all.length}, записать ${todo.length}${found ? `, уже лежали в хранилище ${found}` : ''}; запросов не больше ${budget}; голос ${VOICE}`);
+  const asked = Number(opt('budget') ?? DAY_CAP);
+  console.log(`${maamarId}: мест ${all.length}, записать ${todo.length}${found ? `, уже лежали в хранилище ${found}` : ''}; запросов не больше ${budget}${asked > budget ? ` (просили ${asked}: больше ${DAY_CAP} за запуск нельзя — остальное в сутках оставлено «Слушать» сайта)` : ''}; голос ${VOICE}`);
   const made: Made[] = [];
   let stop: string | null = null;
   let next = 0;
@@ -904,6 +970,11 @@ async function generate() {
       } catch (e) {
         if (e instanceof Quota) {
           stop = `дневной лимит Gemini: ${e.message}`;
+          next--;
+          break;
+        }
+        if (e instanceof Budget) {
+          stop = e.message;
           next--;
           break;
         }
@@ -929,6 +1000,7 @@ async function generate() {
     '',
     `- записано сейчас: **${ok.length}** мест, ${Math.round(sec / 6) / 10} мин звука; запросов к голосу — ${requests} (${Object.entries(usedBy).map(([k, n]) => `${k}: ${n}`).join(', ') || '—'})`,
     `- всего готово: **${have} из ${all.length}**${left ? `; осталось записать ${left}` : ''}${stop ? ` — остановка: ${stop}` : ''}`,
+    `- выбор «Читать | Слушать» на сайте: ${(dry ? man : now).ready ? '**открыт** — записано всё' : `закрыт — откроется, когда будут записаны все ${all.length} мест (осталось ${all.length - have})`}`,
     `- средний темп русских мест: ${wpm} слов в минуту (партитура: 125–145, сложное — 105–120)`,
     `- проверка «услышано = текст»: ${flag('no-qa') ? 'выключена' : qaOff.size === QA_MODELS.length ? 'ни одна модель не ответила' : `${ok.filter((m) => m.agree !== undefined).length} записей сверено`}`,
   ];
@@ -936,7 +1008,7 @@ async function generate() {
   const odd = ok.filter((m) => (m.job.lang === 'ru' && m.wpm !== undefined && (m.wpm < 100 || m.wpm > 170)) || (m.holes ?? 0) > 0 || (m.agree !== undefined && m.agree < 0.93));
   if (odd.length) lines.push('', '### На прослушивание', '', '| файл | с | сл/мин | совпало | дыр |', '|---|---|---|---|---|', ...odd.slice(0, 60).map((m) => `| \`${m.job.file}\` | ${m.sec} | ${m.wpm} | ${m.agree !== undefined ? `${Math.round(m.agree * 100)} %` : '—'} | ${m.holes ?? 0} |`));
   summary(lines);
-  if (stop && /лимит/.test(stop)) console.log('Запустите ещё раз после сброса лимита (09:00 по Вене) — записанное не повторится.');
+  if (stop) console.log('Следующий запуск — после сброса лимита Gemini (09:00 по Вене), один в сутки: записанное не повторится.');
 }
 
 /** в каких словах записи где ударение: распознающая модель пишет ударную гласную заглавной (только для пробных записей) */
@@ -1033,7 +1105,7 @@ async function diag() {
     } catch (e) {
       console.log(`\n— ${x.name}: ${String((e as Error).message).slice(0, 500)}`);
       lines.push(`| ${x.name} | — | — | — | — | — | — | ${String((e as Error).message).slice(0, 120).replace(/\|/g, '/')} | — |`);
-      if (e instanceof Quota) break;
+      if (e instanceof Quota || e instanceof Budget) break;
     }
   }
   lines.push('', `Запросов к голосу: ${requests} (${Object.entries(usedBy).map(([k, n]) => `${k}: ${n}`).join(', ')}).`);
