@@ -35,7 +35,7 @@ export interface QuestDay {
   pro: Record<ProId, QuestStory>;
 }
 
-const NAMES: Record<ProId, string> = { dev: 'Программист', doctor: 'Врач', teacher: 'Учитель', engineer: 'Инженер', business: 'Предприниматель', home: 'Дом и семья' };
+const NAMES: Record<ProId, string> = { dev: 'Программист', doctor: 'Врач', teacher: 'Учитель', engineer: 'Инженер', business: 'Предпри\u00ADниматель', home: 'Дом и семья' };
 /** насколько высока опасность в сцене: пока решают и когда решили верно */
 /** насколько высока опасность в сцене i из n; у последней сцены дня с дверью (день 2) уже утро */
 const rise = (i: number, n: number, dawn: boolean) => (dawn && i === n - 1 ? 10 : 42 + Math.round((40 * i) / Math.max(1, n - 1)));
