@@ -1,5 +1,6 @@
 {
  "day": 2,
+ "door": true,
  "map": [
   2,
   3,

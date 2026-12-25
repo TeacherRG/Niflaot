@@ -28,6 +28,8 @@ export interface QuestStory {
 }
 export interface QuestDay {
   day: number;
+  /** в истории есть дверь под печатью (день 2) */
+  door?: boolean;
   /** находка сцены i — образ пары map[i] карточки дня */
   map: number[];
   pro: Record<ProId, QuestStory>;
@@ -35,13 +37,13 @@ export interface QuestDay {
 
 const NAMES: Record<ProId, string> = { dev: 'Программист', doctor: 'Врач', teacher: 'Учитель', engineer: 'Инженер', business: 'Предприниматель', home: 'Дом и семья' };
 /** насколько высока опасность в сцене: пока решают и когда решили верно */
-const RISE = [42, 64, 82, 10];
-const CALM = [50, 60, 22, 0];
+/** насколько высока опасность в сцене i из n; у последней сцены дня с дверью (день 2) уже утро */
+const rise = (i: number, n: number, dawn: boolean) => (dawn && i === n - 1 ? 10 : 42 + Math.round((40 * i) / Math.max(1, n - 1)));
+const calm = (i: number, n: number) => (i === n - 1 ? 0 : i === n - 2 ? 22 : 50);
 
 /** Ночь, дом с огнями, подступающая опасность и дверь под печатью: одна картина на все профессии, меняется от решений */
-function Picture({ level, scene, open, label }: { level: number; scene: number; open: boolean; label: string }) {
+function Picture({ level, door, dawn, open, label }: { level: number; door: boolean; dawn: boolean; open: boolean; label: string }) {
   const y = 132 - level * 0.92;
-  const dawn = scene === 3;
   return (
     <figure className={`mq-pic${dawn ? ' dawn' : ''}`}>
       <svg viewBox="0 0 360 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -55,7 +57,7 @@ function Picture({ level, scene, open, label }: { level: number; scene: number; 
         </g>
         <path className="mq-wave back" style={{ transform: `translateY(${y - 5}px)` }} d="M-60 8 q15 -9 30 0 t30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 V160 H-60Z" />
         <path className="mq-wave" style={{ transform: `translateY(${y}px)` }} d="M-80 8 q20 -10 40 0 t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 V160 H-80Z" />
-        {scene >= 2 && (
+        {door && (
           <g className={`mq-door${open ? ' open' : ''}`} transform="translate(246 44)">
             <path className="mq-glow" d="M-40 96 L4 6 H40 L84 96Z" />
             <rect className="mq-frame" x="0" y="0" width="44" height="60" rx="3" />
@@ -115,7 +117,8 @@ export function MashalQuest({ card, quest, total, done, where, onDone }: { card:
   const finds = story ? card.pairs.map((_, k) => ({ k, text: story.scenes[quest.map.indexOf(k)].clue, scene: quest.map.indexOf(k) })) : [];
   const hand = useMemo(() => shuffled(card.pairs.map((_, k) => k), `${quest.day}:hand`), [card, quest.day]);
   const limits = useMemo(() => shuffled([{ x: card.break.right, ok: true }, ...card.break.wrong.map((x) => ({ x, ok: false }))], `${quest.day}:limit`), [card, quest.day]);
-  const level = ok ? CALM[at] : Math.min(97, RISE[at] + no.length * 7);
+  const n = card.pairs.length;
+  const level = ok ? calm(at, n) : Math.min(97, rise(at, n, quest.door === true) + no.length * 7);
 
   useEffect(() => {
     if (!moved.current) return;
@@ -154,7 +157,7 @@ export function MashalQuest({ card, quest, total, done, where, onDone }: { card:
     feedback(k === 0 ? 'right' : 'wrong', at + 1);
   };
   const onward = () => {
-    if (at < 3) setAt(at + 1);
+    if (at < n - 1) setAt(at + 1);
     else setStage('find');
     setNo([]);
     setLast(null);
@@ -175,12 +178,14 @@ export function MashalQuest({ card, quest, total, done, where, onDone }: { card:
     setStage(s);
     if (s === 'end') onDone?.();
   };
-  const seals = (n: number) => (
-    <p className="mq-seals" aria-label={`Находок: ${n} из 4`}>
-      {[0, 1, 2, 3].map((k) => (
-        <i key={k} className={k < n ? 'on' : ''} />
+  const seals = (x: number) => (
+    <p className="mq-seals" aria-label={`Находок: ${x} из ${n}`}>
+      {card.pairs.map((_, k) => (
+        <i key={k} className={k < x ? 'on' : ''} />
       ))}
-      <span>Находки: {n} из 4</span>
+      <span>
+        Находки: {x} из {n}
+      </span>
     </p>
   );
 
@@ -188,9 +193,9 @@ export function MashalQuest({ card, quest, total, done, where, onDone }: { card:
     return (
       <div className="mq" ref={top}>
         <section className="mq-start">
-          <Picture level={46} scene={2} open={false} label="Опасность" />
+          <Picture level={46} door={quest.door === true} dawn={false} open={false} label="Опасность" />
           <div className="mq-body">
-            <h2 tabIndex={-1}>Ночь. Дверь под печатью. Решать вам</h2>
+            <h2 tabIndex={-1}>{quest.door ? 'Ночь. Дверь под печатью. Решать вам' : 'История началась. Решать вам'}</h2>
             <p>Вы окажетесь внутри одной истории из своей работы. В каждой сцене — ваше решение, и от него меняется то, что будет дальше. Находки соберёте в журнал — а потом увидите, что о них говорит глава.</p>
             <h3>Кто вы?</h3>
             <div className="mq-pros">
@@ -200,7 +205,7 @@ export function MashalQuest({ card, quest, total, done, where, onDone }: { card:
                 </button>
               ))}
             </div>
-            <p className="mq-small">4 сцены · около 5 минут. Ошибиться можно: решение покажет, к чему привело, и вы решите заново.</p>
+            <p className="mq-small">{n} сцены · около 5 минут. Ошибиться можно: решение покажет, к чему привело, и вы решите заново.</p>
           </div>
         </section>
       </div>
@@ -209,7 +214,7 @@ export function MashalQuest({ card, quest, total, done, where, onDone }: { card:
   return (
     <div className="mq" ref={top}>
       <div className="mq-bar">
-        {stage === 'scene' ? seals(at + (ok ? 1 : 0)) : stage === 'find' ? seals(4) : <span />}
+        {stage === 'scene' ? seals(at + (ok ? 1 : 0)) : stage === 'find' ? seals(n) : <span />}
         <button type="button" className="mq-link" onClick={() => (setStage('start'), setPro(null))}>
           {NAMES[pro!]} · сменить
         </button>
@@ -217,7 +222,7 @@ export function MashalQuest({ card, quest, total, done, where, onDone }: { card:
 
       {stage === 'scene' && (
         <section className="mq-scene" key={at}>
-          <Picture level={level} scene={at} open={at === 2 && ok} label={story.gauge} />
+          <Picture level={level} door={quest.door === true && at >= 2} dawn={at === n - 1 && (quest.door === true || ok)} open={at === 2 && ok} label={story.gauge} />
           <div className="mq-body">
             {at === 0 && <p className="mq-role">{story.role}</p>}
             <p className="mq-t">{scene.t}</p>
@@ -243,7 +248,7 @@ export function MashalQuest({ card, quest, total, done, where, onDone }: { card:
                     {scene.clue}
                   </p>
                   <button type="button" className="mq-go" onClick={onward}>
-                    {at < 3 ? 'Дальше' : 'Открыть главу'}
+                    {at < n - 1 ? 'Дальше' : 'Открыть главу'}
                   </button>
                 </>
               )}
@@ -254,7 +259,7 @@ export function MashalQuest({ card, quest, total, done, where, onDone }: { card:
 
       {stage === 'find' && (
         <section className="mq-card">
-          <h2 tabIndex={-1}>{joined < 4 ? 'Глава говорит о том, что вы сейчас пережили' : 'Всё сошлось'}</h2>
+          <h2 tabIndex={-1}>{joined < n ? 'Глава говорит о том, что вы сейчас пережили' : 'Всё сошлось'}</h2>
           <figure className="mq-quote">
             <blockquote className="he" lang="he" dir="rtl">
               {card.mashal.he}
@@ -265,7 +270,7 @@ export function MashalQuest({ card, quest, total, done, where, onDone }: { card:
             </figcaption>
           </figure>
           <p className="mq-t">{card.mashal.text}</p>
-          <p className="mq-task">{joined < 4 ? 'Положите к каждой мысли главы свою находку.' : 'Каждая ваша находка — образ того, о чём говорит глава.'}</p>
+          <p className="mq-task">{joined < n ? 'Положите к каждой мысли главы свою находку.' : 'Каждая ваша находка — образ того, о чём говорит глава.'}</p>
           <ol className="mq-board">
             {card.pairs.map((p, k) => (
               <li key={k} className={k < joined ? 'done' : k === joined ? 'now' : ''}>
@@ -285,7 +290,7 @@ export function MashalQuest({ card, quest, total, done, where, onDone }: { card:
             ))}
           </ol>
           <div ref={answer}>
-            {joined < 4 ? (
+            {joined < n ? (
               <>
                 <div className="mq-opts hand">
                   {hand
@@ -302,7 +307,7 @@ export function MashalQuest({ card, quest, total, done, where, onDone }: { card:
               </>
             ) : (
               <button type="button" className="mq-go" onClick={() => go('limit')}>
-                Дальше — где сравнение кончается
+                {card.break.kind === 'said' ? 'Дальше — вопрос по главе' : 'Дальше — где сравнение кончается'}
               </button>
             )}
           </div>
@@ -311,8 +316,8 @@ export function MashalQuest({ card, quest, total, done, where, onDone }: { card:
 
       {stage === 'limit' && (
         <section className="mq-card">
-          <h2 tabIndex={-1}>Где сравнение кончается?</h2>
-          <p className="mq-t">Ваш тайник можно было открыть и рассмотреть. А то, о чём говорит глава?</p>
+          <h2 tabIndex={-1}>{card.break.kind === 'said' ? 'Что сказано в главе?' : 'Где сравнение кончается?'}</h2>
+          <p className="mq-t">{card.break.kind === 'said' ? 'Только одно из трёх сказано в главе. Какое?' : 'Всякое сравнение где-то кончается. Чего не хватает вашей истории рядом с тем, о чём говорит глава?'}</p>
           <div className="mq-opts">
             {limits.map((o, k) => (
               <button
