@@ -1,0 +1,88 @@
+/* «Профессиональная притча» квестом (MashalQuest.tsx): ночь, дом с огнями, опасность подступает; золото — печать и находки */
+.mq{scroll-margin-top:12px;display:grid;gap:8px}
+.mq h2{margin:0;font-family:var(--f-display);font-size:25px;line-height:1.15;outline:none;text-wrap:balance}
+.mq h3{margin:6px 0 0;font-size:16px;line-height:1.3}
+.mq p{margin:0}
+.mq-start,.mq-scene,.mq-card{border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:clip;box-shadow:var(--shadow)}
+.mq-body,.mq-card{display:grid;gap:12px;padding:16px}
+.mq-t{font-size:17px;line-height:1.55}
+.mq-role{font-weight:700;color:var(--tchelet)}
+.mq-small{font-size:14px;line-height:1.45;color:var(--muted)}
+.mq-bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mq-link{min-height:44px;padding:0;border:0;background:none;color:var(--tchelet);font:inherit;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px;text-align:end;cursor:pointer}
+.mq-seals{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:var(--muted)}
+.mq-seals i{width:14px;height:14px;border-radius:50%;border:2px solid var(--gold-line)}
+.mq-seals i.on{background:var(--gold);border-color:var(--gold)}
+.mq-seals span{margin-inline-start:4px}
+/* картина */
+.mq-pic{margin:0;background:#141A33;color:#fff}
+.mq-pic svg{display:block;width:100%;height:clamp(118px,21svh,190px)}
+.mq-orb{fill:#E9E3CF}
+.mq-star{fill:#C7D0EE}
+.mq-hill{fill:#232B4D}
+.mq-house path{fill:#0D1226}
+.mq-win{fill:#F3C65B}
+.mq-wave{fill:#2B4F95;transition:transform 1.1s cubic-bezier(.3,.7,.3,1)}
+.mq-wave.back{fill:#5B82C9;opacity:.55}
+.mq-frame{fill:#8A6A2B}
+.mq-leaf{fill:#3A3020;transform-origin:4px 32px;transition:transform .7s ease}
+.mq-seal{fill:#AE2A21;stroke:#E39B7A;stroke-width:1.5;transition:opacity .3s}
+.mq-glow{fill:#F3C65B;opacity:0;transition:opacity .8s}
+.mq-door.open .mq-leaf{transform:scaleX(.16);fill:#6A552C}
+.mq-door.open .mq-frame{fill:#F3C65B}
+.mq-door.open .mq-seal{opacity:0}
+.mq-door.open .mq-glow{opacity:.38}
+.mq-pic.dawn{background:#E9A56A;color:#141A33}
+.mq-pic.dawn .mq-orb{fill:#FFF1C9}
+.mq-pic.dawn .mq-hill{fill:#7E8E5E}
+.mq-pic.dawn .mq-house path{fill:#4A3510}
+.mq-pic figcaption{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px;padding:8px 16px;background:#0D1226;color:#fff;font-size:14px;font-weight:700}
+.mq-meter{height:8px;border-radius:9px;background:#39436B;overflow:hidden}
+.mq-meter b{display:block;height:100%;border-radius:9px;background:#8FB0F0;transition:width 1.1s cubic-bezier(.3,.7,.3,1)}
+/* решения */
+.mq-opts,.mq-pros{display:grid;gap:8px}
+.mq-pros{grid-template-columns:1fr 1fr}
+.mq-opts button,.mq-pros button{min-height:52px;padding:10px 14px;border:1.5px solid var(--tchelet-line);border-radius:12px;background:var(--tchelet-bg);color:var(--ink);font:inherit;font-size:16px;font-weight:600;line-height:1.35;text-align:start;cursor:pointer}
+.mq-pros button{text-align:center;padding:8px;font-size:15px}
+.mq-opts button:hover,.mq-pros button:hover{border-color:var(--tchelet)}
+.mq-opts .tried{border-style:dashed;background:var(--line-soft);color:var(--muted);font-weight:400}
+.mq-opts .yes{border-color:var(--ok);background:var(--ok-soft)}
+.mq-opts .off{display:none}
+.mq-opts [aria-disabled=true]{cursor:default}
+.mq-opts.hand button{border-color:var(--gold-line);background:var(--gold-soft)}
+[role=status]:has(>.mq-after),[role=status]:has(>.mq-quote){display:grid;gap:12px}
+.mq-after{display:grid;gap:4px;padding-inline-start:12px;border-inline-start:3px solid var(--muted);font-size:17px;line-height:1.5}
+.mq-after.ok{border-color:var(--ok)}
+.mq-clue{padding:10px 14px;border:1px solid var(--gold-line);border-radius:12px;background:var(--gold-soft);font-size:17px;font-weight:700;line-height:1.35}
+.mq-clue small,.mq-slot small{display:block;font-size:13px;font-weight:600;color:var(--warm-text)}
+.mq-go{width:100%;min-height:50px;padding:10px 16px;border:0;border-radius:12px;background:var(--night);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+/* глава */
+.mq-quote{display:grid;gap:8px;margin:0;padding:12px 14px;border:1px solid var(--gold-line);border-radius:12px;background:var(--gold-soft)}
+.mq-quote blockquote{margin:0;font-family:var(--f-he);font-size:22px;line-height:1.5;text-align:right}
+.mq-quote figcaption{line-height:1.45}
+.mq-quote small{display:block;margin-top:4px;font-size:13px;color:var(--warm-text)}
+.mq-task{font-weight:700}
+.mq-board{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.mq-board li{display:grid;gap:8px;padding:10px 12px;border:1px dashed var(--line);border-radius:12px;font-size:15px;line-height:1.4;color:var(--muted)}
+.mq-board li.now{border:2px solid var(--gold);color:var(--ink);font-size:16.5px;font-weight:600}
+.mq-board b,.mq-board span{display:block}
+.mq-board span{margin-top:3px;font-size:14.5px;font-weight:400}
+.mq-board li.done{border:1px solid var(--line);color:var(--ink)}
+.mq-slot{padding:8px 12px;border:2px dashed var(--gold-line);border-radius:10px;font-size:15px;font-weight:600;color:var(--warm-text)}
+.mq-slot.got{border:1px solid var(--ok);background:var(--ok-soft);color:var(--ink)}
+.mq-idea{font-family:var(--f-display);font-size:22px;font-weight:600;line-height:1.3}
+/* сад */
+.mq-garden{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:0;padding:12px 8px;border-radius:12px;background:#E6EBD5;list-style:none}
+.mq-garden li{display:grid;justify-items:center;gap:0;font-size:12px;color:#56603A}
+.mq-garden svg{width:100%;max-width:44px}
+.mq-garden path{fill:none;stroke:#B9C29B;stroke-width:2;stroke-dasharray:3 3}
+.mq-garden .on path{stroke-dasharray:none}
+.mq-garden .on .g{stroke:#6D5A31}
+.mq-garden .on .s{stroke:#4F6B35}
+.mq-garden .on .l{fill:#6F9A4B;stroke:#4F6B35}
+.mq-garden .now .l{fill:#D8A33B;stroke:#8A6A2B}
+.mq-garden .now{font-weight:800}
+.mq-garden small{font-size:12px}
+@media (prefers-reduced-motion:no-preference){.mq-after,.mq-clue,.mq-garden .now svg{animation:mq-in .45s both}.mq-clue{animation-delay:.25s}@keyframes mq-in{from{opacity:0;transform:translateY(8px)}}}
+@media (prefers-reduced-motion:reduce){.mq *{transition:none!important}}
+@media (min-width:640px){.mq-body,.mq-card{padding:22px 26px}.mq-pros{grid-template-columns:repeat(3,1fr)}.mq-garden{grid-template-columns:repeat(13,1fr)}}
