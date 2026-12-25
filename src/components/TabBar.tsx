@@ -118,6 +118,9 @@ function PrintSheet({ open, onClose, slug, view }: { open: boolean; onClose: () 
       <div className="print-sheet">
         {slug && view !== 'print' && (lesson ? (
           item(`#/${lesson.slug}/print${view === 'memo' && lesson.memo ? '/memo' : ''}`, t('tab.printThis'))
+        ) : slug === 'mashal' ? (
+          // «Профессиональная притча»: у игры свой лист для печати — день и маамар берутся из адреса игры
+          item(`#/mashal/print${view ? `/${view}${/^\d{1,2}$/.test(location.hash.split('/')[3] ?? '') ? `/${location.hash.split('/')[3]}` : ''}` : ''}`, t('tab.printThis'), t('pm.print.h'))
         ) : (
           <button
             type="button"

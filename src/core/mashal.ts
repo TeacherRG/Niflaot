@@ -8,13 +8,26 @@
  * Аудиоквест — список готовых записей `…/mashal/audio.json` и выбор «Читать / Слушать» `niflaot:mashal-voice` (на устройстве).
  */
 import { useCallback, useEffect, useState } from 'react';
-import { root } from './tanakh';
+import { localToday, root } from './tanakh';
 import { markStudied } from './habit';
 import { earn } from './coins';
 import { ASSISTANT_URL } from './assistant';
-import { dayFile } from '../maamarim';
+import { dayOn } from './maamar';
+import { MAAMARIM, dayFile, maamarById, type Maamar } from '../maamarim';
 import { cardStamp, cleanProfession, parableProblems, professionKey, PROFESSIONS, type MashalCard, type ProId, type ProParable } from './mashalRules';
 import type { AudioManifest } from './mashalAudio';
+
+/** маамар игры: названный в адресе, а без него — последний, к которому есть карточки */
+export const gameMaamar = (id?: string): Maamar => maamarById(id) ?? [...MAAMARIM].reverse().find((m) => m.mashal?.length) ?? MAAMARIM[MAAMARIM.length - 1];
+/**
+ * День игры: названный в адресе, а без него — день общего плана маамара, к которому есть карточка (до начала — первый).
+ * Одинаково на странице игры и на её листе для печати.
+ */
+export function gameDay(m: Maamar, asked?: number, today = localToday()): number {
+  const days = m.mashal ?? [];
+  const plan = dayOn(m, today);
+  return Math.max(1, Math.min(m.days.length, asked ?? [...days].reverse().find((d) => d <= plan) ?? days[0] ?? 1));
+}
 
 export const loadMashalCard = (id: string, day: number): Promise<MashalCard | null> =>
   fetch(`${root()}maamarim/${id}/mashal/${dayFile(day)}.json`).then(
