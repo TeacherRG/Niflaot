@@ -9,9 +9,10 @@
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { MAAMARIM, dayFile, maamarTr, type MaamarLang } from '../src/maamarim';
-import { dateOfDay, dayOn, pickText, slidesDir } from '../src/core/maamar';
+import { dateOfDay, dayOn, pickText, slidesDir, slidesFile } from '../src/core/maamar';
 import { hasVowels } from '../src/core/names';
 import type { Slide } from '../src/core/rambam';
+import { styleErrors } from './style-rules';
 
 type Section = { n: number; letter: string; title?: string; paras: string[] };
 type Raw = { id: string; where: string; src: 'intro' | 'ryz' | 'rebbe'; sections?: Section[]; i18n?: Partial<Record<MaamarLang, Section[]>> };
@@ -19,7 +20,7 @@ const json = <T,>(p: string): T | null => (existsSync(p) ? (JSON.parse(readFileS
 const textOf = (id: string, n: number) => json<Raw>(`public/maamarim/${id}/text/${dayFile(n)}.json`);
 const trOf = (id: string, lang: MaamarLang, n: number) => json<{ id?: string; lang?: string; sections?: { n: number; paras: string[] }[] }>(`public/maamarim/${id}/tr/${lang}/${dayFile(n)}.json`);
 const words = (x: string[]) => x.join(' ').split(/\s+/).filter(Boolean).length;
-const slidesOf = (id: string, n: number) => json<{ slides: Slide[] }>(`public/maamarim/${id}/slides/${dayFile(n)}/slides.json`)?.slides ?? null;
+const slidesOf = (id: string, n: number, lang: MaamarLang = 'ru') => json<{ slides: Slide[] }>(`public/${slidesFile(id, n, lang)}`)?.slides ?? null;
 
 /** the Names as the site writes them in its own texts (Б-г, Г-сподь, G-d, L-rd, G-tt; Б-жественный) */
 const NAMES: Record<MaamarLang, RegExp> = {
@@ -99,20 +100,35 @@ function check(): string[] {
           if (ratio < 0.5 || ratio > 3) errors.push(`${part}: ${words(x.paras)} words for ${words(he.paras)} words of text — not this part's translation?`);
         });
       }
-      const slides = slidesOf(m.id, n);
-      if (!slides) return;
-      const covered = new Set<number>();
-      slides.forEach((x, i) => {
-        const where = `${at(n)} slide ${i + 1}`;
-        if (!x.title || !x.text) errors.push(`${where}: no title / text (the alt of the image, the AI teacher)`);
-        if (NAMES.ru.test(`${x.title} ${x.text}`)) errors.push(`${where}: a Name in full in the title or text`);
-        if (!existsSync(`rambam-slides/${slidesDir(m.id, n)}/${x.img}`)) errors.push(`${where}: no image rambam-slides/${slidesDir(m.id, n)}/${x.img}`);
-        if (!x.hl) return;
-        if (!(x.hl[0] >= 1 && x.hl[1] >= x.hl[0] && x.hl[1] <= first.length)) errors.push(`${where}: parts ${x.hl.join('–')} outside the day`);
-        for (let p = x.hl[0]; p <= x.hl[1]; p++) covered.add(p);
-      });
-      const missed = first.map((_, i) => i + 1).filter((p) => !covered.has(p));
-      if (missed.length) errors.push(`${at(n)}: no slide for parts ${missed.join(', ')}`);
+      for (const lang of ['ru', ...(m.slides ?? [])] as MaamarLang[]) {
+        const slides = slidesOf(m.id, n, lang);
+        const on = `${at(n)}${lang === 'ru' ? '' : ` «${lang}»`}`;
+        if (!slides) {
+          if (lang !== 'ru') errors.push(`${on}: no slides public/${slidesFile(m.id, n, lang)} (src/maamarim/pages/${lang}/${m.id}-${dayFile(n)}.json → tanya-make-pages.ts maamar:${m.id}-${dayFile(n)}:${lang})`);
+          continue;
+        }
+        const dir = `rambam-slides/${slidesDir(m.id, n, lang)}`;
+        const covered = new Set<number>();
+        slides.forEach((x, i) => {
+          const where = `${on} slide ${i + 1}`;
+          if (!x.title || !x.text) errors.push(`${where}: no title / text (the alt of the image, the AI teacher)`);
+          if (NAMES[lang].test(`${x.title} ${x.text}`)) errors.push(`${where}: a Name in full in the title or text`);
+          if (!existsSync(`${dir}/${x.img}`)) errors.push(`${where}: no image ${dir}/${x.img}`);
+          if (!x.hl) return;
+          if (!(x.hl[0] >= 1 && x.hl[1] >= x.hl[0] && x.hl[1] <= first.length)) errors.push(`${where}: parts ${x.hl.join('–')} outside the day`);
+          for (let p = x.hl[0]; p <= x.hl[1]; p++) covered.add(p);
+        });
+        const missed = first.map((_, i) => i + 1).filter((p) => !covered.has(p));
+        if (missed.length) errors.push(`${on}: no slide for parts ${missed.join(', ')}`);
+        // the pages drawn by the project in another language: the same Names and the rules of that language's style
+        const page = lang === 'ru' ? null : json<{ pages: { blocks: unknown[]; quote?: unknown }[] }>(`src/maamarim/pages/${lang}/${m.id}-${dayFile(n)}.json`);
+        if (!page) continue;
+        const all = JSON.stringify(page);
+        if (page.pages.length !== slides.length) errors.push(`${on}: ${page.pages.length} pages in the source, ${slides.length} slides — draw them again`);
+        if (NAMES[lang].test(all)) errors.push(`${on}: a Name in full on the pages`);
+        if (/[А-Яа-яЁё\u0590-\u05FF]/.test(all)) errors.push(`${on}: Russian or Hebrew letters on the pages`);
+        for (const bad of styleErrors(lang as 'en' | 'de', all)) errors.push(`${on}: style — ${bad}`);
+      }
     });
     // no translation file without a day, no language the maamar doesn't name; who reads it: the content language only
     const trDir = `public/maamarim/${m.id}/tr`;

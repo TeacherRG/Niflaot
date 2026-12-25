@@ -48,8 +48,17 @@ export function pickText(raw: Raw, lang: MaamarLang): MaamarText | null {
 }
 export const loadMaamarText = (id: string, day: number, lang: MaamarLang) =>
   get<Raw>(`maamarim/${id}/text/${dayFile(day)}.json`).then((x) => (x ? pickText(x, lang) : null));
-export const loadMaamarSlides = (id: string, day: number) =>
-  get<{ slides: Slide[] }>(`maamarim/${id}/slides/${dayFile(day)}/slides.json`).then((x) => x?.slides ?? null);
+/** файл слайдов дня на языке: русские — slides/<NN>/, другие — slides/<язык>/<NN>/ */
+export const slidesFile = (id: string, day: number, lang: MaamarLang) => `maamarim/${id}/slides/${lang === 'ru' ? '' : `${lang}/`}${dayFile(day)}/slides.json`;
+export interface MaamarSlides {
+  lang: MaamarLang;
+  slides: Slide[];
+}
+/** слайды дня на языке содержания; нет их — русские */
+export const loadMaamarSlides = (m: Maamar, day: number, lang: MaamarLang): Promise<MaamarSlides | null> => {
+  const load = (l: MaamarLang) => get<{ slides: Slide[] }>(slidesFile(m.id, day, l)).then((x) => (x?.slides?.length ? { lang: l, slides: x.slides } : null));
+  return lang !== 'ru' && m.slides?.includes(lang) ? load(lang).then((x) => x ?? load('ru')) : load('ru');
+};
 /** перевод текста дня: абзацы по номеру части текста */
 export interface MaamarTr {
   lang: MaamarLang;
@@ -82,7 +91,7 @@ export function saveMaamarView(v: MaamarView) {
 }
 
 /** папка картинок слайдов дня в R2 (rambam-slides/<она>/ в git) */
-export const slidesDir = (id: string, day: number) => `maamar-${id}-${dayFile(day)}`;
+export const slidesDir = (id: string, day: number, lang: MaamarLang = 'ru') => `maamar-${id}-${dayFile(day)}${lang === 'ru' ? '' : `-${lang}`}`;
 
 export const isStudyDay = (iso: string) => !restReason(iso);
 

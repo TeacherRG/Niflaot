@@ -17,6 +17,7 @@ import {
   readMaamarView,
   saveMaamarView,
   slidesDir,
+  type MaamarSlides,
   useMaamarDone,
   type MaamarText,
   type MaamarTr,
@@ -36,7 +37,8 @@ function dayKind(d: MaamarDay, t: ReturnType<typeof useI18n>['t']) {
  * `#/maamar[/<id>[/<day>]]` — «Маамар — глава в день» (src/maamarim, src/core/maamar.ts): a maamar cut into study days — its text
  * on the right, the slides explaining it on the left, following each other (slideSync; `data-h` — the part of the day's text),
  * as «Тания — урок в день». Without a day — the day of the common plan (before its start — day 1). All the days are open.
- * The text is Hebrew (the introduction — the project's own, in the language of the content); the slides — in Russian for now.
+ * The text is Hebrew (the introduction — the project's own, in the language of the content); the slides — in the language of the content where the maamar
+ * has them (`slides`), otherwise in Russian, and a line says so.
  * The explanation covers the whole day, slide after slide: the caption names the slide and its parts («слайд 1 из 3 · части א–ב»),
  * a line under the tools says how the slides turn, and where the text passes to the next slide a line names it and opens it
  * (owner, 24.12.2026: «перевод есть только для первых двух букв — почему дальше нет?» — «1 / 3 · часть א–ב» read as «only these»).
@@ -57,7 +59,8 @@ export function MaamarPage({ id, day: asked, part }: { id?: string; day?: number
   const day = Math.max(1, Math.min(total, asked ?? planDay));
   const meta = m.days[day - 1];
   const [text, setText] = useState<MaamarText | null | undefined>(undefined);
-  const [slides, setSlides] = useState<Slide[] | null>(null);
+  const [deck, setDeck] = useState<MaamarSlides | null>(null);
+  const slides: Slide[] | null = deck?.slides ?? null;
   // the translation of the day's Hebrew text, where the maamar has one in the reader's language (the introduction is the project's own text)
   const trLang = meta.kind === 'intro' ? null : maamarTr(m, locale);
   const [tr, setTr] = useState<MaamarTr | null>(null);
@@ -70,10 +73,10 @@ export function MaamarPage({ id, day: asked, part }: { id?: string; day?: number
   useEffect(() => {
     let live = true;
     setText(undefined);
-    setSlides(null);
+    setDeck(null);
     setTr(null);
     loadMaamarText(m.id, day, lang).then((x) => live && setText(x));
-    loadMaamarSlides(m.id, day).then((x) => live && setSlides(x));
+    loadMaamarSlides(m, day, lang).then((x) => live && setDeck(x));
     if (trLang) loadMaamarTr(m.id, day, trLang).then((x) => live && setTr(x));
     return () => {
       live = false;
@@ -120,7 +123,9 @@ export function MaamarPage({ id, day: asked, part }: { id?: string; day?: number
     return () => setOtherPage(null);
   }, [text, slides, tr, day]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const imgOf = (img: string) => slideSrc(slidesDir(m.id, day), img);
+  /** the slides are in Russian and the reader's site is not */
+  const slidesNote = deck?.lang === 'ru' && ui !== 'ru';
+  const imgOf = (img: string) => slideSrc(slidesDir(m.id, day, deck?.lang), img);
   const unit = (hl: [number, number]) => (hl[0] === hl[1] ? heNum(hl[0]) : `${heNum(hl[0])}–${heNum(hl[1])}`);
   /** the first slide that explains a part of the text (−1 — none) */
   const slideOfPart = (n: number) => slides?.findIndex((x) => x.hl && n >= x.hl[0] && n <= x.hl[1]) ?? -1;
@@ -235,9 +240,9 @@ export function MaamarPage({ id, day: asked, part }: { id?: string; day?: number
                 </aside>
               )}
               <section className="rm-text sc-text" ref={textBox}>
-                {slides && (slides.length > 1 || ui !== 'ru') && (
+                {slides && (slides.length > 1 || slidesNote) && (
                   <p className="mm-hint no-print">
-                    {[slides.length > 1 && t('maamar.hint', { m: slides.length }), ui !== 'ru' && t('maamar.slidesRu')].filter(Boolean).join(' ')}
+                    {[slides.length > 1 && t('maamar.hint', { m: slides.length }), slidesNote && t('maamar.slidesRu')].filter(Boolean).join(' ')}
                   </p>
                 )}
                 <div className="rm-tools no-print">

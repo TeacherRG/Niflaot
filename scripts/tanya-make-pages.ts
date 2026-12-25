@@ -3,6 +3,8 @@
  *
  *   npx tsx scripts/tanya-make-pages.ts <id> [--png]
  *   npx tsx scripts/tanya-make-pages.ts maamar:<maamar>-<NN> [--png]     «Маамар — глава в день» (maamar:bati-5727-03)
+ *   npx tsx scripts/tanya-make-pages.ts maamar:<maamar>-<NN>:de [--png]  the same day in German: input — src/maamarim/pages/de/…,
+ *                                                                        output — …-<NN>-de/ and slides/de/<NN>/slides.json
  *
  * <id> — the portion (la-3-8). Input — src/tanya/pages/<id>.json, written by hand from the text of the portion only.
  * Output — rambam-slides/tanya-<id>/NN.webp (1376 × 768 shape, drawn at 2× for print; rambam-slides.yml puts them in R2)
@@ -38,9 +40,10 @@ import { chromium } from 'playwright';
 const root = new URL('../', import.meta.url).pathname;
 const [arg, ...rest] = process.argv.slice(2);
 // «maamar:bati-5727-03» — a day of a maamar; otherwise — a portion of the Tanya
-const mm = /^maamar:([a-z0-9-]+)-(\d\d)$/.exec(arg ?? '');
+const mm = /^maamar:([a-z0-9-]+)-(\d\d)(?::(de))?$/.exec(arg ?? '');
 const id = mm ? `${mm[1]}-${mm[2]}` : arg;
-const file = mm ? `${root}src/maamarim/pages/${id}.json` : `${root}src/tanya/pages/${id}.json`;
+const lang = (mm?.[3] ?? 'ru') as 'ru' | 'de';
+const file = mm ? `${root}src/maamarim/pages/${lang === 'ru' ? '' : `${lang}/`}${id}.json` : `${root}src/tanya/pages/${id}.json`;
 if (!id || !existsSync(file)) {
   console.error(`usage: npx tsx scripts/tanya-make-pages.ts <id> | maamar:<maamar>-<NN> — no ${file}`);
   process.exit(1);
@@ -63,32 +66,37 @@ const subLine = book.sub ?? book.date;
 const running = book.running ?? `Тания · ${book.part} · глава ${book.chapter}`;
 const footerLine = book.footer ?? 'Тания — урок в день';
 
+// the words of the page itself, in its language
+const L = {
+  ru: { quote: 'Ключевая цитата', q: ['«', '»'], means: 'Что это означает.', whyQ: 'Почему это важно.', apply: 'Как применить.', terms: 'Ключевые термины', why: 'Почему это важно', think: 'Подумай', try: 'Попробуй применить', sage: 'Комментарий мудрецов', main: 'Главная мысль главы', page: (n: number, m: number) => `стр. ${n} из ${m}` },
+  de: { quote: 'Schlüsselzitat', q: ['„', '“'], means: 'Was es bedeutet.', whyQ: 'Warum es wichtig ist.', apply: 'Was du damit tun kannst.', terms: 'Schlüsselbegriffe', why: 'Warum das wichtig ist', think: 'Denk nach', try: 'Probier es aus', sage: 'Worte der Weisen', main: 'Der Hauptgedanke des Kapitels', page: (n: number, m: number) => `Seite ${n} von ${m}` },
+}[lang];
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-// Б-г, Г-сподь do not break at the hyphen (U+2060, as joinNames on the site)
-const rich = (s = '') => esc(s).replace(/(^|[^А-Яа-яЁё])([БГ])-(?=[а-я])/g, '$1$2-\u2060').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>');
+// Б-г, Г-сподь, G-tt do not break at the hyphen (U+2060, as joinNames on the site)
+const rich = (s = '') => esc(s).replace(/(^|[^А-Яа-яЁё])([БГ])-(?=[а-я])/g, '$1$2-\u2060').replace(/G-tt/g, 'G-\u2060tt').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>');
 const plain = (s = '') => s.replace(/\*\*?/g, '');
 
 function quoteHtml(q: Quote, wide = false) {
-  return `<div class="quote${wide ? ' wide' : ''}"><div class="qh">📜 Ключевая цитата</div>
-    <div class="qt">«${rich(q.text)}»${q.ref ? ` <span class="ref">— ${rich(q.ref)}</span>` : ''}</div>
-    <div class="qx"><p><b>Что это означает.</b> ${rich(q.means)}</p><p><b>Почему это важно.</b> ${rich(q.why)}</p><p><b>Как применить.</b> ${rich(q.apply)}</p></div></div>`;
+  return `<div class="quote${wide ? ' wide' : ''}"><div class="qh">📜 ${L.quote}</div>
+    <div class="qt">${L.q[0]}${rich(lang === 'de' ? q.text.replace(/„/g, '‚').replace(/“/g, '‘') : q.text)}${L.q[1]}${q.ref ? ` <span class="ref">— ${rich(q.ref)}</span>` : ''}</div>
+    <div class="qx"><p><b>${L.means}</b> ${rich(q.means)}</p><p><b>${L.whyQ}</b> ${rich(q.why)}</p><p><b>${L.apply}</b> ${rich(q.apply)}</p></div></div>`;
 }
 function block(b: Block) {
   if (b.h) return `<h3>${rich(b.h)}</h3>`;
   if (b.lead) return `<p class="lead">${rich(b.lead)}</p>`;
   if (b.p) return `<p>${rich(b.p)}</p>`;
-  if (b.terms) return `<div class="terms"><div class="bh">Ключевые термины</div>${b.terms.map(([t, d]) => `<p><b class="term">${rich(t)}</b> — ${rich(d)}</p>`).join('')}</div>`;
-  if (b.why) return `<div class="box why"><div class="bh">◆ Почему это важно</div><p>${rich(b.why)}</p></div>`;
-  if (b.think) return `<div class="box think"><div class="bh">? Подумай</div><p>${rich(b.think)}</p></div>`;
-  if (b.try) return `<div class="box try"><div class="bh">✓ Попробуй применить</div><p>${rich(b.try)}</p></div>`;
+  if (b.terms) return `<div class="terms"><div class="bh">${L.terms}</div>${b.terms.map(([t, d]) => `<p><b class="term">${rich(t)}</b> — ${rich(d)}</p>`).join('')}</div>`;
+  if (b.why) return `<div class="box why"><div class="bh">◆ ${L.why}</div><p>${rich(b.why)}</p></div>`;
+  if (b.think) return `<div class="box think"><div class="bh">? ${L.think}</div><p>${rich(b.think)}</p></div>`;
+  if (b.try) return `<div class="box try"><div class="bh">✓ ${L.try}</div><p>${rich(b.try)}</p></div>`;
   if (b.note) return `<div class="box note"><div class="bh">${rich(b.note.h)}</div><p>${rich(b.note.b)}</p></div>`;
-  if (b.sage) return `<div class="sage"><div class="bh">Комментарий мудрецов · ${rich(b.sage.who)}</div><p>${rich(b.sage.b)}</p></div>`;
+  if (b.sage) return `<div class="sage"><div class="bh">${L.sage} · ${rich(b.sage.who)}</div><p>${rich(b.sage.b)}</p></div>`;
   if (b.chain)
     return `<div class="chain">${b.chain.caption ? `<div class="bh">${rich(b.chain.caption)}</div>` : ''}${b.chain.steps.map((s) => `<div class="st">${rich(s)}</div>`).join('<div class="ar">↓</div>')}</div>`;
   if (b.table)
     return `<table>${b.table.caption ? `<caption>${rich(b.table.caption)}</caption>` : ''}<thead><tr>${b.table.head.map((h) => `<th>${rich(h)}</th>`).join('')}</tr></thead><tbody>${b.table.rows.map((r) => `<tr>${r.map((c) => `<td>${rich(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   if (b.quote) return quoteHtml(b.quote);
-  if (b.main) return `<div class="main"><div class="bh">🌟 Главная мысль главы</div><p>${rich(b.main)}</p></div>`;
+  if (b.main) return `<div class="main"><div class="bh">🌟 ${L.main}</div><p>${rich(b.main)}</p></div>`;
   throw new Error(`unknown block ${JSON.stringify(b)}`);
 }
 // a subheading never stays alone at the bottom of a column: it goes with the block after it
@@ -104,7 +112,7 @@ function pageHtml(p: Page, n: number) {
     <h2>${rich(p.title)}</h2>
     <div class="cols"><div class="pool">${grouped(p.blocks)}</div></div>
     ${p.quote ? quoteHtml(p.quote, true) : ''}
-    <footer><span>${esc(footerLine)}</span><span class="c">© Niflaot.app ${year}</span><span>стр. ${n} из ${book.pages.length}</span></footer>
+    <footer><span>${esc(footerLine)}</span><span class="c">© Niflaot.app ${year}</span><span>${L.page(n, book.pages.length)}</span></footer>
   </div></section>`;
 }
 
@@ -180,8 +188,8 @@ footer{display:flex;justify-content:space-between;font-family:'Narrow';font-size
 footer .c{font-family:'Serif';font-weight:700;color:var(--ink)}
 `;
 
-const html = `<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>${css}</style></head><body>${book.pages.map((p, i) => pageHtml(p, i + 1)).join('')}</body></html>`;
-const cache = `${root}.cache/${mm ? 'maamar' : 'tanya'}-pages/${id}`;
+const html = `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><style>${css}</style></head><body>${book.pages.map((p, i) => pageHtml(p, i + 1)).join('')}</body></html>`;
+const cache = `${root}.cache/${mm ? 'maamar' : 'tanya'}-pages/${id}${lang === 'ru' ? '' : `-${lang}`}`;
 mkdirSync(cache, { recursive: true });
 writeFileSync(`${cache}/pages.html`, html);
 
@@ -196,7 +204,7 @@ const ks: { n: number; k: number }[] = await page.evaluate(`(() => {
   const out = [];
   for (const s of document.querySelectorAll('.page')) {
     const c = s.querySelector('.cols');
-    const blocks = [...c.querySelector('.pool').children];
+    let blocks = [...c.querySelector('.pool').children];
     c.innerHTML = '';
     const cols = [0, 1, 2].map(() => { const d = document.createElement('div'); d.className = 'col'; c.appendChild(d); return d; });
     // the heights of the blocks at this type; then the split into three columns with the lowest highest column
@@ -218,11 +226,32 @@ const ks: { n: number; k: number }[] = await page.evaluate(`(() => {
         }
       if (!best || best.m > H) return false;
       blocks.forEach((b, i) => cols[i < best.x ? 0 : i < best.y ? 1 : 2].appendChild(b));
+      if (cols.some((d) => d.scrollHeight > d.clientHeight)) return false; // the frame of the last box would be cut
+      fill = Math.min(h(0, best.x), h(best.x, best.y), h(best.y, blocks.length)) / H;
       return true;
     };
-    let lo = 0.6, hi = 1.8;
-    for (let j = 0; j < 18; j++) { const m = (lo + hi) / 2; if (lay(m)) lo = m; else hi = m; }
-    lay(lo);
+    let fill = 0;
+    const fit = () => {
+      let lo = 0.6, hi = 1.8;
+      for (let j = 0; j < 18; j++) { const m = (lo + hi) / 2; if (lay(m)) lo = m; else hi = m; }
+      lay(lo);
+      return lo;
+    };
+    let lo = fit();
+    // the key terms may stand before any section: where the columns come out fullest (the pages in Russian stay as they were drawn)
+    const terms = document.documentElement.lang === 'ru' ? null : blocks.find((b) => b.matches('.terms'));
+    if (terms) {
+      const others = blocks.filter((b) => b !== terms);
+      let best = { score: fill + lo, order: blocks };
+      others.forEach((b, i) => {
+        if (i < 1 || !b.matches('.grp,.box,.chain')) return;
+        blocks = [...others.slice(0, i), terms, ...others.slice(i)];
+        const k = fit();
+        if (fill + k > best.score + 0.02) best = { score: fill + k, order: blocks };
+      });
+      blocks = best.order;
+      lo = fit();
+    }
     // a column with space left: a little more air between the lines (up to +20 %), the rest — between its blocks
     for (const d of cols) {
       let a = 1, b = 1.2;
@@ -234,7 +263,7 @@ const ks: { n: number; k: number }[] = await page.evaluate(`(() => {
   }
   return out;
 })()`);
-const outDir = mm ? `${root}rambam-slides/maamar-${id}` : `${root}rambam-slides/tanya-${id}`;
+const outDir = mm ? `${root}rambam-slides/maamar-${id}${lang === 'ru' ? '' : `-${lang}`}` : `${root}rambam-slides/tanya-${id}`;
 mkdirSync(outDir, { recursive: true });
 const pngs: string[] = [];
 for (let i = 0; i < book.pages.length; i++) {
@@ -250,7 +279,7 @@ const conv = spawnSync(
 );
 if (conv.status) process.exit(conv.status);
 
-const jsonDir = mm ? `${root}public/maamarim/${mm[1]}/slides/${mm[2]}` : `${root}public/tanya/slides/${id}`;
+const jsonDir = mm ? `${root}public/maamarim/${mm[1]}/slides/${lang === 'ru' ? '' : `${lang}/`}${mm[2]}` : `${root}public/tanya/slides/${id}`;
 mkdirSync(jsonDir, { recursive: true });
 const json = { slides: book.pages.map((p, i) => ({ img: `${String(i + 1).padStart(2, '0')}.webp`, w: 1376, h: 768, hl: p.hl, title: plain(p.title), text: plain(p.text) })) };
 writeFileSync(`${jsonDir}/slides.json`, `${JSON.stringify(json, null, 1)}\n`);

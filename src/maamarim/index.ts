@@ -29,6 +29,8 @@ export interface Maamar {
   mashal?: number[];
   /** языки, на которых есть перевод текста маамара (у каждого дня с ивритом — public/maamarim/<id>/tr/<язык>/<NN>.json) */
   tr?: MaamarLang[];
+  /** языки слайдов, кроме русского (public/maamarim/<id>/slides/<язык>/<NN>/slides.json, у каждого дня) */
+  slides?: MaamarLang[];
 }
 
 /**
@@ -64,6 +66,7 @@ export const BATI_5727: Maamar = {
   mashal: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
   // рабочий перевод владельца (24.12.2026): глава 17 и все одиннадцать глав маамара Ребе — дни 2–13
   tr: ['ru', 'de'],
+  slides: ['de'],
 };
 
 export const MAAMARIM: Maamar[] = [BATI_5727];
