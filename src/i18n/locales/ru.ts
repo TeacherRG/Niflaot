@@ -401,6 +401,7 @@ const ru = {
   'maamar.credit.rebbe': "Текст — маамар Любавичского Ребе «Бати ле-гани» 5727 года (© Kehot Publication Society). Слайды — проекта Нифлаот: объяснение только по тексту главы.",
   'maamar.done': "Я прочитал(а) этот день",
   'maamar.allDays': "Все {m} дней маамара",
+  'maamar.slidesRu': "Слайды — на русском.",
   'maamar.view': "Как показать текст",
   'maamar.view.cols': "Иврит и перевод",
   'maamar.view.he': "Иврит",
