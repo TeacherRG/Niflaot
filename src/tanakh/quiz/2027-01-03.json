@@ -1,0 +1,216 @@
+{
+ "neviim": [
+  {
+   "ref": "judges 4:3",
+   "q": {
+    "ru": "Сколько железных колесниц было у Явина?",
+    "en": "How many iron chariots did Jabin have?",
+    "de": "Wie viele eiserne Wagen hatte Jawin?"
+   },
+   "o": [
+    {
+     "ru": "Девятьсот",
+     "en": "Nine hundred",
+     "de": "Neunhundert"
+    },
+    {
+     "ru": "Шестьсот",
+     "en": "Six hundred",
+     "de": "Sechshundert"
+    },
+    {
+     "ru": "Триста",
+     "en": "Three hundred",
+     "de": "Dreihundert"
+    },
+    {
+     "ru": "Тысяча",
+     "en": "A thousand",
+     "de": "Tausend"
+    }
+   ]
+  },
+  {
+   "ref": "judges 4:5",
+   "q": {
+    "ru": "Где сидела Двора, когда сыны Израиля поднимались к ней на суд?",
+    "en": "Where did Deborah sit when the Israelites came up to her for judgment?",
+    "de": "Wo saß Dewora, wenn die Kinder Israel zu ihr zum Gericht hinaufzogen?"
+   },
+   "o": [
+    {
+     "ru": "Под пальмой, между Рамой и Бейт-Элем",
+     "en": "Under a palm, between Ramah and Bethel",
+     "de": "Unter einer Palme, zwischen Rama und Bet-El"
+    },
+    {
+     "ru": "У ворот Хацора",
+     "en": "At the gate of Hazor",
+     "de": "Am Tor von Chazor"
+    },
+    {
+     "ru": "В шатре у горы Тавор",
+     "en": "In a tent by Mount Tabor",
+     "de": "In einem Zelt am Berg Tawor"
+    },
+    {
+     "ru": "У потока Кишон",
+     "en": "By the Wadi Kishon",
+     "de": "Am Bach Kischon"
+    }
+   ]
+  },
+  {
+   "ref": "judges 4:6",
+   "q": {
+    "ru": "Кого Барак должен был взять с собой на гору Тавор?",
+    "en": "Whom was Barak to take with him to Mount Tabor?",
+    "de": "Wen sollte Barak auf den Berg Tawor mitnehmen?"
+   },
+   "o": [
+    {
+     "ru": "Десять тысяч человек из Нафтали и Звулуна",
+     "en": "Ten thousand men of Naphtali and Zebulun",
+     "de": "Zehntausend Mann aus Naftali und Sewulun"
+    },
+    {
+     "ru": "Девятьсот колесниц из Эфраима",
+     "en": "Nine hundred chariots from Ephraim",
+     "de": "Neunhundert Wagen aus Efrajim"
+    },
+    {
+     "ru": "Триста человек из Биньямина",
+     "en": "Three hundred men of Benjamin",
+     "de": "Dreihundert Mann aus Binjamin"
+    },
+    {
+     "ru": "Всех мужчин Израиля от двадцати лет",
+     "en": "All the men of Israel from the age of twenty",
+     "de": "Alle Männer Israels ab zwanzig Jahren"
+    }
+   ]
+  },
+  {
+   "ref": "judges 4:8",
+   "q": {
+    "ru": "Что ответил Барак Дворе?",
+    "en": "What did Barak answer Deborah?",
+    "de": "Was antwortete Barak Dewora?"
+   },
+   "o": [
+    {
+     "ru": "«Если ты пойдёшь со мной — пойду»",
+     "en": "“If you will go with me, I will go”",
+     "de": "„Wenn du mit mir gehst, gehe ich“"
+    },
+    {
+     "ru": "«Я пойду один»",
+     "en": "“I will go alone”",
+     "de": "„Ich gehe allein“"
+    },
+    {
+     "ru": "«Пусть пойдёт кто-нибудь другой»",
+     "en": "“Let someone else go”",
+     "de": "„Soll ein anderer gehen“"
+    },
+    {
+     "ru": "«Сначала дай мне знак»",
+     "en": "“First give me a sign”",
+     "de": "„Gib mir zuerst ein Zeichen“"
+    }
+   ]
+  }
+ ],
+ "ketuvim": [
+  {
+   "ref": "psalms 43:1",
+   "q": {
+    "ru": "О чём он просит Б-га в начале?",
+    "en": "What does he ask of G-d at the beginning?",
+    "de": "Worum bittet er G-tt am Anfang?"
+   },
+   "o": [
+    {
+     "ru": "Рассудить его и вступиться в его спор",
+     "en": "To vindicate him and champion his cause",
+     "de": "Ihn zu richten und seinen Streit zu führen"
+    },
+    {
+     "ru": "Дать ему долгие годы",
+     "en": "To grant him long years",
+     "de": "Ihm lange Jahre zu geben"
+    },
+    {
+     "ru": "Послать дождь в своё время",
+     "en": "To send rain in its season",
+     "de": "Regen zur rechten Zeit zu senden"
+    },
+    {
+     "ru": "Научить его петь",
+     "en": "To teach him to sing",
+     "de": "Ihn singen zu lehren"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 43:3",
+   "q": {
+    "ru": "Что, по его просьбе, приведёт его на святую гору?",
+    "en": "What, as he asks, will bring him to the holy mountain?",
+    "de": "Was soll ihn nach seiner Bitte zum heiligen Berg bringen?"
+   },
+   "o": [
+    {
+     "ru": "Свет и истина Б-га",
+     "en": "G-d's light and truth",
+     "de": "G-ttes Licht und Wahrheit"
+    },
+    {
+     "ru": "Его сила и меч",
+     "en": "His own strength and sword",
+     "de": "Seine eigene Kraft und sein Schwert"
+    },
+    {
+     "ru": "Его друзья и соседи",
+     "en": "His friends and neighbors",
+     "de": "Seine Freunde und Nachbarn"
+    },
+    {
+     "ru": "Облако и огненный столп",
+     "en": "The cloud and the pillar of fire",
+     "de": "Die Wolke und die Feuersäule"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 43:4",
+   "q": {
+    "ru": "На чём он будет благодарить Б-га, придя к жертвеннику?",
+    "en": "With what will he praise G-d when he comes to the altar?",
+    "de": "Womit wird er G-tt danken, wenn er zum Altar kommt?"
+   },
+   "o": [
+    {
+     "ru": "На лире",
+     "en": "With the lyre",
+     "de": "Mit der Leier"
+    },
+    {
+     "ru": "На шофаре",
+     "en": "With the shofar",
+     "de": "Mit dem Schofar"
+    },
+    {
+     "ru": "На барабане",
+     "en": "With the drum",
+     "de": "Mit der Trommel"
+    },
+    {
+     "ru": "На флейте",
+     "en": "With the flute",
+     "de": "Mit der Flöte"
+    }
+   ]
+  }
+ ]
+}

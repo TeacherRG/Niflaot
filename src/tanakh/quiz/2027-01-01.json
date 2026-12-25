@@ -1,0 +1,246 @@
+{
+ "neviim": [
+  {
+   "ref": "judges 3:20",
+   "q": {
+    "ru": "Что сказал Эґуд Эглону, когда они остались одни?",
+    "en": "What did Ehud say to Eglon when they were left alone?",
+    "de": "Was sagte Ehud zu Eglon, als sie allein waren?"
+   },
+   "o": [
+    {
+     "ru": "«У меня к тебе слово Б-га»",
+     "en": "“I have a message for you from G-d”",
+     "de": "„Ich habe ein Wort G-ttes an dich“"
+    },
+    {
+     "ru": "«Я принёс тебе ещё дань»",
+     "en": "“I have brought you more tribute”",
+     "de": "„Ich habe dir noch mehr Abgaben gebracht“"
+    },
+    {
+     "ru": "«Израиль просит мира»",
+     "en": "“Israel asks for peace”",
+     "de": "„Israel bittet um Frieden“"
+    },
+    {
+     "ru": "«Твои слуги зовут тебя»",
+     "en": "“Your servants are calling you”",
+     "de": "„Deine Diener rufen dich“"
+    }
+   ]
+  },
+  {
+   "ref": "judges 3:21",
+   "q": {
+    "ru": "Какой рукой Эґуд взял меч?",
+    "en": "With which hand did Ehud take the dagger?",
+    "de": "Mit welcher Hand nahm Ehud das Schwert?"
+   },
+   "o": [
+    {
+     "ru": "Левой — с правого бедра",
+     "en": "The left — from his right thigh",
+     "de": "Mit der linken – vom rechten Oberschenkel"
+    },
+    {
+     "ru": "Правой — с левого бедра",
+     "en": "The right — from his left thigh",
+     "de": "Mit der rechten – vom linken Oberschenkel"
+    },
+    {
+     "ru": "Правой — из-за пояса",
+     "en": "The right — from his belt",
+     "de": "Mit der rechten – aus dem Gürtel"
+    },
+    {
+     "ru": "Обеими руками — из ножен на спине",
+     "en": "Both hands — from a sheath on his back",
+     "de": "Mit beiden Händen – aus einer Scheide auf dem Rücken"
+    }
+   ]
+  },
+  {
+   "ref": "judges 3:27",
+   "q": {
+    "ru": "Что сделал Эґуд, придя на гору Эфраима?",
+    "en": "What did Ehud do when he came to the hill country of Ephraim?",
+    "de": "Was tat Ehud, als er ins Gebirge Efrajim kam?"
+   },
+   "o": [
+    {
+     "ru": "Затрубил в шофар",
+     "en": "He sounded the shofar",
+     "de": "Er stieß ins Schofar"
+    },
+    {
+     "ru": "Построил жертвенник",
+     "en": "He built an altar",
+     "de": "Er baute einen Altar"
+    },
+    {
+     "ru": "Послал гонцов к царю Моава",
+     "en": "He sent messengers to the king of Moab",
+     "de": "Er schickte Boten zum König von Moaw"
+    },
+    {
+     "ru": "Спрятался в пещере",
+     "en": "He hid in a cave",
+     "de": "Er versteckte sich in einer Höhle"
+    }
+   ]
+  },
+  {
+   "ref": "judges 3:31",
+   "q": {
+    "ru": "Чем Шамгар бен Анат поразил шестьсот филистимлян?",
+    "en": "With what did Shamgar son of Anath slay six hundred Philistines?",
+    "de": "Womit erschlug Schamgar ben Anat sechshundert Philister?"
+   },
+   "o": [
+    {
+     "ru": "Воловьим рожном",
+     "en": "An oxgoad",
+     "de": "Mit einem Ochsenstachel"
+    },
+    {
+     "ru": "Мечом Эґуда",
+     "en": "Ehud's dagger",
+     "de": "Mit Ehuds Schwert"
+    },
+    {
+     "ru": "Пращой и камнями",
+     "en": "A sling and stones",
+     "de": "Mit Schleuder und Steinen"
+    },
+    {
+     "ru": "Луком и стрелами",
+     "en": "A bow and arrows",
+     "de": "Mit Pfeil und Bogen"
+    }
+   ]
+  }
+ ],
+ "ketuvim": [
+  {
+   "ref": "psalms 42:2",
+   "q": {
+    "ru": "С кем сравнивается душа, которая стонет к Б-гу?",
+    "en": "To what is the soul that cries for G-d compared?",
+    "de": "Womit wird die Seele verglichen, die nach G-tt schreit?"
+   },
+   "o": [
+    {
+     "ru": "С ланью у потоков вод",
+     "en": "A hind by streams of water",
+     "de": "Mit einer Hirschkuh an Wasserbächen"
+    },
+    {
+     "ru": "С птицей без гнезда",
+     "en": "A bird without a nest",
+     "de": "Mit einem Vogel ohne Nest"
+    },
+    {
+     "ru": "С овцой без пастуха",
+     "en": "A sheep without a shepherd",
+     "de": "Mit einem Schaf ohne Hirten"
+    },
+    {
+     "ru": "С деревом в пустыне",
+     "en": "A tree in the desert",
+     "de": "Mit einem Baum in der Wüste"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 42:4",
+   "q": {
+    "ru": "Что, по словам стиха, было ему хлебом днём и ночью?",
+    "en": "What, according to the verse, was his food day and night?",
+    "de": "Was war nach dem Vers sein Brot bei Tag und bei Nacht?"
+   },
+   "o": [
+    {
+     "ru": "Слёзы",
+     "en": "Tears",
+     "de": "Tränen"
+    },
+    {
+     "ru": "Полевые травы",
+     "en": "Herbs of the field",
+     "de": "Kräuter des Feldes"
+    },
+    {
+     "ru": "Маца",
+     "en": "Matzah",
+     "de": "Mazza"
+    },
+    {
+     "ru": "Мёд из скалы",
+     "en": "Honey from the rock",
+     "de": "Honig aus dem Felsen"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 42:5",
+   "q": {
+    "ru": "О чём он вспоминает, изливая душу?",
+    "en": "What does he recall as he pours out his soul?",
+    "de": "Woran denkt er, wenn er seine Seele ausschüttet?"
+   },
+   "o": [
+    {
+     "ru": "Как шёл с празднующим множеством к дому Б-га",
+     "en": "How he walked with the festive throng to the House of G-d",
+     "de": "Wie er mit der feiernden Menge zum Haus G-ttes zog"
+    },
+    {
+     "ru": "Как пас овец своего отца",
+     "en": "How he tended his father's sheep",
+     "de": "Wie er die Schafe seines Vaters hütete"
+    },
+    {
+     "ru": "Как строил себе дом",
+     "en": "How he built himself a house",
+     "de": "Wie er sich ein Haus baute"
+    },
+    {
+     "ru": "Как сидел у ворот города",
+     "en": "How he sat at the city gate",
+     "de": "Wie er am Stadttor saß"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 42:6",
+   "q": {
+    "ru": "Что он говорит своей душе?",
+    "en": "What does he say to his soul?",
+    "de": "Was sagt er zu seiner Seele?"
+   },
+   "o": [
+    {
+     "ru": "Надейся на Б-га",
+     "en": "Have hope in G-d",
+     "de": "Hoffe auf G-tt"
+    },
+    {
+     "ru": "Беги в горы",
+     "en": "Flee to the mountains",
+     "de": "Flieh in die Berge"
+    },
+    {
+     "ru": "Молчи и жди ночи",
+     "en": "Be silent and wait for the night",
+     "de": "Schweig und warte auf die Nacht"
+    },
+    {
+     "ru": "Забудь прежние дни",
+     "en": "Forget the former days",
+     "de": "Vergiss die früheren Tage"
+    }
+   ]
+  }
+ ]
+}
