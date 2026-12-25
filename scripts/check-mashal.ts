@@ -14,6 +14,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { MAAMARIM, dayFile } from '../src/maamarim';
 import { FULL_NAME, PAIRS_MAX, PAIRS_MIN, PARABLE_SYSTEM, PROFESSIONS, TORAH_WORD, cardStamp, cleanProfession, heLetters, notWork, parableKey, parableProblems, parablePrompt, professionKey, readParable, shuffled, storyOnly, storyParas, storyProblems, type MashalCard } from '../src/core/mashalRules';
 import { MASHAL_PER_IP, mashalRoute, type MashalDeps, type MashalKept } from '../assistant/src/mashal';
+import { PAPER_SIZES, paperDay, paperLetter } from '../src/core/mashalPrint';
 import { mashalTile } from '../src/core/zipReminder';
 import { allRecorded, commonBlocks, dayBlocks, dayVoiced, findAudio, optionId, questOpen, startCue, stepCues, textStamp, wrongCue, type AudioManifest } from '../src/core/mashalAudio';
 import { buildDoc, cardOf, DOC } from './mashal-cards';
@@ -398,6 +399,20 @@ if (storyOnly(story.text) !== `${ok.text} ${ok.text}`) err(`storyOnly keeps a pa
   eq(mashalTile(JSON.stringify({ 'm:1': -noon('2027-01-05'), 'other:1': noon('2027-01-05') }), '2027-01-05', 'm', days), { next: 1, played: 0, today: false }, 'a mark taken off and another maamar');
   eq(mashalTile(JSON.stringify(Object.fromEntries(days.map((d) => [`m:${d}`, noon('2027-01-04')]))), '2027-01-05', 'm', days), { next: null, played: 4, today: false }, 'all played');
 }
+
+// the printed sheet (src/core/mashalPrint.ts): the key matches the shuffled images, the images never stand in the answer's own order
+for (const m of MAAMARIM)
+  for (const day of m.mashal ?? []) {
+    const c = JSON.parse(readFileSync(`public/maamarim/${m.id}/mashal/${dayFile(day)}.json`, 'utf8')) as MashalCard;
+    const p = paperDay(c, m.id, day);
+    const at = `print ${m.id} day ${day}`;
+    if (p.key.length !== c.pairs.length || p.key.some((x, k) => p.images[x]?.text !== c.pairs[k].m)) err(`${at}: the key does not lead to the right images`);
+    if (p.key.every((x, k) => x === k)) err(`${at}: the images stand in the order of the answers`);
+    if (p.options.length !== 1 + c.break.wrong.length || p.options[p.right]?.text !== c.break.right) err(`${at}: the right answer is marked wrong`);
+    for (const ui of ['ru', 'en', 'de', 'uk', 'he']) if (new Set(p.images.map((_, k) => paperLetter(k, ui))).size !== p.images.length || p.images.some((_, k) => !paperLetter(k, ui))) err(`${at}: letters (${ui})`);
+    if (JSON.stringify(paperDay(c, m.id, day)) !== JSON.stringify(p)) err(`${at}: the sheet changes from print to print`);
+  }
+if (PAPER_SIZES.some((x, k) => k > 0 && x >= PAPER_SIZES[k - 1])) err('print: the sizes are not from large to small');
 
 // the interface strings: every pm.* key of the Russian file is there in the other four
 const R = ru as unknown as Record<string, unknown>;

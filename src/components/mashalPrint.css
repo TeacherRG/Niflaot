@@ -1,0 +1,145 @@
+/* «Профессиональная притча» на бумаге (MashalPrint.tsx, src/core/mashalPrint.ts).
+   Лист набран в единицах бумаги (мм, пт; размеры внутри — в em от --mp): печать, PDF и экран компьютера показывают одно
+   и то же — страницу A4. На узком экране — тот же лист в одну колонку, крупно (кроме снимка для PDF: .mshp-pdf).
+   Цвета листа — свои, не темы сайта: бумага светлая и при тёмной теме. Золото — слова маамара, тхелет — история профессии. */
+.mshp-view{--p-ink:#141a33;--p-2:#2b3355;--p-muted:#555c78;--p-line:#cdd2df;--p-gold:#7a5b1e;--p-gold-line:#d9c391;--p-gold-soft:#f8f2e3;--p-blue:#2b4f95;--p-blue-line:#c3d1ea;--p-blue-soft:#eef3fb}
+
+/* ——— экран: дорога назад и выбор ——— */
+.mshp-nav{max-width:820px;margin:0 auto;padding:0 16px}
+.mshp-back{display:inline-flex;align-items:center;min-height:44px;font-size:14.5px;font-weight:700;color:var(--tchelet);text-decoration:underline;text-underline-offset:3px}
+.mshp-setup{display:grid;gap:12px;max-width:820px;margin:4px 12px 20px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow)}
+.mshp-eyebrow{margin:0;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;line-height:1.35;color:var(--gold)}
+.mshp-setup h1{margin:0;font-family:var(--f-display);font-size:clamp(28px,7.4vw,36px);line-height:1.05}
+.mshp-setup h2{margin:4px 0 -4px;font-family:var(--f-display);font-size:21px;line-height:1.15}
+.mshp-intro{margin:0;font-size:15.5px;line-height:1.5;color:var(--ink-2)}
+.mshp-hint{margin:0;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.mshp-err{margin:0;font-size:14px;line-height:1.45;color:var(--bad)}
+.mshp-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mshp-tile{display:flex;align-items:center;justify-content:center;min-height:48px;min-width:0;padding:6px 8px;border:1px solid var(--tchelet-line);border-radius:12px;background:var(--tchelet-bg);color:var(--ink);font:inherit;font-size:clamp(14px,4vw,15.5px);font-weight:700;line-height:1.2;text-align:center;cursor:pointer;overflow-wrap:break-word}
+.mshp-tile:hover{border-color:var(--tchelet)}
+.mshp-tile[aria-pressed="true"]{border-color:var(--tchelet);background:var(--tchelet-soft);box-shadow:inset 0 0 0 1px var(--tchelet)}
+.mshp-tile[aria-pressed="true"]::before{content:"✓";margin-inline-end:6px;color:var(--tchelet)}
+.mshp-check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;line-height:1.35;cursor:pointer}
+.mshp-check input{flex:none;width:20px;height:20px;accent-color:var(--tchelet)}
+.mshp-act{display:grid;grid-template-columns:1fr;gap:8px}
+.mshp-act .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;font-size:16px;text-align:center}
+.mshp-wait{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:rgba(255,255,255,.94);color:#141a33;font-size:18px;font-weight:700;text-align:center}
+@media (min-width:560px){
+  .mshp-tiles{grid-template-columns:repeat(3,1fr)}
+  .mshp-tiles.two{grid-template-columns:1fr 1fr}
+  .mshp-act{grid-template-columns:auto auto;justify-content:start}
+  .mshp-act .btn{min-width:200px}
+}
+@media (min-width:860px){
+  .mshp-setup{margin-inline:auto;padding:22px 24px}
+}
+
+/* ——— лист ——— */
+/* --mp — размер набора: страница подбирает самый крупный, при котором лист помещается на A4 (fitSheet в MashalPrint.tsx).
+   --mm — «миллиметр листа»: при 10 пт это 1 мм, с набором растёт и уменьшается вместе. Все размеры внутри листа — в em и в
+   --mm, поэтому лист любого размера подобен листу в 10 пт (на этом стоит подбор: меряется один размер в разной ширине). */
+.mshp{--mp:10pt;--mm:calc(var(--mp)*.28346);--two:50;--end:50;--match:50;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:.56em;width:210mm;min-height:297mm;margin:0 auto 20px;padding:14mm 13mm;background:#fff;color:var(--p-ink);font-family:var(--f-body);font-size:var(--mp);line-height:1.3;border-radius:2px;box-shadow:var(--shadow);overflow-wrap:break-word}
+.mshp p,.mshp ol,.mshp blockquote,.mshp h1,.mshp h2,.mshp h3{margin:0}
+.mshp ol{padding:0;list-style:none}
+.mshp .he{font-family:var(--f-he);unicode-bidi:isolate}
+.mshp b{font-weight:700}
+
+.mshp-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:calc(4*var(--mm));padding-bottom:calc(1.8*var(--mm));border-bottom:calc(.3*var(--mm)) solid var(--p-gold-line)}
+.mshp-logo{height:calc(13.5*var(--mm));width:auto}
+.mshp-kicker{font-size:.76em;font-weight:700;letter-spacing:.1em;text-transform:uppercase;line-height:1.3;color:var(--p-gold)}
+.mshp h1{margin:.06em 0 .12em;font-family:var(--f-display);font-size:2.05em;font-weight:700;line-height:1.02}
+.mshp-sub{font-size:.94em;line-height:1.5;color:var(--p-2)}
+.mshp-eyes{display:inline-block;margin-inline-start:.5em;padding:.04em .7em;border:calc(.25*var(--mm)) solid var(--p-blue-line);border-radius:99em;background:var(--p-blue-soft);color:var(--p-blue);font-size:.94em;white-space:nowrap}
+.mshp-qr{display:flex;align-items:center;gap:calc(2*var(--mm));max-width:calc(41*var(--mm));font-size:.74em;line-height:1.25;color:var(--p-muted)}
+.mshp-qr .qr{flex:none;width:calc(15*var(--mm));height:calc(15*var(--mm))}
+
+.mshp-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:calc(4*var(--mm));align-items:stretch}
+/* две притчи рядом: ширину делят так, чтобы кончались вровень (usePaperFit меряет и ставит --two) */
+.mshp-top{grid-template-columns:calc(var(--two)*1% - 2*var(--mm)) minmax(0,1fr)}
+.mshp-sec{display:grid;align-content:start;gap:.4em;min-width:0}
+.mshp-sec.gold,.mshp-sec.blue{padding:calc(2.4*var(--mm)) calc(3*var(--mm)) calc(2.6*var(--mm));border:calc(.25*var(--mm)) solid var(--p-gold-line);border-radius:calc(2.2*var(--mm));background:var(--p-gold-soft)}
+.mshp-sec.blue{border-color:var(--p-blue-line);background:var(--p-blue-soft)}
+.mshp h2{display:flex;align-items:center;gap:.5em;font-family:var(--f-display);font-size:1.44em;font-weight:700;line-height:1.1}
+.mshp h2 i{flex:none;display:grid;place-items:center;width:1.36em;height:1.36em;border-radius:50%;background:var(--p-ink);color:#fff;font-family:var(--f-num);font-size:.62em;font-style:normal;font-weight:600;line-height:1}
+.mshp-sec.gold h2 i{background:var(--p-gold)}
+.mshp-sec.blue h2 i{background:var(--p-blue)}
+.mshp h3{font-family:var(--f-body);font-size:.78em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.3;color:var(--p-muted)}
+.mshp-cap{font-size:.78em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.3;color:var(--p-gold)}
+.mshp-sec.gold .mshp-tr+.mshp-cap{margin-top:.2em}
+.mshp blockquote{font-family:var(--f-he);font-size:1.4em;line-height:1.36;text-align:right;color:var(--p-ink)}
+.mshp-tr{font-style:italic;color:var(--p-2)}
+.mshp-where{font-size:.8em;line-height:1.3;color:var(--p-muted)}
+.mshp-where .he{font-size:1.12em}
+/* место в маамаре — в строке подписи, у другого края: обычными буквами, без разрядки; не поместилось — своей строкой */
+.mshp-cap.with{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;column-gap:1em}
+.mshp-cap .mshp-where{font-size:1em;font-weight:500;letter-spacing:0;text-transform:none;white-space:nowrap}
+.mshp-note{margin-top:auto;padding-top:.4em;border-top:calc(.2*var(--mm)) solid var(--p-blue-line);font-size:.78em;line-height:1.35;color:var(--p-muted)}
+.mshp-lead{font-size:.94em;line-height:1.38;color:var(--p-2)}
+
+.mshp-match{display:grid;grid-template-columns:calc(var(--match)*1% - 2*var(--mm)) minmax(0,1fr);gap:calc(4*var(--mm))}
+.mshp-match>div{display:grid;align-content:start;gap:.3em}
+.mshp-match ol,.mshp-opts{display:grid}
+.mshp-match li,.mshp-opts li{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:start;gap:.5em;padding:.22em 0;border-top:calc(.2*var(--mm)) solid var(--p-line);break-inside:avoid}
+.mshp-match li:last-child,.mshp-opts li:last-child{border-bottom:calc(.2*var(--mm)) solid var(--p-line)}
+.mshp-match div+div li{grid-template-columns:auto minmax(0,1fr)}
+.mshp-box{display:inline-block;width:1.2em;height:1.2em;margin-top:.07em;border:calc(.3*var(--mm)) solid var(--p-ink);border-radius:calc(.5*var(--mm));background:#fff}
+.mshp-box.round{border-radius:50%}
+.mshp-letter{min-width:1.05em;color:var(--p-blue)}
+
+.mshp-fold{display:flex;align-items:center;gap:calc(3*var(--mm));margin-block:.1em -.1em;font-size:.78em;line-height:1.3;color:var(--p-muted);text-align:center}
+.mshp-fold::before,.mshp-fold::after{content:"";flex:1 1 calc(8*var(--mm));min-width:calc(6*var(--mm));border-top:calc(.3*var(--mm)) dashed var(--p-muted)}
+.mshp-fold span{flex:0 1 auto}
+/* под линией сгиба: ответы и вывод рядом (ширину делят по мерке, --end) */
+.mshp-end.with{display:grid;grid-template-columns:calc(var(--end)*1% - 2*var(--mm)) minmax(0,1fr);gap:calc(4*var(--mm));align-items:start}
+.mshp-answers{display:grid;align-content:start;gap:.26em;padding:calc(2*var(--mm)) calc(3*var(--mm)) calc(2.2*var(--mm));border:calc(.2*var(--mm)) solid var(--p-line);border-radius:calc(2.2*var(--mm));font-size:.92em;line-height:1.36;min-width:0}
+.mshp-answers h2{font-family:var(--f-body);font-size:.84em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.3;color:var(--p-muted)}
+.mshp-answers .mshp-cap{margin-top:.2em}
+.mshp-answers blockquote{font-size:1.3em;line-height:1.34}
+.mshp-pair{display:inline-block;margin-inline-end:1.1em;white-space:nowrap}
+
+.mshp-life .mshp-two{gap:calc(5*var(--mm))}
+.mshp-life .mshp-two>div{display:grid;align-content:start;gap:.26em}
+.mshp-end.with .mshp-life .mshp-two{grid-template-columns:minmax(0,1fr);gap:.5em}
+.mshp-idea{padding-inline-start:.6em;border-inline-start:calc(.7*var(--mm)) solid var(--p-gold);font-family:var(--f-display);font-size:1.32em;font-weight:600;line-height:1.22}
+
+/* лист занимает страницу целиком: что осталось от подбора размера, делится поровну между его частями (justify-content) */
+.mshp-foot{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:calc(5*var(--mm));padding-top:.6em;border-top:calc(.2*var(--mm)) solid var(--p-line);font-size:.72em;line-height:1.36;color:var(--p-muted)}
+.mshp-foot>div{display:grid;gap:.2em}
+.mshp-site{font-weight:700;white-space:nowrap}
+.mshp-partners{display:flex;align-items:center;gap:calc(3.6*var(--mm))}
+.mshp-partners img{height:calc(6.6*var(--mm));width:auto}
+
+/* ——— узкий экран: тот же лист в одну колонку, крупно (не во время снимка для PDF) ——— */
+@media screen and (max-width:859.98px){
+  .mshp-view:not(.mshp-pdf) .mshp{--mm:1mm;width:auto;min-height:0;margin:0 12px 16px;padding:18px 14px;font-size:15.5px;line-height:1.5;gap:14px;border-radius:12px}
+  .mshp-view:not(.mshp-pdf) .mshp-head{grid-template-columns:auto minmax(0,1fr);gap:12px;padding-bottom:10px}
+  .mshp-view:not(.mshp-pdf) .mshp-logo{height:52px}
+  .mshp-view:not(.mshp-pdf) .mshp-qr{display:none}
+  .mshp-view:not(.mshp-pdf) .mshp h1{font-size:1.7em}
+  /* подписи — не мельче 12 px */
+  .mshp-view:not(.mshp-pdf) .mshp-kicker,.mshp-view:not(.mshp-pdf) .mshp h3,.mshp-view:not(.mshp-pdf) .mshp-cap,.mshp-view:not(.mshp-pdf) .mshp-note,.mshp-view:not(.mshp-pdf) .mshp-fold,.mshp-view:not(.mshp-pdf) .mshp-answers h2,.mshp-view:not(.mshp-pdf) .mshp-foot{font-size:12.5px}
+  .mshp-view:not(.mshp-pdf) .mshp-answers{font-size:1em}
+  .mshp-view:not(.mshp-pdf) .mshp-two,.mshp-view:not(.mshp-pdf) .mshp-match,.mshp-view:not(.mshp-pdf) .mshp-end.with{grid-template-columns:minmax(0,1fr);gap:12px}
+  .mshp-view:not(.mshp-pdf) .mshp-sec.gold,.mshp-view:not(.mshp-pdf) .mshp-sec.blue{padding:12px 12px 14px;border-radius:12px}
+  .mshp-view:not(.mshp-pdf) .mshp-answers{padding:10px 12px;border-radius:12px}
+  .mshp-view:not(.mshp-pdf) .mshp-match li,.mshp-view:not(.mshp-pdf) .mshp-opts li{padding:9px 0}
+  .mshp-view:not(.mshp-pdf) .mshp-foot{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:4px}
+  .mshp-view:not(.mshp-pdf) .mshp-partners{gap:12px}
+  .mshp-view:not(.mshp-pdf) .mshp-partners img{height:26px}
+}
+
+/* ——— снимок для PDF и линейка подбора размера: лист шириной в текст страницы A4 (поля добавит сам PDF, src/core/domPdf.ts) ——— */
+.mshp-pdf .mshp{width:184mm;min-height:265mm;margin:0;padding:0;border-radius:0;box-shadow:none}
+/* линейка — вне потока и вне экрана: пустая коробка, которая обрезает своё содержимое (ни прокрутки, ни пересчёта страницы) */
+.mshp-ruler{position:fixed;left:0;top:0;width:0;height:0;overflow:hidden;contain:strict;visibility:hidden;pointer-events:none}
+/* линейка чуть уже страницы: строка, которая на экране едва помещается, в печати может перенестись — пусть перенесётся и здесь */
+.mshp-ruler .mshp{width:183.2mm}
+/* колонки пары меряются каждая по своей высоте, не растянутыми до высоты ряда */
+.mshp-ruler .mshp-top,.mshp-ruler .mshp-match,.mshp-ruler .mshp-end{align-items:start}
+
+/* ——— печать: лист — страница ——— */
+@media print{
+  /* не линейка: она меряет лист и тогда, когда печать уже началась */
+  .mshp-view:not(.mshp-ruler) .mshp{width:auto;min-height:265mm;margin:0;padding:0;border-radius:0;box-shadow:none;break-inside:avoid}
+  .mshp-view .mshp+.mshp{break-before:page}
+}

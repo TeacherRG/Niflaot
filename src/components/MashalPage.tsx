@@ -4,16 +4,14 @@ import { TopBar } from './TopBar';
 import { Colophon } from './Colophon';
 import { AllGamesLink } from './GamesList';
 import { useGameFocus } from '../core/gameFocus';
-import { localToday } from '../core/tanakh';
 import { heNum } from '../core/rambam';
 import { setOtherPage } from '../core/assistant';
 import { feedback, flash, still } from '../core/fx';
 import { useKeepAwake } from '../core/keepAwake';
 import { useHebrewOnlyOk } from '../core/hebrewOnly';
-import { dayOn } from '../core/maamar';
-import { MAAMARIM, maamarById, maamarLang, maamarTr, type Maamar, type MaamarDay } from '../maamarim';
+import { maamarLang, maamarTr, type MaamarDay } from '../maamarim';
 import { PROFESSIONS, cleanProfession, shuffled, type MashalCard, type ProId, type ProParable } from '../core/mashalRules';
-import { askParable, clearRun, loadMashalAudio, loadMashalCard, mashalKey, readRun, readVoiceMode, saveProfession, saveRun, saveVoiceMode, useAiReady, useMashalDone, useProfession, type Profession } from '../core/mashal';
+import { askParable, clearRun, gameDay, gameMaamar, loadMashalAudio, loadMashalCard, mashalKey, readRun, readVoiceMode, saveProfession, saveRun, saveVoiceMode, useAiReady, useMashalDone, useProfession, type Profession } from '../core/mashal';
 import { answerCues, dayLength, dayVoiced, findAudio, optionId, questOpen, startCue, stepCues, wrongCue, type AudioManifest, type Cue, type VoiceStep } from '../core/mashalAudio';
 import { useVoiceQueue, type Clip, type VoiceQueue, type VoiceState } from '../core/voiceQueue';
 import './mashalPage.css';
@@ -26,8 +24,6 @@ const GO = '\u00a0→';
 
 /** what a day is, in words: «Вступление», «Маамар Ребе Раяца, 5710», «Маамар Ребе, глава א» */
 const dayKind = (d: MaamarDay, t: T) => (d.kind === 'rebbe' ? t('maamar.kind.rebbe', { n: d.letter ?? '' }) : t(d.kind === 'ryz' ? 'maamar.kind.ryz' : 'maamar.kind.intro'));
-/** the maamar the game is played on, when the address names none: the latest one that has cards */
-const withGame = (): Maamar => [...MAAMARIM].reverse().find((m) => m.mashal?.length) ?? MAAMARIM[MAAMARIM.length - 1];
 const nameOf = (p: Profession, t: T) => ('id' in p ? t(`pm.pro.${p.id}`) : p.own);
 /** one profession — one key: a ready one by its id, the reader's own by its words */
 const proKey = (p: Profession) => ('id' in p ? p.id : `own:${p.own}`);
@@ -143,11 +139,10 @@ function Say({ what, clips, voice, vq, tag }: { what: string; clips: Clip[]; voi
 export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
   const { t, locale, ui } = useI18n();
   const lang = maamarLang(locale);
-  const m = maamarById(id) ?? withGame();
+  const m = gameMaamar(id);
   const days = m.mashal ?? [];
   const total = m.days.length;
-  const plan = dayOn(m, localToday());
-  const day = Math.max(1, Math.min(total, asked ?? [...days].reverse().find((d) => d <= plan) ?? days[0] ?? 1));
+  const day = gameDay(m, asked);
   const meta = m.days[day - 1];
   const next = days.find((d) => d > day);
   // the chapter's text is open to one who reads Hebrew — and to everyone once the maamar is translated into his language
@@ -462,6 +457,8 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
   };
   const minutes = card && canVoice ? Math.max(1, Math.round(dayLength(audio, card, day, { t: tx, verse: meta.kind === 'intro', pro: readyPro }) / 60)) : 0;
   const chapter = (part?: number) => `#/maamar/${m.id}/${day}${part ? `/${part}` : ''}`;
+  /** лист этого дня для печати (MashalPrint.tsx): профессия игры будет на нём выбрана */
+  const paper = `#/mashal/print/${m.id}/${day}`;
   /** where the words stand — «Маамар Ребе, глава ב · часть ה»; for a reader the chapter is open to — a link to that part */
   const where = (n: number) => {
     const text = (
@@ -580,13 +577,17 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
             </h3>
             <ProPicker current={profession} seen={seen} onPick={pick} />
             <p className="msh-note">{t('pm.pro.many')}</p>
-            {cont > 0 && profession && (
-              <div className="msh-alt">
+            {/* «Начать сначала» — когда игра уже начата; лист для печати — всегда: с выбранной профессией он откроется сразу с ней */}
+            <div className="msh-alt">
+              {cont > 0 && profession && (
                 <button type="button" className="msh-link" onClick={() => begin(true)}>
                   {t('pm.intro.restart')}
                 </button>
-              </div>
-            )}
+              )}
+              <a className="msh-more-link" href={paper}>
+                {t('pm.print.go')}
+              </a>
+            </div>
             {/* the button comes when a profession is chosen: until then the tiles are the only thing to do */}
             {profession && (
               <div className="msh-act">
@@ -937,13 +938,16 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
                     </p>
                     <ProPicker current={profession} seen={seen} onPick={pick} />
                   </div>
-                  {next && canRead && (
-                    <div className="msh-alt">
+                  <div className="msh-alt">
+                    {next && canRead && (
                       <a className="msh-more-link" href={chapter()}>
                         {t('pm.read')}
                       </a>
-                    </div>
-                  )}
+                    )}
+                    <a className="msh-more-link" href={paper}>
+                      {t('pm.print.go')}
+                    </a>
+                  </div>
                   {(next || canRead) && (
                     <div className="msh-act">
                       {next ? (
