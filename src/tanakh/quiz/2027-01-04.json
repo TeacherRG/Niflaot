@@ -1,0 +1,246 @@
+{
+ "neviim": [
+  {
+   "ref": "judges 4:9",
+   "q": {
+    "ru": "В чью руку, по словам Дворы, Г-сподь предаст Сисру?",
+    "en": "Into whose hands, according to Deborah, would the L-rd deliver Sisera?",
+    "de": "In wessen Hand wird der Ewige Sisra nach Deworas Worten geben?"
+   },
+   "o": [
+    {
+     "ru": "В руку женщины",
+     "en": "Into the hands of a woman",
+     "de": "In die Hand einer Frau"
+    },
+    {
+     "ru": "В руку Барака",
+     "en": "Into the hands of Barak",
+     "de": "In die Hand Baraks"
+    },
+    {
+     "ru": "В руку царя Явина",
+     "en": "Into the hands of King Jabin",
+     "de": "In die Hand von König Jawin"
+    },
+    {
+     "ru": "В руку сынов Эфраима",
+     "en": "Into the hands of the men of Ephraim",
+     "de": "In die Hand der Söhne Efrajims"
+    }
+   ]
+  },
+  {
+   "ref": "judges 4:13",
+   "q": {
+    "ru": "Куда Сисра вывел свои девятьсот железных колесниц?",
+    "en": "Where did Sisera move his nine hundred iron chariots?",
+    "de": "Wohin zog Sisra mit seinen neunhundert eisernen Wagen?"
+   },
+   "o": [
+    {
+     "ru": "К потоку Кишон",
+     "en": "To the Wadi Kishon",
+     "de": "An den Bach Kischon"
+    },
+    {
+     "ru": "К воротам Хацора",
+     "en": "To the gate of Hazor",
+     "de": "Vor das Tor von Chazor"
+    },
+    {
+     "ru": "К Ярдену",
+     "en": "To the Jordan",
+     "de": "An den Jarden"
+    },
+    {
+     "ru": "К Городу пальм",
+     "en": "To the City of Palms",
+     "de": "Zur Palmenstadt"
+    }
+   ]
+  },
+  {
+   "ref": "judges 4:15",
+   "q": {
+    "ru": "Как бежал Сисра, когда Г-сподь привёл его стан в смятение?",
+    "en": "How did Sisera flee when the L-rd threw his army into a panic?",
+    "de": "Wie floh Sisra, als der Ewige sein Lager in Verwirrung brachte?"
+   },
+   "o": [
+    {
+     "ru": "Сошёл с колесницы и бежал пешком",
+     "en": "He got down from his chariot and fled on foot",
+     "de": "Er stieg vom Wagen und floh zu Fuß"
+    },
+    {
+     "ru": "Ускакал на коне",
+     "en": "He galloped away on a horse",
+     "de": "Er ritt auf einem Pferd davon"
+    },
+    {
+     "ru": "Умчался на своей колеснице",
+     "en": "He sped away in his chariot",
+     "de": "Er jagte mit seinem Wagen davon"
+    },
+    {
+     "ru": "Переплыл поток",
+     "en": "He swam across the stream",
+     "de": "Er schwamm durch den Bach"
+    }
+   ]
+  },
+  {
+   "ref": "judges 4:17",
+   "q": {
+    "ru": "Почему Сисра бежал к шатру Яэли?",
+    "en": "Why did Sisera flee to the tent of Jael?",
+    "de": "Warum floh Sisra zum Zelt von Jael?"
+   },
+   "o": [
+    {
+     "ru": "Между Явином и домом Хевера был мир",
+     "en": "There was friendship between Jabin and Heber's family",
+     "de": "Zwischen Jawin und dem Haus Chewers war Frieden"
+    },
+    {
+     "ru": "Яэль была его сестрой",
+     "en": "Jael was his sister",
+     "de": "Jael war seine Schwester"
+    },
+    {
+     "ru": "Там стояли его запасные колесницы",
+     "en": "His spare chariots were kept there",
+     "de": "Dort standen seine übrigen Wagen"
+    },
+    {
+     "ru": "Туда его позвал Барак",
+     "en": "Barak had called him there",
+     "de": "Barak hatte ihn dorthin gerufen"
+    }
+   ]
+  }
+ ],
+ "ketuvim": [
+  {
+   "ref": "psalms 44:2",
+   "q": {
+    "ru": "Кто рассказал им о том, что Б-г совершил в древние дни?",
+    "en": "Who told them what G-d did in days of old?",
+    "de": "Wer hat ihnen erzählt, was G-tt in den Tagen der Vorzeit getan hat?"
+   },
+   "o": [
+    {
+     "ru": "Их отцы",
+     "en": "Their fathers",
+     "de": "Ihre Väter"
+    },
+    {
+     "ru": "Цари народов",
+     "en": "The kings of the nations",
+     "de": "Die Könige der Völker"
+    },
+    {
+     "ru": "Купцы из дальних стран",
+     "en": "Merchants from distant lands",
+     "de": "Händler aus fernen Ländern"
+    },
+    {
+     "ru": "Воины из стана врага",
+     "en": "Soldiers from the enemy camp",
+     "de": "Krieger aus dem Lager des Feindes"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 44:4",
+   "q": {
+    "ru": "Что, по словам стиха, дало отцам землю?",
+    "en": "What, according to the verse, gave the fathers the land?",
+    "de": "Was gab den Vätern nach dem Vers das Land?"
+   },
+   "o": [
+    {
+     "ru": "Десница Б-га и свет Его лица",
+     "en": "G-d's right hand and the light of His face",
+     "de": "G-ttes Rechte und das Licht Seines Angesichts"
+    },
+    {
+     "ru": "Их собственный меч",
+     "en": "Their own sword",
+     "de": "Ihr eigenes Schwert"
+    },
+    {
+     "ru": "Серебро и золото",
+     "en": "Silver and gold",
+     "de": "Silber und Gold"
+    },
+    {
+     "ru": "Множество колесниц",
+     "en": "A multitude of chariots",
+     "de": "Eine Menge Wagen"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 44:7",
+   "q": {
+    "ru": "На что он не полагается?",
+    "en": "In what does he not trust?",
+    "de": "Worauf vertraut er nicht?"
+   },
+   "o": [
+    {
+     "ru": "На свой лук",
+     "en": "His bow",
+     "de": "Auf seinen Bogen"
+    },
+    {
+     "ru": "На Имя Б-га",
+     "en": "The name of G-d",
+     "de": "Auf den Namen G-ttes"
+    },
+    {
+     "ru": "На рассказ отцов",
+     "en": "What the fathers told",
+     "de": "Auf die Erzählung der Väter"
+    },
+    {
+     "ru": "На свет лица Б-га",
+     "en": "The light of G-d's face",
+     "de": "Auf das Licht von G-ttes Angesicht"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 44:11",
+   "q": {
+    "ru": "Что делают ненавидящие нас, когда мы отступаем перед врагом?",
+    "en": "What do those who hate us do when we retreat before the foe?",
+    "de": "Was tun die, die uns hassen, wenn wir vor dem Feind zurückweichen?"
+   },
+   "o": [
+    {
+     "ru": "Грабят для себя",
+     "en": "They plunder for themselves",
+     "de": "Sie plündern für sich"
+    },
+    {
+     "ru": "Просят мира",
+     "en": "They ask for peace",
+     "de": "Sie bitten um Frieden"
+    },
+    {
+     "ru": "Строят города",
+     "en": "They build cities",
+     "de": "Sie bauen Städte"
+    },
+    {
+     "ru": "Уходят в свою землю",
+     "en": "They go back to their land",
+     "de": "Sie ziehen in ihr Land zurück"
+    }
+   ]
+  }
+ ]
+}

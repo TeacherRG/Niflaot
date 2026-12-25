@@ -1,0 +1,246 @@
+{
+ "neviim": [
+  {
+   "ref": "judges 5:18",
+   "q": {
+    "ru": "Какие два колена презрели свою жизнь на высотах поля?",
+    "en": "Which two tribes mocked at death on the open heights?",
+    "de": "Welche zwei Stämme verachteten ihr Leben auf den Höhen des Feldes?"
+   },
+   "o": [
+    {
+     "ru": "Звулун и Нафтали",
+     "en": "Zebulun and Naphtali",
+     "de": "Sewulun und Naftali"
+    },
+    {
+     "ru": "Реувен и Дан",
+     "en": "Reuben and Dan",
+     "de": "Reuwen und Dan"
+    },
+    {
+     "ru": "Ашер и Гилад",
+     "en": "Asher and Gilead",
+     "de": "Ascher und Gilad"
+    },
+    {
+     "ru": "Эфраим и Биньямин",
+     "en": "Ephraim and Benjamin",
+     "de": "Efrajim und Binjamin"
+    }
+   ]
+  },
+  {
+   "ref": "judges 5:20",
+   "q": {
+    "ru": "Кто, по словам песни, воевал с Сисрой с небес?",
+    "en": "Who, in the words of the song, fought against Sisera from heaven?",
+    "de": "Wer kämpfte nach den Worten des Liedes vom Himmel her gegen Sisra?"
+   },
+   "o": [
+    {
+     "ru": "Звёзды — со своих путей",
+     "en": "The stars, from their courses",
+     "de": "Die Sterne, von ihren Bahnen aus"
+    },
+    {
+     "ru": "Орлы с горы Тавор",
+     "en": "Eagles from Mount Tabor",
+     "de": "Adler vom Berg Tawor"
+    },
+    {
+     "ru": "Облака с градом",
+     "en": "Clouds with hail",
+     "de": "Wolken mit Hagel"
+    },
+    {
+     "ru": "Ветер с моря",
+     "en": "A wind from the sea",
+     "de": "Ein Wind vom Meer"
+    }
+   ]
+  },
+  {
+   "ref": "judges 5:21",
+   "q": {
+    "ru": "Какой поток унёс врагов?",
+    "en": "Which torrent swept the enemy away?",
+    "de": "Welcher Bach riss die Feinde fort?"
+   },
+   "o": [
+    {
+     "ru": "Кишон",
+     "en": "The Kishon",
+     "de": "Der Kischon"
+    },
+    {
+     "ru": "Ярден",
+     "en": "The Jordan",
+     "de": "Der Jarden"
+    },
+    {
+     "ru": "Арнон",
+     "en": "The Arnon",
+     "de": "Der Arnon"
+    },
+    {
+     "ru": "Ябок",
+     "en": "The Jabbok",
+     "de": "Der Jabbok"
+    }
+   ]
+  },
+  {
+   "ref": "judges 5:25",
+   "q": {
+    "ru": "Сисра просил воды. Что дала ему Яэль?",
+    "en": "Sisera asked for water. What did Jael give him?",
+    "de": "Sisra bat um Wasser. Was gab ihm Jael?"
+   },
+   "o": [
+    {
+     "ru": "Молоко",
+     "en": "Milk",
+     "de": "Milch"
+    },
+    {
+     "ru": "Вино",
+     "en": "Wine",
+     "de": "Wein"
+    },
+    {
+     "ru": "Мёд",
+     "en": "Honey",
+     "de": "Honig"
+    },
+    {
+     "ru": "Воду из колодца",
+     "en": "Water from the well",
+     "de": "Wasser aus dem Brunnen"
+    }
+   ]
+  }
+ ],
+ "ketuvim": [
+  {
+   "ref": "psalms 45:2",
+   "q": {
+    "ru": "С чем поэт сравнивает свой язык?",
+    "en": "To what does the poet compare his tongue?",
+    "de": "Womit vergleicht der Dichter seine Zunge?"
+   },
+   "o": [
+    {
+     "ru": "С пером искусного писца",
+     "en": "The pen of an expert scribe",
+     "de": "Mit dem Griffel eines kundigen Schreibers"
+    },
+    {
+     "ru": "С арфой певца",
+     "en": "The harp of a singer",
+     "de": "Mit der Harfe eines Sängers"
+    },
+    {
+     "ru": "С потоком воды",
+     "en": "A stream of water",
+     "de": "Mit einem Wasserstrom"
+    },
+    {
+     "ru": "С рогом стража",
+     "en": "A watchman’s horn",
+     "de": "Mit dem Horn eines Wächters"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 45:5",
+   "q": {
+    "ru": "Ради чего герою сказано скакать и преуспевать?",
+    "en": "In what cause is the hero told to ride on?",
+    "de": "Wofür soll der Held reiten und Erfolg haben?"
+   },
+   "o": [
+    {
+     "ru": "Ради истины, смирения и праведности",
+     "en": "Truth and meekness and right",
+     "de": "Für die Wahrheit, die Demut und die Gerechtigkeit"
+    },
+    {
+     "ru": "Ради добычи и серебра",
+     "en": "Spoil and silver",
+     "de": "Für Beute und Silber"
+    },
+    {
+     "ru": "Ради славы своего имени",
+     "en": "The glory of his name",
+     "de": "Für den Ruhm seines Namens"
+    },
+    {
+     "ru": "Ради мести врагам",
+     "en": "Vengeance on his enemies",
+     "de": "Für die Rache an seinen Feinden"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 45:8",
+   "q": {
+    "ru": "Чем Б-г помазал царя?",
+    "en": "With what has G-d anointed the king?",
+    "de": "Womit hat G-tt den König gesalbt?"
+   },
+   "o": [
+    {
+     "ru": "Маслом радости",
+     "en": "Oil of gladness",
+     "de": "Mit Öl der Freude"
+    },
+    {
+     "ru": "Водой из источника",
+     "en": "Water from a spring",
+     "de": "Mit Wasser aus einer Quelle"
+    },
+    {
+     "ru": "Росой Хермона",
+     "en": "Dew of Hermon",
+     "de": "Mit dem Tau des Chermon"
+    },
+    {
+     "ru": "Вином из чаши",
+     "en": "Wine from a cup",
+     "de": "Mit Wein aus einem Becher"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 45:10",
+   "q": {
+    "ru": "В чём царица стоит по правую руку от царя?",
+    "en": "In what is the consort decked as she stands at the king’s right hand?",
+    "de": "Worin steht die Königin zur Rechten des Königs?"
+   },
+   "o": [
+    {
+     "ru": "В золоте Офира",
+     "en": "Gold of Ophir",
+     "de": "In Gold von Ofir"
+    },
+    {
+     "ru": "В белом льне",
+     "en": "White linen",
+     "de": "In weißem Leinen"
+    },
+    {
+     "ru": "В пурпуре Цора",
+     "en": "Purple of Tyre",
+     "de": "In Purpur aus Zor"
+    },
+    {
+     "ru": "В серебре Таршиша",
+     "en": "Silver of Tarshish",
+     "de": "In Silber aus Tarschisch"
+    }
+   ]
+  }
+ ]
+}

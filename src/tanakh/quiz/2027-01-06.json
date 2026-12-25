@@ -1,0 +1,246 @@
+{
+ "neviim": [
+  {
+   "ref": "judges 5:6",
+   "q": {
+    "ru": "Что стало с дорогами в дни Шамгара бен Аната и в дни Яэль?",
+    "en": "What became of the roads in the days of Shamgar son of Anath and in the days of Jael?",
+    "de": "Was geschah mit den Wegen in den Tagen von Schamgar ben Anat und in den Tagen von Jael?"
+   },
+   "o": [
+    {
+     "ru": "Они опустели, и путники шли окольными путями",
+     "en": "They lay empty, and wayfarers went by roundabout paths",
+     "de": "Sie lagen verlassen, und die Wanderer gingen krumme Wege"
+    },
+    {
+     "ru": "По ним шли большие караваны",
+     "en": "Great caravans traveled them",
+     "de": "Große Karawanen zogen auf ihnen"
+    },
+    {
+     "ru": "Их залило водой потока Кишон",
+     "en": "The waters of the Wadi Kishon flooded them",
+     "de": "Das Wasser des Baches Kischon überschwemmte sie"
+    },
+    {
+     "ru": "На них поставили стражу",
+     "en": "Guards were posted along them",
+     "de": "Man stellte Wachen an ihnen auf"
+    }
+   ]
+  },
+  {
+   "ref": "judges 5:7",
+   "q": {
+    "ru": "Как Двора называет себя в песни?",
+    "en": "What does Deborah call herself in the song?",
+    "de": "Wie nennt sich Dewora im Lied?"
+   },
+   "o": [
+    {
+     "ru": "Мать в Израиле",
+     "en": "A mother in Israel",
+     "de": "Eine Mutter in Israel"
+    },
+    {
+     "ru": "Сестра Барака",
+     "en": "The sister of Barak",
+     "de": "Die Schwester Baraks"
+    },
+    {
+     "ru": "Дочь Шамгара",
+     "en": "The daughter of Shamgar",
+     "de": "Die Tochter Schamgars"
+    },
+    {
+     "ru": "Царица Израиля",
+     "en": "The queen of Israel",
+     "de": "Die Königin Israels"
+    }
+   ]
+  },
+  {
+   "ref": "judges 5:8",
+   "q": {
+    "ru": "Что приходит к воротам, когда Израиль избирает себе новых идолов?",
+    "en": "What comes to the gates when Israel chooses new gods?",
+    "de": "Was kommt an die Tore, wenn Israel neue Götzen wählt?"
+   },
+   "o": [
+    {
+     "ru": "Война",
+     "en": "War",
+     "de": "Krieg"
+    },
+    {
+     "ru": "Сорок лет покоя",
+     "en": "Forty years of quiet",
+     "de": "Vierzig Jahre Ruhe"
+    },
+    {
+     "ru": "Щедрый урожай",
+     "en": "A rich harvest",
+     "de": "Eine reiche Ernte"
+    },
+    {
+     "ru": "Послы с дарами",
+     "en": "Envoys with gifts",
+     "de": "Gesandte mit Geschenken"
+    }
+   ]
+  },
+  {
+   "ref": "judges 5:15",
+   "q": {
+    "ru": "Чьи вельможи были с Дворой?",
+    "en": "Whose chiefs were with Deborah?",
+    "de": "Wessen Fürsten waren bei Dewora?"
+   },
+   "o": [
+    {
+     "ru": "Иссахара",
+     "en": "Issachar's",
+     "de": "Die Fürsten Jissachars"
+    },
+    {
+     "ru": "Реувена",
+     "en": "Reuben's",
+     "de": "Die Fürsten Reuwens"
+    },
+    {
+     "ru": "Дана",
+     "en": "Dan's",
+     "de": "Die Fürsten Dans"
+    },
+    {
+     "ru": "Ашера",
+     "en": "Asher's",
+     "de": "Die Fürsten Aschers"
+    }
+   ]
+  }
+ ],
+ "ketuvim": [
+  {
+   "ref": "psalms 44:22",
+   "q": {
+    "ru": "Что знает Б-г, по словам стиха?",
+    "en": "What does G-d know, according to the verse?",
+    "de": "Was kennt G-tt nach den Worten des Verses?"
+   },
+   "o": [
+    {
+     "ru": "Тайны сердца",
+     "en": "The secrets of the heart",
+     "de": "Die Geheimnisse des Herzens"
+    },
+    {
+     "ru": "Число звёзд",
+     "en": "The number of the stars",
+     "de": "Die Zahl der Sterne"
+    },
+    {
+     "ru": "Пути кораблей в море",
+     "en": "The paths of ships at sea",
+     "de": "Die Wege der Schiffe im Meer"
+    },
+    {
+     "ru": "Имена всех народов",
+     "en": "The names of all the nations",
+     "de": "Die Namen aller Völker"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 44:24",
+   "q": {
+    "ru": "О чём он просит после слов «Пробудись! Почему Ты спишь?»",
+    "en": "What does he ask after the words “Rouse Yourself; why do You sleep?”",
+    "de": "Worum bittet er nach den Worten „Wach auf! Warum schläfst Du?“"
+   },
+   "o": [
+    {
+     "ru": "Не отвергать навсегда",
+     "en": "Not to reject us forever",
+     "de": "Uns nicht für immer zu verstoßen"
+    },
+    {
+     "ru": "Дать дождь в своё время",
+     "en": "To give rain in its season",
+     "de": "Regen zur rechten Zeit zu geben"
+    },
+    {
+     "ru": "Вернуть царя на престол",
+     "en": "To restore the king to his throne",
+     "de": "Den König auf seinen Thron zurückzubringen"
+    },
+    {
+     "ru": "Отстроить стены города",
+     "en": "To rebuild the walls of the city",
+     "de": "Die Mauern der Stadt wieder aufzubauen"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 44:26",
+   "q": {
+    "ru": "До чего склонилась наша душа?",
+    "en": "How low is our soul bowed?",
+    "de": "Wohin ist unsere Seele gebeugt?"
+   },
+   "o": [
+    {
+     "ru": "До праха",
+     "en": "Down to the dust",
+     "de": "In den Staub"
+    },
+    {
+     "ru": "До глубин моря",
+     "en": "Down to the depths of the sea",
+     "de": "In die Tiefen des Meeres"
+    },
+    {
+     "ru": "До корней гор",
+     "en": "Down to the roots of the mountains",
+     "de": "Bis an die Wurzeln der Berge"
+    },
+    {
+     "ru": "До порога дома",
+     "en": "Down to the threshold of the house",
+     "de": "Bis an die Schwelle des Hauses"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 44:27",
+   "q": {
+    "ru": "Ради чего он просит избавить народ?",
+    "en": "For the sake of what does he ask that the people be redeemed?",
+    "de": "Um wessentwillen bittet er, das Volk zu erlösen?"
+   },
+   "o": [
+    {
+     "ru": "Ради Твоей милости",
+     "en": "For the sake of Your kindness",
+     "de": "Um Deiner Güte willen"
+    },
+    {
+     "ru": "Ради наших дел",
+     "en": "For the sake of our deeds",
+     "de": "Um unserer Taten willen"
+    },
+    {
+     "ru": "Ради серебра и золота",
+     "en": "For the sake of silver and gold",
+     "de": "Um Silber und Gold willen"
+    },
+    {
+     "ru": "Ради славы царей",
+     "en": "For the sake of the glory of kings",
+     "de": "Um des Ruhmes der Könige willen"
+    }
+   ]
+  }
+ ]
+}
