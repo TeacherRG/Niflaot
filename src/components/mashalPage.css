@@ -177,6 +177,36 @@ a.msh-where{display:inline-flex;align-items:center;gap:4px;justify-self:start;mi
 .msh-dt b{font-size:16px;line-height:1.3}
 .msh-dt small{font-size:12.5px;color:var(--muted)}
 
+/* ——— аудиоквест: «Читать | Слушать» на первом экране, плеер шага, «Прослушать» у куска текста (только голос) ——— */
+.msh-mode{display:grid;gap:8px;justify-items:start}
+.msh-mode .msh-h3{margin:0}
+.msh-about{display:flex;align-items:center;gap:10px;margin:0;font-size:14.5px;font-weight:600;color:var(--tchelet)}
+/* плеер шага: ▶ / ❚❚, что звучит сейчас, «сначала» */
+/* остаётся под верхней панелью, пока шаг листают: пауза всегда под рукой */
+.msh-voice{position:sticky;top:calc(62px + var(--sat));z-index:3;display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:10px;padding:4px 6px 4px 4px;border:1px solid var(--tchelet-line);border-radius:999px;background:var(--tchelet-soft);box-shadow:0 2px 8px rgba(20,26,51,.08)}
+.msh-vplay,.msh-vagain{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;font:inherit;line-height:1;cursor:pointer}
+.msh-vplay{background:var(--night);color:#fff;font-size:15px}
+.msh-vplay span{transform:translateX(1px)}
+.msh-voice.on .msh-vplay{background:var(--tchelet-deep);font-size:12px;letter-spacing:1px}
+.msh-voice.on .msh-vplay span{transform:none}
+.msh-vagain{background:none;color:var(--tchelet);font-size:22px}
+.msh-vnow{margin:0;font-size:14px;line-height:1.3;color:var(--ink-2);min-width:0;overflow-wrap:break-word}
+.msh-vnow small{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.msh-vnow b{color:var(--ink)}
+/* «Прослушать» у подписи куска: маленький кружок, нажимается шире (44 px) */
+.msh-cap:has(.msh-say){display:flex;align-items:center;gap:8px}
+.msh-say{position:relative;flex:none;display:inline-grid;place-items:center;width:28px;height:28px;padding:0;border:1px solid var(--tchelet-line);border-radius:50%;background:var(--surface);color:var(--tchelet);font:inherit;font-size:12px;line-height:1;letter-spacing:0;cursor:pointer}
+.msh-say::before{content:"";position:absolute;inset:-8px;border-radius:50%}
+.msh-say span{transform:translateX(1px)}
+.msh-say.on{border-color:var(--night);background:var(--night);color:#fff;font-size:12px}
+.msh-say.on span{transform:scale(.8)}
+/* вступление аудиоквеста — слова рассказчика (текст проекта), не маамара */
+.msh-introline{margin:0;padding-inline-start:12px;border-inline-start:3px solid var(--tchelet);font-family:var(--f-display);font-size:19px;font-style:italic;line-height:1.4;color:var(--ink)}
+/* кусок текста, который голос читает сейчас */
+.msh-on{outline:2px solid var(--tchelet);outline-offset:4px;border-radius:8px}
+.msh-opt.msh-on{outline-offset:1px;border-radius:12px}
+@media (prefers-reduced-motion:no-preference){.msh-on{transition:outline-color .2s}}
+
 @media (min-width:700px){
   .msh-card{padding:22px 24px;gap:14px}
   .msh-tiles{grid-template-columns:repeat(3,1fr)}
@@ -189,5 +219,5 @@ a.msh-where{display:inline-flex;align-items:center;gap:4px;justify-self:start;mi
   .msh-own{grid-template-columns:1fr auto}
 }
 @media (prefers-reduced-motion:reduce){.msh-spin{animation:none;border-top-color:var(--tchelet-line)}}
-@media print{.msh-top,.msh-bar,.msh-act,.msh-alt,.msh-days,.msh-link,.msh-more,.msh-back,.msh-chain{display:none!important}}
+@media print{.msh-top,.msh-bar,.msh-act,.msh-alt,.msh-days,.msh-link,.msh-more,.msh-back,.msh-chain,.msh-voice,.msh-say,.msh-mode{display:none!important}.msh-on{outline:0}}
 

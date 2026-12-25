@@ -42,6 +42,9 @@ const ROUTES = [
   ['#/mashal/bati-5727/4', 'adults', { 'niflaot:profession': '{"id":"dev"}' }],
   ['#/mashal/bati-5727/4', 'adults', { 'niflaot:profession': '{"id":"doctor"}', 'niflaot:mashal-run': '{"k":"bati-5727:4","step":3,"far":4,"ok":false,"no":[],"j":4,"seen":["dev","doctor"]}' }],
   ['#/mashal/bati-5727/10', 'kids', { 'niflaot:profession': '{"id":"home"}', 'niflaot:hebrew': 'none' }],
+  // аудиоквест: «Начало» дня 1 — с выбором «Читать | Слушать», когда записано всё (пометка ready в списке записей); до этого — обычное «Начало»
+  ['#/mashal/bati-5727/1', 'adults', { 'niflaot:profession': '{"id":"dev"}', 'niflaot:mashal-voice': '1' }],
+  ['#/mashal/bati-5727/1', 'adults', {}],
   ['#/games', 'adults', {}],
   ['#/groups', 'adults', {}],
   ['#/groups', 'kids', {}],

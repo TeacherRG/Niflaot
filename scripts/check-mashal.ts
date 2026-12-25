@@ -3,7 +3,8 @@
  * У каждой карточки — все поля; цитаты на иврите действительно стоят в тексте дня (сравнение по буквам) и не длиннее
  * 15 слов; части текста существуют; пар 3–4 (их соединяют на притче самой главы: образы и мысли разные и не повторяются);
  * у каждой готовой профессии — история в 1–3 абзаца, не длиннее 130 слов, без «ты», иврита и разметки; Имена — как на
- * сайте; варианты вопроса разные; дни с карточками = `mashal` маамара; реестр
+ * сайте; варианты вопроса разные; вступление аудиоквеста и всё, что читает голос на каждом шаге (src/core/mashalAudio.ts), —
+ * места, которые знает сценарий записи, с тем же текстом, что на экране; дни с карточками = `mashal` маамара; реестр
  * docs/MASHAL-CARDS.md свежий; правила профессии (cleanProfession), плитка игры (mashalTile) и ключи интерфейса `pm.*`
  * на пяти языках.
  * Притча от ИИ (assistant/src/mashal.ts) — без сети: карточка, хранилище и модель — подставные; что уходит модели, что от неё
@@ -14,6 +15,7 @@ import { MAAMARIM, dayFile } from '../src/maamarim';
 import { FULL_NAME, PAIRS_MAX, PAIRS_MIN, PARABLE_SYSTEM, PROFESSIONS, TORAH_WORD, cardStamp, cleanProfession, heLetters, notWork, parableKey, parableProblems, parablePrompt, professionKey, readParable, shuffled, storyOnly, storyParas, storyProblems, type MashalCard } from '../src/core/mashalRules';
 import { MASHAL_PER_IP, mashalRoute, type MashalDeps, type MashalKept } from '../assistant/src/mashal';
 import { mashalTile } from '../src/core/zipReminder';
+import { allRecorded, commonBlocks, dayBlocks, dayVoiced, findAudio, optionId, questOpen, startCue, stepCues, textStamp, wrongCue, type AudioManifest } from '../src/core/mashalAudio';
 import { buildDoc, cardOf, DOC } from './mashal-cards';
 import ru from '../src/i18n/locales/ru';
 import en from '../src/i18n/locales/en';
@@ -36,6 +38,12 @@ const own = (s: string, at: string) => {
 
 let cards = 0;
 let parables = 0;
+let intros = 0;
+/** the game's own lines the voice reads: every recorded one is read on some step of some day */
+const commonAll = new Set<string>();
+const commonUsed = new Set<string>();
+/** which letter (A, B, C) the file of the right answer carries, over the days: not always the same one */
+const rightLetters = new Set<string>();
 for (const m of MAAMARIM) {
   const dir = `public/maamarim/${m.id}/mashal`;
   const files = existsSync(dir) ? readdirSync(dir).filter((f) => /^\d\d\.json$/.test(f)).map((f) => Number(f.slice(0, 2))) : [];
@@ -61,6 +69,56 @@ for (const m of MAAMARIM) {
       if (words(heText) > 15) err(`${at}: ${what} — the quote is ${words(heText)} words (≤ 15)`);
     };
     own(c.idea, `${at} idea`);
+    // the introduction of the audio quest (the owner's line from his voice score): a narrator's words, a few sentences
+    if (c.intro !== undefined) {
+      own(c.intro, `${at} intro`);
+      if (typeof c.intro === 'string' && (c.intro.length < 40 || c.intro.length > 320 || !/[.?!…]$/.test(c.intro))) err(`${at}: intro — 40–320 characters, a finished sentence`);
+      intros++;
+    }
+    // the audio quest: everything the voice reads on a step is a place the recorder knows, with the very text of the screen
+    {
+      const tr = (key: string) => (ru as unknown as Record<string, string>)[key];
+      const blocks = new Map([...commonBlocks(tr).map((b) => [`0:${b.id}`, b.text] as const), ...dayBlocks(c, day).map((b) => [`${day}:${b.id}`, b.text] as const)]);
+      const options = [c.break.right, ...c.break.wrong];
+      const used = new Set<string>();
+      for (const verse of [false, true])
+        for (const s of [1, 2, 3, 4, 5] as const)
+          for (const pro of [null, ...PROFESSIONS])
+            for (const state of [
+              { joined: false, ok: false, missed: false },
+              { joined: true, ok: true, missed: false },
+              { joined: true, ok: true, missed: true },
+            ])
+              for (const q of [...stepCues(s, c, day, { t: tr, verse, pro, options, ...state }), wrongCue(tr), startCue(tr)]) {
+                used.add(`${q.day}:${q.id}`);
+                if (blocks.get(`${q.day}:${q.id}`) !== q.text) err(`${at}: the voice reads «${q.id}» (step ${s}), but the recorder has no such place with this text`);
+                if (!(q.gap >= 0 && q.gap <= 3000)) err(`${at}: the pause after «${q.id}» is ${q.gap} ms`);
+              }
+      for (const k of blocks.keys())
+        if (k.startsWith('0:')) used.has(k) && commonUsed.add(k);
+        else if (!used.has(k)) err(`${at}: the place «${k}» is recorded but never read on any step`);
+      for (const k of blocks.keys()) if (k.startsWith('0:')) commonAll.add(k);
+      // the names of the files follow the owner's template and do not tell the right answer
+      const names = dayBlocks(c, day).map((b) => b.name);
+      if (new Set(names).size !== names.length) err(`${at}: two places of the audio quest share a file name`);
+      const right = dayBlocks(c, day).find((b) => b.text === c.break.right)!;
+      if (right.id !== optionId(c.break.right) || /RIGHT|CORRECT|TRUE/i.test(right.name)) err(`${at}: the file name of the right answer gives it away`);
+      rightLetters.add(right.name.slice(-4, -3));
+      // «Слушать» is offered only when everything is recorded (the owner, 25.12.2026: «Сделай кнопку слушать, когда всё будет
+      // готово»): a day with all its own recordings is still not «voiced» until the list carries the mark `ready`
+      const places = dayBlocks(c, day).map((b) => ({ day, id: b.id, text: b.text }));
+      const man: AudioManifest = { v: 1, base: 'https://files.niflaot.app/mashal-audio/x/', voice: 'x', files: { [dayFile(day)]: Object.fromEntries(dayBlocks(c, day).map((b) => [b.id, { f: `${b.name}-0000000000.mp3`, d: 3, t: textStamp(b.text) }])) } };
+      if (questOpen(man) || dayVoiced(man, c, day)) err(`${at}: the audio quest is offered before everything is recorded (no mark «ready» in the list)`);
+      if (!allRecorded(man, places)) err(`${at}: a day with all its recordings is not «all recorded»`);
+      if (allRecorded(man, [...places, { day, id: 'none', text: 'x' }]) || allRecorded(man, []) || allRecorded(null, places)) err(`${at}: «all recorded» with a place that has no recording`);
+      man.ready = true;
+      if (!dayVoiced(man, c, day)) err(`${at}: a day with all its recordings is not «voiced»`);
+      // a recording made for another text keeps silent
+      if (findAudio(man, day, 'idea', c.idea + ' ')) err(`${at}: a recording answers a text it was not made for`);
+      man.files[dayFile(day)].idea.t = 'old';
+      if (dayVoiced(man, c, day)) err(`${at}: a day with a stale recording counts as «voiced»`);
+      if (allRecorded(man, places)) err(`${at}: «all recorded» with a stale recording`);
+    }
     quote(c.mashal.he, c.mashal.part, 'mashal');
     own(c.mashal.tr, `${at} mashal.tr`);
     own(c.mashal.text, `${at} mashal.text`);
@@ -106,6 +164,10 @@ for (const m of MAAMARIM) {
   const places = new Set(listed.map((day) => shuffled([0, 1, 2], `${m.id}:${day}`).indexOf(0)));
   if (listed.length >= 6 && places.size < 3) err(`${m.id}: the right answer always stands in the same places (${[...places].join(',')})`);
 }
+
+for (const k of commonAll) if (!commonUsed.has(k)) err(`the audio quest: the line «${k.slice(2)}» is recorded but never read`);
+if (intros && intros !== cards) err(`the audio quest: ${intros} cards of ${cards} have an introduction — all or none`);
+if (cards >= 6 && rightLetters.size < 2) err('the audio quest: the file of the right answer always carries the same letter');
 
 // the registry for the rabbi is fresh
 if (!existsSync(DOC) || readFileSync(DOC, 'utf8') !== buildDoc()) err(`${DOC} is stale — run: npx tsx scripts/mashal-cards.ts`);

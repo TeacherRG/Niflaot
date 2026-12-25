@@ -1,0 +1,131 @@
+# «Профессиональная притча» — аудиоквест: готовые записи голоса (владелец, 24.12.2026: «Звуковые создать и хранить готовые»).
+# scripts/mashal-audio.ts записывает каждое место игры голосом Gemini TTS, проверяет запись (другая модель записывает
+# услышанное словами — оно должно совпасть с текстом), кладёт MP3 в Cloudflare R2 (бакет niflaot-rambam, папка
+# mashal-audio/<маамар>/, адрес — https://files.niflaot.app/mashal-audio/…) и дописывает список записей
+# public/maamarim/<маамар>/mashal/audio.json. В git записи не кладутся.
+#
+# Запуск — вручную: «record» — записать то, чего ещё нет (или что изменилось в тексте), «diag» — пробные записи,
+# «list» — только показать, что будет сказано.
+#
+# **Не больше одного запуска «record» в сутки и не больше 60 запросов к голосу за запуск** (владелец, 25.12.2026: «не
+# забирай весь лимит ежедневный, оставь хотя бы минут 10»): у модели 100 запросов в сутки на весь проект, из них же
+# записывается «Слушать» сайта. Больше 60 сценарий не сделает, о чём бы ни просили. Лимит сбрасывается в 09:00 по Вене —
+# запускать после этого; всё записанное остаётся, следующий запуск продолжает с того же места.
+#
+# **Список записей приходит в main только через PR.** Запуск с ветки дописывает список в неё же; запуск с main кладёт
+# его в ветку `mashal-audio-list` (main + один коммит) — из неё открывают PR. Когда записано всё, сценарий ставит в списке
+# пометку `ready`: с ней на странице игры появляется выбор «Читать | Слушать» (владелец: «Сделай кнопку слушать, когда
+# всё будет готово»).
+#
+# Нужны secrets GEMINI_API_KEY, R2_API_TOKEN (только «Workers R2 Storage: Edit») и CLOUDFLARE_ACCOUNT_ID.
+name: Mashal audio quest → R2
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'record — записать, diag — пробные записи, list — показать текст для голоса'
+        type: choice
+        options: [record, diag, list]
+        default: record
+      days:
+        description: 'Дни через запятую (0 — общие реплики игры); пусто — все'
+        default: ''
+      budget:
+        description: 'Запросов к голосу не больше (и не больше 60: остальной дневной лимит — «Слушать» сайта)'
+        default: '60'
+      redo:
+        description: 'Записать заново: места через запятую (intro, he, tr, parable, pro, opt, why, idea, life…)'
+        default: ''
+
+permissions:
+  contents: write   # список записей — коммитом в ветку
+
+concurrency:
+  group: mashal-audio
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Что записать
+        id: ask
+        env:
+          IN_MODE: ${{ inputs.mode }}
+          IN_DAYS: ${{ inputs.days }}
+          IN_BUDGET: ${{ inputs.budget }}
+          IN_REDO: ${{ inputs.redo }}
+        run: |
+          mode=$IN_MODE; days=$IN_DAYS; budget=$IN_BUDGET; redo=$IN_REDO
+          [[ "${mode:-record}" =~ ^(record|diag|list)$ ]] || { echo "::error::mode «$mode»"; exit 1; }
+          [[ "$days" =~ ^[0-9,]*$ ]] || { echo "::error::days «$days»"; exit 1; }
+          [[ "${budget:-60}" =~ ^[0-9]+$ ]] || { echo "::error::budget «$budget»"; exit 1; }
+          [[ "$redo" =~ ^[a-z0-9:,-]*$ ]] || { echo "::error::redo «$redo»"; exit 1; }
+          {
+            echo "mode=${mode:-record}"
+            echo "days=$days"
+            echo "budget=${budget:-60}"
+            echo "redo=$redo"
+          } >> "$GITHUB_OUTPUT"
+      - name: ffmpeg и wrangler
+        if: steps.ask.outputs.mode != 'list'
+        run: |
+          command -v ffmpeg || (sudo apt-get update -q && sudo timeout 900 apt-get install -y -q ffmpeg)
+          npm i --no-save wrangler@4 >/dev/null
+      - name: Запись
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.R2_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          MODE: ${{ steps.ask.outputs.mode }}
+          DAYS: ${{ steps.ask.outputs.days }}
+          BUDGET: ${{ steps.ask.outputs.budget }}
+          REDO: ${{ steps.ask.outputs.redo }}
+        run: |
+          args=()
+          [ -n "$DAYS" ] && args+=(--days "$DAYS")
+          case "$MODE" in
+            list) npx tsx scripts/mashal-audio.ts --list "${args[@]}" ;;
+            diag) npx tsx scripts/mashal-audio.ts --diag ;;
+            record)
+              [ -n "$REDO" ] && args+=(--redo "$REDO")
+              npx tsx scripts/mashal-audio.ts --budget "$BUDGET" "${args[@]}"
+              ;;
+          esac
+      - name: Список записей — в ветку
+        if: steps.ask.outputs.mode == 'record'
+        run: |
+          git add public/maamarim/*/mashal/audio.json
+          if git diff --cached --quiet; then echo 'Список записей не изменился.'; exit 0; fi
+          npx tsx scripts/mashal-audio.ts --check
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -q -m '«Профессиональная притча»: список записей аудиоквеста'
+          if [ "$GITHUB_REF_NAME" = main ]; then
+            # в main список приходит только через PR: кладём его в свою ветку (main + этот коммит)
+            git push -q -f origin HEAD:refs/heads/mashal-audio-list
+            echo 'Список записей — в ветке `mashal-audio-list`. Когда записано всё, откройте из неё PR в main.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            for try in 1 2 3; do
+              git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break
+              sleep 5
+            done
+          fi
+          git log -1 --format='%h %s'
+      - name: Отчёт
+        if: always() && steps.ask.outputs.mode != 'list'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: mashal-audio-${{ github.run_id }}
+          path: |
+            out/mashal-audio/report-*.json
+            out/mashal-audio/_diag/*.mp3
+          if-no-files-found: ignore
+          retention-days: 14
