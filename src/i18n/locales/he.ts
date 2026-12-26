@@ -624,6 +624,7 @@ const he: Partial<Messages> = {
   'tanya.next': "היום הבא",
   'tanya.toToday': "לשיעור של היום",
   'tanya.notReady': "השיעור של יום זה לא נמצא.",
+  'tanya.pdf': "הורדת שקופיות השיעור — PDF",
   'tanya.slides': "הסבר השיעור",
   'tanya.para': "פסקה",
   'tanya.paraN': "פסקה {n}: השקופית שלה",

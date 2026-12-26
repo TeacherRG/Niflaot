@@ -358,6 +358,7 @@ const de: Messages = {
   'tanya.next': "Nächster Tag",
   'tanya.toToday': "Zum heutigen Abschnitt",
   'tanya.notReady': "Der Abschnitt dieses Tages wurde nicht gefunden.",
+  'tanya.pdf': "Folien der Lektion herunterladen — PDF",
   'tanya.slides': "Erklärung des Abschnitts",
   'tanya.para': "Absatz",
   'tanya.paraN': "Absatz {n}: seine Folie",

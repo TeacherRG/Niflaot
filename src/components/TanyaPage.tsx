@@ -7,7 +7,7 @@ import { civilDate, jewishDate } from '../core/hebrewDate';
 import { localToday } from '../core/tanakh';
 import { setOtherPage } from '../core/assistant';
 import { addDays, heNum, slideSrc, type Slide } from '../core/rambam';
-import { loadTanyaSlides, loadTanyaText, portionsOn, useTanyaDone, type TanyaText } from '../core/tanya';
+import { loadTanyaSlides, loadTanyaText, portionsOn, tanyaPdf, useTanyaDone, type TanyaText } from '../core/tanya';
 import { useFocus, useSlideSync } from './slideSync';
 
 const weekday = (iso: string, locale: string) => {
@@ -165,6 +165,9 @@ export function TanyaPage({ date: asked }: { date?: string }) {
                         </>
                       )}
                     </span>
+                    <a className="rm-full rm-pdf" href={tanyaPdf(id)} target="_blank" rel="noopener" aria-label={t('tanya.pdf')} title={t('tanya.pdf')}>
+                      <span>⬇&nbsp;PDF</span>
+                    </a>
                     <a className="rm-full" href={imgOf(slides[active]?.img ?? '')} target="_blank" rel="noopener" aria-label={t('rm.full')} title={t('rm.full')}>
                       ⤢
                     </a>

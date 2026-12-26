@@ -11,7 +11,7 @@ import { HDate } from '@hebcal/core';
 import { root } from './tanakh';
 import { markStudied } from './habit';
 import { earn } from './coins';
-import type { Slide } from './rambam';
+import { slideSrc, type Slide } from './rambam';
 
 export interface TanyaText {
   id: string;
@@ -55,6 +55,9 @@ export async function portionsOn(iso: string): Promise<string[]> {
 }
 export const loadTanyaText = (id: string) => get<TanyaText>(`tanya/text/${id}.json`);
 export const loadTanyaSlides = (id: string) => get<{ slides: Slide[] }>(`tanya/slides/${id}/slides.json`).then((x) => x?.slides ?? null);
+
+/** слайды урока одним PDF, скачивается сразу (R2; .github/workflows/tanya-slides-pdf.yml собирает его из тех же слайдов) */
+export const tanyaPdf = (id: string) => slideSrc(`tanya-${id}`, 'slides.pdf');
 
 export const TANYA_DONE_KEY = 'niflaot:tanya-done';
 const DONE_EVENT = 'niflaot:tanya-done';

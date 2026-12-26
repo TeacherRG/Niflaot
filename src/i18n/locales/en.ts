@@ -358,6 +358,7 @@ const en: Messages = {
   'tanya.next': "Next day",
   'tanya.toToday': "To today’s portion",
   'tanya.notReady': "The portion of this day was not found.",
+  'tanya.pdf': "Download the lesson’s slides — PDF",
   'tanya.slides': "Explanation of the portion",
   'tanya.para': "paragraph",
   'tanya.paraN': "Paragraph {n}: its slide",
