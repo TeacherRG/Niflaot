@@ -9,7 +9,8 @@
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { MAAMARIM, dayFile } from '../src/maamarim';
-import { PROFESSIONS, storyParas, type MashalCard } from '../src/core/mashalRules';
+import type { QuestDay } from '../src/core/mashalQuest';
+import { PROFESSIONS, type MashalCard } from '../src/core/mashalRules';
 
 export const DOC = 'docs/MASHAL-CARDS.md';
 export const cardOf = (id: string, day: number): MashalCard | null => {
@@ -25,10 +26,8 @@ export function buildDoc(): string {
     'Собрано `npx tsx scripts/mashal-cards.ts` из `public/maamarim/<маамар>/mashal/<NN>.json`. **Руками не править.**',
     '',
     '**Статус всех карточек: раввином не проверено.** Притча маамара, пары, вопрос и вывод написаны проектом только по тексту',
-    'главы. «Мысль главы» и истории профессий — тексты владельца (24.12.2026); это истории проекта, а не слова маамара.',
-    'Истории всех шести профессий — из файлов владельца (учитель и инженер — из его исправленного файла, все 13 дней).',
-    '«Вступление аудиоквеста» — реплика владельца из его «Голосовой партитуры»: её читает голос перед притчей главы в режиме',
-    '«Слушать»; это слова рассказчика, а не маамара.',
+    'главы. «Мысль дня» дней 4–13 — из файлов владельца (24.12.2026). Истории квеста (26.12.2026) написаны проектом на притчу',
+    'самой главы: в них нет ни слова о Торе, а каждая находка истории — образ одной мысли главы (указано у находки).',
     'Проверяющему: главное — столбец «В маамаре» (точно ли это сказано в главе), вопрос «Где притча кончается?», «Вывод» и то,',
     'не говорят ли истории профессий о маамаре больше, чем в нём сказано. Замечания — владельцу; правка — в JSON карточки,',
     'потом снова этот скрипт.',
@@ -49,12 +48,15 @@ export function buildDoc(): string {
       out.push(`- верно: ${c.break.right}`, ...c.break.wrong.map((w) => `- неверно: ${w}`), '');
       out.push(`Почему: ${c.break.why}`, '', `Слова главы (часть ${c.break.part}): ${c.break.he}`, '', `Перевод: ${c.break.tr}`, '');
       out.push(`**Вывод проекта.** ${c.life}`, '');
-      out.push('<details><summary>Истории профессий</summary>', '');
+      const q = JSON.parse(readFileSync(`public/maamarim/${m.id}/quest/${dayFile(day)}.json`, 'utf8')) as QuestDay;
+      out.push('<details><summary>Квест: истории профессий</summary>', '');
       for (const id of PROFESSIONS) {
-        const p = c.pro[id];
-        if (!p) continue;
-        const [first, ...rest] = storyParas(p.text);
-        out.push(`**${PRO_RU[id] ?? id}.** ${first ?? ''}`, '', ...rest.flatMap((x) => [x, '']));
+        const p = q.pro[id];
+        out.push(`**${PRO_RU[id] ?? id}.** ${p.role}`, '');
+        p.scenes.forEach((x, i) => {
+          out.push(`${i + 1}. ${x.t} *${x.q}*`, ...x.o.map((o, k) => `   - ${k ? 'неверно' : 'верно'}: ${o.x} → ${o.a}`), `   - находка «${x.clue}» ↔ ${c.pairs[q.map[i]].n}`);
+        });
+        out.push('');
       }
       out.push('</details>', '');
     }
