@@ -22,6 +22,20 @@ documents are blank or have only wavy lines).
 The 12 pictures:
 ```
 
+## Общая часть для цветного листа (26.12.2026, проверена на «Шмот»)
+
+Список картинок — тот же; к каждой дописать свой цвет фона («Background: …»), чтобы карточки легко различались. Готовый лист —
+`python3 scripts/memo-frame.py --color --sheet <лист.png> src/lessons/<урок>/memo <Глава>`.
+
+```
+A full-colour illustrated card sheet for a children's memory game: ONE sheet with 12 separate pictures in a grid of 4 columns × 3 rows, each picture in its own thin rounded rectangular frame, portrait 3:4, with clear white gaps between the frames. Order: left to right, top to bottom, as in my list (do NOT draw the numbers).
+Style: warm storybook illustration in full colour, clean dark outlines, soft watercolour-like shading, rich but gentle palette. The same style, line weight and light in all 12 pictures. One clear main subject in each picture, large and centred, simple uncluttered background, easy to recognise at small size. Each picture has its own dominant background colour.
+People: the land of Israel in biblical times, modest clothing — long tunics and cloaks, men with beards and head coverings; kind faces; no violence, no blood. No angels, no halos, no idols.
+Keep every object count exactly as written. All counted objects must be fully visible, separate and not overlapping.
+Absolutely no text, no letters, no numbers, no hieroglyphs, no Hebrew or Latin script anywhere (scrolls and tablets have only wavy lines).
+The 12 pictures:
+```
+
 ## Ваеце (`15-baal-haturim-vayetze`)
 
 ```
