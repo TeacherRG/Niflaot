@@ -86,3 +86,7 @@
 @media (prefers-reduced-motion:no-preference){.mq-after,.mq-clue,.mq-garden .now svg{animation:mq-in .45s both}.mq-clue{animation-delay:.25s}@keyframes mq-in{from{opacity:0;transform:translateY(8px)}}}
 @media (prefers-reduced-motion:reduce){.mq *{transition:none!important}}
 @media (min-width:640px){.mq-body,.mq-card{padding:22px 26px}.mq-pros{grid-template-columns:repeat(3,1fr)}.mq-garden{grid-template-columns:repeat(13,1fr)}}
+.mq-tr{line-height:1.45}
+.mq .msh-act .btn{min-height:50px}
+.msh-alt.start{margin:4px 2px 0}
+.mq .msh-act{position:static;margin:4px 0 0;padding:0;border:0;background:none}

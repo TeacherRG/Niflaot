@@ -1,6 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useI18n } from '../i18n';
+import { useGameFocus } from '../core/gameFocus';
 import { PROFESSIONS, shuffled, type MashalCard, type ProId } from '../core/mashalRules';
 import { feedback } from '../core/fx';
+import { clearQuestRun, type QuestDay, type QuestRun, type QuestStage } from '../core/mashalQuest';
 import './mashalQuest.css';
 
 /**
@@ -10,32 +13,6 @@ import './mashalQuest.css';
  * читатель сейчас пережил, и есть образы притчи. Дальше — где сравнение кончается, вывод и место в саду (13 дней — 13 мест).
  * Истории — public/maamarim/<маамар>/quest/<NN>.json; всё о Торе — из карточки дня (…/mashal/<NN>.json).
  */
-export interface QuestOption {
-  x: string;
-  a: string;
-}
-export interface QuestScene {
-  t: string;
-  q: string;
-  /** первое — верное */
-  o: QuestOption[];
-  clue: string;
-}
-export interface QuestStory {
-  role: string;
-  gauge: string;
-  scenes: QuestScene[];
-}
-export interface QuestDay {
-  day: number;
-  /** в истории есть дверь под печатью (день 2) */
-  door?: boolean;
-  /** находка сцены i — образ пары map[i] карточки дня */
-  map: number[];
-  pro: Record<ProId, QuestStory>;
-}
-
-const NAMES: Record<ProId, string> = { dev: 'Программист', doctor: 'Врач', teacher: 'Учитель', engineer: 'Инженер', business: 'Предпри\u00ADниматель', home: 'Дом и семья' };
 /** насколько высока опасность в сцене: пока решают и когда решили верно */
 /** насколько высока опасность в сцене i из n; у последней сцены дня с дверью (день 2) уже утро */
 const rise = (i: number, n: number, dawn: boolean) => (dawn && i === n - 1 ? 10 : 42 + Math.round((40 * i) / Math.max(1, n - 1)));
@@ -78,8 +55,9 @@ function Picture({ level, door, dawn, open, label }: { level: number; door: bool
 
 /** сад: 13 дней — 13 мест; пройденный день — место открыто */
 function Garden({ days, open, now }: { days: number; open: number[]; now: number }) {
+  const { t } = useI18n();
   return (
-    <ol className="mq-garden" aria-label={`Сад: открыто ${open.length} из ${days}`}>
+    <ol className="mq-garden" aria-label={t('pm.q.gardenA', { n: open.length, m: days })}>
       {Array.from({ length: days }, (_, k) => k + 1).map((d) => (
         <li key={d} className={open.includes(d) ? (d === now ? 'on now' : 'on') : ''}>
           <svg viewBox="0 0 40 46" aria-hidden="true">
@@ -94,11 +72,38 @@ function Garden({ days, open, now }: { days: number; open: number[]; now: number
   );
 }
 
-type Stage = 'start' | 'scene' | 'find' | 'limit' | 'end';
-
-export function MashalQuest({ card, quest, total, done, where, onDone }: { card: MashalCard; quest: QuestDay; total: number; done: number[]; where: string; onDone?: () => void }) {
+export function MashalQuest({
+  card,
+  quest,
+  total,
+  done,
+  where,
+  saved,
+  onRun,
+  onDone,
+  onStage,
+  links,
+}: {
+  card: MashalCard;
+  quest: QuestDay;
+  total: number;
+  /** пройденные дни маамара — открытые места сада */
+  done: number[];
+  /** откуда слова главы: подпись под цитатой */
+  where: (part: number) => ReactNode;
+  /** начатая и не законченная игра этого дня */
+  saved?: Omit<QuestRun, 'k'> | null;
+  onRun?: (r: Omit<QuestRun, 'k'>) => void;
+  onDone?: () => void;
+  onStage?: (s: QuestStage | 'start') => void;
+  /** куда дальше: следующий день, глава, лист для печати */
+  links?: ReactNode;
+}) {
+  const { t } = useI18n();
+  const nameOf = (p: ProId) => t(`pm.pro.${p}`);
   const [pro, setPro] = useState<ProId | null>(null);
-  const [stage, setStage] = useState<Stage>('start');
+  const [stage, setStage] = useState<QuestStage | 'start'>('start');
+  const [left, setLeft] = useState(saved ?? null);
   const [at, setAt] = useState(0);
   const [no, setNo] = useState<number[]>([]);
   const [last, setLast] = useState<number | null>(null);
@@ -119,6 +124,13 @@ export function MashalQuest({ card, quest, total, done, where, onDone }: { card:
   const limits = useMemo(() => shuffled([{ x: card.break.right, ok: true }, ...card.break.wrong.map((x) => ({ x, ok: false }))], `${quest.day}:limit`), [card, quest.day]);
   const n = card.pairs.length;
   const level = ok ? calm(at, n) : Math.min(97, rise(at, n, quest.door === true) + no.length * 7);
+
+  useGameFocus(stage !== 'start' && stage !== 'end');
+  useEffect(() => onStage?.(stage), [stage]); // eslint-disable-line react-hooks/exhaustive-deps
+  // где остановились — на устройстве; законченную игру продолжать нечего
+  useEffect(() => {
+    if (pro && stage !== 'start' && stage !== 'end') onRun?.({ q: 1, pro, stage, at, ok, missed, joined, lim: lim.ok });
+  }, [pro, stage, at, ok, missed, joined, lim.ok]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (!moved.current) return;
@@ -145,6 +157,24 @@ export function MashalQuest({ card, quest, total, done, where, onDone }: { card:
     setJoined(0);
     setBad([]);
     setLim({ no: [], ok: false });
+  };
+  const resume = () => {
+    if (!left) return;
+    start(left.pro);
+    setStage(left.stage);
+    setAt(left.at);
+    setOk(left.ok);
+    setLast(left.ok ? 0 : null);
+    setMissed(left.missed);
+    setJoined(left.joined);
+    setLim({ no: [], ok: left.lim });
+  };
+  /** «сменить»: к выбору роли; начатую историю можно продолжить оттуда же */
+  const swap = () => {
+    moved.current = true;
+    if (pro && stage !== 'end' && stage !== 'start') setLeft({ q: 1, pro, stage, at, ok, missed, joined, lim: lim.ok });
+    setStage('start');
+    setPro(null);
   };
   const choose = (k: number) => {
     if (ok || no.includes(k)) return;
@@ -173,19 +203,21 @@ export function MashalQuest({ card, quest, total, done, where, onDone }: { card:
       feedback('wrong');
     }
   };
-  const go = (s: Stage) => {
+  const go = (s: QuestStage) => {
     moved.current = true;
     setStage(s);
-    if (s === 'end') onDone?.();
+    if (s === 'end') {
+      clearQuestRun();
+      setLeft(null);
+      onDone?.();
+    }
   };
   const seals = (x: number) => (
-    <p className="mq-seals" aria-label={`Находок: ${x} из ${n}`}>
+    <p className="mq-seals" aria-label={t('pm.q.finds', { n: x, m: n })}>
       {card.pairs.map((_, k) => (
         <i key={k} className={k < x ? 'on' : ''} />
       ))}
-      <span>
-        Находки: {x} из {n}
-      </span>
+      <span>{t('pm.q.finds', { n: x, m: n })}</span>
     </p>
   );
 
@@ -193,19 +225,24 @@ export function MashalQuest({ card, quest, total, done, where, onDone }: { card:
     return (
       <div className="mq" ref={top}>
         <section className="mq-start">
-          <Picture level={46} door={quest.door === true} dawn={false} open={false} label="Опасность" />
+          <Picture level={46} door={quest.door === true} dawn={false} open={false} label={t('pm.q.danger')} />
           <div className="mq-body">
-            <h2 tabIndex={-1}>{quest.door ? 'Ночь. Дверь под печатью. Решать вам' : 'История началась. Решать вам'}</h2>
-            <p>Вы окажетесь внутри одной истории из своей работы. В каждой сцене — ваше решение, и от него меняется то, что будет дальше. Находки соберёте в журнал — а потом увидите, что о них говорит глава.</p>
-            <h3>Кто вы?</h3>
+            <h2 tabIndex={-1}>{t(quest.door ? 'pm.q.hDoor' : 'pm.q.h')}</h2>
+            <p>{t('pm.q.p')}</p>
+            {left && (
+              <button type="button" className="mq-go" onClick={resume}>
+                {t('pm.q.resume', { name: nameOf(left.pro) })}
+              </button>
+            )}
+            <h3>{t(left ? 'pm.q.orNew' : 'pm.q.who')}</h3>
             <div className="mq-pros">
               {PROFESSIONS.map((p) => (
                 <button key={p} type="button" onClick={() => start(p)}>
-                  {NAMES[p]}
+                  {nameOf(p)}
                 </button>
               ))}
             </div>
-            <p className="mq-small">{n} сцены · около 5 минут. Ошибиться можно: решение покажет, к чему привело, и вы решите заново.</p>
+            <p className="mq-small">{t('pm.q.len', { n })}</p>
           </div>
         </section>
       </div>
@@ -215,8 +252,8 @@ export function MashalQuest({ card, quest, total, done, where, onDone }: { card:
     <div className="mq" ref={top}>
       <div className="mq-bar">
         {stage === 'scene' ? seals(at + (ok ? 1 : 0)) : stage === 'find' ? seals(n) : <span />}
-        <button type="button" className="mq-link" onClick={() => (setStage('start'), setPro(null))}>
-          {NAMES[pro!]} · сменить
+        <button type="button" className="mq-link" onClick={swap}>
+          {nameOf(pro!)} · {t('pm.pro.swap')}
         </button>
       </div>
 
@@ -238,17 +275,17 @@ export function MashalQuest({ card, quest, total, done, where, onDone }: { card:
               {last !== null && (
                 <div className={`mq-after${last === 0 ? ' ok' : ''}`} key={last}>
                   <p>{scene.o[last].a}</p>
-                  {last !== 0 && <p className="mq-small">Решите заново.</p>}
+                  {last !== 0 && <p className="mq-small">{t('pm.q.again')}</p>}
                 </div>
               )}
               {ok && (
                 <>
                   <p className="mq-clue">
-                    <small>Находка в журнал</small>
+                    <small>{t('pm.q.find')}</small>
                     {scene.clue}
                   </p>
                   <button type="button" className="mq-go" onClick={onward}>
-                    {at < n - 1 ? 'Дальше' : 'Открыть главу'}
+                    {t(at < n - 1 ? 'pm.q.next' : 'pm.q.open')}
                   </button>
                 </>
               )}
@@ -259,18 +296,18 @@ export function MashalQuest({ card, quest, total, done, where, onDone }: { card:
 
       {stage === 'find' && (
         <section className="mq-card">
-          <h2 tabIndex={-1}>{joined < n ? 'Глава говорит о том, что вы сейчас пережили' : 'Всё сошлось'}</h2>
+          <h2 tabIndex={-1}>{t(joined < n ? 'pm.q.findH' : 'pm.q.findDoneH')}</h2>
           <figure className="mq-quote">
             <blockquote className="he" lang="he" dir="rtl">
               {card.mashal.he}
             </blockquote>
             <figcaption>
               {card.mashal.tr}
-              <small>{where}</small>
+              <small>{where(card.mashal.part)}</small>
             </figcaption>
           </figure>
           <p className="mq-t">{card.mashal.text}</p>
-          <p className="mq-task">{joined < n ? 'Положите к каждой мысли главы свою находку.' : 'Каждая ваша находка — образ того, о чём говорит глава.'}</p>
+          <p className="mq-task">{t(joined < n ? 'pm.q.task' : 'pm.q.taskDone')}</p>
           <ol className="mq-board">
             {card.pairs.map((p, k) => (
               <li key={k} className={k < joined ? 'done' : k === joined ? 'now' : ''}>
@@ -280,11 +317,11 @@ export function MashalQuest({ card, quest, total, done, where, onDone }: { card:
                 </p>
                 {k < joined ? (
                   <p className="mq-slot got">
-                    <small>В вашей истории</small>
+                    <small>{t('pm.q.yours')}</small>
                     {finds[k].text}
                   </p>
                 ) : k === joined ? (
-                  <p className="mq-slot">Какая находка — об этом?</p>
+                  <p className="mq-slot">{t('pm.q.slot')}</p>
                 ) : null}
               </li>
             ))}
@@ -302,12 +339,12 @@ export function MashalQuest({ card, quest, total, done, where, onDone }: { card:
                     ))}
                 </div>
                 <p className="mq-small" role="status">
-                  {bad.length ? 'Эта находка — о другой мысли. Попробуйте ещё.' : '\u00a0'}
+                  {bad.length ? t('pm.q.no') : '\u00a0'}
                 </p>
               </>
             ) : (
               <button type="button" className="mq-go" onClick={() => go('limit')}>
-                {card.break.kind === 'said' ? 'Дальше — вопрос по главе' : 'Дальше — где сравнение кончается'}
+                {t('pm.go.break')}
               </button>
             )}
           </div>
@@ -316,8 +353,8 @@ export function MashalQuest({ card, quest, total, done, where, onDone }: { card:
 
       {stage === 'limit' && (
         <section className="mq-card">
-          <h2 tabIndex={-1}>{card.break.kind === 'said' ? 'Что сказано в главе?' : 'Где сравнение кончается?'}</h2>
-          <p className="mq-t">{card.break.kind === 'said' ? 'Только одно из трёх сказано в главе. Какое?' : 'Всякое сравнение где-то кончается. Чего не хватает вашей истории рядом с тем, о чём говорит глава?'}</p>
+          <h2 tabIndex={-1}>{t(card.break.kind === 'said' ? 'pm.break.h.said' : 'pm.step.4')}</h2>
+          <p className="mq-t">{t(card.break.kind === 'said' ? 'pm.break.lead.said' : 'pm.q.limit')}</p>
           <div className="mq-opts">
             {limits.map((o, k) => (
               <button
@@ -343,14 +380,17 @@ export function MashalQuest({ card, quest, total, done, where, onDone }: { card:
                   <blockquote className="he" lang="he" dir="rtl">
                     {card.break.he}
                   </blockquote>
-                  <p className="mq-tr">{card.break.tr}</p>
+                  <p className="mq-tr">
+                    {card.break.tr}
+                    <small>{where(card.break.part)}</small>
+                  </p>
                 </div>
                 <button type="button" className="mq-go" onClick={() => go('end')}>
-                  Дальше — что взять с собой
+                  {t('pm.go.life')}
                 </button>
               </>
             ) : lim.no.length ? (
-              <p className="mq-small">В главе этого нет. Подумайте ещё.</p>
+              <p className="mq-small">{t('pm.break.no')}</p>
             ) : null}
           </div>
         </section>
@@ -358,21 +398,21 @@ export function MashalQuest({ card, quest, total, done, where, onDone }: { card:
 
       {stage === 'end' && (
         <section className="mq-card">
-          <h2 tabIndex={-1}>В саду открылось новое место</h2>
+          <h2 tabIndex={-1}>{t('pm.q.gardenH')}</h2>
           <Garden days={total} open={[...new Set([...done, quest.day])]} now={quest.day} />
-          <p className="mq-small">13 дней — 13 мест. «Я пришёл в Мой сад» — сад, в который возвращается его Хозяин.</p>
+          <p className="mq-small">{t('pm.q.gardenP', { m: total })}</p>
           <p className="mq-idea">{card.idea}</p>
-          <h3>Шаг на сегодня</h3>
+          <h3>{t('pm.life.step')}</h3>
           <p className="mq-t">{card.life}</p>
           <p className="mq-small">
-            {missed ? `Решений, которые пришлось менять: ${missed}. ` : 'Все решения — с первого раза. '}
-            История и вывод — проекта Нифлаот, не слова маамара.
+            {missed ? t('pm.q.missed', { n: missed }) : t('pm.q.clean')} {t('pm.q.note')}
           </p>
-          <h3>Прожить историю в другой роли</h3>
+          {links}
+          <h3>{t('pm.q.other')}</h3>
           <div className="mq-pros">
             {PROFESSIONS.filter((p) => p !== pro).map((p) => (
               <button key={p} type="button" onClick={() => start(p)}>
-                {NAMES[p]}
+                {nameOf(p)}
               </button>
             ))}
           </div>

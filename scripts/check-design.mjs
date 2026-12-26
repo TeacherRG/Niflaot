@@ -40,7 +40,7 @@ const ROUTES = [
   ['#/maamar/bati-5727/5', 'adults', { 'niflaot:hebrew': 'none' }],
   ['#/mashal/bati-5727/4', 'adults', {}],
   ['#/mashal/bati-5727/4', 'adults', { 'niflaot:profession': '{"id":"dev"}' }],
-  ['#/mashal/bati-5727/4', 'adults', { 'niflaot:profession': '{"id":"doctor"}', 'niflaot:mashal-run': '{"k":"bati-5727:4","step":3,"far":4,"ok":false,"no":[],"j":4,"seen":["dev","doctor"]}' }],
+  ['#/mashal/bati-5727/4', 'adults', { 'niflaot:profession': '{"id":"doctor"}', 'niflaot:mashal-run': '{"k":"bati-5727:4","q":1,"pro":"doctor","stage":"find","at":2,"ok":true,"missed":1,"joined":1,"lim":false}' }],
   // лист на бумаге: до выбора профессии и с выбранной
   ['#/mashal/print/bati-5727/4', 'adults', {}],
   ['#/mashal/print/bati-5727/4', 'adults', { 'niflaot:profession': '{"id":"dev"}' }],

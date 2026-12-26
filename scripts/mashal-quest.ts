@@ -5,6 +5,7 @@
  */
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { PROFESSIONS, TORAH_WORD } from '../src/core/mashalRules';
+import { parseQuestRun } from '../src/core/mashalQuest';
 
 const SRC = 'scripts/data/quest';
 const OUT = 'public/maamarim/bati-5727';
@@ -58,6 +59,10 @@ for (const f of files) {
   if (!check) writeFileSync(out, text);
   else if (!existsSync(out) || readFileSync(out, 'utf8') !== text) bad('файл сайта устарел: npx tsx scripts/mashal-quest.ts');
 }
+// «Продолжить»: чужой день, прежняя игра и испорченная запись не открываются
+const run = { k: 'm:1', q: 1, pro: 'dev', stage: 'scene', at: 9, ok: true, missed: 1, joined: 0, lim: false };
+if (parseQuestRun(JSON.stringify(run), 'm:1', 3)?.at !== 2) errs.push('начатая игра не читается');
+for (const [raw, k] of [[JSON.stringify(run), 'm:2'], ['{"k":"m:1","step":3,"far":4}', 'm:1'], ['{broken', 'm:1'], [JSON.stringify({ ...run, pro: 'x' }), 'm:1']]) if (parseQuestRun(raw, k, 3)) errs.push(`лишняя запись принята: ${raw}`);
 if (errs.length) {
   console.error('mashal-quest:\n' + errs.join('\n'));
   process.exit(1);

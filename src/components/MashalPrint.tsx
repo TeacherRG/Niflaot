@@ -8,6 +8,7 @@ import { SITE_HOST, routeLink } from '../core/site';
 import { maamarLang, type Maamar, type MaamarDay } from '../maamarim';
 import { PROFESSIONS, type MashalCard, type ProId } from '../core/mashalRules';
 import { gameDay, gameMaamar, loadMashalCard, useProfession } from '../core/mashal';
+import { loadQuest, type QuestStory } from '../core/mashalQuest';
 import { PAPER_SIZES, paperDay, paperFile, paperLetter, readPrintOptions, savePrintOptions } from '../core/mashalPrint';
 import './mashalPrint.css';
 
@@ -40,7 +41,7 @@ export function MashalPrint({ id, day: asked }: { id?: string; day?: number }) {
   const pro: ProId | null = picked ?? (game && 'id' in game ? game.id : null);
   const [all, setAll] = useState(false);
   const [opt, setOpt] = useState(readPrintOptions);
-  const [cards, setCards] = useState<Record<number, MashalCard | null>>({});
+  const [cards, setCards] = useState<Record<number, { card: MashalCard; pro: Record<ProId, QuestStory> } | null>>({});
   const [pdf, setPdf] = useState<{ state: 'idle' | 'error' } | { state: 'busy'; n: number; of: number } | { state: 'ready'; file: File }>({ state: 'idle' });
   const root = useRef<HTMLDivElement>(null);
   const list = useMemo(() => (all ? days : days.includes(day) ? [day] : []), [all, days, day]);
@@ -49,7 +50,7 @@ export function MashalPrint({ id, day: asked }: { id?: string; day?: number }) {
     let live = true;
     const need = list.filter((d) => !(d in cards));
     if (need.length)
-      void Promise.all(need.map((d) => loadMashalCard(m.id, d).then((c) => [d, c] as const))).then((got) => {
+      void Promise.all(need.map((d) => Promise.all([loadMashalCard(m.id, d), loadQuest(m.id, d)]).then(([card, q]) => [d, card && q ? { card, pro: q.pro } : null] as const))).then((got) => {
         if (live) setCards((x) => ({ ...x, ...Object.fromEntries(got) }));
       });
     return () => {
@@ -199,7 +200,7 @@ export function MashalPrint({ id, day: asked }: { id?: string; day?: number }) {
         </div>
       )}
 
-      {ready && sheets.map((d, i) => <Sheet key={`${d}:${pro}`} m={m} day={d} card={cards[d]!} pro={pro!} answers={opt.answers} first={i === 0} />)}
+      {ready && sheets.map((d, i) => <Sheet key={`${d}:${pro}`} m={m} day={d} card={cards[d]!.card} story={cards[d]!.pro[pro!]} pro={pro!} answers={opt.answers} first={i === 0} />)}
     </div>
   );
 }
@@ -210,7 +211,7 @@ const PAGE_FIT_MM = 264;
 const BASE_PT = 10;
 /** пары колонок листа: чья переменная делит ширину и в каких пределах (проценты ширины первой колонки) */
 const SPLITS = [
-  ['--two', '.mshp-top', 34, 60],
+  ['--two', '.mshp-top', 26, 60],
   ['--match', '.mshp-match', 34, 66],
   ['--end', '.mshp-end.with', 38, 62],
 ] as const;
@@ -368,13 +369,12 @@ function usePaperFit(deps: unknown[], first: boolean) {
 }
 
 /** Лист дня: одна страница A4 (в печати и в PDF — 184 мм текста; на телефоне — та же вёрстка в одну колонку). */
-function Sheet({ m, day, card, pro, answers, first }: { m: Maamar; day: number; card: MashalCard; pro: ProId; answers: boolean; first: boolean }) {
+function Sheet({ m, day, card, story, pro, answers, first }: { m: Maamar; day: number; card: MashalCard; story: QuestStory; pro: ProId; answers: boolean; first: boolean }) {
   const { t, locale, ui } = useI18n();
   const lang = maamarLang(locale);
   const meta = m.days[day - 1];
   const paper = useMemo(() => paperDay(card, m.id, day), [card, m.id, day]);
   const letter = (k: number) => paperLetter(k, ui);
-  const story = card.pro[pro]?.text ?? '';
   const question = card.break.kind === 'said' ? t('pm.break.h.said') : t('pm.step.4');
   const where = (part: number) => (
     <>
@@ -428,9 +428,13 @@ function Sheet({ m, day, card, pro, answers, first }: { m: Maamar; day: number; 
         </section>
         <section className="mshp-sec blue">
           {head(2, plain(t(`pm.eyes.${pro}`)))}
-          {story.split(/\n\s*\n/).map((p, i) => (
+          {/* история квеста — уже с решениями: каждая сцена абзацем, решение выделено */}
+          {story.scenes.map((x, i) => (
             <p key={i} {...RU}>
-              {p}
+              {i === 0 && `${story.role}. `}
+              {x.t} <b>{x.o[0].x}</b>
+              {/[.?!…»]$/.test(x.o[0].x) ? ' ' : '. '}
+              {x.o[0].a}
             </p>
           ))}
           <p className="mshp-note">{t('pm.ours')}</p>
