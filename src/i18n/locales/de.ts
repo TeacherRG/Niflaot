@@ -362,7 +362,7 @@ const de: Messages = {
   'tanya.slides': "Erklärung des Abschnitts",
   'tanya.para': "Absatz",
   'tanya.paraN': "Absatz {n}: seine Folie",
-  'tanya.credit': "Text — Tanja, Ausgabe Kehot (© Kehot Publication Society, CC BY-NC, über Sefaria); die Einteilung in Tage folgt dieser Ausgabe. Folien — Projekt Niflaot, gemeinfrei (CC0); Zitate des Kehot-Textes darauf bleiben unter der Lizenz von Kehot.",
+  'tanya.credit': "Text — Tanja, Ausgabe Kehot (© Kehot Publication Society, CC BY-NC, über Sefaria); die Einteilung in Tage folgt dieser Ausgabe. Wortübersetzungen — vom Projekt (Analyse der Tanach-Wörter: Open Scriptures, CC BY 4.0). Folien — Projekt Niflaot, gemeinfrei (CC0); Zitate des Kehot-Textes darauf bleiben unter der Lizenz von Kehot.",
   'tanya.done': "Ich habe den heutigen Abschnitt gelesen",
   'maamar.title': "Maamar",
   'maamar.menu': "Basi LeGani 5727 — ein Kapitel am Tag",

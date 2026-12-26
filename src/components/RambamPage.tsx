@@ -1,6 +1,5 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { useFocus, useSlideSync } from './slideSync';
-import { createPortal } from 'react-dom';
 import { useI18n, uiLang } from '../i18n';
 import { TopBar } from './TopBar';
 import { Colophon } from './Colophon';
@@ -8,27 +7,20 @@ import { AddCourse } from './AddCourse';
 import { Icon } from './ui';
 import { civilDate, jewishDate } from '../core/hebrewDate';
 import { localToday } from '../core/tanakh';
-import { readHebrew, type ReadLang } from '../core/translit';
 import { setOtherPage } from '../core/assistant';
-import { HalachaButtons } from './HalachaWordsPage';
-import { InTanakh } from './NoTanakh';
-import { loadLexicon, type Lexicon } from '../core/halachaWords';
-import { boxOf, KNOWN_BOX, loadDict as loadTanakhDict, markKnown, markLearn, unmark, useWordStore, type Dict } from '../core/words';
+import { RambamWord } from './RambamWord';
 import {
   addDays,
   chapterOn,
   heNum,
   loadDict,
-  loadTerms,
   rmLang,
   loadSlides,
   loadText,
   slideSrc,
   useRambamDone,
-  entryKey,
   type RambamDay,
   type RambamDict,
-  type RambamTerms,
   type RambamText,
   type Slide,
 } from '../core/rambam';
@@ -39,7 +31,6 @@ const weekday = (iso: string, locale: string) => {
 };
 const shortDate = (iso: string, locale: string) =>
   new Intl.DateTimeFormat(uiLang(locale), { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`));
-const readLang = (l: string): ReadLang => (l === 'en' || l === 'de' ? l : 'ru');
 /** «Маахалот асурот, глава 13» — the part's Russian name before « — » */
 const partName = (d: RambamDay, locale: string) => (locale === 'ru' && d.book.ru ? d.book.ru.split(' — ')[0] : d.book.en);
 
@@ -262,130 +253,5 @@ function Words({ text }: { text: string }) {
         );
       })}
     </>
-  );
-}
-
-/** the word is in the Tanakh dictionary: «Учу» / «Знаю» put it into «Мои слова» (as the window over a word of the Prophets) */
-function TanakhButtons({ id }: { id: string }) {
-  const { t } = useI18n();
-  const store = useWordStore();
-  const box = boxOf(store, id);
-  const known = box >= KNOWN_BOX;
-  const learning = box > 0 && !known;
-  return (
-    <>
-      <p className="wp-btns tk-w-btns">
-        <button type="button" className="tk-w-learn" aria-pressed={learning} onClick={() => (learning ? unmark(id) : markLearn(id))}>
-          {learning ? `● ${t('words.learn')}` : t('words.learn')}
-        </button>
-        <button type="button" className="tk-w-know" aria-pressed={known} onClick={() => (known ? unmark(id) : markKnown(id))}>
-          {known ? `✓ ${t('words.know')}` : t('words.know')}
-        </button>
-      </p>
-    </>
-  );
-}
-
-interface Open {
-  word: string;
-  x: number;
-  top: number;
-  bottom: number;
-}
-/** the window over a tapped word: the word, how it is read, its translation here and the dictionary form */
-function RambamWord({ dict, box }: { dict: RambamDict | null; box: React.RefObject<HTMLDivElement | null> }) {
-  const { t, locale } = useI18n();
-  const [open, setOpen] = useState<Open | null>(null);
-  const pop = useRef<HTMLDivElement>(null);
-  const [terms, setTerms] = useState<RambamTerms | null>(null);
-  const [lex, setLex] = useState<Lexicon | null>(null);
-  useEffect(() => {
-    loadTerms(rmLang(locale)).then(setTerms);
-    loadLexicon(rmLang(locale)).then(setLex);
-  }, [locale]);
-  useEffect(() => {
-    const onClick = (e: MouseEvent) => {
-      const el = (e.target as HTMLElement | null)?.closest?.('.rm-w') as HTMLElement | null;
-      if (el) {
-        const r = el.getBoundingClientRect();
-        setOpen({ word: el.textContent ?? '', x: r.left + r.width / 2 + scrollX, top: r.top + scrollY, bottom: r.bottom + scrollY });
-      } else if (!pop.current?.contains(e.target as Node)) setOpen(null);
-    };
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(null);
-    const close = () => setOpen(null);
-    const col = box.current;
-    document.addEventListener('click', onClick);
-    document.addEventListener('keydown', onKey);
-    col?.addEventListener('scroll', close, { passive: true });
-    return () => {
-      document.removeEventListener('click', onClick);
-      document.removeEventListener('keydown', onKey);
-      col?.removeEventListener('scroll', close);
-    };
-  }, [box]);
-  const [pos, setPos] = useState<CSSProperties>({ visibility: 'hidden' });
-  useLayoutEffect(() => {
-    if (!open || !pop.current) return;
-    const b = pop.current.getBoundingClientRect();
-    const left = Math.max(scrollX + 8, Math.min(open.x - b.width / 2, scrollX + document.documentElement.clientWidth - b.width - 8));
-    const above = open.top - scrollY > b.height + 14;
-    setPos({ left, top: above ? open.top - b.height - 8 : open.bottom + 8 });
-  }, [open, dict]);
-  // перевод основной формы: слово словаря Танаха — из словаря Танаха (на языке сайта), «Слово ґалахи» — из её словаря (ru / en)
-  const tid = open ? dict?.[entryKey(dict, open.word)]?.[2] : undefined;
-  const needDict = !!tid && !tid.startsWith('h:');
-  const [tdict, setTdict] = useState<Dict | null>(null);
-  useEffect(() => {
-    if (needDict && !tdict) loadTanakhDict(readLang(locale) as 'ru' | 'en' | 'de').then(setTdict);
-  }, [needDict, tdict, locale]);
-  useEffect(() => setTdict(null), [locale]);
-  if (!open) return null;
-  const ek = entryKey(dict, open.word);
-  const entry = dict?.[ek];
-  const term = terms ? terms.t[terms.w[ek]] : undefined;
-  const id = entry?.[2];
-  // the word is in Tanakh in some form: the Tanakh dictionary, or a halachah word that OSHB finds in Tanakh
-  const tanakh = !!id && (!id.startsWith('h:') || !!lex?.[id.slice(2)]?.[2]);
-  const baseTr = !id ? undefined : entry?.[3] ? entry[3] : id.startsWith('h:') ? lex?.[id.slice(2)]?.[1] : tdict?.tr[id];
-  /*
-   * Карточка слова (владелец, 02.12.2026: «нет перевода основной формы — полностью переделаем карточку»): иврит пишется справа налево,
-   * поэтому сверху справа — слово из текста, рядом мелко — как читается, слева напротив — его перевод; ниже справа — основная форма,
-   * слева напротив — её перевод; дальше — термин и «Учу» / «Знаю».
-   */
-  return createPortal(
-    <div className="wp rm-pop rmw" ref={pop} style={pos} role="dialog" aria-label={open.word} onClick={(e) => (e.target as HTMLElement).closest('.wp-btns button') && setTimeout(() => setOpen(null), 180)}>
-      <button type="button" className="wp-x" aria-label={t('menu.close')} onClick={() => setOpen(null)}>
-        ×
-      </button>
-      <div className="rmw-row rmw-top">
-        <span className="he rmw-he" lang="he" dir="rtl">
-          {open.word}
-        </span>
-        <span className="rmw-read">{readHebrew(open.word, readLang(locale))}</span>
-        <span className="rmw-tr">{entry ? entry[0] : ''}</span>
-      </div>
-      {entry && entry[1] && (
-        <div className="rmw-row rmw-base">
-          <span className="he rmw-he2" lang="he" dir="rtl" title={t('rm.base')}>
-            {entry[1]}
-          </span>
-          <span className="rmw-mid">
-            <InTanakh show={tanakh} />
-          </span>
-          <span className="rmw-tr2">{baseTr ?? ''}</span>
-        </div>
-      )}
-      <div className="wp-main">
-        {!entry && <p className="wp-meta">{dict ? t('rm.noWord') : t('rm.loading')}</p>}
-        {entry && locale === 'de' && <p className="wp-meta">{t('rm.onlyRu')}</p>}
-        {term && (
-          <p className="rm-term">
-            <b>{term[0]}</b> — {term[1]}
-          </p>
-        )}
-        {id && (id.startsWith('h:') ? <HalachaButtons id={id.slice(2)} /> : <TanakhButtons id={id} />)}
-      </div>
-    </div>,
-    document.body,
   );
 }
