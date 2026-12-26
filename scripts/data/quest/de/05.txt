@@ -1,0 +1,115 @@
+# map 0 1 2
+@ engineer | Du ordnest das Archiv eines großen Brückenbauers | Rätsel
+Brücken, Tunnel, Tausende Zeichnungen, und zu jeder Schraube eine Erklärung. Er hat den Menschen so viel gegeben, dass du schon den dritten Monat liest.
+? Was sagst du zu diesen Zeichnungen?
++ Das ist, was er gezeigt hat. Und schon das ist unermesslich || Du folgst einem Faden von der ganzen Brücke bis zur letzten Mutter. Der Faden hört nicht auf.
+- Die Hälfte ist überflüssig: Wozu so viele Einzelheiten || Eine „überflüssige“ Notiz hat gestern eine alte Brücke gerettet.
+- Jetzt weiß ich alles über ihn || Auf der letzten Seite steht eine Fußnote: „Das Übrige — im blauen Heft.“ Ein blaues Heft gibt es im Archiv nicht.
+* Die Zeichnungen: was er allen gezeigt hat
+Die Tochter des Meisters zeigt dir ein blaues Heft mit einem Schloss. „Er hat es niemandem gezeigt. Nicht einmal mir. Er wollte nicht, dass man es öffnet.“
+? Was tust du?
++ Ich lasse es zu und schreibe: Es gibt etwas, das er nicht gezeigt hat || Die Tochter lächelt zum ersten Mal: „Sie sind der Erste, der nicht nach dem Schlüssel fragt.“
+- Ich öffne das Schloss: Die Wissenschaft geht vor || Deine Hand liegt schon am Schloss. Aber es ist nicht dein Geheimnis. Du ziehst die Hand zurück.
+- Ich schreibe, dass darin wohl Skizzen sind || Das weißt du nicht. Und du streichst es.
+* Das blaue Heft: Niemand hat es gesehen
+Das Vorwort für ein Buch über ihn ist zu schreiben: „Wer er war“.
+? Wie fängst du an?
++ Alles, was Sie in diesem Buch sehen, ist gewaltig. Und alles das ist weniger als das, was er nicht gezeigt hat || Der Verlag wollte kürzen. Dann las man es noch einmal — und ließ es stehen.
+- Hier sehen Sie den ganzen Meister || Die Tochter liest es und schließt schweigend das Buch. Du fängst neu an.
+- Über ihn ist fast nichts bekannt || Drei Monate lang hast du das Gegenteil gelesen.
+* Das Gezeigte ist gewaltig, und das Verborgene ist noch größer
+@ doctor | Du sammelst das Erbe eines berühmten Arztes | Rätsel
+Vierzig Bände Krankengeschichten, Vorträge, Briefe an Kranke. Er gab alles weiter, was er konnte, bis zum kleinsten Kniff.
+? Was sagst du zu diesen Bänden?
++ Das ist, was er gezeigt hat, und es hat keinen Boden || Du schlägst irgendeinen Band auf und lernst wieder etwas: wie man die Hände wärmt, bevor man einen Kranken berührt.
+- Veraltet || Heute wurde ein Verband nach seinem Rat angelegt. Er hält besser als der neue.
+- Jetzt ist klar, wie er behandelt hat || In einem Brief schreibt er: „Das Wichtigste habe ich nicht aufgeschrieben.“
+* Vierzig Bände: was er allen gezeigt hat
+Eine alte Schwester erzählt: Jeden Morgen saß er eine Stunde allein hinter geschlossener Tür. „Was er da tat, weiß keiner. Ich habe einmal gefragt. Er hat nur gelächelt.“
+? Was schreibst du auf?
++ Es gab eine Stunde, von der er niemandem erzählt hat || Mehr fügst du nicht hinzu. Die Schwester nickt.
+- Wahrscheinlich hat er sich ausgeruht || Die Schwester sieht dich so an, dass du die Zeile löschst.
+- Ich frage alle, bis ich es weiß || Alle antworten dasselbe: Er hat gelächelt.
+* Die Stunde hinter der geschlossenen Tür: Niemand weiß davon
+Studenten bitten: „Sagen Sie in zwei Worten, wer er war.“
+? Was antwortest du?
++ Lest die vierzig Bände. Und dann denkt an die geschlossene Tür || Die Studenten gingen mit den Bänden. Einer kam zurück: „Jetzt verstehe ich, warum er gelächelt hat.“
+- Er ist seine vierzig Bände || Die Schwester in der Ecke schüttelt den Kopf.
+- Er war ein Rätsel, Lesen hilft da nicht || Vierzig Bände sagen etwas anderes: Wie viel er gegeben hat!
+* Das Gezeigte ist gewaltig, und das Verborgene ist noch größer
+@ dev | Du liest den Code eines legendären Programmierers | Rätsel
+Eine Million offene Zeilen, und zu jeder eine Erklärung. Die halbe Welt lernt daraus.
+? Was sagst du zu diesem Code?
++ Das ist, was er geteilt hat, und es ist unerschöpflich || Du gehst vom großen Entwurf bis zum letzten Komma. Jedes Mal findest du eine neue Tiefe.
+- Jetzt kann ich schreiben wie er || Du hast es versucht. Es läuft. Aber das ist nicht er.
+- Zu viele Kommentare || Einer davon hat dir gerade die Nacht gerettet.
+* Der offene Code: was er allen gezeigt hat
+In den Einstellungen steht ein Link zu einem geschlossenen Ordner. Niemand hat Zugang, und daneben steht: „Schreibt mir nicht deswegen.“
+? Was tust du?
++ Ich breche nicht ein. Ich merke mir nur: Es gibt ihn || Seltsam, aber der Code liest sich jetzt anders: Du weißt, dass dahinter noch etwas ist.
+- Ich knacke das Passwort || Du schließt das Fenster. Er bat, nicht zu schreiben — zum Einbrechen hat er erst recht niemanden eingeladen.
+- Ich nehme an, dass er leer ist || Leere Ordner schützt man nicht so.
+* Der geschlossene Ordner: Niemand hat ihn gesehen
+Man bittet dich um einen Artikel über ihn.
+? Wie heißt die Überschrift?
++ „Eine Million Zeilen — und was er nicht gezeigt hat“ || Unter dem Artikel streitet niemand. Alle denken an jenen Link.
+- „Das volle Bild in einer Million Zeilen“ || Gleich der erste Kommentar: „Und der Ordner?“
+- „Der Mensch, über den wir nichts wissen“ || Der zweite Kommentar: „Er hat mir alles beigebracht, was ich kann.“
+* Das Gezeigte ist gewaltig, und das Verborgene ist noch größer
+@ teacher | Du schreibst über deinen Lehrer | Rätsel
+Tausende Schüler, Hunderte Stunden, Wort für Wort aufgeschrieben. Er konnte das Schwerste erklären — auch einem Dreijährigen.
+? Was sagst du zu diesen Stunden?
++ Das ist, was er gezeigt hat, und seine Tiefe hört nicht auf || Du liest eine Stunde, die du seit der Kindheit kennst, und findest wieder etwas Neues.
+- Für Dreijährige — das ist doch nicht ernst gemeint || Du liest es noch einmal. Gerade dort steht das Tiefste in den einfachsten Worten.
+- Alles Wichtige hat er im Unterricht gesagt || Auf dem letzten Band sagt er: „Über das Übrige schweige ich.“
+* Die Stunden: was er allen gezeigt hat
+Sein Freund erzählt: „Manchmal hielt er mitten im Wort inne und sah irgendwohin. Wir fragten. Er hat nie geantwortet.“
+? Was schreibst du über dieses Schweigen?
++ Nur, dass es da war || Eine Zeile. Sie trägt das ganze Kapitel.
+- Woran er wohl gedacht hat || „Was du nicht weißt, schreib nicht“, sagt der Freund. Und er hat recht.
+- Ich lasse es weg: Leser brauchen Worte || Ohne diese Zeile fällt das Kapitel auseinander. Du setzt sie wieder ein.
+* Das Schweigen mitten im Wort: Niemand hat davon erfahren
+Die letzte Seite.
+? Womit schließt du?
++ Wir haben mehr von ihm bekommen, als wir fassen können. Und das ist der kleinere Teil || Der Freund hält die Seite lange in den Händen.
+- Jetzt kennen Sie ihn, wie wir ihn kannten || „Wir?“, fragt der Freund. Du streichst es.
+- Die Stunden vergisst man, das Geheimnis bleibt || Nein, die Stunden vergisst man nicht: Du lebst ja selbst nach ihnen.
+* Das Gezeigte ist gewaltig, und das Verborgene ist noch größer
+@ business | Du schreibst die Geschichte eines alten Handelshauses | Rätsel
+Krankenhäuser, Schulen, Straßen — alles mit dem Geld des Gründers gebaut. Die Liste seiner Gaben füllt einen Schrank.
+? Was sagst du zu dieser Liste?
++ Das ist, was er offen verteilt hat, und es ist gewaltig || Du bist durch drei Städte gefahren und hast überall seine Bänke, Brunnen und Dächer gesehen.
+- Er hat alles verteilt, was er hatte || Der Buchhalter schüttelt den Kopf: „Die Gaben haben ihn keinen Tag ärmer gemacht.“
+- Übertrieben || Du setzt dich auf eine Bank. Auf der Lehne steht sein Jahr.
+* Die Gaben: was er allen gezeigt hat
+Der Enkel zeigt dir eine Wand im Keller. „Dahinter ist etwas. Er hat verboten, darüber zu sprechen, und er selbst hat es nie getan.“
+? Was tust du?
++ Ich lasse die Wand eine Wand sein und erwähne, dass es sie gibt || Der Enkel atmet auf. Er hatte Angst, du bringst ein Brecheisen mit.
+- Ich klopfe sie ab und schätze || Der Enkel stellt sich zwischen dich und die Wand. Er hat recht.
+- Ich schreibe, dass das eine Legende ist || Die Wand ist kalt und echt. Legenden sind nicht so.
+* Die Wand im Keller: Niemand war dahinter
+Der Verlag will sein Vermögen in einer einzigen Zahl.
+? Was antwortest du?
++ Was er verteilt hat, ist noch nicht gezählt. Und das Eigentliche hat er nicht gezeigt || Der Verlag lässt den Platz für die Zahl leer. So wird es gedruckt.
+- Die Summe aus der Liste || Der Enkel liest und lacht: „Das ist doch nur das, was er weggegeben hat!“
+- Unbekannt || Und die drei Städte mit seinen Bänken?
+* Das Gezeigte ist gewaltig, und das Verborgene ist noch größer
+@ home | Du stellst ein Buch über deine Großmutter zusammen | Rätsel
+Hunderte Briefe, Rezepte, Ratschläge. Sie antwortete jedem: dem Minister und dem Nachbarsjungen, der nach seinem Kaninchen fragte.
+? Was sagst du zu diesen Briefen?
++ Das ist, was sie geteilt hat, und es ist unerschöpflich || Du liest über das Kaninchen und verstehst, wie man weiterlebt.
+- Das mit dem Kaninchen kann man weglassen || Der Nachbarsjunge — er ist schon sechzig — bittet genau um diesen Brief.
+- Das ist sie, ganz, in diesen Briefen || In einem steht am Rand: „Nach dem Übrigen frag nicht, mein Lieber.“
+* Die Briefe: was sie allen gezeigt hat
+Mama erinnert sich: Jeden Freitag vor Sonnenuntergang stand Großmutter am Fenster und flüsterte etwas. „Ich habe gefragt. Sie strich mir über den Kopf und antwortete nicht.“
+? Was schreibst du auf?
++ Es gab etwas, das sie niemandem gesagt hat || Mama liest es noch einmal und weint. „Ja. Genau so war es.“
+- Wahrscheinlich dachte sie an ihre Jugend || „Das weißt du nicht“, sagt Mama leise. „Und ich weiß es auch nicht.“
+- Ich frage alle Verwandten || Die Verwandten erinnern sich an das Fenster. Und an sonst nichts.
+* Das Flüstern am Fenster: Niemand hat es gehört
+Es fehlt nur noch der Satz unter ihrem Bild.
+? Was schreibst du?
++ Sie hat uns mehr gegeben, als wir nehmen konnten. Und noch mehr hat sie nicht gesagt || Die ganze Familie liest das Buch laut. Bei diesem Satz werden alle still.
+- Das ist unsere ganze Großmutter || Mama deckt die Zeile mit der Hand zu.
+- Eine geheimnisvolle Frau || Geheimnisvoll — für wen? Sie schrieb doch sogar über das Kaninchen!
+* Das Gezeigte ist gewaltig, und das Verborgene ist noch größer

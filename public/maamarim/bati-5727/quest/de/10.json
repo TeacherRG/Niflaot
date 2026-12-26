@@ -1,0 +1,503 @@
+{
+ "day": 10,
+ "map": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "pro": {
+  "engineer": {
+   "role": "Du hast lange Erfahrung an der Werkbank und einen Lehrling",
+   "gauge": "Gefahr",
+   "scenes": [
+    {
+     "t": "Der Lehrling hat den Schutz von der Maschine abgenommen: So geht es schneller. Ein Span steckt in seinem Finger. „Ist doch nichts“, sagt er und arbeitet weiter.",
+     "q": "Was macht dir Sorgen?",
+     "o": [
+      {
+       "x": "Nicht die kleine Wunde, sondern dass er die Gefahr nicht sieht: eine Hand an der Maschine ohne Schutz",
+       "a": "Er sieht auf den Finger. Du siehst auf die Maschine."
+      },
+      {
+       "x": "Dass die Maschine stillsteht",
+       "a": "Die Maschine läuft ja. Genau das ist das Schlimme."
+      },
+      {
+       "x": "Nichts: Das heilt schon",
+       "a": "In der Nacht träumst du von dieser Maschine. Doch, es macht dir Sorgen."
+      }
+     ],
+     "clue": "Die Angst des Meisters: eine Hand neben der offenen Maschine"
+    },
+    {
+     "t": "Der Span muss heraus, sonst schwillt der Finger an. Er ist blass: „Nicht anfassen, das tut weh!“",
+     "q": "Was tust du?",
+     "o": [
+      {
+       "x": "Ich ziehe ihn heraus, auch wenn er schreit",
+       "a": "Er schreit laut. Das Herausziehen tut weh — aber es ist schon das Heilen."
+      },
+      {
+       "x": "Ich warte, wenn es ihm nicht wehtut",
+       "a": "Am Abend ist der Finger doppelt so dick. Jetzt tut es noch mehr weh."
+      },
+      {
+       "x": "Ich schicke ihn nach Hause",
+       "a": "Den Span hätte er mit nach Hause genommen. Du nimmst die Pinzette."
+      }
+     ],
+     "clue": "Die Angst des Lehrlings: der Schmerz, wenn man den Span herauszieht"
+    },
+    {
+     "t": "Eine Woche später greift seine Hand wieder nach dem Schutz. Er ist jung und versteht die Gefahr noch nicht.",
+     "q": "Womit hältst du ihn auf?",
+     "o": [
+      {
+       "x": "Mit dem, was er kennt: „Dann muss ich ihn wieder herausziehen!“",
+       "a": "Die Hand zuckt zurück. Noch hält ihn nur der Schmerz — aber der Finger ist heil."
+      },
+      {
+       "x": "Mit einem Vortrag über Unfallzahlen",
+       "a": "Er nickt und hört nichts. Die Hand ist wieder am Schutz."
+      },
+      {
+       "x": "Ich sage nichts: Er ist erwachsen",
+       "a": "Erwachsen ist, wer es schon verstanden hat. Er noch nicht."
+      }
+     ],
+     "clue": "Eine Warnung, die der Lehrling versteht: „Es wird wieder wehtun“"
+    },
+    {
+     "t": "Ein Jahr ist vergangen. Du fährst für einen Tag weg, er bleibt allein in der Werkstatt.",
+     "q": "Was wünschst du dir am meisten?",
+     "o": [
+      {
+       "x": "Dass er den Schutz von selbst dranlässt — und nicht aus Angst vor mir",
+       "a": "Am Abend siehst du: Er hat ihn nicht nur drangelassen, sondern auch beim Nachbarn gerichtet. Jetzt fürchtet er dasselbe wie du."
+      },
+      {
+       "x": "Dass er sich vor meiner Rückkehr fürchtet",
+       "a": "Dann geht alles nur gut, solange du da bist. Und heute bist du nicht da."
+      },
+      {
+       "x": "Dass er mit allem fertig wird",
+       "a": "Er ist fertig geworden. Aber zuerst hast du nach seinen Händen gefragt."
+      }
+     ],
+     "clue": "Der Lehrling fürchtet jetzt selbst, was der Meister fürchtete"
+    }
+   ]
+  },
+  "doctor": {
+   "role": "Du leitest eine Station und hast einen jungen Assistenten",
+   "gauge": "Gefahr",
+   "scenes": [
+    {
+     "t": "Der Assistent hat vergessen, zwischen zwei Kranken die Handschuhe zu wechseln. „Es ist doch nichts passiert“, sagt er.",
+     "q": "Was macht dir Sorgen?",
+     "o": [
+      {
+       "x": "Dass er nicht sieht, was er vom einen zum anderen tragen konnte",
+       "a": "Für ihn ist nichts passiert. Für dich ist schon fast alles passiert."
+      },
+      {
+       "x": "Dass die Kontrolle es sieht",
+       "a": "Es gibt keine Kontrolle. Die Sorge gibt es."
+      },
+      {
+       "x": "Nichts: Das hat jeder schon vergessen",
+       "a": "Du denkst an die, die es teuer bezahlt haben."
+      }
+     ],
+     "clue": "Die Angst des Arztes: unsichtbare Keime an den Händen"
+    },
+    {
+     "t": "Du nimmst ihn eine Woche von den Kranken weg. Er soll alles waschen und neu lernen. Er weint fast: „Wofür?“",
+     "q": "Was tust du?",
+     "o": [
+      {
+       "x": "Es bleibt dabei: Das ist keine Rache, das ist Heilung",
+       "a": "Es ist bitter für ihn. Aber gerade das holt die Gewohnheit aus ihm heraus."
+      },
+      {
+       "x": "Ich nehme es zurück: Er tut mir leid",
+       "a": "Morgen vergisst er es wieder, und dann muss dir ein anderer leidtun."
+      },
+      {
+       "x": "Ich werfe ihn hinaus",
+       "a": "Der Splitter bleibt in ihm, nur in einem anderen Krankenhaus."
+      }
+     ],
+     "clue": "Die Angst des Assistenten: die bittere Strafe"
+    },
+    {
+     "t": "Er ist zurück. Müdigkeit, Ende der Schicht, und die Hand geht wieder an den Handschuhen vorbei.",
+     "q": "Was sagst du?",
+     "o": [
+      {
+       "x": "„Willst du wieder eine Woche den Boden wischen?“",
+       "a": "Er zuckt zusammen und nimmt Handschuhe. Noch hütet er sich vor der Strafe — aber der Kranke ist schon sicher."
+      },
+      {
+       "x": "Ich erzähle ihm von der Welt der Mikroben",
+       "a": "Das hat er im ersten Studienjahr gehört. Ihm fallen die Augen zu."
+      },
+      {
+       "x": "Nichts: Es fällt ihm selbst ein",
+       "a": "Es ist ihm nicht eingefallen. Du reichst ihm die Handschuhe."
+      }
+     ],
+     "clue": "Eine Warnung, die der Assistent versteht: „Es gibt wieder eine Strafe“"
+    },
+    {
+     "t": "Ein Jahr später hat er allein Nachtdienst. Niemand sieht ihn.",
+     "q": "Was wünschst du dir?",
+     "o": [
+      {
+       "x": "Dass er selbst Angst hat, einem Kranken zu schaden",
+       "a": "Am Morgen erzählt die Pflegerin: „Er hat sich sogar die Hände gewaschen, als er nur eine Decke zurechtziehen wollte.“"
+      },
+      {
+       "x": "Dass er Angst vor mir hat",
+       "a": "Du bist nicht dort. Der Kranke schon."
+      },
+      {
+       "x": "Dass es keine Beschwerden gibt",
+       "a": "Keine Beschwerden hat auch, wer nichts bemerkt. Du willst mehr."
+      }
+     ],
+     "clue": "Der Assistent fürchtet jetzt selbst, was der Arzt fürchtete"
+    }
+   ]
+  },
+  "dev": {
+   "role": "Du leitest ein Team und hast einen Praktikanten",
+   "gauge": "Gefahr",
+   "scenes": [
+    {
+     "t": "Der Praktikant hat das Passwort der Datenbank in den offenen Code geschrieben. „Schon gelöscht!“, sagt er. „Keiner hat es gesehen.“",
+     "q": "Was macht dir Sorgen?",
+     "o": [
+      {
+       "x": "Dass er es nicht versteht: Das Passwort ist schon draußen, und dahinter sind Daten von Menschen",
+       "a": "Für ihn ist es vorbei. Du weißt: Es hat gerade erst angefangen."
+      },
+      {
+       "x": "Was die Leitung sagen wird",
+       "a": "Die Leitung schläft. Sie ist es nicht, die dir Sorgen macht."
+      },
+      {
+       "x": "Nichts, es ist ja gelöscht",
+       "a": "Der ganze Verlauf des Projekts erinnert sich daran. Und jemand da draußen auch."
+      }
+     ],
+     "clue": "Die Angst des Teamleiters: die offene Tür zu fremden Daten"
+    },
+    {
+     "t": "Alle Schlüssel müssen neu gemacht und der Fehler vor dem Team besprochen werden. Der Praktikant wird blass: „Nur nicht vor allen!“",
+     "q": "Was tust du?",
+     "o": [
+      {
+       "x": "Wir besprechen es vor allen, ruhig und bis zum Ende",
+       "a": "Er schämt sich fast zu Tränen. Aber genau so holt man den Fehler heraus."
+      },
+      {
+       "x": "Ich tausche die Schlüssel still aus, ohne ihn",
+       "a": "Er hat nie erfahren, was danach passiert. Also macht er es wieder."
+      },
+      {
+       "x": "Wir verschieben es, er ist schon traurig genug",
+       "a": "Während ihr verschoben habt, hat jemand an die Datenbank geklopft."
+      }
+     ],
+     "clue": "Die Angst des Praktikanten: die Scham vor dem Team"
+    },
+    {
+     "t": "Einen Monat später hat er es eilig und schreibt wieder ein Passwort direkt in den Code: „Nur vorläufig!“",
+     "q": "Was sagst du ihm?",
+     "o": [
+      {
+       "x": "„Willst du es wieder vor allen besprechen?“",
+       "a": "Er löscht die Zeile, bevor du ausgeredet hast. Noch hält ihn die Scham, aber die Tür ist zu."
+      },
+      {
+       "x": "Ich schicke ihm vierzig Seiten über Sicherheit",
+       "a": "Er setzt ein Herzchen darunter und schreibt das Passwort weiter."
+      },
+      {
+       "x": "Ich installiere ein Programm, das es verbietet",
+       "a": "Gut, aber er sucht schon, wie man es umgeht."
+      }
+     ],
+     "clue": "Eine Warnung, die der Praktikant versteht: „Du wirst dich wieder schämen“"
+    },
+    {
+     "t": "Jetzt hat er ein eigenes Projekt, und niemand prüft seinen Code.",
+     "q": "Was wünschst du dir?",
+     "o": [
+      {
+       "x": "Dass er selbst Angst um fremde Daten hat",
+       "a": "Er schreibt dir nachts: „Ich habe eine Lücke gefunden. Keiner hat sie gesehen, aber ich schlafe nicht, bis sie zu ist.“"
+      },
+      {
+       "x": "Dass er sich vor der Besprechung fürchtet",
+       "a": "Besprechungen hat er keine mehr. Ein Projekt schon."
+      },
+      {
+       "x": "Dass er mich nicht blamiert",
+       "a": "Um dich geht es nicht mehr."
+      }
+     ],
+     "clue": "Der Praktikant fürchtet jetzt selbst, was der Teamleiter fürchtete"
+    }
+   ]
+  },
+  "teacher": {
+   "role": "Du bist Lehrer",
+   "gauge": "Gefahr",
+   "scenes": [
+    {
+     "t": "Eine Schülerin hat einen Aufsatz abgeschrieben und eine Eins bekommen. „Das schadet doch keinem“, sagt sie.",
+     "q": "Was macht dir Sorgen?",
+     "o": [
+      {
+       "x": "Dass sie den Schaden nicht sieht: Sie verlernt, selbst zu denken",
+       "a": "Sie sieht auf die Eins. Du siehst auf sie."
+      },
+      {
+       "x": "Dass der Schnitt der Klasse leidet",
+       "a": "Der Schnitt ist gerade wunderbar."
+      },
+      {
+       "x": "Nichts: Alle schreiben ab",
+       "a": "Alle — vielleicht. Aber dieses Mädchen hat eine eigene Stimme, und um die tut es dir leid."
+      }
+     ],
+     "clue": "Die Angst des Lehrers: fremde Worte statt der eigenen"
+    },
+    {
+     "t": "Du bittest sie, den Aufsatz selbst zu schreiben, ohne die Eins, nach dem Unterricht. Sie weint: „Lieber eine Fünf!“",
+     "q": "Was tust du?",
+     "o": [
+      {
+       "x": "Ich bleibe bei ihr, aber schreiben muss sie",
+       "a": "Die ersten Zeilen kommen mit Tränen. So geht das Fremde heraus — mit Schmerz."
+      },
+      {
+       "x": "Ich gebe ihr die Fünf, und fertig",
+       "a": "Mit der Fünf geht sie so, wie sie gekommen ist."
+      },
+      {
+       "x": "Ich verzeihe ihr: Sie hat es verstanden",
+       "a": "Verstanden hat sie, dass Tränen helfen."
+      }
+     ],
+     "clue": "Die Angst der Schülerin: mühsam neu schreiben"
+    },
+    {
+     "t": "Einen Monat später — ein neuer Aufsatz. Sie hat schon einen fremden geöffnet.",
+     "q": "Was sagst du?",
+     "o": [
+      {
+       "x": "„Bleiben wir wieder nach dem Unterricht?“",
+       "a": "Der Bildschirm wird dunkel. Noch hält sie nur das. Aber die Zeilen sind schon ihre eigenen."
+      },
+      {
+       "x": "Ich erkläre ihr, was eine Persönlichkeit ist",
+       "a": "Sie hört höflich zu, und der Finger liegt auf „Kopieren“."
+      },
+      {
+       "x": "Nichts, sie soll selbst entscheiden",
+       "a": "Zum Entscheiden fehlt ihr noch etwas. Dafür bist du da."
+      }
+     ],
+     "clue": "Eine Warnung, die sie versteht: „Wieder alles neu schreiben“"
+    },
+    {
+     "t": "Die Schule ist vorbei. Sie schreibt ihren ersten Artikel, und niemand erfährt es, wenn sie Fremdes nimmt.",
+     "q": "Was wünschst du dir?",
+     "o": [
+      {
+       "x": "Dass sie selbst Angst hat, ihre Stimme zu verlieren",
+       "a": "Ein Brief kommt: „Ein Satz klang wie von jemand anderem. Ich habe ihn gestrichen. Er hätte Sie gestört, und mich auch.“"
+      },
+      {
+       "x": "Dass sie sich erinnert, wie ich schimpfe",
+       "a": "Sie erinnert sich. Aber sie schreibt nicht mehr für dich."
+      },
+      {
+       "x": "Dass der Artikel gedruckt wird",
+       "a": "Er wird gedruckt. Aber nicht darum bist du nach dem Unterricht geblieben."
+      }
+     ],
+     "clue": "Die Schülerin fürchtet jetzt selbst, was der Lehrer fürchtete"
+    }
+   ]
+  },
+  "business": {
+   "role": "Du führst einen Laden, und dein Sohn hilft dir",
+   "gauge": "Gefahr",
+   "scenes": [
+    {
+     "t": "Der Sohn hat die Schuld eines Kunden nicht aufgeschrieben und ihm dann eine Summe nach Gefühl genannt. „Das sind doch nur Cents!“, lacht er.",
+     "q": "Was macht dir Sorgen?",
+     "o": [
+      {
+       "x": "Dass er den Schaden nicht sieht: So kommt die Unwahrheit in den Laden",
+       "a": "Für ihn sind es Cents. Für dich ist es der erste Riss."
+      },
+      {
+       "x": "Dass wir Geld verloren haben",
+       "a": "Du hast nachgerechnet: Ihr habt sogar gewonnen. Das macht es nur schlimmer."
+      },
+      {
+       "x": "Nichts: Er ist noch jung",
+       "a": "Gerade solange er jung ist, kann man es noch herausholen."
+      }
+     ],
+     "clue": "Die Angst im Laden: Unwahrheit, die ins Geschäft gekommen ist"
+    },
+    {
+     "t": "Du schickst ihn zum Kunden: Er soll sich entschuldigen und das Zuviel zurückgeben. Er wird rot: „Bitte, nur das nicht!“",
+     "q": "Was tust du?",
+     "o": [
+      {
+       "x": "Du gehst. Ich warte an der Tür",
+       "a": "Er kam hochrot heraus. Es tut weh. Aber gerade wurde der Splitter aus ihm gezogen."
+      },
+      {
+       "x": "Ich gehe für ihn: Warum soll er sich schämen",
+       "a": "Das Geld ist zurück. Der Splitter ist noch da."
+      },
+      {
+       "x": "Ich ziehe es vom Taschengeld ab",
+       "a": "Er hat bezahlt und beschlossen, dass Unwahrheit eben Geld kostet."
+      }
+     ],
+     "clue": "Die Angst des Sohnes: hingehen und sich entschuldigen"
+    },
+    {
+     "t": "Eine Woche später will er die Summe wieder „ungefähr“ nennen.",
+     "q": "Was sagst du?",
+     "o": [
+      {
+       "x": "„Willst du dich wieder entschuldigen gehen?“",
+       "a": "Er verzieht das Gesicht und schlägt das Heft auf. Noch hält ihn die Scham — aber die Summe stimmt."
+      },
+      {
+       "x": "Ich erzähle, wie wichtig ein guter Name ist",
+       "a": "„Mhm“, sagt er. Das Heft ist zu."
+      },
+      {
+       "x": "Ich schreibe es für ihn auf",
+       "a": "Es ist aufgeschrieben. Bei dir, nicht bei ihm."
+      }
+     ],
+     "clue": "Eine Warnung, die der Sohn versteht: „Du wirst dich wieder schämen“"
+    },
+    {
+     "t": "Jetzt hat er einen eigenen Laden in einer anderen Stadt. Du siehst keinen einzigen seiner Einträge.",
+     "q": "Was wünschst du dir?",
+     "o": [
+      {
+       "x": "Dass er selbst Angst vor der Unwahrheit hat",
+       "a": "Ein Reisender erzählt dir: „Ihr Sohn ist mir bis zum Bahnhof nachgelaufen. Ich hatte einen Cent zu viel bezahlt.“"
+      },
+      {
+       "x": "Dass er fürchtet, ich könnte kommen",
+       "a": "Du kommst einmal im Jahr. An den anderen Tagen ist er allein."
+      },
+      {
+       "x": "Dass das Geschäft läuft",
+       "a": "Es läuft. Aber stolz erzählst du von jenem Cent."
+      }
+     ],
+     "clue": "Der Sohn fürchtet jetzt selbst, was du gefürchtet hast"
+    }
+   ]
+  },
+  "home": {
+   "role": "Du hast einen kleinen Sohn",
+   "gauge": "Gefahr",
+   "scenes": [
+    {
+     "t": "Er hat mit Streichhölzern gespielt. Ein Funke fiel auf den Teppich, du warst rechtzeitig da. Der Sohn lacht: „Wie ein Feuerwerk!“",
+     "q": "Was macht dir Sorgen?",
+     "o": [
+      {
+       "x": "Dass er die Gefahr nicht sieht: Das ganze Haus hätte gebrannt",
+       "a": "Er sieht auf den schwarzen Fleck. Du siehst auf sein Bett daneben."
+      },
+      {
+       "x": "Dass der Teppich verdorben ist",
+       "a": "An den Teppich hast du erst nach einer Woche gedacht."
+      },
+      {
+       "x": "Nichts: Es ist ja gut gegangen",
+       "a": "In der Nacht stehst du dreimal auf, um zu sehen, ob er schläft."
+      }
+     ],
+     "clue": "Die Angst der Eltern: ein Brand, den er nicht sieht"
+    },
+    {
+     "t": "An seinem Finger ist eine Blase. Man muss sie versorgen, und er versteckt die Hand: „Nein! Das brennt!“",
+     "q": "Was tust du?",
+     "o": [
+      {
+       "x": "Ich versorge sie, auch wenn er weint",
+       "a": "Er weint durch das ganze Haus. Es brennt — aber es ist schon das Heilen."
+      },
+      {
+       "x": "Ich will das Kind nicht quälen",
+       "a": "Am Abend ist der Finger rot. Jetzt brennt es noch mehr."
+      },
+      {
+       "x": "Ich gebe ihm ein Bonbon und lenke ihn ab",
+       "a": "Das Bonbon ist gegessen, die Hand ist noch immer hinter dem Rücken."
+      }
+     ],
+     "clue": "Die Angst des Kindes: Es wird brennen"
+    },
+    {
+     "t": "Am nächsten Tag sieht er wieder auf die Schachtel. Von einem Brand versteht er noch nichts.",
+     "q": "Was sagst du?",
+     "o": [
+      {
+       "x": "„Weißt du noch, wie es gebrannt hat? Das kommt wieder!“",
+       "a": "Er zieht die Hand zurück. Noch fürchtet er nur das — und das Haus ist heil."
+      },
+      {
+       "x": "Ich erkläre ihm, wie sich Feuer ausbreitet",
+       "a": "Er hört begeistert zu: noch spannender als ein Feuerwerk!"
+      },
+      {
+       "x": "Ich verstecke einfach die Streichhölzer",
+       "a": "Versteckt. Aber auf der Welt gibt es noch andere."
+      }
+     ],
+     "clue": "Eine Warnung, die das Kind versteht: „Es wird wieder brennen“"
+    },
+    {
+     "t": "Er ist neun. Zum ersten Mal bleibt er mit der kleinen Schwester allein zu Hause.",
+     "q": "Was wünschst du dir?",
+     "o": [
+      {
+       "x": "Dass er selbst versteht, was Feuer im Haus bedeutet",
+       "a": "Du kommst zurück. Er hat den Herd geprüft und die Streichhölzer höher gelegt: „Sie ist doch klein. Sie versteht das nicht.“"
+      },
+      {
+       "x": "Dass er fürchtet, ich könnte böse werden",
+       "a": "Du kommst in zwei Stunden. Dem Feuer reicht eine Minute."
+      },
+      {
+       "x": "Dass das Geschirr gespült ist",
+       "a": "Das Geschirr kann warten. Du rufst an und fragst nach dem Herd."
+      }
+     ],
+     "clue": "Der Sohn fürchtet jetzt selbst, was die Eltern fürchteten"
+    }
+   ]
+  }
+ }
+}

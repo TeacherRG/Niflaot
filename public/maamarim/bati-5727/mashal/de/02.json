@@ -1,0 +1,42 @@
+{
+ "day": 2,
+ "idea": "Ein Schatz ist, was vor jedem Auge verborgen ist. Man öffnet ihn nur, um einen Krieg zu gewinnen.",
+ "mashal": {
+  "he": "דכשם שהאוצר ה\"ה סתום ונעלם מעין כל רואה, כן בחינת העצמות הרי סתום ונעלם",
+  "tr": "„Wie eine Schatzkammer verschlossen und vor jedem Auge verborgen ist, so ist auch die Stufe des Wesens verschlossen und verborgen“",
+  "text": "„Schatzkammer“ nennt das Kapitel das, was gar nicht Offenbarung ist: das Wesen des Lichts. Der Schatz des Königs ist von Generation zu Generation versiegelt: Niemand sieht ihn. Man öffnet ihn nur, um den zu besiegen, der sich gegen den König stellt.",
+  "part": 5
+ },
+ "pairs": [
+  {
+   "m": "Der Schatz, der vor jedem Auge verschlossen ist",
+   "n": "„Er“ — das Wesen des Lichts: keine Offenbarung, verborgen in Seinem Wesen"
+  },
+  {
+   "m": "Schätze öffnet man nur für den Sieg im Krieg",
+   "n": "Die Höchste Schatzkammer wird nur geöffnet und herabgebracht, um den Gegner zu besiegen"
+  },
+  {
+   "m": "Der Gegner, gegen den der Krieg geht",
+   "n": "„Die Erstgeborenen Ägyptens“ — Kraft und Macht der Klipa. Ägypten (Mizrajim) — Engen und Grenzen"
+  },
+  {
+   "m": "Der Wille zu siegen: im Wesen der Seele, tiefer als die offenbaren Kräfte",
+   "n": "Die Wurzel von Nezach (Sieg) liegt in der Innerlichkeit von Keter"
+  }
+ ],
+ "break": {
+  "kind": "limit",
+  "right": "Den Schatz eines Königs kann man öffnen und ansehen. Vom Wesen heißt es: Kein Gedanke kann es erfassen.",
+  "wrong": [
+   "Den Schatz des Königs öffnet man selten, die Höchste Schatzkammer aber ist immer und für alle offen.",
+   "Im Gleichnis gibt man den Schatz für den Sieg her, Oben aber bringt man ihn niemals herab."
+  ],
+  "why": "Das Gleichnis sagt: vor allen verborgen. Das Kapitel fügt hinzu, was im Gleichnis fehlt: Das Wesen ist so verschlossen und verborgen, dass kein Gedanke es erfasst — „kein Auge hat es gesehen“.",
+  "he": "סתום ונעלם ולית מחשבה תפיסא בי' כלל",
+  "tr": "„Verschlossen und verborgen, und kein Gedanke kann es erfassen“",
+  "part": 5
+ },
+ "life": "Eine schwere Minute ist der „Krieg“, für den man den Schatz öffnet. Stehst du gegen deine eigenen „Engen“ — Gewohnheit, Angst, Faulheit? Für diesen Sieg, sagt das Kapitel, bekommst du, was man in ruhigen Zeiten nicht bekommt.",
+ "pro": {}
+}

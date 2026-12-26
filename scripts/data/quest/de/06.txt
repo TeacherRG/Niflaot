@@ -1,0 +1,151 @@
+# map 3 0 1 2
+@ engineer | Du bist Ingenieur und hast noch kein Projekt | Unklarheit
+Du gehst am Fluss entlang. Es gibt noch keine Brücke, keinen Platz für sie, niemand hat um sie gebeten. Aber in dir ist es schon hell, weil sie möglich ist.
+? Wo ist diese Brücke jetzt?
++ Nur in mir. Draußen gibt es über sie noch nichts zu sagen || Keine Länge, keine Pfeiler, kein Ufer. Es gibt dich — und nichts, was von dir getrennt wäre.
+- Hier, an diesem Ufer || Am Ufer wächst Gras. Kein einziger Pflock.
+- Nirgends: Ohne Zeichnung gibt es nichts || Aber warum lächelst du dann?
+* Vor allem: Die Idee ist noch ganz in mir
+Du setzt dich an den Tisch. Im Kopf sind gleich hundert Brücken — und keine passt aufs Papier.
+? Was tust du zuerst?
++ Ich lege alle hundert weg. Ein leeres Blatt || Es wird dunkel und still. Es scheint, als hättest du alles verloren. In Wahrheit ist Platz entstanden.
+- Ich zeichne alle hundert auf einmal || Auf dem Blatt ist ein schwarzer Fleck. Eine Brücke findet man darin nicht.
+- Ich warte, bis sich eine von selbst zeigt || Am Abend sind es schon zweihundert.
+* Zuerst Dunkelheit: Ich räume alles weg, damit Platz entsteht
+Das Blatt ist leer. Du ziehst eine Linie — von Ufer zu Ufer.
+? Was ist das?
++ Das Erste, was nach der Dunkelheit zu sehen ist || Ein dünner Strich. Aber jetzt gibt es einen Anfang.
+- Schon eine fertige Brücke || Über diesen Strich kommt nicht einmal eine Katze. Aber es gibt ihn.
+- Nichts: nur ein Strich || Du siehst ihn an und weißt, wo die Pfeiler stehen werden.
+* Die erste Linie: Licht nach der Dunkelheit
+Ein Kollege blättert in der Mappe und fragt: „Dieser erste Strich — ist das noch dein Traum oder schon das Projekt?“
+? Was antwortest du?
++ Schon das Projekt. Der Traum war vor dem leeren Blatt || Du heftest den Strich als Nummer eins in die Mappe. Alles nach dem leeren Blatt gehört hierher.
+- Noch der Traum: Er ist so dünn || Aber er hat schon eine Länge. Der Traum hatte keine.
+- Weder noch || Die Mappe ist offen, du musst entscheiden. Du denkst an das leere Blatt — und verstehst, wo die Grenze ist.
+* Schon der erste Strich gehört zum Projekt
+@ doctor | Du bist Arzt und möchtest eine Klinik bauen | Unklarheit
+Es gibt sie noch nicht, nicht einmal in Gedanken an Wände. Du möchtest einfach, dass es den Menschen gut geht, und davon wird es dir selbst hell.
+? Wo ist diese Klinik jetzt?
++ Nur in mir: Es gibt noch niemanden und nichts, worüber man reden könnte || Keine Zimmer, kein Schild. Es gibt dich — und nichts, was von dir getrennt wäre.
+- Auf dem freien Platz hinter dem Park || Dort wird Ball gespielt. Der Platz weiß noch von nichts.
+- Nirgends || Warum kannst du dann nicht einschlafen?
+* Vor allem: Die Idee ist noch ganz in mir
+Du denkst ernsthaft nach. Du möchtest alle behandeln, alles, sofort.
+? Was tust du zuerst?
++ Ich schiebe dieses „alles“ weg und bleibe vor einem leeren Blatt || Als wäre innen das Licht aus. Aber in diesem Dunkel kann nun etwas Einzelnes erscheinen.
+- Ich schreibe alles auf, der Reihe nach || Vierzig Abteilungen auf der ersten Seite. Keine davon kann man bauen.
+- Ich lasse alle Grenzen weg || Ohne Grenzen gibt es nicht einmal eine Tür.
+* Zuerst Dunkelheit: Ich räume alles weg, damit Platz entsteht
+Du schreibst die erste Zeile: „Hier werden Kinder behandelt.“
+? Was ist das?
++ Das Erste, was nach der Dunkelheit zu sehen ist || Eine Zeile, und doch hört man darin schon jemanden durch den Flur trippeln.
+- Schon die Klinik || In diese Zeile kann man keinen Kranken legen. Aber es gibt sie schon.
+- Worte || Daraus wird morgen ein Grundriss.
+* Die erste Zeile: Licht nach der Dunkelheit
+Der Architekt fragt: „Die erste Zeile — ist das noch vor dem Projekt?“
+? Was antwortest du?
++ Nein, mit ihr beginnt das Projekt. Davor war das, was vor dem leeren Blatt war || Die Zeile wird Punkt eins.
+- Ja, das ist noch reiner Traum || Aber der Traum handelte von allen, und die Zeile handelt schon von Kindern.
+- Ist doch egal || In der Mappe ist es nicht egal: was man einheftet und was in dir geblieben ist.
+* Schon die erste Zeile gehört zum Projekt
+@ dev | Du programmierst und hast gerade Urlaub | Unklarheit
+Keine Aufgabe, kein Auftrag. Aber plötzlich freust du dich: Man könnte etwas Gutes machen.
+? Wo ist dieses Programm jetzt?
++ Nur in mir. Für andere gibt es das noch nicht || Kein Name, keine Datei. Es gibt dich — und nichts, was von dir getrennt wäre.
+- In der Cloud || Die Cloud ist leer, du hast nachgesehen.
+- Nirgends || Aber du vergisst schon zum dritten Mal deinen Tee.
+* Vor allem: Die Idee ist noch ganz in mir
+Du klappst den Laptop auf. Im Kopf ist alles zugleich: Mail, Karte, Spiel, Assistent.
+? Was tust du zuerst?
++ Ich schließe alles. Ein leerer Bildschirm || Schwarz, der Cursor blinkt. Es scheint, als wäre die Idee weg. Nein — sie hat Platz bekommen.
+- Ich lege für jede Idee Dateien an || Zweihundert Dateien, alle leer.
+- Ich fange mit allem auf einmal an || Ein Programm, das alles kann, startet nicht.
+* Zuerst Dunkelheit: Ich räume alles weg, damit Platz entsteht
+Du schreibst die erste Zeile.
+? Was ist das?
++ Das Erste, was nach der Dunkelheit zu sehen ist || Eine Zeile. Sie zeigt ein Wort: „Hallo“.
+- Schon ein Programm, man kann es zeigen || Ein Freund schaut: „Das ist alles?“ Das ist alles. Aber es ist ein Anfang.
+- Eine Kleinigkeit || Mit ihr beginnt jede der nächsten zehntausend.
+* Die erste Zeile: Licht nach der Dunkelheit
+Du legst den Verlauf der Änderungen an. Womit beginnt er?
+? Wie entscheidest du?
++ Mit dieser ersten Zeile. Was vor dem leeren Bildschirm war, kommt nicht hinein || Änderung Nummer eins. Und deine Freude im Urlaub steht nirgends.
+- Mit meiner Freude im Urlaub || Freude hat keine Zeilennummer.
+- Mit der zweiten: Die erste war noch nicht ernst gemeint || Aber ohne die erste läuft die zweite nicht.
+* Schon die erste Zeile gehört zum Programm
+@ teacher | Du unterrichtest, und der September ist noch weit | Unklarheit
+Es gibt noch keine Klasse, du hast die Kinder nicht gesehen. Aber innen ist es schon warm: Du möchtest ihnen etwas beibringen.
+? Wo ist deine Stunde jetzt?
++ Nur in mir: Es ist noch niemand da, dem ich sie erzählen könnte || Kein Thema, keine Tafel. Es gibt dich — und nichts, was von dir getrennt wäre.
+- Im Lehrbuch || Das Lehrbuch ist zu. Das ist nicht deine Stunde.
+- Nirgends || Warum redest du dann mit dir selbst?
+* Vor allem: Die Idee ist noch ganz in mir
+Du beginnst mit der Vorbereitung. Am liebsten würdest du alles auf einmal erzählen, was du liebst.
+? Was tust du zuerst?
++ Ich werde still und räume das alles weg. Eine leere Tafel || Es ist zum Weinen schade. Und still. Aber jetzt ist auf der Tafel Platz für ein Kind.
+- Ich plane eine Stunde für sieben Stunden || Nach zwanzig Minuten sind in deiner Vorstellung alle eingeschlafen.
+- Ich trage vor, was mir einfällt || Dir fällt alles zugleich ein, und keiner hört etwas.
+* Zuerst Dunkelheit: Ich räume alles weg, damit Platz entsteht
+Du schreibst ein einziges Wort an die Tafel.
+? Was ist das?
++ Das Erste, was nach der Dunkelheit zu sehen ist || Ein Wort. Aber gleich wird sich jemand melden und fragen, was es bedeutet.
+- Die ganze Stunde || Die Stunde kommt noch. Aber sie hat schon begonnen.
+- Nur Kreide || Die Kreide fällt ab, das Wort bleibt im Kopf.
+* Das erste Wort: Licht nach der Dunkelheit
+Du füllst den Plan der Stunde aus.
+? Wo trägst du dieses erste Wort ein?
++ In die Stunde, als Punkt eins. Vor der Stunde war das, was vor der leeren Tafel war || Der Plan beginnt. Was davor war, passt in keine Kästchen.
+- Nirgends: Das ist noch Vorbereitung || Aber die Kinder werden es schon sehen. Also gehört es zur Stunde.
+- Unter „Inspiration“ || So einen Abschnitt gibt es nicht, und das ist kein Zufall.
+* Schon das erste Wort gehört zur Stunde
+@ business | Du hast dein Geschäft noch nicht eröffnet | Unklarheit
+Morgen, Kaffee, keine Pläne. Und plötzlich Freude: Du könntest den Menschen mit deiner Arbeit Gutes tun.
+? Wo ist dieses Geschäft jetzt?
++ Nur in mir: kein Name, keine Adresse || Es gibt dich — und nichts, was von dir getrennt wäre.
+- In den freien Räumen an der Ecke || An der Ecke zieht eine Apotheke ein.
+- Nirgends || Der Kaffee ist kalt, und du lächelst immer noch.
+* Vor allem: Die Idee ist noch ganz in mir
+Du nimmst einen Block. Du möchtest alles zugleich: Café, Werkstatt, Schule, Lieferdienst.
+? Was tust du zuerst?
++ Ich streiche „alles“ durch und schlage eine leere Seite auf || Leer, fast ein wenig unheimlich. Aber auf einer vollen Seite kann man nichts bauen.
+- Ich fange mit allem auf einmal an || Das Geld hat für vier Schilder gereicht.
+- Ich lasse die Ideen eine Weile liegen || Sie haben gelegen, und es sind mehr geworden.
+* Zuerst Dunkelheit: Ich räume alles weg, damit Platz entsteht
+Auf die leere Seite schreibst du: „Brot“.
+? Was ist das?
++ Das Erste, was nach der Dunkelheit zu sehen ist || Ein Wort. Es duftet noch nicht, aber du riechst es schon.
+- Ein fertiges Geschäft || Ein Wort kann man nicht essen. Aber daraus wird eine Bäckerei.
+- Etwas ganz Gewöhnliches || Versuch einmal, einen Tag ohne es auszukommen.
+* Das erste Wort: Licht nach der Dunkelheit
+Der Buchhalter fragt: „Ab welchem Tag gilt das Geschäft als begonnen?“
+? Was antwortest du?
++ Ab diesem Wort. Was vor der leeren Seite war, kann man nicht verbuchen || Der erste Eintrag: „Brot“. Die Freude beim Kaffee steht in keiner Buchhaltung.
+- Ab jenem Morgen beim Kaffee || Was trage ich als Ausgabe ein? Was als Einnahme? Der Buchhalter wartet.
+- Ab dem ersten Gewinn || Aber das Mehl kaufst du vorher.
+* Schon das erste Wort gehört zum Geschäft
+@ home | Du denkst erst an dein künftiges Zuhause | Unklarheit
+Kein Grundstück, keine Schlüssel. Aber dir ist schon gut: Du möchtest, dass jemand es warm hat.
+? Wo ist dieses Zuhause jetzt?
++ Nur in mir: Es gibt noch nichts zu zeigen || Kein Fenster, kein Dach. Es gibt dich — und nichts, was von dir getrennt wäre.
+- An der Adresse aus der Anzeige || Dort hängen fremde Vorhänge.
+- Nirgends || Aber du weißt schon, dass man die Tür dort nicht abschließt.
+* Vor allem: Die Idee ist noch ganz in mir
+Du bist eingezogen. Die Zimmer sind vollgestellt: Alles, was du je gemocht hast, ist mitgekommen.
+? Was tust du zuerst?
++ Ich räume alles hinaus. Ein leeres Zimmer || Es hallt und ist dunkel. Es scheint, als gäbe es kein Zuhause mehr. Nein — es hat Platz bekommen.
+- Ich stelle alles auf, wie es ist || Um zum Fenster zu kommen, muss man über den Schrank klettern.
+- Ich kaufe noch einen Schrank || In den neuen Schrank hat das alte Durcheinander gepasst.
+* Zuerst Dunkelheit: Ich räume alles weg, damit Platz entsteht
+Du stellst eine einzige Lampe mitten in das leere Zimmer und machst sie an.
+? Was ist das?
++ Das Erste, was nach der Dunkelheit zu sehen ist || Ein Lichtkreis auf dem Boden. Ganz sicher setzt sich jemand hinein.
+- Schon ein fertiges Zuhause || Man kann nirgends sitzen. Aber gehen möchte man auch nicht mehr.
+- Nur eine Lampe || Die Nachbarin hat das Licht gesehen und schaut herein.
+* Die erste Lampe: Licht nach der Dunkelheit
+Viele Jahre später fragen die Kinder: „Womit hat unser Zuhause angefangen?“
+? Was antwortest du?
++ Mit jener Lampe. Und vor dem leeren Zimmer war nicht das Zuhause, sondern etwas, das man nicht erzählen kann || Sie wollen die Lampe sehen. Über das andere lächelst du nur.
+- Mit meinem Traum || „Welche Farbe hatte er denn?“, fragt der Jüngste. Du weißt es nicht.
+- Mit dem Sofa || Das Sofa kam am Donnerstag, und in die Lampe hast du dich am Dienstag verliebt.
+* Schon die erste Lampe gehört zum Zuhause

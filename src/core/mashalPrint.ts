@@ -64,9 +64,10 @@ export const paperLetter = (k: number, ui: string): string => (LETTERS[ui] ?? 'A
 /**
  * Размеры набора листа, пт, от крупного к мелкому: страница берёт самый крупный, при котором лист дня помещается на одну
  * страницу A4 (меряет в браузере — MashalPrint.tsx). Крупнее 11,4 пт лист не набирается: короткий день не должен
- * выглядеть плакатом; мельче 8,8 пт — тоже: такой лист уже трудно читать, пусть лучше займёт вторую страницу.
+ * выглядеть плакатом; мельче 8,4 пт — тоже: такой лист уже трудно читать, пусть лучше займёт вторую страницу. (Русские листы — от 8,8 пт; немецкий
+ * текст длиннее, ему нужны 8,4–8,7 пт на нескольких днях.)
  */
-export const PAPER_SIZES: readonly number[] = Array.from({ length: 27 }, (_, k) => Math.round(114 - k) / 10);
+export const PAPER_SIZES: readonly number[] = Array.from({ length: 31 }, (_, k) => Math.round(114 - k) / 10);
 
 /** имя файла PDF: латиница, без пробелов */
 export const paperFile = (maamarId: string, day: number | null, pro: string) => `niflaot-mashal-${maamarId}-${day === null ? 'all' : `day-${String(day).padStart(2, '0')}`}-${pro}.pdf`;

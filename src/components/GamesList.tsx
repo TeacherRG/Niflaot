@@ -5,7 +5,7 @@ import { chanukahNow } from '../core/chanukah';
 import { gameStreak, STREAK_GAMES, type GameStreak } from '../core/gameStreak';
 
 import { LESSONS, PARSHIOT, weekParsha } from '../lessons';
-import { MAAMARIM } from '../maamarim';
+import { MAAMARIM, mashalIn } from '../maamarim';
 import { useMode } from '../core/mode';
 import { useHebrewLevel } from '../core/hebrewLevel';
 import type { GameHebrew } from './GameKit';
@@ -79,7 +79,7 @@ export function useGames(): GameItem[] {
     { href: '#/ladder', name: t('wl.title'), he: 'סֻלַּם מִלִּים', icon: '🪜', sub: t(wl.today ? (wl.won ? 'home.wlWon' : 'home.wlLost') : 'home.wlNew'), done: wl.today, menorah: null, need: 'reads' },
     { href: '#/melt', name: t('ml.title'), he: 'בְּעַל פֶּה', icon: '📜', sub: ml.due ? t('home.mlDue', { n: ml.due }) : ml.learned ? t('home.mlDone', { n: ml.learned }) : t('home.mlNew'), done: ml.today && !ml.due, menorah: null, need: 'letters' },
     { href: '#/chain', name: t('ch.title'), he: 'שַׁרְשֶׁרֶת', icon: '🔗', sub: chn.due ? t('home.chDue', { n: chn.due }) : chn.learned ? t('home.chDone', { n: chn.learned }) : t('home.chNew'), done: chn.today && !chn.due, menorah: null, need: 'letters' },
-    ...(pmMaamar && pm && mode === 'adults' && locale === 'ru'
+    ...(pmMaamar && pm && mode === 'adults' && mashalIn(locale)
       ? [{ href: `#/mashal/${pmMaamar.id}/${pm.next ?? pmDays[pmDays.length - 1]}`, name: t('pm.tileName'), he: 'מָשָׁל', icon: '💼', sub: pmSub, done: pm.today || pm.next === null, menorah: null, need: 'none' as GameHebrew }]
       : []),
     ...(memoLesson && memoParsha

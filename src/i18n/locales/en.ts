@@ -440,7 +440,7 @@ const en: Messages = {
   'pm.done': "The day’s parable is complete",
   'pm.nextDay': "Next — day {n}",
   'pm.read': "Read the chapter",
-  'pm.ruOnly': "The parables are in Russian only for now.",
+  'pm.ruOnly': "For now the stories are in Russian and German.",
   'pm.none': "The parable for this day is being prepared.",
   'pm.noneGo': "Open the parable of day {n}",
   'pm.loading': "Loading the parable…",

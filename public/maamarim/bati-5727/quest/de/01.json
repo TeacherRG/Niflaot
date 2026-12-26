@@ -1,0 +1,388 @@
+{
+ "day": 1,
+ "map": [
+  0,
+  1,
+  2
+ ],
+ "pro": {
+  "engineer": {
+   "role": "Du übernimmst die Technik einer alten Fabrik",
+   "gauge": "Leere",
+   "scenes": [
+    {
+     "t": "Man führt dich durch die Halle. Die Maschinen laufen, aber die Leute schweigen und schauen zu Boden. In der Ecke steht unter einer Plane ein Schreibtisch. „Der Tisch des Gründers“, sagt der Meister. „Er saß hier, in der Halle. Jetzt ist sein Büro im siebten Stock, und er kommt nicht mehr herunter.“",
+     "q": "Wonach fragst du?",
+     "o": [
+      {
+       "x": "Warum stand der Tisch gerade hier?",
+       "a": "„Er sagte: Die Fabrik, das ist die Halle. Die Büros habe ich erst danach gebaut.“ Du ziehst die Plane weg und wischst den Staub ab."
+      },
+      {
+       "x": "Kann der Tisch weg? Er steht im Weg",
+       "a": "Der Meister fasst wortlos mit an. Der Tisch rührt sich nicht: Er ist am Boden festgeschraubt. Er sollte für immer hier stehen."
+      },
+      {
+       "x": "Wann darf ich in den siebten Stock?",
+       "a": "„Da wollen alle hin“, seufzt der Meister. „Und er wollte hierher.“ Du gehst zum Tisch zurück."
+      }
+     ],
+     "clue": "Die Halle: Hier war sein erster Platz"
+    },
+    {
+     "t": "Du blätterst in alten Heften. Zuerst verheimlichten die Arbeiter Ausschuss — und er zog in den ersten Stock. Dann fälschten sie einen Bericht — in den zweiten. Streit, Betrug, Diebstahl … Der siebte Stock.",
+     "q": "Was schreibst du auf?",
+     "o": [
+      {
+       "x": "Er ist nicht von selbst gegangen. Unsere Taten haben ihn hinaufgetrieben, Stock für Stock",
+       "a": "Der Satz ist kurz. Der Meister liest über deine Schulter mit und sieht dir zum ersten Mal in die Augen."
+      },
+      {
+       "x": "Ein großer Chef sitzt nun einmal oben",
+       "a": "Der Meister schüttelt den Kopf: „Den Aufzug hat er abstellen lassen. Jeden Stock ist er zu Fuß gegangen und hat sich umgedreht.“"
+      },
+      {
+       "x": "Die Fabrik war ihm egal geworden",
+       "a": "Am Ende des Heftes steht in seiner Handschrift: „Jeden Morgen schaue ich vom Fenster auf die Halle.“ Du streichst deinen Satz."
+      }
+     ],
+     "clue": "Jeder Fehltritt trieb ihn einen Stock höher"
+    },
+    {
+     "t": "Du möchtest, dass er zurückkommt. Bis zu ihm sind es sieben Stockwerke.",
+     "q": "Wie machst du das?",
+     "o": [
+      {
+       "x": "In der Halle anfangen: heute ehrlich den Ausschuss zeigen, morgen das Nächste",
+       "a": "In dieser Woche kam er einen Stock tiefer. Dann noch einen. Im siebten Monat rückt der Meister einen Stuhl an den Tisch — und jemand setzt sich."
+      },
+      {
+       "x": "Zu ihm hinaufgehen und ihn überreden",
+       "a": "Er hört zu und nickt zum Fenster: „Habe ich denn einen Platz, an den ich zurückkann?“ Du gehst hinunter und bereitest ihn vor."
+      },
+      {
+       "x": "Sein Bild in die Halle hängen",
+       "a": "Das Bild hängt, der Tisch bleibt leer. Ein Bild ist keine Rückkehr."
+      }
+     ],
+     "clue": "Sieben Stockwerke hinunter — und er ist wieder in der Halle"
+    }
+   ]
+  },
+  "doctor": {
+   "role": "Du beginnst als Arzt in einem alten Krankenhaus",
+   "gauge": "Leere",
+   "scenes": [
+    {
+     "t": "Im ersten Krankenzimmer steht am Fenster ein Sessel. Niemand setzt sich hinein. „Der Sessel des Professors“, sagt die Schwester. „Er hat das Krankenhaus gegründet und saß hier, bei den Kranken. Jetzt ist er im siebten Stock und kommt nicht mehr her.“",
+     "q": "Wonach fragst du?",
+     "o": [
+      {
+       "x": "Warum saß er gerade hier?",
+       "a": "„Er sagte: Das Krankenhaus ist dieses Zimmer, alles andere wurde angebaut.“ Du stellst frisches Wasser neben den Sessel."
+      },
+      {
+       "x": "Passt dort noch ein Bett hin?",
+       "a": "Die Schwester stellt sich vor den Sessel. Ein Kranker an der Wand sagt: „Lassen Sie ihn stehen. Er hat es versprochen.“"
+      },
+      {
+       "x": "Wie bekomme ich bei ihm einen Termin?",
+       "a": "„Alle gehen hinauf“, antwortet die Schwester. „Aber gewartet wird hier auf ihn.“"
+      }
+     ],
+     "clue": "Das Krankenzimmer: Hier war sein erster Platz"
+    },
+    {
+     "t": "Die Oberschwester erzählt. Jemand schrie einen Kranken an — und der Professor zog einen Stock höher. Jemand nahm Geld. Jemand belog die Angehörigen. So ging es Mal für Mal bis in den siebten Stock.",
+     "q": "Wie verstehst du das?",
+     "o": [
+      {
+       "x": "Wir selbst haben ihn entfernt, Schritt für Schritt",
+       "a": "Die Oberschwester nickt: „Sieben Mal. Ich habe mitgezählt.“"
+      },
+      {
+       "x": "Er ist alt, die Kranken strengen ihn an",
+       "a": "„Anstrengen?“ Sie lächelt. „Er fragt jede Nacht, wie das erste Zimmer geschlafen hat.“"
+      },
+      {
+       "x": "Oben arbeitet es sich einfach bequemer",
+       "a": "Oben ist es leer und still. Kein einziger Kranker. Nein, bequem ist nicht der Grund."
+      }
+     ],
+     "clue": "Jede Schuld von uns trieb ihn einen Stock höher"
+    },
+    {
+     "t": "Du möchtest ihn wieder in diesem Sessel sehen.",
+     "q": "Womit fängst du an?",
+     "o": [
+      {
+       "x": "Mit dem Zimmer: jenen Kranken um Verzeihung bitten, dann das Nächste gutmachen",
+       "a": "Eine Woche später flüstert die Schwester: „Er ist im sechsten.“ Im Frühling hört man seine Schritte im Flur, und der Sessel am Fenster ist nicht mehr leer."
+      },
+      {
+       "x": "Ihm im Namen aller einen Brief schreiben",
+       "a": "Der Brief kommt zurück, mit einer Notiz: „Wie hat das erste Zimmer geschlafen?“ Du legst den Stift weg und gehst zu den Kranken."
+      },
+      {
+       "x": "Das erste Zimmer in den siebten Stock verlegen",
+       "a": "Das will er nicht. Er will unten sein, bei den Kranken."
+      }
+     ],
+     "clue": "Sieben Schritte — und er sitzt wieder am Krankenbett"
+    }
+   ]
+  },
+  "dev": {
+   "role": "Man hat dich in ein großes offenes Projekt geholt",
+   "gauge": "Leere",
+   "scenes": [
+    {
+     "t": "Ganz am Anfang des Repositorys liegt eine Seite: „Das Zimmer“. Der Gründer des Projekts hat sie geschrieben: „Ich bin da, schreibt mir direkt hier.“ Seine letzte Antwort ist viele Jahre alt. Heute führen sieben Zugriffsstufen zu ihm.",
+     "q": "Was fragst du im Chat?",
+     "o": [
+      {
+       "x": "Warum hat er gerade mit dieser Seite angefangen?",
+       "a": "Einer von den Alten antwortet: „Er sagte, das ganze Projekt ist für sie da. Der Rest sind Wände.“ Du heftest die Seite oben an."
+      },
+      {
+       "x": "Kann man sie löschen? Sie ist doch veraltet",
+       "a": "Löschen geht nicht: Alles andere hängt von ihr ab. Sie ist der erste Stein."
+      },
+      {
+       "x": "Wie bekomme ich die siebte Zugriffsstufe?",
+       "a": "„Alle wollen nach oben“, schreibt der Alte. „Aber versprochen hat er, hier zu sein.“"
+      }
+     ],
+     "clue": "Die Seite „Das Zimmer“: Hier war sein erster Platz"
+    },
+    {
+     "t": "Du liest den Verlauf der Änderungen. Jemand stahl fremden Code — und der Gründer ging eine Stufe höher. Jemand wurde im Chat fertiggemacht — noch eine. Betrug, Streit … Die siebte.",
+     "q": "Was schreibst du in deine Auswertung?",
+     "o": [
+      {
+       "x": "Er hat das Projekt nicht aufgegeben: Unsere Taten haben ihn entfernt, eine nach der anderen",
+       "a": "Unter deiner Auswertung streitet zum ersten Mal seit einem Jahr niemand."
+      },
+      {
+       "x": "Wer Erfolg hat, geht eben",
+       "a": "Aber auf jeder Stufe hat er eine Notiz hinterlassen: „Die Tür nach unten ist nicht abgeschlossen.“ Du schreibst die Auswertung neu."
+      },
+      {
+       "x": "Das war eine technische Entscheidung, wegen der Sicherheit",
+       "a": "Die Daten der Stufen passen zu den Streitigkeiten, nicht zu den Angriffen."
+      }
+     ],
+     "clue": "Jeder Fehltritt schob eine Stufe zwischen ihn und uns"
+    },
+    {
+     "t": "Du möchtest, dass er wieder im „Zimmer“ antwortet.",
+     "q": "Was tust du?",
+     "o": [
+      {
+       "x": "Unten anfangen: dem seinen Namen zurückgeben, dessen Code gestohlen wurde, dann das Nächste",
+       "a": "Eine Stufe verschwand. Dann noch eine. Als das Siebte in Ordnung war, stand im „Zimmer“ eine neue Zeile: „Ich bin da.“"
+      },
+      {
+       "x": "Ihm eine private Nachricht schreiben",
+       "a": "Es kommt eine automatische Antwort: „Ich antworte im Zimmer.“ Also muss man das Zimmer vorbereiten."
+      },
+      {
+       "x": "Einen Bot in seinem Namen antworten lassen",
+       "a": "Die Worte klingen ähnlich. Aber alle merken sofort, dass er es nicht ist."
+      }
+     ],
+     "clue": "Sieben Stufen sind weg — und er ist wieder im „Zimmer“"
+    }
+   ]
+  },
+  "teacher": {
+   "role": "Du beginnst als Lehrer an einer alten Schule",
+   "gauge": "Leere",
+   "scenes": [
+    {
+     "t": "In der Klasse steht am Fenster ein kleines Pult, etwas höher als die anderen. „Hier saß der Gründer der Schule“, flüstern die Kinder. „Mitten unter uns. Jetzt ist er im siebten Stock, wir haben ihn nie gesehen.“",
+     "q": "Wonach fragst du?",
+     "o": [
+      {
+       "x": "Warum saß er bei euch und nicht im Büro?",
+       "a": "Eine alte Lehrerin antwortet: „Er sagte: Die Schule ist die Klasse. Für die Klasse hat er sie gebaut.“"
+      },
+      {
+       "x": "Wer bekommt das Pult, wenn es frei ist?",
+       "a": "Keiner will es. „Es ist nicht frei“, sagt ein Mädchen. „Es wartet.“"
+      },
+      {
+       "x": "Wann hat er Sprechstunde?",
+       "a": "Oben gibt es Sprechstunden. Aber Kinder lässt man dort nicht hinein, und die Schule sind doch sie."
+      }
+     ],
+     "clue": "Die Klasse: Hier war sein erster Platz"
+    },
+    {
+     "t": "Auf dem Dachboden liegen alte Klassenbücher. Bei der Arbeit abgeschrieben und verschwiegen — er zog einen Stock höher. Einen Neuen gekränkt — noch höher. Gelogen, zerschlagen, geschwiegen … Der siebte Stock.",
+     "q": "Was sagst du den Kindern?",
+     "o": [
+      {
+       "x": "Er ist nicht von uns weggegangen. Wir selbst haben ihn entfernt, Mal für Mal",
+       "a": "Stille. Dann sagt jemand: „Also geht es auch zurück?“"
+      },
+      {
+       "x": "Er hat viel zu tun, lassen wir das Thema",
+       "a": "Aber die Kinder haben das Klassenbuch schon gelesen und schauen auf das leere Pult."
+      },
+      {
+       "x": "Das ist lange her und hat nichts mit euch zu tun",
+       "a": "Auf der letzten Seite steht ein Datum vom vorigen Jahr. Doch, mit uns."
+      }
+     ],
+     "clue": "Jeder Fehltritt trieb ihn einen Stock höher"
+    },
+    {
+     "t": "Die Klasse möchte, dass am Pult beim Fenster wieder jemand sitzt.",
+     "q": "Womit fängst du an?",
+     "o": [
+      {
+       "x": "Mit dem Neuen: ihn um Verzeihung bitten und morgen das Nächste gutmachen",
+       "a": "Am Freitag fiel oben eine Tür zu: sechster Stock. Sieben Freitage — und am Morgen sitzt schon jemand am Pult beim Fenster."
+      },
+      {
+       "x": "Mit der ganzen Klasse zu ihm hinaufgehen",
+       "a": "Die Treppe ist zu, an der Tür hängt ein Zettel: „Wir treffen uns unten.“"
+      },
+      {
+       "x": "Blumen auf das Pult stellen",
+       "a": "Schön. Aber besetzt ist das Pult dadurch nicht."
+      }
+     ],
+     "clue": "Siebenmal gutgemacht — und er ist wieder in der Klasse"
+    }
+   ]
+  },
+  "business": {
+   "role": "Du hast einen alten Laden geerbt",
+   "gauge": "Leere",
+   "scenes": [
+    {
+     "t": "Am Ladentisch steht ein hoher Hocker. „Hier saß der Gründer“, sagt die Verkäuferin. „Er kannte jeden beim Namen. Jetzt ist er im siebten Stock, die Kunden sehen ihn nicht.“",
+     "q": "Wonach fragst du?",
+     "o": [
+      {
+       "x": "Warum saß er am Ladentisch und nicht im Büro?",
+       "a": "„Er sagte: Das Büro ist für den Laden da, nicht der Laden für das Büro.“ Du stellst den Hocker an seinen Platz."
+      },
+      {
+       "x": "Passt hier noch eine Vitrine hin?",
+       "a": "Ein alter Kunde legt die Hand auf den Hocker: „Das ist sein Platz. Wir warten.“"
+      },
+      {
+       "x": "Was bewahrt er da oben auf?",
+       "a": "Oben liegen Papiere. Wofür das alles da ist, sieht man von hier, vom Ladentisch."
+      }
+     ],
+     "clue": "Der Ladentisch: Hier war sein erster Platz"
+    },
+    {
+     "t": "Du öffnest das Beschwerdebuch. Einer alten Frau zu wenig abgewogen — er zog höher. Verdorbene Ware verkauft — noch höher. Den Lieferanten betrogen … Sieben Einträge, sieben Stockwerke.",
+     "q": "Was schließt du daraus?",
+     "o": [
+      {
+       "x": "Er hat den Laden nicht aufgegeben. Unsere Betrügereien haben ihn entfernt, eine nach der anderen",
+       "a": "Die Verkäuferin nimmt leise eine Münze weg, die unter der Waage klebte."
+      },
+      {
+       "x": "Ein Inhaber gehört auch nicht an den Ladentisch",
+       "a": "Aber er stand da — und wollte es so. Du liest das Buch noch einmal."
+      },
+      {
+       "x": "Der Laden ist gewachsen, da ist er eben aufgestiegen",
+       "a": "Seitdem ist der Laden immer nur kleiner geworden."
+      }
+     ],
+     "clue": "Jeder Betrug trieb ihn einen Stock höher"
+    },
+    {
+     "t": "Du möchtest, dass der Hocker am Ladentisch wieder besetzt ist.",
+     "q": "Womit fängst du an?",
+     "o": [
+      {
+       "x": "Der alten Frau geben, was ihr fehlt, dann den nächsten Eintrag gutmachen",
+       "a": "Beim siebten Eintrag klingelte die Ladentür. Jemand setzte sich auf den Hocker und fragte einen Kunden, wie es seiner Tochter geht."
+      },
+      {
+       "x": "Rabatt zu Ehren des Gründers",
+       "a": "Der Laden war voll. Er kam nicht: Um Rabatte geht es nicht."
+      },
+      {
+       "x": "Den Ladentisch in den siebten Stock bringen",
+       "a": "Die alte Frau kommt da nicht hinauf. Und er will dort sein, wo sie ist."
+      }
+     ],
+     "clue": "Siebenmal gutgemacht — und er sitzt wieder am Ladentisch"
+    }
+   ]
+  },
+  "home": {
+   "role": "Du ziehst zurück in dein Elternhaus",
+   "gauge": "Leere",
+   "scenes": [
+    {
+     "t": "Am Kopfende des Tisches steht ein Stuhl, auf den sich niemand setzt. „Opas Stuhl“, sagt der Neffe. „Er hat das Haus gebaut und saß immer hier, bei uns. Jetzt wohnt er oben unter dem Dach und kommt nicht mehr an den Tisch.“",
+     "q": "Wonach fragst du?",
+     "o": [
+      {
+       "x": "Warum hat er das Haus um den Tisch herum gebaut?",
+       "a": "„Er sagte: Zu Hause ist, wenn alle am Tisch sitzen“, antwortet Mama. Und sie holt seine Tasse heraus."
+      },
+      {
+       "x": "Vielleicht setzt sich jemand anders hin?",
+       "a": "Niemand setzt sich. Der Stuhl ist nicht leer, er gehört ihm."
+      },
+      {
+       "x": "Hat er es oben bequem?",
+       "a": "„Dort ist es warm“, sagt Mama. „Aber gebaut hat er nicht das Dachzimmer.“"
+      }
+     ],
+     "clue": "Der Tisch: Hier war sein erster Platz"
+    },
+    {
+     "t": "Mama erinnert sich. Zwei Brüder stritten, und er stand früher auf als sonst. Jemand log — er ging in ein anderes Zimmer. Jemand lud die Schwester nicht zum Fest ein … Sieben Kränkungen, und er sitzt unter dem Dach.",
+     "q": "Was sagst du dazu?",
+     "o": [
+      {
+       "x": "Er hat nicht aufgehört, uns zu lieben. Unsere Streitereien haben ihn entfernt, eine nach der anderen",
+       "a": "Mama stellt die Tasse auf den Tisch. Jetzt wartet auch sie."
+      },
+      {
+       "x": "Alte Leute mögen es ruhig",
+       "a": "Oben knarrt der Boden: Er geht jedes Mal auf und ab, wenn unten gelacht wird."
+      },
+      {
+       "x": "So sind alle Familien",
+       "a": "Kann sein. Aber dafür hat er das Haus nicht gebaut."
+      }
+     ],
+     "clue": "Jeder Streit trieb ihn eine Stufe höher"
+    },
+    {
+     "t": "Du möchtest, dass er wieder am Kopfende sitzt.",
+     "q": "Womit fängst du an?",
+     "o": [
+      {
+       "x": "Die Schwester anrufen, die nicht eingeladen war, und morgen die Nächsten versöhnen",
+       "a": "Nach jedem Anruf knarrte oben eine Stufe. Nach dem siebten kam er herein und fragte: „Gibt es Tee?“"
+      },
+      {
+       "x": "Ihm das Abendessen hinaufbringen",
+       "a": "Er dankte und fragte: „Und unten, sind da alle zusammen?“ Du gehst zurück zum Telefon."
+      },
+      {
+       "x": "Den Tisch schöner decken",
+       "a": "Die Tischdecke ist neu, und die halbe Familie fehlt."
+      }
+     ],
+     "clue": "Siebenmal versöhnt — und er sitzt wieder am Tisch"
+    }
+   ]
+  }
+ }
+}

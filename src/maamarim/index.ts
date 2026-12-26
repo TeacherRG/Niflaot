@@ -83,5 +83,10 @@ export const maamarTr = (m: Maamar | undefined, locale: string): MaamarLang | nu
   const lang = maamarLang(locale);
   return m?.tr?.includes(lang) ? lang : null;
 };
+/** на каких языках есть игра маамара — истории и карточки дней (…/quest/, …/mashal/; перевод — в подпапке языка) */
+export type MashalLang = 'ru' | 'de';
+/** есть ли игра на языке содержания сайта; если нет, она идёт по-русски, и страница об этом говорит */
+export const mashalIn = (locale: string): locale is MashalLang => locale === 'ru' || locale === 'de';
+export const mashalLang = (locale: string): MashalLang => (mashalIn(locale) ? locale : 'ru');
 /** `03` — номер дня в именах файлов */
 export const dayFile = (n: number) => String(n).padStart(2, '0');

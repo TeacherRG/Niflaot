@@ -23,7 +23,7 @@ import {
   type MaamarTr,
   type MaamarView,
 } from '../core/maamar';
-import { currentMaamar, maamarById, maamarLang, maamarTr, type Maamar, type MaamarDay } from '../maamarim';
+import { currentMaamar, maamarById, maamarLang, maamarTr, mashalIn, type Maamar, type MaamarDay } from '../maamarim';
 import { useHebrewOnlyOk } from '../core/hebrewOnly';
 import { useFocus, useSlideSync } from './slideSync';
 import './maamarPage.css';
@@ -351,7 +351,7 @@ export function MaamarPage({ id, day: asked, part }: { id?: string; day?: number
                     <b>{t('pm.card.t')}</b>
                     <small>
                       {t('pm.card.p')}
-                      {locale !== 'ru' && ` ${t('pm.ruOnly')}`}
+                      {!mashalIn(locale) && ` ${t('pm.ruOnly')}`}
                     </small>
                     <span>{t('pm.card.go')} →</span>
                   </a>

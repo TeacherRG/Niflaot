@@ -1,0 +1,42 @@
+{
+ "day": 3,
+ "idea": "Eine Wohnung für G-tt baut man aus dem, was im Weg stand: Man kehrt die Torheit der Gegenseite in heilige Torheit um.",
+ "mashal": {
+  "he": "ומן העצי שטים עומדים עשו קרשים למשכן, שמהפכים השטות דלעומת זה",
+  "tr": "„Aus dem stehenden Schittim-Holz machte man Bretter für den Mischkan: Man kehrt die Torheit der Gegenseite um“",
+  "text": "Der Mischkan wurde aus Brettern von Schittim-Holz gebaut. „Schittim“ kommt von „Schtut“, Torheit: Ein Mensch sündigt nicht, wenn nicht ein Geist der Torheit in ihn eindringt. „Keresch“ (Brett) hat dieselben Buchstaben wie „Scheker“ (Lüge). Daraus baut man das Heiligtum: Torheit und Lüge wirft man nicht weg, man kehrt sie um.",
+  "part": 6
+ },
+ "pairs": [
+  {
+   "m": "Das Schittim-Holz",
+   "n": "„Schtut“ — der Geist der Torheit, ohne den ein Mensch nicht sündigt"
+  },
+  {
+   "m": "Das Brett — „Keresch“: dieselben Buchstaben wie „Scheker“",
+   "n": "Die Lüge der Welt kehrt man in Heiligkeit um"
+  },
+  {
+   "m": "Die Bretter, aus denen der Mischkan gebaut ist",
+   "n": "Die heilige Torheit — die „Bretter“, aus denen man eine Wohnung für G-tt baut"
+  },
+  {
+   "m": "Der Mischkan: „Ich werde in ihnen wohnen“",
+   "n": "Die Schechina — in jedem Einzelnen aus Israel"
+  }
+ ],
+ "break": {
+  "kind": "said",
+  "right": "Die Torheit der Gegenseite wirft man nicht weg: Aus ihr selbst wird heilige Torheit.",
+  "wrong": [
+   "Man muss die Torheit ganz und gar ausreißen — dann kehrt die Schechina zurück.",
+   "Die Schechina kehrt von selbst zurück, zur bestimmten Zeit: Vom Dienst des Menschen hängt das nicht ab."
+  ],
+  "why": "Das Kapitel sagt nicht „vernichte“, sondern „kehre um“: Die Dunkelheit des Körpers, der tierischen Seele und des eigenen Anteils an der Welt wird zu Licht. Und die Menschen bringen die Schechina zurück — durch den Dienst jedes Einzelnen.",
+  "he": "שמן השטות דלעומת זה נעשה שטות דקדושה",
+  "tr": "„Aus der Torheit der Gegenseite wird heilige Torheit“",
+  "part": 8
+ },
+ "life": "Finde in dir etwas, das du für nichts „unvernünftig viel“ tust — mit Eifer, Sturheit, Begeisterung. Das Kapitel lehrt, diese Kraft nicht zu löschen, sondern zu wenden: Tu heute genauso etwas Gutes — mehr, als man „muss“.",
+ "pro": {}
+}

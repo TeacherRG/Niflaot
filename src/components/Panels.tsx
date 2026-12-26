@@ -19,7 +19,7 @@ import { useToday } from '../core/useToday';
 import { isAdmin } from '../admin/github';
 import { todayChapter } from '../core/rambam';
 import { currentSicha } from '../sichot';
-import { currentMaamar, maamarTr } from '../maamarim';
+import { currentMaamar, maamarTr, mashalIn } from '../maamarim';
 import { localToday } from '../core/tanakh';
 
 /** «Маахалот асурот 13» — today's chapter of the Rambam cycle, the menu line under «Мишне Тора» */
@@ -402,7 +402,7 @@ export function Panels() {
               {link('#/ladder', num('ג', true), t('wl.title'), t('wl.menuSub'))}
               {link('#/melt', num('פ', true), t('ml.title'), t('ml.menuSub'))}
               {/* «Профессиональная притча» — только среди игр, не в «Хасидуте» (владелец, 24.12.2026: «не надо смешивать»); как плитка «Игр» — взрослым и пока по-русски */}
-              {!kids && locale === 'ru' && link('#/mashal', num('מ', true), t('pm.menu'), t('pm.menuSub'))}
+              {!kids && mashalIn(locale) && link('#/mashal', num('מ', true), t('pm.menu'), t('pm.menuSub'))}
               {link('#/dreidel', num('נ', true), t('dr.title'), t('dr.menuSub'))}
               {link('#/daily', <Icon name="hash" />, t('daily.title'), t('daily.menuSub'))}
               {link('#/quiz', <Icon name="phone" />, t('lq.title'), t('lq.menuSub'))}

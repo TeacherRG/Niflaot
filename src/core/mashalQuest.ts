@@ -1,10 +1,11 @@
 /**
  * Квест «Профессиональной притчи» (MashalQuest.tsx; владелец, 25.12.2026: «в чём квест?»): истории дня и где остановились.
  * Истории — public/maamarim/<маамар>/quest/<NN>.json, собирает scripts/mashal-quest.ts из scripts/data/quest/<NN>.txt.
+ * По-немецки — …/quest/de/<NN>.json (исходник — scripts/data/quest/de/<NN>.txt).
  * Начатая игра — `niflaot:mashal-run` (одна, последняя): только на устройстве.
  */
 import { root } from './tanakh';
-import { dayFile } from '../maamarim';
+import { dayFile, type MashalLang } from '../maamarim';
 import { PROFESSIONS, type ProId } from './mashalRules';
 
 export interface QuestOption {
@@ -36,8 +37,8 @@ export interface QuestDay {
   pro: Record<ProId, QuestStory>;
 }
 
-export const loadQuest = (id: string, day: number): Promise<QuestDay | null> =>
-  fetch(`${root()}maamarim/${id}/quest/${dayFile(day)}.json`).then(
+export const loadQuest = (id: string, day: number, lang: MashalLang = 'ru'): Promise<QuestDay | null> =>
+  fetch(`${root()}maamarim/${id}/quest/${lang === 'ru' ? '' : `${lang}/`}${dayFile(day)}.json`).then(
     (r) => (r.ok ? (r.json() as Promise<QuestDay>).catch(() => null) : null),
     () => null,
   );

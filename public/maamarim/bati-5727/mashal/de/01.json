@@ -1,0 +1,38 @@
+{
+ "day": 1,
+ "idea": "Die Welt ist ein Garten, in den sein Besitzer zurückkehrt. Und Seine Menschen bringen Ihn zurück.",
+ "mashal": {
+  "he": "בָּאתִי לְגַנִּי אֲחֹתִי כַלָּה",
+  "tr": "„Ich bin in Meinen Garten gekommen, Meine Schwester, Braut“ (Schir HaSchirim 5,1)",
+  "text": "Mit diesem Vers beginnt der Maamar. Der Midrasch liest „in Meinen Garten“ als „in Mein Brautgemach“ — dorthin, wo Ich am Anfang war: Die Schechina weilte vor allem unten. Die Sünden trieben sie von der Erde bis in den siebten Himmel. Sieben Zaddikim, von Awraham bis Mosche, brachten sie auf die Erde zurück.",
+  "part": 1
+ },
+ "pairs": [
+  {
+   "m": "Der Garten",
+   "n": "Die untere Welt: Hier weilte die Schechina vor allem"
+  },
+  {
+   "m": "Der Besitzer hat den Garten verlassen",
+   "n": "Die Sünden trieben die Schechina von der Erde bis in den siebten Himmel"
+  },
+  {
+   "m": "„Ich bin in Meinen Garten gekommen“ — die Rückkehr",
+   "n": "Sieben Zaddikim, von Awraham bis Mosche, brachten sie auf die Erde zurück"
+  }
+ ],
+ "break": {
+  "kind": "said",
+  "right": "Die Schechina war von Anfang an unten. Dass sie fortging, kam durch die Sünden, und dass sie zurückkam, war das Werk der Zaddikim.",
+  "wrong": [
+   "Die Schechina war am Anfang im siebten Himmel und kam erst bei der Gabe der Tora zum ersten Mal auf die Erde.",
+   "Mosche allein brachte die Schechina auf die Erde zurück — ohne die, die vor ihm waren."
+  ],
+  "why": "Der Midrasch liest „in Meinen Garten“ als „dorthin, wo Ich am Anfang war“. Sieben brachten die Schechina zurück, Stufe für Stufe. Mosche, der Siebte, vollendete es.",
+  "he": "בָּאתִי לְגַנִּי",
+  "tr": "„Ich bin in Meinen Garten gekommen“ (Schir HaSchirim 5,1)",
+  "part": 1
+ },
+ "life": "Die Welt ist nicht als ein Ort gedacht, an dem G-tt fehlt: Sie ist ein Garten, in den Er zurückkehrt. Mache heute einen gewöhnlichen Ort zum „Garten“ — den Tisch, den Bildschirm, den Weg: Sprich dort einen Segen oder ein gutes Wort.",
+ "pro": {}
+}
