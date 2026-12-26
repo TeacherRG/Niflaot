@@ -395,6 +395,7 @@ const uk: Partial<Messages> = {
   'tanya.next': "Наступний день",
   'tanya.toToday': "До сьогоднішнього уроку",
   'tanya.notReady': "Урок цього дня не знайдено.",
+  'tanya.pdf': "Завантажити слайди уроку — PDF",
   'tanya.slides': "Пояснення уроку",
   'tanya.para': "абзац",
   'tanya.paraN': "Абзац {n}: його слайд",

@@ -4587,7 +4587,7 @@ html.rm-focus .rm-split:not(.solo) .rm-tools>:not(.rm-focus-btn){display:none}
 }
 
 /* «Презентация главы» Мишне Торы (RambamDeck.tsx, #/rambam/<дата>/slides): все слайды перека; печать — слайд на страницу размером слайда */
-.rm-pdf{font-size:12px!important;font-weight:700}
+.rm-pdf{font-size:12px!important;font-weight:700;padding:0 8px}
 .rm-deck{max-width:1100px}
 .rm-deck-head h1{margin:0 0 4px;font-family:var(--f-he);font-size:26px}
 .rm-deck-note{margin:0 0 10px;color:var(--muted);font-size:14.5px}

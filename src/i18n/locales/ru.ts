@@ -367,6 +367,7 @@ const ru = {
   'tanya.next': "Следующий день",
   'tanya.toToday': "К сегодняшнему уроку",
   'tanya.notReady': "Урок этого дня не найден.",
+  'tanya.pdf': "Скачать слайды урока — PDF",
   'tanya.slides': "Объяснение урока",
   'tanya.para': "абзац",
   'tanya.paraN': "Абзац {n}: его слайд",
