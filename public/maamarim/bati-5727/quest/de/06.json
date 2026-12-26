@@ -1,0 +1,503 @@
+{
+ "day": 6,
+ "map": [
+  3,
+  0,
+  1,
+  2
+ ],
+ "pro": {
+  "engineer": {
+   "role": "Du bist Ingenieur und hast noch kein Projekt",
+   "gauge": "Unklarheit",
+   "scenes": [
+    {
+     "t": "Du gehst am Fluss entlang. Es gibt noch keine Brücke, keinen Platz für sie, niemand hat um sie gebeten. Aber in dir ist es schon hell, weil sie möglich ist.",
+     "q": "Wo ist diese Brücke jetzt?",
+     "o": [
+      {
+       "x": "Nur in mir. Draußen gibt es über sie noch nichts zu sagen",
+       "a": "Keine Länge, keine Pfeiler, kein Ufer. Es gibt dich — und nichts, was von dir getrennt wäre."
+      },
+      {
+       "x": "Hier, an diesem Ufer",
+       "a": "Am Ufer wächst Gras. Kein einziger Pflock."
+      },
+      {
+       "x": "Nirgends: Ohne Zeichnung gibt es nichts",
+       "a": "Aber warum lächelst du dann?"
+      }
+     ],
+     "clue": "Vor allem: Die Idee ist noch ganz in mir"
+    },
+    {
+     "t": "Du setzt dich an den Tisch. Im Kopf sind gleich hundert Brücken — und keine passt aufs Papier.",
+     "q": "Was tust du zuerst?",
+     "o": [
+      {
+       "x": "Ich lege alle hundert weg. Ein leeres Blatt",
+       "a": "Es wird dunkel und still. Es scheint, als hättest du alles verloren. In Wahrheit ist Platz entstanden."
+      },
+      {
+       "x": "Ich zeichne alle hundert auf einmal",
+       "a": "Auf dem Blatt ist ein schwarzer Fleck. Eine Brücke findet man darin nicht."
+      },
+      {
+       "x": "Ich warte, bis sich eine von selbst zeigt",
+       "a": "Am Abend sind es schon zweihundert."
+      }
+     ],
+     "clue": "Zuerst Dunkelheit: Ich räume alles weg, damit Platz entsteht"
+    },
+    {
+     "t": "Das Blatt ist leer. Du ziehst eine Linie — von Ufer zu Ufer.",
+     "q": "Was ist das?",
+     "o": [
+      {
+       "x": "Das Erste, was nach der Dunkelheit zu sehen ist",
+       "a": "Ein dünner Strich. Aber jetzt gibt es einen Anfang."
+      },
+      {
+       "x": "Schon eine fertige Brücke",
+       "a": "Über diesen Strich kommt nicht einmal eine Katze. Aber es gibt ihn."
+      },
+      {
+       "x": "Nichts: nur ein Strich",
+       "a": "Du siehst ihn an und weißt, wo die Pfeiler stehen werden."
+      }
+     ],
+     "clue": "Die erste Linie: Licht nach der Dunkelheit"
+    },
+    {
+     "t": "Ein Kollege blättert in der Mappe und fragt: „Dieser erste Strich — ist das noch dein Traum oder schon das Projekt?“",
+     "q": "Was antwortest du?",
+     "o": [
+      {
+       "x": "Schon das Projekt. Der Traum war vor dem leeren Blatt",
+       "a": "Du heftest den Strich als Nummer eins in die Mappe. Alles nach dem leeren Blatt gehört hierher."
+      },
+      {
+       "x": "Noch der Traum: Er ist so dünn",
+       "a": "Aber er hat schon eine Länge. Der Traum hatte keine."
+      },
+      {
+       "x": "Weder noch",
+       "a": "Die Mappe ist offen, du musst entscheiden. Du denkst an das leere Blatt — und verstehst, wo die Grenze ist."
+      }
+     ],
+     "clue": "Schon der erste Strich gehört zum Projekt"
+    }
+   ]
+  },
+  "doctor": {
+   "role": "Du bist Arzt und möchtest eine Klinik bauen",
+   "gauge": "Unklarheit",
+   "scenes": [
+    {
+     "t": "Es gibt sie noch nicht, nicht einmal in Gedanken an Wände. Du möchtest einfach, dass es den Menschen gut geht, und davon wird es dir selbst hell.",
+     "q": "Wo ist diese Klinik jetzt?",
+     "o": [
+      {
+       "x": "Nur in mir: Es gibt noch niemanden und nichts, worüber man reden könnte",
+       "a": "Keine Zimmer, kein Schild. Es gibt dich — und nichts, was von dir getrennt wäre."
+      },
+      {
+       "x": "Auf dem freien Platz hinter dem Park",
+       "a": "Dort wird Ball gespielt. Der Platz weiß noch von nichts."
+      },
+      {
+       "x": "Nirgends",
+       "a": "Warum kannst du dann nicht einschlafen?"
+      }
+     ],
+     "clue": "Vor allem: Die Idee ist noch ganz in mir"
+    },
+    {
+     "t": "Du denkst ernsthaft nach. Du möchtest alle behandeln, alles, sofort.",
+     "q": "Was tust du zuerst?",
+     "o": [
+      {
+       "x": "Ich schiebe dieses „alles“ weg und bleibe vor einem leeren Blatt",
+       "a": "Als wäre innen das Licht aus. Aber in diesem Dunkel kann nun etwas Einzelnes erscheinen."
+      },
+      {
+       "x": "Ich schreibe alles auf, der Reihe nach",
+       "a": "Vierzig Abteilungen auf der ersten Seite. Keine davon kann man bauen."
+      },
+      {
+       "x": "Ich lasse alle Grenzen weg",
+       "a": "Ohne Grenzen gibt es nicht einmal eine Tür."
+      }
+     ],
+     "clue": "Zuerst Dunkelheit: Ich räume alles weg, damit Platz entsteht"
+    },
+    {
+     "t": "Du schreibst die erste Zeile: „Hier werden Kinder behandelt.“",
+     "q": "Was ist das?",
+     "o": [
+      {
+       "x": "Das Erste, was nach der Dunkelheit zu sehen ist",
+       "a": "Eine Zeile, und doch hört man darin schon jemanden durch den Flur trippeln."
+      },
+      {
+       "x": "Schon die Klinik",
+       "a": "In diese Zeile kann man keinen Kranken legen. Aber es gibt sie schon."
+      },
+      {
+       "x": "Worte",
+       "a": "Daraus wird morgen ein Grundriss."
+      }
+     ],
+     "clue": "Die erste Zeile: Licht nach der Dunkelheit"
+    },
+    {
+     "t": "Der Architekt fragt: „Die erste Zeile — ist das noch vor dem Projekt?“",
+     "q": "Was antwortest du?",
+     "o": [
+      {
+       "x": "Nein, mit ihr beginnt das Projekt. Davor war das, was vor dem leeren Blatt war",
+       "a": "Die Zeile wird Punkt eins."
+      },
+      {
+       "x": "Ja, das ist noch reiner Traum",
+       "a": "Aber der Traum handelte von allen, und die Zeile handelt schon von Kindern."
+      },
+      {
+       "x": "Ist doch egal",
+       "a": "In der Mappe ist es nicht egal: was man einheftet und was in dir geblieben ist."
+      }
+     ],
+     "clue": "Schon die erste Zeile gehört zum Projekt"
+    }
+   ]
+  },
+  "dev": {
+   "role": "Du programmierst und hast gerade Urlaub",
+   "gauge": "Unklarheit",
+   "scenes": [
+    {
+     "t": "Keine Aufgabe, kein Auftrag. Aber plötzlich freust du dich: Man könnte etwas Gutes machen.",
+     "q": "Wo ist dieses Programm jetzt?",
+     "o": [
+      {
+       "x": "Nur in mir. Für andere gibt es das noch nicht",
+       "a": "Kein Name, keine Datei. Es gibt dich — und nichts, was von dir getrennt wäre."
+      },
+      {
+       "x": "In der Cloud",
+       "a": "Die Cloud ist leer, du hast nachgesehen."
+      },
+      {
+       "x": "Nirgends",
+       "a": "Aber du vergisst schon zum dritten Mal deinen Tee."
+      }
+     ],
+     "clue": "Vor allem: Die Idee ist noch ganz in mir"
+    },
+    {
+     "t": "Du klappst den Laptop auf. Im Kopf ist alles zugleich: Mail, Karte, Spiel, Assistent.",
+     "q": "Was tust du zuerst?",
+     "o": [
+      {
+       "x": "Ich schließe alles. Ein leerer Bildschirm",
+       "a": "Schwarz, der Cursor blinkt. Es scheint, als wäre die Idee weg. Nein — sie hat Platz bekommen."
+      },
+      {
+       "x": "Ich lege für jede Idee Dateien an",
+       "a": "Zweihundert Dateien, alle leer."
+      },
+      {
+       "x": "Ich fange mit allem auf einmal an",
+       "a": "Ein Programm, das alles kann, startet nicht."
+      }
+     ],
+     "clue": "Zuerst Dunkelheit: Ich räume alles weg, damit Platz entsteht"
+    },
+    {
+     "t": "Du schreibst die erste Zeile.",
+     "q": "Was ist das?",
+     "o": [
+      {
+       "x": "Das Erste, was nach der Dunkelheit zu sehen ist",
+       "a": "Eine Zeile. Sie zeigt ein Wort: „Hallo“."
+      },
+      {
+       "x": "Schon ein Programm, man kann es zeigen",
+       "a": "Ein Freund schaut: „Das ist alles?“ Das ist alles. Aber es ist ein Anfang."
+      },
+      {
+       "x": "Eine Kleinigkeit",
+       "a": "Mit ihr beginnt jede der nächsten zehntausend."
+      }
+     ],
+     "clue": "Die erste Zeile: Licht nach der Dunkelheit"
+    },
+    {
+     "t": "Du legst den Verlauf der Änderungen an. Womit beginnt er?",
+     "q": "Wie entscheidest du?",
+     "o": [
+      {
+       "x": "Mit dieser ersten Zeile. Was vor dem leeren Bildschirm war, kommt nicht hinein",
+       "a": "Änderung Nummer eins. Und deine Freude im Urlaub steht nirgends."
+      },
+      {
+       "x": "Mit meiner Freude im Urlaub",
+       "a": "Freude hat keine Zeilennummer."
+      },
+      {
+       "x": "Mit der zweiten: Die erste war noch nicht ernst gemeint",
+       "a": "Aber ohne die erste läuft die zweite nicht."
+      }
+     ],
+     "clue": "Schon die erste Zeile gehört zum Programm"
+    }
+   ]
+  },
+  "teacher": {
+   "role": "Du unterrichtest, und der September ist noch weit",
+   "gauge": "Unklarheit",
+   "scenes": [
+    {
+     "t": "Es gibt noch keine Klasse, du hast die Kinder nicht gesehen. Aber innen ist es schon warm: Du möchtest ihnen etwas beibringen.",
+     "q": "Wo ist deine Stunde jetzt?",
+     "o": [
+      {
+       "x": "Nur in mir: Es ist noch niemand da, dem ich sie erzählen könnte",
+       "a": "Kein Thema, keine Tafel. Es gibt dich — und nichts, was von dir getrennt wäre."
+      },
+      {
+       "x": "Im Lehrbuch",
+       "a": "Das Lehrbuch ist zu. Das ist nicht deine Stunde."
+      },
+      {
+       "x": "Nirgends",
+       "a": "Warum redest du dann mit dir selbst?"
+      }
+     ],
+     "clue": "Vor allem: Die Idee ist noch ganz in mir"
+    },
+    {
+     "t": "Du beginnst mit der Vorbereitung. Am liebsten würdest du alles auf einmal erzählen, was du liebst.",
+     "q": "Was tust du zuerst?",
+     "o": [
+      {
+       "x": "Ich werde still und räume das alles weg. Eine leere Tafel",
+       "a": "Es ist zum Weinen schade. Und still. Aber jetzt ist auf der Tafel Platz für ein Kind."
+      },
+      {
+       "x": "Ich plane eine Stunde für sieben Stunden",
+       "a": "Nach zwanzig Minuten sind in deiner Vorstellung alle eingeschlafen."
+      },
+      {
+       "x": "Ich trage vor, was mir einfällt",
+       "a": "Dir fällt alles zugleich ein, und keiner hört etwas."
+      }
+     ],
+     "clue": "Zuerst Dunkelheit: Ich räume alles weg, damit Platz entsteht"
+    },
+    {
+     "t": "Du schreibst ein einziges Wort an die Tafel.",
+     "q": "Was ist das?",
+     "o": [
+      {
+       "x": "Das Erste, was nach der Dunkelheit zu sehen ist",
+       "a": "Ein Wort. Aber gleich wird sich jemand melden und fragen, was es bedeutet."
+      },
+      {
+       "x": "Die ganze Stunde",
+       "a": "Die Stunde kommt noch. Aber sie hat schon begonnen."
+      },
+      {
+       "x": "Nur Kreide",
+       "a": "Die Kreide fällt ab, das Wort bleibt im Kopf."
+      }
+     ],
+     "clue": "Das erste Wort: Licht nach der Dunkelheit"
+    },
+    {
+     "t": "Du füllst den Plan der Stunde aus.",
+     "q": "Wo trägst du dieses erste Wort ein?",
+     "o": [
+      {
+       "x": "In die Stunde, als Punkt eins. Vor der Stunde war das, was vor der leeren Tafel war",
+       "a": "Der Plan beginnt. Was davor war, passt in keine Kästchen."
+      },
+      {
+       "x": "Nirgends: Das ist noch Vorbereitung",
+       "a": "Aber die Kinder werden es schon sehen. Also gehört es zur Stunde."
+      },
+      {
+       "x": "Unter „Inspiration“",
+       "a": "So einen Abschnitt gibt es nicht, und das ist kein Zufall."
+      }
+     ],
+     "clue": "Schon das erste Wort gehört zur Stunde"
+    }
+   ]
+  },
+  "business": {
+   "role": "Du hast dein Geschäft noch nicht eröffnet",
+   "gauge": "Unklarheit",
+   "scenes": [
+    {
+     "t": "Morgen, Kaffee, keine Pläne. Und plötzlich Freude: Du könntest den Menschen mit deiner Arbeit Gutes tun.",
+     "q": "Wo ist dieses Geschäft jetzt?",
+     "o": [
+      {
+       "x": "Nur in mir: kein Name, keine Adresse",
+       "a": "Es gibt dich — und nichts, was von dir getrennt wäre."
+      },
+      {
+       "x": "In den freien Räumen an der Ecke",
+       "a": "An der Ecke zieht eine Apotheke ein."
+      },
+      {
+       "x": "Nirgends",
+       "a": "Der Kaffee ist kalt, und du lächelst immer noch."
+      }
+     ],
+     "clue": "Vor allem: Die Idee ist noch ganz in mir"
+    },
+    {
+     "t": "Du nimmst einen Block. Du möchtest alles zugleich: Café, Werkstatt, Schule, Lieferdienst.",
+     "q": "Was tust du zuerst?",
+     "o": [
+      {
+       "x": "Ich streiche „alles“ durch und schlage eine leere Seite auf",
+       "a": "Leer, fast ein wenig unheimlich. Aber auf einer vollen Seite kann man nichts bauen."
+      },
+      {
+       "x": "Ich fange mit allem auf einmal an",
+       "a": "Das Geld hat für vier Schilder gereicht."
+      },
+      {
+       "x": "Ich lasse die Ideen eine Weile liegen",
+       "a": "Sie haben gelegen, und es sind mehr geworden."
+      }
+     ],
+     "clue": "Zuerst Dunkelheit: Ich räume alles weg, damit Platz entsteht"
+    },
+    {
+     "t": "Auf die leere Seite schreibst du: „Brot“.",
+     "q": "Was ist das?",
+     "o": [
+      {
+       "x": "Das Erste, was nach der Dunkelheit zu sehen ist",
+       "a": "Ein Wort. Es duftet noch nicht, aber du riechst es schon."
+      },
+      {
+       "x": "Ein fertiges Geschäft",
+       "a": "Ein Wort kann man nicht essen. Aber daraus wird eine Bäckerei."
+      },
+      {
+       "x": "Etwas ganz Gewöhnliches",
+       "a": "Versuch einmal, einen Tag ohne es auszukommen."
+      }
+     ],
+     "clue": "Das erste Wort: Licht nach der Dunkelheit"
+    },
+    {
+     "t": "Der Buchhalter fragt: „Ab welchem Tag gilt das Geschäft als begonnen?“",
+     "q": "Was antwortest du?",
+     "o": [
+      {
+       "x": "Ab diesem Wort. Was vor der leeren Seite war, kann man nicht verbuchen",
+       "a": "Der erste Eintrag: „Brot“. Die Freude beim Kaffee steht in keiner Buchhaltung."
+      },
+      {
+       "x": "Ab jenem Morgen beim Kaffee",
+       "a": "Was trage ich als Ausgabe ein? Was als Einnahme? Der Buchhalter wartet."
+      },
+      {
+       "x": "Ab dem ersten Gewinn",
+       "a": "Aber das Mehl kaufst du vorher."
+      }
+     ],
+     "clue": "Schon das erste Wort gehört zum Geschäft"
+    }
+   ]
+  },
+  "home": {
+   "role": "Du denkst erst an dein künftiges Zuhause",
+   "gauge": "Unklarheit",
+   "scenes": [
+    {
+     "t": "Kein Grundstück, keine Schlüssel. Aber dir ist schon gut: Du möchtest, dass jemand es warm hat.",
+     "q": "Wo ist dieses Zuhause jetzt?",
+     "o": [
+      {
+       "x": "Nur in mir: Es gibt noch nichts zu zeigen",
+       "a": "Kein Fenster, kein Dach. Es gibt dich — und nichts, was von dir getrennt wäre."
+      },
+      {
+       "x": "An der Adresse aus der Anzeige",
+       "a": "Dort hängen fremde Vorhänge."
+      },
+      {
+       "x": "Nirgends",
+       "a": "Aber du weißt schon, dass man die Tür dort nicht abschließt."
+      }
+     ],
+     "clue": "Vor allem: Die Idee ist noch ganz in mir"
+    },
+    {
+     "t": "Du bist eingezogen. Die Zimmer sind vollgestellt: Alles, was du je gemocht hast, ist mitgekommen.",
+     "q": "Was tust du zuerst?",
+     "o": [
+      {
+       "x": "Ich räume alles hinaus. Ein leeres Zimmer",
+       "a": "Es hallt und ist dunkel. Es scheint, als gäbe es kein Zuhause mehr. Nein — es hat Platz bekommen."
+      },
+      {
+       "x": "Ich stelle alles auf, wie es ist",
+       "a": "Um zum Fenster zu kommen, muss man über den Schrank klettern."
+      },
+      {
+       "x": "Ich kaufe noch einen Schrank",
+       "a": "In den neuen Schrank hat das alte Durcheinander gepasst."
+      }
+     ],
+     "clue": "Zuerst Dunkelheit: Ich räume alles weg, damit Platz entsteht"
+    },
+    {
+     "t": "Du stellst eine einzige Lampe mitten in das leere Zimmer und machst sie an.",
+     "q": "Was ist das?",
+     "o": [
+      {
+       "x": "Das Erste, was nach der Dunkelheit zu sehen ist",
+       "a": "Ein Lichtkreis auf dem Boden. Ganz sicher setzt sich jemand hinein."
+      },
+      {
+       "x": "Schon ein fertiges Zuhause",
+       "a": "Man kann nirgends sitzen. Aber gehen möchte man auch nicht mehr."
+      },
+      {
+       "x": "Nur eine Lampe",
+       "a": "Die Nachbarin hat das Licht gesehen und schaut herein."
+      }
+     ],
+     "clue": "Die erste Lampe: Licht nach der Dunkelheit"
+    },
+    {
+     "t": "Viele Jahre später fragen die Kinder: „Womit hat unser Zuhause angefangen?“",
+     "q": "Was antwortest du?",
+     "o": [
+      {
+       "x": "Mit jener Lampe. Und vor dem leeren Zimmer war nicht das Zuhause, sondern etwas, das man nicht erzählen kann",
+       "a": "Sie wollen die Lampe sehen. Über das andere lächelst du nur."
+      },
+      {
+       "x": "Mit meinem Traum",
+       "a": "„Welche Farbe hatte er denn?“, fragt der Jüngste. Du weißt es nicht."
+      },
+      {
+       "x": "Mit dem Sofa",
+       "a": "Das Sofa kam am Donnerstag, und in die Lampe hast du dich am Dienstag verliebt."
+      }
+     ],
+     "clue": "Schon die erste Lampe gehört zum Zuhause"
+    }
+   ]
+  }
+ }
+}

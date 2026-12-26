@@ -1,0 +1,115 @@
+# map 0 1 2
+@ engineer | Du suchst im Dunkeln eine alte Station | Suche
+Nacht in den Bergen. In der Ferne ein Licht: gleichmäßig, weiß, es flackert nicht.
+? Was weißt du schon?
++ Dort ist etwas, und es ist kein Lagerfeuer: So leuchtet eine Lampe || Allein durch das Licht hast du etwas über das erfahren, was leuchtet. Nicht alles, aber etwas.
+- Nichts, bis ich dort bin || Aber du gehst doch darauf zu und nicht in die andere Richtung.
+- Alles: Das ist Station Nummer sieben || Licht nennt keine Nummer. Es sagt nur: Hier brennt eine Lampe.
+* Das Licht in der Ferne: Man sieht daran, was dort leuchtet
+Man sagt dir: „Frag nach Andreas.“ Im Dorf gibt es drei: einen Schweißer, ein Baby und einen tauben alten Mann.
+? Was hat dir der Name gesagt?
++ Über den Menschen selbst — nichts || Die drei sind ganz verschieden. Und der Name ist einer.
+- Dass er mutig ist: So übersetzt man den Namen || Das Baby hat sich vor deinem Helm gefürchtet.
+- Dass alle drei verwandt sind || Der alte Mann lacht: Er hat keine Verwandten.
+* Ein Name bei drei verschiedenen Menschen
+Du rufst ins Dunkel: „Andreas!“ Einer von den dreien dreht sich um.
+? Wie hängt der Name mit ihm zusammen?
++ Irgendwie hängt er mit ihm zusammen: Er hat sich umgedreht. Aber wie — das sehen weder ich noch er || Du fragst: „Was spürst du, wenn man dich ruft?“ Er zuckt mit den Schultern: „Ich drehe mich einfach um.“
+- Gar nicht: Es ist nur ein Laut || Bei einem anderen Laut hätte er sich nicht umgedreht.
+- Man sieht ihn ihm an || Du siehst genau hin. Ein Mensch wie jeder andere.
+* Man ruft — und er dreht sich um, aber die Verbindung sieht man nicht
+@ doctor | Du suchst einen Menschen und hast nur wenige Hinweise | Suche
+In einem dunklen Flur fällt unter einer Tür ein warmer Lichtstreifen hervor: Er zittert, und es riecht nach Wachs.
+? Was weißt du schon?
++ Dort brennt eine Kerze, und jemand hat sie angezündet || Die Tür ist zu. Aber durch das Licht weißt du, was dort leuchtet.
+- Nichts || Du gehst auf Zehenspitzen. Also weißt du etwas.
+- Wer genau dort sitzt || Licht nennt keinen Namen. Nur: Hier brennt eine Kerze.
+* Der Lichtstreifen: Man sieht daran, was dort leuchtet
+Bei der Anmeldung sagt man: „Sie brauchen Anna.“ Heute sind vier Annas da: eine Ärztin, ein Mädchen, eine Urgroßmutter und eine Putzfrau.
+? Was weißt du über deine Anna?
++ Durch den Namen — nichts || Vier Annas sehen dich an. Sie sind ganz verschieden.
+- Dass sie nett ist || Eine von den vieren ist heute sehr böse.
+- Ihr Alter || Von drei bis neunzig.
+* Ein Name bei vier verschiedenen Menschen
+Urgroßmutter Anna schläft tief, man kann sie nicht wecken. Du rufst leise ihren Namen — und die Lider zucken.
+? Was hast du über den Namen verstanden?
++ Er hängt mit dem Leben selbst zusammen. Wie — das ist uns verborgen || Sie öffnet die Augen. „Hat jemand gerufen?“ Mehr weiß sie nicht.
+- Die laute Stimme hat sie geweckt || Du hast geflüstert.
+- Jetzt sehe ich, wie das geht || Gesehen hast du nur, dass die Lider zuckten.
+* Man rief — und sie wachte auf, aber die Verbindung sieht man nicht
+@ dev | Du suchst, woher ein Signal kommt | Suche
+Auf der Karte des Netzes ist ein Punkt: Er antwortet jede Sekunde, gleichmäßig, ohne Aussetzer.
+? Was weißt du schon?
++ Dort arbeitet etwas, und es ist eine Maschine, kein Mensch || Allein durch das Signal hast du etwas über das erfahren, was es sendet.
+- Nichts: Punkte gibt es viele || Aber wenn er ausginge, würdest du aufschrecken.
+- Alles über den, der sie aufgestellt hat || Das Signal sagt: „Ich bin da.“ Mehr nicht.
+* Das gleichmäßige Signal: Man sieht daran, dass dort etwas ist
+Man schreibt dir: „Wende dich an admin.“ Davon gibt es neun im System.
+? Was hat dir dieser Name gesagt?
++ Über jeden der neun — nichts || Einer forscht, einer geht zur Schule, einer ist ein vergessenes Testkonto.
+- Dass er der Chef ist || Der Schüler heißt auch admin. In seinem Spiel.
+- Dass sie einander vertreten || Acht von neun haben deine Frage nicht verstanden.
+* Ein Name bei neun Verschiedenen
+Du tippst den Namen ein, drückst Enter — und irgendwo am anderen Ende der Welt klingelt bei jemandem das Telefon.
+? Was siehst du von dieser Verbindung?
++ Dass es sie gibt. Wie sie gemacht ist, bleibt mir verborgen und ihm auch || Er meldet sich: „Hallo? Haben Sie mich gerufen?“
+- Nichts, das war Zufall || Du hast noch einmal getippt. Er hat sich noch einmal gemeldet.
+- Ihn ganz || Du hörst „Hallo“.
+* Man tippt den Namen — und er antwortet, aber die Verbindung sieht man nicht
+@ teacher | Du suchst einen neuen Schüler | Suche
+Abend, die Schule ist dunkel, nur in einem Fenster ist Licht: grün, wie von einer Tischlampe.
+? Was weißt du schon?
++ Dort brennt eine Lampe, und jemand sitzt bei ihr || Du hast kein Gesicht gesehen. Aber das Licht hat schon etwas erzählt.
+- Nichts || Du steigst genau in dieses Stockwerk hinauf.
+- Dass er es ist und was er schreibt || Die Lampe erzählt nicht, wer unter ihr sitzt.
+* Das Licht im Fenster: Man sieht daran, was dort leuchtet
+In der Liste steht „Sascha“. In der Schule gibt es fünf: zwei Mädchen, zwei Jungen und den Hausmeister.
+? Was hast du über den Neuen erfahren?
++ Aus dem Namen — nichts || Die fünf sind ganz verschieden. Der Name ist einer.
+- Dass es ein Junge ist || Zwei Saschas mit Zöpfen sehen das anders.
+- Dass er still ist || Du hast noch nicht gehört, wie Sascha, der Hausmeister, singt.
+* Ein Name bei fünf verschiedenen Menschen
+Er sitzt unter der Lampe, mit dem Rücken zu dir, und hört die Schritte nicht. Du sagst: „Sascha.“
+? Was ist passiert?
++ Er hat sich ganz umgedreht. Was ihn umgedreht hat, sehen weder ich noch er || „Woher wissen Sie, wie ich heiße?“, fragt er und lächelt.
+- Er hat ein Geräusch gehört || Schritte waren auch ein Geräusch. Da hat er sich nicht umgedreht.
+- Jetzt kenne ich ihn || Du weißt, wie man ihn ruft. Das Kennenlernen kommt noch.
+* Man rief — und er drehte sich ganz um, aber die Verbindung sieht man nicht
+@ business | Du suchst in einer fremden Stadt einen Lieferanten | Suche
+Nebel, ein Anlegesteg. Vor dir schaukelt ein rotes Licht auf und ab.
+? Was weißt du schon?
++ Dort ist eine Laterne, und sie hängt an einem Boot || Allein durch das Licht hast du erfahren, was leuchtet und dass Wasser darunter ist.
+- Nichts: Es ist neblig || Aber du gehst dahin, wo es schaukelt.
+- Dass das Boot einem ehrlichen Menschen gehört || Davon sagt das Licht nichts.
+* Das Licht im Nebel: Man sieht daran, was dort leuchtet
+Man hat dir gesagt: „Fragen Sie nach Martin.“ Am Steg gibt es sechs.
+? Was weißt du über deinen?
++ Durch den Namen — nichts || Ein Fischer, ein Bankier, ein Junge, zwei Brüder und ein Papagei.
+- Dass man mit ihm Geschäfte machen kann || Mit dem Papagei wohl kaum.
+- Dass er von hier ist || Der Bankier ist gestern angekommen.
+* Ein Name bei sechs Verschiedenen
+Einer sitzt mit dem Rücken zu dir, in Gedanken, und hört nicht, wie ringsum gefeilscht wird. Du sagst: „Martin.“
+? Was hast du bemerkt?
++ Der Name kam durch den ganzen Lärm bei ihm an. Auf welchem Weg — das sieht man nicht || „Ja?“, dreht er sich um. Er weiß selbst nicht, warum er gerade das gehört hat.
+- Er hat gute Ohren || Er hat nicht gehört, wie neben ihm eine Kiste umfiel.
+- Jetzt ist klar, wer er ist || Klar ist, dass er Martin heißt. Mehr nicht.
+* Man rief — und er hörte es durch den Lärm, aber die Verbindung sieht man nicht
+@ home | Du suchst einen entfernten Verwandten | Suche
+Eine unbekannte Straße. In einem Haus leuchtet ein Fenster warm und zittert ein wenig.
+? Was weißt du schon?
++ Dort brennen Kerzen, und jemand ist zu Hause || Die Tür ist noch zu. Aber das Licht hat schon von sich erzählt.
+- Nichts || Aber du hast genau diese Tür gewählt.
+- Dass es das richtige Haus ist || Das Licht sagt: „Hier wohnt jemand.“ Wer — das sagt es nicht.
+* Das warme Fenster: Man sieht daran, was dort leuchtet
+Du suchst Onkel David. In der Familie gibt es sieben: In jeder Generation hieß jemand so.
+? Was sagt dir der Name?
++ Über ihn selbst — nichts || Einer war Schmied, ein anderer Geiger, der dritte ist zwei Jahre alt.
+- Dass er seinem Urgroßvater ähnlich sieht || Der Zweijährige sicher nicht.
+- Dass er der Älteste ist || Unter ihnen war auch der Allerjüngste.
+* Ein Name bei sieben verschiedenen Menschen
+Die Tür ist offen. Ein alter Mann schlummert im Sessel und hört dich nicht. Du rufst: „David.“
+? Was hast du gesehen?
++ Der Name hat ihn zurückgeholt. Wie — das wissen weder ich noch er || „So hat mich meine Mama gerufen“, sagt er, noch mit geschlossenen Augen.
+- Er hat nicht fest geschlafen || Die Tür schlug zweimal zu, er rührte sich nicht.
+- Jetzt habe ich ihn ganz vor mir || Vor dir sind seine Augen. Erzählen wird er bis zum Morgen, und auch das ist nicht alles.
+* Man rief — und er kam zurück, aber die Verbindung sieht man nicht

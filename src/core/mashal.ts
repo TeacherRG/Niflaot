@@ -1,6 +1,6 @@
 /**
  * «Профессиональная притча» (MashalPage.tsx): карточка дня, выбранная профессия, отметка «пройдено», притча от ИИ.
- * Правила — mashalRules.ts. Карточка — public/maamarim/<маамар>/mashal/<NN>.json (пока только по-русски).
+ * Правила — mashalRules.ts. Карточка — public/maamarim/<маамар>/mashal/<NN>.json (по-русски; по-немецки — …/mashal/de/<NN>.json).
  * Профессия — `niflaot:profession` = {id?, own?}: только на устройстве. Отметки — `niflaot:mashal-done` =
  * {"<маамар>:<день>": время в с}: синхронизируются, как `niflaot:maamar-done`.
  * История для своей профессии — сервер проекта (assistant/src/mashal.ts): POST /mashal; ответ помнится на устройстве.
@@ -13,7 +13,7 @@ import { markStudied } from './habit';
 import { earn } from './coins';
 import { ASSISTANT_URL } from './assistant';
 import { dayOn } from './maamar';
-import { MAAMARIM, dayFile, maamarById, type Maamar } from '../maamarim';
+import { MAAMARIM, dayFile, maamarById, type Maamar, type MashalLang } from '../maamarim';
 import { cardStamp, cleanProfession, parableProblems, professionKey, PROFESSIONS, type MashalCard, type ProId, type ProParable } from './mashalRules';
 import type { AudioManifest } from './mashalAudio';
 
@@ -29,8 +29,8 @@ export function gameDay(m: Maamar, asked?: number, today = localToday()): number
   return Math.max(1, Math.min(m.days.length, asked ?? [...days].reverse().find((d) => d <= plan) ?? days[0] ?? 1));
 }
 
-export const loadMashalCard = (id: string, day: number): Promise<MashalCard | null> =>
-  fetch(`${root()}maamarim/${id}/mashal/${dayFile(day)}.json`).then(
+export const loadMashalCard = (id: string, day: number, lang: MashalLang = 'ru'): Promise<MashalCard | null> =>
+  fetch(`${root()}maamarim/${id}/mashal/${lang === 'ru' ? '' : `${lang}/`}${dayFile(day)}.json`).then(
     (r) => (r.ok ? (r.json() as Promise<MashalCard>).catch(() => null) : null),
     () => null,
   );

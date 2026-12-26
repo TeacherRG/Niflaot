@@ -1,0 +1,151 @@
+# map 0 1 2 3
+@ engineer | Du suchst den Erbauer eines Leuchtturms | Geheimnis
+Auf der Insel stehen ein Leuchtturm und daneben ein Wassertank. Jedes Schiff bekommt von hier Wasser, und am Abend ist der Tank leer.
+? Was schreibst du über den Tank?
++ Er gibt — und verändert sich dabei: Vorher war mehr da, jetzt weniger || Der Wärter klopft an den Tank. Es klingt dumpf und leer.
+- Er ist großzügig || Ja. Aber morgen muss man ihn füllen, sonst hat er nichts zu geben.
+- Das Wasser geht nie zu Ende || Am Abend war es zu Ende. Der Kapitän des letzten Schiffes wartet.
+* Der Wassertank: Er gibt — und wird leerer
+Es ist dunkel, der Leuchtturm brennt. Nebel, der Strahl verschwindet und kommt wieder. Du steigst zur Lampe hinauf.
+? Was hat der Nebel an der Lampe selbst verändert?
++ Nichts. Es ändert sich der Strahl, nicht sie || Hundert Schiffe fahren nach diesem Licht, und die Lampe ist dieselbe wie vor dem ersten.
+- Sie wird schwächer, wenn der Strahl verschwindet || Du stehst neben ihr. Sie brennt gleichmäßig.
+- Sie verbraucht sich an jedem Schiff || Ein Schiff ist vorbei. Das zweite. Das zehnte. Das Licht ist wie vorher.
+* Der Strahl: Er leuchtet — und die Lampe ändert sich nicht
+An der Wand steht der Name des Erbauers. Einer nennt ihn im Tagebuch gut, ein anderer erwähnt ihn nie.
+? Was sagt dieser Name über ihn selbst?
++ Durch den Namen wurde er nicht mehr und nicht weniger. Der Name ist nur ein Schimmer || Du fährst mit dem Finger über die Buchstaben. Er war derselbe, bevor man sie eingeritzt hat.
+- Am Namen sieht man, wie er war || Sechs Buchstaben. Keine Stimme, kein Gesicht.
+- Wenn man den Namen vergisst, gibt es ihn nicht mehr || Man hat ihn vergessen, und der Leuchtturm steht.
+* Der Name an der Wand: gerufen oder nicht — er ist derselbe
+Du willst den Bericht abschließen. Du hast den Tank, den Strahl, den Namen.
+? Hast du ihn selbst gefunden?
++ Nein. Er selbst ist nicht der Strahl und nicht der Name || In der letzten Zeile lässt du eine Stelle leer. Es ist die ehrlichste Zeile im Bericht.
+- Ja: Der Strahl, das ist er || Der Strahl gleitet über deine Hand und verschwindet. Nein.
+- Ja: Hier steht doch der Name || Du liest ihn laut. Niemand antwortet.
+* Der Erbauer selbst: nicht im Strahl und nicht im Namen
+@ doctor | Du suchst den Arzt, der deine Stadt gerettet hat | Geheimnis
+Im alten Krankenhaus erzählt man: Er gab den Kranken sein eigenes Blut. Danach lag er jedes Mal zwei Tage lang blass im Bett.
+? Was schreibst du darüber?
++ Er gab — und er selbst hatte weniger || Die Schwester zeigt dir die Liege, auf der er danach lag.
+- Ihm machte das nichts aus || Doch: zwei Tassen süßer Tee und ein Tag ohne Kraft.
+- Ärzten geht das Blut nicht aus || Es geht jedem aus.
+* Das Blut, das er gab: Er hatte danach weniger
+Die Kranken erzählen: Er kam herein, und es wurde leichter. Einfach, weil er da war.
+? Was verlor er, wenn es durch ihn leichter wurde?
++ Nichts. Er kam zum Hundertsten genau so wie zum Ersten || „Wie die Sonne“, sagt eine alte Frau. „Der geht ja auch nichts verloren.“
+- Kraft, wie beim Blut || Nach dem Blutgeben lag er. Hier aber ging er weiter und lächelte.
+- Er tat das mit Absicht || Niemand kann sich erinnern, dass er etwas getan hätte.
+* Seine Wärme: Sie wärmte — und wurde nicht weniger
+An der Tür ist ein Schild mit seinem Namen. Die einen nannten ihn Professor, die anderen verwechselten den Namen.
+? Was änderte sich dadurch an ihm?
++ Nichts: Den Namen brauchten wir, um ihn zu rufen || Er drehte sich bei jedem um.
+- Er wurde wichtiger, wenn man Professor sagte || Die Schwester lacht: „Wichtiger? Er hat den Boden gewischt.“
+- Am Namen erkennt man, wie er war || Du liest das Schild zum dritten Mal. Es schweigt.
+* Der Name an der Tür: gerufen oder nicht — er ist derselbe
+Die Stadt will ein Denkmal. Der Bildhauer wartet auf deine Worte: Wie war er?
+? Was sagst du?
++ Ich kenne seine Wärme und seinen Namen. Ihn selbst nicht || Der Bildhauer legt den Meißel hin. Dann meißelt er nur den Namen und eine Sonne.
+- Er war warm, das ist er || Warm war es uns. Und er?
+- Ich habe den Namen, das reicht || In der Stadt heißen elf Leute so.
+* Der Arzt selbst: nicht in der Wärme und nicht im Namen
+@ dev | Du suchst, wer ein berühmtes Programm geschrieben hat | Geheimnis
+Er verschenkte seine Server an alle, die darum baten. Dann verschenkte er den letzten — und seine eigene Seite ging aus.
+? Was schreibst du auf?
++ Er gab — und er hatte weniger || Im Protokoll sieht man es: acht, sieben … null.
+- Einen echten Entwickler kostet das nichts || Es hat ihn seine Seite gekostet.
+- Server hat er immer genug || Der letzte Eintrag: null.
+* Die Server: gegeben — und weniger geworden
+Aber sein Code ist offen. Man hat ihn eine Million Mal heruntergeladen.
+? Wie viel Code hat er noch?
++ Genauso viel: Von einer Million Kopien fehlt ihm keine Zeile || Du lädst ihn zum einmillionundersten Mal herunter. Bei ihm ist alles wie zuvor.
+- Um eine Million Kopien weniger || Du zählst die Zeilen im Original. Alle sind da.
+- Keinen mehr: Er gehört jetzt anderen || Das Original liegt, wo es lag.
+* Sein Code: Er leuchtet allen — und wird nicht weniger
+Unter dem Code steht eine Unterschrift — ein kurzer Spitzname.
+? Was hast du daraus über ihn erfahren?
++ Wie man ihn nennt. Über ihn selbst fast nichts || Zwei Silben und eine Zahl.
+- Was für ein Mensch er ist || Drei Leute mit demselben Spitznamen schreiben dir. Keiner davon ist er.
+- Dass es ihn ohne Unterschrift nicht gäbe || In den ersten Versionen fehlt sie. Und ihn gab es.
+* Die Unterschrift: mit ihr oder ohne sie — er ist derselbe
+Du schreibst den Artikel „Wer ist er?“
+? Wie endet er?
++ Hier ist sein Code, hier die Unterschrift. Er selbst ist dahinter, und wir haben ihn nicht gesehen || Ein Kommentar ohne Namen: „Danke. Der genaueste Artikel.“
+- Er ist sein Code || Der Code ist ganz offen. Wo ist er denn darin?
+- Er ist die Unterschrift || Zwei Silben und eine Zahl. Nein.
+* Er selbst: nicht im Code und nicht in der Unterschrift
+@ teacher | Du suchst den Lehrer deiner Mutter | Geheimnis
+Er verschenkte seine Bücher an die Schüler. Im Alter waren seine Regale leer.
+? Was schreibst du auf?
++ Er gab Bücher — und er hatte immer weniger || Auf der Tapete sind helle Rechtecke, wo die Regale standen.
+- Er gab sie gern, also hat er nichts verloren || Gern — ja. Aber die Regale sind leer.
+- Die Bücher kamen später zurück || Mamas Buch steht bis heute bei euch.
+* Die Bücher: gegeben — und weniger geworden
+Und er unterrichtete: Vierzig Jahre erklärte er dasselbe, Hunderten von Kindern.
+? Wie viel wusste er nach dem letzten Schüler?
++ Genauso viel: Wissen leuchtet und wird nicht weniger || Mama lacht: „Er hat sich noch mehr gefreut als wir.“
+- Weniger: Er hatte alles verteilt || Der letzte Schüler sagt: „Er wusste alles so, als erklärte er es zum ersten Mal.“
+- Er wurde müde und vergaß es || Müde wurde er. Aber vergessen hat er nichts.
+* Seine Erklärung: Sie leuchtet allen — und wird nicht weniger
+Die Kinder riefen ihn beim Spitznamen, die Erwachsenen sagten „Herr Lehrer“.
+? Wie war er in Wirklichkeit — wie der Spitzname oder wie der „Herr Lehrer“?
++ Weder noch: Er war derselbe, wie man ihn auch rief || Er drehte sich bei beiden um.
+- Wie der „Herr Lehrer“: Das ist seriöser || Die Kinder sehen das anders.
+- Wie der Spitzname: Kinder lügen nicht || Die Erwachsenen erinnern sich an einen anderen. Und er ist einer.
+* Name und Spitzname: wie man auch ruft — er ist derselbe
+Mama fragt: „Und, habt ihr ihn gefunden?“
+? Was antwortest du?
++ Wir haben sein Licht und seinen Namen gefunden. Ihn selbst nicht || Mama nickt: „Mir geht es seit vierzig Jahren genauso.“
+- Ja, hier ist ein Heft mit seinen Stunden || Mama streicht über das Heft: „Das sind seine Stunden.“
+- Ja, hier ist ein Foto mit Unterschrift || Die Unterschrift ist da. Das Gesicht auf dem Bild kann man nicht erkennen.
+* Der Lehrer selbst: nicht in den Stunden und nicht im Namen
+@ business | Du suchst den Gründer eines alten Marktes | Geheimnis
+Man sagt, er lieh allen Geld aus seinem eigenen Beutel. Am Monatsende war der Beutel leer.
+? Was schreibst du auf?
++ Er gab — und er hatte weniger || Im Rechnungsbuch endet die Spalte mit einer Null.
+- Ein Reicher merkt das nicht || Er hat jede Münze aufgeschrieben.
+- Schulden bekam er immer zurück || Nicht immer, wenn man die Null ansieht.
+* Der Beutel: gegeben — und weniger geworden
+Und solange er da war, wurde auf dem Markt nicht betrogen. Er saß einfach am Tor.
+? Was kostete ihn diese Ehrlichkeit ringsum?
++ Nichts: Sie ging von ihm aus wie Licht und wurde nicht weniger || Ein alter Händler sagt: „Er saß am Tor — und die Hand legte von selbst das richtige Gewicht auf.“
+- Kraft und Nerven || „Welche Nerven?“, wundert sich der Händler. „Er trank Tee.“
+- Geld für Wachleute || Wachleute gab es nicht.
+* Seine Ehrlichkeit: Sie leuchtet allen — und wird nicht weniger
+Über dem Tor hängt ein Schild mit seinem Namen. Einmal nahm man es zur Reparatur ab.
+? Was änderte sich an ihm, solange das Schild fehlte?
++ Nichts: Der Name ist für die, die den Weg suchen || Er saß unter dem leeren Brett und trank denselben Tee.
+- Man achtete ihn nicht mehr || Die Gewichte stimmten auch ohne Schild.
+- Er war niemand mehr || Frag die, die vorbeigingen.
+* Das Schild mit dem Namen: da oder nicht — er ist derselbe
+Man bittet dich, Touristen zu erzählen, wer er war.
+? Was sagst du?
++ Hier ist sein Tor, hier sein Name. Er selbst hat sich uns nicht gezeigt || Die Touristen gehen leiser durch das Tor, als sie gekommen sind.
+- Er war die Ehrlichkeit || Ehrlichkeit hast du auf den Waagen gesehen. Und ihn?
+- Er war der auf dem Schild || Auf dem Schild ist Farbe.
+* Der Gründer selbst: nicht in der Ehrlichkeit und nicht im Namen
+@ home | Du möchtest wissen, wie dein Urgroßvater war | Geheimnis
+Er gab seinen Mantel jedem, der fror. Den Winter verbrachte er im Pullover.
+? Was schreibst du auf?
++ Er gab ihn weg — und hatte keinen mehr || Urgroßmutter strickte damals einen zweiten Pullover.
+- Ihm war nicht kalt || Doch. Er sagte es nur nicht.
+- Er hatte viele Mäntel || Einen.
+* Der Mantel: gegeben — und nicht mehr da
+Und in sein Haus kam man, um sich zu wärmen, einfach so: um neben ihm zu sitzen.
+? Wurde ihm davon kälter?
++ Nein: Seine Wärme reichte für alle, und er blieb derselbe || „Wie von der Sonne“, sagt die Tante. „Für alle, und sie selbst wird nicht weniger.“
+- Ja, Gäste machen müde || Traurig war er nur, wenn niemand kam.
+- Er ertrug es aus Höflichkeit || Die Tante lacht Tränen.
+* Seine Wärme: Sie wärmt alle — und wird nicht weniger
+In den Papieren ist sein Name auf drei Arten geschrieben.
+? Welcher davon ist er?
++ Keiner: Er war bei allen dreien derselbe || Er verwechselte sie selbst und machte sich nichts daraus.
+- Der im Pass || Den Pass bekam er mit vierzig. Und davor?
+- Wie Urgroßmutter ihn rief || Urgroßmutter rief: „He, du!“
+* Der Name in drei Papieren: wie man ihn auch schreibt — er ist derselbe
+Deine Tochter malt einen Stammbaum und lässt einen Kreis für ihn frei.
+? Was soll in den Kreis?
++ Der Name und eine kleine Sonne daneben. Ihn selbst haben wir nicht gesehen || Die Tochter überlegt und malt den Kreis noch einmal, etwas größer.
+- Ein Ofen: Von ihm kam Wärme || Die Wärme kam von ihm. Aber er ist kein Ofen.
+- Nur der Name: Das genügt || „Wie war er denn?“, fragt die Tochter. Der Name antwortet nicht.
+* Der Urgroßvater selbst: nicht in der Wärme und nicht im Namen

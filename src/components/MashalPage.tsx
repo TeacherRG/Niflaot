@@ -7,7 +7,7 @@ import { MashalQuest } from './MashalQuest';
 import { heNum } from '../core/rambam';
 import { setOtherPage } from '../core/assistant';
 import { useHebrewOnlyOk } from '../core/hebrewOnly';
-import { maamarLang, maamarTr, type MaamarDay } from '../maamarim';
+import { maamarLang, maamarTr, mashalIn, mashalLang, type MaamarDay } from '../maamarim';
 import type { MashalCard } from '../core/mashalRules';
 import { gameDay, gameMaamar, loadMashalCard, mashalKey, saveProfession, useMashalDone } from '../core/mashal';
 import { loadQuest, readQuestRun, saveQuestRun, type QuestDay, type QuestStage } from '../core/mashalQuest';
@@ -36,21 +36,24 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
   const canRead = heOk || !!maamarTr(m, locale);
   const [done, mark] = useMashalDone();
   const key = mashalKey(m.id, day);
+  // тексты игры: сменился язык сайта — грузятся заново, начатая игра продолжается с того же места
+  const text = mashalLang(locale);
+  const load = `${key}:${text}`;
   const [data, setData] = useState<{ key: string; card: MashalCard; quest: QuestDay } | { key: string; card: null } | null>(null);
   const [stage, setStage] = useState<QuestStage | 'start'>('start');
-  const now = data?.key === key ? data : null;
+  const now = data?.key === load ? data : null;
   const playing = !!now?.card && stage !== 'start' && stage !== 'end';
 
   useEffect(() => {
     let live = true;
     setStage('start');
-    (days.includes(day) ? Promise.all([loadMashalCard(m.id, day), loadQuest(m.id, day)]) : Promise.resolve([null, null] as const)).then(
-      ([card, quest]) => live && setData(card && quest ? { key, card, quest } : { key, card: null }),
+    (days.includes(day) ? Promise.all([loadMashalCard(m.id, day, text), loadQuest(m.id, day, text)]) : Promise.resolve([null, null] as const)).then(
+      ([card, quest]) => live && setData(card && quest ? { key: load, card, quest } : { key: load, card: null }),
     );
     return () => {
       live = false;
     };
-  }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [load]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     document.title = `${t('pm.title')} · ${m.title[lang]}, ${t('maamar.dayShort', { n: day })} · ${t('app.title')}`;
@@ -115,7 +118,7 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
             {t('pm.dayOf', { n: day, m: total })} · <b>{dayKind(meta, t)}.</b> {meta.title[lang]}
             {isDone(day) && stage !== 'end' && <span className="msh-chip">✓ {t('pm.done')}</span>}
           </p>
-          {locale !== 'ru' && <p className="msh-note">{t('pm.ruOnly')}</p>}
+          {!mashalIn(locale) && <p className="msh-note">{t('pm.ruOnly')}</p>}
         </header>
 
         {!now ? (
@@ -141,7 +144,7 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
         ) : (
           <>
             <MashalQuest
-              key={key}
+              key={load}
               card={now.card}
               quest={now.quest}
               total={total}

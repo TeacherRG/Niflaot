@@ -5,7 +5,7 @@ import { QrCode } from './QrCode';
 import { heNum } from '../core/rambam';
 import { NIFLAOT_LOGO, PRINT_PARTNERS } from '../core/partners';
 import { SITE_HOST, routeLink } from '../core/site';
-import { maamarLang, type Maamar, type MaamarDay } from '../maamarim';
+import { maamarLang, mashalIn, mashalLang, type Maamar, type MaamarDay } from '../maamarim';
 import { PROFESSIONS, type MashalCard, type ProId } from '../core/mashalRules';
 import { gameDay, gameMaamar, loadMashalCard, useProfession } from '../core/mashal';
 import { loadQuest, type QuestStory } from '../core/mashalQuest';
@@ -15,8 +15,8 @@ import './mashalPrint.css';
 type T = ReturnType<typeof useI18n>['t'];
 /** что это за день, словами: «Вступление», «Маамар Ребе Раяца, 5710», «Маамар Ребе, глава א» */
 const dayKind = (d: MaamarDay, t: T) => (d.kind === 'rebbe' ? t('maamar.kind.rebbe', { n: d.letter ?? '' }) : t(d.kind === 'ryz' ? 'maamar.kind.ryz' : 'maamar.kind.intro'));
-/** тексты карточки — по-русски: на сайте другого языка (и справа налево) они остаются русскими абзацами */
-const RU = { lang: 'ru', dir: 'ltr' } as const;
+/** язык текстов карточки: игра есть по-русски и по-немецки; на сайте другого языка (и справа налево) — русские абзацы */
+const textIn = (locale: string) => ({ lang: mashalLang(locale), dir: 'ltr' }) as const;
 /** мягкий перенос в названии профессии нужен плитке, а в заголовке окна и имени файла мешает */
 const plain = (s: string) => s.replace(/\u00AD/g, '');
 
@@ -41,25 +41,28 @@ export function MashalPrint({ id, day: asked }: { id?: string; day?: number }) {
   const pro: ProId | null = picked ?? (game && 'id' in game ? game.id : null);
   const [all, setAll] = useState(false);
   const [opt, setOpt] = useState(readPrintOptions);
-  const [cards, setCards] = useState<Record<number, { card: MashalCard; pro: Record<ProId, QuestStory> } | null>>({});
+  const [cards, setCards] = useState<Record<string, { card: MashalCard; pro: Record<ProId, QuestStory> } | null>>({});
   const [pdf, setPdf] = useState<{ state: 'idle' | 'error' } | { state: 'busy'; n: number; of: number } | { state: 'ready'; file: File }>({ state: 'idle' });
+  const text = mashalLang(locale);
+  /** карточка дня на языке листа */
+  const slot = (d: number) => `${text}:${d}`;
   const root = useRef<HTMLDivElement>(null);
   const list = useMemo(() => (all ? days : days.includes(day) ? [day] : []), [all, days, day]);
 
   useEffect(() => {
     let live = true;
-    const need = list.filter((d) => !(d in cards));
+    const need = list.filter((d) => !(slot(d) in cards));
     if (need.length)
-      void Promise.all(need.map((d) => Promise.all([loadMashalCard(m.id, d), loadQuest(m.id, d)]).then(([card, q]) => [d, card && q ? { card, pro: q.pro } : null] as const))).then((got) => {
+      void Promise.all(need.map((d) => Promise.all([loadMashalCard(m.id, d, text), loadQuest(m.id, d, text)]).then(([card, q]) => [slot(d), card && q ? { card, pro: q.pro } : null] as const))).then((got) => {
         if (live) setCards((x) => ({ ...x, ...Object.fromEntries(got) }));
       });
     return () => {
       live = false;
     };
-  }, [m.id, list]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [m.id, list, text]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const loaded = list.every((d) => d in cards);
-  const sheets = list.filter((d) => cards[d]);
+  const loaded = list.every((d) => slot(d) in cards);
+  const sheets = list.filter((d) => cards[slot(d)]);
   const ready = !!pro && loaded && sheets.length > 0;
   const scope = all ? t('pm.print.all', { n: days.length }) : t('pm.dayOf', { n: day, m: m.days.length });
 
@@ -129,7 +132,7 @@ export function MashalPrint({ id, day: asked }: { id?: string; day?: number }) {
         </p>
         <h1 id="mshp-h">{t('pm.print.h')}</h1>
         <p className="mshp-intro">{t('pm.print.lead')}</p>
-        {locale !== 'ru' && <p className="mshp-hint">{t('pm.ruOnly')}</p>}
+        {!mashalIn(locale) && <p className="mshp-hint">{t('pm.ruOnly')}</p>}
 
         <h2 id="mshp-pro">{t('pm.pro.h')}</h2>
         <div className="mshp-tiles" role="group" aria-labelledby="mshp-pro">
@@ -200,7 +203,7 @@ export function MashalPrint({ id, day: asked }: { id?: string; day?: number }) {
         </div>
       )}
 
-      {ready && sheets.map((d, i) => <Sheet key={`${d}:${pro}`} m={m} day={d} card={cards[d]!.card} story={cards[d]!.pro[pro!]} pro={pro!} answers={opt.answers} first={i === 0} />)}
+      {ready && sheets.map((d, i) => <Sheet key={`${slot(d)}:${pro}`} m={m} day={d} card={cards[slot(d)]!.card} story={cards[slot(d)]!.pro[pro!]} pro={pro!} answers={opt.answers} first={i === 0} />)}
     </div>
   );
 }
@@ -373,6 +376,7 @@ function Sheet({ m, day, card, story, pro, answers, first }: { m: Maamar; day: n
   const { t, locale, ui } = useI18n();
   const lang = maamarLang(locale);
   const meta = m.days[day - 1];
+  const TXT = textIn(locale);
   const paper = useMemo(() => paperDay(card, m.id, day), [card, m.id, day]);
   const letter = (k: number) => paperLetter(k, ui);
   const question = card.break.kind === 'said' ? t('pm.break.h.said') : t('pm.step.4');
@@ -420,17 +424,17 @@ function Sheet({ m, day, card, story, pro, answers, first }: { m: Maamar; day: n
           <blockquote className="he" lang="he" dir="rtl">
             {card.mashal.he}
           </blockquote>
-          <p className="mshp-tr" {...RU}>
+          <p className="mshp-tr" {...TXT}>
             {card.mashal.tr}
           </p>
           <p className="mshp-cap">{t('pm.s1.what')}</p>
-          <p {...RU}>{card.mashal.text}</p>
+          <p {...TXT}>{card.mashal.text}</p>
         </section>
         <section className="mshp-sec blue">
           {head(2, plain(t(`pm.eyes.${pro}`)))}
           {/* история квеста — уже с решениями: каждая сцена абзацем, решение выделено */}
           {story.scenes.map((x, i) => (
-            <p key={i} {...RU}>
+            <p key={i} {...TXT}>
               {i === 0 && `${story.role}. `}
               {x.t} <b>{x.o[0].x}</b>
               {/[.?!…»]$/.test(x.o[0].x) ? ' ' : '. '}
@@ -452,7 +456,7 @@ function Sheet({ m, day, card, story, pro, answers, first }: { m: Maamar; day: n
                 <li key={k}>
                   <span className="mshp-box" aria-hidden="true" />
                   <b>{k + 1}.</b>
-                  <span {...RU}>{p.n}</span>
+                  <span {...TXT}>{p.n}</span>
                 </li>
               ))}
             </ol>
@@ -463,7 +467,7 @@ function Sheet({ m, day, card, story, pro, answers, first }: { m: Maamar; day: n
               {paper.images.map((x, k) => (
                 <li key={k}>
                   <b className="mshp-letter">{letter(k)}</b>
-                  <span {...RU}>{x.text}</span>
+                  <span {...TXT}>{x.text}</span>
                 </li>
               ))}
             </ol>
@@ -481,7 +485,7 @@ function Sheet({ m, day, card, story, pro, answers, first }: { m: Maamar; day: n
             <li key={k}>
               <span className="mshp-box round" aria-hidden="true" />
               <b className="mshp-letter">{letter(k)}</b>
-              <span {...RU}>{o.text}</span>
+              <span {...TXT}>{o.text}</span>
             </li>
           ))}
         </ol>
@@ -509,7 +513,7 @@ function Sheet({ m, day, card, story, pro, answers, first }: { m: Maamar; day: n
               <b>
                 {t('pm.chain.4')}: {letter(paper.right)}.
               </b>{' '}
-              <span {...RU}>{card.break.why}</span>
+              <span {...TXT}>{card.break.why}</span>
             </p>
             <p className="mshp-cap with">
               <span>{t('pm.break.src')}</span>
@@ -518,7 +522,7 @@ function Sheet({ m, day, card, story, pro, answers, first }: { m: Maamar; day: n
             <blockquote className="he" lang="he" dir="rtl">
               {card.break.he}
             </blockquote>
-            <p className="mshp-tr" {...RU}>
+            <p className="mshp-tr" {...TXT}>
               {card.break.tr}
             </p>
           </section>
@@ -528,13 +532,13 @@ function Sheet({ m, day, card, story, pro, answers, first }: { m: Maamar; day: n
           <div className="mshp-two">
             <div>
               <p className="mshp-cap">{t('pm.life.idea')}</p>
-              <p className="mshp-idea" {...RU}>
+              <p className="mshp-idea" {...TXT}>
                 {card.idea}
               </p>
             </div>
             <div>
               <p className="mshp-cap">{t('pm.life.step')}</p>
-              <p {...RU}>{card.life}</p>
+              <p {...TXT}>{card.life}</p>
             </div>
           </div>
         </section>

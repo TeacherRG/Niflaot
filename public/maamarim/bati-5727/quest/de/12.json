@@ -1,0 +1,388 @@
+{
+ "day": 12,
+ "map": [
+  0,
+  1,
+  2
+ ],
+ "pro": {
+  "engineer": {
+   "role": "Du suchst im Dunkeln eine alte Station",
+   "gauge": "Suche",
+   "scenes": [
+    {
+     "t": "Nacht in den Bergen. In der Ferne ein Licht: gleichmäßig, weiß, es flackert nicht.",
+     "q": "Was weißt du schon?",
+     "o": [
+      {
+       "x": "Dort ist etwas, und es ist kein Lagerfeuer: So leuchtet eine Lampe",
+       "a": "Allein durch das Licht hast du etwas über das erfahren, was leuchtet. Nicht alles, aber etwas."
+      },
+      {
+       "x": "Nichts, bis ich dort bin",
+       "a": "Aber du gehst doch darauf zu und nicht in die andere Richtung."
+      },
+      {
+       "x": "Alles: Das ist Station Nummer sieben",
+       "a": "Licht nennt keine Nummer. Es sagt nur: Hier brennt eine Lampe."
+      }
+     ],
+     "clue": "Das Licht in der Ferne: Man sieht daran, was dort leuchtet"
+    },
+    {
+     "t": "Man sagt dir: „Frag nach Andreas.“ Im Dorf gibt es drei: einen Schweißer, ein Baby und einen tauben alten Mann.",
+     "q": "Was hat dir der Name gesagt?",
+     "o": [
+      {
+       "x": "Über den Menschen selbst — nichts",
+       "a": "Die drei sind ganz verschieden. Und der Name ist einer."
+      },
+      {
+       "x": "Dass er mutig ist: So übersetzt man den Namen",
+       "a": "Das Baby hat sich vor deinem Helm gefürchtet."
+      },
+      {
+       "x": "Dass alle drei verwandt sind",
+       "a": "Der alte Mann lacht: Er hat keine Verwandten."
+      }
+     ],
+     "clue": "Ein Name bei drei verschiedenen Menschen"
+    },
+    {
+     "t": "Du rufst ins Dunkel: „Andreas!“ Einer von den dreien dreht sich um.",
+     "q": "Wie hängt der Name mit ihm zusammen?",
+     "o": [
+      {
+       "x": "Irgendwie hängt er mit ihm zusammen: Er hat sich umgedreht. Aber wie — das sehen weder ich noch er",
+       "a": "Du fragst: „Was spürst du, wenn man dich ruft?“ Er zuckt mit den Schultern: „Ich drehe mich einfach um.“"
+      },
+      {
+       "x": "Gar nicht: Es ist nur ein Laut",
+       "a": "Bei einem anderen Laut hätte er sich nicht umgedreht."
+      },
+      {
+       "x": "Man sieht ihn ihm an",
+       "a": "Du siehst genau hin. Ein Mensch wie jeder andere."
+      }
+     ],
+     "clue": "Man ruft — und er dreht sich um, aber die Verbindung sieht man nicht"
+    }
+   ]
+  },
+  "doctor": {
+   "role": "Du suchst einen Menschen und hast nur wenige Hinweise",
+   "gauge": "Suche",
+   "scenes": [
+    {
+     "t": "In einem dunklen Flur fällt unter einer Tür ein warmer Lichtstreifen hervor: Er zittert, und es riecht nach Wachs.",
+     "q": "Was weißt du schon?",
+     "o": [
+      {
+       "x": "Dort brennt eine Kerze, und jemand hat sie angezündet",
+       "a": "Die Tür ist zu. Aber durch das Licht weißt du, was dort leuchtet."
+      },
+      {
+       "x": "Nichts",
+       "a": "Du gehst auf Zehenspitzen. Also weißt du etwas."
+      },
+      {
+       "x": "Wer genau dort sitzt",
+       "a": "Licht nennt keinen Namen. Nur: Hier brennt eine Kerze."
+      }
+     ],
+     "clue": "Der Lichtstreifen: Man sieht daran, was dort leuchtet"
+    },
+    {
+     "t": "Bei der Anmeldung sagt man: „Sie brauchen Anna.“ Heute sind vier Annas da: eine Ärztin, ein Mädchen, eine Urgroßmutter und eine Putzfrau.",
+     "q": "Was weißt du über deine Anna?",
+     "o": [
+      {
+       "x": "Durch den Namen — nichts",
+       "a": "Vier Annas sehen dich an. Sie sind ganz verschieden."
+      },
+      {
+       "x": "Dass sie nett ist",
+       "a": "Eine von den vieren ist heute sehr böse."
+      },
+      {
+       "x": "Ihr Alter",
+       "a": "Von drei bis neunzig."
+      }
+     ],
+     "clue": "Ein Name bei vier verschiedenen Menschen"
+    },
+    {
+     "t": "Urgroßmutter Anna schläft tief, man kann sie nicht wecken. Du rufst leise ihren Namen — und die Lider zucken.",
+     "q": "Was hast du über den Namen verstanden?",
+     "o": [
+      {
+       "x": "Er hängt mit dem Leben selbst zusammen. Wie — das ist uns verborgen",
+       "a": "Sie öffnet die Augen. „Hat jemand gerufen?“ Mehr weiß sie nicht."
+      },
+      {
+       "x": "Die laute Stimme hat sie geweckt",
+       "a": "Du hast geflüstert."
+      },
+      {
+       "x": "Jetzt sehe ich, wie das geht",
+       "a": "Gesehen hast du nur, dass die Lider zuckten."
+      }
+     ],
+     "clue": "Man rief — und sie wachte auf, aber die Verbindung sieht man nicht"
+    }
+   ]
+  },
+  "dev": {
+   "role": "Du suchst, woher ein Signal kommt",
+   "gauge": "Suche",
+   "scenes": [
+    {
+     "t": "Auf der Karte des Netzes ist ein Punkt: Er antwortet jede Sekunde, gleichmäßig, ohne Aussetzer.",
+     "q": "Was weißt du schon?",
+     "o": [
+      {
+       "x": "Dort arbeitet etwas, und es ist eine Maschine, kein Mensch",
+       "a": "Allein durch das Signal hast du etwas über das erfahren, was es sendet."
+      },
+      {
+       "x": "Nichts: Punkte gibt es viele",
+       "a": "Aber wenn er ausginge, würdest du aufschrecken."
+      },
+      {
+       "x": "Alles über den, der sie aufgestellt hat",
+       "a": "Das Signal sagt: „Ich bin da.“ Mehr nicht."
+      }
+     ],
+     "clue": "Das gleichmäßige Signal: Man sieht daran, dass dort etwas ist"
+    },
+    {
+     "t": "Man schreibt dir: „Wende dich an admin.“ Davon gibt es neun im System.",
+     "q": "Was hat dir dieser Name gesagt?",
+     "o": [
+      {
+       "x": "Über jeden der neun — nichts",
+       "a": "Einer forscht, einer geht zur Schule, einer ist ein vergessenes Testkonto."
+      },
+      {
+       "x": "Dass er der Chef ist",
+       "a": "Der Schüler heißt auch admin. In seinem Spiel."
+      },
+      {
+       "x": "Dass sie einander vertreten",
+       "a": "Acht von neun haben deine Frage nicht verstanden."
+      }
+     ],
+     "clue": "Ein Name bei neun Verschiedenen"
+    },
+    {
+     "t": "Du tippst den Namen ein, drückst Enter — und irgendwo am anderen Ende der Welt klingelt bei jemandem das Telefon.",
+     "q": "Was siehst du von dieser Verbindung?",
+     "o": [
+      {
+       "x": "Dass es sie gibt. Wie sie gemacht ist, bleibt mir verborgen und ihm auch",
+       "a": "Er meldet sich: „Hallo? Haben Sie mich gerufen?“"
+      },
+      {
+       "x": "Nichts, das war Zufall",
+       "a": "Du hast noch einmal getippt. Er hat sich noch einmal gemeldet."
+      },
+      {
+       "x": "Ihn ganz",
+       "a": "Du hörst „Hallo“."
+      }
+     ],
+     "clue": "Man tippt den Namen — und er antwortet, aber die Verbindung sieht man nicht"
+    }
+   ]
+  },
+  "teacher": {
+   "role": "Du suchst einen neuen Schüler",
+   "gauge": "Suche",
+   "scenes": [
+    {
+     "t": "Abend, die Schule ist dunkel, nur in einem Fenster ist Licht: grün, wie von einer Tischlampe.",
+     "q": "Was weißt du schon?",
+     "o": [
+      {
+       "x": "Dort brennt eine Lampe, und jemand sitzt bei ihr",
+       "a": "Du hast kein Gesicht gesehen. Aber das Licht hat schon etwas erzählt."
+      },
+      {
+       "x": "Nichts",
+       "a": "Du steigst genau in dieses Stockwerk hinauf."
+      },
+      {
+       "x": "Dass er es ist und was er schreibt",
+       "a": "Die Lampe erzählt nicht, wer unter ihr sitzt."
+      }
+     ],
+     "clue": "Das Licht im Fenster: Man sieht daran, was dort leuchtet"
+    },
+    {
+     "t": "In der Liste steht „Sascha“. In der Schule gibt es fünf: zwei Mädchen, zwei Jungen und den Hausmeister.",
+     "q": "Was hast du über den Neuen erfahren?",
+     "o": [
+      {
+       "x": "Aus dem Namen — nichts",
+       "a": "Die fünf sind ganz verschieden. Der Name ist einer."
+      },
+      {
+       "x": "Dass es ein Junge ist",
+       "a": "Zwei Saschas mit Zöpfen sehen das anders."
+      },
+      {
+       "x": "Dass er still ist",
+       "a": "Du hast noch nicht gehört, wie Sascha, der Hausmeister, singt."
+      }
+     ],
+     "clue": "Ein Name bei fünf verschiedenen Menschen"
+    },
+    {
+     "t": "Er sitzt unter der Lampe, mit dem Rücken zu dir, und hört die Schritte nicht. Du sagst: „Sascha.“",
+     "q": "Was ist passiert?",
+     "o": [
+      {
+       "x": "Er hat sich ganz umgedreht. Was ihn umgedreht hat, sehen weder ich noch er",
+       "a": "„Woher wissen Sie, wie ich heiße?“, fragt er und lächelt."
+      },
+      {
+       "x": "Er hat ein Geräusch gehört",
+       "a": "Schritte waren auch ein Geräusch. Da hat er sich nicht umgedreht."
+      },
+      {
+       "x": "Jetzt kenne ich ihn",
+       "a": "Du weißt, wie man ihn ruft. Das Kennenlernen kommt noch."
+      }
+     ],
+     "clue": "Man rief — und er drehte sich ganz um, aber die Verbindung sieht man nicht"
+    }
+   ]
+  },
+  "business": {
+   "role": "Du suchst in einer fremden Stadt einen Lieferanten",
+   "gauge": "Suche",
+   "scenes": [
+    {
+     "t": "Nebel, ein Anlegesteg. Vor dir schaukelt ein rotes Licht auf und ab.",
+     "q": "Was weißt du schon?",
+     "o": [
+      {
+       "x": "Dort ist eine Laterne, und sie hängt an einem Boot",
+       "a": "Allein durch das Licht hast du erfahren, was leuchtet und dass Wasser darunter ist."
+      },
+      {
+       "x": "Nichts: Es ist neblig",
+       "a": "Aber du gehst dahin, wo es schaukelt."
+      },
+      {
+       "x": "Dass das Boot einem ehrlichen Menschen gehört",
+       "a": "Davon sagt das Licht nichts."
+      }
+     ],
+     "clue": "Das Licht im Nebel: Man sieht daran, was dort leuchtet"
+    },
+    {
+     "t": "Man hat dir gesagt: „Fragen Sie nach Martin.“ Am Steg gibt es sechs.",
+     "q": "Was weißt du über deinen?",
+     "o": [
+      {
+       "x": "Durch den Namen — nichts",
+       "a": "Ein Fischer, ein Bankier, ein Junge, zwei Brüder und ein Papagei."
+      },
+      {
+       "x": "Dass man mit ihm Geschäfte machen kann",
+       "a": "Mit dem Papagei wohl kaum."
+      },
+      {
+       "x": "Dass er von hier ist",
+       "a": "Der Bankier ist gestern angekommen."
+      }
+     ],
+     "clue": "Ein Name bei sechs Verschiedenen"
+    },
+    {
+     "t": "Einer sitzt mit dem Rücken zu dir, in Gedanken, und hört nicht, wie ringsum gefeilscht wird. Du sagst: „Martin.“",
+     "q": "Was hast du bemerkt?",
+     "o": [
+      {
+       "x": "Der Name kam durch den ganzen Lärm bei ihm an. Auf welchem Weg — das sieht man nicht",
+       "a": "„Ja?“, dreht er sich um. Er weiß selbst nicht, warum er gerade das gehört hat."
+      },
+      {
+       "x": "Er hat gute Ohren",
+       "a": "Er hat nicht gehört, wie neben ihm eine Kiste umfiel."
+      },
+      {
+       "x": "Jetzt ist klar, wer er ist",
+       "a": "Klar ist, dass er Martin heißt. Mehr nicht."
+      }
+     ],
+     "clue": "Man rief — und er hörte es durch den Lärm, aber die Verbindung sieht man nicht"
+    }
+   ]
+  },
+  "home": {
+   "role": "Du suchst einen entfernten Verwandten",
+   "gauge": "Suche",
+   "scenes": [
+    {
+     "t": "Eine unbekannte Straße. In einem Haus leuchtet ein Fenster warm und zittert ein wenig.",
+     "q": "Was weißt du schon?",
+     "o": [
+      {
+       "x": "Dort brennen Kerzen, und jemand ist zu Hause",
+       "a": "Die Tür ist noch zu. Aber das Licht hat schon von sich erzählt."
+      },
+      {
+       "x": "Nichts",
+       "a": "Aber du hast genau diese Tür gewählt."
+      },
+      {
+       "x": "Dass es das richtige Haus ist",
+       "a": "Das Licht sagt: „Hier wohnt jemand.“ Wer — das sagt es nicht."
+      }
+     ],
+     "clue": "Das warme Fenster: Man sieht daran, was dort leuchtet"
+    },
+    {
+     "t": "Du suchst Onkel David. In der Familie gibt es sieben: In jeder Generation hieß jemand so.",
+     "q": "Was sagt dir der Name?",
+     "o": [
+      {
+       "x": "Über ihn selbst — nichts",
+       "a": "Einer war Schmied, ein anderer Geiger, der dritte ist zwei Jahre alt."
+      },
+      {
+       "x": "Dass er seinem Urgroßvater ähnlich sieht",
+       "a": "Der Zweijährige sicher nicht."
+      },
+      {
+       "x": "Dass er der Älteste ist",
+       "a": "Unter ihnen war auch der Allerjüngste."
+      }
+     ],
+     "clue": "Ein Name bei sieben verschiedenen Menschen"
+    },
+    {
+     "t": "Die Tür ist offen. Ein alter Mann schlummert im Sessel und hört dich nicht. Du rufst: „David.“",
+     "q": "Was hast du gesehen?",
+     "o": [
+      {
+       "x": "Der Name hat ihn zurückgeholt. Wie — das wissen weder ich noch er",
+       "a": "„So hat mich meine Mama gerufen“, sagt er, noch mit geschlossenen Augen."
+      },
+      {
+       "x": "Er hat nicht fest geschlafen",
+       "a": "Die Tür schlug zweimal zu, er rührte sich nicht."
+      },
+      {
+       "x": "Jetzt habe ich ihn ganz vor mir",
+       "a": "Vor dir sind seine Augen. Erzählen wird er bis zum Morgen, und auch das ist nicht alles."
+      }
+     ],
+     "clue": "Man rief — und er kam zurück, aber die Verbindung sieht man nicht"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,115 @@
+# map 0 1 2
+@ engineer | Du bist Ingenieur. Verfolge, woher eine Brücke kommt | Unklarheit
+Spät am Abend möchtest du den Menschen plötzlich einfach Gutes tun. Darin ist noch keine Brücke, kein Fluss, nicht einmal das Wort „Ingenieur“.
+? Aus welchen Teilen besteht dieser Wunsch?
++ Aus keinen. Er ist einfach || Du versuchst, ihn zu zerlegen — und findest keine Stelle zum Schneiden.
+- Aus der Liebe zu Brücken und der Liebe zu Menschen || Brücken sind noch nicht darin. Sie kommen später.
+- Aus hundert verschiedenen Plänen || Pläne kommen danach. Hier ist nur „ich will Gutes“.
+* Der einfache Wunsch, Gutes zu tun: Er hat keine Teile
+Am Morgen ist der Wunsch eins geworden: Hier soll eine Brücke sein! Darin ist schon alles — Fluss, Ufer, Menschen, aber alles zugleich, ungetrennt.
+? Kann man jetzt sagen, wie lang der Bogen ist?
++ Nein: Alles ist schon da, aber noch als eines || Du siehst die ganze Brücke wie das Gesicht eines Freundes. Die einzelnen Züge nennst du später.
+- Ja, neunzig Meter || Das hast du geraten. Zahlen haben sich vom Ganzen noch nicht getrennt.
+- Eine Brücke gibt es hier noch gar nicht || Doch! Worüber freust du dich sonst so?
+* Ein einziger Wunsch, in dem alles vereint ist
+Bis zum Abend hast du still alles im Kopf berechnet: Pfeiler, Bögen, Nieten. Auf dem Papier steht nichts.
+? Was hast du jetzt?
++ Alles, was einmal da sein wird, ist schon bemessen — in mir || Die Bauleute kommen in einem Jahr. Und du weißt schon, wo die letzte Niete sitzt.
+- Dasselbe wie am Morgen || Am Morgen konnte man die Nieten nicht unterscheiden. Jetzt kann man sie zählen.
+- Eine fertige Brücke || Man kann noch nicht darübergehen. Aber sie ist auf den Zentimeter bemessen.
+* Der Plan, in dem jedes Teil bemessen ist
+@ doctor | Du bist Arzt. Verfolge, woher eine Behandlung kommt | Unklarheit
+Du siehst auf die schlafende Stadt und wünschst allen Gutes. In diesem Wunsch gibt es weder Krankheiten noch Medikamente.
+? In was kann man ihn zerlegen?
++ In nichts: Er ist einfach || Du suchst an ihm einen Rand — und findest keinen.
+- In Gesundheit, Freude und langes Leben || Das sind schon Worte. Und der Wunsch war vor den Worten da.
+- In eine Liste von Kranken || Listen beginnen am Morgen.
+* Der einfache Wunsch, Gutes zu tun: Er hat keine Teile
+Ein Mädchen wird gebracht. Ein einziger Gedanke: Sie soll gesund werden! Darin sind schon Medizin, Ruhe und die Mama neben ihr — alles zusammen.
+? Kann man schon die Dosis nennen?
++ Nein: Alles das ist noch ein einziges „sie wird gesund“ || Der Gedanke ist ganz wie ein Atemzug. Zerlegen wirst du ihn in einer Minute.
+- Ja, fangen wir mit der Dosis an || Zu früh: Dosis wovon? Du siehst erst das Mädchen selbst, gesund.
+- Eine Behandlung gibt es hier noch nicht || Doch, ganz und gar. Darum bist du auch ruhig.
+* Ein einziger Wunsch, in dem alles vereint ist
+Du schließt die Augen, und der Plan ordnet sich: zuerst dies, in einer Stunde das, morgen das Dritte. Gesagt hast du noch kein Wort.
+? Was hast du jetzt?
++ Die ganze Behandlung in Schritten, bemessen in mir || Die Schwester fragt: „Womit fangen wir an?“ Und du antwortest, ohne nachzudenken.
+- Dasselbe wie vor einer Minute || Vor einer Minute konnte man die Schritte nicht unterscheiden.
+- Ein gesundes Mädchen || Noch nicht. Aber jeder Schritt dahin ist bekannt.
+* Der Plan, in dem jeder Schritt bemessen ist
+@ dev | Du programmierst. Verfolge, woher ein Programm kommt | Unklarheit
+Nacht. Du möchtest einfach, dass es den Menschen besser geht. Kein Bildschirm, keine Knöpfe.
+? Woraus besteht dieser Wunsch?
++ Aus nichts: Er ist eins und einfach || Du versuchst, ihn in Aufgaben zu zerlegen. Es gibt nichts zu zerlegen.
+- Aus drei Modulen || Module kommen später. Jetzt gibt es nicht einmal das Wort „Programm“.
+- Aus den Ideen der Konkurrenz || In dieser Stille gibt es auch keine Konkurrenz.
+* Der einfache Wunsch, Gutes zu tun: Er hat keine Teile
+Am Morgen ist er eins geworden: Vermisste sollen einander finden! Karte, Suche, Nachrichten — alles ist darin, aber nicht zu unterscheiden.
+? Wie viele Seiten wird das Programm haben?
++ Das lässt sich noch nicht sagen: Alles ist da, aber als eines || Du erzählst es einem Freund in einer Minute, und er sieht dasselbe wie du.
+- Zwölf || Die Zahl ist dir herausgerutscht, und du glaubst ihr nicht.
+- Das Programm gibt es noch in keiner Form || Aber der Freund hat es schon gesehen.
+* Ein einziger Wunsch, in dem alles vereint ist
+Bis zum Abend ist im Kopf alles an seinem Platz: jede Seite, jeder Knopf. Die Datei ist noch leer.
+? Was hast du?
++ Das ganze Programm, bemessen in mir bis zum letzten Knopf || Es fehlt nur das Aufschreiben. Du weißt schon, wo der Fehler sein wird.
+- Nur eine Stimmung || Eine Stimmung zählt keine Knöpfe.
+- Ein fertiges Programm || Es gibt nichts zu starten. Aber zu suchen gibt es darin auch nichts mehr.
+* Der Plan, in dem jeder Knopf bemessen ist
+@ teacher | Du unterrichtest. Verfolge, woher eine Stunde kommt | Unklarheit
+Du gehst an der leeren Schule vorbei und wünschst den Kindern Gutes. Kein Thema, keine Klasse.
+? Was ist in diesem Wunsch?
++ Nichts Einzelnes: Er ist einfach || Du stehst am Tor. Mehr kann man ihm nicht hinzufügen.
+- Der Plan für ein Jahr || Ein Plan, das sind schon Teile.
+- Ein paar Lieblingskinder || Nein, er ist vor jedem Namen da.
+* Der einfache Wunsch, Gutes zu tun: Er hat keine Teile
+Und nun eins: Sie sollen das Wort lieben! Darin sind schon Gedichte, Streit und Lachen, aber alles vereint.
+? Wie wird die zweite Minute der Stunde?
++ Das sieht man noch nicht: Die ganze Stunde ist hier eins || Du kennst sie wie eine Melodie, die man noch nicht in Noten zerlegt hat.
+- Ich prüfe, wer da ist || Das war Gewohnheit. Die Melodie war für einen Augenblick weg.
+- Eine Stunde gibt es hier nicht || Doch, ganz. Man kann sie nur noch nicht Minute für Minute erzählen.
+* Ein einziger Wunsch, in dem alles vereint ist
+Auf dem Heimweg hat sich die Stunde geordnet: eine Frage, eine Pause, ein Rätsel, die Antwort des Mädchens am Fenster.
+? Was trägst du nach Hause?
++ Die ganze Stunde, bemessen in mir bis zur Minute || Die Kreide liegt noch in der Schachtel. Und du weißt schon, wo sie lachen werden.
+- Ein gutes Gefühl || Das Gefühl war am Morgen. Jetzt sind es vierzig Minuten.
+- Eine gehaltene Stunde || Die ist morgen. Aber heute ist schon alles in ihr da.
+* Der Plan, in dem jede Minute bemessen ist
+@ business | Du gründest etwas. Verfolge, woher ein Geschäft kommt | Unklarheit
+Du wachst auf und möchtest den Menschen Gutes tun. Keine Ware, kein Preis.
+? Auf welche Posten verteilst du das?
++ Auf keine: Es ist einfach || Du schlägst das Heft auf und wieder zu: Es gibt nichts zu schreiben und keine Spalte dafür.
+- Nutzen und Gewinn || Das kommt später. Im Wunsch gibt es diese Teilung nicht.
+- Auf Abteilungen || Es gibt keine Abteilungen, und ein Geschäft auch noch nicht.
+* Der einfache Wunsch, Gutes zu tun: Er hat keine Teile
+Beim Frühstück ist es eins geworden: Jeder soll frisches Brot haben! Mehl, Ofen, Straße, Morgen — alles ist darin, und alles zusammen.
+? Wie viele Säcke braucht man?
++ Das kann ich noch nicht sagen: Alles ist hier noch eins || Am Tisch fragt man dich: „Du meinst eine Bäckerei?“ Man hat sie ganz gesehen.
+- Vierzig || Warum vierzig, weißt du selbst nicht.
+- Eine Bäckerei ist da noch nicht drin || Aber am Tisch riecht man sie schon.
+* Ein einziger Wunsch, in dem alles vereint ist
+Bis Mittag hast du alles im Kopf ausgerechnet: Ofen, sechs Säcke, zwei Schichten. Keine Münze ist ausgegeben.
+? Was hast du?
++ Das ganze Geschäft, bemessen in mir bis zum letzten Sack || Du gehst durch den leeren Raum und machst einen Bogen um den Ofen, den es noch nicht gibt.
+- Nur einen Traum || Träume wissen nicht, was ein Sack kostet.
+- Eine Bäckerei || Brot kaufen kann man noch nicht. Aber zu rechnen gibt es nichts mehr.
+* Der Plan, in dem jeder Sack bemessen ist
+@ home | Du möchtest der Familie Freude machen. Verfolge, woher ein Fest kommt | Unklarheit
+Du siehst deine Familie an und wünschst ihnen einfach Gutes. Keine Geschenke, kein Anlass.
+? Woraus besteht das?
++ Aus nichts: Ich wünsche ihnen einfach Gutes || Man fragt dich: „Was hast du?“ Du weißt nicht, was du sagen sollst.
+- Aus einem Geschenk für jeden || Geschenke sind verschieden. Und das hier ist eins.
+- Aus Pflichtgefühl || Eine Pflicht kann man erfüllen. Das hier hört nicht auf.
+* Der einfache Wunsch, Gutes zu tun: Er hat keine Teile
+Und plötzlich: Es soll ein Fest geben! Darin sind schon Kerzen, Lieder und Gäste, aber alles zugleich.
+? Was gibt es als Hauptgericht?
++ Keine Ahnung: Das ganze Fest ist noch eins || Du lachst. Du siehst es schon, aber erzählen kannst du es noch nicht.
+- Fisch || Wahrscheinlich Fisch. Aber das Fest besteht nicht aus Fisch.
+- Ein Fest gibt es noch nicht || Warum hüpfen dann schon die Kinder?
+* Ein einziger Wunsch, in dem alles vereint ist
+In der Nacht liegst du da, und alles kommt an seinen Platz: wer wo sitzt, wann das Licht ausgeht, wo man die Torte versteckt.
+? Was hast du?
++ Das ganze Fest, bemessen in mir bis zum letzten Stuhl || Am Morgen fragt man dich: „Was sollen wir tun?“ — und für jeden gibt es etwas.
+- Schlaflosigkeit || Die auch. Aber in ihr stehen zweiundzwanzig Stühle.
+- Ein Fest || Das ist am Donnerstag. Aber im Kopf ist es schon ganz gefeiert.
+* Der Plan, in dem jeder Stuhl bemessen ist

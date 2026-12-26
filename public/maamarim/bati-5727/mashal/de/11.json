@@ -1,0 +1,42 @@
+{
+ "day": 11,
+ "idea": "Buchstaben sind wie ein Ross, das einen Reiter trägt: Durch sie bewegt sich der Sinn — von unten nach oben oder von oben nach unten.",
+ "mashal": {
+  "he": "דאותיות נקראות סוסים כמו הסוס שאדם רוכב עליו סוס ורוכבו",
+  "tr": "„Die Buchstaben heißen Rosse, wie ein Ross, auf dem ein Mensch reitet: ‚Ross und Reiter‘“",
+  "text": "„Ross und Reiter warf Er ins Meer“ (Schemot 15,1). Tora Or erklärt: Die Buchstaben sind das Ross, und der Reiter ist der Verstand und das Verstehen in ihnen. Es gibt zwei Arten: Die Buchstaben des Gebets sind der Dienst des Menschen, von unten nach oben. Die Buchstaben der Tora kommen von oben nach unten. Und das Wort „rama“ in diesem Vers bedeutet beides: „erhob“ und „warf hinab“.",
+  "part": 4
+ },
+ "pairs": [
+  {
+   "m": "Das Ross",
+   "n": "Der Körper der Buchstaben"
+  },
+  {
+   "m": "Der Reiter",
+   "n": "Der Verstand, das Verstehen und das Erfassen in den Buchstaben"
+  },
+  {
+   "m": "„Rama“ — Er erhob",
+   "n": "Die Buchstaben des Gebets: der Dienst des Menschen, von unten nach oben"
+  },
+  {
+   "m": "„Rama“ — Er warf hinab",
+   "n": "Die Buchstaben der Tora: Sie kommen von oben nach unten"
+  }
+ ],
+ "break": {
+  "kind": "limit",
+  "right": "Bei der Arbeit kennt man den ganzen Sinn der eigenen Zeichen. An den Buchstaben der Tora gibt es „Kronen“, deren Sinn verborgen ist: „Nur der Heilige, gelobt sei Er, kennt ihren Sinn.“",
+  "wrong": [
+   "Die Buchstaben der Tora brauchen keinen „Reiter“: Wichtig sind nur die Buchstaben, nicht der Sinn.",
+   "Die Buchstaben des Gebets gehen von oben nach unten — wie die Buchstaben der Tora."
+  ],
+  "why": "Das Kapitel bringt die Worte unserer Weisen: Der Heilige, gelobt sei Er, bindet Kronen an die Buchstaben. Das sind die Teamim, die Singzeichen, und vielleicht auch die Tagin, die Krönchen der Buchstaben. Im Allgemeinen sind sie verborgen. Das kann das Gleichnis von Ross und Reiter nicht wiedergeben.",
+  "he": "אבל בכלל הם בהעלם והסתר, ורק הקב\"ה ידע ענינם",
+  "tr": "„Aber im Allgemeinen sind sie verhüllt und verborgen, und nur der Heilige, gelobt sei Er, kennt ihren Sinn“",
+  "part": 6
+ },
+ "life": "Die Worte des Gebets und der Tora sind „Rosse“, und das Verstehen ist der „Reiter“. Lies heute eine Zeile — einen Segen oder einen Vers — langsam und wisse bei jedem Wort, was es bedeutet.",
+ "pro": {}
+}

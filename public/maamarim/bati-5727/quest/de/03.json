@@ -1,0 +1,503 @@
+{
+ "day": 3,
+ "map": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "pro": {
+  "engineer": {
+   "role": "Du bist Ingenieur und kannst nicht nachgeben",
+   "gauge": "Sturheit",
+   "scenes": [
+    {
+     "t": "Du streitest mit einem Kollegen, wessen Berechnung besser ist. Er hat längst gesagt: unentschieden. Du beweist es die dritte Nacht, und das gemeinsame Projekt steht still.",
+     "q": "Was tust du in der vierten Nacht?",
+     "o": [
+      {
+       "x": "Aufhören und es beim Namen nennen: Dummheit",
+       "a": "Das Wort ist unangenehm, aber es stimmt. Du siehst: Was für eine Kraft — drei Nächte ohne Schlaf für nichts."
+      },
+      {
+       "x": "Zu Ende beweisen: Es fehlt nicht mehr viel",
+       "a": "Bewiesen. Niemand hat es gebraucht. Und das Projekt ist noch einen Tag im Rückstand."
+      },
+      {
+       "x": "Dir sagen, dass es der Sache dient",
+       "a": "Die Sache steht still. Du hast dich belogen, und du weißt es."
+      }
+     ],
+     "clue": "Die Sturheit, die Nächte für nichts verbraucht hat"
+    },
+    {
+     "t": "Ein Freund rät: „Reiß diese Sturheit mit der Wurzel aus.“ Du siehst auf deine Blätter: dieselben Formeln, dieselben Zahlen. Nur dienten sie dem Streit.",
+     "q": "Was machst du mit dieser Sturheit?",
+     "o": [
+      {
+       "x": "Nichts wegwerfen: Sie der Arbeit zuwenden",
+       "a": "Du ordnest dieselben Berechnungen anders — und siehst eine schwache Stelle an einer Brücke, die keiner bemerkt hat."
+      },
+      {
+       "x": "Ausreißen: Ich werde ruhig und nachgiebig",
+       "a": "Zwei Tage stimmst du allen zu. Am dritten übersiehst du einen Fehler im Plan. Ohne diese Kraft kannst du nicht arbeiten."
+      },
+      {
+       "x": "Lassen, wie es ist: So bin ich eben",
+       "a": "Morgen gibt es einen neuen Streit. Die Kraft geht denselben Weg."
+      }
+     ],
+     "clue": "Dieselben Berechnungen, nur der Arbeit zugewandt"
+    },
+    {
+     "t": "Eine Brücke in einem Bergdorf. Laut Auftrag ist die Arbeit fertig. Aber jeden Tag gehen Schulkinder darüber, und ein Pfeiler gefällt dir nicht.",
+     "q": "Wie lange prüfst du ihn?",
+     "o": [
+      {
+       "x": "So viele Nächte, wie der Streit gedauert hat: mehr, als man muss",
+       "a": "Die Leute lachen: „Er fängt schon wieder an.“ In der dritten Nacht findest du einen Riss."
+      },
+      {
+       "x": "So lange, wie im Auftrag steht",
+       "a": "Im Auftrag steht null. Beim Streit hast du auch nicht nach dem Auftrag gefragt."
+      },
+      {
+       "x": "Jenen Kollegen bitten: Soll er es beweisen",
+       "a": "Er zuckt mit den Schultern: „So stur wie du ist keiner.“"
+      }
+     ],
+     "clue": "Nächte über das Maß hinaus — für andere"
+    },
+    {
+     "t": "Der Pfeiler ist verstärkt. Daneben kommt eine Tafel mit den Namen der Erbauer, und man fragt dich, was darauf stehen soll.",
+     "q": "Was ist dir hier das Wichtigste?",
+     "o": [
+      {
+       "x": "Dass Kinder über die Brücke gehen und das Dorf nicht mehr abgeschnitten ist",
+       "a": "Am Morgen läuft das erste Schulkind hinüber und winkt dir. Dafür wurde alles gebaut."
+      },
+      {
+       "x": "Mein Name: Ich hatte ja recht",
+       "a": "Schon wieder ein Streit, diesmal mit einer Tafel. Du lächelst und streichst die Zeile."
+      },
+      {
+       "x": "Dass die Brücke schön ist",
+       "a": "Schön ist sie. Aber eine leere Brücke braucht niemand."
+      }
+     ],
+     "clue": "Die Brücke, über die das Leben geht"
+    }
+   ]
+  },
+  "doctor": {
+   "role": "Du bist Arzt und verlierst nicht gern",
+   "gauge": "Ehrgeiz",
+   "scenes": [
+    {
+     "t": "Die Kollegen zählen mit: Wer untersucht in einer Schicht mehr Kranke? Du liegst vorn. Den Letzten hast du in zwei Minuten untersucht und nicht einmal nach seinem Namen gefragt.",
+     "q": "Was tust du?",
+     "o": [
+      {
+       "x": "Anhalten: Hinter der Zahl in der Tabelle sehe ich den Menschen nicht",
+       "a": "Du gehst zurück in den Flur und fragst nach dem Namen. Was für eine Kraft hat dich den ganzen Tag gejagt — und wofür!"
+      },
+      {
+       "x": "Bis zum Rekord durchhalten, es fehlen noch zwei",
+       "a": "Der Rekord gehört dir. Und jener Kranke ging mit dem, womit er gekommen war."
+      },
+      {
+       "x": "Sagen, dass das Krankenhaus so mehr Menschen hilft",
+       "a": "Klingt gut. Aber du erinnerst dich nicht einmal an ihre Gesichter."
+      }
+     ],
+     "clue": "Der Ehrgeiz, der einer leeren Zahl nachjagte"
+    },
+    {
+     "t": "Man sagt dir: „Geh ins Archiv, da ist es ruhig, ganz ohne Ehrgeiz.“ Du denkst: dieselben Hände, dasselbe Tempo, derselbe Drang, der Erste zu sein.",
+     "q": "Was machst du mit dem Ehrgeiz?",
+     "o": [
+      {
+       "x": "Ihn umdrehen: als Erster dort sein, wo es am schwersten ist",
+       "a": "Dasselbe Rennen. Nur läufst du jetzt nicht zur Tabelle, sondern zum Kranken."
+      },
+      {
+       "x": "Ins Archiv gehen",
+       "a": "Nach einer Woche wetteiferst du dort, wer die Ordner schneller einsortiert. Die Kraft ist nicht verschwunden."
+      },
+      {
+       "x": "Alles lassen, wie es ist: Das Zählen schadet ja keinem",
+       "a": "Die Tabelle hat eine neue Spalte. Namen stehen immer noch nicht darin."
+      }
+     ],
+     "clue": "Dasselbe Rennen, nur zum Kranken hin"
+    },
+    {
+     "t": "Die Schicht ist zu Ende. Im letzten Zimmer liegt ein alter Mann: nichts Dringendes, er hat nur Angst vor der Nacht.",
+     "q": "Wie lange bleibst du bei ihm?",
+     "o": [
+      {
+       "x": "So lange es nötig ist: Für den Rekord war eine Schicht auch zu kurz",
+       "a": "Die Kollegen tippen sich an die Stirn: „Du hast seit einer Stunde frei!“ Der Alte erzählt von seinem Sohn und schläft ein."
+      },
+      {
+       "x": "Zwei Minuten, wie bei allen",
+       "a": "Nach zwei Minuten stehst du an der Tür. Er sagt: „Natürlich, Herr Doktor.“ Du setzt dich wieder."
+      },
+      {
+       "x": "Ich lasse ihm ein Schlafmittel geben",
+       "a": "Er fürchtet nicht die Schlaflosigkeit. Er fürchtet, allein zu sein."
+      }
+     ],
+     "clue": "Eine Stunde über die Schicht hinaus — für einen, der Angst hat"
+    },
+    {
+     "t": "Einen Monat später ist auf der Station etwas anders. Man fragt, wie man das messen kann.",
+     "q": "Was antwortest du?",
+     "o": [
+      {
+       "x": "Die Kranken haben keine Angst mehr vor der Nacht: Hier ist jemand bei ihnen",
+       "a": "Die Tabelle wurde abgenommen. An den Nagel hat jemand eine kleine Lampe gehängt."
+      },
+      {
+       "x": "Machen wir eine Tabelle der Güte, ich werde Erster",
+       "a": "Du lachst als Erster. Nein, Tabellen gab es genug."
+      },
+      {
+       "x": "Gar nicht: Alles ist wie immer",
+       "a": "Der alte Mann aus dem letzten Zimmer sieht das anders."
+      }
+     ],
+     "clue": "Die Station, auf der kein Kranker allein ist"
+    }
+   ]
+  },
+  "dev": {
+   "role": "Du programmierst und kannst dich nicht losreißen",
+   "gauge": "Eifer",
+   "scenes": [
+    {
+     "t": "Die vierte Nacht in Folge spielst du ein Spiel. Es fehlt das letzte Abzeichen, das gar nichts bringt. Bei der Arbeit schläfst du mit offenen Augen.",
+     "q": "Was tust du?",
+     "o": [
+      {
+       "x": "Ausschalten und ehrlich sagen: Vier Nächte für ein Abzeichen",
+       "a": "Der Bildschirm wird dunkel. Plötzlich siehst du, wie viel Geduld du hast — und wohin sie gegangen ist."
+      },
+      {
+       "x": "Das Abzeichen holen, und dann ist Schluss",
+       "a": "Geholt. Es gibt ein neues Abzeichen."
+      },
+      {
+       "x": "Beschließen, dass das deine Erholung ist",
+       "a": "Erholte Menschen sehen anders aus."
+      }
+     ],
+     "clue": "Der Eifer, der in ein leeres Abzeichen ging"
+    },
+    {
+     "t": "Du willst alles löschen und dich nie wieder für etwas begeistern. Aber dann merkst du: ein schweres Level schaffen und einen schweren Fehler finden — das ist dieselbe Fähigkeit.",
+     "q": "Was tust du?",
+     "o": [
+      {
+       "x": "Die Fähigkeit behalten und das Ziel wechseln",
+       "a": "Dieselben Tasten, dieselbe Nacht. Nur ist auf dem Bildschirm jetzt ein Programm für Blinde, um das sich seit zwei Jahren keiner kümmert."
+      },
+      {
+       "x": "Auch den Eifer löschen: Ich arbeite von neun bis sechs",
+       "a": "Um sechs stehst du auf, mitten in der Zeile. Es ist dir egal, und das ist schlimmer als das Spiel."
+      },
+      {
+       "x": "Spielen, aber weniger",
+       "a": "Weniger heißt wieder: bis zum Morgen."
+      }
+     ],
+     "clue": "Dieselbe Fähigkeit, nur ein anderes Ziel"
+    },
+    {
+     "t": "Das Programm ist fast fertig. Ein Fehler bleibt, bei einem einzigen Nutzer: Der Brief seiner Enkelin wird nicht vorgelesen.",
+     "q": "Lohnt sich das für einen?",
+     "o": [
+      {
+       "x": "Ja: Das Abzeichen war ja auch vier Nächte wert",
+       "a": "Freunde schreiben: „Du bist verrückt, für einen!“ Am Morgen wird der Brief vorgelesen."
+      },
+      {
+       "x": "Ein einziger Nutzer, das ist normal",
+       "a": "Alles im Rahmen. Und der alte Mann hört den dritten Tag Stille."
+      },
+      {
+       "x": "Ich schreibe, dass wir es in der nächsten Version beheben",
+       "a": "Du hast es geschrieben und dir selbst nicht geglaubt. Gelöscht, und dann gesucht."
+      }
+     ],
+     "clue": "Eine Nacht für einen Einzigen — über jedes Maß hinaus"
+    },
+    {
+     "t": "Eine Mail von ihm kommt: „Jetzt sind in meinem Haus wieder Stimmen zu hören.“",
+     "q": "Was hast du gebaut?",
+     "o": [
+      {
+       "x": "Ein Haus, in dem man wieder Stimmen hört",
+       "a": "Du liest die Mail noch einmal. Ein Abzeichen „geschafft“ gab es nicht, und du brauchst keines."
+      },
+      {
+       "x": "Ein Programm mit vierzigtausend Zeilen",
+       "a": "Zeilen kann man zählen. Die Stimme der Enkelin nicht."
+      },
+      {
+       "x": "Mir einen Namen: Jetzt bemerkt man mich",
+       "a": "Er kennt deinen Namen nicht. Er weiß, dass er hört."
+      }
+     ],
+     "clue": "Das Haus, in dem man wieder Stimmen hört"
+    }
+   ]
+  },
+  "teacher": {
+   "role": "Du bist Lehrer mit einer scharfen Zunge",
+   "gauge": "Spott",
+   "scenes": [
+    {
+     "t": "Ein Schüler hat etwas Falsches geantwortet. Du hast einen Witz gemacht, und die ganze Klasse lachte. Nur er lachte nicht.",
+     "q": "Was tust du?",
+     "o": [
+      {
+       "x": "Es zugeben: Mein Wort hat ihn getroffen, nur für einen Lacher",
+       "a": "Du siehst seine Ohren, rot bis zu den Spitzen. Wie genau dieser Witz saß — und wofür das gut war."
+      },
+      {
+       "x": "Er soll lernen, nicht beleidigt zu sein",
+       "a": "Er hat etwas anderes gelernt: sich nicht mehr zu melden."
+      },
+      {
+       "x": "Noch einen Witz machen, etwas sanfter",
+       "a": "Die Klasse lacht wieder. Er wieder nicht."
+      }
+     ],
+     "clue": "Der Spott, der für einen Lacher verletzte"
+    },
+    {
+     "t": "Du beschließt, nie wieder Witze zu machen. Dann fällt dir ein: Mit derselben scharfen Zunge kannst du das Schwerste erklären.",
+     "q": "Was machst du mit deiner Zunge?",
+     "o": [
+      {
+       "x": "Dieselben Worte anders ordnen: Sie sollen nicht stechen, sondern öffnen",
+       "a": "In der nächsten Stunde fällt derselbe Satz, von der anderen Seite — und plötzlich versteht er die Aufgabe."
+      },
+      {
+       "x": "Schweigen und aus dem Buch vorlesen",
+       "a": "Am Ende der Woche schläft die Klasse. Die Schärfe ist noch da, der Unterricht ist weg."
+      },
+      {
+       "x": "Nur über die Besten Witze machen: Die halten das aus",
+       "a": "Die Beste hat heute in der Garderobe geweint."
+      }
+     ],
+     "clue": "Dieselben Worte, nur anders geordnet"
+    },
+    {
+     "t": "Er hat immer noch Angst zu antworten. In der Pause setzt du einen Papierhut auf und antwortest an der Tafel für ihn — falsch und komisch.",
+     "q": "Geht das nicht zu weit für einen Lehrer?",
+     "o": [
+      {
+       "x": "Sollen sie über mich lachen, wenn er nur keine Angst mehr hat",
+       "a": "Kollegen schauen zur Tür herein und schütteln den Kopf. Und er geht an die Tafel und verbessert dich."
+      },
+      {
+       "x": "Doch: Ein Lehrer braucht Würde",
+       "a": "Du nimmst den Hut ab. Er setzt sich und senkt den Kopf. Du setzt den Hut wieder auf."
+      },
+      {
+       "x": "Es reicht, dass ich keine Witze mehr über ihn mache",
+       "a": "Nicht schlagen heißt noch nicht helfen."
+      }
+     ],
+     "clue": "Über sich selbst lachen lassen — für einen, der Angst hat"
+    },
+    {
+     "t": "Ende des Schuljahrs. In deiner Klasse melden sich alle. Man fragt dich, wie du das geschafft hast.",
+     "q": "Was antwortest du?",
+     "o": [
+      {
+       "x": "Hier hat niemand Angst, einen Fehler zu machen",
+       "a": "Er schreibt den Plan für morgen an die Tafel und malt einen Hut daneben."
+      },
+      {
+       "x": "Ich habe einen besonderen Humor",
+       "a": "Der Humor ist derselbe wie vorher. Geändert hat sich, für wen er da ist."
+      },
+      {
+       "x": "Mit Strenge",
+       "a": "Die Klasse lacht — diesmal mit dir."
+      }
+     ],
+     "clue": "Die Klasse, in der niemand Angst hat"
+    }
+   ]
+  },
+  "business": {
+   "role": "Du bist Händler und gewinnst jedes Feilschen",
+   "gauge": "Schlauheit",
+   "scenes": [
+    {
+     "t": "Du hast einem alten Handwerker einen Preis abgehandelt, der unter seinen Kosten liegt. Ein glänzendes Geschäft! Er ging und vergaß seine Mütze am Haken.",
+     "q": "Was tust du?",
+     "o": [
+      {
+       "x": "Ihm nachlaufen: Das war kein Sieg, sondern Betrug",
+       "a": "Draußen ist es kalt. Du trägst die Mütze und denkst: So viel Verstand, um einen alten Mann zu kränken."
+      },
+      {
+       "x": "Feiern: Handel ist Handel",
+       "a": "Am Abend erzählst du die Geschichte. Komisch, niemand lacht."
+      },
+      {
+       "x": "Die Mütze per Boten schicken",
+       "a": "Die Mütze hat er bekommen. Der Preis blieb derselbe."
+      }
+     ],
+     "clue": "Die Schlauheit, die einen alten Mann ausgenommen hat"
+    },
+    {
+     "t": "Dein Partner sagt: „Hör mit dem Handel auf, wenn du dich schämst.“ Und du verstehst: Überzeugen können ist immer dasselbe Können, wen man auch überzeugt.",
+     "q": "Was machst du mit diesem Können?",
+     "o": [
+      {
+       "x": "Es umdrehen: für den Handwerker feilschen, nicht gegen ihn",
+       "a": "Dieselben Argumente, dieselben Pausen — und ein großes Geschäft nimmt seine Arbeit zum dreifachen Preis."
+      },
+      {
+       "x": "Aufhören und in die Stille gehen",
+       "a": "Einen Monat später muss seine Werkstatt schließen. Für sie einstehen konnte niemand außer dir."
+      },
+      {
+       "x": "Weiter feilschen, aber nicht so hart",
+       "a": "Etwas höflicher ausgenommen. Umgedreht hat sich nichts."
+      }
+     ],
+     "clue": "Dieselben Argumente, nur in die andere Richtung"
+    },
+    {
+     "t": "In einem Krankenhaus für Arme wird die Heizung abgestellt. Zwanzig Menschen muss man überzeugen, Geld zu geben. Neunzehn haben schon abgelehnt.",
+     "q": "Wie weiter?",
+     "o": [
+      {
+       "x": "Zum Zwanzigsten gehen und dann wieder zum Ersten: Für einen Rabatt hat es auch schon länger gedauert",
+       "a": "„Sie sind nicht normal“, sagt der Erste und holt das Scheckheft. „Sie kommen zum vierten Mal!“"
+      },
+      {
+       "x": "Neunzehn Absagen sind eine Antwort",
+       "a": "Für zwei Prozent Rabatt würdest du jetzt nicht aufhören."
+      },
+      {
+       "x": "Selbst etwas geben und mich beruhigen",
+       "a": "Das wärmt für einen Tag. Der Winter ist länger."
+      }
+     ],
+     "clue": "Zwanzig Türen — mehr, als vernünftig ist"
+    },
+    {
+     "t": "In den Zimmern ist es warm. Man fragt dich, was du daran verdient hast.",
+     "q": "Was antwortest du?",
+     "o": [
+      {
+       "x": "Dort kann man jetzt leben",
+       "a": "Der alte Handwerker bringt dir eine Mütze: selbst genäht, genau für deinen Kopf."
+      },
+      {
+       "x": "Einen guten Ruf: Der ist auch Geld wert",
+       "a": "Man kann es ausrechnen. Aber in den Zimmern denkt keiner daran, da ist es einfach warm."
+      },
+      {
+       "x": "Nichts, nur Verluste",
+       "a": "Du siehst die hellen Fenster. Nein, nicht nichts."
+      }
+     ],
+     "clue": "Das Haus, in dem es warm geworden ist"
+    }
+   ]
+  },
+  "home": {
+   "role": "In deiner Familie streitet keiner so gern wie du",
+   "gauge": "Streitlust",
+   "scenes": [
+    {
+     "t": "Beim Abendessen hast du wieder bewiesen, dass du recht hast: wer vergessen hat, das Licht auszumachen. Bewiesen mit Datum. Das Licht brennt, und am Tisch ist es dunkel.",
+     "q": "Was tust du?",
+     "o": [
+      {
+       "x": "Es zugeben: Drei Stunden für einen Lichtschalter",
+       "a": "Es wird komisch und bitter zugleich. So viel Gedächtnis, so viel Feuer — für eine Glühbirne."
+      },
+      {
+       "x": "Warten, bis alle zugeben, dass ich recht habe",
+       "a": "Sie haben es zugegeben. Und sind in ihre Zimmer gegangen."
+      },
+      {
+       "x": "Erklären, dass Ordnung wichtiger ist als Stimmung",
+       "a": "Alles in bester Ordnung. Nur ist niemand mehr da zum Reden."
+      }
+     ],
+     "clue": "Der Streit, der den Abend aufgefressen hat"
+    },
+    {
+     "t": "Du beschließt, ab jetzt zu schweigen. Aber dann fällt dir ein: Mit derselben Hartnäckigkeit hast du einmal ein krankes Kind gesund gepflegt — auch da wusstest du jedes Datum und jedes Grad.",
+     "q": "Was machst du mit deiner Hartnäckigkeit?",
+     "o": [
+      {
+       "x": "Genauso viel behalten — aber das Gute",
+       "a": "Du holst dasselbe Heft, in dem die Fehler der anderen stehen. Du drehst es um und schreibst von der anderen Seite, wofür du dankbar bist."
+      },
+      {
+       "x": "Schweigen: Das ist ruhiger",
+       "a": "Am dritten Tag fragt man dich, ob du krank bist. Ohne deine Stimme ist das Zuhause kein Zuhause."
+      },
+      {
+       "x": "Streiten, aber nur um Wichtiges",
+       "a": "Am Abend war das Wichtige ein Topfdeckel."
+      }
+     ],
+     "clue": "Dasselbe Heft, nur von der anderen Seite"
+    },
+    {
+     "t": "Dein Teenager hat die Tür zugeschlagen und kommt nicht heraus. Du setzt dich im Flur auf den Boden.",
+     "q": "Wie lange bleibst du da sitzen?",
+     "o": [
+      {
+       "x": "So lange es nötig ist: Der Streit um den Lichtschalter dauerte drei Stunden",
+       "a": "„Das ist ja schon komisch“, sagen die anderen und steigen über dich. In der dritten Stunde geht die Tür einen Spalt auf."
+      },
+      {
+       "x": "Fünf Minuten, dann ist es seine Sache",
+       "a": "Nach fünf Minuten stehst du auf. Hinter der Tür ist es noch stiller. Du setzt dich wieder."
+      },
+      {
+       "x": "Durch die Tür beweisen, dass er unrecht hat",
+       "a": "Bewiesen. Die Musik hinter der Tür ist lauter geworden."
+      }
+     ],
+     "clue": "Drei Stunden auf dem Boden — über jede Vernunft hinaus"
+    },
+    {
+     "t": "Einen Monat später hat wieder jemand vergessen, das Licht auszumachen.",
+     "q": "Was siehst du?",
+     "o": [
+      {
+       "x": "Dass alle in der Küche sitzen und keiner gehen will",
+       "a": "Das Licht brennt bis Mitternacht. Auch du hast es nicht eilig, es auszumachen."
+      },
+      {
+       "x": "Wessen Lampe das ist",
+       "a": "Das Heft ist von der anderen Seite aufgeschlagen. Dort schreibt man so etwas nicht hinein."
+      },
+      {
+       "x": "Die Stromrechnung",
+       "a": "Die Rechnung ist um einen Cent gestiegen. Das Zuhause um eine ganze Familie."
+      }
+     ],
+     "clue": "Die Küche, aus der niemand gehen will"
+    }
+   ]
+  }
+ }
+}

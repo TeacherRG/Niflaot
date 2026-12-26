@@ -1,0 +1,503 @@
+{
+ "day": 11,
+ "map": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "pro": {
+  "engineer": {
+   "role": "Du verbindest die Menschen in den Bergen mit der Zentrale im Tal",
+   "gauge": "Stille",
+   "scenes": [
+    {
+     "t": "Die Leitung ist gerissen, es gibt nur Lichtzeichen: lang, kurz. Der Praktikant hat alle Zeichen gelernt und sendet sie schnell, aber er weiß nicht, was sie bedeuten.",
+     "q": "Was hat er in den Händen?",
+     "o": [
+      {
+       "x": "Nur Zeichen: stark, schnell — aber noch ohne Reiter",
+       "a": "Die Lichter jagen den Hang entlang. Was sie tragen, weiß er nicht."
+      },
+      {
+       "x": "Schon die Nachricht selbst",
+       "a": "Du fragst: „Was hast du gesendet?“ Er schweigt."
+      },
+      {
+       "x": "Nichts Nützliches",
+       "a": "Ohne diese Lichter kommt kein einziges Wort an."
+      }
+     ],
+     "clue": "Die Zeichen: Sie jagen dahin, aber selbst sagen sie nichts"
+    },
+    {
+     "t": "Du erklärst ihm: „Lang und zweimal kurz heißt: Wir leben.“ Er wird blass und sendet noch einmal.",
+     "q": "Was hat sich geändert?",
+     "o": [
+      {
+       "x": "Die Lichter sind dieselben, aber jetzt ist ein Sinn darin",
+       "a": "Derselbe Hang, dasselbe Blinken. Unten sind alle aufgestanden."
+      },
+      {
+       "x": "Er leuchtet jetzt heller",
+       "a": "Die Lampe ist dieselbe. Anders ist, was in ihr ist."
+      },
+      {
+       "x": "Nichts: Das Zeichen ist ja dasselbe",
+       "a": "Warum zittern ihm dann die Hände?"
+      }
+     ],
+     "clue": "Der Sinn, der auf dem Zeichen sitzt wie ein Reiter"
+    },
+    {
+     "t": "Die Menschen in den Bergen bitten dich: „Gib hinunter … also an die Zentrale durch, was wir brauchen.“ Die Bitte ist einfach: Brot und Verbände.",
+     "q": "Was machst du mit dieser Bitte?",
+     "o": [
+      {
+       "x": "Ich gebe sie im Namen aller weiter, wie sie ist: bis ganz nach oben",
+       "a": "Die einfachen Worte gehen über die Lichter und liegen auf dem Tisch des Leiters."
+      },
+      {
+       "x": "Ich sage es etwas schöner",
+       "a": "Während du nach Worten suchst, wird es dunkel. Sie haben es besser gesagt."
+      },
+      {
+       "x": "Mit solchen Kleinigkeiten störe ich die Zentrale nicht",
+       "a": "Die Zentrale hat genau darauf gewartet."
+      }
+     ],
+     "clue": "Die Bitte der Menschen, die die Zeichen bis ganz nach oben getragen haben"
+    },
+    {
+     "t": "Der Leiter antwortet. Sein Plan ist schwierig: Wetter, Karten, Hubschrauber. Aber in die Berge kommen nur lange und kurze Lichter.",
+     "q": "Wie gibst du ihn weiter?",
+     "o": [
+      {
+       "x": "Ich lege den ganzen Plan in ein paar Lichter — und sende",
+       "a": "In den Bergen liest man: „Wartet bei Sonnenaufgang am Bach.“ Etwas Großes ist in etwas Kleinem zu ihnen gekommen."
+      },
+      {
+       "x": "Ich erkläre den Menschen die ganze Wetterkarte",
+       "a": "Dafür reichen die Lichter nicht bis zum Frühling."
+      },
+      {
+       "x": "Ich sende nur „alles gut“",
+       "a": "Gut. Aber wohin sollen sie gehen?"
+      }
+     ],
+     "clue": "Der große Plan, der in ein paar Lichter herabgekommen ist"
+    }
+   ]
+  },
+  "doctor": {
+   "role": "Du arbeitest in einem Krankenhaus, in dem man drei Sprachen spricht",
+   "gauge": "Schweigen",
+   "scenes": [
+    {
+     "t": "Der Pfleger hat fremde Worte gelernt und sagt sie den Kranken vor. Die Aussprache ist sehr gut. Was sie bedeuten, weiß er nicht.",
+     "q": "Was hat er?",
+     "o": [
+      {
+       "x": "Nur Worte. Sie tragen gut — aber sie sind noch leer",
+       "a": "Der Kranke nickt aus Höflichkeit."
+      },
+      {
+       "x": "Er hat schon mit dem Kranken gesprochen",
+       "a": "Der Kranke fragt etwas zurück. Der Pfleger sagt noch einmal dasselbe."
+      },
+      {
+       "x": "Er sollte lieber schweigen",
+       "a": "Nein: Ohne diese Worte gibt es nichts, worauf man etwas sagen könnte."
+      }
+     ],
+     "clue": "Die Worte: Sie tragen, aber selbst sagen sie nichts"
+    },
+    {
+     "t": "Du übersetzt ihm: Das heißt „Gleich wird es leichter“. Er beugt sich vor und sagt es noch einmal.",
+     "q": "Was hat sich geändert?",
+     "o": [
+      {
+       "x": "Die Worte sind dieselben, aber jetzt reitet jemand auf ihnen",
+       "a": "Der Kranke öffnet die Fäuste."
+      },
+      {
+       "x": "Er spricht lauter",
+       "a": "Er spricht leiser."
+      },
+      {
+       "x": "Nichts",
+       "a": "Und die Fäuste haben sich von selbst geöffnet?"
+      }
+     ],
+     "clue": "Der Sinn, der auf dem Wort sitzt wie ein Reiter"
+    },
+    {
+     "t": "Eine alte Frau flüstert dir zu: „Sagen Sie dem Chefarzt … es tut weh, und ich habe Angst, und mein Enkel ist allein zu Hause.“",
+     "q": "Was machst du mit ihren Worten?",
+     "o": [
+      {
+       "x": "Ich bringe sie hinauf, alle drei",
+       "a": "Beim Wort „Enkel“ legt der Chefarzt die Papiere weg."
+      },
+      {
+       "x": "Ich gebe nur „es tut weh“ weiter",
+       "a": "Er hat eine Tablette verschrieben. Sie sieht noch immer zur Tür."
+      },
+      {
+       "x": "Dafür hat der Chefarzt keine Zeit",
+       "a": "Er fragt selbst: „Was hat sie gesagt?“"
+      }
+     ],
+     "clue": "Das Flüstern der Kranken, das die Worte hinaufgetragen haben"
+    },
+    {
+     "t": "Der Chefarzt hat die ganze Nacht nachgedacht. Seine Entscheidung hat zwanzig Seiten. Und sie braucht ein paar Worte.",
+     "q": "Was sagst du ihr?",
+     "o": [
+      {
+       "x": "„Am Morgen bekommen Sie Medizin, und der Enkel ist schon unterwegs“",
+       "a": "Zwanzig Seiten passten in einen Satz. Sie schläft ein."
+      },
+      {
+       "x": "Ich lese ihr alle zwanzig vor",
+       "a": "Bei der dritten beginnt sie zu weinen."
+      },
+      {
+       "x": "„Keine Sorge“",
+       "a": "Sie sorgt sich. Die Entscheidung hat sie ja nicht gehört."
+      }
+     ],
+     "clue": "Die große Entscheidung, die in einen Satz herabgekommen ist"
+    }
+   ]
+  },
+  "dev": {
+   "role": "Du programmierst und verbindest Menschen mit einem schwierigen System",
+   "gauge": "Rauschen",
+   "scenes": [
+    {
+     "t": "Ein Neuer hat Befehle abgeschrieben, ohne einen einzigen Fehler. Wozu sie da sind, hat er nicht gefragt.",
+     "q": "Was steht auf seinem Bildschirm?",
+     "o": [
+      {
+       "x": "Nur Zeichen. Auf ihnen läuft alles los — aber wohin, weiß er nicht",
+       "a": "Der Cursor blinkt. Die Zeichen sind bereit."
+      },
+      {
+       "x": "Schon ein Programm, das er versteht",
+       "a": "„Was macht die dritte Zeile?“ — „Die ist … die dritte.“"
+      },
+      {
+       "x": "Nutzloses Zeug",
+       "a": "Ohne diese Zeichen bewegt sich gar nichts."
+      }
+     ],
+     "clue": "Die Zeichen: Auf ihnen läuft alles, aber selbst schweigen sie"
+    },
+    {
+     "t": "Du setzt dich daneben: „Die dritte Zeile findet den Notarzt, der am nächsten ist.“ Er liest sie noch einmal.",
+     "q": "Was hat sich geändert?",
+     "o": [
+      {
+       "x": "Die Zeichen sind dieselben, aber jetzt sieht man in ihnen einen Sinn",
+       "a": "Plötzlich findet er selbst eine Stelle, wo es schneller geht."
+      },
+      {
+       "x": "Die Zeile ist länger geworden",
+       "a": "Um keinen Buchstaben."
+      },
+      {
+       "x": "Nichts",
+       "a": "Warum sieht er dann nicht mehr weg?"
+      }
+     ],
+     "clue": "Der Sinn, der auf den Zeichen sitzt wie ein Reiter"
+    },
+    {
+     "t": "Jemand schreibt drei Worte in das Programm: „helft meiner Mama“.",
+     "q": "Wohin müssen sie?",
+     "o": [
+      {
+       "x": "Nach oben, durch alle Schichten, bis in die Mitte des Systems — unversehrt",
+       "a": "Die drei Worte gingen durch vierzig Server und verloren keinen Buchstaben."
+      },
+      {
+       "x": "In den Ordner „Sonstiges“",
+       "a": "Den Ordner öffnet man freitags."
+      },
+      {
+       "x": "Nirgendwohin: falsches Format",
+       "a": "Du änderst das Format und nicht den Menschen."
+      }
+     ],
+     "clue": "Drei Worte eines Menschen, die die Zeichen bis in die Mitte getragen haben"
+    },
+    {
+     "t": "Die Mitte weiß alles: Straßen, Staus, Krankenhäuser. Der Mensch braucht eine Antwort.",
+     "q": "Was erscheint auf seinem Bildschirm?",
+     "o": [
+      {
+       "x": "„Sie kommen. Tür öffnen“",
+       "a": "Eine riesige Berechnung ist in vier Worte herabgekommen. Er steht schon an der Tür."
+      },
+      {
+       "x": "Die ganze Berechnung: Er soll sehen, wie wir uns bemühen",
+       "a": "Er blättert und findet nicht, was er tun soll."
+      },
+      {
+       "x": "„Ihre Anfrage wird bearbeitet“",
+       "a": "Das ist wahr. Aber die Tür ist zu."
+      }
+     ],
+     "clue": "Die riesige Berechnung, die in vier Worte herabgekommen ist"
+    }
+   ]
+  },
+  "teacher": {
+   "role": "Du bringst Kindern das Lesen bei",
+   "gauge": "Stummheit",
+   "scenes": [
+    {
+     "t": "Ein Junge hat alle Buchstaben gelernt und liest laut, ohne zu stocken. Wovon, weiß er nicht.",
+     "q": "Was hat er erreicht?",
+     "o": [
+      {
+       "x": "Die Buchstaben tragen ihn schon. Ein Reiter sitzt noch nicht darauf",
+       "a": "Er hat die Seite zu Ende gelesen und sieht dich an: „Richtig?“"
+      },
+      {
+       "x": "Er kann lesen",
+       "a": "„Was ist in der Geschichte passiert?“ — „Ich habe richtig gelesen.“"
+      },
+      {
+       "x": "Nichts: leeres Murmeln",
+       "a": "Nein. Ohne diesen Lauf gibt es auch keine Begegnung."
+      }
+     ],
+     "clue": "Die Buchstaben: Sie laufen, aber selbst sagen sie nichts"
+    },
+    {
+     "t": "Du fragst: „Und wer wartet hier am Fenster?“ Seine Augen gehen zurück zur Zeile — und er hält inne.",
+     "q": "Was hat sich geändert?",
+     "o": [
+      {
+       "x": "Die Buchstaben sind dieselben, aber jetzt sieht er, wen sie tragen",
+       "a": "„Das ist ja über mich!“, sagt er."
+      },
+      {
+       "x": "Er liest schneller",
+       "a": "Langsamer. Viel langsamer."
+      },
+      {
+       "x": "Nichts",
+       "a": "Er bittet, das Buch über Nacht behalten zu dürfen."
+      }
+     ],
+     "clue": "Der Sinn, der auf den Buchstaben sitzt wie ein Reiter"
+    },
+    {
+     "t": "Er möchte seinem Papa schreiben, der weit weg ist. Es werden drei krumme Worte.",
+     "q": "Was machst du mit dem Brief?",
+     "o": [
+      {
+       "x": "Wir schicken ihn so, wie er ist",
+       "a": "Papa trägt diese drei Worte in der Brusttasche."
+      },
+      {
+       "x": "Ich schreibe ihn sauber ab",
+       "a": "Eine wunderschöne Schrift. Papa fragte: „Und wo ist er selbst?“"
+      },
+      {
+       "x": "Wir warten, bis er es kann",
+       "a": "In einem Jahr schreibt er schön. Aber Sehnsucht hat er heute."
+      }
+     ],
+     "clue": "Drei krumme Worte, die sein Herz zu Papa hinaufgetragen haben"
+    },
+    {
+     "t": "Papa könnte ihm ein ganzes Buch schreiben. Aber der Junge liest noch Silbe für Silbe.",
+     "q": "Welche Antwort kommt?",
+     "o": [
+      {
+       "x": "Eine kurze, aus Worten, die er schon kennt",
+       "a": "„Ich komme bald. Warte am Fenster.“ Alles, was Papa ein Jahr lang gedacht hat — in sechs Worten."
+      },
+      {
+       "x": "Eine lange: Er soll lernen",
+       "a": "Er kam bis zur Mitte der ersten Zeile und weinte."
+      },
+      {
+       "x": "Ein Bild",
+       "a": "Das Bild gefiel ihm. Aber er fragte: „Und was hat Papa gesagt?“"
+      }
+     ],
+     "clue": "Papas ganzes Herz, das in sechs Worte herabgekommen ist"
+    }
+   ]
+  },
+  "business": {
+   "role": "Du hast eine Werkstatt und Kunden jenseits des Meeres",
+   "gauge": "Stille",
+   "scenes": [
+    {
+     "t": "Der Schreiber schreibt die Briefe schön ab, ohne Flecken. Was darin steht, ist ihm gleich.",
+     "q": "Was schickt er ab?",
+     "o": [
+      {
+       "x": "Nur Zeilen: Sie kommen gut an, aber ob sie etwas tragen, weiß er nicht",
+       "a": "Der Umschlag ist zu, das Schiff legt ab."
+      },
+      {
+       "x": "Eine Abmachung",
+       "a": "Der Kunde fragt: „Also ja oder nein?“ Der Schreiber weiß es nicht mehr."
+      },
+      {
+       "x": "Verschwendete Tinte",
+       "a": "Ohne diese Zeilen kommt kein einziges „Ja“ über das Meer."
+      }
+     ],
+     "clue": "Die Zeilen: Sie kommen an, aber selbst sagen sie nichts"
+    },
+    {
+     "t": "Du erzählst ihm: Dieser Auftrag rettet ein Dorf von Schmieden. Er nimmt die Feder noch einmal.",
+     "q": "Was hat sich geändert?",
+     "o": [
+      {
+       "x": "Die Worte sind dieselben, aber jetzt haben sie einen Reiter",
+       "a": "Er merkt selbst: An einer Stelle könnte man es falsch verstehen."
+      },
+      {
+       "x": "Die Schrift ist schöner geworden",
+       "a": "Die Schrift ist eher schlechter: Die Hand hat es eilig."
+      },
+      {
+       "x": "Nichts",
+       "a": "Zum ersten Mal hat er gefragt, wann die Antwort kommt."
+      }
+     ],
+     "clue": "Der Sinn, der auf den Zeilen sitzt wie ein Reiter"
+    },
+    {
+     "t": "Die Schmiede bitten: „Schreib ihnen, dass wir es vor dem Winter brauchen.“",
+     "q": "Wie schreibst du?",
+     "o": [
+      {
+       "x": "Mit ihren Worten, direkt an den Obersten jenseits des Meeres",
+       "a": "„Vor dem Winter“, las er und stand vom Tisch auf."
+      },
+      {
+       "x": "Ich erkläre die Lage auf dem Markt",
+       "a": "Der Brief landete beim Helfer des Helfers."
+      },
+      {
+       "x": "Bitten ist unangenehm",
+       "a": "Dem Winter ist das gleich."
+      }
+     ],
+     "clue": "Die Bitte der Schmiede, die die Zeilen bis zum Obersten getragen haben"
+    },
+    {
+     "t": "Jenseits des Meeres ist es beschlossen: eine Straße, ein Lager, eine Schule für Lehrlinge. Ein Plan von hundert Blättern. Die Schmiede brauchen eine Antwort.",
+     "q": "Was liest du ihnen vor?",
+     "o": [
+      {
+       "x": "„Im Frühling fangen wir an. Das Eisen ist schon unterwegs“",
+       "a": "Hundert Blätter sind in eine Zeile herabgekommen. Die Schmiede fachen das Feuer an."
+      },
+      {
+       "x": "Alle hundert Blätter",
+       "a": "Beim zehnten war das Feuer aus."
+      },
+      {
+       "x": "„Man denkt an euch“",
+       "a": "Schön. Aber sollen sie das Feuer anfachen?"
+      }
+     ],
+     "clue": "Ein Plan von hundert Blättern, der in eine Zeile herabgekommen ist"
+    }
+   ]
+  },
+  "home": {
+   "role": "In deinem Haus sprechen Urgroßmutter und Urenkel verschiedene Sprachen",
+   "gauge": "Schweigen",
+   "scenes": [
+    {
+     "t": "Der Kleine hat einen Satz von ihr gelernt und sagt ihn den ganzen Tag. Was er bedeutet, weiß er nicht.",
+     "q": "Was sagt er?",
+     "o": [
+      {
+       "x": "Nur Laute: Sie laufen fröhlich, aber noch ohne Last",
+       "a": "Urgroßmutter lacht und wartet."
+      },
+      {
+       "x": "Er spricht mit Urgroßmutter",
+       "a": "Sie hat geantwortet. Er sagte noch einmal dasselbe."
+      },
+      {
+       "x": "Unsinn",
+       "a": "Warte. Auf diesen Lauten wird bald jemand reiten."
+      }
+     ],
+     "clue": "Die Laute: Sie laufen, aber selbst sagen sie nichts"
+    },
+    {
+     "t": "Du flüsterst ihm zu: „Das heißt: Du bist mein Herz.“ Er bleibt mitten im Zimmer stehen.",
+     "q": "Was hat sich geändert?",
+     "o": [
+      {
+       "x": "Die Laute sind dieselben, aber jetzt weiß er, was sie tragen",
+       "a": "Er geht zu Urgroßmutter und sagt es ein einziges Mal. Leise."
+      },
+      {
+       "x": "Er hat einen neuen Satz gelernt",
+       "a": "Der Satz ist der alte. Er selbst ist es nicht mehr."
+      },
+      {
+       "x": "Nichts",
+       "a": "Urgroßmutter wischt sich die Augen."
+      }
+     ],
+     "clue": "Der Sinn, der auf den Lauten sitzt wie ein Reiter"
+    },
+    {
+     "t": "Der Kleine bittet dich: „Sag Urgroßmutter, sie soll bei uns wohnen.“",
+     "q": "Was tust du?",
+     "o": [
+      {
+       "x": "Ich helfe ihm, es in ihrer Sprache zu sagen, ihr selbst",
+       "a": "Vier Worte, und alle mit Fehlern. Urgroßmutter setzt Tee auf und zieht den Mantel aus."
+      },
+      {
+       "x": "Ich sage es ihr selbst, irgendwann später",
+       "a": "Er zupft dich am Ärmel: „Jetzt.“"
+      },
+      {
+       "x": "Ich sage, das ist Sache der Erwachsenen",
+       "a": "Die Erwachsenen haben sich ein Jahr lang nicht getraut."
+      }
+     ],
+     "clue": "Die Bitte des Kleinen, die die Worte zu Urgroßmutter hinaufgetragen haben"
+    },
+    {
+     "t": "Urgroßmutter ist neunzig und möchte ihm mit allem antworten, was sie weiß.",
+     "q": "Was übersetzt du ihm?",
+     "o": [
+      {
+       "x": "Einen einzigen Satz, den er mitnehmen kann",
+       "a": "„Das wollte ich auch.“ Neunzig Jahre sind in vier Worte herabgekommen."
+      },
+      {
+       "x": "Ihr ganzes Leben, von Anfang an",
+       "a": "Beim Jahr neunzehnhundertvierzig ist er eingeschlafen."
+      },
+      {
+       "x": "„Urgroßmutter freut sich“",
+       "a": "„Und was hat sie gesagt?“, fragt er."
+      }
+     ],
+     "clue": "Neunzig Jahre, die in vier Worte herabgekommen sind"
+    }
+   ]
+  }
+ }
+}

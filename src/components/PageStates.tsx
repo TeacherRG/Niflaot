@@ -1,3 +1,4 @@
+import { mashalIn } from '../maamarim';
 import { READ_WORDS, wordsRead } from '../core/hebrewOnly';
 import { Component, useEffect, useState, type ReactNode } from 'react';
 import { useI18n } from '../i18n';
@@ -119,7 +120,7 @@ export function HebrewOnlyGate({ game }: { game?: string }) {
         {game && (
           <p>
             {t('pm.gate')}
-            {locale !== 'ru' && ` ${t('pm.ruOnly')}`} <a href={game}>{t('pm.card.go')} →</a>
+            {!mashalIn(locale) && ` ${t('pm.ruOnly')}`} <a href={game}>{t('pm.card.go')} →</a>
           </p>
         )}
       </main>

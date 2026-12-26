@@ -1,0 +1,388 @@
+{
+ "day": 13,
+ "map": [
+  0,
+  1,
+  2
+ ],
+ "pro": {
+  "engineer": {
+   "role": "Du bist nach einem Sturm einfach einer der Monteure",
+   "gauge": "Dunkelheit",
+   "scenes": [
+    {
+     "t": "Die Stadt ist ohne Strom. Die Leitung sagt knapp: „Dein Mast ist der neunzehnte. Geh.“ Du meinst, man müsste mit einem anderen anfangen.",
+     "q": "Was tust du?",
+     "o": [
+      {
+       "x": "Ich gehe zum neunzehnten",
+       "a": "Du kennst nicht den ganzen Plan. Aber es ist dein Mast, und du bist schon unterwegs."
+      },
+      {
+       "x": "Zuerst beweise ich, dass der zwanzigste wichtiger ist",
+       "a": "Während du es bewiesen hast, ist am neunzehnten das zweite Kabel gerissen."
+      },
+      {
+       "x": "Ich gehe, wenn man mir erklärt, warum",
+       "a": "Für Erklärungen ist keine Zeit. Die anderen Monteure sind schon oben."
+      }
+     ],
+     "clue": "Der Monteur, der den Auftrag annahm und losging"
+    },
+    {
+     "t": "Am Mast wartet eine versiegelte Kiste: ein äußerst seltenes Kabel, der Vorrat für den schlimmsten Tag. Man vertraut es dir an, einem einfachen Monteur. Deine Hände zittern.",
+     "q": "Was machst du mit diesem Zittern?",
+     "o": [
+      {
+       "x": "Ich fasse es behutsam an: Ich zittere, also verstehe ich, was ich halte",
+       "a": "Das Zittern stört nicht. Es hält das Kabel fester als jeder Handschuh."
+      },
+      {
+       "x": "Ich sage: „Ein gewöhnliches Kabel“, und werfe es in den Sack",
+       "a": "Gerade noch siehst du es: Im Schnee wäre es gerissen. Du hebst es mit beiden Händen auf."
+      },
+      {
+       "x": "Ich lehne ab: Das soll ein Wichtigerer nehmen",
+       "a": "„Die Wichtigeren klettern nicht auf Masten“, sagt man dir. „Wir haben es dir gegeben.“"
+      }
+     ],
+     "clue": "Das Zittern der Hände: Solchen Händen gibt man das Seltene"
+    },
+    {
+     "t": "Das Kabel ist montiert. Du kannst den Hebel umlegen.",
+     "q": "Worauf wartest du?",
+     "o": [
+      {
+       "x": "Dass hinter jedem Fenster wieder gelebt wird",
+       "a": "Der Hebel ist unten. Ein Fenster, ein zweites, die Straße, die ganze Stadt. Auch bei dir zu Hause brennt Licht."
+      },
+      {
+       "x": "Dass man meinen Namen aufschreibt",
+       "a": "Nach dem Namen hat keiner gefragt. Aber das Licht haben alle gesehen."
+      },
+      {
+       "x": "Dass man mich schlafen lässt",
+       "a": "Du gehst selbst nicht weg: Du stehst da und siehst auf die Fenster."
+      }
+     ],
+     "clue": "Das Licht wohnt wieder in jedem Haus"
+    }
+   ]
+  },
+  "doctor": {
+   "role": "Du arbeitest nachts als Pflegekraft auf einer Station",
+   "gauge": "Kälte",
+   "scenes": [
+    {
+     "t": "Der Arzt sagt: „Zimmer sieben. Bleib dort, geh nicht weg.“ Du meinst, im Operationssaal braucht man dich mehr.",
+     "q": "Was tust du?",
+     "o": [
+      {
+       "x": "Ich setze mich in Zimmer sieben",
+       "a": "Der Kranke schläft. Du weißt noch nicht, warum du hier bist — aber du bist hier."
+      },
+      {
+       "x": "Ich laufe zum Operationssaal, dort ist es spannender",
+       "a": "Dort sind alle da. Es fehlt nur jemand in Zimmer sieben: du."
+      },
+      {
+       "x": "Ich setze mich hin, aber vorher streite ich",
+       "a": "Fünf Minuten habt ihr gestritten. Genau die hätten dem Kranken gefehlt."
+      }
+     ],
+     "clue": "Wer den Auftrag annahm und blieb"
+    },
+    {
+     "t": "Um zwei bringt der Arzt eine Ampulle: die letzte im Land. „Du gibst sie ihm.“ Dir stockt der Atem.",
+     "q": "Was tust du?",
+     "o": [
+      {
+       "x": "Ich prüfe dreimal und gebe sie: Ich habe Angst, und darum passe ich auf",
+       "a": "Die Angst ist nicht weg. Sie ist eine Stille geworden, in der sich die Hand nicht irrt."
+      },
+      {
+       "x": "Ich tue so, als wäre es eine gewöhnliche Spritze",
+       "a": "Fast hättest du die falsche Nadel genommen. Du hältst an und beginnst von vorn."
+      },
+      {
+       "x": "Ich bitte jemanden mit mehr Erfahrung",
+       "a": "„Dir habe ich sie gegeben“, sagt der Arzt. „Du warst die ganze Nacht hier.“"
+      }
+     ],
+     "clue": "Das Zittern der Hände: Solchen Händen gibt man das Seltene"
+    },
+    {
+     "t": "Es wird hell. Der Kranke öffnet die Augen.",
+     "q": "Wofür hast du nicht geschlafen?",
+     "o": [
+      {
+       "x": "Damit dieses Haus wieder lebt",
+       "a": "Im Flur trappelt es: Seine Kinder kommen gelaufen. Für einen Augenblick ist das Krankenhaus ein Zuhause."
+      },
+      {
+       "x": "Damit der Arzt mich lobt",
+       "a": "Der Arzt ist auf dem Stuhl eingeschlafen. Aber der Kranke lächelt dich an."
+      },
+      {
+       "x": "Damit die Schicht zu Ende geht",
+       "a": "Die Schicht war vor einer Stunde zu Ende. Du hast es nicht gemerkt."
+      }
+     ],
+     "clue": "Das Haus, in das das Leben zurückgekommen ist"
+    }
+   ]
+  },
+  "dev": {
+   "role": "Du bist neu im Team, das heute Dienst hat",
+   "gauge": "Ausfall",
+   "scenes": [
+    {
+     "t": "Die Leitung des Rettungsdienstes ist ausgefallen. Die Teamleitung schreibt: „Dein Teil: die Einträge prüfen, Zeile für Zeile.“ Du möchtest lieber Code schreiben.",
+     "q": "Was tust du?",
+     "o": [
+      {
+       "x": "Ich prüfe die Einträge",
+       "a": "Langweilig, langsam, nötig. Zeile für Zeile."
+      },
+      {
+       "x": "Ich schreibe lieber eine neue Version",
+       "a": "Deine Version ist wunderbar. Und ein ungeprüfter Eintrag hat das System wieder lahmgelegt."
+      },
+      {
+       "x": "Ich prüfe die Hälfte: Der Rest ist klar",
+       "a": "Der Fehler war in der anderen Hälfte."
+      }
+     ],
+     "clue": "Wer neu ist, die eigene Zeile annimmt und dabei bleibt"
+    },
+    {
+     "t": "Um alles zu starten, braucht man den Hauptschlüssel. Plötzlich gibt man ihn dir. Deine Hände sind feucht.",
+     "q": "Was tust du?",
+     "o": [
+      {
+       "x": "Ich schreibe jeden Schritt auf und lese ihn laut vor, bevor ich drücke",
+       "a": "Das Team hört zu. Deine Angst hat dich zum genauesten Menschen im Raum gemacht."
+      },
+      {
+       "x": "Schnell drücken, bevor sie es sich anders überlegen",
+       "a": "Der Finger ist über der Taste. Du siehst: Es ist der falsche Server. Du ziehst die Hand zurück."
+      },
+      {
+       "x": "Ich gebe den Schlüssel zurück: Ich bin doch neu",
+       "a": "„Nur du hast jede Zeile geprüft“, schreibt die Teamleitung."
+      }
+     ],
+     "clue": "Das Zittern der Hände: Solchen Händen gibt man das Seltene"
+    },
+    {
+     "t": "Das System fährt hoch.",
+     "q": "Worauf wartest du am Bildschirm?",
+     "o": [
+      {
+       "x": "Auf den ersten Anruf, der angenommen wird",
+       "a": "„Hallo, wir hören Sie, Hilfe ist unterwegs.“ Jemand im Raum weint."
+      },
+      {
+       "x": "Auf meinen Namen in der Liste",
+       "a": "Die Liste hast du gar nicht geöffnet. Du hörst dem Anruf zu."
+      },
+      {
+       "x": "Auf das grüne Häkchen",
+       "a": "Das Häkchen ist da. Aber alle hören auf etwas anderes."
+      }
+     ],
+     "clue": "Die Leitung, in der wieder eine lebendige Stimme ist"
+    }
+   ]
+  },
+  "teacher": {
+   "role": "Du bist neu als Lehrer an einer Schule",
+   "gauge": "Fremde",
+   "scenes": [
+    {
+     "t": "Eine erfahrene Lehrerin sagt: „Deine Aufgabe: jeden an der Tür begrüßen. Mit Namen.“ Du hattest Vorträge vorbereitet.",
+     "q": "Was tust du?",
+     "o": [
+      {
+       "x": "Ich stelle mich an die Tür und lerne die Namen",
+       "a": "Bis Freitag sind es einunddreißig Namen. Und noch kein einziger Vortrag."
+      },
+      {
+       "x": "Ich fange mit dem Vortrag an: Dafür bin ich doch da",
+       "a": "Es hören Kinder zu, die einander fremd sind. Niemand meldet sich."
+      },
+      {
+       "x": "Ich stelle mich nur zum Schein hin",
+       "a": "Ein Junge geht vorbei und grüßt nicht. Du hast seinen Namen nicht gesagt."
+      }
+     ],
+     "clue": "Der Lehrer, der die Aufgabe annahm und sich an die Tür stellte"
+    },
+    {
+     "t": "Man gibt dir das Tagebuch des Gründers der Schule: Sonst lernen daraus nur die Allerbesten. „Lies ihnen heute vor.“ Dir versagt die Stimme.",
+     "q": "Was tust du?",
+     "o": [
+      {
+       "x": "Ich lese leise, eine Seite, so wie man einen fremden Schatz in die Hand nimmt",
+       "a": "Die Klasse wird still: Sie hören nicht nur die Worte, sondern auch, wie du sie hältst."
+      },
+      {
+       "x": "Ich erzähle es mit eigenen Worten, etwas lustiger",
+       "a": "Beim zweiten Witz verstummst du. Mit dieser Seite geht das nicht. Du schlägst sie wieder auf."
+      },
+      {
+       "x": "Ich gebe es der Schulleitung: Für mich ist es zu früh",
+       "a": "„Wer zittert, für den ist es Zeit“, ist die Antwort."
+      }
+     ],
+     "clue": "Das Zittern der Stimme: Solchen vertraut man das Seltene an"
+    },
+    {
+     "t": "Abend. Die Kinder gehen nicht nach Hause.",
+     "q": "Was hast du dir von diesem Tag gewünscht?",
+     "o": [
+      {
+       "x": "Dass die Schule für sie ein Zuhause wird",
+       "a": "Einer wischt die Tafel. Einer setzt Tee auf. Du bist nicht mehr fremd."
+      },
+      {
+       "x": "Dass man die Stunde als Vorbild aufzeichnet",
+       "a": "Niemand zeichnet auf: Alle sind an der Tafel."
+      },
+      {
+       "x": "Dass sie sich die Seite merken",
+       "a": "Sie haben sie sich gemerkt. Aber geblieben sind sie nicht ihretwegen."
+      }
+     ],
+     "clue": "Die Schule, die wieder ein Zuhause ist"
+    }
+   ]
+  },
+  "business": {
+   "role": "Du bist neu in einem heruntergekommenen Café",
+   "gauge": "Leere",
+   "scenes": [
+    {
+     "t": "Der Besitzer sagt: „Deine Arbeit: Brot, fertig um sechs Uhr früh. Jeden Tag.“ Du hast davon geträumt, Gerichte zu erfinden.",
+     "q": "Was tust du?",
+     "o": [
+      {
+       "x": "Ich backe das Brot für sechs Uhr",
+       "a": "Die erste Woche: Brot ist da, Gäste nicht. Du backst wieder."
+      },
+      {
+       "x": "Ich denke mir zuerst eine neue Karte aus",
+       "a": "Die Karte ist schön. Um sechs kam der erste Gast — und es gab kein Brot."
+      },
+      {
+       "x": "Um sieben ist auch gut",
+       "a": "Um sechs stand jemand an der Tür und ging wieder."
+      }
+     ],
+     "clue": "Wer die eigene Aufgabe annimmt und dabei bleibt"
+    },
+    {
+     "t": "Der Besitzer bringt den Sauerteig: Er ist hundertzwanzig Jahre alt, einen zweiten gibt es nicht. „Ab jetzt ist er bei dir.“ Du wagst kaum zu atmen.",
+     "q": "Was tust du?",
+     "o": [
+      {
+       "x": "Ich hüte ihn mehr als mich selbst",
+       "a": "Nachts stehst du für ihn auf wie für ein Kind. Darum hat man ihn dir gegeben."
+      },
+      {
+       "x": "Ich nehme etwas davon und probiere herum",
+       "a": "Die Schüssel ist schon in deiner Hand. Du stellst sie zurück: Eine zweite wird es nicht geben."
+      },
+      {
+       "x": "Ich bitte den Besitzer, ihn selbst zu behalten",
+       "a": "„Ich bin alt“, sagt er. „Und dir zittern die Hände. Also lässt du ihn nicht fallen.“"
+      }
+     ],
+     "clue": "Das Zittern der Hände: Solchen Händen gibt man das Seltene"
+    },
+    {
+     "t": "Einen Monat später ist das Café voll. Du stehst in der Küchentür.",
+     "q": "Worüber freust du dich?",
+     "o": [
+      {
+       "x": "Dass hier wieder Leben ist",
+       "a": "Ein alter Mann liest Zeitung, Kinder teilen sich ein Brötchen. Der Besitzer sitzt an seinem früheren Tisch."
+      },
+      {
+       "x": "Über die Einnahmen",
+       "a": "Einnahmen gibt es auch. Aber du siehst nicht zur Kasse."
+      },
+      {
+       "x": "Darüber, dass man mein Brot lobt",
+       "a": "Das Brot wurde schweigend aufgegessen. Ein größeres Lob gibt es nicht."
+      }
+     ],
+     "clue": "Das Haus, in das man wieder kommt"
+    }
+   ]
+  },
+  "home": {
+   "role": "Du bist das jüngste Mitglied einer großen Familie",
+   "gauge": "Zwist",
+   "scenes": [
+    {
+     "t": "Die Familie trifft sich zum ersten Mal seit Jahren. Großmutter sagt zu dir: „Deine Aufgabe: die Stühle. Jeder soll einen haben.“ Du wolltest eine Rede halten.",
+     "q": "Was tust du?",
+     "o": [
+      {
+       "x": "Ich kümmere mich um die Stühle",
+       "a": "Dreiundzwanzig, und von den Nachbarn noch fünf. Während du sie trägst, kommen schon die Ersten."
+      },
+      {
+       "x": "Ich bereite zuerst die Rede vor",
+       "a": "Die Rede ist fertig. Die Tante steht an der Wand: Sie hat keinen Platz."
+      },
+      {
+       "x": "Wer keinen bekommt, kann stehen",
+       "a": "Gerade dieser Mensch wäre nach zehn Minuten nach Hause gegangen."
+      }
+     ],
+     "clue": "Wer eine einfache Aufgabe annahm"
+    },
+    {
+     "t": "Großmutter ruft dich und gibt dir Urgroßvaters Becher: Er kam nur an den größten Tagen auf den Tisch. „Trag du ihn.“ Du hast Angst zu stolpern.",
+     "q": "Was tust du?",
+     "o": [
+      {
+       "x": "Ich trage ihn mit beiden Händen, Schritt für Schritt",
+       "a": "Alle sind still und sehen zu. Zum ersten Mal seit Jahren sehen sie in dieselbe Richtung."
+      },
+      {
+       "x": "Ich trage ihn mit einer Hand, wie einen gewöhnlichen",
+       "a": "Der Becher schwankt. Du greifst mit der zweiten Hand zu, und dir bleibt fast das Herz stehen."
+      },
+      {
+       "x": "Das soll jemand Älteres machen",
+       "a": "„Die Älteren haben zwanzig Jahre gestritten, wer ihn trägt“, sagt Großmutter. „Trag du ihn.“"
+      }
+     ],
+     "clue": "Das Zittern der Hände: Solchen Händen gibt man das Seltene"
+    },
+    {
+     "t": "Alle sitzen am Tisch. Es ist spät.",
+     "q": "Wofür war dieser Abend?",
+     "o": [
+      {
+       "x": "Damit das Haus wieder ein Zuhause wird",
+       "a": "Niemand geht. Jemand schläft schon im Sessel, zugedeckt mit einem fremden Mantel."
+      },
+      {
+       "x": "Damit ich endlich meine Rede halte",
+       "a": "Du hast den Zettel in der Tasche gefühlt — und wolltest das Gespräch nicht stören."
+      },
+      {
+       "x": "Damit wir ein Foto machen",
+       "a": "Das Foto ist verwackelt: Alle haben gelacht."
+      }
+     ],
+     "clue": "Das Haus, in dem man wieder zusammen lebt"
+    }
+   ]
+  }
+ }
+}

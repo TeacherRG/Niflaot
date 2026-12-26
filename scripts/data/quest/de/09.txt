@@ -1,0 +1,115 @@
+# map 0 1 2
+@ engineer | Du arbeitest in einem Wasserkraftwerk | Dröhnen
+Mitten in der Nacht — die Sirene. Du springst auf, das Herz schlägt, und du weißt noch nicht, was los ist.
+? Was sagst du dir?
++ Der Ton hat mich erschreckt. Gut so: Er hat mich geweckt || Die Sirene hat ihre Arbeit getan. Du bist auf den Beinen. Aber das ist erst der Anfang.
+- Wer hier arbeitet, darf nicht erschrecken || Du bleibst noch eine Minute liegen, um es zu beweisen. Die Sirene hört nicht auf.
+- Man sollte sie leiser stellen || Leiser — und du hättest weitergeschlafen.
+* Die Sirene: ein Schreck, der dich auf die Beine bringt
+Die Sirene ist aus, der Messfühler hat sich beruhigt. Du stehst am Geländer. Unten im Dunkeln geht der Fluss.
+? Woran denkst du?
++ Die Sirene ist nur ein winziges Zeichen dieses Flusses. Wie muss er selbst sein! || Du legst die Hand auf das Geländer. Es zittert: Hinter dem Beton bewegt sich mehr Wasser, als man sich vorstellen kann.
+- Der Alarm ist vorbei, man kann es vergessen || Du machst einen Schritt zur Tür. Das Geländer unter der Hand zittert immer noch.
+- Wer hat den Messfühler eingestellt? || Er ist richtig eingestellt. Er hat auf den Fluss gezeigt, und du siehst den Messfühler an.
+* Die Sirene ist nur ein Zeichen des riesigen Flusses
+Morgen. Du schreibst ins Dienstbuch.
+? Was schreibst du über die Sirene?
++ Sie war die Stimme des Flusses: Er selbst hat mich gerufen || Seit diesem Tag gehst du anders an den Damm. Und die Sirene brauchst du dafür nicht mehr.
+- Fehlalarm || Der Alarm ist vorbei. Aber was du am Geländer gespürt hast, war nicht falsch.
+- Hat das Personal erschreckt || Das hat sie. Aber nicht dafür ist sie da.
+* Im Ton der Sirene sprach der Fluss selbst
+@ doctor | Du hast Nachtdienst im Krankenhaus | Alarm
+Um drei Uhr piept ein Monitor. Du läufst durch den Flur, noch bevor du denken kannst.
+? Was hat dich auf die Beine gebracht?
++ Das Piepen. Es ist schrill, und ich bin erschrocken || Ein Lob auf den guten Schreck: Du bist schon an der Tür.
+- Die Pflicht, edel und schön || Du musst dir nichts vormachen: Zuerst war das Piepen.
+- Gewohnheit || Bei Gewohnheit schlägt das Herz nicht so.
+* Das Piepen: ein Schreck, der dich auf die Beine bringt
+Ein Kabel hatte sich gelöst, alles ist in Ordnung. Der Kranke schläft. Du bleibst am Bett stehen.
+? Woran denkst du?
++ Der Monitor fängt nur einen dünnen Faden ein. Und hier atmet ein ganzes Leben || Du hörst auf den Atem. Kein Gerät misst, was da vor dir liegt.
+- Man sollte das Kabel besser befestigen || Befestigt. Und du gehst trotzdem nicht.
+- Ich hätte nicht laufen müssen || Du siehst in das schlafende Gesicht. Nein, es war nicht umsonst.
+* Das Piepen ist nur ein Zeichen eines ganzen Lebens
+Eine junge Kollegin fragt: „Wie kommt es, dass Sie sich an das Piepen nicht gewöhnen?“
+? Was antwortest du?
++ Darin ruft mich das Leben selbst. Daran gewöhnt man sich nicht || Sie schweigt. Dann nimmt sie die Hand vom Knopf „Ton aus“.
+- Man gewöhnt sich: Es ist nur ein Gerät || Du hörst deine Worte und verbesserst dich: „Nein. Nicht nur.“
+- Ich fürchte Beschwerden || Früher war es vielleicht so. Seitdem hast du viel gesehen.
+* Im Piepen des Geräts rief das Leben selbst
+@ dev | Du hast Bereitschaft für ein großes System | Störung
+Das Telefon vibriert und heult: „KRITISCH“. Dir fällt die Tasse aus der Hand.
+? Was hat dich auf die Beine gebracht?
++ Das Heulen des Telefons, und ich schäme mich nicht dafür || Die Tasse ist kaputt, aber nach zehn Sekunden sitzt du am Bildschirm.
+- Die Sorge um die Menschheit || An die Menschheit denkst du in einer Minute. Zuerst war die Tasse.
+- Nichts, ich schlafe sowieso leicht || Die Scherben auf dem Boden sagen etwas anderes.
+* Das Heulen des Telefons: ein Schreck, der dich auf die Beine bringt
+Die Störung war klein und ist schon vorbei. Auf dem Bildschirm laufen Anfragen: Tausende pro Sekunde.
+? Woran denkst du?
++ Die Warnung ist eine Zeile. Und dahinter ist dieses ganze Leben || Einer schreibt seiner Mama, einer ruft den Notarzt, einer sucht den Weg nach Hause. Es verschlägt dir den Atem.
+- Man sollte die Schwelle höher stellen, damit es nicht weckt || Die Schwelle kann man höher stellen. Die Anfragen laufen weiter, und du kannst nicht wegsehen.
+- Wer hat den Fehler eingebaut? || Der Name ist gefunden. Und du siehst immer noch auf die laufenden Zeilen.
+* Die Warnung ist nur eine Zeile eines riesigen Lebens
+Du übergibst die Schicht an jemand Neuen und spielst ihm den Alarmton vor.
+? Was sagst du ihm?
++ Da schreit nicht das Telefon. Da rufen sie — alle, die dort sind || Der Neue sieht auf die laufenden Zeilen und setzt sich gerader hin.
+- Wenn du das hörst, fürchte den Chef || Der Chef schläft. Zu fürchten ist niemand, und die Zeilen laufen.
+- Schalt ihn aus, wenn er stört || Das hast du früher einmal gesagt. Jetzt nicht mehr.
+* Im Alarm riefen die Menschen selbst
+@ teacher | Du bist Lehrer | Prüfung
+Es klopft: Schulinspektion! Hastig bringst du das Klassenbuch in Ordnung, die Hände gehorchen nicht.
+? Wovor bist du erschrocken?
++ Vor dem Klopfen und vor dem Inspektor. So ist es || Ehrlich. Dafür stimmt das Klassenbuch, und du bist so wach wie nie.
+- Vor nichts, ich bin immer bereit || Die Kreide ist dir in den Fingern zerbröselt.
+- Um den Ruf der Schule || Der Ruf kommt später. Zuerst war das Klopfen.
+* Das Klopfen: ein Schreck, der dich wach macht
+Der Inspektor ging nach fünf Minuten. Du drehst dich um: Dreißig Augenpaare sehen dich an.
+? Woran denkst du?
++ Die Inspektion ist eine Minute. Und vor mir sitzen dreißig Welten || Plötzlich wagst du kaum anzufangen: Jedes deiner Worte bleibt Jahre in ihnen.
+- Noch einmal gut gegangen || Ja. Aber die Augen sehen dich an und warten.
+- Das muss in den Bericht || Der Bericht kann warten. Der Junge am Fenster will etwas fragen.
+* Die Inspektion ist nur ein Zeichen dessen, was dir anvertraut ist
+Am Abend überlegst du, warum das Herz am Morgen so stark geschlagen hat.
+? Was verstehst du?
++ Hinter der Angst vor der Inspektion stand eine andere: Man hat mir Kinder anvertraut || Morgen kommt keine Inspektion. Aber du gehst genauso wach in die Klasse.
+- Ich brauche Tropfen || Tropfen helfen nicht: Das ist keine Krankheit.
+- Der Inspektor war unangenehm || An sein Gesicht erinnerst du dich nicht mehr. An die dreißig schon.
+* Im Klopfen rief deine Aufgabe selbst
+@ business | Du führst eine Kantine | Angst
+Ein Brief mit Stempel: Morgen wird die Küche kontrolliert. Du stürzt los und putzt, was schon sauber ist.
+? Was hat dich auf die Beine gebracht?
++ Die Angst vor der Strafe || Die Küche glänzt. Fürs Erste soll es so sein.
+- Die Liebe zur Sauberkeit || Gestern war diese Liebe etwas kleiner.
+- Nichts, bei uns ist es immer so || Der Koch versteckt ein Lächeln.
+* Der Brief mit Stempel: ein Schreck, der die Küche sauber macht
+Der Kontrolleur ist zufrieden. Du stehst mit der Kelle da und siehst in den Saal: Dreihundert Menschen essen, was du gekocht hast.
+? Woran denkst du?
++ Die Strafe ist ein Stück Papier. Und sie haben mir ihre Gesundheit in die Hand gegeben || Die Kelle wird plötzlich schwer.
+- Bis zum nächsten Jahr kann man sich entspannen || Der Junge am letzten Tisch möchte Nachschlag. Nein, das kann man nicht.
+- Wie viel wir heute verdient haben || Die Summe ist bekannt. Aber du zählst seltsamerweise Menschen.
+* Die Strafe ist nur ein Zeichen dessen, was dir anvertraut ist
+Der neue Koch fragt: „Wann ist die nächste Kontrolle?“
+? Was antwortest du?
++ Jeden Tag um zwölf. Dreihundert Leute || Er lacht, dann sieht er in den Saal und lacht nicht mehr. Und wäscht sich noch einmal die Hände.
+- In einem Jahr, ruh dich aus || Du hörst selbst, wie das klingt.
+- Sie kommen ohne Ankündigung, hab Angst || Dann fürchtet er die Tür. Aber hinsehen muss er in den Saal.
+* Im Brief mit Stempel rief das Vertrauen der Menschen
+@ home | In deinem Haus schläft ein Neugeborenes | Nacht
+Es hat aufgeschrien. Du bist schon auf den Beinen, noch halb im Schlaf, und stößt dir den Fuß am Stuhl.
+? Was hat dich auf die Beine gebracht?
++ Der Schrei: Ich bin einfach erschrocken || Der Fuß tut weh, aber du stehst am Bettchen.
+- Erhabene Liebe || Die Liebe ist auch da. Aber zuerst war der Schrei.
+- Die Gewohnheit aufzustehen || Die dritte Nacht ist noch keine Gewohnheit.
+* Der Schrei: ein Schreck, der dich auf die Beine bringt
+Es hat sich nur gestreckt und schläft weiter. Du stehst im Dunkeln und schaust.
+? Woran denkst du?
++ Der Schrei ist eine Kleinigkeit. Aber vor mir liegt ein ganzer Mensch || Die winzige Hand schließt sich im Schlaf. Einmal wird sie eine andere Hand halten. Dir ist bang und froh zugleich.
+- Ich hätte nicht aufstehen müssen || Du könntest dich hinlegen. Und legst dich nicht hin.
+- Es braucht ein anderes Bettchen || Das Bettchen ist gut. Daran liegt es nicht.
+* Der Schrei ist nur ein Zeichen eines ganzen Menschen
+Am Morgen fragt man dich: „Hat es wieder niemanden schlafen lassen?“
+? Was antwortest du?
++ Es hat gerufen. Gut, dass ich es höre || In der nächsten Nacht wachst du vor dem Schrei auf. Und schaust einfach.
+- Es hat mich ganz fertiggemacht || Das stimmt. Aber es ist nicht alles, und das weißt du.
+- Ich stelle das Bettchen ins hintere Zimmer || Du hast dir die Stille vorgestellt. Und alles gelassen, wie es ist.
+* Im Schrei rief dieser Mensch selbst

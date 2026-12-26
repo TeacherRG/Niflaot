@@ -1,0 +1,388 @@
+{
+ "day": 8,
+ "map": [
+  0,
+  1,
+  2
+ ],
+ "pro": {
+  "engineer": {
+   "role": "Du bist Ingenieur. Verfolge, woher eine Brücke kommt",
+   "gauge": "Unklarheit",
+   "scenes": [
+    {
+     "t": "Spät am Abend möchtest du den Menschen plötzlich einfach Gutes tun. Darin ist noch keine Brücke, kein Fluss, nicht einmal das Wort „Ingenieur“.",
+     "q": "Aus welchen Teilen besteht dieser Wunsch?",
+     "o": [
+      {
+       "x": "Aus keinen. Er ist einfach",
+       "a": "Du versuchst, ihn zu zerlegen — und findest keine Stelle zum Schneiden."
+      },
+      {
+       "x": "Aus der Liebe zu Brücken und der Liebe zu Menschen",
+       "a": "Brücken sind noch nicht darin. Sie kommen später."
+      },
+      {
+       "x": "Aus hundert verschiedenen Plänen",
+       "a": "Pläne kommen danach. Hier ist nur „ich will Gutes“."
+      }
+     ],
+     "clue": "Der einfache Wunsch, Gutes zu tun: Er hat keine Teile"
+    },
+    {
+     "t": "Am Morgen ist der Wunsch eins geworden: Hier soll eine Brücke sein! Darin ist schon alles — Fluss, Ufer, Menschen, aber alles zugleich, ungetrennt.",
+     "q": "Kann man jetzt sagen, wie lang der Bogen ist?",
+     "o": [
+      {
+       "x": "Nein: Alles ist schon da, aber noch als eines",
+       "a": "Du siehst die ganze Brücke wie das Gesicht eines Freundes. Die einzelnen Züge nennst du später."
+      },
+      {
+       "x": "Ja, neunzig Meter",
+       "a": "Das hast du geraten. Zahlen haben sich vom Ganzen noch nicht getrennt."
+      },
+      {
+       "x": "Eine Brücke gibt es hier noch gar nicht",
+       "a": "Doch! Worüber freust du dich sonst so?"
+      }
+     ],
+     "clue": "Ein einziger Wunsch, in dem alles vereint ist"
+    },
+    {
+     "t": "Bis zum Abend hast du still alles im Kopf berechnet: Pfeiler, Bögen, Nieten. Auf dem Papier steht nichts.",
+     "q": "Was hast du jetzt?",
+     "o": [
+      {
+       "x": "Alles, was einmal da sein wird, ist schon bemessen — in mir",
+       "a": "Die Bauleute kommen in einem Jahr. Und du weißt schon, wo die letzte Niete sitzt."
+      },
+      {
+       "x": "Dasselbe wie am Morgen",
+       "a": "Am Morgen konnte man die Nieten nicht unterscheiden. Jetzt kann man sie zählen."
+      },
+      {
+       "x": "Eine fertige Brücke",
+       "a": "Man kann noch nicht darübergehen. Aber sie ist auf den Zentimeter bemessen."
+      }
+     ],
+     "clue": "Der Plan, in dem jedes Teil bemessen ist"
+    }
+   ]
+  },
+  "doctor": {
+   "role": "Du bist Arzt. Verfolge, woher eine Behandlung kommt",
+   "gauge": "Unklarheit",
+   "scenes": [
+    {
+     "t": "Du siehst auf die schlafende Stadt und wünschst allen Gutes. In diesem Wunsch gibt es weder Krankheiten noch Medikamente.",
+     "q": "In was kann man ihn zerlegen?",
+     "o": [
+      {
+       "x": "In nichts: Er ist einfach",
+       "a": "Du suchst an ihm einen Rand — und findest keinen."
+      },
+      {
+       "x": "In Gesundheit, Freude und langes Leben",
+       "a": "Das sind schon Worte. Und der Wunsch war vor den Worten da."
+      },
+      {
+       "x": "In eine Liste von Kranken",
+       "a": "Listen beginnen am Morgen."
+      }
+     ],
+     "clue": "Der einfache Wunsch, Gutes zu tun: Er hat keine Teile"
+    },
+    {
+     "t": "Ein Mädchen wird gebracht. Ein einziger Gedanke: Sie soll gesund werden! Darin sind schon Medizin, Ruhe und die Mama neben ihr — alles zusammen.",
+     "q": "Kann man schon die Dosis nennen?",
+     "o": [
+      {
+       "x": "Nein: Alles das ist noch ein einziges „sie wird gesund“",
+       "a": "Der Gedanke ist ganz wie ein Atemzug. Zerlegen wirst du ihn in einer Minute."
+      },
+      {
+       "x": "Ja, fangen wir mit der Dosis an",
+       "a": "Zu früh: Dosis wovon? Du siehst erst das Mädchen selbst, gesund."
+      },
+      {
+       "x": "Eine Behandlung gibt es hier noch nicht",
+       "a": "Doch, ganz und gar. Darum bist du auch ruhig."
+      }
+     ],
+     "clue": "Ein einziger Wunsch, in dem alles vereint ist"
+    },
+    {
+     "t": "Du schließt die Augen, und der Plan ordnet sich: zuerst dies, in einer Stunde das, morgen das Dritte. Gesagt hast du noch kein Wort.",
+     "q": "Was hast du jetzt?",
+     "o": [
+      {
+       "x": "Die ganze Behandlung in Schritten, bemessen in mir",
+       "a": "Die Schwester fragt: „Womit fangen wir an?“ Und du antwortest, ohne nachzudenken."
+      },
+      {
+       "x": "Dasselbe wie vor einer Minute",
+       "a": "Vor einer Minute konnte man die Schritte nicht unterscheiden."
+      },
+      {
+       "x": "Ein gesundes Mädchen",
+       "a": "Noch nicht. Aber jeder Schritt dahin ist bekannt."
+      }
+     ],
+     "clue": "Der Plan, in dem jeder Schritt bemessen ist"
+    }
+   ]
+  },
+  "dev": {
+   "role": "Du programmierst. Verfolge, woher ein Programm kommt",
+   "gauge": "Unklarheit",
+   "scenes": [
+    {
+     "t": "Nacht. Du möchtest einfach, dass es den Menschen besser geht. Kein Bildschirm, keine Knöpfe.",
+     "q": "Woraus besteht dieser Wunsch?",
+     "o": [
+      {
+       "x": "Aus nichts: Er ist eins und einfach",
+       "a": "Du versuchst, ihn in Aufgaben zu zerlegen. Es gibt nichts zu zerlegen."
+      },
+      {
+       "x": "Aus drei Modulen",
+       "a": "Module kommen später. Jetzt gibt es nicht einmal das Wort „Programm“."
+      },
+      {
+       "x": "Aus den Ideen der Konkurrenz",
+       "a": "In dieser Stille gibt es auch keine Konkurrenz."
+      }
+     ],
+     "clue": "Der einfache Wunsch, Gutes zu tun: Er hat keine Teile"
+    },
+    {
+     "t": "Am Morgen ist er eins geworden: Vermisste sollen einander finden! Karte, Suche, Nachrichten — alles ist darin, aber nicht zu unterscheiden.",
+     "q": "Wie viele Seiten wird das Programm haben?",
+     "o": [
+      {
+       "x": "Das lässt sich noch nicht sagen: Alles ist da, aber als eines",
+       "a": "Du erzählst es einem Freund in einer Minute, und er sieht dasselbe wie du."
+      },
+      {
+       "x": "Zwölf",
+       "a": "Die Zahl ist dir herausgerutscht, und du glaubst ihr nicht."
+      },
+      {
+       "x": "Das Programm gibt es noch in keiner Form",
+       "a": "Aber der Freund hat es schon gesehen."
+      }
+     ],
+     "clue": "Ein einziger Wunsch, in dem alles vereint ist"
+    },
+    {
+     "t": "Bis zum Abend ist im Kopf alles an seinem Platz: jede Seite, jeder Knopf. Die Datei ist noch leer.",
+     "q": "Was hast du?",
+     "o": [
+      {
+       "x": "Das ganze Programm, bemessen in mir bis zum letzten Knopf",
+       "a": "Es fehlt nur das Aufschreiben. Du weißt schon, wo der Fehler sein wird."
+      },
+      {
+       "x": "Nur eine Stimmung",
+       "a": "Eine Stimmung zählt keine Knöpfe."
+      },
+      {
+       "x": "Ein fertiges Programm",
+       "a": "Es gibt nichts zu starten. Aber zu suchen gibt es darin auch nichts mehr."
+      }
+     ],
+     "clue": "Der Plan, in dem jeder Knopf bemessen ist"
+    }
+   ]
+  },
+  "teacher": {
+   "role": "Du unterrichtest. Verfolge, woher eine Stunde kommt",
+   "gauge": "Unklarheit",
+   "scenes": [
+    {
+     "t": "Du gehst an der leeren Schule vorbei und wünschst den Kindern Gutes. Kein Thema, keine Klasse.",
+     "q": "Was ist in diesem Wunsch?",
+     "o": [
+      {
+       "x": "Nichts Einzelnes: Er ist einfach",
+       "a": "Du stehst am Tor. Mehr kann man ihm nicht hinzufügen."
+      },
+      {
+       "x": "Der Plan für ein Jahr",
+       "a": "Ein Plan, das sind schon Teile."
+      },
+      {
+       "x": "Ein paar Lieblingskinder",
+       "a": "Nein, er ist vor jedem Namen da."
+      }
+     ],
+     "clue": "Der einfache Wunsch, Gutes zu tun: Er hat keine Teile"
+    },
+    {
+     "t": "Und nun eins: Sie sollen das Wort lieben! Darin sind schon Gedichte, Streit und Lachen, aber alles vereint.",
+     "q": "Wie wird die zweite Minute der Stunde?",
+     "o": [
+      {
+       "x": "Das sieht man noch nicht: Die ganze Stunde ist hier eins",
+       "a": "Du kennst sie wie eine Melodie, die man noch nicht in Noten zerlegt hat."
+      },
+      {
+       "x": "Ich prüfe, wer da ist",
+       "a": "Das war Gewohnheit. Die Melodie war für einen Augenblick weg."
+      },
+      {
+       "x": "Eine Stunde gibt es hier nicht",
+       "a": "Doch, ganz. Man kann sie nur noch nicht Minute für Minute erzählen."
+      }
+     ],
+     "clue": "Ein einziger Wunsch, in dem alles vereint ist"
+    },
+    {
+     "t": "Auf dem Heimweg hat sich die Stunde geordnet: eine Frage, eine Pause, ein Rätsel, die Antwort des Mädchens am Fenster.",
+     "q": "Was trägst du nach Hause?",
+     "o": [
+      {
+       "x": "Die ganze Stunde, bemessen in mir bis zur Minute",
+       "a": "Die Kreide liegt noch in der Schachtel. Und du weißt schon, wo sie lachen werden."
+      },
+      {
+       "x": "Ein gutes Gefühl",
+       "a": "Das Gefühl war am Morgen. Jetzt sind es vierzig Minuten."
+      },
+      {
+       "x": "Eine gehaltene Stunde",
+       "a": "Die ist morgen. Aber heute ist schon alles in ihr da."
+      }
+     ],
+     "clue": "Der Plan, in dem jede Minute bemessen ist"
+    }
+   ]
+  },
+  "business": {
+   "role": "Du gründest etwas. Verfolge, woher ein Geschäft kommt",
+   "gauge": "Unklarheit",
+   "scenes": [
+    {
+     "t": "Du wachst auf und möchtest den Menschen Gutes tun. Keine Ware, kein Preis.",
+     "q": "Auf welche Posten verteilst du das?",
+     "o": [
+      {
+       "x": "Auf keine: Es ist einfach",
+       "a": "Du schlägst das Heft auf und wieder zu: Es gibt nichts zu schreiben und keine Spalte dafür."
+      },
+      {
+       "x": "Nutzen und Gewinn",
+       "a": "Das kommt später. Im Wunsch gibt es diese Teilung nicht."
+      },
+      {
+       "x": "Auf Abteilungen",
+       "a": "Es gibt keine Abteilungen, und ein Geschäft auch noch nicht."
+      }
+     ],
+     "clue": "Der einfache Wunsch, Gutes zu tun: Er hat keine Teile"
+    },
+    {
+     "t": "Beim Frühstück ist es eins geworden: Jeder soll frisches Brot haben! Mehl, Ofen, Straße, Morgen — alles ist darin, und alles zusammen.",
+     "q": "Wie viele Säcke braucht man?",
+     "o": [
+      {
+       "x": "Das kann ich noch nicht sagen: Alles ist hier noch eins",
+       "a": "Am Tisch fragt man dich: „Du meinst eine Bäckerei?“ Man hat sie ganz gesehen."
+      },
+      {
+       "x": "Vierzig",
+       "a": "Warum vierzig, weißt du selbst nicht."
+      },
+      {
+       "x": "Eine Bäckerei ist da noch nicht drin",
+       "a": "Aber am Tisch riecht man sie schon."
+      }
+     ],
+     "clue": "Ein einziger Wunsch, in dem alles vereint ist"
+    },
+    {
+     "t": "Bis Mittag hast du alles im Kopf ausgerechnet: Ofen, sechs Säcke, zwei Schichten. Keine Münze ist ausgegeben.",
+     "q": "Was hast du?",
+     "o": [
+      {
+       "x": "Das ganze Geschäft, bemessen in mir bis zum letzten Sack",
+       "a": "Du gehst durch den leeren Raum und machst einen Bogen um den Ofen, den es noch nicht gibt."
+      },
+      {
+       "x": "Nur einen Traum",
+       "a": "Träume wissen nicht, was ein Sack kostet."
+      },
+      {
+       "x": "Eine Bäckerei",
+       "a": "Brot kaufen kann man noch nicht. Aber zu rechnen gibt es nichts mehr."
+      }
+     ],
+     "clue": "Der Plan, in dem jeder Sack bemessen ist"
+    }
+   ]
+  },
+  "home": {
+   "role": "Du möchtest der Familie Freude machen. Verfolge, woher ein Fest kommt",
+   "gauge": "Unklarheit",
+   "scenes": [
+    {
+     "t": "Du siehst deine Familie an und wünschst ihnen einfach Gutes. Keine Geschenke, kein Anlass.",
+     "q": "Woraus besteht das?",
+     "o": [
+      {
+       "x": "Aus nichts: Ich wünsche ihnen einfach Gutes",
+       "a": "Man fragt dich: „Was hast du?“ Du weißt nicht, was du sagen sollst."
+      },
+      {
+       "x": "Aus einem Geschenk für jeden",
+       "a": "Geschenke sind verschieden. Und das hier ist eins."
+      },
+      {
+       "x": "Aus Pflichtgefühl",
+       "a": "Eine Pflicht kann man erfüllen. Das hier hört nicht auf."
+      }
+     ],
+     "clue": "Der einfache Wunsch, Gutes zu tun: Er hat keine Teile"
+    },
+    {
+     "t": "Und plötzlich: Es soll ein Fest geben! Darin sind schon Kerzen, Lieder und Gäste, aber alles zugleich.",
+     "q": "Was gibt es als Hauptgericht?",
+     "o": [
+      {
+       "x": "Keine Ahnung: Das ganze Fest ist noch eins",
+       "a": "Du lachst. Du siehst es schon, aber erzählen kannst du es noch nicht."
+      },
+      {
+       "x": "Fisch",
+       "a": "Wahrscheinlich Fisch. Aber das Fest besteht nicht aus Fisch."
+      },
+      {
+       "x": "Ein Fest gibt es noch nicht",
+       "a": "Warum hüpfen dann schon die Kinder?"
+      }
+     ],
+     "clue": "Ein einziger Wunsch, in dem alles vereint ist"
+    },
+    {
+     "t": "In der Nacht liegst du da, und alles kommt an seinen Platz: wer wo sitzt, wann das Licht ausgeht, wo man die Torte versteckt.",
+     "q": "Was hast du?",
+     "o": [
+      {
+       "x": "Das ganze Fest, bemessen in mir bis zum letzten Stuhl",
+       "a": "Am Morgen fragt man dich: „Was sollen wir tun?“ — und für jeden gibt es etwas."
+      },
+      {
+       "x": "Schlaflosigkeit",
+       "a": "Die auch. Aber in ihr stehen zweiundzwanzig Stühle."
+      },
+      {
+       "x": "Ein Fest",
+       "a": "Das ist am Donnerstag. Aber im Kopf ist es schon ganz gefeiert."
+      }
+     ],
+     "clue": "Der Plan, in dem jeder Stuhl bemessen ist"
+    }
+   ]
+  }
+ }
+}

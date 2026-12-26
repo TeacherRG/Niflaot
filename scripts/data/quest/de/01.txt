@@ -1,0 +1,115 @@
+# map 0 1 2
+@ engineer | Du übernimmst die Technik einer alten Fabrik | Leere
+Man führt dich durch die Halle. Die Maschinen laufen, aber die Leute schweigen und schauen zu Boden. In der Ecke steht unter einer Plane ein Schreibtisch. „Der Tisch des Gründers“, sagt der Meister. „Er saß hier, in der Halle. Jetzt ist sein Büro im siebten Stock, und er kommt nicht mehr herunter.“
+? Wonach fragst du?
++ Warum stand der Tisch gerade hier? || „Er sagte: Die Fabrik, das ist die Halle. Die Büros habe ich erst danach gebaut.“ Du ziehst die Plane weg und wischst den Staub ab.
+- Kann der Tisch weg? Er steht im Weg || Der Meister fasst wortlos mit an. Der Tisch rührt sich nicht: Er ist am Boden festgeschraubt. Er sollte für immer hier stehen.
+- Wann darf ich in den siebten Stock? || „Da wollen alle hin“, seufzt der Meister. „Und er wollte hierher.“ Du gehst zum Tisch zurück.
+* Die Halle: Hier war sein erster Platz
+Du blätterst in alten Heften. Zuerst verheimlichten die Arbeiter Ausschuss — und er zog in den ersten Stock. Dann fälschten sie einen Bericht — in den zweiten. Streit, Betrug, Diebstahl … Der siebte Stock.
+? Was schreibst du auf?
++ Er ist nicht von selbst gegangen. Unsere Taten haben ihn hinaufgetrieben, Stock für Stock || Der Satz ist kurz. Der Meister liest über deine Schulter mit und sieht dir zum ersten Mal in die Augen.
+- Ein großer Chef sitzt nun einmal oben || Der Meister schüttelt den Kopf: „Den Aufzug hat er abstellen lassen. Jeden Stock ist er zu Fuß gegangen und hat sich umgedreht.“
+- Die Fabrik war ihm egal geworden || Am Ende des Heftes steht in seiner Handschrift: „Jeden Morgen schaue ich vom Fenster auf die Halle.“ Du streichst deinen Satz.
+* Jeder Fehltritt trieb ihn einen Stock höher
+Du möchtest, dass er zurückkommt. Bis zu ihm sind es sieben Stockwerke.
+? Wie machst du das?
++ In der Halle anfangen: heute ehrlich den Ausschuss zeigen, morgen das Nächste || In dieser Woche kam er einen Stock tiefer. Dann noch einen. Im siebten Monat rückt der Meister einen Stuhl an den Tisch — und jemand setzt sich.
+- Zu ihm hinaufgehen und ihn überreden || Er hört zu und nickt zum Fenster: „Habe ich denn einen Platz, an den ich zurückkann?“ Du gehst hinunter und bereitest ihn vor.
+- Sein Bild in die Halle hängen || Das Bild hängt, der Tisch bleibt leer. Ein Bild ist keine Rückkehr.
+* Sieben Stockwerke hinunter — und er ist wieder in der Halle
+@ doctor | Du beginnst als Arzt in einem alten Krankenhaus | Leere
+Im ersten Krankenzimmer steht am Fenster ein Sessel. Niemand setzt sich hinein. „Der Sessel des Professors“, sagt die Schwester. „Er hat das Krankenhaus gegründet und saß hier, bei den Kranken. Jetzt ist er im siebten Stock und kommt nicht mehr her.“
+? Wonach fragst du?
++ Warum saß er gerade hier? || „Er sagte: Das Krankenhaus ist dieses Zimmer, alles andere wurde angebaut.“ Du stellst frisches Wasser neben den Sessel.
+- Passt dort noch ein Bett hin? || Die Schwester stellt sich vor den Sessel. Ein Kranker an der Wand sagt: „Lassen Sie ihn stehen. Er hat es versprochen.“
+- Wie bekomme ich bei ihm einen Termin? || „Alle gehen hinauf“, antwortet die Schwester. „Aber gewartet wird hier auf ihn.“
+* Das Krankenzimmer: Hier war sein erster Platz
+Die Oberschwester erzählt. Jemand schrie einen Kranken an — und der Professor zog einen Stock höher. Jemand nahm Geld. Jemand belog die Angehörigen. So ging es Mal für Mal bis in den siebten Stock.
+? Wie verstehst du das?
++ Wir selbst haben ihn entfernt, Schritt für Schritt || Die Oberschwester nickt: „Sieben Mal. Ich habe mitgezählt.“
+- Er ist alt, die Kranken strengen ihn an || „Anstrengen?“ Sie lächelt. „Er fragt jede Nacht, wie das erste Zimmer geschlafen hat.“
+- Oben arbeitet es sich einfach bequemer || Oben ist es leer und still. Kein einziger Kranker. Nein, bequem ist nicht der Grund.
+* Jede Schuld von uns trieb ihn einen Stock höher
+Du möchtest ihn wieder in diesem Sessel sehen.
+? Womit fängst du an?
++ Mit dem Zimmer: jenen Kranken um Verzeihung bitten, dann das Nächste gutmachen || Eine Woche später flüstert die Schwester: „Er ist im sechsten.“ Im Frühling hört man seine Schritte im Flur, und der Sessel am Fenster ist nicht mehr leer.
+- Ihm im Namen aller einen Brief schreiben || Der Brief kommt zurück, mit einer Notiz: „Wie hat das erste Zimmer geschlafen?“ Du legst den Stift weg und gehst zu den Kranken.
+- Das erste Zimmer in den siebten Stock verlegen || Das will er nicht. Er will unten sein, bei den Kranken.
+* Sieben Schritte — und er sitzt wieder am Krankenbett
+@ dev | Man hat dich in ein großes offenes Projekt geholt | Leere
+Ganz am Anfang des Repositorys liegt eine Seite: „Das Zimmer“. Der Gründer des Projekts hat sie geschrieben: „Ich bin da, schreibt mir direkt hier.“ Seine letzte Antwort ist viele Jahre alt. Heute führen sieben Zugriffsstufen zu ihm.
+? Was fragst du im Chat?
++ Warum hat er gerade mit dieser Seite angefangen? || Einer von den Alten antwortet: „Er sagte, das ganze Projekt ist für sie da. Der Rest sind Wände.“ Du heftest die Seite oben an.
+- Kann man sie löschen? Sie ist doch veraltet || Löschen geht nicht: Alles andere hängt von ihr ab. Sie ist der erste Stein.
+- Wie bekomme ich die siebte Zugriffsstufe? || „Alle wollen nach oben“, schreibt der Alte. „Aber versprochen hat er, hier zu sein.“
+* Die Seite „Das Zimmer“: Hier war sein erster Platz
+Du liest den Verlauf der Änderungen. Jemand stahl fremden Code — und der Gründer ging eine Stufe höher. Jemand wurde im Chat fertiggemacht — noch eine. Betrug, Streit … Die siebte.
+? Was schreibst du in deine Auswertung?
++ Er hat das Projekt nicht aufgegeben: Unsere Taten haben ihn entfernt, eine nach der anderen || Unter deiner Auswertung streitet zum ersten Mal seit einem Jahr niemand.
+- Wer Erfolg hat, geht eben || Aber auf jeder Stufe hat er eine Notiz hinterlassen: „Die Tür nach unten ist nicht abgeschlossen.“ Du schreibst die Auswertung neu.
+- Das war eine technische Entscheidung, wegen der Sicherheit || Die Daten der Stufen passen zu den Streitigkeiten, nicht zu den Angriffen.
+* Jeder Fehltritt schob eine Stufe zwischen ihn und uns
+Du möchtest, dass er wieder im „Zimmer“ antwortet.
+? Was tust du?
++ Unten anfangen: dem seinen Namen zurückgeben, dessen Code gestohlen wurde, dann das Nächste || Eine Stufe verschwand. Dann noch eine. Als das Siebte in Ordnung war, stand im „Zimmer“ eine neue Zeile: „Ich bin da.“
+- Ihm eine private Nachricht schreiben || Es kommt eine automatische Antwort: „Ich antworte im Zimmer.“ Also muss man das Zimmer vorbereiten.
+- Einen Bot in seinem Namen antworten lassen || Die Worte klingen ähnlich. Aber alle merken sofort, dass er es nicht ist.
+* Sieben Stufen sind weg — und er ist wieder im „Zimmer“
+@ teacher | Du beginnst als Lehrer an einer alten Schule | Leere
+In der Klasse steht am Fenster ein kleines Pult, etwas höher als die anderen. „Hier saß der Gründer der Schule“, flüstern die Kinder. „Mitten unter uns. Jetzt ist er im siebten Stock, wir haben ihn nie gesehen.“
+? Wonach fragst du?
++ Warum saß er bei euch und nicht im Büro? || Eine alte Lehrerin antwortet: „Er sagte: Die Schule ist die Klasse. Für die Klasse hat er sie gebaut.“
+- Wer bekommt das Pult, wenn es frei ist? || Keiner will es. „Es ist nicht frei“, sagt ein Mädchen. „Es wartet.“
+- Wann hat er Sprechstunde? || Oben gibt es Sprechstunden. Aber Kinder lässt man dort nicht hinein, und die Schule sind doch sie.
+* Die Klasse: Hier war sein erster Platz
+Auf dem Dachboden liegen alte Klassenbücher. Bei der Arbeit abgeschrieben und verschwiegen — er zog einen Stock höher. Einen Neuen gekränkt — noch höher. Gelogen, zerschlagen, geschwiegen … Der siebte Stock.
+? Was sagst du den Kindern?
++ Er ist nicht von uns weggegangen. Wir selbst haben ihn entfernt, Mal für Mal || Stille. Dann sagt jemand: „Also geht es auch zurück?“
+- Er hat viel zu tun, lassen wir das Thema || Aber die Kinder haben das Klassenbuch schon gelesen und schauen auf das leere Pult.
+- Das ist lange her und hat nichts mit euch zu tun || Auf der letzten Seite steht ein Datum vom vorigen Jahr. Doch, mit uns.
+* Jeder Fehltritt trieb ihn einen Stock höher
+Die Klasse möchte, dass am Pult beim Fenster wieder jemand sitzt.
+? Womit fängst du an?
++ Mit dem Neuen: ihn um Verzeihung bitten und morgen das Nächste gutmachen || Am Freitag fiel oben eine Tür zu: sechster Stock. Sieben Freitage — und am Morgen sitzt schon jemand am Pult beim Fenster.
+- Mit der ganzen Klasse zu ihm hinaufgehen || Die Treppe ist zu, an der Tür hängt ein Zettel: „Wir treffen uns unten.“
+- Blumen auf das Pult stellen || Schön. Aber besetzt ist das Pult dadurch nicht.
+* Siebenmal gutgemacht — und er ist wieder in der Klasse
+@ business | Du hast einen alten Laden geerbt | Leere
+Am Ladentisch steht ein hoher Hocker. „Hier saß der Gründer“, sagt die Verkäuferin. „Er kannte jeden beim Namen. Jetzt ist er im siebten Stock, die Kunden sehen ihn nicht.“
+? Wonach fragst du?
++ Warum saß er am Ladentisch und nicht im Büro? || „Er sagte: Das Büro ist für den Laden da, nicht der Laden für das Büro.“ Du stellst den Hocker an seinen Platz.
+- Passt hier noch eine Vitrine hin? || Ein alter Kunde legt die Hand auf den Hocker: „Das ist sein Platz. Wir warten.“
+- Was bewahrt er da oben auf? || Oben liegen Papiere. Wofür das alles da ist, sieht man von hier, vom Ladentisch.
+* Der Ladentisch: Hier war sein erster Platz
+Du öffnest das Beschwerdebuch. Einer alten Frau zu wenig abgewogen — er zog höher. Verdorbene Ware verkauft — noch höher. Den Lieferanten betrogen … Sieben Einträge, sieben Stockwerke.
+? Was schließt du daraus?
++ Er hat den Laden nicht aufgegeben. Unsere Betrügereien haben ihn entfernt, eine nach der anderen || Die Verkäuferin nimmt leise eine Münze weg, die unter der Waage klebte.
+- Ein Inhaber gehört auch nicht an den Ladentisch || Aber er stand da — und wollte es so. Du liest das Buch noch einmal.
+- Der Laden ist gewachsen, da ist er eben aufgestiegen || Seitdem ist der Laden immer nur kleiner geworden.
+* Jeder Betrug trieb ihn einen Stock höher
+Du möchtest, dass der Hocker am Ladentisch wieder besetzt ist.
+? Womit fängst du an?
++ Der alten Frau geben, was ihr fehlt, dann den nächsten Eintrag gutmachen || Beim siebten Eintrag klingelte die Ladentür. Jemand setzte sich auf den Hocker und fragte einen Kunden, wie es seiner Tochter geht.
+- Rabatt zu Ehren des Gründers || Der Laden war voll. Er kam nicht: Um Rabatte geht es nicht.
+- Den Ladentisch in den siebten Stock bringen || Die alte Frau kommt da nicht hinauf. Und er will dort sein, wo sie ist.
+* Siebenmal gutgemacht — und er sitzt wieder am Ladentisch
+@ home | Du ziehst zurück in dein Elternhaus | Leere
+Am Kopfende des Tisches steht ein Stuhl, auf den sich niemand setzt. „Opas Stuhl“, sagt der Neffe. „Er hat das Haus gebaut und saß immer hier, bei uns. Jetzt wohnt er oben unter dem Dach und kommt nicht mehr an den Tisch.“
+? Wonach fragst du?
++ Warum hat er das Haus um den Tisch herum gebaut? || „Er sagte: Zu Hause ist, wenn alle am Tisch sitzen“, antwortet Mama. Und sie holt seine Tasse heraus.
+- Vielleicht setzt sich jemand anders hin? || Niemand setzt sich. Der Stuhl ist nicht leer, er gehört ihm.
+- Hat er es oben bequem? || „Dort ist es warm“, sagt Mama. „Aber gebaut hat er nicht das Dachzimmer.“
+* Der Tisch: Hier war sein erster Platz
+Mama erinnert sich. Zwei Brüder stritten, und er stand früher auf als sonst. Jemand log — er ging in ein anderes Zimmer. Jemand lud die Schwester nicht zum Fest ein … Sieben Kränkungen, und er sitzt unter dem Dach.
+? Was sagst du dazu?
++ Er hat nicht aufgehört, uns zu lieben. Unsere Streitereien haben ihn entfernt, eine nach der anderen || Mama stellt die Tasse auf den Tisch. Jetzt wartet auch sie.
+- Alte Leute mögen es ruhig || Oben knarrt der Boden: Er geht jedes Mal auf und ab, wenn unten gelacht wird.
+- So sind alle Familien || Kann sein. Aber dafür hat er das Haus nicht gebaut.
+* Jeder Streit trieb ihn eine Stufe höher
+Du möchtest, dass er wieder am Kopfende sitzt.
+? Womit fängst du an?
++ Die Schwester anrufen, die nicht eingeladen war, und morgen die Nächsten versöhnen || Nach jedem Anruf knarrte oben eine Stufe. Nach dem siebten kam er herein und fragte: „Gibt es Tee?“
+- Ihm das Abendessen hinaufbringen || Er dankte und fragte: „Und unten, sind da alle zusammen?“ Du gehst zurück zum Telefon.
+- Den Tisch schöner decken || Die Tischdecke ist neu, und die halbe Familie fehlt.
+* Siebenmal versöhnt — und er sitzt wieder am Tisch

@@ -1,0 +1,42 @@
+{
+ "day": 6,
+ "idea": "„Bevor die Welt erschaffen wurde“ heißt: vor dem Zimzum. Schon die erste Offenbarung der Linie gehört zu dem, was danach kommt.",
+ "mashal": {
+  "he": "ברישא חשוכא והדר נהורא",
+  "tr": "„Zuerst Dunkelheit, dann Licht“",
+  "text": "Der Maamar bringt die Worte unserer Weisen: „Zuerst Dunkelheit, dann Licht.“ Zuerst der Zimzum, das Zusammenziehen, und erst danach die erste Offenbarung der Linie (Kaw). Darum gehört auch dieser erste Strahl zu den Worten „die Welt wurde erschaffen“. „Er und Sein Name“ aber ist, was vor dem Zimzum war.",
+  "part": 4
+ },
+ "pairs": [
+  {
+   "m": "Zuerst Dunkelheit",
+   "n": "Der Zimzum, das Zusammenziehen: Von ihm kommt die Wurzel der Gefäße"
+  },
+  {
+   "m": "Dann Licht",
+   "n": "Die erste Offenbarung der Linie (Kaw) — „Azilut im allgemeinen Sinn“"
+  },
+  {
+   "m": "Alles, was nach der Dunkelheit kommt",
+   "n": "Es gehört zu den Worten „die Welt wurde erschaffen“"
+  },
+  {
+   "m": "Was vor der Dunkelheit war",
+   "n": "„Er und Sein Name“ — das Licht vor dem Zimzum"
+  }
+ ],
+ "break": {
+  "kind": "said",
+  "right": "Auch die erste Offenbarung der Linie kommt schon nach dem Zimzum. Darum gehört sie zu den Worten „die Welt wurde erschaffen“.",
+  "wrong": [
+   "„Bevor die Welt erschaffen wurde“ heißt: vor unserer materiellen Welt. Die höheren Welten gab es schon.",
+   "Der erste Strahl der Linie wurde schon vor dem Zimzum offenbar."
+  ],
+  "why": "Das Kapitel liest „bevor die Welt erschaffen wurde“ weit: auch „bevor Azilut entstand“ — nicht nur die einzelne Welt, sondern auch Azilut im allgemeinen Sinn. Das Gleichnis aus dem Beruf zeigt nur die Reihenfolge: zuerst das Zusammenziehen, dann der erste Strahl. Vom Licht vor dem Zimzum selbst sagt es nichts.",
+  "he": "דראשית גילוי הקו (אצילות דכללות) שהוא לאחרי הצמצום נכלל בהלשון עד שלא נברא העולם",
+  "tr": "„Der Anfang der Offenbarung der Linie (Azilut im allgemeinen Sinn), der nach dem Zimzum kommt, ist in den Worten ‚bevor die Welt erschaffen wurde‘ enthalten“",
+  "part": 4
+ },
+ "life": "Dunkelheit vor dem Licht ist kein Scheitern, sondern die Reihenfolge: „Zuerst Dunkelheit, dann Licht.“ Wenn etwas mit Enge und Leere beginnt, denke an diese Worte unserer Weisen — und mache den ersten Schritt.",
+ "pro": {}
+}
