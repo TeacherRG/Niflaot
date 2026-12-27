@@ -90,3 +90,23 @@ The 12 pictures:
 11. A wooden staff standing upright; on it exactly ten small simple notches from top to bottom, in groups of three, three and four.
 12. A shepherd's staff leaning diagonally; around it exactly nine five-pointed stars.
 ```
+
+## Ваэра (`27-baal-haturim-vaera`)
+
+В общей части для этого листа — «the land of Israel and ancient Egypt in biblical times». Число предметов — смысл пары: проверить на
+готовом листе № 2 (два здания), № 3 (три звезды), № 5 (четыре бокала), № 11 (трон и три кресла).
+
+```
+1. A stone well with a wooden roof and a bucket on a rope, in the desert. No people.
+2. Exactly two beautiful stone buildings with columns standing side by side on a hill. No symbols on them.
+3. A tent at night; above it exactly three bright stars.
+4. A field of ripe golden grain, full heavy ears close up.
+5. Exactly four silver wine cups standing in one row on a white tablecloth.
+6. An hourglass with the last grains of sand running down; bricks in the background.
+7. A royal Egyptian crown and below it a heart made of grey cracked stone.
+8. A large serpent on a stone palace floor next to a plain dry wooden staff.
+9. A river flowing between palm trees into a sea with high waves.
+10. A green frog sitting next to a big clay oven with a fire burning inside.
+11. A royal throne; in front of it exactly three empty wooden council chairs. No people.
+12. A mountain under a dark thundercloud with lightning; a clear strip of light on the horizon.
+```

@@ -121,6 +121,7 @@ BOOK = {
     'Chagigah': ('Talmud/Bavli/Seder Moed/Chagigah/', 'Хагига', 'Talmud'),
     'Megillah': ('Talmud/Bavli/Seder Moed/Megillah/', 'Мегила', 'Talmud'),
     'Yoma': ('Talmud/Bavli/Seder Moed/Yoma/', 'Йома', 'Talmud'),
+    'Pesachim': ('Talmud/Bavli/Seder Moed/Pesachim/', 'Псахим', 'Talmud'),
     'Ketubot': ('Talmud/Bavli/Seder Nashim/Ketubot/', 'Ктубот', 'Talmud'),
     'Nedarim': ('Talmud/Bavli/Seder Nashim/Nedarim/', 'Недарим', 'Talmud'),
     'Bava Metzia': ('Talmud/Bavli/Seder Nezikin/Bava Metzia/', 'Бава Мециа', 'Talmud'),
@@ -746,6 +747,21 @@ SOURCES.update({
 # «Бааль ґа-Турим по дням» (src/core/turimDaily.ts): the verse of every Baal HaTurim comment, one verse each — `torah-<ch>-<v>`,
 # with vowel points (Tanach with Nikkud) and the Names as on Sefaria
 SOURCES['torah-26-20-22'] = ('Genesis', 26, 20, 22)
+# «Бааль ґа-Турим: Ваэра» (`27-baal-haturim-vaera`): комментарии на Шмот 6:3–9:29 (английского «Кицур Бааль ґа-Турим» на Sefaria
+# нет — переводы проекта), Раши, Йехезкель 29:3 («большой змей»), Псахим 53б (лягушки и печь), Сота 11а (три советника)
+SOURCES.update({
+    'ex-6-2': ('Exodus', 6, 2, 4), 'ex-6-5': ('Exodus', 6, 5, 7),
+    **{f'ex-{c}-{v}': ('Exodus', c, v, v) for c, v in [(6, 9), (7, 3), (7, 9), (7, 16), (8, 1), (9, 17), (9, 29), (20, 15)]},
+    'ex-12-40': ('Exodus', 12, 40, 41),
+    **{f'bht-ex-{c}-{v}': bht_in('Exodus', c, v) for c, v in [(6, 5), (7, 3), (7, 9), (7, 16), (8, 1), (9, 17), (9, 29)]},
+    **{f'bht-ex-{c}-{v}-{k + 1}': bht_in('Exodus', c, v, k) for c, v, k in [(6, 3, 2), (6, 4, 0), (6, 4, 1), (6, 6, 0), (6, 6, 1), (6, 9, 0)]},
+    'rashi-ex-6-9': rashi_in('Exodus', 6, 9, 1),
+    'rashi-ex-20-15': rashi_in('Exodus', 20, 15, 1),
+    'num-20-25': ('Numbers', 20, 25, 25),
+    'ezekiel-29-3': ('Ezekiel', 29, 3, 3),
+    'pesachim-53b': ('Pesachim', '53b', 7, 7),
+    'sotah-11a-12': ('Sotah', '11a', 11, 11),
+})
 # «Беседы Ребе по дням» · Ваеце (src/lessons/16-rebbe-vayetze, `daily`): стихи бесед и слова Раши, о которых говорит Ребе
 SOURCES['torah-28-20-22'] = ('Genesis', 28, 20, 22)
 for _c, _v in [(28, 13), (29, 28), (29, 32), (30, 43), (31, 6), (31, 17), (32, 2)]:
@@ -774,6 +790,9 @@ FIXES = {
     'bht-6-11-2': [('חמם', 'חמס')],
     'bht-25-27': [('משכנכנסו', 'משנכנסו')],
     'bht-45-24-2': [('אליהם אל תרגזו', 'אלהם אל תרגזו')],
+    'bht-ex-6-3-3': [('כדא. תא', 'כדאיתא'), ('עיצמם', 'עצמם')],
+    'bht-ex-6-4-1': [('שנ. ם', 'שנים')],
+    'bht-ex-6-6-1': [('שהוליר', 'שהוליד')],
     'bht-ex-2-1': [('יע". אותה הליכה', 'וע"י אותה הליכה')],
 }
 
@@ -793,6 +812,7 @@ CUTS = {
     'bht-44-18-1': [(' ובגימטריא גם נכנס לפיוס דלשלשה דברים נכנס (וערש"י)', ' …')],
     'bht-37-2-1': [('<b>דבתם רעה</b> בגימטריא שהם אכלו באבר מן החי. דבתם.', '… <b>דבתם</b>')],
     'bht-47-28-1': [('וירבו מאד ויחי יעקב. בגימטריא ראה ס\' רבוא וזהו שנאמר בראותו ילדיו בראותו אותיות רבואות, ילדיו. עולה ס\', לומר שראה ס\' רבוא מילדיו ד"א וירבו מאד ויחי יעקב מלמד שראה ל\' רבוא דלקמן קאמר במאד מאד והוא ס\' רבוא והכא לא כתיב אלא חד מאד דהיינו החצי וכן כתיכ לקמן ו\' לשונות והם פרו וישרצו וירבו ויעצמו במאד מאד והכא לא כתיבי אלא תלתא ויפרו וירבו מאד ולהאי לישנא דרוש הכי כי בראותו ילדיו כ"י עולה ל\' שראה ל\' רבואות מילדיו. ד"א ', '… ')],
+    'bht-ex-6-6-2': [(' והוצאתי והצלתי וגאלתי ולקחתי בגימ\' זה עני בישראל לא יפחתו לו מארבע כוסות:', ' …')],
     'bht-49-27': [('<b>ולערב יחלק שלל</b> בגימטריא והם הקרבנות. ', '… ')],
 }
 
@@ -805,6 +825,7 @@ EN_CUTS = {
 EN_FIXES = {
     'rashi-48-22-3': [('(cf. Deuteronomy 60:17; Joseph therefore was to be regarded as the first-born)', '(Joseph therefore was to be regarded as the first-born)'), ('“For thou wilt make them שכם”', '(Psalms 21:13) “For thou wilt make them שכם”'), ('(Deuteronomy 60:8)', '(Psalms 60:8)')],
     'rashi-45-27': [('.(פג ', '')],
+    'ex-6-2': [('יהוה', 'ה׳')],
     'rashi-42-2': [('(רד״ו (210 (Genesis Rabbah 91:2)', 'רד״ו (210) (Genesis Rabbah 91:2)')],
 }
 
@@ -820,7 +841,7 @@ DE_NAME = {
     'Genesis': 'Bereschit', 'Exodus': 'Schemot', 'Leviticus': 'Wajikra', 'Numbers': 'Bamidbar', 'Deuteronomy': 'Dewarim', 'Ezekiel': 'Jecheskel', 'Amos': 'Amos', 'I Chronicles': 'Diwre HaJamim I',
     'I Samuel': 'Schmuel I', 'II Samuel': 'Schmuel II', 'Nehemiah': 'Nechemja', 'Horayot': 'Horajot', 'I Kings': 'I Könige', 'II Kings': 'Melachim II', 'Isaiah': 'Jeschajahu', 'Jeremiah': 'Jirmejahu', 'Micah': 'Micha', 'Obadiah': 'Owadja', 'Psalms': 'Tehillim', 'Job': 'Ijob', 'Proverbs': 'Mischle', 'Ecclesiastes': 'Kohelet',
     'Berakhot': 'Berachot', 'Shabbat': 'Schabbat', 'Yevamot': 'Jewamot', 'Sotah': 'Sota', 'Chullin': 'Chullin',
-    'Sukkah': 'Sukka', 'Chagigah': 'Chagiga', 'Megillah': 'Megilla', 'Ketubot': 'Ketubbot', 'Yoma': 'Joma', 'Nedarim': 'Nedarim', 'Bava Metzia': 'Bawa Mezia', 'Bava Batra': 'Bawa Batra', 'Shevuot': 'Schewuot', 'Sanhedrin': 'Sanhedrin', 'Niddah': 'Nidda', 'Zevachim': 'Sewachim', 'Menachot': 'Menachot', 'Hosea': 'Hoschea', 'Judges': 'Schoftim', 'Ruth': 'Rut', 'Esther': 'Ester', 'Zephaniah': 'Zefanja',
+    'Sukkah': 'Sukka', 'Chagigah': 'Chagiga', 'Megillah': 'Megilla', 'Ketubot': 'Ketubbot', 'Yoma': 'Joma', 'Pesachim': 'Pessachim', 'Nedarim': 'Nedarim', 'Bava Metzia': 'Bawa Mezia', 'Bava Batra': 'Bawa Batra', 'Shevuot': 'Schewuot', 'Sanhedrin': 'Sanhedrin', 'Niddah': 'Nidda', 'Zevachim': 'Sewachim', 'Menachot': 'Menachot', 'Hosea': 'Hoschea', 'Judges': 'Schoftim', 'Ruth': 'Rut', 'Esther': 'Ester', 'Zephaniah': 'Zefanja',
 }
 
 _cache = {}
