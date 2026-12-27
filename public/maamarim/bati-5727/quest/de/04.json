@@ -460,39 +460,39 @@
      "clue": "Wer für den Sieg auch sich selbst nicht schont"
     },
     {
-     "t": "Er ist zu Hause, aber er schweigt. In der Familie gibt es etwas, worüber man nicht spricht: wie Großvater selbst einmal so verloren war und wer ihn herausgeholt hat. „Sagen wir die Hälfte“, bittet Mama.",
-     "q": "Wie viel erzählst du?",
+     "t": "Er ist zu Hause, aber allein schafft er es nicht. Es gibt den besten Psychologen: Von ihm ging bisher jeder gesund nach Hause. Er kostet so viel, wie in der Schatulle der Familie liegt. Schon Großvater und Urgroßvater haben sie gefüllt, nicht einmal die Nachbarn wissen davon.",
+     "q": "Wie viel gibst du?",
      "o": [
       {
-       "x": "Alles, wie es war",
-       "a": "Mama redet bis zum Morgen. Der Bruder hebt zum ersten Mal den Blick: „Er — auch?“"
+       "x": "Alles, bis zur letzten Münze. Für so einen Tag wurde gespart",
+       "a": "Die Schatulle ist leer, und Mama lächelt: „Großvater wäre glücklich.“ Am Morgen fährt der Bruder zum Besten."
       },
       {
-       "x": "Die Hälfte: Großvater wäre gekränkt",
-       "a": "Er hört, dass du etwas auslässt, und dreht sich weg."
+       "x": "Die Hälfte: Das reicht für einen einfacheren",
+       "a": "Der einfachere verspricht, es zu versuchen. Aber hier muss man nicht versuchen, sondern siegen."
       },
       {
-       "x": "Nichts, wir geben ihm einfach Geld",
-       "a": "Geld verlieren kann er schon."
+       "x": "Nichts: Die Schatulle wurde so viele Jahre gehütet",
+       "a": "Gehütet — wofür? Mama stellt sie schweigend auf den Tisch und öffnet sie."
       }
      ],
-     "clue": "Das Geheimste der Familie, erzählt ohne Rest"
+     "clue": "Der Schatz der Familie, gegeben bis zur letzten Münze"
     },
     {
-     "t": "Jetzt muss jeden Tag jemand bei ihm sein. Es gibt erwachsene Verwandte mit Ratschlägen — und einen Cousin, der einfach mit ihm zur Arbeit geht.",
+     "t": "Der Psychologe sagt: „Wie man siegt, weiß ich. Aber siegen wird, wer jeden Tag bei ihm ist.“ Es gibt einen Cousin, der einfach mit ihm zur Arbeit geht.",
      "q": "Wer braucht deine Hilfe und deine Kraft?",
      "o": [
       {
-       "x": "Der, der jeden Tag mit ihm geht — er bekommt alles, was wir haben",
-       "a": "Ein Jahr später nimmt er selbst einen Jungen aus der Nachbarschaft mit zur Arbeit. Der Cousin geht einfach nebenher."
+       "x": "Der, der jeden Tag mit ihm geht. Der Psychologe zeigt ihm, wie, und wir geben ihm alles, was er braucht",
+       "a": "Ein Jahr später ist der Bruder gesund und nimmt selbst einen Jungen aus der Nachbarschaft mit zur Arbeit. Der Cousin geht einfach nebenher."
       },
       {
-       "x": "Die, die Rat geben: Sie sind klüger",
+       "x": "Nur der Psychologe, und wir halten uns heraus",
+       "a": "„Ich führe“, antwortet er. „Aber wer ist morgens bei ihm?“"
+      },
+      {
+       "x": "Die Verwandten, die Rat geben: Sie sind klüger",
        "a": "Ratschläge gibt es ein ganzes Buch voll. Geweckt hat ihn am Morgen wieder der Cousin."
-      },
-      {
-       "x": "Ein Fachmann, und wir halten uns heraus",
-       "a": "Den Fachmann braucht man. Aber auch er fragte als Erstes: „Wer ist morgens bei ihm?“"
       }
      ],
      "clue": "Der einfach jeden Tag da ist: Er hat gesiegt"
