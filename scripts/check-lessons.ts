@@ -36,7 +36,8 @@
  *    docs/TRANSLATION-GUIDE.md): G-d / G-tt, Shabbat / Schabbat, Moshiach / Moschiach, Avraham / Awraham…
  */
 import { MAX_PART, narration } from '../src/core/narration';
-import { LESSONS, cardsOnly } from '../src/lessons';
+import { LESSONS, cardsOnly, findLesson } from '../src/lessons';
+import { SICHOT } from '../src/sichot';
 import { dropouts, MAX_DROPOUTS } from '../src/core/speech';
 import { PUBLISHED, entries, staleOverrides } from '../src/content';
 import { sanitizeHtml } from '../src/core/sanitize';
@@ -457,6 +458,8 @@ for (const k of staleOverrides) err(`src/content/overrides.json: ${k} — no suc
 
 // «Знаете ли вы?»: the feed shows no explanations, so every Hebrew word in it carries its translation
 const facts = collectFacts(LESSONS);
+// «Сиха недели» links to its lesson by the slug (rebbe-shemot), not by the folder (28-rebbe-shemot)
+for (const s of SICHOT) if (s.lesson && !findLesson(s.lesson)) err(`sicha ${s.id}: no lesson «${s.lesson}» — the slug, without the folder's number`);
 if (!facts.length) err('facts: the feed «Знаете ли вы?» is empty');
 if (new Set(facts.map((f) => f.id)).size !== facts.length) err('facts: two facts have the same id (links #/facts/<id>)');
 // the Mini App button under «Загадка недели» (scripts/telegram-post.ts): the fact's route fits Telegram's startapp
