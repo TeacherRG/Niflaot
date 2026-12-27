@@ -374,7 +374,7 @@ const en: Messages = {
   'maamar.dayOf': "Day {n} of {m}",
   'maamar.dayShort': "day {n}",
   'maamar.nextDay': "Next — day {n}",
-  'maamar.toToday': "To the day of the plan",
+  'maamar.goOn': "Continue: day {n}",
   'maamar.kind.intro': "Introduction",
   'maamar.kind.ryz': "The Rebbe Rayatz’s maamar, 5710",
   'maamar.kind.rebbe': "The Rebbe’s maamar, section {n}",

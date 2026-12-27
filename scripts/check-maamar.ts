@@ -1,15 +1,15 @@
 /**
  * «Маамар — глава в день» (src/maamarim, src/core/maamar.ts, scripts/fetch-maamar.py): every day of every maamar has its text;
  * the Hebrew is Hebrew, the project's introduction is there in ru / en / de with the same parts; the slides of a day (if any)
- * have their images, a title and a text, point inside the day's parts and leave no part without a slide; the plan of days.
+ * have their images, a title and a text, point inside the day's parts and leave no part without a slide.
  * A maamar with a translation (`tr` in src/maamarim; public/maamarim/<id>/tr/<lang>/<NN>.json): every day of Hebrew text has
  * one, part for part; plain text, the Names as the site writes them, no Hebrew but a combination of letters, a length that fits
  * its part; no translation file without a day.
- * `maamarAhead(today)` — which days from today on have no slides yet (ahead.ts).
+ * `maamarAhead()` — which days have no slides yet (ahead.ts).
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { MAAMARIM, dayFile, maamarTr, type MaamarLang } from '../src/maamarim';
-import { dateOfDay, dayOn, pickText, slidesDir, slidesFile } from '../src/core/maamar';
+import { firstOpen, pickText, slidesDir, slidesFile } from '../src/core/maamar';
 import { hasVowels } from '../src/core/names';
 import type { Slide } from '../src/core/rambam';
 import { styleErrors } from './style-rules';
@@ -29,15 +29,9 @@ const NAMES: Record<MaamarLang, RegExp> = {
   de: /\b(?:Gott(?:es)?|Göttlich)/i,
 };
 
-export function maamarAhead(today: string): { id: string; last: string; missing: string[] }[] {
-  return MAAMARIM.map((m) => {
-    const missing: string[] = [];
-    m.days.forEach((_, k) => {
-      const d = dateOfDay(m, k + 1);
-      if (d >= today && !slidesOf(m.id, k + 1)) missing.push(`${d} (день ${k + 1})`);
-    });
-    return { id: m.id, last: dateOfDay(m, m.days.length), missing };
-  });
+/** the days have no dates — all of them are open at once, so every one needs its slides */
+export function maamarAhead(): { id: string; days: number; missing: string[] }[] {
+  return MAAMARIM.map((m) => ({ id: m.id, days: m.days.length, missing: m.days.flatMap((_, k) => (slidesOf(m.id, k + 1) ? [] : [`день ${k + 1}`])) }));
 }
 
 function check(): string[] {
@@ -141,14 +135,11 @@ function check(): string[] {
     }
     for (const l of ['ru', 'uk', 'en', 'de', 'he'])
       if (!!maamarTr(m, l) !== (m.tr ?? []).includes(l === 'uk' ? 'ru' : l === 'he' ? 'en' : (l as MaamarLang))) errors.push(`maamar ${m.id}: maamarTr for the interface «${l}»`);
-    // the plan: day 1 on the start, a day of rest shows the next study day, before the start — day 1
-    if (dateOfDay(m, 1) !== m.start) errors.push(`maamar ${m.id}: the start ${m.start} is not a study day`);
-    if (dayOn(m, '2000-01-01') !== 1 || dayOn(m, dateOfDay(m, m.days.length)) !== m.days.length || dayOn(m, '2100-01-01') !== m.days.length) errors.push(`maamar ${m.id}: dayOn at the edges`);
   }
-  // «Бати ле-гани» 5727: 13 study days, 24 Tevet – 9 Shevat 5787 (the eve of Yud Shevat); Shabbat shows the next day
-  const b = MAAMARIM.find((m) => m.id === 'bati-5727');
-  if (b && (b.days.length !== 13 || dateOfDay(b, 13) !== '2027-01-17' || dateOfDay(b, 7) !== '2027-01-10' || dayOn(b, '2027-01-09') !== 7))
-    errors.push('bati-5727: 13 days, the last one on 2027-01-17, Shabbat 2027-01-09 → day 7');
+  // where the reader goes on: the first day without a mark, in any order of reading; all read — day 1
+  const go = (read: number[]) => firstOpen([1, 2, 3], (n) => read.includes(n));
+  if (go([]) !== 1 || go([1]) !== 2 || go([1, 3]) !== 2 || go([2]) !== 1 || go([1, 2, 3]) !== 1 || firstOpen([], () => false) !== 1) errors.push('firstOpen: the day to go on with');
+  if (MAAMARIM.find((m) => m.id === 'bati-5727')?.days.length !== 13) errors.push('bati-5727: 13 days');
   return errors;
 }
 

@@ -9,7 +9,7 @@ import { setOtherPage } from '../core/assistant';
 import { useHebrewOnlyOk } from '../core/hebrewOnly';
 import { maamarLang, maamarTr, mashalIn, mashalLang, type MaamarDay } from '../maamarim';
 import type { MashalCard } from '../core/mashalRules';
-import { gameDay, gameMaamar, loadMashalCard, mashalKey, saveProfession, useMashalDone } from '../core/mashal';
+import { useGameDay, gameMaamar, loadMashalCard, mashalKey, saveProfession, useMashalDone } from '../core/mashal';
 import { loadQuest, readQuestRun, saveQuestRun, type QuestDay, type QuestStage } from '../core/mashalQuest';
 import './mashalPage.css';
 
@@ -29,7 +29,7 @@ export function MashalPage({ id, day: asked }: { id?: string; day?: number }) {
   const m = gameMaamar(id);
   const days = m.mashal ?? [];
   const total = m.days.length;
-  const day = gameDay(m, asked);
+  const day = useGameDay(m, asked);
   const meta = m.days[day - 1];
   const next = days.find((d) => d > day);
   const heOk = useHebrewOnlyOk();

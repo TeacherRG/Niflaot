@@ -7,7 +7,7 @@ import { NIFLAOT_LOGO, PRINT_PARTNERS } from '../core/partners';
 import { SITE_HOST, routeLink } from '../core/site';
 import { maamarLang, mashalIn, mashalLang, type Maamar, type MaamarDay } from '../maamarim';
 import { PROFESSIONS, type MashalCard, type ProId } from '../core/mashalRules';
-import { gameDay, gameMaamar, loadMashalCard, useProfession } from '../core/mashal';
+import { useGameDay, gameMaamar, loadMashalCard, useProfession } from '../core/mashal';
 import { loadQuest, type QuestStory } from '../core/mashalQuest';
 import { PAPER_SIZES, paperDay, paperFile, paperLetter, readPrintOptions, savePrintOptions } from '../core/mashalPrint';
 import './mashalPrint.css';
@@ -35,7 +35,7 @@ export function MashalPrint({ id, day: asked }: { id?: string; day?: number }) {
   const lang = maamarLang(locale);
   const m = gameMaamar(id);
   const days = useMemo(() => m.mashal ?? [], [m]);
-  const day = gameDay(m, asked);
+  const day = useGameDay(m, asked);
   const game = useProfession();
   const [picked, setPicked] = useState<ProId | null>(null);
   const pro: ProId | null = picked ?? (game && 'id' in game ? game.id : null);

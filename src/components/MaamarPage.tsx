@@ -1,19 +1,17 @@
-import { Fragment, useEffect, useState, type CSSProperties } from 'react';
+import { Fragment, useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
 import { Colophon } from './Colophon';
-import { civilDate, jewishDate } from '../core/hebrewDate';
-import { localToday } from '../core/tanakh';
 import { setOtherPage } from '../core/assistant';
 import { heNum, slideSrc, type Slide } from '../core/rambam';
 import {
-  dateOfDay,
-  dayOn,
   doneKey,
+  firstOpen,
   loadMaamarSlides,
   loadMaamarText,
   loadMaamarTr,
   MAAMAR_VIEWS,
+  readMaamarDone,
   readMaamarView,
   saveMaamarView,
   slidesDir,
@@ -52,11 +50,14 @@ function dayKind(d: MaamarDay, t: ReturnType<typeof useI18n>['t']) {
 export function MaamarPage({ id, day: asked, part }: { id?: string; day?: number; part?: number }) {
   const { t, locale, ui } = useI18n();
   const lang = maamarLang(locale);
-  const today = localToday();
   const m: Maamar = maamarById(id) ?? currentMaamar();
   const total = m.days.length;
-  const planDay = dayOn(m, today);
-  const day = Math.max(1, Math.min(total, asked ?? planDay));
+  // without a day in the address — the first one not read yet, as it was when the page opened: a tick at the end of the day doesn't turn the page
+  const first = useMemo(() => {
+    const read = readMaamarDone();
+    return firstOpen(m.days.map((_, k) => k + 1), (n) => (read[doneKey(m.id, n)] ?? 0) > 0);
+  }, [m, asked]);
+  const day = Math.max(1, Math.min(total, asked ?? first));
   const meta = m.days[day - 1];
   const [text, setText] = useState<MaamarText | null | undefined>(undefined);
   const [deck, setDeck] = useState<MaamarSlides | null>(null);
@@ -101,7 +102,6 @@ export function MaamarPage({ id, day: asked, part }: { id?: string; day?: number
     return () => clearTimeout(id);
   }, [part, text, slides]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const date = dateOfDay(m, day);
   useEffect(() => {
     document.title = `${m.title[lang]} · ${t('maamar.dayOf', { n: day, m: total })} · ${t('app.title')}`;
   }, [m, day, total, lang, t]);
@@ -138,6 +138,9 @@ export function MaamarPage({ id, day: asked, part }: { id?: string; day?: number
   };
   const isDone = (n: number) => (done[doneKey(m.id, n)] ?? 0) > 0;
   const href = (n: number) => `#/maamar/${m.id}/${n}`;
+  // where the reader goes on: the first day he hasn't read — once he has begun, and until he has read them all
+  const all = m.days.map((_, k) => k + 1);
+  const goOn = all.some(isDone) && !all.every(isDone) ? firstOpen(all, isDone) : null;
   const he = text?.lang === 'he';
   // how the text is shown: with a translation — the reader's choice (side by side until he chose; one who doesn't read Hebrew — the translation)
   const hasTr = he && !!tr;
@@ -162,13 +165,9 @@ export function MaamarPage({ id, day: asked, part }: { id?: string; day?: number
           )}
           <div className="tk-date">
             <b>{t('maamar.dayOf', { n: day, m: total })}</b>
-            <span>{civilDate(date, locale)}</span>
-            <span className="tk-hdate he" lang="he">
-              {jewishDate(date)}
-            </span>
-            {day !== planDay && (
-              <a className="tk-today" href="#/maamar">
-                {t('maamar.toToday')}
+            {goOn && goOn !== day && (
+              <a className="tk-today" href={href(goOn)}>
+                {t('maamar.goOn', { n: goOn })}
               </a>
             )}
           </div>
@@ -376,9 +375,7 @@ export function MaamarPage({ id, day: asked, part }: { id?: string; day?: number
                   <span className="mm-n">{isDone(k + 1) ? '✓' : k + 1}</span>
                   <span className="mm-t">
                     <b>{d.title[lang]}</b>
-                    <small>
-                      {dayKind(d, t)} · {civilDate(dateOfDay(m, k + 1), locale)}
-                    </small>
+                    <small>{dayKind(d, t)}</small>
                   </span>
                 </a>
               </li>

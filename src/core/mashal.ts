@@ -7,12 +7,12 @@
  * Истории квеста и где остановились — mashalQuest.ts.
  * Аудиоквест — список готовых записей `…/mashal/audio.json` и выбор «Читать / Слушать» `niflaot:mashal-voice` (на устройстве).
  */
-import { useCallback, useEffect, useState } from 'react';
-import { localToday, root } from './tanakh';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { root } from './tanakh';
 import { markStudied } from './habit';
 import { earn } from './coins';
 import { ASSISTANT_URL } from './assistant';
-import { dayOn } from './maamar';
+import { firstOpen } from './maamar';
 import { MAAMARIM, dayFile, maamarById, type Maamar, type MashalLang } from '../maamarim';
 import { cardStamp, cleanProfession, parableProblems, professionKey, PROFESSIONS, type MashalCard, type ProId, type ProParable } from './mashalRules';
 import type { AudioManifest } from './mashalAudio';
@@ -20,13 +20,15 @@ import type { AudioManifest } from './mashalAudio';
 /** маамар игры: названный в адресе, а без него — последний, к которому есть карточки */
 export const gameMaamar = (id?: string): Maamar => maamarById(id) ?? [...MAAMARIM].reverse().find((m) => m.mashal?.length) ?? MAAMARIM[MAAMARIM.length - 1];
 /**
- * День игры: названный в адресе, а без него — день общего плана маамара, к которому есть карточка (до начала — первый).
- * Одинаково на странице игры и на её листе для печати.
+ * День игры: названный в адресе, а без него — первый ещё не сыгранный (все сыграны — первый), как он был при открытии
+ * страницы: пройденная игра не меняет день под рукой. Одинаково на странице игры и на её листе для печати.
  */
-export function gameDay(m: Maamar, asked?: number, today = localToday()): number {
-  const days = m.mashal ?? [];
-  const plan = dayOn(m, today);
-  return Math.max(1, Math.min(m.days.length, asked ?? [...days].reverse().find((d) => d <= plan) ?? days[0] ?? 1));
+export function useGameDay(m: Maamar, asked?: number): number {
+  const first = useMemo(() => {
+    const done = readMashalDone();
+    return firstOpen(m.mashal ?? [], (n) => (done[mashalKey(m.id, n)] ?? 0) > 0);
+  }, [m, asked]);
+  return Math.max(1, Math.min(m.days.length, asked ?? first));
 }
 
 export const loadMashalCard = (id: string, day: number, lang: MashalLang = 'ru'): Promise<MashalCard | null> =>
