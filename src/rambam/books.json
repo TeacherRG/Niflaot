@@ -211,19 +211,25 @@
   "id": "oaths",
   "en": "Oaths",
   "ch": 12,
-  "path": "Sefer Haflaah/Mishneh Torah, Oaths"
+  "path": "Sefer Haflaah/Mishneh Torah, Oaths",
+  "ru": "Законы клятв",
+  "he": "הלכות שבועות"
  },
  {
   "id": "vows",
   "en": "Vows",
   "ch": 13,
-  "path": "Sefer Haflaah/Mishneh Torah, Vows"
+  "path": "Sefer Haflaah/Mishneh Torah, Vows",
+  "ru": "Законы обетов",
+  "he": "הלכות נדרים"
  },
  {
   "id": "nazariteship",
   "en": "Nazariteship",
   "ch": 10,
-  "path": "Sefer Haflaah/Mishneh Torah, Nazariteship"
+  "path": "Sefer Haflaah/Mishneh Torah, Nazariteship",
+  "ru": "Законы назира",
+  "he": "הלכות נזירות"
  },
  {
   "id": "appraisals-and-devoted-property",

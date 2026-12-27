@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
-import { chapterOn, loadSlides, slideSrc, heNum, type Slide } from '../core/rambam';
+import { chapterOn, loadSlides, rambamPdf, slideSrc, heNum, type Slide } from '../core/rambam';
 import { localToday } from '../core/tanakh';
 
 /**
- * «Презентация главы» — `#/rambam/<дата>/slides`: все слайды одного перека подряд, для печати и «Сохранить как PDF»:
+ * «Слайды главы» — `#/rambam/<дата>/slides`: все слайды главы дня подряд, для печати (готовый PDF — рядом, rambamPdf):
  * страница — один слайд, во всю страницу: книжный слайд — лист A4, лежачий — лист в пропорциях слайда. Картинки — те же, что на странице главы (R2).
  */
 export function RambamDeck({ date: asked }: { date?: string }) {
@@ -50,10 +50,15 @@ export function RambamDeck({ date: asked }: { date?: string }) {
                 <button type="button" className="btn" onClick={() => window.print()} disabled={!all}>
                   {all ? t('rm.deckPrint') : t('rm.deckLoading', { n: ready, m: slides.length })}
                 </button>
-                <a className="btn ghost" href={`#/rambam/${date}`}>
-                  ← {t('rm.deckBack')}
+                <a className="btn ghost" href={rambamPdf(day.id)} target="_blank" rel="noopener">
+                  {t('rm.deckPdf')}
                 </a>
               </div>
+              <p>
+                <a href={`#/rambam/${date}`}>
+                  ← {t('rm.deckBack')}
+                </a>
+              </p>
             </>
           )}
         </header>
