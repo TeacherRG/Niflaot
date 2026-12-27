@@ -762,6 +762,26 @@ SOURCES.update({
     'pesachim-53b': ('Pesachim', '53b', 7, 7),
     'sotah-11a-12': ('Sotah', '11a', 11, 11),
 })
+# «Нифлаот Ребе» · Шмот (src/lessons/28-rebbe-shemot, «Ликутей сихот», т. 26, Шмот 3)
+SOURCES.update({
+    'ex-1-22': ('Exodus', 1, 22, 22),
+    'ex-3-8': ('Exodus', 3, 8, 8),
+    'ex-3-13': ('Exodus', 3, 13, 13),
+    'ex-3-14': ('Exodus', 3, 14, 14),
+    'ex-3-15': ('Exodus', 3, 15, 15),
+    'gen-50-25': ('Genesis', 50, 25, 25),
+    'isaiah-63-9': ('Isaiah', 63, 9, 9),
+    'ps-135-13': ('Psalms', 135, 13, 13),
+    'rashi-1-1-3': rashi(1, 1, 2),
+    'rashi-ex-2-23-2': rashi_in('Exodus', 2, 23, 1),
+    'rashi-ex-3-14': rashi_in('Exodus', 3, 14, 0),
+    'rashi-ex-3-15': rashi_in('Exodus', 3, 15, 0),
+    'rashi-ex-3-15-2': rashi_in('Exodus', 3, 15, 1),
+    'rashi-ex-20-21-5': rashi_in('Exodus', 20, 21, 4),
+    'berakhot-9b-6': ('Berakhot', '9b', 5, 5),
+    'pesachim-50a-19': ('Pesachim', '50a', 18, 18),
+    'pesachim-50a-21': ('Pesachim', '50a', 20, 20),
+})
 # «Беседы Ребе по дням» · Ваеце (src/lessons/16-rebbe-vayetze, `daily`): стихи бесед и слова Раши, о которых говорит Ребе
 SOURCES['torah-28-20-22'] = ('Genesis', 28, 20, 22)
 for _c, _v in [(28, 13), (29, 28), (29, 32), (30, 43), (31, 6), (31, 17), (32, 2)]:
@@ -823,6 +843,9 @@ EN_CUTS = {
 
 # Misprints of an English edition (brackets that changed places next to a Hebrew word): [as printed, corrected]
 EN_FIXES = {
+    'isaiah-63-9': [('days of old. .', 'days of old.')],
+    'rashi-ex-3-15': [('read as אדני;', 'read as אדנ״י;')],
+    'pesachim-50a-19': [('<i>Adonai</i>', '<i>Ado-nai</i>')],
     'rashi-48-22-3': [('(cf. Deuteronomy 60:17; Joseph therefore was to be regarded as the first-born)', '(Joseph therefore was to be regarded as the first-born)'), ('“For thou wilt make them שכם”', '(Psalms 21:13) “For thou wilt make them שכם”'), ('(Deuteronomy 60:8)', '(Psalms 60:8)')],
     'rashi-45-27': [('.(פג ', '')],
     'ex-6-2': [('יהוה', 'ה׳')],
