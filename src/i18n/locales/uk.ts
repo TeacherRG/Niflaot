@@ -1823,6 +1823,8 @@ const uk: Partial<Messages> = {
   'lq.exLesson': 'З уроку «{lesson}»',
   'lq.exRiddle': 'З уроку «{lesson}» — загадка «{riddle}»',
   'duel.next': "Далі",
+  'duel.source': "Звідки це запитання",
+  'duel.sourceOpen': "Відкрити на сайті",
   'duel.waitNext': "Чекаємо на інших…",
   'duel.soloScore': "Ваш рахунок: {n}",
   'duel.draw': "Нічия — ви рівні!",

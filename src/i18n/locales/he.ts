@@ -1769,6 +1769,8 @@ const he: Partial<Messages> = {
   'lq.exLesson': 'מתוך השיעור ״{lesson}״',
   'lq.exRiddle': 'מתוך השיעור ״{lesson}״ — החידה ״{riddle}״',
   'duel.next': "הלאה",
+  'duel.source': "מאיפה השאלה הזאת",
+  'duel.sourceOpen': "לפתיחה באתר",
   'duel.waitNext': "מחכים לאחרים…",
   'duel.soloScore': "הניקוד שלכם: {n}",
   'duel.draw': "תיקו — אתם שווים!",
