@@ -143,6 +143,7 @@ def cmd_slides():
     (out / 'slides.json').write_text(json.dumps({'slides': slides}, ensure_ascii=False, indent=1) + '\n')
     size = sum(f.stat().st_size for f in imgs.glob('*.webp'))
     print(cid, len(slides), 'slides,', size // 1024, 'KB — write «hl», «title», «text» of each in', out / 'slides.json')
+    print(f'then the book pages (A4 upright): npx tsx scripts/rambam-make-slides.ts {cid}')
 
 KEEP = re.compile(r'[א-ת״׳]')
 def key(word):

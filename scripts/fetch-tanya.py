@@ -183,6 +183,7 @@ def cmd_slides():
             slides.append({'img': name, 'w': img.width, 'h': img.height, 'hl': prev.get('hl'), 'title': prev.get('title', ''), 'text': prev.get('text', '')})
     (out / 'slides.json').write_text(json.dumps({'slides': slides}, ensure_ascii=False, indent=1) + '\n')
     print(pid, len(slides), 'slides — write «hl», «title», «text» of each in', out / 'slides.json')
+    print(f'then the book pages (A4 upright): npx tsx scripts/rambam-make-slides.ts tanya-{pid}')
 
 if __name__ == '__main__':
     {'text': cmd_text, 'slides': cmd_slides}[sys.argv[1]]()

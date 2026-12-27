@@ -4,9 +4,14 @@
  *   npx tsx scripts/rambam-make-slides.ts <id> [--only N] [--png]
  *
  * <id> — the chapter (ritual-slaughter-1). Input — src/rambam/decks/<id>.json, the content of the slides, written by hand
- * (by Claude from the PDF the owner sends, see the format below). Output — rambam-slides/<id>/NN.webp (1376 × 768, as the
- * Gemini slides; rambam-slides.yml puts them in R2) and public/rambam/slides/<id>/slides.json (hl, title, text — no
- * marking by hand). --only N — only slide N; --png — also NN.png in the scratch folder `.cache/rambam-deck/` to look at.
+ * (by Claude from the PDF the owner sends, see the format below). Output — rambam-slides/<id>/pNN.webp (a book page: A4
+ * upright, 1000 × 1414, drawn at 1.5× — the owner, 27.12.2026; rambam-slides.yml puts them in R2) and
+ * public/rambam/slides/<id>/slides.json (hl, title, text — no marking by hand). A talk and the scribe's course are still
+ * drawn lying down (NN.webp, 1376 × 768).
+ * Slides sent by the owner as pictures (no deck; NN.webp and slides.json from fetch-rambam.py / fetch-tanya.py slides): the
+ * same command — <id> forbidden-foods-13 or tanya-la-2-1 — sets each picture on a book page with its text (from slides.json)
+ * in large type below → pNN.webp; the pictures NN.webp stay as the source. The file name differs from the lying one because
+ * browsers keep an image of R2 for a year.  --only N — only slide N; --png — also NN.png in the scratch folder `.cache/rambam-deck/` to look at.
  *
  * Fonts (once, not in package.json): npm i --no-save @fontsource/pt-serif @fontsource/pt-sans-narrow
  * (+ @fontsource/noto-serif-hebrew, frank-ruhl-libre — already in the project). Icons — emoji (Noto Color Emoji of the system).
@@ -32,7 +37,7 @@
  * The type fits the slide: little text — up to 130 %, too much — down to 62 % (the script says so: then shorten).
  */
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { chromium } from 'playwright';
 import { heNum } from '../src/core/rambam';
@@ -50,7 +55,14 @@ const png = rest.includes('--png');
 const sofer = existsSync(`${root}src/sofer/decks/${id}.json`);
 const sicha = sofer || existsSync(`${root}src/sichot/decks/${id}.json`);
 const deckFile = sofer ? `${root}src/sofer/decks/${id}.json` : sicha ? `${root}src/sichot/decks/${id}.json` : `${root}src/rambam/decks/${id}.json`;
-if (!existsSync(deckFile)) {
+// the owner's ready pictures: no deck, but NN.webp and their slides.json
+const picJson = id.startsWith('tanya-') ? `${root}public/tanya/slides/${id.slice(6)}/slides.json` : `${root}public/rambam/slides/${id}/slides.json`;
+const pics = !existsSync(deckFile) && existsSync(picJson) ? readdirSync(`${root}rambam-slides/${id}`).filter((f) => /^\d\d\.webp$/.test(f)).sort() : [];
+/** a book page (A4 upright) — the Rambam and the Tanya; else the slide lies down */
+const upright = !sicha;
+const [PW, PH, SCALE] = upright ? [1000, 1414, 1.5] : [1376, 768, 1];
+const imgName = (i: number) => `${upright ? 'p' : ''}${String(i + 1).padStart(2, '0')}.webp`;
+if (!existsSync(deckFile) && !pics.length) {
   console.error(`no ${deckFile}`);
   process.exit(1);
 }
@@ -67,9 +79,19 @@ type Block = {
   conclusion?: string;
   terms?: [string, string][];
 };
-type Slide = { kind?: 'title' | 'summary'; hl?: [number, number] | number[]; title?: string; subtitle?: string; lead?: string; parts?: { he: string; ru: string }[]; blocks?: Block[]; text?: string; corner?: string };
+type Slide = { kind?: 'title' | 'summary'; hl?: [number, number] | number[]; title?: string; subtitle?: string; lead?: string; parts?: { he: string; ru: string }[]; blocks?: Block[]; text?: string; corner?: string; pic?: string };
 type Deck = { book: { he: string; ru: string }; title?: { he: string; ru: string }; corner?: string; slides: Slide[] };
-const deck: Deck = JSON.parse(readFileSync(deckFile, 'utf8'));
+const deck: Deck = pics.length
+  ? {
+      book: { he: '', ru: '' },
+      slides: (JSON.parse(readFileSync(picJson, 'utf8')).slides as { hl: [number, number] | null; title: string; text: string }[]).map((x, i) => ({
+        hl: x.hl ?? undefined,
+        title: x.title,
+        text: x.text,
+        pic: `data:image/webp;base64,${readFileSync(`${root}rambam-slides/${id}/${pics[i]}`).toString('base64')}`,
+      })),
+    }
+  : JSON.parse(readFileSync(deckFile, 'utf8'));
 const chapter = Number(id.match(/-(\d+)$/)?.[1] ?? 0);
 
 // ---- text
@@ -154,17 +176,28 @@ const slideText = (s: Slide) =>
 
 // ---- the page
 const year = new Intl.DateTimeFormat('en-u-ca-hebrew', { year: 'numeric' }).format(new Date()).replace(/\D/g, '');
+/** the text of a picture — a sentence a paragraph (not after «гл.», «т. е.») */
+const sentences = (x: string) =>
+  x.split(/(?<=[^\s.]{4,}[.!?…][»)]?)\s+(?=[А-ЯЁ«\u05D0-\u05EA])/).reduce<string[]>((out, part) => {
+    const last = out.at(-1);
+    // a quotation of several sentences stays whole
+    if (last && last.split('«').length > last.split('»').length) out[out.length - 1] = `${last} ${part}`;
+    else out.push(part);
+    return out;
+  }, []);
 function slideHtml(s: Slide, n: number) {
   const corner = s.kind === 'title' ? (sofer ? (deck.corner ?? 'קסת הסופר') : sicha ? 'שיחה' : `פרק ${geresh(chapter)}`) : s.kind === 'summary' ? 'סיכום' : (s.corner ?? label(s.hl));
   let body: string;
-  if (s.kind === 'title')
+  if (s.pic)
+    body = `<img class="pic" src="${s.pic}"><div class="orn"><b>◆</b></div><div class="blocks ptext">${sentences(s.text ?? '').map((x) => `<p>${rich(x)}</p>`).join('')}</div>`;
+  else if (s.kind === 'title')
     body = `<div class="tbook"><div class="he" dir="rtl">${esc(deck.book.he)}</div><div>(${esc(deck.book.ru)})</div></div>
       ${sicha && deck.title ? `<h1 class="big stitle">${rich(deck.title.ru)}</h1><div class="he stitle-he" dir="rtl">${esc(deck.title.he)}</div>` : `<h1 class="big">Глава ${chapter} <span class="he" dir="rtl">(פרק ${geresh(chapter)})</span></h1>`}
       <div class="orn"><b>◆</b></div><div class="sub">${rich(s.subtitle)}</div>
       <div class="parts n${s.parts?.length ?? 0}">${(s.parts ?? []).map((p, i) => `<div class="part"><div><span class="he" dir="rtl">${esc(p.he)}</span><span class="num">${i + 1}</span></div><div>${rich(p.ru)}</div></div>`).join('')}</div>`;
   else
     body = `<h1>${rich(s.title)}</h1><div class="orn"><b>◆</b></div>${s.lead ? `<div class="lead">${rich(s.lead)}</div>` : ''}<div class="blocks">${(s.blocks ?? []).map(block).join('')}</div>`;
-  return `<section class="slide${s.kind ? ` ${s.kind}` : ''}" data-n="${n}"><div class="corner he" dir="rtl">${corner}</div><div class="in">${body}</div><div class="frm"><i></i><i></i><i></i><i></i></div><div class="copy">© niflaot.app ${year}</div></section>`;
+  return `<section class="slide${s.kind ? ` ${s.kind}` : ''}" data-n="${n}">${s.pic ? '' : `<div class="corner he" dir="rtl">${corner}</div>`}<div class="in">${body}</div><div class="frm"><i></i><i></i><i></i><i></i></div><div class="copy">© niflaot.app ${year}</div></section>`;
 }
 
 const require = createRequire(import.meta.url);
@@ -295,7 +328,38 @@ h1.big .he{font-family:'HebTitle';font-weight:700}
 .part .he{font-size:34px;font-weight:600}
 .title h1.big.stitle{font-size:60px;line-height:1.15;margin:14px 80px 0}.stitle-he{font-size:32px;font-weight:600;margin-top:6px}
 .part .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#fffaf0;font-family:'Serif';font-weight:700;font-size:19px;margin-left:10px;vertical-align:4px}
-`;
+${upright ? `/* ---- the book page: A4 upright */
+.slide{width:1000px;height:1414px}
+.in{inset:88px 52px 62px}
+h1{margin:0 24px;font-size:calc(46px * min(var(--k), 1.1))}
+.lead{margin:12px 16px 0}
+.blocks{justify-content:space-evenly;gap:calc(22px * var(--k))}
+.quote{padding:6px 10px}
+.arr{flex:none}
+.tits{flex-direction:column;gap:14px}.tits::before{height:calc(100% + 30px);z-index:-1}
+.tree{isolation:isolate}
+.cards.n4{grid-template-columns:1fr 1fr}
+/* one under another — where the type comes out larger (the page tries both) */
+.stack .cards{grid-template-columns:1fr}
+.terms{grid-template-columns:1fr}
+.stack .flow{flex-direction:column;align-items:stretch;gap:8px}
+.stack .flow+.flow{margin-top:calc(20px * var(--k));padding-top:calc(20px * var(--k));border-top:2px dashed var(--gold2)}
+.stack .flow .fl{flex:none;text-align:center}
+.stack .flow .step{flex:none}
+.stack .flow .arr{align-self:center;transform:rotate(90deg);margin:3px 0}
+.title .in{padding-bottom:60px}
+.title .orn{margin-top:26px}
+.title .sub{margin:26px 20px 0;font-size:34px}
+.title h1.big{margin:26px 0 0}
+.tbook{font-size:30px}.tbook .he{font-size:32px}
+.parts,.parts.n3{width:100%;grid-template-columns:1fr;gap:20px;margin-top:48px}
+.part{padding:20px 18px;font-size:30px}.part .he{font-size:38px}
+.pic{display:block;width:100%;border:1.5px solid var(--gold2);border-radius:10px;box-shadow:0 4px 12px rgba(90,60,20,.18)}
+.slide:has(.pic) .in{inset:44px 44px 62px}
+.ptext{font-family:'Serif','Heb',serif;line-height:1.36;justify-content:flex-start;padding:26px 24px 0;gap:calc(16px * var(--k))}
+.ptext p{padding-left:1.1em;position:relative}
+.ptext p::before{content:'';position:absolute;left:0;top:.52em;width:10px;height:10px;background:var(--gold2);transform:rotate(45deg)}
+` : ''}`;
 
 const slides = deck.slides;
 const html = `<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>${css}</style></head><body>${slides.map((s, i) => slideHtml(s, i + 1)).join('')}</body></html>`;
@@ -304,7 +368,7 @@ mkdirSync(cache, { recursive: true });
 writeFileSync(`${cache}/deck.html`, html);
 
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1376, height: 768 }, deviceScaleFactor: 1 });
+const page = await browser.newPage({ viewport: { width: PW, height: PH }, deviceScaleFactor: SCALE });
 await page.goto(`file://${cache}/deck.html`);
 await page.evaluate(() => document.fonts.ready);
 // too much text — smaller type, step by step
@@ -313,11 +377,22 @@ const shrunk: { n: number; k: number }[] = await page.evaluate(`(() => {
   const out = [];
   for (const s of document.querySelectorAll('.slide')) {
     const inner = s.querySelector('.in');
-    let k = 1.3;
-    s.style.setProperty('--k', String(k));
-    while ((inner.scrollHeight > inner.clientHeight + 1 || inner.scrollWidth > inner.clientWidth + 1) && k > 0.62) {
-      k = Math.round((k - 0.03) * 100) / 100;
+    const fit = () => {
+      let k = ${upright ? 1.5 : 1.3};
       s.style.setProperty('--k', String(k));
+      while ((inner.scrollHeight > inner.clientHeight + 1 || inner.scrollWidth > inner.clientWidth + 1) && k > 0.62) {
+        k = Math.round((k - 0.03) * 100) / 100;
+        s.style.setProperty('--k', String(k));
+      }
+      return k;
+    };
+    let k = fit();
+    if (${upright}) {
+      s.classList.add('stack');
+      const st = fit();
+      // a chain of three boxes and more in a row is too narrow to read — it goes down the page, even in a little smaller type
+      const long = [...s.querySelectorAll('.flow')].some((f) => f.querySelectorAll('.step').length > 2);
+      if (st < k + (long ? -0.2 : 0.02)) { s.classList.remove('stack'); k = fit(); } else k = st;
     }
     if (k < 1) out.push({ n: Number(s.dataset.n), k });
   }
@@ -335,18 +410,27 @@ for (let i = 0; i < slides.length; i++) {
 await browser.close();
 const conv = spawnSync(
   'python3',
-  ['-I', '-c', 'import sys;from PIL import Image\nfor p,o in zip(sys.argv[1::2],sys.argv[2::2]): Image.open(p).convert("RGB").save(o,"WEBP",quality=80,method=6)', ...pngs.flatMap((p) => [p, `${outDir}/${p.split('/').pop()!.replace('.png', '.webp')}`])],
+  ['-I', '-c', 'import sys;from PIL import Image\nfor p,o in zip(sys.argv[1::2],sys.argv[2::2]): Image.open(p).convert("RGB").save(o,"WEBP",quality=80,method=4)', ...pngs.flatMap((p) => [p, `${outDir}/${imgName(Number(p.split('/').pop()!.slice(0, 2)) - 1)}`])],
   { stdio: 'inherit' },
 );
 if (conv.status) process.exit(conv.status);
 
+if (pics.length) {
+  // hl, title and text stay as they were written by hand — only the image and its size change
+  const old = JSON.parse(readFileSync(picJson, 'utf8'));
+  old.slides = old.slides.map((x: object, i: number) => ({ ...x, img: imgName(i), w: PW, h: PH }));
+  writeFileSync(picJson, `${JSON.stringify(old, null, 1)}\n`);
+  for (const { n, k } of shrunk) console.log(`  slide ${n}: type ${Math.round(k * 100)} %`);
+  console.log(`${id}: ${pngs.length} pictures on book pages`);
+  process.exit(0);
+}
 const jsonDir = sofer ? `${root}public/sofer/slides/${id}` : sicha ? `${root}public/sichot/${id}` : `${root}public/rambam/slides/${id}`;
 mkdirSync(jsonDir, { recursive: true });
 const json = {
   slides: slides.map((s, i) => ({
-    img: `${String(i + 1).padStart(2, '0')}.webp`,
-    w: 1376,
-    h: 768,
+    img: imgName(i),
+    w: PW,
+    h: PH,
     hl: s.kind ? null : s.hl ? [s.hl[0], s.hl[1] ?? s.hl[0]] : null,
     title: s.kind === 'title' ? `${sicha ? (deck.title?.ru ?? '') : `Глава ${chapter}`}. ${plain(s.subtitle ?? '').replace(/\.$/, '')}` : plain(s.title ?? ''),
     text: slideText(s),

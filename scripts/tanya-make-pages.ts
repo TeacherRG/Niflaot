@@ -7,7 +7,8 @@
  *                                                                        output — …-<NN>-de/ and slides/de/<NN>/slides.json
  *
  * <id> — the portion (la-3-8). Input — src/tanya/pages/<id>.json, written by hand from the text of the portion only.
- * Output — rambam-slides/tanya-<id>/NN.webp (1376 × 768 shape, drawn at 2× for print; rambam-slides.yml puts them in R2)
+ * Output — rambam-slides/tanya-<id>/pNN.webp (a book page: A4 upright, 1000 × 1414, two columns, drawn at 2× for print — the
+ * owner, 27.12.2026; a day of a maamar still lies down: NN.webp, 1376 × 768, three columns; rambam-slides.yml puts them in R2)
  * and public/tanya/slides/<id>/slides.json (hl, title, text). --png — also the PNGs in .cache/tanya-pages/<id>/.
  * A day of a maamar: input — src/maamarim/pages/<maamar>-<NN>.json, output — rambam-slides/maamar-<maamar>-<NN>/ and
  * public/maamarim/<maamar>/slides/<NN>/slides.json; its file names the lines of the page itself — "label" (the large «Глава №1»),
@@ -49,6 +50,10 @@ if (!id || !existsSync(file)) {
   process.exit(1);
 }
 const png = rest.includes('--png');
+/** the Tanya — a book page (A4 upright, two columns); a maamar — lying down, three columns */
+const upright = !mm;
+const [PW, PH, COLS] = upright ? [1000, 1414, 2] : [1376, 768, 3];
+const imgName = (i: number) => `${upright ? 'p' : ''}${String(i + 1).padStart(2, '0')}.webp`;
 
 type Quote = { text: string; ref?: string; means: string; why: string; apply: string };
 type Block = {
@@ -186,7 +191,15 @@ td{padding:.2em .35em;border-bottom:.8px solid var(--gold3);vertical-align:top}
 .main .bh{color:var(--gold)}.main p{text-align:center;font-weight:700;font-size:1.05em}
 footer{display:flex;justify-content:space-between;font-family:'Narrow';font-size:14px;color:var(--ink2);border-top:.8px solid var(--gold2);margin-top:6px;padding-top:3px}
 footer .c{font-family:'Serif';font-weight:700;color:var(--ink)}
-`;
+${upright ? `.page{width:1000px;height:1414px}
+.in{inset:26px 40px 18px}
+.ch{font-size:36px}.pt{font-size:15px;letter-spacing:.8px}
+h2{font-size:calc(22px * var(--k));margin:6px 0 10px;padding-bottom:8px}
+.cols{grid-template-columns:1fr 1fr;gap:0 34px}
+.col+.col::before{left:-17px}
+.quote.wide{margin-top:.8em}
+footer{font-size:15px;margin-top:10px;padding-top:5px}
+` : ''}`;
 
 const html = `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><style>${css}</style></head><body>${book.pages.map((p, i) => pageHtml(p, i + 1)).join('')}</body></html>`;
 const cache = `${root}.cache/${mm ? 'maamar' : 'tanya'}-pages/${id}${lang === 'ru' ? '' : `-${lang}`}`;
@@ -194,7 +207,7 @@ mkdirSync(cache, { recursive: true });
 writeFileSync(`${cache}/pages.html`, html);
 
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1376, height: 768 }, deviceScaleFactor: 2 });
+const page = await browser.newPage({ viewport: { width: PW, height: PH }, deviceScaleFactor: 2 });
 await page.goto(`file://${cache}/pages.html`);
 await page.evaluate(() => document.fonts.ready);
 // the largest type with which the columns still hold everything: the columns are full, nothing is cut
@@ -206,7 +219,7 @@ const ks: { n: number; k: number }[] = await page.evaluate(`(() => {
     const c = s.querySelector('.cols');
     let blocks = [...c.querySelector('.pool').children];
     c.innerHTML = '';
-    const cols = [0, 1, 2].map(() => { const d = document.createElement('div'); d.className = 'col'; c.appendChild(d); return d; });
+    const cols = ${JSON.stringify(Array.from({ length: COLS }, (_, i) => i))}.map(() => { const d = document.createElement('div'); d.className = 'col'; c.appendChild(d); return d; });
     // the heights of the blocks at this type; then the split into three columns with the lowest highest column
     const lay = (k) => {
       s.style.setProperty('--k', String(k));
@@ -220,14 +233,14 @@ const ks: { n: number; k: number }[] = await page.evaluate(`(() => {
       const h = (i, j) => (j < blocks.length ? tops[j] : end) - tops[i];
       let best = null;
       for (let x = 1; x < blocks.length; x++)
-        for (let y = x + 1; y < blocks.length; y++) {
-          const m = Math.max(h(0, x), h(x, y), h(y, blocks.length));
+        for (let y = ${COLS === 2} ? blocks.length : x + 1; y < blocks.length + ${COLS === 2 ? 1 : 0}; y++) {
+          const m = Math.max(h(0, x), h(x, y), y < blocks.length ? h(y, blocks.length) : 0);
           if (!best || m < best.m) best = { m, x, y };
         }
       if (!best || best.m > H) return false;
       blocks.forEach((b, i) => cols[i < best.x ? 0 : i < best.y ? 1 : 2].appendChild(b));
       if (cols.some((d) => d.scrollHeight > d.clientHeight)) return false; // the frame of the last box would be cut
-      fill = Math.min(h(0, best.x), h(best.x, best.y), h(best.y, blocks.length)) / H;
+      fill = Math.min(h(0, best.x), h(best.x, best.y), ${COLS === 2} ? H : h(best.y, blocks.length)) / H;
       return true;
     };
     let fill = 0;
@@ -274,14 +287,14 @@ for (let i = 0; i < book.pages.length; i++) {
 await browser.close();
 const conv = spawnSync(
   'python3',
-  ['-I', '-c', 'import sys;from PIL import Image\nfor p,o in zip(sys.argv[1::2],sys.argv[2::2]): Image.open(p).convert("RGB").save(o,"WEBP",quality=82,method=6)', ...pngs.flatMap((p) => [p, `${outDir}/${p.split('/').pop()!.replace('.png', '.webp')}`])],
+  ['-I', '-c', 'import sys;from PIL import Image\nfor p,o in zip(sys.argv[1::2],sys.argv[2::2]): Image.open(p).convert("RGB").save(o,"WEBP",quality=82,method=4)', ...pngs.flatMap((p) => [p, `${outDir}/${imgName(Number(p.split('/').pop()!.slice(0, 2)) - 1)}`])],
   { stdio: 'inherit' },
 );
 if (conv.status) process.exit(conv.status);
 
 const jsonDir = mm ? `${root}public/maamarim/${mm[1]}/slides/${lang === 'ru' ? '' : `${lang}/`}${mm[2]}` : `${root}public/tanya/slides/${id}`;
 mkdirSync(jsonDir, { recursive: true });
-const json = { slides: book.pages.map((p, i) => ({ img: `${String(i + 1).padStart(2, '0')}.webp`, w: 1376, h: 768, hl: p.hl, title: plain(p.title), text: plain(p.text) })) };
+const json = { slides: book.pages.map((p, i) => ({ img: imgName(i), w: PW, h: PH, hl: p.hl, title: plain(p.title), text: plain(p.text) })) };
 writeFileSync(`${jsonDir}/slides.json`, `${JSON.stringify(json, null, 1)}\n`);
 for (const { n, k } of ks) console.log(`  page ${n}: type ${Math.round(k * 100)} %${k < 0.75 ? ' — too much text, shorten it' : k > 1.4 ? ' — little text, add some' : ''}`);
 console.log(`${id}: ${pngs.length} pages → ${outDir.replace(root, '')}, slides.json${png ? `, png — ${cache.replace(root, '')}` : ''}`);
