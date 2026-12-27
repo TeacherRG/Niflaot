@@ -6,7 +6,7 @@ Die Stadt ist ohne Strom. Die Leitung sagt knapp: „Dein Mast ist der neunzehnt
 - Zuerst beweise ich, dass der zwanzigste wichtiger ist || Während du es bewiesen hast, ist am neunzehnten das zweite Kabel gerissen.
 - Ich gehe, wenn man mir erklärt, warum || Für Erklärungen ist keine Zeit. Die anderen Monteure sind schon oben.
 * Der Monteur, der den Auftrag annahm und losging
-Am Mast wartet eine versiegelte Kiste: ein äußerst seltenes Kabel, der Vorrat für den schlimmsten Tag. Man vertraut es dir an, einem einfachen Monteur. Deine Hände zittern.
+Am Mast wartet eine versiegelte Kiste: ein äußerst seltenes Kabel, das beste von allen. Jahrelang hat man es für den wichtigsten Tag aufgehoben. Man vertraut es dir an, einem einfachen Monteur. Deine Hände zittern.
 ? Was machst du mit diesem Zittern?
 + Ich fasse es behutsam an: Ich zittere, also verstehe ich, was ich halte || Das Zittern stört nicht. Es hält das Kabel fester als jeder Handschuh.
 - Ich sage: „Ein gewöhnliches Kabel“, und werfe es in den Sack || Gerade noch siehst du es: Im Schnee wäre es gerissen. Du hebst es mit beiden Händen auf.
@@ -44,7 +44,7 @@ Die Leitung des Rettungsdienstes ist ausgefallen. Die Teamleitung schreibt: „D
 - Ich schreibe lieber eine neue Version || Deine Version ist wunderbar. Und ein ungeprüfter Eintrag hat das System wieder lahmgelegt.
 - Ich prüfe die Hälfte: Der Rest ist klar || Der Fehler war in der anderen Hälfte.
 * Wer neu ist, die eigene Zeile annimmt und dabei bleibt
-Um alles zu starten, braucht man den Hauptschlüssel. Plötzlich gibt man ihn dir. Deine Hände sind feucht.
+Um alles zu starten, braucht man den Hauptschlüssel — das Wertvollste, was der Dienst hat. Plötzlich gibt man ihn dir. Deine Hände sind feucht.
 ? Was tust du?
 + Ich schreibe jeden Schritt auf und lese ihn laut vor, bevor ich drücke || Das Team hört zu. Deine Angst hat dich zum genauesten Menschen im Raum gemacht.
 - Schnell drücken, bevor sie es sich anders überlegen || Der Finger ist über der Taste. Du siehst: Es ist der falsche Server. Du ziehst die Hand zurück.

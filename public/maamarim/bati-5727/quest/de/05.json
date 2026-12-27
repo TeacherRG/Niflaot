@@ -24,29 +24,29 @@
       },
       {
        "x": "Jetzt weiß ich alles über ihn",
-       "a": "Auf der letzten Seite steht eine Fußnote: „Das Übrige — im blauen Heft.“ Ein blaues Heft gibt es im Archiv nicht."
+       "a": "Auf der letzten Seite steht eine Fußnote: „Das Kostbarste — im blauen Heft.“ Ein blaues Heft gibt es im Archiv nicht."
       }
      ],
      "clue": "Die Zeichnungen: was er allen gezeigt hat"
     },
     {
-     "t": "Die Tochter des Meisters zeigt dir ein blaues Heft mit einem Schloss. „Er hat es niemandem gezeigt. Nicht einmal mir. Er wollte nicht, dass man es öffnet.“",
+     "t": "Die Tochter des Meisters zeigt dir ein blaues Heft mit einer goldenen Schließe. „Hier ist das Kostbarste, was er hatte. Wenn er es öffnete, strahlte er. Aber er hat es niemandem gezeigt, nicht einmal mir.“",
      "q": "Was tust du?",
      "o": [
       {
-       "x": "Ich lasse es zu und schreibe: Es gibt etwas, das er nicht gezeigt hat",
-       "a": "Die Tochter lächelt zum ersten Mal: „Sie sind der Erste, der nicht nach dem Schlüssel fragt.“"
+       "x": "Ich lasse es zu und schreibe: Das Kostbarste hat er nicht gezeigt",
+       "a": "Die Tochter lächelt: „Sie sind der Erste, der nicht nach der Schließe greift.“"
       },
       {
-       "x": "Ich öffne das Schloss: Die Wissenschaft geht vor",
-       "a": "Deine Hand liegt schon am Schloss. Aber es ist nicht dein Geheimnis. Du ziehst die Hand zurück."
+       "x": "Ich öffne es: Die Wissenschaft geht vor",
+       "a": "Deine Hand liegt schon an der Schließe. Aber es ist sein Schatz, und dir hat er ihn nicht geöffnet. Du ziehst die Hand zurück."
       },
       {
        "x": "Ich schreibe, dass darin wohl Skizzen sind",
        "a": "Das weißt du nicht. Und du streichst es."
       }
      ],
-     "clue": "Das blaue Heft: Niemand hat es gesehen"
+     "clue": "Das blaue Heft: das Kostbarste, und niemand hat es gesehen"
     },
     {
      "t": "Das Vorwort für ein Buch über ihn ist zu schreiben: „Wer er war“.",
@@ -87,17 +87,17 @@
       },
       {
        "x": "Jetzt ist klar, wie er behandelt hat",
-       "a": "In einem Brief schreibt er: „Das Wichtigste habe ich nicht aufgeschrieben.“"
+       "a": "In einem Brief schreibt er: „Das Kostbarste habe ich nicht aufgeschrieben.“"
       }
      ],
      "clue": "Vierzig Bände: was er allen gezeigt hat"
     },
     {
-     "t": "Eine alte Schwester erzählt: Jeden Morgen saß er eine Stunde allein hinter geschlossener Tür. „Was er da tat, weiß keiner. Ich habe einmal gefragt. Er hat nur gelächelt.“",
+     "t": "Eine alte Schwester erzählt: Jeden Morgen saß er eine Stunde allein hinter geschlossener Tür. „Und heraus kam er wie die Sonne. Ich habe einmal gefragt, was dort ist. ‚Das Kostbarste‘, sagte er und lächelte. Mehr nicht.“",
      "q": "Was schreibst du auf?",
      "o": [
       {
-       "x": "Es gab eine Stunde, von der er niemandem erzählt hat",
+       "x": "Es gab eine Stunde, die ihm die kostbarste war. Von ihr hat er niemandem erzählt",
        "a": "Mehr fügst du nicht hinzu. Die Schwester nickt."
       },
       {
@@ -109,7 +109,7 @@
        "a": "Alle antworten dasselbe: Er hat gelächelt."
       }
      ],
-     "clue": "Die Stunde hinter der geschlossenen Tür: Niemand weiß davon"
+     "clue": "Die Stunde hinter der geschlossenen Tür: die kostbarste, und niemand weiß davon"
     },
     {
      "t": "Studenten bitten: „Sagen Sie in zwei Worten, wer er war.“",
@@ -156,23 +156,23 @@
      "clue": "Der offene Code: was er allen gezeigt hat"
     },
     {
-     "t": "In den Einstellungen steht ein Link zu einem geschlossenen Ordner. Niemand hat Zugang, und daneben steht: „Schreibt mir nicht deswegen.“",
+     "t": "Mitten im Herzen des Projekts liegt ein geschlossener Ordner. Niemand hat Zugang. Freunde wissen noch, wie er davon sprach: „Dort ist das Kostbarste, was ich gemacht habe“ — und seine Augen strahlten.",
      "q": "Was tust du?",
      "o": [
       {
        "x": "Ich breche nicht ein. Ich merke mir nur: Es gibt ihn",
-       "a": "Seltsam, aber der Code liest sich jetzt anders: Du weißt, dass dahinter noch etwas ist."
+       "a": "Seltsam, aber der Code liest sich jetzt anders: Du weißt, dass dahinter etwas Größeres ist."
       },
       {
        "x": "Ich knacke das Passwort",
-       "a": "Du schließt das Fenster. Er bat, nicht zu schreiben — zum Einbrechen hat er erst recht niemanden eingeladen."
+       "a": "Du schließt das Fenster. Einen Schatz holt man nicht durch Einbruch."
       },
       {
        "x": "Ich nehme an, dass er leer ist",
-       "a": "Leere Ordner schützt man nicht so."
+       "a": "Von einem leeren Ordner spricht man nicht mit strahlenden Augen."
       }
      ],
-     "clue": "Der geschlossene Ordner: Niemand hat ihn gesehen"
+     "clue": "Der geschlossene Ordner: das Kostbarste, und niemand hat es gesehen"
     },
     {
      "t": "Man bittet dich um einen Artikel über ihn.",
@@ -180,7 +180,7 @@
      "o": [
       {
        "x": "„Eine Million Zeilen — und was er nicht gezeigt hat“",
-       "a": "Unter dem Artikel streitet niemand. Alle denken an jenen Link."
+       "a": "Unter dem Artikel streitet niemand. Alle denken an jenen Ordner."
       },
       {
        "x": "„Das volle Bild in einer Million Zeilen“",
@@ -213,17 +213,17 @@
       },
       {
        "x": "Alles Wichtige hat er im Unterricht gesagt",
-       "a": "Auf dem letzten Band sagt er: „Über das Übrige schweige ich.“"
+       "a": "Auf dem letzten Band sagt er: „Über das Kostbarste schweige ich.“"
       }
      ],
      "clue": "Die Stunden: was er allen gezeigt hat"
     },
     {
-     "t": "Sein Freund erzählt: „Manchmal hielt er mitten im Wort inne und sah irgendwohin. Wir fragten. Er hat nie geantwortet.“",
+     "t": "Sein Freund erzählt: „Manchmal wurde er mitten in der Stunde still, und sein Gesicht strahlte wie an einem Festtag. Wir fragten, woran er denkt. ‚An das Kostbarste‘, sagte er. Mehr nicht.“",
      "q": "Was schreibst du über dieses Schweigen?",
      "o": [
       {
-       "x": "Nur, dass es da war",
+       "x": "Nur, dass es da war — und dass er strahlte",
        "a": "Eine Zeile. Sie trägt das ganze Kapitel."
       },
       {
@@ -235,7 +235,7 @@
        "a": "Ohne diese Zeile fällt das Kapitel auseinander. Du setzt sie wieder ein."
       }
      ],
-     "clue": "Das Schweigen mitten im Wort: Niemand hat davon erfahren"
+     "clue": "Das strahlende Schweigen: Vom Kostbarsten hat niemand erfahren"
     },
     {
      "t": "Die letzte Seite.",
@@ -282,30 +282,30 @@
      "clue": "Die Gaben: was er allen gezeigt hat"
     },
     {
-     "t": "Der Enkel zeigt dir eine Wand im Keller. „Dahinter ist etwas. Er hat verboten, darüber zu sprechen, und er selbst hat es nie getan.“",
+     "t": "Der Enkel führt dich zu einer Eichentür unter dem Haus. „Hier bewahrte er das Kostbarste auf. An Festtagen ging er hinein und kam glücklich heraus. Aber er hat es niemandem gezeigt, nicht einmal Großmutter.“",
      "q": "Was tust du?",
      "o": [
       {
-       "x": "Ich lasse die Wand eine Wand sein und erwähne, dass es sie gibt",
-       "a": "Der Enkel atmet auf. Er hatte Angst, du bringst ein Brecheisen mit."
+       "x": "Ich lasse die Tür zu und schreibe, dass es einen Schatz gibt",
+       "a": "Der Enkel lächelt: „Großvater hätte sich gefreut.“"
       },
       {
-       "x": "Ich klopfe sie ab und schätze",
-       "a": "Der Enkel stellt sich zwischen dich und die Wand. Er hat recht."
+       "x": "Ich öffne sie und schätze den Wert",
+       "a": "Der Enkel stellt sich zwischen dich und die Tür. Er hat recht: Dafür gibt es keinen Preis."
       },
       {
        "x": "Ich schreibe, dass das eine Legende ist",
-       "a": "Die Wand ist kalt und echt. Legenden sind nicht so."
+       "a": "Die Schwelle ist von seinen Schritten ausgetreten. Legenden sind nicht so."
       }
      ],
-     "clue": "Die Wand im Keller: Niemand war dahinter"
+     "clue": "Die Eichentür: Dahinter ist das Kostbarste, und niemand hat es gesehen"
     },
     {
      "t": "Der Verlag will sein Vermögen in einer einzigen Zahl.",
      "q": "Was antwortest du?",
      "o": [
       {
-       "x": "Was er verteilt hat, ist noch nicht gezählt. Und das Eigentliche hat er nicht gezeigt",
+       "x": "Was er verteilt hat, ist noch nicht gezählt. Und das Kostbarste hat er nicht gezeigt",
        "a": "Der Verlag lässt den Platz für die Zahl leer. So wird es gedruckt."
       },
       {
@@ -339,18 +339,18 @@
       },
       {
        "x": "Das ist sie, ganz, in diesen Briefen",
-       "a": "In einem steht am Rand: „Nach dem Übrigen frag nicht, mein Lieber.“"
+       "a": "In einem steht am Rand: „Das Kostbarste passt in keinen Brief, mein Lieber.“"
       }
      ],
      "clue": "Die Briefe: was sie allen gezeigt hat"
     },
     {
-     "t": "Mama erinnert sich: Jeden Freitag vor Sonnenuntergang stand Großmutter am Fenster und flüsterte etwas. „Ich habe gefragt. Sie strich mir über den Kopf und antwortete nicht.“",
+     "t": "Mama erinnert sich: Jeden Freitag vor Sonnenuntergang stand Großmutter am Fenster und flüsterte etwas, und ihr Gesicht strahlte. „Ich habe gefragt. Sie nahm mich in den Arm: ‚Das ist mein Kostbarstes.‘ Mehr sagte sie nicht.“",
      "q": "Was schreibst du auf?",
      "o": [
       {
-       "x": "Es gab etwas, das sie niemandem gesagt hat",
-       "a": "Mama liest es noch einmal und weint. „Ja. Genau so war es.“"
+       "x": "Sie hatte einen Schatz, von dem sie niemandem erzählt hat",
+       "a": "Mama liest es noch einmal und lächelt: „Ja. Genau so war es. Sie strahlte.“"
       },
       {
        "x": "Wahrscheinlich dachte sie an ihre Jugend",
@@ -361,7 +361,7 @@
        "a": "Die Verwandten erinnern sich an das Fenster. Und an sonst nichts."
       }
      ],
-     "clue": "Das Flüstern am Fenster: Niemand hat es gehört"
+     "clue": "Das Flüstern am Fenster: das Kostbarste, und niemand hat es gehört"
     },
     {
      "t": "Es fehlt nur noch der Satz unter ihrem Bild.",
