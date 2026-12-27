@@ -17,6 +17,7 @@ import {
   rmLang,
   loadSlides,
   loadText,
+  rambamPdf,
   slideSrc,
   useRambamDone,
   type RambamDay,
@@ -167,8 +168,11 @@ export function RambamPage({ date: asked }: { date?: string }) {
                     <button type="button" className="rm-en-btn" onClick={() => setEn(!en)} aria-pressed={en} title={t('rm.showEn')} lang="en">
                       EN
                     </button>
-                    <a className="rm-full rm-pdf" href={`#/rambam/${date}/slides`} aria-label={t('rm.deckOpen')} title={t('rm.deckOpen')}>
-                      PDF
+                    <a className="rm-full rm-pdf" href={rambamPdf(day.id)} target="_blank" rel="noopener" aria-label={t('rm.pdf')} title={t('rm.pdf')}>
+                      <span>⬇&nbsp;PDF</span>
+                    </a>
+                    <a className="rm-full" href={`#/rambam/${date}/slides`} aria-label={t('rm.print')} title={t('rm.print')}>
+                      <Icon name="print" size={18} />
                     </a>
                     <a className="rm-full" href={slideSrc(day.id, slides[active]?.img ?? '')} target="_blank" rel="noopener" aria-label={t('rm.full')} title={t('rm.full')}>
                       ⤢

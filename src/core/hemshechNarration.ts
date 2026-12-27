@@ -15,7 +15,8 @@ const pieces = (p: string): string[] => {
   if (p.length <= MAX_PART) return [p];
   const out: string[] = [];
   let cur = '';
-  for (const s of p.match(/[^.!?…]+[.!?…]+["»”)]*\s*|[^.!?…]+$/g) ?? [p]) {
+  // a sentence ends where a space follows: «etc.,” but» is one sentence, a word is never cut in two
+  for (const s of p.split(/(?<=[.!?…]["»”“)\]]*\s+)/)) {
     if (cur && (cur + s).length > MAX_PART) out.push(cur.trim()), (cur = '');
     cur += s;
   }

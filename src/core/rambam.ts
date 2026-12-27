@@ -95,6 +95,8 @@ export const loadTerms = (lang: RambamLang = 'ru') => load<RambamTerms>(`rambam/
  */
 export const SLIDES_URL = 'https://files.niflaot.app/';
 export const slideSrc = (id: string, img: string) => `${SLIDES_URL}${id}/${img}`;
+/** the slides of the day's chapter as one PDF, a slide a page (R2; built from the same slides by .github/workflows/tanya-slides-pdf.yml) */
+export const rambamPdf = (id: string) => slideSrc(id, 'slides.pdf');
 
 /** a word of the text → its key in the dictionary (as `key` in scripts/fetch-rambam.py) */
 export function wordKey(w: string) {
