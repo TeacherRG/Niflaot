@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import { useCallback, useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { useI18n, uiLang } from '../i18n';
 import { TopBar } from './TopBar';
 import { Colophon } from './Colophon';
@@ -6,8 +6,9 @@ import { AddCourse } from './AddCourse';
 import { civilDate, jewishDate } from '../core/hebrewDate';
 import { localToday } from '../core/tanakh';
 import { setOtherPage } from '../core/assistant';
-import { addDays, heNum, slideSrc, type Slide } from '../core/rambam';
-import { loadTanyaSlides, loadTanyaText, portionsOn, tanyaPdf, useTanyaDone, type TanyaText } from '../core/tanya';
+import { addDays, heNum, rmLang, slideSrc, type Slide } from '../core/rambam';
+import { loadTanyaSlides, loadTanyaText, loadTanyaWords, portionsOn, tanyaPdf, tanyaWord, tanyaWords, useTanyaDone, type TanyaText, type TanyaWords } from '../core/tanya';
+import { RambamWord } from './RambamWord';
 import { useFocus, useSlideSync } from './slideSync';
 
 const weekday = (iso: string, locale: string) => {
@@ -17,13 +18,36 @@ const weekday = (iso: string, locale: string) => {
 const shortDate = (iso: string, locale: string) =>
   new Intl.DateTimeFormat(uiLang(locale), { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`));
 
+/** each word — a target for the window with its translation (RambamWord) */
+function Words({ text }: { text: string }) {
+  return (
+    <>
+      {tanyaWords(text).map((x, i) =>
+        x.w ? (
+          <span key={i} className="rm-w">
+            {x.s}
+          </span>
+        ) : (
+          x.s
+        ),
+      )}
+    </>
+  );
+}
+
 /** the text keeps only <b> (scripts/fetch-tanya.py) — shown without innerHTML */
 function Bold({ html }: { html: string }) {
   const out: ReactNode[] = [];
   html.split(/(<b>.*?<\/b>)/).forEach((p, i) => {
     if (!p) return;
     const m = /^<b>(.*)<\/b>$/.exec(p);
-    out.push(m ? <b key={i}>{m[1]}</b> : p.replace(/<[^>]*>/g, ''));
+    out.push(m ? (
+        <b key={i}>
+          <Words text={m[1]} />
+        </b>
+      ) : (
+        <Words key={i} text={p.replace(/<[^>]*>/g, '')} />
+      ));
   });
   return <>{out}</>;
 }
@@ -41,6 +65,8 @@ export function TanyaPage({ date: asked }: { date?: string }) {
   const [slides, setSlides] = useState<Slide[] | null>(null);
   const [ids, setIds] = useState<string[]>([]);
   const [done, mark] = useTanyaDone();
+  const [dict, setDict] = useState<TanyaWords | null>(null);
+  const find = useCallback((w: string) => (dict ? tanyaWord(dict, w) : undefined), [dict]);
   const focus = useFocus();
   const id = ids[0] ?? '';
   const { active, lit, textBox, track, aside, goSlide, onTrack, openUnit } = useSlideSync(slides, id);
@@ -71,6 +97,14 @@ export function TanyaPage({ date: asked }: { date?: string }) {
     };
   }, [date]);
 
+  useEffect(() => {
+    let live = true;
+    setDict(null);
+    loadTanyaWords(rmLang(locale)).then((x) => live && setDict(x));
+    return () => {
+      live = false;
+    };
+  }, [locale]);
   useEffect(() => {
     document.title = `${t('tanya.title')} · ${jewishDate(date)} · ${t('app.title')}`;
   }, [date, t]);
@@ -182,6 +216,7 @@ export function TanyaPage({ date: asked }: { date?: string }) {
                   <span className="rm-where he" lang="he">
                     {text.where}
                   </span>
+                  <span className="rm-tap">{t('rm.tapHint')}</span>
                   {slides && (
                     <button type="button" className="rm-focus-btn" onClick={focus.toggle} aria-pressed={focus.on} title={focus.on ? t('rm.focusExit') : t('rm.focus')}>
                       <span aria-hidden="true">{focus.on ? '✕' : '⛶'}</span>
@@ -193,7 +228,7 @@ export function TanyaPage({ date: asked }: { date?: string }) {
                   const on = lit && s.n >= lit[0] && s.n <= lit[1];
                   return (
                     <div key={s.n} className={on ? 'rm-h sc-sec on' : 'rm-h sc-sec'} data-h={s.n} lang="he" dir="rtl">
-                      {s.title && <h2 className="sc-title he">{s.title}</h2>}
+                      {s.title && <h2 className="sc-title he"><Words text={s.title} /></h2>}
                       {s.paras.map((p, i) => (
                         <p key={i} className="he">
                           {i === 0 && (
@@ -219,6 +254,7 @@ export function TanyaPage({ date: asked }: { date?: string }) {
           </>
         )}
       </div>
+      <RambamWord find={dict && find} box={textBox} />
       <Colophon />
     </>
   );
