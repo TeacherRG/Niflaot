@@ -288,6 +288,8 @@ function riddleOf(l: Lesson, f: Fact): number | undefined {
 export function collectFacts(lessons: Lesson[]): Fact[] {
   const out: Fact[] = [];
   const seen = new Set<string>(); // Hebrew parts already shown in an equality
+  // a word whose number alone was shown («לכן = 100», Ваэра): it does not hide an equality of another lesson («לכן = מדה במדה», Ваеце)
+  const alone = new Map<string, Lesson>();
   const seenLt = new Set<string>();
   for (const l of [...lessons].reverse()) {
     if (l.kind === 'sicha') continue;
@@ -296,7 +298,10 @@ export function collectFacts(lessons: Lesson[]): Fact[] {
       // «י = 10», «ה = 5»: the value of one letter is no finding — only gematria of words (owner, 08.12.2026)
       if (heb.every((h) => letters(h).length === 1)) return;
       if (seen.has(key(q)) || heb.every((h) => seen.has(h))) return;
-      heb.forEach((h) => seen.add(h));
+      const shown = alone.get(key(q));
+      if (shown && (heb.length === 1 || shown === l)) return;
+      if (heb.length === 1) alone.set(key(q), l);
+      else heb.forEach((h) => seen.add(h));
       out.push({ kind: 'eq', id: stableId(l.slug, `eq:${key(q)}`), lesson: l, q, rest, v, ...at });
     };
     const addLt = (from: string, take: Take, word: string, at: Place) => {
