@@ -461,7 +461,7 @@
      "clue": "Der Wille, nicht aufzugeben, wenn alles Zureden zu Ende ist"
     },
     {
-     "t": "Im Schrank liegt das Kästchen deiner Urgroßmutter. Es geht von Generation zu Generation, und man zeigt es niemandem. Darin sind Briefe: wie zwei Brüder nach dem Krieg neun Jahre nicht miteinander sprachen — und was sie versöhnt hat.",
+     "t": "Im Schrank liegt das Kästchen deiner Urgroßmutter. Es geht von Generation zu Generation, und man zeigt es niemandem. Darin liegt das Kostbarste der Familie: Briefe, in denen die Urgroßeltern schreiben, wie sie einander lieben, ihre Kinder und alle, die noch geboren werden.",
      "q": "Wofür öffnest du es?",
      "o": [
       {
@@ -474,13 +474,13 @@
       },
       {
        "x": "Um den Nachbarn etwas erzählen zu können",
-       "a": "Die Geschichte ist wirklich gut. Aber nicht dafür haben drei Generationen sie gehütet. Du schließt den Deckel."
+       "a": "Die Briefe sind wirklich wunderbar. Aber nicht dafür haben drei Generationen sie gehütet. Du schließt den Deckel."
       }
      ],
      "clue": "Das Kästchen: Niemand bekam es zu sehen"
     },
     {
-     "t": "Freitag, alle Stühle sind besetzt. Der Enkel sagt: „Was für eine Geschichte! Stellen wir die Briefe ins Internet, das gibt tausend Likes.“",
+     "t": "Freitag, alle Stühle sind besetzt. Der Enkel sagt: „Was für Briefe! Stellen wir sie ins Internet, das gibt tausend Likes.“",
      "q": "Wie entscheidest du?",
      "o": [
       {
