@@ -123,6 +123,8 @@ export function useRoom<V extends { now: number }>(path: string, code: string, p
   return { view, status, error, send, offset };
 }
 
+/** вернулись от источника — столько ещё не листаем дальше сами */
+const BACK_MS = 20_000;
 export const LOCAL_PIDS = ['a', 'b'] as const;
 
 /**
@@ -131,6 +133,7 @@ export const LOCAL_PIDS = ['a', 'b'] as const;
  */
 export function useLocalDuel(deck: QuizDeck | null, names: string[], solo: boolean) {
   const duel = useRef<Duel | null>(null);
+  const hold = useRef(false);
   const [, setN] = useState(0);
   const bump = () => setN((n) => n + 1);
   useEffect(() => {
@@ -146,9 +149,22 @@ export function useLocalDuel(deck: QuizDeck | null, names: string[], solo: boole
   useEffect(() => {
     const t = setInterval(() => {
       const d = duel.current;
-      if (d && tick(d, Date.now())) bump();
+      if (!d) return;
+      const now = Date.now();
+      // the source is being read («ⓘ», the lesson in another tab) — the next statement waits
+      if (d.phase === 'reveal' && (hold.current || document.hidden)) d.deadline = Math.max(d.deadline, now + BACK_MS);
+      if (tick(d, now)) bump();
     }, 250);
-    return () => clearInterval(t);
+    // back from the lesson: the browser slows the timer of a hidden tab, so the time is given again here
+    const back = () => {
+      const d = duel.current;
+      if (d?.phase === 'reveal') d.deadline = Math.max(d.deadline, Date.now() + BACK_MS);
+    };
+    document.addEventListener('visibilitychange', back);
+    return () => {
+      clearInterval(t);
+      document.removeEventListener('visibilitychange', back);
+    };
   }, []);
   const act = useCallback((pid: string, m: { t: string; i?: number; v?: boolean; e?: number }) => {
     const d = duel.current;
@@ -159,5 +175,6 @@ export function useLocalDuel(deck: QuizDeck | null, names: string[], solo: boole
     if (ok) bump();
   }, []);
   const viewOf = (pid: string) => (duel.current ? duelView(duel.current, Date.now(), pid) : null);
-  return { viewOf, act, ready: !!duel.current };
+  const setHold = useCallback((on: boolean) => void (hold.current = on), []);
+  return { viewOf, act, hold: setHold, ready: !!duel.current };
 }

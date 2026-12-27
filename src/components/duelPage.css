@@ -437,7 +437,7 @@ html:has(:is(.duel.tf, .duel.cd, .duel.ct) .duel-board) :is(.duel.tf, .duel.cd, 
 .duel.tf .dg-reveal > .btn { order: 1; }
 /* the HUD on top, the answers below (the thumb); the card takes the free height between them — the centre of the screen */
 .duel.tf .duel-board:is(.solo, .online) .duel-half:has(.duel-buttons:not(.shown)) > .dg-card { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; max-height: 640px; }
-.duel.tf .duel-board:is(.solo, .online) .duel-half:has(.duel-buttons:not(.shown)) > .dg-card > .dg-art { flex: 1 1 0; aspect-ratio: auto; min-height: 110px; }
+.duel.tf .duel-board:is(.solo, .online) .duel-half:has(.duel-buttons:not(.shown)) > .dg-card > .dg-art { flex: 1 1 0; aspect-ratio: auto; }
 .duel.tf .duel-board:is(.solo, .online) .duel-half:has(.duel-buttons:not(.shown)) > .dg-card:not(:has(.dg-art)) { max-height: 300px; }
 /* a Memo picture: only what is inside its white frame (the captions stay out) */
 .dg-art.framed img { inset: -14% -6%; width: 112%; height: 128%; object-position: 50% 45%; }
@@ -453,3 +453,115 @@ html:has(:is(.duel.tf, .duel.cd, .duel.ct) .duel-board) :is(.duel.tf, .duel.cd, 
 @media (max-width: 480px) { .duel.tf .duel-key { display: none; } }
 .dg-score { white-space: nowrap; }
 .dg-who { flex: none; }
+
+/* «ⓘ» — откуда вопрос, и ссылка на урок (владелец, 27.12.2026) */
+.dg-info { position: relative; flex: none; width: 32px; height: 32px; margin-inline-start: auto; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; font: italic 700 18px/1 Georgia, serif; color: var(--dg-ink); background: var(--tchelet-soft); box-shadow: 0 0 0 1.5px var(--dg-ink); cursor: pointer; }
+.dg-info::before { content: ''; position: absolute; inset: -6px; border-radius: 50%; }
+.dg-src { display: grid; gap: 10px; }
+.dg-src p { margin: 0; line-height: 1.45; }
+.dg-src-q { color: var(--muted); font-size: 15px; }
+.dg-src-a { font-size: 19px; font-weight: 700; color: var(--tchelet-deep); }
+.dg-src .btn { text-align: center; text-decoration: none; }
+.dg-src-ex { font-size: 16px; padding-top: 10px; border-top: 1px solid var(--line-soft, #ddd); }
+
+/* одному и с друзьями — вся игра на одном экране, и после ответа (владелец, 27.12.2026: «должно всё вмещаться в один экран»):
+   страница ровно с экран, свободное место — карточке; картинка берёт, что осталось, а когда места нет — прячется; очень
+   длинный вопрос прокручивается внутри карточки. Итог и лобби — обычная страница. */
+html:has(.duel.tf .duel-board:is(.solo, .online)):not(:has(.duel-final, .duel-lobby)) :is(body, #root) { height: 100svh; min-height: 0; overflow: hidden; }
+html:has(.duel.tf .duel-board:is(.solo, .online)):not(:has(.duel-final, .duel-lobby)) #root { display: flex; flex-direction: column; }
+html:has(.duel.tf .duel-board:is(.solo, .online)):not(:has(.duel-final, .duel-lobby)) .duel.tf { flex: 1 1 0; width: 100%; min-height: 0; }
+.duel.tf .duel-board:is(.solo, .online):not(:has(.duel-final, .duel-lobby)), .duel.tf .duel-board:is(.solo, .online):not(:has(.duel-final, .duel-lobby)) > .duel-half { min-height: 0; }
+.duel.tf .duel-board:is(.solo, .online):not(:has(.duel-final)) > .duel-half > * { flex: none; }
+.duel.tf .duel-board:is(.solo, .online):not(:has(.duel-final)) > .duel-half > .dg-card { flex: 0 1 640px; min-height: 0; display: flex; flex-direction: column; justify-content: safe center; overflow: hidden auto; padding-bottom: 14px; }
+.duel.tf .duel-board:is(.solo, .online) .duel-half > .dg-card:not(:has(.dg-art)) { flex-basis: 300px; }
+.duel.tf .duel-board:is(.solo, .online) .duel-half > .dg-card > * { flex: none; }
+.duel.tf .duel-board:is(.solo, .online) .duel-half > .dg-card > .dg-art { flex: 1 1 0; aspect-ratio: auto; min-height: 0; margin: 0; container-type: size; }
+@container (max-height: 70px) { .dg-art img { display: none; } }
+.dg-art.framed img { max-width: none; }
+.duel.tf .duel-board:is(.solo, .online) .dg-card .duel-q { margin: 12px 0 8px; }
+/* после ответа кнопки — низкой строкой, «ваш ответ» — рядом, не второй строкой */
+.duel.tf .duel-board:is(.solo, .online) .duel-buttons.shown .duel-tf { min-height: 48px; flex-wrap: nowrap; gap: 6px; font-size: 17px; }
+.duel.tf .duel-board:is(.solo, .online) .duel-buttons.shown .dg-tf-i { flex: none; width: 26px; height: 26px; font-size: 15px; }
+.duel.tf .duel-board:is(.solo, .online) .dg-reveal { padding: 10px 14px; }
+html:has(.duel-board) .admin-fab { display: none; }
+@media (max-width: 640px) {
+  .duel.tf .duel-board:is(.solo, .online) .duel-half { gap: 9px; padding-top: 6px; padding-bottom: calc(10px + var(--sab, 0px)); }
+}
+/* длинный вопрос — мельче, чтобы вся карточка была видна без прокрутки */
+.duel.tf .duel-board:is(.solo, .online) .dg-card.long .duel-q { font-size: 14px; line-height: 1.38; margin: 8px 0 4px; padding-inline: 14px; }
+.duel.tf .duel-board:is(.solo, .online) .dg-card.long .duel-among { font-size: 13px; line-height: 1.35; margin: 0 0 4px; padding-inline: 14px; }
+.duel.tf .duel-board:is(.solo, .online) .dg-card.long .duel-o { font-size: 19px; line-height: 1.25; padding-inline: 14px; }
+@media (max-width: 640px), (max-height: 560px) {
+  /* в узкой кнопке «ваш ответ» обрезал «Правда»: свой ответ видно по итогу под кнопками */
+  .duel.tf .duel-buttons.shown .dg-tf-you { display: none; }
+}
+@media (max-height: 720px) {
+  .duel.tf .duel-board:is(.solo, .online) .dg-verdict small { display: none; }
+  .duel.tf .duel-board:is(.solo, .online) .dg-card.long { padding-bottom: 8px; }
+  .duel.tf .duel-board:is(.solo, .online) .dg-reveal { padding: 8px 12px; gap: 5px; }
+  .duel.tf .duel-board:is(.solo, .online) .dg-reveal .btn { min-height: 44px; padding-block: 6px; }
+}
+@media (max-height: 600px) and (max-width: 640px) {
+  .duel.tf .duel-board:is(.solo, .online) .dg-level { display: none; }
+  .duel.tf .duel-board:is(.solo, .online) .dg-hud { min-height: 44px; }
+  .duel.tf .duel-board:is(.solo, .online) .dg-card.long .duel-q { font-size: 13px; line-height: 1.32; }
+  .duel.tf .duel-board:is(.solo, .online) .dg-card.long .duel-o { font-size: 17px; }
+}
+/* телефон боком: карточка слева, кнопки и итог — справа */
+@media (orientation: landscape) and (max-height: 560px) {
+  .duel.tf .duel-board:is(.solo, .online):not(:has(.duel-final, .duel-lobby)) > .duel-half { max-width: none; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-rows: auto auto minmax(0, auto) minmax(0, 1fr); gap: 6px 14px; }
+  .duel.tf .duel-board:is(.solo, .online) .duel-half > :is(.dg-hud, .dg-progress, .dg-countdown) { grid-column: 1 / -1; }
+  .duel.tf .duel-board:is(.solo, .online) .duel-half > :is(.dg-level, .duel-keys) { display: none; }
+  .duel.tf .duel-board:is(.solo, .online) .duel-half > .dg-card { grid-column: 1; grid-row: 3 / span 2; }
+  .duel.tf .duel-board:is(.solo, .online) .duel-half > .duel-buttons { grid-column: 2; grid-row: 3; }
+  .duel.tf .duel-board:is(.solo, .online) .duel-half > .dg-reveal { grid-column: 2; grid-row: 4; align-self: start; }
+  .duel.tf .dg-hud { min-height: 40px; }
+  .duel.tf .duel-board:is(.solo, .online) .dg-card.long .duel-q { font-size: 13px; line-height: 1.32; }
+  .duel.tf .duel-board:is(.solo, .online) .dg-card.long .duel-o { font-size: 17px; }
+}
+/* после ответа главное — ответ и итог: длинный вопрос ещё мельче */
+.duel.tf .duel-board:is(.solo, .online) .duel-half:has(.duel-buttons.shown) > .dg-card.long .duel-q { font-size: 13px; line-height: 1.3; margin: 6px 0 2px; }
+.duel.tf .duel-board:is(.solo, .online) .duel-half:has(.duel-buttons.shown) > .dg-card.long .duel-o { font-size: 17px; }
+@media (max-height: 600px) {
+  .duel.tf .duel-board:is(.solo, .online) .duel-half:has(.duel-buttons.shown) > .dg-card.long .duel-q { font-size: 12px; line-height: 1.25; padding-inline: 10px; }
+  .duel.tf .duel-board:is(.solo, .online) .duel-half:has(.duel-buttons.shown) > .dg-card.long .duel-o { font-size: 16px; }
+  .duel.tf .duel-board:is(.solo, .online) .duel-half:has(.duel-buttons.shown) > .dg-card.long { padding-bottom: 5px; }
+}
+/* с друзьями на телефоне: друг — одной строкой, название темы не занимает места */
+@media (max-width: 640px), (max-height: 560px) {
+  .duel.tf .duel-board.online:not(:has(.duel-final, .duel-lobby)) .duel-them { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 12px; }
+  .duel.tf .duel-board.online:not(:has(.duel-final, .duel-lobby)) .duel-them .duel-count { display: none; }
+  .duel.tf .duel-board.online:not(:has(.duel-final, .duel-lobby)) .duel-them .duel-them-state { min-height: 32px; font-size: 14px; }
+  .duel.tf .duel-board.online:not(:has(.duel-final, .duel-lobby)) .duel-friends .duel-them { flex-direction: column; gap: 0; }
+  .duel.tf .duel-board.online:not(:has(.duel-final, .duel-lobby)) .dg-level { display: none; }
+  .duel.tf .duel-board.online:not(:has(.duel-final, .duel-lobby)) .duel-reacts { padding: 2px 8px; }
+}
+/* телефон боком с друзьями: реакции не помещаются — они есть, когда телефон держат прямо */
+@media (orientation: landscape) and (max-height: 560px) {
+  .duel.tf .duel-board.online:not(:has(.duel-final, .duel-lobby)) .duel-reacts { display: none; }
+}
+/* вдвоём на одном телефоне — всё в своей половине: «Дальше» в строке итога, длинный вопрос мельче (27.12.2026) */
+.duel.tf .duel-board.two .duel-half > .dg-card { flex: 0 1 auto; min-height: 0; overflow: hidden auto; }
+.duel.tf .duel-board.two .dg-card.long .duel-q { font-size: 13px; line-height: 1.32; margin: 8px 0 3px; }
+.duel.tf .duel-board.two .dg-card.long .duel-among { font-size: 12px; margin: 0 0 3px; }
+.duel.tf .duel-board.two .dg-card.long .duel-o { font-size: 17px; }
+.duel.tf .duel-board.two .dg-reveal { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 6px 10px; }
+.duel.tf .duel-board.two .dg-verdict { flex: 1 1 0; flex-wrap: nowrap; gap: 6px; white-space: nowrap; }
+.duel.tf .duel-board.two .dg-verdict small { display: none; }
+.duel.tf .duel-board.two .dg-pts { font-size: 14px; padding: 2px 8px; }
+.duel.tf .duel-board.two .dg-reveal > .btn { order: 0; width: auto; flex: none; margin: 0; padding: 8px 14px; }
+.duel.tf .duel-board.two .dg-reveal > .duel-truth { order: 2; flex-basis: 100%; }
+@media (max-width: 640px) {
+  .duel.tf .duel-board.two .duel-half { gap: 6px; padding-block: 5px; }
+  .duel.tf .duel-board.two .duel-half:has(.duel-buttons.shown) > .dg-card { padding-bottom: 6px; }
+}
+html:has(.duel.tf .duel-board.two) :is(body, #root) { height: 100svh; min-height: 0; overflow: hidden; }
+html:has(.duel.tf .duel-board.two) #root { display: flex; flex-direction: column; }
+html:has(.duel.tf .duel-board.two) .duel.tf { flex: 1 1 0; width: 100%; height: auto; min-height: 0; }
+@media (max-width: 900px) {
+  .duel.tf .duel-board.two .dg-v-i { display: none; }
+  .duel.tf .duel-board.two .dg-card:not(.long) .duel-q { margin: 6px 0 2px; }
+  .duel.tf .duel-board.two .duel-half:has(.duel-buttons.shown) > .dg-card.long .duel-q { font-size: 12px; line-height: 1.25; margin: 4px 0 2px; padding-inline: 10px; }
+}
+/* карточка прокручивается (самый длинный вопрос на маленьком экране) — само утверждение всё равно видно */
+.duel.tf .duel-half .dg-card > .duel-o { position: sticky; bottom: 0; background: var(--dg-card); }

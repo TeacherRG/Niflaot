@@ -17,6 +17,8 @@ export interface QuizQuestion {
   a: number;
   /** пояснение после ответа: стих, глава, отрывок */
   ex?: string;
+  /** страница сайта, откуда вопрос (маршрут без `#/`): `26-baal-haturim-shemot/read/3`, `verse/joshua-2-18` */
+  at?: string;
   /** день отрывка (YYYY-MM-DD): до него вопрос в игру не берётся */
   d?: string;
   /** номер вопроса в колоде (открытой на сегодня) — по нему телефон игрока показывает вопрос на своём языке */
@@ -49,6 +51,9 @@ export function cleanName(s: unknown): string | null {
   return n || null;
 }
 
+/** маршрут внутри сайта — не чужая ссылка */
+export const validAt = (s: string) => /^[a-z0-9][A-Za-z0-9/_.-]{0,119}$/.test(s);
+
 const str = (s: unknown, max: number): s is string => typeof s === 'string' && s.trim().length > 0 && s.length <= max;
 
 /** Колода с сайта — только правильной формы (сервер берёт её с сайта, но проверяет всё равно). */
@@ -61,10 +66,11 @@ export function validDeck(x: unknown): QuizDeck | null {
     if (!q.o.every((o) => str(o, 160)) || new Set(q.o).size !== q.o.length) return null;
     if (!Number.isInteger(q.a) || q.a < 0 || q.a >= q.o.length) return null;
     if (q.ex !== undefined && !str(q.ex, 200)) return null;
+    if (q.at !== undefined && !(typeof q.at === 'string' && validAt(q.at))) return null;
     if (q.d !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(q.d)) return null;
     if (q.k !== undefined && (!Number.isInteger(q.k) || q.k < 0 || q.k >= MAX_QUESTIONS)) return null;
   }
-  return { id: d.id, title: d.title, questions: d.questions.map(({ q, o, a, ex, d, k }) => ({ q, o, a, ...(ex ? { ex } : {}), ...(d ? { d } : {}), ...(k !== undefined ? { k } : {})})) };
+  return { id: d.id, title: d.title, questions: d.questions.map(({ q, o, a, ex, at, d, k }) => ({ q, o, a, ...(ex ? { ex } : {}), ...(at ? { at } : {}), ...(d ? { d } : {}), ...(k !== undefined ? { k } : {})})) };
 }
 
 /**

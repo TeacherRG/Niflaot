@@ -68,9 +68,9 @@ function fixedOrder(n: number, seed: string): number[] {
 }
 
 /** Вопрос с верным вариантом первым → вопрос викторины с перемешанными вариантами. */
-function shuffled(q: string, opts: string[], seed: string, ex?: string, d?: string): QuizQuestion {
+function shuffled(q: string, opts: string[], seed: string, ex?: string, d?: string, at?: string): QuizQuestion {
   const order = fixedOrder(opts.length, seed);
-  return { q, o: order.map((i) => opts[i]), a: order.indexOf(0), ...(ex ? { ex } : {}), ...(d ? { d } : {}) };
+  return { q, o: order.map((i) => opts[i]), a: order.indexOf(0), ...(ex ? { ex } : {}), ...(at ? { at } : {}), ...(d ? { d } : {}) };
 }
 
 /** `from(lesson, riddle?)` — откуда вопрос, понятной фразой: «Из урока «…» — загадка «…»» */
@@ -82,7 +82,7 @@ function lessonQuestions(l: Lesson, lang: QuizLang, cardQ: string, from: (lesson
       const items = tx.cards?.items ?? [];
       const card = items[rq.card];
       if (!card) continue;
-      out.push({ q: `${cardQ} «${displayNames(card.card)}»`, o: rq.opts.map((k) => plain(items[k].verse)), a: rq.c, ex: from(plain(tx.title)) });
+      out.push({ q: `${cardQ} «${displayNames(card.card)}»`, o: rq.opts.map((k) => plain(items[k].verse)), a: rq.c, ex: from(plain(tx.title)), at: `${l.slug}/read/cards` });
     }
   }
   // the choice steps of every riddle — also in a lesson with cards (its investigation)
@@ -92,7 +92,7 @@ function lessonQuestions(l: Lesson, lang: QuizLang, cardQ: string, from: (lesson
       const st = tx.riddles[ri].steps[si];
       const opts = s.opts.map((o, k) => displayNames(o.h) + (st.opts?.[k] ? ` — ${plain(st.opts[k])}` : ''));
       const right = opts[s.c];
-      const q = shuffled(plain(st.q), [right, ...opts.filter((_, k) => k !== s.c)], `${l.slug}:r${ri}s${si}`, from(plain(tx.title), plain(tx.riddles[ri].title)));
+      const q = shuffled(plain(st.q), [right, ...opts.filter((_, k) => k !== s.c)], `${l.slug}:r${ri}s${si}`, from(plain(tx.title), plain(tx.riddles[ri].title)), undefined, `${l.slug}/read/${ri + 1}`);
       out.push(q);
     }),
   );
@@ -151,7 +151,7 @@ export function buildDecks(tanakh: Record<string, DayQuiz>, ui: Record<QuizLang,
         dates.flatMap((d) =>
           (['neviim', 'ketuvim'] as const).flatMap((sec) =>
             (tanakh[d][sec] ?? []).map((x, k) =>
-              shuffled(x.q[lang], x.o.map((o) => o[lang]), `${d}:${sec}:${k}`, bookName(x.ref, lang), d),
+              shuffled(x.q[lang], x.o.map((o) => o[lang]), `${d}:${sec}:${k}`, bookName(x.ref, lang), d, `verse/${x.ref.replace(/[ :]/g, '-')}`),
             ),
           ),
         ),
@@ -170,7 +170,7 @@ export function buildDecks(tanakh: Record<string, DayQuiz>, ui: Record<QuizLang,
       `hs-${sun}`,
       'hs',
       (lang) => `${s(lang, 'lq.deckHs')} · ${ps.length > 1 ? `${dm(ps[0].date)}–` : ''}${dm(last)}.${last.slice(0, 4)}`,
-      (lang) => ps.flatMap(({ p, date }) => p.questions.map((x, k) => shuffled(x.q[lang], x.o.map((o) => o[lang]), `${p.id}:${k}`, p.title[lang], date))),
+      (lang) => ps.flatMap(({ p, date }) => p.questions.map((x, k) => shuffled(x.q[lang], x.o.map((o) => o[lang]), `${p.id}:${k}`, p.title[lang], date, `hemshech/${p.id}`))),
       ps[0].date,
     );
   }
@@ -224,12 +224,13 @@ export function bookQuestions(books: LibBook[], lang: QuizLang, ui: Record<strin
   const out: QuizQuestion[] = [];
   for (const b of books) {
     const ex = `${b.t[lang]} — ${b.a[lang]}`;
+    const at = `books/${b.shelf + 1}`;
     if (!namesAuthor(b)) {
       const others = othersOf(b, books.filter((x) => !namesAuthor(x)), opts - 1, (x) => x.a[lang] + '|' + x.ak, `a:${b.id}`);
-      if (others.length) out.push(shuffled(s('lib.q.author', { book: title(b) }), [b, ...others].map((x) => x.a[lang]), `a:${b.id}`, ex));
+      if (others.length) out.push(shuffled(s('lib.q.author', { book: title(b) }), [b, ...others].map((x) => x.a[lang]), `a:${b.id}`, ex, undefined, at));
     }
     const others = othersOf(b, books, opts - 1, (x) => x.t[lang], `s:${b.id}`);
-    out.push(shuffled(`${s('lib.q.about')} ${b.s[lang]}`, [b, ...others].map((x) => x.t[lang]), `s:${b.id}`, ex));
+    out.push(shuffled(`${s('lib.q.about')} ${b.s[lang]}`, [b, ...others].map((x) => x.t[lang]), `s:${b.id}`, ex, undefined, at));
   }
   // «Что раньше?»: пары, чьи времена не пересекаются, — по одной на книгу, через одну
   books.forEach((b, k) => {
@@ -237,7 +238,7 @@ export function bookQuestions(books: LibBook[], lang: QuizLang, ui: Record<strin
     const pair = othersOf(b, books.filter((x) => comparable(x, b)), 1, (x) => x.id, `e:${b.id}`)[0];
     if (!pair) return;
     const [early, late] = b.d.to < pair.d.from ? [b, pair] : [pair, b];
-    out.push(shuffled(s('lib.q.earlier'), [early.t[lang], late.t[lang]], `e:${b.id}`, `${early.t[lang]} — ${s('lq.booksBefore')} ${late.t[lang]}`));
+    out.push(shuffled(s('lib.q.earlier'), [early.t[lang], late.t[lang]], `e:${b.id}`, `${early.t[lang]} — ${s('lq.booksBefore')} ${late.t[lang]}`, undefined, `books/${b.shelf + 1}`));
   });
   return out;
 }

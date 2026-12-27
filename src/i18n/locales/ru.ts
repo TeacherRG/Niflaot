@@ -1821,6 +1821,8 @@ const ru = {
   'lq.exLesson': 'Из урока «{lesson}»',
   'lq.exRiddle': 'Из урока «{lesson}» — загадка «{riddle}»',
   'duel.next': "Дальше",
+  'duel.source': "Откуда этот вопрос",
+  'duel.sourceOpen': "Открыть на сайте",
   'duel.waitNext': "Ждём остальных…",
   'duel.soloScore': "Ваш счёт: {n}",
   'duel.draw': "Ничья — вы равны!",

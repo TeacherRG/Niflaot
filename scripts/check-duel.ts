@@ -9,8 +9,10 @@ import de from '../src/i18n/locales/de';
 import type { DayQuiz } from '../src/core/quizDecks';
 import { buildDecks } from '../src/core/quizDecks';
 import { again, answer, DISCUSS_MS, duelView, join, localView, MAX_SEATS, newDuel, QUESTION_MS, ready, start, START_MS, statementsOf, tick, type Duel } from '../src/core/duel';
+import { LESSON_GROUPS } from '../src/lessons';
 import { validDeck, type QuizQuestion } from '../src/core/quizGame';
 
+const LESSONS = LESSON_GROUPS.flatMap((g) => [...g.lessons, ...g.rebbe]);
 let errors = 0;
 const fail = (m: string) => {
   errors++;
@@ -30,6 +32,12 @@ for (const lang of ['ru', 'en', 'de'] as const)
   for (const d of decks.decks[lang]) {
     const v = validDeck(d);
     if (!v) { fail(`${lang}/${d.id}: not a valid deck`); continue; }
+    // «ⓘ»: every question leads to its place on the site, and the page of a riddle exists
+    for (const q of v.questions) {
+      ok(q.at, `${lang}/${d.id}: «${q.q}» has no page (at)`);
+      const m = /^([a-z0-9-]+)\/read\/(\d+)$/.exec(q.at ?? '');
+      if (m) ok(LESSONS.find((l) => l.slug === m[1])?.riddles[Number(m[2]) - 1], `${lang}/${d.id}: no such riddle ${q.at}`);
+    }
     for (let k = 0; k < 3; k++) {
       const st = statementsOf(v.questions, 10, rnd);
       const t = st.filter((s) => s.t).length;

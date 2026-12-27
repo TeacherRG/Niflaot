@@ -1810,6 +1810,8 @@ const de: Messages = {
   'lq.exLesson': 'Aus der Lektion „{lesson}“',
   'lq.exRiddle': 'Aus der Lektion „{lesson}“ — Rätsel „{riddle}“',
   'duel.next': "Weiter",
+  'duel.source': "Woher diese Frage kommt",
+  'duel.sourceOpen': "Auf der Seite öffnen",
   'duel.waitNext': "Wir warten auf die anderen…",
   'duel.soloScore': "Dein Ergebnis: {n}",
   'duel.draw': "Unentschieden — ihr seid gleich!",
