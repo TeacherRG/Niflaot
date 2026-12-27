@@ -124,6 +124,7 @@ if (existsSync(new URL('slides/', PUB)))
     s.forEach((x, k) => {
       const at = `slides ${id} #${k + 1}`;
       if (!x.title || !x.text) errors.push(`${at}: no title / text (the alt of the image, the AI teacher)`);
+      if (x.h <= x.w) errors.push(`${at}: the slide lies down — a book page is A4 upright (npx tsx scripts/rambam-make-slides.ts ${id})`);
       if (!existsSync(new URL(`../../rambam-slides/${id}/${x.img}`, PUB))) errors.push(`${at}: no image rambam-slides/${id}/${x.img}`);
       if (!x.hl) return;
       const [a, b] = x.hl;
@@ -191,6 +192,7 @@ for (const { id } of SICHOT) {
     sl.forEach((x, k) => {
       const at = `tanya ${id} slide ${k + 1}`;
       if (!x.title || !x.text) errors.push(`${at}: no title / text`);
+      if (x.h <= x.w) errors.push(`${at}: the slide lies down — a book page is A4 upright (tanya-make-pages.ts ${id}, or rambam-make-slides.ts tanya-${id} for the owner's pictures)`);
       if (!existsSync(new URL(`../../rambam-slides/tanya-${id}/${x.img}`, PUB))) errors.push(`${at}: no image`);
       if (x.hl && !(x.hl[0] >= 1 && x.hl[1] >= x.hl[0] && x.hl[1] <= t.sections.length)) errors.push(`${at}: paragraphs ${x.hl.join('–')} outside the portion`);
     });

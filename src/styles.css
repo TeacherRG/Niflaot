@@ -4586,22 +4586,52 @@ html.rm-focus .rm-split:not(.solo) .rm-tools>:not(.rm-focus-btn){display:none}
   html.rm-focus .rm-h p.he{font-size:19px;line-height:1.65}
 }
 
+/* Книжный слайд — лист A4 стоя (Рамбам и Тания; владелец, 27.12.2026): .rm-book.
+   Рядом с текстом — вся страница по высоте экрана; телефон вертикально — страница во всю ширину, не прилипает, текст под ней;
+   телефон боком — страница во всю ширину своей половины и прокручивается внутри. */
+.rm-book .rm-slides{position:static;scroll-margin-top:62px}
+html.rm-focus .rm-book .rm-slides{scroll-margin-top:0}
+.rm-book .rm-track{background:#fbf8f1}
+@media (min-width:900px),(orientation:landscape) and (min-width:560px){
+  .rm-split.rm-book:not(.solo){grid-template-columns:min(56vw,calc((100svh - 118px) * (var(--rm-ar)))) minmax(0,1fr)}
+}
+@media (min-width:900px) and (orientation:portrait){
+  .rm-split.rm-book:not(.solo){grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+}
+@media (orientation:landscape) and (min-width:560px) and (max-height:560px){
+  .rm-split.rm-book:not(.solo),html.rm-focus .rm-split.rm-book:not(.solo){grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+  .rm-book .rm-track{height:calc(100svh - 108px)}
+  html.rm-focus .rm-book .rm-track{height:calc(100svh - 52px - var(--sat))}
+  .rm-book .rm-slide{height:100%;overflow-y:auto}
+}
+/* печать страницы со слайдами: каждый слайд — на своём листе, потом текст */
+@media print{
+  .rm-split,.rm-split:not(.solo),.rm-split.rm-book:not(.solo){display:block;height:auto}
+  .rm-split .rm-slides{position:static;padding:0}
+  .rm-split .rm-ctl{display:none}
+  .rm-split .rm-track{display:block;height:auto;overflow:visible;border:0;border-radius:0;background:none}
+  .rm-split .rm-slide,.rm-book .rm-slide{height:auto;overflow:visible;break-inside:avoid;break-after:page}
+  .rm-split .rm-slide img{max-height:98vh;object-fit:contain}
+  .rm:has(.rm-split:not(.solo)) .rm-head,.rm:has(.rm-split:not(.solo)) .add-course,.rm-split .rm-done{display:none}
+  .rm-split:not(.solo) .rm-text{height:auto;overflow:visible;padding:0}
+}
+
 /* «Презентация главы» Мишне Торы (RambamDeck.tsx, #/rambam/<дата>/slides): все слайды перека; печать — слайд на страницу размером слайда */
 .rm-pdf{font-size:12px!important;font-weight:700;padding:0 8px}
 .rm-deck{max-width:1100px}
 .rm-deck-head h1{margin:0 0 4px;font-family:var(--f-he);font-size:26px}
 .rm-deck-note{margin:0 0 10px;color:var(--muted);font-size:14.5px}
 .rm-deck-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
-.rm-deck-list{display:grid;gap:14px;padding-bottom:30px}
+.rm-deck-list{max-width:760px;margin:0 auto;display:grid;gap:14px;padding-bottom:30px}
 .rm-deck-slide{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
 .rm-deck-slide img{display:block;width:100%;height:auto}
 @media print{
   html:has(.rm-deck) .tabbar,html:has(.rm-deck) .ai-fab,html:has(.rm-deck) .admin-fab,html:has(.rm-deck) .colophon{display:none!important}
   .wrap.rm-deck{max-width:none;margin:0;padding:0}
   .rm-deck-list{display:block;padding:0}
-  .rm-deck-slide{border:0;border-radius:0;width:100vw;height:100vh;break-after:page;page-break-after:always;display:flex;align-items:center;justify-content:center}
+  .rm-deck-slide{border:0;border-radius:0;break-inside:avoid;break-after:page;page-break-after:always}
   .rm-deck-slide:last-child{break-after:auto;page-break-after:auto}
-  .rm-deck-slide img{width:100%;height:100%;object-fit:contain}
+  .rm-deck-slide img{width:100%;height:auto;max-height:100vh;object-fit:contain}
 }
 
 

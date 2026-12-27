@@ -127,11 +127,13 @@ export function RambamPage({ date: asked }: { date?: string }) {
           <p className="tk-note">{t('rm.notReady')}</p>
         ) : (
           <>
-            <p className="rm-rotate no-print">
-              <span aria-hidden="true">⟲</span> {t('rm.rotate')}
-            </p>
+            {!(slides && slides[0]?.h > slides[0]?.w) && (
+              <p className="rm-rotate no-print">
+                <span aria-hidden="true">⟲</span> {t('rm.rotate')}
+              </p>
+            )}
             <div
-              className={slides ? 'rm-split' : 'rm-split solo'}
+              className={slides ? `rm-split${slides[0]?.h > slides[0]?.w ? ' rm-book' : ''}` : 'rm-split solo'}
               style={slides?.[0] ? ({ '--rm-ar': `${slides[0].w} / ${slides[0].h}` } as CSSProperties) : undefined}
             >
               {slides && (

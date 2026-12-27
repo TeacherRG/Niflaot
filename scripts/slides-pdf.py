@@ -2,7 +2,7 @@
 """
 Слайды одного урока Тании — одним PDF, чтобы их можно было скачать (владелец, 26.12.2026).
 python3 scripts/slides-pdf.py <папка для PDF> [<папка слайдов> …]   (без списка — все rambam-slides/tanya-*)
-→ <папка>/<tanya-…>.pdf: страница — один слайд целиком, ширина 297 мм, высота — по пропорции слайда.
+→ <папка>/<tanya-…>.pdf: страница — один слайд целиком; книжный слайд — лист A4 (210 × 297 мм), лежачий — ширина 297 мм.
 Порядок слайдов — из public/tanya/slides/<id>/slides.json (тот же, что на сайте). Запускает .github/workflows/tanya-slides-pdf.yml,
 он же кладёт файлы в R2: <tanya-…>/slides.pdf (адрес — tanyaPdf в src/core/tanya.ts). Нужен Pillow.
 """
@@ -13,14 +13,14 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 SLIDES = ROOT / 'rambam-slides'
-WIDTH_IN = 297 / 25.4
 
 
 def build(name: str, out: Path) -> int:
     meta = json.loads((ROOT / 'public/tanya/slides' / name.removeprefix('tanya-') / 'slides.json').read_text('utf-8'))
     pages = [Image.open(SLIDES / name / s['img']).convert('RGB') for s in meta['slides']]
     assert pages, f'{name}: нет слайдов'
-    dpi = pages[0].width / WIDTH_IN
+    first = pages[0]
+    dpi = first.width / ((210 if first.height > first.width else 297) / 25.4)
     # страницы разной ширины — к ширине первой, чтобы лист PDF был один
     pages = [p if p.width == pages[0].width else p.resize((pages[0].width, round(p.height * pages[0].width / p.width)), Image.LANCZOS) for p in pages]
     pages[0].save(out / f'{name}.pdf', 'PDF', save_all=True, append_images=pages[1:], resolution=dpi, quality=88, title=f'Niflaot · {name}', author='niflaot.app')
