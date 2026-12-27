@@ -132,7 +132,7 @@
      "clue": "Wer für den Sieg auch sich selbst nicht schont"
     },
     {
-     "t": "Es gibt einen Vorrat, von dem nicht einmal das Ministerium weiß. Ärzte haben ihn schon vor deiner Zeit gesammelt. Der Verwalter bittet: „Nach Vorschrift, eine Dosis pro Familie.“",
+     "t": "Es gibt einen Vorrat der allerbesten Medikamente. Ärzte haben ihn über Jahre für dich gesammelt, Ampulle für Ampulle, und niemandem gezeigt. Der Verwalter bittet: „Nach Vorschrift, eine Dosis pro Familie.“",
      "q": "Wie viel gibst du?",
      "o": [
       {
@@ -214,7 +214,7 @@
      "clue": "Wer für den Sieg auch sich selbst riskiert"
     },
     {
-     "t": "Die Firma hat eigene Server, von denen niemand weiß: Die früheren Besitzer haben sie zwanzig Jahre lang gesammelt. „Öffnen wir ein Zehntel“, rät der Buchhalter.",
+     "t": "Die Firma hat einen Schatz: die stärksten Server, die es gibt. Die früheren Besitzer haben sie zwanzig Jahre lang gesammelt und niemandem gezeigt. „Öffnen wir ein Zehntel“, rät der Buchhalter.",
      "q": "Wie viel öffnest du?",
      "o": [
       {

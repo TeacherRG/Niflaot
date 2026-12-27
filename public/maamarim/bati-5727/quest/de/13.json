@@ -30,7 +30,7 @@
      "clue": "Der Monteur, der den Auftrag annahm und losging"
     },
     {
-     "t": "Am Mast wartet eine versiegelte Kiste: ein äußerst seltenes Kabel, der Vorrat für den schlimmsten Tag. Man vertraut es dir an, einem einfachen Monteur. Deine Hände zittern.",
+     "t": "Am Mast wartet eine versiegelte Kiste: ein äußerst seltenes Kabel, das beste von allen. Jahrelang hat man es für den wichtigsten Tag aufgehoben. Man vertraut es dir an, einem einfachen Monteur. Deine Hände zittern.",
      "q": "Was machst du mit diesem Zittern?",
      "o": [
       {
@@ -156,7 +156,7 @@
      "clue": "Wer neu ist, die eigene Zeile annimmt und dabei bleibt"
     },
     {
-     "t": "Um alles zu starten, braucht man den Hauptschlüssel. Plötzlich gibt man ihn dir. Deine Hände sind feucht.",
+     "t": "Um alles zu starten, braucht man den Hauptschlüssel — das Wertvollste, was der Dienst hat. Plötzlich gibt man ihn dir. Deine Hände sind feucht.",
      "q": "Was tust du?",
      "o": [
       {

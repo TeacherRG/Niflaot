@@ -37,7 +37,7 @@ Die Straße ist gesperrt, das Dorf hat Angst, die Ärzte sehen einander an: Wer 
 - Ich leite alles am Telefon || Die Verbindung steht. Aber die Kranken fragen: „Kommt denn auch jemand?“
 - Ich schicke die Jungen: Sie brauchen Erfahrung || Die Jüngste sieht dich an und wartet. Du nimmst die Tasche.
 * Wer für den Sieg auch sich selbst nicht schont
-Es gibt einen Vorrat, von dem nicht einmal das Ministerium weiß. Ärzte haben ihn schon vor deiner Zeit gesammelt. Der Verwalter bittet: „Nach Vorschrift, eine Dosis pro Familie.“
+Es gibt einen Vorrat der allerbesten Medikamente. Ärzte haben ihn über Jahre für dich gesammelt, Ampulle für Ampulle, und niemandem gezeigt. Der Verwalter bittet: „Nach Vorschrift, eine Dosis pro Familie.“
 ? Wie viel gibst du?
 + Alles, ohne Vorschrift || Die Kisten stehen im Schnee direkt vor den Türen. Niemand verlangt eine Unterschrift.
 - Nach Vorschrift, das ist gerechter || Gerecht und zu wenig. Am dritten Tag war die Vorschrift erfüllt und die Krankheit noch da.
@@ -62,7 +62,7 @@ Das Hauptsystem hält nicht bis zum Morgen. Zum Umschalten muss jemand das Risik
 - Wer heute Dienst hat || Der Mann im Dienst schweigt. Er ist zweiundzwanzig und hat Angst. Du setzt dich neben ihn und unterschreibst selbst.
 - Niemand: Wir warten, vielleicht hält es || Es hat nicht gehalten. Jetzt ist das Umschalten doppelt so schwer.
 * Wer für den Sieg auch sich selbst riskiert
-Die Firma hat eigene Server, von denen niemand weiß: Die früheren Besitzer haben sie zwanzig Jahre lang gesammelt. „Öffnen wir ein Zehntel“, rät der Buchhalter.
+Die Firma hat einen Schatz: die stärksten Server, die es gibt. Die früheren Besitzer haben sie zwanzig Jahre lang gesammelt und niemandem gezeigt. „Öffnen wir ein Zehntel“, rät der Buchhalter.
 ? Wie viel öffnest du?
 + Alles || Der Buchhalter schaltet den Taschenrechner aus. Die Suche antwortet wieder in einer Sekunde.
 - Ein Zehntel: Für mehr gibt es keine Berechnung || Das Zehntel hat für zwanzig Minuten gereicht.

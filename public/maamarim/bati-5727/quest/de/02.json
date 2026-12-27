@@ -297,42 +297,42 @@
      "clue": "Der Wille, nicht aufzugeben, wenn die Gründe zu Ende sind"
     },
     {
-     "t": "Zu Hause, in der untersten Schublade, liegt dein eigenes Schulheft. Fünfen, Tränenflecken am Rand und ein Satz deines Lehrers, mit dem alles begann. Du hast es noch nie jemandem gezeigt.",
-     "q": "Wofür holst du es heraus?",
+     "t": "Zu Hause liegt ein Buch hinter Schloss und Riegel. Vier Generationen von Lehrern haben es weitergegeben und das Kostbarste hineingeschrieben: Worte, durch die auch der verlorenste Schüler wieder an sich glaubte. Auf dem Einband steht: „Niemandem zeigen.“",
+     "q": "Wofür öffnest du es?",
      "o": [
       {
-       "x": "Um diese Stimme zu besiegen. Um es Dani zu geben",
-       "a": "Er blättert lange. „Das waren Sie?!“ Dann leise: „Und wie ging es weiter?“ Und er holt sein eigenes Heft heraus."
+       "x": "Um diese Stimme zu besiegen. Ich lese es mit Dani, von der ersten bis zur letzten Seite",
+       "a": "Er liest, und sein Gesicht wird hell. „Gilt das alles auch für mich?“ — „Für dich.“ Und Dani holt sein Heft heraus."
       },
       {
-       "x": "Um an die Kindheit zu denken",
-       "a": "Ein schöner Abend. Aber Dani sitzt noch immer in der letzten Reihe."
+       "x": "Um die alte Handschrift zu bewundern",
+       "a": "Eine schöne Schrift. Aber Dani sitzt noch immer in der letzten Reihe."
       },
       {
-       "x": "Um es der Klasse zu zeigen: eine lehrreiche Stunde",
-       "a": "Die Klasse hätte gelacht und es vergessen. Und Dani hätte gedacht, es geht nicht um ihn. Du legst das Heft weg."
+       "x": "Um in der Konferenz einen Vortrag zu halten",
+       "a": "Die Kollegen hätten geklatscht. Und Dani hätte kein Wort davon gehört. Du schließt das Buch."
       }
      ],
-     "clue": "Das Heft, das niemand gesehen hatte"
+     "clue": "Das Buch der Lehrer: Man zeigte es niemandem"
     },
     {
-     "t": "Mai. Dani geht von selbst an die Tafel. Ein Kollege hört von dem Heft: „Das ist ja ein Schatz! Hängen wir es in den Schaukasten, alle sollen es lesen.“",
+     "t": "Mai. Dani geht von selbst an die Tafel. Ein Kollege hört von dem Buch: „Das ist ja ein Schatz! Hängen wir es in den Schaukasten, alle sollen es lesen.“",
      "q": "Wie entscheidest du?",
      "o": [
       {
-       "x": "Es zurück in die Schublade legen — bis wieder ein Kind gerettet werden muss",
-       "a": "Die Schublade ist zu. Und Dani erklärt in der Pause seinem Nachbarn etwas."
+       "x": "Meine eigene Seite hineinschreiben und es wieder einschließen — bis wieder ein Kind gerettet werden muss",
+       "a": "Das Schloss ist zu. Und Dani erklärt in der Pause seinem Nachbarn etwas."
       },
       {
        "x": "In den Schaukasten hängen: Es soll alle ermutigen",
-       "a": "Im Schaukasten ist es nur ein altes Heft. Du nimmst es wieder ab: Es ist nicht zum Zeigen da."
+       "a": "Im Schaukasten ist es nur ein altes Buch. Du nimmst es wieder heraus: Es ist nicht zum Zeigen da."
       },
       {
        "x": "In jeder Stunde herausholen, wenn es doch hilft",
        "a": "Beim dritten Mal würde keiner mehr hinsehen. Du legst es an seinen Platz."
       }
      ],
-     "clue": "Das Heft wurde nur für den Sieg über die Verzweiflung herausgeholt"
+     "clue": "Das Buch wurde nur für den Sieg über die Verzweiflung geöffnet"
     }
    ]
   },
@@ -379,7 +379,7 @@
      "clue": "Der Wille, sich gegen alle Zahlen nicht zu ergeben"
     },
     {
-     "t": "In Großvaters Büro steht ein Tresor. Drei Generationen haben etwas hineingelegt und weder der Familie noch den Partnern ein Wort gesagt. Im Testament steht ein Satz: „Niemandem zeigen.“ Die Nummer kennst nur du.",
+     "t": "In Großvaters Büro steht ein Tresor. Drei Generationen haben das Beste von allem, was sie verdient hatten, hineingelegt und kein Wort davon gesagt. Im Testament steht ein Satz: „Niemandem zeigen.“ Die Nummer kennst nur du.",
      "q": "Wofür öffnest du ihn?",
      "o": [
       {
