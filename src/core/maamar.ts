@@ -1,7 +1,6 @@
 /**
- * «Маамар — глава в день» (src/maamarim): день курса ↔ дата, текст и слайды дня, «Я прочитал(а)».
- * День — учебный (без Шабата, праздников и 9 ава — restDays.ts), считается от `start` маамара; все дни открыты сразу —
- * «сегодняшний» только подсказывает, где идёт общий план (до начала — день 1).
+ * «Маамар — глава в день» (src/maamarim): текст и слайды дня, «Я прочитал(а)», с какого дня продолжать.
+ * Дни — по номерам, без дат: все открыты сразу, каждый учит в своём темпе.
  * Текст дня — public/maamarim/<id>/text/<NN>.json: `sections` — иврит; у вступления проекта — `i18n` (ru / en / de).
  * Перевод текста дня — public/maamarim/<id>/tr/<язык>/<NN>.json: абзацы перевода по тем же частям (`n`), что у текста;
  * как его показать — рядом с ивритом, вместо него или не показывать — выбирает читатель (`niflaot:maamar-view`, только на устройстве).
@@ -12,7 +11,6 @@ import { useCallback, useEffect, useState } from 'react';
 import { root } from './tanakh';
 import { markStudied } from './habit';
 import { earn } from './coins';
-import { addDays, restReason } from './restDays';
 import type { Slide } from './rambam';
 import { dayFile, type Maamar, type MaamarLang } from '../maamarim';
 
@@ -93,22 +91,11 @@ export function saveMaamarView(v: MaamarView) {
 /** папка картинок слайдов дня в R2 (rambam-slides/<она>/ в git) */
 export const slidesDir = (id: string, day: number, lang: MaamarLang = 'ru') => `maamar-${id}-${dayFile(day)}${lang === 'ru' ? '' : `-${lang}`}`;
 
-export const isStudyDay = (iso: string) => !restReason(iso);
-
-/** дата дня n (с 1) */
-export function dateOfDay(m: Maamar, n: number): string {
-  let d = m.start;
-  for (let k = 0; ; d = addDays(d, 1)) if (isStudyDay(d) && ++k === n) return d;
-}
-/** день плана на эту дату: в день отдыха — ближайший следующий учебный; до начала — 1; после конца — последний */
-export function dayOn(m: Maamar, iso: string): number {
-  if (iso < m.start) return 1;
-  let d = iso;
-  while (!isStudyDay(d)) d = addDays(d, 1);
-  let n = 0;
-  for (let x = m.start; x <= d && n < m.days.length; x = addDays(x, 1)) if (isStudyDay(x)) n++;
-  return Math.max(1, n);
-}
+/**
+ * Первый из дней без отметки — с него и продолжают; отмечены все — 1. Дат у дней нет: каждый учит в своём темпе
+ * (владелец, 27.12.2026: «убери даты… просто по дням»). Одинаково у страницы маамара и у игры к нему.
+ */
+export const firstOpen = (days: number[], isDone: (n: number) => boolean): number => days.find((n) => !isDone(n)) ?? days[0] ?? 1;
 
 export const MAAMAR_DONE_KEY = 'niflaot:maamar-done';
 const DONE_EVENT = 'niflaot:maamar-done';

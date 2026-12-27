@@ -640,7 +640,7 @@ const he: Partial<Messages> = {
   'maamar.dayOf': "יום {n} מתוך {m}",
   'maamar.dayShort': "יום {n}",
   'maamar.nextDay': "הלאה — יום {n}",
-  'maamar.toToday': "ליום שלפי התכנית",
+  'maamar.goOn': "להמשיך: יום {n}",
   'maamar.kind.intro': "פתיחה",
   'maamar.kind.ryz': "מאמר הרבי הריי״צ, ה׳שי״ת",
   'maamar.kind.rebbe': "מאמר הרבי, סעיף {n}",

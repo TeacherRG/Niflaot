@@ -411,7 +411,7 @@ const uk: Partial<Messages> = {
   'maamar.dayOf': "День {n} з {m}",
   'maamar.dayShort': "день {n}",
   'maamar.nextDay': "Далі — день {n}",
-  'maamar.toToday': "До дня за планом",
+  'maamar.goOn': "Читати далі: день {n}",
   'maamar.kind.intro': "Вступ",
   'maamar.kind.ryz': "Маамар Ребе Раяца, 5710",
   'maamar.kind.rebbe': "Маамар Ребе, розділ {n}",

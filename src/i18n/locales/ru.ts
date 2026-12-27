@@ -383,7 +383,7 @@ const ru = {
   'maamar.dayOf': "День {n} из {m}",
   'maamar.dayShort': "день {n}",
   'maamar.nextDay': "Дальше — день {n}",
-  'maamar.toToday': "К дню по плану",
+  'maamar.goOn': "Читать дальше: день {n}",
   'maamar.kind.intro': "Вступление",
   'maamar.kind.ryz': "Маамар Ребе Раяца, 5710",
   'maamar.kind.rebbe': "Маамар Ребе, глава {n}",
