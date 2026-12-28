@@ -1,3 +1,6 @@
+import '@fontsource/literata/400.css';
+import '@fontsource/literata/400-italic.css';
+import '@fontsource/literata/700.css';
 import { useEffect, useState } from 'react';
 import { useI18n, uiLang } from '../i18n';
 import { TopBar } from './TopBar';
@@ -142,8 +145,24 @@ function StoriesList({ x }: { x: StoriesIndex }) {
   );
 }
 
-/** `#/stories/<n>` — рассказ: текст, «Чему учит», «Подумайте», «Я прочитал(а)», само место в Танахе, следующий рассказ. */
-function StoryView({ n, x }: { n: number; x: StoriesIndex }) {
+/** Маленький орнамент: гранат между двумя веточками */
+const Ornament = () => (
+  <svg className="sto-orn" viewBox="0 0 200 28" aria-hidden="true">
+    <path d="M4 14h62M134 14h62" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    <path d="M66 14q8-9 16-3-6 8-16 3zM134 14q-8-9-16-3 6 8 16 3z" fill="currentColor" opacity=".55" />
+    <circle cx="100" cy="16" r="9" fill="currentColor" />
+    <path d="M95 8l-1.5-6 4 3 2.5-4 2.5 4 4-3L105 8z" fill="currentColor" />
+    <g className="sto-seeds"><circle cx="97" cy="15" r="1.4" /><circle cx="103" cy="15" r="1.4" /><circle cx="100" cy="19.5" r="1.4" /></g>
+  </svg>
+);
+
+/**
+ * `#/stories/<n>[/<страница>]` — рассказ книжкой, а не одним длинным листом (владелец, 28.12.2026: «должен быть френдли для
+ * ребёнка… содержание… немножко орнаментов»): 0 — обложка (вступление и «Содержание»), 1…N — по главе на странице, последняя —
+ * «Чему учит», «Подумайте», «Я прочитал(а)» и следующий рассказ. Все страницы стоят в документе (`hidden`): голос находит своё
+ * место и сам перелистывает, печать выводит весь рассказ.
+ */
+function StoryView({ n, x, page }: { n: number; x: StoriesIndex; page: number }) {
   const { t, locale } = useI18n();
   const lang = storyLang(locale);
   const [s, setS] = useState<Story | null | undefined>(undefined);
@@ -173,11 +192,41 @@ function StoryView({ n, x }: { n: number; x: StoriesIndex }) {
     });
     return () => setOtherPage(null);
   }, [s]);
+  const back = (
+    <a className="sto-back no-print" href="#/stories">
+      ← {t('stories.all')}
+    </a>
+  );
+  if (!s)
+    return (
+      <article className="sto-one" lang={lang}>
+        {back}
+        <h1>{meta.t}</h1>
+        <p className="tk-note">{t(s === undefined ? 'tanakh.loading' : 'stories.fail')}</p>
+      </article>
+    );
   const on = isRead(done, n);
-  const end = s ? partStart(s, s.parts.length) : 0;
-  const ask = s ? end + 1 + s.lesson.split('\n').length : 0;
   const first = meta.r[0];
-  const step = (m: StoryMeta | undefined, dir: 'prev' | 'next') =>
+  const last = s.parts.length + 1;
+  const at = Math.min(page, last);
+  const end = partStart(s, s.parts.length);
+  const ask = end + 1 + s.lesson.split('\n').length;
+  const to = (i: number) => `#/stories/${n}${i ? `/${i}` : ''}`;
+  const name = (i: number) => (i === last ? t('stories.lesson') : s.parts[i - 1].h || t('stories.opening'));
+  /** страница, на которой стоит звучащий абзац */
+  const pageOf = (key: string) => {
+    const i = Number(key.split('|')[1]);
+    if (i === 0) return 0;
+    if (i >= end) return last;
+    let q = 1;
+    while (q < s.parts.length && i >= partStart(s, q)) q++;
+    return q;
+  };
+  const turn = (key: string) => {
+    const q = pageOf(key);
+    if (q !== at) location.replace(to(q));
+  };
+  const other = (m: StoryMeta | undefined, dir: 'prev' | 'next') =>
     m ? (
       <a className={dir} href={`#/stories/${m.n}`}>
         <small>{dir === 'prev' ? `← ${t('stories.prev')}` : `${t('stories.next')} →`}</small>
@@ -186,73 +235,116 @@ function StoryView({ n, x }: { n: number; x: StoriesIndex }) {
     ) : (
       <span />
     );
+  const foot = (i: number) => (
+    <nav className="sto-turn no-print" aria-label={t('stories.contents')}>
+      <a className="btn ghost" href={to(i - 1)}>
+        ← {t(i === 1 ? 'stories.contents' : 'stories.back')}
+      </a>
+      {i < last && (
+        <a className="btn" href={to(i + 1)}>
+          {t('stories.on')} →
+        </a>
+      )}
+    </nav>
+  );
   return (
     <article className="sto-one" lang={lang}>
-      <a className="sto-back no-print" href="#/stories">
-        ← {t('stories.all')}
-      </a>
-      <header className="tk-head">
+      {back}
+      {at > 0 && (
+        <header className="sto-run no-print">
+          <a href={to(0)}>{meta.t}</a>
+          <ol aria-label={t('stories.contents')}>
+            {Array.from({ length: last }, (_, i) => (
+              <li key={i}>
+                <a href={to(i + 1)} className={i + 1 < at ? 'was' : undefined} aria-current={i + 1 === at ? 'page' : undefined} title={name(i + 1)} aria-label={name(i + 1)}>
+                  {i + 1 === last ? '✦' : i + 1}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </header>
+      )}
+      {/* голос читает весь рассказ, звучащее слово светится, страницы перелистываются сами (src/core/storyNarration.ts) */}
+      <div className={at ? 'sto-voice in' : 'sto-voice'}>
+        <ListenBar slug={storySlug(n)} lang={lang} title={s.title} load={() => storyNarration(s, lang)} btn="stories.listen" doneKey="stories.listened" follow onRead={turn} />
+      </div>
+      <div className="sto-page sto-cover" hidden={at !== 0}>
         <p className="sto-k">
           {book?.title} · {t('stories.nOf', { n: k + 1, total: all.length })} · {t('stories.min', { n: meta.m })}
         </p>
         <h1>{meta.t}</h1>
-      </header>
-      {s === undefined ? (
-        <p className="tk-note">{t('tanakh.loading')}</p>
-      ) : s === null ? (
-        <p className="tk-note">{t('stories.fail')}</p>
-      ) : (
-        <>
-          {/* голос читает весь рассказ, звучащее слово светится (src/core/storyNarration.ts) */}
-          <ListenBar slug={storySlug(n)} lang={lang} title={s.title} load={() => storyNarration(s, lang)} btn="stories.listen" doneKey="stories.listened" follow />
-          <p className="sto-intro" data-read={storyKey(0)}>
-            {s.intro}
-          </p>
-          {s.parts.map((p, i) => (
-            <section key={i}>
-              {p.h && <h2 data-read={storyKey(partStart(s, i))}>{p.h}</h2>}
-              {p.p.map((q, j) => (
-                <p key={j} className={typeof q === 'string' ? undefined : 'sto-q'} data-read={storyKey(partStart(s, i) + (p.h ? 1 : 0) + j)}>
-                  {typeof q === 'string' ? q : q.q}
-                </p>
-              ))}
-            </section>
-          ))}
-          <section className="sto-lesson">
-            <h2 data-read={storyKey(end)}>{t('stories.lesson')}</h2>
-            {s.lesson.split('\n').map((p, i) => (
-              <p key={i} data-read={storyKey(end + 1 + i)}>
-                {p}
-              </p>
+        <Ornament />
+        <p className="sto-intro" data-read={storyKey(0)}>
+          {s.intro}
+        </p>
+        <a className="btn no-print" href={to(1)}>
+          {t('stories.start')} →
+        </a>
+        <nav className="sto-toc no-print" aria-labelledby="sto-toc">
+          <h2 id="sto-toc">{t('stories.contents')}</h2>
+          <ol>
+            {Array.from({ length: last }, (_, i) => (
+              <li key={i}>
+                <a href={to(i + 1)}>
+                  <span aria-hidden="true">{i + 1 === last ? '✦' : i + 1}</span>
+                  {name(i + 1)}
+                </a>
+              </li>
             ))}
-          </section>
-          <section className="sto-think">
-            <h2 data-read={storyKey(ask)}>{t('stories.think')}</h2>
-            <p data-read={storyKey(ask + 1)}>{s.question}</p>
-          </section>
-          <p className="sto-src">
-            {t('stories.src', { src: s.src })}{' '}
-            <a className="no-print" href={`#/verse/${first[0]}-${first[1]}-${first[2]}`}>
-              {t('stories.open')} →
-            </a>
+          </ol>
+        </nav>
+      </div>
+      {s.parts.map((p, i) => (
+        <section key={i} className="sto-page sto-ch" hidden={at !== i + 1}>
+          <p className="sto-num" aria-hidden="true">
+            {i + 1}
           </p>
-          <div className={`tk-done no-print${on ? ' on' : ''}`}>
-            <label>
-              <input type="checkbox" checked={on} onChange={(e) => mark(n, e.target.checked)} />
-              <span>{t('stories.done')}</span>
-            </label>
-          </div>
-        </>
-      )}
-      <nav className="tk-pager no-print" aria-label={t('stories.title')}>
-        {step(all[k - 1], 'prev')}
-        {step(all[k + 1], 'next')}
-      </nav>
+          {p.h && <h2 data-read={storyKey(partStart(s, i))}>{p.h}</h2>}
+          <Ornament />
+          {p.p.map((q, j) => (
+            <p key={j} className={typeof q === 'string' ? undefined : 'sto-q'} data-read={storyKey(partStart(s, i) + (p.h ? 1 : 0) + j)}>
+              {typeof q === 'string' ? q : q.q}
+            </p>
+          ))}
+          {foot(i + 1)}
+        </section>
+      ))}
+      <div className="sto-page sto-end" hidden={at !== last}>
+        <section className="sto-lesson">
+          <h2 data-read={storyKey(end)}>{t('stories.lesson')}</h2>
+          <Ornament />
+          {s.lesson.split('\n').map((p, i) => (
+            <p key={i} data-read={storyKey(end + 1 + i)}>
+              {p}
+            </p>
+          ))}
+        </section>
+        <section className="sto-think">
+          <h2 data-read={storyKey(ask)}>{t('stories.think')}</h2>
+          <p data-read={storyKey(ask + 1)}>{s.question}</p>
+        </section>
+        <div className={`tk-done no-print${on ? ' on' : ''}`}>
+          <label>
+            <input type="checkbox" checked={on} onChange={(e) => mark(n, e.target.checked)} />
+            <span>{t('stories.done')}</span>
+          </label>
+        </div>
+        <p className="sto-src">
+          {t('stories.src', { src: s.src })}{' '}
+          <a className="no-print" href={`#/verse/${first[0]}-${first[1]}-${first[2]}`}>
+            {t('stories.open')} →
+          </a>
+        </p>
+        <nav className="tk-pager no-print" aria-label={t('stories.title')}>
+          {other(all[k - 1], 'prev')}
+          {other(all[k + 1], 'next')}
+        </nav>
+      </div>
     </article>
   );
 }
 
-export function StoriesPage({ n }: { n?: number }) {
+export function StoriesPage({ n, page = 0 }: { n?: number; page?: number }) {
   const { t, locale } = useI18n();
   const x = useStories(locale);
   useEffect(() => {
@@ -276,7 +368,7 @@ export function StoriesPage({ n }: { n?: number }) {
           </header>
         )}
         <RuOnly />
-        {x === undefined ? <p className="tk-note">{t('tanakh.loading')}</p> : x === null ? <p className="tk-note">{t('stories.fail')}</p> : one ? <StoryView key={n} n={n!} x={x} /> : <StoriesList x={x} />}
+        {x === undefined ? <p className="tk-note">{t('tanakh.loading')}</p> : x === null ? <p className="tk-note">{t('stories.fail')}</p> : one ? <StoryView key={n} n={n!} x={x} page={page} /> : <StoriesList x={x} />}
       </main>
       <Colophon />
     </>

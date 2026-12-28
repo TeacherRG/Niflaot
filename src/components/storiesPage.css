@@ -28,19 +28,54 @@
 .sto-t{font-size:16px;line-height:1.3}
 .sto-book li small{flex:none;margin-inline-start:auto;font-size:14px;color:var(--muted)}
 .sto-back{display:inline-flex;align-items:center;min-height:44px;font-size:15px;color:var(--tchelet);text-decoration:none}
-.sto-one{max-width:680px;margin:0 auto}
-.sto-one p{font-size:18px;line-height:1.65;margin:0 0 14px}
-.sto-one .sto-k{font-size:14px;line-height:1.4;margin:0}
-.sto-one section h2{margin:28px 0 8px;font-family:var(--f-display);font-size:24px;line-height:1.2}
-.sto-one .sto-intro{font-size:18px;color:var(--muted);font-style:italic}
-.sto-one .sto-q{padding:4px 0 4px 16px;border-inline-start:3px solid var(--gold);font-weight:600}
-.sto-lesson,.sto-think{margin-top:24px;padding:16px;border-radius:14px}
-.sto-one .sto-lesson h2,.sto-one .sto-think h2{margin:0 0 6px;font-size:20px}
-.sto-lesson p:last-child,.sto-think p:last-child{margin:0}
-.sto-lesson{background:var(--gold-soft,var(--surface));border:1px solid var(--line)}
-.sto-think{background:var(--tchelet-soft)}
-.sto-one .sto-src{margin-top:20px;font-size:14px;line-height:1.5;color:var(--muted)}
+/* рассказ — книжкой: обложка с содержанием, по главе на странице */
+.sto-one{--c:var(--tchelet);max-width:680px;margin:0 auto}
+.sto-page{padding:20px 18px 24px;border:1px solid var(--warm-line);border-top:5px solid var(--c);border-radius:20px;background:var(--surface);font-family:Literata,Georgia,serif}
+.sto-page[hidden]{display:none}
+.sto-page p{margin:0 0 16px;font-size:19px;line-height:1.7;hyphens:manual}
+.sto-page h2{margin:0;font-family:Literata,Georgia,serif;font-weight:700;font-size:25px;line-height:1.25;text-align:center;text-wrap:balance}
+.sto-one h1{margin:6px 0 0;font-family:Literata,Georgia,serif;font-weight:700;font-size:clamp(28px,7.5vw,38px);line-height:1.15;text-align:center;text-wrap:balance}
+.sto-one .btn,.sto-one .sto-k,.sto-src{font-family:var(--f-body)}
+.sto-one .btn{text-decoration:none}
+.sto-one .sto-k{margin:0;font-size:14px;line-height:1.4;text-align:center}
+.sto-orn{display:block;width:170px;height:24px;margin:12px auto 16px;color:var(--c)}
+.sto-seeds{fill:var(--surface)}
+.sto-cover{--c:var(--gold);display:flex;flex-direction:column;align-items:center;background:var(--warm)}
+.sto-cover .sto-seeds{fill:var(--warm)}
+.sto-page .sto-intro{text-align:center;text-wrap:pretty}
+.sto-toc{align-self:stretch;margin-top:24px;padding-top:16px;border-top:1px dashed var(--warm-line)}
+.sto-toc h2{font-size:20px;margin-bottom:8px}
+.sto-toc ol,.sto-run ol{margin:0;padding:0;list-style:none}
+.sto-toc a{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 0;font-size:18px;line-height:1.3;color:var(--ink);text-decoration:none}
+.sto-toc a:hover{text-decoration:underline}
+.sto-toc span,.sto-num{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--c);color:var(--surface);font-family:var(--f-body);font-weight:700;font-size:17px}
+.sto-page .sto-num{width:46px;height:46px;margin:0 auto 10px;font-size:20px;line-height:1}
+/* у каждой главы свой цвет */
+.sto-toc li:nth-child(4n+1){--c:var(--tchelet)}.sto-toc li:nth-child(4n+2){--c:var(--fire)}.sto-toc li:nth-child(4n+3){--c:var(--ok)}.sto-toc li:nth-child(4n){--c:var(--gold)}
+.sto-toc li:last-child{--c:var(--gold)}
+.sto-ch:nth-of-type(4n+1){--c:var(--tchelet)}.sto-ch:nth-of-type(4n+2){--c:var(--fire)}.sto-ch:nth-of-type(4n+3){--c:var(--ok)}.sto-ch:nth-of-type(4n){--c:var(--gold)}
+.sto-ch .sto-orn+p::first-letter{float:left;margin:6px 8px 0 0;font-size:56px;line-height:.8;font-weight:700;color:var(--c)}
+.sto-page .sto-q{margin:20px 0;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--c) 10%,var(--surface));text-align:center;font-style:italic}
+.sto-q::before{content:'✦';display:block;font-style:normal;font-size:16px;line-height:1.2;color:var(--c)}
+.sto-run{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px;margin-bottom:8px}
+.sto-run>a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:15px;line-height:1.25;color:var(--ink);text-decoration:none}
+.sto-run ol{display:flex}
+.sto-run li a{display:grid;place-items:center;width:44px;height:44px;font-size:14px;font-weight:700;color:var(--muted);text-decoration:none;background:radial-gradient(circle,var(--surface) 0 14px,var(--line) 14.5px 15px,transparent 15.5px)}
+.sto-run li a.was{color:var(--ok);background:radial-gradient(circle,var(--ok-soft) 0 15px,transparent 15.5px)}
+.sto-run li a[aria-current]{color:#fff;background:radial-gradient(circle,var(--tchelet-deep) 0 16px,transparent 16.5px)}
+.sto-turn{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.sto-end{--c:var(--gold);background:var(--warm)}
+.sto-end .sto-seeds{fill:var(--warm)}
+.sto-think{margin:8px 0 16px;padding:16px;border-radius:16px;background:var(--tchelet-soft)}
+.sto-think h2{margin-bottom:6px;font-size:21px}
+.sto-think p:last-child{margin:0}
+.sto-page .sto-src{margin:16px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
 .sto-src a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--tchelet)}
-@media print{.sto-lesson,.sto-think{break-inside:avoid}.sto-one p{font-size:11.5pt;line-height:1.45}}
+.sto-end .tk-done span,.sto-end .tk-pager{font-family:var(--f-body);text-align:start}
+/* голос: кнопка — на обложке, проигрыватель — на каждой странице */
+.sto-one .listen{margin:0 0 12px}
+.sto-voice .listen:not(.on){justify-content:center}
+.sto-voice.in .listen:not(.on){display:none}
+.sto-voice .listen-go{border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+@media print{.sto-page[hidden]{display:block}.sto-page{border:0;padding:0;background:none}.sto-page p{font-size:11.5pt;line-height:1.45}.sto-lesson,.sto-think{break-inside:avoid}}
 @media (prefers-reduced-motion:reduce){.sto-book summary::after{transition:none}}
-.sto-one .listen{margin:12px 0 20px}
