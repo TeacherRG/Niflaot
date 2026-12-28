@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { ParshaChainInvite } from './ChainInvite';
 import { Html, useI18n } from '../i18n';
 import { withTerms } from '../i18n/glossary';
 import type { Lesson, LessonText, RebbeCardsData } from '../lessons/types';
@@ -166,6 +167,7 @@ export function CardsReadPage({ lesson, cards, mode: asked }: { lesson: Lesson; 
             </a>
           </section>
         )}
+        {!adults && <ParshaChainInvite parsha={lesson.parsha} />}
       </div>
       <Colophon source={text.source} />
     </>

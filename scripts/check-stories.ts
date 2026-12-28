@@ -5,6 +5,8 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { STORIES_START, STORIES_TOTAL, allStories, nextStory, stepDay, storyDay, storyDayIndex, storyOfVerses, storyOn, type StoriesIndex, type Story } from '../src/core/stories';
 import { styleErrors } from './style-rules';
+import { lessonLabel, storyLessons, storyPsalms } from '../src/core/storyLessons';
+import cycleJson from '../src/tanakh/cycle.json';
 import books from '../src/tanakh/books.json';
 
 const errors: string[] = [];
@@ -58,6 +60,14 @@ for (const b of x.books) for (const s of b.stories) if (s.r.some((r) => verses.g
 const near = (b: string, c: number, v: number) => storyOfVerses(x, [{ b, c, v }])?.n;
 if (near('joshua', 6, 10) !== 3 || near('judges', 7, 5) !== 14 || near('jonah', 2, 1) !== 84 || near('daniel', 2, 31) !== 115 || near('ezra', 8, 22) !== 117) errors.push('storyOfVerses finds another story');
 if (nextStory(all, {})?.n !== 1 || nextStory(all, { 1: 5, 7: 9 })?.n !== 8 || nextStory(all, { 1: 5, 2: -9 })?.n !== 2 || nextStory(all, { [all[all.length - 1].n]: 5 })?.n !== 1) errors.push('nextStory');
+
+// the Tanakh lessons of a story: the ready days about its place — and none of the neighbours'
+const days = (cycleJson.days as [string, number, number, number, number][]).map(([date, a, b, c, d]) => ({ date, neviim: [a, b] as [number, number], ketuvim: [c, d] as [number, number] }));
+const lessonsOf = (n: number, ready: (d: string) => boolean = () => true) => storyLessons(all.find((m) => m.n === n)!, days, ready);
+for (const m of all) if (!lessonsOf(m.n).length) errors.push(`story ${m.n}: no day of the cycle is its lesson`);
+if (lessonsOf(3).map((l) => l.date).join() !== '2026-10-21,2026-10-22,2026-10-23' || lessonLabel(lessonsOf(3)[1], 'ru') !== 'Йеґошуа 6:7–16') errors.push(`the lessons of story 3: ${lessonsOf(3).map((l) => lessonLabel(l, 'ru'))}`);
+if (lessonsOf(12)[0].date !== '2026-12-30' || lessonsOf(2).some((l) => l.date === '2026-10-21') || lessonsOf(3, () => false).length) errors.push('storyLessons: the edges of a story, the days not ready');
+if (!storyPsalms(all.find((m) => m.n === 90)!).includes(23) || storyPsalms(all[0]).length) errors.push('storyPsalms');
 
 // the story of the day: a story a study day, none skipped, over Shabbat and the holidays; after the last — the first again
 if (storyDay('2026-12-28') !== STORIES_START || storyDayIndex(STORIES_START) !== 0) errors.push('the plan does not start on its first day');

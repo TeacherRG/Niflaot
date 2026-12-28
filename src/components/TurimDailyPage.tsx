@@ -1,4 +1,6 @@
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ParshaChainInvite } from './ChainInvite';
+import { useMode } from '../core/mode';
 import { useI18n, type Locale, uiLang } from '../i18n';
 import { withTerms } from '../i18n/glossary';
 import { PARSHIOT } from '../lessons';
@@ -280,6 +282,7 @@ function Entry({ lesson, e, num, text, tr, chapter, same, gems }: { lesson: Less
  * `#/<slug>/day[/<1–6>]`, `#/turim` — «Тора с Бааль ґа-Турим» по дням: два комментария в день с воскресенья по пятницу.
  */
 export function TurimDailyPage({ lesson, n }: { lesson: Lesson; n: number }) {
+  const adults = useMode() === 'adults';
   const { t, pick, locale } = useI18n();
   const { value: text } = pick(lesson.texts);
   const today = localToday();
@@ -366,6 +369,7 @@ export function TurimDailyPage({ lesson, n }: { lesson: Lesson; n: number }) {
 
           <GemGraph facts={gems.flat()} />
           <DoneCheck lesson={lesson} n={n} today={today} />
+          {!adults && <ParshaChainInvite parsha={lesson.parsha} />}
 
           <nav className="tk-pager no-print" aria-label={title}>
             {prev ? (

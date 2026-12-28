@@ -1,4 +1,5 @@
 import { useEffect, useMemo } from 'react';
+import { ParshaChainInvite } from './ChainInvite';
 import { Html, useI18n } from '../i18n';
 import { withTerms } from '../i18n/glossary';
 import { letters } from '../core/gematria';
@@ -288,6 +289,7 @@ export function ReadPage({ lesson, at }: { lesson: Lesson; at?: number }) {
               </a>
             </section>
           )}
+          {!adults && <ParshaChainInvite parsha={lesson.parsha} />}
         </main>
       </div>
       <Colophon source={text.source} />

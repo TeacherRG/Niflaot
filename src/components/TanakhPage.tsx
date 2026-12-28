@@ -3,6 +3,7 @@ import { ListenBar } from './ListenBar';
 import { AddCourse } from './AddCourse';
 import { readKey, tanakhLang, tanakhNarration, tanakhSlug } from '../core/tanakhNarration';
 import { Fragment, useCallback, useEffect, useRef, useState, useMemo } from 'react';
+import { ChainInvite } from './ChainInvite';
 import { storiesIn, storyOfVerses, useStories } from '../core/stories';
 import { Icon, useDismiss } from './ui';
 import { useI18n, uiLang } from '../i18n';
@@ -807,6 +808,7 @@ export function TanakhPage({ section, date }: { section: Section; date?: string 
           )}
 
           {sec && <DoneCheck section={section} date={day.date} today={today} plan={plan} />}
+          {sec && mode !== 'grammar' && <ChainInvite refs={[...new Set(sec.verses.map((v) => `${v.b} ${v.c}`))].map((x) => ({ b: x.split(' ')[0], from: +x.split(' ')[1], to: +x.split(' ')[1] }))} />}
           {/* под отрывком — блоки, которые раскрываются по нажатию: граф раскрыт, остальное свёрнуто (выбор помнится) */}
           {sec && !plan.annual && mode !== 'grammar' && (
             <div className="tk-folds">
