@@ -74,42 +74,61 @@ if (storyDay('2026-12-28') !== STORIES_START || storyDayIndex(STORIES_START) !==
 if (storyDayIndex('2027-01-09') !== null || storyDay('2027-01-09') !== '2027-01-10' || stepDay('2027-01-08', 1) !== '2027-01-10' || stepDay(STORIES_START, -1) !== null) errors.push('the story of the day and Shabbat');
 for (let d: string = STORIES_START, k = 0; k < all.length + 2; k++, d = stepDay(d, 1)!) if (storyOn(all, d) !== all[k % all.length]) errors.push(`the story of ${d} is not number ${k + 1}`);
 
-/** Немецкий перевод (public/stories/de): то же число частей и абзацев, что в русском, стиль de.chabad.org; `check-stories.ts de 1-14` — только эти. */
-const only = process.argv[2] === 'de' ? (process.argv[3] ?? '1-999').split(',').flatMap((r) => { const [a, b = a] = r.split('-').map(Number); return all.filter((m) => m.n >= a && m.n <= b).map((m) => m.n); }) : null;
+/** Переводы (public/stories/de, en): то же число частей и абзацев, что в русском, стиль de.chabad.org и chabad.org; `check-stories.ts de 1-14` — только эти. */
+type Tr = 'de' | 'en';
+const oneLang = (['de', 'en'] as const).find((l) => l === process.argv[2]);
+const only = oneLang ? (process.argv[3] ?? '1-999').split(',').flatMap((r) => { const [a, b = a] = r.split('-').map(Number); return all.filter((m) => m.n >= a && m.n <= b).map((m) => m.n); }) : null;
 if (only) errors.length = 0;
-const NO_DE: [RegExp, string][] = [
+const COMMON: [RegExp, string][] = [
   [/[А-Яа-яёґҐ]/, 'a Russian letter'],
-  [/\bHerr(n|en)? (der Heerscharen|G-tt|dein G-tt)|der HERR/, 'the Name: der Ewige'],
-  [/Jesaja|Jeremia\b|Hesekiel|Ezechiel|Josua|Samuel|Salomo|Elija\b|Elias?\b|Elisa\b|Nebukadnezar|Jerusalem|Könige [12I]|Sprüche|Prediger|Klagelieder|Hiskia|Joschija\b|Zedekia|Pascha|Satan|Prophetin Debora|Gideon|Simson|Jonatan |Goliath/, 'the Hebrew form of the name (docs/TRANSLATION-GUIDE.md)'],
-  [/Stiftshütte|Bundeslade|Sühneopfer|Jünger|Kirche|Heiland|Christ|Sohn G-ttes/, 'not the Jewish wording'],
-  [/[«»"]/, 'the quotes: „…“ and ‚…‘'],
   [/ {2}|\s[,.!?;:](?!\.)|<|>|undefined|##/, 'a slip of the text'],
 ];
-const deIndex = only ? null : json<StoriesIndex>('de/index.json');
-const deTitles = new Map(deIndex ? allStories(deIndex).map((m) => [m.n, m]) : []);
-if (deIndex && JSON.stringify(allStories(deIndex).map(({ n, m, r }) => [n, m, r])) !== JSON.stringify(all.map(({ n, m, r }) => [n, m, r]))) errors.push('de/index.json: not the same stories as index.json (python3 scripts/stories-de.py)');
-for (const n of only ?? all.map((m) => m.n)) {
-  const at = `de ${n}`;
-  const ru = json<Story>(`${n}.json`);
-  let de: Story;
-  try {
-    de = json<Story>(`de/${n}.json`);
-  } catch (e) {
-    errors.push(`${at}: ${(e as Error).message.slice(0, 90)}`);
-    continue;
+const NO_TR: Record<Tr, [RegExp, string][]> = {
+  de: [
+    ...COMMON,
+    [/\bHerr(n|en)? (der Heerscharen|G-tt|dein G-tt)|der HERR/, 'the Name: der Ewige'],
+    [/Jesaja|Jeremia\b|Hesekiel|Ezechiel|Josua|Samuel|Salomo|Elija\b|Elias?\b|Elisa\b|Nebukadnezar|Jerusalem|Könige [12I]|Sprüche|Prediger|Klagelieder|Hiskia|Joschija\b|Zedekia|Pascha|Satan|Prophetin Debora|Gideon|Simson|Jonatan |Goliath/, 'the Hebrew form of the name (docs/TRANSLATION-GUIDE.md)'],
+    [/Stiftshütte|Bundeslade|Sühneopfer|Jünger|Kirche|Heiland|Christ|Sohn G-ttes/, 'not the Jewish wording'],
+    [/[«»"]/, 'the quotes: „…“ and ‚…‘'],
+  ],
+  // the names — as in the passages of the day on the English site (JPS, chabad.org): Joshua, Samuel, Elijah; of the Torah — Moshe, Avraham
+  en: [
+    ...COMMON,
+    [/\bLORD\b|\bGod\b|\bLord\b/, 'the Name: the L-rd, G-d'],
+    [/(?<!Rabbi )Yehoshua|Shmuel|Shlomo|Eliyahu|Yeshayahu|Yirmiyahu|Yechezkel|Yerushalayim|\bShaul\b|\bGaza\b|\bJesse\b|Mordecai|Phinehas|\bEsau\b|\bNoah\b|\bJoseph\b|\bSimeon\b|Balaam|\bKorah\b/, 'the spelling of the English site (Joshua, Samuel, Yishai, Mordechai, Azzah)'],
+    [/\b[Pp]salm|\bProverbs\b|Lamentations|Ecclesiastes|Passover|Hanukkah/, 'Tehillim, Mishlei, Eichah, Kohelet, Pesach, Chanukah'],
+    [/Tabernacle|\bSatan\b|Holy Spirit|Holy Ghost|\bdisciple|\bchurch|Christ|Son of G-d|\bsinners?\b|[Ss]acrific|\b[Tt]he priests?\b(?! of)/, 'not the Jewish wording'],
+    [/[«»„"']/, 'the quotes: “…”, ‘…’, ’'],
+  ],
+};
+const QUOTES: Record<Tr, [string, string]> = { de: ['„', '“'], en: ['“', '”'] };
+for (const lang of oneLang ? [oneLang] : (['de', 'en'] as const)) {
+  const trIndex = only ? null : json<StoriesIndex>(`${lang}/index.json`);
+  const titles = new Map(trIndex ? allStories(trIndex).map((m) => [m.n, m]) : []);
+  if (trIndex && JSON.stringify(allStories(trIndex).map(({ n, m, r }) => [n, m, r])) !== JSON.stringify(all.map(({ n, m, r }) => [n, m, r]))) errors.push(`${lang}/index.json: not the same stories as index.json (python3 scripts/stories-tr.py)`);
+  for (const n of only ?? all.map((m) => m.n)) {
+    const at = `${lang} ${n}`;
+    const ru = json<Story>(`${n}.json`);
+    let tr: Story;
+    try {
+      tr = json<Story>(`${lang}/${n}.json`);
+    } catch (e) {
+      errors.push(`${at}: ${(e as Error).message.slice(0, 90)}`);
+      continue;
+    }
+    if (tr.n !== n || (trIndex && titles.get(n)?.t !== tr.title)) errors.push(`${at}: the number or the title differs from the index`);
+    const shape = (s: Story) => JSON.stringify([s.lesson.split('\n').length, s.parts.map((p) => [!!p.h, p.p.map((q) => typeof q === 'string')])]);
+    if (shape(tr) !== shape(ru)) errors.push(`${at}: not the same parts and paragraphs as the Russian story`);
+    const flat = (s: Story) => [s.title, s.intro, ...s.parts.flatMap((p) => [p.h, ...p.p.map((q) => (typeof q === 'string' ? q : q.q))]), s.lesson, s.question];
+    const [a, b] = [flat(ru), flat(tr)];
+    b.forEach((p, i) => {
+      if (a[i] && (!p || (a[i].length > 80 && (p.length < a[i].length * 0.75 || p.length > a[i].length * 1.75)))) errors.push(`${at}: too short or too long: ${p.slice(0, 60)}`);
+      if (p.split(QUOTES[lang][0]).length !== p.split(QUOTES[lang][1]).length) errors.push(`${at}: ${QUOTES[lang].join('')} don't match: ${p.slice(0, 60)}`);
+      for (const [re, why] of NO_TR[lang]) if (re.test(p)) errors.push(`${at}: ${why}: ${p.match(re)![0]} — ${p.slice(Math.max(0, p.search(re) - 25), p.search(re) + 35)}`);
+      for (const e of styleErrors(lang, p)) errors.push(`${at}: ${e}: ${p.slice(0, 50)}`);
+    });
+    if (!only && !tr.src) errors.push(`${at}: no src`);
   }
-  if (de.n !== n || (deIndex && deTitles.get(n)?.t !== de.title)) errors.push(`${at}: the number or the title differs from the index`);
-  const shape = (s: Story) => JSON.stringify([s.lesson.split('\n').length, s.parts.map((p) => [!!p.h, p.p.map((q) => typeof q === 'string')])]);
-  if (shape(de) !== shape(ru)) errors.push(`${at}: not the same parts and paragraphs as the Russian story`);
-  const flat = (s: Story) => [s.title, s.intro, ...s.parts.flatMap((p) => [p.h, ...p.p.map((q) => (typeof q === 'string' ? q : q.q))]), s.lesson, s.question];
-  const [a, b] = [flat(ru), flat(de)];
-  b.forEach((p, i) => {
-    if (a[i] && (!p || (a[i].length > 80 && (p.length < a[i].length * 0.75 || p.length > a[i].length * 1.75)))) errors.push(`${at}: too short or too long: ${p.slice(0, 60)}`);
-    if (p.split('„').length !== p.split('“').length) errors.push(`${at}: „“ don't match: ${p.slice(0, 60)}`);
-    for (const [re, why] of NO_DE) if (re.test(p)) errors.push(`${at}: ${why}: ${p.match(re)![0]} — ${p.slice(Math.max(0, p.search(re) - 25), p.search(re) + 35)}`);
-    for (const e of styleErrors('de', p)) errors.push(`${at}: ${e}: ${p.slice(0, 50)}`);
-  });
-  if (!only && !de.src) errors.push(`${at}: no src`);
 }
 
 if (errors.length) {

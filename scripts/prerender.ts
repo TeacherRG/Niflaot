@@ -1908,10 +1908,10 @@ for (const lang of ['ru', 'en', 'de'] as const) {
   }
 }
 
-/* ───── «Слушать рассказ»: «Рассказы Танаха» по-русски и по-немецки (src/core/storyNarration.ts) ───── */
-for (const lang of ['ru', 'de'] as const)
+/* ───── «Слушать рассказ»: «Рассказы Танаха» по-русски, по-немецки и по-английски (src/core/storyNarration.ts) ───── */
+for (const lang of ['ru', 'de', 'en'] as const)
   for (let k = 1; k <= STORIES_TOTAL; k++) {
-    const s = JSON.parse(readFileSync(`public/stories/${lang === 'de' ? 'de/' : ''}${k}.json`, 'utf8')) as Story;
+    const s = JSON.parse(readFileSync(`public/stories/${lang === 'ru' ? '' : `${lang}/`}${k}.json`, 'utf8')) as Story;
     const n = await storyNarration(s, lang);
     writeFileSync(`${DIST}/tts/${lang}/${storySlug(k)}.json`, JSON.stringify(n));
     narrated++;

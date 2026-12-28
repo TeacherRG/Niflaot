@@ -382,7 +382,6 @@ const de: Messages = {
   'stories.tile': 'Alle Geschichten',
   'stories.more': 'Mehr zum Lesen und Spielen',
   'stories.lead': 'Alle Bücher der Propheten und Schriften in einfachen Worten — für Kinder ab 10 und die ganze Familie.',
-  'stories.ruOnly': 'Diese Geschichten gibt es bisher nur auf Russisch.',
   'stories.allRead': 'Du hast alle Geschichten gelesen!',
   'stories.stat': '{n} von {total} gelesen',
   'stories.bookN': '{n} von {total}',

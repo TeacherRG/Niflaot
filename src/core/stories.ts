@@ -1,7 +1,7 @@
 /**
  * «Рассказы Танаха» — 126 пересказов всех Пророков и Писаний для детей и семьи (владелец, 28.12.2026; 114 — из его
- * репозитория DailyTanakh, 115–126 написаны проектом), по-русски и по-немецки (перевод —
- * `de/`, владелец, 28.12.2026; `python3 scripts/stories-de.py` собирает `de/index.json`). Данные — `public/stories/`: `index.json` (книги и список: название,
+ * репозитория DailyTanakh, 115–126 написаны проектом), по-русски, по-немецки и по-английски (переводы —
+ * `de/`, `en/`, владелец, 28.12.2026; `python3 scripts/stories-tr.py` собирает их `index.json`). Данные — `public/stories/`: `index.json` (книги и список: название,
  * минуты, места в Танахе) и `<n>.json` (сам рассказ). Правят прямо эти файлы; проверка — scripts/check-stories.ts.
  *
  * Номер рассказа `n` — постоянный (адрес, отметка), порядок чтения — порядок в `index.json`.
@@ -48,24 +48,23 @@ export interface Story {
   src: string;
 }
 
-/** рассказы есть по-русски (и на украинском сайте — его содержание русское) и по-немецки */
-export const storiesIn = (locale: string) => locale === 'ru' || locale === 'de';
-/** на каком языке показывать: нет перевода — русский */
-export const storyLang = (locale: string): 'ru' | 'de' => (locale === 'de' ? 'de' : 'ru');
-const dir = (lang: 'ru' | 'de') => (lang === 'de' ? 'stories/de/' : 'stories/');
+/** рассказы есть на всех языках содержания: по-русски (и на украинском сайте), по-немецки и по-английски (и на ивритском) */
+export type StoryLang = 'ru' | 'de' | 'en';
+export const storyLang = (locale: string): StoryLang => (locale === 'de' || locale === 'en' ? locale : 'ru');
+const dir = (lang: StoryLang) => (lang === 'ru' ? 'stories/' : `stories/${lang}/`);
 
 const get = <T,>(path: string): Promise<T | null> =>
   fetch(root() + path).then(
     (r) => (r.ok ? r.json().catch(() => null) : null),
     () => null,
   );
-const index: { ru?: Promise<StoriesIndex | null>; de?: Promise<StoriesIndex | null> } = {};
-export const loadStories = (lang: 'ru' | 'de') =>
+const index: Partial<Record<StoryLang, Promise<StoriesIndex | null>>> = {};
+export const loadStories = (lang: StoryLang) =>
   (index[lang] ??= get<StoriesIndex>(`${dir(lang)}index.json`).then((x) => {
     if (!x) delete index[lang]; // без сети — попробуем ещё раз при следующем заходе
     return x;
   }));
-export const loadStory = (n: number, lang: 'ru' | 'de') => get<Story>(`${dir(lang)}${n}.json`);
+export const loadStory = (n: number, lang: StoryLang) => get<Story>(`${dir(lang)}${n}.json`);
 
 export const allStories = (x: StoriesIndex): StoryMeta[] => x.books.flatMap((b) => b.stories);
 

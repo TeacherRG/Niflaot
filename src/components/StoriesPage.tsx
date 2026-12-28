@@ -13,7 +13,7 @@ import { partStart, storyKey, storyNarration, storySlug } from '../core/storyNar
 import { civilDate, jewishDate } from '../core/hebrewDate';
 import { localToday } from '../core/tanakh';
 import { setOtherPage } from '../core/assistant';
-import { STORIES_START, allStories, isRead, loadStory, nextStory, stepDay, storiesIn, storyLang, storyDay, storyOn, useStories, useStoriesDone, type StoriesIndex, type Story, type StoryBook, type StoryMeta } from '../core/stories';
+import { STORIES_START, allStories, isRead, loadStory, nextStory, stepDay, storyLang, storyDay, storyOn, useStories, useStoriesDone, type StoriesIndex, type Story, type StoryBook, type StoryMeta } from '../core/stories';
 import { hasBook, lessonLabel, lessonVerse, storyLessons, storyPsalms } from '../core/storyLessons';
 import { CYCLE, readingPlan } from '../core/tanakh';
 import { useCourses } from '../core/courses';
@@ -22,12 +22,6 @@ import { useDoneStore } from '../core/tanakhDone';
 import { isDone } from '../core/academy';
 import { quizReady } from '../core/quiz';
 import './storiesPage.css';
-
-/** «Рассказы пока только по-русски и по-немецки» — на английском и ивритском сайте (показаны русские) */
-function RuOnly() {
-  const { t, locale } = useI18n();
-  return storiesIn(locale) ? null : <p className="tk-note">{t('stories.ruOnly')}</p>;
-}
 
 const shortDate = (iso: string, locale: string) =>
   new Intl.DateTimeFormat(uiLang(locale), { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`));
@@ -265,7 +259,7 @@ function StoryView({ n, x, page }: { n: number; x: StoriesIndex; page: number })
     if (!s) return;
     setOtherPage({
       kind: 'hemshech',
-      context: () => `Page: a story for children and families, retelling the Tanakh (${s.src}), in ${lang === 'de' ? 'German' : 'Russian'} — "${s.title}".\n\n${s.parts.map((p) => `${p.h}\n${p.p.map((q) => (typeof q === 'string' ? q : q.q)).join('\n')}`).join('\n\n')}`,
+      context: () => `Page: a story for children and families, retelling the Tanakh (${s.src}), in ${{ ru: 'Russian', de: 'German', en: 'English' }[lang]} — "${s.title}".\n\n${s.parts.map((p) => `${p.h}\n${p.p.map((q) => (typeof q === 'string' ? q : q.q)).join('\n')}`).join('\n\n')}`,
     });
     return () => setOtherPage(null);
   }, [s]);
@@ -448,10 +442,9 @@ export function StoriesPage({ n, page = 0 }: { n?: number; page?: number }) {
               </span>
             </h1>
             <p className="sto-lead">{t('stories.lead')}</p>
-            {storiesIn(locale) && <AddCourse course="stories" />}
+            <AddCourse course="stories" />
           </header>
         )}
-        <RuOnly />
         {x === undefined ? <p className="tk-note">{t('tanakh.loading')}</p> : x === null ? <p className="tk-note">{t('stories.fail')}</p> : one ? <StoryView key={n} n={n!} x={x} page={page} /> : <StoriesList x={x} />}
       </main>
       <Colophon />
