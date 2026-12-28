@@ -67,6 +67,8 @@ import { civilDate, hebrewNumber } from '../src/core/hebrewDate';
 import { CHAPTERS, dailyPortion, stripTaamim, weekdayPortion } from '../src/core/reading';
 import { HEMSHECH, allPassages, passageDate } from '../src/core/hemshech';
 import { hemshechNarration, hemshechSlug } from '../src/core/hemshechNarration';
+import { storyNarration, storySlug } from '../src/core/storyNarration';
+import { STORIES_TOTAL, type Story } from '../src/core/stories';
 import { aliyahItems, chumashSlug, hebrewGroups, textHebrew, textSlug, textTranslation } from '../src/core/readingNarration';
 import { READING_TEXTS } from '../src/core/readingTexts';
 import { PARSHA_COUNT, parshaInfo } from '../src/core/chumash';
@@ -1905,6 +1907,15 @@ for (const lang of ['ru', 'en', 'de'] as const) {
     narrated++;
   }
 }
+
+/* ───── «Слушать рассказ»: «Рассказы Танаха» по-русски и по-немецки (src/core/storyNarration.ts) ───── */
+for (const lang of ['ru', 'de'] as const)
+  for (let k = 1; k <= STORIES_TOTAL; k++) {
+    const s = JSON.parse(readFileSync(`public/stories/${lang === 'de' ? 'de/' : ''}${k}.json`, 'utf8')) as Story;
+    const n = await storyNarration(s, lang);
+    writeFileSync(`${DIST}/tts/${lang}/${storySlug(k)}.json`, JSON.stringify(n));
+    narrated++;
+  }
 
 /* ───── «Слушать» «Святого чтения» без записи чтеца: «Основы веры», «Письмо Рамбана», Хумаш (src/core/readingNarration.ts) ───── */
 mkdirSync(`${DIST}/tts/he`, { recursive: true });

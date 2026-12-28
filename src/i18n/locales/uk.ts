@@ -430,6 +430,8 @@ const uk: Partial<Messages> = {
   'stories.all': 'Усі оповідання',
   'stories.prev': 'Попереднє',
   'stories.next': 'Наступне оповідання',
+  'stories.listen': 'Слухати оповідання',
+  'stories.listened': 'Оповідання прослухано до кінця.',
   'stories.lesson': 'Чого вчить це оповідання',
   'stories.think': 'Подумайте',
   'stories.src': 'Переказано: {src}.',

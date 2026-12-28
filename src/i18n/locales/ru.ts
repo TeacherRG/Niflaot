@@ -402,6 +402,8 @@ const ru = {
   'stories.all': 'Все рассказы',
   'stories.prev': 'Предыдущий',
   'stories.next': 'Следующий рассказ',
+  'stories.listen': 'Слушать рассказ',
+  'stories.listened': 'Рассказ прослушан до конца.',
   'stories.lesson': 'Чему учит этот рассказ',
   'stories.think': 'Подумайте',
   'stories.src': 'Пересказано: {src}.',

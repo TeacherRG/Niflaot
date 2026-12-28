@@ -659,6 +659,8 @@ const he: Partial<Messages> = {
   'stories.all': 'כל הסיפורים',
   'stories.prev': 'הקודם',
   'stories.next': 'הסיפור הבא',
+  'stories.listen': 'להאזין לסיפור',
+  'stories.listened': 'הסיפור הושמע עד הסוף.',
   'stories.lesson': 'מה מלמד הסיפור',
   'stories.think': 'למחשבה',
   'stories.src': 'המקור: {src}.',

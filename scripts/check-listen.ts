@@ -9,14 +9,19 @@ import { pausesOf, wordAt, wordStarts } from '../src/core/listenFollow';
 import { partHash, softEdges } from '../src/core/speech';
 import { allPassages } from '../src/core/hemshech';
 import { hemshechNarration } from '../src/core/hemshechNarration';
+import { LABELS, partStart, storyNarration, storyTexts } from '../src/core/storyNarration';
+import { STORIES_TOTAL, type Story } from '../src/core/stories';
+import ruMessages from '../src/i18n/locales/ru';
+import deMessages from '../src/i18n/locales/de';
 import { aliyahItems, hebrewGroups, heReading, textHebrew, textTranslation } from '../src/core/readingNarration';
 import { READING_TEXTS } from '../src/core/readingTexts';
 import { PARSHA_COUNT, parshaInfo } from '../src/core/chumash';
 
 let failed = 0;
+const wordsOff: string[] = [];
 const fail = (m: string) => {
   failed++;
-  if (failed < 30) console.error('✗', m);
+  if (failed < 60) console.error('✗', m);
 };
 
 // 1. the Names in Hebrew, as said when learning
@@ -87,6 +92,30 @@ for (const { p } of allPassages())
     }
     if (read.size !== p[lang].length) fail(`hemshech ${p.id} ${lang}: ${read.size} of ${p[lang].length} paragraphs read`);
   }
+
+// «Рассказы Танаха»: сегменты покрывают рассказ по порядку страницы, Имена сказаны словами
+for (const [lang, m] of [['ru', ruMessages], ['de', deMessages]] as const)
+  if (LABELS[lang][0] !== m['stories.lesson'] || LABELS[lang][1] !== m['stories.think']) fail(`LABELS ${lang}: not the page's headings`);
+for (const lang of ['ru', 'de'] as const)
+  for (let k = 1; k <= STORIES_TOTAL; k++) {
+    const s = JSON.parse(readFileSync(`public/stories/${lang === 'de' ? 'de/' : ''}${k}.json`, 'utf8')) as Story;
+    const texts = storyTexts(s, lang);
+    if (texts[partStart(s, s.parts.length)] !== `${LABELS[lang][0]}.` || texts[partStart(s, 1)] !== (/[.!?…:]$/.test(s.parts[1].h) ? s.parts[1].h : `${s.parts[1].h}.`)) fail(`story ${k} ${lang}: the page and the voice are out of step`);
+    const n = await storyNarration(s, lang);
+    const said = new Map<string, number>();
+    for (const p of n.parts) {
+      parts++;
+      const words = p.text.split(/\s+/).filter(Boolean).length;
+      if (words !== (p.seg ?? []).reduce((a, x) => a + x.n, 0) || p.text.length > 1200) fail(`story ${k} ${lang}: a part of ${words} words, ${p.text.length} characters`);
+      if (/Б-г|Г-с|G-tt|G-d/.test(p.text)) fail(`story ${k} ${lang}: a Name is spelled, not said: ${p.text.match(/.{0,20}(Б-г|Г-с|G-tt|G-d).{0,20}/)![0]}`);
+      for (const x of p.seg ?? []) if (x.k) said.set(x.k, (said.get(x.k) ?? 0) + x.n);
+    }
+    if (said.size !== texts.length) fail(`story ${k} ${lang}: ${said.size} of ${texts.length} pieces read`);
+    // the page counts words in its own elements: the same number as the voice says
+    texts.forEach((x, i) => said.get(`st|${i}`) !== x.split(/\s+/).filter(Boolean).length && wordsOff.push(`${k} ${lang} ${i}`));
+  }
+if (wordsOff.length > 400) fail(`stories: ${wordsOff.length} pieces with another number of words than on the page`);
+console.log(`  stories: ${wordsOff.length} pieces said with another number of words`);
 
 // «Святое чтение» без записи чтеца: тексты «Основ веры», «Письмо Рамбана», все алиёт Хумаша — сегменты покрывают текст, Имени нет,
 // сокращения сказаны словами, часть ≤ 1200

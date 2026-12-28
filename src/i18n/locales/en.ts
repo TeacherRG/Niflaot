@@ -393,6 +393,8 @@ const en: Messages = {
   'stories.all': 'All the stories',
   'stories.prev': 'Previous',
   'stories.next': 'Next story',
+  'stories.listen': 'Listen to the story',
+  'stories.listened': 'You have heard the whole story.',
   'stories.lesson': 'What this story teaches',
   'stories.think': 'Think about it',
   'stories.src': 'Retold: {src}.',

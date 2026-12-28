@@ -4,6 +4,8 @@ import { TopBar } from './TopBar';
 import { Colophon } from './Colophon';
 import { Icon } from './ui';
 import { AddCourse } from './AddCourse';
+import { ListenBar } from './ListenBar';
+import { partStart, storyKey, storyNarration, storySlug } from '../core/storyNarration';
 import { civilDate, jewishDate } from '../core/hebrewDate';
 import { localToday } from '../core/tanakh';
 import { setOtherPage } from '../core/assistant';
@@ -172,6 +174,8 @@ function StoryView({ n, x }: { n: number; x: StoriesIndex }) {
     return () => setOtherPage(null);
   }, [s]);
   const on = isRead(done, n);
+  const end = s ? partStart(s, s.parts.length) : 0;
+  const ask = s ? end + 1 + s.lesson.split('\n').length : 0;
   const first = meta.r[0];
   const step = (m: StoryMeta | undefined, dir: 'prev' | 'next') =>
     m ? (
@@ -199,22 +203,32 @@ function StoryView({ n, x }: { n: number; x: StoriesIndex }) {
         <p className="tk-note">{t('stories.fail')}</p>
       ) : (
         <>
-          <p className="sto-intro">{s.intro}</p>
+          {/* голос читает весь рассказ, звучащее слово светится (src/core/storyNarration.ts) */}
+          <ListenBar slug={storySlug(n)} lang={lang} title={s.title} load={() => storyNarration(s, lang)} btn="stories.listen" doneKey="stories.listened" follow />
+          <p className="sto-intro" data-read={storyKey(0)}>
+            {s.intro}
+          </p>
           {s.parts.map((p, i) => (
             <section key={i}>
-              {p.h && <h2>{p.h}</h2>}
-              {p.p.map((q, j) => (typeof q === 'string' ? <p key={j}>{q}</p> : <p key={j} className="sto-q">{q.q}</p>))}
+              {p.h && <h2 data-read={storyKey(partStart(s, i))}>{p.h}</h2>}
+              {p.p.map((q, j) => (
+                <p key={j} className={typeof q === 'string' ? undefined : 'sto-q'} data-read={storyKey(partStart(s, i) + (p.h ? 1 : 0) + j)}>
+                  {typeof q === 'string' ? q : q.q}
+                </p>
+              ))}
             </section>
           ))}
           <section className="sto-lesson">
-            <h2>{t('stories.lesson')}</h2>
+            <h2 data-read={storyKey(end)}>{t('stories.lesson')}</h2>
             {s.lesson.split('\n').map((p, i) => (
-              <p key={i}>{p}</p>
+              <p key={i} data-read={storyKey(end + 1 + i)}>
+                {p}
+              </p>
             ))}
           </section>
           <section className="sto-think">
-            <h2>{t('stories.think')}</h2>
-            <p>{s.question}</p>
+            <h2 data-read={storyKey(ask)}>{t('stories.think')}</h2>
+            <p data-read={storyKey(ask + 1)}>{s.question}</p>
           </section>
           <p className="sto-src">
             {t('stories.src', { src: s.src })}{' '}
