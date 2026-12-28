@@ -21,6 +21,7 @@ import { chapterOn, readRambamDone } from './rambam';
 import { readTanyaDone } from './tanya';
 import { readSoferDone } from './sofer';
 import { learnedCount } from './psukim';
+import { STORIES_TOTAL, storiesRead } from './stories';
 import { LIB_KEY, emptyStore, normStore, progressOf } from './library';
 import { JEWISH } from '../library/jewish';
 import { CH_KEY, LEVELS_GAIN, emptyStore as chEmpty, bestGain, normStore as chNorm } from './chochmaStore';
@@ -161,6 +162,11 @@ function psukim(): CourseRow {
   const done = learnedCount();
   return { id: 'psukim', done, total: 12, finished: done >= 12, href: '#/psukim' };
 }
+/** «Рассказы Танаха»: прочитано из всех (src/core/stories.ts) */
+function stories(): CourseRow {
+  const done = storiesRead();
+  return { id: 'stories', done, total: STORIES_TOTAL, finished: done >= STORIES_TOTAL, href: '#/stories' };
+}
 function tanya(): CourseRow {
   const done = Object.values(readTanyaDone()).filter((v) => v > 0).length;
   return { id: 'tanya', done, total: 355, finished: false, href: '#/tanya' };
@@ -171,6 +177,6 @@ export function myCourses(courses: Course[], choice: CourseChoice, locale: strin
   const lang = langOf(locale);
   const today = localToday();
   return courses.map((c) =>
-    c === 'neviim' || c === 'ketuvim' ? tanakh(c, choice, lang, today) : c === 'hemshech' ? hemshech(choice.pace, locale, lang, today) : c === 'lashon' ? lashon() : c === 'koelet' ? koelet() : c === 'library' ? library() : c === 'chochma' ? chochma() : c === 'rambam' ? rambam(locale, today) : c === 'tanya' ? tanya() : c === 'sofer' ? sofer() : c === 'psukim' ? psukim() : nigun(locale),
+    c === 'neviim' || c === 'ketuvim' ? tanakh(c, choice, lang, today) : c === 'hemshech' ? hemshech(choice.pace, locale, lang, today) : c === 'lashon' ? lashon() : c === 'koelet' ? koelet() : c === 'library' ? library() : c === 'chochma' ? chochma() : c === 'rambam' ? rambam(locale, today) : c === 'tanya' ? tanya() : c === 'sofer' ? sofer() : c === 'psukim' ? psukim() : c === 'stories' ? stories() : nigun(locale),
   );
 }

@@ -7,7 +7,7 @@ import { formatMinutes, totalMinutes, useStudyMinutes } from '../core/studyTime'
 
 /** the bar: of the book being read (the Prophets, the Writings — a book is a step one sees), else of the whole course */
 /** where to look at a course before adding it */
-const COURSE_HREF = { neviim: '#/neviim', ketuvim: '#/ketuvim', hemshech: '#/hemshech', tanya: '#/tanya', rambam: '#/rambam', lashon: '#/lashon', nigun: '#/nigun', koelet: '#/koelet', library: '#/books', chochma: '#/chochma', sofer: '#/sofer', psukim: '#/psukim' } as const;
+const COURSE_HREF = { neviim: '#/neviim', ketuvim: '#/ketuvim', stories: '#/stories', hemshech: '#/hemshech', tanya: '#/tanya', rambam: '#/rambam', lashon: '#/lashon', nigun: '#/nigun', koelet: '#/koelet', library: '#/books', chochma: '#/chochma', sofer: '#/sofer', psukim: '#/psukim' } as const;
 
 const pct = (r: CourseRow) => (r.book ? Math.round((r.book.done / r.book.parts) * 100) : r.total ? Math.round((r.done / r.total) * 100) : 0);
 
@@ -48,6 +48,7 @@ export function CoursesCard({ simple = false }: { simple?: boolean }) {
     if (r.id === 'lashon') return t('courses.lashonSub', { n: r.next ?? 0, xp: r.xp ?? 0, goal: r.goal ?? 0 });
     if (r.id === 'library') return r.finished ? t('courses.libraryAll') : t('courses.librarySub', { n: r.done, total: r.total, books: r.next ?? '' });
     if (r.id === 'sofer') return t('courses.soferSub', { n: r.done, total: r.total });
+    if (r.id === 'stories') return r.finished ? t('stories.allRead') : t('stories.stat', { n: r.done, total: r.total });
     if (r.id === 'psukim') return r.finished ? t('courses.psukimAll') : t('courses.psukimSub', { n: r.done, total: r.total });
     if (r.id === 'chochma') return t('courses.chochmaSub', { n: r.done, total: r.total, days: r.next ?? 0 });
     if (r.id === 'koelet') return r.finished ? t('courses.koeletAll') : r.done ? t('courses.koeletSub', { n: r.done, total: r.total }) : t('courses.koeletStart');

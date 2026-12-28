@@ -1,7 +1,11 @@
 /**
- * «Рассказы Танаха» — 114 пересказов всех Пророков и Писаний для детей и семьи (владелец, 28.12.2026; тексты — из его
- * репозитория DailyTanakh), пока только по-русски. Данные — `public/stories/`: `index.json` (книги и список: название,
+ * «Рассказы Танаха» — 126 пересказов всех Пророков и Писаний для детей и семьи (владелец, 28.12.2026; 114 — из его
+ * репозитория DailyTanakh, 115–126 написаны проектом), пока только по-русски. Данные — `public/stories/`: `index.json` (книги и список: название,
  * минуты, места в Танахе) и `<n>.json` (сам рассказ). Правят прямо эти файлы; проверка — scripts/check-stories.ts.
+ *
+ * Номер рассказа `n` — постоянный (адрес, отметка), порядок чтения — порядок в `index.json`.
+ * «Рассказ дня» (владелец, 28.12.2026: «в виде ежедневного изучения, как Танах обычный»): по рассказу в учебный день с
+ * STORIES_START (без Шабата, праздников и 9 ава — restDays.ts), после последнего — снова с первого.
  *
  * «Я прочитал(а)» — `niflaot:stories-done` = { <номер>: время, с; снятая — со знаком минус }, синхронизируется (`mergeDone`).
  */
@@ -9,6 +13,11 @@ import { useCallback, useEffect, useState } from 'react';
 import { root } from './tanakh';
 import { markStudied } from './habit';
 import { earn } from './coins';
+import { addDays, restReason } from './restDays';
+
+export const STORIES_START = '2027-01-03';
+/** сколько рассказов всего (сверяет check-stories.ts) */
+export const STORIES_TOTAL = 126;
 
 /** [книга, глава, стих, глава, стих] — место в Танахе, которое пересказывает рассказ */
 export type StoryRef = [string, number, number, number, number];
@@ -85,6 +94,35 @@ export function storyOfVerses(x: StoriesIndex, verses: { b: string; c: number | 
   return best && best.k * 2 >= verses.length ? best.s : undefined;
 }
 
+/* ───── рассказ дня ───── */
+
+const dayNo = new Map<string, number>();
+/** Который по счёту учебный день с начала (0 — первый); до начала и в день отдыха — null. */
+export function storyDayIndex(iso: string): number | null {
+  if (iso < STORIES_START || restReason(iso)) return null;
+  const known = dayNo.get(iso);
+  if (known !== undefined) return known;
+  let k = 0;
+  for (let d = STORIES_START; d <= iso; d = addDays(d, 1)) if (!restReason(d)) dayNo.set(d, k++);
+  return dayNo.get(iso) ?? null;
+}
+/** Ближайший учебный день: сам день или следующий за Шабатом / праздником; до начала — первый день. */
+export function storyDay(iso: string): string {
+  let d = iso < STORIES_START ? STORIES_START : iso;
+  while (restReason(d)) d = addDays(d, 1);
+  return d;
+}
+/** Соседний учебный день; раньше первого — null */
+export function stepDay(iso: string, dir: 1 | -1): string | null {
+  let d = addDays(iso, dir);
+  while (d >= STORIES_START && restReason(d)) d = addDays(d, dir);
+  return d < STORIES_START ? null : d;
+}
+export const storyOn = (all: StoryMeta[], iso: string): StoryMeta | undefined => {
+  const k = storyDayIndex(iso);
+  return k === null ? undefined : all[k % all.length];
+};
+
 /* ───── «Я прочитал(а)» ───── */
 
 export const STORIES_DONE_KEY = 'niflaot:stories-done';
@@ -123,8 +161,11 @@ export function useStoriesDone(): [Done, (n: number, on: boolean) => void] {
   return [s, mark];
 }
 
-/** Что читать дальше: следующий непрочитанный после последнего прочитанного, иначе первый непрочитанный; всё прочитано — undefined. */
+/** Сколько рассказов прочитано (для «Моих курсов») */
+export const storiesRead = () => Object.values(read()).filter((t) => t > 0).length;
+
+/** Что читать дальше: следующий по порядку непрочитанный после последнего прочитанного, иначе первый непрочитанный; всё прочитано — undefined. */
 export function nextStory(all: StoryMeta[], done: Done): StoryMeta | undefined {
   const last = all.filter((s) => isRead(done, s.n)).sort((a, b) => done[b.n] - done[a.n])[0];
-  return (last && all.find((s) => s.n > last.n && !isRead(done, s.n))) ?? all.find((s) => !isRead(done, s.n));
+  return (last && all.slice(all.indexOf(last) + 1).find((s) => !isRead(done, s.n))) ?? all.find((s) => !isRead(done, s.n));
 }
