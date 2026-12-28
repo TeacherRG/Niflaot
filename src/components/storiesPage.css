@@ -1,0 +1,42 @@
+/* «Рассказы Танаха» (StoriesPage.tsx) */
+.sto{padding:16px 16px 0}
+.sto-lead{margin:4px 0 0;font-size:16px;color:var(--muted)}
+.sto-k{margin:0;font-size:14px;font-weight:700;color:var(--gold)}
+.sto-next{display:grid;gap:8px;justify-items:start;padding:16px;margin:12px 0 24px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.sto-next h2{margin:0;font-family:var(--f-display);font-size:clamp(22px,4vw,28px);line-height:1.15}
+.sto-next .btn{text-decoration:none}
+.sto-bar{width:100%;height:6px;margin-top:8px;border-radius:3px;background:var(--line);overflow:hidden}
+.sto-bar i{display:block;height:100%;background:var(--gold)}
+.sto-stat{margin:0;font-size:14px;color:var(--muted)}
+.sto-sec{margin-bottom:24px}
+.sto-sec>h2{margin:0 0 4px;font-family:var(--f-display);font-size:22px}
+.sto-book{border-bottom:1px solid var(--line)}
+.sto-book summary{display:flex;align-items:center;gap:8px;min-height:48px;cursor:pointer;list-style:none}
+.sto-book summary::-webkit-details-marker{display:none}
+.sto-book summary b{font-size:17px}
+.sto-book summary small{margin-inline-start:auto;font-size:14px;color:var(--muted)}
+.sto-book summary::after{content:'▾';font-size:16px;color:var(--muted);transition:transform .15s}
+.sto-book[open] summary::after{transform:rotate(180deg)}
+.sto-book ol{margin:0 0 12px;padding:0;list-style:none}
+.sto-book li a{display:flex;align-items:center;gap:12px;min-height:48px;padding:4px 0;color:var(--ink);text-decoration:none}
+.sto-book li a:hover .sto-t{text-decoration:underline}
+.sto-n{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);font-size:14px;font-weight:700;color:var(--muted)}
+.sto-n.done{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.sto-t{font-size:16px;line-height:1.3}
+.sto-book li small{flex:none;margin-inline-start:auto;font-size:14px;color:var(--muted)}
+.sto-back{display:inline-flex;align-items:center;min-height:44px;font-size:15px;color:var(--tchelet);text-decoration:none}
+.sto-one{max-width:680px;margin:0 auto}
+.sto-one p{font-size:18px;line-height:1.65;margin:0 0 14px}
+.sto-one .sto-k{font-size:14px;line-height:1.4;margin:0}
+.sto-one section h2{margin:28px 0 8px;font-family:var(--f-display);font-size:24px;line-height:1.2}
+.sto-one .sto-intro{font-size:18px;color:var(--muted);font-style:italic}
+.sto-one .sto-q{padding:4px 0 4px 16px;border-inline-start:3px solid var(--gold);font-weight:600}
+.sto-lesson,.sto-think{margin-top:24px;padding:16px;border-radius:14px}
+.sto-one .sto-lesson h2,.sto-one .sto-think h2{margin:0 0 6px;font-size:20px}
+.sto-lesson p:last-child,.sto-think p:last-child{margin:0}
+.sto-lesson{background:var(--gold-soft,var(--surface));border:1px solid var(--line)}
+.sto-think{background:var(--tchelet-soft)}
+.sto-one .sto-src{margin-top:20px;font-size:14px;line-height:1.5;color:var(--muted)}
+.sto-src a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--tchelet)}
+@media print{.sto-lesson,.sto-think{break-inside:avoid}.sto-one p{font-size:11.5pt;line-height:1.45}}
+@media (prefers-reduced-motion:reduce){.sto-book summary::after{transition:none}}

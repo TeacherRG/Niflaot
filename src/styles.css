@@ -2169,6 +2169,10 @@ p.ln-hint .he{font-family:var(--f-he);font-size:18px;color:var(--ink)}
 
 /* «Вопросы к отрывку» — a quiz on the passage of the day */
 .tk-quiz{margin:20px 0 4px;text-align:center}
+.tk-story{display:flex;align-items:center;gap:10px;min-height:44px;margin:12px 0;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-size:15px;line-height:1.35;text-decoration:none}
+.tk-story svg{flex:none}
+.tk-story>span:last-child{margin-inline-start:auto}
+.tk-story:hover{border-color:var(--gold)}
 .tk-done{margin:24px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-align:center}
 .tk-done label{display:inline-flex;align-items:center;gap:10px;font-size:17px;font-weight:700;cursor:pointer}
 .tk-done input{width:22px;height:22px;accent-color:var(--tchelet)}

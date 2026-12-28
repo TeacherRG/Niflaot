@@ -1,3 +1,4 @@
+import { allStories, nextStory, storiesIn, useStories, useStoriesDone } from '../core/stories';
 import { Fragment, Suspense, lazy, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { isAdmin } from '../admin/github';
 import { useI18n } from '../i18n';
@@ -928,6 +929,24 @@ function PastTile({ group: g }: { group: (typeof LESSON_GROUPS)[number] }) {
   );
 }
 
+/** «Рассказы Танаха» — the next story not read yet (src/core/stories.ts); first in the row of tiles, the texts are in Russian. */
+function StoryTile() {
+  const { t } = useI18n();
+  const x = useStories();
+  const [done] = useStoriesDone();
+  const next = x && nextStory(allStories(x), done);
+  return (
+    <a className="k-tile t-gold" href={next ? `#/stories/${next.n}` : '#/stories'}>
+      <Cover he="סִפּוּרֵי תַּנַ״ךְ" />
+      <span className="k-tile-body">
+        <span className="k-tile-k">{t('stories.title')}</span>
+        <span className="k-tile-title">{next?.t ?? t('stories.tile')}</span>
+        <span className="k-tile-sub">{t('stories.menuSub')}</span>
+      </span>
+    </a>
+  );
+}
+
 /**
  * The children's and families' home (the design «Нифлаот — новая главная»): warm, with pictures. On top — the week's
  * portion and one big card: the lesson to start or continue, a real «▶ Начать» button and the path of its riddles up to
@@ -958,6 +977,7 @@ function KidsHome() {
   const nextGroup = LESSON_GROUPS.find((g) => g.id === next.parsha);
   const others = lessons.filter((l) => l !== next);
   const past = LESSON_GROUPS.filter((g) => g !== week).reverse();
+  const stories = storiesIn(locale);
   const weekName = week.name[locale as keyof typeof week.name] ?? week.name.ru;
 
   return (
@@ -1010,10 +1030,11 @@ function KidsHome() {
         </div>
 
         {/* one row of tiles: the week's other lessons, then the earlier portions (each tile says «Прошлая глава») */}
-        {others.length + past.length > 0 && (
+        {(stories || others.length + past.length > 0) && (
           <section className="k-sec" aria-labelledby="k-more">
-            <h2 id="k-more">{t(others.length ? 'home.moreWeek' : 'home.past')}</h2>
+            <h2 id="k-more">{t(stories ? 'stories.more' : others.length ? 'home.moreWeek' : 'home.past')}</h2>
             <div className="k-tiles">
+              {stories && <StoryTile />}
               {others.map((l) => (
                 <LessonTile key={l.slug} lesson={l} />
               ))}

@@ -2,7 +2,8 @@ import type { MessageKey } from '../i18n/locales/ru';
 import { ListenBar } from './ListenBar';
 import { AddCourse } from './AddCourse';
 import { readKey, tanakhLang, tanakhNarration, tanakhSlug } from '../core/tanakhNarration';
-import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useRef, useState, useMemo } from 'react';
+import { storiesIn, storyOfVerses, useStories } from '../core/stories';
 import { Icon, useDismiss } from './ui';
 import { useI18n, uiLang } from '../i18n';
 import { useMode } from '../core/mode';
@@ -643,6 +644,8 @@ export function TanakhPage({ section, date }: { section: Section; date?: string 
   const prev = cycle[index - 1];
   const next = cycle[index + 1];
   const sec = content?.[section];
+  const stories = useStories(storiesIn(locale));
+  const story = useMemo(() => (stories && sec ? storyOfVerses(stories, sec.verses) : undefined), [stories, sec]);
   // из «Моих закладок»: к стиху, когда текст дня загрузился
   useEffect(() => {
     if (!sec) return;
@@ -775,6 +778,17 @@ export function TanakhPage({ section, date }: { section: Section; date?: string 
                 }
               />
             </>
+          )}
+
+          {/* тот же отрывок простыми словами — «Рассказы Танаха» */}
+          {story && mode !== 'grammar' && (
+            <a className="tk-story no-print" href={`#/stories/${story.n}`}>
+              <Icon name="book" size={18} />
+              <span>
+                {t('stories.ofDay')} <b>«{story.t.replace(/[«»]/g, (q) => (q === '«' ? '„' : '“'))}»</b>
+              </span>
+              <span aria-hidden="true">→</span>
+            </a>
           )}
 
           {content === undefined ? (
