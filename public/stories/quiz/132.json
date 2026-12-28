@@ -4,34 +4,40 @@
   "q": {
    "ru": "Кто помог Давиду спастись через окно, когда его дом сторожили люди Шауля?",
    "en": "Who helped David escape through a window when Saul’s men were guarding his house?",
-   "de": "Wer half David, durch ein Fenster zu entkommen, als Schauls Männer sein Haus bewachten?"
+   "de": "Wer half David, durch ein Fenster zu entkommen, als Schauls Männer sein Haus bewachten?",
+   "uk": "Хто допоміг Давидові врятуватися через вікно, коли його дім стерегли люди Шауля?"
   },
   "o": [
    {
     "ru": "Михаль, его жена",
     "en": "Michal, his wife",
-    "de": "Michal, seine Frau"
+    "de": "Michal, seine Frau",
+    "uk": "Міхаль, його дружина"
    },
    {
     "ru": "Йонатан, его друг",
     "en": "Jonathan, his friend",
-    "de": "Jehonatan, sein Freund"
+    "de": "Jehonatan, sein Freund",
+    "uk": "Йонатан, його друг"
    },
    {
     "ru": "Йишай, его отец",
     "en": "Yishai, his father",
-    "de": "Jischai, sein Vater"
+    "de": "Jischai, sein Vater",
+    "uk": "Їшай, його батько"
    },
    {
     "ru": "Шмуэль, пророк",
     "en": "Samuel, the prophet",
-    "de": "Schmuel, der Prophet"
+    "de": "Schmuel, der Prophet",
+    "uk": "Шмуель, пророк"
    }
   ],
   "e": {
    "ru": "А в кровать она уложила фигуру, похожую на человека, и сказала слугам: «Он болен».",
    "en": "And in the bed she laid a figure shaped like a person and told the servants: “He is ill.”",
-   "de": "Ins Bett legte sie eine Figur, die wie ein Mensch aussah, und sagte: „Er ist krank.“"
+   "de": "Ins Bett legte sie eine Figur, die wie ein Mensch aussah, und sagte: „Er ist krank.“",
+   "uk": "А в ліжко вона поклала фігуру, схожу на людину, і сказала слугам: «Він хворий»."
   }
  },
  {
@@ -40,34 +46,40 @@
   "q": {
    "ru": "Почему язык доносчика Доэга в Теґилим сравнивают с бритвой — как объясняет Радак?",
    "en": "Why do Tehillim compare the tongue of the informer Doeg to a razor, as Radak explains?",
-   "de": "Warum vergleichen die Tehillim die Zunge des Verräters Doeg mit einem Rasiermesser, wie Radak erklärt?"
+   "de": "Warum vergleichen die Tehillim die Zunge des Verräters Doeg mit einem Rasiermesser, wie Radak erklärt?",
+   "uk": "Чому язик донощика Доеґа в Тегілім порівнюють із бритвою — як пояснює Радак?"
   },
   "o": [
    {
     "ru": "Срезать хотят чуть-чуть, а срезают много",
     "en": "You mean to cut a little, but you cut a lot",
-    "de": "Man will wenig abschneiden und schneidet viel ab"
+    "de": "Man will wenig abschneiden und schneidet viel ab",
+    "uk": "Зрізати хочуть трішечки, а зрізають багато"
    },
    {
     "ru": "Бритва красиво блестит, но быстро тупится",
     "en": "A razor shines nicely but soon goes blunt",
-    "de": "Es glänzt schön, wird aber schnell stumpf"
+    "de": "Es glänzt schön, wird aber schnell stumpf",
+    "uk": "Бритва гарно блищить, але швидко тупиться"
    },
    {
     "ru": "Бритву легко спрятать от чужих глаз",
     "en": "A razor is easy to hide from other people’s eyes",
-    "de": "Man kann es leicht vor fremden Augen verstecken"
+    "de": "Man kann es leicht vor fremden Augen verstecken",
+    "uk": "Бритву легко сховати від чужих очей"
    },
    {
     "ru": "Бритвой пользуются каждое утро",
     "en": "A razor is used every single morning",
-    "de": "Man benutzt es jeden Morgen"
+    "de": "Man benutzt es jeden Morgen",
+    "uk": "Бритвою користуються щоранку"
    }
   ],
   "e": {
    "ru": "Слов у Доэга было мало, а беда пришла в целый город коэнов.",
    "en": "Doeg used few words, but disaster came to a whole town of Kohanim.",
-   "de": "Doeg sagte nur wenige Worte, doch das Unglück traf eine ganze Stadt der Kohanim."
+   "de": "Doeg sagte nur wenige Worte, doch das Unglück traf eine ganze Stadt der Kohanim.",
+   "uk": "Слів у Доеґа було мало, а біда прийшла в ціле місто коенів."
   }
  },
  {
@@ -76,34 +88,40 @@
   "q": {
    "ru": "Кого Давид в мидраше называет настоящим силачом?",
    "en": "Whom does David call truly mighty in the Midrash?",
-   "de": "Wen nennt David im Midrasch einen wahren Helden?"
+   "de": "Wen nennt David im Midrasch einen wahren Helden?",
+   "uk": "Кого Давид у мідраші називає справжнім силачем?"
   },
   "o": [
    {
     "ru": "Того, кто удержал падающего товарища",
     "en": "One who catches a friend about to fall",
-    "de": "Den, der einen fallenden Freund festhält"
+    "de": "Den, der einen fallenden Freund festhält",
+    "uk": "Того, хто втримав товариша, що падав"
    },
    {
     "ru": "Того, кто победил в бою великана",
     "en": "One who defeats a giant in battle",
-    "de": "Den, der im Kampf einen Riesen besiegt"
+    "de": "Den, der im Kampf einen Riesen besiegt",
+    "uk": "Того, хто переміг у бою велетня"
    },
    {
     "ru": "Того, кто не боится спорить с царём",
     "en": "One who is not afraid to argue with a king",
-    "de": "Den, der sich traut, dem König zu widersprechen"
+    "de": "Den, der sich traut, dem König zu widersprechen",
+    "uk": "Того, хто не боїться сперечатися з царем"
    },
    {
     "ru": "Того, кто быстрее всех бегает по горам",
     "en": "One who runs fastest in the mountains",
-    "de": "Den, der am schnellsten durch die Berge läuft"
+    "de": "Den, der am schnellsten durch die Berge läuft",
+    "uk": "Того, хто найшвидше бігає горами"
    }
   ],
   "e": {
    "ru": "А толкнуть того, кто стоит на краю ямы, — это не сила.",
    "en": "But pushing someone who stands at the edge of a pit is not strength.",
-   "de": "Jemanden zu stoßen, der am Rand einer Grube steht, ist keine Stärke."
+   "de": "Jemanden zu stoßen, der am Rand einer Grube steht, ist keine Stärke.",
+   "uk": "А штовхнути того, хто стоїть на краю ями, — це не сила."
   }
  },
  {
@@ -111,34 +129,40 @@
   "q": {
    "ru": "Почему Шауль повернул назад, когда у горы в пустыне почти окружил Давида?",
    "en": "Why did Saul turn back when he had almost surrounded David at a mountain in the wilderness?",
-   "de": "Warum kehrte Schaul um, als er David an einem Berg in der Wüste fast umzingelt hatte?"
+   "de": "Warum kehrte Schaul um, als er David an einem Berg in der Wüste fast umzingelt hatte?",
+   "uk": "Чому Шауль повернув назад, коли біля гори в пустелі майже оточив Давида?"
   },
   "o": [
    {
     "ru": "На страну напали пелиштимляне",
     "en": "The Philistines had attacked the land",
-    "de": "Die Philister hatten das Land überfallen"
+    "de": "Die Philister hatten das Land überfallen",
+    "uk": "На країну напали пеліштимляни"
    },
    {
     "ru": "Его остановил пророк Шмуэль",
     "en": "The prophet Samuel stopped him",
-    "de": "Der Prophet Schmuel hielt ihn auf"
+    "de": "Der Prophet Schmuel hielt ihn auf",
+    "uk": "Його зупинив пророк Шмуель"
    },
    {
     "ru": "В пустыне началась песчаная буря",
     "en": "A sandstorm began in the wilderness",
-    "de": "In der Wüste begann ein Sandsturm"
+    "de": "In der Wüste begann ein Sandsturm",
+    "uk": "У пустелі почалася піщана буря"
    },
    {
     "ru": "У войска кончилась вода",
     "en": "The army had run out of water",
-    "de": "Dem Heer war das Wasser ausgegangen"
+    "de": "Dem Heer war das Wasser ausgegangen",
+    "uk": "У війська скінчилася вода"
    }
   ],
   "e": {
    "ru": "Гонец прибежал в последнюю минуту. «Вот, Б-г — помощник мне», — поёт Давид.",
    "en": "The messenger came at the last minute. “See, G-d is my helper,” David sings.",
-   "de": "Der Bote kam in letzter Minute. „Siehe, G-tt ist mir ein Helfer“, singt David."
+   "de": "Der Bote kam in letzter Minute. „Siehe, G-tt ist mir ein Helfer“, singt David.",
+   "uk": "Гінець прибіг останньої хвилини. «Ось, Б-г — помічник мені», — співає Давид."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Кто, по словам мудрецов, две первые нити в «тройной нити», спасавшей Давида?",
    "en": "According to our Sages, who are the first two strands of the “threefold cord” that saved David?",
-   "de": "Wer sind nach den Worten unserer Weisen die ersten zwei Fäden der „dreifachen Schnur“, die David rettete?"
+   "de": "Wer sind nach den Worten unserer Weisen die ersten zwei Fäden der „dreifachen Schnur“, die David rettete?",
+   "uk": "Хто, за словами мудреців, дві перші нитки в «потрійній нитці», що рятувала Давида?"
   },
   "o": [
    {
     "ru": "Михаль и Йонатан",
     "en": "Michal and Jonathan",
-    "de": "Michal und Jehonatan"
+    "de": "Michal und Jehonatan",
+    "uk": "Міхаль і Йонатан"
    },
    {
     "ru": "Авигаиль и Авнер",
     "en": "Abigail and Abner",
-    "de": "Awigajil und Awner"
+    "de": "Awigajil und Awner",
+    "uk": "Авіґаїль і Авнер"
    },
    {
     "ru": "Шмуэль и Натан",
     "en": "Samuel and Nathan",
-    "de": "Schmuel und Natan"
+    "de": "Schmuel und Natan",
+    "uk": "Шмуель і Натан"
    },
    {
     "ru": "Йоав и Авишай",
     "en": "Joab and Abishai",
-    "de": "Joaw und Awischai"
+    "de": "Joaw und Awischai",
+    "uk": "Йоав і Авішай"
    }
   ],
   "e": {
    "ru": "Оба — дети Шауля, который гнался за Давидом. А третья нить — весь народ.",
    "en": "Both were children of Saul, who was chasing David. And the third strand is the whole people.",
-   "de": "Beide waren Kinder von Schaul, der David jagte. Und der dritte Faden ist das ganze Volk."
+   "de": "Beide waren Kinder von Schaul, der David jagte. Und der dritte Faden ist das ganze Volk.",
+   "uk": "Обоє — діти Шауля, який гнався за Давидом. А третя нитка — увесь народ."
   }
  }
 ]

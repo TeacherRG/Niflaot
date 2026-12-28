@@ -14,6 +14,7 @@ import { STORIES_TOTAL, type Story } from '../src/core/stories';
 import ruMessages from '../src/i18n/locales/ru';
 import deMessages from '../src/i18n/locales/de';
 import enMessages from '../src/i18n/locales/en';
+import ukMessages from '../src/i18n/locales/uk';
 import { aliyahItems, hebrewGroups, heReading, textHebrew, textTranslation } from '../src/core/readingNarration';
 import { READING_TEXTS } from '../src/core/readingTexts';
 import { PARSHA_COUNT, parshaInfo } from '../src/core/chumash';
@@ -95,9 +96,9 @@ for (const { p } of allPassages())
   }
 
 // «Рассказы Танаха»: сегменты покрывают рассказ по порядку страницы, Имена сказаны словами
-for (const [lang, m] of [['ru', ruMessages], ['de', deMessages], ['en', enMessages]] as const)
+for (const [lang, m] of [['ru', ruMessages], ['de', deMessages], ['en', enMessages], ['uk', ukMessages]] as const)
   if (LABELS[lang][0] !== m['stories.lesson'] || LABELS[lang][1] !== m['stories.think']) fail(`LABELS ${lang}: not the page's headings`);
-for (const lang of ['ru', 'de', 'en'] as const)
+for (const lang of ['ru', 'de', 'en', 'uk'] as const)
   for (let k = 1; k <= STORIES_TOTAL; k++) {
     const s = JSON.parse(readFileSync(`public/stories/${lang === 'ru' ? '' : `${lang}/`}${k}.json`, 'utf8')) as Story;
     const texts = storyTexts(s, lang);

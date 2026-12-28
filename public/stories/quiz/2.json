@@ -4,34 +4,40 @@
   "q": {
    "ru": "Кто первым вошёл в воды Ярдена, когда Израиль переходил реку при Йеґошуа?",
    "en": "Who stepped into the waters of the Jordan first when Israel crossed the river in Joshua’s days?",
-   "de": "Wer trat als Erster ins Wasser des Jarden, als Israel unter Jehoschua den Fluss durchquerte?"
+   "de": "Wer trat als Erster ins Wasser des Jarden, als Israel unter Jehoschua den Fluss durchquerte?",
+   "uk": "Хто першим увійшов у води Ярдену, коли Ізраїль переходив річку за часів Єгошуа?"
   },
   "o": [
    {
     "ru": "Коэны с Ковчегом Завета",
     "en": "The Kohanim with the Ark of the Covenant",
-    "de": "Die Kohanim mit der Lade des Bundes"
+    "de": "Die Kohanim mit der Lade des Bundes",
+    "uk": "Коени з Ковчегом Завіту"
    },
    {
     "ru": "Разведчики, побывавшие в Йерихо",
     "en": "The spies who had been in Jericho",
-    "de": "Die Kundschafter, die in Jericho gewesen waren"
+    "de": "Die Kundschafter, die in Jericho gewesen waren",
+    "uk": "Розвідники, що побували в Єріхо"
    },
    {
     "ru": "Двенадцать глав колен с жезлами",
     "en": "The twelve heads of the tribes with their staffs",
-    "de": "Die zwölf Stammesoberhäupter mit ihren Stäben"
+    "de": "Die zwölf Stammesoberhäupter mit ihren Stäben",
+    "uk": "Дванадцять голів колін із жезлами"
    },
    {
     "ru": "Пастухи со стадами овец",
     "en": "The shepherds with their flocks of sheep",
-    "de": "Die Hirten mit ihren Schafherden"
+    "de": "Die Hirten mit ihren Schafherden",
+    "uk": "Пастухи з отарами овець"
    }
   ],
   "e": {
    "ru": "Они стояли посреди сухого русла, пока весь народ не перешёл на другой берег.",
    "en": "They stood in the middle of the dry riverbed until the whole people had crossed to the other side.",
-   "de": "Sie standen mitten im trockenen Flussbett, bis das ganze Volk am anderen Ufer war."
+   "de": "Sie standen mitten im trockenen Flussbett, bis das ganze Volk am anderen Ufer war.",
+   "uk": "Вони стояли посеред сухого русла, доки весь народ не перейшов на другий берег."
   }
  },
  {
@@ -40,34 +46,40 @@
   "q": {
    "ru": "В какой миг остановились воды Ярдена перед народом Израиля?",
    "en": "At what moment did the waters of the Jordan stop before the people of Israel?",
-   "de": "In welchem Augenblick blieb das Wasser des Jarden vor dem Volk Israel stehen?"
+   "de": "In welchem Augenblick blieb das Wasser des Jarden vor dem Volk Israel stehen?",
+   "uk": "Якої миті зупинилися води Ярдену перед народом Ізраїлю?"
   },
   "o": [
    {
     "ru": "Когда ноги коэнов коснулись воды",
     "en": "When the feet of the Kohanim touched the water",
-    "de": "Als die Füße der Kohanim das Wasser berührten"
+    "de": "Als die Füße der Kohanim das Wasser berührten",
+    "uk": "Коли ноги коенів торкнулися води"
    },
    {
     "ru": "Ночью, пока народ ещё спал в лагере",
     "en": "At night, while the people were still asleep in the camp",
-    "de": "In der Nacht, als das Volk noch im Lager schlief"
+    "de": "In der Nacht, als das Volk noch im Lager schlief",
+    "uk": "Уночі, поки народ ще спав у таборі"
    },
    {
     "ru": "Когда Йеґошуа поднял над рекой жезл Моше",
     "en": "When Joshua raised Moshe’s staff over the river",
-    "de": "Als Jehoschua Mosches Stab über den Fluss hob"
+    "de": "Als Jehoschua Mosches Stab über den Fluss hob",
+    "uk": "Коли Єгошуа підняв над річкою жезл Моше"
    },
    {
     "ru": "Когда народ семь раз обошёл лагерь",
     "en": "When the people had walked around the camp seven times",
-    "de": "Als das Volk siebenmal um das Lager gegangen war"
+    "de": "Als das Volk siebenmal um das Lager gegangen war",
+    "uk": "Коли народ сім разів обійшов табір"
    }
   ],
   "e": {
    "ru": "Сначала — шаг, потом — чудо: вода не расступилась заранее.",
    "en": "First the step, then the miracle: the water did not part ahead of time.",
-   "de": "Erst der Schritt, dann das Wunder: Das Wasser wich nicht schon vorher zur Seite."
+   "de": "Erst der Schritt, dann das Wunder: Das Wasser wich nicht schon vorher zur Seite.",
+   "uk": "Спершу — крок, потім — чудо: вода не розступилася заздалегідь."
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "Откуда взяли двенадцать камней, которые Йеґошуа поставил в Гилгале?",
    "en": "Where did the twelve stones that Joshua set up at Gilgal come from?",
-   "de": "Woher kamen die zwölf Steine, die Jehoschua in Gilgal aufstellte?"
+   "de": "Woher kamen die zwölf Steine, die Jehoschua in Gilgal aufstellte?",
+   "uk": "Звідки взяли дванадцять каменів, які Єгошуа поставив у Ґілґалі?"
   },
   "o": [
    {
     "ru": "Со дна Ярдена",
     "en": "From the bottom of the Jordan",
-    "de": "Vom Grund des Jarden"
+    "de": "Vom Grund des Jarden",
+    "uk": "Із дна Ярдену"
    },
    {
     "ru": "С горы Синай",
     "en": "From Mount Sinai",
-    "de": "Vom Berg Sinai"
+    "de": "Vom Berg Sinai",
+    "uk": "З гори Синай"
    },
    {
     "ru": "Из стен Йерихо",
     "en": "From the walls of Jericho",
-    "de": "Aus den Mauern von Jericho"
+    "de": "Aus den Mauern von Jericho",
+    "uk": "З мурів Єріхо"
    },
    {
     "ru": "С берега Солёного моря",
     "en": "From the shore of the Salt Sea",
-    "de": "Vom Ufer des Salzmeers"
+    "de": "Vom Ufer des Salzmeers",
+    "uk": "З берега Солоного моря"
    }
   ],
   "e": {
    "ru": "Их поставили, чтобы дети спросили: «Что это за камни?» — и услышали рассказ о чуде.",
    "en": "They were set up so that children would ask, “What are these stones?” and hear the story of the miracle.",
-   "de": "Sie sollten Kinder fragen lassen: „Was sind das für Steine?“ – und dann hören sie von dem Wunder."
+   "de": "Sie sollten Kinder fragen lassen: „Was sind das für Steine?“ – und dann hören sie von dem Wunder.",
+   "uk": "Їх поставили, щоб діти спитали: «Що це за камені?» — і почули розповідь про чудо."
   }
  },
  {
@@ -111,34 +129,40 @@
   "q": {
    "ru": "Почему место, где Израиль встал лагерем у Йерихо, получило имя Гилгаль?",
    "en": "Why was the place near Jericho where Israel camped given the name Gilgal?",
-   "de": "Warum bekam der Ort bei Jericho, an dem Israel lagerte, den Namen Gilgal?"
+   "de": "Warum bekam der Ort bei Jericho, an dem Israel lagerte, den Namen Gilgal?",
+   "uk": "Чому місце, де Ізраїль став табором біля Єріхо, назвали Ґілґаль?"
   },
   "o": [
    {
     "ru": "Там Всевышний снял, «откатил» с народа позор Египта",
     "en": "There the Almighty “rolled away” the shame of Egypt from the people",
-    "de": "Dort „wälzte“ der Allmächtige die Schande Ägyptens vom Volk weg"
+    "de": "Dort „wälzte“ der Allmächtige die Schande Ägyptens vom Volk weg",
+    "uk": "Там Всевишній зняв, «відкотив» із народу ганьбу Єгипту"
    },
    {
     "ru": "Там с горы скатились колёса вражеских колесниц",
     "en": "There the wheels of the enemy’s chariots rolled down the hill",
-    "de": "Dort rollten die Räder der feindlichen Wagen den Berg hinunter"
+    "de": "Dort rollten die Räder der feindlichen Wagen den Berg hinunter",
+    "uk": "Там з гори скотилися колеса ворожих колісниць"
    },
    {
     "ru": "Так звали древнего царя, который построил этот город",
     "en": "That was the name of the ancient king who built the city",
-    "de": "So hieß der alte König, der die Stadt gebaut hatte"
+    "de": "So hieß der alte König, der die Stadt gebaut hatte",
+    "uk": "Так звали давнього царя, який збудував це місто"
    },
    {
     "ru": "Там Яаков когда-то откатил камень с колодца",
     "en": "There Yaakov had once rolled the stone off the well",
-    "de": "Dort hatte Jaakow einst den Stein vom Brunnen gewälzt"
+    "de": "Dort hatte Jaakow einst den Stein vom Brunnen gewälzt",
+    "uk": "Там Яаков колись відкотив камінь від колодязя"
    }
   ],
   "e": {
    "ru": "Это сказано, когда народ исполнил заповедь брит-мила, которую не исполняли в пустыне.",
    "en": "This was said when the people fulfilled the mitzvah of brit milah, which had not been kept in the desert.",
-   "de": "Das wurde gesagt, als das Volk die Mizwa der Brit Mila erfüllte, die in der Wüste nicht erfüllt worden war."
+   "de": "Das wurde gesagt, als das Volk die Mizwa der Brit Mila erfüllte, die in der Wüste nicht erfüllt worden war.",
+   "uk": "Це сказано, коли народ виконав заповідь бріт-міла, якої не виконували в пустелі."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Что перестало падать, когда народ Израиля поел урожая своей земли?",
    "en": "What stopped falling once the people of Israel had eaten the harvest of their own land?",
-   "de": "Was fiel nicht mehr, als das Volk Israel von der Ernte seines Landes gegessen hatte?"
+   "de": "Was fiel nicht mehr, als das Volk Israel von der Ernte seines Landes gegessen hatte?",
+   "uk": "Що перестало падати, коли народ Ізраїлю поїв урожаю своєї землі?"
   },
   "o": [
    {
     "ru": "Ман, хлеб с неба",
     "en": "Manna, the bread from heaven",
-    "de": "Das Man, das Brot vom Himmel"
+    "de": "Das Man, das Brot vom Himmel",
+    "uk": "Ман, хліб із неба"
    },
    {
     "ru": "Зимний дождь",
     "en": "The winter rain",
-    "de": "Der Winterregen"
+    "de": "Der Winterregen",
+    "uk": "Зимовий дощ"
    },
    {
     "ru": "Утренняя роса",
     "en": "The morning dew",
-    "de": "Der Morgentau"
+    "de": "Der Morgentau",
+    "uk": "Ранкова роса"
    },
    {
     "ru": "Снег на Хермоне",
     "en": "The snow on Mount Hermon",
-    "de": "Der Schnee auf dem Chermon"
+    "de": "Der Schnee auf dem Chermon",
+    "uk": "Сніг на Хермоні"
    }
   ],
   "e": {
    "ru": "Сорок лет народ получал ман, а теперь стал сам пахать, сеять и жать.",
    "en": "For forty years the people had received manna; now they began to plow, sow and reap themselves.",
-   "de": "Vierzig Jahre lang bekam das Volk Man, und nun pflügte, säte und erntete es selbst."
+   "de": "Vierzig Jahre lang bekam das Volk Man, und nun pflügte, säte und erntete es selbst.",
+   "uk": "Сорок років народ отримував ман, а тепер почав сам орати, сіяти й жати."
   }
  }
 ]

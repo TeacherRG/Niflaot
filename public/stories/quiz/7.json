@@ -4,34 +4,40 @@
   "q": {
    "ru": "Какому колену вместо земельного надела сказано: «Г-сподь — их удел»?",
    "en": "Which tribe was told, instead of getting a portion of land, “The L-rd is their portion”?",
-   "de": "Welchem Stamm wurde statt eines eigenen Gebietes gesagt: „Der Ewige ist ihr Erbe“?"
+   "de": "Welchem Stamm wurde statt eines eigenen Gebietes gesagt: „Der Ewige ist ihr Erbe“?",
+   "uk": "Якому коліну замість земельного наділу сказано: «Г-сподь — їхня частка»?"
   },
   "o": [
    {
     "ru": "Колену Леви",
     "en": "The tribe of Levi",
-    "de": "Dem Stamm Levi"
+    "de": "Dem Stamm Levi",
+    "uk": "Коліну Леві"
    },
    {
     "ru": "Колену Дана",
     "en": "The tribe of Dan",
-    "de": "Dem Stamm Dan"
+    "de": "Dem Stamm Dan",
+    "uk": "Коліну Дана"
    },
    {
     "ru": "Колену Йеґуды",
     "en": "The tribe of Judah",
-    "de": "Dem Stamm Jehuda"
+    "de": "Dem Stamm Jehuda",
+    "uk": "Коліну Єгуди"
    },
    {
     "ru": "Колену Биньямина",
     "en": "The tribe of Benjamin",
-    "de": "Dem Stamm Binjamin"
+    "de": "Dem Stamm Binjamin",
+    "uk": "Коліну Біньяміна"
    }
   ],
   "e": {
    "ru": "Левиты жили среди всех колен и учили народ Торе.",
    "en": "The Levites lived among all the tribes and taught the people Torah.",
-   "de": "Die Lewiten wohnten unter allen Stämmen und lehrten das Volk die Tora."
+   "de": "Die Lewiten wohnten unter allen Stämmen und lehrten das Volk die Tora.",
+   "uk": "Левіти жили серед усіх колін і навчали народ Тори."
   }
  },
  {
@@ -39,34 +45,40 @@
   "q": {
    "ru": "Как узнали, какая часть Земли Израиля достанется каждому колену?",
    "en": "How did they find out which part of the Land of Israel each tribe would get?",
-   "de": "Wie erfuhr man, welcher Teil des Landes Israel jedem Stamm gehören soll?"
+   "de": "Wie erfuhr man, welcher Teil des Landes Israel jedem Stamm gehören soll?",
+   "uk": "Як дізналися, яка частина Землі Ізраїлю дістанеться кожному коліну?"
   },
   "o": [
    {
     "ru": "Бросили жребий",
     "en": "They cast lots",
-    "de": "Man warf das Los"
+    "de": "Man warf das Los",
+    "uk": "Кинули жереб"
    },
    {
     "ru": "Устроили состязание в силе",
     "en": "They held a contest of strength",
-    "de": "Man veranstaltete einen Wettkampf"
+    "de": "Man veranstaltete einen Wettkampf",
+    "uk": "Влаштували змагання в силі"
    },
    {
     "ru": "Спросили царя Хацора",
     "en": "They asked the king of Hazor",
-    "de": "Man fragte den König von Chazor"
+    "de": "Man fragte den König von Chazor",
+    "uk": "Спитали царя Хацора"
    },
    {
     "ru": "Решили по старшинству сыновей Яакова",
     "en": "They went by the age of Yaakov’s sons",
-    "de": "Es ging nach dem Alter der Söhne Jaakows"
+    "de": "Es ging nach dem Alter der Söhne Jaakows",
+    "uk": "Вирішили за старшинством синів Яакова"
    }
   ],
   "e": {
    "ru": "Жребий бросали перед Г-сподом: это решение не человека, а Всевышнего.",
    "en": "The lots were cast before the L-rd: it is the Almighty’s decision, not a person’s.",
-   "de": "Das Los warf man vor dem Ewigen: Hier entscheidet nicht ein Mensch, sondern der Allmächtige."
+   "de": "Das Los warf man vor dem Ewigen: Hier entscheidet nicht ein Mensch, sondern der Allmächtige.",
+   "uk": "Жереб кидали перед Г-сподом: це рішення не людини, а Всевишнього."
   }
  },
  {
@@ -74,34 +86,40 @@
   "q": {
    "ru": "Какое место попросил себе Калев в восемьдесят пять лет?",
    "en": "What place did Caleb ask for at the age of eighty-five?",
-   "de": "Welchen Ort wünschte sich Kalew mit fünfundachtzig Jahren?"
+   "de": "Welchen Ort wünschte sich Kalew mit fünfundachtzig Jahren?",
+   "uk": "Яке місце попросив собі Калев у вісімдесят п’ять років?"
   },
   "o": [
    {
     "ru": "Гору в Хевроне, где жили великаны",
     "en": "The mountain at Hebron, where giants lived",
-    "de": "Den Berg in Chewron, wo Riesen lebten"
+    "de": "Den Berg in Chewron, wo Riesen lebten",
+    "uk": "Гору в Хевроні, де жили велетні"
    },
    {
     "ru": "Тихую долину у озера Кинерет",
     "en": "A quiet valley by Lake Kinneret",
-    "de": "Ein ruhiges Tal am See Kinneret"
+    "de": "Ein ruhiges Tal am See Kinneret",
+    "uk": "Тиху долину біля озера Кінерет"
    },
    {
     "ru": "Дворец царя в Йерушалаиме",
     "en": "The king’s palace in Jerusalem",
-    "de": "Den Königspalast in Jeruschalajim"
+    "de": "Den Königspalast in Jeruschalajim",
+    "uk": "Царський палац у Єрушалаїмі"
    },
    {
     "ru": "Лес на горе Кармель",
     "en": "A forest on Mount Carmel",
-    "de": "Einen Wald auf dem Berg Karmel"
+    "de": "Einen Wald auf dem Berg Karmel",
+    "uk": "Ліс на горі Кармель"
    }
   ],
   "e": {
    "ru": "Калев сказал, что силы у него столько же, как сорок пять лет назад, — и изгнал великанов.",
    "en": "Caleb said he was as strong as forty-five years before, and he drove the giants out.",
-   "de": "Kalew sagte, er sei noch so stark wie vor fünfundvierzig Jahren, und vertrieb die Riesen."
+   "de": "Kalew sagte, er sei noch so stark wie vor fünfundvierzig Jahren, und vertrieb die Riesen.",
+   "uk": "Калев сказав, що має стільки ж сили, як сорок п’ять років тому, — і вигнав велетнів."
   }
  },
  {
@@ -110,34 +128,40 @@
   "q": {
    "ru": "Почему дочери Цлофхада просили дать им надел в Земле Израиля?",
    "en": "Why did the daughters of Zelophehad ask for a portion in the Land of Israel?",
-   "de": "Warum baten die Töchter Zelofchads um ein Erbe im Land Israel?"
+   "de": "Warum baten die Töchter Zelofchads um ein Erbe im Land Israel?",
+   "uk": "Чому доньки Цлофхада просили дати їм наділ у Землі Ізраїлю?"
   },
   "o": [
    {
-    "ru": "Братья отняли у них дом",
-    "en": "Their brothers had taken their house away",
-    "de": "Ihre Brüder hatten ihnen das Haus weggenommen"
-   },
-   {
     "ru": "У их отца не было сыновей",
     "en": "Their father had no sons",
-    "de": "Ihr Vater hatte keine Söhne"
+    "de": "Ihr Vater hatte keine Söhne",
+    "uk": "Їхній батько не мав синів"
+   },
+   {
+    "ru": "Братья отняли у них дом",
+    "en": "Their brothers had taken their house away",
+    "de": "Ihre Brüder hatten ihnen das Haus weggenommen",
+    "uk": "Брати відібрали в них дім"
    },
    {
     "ru": "Их отец был вождём колена",
     "en": "Their father was the head of the tribe",
-    "de": "Ihr Vater war das Oberhaupt des Stammes"
+    "de": "Ihr Vater war das Oberhaupt des Stammes",
+    "uk": "Їхній батько був вождем коліна"
    },
    {
     "ru": "Они помогли взять Йерихо",
     "en": "They had helped to capture Jericho",
-    "de": "Sie hatten geholfen, Jericho zu erobern"
+    "de": "Sie hatten geholfen, Jericho zu erobern",
+    "uk": "Вони допомогли здобути Єріхо"
    }
   ],
   "e": {
    "ru": "Они хотели, чтобы имя отца не исчезло, и Всевышний ответил: они говорят верно.",
    "en": "They did not want their father’s name to disappear, and the Almighty answered: they are right.",
-   "de": "Der Name ihres Vaters sollte nicht verschwinden, und der Allmächtige antwortete: Sie haben recht."
+   "de": "Der Name ihres Vaters sollte nicht verschwinden, und der Allmächtige antwortete: Sie haben recht.",
+   "uk": "Вони хотіли, щоб ім’я батька не зникло, і Всевишній відповів: вони кажуть слушно."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Что Йеґошуа ответил сынам Йосефа, когда им показалось мало земли?",
    "en": "What did Joshua answer the sons of Yosef when they thought their land was too small?",
-   "de": "Was antwortete Jehoschua den Söhnen Josefs, als ihnen ihr Land zu klein war?"
+   "de": "Was antwortete Jehoschua den Söhnen Josefs, als ihnen ihr Land zu klein war?",
+   "uk": "Що Єгошуа відповів синам Йосефа, коли їм здалося замало землі?"
   },
   "o": [
    {
     "ru": "Поднимитесь в лес и расчистите себе место",
     "en": "Go up to the forest and clear a place for yourselves",
-    "de": "Geht hinauf in den Wald und rodet euch Platz"
+    "de": "Geht hinauf in den Wald und rodet euch Platz",
+    "uk": "Підніміться в ліс і розчистіть собі місце"
    },
    {
     "ru": "Возьмите себе города левитов",
     "en": "Take the cities of the Levites for yourselves",
-    "de": "Nehmt euch die Städte der Lewiten"
+    "de": "Nehmt euch die Städte der Lewiten",
+    "uk": "Візьміть собі міста левітів"
    },
    {
     "ru": "Вернитесь за Ярден, там для вас просторнее",
     "en": "Go back across the Jordan, there is much more room for you there",
-    "de": "Kehrt über den Jarden zurück, dort habt ihr mehr Platz"
+    "de": "Kehrt über den Jarden zurück, dort habt ihr mehr Platz",
+    "uk": "Поверніться за Ярден, там для вас просторіше"
    },
    {
     "ru": "Ждите, пока жребий бросят ещё раз",
     "en": "Wait until the lots are cast again",
-    "de": "Wartet, bis das Los noch einmal geworfen wird"
+    "de": "Wartet, bis das Los noch einmal geworfen wird",
+    "uk": "Чекайте, поки жереб кинуть ще раз"
    }
   ],
   "e": {
    "ru": "Йеґошуа и сам был из колена Эфраима, сына Йосефа, но поблажек своим не сделал.",
    "en": "Joshua himself was from the tribe of Ephraim, Yosef’s son, but he did his own people no favors.",
-   "de": "Jehoschua war selbst aus dem Stamm Efrajim, Josefs Sohn, aber er bevorzugte seine Leute nicht."
+   "de": "Jehoschua war selbst aus dem Stamm Efrajim, Josefs Sohn, aber er bevorzugte seine Leute nicht.",
+   "uk": "Єгошуа й сам був із коліна Ефраїма, сина Йосефа, але своїм поблажок не зробив."
   }
  }
 ]

@@ -4,34 +4,40 @@
   "q": {
    "ru": "К кому, по словам мудрецов, прибежали испуганные народы, услышав грохот у горы Синай?",
    "en": "To whom, say our Sages, did the frightened nations run when they heard the roar at Mount Sinai?",
-   "de": "Zu wem liefen nach den Worten unserer Weisen die erschrockenen Völker, als sie das Donnern am Berg Sinai hörten?"
+   "de": "Zu wem liefen nach den Worten unserer Weisen die erschrockenen Völker, als sie das Donnern am Berg Sinai hörten?",
+   "uk": "До кого, за словами мудреців, прибігли перелякані народи, почувши гуркіт біля гори Синай?"
   },
   "o": [
    {
     "ru": "К прорицателю Бильаму",
     "en": "To the seer Bilam",
-    "de": "Zum Seher Bilam"
+    "de": "Zum Seher Bilam",
+    "uk": "До віщуна Більама"
    },
    {
     "ru": "К царю Египта фараону",
     "en": "To Pharaoh, king of Egypt",
-    "de": "Zu Pharao, dem König von Ägypten"
+    "de": "Zu Pharao, dem König von Ägypten",
+    "uk": "До царя Єгипту фараона"
    },
    {
     "ru": "К первосвященнику Аґарону",
     "en": "To Aharon the High Priest",
-    "de": "Zum Hohepriester Aharon"
+    "de": "Zum Hohepriester Aharon",
+    "uk": "До великого коена Агарона"
    },
    {
     "ru": "К Йеґошуа, ученику Моше",
     "en": "To Joshua, the pupil of Moshe",
-    "de": "Zu Jehoschua, dem Schüler von Mosche"
+    "de": "Zu Jehoschua, dem Schüler von Mosche",
+    "uk": "До Єгошуа, учня Моше"
    }
   ],
   "e": {
    "ru": "Они боялись нового потопа, а Бильам ответил: Всевышний даёт Тору Своему народу.",
    "en": "They feared another Flood, but Bilam answered: the Almighty is giving the Torah to His people.",
-   "de": "Sie fürchteten eine neue Sintflut, doch Bilam antwortete: Der Allmächtige gibt Seinem Volk die Tora."
+   "de": "Sie fürchteten eine neue Sintflut, doch Bilam antwortete: Der Allmächtige gibt Seinem Volk die Tora.",
+   "uk": "Вони боялися нового потопу, а Більам відповів: Всевишній дає Тору Своєму народові."
   }
  },
  {
@@ -40,34 +46,40 @@
   "q": {
    "ru": "Почему, как объясняет Радак, голос Всевышнего у горы Синай сначала прошёл над водами?",
    "en": "Why, as Radak explains, did the voice of the Almighty at Mount Sinai first pass over the waters?",
-   "de": "Warum ging die Stimme des Allmächtigen am Berg Sinai, wie Radak erklärt, zuerst über die Wasser?"
+   "de": "Warum ging die Stimme des Allmächtigen am Berg Sinai, wie Radak erklärt, zuerst über die Wasser?",
+   "uk": "Чому, як пояснює Радак, голос Всевишнього біля гори Синай спочатку пройшов над водами?"
   },
   "o": [
    {
     "ru": "Чтобы стать слабее и Израиль мог его вынести",
     "en": "So that it would grow weaker and Israel could bear it",
-    "de": "Damit sie schwächer wurde und Israel sie ertragen konnte"
+    "de": "Damit sie schwächer wurde und Israel sie ertragen konnte",
+    "uk": "Щоб ослабнути й Ізраїль міг його витримати"
    },
    {
     "ru": "Чтобы море расступилось перед народом ещё один раз",
     "en": "So that the sea would split before the people one more time",
-    "de": "Damit sich das Meer noch einmal vor dem Volk teilte"
+    "de": "Damit sich das Meer noch einmal vor dem Volk teilte",
+    "uk": "Щоб море розступилося перед народом іще раз"
    },
    {
     "ru": "Чтобы его услышали моряки далёких стран",
     "en": "So that sailors of distant lands would hear it",
-    "de": "Damit die Seeleute ferner Länder sie hörten"
+    "de": "Damit die Seeleute ferner Länder sie hörten",
+    "uk": "Щоб його почули моряки далеких країн"
    },
    {
     "ru": "Чтобы в пустыне пошёл сильный дождь",
     "en": "So that heavy rain would fall in the desert",
-    "de": "Damit in der Wüste starker Regen fiel"
+    "de": "Damit in der Wüste starker Regen fiel",
+    "uk": "Щоб у пустелі пішов сильний дощ"
    }
   ],
   "e": {
    "ru": "Часть своей мощи голос оставил над морем, и всё равно народ испугался.",
    "en": "The voice left part of its might over the sea, and still the people were frightened.",
-   "de": "Einen Teil ihrer Macht ließ die Stimme über dem Meer, und trotzdem erschrak das Volk."
+   "de": "Einen Teil ihrer Macht ließ die Stimme über dem Meer, und trotzdem erschrak das Volk.",
+   "uk": "Частину своєї могуті голос залишив над морем, і все одно народ злякався."
   }
  },
  {
@@ -76,34 +88,40 @@
   "q": {
    "ru": "С чем рабби Ханина сравнил человека, который в молитве нагромождал всё новые похвалы Б-гу?",
    "en": "To what did Rabbi Chanina compare a man who kept piling up praises of G-d in his prayer?",
-   "de": "Womit verglich Rabbi Chanina einen Mann, der im Gebet immer neues Lob für G-tt aufzählte?"
+   "de": "Womit verglich Rabbi Chanina einen Mann, der im Gebet immer neues Lob für G-tt aufzählte?",
+   "uk": "З ким рабі Ханіна порівняв чоловіка, який у молитві нагромаджував дедалі нові хвали Б-гу?"
   },
   "o": [
    {
     "ru": "С тем, кто хвалит за серебро царя, у которого горы золота",
     "en": "To praising for silver a king who has heaps of gold",
-    "de": "Mit einem, der für Silber einen König lobt, der Berge von Gold hat"
+    "de": "Mit einem, der für Silber einen König lobt, der Berge von Gold hat",
+    "uk": "З тим, хто хвалить за срібло царя, у якого гори золота"
    },
    {
     "ru": "С гостем, который хвалит хлеб и забывает поблагодарить хозяина",
     "en": "To a guest who praises the bread but forgets to thank his host",
-    "de": "Mit einem Gast, der das Brot lobt und dem Gastgeber nicht dankt"
+    "de": "Mit einem Gast, der das Brot lobt und dem Gastgeber nicht dankt",
+    "uk": "З гостем, який хвалить хліб і забуває подякувати господареві"
    },
    {
     "ru": "С певцом, который поёт громче всех и заглушает остальной хор",
     "en": "To a singer who sings the loudest and drowns out the whole choir",
-    "de": "Mit einem Sänger, der am lautesten singt und den Chor übertönt"
+    "de": "Mit einem Sänger, der am lautesten singt und den Chor übertönt",
+    "uk": "Зі співаком, який співає найгучніше й заглушує решту хору"
    },
    {
     "ru": "С торговцем, который хвалит свой товар на рынке",
     "en": "To a merchant who praises his goods at the market",
-    "de": "Mit einem Händler, der auf dem Markt seine Ware lobt"
+    "de": "Mit einem Händler, der auf dem Markt seine Ware lobt",
+    "uk": "З торговцем, який хвалить свій крам на базарі"
    }
   ],
   "e": {
    "ru": "Похвалам Всевышнему нет конца, поэтому сказано: «Тебе безмолвие — хвала».",
    "en": "There is no end to the praises of the Almighty, so it is said: “To You, silence is praise.”",
-   "de": "Das Lob des Allmächtigen hat kein Ende, darum heißt es: „Dir ist Schweigen ein Lob.“"
+   "de": "Das Lob des Allmächtigen hat kein Ende, darum heißt es: „Dir ist Schweigen ein Lob.“",
+   "uk": "Хвалам Всевишньому немає кінця, тому сказано: «Тобі безмовність — хвала»."
   }
  },
  {
@@ -111,34 +129,40 @@
   "q": {
    "ru": "Что сделал праведник Хони, когда к концу зимы так и не пошёл дождь?",
    "en": "What did the righteous Choni do when winter was ending and no rain had fallen?",
-   "de": "Was tat der Gerechte Choni, als der Winter zu Ende ging und kein Regen gefallen war?"
+   "de": "Was tat der Gerechte Choni, als der Winter zu Ende ging und kein Regen gefallen war?",
+   "uk": "Що зробив праведник Хоні, коли до кінця зими так і не пішов дощ?"
   },
   "o": [
    {
     "ru": "Начертил на земле круг и встал в него",
     "en": "He drew a circle on the ground and stood in it",
-    "de": "Er zeichnete einen Kreis auf die Erde und stellte sich hinein"
+    "de": "Er zeichnete einen Kreis auf die Erde und stellte sich hinein",
+    "uk": "Накреслив на землі коло і став у нього"
    },
    {
     "ru": "Поднялся на гору и семь раз посмотрел на море",
     "en": "He climbed a mountain and looked at the sea seven times",
-    "de": "Er stieg auf einen Berg und blickte siebenmal auf das Meer"
+    "de": "Er stieg auf einen Berg und blickte siebenmal auf das Meer",
+    "uk": "Піднявся на гору й сім разів подивився на море"
    },
    {
     "ru": "Выкопал на поле глубокий новый колодец",
     "en": "He dug a deep new well in the field",
-    "de": "Er grub auf dem Feld einen tiefen neuen Brunnen"
+    "de": "Er grub auf dem Feld einen tiefen neuen Brunnen",
+    "uk": "Викопав у полі глибокий новий колодязь"
    },
    {
     "ru": "Ударил посохом по скале, и потекла вода",
     "en": "He struck a rock with his staff, and water flowed",
-    "de": "Er schlug mit dem Stab an einen Felsen, und Wasser floss"
+    "de": "Er schlug mit dem Stab an einen Felsen, und Wasser floss",
+    "uk": "Ударив посохом по скелі, і потекла вода"
    }
   ],
   "e": {
    "ru": "Хони сказал, что не сойдёт с места, пока Всевышний не пожалеет Своих детей.",
    "en": "Choni said he would not move from the spot until the Almighty had mercy on His children.",
-   "de": "Choni sagte, er gehe nicht weg, bis der Allmächtige Sich Seiner Kinder erbarmt."
+   "de": "Choni sagte, er gehe nicht weg, bis der Allmächtige Sich Seiner Kinder erbarmt.",
+   "uk": "Хоні сказав, що не зійде з місця, доки Всевишній не пожаліє Своїх дітей."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Сколько слов на иврите в главе Теґилим 67, если не считать заглавия?",
    "en": "How many Hebrew words are there in Tehillim 67, not counting the heading?",
-   "de": "Wie viele hebräische Wörter hat Tehillim 67 ohne die Überschrift?"
+   "de": "Wie viele hebräische Wörter hat Tehillim 67 ohne die Überschrift?",
+   "uk": "Скільки слів на івриті в главі Тегілім 67, якщо не рахувати заголовка?"
   },
   "o": [
    {
     "ru": "Сорок девять",
     "en": "Forty-nine",
-    "de": "Neunundvierzig"
+    "de": "Neunundvierzig",
+    "uk": "Сорок дев’ять"
    },
    {
     "ru": "Восемнадцать",
     "en": "Eighteen",
-    "de": "Achtzehn"
+    "de": "Achtzehn",
+    "uk": "Вісімнадцять"
    },
    {
     "ru": "Тридцать шесть",
     "en": "Thirty-six",
-    "de": "Sechsunddreißig"
+    "de": "Sechsunddreißig",
+    "uk": "Тридцять шість"
    },
    {
     "ru": "Семьдесят",
     "en": "Seventy",
-    "de": "Siebzig"
+    "de": "Siebzig",
+    "uk": "Сімдесят"
    }
   ],
   "e": {
    "ru": "Столько же дней в счёте Омера от Песаха до Шавуот, и после счёта читают эту главу.",
    "en": "That is also the number of days in the Counting of the Omer, after which this chapter is said.",
-   "de": "So viele Tage hat auch das Omer-Zählen, und danach sagt man dieses Kapitel."
+   "de": "So viele Tage hat auch das Omer-Zählen, und danach sagt man dieses Kapitel.",
+   "uk": "Стільки ж днів у лічбі Омеру від Песаху до Шавуот, і після лічби читають цю главу."
   }
  }
 ]

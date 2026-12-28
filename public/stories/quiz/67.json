@@ -4,34 +4,40 @@
   "q": {
    "ru": "Как, по словам Йешаяґу, назовут Дом Всевышнего?",
    "en": "What, in Isaiah’s words, will the House of the Almighty be called?",
-   "de": "Wie wird das Haus des Allmächtigen nach Jeschajahus Worten genannt?"
+   "de": "Wie wird das Haus des Allmächtigen nach Jeschajahus Worten genannt?",
+   "uk": "Як, за словами Єшаягу, назвуть Дім Всевишнього?"
   },
   "o": [
    {
     "ru": "Дом молитвы для всех народов",
     "en": "A house of prayer for all nations",
-    "de": "Ein Haus des Gebets für alle Völker"
+    "de": "Ein Haus des Gebets für alle Völker",
+    "uk": "Дім молитви для всіх народів"
    },
    {
     "ru": "Дом совета для всех царей",
     "en": "A house of counsel for all kings",
-    "de": "Ein Haus des Rates für alle Könige"
+    "de": "Ein Haus des Rates für alle Könige",
+    "uk": "Дім ради для всіх царів"
    },
    {
     "ru": "Дом отдыха для всех странников",
     "en": "A house of rest for all travelers",
-    "de": "Ein Haus der Ruhe für alle Wanderer"
+    "de": "Ein Haus der Ruhe für alle Wanderer",
+    "uk": "Дім відпочинку для всіх мандрівників"
    },
    {
     "ru": "Дом песни для всех левитов",
     "en": "A house of song for all the Levites",
-    "de": "Ein Haus des Liedes für alle Lewiten"
+    "de": "Ein Haus des Liedes für alle Lewiten",
+    "uk": "Дім пісні для всіх левітів"
    }
   ],
   "e": {
    "ru": "Туда придут и чужеземцы, присоединившиеся к Г-споду.",
    "en": "Foreigners who have joined the L-rd will come there, too.",
-   "de": "Dorthin kommen auch die Fremden, die sich dem Ewigen anschließen."
+   "de": "Dorthin kommen auch die Fremden, die sich dem Ewigen anschließen.",
+   "uk": "Туди прийдуть і чужоземці, які пристали до Г-спода."
   }
  },
  {
@@ -40,34 +46,40 @@
   "q": {
    "ru": "Кого Всевышний обещает привести на святую гору, по словам Йешаяґу?",
    "en": "Whom does the Almighty promise to bring to His holy mountain, in Isaiah’s words?",
-   "de": "Wen will der Allmächtige nach Jeschajahus Worten zu Seinem heiligen Berg bringen?"
+   "de": "Wen will der Allmächtige nach Jeschajahus Worten zu Seinem heiligen Berg bringen?",
+   "uk": "Кого Всевишній обіцяє привести на святу гору, за словами Єшаягу?"
   },
   "o": [
    {
     "ru": "Чужеземцев, хранящих субботу и завет",
     "en": "Foreigners who keep Shabbat and the covenant",
-    "de": "Fremde, die den Schabbat und den Bund halten"
+    "de": "Fremde, die den Schabbat und den Bund halten",
+    "uk": "Чужоземців, які бережуть Шабат і завіт"
    },
    {
     "ru": "Богачей, подаривших Храму золото",
     "en": "Rich men who gave gold to the Temple",
-    "de": "Reiche, die dem Tempel Gold geschenkt haben"
+    "de": "Reiche, die dem Tempel Gold geschenkt haben",
+    "uk": "Багатіїв, які подарували Храму золото"
    },
    {
     "ru": "Воинов, взявших больше всех городов",
     "en": "Warriors who captured the most cities",
-    "de": "Krieger, die die meisten Städte erobert haben"
+    "de": "Krieger, die die meisten Städte erobert haben",
+    "uk": "Воїнів, які здобули найбільше міст"
    },
    {
     "ru": "Царей, у которых самый знатный род",
     "en": "Kings from the noblest families",
-    "de": "Könige aus den vornehmsten Familien"
+    "de": "Könige aus den vornehmsten Familien",
+    "uk": "Царів із найзнатніших родів"
    }
   ],
   "e": {
    "ru": "Важны не происхождение и не богатство, а верность.",
    "en": "What counts is not family or wealth, but faithfulness.",
-   "de": "Es zählen nicht Herkunft und Reichtum, sondern die Treue."
+   "de": "Es zählen nicht Herkunft und Reichtum, sondern die Treue.",
+   "uk": "Важить не походження й не багатство, а вірність."
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "В какой песне мы каждую пятницу поём «Восстань, светись, ибо пришёл свет твой»?",
    "en": "In which song do we sing “Arise, shine, for your light has come” every Friday evening?",
-   "de": "In welchem Lied singen wir jeden Freitagabend „Steh auf, leuchte, denn dein Licht ist gekommen“?"
+   "de": "In welchem Lied singen wir jeden Freitagabend „Steh auf, leuchte, denn dein Licht ist gekommen“?",
+   "uk": "У якій пісні ми щоп’ятниці співаємо «Встань, засяй, бо прийшло світло твоє»?"
   },
   "o": [
    {
     "ru": "«Леха доди»",
     "en": "Lecha Dodi",
-    "de": "„Lecha Dodi“"
+    "de": "„Lecha Dodi“",
+    "uk": "«Леха доді»"
    },
    {
     "ru": "«Маоз цур»",
     "en": "Maoz Tzur",
-    "de": "„Maos Zur“"
+    "de": "„Maos Zur“",
+    "uk": "«Маоз цур»"
    },
    {
     "ru": "«Адон олам»",
     "en": "Adon Olam",
-    "de": "„Adon Olam“"
+    "de": "„Adon Olam“",
+    "uk": "«Адон олам»"
    },
    {
     "ru": "«Дайену»",
     "en": "Dayenu",
-    "de": "„Dajenu“"
+    "de": "„Dajenu“",
+    "uk": "«Даєну»"
    }
   ],
   "e": {
    "ru": "Эти слова Йешаяґу звучат, когда мы встречаем субботу.",
    "en": "These words of Isaiah are heard as we welcome Shabbat.",
-   "de": "Diese Worte Jeschajahus erklingen, wenn wir den Schabbat empfangen."
+   "de": "Diese Worte Jeschajahus erklingen, wenn wir den Schabbat empfangen.",
+   "uk": "Ці слова Єшаягу лунають, коли ми зустрічаємо Шабат."
   }
  },
  {
@@ -111,34 +129,40 @@
   "q": {
    "ru": "Что должны делать стражи на стенах Йерушалаима, по словам Йешаяґу?",
    "en": "What must the watchmen on the walls of Jerusalem do, in Isaiah’s words?",
-   "de": "Was sollen die Wächter auf den Mauern von Jeruschalajim nach Jeschajahus Worten tun?"
+   "de": "Was sollen die Wächter auf den Mauern von Jeruschalajim nach Jeschajahus Worten tun?",
+   "uk": "Що мають робити вартові на мурах Єрушалаїма, за словами Єшаягу?"
   },
   "o": [
    {
     "ru": "День и ночь молиться о городе",
     "en": "Pray for the city day and night",
-    "de": "Tag und Nacht für die Stadt beten"
+    "de": "Tag und Nacht für die Stadt beten",
+    "uk": "День і ніч молитися за місто"
    },
    {
     "ru": "Каждый вечер запирать ворота",
     "en": "Lock the gates every evening",
-    "de": "Jeden Abend die Tore zuschließen"
+    "de": "Jeden Abend die Tore zuschließen",
+    "uk": "Щовечора замикати брами"
    },
    {
     "ru": "Пересчитывать всех, кто вошёл",
     "en": "Count everyone who comes in",
-    "de": "Alle zählen, die hereinkommen"
+    "de": "Alle zählen, die hereinkommen",
+    "uk": "Перелічувати всіх, хто ввійшов"
    },
    {
     "ru": "Молча смотреть на дорогу",
     "en": "Watch the road in silence",
-    "de": "Schweigend auf die Straße schauen"
+    "de": "Schweigend auf die Straße schauen",
+    "uk": "Мовчки дивитися на дорогу"
    }
   ],
   "e": {
    "ru": "«Не давайте Ему покоя»: молиться настойчиво — не дерзость.",
    "en": "“Give Him no rest”: to pray and not give up is not rude.",
-   "de": "„Lasst Ihm keine Ruhe“: Hartnäckig zu beten ist keine Frechheit."
+   "de": "„Lasst Ihm keine Ruhe“: Hartnäckig zu beten ist keine Frechheit.",
+   "uk": "«Не давайте Йому спокою»: молитися наполегливо — не зухвальство."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "С чем народ сравнивает себя в молитве, где Всевышний — Гончар?",
    "en": "What do the people compare themselves to in the prayer that calls the Almighty the Potter?",
-   "de": "Womit vergleicht sich das Volk im Gebet, in dem der Allmächtige der Töpfer ist?"
+   "de": "Womit vergleicht sich das Volk im Gebet, in dem der Allmächtige der Töpfer ist?",
+   "uk": "З чим порівнює себе народ у молитві, де Всевишній — Гончар?"
   },
   "o": [
    {
     "ru": "С глиной",
     "en": "Clay",
-    "de": "Mit Ton"
+    "de": "Mit Ton",
+    "uk": "З глиною"
    },
    {
     "ru": "С серебром",
     "en": "Silver",
-    "de": "Mit Silber"
+    "de": "Mit Silber",
+    "uk": "Зі сріблом"
    },
    {
     "ru": "С песком",
     "en": "Sand",
-    "de": "Mit Sand"
+    "de": "Mit Sand",
+    "uk": "З піском"
    },
    {
     "ru": "С воском",
     "en": "Wax",
-    "de": "Mit Wachs"
+    "de": "Mit Wachs",
+    "uk": "З воском"
    }
   ],
   "e": {
    "ru": "Глину можно вылепить заново — в этом и надежда.",
    "en": "Clay can be shaped all over again — and that is the hope.",
-   "de": "Ton kann man neu formen – und genau das ist die Hoffnung."
+   "de": "Ton kann man neu formen – und genau das ist die Hoffnung.",
+   "uk": "Глину можна виліпити наново — у цьому й надія."
   }
  }
 ]

@@ -12,7 +12,7 @@ export const storySlug = (n: number) => `story-${n}`;
 export const storyKey = (i: number) => `st|${i}`;
 
 /** заголовки «Чему учит» и «Подумайте» на языке рассказа — как строки stories.lesson и stories.think (сверяет check-listen.ts) */
-export const LABELS = { ru: ['Чему учит этот рассказ', 'Подумайте'], de: ['Was diese Geschichte lehrt', 'Denk nach'], en: ['What this story teaches', 'Think about it'] } as const;
+export const LABELS = { ru: ['Чему учит этот рассказ', 'Подумайте'], de: ['Was diese Geschichte lehrt', 'Denk nach'], en: ['What this story teaches', 'Think about it'], uk: ['Чого вчить це оповідання', 'Подумайте'] } as const;
 
 /**
  * «дух Г-сподень», «Ковчегу Г-сподню» — голос говорит «Всевышнего»; “the L-rd” — “the Almighty” (два слова, как на странице:
@@ -21,6 +21,7 @@ export const LABELS = { ru: ['Чему учит этот рассказ', 'По�
 export const aloud = (t: string) =>
   t
     .replace(/Г-сподн(его|ему|ей|им|их|ими|ем|яя|юю|ий|ие|ее|е|и|ю|я)(?![а-яё])|Г-сподень/g, 'Всевышнего')
+    .replace(/Г-сподн[а-яєіїґ]+/g, 'Всевишнього')
     .replace(/L-rd,? (your|our|my|his|her|their) G-d/g, 'L-rd $1 Elokim')
     .replace(/([Tt])he L-rd/g, '$1he Almighty');
 

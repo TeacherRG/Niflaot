@@ -4,34 +4,40 @@
   "q": {
    "ru": "Что говорят перед сном, уже в постели, как учат мудрецы Талмуда из четвёртой главы Теґилим?",
    "en": "What do we say in bed before going to sleep, as the Sages of the Talmud learn from chapter four of Tehillim?",
-   "de": "Was sagt man vor dem Einschlafen im Bett, wie die Weisen des Talmud aus Kapitel 4 der Tehillim lernen?"
+   "de": "Was sagt man vor dem Einschlafen im Bett, wie die Weisen des Talmud aus Kapitel 4 der Tehillim lernen?",
+   "uk": "Що промовляють перед сном, уже в ліжку, як учать мудреці Талмуду з четвертої глави Тегілім?"
   },
   "o": [
    {
     "ru": "«Шма, Исраэль»",
     "en": "“Shema Yisrael”",
-    "de": "„Schma Israel“"
+    "de": "„Schma Israel“",
+    "uk": "«Шма, Ісраель»"
    },
    {
     "ru": "«Модэ ани»",
     "en": "“Modeh Ani”",
-    "de": "„Mode Ani“"
+    "de": "„Mode Ani“",
+    "uk": "«Моде ані»"
    },
    {
     "ru": "Молитву «Ґалель»",
     "en": "The Hallel prayer",
-    "de": "Das Hallel-Gebet"
+    "de": "Das Hallel-Gebet",
+    "uk": "Молитву «Галель»"
    },
    {
     "ru": "«Авину малкейну»",
     "en": "“Avinu Malkeinu”",
-    "de": "„Awinu Malkejnu“"
+    "de": "„Awinu Malkejnu“",
+    "uk": "«Авіну малкейну»"
    }
   ],
   "e": {
    "ru": "В главе сказано: «Скажите это в своём сердце на своём ложе и умолкните».",
    "en": "The chapter says: “Say it in your heart, on your bed, and be still.”",
-   "de": "Im Kapitel heißt es: „Sagt es in eurem Herzen, auf eurem Lager, und seid still.“"
+   "de": "Im Kapitel heißt es: „Sagt es in eurem Herzen, auf eurem Lager, und seid still.“",
+   "uk": "У главі сказано: «Скажіть це у своєму серці на своєму ложі й замовкніть»."
   }
  },
  {
@@ -39,34 +45,40 @@
   "q": {
    "ru": "Кого до самого заката ждёт больной в притче, которой рав Каґана объясняет «доколе» Давида?",
    "en": "In Rav Kahana’s parable about David’s “how long,” whom does the sick man wait for until sunset?",
-   "de": "Auf wen wartet der Kranke bis zum Sonnenuntergang im Gleichnis von Raw Kahana über Davids „Wie lange noch?“?"
+   "de": "Auf wen wartet der Kranke bis zum Sonnenuntergang im Gleichnis von Raw Kahana über Davids „Wie lange noch?“?",
+   "uk": "На кого до самого заходу сонця чекає хворий у притчі, якою рав Кагана пояснює «доки» Давида?"
   },
   "o": [
    {
     "ru": "Врача",
     "en": "The doctor",
-    "de": "Auf den Arzt"
+    "de": "Auf den Arzt",
+    "uk": "На лікаря"
    },
    {
     "ru": "Царского гонца",
     "en": "The king’s messenger",
-    "de": "Auf den Boten des Königs"
+    "de": "Auf den Boten des Königs",
+    "uk": "На царського гонця"
    },
    {
     "ru": "Брата с дороги",
     "en": "His brother, home from a journey",
-    "de": "Auf seinen Bruder, der auf Reisen ist"
+    "de": "Auf seinen Bruder, der auf Reisen ist",
+    "uk": "На брата з дороги"
    },
    {
     "ru": "Соседа с хлебом",
     "en": "A neighbor with bread",
-    "de": "Auf einen Nachbarn mit Brot"
+    "de": "Auf einen Nachbarn mit Brot",
+    "uk": "На сусіда з хлібом"
    }
   ],
   "e": {
    "ru": "Так и Давид говорит Всевышнему: Ты — мой врач, почему же Ты так долго не идёшь?",
    "en": "David says the same to the Almighty: You are my doctor. Why are You taking so long?",
-   "de": "So sagt es auch David zum Allmächtigen: Du bist mein Arzt. Warum dauert es so lange?"
+   "de": "So sagt es auch David zum Allmächtigen: Du bist mein Arzt. Warum dauert es so lange?",
+   "uk": "Так і Давид каже Всевишньому: Ти — мій лікар, чому ж Ти так довго не йдеш?"
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "Почему в шестой главе Теґилим Давид плачет именно ночью — как объясняет Радак?",
    "en": "Why does David cry at night in chapter six of Tehillim, as Radak explains?",
-   "de": "Warum weint David in Kapitel 6 der Tehillim gerade in der Nacht, wie Radak erklärt?"
+   "de": "Warum weint David in Kapitel 6 der Tehillim gerade in der Nacht, wie Radak erklärt?",
+   "uk": "Чому в шостій главі Тегілім Давид плаче саме вночі — як пояснює Радак?"
   },
   "o": [
    {
     "ru": "Все домашние спят, и никто его не видит",
     "en": "Everyone in the house is asleep, and nobody sees him",
-    "de": "Alle im Haus schlafen, und niemand sieht ihn"
+    "de": "Alle im Haus schlafen, und niemand sieht ihn",
+    "uk": "Усі домашні сплять, і ніхто його не бачить"
    },
    {
     "ru": "Днём царю Израиля запрещено плакать",
     "en": "A king of Israel is forbidden to cry by day",
-    "de": "Am Tag ist es dem König von Israel verboten zu weinen"
+    "de": "Am Tag ist es dem König von Israel verboten zu weinen",
+    "uk": "Удень цареві Ізраїлю заборонено плакати"
    },
    {
     "ru": "Его каждую ночь будит шум битвы",
     "en": "The noise of battle wakes him every night",
-    "de": "Jede Nacht weckt ihn der Lärm der Schlacht"
+    "de": "Jede Nacht weckt ihn der Lärm der Schlacht",
+    "uk": "Його щоночі будить шум битви"
    },
    {
     "ru": "Он боится оставаться в темноте один",
     "en": "He is afraid of being alone in the dark",
-    "de": "Er hat Angst, im Dunkeln allein zu sein"
+    "de": "Er hat Angst, im Dunkeln allein zu sein",
+    "uk": "Він боїться лишатися в темряві сам"
    }
   ],
   "e": {
    "ru": "И ещё одна причина у Радака: ночью болеть тяжелее, чем днём.",
    "en": "Radak gives one more reason: an illness feels worse at night than by day.",
-   "de": "Radak nennt noch einen Grund: Nachts ist eine Krankheit schwerer zu ertragen als am Tag."
+   "de": "Radak nennt noch einen Grund: Nachts ist eine Krankheit schwerer zu ertragen als am Tag.",
+   "uk": "І ще одна причина в Радака: уночі хворіти важче, ніж удень."
   }
  },
  {
@@ -111,34 +129,40 @@
   "q": {
    "ru": "Почему вдова в рассказе рабби Берехьи решилась просить помощи у благочестивого человека?",
    "en": "In Rabbi Berechiah’s story, why did the widow dare to ask the pious man for help?",
-   "de": "Warum traute sich die Witwe in der Geschichte von Rabbi Berechja, den frommen Mann um Hilfe zu bitten?"
+   "de": "Warum traute sich die Witwe in der Geschichte von Rabbi Berechja, den frommen Mann um Hilfe zu bitten?",
+   "uk": "Чому вдова в розповіді рабі Берехьї наважилася просити допомоги в благочестивого чоловіка?"
   },
   "o": [
    {
     "ru": "Он сам учил не притеснять вдову и сироту",
     "en": "He himself taught not to oppress a widow or an orphan",
-    "de": "Er selbst lehrte, keine Witwe und keine Waise zu bedrücken"
+    "de": "Er selbst lehrte, keine Witwe und keine Waise zu bedrücken",
+    "uk": "Він сам навчав не гнобити вдову і сироту"
    },
    {
     "ru": "Он был должен ей деньги за поле и виноградник",
     "en": "He owed her money for a field and a vineyard",
-    "de": "Er schuldete ihr Geld für ein Feld und einen Weinberg"
+    "de": "Er schuldete ihr Geld für ein Feld und einen Weinberg",
+    "uk": "Він був винен їй гроші за поле й виноградник"
    },
    {
     "ru": "Он был лучшим другом её покойного мужа",
     "en": "He had been her late husband’s best friend",
-    "de": "Er war der beste Freund ihres verstorbenen Mannes"
+    "de": "Er war der beste Freund ihres verstorbenen Mannes",
+    "uk": "Він був найкращим другом її покійного чоловіка"
    },
    {
     "ru": "Её послал к нему сам царь Давид",
     "en": "King David himself had sent her to him",
-    "de": "König David selbst hatte sie zu ihm geschickt"
+    "de": "König David selbst hatte sie zu ihm geschickt",
+    "uk": "Її послав до нього сам цар Давид"
    }
   ],
   "e": {
    "ru": "Так и мы спрашиваем «доколе?»: Всевышний Сам обещал, что нуждающийся не будет забыт.",
    "en": "We ask “How long?” in the same way: the Almighty Himself promised that the needy will not be forgotten.",
-   "de": "So fragen auch wir „Wie lange noch?“: Der Allmächtige hat Selbst versprochen, den Armen nicht zu vergessen."
+   "de": "So fragen auch wir „Wie lange noch?“: Der Allmächtige hat Selbst versprochen, den Armen nicht zu vergessen.",
+   "uk": "Так і ми питаємо «доки?»: Всевишній Сам обіцяв, що нужденний не буде забутий."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Какие ворота, по словам мудрецов, никогда не запираются?",
    "en": "Which gates, according to our Sages, are never locked?",
-   "de": "Welche Tore werden nach den Worten unserer Weisen niemals verschlossen?"
+   "de": "Welche Tore werden nach den Worten unserer Weisen niemals verschlossen?",
+   "uk": "Які ворота, за словами мудреців, ніколи не замикаються?"
   },
   "o": [
    {
     "ru": "Ворота слёз",
     "en": "The gates of tears",
-    "de": "Die Tore der Tränen"
+    "de": "Die Tore der Tränen",
+    "uk": "Ворота сліз"
    },
    {
     "ru": "Ворота молитвы",
     "en": "The gates of prayer",
-    "de": "Die Tore des Gebets"
+    "de": "Die Tore des Gebets",
+    "uk": "Ворота молитви"
    },
    {
     "ru": "Ворота Йерушалаима",
     "en": "The gates of Jerusalem",
-    "de": "Die Tore von Jeruschalajim"
+    "de": "Die Tore von Jeruschalajim",
+    "uk": "Ворота Єрушалаїма"
    },
    {
     "ru": "Ворота царского дворца",
     "en": "The gates of the king’s palace",
-    "de": "Die Tore des Königspalasts"
+    "de": "Die Tore des Königspalasts",
+    "uk": "Ворота царського палацу"
    }
   ],
   "e": {
    "ru": "Ворота молитвы бывают открыты, а бывают заперты. Но плач Всевышний слышит всегда.",
    "en": "The gates of prayer are sometimes open and sometimes locked. But the Almighty always hears weeping.",
-   "de": "Die Tore des Gebets sind mal offen, mal verschlossen. Aber das Weinen hört der Allmächtige immer."
+   "de": "Die Tore des Gebets sind mal offen, mal verschlossen. Aber das Weinen hört der Allmächtige immer.",
+   "uk": "Ворота молитви бувають відчинені, а бувають замкнені. Але плач Всевишній чує завжди."
   }
  }
 ]

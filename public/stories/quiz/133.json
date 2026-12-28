@@ -4,34 +4,40 @@
   "q": {
    "ru": "Кто, по притче рабби Леви, пришёл ловить разбойников, спрятавшихся в тайных комнатах города?",
    "en": "In Rabbi Levi’s parable, who came to catch the robbers hiding in the city’s secret rooms?",
-   "de": "Wer kam im Gleichnis von Rabbi Lewi, um die Räuber in den geheimen Zimmern der Stadt zu fangen?"
+   "de": "Wer kam im Gleichnis von Rabbi Lewi, um die Räuber in den geheimen Zimmern der Stadt zu fangen?",
+   "uk": "Хто, за притчею рабі Леві, прийшов ловити розбійників, які сховалися в потаємних кімнатах міста?"
   },
   "o": [
    {
     "ru": "Зодчий, который сам построил этот город",
     "en": "The architect who had built the city himself",
-    "de": "Der Baumeister, der die Stadt selbst gebaut hatte"
+    "de": "Der Baumeister, der die Stadt selbst gebaut hatte",
+    "uk": "Зодчий, який сам збудував це місто"
    },
    {
     "ru": "Сторож, который нашёл старую карту города",
     "en": "A watchman who had found an old map of the city",
-    "de": "Ein Wächter, der eine alte Karte der Stadt fand"
+    "de": "Ein Wächter, der eine alte Karte der Stadt fand",
+    "uk": "Сторож, який знайшов стару мапу міста"
    },
    {
     "ru": "Купец, у которого разбойники украли товар",
     "en": "A merchant whose goods the robbers had stolen",
-    "de": "Ein Kaufmann, dem die Räuber die Ware stahlen"
+    "de": "Ein Kaufmann, dem die Räuber die Ware stahlen",
+    "uk": "Купець, у якого розбійники вкрали товар"
    },
    {
     "ru": "Разбойник, который решил исправиться",
     "en": "A robber who had decided to mend his ways",
-    "de": "Ein Räuber, der sich bessern wollte"
+    "de": "Ein Räuber, der sich bessern wollte",
+    "uk": "Розбійник, який вирішив виправитися"
    }
   ],
   "e": {
    "ru": "Он знал тайники лучше разбойников. Так и Всевышний знает все «комнаты» человеческого сердца.",
    "en": "He knew the hiding places better than the robbers did. So the Almighty knows every “room” of the human heart.",
-   "de": "Er kannte die Verstecke besser als die Räuber. So kennt der Allmächtige alle „Zimmer“ des Herzens."
+   "de": "Er kannte die Verstecke besser als die Räuber. So kennt der Allmächtige alle „Zimmer“ des Herzens.",
+   "uk": "Він знав сховки краще за розбійників. Так і Всевишній знає всі «кімнати» людського серця."
   }
  },
  {
@@ -40,34 +46,40 @@
   "q": {
    "ru": "От кого не прячется злодей из десятой главы Теґилим, как объясняет Радак?",
    "en": "From whom does the wicked man of Tehillim 10 not hide, as Radak explains?",
-   "de": "Vor wem versteckt sich der Böse aus Tehillim 10 nicht, wie Radak erklärt?"
+   "de": "Vor wem versteckt sich der Böse aus Tehillim 10 nicht, wie Radak erklärt?",
+   "uk": "Від кого не ховається лиходій із десятої глави Тегілім, як пояснює Радак?"
   },
   "o": [
    {
     "ru": "От Всевышнего, Который видит всё",
     "en": "From the Almighty, Who sees everything",
-    "de": "Vor dem Allmächtigen, Der alles sieht"
+    "de": "Vor dem Allmächtigen, Der alles sieht",
+    "uk": "Від Всевишнього, Який бачить усе"
    },
    {
     "ru": "От царских воинов на дорогах",
     "en": "From the king’s soldiers on the roads",
-    "de": "Vor den Soldaten des Königs auf den Straßen"
+    "de": "Vor den Soldaten des Königs auf den Straßen",
+    "uk": "Від царських воїнів на дорогах"
    },
    {
     "ru": "От своих соседей по деревне",
     "en": "From his neighbors in the village",
-    "de": "Vor seinen Nachbarn im Dorf"
+    "de": "Vor seinen Nachbarn im Dorf",
+    "uk": "Від своїх сусідів по селу"
    },
    {
     "ru": "От путников, идущих большой толпой",
     "en": "From travelers who walk in a big crowd",
-    "de": "Vor Reisenden, die in großer Schar gehen"
+    "de": "Vor Reisenden, die in großer Schar gehen",
+    "uk": "Від подорожніх, що йдуть великим гуртом"
    }
   ],
   "e": {
    "ru": "Людей он боится, а о Б-ге говорит в сердце: «Забыл, никогда не увидит».",
    "en": "He is afraid of people, but of G-d he says in his heart, “He has forgotten, He will never see.”",
-   "de": "Menschen fürchtet er, von G-tt aber sagt er im Herzen: „Er hat vergessen, Er sieht es niemals.“"
+   "de": "Menschen fürchtet er, von G-tt aber sagt er im Herzen: „Er hat vergessen, Er sieht es niemals.“",
+   "uk": "Людей він боїться, а про Б-га каже в серці: «Забув, ніколи не побачить»."
   }
  },
  {
@@ -76,34 +88,40 @@
   "q": {
    "ru": "Почему мастер, по словам рабби Йосей бар Ханины, сильнее бьёт хороший лён?",
    "en": "Why, according to Rabbi Yosei bar Chanina, does the craftsman beat good flax harder?",
-   "de": "Warum schlägt der Meister laut Rabbi Jossi bar Chanina guten Flachs kräftiger?"
+   "de": "Warum schlägt der Meister laut Rabbi Jossi bar Chanina guten Flachs kräftiger?",
+   "uk": "Чому майстер, за словами рабі Йосей бар Ханіни, дужче б’є добрий льон?"
   },
   "o": [
    {
     "ru": "От этого хороший лён становится ещё лучше",
     "en": "It makes good flax better still",
-    "de": "Guter Flachs wird dadurch noch besser"
+    "de": "Guter Flachs wird dadurch noch besser",
+    "uk": "Від цього добрий льон стає ще кращим"
    },
    {
     "ru": "Хороший лён быстрее сохнет на солнце",
     "en": "Good flax dries faster in the sun",
-    "de": "Guter Flachs trocknet schneller in der Sonne"
+    "de": "Guter Flachs trocknet schneller in der Sonne",
+    "uk": "Добрий льон швидше сохне на сонці"
    },
    {
     "ru": "Хорошего льна в поле всегда больше",
     "en": "There is always more good flax in the field",
-    "de": "Vom guten Flachs gibt es immer mehr auf dem Feld"
+    "de": "Vom guten Flachs gibt es immer mehr auf dem Feld",
+    "uk": "Доброго льону в полі завжди більше"
    },
    {
     "ru": "Мастер принимает его за плохой лён",
     "en": "He takes it for poor flax by mistake",
-    "de": "Der Meister hält ihn für schlechten Flachs"
+    "de": "Der Meister hält ihn für schlechten Flachs",
+    "uk": "Майстер вважає його поганим льоном"
    }
   ],
   "e": {
    "ru": "Так рабби Йосей объяснил слова: «Г-сподь испытывает праведника».",
    "en": "This is how Rabbi Yosei explained the words “The L-rd tests the righteous.”",
-   "de": "So erklärte Rabbi Jossi die Worte: „Der Ewige prüft den Gerechten.“"
+   "de": "So erklärte Rabbi Jossi die Worte: „Der Ewige prüft den Gerechten.“",
+   "uk": "Так рабі Йосей пояснив слова: «Г-сподь випробовує праведника»."
   }
  },
  {
@@ -111,34 +129,40 @@
   "q": {
    "ru": "За чем хитрый погонщик ослов из мидраша тайком уехал один?",
    "en": "What did the crafty donkey driver in the Midrash secretly go to fetch by himself?",
-   "de": "Was holte der schlaue Eseltreiber im Midrasch heimlich ganz allein?"
+   "de": "Was holte der schlaue Eseltreiber im Midrasch heimlich ganz allein?",
+   "uk": "По що хитрий погонич віслюків із мідрашу потайки поїхав сам?"
   },
   "o": [
    {
     "ru": "За солью",
     "en": "Salt",
-    "de": "Salz"
+    "de": "Salz",
+    "uk": "По сіль"
    },
    {
     "ru": "За мёдом",
     "en": "Honey",
-    "de": "Honig"
+    "de": "Honig",
+    "uk": "По мед"
    },
    {
     "ru": "За маслом",
     "en": "Oil",
-    "de": "Öl"
+    "de": "Öl",
+    "uk": "По олію"
    },
    {
     "ru": "За шерстью",
     "en": "Wool",
-    "de": "Wolle"
+    "de": "Wolle",
+    "uk": "По вовну"
    }
   ],
   "e": {
    "ru": "Соседи слышали: «Дай плуг!» — и думали, что он едет пахать.",
    "en": "The neighbors heard “Give me the plow!” and thought he was off to plow.",
-   "de": "Die Nachbarn hörten „Gib mir den Pflug!“ und dachten, er gehe pflügen."
+   "de": "Die Nachbarn hörten „Gib mir den Pflug!“ und dachten, er gehe pflügen.",
+   "uk": "Сусіди чули: «Дай плуг!» — і думали, що він їде орати."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "После какой победы, по словам отца Радака, Давид спел девятую главу Теґилим?",
    "en": "After which victory did David sing Tehillim 9, according to Radak’s father?",
-   "de": "Nach welchem Sieg sang David laut dem Vater von Radak Tehillim 9?"
+   "de": "Nach welchem Sieg sang David laut dem Vater von Radak Tehillim 9?",
+   "uk": "Після якої перемоги, за словами батька Радака, Давид проспівав дев’яту главу Тегілім?"
   },
   "o": [
    {
     "ru": "После победы над Гольятом",
     "en": "After the victory over Goliath",
-    "de": "Nach dem Sieg über Goljat"
+    "de": "Nach dem Sieg über Goljat",
+    "uk": "Після перемоги над Ґольятом"
    },
    {
     "ru": "После победы над Амалеком",
     "en": "After the victory over Amalek",
-    "de": "Nach dem Sieg über Amalek"
+    "de": "Nach dem Sieg über Amalek",
+    "uk": "Після перемоги над Амалеком"
    },
    {
     "ru": "После взятия Йерушалаима",
     "en": "After the capture of Jerusalem",
-    "de": "Nach der Eroberung von Jeruschalajim"
+    "de": "Nach der Eroberung von Jeruschalajim",
+    "uk": "Після здобуття Єрушалаїма"
    },
    {
     "ru": "После победы над Арамом",
     "en": "After the victory over Aram",
-    "de": "Nach dem Sieg über Aram"
+    "de": "Nach dem Sieg über Aram",
+    "uk": "Після перемоги над Арамом"
    }
   ],
   "e": {
    "ru": "И попросил: «Пусть народы знают, что они лишь люди».",
    "en": "And he asked, “Let the nations know that they are only human.”",
-   "de": "Und er bat: „Die Völker sollen erkennen, dass sie nur Menschen sind.“"
+   "de": "Und er bat: „Die Völker sollen erkennen, dass sie nur Menschen sind.“",
+   "uk": "І попросив: «Хай народи знають, що вони лише люди»."
   }
  }
 ]

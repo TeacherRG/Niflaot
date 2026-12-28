@@ -4,34 +4,40 @@
   "q": {
    "ru": "Какой царь объявил, что изгнанники могут вернуться из Вавилона и строить Храм в Йерушалаиме?",
    "en": "Which king proclaimed that the exiles could return from Babylonia and build the Holy Temple in Jerusalem?",
-   "de": "Welcher König ließ ausrufen, dass die Verbannten aus Babylonien heimkehren und den Tempel in Jeruschalajim bauen dürfen?"
+   "de": "Welcher König ließ ausrufen, dass die Verbannten aus Babylonien heimkehren und den Tempel in Jeruschalajim bauen dürfen?",
+   "uk": "Який цар оголосив, що вигнанці можуть повернутися з Вавилона й будувати Храм у Єрушалаїмі?"
   },
   "o": [
    {
     "ru": "Кореш",
     "en": "Cyrus",
-    "de": "Koresch"
+    "de": "Koresch",
+    "uk": "Кореш"
    },
    {
     "ru": "Невухаднецар",
     "en": "Nebuchadnezzar",
-    "de": "Newuchadnezar"
+    "de": "Newuchadnezar",
+    "uk": "Невухаднецар"
    },
    {
     "ru": "Ахашверош",
     "en": "Ahasuerus",
-    "de": "Achaschwerosch"
+    "de": "Achaschwerosch",
+    "uk": "Ахашверош"
    },
    {
     "ru": "Бельшацар",
     "en": "Belshazzar",
-    "de": "Belschazar"
+    "de": "Belschazar",
+    "uk": "Бельшацар"
    }
   ],
   "e": {
    "ru": "Персидский царь Кореш вернул евреям и сосуды Храма, которые забрал Невухаднецар.",
    "en": "Cyrus, king of Persia, also gave back the vessels of the Holy Temple that Nebuchadnezzar had taken.",
-   "de": "Koresch, der König von Persien, gab auch die Gefäße des Tempels zurück, die Newuchadnezar geraubt hatte."
+   "de": "Koresch, der König von Persien, gab auch die Gefäße des Tempels zurück, die Newuchadnezar geraubt hatte.",
+   "uk": "Перський цар Кореш повернув євреям і посуд Храму, який забрав Невухаднецар."
   }
  },
  {
@@ -40,34 +46,40 @@
   "q": {
    "ru": "Почему старики громко плакали, когда закладывали основание Второго Храма?",
    "en": "Why did the old people weep out loud when the foundation of the Second Temple was laid?",
-   "de": "Warum weinten die Alten laut, als der Grundstein des Zweiten Tempels gelegt wurde?"
+   "de": "Warum weinten die Alten laut, als der Grundstein des Zweiten Tempels gelegt wurde?",
+   "uk": "Чому старі голосно плакали, коли закладали основу Другого Храму?"
   },
   "o": [
    {
     "ru": "Они помнили Первый Храм",
     "en": "They remembered the First Temple",
-    "de": "Sie erinnerten sich an den Ersten Tempel"
+    "de": "Sie erinnerten sich an den Ersten Tempel",
+    "uk": "Вони пам’ятали Перший Храм"
    },
    {
     "ru": "Они хотели вернуться в Вавилон",
     "en": "They wanted to go back to Babylonia",
-    "de": "Sie wollten nach Babylonien zurückkehren"
+    "de": "Sie wollten nach Babylonien zurückkehren",
+    "uk": "Вони хотіли повернутися до Вавилона"
    },
    {
     "ru": "Они узнали о смерти царя Кореша",
     "en": "They heard that King Cyrus had died",
-    "de": "Sie erfuhren, dass König Koresch gestorben war"
+    "de": "Sie erfuhren, dass König Koresch gestorben war",
+    "uk": "Вони дізналися про смерть царя Кореша"
    },
    {
     "ru": "Они потеряли в пути своих родных",
     "en": "They had lost their families on the way",
-    "de": "Sie hatten unterwegs ihre Familien verloren"
+    "de": "Sie hatten unterwegs ihre Familien verloren",
+    "uk": "Вони втратили в дорозі своїх рідних"
    }
   ],
   "e": {
    "ru": "Молодые кричали от радости, старики плакали — и нельзя было отличить один звук от другого.",
    "en": "The young shouted for joy, the old wept — and no one could tell one sound from the other.",
-   "de": "Die Jungen jubelten, die Alten weinten – und niemand konnte das eine vom anderen unterscheiden."
+   "de": "Die Jungen jubelten, die Alten weinten – und niemand konnte das eine vom anderen unterscheiden.",
+   "uk": "Молоді кричали з радості, старі плакали — і не можна було відрізнити один звук від другого."
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "Кем служил Нехемья у персидского царя, прежде чем отправился строить стены Йерушалаима?",
    "en": "What was Nehemiah’s job at the Persian king’s court before he went to rebuild the walls of Jerusalem?",
-   "de": "Welchen Dienst hatte Nechemja beim König von Persien, bevor er die Mauern von Jeruschalajim aufbaute?"
+   "de": "Welchen Dienst hatte Nechemja beim König von Persien, bevor er die Mauern von Jeruschalajim aufbaute?",
+   "uk": "Ким служив Нехемья в перського царя, перш ніж вирушив будувати мури Єрушалаїма?"
   },
   "o": [
    {
     "ru": "Виночерпием",
     "en": "Cupbearer",
-    "de": "Mundschenk"
+    "de": "Mundschenk",
+    "uk": "Чашником"
    },
    {
     "ru": "Начальником стражи",
     "en": "Captain of the guard",
-    "de": "Hauptmann der Wache"
+    "de": "Hauptmann der Wache",
+    "uk": "Начальником варти"
    },
    {
     "ru": "Царским писцом",
     "en": "Royal scribe",
-    "de": "Schreiber des Königs"
+    "de": "Schreiber des Königs",
+    "uk": "Царським писарем"
    },
    {
     "ru": "Смотрителем садов",
     "en": "Keeper of the gardens",
-    "de": "Aufseher über die Gärten"
+    "de": "Aufseher über die Gärten",
+    "uk": "Доглядачем садів"
    }
   ],
   "e": {
    "ru": "Он жил во дворце, но, узнав о разрушенных стенах, заплакал и попросил царя отпустить его.",
    "en": "He lived in a palace, but when he heard about the ruined walls, he wept and asked the king to let him go.",
-   "de": "Er lebte im Palast, doch als er von den zerstörten Mauern hörte, weinte er und bat den König, ihn gehen zu lassen."
+   "de": "Er lebte im Palast, doch als er von den zerstörten Mauern hörte, weinte er und bat den König, ihn gehen zu lassen.",
+   "uk": "Він жив у палаці, але, дізнавшись про зруйновані мури, заплакав і попросив царя відпустити його."
   }
  },
  {
@@ -110,34 +128,40 @@
   "q": {
    "ru": "За сколько дней Нехемья и народ восстановили стену Йерушалаима?",
    "en": "In how many days did Nehemiah and the people rebuild the wall of Jerusalem?",
-   "de": "In wie vielen Tagen bauten Nechemja und das Volk die Mauer von Jeruschalajim wieder auf?"
+   "de": "In wie vielen Tagen bauten Nechemja und das Volk die Mauer von Jeruschalajim wieder auf?",
+   "uk": "За скільки днів Нехемья і народ відбудували мур Єрушалаїма?"
   },
   "o": [
    {
     "ru": "За пятьдесят два дня",
     "en": "In fifty-two days",
-    "de": "In zweiundfünfzig Tagen"
+    "de": "In zweiundfünfzig Tagen",
+    "uk": "За п’ятдесят два дні"
    },
    {
     "ru": "За семь дней",
     "en": "In seven days",
-    "de": "In sieben Tagen"
+    "de": "In sieben Tagen",
+    "uk": "За сім днів"
    },
    {
     "ru": "За сто двадцать дней",
     "en": "In a hundred and twenty days",
-    "de": "In hundertzwanzig Tagen"
+    "de": "In hundertzwanzig Tagen",
+    "uk": "За сто двадцять днів"
    },
    {
     "ru": "За триста дней",
     "en": "In three hundred days",
-    "de": "In dreihundert Tagen"
+    "de": "In dreihundert Tagen",
+    "uk": "За триста днів"
    }
   ],
   "e": {
    "ru": "Враги смеялись, что стену развалит и лисица, — а она быстро выросла, хотя строителям приходилось держать оружие.",
    "en": "Enemies laughed that even a fox could knock it down — but the wall grew fast, though the builders had to keep weapons at hand.",
-   "de": "Die Feinde spotteten, schon ein Fuchs reiße sie ein – doch die Mauer wuchs schnell, obwohl die Bauleute Waffen halten mussten."
+   "de": "Die Feinde spotteten, schon ein Fuchs reiße sie ein – doch die Mauer wuchs schnell, obwohl die Bauleute Waffen halten mussten.",
+   "uk": "Вороги сміялися, що мур розвалить і лисиця, — а він швидко виріс, хоча будівничим доводилося тримати зброю."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Кому Нехемья и Эзра сказали: «Радость в Г-споде — она сила ваша»?",
    "en": "To whom did Nehemiah and Ezra say, “The joy of the L-rd is your strength”?",
-   "de": "Zu wem sagten Nechemja und Esra: „Die Freude am Ewigen, sie ist eure Kraft“?"
+   "de": "Zu wem sagten Nechemja und Esra: „Die Freude am Ewigen, sie ist eure Kraft“?",
+   "uk": "Кому Нехемья й Езра сказали: «Радість у Г-споді — вона сила ваша»?"
   },
   "o": [
    {
     "ru": "Народу, который заплакал, слушая Тору",
     "en": "To the people who wept as they heard the Torah",
-    "de": "Zum Volk, das beim Hören der Tora weinte"
+    "de": "Zum Volk, das beim Hören der Tora weinte",
+    "uk": "Народові, який заплакав, слухаючи Тору"
    },
    {
     "ru": "Строителям, над которыми смеялись враги",
     "en": "To the builders whom the enemies jeered at",
-    "de": "Zu den Bauleuten, über die die Feinde lachten"
+    "de": "Zu den Bauleuten, über die die Feinde lachten",
+    "uk": "Будівничим, із яких глузували вороги"
    },
    {
     "ru": "Воинам, которые охраняли ворота ночью",
     "en": "To the soldiers who guarded the gates at night",
-    "de": "Zu den Soldaten, die nachts die Tore bewachten"
+    "de": "Zu den Soldaten, die nachts die Tore bewachten",
+    "uk": "Воїнам, які охороняли браму вночі"
    },
    {
     "ru": "Изгнанникам, которые остались в Вавилоне",
     "en": "To the exiles who had stayed in Babylonia",
-    "de": "Zu den Verbannten, die in Babylonien geblieben waren"
+    "de": "Zu den Verbannten, die in Babylonien geblieben waren",
+    "uk": "Вигнанцям, які лишилися у Вавилоні"
    }
   ],
   "e": {
    "ru": "Это было в Рош ґа-Шана. Народу велели радоваться и послать угощение тем, у кого ничего нет.",
    "en": "It was Rosh Hashanah. The people were told to rejoice and to send food to those who had none.",
-   "de": "Es war Rosch Haschana. Das Volk sollte sich freuen und denen etwas schicken, die nichts hatten."
+   "de": "Es war Rosch Haschana. Das Volk sollte sich freuen und denen etwas schicken, die nichts hatten.",
+   "uk": "Це було в Рош га-Шана. Народові веліли радіти й послати частування тим, хто нічого не має."
   }
  }
 ]

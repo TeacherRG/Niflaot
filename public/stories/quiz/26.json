@@ -4,34 +4,40 @@
   "q": {
    "ru": "Что сделал Давид, узнав о гибели Шауля и Йонатана?",
    "en": "What did David do when he learned that Saul and Jonathan had died?",
-   "de": "Was tat David, als er vom Tod Schauls und Jehonatans hörte?"
+   "de": "Was tat David, als er vom Tod Schauls und Jehonatans hörte?",
+   "uk": "Що зробив Давид, коли дізнався про загибель Шауля та Йонатана?"
   },
   "o": [
    {
     "ru": "Плакал и постился до вечера",
     "en": "He wept and fasted until evening",
-    "de": "Er weinte und fastete bis zum Abend"
+    "de": "Er weinte und fastete bis zum Abend",
+    "uk": "Плакав і постив до вечора"
    },
    {
     "ru": "Устроил пир для своих воинов",
     "en": "He made a feast for his men",
-    "de": "Er gab ein Fest für seine Männer"
+    "de": "Er gab ein Fest für seine Männer",
+    "uk": "Влаштував бенкет для своїх воїнів"
    },
    {
     "ru": "В тот же час надел корону",
     "en": "He put on the crown that very hour",
-    "de": "Er setzte sofort die Krone auf"
+    "de": "Er setzte sofort die Krone auf",
+    "uk": "Тієї ж миті надів корону"
    },
    {
     "ru": "Скрылся в пещере Адулам",
     "en": "He hid in the cave of Adullam",
-    "de": "Er versteckte sich in der Höhle Adulam"
+    "de": "Er versteckte sich in der Höhle Adulam",
+    "uk": "Сховався в печері Адулам"
    }
   ],
   "e": {
    "ru": "Шауль годами гнался за Давидом, а Давид оплакал его, как родного.",
    "en": "Saul had hunted David for years, and David mourned him like one of his own family.",
-   "de": "Schaul hatte David jahrelang verfolgt – und David weinte um ihn wie um einen Verwandten."
+   "de": "Schaul hatte David jahrelang verfolgt – und David weinte um ihn wie um einen Verwandten.",
+   "uk": "Шауль роками гнався за Давидом, а Давид оплакав його, як рідного."
   }
  },
  {
@@ -40,34 +46,40 @@
   "q": {
    "ru": "Чем молодой амалекитянин надеялся заслужить награду Давида?",
    "en": "How did the young Amalekite hope to earn a reward from David?",
-   "de": "Womit wollte sich der junge Amalekiter bei David eine Belohnung verdienen?"
+   "de": "Womit wollte sich der junge Amalekiter bei David eine Belohnung verdienen?",
+   "uk": "Чим молодий амалекітянин сподівався заслужити нагороду Давида?"
   },
   "o": [
    {
     "ru": "Рассказом, что он сам добил Шауля",
     "en": "By saying he himself had finished off Saul",
-    "de": "Er erzählte, er selbst habe Schaul getötet"
+    "de": "Er erzählte, er selbst habe Schaul getötet",
+    "uk": "Розповіддю, що він сам добив Шауля"
    },
    {
     "ru": "Рассказом, что он спас Йонатана",
     "en": "By saying he had rescued Jonathan",
-    "de": "Er erzählte, er habe Jehonatan gerettet"
+    "de": "Er erzählte, er habe Jehonatan gerettet",
+    "uk": "Розповіддю, що він урятував Йонатана"
    },
    {
     "ru": "Известием о победе Израиля",
     "en": "With news of Israel’s victory",
-    "de": "Er meldete einen Sieg Israels"
+    "de": "Er meldete einen Sieg Israels",
+    "uk": "Звісткою про перемогу Ізраїлю"
    },
    {
     "ru": "Картой лагеря пелиштимлян",
     "en": "With a map of the Philistine camp",
-    "de": "Er brachte eine Karte des Philisterlagers"
+    "de": "Er brachte eine Karte des Philisterlagers",
+    "uk": "Картою табору пеліштимлян"
    }
   ],
   "e": {
    "ru": "Он принёс венец царя и ждал радости, а услышал: «Как не побоялся ты поднять руку на помазанника Г-сподня?»",
    "en": "He brought the king’s crown and expected joy, but he heard: “How were you not afraid to harm the L-rd’s anointed one?”",
-   "de": "Er brachte die Krone und erwartete Freude. Doch er hörte: „Wie konntest du ohne Furcht den Gesalbten des Ewigen umbringen?“"
+   "de": "Er brachte die Krone und erwartete Freude. Doch er hörte: „Wie konntest du ohne Furcht den Gesalbten des Ewigen umbringen?“",
+   "uk": "Він приніс вінець царя й чекав радості, а почув: «Як не побоявся ти підняти руку на помазаника Г-сподня?»"
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "О ком Давид пел: «Быстрее орлов были они, сильнее львов»?",
    "en": "About whom did David sing: “They were swifter than eagles, stronger than lions”?",
-   "de": "Über wen sang David: „Sie waren schneller als Adler, stärker als Löwen“?"
+   "de": "Über wen sang David: „Sie waren schneller als Adler, stärker als Löwen“?",
+   "uk": "Про кого Давид співав: «Швидшими за орлів були вони, сильнішими за левів»?"
   },
   "o": [
    {
     "ru": "О Шауле и Йонатане",
     "en": "About Saul and Jonathan",
-    "de": "Über Schaul und Jehonatan"
+    "de": "Über Schaul und Jehonatan",
+    "uk": "Про Шауля та Йонатана"
    },
    {
     "ru": "О Йоаве и Авишае",
     "en": "About Joab and Abishai",
-    "de": "Über Joaw und Awischai"
+    "de": "Über Joaw und Awischai",
+    "uk": "Про Йоава й Авішая"
    },
    {
     "ru": "О Гидоне и Шимшоне",
     "en": "About Gideon and Samson",
-    "de": "Über Gidon und Schimschon"
+    "de": "Über Gidon und Schimschon",
+    "uk": "Про Ґідона й Шимшона"
    },
    {
     "ru": "О Моше и Йеґошуа",
     "en": "About Moshe and Joshua",
-    "de": "Über Mosche und Jehoschua"
+    "de": "Über Mosche und Jehoschua",
+    "uk": "Про Моше та Єгошуа"
    }
   ],
   "e": {
    "ru": "Это слова из плача Давида. В нём нет ни одного упрёка Шаулю — только доброе.",
    "en": "These words are from David’s lament. There is not one word of blame for Saul in it, only good.",
-   "de": "Die Worte stehen in Davids Klagelied. Darin gibt es keinen Vorwurf gegen Schaul, nur Gutes."
+   "de": "Die Worte stehen in Davids Klagelied. Darin gibt es keinen Vorwurf gegen Schaul, nur Gutes.",
+   "uk": "Це слова з плачу Давида. У ньому немає жодного докору Шаулеві — тільки добре."
   }
  },
  {
@@ -111,34 +129,40 @@
   "q": {
    "ru": "За что Давид послал благословение жителям Явеш-Гилада?",
    "en": "Why did David send a blessing to the people of Jabesh-gilead?",
-   "de": "Wofür schickte David den Leuten von Jawesch-Gilad einen Segen?"
+   "de": "Wofür schickte David den Leuten von Jawesch-Gilad einen Segen?",
+   "uk": "За що Давид послав благословення мешканцям Явеш-Ґіладу?"
   },
   "o": [
    {
     "ru": "За то, что они похоронили Шауля",
     "en": "Because they had buried Saul",
-    "de": "Weil sie Schaul begraben hatten"
+    "de": "Weil sie Schaul begraben hatten",
+    "uk": "За те, що вони поховали Шауля"
    },
    {
     "ru": "За то, что они прятали его от Шауля",
     "en": "Because they had hidden him from Saul",
-    "de": "Weil sie ihn vor Schaul versteckt hatten"
+    "de": "Weil sie ihn vor Schaul versteckt hatten",
+    "uk": "За те, що вони ховали його від Шауля"
    },
    {
     "ru": "За то, что они дали ему войско",
     "en": "Because they had given him an army",
-    "de": "Weil sie ihm ein Heer gegeben hatten"
+    "de": "Weil sie ihm ein Heer gegeben hatten",
+    "uk": "За те, що вони дали йому військо"
    },
    {
     "ru": "За то, что они разбили пелиштимлян",
     "en": "Because they had defeated the Philistines",
-    "de": "Weil sie die Philister besiegt hatten"
+    "de": "Weil sie die Philister besiegt hatten",
+    "uk": "За те, що вони розбили пеліштимлян"
    }
   ],
   "e": {
    "ru": "Одно из первых дел нового царя — поблагодарить людей, почтивших его гонителя.",
    "en": "One of the new king’s first acts was to thank the people who had honored the man who hunted him.",
-   "de": "Eine der ersten Taten des neuen Königs: Er dankte denen, die seinen Verfolger geehrt hatten."
+   "de": "Eine der ersten Taten des neuen Königs: Er dankte denen, die seinen Verfolger geehrt hatten.",
+   "uk": "Одна з перших справ нового царя — подякувати людям, які вшанували його гонителя."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "В каком городе Давида помазали на царство над Йеґудой?",
    "en": "In which city was David anointed king over Judah?",
-   "de": "In welcher Stadt wurde David zum König über Jehuda gesalbt?"
+   "de": "In welcher Stadt wurde David zum König über Jehuda gesalbt?",
+   "uk": "У якому місті Давида помазали на царство над Єгудою?"
   },
   "o": [
    {
     "ru": "В Хевроне",
     "en": "In Hebron",
-    "de": "In Chewron"
+    "de": "In Chewron",
+    "uk": "У Хевроні"
    },
    {
     "ru": "В Шхеме",
     "en": "In Shechem",
-    "de": "In Schechem"
+    "de": "In Schechem",
+    "uk": "У Шхемі"
    },
    {
     "ru": "В Мицпе",
     "en": "In Mizpah",
-    "de": "In Mizpa"
+    "de": "In Mizpa",
+    "uk": "У Міцпі"
    },
    {
     "ru": "В Гилгале",
     "en": "In Gilgal",
-    "de": "In Gilgal"
+    "de": "In Gilgal",
+    "uk": "У Ґілґалі"
    }
   ],
   "e": {
    "ru": "Давид сначала спросил Г-спода, куда идти, — и услышал: «В Хеврон».",
    "en": "First David asked the L-rd where to go — and he heard: “To Hebron.”",
-   "de": "David fragte zuerst den Ewigen, wohin er ziehen soll, und hörte: „Nach Chewron.“"
+   "de": "David fragte zuerst den Ewigen, wohin er ziehen soll, und hörte: „Nach Chewron.“",
+   "uk": "Давид спочатку спитав Г-спода, куди йти, — і почув: «До Хеврона»."
   }
  }
 ]

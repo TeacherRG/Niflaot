@@ -20,7 +20,8 @@ export interface TanakhBook {
   /** название книги на Sefaria */
   sefaria: string;
   he: string;
-  name: { ru: string; en: string; de: string };
+  /** uk — only «Рассказы Танаха» (their Ukrainian translation) */
+  name: { ru: string; en: string; de: string; uk: string };
   /** перевод названия, где имя книги — ивритское («Шофтим» — «Судьи») */
   gloss?: { ru?: string; en?: string; de?: string };
   /** число стихов в каждой главе (по ивритскому тексту Sefaria) */
@@ -119,7 +120,7 @@ export interface CycleDay {
 }
 
 /** «Йеґошуа 1:1–18», «Теґилим 1:1 – 2:12» — отрывок [from, to) раздела. */
-export function rangeLabel(section: Section, [from, to]: [number, number], lang: 'ru' | 'en' | 'de' | 'he') {
+export function rangeLabel(section: Section, [from, to]: [number, number], lang: 'ru' | 'en' | 'de' | 'uk' | 'he') {
   const t = track(section);
   const parts: string[] = [];
   let i = from;

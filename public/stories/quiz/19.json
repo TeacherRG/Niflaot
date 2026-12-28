@@ -4,34 +4,40 @@
   "q": {
    "ru": "Как звали сыновей первосвященника Эли, служивших в Шило?",
    "en": "What were the names of the High Priest Eli’s sons, who served in Shiloh?",
-   "de": "Wie hießen die Söhne des Hohepriesters Eli, die in Schilo dienten?"
+   "de": "Wie hießen die Söhne des Hohepriesters Eli, die in Schilo dienten?",
+   "uk": "Як звали синів великого коена Елі, які служили в Шило?"
   },
   "o": [
    {
     "ru": "Хофни и Пинхас",
     "en": "Hophni and Pinchas",
-    "de": "Chofni und Pinchas"
+    "de": "Chofni und Pinchas",
+    "uk": "Хофні та Пінхас"
    },
    {
     "ru": "Надав и Авиґу",
     "en": "Nadav and Avihu",
-    "de": "Nadaw und Awihu"
+    "de": "Nadaw und Awihu",
+    "uk": "Надав і Авігу"
    },
    {
     "ru": "Махлон и Кильон",
     "en": "Mahlon and Chilion",
-    "de": "Machlon und Kiljon"
+    "de": "Machlon und Kiljon",
+    "uk": "Махлон і Кільйон"
    },
    {
     "ru": "Эльдад и Мейдад",
     "en": "Eldad and Meidad",
-    "de": "Eldad und Mejdad"
+    "de": "Eldad und Mejdad",
+    "uk": "Ельдад і Мейдад"
    }
   ],
   "e": {
    "ru": "Они знали порядок службы, но брали себе лучшие куски ещё до того, как жертву приносили Всевышнему.",
    "en": "They knew the order of the service, but they took the best cuts even before the offering was brought to the Almighty.",
-   "de": "Sie kannten den Dienst genau, nahmen sich aber die besten Stücke, noch bevor man die Gabe dargebracht hatte."
+   "de": "Sie kannten den Dienst genau, nahmen sich aber die besten Stücke, noch bevor man die Gabe dargebracht hatte.",
+   "uk": "Вони знали порядок служби, але брали собі найкращі шматки ще до того, як жертву приносили Всевишньому."
   }
  },
  {
@@ -39,34 +45,40 @@
   "q": {
    "ru": "К кому прибежал мальчик Шмуэль, когда ночью услышал своё имя?",
    "en": "To whom did the boy Samuel run when he heard his name at night?",
-   "de": "Zu wem lief der Junge Schmuel, als er nachts seinen Namen hörte?"
+   "de": "Zu wem lief der Junge Schmuel, als er nachts seinen Namen hörte?",
+   "uk": "До кого прибіг хлопчик Шмуель, коли вночі почув своє ім’я?"
   },
   "o": [
    {
     "ru": "К старому Эли",
     "en": "To old Eli",
-    "de": "Zum alten Eli"
+    "de": "Zum alten Eli",
+    "uk": "До старого Елі"
    },
    {
     "ru": "К своей матери",
     "en": "To his mother",
-    "de": "Zu seiner Mutter"
+    "de": "Zu seiner Mutter",
+    "uk": "До своєї матері"
    },
    {
     "ru": "К своему отцу",
     "en": "To his father",
-    "de": "Zu seinem Vater"
+    "de": "Zu seinem Vater",
+    "uk": "До свого батька"
    },
    {
     "ru": "К старшему брату",
     "en": "To his elder brother",
-    "de": "Zu seinem großen Bruder"
+    "de": "Zu seinem großen Bruder",
+    "uk": "До старшого брата"
    }
   ],
   "e": {
    "ru": "Трижды он вскакивал со словами «Вот я!» — и лишь на третий раз Эли понял, что мальчика зовёт Г-сподь.",
    "en": "Three times he jumped up saying “Here I am!” Only the third time did Eli understand that the L-rd was calling him.",
-   "de": "Dreimal sprang er auf und rief: „Hier bin ich!“ Erst beim dritten Mal begriff Eli, dass der Ewige ihn rief."
+   "de": "Dreimal sprang er auf und rief: „Hier bin ich!“ Erst beim dritten Mal begriff Eli, dass der Ewige ihn rief.",
+   "uk": "Тричі він схоплювався зі словами «Ось я!» — і лише на третій раз Елі зрозумів, що хлопчика кличе Г-сподь."
   }
  },
  {
@@ -74,34 +86,40 @@
   "q": {
    "ru": "Что Эли велел мальчику Шмуэлю ответить, если его снова позовут ночью?",
    "en": "What did Eli tell the boy Samuel to answer if he was called again in the night?",
-   "de": "Was sollte der Junge Schmuel nach Elis Rat antworten, wenn man ihn nachts wieder ruft?"
+   "de": "Was sollte der Junge Schmuel nach Elis Rat antworten, wenn man ihn nachts wieder ruft?",
+   "uk": "Що Елі велів хлопчикові Шмуелю відповісти, якщо його знову покличуть уночі?"
   },
   "o": [
    {
     "ru": "«Говори, Г-споди, ибо слышит раб Твой»",
     "en": "“Speak, L-rd, for Your servant is listening”",
-    "de": "„Rede, Ewiger, denn Dein Diener hört“"
+    "de": "„Rede, Ewiger, denn Dein Diener hört“",
+    "uk": "«Говори, Г-споди, бо слухає раб Твій»"
    },
    {
     "ru": "«Вот я, учитель, я уже бегу к тебе»",
     "en": "“Here I am, teacher, I am running to you”",
-    "de": "„Hier bin ich, Lehrer, ich laufe schon zu dir“"
+    "de": "„Hier bin ich, Lehrer, ich laufe schon zu dir“",
+    "uk": "«Ось я, учителю, я вже біжу до тебе»"
    },
    {
     "ru": "«Подожди, Г-споди, до восхода солнца»",
     "en": "“Wait, L-rd, until the sun rises”",
-    "de": "„Warte, Ewiger, bis die Sonne aufgeht“"
+    "de": "„Warte, Ewiger, bis die Sonne aufgeht“",
+    "uk": "«Зачекай, Г-споди, до сходу сонця»"
    },
    {
     "ru": "«Г-споди, пошли к народу кого-нибудь другого»",
     "en": "“L-rd, send someone else to the people”",
-    "de": "„Ewiger, schick einen anderen zum Volk“"
+    "de": "„Ewiger, schick einen anderen zum Volk“",
+    "uk": "«Г-споди, пошли до народу когось іншого»"
    }
   ],
   "e": {
    "ru": "С этих слов началась жизнь пророка: из готовности помогать людям выросла готовность слышать Б-га.",
    "en": "With these words a prophet’s life began: out of his readiness to help people grew his readiness to hear G-d.",
-   "de": "Mit diesen Worten begann das Leben eines Propheten: Wer Menschen helfen will, wird bereit, G-tt zu hören."
+   "de": "Mit diesen Worten begann das Leben eines Propheten: Wer Menschen helfen will, wird bereit, G-tt zu hören.",
+   "uk": "З цих слів почалося життя пророка: з готовності допомагати людям виросла готовність чути Б-га."
   }
  },
  {
@@ -110,34 +128,40 @@
   "q": {
    "ru": "Почему Шмуэль боялся рассказать Эли о своём первом пророчестве?",
    "en": "Why was Samuel afraid to tell Eli about his first prophecy?",
-   "de": "Warum fürchtete sich Schmuel, Eli von seiner ersten Prophezeiung zu erzählen?"
+   "de": "Warum fürchtete sich Schmuel, Eli von seiner ersten Prophezeiung zu erzählen?",
+   "uk": "Чому Шмуель боявся розповісти Елі про своє перше пророцтво?"
   },
   "o": [
    {
     "ru": "Это был приговор дому Эли",
     "en": "It was a verdict on Eli’s family",
-    "de": "Es war das Urteil über Elis Haus"
+    "de": "Es war das Urteil über Elis Haus",
+    "uk": "Це був вирок дому Елі"
    },
    {
     "ru": "Он забыл половину услышанного",
     "en": "He had forgotten half of what he heard",
-    "de": "Er hatte die Hälfte vergessen"
+    "de": "Er hatte die Hälfte vergessen",
+    "uk": "Він забув половину почутого"
    },
    {
     "ru": "Ему велели хранить это в тайне",
     "en": "He was ordered to keep it a secret",
-    "de": "Er sollte es geheim halten"
+    "de": "Er sollte es geheim halten",
+    "uk": "Йому веліли зберігати це в таємниці"
    },
    {
     "ru": "Он думал, что это был только сон",
     "en": "He thought it had been only a dream",
-    "de": "Er hielt es nur für einen Traum"
+    "de": "Er hielt es nur für einen Traum",
+    "uk": "Він думав, що це був лише сон"
    }
   ],
   "e": {
    "ru": "Эли сам попросил ничего не скрывать и принял тяжёлую весть: «Он — Г-сподь; что Ему угодно, то да сделает».",
    "en": "Eli asked him to hide nothing and accepted the hard news: “He is the L-rd; let Him do what is good in His eyes.”",
-   "de": "Eli wollte alles hören und nahm es an: „Er ist der Ewige. Er soll tun, was in Seinen Augen gut ist.“"
+   "de": "Eli wollte alles hören und nahm es an: „Er ist der Ewige. Er soll tun, was in Seinen Augen gut ist.“",
+   "uk": "Елі сам попросив нічого не приховувати й прийняв тяжку звістку: «Він — Г-сподь; що Йому до вподоби, те нехай і зробить»."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "С кем мудрецы сравнивают пророка Шмуэля в его поколении?",
    "en": "To whom do our Sages compare the prophet Samuel in his generation?",
-   "de": "Mit wem vergleichen unsere Weisen den Propheten Schmuel in seiner Generation?"
+   "de": "Mit wem vergleichen unsere Weisen den Propheten Schmuel in seiner Generation?",
+   "uk": "З ким мудреці порівнюють пророка Шмуеля в його поколінні?"
   },
   "o": [
    {
     "ru": "С Моше и Аґароном",
     "en": "To Moshe and Aharon",
-    "de": "Mit Mosche und Aharon"
+    "de": "Mit Mosche und Aharon",
+    "uk": "З Моше й Агароном"
    },
    {
     "ru": "С Адамом и Ноахом",
     "en": "To Adam and Noach",
-    "de": "Mit Adam und Noach"
+    "de": "Mit Adam und Noach",
+    "uk": "З Адамом і Ноахом"
    },
    {
     "ru": "С Йосефом и Биньямином",
     "en": "To Yosef and Benjamin",
-    "de": "Mit Josef und Binjamin"
+    "de": "Mit Josef und Binjamin",
+    "uk": "З Йосефом і Біньяміном"
    },
    {
     "ru": "С Эсавом и Яаковом",
     "en": "To Esav and Yaakov",
-    "de": "Mit Esaw und Jaakow"
+    "de": "Mit Esaw und Jaakow",
+    "uk": "З Есавом і Яаковом"
    }
   ],
   "e": {
    "ru": "Шмуэль всю жизнь судил народ и сам каждый год обходил города, чтобы прийти к людям.",
    "en": "Samuel judged the people all his life, and every year he himself went from town to town to come to them.",
-   "de": "Schmuel war sein Leben lang Richter und zog jedes Jahr selbst von Stadt zu Stadt, um zu den Leuten zu kommen."
+   "de": "Schmuel war sein Leben lang Richter und zog jedes Jahr selbst von Stadt zu Stadt, um zu den Leuten zu kommen.",
+   "uk": "Шмуель усе життя судив народ і сам щороку обходив міста, щоб прийти до людей."
   }
  }
 ]

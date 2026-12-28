@@ -4,34 +4,40 @@
   "q": {
    "ru": "Из чьего рода произойдёт Машиах?",
    "en": "From whose family will Moshiach come?",
-   "de": "Aus wessen Familie kommt der Moschiach?"
+   "de": "Aus wessen Familie kommt der Moschiach?",
+   "uk": "З чийого роду походитиме Машиах?"
   },
   "o": [
    {
     "ru": "Из рода царя Давида",
     "en": "From the family of King David",
-    "de": "Aus der Familie von König David"
+    "de": "Aus der Familie von König David",
+    "uk": "З роду царя Давида"
    },
    {
     "ru": "Из рода царя Шауля",
     "en": "From the family of King Saul",
-    "de": "Aus der Familie von König Schaul"
+    "de": "Aus der Familie von König Schaul",
+    "uk": "З роду царя Шауля"
    },
    {
     "ru": "Из рода судьи Гидона",
     "en": "From the family of the judge Gideon",
-    "de": "Aus der Familie des Richters Gidon"
+    "de": "Aus der Familie des Richters Gidon",
+    "uk": "З роду судді Ґідона"
    },
    {
     "ru": "Из рода пророка Шмуэля",
     "en": "From the family of the prophet Samuel",
-    "de": "Aus der Familie des Propheten Schmuel"
+    "de": "Aus der Familie des Propheten Schmuel",
+    "uk": "З роду пророка Шмуеля"
    }
   ],
   "e": {
    "ru": "Йешаяґу назвал его побегом «из пня Ишая», а Ишай — отец Давида.",
    "en": "Isaiah called him a shoot “out of the stump of Yishai,” and Yishai was David’s father.",
-   "de": "Jeschajahu nannte ihn einen Spross „aus dem Stumpf Jischais“, und Jischai war Davids Vater."
+   "de": "Jeschajahu nannte ihn einen Spross „aus dem Stumpf Jischais“, und Jischai war Davids Vater.",
+   "uk": "Єшаягу назвав його пагоном «із пня Їшая», а Їшай — батько Давида."
   }
  },
  {
@@ -40,34 +46,40 @@
   "q": {
    "ru": "Как, по словам Йешаяґу, будет судить царь-Машиах?",
    "en": "How, in Isaiah’s words, will King Moshiach judge?",
-   "de": "Wie wird der König Moschiach nach Jeschajahus Worten richten?"
+   "de": "Wie wird der König Moschiach nach Jeschajahus Worten richten?",
+   "uk": "Як, за словами Єшаягу, судитиме цар-Машиах?"
   },
   "o": [
    {
     "ru": "По правде, а не по тому, что видят глаза",
     "en": "By the truth, not by what the eyes see",
-    "de": "Nach der Wahrheit, nicht nach dem Augenschein"
+    "de": "Nach der Wahrheit, nicht nach dem Augenschein",
+    "uk": "По правді, а не за тим, що бачать очі"
    },
    {
     "ru": "По жребию, который бросят перед народом",
     "en": "By lots cast in front of the people",
-    "de": "Durch ein Los, das man vor dem Volk wirft"
+    "de": "Durch ein Los, das man vor dem Volk wirft",
+    "uk": "За жеребом, який кинуть перед народом"
    },
    {
     "ru": "По знатности тех, кто пришёл на суд",
     "en": "By how noble the people in court are",
-    "de": "Danach, wie vornehm die Leute vor Gericht sind"
+    "de": "Danach, wie vornehm die Leute vor Gericht sind",
+    "uk": "За знатністю тих, хто прийшов на суд"
    },
    {
     "ru": "По совету царей соседних народов",
     "en": "By the advice of the neighboring kings",
-    "de": "Nach dem Rat der Könige der Nachbarvölker"
+    "de": "Nach dem Rat der Könige der Nachbarvölker",
+    "uk": "За порадою царів сусідніх народів"
    }
   ],
   "e": {
    "ru": "Он рассудит бедных по правде: мудрость видит глубже, чем глаза.",
    "en": "He will judge the poor with righteousness: wisdom sees deeper than the eyes.",
-   "de": "Er richtet die Armen gerecht: Weisheit sieht tiefer als die Augen."
+   "de": "Er richtet die Armen gerecht: Weisheit sieht tiefer als die Augen.",
+   "uk": "Він розсудить бідних по правді: мудрість бачить глибше, ніж очі."
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "Рядом с кем будет жить волк в пророчестве Йешаяґу о днях Машиаха?",
    "en": "Beside whom will the wolf live in Isaiah’s prophecy about the days of Moshiach?",
-   "de": "Neben wem wohnt der Wolf in Jeschajahus Prophezeiung über die Tage des Moschiach?"
+   "de": "Neben wem wohnt der Wolf in Jeschajahus Prophezeiung über die Tage des Moschiach?",
+   "uk": "Поруч із ким житиме вовк у пророцтві Єшаягу про дні Машиаха?"
   },
   "o": [
    {
     "ru": "Рядом с ягнёнком",
     "en": "Beside the lamb",
-    "de": "Neben dem Lamm"
+    "de": "Neben dem Lamm",
+    "uk": "Поруч із ягням"
    },
    {
     "ru": "Рядом с лисицей",
     "en": "Beside the fox",
-    "de": "Neben dem Fuchs"
+    "de": "Neben dem Fuchs",
+    "uk": "Поруч із лисицею"
    },
    {
     "ru": "Рядом с орлом",
     "en": "Beside the eagle",
-    "de": "Neben dem Adler"
+    "de": "Neben dem Adler",
+    "uk": "Поруч з орлом"
    },
    {
     "ru": "Рядом с верблюдом",
     "en": "Beside the camel",
-    "de": "Neben dem Kamel"
+    "de": "Neben dem Kamel",
+    "uk": "Поруч із верблюдом"
    }
   ],
   "e": {
    "ru": "А барс ляжет рядом с козлёнком, и маленький мальчик будет их водить.",
    "en": "And the leopard will lie down beside the kid, and a little boy will lead them.",
-   "de": "Und der Leopard liegt neben dem Zicklein, und ein kleiner Junge führt sie."
+   "de": "Und der Leopard liegt neben dem Zicklein, und ein kleiner Junge führt sie.",
+   "uk": "А барс ляже поруч із козеням, і маленький хлопчик водитиме їх."
   }
  },
  {
@@ -111,34 +129,40 @@
   "q": {
    "ru": "Почему, по словам Йешаяґу, в будущем никто не станет делать зла?",
    "en": "Why, in Isaiah’s words, will no one do evil in the future?",
-   "de": "Warum tut nach Jeschajahus Worten in der Zukunft keiner mehr Böses?"
+   "de": "Warum tut nach Jeschajahus Worten in der Zukunft keiner mehr Böses?",
+   "uk": "Чому, за словами Єшаягу, у майбутньому ніхто не чинитиме зла?"
   },
   "o": [
    {
     "ru": "Земля будет полна знанием Г-спода",
     "en": "The earth will be full of the knowledge of the L-rd",
-    "de": "Die Erde ist voll von der Erkenntnis des Ewigen"
+    "de": "Die Erde ist voll von der Erkenntnis des Ewigen",
+    "uk": "Земля буде повна знанням Г-спода"
    },
    {
     "ru": "В каждом городе поставят сильную стражу",
     "en": "Every city will have a strong guard",
-    "de": "In jeder Stadt steht eine starke Wache"
+    "de": "In jeder Stadt steht eine starke Wache",
+    "uk": "У кожному місті поставлять сильну варту"
    },
    {
     "ru": "Народы разойдутся далеко друг от друга",
     "en": "The nations will move far away from each other",
-    "de": "Die Völker ziehen weit voneinander weg"
+    "de": "Die Völker ziehen weit voneinander weg",
+    "uk": "Народи розійдуться далеко один від одного"
    },
    {
     "ru": "Все люди станут одинаково богатыми",
     "en": "All people will be equally rich",
-    "de": "Alle Menschen sind gleich reich"
+    "de": "Alle Menschen sind gleich reich",
+    "uk": "Усі люди стануть однаково багатими"
    }
   ],
   "e": {
    "ru": "Знания будет столько, сколько воды в море: «как воды покрывают море».",
    "en": "There will be as much knowledge as there is water in the sea: “as water covers the sea.”",
-   "de": "Es gibt so viel Erkenntnis wie Wasser im Meer: „wie Wasser das Meer bedeckt“."
+   "de": "Es gibt so viel Erkenntnis wie Wasser im Meer: „wie Wasser das Meer bedeckt“.",
+   "uk": "Знання буде стільки, скільки води в морі: «як води вкривають море»."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Когда мы поём стих Йешаяґу «Будете черпать воду с радостью»?",
    "en": "When do we sing Isaiah’s verse “You will draw water with joy”?",
-   "de": "Wann singen wir Jeschajahus Vers „Ihr werdet mit Freude Wasser schöpfen“?"
+   "de": "Wann singen wir Jeschajahus Vers „Ihr werdet mit Freude Wasser schöpfen“?",
+   "uk": "Коли ми співаємо вірш Єшаягу «Черпатимете воду з радістю»?"
   },
   "o": [
    {
     "ru": "В авдале, на исходе Шабата",
     "en": "In Havdalah, when Shabbat ends",
-    "de": "In der Hawdala, am Ausgang des Schabbat"
+    "de": "In der Hawdala, am Ausgang des Schabbat",
+    "uk": "В авдалі, на виході Шабату"
    },
    {
     "ru": "Перед зажиганием свечей в пятницу",
     "en": "Before lighting candles on Friday",
-    "de": "Vor dem Kerzenzünden am Freitag"
+    "de": "Vor dem Kerzenzünden am Freitag",
+    "uk": "Перед запалюванням свічок у п’ятницю"
    },
    {
     "ru": "Перед чтением Мегилы в Пурим",
     "en": "Before the Megillah reading on Purim",
-    "de": "Vor dem Lesen der Megilla an Purim"
+    "de": "Vor dem Lesen der Megilla an Purim",
+    "uk": "Перед читанням Меґіли у Пурим"
    },
    {
     "ru": "Перед постом Девятого ава",
     "en": "Before the fast of the Ninth of Av",
-    "de": "Vor dem Fasten am 9. Aw"
+    "de": "Vor dem Fasten am 9. Aw",
+    "uk": "Перед постом Дев’ятого ава"
    }
   ],
   "e": {
    "ru": "Так мы провожаем святой день и уносим его свет в будни.",
    "en": "That is how we say goodbye to the holy day and carry its light into the week.",
-   "de": "So verabschieden wir den heiligen Tag und nehmen sein Licht mit in den Alltag."
+   "de": "So verabschieden wir den heiligen Tag und nehmen sein Licht mit in den Alltag.",
+   "uk": "Так ми проводжаємо святий день і забираємо його світло в будні."
   }
  }
 ]

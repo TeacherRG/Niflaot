@@ -5,34 +5,40 @@
   "q": {
    "ru": "Чему Г-сподь научил Шмуэля, когда тот принял высокого Элиава за будущего царя?",
    "en": "What did the L-rd teach Samuel when he took tall Eliab for the future king?",
-   "de": "Was lehrte der Ewige Schmuel, als dieser den großen Eliaw für den künftigen König hielt?"
+   "de": "Was lehrte der Ewige Schmuel, als dieser den großen Eliaw für den künftigen König hielt?",
+   "uk": "Чого Г-сподь навчив Шмуеля, коли той прийняв високого Еліава за майбутнього царя?"
   },
   "o": [
    {
     "ru": "Г-сподь смотрит на сердце",
     "en": "The L-rd looks at the heart",
-    "de": "Der Ewige sieht auf das Herz"
+    "de": "Der Ewige sieht auf das Herz",
+    "uk": "Г-сподь дивиться на серце"
    },
    {
     "ru": "Царём станет старший сын",
     "en": "The eldest son will be king",
-    "de": "Der älteste Sohn wird König"
+    "de": "Der älteste Sohn wird König",
+    "uk": "Царем стане старший син"
    },
    {
     "ru": "Царя выберет сам народ",
     "en": "The people will choose the king",
-    "de": "Das Volk wählt den König selbst"
+    "de": "Das Volk wählt den König selbst",
+    "uk": "Царя обере сам народ"
    },
    {
     "ru": "Царь должен быть выше всех",
     "en": "A king must be taller than everyone",
-    "de": "Ein König muss größer sein als alle"
+    "de": "Ein König muss größer sein als alle",
+    "uk": "Цар має бути вищим за всіх"
    }
   ],
   "e": {
    "ru": "Люди смотрят на рост и лицо, поэтому пастушка Давида сначала даже не позвали.",
    "en": "People look at height and faces; that is why at first no one even called David the shepherd boy.",
-   "de": "Menschen sehen auf Größe und Aussehen. Darum rief man den Hirtenjungen David zuerst gar nicht."
+   "de": "Menschen sehen auf Größe und Aussehen. Darum rief man den Hirtenjungen David zuerst gar nicht.",
+   "uk": "Люди дивляться на зріст і обличчя, тому пастушка Давида спочатку навіть не покликали."
   }
  },
  {
@@ -40,34 +46,40 @@
   "q": {
    "ru": "Что делал Давид, когда пророк Шмуэль пришёл в дом его отца Ишая?",
    "en": "What was David doing when the prophet Samuel came to his father Yishai’s house?",
-   "de": "Was machte David, als der Prophet Schmuel ins Haus seines Vaters Jischai kam?"
+   "de": "Was machte David, als der Prophet Schmuel ins Haus seines Vaters Jischai kam?",
+   "uk": "Що робив Давид, коли пророк Шмуель прийшов до дому його батька Їшая?"
   },
   "o": [
    {
     "ru": "Пас овец",
     "en": "He was tending the sheep",
-    "de": "Er hütete die Schafe"
+    "de": "Er hütete die Schafe",
+    "uk": "Пас овець"
    },
    {
     "ru": "Пахал поле",
     "en": "He was plowing a field",
-    "de": "Er pflügte ein Feld"
+    "de": "Er pflügte ein Feld",
+    "uk": "Орав поле"
    },
    {
     "ru": "Чинил сети",
     "en": "He was mending nets",
-    "de": "Er flickte Netze"
+    "de": "Er flickte Netze",
+    "uk": "Лагодив сіті"
    },
    {
     "ru": "Собирал виноград",
     "en": "He was picking grapes",
-    "de": "Er erntete Trauben"
+    "de": "Er erntete Trauben",
+    "uk": "Збирав виноград"
    }
   ],
   "e": {
    "ru": "За младшим сыном послали, и Шмуэль помазал его елеем среди братьев.",
    "en": "They sent for the youngest son, and Samuel anointed him with oil among his brothers.",
-   "de": "Man ließ den Jüngsten holen, und Schmuel salbte ihn mitten unter seinen Brüdern mit Öl."
+   "de": "Man ließ den Jüngsten holen, und Schmuel salbte ihn mitten unter seinen Brüdern mit Öl.",
+   "uk": "По молодшого сина послали, і Шмуель помазав його єлеєм серед братів."
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "Сколько дней подряд Гольят выходил вызывать воинов Израиля на бой?",
    "en": "How many days in a row did Goliath come out to challenge the men of Israel?",
-   "de": "Wie viele Tage hintereinander forderte Goljat die Kämpfer Israels heraus?"
+   "de": "Wie viele Tage hintereinander forderte Goljat die Kämpfer Israels heraus?",
+   "uk": "Скільки днів поспіль Ґольят виходив викликати воїнів Ізраїлю на бій?"
   },
   "o": [
    {
     "ru": "Сорок",
     "en": "Forty",
-    "de": "Vierzig"
+    "de": "Vierzig",
+    "uk": "Сорок"
    },
    {
     "ru": "Семь",
     "en": "Seven",
-    "de": "Sieben"
+    "de": "Sieben",
+    "uk": "Сім"
    },
    {
     "ru": "Двенадцать",
     "en": "Twelve",
-    "de": "Zwölf"
+    "de": "Zwölf",
+    "uk": "Дванадцять"
    },
    {
     "ru": "Сто",
     "en": "One hundred",
-    "de": "Hundert"
+    "de": "Hundert",
+    "uk": "Сто"
    }
   ],
   "e": {
    "ru": "Утром и вечером он кричал через долину Эла, и никто не решался выйти — пока не пришёл Давид.",
    "en": "Morning and evening he shouted across the Valley of Elah, and no one dared go out — until David came.",
-   "de": "Morgens und abends schrie er durch das Tal Ela, und niemand traute sich hinaus – bis David kam."
+   "de": "Morgens und abends schrie er durch das Tal Ela, und niemand traute sich hinaus – bis David kam.",
+   "uk": "Уранці й увечері він кричав через долину Ела, і ніхто не наважувався вийти — доки не прийшов Давид."
   }
  },
  {
@@ -110,34 +128,40 @@
   "q": {
    "ru": "Почему Давид снял доспехи Шауля перед боем с Гольятом?",
    "en": "Why did David take off Saul’s armor before he fought Goliath?",
-   "de": "Warum legte David vor dem Kampf mit Goljat Schauls Rüstung wieder ab?"
+   "de": "Warum legte David vor dem Kampf mit Goljat Schauls Rüstung wieder ab?",
+   "uk": "Чому Давид зняв обладунки Шауля перед боєм із Ґольятом?"
   },
   "o": [
    {
     "ru": "Он к ним не привык",
     "en": "He was not used to it",
-    "de": "Er war sie nicht gewohnt"
+    "de": "Er war sie nicht gewohnt",
+    "uk": "Він до них не звик"
    },
    {
     "ru": "Их попросил Йонатан",
     "en": "Jonathan asked for it",
-    "de": "Jehonatan bat ihn darum"
+    "de": "Jehonatan bat ihn darum",
+    "uk": "Їх попросив Йонатан"
    },
    {
     "ru": "Они были пробиты",
     "en": "It was full of holes",
-    "de": "Sie hatte Löcher"
+    "de": "Sie hatte Löcher",
+    "uk": "Вони були пробиті"
    },
    {
     "ru": "Шауль передумал",
     "en": "Saul changed his mind",
-    "de": "Schaul überlegte es sich anders"
+    "de": "Schaul überlegte es sich anders",
+    "uk": "Шауль передумав"
    }
   ],
   "e": {
    "ru": "Он вышел как пастух: с посохом, пращой и пятью гладкими камнями из ручья.",
    "en": "He went out as a shepherd, with a staff, a sling and five smooth stones from the stream.",
-   "de": "Er ging als Hirte hinaus: mit Stab, Schleuder und fünf glatten Steinen aus dem Bach."
+   "de": "Er ging als Hirte hinaus: mit Stab, Schleuder und fünf glatten Steinen aus dem Bach.",
+   "uk": "Він вийшов як пастух: із посохом, пращею і п’ятьма гладенькими каменями зі струмка."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Что, по словам Давида Гольяту, узнает вся земля после их поединка?",
    "en": "What did David tell Goliath the whole earth would know after their fight?",
-   "de": "Was wird nach Davids Worten an Goljat die ganze Erde nach ihrem Kampf erkennen?"
+   "de": "Was wird nach Davids Worten an Goljat die ganze Erde nach ihrem Kampf erkennen?",
+   "uk": "Що, як сказав Давид Ґольяту, дізнається вся земля після їхнього поєдинку?"
   },
   "o": [
    {
     "ru": "Что есть Б-г у Израиля",
     "en": "That Israel has a G-d",
-    "de": "Dass Israel einen G-tt hat"
+    "de": "Dass Israel einen G-tt hat",
+    "uk": "Що є Б-г в Ізраїлю"
    },
    {
     "ru": "Что праща сильнее меча",
     "en": "That a sling is stronger than a sword",
-    "de": "Dass eine Schleuder stärker ist als ein Schwert"
+    "de": "Dass eine Schleuder stärker ist als ein Schwert",
+    "uk": "Що праща сильніша за меч"
    },
    {
     "ru": "Что Шауль — великий царь",
     "en": "That Saul is a great king",
-    "de": "Dass Schaul ein großer König ist"
+    "de": "Dass Schaul ein großer König ist",
+    "uk": "Що Шауль — великий цар"
    },
    {
     "ru": "Что пастухи храбрее воинов",
     "en": "That shepherds are braver than soldiers",
-    "de": "Dass Hirten mutiger sind als Krieger"
+    "de": "Dass Hirten mutiger sind als Krieger",
+    "uk": "Що пастухи хоробріші за воїнів"
    }
   ],
   "e": {
    "ru": "Давид шёл на Гольята не со своей силой, а «с Именем Г-спода Воинств».",
    "en": "David came at Goliath not with his own strength but “with the Name of the L-rd of Hosts.”",
-   "de": "David kam nicht mit eigener Kraft, sondern „mit dem Namen des Ewigen der Heerscharen“."
+   "de": "David kam nicht mit eigener Kraft, sondern „mit dem Namen des Ewigen der Heerscharen“.",
+   "uk": "Давид ішов на Ґольята не зі своєю силою, а «з Іменем Г-спода Воїнств»."
   }
  }
 ]

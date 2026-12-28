@@ -4,34 +4,40 @@
   "q": {
    "ru": "Кто приносил хлеб и мясо пророку Элияґу у потока Крит?",
    "en": "Who brought bread and meat to the prophet Elijah by the stream of Cherith?",
-   "de": "Wer brachte dem Propheten Elijahu am Bach Krit Brot und Fleisch?"
+   "de": "Wer brachte dem Propheten Elijahu am Bach Krit Brot und Fleisch?",
+   "uk": "Хто приносив хліб і м’ясо пророкові Еліягу біля потоку Кріт?"
   },
   "o": [
    {
     "ru": "Вороны",
     "en": "Ravens",
-    "de": "Raben"
+    "de": "Raben",
+    "uk": "Круки"
    },
    {
     "ru": "Орлы",
     "en": "Eagles",
-    "de": "Adler"
+    "de": "Adler",
+    "uk": "Орли"
    },
    {
     "ru": "Пастухи",
     "en": "Shepherds",
-    "de": "Hirten"
+    "de": "Hirten",
+    "uk": "Пастухи"
    },
    {
     "ru": "Купцы",
     "en": "Merchants",
-    "de": "Kaufleute"
+    "de": "Kaufleute",
+    "uk": "Купці"
    }
   ],
   "e": {
    "ru": "Они прилетали утром и вечером, а воду он пил из потока, пока тот не высох.",
    "en": "They came every morning and evening, and he drank from the stream until it dried up.",
-   "de": "Sie kamen jeden Morgen und jeden Abend, und er trank aus dem Bach, bis der austrocknete."
+   "de": "Sie kamen jeden Morgen und jeden Abend, und er trank aus dem Bach, bis der austrocknete.",
+   "uk": "Вони прилітали вранці та ввечері, а воду він пив із потоку, доки той не висох."
   }
  },
  {
@@ -39,34 +45,40 @@
   "q": {
    "ru": "Что не кончалось у вдовы из Царфата, которая накормила Элияґу?",
    "en": "What never ran out for the widow of Zarephath who fed Elijah?",
-   "de": "Was ging der Witwe aus Zarfat, die Elijahu zu essen gab, nicht aus?"
+   "de": "Was ging der Witwe aus Zarfat, die Elijahu zu essen gab, nicht aus?",
+   "uk": "Що не закінчувалося у вдови з Царфата, яка нагодувала Еліягу?"
   },
   "o": [
    {
     "ru": "Мука и масло",
     "en": "Flour and oil",
-    "de": "Mehl und Öl"
+    "de": "Mehl und Öl",
+    "uk": "Борошно й олія"
    },
    {
     "ru": "Вода и соль",
     "en": "Water and salt",
-    "de": "Wasser und Salz"
+    "de": "Wasser und Salz",
+    "uk": "Вода й сіль"
    },
    {
     "ru": "Вино и мёд",
     "en": "Wine and honey",
-    "de": "Wein und Honig"
+    "de": "Wein und Honig",
+    "uk": "Вино й мед"
    },
    {
     "ru": "Молоко и сыр",
     "en": "Milk and cheese",
-    "de": "Milch und Käse"
+    "de": "Milch und Käse",
+    "uk": "Молоко й сир"
    }
   ],
   "e": {
    "ru": "Она поделилась последней лепёшкой — и еды хватило на все годы засухи.",
    "en": "She shared her last flat cake, and there was enough food for all the years of the drought.",
-   "de": "Sie teilte ihr letztes Fladenbrot, und das Essen reichte für alle Jahre der Dürre."
+   "de": "Sie teilte ihr letztes Fladenbrot, und das Essen reichte für alle Jahre der Dürre.",
+   "uk": "Вона поділилася останнім коржиком — і їжі вистачило на всі роки посухи."
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "Что хотел сказать Элияґу словами «Долго ли вы будете скакать между двумя ветвями?»",
    "en": "What did Elijah mean by the words “How long will you hop between two branches?”",
-   "de": "Was meinte Elijahu mit den Worten: „Wie lange wollt ihr noch zwischen zwei Zweigen hüpfen?“"
+   "de": "Was meinte Elijahu mit den Worten: „Wie lange wollt ihr noch zwischen zwei Zweigen hüpfen?“",
+   "uk": "Що хотів сказати Еліягу словами «Чи довго ви скакатимете між двома гілками»?"
   },
   "o": [
    {
     "ru": "Выберите, кому служить: Г-споду или Баалу",
     "en": "Choose whom to serve: the L-rd or Baal",
-    "de": "Entscheidet, wem ihr dient: dem Ewigen oder dem Baal"
+    "de": "Entscheidet, wem ihr dient: dem Ewigen oder dem Baal",
+    "uk": "Оберіть, кому служити: Г-споду чи Баалові"
    },
    {
     "ru": "Выберите себе нового царя вместо Ахава",
     "en": "Choose a new king in place of Ahab",
-    "de": "Wählt euch statt Achaw einen neuen König"
+    "de": "Wählt euch statt Achaw einen neuen König",
+    "uk": "Оберіть собі нового царя замість Ахава"
    },
    {
     "ru": "Перестаньте спорить из-за полей и садов",
     "en": "Stop quarreling over fields and gardens",
-    "de": "Hört auf, um Felder und Gärten zu streiten"
+    "de": "Hört auf, um Felder und Gärten zu streiten",
+    "uk": "Перестаньте сперечатися через поля й сади"
    },
    {
     "ru": "Решите, где жить: на севере или на юге",
     "en": "Decide where to live: in the north or the south",
-    "de": "Entscheidet, wo ihr leben wollt: im Norden oder im Süden"
+    "de": "Entscheidet, wo ihr leben wollt: im Norden oder im Süden",
+    "uk": "Вирішіть, де жити: на півночі чи на півдні"
    }
   ],
   "e": {
    "ru": "Нельзя стоять одной ногой тут, другой там. Народ сначала промолчал.",
    "en": "You cannot stand with one foot here and the other there. At first the people said nothing.",
-   "de": "Man kann nicht mit einem Bein hier und mit dem anderen dort stehen. Zuerst schwieg das Volk."
+   "de": "Man kann nicht mit einem Bein hier und mit dem anderen dort stehen. Zuerst schwieg das Volk.",
+   "uk": "Не можна стояти однією ногою тут, а другою там. Народ спершу промовчав."
   }
  },
  {
@@ -110,34 +128,40 @@
   "q": {
    "ru": "Чем Элияґу на горе Кармель велел трижды полить жертву и дрова?",
    "en": "What did Elijah have poured three times over the offering and the wood on Mount Carmel?",
-   "de": "Was ließ Elijahu auf dem Berg Karmel dreimal über die Opfergabe und das Holz gießen?"
+   "de": "Was ließ Elijahu auf dem Berg Karmel dreimal über die Opfergabe und das Holz gießen?",
+   "uk": "Чим Еліягу на горі Кармель звелів тричі полити жертву й дрова?"
   },
   "o": [
    {
     "ru": "Водой",
     "en": "Water",
-    "de": "Wasser"
+    "de": "Wasser",
+    "uk": "Водою"
    },
    {
     "ru": "Маслом",
     "en": "Oil",
-    "de": "Öl"
+    "de": "Öl",
+    "uk": "Олією"
    },
    {
     "ru": "Вином",
     "en": "Wine",
-    "de": "Wein"
+    "de": "Wein",
+    "uk": "Вином"
    },
    {
     "ru": "Молоком",
     "en": "Milk",
-    "de": "Milch"
+    "de": "Milch",
+    "uk": "Молоком"
    }
   ],
   "e": {
    "ru": "Чтобы никто не искал хитрости. Но огонь Г-сподень слизал даже воду во рву.",
    "en": "So that no one would suspect a trick. But the fire of the L-rd licked up even the water in the ditch.",
-   "de": "Damit niemand an einen Trick dachte. Aber das Feuer des Ewigen leckte sogar das Wasser im Graben auf."
+   "de": "Damit niemand an einen Trick dachte. Aber das Feuer des Ewigen leckte sogar das Wasser im Graben auf.",
+   "uk": "Щоб ніхто не шукав хитрощів. Та вогонь Г-сподній злизав навіть воду в рові."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Когда мы семь раз повторяем слова народа на горе Кармель: «Г-сподь — Он Б-г»?",
    "en": "When do we say seven times the people’s words from Mount Carmel, “The L-rd, He is G-d”?",
-   "de": "Wann sagen wir siebenmal die Worte des Volkes vom Berg Karmel: „Der Ewige, Er ist G-tt“?"
+   "de": "Wann sagen wir siebenmal die Worte des Volkes vom Berg Karmel: „Der Ewige, Er ist G-tt“?",
+   "uk": "Коли ми сім разів повторюємо слова народу на горі Кармель: «Г-сподь — Він Б-г»?"
   },
   "o": [
    {
     "ru": "В конце Йом Кипура",
     "en": "At the end of Yom Kippur",
-    "de": "Am Ende von Jom Kippur"
+    "de": "Am Ende von Jom Kippur",
+    "uk": "Наприкінці Йом Кіпура"
    },
    {
     "ru": "В начале седера Песаха",
     "en": "At the start of the Pesach Seder",
-    "de": "Am Anfang des Pessach-Seders"
+    "de": "Am Anfang des Pessach-Seders",
+    "uk": "На початку седера Песаха"
    },
    {
     "ru": "На исходе Симхат Тора",
     "en": "At the close of Simchat Torah",
-    "de": "Am Ausgang von Simchat Tora"
+    "de": "Am Ausgang von Simchat Tora",
+    "uk": "На завершення Сімхат Тора"
    },
    {
     "ru": "В первую ночь Хануки",
     "en": "On the first night of Chanukah",
-    "de": "In der ersten Nacht von Chanukka"
+    "de": "In der ersten Nacht von Chanukka",
+    "uk": "У першу ніч Хануки"
    }
   ],
   "e": {
    "ru": "Так закричал весь народ, когда с неба сошёл огонь.",
    "en": "That is what all the people cried when fire came down from heaven.",
-   "de": "So rief das ganze Volk, als Feuer vom Himmel fiel."
+   "de": "So rief das ganze Volk, als Feuer vom Himmel fiel.",
+   "uk": "Так закричав увесь народ, коли з неба зійшов вогонь."
   }
  }
 ]

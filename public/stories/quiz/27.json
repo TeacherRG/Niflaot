@@ -4,34 +4,40 @@
   "q": {
    "ru": "Кто царствовал над северными коленами, когда Давид был царём в Хевроне?",
    "en": "Who reigned over the northern tribes while David was king in Hebron?",
-   "de": "Wer war König über die nördlichen Stämme, als David in Chewron regierte?"
+   "de": "Wer war König über die nördlichen Stämme, als David in Chewron regierte?",
+   "uk": "Хто царював над північними колінами, коли Давид був царем у Хевроні?"
   },
   "o": [
    {
     "ru": "Иш-Бошет, сын Шауля",
     "en": "Ish-bosheth, Saul’s son",
-    "de": "Isch-Boschet, der Sohn Schauls"
+    "de": "Isch-Boschet, der Sohn Schauls",
+    "uk": "Іш-Бошет, син Шауля"
    },
    {
     "ru": "Йоав, сын Цруи",
     "en": "Joab, the son of Zeruiah",
-    "de": "Joaw, der Sohn von Zeruja"
+    "de": "Joaw, der Sohn von Zeruja",
+    "uk": "Йоав, син Цруї"
    },
    {
     "ru": "Авшалом, сын Давида",
     "en": "Absalom, David’s son",
-    "de": "Awschalom, der Sohn Davids"
+    "de": "Awschalom, der Sohn Davids",
+    "uk": "Авшалом, син Давида"
    },
    {
     "ru": "Элиав, сын Ишая",
     "en": "Eliab, Yishai’s son",
-    "de": "Eliaw, der Sohn von Jischai"
+    "de": "Eliaw, der Sohn von Jischai",
+    "uk": "Еліав, син Їшая"
    }
   ],
   "e": {
    "ru": "Царём его сделал военачальник Авнер. Дом Шауля слабел, а Давид всё усиливался.",
    "en": "The commander Abner made him king. The House of Saul grew weaker, and David grew stronger.",
-   "de": "Der Heerführer Awner machte ihn zum König. Das Haus Schauls wurde schwächer, David immer stärker."
+   "de": "Der Heerführer Awner machte ihn zum König. Das Haus Schauls wurde schwächer, David immer stärker.",
+   "uk": "Царем його зробив воєначальник Авнер. Дім Шауля слабшав, а Давид дедалі зміцнювався."
   }
  },
  {
@@ -40,34 +46,40 @@
   "q": {
    "ru": "За что Йоав, военачальник Давида, убил Авнера?",
    "en": "Why did Joab, David’s commander, kill Abner?",
-   "de": "Warum tötete Joaw, Davids Heerführer, Awner?"
+   "de": "Warum tötete Joaw, Davids Heerführer, Awner?",
+   "uk": "За що Йоав, воєначальник Давида, убив Авнера?"
   },
   "o": [
    {
     "ru": "За гибель своего брата Асаэля",
     "en": "For the death of his brother Asahel",
-    "de": "Wegen des Todes seines Bruders Asahel"
+    "de": "Wegen des Todes seines Bruders Asahel",
+    "uk": "За загибель свого брата Асаеля"
    },
    {
     "ru": "За отказ говорить с Давидом",
     "en": "For refusing to speak with David",
-    "de": "Weil er nicht mit David reden wollte"
+    "de": "Weil er nicht mit David reden wollte",
+    "uk": "За відмову говорити з Давидом"
    },
    {
     "ru": "За разрушение города Хеврона",
     "en": "For destroying the city of Hebron",
-    "de": "Weil er die Stadt Chewron zerstört hatte"
+    "de": "Weil er die Stadt Chewron zerstört hatte",
+    "uk": "За зруйнування міста Хеврона"
    },
    {
     "ru": "За союз с царём пелиштимлян",
     "en": "For an alliance with a Philistine king",
-    "de": "Weil er mit einem Philisterkönig verbündet war"
+    "de": "Weil er mit einem Philisterkönig verbündet war",
+    "uk": "За союз із царем пеліштимлян"
    }
   ],
   "e": {
    "ru": "Авнер сразил Асаэля, спасая свою жизнь. Йоав отомстил сам, без суда, — а Авнер уже пришёл к Давиду с миром.",
    "en": "Abner had struck Asahel to save his own life. Joab took revenge without a court, when Abner had already come in peace.",
-   "de": "Awner hatte Asahel getötet, um sein Leben zu retten. Joaw rächte sich ohne Gericht, obwohl Awner in Frieden kam."
+   "de": "Awner hatte Asahel getötet, um sein Leben zu retten. Joaw rächte sich ohne Gericht, obwohl Awner in Frieden kam.",
+   "uk": "Авнер убив Асаеля, рятуючи своє життя. Йоав помстився сам, без суду, — а Авнер уже прийшов до Давида з миром."
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "Что сделал Давид, когда хоронили Авнера?",
    "en": "What did David do when Abner was buried?",
-   "de": "Was tat David, als Awner begraben wurde?"
+   "de": "Was tat David, als Awner begraben wurde?",
+   "uk": "Що зробив Давид, коли ховали Авнера?"
   },
   "o": [
    {
     "ru": "Шёл за носилками и плакал",
     "en": "He walked behind the bier and wept",
-    "de": "Er ging hinter der Bahre her und weinte"
+    "de": "Er ging hinter der Bahre her und weinte",
+    "uk": "Ішов за ношами й плакав"
    },
    {
     "ru": "Остался дома и промолчал",
     "en": "He stayed at home and said nothing",
-    "de": "Er blieb zu Hause und schwieg"
+    "de": "Er blieb zu Hause und schwieg",
+    "uk": "Залишився вдома і промовчав"
    },
    {
     "ru": "Праздновал победу с войском",
     "en": "He celebrated a victory with his army",
-    "de": "Er feierte mit dem Heer einen Sieg"
+    "de": "Er feierte mit dem Heer einen Sieg",
+    "uk": "Святкував перемогу з військом"
    },
    {
     "ru": "Уехал из Хеврона в пустыню",
     "en": "He left Hebron for the desert",
-    "de": "Er zog aus Chewron in die Wüste"
+    "de": "Er zog aus Chewron in die Wüste",
+    "uk": "Поїхав із Хеврона в пустелю"
    }
   ],
   "e": {
    "ru": "Так весь Израиль понял, что Авнера убили не по воле царя.",
    "en": "This is how all Israel understood that Abner had not been killed by the king’s will.",
-   "de": "So verstand ganz Israel: Der König hatte Awners Tod nicht gewollt."
+   "de": "So verstand ganz Israel: Der König hatte Awners Tod nicht gewollt.",
+   "uk": "Так весь Ізраїль зрозумів, що Авнера вбили не з волі царя."
   }
  },
  {
@@ -111,34 +129,40 @@
   "q": {
    "ru": "С чьим трудом сравнивают царствование Давида слова, которые вспомнили старейшины в Хевроне?",
    "en": "To whose work do the words that the elders recalled in Hebron compare David’s reign?",
-   "de": "Mit wessen Arbeit vergleichen die Worte, an die die Ältesten in Chewron erinnerten, Davids Herrschaft?"
+   "de": "Mit wessen Arbeit vergleichen die Worte, an die die Ältesten in Chewron erinnerten, Davids Herrschaft?",
+   "uk": "З чиєю працею порівнюють царювання Давида слова, які згадали старійшини в Хевроні?"
   },
   "o": [
    {
     "ru": "С трудом пастуха",
     "en": "A shepherd’s",
-    "de": "Mit der Arbeit eines Hirten"
+    "de": "Mit der Arbeit eines Hirten",
+    "uk": "Із працею пастуха"
    },
    {
     "ru": "С трудом строителя",
     "en": "A builder’s",
-    "de": "Mit der Arbeit eines Baumeisters"
+    "de": "Mit der Arbeit eines Baumeisters",
+    "uk": "Із працею будівничого"
    },
    {
     "ru": "С трудом виноградаря",
     "en": "A vinedresser’s",
-    "de": "Mit der Arbeit eines Winzers"
+    "de": "Mit der Arbeit eines Winzers",
+    "uk": "Із працею виноградаря"
    },
    {
     "ru": "С трудом кормчего",
     "en": "A helmsman’s",
-    "de": "Mit der Arbeit eines Steuermanns"
+    "de": "Mit der Arbeit eines Steuermanns",
+    "uk": "Із працею стерничого"
    }
   ],
   "e": {
    "ru": "«Ты будешь пасти народ Мой Израиль»: царь не владеет людьми, а заботится о каждом.",
    "en": "“You will shepherd My people Israel”: a king does not own people; he takes care of each one.",
-   "de": "„Du sollst Mein Volk Israel weiden“: Ein König besitzt die Menschen nicht, er sorgt für jeden."
+   "de": "„Du sollst Mein Volk Israel weiden“: Ein König besitzt die Menschen nicht, er sorgt für jeden.",
+   "uk": "«Ти пастимеш народ Мій Ізраїль»: цар не володіє людьми, а дбає про кожного."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Сколько лет было Давиду, когда он стал царём?",
    "en": "How old was David when he became king?",
-   "de": "Wie alt war David, als er König wurde?"
+   "de": "Wie alt war David, als er König wurde?",
+   "uk": "Скільки років було Давидові, коли він став царем?"
   },
   "o": [
    {
     "ru": "Тридцать",
     "en": "Thirty",
-    "de": "Dreißig"
+    "de": "Dreißig",
+    "uk": "Тридцять"
    },
    {
     "ru": "Восемнадцать",
     "en": "Eighteen",
-    "de": "Achtzehn"
+    "de": "Achtzehn",
+    "uk": "Вісімнадцять"
    },
    {
     "ru": "Сорок",
     "en": "Forty",
-    "de": "Vierzig"
+    "de": "Vierzig",
+    "uk": "Сорок"
    },
    {
     "ru": "Пятьдесят",
     "en": "Fifty",
-    "de": "Fünfzig"
+    "de": "Fünfzig",
+    "uk": "П’ятдесят"
    }
   ],
   "e": {
    "ru": "Царствовал он сорок лет, из них первые семь с половиной — только над Йеґудой, в Хевроне.",
    "en": "He reigned for forty years, and for the first seven and a half only over Judah, in Hebron.",
-   "de": "Er regierte vierzig Jahre, in den ersten siebeneinhalb nur über Jehuda, in Chewron."
+   "de": "Er regierte vierzig Jahre, in den ersten siebeneinhalb nur über Jehuda, in Chewron.",
+   "uk": "Царював він сорок років, із них перші сім із половиною — тільки над Єгудою, у Хевроні."
   }
  }
 ]

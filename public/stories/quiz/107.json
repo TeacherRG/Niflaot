@@ -4,34 +4,40 @@
   "q": {
    "ru": "Что Даниэль и его друзья попросили есть и пить вместо яств царя Вавилона?",
    "en": "What did Daniel and his friends ask to eat and drink instead of the Babylonian king’s delicacies?",
-   "de": "Was wollten Daniel und seine Freunde essen und trinken statt der Speisen des Königs von Babylonien?"
+   "de": "Was wollten Daniel und seine Freunde essen und trinken statt der Speisen des Königs von Babylonien?",
+   "uk": "Що Даніель і його друзі попросили їсти й пити замість наїдків царя Вавилона?"
   },
   "o": [
    {
     "ru": "Овощи и воду",
     "en": "Vegetables and water",
-    "de": "Gemüse und Wasser"
+    "de": "Gemüse und Wasser",
+    "uk": "Овочі й воду"
    },
    {
     "ru": "Хлеб и молоко",
     "en": "Bread and milk",
-    "de": "Brot und Milch"
+    "de": "Brot und Milch",
+    "uk": "Хліб і молоко"
    },
    {
     "ru": "Рыбу и виноградный сок",
     "en": "Fish and grape juice",
-    "de": "Fisch und Traubensaft"
+    "de": "Fisch und Traubensaft",
+    "uk": "Рибу й виноградний сік"
    },
    {
     "ru": "Финики и козий сыр",
     "en": "Dates and goat cheese",
-    "de": "Datteln und Ziegenkäse"
+    "de": "Datteln und Ziegenkäse",
+    "uk": "Фініки й козячий сир"
    }
   ],
   "e": {
    "ru": "Еда с царского стола не была кошерной. А через десять дней четверо выглядели лучше всех остальных юношей.",
    "en": "The food from the king’s table was not kosher. And after ten days the four looked better than all the other young men.",
-   "de": "Das Essen vom Königstisch war nicht koscher. Und nach zehn Tagen sahen die vier besser aus als alle anderen Jungen."
+   "de": "Das Essen vom Königstisch war nicht koscher. Und nach zehn Tagen sahen die vier besser aus als alle anderen Jungen.",
+   "uk": "Їжа з царського столу не була кошерною. А за десять днів четверо мали кращий вигляд, ніж решта юнаків."
   }
  },
  {
@@ -40,34 +46,40 @@
   "q": {
    "ru": "Что Хананья, Мишаэль и Азарья сказали царю о том, как поступят, если Б-г не спасёт их из печи?",
    "en": "What did Hananiah, Mishael and Azariah tell the king they would do if G-d did not save them from the furnace?",
-   "de": "Was wollten Chananja, Mischael und Asarja laut ihrer Antwort an den König tun, wenn G-tt sie nicht aus dem Ofen rettet?"
+   "de": "Was wollten Chananja, Mischael und Asarja laut ihrer Antwort an den König tun, wenn G-tt sie nicht aus dem Ofen rettet?",
+   "uk": "Що Хананья, Мішаель та Азарья сказали цареві про те, як учинять, якщо Б-г не врятує їх із печі?"
   },
   "o": [
    {
     "ru": "И тогда не поклонятся истукану",
     "en": "Even then they would not bow to the statue",
-    "de": "Sich auch dann nicht vor dem Götzenbild verneigen"
+    "de": "Sich auch dann nicht vor dem Götzenbild verneigen",
+    "uk": "І тоді не вклоняться ідолові"
    },
    {
     "ru": "Тогда попросят ещё десять дней подумать",
     "en": "Then they would ask for ten more days to think",
-    "de": "Dann noch um zehn Tage Bedenkzeit bitten"
+    "de": "Dann noch um zehn Tage Bedenkzeit bitten",
+    "uk": "Тоді попросять ще десять днів подумати"
    },
    {
     "ru": "Тогда заплатят царю большой выкуп",
     "en": "Then they would pay the king a large ransom",
-    "de": "Dann dem König ein hohes Lösegeld zahlen"
+    "de": "Dann dem König ein hohes Lösegeld zahlen",
+    "uk": "Тоді заплатять цареві великий викуп"
    },
    {
     "ru": "Тогда навсегда уйдут из Вавилона",
     "en": "Then they would leave Babylonia forever",
-    "de": "Dann Babylonien für immer verlassen"
+    "de": "Dann Babylonien für immer verlassen",
+    "uk": "Тоді назавжди підуть із Вавилона"
    }
   ],
   "e": {
    "ru": "«А если и нет» — их верность не зависела от того, чем всё кончится.",
    "en": "“But even if He does not” — their faithfulness did not depend on how it would all end.",
-   "de": "„Und wenn nicht“ – sie blieben treu, ganz gleich, wie alles ausgeht."
+   "de": "„Und wenn nicht“ – sie blieben treu, ganz gleich, wie alles ausgeht.",
+   "uk": "«А якщо й ні» — їхня вірність не залежала від того, чим усе скінчиться."
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "Сколько человек увидел Невухаднецар в печи, куда бросили троих друзей Даниэля?",
    "en": "How many figures did Nebuchadnezzar see in the furnace after Daniel’s three friends were thrown in?",
-   "de": "Wie viele Gestalten sah Newuchadnezar im Ofen, in den man Daniels drei Freunde geworfen hatte?"
+   "de": "Wie viele Gestalten sah Newuchadnezar im Ofen, in den man Daniels drei Freunde geworfen hatte?",
+   "uk": "Скільки людей побачив Невухаднецар у печі, куди кинули трьох друзів Даніеля?"
   },
   "o": [
    {
     "ru": "Четверых",
     "en": "Four",
-    "de": "Vier"
+    "de": "Vier",
+    "uk": "Чотирьох"
    },
    {
     "ru": "Двоих",
     "en": "Two",
-    "de": "Zwei"
+    "de": "Zwei",
+    "uk": "Двох"
    },
    {
     "ru": "Семерых",
     "en": "Seven",
-    "de": "Sieben"
+    "de": "Sieben",
+    "uk": "Сімох"
    },
    {
     "ru": "Десятерых",
     "en": "Ten",
-    "de": "Zehn"
+    "de": "Zehn",
+    "uk": "Десятьох"
    }
   ],
   "e": {
    "ru": "Четвёртый был похож на ангела. А трое вышли — и даже запаха огня не было на их одежде.",
    "en": "The fourth looked like an angel. And the three came out without even a smell of fire on their clothes.",
-   "de": "Der vierte sah aus wie ein Engel. Und die drei kamen heraus, ohne dass ihre Kleider auch nur nach Feuer rochen."
+   "de": "Der vierte sah aus wie ein Engel. Und die drei kamen heraus, ohne dass ihre Kleider auch nur nach Feuer rochen.",
+   "uk": "Четвертий був схожий на ангела. А троє вийшли — і навіть запаху вогню не було на їхньому одязі."
   }
  },
  {
@@ -110,34 +128,40 @@
   "q": {
    "ru": "Кто прочёл таинственную надпись на стене во время пира Бельшацара?",
    "en": "Who read the mysterious writing on the wall at Belshazzar’s feast?",
-   "de": "Wer las die geheimnisvolle Schrift an der Wand beim Festmahl Belschazars?"
+   "de": "Wer las die geheimnisvolle Schrift an der Wand beim Festmahl Belschazars?",
+   "uk": "Хто прочитав таємничий напис на стіні під час бенкету Бельшацара?"
   },
   "o": [
    {
     "ru": "Даниэль",
     "en": "Daniel",
-    "de": "Daniel"
+    "de": "Daniel",
+    "uk": "Даніель"
    },
    {
     "ru": "Мордехай",
     "en": "Mordechai",
-    "de": "Mordechai"
+    "de": "Mordechai",
+    "uk": "Мордехай"
    },
    {
     "ru": "Нехемья",
     "en": "Nehemiah",
-    "de": "Nechemja"
+    "de": "Nechemja",
+    "uk": "Нехемья"
    },
    {
     "ru": "Йехезкель",
     "en": "Ezekiel",
-    "de": "Jecheskel"
+    "de": "Jecheskel",
+    "uk": "Єхезкель"
    }
   ],
   "e": {
    "ru": "«Мене, мене, текел, уфарсин»: царство сосчитано, взвешено и разделено. В ту же ночь Вавилон пал.",
    "en": "“Mene, mene, tekel, upharsin”: the kingdom was counted, weighed and divided. That same night Babylon fell.",
-   "de": "„Mene, mene, tekel, ufarsin“: Das Reich ist gezählt, gewogen und geteilt. Noch in derselben Nacht fiel Babylon."
+   "de": "„Mene, mene, tekel, ufarsin“: Das Reich ist gezählt, gewogen und geteilt. Noch in derselben Nacht fiel Babylon.",
+   "uk": "«Мене, мене, текел, уфарсін»: царство полічено, зважено й розділено. Тієї ж ночі Вавилон упав."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Почему завистники сделали ловушку для Даниэля из его собственной веры?",
    "en": "Why did the jealous men make a trap for Daniel out of his own faith?",
-   "de": "Warum bauten die Neider Daniel eine Falle aus seinem eigenen Glauben?"
+   "de": "Warum bauten die Neider Daniel eine Falle aus seinem eigenen Glauben?",
+   "uk": "Чому заздрісники зробили пастку для Даніеля з його власної віри?"
   },
   "o": [
    {
     "ru": "В его работе они не нашли ни одной ошибки",
     "en": "They could not find a single fault in his work",
-    "de": "In seiner Arbeit fanden sie keinen einzigen Fehler"
+    "de": "In seiner Arbeit fanden sie keinen einzigen Fehler",
+    "uk": "У його роботі вони не знайшли жодної помилки"
    },
    {
     "ru": "Он отказался служить новому царю Дарьявешу",
     "en": "He had refused to serve the new king, Darius",
-    "de": "Er hatte sich geweigert, dem neuen König Darjawesch zu dienen"
+    "de": "Er hatte sich geweigert, dem neuen König Darjawesch zu dienen",
+    "uk": "Він відмовився служити новому цареві Дар’явешу"
    },
    {
     "ru": "Царь Дарьявеш сам попросил их проверить его",
     "en": "King Darius himself had asked them to test him",
-    "de": "König Darjawesch selbst hatte sie gebeten, ihn zu prüfen"
+    "de": "König Darjawesch selbst hatte sie gebeten, ihn zu prüfen",
+    "uk": "Цар Дар’явеш сам попросив їх перевірити його"
    },
    {
     "ru": "Он запретил им входить в царский дворец",
     "en": "He had forbidden them to enter the royal palace",
-    "de": "Er hatte ihnen verboten, den Königspalast zu betreten"
+    "de": "Er hatte ihnen verboten, den Königspalast zu betreten",
+    "uk": "Він заборонив їм входити до царського палацу"
    }
   ],
   "e": {
    "ru": "Даниэль был верен во всём. Тогда они добились указа: тридцать дней просить можно только царя.",
    "en": "Daniel was faithful in everything. So they got the king to decree that for thirty days people could ask only him.",
-   "de": "Daniel war in allem treu. Da setzten sie einen Erlass durch: Dreißig Tage lang darf man nur den König bitten."
+   "de": "Daniel war in allem treu. Da setzten sie einen Erlass durch: Dreißig Tage lang darf man nur den König bitten.",
+   "uk": "Даніель був вірний у всьому. Тоді вони домоглися указу: тридцять днів просити можна тільки царя."
   }
  }
 ]

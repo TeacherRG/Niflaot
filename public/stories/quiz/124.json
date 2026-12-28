@@ -4,34 +4,40 @@
   "q": {
    "ru": "Из-за недостатка чего гибнет народ, по словам пророка Ґошеа?",
    "en": "For lack of what is the people being destroyed, according to the prophet Hosea?",
-   "de": "Woran fehlt es dem Volk, sodass es zugrunde geht, wie der Prophet Hoschea sagt?"
+   "de": "Woran fehlt es dem Volk, sodass es zugrunde geht, wie der Prophet Hoschea sagt?",
+   "uk": "Через брак чого гине народ, за словами пророка Гошеа?"
   },
   "o": [
    {
     "ru": "Из-за недостатка знания",
     "en": "Knowledge",
-    "de": "An Erkenntnis"
+    "de": "An Erkenntnis",
+    "uk": "Через брак знання"
    },
    {
     "ru": "Из-за недостатка серебра",
     "en": "Silver",
-    "de": "An Silber"
+    "de": "An Silber",
+    "uk": "Через брак срібла"
    },
    {
     "ru": "Из-за недостатка воинов",
     "en": "Soldiers",
-    "de": "An Soldaten"
+    "de": "An Soldaten",
+    "uk": "Через брак воїнів"
    },
    {
     "ru": "Из-за недостатка кораблей",
     "en": "Ships",
-    "de": "An Schiffen"
+    "de": "An Schiffen",
+    "uk": "Через брак кораблів"
    }
   ],
   "e": {
    "ru": "Коэны должны были учить людей Торе — и перестали.",
    "en": "The Kohanim were supposed to teach the people Torah — and they stopped.",
-   "de": "Die Kohanim sollten den Menschen die Tora beibringen – und hörten damit auf."
+   "de": "Die Kohanim sollten den Menschen die Tora beibringen – und hörten damit auf.",
+   "uk": "Коени мали вчити людей Тори — і перестали."
   }
  },
  {
@@ -39,34 +45,40 @@
   "q": {
    "ru": "С чем сравнил Ґошеа доброту, которая быстро исчезает?",
    "en": "To what did Hosea compare kindness that quickly disappears?",
-   "de": "Womit verglich Hoschea eine Güte, die schnell verschwindet?"
+   "de": "Womit verglich Hoschea eine Güte, die schnell verschwindet?",
+   "uk": "З чим порівняв Гошеа доброту, яка швидко зникає?"
   },
   "o": [
    {
     "ru": "С утренним облаком и росой",
     "en": "To a morning cloud and dew",
-    "de": "Mit einer Morgenwolke und mit Tau"
+    "de": "Mit einer Morgenwolke und mit Tau",
+    "uk": "З ранковою хмарою і росою"
    },
    {
     "ru": "С песней в чужом саду",
     "en": "To a song in a stranger’s garden",
-    "de": "Mit einem Lied in einem fremden Garten"
+    "de": "Mit einem Lied in einem fremden Garten",
+    "uk": "З піснею в чужому саду"
    },
    {
     "ru": "Со следами на морском песке",
     "en": "To footprints in the sand by the sea",
-    "de": "Mit Fußspuren im Sand am Meer"
+    "de": "Mit Fußspuren im Sand am Meer",
+    "uk": "Зі слідами на морському піску"
    },
    {
     "ru": "С дымом над вечерним костром",
     "en": "To smoke over an evening campfire",
-    "de": "Mit Rauch über einem Lagerfeuer"
+    "de": "Mit Rauch über einem Lagerfeuer",
+    "uk": "З димом над вечірнім багаттям"
    }
   ],
   "e": {
    "ru": "Беда проходила — и раскаяние проходило вместе с ней.",
    "en": "When the trouble passed, the regret passed with it.",
-   "de": "Das Unglück ging vorbei – und die Reue auch."
+   "de": "Das Unglück ging vorbei – und die Reue auch.",
+   "uk": "Біда минала — і каяття минало разом із нею."
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "Что искупает грехи, когда нет Храма, как сказал рабан Йоханан бен Закай?",
    "en": "What brings forgiveness when there is no Temple, as Rabban Yochanan ben Zakkai said?",
-   "de": "Was bringt Sühne, wenn es keinen Tempel gibt, wie Rabban Jochanan ben Sakkai sagte?"
+   "de": "Was bringt Sühne, wenn es keinen Tempel gibt, wie Rabban Jochanan ben Sakkai sagte?",
+   "uk": "Що спокутує гріхи, коли немає Храму, як сказав рабан Йоханан бен Закай?"
   },
   "o": [
    {
     "ru": "Добрые дела",
     "en": "Good deeds",
-    "de": "Gute Taten"
+    "de": "Gute Taten",
+    "uk": "Добрі діла"
    },
    {
     "ru": "Дальние странствия",
     "en": "Faraway journeys",
-    "de": "Weite Reisen"
+    "de": "Weite Reisen",
+    "uk": "Далекі мандри"
    },
    {
     "ru": "Богатые одежды",
     "en": "Rich clothes",
-    "de": "Reiche Kleider"
+    "de": "Reiche Kleider",
+    "uk": "Багаті шати"
    },
    {
     "ru": "Громкие обещания",
     "en": "Loud promises",
-    "de": "Laute Versprechen"
+    "de": "Laute Versprechen",
+    "uk": "Гучні обіцянки"
    }
   ],
   "e": {
    "ru": "Он привёл стих Ґошеа: «Ибо доброты хочу Я, а не жертвы».",
    "en": "He quoted Hosea’s verse: “For I want kindness and not offerings.”",
-   "de": "Er nannte den Vers aus Hoschea: „Denn Güte will Ich und nicht Opfergaben.“"
+   "de": "Er nannte den Vers aus Hoschea: „Denn Güte will Ich und nicht Opfergaben.“",
+   "uk": "Він навів вірш Гошеа: «Бо доброти хочу Я, а не жертви»."
   }
  },
  {
@@ -110,34 +128,40 @@
   "q": {
    "ru": "Что пожнут те, кто сеет ветер, по словам пророка Ґошеа?",
    "en": "What will those who sow the wind reap, according to the prophet Hosea?",
-   "de": "Was ernten die, die Wind säen, wie der Prophet Hoschea sagt?"
+   "de": "Was ernten die, die Wind säen, wie der Prophet Hoschea sagt?",
+   "uk": "Що пожнуть ті, хто сіє вітер, за словами пророка Гошеа?"
   },
   "o": [
    {
     "ru": "Бурю",
     "en": "A storm",
-    "de": "Sturm"
+    "de": "Sturm",
+    "uk": "Бурю"
    },
    {
     "ru": "Дождь",
     "en": "Rain",
-    "de": "Regen"
+    "de": "Regen",
+    "uk": "Дощ"
    },
    {
     "ru": "Песок",
     "en": "Sand",
-    "de": "Sand"
+    "de": "Sand",
+    "uk": "Пісок"
    },
    {
     "ru": "Пшеницу",
     "en": "Wheat",
-    "de": "Weizen"
+    "de": "Weizen",
+    "uk": "Пшеницю"
    }
   ],
   "e": {
    "ru": "Урожай всегда больше семени: из маленькой лжи вырастает большая беда.",
    "en": "The harvest is always bigger than the seed: a small lie grows into big trouble.",
-   "de": "Die Ernte ist immer größer als der Samen: Aus einer kleinen Lüge wächst ein großes Unglück."
+   "de": "Die Ernte ist immer größer als der Samen: Aus einer kleinen Lüge wächst ein großes Unglück.",
+   "uk": "Урожай завжди більший за насіння: з маленької брехні виростає велика біда."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Что значат слова Ґошеа «вспашите себе новь», как объясняет Раши?",
    "en": "What do Hosea’s words “Plow yourselves new ground” mean, as Rashi explains?",
-   "de": "Was bedeuten Hoscheas Worte „Pflügt euch Neuland um“, wie Raschi erklärt?"
+   "de": "Was bedeuten Hoscheas Worte „Pflügt euch Neuland um“, wie Raschi erklärt?",
+   "uk": "Що означають слова Гошеа «зоріть собі перелоги», як пояснює Раші?"
   },
   "o": [
    {
     "ru": "Учите Тору и искореняйте дурное",
     "en": "Study Torah and root out what is bad",
-    "de": "Lernt Tora und reißt das Schlechte aus"
+    "de": "Lernt Tora und reißt das Schlechte aus",
+    "uk": "Вчіть Тору й викорінюйте лихе"
    },
    {
     "ru": "Уходите из городов в деревни",
     "en": "Leave the cities for the villages",
-    "de": "Zieht aus den Städten in die Dörfer"
+    "de": "Zieht aus den Städten in die Dörfer",
+    "uk": "Ідіть із міст у села"
    },
    {
     "ru": "Покупайте поля у соседних народов",
     "en": "Buy fields from the neighboring nations",
-    "de": "Kauft Felder von den Nachbarvölkern"
+    "de": "Kauft Felder von den Nachbarvölkern",
+    "uk": "Купуйте поля в сусідніх народів"
    },
    {
     "ru": "Дайте земле отдохнуть седьмой год",
     "en": "Let the land rest in the seventh year",
-    "de": "Lasst das Land im siebten Jahr ruhen"
+    "de": "Lasst das Land im siebten Jahr ruhen",
+    "uk": "Дайте землі відпочити сьомого року"
    }
   ],
   "e": {
    "ru": "Поле у каждого своё — его собственное сердце, и пахать его никогда не поздно.",
    "en": "Everyone has his own field — his own heart, and it is never too late to plow it.",
-   "de": "Jeder hat sein eigenes Feld – sein Herz. Und zum Pflügen ist es nie zu spät."
+   "de": "Jeder hat sein eigenes Feld – sein Herz. Und zum Pflügen ist es nie zu spät.",
+   "uk": "Поле в кожного своє — його власне серце, і орати його ніколи не пізно."
   }
  }
 ]

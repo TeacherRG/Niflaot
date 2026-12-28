@@ -5,34 +5,40 @@
   "q": {
    "ru": "Почему сыновья Кораха поют «отцы рассказывали нам» о чудесах, которые, по словам Раши, видели сами?",
    "en": "Why do the sons of Korach sing “our fathers have told us” about miracles that, as Rashi says, they saw themselves?",
-   "de": "Warum singen die Söhne Korachs „unsere Väter haben uns erzählt“, obwohl sie die Wunder laut Raschi selbst sahen?"
+   "de": "Warum singen die Söhne Korachs „unsere Väter haben uns erzählt“, obwohl sie die Wunder laut Raschi selbst sahen?",
+   "uk": "Чому сини Кораха співають «батьки розповідали нам» про дива, які, за словами Раші, бачили самі?"
   },
   "o": [
    {
     "ru": "Они говорят за будущие поколения",
     "en": "They are speaking for future generations",
-    "de": "Sie sprechen für die kommenden Generationen"
+    "de": "Sie sprechen für die kommenden Generationen",
+    "uk": "Вони говорять за майбутні покоління"
    },
    {
     "ru": "Они уже забыли, что видели",
     "en": "They have forgotten what they saw",
-    "de": "Sie haben schon vergessen, was sie sahen"
+    "de": "Sie haben schon vergessen, was sie sahen",
+    "uk": "Вони вже забули, що бачили"
    },
    {
     "ru": "Они хотят порадовать своих родителей",
     "en": "They want to please their parents",
-    "de": "Sie wollen ihren Eltern eine Freude machen"
+    "de": "Sie wollen ihren Eltern eine Freude machen",
+    "uk": "Вони хочуть потішити своїх батьків"
    },
    {
     "ru": "Они поют песню, сложенную до Исхода",
     "en": "They are singing a song from before the Exodus",
-    "de": "Sie singen ein Lied aus der Zeit vor dem Auszug"
+    "de": "Sie singen ein Lied aus der Zeit vor dem Auszug",
+    "uk": "Вони співають пісню, складену до Виходу"
    }
   ],
   "e": {
    "ru": "Они поют от имени тех, кто родится гораздо позже и моря уже не увидит.",
    "en": "They sing in the name of those who will be born long afterward and will never see that sea.",
-   "de": "Sie singen im Namen derer, die viel später geboren werden und das Meer nicht mehr sehen."
+   "de": "Sie singen im Namen derer, die viel später geboren werden und das Meer nicht mehr sehen.",
+   "uk": "Вони співають від імені тих, хто народиться набагато пізніше й моря вже не побачить."
   }
  },
  {
@@ -40,34 +46,40 @@
   "q": {
    "ru": "Как прозвали левитов, которые каждый день пели в Храме: «Пробудись! Почему Ты спишь?»",
    "en": "What were the Levites called who sang in the Holy Temple every day, “Awake! Why do You sleep?”",
-   "de": "Wie nannte man die Lewiten, die im Tempel jeden Tag sangen: „Wach auf! Warum schläfst Du?“"
+   "de": "Wie nannte man die Lewiten, die im Tempel jeden Tag sangen: „Wach auf! Warum schläfst Du?“",
+   "uk": "Як прозвали левітів, які щодня співали в Храмі: «Прокинься! Чому Ти спиш?»"
   },
   "o": [
    {
     "ru": "Будящие",
     "en": "The wakers",
-    "de": "Die Wecker"
+    "de": "Die Wecker",
+    "uk": "Ті, що будять"
    },
    {
     "ru": "Плачущие",
     "en": "The weepers",
-    "de": "Die Weinenden"
+    "de": "Die Weinenden",
+    "uk": "Ті, що плачуть"
    },
    {
     "ru": "Ночные сторожа",
     "en": "The night watchmen",
-    "de": "Die Nachtwächter"
+    "de": "Die Nachtwächter",
+    "uk": "Нічні сторожі"
    },
    {
     "ru": "Трубачи",
     "en": "The trumpeters",
-    "de": "Die Trompeter"
+    "de": "Die Trompeter",
+    "uk": "Сурмачі"
    }
   ],
   "e": {
    "ru": "Первосвященник Йоханан остановил их: Страж Израиля не дремлет и не спит.",
    "en": "Yochanan the High Priest stopped them: the Guardian of Israel does not slumber or sleep.",
-   "de": "Der Hohepriester Jochanan beendete das: Der Hüter Israels schlummert nicht und schläft nicht."
+   "de": "Der Hohepriester Jochanan beendete das: Der Hüter Israels schlummert nicht und schläft nicht.",
+   "uk": "Великий коен Йоханан зупинив їх: Сторож Ізраїлю не дрімає і не спить."
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "Что, по рассказу Талмуда, поглотили ворота Йерушалаима, когда пришёл Невузарадан?",
    "en": "According to the Talmud, what did a gate of Jerusalem swallow when Nebuzaradan came?",
-   "de": "Was verschluckte laut Talmud ein Tor von Jeruschalajim, als Newusaradan kam?"
+   "de": "Was verschluckte laut Talmud ein Tor von Jeruschalajim, als Newusaradan kam?",
+   "uk": "Що, за розповіддю Талмуду, поглинула брама Єрушалаїма, коли прийшов Невузарадан?"
   },
   "o": [
    {
     "ru": "Железные топоры",
     "en": "Iron axes",
-    "de": "Eiserne Äxte"
+    "de": "Eiserne Äxte",
+    "uk": "Залізні сокири"
    },
    {
     "ru": "Золотые щиты",
     "en": "Golden shields",
-    "de": "Goldene Schilde"
+    "de": "Goldene Schilde",
+    "uk": "Золоті щити"
    },
    {
     "ru": "Боевые колесницы",
     "en": "War chariots",
-    "de": "Kampfwagen"
+    "de": "Kampfwagen",
+    "uk": "Бойові колісниці"
    },
    {
     "ru": "Стрелы лучников",
     "en": "The archers’ arrows",
-    "de": "Die Pfeile der Schützen"
+    "de": "Die Pfeile der Schützen",
+    "uk": "Стріли лучників"
    }
   ],
   "e": {
    "ru": "Топоры привезли на трёхстах мулах. Ворота открылись, только когда пришёл срок.",
    "en": "The axes were brought on three hundred mules. The gate opened only when the time had come.",
-   "de": "Die Äxte kamen auf dreihundert Maultieren. Das Tor ging erst auf, als die Zeit gekommen war."
+   "de": "Die Äxte kamen auf dreihundert Maultieren. Das Tor ging erst auf, als die Zeit gekommen war.",
+   "uk": "Сокири привезли на трьохстах мулах. Брама відчинилася, лише коли настав строк."
   }
  },
  {
@@ -110,34 +128,40 @@
   "q": {
    "ru": "Кто в главе 80 Теґилим — виноградная лоза, которую вынесли из Египта?",
    "en": "Who is the vine taken out of Egypt in chapter 80 of Tehillim?",
-   "de": "Wer ist in Tehillim 80 der Weinstock, der aus Ägypten geholt wurde?"
+   "de": "Wer ist in Tehillim 80 der Weinstock, der aus Ägypten geholt wurde?",
+   "uk": "Хто в главі 80 Тегілім — виноградна лоза, яку винесли з Єгипту?"
   },
   "o": [
    {
     "ru": "Народ Израиля",
     "en": "The people of Israel",
-    "de": "Das Volk Israel"
+    "de": "Das Volk Israel",
+    "uk": "Народ Ізраїлю"
    },
    {
     "ru": "Царь Давид",
     "en": "King David",
-    "de": "König David"
+    "de": "König David",
+    "uk": "Цар Давид"
    },
    {
     "ru": "Левиты из Храма",
     "en": "The Levites of the Temple",
-    "de": "Die Lewiten aus dem Tempel"
+    "de": "Die Lewiten aus dem Tempel",
+    "uk": "Левіти з Храму"
    },
    {
     "ru": "Певец Асаф",
     "en": "Asaph the singer",
-    "de": "Der Sänger Asaf"
+    "de": "Der Sänger Asaf",
+    "uk": "Співець Асаф"
    }
   ],
   "e": {
    "ru": "Её посадили в хорошей земле, и она пустила корни — это рассказ об Исходе и Земле Израиля.",
    "en": "It was planted in a good land and put down roots: this is the story of the Exodus and the Land of Israel.",
-   "de": "Er wurde in gutes Land gepflanzt und schlug Wurzeln: Das ist die Geschichte vom Auszug und vom Land Israel."
+   "de": "Er wurde in gutes Land gepflanzt und schlug Wurzeln: Das ist die Geschichte vom Auszug und vom Land Israel.",
+   "uk": "Її посадили в добрій землі, і вона пустила коріння — це розповідь про Вихід і Землю Ізраїлю."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Какую надежду мудрец в мидраше нашёл в словах главы 80 о лозе: «Она срублена»?",
    "en": "What hope did a Sage in the Midrash find in the words of chapter 80 about the vine, “It is cut down”?",
-   "de": "Welche Hoffnung fand ein Weiser im Midrasch in den Worten von Kapitel 80 über den Weinstock: „Er ist abgehauen“?"
+   "de": "Welche Hoffnung fand ein Weiser im Midrasch in den Worten von Kapitel 80 über den Weinstock: „Er ist abgehauen“?",
+   "uk": "Яку надію мудрець у мідраші знайшов у словах глави 80 про лозу: «Вона зрубана»?"
   },
   "o": [
    {
     "ru": "Срубленное вырастает снова",
     "en": "What is cut down grows again",
-    "de": "Was abgehauen ist, wächst wieder nach"
+    "de": "Was abgehauen ist, wächst wieder nach",
+    "uk": "Зрубане виростає знову"
    },
    {
     "ru": "Лозу посадят в другой стране",
     "en": "The vine will be planted in another land",
-    "de": "Man pflanzt den Weinstock in ein anderes Land"
+    "de": "Man pflanzt den Weinstock in ein anderes Land",
+    "uk": "Лозу посадять в іншій країні"
    },
    {
     "ru": "Из ветвей построят новую ограду",
     "en": "The branches will make a new fence",
-    "de": "Aus den Zweigen baut man einen neuen Zaun"
+    "de": "Aus den Zweigen baut man einen neuen Zaun",
+    "uk": "З гілля збудують нову огорожу"
    },
    {
     "ru": "Ягоды успели собрать до пожара",
     "en": "The grapes were picked before the fire",
-    "de": "Die Trauben wurden vor dem Feuer gepflückt"
+    "de": "Die Trauben wurden vor dem Feuer gepflückt",
+    "uk": "Ягоди встигли зібрати до пожежі"
    }
   ],
   "e": {
    "ru": "Не сказано «вырвана с корнем». Пока цел корень, лоза жива.",
    "en": "It does not say “torn up by the root.” As long as the root is there, the vine is alive.",
-   "de": "Da steht nicht „mit der Wurzel ausgerissen“. Solange die Wurzel heil ist, lebt der Weinstock."
+   "de": "Da steht nicht „mit der Wurzel ausgerissen“. Solange die Wurzel heil ist, lebt der Weinstock.",
+   "uk": "Не сказано «вирвана з корінням». Поки цілий корінь, лоза жива."
   }
  }
 ]

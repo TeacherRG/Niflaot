@@ -5,6 +5,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { STORIES_START, STORIES_TOTAL, allStories, nextStory, stepDay, storyDay, storyDayIndex, storyOfVerses, storyOn, type StoriesIndex, type Story } from '../src/core/stories';
 import { styleErrors } from './style-rules';
+import { UK_NO } from './uk-rules';
 import { lessonLabel, storyLessons, storyPlace, storyPsalms } from '../src/core/storyLessons';
 import cycleJson from '../src/tanakh/cycle.json';
 import books from '../src/tanakh/books.json';
@@ -36,7 +37,7 @@ const NO: [RegExp, string][] = [
   [/ {2}|\s[,.!?;:]|<|>|undefined|НЕТ —|\[|##/, 'a slip of the text'],
 ];
 for (const m of all) {
-  if (process.argv[2] === 'de' || process.argv[2] === 'en') break; // only a translation is asked for
+  if (['de', 'en', 'uk'].includes(process.argv[2])) break; // only a translation is asked for
   if (ruOnly && !ruOnly.has(m.n)) continue;
   const s = json<Story>(`${m.n}.json`);
   const at = `story ${m.n}`;
@@ -71,7 +72,7 @@ if (near('joshua', 6, 10) !== 3 || near('judges', 7, 5) !== 14 || near('jonah', 
 if (nextStory(all, {})?.n !== 1 || nextStory(all, { 1: 5, 7: 9 })?.n !== 8 || nextStory(all, { 1: 5, 2: -9 })?.n !== 2 || nextStory(all, { [all[all.length - 1].n]: 5 })?.n !== 1) errors.push('nextStory');
 
 // the pictures: one to each story, plain SVG — no text, scripts or links out — and what is drawn, for a blind reader
-const alts = json<Record<string, Record<'ru' | 'en' | 'de', string>>>('art/alt.json');
+const alts = json<Record<string, Record<'ru' | 'en' | 'de' | 'uk', string>>>('art/alt.json');
 for (const m of all) {
   let svg = '';
   try {
@@ -82,7 +83,7 @@ for (const m of all) {
   }
   if (!/viewBox="0 0 800 450"/.test(svg) || !svg.trimEnd().endsWith('</svg>')) errors.push(`story ${m.n}: the picture is not a whole 800×450 SVG`);
   if (/<(text|image|script|style|filter|foreignObject|animate)|\son\w+=|href="(?!#)/.test(svg)) errors.push(`story ${m.n}: text, script or a link in the picture`);
-  for (const l of ['ru', 'en', 'de'] as const) if (!alts[m.n]?.[l]?.trim() || alts[m.n][l].length > 110) errors.push(`story ${m.n}: the picture has no short description (${l})`);
+  for (const l of ['ru', 'en', 'de', 'uk'] as const) if (!alts[m.n]?.[l]?.trim() || alts[m.n][l].length > 110) errors.push(`story ${m.n}: the picture has no short description (${l})`);
 }
 
 // the Tanakh lessons of a story: the ready days about its place — and none of the neighbours'
@@ -100,9 +101,9 @@ if (storyDay('2026-12-28') !== STORIES_START || storyDayIndex(STORIES_START) !==
 if (storyDayIndex('2027-01-09') !== null || storyDay('2027-01-09') !== '2027-01-10' || stepDay('2027-01-08', 1) !== '2027-01-10' || stepDay(STORIES_START, -1) !== null) errors.push('the story of the day and Shabbat');
 for (let d: string = STORIES_START, k = 0; k < all.length + 2; k++, d = stepDay(d, 1)!) if (storyOn(all, d) !== all[k % all.length]) errors.push(`the story of ${d} is not number ${k + 1}`);
 
-/** Переводы (public/stories/de, en): то же число частей и абзацев, что в русском, стиль de.chabad.org и chabad.org; `check-stories.ts de 1-14` — только эти. */
-type Tr = 'de' | 'en';
-const oneLang = (['de', 'en'] as const).find((l) => l === process.argv[2]);
+/** Переводы (public/stories/de, en, uk): то же число частей и абзацев, что в русском, стиль de.chabad.org и chabad.org; `check-stories.ts de 1-14` — только эти. */
+type Tr = 'de' | 'en' | 'uk';
+const oneLang = (['de', 'en', 'uk'] as const).find((l) => l === process.argv[2]);
 const only = oneLang ? (process.argv[3] ?? '1-999').split(',').flatMap((r) => { const [a, b = a] = r.split('-').map(Number); return all.filter((m) => m.n >= a && m.n <= b).map((m) => m.n); }) : null;
 if (only) errors.length = 0;
 const COMMON: [RegExp, string][] = [
@@ -110,6 +111,8 @@ const COMMON: [RegExp, string][] = [
   [/ {2}|\s[,.!?;:](?!\.)|<|>|undefined|##/, 'a slip of the text'],
 ];
 const NO_TR: Record<Tr, [RegExp, string][]> = {
+  // ה — «г», ג — «ґ», как на всём украинском сайте (scripts/uk-rules.ts)
+  uk: UK_NO,
   de: [
     ...COMMON,
     [/\bHerr(n|en)? (der Heerscharen|G-tt|dein G-tt)|der HERR/, 'the Name: der Ewige'],
@@ -127,8 +130,8 @@ const NO_TR: Record<Tr, [RegExp, string][]> = {
     [/[«»„"']/, 'the quotes: “…”, ‘…’, ’'],
   ],
 };
-const QUOTES: Record<Tr, [string, string]> = { de: ['„', '“'], en: ['“', '”'] };
-for (const lang of oneLang ? [oneLang] : (['de', 'en'] as const)) {
+const QUOTES: Record<Tr, [string, string]> = { de: ['„', '“'], en: ['“', '”'], uk: ['«', '»'] };
+for (const lang of oneLang ? [oneLang] : (['de', 'en', 'uk'] as const)) {
   const trIndex = only ? null : json<StoriesIndex>(`${lang}/index.json`);
   const titles = new Map(trIndex ? allStories(trIndex).map((m) => [m.n, m]) : []);
   if (trIndex && JSON.stringify(allStories(trIndex).map(({ n, m, r }) => [n, m, r])) !== JSON.stringify(all.map(({ n, m, r }) => [n, m, r]))) errors.push(`${lang}/index.json: not the same stories as index.json (python3 scripts/stories-tr.py)`);
@@ -151,7 +154,7 @@ for (const lang of oneLang ? [oneLang] : (['de', 'en'] as const)) {
       if (a[i] && (!p || (a[i].length > 80 && (p.length < a[i].length * 0.75 || p.length > a[i].length * 1.75)))) errors.push(`${at}: too short or too long: ${p.slice(0, 60)}`);
       if (p.split(QUOTES[lang][0]).length !== p.split(QUOTES[lang][1]).length) errors.push(`${at}: ${QUOTES[lang].join('')} don't match: ${p.slice(0, 60)}`);
       for (const [re, why] of NO_TR[lang]) if (re.test(p)) errors.push(`${at}: ${why}: ${p.match(re)![0]} — ${p.slice(Math.max(0, p.search(re) - 25), p.search(re) + 35)}`);
-      for (const e of styleErrors(lang, p)) errors.push(`${at}: ${e}: ${p.slice(0, 50)}`);
+      if (lang !== 'uk') for (const e of styleErrors(lang, p)) errors.push(`${at}: ${e}: ${p.slice(0, 50)}`);
     });
     if (!only && !tr.src) errors.push(`${at}: no src`);
   }

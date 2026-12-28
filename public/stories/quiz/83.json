@@ -4,34 +4,40 @@
   "q": {
    "ru": "Что держал в руке человек, который показывал Йехезкелю будущий Храм?",
    "en": "What was the man who showed Ezekiel the future Temple holding in his hand?",
-   "de": "Was hielt der Mann in der Hand, der Jecheskel den künftigen Tempel zeigte?"
+   "de": "Was hielt der Mann in der Hand, der Jecheskel den künftigen Tempel zeigte?",
+   "uk": "Що тримав у руці чоловік, який показував Єхезкелю майбутній Храм?"
   },
   "o": [
    {
     "ru": "Льняную верёвку и измерительную трость",
     "en": "A linen cord and a measuring rod",
-    "de": "Eine Leinenschnur und ein Messrohr"
+    "de": "Eine Leinenschnur und ein Messrohr",
+    "uk": "Лляну мотузку й мірну тростину"
    },
    {
     "ru": "Серебряный шофар и зажжённый факел",
     "en": "A silver shofar and a lit torch",
-    "de": "Einen silbernen Schofar und eine brennende Fackel"
+    "de": "Einen silbernen Schofar und eine brennende Fackel",
+    "uk": "Срібний шофар і запалений смолоскип"
    },
    {
     "ru": "Железный молот и связку ключей",
     "en": "An iron hammer and a bunch of keys",
-    "de": "Einen Eisenhammer und einen Schlüsselbund"
+    "de": "Einen Eisenhammer und einen Schlüsselbund",
+    "uk": "Залізний молот і в’язку ключів"
    },
    {
     "ru": "Пастуший посох и кувшин масла",
     "en": "A shepherd’s staff and a jug of oil",
-    "de": "Einen Hirtenstab und einen Ölkrug"
+    "de": "Einen Hirtenstab und einen Ölkrug",
+    "uk": "Пастуший посох і глек олії"
    }
   ],
   "e": {
    "ru": "Он измерял ворота, дворы и лестницы Храма, до последнего локтя.",
    "en": "He measured the gates, courtyards and stairways of the Temple, down to the last cubit.",
-   "de": "Er maß die Tore, Höfe und Treppen des Tempels, bis auf die letzte Elle."
+   "de": "Er maß die Tore, Höfe und Treppen des Tempels, bis auf die letzte Elle.",
+   "uk": "Він міряв ворота, подвір’я та сходи Храму, до останнього ліктя."
   }
  },
  {
@@ -40,34 +46,40 @@
   "q": {
    "ru": "Зачем Всевышний велел Йехезкелю рассказать изгнанникам о будущем Храме?",
    "en": "Why did the Almighty tell Ezekiel to describe the future Temple to the exiles?",
-   "de": "Warum sollte Jecheskel den Verbannten vom künftigen Tempel erzählen?"
+   "de": "Warum sollte Jecheskel den Verbannten vom künftigen Tempel erzählen?",
+   "uk": "Навіщо Всевишній велів Єхезкелю розповісти вигнанцям про майбутній Храм?"
   },
   "o": [
    {
     "ru": "Чтобы они устыдились своих грехов",
     "en": "So that they would be ashamed of their sins",
-    "de": "Damit sie sich ihrer Vergehen schämen"
+    "de": "Damit sie sich ihrer Vergehen schämen",
+    "uk": "Щоб вони засоромилися своїх гріхів"
    },
    {
     "ru": "Чтобы они построили его в Вавилоне",
     "en": "So that they would build it in Babylon",
-    "de": "Damit sie ihn in Babylonien bauen"
+    "de": "Damit sie ihn in Babylonien bauen",
+    "uk": "Щоб вони збудували його у Вавилоні"
    },
    {
     "ru": "Чтобы они показали план царю Вавилона",
     "en": "So that they would show the plan to Babylon’s king",
-    "de": "Damit sie den Plan dem König von Babylonien zeigen"
+    "de": "Damit sie den Plan dem König von Babylonien zeigen",
+    "uk": "Щоб вони показали план цареві Вавилона"
    },
    {
     "ru": "Чтобы они забыли о Первом Храме",
     "en": "So that they would forget the First Temple",
-    "de": "Damit sie den Ersten Tempel vergessen"
+    "de": "Damit sie den Ersten Tempel vergessen",
+    "uk": "Щоб вони забули про Перший Храм"
    }
   ],
   "e": {
    "ru": "Когда видишь, каким можно быть, хочется стать лучше.",
    "en": "When you see what you could be, you want to become better.",
-   "de": "Wer sieht, wie er sein könnte, möchte besser werden."
+   "de": "Wer sieht, wie er sein könnte, möchte besser werden.",
+   "uk": "Коли бачиш, яким можна бути, хочеться стати кращим."
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "Через какие ворота слава Всевышнего вернулась в Храм в видении Йехезкеля?",
    "en": "Through which gate did the glory of the Almighty return to the Temple in Ezekiel’s vision?",
-   "de": "Durch welches Tor kehrte die Herrlichkeit des Ewigen in Jecheskels Vision in den Tempel zurück?"
+   "de": "Durch welches Tor kehrte die Herrlichkeit des Ewigen in Jecheskels Vision in den Tempel zurück?",
+   "uk": "Якими воротами слава Всевишнього повернулася до Храму у видінні Єхезкеля?"
   },
   "o": [
    {
     "ru": "Через восточные",
     "en": "The eastern gate",
-    "de": "Durch das Osttor"
+    "de": "Durch das Osttor",
+    "uk": "Східними"
    },
    {
     "ru": "Через западные",
     "en": "The western gate",
-    "de": "Durch das Westtor"
+    "de": "Durch das Westtor",
+    "uk": "Західними"
    },
    {
     "ru": "Через северные",
     "en": "The northern gate",
-    "de": "Durch das Nordtor"
+    "de": "Durch das Nordtor",
+    "uk": "Північними"
    },
    {
     "ru": "Через южные",
     "en": "The southern gate",
-    "de": "Durch das Südtor"
+    "de": "Durch das Südtor",
+    "uk": "Південними"
    }
   ],
   "e": {
    "ru": "Она вернулась тем же путём, каким когда-то ушла.",
    "en": "It came back by the same way it had once left.",
-   "de": "Sie kam auf demselben Weg zurück, auf dem sie einst gegangen war."
+   "de": "Sie kam auf demselben Weg zurück, auf dem sie einst gegangen war.",
+   "uk": "Вона повернулася тим самим шляхом, яким колись пішла."
   }
  },
  {
@@ -111,34 +129,40 @@
   "q": {
    "ru": "Почему восточные ворота Храма в видении Йехезкеля велено держать закрытыми?",
    "en": "Why must the eastern gate of the Temple in Ezekiel’s vision be kept shut?",
-   "de": "Warum soll das Osttor des Tempels in Jecheskels Vision geschlossen bleiben?"
+   "de": "Warum soll das Osttor des Tempels in Jecheskels Vision geschlossen bleiben?",
+   "uk": "Чому східні ворота Храму у видінні Єхезкеля велено тримати зачиненими?"
   },
   "o": [
    {
     "ru": "Потому что ими вошёл Г-сподь",
     "en": "Because the L-rd entered through it",
-    "de": "Weil der Ewige hindurchgegangen ist"
+    "de": "Weil der Ewige hindurchgegangen ist",
+    "uk": "Бо ними ввійшов Г-сподь"
    },
    {
     "ru": "Потому что за ними начинается пустыня",
     "en": "Because the desert begins behind it",
-    "de": "Weil dahinter die Wüste beginnt"
+    "de": "Weil dahinter die Wüste beginnt",
+    "uk": "Бо за ними починається пустеля"
    },
    {
     "ru": "Потому что их охраняют чужие воины",
     "en": "Because foreign soldiers guard it",
-    "de": "Weil fremde Soldaten es bewachen"
+    "de": "Weil fremde Soldaten es bewachen",
+    "uk": "Бо їх охороняють чужі воїни"
    },
    {
     "ru": "Потому что ими ходят только цари",
     "en": "Because only kings walk through it",
-    "de": "Weil nur Könige hindurchgehen"
+    "de": "Weil nur Könige hindurchgehen",
+    "uk": "Бо ними ходять лише царі"
    }
   ],
   "e": {
    "ru": "Иногда дверь закрывают не потому, что за ней пусто, а потому, что через неё прошло святое.",
    "en": "Sometimes a door is closed not because nothing is behind it, but because something holy passed through.",
-   "de": "Manche Tür schließt man nicht, weil dahinter nichts ist, sondern weil Heiliges durch sie ging."
+   "de": "Manche Tür schließt man nicht, weil dahinter nichts ist, sondern weil Heiliges durch sie ging.",
+   "uk": "Іноді двері зачиняють не тому, що за ними порожньо, а тому, що крізь них пройшло святе."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Что велено князьям Израиля в видении Йехезкеля о будущем Храме?",
    "en": "What are the princes of Israel told in Ezekiel’s vision of the future Temple?",
-   "de": "Was wird den Fürsten Israels in Jecheskels Vision vom künftigen Tempel befohlen?"
+   "de": "Was wird den Fürsten Israels in Jecheskels Vision vom künftigen Tempel befohlen?",
+   "uk": "Що велено князям Ізраїлю у видінні Єхезкеля про майбутній Храм?"
   },
   "o": [
    {
     "ru": "Судить справедливо и иметь верные весы",
     "en": "To judge fairly and have honest scales",
-    "de": "Gerecht zu richten und ehrliche Waagen zu haben"
+    "de": "Gerecht zu richten und ehrliche Waagen zu haben",
+    "uk": "Судити справедливо й мати правдиві терези"
    },
    {
     "ru": "Собрать большое войско и боевых коней",
     "en": "To gather a great army and warhorses",
-    "de": "Ein großes Heer und Schlachtrösser zu sammeln"
+    "de": "Ein großes Heer und Schlachtrösser zu sammeln",
+    "uk": "Зібрати велике військо й бойових коней"
    },
    {
     "ru": "Построить себе дворцы выше Храма",
     "en": "To build themselves palaces taller than the Temple",
-    "de": "Sich Paläste zu bauen, höher als der Tempel"
+    "de": "Sich Paläste zu bauen, höher als der Tempel",
+    "uk": "Збудувати собі палаци, вищі за Храм"
    },
    {
     "ru": "Посылать дары царям соседних стран",
     "en": "To send gifts to the kings of nearby lands",
-    "de": "Den Königen der Nachbarländer Gaben zu schicken"
+    "de": "Den Königen der Nachbarländer Gaben zu schicken",
+    "uk": "Посилати дари царям сусідніх країн"
    }
   ],
   "e": {
    "ru": "Даже в чертеже Храма нашлось место честной торговле: святость и верные весы идут вместе.",
    "en": "Even the Temple plan has room for honest trade: holiness and honest scales go together.",
-   "de": "Sogar im Tempelplan ist Platz für ehrlichen Handel: Heiligkeit und ehrliche Waagen gehören zusammen."
+   "de": "Sogar im Tempelplan ist Platz für ehrlichen Handel: Heiligkeit und ehrliche Waagen gehören zusammen.",
+   "uk": "Навіть у кресленні Храму знайшлося місце для чесної торгівлі: святість і правдиві терези йдуть разом."
   }
  }
 ]

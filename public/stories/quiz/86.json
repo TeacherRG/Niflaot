@@ -5,34 +5,40 @@
   "q": {
    "ru": "Что понял пророк Ґошеа, когда не смог оставить свою семью, как рассказывает Талмуд?",
    "en": "What did the prophet Hosea understand when he could not leave his family, as the Talmud tells?",
-   "de": "Was verstand der Prophet Hoschea, als er seine Familie nicht verlassen konnte, wie der Talmud erzählt?"
+   "de": "Was verstand der Prophet Hoschea, als er seine Familie nicht verlassen konnte, wie der Talmud erzählt?",
+   "uk": "Що зрозумів пророк Гошеа, коли не зміг залишити свою сім’ю, як розповідає Талмуд?"
   },
   "o": [
    {
     "ru": "Что Всевышний не оставит Израиль",
     "en": "That the Almighty will not leave Israel",
-    "de": "Dass der Allmächtige Israel nicht verlässt"
+    "de": "Dass der Allmächtige Israel nicht verlässt",
+    "uk": "Що Всевишній не залишить Ізраїль"
    },
    {
     "ru": "Что пророку нельзя иметь детей",
     "en": "That a prophet must not have children",
-    "de": "Dass ein Prophet keine Kinder haben darf"
+    "de": "Dass ein Prophet keine Kinder haben darf",
+    "uk": "Що пророкові не можна мати дітей"
    },
    {
     "ru": "Что пора переселиться в Йеґуду",
     "en": "That it was time to move to Judah",
-    "de": "Dass es Zeit ist, nach Jehuda zu ziehen"
+    "de": "Dass es Zeit ist, nach Jehuda zu ziehen",
+    "uk": "Що час переселитися до Єгуди"
    },
    {
     "ru": "Что о бедах народа лучше молчать",
     "en": "That it is better to keep quiet about the people’s troubles",
-    "de": "Dass man über das Unglück des Volkes besser schweigt"
+    "de": "Dass man über das Unglück des Volkes besser schweigt",
+    "uk": "Що про біди народу краще мовчати"
    }
   ],
   "e": {
    "ru": "И тогда Ґошеа стал просить милосердия для народа.",
    "en": "And then Hosea began to beg for mercy for the people.",
-   "de": "Und da bat Hoschea um Erbarmen für das Volk."
+   "de": "Und da bat Hoschea um Erbarmen für das Volk.",
+   "uk": "І тоді Гошеа почав просити милосердя для народу."
   }
  },
  {
@@ -40,34 +46,40 @@
   "q": {
    "ru": "Что пророк Ґошеа просит взять с собой, возвращаясь ко Всевышнему?",
    "en": "What does the prophet Hosea ask people to take with them when they return to the Almighty?",
-   "de": "Was soll man nach Hoscheas Worten mitnehmen, wenn man zum Allmächtigen umkehrt?"
+   "de": "Was soll man nach Hoscheas Worten mitnehmen, wenn man zum Allmächtigen umkehrt?",
+   "uk": "Що пророк Гошеа просить узяти з собою, повертаючись до Всевишнього?"
   },
   "o": [
    {
     "ru": "Слова",
     "en": "Words",
-    "de": "Worte"
+    "de": "Worte",
+    "uk": "Слова"
    },
    {
     "ru": "Золото",
     "en": "Gold",
-    "de": "Gold"
+    "de": "Gold",
+    "uk": "Золото"
    },
    {
     "ru": "Хлеб",
     "en": "Bread",
-    "de": "Brot"
+    "de": "Brot",
+    "uk": "Хліб"
    },
    {
     "ru": "Оружие",
     "en": "Weapons",
-    "de": "Waffen"
+    "de": "Waffen",
+    "uk": "Зброю"
    }
   ],
   "e": {
    "ru": "Эти стихи читают в Шабат тшувы, между Рош ґа-Шана и Йом Кипуром.",
    "en": "These verses are read on Shabbat Shuvah, between Rosh Hashanah and Yom Kippur.",
-   "de": "Diese Verse liest man am Schabbat Schuwa, zwischen Rosch Haschana und Jom Kippur."
+   "de": "Diese Verse liest man am Schabbat Schuwa, zwischen Rosch Haschana und Jom Kippur.",
+   "uk": "Ці вірші читають у Шабат тшуви, між Рош га-Шана та Йом Кіпуром."
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "Какая беда обрушилась на страну во времена пророка Йоэля?",
    "en": "What disaster struck the land in the days of the prophet Joel?",
-   "de": "Welches Unglück kam zur Zeit des Propheten Joel über das Land?"
+   "de": "Welches Unglück kam zur Zeit des Propheten Joel über das Land?",
+   "uk": "Яке лихо впало на країну за часів пророка Йоеля?"
   },
   "o": [
    {
     "ru": "Нашествие саранчи",
     "en": "A plague of locusts",
-    "de": "Eine Heuschreckenplage"
+    "de": "Eine Heuschreckenplage",
+    "uk": "Навала сарани"
    },
    {
     "ru": "Большое наводнение",
     "en": "A great flood",
-    "de": "Eine große Überschwemmung"
+    "de": "Eine große Überschwemmung",
+    "uk": "Велика повінь"
    },
    {
     "ru": "Извержение вулкана",
     "en": "An erupting volcano",
-    "de": "Ein Vulkanausbruch"
+    "de": "Ein Vulkanausbruch",
+    "uk": "Виверження вулкана"
    },
    {
     "ru": "Снежная буря",
     "en": "A snowstorm",
-    "de": "Ein Schneesturm"
+    "de": "Ein Schneesturm",
+    "uk": "Снігова буря"
    }
   ],
   "e": {
    "ru": "Одна туча саранчи доедала то, что оставила другая.",
    "en": "One cloud of locusts ate up what the last one had left.",
-   "de": "Ein Schwarm fraß, was der andere übrig gelassen hatte."
+   "de": "Ein Schwarm fraß, was der andere übrig gelassen hatte.",
+   "uk": "Одна хмара сарани доїдала те, що лишила друга."
   }
  },
  {
@@ -111,34 +129,40 @@
   "q": {
    "ru": "К чему призывает Йоэль словами «Разорвите сердца ваши, а не одежды ваши»?",
    "en": "What is Joel asking for with the words “Tear your hearts and not your clothes”?",
-   "de": "Wozu ruft Joel mit den Worten auf: „Zerreißt eure Herzen und nicht eure Kleider“?"
+   "de": "Wozu ruft Joel mit den Worten auf: „Zerreißt eure Herzen und nicht eure Kleider“?",
+   "uk": "До чого закликає Йоель словами «Розірвіть серця ваші, а не одежу вашу»?"
   },
   "o": [
    {
     "ru": "Раскаяться по-настоящему, а не напоказ",
     "en": "To repent for real and not for show",
-    "de": "Echt umzukehren und nicht nur zum Schein"
+    "de": "Echt umzukehren und nicht nur zum Schein",
+    "uk": "Розкаятися по-справжньому, а не напоказ"
    },
    {
     "ru": "Беречь праздничную одежду для Храма",
     "en": "To save their holiday clothes for the Temple",
-    "de": "Die Festkleider für den Tempel zu schonen"
+    "de": "Die Festkleider für den Tempel zu schonen",
+    "uk": "Берегти святкову одежу для Храму"
    },
    {
     "ru": "Плакать громче, чем соседние народы",
     "en": "To weep louder than the neighboring nations",
-    "de": "Lauter zu weinen als die Nachbarvölker"
+    "de": "Lauter zu weinen als die Nachbarvölker",
+    "uk": "Плакати голосніше за сусідні народи"
    },
    {
     "ru": "Уйти из города и жить в пустыне",
     "en": "To leave the city and live in the desert",
-    "de": "Die Stadt zu verlassen und in der Wüste zu leben"
+    "de": "Die Stadt zu verlassen und in der Wüste zu leben",
+    "uk": "Піти з міста й жити в пустелі"
    }
   ],
   "e": {
    "ru": "Дальше сказано: «и вернитесь к Г-споду». Главная работа поста — внутри.",
    "en": "The verse goes on: “and return to the L-rd.” The real work of a fast is on the inside.",
-   "de": "Weiter heißt es: „und kehrt um zum Ewigen“. Die eigentliche Arbeit des Fastens ist innen."
+   "de": "Weiter heißt es: „und kehrt um zum Ewigen“. Die eigentliche Arbeit des Fastens ist innen.",
+   "uk": "Далі сказано: «і поверніться до Г-спода». Головна робота посту — всередині."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Кто будет пророчествовать в конце дней, как обещал Йоэль?",
    "en": "Who will prophesy at the end of days, as Joel promised?",
-   "de": "Wer wird am Ende der Tage Prophet sein, wie Joel versprach?"
+   "de": "Wer wird am Ende der Tage Prophet sein, wie Joel versprach?",
+   "uk": "Хто пророкуватиме в кінці днів, як обіцяв Йоель?"
   },
   "o": [
    {
     "ru": "Сыновья и дочери народа",
     "en": "The people’s sons and daughters",
-    "de": "Die Söhne und Töchter des Volkes"
+    "de": "Die Söhne und Töchter des Volkes",
+    "uk": "Сини й дочки народу"
    },
    {
     "ru": "Только цари и вельможи",
     "en": "Only kings and nobles",
-    "de": "Nur Könige und Vornehme"
+    "de": "Nur Könige und Vornehme",
+    "uk": "Лише царі й вельможі"
    },
    {
     "ru": "Только седые старцы",
     "en": "Only gray-haired elders",
-    "de": "Nur grauhaarige Alte"
+    "de": "Nur grauhaarige Alte",
+    "uk": "Лише сиві старці"
    },
    {
     "ru": "Только потомки Аарона",
     "en": "Only the descendants of Aharon",
-    "de": "Nur die Nachkommen Aharons"
+    "de": "Nur die Nachkommen Aharons",
+    "uk": "Лише нащадки Агарона"
    }
   ],
   "e": {
    "ru": "«Изолью дух Мой на всякую плоть»: близость ко Всевышнему откроется каждому.",
    "en": "“I will pour out My spirit on all flesh”: closeness to the Almighty will open to everyone.",
-   "de": "„Ich gieße Meinen Geist aus über alles Fleisch“: Jeder wird dem Allmächtigen nahe sein können."
+   "de": "„Ich gieße Meinen Geist aus über alles Fleisch“: Jeder wird dem Allmächtigen nahe sein können.",
+   "uk": "«Виллю дух Мій на всяку плоть»: близькість до Всевишнього відкриється кожному."
   }
  }
 ]

@@ -4,34 +4,40 @@
   "q": {
    "ru": "Что Всевышний «поглотит навеки», по пророчеству Йешаяґу?",
    "en": "What will the Almighty “swallow up forever,” in Isaiah’s prophecy?",
-   "de": "Was wird der Allmächtige nach Jeschajahus Prophezeiung „für immer verschlingen“?"
+   "de": "Was wird der Allmächtige nach Jeschajahus Prophezeiung „für immer verschlingen“?",
+   "uk": "Що Всевишній «поглине навіки», за пророцтвом Єшаягу?"
   },
   "o": [
    {
     "ru": "Смерть",
     "en": "Death",
-    "de": "Den Tod"
+    "de": "Den Tod",
+    "uk": "Смерть"
    },
    {
     "ru": "Море",
     "en": "The sea",
-    "de": "Das Meer"
+    "de": "Das Meer",
+    "uk": "Море"
    },
    {
     "ru": "Ночь",
     "en": "The night",
-    "de": "Die Nacht"
+    "de": "Die Nacht",
+    "uk": "Ніч"
    },
    {
     "ru": "Пустыню",
     "en": "The desert",
-    "de": "Die Wüste"
+    "de": "Die Wüste",
+    "uk": "Пустелю"
    }
   ],
   "e": {
    "ru": "«И отрёт Г-сподь Б-г слезу со всех лиц».",
    "en": "“And the L-rd G-d will wipe away the tears from every face.”",
-   "de": "„Und der Ewige, G-tt, wischt die Träne von allen Gesichtern.“"
+   "de": "„Und der Ewige, G-tt, wischt die Träne von allen Gesichtern.“",
+   "uk": "«І витре Г-сподь Б-г сльозу з усіх облич»."
   }
  },
  {
@@ -39,34 +45,40 @@
   "q": {
    "ru": "В какой стране вельможи Йерушалаима искали защиты от Ассирии?",
    "en": "In which country did the nobles of Jerusalem look for protection from Assyria?",
-   "de": "In welchem Land suchten die Vornehmen von Jeruschalajim Schutz vor Aschur?"
+   "de": "In welchem Land suchten die Vornehmen von Jeruschalajim Schutz vor Aschur?",
+   "uk": "У якій країні вельможі Єрушалаїма шукали захисту від Ассирії?"
   },
   "o": [
    {
     "ru": "В Египте",
     "en": "Egypt",
-    "de": "In Ägypten"
+    "de": "In Ägypten",
+    "uk": "У Єгипті"
    },
    {
     "ru": "В Персии",
     "en": "Persia",
-    "de": "In Persien"
+    "de": "In Persien",
+    "uk": "У Персії"
    },
    {
     "ru": "В Моаве",
     "en": "Moab",
-    "de": "In Moaw"
+    "de": "In Moaw",
+    "uk": "У Моаві"
    },
    {
     "ru": "В Эдоме",
     "en": "Edom",
-    "de": "In Edom"
+    "de": "In Edom",
+    "uk": "В Едомі"
    }
   ],
   "e": {
    "ru": "Они везли туда караваны за конями и колесницами, но Египет не помог никому.",
    "en": "They sent caravans there for horses and chariots, but Egypt helped no one.",
-   "de": "Sie schickten Karawanen dorthin, um Pferde und Wagen zu holen. Doch Ägypten half niemandem."
+   "de": "Sie schickten Karawanen dorthin, um Pferde und Wagen zu holen. Doch Ägypten half niemandem.",
+   "uk": "Вони споряджали туди каравани по коней і колісниці, але Єгипет не допоміг нікому."
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "Почему, по словам Йешаяґу, нельзя было полагаться на Египет?",
    "en": "Why, in Isaiah’s words, was it wrong to rely on Egypt?",
-   "de": "Warum durfte man sich nach Jeschajahus Worten nicht auf Ägypten verlassen?"
+   "de": "Warum durfte man sich nach Jeschajahus Worten nicht auf Ägypten verlassen?",
+   "uk": "Чому, за словами Єшаягу, не можна було покладатися на Єгипет?"
   },
   "o": [
    {
     "ru": "Египтяне — только люди, а их кони — только плоть",
     "en": "The Egyptians are only men, and their horses are only flesh",
-    "de": "Die Ägypter sind nur Menschen, ihre Pferde nur Fleisch"
+    "de": "Die Ägypter sind nur Menschen, ihre Pferde nur Fleisch",
+    "uk": "Єгиптяни — лише люди, а їхні коні — лише плоть"
    },
    {
     "ru": "У египтян совсем не осталось коней и колесниц",
     "en": "The Egyptians had no horses or chariots left at all",
-    "de": "Die Ägypter hatten gar keine Pferde und Wagen mehr"
+    "de": "Die Ägypter hatten gar keine Pferde und Wagen mehr",
+    "uk": "В єгиптян зовсім не лишилося коней і колісниць"
    },
    {
     "ru": "Фараон уже подарил своё войско царю Ассирии",
     "en": "Pharaoh had already given his army to the king of Assyria",
-    "de": "Der Pharao hatte sein Heer schon Aschur geschenkt"
+    "de": "Der Pharao hatte sein Heer schon Aschur geschenkt",
+    "uk": "Фараон уже подарував своє військо цареві Ассирії"
    },
    {
     "ru": "До Египта было больше года пути через море",
     "en": "Egypt was more than a year’s journey away by sea",
-    "de": "Nach Ägypten fuhr man über ein Jahr lang übers Meer"
+    "de": "Nach Ägypten fuhr man über ein Jahr lang übers Meer",
+    "uk": "До Єгипту було більше року дороги через море"
    }
   ],
   "e": {
    "ru": "«Египтяне — люди, а не Б-г»: конница не заменит доверия Всевышнему.",
    "en": "“The Egyptians are men and not G-d”: horsemen cannot take the place of trusting the Almighty.",
-   "de": "„Die Ägypter sind Menschen und nicht G-tt“: Reiter ersetzen nicht das Vertrauen auf den Allmächtigen."
+   "de": "„Die Ägypter sind Menschen und nicht G-tt“: Reiter ersetzen nicht das Vertrauen auf den Allmächtigen.",
+   "uk": "«Єгиптяни — люди, а не Б-г»: кіннота не замінить довіри до Всевишнього."
   }
  },
  {
@@ -111,34 +129,40 @@
   "q": {
    "ru": "В чём, по словам Йешаяґу, была сила народа перед угрозой Ассирии?",
    "en": "Where, in Isaiah’s words, was the people’s strength when Assyria threatened?",
-   "de": "Worin lag nach Jeschajahus Worten die Kraft des Volkes, als Aschur drohte?"
+   "de": "Worin lag nach Jeschajahus Worten die Kraft des Volkes, als Aschur drohte?",
+   "uk": "У чому, за словами Єшаягу, була сила народу перед загрозою Ассирії?"
   },
   "o": [
    {
     "ru": "В тишине и уповании",
     "en": "In quiet and trust",
-    "de": "In Stille und Vertrauen"
+    "de": "In Stille und Vertrauen",
+    "uk": "У тиші й довірі"
    },
    {
     "ru": "В быстрых конях и колесницах",
     "en": "In fast horses and chariots",
-    "de": "In schnellen Pferden und Wagen"
+    "de": "In schnellen Pferden und Wagen",
+    "uk": "У швидких конях і колісницях"
    },
    {
     "ru": "В союзе с сильным соседом",
     "en": "In a treaty with a strong neighbor",
-    "de": "In einem Bündnis mit einem starken Nachbarn"
+    "de": "In einem Bündnis mit einem starken Nachbarn",
+    "uk": "У союзі із сильним сусідом"
    },
    {
     "ru": "В золоте царской казны",
     "en": "In the gold of the royal treasury",
-    "de": "Im Gold der königlichen Schatzkammer"
+    "de": "Im Gold der königlichen Schatzkammer",
+    "uk": "У золоті царської скарбниці"
    }
   ],
   "e": {
    "ru": "«В тишине и уповании — сила ваша»: Йерушалаим спасла молитва, а не союзники.",
    "en": "“In quiet and trust is your strength”: Jerusalem was saved by prayer, not by allies.",
-   "de": "„In Stille und Vertrauen liegt eure Kraft“: Jeruschalajim wurde durch Gebet gerettet, nicht durch Verbündete."
+   "de": "„In Stille und Vertrauen liegt eure Kraft“: Jeruschalajim wurde durch Gebet gerettet, nicht durch Verbündete.",
+   "uk": "«У тиші й довірі — сила ваша»: Єрушалаїм урятувала молитва, а не союзники."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Что случится с пустыней в песне Йешаяґу о будущем?",
    "en": "What will happen to the desert in Isaiah’s song of the future?",
-   "de": "Was geschieht mit der Wüste in Jeschajahus Lied von der Zukunft?"
+   "de": "Was geschieht mit der Wüste in Jeschajahus Lied von der Zukunft?",
+   "uk": "Що станеться з пустелею в пісні Єшаягу про майбутнє?"
   },
   "o": [
    {
     "ru": "Она расцветёт",
     "en": "It will bloom",
-    "de": "Sie wird blühen"
+    "de": "Sie wird blühen",
+    "uk": "Вона розквітне"
    },
    {
     "ru": "Она загорится",
     "en": "It will catch fire",
-    "de": "Sie wird brennen"
+    "de": "Sie wird brennen",
+    "uk": "Вона загориться"
    },
    {
     "ru": "Она станет морем",
     "en": "It will become a sea",
-    "de": "Sie wird ein Meer"
+    "de": "Sie wird ein Meer",
+    "uk": "Вона стане морем"
    },
    {
     "ru": "Она покроется снегом",
     "en": "It will be covered with snow",
-    "de": "Sie wird voller Schnee sein"
+    "de": "Sie wird voller Schnee sein",
+    "uk": "Вона вкриється снігом"
    }
   ],
   "e": {
    "ru": "«Расцветёт, как роза», и через неё ляжет святая дорога в Цион.",
    "en": "It will “bloom like a rose,” and a holy road to Zion will run through it.",
-   "de": "„Sie wird blühen wie eine Rose“, und ein heiliger Weg nach Zion führt hindurch."
+   "de": "„Sie wird blühen wie eine Rose“, und ein heiliger Weg nach Zion führt hindurch.",
+   "uk": "«Розквітне, як троянда», і через неї ляже свята дорога до Ціона."
   }
  }
 ]

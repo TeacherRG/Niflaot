@@ -4,34 +4,40 @@
   "q": {
    "ru": "С какого слова начинается сороковая глава книги Йешаяґу?",
    "en": "With which word does chapter 40 of Isaiah begin?",
-   "de": "Mit welchem Wort beginnt das vierzigste Kapitel des Buches Jeschajahu?"
+   "de": "Mit welchem Wort beginnt das vierzigste Kapitel des Buches Jeschajahu?",
+   "uk": "З якого слова починається сороковий розділ книги Єшаягу?"
   },
   "o": [
    {
     "ru": "«Утешайте»",
     "en": "“Comfort”",
-    "de": "„Tröstet“"
+    "de": "„Tröstet“",
+    "uk": "«Утішайте»"
    },
    {
     "ru": "«Плачьте»",
     "en": "“Weep”",
-    "de": "„Weint“"
+    "de": "„Weint“",
+    "uk": "«Плачте»"
    },
    {
     "ru": "«Молчите»",
     "en": "“Be silent”",
-    "de": "„Schweigt“"
+    "de": "„Schweigt“",
+    "uk": "«Мовчіть»"
    },
    {
     "ru": "«Спешите»",
     "en": "“Hurry”",
-    "de": "„Eilt“"
+    "de": "„Eilt“",
+    "uk": "«Поспішайте»"
    }
   ],
   "e": {
    "ru": "«Утешайте, утешайте народ Мой» — первая из семи гафтарот утешения после Девятого ава.",
    "en": "“Comfort, comfort My people” is the first of the seven haftarot of comfort after the Ninth of Av.",
-   "de": "„Tröstet, tröstet Mein Volk“ ist die erste der sieben Trost-Haftarot nach dem 9. Aw."
+   "de": "„Tröstet, tröstet Mein Volk“ ist die erste der sieben Trost-Haftarot nach dem 9. Aw.",
+   "uk": "«Утішайте, утішайте народ Мій» — перша із семи гафтарот розради після Дев’ятого ава."
   }
  },
  {
@@ -40,34 +46,40 @@
   "q": {
    "ru": "Когда жил Йешаяґу, который утешил изгнанников словами «Утешайте народ Мой»?",
    "en": "When did Isaiah live, whose words comforted the exiles: “Comfort My people”?",
-   "de": "Wann lebte Jeschajahu, der die Verbannten mit den Worten „Tröstet Mein Volk“ tröstete?"
+   "de": "Wann lebte Jeschajahu, der die Verbannten mit den Worten „Tröstet Mein Volk“ tröstete?",
+   "uk": "Коли жив Єшаягу, який утішив вигнанців словами «Утішайте народ Мій»?"
   },
   "o": [
    {
     "ru": "За сто лет до разрушения Храма",
     "en": "A hundred years before the Temple was destroyed",
-    "de": "Hundert Jahre vor der Zerstörung des Tempels"
+    "de": "Hundert Jahre vor der Zerstörung des Tempels",
+    "uk": "За сто років до зруйнування Храму"
    },
    {
     "ru": "В те самые дни, когда горел Храм",
     "en": "In the very days when the Temple was burning",
-    "de": "In genau den Tagen, als der Tempel brannte"
+    "de": "In genau den Tagen, als der Tempel brannte",
+    "uk": "У ті самі дні, коли горів Храм"
    },
    {
     "ru": "Среди изгнанников на реках Вавилона",
     "en": "Among the exiles by the rivers of Babylon",
-    "de": "Unter den Verbannten an den Flüssen von Babylon"
+    "de": "Unter den Verbannten an den Flüssen von Babylon",
+    "uk": "Серед вигнанців на ріках Вавилону"
    },
    {
     "ru": "Когда народ уже строил Второй Храм",
     "en": "When the people were already building the Second Temple",
-    "de": "Als das Volk schon den Zweiten Tempel baute"
+    "de": "Als das Volk schon den Zweiten Tempel baute",
+    "uk": "Коли народ уже будував Другий Храм"
    }
   ],
   "e": {
    "ru": "Он жил при царе Хизкияґу: утешение было готово раньше самой беды.",
    "en": "He lived in the days of King Hezekiah: the comfort was ready before the trouble itself.",
-   "de": "Er lebte zur Zeit von König Chiskijahu: Der Trost war fertig, bevor das Unglück kam."
+   "de": "Er lebte zur Zeit von König Chiskijahu: Der Trost war fertig, bevor das Unglück kam.",
+   "uk": "Він жив за царя Хізкіягу: розрада була готова раніше за саму біду."
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "Что Всевышний называет по именам, когда Йешаяґу зовёт поднять глаза?",
    "en": "What does the Almighty call by name when Isaiah tells us to lift up our eyes?",
-   "de": "Was ruft der Allmächtige beim Namen, wenn Jeschajahu uns nach oben schauen lässt?"
+   "de": "Was ruft der Allmächtige beim Namen, wenn Jeschajahu uns nach oben schauen lässt?",
+   "uk": "Що Всевишній кличе на ім’я, коли Єшаягу закликає підняти очі?"
   },
   "o": [
    {
     "ru": "Звёзды",
     "en": "The stars",
-    "de": "Die Sterne"
+    "de": "Die Sterne",
+    "uk": "Зірки"
    },
    {
     "ru": "Облака",
     "en": "The clouds",
-    "de": "Die Wolken"
+    "de": "Die Wolken",
+    "uk": "Хмари"
    },
    {
     "ru": "Молнии",
     "en": "The lightning bolts",
-    "de": "Die Blitze"
+    "de": "Die Blitze",
+    "uk": "Блискавки"
    },
    {
     "ru": "Птиц",
     "en": "The birds",
-    "de": "Die Vögel"
+    "de": "Die Vögel",
+    "uk": "Птахів"
    }
   ],
   "e": {
    "ru": "Если имя есть у каждой звезды, Он не забудет и тебя.",
    "en": "If every star has a name, He will not forget you either.",
-   "de": "Wenn jeder Stern einen Namen hat, vergisst Er auch dich nicht."
+   "de": "Wenn jeder Stern einen Namen hat, vergisst Er auch dich nicht.",
+   "uk": "Якщо ім’я є в кожної зірки, Він не забуде й тебе."
   }
  },
  {
@@ -110,34 +128,40 @@
   "q": {
    "ru": "Как кто поднимут крылья те, кто надеется на Г-спода, по словам Йешаяґу?",
    "en": "Like what bird will those who hope in the L-rd rise, in Isaiah’s words?",
-   "de": "Wie welche Vögel heben alle die Flügel, die auf den Ewigen hoffen, wie Jeschajahu sagt?"
+   "de": "Wie welche Vögel heben alle die Flügel, die auf den Ewigen hoffen, wie Jeschajahu sagt?",
+   "uk": "Як хто піднімуть крила ті, хто сподівається на Г-спода, за словами Єшаягу?"
   },
   "o": [
    {
     "ru": "Как орлы",
     "en": "Like eagles",
-    "de": "Wie Adler"
+    "de": "Wie Adler",
+    "uk": "Як орли"
    },
    {
     "ru": "Как голуби",
     "en": "Like doves",
-    "de": "Wie Tauben"
+    "de": "Wie Tauben",
+    "uk": "Як голуби"
    },
    {
     "ru": "Как аисты",
     "en": "Like storks",
-    "de": "Wie Störche"
+    "de": "Wie Störche",
+    "uk": "Як лелеки"
    },
    {
     "ru": "Как ласточки",
     "en": "Like swallows",
-    "de": "Wie Schwalben"
+    "de": "Wie Schwalben",
+    "uk": "Як ластівки"
    }
   ],
   "e": {
    "ru": "«Побегут и не утомятся, пойдут и не устанут».",
    "en": "“They will run and not grow weary, they will walk and not grow tired.”",
-   "de": "„Sie laufen und werden nicht matt, sie gehen und werden nicht müde.“"
+   "de": "„Sie laufen und werden nicht matt, sie gehen und werden nicht müde.“",
+   "uk": "«Побіжать і не втомляться, підуть і не знеможуть»."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Что значит, что Израиль призван быть «светом народов»?",
    "en": "What does it mean that Israel is called to be “a light for the nations”?",
-   "de": "Was heißt es, dass Israel ein „Licht der Völker“ sein soll?"
+   "de": "Was heißt es, dass Israel ein „Licht der Völker“ sein soll?",
+   "uk": "Що означає, що Ізраїль покликаний бути «світлом народів»?"
   },
   "o": [
    {
     "ru": "Нести миру слова о едином Б-ге и о добре",
     "en": "To bring the world the words of one G-d and of goodness",
-    "de": "Der Welt die Worte vom einen G-tt und vom Guten bringen"
+    "de": "Der Welt die Worte vom einen G-tt und vom Guten bringen",
+    "uk": "Нести світові слова про єдиного Б-га і про добро"
    },
    {
     "ru": "Править всеми народами из Йерушалаима",
     "en": "To rule over all the nations from Jerusalem",
-    "de": "Von Jeruschalajim aus über alle Völker herrschen"
+    "de": "Von Jeruschalajim aus über alle Völker herrschen",
+    "uk": "Правити всіма народами з Єрушалаїма"
    },
    {
     "ru": "Жить отдельно и ничему не учить других",
     "en": "To live apart and teach others nothing",
-    "de": "Für sich leben und andere nichts lehren"
+    "de": "Für sich leben und andere nichts lehren",
+    "uk": "Жити окремо й нічого не вчити інших"
    },
    {
     "ru": "Строить народам самые большие города",
     "en": "To build the biggest cities for the nations",
-    "de": "Den Völkern die größten Städte bauen"
+    "de": "Den Völkern die größten Städte bauen",
+    "uk": "Будувати народам найбільші міста"
    }
   ],
   "e": {
    "ru": "Свет не властвует, а светит, — как свеча в тёмном доме.",
    "en": "A light does not rule, it shines — like a candle in a dark house.",
-   "de": "Ein Licht herrscht nicht, es leuchtet – wie eine Kerze im dunklen Haus."
+   "de": "Ein Licht herrscht nicht, es leuchtet – wie eine Kerze im dunklen Haus.",
+   "uk": "Світло не панує, а світить, — як свічка в темному домі."
   }
  }
 ]

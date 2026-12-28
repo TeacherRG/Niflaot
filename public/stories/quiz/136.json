@@ -4,34 +4,40 @@
   "q": {
    "ru": "Почему, по словам мудрецов, Гольят упал лицом вниз, хотя камень попал ему в лоб?",
    "en": "Why, according to our Sages, did Goliath fall face down, though the stone hit him in the forehead?",
-   "de": "Warum fiel Goljat nach den Worten unserer Weisen auf das Gesicht, obwohl der Stein ihn an der Stirn traf?"
+   "de": "Warum fiel Goljat nach den Worten unserer Weisen auf das Gesicht, obwohl der Stein ihn an der Stirn traf?",
+   "uk": "Чому, за словами мудреців, Ґольят упав обличчям донизу, хоча камінь влучив йому в лоба?"
   },
   "o": [
    {
     "ru": "Его толкнул ангел",
     "en": "An angel pushed him",
-    "de": "Ein Engel stieß ihn"
+    "de": "Ein Engel stieß ihn",
+    "uk": "Його штовхнув ангел"
    },
    {
     "ru": "Он споткнулся о своё копьё",
     "en": "He tripped over his spear",
-    "de": "Er stolperte über seinen Speer"
+    "de": "Er stolperte über seinen Speer",
+    "uk": "Він спіткнувся об свій спис"
    },
    {
     "ru": "Его потянул вниз тяжёлый шлем",
     "en": "His heavy helmet pulled him down",
-    "de": "Sein schwerer Helm zog ihn hinunter"
+    "de": "Sein schwerer Helm zog ihn hinunter",
+    "uk": "Його потягнув донизу важкий шолом"
    },
    {
     "ru": "Он наклонился за камнем",
     "en": "He bent down for the stone",
-    "de": "Er bückte sich nach dem Stein"
+    "de": "Er bückte sich nach dem Stein",
+    "uk": "Він нахилився по камінь"
    }
   ],
   "e": {
    "ru": "Ангел сделал это, чтобы Давиду не пришлось далеко идти вдоль длинного великана.",
    "en": "The angel did it so that David wouldn’t have to walk far along the long giant.",
-   "de": "Der Engel tat es, damit David nicht weit an dem langen Riesen entlanglaufen musste."
+   "de": "Der Engel tat es, damit David nicht weit an dem langen Riesen entlanglaufen musste.",
+   "uk": "Ангел зробив це, щоб Давидові не довелося далеко йти вздовж довгого велетня."
   }
  },
  {
@@ -39,34 +45,40 @@
   "q": {
    "ru": "Что, по мидрашу, делал Давид, проезжая мимо скалы, у которой он спасся от Шауля?",
    "en": "What, says the Midrash, did David do when he rode past the rock where he had escaped from Saul?",
-   "de": "Was tat David nach dem Midrasch, wenn er an dem Felsen vorbeikam, an dem er Schaul entkommen war?"
+   "de": "Was tat David nach dem Midrasch, wenn er an dem Felsen vorbeikam, an dem er Schaul entkommen war?",
+   "uk": "Що, за мідрашем, робив Давид, проїжджаючи повз скелю, біля якої він урятувався від Шауля?"
   },
   "o": [
    {
     "ru": "Сходил с коня и благодарил за чудо",
     "en": "He got off his horse and gave thanks for the miracle",
-    "de": "Er stieg vom Pferd und dankte für das Wunder"
+    "de": "Er stieg vom Pferd und dankte für das Wunder",
+    "uk": "Сходив із коня й дякував за диво"
    },
    {
     "ru": "Оставлял у скалы стражу до утра",
     "en": "He left guards by the rock until morning",
-    "de": "Er ließ am Felsen bis zum Morgen eine Wache"
+    "de": "Er ließ am Felsen bis zum Morgen eine Wache",
+    "uk": "Залишав біля скелі варту до ранку"
    },
    {
     "ru": "Клал к скале ещё один камень",
     "en": "He added one more stone to the rock",
-    "de": "Er legte noch einen Stein an den Felsen"
+    "de": "Er legte noch einen Stein an den Felsen",
+    "uk": "Клав до скелі ще один камінь"
    },
    {
     "ru": "Быстро проезжал мимо и молчал",
     "en": "He rode by quickly and kept silent",
-    "de": "Er ritt schnell vorbei und schwieg"
+    "de": "Er ritt schnell vorbei und schwieg",
+    "uk": "Швидко проїжджав повз і мовчав"
    }
   ],
   "e": {
    "ru": "С ним сходили с коней и те шестьсот человек, которые были там в день спасения.",
    "en": "The six hundred men who had been there on that day got off their horses with him.",
-   "de": "Mit ihm stiegen auch die sechshundert Männer ab, die an jenem Tag dabei gewesen waren."
+   "de": "Mit ihm stiegen auch die sechshundert Männer ab, die an jenem Tag dabei gewesen waren.",
+   "uk": "З ним сходили з коней і ті шістсот чоловіків, які були там у день порятунку."
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "Почему, по объяснению Раши, Давид поёт: «Г-сподь — моя скала»?",
    "en": "Why, as Rashi explains, does David sing: “The L-rd is my rock”?",
-   "de": "Warum singt David, wie Raschi erklärt: „Der Ewige ist mein Fels“?"
+   "de": "Warum singt David, wie Raschi erklärt: „Der Ewige ist mein Fels“?",
+   "uk": "Чому, за поясненням Раші, Давид співає: «Г-сподь — моя скеля»?"
   },
   "o": [
    {
     "ru": "У скалы Всевышний спас его от Шауля",
     "en": "By a rock the Almighty saved him from Saul",
-    "de": "An einem Felsen rettete ihn der Allmächtige vor Schaul"
+    "de": "An einem Felsen rettete ihn der Allmächtige vor Schaul",
+    "uk": "Біля скелі Всевишній урятував його від Шауля"
    },
    {
     "ru": "На скале Шмуэль помазал его на царство",
     "en": "On a rock Samuel anointed him as king",
-    "de": "Auf einem Felsen salbte ihn Schmuel zum König"
+    "de": "Auf einem Felsen salbte ihn Schmuel zum König",
+    "uk": "На скелі Шмуель помазав його на царство"
    },
    {
     "ru": "Возле скалы он в детстве пас овец",
     "en": "By a rock he tended sheep as a child",
-    "de": "An einem Felsen hütete er als Kind die Schafe"
+    "de": "An einem Felsen hütete er als Kind die Schafe",
+    "uk": "Біля скелі він у дитинстві пас овець"
    },
    {
     "ru": "Из скалы вырубили его дворец",
     "en": "His palace was cut out of a rock",
-    "de": "Sein Palast wurde aus einem Felsen gehauen"
+    "de": "Sein Palast wurde aus einem Felsen gehauen",
+    "uk": "Зі скелі вирубали його палац"
    }
   ],
   "e": {
    "ru": "Шауль уже окружал Давида, но в ту же минуту пришла весть о нападении пелиштимлян.",
    "en": "Saul was already closing in on David, but that very minute news came that the Philistines had attacked.",
-   "de": "Schaul hatte David schon fast umzingelt, da kam die Nachricht vom Überfall der Philister."
+   "de": "Schaul hatte David schon fast umzingelt, da kam die Nachricht vom Überfall der Philister.",
+   "uk": "Шауль уже оточував Давида, але тієї ж миті надійшла звістка про напад пеліштимлян."
   }
  },
  {
@@ -110,34 +128,40 @@
   "q": {
    "ru": "Чем, по словам мудрецов, Всевышний светил Давиду в ночном бою с Амалеком?",
    "en": "With what, according to our Sages, did the Almighty light up David’s night battle with Amalek?",
-   "de": "Womit leuchtete der Allmächtige nach den Worten unserer Weisen David im Nachtkampf gegen Amalek?"
+   "de": "Womit leuchtete der Allmächtige nach den Worten unserer Weisen David im Nachtkampf gegen Amalek?",
+   "uk": "Чим, за словами мудреців, Всевишній світив Давидові в нічному бою з Амалеком?"
   },
   "o": [
    {
     "ru": "Молниями",
     "en": "With lightning",
-    "de": "Mit Blitzen"
+    "de": "Mit Blitzen",
+    "uk": "Блискавками"
    },
    {
     "ru": "Полной луной",
     "en": "With a full moon",
-    "de": "Mit dem Vollmond"
+    "de": "Mit dem Vollmond",
+    "uk": "Повним місяцем"
    },
    {
     "ru": "Огненным столбом",
     "en": "With a pillar of fire",
-    "de": "Mit einer Feuersäule"
+    "de": "Mit einer Feuersäule",
+    "uk": "Вогняним стовпом"
    },
    {
     "ru": "Горящим кустом",
     "en": "With a burning bush",
-    "de": "Mit einem brennenden Busch"
+    "de": "Mit einem brennenden Busch",
+    "uk": "Палаючим кущем"
    }
   ],
   "e": {
    "ru": "Об этом Давид поёт: «Г-сподь, мой Б-г, освещает мою тьму».",
    "en": "David sings about it: “The L-rd, my G-d, lights up my darkness.”",
-   "de": "Davon singt David: „Der Ewige, mein G-tt, macht mein Dunkel hell.“"
+   "de": "Davon singt David: „Der Ewige, mein G-tt, macht mein Dunkel hell.“",
+   "uk": "Про це Давид співає: «Г-сподь, мій Б-г, освітлює мою темряву»."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Почему, по мидрашу, спасение «растёт» понемногу, как рассвет, а не приходит сразу?",
    "en": "Why, says the Midrash, does rescue “grow” little by little, like the dawn, instead of coming all at once?",
-   "de": "Warum „wächst“ die Rettung nach dem Midrasch langsam wie der Morgen und kommt nicht auf einmal?"
+   "de": "Warum „wächst“ die Rettung nach dem Midrasch langsam wie der Morgen und kommt nicht auf einmal?",
+   "uk": "Чому, за мідрашем, порятунок «зростає» потроху, як світанок, а не приходить одразу?"
   },
   "o": [
    {
     "ru": "Внезапного яркого света никто бы не вынес",
     "en": "No one could bear a sudden bright light",
-    "de": "Plötzliches helles Licht könnte niemand aushalten"
+    "de": "Plötzliches helles Licht könnte niemand aushalten",
+    "uk": "Раптового яскравого світла ніхто б не витримав"
    },
    {
     "ru": "Враги должны успеть вернуться домой",
     "en": "The enemies must have time to go home",
-    "de": "Die Feinde sollen noch nach Hause kommen können"
+    "de": "Die Feinde sollen noch nach Hause kommen können",
+    "uk": "Вороги мають устигнути повернутися додому"
    },
    {
     "ru": "Ночью люди всё равно крепко спят",
     "en": "At night people are fast asleep anyway",
-    "de": "Nachts schlafen die Menschen sowieso fest"
+    "de": "Nachts schlafen die Menschen sowieso fest",
+    "uk": "Уночі люди однаково міцно сплять"
    },
    {
     "ru": "Царю нужно время, чтобы собрать войско",
     "en": "The king needs time to gather an army",
-    "de": "Der König braucht Zeit, um ein Heer zu sammeln"
+    "de": "Der König braucht Zeit, um ein Heer zu sammeln",
+    "uk": "Цареві потрібен час, щоб зібрати військо"
    }
   ],
   "e": {
    "ru": "Сначала — тонкая полоска света, потом заря и только потом солнце.",
    "en": "First a thin strip of light, then the glow of morning, and only then the sun.",
-   "de": "Zuerst ein schmaler Streifen Licht, dann das Morgenrot und erst dann die Sonne."
+   "de": "Zuerst ein schmaler Streifen Licht, dann das Morgenrot und erst dann die Sonne.",
+   "uk": "Спочатку — тоненька смужка світла, потім зоря і аж тоді сонце."
   }
  }
 ]

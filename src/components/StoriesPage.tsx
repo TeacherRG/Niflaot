@@ -163,7 +163,7 @@ function StoryLessons({ m }: { m: StoryMeta }) {
   const melt = hasBook(m, 'proverbs');
   const koelet = hasBook(m, 'ecclesiastes');
   if (!lessons.length && !psalms.length && !melt && !koelet) return null;
-  const lang = ui === 'he' ? 'he' : locale === 'de' || locale === 'en' ? locale : 'ru';
+  const lang = ui === 'he' ? 'he' : storyLang(locale);
   return (
     <section className="sto-less no-print">
       {lessons.length > 0 && (
@@ -273,7 +273,7 @@ function StoryView({ n, x, page }: { n: number; x: StoriesIndex; page: number })
     if (!s) return;
     setOtherPage({
       kind: 'hemshech',
-      context: () => `Page: a story for children and families, retelling the Tanakh (${s.src}), in ${{ ru: 'Russian', de: 'German', en: 'English' }[lang]} — "${s.title}".\n\n${s.parts.map((p) => `${p.h}\n${p.p.map((q) => (typeof q === 'string' ? q : q.q)).join('\n')}`).join('\n\n')}`,
+      context: () => `Page: a story for children and families, retelling the Tanakh (${s.src}), in ${{ ru: 'Russian', de: 'German', en: 'English', uk: 'Ukrainian' }[lang]} — "${s.title}".\n\n${s.parts.map((p) => `${p.h}\n${p.p.map((q) => (typeof q === 'string' ? q : q.q)).join('\n')}`).join('\n\n')}`,
     });
     return () => setOtherPage(null);
   }, [s]);

@@ -4,34 +4,40 @@
   "q": {
    "ru": "Из-за чего Шауль начал завидовать Давиду?",
    "en": "What made Saul begin to envy David?",
-   "de": "Weshalb wurde Schaul neidisch auf David?"
+   "de": "Weshalb wurde Schaul neidisch auf David?",
+   "uk": "Через що Шауль почав заздрити Давидові?"
   },
   "o": [
    {
     "ru": "Из-за песни женщин о победах Давида",
     "en": "The women’s song about David’s victories",
-    "de": "Wegen des Liedes der Frauen über Davids Siege"
+    "de": "Wegen des Liedes der Frauen über Davids Siege",
+    "uk": "Через пісню жінок про перемоги Давида"
    },
    {
     "ru": "Из-за красивого киннора Давида",
     "en": "David’s beautiful harp",
-    "de": "Wegen Davids schöner Harfe"
+    "de": "Wegen Davids schöner Harfe",
+    "uk": "Через гарний кінор Давида"
    },
    {
     "ru": "Из-за больших стад Давида",
     "en": "David’s large flocks",
-    "de": "Wegen Davids großer Herden"
+    "de": "Wegen Davids großer Herden",
+    "uk": "Через великі отари Давида"
    },
    {
     "ru": "Из-за нового дома Давида",
     "en": "David’s new house",
-    "de": "Wegen Davids neuem Haus"
+    "de": "Wegen Davids neuem Haus",
+    "uk": "Через новий дім Давида"
    }
   ],
   "e": {
    "ru": "Женщины пели: «Поразил Шауль тысячи свои, а Давид — десятки тысяч свои!»",
    "en": "The women sang: “Saul has struck down his thousands, and David his tens of thousands!”",
-   "de": "Die Frauen sangen: „Schaul hat seine Tausende geschlagen und David seine Zehntausende!“"
+   "de": "Die Frauen sangen: „Schaul hat seine Tausende geschlagen und David seine Zehntausende!“",
+   "uk": "Жінки співали: «Побив Шауль тисячі свої, а Давид — десятки тисяч свої!»"
   }
  },
  {
@@ -39,34 +45,40 @@
   "q": {
    "ru": "Чьим сыном был Йонатан, лучший друг Давида?",
    "en": "Whose son was Jonathan, David’s best friend?",
-   "de": "Wessen Sohn war Jehonatan, Davids bester Freund?"
+   "de": "Wessen Sohn war Jehonatan, Davids bester Freund?",
+   "uk": "Чиїм сином був Йонатан, найкращий друг Давида?"
   },
   "o": [
    {
     "ru": "Царя Шауля",
     "en": "King Saul’s",
-    "de": "Der Sohn von König Schaul"
+    "de": "Der Sohn von König Schaul",
+    "uk": "Царя Шауля"
    },
    {
     "ru": "Пророка Шмуэля",
     "en": "The prophet Samuel’s",
-    "de": "Der Sohn des Propheten Schmuel"
+    "de": "Der Sohn des Propheten Schmuel",
+    "uk": "Пророка Шмуеля"
    },
    {
     "ru": "Первосвященника Эли",
     "en": "The High Priest Eli’s",
-    "de": "Der Sohn des Hohepriesters Eli"
+    "de": "Der Sohn des Hohepriesters Eli",
+    "uk": "Великого коена Елі"
    },
    {
     "ru": "Военачальника Авнера",
     "en": "The commander Abner’s",
-    "de": "Der Sohn des Heerführers Awner"
+    "de": "Der Sohn des Heerführers Awner",
+    "uk": "Воєначальника Авнера"
    }
   ],
   "e": {
    "ru": "Наследник трона сказал другу: «Ты будешь царствовать над Израилем, а я буду тебе вторым».",
    "en": "The heir to the throne told his friend: “You will be king over Israel, and I will be second to you.”",
-   "de": "Der Erbe des Throns sagte zu seinem Freund: „Du wirst König über Israel sein, und ich werde der Zweite nach dir sein.“"
+   "de": "Der Erbe des Throns sagte zu seinem Freund: „Du wirst König über Israel sein, und ich werde der Zweite nach dir sein.“",
+   "uk": "Спадкоємець трону сказав другові: «Ти царюватимеш над Ізраїлем, а я буду другим після тебе»."
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "Почему мудрецы ставят в пример любовь Давида и Йонатана?",
    "en": "Why do our Sages hold up the love of David and Jonathan as an example?",
-   "de": "Warum ist die Liebe zwischen David und Jehonatan für unsere Weisen ein Vorbild?"
+   "de": "Warum ist die Liebe zwischen David und Jehonatan für unsere Weisen ein Vorbild?",
+   "uk": "Чому мудреці ставлять за приклад любов Давида і Йонатана?"
   },
   "o": [
    {
     "ru": "Она не зависела ни от какой выгоды",
     "en": "It did not depend on any gain",
-    "de": "Sie hing an keinem Vorteil"
+    "de": "Sie hing an keinem Vorteil",
+    "uk": "Вона не залежала від жодної вигоди"
    },
    {
     "ru": "Они были знакомы с самого рождения",
     "en": "They had known each other from birth",
-    "de": "Sie kannten sich seit ihrer Geburt"
+    "de": "Sie kannten sich seit ihrer Geburt",
+    "uk": "Вони були знайомі від самого народження"
    },
    {
     "ru": "Они ни разу в жизни не расставались",
     "en": "They were never once apart in their lives",
-    "de": "Sie waren nie im Leben getrennt"
+    "de": "Sie waren nie im Leben getrennt",
+    "uk": "Вони жодного разу в житті не розлучалися"
    },
    {
     "ru": "Она принесла каждому из них богатство",
     "en": "It brought each of them riches",
-    "de": "Sie brachte beiden Reichtum"
+    "de": "Sie brachte beiden Reichtum",
+    "uk": "Вона принесла кожному з них багатство"
    }
   ],
   "e": {
    "ru": "Такая любовь, говорят «Поучения отцов», не проходит никогда. Йонатан ради друга отказался даже от короны.",
    "en": "Such love, says “Ethics of the Fathers,” never ends. For his friend, Jonathan gave up even the crown.",
-   "de": "So eine Liebe vergeht nie, lehren die „Pirkej Awot“. Jehonatan verzichtete für den Freund sogar auf die Krone."
+   "de": "So eine Liebe vergeht nie, lehren die „Pirkej Awot“. Jehonatan verzichtete für den Freund sogar auf die Krone.",
+   "uk": "Така любов, кажуть «Повчання отців», не минає ніколи. Йонатан заради друга відмовився навіть від корони."
   }
  },
  {
@@ -110,34 +128,40 @@
   "q": {
    "ru": "Что Давид отрезал у Шауля в пещере Эйн-Геди?",
    "en": "What did David cut off from Saul in the cave at En-gedi?",
-   "de": "Was schnitt David Schaul in der Höhle von Ejn-Gedi ab?"
+   "de": "Was schnitt David Schaul in der Höhle von Ejn-Gedi ab?",
+   "uk": "Що Давид відрізав у Шауля в печері Ейн-Ґеді?"
   },
   "o": [
    {
     "ru": "Край плаща",
     "en": "The corner of his cloak",
-    "de": "Einen Zipfel vom Mantel"
+    "de": "Einen Zipfel vom Mantel",
+    "uk": "Край плаща"
    },
    {
     "ru": "Прядь волос",
     "en": "A lock of his hair",
-    "de": "Eine Haarlocke"
+    "de": "Eine Haarlocke",
+    "uk": "Пасмо волосся"
    },
    {
     "ru": "Ремень меча",
     "en": "The strap of his sword",
-    "de": "Den Riemen vom Schwert"
+    "de": "Den Riemen vom Schwert",
+    "uk": "Ремінь меча"
    },
    {
     "ru": "Кусок пояса",
     "en": "A piece of his belt",
-    "de": "Ein Stück vom Gürtel"
+    "de": "Ein Stück vom Gürtel",
+    "uk": "Шматок пояса"
    }
   ],
   "e": {
    "ru": "Даже за это «билось сердце его». Потом Давид показал край плаща Шаулю: я мог убить тебя, но пощадил.",
    "en": "Even for that “his heart struck him.” Later he showed the corner to Saul: I could have killed you, but I spared you.",
-   "de": "Selbst dafür „schlug ihm das Herz“. Später zeigte er Schaul den Zipfel: Ich habe dich verschont."
+   "de": "Selbst dafür „schlug ihm das Herz“. Später zeigte er Schaul den Zipfel: Ich habe dich verschont.",
+   "uk": "Навіть за це «билося серце його». Потім Давид показав край плаща Шаулеві: я міг убити тебе, але пощадив."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Как Давид объяснил своим людям, почему не поднимет руку на Шауля?",
    "en": "How did David explain to his men why he would not raise his hand against Saul?",
-   "de": "Wie erklärte David seinen Männern, warum er die Hand nicht gegen Schaul erhebt?"
+   "de": "Wie erklärte David seinen Männern, warum er die Hand nicht gegen Schaul erhebt?",
+   "uk": "Як Давид пояснив своїм людям, чому не підніме руки на Шауля?"
   },
   "o": [
    {
     "ru": "«Он помазанник Г-сподень»",
     "en": "“He is the anointed of the L-rd”",
-    "de": "„Er ist der Gesalbte des Ewigen“"
+    "de": "„Er ist der Gesalbte des Ewigen“",
+    "uk": "«Він помазаник Г-сподній»"
    },
    {
     "ru": "«Он уже стар и слаб»",
     "en": "“He is already old and weak”",
-    "de": "„Er ist schon alt und schwach“"
+    "de": "„Er ist schon alt und schwach“",
+    "uk": "«Він уже старий і слабкий»"
    },
    {
     "ru": "«Его воины стоят у входа»",
     "en": "“His soldiers are standing at the entrance”",
-    "de": "„Seine Krieger stehen am Eingang“"
+    "de": "„Seine Krieger stehen am Eingang“",
+    "uk": "«Його воїни стоять біля входу»"
    },
    {
     "ru": "«Он обещал отдать мне трон»",
     "en": "“He has promised to give me the throne”",
-    "de": "„Er hat mir den Thron versprochen“"
+    "de": "„Er hat mir den Thron versprochen“",
+    "uk": "«Він обіцяв віддати мені трон»"
    }
   ],
   "e": {
    "ru": "Трон был обещан Давиду Самим Всевышним — и потому Давид не хотел брать его грязными руками.",
    "en": "The Almighty Himself had promised David the throne — and so David would not take it with dirty hands.",
-   "de": "Der Allmächtige Selbst hatte David den Thron versprochen. Darum wollte er ihn nicht mit schmutzigen Händen nehmen."
+   "de": "Der Allmächtige Selbst hatte David den Thron versprochen. Darum wollte er ihn nicht mit schmutzigen Händen nehmen.",
+   "uk": "Трон обіцяв Давидові Сам Всевишній — і тому Давид не хотів брати його брудними руками."
   }
  }
 ]

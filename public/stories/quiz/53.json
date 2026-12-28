@@ -4,34 +4,40 @@
   "q": {
    "ru": "Сколько крыльев было у каждого серафима в видении Йешаяґу?",
    "en": "How many wings did each seraph have in Isaiah’s vision?",
-   "de": "Wie viele Flügel hatte jeder der Serafim in Jeschajahus Vision?"
+   "de": "Wie viele Flügel hatte jeder der Serafim in Jeschajahus Vision?",
+   "uk": "Скільки крил було в кожного серафима у видінні Єшаягу?"
   },
   "o": [
    {
     "ru": "Шесть",
     "en": "Six",
-    "de": "Sechs"
+    "de": "Sechs",
+    "uk": "Шість"
    },
    {
     "ru": "Два",
     "en": "Two",
-    "de": "Zwei"
+    "de": "Zwei",
+    "uk": "Два"
    },
    {
     "ru": "Четыре",
     "en": "Four",
-    "de": "Vier"
+    "de": "Vier",
+    "uk": "Чотири"
    },
    {
     "ru": "Двенадцать",
     "en": "Twelve",
-    "de": "Zwölf"
+    "de": "Zwölf",
+    "uk": "Дванадцять"
    }
   ],
   "e": {
    "ru": "Двумя серафим закрывал лицо, двумя — ноги, а двумя летал.",
    "en": "With two a seraph covered his face, with two his legs, and with two he flew.",
-   "de": "Mit zweien bedeckte er sein Gesicht, mit zweien seine Füße, und mit zweien flog er."
+   "de": "Mit zweien bedeckte er sein Gesicht, mit zweien seine Füße, und mit zweien flog er.",
+   "uk": "Двома серафим закривав обличчя, двома — ноги, а двома літав."
   }
  },
  {
@@ -39,34 +45,40 @@
   "q": {
    "ru": "В какой молитве мы повторяем слова серафимов «Кадош, кадош, кадош»?",
    "en": "In which prayer do we repeat the words of the seraphim, “Kadosh, kadosh, kadosh”?",
-   "de": "In welchem Gebet wiederholen wir die Worte der Serafim: „Kadosch, kadosch, kadosch“?"
+   "de": "In welchem Gebet wiederholen wir die Worte der Serafim: „Kadosch, kadosch, kadosch“?",
+   "uk": "У якій молитві ми повторюємо слова серафимів «Кадош, кадош, кадош»?"
   },
   "o": [
    {
     "ru": "В «Кдуше»",
     "en": "In the Kedushah",
-    "de": "In der „Keduscha“"
+    "de": "In der „Keduscha“",
+    "uk": "У «Кдуші»"
    },
    {
     "ru": "В «Галеле»",
     "en": "In Hallel",
-    "de": "Im „Hallel“"
+    "de": "Im „Hallel“",
+    "uk": "У «Галелі»"
    },
    {
     "ru": "В «Модэ ани»",
     "en": "In “Modeh Ani”",
-    "de": "Im „Mode Ani“"
+    "de": "Im „Mode Ani“",
+    "uk": "У «Моде ані»"
    },
    {
     "ru": "В «Авину малкену»",
     "en": "In “Avinu Malkeinu”",
-    "de": "Im „Awinu Malkenu“"
+    "de": "Im „Awinu Malkenu“",
+    "uk": "В «Авіну малкену»"
    }
   ],
   "e": {
    "ru": "При этих словах привстают на носки, как будто тянутся к небу.",
    "en": "At these words we rise on our toes, as if reaching for the sky.",
-   "de": "Bei diesen Worten stellen wir uns auf die Zehenspitzen, als würden wir uns zum Himmel strecken."
+   "de": "Bei diesen Worten stellen wir uns auf die Zehenspitzen, als würden wir uns zum Himmel strecken.",
+   "uk": "На цих словах стають навшпиньки, ніби тягнуться до неба."
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "Зачем серафим коснулся губ Йешаяґу горящим углём?",
    "en": "Why did a seraph touch Isaiah’s lips with a burning coal?",
-   "de": "Warum berührte einer der Serafim Jeschajahus Lippen mit einer glühenden Kohle?"
+   "de": "Warum berührte einer der Serafim Jeschajahus Lippen mit einer glühenden Kohle?",
+   "uk": "Навіщо серафим торкнувся губ Єшаягу розжареною вуглиною?"
   },
   "o": [
    {
     "ru": "Чтобы очистить их для слова Б-га",
     "en": "To purify them for the word of G-d",
-    "de": "Um sie für das Wort G-ttes zu reinigen"
+    "de": "Um sie für das Wort G-ttes zu reinigen",
+    "uk": "Щоб очистити їх для слова Б-га"
    },
    {
     "ru": "Чтобы он онемел на один год",
     "en": "To make him silent for a year",
-    "de": "Damit er ein Jahr lang stumm war"
+    "de": "Damit er ein Jahr lang stumm war",
+    "uk": "Щоб він онімів на один рік"
    },
    {
     "ru": "Чтобы исцелить его от болезни",
     "en": "To heal him of an illness",
-    "de": "Um ihn von einer Krankheit zu heilen"
+    "de": "Um ihn von einer Krankheit zu heilen",
+    "uk": "Щоб зцілити його від хвороби"
    },
    {
     "ru": "Чтобы проверить, не испугается ли он",
     "en": "To test whether he would be afraid",
-    "de": "Um zu prüfen, ob er Angst bekommt"
+    "de": "Um zu prüfen, ob er Angst bekommt",
+    "uk": "Щоб перевірити, чи не злякається він"
    }
   ],
   "e": {
    "ru": "Перед этим Йешаяґу воскликнул: «Я человек с нечистыми устами!»",
    "en": "Just before that Isaiah had cried out, “I am a man of impure lips!”",
-   "de": "Kurz zuvor hatte Jeschajahu gerufen: „Ich bin ein Mann mit unreinen Lippen!“"
+   "de": "Kurz zuvor hatte Jeschajahu gerufen: „Ich bin ein Mann mit unreinen Lippen!“",
+   "uk": "Перед цим Єшаягу вигукнув: «Я людина з нечистими устами!»"
   }
  },
  {
@@ -110,34 +128,40 @@
   "q": {
    "ru": "Что ответил Йешаяґу, услышав: «Кого пошлю Я?»",
    "en": "What did Isaiah answer when he heard, “Whom shall I send?”",
-   "de": "Was antwortete Jeschajahu, als er hörte: „Wen soll Ich senden?“"
+   "de": "Was antwortete Jeschajahu, als er hörte: „Wen soll Ich senden?“",
+   "uk": "Що відповів Єшаягу, почувши: «Кого пошлю Я?»"
   },
   "o": [
    {
     "ru": "«Вот я, пошли меня!»",
     "en": "“Here I am, send me!”",
-    "de": "„Hier bin ich, sende mich!“"
+    "de": "„Hier bin ich, sende mich!“",
+    "uk": "«Ось я, пошли мене!»"
    },
    {
     "ru": "«Я ещё слишком молод!»",
     "en": "“I am still too young!”",
-    "de": "„Ich bin noch zu jung!“"
+    "de": "„Ich bin noch zu jung!“",
+    "uk": "«Я ще надто молодий!»"
    },
    {
     "ru": "«Пошли кого-нибудь другого!»",
     "en": "“Send someone else!”",
-    "de": "„Schick einen anderen!“"
+    "de": "„Schick einen anderen!“",
+    "uk": "«Пошли когось іншого!»"
    },
    {
     "ru": "«Дай мне подумать до утра!»",
     "en": "“Let me think until morning!”",
-    "de": "„Lass mich bis morgen nachdenken!“"
+    "de": "„Lass mich bis morgen nachdenken!“",
+    "uk": "«Дай мені подумати до ранку!»"
    }
   ],
   "e": {
    "ru": "«Вот я» — ґинени. Так отвечали и Авраґам, и Моше, и маленький Шмуэль.",
    "en": "“Here I am” is hineni. That is how Avraham, Moshe and little Samuel answered too.",
-   "de": "„Hier bin ich“ heißt hineni. So antworteten auch Awraham, Mosche und der kleine Schmuel."
+   "de": "„Hier bin ich“ heißt hineni. So antworteten auch Awraham, Mosche und der kleine Schmuel.",
+   "uk": "«Ось я» — гінені. Так відповідали й Аврагам, і Моше, і маленький Шмуель."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Из книги какого пророка семь отрывков утешения, которые читают после девятого ава?",
    "en": "From which prophet’s book are the seven passages of comfort read after the Ninth of Av?",
-   "de": "Aus dem Buch welches Propheten stammen die sieben Trostworte, die man nach dem 9. Aw liest?"
+   "de": "Aus dem Buch welches Propheten stammen die sieben Trostworte, die man nach dem 9. Aw liest?",
+   "uk": "З книги якого пророка взято сім уривків розради, які читають після Дев’ятого ава?"
   },
   "o": [
    {
     "ru": "Йешаяґу",
     "en": "Isaiah",
-    "de": "Jeschajahu"
+    "de": "Jeschajahu",
+    "uk": "Єшаягу"
    },
    {
     "ru": "Йирмеяґу",
     "en": "Jeremiah",
-    "de": "Jirmejahu"
+    "de": "Jirmejahu",
+    "uk": "Їрмеягу"
    },
    {
     "ru": "Йехезкеля",
     "en": "Ezekiel",
-    "de": "Jecheskel"
+    "de": "Jecheskel",
+    "uk": "Єхезкеля"
    },
    {
     "ru": "Зхарьи",
     "en": "Zechariah",
-    "de": "Secharja"
+    "de": "Secharja",
+    "uk": "Зхарьї"
    }
   ],
   "e": {
    "ru": "Первый из них начинается словами: «Утешайте, утешайте народ Мой».",
    "en": "The first of them begins with the words “Comfort, comfort My people.”",
-   "de": "Das erste beginnt mit den Worten: „Tröstet, tröstet Mein Volk.“"
+   "de": "Das erste beginnt mit den Worten: „Tröstet, tröstet Mein Volk.“",
+   "uk": "Перший із них починається словами: «Утішайте, утішайте народ Мій»."
   }
  }
 ]

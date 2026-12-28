@@ -4,7 +4,7 @@
  * ≤ MAX_PART. scripts/prerender.ts writes them to dist/tts/<lang>/hemshech-<id>.json — the worker reads the text from there,
  * as a lesson's. Each part says which paragraph it reads (`seg`, `hs|<i>`): the word that is heard is lit.
  */
-import { MAX_PART, NARRATION_VERSION, paragraphs, partHash, sentence, spoken, type Narration, type NarrationLang, type NarrationPart } from './speech';
+import { MAX_PART, NARRATION_VERSION, paragraphs, partHash, sentence, spoken, type Narration, type VoiceLang, type NarrationPart } from './speech';
 import { countWords } from './tanakhNarration';
 
 export const hemshechSlug = (id: string) => `hemshech-${id}`;
@@ -25,7 +25,7 @@ const pieces = (p: string): string[] => {
 };
 
 /** `key` — the element a paragraph is read from (the Ramban's letter of «Святое чтение» uses its own: src/core/readingNarration.ts) */
-export async function hemshechNarration(title: string, paras: string[], lang: NarrationLang, key: (i: number) => string = hsKey): Promise<Narration> {
+export async function hemshechNarration(title: string, paras: string[], lang: VoiceLang, key: (i: number) => string = hsKey): Promise<Narration> {
   const parts: Omit<NarrationPart, 'h'>[] = [];
   let text = spoken(sentence(title), lang);
   let seg: NonNullable<NarrationPart['seg']> = [{ n: countWords(text) }];

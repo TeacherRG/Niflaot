@@ -7,6 +7,8 @@
 import { displayNames } from './names';
 
 export type NarrationLang = 'ru' | 'en' | 'de';
+/** and Ukrainian — so far only «Рассказы Танаха» are read in it (src/core/storyNarration.ts) */
+export type VoiceLang = NarrationLang | 'uk';
 /** a narration's language: also `he` — the Hebrew verses of a passage of the day (src/core/tanakhNarration.ts) */
 export type SpokenLang = NarrationLang | 'he';
 
@@ -34,7 +36,7 @@ export interface NarrationPart {
 export interface Narration {
   v: number;
   /** the language it is read in, when not the page's (an untranslated passage of the day — English) */
-  lang?: SpokenLang;
+  lang?: SpokenLang | VoiceLang;
   parts: NarrationPart[];
 }
 
@@ -57,7 +59,14 @@ export function paragraphs(html: string): string[] {
  * How the Names are said: in Russian «Всевышний» (by case), in English and German «Hashem» / «Haschem»;
  * ה׳ — «Ашем» / «Hashem». The written forms with a dash would be read letter by letter.
  */
-export function spoken(s: string, lang: NarrationLang): string {
+export function spoken(s: string, lang: VoiceLang): string {
+  if (lang === 'uk')
+    return words(s, lang)
+      .replace(/Б-г(ові|ом|а|у)?(?![а-яєіїґ’])/g, (_, e = '') => ({ '': 'Всевишній', а: 'Всевишнього', ом: 'Всевишнім' })[e as string] ?? 'Всевишньому')
+      .replace(/Г-спод(ь|а|ом|и|еві|ові|у|і)(?![а-яєіїґ’])/g, (_, e: string) => ({ ь: 'Всевишній', и: 'Всевишній', а: 'Всевишнього', ом: 'Всевишнім' })[e] ?? 'Всевишньому')
+      .replace(/Б-же(?![а-яєіїґ’])/g, 'Всевишній')
+      .replace(/Б-ж(ий|а|е|ого|ої|ому|ій|им|ою|у|і|их|ими)(?![а-яєіїґ’])/g, 'Всевишнього')
+      .replace(/Б-ж/g, 'Бож');
   const he = lang === 'ru' ? 'Ашем' : lang === 'de' ? 'Haschem' : 'Hashem';
   s = displayNames(s)
     .replace(/ה׳ צב-אות/g, `${he} ${lang === 'ru' ? 'Цеваот' : lang === 'de' ? 'Zewaot' : 'Tzevaot'}`)
@@ -93,8 +102,8 @@ export function spoken(s: string, lang: NarrationLang): string {
 }
 
 /** «בראשית = 913, 503 + 360» — said in words */
-const words = (s: string, lang: NarrationLang) => {
-  const w = { ru: ['равно', 'плюс', 'минус'], en: ['equals', 'plus', 'minus'], de: ['gleich', 'plus', 'minus'] }[lang];
+const words = (s: string, lang: VoiceLang) => {
+  const w = { ru: ['равно', 'плюс', 'минус'], en: ['equals', 'plus', 'minus'], de: ['gleich', 'plus', 'minus'], uk: ['дорівнює', 'плюс', 'мінус'] }[lang];
   return s
     .replace(/\s=\s/g, ` ${w[0]} `)
     .replace(/(\S)\s\+\s(?=\S)/g, `$1 ${w[1]} `)

@@ -4,34 +4,40 @@
   "q": {
    "ru": "Кем стали потомки сыновей Кораха?",
    "en": "What did the descendants of the sons of Korach become?",
-   "de": "Was wurden die Nachkommen der Söhne Korachs?"
+   "de": "Was wurden die Nachkommen der Söhne Korachs?",
+   "uk": "Ким стали нащадки синів Кораха?"
   },
   "o": [
    {
     "ru": "Певцами в Храме",
     "en": "Singers in the Temple",
-    "de": "Sänger im Tempel"
+    "de": "Sänger im Tempel",
+    "uk": "Співцями в Храмі"
    },
    {
     "ru": "Рыбаками на Кинерете",
     "en": "Fishermen on the Kinneret",
-    "de": "Fischer am Kinneret"
+    "de": "Fischer am Kinneret",
+    "uk": "Рибалками на Кінереті"
    },
    {
     "ru": "Царскими виночерпиями",
     "en": "Cupbearers to the king",
-    "de": "Mundschenke des Königs"
+    "de": "Mundschenke des Königs",
+    "uk": "Царськими виночерпіями"
    },
    {
     "ru": "Кузнецами в Йерихо",
     "en": "Blacksmiths in Jericho",
-    "de": "Schmiede in Jericho"
+    "de": "Schmiede in Jericho",
+    "uk": "Ковалями в Єріхо"
    }
   ],
   "e": {
    "ru": "Их отец поднял бунт против Моше, а их песни мы читаем в книге Теґилим до сих пор.",
    "en": "Their father rebelled against Moshe, but we still read their songs in Tehillim today.",
-   "de": "Ihr Vater machte einen Aufstand gegen Mosche, doch ihre Lieder lesen wir bis heute in den Tehillim."
+   "de": "Ihr Vater machte einen Aufstand gegen Mosche, doch ihre Lieder lesen wir bis heute in den Tehillim.",
+   "uk": "Їхній батько підняв бунт проти Моше, а їхні пісні ми читаємо в книзі Тегілім і досі."
   }
  },
  {
@@ -39,34 +45,40 @@
   "q": {
    "ru": "С кем сравнивает свою тоскующую душу певец в сорок второй главе Теґилим?",
    "en": "In chapter forty-two of Tehillim, what does the singer compare his longing soul to?",
-   "de": "Womit vergleicht der Sänger in Kapitel 42 der Tehillim seine Seele, die sich sehnt?"
+   "de": "Womit vergleicht der Sänger in Kapitel 42 der Tehillim seine Seele, die sich sehnt?",
+   "uk": "З ким порівнює свою душу, що тужить, співець у сорок другій главі Тегілім?"
   },
   "o": [
    {
     "ru": "С ланью, которая ищет воду",
     "en": "A deer looking for water",
-    "de": "Mit einer Hirschkuh, die Wasser sucht"
+    "de": "Mit einer Hirschkuh, die Wasser sucht",
+    "uk": "З ланню, яка шукає воду"
    },
    {
     "ru": "С голубем, который ищет гнездо",
     "en": "A dove looking for her nest",
-    "de": "Mit einer Taube, die ihr Nest sucht"
+    "de": "Mit einer Taube, die ihr Nest sucht",
+    "uk": "З голубом, який шукає гніздо"
    },
    {
     "ru": "С овцой, которая ищет стадо",
     "en": "A sheep looking for the flock",
-    "de": "Mit einem Schaf, das seine Herde sucht"
+    "de": "Mit einem Schaf, das seine Herde sucht",
+    "uk": "З вівцею, яка шукає отару"
    },
    {
     "ru": "С орлёнком, который ищет мать",
     "en": "A young eagle looking for its mother",
-    "de": "Mit einem jungen Adler, der seine Mutter sucht"
+    "de": "Mit einem jungen Adler, der seine Mutter sucht",
+    "uk": "З орлям, яке шукає матір"
    }
   ],
   "e": {
    "ru": "«Как лань тоскует по потокам вод, так душа моя тоскует по Тебе» — так левиты тосковали по Храму.",
    "en": "“As a deer longs for streams of water, so my soul longs for You.” That is how the Levites longed for the Temple.",
-   "de": "„Wie eine Hirschkuh sich nach Wasserbächen sehnt“ – so sehnten sich die Lewiten nach dem Tempel."
+   "de": "„Wie eine Hirschkuh sich nach Wasserbächen sehnt“ – so sehnten sich die Lewiten nach dem Tempel.",
+   "uk": "«Як лань тужить за потоками вод, так душа моя тужить за Тобою» — так левіти тужили за Храмом."
   }
  },
  {
@@ -74,34 +86,40 @@
   "q": {
    "ru": "Перед чем в Рош ґа-Шана читают сорок седьмую главу Теґилим?",
    "en": "Before what do we say chapter forty-seven of Tehillim on Rosh Hashanah?",
-   "de": "Wovor liest man an Rosch Haschana Kapitel 47 der Tehillim?"
+   "de": "Wovor liest man an Rosch Haschana Kapitel 47 der Tehillim?",
+   "uk": "Перед чим на Рош га-Шана читають сорок сьому главу Тегілім?"
   },
   "o": [
    {
     "ru": "Перед трублением в шофар",
     "en": "Before the shofar is blown",
-    "de": "Vor dem Blasen des Schofars"
+    "de": "Vor dem Blasen des Schofars",
+    "uk": "Перед сурмінням у шофар"
    },
    {
     "ru": "Перед яблоком с мёдом",
     "en": "Before the apple with honey",
-    "de": "Vor dem Apfel mit Honig"
+    "de": "Vor dem Apfel mit Honig",
+    "uk": "Перед яблуком із медом"
    },
    {
     "ru": "Перед зажиганием свечей",
     "en": "Before the candles are lit",
-    "de": "Vor dem Anzünden der Kerzen"
+    "de": "Vor dem Anzünden der Kerzen",
+    "uk": "Перед запаленням свічок"
    },
    {
     "ru": "Перед благословением детей",
     "en": "Before the children are blessed",
-    "de": "Vor dem Segen für die Kinder"
+    "de": "Vor dem Segen für die Kinder",
+    "uk": "Перед благословенням дітей"
    }
   ],
   "e": {
    "ru": "В ней есть подходящие слова: «Взошёл Б-г при трубном звуке, Г-сподь — при звуке шофара».",
    "en": "It has just the right words: “G-d has gone up with the trumpet blast, the L-rd — with the sound of the shofar.”",
-   "de": "Darin stehen die passenden Worte: „G-tt steigt empor beim Schall der Trompete, der Ewige beim Klang des Schofars.“"
+   "de": "Darin stehen die passenden Worte: „G-tt steigt empor beim Schall der Trompete, der Ewige beim Klang des Schofars.“",
+   "uk": "У ній є слушні слова: «Піднявся Б-г при звуці сурми, Г-сподь — при звуці шофара»."
   }
  },
  {
@@ -110,34 +128,40 @@
   "q": {
    "ru": "О чём Давид просит в пятьдесят первой главе Теґилим, после того как к нему пришёл пророк Натан?",
    "en": "What does David ask for in chapter fifty-one of Tehillim, after the prophet Nathan came to him?",
-   "de": "Worum bittet David in Kapitel 51 der Tehillim, nachdem der Prophet Natan zu ihm gekommen war?"
+   "de": "Worum bittet David in Kapitel 51 der Tehillim, nachdem der Prophet Natan zu ihm gekommen war?",
+   "uk": "Про що Давид просить у п’ятдесят першій главі Тегілім, після того як до нього прийшов пророк Натан?"
   },
   "o": [
    {
     "ru": "О чистом сердце",
     "en": "A pure heart",
-    "de": "Um ein reines Herz"
+    "de": "Um ein reines Herz",
+    "uk": "Про чисте серце"
    },
    {
     "ru": "О победе над врагами",
     "en": "Victory over his enemies",
-    "de": "Um den Sieg über seine Feinde"
+    "de": "Um den Sieg über seine Feinde",
+    "uk": "Про перемогу над ворогами"
    },
    {
     "ru": "О том, чтобы никто не узнал",
     "en": "That nobody should find out",
-    "de": "Dass es niemand erfährt"
+    "de": "Dass es niemand erfährt",
+    "uk": "Про те, щоб ніхто не дізнався"
    },
    {
     "ru": "О том, чтобы наказали Натана",
     "en": "That Nathan should be punished",
-    "de": "Dass Natan bestraft wird"
+    "de": "Dass Natan bestraft wird",
+    "uk": "Про те, щоб покарали Натана"
    }
   ],
   "e": {
    "ru": "Давид не оправдывается: «Грех мой всегда предо мною… Сердце чистое сотвори мне, Б-же».",
    "en": "David makes no excuses: “My sin is always before me… Create a pure heart for me, G-d.”",
-   "de": "David redet sich nicht heraus: „Meine Sünde ist stets vor mir … Ein reines Herz erschaffe mir, G-tt.“"
+   "de": "David redet sich nicht heraus: „Meine Sünde ist stets vor mir … Ein reines Herz erschaffe mir, G-tt.“",
+   "uk": "Давид не виправдовується: «Гріх мій завжди переді мною… Серце чисте створи мені, Б-же»."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Чему учат слова Теґилим «Возложи на Г-спода ношу твою»?",
    "en": "What do the words of Tehillim “Lay your burden on the L-rd” teach us?",
-   "de": "Was lehren uns die Worte der Tehillim „Leg deine Last auf den Ewigen“?"
+   "de": "Was lehren uns die Worte der Tehillim „Leg deine Last auf den Ewigen“?",
+   "uk": "Чого вчать слова Тегілім «Поклади на Г-спода свою ношу»?"
   },
   "o": [
    {
     "ru": "Дело остаётся твоим, но нести его помогают",
     "en": "The job is still yours, but you get help carrying it",
-    "de": "Die Aufgabe bleibt deine, aber du bekommst Hilfe"
+    "de": "Die Aufgabe bleibt deine, aber du bekommst Hilfe",
+    "uk": "Справа лишається твоєю, але нести її допомагають"
    },
    {
     "ru": "Трудное дело можно бросить на полдороге",
     "en": "You may drop a hard job when you are halfway through",
-    "de": "Eine schwere Aufgabe darf man auf halbem Weg hinwerfen"
+    "de": "Eine schwere Aufgabe darf man auf halbem Weg hinwerfen",
+    "uk": "Важку справу можна кинути на півдорозі"
    },
    {
     "ru": "Тяжёлую работу лучше отдать другим людям",
     "en": "Heavy work is better handed over to other people",
-    "de": "Schwere Arbeit überlässt man besser anderen Leuten"
+    "de": "Schwere Arbeit überlässt man besser anderen Leuten",
+    "uk": "Важку роботу краще віддати іншим людям"
    },
    {
     "ru": "О своих трудностях не надо никому говорить",
     "en": "You shouldn’t tell anyone about your troubles",
-    "de": "Von seinen Sorgen soll man niemandem erzählen"
+    "de": "Von seinen Sorgen soll man niemandem erzählen",
+    "uk": "Про свої труднощі не треба нікому казати"
    }
   ],
   "e": {
    "ru": "Сказано «возложи», а не «сбрось» — и обещано: «Он поддержит тебя».",
    "en": "It says “lay it on Him”, not “throw it off”. And there is a promise: “He will hold you up.”",
-   "de": "Da steht „leg sie auf Ihn“ und nicht „wirf sie weg“ – und dazu das Versprechen: „Er wird dich stützen.“"
+   "de": "Da steht „leg sie auf Ihn“ und nicht „wirf sie weg“ – und dazu das Versprechen: „Er wird dich stützen.“",
+   "uk": "Сказано «поклади», а не «скинь» — і обіцяно: «Він підтримає тебе»."
   }
  }
 ]

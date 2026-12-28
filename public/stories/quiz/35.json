@@ -4,34 +4,40 @@
   "q": {
    "ru": "Кто устроил пир у камня Зохелет и объявил себя царём, когда Давид состарился?",
    "en": "Who held a feast at the stone of Zoheleth and called himself king when David was old?",
-   "de": "Wer gab beim Stein Sochelet ein Festmahl und nannte sich König, als David alt war?"
+   "de": "Wer gab beim Stein Sochelet ein Festmahl und nannte sich König, als David alt war?",
+   "uk": "Хто влаштував бенкет біля каменя Зохелет і оголосив себе царем, коли Давид постарів?"
   },
   "o": [
    {
     "ru": "Адония",
     "en": "Adonijah",
-    "de": "Adonijahu"
+    "de": "Adonijahu",
+    "uk": "Адонія"
    },
    {
     "ru": "Шломо",
     "en": "Solomon",
-    "de": "Schlomo"
+    "de": "Schlomo",
+    "uk": "Шломо"
    },
    {
     "ru": "Авшалом",
     "en": "Absalom",
-    "de": "Awschalom"
+    "de": "Awschalom",
+    "uk": "Авшалом"
    },
    {
     "ru": "Мефивошет",
     "en": "Mephibosheth",
-    "de": "Mefiboschet"
+    "de": "Mefiboschet",
+    "uk": "Мефівошет"
    }
   ],
   "e": {
    "ru": "Отец никогда не спрашивал его: «Почему ты так поступаешь?» — и он пошёл по дурной дороге.",
    "en": "His father had never asked him, “Why do you do this?” — and he went down a bad road.",
-   "de": "Sein Vater hatte ihn nie gefragt: „Warum tust du das?“ – und so geriet er auf einen schlechten Weg."
+   "de": "Sein Vater hatte ihn nie gefragt: „Warum tust du das?“ – und so geriet er auf einen schlechten Weg.",
+   "uk": "Батько ніколи не запитував його: «Чому ти так чиниш?» — і він пішов лихою дорогою."
   }
  },
  {
@@ -39,34 +45,40 @@
   "q": {
    "ru": "На чём Шломо привезли к источнику Гихон, чтобы помазать на царство?",
    "en": "What did Solomon ride to the spring of Gihon, where he was anointed king?",
-   "de": "Worauf ritt Schlomo zur Quelle Gichon, wo er zum König gesalbt wurde?"
+   "de": "Worauf ritt Schlomo zur Quelle Gichon, wo er zum König gesalbt wurde?",
+   "uk": "На чому Шломо привезли до джерела Ґіхон, щоб помазати на царство?"
   },
   "o": [
    {
     "ru": "На муле царя Давида",
     "en": "On King David’s mule",
-    "de": "Auf dem Maultier von König David"
+    "de": "Auf dem Maultier von König David",
+    "uk": "На мулі царя Давида"
    },
    {
     "ru": "На коне из Египта",
     "en": "On a horse from Egypt",
-    "de": "Auf einem Pferd aus Ägypten"
+    "de": "Auf einem Pferd aus Ägypten",
+    "uk": "На коні з Єгипту"
    },
    {
     "ru": "На верблюде из Шевы",
     "en": "On a camel from Sheba",
-    "de": "Auf einem Kamel aus Schwa"
+    "de": "Auf einem Kamel aus Schwa",
+    "uk": "На верблюді із Шеви"
    },
    {
     "ru": "На белом осле Йоава",
     "en": "On Joab’s white donkey",
-    "de": "Auf Joaws weißem Esel"
+    "de": "Auf Joaws weißem Esel",
+    "uk": "На білому віслюку Йоава"
    }
   ],
   "e": {
    "ru": "Так все увидели: престол передаёт ему сам Давид.",
    "en": "So everyone could see that David himself was passing the throne to him.",
-   "de": "So konnten alle sehen: David selbst gibt ihm den Thron weiter."
+   "de": "So konnten alle sehen: David selbst gibt ihm den Thron weiter.",
+   "uk": "Так усі побачили: престол передає йому сам Давид."
   }
  },
  {
@@ -74,34 +86,40 @@
   "q": {
    "ru": "Кто взял рог с елеем и помазал Шломо на царство?",
    "en": "Who took the horn of oil and anointed Solomon as king?",
-   "de": "Wer nahm das Horn mit dem Öl und salbte Schlomo zum König?"
+   "de": "Wer nahm das Horn mit dem Öl und salbte Schlomo zum König?",
+   "uk": "Хто взяв ріг з олією і помазав Шломо на царство?"
   },
   "o": [
    {
     "ru": "Коэн Цадок",
     "en": "Zadok the Kohen",
-    "de": "Der Kohen Zadok"
+    "de": "Der Kohen Zadok",
+    "uk": "Коен Цадок"
    },
    {
     "ru": "Коэн Эвьятар",
     "en": "Abiathar the Kohen",
-    "de": "Der Kohen Ewjatar"
+    "de": "Der Kohen Ewjatar",
+    "uk": "Коен Ев’ятар"
    },
    {
     "ru": "Военачальник Йоав",
     "en": "Joab the commander",
-    "de": "Der Heerführer Joaw"
+    "de": "Der Heerführer Joaw",
+    "uk": "Воєначальник Йоав"
    },
    {
     "ru": "Советник Хушай",
     "en": "Hushai the adviser",
-    "de": "Der Ratgeber Chuschai"
+    "de": "Der Ratgeber Chuschai",
+    "uk": "Радник Хушай"
    }
   ],
   "e": {
    "ru": "Затрубили в шофар, и весь народ воскликнул: «Да живёт царь Шломо!»",
    "en": "The shofar was blown, and all the people shouted: “Long live King Solomon!”",
-   "de": "Man blies den Schofar, und das ganze Volk rief: „Es lebe König Schlomo!“"
+   "de": "Man blies den Schofar, und das ganze Volk rief: „Es lebe König Schlomo!“",
+   "uk": "Засурмили в шофар, і весь народ вигукнув: «Хай живе цар Шломо!»"
   }
  },
  {
@@ -110,34 +128,40 @@
   "q": {
    "ru": "Как Шломо поступил с Адонией, когда тот в страхе ухватился за рога жертвенника?",
    "en": "What did Solomon do with Adonijah when he grabbed the horns of the altar in fear?",
-   "de": "Was tat Schlomo mit Adonijahu, als der sich voller Angst an den Hörnern des Altars festhielt?"
+   "de": "Was tat Schlomo mit Adonijahu, als der sich voller Angst an den Hörnern des Altars festhielt?",
+   "uk": "Як Шломо повівся з Адонією, коли той зі страху вхопився за роги жертовника?"
   },
   "o": [
    {
     "ru": "Отпустил его домой с миром",
     "en": "He let him go home in peace",
-    "de": "Er ließ ihn in Frieden nach Hause gehen"
+    "de": "Er ließ ihn in Frieden nach Hause gehen",
+    "uk": "Відпустив його додому з миром"
    },
    {
     "ru": "Изгнал его в землю Гешур",
     "en": "He banished him to the land of Geshur",
-    "de": "Er verbannte ihn ins Land Geschur"
+    "de": "Er verbannte ihn ins Land Geschur",
+    "uk": "Вигнав його до землі Ґешур"
    },
    {
     "ru": "Поставил его главой войска",
     "en": "He put him in charge of the army",
-    "de": "Er machte ihn zum Heerführer"
+    "de": "Er machte ihn zum Heerführer",
+    "uk": "Поставив його на чолі війська"
    },
    {
     "ru": "Заточил его в крепость Цион",
     "en": "He locked him up in the fortress of Zion",
-    "de": "Er sperrte ihn in die Festung Zion"
+    "de": "Er sperrte ihn in die Festung Zion",
+    "uk": "Ув’язнив його у фортеці Ціон"
    }
   ],
   "e": {
    "ru": "«Если он будет человеком достойным — ни один волос его не упадёт на землю», — сказал Шломо.",
    "en": "“If he behaves like a worthy man, not one hair of his will fall to the ground,” said Solomon.",
-   "de": "„Wenn er sich anständig verhält, wird kein Haar von ihm zu Boden fallen“, sagte Schlomo."
+   "de": "„Wenn er sich anständig verhält, wird kein Haar von ihm zu Boden fallen“, sagte Schlomo.",
+   "uk": "«Якщо він буде людиною гідною — жодна волосина його не впаде на землю», — сказав Шломо."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "С чего начиналось завещание Давида его сыну Шломо?",
    "en": "How did David’s last instructions to his son Solomon begin?",
-   "de": "Womit begannen Davids letzte Worte an seinen Sohn Schlomo?"
+   "de": "Womit begannen Davids letzte Worte an seinen Sohn Schlomo?",
+   "uk": "З чого починався заповіт Давида його синові Шломо?"
   },
   "o": [
    {
     "ru": "С призыва быть твёрдым и хранить заповеди",
     "en": "With a call to be strong and keep the commandments",
-    "de": "Mit dem Aufruf, stark zu sein und die Gebote zu halten"
+    "de": "Mit dem Aufruf, stark zu sein und die Gebote zu halten",
+    "uk": "Із заклику бути твердим і берегти заповіді"
    },
    {
     "ru": "С совета умножать коней и колесницы",
     "en": "With advice to get more horses and chariots",
-    "de": "Mit dem Rat, viele Pferde und Wagen anzuschaffen"
+    "de": "Mit dem Rat, viele Pferde und Wagen anzuschaffen",
+    "uk": "З поради примножувати коней і колісниці"
    },
    {
     "ru": "Со списка городов, которые нужно взять",
     "en": "With a list of cities to be conquered",
-    "de": "Mit einer Liste von Städten, die er erobern soll"
+    "de": "Mit einer Liste von Städten, die er erobern soll",
+    "uk": "З переліку міст, які треба взяти"
    },
    {
     "ru": "С рассказа о победе над Гольятом",
     "en": "With the story of his victory over Goliath",
-    "de": "Mit der Geschichte vom Sieg über Goljat"
+    "de": "Mit der Geschichte vom Sieg über Goljat",
+    "uk": "З розповіді про перемогу над Ґольятом"
    }
   ],
   "e": {
    "ru": "Похожие слова Всевышний сказал Йеґошуа у Ярдена: «Будь твёрд и мужествен» — и храни Тору.",
    "en": "The Almighty had said much the same to Joshua by the Jordan: be strong and brave, and keep the Torah.",
-   "de": "Ähnliches sagte der Allmächtige zu Jehoschua am Jarden: Sei stark und mutig und halte die Tora."
+   "de": "Ähnliches sagte der Allmächtige zu Jehoschua am Jarden: Sei stark und mutig und halte die Tora.",
+   "uk": "Подібні слова Всевишній сказав Єгошуа біля Ярдену: «Будь твердим і мужнім» — і бережи Тору."
   }
  }
 ]

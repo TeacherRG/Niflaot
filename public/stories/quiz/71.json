@@ -4,34 +4,40 @@
   "q": {
    "ru": "Кто спас Йирмеяґу из ямы с грязью?",
    "en": "Who rescued Jeremiah from the pit of mud?",
-   "de": "Wer rettete Jirmejahu aus der Grube voll Schlamm?"
+   "de": "Wer rettete Jirmejahu aus der Grube voll Schlamm?",
+   "uk": "Хто врятував Їрмеягу з ями з багном?"
   },
   "o": [
    {
     "ru": "Эвед-Мелех, чужеземец, служивший во дворце",
     "en": "Ebed-melech, a foreigner who served in the palace",
-    "de": "Ewed-Melech, ein Fremder, der im Palast diente"
+    "de": "Ewed-Melech, ein Fremder, der im Palast diente",
+    "uk": "Евед-Мелех, чужоземець, який служив у палаці"
    },
    {
     "ru": "Барух, его верный писец",
     "en": "Baruch, his faithful scribe",
-    "de": "Baruch, sein treuer Schreiber"
+    "de": "Baruch, sein treuer Schreiber",
+    "uk": "Барух, його вірний писар"
    },
    {
     "ru": "Гедалья, будущий наместник разорённой земли",
     "en": "Gedaliah, the future governor of the ruined land of Judah",
-    "de": "Gedalja, der spätere Statthalter im verwüsteten Land"
+    "de": "Gedalja, der spätere Statthalter im verwüsteten Land",
+    "uk": "Ґедалья, майбутній намісник розореної землі"
    },
    {
     "ru": "Ханамэль, его двоюродный брат",
     "en": "Hanamel, his cousin",
-    "de": "Chanamel, sein Cousin"
+    "de": "Chanamel, sein Cousin",
+    "uk": "Ханамель, його двоюрідний брат"
    }
   ],
   "e": {
    "ru": "Он один пошёл к царю просить за пророка, взял тридцать человек и вытащил его.",
    "en": "He alone went to the king to plead for the prophet, took thirty men and pulled him out.",
-   "de": "Er allein ging zum König, bat für den Propheten, nahm dreißig Männer mit und zog ihn heraus."
+   "de": "Er allein ging zum König, bat für den Propheten, nahm dreißig Männer mit und zog ihn heraus.",
+   "uk": "Він єдиний пішов до царя просити за пророка, узяв тридцятьох чоловіків і витягнув його."
   }
  },
  {
@@ -39,34 +45,40 @@
   "q": {
    "ru": "Зачем Эвед-Мелех велел Йирмеяґу подложить под мышки старые тряпки?",
    "en": "Why did Ebed-melech tell Jeremiah to put old rags under his arms?",
-   "de": "Wozu sollte sich Jirmejahu auf Ewed-Melechs Rat alte Lumpen unter die Achseln legen?"
+   "de": "Wozu sollte sich Jirmejahu auf Ewed-Melechs Rat alte Lumpen unter die Achseln legen?",
+   "uk": "Навіщо Евед-Мелех звелів Їрмеягу підкласти під пахви старі ганчірки?"
   },
   "o": [
    {
     "ru": "Чтобы верёвки не резали тело",
     "en": "So that the ropes would not cut him",
-    "de": "Damit die Seile nicht einschneiden"
+    "de": "Damit die Seile nicht einschneiden",
+    "uk": "Щоб мотузки не різали тіла"
    },
    {
     "ru": "Чтобы стража его не узнала",
     "en": "So that the guards would not recognize him",
-    "de": "Damit die Wachen ihn nicht erkennen"
+    "de": "Damit die Wachen ihn nicht erkennen",
+    "uk": "Щоб сторожа його не впізнала"
    },
    {
     "ru": "Чтобы согреться в холодной яме",
     "en": "So that he could keep warm in the cold pit",
-    "de": "Damit ihm in der kalten Grube warm wird"
+    "de": "Damit ihm in der kalten Grube warm wird",
+    "uk": "Щоб зігрітися в холодній ямі"
    },
    {
     "ru": "Чтобы спрятать в них свиток",
     "en": "So that he could hide a scroll in them",
-    "de": "Damit er darin eine Schriftrolle verstecken kann"
+    "de": "Damit er darin eine Schriftrolle verstecken kann",
+    "uk": "Щоб сховати в них сувій"
    }
   ],
   "e": {
    "ru": "Доброта видна в мелочах: Эвед-Мелех подумал даже о том, чтобы пророку не было больно.",
    "en": "Kindness shows in little things: Ebed-melech even took care that the prophet would not be hurt.",
-   "de": "Güte zeigt sich in Kleinigkeiten: Ewed-Melech dachte sogar daran, dass es dem Propheten nicht wehtut."
+   "de": "Güte zeigt sich in Kleinigkeiten: Ewed-Melech dachte sogar daran, dass es dem Propheten nicht wehtut.",
+   "uk": "Доброту видно в дрібницях: Евед-Мелех подумав навіть про те, щоб пророкові не було боляче."
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "Что посоветовал Йирмеяґу царю Цидкияґу в тайном разговоре?",
    "en": "What did Jeremiah advise King Zedekiah to do in their secret talk?",
-   "de": "Was riet Jirmejahu dem König Zidkijahu in ihrem heimlichen Gespräch?"
+   "de": "Was riet Jirmejahu dem König Zidkijahu in ihrem heimlichen Gespräch?",
+   "uk": "Що порадив Їрмеягу цареві Цідкіягу в таємній розмові?"
   },
   "o": [
    {
     "ru": "Выйти к князьям Вавилона — и город не сожгут",
     "en": "To go out to the officers of Babylon, and the city would not be burned",
-    "de": "Zu den Fürsten von Babylon hinauszugehen, dann verbrennt die Stadt nicht"
+    "de": "Zu den Fürsten von Babylon hinauszugehen, dann verbrennt die Stadt nicht",
+    "uk": "Вийти до князів Вавилона — і міста не спалять"
    },
    {
     "ru": "Бежать ночью через пролом в стене",
     "en": "To flee at night through a breach in the wall",
-    "de": "Nachts durch eine Bresche in der Mauer zu fliehen"
+    "de": "Nachts durch eine Bresche in der Mauer zu fliehen",
+    "uk": "Утекти вночі через пролом у мурі"
    },
    {
     "ru": "Держаться до конца: войско фараона уже идёт на помощь",
     "en": "To hold out to the end, for Pharaoh’s army was already on its way to help him",
-    "de": "Bis zum Ende durchzuhalten, denn das Heer des Pharaos sei schon zur Hilfe unterwegs"
+    "de": "Bis zum Ende durchzuhalten, denn das Heer des Pharaos sei schon zur Hilfe unterwegs",
+    "uk": "Триматися до кінця: військо фараона вже йде на допомогу"
    },
    {
     "ru": "Отдать престол пленному царю Йеґояхину",
     "en": "To give the throne to the captive king Jehoiachin",
-    "de": "Den Thron dem gefangenen König Jehojachin zu überlassen"
+    "de": "Den Thron dem gefangenen König Jehojachin zu überlassen",
+    "uk": "Віддати престол полоненому цареві Єгояхіну"
    }
   ],
   "e": {
    "ru": "Царь боялся насмешек и не решился послушаться — и город сгорел.",
    "en": "The king feared being mocked and did not dare to listen — and the city burned.",
-   "de": "Der König hatte Angst vor dem Spott und traute sich nicht, auf ihn zu hören – und die Stadt verbrannte."
+   "de": "Der König hatte Angst vor dem Spott und traute sich nicht, auf ihn zu hören – und die Stadt verbrannte.",
+   "uk": "Цар боявся глузувань і не наважився послухатися — і місто згоріло."
   }
  },
  {
@@ -110,34 +128,40 @@
   "q": {
    "ru": "Какой свиток, по преданию, написал Йирмеяґу о разрушенном Йерушалаиме?",
    "en": "Which scroll about the ruined Jerusalem did Jeremiah write, according to tradition?",
-   "de": "Welche Schriftrolle über das zerstörte Jeruschalajim schrieb Jirmejahu nach der Überlieferung?"
+   "de": "Welche Schriftrolle über das zerstörte Jeruschalajim schrieb Jirmejahu nach der Überlieferung?",
+   "uk": "Який сувій, за переданням, написав Їрмеягу про зруйнований Єрушалаїм?"
   },
   "o": [
    {
     "ru": "Эйха",
     "en": "Eichah",
-    "de": "Echa"
+    "de": "Echa",
+    "uk": "Ейха"
    },
    {
     "ru": "Рут",
     "en": "Ruth",
-    "de": "Rut"
+    "de": "Rut",
+    "uk": "Рут"
    },
    {
     "ru": "Эстер",
     "en": "Esther",
-    "de": "Esther"
+    "de": "Esther",
+    "uk": "Естер"
    },
    {
     "ru": "Коґелет",
     "en": "Kohelet",
-    "de": "Kohelet"
+    "de": "Kohelet",
+    "uk": "Коелет"
    }
   ],
   "e": {
    "ru": "Его читают девятого ава, сидя на полу.",
    "en": "It is read on Tisha B’Av, sitting on the floor.",
-   "de": "Man liest sie am 9. Aw und sitzt dabei auf dem Boden."
+   "de": "Man liest sie am 9. Aw und sitzt dabei auf dem Boden.",
+   "uk": "Його читають дев’ятого ава, сидячи на підлозі."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Где мы слышим сегодня слова Йирмеяґу: «голос радости и голос веселья, голос жениха и голос невесты»?",
    "en": "Where do we hear Jeremiah’s words today: “the sound of joy and the sound of gladness, the voice of the groom and the voice of the bride”?",
-   "de": "Wo hören wir heute Jirmejahus Worte: „die Stimme der Freude und des Jubels, die Stimme des Bräutigams und der Braut“?"
+   "de": "Wo hören wir heute Jirmejahus Worte: „die Stimme der Freude und des Jubels, die Stimme des Bräutigams und der Braut“?",
+   "uk": "Де ми чуємо сьогодні слова Їрмеягу: «голос радості й голос веселощів, голос нареченого й голос нареченої»?"
   },
   "o": [
    {
     "ru": "В благословении под хупой",
     "en": "In a blessing under the chuppah",
-    "de": "In einem Segensspruch unter der Chuppa"
+    "de": "In einem Segensspruch unter der Chuppa",
+    "uk": "У благословенні під хупою"
    },
    {
     "ru": "В молитве Йом Кипура",
     "en": "In the prayers of Yom Kippur",
-    "de": "Im Gebet an Jom Kippur"
+    "de": "Im Gebet an Jom Kippur",
+    "uk": "У молитві Йом Кіпуру"
    },
    {
     "ru": "В благословении на ханукальные свечи",
     "en": "In the blessing over the Chanukah candles",
-    "de": "Im Segensspruch über die Chanukkalichter"
+    "de": "Im Segensspruch über die Chanukkalichter",
+    "uk": "У благословенні на ханукальні свічки"
    },
    {
     "ru": "В четырёх вопросах на пасхальном седере",
     "en": "In the Four Questions at the Pesach Seder",
-    "de": "In den vier Fragen am Sederabend"
+    "de": "In den vier Fragen am Sederabend",
+    "uk": "У чотирьох запитаннях на седері в Песах"
    }
   ],
   "e": {
    "ru": "Пророк сказал их из-под стражи, когда город доживал последние месяцы.",
    "en": "The prophet said them while under guard, in the last months of the city.",
-   "de": "Der Prophet sprach sie in Haft, als die Stadt ihre letzten Monate erlebte."
+   "de": "Der Prophet sprach sie in Haft, als die Stadt ihre letzten Monate erlebte.",
+   "uk": "Пророк сказав їх з-під варти, коли місто доживало останні місяці."
   }
  }
 ]
