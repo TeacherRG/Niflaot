@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Как Йешаяґу назвал двух врагов, которых испугался царь Ахаз?",
+   "en": "What did Isaiah call the two enemies who frightened King Ahaz?",
+   "de": "Wie nannte Jeschajahu die zwei Feinde, vor denen König Achas Angst hatte?"
+  },
+  "o": [
+   {
+    "ru": "Дымящимися головнями",
+    "en": "Smoking stubs of firewood",
+    "de": "Rauchende Holzstummel"
+   },
+   {
+    "ru": "Голодными волками",
+    "en": "Hungry wolves",
+    "de": "Hungrige Wölfe"
+   },
+   {
+    "ru": "Пересохшими реками",
+    "en": "Dried-up rivers",
+    "de": "Ausgetrocknete Flüsse"
+   },
+   {
+    "ru": "Сломанными стрелами",
+    "en": "Broken arrows",
+    "de": "Zerbrochene Pfeile"
+   }
+  ],
+  "e": {
+   "ru": "Они уже не горят, а только дымят: Арам и северное царство были не так страшны.",
+   "en": "They no longer burn, they only smoke: Aram and the northern kingdom were not so terrible.",
+   "de": "Sie brennen nicht mehr, sie rauchen nur noch: Aram und das Nordreich waren nicht so schrecklich."
+  }
+ },
+ {
+  "p": 1,
+  "q": {
+   "ru": "Что значит имя Шеар-Яшув, которое носил сын Йешаяґу?",
+   "en": "What does Shear-jashub, the name of Isaiah’s son, mean?",
+   "de": "Was bedeutet Schear-Jaschuw, der Name von Jeschajahus Sohn?"
+  },
+  "o": [
+   {
+    "ru": "«Остаток вернётся»",
+    "en": "“A remnant will return”",
+    "de": "„Ein Rest kehrt zurück“"
+   },
+   {
+    "ru": "«Город устоит»",
+    "en": "“The city will stand”",
+    "de": "„Die Stadt bleibt stehen“"
+   },
+   {
+    "ru": "«Царь победит»",
+    "en": "“The king will win”",
+    "de": "„Der König siegt“"
+   },
+   {
+    "ru": "«Дождь придёт»",
+    "en": "“The rain will come”",
+    "de": "„Der Regen kommt“"
+   }
+  ],
+  "e": {
+   "ru": "Само имя мальчика было пророчеством надежды: народ не исчезнет.",
+   "en": "The boy’s very name was a prophecy of hope: the people will not disappear.",
+   "de": "Schon der Name des Jungen war eine Prophezeiung der Hoffnung: Das Volk verschwindet nicht."
+  }
+ },
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "Почему царь Ахаз на самом деле не захотел просить знамение у Г-спода?",
+   "en": "Why did King Ahaz really not want to ask the L-rd for a sign?",
+   "de": "Warum wollte König Achas in Wahrheit kein Zeichen vom Ewigen erbitten?"
+  },
+  "o": [
+   {
+    "ru": "Он уже решил положиться на Ассирию",
+    "en": "He had already decided to rely on Assyria",
+    "de": "Er wollte sich schon auf Aschur verlassen"
+   },
+   {
+    "ru": "Он уже получил знамение во сне",
+    "en": "He had already been given a sign in a dream",
+    "de": "Er hatte schon im Traum ein Zeichen bekommen"
+   },
+   {
+    "ru": "Он ждал, пока вернутся его разведчики",
+    "en": "He was waiting for his scouts to come back",
+    "de": "Er wartete auf die Rückkehr seiner Kundschafter"
+   },
+   {
+    "ru": "Он хотел отдать царство своему сыну",
+    "en": "He wanted to hand the kingdom over to his son",
+    "de": "Er wollte das Königreich seinem Sohn übergeben"
+   }
+  ],
+  "e": {
+   "ru": "Вслух он сказал: «Не буду испытывать Г-спода», — но это была только отговорка.",
+   "en": "Out loud he said, “I will not test the L-rd,” but that was only an excuse.",
+   "de": "Laut sagte er: „Ich will den Ewigen nicht auf die Probe stellen“, aber das war nur eine Ausrede."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Что увидел «народ, ходящий во тьме», в пророчестве Йешаяґу?",
+   "en": "What did “the people who walked in darkness” see in Isaiah’s prophecy?",
+   "de": "Was sah „das Volk, das im Dunkeln geht“, in Jeschajahus Prophezeiung?"
+  },
+  "o": [
+   {
+    "ru": "Великий свет",
+    "en": "A great light",
+    "de": "Ein großes Licht"
+   },
+   {
+    "ru": "Высокую гору",
+    "en": "A high mountain",
+    "de": "Einen hohen Berg"
+   },
+   {
+    "ru": "Глубокую реку",
+    "en": "A deep river",
+    "de": "Einen tiefen Fluss"
+   },
+   {
+    "ru": "Открытые ворота",
+    "en": "An open gate",
+    "de": "Ein offenes Tor"
+   }
+  ],
+  "e": {
+   "ru": "«Увидел», а не «увидит»: пророк так уверен, что говорит о будущем как о прошлом.",
+   "en": "“Have seen,” not “will see”: the prophet is so sure that he speaks of the future as the past.",
+   "de": "„Hat gesehen“, nicht „wird sehen“: So sicher ist sich der Prophet, dass es kommt."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "С чем Йешаяґу сравнил Ассирию, которая гордилась своей силой?",
+   "en": "What did Isaiah compare Assyria to when it was proud of its power?",
+   "de": "Womit verglich Jeschajahu Aschur, das auf seine Kraft stolz war?"
+  },
+  "o": [
+   {
+    "ru": "С топором в чужой руке",
+    "en": "An ax in someone else’s hand",
+    "de": "Mit einer Axt in fremder Hand"
+   },
+   {
+    "ru": "С деревом без корней",
+    "en": "A tree without roots",
+    "de": "Mit einem Baum ohne Wurzeln"
+   },
+   {
+    "ru": "С колодцем без воды",
+    "en": "A well without water",
+    "de": "Mit einem Brunnen ohne Wasser"
+   },
+   {
+    "ru": "С домом без крыши",
+    "en": "A house without a roof",
+    "de": "Mit einem Haus ohne Dach"
+   }
+  ],
+  "e": {
+   "ru": "«Возвеличится ли топор над тем, кто рубит им?» Империя — только орудие Всевышнего.",
+   "en": "“Will the ax boast over the one who chops with it?” An empire is only a tool of the Almighty.",
+   "de": "„Darf sich die Axt über den erheben, der mit ihr schlägt?“ Ein Reich ist nur ein Werkzeug."
+  }
+ }
+]

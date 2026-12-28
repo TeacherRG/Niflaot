@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Где помазали на царство Йеґу?",
+   "en": "Where was Jehu anointed king?",
+   "de": "Wo wurde Jehu zum König gesalbt?"
+  },
+  "o": [
+   {
+    "ru": "В военном лагере в Рамот-Гиладе",
+    "en": "In the army camp at Ramoth-gilead",
+    "de": "Im Feldlager in Ramot-Gilad"
+   },
+   {
+    "ru": "В Храме в Йерушалаиме",
+    "en": "In the Holy Temple in Jerusalem",
+    "de": "Im Tempel in Jeruschalajim"
+   },
+   {
+    "ru": "В царском дворце в Шомроне",
+    "en": "In the royal palace in Samaria",
+    "de": "Im Königspalast in Schomron"
+   },
+   {
+    "ru": "У источника Гихон",
+    "en": "At the Gihon spring",
+    "de": "An der Quelle Gichon"
+   }
+  ],
+  "e": {
+   "ru": "Помазал его ученик пророка Элиши — и сразу убежал, как ему велели.",
+   "en": "A student of the prophet Elisha anointed him, and then ran off at once, as he had been told.",
+   "de": "Ein Schüler des Propheten Elischa salbte ihn und lief sofort weg, wie es ihm aufgetragen war."
+  }
+ },
+ {
+  "p": 1,
+  "q": {
+   "ru": "Что военачальники постелили на ступенях под новым царём Йеґу?",
+   "en": "What did the officers spread on the steps under the new king, Jehu?",
+   "de": "Was breiteten die Heerführer auf den Stufen unter dem neuen König Jehu aus?"
+  },
+  "o": [
+   {
+    "ru": "Свои плащи",
+    "en": "Their cloaks",
+    "de": "Ihre Mäntel"
+   },
+   {
+    "ru": "Пальмовые ветви",
+    "en": "Palm branches",
+    "de": "Palmzweige"
+   },
+   {
+    "ru": "Ковры из дворца",
+    "en": "Carpets from the palace",
+    "de": "Teppiche aus dem Palast"
+   },
+   {
+    "ru": "Львиные шкуры",
+    "en": "Lion skins",
+    "de": "Löwenfelle"
+   }
+  ],
+  "e": {
+   "ru": "Они затрубили в шофар и закричали: «Воцарился Йеґу!»",
+   "en": "They blew the shofar and shouted, “Jehu is king!”",
+   "de": "Sie bliesen den Schofar und riefen: „Jehu ist König!“"
+  }
+ },
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "Чем было памятно место, где Йеґу встретил царя Йорама, сына Ахава?",
+   "en": "Why was the place where Jehu met King Joram, Ahab’s son, so memorable?",
+   "de": "Wofür war der Ort bekannt, an dem Jehu auf König Joram traf, den Sohn Achaws?"
+  },
+  "o": [
+   {
+    "ru": "Это была земля Навота",
+    "en": "It was Naboth’s land",
+    "de": "Es war das Land von Nawot"
+   },
+   {
+    "ru": "Там Элияґу был взят на небо",
+    "en": "Elijah had been taken up to heaven there",
+    "de": "Dort wurde Elijahu in den Himmel aufgenommen"
+   },
+   {
+    "ru": "Там исцелился Нааман",
+    "en": "Naaman had been healed there",
+    "de": "Dort wurde Naaman geheilt"
+   },
+   {
+    "ru": "Там стоял золотой телец",
+    "en": "A golden calf stood there",
+    "de": "Dort stand ein goldenes Kalb"
+   }
+  ],
+  "e": {
+   "ru": "Слово, сказанное здесь Элияґу Ахаву, сбылось на том же самом месте.",
+   "en": "What Elijah had told Ahab there came true on the very same spot.",
+   "de": "Was Elijahu hier zu Achaw gesagt hatte, erfüllte sich genau an diesem Ort."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Что сделал царь Йеґу с храмом Баала?",
+   "en": "What did King Jehu do with the temple of Baal?",
+   "de": "Was tat König Jehu mit dem Tempel des Baal?"
+  },
+  "o": [
+   {
+    "ru": "Разрушил его и сжёг истуканов",
+    "en": "He tore it down and burned the idols",
+    "de": "Er riss ihn nieder und verbrannte die Götzenbilder"
+   },
+   {
+    "ru": "Перенёс его в Дамаск",
+    "en": "He moved it to Damascus",
+    "de": "Er verlegte ihn nach Damaskus"
+   },
+   {
+    "ru": "Превратил его в свой дворец",
+    "en": "He turned it into his palace",
+    "de": "Er machte ihn zu seinem Palast"
+   },
+   {
+    "ru": "Закрыл его только на один год",
+    "en": "He closed it for just one year",
+    "de": "Er schloss ihn nur für ein Jahr"
+   }
+  ],
+  "e": {
+   "ru": "«И истребил Йеґу Баала из Израиля», — говорит книга Млахим.",
+   "en": "“And Jehu wiped out Baal from Israel,” says the Book of Kings.",
+   "de": "„So tilgte Jehu den Baal aus Israel“, sagt das Buch Melachim."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Чего недостало царю Йеґу, чтобы летопись поставила ему высшую оценку?",
+   "en": "What kept the chronicle from giving King Jehu the highest grade?",
+   "de": "Warum gibt die Chronik König Jehu nicht die beste Note?"
+  },
+  "o": [
+   {
+    "ru": "Он оставил золотых тельцов в Бейт-Эле и Дане",
+    "en": "He left the golden calves standing in Bethel and Dan",
+    "de": "Er ließ die goldenen Kälber in Bet-El und Dan stehen"
+   },
+   {
+    "ru": "Он побоялся выступить против царицы Изевель",
+    "en": "He was afraid to act against Queen Jezebel",
+    "de": "Er hatte Angst, gegen Königin Isewel vorzugehen"
+   },
+   {
+    "ru": "Он отдал престол обратно дому Ахава",
+    "en": "He gave the throne back to the house of Ahab",
+    "de": "Er gab den Thron an das Haus Achaws zurück"
+   },
+   {
+    "ru": "Он прогнал от себя праведного Йеґонадава",
+    "en": "He sent righteous Jehonadab away",
+    "de": "Er jagte den gerechten Jehonadaw fort"
+   }
+  ],
+  "e": {
+   "ru": "Чужого идола он истребил, а своих, удобных, не тронул.",
+   "en": "He wiped out other people’s idol but didn’t touch his own convenient ones.",
+   "de": "Den fremden Götzen vernichtete er, die eigenen, bequemen rührte er nicht an."
+  }
+ }
+]

@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Кто спас маленького Йоаша от царицы Атальи?",
+   "en": "Who saved little Jehoash from Queen Athaliah?",
+   "de": "Wer rettete den kleinen Jehoasch vor der Königin Ataljahu?"
+  },
+  "o": [
+   {
+    "ru": "Его тётя Йеґошева",
+    "en": "His aunt Jehosheba",
+    "de": "Seine Tante Jehoschewa"
+   },
+   {
+    "ru": "Царица Изевель",
+    "en": "Queen Jezebel",
+    "de": "Königin Isewel"
+   },
+   {
+    "ru": "Пророчица Хульда",
+    "en": "Huldah the prophetess",
+    "de": "Die Prophetin Chulda"
+   },
+   {
+    "ru": "Женщина из Шунема",
+    "en": "The woman from Shunem",
+    "de": "Die Frau aus Schunem"
+   }
+  ],
+  "e": {
+   "ru": "Она унесла малыша вместе с кормилицей и шесть лет прятала его в Храме.",
+   "en": "She carried off the baby with his nurse and kept him hidden in the Holy Temple for six years.",
+   "de": "Sie trug das Kind samt seiner Amme fort und versteckte es sechs Jahre im Tempel."
+  }
+ },
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "Какое обещание Всевышнего висело на волоске, пока прятали маленького Йоаша?",
+   "en": "Which promise of the Almighty hung by a thread while little Jehoash was being hidden?",
+   "de": "Welches Versprechen des Allmächtigen hing am seidenen Faden, als der kleine Jehoasch versteckt wurde?"
+  },
+  "o": [
+   {
+    "ru": "Царство потомкам Давида навеки",
+    "en": "The kingdom to David’s descendants forever",
+    "de": "Das Königtum für Davids Nachkommen für immer"
+   },
+   {
+    "ru": "Радуга после потопа в дни Ноаха",
+    "en": "The rainbow after the flood in Noach’s days",
+    "de": "Der Regenbogen nach der Flut in Noachs Tagen"
+   },
+   {
+    "ru": "Победа Гидона над Мидьяном",
+    "en": "Gideon’s victory over Midian",
+    "de": "Gidons Sieg über Midjan"
+   },
+   {
+    "ru": "Возвращение народа из Вавилона",
+    "en": "The return of the people from Babylonia",
+    "de": "Die Rückkehr des Volkes aus Babylonien"
+   }
+  ],
+  "e": {
+   "ru": "Аталья истребляла царских сыновей, и весь дом Давида уместился в одной колыбели.",
+   "en": "Athaliah was killing the royal sons, and the whole house of David fit into one cradle.",
+   "de": "Ataljahu ließ die Königssöhne töten, und das ganze Haus Davids passte in eine einzige Wiege."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Кто вывел семилетнего Йоаша к народу и возложил на него венец?",
+   "en": "Who brought seven-year-old Jehoash out to the people and put the crown on him?",
+   "de": "Wer führte den siebenjährigen Jehoasch vor das Volk und setzte ihm die Krone auf?"
+  },
+  "o": [
+   {
+    "ru": "Коэн Йеґояда",
+    "en": "Jehoiada the Kohen",
+    "de": "Der Kohen Jehojada"
+   },
+   {
+    "ru": "Пророк Элиша",
+    "en": "The prophet Elisha",
+    "de": "Der Prophet Elischa"
+   },
+   {
+    "ru": "Военачальник Йоав",
+    "en": "The commander Joab",
+    "de": "Der Feldherr Joaw"
+   },
+   {
+    "ru": "Пророк Йешаяґу",
+    "en": "The prophet Isaiah",
+    "de": "Der Prophet Jeschajahu"
+   }
+  ],
+  "e": {
+   "ru": "Вместе с венцом мальчик получил свиток Торы, который царь обязан носить с собой.",
+   "en": "Along with the crown the boy received the Torah scroll that a king must carry with him.",
+   "de": "Zur Krone bekam der Junge die Torarolle, die ein König bei sich tragen muss."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Как собрали деньги на ремонт Храма при царе Йоаше?",
+   "en": "How was the money collected for repairing the Holy Temple under King Jehoash?",
+   "de": "Wie wurde unter König Jehoasch das Geld für die Reparatur des Tempels gesammelt?"
+  },
+  "o": [
+   {
+    "ru": "Поставили у входа сундук с отверстием в крышке",
+    "en": "A chest with a hole in its lid was put by the entrance",
+    "de": "Am Eingang stellte man eine Truhe mit einem Loch im Deckel auf"
+   },
+   {
+    "ru": "Продали золотые сосуды царю соседней страны",
+    "en": "The golden vessels were sold to a neighboring king",
+    "de": "Man verkaufte goldene Gefäße an einen Nachbarkönig"
+   },
+   {
+    "ru": "Взяли в долг серебро у купцов города Цора",
+    "en": "Silver was borrowed from the merchants of Tyre",
+    "de": "Man lieh sich Silber von Kaufleuten aus Zor"
+   },
+   {
+    "ru": "Царь выиграл войну и привёз богатую добычу",
+    "en": "The king won a war and brought home rich spoils",
+    "de": "Der König gewann einen Krieg und brachte reiche Beute mit"
+   }
+  ],
+  "e": {
+   "ru": "Деньги считали при свидетелях и сразу отдавали честным мастерам.",
+   "en": "The money was counted before witnesses and given straight to honest craftsmen.",
+   "de": "Das Geld wurde vor Zeugen gezählt und direkt an ehrliche Handwerker gegeben."
+  }
+ },
+ {
+  "p": 4,
+  "h": 1,
+  "q": {
+   "ru": "Когда царь Йоаш сошёл с верного пути?",
+   "en": "When did King Jehoash leave the right path?",
+   "de": "Wann kam König Jehoasch vom richtigen Weg ab?"
+  },
+  "o": [
+   {
+    "ru": "Когда не стало его наставника Йеґояды",
+    "en": "After his teacher Jehoiada was gone",
+    "de": "Als sein Lehrer Jehojada nicht mehr da war"
+   },
+   {
+    "ru": "Когда ему исполнилось тринадцать лет",
+    "en": "When he turned thirteen",
+    "de": "Als er dreizehn Jahre alt wurde"
+   },
+   {
+    "ru": "Когда ему на голову возложили венец",
+    "en": "When the crown was put on his head",
+    "de": "Als man ihm die Krone aufsetzte"
+   },
+   {
+    "ru": "Когда мастера закончили чинить Храм",
+    "en": "When the craftsmen finished repairing the Holy Temple",
+    "de": "Als die Handwerker den Tempel fertig ausgebessert hatten"
+   }
+  ],
+  "e": {
+   "ru": "Он поддался вельможам. Главная задача ученика — держаться правды и без учителя.",
+   "en": "He gave in to his nobles. A student’s real task is to hold on to the truth even without his teacher.",
+   "de": "Er hörte auf die Vornehmen. Ein Schüler muss lernen, auch ohne Lehrer bei der Wahrheit zu bleiben."
+  }
+ }
+]

@@ -66,6 +66,11 @@ export const loadStories = (lang: StoryLang) =>
   }));
 export const loadStory = (n: number, lang: StoryLang) => get<Story>(`${dir(lang)}${n}.json`);
 
+/** рисунок к рассказу (SVG проекта; подписи — public/stories/art/alt.json) */
+export const storyArt = (n: number) => `${root()}stories/art/${n}.svg`;
+let alts: Promise<Record<string, Record<StoryLang, string>> | null> | undefined;
+export const loadStoryAlts = () => (alts ??= get<Record<string, Record<StoryLang, string>>>('stories/art/alt.json'));
+
 export const allStories = (x: StoriesIndex): StoryMeta[] => x.books.flatMap((b) => b.stories);
 
 export function useStories(locale: string, on = true): StoriesIndex | null | undefined {

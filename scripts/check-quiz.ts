@@ -6,6 +6,7 @@
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { QUESTION_MS, hostToday, opened, answer, cleanName, hostCommand, join, newRoom, pickQuestions, tick, validDeck, view, type QuizDeck } from '../src/core/quizGame';
+import { storyData } from './story-data';
 import { buildDecks, deckProblems, QUIZ_LANGS, type DayQuiz } from '../src/core/quizDecks';
 import ru from '../src/i18n/locales/ru';
 import en from '../src/i18n/locales/en';
@@ -66,7 +67,7 @@ if (hostToday('2026-10-25', at) !== '2026-10-19' || hostToday('x', at) !== '2026
 /* ───── the decks of the site ───── */
 const dir = 'src/tanakh/quiz';
 const tanakh = Object.fromEntries(readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => [f.slice(0, -5), JSON.parse(readFileSync(`${dir}/${f}`, 'utf8')) as DayQuiz]));
-const { index, decks } = buildDecks(tanakh, { ru, en, de });
+const { index, decks } = buildDecks(tanakh, { ru, en, de }, storyData());
 for (const p of deckProblems(decks)) err(`quiz deck ${p}: the server would refuse it`);
 for (const info of index) {
   const per = QUIZ_LANGS.map((l) => decks[l].find((d) => d.id === info.id)!);

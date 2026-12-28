@@ -2486,10 +2486,10 @@ button.quiz-opt:disabled{cursor:default}
 .quiz-deck input{position:absolute;opacity:0;pointer-events:none}
 .quiz-deck{position:relative}
 .quiz-deck:focus-within{outline:2px solid var(--ink);outline-offset:2px}
-.quiz-deck.k-torah{border-left-color:#B4461B}.quiz-deck.k-tanakh{border-left-color:#2B4F95}.quiz-deck.k-hs{border-left-color:#A47C2F}.quiz-deck.k-books{border-left-color:#5B3A7A}
+.quiz-deck.k-torah{border-left-color:#B4461B}.quiz-deck.k-tanakh{border-left-color:#2B4F95}.quiz-deck.k-hs{border-left-color:#A47C2F}.quiz-deck.k-books{border-left-color:#5B3A7A}.quiz-deck.k-stories{border-left-color:#2F7D57}
 .quiz-deck.on::after{content:'✓';position:absolute;top:6px;inset-inline-end:10px;font-weight:700;color:var(--gold)}
 .quiz-kind{width:26px;height:26px;flex:none}
-.quiz-kind.k-torah{color:#B4461B}.quiz-kind.k-tanakh{color:#2B4F95}.quiz-kind.k-hs{color:#A47C2F}.quiz-kind.k-books{color:#5B3A7A}
+.quiz-kind.k-torah{color:#B4461B}.quiz-kind.k-tanakh{color:#2B4F95}.quiz-kind.k-hs{color:#A47C2F}.quiz-kind.k-books{color:#5B3A7A}.quiz-kind.k-stories{color:#2F7D57}
 .quiz-sizes{display:flex;flex-wrap:wrap;gap:10px}
 .quiz-size{display:grid;justify-items:center;gap:2px;min-width:92px;padding:10px 14px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit}
 .quiz-size b{font-size:26px}

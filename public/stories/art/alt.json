@@ -1,0 +1,632 @@
+{
+ "1": {
+  "ru": "Красный шнур на окне дома в городской стене, ночь и луна",
+  "en": "A red cord on a window in the city wall, at night under the moon",
+  "de": "Eine rote Schnur am Fenster in der Stadtmauer, Nacht und Mond"
+ },
+ "2": {
+  "ru": "Ковчег под синим покрывалом у стены воды и двенадцать камней",
+  "en": "The Ark under a blue cloth before a wall of water, and twelve stones",
+  "de": "Die Lade unter einem blauen Tuch vor einer Wand aus Wasser und zwölf Steine"
+ },
+ "3": {
+  "ru": "Большой шофар, и рушатся стены Йерихо",
+  "en": "A big shofar, and the walls of Jericho falling",
+  "de": "Ein großer Schofar, und die Mauern von Jericho stürzen ein"
+ },
+ "4": {
+  "ru": "Красный плащ, серебро и слиток золота в яме у полосатого шатра",
+  "en": "A red cloak, silver and a gold bar in a pit by a striped tent",
+  "de": "Ein roter Mantel, Silber und ein Goldbarren in einer Grube vor einem Zelt"
+ },
+ "5": {
+  "ru": "Солнце над Гивоном, рваный мех, сухой хлеб и старые сандалии",
+  "en": "The sun over Gibeon, a torn wineskin, dry bread and old sandals",
+  "de": "Die Sonne über Giwon, ein rissiger Schlauch, trockenes Brot und alte Sandalen"
+ },
+ "6": {
+  "ru": "Пустая боевая колесница горит у вод Мерома",
+  "en": "An empty war chariot burning by the Waters of Merom",
+  "de": "Ein leerer Kampfwagen brennt an den Wassern von Merom"
+ },
+ "7": {
+  "ru": "Топор в пне на лесной поляне, позади — большая гора",
+  "en": "An axe in a tree stump in a forest clearing, a big mountain behind",
+  "de": "Eine Axt in einem Baumstumpf auf einer Lichtung, dahinter ein großer Berg"
+ },
+ "8": {
+  "ru": "Указатель и широкая дорога к светлым воротам города-убежища",
+  "en": "A signpost and a wide road to the bright gate of a city of refuge",
+  "de": "Ein Wegweiser und eine breite Straße zum hellen Tor einer Zufluchtsstadt"
+ },
+ "9": {
+  "ru": "Большой каменный жертвенник у Ярдена, шатры на обоих берегах",
+  "en": "A great stone altar by the Jordan, with tents on both banks",
+  "de": "Ein großer steinerner Altar am Jarden, Zelte an beiden Ufern"
+ },
+ "10": {
+  "ru": "Большой камень под дубом в Шхеме",
+  "en": "A great stone under the oak at Shechem",
+  "de": "Ein großer Stein unter der Eiche in Schechem"
+ },
+ "11": {
+  "ru": "Ряд глиняных светильников: первый горит ярко, последние погасли",
+  "en": "A row of clay lamps: the first burns brightly, the last have gone out",
+  "de": "Eine Reihe Öllampen: Die erste brennt hell, die letzten sind erloschen"
+ },
+ "12": {
+  "ru": "Вол с плугом на пашне, на земле лежит воловий рожон",
+  "en": "An ox with a plow in a field, an oxgoad lying on the ground",
+  "de": "Ein Ochse mit Pflug auf dem Feld, am Boden liegt ein Ochsenstachel"
+ },
+ "13": {
+  "ru": "Пальма Дворы на рассвете, под ней скамья и горящий светильник",
+  "en": "Deborah’s palm tree at sunrise, with a bench and a burning lamp",
+  "de": "Deworas Palme im Morgenlicht, darunter eine Bank und eine brennende Lampe"
+ },
+ "14": {
+  "ru": "Разбитый кувшин с пылающим факелом, шофар и кольцо огней вокруг ночного лагеря",
+  "en": "A broken jar with a blazing torch, a shofar, and a ring of fires around a camp at night",
+  "de": "Zerbrochener Krug mit Fackel, ein Schofar und ein Ring aus Feuern um das Lager"
+ },
+ "15": {
+  "ru": "Колючий терновник в золотой короне среди плодовых деревьев",
+  "en": "A prickly thornbush wearing a golden crown among fruit trees",
+  "de": "Ein stachliger Dornbusch mit goldener Krone zwischen Obstbäumen"
+ },
+ "16": {
+  "ru": "Вырванные ворота города Аза стоят на вершине горы под полной луной",
+  "en": "The torn-out gates of Azzah stand on a hilltop under a full moon",
+  "de": "Die herausgerissenen Tore von Asa stehen auf einem Berg im Vollmond"
+ },
+ "17": {
+  "ru": "Пустой каменный трон, увитый плющом; дороги расходятся в разные стороны",
+  "en": "An empty stone throne grown with ivy; roads lead away in all directions",
+  "de": "Ein leerer Steinthron mit Efeu; Wege führen in alle Richtungen"
+ },
+ "18": {
+  "ru": "Маленькая голубая накидка на верёвке между оливами, вдали — святилище в Шило",
+  "en": "A little blue robe on a line between olive trees; far off, the sanctuary in Shiloh",
+  "de": "Ein kleines blaues Gewand zwischen Olivenbäumen, fern das Heiligtum in Schilo"
+ },
+ "19": {
+  "ru": "Глиняный светильник горит в тёмной комнате, рядом пустая постель и окно со звёздами",
+  "en": "A clay lamp burns in a dark room beside an empty bed and a window full of stars",
+  "de": "Eine Öllampe brennt im dunklen Zimmer, daneben ein leeres Bett und ein Sternenfenster"
+ },
+ "20": {
+  "ru": "Две коровы без возницы везут золотой Ковчег на телеге через пшеничное поле",
+  "en": "Two cows without a driver pull the golden Ark on a cart through a wheat field",
+  "de": "Zwei Kühe ohne Kutscher ziehen die goldene Lade durch ein Weizenfeld"
+ },
+ "21": {
+  "ru": "Ослица смотрит на золотую корону, лежащую на мешках среди поклажи",
+  "en": "A donkey looks at a golden crown lying on the sacks among the baggage",
+  "de": "Eine Eselin schaut auf eine goldene Krone, die auf den Säcken im Gepäck liegt"
+ },
+ "22": {
+  "ru": "Каменный жертвенник с огнём на закате, вокруг — овцы",
+  "en": "A stone altar with a fire at sunset, with sheep around it",
+  "de": "Ein steinerner Altar mit Feuer bei Sonnenuntergang, ringsum Schafe"
+ },
+ "23": {
+  "ru": "Праща и пять гладких камней у ручья, пастуший посох, на горах — два лагеря",
+  "en": "A sling and five smooth stones by a stream, a shepherd’s staff, two camps on the hills",
+  "de": "Schleuder und fünf glatte Steine am Bach, ein Hirtenstab, zwei Lager auf den Bergen"
+ },
+ "24": {
+  "ru": "Отрезанный край царского плаща лежит на камне в тёмной пещере",
+  "en": "The cut-off corner of the king’s cloak lies on a rock in a dark cave",
+  "de": "Der abgeschnittene Zipfel des Königsmantels liegt auf einem Stein in der Höhle"
+ },
+ "25": {
+  "ru": "Корзина хлеба, мех с вином и смоквы у дороги, рядом меч в ножнах",
+  "en": "A basket of bread, a wineskin and figs by the road, and a sword in its sheath",
+  "de": "Ein Korb voll Brot, ein Weinschlauch und Feigen am Weg, daneben ein Schwert in der Scheide"
+ },
+ "26": {
+  "ru": "Киннор на вечерних холмах Гильбоа, рядом щит и лук с порванной тетивой",
+  "en": "A harp on the evening hills of Gilboa, with a shield and a bow whose string is broken",
+  "de": "Eine Harfe auf den Hügeln von Gilboa, dazu ein Schild und ein Bogen mit gerissener Sehne"
+ },
+ "27": {
+  "ru": "Золотая корона на пастушьем посохе, с двух сторон сходятся два стада овец",
+  "en": "A golden crown on a shepherd’s staff; two flocks of sheep come together from both sides",
+  "de": "Eine goldene Krone am Hirtenstab, von beiden Seiten kommen zwei Schafherden zusammen"
+ },
+ "28": {
+  "ru": "Ковчег под синим покрывалом на дороге к городу Давида",
+  "en": "The Ark under a blue cloth on the road up to the City of David",
+  "de": "Die Lade unter einer blauen Decke auf dem Weg zur Stadt Davids"
+ },
+ "29": {
+  "ru": "Царский стол, накрытый на двоих, и костыль у кресла",
+  "en": "The king’s table set for two, with a crutch beside one chair",
+  "de": "Der Tisch des Königs, für zwei gedeckt, und eine Krücke am Stuhl"
+ },
+ "30": {
+  "ru": "Маленькая овечка у дома бедняка, вдали — большое стадо",
+  "en": "A little lamb by a poor man’s house, a large flock far away",
+  "de": "Ein kleines Schaf am Haus eines Armen, in der Ferne eine große Herde"
+ },
+ "31": {
+  "ru": "Огромный дуб, мул без всадника и упавшая корона",
+  "en": "A huge oak, a mule without a rider and a fallen crown",
+  "de": "Eine riesige Eiche, ein Maultier ohne Reiter und eine gefallene Krone"
+ },
+ "32": {
+  "ru": "Гумно на горе: снопы, зерно и каменный жертвенник",
+  "en": "A threshing floor on a mountain with sheaves, grain and a stone altar",
+  "de": "Eine Tenne auf dem Berg mit Garben, Korn und einem steinernen Altar"
+ },
+ "33": {
+  "ru": "Ночь: два дома с закрытыми дверями и трещина между ними",
+  "en": "Night: two houses with closed doors and a crack in the ground between them",
+  "de": "Nacht: zwei Häuser mit geschlossenen Türen und ein Riss dazwischen"
+ },
+ "34": {
+  "ru": "Стена города, светлое окно, а внизу — сложенные щиты и шофар",
+  "en": "A city wall with a bright window; below, shields laid down and a shofar",
+  "de": "Eine Stadtmauer mit hellem Fenster, davor abgelegte Schilde und ein Schofar"
+ },
+ "35": {
+  "ru": "Рог с елеем над золотой короной у источника Гихон",
+  "en": "A horn of oil above a golden crown by the spring of Gihon",
+  "de": "Ein Horn mit Öl über einer goldenen Krone an der Quelle Gichon"
+ },
+ "36": {
+  "ru": "Трон царя Шломо, меч в ножнах и колыбель",
+  "en": "King Solomon’s throne, a sword in its sheath and a cradle",
+  "de": "Der Thron von König Schlomo, ein Schwert in der Scheide und eine Wiege"
+ },
+ "37": {
+  "ru": "Сияющий Храм под облаком, рядом кедр и брёвна",
+  "en": "The shining Holy Temple under a cloud, with a cedar and logs beside it",
+  "de": "Der leuchtende Tempel unter einer Wolke, daneben eine Zeder und Baumstämme"
+ },
+ "38": {
+  "ru": "Караван верблюдов с дарами идёт по пустыне к Йерушалаиму",
+  "en": "A caravan of camels with gifts crosses the desert toward Jerusalem",
+  "de": "Eine Karawane mit Geschenken zieht durch die Wüste nach Jeruschalajim"
+ },
+ "39": {
+  "ru": "Синий плащ, разорванный на двенадцать кусков, и корона",
+  "en": "A blue cloak torn into twelve pieces, and a crown",
+  "de": "Ein blauer Mantel, in zwölf Stücke gerissen, und eine Krone"
+ },
+ "40": {
+  "ru": "Огонь с неба на жертвеннике из двенадцати камней на горе Кармель",
+  "en": "Fire from heaven on an altar of twelve stones on Mount Carmel",
+  "de": "Feuer vom Himmel auf einem Altar aus zwölf Steinen auf dem Berg Karmel"
+ },
+ "41": {
+  "ru": "Светлая пещера в горе Хорев, цветущий куст, кувшин и лепёшка",
+  "en": "A glowing cave in Mount Horeb, a flowering bush, a jug and a flat cake",
+  "de": "Eine helle Höhle im Berg Chorew, ein blühender Strauch, ein Krug und ein Fladenbrot"
+ },
+ "42": {
+  "ru": "Каменный жертвенник расколот надвое, из трещины сыплется пепел",
+  "en": "A stone altar split in two, ashes spilling from the crack",
+  "de": "Ein steinerner Altar ist in zwei Teile zersprungen, Asche rieselt heraus"
+ },
+ "43": {
+  "ru": "Два ряда корон на каменных подставках, справа одна корона упала на землю",
+  "en": "Two rows of crowns on stone stands; on the right one crown has fallen to the ground",
+  "de": "Zwei Reihen Kronen auf Steinsockeln, rechts liegt eine Krone am Boden"
+ },
+ "44": {
+  "ru": "Огненная колесница поднимается в небо над Ярденом, вниз падает плащ",
+  "en": "A chariot of fire rises into the sky above the Jordan as a cloak falls down",
+  "de": "Ein feuriger Wagen steigt über dem Jarden zum Himmel auf, ein Mantel fällt herab"
+ },
+ "45": {
+  "ru": "Семь кругов на воде Ярдена, на берегу — шлем, щит и красный плащ",
+  "en": "Seven rings on the water of the Jordan; on the bank a helmet, a shield and a red cloak",
+  "de": "Sieben Ringe auf dem Wasser des Jarden, am Ufer Helm, Schild und roter Mantel"
+ },
+ "46": {
+  "ru": "Ночью в пустом лагере светится шатёр, рядом кувшины и золотые монеты",
+  "en": "A lit tent in an empty camp at night, with jars and gold coins beside it",
+  "de": "Nachts leuchtet ein Zelt im leeren Lager, daneben Krüge und Goldmünzen"
+ },
+ "47": {
+  "ru": "Письмо развёрнуто на ступенях перед сияющим Храмом, вдали — костры врага",
+  "en": "A letter unrolled before the shining Holy Temple, enemy campfires far away",
+  "de": "Ein Brief liegt ausgebreitet vor dem leuchtenden Tempel, fern die Feuer der Feinde"
+ },
+ "48": {
+  "ru": "Свиток Торы светится в проломе каменной стены",
+  "en": "A Torah scroll glowing in a gap in a stone wall",
+  "de": "Eine Torarolle leuchtet in einer Öffnung der Steinmauer"
+ },
+ "49": {
+  "ru": "Разрушенная стена, зелёный росток на пне и горящий глиняный светильник",
+  "en": "A broken wall, a green shoot on a tree stump and a burning clay lamp",
+  "de": "Eine zerstörte Mauer, ein grüner Trieb auf einem Baumstumpf und eine brennende Öllampe"
+ },
+ "50": {
+  "ru": "Кони мчат красную колесницу мимо виноградника и сторожевой башни",
+  "en": "Horses race a red chariot past a vineyard and a watchtower",
+  "de": "Pferde jagen mit einem roten Wagen an Weinberg und Wachturm vorbei"
+ },
+ "51": {
+  "ru": "Деревянная колыбель с маленькой короной на спинке, за ней светлая арка",
+  "en": "A wooden cradle with a small crown on its headboard, a bright archway behind it",
+  "de": "Eine Holzwiege mit einer kleinen Krone am Kopfende, dahinter ein heller Bogen"
+ },
+ "52": {
+  "ru": "Окно на восток с восходом солнца, лук у стены и три стрелы на полу",
+  "en": "A window to the east at sunrise, a bow by the wall and three arrows on the floor",
+  "de": "Ein Fenster nach Osten bei Sonnenaufgang, ein Bogen und drei Pfeile auf dem Boden"
+ },
+ "53": {
+  "ru": "Золотые щипцы держат горящий уголь над жертвенником, поднимается дым",
+  "en": "Golden tongs hold a burning coal above an altar as smoke rises",
+  "de": "Eine goldene Zange hält eine glühende Kohle über einem Altar, Rauch steigt auf"
+ },
+ "54": {
+  "ru": "Плуг на вспаханном поле, рядом меч, на горе — сияющий Храм",
+  "en": "A plow in a plowed field, a sword beside it, the shining Temple on a mountain",
+  "de": "Ein Pflug auf dem Acker, daneben ein Schwert, auf dem Berg der leuchtende Tempel"
+ },
+ "55": {
+  "ru": "Волк и ягнёнок спят рядом на цветущем лугу",
+  "en": "A wolf and a lamb asleep side by side in a meadow of flowers",
+  "de": "Ein Wolf und ein Lamm schlafen nebeneinander auf einer Blumenwiese"
+ },
+ "56": {
+  "ru": "Орёл раскинул крылья над горами на рассвете",
+  "en": "An eagle spreading its wings over the mountains at dawn",
+  "de": "Ein Adler breitet im Morgenrot seine Flügel über den Bergen aus"
+ },
+ "57": {
+  "ru": "Разломленный пополам хлеб на столе, за окном восходит солнце",
+  "en": "A loaf broken in two on a table, the sun rising in the window",
+  "de": "Ein geteiltes Brot auf dem Tisch, im Fenster geht die Sonne auf"
+ },
+ "58": {
+  "ru": "Пустыня в красных цветах, среди песков течёт река",
+  "en": "A desert full of red flowers, with a river running through the sand",
+  "de": "Eine Wüste voller roter Blumen, durch den Sand fließt ein Fluss"
+ },
+ "59": {
+  "ru": "Одно полено горит в очаге, другое лежит на верстаке",
+  "en": "One half of a log burns in the hearth, the other lies on a workbench",
+  "de": "Ein Holzstück brennt im Herd, das andere liegt auf der Werkbank"
+ },
+ "60": {
+  "ru": "Колыбель у окна, за окном — ночной Йерушалаим",
+  "en": "A cradle by the window, with Jerusalem at night outside",
+  "de": "Eine Wiege am Fenster, draußen Jeruschalajim bei Nacht"
+ },
+ "61": {
+  "ru": "Две дымящиеся головни, а за ними — великий свет",
+  "en": "Two smoking stubs of firewood, and behind them a great light",
+  "de": "Zwei rauchende Holzstummel und dahinter ein großes Licht"
+ },
+ "62": {
+  "ru": "Утренняя звезда падает возле руин Вавилона",
+  "en": "The morning star falling beside the ruins of Babylon",
+  "de": "Der Morgenstern fällt neben den Ruinen von Babylon"
+ },
+ "63": {
+  "ru": "Большой шофар, вдали — Йерушалаим на холме",
+  "en": "A great shofar, with Jerusalem on a hill in the distance",
+  "de": "Ein großer Schofar, in der Ferne Jeruschalajim auf einem Hügel"
+ },
+ "64": {
+  "ru": "Развёрнутое письмо с печатью перед ночным Храмом",
+  "en": "A letter with a seal, spread out before the Temple at night",
+  "de": "Ein ausgebreiteter Brief mit Siegel vor dem Tempel bei Nacht"
+ },
+ "65": {
+  "ru": "Надломленная трость у воды и маленький горящий светильник",
+  "en": "A bruised reed by the water and a small burning lamp",
+  "de": "Ein geknicktes Rohr am Wasser und eine kleine brennende Lampe"
+ },
+ "66": {
+  "ru": "Тихая овца стоит на скале под тёмными облаками",
+  "en": "A quiet sheep standing on a rock under dark clouds",
+  "de": "Ein stilles Schaf steht auf einem Felsen unter dunklen Wolken"
+ },
+ "67": {
+  "ru": "Йерушалаим на холме сияет в лучах света",
+  "en": "Jerusalem on a hill, shining in rays of light",
+  "de": "Jeruschalajim auf einem Hügel strahlt im Licht"
+ },
+ "68": {
+  "ru": "Цветущая ветка миндаля на рассвете, вдали кипит котёл",
+  "en": "An almond branch in blossom at dawn, a boiling pot in the distance",
+  "de": "Ein blühender Mandelzweig im Morgenrot, in der Ferne ein kochender Topf"
+ },
+ "69": {
+  "ru": "Глиняный сосуд с запечатанной купчей посреди поля, вдали город и шатры врагов",
+  "en": "A clay jar with a sealed deed in a field, a city and enemy tents far off",
+  "de": "Ein Tongefäß mit versiegeltem Vertrag im Feld, fern die Stadt und Zelte der Feinde"
+ },
+ "70": {
+  "ru": "Глиняный сосуд на гончарном круге в мастерской",
+  "en": "A clay vessel on a potter’s wheel in the workshop",
+  "de": "Ein Tongefäß auf der Töpferscheibe in der Werkstatt"
+ },
+ "71": {
+  "ru": "Свадебная хупа в цветах среди разрушенных стен на рассвете",
+  "en": "A wedding chuppah with flowers among ruined walls at sunrise",
+  "de": "Eine Chuppa mit Blumen zwischen zerstörten Mauern bei Sonnenaufgang"
+ },
+ "72": {
+  "ru": "Родник бьёт из скалы, а рядом — пустая треснувшая яма",
+  "en": "A spring flowing from a rock, and beside it an empty cracked pit",
+  "de": "Eine Quelle sprudelt aus dem Fels, daneben eine leere, rissige Grube"
+ },
+ "73": {
+  "ru": "Зелёное дерево с плодами пустило корни к воде посреди сухой земли",
+  "en": "A green fruit tree sends its roots to the water in a dry land",
+  "de": "Ein grüner Obstbaum streckt im trockenen Land die Wurzeln zum Wasser aus"
+ },
+ "74": {
+  "ru": "Две корзины перед Храмом: со свежим инжиром и с гнилым",
+  "en": "Two baskets in front of the Temple: fresh figs and rotten ones",
+  "de": "Zwei Körbe vor dem Tempel: frische Feigen und verfaulte"
+ },
+ "75": {
+  "ru": "Драгоценный камень сияет ночью среди серых камней",
+  "en": "A precious gem shining at night among gray stones",
+  "de": "Ein Edelstein leuchtet nachts zwischen grauen Steinen"
+ },
+ "76": {
+  "ru": "Свиток, привязанный к камню, опускается на дно реки",
+  "en": "A scroll tied to a stone sinking to the bottom of a river",
+  "de": "Eine Schriftrolle, an einen Stein gebunden, sinkt auf den Grund des Flusses"
+ },
+ "77": {
+  "ru": "Облака расступились, и сияние с радугой разлилось над ночной рекой",
+  "en": "Clouds part, and light with a rainbow shines over a river at night",
+  "de": "Die Wolken öffnen sich, Licht und Regenbogen leuchten über dem nächtlichen Fluss"
+ },
+ "78": {
+  "ru": "Город, начерченный на большом кирпиче, вокруг — игрушечные шатры и таран",
+  "en": "A city drawn on a large brick, with toy tents and a battering ram around it",
+  "de": "Eine Stadt, auf einen Ziegel geritzt, ringsum Spielzeugzelte und ein Rammbock"
+ },
+ "79": {
+  "ru": "Орёл с пёстрыми крыльями несёт ветку кедра над виноградной лозой",
+  "en": "An eagle with colorful wings carries a cedar twig above a grapevine",
+  "de": "Ein Adler mit bunten Flügeln trägt einen Zedernzweig über einen Weinstock"
+ },
+ "80": {
+  "ru": "Сердце: половина каменная, половина живая, рядом овцы и цветы",
+  "en": "A heart, half stone and half alive, with sheep and flowers around it",
+  "de": "Ein Herz, halb aus Stein, halb lebendig, daneben Schafe und Blumen"
+ },
+ "81": {
+  "ru": "Два куска дерева срослись в одно и зазеленели посреди сухой долины",
+  "en": "Two pieces of wood grown into one, putting out leaves in a dry valley",
+  "de": "Zwei Hölzer, zu einem verwachsen, grünen mitten in einem trockenen Tal"
+ },
+ "82": {
+  "ru": "Корабль с пурпурными парусами тонет в бурном море",
+  "en": "A ship with purple sails sinking in a stormy sea",
+  "de": "Ein Schiff mit purpurnen Segeln sinkt im stürmischen Meer"
+ },
+ "83": {
+  "ru": "Светлый Храм на горе, перед ним — измерительная трость и льняная верёвка",
+  "en": "A bright Temple on a mountain, with a measuring rod and a linen cord before it",
+  "de": "Der helle Tempel auf einem Berg, davor ein Messrohr und eine Leinenschnur"
+ },
+ "84": {
+  "ru": "Огромная синяя рыба под волнами, а над ней — кораблик в бурю",
+  "en": "A huge blue fish under the waves and a little ship in the storm above",
+  "de": "Ein riesiger blauer Fisch unter den Wellen, darüber ein kleines Schiff im Sturm"
+ },
+ "85": {
+  "ru": "Большой раскрытый свиток, на нём двенадцать разноцветных столбцов",
+  "en": "A large open scroll with twelve columns in different colors",
+  "de": "Eine große offene Schriftrolle mit zwölf bunten Spalten"
+ },
+ "86": {
+  "ru": "Белая лилия в каплях росы, вдали улетает саранча",
+  "en": "A white lily with drops of dew; far off, locusts are flying away",
+  "de": "Eine weiße Lilie mit Tautropfen, in der Ferne fliegen Heuschrecken davon"
+ },
+ "87": {
+  "ru": "Шалаш с крышей из зелёных ветвей, ручей и три овцы на закате",
+  "en": "A sukkah with a roof of green branches, a stream and three sheep at sunset",
+  "de": "Eine Hütte mit einem Dach aus grünen Zweigen, ein Bach und drei Schafe am Abend"
+ },
+ "88": {
+  "ru": "Деревянный плуг на поле под виноградными лозами",
+  "en": "A wooden plow in a field under grapevines",
+  "de": "Ein hölzerner Pflug auf dem Feld unter Weinreben"
+ },
+ "89": {
+  "ru": "Золотая менора с семью огнями между двумя маслинами",
+  "en": "A golden Menorah with seven flames between two olive trees",
+  "de": "Eine goldene Menora mit sieben Flammen zwischen zwei Ölbäumen"
+ },
+ "90": {
+  "ru": "Арфа на окне царского дома, за окном — ночь и полная луна",
+  "en": "A harp in the window of the king’s house, with night and a full moon outside",
+  "de": "Eine Harfe am Fenster des Königshauses, draußen Nacht und Vollmond"
+ },
+ "91": {
+  "ru": "Большое дерево с красными плодами у потока вод",
+  "en": "A big tree with red fruit beside a stream of water",
+  "de": "Ein großer Baum mit roten Früchten am Wasserbach"
+ },
+ "92": {
+  "ru": "Лань пьёт из ручья на лесной поляне",
+  "en": "A deer drinking from a stream in a forest clearing",
+  "de": "Eine Hirschkuh trinkt auf einer Waldlichtung aus dem Bach"
+ },
+ "93": {
+  "ru": "Ласточка летит к гнезду с птенцами, вдали — Храм",
+  "en": "A swallow flying to her chicks in the nest, with the Temple far off",
+  "de": "Eine Schwalbe fliegt zu ihren Jungen im Nest, in der Ferne der Tempel"
+ },
+ "94": {
+  "ru": "Пальма с финиками и кедр на закате",
+  "en": "A date palm and a cedar at sunset",
+  "de": "Eine Dattelpalme und eine Zeder bei Sonnenuntergang"
+ },
+ "95": {
+  "ru": "Арфа, шофар, барабан и кимвалы на ступенях под звёздами",
+  "en": "A harp, a shofar, a drum and cymbals on steps under the stars",
+  "de": "Harfe, Schofar, Trommel und Zimbeln auf Stufen unter den Sternen"
+ },
+ "96": {
+  "ru": "Муравей несёт зерно к муравейнику среди колосьев",
+  "en": "An ant carrying a grain to its anthill among ears of wheat",
+  "de": "Eine Ameise trägt ein Korn zu ihrem Bau zwischen den Ähren"
+ },
+ "97": {
+  "ru": "Дом с семью столбами, перед ним накрытый стол с хлебом и вином",
+  "en": "A house with seven pillars and a table set with bread and wine",
+  "de": "Ein Haus mit sieben Säulen, davor ein Tisch mit Brot und Wein"
+ },
+ "98": {
+  "ru": "Золотые яблоки в серебряной чаше",
+  "en": "Golden apples in a silver bowl",
+  "de": "Goldene Äpfel in einer silbernen Schale"
+ },
+ "99": {
+  "ru": "Зелёная ящерица на стене царского дворца",
+  "en": "A green lizard on the wall of a king’s palace",
+  "de": "Eine grüne Eidechse an der Wand eines Königspalastes"
+ },
+ "100": {
+  "ru": "Разбитый кувшин на пепле, из него тянется к свету росток",
+  "en": "A broken jar on the ashes with a sprout growing toward the light",
+  "de": "Ein zerbrochener Krug auf der Asche, daraus wächst ein Spross zum Licht"
+ },
+ "101": {
+  "ru": "Верблюд с поклажей у пересохшего ручья в пустыне",
+  "en": "A loaded camel by a dried-up stream in the desert",
+  "de": "Ein beladenes Kamel an einem ausgetrockneten Bach in der Wüste"
+ },
+ "102": {
+  "ru": "Левиафан среди волн во время бури",
+  "en": "Leviathan among the waves in a storm",
+  "de": "Der Liwjatan in den Wellen bei Sturm"
+ },
+ "103": {
+  "ru": "Горлица на цветущей ветке весной",
+  "en": "A turtledove on a blossoming branch in spring",
+  "de": "Eine Turteltaube auf einem blühenden Zweig im Frühling"
+ },
+ "104": {
+  "ru": "Светлая сукка ночью, а за ней — тёмные стены дворца",
+  "en": "A bright sukkah at night with the dark palace walls behind it",
+  "de": "Eine helle Sukka in der Nacht, dahinter dunkle Palastmauern"
+ },
+ "105": {
+  "ru": "Снопы и корзина с колосьями на поле у Бейт-Лехема",
+  "en": "Sheaves and a basket of grain in a field near Bethlehem",
+  "de": "Garben und ein Korb voller Ähren auf einem Feld bei Bet-Lechem"
+ },
+ "106": {
+  "ru": "Золотая корона на подушке и развёрнутый свиток Эстер",
+  "en": "A golden crown on a cushion and the open scroll of Esther",
+  "de": "Eine goldene Krone auf einem Kissen und die offene Esther-Rolle"
+ },
+ "107": {
+  "ru": "Три льва мирно спят во рву, сверху льётся свет",
+  "en": "Three lions sleeping peacefully in the den, light pouring in from above",
+  "de": "Drei Löwen schlafen friedlich in der Grube, von oben fällt Licht herein"
+ },
+ "108": {
+  "ru": "Открытое окно, за ним на холме — светлый Йерушалаим; на подоконнике свиток и лампа",
+  "en": "An open window facing bright Jerusalem on a hill; a scroll and an oil lamp on the sill",
+  "de": "Ein offenes Fenster nach Jeruschalajim auf dem Hügel, davor Schriftrolle und Öllampe"
+ },
+ "109": {
+  "ru": "Недостроенная стена, копьё и лопата, воткнутая в землю",
+  "en": "A half-built wall, with a spear and a shovel standing in the earth",
+  "de": "Eine halb fertige Mauer, davor ein Speer und eine Schaufel in der Erde"
+ },
+ "110": {
+  "ru": "Шалаш с зелёной крышей и гранатами на крыше дома вечером",
+  "en": "A sukkah with green branches and pomegranates on a rooftop at evening",
+  "de": "Eine Laubhütte mit Zweigen und Granatäpfeln abends auf einem Hausdach"
+ },
+ "111": {
+  "ru": "Свиток разворачивается в дорогу, которая ведёт к светлому городу на холме",
+  "en": "A scroll unrolls into a road leading up to a bright city on a hill",
+  "de": "Eine Schriftrolle wird zum Weg, der zu einer hellen Stadt auf dem Hügel führt"
+ },
+ "112": {
+  "ru": "Каменный колодец с ведром воды и кувшин у ворот Бейт-Лехема",
+  "en": "A stone well with a bucket of water and a jug near the gate of Bethlehem",
+  "de": "Ein Steinbrunnen mit Wassereimer und ein Krug vor dem Tor von Bet-Lechem"
+ },
+ "113": {
+  "ru": "Чертёж Храма на большом свитке, рядом кедровые брёвна, камни и золото",
+  "en": "A plan of the Holy Temple on a large scroll, with cedar logs, stones and gold",
+  "de": "Ein Plan des Tempels auf einer großen Rolle, daneben Zedernstämme, Steine und Gold"
+ },
+ "114": {
+  "ru": "Большая арфа и серебряные трубы, а щиты стоят в стороне",
+  "en": "A large lyre and silver trumpets, with the shields set aside",
+  "de": "Eine große Leier und silberne Trompeten, die Schilde stehen daneben"
+ },
+ "115": {
+  "ru": "Камень с горы разбивает башню из золота, серебра, меди, железа и глины",
+  "en": "A stone from the mountain breaks a tower of gold, silver, bronze, iron and clay",
+  "de": "Ein Stein vom Berg zerbricht einen Turm aus Gold, Silber, Kupfer, Eisen und Ton"
+ },
+ "116": {
+  "ru": "Пень с молодым зелёным побегом, рядом в траве лежит корона",
+  "en": "A tree stump with a fresh green shoot, and a crown lying in the grass",
+  "de": "Ein Baumstumpf mit einem jungen grünen Trieb, daneben eine Krone im Gras"
+ },
+ "117": {
+  "ru": "Верблюды с сундуками идут по пустыне на закате",
+  "en": "Camels carrying chests through the desert at sunset",
+  "de": "Kamele mit Truhen ziehen bei Sonnenuntergang durch die Wüste"
+ },
+ "118": {
+  "ru": "Дом с комнаткой на крыше и открытой светлой дверью среди спелой пшеницы",
+  "en": "A house with a rooftop room and a bright open door among ripe wheat",
+  "de": "Ein Haus mit Dachzimmer und heller offener Tür mitten im reifen Weizen"
+ },
+ "119": {
+  "ru": "Открытый сундук с золотом, сосуды и щит, за аркой — дорога в далёкую страну",
+  "en": "An open chest of gold, jars and a shield; through the arch a road to a far land",
+  "de": "Eine offene Goldtruhe, Gefäße und ein Schild, hinter dem Bogen ein Weg in die Ferne"
+ },
+ "120": {
+  "ru": "Горящий глиняный светильник, кувшин, чечевица и одеяла у Ярдена",
+  "en": "A burning clay lamp, a jug, lentils and blankets by the Jordan",
+  "de": "Eine brennende Öllampe, ein Krug, Linsen und Decken am Jarden"
+ },
+ "121": {
+  "ru": "Свиток, глиняная лампа и хлеб на столе в темнице",
+  "en": "A scroll, a clay lamp and a loaf of bread on a table in prison",
+  "de": "Eine Schriftrolle, eine Tonlampe und ein Brot auf dem Tisch im Kerker"
+ },
+ "122": {
+  "ru": "Дорожный узел на палке у пролома в стене, снаружи лунная ночь",
+  "en": "A traveler’s bundle on a stick by a hole in the wall, a moonlit night outside",
+  "de": "Ein Reisebündel am Stock vor einem Loch in der Wand, draußen eine Mondnacht"
+ },
+ "123": {
+  "ru": "Свиток летит в ночном небе над Йерушалаимом, вокруг города — кольцо огней",
+  "en": "A scroll flying through the night sky over Jerusalem, a ring of fire around the city",
+  "de": "Eine Schriftrolle fliegt nachts über Jeruschalajim, um die Stadt ein Ring aus Feuer"
+ },
+ "124": {
+  "ru": "Вихрь кружит над вспаханным полем, рядом — спелые колосья",
+  "en": "A whirlwind spinning over a plowed field, with ripe ears of wheat nearby",
+  "de": "Ein Wirbelwind über einem gepflügten Feld, daneben reife Ähren"
+ },
+ "125": {
+  "ru": "Лев рычит на скале на закате",
+  "en": "A lion roaring on a rock at sunset",
+  "de": "Ein Löwe brüllt bei Sonnenuntergang auf einem Felsen"
+ },
+ "126": {
+  "ru": "Лисица стоит на разрушенной стене, на горизонте светает",
+  "en": "A fox standing on a ruined wall as light appears on the horizon",
+  "de": "Ein Fuchs steht auf einer zerstörten Mauer, am Horizont wird es hell"
+ }
+}

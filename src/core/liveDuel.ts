@@ -7,6 +7,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { again, answer, duelView, join, newDuel, react, ready, start, tick, type Duel, type DuelView } from './duel';
 import { validDeck, type QuizDeck } from './quizGame';
 import type { DeckInfo } from './quizDecks';
+import { storyDeckFor } from './storyQuiz';
 import { readJSON as read, writeJSON as write } from './storage';
 
 const BASE: string = (import.meta.env.VITE_ASSISTANT_URL ?? '').replace(/\/$/, '');
@@ -24,9 +25,9 @@ export async function loadDuelDecks(adults: boolean): Promise<DeckInfo[]> {
   const today = new Date().toLocaleDateString('sv');
   const books = (d: DeckInfo) => d.kind !== 'books' || (d.id === 'books-kids') === !adults;
   // the children: the Torah, their books, gematria and the words of all three levels
-  const kids = (d: DeckInfo) => ['torah', 'books', 'gematria', 'words'].includes(d.kind);
+  const kids = (d: DeckInfo) => ['torah', 'stories', 'books', 'gematria', 'words'].includes(d.kind);
   // no letters theme in «Правда или ложь» (owner, 16.12.2026: «убери буквы»; the deck stays for «Викторина вместе»)
-  return all.filter((d) => d.kind !== 'letters' && (adults || kids(d)) && books(d) && (!d.from || d.from <= today)).reverse();
+  return all.filter((d) => d.kind !== 'letters' && (adults || kids(d)) && books(d) && storyDeckFor(d, adults) && (!d.from || d.from <= today)).reverse();
 }
 
 /** Колода целиком — для игры на этом устройстве. */

@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Где пророчица Двора судила народ Израиля?",
+   "en": "Where did the prophetess Deborah judge the people of Israel?",
+   "de": "Wo hielt die Prophetin Dewora Gericht über das Volk Israel?"
+  },
+  "o": [
+   {
+    "ru": "Под пальмой в горах Эфраима",
+    "en": "Under a palm tree in the mountains of Ephraim",
+    "de": "Unter einer Palme im Gebirge Efrajim"
+   },
+   {
+    "ru": "У ворот Йерушалаима",
+    "en": "At the gates of Jerusalem",
+    "de": "An den Toren von Jeruschalajim"
+   },
+   {
+    "ru": "В шатре у потока Кишон",
+    "en": "In a tent by the Kishon stream",
+    "de": "In einem Zelt am Bach Kischon"
+   },
+   {
+    "ru": "На берегу моря, в Яффо",
+    "en": "On the seashore, in Jaffa",
+    "de": "Am Meeresufer, in Jafo"
+   }
+  ],
+  "e": {
+   "ru": "Она судила на открытом месте, у всех на виду, и к ней поднимался весь Израиль.",
+   "en": "She judged out in the open, in plain sight, and all Israel came up to her.",
+   "de": "Sie richtete im Freien, für alle sichtbar, und ganz Israel zog zu ihr hinauf."
+  }
+ },
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "Что, по словам мудрецов, пророчица Двора готовила для святилища в Шило?",
+   "en": "According to our Sages, what did the prophetess Deborah prepare for the Mishkan at Shiloh?",
+   "de": "Was machte die Prophetin Dewora für das Heiligtum in Schilo, wie unsere Weisen erzählen?"
+  },
+  "o": [
+   {
+    "ru": "Фитили для светильников",
+    "en": "Wicks for the lamps",
+    "de": "Dochte für die Lichter"
+   },
+   {
+    "ru": "Хлеб для золотого стола",
+    "en": "Bread for the golden table",
+    "de": "Brot für den goldenen Tisch"
+   },
+   {
+    "ru": "Одежды для коэнов",
+    "en": "Garments for the Kohanim",
+    "de": "Gewänder für die Kohanim"
+   },
+   {
+    "ru": "Струны для арф",
+    "en": "Strings for the harps",
+    "de": "Saiten für die Harfen"
+   }
+  ],
+  "e": {
+   "ru": "Поэтому её и зовут «жена Лапидота»: «лапид» значит «факел».",
+   "en": "That is why she is called “the wife of Lappidoth”: “lapid” means “torch.”",
+   "de": "Darum heißt sie „die Frau von Lapidot“: „Lapid“ bedeutet „Fackel“."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "На каком условии Барак согласился идти в бой против Сисры?",
+   "en": "On what condition did Barak agree to go into battle against Sisera?",
+   "de": "Unter welcher Bedingung wollte Barak gegen Sisra in den Kampf ziehen?"
+  },
+  "o": [
+   {
+    "ru": "Если с ним пойдёт Двора",
+    "en": "If Deborah went with him",
+    "de": "Wenn Dewora mit ihm geht"
+   },
+   {
+    "ru": "Если ему дадут колесницы",
+    "en": "If he was given chariots",
+    "de": "Wenn er Kampfwagen bekommt"
+   },
+   {
+    "ru": "Если его сделают царём",
+    "en": "If he was made king",
+    "de": "Wenn man ihn zum König macht"
+   },
+   {
+    "ru": "Если Сисра нападёт первым",
+    "en": "If Sisera attacked first",
+    "de": "Wenn Sisra zuerst angreift"
+   }
+  ],
+  "e": {
+   "ru": "Двора пошла, но сказала: слава победы достанется не Бараку, а женщине.",
+   "en": "Deborah went, but she said that the glory of victory would go not to Barak but to a woman.",
+   "de": "Dewora ging mit, sagte aber: Den Ruhm des Sieges bekommt nicht Barak, sondern eine Frau."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Сколько железных колесниц было у военачальника Сисры?",
+   "en": "How many iron chariots did the general Sisera have?",
+   "de": "Wie viele eiserne Kampfwagen hatte der Heerführer Sisra?"
+  },
+  "o": [
+   {
+    "ru": "Девятьсот",
+    "en": "Nine hundred",
+    "de": "Neunhundert"
+   },
+   {
+    "ru": "Сорок",
+    "en": "Forty",
+    "de": "Vierzig"
+   },
+   {
+    "ru": "Сто двадцать",
+    "en": "One hundred and twenty",
+    "de": "Hundertzwanzig"
+   },
+   {
+    "ru": "Триста",
+    "en": "Three hundred",
+    "de": "Dreihundert"
+   }
+  ],
+  "e": {
+   "ru": "Но Г-сподь привёл войско Сисры в смятение, и поток Кишон унёс его.",
+   "en": "But the L-rd threw Sisera’s army into confusion, and the Kishon stream swept it away.",
+   "de": "Aber der Ewige brachte Sisras Heer in Verwirrung, und der Bach Kischon riss es fort."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Кто победил Сисру, когда он сбежал с поля боя?",
+   "en": "Who defeated Sisera after he had fled from the battlefield?",
+   "de": "Wer besiegte Sisra, nachdem er vom Schlachtfeld geflohen war?"
+  },
+  "o": [
+   {
+    "ru": "Яэль, жена Хевера",
+    "en": "Jael, the wife of Heber",
+    "de": "Jael, die Frau von Chewer"
+   },
+   {
+    "ru": "Барак, сын Авиноама",
+    "en": "Barak, the son of Abinoam",
+    "de": "Barak, der Sohn Awinoams"
+   },
+   {
+    "ru": "Шамгар, сын Аната",
+    "en": "Shamgar, the son of Anath",
+    "de": "Schamgar, der Sohn Anats"
+   },
+   {
+    "ru": "Эґуд, сын Геры",
+    "en": "Ehud, the son of Gera",
+    "de": "Ehud, der Sohn Geras"
+   }
+  ],
+  "e": {
+   "ru": "Он спрятался в её шатре — и исполнились слова Дворы: Сисру победила женщина.",
+   "en": "He hid in her tent, and Deborah’s words came true: it was a woman who defeated Sisera.",
+   "de": "Er versteckte sich in ihrem Zelt, und Deworas Worte wurden wahr: Eine Frau besiegte Sisra."
+  }
+ }
+]

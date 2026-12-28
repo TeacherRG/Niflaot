@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Кто стал первым судьёй Израиля в Книге Шофтим?",
+   "en": "Who was the first judge of Israel in the Book of Shoftim?",
+   "de": "Wer war im Buch Schoftim der erste Richter Israels?"
+  },
+  "o": [
+   {
+    "ru": "Отниэль бен Кназ",
+    "en": "Othniel son of Kenaz",
+    "de": "Otniel ben Kenas"
+   },
+   {
+    "ru": "Эґуд бен Гера",
+    "en": "Ehud son of Gera",
+    "de": "Ehud ben Gera"
+   },
+   {
+    "ru": "Шамгар бен Анат",
+    "en": "Shamgar son of Anath",
+    "de": "Schamgar ben Anat"
+   },
+   {
+    "ru": "Барак бен Авиноам",
+    "en": "Barak son of Abinoam",
+    "de": "Barak ben Awinoam"
+   }
+  ],
+  "e": {
+   "ru": "Он освободил Израиль от власти Кушан-Ришатаима, и земля покоилась сорок лет.",
+   "en": "He freed Israel from the rule of Cushan-rishathaim, and the land had peace for forty years.",
+   "de": "Er befreite Israel von der Herrschaft Kuschan-Rischatajims, und das Land hatte vierzig Jahre Ruhe."
+  }
+ },
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "Что, по словам мудрецов, Отниэль вернул народу после смерти Моше?",
+   "en": "According to our Sages, what did Othniel give back to the people after Moshe’s death?",
+   "de": "Was gab Otniel dem Volk nach Mosches Tod zurück, wie unsere Weisen erzählen?"
+  },
+  "o": [
+   {
+    "ru": "Забытые законы Торы",
+    "en": "Forgotten laws of the Torah",
+    "de": "Vergessene Gesetze der Tora"
+   },
+   {
+    "ru": "Ковчег, взятый в плен врагами",
+    "en": "The Ark, captured by enemies",
+    "de": "Die von Feinden geraubte Lade"
+   },
+   {
+    "ru": "Жезл, которым Моше рассёк море",
+    "en": "The staff with which Moshe split the sea",
+    "de": "Den Stab, mit dem Mosche das Meer teilte"
+   },
+   {
+    "ru": "Золото, спрятанное в Йерихо",
+    "en": "The gold hidden in Jericho",
+    "de": "Das in Jericho versteckte Gold"
+   }
+  ],
+  "e": {
+   "ru": "От горя народ забыл множество законов, и Отниэль восстановил их своим острым умом.",
+   "en": "In their grief the people forgot many laws, and Othniel worked them out again with his sharp mind.",
+   "de": "Vor Trauer vergaß das Volk viele Gesetze, und Otniel fand sie mit seinem scharfen Verstand wieder."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Где Эґуд спрятал меч, когда шёл к Эглону, царю Моава?",
+   "en": "Where did Ehud hide his sword when he went to Eglon, king of Moab?",
+   "de": "Wo versteckte Ehud sein Schwert, als er zu Eglon, dem König von Moaw, ging?"
+  },
+  "o": [
+   {
+    "ru": "Под одеждой, на правом бедре",
+    "en": "Under his clothes, on his right thigh",
+    "de": "Unter dem Gewand, an der rechten Hüfte"
+   },
+   {
+    "ru": "В корзине с подарками для царя",
+    "en": "In a basket of gifts for the king",
+    "de": "In einem Korb mit Geschenken für den König"
+   },
+   {
+    "ru": "Внутри длинного посоха",
+    "en": "Inside a long walking stick",
+    "de": "In einem langen Wanderstab"
+   },
+   {
+    "ru": "В свёртке с письмом царю",
+    "en": "In a rolled-up letter to the king",
+    "de": "In einem zusammengerollten Brief an den König"
+   }
+  ],
+  "e": {
+   "ru": "Эґуд был левшой, а стража искала меч слева: там его носили все остальные.",
+   "en": "Ehud was left-handed, but guards looked for a sword on the left, where everyone else wore it.",
+   "de": "Ehud war Linkshänder, aber die Wachen suchten Schwerter links, wo alle anderen sie trugen."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "После каких слов Эґуда Эглон, царь Моава, встал со своего места?",
+   "en": "After which words of Ehud did Eglon, king of Moab, rise from his seat?",
+   "de": "Nach welchen Worten Ehuds erhob sich Eglon, der König von Moaw, von seinem Sitz?"
+  },
+  "o": [
+   {
+    "ru": "«Слово Б-жье у меня к тебе»",
+    "en": "“I have a message from G-d for you”",
+    "de": "„Ich habe ein Wort G-ttes an dich“"
+   },
+   {
+    "ru": "«Войско Израиля у ворот»",
+    "en": "“The army of Israel is at the gates”",
+    "de": "„Das Heer Israels steht vor den Toren“"
+   },
+   {
+    "ru": "«Я принёс тебе новую корону»",
+    "en": "“I have brought you a new crown”",
+    "de": "„Ich habe dir eine neue Krone gebracht“"
+   },
+   {
+    "ru": "«Твой дворец горит»",
+    "en": "“Your palace is on fire”",
+    "de": "„Dein Palast brennt“"
+   }
+  ],
+  "e": {
+   "ru": "Они были одни: «тайное слово» Эґуда заставило царя выслать всех слуг.",
+   "en": "They were alone: Ehud’s “secret message” had made the king send all his servants out.",
+   "de": "Sie waren allein: Wegen Ehuds „geheimem Wort“ hatte der König alle Diener hinausgeschickt."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Чем Шамгар бен Анат поразил шестьсот пелиштимлян?",
+   "en": "With what did Shamgar son of Anath strike down six hundred Philistines?",
+   "de": "Womit erschlug Schamgar ben Anat sechshundert Philister?"
+  },
+  "o": [
+   {
+    "ru": "Палкой, которой погоняют быков",
+    "en": "With a stick used to drive oxen",
+    "de": "Mit einem Stock, mit dem man Ochsen antreibt"
+   },
+   {
+    "ru": "Камнем из пастушьей пращи",
+    "en": "With a stone from a shepherd’s sling",
+    "de": "Mit einem Stein aus einer Hirtenschleuder"
+   },
+   {
+    "ru": "Железной колесницей",
+    "en": "With an iron chariot",
+    "de": "Mit einem eisernen Kampfwagen"
+   },
+   {
+    "ru": "Обоюдоострым мечом",
+    "en": "With a two-edged sword",
+    "de": "Mit einem zweischneidigen Schwert"
+   }
+  ],
+  "e": {
+   "ru": "Шамгар не ждал лучшего оружия: защитил народ тем, что было под рукой.",
+   "en": "Shamgar did not wait for a better weapon: he defended his people with what he had at hand.",
+   "de": "Schamgar wartete nicht auf bessere Waffen: Er schützte sein Volk mit dem, was er hatte."
+  }
+ }
+]

@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Куда шёл пророк Элияґу сорок дней и сорок ночей?",
+   "en": "Where did the prophet Elijah walk for forty days and forty nights?",
+   "de": "Wohin ging der Prophet Elijahu vierzig Tage und vierzig Nächte lang?"
+  },
+  "o": [
+   {
+    "ru": "К горе Хорев",
+    "en": "To Mount Horeb",
+    "de": "Zum Berg Chorew"
+   },
+   {
+    "ru": "К горе Кармель",
+    "en": "To Mount Carmel",
+    "de": "Zum Berg Karmel"
+   },
+   {
+    "ru": "К горе Тавор",
+    "en": "To Mount Tabor",
+    "de": "Zum Berg Tawor"
+   },
+   {
+    "ru": "К горе Гильбоа",
+    "en": "To Mount Gilboa",
+    "de": "Zum Berg Gilboa"
+   }
+  ],
+  "e": {
+   "ru": "Хорев — это та самая гора Синай, где Моше получил Тору.",
+   "en": "Horeb is the same Mount Sinai where Moshe received the Torah.",
+   "de": "Der Chorew ist der Berg Sinai, auf dem Mosche die Tora bekam."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "В чём Г-сподь открылся пророку Элияґу на горе Хорев?",
+   "en": "How did the L-rd reveal Himself to the prophet Elijah on Mount Horeb?",
+   "de": "Worin offenbarte Sich der Ewige dem Propheten Elijahu am Berg Chorew?"
+  },
+  "o": [
+   {
+    "ru": "В тихом тонком голосе",
+    "en": "In a still, soft voice",
+    "de": "In einer leisen, feinen Stimme"
+   },
+   {
+    "ru": "В ветре, раздирающем горы",
+    "en": "In a wind that tore mountains apart",
+    "de": "In einem Wind, der Berge zerriss"
+   },
+   {
+    "ru": "В сильном землетрясении",
+    "en": "In a mighty earthquake",
+    "de": "In einem starken Erdbeben"
+   },
+   {
+    "ru": "В большом огне",
+    "en": "In a great fire",
+    "de": "In einem großen Feuer"
+   }
+  ],
+  "e": {
+   "ru": "Были и ветер, и землетрясение, и огонь, но Г-сподь был не в них, а в голосе тонкой тишины.",
+   "en": "There were wind, earthquake and fire, but the L-rd was not in them. He was in the voice of thin silence.",
+   "de": "Wind, Erdbeben und Feuer zogen vorüber, doch der Ewige war nicht in ihnen, sondern im Klang einer feinen Stille."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Почему Навот отказался отдать свой виноградник царю Ахаву?",
+   "en": "Why did Naboth refuse to give his vineyard to King Ahab?",
+   "de": "Warum wollte Nawot seinen Weinberg nicht König Achaw geben?"
+  },
+  "o": [
+   {
+    "ru": "Это было наследие его отцов",
+    "en": "It was the inheritance of his fathers",
+    "de": "Er war das Erbe seiner Väter"
+   },
+   {
+    "ru": "Он уже продал его соседу",
+    "en": "He had already sold it to a neighbor",
+    "de": "Er hatte ihn schon einem Nachbarn verkauft"
+   },
+   {
+    "ru": "Царь предложил слишком мало серебра",
+    "en": "The king offered too little silver",
+    "de": "Der König bot zu wenig Silber"
+   },
+   {
+    "ru": "Он обещал его пророку Элияґу",
+    "en": "He had promised it to the prophet Elijah",
+    "de": "Er hatte ihn dem Propheten Elijahu versprochen"
+   }
+  ],
+  "e": {
+   "ru": "Ахав предлагал виноградник получше или серебро, но земля предков для Навота была не товаром.",
+   "en": "Ahab offered a better vineyard or silver, but to Naboth the land of his ancestors was not merchandise.",
+   "de": "Achaw bot einen besseren Weinberg oder Silber, doch für Nawot war das Land seiner Väter keine Ware."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Что ответил Всевышний, когда царь Ахав смирился и стал поститься?",
+   "en": "How did the Almighty respond when King Ahab humbled himself and fasted?",
+   "de": "Was antwortete der Allmächtige, als König Achaw sich beugte und fastete?"
+  },
+  "o": [
+   {
+    "ru": "Беда не придёт в дни Ахава",
+    "en": "The disaster will not come in Ahab’s days",
+    "de": "Das Unheil kommt nicht in Achaws Tagen"
+   },
+   {
+    "ru": "Ахав будет царствовать ещё сорок лет",
+    "en": "Ahab will reign for forty more years",
+    "de": "Achaw wird noch vierzig Jahre regieren"
+   },
+   {
+    "ru": "Ахав получит и царство Йеґуды",
+    "en": "Ahab will receive the kingdom of Judah too",
+    "de": "Achaw bekommt auch das Königreich Jehuda"
+   },
+   {
+    "ru": "Виноградник Навота останется у Ахава",
+    "en": "Naboth’s vineyard will remain Ahab’s",
+    "de": "Nawots Weinberg bleibt bei Achaw"
+   }
+  ],
+  "e": {
+   "ru": "Даже после такого преступления искреннее смирение отсрочило приговор.",
+   "en": "Even after such a crime, sincere humility put off the sentence.",
+   "de": "Selbst nach so einem Verbrechen schob ehrliche Demut das Urteil auf."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Как погиб царь Ахав в битве за Рамот-Гилад?",
+   "en": "How did King Ahab die in the battle for Ramoth-gilead?",
+   "de": "Wie kam König Achaw in der Schlacht um Ramot-Gilad um?"
+  },
+  "o": [
+   {
+    "ru": "В него попала стрела, пущенная наудачу",
+    "en": "An arrow shot without aiming hit him",
+    "de": "Ihn traf ein Pfeil, der aufs Geratewohl geschossen war"
+   },
+   {
+    "ru": "Он упал с коня и разбился",
+    "en": "He fell from his horse and was crushed",
+    "de": "Er stürzte von seinem Pferd"
+   },
+   {
+    "ru": "Он утонул, переправляясь через Ярден",
+    "en": "He drowned while crossing the Jordan",
+    "de": "Er ertrank, als er den Jarden überquerte"
+   },
+   {
+    "ru": "Его победил в поединке царь Арама",
+    "en": "The king of Aram defeated him in single combat",
+    "de": "Der König von Aram besiegte ihn im Zweikampf"
+   }
+  ],
+  "e": {
+   "ru": "Ахав переоделся простым воином, чтобы обмануть судьбу, но стрела попала между швами брони.",
+   "en": "Ahab dressed as a simple soldier to cheat his fate, but the arrow struck between the plates of his armor.",
+   "de": "Achaw verkleidete sich als einfacher Soldat, doch der Pfeil traf ihn zwischen den Fugen der Rüstung."
+  }
+ }
+]

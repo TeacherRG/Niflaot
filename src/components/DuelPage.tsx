@@ -55,8 +55,8 @@ export function DuelPage({ view, variant }: { view?: string; variant?: string })
 
 
 /** the themes in their order on the start page (owner, 15.12.2026: «выбор темы — чтобы знали, о чём будет речь») */
-const THEMES: DeckKind[] = ['torah', 'words', 'gematria', 'books', 'kings', 'tanakh', 'hs'];
-const THEME_ICON: Partial<Record<DeckKind, string>> = { torah: '📜', words: '🔤', gematria: '🔢', books: '📚', kings: '👑', tanakh: '📖', hs: '🕯️' };
+const THEMES: DeckKind[] = ['torah', 'stories', 'words', 'gematria', 'books', 'kings', 'tanakh', 'hs'];
+const THEME_ICON: Partial<Record<DeckKind, string>> = { torah: '📜', stories: '📗', words: '🔤', gematria: '🔢', books: '📚', kings: '👑', tanakh: '📖', hs: '🕯️' };
 /** the deck title without its theme — the theme is the group's label: «Слова Танаха: лёгкие (1–300)» → «Лёгкие (1–300)» */
 const short = (title: string) => {
   const m = /^[^:·]+?(?::| ·) (.+)$/.exec(title);
@@ -102,7 +102,11 @@ function DuelHome() {
     );
   }, [adults, t]);
   const groups = useMemo(() => {
-    return THEMES.map((k) => ({ k, decks: (decks ?? []).filter((d) => d.kind === k).sort((x, y) => (k === 'words' ? x.id.localeCompare(y.id) : 0)) })).filter((g) => g.decks.length);
+    return THEMES.map((k) => {
+      const of = (decks ?? []).filter((d) => d.kind === k);
+      // the list comes newest first; the stories go in the order of the Tanakh
+      return { k, decks: k === 'words' ? of.sort((x, y) => x.id.localeCompare(y.id)) : k === 'stories' ? of.reverse() : of };
+    }).filter((g) => g.decks.length);
   }, [decks]);
   const lang = contentLang(locale);
   const theme = decks?.find((d) => d.id === deck)?.kind;

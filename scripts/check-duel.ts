@@ -7,6 +7,7 @@ import ru from '../src/i18n/locales/ru';
 import en from '../src/i18n/locales/en';
 import de from '../src/i18n/locales/de';
 import type { DayQuiz } from '../src/core/quizDecks';
+import { storyData } from './story-data';
 import { buildDecks } from '../src/core/quizDecks';
 import { again, answer, DISCUSS_MS, duelView, join, localView, MAX_SEATS, newDuel, QUESTION_MS, ready, start, START_MS, statementsOf, tick, type Duel } from '../src/core/duel';
 import { LESSON_GROUPS } from '../src/lessons';
@@ -26,7 +27,7 @@ const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7ffffff
 // 1. statements from every real deck: half true, the claim is one of the options, a false claim is a wrong option
 const dir = 'src/tanakh/quiz';
 const tanakh = Object.fromEntries(readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => [f.slice(0, -5), JSON.parse(readFileSync(`${dir}/${f}`, 'utf8')) as DayQuiz]));
-const decks = buildDecks(tanakh, { ru, en, de } as never);
+const decks = buildDecks(tanakh, { ru, en, de } as never, storyData());
 let n = 0;
 for (const lang of ['ru', 'en', 'de'] as const)
   for (const d of decks.decks[lang]) {

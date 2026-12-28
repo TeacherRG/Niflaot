@@ -7,6 +7,8 @@
  * - **Хасидут** (`hs-<воскресенье недели>`, взрослые): вопросы отрывков дня этой недели;
  * - **Еврейская библиотека** (`books-jewish`, `books-chabad` — взрослые, `books-kids` — дети): книги курса
  *   (src/library/jewish.ts) — «Кто написал?», «Какая это книга?» (по тому, о чём она), «Что написано раньше?».
+ * - **Рассказы Танаха** (`stories-<набор>` — дети, три лёгких вопроса к рассказу; `-plus` — взрослые, все пять): «Проверь
+ *   себя» к рассказам (public/stories/quiz, src/core/storyQuiz.ts).
  * Колоды недель показываются, когда неделя началась (`from`): вопросов к ещё не открытым отрывкам в игре нет.
  * Варианты — в постоянном перемешанном порядке (в данных верный — первый). Файлы `/quiz/<язык>/<id>.json` и список
  * `/quiz/index.json` пишет scripts/prerender.ts; сервер берёт колоду с сайта, не от ведущего.
@@ -21,11 +23,13 @@ import { allPassages, passageDate } from './hemshech';
 import { validDeck, type QuizDeck, type QuizQuestion } from './quizGame';
 import { JEWISH } from '../library/jewish';
 import { comparable, namesAuthor, programme, type LibBook } from './library';
+import { STORY_SETS, type StoryQuestion } from './storyQuiz';
+import { allStories, type StoriesIndex } from './stories';
 import { gematriaQuestions, kingQuestions, letterQuestions, wordQuestions, WORD_LEVELS } from './themeDecks';
 
 export type QuizLang = 'ru' | 'en' | 'de';
 export const QUIZ_LANGS: QuizLang[] = ['ru', 'en', 'de'];
-export type DeckKind = 'torah' | 'tanakh' | 'hs' | 'books' | 'words' | 'letters' | 'gematria' | 'kings';
+export type DeckKind = 'torah' | 'stories' | 'tanakh' | 'hs' | 'books' | 'words' | 'letters' | 'gematria' | 'kings';
 
 export interface DeckInfo {
   id: string;
@@ -109,10 +113,16 @@ const dm = (iso: string) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}`;
 /** воскресенье недели даты */
 const weekOf = (iso: string) => addDays(iso, -weekday(iso));
 
+/** «Рассказы Танаха» для колод: список на каждом языке и вопросы по номеру рассказа (читает scripts/story-data.ts) */
+export interface StoryData {
+  index: Record<QuizLang, StoriesIndex>;
+  quiz: Record<number, StoryQuestion[]>;
+}
+
 /**
  * Все колоды на всех языках. `tanakh` — «Вопросы к отрывку» по датам; `ui` — тексты интерфейса (заголовки колод).
  */
-export function buildDecks(tanakh: Record<string, DayQuiz>, ui: Record<QuizLang, Record<string, unknown>>): { index: DeckInfo[]; decks: Record<QuizLang, QuizDeck[]> } {
+export function buildDecks(tanakh: Record<string, DayQuiz>, ui: Record<QuizLang, Record<string, unknown>>, stories?: StoryData): { index: DeckInfo[]; decks: Record<QuizLang, QuizDeck[]> } {
   const decks: Record<QuizLang, QuizDeck[]> = { ru: [], en: [], de: [] };
   const index: DeckInfo[] = [];
   const s = (lang: QuizLang, k: string) => String(ui[lang][k]);
@@ -138,6 +148,21 @@ export function buildDecks(tanakh: Record<string, DayQuiz>, ui: Record<QuizLang,
         ),
     );
   }
+
+  if (stories)
+    for (const plus of [false, true])
+      for (const [set, nums] of STORY_SETS) {
+        const books = (lang: QuizLang) => nums.map((k) => stories.index[lang].books[k]);
+        add(
+          `stories-${set}${plus ? '-plus' : ''}`,
+          'stories',
+          (lang) => `${s(lang, 'stories.title')} · ${books(lang).map((b) => b.title).join(', ')}`,
+          (lang) =>
+            allStories({ books: books(lang) }).flatMap((m) =>
+              stories.quiz[m.n].flatMap((x, k) => (x.h && !plus ? [] : [shuffled(x.q[lang], x.o.map((o) => o[lang]), `story:${m.n}:${k}`, x.e[lang], undefined, `stories/${m.n}/${x.p}`)])),
+            ),
+        );
+      }
 
   const weeks = new Map<string, string[]>();
   for (const date of Object.keys(tanakh).sort()) weeks.set(weekOf(date), [...(weeks.get(weekOf(date)) ?? []), date]);

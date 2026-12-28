@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Какой пророк, по преданию, написал свиток Эйха?",
+   "en": "Which prophet, according to tradition, wrote the scroll of Eichah?",
+   "de": "Welcher Prophet schrieb nach der Überlieferung die Rolle Echa?"
+  },
+  "o": [
+   {
+    "ru": "Йирмеяґу",
+    "en": "Jeremiah",
+    "de": "Jirmejahu"
+   },
+   {
+    "ru": "Йешаяґу",
+    "en": "Isaiah",
+    "de": "Jeschajahu"
+   },
+   {
+    "ru": "Йехезкель",
+    "en": "Ezekiel",
+    "de": "Jecheskel"
+   },
+   {
+    "ru": "Малахи",
+    "en": "Malachi",
+    "de": "Maleachi"
+   }
+  ],
+  "e": {
+   "ru": "Он много лет предупреждал народ, а после разрушения Первого Храма плакал вместе со всеми.",
+   "en": "He warned the people for many years, and after the First Temple was destroyed he wept together with everyone.",
+   "de": "Er warnte das Volk viele Jahre lang, und nach der Zerstörung des Ersten Tempels weinte er mit allen."
+  }
+ },
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "Почему, по словам мудрецов, главы свитка Эйха построены по алфавиту?",
+   "en": "Why, according to our Sages, are chapters of Eichah arranged by the alphabet?",
+   "de": "Warum folgen Kapitel der Rolle Echa nach den Worten unserer Weisen dem Alphabet?"
+  },
+  "o": [
+   {
+    "ru": "Народ нарушил Тору от алеф до тав",
+    "en": "The people broke the Torah from alef to tav",
+    "de": "Das Volk hatte die Tora von Alef bis Taw übertreten"
+   },
+   {
+    "ru": "По этому свитку дети учились читать",
+    "en": "Children used this scroll to learn to read",
+    "de": "Mit dieser Rolle lernten Kinder lesen"
+   },
+   {
+    "ru": "Так записали имена всех пленных",
+    "en": "That is how the names of all the captives were listed",
+    "de": "So schrieb man die Namen aller Gefangenen auf"
+   },
+   {
+    "ru": "Так свиток было легче спрятать от врагов",
+    "en": "It made the scroll easier to hide from enemies",
+    "de": "So konnte man die Rolle leichter vor Feinden verstecken"
+   }
+  ],
+  "e": {
+   "ru": "А ещё порядок букв даёт боли форму — и она становится молитвой.",
+   "en": "And the order of the letters gives pain a shape, so that it becomes a prayer.",
+   "de": "Und die Ordnung der Buchstaben gibt dem Schmerz eine Form – so wird er zum Gebet."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Какой свиток заканчивают в синагоге словами «Верни нас, Г-споди, к Тебе — и мы вернёмся»?",
+   "en": "Which scroll is finished in the synagogue with the words “Bring us back to You, L-rd, and we will come back”?",
+   "de": "Welche Rolle beendet man in der Synagoge mit den Worten „Bring uns zurück zu Dir, Ewiger, und wir kehren um“?"
+  },
+  "o": [
+   {
+    "ru": "Свиток Эйха",
+    "en": "The scroll of Eichah",
+    "de": "Die Rolle Echa"
+   },
+   {
+    "ru": "Свиток Рут",
+    "en": "The scroll of Ruth",
+    "de": "Die Rolle Rut"
+   },
+   {
+    "ru": "Свиток Эстер",
+    "en": "The scroll of Esther",
+    "de": "Die Rolle Esther"
+   },
+   {
+    "ru": "Свиток Коґелет",
+    "en": "The scroll of Kohelet",
+    "de": "Die Rolle Kohelet"
+   }
+  ],
+  "e": {
+   "ru": "Этот стих повторяют вслух, чтобы не закончить чтение горькими словами.",
+   "en": "This verse is repeated out loud, so as not to end the reading on bitter words.",
+   "de": "Diesen Vers wiederholt man laut, damit die Lesung nicht mit bitteren Worten endet."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Чем заняты первые девять глав книги Диврей ґа-ямим?",
+   "en": "What fills the first nine chapters of Chronicles?",
+   "de": "Was steht in den ersten neun Kapiteln von Diwre HaJamim?"
+  },
+  "o": [
+   {
+    "ru": "Списками имён и родословными",
+    "en": "Lists of names and family trees",
+    "de": "Namenslisten und Stammbäume"
+   },
+   {
+    "ru": "Чертежами Храма и его сосудов",
+    "en": "Plans of the Holy Temple and its vessels",
+    "de": "Pläne des Tempels und seiner Geräte"
+   },
+   {
+    "ru": "Песнями Давида и левитов",
+    "en": "Songs of David and the Levites",
+    "de": "Lieder Davids und der Lewiten"
+   },
+   {
+    "ru": "Письмами персидских царей",
+    "en": "Letters of the kings of Persia",
+    "de": "Briefe der persischen Könige"
+   }
+  ],
+  "e": {
+   "ru": "Родословные идут от самого Адама: вернувшимся из изгнания было важно знать свои корни.",
+   "en": "The family trees go back to Adam himself: people coming back from exile needed to know their roots.",
+   "de": "Die Stammbäume beginnen bei Adam: Wer aus der Verbannung heimkehrte, musste seine Wurzeln kennen."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Что имел в виду Давид, когда сказал о дарах для Храма: «Из руки Твоей мы дали Тебе»?",
+   "en": "What did David mean when he said of the gifts for the Holy Temple, “Out of Your own hand we have given to You”?",
+   "de": "Was meinte David, als er über die Gaben für den Tempel sagte: „Aus Deiner Hand haben wir Dir gegeben“?"
+  },
+  "o": [
+   {
+    "ru": "Всё, что мы дарим, сначала дал нам Всевышний",
+    "en": "Whatever we give was first given to us by the Almighty",
+    "de": "Alles, was wir geben, hat uns zuerst der Allmächtige gegeben"
+   },
+   {
+    "ru": "Всё золото для Храма нашли в земле у Йерушалаима",
+    "en": "All the gold for the Temple was found in the ground near Jerusalem",
+    "de": "Alles Gold für den Tempel fand man in der Erde bei Jeruschalajim"
+   },
+   {
+    "ru": "Каждый получит свой дар назад, когда Храм построят",
+    "en": "Everyone will get his gift back when the Temple is built",
+    "de": "Jeder bekommt seine Gabe zurück, wenn der Tempel steht"
+   },
+   {
+    "ru": "Народ обязан отдавать золото, потому что так велел царь",
+    "en": "The people must give their gold because the king ordered it",
+    "de": "Das Volk muss sein Gold geben, weil der König es befohlen hat"
+   }
+  ],
+  "e": {
+   "ru": "Когда помнишь об этом, быть щедрым легче: ты передаёшь дальше то, что получил.",
+   "en": "When you remember this, it is easier to be generous: you are passing on what you were given.",
+   "de": "Wer daran denkt, ist leichter großzügig: Er gibt weiter, was er selbst bekommen hat."
+  }
+ }
+]

@@ -1,5 +1,5 @@
 import { localToday } from '../core/tanakh';
-import { STORIES_START, allStories, isRead, nextStory, storyDay, storyOn, useStories, useStoriesDone } from '../core/stories';
+import { STORIES_START, allStories, isRead, nextStory, storyArt, storyDay, storyOn, useStories, useStoriesDone } from '../core/stories';
 import { Fragment, Suspense, lazy, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { isAdmin } from '../admin/github';
 import { useI18n } from '../i18n';
@@ -942,7 +942,7 @@ function StoryTile() {
   const next = today ? day : x ? nextStory(all, done) : undefined;
   return (
     <a className="k-tile t-gold" href={next ? `#/stories/${next.n}` : '#/stories'}>
-      <Cover he="סִפּוּרֵי תַּנַ״ךְ" />
+      {next ? <img className="k-cover" src={storyArt(next.n)} alt="" width={800} height={450} /> : <Cover he="סִפּוּרֵי תַּנַ״ךְ" />}
       <span className="k-tile-body">
         <span className="k-tile-k">{t(today ? 'stories.dayTitle' : 'stories.title')}</span>
         <span className="k-tile-title">{next?.t ?? t('stories.tile')}</span>

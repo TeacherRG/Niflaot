@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Как, по словам Йешаяґу, назовут Дом Всевышнего?",
+   "en": "What, in Isaiah’s words, will the House of the Almighty be called?",
+   "de": "Wie wird das Haus des Allmächtigen nach Jeschajahus Worten genannt?"
+  },
+  "o": [
+   {
+    "ru": "Дом молитвы для всех народов",
+    "en": "A house of prayer for all nations",
+    "de": "Ein Haus des Gebets für alle Völker"
+   },
+   {
+    "ru": "Дом совета для всех царей",
+    "en": "A house of counsel for all kings",
+    "de": "Ein Haus des Rates für alle Könige"
+   },
+   {
+    "ru": "Дом отдыха для всех странников",
+    "en": "A house of rest for all travelers",
+    "de": "Ein Haus der Ruhe für alle Wanderer"
+   },
+   {
+    "ru": "Дом песни для всех левитов",
+    "en": "A house of song for all the Levites",
+    "de": "Ein Haus des Liedes für alle Lewiten"
+   }
+  ],
+  "e": {
+   "ru": "Туда придут и чужеземцы, присоединившиеся к Г-споду.",
+   "en": "Foreigners who have joined the L-rd will come there, too.",
+   "de": "Dorthin kommen auch die Fremden, die sich dem Ewigen anschließen."
+  }
+ },
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "Кого Всевышний обещает привести на святую гору, по словам Йешаяґу?",
+   "en": "Whom does the Almighty promise to bring to His holy mountain, in Isaiah’s words?",
+   "de": "Wen will der Allmächtige nach Jeschajahus Worten zu Seinem heiligen Berg bringen?"
+  },
+  "o": [
+   {
+    "ru": "Чужеземцев, хранящих субботу и завет",
+    "en": "Foreigners who keep Shabbat and the covenant",
+    "de": "Fremde, die den Schabbat und den Bund halten"
+   },
+   {
+    "ru": "Богачей, подаривших Храму золото",
+    "en": "Rich men who gave gold to the Temple",
+    "de": "Reiche, die dem Tempel Gold geschenkt haben"
+   },
+   {
+    "ru": "Воинов, взявших больше всех городов",
+    "en": "Warriors who captured the most cities",
+    "de": "Krieger, die die meisten Städte erobert haben"
+   },
+   {
+    "ru": "Царей, у которых самый знатный род",
+    "en": "Kings from the noblest families",
+    "de": "Könige aus den vornehmsten Familien"
+   }
+  ],
+  "e": {
+   "ru": "Важны не происхождение и не богатство, а верность.",
+   "en": "What counts is not family or wealth, but faithfulness.",
+   "de": "Es zählen nicht Herkunft und Reichtum, sondern die Treue."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "В какой песне мы каждую пятницу поём «Восстань, светись, ибо пришёл свет твой»?",
+   "en": "In which song do we sing “Arise, shine, for your light has come” every Friday evening?",
+   "de": "In welchem Lied singen wir jeden Freitagabend „Steh auf, leuchte, denn dein Licht ist gekommen“?"
+  },
+  "o": [
+   {
+    "ru": "«Леха доди»",
+    "en": "Lecha Dodi",
+    "de": "„Lecha Dodi“"
+   },
+   {
+    "ru": "«Маоз цур»",
+    "en": "Maoz Tzur",
+    "de": "„Maos Zur“"
+   },
+   {
+    "ru": "«Адон олам»",
+    "en": "Adon Olam",
+    "de": "„Adon Olam“"
+   },
+   {
+    "ru": "«Дайену»",
+    "en": "Dayenu",
+    "de": "„Dajenu“"
+   }
+  ],
+  "e": {
+   "ru": "Эти слова Йешаяґу звучат, когда мы встречаем субботу.",
+   "en": "These words of Isaiah are heard as we welcome Shabbat.",
+   "de": "Diese Worte Jeschajahus erklingen, wenn wir den Schabbat empfangen."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Что должны делать стражи на стенах Йерушалаима, по словам Йешаяґу?",
+   "en": "What must the watchmen on the walls of Jerusalem do, in Isaiah’s words?",
+   "de": "Was sollen die Wächter auf den Mauern von Jeruschalajim nach Jeschajahus Worten tun?"
+  },
+  "o": [
+   {
+    "ru": "День и ночь молиться о городе",
+    "en": "Pray for the city day and night",
+    "de": "Tag und Nacht für die Stadt beten"
+   },
+   {
+    "ru": "Каждый вечер запирать ворота",
+    "en": "Lock the gates every evening",
+    "de": "Jeden Abend die Tore zuschließen"
+   },
+   {
+    "ru": "Пересчитывать всех, кто вошёл",
+    "en": "Count everyone who comes in",
+    "de": "Alle zählen, die hereinkommen"
+   },
+   {
+    "ru": "Молча смотреть на дорогу",
+    "en": "Watch the road in silence",
+    "de": "Schweigend auf die Straße schauen"
+   }
+  ],
+  "e": {
+   "ru": "«Не давайте Ему покоя»: молиться настойчиво — не дерзость.",
+   "en": "“Give Him no rest”: to pray and not give up is not rude.",
+   "de": "„Lasst Ihm keine Ruhe“: Hartnäckig zu beten ist keine Frechheit."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "С чем народ сравнивает себя в молитве, где Всевышний — Гончар?",
+   "en": "What do the people compare themselves to in the prayer that calls the Almighty the Potter?",
+   "de": "Womit vergleicht sich das Volk im Gebet, in dem der Allmächtige der Töpfer ist?"
+  },
+  "o": [
+   {
+    "ru": "С глиной",
+    "en": "Clay",
+    "de": "Mit Ton"
+   },
+   {
+    "ru": "С серебром",
+    "en": "Silver",
+    "de": "Mit Silber"
+   },
+   {
+    "ru": "С песком",
+    "en": "Sand",
+    "de": "Mit Sand"
+   },
+   {
+    "ru": "С воском",
+    "en": "Wax",
+    "de": "Mit Wachs"
+   }
+  ],
+  "e": {
+   "ru": "Глину можно вылепить заново — в этом и надежда.",
+   "en": "Clay can be shaped all over again — and that is the hope.",
+   "de": "Ton kann man neu formen – und genau das ist die Hoffnung."
+  }
+ }
+]

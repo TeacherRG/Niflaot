@@ -1,0 +1,179 @@
+[
+ {
+  "p": 2,
+  "q": {
+   "ru": "О чём пророк Натан рассказал царю Давиду притчу?",
+   "en": "What was the parable that the prophet Nathan told King David about?",
+   "de": "Wovon handelte das Gleichnis, das der Prophet Natan König David erzählte?"
+  },
+  "o": [
+   {
+    "ru": "О богаче, взявшем овечку бедняка",
+    "en": "A rich man who took a poor man’s lamb",
+    "de": "Von einem Reichen, der das Schaf eines Armen nahm"
+   },
+   {
+    "ru": "О пастухе, потерявшем своё стадо",
+    "en": "A shepherd who lost his whole flock",
+    "de": "Von einem Hirten, der seine Herde verlor"
+   },
+   {
+    "ru": "О бедняке, нашедшем клад в поле",
+    "en": "A poor man who found treasure in a field",
+    "de": "Von einem Armen, der im Feld einen Schatz fand"
+   },
+   {
+    "ru": "О волке, напавшем на овец ночью",
+    "en": "A wolf that attacked the sheep at night",
+    "de": "Von einem Wolf, der nachts die Schafe überfiel"
+   }
+  ],
+  "e": {
+   "ru": "У бедняка была одна-единственная овечка, и она была ему как дочь.",
+   "en": "The poor man had only one little lamb, and it was like a daughter to him.",
+   "de": "Der Arme hatte nur ein einziges Schäfchen, und es war für ihn wie eine Tochter."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Кто сказал царю Давиду: «Ты — тот человек!»?",
+   "en": "Who said to King David, “You are that man!”?",
+   "de": "Wer sagte zu König David: „Du bist dieser Mann!“?"
+  },
+  "o": [
+   {
+    "ru": "Пророк Натан",
+    "en": "The prophet Nathan",
+    "de": "Der Prophet Natan"
+   },
+   {
+    "ru": "Пророк Шмуэль",
+    "en": "The prophet Samuel",
+    "de": "Der Prophet Schmuel"
+   },
+   {
+    "ru": "Коэн Цадок",
+    "en": "Zadok the Kohen",
+    "de": "Der Kohen Zadok"
+   },
+   {
+    "ru": "Военачальник Йоав",
+    "en": "Joab the commander",
+    "de": "Der Heerführer Joaw"
+   }
+  ],
+  "e": {
+   "ru": "Натан сначала рассказал притчу — и царь сам рассудил дело, не зная, что оно о нём.",
+   "en": "First Nathan told a parable, and the king judged the case himself, not knowing it was about him.",
+   "de": "Natan erzählte zuerst ein Gleichnis, und der König fällte selbst das Urteil, ohne zu wissen, dass es um ihn ging."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Сколько, по решению Давида, должен был заплатить за овечку богач из притчи Натана?",
+   "en": "How much, by David’s ruling, was the rich man in Nathan’s parable to pay for the lamb?",
+   "de": "Wie viel sollte der Reiche aus Natans Gleichnis nach Davids Urteil für das Schaf bezahlen?"
+  },
+  "o": [
+   {
+    "ru": "Вчетверо больше её цены",
+    "en": "Four times its price",
+    "de": "Das Vierfache seines Preises"
+   },
+   {
+    "ru": "Вдвое больше её цены",
+    "en": "Twice its price",
+    "de": "Das Doppelte seines Preises"
+   },
+   {
+    "ru": "Втрое больше её цены",
+    "en": "Three times its price",
+    "de": "Das Dreifache seines Preises"
+   },
+   {
+    "ru": "Вдесятеро больше её цены",
+    "en": "Ten times its price",
+    "de": "Das Zehnfache seines Preises"
+   }
+  ],
+  "e": {
+   "ru": "Царь судил строго: чужую несправедливость мы видим зорко, а свою — с трудом.",
+   "en": "The king judged strictly: we have sharp eyes for the wrong others do, but we hardly see our own.",
+   "de": "Der König urteilte streng: Das Unrecht anderer sehen wir scharf, das eigene nur schwer."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Что ответил Давид пророку Натану, когда тот обличил его?",
+   "en": "What did David answer when the prophet Nathan confronted him?",
+   "de": "Was antwortete David, als der Prophet Natan ihn zur Rede stellte?"
+  },
+  "o": [
+   {
+    "ru": "«Согрешил я перед Г-сподом»",
+    "en": "“I have sinned before the L-rd”",
+    "de": "„Ich habe vor dem Ewigen gesündigt“"
+   },
+   {
+    "ru": "«По закону я поступил верно»",
+    "en": "“By the law I did what was right”",
+    "de": "„Nach dem Gesetz habe ich recht gehandelt“"
+   },
+   {
+    "ru": "«Уходи и больше не приходи»",
+    "en": "“Go away and do not come back”",
+    "de": "„Geh fort und komm nie wieder“"
+   },
+   {
+    "ru": "«Царя не судит никто на земле»",
+    "en": "“No one on earth judges a king”",
+    "de": "„Niemand auf der Erde richtet einen König“"
+   }
+  ],
+  "e": {
+   "ru": "Два слова на святом языке, без «но» и без оправданий, — и Натан сразу сказал ему о прощении.",
+   "en": "Two Hebrew words, without a “but” and without excuses — and Nathan told him at once that he was forgiven.",
+   "de": "Zwei hebräische Worte, ohne „aber“ und ohne Ausreden – und Natan sagte ihm sofort, dass ihm vergeben ist."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Какой сын родился у Давида и Бат-Шевы и построил потом Храм?",
+   "en": "Which son was born to David and Bathsheba and later built the Holy Temple?",
+   "de": "Welcher Sohn von David und Batschewa baute später den Tempel?"
+  },
+  "o": [
+   {
+    "ru": "Шломо",
+    "en": "Solomon",
+    "de": "Schlomo"
+   },
+   {
+    "ru": "Авшалом",
+    "en": "Absalom",
+    "de": "Awschalom"
+   },
+   {
+    "ru": "Адония",
+    "en": "Adonijah",
+    "de": "Adonijahu"
+   },
+   {
+    "ru": "Амнон",
+    "en": "Amnon",
+    "de": "Amnon"
+   }
+  ],
+  "e": {
+   "ru": "О нём сказано: «и Г-сподь возлюбил его».",
+   "en": "It is said of him: “and the L-rd loved him.”",
+   "de": "Über ihn steht geschrieben: „Und der Ewige liebte ihn.“"
+  }
+ }
+]

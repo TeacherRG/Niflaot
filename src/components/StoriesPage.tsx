@@ -9,12 +9,13 @@ import { Icon } from './ui';
 import { AddCourse } from './AddCourse';
 import { ChainInvite } from './ChainInvite';
 import { ListenBar } from './ListenBar';
+import { StoryQuiz } from './StoryQuiz';
 import { partStart, storyKey, storyNarration, storySlug } from '../core/storyNarration';
 import { civilDate, jewishDate } from '../core/hebrewDate';
 import { localToday } from '../core/tanakh';
 import { setOtherPage } from '../core/assistant';
-import { STORIES_START, allStories, isRead, loadStory, nextStory, stepDay, storyLang, storyDay, storyOn, useStories, useStoriesDone, type StoriesIndex, type Story, type StoryBook, type StoryMeta } from '../core/stories';
-import { hasBook, lessonLabel, lessonVerse, storyLessons, storyPsalms } from '../core/storyLessons';
+import { STORIES_START, allStories, isRead, loadStory, loadStoryAlts, nextStory, stepDay, storyArt, storyLang, storyDay, storyOn, useStories, useStoriesDone, type StoriesIndex, type Story, type StoryBook, type StoryMeta } from '../core/stories';
+import { hasBook, lessonLabel, lessonVerse, storyLessons, storyPlace, storyPsalms } from '../core/storyLessons';
 import { CYCLE, readingPlan } from '../core/tanakh';
 import { useCourses } from '../core/courses';
 import { useMode } from '../core/mode';
@@ -74,6 +75,7 @@ function DayStory({ x }: { x: StoriesIndex }) {
         {step(next, 'next')}
       </nav>
       <section className="sto-next" aria-labelledby="sto-next">
+        <img className="sto-art" src={storyArt(s.n)} alt="" width={800} height={450} />
         <p className="sto-k">
           {t('stories.dayTitle')} · {x.books.find((b) => b.stories.includes(s))?.title} · {t('stories.min', { n: s.m })}
         </p>
@@ -102,7 +104,7 @@ function DayStory({ x }: { x: StoriesIndex }) {
  * строками, рассказы книги — под ▾ (раскрыта та, где рассказ дня).
  */
 function StoriesList({ x }: { x: StoriesIndex }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [done] = useStoriesDone();
   const all = allStories(x);
   const now = storyOn(all, storyDay(localToday()));
@@ -119,9 +121,13 @@ function StoriesList({ x }: { x: StoriesIndex }) {
           {b.stories.map((s) => (
             <li key={s.n}>
               <a href={`#/stories/${s.n}`}>
-                <span className={`sto-n${isRead(done, s.n) ? ' done' : ''}`}>{isRead(done, s.n) ? <Icon name="check" size={16} /> : all.indexOf(s) + 1}</span>
+                <span className="sto-th">
+                  <img src={storyArt(s.n)} alt="" width={80} height={45} loading="lazy" />
+                  <span className={`sto-n${isRead(done, s.n) ? ' done' : ''}`}>{isRead(done, s.n) ? <Icon name="check" size={14} /> : all.indexOf(s) + 1}</span>
+                </span>
                 <span className="sto-t">
                   {s.t}
+                  <span className="sto-where">{storyPlace(s, storyLang(locale))}</span>
                   {isRead(done, s.n) && <span className="sr-only"> · {t('stories.read')}</span>}
                 </span>
                 <small>{t('stories.min', { n: s.m })}</small>
@@ -238,6 +244,7 @@ function StoryView({ n, x, page }: { n: number; x: StoriesIndex; page: number })
   const lang = storyLang(locale);
   const [s, setS] = useState<Story | null | undefined>(undefined);
   const [done, mark] = useStoriesDone();
+  const [alt, setAlt] = useState('');
   const all = allStories(x);
   const k = all.findIndex((m) => m.n === n);
   const meta = all[k];
@@ -250,6 +257,13 @@ function StoryView({ n, x, page }: { n: number; x: StoriesIndex; page: number })
     return () => {
       live = false;
       removeEventListener('online', load);
+    };
+  }, [n, lang]);
+  useEffect(() => {
+    let live = true;
+    loadStoryAlts().then((a) => live && setAlt(a?.[n]?.[lang] ?? ''));
+    return () => {
+      live = false;
     };
   }, [n, lang]);
   useEffect(() => {
@@ -343,8 +357,15 @@ function StoryView({ n, x, page }: { n: number; x: StoriesIndex; page: number })
         <p className="sto-k">
           {book?.title} · {t('stories.nOf', { n: k + 1, total: all.length })} · {t('stories.min', { n: meta.m })}
         </p>
+        <img className="sto-art" src={storyArt(n)} alt={alt} width={800} height={450} />
         <h1>{meta.t}</h1>
-        <Ornament />
+        {/* какой отрывок Невиим или Ктувим рассказан, и ссылка на сам текст Танаха у нас на сайте */}
+        <p className="sto-place">
+          {t('stories.tells')}: <bdi>{storyPlace(meta, lang)}</bdi>
+        </p>
+        <a className="btn ghost sto-tanakh no-print" href={`#/verse/${first[0]}-${first[1]}-${first[2]}`}>
+          <Icon name="book" size={18} /> {t('stories.open')} →
+        </a>
         <p className="sto-intro" data-read={storyKey(0)}>
           {s.intro}
         </p>
@@ -399,6 +420,7 @@ function StoryView({ n, x, page }: { n: number; x: StoriesIndex; page: number })
           <h2 data-read={storyKey(ask)}>{t('stories.think')}</h2>
           <p data-read={storyKey(ask + 1)}>{s.question}</p>
         </section>
+        <StoryQuiz n={n} book={x.books.findIndex((b) => b.stories.includes(meta))} lang={lang} />
         <div className={`tk-done no-print${on ? ' on' : ''}`}>
           <label>
             <input type="checkbox" checked={on} onChange={(e) => mark(n, e.target.checked)} />

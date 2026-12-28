@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Какое колено первым пошло на войну с ханаанеями после смерти Йеґошуа?",
+   "en": "Which tribe was the first to go to war against the Canaanites after Joshua’s death?",
+   "de": "Welcher Stamm zog nach Jehoschuas Tod als erster gegen die Kenaaniter in den Krieg?"
+  },
+  "o": [
+   {
+    "ru": "Колено Йеґуды",
+    "en": "The tribe of Judah",
+    "de": "Der Stamm Jehuda"
+   },
+   {
+    "ru": "Колено Реувена",
+    "en": "The tribe of Reuben",
+    "de": "Der Stamm Reuwen"
+   },
+   {
+    "ru": "Колено Дана",
+    "en": "The tribe of Dan",
+    "de": "Der Stamm Dan"
+   },
+   {
+    "ru": "Колено Ашера",
+    "en": "The tribe of Asher",
+    "de": "Der Stamm Ascher"
+   }
+  ],
+  "e": {
+   "ru": "Йеґуда позвал с собой колено Шимона: «Пойдём со мною, и я пойду с тобою».",
+   "en": "Judah invited the tribe of Shimon along: “Come with me, and I will go with you.”",
+   "de": "Jehuda rief den Stamm Schimon dazu: „Zieh mit mir, dann gehe auch ich mit dir.“"
+  }
+ },
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "О чём попросила Калева его дочь Ахса, получив от него землю?",
+   "en": "What did Caleb’s daughter Achsah ask him for after he had given her land?",
+   "de": "Worum bat Kalews Tochter Achsa ihren Vater, nachdem er ihr Land gegeben hatte?"
+  },
+  "o": [
+   {
+    "ru": "Об источниках воды",
+    "en": "Springs of water",
+    "de": "Um Wasserquellen"
+   },
+   {
+    "ru": "О стаде белых коз",
+    "en": "A flock of white goats",
+    "de": "Um eine Herde weißer Ziegen"
+   },
+   {
+    "ru": "О доме в Хевроне",
+    "en": "A house in Hebron",
+    "de": "Um ein Haus in Chewron"
+   },
+   {
+    "ru": "О золотых серьгах",
+    "en": "Gold earrings",
+    "de": "Um goldene Ohrringe"
+   }
+  ],
+  "e": {
+   "ru": "Мужем Ахсы стал Отниэль: он взял город Двир, а потом был первым судьёй Израиля.",
+   "en": "Achsah’s husband was Othniel, who captured the city of Debir and later became Israel’s first judge.",
+   "de": "Achsas Mann wurde Otniel: Er eroberte die Stadt Dwir und war später Israels erster Richter."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Почему одно место в Земле Израиля назвали Бохим — «Плачущие»?",
+   "en": "Why was a place in the Land of Israel named Bochim, “Weepers”?",
+   "de": "Warum nannte man einen Ort im Land Israel Bochim, „die Weinenden“?"
+  },
+  "o": [
+   {
+    "ru": "Народ заплакал, услышав упрёк",
+    "en": "The people wept when they heard a rebuke",
+    "de": "Das Volk weinte, als es einen Vorwurf hörte"
+   },
+   {
+    "ru": "Там круглый год шёл сильный дождь",
+    "en": "Heavy rain fell there all year round",
+    "de": "Dort regnete es das ganze Jahr über stark"
+   },
+   {
+    "ru": "Там народ прощался с Моше",
+    "en": "The people said goodbye to Moshe there",
+    "de": "Dort nahm das Volk von Mosche Abschied"
+   },
+   {
+    "ru": "Там росли плакучие ивы",
+    "en": "Weeping willows grew there",
+    "de": "Dort wuchsen Trauerweiden"
+   }
+  ],
+  "e": {
+   "ru": "Посланник Г-спода упрекнул Израиль: «Вы не послушали голоса Моего».",
+   "en": "A messenger of the L-rd rebuked Israel: “You did not listen to My voice.”",
+   "de": "Ein Bote des Ewigen warf Israel vor: „Ihr habt nicht auf Mich gehört.“"
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Кем были шофтим — судьи, о которых рассказывает Книга Шофтим?",
+   "en": "Who were the shoftim, the judges of the Book of Shoftim?",
+   "de": "Wer waren die Schoftim, die Richter, von denen das Buch Schoftim erzählt?"
+  },
+  "o": [
+   {
+    "ru": "Вождями, которые спасали народ от врагов",
+    "en": "Leaders who saved the people from its enemies",
+    "de": "Anführer, die das Volk vor Feinden retteten"
+   },
+   {
+    "ru": "Царями, которые передавали трон сыновьям",
+    "en": "Kings who passed the throne on to their sons",
+    "de": "Könige, die den Thron an ihre Söhne weitergaben"
+   },
+   {
+    "ru": "Строителями Первого Храма",
+    "en": "The builders of the First Temple",
+    "de": "Die Erbauer des Ersten Tempels"
+   },
+   {
+    "ru": "Послами царей Ханаана",
+    "en": "Envoys of the kings of Canaan",
+    "de": "Gesandte der Könige von Kenaan"
+   }
+  ],
+  "e": {
+   "ru": "Всевышний поднимал их из самого народа, когда Израиль взывал к Нему.",
+   "en": "The Almighty raised them up from among the people when Israel cried out to Him.",
+   "de": "Der Allmächtige ließ sie aus dem Volk erstehen, wenn Israel zu Ihm schrie."
+  }
+ },
+ {
+  "p": 4,
+  "h": 1,
+  "q": {
+   "ru": "Зачем, по словам Книги Шофтим, Г-сподь оставил в стране народы, не изгнанные при Йеґошуа?",
+   "en": "Why, says the Book of Shoftim, did the L-rd leave in the land nations not driven out in Joshua’s time?",
+   "de": "Wozu ließ der Ewige, wie das Buch Schoftim sagt, Völker im Land, die unter Jehoschua nicht vertrieben wurden?"
+  },
+  "o": [
+   {
+    "ru": "Чтобы испытать Израиль",
+    "en": "To test Israel",
+    "de": "Um Israel zu prüfen"
+   },
+   {
+    "ru": "Чтобы они построили Храм",
+    "en": "So that they would build the Holy Temple",
+    "de": "Damit sie den Tempel bauen"
+   },
+   {
+    "ru": "Чтобы у Израиля был царь",
+    "en": "So that Israel would have a king",
+    "de": "Damit Israel einen König bekommt"
+   },
+   {
+    "ru": "Чтобы они охраняли границы",
+    "en": "So that they would guard the borders",
+    "de": "Damit sie die Grenzen bewachen"
+   }
+  ],
+  "e": {
+   "ru": "Испытание показывало, будут ли дети держаться пути Г-сподня, как держались отцы.",
+   "en": "The test showed whether the children would keep to the L-rd’s way as their fathers had.",
+   "de": "Die Prüfung zeigte, ob die Kinder auf dem Weg des Ewigen bleiben wie ihre Väter."
+  }
+ }
+]

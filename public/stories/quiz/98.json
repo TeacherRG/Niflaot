@@ -1,0 +1,179 @@
+[
+ {
+  "p": 2,
+  "q": {
+   "ru": "Что, по словам Мишлей, отвращает гнев?",
+   "en": "What turns away anger, according to Mishlei?",
+   "de": "Was wendet laut Mischle den Zorn ab?"
+  },
+  "o": [
+   {
+    "ru": "Мягкий ответ",
+    "en": "A gentle answer",
+    "de": "Eine sanfte Antwort"
+   },
+   {
+    "ru": "Громкий крик",
+    "en": "A loud shout",
+    "de": "Ein lauter Schrei"
+   },
+   {
+    "ru": "Долгий спор",
+    "en": "A long argument",
+    "de": "Ein langer Streit"
+   },
+   {
+    "ru": "Острая шутка",
+    "en": "A sharp joke",
+    "de": "Ein scharfer Witz"
+   }
+  ],
+  "e": {
+   "ru": "«…а обидное слово возбуждает ярость»: в любой ссоре можно ответить тихо.",
+   "en": "“…but a hurtful word stirs up rage.” In any quarrel there is a chance to answer quietly.",
+   "de": "„… doch ein kränkendes Wort entfacht die Wut“: In jedem Streit kann man leise antworten."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Чему учат слова Мишлей «Без дров огонь гаснет»?",
+   "en": "What do the words of Mishlei “Without wood a fire goes out” teach us?",
+   "de": "Was lehren uns die Worte aus Mischle „Ohne Holz erlischt das Feuer“?"
+  },
+  "o": [
+   {
+    "ru": "Без сплетен ссора утихает",
+    "en": "Without gossip a quarrel dies down",
+    "de": "Ohne Klatsch kommt ein Streit zur Ruhe"
+   },
+   {
+    "ru": "Без работы дом беднеет",
+    "en": "Without work a home grows poor",
+    "de": "Ohne Arbeit wird ein Haus arm"
+   },
+   {
+    "ru": "Без учёбы ум слабеет",
+    "en": "Without study the mind grows weak",
+    "de": "Ohne Lernen wird der Verstand schwach"
+   },
+   {
+    "ru": "Без друзей радость проходит",
+    "en": "Without friends joy passes away",
+    "de": "Ohne Freunde vergeht jede Freude"
+   }
+  ],
+  "e": {
+   "ru": "Ссора живёт ровно столько, сколько в неё подбрасывают слов.",
+   "en": "A quarrel lives exactly as long as people keep tossing words into it.",
+   "de": "Ein Streit lebt genau so lange, wie man Worte nachlegt."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Каким зверем отговаривается ленивец в Мишлей, чтобы не выходить из дома?",
+   "en": "Which animal is the lazy man’s excuse in Mishlei for not going out?",
+   "de": "Welches Tier ist in Mischle die Ausrede des Faulen, um nicht hinauszugehen?"
+  },
+  "o": [
+   {
+    "ru": "Львом",
+    "en": "A lion",
+    "de": "Ein Löwe"
+   },
+   {
+    "ru": "Медведем",
+    "en": "A bear",
+    "de": "Ein Bär"
+   },
+   {
+    "ru": "Волком",
+    "en": "A wolf",
+    "de": "Ein Wolf"
+   },
+   {
+    "ru": "Леопардом",
+    "en": "A leopard",
+    "de": "Ein Leopard"
+   }
+  ],
+  "e": {
+   "ru": "«Лев на дороге! Лев на площадях!» — отговорка у ленивца всегда найдётся.",
+   "en": "“There’s a lion on the road! A lion in the squares!” A lazy man always finds an excuse.",
+   "de": "„Ein Löwe ist auf dem Weg, ein Löwe auf den Plätzen!“ Der Faule findet immer eine Ausrede."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "О чём, по словам мудрецов, человека спрашивают на небесном суде прежде всего?",
+   "en": "What, according to our Sages, is a person asked first of all in the heavenly court?",
+   "de": "Wonach wird der Mensch laut unseren Weisen vor dem himmlischen Gericht zuerst gefragt?"
+  },
+  "o": [
+   {
+    "ru": "Честно ли он вёл свои дела",
+    "en": "Whether he was honest in business",
+    "de": "Ob er in Geschäften ehrlich war"
+   },
+   {
+    "ru": "Много ли он нажил добра",
+    "en": "Whether he gathered great wealth",
+    "de": "Ob er großen Reichtum gesammelt hat"
+   },
+   {
+    "ru": "Знатными ли были его предки",
+    "en": "Whether his ancestors were important",
+    "de": "Ob seine Vorfahren vornehm waren"
+   },
+   {
+    "ru": "Далеко ли он путешествовал",
+    "en": "Whether he traveled to far places",
+    "de": "Ob er weit in der Welt gereist ist"
+   }
+  ],
+  "e": {
+   "ru": "Мишлей говорит о том же: «Неверные весы — мерзость пред Г-сподом».",
+   "en": "Mishlei says the same: “False scales are hateful to the L-rd.”",
+   "de": "Dasselbe sagt Mischle: „Eine falsche Waage ist dem Ewigen ein Gräuel.“"
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Кто, по словам Мишлей, лучше завоевателя города?",
+   "en": "Who is better than the conqueror of a city, according to Mishlei?",
+   "de": "Wer ist laut Mischle besser als einer, der eine Stadt erobert?"
+  },
+  "o": [
+   {
+    "ru": "Тот, кто владеет собой",
+    "en": "One who rules over himself",
+    "de": "Wer sich selbst beherrscht"
+   },
+   {
+    "ru": "Тот, кто строит крепость",
+    "en": "One who builds a fortress",
+    "de": "Wer eine Festung baut"
+   },
+   {
+    "ru": "Тот, кто копит серебро",
+    "en": "One who saves up silver",
+    "de": "Wer viel Silber sammelt"
+   },
+   {
+    "ru": "Тот, кто любит спорить",
+    "en": "One who loves to argue",
+    "de": "Wer gern mit anderen streitet"
+   }
+  ],
+  "e": {
+   "ru": "Самая трудная победа — не над крепостью, а над собственным гневом.",
+   "en": "The hardest victory isn’t over a fortress, but over your own anger.",
+   "de": "Der schwerste Sieg ist nicht der über eine Festung, sondern der über den eigenen Zorn."
+  }
+ }
+]

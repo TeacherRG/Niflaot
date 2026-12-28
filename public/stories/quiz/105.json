@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Что случилось в Бейт-Лехеме, когда семья Элимелеха ушла в Моав?",
+   "en": "What was happening in Bethlehem when Elimelech’s family left for Moab?",
+   "de": "Was geschah in Bet-Lechem, als Elimelechs Familie nach Moaw zog?"
+  },
+  "o": [
+   {
+    "ru": "Голод",
+    "en": "A famine",
+    "de": "Eine Hungersnot"
+   },
+   {
+    "ru": "Война",
+    "en": "A war",
+    "de": "Ein Krieg"
+   },
+   {
+    "ru": "Пожар",
+    "en": "A fire",
+    "de": "Ein Brand"
+   },
+   {
+    "ru": "Наводнение",
+    "en": "A flood",
+    "de": "Eine Flut"
+   }
+  ],
+  "e": {
+   "ru": "По словам мудрецов, Элимелех был богат и ушёл, чтобы не кормить бедняков.",
+   "en": "Our Sages say that Elimelech was rich, and he left so that he wouldn’t have to feed the poor.",
+   "de": "Unsere Weisen sagen: Elimelech war reich und ging weg, um die Armen nicht ernähren zu müssen."
+  }
+ },
+ {
+  "p": 1,
+  "q": {
+   "ru": "Кто и кому сказал: «Народ твой — мой народ, и Б-г твой — мой Б-г»?",
+   "en": "Who said to whom: “Your people is my people, and your G-d is my G-d”?",
+   "de": "Wer sagte zu wem: „Dein Volk ist mein Volk, und dein G-tt ist mein G-tt“?"
+  },
+  "o": [
+   {
+    "ru": "Рут — своей свекрови Наоми",
+    "en": "Ruth to her mother-in-law, Naomi",
+    "de": "Rut zu ihrer Schwiegermutter Naomi"
+   },
+   {
+    "ru": "Орпа — своей свекрови Наоми",
+    "en": "Orpah to her mother-in-law, Naomi",
+    "de": "Orpa zu ihrer Schwiegermutter Naomi"
+   },
+   {
+    "ru": "Рут — старейшине Боазу",
+    "en": "Ruth to Boaz, the elder",
+    "de": "Rut zu Boas, dem Ältesten"
+   },
+   {
+    "ru": "Наоми — своему мужу Элимелеху",
+    "en": "Naomi to her husband, Elimelech",
+    "de": "Naomi zu ihrem Mann Elimelech"
+   }
+  ],
+  "e": {
+   "ru": "Орпа заплакала и вернулась домой, а Рут пошла с Наоми до конца.",
+   "en": "Orpah wept and went back home, but Ruth went with Naomi to the end.",
+   "de": "Orpa weinte und kehrte um, Rut aber ging mit Naomi bis zum Ende."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Зачем Боаз велел жнецам нарочно ронять колосья на поле?",
+   "en": "Why did Boaz tell the reapers to drop ears of grain in the field on purpose?",
+   "de": "Warum sollten die Erntearbeiter von Boas mit Absicht Ähren fallen lassen?"
+  },
+  "o": [
+   {
+    "ru": "Чтобы помочь Рут и не смутить её",
+    "en": "To help Ruth without embarrassing her",
+    "de": "Um Rut zu helfen, ohne sie zu beschämen"
+   },
+   {
+    "ru": "Чтобы проверить, честна ли Рут",
+    "en": "To find out whether Ruth was honest",
+    "de": "Um zu prüfen, ob Rut ehrlich ist"
+   },
+   {
+    "ru": "Чтобы жатва закончилась быстрее",
+    "en": "To finish the harvest sooner",
+    "de": "Damit die Ernte schneller fertig wird"
+   },
+   {
+    "ru": "Чтобы на поле прилетели птицы",
+    "en": "To bring birds to the field",
+    "de": "Damit Vögel auf das Feld kommen"
+   }
+  ],
+  "e": {
+   "ru": "Рут думала, что ей просто везёт: помощь сберегла её достоинство.",
+   "en": "Ruth thought she was just lucky: the help protected her dignity.",
+   "de": "Rut dachte, sie habe einfach Glück: So half er ihr und achtete ihre Würde."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Кем приходится Рут царю Давиду?",
+   "en": "How is Ruth related to King David?",
+   "de": "Wie ist Rut mit König David verwandt?"
+  },
+  "o": [
+   {
+    "ru": "Прабабушкой",
+    "en": "She is his great-grandmother",
+    "de": "Sie ist seine Urgroßmutter"
+   },
+   {
+    "ru": "Матерью",
+    "en": "She is his mother",
+    "de": "Sie ist seine Mutter"
+   },
+   {
+    "ru": "Сестрой",
+    "en": "She is his sister",
+    "de": "Sie ist seine Schwester"
+   },
+   {
+    "ru": "Женой",
+    "en": "She is his wife",
+    "de": "Sie ist seine Frau"
+   }
+  ],
+  "e": {
+   "ru": "Сын Рут и Боаза — Овед, сын Оведа — Ишай, а сын Ишая — Давид.",
+   "en": "Ruth and Boaz’s son was Obed, Obed’s son was Yishai, and Yishai’s son was David.",
+   "de": "Der Sohn von Rut und Boas war Owed, dessen Sohn war Jischai, und Jischais Sohn war David."
+  }
+ },
+ {
+  "p": 4,
+  "h": 1,
+  "q": {
+   "ru": "Почему свиток Рут читают именно в Шавуот?",
+   "en": "Why is the scroll of Ruth read on Shavuot?",
+   "de": "Warum liest man das Buch Rut gerade an Schawuot?"
+  },
+  "o": [
+   {
+    "ru": "Рут приняла Тору, как народ у горы Синай",
+    "en": "Ruth accepted the Torah, like the people at Mount Sinai",
+    "de": "Rut nahm die Tora an wie das Volk am Berg Sinai"
+   },
+   {
+    "ru": "Рут написала свой свиток на горе Синай",
+    "en": "Ruth wrote her scroll on Mount Sinai",
+    "de": "Rut schrieb ihr Buch auf dem Berg Sinai"
+   },
+   {
+    "ru": "Рут родилась в год дарования Торы",
+    "en": "Ruth was born in the very year when the Torah was given",
+    "de": "Rut wurde in dem Jahr geboren, als Israel die Tora bekam"
+   },
+   {
+    "ru": "Рут первой зажгла свечи в Шавуот",
+    "en": "Ruth was the first to light candles on Shavuot",
+    "de": "Rut zündete als Erste an Schawuot Kerzen an"
+   }
+  ],
+  "e": {
+   "ru": "Народ сказал: «Сделаем и услышим», а Рут: «Народ твой — мой народ». И жатва — как раз в эти дни.",
+   "en": "The people said “We will do and we will hear”, and Ruth said “Your people is my people”. And it is harvest time, too.",
+   "de": "Das Volk sagte: „Wir tun und wir hören“, und Rut: „Dein Volk ist mein Volk.“ Und es ist gerade Erntezeit."
+  }
+ }
+]

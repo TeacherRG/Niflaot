@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Кто из сыновей Давида поднял против него восстание и объявил себя царём в Хевроне?",
+   "en": "Which of David’s sons rose up against him and had himself declared king in Hebron?",
+   "de": "Welcher Sohn Davids machte einen Aufstand gegen ihn und ließ sich in Chewron zum König ausrufen?"
+  },
+  "o": [
+   {
+    "ru": "Авшалом",
+    "en": "Absalom",
+    "de": "Awschalom"
+   },
+   {
+    "ru": "Амнон",
+    "en": "Amnon",
+    "de": "Amnon"
+   },
+   {
+    "ru": "Адония",
+    "en": "Adonijah",
+    "de": "Adonijahu"
+   },
+   {
+    "ru": "Шломо",
+    "en": "Solomon",
+    "de": "Schlomo"
+   }
+  ],
+  "e": {
+   "ru": "К нему перешёл даже Ахитофель, мудрейший советник Давида.",
+   "en": "Even Ahithophel, David’s wisest adviser, went over to him.",
+   "de": "Sogar Achitofel, Davids klügster Ratgeber, lief zu ihm über."
+  }
+ },
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "Как Авшалом «крал сердца» людей Израиля?",
+   "en": "How did Absalom “steal the hearts” of the men of Israel?",
+   "de": "Wie „stahl“ Awschalom die Herzen der Menschen in Israel?"
+  },
+  "o": [
+   {
+    "ru": "Льстил тем, кто шёл на суд к царю",
+    "en": "He flattered those who came to the king for judgment",
+    "de": "Er schmeichelte allen, die zum König vor Gericht wollten"
+   },
+   {
+    "ru": "Раздавал бедным золото из казны",
+    "en": "He gave the poor gold from the treasury",
+    "de": "Er verteilte Gold aus der Schatzkammer an die Armen"
+   },
+   {
+    "ru": "Побеждал пелиштимлян в поединках",
+    "en": "He defeated the Philistines in single combat",
+    "de": "Er besiegte die Philister im Zweikampf"
+   },
+   {
+    "ru": "Пел на площадях песни своего отца",
+    "en": "He sang his father’s songs in the squares",
+    "de": "Er sang auf den Plätzen die Lieder seines Vaters"
+   }
+  ],
+  "e": {
+   "ru": "Он целовал каждого и вздыхал: «О, кто поставил бы меня судьёю в этой земле!»",
+   "en": "He kissed each one and sighed: “If only someone would make me judge in this land!”",
+   "de": "Er küsste jeden und seufzte: „Ach, würde man mich doch zum Richter in diesem Land machen!“"
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Почему Давид ушёл из Йерушалаима, когда узнал о восстании Авшалома?",
+   "en": "Why did David leave Jerusalem when he heard of Absalom’s revolt?",
+   "de": "Warum verließ David Jeruschalajim, als er von Awschaloms Aufstand hörte?"
+  },
+  "o": [
+   {
+    "ru": "Чтобы в городе не было битвы",
+    "en": "So that there would be no battle in the city",
+    "de": "Damit es in der Stadt keine Schlacht gab"
+   },
+   {
+    "ru": "Чтобы отдать престол Авшалому",
+    "en": "To hand the throne over to Absalom",
+    "de": "Um Awschalom den Thron zu überlassen"
+   },
+   {
+    "ru": "Чтобы увезти Ковчег в Хеврон",
+    "en": "To take the Ark away to Hebron",
+    "de": "Um die Lade nach Chewron zu bringen"
+   },
+   {
+    "ru": "Чтобы просить войско у Египта",
+    "en": "To ask Egypt for an army",
+    "de": "Um Ägypten um ein Heer zu bitten"
+   }
+  ],
+  "e": {
+   "ru": "Он боялся, что меч постигнет город, и ушёл — босиком и плача. А Ковчег велел вернуть.",
+   "en": "He feared the city would be struck by the sword, and he left, barefoot and weeping. The Ark he sent back.",
+   "de": "Er fürchtete, das Schwert könnte die Stadt treffen, und ging, barfuß und weinend. Die Lade schickte er zurück."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Что запуталось в ветвях дуба, когда Авшалом ехал под ним на муле?",
+   "en": "What got tangled in the oak’s branches when Absalom rode under it on a mule?",
+   "de": "Was verfing sich in den Zweigen der Eiche, als Awschalom auf dem Maultier darunter ritt?"
+  },
+  "o": [
+   {
+    "ru": "Его волосы",
+    "en": "His hair",
+    "de": "Seine Haare"
+   },
+   {
+    "ru": "Его плащ",
+    "en": "His cloak",
+    "de": "Sein Mantel"
+   },
+   {
+    "ru": "Его пояс",
+    "en": "His belt",
+    "de": "Sein Gürtel"
+   },
+   {
+    "ru": "Его щит",
+    "en": "His shield",
+    "de": "Sein Schild"
+   }
+  ],
+  "e": {
+   "ru": "Мудрецы говорят: он гордился своими волосами — и они стали его западнёй.",
+   "en": "Our Sages say: he was proud of his hair, and it became his trap.",
+   "de": "Unsere Weisen sagen: Er war stolz auf seine Haare, und sie wurden ihm zur Falle."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "О ком Давид сразу спросил гонца после битвы с войском Авшалома?",
+   "en": "Whom did David ask the messenger about first after the battle with Absalom’s army?",
+   "de": "Nach wem fragte David den Boten nach der Schlacht gegen Awschaloms Heer zuerst?"
+  },
+  "o": [
+   {
+    "ru": "О своём сыне Авшаломе",
+    "en": "About his son Absalom",
+    "de": "Nach seinem Sohn Awschalom"
+   },
+   {
+    "ru": "О военачальнике Йоаве",
+    "en": "About Joab the commander",
+    "de": "Nach dem Heerführer Joaw"
+   },
+   {
+    "ru": "О своём друге Хушае",
+    "en": "About his friend Hushai",
+    "de": "Nach seinem Freund Chuschai"
+   },
+   {
+    "ru": "О советнике Ахитофеле",
+    "en": "About the adviser Ahithophel",
+    "de": "Nach dem Ratgeber Achitofel"
+   }
+  ],
+  "e": {
+   "ru": "Сын воевал против него, а Давид плакал: «О, кто дал бы мне умереть вместо тебя!»",
+   "en": "His son had gone to war against him, yet David wept: “If only I had died instead of you!”",
+   "de": "Der Sohn hatte gegen ihn gekämpft, und doch weinte David: „Wäre ich doch an deiner Stelle gestorben!“"
+  }
+ }
+]

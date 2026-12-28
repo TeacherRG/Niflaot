@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Кто жил в Йерушалаиме до того, как город взял царь Давид?",
+   "en": "Who lived in Jerusalem before King David captured it?",
+   "de": "Wer lebte in Jeruschalajim, bevor König David die Stadt einnahm?"
+  },
+  "o": [
+   {
+    "ru": "Йевусеи",
+    "en": "The Jebusites",
+    "de": "Die Jewusiter"
+   },
+   {
+    "ru": "Пелиштимляне",
+    "en": "The Philistines",
+    "de": "Die Philister"
+   },
+   {
+    "ru": "Аммонитяне",
+    "en": "The Ammonites",
+    "de": "Die Ammoniter"
+   },
+   {
+    "ru": "Гивонитяне",
+    "en": "The Gibeonites",
+    "de": "Die Giwoniter"
+   }
+  ],
+  "e": {
+   "ru": "Они смеялись над Давидом со стен, но он взял их крепость Цион и назвал её городом Давида.",
+   "en": "They jeered at David from the walls, but he took their stronghold of Zion, and it became the City of David.",
+   "de": "Sie verspotteten David von den Mauern, aber er nahm ihre Festung Zion ein, und sie wurde die Stadt Davids."
+  }
+ },
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "На границе каких двух колен стоял Йерушалаим?",
+   "en": "On the border between which two tribes did Jerusalem stand?",
+   "de": "An der Grenze welcher zwei Stämme lag Jeruschalajim?"
+  },
+  "o": [
+   {
+    "ru": "Йеґуда и Биньямин",
+    "en": "Judah and Benjamin",
+    "de": "Jehuda und Binjamin"
+   },
+   {
+    "ru": "Эфраим и Менаше",
+    "en": "Ephraim and Manasseh",
+    "de": "Efrajim und Menasche"
+   },
+   {
+    "ru": "Дан и Нафтали",
+    "en": "Dan and Naftali",
+    "de": "Dan und Naftali"
+   },
+   {
+    "ru": "Реувен и Гад",
+    "en": "Reuben and Gad",
+    "de": "Reuwen und Gad"
+   }
+  ],
+  "e": {
+   "ru": "Город не принадлежал целиком ни одному колену — и стал столицей для всех.",
+   "en": "The city did not belong entirely to any one tribe, so it became the capital for everyone.",
+   "de": "Die Stadt gehörte keinem Stamm ganz allein – so wurde sie die Hauptstadt für alle."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "В чьём доме Ковчег стоял три месяца, прежде чем Давид привёз его в Йерушалаим?",
+   "en": "In whose house did the Ark stay for three months before David brought it to Jerusalem?",
+   "de": "In wessen Haus stand die Lade drei Monate, bevor David sie nach Jeruschalajim brachte?"
+  },
+  "o": [
+   {
+    "ru": "В доме Овед-Эдома",
+    "en": "In the house of Obed-edom",
+    "de": "Im Haus von Owed-Edom"
+   },
+   {
+    "ru": "В доме Йоава",
+    "en": "In the house of Joab",
+    "de": "Im Haus von Joaw"
+   },
+   {
+    "ru": "В доме Натана",
+    "en": "In the house of Nathan",
+    "de": "Im Haus von Natan"
+   },
+   {
+    "ru": "В доме Барзилая",
+    "en": "In the house of Barzillai",
+    "de": "Im Haus von Barsillai"
+   }
+  ],
+  "e": {
+   "ru": "За эти три месяца Г-сподь благословил Овед-Эдома и весь его дом.",
+   "en": "In those three months the L-rd blessed Obed-edom and all his household.",
+   "de": "In diesen drei Monaten segnete der Ewige Owed-Edom und sein ganzes Haus."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Что делал царь Давид, когда Ковчег несли в Йерушалаим?",
+   "en": "What did King David do as the Ark was carried into Jerusalem?",
+   "de": "Was tat König David, als die Lade nach Jeruschalajim getragen wurde?"
+  },
+  "o": [
+   {
+    "ru": "Плясал изо всех сил",
+    "en": "He danced with all his might",
+    "de": "Er tanzte mit aller Kraft"
+   },
+   {
+    "ru": "Ехал впереди на коне",
+    "en": "He rode in front on a horse",
+    "de": "Er ritt auf einem Pferd voran"
+   },
+   {
+    "ru": "Ждал во дворце на троне",
+    "en": "He waited on his throne in the palace",
+    "de": "Er wartete im Palast auf dem Thron"
+   },
+   {
+    "ru": "Молча шёл позади всех",
+    "en": "He walked silently behind everyone",
+    "de": "Er ging schweigend hinter allen her"
+   }
+  ],
+  "e": {
+   "ru": "На нём был простой льняной эфод, а вокруг трубил шофар и ликовал народ.",
+   "en": "He wore a plain linen ephod, while the shofar sounded and the people rejoiced.",
+   "de": "Er trug einen einfachen leinenen Efod, der Schofar erklang, und das Volk jubelte."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Что ответил Давид Михаль, когда она посмеялась над его пляской?",
+   "en": "What did David answer Michal when she mocked his dancing?",
+   "de": "Was antwortete David Michal, als sie über seinen Tanz spottete?"
+  },
+  "o": [
+   {
+    "ru": "«Перед Г-сподом буду веселиться!»",
+    "en": "“Before the L-rd I will rejoice!”",
+    "de": "„Vor dem Ewigen will ich fröhlich sein!“"
+   },
+   {
+    "ru": "«Так велел мне пророк Натан!»",
+    "en": "“The prophet Nathan told me to!”",
+    "de": "„Der Prophet Natan hat es mir befohlen!“"
+   },
+   {
+    "ru": "«Больше я плясать не стану!»",
+    "en": "“I will never dance again!”",
+    "de": "„Ich werde nie wieder tanzen!“"
+   },
+   {
+    "ru": "«Так плясал и отец твой Шауль!»",
+    "en": "“Your father Saul danced like that too!”",
+    "de": "„So hat auch dein Vater Schaul getanzt!“"
+   }
+  ],
+  "e": {
+   "ru": "Перед людьми царь хранит достоинство, но радоваться перед Всевышним ему не стыдно.",
+   "en": "A king keeps his dignity before people, but he is not ashamed to rejoice before the Almighty.",
+   "de": "Vor Menschen wahrt ein König seine Würde, aber vor dem Allmächtigen schämt er sich seiner Freude nicht."
+  }
+ }
+]

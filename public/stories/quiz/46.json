@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Что нашли в арамейском лагере четверо больных цараат, сидевших у ворот Шомрона?",
+   "en": "What did the four men with tzaraat from the gate of Samaria find in the camp of Aram?",
+   "de": "Was fanden die vier Männer mit Zaraat vom Tor Schomrons im Lager der Aramäer?"
+  },
+  "o": [
+   {
+    "ru": "Пустые шатры и брошенные припасы",
+    "en": "Empty tents and supplies left behind",
+    "de": "Leere Zelte und zurückgelassene Vorräte"
+   },
+   {
+    "ru": "Спящих воинов и потухшие костры",
+    "en": "Sleeping soldiers and dead campfires",
+    "de": "Schlafende Soldaten und erloschene Feuer"
+   },
+   {
+    "ru": "Царя Арама, который просил мира",
+    "en": "The king of Aram asking for peace",
+    "de": "Den König von Aram, der um Frieden bat"
+   },
+   {
+    "ru": "Войско Йеґуды, пришедшее на помощь",
+    "en": "The army of Judah, come to help",
+    "de": "Das Heer von Jehuda, das helfen wollte"
+   }
+  ],
+  "e": {
+   "ru": "Г-сподь дал арамейцам услышать шум великой армии, и они бежали, бросив всё.",
+   "en": "The L-rd made the army of Aram hear the noise of a great army, and they fled, leaving everything.",
+   "de": "Der Ewige ließ die Aramäer den Lärm eines großen Heeres hören, und sie flohen und ließen alles zurück."
+  }
+ },
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "Почему четверо из арамейского лагеря решили вернуться в голодный Шомрон?",
+   "en": "Why did the four men in the camp of Aram decide to go back to starving Samaria?",
+   "de": "Warum beschlossen die vier Männer im Lager der Aramäer, ins hungernde Schomron zurückzukehren?"
+  },
+  "o": [
+   {
+    "ru": "Поняли, что нельзя молчать о доброй вести",
+    "en": "They saw it was wrong to keep good news to themselves",
+    "de": "Sie merkten, dass man eine gute Nachricht nicht verschweigen darf"
+   },
+   {
+    "ru": "Увидели, что арамейские воины возвращаются",
+    "en": "They saw the soldiers of Aram coming back",
+    "de": "Sie sahen, dass die aramäischen Soldaten zurückkamen"
+   },
+   {
+    "ru": "Не смогли унести всё золото без помощников",
+    "en": "They couldn’t carry off all the gold without helpers",
+    "de": "Sie konnten das ganze Gold nicht ohne Helfer wegtragen"
+   },
+   {
+    "ru": "Услышали, что царь Израиля их разыскивает",
+    "en": "They heard the king of Israel was looking for them",
+    "de": "Sie hörten, dass der König von Israel sie suchen ließ"
+   }
+  ],
+  "e": {
+   "ru": "«День этот — день доброй вести, а мы молчим!» — сказали они друг другу.",
+   "en": "“This is a day of good news, and we are keeping silent!” they said to one another.",
+   "de": "„Heute ist ein Tag der guten Nachricht, und wir schweigen!“, sagten sie zueinander."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Какая держава завоевала Северное царство и увела десять колен в изгнание?",
+   "en": "Which empire conquered the northern kingdom and led ten tribes into exile?",
+   "de": "Welches Reich eroberte das Nordreich und führte zehn Stämme ins Exil?"
+  },
+  "o": [
+   {
+    "ru": "Ассирия",
+    "en": "Assyria",
+    "de": "Aschur"
+   },
+   {
+    "ru": "Вавилон",
+    "en": "Babylonia",
+    "de": "Babylonien"
+   },
+   {
+    "ru": "Египет",
+    "en": "Egypt",
+    "de": "Ägypten"
+   },
+   {
+    "ru": "Персия",
+    "en": "Persia",
+    "de": "Persien"
+   }
+  ],
+  "e": {
+   "ru": "Шомрон держался в осаде три года. Традиция обещает: десять колен ещё вернутся.",
+   "en": "Samaria held out under siege for three years. Our tradition promises that the ten tribes will return.",
+   "de": "Schomron hielt der Belagerung drei Jahre stand. Die Überlieferung verspricht: Die zehn Stämme kehren zurück."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Какую ошибку Йеровама не исправил ни один царь Северного царства?",
+   "en": "Which mistake of Jeroboam’s did no king of the northern kingdom ever put right?",
+   "de": "Welchen Fehler Jarowams machte kein König des Nordreichs wieder gut?"
+  },
+  "o": [
+   {
+    "ru": "Золотых тельцов в Бейт-Эле и Дане",
+    "en": "The golden calves in Bethel and Dan",
+    "de": "Die goldenen Kälber in Bet-El und Dan"
+   },
+   {
+    "ru": "Дань, которую платили царю Арама",
+    "en": "The tribute paid to the king of Aram",
+    "de": "Den Tribut an den König von Aram"
+   },
+   {
+    "ru": "Разрушенную стену вокруг Шомрона",
+    "en": "The broken wall around Samaria",
+    "de": "Die zerstörte Mauer um Schomron"
+   },
+   {
+    "ru": "Союз с филистимским городом Гат",
+    "en": "The treaty with the Philistine city of Gath",
+    "de": "Das Bündnis mit der Philisterstadt Gat"
+   }
+  ],
+  "e": {
+   "ru": "Даже Йеґу, истребивший служение Баалу, тельцов не тронул.",
+   "en": "Even Jehu, who wiped out the worship of Baal, left the calves alone.",
+   "de": "Selbst Jehu, der den Dienst des Baal auslöschte, rührte die Kälber nicht an."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Куда бежали люди северных колен, не желавшие кланяться золотым тельцам?",
+   "en": "Where did people of the northern tribes flee when they refused to bow to the golden calves?",
+   "de": "Wohin flohen Menschen aus den Nordstämmen, die sich nicht vor den goldenen Kälbern verneigen wollten?"
+  },
+  "o": [
+   {
+    "ru": "На юг, в Йеґуду",
+    "en": "South, to Judah",
+    "de": "Nach Süden, nach Jehuda"
+   },
+   {
+    "ru": "На север, в Дамаск",
+    "en": "North, to Damascus",
+    "de": "Nach Norden, nach Damaskus"
+   },
+   {
+    "ru": "На запад, к филистимлянам",
+    "en": "West, to the Philistines",
+    "de": "Nach Westen, zu den Philistern"
+   },
+   {
+    "ru": "На восток, в Вавилон",
+    "en": "East, to Babylonia",
+    "de": "Nach Osten, nach Babylonien"
+   }
+  ],
+  "e": {
+   "ru": "В Йеґуде стоял Храм и царствовал дом Давида: свет сжался, но не погас.",
+   "en": "In Judah stood the Holy Temple, and the house of David reigned. The light had shrunk but not gone out.",
+   "de": "In Jehuda stand der Tempel, und das Haus Davids regierte. Das Licht wurde kleiner, aber es erlosch nicht."
+  }
+ }
+]

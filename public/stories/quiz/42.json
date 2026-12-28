@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Что случилось с рукой царя Йеровама, когда он приказал схватить человека Б-жьего?",
+   "en": "What happened to King Jeroboam’s hand when he ordered the man of G-d seized?",
+   "de": "Was geschah mit der Hand von König Jarowam, als er den Mann G-ttes packen lassen wollte?"
+  },
+  "o": [
+   {
+    "ru": "Она высохла",
+    "en": "It withered",
+    "de": "Sie verdorrte"
+   },
+   {
+    "ru": "Её обжёг огонь жертвенника",
+    "en": "The altar fire burned it",
+    "de": "Das Feuer des Altars verbrannte sie"
+   },
+   {
+    "ru": "Её укусила змея",
+    "en": "A snake bit it",
+    "de": "Eine Schlange biss hinein"
+   },
+   {
+    "ru": "Её ранила стрела",
+    "en": "An arrow wounded it",
+    "de": "Ein Pfeil verletzte sie"
+   }
+  ],
+  "e": {
+   "ru": "Йеровам не мог вернуть руку к себе, а его жертвенник тут же раскололся.",
+   "en": "Jeroboam couldn’t draw his hand back, and right then his altar split apart.",
+   "de": "Jarowam konnte die Hand nicht zurückziehen, und sein Altar zersprang."
+  }
+ },
+ {
+  "p": 1,
+  "q": {
+   "ru": "Что сделал человек Б-жий, когда царь Йеровам попросил исцелить его руку?",
+   "en": "What did the man of G-d do when King Jeroboam asked for his hand to be healed?",
+   "de": "Was tat der Mann G-ttes, als König Jarowam um Heilung für seine Hand bat?"
+  },
+  "o": [
+   {
+    "ru": "Помолился, и рука исцелилась",
+    "en": "He prayed, and the hand was healed",
+    "de": "Er betete, und die Hand wurde gesund"
+   },
+   {
+    "ru": "Велел окунуться семь раз в Ярден",
+    "en": "He told him to dip seven times in the Jordan",
+    "de": "Er ließ ihn siebenmal im Jarden untertauchen"
+   },
+   {
+    "ru": "Молча повернулся и ушёл",
+    "en": "He turned around silently and left",
+    "de": "Er drehte sich schweigend um und ging"
+   },
+   {
+    "ru": "Потребовал за это полцарства",
+    "en": "He demanded half the kingdom for it",
+    "de": "Er verlangte dafür das halbe Königreich"
+   }
+  ],
+  "e": {
+   "ru": "Он помолился за того, кто только что хотел его схватить.",
+   "en": "He prayed for the very man who had just tried to have him seized.",
+   "de": "Er betete für den Mann, der ihn eben noch hatte packen lassen wollen."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Почему человек Б-жий из Йеґуды вернулся поесть в Бейт-Эль, хотя это было ему запрещено?",
+   "en": "Why did the man of G-d from Judah go back to eat in Bethel, though it was forbidden to him?",
+   "de": "Warum kehrte der Mann G-ttes aus Jehuda zum Essen nach Bet-El zurück, obwohl es ihm verboten war?"
+  },
+  "o": [
+   {
+    "ru": "Поверил ложным словам старого пророка",
+    "en": "He believed the false words of an old prophet",
+    "de": "Er glaubte den falschen Worten eines alten Propheten"
+   },
+   {
+    "ru": "Его силой привели воины царя",
+    "en": "The king’s soldiers brought him back by force",
+    "de": "Die Soldaten des Königs brachten ihn mit Gewalt zurück"
+   },
+   {
+    "ru": "Он заблудился и вышел к тому же городу",
+    "en": "He lost his way and came to the same town",
+    "de": "Er verirrte sich und kam wieder in dieselbe Stadt"
+   },
+   {
+    "ru": "Он хотел получить обещанный царём подарок",
+    "en": "He wanted the gift the king had promised",
+    "de": "Er wollte das versprochene Geschenk des Königs"
+   }
+  ],
+  "e": {
+   "ru": "Старик сказал, будто разрешение передал ему ангел. Книга добавляет: «Он солгал ему».",
+   "en": "The old man claimed an angel had brought him permission. The book adds: “He lied to him.”",
+   "de": "Der Alte behauptete, ein Engel habe es erlaubt. Das Buch fügt hinzu: „Er belog ihn.“"
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Как мудрецы объясняют, почему с человека Б-жьего из Йеґуды спросили так строго?",
+   "en": "How do our Sages explain why the man of G-d from Judah was judged so strictly?",
+   "de": "Wie erklären unsere Weisen, warum der Mann G-ttes aus Jehuda so streng beurteilt wurde?"
+  },
+  "o": [
+   {
+    "ru": "Чем выше человек, тем больше с него спрос",
+    "en": "The greater the person, the more is asked of him",
+    "de": "Je höher ein Mensch steht, desto mehr wird von ihm verlangt"
+   },
+   {
+    "ru": "Пророку нельзя ходить одному по дорогам",
+    "en": "A prophet may not travel the roads alone",
+    "de": "Ein Prophet darf nicht allein auf den Straßen unterwegs sein"
+   },
+   {
+    "ru": "Нельзя молиться за царя другого царства",
+    "en": "One may not pray for the king of another kingdom",
+    "de": "Man darf nicht für den König eines anderen Reiches beten"
+   },
+   {
+    "ru": "За чудо нельзя брать серебро и золото",
+    "en": "One may not take silver and gold for a miracle",
+    "de": "Für ein Wunder darf man kein Silber und Gold nehmen"
+   }
+  ],
+  "e": {
+   "ru": "Он получил указание прямо и лично, а поверил чужому «мне сказали иначе».",
+   "en": "He had been told directly and personally, yet he believed someone else’s “I was told differently.”",
+   "de": "Er hatte die Weisung persönlich bekommen und glaubte doch einem fremden „Mir hat man etwas anderes gesagt“."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Какой царь через триста лет разрушил жертвенник Йеровама в Бейт-Эле?",
+   "en": "Which king destroyed Jeroboam’s altar in Bethel three hundred years later?",
+   "de": "Welcher König zerstörte dreihundert Jahre später Jarowams Altar in Bet-El?"
+  },
+  "o": [
+   {
+    "ru": "Йошияґу",
+    "en": "Josiah",
+    "de": "Joschijahu"
+   },
+   {
+    "ru": "Хизкияґу",
+    "en": "Hezekiah",
+    "de": "Chiskijahu"
+   },
+   {
+    "ru": "Йеґошафат",
+    "en": "Jehoshaphat",
+    "de": "Jehoschafat"
+   },
+   {
+    "ru": "Аса",
+    "en": "Asa",
+    "de": "Asa"
+   }
+  ],
+  "e": {
+   "ru": "Человек Б-жий назвал Йошияґу по имени за три века до его рождения.",
+   "en": "The man of G-d called Josiah by name three centuries before he was born.",
+   "de": "Der Mann G-ttes nannte Joschijahu beim Namen, drei Jahrhunderte vor seiner Geburt."
+  }
+ }
+]

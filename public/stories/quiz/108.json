@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Кто вышел из бурного моря в ночном видении Даниэля?",
+   "en": "What came up out of the stormy sea in Daniel’s vision at night?",
+   "de": "Wer stieg in Daniels nächtlicher Vision aus dem aufgewühlten Meer?"
+  },
+  "o": [
+   {
+    "ru": "Четыре огромных зверя",
+    "en": "Four huge beasts",
+    "de": "Vier riesige Tiere"
+   },
+   {
+    "ru": "Семь тощих коров",
+    "en": "Seven thin cows",
+    "de": "Sieben magere Kühe"
+   },
+   {
+    "ru": "Три крылатых змея",
+    "en": "Three winged snakes",
+    "de": "Drei geflügelte Schlangen"
+   },
+   {
+    "ru": "Двенадцать белых коней",
+    "en": "Twelve white horses",
+    "de": "Zwölf weiße Pferde"
+   }
+  ],
+  "e": {
+   "ru": "Лев с орлиными крыльями, медведь, леопард с четырьмя крыльями и страшный зверь с железными зубами.",
+   "en": "A lion with eagle’s wings, a bear, a leopard with four wings, and a terrible beast with iron teeth.",
+   "de": "Ein Löwe mit Adlerflügeln, ein Bär, ein Leopard mit vier Flügeln und ein schreckliches Tier mit eisernen Zähnen."
+  }
+ },
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "Даниэль увидел царство, которое никогда не разрушится. Чьё оно, по словам мудрецов?",
+   "en": "Daniel saw a kingdom that will never be destroyed. Whose kingdom is it, according to our Sages?",
+   "de": "Daniel sah ein Königreich, das nie zerstört wird. Wessen Königreich ist es nach den Worten unserer Weisen?"
+  },
+  "o": [
+   {
+    "ru": "Царство Машиаха",
+    "en": "The kingdom of Moshiach",
+    "de": "Das Königreich des Moschiach"
+   },
+   {
+    "ru": "Царство Кореша Персидского",
+    "en": "The kingdom of Cyrus of Persia",
+    "de": "Das Königreich des Koresch von Persien"
+   },
+   {
+    "ru": "Царство Александра Македонского",
+    "en": "The kingdom of Alexander the Great",
+    "de": "Das Königreich Alexanders des Großen"
+   },
+   {
+    "ru": "Царство римских императоров",
+    "en": "The kingdom of the Roman emperors",
+    "de": "Das Königreich der römischen Kaiser"
+   }
+  ],
+  "e": {
+   "ru": "Империи-звери приходят и уходят, а это царство останется навсегда.",
+   "en": "The beast empires come and go, but this kingdom will remain forever.",
+   "de": "Die Reiche der Tiere kommen und gehen, dieses Königreich aber bleibt für immer."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "В какую сторону были открыты окна комнаты, где молился Даниэль?",
+   "en": "Which way did the windows open in the room where Daniel prayed?",
+   "de": "Wohin waren die Fenster des Zimmers offen, in dem Daniel betete?"
+  },
+  "o": [
+   {
+    "ru": "В сторону Йерушалаима",
+    "en": "Toward Jerusalem",
+    "de": "Nach Jeruschalajim hin"
+   },
+   {
+    "ru": "В сторону царского дворца",
+    "en": "Toward the royal palace",
+    "de": "Zum Königspalast hin"
+   },
+   {
+    "ru": "В сторону горы Синай",
+    "en": "Toward Mount Sinai",
+    "de": "Zum Berg Sinai hin"
+   },
+   {
+    "ru": "В сторону Великого моря",
+    "en": "Toward the Great Sea",
+    "de": "Zum Großen Meer hin"
+   }
+  ],
+  "e": {
+   "ru": "И мы молимся лицом к Йерушалаиму, где бы ни жили.",
+   "en": "We, too, pray facing Jerusalem, wherever we live.",
+   "de": "Auch wir beten in Richtung Jeruschalajim, wo immer wir leben."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Что сделал Даниэль, когда понял из книги Йирмеяґу, что срок изгнания подходит к концу?",
+   "en": "What did Daniel do when he understood from Jeremiah’s book that the exile was nearing its end?",
+   "de": "Was tat Daniel, als er aus dem Buch Jirmejahus begriff, dass die Verbannung bald zu Ende geht?"
+  },
+  "o": [
+   {
+    "ru": "Стал поститься и молиться за весь народ",
+    "en": "He fasted and prayed for the entire people",
+    "de": "Er fastete und betete für das ganze Volk"
+   },
+   {
+    "ru": "Устроил большой пир для всех изгнанников",
+    "en": "He held a great feast for all the exiles",
+    "de": "Er gab ein großes Fest für alle Verbannten"
+   },
+   {
+    "ru": "Сразу отправился пешком в Йерушалаим",
+    "en": "He set out for Jerusalem on foot at once",
+    "de": "Er machte sich sofort zu Fuß nach Jeruschalajim auf"
+   },
+   {
+    "ru": "Попросил царя скорее построить корабли",
+    "en": "He asked the king to build ships quickly",
+    "de": "Er bat den König, schnell Schiffe zu bauen"
+   }
+  ],
+  "e": {
+   "ru": "Чем ближе было обещанное, тем усерднее он молился: «Г-споди, услышь! Г-споди, прости!»",
+   "en": "The closer the promise came, the harder he prayed: “L-rd, hear! L-rd, forgive!”",
+   "de": "Je näher das Versprochene kam, desto eifriger betete er: „Ewiger, höre! Ewiger, verzeih!“"
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "С чем книга Даниэля сравнивает тех, кто помогает другим прийти к правде?",
+   "en": "What does the Book of Daniel compare people to who lead many others to what is right?",
+   "de": "Womit vergleicht das Buch Daniel die Menschen, die viele andere zur Gerechtigkeit führen?"
+  },
+  "o": [
+   {
+    "ru": "Со звёздами",
+    "en": "With stars",
+    "de": "Mit Sternen"
+   },
+   {
+    "ru": "С орлами",
+    "en": "With eagles",
+    "de": "Mit Adlern"
+   },
+   {
+    "ru": "С высокими кедрами",
+    "en": "With tall cedars",
+    "de": "Mit hohen Zedern"
+   },
+   {
+    "ru": "С полными реками",
+    "en": "With full rivers",
+    "de": "Mit vollen Flüssen"
+   }
+  ],
+  "e": {
+   "ru": "«Обращающие многих к правде — как звёзды, вовеки»: дольше всех светит тот, кто помогал другим.",
+   "en": "“Those who lead many to what is right — like the stars, forever”: those who helped others shine the longest.",
+   "de": "„Die viele zur Gerechtigkeit führen – wie die Sterne, für immer“: Am längsten leuchtet, wer anderen geholfen hat."
+  }
+ }
+]

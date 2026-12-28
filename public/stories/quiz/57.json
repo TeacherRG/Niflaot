@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "В какой день в синагоге читают слова Йешаяґу «Вот пост, который Я избрал»?",
+   "en": "On which day does the synagogue read Isaiah’s words “This is the fast I have chosen”?",
+   "de": "An welchem Tag liest man in der Synagoge Jeschajahus Worte „Das ist das Fasten, das Ich erwähle“?"
+  },
+  "o": [
+   {
+    "ru": "В Йом Кипур",
+    "en": "On Yom Kippur",
+    "de": "An Jom Kippur"
+   },
+   {
+    "ru": "В Пурим",
+    "en": "On Purim",
+    "de": "An Purim"
+   },
+   {
+    "ru": "В Шавуот",
+    "en": "On Shavuot",
+    "de": "An Schawuot"
+   },
+   {
+    "ru": "В Симхат Тора",
+    "en": "On Simchat Torah",
+    "de": "An Simchat Tora"
+   }
+  ],
+  "e": {
+   "ru": "В самый святой день, когда все постятся, пророк напоминает, для чего нужен пост.",
+   "en": "On the holiest day, when everyone is fasting, the prophet reminds us what a fast is for.",
+   "de": "Am heiligsten Tag, wenn alle fasten, erinnert der Prophet daran, wozu das Fasten da ist."
+  }
+ },
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "Почему, по словам Йешаяґу, пост народа не был услышан на Небесах?",
+   "en": "Why, in Isaiah’s words, was the people’s fast not heard in Heaven?",
+   "de": "Warum wurde das Fasten des Volkes nach Jeschajahus Worten im Himmel nicht gehört?"
+  },
+  "o": [
+   {
+    "ru": "В день поста ссорились и притесняли работников",
+    "en": "On the fast day people quarreled and drove their workers hard",
+    "de": "Am Fasttag stritt man und bedrängte die Arbeiter"
+   },
+   {
+    "ru": "Постились слишком далеко от Йерушалаима",
+    "en": "They fasted too far away from Jerusalem",
+    "de": "Man fastete zu weit weg von Jeruschalajim"
+   },
+   {
+    "ru": "Начали поститься на день позже, чем нужно",
+    "en": "They began fasting a day later than they should have",
+    "de": "Man begann einen Tag zu spät mit dem Fasten"
+   },
+   {
+    "ru": "Забыли сказать о посте царю и старейшинам",
+    "en": "They forgot to tell the king and the elders about the fast",
+    "de": "Man vergaß, dem König und den Ältesten Bescheid zu sagen"
+   }
+  ],
+  "e": {
+   "ru": "Всевышнему нужно не чтобы человек мучился, а чтобы он менялся.",
+   "en": "The Almighty does not need people to suffer. He wants them to change.",
+   "de": "Der Allmächtige braucht nicht, dass der Mensch sich quält. Er will, dass er sich ändert."
+  }
+ },
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "Какой пост Всевышний назвал избранным, по словам Йешаяґу?",
+   "en": "Which fast did the Almighty call the one He has chosen, in Isaiah’s words?",
+   "de": "Welches Fasten hat der Allmächtige nach Jeschajahus Worten erwählt?"
+  },
+  "o": [
+   {
+    "ru": "Когда кормят голодного и помогают слабому",
+    "en": "One in which people feed the hungry and help the weak",
+    "de": "Eines, bei dem man Hungrigen Brot gibt und Schwachen hilft"
+   },
+   {
+    "ru": "Когда не едят и не пьют три дня подряд",
+    "en": "One in which people do not eat or drink for three days",
+    "de": "Eines, bei dem man drei Tage nicht isst und trinkt"
+   },
+   {
+    "ru": "Когда весь день сидят в полном молчании",
+    "en": "One in which people sit in complete silence all day",
+    "de": "Eines, bei dem man den ganzen Tag schweigend dasitzt"
+   },
+   {
+    "ru": "Когда все уходят на день в пустыню",
+    "en": "One in which everyone goes out to the desert for a day",
+    "de": "Eines, bei dem alle für einen Tag in die Wüste gehen"
+   }
+  ],
+  "e": {
+   "ru": "«Раздели с голодным хлеб твой… увидишь нагого — одень его».",
+   "en": "“Share your bread with the hungry… When you see someone without clothes, dress him.”",
+   "de": "„Teile dein Brot mit dem Hungrigen … Wenn du einen Nackten siehst, gib ihm Kleider.“"
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Каким словом Йешаяґу учит называть субботу?",
+   "en": "What word does Isaiah teach us to call Shabbat?",
+   "de": "Mit welchem Wort sollen wir nach Jeschajahu den Schabbat nennen?"
+  },
+  "o": [
+   {
+    "ru": "«Наслаждение»",
+    "en": "“Delight”",
+    "de": "„Genuss“"
+   },
+   {
+    "ru": "«Крепость»",
+    "en": "“Fortress”",
+    "de": "„Festung“"
+   },
+   {
+    "ru": "«Награда»",
+    "en": "“Reward”",
+    "de": "„Belohnung“"
+   },
+   {
+    "ru": "«Тайна»",
+    "en": "“Secret”",
+    "de": "„Geheimnis“"
+   }
+  ],
+  "e": {
+   "ru": "На святом языке — «онег»; отсюда и «Онег Шабат».",
+   "en": "In the holy tongue it is oneg — that is where Oneg Shabbat comes from.",
+   "de": "In der heiligen Sprache heißt es „Oneg“ – daher kommt „Oneg Schabbat“."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Как кто Всевышний обещает утешить Свой народ в конце книги Йешаяґу?",
+   "en": "Like whom does the Almighty promise to comfort His people at the end of the book of Isaiah?",
+   "de": "Wie wer will der Allmächtige Sein Volk am Ende des Buches Jeschajahu trösten?"
+  },
+  "o": [
+   {
+    "ru": "Как мать",
+    "en": "Like a mother",
+    "de": "Wie eine Mutter"
+   },
+   {
+    "ru": "Как учитель",
+    "en": "Like a teacher",
+    "de": "Wie ein Lehrer"
+   },
+   {
+    "ru": "Как врач",
+    "en": "Like a doctor",
+    "de": "Wie ein Arzt"
+   },
+   {
+    "ru": "Как сосед",
+    "en": "Like a neighbor",
+    "de": "Wie ein Nachbar"
+   }
+  ],
+  "e": {
+   "ru": "«Как утешает человека мать его, так Я утешу вас».",
+   "en": "“As a mother comforts her child, so I will comfort you.”",
+   "de": "„Wie einen Menschen seine Mutter tröstet, so werde Ich euch trösten.“"
+  }
+ }
+]

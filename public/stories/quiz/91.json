@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "На сколько книг разделена книга Теґилим?",
+   "en": "Into how many books is Tehillim divided?",
+   "de": "In wie viele Bücher ist das Buch Tehillim geteilt?"
+  },
+  "o": [
+   {
+    "ru": "На пять",
+    "en": "Five",
+    "de": "In fünf"
+   },
+   {
+    "ru": "На три",
+    "en": "Three",
+    "de": "In drei"
+   },
+   {
+    "ru": "На семь",
+    "en": "Seven",
+    "de": "In sieben"
+   },
+   {
+    "ru": "На двенадцать",
+    "en": "Twelve",
+    "de": "In zwölf"
+   }
+  ],
+  "e": {
+   "ru": "Их пять, как книг Торы: первые четыре кончаются словом «амен», а пятая — «Ґалелуя».",
+   "en": "There are five, like the books of the Torah. The first four end with “amen”, and the fifth with “Halleluyah”.",
+   "de": "Es sind fünf, wie bei der Tora: Die ersten vier enden mit „Amen“, das fünfte mit „Halleluja“."
+  }
+ },
+ {
+  "p": 1,
+  "q": {
+   "ru": "С чем первая глава Теґилим сравнивает злодеев?",
+   "en": "What does the first chapter of Tehillim compare the wicked to?",
+   "de": "Womit vergleicht das erste Kapitel der Tehillim die Bösen?"
+  },
+  "o": [
+   {
+    "ru": "С мякиной, которую гонит ветер",
+    "en": "Chaff driven by the wind",
+    "de": "Mit Spreu, die der Wind verweht"
+   },
+   {
+    "ru": "С деревом, которое не даёт плодов",
+    "en": "A tree that bears no fruit",
+    "de": "Mit einem Baum, der keine Frucht trägt"
+   },
+   {
+    "ru": "С камнем, который лежит на дороге",
+    "en": "A stone lying in the road",
+    "de": "Mit einem Stein, der auf dem Weg liegt"
+   },
+   {
+    "ru": "С ручьём, который пересох летом",
+    "en": "A stream that dried up in summer",
+    "de": "Mit einem Bach, der im Sommer austrocknet"
+   }
+  ],
+  "e": {
+   "ru": "А праведник — как дерево у потоков вод: у него есть корни, и лист его не вянет.",
+   "en": "The righteous man is like a tree by streams of water: he has roots, and his leaf never withers.",
+   "de": "Der Gerechte ist wie ein Baum an Wasserbächen: Er hat Wurzeln, und seine Blätter welken nicht."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Какие две записки советовал носить в карманах рабби Симха-Буним из Пшисхи?",
+   "en": "Which two notes did Rabbi Simchah Bunim of Peshischa advise people to carry in their pockets?",
+   "de": "Welche zwei Zettel sollte man nach dem Rat von Rabbi Simcha Bunim aus Pschischa in den Taschen tragen?"
+  },
+  "o": [
+   {
+    "ru": "«Ради меня сотворён мир» и «Я прах и пепел»",
+    "en": "“For my sake the world was created” and “I am dust and ashes”",
+    "de": "„Für mich wurde die Welt erschaffen“ und „Ich bin Staub und Asche“"
+   },
+   {
+    "ru": "«Помни день субботний» и «Почитай отца и мать»",
+    "en": "“Remember the day of Shabbat” and “Honor your father and mother”",
+    "de": "„Denk an den Schabbattag“ und „Ehre deinen Vater und deine Mutter“"
+   },
+   {
+    "ru": "«Ищи мира» и «Береги язык твой от зла»",
+    "en": "“Look for peace” and “Keep your tongue from evil”",
+    "de": "„Suche Frieden“ und „Hüte deine Zunge vor Bösem“"
+   },
+   {
+    "ru": "«Учи Тору днём» и «Учи Тору ночью»",
+    "en": "“Learn Torah by day” and “Learn Torah by night”",
+    "de": "„Lerne Tora am Tag“ und „Lerne Tora in der Nacht“"
+   }
+  ],
+  "e": {
+   "ru": "Восьмая глава Теґилим говорит то же: человек мал под звёздами — и увенчан славой.",
+   "en": "Chapter eight of Tehillim says the same: man is small under the stars, and crowned with glory.",
+   "de": "Kapitel 8 der Tehillim sagt dasselbe: Der Mensch ist klein unter den Sternen – und mit Ehre gekrönt."
+  }
+ },
+ {
+  "p": 4,
+  "h": 1,
+  "q": {
+   "ru": "Что советует тридцать четвёртая глава Теґилим тому, кто хочет долгой и доброй жизни?",
+   "en": "What does chapter thirty-four of Tehillim advise someone who wants a long, good life?",
+   "de": "Was rät Kapitel 34 der Tehillim allen, die ein langes, gutes Leben wollen?"
+  },
+  "o": [
+   {
+    "ru": "Беречь язык от зла и искать мира",
+    "en": "Keep your tongue from evil and look for peace",
+    "de": "Die Zunge vor Bösem hüten und Frieden suchen"
+   },
+   {
+    "ru": "Вставать до зари и много работать",
+    "en": "Get up before dawn and work a great deal",
+    "de": "Vor Sonnenaufgang aufstehen und viel arbeiten"
+   },
+   {
+    "ru": "Жить в тишине, подальше от людей",
+    "en": "Live in silence, far away from people",
+    "de": "In der Stille leben, weit weg von den Menschen"
+   },
+   {
+    "ru": "Копить богатство для детей и внуков",
+    "en": "Save up riches for your grandchildren",
+    "de": "Reichtum für Kinder und Enkel sammeln"
+   }
+  ],
+  "e": {
+   "ru": "«Уклоняйся от зла и делай добро, ищи мира и стремись к нему» — мир надо догонять самому.",
+   "en": "“Turn away from evil and do good; look for peace and run after it.” Peace is something you have to chase.",
+   "de": "„Weiche vom Bösen und tu Gutes, suche Frieden und jage ihm nach“: Dem Frieden muss man hinterherlaufen."
+  }
+ },
+ {
+  "p": 5,
+  "q": {
+   "ru": "Есть обычай читать главу Теґилим по годам своей жизни. Какую главу читает тот, кому исполнилось двенадцать?",
+   "en": "It is a custom to say the chapter of Tehillim that goes with your age. Which one does a person say who has turned twelve?",
+   "de": "Nach einem Brauch liest man das Kapitel der Tehillim, das zum eigenen Alter gehört. Welches liest man, wenn man zwölf geworden ist?"
+  },
+  "o": [
+   {
+    "ru": "Тринадцатую",
+    "en": "Chapter thirteen",
+    "de": "Das dreizehnte"
+   },
+   {
+    "ru": "Одиннадцатую",
+    "en": "Chapter eleven",
+    "de": "Das elfte"
+   },
+   {
+    "ru": "Двенадцатую",
+    "en": "Chapter twelve",
+    "de": "Das zwölfte"
+   },
+   {
+    "ru": "Двадцать четвёртую",
+    "en": "Chapter twenty-four",
+    "de": "Das vierundzwanzigste"
+   }
+  ],
+  "e": {
+   "ru": "Кому исполнилось двенадцать, у того уже идёт тринадцатый год.",
+   "en": "Someone who has turned twelve is already living the thirteenth year.",
+   "de": "Wer zwölf geworden ist, lebt schon in seinem dreizehnten Lebensjahr."
+  }
+ }
+]

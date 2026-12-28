@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Кем приходился Эстер Мордехай, который её воспитал?",
+   "en": "How was Mordechai, who raised Esther, related to her?",
+   "de": "Wie war Mordechai, der Esther aufzog, mit ihr verwandt?"
+  },
+  "o": [
+   {
+    "ru": "Он был её двоюродным братом",
+    "en": "He was her cousin",
+    "de": "Er war ihr Cousin"
+   },
+   {
+    "ru": "Он был её дедушкой",
+    "en": "He was her grandfather",
+    "de": "Er war ihr Großvater"
+   },
+   {
+    "ru": "Он был её дядей",
+    "en": "He was her uncle",
+    "de": "Er war ihr Onkel"
+   },
+   {
+    "ru": "Он был её старшим братом",
+    "en": "He was her older brother",
+    "de": "Er war ihr älterer Bruder"
+   }
+  ],
+  "e": {
+   "ru": "Эстер осталась без отца и матери, и Мордехай вырастил её как дочь.",
+   "en": "Esther had lost her father and mother, and Mordechai brought her up like a daughter.",
+   "de": "Esther hatte Vater und Mutter verloren, und Mordechai zog sie wie eine Tochter auf."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "От какого слова праздник Пурим получил своё имя?",
+   "en": "What word gave the holiday of Purim its name?",
+   "de": "Von welchem Wort hat das Purimfest seinen Namen?"
+  },
+  "o": [
+   {
+    "ru": "От слова «пур» — «жребий»",
+    "en": "The word “pur” — “lot”",
+    "de": "Vom Wort „Pur“ – „Los“"
+   },
+   {
+    "ru": "От слова «кетер» — «корона»",
+    "en": "The word “keter” — “crown”",
+    "de": "Vom Wort „Keter“ – „Krone“"
+   },
+   {
+    "ru": "От слова «миште» — «пир»",
+    "en": "The word “mishteh” — “feast”",
+    "de": "Vom Wort „Mischte“ – „Festmahl“"
+   },
+   {
+    "ru": "От слова «мегила» — «свиток»",
+    "en": "The word “megillah” — “scroll”",
+    "de": "Vom Wort „Megilla“ – „Schriftrolle“"
+   }
+  ],
+  "e": {
+   "ru": "Ґаман бросал жребий, чтобы выбрать месяц и день против евреев, — а этот месяц стал месяцем радости.",
+   "en": "Haman cast lots to choose a month and a day against the Jews — and that month became a month of joy.",
+   "de": "Haman warf das Los, um Monat und Tag gegen die Juden zu bestimmen – und gerade dieser Monat wurde zum Monat der Freude."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Эстер передала Мордехаю, что царь не звал её уже тридцать дней. Что он ей ответил?",
+   "en": "Esther sent word to Mordechai that the king had not called her for thirty days. What did he answer?",
+   "de": "Esther ließ Mordechai sagen, dass der König sie schon dreißig Tage nicht gerufen hat. Was antwortete er?"
+  },
+  "o": [
+   {
+    "ru": "«Кто знает — не для такого ли времени ты и достигла царства?»",
+    "en": "“Who knows — perhaps it was for just such a time that you became queen?”",
+    "de": "„Wer weiß, ob du nicht gerade für eine Zeit wie diese Königin geworden bist?“"
+   },
+   {
+    "ru": "«Подожди ещё тридцать дней: царь скоро сам позовёт тебя во дворец»",
+    "en": "“Wait another thirty days: soon the king will call you to him himself”",
+    "de": "„Warte noch dreißig Tage: Bald wird der König dich selbst zu sich rufen“"
+   },
+   {
+    "ru": "«Уходи из Шушана этой же ночью, пока Ґаман ничего не узнал»",
+    "en": "“Leave Shushan this very night, before Haman finds out anything”",
+    "de": "„Verlass Schuschan noch in dieser Nacht, bevor Haman etwas erfährt“"
+   },
+   {
+    "ru": "«Напиши Ґаману письмо и попроси его отменить указ»",
+    "en": "“Write Haman a letter and ask him to cancel the decree”",
+    "de": "„Schreib Haman einen Brief und bitte ihn, den Erlass aufzuheben“"
+   }
+  ],
+  "e": {
+   "ru": "Мордехай был уверен: спасение придёт в любом случае, но Эстер дана возможность стать его частью.",
+   "en": "Mordechai was sure that rescue would come in any case, but Esther had been given the chance to be part of it.",
+   "de": "Mordechai war sicher: Die Rettung kommt auf jeden Fall, aber Esther hat die Gelegenheit, dabei mitzuhelfen."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "О чём прочитали Ахашверошу из летописи в ночь, когда он не мог уснуть?",
+   "en": "What was read to Ahasuerus from the chronicle on the night when he could not sleep?",
+   "de": "Was las man Achaschwerosch aus der Chronik vor, als er nachts nicht schlafen konnte?"
+  },
+  "o": [
+   {
+    "ru": "О том, как Мордехай спас ему жизнь",
+    "en": "How Mordechai had saved his life",
+    "de": "Wie Mordechai ihm das Leben gerettet hatte"
+   },
+   {
+    "ru": "О том, как Вашти отказалась прийти на пир",
+    "en": "How Vashti had refused to come to the feast",
+    "de": "Wie Waschti sich geweigert hatte, zum Fest zu kommen"
+   },
+   {
+    "ru": "О том, как он завоевал сто двадцать семь областей",
+    "en": "How he had conquered a hundred and twenty-seven provinces",
+    "de": "Wie er hundertsiebenundzwanzig Provinzen erobert hatte"
+   },
+   {
+    "ru": "О том, как Ґаман подарил ему царский перстень",
+    "en": "How Haman had given him the royal ring as a gift",
+    "de": "Wie Haman ihm den königlichen Ring geschenkt hatte"
+   }
+  ],
+  "e": {
+   "ru": "Мордехай раскрыл заговор двух царедворцев, но награды тогда не получил — и получил её в самый нужный час.",
+   "en": "Mordechai had uncovered the plot of two courtiers but was given no reward — until the hour it was needed most.",
+   "de": "Mordechai hatte die Verschwörung zweier Hofbeamter aufgedeckt, bekam aber keinen Lohn – bis genau zum richtigen Augenblick."
+  }
+ },
+ {
+  "p": 4,
+  "h": 1,
+  "q": {
+   "ru": "Какие две из четырёх заповедей Пурима — о том, чтобы радовать других?",
+   "en": "Which two of the four mitzvot of Purim are about making others happy?",
+   "de": "Bei welchen zwei der vier Purim-Mizwot geht es darum, anderen Freude zu machen?"
+  },
+  "o": [
+   {
+    "ru": "Послать угощение друзьям и дать подарки бедным",
+    "en": "Sending food to friends and giving gifts to the poor",
+    "de": "Freunden Leckereien schicken und Arme beschenken"
+   },
+   {
+    "ru": "Читать свиток Эстер и устроить праздничную трапезу",
+    "en": "Reading the scroll of Esther and eating a festive meal",
+    "de": "Die Esther-Rolle lesen und ein Festmahl halten"
+   },
+   {
+    "ru": "Нарядиться в костюм и греметь трещоткой",
+    "en": "Dressing up in a costume and spinning a noisemaker",
+    "de": "Sich verkleiden und mit der Ratsche lärmen"
+   },
+   {
+    "ru": "Поститься три дня и зажечь праздничные свечи",
+    "en": "Fasting for three days and lighting holiday candles",
+    "de": "Drei Tage fasten und Festkerzen anzünden"
+   }
+  ],
+  "e": {
+   "ru": "Мишлоах манот и матанот ла-эвьоним: пуримская радость — та, которой делятся.",
+   "en": "Mishloach manot and matanot la’evyonim: Purim joy is the joy you share.",
+   "de": "Mischloach Manot und Matanot laEwjonim: Purimfreude ist Freude, die man teilt."
+  }
+ }
+]

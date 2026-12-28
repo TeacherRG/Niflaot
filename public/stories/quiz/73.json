@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "С чем сравнил Йирмеяґу идолов, которым кланялись народы?",
+   "en": "To what did Jeremiah compare the idols that the nations bowed down to?",
+   "de": "Womit verglich Jirmejahu die Götzen, vor denen sich die Völker verbeugten?"
+  },
+  "o": [
+   {
+    "ru": "С пугалом на огуречной грядке",
+    "en": "To a scarecrow in a cucumber patch",
+    "de": "Mit einer Vogelscheuche im Gurkenbeet"
+   },
+   {
+    "ru": "С львом в клетке",
+    "en": "To a lion in a cage",
+    "de": "Mit einem Löwen im Käfig"
+   },
+   {
+    "ru": "С высохшим колодцем посреди пустыни",
+    "en": "To a dried-up well in the middle of the desert",
+    "de": "Mit einem ausgetrockneten Brunnen mitten in der Wüste"
+   },
+   {
+    "ru": "С дымом над крышей",
+    "en": "To smoke above a roof",
+    "de": "Mit Rauch über einem Dach"
+   }
+  ],
+  "e": {
+   "ru": "Идол не говорит и не ходит, его носят на руках: бояться нечего.",
+   "en": "An idol cannot speak or walk and has to be carried: there is nothing to fear.",
+   "de": "Ein Götze spricht nicht und geht nicht, man muss ihn tragen: Da gibt es nichts zu fürchten."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Чем, по словам Йирмеяґу, только и стоит хвалиться человеку?",
+   "en": "What, according to Jeremiah, is the only thing a person may boast about?",
+   "de": "Was ist nach Jirmejahus Worten das Einzige, dessen man sich rühmen soll?"
+  },
+  "o": [
+   {
+    "ru": "Тем, что он знает Всевышнего, творящего милость и правду",
+    "en": "That he knows the Almighty, Who does kindness and righteousness",
+    "de": "Dass man den Allmächtigen kennt, Der Güte und Gerechtigkeit übt"
+   },
+   {
+    "ru": "Тем, что он мудрее своих учителей и умеет ответить на любой вопрос",
+    "en": "That he is wiser than his teachers and can answer any question he is asked",
+    "de": "Dass man weiser ist als seine Lehrer und auf jede Frage eine Antwort weiß"
+   },
+   {
+    "ru": "Тем, что он сам заработал своё богатство",
+    "en": "That he earned his riches by himself",
+    "de": "Dass man seinen Reichtum selbst verdient hat"
+   },
+   {
+    "ru": "Тем, что он сильнее своих врагов",
+    "en": "That he is stronger than his enemies",
+    "de": "Dass man stärker ist als seine Feinde"
+   }
+  ],
+  "e": {
+   "ru": "Ум, сила и богатство — подарки. А подражать Его доброте человек выбирает сам.",
+   "en": "Brains, strength and riches are gifts. But being kind as He is kind is your own choice.",
+   "de": "Klugheit, Kraft und Reichtum sind Geschenke. Ihm in Güte ähnlich zu werden, entscheidest du selbst."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Что случилось с льняным поясом, который Йирмеяґу спрятал в скале у реки Прат?",
+   "en": "What happened to the linen belt that Jeremiah hid in the rocks by the Euphrates?",
+   "de": "Was geschah mit dem Leinengürtel, den Jirmejahu am Fluss Prat in einer Felsspalte versteckte?"
+  },
+  "o": [
+   {
+    "ru": "Он истлел и ни на что не годился",
+    "en": "It rotted and was good for nothing",
+    "de": "Er verrottete und taugte zu nichts mehr"
+   },
+   {
+    "ru": "Его унесла река",
+    "en": "The river carried it away",
+    "de": "Der Fluss trug ihn fort"
+   },
+   {
+    "ru": "Он остался как новый",
+    "en": "It stayed as good as new",
+    "de": "Er blieb wie neu"
+   },
+   {
+    "ru": "Его нашёл и надел пастух",
+    "en": "A shepherd found it and put it on",
+    "de": "Ein Hirte fand ihn und band ihn um"
+   }
+  ],
+  "e": {
+   "ru": "Пояс хорош, пока он на человеке: оторванное от своего места портится.",
+   "en": "A belt is good while it is on a person: what is torn from its place is spoiled.",
+   "de": "Ein Gürtel ist gut, solange ihn jemand trägt: Was man von seinem Platz losreißt, verdirbt."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Что показал Всевышний народу через пояс, который пророк Йирмеяґу носил на себе?",
+   "en": "What did the Almighty show the people through the belt that the prophet Jeremiah wore?",
+   "de": "Was zeigte der Allmächtige dem Volk mit dem Gürtel, den der Prophet Jirmejahu trug?"
+  },
+  "o": [
+   {
+    "ru": "Как близко Он приблизил к Себе дом Израиля",
+    "en": "How close He had brought the House of Israel to Himself",
+    "de": "Wie eng Er das Haus Israel an Sich gezogen hat"
+   },
+   {
+    "ru": "Как туго надо затягивать пояса во время голода",
+    "en": "How tightly belts must be pulled in time of famine",
+    "de": "Wie eng man in der Hungersnot den Gürtel schnallen muss"
+   },
+   {
+    "ru": "Какой длинной будет дорога домой из Вавилона",
+    "en": "How long the road home from Babylon would be",
+    "de": "Wie lang der Heimweg aus Babylonien wird"
+   },
+   {
+    "ru": "Как богато будут одеты воины Йерушалаима",
+    "en": "How richly the soldiers of Jerusalem would be dressed",
+    "de": "Wie prächtig die Krieger von Jeruschalajim gekleidet sind"
+   }
+  ],
+  "e": {
+   "ru": "Пояс облегает человека — так народ должен был держаться Всевышнего, но не послушался.",
+   "en": "A belt fits close to a person — so the people were to cling to the Almighty, but they did not listen.",
+   "de": "Ein Gürtel liegt eng an – so sollte das Volk beim Allmächtigen bleiben, aber es hörte nicht."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "С чем сравнил Йирмеяґу человека, который полагается на Всевышнего?",
+   "en": "To what did Jeremiah compare a person who trusts in the Almighty?",
+   "de": "Womit verglich Jirmejahu einen Menschen, der auf den Allmächtigen vertraut?"
+  },
+  "o": [
+   {
+    "ru": "С деревом, посаженным у воды",
+    "en": "To a tree planted by the water",
+    "de": "Mit einem Baum, am Wasser gepflanzt"
+   },
+   {
+    "ru": "С орлом высоко в небе",
+    "en": "To an eagle high in the sky",
+    "de": "Mit einem Adler hoch am Himmel"
+   },
+   {
+    "ru": "С крепостью на вершине высокой горы",
+    "en": "To a fortress on top of a high mountain",
+    "de": "Mit einer Festung auf dem Gipfel eines hohen Berges"
+   },
+   {
+    "ru": "С кораблём в тихой гавани",
+    "en": "To a ship in a quiet harbor",
+    "de": "Mit einem Schiff im stillen Hafen"
+   }
+  ],
+  "e": {
+   "ru": "Его корни дотянулись до воды, поэтому и в засуху листья остаются зелёными.",
+   "en": "Its roots have reached the water, so its leaves stay green even in a drought.",
+   "de": "Seine Wurzeln reichen bis zum Wasser, darum bleiben die Blätter auch in der Dürre grün."
+  }
+ }
+]
