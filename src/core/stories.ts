@@ -1,6 +1,7 @@
 /**
  * «Рассказы Танаха» — 126 пересказов всех Пророков и Писаний для детей и семьи (владелец, 28.12.2026; 114 — из его
- * репозитория DailyTanakh, 115–126 написаны проектом), пока только по-русски. Данные — `public/stories/`: `index.json` (книги и список: название,
+ * репозитория DailyTanakh, 115–126 написаны проектом), по-русски и по-немецки (перевод —
+ * `de/`, владелец, 28.12.2026; `python3 scripts/stories-de.py` собирает `de/index.json`). Данные — `public/stories/`: `index.json` (книги и список: название,
  * минуты, места в Танахе) и `<n>.json` (сам рассказ). Правят прямо эти файлы; проверка — scripts/check-stories.ts.
  *
  * Номер рассказа `n` — постоянный (адрес, отметка), порядок чтения — порядок в `index.json`.
@@ -47,34 +48,37 @@ export interface Story {
   src: string;
 }
 
-/** рассказы есть только по-русски (и на украинском сайте — его содержание русское) */
-export const storiesIn = (locale: string) => locale === 'ru';
+/** рассказы есть по-русски (и на украинском сайте — его содержание русское) и по-немецки */
+export const storiesIn = (locale: string) => locale === 'ru' || locale === 'de';
+/** на каком языке показывать: нет перевода — русский */
+export const storyLang = (locale: string): 'ru' | 'de' => (locale === 'de' ? 'de' : 'ru');
+const dir = (lang: 'ru' | 'de') => (lang === 'de' ? 'stories/de/' : 'stories/');
 
 const get = <T,>(path: string): Promise<T | null> =>
   fetch(root() + path).then(
     (r) => (r.ok ? r.json().catch(() => null) : null),
     () => null,
   );
-let index: Promise<StoriesIndex | null> | null = null;
-export const loadStories = () =>
-  (index ??= get<StoriesIndex>('stories/index.json').then((x) => {
-    if (!x) index = null; // без сети — попробуем ещё раз при следующем заходе
+const index: { ru?: Promise<StoriesIndex | null>; de?: Promise<StoriesIndex | null> } = {};
+export const loadStories = (lang: 'ru' | 'de') =>
+  (index[lang] ??= get<StoriesIndex>(`${dir(lang)}index.json`).then((x) => {
+    if (!x) delete index[lang]; // без сети — попробуем ещё раз при следующем заходе
     return x;
   }));
-export const loadStory = (n: number) => get<Story>(`stories/${n}.json`);
+export const loadStory = (n: number, lang: 'ru' | 'de') => get<Story>(`${dir(lang)}${n}.json`);
 
 export const allStories = (x: StoriesIndex): StoryMeta[] => x.books.flatMap((b) => b.stories);
 
-export function useStories(on = true): StoriesIndex | null | undefined {
+export function useStories(locale: string, on = true): StoriesIndex | null | undefined {
   const [x, set] = useState<StoriesIndex | null | undefined>(undefined);
   useEffect(() => {
     if (!on) return;
     let live = true;
-    loadStories().then((v) => live && set(v));
+    loadStories(storyLang(locale)).then((v) => live && set(v));
     return () => {
       live = false;
     };
-  }, [on]);
+  }, [on, locale]);
   return x;
 }
 

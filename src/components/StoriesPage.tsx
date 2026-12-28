@@ -7,10 +7,10 @@ import { AddCourse } from './AddCourse';
 import { civilDate, jewishDate } from '../core/hebrewDate';
 import { localToday } from '../core/tanakh';
 import { setOtherPage } from '../core/assistant';
-import { STORIES_START, allStories, isRead, loadStory, nextStory, stepDay, storiesIn, storyDay, storyOn, useStories, useStoriesDone, type StoriesIndex, type Story, type StoryBook, type StoryMeta } from '../core/stories';
+import { STORIES_START, allStories, isRead, loadStory, nextStory, stepDay, storiesIn, storyLang, storyDay, storyOn, useStories, useStoriesDone, type StoriesIndex, type Story, type StoryBook, type StoryMeta } from '../core/stories';
 import './storiesPage.css';
 
-/** «Рассказы пока только по-русски» — на английском, немецком и ивритском сайте */
+/** «Рассказы пока только по-русски и по-немецки» — на английском и ивритском сайте (показаны русские) */
 function RuOnly() {
   const { t, locale } = useI18n();
   return storiesIn(locale) ? null : <p className="tk-note">{t('stories.ruOnly')}</p>;
@@ -142,7 +142,8 @@ function StoriesList({ x }: { x: StoriesIndex }) {
 
 /** `#/stories/<n>` — рассказ: текст, «Чему учит», «Подумайте», «Я прочитал(а)», само место в Танахе, следующий рассказ. */
 function StoryView({ n, x }: { n: number; x: StoriesIndex }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const lang = storyLang(locale);
   const [s, setS] = useState<Story | null | undefined>(undefined);
   const [done, mark] = useStoriesDone();
   const all = allStories(x);
@@ -151,14 +152,14 @@ function StoryView({ n, x }: { n: number; x: StoriesIndex }) {
   const book = x.books.find((b) => b.stories.includes(meta));
   useEffect(() => {
     let live = true;
-    const load = () => loadStory(n).then((v) => live && setS((old) => v ?? old ?? null));
+    const load = () => loadStory(n, lang).then((v) => live && setS((old) => v ?? old ?? null));
     load();
     addEventListener('online', load);
     return () => {
       live = false;
       removeEventListener('online', load);
     };
-  }, [n]);
+  }, [n, lang]);
   useEffect(() => {
     document.title = `${meta.t} · ${t('stories.title')} · ${t('app.title')}`;
   }, [meta, t]);
@@ -166,7 +167,7 @@ function StoryView({ n, x }: { n: number; x: StoriesIndex }) {
     if (!s) return;
     setOtherPage({
       kind: 'hemshech',
-      context: () => `Page: a story for children and families, retelling the Tanakh (${s.src}), in Russian — "${s.title}".\n\n${s.parts.map((p) => `${p.h}\n${p.p.map((q) => (typeof q === 'string' ? q : q.q)).join('\n')}`).join('\n\n')}`,
+      context: () => `Page: a story for children and families, retelling the Tanakh (${s.src}), in ${lang === 'de' ? 'German' : 'Russian'} — "${s.title}".\n\n${s.parts.map((p) => `${p.h}\n${p.p.map((q) => (typeof q === 'string' ? q : q.q)).join('\n')}`).join('\n\n')}`,
     });
     return () => setOtherPage(null);
   }, [s]);
@@ -182,7 +183,7 @@ function StoryView({ n, x }: { n: number; x: StoriesIndex }) {
       <span />
     );
   return (
-    <article className="sto-one" lang="ru">
+    <article className="sto-one" lang={lang}>
       <a className="sto-back no-print" href="#/stories">
         ← {t('stories.all')}
       </a>
@@ -239,7 +240,7 @@ function StoryView({ n, x }: { n: number; x: StoriesIndex }) {
 
 export function StoriesPage({ n }: { n?: number }) {
   const { t, locale } = useI18n();
-  const x = useStories();
+  const x = useStories(locale);
   useEffect(() => {
     if (!n) document.title = `${t('stories.title')} · ${t('app.title')}`;
   }, [n, t]);
