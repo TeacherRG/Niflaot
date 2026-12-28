@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Что Всевышний «поглотит навеки», по пророчеству Йешаяґу?",
+   "en": "What will the Almighty “swallow up forever,” in Isaiah’s prophecy?",
+   "de": "Was wird der Allmächtige nach Jeschajahus Prophezeiung „für immer verschlingen“?"
+  },
+  "o": [
+   {
+    "ru": "Смерть",
+    "en": "Death",
+    "de": "Den Tod"
+   },
+   {
+    "ru": "Море",
+    "en": "The sea",
+    "de": "Das Meer"
+   },
+   {
+    "ru": "Ночь",
+    "en": "The night",
+    "de": "Die Nacht"
+   },
+   {
+    "ru": "Пустыню",
+    "en": "The desert",
+    "de": "Die Wüste"
+   }
+  ],
+  "e": {
+   "ru": "«И отрёт Г-сподь Б-г слезу со всех лиц».",
+   "en": "“And the L-rd G-d will wipe away the tears from every face.”",
+   "de": "„Und der Ewige, G-tt, wischt die Träne von allen Gesichtern.“"
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "В какой стране вельможи Йерушалаима искали защиты от Ассирии?",
+   "en": "In which country did the nobles of Jerusalem look for protection from Assyria?",
+   "de": "In welchem Land suchten die Vornehmen von Jeruschalajim Schutz vor Aschur?"
+  },
+  "o": [
+   {
+    "ru": "В Египте",
+    "en": "Egypt",
+    "de": "In Ägypten"
+   },
+   {
+    "ru": "В Персии",
+    "en": "Persia",
+    "de": "In Persien"
+   },
+   {
+    "ru": "В Моаве",
+    "en": "Moab",
+    "de": "In Moaw"
+   },
+   {
+    "ru": "В Эдоме",
+    "en": "Edom",
+    "de": "In Edom"
+   }
+  ],
+  "e": {
+   "ru": "Они везли туда караваны за конями и колесницами, но Египет не помог никому.",
+   "en": "They sent caravans there for horses and chariots, but Egypt helped no one.",
+   "de": "Sie schickten Karawanen dorthin, um Pferde und Wagen zu holen. Doch Ägypten half niemandem."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Почему, по словам Йешаяґу, нельзя было полагаться на Египет?",
+   "en": "Why, in Isaiah’s words, was it wrong to rely on Egypt?",
+   "de": "Warum durfte man sich nach Jeschajahus Worten nicht auf Ägypten verlassen?"
+  },
+  "o": [
+   {
+    "ru": "Египтяне — только люди, а их кони — только плоть",
+    "en": "The Egyptians are only men, and their horses are only flesh",
+    "de": "Die Ägypter sind nur Menschen, ihre Pferde nur Fleisch"
+   },
+   {
+    "ru": "У египтян совсем не осталось коней и колесниц",
+    "en": "The Egyptians had no horses or chariots left at all",
+    "de": "Die Ägypter hatten gar keine Pferde und Wagen mehr"
+   },
+   {
+    "ru": "Фараон уже подарил своё войско царю Ассирии",
+    "en": "Pharaoh had already given his army to the king of Assyria",
+    "de": "Der Pharao hatte sein Heer schon Aschur geschenkt"
+   },
+   {
+    "ru": "До Египта было больше года пути через море",
+    "en": "Egypt was more than a year’s journey away by sea",
+    "de": "Nach Ägypten fuhr man über ein Jahr lang übers Meer"
+   }
+  ],
+  "e": {
+   "ru": "«Египтяне — люди, а не Б-г»: конница не заменит доверия Всевышнему.",
+   "en": "“The Egyptians are men and not G-d”: horsemen cannot take the place of trusting the Almighty.",
+   "de": "„Die Ägypter sind Menschen und nicht G-tt“: Reiter ersetzen nicht das Vertrauen auf den Allmächtigen."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "В чём, по словам Йешаяґу, была сила народа перед угрозой Ассирии?",
+   "en": "Where, in Isaiah’s words, was the people’s strength when Assyria threatened?",
+   "de": "Worin lag nach Jeschajahus Worten die Kraft des Volkes, als Aschur drohte?"
+  },
+  "o": [
+   {
+    "ru": "В тишине и уповании",
+    "en": "In quiet and trust",
+    "de": "In Stille und Vertrauen"
+   },
+   {
+    "ru": "В быстрых конях и колесницах",
+    "en": "In fast horses and chariots",
+    "de": "In schnellen Pferden und Wagen"
+   },
+   {
+    "ru": "В союзе с сильным соседом",
+    "en": "In a treaty with a strong neighbor",
+    "de": "In einem Bündnis mit einem starken Nachbarn"
+   },
+   {
+    "ru": "В золоте царской казны",
+    "en": "In the gold of the royal treasury",
+    "de": "Im Gold der königlichen Schatzkammer"
+   }
+  ],
+  "e": {
+   "ru": "«В тишине и уповании — сила ваша»: Йерушалаим спасла молитва, а не союзники.",
+   "en": "“In quiet and trust is your strength”: Jerusalem was saved by prayer, not by allies.",
+   "de": "„In Stille und Vertrauen liegt eure Kraft“: Jeruschalajim wurde durch Gebet gerettet, nicht durch Verbündete."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Что случится с пустыней в песне Йешаяґу о будущем?",
+   "en": "What will happen to the desert in Isaiah’s song of the future?",
+   "de": "Was geschieht mit der Wüste in Jeschajahus Lied von der Zukunft?"
+  },
+  "o": [
+   {
+    "ru": "Она расцветёт",
+    "en": "It will bloom",
+    "de": "Sie wird blühen"
+   },
+   {
+    "ru": "Она загорится",
+    "en": "It will catch fire",
+    "de": "Sie wird brennen"
+   },
+   {
+    "ru": "Она станет морем",
+    "en": "It will become a sea",
+    "de": "Sie wird ein Meer"
+   },
+   {
+    "ru": "Она покроется снегом",
+    "en": "It will be covered with snow",
+    "de": "Sie wird voller Schnee sein"
+   }
+  ],
+  "e": {
+   "ru": "«Расцветёт, как роза», и через неё ляжет святая дорога в Цион.",
+   "en": "It will “bloom like a rose,” and a holy road to Zion will run through it.",
+   "de": "„Sie wird blühen wie eine Rose“, und ein heiliger Weg nach Zion führt hindurch."
+  }
+ }
+]

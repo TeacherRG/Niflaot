@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "К каким трём делам и в каком порядке Эзра приготовил своё сердце?",
+   "en": "For which three things, and in what order, did Ezra prepare his heart?",
+   "de": "Auf welche drei Dinge richtete Esra sein Herz, und in welcher Reihenfolge?"
+  },
+  "o": [
+   {
+    "ru": "Изучать Тору, исполнять её, учить других",
+    "en": "To study the Torah, to do it, to teach others",
+    "de": "Die Tora lernen, sie tun, andere lehren"
+   },
+   {
+    "ru": "Учить других, изучать Тору, исполнять её",
+    "en": "To teach others, to study the Torah, to do it",
+    "de": "Andere lehren, die Tora lernen, sie tun"
+   },
+   {
+    "ru": "Исполнять Тору, учить других, изучать её",
+    "en": "To do the Torah, to teach others, to study it",
+    "de": "Die Tora tun, andere lehren, sie lernen"
+   },
+   {
+    "ru": "Изучать Тору, учить других, исполнять её",
+    "en": "To study the Torah, to teach others, to do it",
+    "de": "Die Tora lernen, andere lehren, sie tun"
+   }
+  ],
+  "e": {
+   "ru": "Сначала узнай сам, потом живи так — и только потом учи: такому учителю верят.",
+   "en": "First learn it yourself, then live that way, and only then teach: people believe a teacher like that.",
+   "de": "Erst selbst lernen, dann danach leben, erst dann lehren: So einem Lehrer glaubt man."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Кого Эзра не нашёл в караване, когда осмотрел всех у реки Аґава?",
+   "en": "Who was missing from the caravan when Ezra looked everyone over by the river Ahava?",
+   "de": "Wer fehlte in der Karawane, als Esra am Fluss Ahawa alle anschaute?"
+  },
+  "o": [
+   {
+    "ru": "Левитов",
+    "en": "Levites",
+    "de": "Lewiten"
+   },
+   {
+    "ru": "Коэнов",
+    "en": "Kohanim",
+    "de": "Kohanim"
+   },
+   {
+    "ru": "Женщин",
+    "en": "Women",
+    "de": "Frauen"
+   },
+   {
+    "ru": "Детей",
+    "en": "Children",
+    "de": "Kinder"
+   }
+  ],
+  "e": {
+   "ru": "Левиты служили и пели в Храме. Эзра остановил караван, послал за ними и дождался их.",
+   "en": "Levites served and sang in the Holy Temple. Ezra stopped the caravan, sent for them and waited until they came.",
+   "de": "Lewiten dienten und sangen im Tempel. Esra hielt die Karawane an, ließ sie holen und wartete auf sie."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Сколько месяцев продолжался путь Эзры из Вавилона в Йерушалаим?",
+   "en": "How many months did Ezra’s journey from Babylonia to Jerusalem take?",
+   "de": "Wie viele Monate dauerte Esras Weg von Babylonien nach Jeruschalajim?"
+  },
+  "o": [
+   {
+    "ru": "Четыре",
+    "en": "Four",
+    "de": "Vier"
+   },
+   {
+    "ru": "Один",
+    "en": "One",
+    "de": "Einen"
+   },
+   {
+    "ru": "Девять",
+    "en": "Nine",
+    "de": "Neun"
+   },
+   {
+    "ru": "Двенадцать",
+    "en": "Twelve",
+    "de": "Zwölf"
+   }
+  ],
+  "e": {
+   "ru": "Он вышел в нисане, а в первый день ава был уже в Йерушалаиме.",
+   "en": "He set out in Nisan, and on the first day of Av he was already in Jerusalem.",
+   "de": "Er brach im Nissan auf, und am ersten Tag des Aw war er schon in Jeruschalajim."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Почему Эзра постеснялся просить у персидского царя всадников для охраны каравана?",
+   "en": "Why was Ezra ashamed to ask the king of Persia for horsemen to guard the caravan?",
+   "de": "Warum schämte sich Esra, den König von Persien um Reiter zum Schutz der Karawane zu bitten?"
+  },
+  "o": [
+   {
+    "ru": "Он уже сказал царю, что Б-г хранит ищущих Его",
+    "en": "He had already told the king that G-d is good to all who seek Him",
+    "de": "Er hatte dem König schon gesagt, dass G-tt denen hilft, die Ihn suchen"
+   },
+   {
+    "ru": "Он уже получил от царя слишком много золота",
+    "en": "He had already received too much gold from the king",
+    "de": "Er hatte vom König schon zu viel Gold bekommen"
+   },
+   {
+    "ru": "Он слышал, что всадники сами грабят караваны",
+    "en": "He had heard that the horsemen robbed caravans themselves",
+    "de": "Er hatte gehört, dass die Reiter selbst Karawanen ausrauben"
+   },
+   {
+    "ru": "Он знал, что у царя не осталось свободных коней",
+    "en": "He knew that the king had no horses to spare",
+    "de": "Er wusste, dass der König keine Pferde mehr übrig hatte"
+   }
+  ],
+  "e": {
+   "ru": "Он хотел, чтобы слова не расходились с делом, — и вместо охраны объявил пост и молитву.",
+   "en": "He wanted his deeds to match his words — so instead of guards he called for fasting and prayer.",
+   "de": "Seine Taten sollten zu seinen Worten passen – statt einer Wache rief er Fasten und Gebet aus."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "В какие будние дни, по словам мудрецов, Эзра установил читать Тору?",
+   "en": "On which weekdays, according to our Sages, did Ezra establish the reading of the Torah?",
+   "de": "An welchen Wochentagen soll man nach den Worten unserer Weisen seit Esra aus der Tora lesen?"
+  },
+  "o": [
+   {
+    "ru": "По понедельникам и четвергам",
+    "en": "On Mondays and Thursdays",
+    "de": "Montags und donnerstags"
+   },
+   {
+    "ru": "По воскресеньям и средам",
+    "en": "On Sundays and Wednesdays",
+    "de": "Sonntags und mittwochs"
+   },
+   {
+    "ru": "По вторникам и пятницам",
+    "en": "On Tuesdays and Fridays",
+    "de": "Dienstags und freitags"
+   },
+   {
+    "ru": "По воскресеньям и вторникам",
+    "en": "On Sundays and Tuesdays",
+    "de": "Sonntags und dienstags"
+   }
+  ],
+  "e": {
+   "ru": "Так никто не остаётся без Торы дольше трёх дней — и мы читаем её в эти дни до сих пор.",
+   "en": "This way no one goes without Torah for more than three days — and we still read it on these days.",
+   "de": "So bleibt niemand länger als drei Tage ohne Tora – und an diesen Tagen lesen wir sie bis heute."
+  }
+ }
+]

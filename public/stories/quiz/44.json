@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Как Элияґу и Элиша перешли Ярден?",
+   "en": "How did Elijah and Elisha cross the Jordan?",
+   "de": "Wie überquerten Elijahu und Elischa den Jarden?"
+  },
+  "o": [
+   {
+    "ru": "Элияґу ударил по воде плащом",
+    "en": "Elijah struck the water with his cloak",
+    "de": "Elijahu schlug mit seinem Mantel auf das Wasser"
+   },
+   {
+    "ru": "Их перевезли на лодке сыны пророков",
+    "en": "The young prophets took them across in a boat",
+    "de": "Prophetenschüler brachten sie mit einem Boot hinüber"
+   },
+   {
+    "ru": "Элиша поднял над водой посох Моше",
+    "en": "Elisha raised Moshe’s staff over the water",
+    "de": "Elischa hob den Stab von Mosche über das Wasser"
+   },
+   {
+    "ru": "Они прошли по мосту у Йерихо",
+    "en": "They walked over a bridge near Jericho",
+    "de": "Sie gingen bei Jericho über eine Brücke"
+   }
+  ],
+  "e": {
+   "ru": "Вода расступилась, и они прошли посуху. На обратном пути так же сделал уже Элиша.",
+   "en": "The water parted and they crossed on dry ground. On the way back Elisha did the same.",
+   "de": "Das Wasser teilte sich, und sie gingen trocken hinüber. Auf dem Rückweg tat Elischa dasselbe."
+  }
+ },
+ {
+  "p": 1,
+  "q": {
+   "ru": "О чём Элиша попросил Элияґу перед расставанием?",
+   "en": "What did Elisha ask of Elijah before they parted?",
+   "de": "Worum bat Elischa Elijahu vor dem Abschied?"
+  },
+  "o": [
+   {
+    "ru": "О двойной доле его духа",
+    "en": "For a double share of his spirit",
+    "de": "Um den doppelten Anteil an seinem Geist"
+   },
+   {
+    "ru": "О долгой и спокойной жизни",
+    "en": "For a long and peaceful life",
+    "de": "Um ein langes und ruhiges Leben"
+   },
+   {
+    "ru": "О победе над всеми врагами",
+    "en": "For victory over all enemies",
+    "de": "Um den Sieg über alle Feinde"
+   },
+   {
+    "ru": "О богатстве для сынов пророков",
+    "en": "For riches for the young prophets",
+    "de": "Um Reichtum für die Prophetenschüler"
+   }
+  ],
+  "e": {
+   "ru": "«Трудного ты просишь», — ответил учитель. Но Элиша увидел, как его взяли на небо, и просьба исполнилась.",
+   "en": "“You have asked for a hard thing,” said his teacher. But Elisha saw him taken up, and his request was granted.",
+   "de": "„Schweres hast du erbeten“, sagte der Lehrer. Doch Elischa sah ihn auffahren, und die Bitte wurde erfüllt."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Что значили слова Элиши об Элияґу: «Колесница Израиля и всадники его»?",
+   "en": "What did Elisha’s words about Elijah mean: “The chariot of Israel and its horsemen”?",
+   "de": "Was bedeuteten Elischas Worte über Elijahu: „Israels Wagen und seine Reiter“?"
+  },
+  "o": [
+   {
+    "ru": "Праведник защищает народ лучше войска",
+    "en": "A righteous person protects the people better than an army",
+    "de": "Ein Gerechter schützt das Volk besser als ein Heer"
+   },
+   {
+    "ru": "Царю Израиля пора готовиться к войне",
+    "en": "It is time for the king of Israel to prepare for war",
+    "de": "Der König von Israel soll sich für den Krieg rüsten"
+   },
+   {
+    "ru": "Элияґу раньше был военачальником царя",
+    "en": "Elijah used to be the king’s army commander",
+    "de": "Elijahu war früher Feldherr des Königs"
+   },
+   {
+    "ru": "К Ярдену приближается войско врага",
+    "en": "An enemy army is coming near the Jordan",
+    "de": "Ein feindliches Heer nähert sich dem Jarden"
+   }
+  ],
+  "e": {
+   "ru": "Через много лет теми же словами царь Йоаш оплакивал самого Элишу.",
+   "en": "Many years later King Joash wept over Elisha himself with these same words.",
+   "de": "Viele Jahre später weinte König Jehoasch mit denselben Worten um Elischa selbst."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Чему учит то, что масло вдовы остановилось, когда кончились пустые сосуды?",
+   "en": "What do we learn from the widow’s oil, which stopped when the empty jars ran out?",
+   "de": "Was lehrt uns das Öl der Witwe, das aufhörte zu fließen, als es keine leeren Gefäße mehr gab?"
+  },
+  "o": [
+   {
+    "ru": "Благословения вмещается столько, сколько мы готовы принять",
+    "en": "We receive as much blessing as we have made ready to hold",
+    "de": "Wir bekommen so viel Segen, wie wir Platz dafür schaffen"
+   },
+   {
+    "ru": "Чудо случается с человеком только один раз в жизни",
+    "en": "A miracle happens to a person only once in a lifetime",
+    "de": "Ein Wunder geschieht einem Menschen nur einmal im Leben"
+   },
+   {
+    "ru": "Просить соседей о помощи — признак слабой веры",
+    "en": "Asking your neighbors for help is a sign of weak faith",
+    "de": "Wer Nachbarn um Hilfe bittet, hat zu wenig Vertrauen"
+   },
+   {
+    "ru": "Богатство приходит только к тем, у кого нет долгов",
+    "en": "Wealth comes only to people who have no debts",
+    "de": "Reichtum kommt nur zu Menschen, die keine Schulden haben"
+   }
+  ],
+  "e": {
+   "ru": "Элиша недаром сказал: займи сосудов побольше. Сверху меры не было.",
+   "en": "Not for nothing did Elisha say: borrow plenty of jars. From above there was no limit.",
+   "de": "Nicht umsonst sagte Elischa: Leih dir möglichst viele Gefäße. Von oben gab es keine Grenze."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Чем Элиша накормил сто человек?",
+   "en": "What did Elisha feed a hundred people with?",
+   "de": "Womit machte Elischa hundert Männer satt?"
+  },
+  "o": [
+   {
+    "ru": "Двадцатью ячменными хлебами",
+    "en": "With twenty barley loaves",
+    "de": "Mit zwanzig Gerstenbroten"
+   },
+   {
+    "ru": "Одной корзиной винограда",
+    "en": "With one basket of grapes",
+    "de": "Mit einem Korb Weintrauben"
+   },
+   {
+    "ru": "Манной, сошедшей с неба",
+    "en": "With manna that came down from heaven",
+    "de": "Mit Manna, das vom Himmel fiel"
+   },
+   {
+    "ru": "Рыбой из реки Ярден",
+    "en": "With fish from the Jordan River",
+    "de": "Mit Fischen aus dem Jarden"
+   }
+  ],
+  "e": {
+   "ru": "Слуга не верил, что хватит, но все поели, и ещё осталось.",
+   "en": "His servant didn’t believe it would be enough, but everyone ate and there was some left over.",
+   "de": "Der Diener glaubte nicht, dass es reicht. Doch alle aßen, und es blieb noch etwas übrig."
+  }
+ }
+]

@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Кто повёл народ Израиля в Землю Израиля после смерти Моше?",
+   "en": "Who led the people of Israel into the Land of Israel after Moshe’s death?",
+   "de": "Wer führte das Volk Israel nach Mosches Tod ins Land Israel?"
+  },
+  "o": [
+   {
+    "ru": "Йеґошуа бин Нун",
+    "en": "Joshua bin Nun",
+    "de": "Jehoschua bin Nun"
+   },
+   {
+    "ru": "Калев бен Йефунэ",
+    "en": "Caleb son of Jephunneh",
+    "de": "Kalew ben Jefunne"
+   },
+   {
+    "ru": "Отниэль бен Кназ",
+    "en": "Othniel son of Kenaz",
+    "de": "Otniel ben Kenas"
+   },
+   {
+    "ru": "Гидон бен Йоаш",
+    "en": "Gideon son of Joash",
+    "de": "Gidon ben Joasch"
+   }
+  ],
+  "e": {
+   "ru": "Йеґошуа был преданным учеником Моше, и Всевышний сказал ему: «Будь твёрд и мужествен!»",
+   "en": "Joshua was Moshe’s devoted student, and the Almighty told him: “Be strong and brave!”",
+   "de": "Jehoschua war Mosches treuer Schüler, und der Allmächtige sagte zu ihm: „Sei stark und mutig!“"
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Где Рахав спрятала двух разведчиков, которых искала стража Йерихо?",
+   "en": "Where did Rahab hide the two spies whom the guards of Jericho were looking for?",
+   "de": "Wo versteckte Rachaw die zwei Kundschafter, die von den Wachen Jerichos gesucht wurden?"
+  },
+  "o": [
+   {
+    "ru": "На крыше, под стеблями льна",
+    "en": "On the roof, under stalks of flax",
+    "de": "Auf dem Dach, unter Flachsstängeln"
+   },
+   {
+    "ru": "В погребе, среди кувшинов с маслом",
+    "en": "In the cellar, among jars of oil",
+    "de": "Im Keller, zwischen Ölkrügen"
+   },
+   {
+    "ru": "В городской башне, под лестницей",
+    "en": "In the city tower, under the stairs",
+    "de": "Im Stadtturm, unter der Treppe"
+   },
+   {
+    "ru": "Во дворе, в пустом колодце",
+    "en": "In the yard, in an empty well",
+    "de": "Im Hof, in einem leeren Brunnen"
+   }
+  ],
+  "e": {
+   "ru": "А стражу Рахав отправила по ложному следу — к переправам Ярдена.",
+   "en": "And Rahab sent the guards off on a false trail, toward the crossings of the Jordan.",
+   "de": "Und die Wachen schickte Rachaw auf eine falsche Spur, zu den Furten des Jarden."
+  }
+ },
+ {
+  "p": 4,
+  "h": 1,
+  "q": {
+   "ru": "Откуда Рахав узнала о величии Б-га Израиля?",
+   "en": "How did Rahab learn of the greatness of the G-d of Israel?",
+   "de": "Woher wusste Rachaw, wie groß der G-tt Israels ist?"
+  },
+  "o": [
+   {
+    "ru": "Услышала рассказы о том, как Он иссушил море",
+    "en": "She heard how He had dried up the sea",
+    "de": "Sie hörte, wie Er das Meer ausgetrocknet hatte"
+   },
+   {
+    "ru": "Сама стояла у горы Синай вместе с Израилем",
+    "en": "She had stood at Mount Sinai together with Israel",
+    "de": "Sie stand selbst mit Israel am Berg Sinai"
+   },
+   {
+    "ru": "Прочитала об этом в книгах царя Йерихо",
+    "en": "She read about it in the books of the king of Jericho",
+    "de": "Sie las es in den Büchern des Königs von Jericho"
+   },
+   {
+    "ru": "Увидела, как перед Израилем остановился Ярден",
+    "en": "She saw the Jordan stop before Israel",
+    "de": "Sie sah, wie der Jarden vor Israel stehen blieb"
+   }
+  ],
+  "e": {
+   "ru": "Те же рассказы слышал весь Йерихо, но Рахав сказала: Г-сподь — Б-г на небе и на земле.",
+   "en": "All Jericho heard the same stories, but Rahab said: the L-rd is G-d in heaven and on earth.",
+   "de": "Ganz Jericho hörte dieselben Geschichten, aber Rachaw sagte: Der Ewige ist G-tt im Himmel und auf der Erde."
+  }
+ },
+ {
+  "p": 5,
+  "q": {
+   "ru": "Что Рахав привязала к окну, чтобы её семью спасли при взятии Йерихо?",
+   "en": "What did Rahab tie to her window so that her family would be saved when Jericho was captured?",
+   "de": "Was band Rachaw ans Fenster, damit ihre Familie bei der Eroberung Jerichos gerettet wird?"
+  },
+  "o": [
+   {
+    "ru": "Шнурок из красных нитей",
+    "en": "A cord of red threads",
+    "de": "Eine Schnur aus roten Fäden"
+   },
+   {
+    "ru": "Белый платок",
+    "en": "A white scarf",
+    "de": "Ein weißes Tuch"
+   },
+   {
+    "ru": "Масляный светильник",
+    "en": "An oil lamp",
+    "de": "Eine Öllampe"
+   },
+   {
+    "ru": "Связку льна",
+    "en": "A bundle of flax",
+    "de": "Ein Bündel Flachs"
+   }
+  ],
+  "e": {
+   "ru": "Вся семья Рахав должна была собраться в доме: за того, кто выйдет, разведчики не ручались.",
+   "en": "Rahab’s whole family had to stay in the house: the spies could not answer for anyone who went out.",
+   "de": "Rachaws ganze Familie musste im Haus bleiben: Für jeden, der hinausging, konnten die Kundschafter nicht einstehen."
+  }
+ },
+ {
+  "p": 5,
+  "h": 1,
+  "q": {
+   "ru": "Что сообщили Йеґошуа два разведчика, вернувшись из Йерихо?",
+   "en": "What did the two spies report to Joshua when they came back from Jericho?",
+   "de": "Was meldeten die zwei Kundschafter Jehoschua, als sie aus Jericho zurückkamen?"
+  },
+  "o": [
+   {
+    "ru": "Г-сподь отдал всю эту землю в наши руки",
+    "en": "The L-rd has given the whole land into our hands",
+    "de": "Der Ewige hat das ganze Land in unsere Hand gegeben"
+   },
+   {
+    "ru": "Народ этой земли сильнее нас, нам его не победить",
+    "en": "The people of the land are stronger than we are, we cannot win",
+    "de": "Das Volk dieses Landes ist stärker als wir, wir können nicht siegen"
+   },
+   {
+    "ru": "Стены Йерихо стары и скоро рухнут сами",
+    "en": "The walls of Jericho are old and will soon fall by themselves",
+    "de": "Die Mauern von Jericho sind alt und fallen bald von selbst"
+   },
+   {
+    "ru": "Царь Йерихо готов открыть нам ворота",
+    "en": "The king of Jericho is ready to open the gates to us",
+    "de": "Der König von Jericho will uns die Tore öffnen"
+   }
+  ],
+  "e": {
+   "ru": "А сорок лет назад из-за страха разведчиков, посланных Моше, народ проплакал всю ночь.",
+   "en": "Forty years earlier the people had cried all night because of the fear of the spies Moshe had sent.",
+   "de": "Vierzig Jahre zuvor hatte das Volk eine ganze Nacht geweint, weil Mosches Kundschafter Angst hatten."
+  }
+ }
+]

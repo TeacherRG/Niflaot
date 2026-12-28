@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Зачем народы приколачивали своих идолов гвоздями, как рассказывает Йешаяґу?",
+   "en": "Why did the nations fasten their idols with nails, as Isaiah tells?",
+   "de": "Warum nagelten die Völker ihre Götzen fest, wie Jeschajahu erzählt?"
+  },
+  "o": [
+   {
+    "ru": "Чтобы идолы не шатались",
+    "en": "So that the idols would not wobble",
+    "de": "Damit die Götzen nicht wackeln"
+   },
+   {
+    "ru": "Чтобы идолов не украли",
+    "en": "So that no one would steal the idols",
+    "de": "Damit niemand die Götzen stiehlt"
+   },
+   {
+    "ru": "Чтобы идолы стали выше",
+    "en": "To make the idols taller",
+    "de": "Damit die Götzen höher werden"
+   },
+   {
+    "ru": "Чтобы идолы не ржавели",
+    "en": "So that the idols would not rust",
+    "de": "Damit die Götzen nicht rosten"
+   }
+  ],
+  "e": {
+   "ru": "Хороша защита — идол, который сам может упасть!",
+   "en": "Some protection that is — an idol that can fall over by itself!",
+   "de": "Ein schöner Schutz ist das – ein Götze, der selbst umfallen kann!"
+  }
+ },
+ {
+  "p": 1,
+  "q": {
+   "ru": "Каким ласковым словом Йешаяґу называет маленький народ Яакова?",
+   "en": "What loving name does Isaiah give to the small people of Yaakov?",
+   "de": "Welches Kosewort hat Jeschajahu für das kleine Volk Jaakows?"
+  },
+  "o": [
+   {
+    "ru": "Червячок",
+    "en": "Little worm",
+    "de": "Würmchen"
+   },
+   {
+    "ru": "Муравей",
+    "en": "Little ant",
+    "de": "Ameise"
+   },
+   {
+    "ru": "Воробышек",
+    "en": "Little sparrow",
+    "de": "Spätzchen"
+   },
+   {
+    "ru": "Пчёлка",
+    "en": "Little bee",
+    "de": "Bienchen"
+   }
+  ],
+  "e": {
+   "ru": "«Не бойся, червячок Яаков» — и этот слабый «червячок» будет молотить горы.",
+   "en": "“Do not be afraid, little worm Yaakov” — and this weak “little worm” will thresh mountains.",
+   "de": "„Fürchte dich nicht, Würmchen Jaakow“ – und dieses schwache „Würmchen“ wird Berge dreschen."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Как исполняет своё дело слуга Г-сподень в сорок второй главе Йешаяґу?",
+   "en": "How does the servant of the L-rd do his work in chapter 42 of Isaiah?",
+   "de": "Wie erfüllt der Diener des Ewigen im 42. Kapitel von Jeschajahu seine Aufgabe?"
+  },
+  "o": [
+   {
+    "ru": "Тихо, не крича на улице",
+    "en": "Quietly, without shouting in the street",
+    "de": "Leise, ohne auf der Straße zu schreien"
+   },
+   {
+    "ru": "Быстро, на боевых колесницах",
+    "en": "Quickly, riding in war chariots",
+    "de": "Schnell, auf Streitwagen"
+   },
+   {
+    "ru": "Тайно, под чужим именем",
+    "en": "Secretly, under a false name",
+    "de": "Heimlich, unter falschem Namen"
+   },
+   {
+    "ru": "Строго, угрожая каждому мечом",
+    "en": "Harshly, threatening everyone with a sword",
+    "de": "Streng, jedem mit dem Schwert drohend"
+   }
+  ],
+  "e": {
+   "ru": "Он открывает глаза слепым не громкостью, а бережностью.",
+   "en": "He opens the eyes of the blind not by being loud, but by being gentle.",
+   "de": "Er öffnet blinde Augen nicht mit Lautstärke, sondern mit Behutsamkeit."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Как слуга Г-сподень у Йешаяґу поступит с надломленной тростью?",
+   "en": "What will the servant of the L-rd in Isaiah do with a bruised reed?",
+   "de": "Was macht der Diener des Ewigen bei Jeschajahu mit einem geknickten Rohr?"
+  },
+  "o": [
+   {
+    "ru": "Не станет её ломать",
+    "en": "He will not break it",
+    "de": "Er zerbricht es nicht"
+   },
+   {
+    "ru": "Бросит её в огонь",
+    "en": "He will throw it into the fire",
+    "de": "Er wirft es ins Feuer"
+   },
+   {
+    "ru": "Сделает из неё стрелу",
+    "en": "He will make an arrow out of it",
+    "de": "Er macht daraus einen Pfeil"
+   },
+   {
+    "ru": "Пустит её по реке",
+    "en": "He will float it down the river",
+    "de": "Er lässt es den Fluss hinuntertreiben"
+   }
+  ],
+  "e": {
+   "ru": "Надломленная трость — это усталый человек: его надо поддержать, а не добить.",
+   "en": "A bruised reed is a person who is worn out: he needs support, not another blow.",
+   "de": "Das geknickte Rohr ist ein erschöpfter Mensch: Man soll ihn stützen und nicht zerbrechen."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "За что Йешаяґу обличает Вавилон, которому было велено наказать Йеґуду?",
+   "en": "What does Isaiah blame Babylon for, when it had been sent to punish Judah?",
+   "de": "Was wirft Jeschajahu Babylon vor, das Jehuda bestrafen sollte?"
+  },
+  "o": [
+   {
+    "ru": "За жестокость, даже к старикам",
+    "en": "For its cruelty, even to the old",
+    "de": "Die Grausamkeit, sogar gegen alte Menschen"
+   },
+   {
+    "ru": "За то, что он пришёл слишком поздно",
+    "en": "For coming too late",
+    "de": "Dass es viel zu spät gekommen ist"
+   },
+   {
+    "ru": "За то, что он отпустил всех пленных",
+    "en": "For setting all the captives free",
+    "de": "Dass es alle Gefangenen freigelassen hat"
+   },
+   {
+    "ru": "За союз с царями Йеґуды",
+    "en": "For its treaty with the kings of Judah",
+    "de": "Das Bündnis mit den Königen von Jehuda"
+   }
+  ],
+  "e": {
+   "ru": "Наказать было велено, а жестокость была своя — за неё и пришлось ответить.",
+   "en": "The punishment was commanded, but the cruelty was Babylon’s own — and it had to answer for it.",
+   "de": "Strafen sollte es, aber die Grausamkeit war seine eigene. Dafür musste es sich verantworten."
+  }
+ }
+]

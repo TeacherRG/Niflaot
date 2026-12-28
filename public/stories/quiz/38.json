@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Чем царица Шевы хотела испытать царя Шломо?",
+   "en": "How did the Queen of Sheba want to test King Solomon?",
+   "de": "Womit wollte die Königin von Schwa König Schlomo prüfen?"
+  },
+  "o": [
+   {
+    "ru": "Загадками",
+    "en": "With riddles",
+    "de": "Mit Rätseln"
+   },
+   {
+    "ru": "Поединком",
+    "en": "With a duel",
+    "de": "Mit einem Zweikampf"
+   },
+   {
+    "ru": "Стрельбой из лука",
+    "en": "With archery",
+    "de": "Mit Bogenschießen"
+   },
+   {
+    "ru": "Игрой на арфе",
+    "en": "With harp playing",
+    "de": "Mit Harfenspiel"
+   }
+  ],
+  "e": {
+   "ru": "Шломо ответил на всё: не было ничего, чего он не разъяснил бы ей.",
+   "en": "Solomon answered them all: there was nothing he could not explain to her.",
+   "de": "Schlomo beantwortete alles: Es gab nichts, was er ihr nicht erklären konnte."
+  }
+ },
+ {
+  "p": 1,
+  "q": {
+   "ru": "Какие животные везли в Йерушалаим благовония и золото царицы Шевы?",
+   "en": "Which animals carried the Queen of Sheba’s spices and gold to Jerusalem?",
+   "de": "Welche Tiere trugen die Gewürze und das Gold der Königin von Schwa nach Jeruschalajim?"
+  },
+  "o": [
+   {
+    "ru": "Верблюды",
+    "en": "Camels",
+    "de": "Kamele"
+   },
+   {
+    "ru": "Слоны",
+    "en": "Elephants",
+    "de": "Elefanten"
+   },
+   {
+    "ru": "Волы",
+    "en": "Oxen",
+    "de": "Ochsen"
+   },
+   {
+    "ru": "Кони",
+    "en": "Horses",
+    "de": "Pferde"
+   }
+  ],
+  "e": {
+   "ru": "Путь царицы из далёкого южного царства лежал через пустыню.",
+   "en": "The queen’s road from her distant southern kingdom led through the desert.",
+   "de": "Der Weg der Königin aus ihrem fernen Reich im Süden führte durch die Wüste."
+  }
+ },
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "Что сказала царица Шевы, увидев мудрость и царство Шломо?",
+   "en": "What did the Queen of Sheba say when she saw Solomon’s wisdom and kingdom?",
+   "de": "Was sagte die Königin von Schwa, als sie Schlomos Weisheit und sein Reich sah?"
+  },
+  "o": [
+   {
+    "ru": "«Мне и половины не рассказали!»",
+    "en": "“I was not told even half!”",
+    "de": "„Nicht einmal die Hälfte hat man mir erzählt!“"
+   },
+   {
+    "ru": "«Мой дворец богаче твоего!»",
+    "en": "“My palace is richer than yours!”",
+    "de": "„Mein Palast ist reicher als deiner!“"
+   },
+   {
+    "ru": "«Рассказы оказались выдумкой!»",
+    "en": "“The stories turned out to be made up!”",
+    "de": "„Die Geschichten waren nur erfunden!“"
+   },
+   {
+    "ru": "«Я останусь здесь навсегда!»",
+    "en": "“I will stay here forever!”",
+    "de": "„Ich bleibe für immer hier!“"
+   }
+  ],
+  "e": {
+   "ru": "А потом она благословила не Шломо, а Г-спода, Который дал Израилю такого царя.",
+   "en": "And then she blessed not Solomon, but the L-rd, Who had given Israel such a king.",
+   "de": "Und dann pries sie nicht Schlomo, sondern den Ewigen, der Israel einen solchen König gab."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Чего в Йерушалаиме при царе Шломо было так много, «как камней»?",
+   "en": "What was as common as stones in Jerusalem in King Solomon’s days?",
+   "de": "Wovon gab es in Jeruschalajim zur Zeit von König Schlomo so viel wie Steine?"
+  },
+  "o": [
+   {
+    "ru": "Серебра",
+    "en": "Silver",
+    "de": "Von Silber"
+   },
+   {
+    "ru": "Жемчуга",
+    "en": "Pearls",
+    "de": "Von Perlen"
+   },
+   {
+    "ru": "Железа",
+    "en": "Iron",
+    "de": "Von Eisen"
+   },
+   {
+    "ru": "Стекла",
+    "en": "Glass",
+    "de": "Von Glas"
+   }
+  ],
+  "e": {
+   "ru": "Но люди со всей земли приходили к Шломо не за богатством, а послушать его мудрость.",
+   "en": "But people came to Solomon from all over the earth not for riches, but to hear his wisdom.",
+   "de": "Aber die Menschen kamen aus aller Welt nicht wegen des Reichtums zu Schlomo, sondern um seine Weisheit zu hören."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "С каким словом святого языка связано имя царя Шломо?",
+   "en": "Which word of the holy tongue is King Solomon’s Hebrew name connected with?",
+   "de": "Mit welchem Wort der heiligen Sprache hängt der Name von König Schlomo zusammen?"
+  },
+  "o": [
+   {
+    "ru": "«Шалом» — мир",
+    "en": "“Shalom” — peace",
+    "de": "„Schalom“ – Frieden"
+   },
+   {
+    "ru": "«Шемеш» — солнце",
+    "en": "“Shemesh” — sun",
+    "de": "„Schemesch“ – Sonne"
+   },
+   {
+    "ru": "«Шемен» — масло",
+    "en": "“Shemen” — oil",
+    "de": "„Schemen“ – Öl"
+   },
+   {
+    "ru": "«Шамаим» — небо",
+    "en": "“Shamayim” — heaven",
+    "de": "„Schamajim“ – Himmel"
+   }
+  ],
+  "e": {
+   "ru": "При нём Израиль жил спокойно, «каждый под виноградником своим и под смоковницей своею».",
+   "en": "In his days Israel lived in safety, “each person under his own grapevine and under his own fig tree.”",
+   "de": "Zu seiner Zeit lebte Israel in Sicherheit, „jeder unter seinem Weinstock und unter seinem Feigenbaum“."
+  }
+ }
+]

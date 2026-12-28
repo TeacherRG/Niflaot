@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Что на святом языке значит слово «ґевель», которое повторяет Коґелет?",
+   "en": "What does the word “hevel”, which Kohelet repeats, mean in the Holy Tongue?",
+   "de": "Was bedeutet das Wort „Hewel“, das Kohelet immer wieder sagt, in der heiligen Sprache?"
+  },
+  "o": [
+   {
+    "ru": "Пар изо рта",
+    "en": "A puff of breath",
+    "de": "Hauch vor dem Mund"
+   },
+   {
+    "ru": "Морская волна",
+    "en": "A wave of the sea",
+    "de": "Hohe Welle im Meer"
+   },
+   {
+    "ru": "Пустой кувшин",
+    "en": "An empty jug",
+    "de": "Leerer Krug"
+   },
+   {
+    "ru": "Сухой лист",
+    "en": "A dry leaf",
+    "de": "Trockenes Blatt"
+   }
+  ],
+  "e": {
+   "ru": "Вот он был на морозе — и вот его нет. Обычно это слово переводят «суета».",
+   "en": "You see it in frosty air, and then it’s gone. The word is usually translated as “vanity”.",
+   "de": "In der Kälte sieht man ihn, und schon ist er weg. Oft übersetzt man das Wort mit „Nichtigkeit“."
+  }
+ },
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "Как мудрецы объясняют слова Коґелета «нет ничего нового под солнцем»?",
+   "en": "How do our Sages explain Kohelet’s words “there is nothing new under the sun”?",
+   "de": "Wie erklären unsere Weisen Kohelets Worte „Es gibt nichts Neues unter der Sonne“?"
+  },
+  "o": [
+   {
+    "ru": "Они о том, что живёт только этим миром",
+    "en": "They are about what belongs only to this world",
+    "de": "Sie meinen das, was nur zu dieser Welt gehört"
+   },
+   {
+    "ru": "Они о том, что растёт только летом",
+    "en": "They are about what grows only in summer",
+    "de": "Sie meinen das, was nur im Sommer wächst"
+   },
+   {
+    "ru": "Они о том, что видно только днём",
+    "en": "They are about what is seen only by day",
+    "de": "Sie meinen das, was man nur am Tag sieht"
+   },
+   {
+    "ru": "Они о том, что было только в Египте",
+    "en": "They are about what happened only in Egypt",
+    "de": "Sie meinen das, was nur in Ägypten geschah"
+   }
+  ],
+  "e": {
+   "ru": "А то, что связано с Тем, Кто выше солнца, остаётся навсегда.",
+   "en": "But whatever is bound to the One Who is above the sun remains forever.",
+   "de": "Was aber mit Dem verbunden ist, Der über der Sonne steht, das bleibt für immer."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Сколько «времён» перечисляет Коґелет: «время плакать и время смеяться…»?",
+   "en": "How many “times” does Kohelet list, like “a time to weep and a time to laugh”?",
+   "de": "Wie viele „Zeiten“ zählt Kohelet auf, etwa „eine Zeit zu weinen und eine Zeit zu lachen“?"
+  },
+  "o": [
+   {
+    "ru": "Двадцать восемь",
+    "en": "Twenty-eight",
+    "de": "Achtundzwanzig"
+   },
+   {
+    "ru": "Двенадцать",
+    "en": "Twelve",
+    "de": "Zwölf"
+   },
+   {
+    "ru": "Семь",
+    "en": "Seven",
+    "de": "Sieben"
+   },
+   {
+    "ru": "Сорок",
+    "en": "Forty",
+    "de": "Vierzig"
+   }
+  ],
+  "e": {
+   "ru": "Это четырнадцать пар. Мудрость не только в том, что делать, но и в том, когда.",
+   "en": "They make fourteen pairs. Wisdom is knowing not only what to do, but when.",
+   "de": "Das sind vierzehn Paare. Weise ist, wer nicht nur weiß, was er tut, sondern auch, wann."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Почему, по словам Коґелета, двоим лучше, чем одному?",
+   "en": "Why are two better than one, according to Kohelet?",
+   "de": "Warum haben es laut Kohelet zwei besser als einer?"
+  },
+  "o": [
+   {
+    "ru": "Если упадут, один поднимет другого",
+    "en": "If they fall, one will lift up the other",
+    "de": "Wenn sie fallen, hilft einer dem anderen auf"
+   },
+   {
+    "ru": "Если запоют, их услышат издалека",
+    "en": "If they sing, they will be heard from afar",
+    "de": "Wenn sie singen, hört man sie von Weitem"
+   },
+   {
+    "ru": "Если проголодаются, один уступит другому",
+    "en": "If they are hungry, one will give way to the other",
+    "de": "Wenn sie hungrig sind, verzichtet einer für den anderen"
+   },
+   {
+    "ru": "Если заблудятся, один залезет на дерево",
+    "en": "If they get lost, one will climb a tree",
+    "de": "Wenn sie sich verirren, klettert einer auf einen Baum"
+   }
+  ],
+  "e": {
+   "ru": "«Горе одинокому, который упадёт, и нет другого, чтобы поднять его».",
+   "en": "“Woe to the one who is alone and falls, with no one else to lift him up.”",
+   "de": "„Wehe dem Einsamen, der fällt, und kein anderer ist da, der ihm aufhilft.“"
+  }
+ },
+ {
+  "p": 5,
+  "h": 1,
+  "q": {
+   "ru": "О чём Коґелет просит помнить юношу, которому говорит «Радуйся»?",
+   "en": "What does Kohelet ask the young man to remember when he tells him “Be happy”?",
+   "de": "Woran soll der junge Mensch denken, zu dem Kohelet sagt: „Freu dich“?"
+  },
+  "o": [
+   {
+    "ru": "За всё придётся дать ответ Б-гу",
+    "en": "He will have to answer to G-d for everything",
+    "de": "Dass er sich vor G-tt für alles verantworten muss"
+   },
+   {
+    "ru": "Молодость бывает только у богатых",
+    "en": "Only the rich are ever truly young",
+    "de": "Dass nur reiche Leute wirklich jung sein können"
+   },
+   {
+    "ru": "Веселиться можно только в праздники",
+    "en": "People may be merry only on holidays",
+    "de": "Dass man nur an Feiertagen fröhlich sein darf"
+   },
+   {
+    "ru": "Серебро надо копить с детства",
+    "en": "Silver must be saved from childhood on",
+    "de": "Dass man von klein auf Silber sammeln muss"
+   }
+  ],
+  "e": {
+   "ru": "Не «не радуйся», а «радуйся — и помни Создателя твоего в дни юности твоей».",
+   "en": "Not “don’t be happy”, but “be happy, and remember your Creator in the days of your youth”.",
+   "de": "Nicht „freu dich nicht“, sondern: „Freu dich – und denk an deinen Schöpfer in den Tagen deiner Jugend.“"
+  }
+ }
+]

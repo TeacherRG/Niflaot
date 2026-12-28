@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Какой город Шауль спас от аммонитян в начале своего царствования?",
+   "en": "Which town did Saul save from the Ammonites at the beginning of his reign?",
+   "de": "Welche Stadt rettete Schaul am Anfang seiner Herrschaft vor den Ammonitern?"
+  },
+  "o": [
+   {
+    "ru": "Явеш-Гилад",
+    "en": "Jabesh-gilead",
+    "de": "Jawesch-Gilad"
+   },
+   {
+    "ru": "Бейт-Лехем",
+    "en": "Bethlehem",
+    "de": "Bet-Lechem"
+   },
+   {
+    "ru": "Йерихо",
+    "en": "Jericho",
+    "de": "Jericho"
+   },
+   {
+    "ru": "Беэр-Шеву",
+    "en": "Beer-sheba",
+    "de": "Be’er-Schewa"
+   }
+  ],
+  "e": {
+   "ru": "Жители не забыли этого: через много лет они с честью похоронили Шауля.",
+   "en": "The people of the town did not forget: many years later they buried Saul with honor.",
+   "de": "Die Bewohner vergaßen es nicht: Viele Jahre später begruben sie Schaul in Ehren."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Сколько дней Шауль должен был ждать Шмуэля в Гилгале?",
+   "en": "How many days was Saul supposed to wait for Samuel in Gilgal?",
+   "de": "Wie viele Tage sollte Schaul in Gilgal auf Schmuel warten?"
+  },
+  "o": [
+   {
+    "ru": "Семь",
+    "en": "Seven",
+    "de": "Sieben"
+   },
+   {
+    "ru": "Три",
+    "en": "Three",
+    "de": "Drei"
+   },
+   {
+    "ru": "Десять",
+    "en": "Ten",
+    "de": "Zehn"
+   },
+   {
+    "ru": "Сорок",
+    "en": "Forty",
+    "de": "Vierzig"
+   }
+  ],
+  "e": {
+   "ru": "Шауль не дотерпел совсем немного: Шмуэль пришёл, едва он закончил приносить жертву.",
+   "en": "Saul gave up only a little too soon: he had barely finished the offering when Samuel came.",
+   "de": "Es fehlte nur ganz wenig: Kaum hatte Schaul die Gabe dargebracht, da kam Schmuel."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Чему учат слова Йонатана перед вылазкой на скалу к пелиштимлянам?",
+   "en": "What do Jonathan’s words teach before he climbs the cliff to the Philistines?",
+   "de": "Was lehren Jehonatans Worte, bevor er auf den Felsen zu den Philistern klettert?"
+  },
+  "o": [
+   {
+    "ru": "Г-сподь может спасти и через немногих",
+    "en": "The L-rd can save even by a few",
+    "de": "Der Ewige kann auch durch wenige retten"
+   },
+   {
+    "ru": "Побеждает тот, у кого больше колесниц",
+    "en": "The one with more chariots wins",
+    "de": "Es siegt, wer mehr Wagen hat"
+   },
+   {
+    "ru": "В бой идут только по приказу царя",
+    "en": "You go into battle only on the king’s order",
+    "de": "In den Kampf zieht man nur auf Befehl des Königs"
+   },
+   {
+    "ru": "Врага надо брать долгой осадой",
+    "en": "An enemy must be worn down by a long siege",
+    "de": "Einen Feind besiegt man durch lange Belagerung"
+   }
+  ],
+  "e": {
+   "ru": "Йонатан поднялся на скалу вдвоём с оруженосцем — и в стане врагов началось смятение.",
+   "en": "Jonathan climbed the cliff with only his armor-bearer — and confusion broke out in the enemy camp.",
+   "de": "Jehonatan kletterte nur mit seinem Waffenträger hinauf – und im Lager der Feinde brach Verwirrung aus."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Что, по словам Шмуэля Шаулю, лучше жертвы?",
+   "en": "What did Samuel tell Saul is better than an offering?",
+   "de": "Was ist nach Schmuels Worten an Schaul besser als eine Opfergabe?"
+  },
+  "o": [
+   {
+    "ru": "Послушание голосу Г-спода",
+    "en": "To obey the voice of the L-rd",
+    "de": "Auf die Stimme des Ewigen zu hören"
+   },
+   {
+    "ru": "Победа над врагами Израиля",
+    "en": "To defeat the enemies of Israel",
+    "de": "Die Feinde Israels zu besiegen"
+   },
+   {
+    "ru": "Любовь и похвала народа",
+    "en": "To be loved and praised by the people",
+    "de": "Vom Volk geliebt und gelobt zu werden"
+   },
+   {
+    "ru": "Богатая добыча для войска",
+    "en": "To win rich spoils for the army",
+    "de": "Dem Heer reiche Beute zu bringen"
+   }
+  ],
+  "e": {
+   "ru": "Шауль оставил лучший скот Амалека «для жертвы», хотя ему велели не брать ничего.",
+   "en": "Saul kept the best of Amalek’s animals “for an offering,” though he had been told to take nothing.",
+   "de": "Schaul behielt Amaleks bestes Vieh „als Opfergabe“, obwohl er nichts nehmen sollte."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Что разорвалось, когда Шауль в отчаянии пытался удержать Шмуэля?",
+   "en": "What tore when Saul, in despair, tried to hold Samuel back?",
+   "de": "Was riss, als Schaul verzweifelt versuchte, Schmuel festzuhalten?"
+  },
+  "o": [
+   {
+    "ru": "Край одежды",
+    "en": "The edge of a robe",
+    "de": "Der Saum eines Gewandes"
+   },
+   {
+    "ru": "Свиток Торы",
+    "en": "A Torah scroll",
+    "de": "Eine Torarolle"
+   },
+   {
+    "ru": "Ремень щита",
+    "en": "The strap of a shield",
+    "de": "Der Riemen eines Schildes"
+   },
+   {
+    "ru": "Полог шатра",
+    "en": "The flap of a tent",
+    "de": "Das Tuch eines Zeltes"
+   }
+  ],
+  "e": {
+   "ru": "Шмуэль сказал: «Сегодня оторвал Г-сподь царство Израиля от тебя» — и всё же горевал о Шауле.",
+   "en": "Samuel said, “Today the L-rd has torn the kingdom of Israel away from you” — and still he mourned for Saul.",
+   "de": "Schmuel sagte: „Heute hat der Ewige das Königreich Israel von dir abgerissen“ – und trauerte doch um Schaul."
+  }
+ }
+]

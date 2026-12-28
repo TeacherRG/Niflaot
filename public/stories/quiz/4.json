@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Чем закончился первый поход Израиля на город Ай?",
+   "en": "How did Israel’s first attack on the city of Ai end?",
+   "de": "Wie endete der erste Feldzug Israels gegen die Stadt Ai?"
+  },
+  "o": [
+   {
+    "ru": "Воины Израиля бежали от жителей Ая",
+    "en": "The warriors of Israel ran from the men of Ai",
+    "de": "Die Krieger Israels flohen vor den Männern von Ai"
+   },
+   {
+    "ru": "Стены Ая рухнули от громкого звука шофаров",
+    "en": "The walls of Ai fell at the loud sound of the shofars",
+    "de": "Die Mauern von Ai stürzten beim lauten Klang der Schofarot ein"
+   },
+   {
+    "ru": "Жители Ая сами открыли ворота",
+    "en": "The people of Ai opened the gates themselves",
+    "de": "Die Bewohner von Ai öffneten selbst die Tore"
+   },
+   {
+    "ru": "Израиль заключил с Аем вечный мир",
+    "en": "Israel made an everlasting peace with Ai",
+    "de": "Israel schloss mit Ai einen ewigen Frieden"
+   }
+  ],
+  "e": {
+   "ru": "Разведчики были слишком уверены в себе: «Хватит двух-трёх тысяч человек».",
+   "en": "The spies were too sure of themselves: “Two or three thousand men are enough.”",
+   "de": "Die Kundschafter waren sich zu sicher: „Zwei- oder dreitausend Männer reichen.“"
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Почему Всевышний сказал «Согрешил Израиль», хотя запретное взял один Ахан?",
+   "en": "Why did the Almighty say “Israel has sinned” when only Achan had taken what was forbidden?",
+   "de": "Warum sagte der Allmächtige „Israel hat gesündigt“, obwohl nur Achan das Verbotene genommen hatte?"
+  },
+  "o": [
+   {
+    "ru": "Весь народ видел это и помогал Ахану",
+    "en": "The whole people saw it and helped Achan",
+    "de": "Das ganze Volk sah es und half Achan"
+   },
+   {
+    "ru": "Все евреи в ответе друг за друга",
+    "en": "All Jews are responsible for one another",
+    "de": "Alle Juden bürgen füreinander"
+   },
+   {
+    "ru": "Ахан был вождём всего Израиля",
+    "en": "Achan was the leader of all Israel",
+    "de": "Achan war der Anführer von ganz Israel"
+   },
+   {
+    "ru": "Народ отказался идти на город Ай",
+    "en": "The people refused to march against Ai",
+    "de": "Das Volk weigerte sich, gegen Ai zu ziehen"
+   }
+  ],
+  "e": {
+   "ru": "Народ — как одно тело: заноза в пальце, а больно всему телу.",
+   "en": "The people are like one body: the splinter is in a finger, but the whole body hurts.",
+   "de": "Das Volk ist wie ein Körper: Der Splitter steckt im Finger, aber der ganze Körper spürt ihn."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Где Ахан спрятал плащ, серебро и золото из Йерихо?",
+   "en": "Where did Achan hide the cloak, the silver and the gold from Jericho?",
+   "de": "Wo versteckte Achan den Mantel, das Silber und das Gold aus Jericho?"
+  },
+  "o": [
+   {
+    "ru": "В земле, в своём шатре",
+    "en": "In the ground, inside his tent",
+    "de": "In der Erde, in seinem Zelt"
+   },
+   {
+    "ru": "В пещере у Ярдена",
+    "en": "In a cave by the Jordan",
+    "de": "In einer Höhle am Jarden"
+   },
+   {
+    "ru": "В мешке с зерном",
+    "en": "In a sack of grain",
+    "de": "In einem Getreidesack"
+   },
+   {
+    "ru": "Под камнями Гилгаля",
+    "en": "Under the stones of Gilgal",
+    "de": "Unter den Steinen von Gilgal"
+   }
+  ],
+  "e": {
+   "ru": "Ахан признался Йеґошуа во всём, и мудрецы говорят, что признание искупило его.",
+   "en": "Achan confessed everything to Joshua, and our Sages say that his confession brought him forgiveness.",
+   "de": "Achan gestand Jehoschua alles, und unsere Weisen sagen, dass sein Geständnis die Schuld sühnte."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Как Йеґошуа выманил войско Ая из города?",
+   "en": "How did Joshua lure the army of Ai out of the city?",
+   "de": "Wie lockte Jehoschua das Heer von Ai aus der Stadt?"
+  },
+  "o": [
+   {
+    "ru": "Притворился, что Израиль бежит",
+    "en": "He pretended that Israel was running away",
+    "de": "Er tat so, als würde Israel fliehen"
+   },
+   {
+    "ru": "Пообещал царю Ая золото",
+    "en": "He promised the king of Ai gold",
+    "de": "Er versprach dem König von Ai Gold"
+   },
+   {
+    "ru": "Послал к воротам города большое стадо овец",
+    "en": "He sent a large flock of sheep to the city gates",
+    "de": "Er schickte eine große Schafherde vor die Stadttore"
+   },
+   {
+    "ru": "Позвал царя Ая на пир",
+    "en": "He invited the king of Ai to a feast",
+    "de": "Er lud den König von Ai zu einem Fest ein"
+   }
+  ],
+  "e": {
+   "ru": "Пока войско Ая гналось за Израилем, отряд из засады вошёл в пустой город.",
+   "en": "While the army of Ai was chasing Israel, the men in ambush entered the empty city.",
+   "de": "Während das Heer von Ai Israel verfolgte, drang der Trupp aus dem Hinterhalt in die leere Stadt ein."
+  }
+ },
+ {
+  "p": 4,
+  "h": 1,
+  "q": {
+   "ru": "На скольких языках, по словам мудрецов, записали Тору на камнях у горы Эйваль?",
+   "en": "According to our Sages, in how many languages was the Torah written on the stones at Mount Ebal?",
+   "de": "In wie vielen Sprachen schrieb man die Tora am Berg Ewal auf Steine, wie unsere Weisen sagen?"
+  },
+  "o": [
+   {
+    "ru": "На семидесяти",
+    "en": "In seventy",
+    "de": "In siebzig"
+   },
+   {
+    "ru": "На двенадцати",
+    "en": "In twelve",
+    "de": "In zwölf"
+   },
+   {
+    "ru": "На семи",
+    "en": "In seven",
+    "de": "In sieben"
+   },
+   {
+    "ru": "На двух",
+    "en": "In two",
+    "de": "In zwei"
+   }
+  ],
+  "e": {
+   "ru": "Любой народ мира мог прийти и прочитать слова Торы на своём языке.",
+   "en": "Any people in the world could come and read the words of the Torah in its own language.",
+   "de": "Jedes Volk der Welt konnte kommen und die Worte der Tora in seiner Sprache lesen."
+  }
+ }
+]

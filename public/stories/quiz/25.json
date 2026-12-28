@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Что люди Давида делали в пустыне для богача Наваля?",
+   "en": "What did David’s men do in the wilderness for the rich man Nabal?",
+   "de": "Was taten Davids Leute in der Wüste für den reichen Nawal?"
+  },
+  "o": [
+   {
+    "ru": "Охраняли его стада и пастухов",
+    "en": "They protected his flocks and shepherds",
+    "de": "Sie beschützten seine Herden und Hirten"
+   },
+   {
+    "ru": "Строили ему новый дом",
+    "en": "They built him a new house",
+    "de": "Sie bauten ihm ein neues Haus"
+   },
+   {
+    "ru": "Стригли его овец",
+    "en": "They sheared his sheep",
+    "de": "Sie schoren im Frühjahr alle seine Schafe"
+   },
+   {
+    "ru": "Копали ему колодцы",
+    "en": "They dug wells for him",
+    "de": "Sie gruben ihm Brunnen"
+   }
+  ],
+  "e": {
+   "ru": "«Стеной были они вокруг нас и ночью и днём», — говорили пастухи. А Наваль отказал Давиду даже в хлебе.",
+   "en": "“They were a wall around us, by night and by day,” said the shepherds. Yet Nabal refused David even bread.",
+   "de": "„Eine Mauer waren sie um uns“, sagten die Hirten. Doch Nawal gab David nicht einmal Brot."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Кто выехал навстречу Давиду и остановил его поход на Наваля?",
+   "en": "Who rode out to meet David and stopped his march against Nabal?",
+   "de": "Wer ritt David entgegen und hielt ihn auf dem Weg zu Nawal auf?"
+  },
+  "o": [
+   {
+    "ru": "Авигаиль, жена Наваля",
+    "en": "Abigail, Nabal’s wife",
+    "de": "Awigajil, Nawals Frau"
+   },
+   {
+    "ru": "Михаль, дочь Шауля",
+    "en": "Michal, Saul’s daughter",
+    "de": "Michal, Schauls Tochter"
+   },
+   {
+    "ru": "Йонатан, сын Шауля",
+    "en": "Jonathan, Saul’s son",
+    "de": "Jehonatan, Schauls Sohn"
+   },
+   {
+    "ru": "Авнер, военачальник Шауля",
+    "en": "Abner, Saul’s commander",
+    "de": "Awner, Schauls Heerführer"
+   }
+  ],
+  "e": {
+   "ru": "Она привезла двести хлебов, вино и смоквы — и мудрое слово, которое оказалось сильнее четырёхсот мечей.",
+   "en": "She brought two hundred loaves, wine and figs — and a wise word that was stronger than four hundred swords.",
+   "de": "Sie brachte zweihundert Brote, Wein und Feigen – und ein kluges Wort, das stärker war als vierhundert Schwerter."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Какой мыслью Авигаиль удержала Давида от мести Навалю?",
+   "en": "With what thought did Abigail keep David from taking revenge on Nabal?",
+   "de": "Mit welchem Gedanken brachte Awigajil David dazu, auf die Rache an Nawal zu verzichten?"
+  },
+  "o": [
+   {
+    "ru": "Будущему царю нельзя проливать кровь напрасно",
+    "en": "A future king must not shed blood for nothing",
+    "de": "Ein künftiger König soll nicht grundlos Blut vergießen"
+   },
+   {
+    "ru": "У Наваля больше воинов, чем у Давида",
+    "en": "Nabal has more soldiers than David",
+    "de": "Nawal hat mehr Krieger als David"
+   },
+   {
+    "ru": "Шауль уже близко и услышит шум битвы",
+    "en": "Saul is already near and will hear the battle",
+    "de": "Schaul ist schon nah und wird den Kampf hören"
+   },
+   {
+    "ru": "Наваль завтра сам привезёт всё нужное",
+    "en": "Nabal himself will bring everything tomorrow",
+    "de": "Nawal bringt morgen selbst alles, was nötig ist"
+   }
+  ],
+  "e": {
+   "ru": "Давид ответил ей: «Благословен разум твой, и благословенна ты, удержавшая меня от кровопролития!»",
+   "en": "David answered: “Blessed is your good sense, and blessed are you, who kept me from shedding blood!”",
+   "de": "David antwortete: „Gesegnet sei deine Klugheit, und gesegnet seist du!“ Und die Männer kehrten um."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Почему Шаулю пришлось переодеться, чтобы пойти к вызывательнице духов в Эйн-Дор?",
+   "en": "Why did Saul have to disguise himself to go to the woman in En-dor who called up spirits?",
+   "de": "Warum musste sich Schaul verkleiden, um zur Totenbeschwörerin nach Ejn-Dor zu gehen?"
+  },
+  "o": [
+   {
+    "ru": "Он сам изгнал таких людей из страны",
+    "en": "He himself had driven such people out of the land",
+    "de": "Er selbst hatte solche Leute aus dem Land vertrieben"
+   },
+   {
+    "ru": "Он дал Шмуэлю обет не покидать Гиву",
+    "en": "He had made a vow to Samuel never to leave Gibeah",
+    "de": "Er hatte Schmuel gelobt, die Stadt Giwa nie zu verlassen"
+   },
+   {
+    "ru": "Он проиграл этот город Давиду",
+    "en": "He had lost that town to David",
+    "de": "Er hatte diese Stadt an David verloren"
+   },
+   {
+    "ru": "Он боялся встретить там Йонатана",
+    "en": "He was afraid of meeting Jonathan there",
+    "de": "Er hatte Angst, dort Jehonatan zu treffen"
+   }
+  ],
+  "e": {
+   "ru": "Тора запрещает ворожбу, и Шауль сам следил за этим законом — пока страх не оказался сильнее.",
+   "en": "The Torah forbids fortune-telling, and Saul himself had enforced this law — until his fear was stronger.",
+   "de": "Die Tora verbietet Wahrsagerei. Schaul hatte selbst auf dieses Gesetz geachtet – bis die Angst stärker war."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Кто шёл всю ночь, чтобы с честью похоронить Шауля и его сыновей?",
+   "en": "Who walked all night to bury Saul and his sons with honor?",
+   "de": "Wer ging die ganze Nacht, um Schaul und seine Söhne in Ehren zu begraben?"
+  },
+  "o": [
+   {
+    "ru": "Жители Явеш-Гилада",
+    "en": "The people of Jabesh-gilead",
+    "de": "Die Leute von Jawesch-Gilad"
+   },
+   {
+    "ru": "Жители Бейт-Лехема",
+    "en": "The people of Bethlehem",
+    "de": "Die Leute von Bet-Lechem"
+   },
+   {
+    "ru": "Жители Хеврона",
+    "en": "The people of Hebron",
+    "de": "Die Leute von Chewron"
+   },
+   {
+    "ru": "Жители Шило",
+    "en": "The people of Shiloh",
+    "de": "Die Leute von Schilo"
+   }
+  ],
+  "e": {
+   "ru": "Когда-то Шауль спас их город от аммонитян — и они помнили добро много лет.",
+   "en": "Saul had once saved their town from the Ammonites — and they remembered the good for many years.",
+   "de": "Schaul hatte einst ihre Stadt vor den Ammonitern gerettet. Das Gute vergaßen sie auch nach Jahren nicht."
+  }
+ }
+]

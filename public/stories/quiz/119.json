@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Какое чудо случилось, когда Всевышний исцелил царя Хизкияґу?",
+   "en": "What miracle happened when the Almighty healed King Hezekiah?",
+   "de": "Welches Wunder geschah, als der Allmächtige König Chiskijahu heilte?"
+  },
+  "o": [
+   {
+    "ru": "Солнечная тень пошла назад",
+    "en": "The sun’s shadow moved backward",
+    "de": "Der Schatten der Sonne ging zurück"
+   },
+   {
+    "ru": "Воды Ярдена расступились",
+    "en": "The waters of the Jordan parted",
+    "de": "Das Wasser des Jarden teilte sich"
+   },
+   {
+    "ru": "С неба выпала манна",
+    "en": "Manna fell from heaven",
+    "de": "Manna fiel vom Himmel"
+   },
+   {
+    "ru": "Зацвёл сухой посох",
+    "en": "A dry staff blossomed",
+    "de": "Ein trockener Stab blühte auf"
+   }
+  ],
+  "e": {
+   "ru": "Тень вернулась на десять ступеней, и об этом услышали даже в далёком Вавилоне.",
+   "en": "The shadow went back ten steps, and people heard about it even in faraway Babylon.",
+   "de": "Der Schatten ging zehn Stufen zurück, und sogar das ferne Babylonien erfuhr es."
+  }
+ },
+ {
+  "p": 1,
+  "q": {
+   "ru": "Откуда приехали послы, которым царь Хизкияґу показал свои сокровища?",
+   "en": "Where did the envoys come from to whom King Hezekiah showed his treasures?",
+   "de": "Woher kamen die Gesandten, denen König Chiskijahu seine Schätze zeigte?"
+  },
+  "o": [
+   {
+    "ru": "Из Вавилона",
+    "en": "From Babylon",
+    "de": "Aus Babylonien"
+   },
+   {
+    "ru": "Из Египта",
+    "en": "From Egypt",
+    "de": "Aus Ägypten"
+   },
+   {
+    "ru": "Из Персии",
+    "en": "From Persia",
+    "de": "Aus Persien"
+   },
+   {
+    "ru": "Из Дамаска",
+    "en": "From Damascus",
+    "de": "Aus Damaskus"
+   }
+  ],
+  "e": {
+   "ru": "Вавилон тогда был просто далёкой страной. Храм его войско сожжёт больше чем через сто лет.",
+   "en": "Babylonia was then just a distant country. Its army would burn the Holy Temple over a hundred years later.",
+   "de": "Babylonien war damals nur ein fernes Land. Erst über hundert Jahre später verbrannte sein Heer den Tempel."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Что показал царь Хизкияґу гостям, приехавшим узнать о чуде?",
+   "en": "What did King Hezekiah show the guests who had come to find out about the miracle?",
+   "de": "Was zeigte König Chiskijahu den Gästen, die etwas über das Wunder erfahren wollten?"
+  },
+  "o": [
+   {
+    "ru": "Золото, благовония и оружие",
+    "en": "Gold, spices and weapons",
+    "de": "Gold, Gewürze und Waffen"
+   },
+   {
+    "ru": "Школы, где дети учат Тору",
+    "en": "Schools where children learned Torah",
+    "de": "Schulen, in denen Kinder Tora lernten"
+   },
+   {
+    "ru": "Могилы царей дома Давида",
+    "en": "The tombs of the kings of David’s house",
+    "de": "Die Gräber der Könige aus dem Haus Davids"
+   },
+   {
+    "ru": "Брошенный лагерь Санхерива",
+    "en": "Sennacherib’s abandoned camp",
+    "de": "Das verlassene Lager von Sancheriw"
+   }
+  ],
+  "e": {
+   "ru": "Гости спрашивали о чуде, а увидели кладовые. Похвала бывает испытанием труднее войны.",
+   "en": "The guests asked about a miracle and were shown storerooms. Praise can be a harder test than war.",
+   "de": "Die Gäste fragten nach dem Wunder und sahen Schatzkammern. Lob kann schwerer sein als Krieg."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Что предсказал пророк Йешаяґу царю Хизкияґу после отъезда вавилонских гостей?",
+   "en": "What did the prophet Isaiah foretell to King Hezekiah after the visit from Babylon?",
+   "de": "Was sagte der Prophet Jeschajahu König Chiskijahu nach dem Besuch aus Babylonien voraus?"
+  },
+  "o": [
+   {
+    "ru": "Все сокровища унесут в Вавилон",
+    "en": "All the treasures will be carried off to Babylon",
+    "de": "Alle Schätze werden nach Babylonien weggetragen"
+   },
+   {
+    "ru": "Гости вернутся с ещё большими дарами",
+    "en": "The guests will return with even greater gifts",
+    "de": "Die Gäste kommen mit noch größeren Geschenken wieder"
+   },
+   {
+    "ru": "Вавилон заключит с ним вечный мир",
+    "en": "Babylonia will make eternal peace with him",
+    "de": "Babylonien wird ewigen Frieden mit ihm schließen"
+   },
+   {
+    "ru": "Санхерив снова осадит Йерушалаим",
+    "en": "Sennacherib will besiege Jerusalem again",
+    "de": "Sancheriw wird Jeruschalajim noch einmal belagern"
+   }
+  ],
+  "e": {
+   "ru": "Так и случилось: через много лет вавилоняне пришли по той же дороге, уже не с подарками.",
+   "en": "And so it was: years later the Babylonians came by the same road, and not with gifts.",
+   "de": "So geschah es: Viele Jahre später kamen die Babylonier auf demselben Weg, diesmal ohne Geschenke."
+  }
+ },
+ {
+  "p": 4,
+  "h": 1,
+  "q": {
+   "ru": "Как царь Хизкияґу принял упрёк пророка Йешаяґу из-за вавилонских гостей?",
+   "en": "How did King Hezekiah take the prophet Isaiah’s rebuke about the guests from Babylon?",
+   "de": "Wie nahm König Chiskijahu den Vorwurf des Propheten Jeschajahu wegen der Gäste aus Babylonien auf?"
+  },
+  "o": [
+   {
+    "ru": "Сказал: «Хорошо слово Г-спода»",
+    "en": "He said, “The word of the L-rd is good”",
+    "de": "Er sagte: „Gut ist das Wort des Ewigen“"
+   },
+   {
+    "ru": "Велел пророку покинуть Йерушалаим",
+    "en": "He ordered the prophet to leave Jerusalem",
+    "de": "Er befahl dem Propheten, Jeruschalajim zu verlassen"
+   },
+   {
+    "ru": "Стал доказывать, что поступил верно",
+    "en": "He tried to prove that he had done right",
+    "de": "Er wollte beweisen, dass er recht gehandelt hatte"
+   },
+   {
+    "ru": "Послал воинов вернуть гостей с дороги",
+    "en": "He sent soldiers to bring the guests back",
+    "de": "Er schickte Soldaten, um die Gäste zurückzuholen"
+   }
+  ],
+  "e": {
+   "ru": "Он не спорил и не оправдывался, как когда-то и царь Давид.",
+   "en": "He didn’t argue or make excuses, just as King David once had not.",
+   "de": "Er stritt nicht und redete sich nicht heraus, so wie einst König David."
+  }
+ }
+]

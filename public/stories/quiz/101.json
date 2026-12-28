@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Что проклял Иов, когда заговорил после семи дней молчания?",
+   "en": "What did Job curse when he spoke up after seven days of silence?",
+   "de": "Was verfluchte Ijow, als er nach sieben Tagen Schweigen zu sprechen begann?"
+  },
+  "o": [
+   {
+    "ru": "День, когда он родился",
+    "en": "The day he was born",
+    "de": "Den Tag, an dem er geboren wurde"
+   },
+   {
+    "ru": "Дом, в котором он жил",
+    "en": "The house he lived in",
+    "de": "Das Haus, in dem er wohnte"
+   },
+   {
+    "ru": "Друзей, которые пришли к нему",
+    "en": "The friends who came to him",
+    "de": "Die Freunde, die zu ihm kamen"
+   },
+   {
+    "ru": "Землю, которую он пахал",
+    "en": "The land that he plowed",
+    "de": "Das Land, das er pflügte"
+   }
+  ],
+  "e": {
+   "ru": "Б-га он не проклял. Он кричал от боли — и остался праведником.",
+   "en": "He did not curse G-d. He cried out in pain, and he was still a righteous man.",
+   "de": "G-tt verfluchte er nicht. Er schrie vor Schmerz – und blieb ein Gerechter."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "В чём были согласны все три друга Иова — Элифаз, Билдад и Цофар?",
+   "en": "What did all three of Job’s friends, Eliphaz, Bildad and Zophar, agree on?",
+   "de": "Worin waren sich alle drei Freunde Ijows einig – Elifas, Bildad und Zofar?"
+  },
+  "o": [
+   {
+    "ru": "Если Иов страдает, значит, он виноват",
+    "en": "If Job is suffering, he must be guilty",
+    "de": "Wenn Ijow leidet, muss er schuld sein"
+   },
+   {
+    "ru": "Если Иов болен, пусть найдёт врача",
+    "en": "If Job is ill, he should find a doctor",
+    "de": "Wenn Ijow krank ist, soll er einen Arzt suchen"
+   },
+   {
+    "ru": "Если Иов молчит, значит, он спит",
+    "en": "If Job is silent, he must be asleep",
+    "de": "Wenn Ijow schweigt, ist er eingeschlafen"
+   },
+   {
+    "ru": "Если Иов беден, пусть просит царя",
+    "en": "If Job is poor, he should ask the king",
+    "de": "Wenn Ijow arm ist, soll er den König bitten"
+   }
+  ],
+  "e": {
+   "ru": "Их вера была аккуратной и логичной — и жестокой: страдальца она делала обвиняемым.",
+   "en": "Their faith was neat and logical, and cruel: it turned the one who suffers into the one who is accused.",
+   "de": "Ihr Glaube war ordentlich, logisch und grausam: Er machte aus dem Leidenden einen Angeklagten."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "С чем Иов сравнил друзей, которые не сумели его утешить?",
+   "en": "What did Job compare his friends to when they failed to comfort him?",
+   "de": "Womit verglich Ijow seine Freunde, die ihn nicht trösten konnten?"
+  },
+  "o": [
+   {
+    "ru": "С ручьём, который пересох",
+    "en": "A stream that has dried up",
+    "de": "Mit einem ausgetrockneten Bach"
+   },
+   {
+    "ru": "С костром, который погас",
+    "en": "A campfire that has gone out",
+    "de": "Mit einem erloschenen Lagerfeuer"
+   },
+   {
+    "ru": "С кувшином, который треснул",
+    "en": "A jug that has cracked",
+    "de": "Mit einem zerbrochenen Krug"
+   },
+   {
+    "ru": "С мостом, который рухнул",
+    "en": "A bridge that has collapsed",
+    "de": "Mit einer eingestürzten Brücke"
+   }
+  ],
+  "e": {
+   "ru": "Караван идёт к ручью за водой — а воды нет. Так и друзья: пришли, а не помогли.",
+   "en": "A caravan comes to the stream for water, and there is none. His friends came, too, but gave no help.",
+   "de": "Eine Karawane kommt zum Bach und findet kein Wasser. So kamen die Freunde – und halfen nicht."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Люди умеют добывать руду из глубины земли. А в чём, по словам Иова, мудрость?",
+   "en": "People know how to dig ore out of the depths of the earth. But what is wisdom, according to Job?",
+   "de": "Menschen können Erz aus der Tiefe der Erde holen. Was aber ist nach Ijows Worten Weisheit?"
+  },
+  "o": [
+   {
+    "ru": "В страхе Г-споднем",
+    "en": "Fear of the L-rd",
+    "de": "Die Ehrfurcht vor dem Ewigen"
+   },
+   {
+    "ru": "В знании моря",
+    "en": "Knowledge of the sea",
+    "de": "Die Kenntnis aller Meere"
+   },
+   {
+    "ru": "В долгой жизни",
+    "en": "A long life",
+    "de": "Ein besonders langes Leben"
+   },
+   {
+    "ru": "В добыче золота",
+    "en": "Mining for gold",
+    "de": "Die Suche nach Gold"
+   }
+  ],
+  "e": {
+   "ru": "«Вот, страх Г-сподень — это мудрость, и удаление от зла — разум».",
+   "en": "“See, fear of the L-rd is wisdom, and turning away from evil is understanding.”",
+   "de": "„Siehe, die Ehrfurcht vor dem Ewigen, das ist Weisheit, und sich vom Bösen fernzuhalten ist Verstand.“"
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Кем был Иов для слепого и хромого, когда жил в достатке?",
+   "en": "What was Job to the blind and the lame in his good years?",
+   "de": "Was war Ijow in seinen guten Jahren für Blinde und Lahme?"
+  },
+  "o": [
+   {
+    "ru": "Глазами слепому и ногами хромому",
+    "en": "Eyes to the blind and feet to the lame",
+    "de": "Auge für den Blinden und Fuß für den Lahmen"
+   },
+   {
+    "ru": "Братом слепому и сыном хромому",
+    "en": "A brother to the blind and a son to the lame",
+    "de": "Bruder für den Blinden und Sohn für den Lahmen"
+   },
+   {
+    "ru": "Светом слепому и посохом хромому",
+    "en": "Light to the blind and a staff to the lame",
+    "de": "Licht für den Blinden und Stock für den Lahmen"
+   },
+   {
+    "ru": "Певцом слепому и врачом хромому",
+    "en": "A singer to the blind and a doctor to the lame",
+    "de": "Sänger für den Blinden und Arzt für den Lahmen"
+   }
+  ],
+  "e": {
+   "ru": "А ещё он был отцом нищим и открывал двери своего дома каждому прохожему.",
+   "en": "He was also a father to the poor, and he opened his doors to every traveler.",
+   "de": "Er war auch ein Vater für die Armen und öffnete seine Türen jedem Wanderer."
+  }
+ }
+]

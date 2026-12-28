@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Из какого места был пророк Амос?",
+   "en": "What place did the prophet Amos come from?",
+   "de": "Aus welchem Ort kam der Prophet Amos?"
+  },
+  "o": [
+   {
+    "ru": "Из Ткоа",
+    "en": "Tekoa",
+    "de": "Aus Tekoa"
+   },
+   {
+    "ru": "Из Яфо",
+    "en": "Jaffa",
+    "de": "Aus Jafo"
+   },
+   {
+    "ru": "Из Йерихо",
+    "en": "Jericho",
+    "de": "Aus Jericho"
+   },
+   {
+    "ru": "Из Шомрона",
+    "en": "Samaria",
+    "de": "Aus Schomron"
+   }
+  ],
+  "e": {
+   "ru": "Он был из овцеводов Ткоа, а говорить его послали в северное царство.",
+   "en": "He was one of the sheep herders of Tekoa, and he was sent to speak in the northern kingdom.",
+   "de": "Er war einer der Schafzüchter von Tekoa und wurde ins Nordreich geschickt, um dort zu sprechen."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "За что в Израиле продавали бедняка, как обличал пророк Амос?",
+   "en": "For what price were poor people being sold in Israel, as the prophet Amos charged?",
+   "de": "Wofür verkaufte man in Israel den Armen, wie der Prophet Amos anklagte?"
+  },
+  "o": [
+   {
+    "ru": "За пару сандалий",
+    "en": "For a pair of sandals",
+    "de": "Für ein Paar Sandalen"
+   },
+   {
+    "ru": "За кувшин масла",
+    "en": "For a jug of oil",
+    "de": "Für einen Krug Öl"
+   },
+   {
+    "ru": "За мешок ячменя",
+    "en": "For a sack of barley",
+    "de": "Für einen Sack Gerste"
+   },
+   {
+    "ru": "За старый плащ",
+    "en": "For an old cloak",
+    "de": "Für einen alten Mantel"
+   }
+  ],
+  "e": {
+   "ru": "Амос обвинил Израиль в том, как богатые обошлись с бедными.",
+   "en": "Amos accused Israel of the way the rich treated the poor.",
+   "de": "Amos klagte Israel an, weil die Reichen die Armen so behandelten."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Почему Всевышний взыскивает с Израиля строже, по словам Амоса?",
+   "en": "Why does the Almighty hold Israel more strictly to account, according to Amos?",
+   "de": "Warum zieht der Allmächtige Israel strenger zur Rechenschaft, wie Amos sagt?"
+  },
+  "o": [
+   {
+    "ru": "Потому что Он избрал и полюбил его",
+    "en": "Because He chose and loved Israel",
+    "de": "Weil Er Israel erwählt und lieb gewonnen hat"
+   },
+   {
+    "ru": "Потому что в нём больше всего людей",
+    "en": "Because Israel has the most people",
+    "de": "Weil Israel die meisten Menschen hat"
+   },
+   {
+    "ru": "Потому что он живёт ближе к морю",
+    "en": "Because Israel lives nearer to the sea",
+    "de": "Weil Israel näher am Meer lebt"
+   },
+   {
+    "ru": "Потому что он победил всех соседей",
+    "en": "Because Israel defeated all its neighbors",
+    "de": "Weil Israel alle Nachbarn besiegt hat"
+   }
+  ],
+  "e": {
+   "ru": "«Только вас узнал Я» — «узнал» значит «полюбил», объясняет Раши.",
+   "en": "“Only you have I known” — “known” means “loved,” Rashi explains.",
+   "de": "„Nur euch habe Ich erkannt“ – „erkannt“ heißt „lieb gewonnen“, erklärt Raschi."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Что объяснял Амос словами «Лев зарычал — кто не испугается?»",
+   "en": "What was Amos explaining with the words “The lion has roared — who will not be afraid?”",
+   "de": "Was erklärte Amos mit den Worten: „Der Löwe hat gebrüllt – wer fürchtet sich da nicht?“"
+  },
+  "o": [
+   {
+    "ru": "Почему он не может молчать",
+    "en": "Why he cannot keep silent",
+    "de": "Warum er nicht schweigen kann"
+   },
+   {
+    "ru": "Почему он ушёл от стада",
+    "en": "Why he left his flock",
+    "de": "Warum er seine Herde verließ"
+   },
+   {
+    "ru": "Почему опасно ходить в лес",
+    "en": "Why it is dangerous to go into the forest",
+    "de": "Warum es im Wald gefährlich ist"
+   },
+   {
+    "ru": "Почему опустели селения",
+    "en": "Why the villages are empty",
+    "de": "Warum die Dörfer leer sind"
+   }
+  ],
+  "e": {
+   "ru": "Дальше сказано: «Г-сподь Б-г сказал — кто не станет пророчествовать?»",
+   "en": "The verse goes on: “The L-rd G-d has spoken — who will not prophesy?”",
+   "de": "Weiter heißt es: „G-tt, der Ewige, hat gesprochen – wer wird da nicht zum Propheten?“"
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "К чему учат готовиться мудрецы из слов Амоса «Приготовься навстречу Б-гу твоему, Израиль»?",
+   "en": "What do our Sages teach us to get ready for from Amos’s words “Prepare to meet your G-d, Israel”?",
+   "de": "Worauf soll man sich vorbereiten, wie unsere Weisen aus Amos’ Worten „Mach dich bereit, deinem G-tt zu begegnen“ lernen?"
+  },
+  "o": [
+   {
+    "ru": "К молитве",
+    "en": "Prayer",
+    "de": "Auf das Gebet"
+   },
+   {
+    "ru": "К жатве",
+    "en": "The harvest",
+    "de": "Auf die Ernte"
+   },
+   {
+    "ru": "К дальней дороге",
+    "en": "A long journey",
+    "de": "Auf eine weite Reise"
+   },
+   {
+    "ru": "К войне с соседями",
+    "en": "War with the neighbors",
+    "de": "Auf einen Krieg mit den Nachbarn"
+   }
+  ],
+  "e": {
+   "ru": "Перед молитвой приводят в порядок одежду и собираются с мыслями: впереди встреча.",
+   "en": "Before praying we straighten our clothes and collect our thoughts: we are on our way to a meeting.",
+   "de": "Vor dem Gebet ordnet man die Kleidung und sammelt die Gedanken: Es ist eine Begegnung."
+  }
+ }
+]

@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Кого означал первый орёл, сорвавший верхушку кедра, в загадке Йехезкеля?",
+   "en": "Who was the first eagle, which broke off the top of the cedar, in Ezekiel’s riddle?",
+   "de": "Wer war in Jecheskels Rätsel der erste Adler, der die Spitze der Zeder abriss?"
+  },
+  "o": [
+   {
+    "ru": "Невухаднецара, царя Вавилона",
+    "en": "Nebuchadnezzar, king of Babylon",
+    "de": "Newuchadnezar, der König von Babylon"
+   },
+   {
+    "ru": "Фараона, царя Египта",
+    "en": "Pharaoh, king of Egypt",
+    "de": "Der Pharao, der König von Ägypten"
+   },
+   {
+    "ru": "Санхерива, грозного царя Ашшура",
+    "en": "Sennacherib, the mighty king of Assyria",
+    "de": "Sancheriw, der mächtige König von Aschur"
+   },
+   {
+    "ru": "Кореша, царя Персии",
+    "en": "Cyrus, king of Persia",
+    "de": "Koresch, der König von Persien"
+   }
+  ],
+  "e": {
+   "ru": "Верхушка кедра — царь Йеґояхин, которого он увёл в Вавилон.",
+   "en": "The top of the cedar is King Jehoiachin, whom he carried off to Babylon.",
+   "de": "Die Spitze der Zeder ist König Jehojachin, den er nach Babylonien führte."
+  }
+ },
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "Почему в загадке Йехезкеля лоза, то есть царь Цидкияґу, должна засохнуть?",
+   "en": "Why must the vine — King Zedekiah — wither in Ezekiel’s riddle?",
+   "de": "Warum muss in Jecheskels Rätsel der Weinstock, also König Zidkijahu, vertrocknen?"
+  },
+  "o": [
+   {
+    "ru": "Он нарушил клятву, данную царю Вавилона",
+    "en": "He broke the oath he had sworn to the king of Babylon",
+    "de": "Er brach den Schwur, den er dem König von Babylon gegeben hatte"
+   },
+   {
+    "ru": "Он отказался от помощи, которую предлагал ему царь Египта",
+    "en": "He refused the help that was offered to him by the king of Egypt",
+    "de": "Er lehnte die Hilfe ab, die ihm der König von Ägypten angeboten hatte"
+   },
+   {
+    "ru": "Он раздал слишком много земли бедным",
+    "en": "He gave too much land to the poor",
+    "de": "Er verteilte zu viel Land an die Armen"
+   },
+   {
+    "ru": "Он увёл народ из Йерушалаима",
+    "en": "He led the people out of Jerusalem",
+    "de": "Er führte das Volk aus Jeruschalajim fort"
+   }
+  ],
+  "e": {
+   "ru": "Всевышний назвал эту клятву «Моей»: слово, данное даже чужому царю, свято.",
+   "en": "The Almighty called this oath “Mine”: a word given even to a foreign king is holy.",
+   "de": "Der Allmächtige nannte diesen Schwur „Meinen“: Auch ein Wort an einen fremden König ist heilig."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "На каком событии мы говорим слова Йехезкеля: «В кровях твоих живи»?",
+   "en": "On what occasion do we say Ezekiel’s words: “In your blood, live”?",
+   "de": "Bei welchem Anlass sagen wir Jecheskels Worte: „In deinem Blut lebe“?"
+  },
+  "o": [
+   {
+    "ru": "На брит-мила",
+    "en": "At a brit milah",
+    "de": "Bei der Brit Mila"
+   },
+   {
+    "ru": "На свадьбе",
+    "en": "At a wedding",
+    "de": "Bei einer Hochzeit"
+   },
+   {
+    "ru": "На бар-мицве",
+    "en": "At a bar mitzvah",
+    "de": "Bei der Bar Mizwa"
+   },
+   {
+    "ru": "На исходе субботы",
+    "en": "At the end of Shabbat",
+    "de": "Am Ende des Schabbat"
+   }
+  ],
+  "e": {
+   "ru": "В притче Всевышний говорит это брошенному младенцу — Йерушалаиму — и растит его.",
+   "en": "In the parable the Almighty says this to an abandoned baby — Jerusalem — and raises her.",
+   "de": "Im Gleichnis sagt der Allmächtige das zu einem ausgesetzten Baby – Jeruschalajim – und zieht es groß."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Почему Всевышний не ответил старейшинам, которые пришли к Йехезкелю «вопросить Г-спода»?",
+   "en": "Why did the Almighty give no answer to the elders who came to Ezekiel “to ask of the L-rd”?",
+   "de": "Warum gab der Allmächtige den Ältesten keine Antwort, die bei Jecheskel „den Ewigen befragen“ wollten?"
+  },
+  "o": [
+   {
+    "ru": "Они уже решили жить по-своему",
+    "en": "They had already decided to live their own way",
+    "de": "Sie hatten schon beschlossen, nach ihrem Kopf zu leben"
+   },
+   {
+    "ru": "Они пришли в субботу",
+    "en": "They came on Shabbat",
+    "de": "Sie waren am Schabbat gekommen"
+   },
+   {
+    "ru": "Они забыли принести подарок для пророка",
+    "en": "They forgot to bring the prophet a gift from their homes",
+    "de": "Sie hatten vergessen, dem Propheten ein Geschenk mitzubringen"
+   },
+   {
+    "ru": "Они говорили слишком тихо",
+    "en": "They spoke too quietly",
+    "de": "Sie hatten zu leise gesprochen"
+   }
+  ],
+  "e": {
+   "ru": "Им нужен был не ответ, а разрешение поступать как хочется.",
+   "en": "They did not want an answer but permission to do as they pleased.",
+   "de": "Sie wollten keine Antwort, sondern eine Erlaubnis."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "О чём больше всего говорил Йехезкель после вести: «Пал город»?",
+   "en": "What did Ezekiel speak about most of all after the news came: “The city has fallen”?",
+   "de": "Wovon sprach Jecheskel vor allem, nachdem die Nachricht kam: „Die Stadt ist gefallen“?"
+  },
+  "o": [
+   {
+    "ru": "Об утешении и восстановлении",
+    "en": "Comfort and rebuilding",
+    "de": "Vom Trost und vom Wiederaufbau"
+   },
+   {
+    "ru": "О мести царю Вавилона",
+    "en": "Revenge on the king of Babylon",
+    "de": "Von Rache am König von Babylon"
+   },
+   {
+    "ru": "О бегстве в Египет",
+    "en": "Escape to Egypt",
+    "de": "Von der Flucht nach Ägypten"
+   },
+   {
+    "ru": "О выборе нового царя",
+    "en": "The choice of a new king",
+    "de": "Von der Wahl eines neuen Königs"
+   }
+  ],
+  "e": {
+   "ru": "Пока можно было предупредить, он предупреждал; когда беда пришла — стал утешать.",
+   "en": "While he could still warn, he warned; when the trouble came, he began to comfort.",
+   "de": "Solange es ging, warnte er; als das Unglück da war, begann er zu trösten."
+  }
+ }
+]

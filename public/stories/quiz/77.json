@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Где Йехезкель увидел, как открылись небеса?",
+   "en": "Where did Ezekiel see the heavens open?",
+   "de": "Wo sah Jecheskel, wie sich der Himmel öffnete?"
+  },
+  "o": [
+   {
+    "ru": "У реки Кевар в Вавилоне",
+    "en": "By the River Chebar in Babylonia",
+    "de": "Am Fluss Kewar in Babylonien"
+   },
+   {
+    "ru": "На горе Кармель",
+    "en": "On Mount Carmel",
+    "de": "Auf dem Berg Karmel"
+   },
+   {
+    "ru": "Во дворе Храма",
+    "en": "In the courtyard of the Temple",
+    "de": "Im Hof des Tempels"
+   },
+   {
+    "ru": "На берегу Ям Суф",
+    "en": "On the shore of the Sea of Reeds",
+    "de": "Am Ufer des Schilfmeers"
+   }
+  ],
+  "e": {
+   "ru": "Он жил среди изгнанников, которых Невухаднецар увёл ещё до разрушения Храма.",
+   "en": "He lived among the exiles whom Nebuchadnezzar had taken away before the Temple was destroyed.",
+   "de": "Er lebte unter den Verbannten, die Newuchadnezar schon vor der Zerstörung des Tempels weggeführt hatte."
+  }
+ },
+ {
+  "p": 1,
+  "q": {
+   "ru": "Какие четыре лица были у существ в видении Йехезкеля?",
+   "en": "Which four faces did the creatures in Ezekiel’s vision have?",
+   "de": "Welche vier Gesichter hatten die Wesen in Jecheskels Vision?"
+  },
+  "o": [
+   {
+    "ru": "Человек, лев, бык и орёл",
+    "en": "A man, a lion, an ox and an eagle",
+    "de": "Mensch, Löwe, Stier und Adler"
+   },
+   {
+    "ru": "Олень, лев, медведь и сокол",
+    "en": "A deer, a lion, a bear and a falcon",
+    "de": "Hirsch, Löwe, Bär und Falke"
+   },
+   {
+    "ru": "Человек, конь, волк и голубь",
+    "en": "A man, a horse, a wolf and a dove",
+    "de": "Mensch, Pferd, Wolf und Taube"
+   },
+   {
+    "ru": "Овца, верблюд, бык и ворон",
+    "en": "A sheep, a camel, an ox and a raven",
+    "de": "Schaf, Kamel, Stier und Rabe"
+   }
+  ],
+  "e": {
+   "ru": "Это вершины творения: вся природа несёт Престол славы, каждый на своём месте.",
+   "en": "They are the peaks of creation: all of nature carries the Throne of glory, each in its place.",
+   "de": "Sie sind die Spitze der Schöpfung: Die ganze Natur trägt den Thron der Herrlichkeit."
+  }
+ },
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "Почему, по словам мудрецов, пророчество Йехезкеля прозвучало за пределами земли Израиля?",
+   "en": "Why, according to our Sages, was Ezekiel’s prophecy given outside the Land of Israel?",
+   "de": "Warum kam Jecheskels Prophezeiung nach den Worten unserer Weisen außerhalb des Landes Israel?"
+  },
+  "o": [
+   {
+    "ru": "Чтобы изгнанники знали: Шхина с ними и в Вавилоне",
+    "en": "So the exiles would know: the Shechinah is with them in Babylon, too",
+    "de": "Damit die Verbannten wissen: Die Schechina ist auch in Babylonien bei ihnen"
+   },
+   {
+    "ru": "Чтобы царь Вавилона научился Торе и отпустил пленников домой",
+    "en": "So that the king of Babylon would learn Torah and let all the captives go home",
+    "de": "Damit der König von Babylon die Tora lernt und alle Gefangenen nach Hause gehen lässt"
+   },
+   {
+    "ru": "Чтобы изгнанники остались в Вавилоне навсегда",
+    "en": "So that the exiles would stay in Babylon forever",
+    "de": "Damit die Verbannten für immer in Babylonien bleiben"
+   },
+   {
+    "ru": "Чтобы в Йерушалаиме забыли о пророках",
+    "en": "So that the prophets would be forgotten in Jerusalem",
+    "de": "Damit man in Jeruschalajim die Propheten vergisst"
+   }
+  ],
+  "e": {
+   "ru": "«Куда бы ни были изгнаны сыны Израиля — Шхина с ними».",
+   "en": "“Wherever the children of Israel were exiled, the Shechinah is with them.”",
+   "de": "„Wohin auch immer die Kinder Israels verbannt wurden – die Schechina war bei ihnen.“"
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Каким оказался на вкус свиток, который Всевышний дал съесть Йехезкелю?",
+   "en": "How did the scroll that the Almighty gave Ezekiel to eat taste?",
+   "de": "Wie schmeckte die Schriftrolle, die der Allmächtige Jecheskel zu essen gab?"
+  },
+  "o": [
+   {
+    "ru": "Сладким, как мёд",
+    "en": "As sweet as honey",
+    "de": "Süß wie Honig"
+   },
+   {
+    "ru": "Солёным, как слёзы",
+    "en": "As salty as tears",
+    "de": "Salzig wie Tränen"
+   },
+   {
+    "ru": "Горьким, как полынь",
+    "en": "As bitter as wormwood",
+    "de": "Bitter wie Wermut"
+   },
+   {
+    "ru": "Кислым, как незрелый виноград",
+    "en": "As sour as unripe grapes",
+    "de": "Sauer wie unreife Trauben"
+   }
+  ],
+  "e": {
+   "ru": "А написаны на нём были «плач, и стон, и горе». Принятое внутрь слово Всевышнего сладко.",
+   "en": "Yet it said “lamenting, and moaning, and woe.” The word of the Almighty, taken inside, is sweet.",
+   "de": "Dabei stand darauf „Klage und Seufzen und Weh“. Nimmt man G-ttes Wort in sich auf, ist es süß."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "За что отвечает дозорный, с которым Всевышний сравнил Йехезкеля?",
+   "en": "What must the lookout answer for, to whom the Almighty compared Ezekiel?",
+   "de": "Wofür ist der Wächter verantwortlich, mit dem der Allmächtige Jecheskel verglich?"
+  },
+  "o": [
+   {
+    "ru": "За то, чтобы предупредить об опасности, а не промолчать",
+    "en": "For giving warning of danger and not keeping silent",
+    "de": "Dass er vor der Gefahr warnt und nicht schweigt"
+   },
+   {
+    "ru": "За то, чтобы каждый человек послушался его",
+    "en": "For making sure that everyone obeys him",
+    "de": "Dass jeder Mensch auf ihn hört"
+   },
+   {
+    "ru": "За то, чтобы враг не решился напасть",
+    "en": "For making sure that the enemy does not dare to attack",
+    "de": "Dass der Feind sich nicht anzugreifen traut"
+   },
+   {
+    "ru": "За то, чтобы наказать виноватых",
+    "en": "For punishing the guilty",
+    "de": "Dass die Schuldigen bestraft werden"
+   }
+  ],
+  "e": {
+   "ru": "Предупредил — своё исполнил; дальше выбирает тот, кто услышал.",
+   "en": "If he gave warning, he has done his part; the rest is the choice of the one who heard.",
+   "de": "Hat er gewarnt, dann hat er seine Pflicht getan; alles Weitere entscheidet, wer es gehört hat."
+  }
+ }
+]

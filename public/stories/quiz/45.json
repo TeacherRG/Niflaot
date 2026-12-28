@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Кто первым подал мысль отправить Наамана к пророку в Шомрон?",
+   "en": "Who first had the idea of sending Naaman to the prophet in Samaria?",
+   "de": "Wer hatte als Erster den Gedanken, Naaman zum Propheten nach Schomron zu schicken?"
+  },
+  "o": [
+   {
+    "ru": "Пленная девочка из земли Израиля",
+    "en": "A captive girl from the Land of Israel",
+    "de": "Ein gefangenes Mädchen aus dem Land Israel"
+   },
+   {
+    "ru": "Врач из города Дамаска",
+    "en": "A doctor from the city of Damascus",
+    "de": "Ein Arzt aus der Stadt Damaskus"
+   },
+   {
+    "ru": "Гейхази, слуга Элиши",
+    "en": "Gehazi, Elisha’s servant",
+    "de": "Gechasi, der Diener Elischas"
+   },
+   {
+    "ru": "Царь Израиля",
+    "en": "The king of Israel",
+    "de": "Der König von Israel"
+   }
+  ],
+  "e": {
+   "ru": "Она была служанкой в чужой стране и всё равно пожелала хозяину добра.",
+   "en": "She was a servant in a foreign land, and still she wished her master well.",
+   "de": "Sie war Dienerin in einem fremden Land und wünschte ihrem Herrn trotzdem Gutes."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Что Элиша велел Нааману сделать, чтобы исцелиться?",
+   "en": "What did Elisha tell Naaman to do to be healed?",
+   "de": "Was sollte Naaman tun, um geheilt zu werden?"
+  },
+  "o": [
+   {
+    "ru": "Омыться семь раз в Ярдене",
+    "en": "Wash seven times in the Jordan",
+    "de": "Sich siebenmal im Jarden waschen"
+   },
+   {
+    "ru": "Поститься сорок дней в пустыне",
+    "en": "Fast for forty days in the wilderness",
+    "de": "Vierzig Tage in der Wüste fasten"
+   },
+   {
+    "ru": "Обойти Шомрон семь раз",
+    "en": "Walk around Samaria seven times",
+    "de": "Siebenmal um Schomron herumgehen"
+   },
+   {
+    "ru": "Выпить воды из источника в Йерихо",
+    "en": "Drink water from the spring in Jericho",
+    "de": "Wasser aus der Quelle in Jericho trinken"
+   }
+  ],
+  "e": {
+   "ru": "Нааман ждал торжественной церемонии и чуть не уехал: слишком уж просто.",
+   "en": "Naaman was expecting a grand ceremony and nearly went home: it was just too simple.",
+   "de": "Naaman hatte eine feierliche Zeremonie erwartet und wäre fast abgereist: Es war ihm zu einfach."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Как слуги убедили разгневанного Наамана послушаться пророка Элишу?",
+   "en": "How did his servants persuade the angry Naaman to listen to the prophet Elisha?",
+   "de": "Wie überzeugten die Diener den zornigen Naaman, auf den Propheten Elischa zu hören?"
+  },
+  "o": [
+   {
+    "ru": "«Трудное ты бы сделал — тем более простое»",
+    "en": "“You would have done a hard thing, so why not an easy one?”",
+    "de": "„Etwas Schweres hättest du getan, warum nicht etwas Leichtes?“"
+   },
+   {
+    "ru": "«Без исцеления царь Арама не пустит тебя назад»",
+    "en": "“The king of Aram won’t let you come back uncured”",
+    "de": "„Ungeheilt lässt dich der König von Aram nicht zurück“"
+   },
+   {
+    "ru": "«Реки Дамаска в этом году пересохли»",
+    "en": "“The rivers of Damascus have dried up this year”",
+    "de": "„Die Flüsse von Damaskus sind dieses Jahr ausgetrocknet“"
+   },
+   {
+    "ru": "«Мы сами окунёмся в Ярден раньше тебя»",
+    "en": "“We will dip in the Jordan ourselves before you do”",
+    "de": "„Wir tauchen selbst vor dir im Jarden unter“"
+   }
+  ],
+  "e": {
+   "ru": "Нааман смирился, окунулся — и кожа его стала как у малого ребёнка.",
+   "en": "Naaman gave in and dipped, and his skin became like a little child’s.",
+   "de": "Naaman gab nach und tauchte unter, und seine Haut wurde wie die eines kleinen Kindes."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Почему Элиша не взял подарков у исцелённого Наамана?",
+   "en": "Why did Elisha take no gifts from Naaman after he was healed?",
+   "de": "Warum nahm Elischa vom geheilten Naaman keine Geschenke an?"
+  },
+  "o": [
+   {
+    "ru": "Чудо Всевышнего не продаётся",
+    "en": "A miracle of the Almighty is not for sale",
+    "de": "Ein Wunder des Allmächtigen ist nicht zu verkaufen"
+   },
+   {
+    "ru": "Подарки были украдены у Израиля",
+    "en": "The gifts had been stolen from Israel",
+    "de": "Die Geschenke waren aus Israel gestohlen"
+   },
+   {
+    "ru": "Он велел отдать их царю Израиля",
+    "en": "He wanted them given to the king of Israel",
+    "de": "Sie sollten an den König von Israel gehen"
+   },
+   {
+    "ru": "Нааман обещал привезти больше через год",
+    "en": "Naaman promised to bring more in a year",
+    "de": "Naaman versprach, in einem Jahr mehr zu bringen"
+   }
+  ],
+  "e": {
+   "ru": "А слуга Гейхази тайком выпросил серебро и одежды, и цараат перешла на него.",
+   "en": "But his servant Gehazi secretly talked Naaman out of silver and clothes, and the tzaraat passed to him.",
+   "de": "Doch sein Diener Gechasi erbat sich heimlich Silber und Kleider, und die Zaraat ging auf ihn über."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Что увидел слуга Элиши в Дотане, когда Г-сподь открыл ему глаза?",
+   "en": "What did Elisha’s servant see in Dothan when the L-rd opened his eyes?",
+   "de": "Was sah Elischas Diener in Dotan, als der Ewige ihm die Augen öffnete?"
+  },
+  "o": [
+   {
+    "ru": "Огненных коней и колесницы на горе",
+    "en": "Horses and chariots of fire on the mountain",
+    "de": "Feurige Pferde und Wagen auf dem Berg"
+   },
+   {
+    "ru": "Войско Израиля, идущее на помощь",
+    "en": "The army of Israel coming to help",
+    "de": "Das Heer Israels, das zu Hilfe kam"
+   },
+   {
+    "ru": "Элияґу, сходящего с неба на облаке",
+    "en": "Elijah coming down from heaven on a cloud",
+    "de": "Elijahu, der auf einer Wolke herabkam"
+   },
+   {
+    "ru": "Море, отделившее город от врагов",
+    "en": "A sea that cut the city off from its enemies",
+    "de": "Ein Meer zwischen der Stadt und den Feinden"
+   }
+  ],
+  "e": {
+   "ru": "Элиша сказал ему: «Не бойся: тех, кто с нами, больше, чем тех, кто с ними».",
+   "en": "Elisha told him, “Don’t be afraid. There are more with us than there are with them.”",
+   "de": "Elischa sagte zu ihm: „Hab keine Angst: Die bei uns sind, sind mehr als die bei ihnen.“"
+  }
+ }
+]

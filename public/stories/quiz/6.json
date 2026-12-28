@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Какой царь собрал северных царей на войну против Йеґошуа?",
+   "en": "Which king gathered the kings of the north for war against Joshua?",
+   "de": "Welcher König rief die Könige des Nordens zum Krieg gegen Jehoschua zusammen?"
+  },
+  "o": [
+   {
+    "ru": "Явин, царь Хацора",
+    "en": "Jabin, king of Hazor",
+    "de": "Jawin, der König von Chazor"
+   },
+   {
+    "ru": "Адони-Цедек, царь Йерушалаима",
+    "en": "Adoni-zedek, king of Jerusalem",
+    "de": "Adoni-Zedek, der König von Jeruschalajim"
+   },
+   {
+    "ru": "Эглон, царь Моава",
+    "en": "Eglon, king of Moab",
+    "de": "Eglon, der König von Moaw"
+   },
+   {
+    "ru": "Балак, царь Моава",
+    "en": "Balak, king of Moab",
+    "de": "Balak, der König von Moaw"
+   }
+  ],
+  "e": {
+   "ru": "Их войско было огромным, «как песок на берегу моря».",
+   "en": "Their army was huge, “like the sand on the seashore.”",
+   "de": "Ihr Heer war riesig, „wie der Sand am Ufer des Meeres“."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Что Йеґошуа сделал с колесницами врагов после победы у вод Мерома?",
+   "en": "What did Joshua do with the enemy’s chariots after the victory at the Waters of Merom?",
+   "de": "Was tat Jehoschua nach dem Sieg an den Wassern von Merom mit den Wagen der Feinde?"
+  },
+  "o": [
+   {
+    "ru": "Сжёг их огнём",
+    "en": "He burned them in fire",
+    "de": "Er verbrannte sie mit Feuer"
+   },
+   {
+    "ru": "Раздал их вождям колен",
+    "en": "He gave them to the heads of the tribes",
+    "de": "Er gab sie den Stammesoberhäuptern"
+   },
+   {
+    "ru": "Утопил их в Ярдене",
+    "en": "He sank them in the Jordan",
+    "de": "Er versenkte sie im Jarden"
+   },
+   {
+    "ru": "Продал их царю Цидона",
+    "en": "He sold them to the king of Sidon",
+    "de": "Er verkaufte sie dem König von Zidon"
+   }
+  ],
+  "e": {
+   "ru": "Так велел Всевышний: сила Израиля — не в конях и железе.",
+   "en": "So the Almighty had commanded: Israel’s strength is not in horses and iron.",
+   "de": "So hatte es der Allmächtige befohlen: Israels Stärke liegt nicht in Pferden und Eisen."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Чьи это слова: «Одни — на колесницах, другие — на конях, а мы имя Г-спода призываем»?",
+   "en": "Whose words are these: “Some rely on chariots and some on horses, but we call on the name of the L-rd”?",
+   "de": "Von wem stammen die Worte: „Die einen kommen mit Wagen, die anderen mit Pferden, wir aber rufen den Namen des Ewigen an“?"
+  },
+  "o": [
+   {
+    "ru": "Царя Давида",
+    "en": "King David’s",
+    "de": "Von König David"
+   },
+   {
+    "ru": "Моше",
+    "en": "Moshe’s",
+    "de": "Von Mosche"
+   },
+   {
+    "ru": "Йеґошуа",
+    "en": "Joshua’s",
+    "de": "Von Jehoschua"
+   },
+   {
+    "ru": "Пророчицы Дворы",
+    "en": "The prophetess Deborah’s",
+    "de": "Von der Prophetin Dewora"
+   }
+  ],
+  "e": {
+   "ru": "Это стих из двадцатой главы Теґилим — о том, на что надеется Израиль.",
+   "en": "This is a verse from chapter 20 of Tehillim, about what Israel puts its trust in.",
+   "de": "Das ist ein Vers aus Tehillim 20. Er sagt, worauf Israel vertraut."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Почему, как сказано в Торе, народы Ханаана нельзя было изгнать за один год?",
+   "en": "Why, as the Torah says, could the nations of Canaan not be driven out in a single year?",
+   "de": "Warum durften die Völker Kenaans, wie die Tora sagt, nicht in einem einzigen Jahr vertrieben werden?"
+  },
+  "o": [
+   {
+    "ru": "Чтобы земля не опустела",
+    "en": "So that the land would not become empty",
+    "de": "Damit das Land nicht zur Wüste wird"
+   },
+   {
+    "ru": "Чтобы они построили дороги",
+    "en": "So that they would build roads",
+    "de": "Damit sie Straßen bauen"
+   },
+   {
+    "ru": "Чтобы Израиль вернулся в Египет",
+    "en": "So that Israel would return to Egypt",
+    "de": "Damit Israel nach Ägypten zurückkehrt"
+   },
+   {
+    "ru": "Чтобы цари собрали войско побольше",
+    "en": "So that the kings could gather a bigger army",
+    "de": "Damit die Könige ein größeres Heer sammeln"
+   }
+  ],
+  "e": {
+   "ru": "Народ принимал свою землю постепенно, обживая каждый её уголок.",
+   "en": "The people received their land little by little, making a home in every corner of it.",
+   "de": "Das Volk übernahm sein Land nach und nach und wurde in jedem Winkel heimisch."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Сколько царей победил Йеґошуа к западу от Ярдена?",
+   "en": "How many kings did Joshua defeat west of the Jordan?",
+   "de": "Wie viele Könige besiegte Jehoschua westlich des Jarden?"
+  },
+  "o": [
+   {
+    "ru": "Тридцать одного",
+    "en": "Thirty-one",
+    "de": "Einunddreißig"
+   },
+   {
+    "ru": "Двенадцать",
+    "en": "Twelve",
+    "de": "Zwölf"
+   },
+   {
+    "ru": "Семнадцать",
+    "en": "Seventeen",
+    "de": "Siebzehn"
+   },
+   {
+    "ru": "Семьдесят",
+    "en": "Seventy",
+    "de": "Siebzig"
+   }
+  ],
+  "e": {
+   "ru": "Все они перечислены по одному в двенадцатой главе Книги Йеґошуа.",
+   "en": "They are all listed one by one in the twelfth chapter of the Book of Joshua.",
+   "de": "Sie sind im zwölften Kapitel des Buches Jehoschua einzeln aufgezählt."
+  }
+ }
+]

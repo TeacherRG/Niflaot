@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "О чём, по словам мудрецов, посланник Всевышнего напомнил Йеґошуа у стен Йерихо?",
+   "en": "According to our Sages, what did the messenger of the Almighty remind Joshua of near Jericho?",
+   "de": "Woran erinnerte der Bote des Allmächtigen Jehoschua bei Jericho, wie unsere Weisen sagen?"
+  },
+  "o": [
+   {
+    "ru": "И в дни войны нельзя оставлять изучение Торы",
+    "en": "Even in days of war one must not leave off learning Torah",
+    "de": "Auch in Kriegstagen darf man das Lernen der Tora nicht aufgeben"
+   },
+   {
+    "ru": "Перед битвой нужно пересчитать всех воинов Израиля",
+    "en": "Before a battle all the warriors of Israel must be counted",
+    "de": "Vor einer Schlacht muss man alle Krieger Israels zählen"
+   },
+   {
+    "ru": "Пора поставить над народом Израиля царя",
+    "en": "It is time to set a king over the people of Israel",
+    "de": "Es ist Zeit, einen König über das Volk Israel zu setzen"
+   },
+   {
+    "ru": "Нужно вернуться за Ярден и ждать весны",
+    "en": "They must go back across the Jordan and wait for spring",
+    "de": "Sie müssen über den Jarden zurück und auf den Frühling warten"
+   }
+  ],
+  "e": {
+   "ru": "Меч защищает тело, а Тора — источник самой победы.",
+   "en": "The sword protects the body, but the Torah is the very source of victory.",
+   "de": "Das Schwert schützt den Körper, aber die Tora ist die Quelle des Sieges."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Что народ Израиля делал у стен Йерихо шесть дней подряд?",
+   "en": "What did the people of Israel do at the walls of Jericho six days in a row?",
+   "de": "Was tat das Volk Israel sechs Tage hintereinander vor den Mauern von Jericho?"
+  },
+  "o": [
+   {
+    "ru": "Раз в день молча обходил город",
+    "en": "Walked around the city once a day in silence",
+    "de": "Es ging einmal am Tag schweigend um die Stadt"
+   },
+   {
+    "ru": "Строил тараны и высокие лестницы",
+    "en": "Built battering rams and tall ladders",
+    "de": "Es baute Rammböcke und hohe Leitern"
+   },
+   {
+    "ru": "Копал под стеной тайный ход",
+    "en": "Dug a secret tunnel under the wall",
+    "de": "Es grub einen geheimen Gang unter der Mauer"
+   },
+   {
+    "ru": "Пускал через стену горящие стрелы",
+    "en": "Shot burning arrows over the wall",
+    "de": "Es schoss brennende Pfeile über die Mauer"
+   }
+  ],
+  "e": {
+   "ru": "Слышны были только шаги и голос шофаров: кричать Йеґошуа запретил до особого знака.",
+   "en": "Only footsteps and shofars were heard: Joshua forbade any shouting until he gave the word.",
+   "de": "Man hörte nur Schritte und Schofarot: Rufen durfte man erst, wenn Jehoschua es sagte."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Сколько раз народ Израиля обошёл Йерихо в тот день, когда рухнули стены?",
+   "en": "How many times did the people of Israel walk around Jericho on the day the walls fell?",
+   "de": "Wie oft zog das Volk Israel an dem Tag um Jericho, an dem die Mauern einstürzten?"
+  },
+  "o": [
+   {
+    "ru": "Семь раз",
+    "en": "Seven times",
+    "de": "Siebenmal"
+   },
+   {
+    "ru": "Один раз",
+    "en": "Once",
+    "de": "Einmal"
+   },
+   {
+    "ru": "Три раза",
+    "en": "Three times",
+    "de": "Dreimal"
+   },
+   {
+    "ru": "Двенадцать раз",
+    "en": "Twelve times",
+    "de": "Zwölfmal"
+   }
+  ],
+  "e": {
+   "ru": "Это был седьмой день. После седьмого круга затрубили шофары, народ закричал — и стена пала.",
+   "en": "It was the seventh day. After the seventh circle the shofars blew, the people shouted, and the wall fell.",
+   "de": "Es war der siebte Tag. Nach der siebten Runde ertönten die Schofarot, das Volk schrie, und die Mauer fiel."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Кого разведчики вывели из Йерихо, когда город пал?",
+   "en": "Whom did the spies bring out of Jericho when the city fell?",
+   "de": "Wen führten die Kundschafter aus Jericho hinaus, als die Stadt fiel?"
+  },
+  "o": [
+   {
+    "ru": "Рахав и всю её родню",
+    "en": "Rahab and all her relatives",
+    "de": "Rachaw und alle ihre Verwandten"
+   },
+   {
+    "ru": "Царя Йерихо и его сыновей",
+    "en": "The king of Jericho and his sons",
+    "de": "Den König von Jericho und seine Söhne"
+   },
+   {
+    "ru": "Начальника городской стражи с семьёй",
+    "en": "The captain of the city guard and his family",
+    "de": "Den Hauptmann der Stadtwache und seine Familie"
+   },
+   {
+    "ru": "Купцов, пришедших из Египта",
+    "en": "Merchants who had come from Egypt",
+    "de": "Händler, die aus Ägypten gekommen waren"
+   }
+  ],
+  "e": {
+   "ru": "Так Йеґошуа исполнил клятву, которую разведчики дали Рахав.",
+   "en": "This is how Joshua kept the oath that the spies had sworn to Rahab.",
+   "de": "So hielt Jehoschua den Schwur, den die Kundschafter Rachaw gegeben hatten."
+  }
+ },
+ {
+  "p": 4,
+  "h": 1,
+  "q": {
+   "ru": "Что полагалось сделать с серебром и золотом, найденным в Йерихо?",
+   "en": "What was to be done with the silver and gold found in Jericho?",
+   "de": "Was sollte mit dem Silber und Gold geschehen, das man in Jericho fand?"
+  },
+  "o": [
+   {
+    "ru": "Отдать в сокровищницу Г-спода",
+    "en": "It was to go into the treasury of the L-rd",
+    "de": "Es sollte in die Schatzkammer des Ewigen kommen"
+   },
+   {
+    "ru": "Разделить поровну между воинами",
+    "en": "It was to be shared equally among the warriors",
+    "de": "Es sollte gleichmäßig unter den Kriegern verteilt werden"
+   },
+   {
+    "ru": "Обменять на хлеб для всего народа",
+    "en": "It was to be traded for bread for the whole people",
+    "de": "Es sollte gegen Brot für das ganze Volk getauscht werden"
+   },
+   {
+    "ru": "Подарить Рахав за её смелость",
+    "en": "It was to be given to Rahab for her courage",
+    "de": "Es sollte Rachaw für ihren Mut geschenkt werden"
+   }
+  ],
+  "e": {
+   "ru": "Йерихо был первым взятым городом страны, а первое посвящают Всевышнему.",
+   "en": "Jericho was the first city of the land to be taken, and the first of everything is given to the Almighty.",
+   "de": "Jericho war die erste eroberte Stadt des Landes, und das Erste gibt man dem Allmächtigen."
+  }
+ }
+]

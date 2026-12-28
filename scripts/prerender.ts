@@ -80,6 +80,7 @@ import mzRu from '../src/mezuzah/ru';
 import mzEn from '../src/mezuzah/en';
 import mzDe from '../src/mezuzah/de';
 import { MZ_BLESSING } from '../src/mezuzah/types';
+import { storyData } from './story-data';
 import { buildDecks, deckProblems, QUIZ_LANGS, type DayQuiz } from '../src/core/quizDecks';
 import cycleJson from '../src/tanakh/cycle.json';
 import wordsJson from '../src/tanakh/words.json';
@@ -1118,7 +1119,7 @@ const tanakhQuiz = Object.fromEntries(
     .filter((f) => f.endsWith('.json'))
     .map((f) => [f.slice(0, -5), JSON.parse(readFileSync(`${quizDir}/${f}`, 'utf8')) as DayQuiz]),
 );
-const quiz = buildDecks(tanakhQuiz, { ru, en, de });
+const quiz = buildDecks(tanakhQuiz, { ru, en, de }, storyData());
 const badDecks = deckProblems(quiz.decks);
 if (badDecks.length) throw new Error(`quiz decks the server would refuse: ${badDecks.join(', ')}`);
 /**

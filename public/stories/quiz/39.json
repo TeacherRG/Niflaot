@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "Чего Тора запрещает царю Израиля умножать сверх меры?",
+   "en": "What does the Torah forbid a king of Israel to pile up too much of?",
+   "de": "Wovon darf ein König von Israel laut der Tora nicht zu viel anhäufen?"
+  },
+  "o": [
+   {
+    "ru": "Коней, серебра и золота",
+    "en": "Horses, silver and gold",
+    "de": "Von Pferden, Silber und Gold"
+   },
+   {
+    "ru": "Книг, свитков и перьев",
+    "en": "Books, scrolls and pens",
+    "de": "Von Büchern, Rollen und Federn"
+   },
+   {
+    "ru": "Полей, садов и колодцев",
+    "en": "Fields, gardens and wells",
+    "de": "Von Feldern, Gärten und Brunnen"
+   },
+   {
+    "ru": "Песен, арф и флейт",
+    "en": "Songs, harps and flutes",
+    "de": "Von Liedern, Harfen und Flöten"
+   }
+  ],
+  "e": {
+   "ru": "Есть и третий запрет — не умножать жён. Всё это — «чтобы не отвратилось сердце его».",
+   "en": "There is a third rule, too: not to take too many wives — “so that his heart does not turn away.”",
+   "de": "Es gibt noch ein drittes Verbot: nicht zu viele Frauen zu nehmen, „damit sein Herz nicht abweicht“."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Кто разорвал свой новый плащ на двенадцать кусков?",
+   "en": "Who tore his new cloak into twelve pieces?",
+   "de": "Wer zerriss seinen neuen Mantel in zwölf Stücke?"
+  },
+  "o": [
+   {
+    "ru": "Пророк Ахия",
+    "en": "The prophet Ahijah",
+    "de": "Der Prophet Achija"
+   },
+   {
+    "ru": "Пророк Элияґу",
+    "en": "The prophet Elijah",
+    "de": "Der Prophet Elijahu"
+   },
+   {
+    "ru": "Царь Рехавам",
+    "en": "King Rehoboam",
+    "de": "König Rechawam"
+   },
+   {
+    "ru": "Царь Шломо",
+    "en": "King Solomon",
+    "de": "König Schlomo"
+   }
+  ],
+  "e": {
+   "ru": "Десять кусков он отдал Йероваму: десять колен отойдут от дома Давида.",
+   "en": "He gave ten pieces to Jeroboam: ten tribes would break away from the house of David.",
+   "de": "Zehn Stücke gab er Jarowam: Zehn Stämme werden sich vom Haus David trennen."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Какой сын Шломо стал царём после него?",
+   "en": "Which son of Solomon became king after him?",
+   "de": "Welcher Sohn Schlomos wurde nach ihm König?"
+  },
+  "o": [
+   {
+    "ru": "Рехавам",
+    "en": "Rehoboam",
+    "de": "Rechawam"
+   },
+   {
+    "ru": "Йеровам",
+    "en": "Jeroboam",
+    "de": "Jarowam"
+   },
+   {
+    "ru": "Адония",
+    "en": "Adonijah",
+    "de": "Adonijahu"
+   },
+   {
+    "ru": "Йеґошафат",
+    "en": "Jehoshaphat",
+    "de": "Jehoschafat"
+   }
+  ],
+  "e": {
+   "ru": "Он ответил народу грубо, и от дома Давида ушли десять колен.",
+   "en": "He answered the people harshly, and ten tribes left the house of David.",
+   "de": "Er antwortete dem Volk grob, und zehn Stämme verließen das Haus David."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Что старцы посоветовали царю Рехаваму?",
+   "en": "What did the elders advise King Rehoboam to do?",
+   "de": "Was rieten die Ältesten König Rechawam?"
+  },
+  "o": [
+   {
+    "ru": "Служить народу и говорить с ним по-доброму",
+    "en": "To serve the people and speak to them kindly",
+    "de": "Dem Volk zu dienen und freundlich mit ihm zu reden"
+   },
+   {
+    "ru": "Напугать народ и добавить ему тяжёлых работ",
+    "en": "To frighten the people and give them harder work",
+    "de": "Das Volk zu erschrecken und ihm mehr Arbeit zu geben"
+   },
+   {
+    "ru": "Разделить царство на двенадцать частей",
+    "en": "To divide the kingdom into twelve parts",
+    "de": "Das Reich in zwölf Teile zu teilen"
+   },
+   {
+    "ru": "Уйти из Шхема и молча вернуться домой",
+    "en": "To leave Shechem and go home without a word",
+    "de": "Schechem zu verlassen und schweigend heimzukehren"
+   }
+  ],
+  "e": {
+   "ru": "«…они будут тебе рабами на все дни». Но царь послушал ровесников и потерял десять колен.",
+   "en": "“They will be your servants forever.” But the king listened to the young men and lost ten tribes.",
+   "de": "„Dann werden sie dir immer dienen.“ Aber der König hörte auf die jungen Männer und verlor zehn Stämme."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Что царь Йеровам поставил в Бейт-Эле и в Дане?",
+   "en": "What did King Jeroboam set up in Bethel and Dan?",
+   "de": "Was stellte König Jarowam in Bet-El und in Dan auf?"
+  },
+  "o": [
+   {
+    "ru": "Золотых тельцов",
+    "en": "Golden calves",
+    "de": "Goldene Kälber"
+   },
+   {
+    "ru": "Медных змеев",
+    "en": "Copper snakes",
+    "de": "Kupferne Schlangen"
+   },
+   {
+    "ru": "Каменных львов",
+    "en": "Stone lions",
+    "de": "Steinerne Löwen"
+   },
+   {
+    "ru": "Серебряных орлов",
+    "en": "Silver eagles",
+    "de": "Silberne Adler"
+   }
+  ],
+  "e": {
+   "ru": "Он боялся, что народ, приходя в Храм в Йерушалаим, вернётся к царю из дома Давида.",
+   "en": "He feared that if the people went to the Holy Temple in Jerusalem, they would return to the king from David’s house.",
+   "de": "Er fürchtete, das Volk würde im Tempel in Jeruschalajim zum König aus dem Haus David zurückkehren."
+  }
+ }
+]

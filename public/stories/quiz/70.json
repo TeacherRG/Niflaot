@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Что сделал гончар, за которым наблюдал Йирмеяґу, когда сосуд у него испортился?",
+   "en": "What did the potter Jeremiah was watching do when his vessel was spoiled?",
+   "de": "Was tat der Töpfer, dem Jirmejahu zusah, als ihm ein Gefäß missriet?"
+  },
+  "o": [
+   {
+    "ru": "Сделал из той же глины другой сосуд",
+    "en": "He made another vessel from the same clay",
+    "de": "Er machte aus demselben Ton ein anderes Gefäß"
+   },
+   {
+    "ru": "Выбросил глину и ушёл домой до завтрашнего утра",
+    "en": "He threw the clay away and went home until the next morning",
+    "de": "Er warf den Ton weg und ging bis zum nächsten Morgen nach Hause"
+   },
+   {
+    "ru": "Обжёг его и продал дешевле",
+    "en": "He baked it and sold it cheaply",
+    "de": "Er brannte es und verkaufte es billiger"
+   },
+   {
+    "ru": "Разбил его о землю",
+    "en": "He smashed it on the ground",
+    "de": "Er zerschlug es auf dem Boden"
+   }
+  ],
+  "e": {
+   "ru": "Пока глина мягкая, её можно лепить заново — так и человек может измениться.",
+   "en": "While clay is soft it can be shaped again — and a person, too, can change.",
+   "de": "Solange der Ton weich ist, kann man ihn neu formen – so kann sich auch ein Mensch ändern."
+  }
+ },
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "Что показал Йирмеяґу старейшинам, когда разбил у них на глазах обожжённый кувшин?",
+   "en": "What did Jeremiah show the elders by smashing a baked clay jug before their eyes?",
+   "de": "Was zeigte Jirmejahu den Ältesten, als er vor ihren Augen einen gebrannten Krug zerschlug?"
+  },
+  "o": [
+   {
+    "ru": "Город будет разбит, как сосуд, который уже не исправить",
+    "en": "The city will be broken like a vessel that cannot be mended",
+    "de": "Die Stadt wird zerbrechen wie ein Gefäß, das niemand mehr heil macht"
+   },
+   {
+    "ru": "Войско Вавилона разобьётся о крепкие стены города и отступит",
+    "en": "The army of Babylon will be smashed against the strong city walls and retreat",
+    "de": "Das Heer von Babylon zerschellt an den starken Mauern der Stadt und zieht wieder ab"
+   },
+   {
+    "ru": "В городе скоро закончится вода",
+    "en": "The city will soon run out of water",
+    "de": "In der Stadt geht bald das Wasser aus"
+   },
+   {
+    "ru": "Народ должен разбить всех своих идолов",
+    "en": "The people must smash all their idols",
+    "de": "Das Volk soll alle seine Götzen zerschlagen"
+   }
+  ],
+  "e": {
+   "ru": "Мягкую глину лепят заново, а обожжённую можно только разбить — как и сердце, затвердевшее в упрямстве.",
+   "en": "Soft clay can be reshaped, baked clay can only break — like a heart hardened by stubbornness.",
+   "de": "Weichen Ton formt man neu, gebrannter kann nur zerbrechen – wie ein Herz, das vor Sturheit hart ist."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Что носил на шее Йирмеяґу, показывая, что народам придётся служить Вавилону?",
+   "en": "What did Jeremiah wear on his neck to show that the nations would have to serve Babylon?",
+   "de": "Was trug Jirmejahu auf dem Nacken, um zu zeigen, dass die Völker Babylon dienen müssen?"
+  },
+  "o": [
+   {
+    "ru": "Ярмо",
+    "en": "A yoke",
+    "de": "Ein Joch"
+   },
+   {
+    "ru": "Золотую цепь",
+    "en": "A gold chain",
+    "de": "Eine goldene Kette"
+   },
+   {
+    "ru": "Верёвку с камнем",
+    "en": "A rope with a stone",
+    "de": "Ein Seil mit einem Stein"
+   },
+   {
+    "ru": "Вражеский щит",
+    "en": "An enemy shield",
+    "de": "Einen feindlichen Schild"
+   }
+  ],
+  "e": {
+   "ru": "Такое деревянное ярмо надевают на вола.",
+   "en": "A wooden yoke like that is put on an ox.",
+   "de": "Ein solches Holzjoch legt man sonst einem Ochsen auf."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Как Йирмеяґу ответил Хананье, который обещал, что ярмо Вавилона сломается через два года?",
+   "en": "How did Jeremiah answer Hananiah, who promised that the yoke of Babylon would be broken within two years?",
+   "de": "Was antwortete Jirmejahu dem Chananja, der versprach, Babylons Joch werde in zwei Jahren zerbrechen?"
+  },
+  "o": [
+   {
+    "ru": "Пророка, обещающего мир, узнают, когда слово его сбудется",
+    "en": "A prophet who promises peace is known when his word comes true",
+    "de": "Einen Propheten des Friedens erkennt man, wenn sein Wort eintrifft"
+   },
+   {
+    "ru": "Ты прав, а я ошибся, когда говорил народу о долгих годах плена",
+    "en": "You are right, and I was wrong when I told the people of long years of exile",
+    "de": "Du hast recht, und ich habe mich geirrt, als ich dem Volk viele Jahre Exil voraussagte"
+   },
+   {
+    "ru": "Не через два года, а уже завтра утром",
+    "en": "Not within two years, but tomorrow morning",
+    "de": "Nicht erst in zwei Jahren, sondern schon morgen früh"
+   },
+   {
+    "ru": "Пусть царь рассудит, кто из нас настоящий пророк",
+    "en": "Let the king judge which of us is the true prophet",
+    "de": "Der König soll entscheiden, wer von uns der echte Prophet ist"
+   }
+  ],
+  "e": {
+   "ru": "Хананья обещал приятное, но его слово не сбылось, и сам он умер в том же году.",
+   "en": "Hananiah promised something pleasant, but his word did not come true, and he died that same year.",
+   "de": "Chananja versprach Angenehmes, aber sein Wort traf nicht ein, und er starb noch im selben Jahr."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Почему семья рехавитов отказалась пить вино, которое поставил перед ними Йирмеяґу?",
+   "en": "Why did the family of the Rechabites refuse to drink the wine that Jeremiah set before them?",
+   "de": "Warum wollte die Familie der Rechawiter den Wein nicht trinken, den Jirmejahu vor sie hinstellte?"
+  },
+  "o": [
+   {
+    "ru": "Так заповедал им их предок Йонадав",
+    "en": "Their ancestor Jonadab had commanded them not to",
+    "de": "Ihr Vorfahr Jonadaw hatte es ihnen aufgetragen"
+   },
+   {
+    "ru": "Они боялись, что вино отравлено",
+    "en": "They were afraid the wine was poisoned",
+    "de": "Sie hatten Angst, der Wein sei vergiftet"
+   },
+   {
+    "ru": "В тот день был пост, и вина никто не пил",
+    "en": "That day was a fast day, and no one drank any wine",
+    "de": "An jenem Tag wurde gefastet, und niemand trank Wein"
+   },
+   {
+    "ru": "Царь запретил вино во время осады",
+    "en": "The king had forbidden wine during the siege",
+    "de": "Der König hatte Wein während der Belagerung verboten"
+   }
+  ],
+  "e": {
+   "ru": "Всевышний поставил их верность слову в пример всему народу.",
+   "en": "The Almighty held up their loyalty to their word as an example to the whole nation.",
+   "de": "Der Allmächtige stellte ihre Treue dem ganzen Volk als Vorbild hin."
+  }
+ }
+]

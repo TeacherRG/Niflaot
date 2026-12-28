@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "В чём ошиблись старейшины, когда принесли Ковчег из Шило на войну с пелиштимлянами?",
+   "en": "What was the elders’ mistake when they brought the Ark from Shiloh to the war with the Philistines?",
+   "de": "Welchen Fehler machten die Ältesten, als sie die Lade aus Schilo in den Krieg gegen die Philister holten?"
+  },
+  "o": [
+   {
+    "ru": "Они надеялись на Ковчег, а не вернулись к Г-споду",
+    "en": "They relied on the Ark but did not return to the L-rd",
+    "de": "Sie verließen sich auf die Lade und kehrten nicht zum Ewigen um"
+   },
+   {
+    "ru": "Они понесли Ковчег слишком длинной дорогой",
+    "en": "They carried the Ark by a road that was much too long",
+    "de": "Sie trugen die Lade auf einem viel zu langen Weg"
+   },
+   {
+    "ru": "Они забыли позвать на войну левитов",
+    "en": "They forgot to call the Levites to the war",
+    "de": "Sie vergaßen, die Lewiten in den Krieg zu rufen"
+   },
+   {
+    "ru": "Они пришли с Ковчегом, когда битва уже кончилась",
+    "en": "They came with the Ark when the battle was already over",
+    "de": "Sie kamen mit der Lade erst an, als die Schlacht schon lange vorbei war"
+   }
+  ],
+  "e": {
+   "ru": "Они сказали: «Возьмём Ковчег — и он спасёт нас», будто святыня — волшебный щит.",
+   "en": "They said, “Let us take the Ark, and it will save us,” as if something holy were a magic shield.",
+   "de": "Sie sagten: „Holen wir die Lade, dann rettet sie uns“ – als wäre das Heilige ein Zauberschild."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Что случилось с идолом Дагоном, когда рядом поставили Ковчег?",
+   "en": "What happened to the idol Dagon when the Ark was placed beside it?",
+   "de": "Was geschah mit dem Götzen Dagon, als man die Lade neben ihn stellte?"
+  },
+  "o": [
+   {
+    "ru": "Он упал лицом на землю",
+    "en": "It fell face down on the ground",
+    "de": "Er fiel mit dem Gesicht auf die Erde"
+   },
+   {
+    "ru": "Он сгорел от молнии",
+    "en": "It was burned by lightning",
+    "de": "Er verbrannte durch einen Blitz"
+   },
+   {
+    "ru": "Его украли ночью",
+    "en": "It was stolen at night",
+    "de": "Er wurde nachts gestohlen"
+   },
+   {
+    "ru": "Он провалился под пол",
+    "en": "It sank under the floor",
+    "de": "Er versank im Boden"
+   }
+  ],
+  "e": {
+   "ru": "Дагона подняли, а на следующее утро он снова лежал — уже без головы и рук.",
+   "en": "Dagon was picked up, but the next morning it lay there again, this time without its head and hands.",
+   "de": "Man hob Dagon auf. Doch am nächsten Morgen lag er wieder da, diesmal ohne Kopf und Hände."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Как Ковчег вернулся от пелиштимлян в Бейт-Шемеш?",
+   "en": "How did the Ark come back from the Philistines to Beth-shemesh?",
+   "de": "Wie kam die Lade von den Philistern zurück nach Bet-Schemesch?"
+  },
+  "o": [
+   {
+    "ru": "На телеге, которую везли две коровы",
+    "en": "On a cart pulled by two cows",
+    "de": "Auf einem Wagen, den zwei Kühe zogen"
+   },
+   {
+    "ru": "На корабле, который плыл вдоль берега",
+    "en": "On a ship that sailed along the coast",
+    "de": "Auf einem Schiff, das die Küste entlangfuhr"
+   },
+   {
+    "ru": "На плечах пелиштимских князей",
+    "en": "On the shoulders of the Philistine lords",
+    "de": "Auf den Schultern der Philisterfürsten"
+   },
+   {
+    "ru": "На четырёх верблюдах с погонщиком",
+    "en": "On four camels with a driver",
+    "de": "Auf vier Kamelen mit einem Treiber"
+   }
+  ],
+  "e": {
+   "ru": "Возницы не было: коровы сами пошли прямо к Израилю, хотя дома у них остались телята.",
+   "en": "There was no driver: the cows walked straight to Israel by themselves, though their calves had stayed at home.",
+   "de": "Einen Kutscher gab es nicht: Die Kühe liefen von selbst nach Israel, obwohl ihre Kälber zu Hause waren."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Что Шмуэль велел сделать народу, который двадцать лет тосковал по Г-споду?",
+   "en": "What did Samuel tell the people to do after twenty years of longing for the L-rd?",
+   "de": "Was sollte das Volk nach Schmuels Worten tun, als es sich zwanzig Jahre nach dem Ewigen gesehnt hatte?"
+  },
+  "o": [
+   {
+    "ru": "Убрать идолов и служить одному Г-споду",
+    "en": "Remove the idols and serve the L-rd alone",
+    "de": "Die Götzen wegräumen und nur dem Ewigen dienen"
+   },
+   {
+    "ru": "Снова вынести Ковчег на поле боя",
+    "en": "Carry the Ark onto the battlefield again",
+    "de": "Die Lade wieder aufs Schlachtfeld tragen"
+   },
+   {
+    "ru": "Выковать мечи и напасть на Ашдод",
+    "en": "Forge swords and attack Ashdod",
+    "de": "Schwerter schmieden und Aschdod angreifen"
+   },
+   {
+    "ru": "Уйти жить на другой берег Ярдена",
+    "en": "Go and live across the Jordan",
+    "de": "Auf der anderen Seite des Jarden wohnen"
+   }
+  ],
+  "e": {
+   "ru": "Народ послушался, постился и молился в Мицпе — и Г-сподь громом разбил нападавших пелиштимлян.",
+   "en": "The people listened, fasted and prayed at Mizpah — and the L-rd’s thunder defeated the attacking Philistines.",
+   "de": "Das Volk hörte darauf, fastete und betete in Mizpa – und der Ewige schlug die Philister mit Seinem Donner."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Как Шмуэль назвал камень, который поставил после победы у Мицпы?",
+   "en": "What did Samuel call the stone he set up after the victory near Mizpah?",
+   "de": "Wie nannte Schmuel den Stein, den er nach dem Sieg bei Mizpa aufstellte?"
+  },
+  "o": [
+   {
+    "ru": "«Камень помощи»",
+    "en": "“The Stone of Help”",
+    "de": "„Stein der Hilfe“"
+   },
+   {
+    "ru": "«Камень клятвы»",
+    "en": "“The Stone of the Oath”",
+    "de": "„Stein des Schwurs“"
+   },
+   {
+    "ru": "«Камень мира»",
+    "en": "“The Stone of Peace”",
+    "de": "„Stein des Friedens“"
+   },
+   {
+    "ru": "«Камень слёз»",
+    "en": "“The Stone of Tears”",
+    "de": "„Stein der Tränen“"
+   }
+  ],
+  "e": {
+   "ru": "На иврите — Эвен ґа-Эзер. Шмуэль сказал: «До сих пор помог нам Г-сподь».",
+   "en": "In Hebrew it is Eben-ezer. Samuel said: “Up to here the L-rd has helped us.”",
+   "de": "Auf Hebräisch: Ewen HaEser. Schmuel sagte: „Bis hierher hat uns der Ewige geholfen.“"
+  }
+ }
+]

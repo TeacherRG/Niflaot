@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Кто спас Йирмеяґу из ямы с грязью?",
+   "en": "Who rescued Jeremiah from the pit of mud?",
+   "de": "Wer rettete Jirmejahu aus der Grube voll Schlamm?"
+  },
+  "o": [
+   {
+    "ru": "Эвед-Мелех, чужеземец, служивший во дворце",
+    "en": "Ebed-melech, a foreigner who served in the palace",
+    "de": "Ewed-Melech, ein Fremder, der im Palast diente"
+   },
+   {
+    "ru": "Барух, его верный писец",
+    "en": "Baruch, his faithful scribe",
+    "de": "Baruch, sein treuer Schreiber"
+   },
+   {
+    "ru": "Гедалья, будущий наместник разорённой земли",
+    "en": "Gedaliah, the future governor of the ruined land of Judah",
+    "de": "Gedalja, der spätere Statthalter im verwüsteten Land"
+   },
+   {
+    "ru": "Ханамэль, его двоюродный брат",
+    "en": "Hanamel, his cousin",
+    "de": "Chanamel, sein Cousin"
+   }
+  ],
+  "e": {
+   "ru": "Он один пошёл к царю просить за пророка, взял тридцать человек и вытащил его.",
+   "en": "He alone went to the king to plead for the prophet, took thirty men and pulled him out.",
+   "de": "Er allein ging zum König, bat für den Propheten, nahm dreißig Männer mit und zog ihn heraus."
+  }
+ },
+ {
+  "p": 1,
+  "q": {
+   "ru": "Зачем Эвед-Мелех велел Йирмеяґу подложить под мышки старые тряпки?",
+   "en": "Why did Ebed-melech tell Jeremiah to put old rags under his arms?",
+   "de": "Wozu sollte sich Jirmejahu auf Ewed-Melechs Rat alte Lumpen unter die Achseln legen?"
+  },
+  "o": [
+   {
+    "ru": "Чтобы верёвки не резали тело",
+    "en": "So that the ropes would not cut him",
+    "de": "Damit die Seile nicht einschneiden"
+   },
+   {
+    "ru": "Чтобы стража его не узнала",
+    "en": "So that the guards would not recognize him",
+    "de": "Damit die Wachen ihn nicht erkennen"
+   },
+   {
+    "ru": "Чтобы согреться в холодной яме",
+    "en": "So that he could keep warm in the cold pit",
+    "de": "Damit ihm in der kalten Grube warm wird"
+   },
+   {
+    "ru": "Чтобы спрятать в них свиток",
+    "en": "So that he could hide a scroll in them",
+    "de": "Damit er darin eine Schriftrolle verstecken kann"
+   }
+  ],
+  "e": {
+   "ru": "Доброта видна в мелочах: Эвед-Мелех подумал даже о том, чтобы пророку не было больно.",
+   "en": "Kindness shows in little things: Ebed-melech even took care that the prophet would not be hurt.",
+   "de": "Güte zeigt sich in Kleinigkeiten: Ewed-Melech dachte sogar daran, dass es dem Propheten nicht wehtut."
+  }
+ },
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "Что посоветовал Йирмеяґу царю Цидкияґу в тайном разговоре?",
+   "en": "What did Jeremiah advise King Zedekiah to do in their secret talk?",
+   "de": "Was riet Jirmejahu dem König Zidkijahu in ihrem heimlichen Gespräch?"
+  },
+  "o": [
+   {
+    "ru": "Выйти к князьям Вавилона — и город не сожгут",
+    "en": "To go out to the officers of Babylon, and the city would not be burned",
+    "de": "Zu den Fürsten von Babylon hinauszugehen, dann verbrennt die Stadt nicht"
+   },
+   {
+    "ru": "Бежать ночью через пролом в стене",
+    "en": "To flee at night through a breach in the wall",
+    "de": "Nachts durch eine Bresche in der Mauer zu fliehen"
+   },
+   {
+    "ru": "Держаться до конца: войско фараона уже идёт на помощь",
+    "en": "To hold out to the end, for Pharaoh’s army was already on its way to help him",
+    "de": "Bis zum Ende durchzuhalten, denn das Heer des Pharaos sei schon zur Hilfe unterwegs"
+   },
+   {
+    "ru": "Отдать престол пленному царю Йеґояхину",
+    "en": "To give the throne to the captive king Jehoiachin",
+    "de": "Den Thron dem gefangenen König Jehojachin zu überlassen"
+   }
+  ],
+  "e": {
+   "ru": "Царь боялся насмешек и не решился послушаться — и город сгорел.",
+   "en": "The king feared being mocked and did not dare to listen — and the city burned.",
+   "de": "Der König hatte Angst vor dem Spott und traute sich nicht, auf ihn zu hören – und die Stadt verbrannte."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Какой свиток, по преданию, написал Йирмеяґу о разрушенном Йерушалаиме?",
+   "en": "Which scroll about the ruined Jerusalem did Jeremiah write, according to tradition?",
+   "de": "Welche Schriftrolle über das zerstörte Jeruschalajim schrieb Jirmejahu nach der Überlieferung?"
+  },
+  "o": [
+   {
+    "ru": "Эйха",
+    "en": "Eichah",
+    "de": "Echa"
+   },
+   {
+    "ru": "Рут",
+    "en": "Ruth",
+    "de": "Rut"
+   },
+   {
+    "ru": "Эстер",
+    "en": "Esther",
+    "de": "Esther"
+   },
+   {
+    "ru": "Коґелет",
+    "en": "Kohelet",
+    "de": "Kohelet"
+   }
+  ],
+  "e": {
+   "ru": "Его читают девятого ава, сидя на полу.",
+   "en": "It is read on Tisha B’Av, sitting on the floor.",
+   "de": "Man liest sie am 9. Aw und sitzt dabei auf dem Boden."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Где мы слышим сегодня слова Йирмеяґу: «голос радости и голос веселья, голос жениха и голос невесты»?",
+   "en": "Where do we hear Jeremiah’s words today: “the sound of joy and the sound of gladness, the voice of the groom and the voice of the bride”?",
+   "de": "Wo hören wir heute Jirmejahus Worte: „die Stimme der Freude und des Jubels, die Stimme des Bräutigams und der Braut“?"
+  },
+  "o": [
+   {
+    "ru": "В благословении под хупой",
+    "en": "In a blessing under the chuppah",
+    "de": "In einem Segensspruch unter der Chuppa"
+   },
+   {
+    "ru": "В молитве Йом Кипура",
+    "en": "In the prayers of Yom Kippur",
+    "de": "Im Gebet an Jom Kippur"
+   },
+   {
+    "ru": "В благословении на ханукальные свечи",
+    "en": "In the blessing over the Chanukah candles",
+    "de": "Im Segensspruch über die Chanukkalichter"
+   },
+   {
+    "ru": "В четырёх вопросах на пасхальном седере",
+    "en": "In the Four Questions at the Pesach Seder",
+    "de": "In den vier Fragen am Sederabend"
+   }
+  ],
+  "e": {
+   "ru": "Пророк сказал их из-под стражи, когда город доживал последние месяцы.",
+   "en": "The prophet said them while under guard, in the last months of the city.",
+   "de": "Der Prophet sprach sie in Haft, als die Stadt ihre letzten Monate erlebte."
+  }
+ }
+]

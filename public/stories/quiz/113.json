@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Что делал царь Давид, когда Ковчег Завета вносили в Йерушалаим?",
+   "en": "What did King David do as the Ark of the Covenant was brought into Jerusalem?",
+   "de": "Was tat König David, als die Lade des Bundes nach Jeruschalajim gebracht wurde?"
+  },
+  "o": [
+   {
+    "ru": "Скакал и плясал перед Ковчегом",
+    "en": "He leaped and danced before the Ark",
+    "de": "Er hüpfte und tanzte vor der Lade"
+   },
+   {
+    "ru": "Ехал впереди на белом коне",
+    "en": "He rode ahead on a white horse",
+    "de": "Er ritt auf einem weißen Pferd voran"
+   },
+   {
+    "ru": "Смотрел на всех из окна дворца",
+    "en": "He watched everyone from a palace window",
+    "de": "Er schaute aus dem Fenster des Palastes zu"
+   },
+   {
+    "ru": "Молча стоял у городских ворот",
+    "en": "He stood in silence at the city gates",
+    "de": "Er stand schweigend am Stadttor"
+   }
+  ],
+  "e": {
+   "ru": "От радости он забыл о царском достоинстве. А рядом пели левиты, играли трубы и кимвалы.",
+   "en": "He was so happy that he forgot his royal dignity. And around him the Levites sang, with trumpets and cymbals.",
+   "de": "Vor Freude vergaß er seine königliche Würde. Und um ihn sangen die Lewiten, mit Trompeten und Zimbeln."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Какой пророк передал Давиду, что Храм построит не он, а его сын?",
+   "en": "Which prophet told David that not he, but his son, would build the Holy Temple?",
+   "de": "Welcher Prophet sagte David, dass nicht er, sondern sein Sohn den Tempel bauen wird?"
+  },
+  "o": [
+   {
+    "ru": "Натан",
+    "en": "Nathan",
+    "de": "Natan"
+   },
+   {
+    "ru": "Шмуэль",
+    "en": "Samuel",
+    "de": "Schmuel"
+   },
+   {
+    "ru": "Элияґу",
+    "en": "Elijah",
+    "de": "Elijahu"
+   },
+   {
+    "ru": "Йона",
+    "en": "Jonah",
+    "de": "Jona"
+   }
+  ],
+  "e": {
+   "ru": "Но Давид получил и обещание: престол его сына будет утверждён навеки.",
+   "en": "But David was given a promise, too: his son’s throne would be made firm forever.",
+   "de": "Aber David bekam auch ein Versprechen: Der Thron seines Sohnes wird für immer fest sein."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Что сделал Давид, узнав, что Храм построит не он, а Шломо?",
+   "en": "What did David do after learning that Solomon, and not he, would build the Holy Temple?",
+   "de": "Was tat David, als er erfuhr, dass nicht er, sondern Schlomo den Tempel bauen wird?"
+  },
+  "o": [
+   {
+    "ru": "Заготовил материалы, чертежи и людей",
+    "en": "He prepared materials, plans and people",
+    "de": "Er bereitete Material, Pläne und Leute vor"
+   },
+   {
+    "ru": "Запретил говорить о Храме во дворце",
+    "en": "He forbade any talk of the Temple in his palace",
+    "de": "Er verbot, im Palast vom Tempel zu sprechen"
+   },
+   {
+    "ru": "Уехал из Йерушалаима в родной город",
+    "en": "He left Jerusalem for his hometown",
+    "de": "Er zog aus Jeruschalajim in seine Heimatstadt"
+   },
+   {
+    "ru": "Стал строить себе ещё один дворец",
+    "en": "He began building himself another palace",
+    "de": "Er begann, sich noch einen Palast zu bauen"
+   }
+  ],
+  "e": {
+   "ru": "Он собрал золото, медь, железо и кедры, расписал службы коэнов и левитов — для стройки, которую не увидит.",
+   "en": "He gathered gold, bronze, iron and cedar and arranged the shifts of Kohanim and Levites — for a building he would never see.",
+   "de": "Er sammelte Gold, Kupfer, Eisen und Zedern und teilte Kohanim und Lewiten ein – für einen Bau, den er nicht sehen wird."
+  }
+ },
+ {
+  "p": 4,
+  "h": 1,
+  "q": {
+   "ru": "Давид сказал сыну: «Будь твёрд и мужествен». Кому так говорил Всевышний у Ярдена?",
+   "en": "David told his son, “Be strong and brave.” To whom did the Almighty say this by the Jordan?",
+   "de": "David sagte zu seinem Sohn: „Sei stark und mutig.“ Zu wem sprach der Allmächtige so am Jarden?"
+  },
+  "o": [
+   {
+    "ru": "Йеґошуа",
+    "en": "To Joshua",
+    "de": "Zu Jehoschua"
+   },
+   {
+    "ru": "Гидону",
+    "en": "To Gideon",
+    "de": "Zu Gidon"
+   },
+   {
+    "ru": "Шимшону",
+    "en": "To Samson",
+    "de": "Zu Schimschon"
+   },
+   {
+    "ru": "Йифтаху",
+    "en": "To Jephthah",
+    "de": "Zu Jiftach"
+   }
+  ],
+  "e": {
+   "ru": "Давид прибавил ещё одно слово — «делай»: мужество нужно для дела.",
+   "en": "David added one more word — “do”: courage is needed for action.",
+   "de": "David fügte noch ein Wort hinzu – „handle“: Mut ist zum Handeln da."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Кто стал царём Израиля после Давида?",
+   "en": "Who became king of Israel after David?",
+   "de": "Wer wurde nach David König von Israel?"
+  },
+  "o": [
+   {
+    "ru": "Шломо",
+    "en": "Solomon",
+    "de": "Schlomo"
+   },
+   {
+    "ru": "Авшалом",
+    "en": "Absalom",
+    "de": "Awschalom"
+   },
+   {
+    "ru": "Йонатан",
+    "en": "Jonathan",
+    "de": "Jonatan"
+   },
+   {
+    "ru": "Рехавам",
+    "en": "Rehoboam",
+    "de": "Rechawam"
+   }
+  ],
+  "e": {
+   "ru": "Давид передал сыну не только царство, но и чертежи Храма до последней подробности.",
+   "en": "David passed on to his son not only the kingdom, but also the plans of the Holy Temple, down to the last detail.",
+   "de": "David gab seinem Sohn nicht nur das Königreich, sondern auch die Pläne des Tempels bis in die letzte Einzelheit."
+  }
+ }
+]

@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "О какой заповеди говорил Йирмеяґу у ворот Йерушалаима: «не носите ноши»?",
+   "en": "Which mitzvah was Jeremiah speaking about at the gates of Jerusalem: “Do not carry loads”?",
+   "de": "Von welchem Gebot sprach Jirmejahu an den Toren von Jeruschalajim: „Tragt keine Last“?"
+  },
+  "o": [
+   {
+    "ru": "О субботе",
+    "en": "Shabbat",
+    "de": "Vom Schabbat"
+   },
+   {
+    "ru": "О мезузе",
+    "en": "Mezuzah",
+    "de": "Von der Mesusa"
+   },
+   {
+    "ru": "О седьмом годе",
+    "en": "The seventh year",
+    "de": "Vom siebten Jahr"
+   },
+   {
+    "ru": "О посте",
+    "en": "Fasting",
+    "de": "Vom Fasten"
+   }
+  ],
+  "e": {
+   "ru": "Если народ будет святить субботу, обещал он, город будет населён вовеки.",
+   "en": "If the people keep Shabbat holy, he promised, the city will be lived in forever.",
+   "de": "Wenn das Volk den Schabbat heiligt, versprach er, wird die Stadt für immer bewohnt sein."
+  }
+ },
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "За что Йирмеяґу обличал жителей Йерушалаима, отпустивших рабов во время осады?",
+   "en": "Why did Jeremiah rebuke the people of Jerusalem who had set their servants free during the siege?",
+   "de": "Wofür tadelte Jirmejahu die Leute von Jeruschalajim, die in der Belagerung ihre Sklaven freigelassen hatten?"
+  },
+  "o": [
+   {
+    "ru": "Когда опасность отступила, они вернули рабов обратно",
+    "en": "When the danger drew back, they took the servants back again",
+    "de": "Als die Gefahr nachließ, holten sie die Sklaven wieder zurück"
+   },
+   {
+    "ru": "Они отправили рабов на стены города сражаться вместо себя",
+    "en": "They sent the servants to the city walls to fight in their place",
+    "de": "Sie schickten die Sklaven auf die Stadtmauer, damit sie für sie kämpfen"
+   },
+   {
+    "ru": "Они отпустили их раньше седьмого года",
+    "en": "They set them free before the seventh year",
+    "de": "Sie ließen sie schon vor dem siebten Jahr frei"
+   },
+   {
+    "ru": "Они потребовали с рабов плату за свободу",
+    "en": "They made the servants pay for their freedom",
+    "de": "Sie verlangten von den Sklaven Geld für die Freiheit"
+   }
+  ],
+  "e": {
+   "ru": "Свобода, данная и отобранная, хуже, чем не данная вовсе.",
+   "en": "Freedom given and taken away is worse than freedom never given.",
+   "de": "Eine Freiheit, die man schenkt und wieder wegnimmt, ist schlimmer als eine nie geschenkte."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Что было в двух корзинах, которые Всевышний показал Йирмеяґу перед Храмом?",
+   "en": "What was in the two baskets that the Almighty showed Jeremiah in front of the Temple?",
+   "de": "Was lag in den zwei Körben, die der Allmächtige Jirmejahu vor dem Tempel zeigte?"
+  },
+  "o": [
+   {
+    "ru": "В одной хороший инжир, в другой плохой",
+    "en": "Good figs in one, bad figs in the other",
+    "de": "In einem gute Feigen, im anderen schlechte"
+   },
+   {
+    "ru": "В одной хлеб, в другой камни",
+    "en": "Bread in one, stones in the other",
+    "de": "In einem Brot, im anderen Steine"
+   },
+   {
+    "ru": "В одной сладкий виноград, в другой горькие оливки",
+    "en": "Sweet grapes in one, bitter olives in the other",
+    "de": "In einem süße Trauben, im anderen bittere Oliven"
+   },
+   {
+    "ru": "В одной золото, в другой зола",
+    "en": "Gold in one, ashes in the other",
+    "de": "In einem Gold, im anderen Asche"
+   }
+  ],
+  "e": {
+   "ru": "Хороший был как первый инжир, а плохой нельзя было есть.",
+   "en": "The good ones were like the first figs of the season; the bad ones could not be eaten.",
+   "de": "Die guten waren wie die ersten reifen Feigen, die schlechten konnte man nicht essen."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Кого в видении Йирмеяґу означали хорошие смоквы?",
+   "en": "Whom did the good figs in Jeremiah’s vision stand for?",
+   "de": "Für wen standen die guten Feigen in Jirmejahus Vision?"
+  },
+  "o": [
+   {
+    "ru": "Изгнанников, уведённых в Вавилон",
+    "en": "The exiles taken to Babylon",
+    "de": "Für die Verbannten in Babylonien"
+   },
+   {
+    "ru": "Царя Цидкияґу и его вельмож",
+    "en": "King Zedekiah and his nobles",
+    "de": "Für König Zidkijahu und seine Beamten"
+   },
+   {
+    "ru": "Воинов Невухаднецара",
+    "en": "Nebuchadnezzar’s soldiers",
+    "de": "Für die Soldaten Newuchadnezars"
+   },
+   {
+    "ru": "Тех, кто бежал в Египет",
+    "en": "Those who fled to Egypt",
+    "de": "Für alle, die nach Ägypten flohen"
+   }
+  ],
+  "e": {
+   "ru": "Потеряв всё, изгнанники начали возвращаться сердцем — и народ потом вернулся домой.",
+   "en": "Having lost everything, the exiles began to return with all their hearts — and later the people came home.",
+   "de": "Die Verbannten hatten alles verloren und kehrten mit dem Herzen um – und später kam das Volk heim."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Почему Йирмеяґу не казнили за слова о том, что с Храмом будет как с Шило?",
+   "en": "Why was Jeremiah not put to death for saying that the Temple would become like Shiloh?",
+   "de": "Warum wurde Jirmejahu nicht getötet, als er sagte, dem Tempel werde es gehen wie Schilo?"
+  },
+  "o": [
+   {
+    "ru": "Старейшины вспомнили пророка Миху и царя Хизкияґу",
+    "en": "The elders remembered the prophet Micah and King Hezekiah",
+    "de": "Die Ältesten erinnerten an den Propheten Micha und König Chiskijahu"
+   },
+   {
+    "ru": "Он отказался от своих слов",
+    "en": "He took back his words",
+    "de": "Er nahm seine Worte zurück"
+   },
+   {
+    "ru": "За него заплатили большой выкуп изгнанники из Вавилона",
+    "en": "The exiles in Babylon paid a large ransom for his release",
+    "de": "Die Verbannten in Babylonien bezahlten für ihn ein hohes Lösegeld, das der König annahm"
+   },
+   {
+    "ru": "Он ночью бежал из города",
+    "en": "He escaped from the city at night",
+    "de": "Er floh nachts aus der Stadt"
+   }
+  ],
+  "e": {
+   "ru": "Миха говорил такое же, и Хизкияґу не казнил его, а стал молиться. Память о прошлом спасла пророка.",
+   "en": "Micah had said the same, and Hezekiah prayed instead of killing him. Memory of the past saved the prophet.",
+   "de": "Micha hatte dasselbe gesagt, und Chiskijahu tötete ihn nicht, sondern betete. Diese Erinnerung rettete den Propheten."
+  }
+ }
+]

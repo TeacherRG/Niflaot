@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Где Эзра читал Тору всему народу в Рош ґа-Шана?",
+   "en": "Where did Ezra read the Torah to all the people on Rosh Hashanah?",
+   "de": "Wo las Esra an Rosch Haschana dem ganzen Volk die Tora vor?"
+  },
+  "o": [
+   {
+    "ru": "На площади перед Водяными воротами",
+    "en": "In the square before the Water Gate",
+    "de": "Auf dem Platz vor dem Wassertor"
+   },
+   {
+    "ru": "На вершине горы Кармель",
+    "en": "On the top of Mount Carmel",
+    "de": "Auf dem Gipfel des Karmel"
+   },
+   {
+    "ru": "На берегу реки Ярден",
+    "en": "On the bank of the Jordan",
+    "de": "Am Ufer des Jarden"
+   },
+   {
+    "ru": "Во дворце персидского царя",
+    "en": "In the palace of the king of Persia",
+    "de": "Im Palast des Königs von Persien"
+   }
+  ],
+  "e": {
+   "ru": "Он читал от рассвета до полудня, а левиты объясняли людям прочитанное.",
+   "en": "He read from dawn until noon, and the Levites explained to the people what was read.",
+   "de": "Er las vom ersten Licht bis zum Mittag, und die Lewiten erklärten den Leuten, was gelesen wurde."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Что построил народ, когда Эзра и главы семей прочитали в Торе о празднике Суккот?",
+   "en": "What did the people build when Ezra and the heads of the families read in the Torah about Sukkot?",
+   "de": "Was baute das Volk, als Esra und die Oberhäupter der Familien in der Tora vom Sukkotfest lasen?"
+  },
+  "o": [
+   {
+    "ru": "Шалаши на крышах и во дворах",
+    "en": "Sukkot on the roofs and in the yards",
+    "de": "Laubhütten auf den Dächern und in den Höfen"
+   },
+   {
+    "ru": "Каменные башни вокруг города",
+    "en": "Stone towers around the city",
+    "de": "Steinerne Türme rund um die Stadt"
+   },
+   {
+    "ru": "Длинный мост через реку Ярден",
+    "en": "A long bridge across the Jordan",
+    "de": "Eine lange Brücke über den Jarden"
+   },
+   {
+    "ru": "Новые амбары для пшеницы",
+    "en": "New storehouses for wheat",
+    "de": "Neue Speicher für den Weizen"
+   }
+  ],
+  "e": {
+   "ru": "Прочитали — и сразу исполнили: семь дней весь народ жил в шалашах с великой радостью.",
+   "en": "They read it and did it right away: for seven days the whole people lived in sukkot with great joy.",
+   "de": "Gelesen und gleich getan: Sieben Tage lang wohnte das ganze Volk voller Freude in Laubhütten."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Как во времена Нехемьи решили, кто переедет жить в опустевший Йерушалаим?",
+   "en": "How was it decided in Nehemiah’s time who would move to empty Jerusalem?",
+   "de": "Wie wurde zur Zeit Nechemjas entschieden, wer in das leere Jeruschalajim zieht?"
+  },
+  "o": [
+   {
+    "ru": "Бросили жребий: один из десяти",
+    "en": "They cast lots: one out of ten",
+    "de": "Man warf das Los: einer von zehn"
+   },
+   {
+    "ru": "Выбрали самых богатых людей",
+    "en": "They chose the richest people",
+    "de": "Man wählte die reichsten Leute aus"
+   },
+   {
+    "ru": "Послали туда самых молодых",
+    "en": "They sent the youngest people there",
+    "de": "Man schickte die Jüngsten dorthin"
+   },
+   {
+    "ru": "Устроили состязание в беге",
+    "en": "They held a running race",
+    "de": "Man veranstaltete einen Wettlauf"
+   }
+  ],
+  "e": {
+   "ru": "А тех, кто согласился поехать сам, весь народ благословил.",
+   "en": "And those who agreed to go of their own free will were blessed by the whole people.",
+   "de": "Und wer freiwillig hinzog, den segnete das ganze Volk."
+  }
+ },
+ {
+  "p": 4,
+  "h": 1,
+  "q": {
+   "ru": "Зачем Нехемья велел закрывать ворота Йерушалаима перед Шабатом и поставил у них своих слуг?",
+   "en": "Why did Nehemiah order the gates of Jerusalem to be shut before Shabbat and place his servants there?",
+   "de": "Warum ließ Nechemja vor dem Schabbat die Tore von Jeruschalajim schließen und stellte seine Diener dort auf?"
+  },
+  "o": [
+   {
+    "ru": "Чтобы в Шабат в город не везли товары",
+    "en": "So that no goods would be brought in on Shabbat",
+    "de": "Damit am Schabbat keine Waren in die Stadt kommen"
+   },
+   {
+    "ru": "Чтобы жители не уходили в свои деревни",
+    "en": "So that people would not leave for their villages",
+    "de": "Damit die Bewohner nicht in ihre Dörfer gehen"
+   },
+   {
+    "ru": "Чтобы собирать плату со всех гостей города",
+    "en": "To collect a fee from every visitor to the city",
+    "de": "Um von allen Gästen der Stadt Geld zu verlangen"
+   },
+   {
+    "ru": "Чтобы без помех починить старые ворота",
+    "en": "To repair the old gates without being disturbed",
+    "de": "Um die alten Tore in Ruhe zu reparieren"
+   }
+  ],
+  "e": {
+   "ru": "Торговцы пару раз переночевали снаружи, а после предупреждения Нехемьи больше не приходили в Шабат.",
+   "en": "The traders spent a night or two outside, but after Nehemiah’s warning they no longer came on Shabbat.",
+   "de": "Die Händler übernachteten ein- oder zweimal draußen, doch nach Nechemjas Warnung kamen sie am Schabbat nicht mehr."
+  }
+ },
+ {
+  "p": 4,
+  "h": 1,
+  "q": {
+   "ru": "Какой просьбой ко Всевышнему Нехемья заканчивает свою книгу?",
+   "en": "With what request to the Almighty does Nehemiah end his book?",
+   "de": "Mit welcher Bitte an den Allmächtigen beendet Nechemja sein Buch?"
+  },
+  "o": [
+   {
+    "ru": "«Помяни меня, Б-г мой, во благо»",
+    "en": "“Remember me, my G-d, for good”",
+    "de": "„Denk an mich, mein G-tt, zum Guten“"
+   },
+   {
+    "ru": "«Дай мне вернуться во дворец в Шушане»",
+    "en": "“Let me go back to the palace in Shushan”",
+    "de": "„Lass mich in den Palast von Schuschan zurückkehren“"
+   },
+   {
+    "ru": "«Сделай меня царём над Йеґудой»",
+    "en": "“Make me king over Judah”",
+    "de": "„Mach mich zum König über Jehuda“"
+   },
+   {
+    "ru": "«Дай мне прожить сто двадцать лет»",
+    "en": "“Let me live a hundred and twenty years”",
+    "de": "„Lass mich hundertzwanzig Jahre leben“"
+   }
+  ],
+  "e": {
+   "ru": "Он просил не славы, а только чтобы Всевышний помнил его труд.",
+   "en": "He did not ask for fame, only that the Almighty remember his work.",
+   "de": "Er bat nicht um Ruhm, sondern nur darum, dass der Allmächtige an seine Arbeit denkt."
+  }
+ }
+]

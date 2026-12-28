@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "Что помогло царю Менаше вернуться из ассирийского плена в Йерушалаим?",
+   "en": "What helped King Manasseh return from captivity in Assyria to Jerusalem?",
+   "de": "Was half König Menasche, aus der Gefangenschaft von Aschur nach Jeruschalajim zurückzukehren?"
+  },
+  "o": [
+   {
+    "ru": "Он смирился и молился Б-гу",
+    "en": "He humbled himself and prayed to G-d",
+    "de": "Er beugte sich und betete zu G-tt"
+   },
+   {
+    "ru": "Его выкупили за золото Храма",
+    "en": "He was ransomed with gold from the Holy Temple",
+    "de": "Man kaufte ihn mit dem Gold des Tempels frei"
+   },
+   {
+    "ru": "Его освободило войско Египта",
+    "en": "The army of Egypt set him free",
+    "de": "Das Heer Ägyptens befreite ihn"
+   },
+   {
+    "ru": "Он бежал ночью из темницы",
+    "en": "He escaped from prison at night",
+    "de": "Er floh nachts aus dem Gefängnis"
+   }
+  ],
+  "e": {
+   "ru": "Менаше был худшим из царей, но Всевышний принял даже его молитву.",
+   "en": "Manasseh was the worst of kings, but the Almighty accepted even his prayer.",
+   "de": "Menasche war der schlimmste König, doch der Allmächtige nahm sogar sein Gebet an."
+  }
+ },
+ {
+  "p": 1,
+  "q": {
+   "ru": "Сколько лет было Йошияґу, когда он стал царём?",
+   "en": "How old was Josiah when he became king?",
+   "de": "Wie alt war Joschijahu, als er König wurde?"
+  },
+  "o": [
+   {
+    "ru": "Восемь",
+    "en": "Eight",
+    "de": "Acht"
+   },
+   {
+    "ru": "Двенадцать",
+    "en": "Twelve",
+    "de": "Zwölf"
+   },
+   {
+    "ru": "Восемнадцать",
+    "en": "Eighteen",
+    "de": "Achtzehn"
+   },
+   {
+    "ru": "Двадцать шесть",
+    "en": "Twenty-six",
+    "de": "Sechsundzwanzig"
+   }
+  ],
+  "e": {
+   "ru": "А в двадцать шесть лет он привёл к Торе всю страну.",
+   "en": "And at twenty-six he brought the whole country back to the Torah.",
+   "de": "Und mit sechsundzwanzig führte er das ganze Land zur Tora zurück."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Что нашёл первосвященник Хилькияґу в Храме, когда его чинили при царе Йошияґу?",
+   "en": "What did the High Priest Hilkiah find when the Holy Temple was repaired under King Josiah?",
+   "de": "Was fand der Hohepriester Chilkijahu, als der Tempel unter König Joschijahu ausgebessert wurde?"
+  },
+  "o": [
+   {
+    "ru": "Книгу Торы",
+    "en": "The Book of the Torah",
+    "de": "Das Buch der Tora"
+   },
+   {
+    "ru": "Корону Давида",
+    "en": "The crown of David",
+    "de": "Die Krone Davids"
+   },
+   {
+    "ru": "Посох Моше",
+    "en": "Moshe’s staff",
+    "de": "Den Stab von Mosche"
+   },
+   {
+    "ru": "Меч Голиафа",
+    "en": "Goliath’s sword",
+    "de": "Das Schwert Goljats"
+   }
+  ],
+  "e": {
+   "ru": "При Менаше свитки прятали от уничтожения, и целое поколение не слышало слов Торы.",
+   "en": "In Manasseh’s time scrolls were hidden to save them, and a whole generation never heard the Torah’s words.",
+   "de": "Unter Menasche versteckte man die Rollen, und eine ganze Generation hörte die Worte der Tora nicht."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Почему царь Йошияґу разорвал одежды, услышав слова найденной Книги Торы?",
+   "en": "Why did King Josiah tear his clothes when he heard the words of the Book of the Torah?",
+   "de": "Warum zerriss König Joschijahu seine Kleider, als er die Worte des gefundenen Buches der Tora hörte?"
+  },
+  "o": [
+   {
+    "ru": "Понял, что отцы не слушали этих слов",
+    "en": "He understood that their fathers had not listened to these words",
+    "de": "Er verstand, dass die Väter nicht auf diese Worte gehört hatten"
+   },
+   {
+    "ru": "Узнал, что в свитке не хватает страниц",
+    "en": "He found out that parts of the scroll were missing",
+    "de": "Er erfuhr, dass in der Rolle Teile fehlten"
+   },
+   {
+    "ru": "Решил отказаться от царского престола",
+    "en": "He decided to give up the royal throne",
+    "de": "Er beschloss, auf den Thron zu verzichten"
+   },
+   {
+    "ru": "Услышал имя своего врага, царя Египта",
+    "en": "He heard the name of his enemy, the king of Egypt",
+    "de": "Er hörte den Namen seines Feindes, des Königs von Ägypten"
+   }
+  ],
+  "e": {
+   "ru": "Свиток открылся на словах о том, что будет, если народ оставит Завет.",
+   "en": "The scroll opened at the words about what would happen if the people abandoned the Covenant.",
+   "de": "Die Rolle öffnete sich bei den Worten: was geschieht, wenn das Volk den Bund verlässt."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Какой праздник царь Йошияґу отметил со всем народом, очистив страну от идолов?",
+   "en": "Which holiday did King Josiah celebrate with all the people after clearing the land of idols?",
+   "de": "Welches Fest feierte König Joschijahu mit dem ganzen Volk, als das Land von Götzen gereinigt war?"
+  },
+  "o": [
+   {
+    "ru": "Песах",
+    "en": "Pesach",
+    "de": "Pessach"
+   },
+   {
+    "ru": "Суккот",
+    "en": "Sukkot",
+    "de": "Sukkot"
+   },
+   {
+    "ru": "Шавуот",
+    "en": "Shavuot",
+    "de": "Schawuot"
+   },
+   {
+    "ru": "Хануку",
+    "en": "Chanukah",
+    "de": "Chanukka"
+   }
+  ],
+  "e": {
+   "ru": "Такого Песаха, говорит книга, не было со дней судей.",
+   "en": "The book says there had not been such a Pesach since the days of the judges.",
+   "de": "So ein Pessach, sagt das Buch, hatte es seit den Tagen der Richter nicht gegeben."
+  }
+ }
+]
