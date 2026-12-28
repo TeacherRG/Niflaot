@@ -1,0 +1,216 @@
+{
+ "neviim": [
+  {
+   "ref": "judges 7:10",
+   "q": {
+    "ru": "Кто спустился с Гидоном к стану врага?",
+    "en": "Who went down with Gideon to the enemy camp?",
+    "de": "Wer ging mit Gidon zum Lager des Feindes hinunter?"
+   },
+   "o": [
+    {
+     "ru": "Его слуга Пура",
+     "en": "His attendant Purah",
+     "de": "Sein Diener Pura"
+    },
+    {
+     "ru": "Его отец Йоаш",
+     "en": "His father Joash",
+     "de": "Sein Vater Joasch"
+    },
+    {
+     "ru": "Триста человек",
+     "en": "The three hundred men",
+     "de": "Die dreihundert Mann"
+    },
+    {
+     "ru": "Ангел Г-спода",
+     "en": "The angel of the L-rd",
+     "de": "Der Engel des Ewigen"
+    }
+   ]
+  },
+  {
+   "ref": "judges 7:13",
+   "q": {
+    "ru": "Что в сне катилось по стану Мидьяна?",
+    "en": "What whirled through the Midianite camp in the dream?",
+    "de": "Was rollte im Traum durch das Lager Midjans?"
+   },
+   "o": [
+    {
+     "ru": "Лепёшка ячменного хлеба",
+     "en": "A loaf of barley bread",
+     "de": "Ein Fladen Gerstenbrot"
+    },
+    {
+     "ru": "Большой камень",
+     "en": "A great stone",
+     "de": "Ein großer Stein"
+    },
+    {
+     "ru": "Колесо колесницы",
+     "en": "A chariot wheel",
+     "de": "Ein Wagenrad"
+    },
+    {
+     "ru": "Кувшин с водой",
+     "en": "A jar of water",
+     "de": "Ein Krug mit Wasser"
+    }
+   ]
+  },
+  {
+   "ref": "judges 7:14",
+   "q": {
+    "ru": "Как другой воин объяснил сон?",
+    "en": "How did the other man explain the dream?",
+    "de": "Wie deutete der andere den Traum?"
+   },
+   "o": [
+    {
+     "ru": "Это меч Гидона",
+     "en": "It is the sword of Gideon",
+     "de": "Es ist das Schwert Gidons"
+    },
+    {
+     "ru": "Будет богатый урожай",
+     "en": "There will be a rich harvest",
+     "de": "Es wird eine reiche Ernte geben"
+    },
+    {
+     "ru": "Пора идти домой",
+     "en": "It is time to go home",
+     "de": "Es ist Zeit, nach Hause zu gehen"
+    },
+    {
+     "ru": "Придёт сильный дождь",
+     "en": "Heavy rain is coming",
+     "de": "Es kommt starker Regen"
+    }
+   ]
+  },
+  {
+   "ref": "judges 7:16",
+   "q": {
+    "ru": "На сколько отрядов Гидон разделил людей?",
+    "en": "Into how many columns did Gideon divide his men?",
+    "de": "In wie viele Scharen teilte Gidon seine Männer?"
+   },
+   "o": [
+    {
+     "ru": "На три",
+     "en": "Three",
+     "de": "In drei"
+    },
+    {
+     "ru": "На два",
+     "en": "Two",
+     "de": "In zwei"
+    },
+    {
+     "ru": "На десять",
+     "en": "Ten",
+     "de": "In zehn"
+    },
+    {
+     "ru": "На двенадцать",
+     "en": "Twelve",
+     "de": "In zwölf"
+    }
+   ]
+  }
+ ],
+ "ketuvim": [
+  {
+   "ref": "psalms 49:2",
+   "q": {
+    "ru": "К кому обращена эта песнь?",
+    "en": "To whom is this song addressed?",
+    "de": "An wen wendet sich dieses Lied?"
+   },
+   "o": [
+    {
+     "ru": "Ко всем народам",
+     "en": "To all peoples",
+     "de": "An alle Völker"
+    },
+    {
+     "ru": "Только к царям",
+     "en": "Only to kings",
+     "de": "Nur an Könige"
+    },
+    {
+     "ru": "Только к мудрецам",
+     "en": "Only to the wise",
+     "de": "Nur an Weise"
+    },
+    {
+     "ru": "К горам и морям",
+     "en": "To mountains and seas",
+     "de": "An Berge und Meere"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 49:5",
+   "q": {
+    "ru": "Под какой инструмент раскрывается загадка?",
+    "en": "To what instrument is the lesson set forth?",
+    "de": "Zu welchem Instrument wird das Rätsel geöffnet?"
+   },
+   "o": [
+    {
+     "ru": "Под кинор",
+     "en": "A lyre",
+     "de": "Zur Harfe"
+    },
+    {
+     "ru": "Под шофар",
+     "en": "A ram’s horn",
+     "de": "Zum Schofar"
+    },
+    {
+     "ru": "Под бубен",
+     "en": "A drum",
+     "de": "Zur Trommel"
+    },
+    {
+     "ru": "Под флейту",
+     "en": "A flute",
+     "de": "Zur Flöte"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 49:8",
+   "q": {
+    "ru": "Чего не сделать богатством?",
+    "en": "What can wealth not do?",
+    "de": "Was kann Reichtum nicht?"
+   },
+   "o": [
+    {
+     "ru": "Выкупить брата от смерти",
+     "en": "Redeem a man from death",
+     "de": "Den Bruder vom Tod loskaufen"
+    },
+    {
+     "ru": "Построить дом",
+     "en": "Build a house",
+     "de": "Ein Haus bauen"
+    },
+    {
+     "ru": "Купить поле",
+     "en": "Buy a field",
+     "de": "Ein Feld kaufen"
+    },
+    {
+     "ru": "Нанять воинов",
+     "en": "Hire warriors",
+     "de": "Krieger anwerben"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,216 @@
+{
+ "neviim": [
+  {
+   "ref": "judges 7:19",
+   "q": {
+    "ru": "Когда Гидон подошёл к краю стана?",
+    "en": "When did Gideon arrive at the outposts of the camp?",
+    "de": "Wann kam Gidon an den Rand des Lagers?"
+   },
+   "o": [
+    {
+     "ru": "В начале средней стражи",
+     "en": "At the beginning of the middle watch",
+     "de": "Zu Beginn der mittleren Nachtwache"
+    },
+    {
+     "ru": "На рассвете",
+     "en": "At daybreak",
+     "de": "Bei Tagesanbruch"
+    },
+    {
+     "ru": "В полдень",
+     "en": "At noon",
+     "de": "Am Mittag"
+    },
+    {
+     "ru": "На закате",
+     "en": "At sunset",
+     "de": "Bei Sonnenuntergang"
+    }
+   ]
+  },
+  {
+   "ref": "judges 7:20",
+   "q": {
+    "ru": "Что держали в левой руке?",
+    "en": "What did they hold in their left hands?",
+    "de": "Was hielten sie in der linken Hand?"
+   },
+   "o": [
+    {
+     "ru": "Факелы",
+     "en": "Torches",
+     "de": "Die Fackeln"
+    },
+    {
+     "ru": "Мечи",
+     "en": "Swords",
+     "de": "Schwerter"
+    },
+    {
+     "ru": "Щиты",
+     "en": "Shields",
+     "de": "Schilde"
+    },
+    {
+     "ru": "Шофары",
+     "en": "Horns",
+     "de": "Die Schofarot"
+    }
+   ]
+  },
+  {
+   "ref": "judges 7:24",
+   "q": {
+    "ru": "Что заняли люди Эфраима?",
+    "en": "What did the men of Ephraim seize?",
+    "de": "Was besetzten die Männer Efrajims?"
+   },
+   "o": [
+    {
+     "ru": "Воду до Бейт-Бары и Ярден",
+     "en": "The waterside down to Beth-barah by the Jordan",
+     "de": "Das Wasser bis Bet-Bara und den Jarden"
+    },
+    {
+     "ru": "Гору Тавор",
+     "en": "Mount Tabor",
+     "de": "Den Berg Tawor"
+    },
+    {
+     "ru": "Город Офру",
+     "en": "The town of Ophrah",
+     "de": "Die Stadt Ofra"
+    },
+    {
+     "ru": "Стан Мидьяна",
+     "en": "The Midianite camp",
+     "de": "Das Lager Midjans"
+    }
+   ]
+  },
+  {
+   "ref": "judges 7:25",
+   "q": {
+    "ru": "Как звали двух князей Мидьяна?",
+    "en": "What were the names of Midian’s two generals?",
+    "de": "Wie hießen die zwei Fürsten Midjans?"
+   },
+   "o": [
+    {
+     "ru": "Орев и Зеэв",
+     "en": "Oreb and Zeeb",
+     "de": "Orew und Seew"
+    },
+    {
+     "ru": "Сисра и Явин",
+     "en": "Sisera and Jabin",
+     "de": "Sisra und Jawin"
+    },
+    {
+     "ru": "Сихон и Ог",
+     "en": "Sihon and Og",
+     "de": "Sichon und Og"
+    },
+    {
+     "ru": "Пура и Йоаш",
+     "en": "Purah and Joash",
+     "de": "Pura und Joasch"
+    }
+   ]
+  }
+ ],
+ "ketuvim": [
+  {
+   "ref": "psalms 49:13",
+   "q": {
+    "ru": "Кому подобен человек, который не заночует в почёте?",
+    "en": "To what is man, who does not abide in honor, compared?",
+    "de": "Wem gleicht der Mensch, der in Ehre nicht über Nacht bleibt?"
+   },
+   "o": [
+    {
+     "ru": "Животным",
+     "en": "The beasts",
+     "de": "Den Tieren"
+    },
+    {
+     "ru": "Звёздам",
+     "en": "The stars",
+     "de": "Den Sternen"
+    },
+    {
+     "ru": "Деревьям у воды",
+     "en": "Trees by the water",
+     "de": "Bäumen am Wasser"
+    },
+    {
+     "ru": "Царям",
+     "en": "Kings",
+     "de": "Königen"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 49:16",
+   "q": {
+    "ru": "Кто выкупит душу поэта из руки Шеола?",
+    "en": "Who will redeem the poet from the clutches of Sheol?",
+    "de": "Wer wird die Seele des Dichters aus der Hand des Scheols loskaufen?"
+   },
+   "o": [
+    {
+     "ru": "Б-г",
+     "en": "G-d",
+     "de": "G-tt"
+    },
+    {
+     "ru": "Его брат",
+     "en": "His brother",
+     "de": "Sein Bruder"
+    },
+    {
+     "ru": "Его богатство",
+     "en": "His wealth",
+     "de": "Sein Reichtum"
+    },
+    {
+     "ru": "Его сыновья",
+     "en": "His sons",
+     "de": "Seine Söhne"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 49:18",
+   "q": {
+    "ru": "Что богатый возьмёт с собой, когда умрёт?",
+    "en": "What can the rich man take along when he dies?",
+    "de": "Was nimmt der Reiche mit, wenn er stirbt?"
+   },
+   "o": [
+    {
+     "ru": "Ничего",
+     "en": "None of it",
+     "de": "Nichts"
+    },
+    {
+     "ru": "Половину богатства",
+     "en": "Half of his wealth",
+     "de": "Die Hälfte seines Besitzes"
+    },
+    {
+     "ru": "Свой дом",
+     "en": "His house",
+     "de": "Sein Haus"
+    },
+    {
+     "ru": "Своё серебро",
+     "en": "His silver",
+     "de": "Sein Silber"
+    }
+   ]
+  }
+ ]
+}
