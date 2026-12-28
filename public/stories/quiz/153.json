@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Что, по словам мидраша, делал Яаков по ночам двадцать лет, пока жил у Лавана?",
+   "en": "According to the Midrash, what did Yaakov do at night during his twenty years at Lavan’s house?",
+   "de": "Was tat Jaakow laut dem Midrasch in den Nächten seiner zwanzig Jahre bei Lawan?"
+  },
+  "o": [
+   {
+    "ru": "Пел песни из Теґилим",
+    "en": "He sang songs from Tehillim",
+    "de": "Er sang Lieder aus den Tehillim"
+   },
+   {
+    "ru": "Строил большой каменный дом",
+    "en": "He built a big stone house",
+    "de": "Er baute ein großes Haus aus Stein"
+   },
+   {
+    "ru": "Писал письма своему отцу",
+    "en": "He wrote letters to his father",
+    "de": "Er schrieb Briefe an seinen Vater"
+   },
+   {
+    "ru": "Копал колодцы в пустыне",
+    "en": "He dug wells in the desert",
+    "de": "Er grub Brunnen in der Wüste"
+   }
+  ],
+  "e": {
+   "ru": "Это были пятнадцать «Песен ступеней», а другой мудрец говорит: вся книга.",
+   "en": "They were the fifteen “Songs of the Steps” — and another Sage says it was the whole book.",
+   "de": "Es waren die fünfzehn „Stufenlieder“, und ein anderer Weiser sagt: das ganze Buch."
+  }
+ },
+ {
+  "p": 1,
+  "q": {
+   "ru": "Сколько ступеней было в Храме между двумя дворами, там, где стояли и пели левиты?",
+   "en": "How many steps were there between two courtyards of the Holy Temple, where the Levites stood and sang?",
+   "de": "Wie viele Stufen gab es zwischen zwei Höfen des Tempels, dort, wo die Lewiten standen und sangen?"
+  },
+  "o": [
+   {
+    "ru": "15",
+    "en": "15",
+    "de": "15"
+   },
+   {
+    "ru": "7",
+    "en": "7",
+    "de": "7"
+   },
+   {
+    "ru": "12",
+    "en": "12",
+    "de": "12"
+   },
+   {
+    "ru": "24",
+    "en": "24",
+    "de": "24"
+   }
+  ],
+  "e": {
+   "ru": "Столько же в Теґилим и глав с названием «Песнь ступеней».",
+   "en": "Tehillim has the same number of chapters called “A Song of the Steps.”",
+   "de": "Genauso viele Kapitel der Tehillim heißen „Stufenlied“."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Почему сто двадцатая глава Теґилим сравнивает лживые слова с углями дрока?",
+   "en": "Why does chapter 120 of Tehillim compare lying words to the coals of the broom bush?",
+   "de": "Warum vergleicht Kapitel 120 der Tehillim lügnerische Worte mit der Glut vom Ginster?"
+  },
+  "o": [
+   {
+    "ru": "Снаружи они остыли, а внутри горят",
+    "en": "They look cold outside but burn inside",
+    "de": "Außen sind sie kalt, aber innen brennen sie"
+   },
+   {
+    "ru": "Они гаснут от первого же ветра",
+    "en": "They go out in the very first wind",
+    "de": "Sie verlöschen beim ersten Windhauch"
+   },
+   {
+    "ru": "Они такие же чёрные, как ночь в пустыне",
+    "en": "They are as black as a night in the desert",
+    "de": "Sie sind so schwarz wie eine Nacht in der Wüste"
+   },
+   {
+    "ru": "На них нельзя сварить еду",
+    "en": "You can’t cook food over them",
+    "de": "Man kann darauf nichts kochen"
+   }
+  ],
+  "e": {
+   "ru": "В мидраше два путника обожгли ноги о пепел костра, который развели год назад.",
+   "en": "In the Midrash, two travelers burned their feet on the ashes of a fire they had made a year before.",
+   "de": "Im Midrasch verbrannten sich zwei Wanderer an der Asche eines Feuers, das ein Jahr alt war."
+  }
+ },
+ {
+  "p": 5,
+  "q": {
+   "ru": "Что сделал хозяин в притче мидраша, когда его корова не вернулась с пахоты домой?",
+   "en": "In the Midrash’s parable, what did the owner do when his cow didn’t come home from plowing?",
+   "de": "Was tat der Besitzer im Gleichnis des Midrasch, als seine Kuh nicht vom Pflügen heimkam?"
+  },
+  "o": [
+   {
+    "ru": "Пришёл, сломал ярмо и перерезал ремни",
+    "en": "He came, broke the yoke and cut the straps",
+    "de": "Er kam, zerbrach das Joch und schnitt die Riemen durch"
+   },
+   {
+    "ru": "Потребовал за неё много серебра",
+    "en": "He demanded a lot of silver for her",
+    "de": "Er verlangte viel Silber für sie"
+   },
+   {
+    "ru": "Послал своих сыновей допахать поле",
+    "en": "He sent his sons to finish plowing the field",
+    "de": "Er schickte seine Söhne, das Feld fertig zu pflügen"
+   },
+   {
+    "ru": "Купил себе на рынке другую корову",
+    "en": "He bought himself another cow at the market",
+    "de": "Er kaufte sich auf dem Markt eine andere Kuh"
+   }
+  ],
+  "e": {
+   "ru": "Так и Всевышний однажды снимет с Израиля ярмо чужих царств.",
+   "en": "In the same way, the Almighty will one day take the yoke of foreign kingdoms off Israel.",
+   "de": "So wird der Allmächtige eines Tages das Joch fremder Reiche von Israel nehmen."
+  }
+ },
+ {
+  "p": 6,
+  "h": 1,
+  "q": {
+   "ru": "Что, по объяснению Радака, защищает народ Израиля крепче, чем горы вокруг Йерушалаима?",
+   "en": "According to Radak, what protects the people of Israel better than the mountains around Jerusalem?",
+   "de": "Was schützt das Volk Israel laut Radak besser als die Berge rings um Jeruschalajim?"
+  },
+  "o": [
+   {
+    "ru": "Сам Всевышний вокруг Своего народа",
+    "en": "The Almighty Himself around His people",
+    "de": "Der Allmächtige selbst rings um Sein Volk"
+   },
+   {
+    "ru": "Высокие стены с железными воротами",
+    "en": "High walls with gates of iron",
+    "de": "Hohe Mauern mit eisernen Toren"
+   },
+   {
+    "ru": "Большое войско и быстрые кони",
+    "en": "A big army and swift horses",
+    "de": "Ein großes Heer und schnelle Pferde"
+   },
+   {
+    "ru": "Союз с сильными соседними царями",
+    "en": "An alliance with strong neighboring kings",
+    "de": "Ein Bund mit starken Königen der Nachbarländer"
+   }
+  ],
+  "e": {
+   "ru": "Горы стояли и раньше, а враги всё равно вошли: одних гор мало.",
+   "en": "The mountains stood there before too, and still enemies got in: mountains alone are not enough.",
+   "de": "Die Berge standen auch früher da, und trotzdem kamen Feinde hinein: Berge allein genügen nicht."
+  }
+ }
+]

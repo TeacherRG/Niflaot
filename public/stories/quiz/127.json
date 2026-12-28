@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "От кого бежал царь Давид, когда босиком поднимался на Масличную гору?",
+   "en": "Whom was King David fleeing when he climbed the Mount of Olives barefoot?",
+   "de": "Vor wem floh König David, als er barfuß den Ölberg hinaufstieg?"
+  },
+  "o": [
+   {
+    "ru": "От своего сына Авшалома",
+    "en": "His son Absalom",
+    "de": "Vor seinem Sohn Awschalom"
+   },
+   {
+    "ru": "От царя Шауля",
+    "en": "King Saul",
+    "de": "Vor König Schaul"
+   },
+   {
+    "ru": "От великана Гольята",
+    "en": "The giant Goliath",
+    "de": "Vor dem Riesen Goljat"
+   },
+   {
+    "ru": "От войска пелиштимлян",
+    "en": "The Philistine army",
+    "de": "Vor dem Heer der Philister"
+   }
+  ],
+  "e": {
+   "ru": "Авшалом объявил себя царём, и Давид ушёл, чтобы война не пришла в Йерушалаим.",
+   "en": "Absalom had declared himself king, and David left so that the war would not come into Jerusalem.",
+   "de": "Awschalom hatte sich zum König ausgerufen, und David ging fort, damit der Krieg nicht nach Jeruschalajim kommt."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "В притче мудрецов царь прогнал сына, а тот идёт, плачет и поёт. Почему он поёт?",
+   "en": "In our Sages’ parable, a king sends his son away, and the boy walks along crying and singing. Why does he sing?",
+   "de": "Im Gleichnis unserer Weisen schickt ein König seinen Sohn fort, und der weint und singt. Warum singt er?"
+  },
+  "o": [
+   {
+    "ru": "Отец наказал его, но не казнил",
+    "en": "His father punished him but did not put him to death",
+    "de": "Sein Vater hat ihn bestraft, aber nicht hinrichten lassen"
+   },
+   {
+    "ru": "Он рад, что больше не живёт во дворце",
+    "en": "He is glad that he no longer lives in the palace",
+    "de": "Er ist froh, dass er nicht mehr im Palast wohnt"
+   },
+   {
+    "ru": "Он хочет, чтобы никто не заметил его слёз",
+    "en": "He wants nobody to notice that he has been crying",
+    "de": "Er will, dass niemand seine Tränen bemerkt"
+   },
+   {
+    "ru": "Воспитатель велел ему петь по дороге",
+    "en": "His tutor told him to sing on the way",
+    "de": "Der Erzieher hat ihm befohlen, unterwegs zu singen"
+   }
+  ],
+  "e": {
+   "ru": "Так и Давид: плакал о своей ошибке, а пел о том, что Отец его не бросил.",
+   "en": "David was the same: he cried about his mistake and sang because his Father had not abandoned him.",
+   "de": "So auch David: Er weinte über seinen Fehler und sang, weil sein Vater ihn nicht verlassen hatte."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Почему, по словам мудрецов, Давиду стало легче, когда он узнал, что против него восстал именно Авшалом?",
+   "en": "Why, according to our Sages, did David feel better when he learned that it was Absalom who had risen up against him?",
+   "de": "Warum wurde David leichter, als er erfuhr, dass gerade Awschalom gegen ihn aufstand, wie unsere Weisen sagen?"
+  },
+  "o": [
+   {
+    "ru": "Сын пожалеет отца, а чужой не пожалел бы",
+    "en": "A son would pity his father, and a stranger would not",
+    "de": "Ein Sohn hat Mitleid mit seinem Vater, ein Fremder nicht"
+   },
+   {
+    "ru": "У Авшалома было совсем маленькое войско",
+    "en": "Absalom had only a very small army",
+    "de": "Awschalom hatte nur ein ganz kleines Heer"
+   },
+   {
+    "ru": "Авшалом обещал скоро вернуть ему трон",
+    "en": "Absalom had promised to give the throne back soon",
+    "de": "Awschalom hatte versprochen, ihm den Thron bald zurückzugeben"
+   },
+   {
+    "ru": "Давид давно хотел отдать царство Авшалому",
+    "en": "David had long wanted to give Absalom the kingdom",
+    "de": "David wollte Awschalom schon lange das Königreich geben"
+   }
+  ],
+  "e": {
+   "ru": "Пророк Натан предупредил, что беда придёт из дома, и Давид боялся, что это будет чужой без жалости.",
+   "en": "The prophet Nathan had warned of trouble from his own house, and David feared a stranger without pity.",
+   "de": "Der Prophet Natan hatte vor Unglück aus dem eigenen Haus gewarnt, und David fürchtete einen Fremden ohne Mitleid."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Чем Давид называет Г-спода в третьей главе Теґилим, когда многие говорят, что спасения ему нет?",
+   "en": "What does David call the L-rd in chapter 3 of Tehillim, when many say there is no help for him?",
+   "de": "Wie nennt David den Ewigen in Tehillim 3, als viele sagen, für ihn gebe es keine Rettung?"
+  },
+  "o": [
+   {
+    "ru": "Щитом вокруг меня",
+    "en": "A shield around me",
+    "de": "Ein Schild um mich"
+   },
+   {
+    "ru": "Светильником для моей ноги",
+    "en": "A lamp for my foot",
+    "de": "Eine Leuchte für meinen Fuß"
+   },
+   {
+    "ru": "Тенью над моей правой рукой",
+    "en": "A shade over my right hand",
+    "de": "Ein Schatten über meiner rechten Hand"
+   },
+   {
+    "ru": "Пастухом, Который ведёт меня",
+    "en": "A shepherd Who leads me",
+    "de": "Ein Hirte, der mich führt"
+   }
+  ],
+  "e": {
+   "ru": "«Ты, Г-сподь, — щит вокруг меня. Ты поднимаешь мою голову».",
+   "en": "“You, L-rd, are a shield around me. You lift up my head.”",
+   "de": "„Du, Ewiger, bist ein Schild um mich. Du hebst meinen Kopf empor.“"
+  }
+ },
+ {
+  "p": 5,
+  "q": {
+   "ru": "О чём Давид рассказывает в песне, которую сложил, когда бежал от Авшалома?",
+   "en": "What does David tell us in the song he made when he fled from Absalom?",
+   "de": "Was erzählt David in dem Lied, das er auf der Flucht vor Awschalom dichtete?"
+  },
+  "o": [
+   {
+    "ru": "Он лёг, уснул и снова проснулся",
+    "en": "He lay down, slept and woke up again",
+    "de": "Er legte sich hin, schlief und wachte wieder auf"
+   },
+   {
+    "ru": "Он всю ночь простоял на страже",
+    "en": "He stood guard all night long",
+    "de": "Er stand die ganze Nacht Wache"
+   },
+   {
+    "ru": "Он тайно вернулся ночью во дворец",
+    "en": "He secretly returned to the palace at night",
+    "de": "Er kehrte nachts heimlich in den Palast zurück"
+   },
+   {
+    "ru": "Он до утра бежал через пустыню",
+    "en": "He ran through the desert until morning",
+    "de": "Er lief bis zum Morgen durch die Wüste"
+   }
+  ],
+  "e": {
+   "ru": "Он спал спокойно, «ибо Г-сподь поддерживает меня».",
+   "en": "He slept peacefully, “for the L-rd supports me.”",
+   "de": "Er schlief ruhig, „denn der Ewige stützt mich“."
+  }
+ }
+]

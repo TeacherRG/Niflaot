@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "По словам Талмуда, зачем горы Тавор и Кармель пришли к Синаю?",
+   "en": "According to the Talmud, why did Mount Tabor and Mount Carmel come to Sinai?",
+   "de": "Warum kamen laut Talmud die Berge Tawor und Karmel zum Sinai?"
+  },
+  "o": [
+   {
+    "ru": "Каждая хотела, чтобы Тору дали на ней",
+    "en": "Each wanted the Torah to be given on it",
+    "de": "Jeder wollte, dass die Tora auf ihm gegeben wird"
+   },
+   {
+    "ru": "Они хотели укрыть народ от ветра",
+    "en": "They wanted to shelter the people from the wind",
+    "de": "Sie wollten das Volk vor dem Wind schützen"
+   },
+   {
+    "ru": "Они хотели, чтобы на них построили Храм",
+    "en": "They wanted the Temple to be built on them",
+    "de": "Sie wollten, dass der Tempel auf ihnen steht"
+   },
+   {
+    "ru": "Они искали воду для своих пастбищ",
+    "en": "They were looking for water for their pastures",
+    "de": "Sie suchten Wasser für ihre Weiden"
+   }
+  ],
+  "e": {
+   "ru": "За то, что они пришли ради Торы, говорят мудрецы, Тавор и Кармель стоят в Земле Израиля.",
+   "en": "Our Sages say that because they came for the Torah, Tabor and Carmel stand in the Land of Israel.",
+   "de": "Weil sie wegen der Tora kamen, sagen unsere Weisen, stehen Tawor und Karmel im Land Israel."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "По словам Талмуда, почему земля успокоилась в день дарования Торы?",
+   "en": "According to the Talmud, why did the earth grow calm on the day the Torah was given?",
+   "de": "Warum beruhigte sich laut Talmud die Erde an dem Tag, an dem die Tora gegeben wurde?"
+  },
+  "o": [
+   {
+    "ru": "Народ сказал: «Сделаем и услышим»",
+    "en": "The people said, “We will do and we will hear”",
+    "de": "Das Volk sagte: „Wir werden tun und hören“"
+   },
+   {
+    "ru": "Другие горы вернулись на свои места",
+    "en": "The other mountains went back to their places",
+    "de": "Die anderen Berge gingen an ihren Platz zurück"
+   },
+   {
+    "ru": "Моше ударил посохом по скале",
+    "en": "Moshe struck the rock with his staff",
+    "de": "Mosche schlug mit dem Stab auf den Felsen"
+   },
+   {
+    "ru": "В пустыне прошёл сильный дождь",
+    "en": "Heavy rain fell in the desert",
+    "de": "In der Wüste fiel starker Regen"
+   }
+  ],
+  "e": {
+   "ru": "Мир создан с условием: он будет стоять, если Израиль примет Тору.",
+   "en": "The world was created on a condition: it will stand if Israel accepts the Torah.",
+   "de": "Die Welt wurde unter einer Bedingung erschaffen: Sie besteht, wenn Israel die Tora annimmt."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "По словам мудрецов, за что Тору назвали именем Моше?",
+   "en": "According to our Sages, why is the Torah called by Moshe’s name?",
+   "de": "Warum trägt die Tora laut unseren Weisen den Namen von Mosche?"
+  },
+  "o": [
+   {
+    "ru": "Он сделал себя маленьким и не сказал: «Она моя»",
+    "en": "He made himself small and did not say, “It is mine”",
+    "de": "Er machte sich klein und sagte nicht: „Sie gehört mir“"
+   },
+   {
+    "ru": "Он первым поднялся на самую высокую гору",
+    "en": "He was the first to climb the highest mountain",
+    "de": "Er stieg als Erster auf den höchsten Berg"
+   },
+   {
+    "ru": "Он попросил об этом ангелов на небесах",
+    "en": "He asked the angels in heaven for it",
+    "de": "Er bat die Engel im Himmel darum"
+   },
+   {
+    "ru": "Он победил фараона в споре во дворце",
+    "en": "He won an argument with Pharaoh in the palace",
+    "de": "Er gewann im Palast einen Streit gegen den Pharao"
+   }
+  ],
+  "e": {
+   "ru": "«Кто я такой, чтобы Всевышний дал мне Тору?» — сказал Моше.",
+   "en": "“Who am I, that the Almighty should give me the Torah?” said Moshe.",
+   "de": "„Wer bin ich denn, dass der Allmächtige mir die Tora geben sollte?“, sagte Mosche."
+  }
+ },
+ {
+  "p": 5,
+  "q": {
+   "ru": "По словам мидраша, из каких двух имён сложилось имя Йерушалаим?",
+   "en": "According to the Midrash, which two names were joined to make the name Jerusalem?",
+   "de": "Aus welchen zwei Namen entstand laut Midrasch der Name Jeruschalajim?"
+  },
+  "o": [
+   {
+    "ru": "Йирэ и Шалем",
+    "en": "Yireh and Shalem",
+    "de": "Jire und Schalem"
+   },
+   {
+    "ru": "Цион и Шалем",
+    "en": "Zion and Shalem",
+    "de": "Zion und Schalem"
+   },
+   {
+    "ru": "Йирэ и Синай",
+    "en": "Yireh and Sinai",
+    "de": "Jire und Sinai"
+   },
+   {
+    "ru": "Тавор и Кармель",
+    "en": "Tabor and Carmel",
+    "de": "Tawor und Karmel"
+   }
+  ],
+  "e": {
+   "ru": "Имя Йирэ дал Авраґам, а Шалем — праведный Шем. Всевышний не захотел обидеть никого.",
+   "en": "Avraham gave the name Yireh, and righteous Shem the name Shalem. The Almighty did not want to hurt either.",
+   "de": "Jire nannte ihn Awraham, Schalem der gerechte Schem. Der Allmächtige wollte keinen von beiden kränken."
+  }
+ },
+ {
+  "p": 6,
+  "q": {
+   "ru": "Что сделал царь Хизкияґу с письмом Санхерива?",
+   "en": "What did King Hezekiah do with Sennacherib’s letter?",
+   "de": "Was tat König Chiskijahu mit dem Brief von Sancheriw?"
+  },
+  "o": [
+   {
+    "ru": "Развернул его в Храме перед Всевышним",
+    "en": "He spread it out before the Almighty in the Temple",
+    "de": "Er breitete ihn im Tempel vor dem Allmächtigen aus"
+   },
+   {
+    "ru": "Разорвал его на глазах у посланника",
+    "en": "He tore it up before the messenger’s eyes",
+    "de": "Er zerriss ihn vor den Augen des Gesandten"
+   },
+   {
+    "ru": "Прочёл его вслух с городской стены",
+    "en": "He read it aloud from the city wall",
+    "de": "Er las ihn laut von der Stadtmauer vor"
+   },
+   {
+    "ru": "Отправил с ним гонцов в Египет",
+    "en": "He sent messengers to Egypt with it",
+    "de": "Er schickte Boten damit nach Ägypten"
+   }
+  ],
+  "e": {
+   "ru": "Он помолился, и за одну ночь войска у стен Йерушалаима не стало.",
+   "en": "He prayed, and in one night the army at the walls of Jerusalem was gone.",
+   "de": "Er betete, und in einer Nacht war das Heer vor Jeruschalajim nicht mehr da."
+  }
+ }
+]

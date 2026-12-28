@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Где, по рассказу Талмуда, рабби Йеґошуа бен Леви нашёл Машиаха?",
+   "en": "Where, as the Talmud tells, did Rabbi Yehoshua ben Levi find Moshiach?",
+   "de": "Wo fand Rabbi Jehoschua ben Levi, wie der Talmud erzählt, den Moschiach?"
+  },
+  "o": [
+   {
+    "ru": "У ворот Рима, среди бедных и больных",
+    "en": "At the gates of Rome, among the poor and the sick",
+    "de": "Vor den Toren Roms, zwischen Armen und Kranken"
+   },
+   {
+    "ru": "В царском дворце, среди князей и вельмож",
+    "en": "In a royal palace, among princes and nobles",
+    "de": "In einem Königspalast, zwischen Fürsten und Edlen"
+   },
+   {
+    "ru": "На горе Кармель, среди учеников пророков",
+    "en": "On Mount Carmel, among the pupils of the prophets",
+    "de": "Auf dem Berg Karmel, zwischen den Schülern der Propheten"
+   },
+   {
+    "ru": "На берегу Ярдена, среди пастухов",
+    "en": "On the bank of the Jordan, among shepherds",
+    "de": "Am Ufer des Jarden, zwischen Hirten"
+   }
+  ],
+  "e": {
+   "ru": "Там он снимал и завязывал повязки по одной, чтобы не задержаться, если его позовут.",
+   "en": "There he took off and tied his bandages one at a time, so as not to be delayed if he was called.",
+   "de": "Dort wechselte er seine Verbände einzeln, um sich nicht zu verspäten, wenn man ihn ruft."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Как пророк Элияґу объяснил рабби Йеґошуа бен Леви ответ Машиаха «Сегодня»?",
+   "en": "How did the prophet Elijah explain Moshiach’s answer “Today” to Rabbi Yehoshua ben Levi?",
+   "de": "Wie erklärte der Prophet Elijahu Rabbi Jehoschua ben Levi die Antwort des Moschiach: „Heute“?"
+  },
+  "o": [
+   {
+    "ru": "Сегодня — если послушаетесь голоса Всевышнего",
+    "en": "Today — if you listen to the voice of the Almighty",
+    "de": "Heute – wenn ihr auf die Stimme des Allmächtigen hört"
+   },
+   {
+    "ru": "Сегодня — это тысяча лет в глазах Всевышнего",
+    "en": "Today — meaning a thousand years in the eyes of the Almighty",
+    "de": "Heute – das sind tausend Jahre in den Augen des Allmächtigen"
+   },
+   {
+    "ru": "Сегодня — но только в самом городе Риме",
+    "en": "Today — but only in the city of Rome itself",
+    "de": "Heute – aber nur in der Stadt Rom selbst"
+   },
+   {
+    "ru": "Сегодня — в тот же день через семь лет",
+    "en": "Today — on the same day seven years from now",
+    "de": "Heute – am selben Tag in sieben Jahren"
+   }
+  ],
+  "e": {
+   "ru": "Это стих из главы Теґилим 95, с которой в пятницу вечером начинают встречать Шабат.",
+   "en": "It is a verse from Tehillim 95, with which we begin to welcome Shabbat on Friday night.",
+   "de": "Es ist ein Vers aus Tehillim 95, mit dem man am Freitagabend den Schabbat zu empfangen beginnt."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Чем, как говорит глава Теґилим 33, были созданы небеса?",
+   "en": "By what, as Tehillim 33 says, were the heavens made?",
+   "de": "Wodurch wurden, wie Tehillim 33 sagt, die Himmel erschaffen?"
+  },
+  "o": [
+   {
+    "ru": "Словом Г-спода",
+    "en": "By the word of the L-rd",
+    "de": "Durch das Wort des Ewigen"
+   },
+   {
+    "ru": "Светом первого дня",
+    "en": "By the light of the first day",
+    "de": "Durch das Licht des ersten Tages"
+   },
+   {
+    "ru": "Песней ангелов",
+    "en": "By the song of the angels",
+    "de": "Durch das Lied der Engel"
+   },
+   {
+    "ru": "Водами великого моря",
+    "en": "By the waters of the great sea",
+    "de": "Durch die Wasser des großen Meeres"
+   }
+  ],
+  "e": {
+   "ru": "«Он сказал — и стало; Он повелел — и устояло».",
+   "en": "“He spoke, and it came to be; He commanded, and it stood firm.”",
+   "de": "„Er sprach, und es wurde; Er gebot, und es stand da.“"
+  }
+ },
+ {
+  "p": 5,
+  "h": 1,
+  "q": {
+   "ru": "Почему в рассказе рабби Александри двое врагов на дороге стали друзьями?",
+   "en": "Why, in Rabbi Alexandri’s story, did two enemies on the road become friends?",
+   "de": "Warum wurden in der Geschichte von Rabbi Alexandri zwei Feinde auf der Straße zu Freunden?"
+  },
+  "o": [
+   {
+    "ru": "Один помог другому с упавшим ослом",
+    "en": "One helped the other with his fallen donkey",
+    "de": "Einer half dem anderen mit dem zusammengebrochenen Esel"
+   },
+   {
+    "ru": "Один вернул другому потерянный кошелёк",
+    "en": "One returned a lost purse to the other",
+    "de": "Einer gab dem anderen einen verlorenen Geldbeutel zurück"
+   },
+   {
+    "ru": "Они вместе прогнали разбойников",
+    "en": "Together they chased away robbers",
+    "de": "Sie verjagten zusammen Räuber"
+   },
+   {
+    "ru": "Их помирил судья в ближайшем городе",
+    "en": "A judge in the nearest town made peace between them",
+    "de": "Ein Richter in der nächsten Stadt versöhnte sie"
+   }
+  ],
+  "e": {
+   "ru": "Он послушался Торы: увидел осла твоего врага под ношей — помоги.",
+   "en": "He listened to the Torah: if you see your enemy’s donkey lying under its load, help.",
+   "de": "Er hörte auf die Tora: Siehst du den Esel deines Feindes unter seiner Last liegen, dann hilf."
+  }
+ },
+ {
+  "p": 6,
+  "q": {
+   "ru": "Что значит, как объясняет Раши, что реки «рукоплещут»?",
+   "en": "What does it mean, as Rashi explains, that the rivers “clap their hands”?",
+   "de": "Was bedeutet es, wie Raschi erklärt, dass die Flüsse „in die Hände klatschen“?"
+  },
+  "o": [
+   {
+    "ru": "Большую радость",
+    "en": "Great joy",
+    "de": "Große Freude"
+   },
+   {
+    "ru": "Сильную бурю",
+    "en": "A fierce storm",
+    "de": "Einen heftigen Sturm"
+   },
+   {
+    "ru": "Таяние снега в горах",
+    "en": "Snow melting in the mountains",
+    "de": "Dass in den Bergen der Schnee schmilzt"
+   },
+   {
+    "ru": "Страх перед войной",
+    "en": "Fear of war",
+    "de": "Angst vor dem Krieg"
+   }
+  ],
+  "e": {
+   "ru": "Пророки говорят так, чтобы нашему уху было понятно: рук у рек, конечно, нет.",
+   "en": "The prophets speak so that our ears can understand: of course, rivers have no hands.",
+   "de": "Die Propheten sprechen so, dass unser Ohr es versteht: Hände haben Flüsse natürlich nicht."
+  }
+ }
+]

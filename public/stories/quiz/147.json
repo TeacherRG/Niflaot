@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Кто, как рассказывает мидраш, закрывает солнце, когда раскрывает крылья?",
+   "en": "Who, as the Midrash tells, covers the sun when it spreads its wings?",
+   "de": "Wer verdeckt, wie der Midrasch erzählt, die Sonne, wenn er seine Flügel ausbreitet?"
+  },
+  "o": [
+   {
+    "ru": "Птица зиз",
+    "en": "A bird called the ziz",
+    "de": "Der Vogel Sis"
+   },
+   {
+    "ru": "Голубь Ноаха",
+    "en": "Noach’s dove",
+    "de": "Noachs Taube"
+   },
+   {
+    "ru": "Горный орёл",
+    "en": "A mountain eagle",
+    "de": "Ein Bergadler"
+   },
+   {
+    "ru": "Чёрный ворон",
+    "en": "A black raven",
+    "de": "Ein schwarzer Rabe"
+   }
+  ],
+  "e": {
+   "ru": "Её вспоминает Радак, объясняя слова Теґилим 50: «Я знаю всех птиц».",
+   "en": "Radak recalls it when he explains the words of Tehillim 50: “I know all the birds.”",
+   "de": "Radak erwähnt ihn zu den Worten in Tehillim 50: „Ich kenne alle Vögel.“"
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Зачем, по объяснению Раши к главе Теґилим 50, Всевышний велел приносить жертвы, если Ему ничего не нужно?",
+   "en": "Why, as Rashi explains on Tehillim 50, did the Almighty command offerings if He needs nothing?",
+   "de": "Warum hat der Allmächtige, wie Raschi zu Tehillim 50 erklärt, Opfergaben geboten, wenn Er nichts braucht?"
+  },
+  "o": [
+   {
+    "ru": "Он рад, что сказал — и человек сделал",
+    "en": "He is glad that He spoke and people did it",
+    "de": "Er freut sich, dass Er es sagte und man es tat"
+   },
+   {
+    "ru": "Он хочет, чтобы люди держали меньше скота",
+    "en": "He wants people to keep fewer animals",
+    "de": "Er will, dass die Menschen weniger Vieh halten"
+   },
+   {
+    "ru": "Он хочет увидеть, кто из людей богаче других",
+    "en": "He wants to see who is richer than the others",
+    "de": "Er will sehen, wer reicher ist als die anderen"
+   },
+   {
+    "ru": "Он хочет, чтобы в Храме всегда было шумно",
+    "en": "He wants the Temple always to be noisy",
+    "de": "Er will, dass es im Tempel immer laut ist"
+   }
+  ],
+  "e": {
+   "ru": "Как стакан воды для мамы: дело не в воде, а в том, что ты услышал и встал.",
+   "en": "Like a glass of water for your mother: what matters is that you heard her and got up.",
+   "de": "Wie ein Glas Wasser für Mama: Es zählt, dass du sie gehört hast und aufgestanden bist."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "В какой праздник, по словам мудрецов, Йосеф вышел из тюрьмы в Египте?",
+   "en": "On which holiday, according to our Sages, did Yosef come out of prison in Egypt?",
+   "de": "An welchem Feiertag kam Josef nach den Worten unserer Weisen in Ägypten aus dem Gefängnis?"
+  },
+  "o": [
+   {
+    "ru": "В Рош ґа-Шана",
+    "en": "On Rosh Hashanah",
+    "de": "An Rosch Haschana"
+   },
+   {
+    "ru": "В Песах",
+    "en": "On Pesach",
+    "de": "An Pessach"
+   },
+   {
+    "ru": "В Шавуот",
+    "en": "On Shavuot",
+    "de": "An Schawuot"
+   },
+   {
+    "ru": "В Суккот",
+    "en": "On Sukkot",
+    "de": "An Sukkot"
+   }
+  ],
+  "e": {
+   "ru": "Поэтому в главе Теґилим 81 рядом стоят шофар и Йосеф.",
+   "en": "That is why the shofar and Yosef stand side by side in chapter 81 of Tehillim.",
+   "de": "Darum stehen in Tehillim 81 der Schofar und Josef nebeneinander."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Чему мидраш учится у шофара о том, как Всевышний поступает с обвинителями Израиля?",
+   "en": "What does the Midrash learn from the shofar about how the Almighty treats those who accuse Israel?",
+   "de": "Was lernt der Midrasch vom Schofar darüber, wie der Allmächtige mit den Anklägern Israels umgeht?"
+  },
+  "o": [
+   {
+    "ru": "Слова входят с одной стороны, а выходят с другой",
+    "en": "The words go in at one end and out at the other",
+    "de": "Die Worte gehen auf der einen Seite hinein und auf der anderen hinaus"
+   },
+   {
+    "ru": "Чем громче они кричат, тем больше им верят",
+    "en": "The louder they shout, the more they are believed",
+    "de": "Je lauter sie schreien, desto mehr glaubt man ihnen"
+   },
+   {
+    "ru": "Слова звучат долго и никогда не забываются",
+    "en": "The words sound for a long time and are never forgotten",
+    "de": "Die Worte klingen lange nach und werden nie vergessen"
+   },
+   {
+    "ru": "Их слушают только один раз в пятьдесят лет",
+    "en": "They are listened to only once in fifty years",
+    "de": "Man hört sie nur einmal in fünfzig Jahren an"
+   }
+  ],
+  "e": {
+   "ru": "Но сначала нужно обновить и улучшить свои дела: это тоже спрятано в слове «шофар».",
+   "en": "But first you must make your deeds new and better: that too is hidden in the word shofar.",
+   "de": "Aber zuerst muss man seine Taten neu und besser machen: Auch das steckt im Wort Schofar."
+  }
+ },
+ {
+  "p": 5,
+  "q": {
+   "ru": "Какой ключ забыли дать казначею из притчи Талмуда?",
+   "en": "Which key did they forget to give the treasurer in the Talmud’s parable?",
+   "de": "Welchen Schlüssel vergaß man dem Schatzmeister im Gleichnis des Talmud zu geben?"
+  },
+  "o": [
+   {
+    "ru": "От наружной двери",
+    "en": "The key to the outer door",
+    "de": "Den zur äußeren Tür"
+   },
+   {
+    "ru": "От внутренней двери",
+    "en": "The key to the inner door",
+    "de": "Den zur inneren Tür"
+   },
+   {
+    "ru": "От сундука с золотом",
+    "en": "The key to the chest of gold",
+    "de": "Den zur Truhe mit dem Gold"
+   },
+   {
+    "ru": "От городских ворот",
+    "en": "The key to the city gates",
+    "de": "Den zum Stadttor"
+   }
+  ],
+  "e": {
+   "ru": "Так и мудрость без трепета перед Всевышним: сокровища рядом, а войти нельзя.",
+   "en": "So it is with wisdom without awe of the Almighty: the treasures are near, but you cannot get in.",
+   "de": "So ist Weisheit ohne Ehrfurcht vor dem Allmächtigen: Die Schätze sind nah, aber man kommt nicht hinein."
+  }
+ }
+]

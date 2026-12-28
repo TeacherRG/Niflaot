@@ -15,7 +15,7 @@ import { markStudied } from './habit';
 import { earn } from './coins';
 import { readJSON, writeJSON } from './storage';
 import type { QuizResult } from './academy';
-import type { StoryLang } from './stories';
+import type { StoriesIndex, StoryLang, StoryMeta } from './stories';
 
 type T3 = Record<StoryLang, string>;
 export interface StoryQuestion {
@@ -25,8 +25,8 @@ export interface StoryQuestion {
   o: T3[];
   e: T3;
 }
-/** наборы вопросов для игр: id и номера книг в index.json */
-export const STORY_SETS: [string, number[]][] = [
+/** наборы вопросов для игр: id, номера книг в index.json и — у Теґилим, где рассказов много, — какая это треть (в колоде не больше 80 вопросов) */
+export const STORY_SETS: [string, number[], number?][] = [
   ['joshua', [0]],
   ['judges', [1]],
   ['samuel-1', [2]],
@@ -37,12 +37,24 @@ export const STORY_SETS: [string, number[]][] = [
   ['jeremiah', [7]],
   ['ezekiel', [8]],
   ['twelve', [9]],
-  ['wisdom', [10, 11, 12]],
+  ['tehillim-1', [10], 0],
+  ['tehillim-2', [10], 1],
+  ['tehillim-3', [10], 2],
+  ['wisdom', [11, 12]],
   ['scrolls', [13, 14, 15]],
   ['exile', [16, 17, 18]],
 ];
-/** колода набора, где есть книга рассказа */
-export const deckOfBook = (book: number, adults: boolean) => `stories-${STORY_SETS.find(([, b]) => b.includes(book))![0]}${adults ? '-plus' : ''}`;
+const THIRDS = 3;
+/** рассказы набора в порядке чтения */
+export function storiesOfSet(x: StoriesIndex, [, books, third]: (typeof STORY_SETS)[number]): StoryMeta[] {
+  const all = books.flatMap((b) => x.books[b].stories);
+  if (third === undefined) return all;
+  const size = Math.ceil(all.length / THIRDS);
+  return all.slice(third * size, (third + 1) * size);
+}
+/** колода набора, где есть этот рассказ */
+export const deckOfStory = (x: StoriesIndex, n: number, adults: boolean) =>
+  `stories-${STORY_SETS.find((set) => storiesOfSet(x, set).some((m) => m.n === n))![0]}${adults ? '-plus' : ''}`;
 /** детям — лёгкие вопросы, взрослым — все (колоды других видов — как были) */
 export const storyDeckFor = (d: { id: string; kind: string }, adults: boolean) => d.kind !== 'stories' || d.id.endsWith('-plus') === adults;
 

@@ -22,7 +22,7 @@ const NO: Record<keyof T3, [RegExp, string][]> = {
   ],
   en: [
     [/\bLORD\b|\bpsalm|Passover|Jerusalem’s Bible|Tabernacle|\bSatan\b/i, 'the wording of the project'],
-    [/Yehoshua|Shmuel|Shlomo|Eliyahu|Yeshayahu|Yirmiyahu|Yechezkel|\bGaza\b|\bJesse\b|Mordecai/, 'the spelling of the English site'],
+    [/(?<!Rabbi )Yehoshua|(?<!Rabbi )Shmuel|Shlomo|Eliyahu|Yeshayahu|Yirmiyahu|Yechezkel|\bGaza\b|\bJesse\b|Mordecai/, 'the spelling of the English site'],
     [/in this (story|chapter)|of these|of the following|\bNOT\b|[Aa]ll of the|[Nn]one of/, 'not clear by itself'],
     [/[«»„"'А-Яа-я]/, 'quotes “…”, ’'],
   ],
