@@ -1,5 +1,5 @@
 import { localToday } from '../core/tanakh';
-import { STORIES_START, allStories, isRead, nextStory, storiesIn, storyDay, storyOn, useStories, useStoriesDone } from '../core/stories';
+import { STORIES_START, allStories, isRead, nextStory, storyDay, storyOn, useStories, useStoriesDone } from '../core/stories';
 import { Fragment, Suspense, lazy, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { isAdmin } from '../admin/github';
 import { useI18n } from '../i18n';
@@ -930,7 +930,7 @@ function PastTile({ group: g }: { group: (typeof LESSON_GROUPS)[number] }) {
   );
 }
 
-/** «Рассказы Танаха» — the story of the day; before the plan starts or once it is read — the next one not read yet (src/core/stories.ts); first in the row of tiles (Russian and German). */
+/** «Рассказы Танаха» — the story of the day; before the plan starts or once it is read — the next one not read yet (src/core/stories.ts); first in the row of tiles. */
 function StoryTile() {
   const { t, locale } = useI18n();
   const x = useStories(locale);
@@ -982,7 +982,6 @@ function KidsHome() {
   const nextGroup = LESSON_GROUPS.find((g) => g.id === next.parsha);
   const others = lessons.filter((l) => l !== next);
   const past = LESSON_GROUPS.filter((g) => g !== week).reverse();
-  const stories = storiesIn(locale);
   const weekName = week.name[locale as keyof typeof week.name] ?? week.name.ru;
 
   return (
@@ -1035,20 +1034,18 @@ function KidsHome() {
         </div>
 
         {/* one row of tiles: the week's other lessons, then the earlier portions (each tile says «Прошлая глава») */}
-        {(stories || others.length + past.length > 0) && (
-          <section className="k-sec" aria-labelledby="k-more">
-            <h2 id="k-more">{t(stories ? 'stories.more' : others.length ? 'home.moreWeek' : 'home.past')}</h2>
-            <div className="k-tiles">
-              {stories && <StoryTile />}
-              {others.map((l) => (
-                <LessonTile key={l.slug} lesson={l} />
-              ))}
-              {past.map((g) => (
-                <PastTile key={g.id} group={g} />
-              ))}
-            </div>
-          </section>
-        )}
+        <section className="k-sec" aria-labelledby="k-more">
+          <h2 id="k-more">{t('stories.more')}</h2>
+          <div className="k-tiles">
+            <StoryTile />
+            {others.map((l) => (
+              <LessonTile key={l.slug} lesson={l} />
+            ))}
+            {past.map((g) => (
+              <PastTile key={g.id} group={g} />
+            ))}
+          </div>
+        </section>
         <Dedication />
       </main>
       <Colophon />

@@ -4,7 +4,7 @@ import { AddCourse } from './AddCourse';
 import { readKey, tanakhLang, tanakhNarration, tanakhSlug } from '../core/tanakhNarration';
 import { Fragment, useCallback, useEffect, useRef, useState, useMemo } from 'react';
 import { ChainInvite } from './ChainInvite';
-import { storiesIn, storyOfVerses, useStories } from '../core/stories';
+import { storyOfVerses, useStories } from '../core/stories';
 import { Icon, useDismiss } from './ui';
 import { useI18n, uiLang } from '../i18n';
 import { useMode } from '../core/mode';
@@ -645,7 +645,7 @@ export function TanakhPage({ section, date }: { section: Section; date?: string 
   const prev = cycle[index - 1];
   const next = cycle[index + 1];
   const sec = content?.[section];
-  const stories = useStories(locale, storiesIn(locale));
+  const stories = useStories(locale);
   const story = useMemo(() => (stories && sec ? storyOfVerses(stories, sec.verses) : undefined), [stories, sec]);
   // из «Моих закладок»: к стиху, когда текст дня загрузился
   useEffect(() => {
@@ -786,7 +786,7 @@ export function TanakhPage({ section, date }: { section: Section; date?: string 
             <a className="tk-story no-print" href={`#/stories/${story.n}`}>
               <Icon name="book" size={18} />
               <span>
-                {t('stories.ofDay')} <b>«{story.t.replace(/[«»]/g, (q) => (q === '«' ? '„' : '“'))}»</b>
+                {t('stories.ofDay')} <b>{locale === 'en' ? `“${story.t.replace(/[“”]/g, (q) => (q === '“' ? '‘' : '’'))}”` : locale === 'de' ? `„${story.t.replace(/[„“]/g, (q) => (q === '„' ? '‚' : '‘'))}“` : `«${story.t.replace(/[«»]/g, (q) => (q === '«' ? '„' : '“'))}»`}</b>
               </span>
               <span aria-hidden="true">→</span>
             </a>

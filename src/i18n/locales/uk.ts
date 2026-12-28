@@ -419,7 +419,6 @@ const uk: Partial<Messages> = {
   'stories.tile': 'Усі оповідання',
   'stories.more': 'Почитати й пограти ще',
   'stories.lead': 'Усі книги Пророків і Писань простими словами — для дітей від 10 років і всієї родини.',
-  'stories.ruOnly': 'Ці оповідання поки що лише російською мовою.',
   'stories.allRead': 'Ви прочитали всі оповідання!',
   'stories.stat': 'Прочитано {n} з {total}',
   'stories.bookN': '{n} з {total}',

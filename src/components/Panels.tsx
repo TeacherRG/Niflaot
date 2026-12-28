@@ -21,7 +21,6 @@ import { todayChapter } from '../core/rambam';
 import { currentSicha } from '../sichot';
 import { currentMaamar, maamarTr, mashalIn } from '../maamarim';
 import { localToday } from '../core/tanakh';
-import { storiesIn } from '../core/stories';
 
 /** «Маахалот асурот 13» — today's chapter of the Rambam cycle, the menu line under «Мишне Тора» */
 const rambamToday = (locale: string) => {
@@ -305,7 +304,7 @@ export function Panels() {
           {group(<Icon name="book" />, t('menu.tanakh'), t('menu.tanakhSub'), inTorah || starts('#/neviim', '#/ketuvim', '#/atlas', '#/search', '#/reading/chumash', '#/stories'), (
             <>
               {/* рассказы Танаха: детям — первыми, взрослым — после отрывков дня (владелец, 28.12.2026) */}
-              {kids && storiesIn(locale) && link('#/stories', num('ס', true), t('stories.title'), t('stories.menuSub'))}
+              {kids && link('#/stories', num('ס', true), t('stories.title'), t('stories.menuSub'))}
               {torahGroups.length > 0 && (
                 <details className="menu-group" open={inTorah}>
                   <summary className="menu-item">
@@ -321,7 +320,7 @@ export function Panels() {
               {heOk && link('#/reading/chumash', num('ח', true), t('chm.menu'), t('chm.menuSub'))}
               {link(tk('neviim'), num('נ', true), t('menu.neviim'), today?.neviim.range ?? t('tanakh.daySub'), today?.neviim.done)}
               {link(tk('ketuvim'), num('כ', true), t('menu.ketuvim'), today?.ketuvim.range ?? t('tanakh.daySub'), today?.ketuvim.done)}
-              {!kids && storiesIn(locale) && link('#/stories', num('ס', true), t('stories.title'), t('stories.menuSub'))}
+              {!kids && link('#/stories', num('ס', true), t('stories.title'), t('stories.menuSub'))}
               {link('#/search', <Icon name="search" />, t('search.menu'), t('search.menuSub'))}
               {link('#/atlas', num('מ', true), t('atlas.menu'), t('atlas.menuSub'))}
               {link('#/atlas/timeline', num('ז', true), t('atlas.timeline'), t('atlas.timelineSub'))}
