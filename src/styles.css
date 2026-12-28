@@ -6747,6 +6747,12 @@ html.ln-roots-on{overflow:hidden}
 .clk-fast b{font-size:15px}
 .clk-fast time{font-weight:700;font-variant-numeric:tabular-nums}
 .fast-notice{display:grid;gap:10px}
+/* «Серия сохранена» (FreezeNotice.tsx) and the freezes in «Мой путь» */
+.frz-notice{display:grid;gap:10px}
+.frz-notice p{margin:0}
+.frz-notice .frz-streak{padding:14px;border-radius:14px;background:var(--tchelet-soft);text-align:center;font-size:24px;font-weight:700}
+.frz-notice .frz-left{font-size:14px;color:var(--ink-2)}
+.habit-ice{font-size:14px}
 .fast-times{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
 .fast-times div{padding:12px;border-radius:14px;background:color-mix(in srgb,var(--gold-deep) 12%,var(--surface));text-align:center}
 .fast-times dt{font-size:13px;color:var(--ink-2)}

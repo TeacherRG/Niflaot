@@ -31,6 +31,7 @@ import { AlarmRinger } from './components/AlarmRinger';
 import { ChochmaReturn } from './components/ChochmaReturn';
 import { Tour } from './components/Tour';
 import { MovedApp } from './components/MovedApp';
+import { FreezeNotice } from './components/FreezeNotice';
 import { TabBar } from './components/TabBar';
 import { HebrewOnlyGate, NotFound, PageBoundary, PageLoading } from './components/PageStates';
 import { isHebrewOnlyRoute, useHebrewOnlyOk } from './core/hebrewOnly';
@@ -509,6 +510,8 @@ function Site() {
           <FastNotice {...fastNotice} />
         </Suspense>
       )}
+      {/* «Серия сохранена»: the day after a missed day that a freeze covered; one window at a time; not over a game */}
+      <FreezeNotice off={isReader() || !!notice || !!fastNotice || gated || mode === null || view === 'print' || ['admin', 'mode', 'quiz', 'duel', 'chain-duel', 'count', 'dreidel', 'koelet', 'cheder'].includes(slug ?? '')} />
       {/* the tour after the onboarding: only on the home page, once the mode is chosen */}
       <Tour home={!slug && mode !== null && !gated} />
       {!gated && <SectionBar />}

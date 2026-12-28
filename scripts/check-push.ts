@@ -119,6 +119,8 @@ for (const lang of ['ru', 'en', 'de'])
     [{ s: 5, d: '2026-11-09', keep: '2026-11-10' }, '2026-11-10', /5 дн\. подряд/],
     [{ s: 1, d: '2026-11-09', keep: '2026-11-10' }, '2026-11-10', /второй день/],
     [{ s: 5, d: '2026-11-08', keep: '2026-11-09' }, '2026-11-10', /^(?!.*подряд)/],
+    [{ s: 9, d: '2027-01-04', keep: '2027-01-05', ice: '2027-01-06' }, '2027-01-06', /Заморозка сохранила вашу серию \(9/],
+    [{ s: 9, d: '2027-01-04', keep: '2027-01-05', ice: '2027-01-06' }, '2027-01-07', /^(?!.*сери[юя] \()/],
     [null, '2026-11-10', /^(?!.*серия)/],
   ];
   for (const [st, today, re] of cases) if (!re.test(hookLine('ru', st, today, 0))) err(`sw.js hook ${JSON.stringify(st)} ${today}: ${hookLine('ru', st, today, 0)}`);
@@ -133,6 +135,19 @@ for (const lang of ['ru', 'en', 'de'])
   store['niflaot:study-days'] = JSON.stringify({ '2026-11-05': 1, '2026-11-06': 1 });
   const f = streakForReminder('2026-11-06');
   if (f?.keep !== '2026-11-08') err(`streakForReminder over Shabbat: ${JSON.stringify(f)}`);
+  // a freeze in reserve: 8 days in a row (3–11.1.2027 without Shabbat 9.1) — 12.1 goes on, and 13.1 with the freeze
+  const log = (days: string[]) => (store['niflaot:study-days'] = JSON.stringify(Object.fromEntries(days.map((d) => [d, 1]))));
+  const eight = ['03', '04', '05', '06', '07', '08', '10', '11'].map((d) => `2027-01-${d}`);
+  log(eight);
+  const ice = streakForReminder('2027-01-11');
+  if (ice?.keep !== '2027-01-12' || ice.ice !== '2027-01-13') err(`streakForReminder with a freeze: ${JSON.stringify(ice)}`);
+  // the window «Серия сохранена»: the next day, once
+  const { freezeDue, freezeSeen } = await import('../src/core/habit');
+  if (freezeDue('2027-01-12')) err('freeze: the window before anything was missed');
+  const due = freezeDue('2027-01-13');
+  if (due?.days.join() !== '2027-01-12' || due.streak !== 8 || due.left !== 0 || due.today) err(`freeze: the window the next day ${JSON.stringify(due)}`);
+  freezeSeen('2027-01-12');
+  if (freezeDue('2027-01-13')) err('freeze: the window twice');
   g.localStorage = had;
 }
 
@@ -157,6 +172,33 @@ if (hs.repair || !hs.back) err(`habit: two missed days are not made up ${JSON.st
 if (habitStats(new Set(['2026-10-18']), '2026-10-20', 1).repair) err('habit: a second repair within 30 days');
 hs = st(['2026-10-01'], '2026-10-22');
 if (hs.repair || !hs.back) err(`habit: «С возвращением» ${JSON.stringify(hs)}`);
+// freezes: one for every 7 days of the streak, two at most; a missed study day spends one by itself and doesn't add to the streak
+{
+  const { addDays, restReason } = await import('../src/core/restDays');
+  const run = (from: string, n: number) => {
+    const out: string[] = [];
+    for (let d = from; out.length < n; d = addDays(d, 1)) if (!restReason(d)) out.push(d);
+    return out;
+  };
+  const next = (d: string, n = 1) => run(addDays(d, 1), n)[n - 1];
+  for (const [n, f] of [[6, 0], [7, 1], [13, 1], [14, 2], [30, 2]]) {
+    const d = run('2027-01-03', n);
+    const h = st(d, d[n - 1]);
+    if (h.freezes !== f || h.streak !== n) err(`freeze: ${n} days — ${JSON.stringify(h)}`);
+  }
+  const d14 = run('2027-01-03', 14);
+  const last = d14[13];
+  let h = st(d14, next(last, 3)); // two missed — both frozen
+  if (h.streak !== 14 || h.freezes !== 0 || h.frozen.length !== 2 || h.back) err(`freeze: two missed days ${JSON.stringify(h)}`);
+  h = st([...d14, next(last, 3)], next(last, 3));
+  if (h.streak !== 15 || h.total !== 15) err(`freeze: frozen days are not counted ${JSON.stringify(h)}`);
+  h = st(d14, next(last, 4)); // the third is not covered: made up — the streak goes on
+  if (h.streak !== 0 || h.repair?.day !== next(last, 3) || h.repair.streak !== 15) err(`freeze: the third missed day ${JSON.stringify(h)}`);
+  h = st(d14, next(last, 5));
+  if (h.streak !== 0 || h.repair || !h.back) err(`freeze: four missed days ${JSON.stringify(h)}`);
+  h = st(run('2026-10-25', 20).filter((d) => d !== '2026-11-10'), '2026-11-12'); // before the freezes a missed day broke it
+  if (h.frozen.length || h.streak > 3) err(`freeze: before FREEZE_START ${JSON.stringify(h)}`);
+}
 
 // The fast reminder (src/core/fastDays.ts): the table = @hebcal's public daytime fasts, the evening reminder after Shabbat /
 // Yom Tov in the cities of the readers, the morning at 7, the texts of the service worker

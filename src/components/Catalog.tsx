@@ -18,7 +18,7 @@ import { lessonArt } from '../core/art';
 import { useMode } from '../core/mode';
 import { CoursesCard } from './CoursesCard';
 import { MiniMenorah, StreakPill, useGames } from './GamesList';
-import { useHabit } from '../core/habit';
+import { FREEZE_MAX, useHabit } from '../core/habit';
 import { Dedication } from './Dedication';
 import { countryName, flag, formatHours, loadCommunity, MIN_HOURS_SHOWN, savedCommunity, type Community } from '../core/community';
 
@@ -113,7 +113,10 @@ function StreakTile() {
   const title = h.today ? `✓ ${t('home.ktToday')}` : h.streak > 0 ? `🔥 ${t('habit.streak', { n: h.streak })}` : t('home.ktStart');
   return (
     <div className={`a-tile kt kt-fire${h.today ? ' kt-done' : ''}`}>
-      <span className="a-tile-k">{t('home.ktStreak')}</span>
+      <span className="a-tile-k">
+        {t('home.ktStreak')}
+        {h.freezes > 0 && <span title={t('habit.frzHave', { n: h.freezes, max: FREEZE_MAX })}> · ❄️ {h.freezes}</span>}
+      </span>
       <a className="a-tile-t kt-main" href={h.today ? '#/account' : '#/daily'}>
         {title}
       </a>

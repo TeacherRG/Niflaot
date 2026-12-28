@@ -1,12 +1,12 @@
 import { useI18n, uiLang } from '../i18n';
-import { startRepair, useHabit } from '../core/habit';
+import { FREEZE_MAX, startRepair, useHabit } from '../core/habit';
 import { useMode } from '../core/mode';
 
 /**
  * «Учёба каждый день» (src/core/habit.ts): ✓ дня и серия по всем разделам; пока сегодня не учились — «минимум на сегодня»
  * (взрослым — отрывок дня, детям — «Гематрия дня») и короткий вариант на 2 минуты; после перерыва — «С возвращением»
  * без упрёков; один пропуск раз в 30 дней — «Восполнить» (ташлумин): следующее дело засчитается за пропущенный день
- * (взрослым — отрывок того дня, детям — «Слова Торы»). `compact` — плитка на главной детей, без строки о Шабате. Блоки — `div`, не `p`: на телефоне в шапке главной абзацы скрыты (`.h-hero p`). `account` — строка итогов в «Моём пути» (серия, лучшая серия, всего дней).
+ * (взрослым — отрывок того дня, детям — «Слова Торы»). `compact` — плитка на главной детей, без строки о Шабате. Блоки — `div`, не `p`: на телефоне в шапке главной абзацы скрыты (`.h-hero p`). `account` — итоги в «Моём пути» (серия, лучшая серия, всего дней, заморозки и «Восполнить»).
  */
 export function HabitCard({ account = false, compact = false }: { account?: boolean; compact?: boolean }) {
   const { t, locale } = useI18n();
@@ -14,9 +14,15 @@ export function HabitCard({ account = false, compact = false }: { account?: bool
   const h = useHabit();
   if (account)
     return h.total > 0 && (
-      <p className="habit-line">
-        🔥 {t('habit.streak', { n: h.streak })} · {t('habit.best', { n: h.best })} · {t('habit.total', { n: h.total })}
-      </p>
+      <>
+        <p className="habit-line">
+          🔥 {t('habit.streak', { n: h.streak })} · {t('habit.best', { n: h.best })} · {t('habit.total', { n: h.total })}
+        </p>
+        <p className="habit-line habit-ice">
+          <b>❄️ {t('habit.frzHave', { n: h.freezes, max: FREEZE_MAX })}</b> {t('habit.frzHow')}
+        </p>
+        {h.repair && <Repair day={h.repair.day} streak={h.repair.streak} pending={h.pending === h.repair.day} adults={adults} locale={locale} />}
+      </>
     );
   return (
     <section className={`habit${h.today ? ' habit-done' : ''}${compact ? ' habit-compact' : ''}`} aria-label={t('habit.title')}>
