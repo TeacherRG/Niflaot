@@ -1,0 +1,216 @@
+{
+ "neviim": [
+  {
+   "ref": "judges 6:27",
+   "q": {
+    "ru": "Почему Гидон сделал это ночью?",
+    "en": "Why did Gideon do it by night?",
+    "de": "Warum tat Gidon es in der Nacht?"
+   },
+   "o": [
+    {
+     "ru": "Боялся дома отца и людей города",
+     "en": "He was afraid of his father’s household and the townspeople",
+     "de": "Er fürchtete das Haus seines Vaters und die Leute der Stadt"
+    },
+    {
+     "ru": "Днём было слишком жарко",
+     "en": "By day it was too hot",
+     "de": "Am Tag war es zu heiß"
+    },
+    {
+     "ru": "Днём он молотил пшеницу",
+     "en": "By day he was threshing wheat",
+     "de": "Am Tag drosch er Weizen"
+    },
+    {
+     "ru": "Он ждал росы",
+     "en": "He was waiting for the dew",
+     "de": "Er wartete auf den Tau"
+    }
+   ]
+  },
+  {
+   "ref": "judges 6:31",
+   "q": {
+    "ru": "Что Йоаш ответил людям города?",
+    "en": "What did Joash answer the townspeople?",
+    "de": "Was antwortete Joasch den Leuten der Stadt?"
+   },
+   "o": [
+    {
+     "ru": "Пусть Баал сам за себя вступится",
+     "en": "Let Baal fight his own battles",
+     "de": "Der Baal soll für sich selbst streiten"
+    },
+    {
+     "ru": "Возьмите моего сына",
+     "en": "Take my son",
+     "de": "Nehmt meinen Sohn"
+    },
+    {
+     "ru": "Я сам построю новый жертвенник",
+     "en": "I will build a new altar myself",
+     "de": "Ich baue selbst einen neuen Altar"
+    },
+    {
+     "ru": "Спросите мидьян",
+     "en": "Ask the Midianites",
+     "de": "Fragt die Midjaniter"
+    }
+   ]
+  },
+  {
+   "ref": "judges 6:32",
+   "q": {
+    "ru": "Какое имя получил Гидон в тот день?",
+    "en": "What name was Gideon given that day?",
+    "de": "Welchen Namen bekam Gidon an jenem Tag?"
+   },
+   "o": [
+    {
+     "ru": "Йерубаал",
+     "en": "Jerubbaal",
+     "de": "Jerubaal"
+    },
+    {
+     "ru": "Авиэзер",
+     "en": "Abiezer",
+     "de": "Awieser"
+    },
+    {
+     "ru": "Менаше",
+     "en": "Manasseh",
+     "de": "Menasche"
+    },
+    {
+     "ru": "Барак",
+     "en": "Barak",
+     "de": "Barak"
+    }
+   ]
+  },
+  {
+   "ref": "judges 6:33",
+   "q": {
+    "ru": "Где стали станом Мидьян и Амалек?",
+    "en": "Where did Midian and Amalek encamp?",
+    "de": "Wo lagerten Midjan und Amalek?"
+   },
+   "o": [
+    {
+     "ru": "В долине Изреэль",
+     "en": "In the Valley of Jezreel",
+     "de": "Im Tal Jesreel"
+    },
+    {
+     "ru": "На горе Тавор",
+     "en": "On Mount Tabor",
+     "de": "Auf dem Berg Tawor"
+    },
+    {
+     "ru": "У стен Йерихо",
+     "en": "By the walls of Jericho",
+     "de": "Vor den Mauern von Jericho"
+    },
+    {
+     "ru": "У моря",
+     "en": "By the sea",
+     "de": "Am Meer"
+    }
+   ]
+  }
+ ],
+ "ketuvim": [
+  {
+   "ref": "psalms 48:3",
+   "q": {
+    "ru": "Какая гора названа радостью всей земли?",
+    "en": "Which mountain is called the joy of all the earth?",
+    "de": "Welcher Berg heißt Freude der ganzen Erde?"
+   },
+   "o": [
+    {
+     "ru": "Цион",
+     "en": "Zion",
+     "de": "Zion"
+    },
+    {
+     "ru": "Синай",
+     "en": "Sinai",
+     "de": "Sinai"
+    },
+    {
+     "ru": "Тавор",
+     "en": "Tabor",
+     "de": "Tawor"
+    },
+    {
+     "ru": "Хермон",
+     "en": "Hermon",
+     "de": "Chermon"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 48:4",
+   "q": {
+    "ru": "Как что известен Б-г в дворцах города?",
+    "en": "As what has G-d made Himself known through the citadels?",
+    "de": "Als was ist G-tt in den Palästen der Stadt bekannt?"
+   },
+   "o": [
+    {
+     "ru": "Как твердыня",
+     "en": "As a haven",
+     "de": "Als feste Burg"
+    },
+    {
+     "ru": "Как путник",
+     "en": "As a traveler",
+     "de": "Als Wanderer"
+    },
+    {
+     "ru": "Как строитель",
+     "en": "As a builder",
+     "de": "Als Baumeister"
+    },
+    {
+     "ru": "Как певец",
+     "en": "As a singer",
+     "de": "Als Sänger"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 48:6",
+   "q": {
+    "ru": "Что случилось с царями, когда они увидели город?",
+    "en": "What happened to the kings when they saw it?",
+    "de": "Was geschah mit den Königen, als sie es sahen?"
+   },
+   "o": [
+    {
+     "ru": "Испугались и бросились бежать",
+     "en": "They were terrified and panicked",
+     "de": "Sie erschraken und eilten davon"
+    },
+    {
+     "ru": "Построили там дворцы",
+     "en": "They built palaces there",
+     "de": "Sie bauten dort Paläste"
+    },
+    {
+     "ru": "Начали песнь",
+     "en": "They began a song",
+     "de": "Sie stimmten ein Lied an"
+    },
+    {
+     "ru": "Заключили союз друг с другом",
+     "en": "They made a pact with one another",
+     "de": "Sie schlossen einen Bund miteinander"
+    }
+   ]
+  }
+ ]
+}
