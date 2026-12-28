@@ -1909,8 +1909,9 @@ for (const lang of ['ru', 'en', 'de'] as const) {
   }
 }
 
-/* ───── «Слушать рассказ»: «Рассказы Танаха» по-русски, по-немецки и по-английски (src/core/storyNarration.ts) ───── */
-for (const lang of ['ru', 'de', 'en'] as const)
+/* ───── «Слушать рассказ»: «Рассказы Танаха» на всех языках рассказов (src/core/storyNarration.ts) ───── */
+mkdirSync(`${DIST}/tts/uk`, { recursive: true });
+for (const lang of ['ru', 'de', 'en', 'uk'] as const)
   for (let k = 1; k <= STORIES_TOTAL; k++) {
     const s = JSON.parse(readFileSync(`public/stories/${lang === 'ru' ? '' : `${lang}/`}${k}.json`, 'utf8')) as Story;
     const n = await storyNarration(s, lang);

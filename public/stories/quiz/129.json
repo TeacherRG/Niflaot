@@ -4,34 +4,40 @@
   "q": {
    "ru": "Каким словом начинается вторая глава Теґилим — о царях, которые сговорились против царя на Ционе?",
    "en": "With what word does chapter 2 of Tehillim begin, the one about kings plotting against the king in Zion?",
-   "de": "Mit welchem Wort beginnt Tehillim 2, das Kapitel über die Könige, die sich gegen den König auf Zion verabreden?"
+   "de": "Mit welchem Wort beginnt Tehillim 2, das Kapitel über die Könige, die sich gegen den König auf Zion verabreden?",
+   "uk": "Яким словом починається друга глава Тегілім — про царів, які змовилися проти царя на Ціоні?"
   },
   "o": [
    {
     "ru": "«Зачем»",
     "en": "“Why”",
-    "de": "„Warum“"
+    "de": "„Warum“",
+    "uk": "«Навіщо»"
    },
    {
     "ru": "«Спаси»",
     "en": "“Save”",
-    "de": "„Rette“"
+    "de": "„Rette“",
+    "uk": "«Рятуй»"
    },
    {
     "ru": "«Счастлив»",
     "en": "“Happy”",
-    "de": "„Glücklich“"
+    "de": "„Glücklich“",
+    "uk": "«Щасливий»"
    },
    {
     "ru": "«Доколе»",
     "en": "“How long”",
-    "de": "„Wie lange“"
+    "de": "„Wie lange“",
+    "uk": "«Доки»"
    }
   ],
   "e": {
    "ru": "«Зачем собираются народы и племена замышляют тщетное?»",
    "en": "“Why do nations gather, and peoples plan what is in vain?”",
-   "de": "„Warum versammeln sich Völker, und Nationen planen Vergebliches?“"
+   "de": "„Warum versammeln sich Völker, und Nationen planen Vergebliches?“",
+   "uk": "«Навіщо збираються народи і племена замишляють марне?»"
   }
  },
  {
@@ -39,34 +45,40 @@
   "q": {
    "ru": "С чем мидраш сравнивает врагов Израиля, а с чем — сам Израиль?",
    "en": "To what does the Midrash compare Israel’s enemies, and to what Israel itself?",
-   "de": "Womit vergleicht der Midrasch die Feinde Israels und womit Israel selbst?"
+   "de": "Womit vergleicht der Midrasch die Feinde Israels und womit Israel selbst?",
+   "uk": "З чим мідраш порівнює ворогів Ізраїлю, а з чим — сам Ізраїль?"
   },
   "o": [
    {
     "ru": "Враги — волны, Израиль — песок",
     "en": "Enemies are waves, Israel is sand",
-    "de": "Die Feinde sind Wellen, Israel ist Sand"
+    "de": "Die Feinde sind Wellen, Israel ist Sand",
+    "uk": "Вороги — хвилі, Ізраїль — пісок"
    },
    {
     "ru": "Враги — огонь, Израиль — железо",
     "en": "Enemies are fire, Israel is iron",
-    "de": "Die Feinde sind Feuer, Israel ist Eisen"
+    "de": "Die Feinde sind Feuer, Israel ist Eisen",
+    "uk": "Вороги — вогонь, Ізраїль — залізо"
    },
    {
     "ru": "Враги — ветер, Израиль — скала",
     "en": "Enemies are wind, Israel is a cliff",
-    "de": "Die Feinde sind Wind, Israel ist ein Felsen"
+    "de": "Die Feinde sind Wind, Israel ist ein Felsen",
+    "uk": "Вороги — вітер, Ізраїль — скеля"
    },
    {
     "ru": "Враги — туча, Израиль — луна",
     "en": "Enemies are a cloud, Israel is the moon",
-    "de": "Die Feinde sind eine Wolke, Israel ist der Mond"
+    "de": "Die Feinde sind eine Wolke, Israel ist der Mond",
+    "uk": "Вороги — хмара, Ізраїль — місяць"
    }
   ],
   "e": {
    "ru": "Волна как будто затопит весь мир, а у берега ложится перед песком.",
    "en": "The wave seems about to flood the whole world, but at the shore it lies down before the sand.",
-   "de": "Die Welle scheint die ganze Welt zu überschwemmen, aber am Ufer legt sie sich vor dem Sand hin."
+   "de": "Die Welle scheint die ganze Welt zu überschwemmen, aber am Ufer legt sie sich vor dem Sand hin.",
+   "uk": "Хвиля начебто затопить увесь світ, а біля берега лягає перед піском."
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "Что, как объясняет Раши, значат слова «Сиди по правую руку от Меня», сказанные Авраґаму?",
    "en": "What, as Rashi explains, do the words “Sit at My right hand,” said to Avraham, mean?",
-   "de": "Was bedeuten, wie Raschi erklärt, die Worte „Setz dich zu Meiner Rechten“, die zu Awraham gesagt wurden?"
+   "de": "Was bedeuten, wie Raschi erklärt, die Worte „Setz dich zu Meiner Rechten“, die zu Awraham gesagt wurden?",
+   "uk": "Що, як пояснює Раші, означають слова «Сиди праворуч від Мене», сказані Аврагамові?"
   },
   "o": [
    {
     "ru": "Жди Моей помощи",
     "en": "Wait for My help",
-    "de": "Warte auf Meine Hilfe"
+    "de": "Warte auf Meine Hilfe",
+    "uk": "Чекай Моєї допомоги"
    },
    {
     "ru": "Останься дома с семьёй",
     "en": "Stay at home with your family",
-    "de": "Bleib zu Hause bei deiner Familie"
+    "de": "Bleib zu Hause bei deiner Familie",
+    "uk": "Лишися вдома з родиною"
    },
    {
     "ru": "Отпусти Лота в Сдом",
     "en": "Let Lot go to Sodom",
-    "de": "Lass Lot nach Sedom gehen"
+    "de": "Lass Lot nach Sedom gehen",
+    "uk": "Відпусти Лота до Сдома"
    },
    {
     "ru": "Построй себе престол",
     "en": "Build yourself a throne",
-    "de": "Bau dir einen Thron"
+    "de": "Bau dir einen Thron",
+    "uk": "Збудуй собі престол"
    }
   ],
   "e": {
    "ru": "Авраґам гнался за врагами до Дана, но знал, что победу даёт Всевышний.",
    "en": "Avraham chased the enemy as far as Dan, but he knew that the Almighty gives victory.",
-   "de": "Awraham jagte den Feinden bis nach Dan nach, aber er wusste, dass der Allmächtige den Sieg gibt."
+   "de": "Awraham jagte den Feinden bis nach Dan nach, aber er wusste, dass der Allmächtige den Sieg gibt.",
+   "uk": "Аврагам гнався за ворогами до Дану, але знав, що перемогу дає Всевишній."
   }
  },
  {
@@ -110,34 +128,40 @@
   "q": {
    "ru": "Что вынес Малки-Цедек навстречу Авраґаму, когда тот вернулся с войны?",
    "en": "What did Malki-Tzedek bring out to Avraham when he came back from the war?",
-   "de": "Was brachte Malkizedek Awraham entgegen, als er aus dem Krieg zurückkam?"
+   "de": "Was brachte Malkizedek Awraham entgegen, als er aus dem Krieg zurückkam?",
+   "uk": "Що виніс Малкі-Цедек назустріч Аврагамові, коли той повернувся з війни?"
   },
   "o": [
    {
     "ru": "Хлеб и вино",
     "en": "Bread and wine",
-    "de": "Brot und Wein"
+    "de": "Brot und Wein",
+    "uk": "Хліб і вино"
    },
    {
     "ru": "Мёд и молоко",
     "en": "Honey and milk",
-    "de": "Honig und Milch"
+    "de": "Honig und Milch",
+    "uk": "Мед і молоко"
    },
    {
     "ru": "Меч и щит",
     "en": "A sword and a shield",
-    "de": "Schwert und Schild"
+    "de": "Schwert und Schild",
+    "uk": "Меч і щит"
    },
    {
     "ru": "Золото и серебро",
     "en": "Gold and silver",
-    "de": "Gold und Silber"
+    "de": "Gold und Silber",
+    "uk": "Золото і срібло"
    }
   ],
   "e": {
    "ru": "Малки-Цедек был царём Шалема, древнего Йерушалаима, и коэном Б-га Всевышнего.",
    "en": "Malki-Tzedek was the king of Salem, ancient Jerusalem, and a Kohen of G-d Most High.",
-   "de": "Malkizedek war König von Schalem, dem alten Jeruschalajim, und Kohen des höchsten G-ttes."
+   "de": "Malkizedek war König von Schalem, dem alten Jeruschalajim, und Kohen des höchsten G-ttes.",
+   "uk": "Малкі-Цедек був царем Шалема, стародавнього Єрушалаїма, і коеном Б-га Всевишнього."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Чего ждал Давид, когда пелиштимляне пришли во второй раз и Всевышний велел ему встать у деревьев?",
    "en": "What was David waiting for when the Philistines came a second time and the Almighty told him to stand by the trees?",
-   "de": "Worauf wartete David, als die Philister zum zweiten Mal kamen und der Allmächtige ihn zu den Bäumen schickte?"
+   "de": "Worauf wartete David, als die Philister zum zweiten Mal kamen und der Allmächtige ihn zu den Bäumen schickte?",
+   "uk": "На що чекав Давид, коли пеліштимляни прийшли вдруге і Всевишній велів йому стати біля дерев?"
   },
   "o": [
    {
     "ru": "Шума шагов в верхушках деревьев",
     "en": "The sound of footsteps in the treetops",
-    "de": "Auf das Rauschen von Schritten in den Wipfeln"
+    "de": "Auf das Rauschen von Schritten in den Wipfeln",
+    "uk": "На шум кроків у верхівках дерев"
    },
    {
     "ru": "Звука шофара из крепости Цион",
     "en": "The sound of a shofar from the stronghold of Zion",
-    "de": "Auf den Klang eines Schofars aus der Festung Zion"
+    "de": "Auf den Klang eines Schofars aus der Festung Zion",
+    "uk": "На звук шофара з фортеці Ціон"
    },
    {
     "ru": "Дыма костров на вершине холма",
     "en": "The smoke of campfires on the hilltop",
-    "de": "Auf den Rauch von Feuern oben auf dem Hügel"
+    "de": "Auf den Rauch von Feuern oben auf dem Hügel",
+    "uk": "На дим багать на вершині пагорба"
    },
    {
     "ru": "Первой звезды над долиной",
     "en": "The first star over the valley",
-    "de": "Auf den ersten Stern über dem Tal"
+    "de": "Auf den ersten Stern über dem Tal",
+    "uk": "На першу зірку над долиною"
    }
   ],
   "e": {
    "ru": "Это был знак: Г-сподь уже вышел перед Давидом.",
    "en": "It was the sign that the L-rd had already gone out before David.",
-   "de": "Das war das Zeichen: Der Ewige ist schon vor David ausgezogen."
+   "de": "Das war das Zeichen: Der Ewige ist schon vor David ausgezogen.",
+   "uk": "Це був знак: Г-сподь уже вийшов перед Давидом."
   }
  }
 ]

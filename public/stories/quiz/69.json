@@ -4,34 +4,40 @@
   "q": {
    "ru": "Сколько лет, по пророчеству Йирмеяґу, народы будут служить царю Вавилона?",
    "en": "For how many years, according to Jeremiah’s prophecy, would the nations serve the king of Babylon?",
-   "de": "Wie viele Jahre würden die Völker nach Jirmejahus Prophezeiung dem König von Babylon dienen?"
+   "de": "Wie viele Jahre würden die Völker nach Jirmejahus Prophezeiung dem König von Babylon dienen?",
+   "uk": "Скільки років, за пророцтвом Їрмеягу, народи служитимуть цареві Вавилона?"
   },
   "o": [
    {
     "ru": "Семьдесят",
     "en": "Seventy",
-    "de": "Siebzig"
+    "de": "Siebzig",
+    "uk": "Сімдесят"
    },
    {
     "ru": "Сорок",
     "en": "Forty",
-    "de": "Vierzig"
+    "de": "Vierzig",
+    "uk": "Сорок"
    },
    {
     "ru": "Двенадцать",
     "en": "Twelve",
-    "de": "Zwölf"
+    "de": "Zwölf",
+    "uk": "Дванадцять"
    },
    {
     "ru": "Четыреста",
     "en": "Four hundred",
-    "de": "Vierhundert"
+    "de": "Vierhundert",
+    "uk": "Чотириста"
    }
   ],
   "e": {
    "ru": "Это был срок, а не приговор навеки: после него народ вернулся и отстроил Храм.",
    "en": "It was a set time, not a sentence forever: afterward the people returned and rebuilt the Temple.",
-   "de": "Das war eine Frist und kein Urteil für immer: Danach kehrte das Volk heim und baute den Tempel wieder auf."
+   "de": "Das war eine Frist und kein Urteil für immer: Danach kehrte das Volk heim und baute den Tempel wieder auf.",
+   "uk": "Це був строк, а не вирок навіки: після нього народ повернувся й відбудував Храм."
   }
  },
  {
@@ -40,34 +46,40 @@
   "q": {
    "ru": "Что написал Йирмеяґу в письме изгнанникам, уже уведённым в Вавилон?",
    "en": "What did Jeremiah write in his letter to the exiles who had already been taken to Babylon?",
-   "de": "Was schrieb Jirmejahu in seinem Brief an die Verbannten, die schon in Babylonien waren?"
+   "de": "Was schrieb Jirmejahu in seinem Brief an die Verbannten, die schon in Babylonien waren?",
+   "uk": "Що написав Їрмеягу в листі вигнанцям, яких уже відвели до Вавилона?"
   },
   "o": [
    {
     "ru": "Стройте дома, сажайте сады и молитесь за мир города",
     "en": "Build houses, plant gardens and pray for the peace of the city",
-    "de": "Baut Häuser, pflanzt Gärten und betet für das Wohl der Stadt"
+    "de": "Baut Häuser, pflanzt Gärten und betet für das Wohl der Stadt",
+    "uk": "Будуйте доми, садіть сади й моліться за мир міста"
    },
    {
     "ru": "Не распаковывайте вещи: вы вернётесь через два года",
     "en": "Do not unpack: you will be back within two years",
-    "de": "Packt eure Sachen nicht aus: In zwei Jahren kehrt ihr zurück"
+    "de": "Packt eure Sachen nicht aus: In zwei Jahren kehrt ihr zurück",
+    "uk": "Не розпаковуйте речей: ви повернетеся за два роки"
    },
    {
     "ru": "Соберите войско и поднимите восстание против царя",
     "en": "Gather an army and rise up against the king",
-    "de": "Sammelt ein Heer und erhebt euch gegen den König"
+    "de": "Sammelt ein Heer und erhebt euch gegen den König",
+    "uk": "Зберіть військо й підніміть повстання проти царя"
    },
    {
     "ru": "Забудьте Йерушалаим и живите как все народы вокруг",
     "en": "Forget Jerusalem and live like all the nations around you",
-    "de": "Vergesst Jeruschalajim und lebt wie alle Völker ringsum"
+    "de": "Vergesst Jeruschalajim und lebt wie alle Völker ringsum",
+    "uk": "Забудьте Єрушалаїм і живіть, як усі народи довкола"
    }
   ],
   "e": {
    "ru": "«Ищите мира городу» — так наш народ научился жить в рассеянии и оставаться собой.",
    "en": "“Seek the peace of the city” — so our people learned to live scattered and still be themselves.",
-   "de": "„Sucht das Wohl der Stadt“ – so lernte unser Volk, in der Zerstreuung es selbst zu bleiben."
+   "de": "„Sucht das Wohl der Stadt“ – so lernte unser Volk, in der Zerstreuung es selbst zu bleiben.",
+   "uk": "«Прагніть миру для міста» — так наш народ навчився жити в розсіянні й лишатися собою."
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "Что купил Йирмеяґу, когда войско Вавилона осаждало Йерушалаим?",
    "en": "What did Jeremiah buy while the army of Babylon was besieging Jerusalem?",
-   "de": "Was kaufte Jirmejahu, während das Heer von Babylon Jeruschalajim belagerte?"
+   "de": "Was kaufte Jirmejahu, während das Heer von Babylon Jeruschalajim belagerte?",
+   "uk": "Що купив Їрмеягу, коли військо Вавилона облягало Єрушалаїм?"
   },
   "o": [
    {
     "ru": "Поле в Анатоте",
     "en": "A field in Anathoth",
-    "de": "Ein Feld in Anatot"
+    "de": "Ein Feld in Anatot",
+    "uk": "Поле в Анатоті"
    },
    {
     "ru": "Дом у городских ворот",
     "en": "A house by the city gates",
-    "de": "Ein Haus am Stadttor"
+    "de": "Ein Haus am Stadttor",
+    "uk": "Дім біля міської брами"
    },
    {
     "ru": "Корабль в Яфо",
     "en": "A ship in Jaffa",
-    "de": "Ein Schiff in Jafo"
+    "de": "Ein Schiff in Jafo",
+    "uk": "Корабель у Яфо"
    },
    {
     "ru": "Виноградник в Шомроне",
     "en": "A vineyard in Samaria",
-    "de": "Einen Weinberg in Schomron"
+    "de": "Einen Weinberg in Schomron",
+    "uk": "Виноградник у Шомроні"
    }
   ],
   "e": {
    "ru": "Поле продал ему двоюродный брат Ханамэль — за семнадцать шекелей серебра.",
    "en": "His cousin Hanamel sold him the field for seventeen shekels of silver.",
-   "de": "Sein Cousin Chanamel verkaufte es ihm für siebzehn Schekel Silber."
+   "de": "Sein Cousin Chanamel verkaufte es ihm für siebzehn Schekel Silber.",
+   "uk": "Поле продав йому двоюрідний брат Ханамель — за сімнадцять шекелів срібла."
   }
  },
  {
@@ -111,34 +129,40 @@
   "q": {
    "ru": "Зачем Йирмеяґу велел Баруху положить купчую на поле в глиняный сосуд?",
    "en": "Why did Jeremiah tell Baruch to put the deed for the field in a clay jar?",
-   "de": "Wozu sollte Baruch den Kaufvertrag für Jirmejahus Feld in ein Tongefäß legen?"
+   "de": "Wozu sollte Baruch den Kaufvertrag für Jirmejahus Feld in ein Tongefäß legen?",
+   "uk": "Навіщо Їрмеягу звелів Баруху покласти купчу на поле в глиняну посудину?"
   },
   "o": [
    {
     "ru": "Чтобы она сохранилась на долгие годы",
     "en": "So that it would last for many years",
-    "de": "Damit er viele Jahre erhalten bleibt"
+    "de": "Damit er viele Jahre erhalten bleibt",
+    "uk": "Щоб вона збереглася на довгі роки"
    },
    {
     "ru": "Чтобы царь Цидкияґу не узнал о покупке",
     "en": "So that King Zedekiah would not find out about the purchase",
-    "de": "Damit König Zidkijahu von dem Kauf nichts erfährt"
+    "de": "Damit König Zidkijahu von dem Kauf nichts erfährt",
+    "uk": "Щоб цар Цідкіягу не дізнався про купівлю"
    },
    {
     "ru": "Чтобы бросить её в реку Прат, когда придут враги",
     "en": "So that it could be thrown into the Euphrates when the enemy came",
-    "de": "Um ihn in den Fluss Prat zu werfen, wenn die Feinde kommen"
+    "de": "Um ihn in den Fluss Prat zu werfen, wenn die Feinde kommen",
+    "uk": "Щоб кинути її в річку Прат, коли прийдуть вороги"
    },
    {
     "ru": "Чтобы показать, что поле больше никому не нужно",
     "en": "To show that nobody needed the field anymore",
-    "de": "Um zu zeigen, dass niemand das Feld mehr braucht"
+    "de": "Um zu zeigen, dass niemand das Feld mehr braucht",
+    "uk": "Щоб показати, що поле більше нікому не потрібне"
    }
   ],
   "e": {
    "ru": "Покупка под осадой стала распиской в том, что народ вернётся домой.",
    "en": "Buying a field under siege was like a receipt that the people would come home.",
-   "de": "Der Kauf mitten in der Belagerung war wie eine Quittung: Das Volk kehrt heim."
+   "de": "Der Kauf mitten in der Belagerung war wie eine Quittung: Das Volk kehrt heim.",
+   "uk": "Купівля під час облоги стала розпискою в тому, що народ повернеться додому."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Какая праматерь в пророчестве Йирмеяґу плачет о своих сыновьях, уходящих в изгнание?",
    "en": "Which of our mothers weeps for her children going into exile in Jeremiah’s prophecy?",
-   "de": "Welche unserer Stammmütter weint in Jirmejahus Prophezeiung um ihre verbannten Kinder?"
+   "de": "Welche unserer Stammmütter weint in Jirmejahus Prophezeiung um ihre verbannten Kinder?",
+   "uk": "Яка праматір у пророцтві Їрмеягу плаче за своїми синами, що йдуть у вигнання?"
   },
   "o": [
    {
     "ru": "Рахель",
     "en": "Rachel",
-    "de": "Rachel"
+    "de": "Rachel",
+    "uk": "Рахель"
    },
    {
     "ru": "Сара",
     "en": "Sarah",
-    "de": "Sara"
+    "de": "Sara",
+    "uk": "Сара"
    },
    {
     "ru": "Ривка",
     "en": "Rivkah",
-    "de": "Riwka"
+    "de": "Riwka",
+    "uk": "Рівка"
    },
    {
     "ru": "Лея",
     "en": "Leah",
-    "de": "Lea"
+    "de": "Lea",
+    "uk": "Лея"
    }
   ],
   "e": {
    "ru": "Всевышний ответил ей: «Есть награда за труд твой… возвратятся сыны в пределы свои».",
    "en": "The Almighty answered her: “There is a reward for your work… your children will return to their own borders.”",
-   "de": "Der Allmächtige antwortete ihr: „Deine Mühe wird belohnt … Die Kinder kehren zurück in ihr Land.“"
+   "de": "Der Allmächtige antwortete ihr: „Deine Mühe wird belohnt … Die Kinder kehren zurück in ihr Land.“",
+   "uk": "Всевишній відповів їй: «Є нагорода за твою працю… повернуться сини до своїх меж»."
   }
  }
 ]

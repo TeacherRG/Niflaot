@@ -4,34 +4,40 @@
   "q": {
    "ru": "О чём, по мидрашу, арамейцы напомнили Йоаву, полководцу Давида, перед битвой?",
    "en": "What, says the Midrash, did the Arameans remind Joab, David’s general, of before the battle?",
-   "de": "Woran erinnerten die Aramäer nach dem Midrasch Joaw, Davids Feldherrn, vor der Schlacht?"
+   "de": "Woran erinnerten die Aramäer nach dem Midrasch Joaw, Davids Feldherrn, vor der Schlacht?",
+   "uk": "Про що, за мідрашем, арамейці нагадали Йоавові, полководцеві Давида, перед битвою?"
   },
   "o": [
    {
     "ru": "О клятве Яакова и Лавана у груды камней",
     "en": "Yaakov and Lavan’s oath by a heap of stones",
-    "de": "An den Schwur von Jaakow und Lawan am Steinhaufen"
+    "de": "An den Schwur von Jaakow und Lawan am Steinhaufen",
+    "uk": "Про клятву Яакова й Лавана біля купи каміння"
    },
    {
     "ru": "О дружбе Давида и Йонатана",
     "en": "The friendship of David and Jonathan",
-    "de": "An die Freundschaft von David und Jonatan"
+    "de": "An die Freundschaft von David und Jonatan",
+    "uk": "Про дружбу Давида й Йонатана"
    },
    {
     "ru": "О колодцах, которые выкопал Ицхак",
     "en": "The wells that Yitzchak dug",
-    "de": "An die Brunnen, die Jizchak grub"
+    "de": "An die Brunnen, die Jizchak grub",
+    "uk": "Про колодязі, які викопав Іцхак"
    },
    {
     "ru": "О победе Давида над Гольятом",
     "en": "David’s victory over Goliath",
-    "de": "An Davids Sieg über Goljat"
+    "de": "An Davids Sieg über Goljat",
+    "uk": "Про перемогу Давида над Ґольятом"
    }
   ],
   "e": {
    "ru": "Яаков и Лаван договорились не переходить этот холм, чтобы сделать друг другу зло.",
    "en": "Yaakov and Lavan had agreed not to cross that heap to do each other harm.",
-   "de": "Jaakow und Lawan hatten ausgemacht, diesen Haufen nicht zu überschreiten, um einander zu schaden."
+   "de": "Jaakow und Lawan hatten ausgemacht, diesen Haufen nicht zu überschreiten, um einander zu schaden.",
+   "uk": "Яаков і Лаван домовилися не переходити цього пагорба, щоб заподіяти один одному зло."
   }
  },
  {
@@ -40,34 +46,40 @@
   "q": {
    "ru": "Почему, по мидрашу, старая клятва Яакова и Лавана больше не мешала Йоаву воевать с Арамом?",
    "en": "Why, says the Midrash, did the old oath of Yaakov and Lavan no longer stop Joab from fighting Aram?",
-   "de": "Warum hinderte der alte Schwur von Jaakow und Lawan Joaw nach dem Midrasch nicht mehr am Kampf gegen Aram?"
+   "de": "Warum hinderte der alte Schwur von Jaakow und Lawan Joaw nach dem Midrasch nicht mehr am Kampf gegen Aram?",
+   "uk": "Чому, за мідрашем, давня клятва Яакова й Лавана більше не заважала Йоавові воювати з Арамом?"
   },
   "o": [
    {
     "ru": "Арам сам нарушил её первым",
     "en": "Aram had broken it first",
-    "de": "Aram hatte ihn zuerst gebrochen"
+    "de": "Aram hatte ihn zuerst gebrochen",
+    "uk": "Арам сам порушив її першим"
    },
    {
     "ru": "Камни холма давно растащили",
     "en": "The stones had been carried off long ago",
-    "de": "Die Steine waren längst weggetragen"
+    "de": "Die Steine waren längst weggetragen",
+    "uk": "Каміння пагорба давно розтягли"
    },
    {
     "ru": "Её давали только на семь лет",
     "en": "It was made for only seven years",
-    "de": "Er galt nur für sieben Jahre"
+    "de": "Er galt nur für sieben Jahre",
+    "uk": "Її давали лише на сім років"
    },
    {
     "ru": "Давид не верил в старые клятвы",
     "en": "David did not believe in old oaths",
-    "de": "David glaubte nicht an alte Schwüre"
+    "de": "David glaubte nicht an alte Schwüre",
+    "uk": "Давид не вірив у давні клятви"
    }
   ],
   "e": {
    "ru": "Из Арама пришли Бильам, которого звали проклясть Израиль, и царь Кушан-Ришатаим.",
    "en": "From Aram came Bilam, called to curse Israel, and King Cushan-rishathaim.",
-   "de": "Aus Aram kamen Bilam, der Israel verfluchen sollte, und König Kuschan-Rischatajim."
+   "de": "Aus Aram kamen Bilam, der Israel verfluchen sollte, und König Kuschan-Rischatajim.",
+   "uk": "З Араму прийшли Більам, якого кликали проклясти Ізраїль, і цар Кушан-Рішатаїм."
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "Что, по словам Раши, делал царь Давид, пока Йоав с войском был на войне?",
    "en": "What, according to Rashi, did King David do while Joab and the army were at war?",
-   "de": "Was tat König David nach Raschi, während Joaw mit dem Heer im Krieg war?"
+   "de": "Was tat König David nach Raschi, während Joaw mit dem Heer im Krieg war?",
+   "uk": "Що, за словами Раші, робив цар Давид, поки Йоав із військом був на війні?"
   },
   "o": [
    {
     "ru": "Молился за войско в Йерушалаиме",
     "en": "He prayed for the army in Jerusalem",
-    "de": "Er betete in Jeruschalajim für das Heer"
+    "de": "Er betete in Jeruschalajim für das Heer",
+    "uk": "Молився за військо в Єрушалаїмі"
    },
    {
     "ru": "Искал союзников в Египте",
     "en": "He looked for allies in Egypt",
-    "de": "Er suchte Verbündete im fernen Ägypten"
+    "de": "Er suchte Verbündete im fernen Ägypten",
+    "uk": "Шукав союзників у Єгипті"
    },
    {
     "ru": "Строил корабли в Яфо",
     "en": "He built ships in Jaffa",
-    "de": "Er baute Schiffe in Jafo"
+    "de": "Er baute Schiffe in Jafo",
+    "uk": "Будував кораблі в Яфо"
    },
    {
     "ru": "Пас стада возле Бейт-Лехема",
     "en": "He tended flocks near Bethlehem",
-    "de": "Er hütete Herden bei Bet-Lechem"
+    "de": "Er hütete Herden bei Bet-Lechem",
+    "uk": "Пас отари біля Бейт-Лехема"
    }
   ],
   "e": {
    "ru": "Воины и сами просили царя помогать им из города.",
    "en": "The soldiers themselves had once asked the king to help them from the city.",
-   "de": "Die Krieger hatten den König einmal selbst gebeten, ihnen von der Stadt aus zu helfen."
+   "de": "Die Krieger hatten den König einmal selbst gebeten, ihnen von der Stadt aus zu helfen.",
+   "uk": "Воїни й самі просили царя допомагати їм із міста."
   }
  },
  {
@@ -110,34 +128,40 @@
   "q": {
    "ru": "Что, по словам мудрецов, будило царя Давида в полночь?",
    "en": "What, according to our Sages, woke King David at midnight?",
-   "de": "Was weckte König David nach den Worten unserer Weisen um Mitternacht?"
+   "de": "Was weckte König David nach den Worten unserer Weisen um Mitternacht?",
+   "uk": "Що, за словами мудреців, будило царя Давида опівночі?"
   },
   "o": [
    {
     "ru": "Арфа, на которой играл ветер",
     "en": "A harp played by the wind",
-    "de": "Eine Harfe, auf der der Wind spielte"
+    "de": "Eine Harfe, auf der der Wind spielte",
+    "uk": "Арфа, на якій грав вітер"
    },
    {
     "ru": "Звук шофара с городской стены",
     "en": "A shofar from the city wall",
-    "de": "Ein Schofar von der Stadtmauer"
+    "de": "Ein Schofar von der Stadtmauer",
+    "uk": "Звук шофара з міського муру"
    },
    {
     "ru": "Крик петуха во дворе",
     "en": "A rooster in the yard",
-    "de": "Ein Hahn auf dem Hof"
+    "de": "Ein Hahn auf dem Hof",
+    "uk": "Крик півня на подвір’ї"
    },
    {
     "ru": "Шаги ночной стражи",
     "en": "The steps of the night guard",
-    "de": "Die Schritte der Nachtwache"
+    "de": "Die Schritte der Nachtwache",
+    "uk": "Кроки нічної варти"
    }
   ],
   "e": {
    "ru": "Поэтому он поёт: «Я разбужу зарю». Других царей будит рассвет, а он вставал раньше.",
    "en": "That’s why he sings, “I will wake the dawn”: other kings are woken by it, but he got up earlier.",
-   "de": "Darum singt er: „Ich will die Morgenröte wecken.“ Andere Könige weckt sie, er stand früher auf."
+   "de": "Darum singt er: „Ich will die Morgenröte wecken.“ Andere Könige weckt sie, er stand früher auf.",
+   "uk": "Тому він співає: «Я розбуджу зорю». Інших царів будить світанок, а він вставав раніше."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Почему Давид, по объяснению Раши, поёт о победе Йоава так, будто спасли его самого?",
    "en": "Why, as Rashi explains, does David sing of Joab’s victory as if he himself had been saved?",
-   "de": "Warum singt David, wie Raschi erklärt, von Joaws Sieg, als wäre er selbst gerettet worden?"
+   "de": "Warum singt David, wie Raschi erklärt, von Joaws Sieg, als wäre er selbst gerettet worden?",
+   "uk": "Чому Давид, за поясненням Раші, співає про перемогу Йоава так, ніби врятували його самого?"
   },
   "o": [
    {
     "ru": "Спасение народа для него — его собственное",
     "en": "His people’s rescue is his own rescue",
-    "de": "Die Rettung seines Volkes ist seine eigene"
+    "de": "Die Rettung seines Volkes ist seine eigene",
+    "uk": "Порятунок народу для нього — його власний"
    },
    {
     "ru": "Он тайно сражался рядом с Йоавом",
     "en": "He secretly fought beside Joab",
-    "de": "Er kämpfte heimlich neben Joaw"
+    "de": "Er kämpfte heimlich neben Joaw",
+    "uk": "Він таємно бився поруч із Йоавом"
    },
    {
     "ru": "Йоав отдал ему всю добычу",
     "en": "Joab gave him everything he had won",
-    "de": "Joaw gab ihm die ganze Beute"
+    "de": "Joaw gab ihm die ganze Beute",
+    "uk": "Йоав віддав йому всю здобич"
    },
    {
     "ru": "Он сам придумал план этой битвы",
     "en": "He had made the battle plan himself",
-    "de": "Er hatte sich den Plan für die Schlacht selbst ausgedacht"
+    "de": "Er hatte sich den Plan für die Schlacht selbst ausgedacht",
+    "uk": "Він сам вигадав план цієї битви"
    }
   ],
   "e": {
    "ru": "Давид остался в городе, но вся его молитва была там, где стояло войско.",
    "en": "David stayed in the city, but all his prayers were with the army.",
-   "de": "David blieb in der Stadt, aber mit seinem Gebet war er ganz bei seinem Heer."
+   "de": "David blieb in der Stadt, aber mit seinem Gebet war er ganz bei seinem Heer.",
+   "uk": "Давид лишився в місті, але вся його молитва була там, де стояло військо."
   }
  }
 ]

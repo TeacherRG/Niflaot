@@ -4,34 +4,40 @@
   "q": {
    "ru": "О чём Шломо попросил Всевышнего во сне в Гивоне?",
    "en": "What did Solomon ask the Almighty for in his dream at Gibeon?",
-   "de": "Worum bat Schlomo den Allmächtigen im Traum in Giwon?"
+   "de": "Worum bat Schlomo den Allmächtigen im Traum in Giwon?",
+   "uk": "Про що Шломо попросив Всевишнього уві сні в Ґівоні?"
   },
   "o": [
    {
     "ru": "О разумеющем сердце",
     "en": "An understanding heart",
-    "de": "Um ein verständiges Herz"
+    "de": "Um ein verständiges Herz",
+    "uk": "Про серце, що розуміє"
    },
    {
     "ru": "О долгой жизни",
     "en": "A long life",
-    "de": "Um ein langes Leben"
+    "de": "Um ein langes Leben",
+    "uk": "Про довге життя"
    },
    {
     "ru": "О горах золота",
     "en": "Mountains of gold",
-    "de": "Um Berge von Gold"
+    "de": "Um Berge von Gold",
+    "uk": "Про гори золота"
    },
    {
     "ru": "О победе над врагами",
     "en": "Victory over his enemies",
-    "de": "Um den Sieg über seine Feinde"
+    "de": "Um den Sieg über seine Feinde",
+    "uk": "Про перемогу над ворогами"
    }
   ],
   "e": {
    "ru": "Мудрость нужна была ему не для себя, а чтобы судить народ и различать добро и зло.",
    "en": "He wanted wisdom not for himself, but to judge the people and tell good from evil.",
-   "de": "Die Weisheit wollte er nicht für sich, sondern um das Volk zu richten und Gut und Böse zu unterscheiden."
+   "de": "Die Weisheit wollte er nicht für sich, sondern um das Volk zu richten und Gut und Böse zu unterscheiden.",
+   "uk": "Мудрість була потрібна йому не для себе, а щоб судити народ і розрізняти добро і зло."
   }
  },
  {
@@ -40,34 +46,40 @@
   "q": {
    "ru": "Что Всевышний дал Шломо, хотя тот об этом не просил?",
    "en": "What did the Almighty give Solomon although he had not asked for it?",
-   "de": "Was gab der Allmächtige Schlomo, obwohl er nicht darum gebeten hatte?"
+   "de": "Was gab der Allmächtige Schlomo, obwohl er nicht darum gebeten hatte?",
+   "uk": "Що Всевишній дав Шломо, хоча той про це не просив?"
   },
   "o": [
    {
     "ru": "Богатство и славу",
     "en": "Riches and honor",
-    "de": "Reichtum und Ehre"
+    "de": "Reichtum und Ehre",
+    "uk": "Багатство і славу"
    },
    {
     "ru": "Силу, как у Шимшона",
     "en": "Strength like Samson’s",
-    "de": "Kraft wie die von Schimschon"
+    "de": "Kraft wie die von Schimschon",
+    "uk": "Силу, як у Шимшона"
    },
    {
     "ru": "Престол Египта",
     "en": "The throne of Egypt",
-    "de": "Den Thron von Ägypten"
+    "de": "Den Thron von Ägypten",
+    "uk": "Престол Єгипту"
    },
    {
     "ru": "Сто сыновей",
     "en": "A hundred sons",
-    "de": "Hundert Söhne"
+    "de": "Hundert Söhne",
+    "uk": "Сто синів"
    }
   ],
   "e": {
    "ru": "Он просил мудрости, чтобы служить людям, — и получил в придачу всё остальное.",
    "en": "He asked for wisdom in order to serve people, and he received the rest as well.",
-   "de": "Er bat um Weisheit, um den Menschen zu dienen, und bekam das andere noch dazu."
+   "de": "Er bat um Weisheit, um den Menschen zu dienen, und bekam das andere noch dazu.",
+   "uk": "Він просив мудрості, щоб служити людям, — і отримав на додачу все інше."
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "Что велел принести царь Шломо, когда две женщины спорили, чей ребёнок?",
    "en": "What did King Solomon order to be brought when two women argued over a child?",
-   "de": "Was ließ König Schlomo bringen, als zwei Frauen um ein Kind stritten?"
+   "de": "Was ließ König Schlomo bringen, als zwei Frauen um ein Kind stritten?",
+   "uk": "Що звелів принести цар Шломо, коли дві жінки сперечалися, чия дитина?"
   },
   "o": [
    {
     "ru": "Меч",
     "en": "A sword",
-    "de": "Ein Schwert"
+    "de": "Ein Schwert",
+    "uk": "Меч"
    },
    {
     "ru": "Весы",
     "en": "A pair of scales",
-    "de": "Eine Waage"
+    "de": "Eine Waage",
+    "uk": "Терези"
    },
    {
     "ru": "Верёвку",
     "en": "A rope",
-    "de": "Ein Seil"
+    "de": "Ein Seil",
+    "uk": "Мотузку"
    },
    {
     "ru": "Зеркало",
     "en": "A mirror",
-    "de": "Einen Spiegel"
+    "de": "Einen Spiegel",
+    "uk": "Дзеркало"
    }
   ],
   "e": {
    "ru": "Он не собирался ранить ребёнка: он хотел увидеть, что скажет сердце матери.",
    "en": "He did not mean to hurt the child: he wanted to see what a mother’s heart would say.",
-   "de": "Er wollte dem Kind nichts tun, sondern sehen, was das Herz der Mutter sagt."
+   "de": "Er wollte dem Kind nichts tun, sondern sehen, was das Herz der Mutter sagt.",
+   "uk": "Він не збирався ранити дитину: він хотів побачити, що скаже серце матері."
   }
  },
  {
@@ -111,34 +129,40 @@
   "q": {
    "ru": "Как царь Шломо узнал настоящую мать ребёнка?",
    "en": "How did King Solomon recognize the child’s real mother?",
-   "de": "Woran erkannte König Schlomo die wahre Mutter des Kindes?"
+   "de": "Woran erkannte König Schlomo die wahre Mutter des Kindes?",
+   "uk": "Як цар Шломо впізнав справжню матір дитини?"
   },
   "o": [
    {
     "ru": "Она уступила его, лишь бы он жил",
     "en": "She gave him up so that he would live",
-    "de": "Sie gab es her, damit es am Leben blieb"
+    "de": "Sie gab es her, damit es am Leben blieb",
+    "uk": "Вона поступилася нею, аби дитина жила"
    },
    {
     "ru": "Она привела двух свидетелей",
     "en": "She brought two witnesses to the court",
-    "de": "Sie brachte zwei Zeugen mit vor Gericht"
+    "de": "Sie brachte zwei Zeugen mit vor Gericht",
+    "uk": "Вона привела двох свідків"
    },
    {
     "ru": "Ребёнок сам потянулся к ней",
     "en": "The child reached out his hands to her",
-    "de": "Das Kind streckte die Arme nach ihr aus"
+    "de": "Das Kind streckte die Arme nach ihr aus",
+    "uk": "Дитина сама потяглася до неї"
    },
    {
     "ru": "Она вспомнила день его рождения",
     "en": "She remembered the day he was born",
-    "de": "Sie wusste noch den Tag seiner Geburt"
+    "de": "Sie wusste noch den Tag seiner Geburt",
+    "uk": "Вона згадала день її народження"
    }
   ],
   "e": {
    "ru": "«Отдайте ей это дитя живое, только не умерщвляйте его!» — закричала она.",
    "en": "“Give her the living child, only do not kill him!” she cried out.",
-   "de": "„Gebt ihr das lebende Kind, nur tötet es nicht!“, rief sie."
+   "de": "„Gebt ihr das lebende Kind, nur tötet es nicht!“, rief sie.",
+   "uk": "«Віддайте їй це дитя живим, тільки не вбивайте його!» — закричала вона."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Чьи притчи собраны в книге Мишлей?",
    "en": "Whose wise sayings are gathered in the book of Mishlei?",
-   "de": "Wessen weise Sprüche stehen im Buch Mischle?"
+   "de": "Wessen weise Sprüche stehen im Buch Mischle?",
+   "uk": "Чиї притчі зібрано в книзі Мішлей?"
   },
   "o": [
    {
     "ru": "Царя Шломо",
     "en": "King Solomon’s",
-    "de": "Die von König Schlomo"
+    "de": "Die von König Schlomo",
+    "uk": "Царя Шломо"
    },
    {
     "ru": "Царя Шауля",
     "en": "King Saul’s",
-    "de": "Die von König Schaul"
+    "de": "Die von König Schaul",
+    "uk": "Царя Шауля"
    },
    {
     "ru": "Пророка Натана",
     "en": "The prophet Nathan’s",
-    "de": "Die des Propheten Natan"
+    "de": "Die des Propheten Natan",
+    "uk": "Пророка Натана"
    },
    {
     "ru": "Судьи Гидона",
     "en": "The judge Gideon’s",
-    "de": "Die des Richters Gidon"
+    "de": "Die des Richters Gidon",
+    "uk": "Судді Ґідона"
    }
   ],
   "e": {
    "ru": "Ещё он оставил нам Коґелет и Шир ґа-Ширим. А всего он изрёк три тысячи притчей.",
    "en": "He also left us Kohelet and Shir HaShirim. In all, he spoke three thousand wise sayings.",
-   "de": "Er hat uns auch Kohelet und Schir HaSchirim hinterlassen. Insgesamt sprach er dreitausend Sprüche."
+   "de": "Er hat uns auch Kohelet und Schir HaSchirim hinterlassen. Insgesamt sprach er dreitausend Sprüche.",
+   "uk": "Ще він залишив нам Коелет і Шир га-Ширім. А загалом він промовив три тисячі притч."
   }
  }
 ]

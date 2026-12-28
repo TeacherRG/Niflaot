@@ -4,34 +4,40 @@
   "q": {
    "ru": "Кто спас маленького Йоаша от царицы Атальи?",
    "en": "Who saved little Jehoash from Queen Athaliah?",
-   "de": "Wer rettete den kleinen Jehoasch vor der Königin Ataljahu?"
+   "de": "Wer rettete den kleinen Jehoasch vor der Königin Ataljahu?",
+   "uk": "Хто врятував маленького Йоаша від цариці Атальї?"
   },
   "o": [
    {
     "ru": "Его тётя Йеґошева",
     "en": "His aunt Jehosheba",
-    "de": "Seine Tante Jehoschewa"
+    "de": "Seine Tante Jehoschewa",
+    "uk": "Його тітка Єгошева"
    },
    {
     "ru": "Царица Изевель",
     "en": "Queen Jezebel",
-    "de": "Königin Isewel"
+    "de": "Königin Isewel",
+    "uk": "Цариця Ізевель"
    },
    {
     "ru": "Пророчица Хульда",
     "en": "Huldah the prophetess",
-    "de": "Die Prophetin Chulda"
+    "de": "Die Prophetin Chulda",
+    "uk": "Пророчиця Хульда"
    },
    {
     "ru": "Женщина из Шунема",
     "en": "The woman from Shunem",
-    "de": "Die Frau aus Schunem"
+    "de": "Die Frau aus Schunem",
+    "uk": "Жінка із Шунема"
    }
   ],
   "e": {
    "ru": "Она унесла малыша вместе с кормилицей и шесть лет прятала его в Храме.",
    "en": "She carried off the baby with his nurse and kept him hidden in the Holy Temple for six years.",
-   "de": "Sie trug das Kind samt seiner Amme fort und versteckte es sechs Jahre im Tempel."
+   "de": "Sie trug das Kind samt seiner Amme fort und versteckte es sechs Jahre im Tempel.",
+   "uk": "Вона винесла малюка разом із годувальницею і шість років ховала його в Храмі."
   }
  },
  {
@@ -40,34 +46,40 @@
   "q": {
    "ru": "Какое обещание Всевышнего висело на волоске, пока прятали маленького Йоаша?",
    "en": "Which promise of the Almighty hung by a thread while little Jehoash was being hidden?",
-   "de": "Welches Versprechen des Allmächtigen hing am seidenen Faden, als der kleine Jehoasch versteckt wurde?"
+   "de": "Welches Versprechen des Allmächtigen hing am seidenen Faden, als der kleine Jehoasch versteckt wurde?",
+   "uk": "Яка обіцянка Всевишнього висіла на волосині, поки ховали маленького Йоаша?"
   },
   "o": [
    {
     "ru": "Царство потомкам Давида навеки",
     "en": "The kingdom to David’s descendants forever",
-    "de": "Das Königtum für Davids Nachkommen für immer"
+    "de": "Das Königtum für Davids Nachkommen für immer",
+    "uk": "Царство нащадкам Давида навіки"
    },
    {
     "ru": "Радуга после потопа в дни Ноаха",
     "en": "The rainbow after the flood in Noach’s days",
-    "de": "Der Regenbogen nach der Flut in Noachs Tagen"
+    "de": "Der Regenbogen nach der Flut in Noachs Tagen",
+    "uk": "Веселка після потопу за днів Ноаха"
    },
    {
     "ru": "Победа Гидона над Мидьяном",
     "en": "Gideon’s victory over Midian",
-    "de": "Gidons Sieg über Midjan"
+    "de": "Gidons Sieg über Midjan",
+    "uk": "Перемога Ґідона над Мідьяном"
    },
    {
     "ru": "Возвращение народа из Вавилона",
     "en": "The return of the people from Babylonia",
-    "de": "Die Rückkehr des Volkes aus Babylonien"
+    "de": "Die Rückkehr des Volkes aus Babylonien",
+    "uk": "Повернення народу з Вавилону"
    }
   ],
   "e": {
    "ru": "Аталья истребляла царских сыновей, и весь дом Давида уместился в одной колыбели.",
    "en": "Athaliah was killing the royal sons, and the whole house of David fit into one cradle.",
-   "de": "Ataljahu ließ die Königssöhne töten, und das ganze Haus Davids passte in eine einzige Wiege."
+   "de": "Ataljahu ließ die Königssöhne töten, und das ganze Haus Davids passte in eine einzige Wiege.",
+   "uk": "Аталья винищувала царських синів, і весь дім Давида вмістився в одній колисці."
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "Кто вывел семилетнего Йоаша к народу и возложил на него венец?",
    "en": "Who brought seven-year-old Jehoash out to the people and put the crown on him?",
-   "de": "Wer führte den siebenjährigen Jehoasch vor das Volk und setzte ihm die Krone auf?"
+   "de": "Wer führte den siebenjährigen Jehoasch vor das Volk und setzte ihm die Krone auf?",
+   "uk": "Хто вивів семирічного Йоаша до народу й поклав на нього вінець?"
   },
   "o": [
    {
     "ru": "Коэн Йеґояда",
     "en": "Jehoiada the Kohen",
-    "de": "Der Kohen Jehojada"
+    "de": "Der Kohen Jehojada",
+    "uk": "Коен Єгояда"
    },
    {
     "ru": "Пророк Элиша",
     "en": "The prophet Elisha",
-    "de": "Der Prophet Elischa"
+    "de": "Der Prophet Elischa",
+    "uk": "Пророк Еліша"
    },
    {
     "ru": "Военачальник Йоав",
     "en": "The commander Joab",
-    "de": "Der Feldherr Joaw"
+    "de": "Der Feldherr Joaw",
+    "uk": "Воєначальник Йоав"
    },
    {
     "ru": "Пророк Йешаяґу",
     "en": "The prophet Isaiah",
-    "de": "Der Prophet Jeschajahu"
+    "de": "Der Prophet Jeschajahu",
+    "uk": "Пророк Єшаягу"
    }
   ],
   "e": {
    "ru": "Вместе с венцом мальчик получил свиток Торы, который царь обязан носить с собой.",
    "en": "Along with the crown the boy received the Torah scroll that a king must carry with him.",
-   "de": "Zur Krone bekam der Junge die Torarolle, die ein König bei sich tragen muss."
+   "de": "Zur Krone bekam der Junge die Torarolle, die ein König bei sich tragen muss.",
+   "uk": "Разом із вінцем хлопчик отримав сувій Тори, який цар мусить носити із собою."
   }
  },
  {
@@ -110,34 +128,40 @@
   "q": {
    "ru": "Как собрали деньги на ремонт Храма при царе Йоаше?",
    "en": "How was the money collected for repairing the Holy Temple under King Jehoash?",
-   "de": "Wie wurde unter König Jehoasch das Geld für die Reparatur des Tempels gesammelt?"
+   "de": "Wie wurde unter König Jehoasch das Geld für die Reparatur des Tempels gesammelt?",
+   "uk": "Як зібрали гроші на ремонт Храму за царя Йоаша?"
   },
   "o": [
    {
     "ru": "Поставили у входа сундук с отверстием в крышке",
     "en": "A chest with a hole in its lid was put by the entrance",
-    "de": "Am Eingang stellte man eine Truhe mit einem Loch im Deckel auf"
+    "de": "Am Eingang stellte man eine Truhe mit einem Loch im Deckel auf",
+    "uk": "Поставили біля входу скриню з отвором у кришці"
    },
    {
     "ru": "Продали золотые сосуды царю соседней страны",
     "en": "The golden vessels were sold to a neighboring king",
-    "de": "Man verkaufte goldene Gefäße an einen Nachbarkönig"
+    "de": "Man verkaufte goldene Gefäße an einen Nachbarkönig",
+    "uk": "Продали золотий посуд цареві сусідньої країни"
    },
    {
     "ru": "Взяли в долг серебро у купцов города Цора",
     "en": "Silver was borrowed from the merchants of Tyre",
-    "de": "Man lieh sich Silber von Kaufleuten aus Zor"
+    "de": "Man lieh sich Silber von Kaufleuten aus Zor",
+    "uk": "Позичили срібло в купців міста Цор"
    },
    {
     "ru": "Царь выиграл войну и привёз богатую добычу",
     "en": "The king won a war and brought home rich spoils",
-    "de": "Der König gewann einen Krieg und brachte reiche Beute mit"
+    "de": "Der König gewann einen Krieg und brachte reiche Beute mit",
+    "uk": "Цар виграв війну й привіз багату здобич"
    }
   ],
   "e": {
    "ru": "Деньги считали при свидетелях и сразу отдавали честным мастерам.",
    "en": "The money was counted before witnesses and given straight to honest craftsmen.",
-   "de": "Das Geld wurde vor Zeugen gezählt und direkt an ehrliche Handwerker gegeben."
+   "de": "Das Geld wurde vor Zeugen gezählt und direkt an ehrliche Handwerker gegeben.",
+   "uk": "Гроші рахували при свідках і одразу віддавали чесним майстрам."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Когда царь Йоаш сошёл с верного пути?",
    "en": "When did King Jehoash leave the right path?",
-   "de": "Wann kam König Jehoasch vom richtigen Weg ab?"
+   "de": "Wann kam König Jehoasch vom richtigen Weg ab?",
+   "uk": "Коли цар Йоаш зійшов із правильного шляху?"
   },
   "o": [
    {
     "ru": "Когда не стало его наставника Йеґояды",
     "en": "After his teacher Jehoiada was gone",
-    "de": "Als sein Lehrer Jehojada nicht mehr da war"
+    "de": "Als sein Lehrer Jehojada nicht mehr da war",
+    "uk": "Коли не стало його наставника Єгояди"
    },
    {
     "ru": "Когда ему исполнилось тринадцать лет",
     "en": "When he turned thirteen",
-    "de": "Als er dreizehn Jahre alt wurde"
+    "de": "Als er dreizehn Jahre alt wurde",
+    "uk": "Коли йому виповнилося тринадцять років"
    },
    {
     "ru": "Когда ему на голову возложили венец",
     "en": "When the crown was put on his head",
-    "de": "Als man ihm die Krone aufsetzte"
+    "de": "Als man ihm die Krone aufsetzte",
+    "uk": "Коли йому на голову поклали вінець"
    },
    {
     "ru": "Когда мастера закончили чинить Храм",
     "en": "When the craftsmen finished repairing the Holy Temple",
-    "de": "Als die Handwerker den Tempel fertig ausgebessert hatten"
+    "de": "Als die Handwerker den Tempel fertig ausgebessert hatten",
+    "uk": "Коли майстри закінчили лагодити Храм"
    }
   ],
   "e": {
    "ru": "Он поддался вельможам. Главная задача ученика — держаться правды и без учителя.",
    "en": "He gave in to his nobles. A student’s real task is to hold on to the truth even without his teacher.",
-   "de": "Er hörte auf die Vornehmen. Ein Schüler muss lernen, auch ohne Lehrer bei der Wahrheit zu bleiben."
+   "de": "Er hörte auf die Vornehmen. Ein Schüler muss lernen, auch ohne Lehrer bei der Wahrheit zu bleiben.",
+   "uk": "Він піддався вельможам. Головне завдання учня — триматися правди й без учителя."
   }
  }
 ]

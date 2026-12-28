@@ -4,34 +4,40 @@
   "q": {
    "ru": "Из какого колена был Шимшон?",
    "en": "Which tribe did Samson come from?",
-   "de": "Aus welchem Stamm kam Schimschon?"
+   "de": "Aus welchem Stamm kam Schimschon?",
+   "uk": "З якого коліна був Шимшон?"
   },
   "o": [
    {
     "ru": "Из колена Дана",
     "en": "The tribe of Dan",
-    "de": "Aus dem Stamm Dan"
+    "de": "Aus dem Stamm Dan",
+    "uk": "З коліна Дана"
    },
    {
     "ru": "Из колена Йеґуды",
     "en": "The tribe of Judah",
-    "de": "Aus dem Stamm Jehuda"
+    "de": "Aus dem Stamm Jehuda",
+    "uk": "З коліна Єгуди"
    },
    {
     "ru": "Из колена Эфраима",
     "en": "The tribe of Ephraim",
-    "de": "Aus dem Stamm Efrajim"
+    "de": "Aus dem Stamm Efrajim",
+    "uk": "З коліна Ефраїма"
    },
    {
     "ru": "Из колена Биньямина",
     "en": "The tribe of Benjamin",
-    "de": "Aus dem Stamm Binjamin"
+    "de": "Aus dem Stamm Binjamin",
+    "uk": "З коліна Біньяміна"
    }
   ],
   "e": {
    "ru": "Его отец Маноах, человек из колена Дана, жил в городе Цора.",
    "en": "His father Manoah, a man of the tribe of Dan, lived in the town of Zorah.",
-   "de": "Sein Vater Manoach, ein Mann aus dem Stamm Dan, lebte in der Stadt Zora."
+   "de": "Sein Vater Manoach, ein Mann aus dem Stamm Dan, lebte in der Stadt Zora.",
+   "uk": "Його батько Маноах, чоловік із коліна Дана, жив у місті Цора."
   }
  },
  {
@@ -40,34 +46,40 @@
   "q": {
    "ru": "Что означали длинные волосы Шимшона?",
    "en": "What did Samson’s long hair mean?",
-   "de": "Was bedeutete Schimschons langes Haar?"
+   "de": "Was bedeutete Schimschons langes Haar?",
+   "uk": "Що означало довге волосся Шимшона?"
   },
   "o": [
    {
     "ru": "Что он назир, посвящённый Б-гу",
     "en": "That he was a nazirite, dedicated to G-d",
-    "de": "Dass er ein Nasir war, G-tt geweiht"
+    "de": "Dass er ein Nasir war, G-tt geweiht",
+    "uk": "Що він назир, присвячений Б-гу"
    },
    {
     "ru": "Что он в трауре по своему отцу",
     "en": "That he was in mourning for his father",
-    "de": "Dass er um seinen Vater trauerte"
+    "de": "Dass er um seinen Vater trauerte",
+    "uk": "Що він у жалобі за своїм батьком"
    },
    {
     "ru": "Что он вождь всего колена Дана",
     "en": "That he was the leader of the tribe of Dan",
-    "de": "Dass er Anführer des Stammes Dan war"
+    "de": "Dass er Anführer des Stammes Dan war",
+    "uk": "Що він вождь усього коліна Дана"
    },
    {
     "ru": "Что он поклялся отомстить врагам",
     "en": "That he had sworn revenge on his enemies",
-    "de": "Dass er den Feinden Rache geschworen hatte"
+    "de": "Dass er den Feinden Rache geschworen hatte",
+    "uk": "Що він заприсягся помститися ворогам"
    }
   ],
   "e": {
    "ru": "Обычно назиром становятся на время и по своей воле, а Шимшон был назиром от рождения и на всю жизнь.",
    "en": "Usually a person becomes a nazirite by choice and for a time; Samson was one from birth and for his whole life.",
-   "de": "Meist wird man freiwillig und für eine Zeit Nasir. Schimschon war es von Geburt an, sein ganzes Leben lang."
+   "de": "Meist wird man freiwillig und für eine Zeit Nasir. Schimschon war es von Geburt an, sein ganzes Leben lang.",
+   "uk": "Зазвичай назиром стають на певний час і з власної волі, а Шимшон був назиром від народження й на все життя."
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "Какого зверя Шимшон разорвал голыми руками по дороге в Тимну?",
    "en": "What animal did Samson tear apart with his bare hands on the road to Timnah?",
-   "de": "Welches Tier zerriss Schimschon auf dem Weg nach Timna mit bloßen Händen?"
+   "de": "Welches Tier zerriss Schimschon auf dem Weg nach Timna mit bloßen Händen?",
+   "uk": "Якого звіра Шимшон розірвав голими руками дорогою до Тімни?"
   },
   "o": [
    {
     "ru": "Молодого льва",
     "en": "A young lion",
-    "de": "Einen jungen Löwen"
+    "de": "Einen jungen Löwen",
+    "uk": "Молодого лева"
    },
    {
     "ru": "Бурого медведя",
     "en": "A brown bear",
-    "de": "Einen Braunbären"
+    "de": "Einen Braunbären",
+    "uk": "Бурого ведмедя"
    },
    {
     "ru": "Степного волка",
     "en": "A desert wolf",
-    "de": "Einen Steppenwolf"
+    "de": "Einen Steppenwolf",
+    "uk": "Степового вовка"
    },
    {
     "ru": "Дикого быка",
     "en": "A wild bull",
-    "de": "Einen wilden Stier"
+    "de": "Einen wilden Stier",
+    "uk": "Дикого бика"
    }
   ],
   "e": {
    "ru": "Потом в остове льва поселились пчёлы — так родилась загадка: «Из сильного вышло сладкое».",
    "en": "Later bees settled in the lion’s skeleton, and that became a riddle: “Out of the strong came something sweet.”",
-   "de": "Später zogen Bienen in das Gerippe des Löwen. So entstand das Rätsel: „Aus dem Starken kam Süßes.“"
+   "de": "Später zogen Bienen in das Gerippe des Löwen. So entstand das Rätsel: „Aus dem Starken kam Süßes.“",
+   "uk": "Потім у кістяку лева оселилися бджоли — так народилася загадка: «Із сильного вийшло солодке»."
   }
  },
  {
@@ -111,34 +129,40 @@
   "q": {
    "ru": "Чего не знал Шимшон, когда проснулся остриженным в доме Длилы?",
    "en": "What did Samson not know when he woke up with his hair cut in Delilah’s house?",
-   "de": "Was wusste Schimschon nicht, als er geschoren bei Delila aufwachte?"
+   "de": "Was wusste Schimschon nicht, als er geschoren bei Delila aufwachte?",
+   "uk": "Чого не знав Шимшон, коли прокинувся обстриженим у домі Дліли?"
   },
   "o": [
    {
     "ru": "Что Г-сподь отступил от него",
     "en": "That the L-rd had left him",
-    "de": "Dass der Ewige von ihm gewichen war"
+    "de": "Dass der Ewige von ihm gewichen war",
+    "uk": "Що Г-сподь відступив від нього"
    },
    {
     "ru": "Что Длила уехала в Египет",
     "en": "That Delilah had gone to Egypt",
-    "de": "Dass Delila nach Ägypten gereist war"
+    "de": "Dass Delila nach Ägypten gereist war",
+    "uk": "Що Дліла поїхала до Єгипту"
    },
    {
     "ru": "Что начался новый месяц",
     "en": "That a new month had begun",
-    "de": "Dass ein neuer Monat begonnen hatte"
+    "de": "Dass ein neuer Monat begonnen hatte",
+    "uk": "Що почався новий місяць"
    },
    {
     "ru": "Что пелиштимляне отступили",
     "en": "That the Philistines had retreated",
-    "de": "Dass die Philister abgezogen waren"
+    "de": "Dass die Philister abgezogen waren",
+    "uk": "Що пеліштимляни відступили"
    }
   ],
   "e": {
    "ru": "Сила была не в самих волосах: они были лишь знаком его союза с Б-гом.",
    "en": "The strength was not in the hair itself; the hair was only the sign of his covenant with G-d.",
-   "de": "Die Kraft saß nicht in den Haaren selbst: Sie waren nur das Zeichen seines Bundes mit G-tt."
+   "de": "Die Kraft saß nicht in den Haaren selbst: Sie waren nur das Zeichen seines Bundes mit G-tt.",
+   "uk": "Сила була не в самому волоссі: воно було лише знаком його союзу з Б-гом."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Что сделал слепой Шимшон в храме Дагона, помолившись Б-гу?",
    "en": "What did blind Samson do in the temple of Dagon after he prayed to G-d?",
-   "de": "Was tat der blinde Schimschon im Haus des Dagon, nachdem er zu G-tt gebetet hatte?"
+   "de": "Was tat der blinde Schimschon im Haus des Dagon, nachdem er zu G-tt gebetet hatte?",
+   "uk": "Що зробив сліпий Шимшон у капищі Даґона, помолившись Б-гу?"
   },
   "o": [
    {
     "ru": "Обрушил дом на врагов",
     "en": "He brought the building down on his enemies",
-    "de": "Er brachte das Haus über den Feinden zum Einsturz"
+    "de": "Er brachte das Haus über den Feinden zum Einsturz",
+    "uk": "Повалив дім на ворогів"
    },
    {
     "ru": "Вырвал городские ворота",
     "en": "He tore out the city gates",
-    "de": "Er riss das Stadttor heraus"
+    "de": "Er riss das Stadttor heraus",
+    "uk": "Вирвав міську браму"
    },
    {
     "ru": "Поджёг поля вокруг храма",
     "en": "He set fire to the fields around the temple",
-    "de": "Er zündete die Felder rings um das Haus an"
+    "de": "Er zündete die Felder rings um das Haus an",
+    "uk": "Підпалив поля довкола капища"
    },
    {
     "ru": "Ушёл с братьями в Цору",
     "en": "He went off to Zorah with his brothers",
-    "de": "Er ging mit seinen Brüdern nach Zora"
+    "de": "Er ging mit seinen Brüdern nach Zora",
+    "uk": "Пішов із братами до Цори"
    }
   ],
   "e": {
    "ru": "Он упёрся в два средних столба и попросил: «Укрепи меня лишь на этот раз!»",
    "en": "He pushed against the two middle pillars and asked: “Give me strength just this once!”",
-   "de": "Er stemmte sich gegen die zwei mittleren Säulen und bat: „Gib mir Kraft, nur dieses eine Mal!“"
+   "de": "Er stemmte sich gegen die zwei mittleren Säulen und bat: „Gib mir Kraft, nur dieses eine Mal!“",
+   "uk": "Він уперся у два середні стовпи й попросив: «Зміцни мене лише цього разу!»"
   }
  }
 ]

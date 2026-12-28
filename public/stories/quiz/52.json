@@ -4,34 +4,40 @@
   "q": {
    "ru": "Сколько раз царь Йоаш ударил стрелами по земле перед умирающим Элишей?",
    "en": "How many times did King Joash strike the ground with the arrows before the dying Elisha?",
-   "de": "Wie oft schlug König Jehoasch vor dem sterbenden Elischa mit den Pfeilen auf den Boden?"
+   "de": "Wie oft schlug König Jehoasch vor dem sterbenden Elischa mit den Pfeilen auf den Boden?",
+   "uk": "Скільки разів цар Йоаш ударив стрілами об землю перед Елішею, коли той помирав?"
   },
   "o": [
    {
     "ru": "Три",
     "en": "Three",
-    "de": "Dreimal"
+    "de": "Dreimal",
+    "uk": "Три"
    },
    {
     "ru": "Пять",
     "en": "Five",
-    "de": "Fünfmal"
+    "de": "Fünfmal",
+    "uk": "П’ять"
    },
    {
     "ru": "Семь",
     "en": "Seven",
-    "de": "Siebenmal"
+    "de": "Siebenmal",
+    "uk": "Сім"
    },
    {
     "ru": "Десять",
     "en": "Ten",
-    "de": "Zehnmal"
+    "de": "Zehnmal",
+    "uk": "Десять"
    }
   ],
   "e": {
    "ru": "«Надо было бить пять или шесть раз!» — разгневался пророк.",
    "en": "“You should have struck five or six times!” said the prophet angrily.",
-   "de": "„Fünf- oder sechsmal hättest du schlagen müssen!“, sagte der Prophet zornig."
+   "de": "„Fünf- oder sechsmal hättest du schlagen müssen!“, sagte der Prophet zornig.",
+   "uk": "«Треба було бити п’ять чи шість разів!» — розгнівався пророк."
   }
  },
  {
@@ -40,34 +46,40 @@
   "q": {
    "ru": "Что зависело от того, сколько раз царь Йоаш ударит стрелами по земле?",
    "en": "What depended on how many times King Joash would strike the ground with the arrows?",
-   "de": "Was entschied sich dadurch, wie oft König Jehoasch mit den Pfeilen auf den Boden schlug?"
+   "de": "Was entschied sich dadurch, wie oft König Jehoasch mit den Pfeilen auf den Boden schlug?",
+   "uk": "Що залежало від того, скільки разів цар Йоаш ударить стрілами об землю?"
   },
   "o": [
    {
     "ru": "Сколько раз он победит Арам",
     "en": "How many times he would defeat Aram",
-    "de": "Wie oft er Aram besiegen würde"
+    "de": "Wie oft er Aram besiegen würde",
+    "uk": "Скільки разів він переможе Арам"
    },
    {
     "ru": "Сколько лет он будет царствовать",
     "en": "How many years he would reign",
-    "de": "Wie viele Jahre er regieren würde"
+    "de": "Wie viele Jahre er regieren würde",
+    "uk": "Скільки років він царюватиме"
    },
    {
     "ru": "Сколько дней ещё проживёт Элиша",
     "en": "How many more days Elisha would live",
-    "de": "Wie viele Tage Elischa noch leben würde"
+    "de": "Wie viele Tage Elischa noch leben würde",
+    "uk": "Скільки днів ще проживе Еліша"
    },
    {
     "ru": "Сколько сыновей у него родится",
     "en": "How many sons would be born to him",
-    "de": "Wie viele Söhne er bekommen würde"
+    "de": "Wie viele Söhne er bekommen würde",
+    "uk": "Скільки синів у нього народиться"
    }
   ],
   "e": {
    "ru": "Число ему не назначили: проверяли, сколько он попросит у Небес.",
    "en": "No one gave him a number. It was a test of how much he would ask of Heaven.",
-   "de": "Niemand hatte ihm eine Zahl genannt. Er wurde geprüft, wie viel er vom Himmel erbittet."
+   "de": "Niemand hatte ihm eine Zahl genannt. Er wurde geprüft, wie viel er vom Himmel erbittet.",
+   "uk": "Числа йому не назвали: перевіряли, скільки він попросить у Небес."
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "Что случилось, когда тело умершего человека коснулось костей пророка Элиши?",
    "en": "What happened when a dead man’s body touched the bones of the prophet Elisha?",
-   "de": "Was geschah, als der Leichnam eines Mannes die Gebeine des Propheten Elischa berührte?"
+   "de": "Was geschah, als der Leichnam eines Mannes die Gebeine des Propheten Elischa berührte?",
+   "uk": "Що сталося, коли тіло померлого чоловіка торкнулося кісток пророка Еліши?"
   },
   "o": [
    {
     "ru": "Умерший ожил и встал",
     "en": "The dead man came to life and stood up",
-    "de": "Der Tote wurde lebendig und stand auf"
+    "de": "Der Tote wurde lebendig und stand auf",
+    "uk": "Померлий ожив і встав"
    },
    {
     "ru": "Из могилы забил источник",
     "en": "A spring burst out of the tomb",
-    "de": "Aus dem Grab brach eine Quelle hervor"
+    "de": "Aus dem Grab brach eine Quelle hervor",
+    "uk": "З могили забило джерело"
    },
    {
     "ru": "Земля задрожала под ногами",
     "en": "The ground shook",
-    "de": "Die Erde bebte"
+    "de": "Die Erde bebte",
+    "uk": "Земля задрижала під ногами"
    },
    {
     "ru": "С неба сошёл огонь",
     "en": "Fire came down from heaven",
-    "de": "Feuer fiel vom Himmel"
+    "de": "Feuer fiel vom Himmel",
+    "uk": "З неба зійшов вогонь"
    }
   ],
   "e": {
    "ru": "Его в спешке опустили в гробницу Элиши, испугавшись отряда разбойников.",
    "en": "People had hurriedly put him into Elisha’s tomb, frightened by a band of raiders.",
-   "de": "Aus Angst vor einer Räuberbande hatte man ihn eilig in Elischas Grab gelegt."
+   "de": "Aus Angst vor einer Räuberbande hatte man ihn eilig in Elischas Grab gelegt.",
+   "uk": "Його поспіхом опустили в гробницю Еліши, злякавшись загону розбійників."
   }
  },
  {
@@ -111,34 +129,40 @@
   "q": {
    "ru": "За что царь Узияґу был поражён болезнью цараат?",
    "en": "Why was King Uzziah struck with tzaraat?",
-   "de": "Warum wurde König Usijahu mit Zaraat geschlagen?"
+   "de": "Warum wurde König Usijahu mit Zaraat geschlagen?",
+   "uk": "За що царя Узіягу вразила хвороба цараат?"
   },
   "o": [
    {
     "ru": "Он вошёл в Храм воскурить фимиам, как коэн",
     "en": "He went into the Holy Temple to burn incense like a Kohen",
-    "de": "Er wollte im Tempel Räucherwerk verbrennen wie ein Kohen"
+    "de": "Er wollte im Tempel Räucherwerk verbrennen wie ein Kohen",
+    "uk": "Він увійшов до Храму воскурити пахощі, як коен"
    },
    {
     "ru": "Он солгал пророку и взял чужое серебро",
     "en": "He lied to a prophet and took silver that was not his",
-    "de": "Er belog einen Propheten und nahm fremdes Silber"
+    "de": "Er belog einen Propheten und nahm fremdes Silber",
+    "uk": "Він збрехав пророкові й узяв чуже срібло"
    },
    {
     "ru": "Он пересчитал весь народ без разрешения",
     "en": "He counted all the people without permission",
-    "de": "Er zählte ohne Erlaubnis das ganze Volk"
+    "de": "Er zählte ohne Erlaubnis das ganze Volk",
+    "uk": "Він перелічив увесь народ без дозволу"
    },
    {
     "ru": "Он отдал сокровища Храма царю Ассирии",
     "en": "He gave the Temple treasures to the king of Assyria",
-    "de": "Er gab die Schätze des Tempels dem König von Aschur"
+    "de": "Er gab die Schätze des Tempels dem König von Aschur",
+    "uk": "Він віддав скарби Храму цареві Ассирії"
    }
   ],
   "e": {
    "ru": "Восемьдесят коэнов пытались его остановить, но сильный царь возгордился.",
    "en": "Eighty Kohanim tried to stop him, but the powerful king had grown proud.",
-   "de": "Achtzig Kohanim wollten ihn aufhalten, doch der mächtige König war stolz geworden."
+   "de": "Achtzig Kohanim wollten ihn aufhalten, doch der mächtige König war stolz geworden.",
+   "uk": "Вісімдесят коенів намагалися його зупинити, але сильний цар запишався."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "В каком городе царь Ахаз увидел жертвенник, который велел повторить в Йерушалаиме?",
    "en": "In which city did King Ahaz see the altar he had copied in Jerusalem?",
-   "de": "In welcher Stadt sah König Achas den Altar, den er in Jeruschalajim nachbauen ließ?"
+   "de": "In welcher Stadt sah König Achas den Altar, den er in Jeruschalajim nachbauen ließ?",
+   "uk": "У якому місті цар Ахаз побачив жертовник, який велів повторити в Єрушалаїмі?"
   },
   "o": [
    {
     "ru": "В Дамаске",
     "en": "In Damascus",
-    "de": "In Damaskus"
+    "de": "In Damaskus",
+    "uk": "У Дамаску"
    },
    {
     "ru": "В Ниневии",
     "en": "In Nineveh",
-    "de": "In Ninive"
+    "de": "In Ninive",
+    "uk": "У Ніневії"
    },
    {
     "ru": "В Вавилоне",
     "en": "In Babylon",
-    "de": "In Babylon"
+    "de": "In Babylon",
+    "uk": "У Вавилоні"
    },
    {
     "ru": "В Цоре",
     "en": "In Tyre",
-    "de": "In Zor"
+    "de": "In Zor",
+    "uk": "У Цорі"
    }
   ],
   "e": {
    "ru": "А сын Ахаза, праведный Хизкияґу, вернул народ к Торе.",
    "en": "But Ahaz’s son, righteous Hezekiah, brought the people back to the Torah.",
-   "de": "Doch Achas’ Sohn, der gerechte Chiskijahu, führte das Volk zur Tora zurück."
+   "de": "Doch Achas’ Sohn, der gerechte Chiskijahu, führte das Volk zur Tora zurück.",
+   "uk": "А син Ахаза, праведний Хізкіягу, повернув народ до Тори."
   }
  }
 ]

@@ -4,34 +4,40 @@
   "q": {
    "ru": "Как Йешаяґу назвал двух врагов, которых испугался царь Ахаз?",
    "en": "What did Isaiah call the two enemies who frightened King Ahaz?",
-   "de": "Wie nannte Jeschajahu die zwei Feinde, vor denen König Achas Angst hatte?"
+   "de": "Wie nannte Jeschajahu die zwei Feinde, vor denen König Achas Angst hatte?",
+   "uk": "Як Єшаягу назвав двох ворогів, яких злякався цар Ахаз?"
   },
   "o": [
    {
     "ru": "Дымящимися головнями",
     "en": "Smoking stubs of firewood",
-    "de": "Rauchende Holzstummel"
+    "de": "Rauchende Holzstummel",
+    "uk": "Димучими головешками"
    },
    {
     "ru": "Голодными волками",
     "en": "Hungry wolves",
-    "de": "Hungrige Wölfe"
+    "de": "Hungrige Wölfe",
+    "uk": "Голодними вовками"
    },
    {
     "ru": "Пересохшими реками",
     "en": "Dried-up rivers",
-    "de": "Ausgetrocknete Flüsse"
+    "de": "Ausgetrocknete Flüsse",
+    "uk": "Пересохлими ріками"
    },
    {
     "ru": "Сломанными стрелами",
     "en": "Broken arrows",
-    "de": "Zerbrochene Pfeile"
+    "de": "Zerbrochene Pfeile",
+    "uk": "Зламаними стрілами"
    }
   ],
   "e": {
    "ru": "Они уже не горят, а только дымят: Арам и северное царство были не так страшны.",
    "en": "They no longer burn, they only smoke: Aram and the northern kingdom were not so terrible.",
-   "de": "Sie brennen nicht mehr, sie rauchen nur noch: Aram und das Nordreich waren nicht so schrecklich."
+   "de": "Sie brennen nicht mehr, sie rauchen nur noch: Aram und das Nordreich waren nicht so schrecklich.",
+   "uk": "Вони вже не горять, а тільки димлять: Арам і північне царство були не такі страшні."
   }
  },
  {
@@ -39,34 +45,40 @@
   "q": {
    "ru": "Что значит имя Шеар-Яшув, которое носил сын Йешаяґу?",
    "en": "What does Shear-jashub, the name of Isaiah’s son, mean?",
-   "de": "Was bedeutet Schear-Jaschuw, der Name von Jeschajahus Sohn?"
+   "de": "Was bedeutet Schear-Jaschuw, der Name von Jeschajahus Sohn?",
+   "uk": "Що означає ім’я Шеар-Яшув, яке носив син Єшаягу?"
   },
   "o": [
    {
     "ru": "«Остаток вернётся»",
     "en": "“A remnant will return”",
-    "de": "„Ein Rest kehrt zurück“"
+    "de": "„Ein Rest kehrt zurück“",
+    "uk": "«Решта повернеться»"
    },
    {
     "ru": "«Город устоит»",
     "en": "“The city will stand”",
-    "de": "„Die Stadt bleibt stehen“"
+    "de": "„Die Stadt bleibt stehen“",
+    "uk": "«Місто встоїть»"
    },
    {
     "ru": "«Царь победит»",
     "en": "“The king will win”",
-    "de": "„Der König siegt“"
+    "de": "„Der König siegt“",
+    "uk": "«Цар переможе»"
    },
    {
     "ru": "«Дождь придёт»",
     "en": "“The rain will come”",
-    "de": "„Der Regen kommt“"
+    "de": "„Der Regen kommt“",
+    "uk": "«Дощ прийде»"
    }
   ],
   "e": {
    "ru": "Само имя мальчика было пророчеством надежды: народ не исчезнет.",
    "en": "The boy’s very name was a prophecy of hope: the people will not disappear.",
-   "de": "Schon der Name des Jungen war eine Prophezeiung der Hoffnung: Das Volk verschwindet nicht."
+   "de": "Schon der Name des Jungen war eine Prophezeiung der Hoffnung: Das Volk verschwindet nicht.",
+   "uk": "Саме ім’я хлопчика було пророцтвом надії: народ не зникне."
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "Почему царь Ахаз на самом деле не захотел просить знамение у Г-спода?",
    "en": "Why did King Ahaz really not want to ask the L-rd for a sign?",
-   "de": "Warum wollte König Achas in Wahrheit kein Zeichen vom Ewigen erbitten?"
+   "de": "Warum wollte König Achas in Wahrheit kein Zeichen vom Ewigen erbitten?",
+   "uk": "Чому цар Ахаз насправді не захотів просити знамення в Г-спода?"
   },
   "o": [
    {
     "ru": "Он уже решил положиться на Ассирию",
     "en": "He had already decided to rely on Assyria",
-    "de": "Er wollte sich schon auf Aschur verlassen"
+    "de": "Er wollte sich schon auf Aschur verlassen",
+    "uk": "Він уже вирішив покластися на Ассирію"
    },
    {
     "ru": "Он уже получил знамение во сне",
     "en": "He had already been given a sign in a dream",
-    "de": "Er hatte schon im Traum ein Zeichen bekommen"
+    "de": "Er hatte schon im Traum ein Zeichen bekommen",
+    "uk": "Він уже отримав знамення уві сні"
    },
    {
     "ru": "Он ждал, пока вернутся его разведчики",
     "en": "He was waiting for his scouts to come back",
-    "de": "Er wartete auf die Rückkehr seiner Kundschafter"
+    "de": "Er wartete auf die Rückkehr seiner Kundschafter",
+    "uk": "Він чекав, поки повернуться його розвідники"
    },
    {
     "ru": "Он хотел отдать царство своему сыну",
     "en": "He wanted to hand the kingdom over to his son",
-    "de": "Er wollte das Königreich seinem Sohn übergeben"
+    "de": "Er wollte das Königreich seinem Sohn übergeben",
+    "uk": "Він хотів віддати царство своєму синові"
    }
   ],
   "e": {
    "ru": "Вслух он сказал: «Не буду испытывать Г-спода», — но это была только отговорка.",
    "en": "Out loud he said, “I will not test the L-rd,” but that was only an excuse.",
-   "de": "Laut sagte er: „Ich will den Ewigen nicht auf die Probe stellen“, aber das war nur eine Ausrede."
+   "de": "Laut sagte er: „Ich will den Ewigen nicht auf die Probe stellen“, aber das war nur eine Ausrede.",
+   "uk": "Уголос він сказав: «Не випробовуватиму Г-спода», — але це була тільки відмовка."
   }
  },
  {
@@ -110,34 +128,40 @@
   "q": {
    "ru": "Что увидел «народ, ходящий во тьме», в пророчестве Йешаяґу?",
    "en": "What did “the people who walked in darkness” see in Isaiah’s prophecy?",
-   "de": "Was sah „das Volk, das im Dunkeln geht“, in Jeschajahus Prophezeiung?"
+   "de": "Was sah „das Volk, das im Dunkeln geht“, in Jeschajahus Prophezeiung?",
+   "uk": "Що побачив «народ, що ходить у темряві», у пророцтві Єшаягу?"
   },
   "o": [
    {
     "ru": "Великий свет",
     "en": "A great light",
-    "de": "Ein großes Licht"
+    "de": "Ein großes Licht",
+    "uk": "Велике світло"
    },
    {
     "ru": "Высокую гору",
     "en": "A high mountain",
-    "de": "Einen hohen Berg"
+    "de": "Einen hohen Berg",
+    "uk": "Високу гору"
    },
    {
     "ru": "Глубокую реку",
     "en": "A deep river",
-    "de": "Einen tiefen Fluss"
+    "de": "Einen tiefen Fluss",
+    "uk": "Глибоку ріку"
    },
    {
     "ru": "Открытые ворота",
     "en": "An open gate",
-    "de": "Ein offenes Tor"
+    "de": "Ein offenes Tor",
+    "uk": "Відчинені ворота"
    }
   ],
   "e": {
    "ru": "«Увидел», а не «увидит»: пророк так уверен, что говорит о будущем как о прошлом.",
    "en": "“Have seen,” not “will see”: the prophet is so sure that he speaks of the future as the past.",
-   "de": "„Hat gesehen“, nicht „wird sehen“: So sicher ist sich der Prophet, dass es kommt."
+   "de": "„Hat gesehen“, nicht „wird sehen“: So sicher ist sich der Prophet, dass es kommt.",
+   "uk": "«Побачив», а не «побачить»: пророк такий певен, що говорить про майбутнє як про минуле."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "С чем Йешаяґу сравнил Ассирию, которая гордилась своей силой?",
    "en": "What did Isaiah compare Assyria to when it was proud of its power?",
-   "de": "Womit verglich Jeschajahu Aschur, das auf seine Kraft stolz war?"
+   "de": "Womit verglich Jeschajahu Aschur, das auf seine Kraft stolz war?",
+   "uk": "З чим Єшаягу порівняв Ассирію, яка пишалася своєю силою?"
   },
   "o": [
    {
     "ru": "С топором в чужой руке",
     "en": "An ax in someone else’s hand",
-    "de": "Mit einer Axt in fremder Hand"
+    "de": "Mit einer Axt in fremder Hand",
+    "uk": "Із сокирою в чужій руці"
    },
    {
     "ru": "С деревом без корней",
     "en": "A tree without roots",
-    "de": "Mit einem Baum ohne Wurzeln"
+    "de": "Mit einem Baum ohne Wurzeln",
+    "uk": "З деревом без коренів"
    },
    {
     "ru": "С колодцем без воды",
     "en": "A well without water",
-    "de": "Mit einem Brunnen ohne Wasser"
+    "de": "Mit einem Brunnen ohne Wasser",
+    "uk": "З колодязем без води"
    },
    {
     "ru": "С домом без крыши",
     "en": "A house without a roof",
-    "de": "Mit einem Haus ohne Dach"
+    "de": "Mit einem Haus ohne Dach",
+    "uk": "З домом без даху"
    }
   ],
   "e": {
    "ru": "«Возвеличится ли топор над тем, кто рубит им?» Империя — только орудие Всевышнего.",
    "en": "“Will the ax boast over the one who chops with it?” An empire is only a tool of the Almighty.",
-   "de": "„Darf sich die Axt über den erheben, der mit ihr schlägt?“ Ein Reich ist nur ein Werkzeug."
+   "de": "„Darf sich die Axt über den erheben, der mit ihr schlägt?“ Ein Reich ist nur ein Werkzeug.",
+   "uk": "«Чи величатиметься сокира над тим, хто рубає нею?» Імперія — лише знаряддя Всевишнього."
   }
  }
 ]

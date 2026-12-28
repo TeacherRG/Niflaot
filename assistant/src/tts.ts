@@ -83,7 +83,7 @@ const MINUTE_TRIES = 3;
  * Ukrainian (owner, 05.12.2026: «озвучка Теґилим заговорила на украинском, хотя во всех настройках русский»). Hebrew is
  * left to the model, as before: its script cannot be taken for a neighbour's. See also `forVoice` (src/core/speech.ts).
  */
-const LANGUAGE: Record<string, string> = { ru: 'ru-RU', en: 'en-US', de: 'de-DE' };
+const LANGUAGE: Record<string, string> = { ru: 'ru-RU', en: 'en-US', de: 'de-DE', uk: 'uk-UA' };
 /**
  * 6: the key no longer names the model — a part recorded by any model of MODELS is kept (02.12.2026);
  * 7: the text alone, without the spoken instruction — the version-6 recordings begin with it, so they are recorded anew;
@@ -130,7 +130,7 @@ export async function ttsRoute(
 ): Promise<Response> {
   const page = path.match(/^\/(ru|en|de|he)\/page$/);
   if (page) return pageTexts(req, env, page[1], headers, mayGenerate);
-  const m = path.match(/^\/(ru|en|de|he)\/([a-z0-9-]{1,64})\/([0-9a-f]{16})\.(wav|mp3)$/);
+  const m = path.match(/^\/(ru|en|de|uk|he)\/([a-z0-9-]{1,64})\/([0-9a-f]{16})\.(wav|mp3)$/);
   if (!m) return new Response('Not found', { status: 404, headers });
   if (req.method !== 'GET') return new Response('Method not allowed', { status: 405, headers: { ...headers, Allow: 'GET' } });
   if (!env.GEMINI_API_KEY) return new Response('off', { status: 503, headers });

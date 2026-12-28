@@ -4,34 +4,40 @@
   "q": {
    "ru": "О ком, по словам Радака, поёт 69-я глава Теґилим: «Я погрузился в ил глубин»?",
    "en": "Whose voice does Radak hear in chapter 69 of Tehillim, “I have sunk into the mud of the deep”?",
-   "de": "Wessen Stimme hört Radak in Tehillim 69: „Ich bin im Schlamm der Tiefe versunken“?"
+   "de": "Wessen Stimme hört Radak in Tehillim 69: „Ich bin im Schlamm der Tiefe versunken“?",
+   "uk": "Про кого, за словами Радака, співає 69-та глава Тегілім: «Я загруз у мулі глибин»?"
   },
   "o": [
    {
     "ru": "О народе в изгнании",
     "en": "The voice of the people in exile",
-    "de": "Die Stimme des Volkes im Exil"
+    "de": "Die Stimme des Volkes im Exil",
+    "uk": "Про народ у вигнанні"
    },
    {
     "ru": "О моряках в бурю",
     "en": "The voice of sailors in a storm",
-    "de": "Die Stimme von Seeleuten im Sturm"
+    "de": "Die Stimme von Seeleuten im Sturm",
+    "uk": "Про моряків у бурю"
    },
    {
     "ru": "О рыбаках на Кинерете",
     "en": "The voice of fishermen on the Kinneret",
-    "de": "Die Stimme der Fischer am Kinneret"
+    "de": "Die Stimme der Fischer am Kinneret",
+    "uk": "Про рибалок на Кінереті"
    },
    {
     "ru": "О Ноахе в ковчеге",
     "en": "The voice of Noach in the ark",
-    "de": "Die Stimme von Noach in der Arche"
+    "de": "Die Stimme von Noach in der Arche",
+    "uk": "Про Ноаха в ковчезі"
    }
   ],
   "e": {
    "ru": "И каждый, кому очень плохо, может сказать эти слова о себе.",
    "en": "And anyone who is having a very hard time can say these words about himself.",
-   "de": "Und jeder, dem es sehr schlecht geht, kann diese Worte über sich selbst sagen."
+   "de": "Und jeder, dem es sehr schlecht geht, kann diese Worte über sich selbst sagen.",
+   "uk": "І кожен, кому дуже погано, може сказати ці слова про себе."
   }
  },
  {
@@ -39,34 +45,40 @@
   "q": {
    "ru": "Царь из притчи мидраша собрал овец и построил загон. О ком он не вспомнил?",
    "en": "The king in the Midrash’s parable gathered his sheep and rebuilt the pen. Whom did he not remember?",
-   "de": "Der König im Gleichnis des Midrasch sammelte die Schafe und baute den Pferch. An wen dachte er nicht?"
+   "de": "Der König im Gleichnis des Midrasch sammelte die Schafe und baute den Pferch. An wen dachte er nicht?",
+   "uk": "Цар із притчі мідраша зібрав овець і збудував кошару. Про кого він не згадав?"
   },
   "o": [
    {
     "ru": "О пастухе",
     "en": "The shepherd",
-    "de": "An den Hirten"
+    "de": "An den Hirten",
+    "uk": "Про пастуха"
    },
    {
     "ru": "О своём сыне",
     "en": "His son",
-    "de": "An seinen Sohn"
+    "de": "An seinen Sohn",
+    "uk": "Про свого сина"
    },
    {
     "ru": "О строителе",
     "en": "The builder",
-    "de": "An den Baumeister"
+    "de": "An den Baumeister",
+    "uk": "Про будівельника"
    },
    {
     "ru": "О стороже",
     "en": "The watchman",
-    "de": "An den Wächter"
+    "de": "An den Wächter",
+    "uk": "Про сторожа"
    }
   ],
   "e": {
    "ru": "Так и Давид в 70-й главе Теґилим тихо напоминает: «А я беден и нищ — Б-же, поспеши ко мне!»",
    "en": "So too David quietly reminds in Tehillim 70: “But I am poor and needy — G-d, hurry to me!”",
-   "de": "So erinnert auch David in Tehillim 70 leise an sich: „Ich aber bin arm und bedürftig – G-tt, eile zu mir!“"
+   "de": "So erinnert auch David in Tehillim 70 leise an sich: „Ich aber bin arm und bedürftig – G-tt, eile zu mir!“",
+   "uk": "Так і Давид у 70-й главі Тегілім тихо нагадує: «А я бідний і нужденний — Б-же, поспіши до мене!»"
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "Зачем, по словам мидраша, изгнанники несли из Йерушалаима в Вавилон камни своего города?",
    "en": "According to the Midrash, why did the exiles carry stones of Jerusalem to Babylon?",
-   "de": "Warum trugen die Verbannten laut Midrasch Steine aus Jeruschalajim nach Babylonien?"
+   "de": "Warum trugen die Verbannten laut Midrasch Steine aus Jeruschalajim nach Babylonien?",
+   "uk": "Навіщо, за словами мідраша, вигнанці несли з Єрушалаїма до Вавилону каміння свого міста?"
   },
   "o": [
    {
     "ru": "Чтобы построить из них дом молитвы",
     "en": "To build a house of prayer with them",
-    "de": "Um damit ein Haus des Gebets zu bauen"
+    "de": "Um damit ein Haus des Gebets zu bauen",
+    "uk": "Щоб збудувати з нього дім молитви"
    },
    {
     "ru": "Чтобы подарить их царю Вавилона",
     "en": "To give them to the king of Babylon",
-    "de": "Um sie dem König von Babylonien zu schenken"
+    "de": "Um sie dem König von Babylonien zu schenken",
+    "uk": "Щоб подарувати його цареві Вавилону"
    },
    {
     "ru": "Чтобы отмечать ими дорогу домой",
     "en": "To mark the way home with them",
-    "de": "Um damit den Weg nach Hause zu markieren"
+    "de": "Um damit den Weg nach Hause zu markieren",
+    "uk": "Щоб позначати ним дорогу додому"
    },
    {
     "ru": "Чтобы сложить из них стену от врагов",
     "en": "To build a wall against enemies",
-    "de": "Um damit eine Mauer gegen Feinde zu bauen"
+    "de": "Um damit eine Mauer gegen Feinde zu bauen",
+    "uk": "Щоб скласти з нього стіну від ворогів"
    }
   ],
   "e": {
    "ru": "В 102-й главе Теґилим сказано: «Твоим рабам милы его камни» — камни Циона.",
    "en": "Tehillim 102 says about Zion: “Your servants love her stones.”",
-   "de": "In Tehillim 102 heißt es über Zion: „Deine Diener lieben seine Steine.“"
+   "de": "In Tehillim 102 heißt es über Zion: „Deine Diener lieben seine Steine.“",
+   "uk": "У 102-й главі Тегілім сказано: «Твоїм рабам миле його каміння» — каміння Ціону."
   }
  },
  {
@@ -111,34 +129,40 @@
   "q": {
    "ru": "Как Радак объясняет слова Давида «А я — молитва» в 109-й главе Теґилим?",
    "en": "How does Radak explain David’s words “but I am prayer” in Tehillim 109?",
-   "de": "Wie erklärt Radak Davids Worte „Ich bin Gebet“ in Tehillim 109?"
+   "de": "Wie erklärt Radak Davids Worte „Ich bin Gebet“ in Tehillim 109?",
+   "uk": "Як Радак пояснює слова Давида «А я — молитва» у 109-й главі Тегілім?"
   },
   "o": [
    {
     "ru": "Враги — люди войны, а он — человек молитвы",
     "en": "His enemies are men of war, and he is a man of prayer",
-    "de": "Die Feinde sind Menschen des Krieges, er ist ein Mensch des Gebets"
+    "de": "Die Feinde sind Menschen des Krieges, er ist ein Mensch des Gebets",
+    "uk": "Вороги — люди війни, а він — людина молитви"
    },
    {
     "ru": "Он сложил больше песен, чем все певцы",
     "en": "He composed more songs than all the singers",
-    "de": "Er hat mehr Lieder gedichtet als alle Sänger"
+    "de": "Er hat mehr Lieder gedichtet als alle Sänger",
+    "uk": "Він склав більше пісень, ніж усі співці"
    },
    {
     "ru": "Он просит, чтобы его назначили коэном",
     "en": "He is asking to be made a Kohen",
-    "de": "Er bittet darum, Kohen zu werden"
+    "de": "Er bittet darum, Kohen zu werden",
+    "uk": "Він просить, щоб його призначили коеном"
    },
    {
     "ru": "Он молится только в дни праздников",
     "en": "He prays only on festivals",
-    "de": "Er betet nur an Feiertagen"
+    "de": "Er betet nur an Feiertagen",
+    "uk": "Він молиться тільки у святкові дні"
    }
   ],
   "e": {
    "ru": "Другого оружия против злых слов у него нет.",
    "en": "He has no other weapon against cruel words.",
-   "de": "Eine andere Waffe gegen böse Worte hat er nicht."
+   "de": "Eine andere Waffe gegen böse Worte hat er nicht.",
+   "uk": "Іншої зброї проти злих слів у нього немає."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "По словам рабби Пинхаса, чего ждёт ангел, которому поручены молитвы?",
    "en": "According to Rabbi Pinchas, what does the angel in charge of prayers wait for?",
-   "de": "Worauf wartet laut Rabbi Pinchas der Engel, dem die Gebete anvertraut sind?"
+   "de": "Worauf wartet laut Rabbi Pinchas der Engel, dem die Gebete anvertraut sind?",
+   "uk": "За словами рабі Пінхаса, на що чекає ангел, якому доручено молитви?"
   },
   "o": [
    {
     "ru": "Пока помолится последняя община Израиля",
     "en": "For the last congregation of Israel to pray",
-    "de": "Bis die letzte Gemeinde Israels gebetet hat"
+    "de": "Bis die letzte Gemeinde Israels gebetet hat",
+    "uk": "Поки помолиться остання громада Ізраїлю"
    },
    {
     "ru": "Пока взойдёт первая звезда",
     "en": "For the first star to come out",
-    "de": "Bis der erste Stern aufgeht"
+    "de": "Bis der erste Stern aufgeht",
+    "uk": "Поки зійде перша зірка"
    },
    {
     "ru": "Пока левиты начнут петь в Храме",
     "en": "For the Levites to start singing in the Temple",
-    "de": "Bis die Lewiten im Tempel zu singen beginnen"
+    "de": "Bis die Lewiten im Tempel zu singen beginnen",
+    "uk": "Поки левіти почнуть співати в Храмі"
    },
    {
     "ru": "Пока затрубят в шофар",
     "en": "For the shofar to be blown",
-    "de": "Bis der Schofar geblasen wird"
+    "de": "Bis der Schofar geblasen wird",
+    "uk": "Поки засурмлять у шофар"
    }
   ],
   "e": {
    "ru": "Из всех молитв он делает венец для Всевышнего.",
    "en": "He makes all the prayers into a crown for the Almighty.",
-   "de": "Aus allen Gebeten macht er eine Krone für den Allmächtigen."
+   "de": "Aus allen Gebeten macht er eine Krone für den Allmächtigen.",
+   "uk": "З усіх молитов він робить вінець для Всевишнього."
   }
  }
 ]

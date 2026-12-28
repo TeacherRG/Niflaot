@@ -4,34 +4,40 @@
   "q": {
    "ru": "Какой звук созовёт пропавших в Ашуре и Египте, по пророчеству Йешаяґу?",
    "en": "What sound will call home those lost in Assyria and Egypt, in Isaiah’s prophecy?",
-   "de": "Welcher Klang ruft nach Jeschajahus Prophezeiung die Verlorenen aus Aschur und Ägypten?"
+   "de": "Welcher Klang ruft nach Jeschajahus Prophezeiung die Verlorenen aus Aschur und Ägypten?",
+   "uk": "Який звук скличе загублених в Ашурі та Єгипті, за пророцтвом Єшаягу?"
   },
   "o": [
    {
     "ru": "Звук большого шофара",
     "en": "The sound of a great shofar",
-    "de": "Der Klang des großen Schofars"
+    "de": "Der Klang des großen Schofars",
+    "uk": "Звук великого шофара"
    },
    {
     "ru": "Звон медного колокола",
     "en": "The ringing of a copper bell",
-    "de": "Das Läuten einer Glocke aus Kupfer"
+    "de": "Das Läuten einer Glocke aus Kupfer",
+    "uk": "Дзвін мідного дзвона"
    },
    {
     "ru": "Песня царских певцов",
     "en": "The song of the king’s singers",
-    "de": "Das Lied der königlichen Sänger"
+    "de": "Das Lied der königlichen Sänger",
+    "uk": "Пісня царських співаків"
    },
    {
     "ru": "Стук военных барабанов",
     "en": "The beating of war drums",
-    "de": "Das Schlagen der Kriegstrommeln"
+    "de": "Das Schlagen der Kriegstrommeln",
+    "uk": "Гуркіт військових барабанів"
    }
   ],
   "e": {
    "ru": "Об этом мы просим каждый день: «Труби в большой шофар для свободы нашей».",
    "en": "We ask for it every day: “Sound the great shofar for our freedom.”",
-   "de": "Darum bitten wir jeden Tag: „Blase den großen Schofar zu unserer Freiheit.“"
+   "de": "Darum bitten wir jeden Tag: „Blase den großen Schofar zu unserer Freiheit.“",
+   "uk": "Про це ми просимо щодня: «Засурми у великий шофар на свободу нашу»."
   }
  },
  {
@@ -39,34 +45,40 @@
   "q": {
    "ru": "За что насмешники дразнили Йешаяґу словами «строчка на строчку»?",
    "en": "Why did the mockers tease Isaiah with the words “line upon line”?",
-   "de": "Warum verspotteten die Spötter Jeschajahu mit den Worten „Zeile auf Zeile“?"
+   "de": "Warum verspotteten die Spötter Jeschajahu mit den Worten „Zeile auf Zeile“?",
+   "uk": "За що насмішники дражнили Єшаягу словами «рядок на рядок»?"
   },
   "o": [
    {
     "ru": "За то, что он учит их, как малышей",
     "en": "Because he taught them as if they were babies",
-    "de": "Weil er sie wie Babys belehrte"
+    "de": "Weil er sie wie Babys belehrte",
+    "uk": "За те, що він учить їх, як малюків"
    },
    {
     "ru": "За то, что он говорит слишком тихо",
     "en": "Because he spoke too quietly",
-    "de": "Weil er zu leise sprach"
+    "de": "Weil er zu leise sprach",
+    "uk": "За те, що він говорить надто тихо"
    },
    {
     "ru": "За то, что он пишет с ошибками",
     "en": "Because he made mistakes in writing",
-    "de": "Weil er beim Schreiben Fehler machte"
+    "de": "Weil er beim Schreiben Fehler machte",
+    "uk": "За те, що він пише з помилками"
    },
    {
     "ru": "За то, что он плохо поёт в Храме",
     "en": "Because he sang badly in the Temple",
-    "de": "Weil er im Tempel schlecht sang"
+    "de": "Weil er im Tempel schlecht sang",
+    "uk": "За те, що він погано співає в Храмі"
    }
   ],
   "e": {
    "ru": "А ведь именно так и учатся: понемногу, но каждый день.",
    "en": "But that is exactly how people learn: a little at a time, but every day.",
-   "de": "Aber genau so lernt man: ein bisschen, dafür jeden Tag."
+   "de": "Aber genau so lernt man: ein bisschen, dafür jeden Tag.",
+   "uk": "А саме так і вчаться: потроху, але щодня."
   }
  },
  {
@@ -74,34 +86,40 @@
   "q": {
    "ru": "Какой город Йешаяґу назвал именем Ариэль?",
    "en": "Which city did Isaiah call by the name Ariel?",
-   "de": "Welche Stadt nannte Jeschajahu Ariel?"
+   "de": "Welche Stadt nannte Jeschajahu Ariel?",
+   "uk": "Яке місто Єшаягу назвав ім’ям Аріель?"
   },
   "o": [
    {
     "ru": "Йерушалаим",
     "en": "Jerusalem",
-    "de": "Jeruschalajim"
+    "de": "Jeruschalajim",
+    "uk": "Єрушалаїм"
    },
    {
     "ru": "Шомрон",
     "en": "Samaria",
-    "de": "Schomron"
+    "de": "Schomron",
+    "uk": "Шомрон"
    },
    {
     "ru": "Йерихо",
     "en": "Jericho",
-    "de": "Jericho"
+    "de": "Jericho",
+    "uk": "Єріхо"
    },
    {
     "ru": "Вавилон",
     "en": "Babylon",
-    "de": "Babylon"
+    "de": "Babylon",
+    "uk": "Вавилон"
    }
   ],
   "e": {
    "ru": "Имя значит «лев Б-жий» или «очаг жертвенника».",
    "en": "The name means “lion of G-d” or “hearth of the altar.”",
-   "de": "Der Name bedeutet „Löwe G-ttes“ oder „Feuerstelle des Altars“."
+   "de": "Der Name bedeutet „Löwe G-ttes“ oder „Feuerstelle des Altars“.",
+   "uk": "Ім’я означає «лев Б-жий» або «вогнище жертовника»."
   }
  },
  {
@@ -110,34 +128,40 @@
   "q": {
    "ru": "В чём Йешаяґу упрекает народ, который чтит Всевышнего «губами своими»?",
    "en": "What does Isaiah rebuke the people for, when they honor the Almighty “with their lips”?",
-   "de": "Was wirft Jeschajahu dem Volk vor, das den Allmächtigen „mit seinen Lippen“ ehrt?"
+   "de": "Was wirft Jeschajahu dem Volk vor, das den Allmächtigen „mit seinen Lippen“ ehrt?",
+   "uk": "За що Єшаягу докоряє народові, який шанує Всевишнього «губами своїми»?"
   },
   "o": [
    {
     "ru": "Сердце их далеко, и всё делается по привычке",
     "en": "Their heart is far away, and all is done by habit",
-    "de": "Das Herz ist weit weg, und alles ist nur Gewohnheit"
+    "de": "Das Herz ist weit weg, und alles ist nur Gewohnheit",
+    "uk": "Серце їхнє далеко, і все робиться за звичкою"
    },
    {
     "ru": "Они молятся слишком громко и мешают соседям",
     "en": "They pray too loudly and disturb the neighbors",
-    "de": "Sie beten zu laut und stören dabei die Nachbarn"
+    "de": "Sie beten zu laut und stören dabei die Nachbarn",
+    "uk": "Вони моляться надто голосно й заважають сусідам"
    },
    {
     "ru": "Они забыли слова молитв и придумали новые",
     "en": "They forgot the prayers and made up new ones",
-    "de": "Sie haben die Gebete vergessen und neue erfunden"
+    "de": "Sie haben die Gebete vergessen und neue erfunden",
+    "uk": "Вони забули слова молитов і вигадали нові"
    },
    {
     "ru": "Они молятся по ночам, а днём только спят",
     "en": "They pray at night and only sleep in the daytime",
-    "de": "Sie beten in der Nacht und schlafen nur am Tag"
+    "de": "Sie beten in der Nacht und schlafen nur am Tag",
+    "uk": "Вони моляться вночі, а вдень тільки сплять"
    }
   ],
   "e": {
    "ru": "Лечение простое: хотя бы один стих сказать медленно, понимая каждое слово.",
    "en": "The cure is simple: say at least one verse slowly, understanding every word.",
-   "de": "Die Medizin ist einfach: Sprich wenigstens einen Vers langsam und verstehe jedes Wort."
+   "de": "Die Medizin ist einfach: Sprich wenigstens einen Vers langsam und verstehe jedes Wort.",
+   "uk": "Ліки прості: хоча б один вірш вимовити повільно, розуміючи кожне слово."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Чему учит притча Йешаяґу о пахаре, который «не вечно молотит» зерно?",
    "en": "What does Isaiah’s parable teach about the farmer who does not thresh grain “forever”?",
-   "de": "Was lehrt Jeschajahus Gleichnis vom Bauern, der das Korn „nicht ewig“ drischt?"
+   "de": "Was lehrt Jeschajahus Gleichnis vom Bauern, der das Korn „nicht ewig“ drischt?",
+   "uk": "Чого вчить притча Єшаягу про орача, який «не вічно молотить» зерно?"
   },
   "o": [
    {
     "ru": "Трудности человека отмерены мудрой рукой",
     "en": "A person’s hardships are measured out by a wise hand",
-    "de": "Eine weise Hand misst die Schwierigkeiten ab"
+    "de": "Eine weise Hand misst die Schwierigkeiten ab",
+    "uk": "Труднощі людини відміряла мудра рука"
    },
    {
     "ru": "Богатый урожай бывает только раз в семь лет",
     "en": "A rich harvest comes only once in seven years",
-    "de": "Eine reiche Ernte gibt es nur alle sieben Jahre"
+    "de": "Eine reiche Ernte gibt es nur alle sieben Jahre",
+    "uk": "Багатий урожай буває лише раз на сім років"
    },
    {
     "ru": "В поле нужно работать только всем вместе",
     "en": "People should work in the field only all together",
-    "de": "Auf dem Feld soll man nur zusammen arbeiten"
+    "de": "Auf dem Feld soll man nur zusammen arbeiten",
+    "uk": "У полі треба працювати тільки всім разом"
    },
    {
     "ru": "Пахарю лучше оставить поле и жить в городе",
     "en": "A farmer had better leave his field and live in the city",
-    "de": "Ein Bauer zieht besser vom Feld in die Stadt"
+    "de": "Ein Bauer zieht besser vom Feld in die Stadt",
+    "uk": "Орачеві краще покинути поле й жити в місті"
    }
   ],
   "e": {
    "ru": "Пахарь молотит ровно столько, чтобы зерно отделилось, а не стало пылью.",
    "en": "The farmer threshes just enough for the grain to come free, and not turn into dust.",
-   "de": "Der Bauer drischt nur so viel, dass sich das Korn löst und nicht zu Staub wird."
+   "de": "Der Bauer drischt nur so viel, dass sich das Korn löst und nicht zu Staub wird.",
+   "uk": "Орач молотить рівно стільки, щоб зерно відділилося, а не стало порохом."
   }
  }
 ]

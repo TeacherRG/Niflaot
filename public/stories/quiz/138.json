@@ -4,34 +4,40 @@
   "q": {
    "ru": "В притче мидраша незнакомец назвался человеком из дома царя. Почему царь его отпустил?",
    "en": "In a parable of the Midrash, a stranger said he was from the king’s house. Why did the king let him go?",
-   "de": "In einem Gleichnis des Midrasch sagt ein Fremder, er sei aus dem Haus des Königs. Warum ließ der König ihn gehen?"
+   "de": "In einem Gleichnis des Midrasch sagt ein Fremder, er sei aus dem Haus des Königs. Warum ließ der König ihn gehen?",
+   "uk": "У притчі мідраша незнайомець назвався людиною із царського дому. Чому цар його відпустив?"
   },
   "o": [
    {
     "ru": "Тот понадеялся на царя",
     "en": "He had put his hope in the king",
-    "de": "Er hatte auf den König gehofft"
+    "de": "Er hatte auf den König gehofft",
+    "uk": "Той понадіявся на царя"
    },
    {
     "ru": "Царь узнал в нём племянника",
     "en": "The king saw that he was his nephew",
-    "de": "Der König erkannte in ihm seinen Neffen"
+    "de": "Der König erkannte in ihm seinen Neffen",
+    "uk": "Цар упізнав у ньому небожа"
    },
    {
     "ru": "За него заплатили выкуп",
     "en": "Someone paid a ransom for him",
-    "de": "Jemand zahlte Lösegeld für ihn"
+    "de": "Jemand zahlte Lösegeld für ihn",
+    "uk": "За нього заплатили викуп"
    },
    {
     "ru": "Он обещал служить в страже",
     "en": "He promised to serve in the guard",
-    "de": "Er versprach, in der Wache zu dienen"
+    "de": "Er versprach, in der Wache zu dienen",
+    "uk": "Він обіцяв служити у варті"
    }
   ],
   "e": {
    "ru": "Так и Давид говорит Всевышнему: «Б-г мой, на Тебя я полагаюсь».",
    "en": "In the same way David says to the Almighty: “My G-d, in You I trust.”",
-   "de": "So sagt auch David zum Allmächtigen: „Mein G-tt, auf Dich vertraue ich.“"
+   "de": "So sagt auch David zum Allmächtigen: „Mein G-tt, auf Dich vertraue ich.“",
+   "uk": "Так і Давид каже Всевишньому: «Б-же мій, на Тебе я покладаюся»."
   }
  },
  {
@@ -39,34 +45,40 @@
   "q": {
    "ru": "Что, по словам Раши, было написано на развилках дорог к городам-убежищам?",
    "en": "What, according to Rashi, was written at the forks in the road to the cities of refuge?",
-   "de": "Was stand nach Raschi dort geschrieben, wo sich die Wege zu den Zufluchtsstädten teilten?"
+   "de": "Was stand nach Raschi dort geschrieben, wo sich die Wege zu den Zufluchtsstädten teilten?",
+   "uk": "Що, за словами Раші, було написано на роздоріжжях, які вели до міст-притулків?"
   },
   "o": [
    {
     "ru": "Слово «Убежище»",
     "en": "The word “Refuge”",
-    "de": "Das Wort „Zuflucht“"
+    "de": "Das Wort „Zuflucht“",
+    "uk": "Слово «Притулок»"
    },
    {
     "ru": "Имена судей города",
     "en": "The names of the city’s judges",
-    "de": "Die Namen der Richter der Stadt"
+    "de": "Die Namen der Richter der Stadt",
+    "uk": "Імена суддів міста"
    },
    {
     "ru": "Число шагов до ворот",
     "en": "The number of steps to the gate",
-    "de": "Die Zahl der Schritte bis zum Tor"
+    "de": "Die Zahl der Schritte bis zum Tor",
+    "uk": "Кількість кроків до брами"
    },
    {
     "ru": "Имя царя этой земли",
     "en": "The name of the king of the land",
-    "de": "Der Name des Königs des Landes"
+    "de": "Der Name des Königs des Landes",
+    "uk": "Ім’я царя цієї землі"
    }
   ],
   "e": {
    "ru": "Указатели ставили, чтобы тот, кто бежал в город-убежище, не заблудился.",
    "en": "The signs were there so that someone running to a city of refuge wouldn’t get lost.",
-   "de": "Die Zeichen halfen dem, der in eine Zufluchtsstadt floh, sich nicht zu verlaufen."
+   "de": "Die Zeichen halfen dem, der in eine Zufluchtsstadt floh, sich nicht zu verlaufen.",
+   "uk": "Дороговкази ставили, щоб той, хто втікав до міста-притулку, не заблукав."
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "Чему учит притча мудрецов о двух коровах — послушной и упрямой — под одним ярмом?",
    "en": "What does our Sages’ parable of two cows — a willing one and a stubborn one — under one yoke teach?",
-   "de": "Was lehrt das Gleichnis unserer Weisen von zwei Kühen, einer willigen und einer störrischen, unter einem Joch?"
+   "de": "Was lehrt das Gleichnis unserer Weisen von zwei Kühen, einer willigen und einer störrischen, unter einem Joch?",
+   "uk": "Чого вчить притча мудреців про двох корів — слухняну і вперту — під одним ярмом?"
   },
   "o": [
    {
     "ru": "Доброе начало может повести за собой дурное",
     "en": "The good inclination can lead the evil one along",
-    "de": "Der gute Trieb kann den bösen mitziehen"
+    "de": "Der gute Trieb kann den bösen mitziehen",
+    "uk": "Добрий початок може повести за собою лихий"
    },
    {
     "ru": "Богатый должен делиться полем с бедным",
     "en": "The rich should share their field with the poor",
-    "de": "Der Reiche soll sein Feld mit dem Armen teilen"
+    "de": "Der Reiche soll sein Feld mit dem Armen teilen",
+    "uk": "Багатий мусить ділитися полем із бідним"
    },
    {
     "ru": "Ленивого работника надо отпустить домой",
     "en": "A lazy worker should be sent home",
-    "de": "Einen faulen Arbeiter schickt man nach Hause"
+    "de": "Einen faulen Arbeiter schickt man nach Hause",
+    "uk": "Ледачого робітника треба відпустити додому"
    },
    {
     "ru": "Пахать лучше в одиночку",
     "en": "It is better to plow alone",
-    "de": "Es ist besser, allein zu pflügen"
+    "de": "Es ist besser, allein zu pflügen",
+    "uk": "Орати краще самому"
    }
   ],
   "e": {
    "ru": "Поэтому Давид просит в главе 86 Теґилим: «Сделай моё сердце единым».",
    "en": "That’s why David asks in chapter 86 of Tehillim: “Make my heart one.”",
-   "de": "Darum bittet David in Tehillim 86: „Mach mein Herz eins.“"
+   "de": "Darum bittet David in Tehillim 86: „Mach mein Herz eins.“",
+   "uk": "Тому Давид просить у главі 86 Тегілім: «Зроби моє серце єдиним»."
   }
  },
  {
@@ -111,34 +129,40 @@
   "q": {
    "ru": "Что, по словам рабби Александри, бывает с усталой душой, которую человек вечером вверяет Всевышнему?",
    "en": "What, says Rabbi Alexandri, happens to the tired soul a person entrusts to the Almighty in the evening?",
-   "de": "Was geschieht nach Rabbi Alexandri mit der müden Seele, die ein Mensch abends dem Allmächtigen anvertraut?"
+   "de": "Was geschieht nach Rabbi Alexandri mit der müden Seele, die ein Mensch abends dem Allmächtigen anvertraut?",
+   "uk": "Що, за словами рабі Александрі, буває з утомленою душею, яку людина ввечері ввіряє Всевишньому?"
   },
   "o": [
    {
     "ru": "Утром она возвращается новой",
     "en": "In the morning it comes back new",
-    "de": "Am Morgen kommt sie neu zurück"
+    "de": "Am Morgen kommt sie neu zurück",
+    "uk": "Уранці вона повертається новою"
    },
    {
     "ru": "Она отдыхает только в Шабат",
     "en": "It rests only on Shabbat",
-    "de": "Sie ruht sich nur am Schabbat aus"
+    "de": "Sie ruht sich nur am Schabbat aus",
+    "uk": "Вона відпочиває лише в Шабат"
    },
    {
     "ru": "Она забывает всё, чему научилась",
     "en": "It forgets everything it has learned",
-    "de": "Sie vergisst alles, was sie gelernt hat"
+    "de": "Sie vergisst alles, was sie gelernt hat",
+    "uk": "Вона забуває все, чого навчилася"
    },
    {
     "ru": "Она становится ещё более усталой",
     "en": "It becomes even more tired",
-    "de": "Sie wird noch müder"
+    "de": "Sie wird noch müder",
+    "uk": "Вона стає ще більш утомленою"
    }
   ],
   "e": {
    "ru": "У людей наоборот: им отдают на хранение новое, а получают назад потёртое.",
    "en": "With people it’s the other way round: you give them something new to keep and get it back worn.",
-   "de": "Bei Menschen ist es umgekehrt: Man gibt ihnen Neues zum Aufbewahren und bekommt es abgenutzt zurück."
+   "de": "Bei Menschen ist es umgekehrt: Man gibt ihnen Neues zum Aufbewahren und bekommt es abgenutzt zurück.",
+   "uk": "У людей навпаки: їм віддають на зберігання нове, а отримують назад потерте."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "О ком просит Давид в последнем стихе главы 28 Теґилим?",
    "en": "For whom does David pray in the last verse of chapter 28 of Tehillim?",
-   "de": "Für wen bittet David im letzten Vers von Tehillim 28?"
+   "de": "Für wen bittet David im letzten Vers von Tehillim 28?",
+   "uk": "За кого просить Давид в останньому вірші глави 28 Тегілім?"
   },
   "o": [
    {
     "ru": "О своём народе",
     "en": "For his people",
-    "de": "Für sein Volk"
+    "de": "Für sein Volk",
+    "uk": "За свій народ"
    },
    {
     "ru": "О своих братьях",
     "en": "For his brothers",
-    "de": "Für seine Brüder"
+    "de": "Für seine Brüder",
+    "uk": "За своїх братів"
    },
    {
     "ru": "О царе Шауле",
     "en": "For King Saul",
-    "de": "Für König Schaul"
+    "de": "Für König Schaul",
+    "uk": "За царя Шауля"
    },
    {
     "ru": "О жителях Кеилы",
     "en": "For the people of Keilah",
-    "de": "Für die Einwohner von Ke’ila"
+    "de": "Für die Einwohner von Ke’ila",
+    "uk": "За мешканців Кеїли"
    }
   ],
   "e": {
    "ru": "«Спаси Свой народ и благослови Своё наследие, паси их и возвышай их вовеки».",
    "en": "“Save Your people and bless Your own; care for them like a shepherd and lift them up forever.”",
-   "de": "„Hilf Deinem Volk und segne Dein Erbe, weide sie und trage sie für immer.“"
+   "de": "„Hilf Deinem Volk und segne Dein Erbe, weide sie und trage sie für immer.“",
+   "uk": "«Врятуй Свій народ і благослови Свій спадок, паси їх і звеличуй їх навіки»."
   }
  }
 ]

@@ -4,34 +4,40 @@
   "q": {
    "ru": "Кто в притче Йотама согласился стать царём над деревьями?",
    "en": "Who agreed to be king over the trees in Jotham’s parable?",
-   "de": "Wer wollte in Jotams Gleichnis König über die Bäume werden?"
+   "de": "Wer wollte in Jotams Gleichnis König über die Bäume werden?",
+   "uk": "Хто в притчі Йотама погодився стати царем над деревами?"
   },
   "o": [
    {
     "ru": "Терновник",
     "en": "The thornbush",
-    "de": "Der Dornbusch"
+    "de": "Der Dornbusch",
+    "uk": "Терновик"
    },
    {
     "ru": "Маслина",
     "en": "The olive tree",
-    "de": "Der Olivenbaum"
+    "de": "Der Olivenbaum",
+    "uk": "Маслина"
    },
    {
     "ru": "Смоковница",
     "en": "The fig tree",
-    "de": "Der Feigenbaum"
+    "de": "Der Feigenbaum",
+    "uk": "Смоківниця"
    },
    {
     "ru": "Виноградная лоза",
     "en": "The grapevine",
-    "de": "Der Weinstock"
+    "de": "Der Weinstock",
+    "uk": "Виноградна лоза"
    }
   ],
   "e": {
    "ru": "Полезные деревья были заняты своими плодами, а за корону ухватилась сухая колючка.",
    "en": "The useful trees were busy with their fruit; it was a dry, prickly bush that grabbed the crown.",
-   "de": "Die nützlichen Bäume waren mit ihren Früchten beschäftigt. Nach der Krone griff das trockene Gestrüpp."
+   "de": "Die nützlichen Bäume waren mit ihren Früchten beschäftigt. Nach der Krone griff das trockene Gestrüpp.",
+   "uk": "Корисні дерева були зайняті своїми плодами, а за корону вхопилася суха колючка."
   }
  },
  {
@@ -40,34 +46,40 @@
   "q": {
    "ru": "Кого Йотам сравнил с терновником, рассказывая притчу жителям Шхема?",
    "en": "Whom did Jotham compare to the thornbush when he told his parable to the people of Shechem?",
-   "de": "Wen verglich Jotam mit dem Dornbusch, als er den Leuten von Schechem sein Gleichnis erzählte?"
+   "de": "Wen verglich Jotam mit dem Dornbusch, als er den Leuten von Schechem sein Gleichnis erzählte?",
+   "uk": "Кого Йотам порівняв із терновиком, розповідаючи притчу жителям Шхема?"
   },
   "o": [
    {
     "ru": "Своего брата Авимелеха",
     "en": "His brother Avimelech",
-    "de": "Seinen Bruder Awimelech"
+    "de": "Seinen Bruder Awimelech",
+    "uk": "Свого брата Авімелеха"
    },
    {
     "ru": "Своего отца Гидона",
     "en": "His father Gideon",
-    "de": "Seinen Vater Gidon"
+    "de": "Seinen Vater Gidon",
+    "uk": "Свого батька Ґідона"
    },
    {
     "ru": "Изгнанника Ифтаха",
     "en": "The outcast Jephthah",
-    "de": "Den verstoßenen Jiftach"
+    "de": "Den verstoßenen Jiftach",
+    "uk": "Вигнанця Їфтаха"
    },
    {
     "ru": "Силача Шимшона",
     "en": "Samson the strongman",
-    "de": "Den starken Schimschon"
+    "de": "Den starken Schimschon",
+    "uk": "Силача Шимшона"
    }
   ],
   "e": {
    "ru": "Авимелех захватил власть силой; через три года Шхем и сам он погибли в «огне терновника».",
    "en": "Avimelech seized power by force; three years later both Shechem and he himself perished in the “thornbush’s fire.”",
-   "de": "Awimelech nahm sich die Macht mit Gewalt. Drei Jahre später vernichtete das „Feuer des Dornbuschs“ Schechem und ihn selbst."
+   "de": "Awimelech nahm sich die Macht mit Gewalt. Drei Jahre später vernichtete das „Feuer des Dornbuschs“ Schechem und ihn selbst.",
+   "uk": "Авімелех захопив владу силою; за три роки Шхем і сам він загинули у «вогні терновика»."
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "Кто изгнал Ифтаха из отцовского дома?",
    "en": "Who drove Jephthah out of his father’s house?",
-   "de": "Wer jagte Jiftach aus dem Haus seines Vaters?"
+   "de": "Wer jagte Jiftach aus dem Haus seines Vaters?",
+   "uk": "Хто вигнав Їфтаха з батьківського дому?"
   },
   "o": [
    {
     "ru": "Его братья",
     "en": "His brothers",
-    "de": "Seine Brüder"
+    "de": "Seine Brüder",
+    "uk": "Його брати"
    },
    {
     "ru": "Аммонитяне",
     "en": "The Ammonites",
-    "de": "Die Ammoniter"
+    "de": "Die Ammoniter",
+    "uk": "Аммонітяни"
    },
    {
     "ru": "Люди Эфраима",
     "en": "The men of Ephraim",
-    "de": "Die Leute von Efrajim"
+    "de": "Die Leute von Efrajim",
+    "uk": "Люди Ефраїма"
    },
    {
     "ru": "Царь Моава",
     "en": "The king of Moab",
-    "de": "Der König von Moaw"
+    "de": "Der König von Moaw",
+    "uk": "Цар Моаву"
    }
   ],
   "e": {
    "ru": "Братья сказали: «Не будет тебе наследства», а потом именно Ифтах защитил Гилад от аммонитян.",
    "en": "His brothers said, “You will have no inheritance” — and later it was Jephthah who defended Gilead from the Ammonites.",
-   "de": "Die Brüder sagten: „Du bekommst kein Erbe!“ Doch später verteidigte gerade Jiftach Gilad gegen die Ammoniter."
+   "de": "Die Brüder sagten: „Du bekommst kein Erbe!“ Doch später verteidigte gerade Jiftach Gilad gegen die Ammoniter.",
+   "uk": "Брати сказали: «Не буде тобі спадку», а потім саме Їфтах захистив Ґілад від аммонітян."
   }
  },
  {
@@ -111,34 +129,40 @@
   "q": {
    "ru": "Почему, по словам мудрецов, никто не разрешил Ифтаха от его обета?",
    "en": "Why, according to our Sages, was Jephthah not released from his vow?",
-   "de": "Warum löste nach den Worten unserer Weisen niemand Jiftachs Gelübde auf?"
+   "de": "Warum löste nach den Worten unserer Weisen niemand Jiftachs Gelübde auf?",
+   "uk": "Чому, за словами мудреців, ніхто не звільнив Їфтаха від його обітниці?"
   },
   "o": [
    {
     "ru": "Ифтах и Пинхас не пошли друг к другу из гордости",
     "en": "Jephthah and Pinchas were too proud to go to each other",
-    "de": "Jiftach und Pinchas waren zu stolz, zueinander zu gehen"
+    "de": "Jiftach und Pinchas waren zu stolz, zueinander zu gehen",
+    "uk": "Їфтах і Пінхас не пішли один до одного через гордість"
    },
    {
     "ru": "Пинхас был в это время в плену у царя Аммона",
     "en": "Pinchas was at that time a prisoner of the king of Ammon",
-    "de": "Pinchas war damals beim König von Ammon gefangen"
+    "de": "Pinchas war damals beim König von Ammon gefangen",
+    "uk": "Пінхас був тоді в полоні в царя Аммону"
    },
    {
     "ru": "Ифтах скрыл свой обет от всего народа",
     "en": "Jephthah hid his vow from the whole nation",
-    "de": "Jiftach verheimlichte dem ganzen Volk sein Gelübde"
+    "de": "Jiftach verheimlichte dem ganzen Volk sein Gelübde",
+    "uk": "Їфтах приховав свою обітницю від усього народу"
    },
    {
     "ru": "Обет, данный перед битвой, разрешить нельзя",
     "en": "A vow made before a battle cannot be undone",
-    "de": "Ein Gelübde vor einer Schlacht darf man nicht auflösen"
+    "de": "Ein Gelübde vor einer Schlacht darf man nicht auflösen",
+    "uk": "Від обітниці, даної перед битвою, звільнити не можна"
    }
   ],
   "e": {
    "ru": "Вождь ждал первосвященника, первосвященник — вождя, а время ушло.",
    "en": "The leader waited for the High Priest, the High Priest waited for the leader, and time was lost.",
-   "de": "Der Anführer wartete auf den Hohepriester, der Hohepriester auf den Anführer – und die Zeit verging."
+   "de": "Der Anführer wartete auf den Hohepriester, der Hohepriester auf den Anführer – und die Zeit verging.",
+   "uk": "Вождь чекав на великого коена, великий коен — на вождя, а час минув."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "По какому слову воины Гилада узнавали эфраимлян у переправ Ярдена?",
    "en": "By what word did the men of Gilead recognize the men of Ephraim at the crossings of the Jordan?",
-   "de": "An welchem Wort erkannten die Leute von Gilad die Efrajimiter an den Furten des Jarden?"
+   "de": "An welchem Wort erkannten die Leute von Gilad die Efrajimiter an den Furten des Jarden?",
+   "uk": "За яким словом воїни Ґіладу впізнавали ефраїмлян біля переправ Ярдену?"
   },
   "o": [
    {
     "ru": "«Шибболет»",
     "en": "“Shibboleth”",
-    "de": "„Schibbolet“"
+    "de": "„Schibbolet“",
+    "uk": "«Шіболет»"
    },
    {
     "ru": "«Шалом»",
     "en": "“Shalom”",
-    "de": "„Schalom“"
+    "de": "„Schalom“",
+    "uk": "«Шалом»"
    },
    {
     "ru": "«Шофар»",
     "en": "“Shofar”",
-    "de": "„Schofar“"
+    "de": "„Schofar“",
+    "uk": "«Шофар»"
    },
    {
     "ru": "«Шабат»",
     "en": "“Shabbat”",
-    "de": "„Schabbat“"
+    "de": "„Schabbat“",
+    "uk": "«Шабат»"
    }
   ],
   "e": {
    "ru": "«Шибболет» — это «колос». Эфраимляне выговаривали «сибболет» и так выдавали себя.",
    "en": "“Shibboleth” means an ear of grain. The men of Ephraim said “sibboleth” and gave themselves away.",
-   "de": "„Schibbolet“ heißt „Ähre“. Die Efrajimiter sagten „Sibbolet“ und verrieten sich damit."
+   "de": "„Schibbolet“ heißt „Ähre“. Die Efrajimiter sagten „Sibbolet“ und verrieten sich damit.",
+   "uk": "«Шіболет» — це «колос». Ефраїмляни вимовляли «сіболет» і так виказували себе."
   }
  }
 ]

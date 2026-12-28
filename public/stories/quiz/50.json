@@ -4,34 +4,40 @@
   "q": {
    "ru": "Где помазали на царство Йеґу?",
    "en": "Where was Jehu anointed king?",
-   "de": "Wo wurde Jehu zum König gesalbt?"
+   "de": "Wo wurde Jehu zum König gesalbt?",
+   "uk": "Де помазали на царство Єгу?"
   },
   "o": [
    {
     "ru": "В военном лагере в Рамот-Гиладе",
     "en": "In the army camp at Ramoth-gilead",
-    "de": "Im Feldlager in Ramot-Gilad"
+    "de": "Im Feldlager in Ramot-Gilad",
+    "uk": "У військовому таборі в Рамот-Ґіладі"
    },
    {
     "ru": "В Храме в Йерушалаиме",
     "en": "In the Holy Temple in Jerusalem",
-    "de": "Im Tempel in Jeruschalajim"
+    "de": "Im Tempel in Jeruschalajim",
+    "uk": "У Храмі в Єрушалаїмі"
    },
    {
     "ru": "В царском дворце в Шомроне",
     "en": "In the royal palace in Samaria",
-    "de": "Im Königspalast in Schomron"
+    "de": "Im Königspalast in Schomron",
+    "uk": "У царському палаці в Шомроні"
    },
    {
     "ru": "У источника Гихон",
     "en": "At the Gihon spring",
-    "de": "An der Quelle Gichon"
+    "de": "An der Quelle Gichon",
+    "uk": "Біля джерела Ґіхон"
    }
   ],
   "e": {
    "ru": "Помазал его ученик пророка Элиши — и сразу убежал, как ему велели.",
    "en": "A student of the prophet Elisha anointed him, and then ran off at once, as he had been told.",
-   "de": "Ein Schüler des Propheten Elischa salbte ihn und lief sofort weg, wie es ihm aufgetragen war."
+   "de": "Ein Schüler des Propheten Elischa salbte ihn und lief sofort weg, wie es ihm aufgetragen war.",
+   "uk": "Помазав його учень пророка Еліши — і одразу втік, як йому веліли."
   }
  },
  {
@@ -39,34 +45,40 @@
   "q": {
    "ru": "Что военачальники постелили на ступенях под новым царём Йеґу?",
    "en": "What did the officers spread on the steps under the new king, Jehu?",
-   "de": "Was breiteten die Heerführer auf den Stufen unter dem neuen König Jehu aus?"
+   "de": "Was breiteten die Heerführer auf den Stufen unter dem neuen König Jehu aus?",
+   "uk": "Що воєначальники постелили на сходах під новим царем Єгу?"
   },
   "o": [
    {
     "ru": "Свои плащи",
     "en": "Their cloaks",
-    "de": "Ihre Mäntel"
+    "de": "Ihre Mäntel",
+    "uk": "Свої плащі"
    },
    {
     "ru": "Пальмовые ветви",
     "en": "Palm branches",
-    "de": "Palmzweige"
+    "de": "Palmzweige",
+    "uk": "Пальмове гілля"
    },
    {
     "ru": "Ковры из дворца",
     "en": "Carpets from the palace",
-    "de": "Teppiche aus dem Palast"
+    "de": "Teppiche aus dem Palast",
+    "uk": "Килими з палацу"
    },
    {
     "ru": "Львиные шкуры",
     "en": "Lion skins",
-    "de": "Löwenfelle"
+    "de": "Löwenfelle",
+    "uk": "Лев’ячі шкури"
    }
   ],
   "e": {
    "ru": "Они затрубили в шофар и закричали: «Воцарился Йеґу!»",
    "en": "They blew the shofar and shouted, “Jehu is king!”",
-   "de": "Sie bliesen den Schofar und riefen: „Jehu ist König!“"
+   "de": "Sie bliesen den Schofar und riefen: „Jehu ist König!“",
+   "uk": "Вони засурмили в шофар і закричали: «Воцарився Єгу!»"
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "Чем было памятно место, где Йеґу встретил царя Йорама, сына Ахава?",
    "en": "Why was the place where Jehu met King Joram, Ahab’s son, so memorable?",
-   "de": "Wofür war der Ort bekannt, an dem Jehu auf König Joram traf, den Sohn Achaws?"
+   "de": "Wofür war der Ort bekannt, an dem Jehu auf König Joram traf, den Sohn Achaws?",
+   "uk": "Чим було пам’ятне місце, де Єгу зустрів царя Йорама, сина Ахава?"
   },
   "o": [
    {
     "ru": "Это была земля Навота",
     "en": "It was Naboth’s land",
-    "de": "Es war das Land von Nawot"
+    "de": "Es war das Land von Nawot",
+    "uk": "Це була земля Навота"
    },
    {
     "ru": "Там Элияґу был взят на небо",
     "en": "Elijah had been taken up to heaven there",
-    "de": "Dort wurde Elijahu in den Himmel aufgenommen"
+    "de": "Dort wurde Elijahu in den Himmel aufgenommen",
+    "uk": "Там Еліягу був узятий на небо"
    },
    {
     "ru": "Там исцелился Нааман",
     "en": "Naaman had been healed there",
-    "de": "Dort wurde Naaman geheilt"
+    "de": "Dort wurde Naaman geheilt",
+    "uk": "Там зцілився Нааман"
    },
    {
     "ru": "Там стоял золотой телец",
     "en": "A golden calf stood there",
-    "de": "Dort stand ein goldenes Kalb"
+    "de": "Dort stand ein goldenes Kalb",
+    "uk": "Там стояв золотий телець"
    }
   ],
   "e": {
    "ru": "Слово, сказанное здесь Элияґу Ахаву, сбылось на том же самом месте.",
    "en": "What Elijah had told Ahab there came true on the very same spot.",
-   "de": "Was Elijahu hier zu Achaw gesagt hatte, erfüllte sich genau an diesem Ort."
+   "de": "Was Elijahu hier zu Achaw gesagt hatte, erfüllte sich genau an diesem Ort.",
+   "uk": "Слово, яке Еліягу сказав тут Ахавові, збулося на тому самому місці."
   }
  },
  {
@@ -110,34 +128,40 @@
   "q": {
    "ru": "Что сделал царь Йеґу с храмом Баала?",
    "en": "What did King Jehu do with the temple of Baal?",
-   "de": "Was tat König Jehu mit dem Tempel des Baal?"
+   "de": "Was tat König Jehu mit dem Tempel des Baal?",
+   "uk": "Що зробив цар Єгу з храмом Баала?"
   },
   "o": [
    {
     "ru": "Разрушил его и сжёг истуканов",
     "en": "He tore it down and burned the idols",
-    "de": "Er riss ihn nieder und verbrannte die Götzenbilder"
+    "de": "Er riss ihn nieder und verbrannte die Götzenbilder",
+    "uk": "Зруйнував його й спалив ідолів"
    },
    {
     "ru": "Перенёс его в Дамаск",
     "en": "He moved it to Damascus",
-    "de": "Er verlegte ihn nach Damaskus"
+    "de": "Er verlegte ihn nach Damaskus",
+    "uk": "Переніс його до Дамаска"
    },
    {
     "ru": "Превратил его в свой дворец",
     "en": "He turned it into his palace",
-    "de": "Er machte ihn zu seinem Palast"
+    "de": "Er machte ihn zu seinem Palast",
+    "uk": "Перетворив його на свій палац"
    },
    {
     "ru": "Закрыл его только на один год",
     "en": "He closed it for just one year",
-    "de": "Er schloss ihn nur für ein Jahr"
+    "de": "Er schloss ihn nur für ein Jahr",
+    "uk": "Зачинив його лише на один рік"
    }
   ],
   "e": {
    "ru": "«И истребил Йеґу Баала из Израиля», — говорит книга Млахим.",
    "en": "“And Jehu wiped out Baal from Israel,” says the Book of Kings.",
-   "de": "„So tilgte Jehu den Baal aus Israel“, sagt das Buch Melachim."
+   "de": "„So tilgte Jehu den Baal aus Israel“, sagt das Buch Melachim.",
+   "uk": "«І винищив Єгу Баала з Ізраїлю», — каже книга Млахім."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Чего недостало царю Йеґу, чтобы летопись поставила ему высшую оценку?",
    "en": "What kept the chronicle from giving King Jehu the highest grade?",
-   "de": "Warum gibt die Chronik König Jehu nicht die beste Note?"
+   "de": "Warum gibt die Chronik König Jehu nicht die beste Note?",
+   "uk": "Чого забракло цареві Єгу, щоб літопис поставив йому найвищу оцінку?"
   },
   "o": [
    {
     "ru": "Он оставил золотых тельцов в Бейт-Эле и Дане",
     "en": "He left the golden calves standing in Bethel and Dan",
-    "de": "Er ließ die goldenen Kälber in Bet-El und Dan stehen"
+    "de": "Er ließ die goldenen Kälber in Bet-El und Dan stehen",
+    "uk": "Він залишив золотих тельців у Бейт-Елі та Дані"
    },
    {
     "ru": "Он побоялся выступить против царицы Изевель",
     "en": "He was afraid to act against Queen Jezebel",
-    "de": "Er hatte Angst, gegen Königin Isewel vorzugehen"
+    "de": "Er hatte Angst, gegen Königin Isewel vorzugehen",
+    "uk": "Він побоявся виступити проти цариці Ізевелі"
    },
    {
     "ru": "Он отдал престол обратно дому Ахава",
     "en": "He gave the throne back to the house of Ahab",
-    "de": "Er gab den Thron an das Haus Achaws zurück"
+    "de": "Er gab den Thron an das Haus Achaws zurück",
+    "uk": "Він віддав престол назад дому Ахава"
    },
    {
     "ru": "Он прогнал от себя праведного Йеґонадава",
     "en": "He sent righteous Jehonadab away",
-    "de": "Er jagte den gerechten Jehonadaw fort"
+    "de": "Er jagte den gerechten Jehonadaw fort",
+    "uk": "Він прогнав від себе праведного Єгонадава"
    }
   ],
   "e": {
    "ru": "Чужого идола он истребил, а своих, удобных, не тронул.",
    "en": "He wiped out other people’s idol but didn’t touch his own convenient ones.",
-   "de": "Den fremden Götzen vernichtete er, die eigenen, bequemen rührte er nicht an."
+   "de": "Den fremden Götzen vernichtete er, die eigenen, bequemen rührte er nicht an.",
+   "uk": "Чужого ідола він винищив, а своїх, зручних, не зачепив."
   }
  }
 ]

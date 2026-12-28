@@ -4,34 +4,40 @@
   "q": {
    "ru": "В какой город Всевышний послал пророка Йону?",
    "en": "To which city did the Almighty send the prophet Jonah?",
-   "de": "In welche Stadt schickte der Allmächtige den Propheten Jona?"
+   "de": "In welche Stadt schickte der Allmächtige den Propheten Jona?",
+   "uk": "До якого міста Всевишній послав пророка Йону?"
   },
   "o": [
    {
     "ru": "В Ниневию",
     "en": "Nineveh",
-    "de": "Nach Ninive"
+    "de": "Nach Ninive",
+    "uk": "До Ніневії"
    },
    {
     "ru": "В Таршиш",
     "en": "Tarshish",
-    "de": "Nach Tarschisch"
+    "de": "Nach Tarschisch",
+    "uk": "До Таршиша"
    },
    {
     "ru": "В Дамаск",
     "en": "Damascus",
-    "de": "Nach Damaskus"
+    "de": "Nach Damaskus",
+    "uk": "До Дамаска"
    },
    {
     "ru": "В Вавилон",
     "en": "Babylon",
-    "de": "Nach Babylon"
+    "de": "Nach Babylon",
+    "uk": "До Вавилона"
    }
   ],
   "e": {
    "ru": "А Йона сел в Яфо на корабль и поплыл в другую сторону — в Таршиш.",
    "en": "But Jonah boarded a ship in Jaffa and sailed the other way — to Tarshish.",
-   "de": "Doch Jona stieg in Jafo auf ein Schiff und fuhr in die andere Richtung – nach Tarschisch."
+   "de": "Doch Jona stieg in Jafo auf ein Schiff und fuhr in die andere Richtung – nach Tarschisch.",
+   "uk": "А Йона сів у Яфо на корабель і поплив в інший бік — до Таршиша."
   }
  },
  {
@@ -40,34 +46,40 @@
   "q": {
    "ru": "Почему Йона не хотел идти в Ниневию, по словам мудрецов?",
    "en": "Why didn’t Jonah want to go to Nineveh, according to our Sages?",
-   "de": "Warum wollte Jona nicht nach Ninive gehen, wie unsere Weisen erklären?"
+   "de": "Warum wollte Jona nicht nach Ninive gehen, wie unsere Weisen erklären?",
+   "uk": "Чому Йона не хотів іти в Ніневію, за словами мудреців?"
   },
   "o": [
    {
     "ru": "Он знал, что город раскается и будет прощён",
     "en": "He knew the city would repent and be forgiven",
-    "de": "Er wusste, dass die Stadt umkehrt und Verzeihung findet"
+    "de": "Er wusste, dass die Stadt umkehrt und Verzeihung findet",
+    "uk": "Він знав, що місто розкається і буде прощене"
    },
    {
     "ru": "Он боялся, что не найдёт туда дорогу",
     "en": "He was afraid he would not find the way there",
-    "de": "Er fürchtete, den Weg dorthin nicht zu finden"
+    "de": "Er fürchtete, den Weg dorthin nicht zu finden",
+    "uk": "Він боявся, що не знайде туди дороги"
    },
    {
     "ru": "Он обещал капитану помочь на корабле",
     "en": "He had promised the captain to help on the ship",
-    "de": "Er hatte dem Kapitän Hilfe auf dem Schiff versprochen"
+    "de": "Er hatte dem Kapitän Hilfe auf dem Schiff versprochen",
+    "uk": "Він обіцяв капітанові допомогти на кораблі"
    },
    {
     "ru": "Он ждал, пока туда пойдёт другой пророк",
     "en": "He was waiting for another prophet to go there",
-    "de": "Er wartete darauf, dass ein anderer Prophet hingeht"
+    "de": "Er wartete darauf, dass ein anderer Prophet hingeht",
+    "uk": "Він чекав, доки туди піде інший пророк"
    }
   ],
   "e": {
    "ru": "Ниневия была будущим врагом Израиля, а Израиль своих пророков не слушал.",
    "en": "Nineveh was Israel’s future enemy — and Israel did not listen to its own prophets.",
-   "de": "Ninive war der künftige Feind Israels – und Israel hörte nicht auf seine eigenen Propheten."
+   "de": "Ninive war der künftige Feind Israels – und Israel hörte nicht auf seine eigenen Propheten.",
+   "uk": "Ніневія була майбутнім ворогом Ізраїлю, а Ізраїль своїх пророків не слухав."
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "Что предложил Йона морякам, чтобы утихла буря?",
    "en": "What did Jonah tell the sailors to do so that the storm would calm down?",
-   "de": "Was sollten die Seeleute nach Jonas Worten tun, damit der Sturm sich legt?"
+   "de": "Was sollten die Seeleute nach Jonas Worten tun, damit der Sturm sich legt?",
+   "uk": "Що запропонував Йона морякам, щоб ущухла буря?"
   },
   "o": [
    {
     "ru": "Бросить его в море",
     "en": "Throw him into the sea",
-    "de": "Ihn ins Meer werfen"
+    "de": "Ihn ins Meer werfen",
+    "uk": "Кинути його в море"
    },
    {
     "ru": "Повернуть обратно в Яфо",
     "en": "Turn back to Jaffa",
-    "de": "Nach Jafo umkehren"
+    "de": "Nach Jafo umkehren",
+    "uk": "Повернути назад до Яфо"
    },
    {
     "ru": "Спустить все паруса",
     "en": "Lower all the sails",
-    "de": "Alle Segel einholen"
+    "de": "Alle Segel einholen",
+    "uk": "Спустити всі вітрила"
    },
    {
     "ru": "Грести к ближнему острову",
     "en": "Row to the nearest island",
-    "de": "Zur nächsten Insel rudern"
+    "de": "Zur nächsten Insel rudern",
+    "uk": "Гребти до найближчого острова"
    }
   ],
   "e": {
    "ru": "Моряки долго гребли к берегу, чтобы спасти Йону, и лишь потом опустили его в море.",
    "en": "The sailors first rowed hard toward shore to save Jonah, and only then lowered him into the sea.",
-   "de": "Die Seeleute ruderten erst lange zum Ufer, um Jona zu retten, und ließen ihn dann ins Meer hinab."
+   "de": "Die Seeleute ruderten erst lange zum Ufer, um Jona zu retten, und ließen ihn dann ins Meer hinab.",
+   "uk": "Моряки довго гребли до берега, щоб урятувати Йону, і лише потім опустили його в море."
   }
  },
  {
@@ -110,34 +128,40 @@
   "q": {
    "ru": "Через сколько дней должна была перевернуться Ниневия, как провозгласил Йона?",
    "en": "In how many days was Nineveh to be overturned, as Jonah called out?",
-   "de": "Nach wie vielen Tagen sollte Ninive umgestürzt werden, wie Jona ausrief?"
+   "de": "Nach wie vielen Tagen sollte Ninive umgestürzt werden, wie Jona ausrief?",
+   "uk": "Через скільки днів мала перевернутися Ніневія, як виголосив Йона?"
   },
   "o": [
    {
     "ru": "Через сорок",
     "en": "Forty",
-    "de": "Nach vierzig"
+    "de": "Nach vierzig",
+    "uk": "Через сорок"
    },
    {
     "ru": "Через семь",
     "en": "Seven",
-    "de": "Nach sieben"
+    "de": "Nach sieben",
+    "uk": "Через сім"
    },
    {
     "ru": "Через двенадцать",
     "en": "Twelve",
-    "de": "Nach zwölf"
+    "de": "Nach zwölf",
+    "uk": "Через дванадцять"
    },
    {
     "ru": "Через сто",
     "en": "One hundred",
-    "de": "Nach hundert"
+    "de": "Nach hundert",
+    "uk": "Через сто"
    }
   ],
   "e": {
    "ru": "Жители успели исправиться, и бедствие не пришло.",
    "en": "The people changed their ways in time, and the disaster did not come.",
-   "de": "Die Bewohner kehrten rechtzeitig um, und das Unglück kam nicht."
+   "de": "Die Bewohner kehrten rechtzeitig um, und das Unglück kam nicht.",
+   "uk": "Жителі встигли виправитися, і лихо не прийшло."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Чему научил Всевышний Йону, когда засох кикайон, дававший ему тень?",
    "en": "What did the Almighty teach Jonah when the kikayon that gave him shade withered?",
-   "de": "Was lehrte der Allmächtige Jona, als der Kikajon verdorrte, der ihm Schatten gab?"
+   "de": "Was lehrte der Allmächtige Jona, als der Kikajon verdorrte, der ihm Schatten gab?",
+   "uk": "Чого навчив Всевишній Йону, коли всох кікайон, що давав йому тінь?"
   },
   "o": [
    {
     "ru": "Что Он жалеет жителей Ниневии",
     "en": "That He cares about the people of Nineveh",
-    "de": "Dass Ihm die Menschen von Ninive leidtun"
+    "de": "Dass Ihm die Menschen von Ninive leidtun",
+    "uk": "Що Він жаліє жителів Ніневії"
    },
    {
     "ru": "Что пророку лучше жить одному",
     "en": "That a prophet is better off living alone",
-    "de": "Dass ein Prophet besser allein lebt"
+    "de": "Dass ein Prophet besser allein lebt",
+    "uk": "Що пророкові краще жити самому"
    },
    {
     "ru": "Что Ниневия скоро станет пустыней",
     "en": "That Nineveh would soon become a desert",
-    "de": "Dass Ninive bald zur Wüste wird"
+    "de": "Dass Ninive bald zur Wüste wird",
+    "uk": "Що Ніневія скоро стане пустелею"
    },
    {
     "ru": "Что пора плыть дальше, в Таршиш",
     "en": "That it was time to sail on to Tarshish",
-    "de": "Dass es Zeit ist, nach Tarschisch weiterzufahren"
+    "de": "Dass es Zeit ist, nach Tarschisch weiterzufahren",
+    "uk": "Що час пливти далі, до Таршиша"
    }
   ],
   "e": {
    "ru": "Йоне было жаль растения, а в Ниневии жили больше ста двадцати тысяч человек.",
    "en": "Jonah was sorry for a plant — and in Nineveh lived more than a hundred and twenty thousand people.",
-   "de": "Jona tat eine Pflanze leid – und in Ninive lebten mehr als hundertzwanzigtausend Menschen."
+   "de": "Jona tat eine Pflanze leid – und in Ninive lebten mehr als hundertzwanzigtausend Menschen.",
+   "uk": "Йоні було шкода рослини, а в Ніневії жило понад сто двадцять тисяч людей."
   }
  }
 ]

@@ -4,34 +4,40 @@
   "q": {
    "ru": "Во что люди перекуют мечи, по пророчеству Михи?",
    "en": "What will people beat their swords into, according to Micah’s prophecy?",
-   "de": "Wozu werden die Menschen ihre Schwerter schmieden, wie Micha prophezeit?"
+   "de": "Wozu werden die Menschen ihre Schwerter schmieden, wie Micha prophezeit?",
+   "uk": "На що люди перекують мечі, за пророцтвом Міхи?"
   },
   "o": [
    {
     "ru": "В плуги",
     "en": "Plows",
-    "de": "Zu Pflügen"
+    "de": "Zu Pflügen",
+    "uk": "На плуги"
    },
    {
     "ru": "В короны",
     "en": "Crowns",
-    "de": "Zu Kronen"
+    "de": "Zu Kronen",
+    "uk": "На корони"
    },
    {
     "ru": "В цепи",
     "en": "Chains",
-    "de": "Zu Ketten"
+    "de": "Zu Ketten",
+    "uk": "На ланцюги"
    },
    {
     "ru": "В щиты",
     "en": "Shields",
-    "de": "Zu Schilden"
+    "de": "Zu Schilden",
+    "uk": "На щити"
    }
   ],
   "e": {
    "ru": "То же обещал Йешаяґу. А Миха добавил: каждый будет спокойно сидеть под своим виноградником.",
    "en": "Isaiah promised the same. And Micah added: each man will sit in peace under his own grapevine.",
-   "de": "Dasselbe versprach Jeschajahu. Und Micha fügte hinzu: Jeder wird ruhig unter seinem Weinstock sitzen."
+   "de": "Dasselbe versprach Jeschajahu. Und Micha fügte hinzu: Jeder wird ruhig unter seinem Weinstock sitzen.",
+   "uk": "Те саме обіцяв Єшаягу. А Міха додав: кожен спокійно сидітиме під своїм виноградником."
   }
  },
  {
@@ -40,34 +46,40 @@
   "q": {
    "ru": "Почему Нахум возвестил падение Ниневии, хотя она покаялась при Йоне?",
    "en": "Why did Nahum announce the fall of Nineveh, although it had repented in Jonah’s time?",
-   "de": "Warum verkündete Nachum den Fall von Ninive, obwohl die Stadt bei Jona umgekehrt war?"
+   "de": "Warum verkündete Nachum den Fall von Ninive, obwohl die Stadt bei Jona umgekehrt war?",
+   "uk": "Чому Нахум провістив падіння Ніневії, хоча вона покаялася за Йони?"
   },
   "o": [
    {
     "ru": "Город снова вернулся к разбою",
     "en": "The city went back to robbery",
-    "de": "Die Stadt fing wieder an zu rauben"
+    "de": "Die Stadt fing wieder an zu rauben",
+    "uk": "Місто знову повернулося до розбою"
    },
    {
     "ru": "Город отказался торговать с Цором",
     "en": "The city refused to trade with Tyre",
-    "de": "Die Stadt wollte nicht mehr mit Zor handeln"
+    "de": "Die Stadt wollte nicht mehr mit Zor handeln",
+    "uk": "Місто відмовилося торгувати з Цором"
    },
    {
     "ru": "Город выбрал себе слишком юного царя",
     "en": "The city chose a king who was too young",
-    "de": "Die Stadt wählte einen zu jungen König"
+    "de": "Die Stadt wählte einen zu jungen König",
+    "uk": "Місто обрало собі надто юного царя"
    },
    {
     "ru": "Город перестал чинить свои стены",
     "en": "The city stopped repairing its walls",
-    "de": "Die Stadt besserte ihre Mauern nicht mehr aus"
+    "de": "Die Stadt besserte ihre Mauern nicht mehr aus",
+    "uk": "Місто перестало лагодити свої мури"
    }
   ],
   "e": {
    "ru": "Прошли поколения, и раскаяние забылось. У второго шанса тоже есть срок.",
    "en": "Generations passed and the repentance was forgotten. A second chance has a time limit too.",
-   "de": "Generationen vergingen, und die Umkehr war vergessen. Auch eine zweite Chance hat eine Frist."
+   "de": "Generationen vergingen, und die Umkehr war vergessen. Auch eine zweite Chance hat eine Frist.",
+   "uk": "Минули покоління, і каяття забулося. Друга нагода теж має свій строк."
   }
  },
  {
@@ -76,34 +88,40 @@
   "q": {
    "ru": "На каком одном слове поставил всю Тору Хавакук, по словам мудрецов?",
    "en": "On which single word did Habakkuk stand the whole Torah, according to our Sages?",
-   "de": "Auf welches eine Wort stellte Chawakuk die ganze Tora, wie unsere Weisen sagen?"
+   "de": "Auf welches eine Wort stellte Chawakuk die ganze Tora, wie unsere Weisen sagen?",
+   "uk": "На якому одному слові поставив усю Тору Хавакук, за словами мудреців?"
   },
   "o": [
    {
     "ru": "Вера",
     "en": "Faith",
-    "de": "Glauben"
+    "de": "Glauben",
+    "uk": "Віра"
    },
    {
     "ru": "Сила",
     "en": "Strength",
-    "de": "Stärke"
+    "de": "Stärke",
+    "uk": "Сила"
    },
    {
     "ru": "Слава",
     "en": "Honor",
-    "de": "Ruhm"
+    "de": "Ruhm",
+    "uk": "Слава"
    },
    {
     "ru": "Молчание",
     "en": "Silence",
-    "de": "Schweigen"
+    "de": "Schweigen",
+    "uk": "Мовчання"
    }
   ],
   "e": {
    "ru": "Его стих: «Праведник верой своей жить будет».",
    "en": "His verse is: “The righteous man will live by his faith.”",
-   "de": "Sein Vers lautet: „Der Gerechte wird durch seinen Glauben leben.“"
+   "de": "Sein Vers lautet: „Der Gerechte wird durch seinen Glauben leben.“",
+   "uk": "Його вірш: «Праведник вірою своєю житиме»."
   }
  },
  {
@@ -111,34 +129,40 @@
   "q": {
    "ru": "Что значит имя пророка Малахи?",
    "en": "What does the name of the prophet Malachi mean?",
-   "de": "Was bedeutet der Name des Propheten Maleachi?"
+   "de": "Was bedeutet der Name des Propheten Maleachi?",
+   "uk": "Що означає ім’я пророка Малахі?"
   },
   "o": [
    {
     "ru": "«Посланник Мой»",
     "en": "“My messenger”",
-    "de": "„Mein Bote“"
+    "de": "„Mein Bote“",
+    "uk": "«Посланець Мій»"
    },
    {
     "ru": "«Утешение Моё»",
     "en": "“My comfort”",
-    "de": "„Mein Trost“"
+    "de": "„Mein Trost“",
+    "uk": "«Розрада Моя»"
    },
    {
     "ru": "«Светильник Мой»",
     "en": "“My lamp”",
-    "de": "„Meine Lampe“"
+    "de": "„Meine Lampe“",
+    "uk": "«Світильник Мій»"
    },
    {
     "ru": "«Пастух Мой»",
     "en": "“My shepherd”",
-    "de": "„Mein Hirte“"
+    "de": "„Mein Hirte“",
+    "uk": "«Пастух Мій»"
    }
   ],
   "e": {
    "ru": "Малахи — последний из пророков: его книга закрывает всё пророчество Израиля.",
    "en": "Malachi is the last of the prophets: his book closes all the prophecy of Israel.",
-   "de": "Maleachi ist der letzte Prophet: Sein Buch beschließt die ganze Prophetie Israels."
+   "de": "Maleachi ist der letzte Prophet: Sein Buch beschließt die ganze Prophetie Israels.",
+   "uk": "Малахі — останній із пророків: його книга завершує все пророцтво Ізраїлю."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Сколько коротких книг пророков собрано в свитке «Трей-Асар»?",
    "en": "How many short books of the prophets are gathered in the scroll called Trei Asar?",
-   "de": "Wie viele kurze Prophetenbücher sind in der Rolle „Trej Assar“ gesammelt?"
+   "de": "Wie viele kurze Prophetenbücher sind in der Rolle „Trej Assar“ gesammelt?",
+   "uk": "Скільки коротких книг пророків зібрано в сувої «Трей-Асар»?"
   },
   "o": [
    {
     "ru": "Двенадцать",
     "en": "Twelve",
-    "de": "Zwölf"
+    "de": "Zwölf",
+    "uk": "Дванадцять"
    },
    {
     "ru": "Десять",
     "en": "Ten",
-    "de": "Zehn"
+    "de": "Zehn",
+    "uk": "Десять"
    },
    {
     "ru": "Семь",
     "en": "Seven",
-    "de": "Sieben"
+    "de": "Sieben",
+    "uk": "Сім"
    },
    {
     "ru": "Пятнадцать",
     "en": "Fifteen",
-    "de": "Fünfzehn"
+    "de": "Fünfzehn",
+    "uk": "П’ятнадцять"
    }
   ],
   "e": {
    "ru": "Короткие книги записывали в один свиток, чтобы ни одна не потерялась.",
    "en": "The short books were written on one scroll so that not one of them would get lost.",
-   "de": "Man schrieb die kurzen Bücher auf eine Rolle, damit keines verloren geht."
+   "de": "Man schrieb die kurzen Bücher auf eine Rolle, damit keines verloren geht.",
+   "uk": "Короткі книги записували в один сувій, щоб жодна не загубилася."
   }
  }
 ]

@@ -4,34 +4,40 @@
   "q": {
    "ru": "Какой народ сказал «ага!», когда был осквернён Храм в Йерушалаиме, по словам Йехезкеля?",
    "en": "Which nation said “Aha!” when the Temple in Jerusalem was defiled, according to Ezekiel?",
-   "de": "Welches Volk sagte „Ha!“, als der Tempel in Jeruschalajim entweiht wurde, wie Jecheskel berichtet?"
+   "de": "Welches Volk sagte „Ha!“, als der Tempel in Jeruschalajim entweiht wurde, wie Jecheskel berichtet?",
+   "uk": "Який народ сказав «ага!», коли осквернили Храм у Єрушалаїмі, за словами Єхезкеля?"
   },
   "o": [
    {
     "ru": "Амон",
     "en": "Ammon",
-    "de": "Ammon"
+    "de": "Ammon",
+    "uk": "Аммон"
    },
    {
     "ru": "Египет",
     "en": "Egypt",
-    "de": "Ägypten"
+    "de": "Ägypten",
+    "uk": "Єгипет"
    },
    {
     "ru": "Арам",
     "en": "Aram",
-    "de": "Aram"
+    "de": "Aram",
+    "uk": "Арам"
    },
    {
     "ru": "Персия",
     "en": "Persia",
-    "de": "Persien"
+    "de": "Persien",
+    "uk": "Персія"
    }
   ],
   "e": {
    "ru": "Небеса спросили с Амона за радость о чужой беде.",
    "en": "Heaven called Ammon to account for being glad at someone else’s trouble.",
-   "de": "Der Himmel zog Ammon für die Freude über fremdes Unglück zur Rechenschaft."
+   "de": "Der Himmel zog Ammon für die Freude über fremdes Unglück zur Rechenschaft.",
+   "uk": "Небеса запитали з Аммона за радість із чужої біди."
   }
  },
  {
@@ -39,34 +45,40 @@
   "q": {
    "ru": "С чем сравнил Йехезкель богатый торговый город Цор?",
    "en": "To what did Ezekiel compare the rich trading city of Tyre?",
-   "de": "Womit verglich Jecheskel die reiche Handelsstadt Zor?"
+   "de": "Womit verglich Jecheskel die reiche Handelsstadt Zor?",
+   "uk": "З чим порівняв Єхезкель багате торгове місто Цор?"
   },
   "o": [
    {
     "ru": "С прекрасным кораблём",
     "en": "To a beautiful ship",
-    "de": "Mit einem prächtigen Schiff"
+    "de": "Mit einem prächtigen Schiff",
+    "uk": "З прекрасним кораблем"
    },
    {
     "ru": "С могучим дубом",
     "en": "To a mighty oak",
-    "de": "Mit einer mächtigen Eiche"
+    "de": "Mit einer mächtigen Eiche",
+    "uk": "З могутнім дубом"
    },
    {
     "ru": "Со спящим львом",
     "en": "To a sleeping lion",
-    "de": "Mit einem schlafenden Löwen"
+    "de": "Mit einem schlafenden Löwen",
+    "uk": "Зі сплячим левом"
    },
    {
     "ru": "С золотой колесницей",
     "en": "To a golden chariot",
-    "de": "Mit einem goldenen Wagen"
+    "de": "Mit einem goldenen Wagen",
+    "uk": "Із золотою колісницею"
    }
   ],
   "e": {
    "ru": "Мачта из ливанского кедра, паруса из Египта — но восточный ветер разбил этот корабль.",
    "en": "A mast of Lebanon cedar, sails from Egypt — but the east wind broke that ship.",
-   "de": "Ein Mast aus Libanonzeder, Segel aus Ägypten – aber der Ostwind zerschmetterte das Schiff."
+   "de": "Ein Mast aus Libanonzeder, Segel aus Ägypten – aber der Ostwind zerschmetterte das Schiff.",
+   "uk": "Щогла з ліванського кедра, вітрила з Єгипту — але східний вітер розбив цей корабель."
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "За какие гордые слова осудил Всевышний правителя Цора?",
    "en": "For what proud words did the Almighty judge the ruler of Tyre?",
-   "de": "Für welche stolzen Worte wurde der Herrscher von Zor verurteilt?"
+   "de": "Für welche stolzen Worte wurde der Herrscher von Zor verurteilt?",
+   "uk": "За які горді слова засудив Всевишній правителя Цора?"
   },
   "o": [
    {
     "ru": "«Я бог»",
     "en": "“I am a god”",
-    "de": "„Ich bin ein G-tt“"
+    "de": "„Ich bin ein G-tt“",
+    "uk": "«Я бог»"
    },
    {
     "ru": "«Мне не нужны друзья»",
     "en": "“I need no friends”",
-    "de": "„Ich brauche keine Freunde“"
+    "de": "„Ich brauche keine Freunde“",
+    "uk": "«Мені не потрібні друзі»"
    },
    {
     "ru": "«Мой флот быстрее всех»",
     "en": "“My fleet is the fastest”",
-    "de": "„Meine Flotte ist die schnellste“"
+    "de": "„Meine Flotte ist die schnellste“",
+    "uk": "«Мій флот найшвидший»"
    },
    {
     "ru": "«Я мудрее царя Шломо»",
     "en": "“I am wiser than King Solomon”",
-    "de": "„Ich bin weiser als König Schlomo“"
+    "de": "„Ich bin weiser als König Schlomo“",
+    "uk": "«Я мудріший за царя Шломо»"
    }
   ],
   "e": {
    "ru": "Ему ответили: «Ты человек, а не бог». Губит не богатство, а мысль «я всё сделал сам».",
    "en": "He was told: “You are a man and not a god.” It is not wealth that ruins, but the thought “I did it all myself.”",
-   "de": "Er bekam zur Antwort: „Du bist ein Mensch und kein G-tt.“ Nicht Reichtum schadet, sondern Hochmut."
+   "de": "Er bekam zur Antwort: „Du bist ein Mensch und kein G-tt.“ Nicht Reichtum schadet, sondern Hochmut.",
+   "uk": "Йому відповіли: «Ти людина, а не бог». Губить не багатство, а думка «я все зробив сам»."
   }
  },
  {
@@ -110,34 +128,40 @@
   "q": {
    "ru": "Что сказал фараон о Ниле, по словам Йехезкеля?",
    "en": "What did Pharaoh say about the Nile, according to Ezekiel?",
-   "de": "Was sagte der Pharao über den Nil, wie es bei Jecheskel steht?"
+   "de": "Was sagte der Pharao über den Nil, wie es bei Jecheskel steht?",
+   "uk": "Що сказав фараон про Ніл, за словами Єхезкеля?"
   },
   "o": [
    {
     "ru": "«Моя река, я создал её для себя»",
     "en": "“My river is mine, I made it for myself”",
-    "de": "„Mein ist mein Fluss, ich habe ihn mir gemacht“"
+    "de": "„Mein ist mein Fluss, ich habe ihn mir gemacht“",
+    "uk": "«Моя ріка, я створив її для себе»"
    },
    {
     "ru": "«Эта река — подарок моему народу»",
     "en": "“This river is a gift to my people”",
-    "de": "„Dieser Fluss ist ein Geschenk an mein Volk“"
+    "de": "„Dieser Fluss ist ein Geschenk an mein Volk“",
+    "uk": "«Ця ріка — подарунок моєму народові»"
    },
    {
     "ru": "«Эта река сильнее моего войска»",
     "en": "“This river is stronger than my army”",
-    "de": "„Dieser Fluss ist stärker als mein Heer“"
+    "de": "„Dieser Fluss ist stärker als mein Heer“",
+    "uk": "«Ця ріка сильніша за моє військо»"
    },
    {
     "ru": "«Эта река принадлежит всем странам»",
     "en": "“This river belongs to every land”",
-    "de": "„Dieser Fluss gehört allen Ländern“"
+    "de": "„Dieser Fluss gehört allen Ländern“",
+    "uk": "«Ця ріка належить усім країнам»"
    }
   ],
   "e": {
    "ru": "Пророк изобразил гордого фараона огромным крокодилом, который лежит посреди Нила.",
    "en": "The prophet pictured proud Pharaoh as a huge crocodile lying in the middle of the Nile.",
-   "de": "Der Prophet stellte den stolzen Pharao als riesiges Krokodil dar, das mitten im Nil liegt."
+   "de": "Der Prophet stellte den stolzen Pharao als riesiges Krokodil dar, das mitten im Nil liegt.",
+   "uk": "Пророк зобразив гордого фараона величезним крокодилом, який лежить посеред Нілу."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Что обещал Всевышний дому Израиля после войны Гога из земли Магог?",
    "en": "What did the Almighty promise the House of Israel after the war of Gog of the land of Magog?",
-   "de": "Was versprach der Allmächtige dem Haus Israel nach dem Krieg von Gog aus dem Land Magog?"
+   "de": "Was versprach der Allmächtige dem Haus Israel nach dem Krieg von Gog aus dem Land Magog?",
+   "uk": "Що обіцяв Всевишній дому Ізраїлю після війни Ґоґа із землі Маґоґ?"
   },
   "o": [
    {
     "ru": "Больше не скрывать от них Своего лица",
     "en": "Never again to hide His face from them",
-    "de": "Sein Angesicht nicht mehr vor ihnen zu verbergen"
+    "de": "Sein Angesicht nicht mehr vor ihnen zu verbergen",
+    "uk": "Більше не ховати від них Свого лиця"
    },
    {
     "ru": "Дать им власть над всеми морями",
     "en": "To give them power over all the seas",
-    "de": "Dem Volk Macht über alle Meere zu geben"
+    "de": "Dem Volk Macht über alle Meere zu geben",
+    "uk": "Дати їм владу над усіма морями"
    },
    {
     "ru": "Снова сделать из них два царства",
     "en": "To make them into two kingdoms again",
-    "de": "Wieder zwei Königreiche aus ihnen zu machen"
+    "de": "Wieder zwei Königreiche aus ihnen zu machen",
+    "uk": "Знову зробити з них два царства"
    },
    {
     "ru": "Поселить их на берегах Нила",
     "en": "To settle them on the banks of the Nile",
-    "de": "Sie an den Ufern des Nils anzusiedeln"
+    "de": "Sie an den Ufern des Nils anzusiedeln",
+    "uk": "Поселити їх на берегах Нілу"
    }
   ],
   "e": {
    "ru": "Сказано: «Изолью дух Мой на дом Израиля». Последняя буря — и потом ясное небо.",
    "en": "It says: “I will pour out My spirit on the House of Israel.” One last storm, then clear skies.",
-   "de": "Es heißt: „Ich gieße Meinen Geist aus über das Haus Israel.“ Ein letzter Sturm, dann klarer Himmel."
+   "de": "Es heißt: „Ich gieße Meinen Geist aus über das Haus Israel.“ Ein letzter Sturm, dann klarer Himmel.",
+   "uk": "Сказано: «Виллю дух Мій на дім Ізраїлю». Остання буря — і потім ясне небо."
   }
  }
 ]

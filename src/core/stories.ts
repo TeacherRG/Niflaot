@@ -1,7 +1,7 @@
 /**
  * «Рассказы Танаха» — 153 пересказа всех Пророков и Писаний для детей и семьи (владелец, 28.12.2026; 114 — из его
- * репозитория DailyTanakh, 115–153 написаны проектом), по-русски, по-немецки и по-английски (переводы —
- * `de/`, `en/`, владелец, 28.12.2026; `python3 scripts/stories-tr.py` собирает их `index.json`). Данные — `public/stories/`: `index.json` (книги и список: название,
+ * репозитория DailyTanakh, 115–153 написаны проектом), по-русски, по-немецки, по-английски и по-украински (переводы —
+ * `de/`, `en/`, `uk/`, владелец, 28.12.2026; `python3 scripts/stories-tr.py` собирает их `index.json`). Данные — `public/stories/`: `index.json` (книги и список: название,
  * минуты, места в Танахе) и `<n>.json` (сам рассказ). Правят прямо эти файлы; проверка — scripts/check-stories.ts.
  *
  * Номер рассказа `n` — постоянный (адрес, отметка), порядок чтения — порядок в `index.json`.
@@ -15,6 +15,7 @@ import { root } from './tanakh';
 import { markStudied } from './habit';
 import { earn } from './coins';
 import { addDays, restReason } from './restDays';
+import { uiLang } from '../i18n/uiLang';
 
 export const STORIES_START = '2027-01-03';
 /** сколько рассказов всего (сверяет check-stories.ts) */
@@ -48,9 +49,12 @@ export interface Story {
   src: string;
 }
 
-/** рассказы есть на всех языках содержания: по-русски (и на украинском сайте), по-немецки и по-английски (и на ивритском) */
-export type StoryLang = 'ru' | 'de' | 'en';
-export const storyLang = (locale: string): StoryLang => (locale === 'de' || locale === 'en' ? locale : 'ru');
+/** рассказы есть на языке сайта: по-русски, по-украински, по-немецки, по-английски; на ивритском — по-английски */
+export type StoryLang = 'ru' | 'de' | 'en' | 'uk';
+export const storyLang = (locale: string): StoryLang => {
+  const l = uiLang(locale);
+  return l === 'de' || l === 'en' || l === 'uk' ? l : l === 'he' ? 'en' : 'ru';
+};
 const dir = (lang: StoryLang) => (lang === 'ru' ? 'stories/' : `stories/${lang}/`);
 
 const get = <T,>(path: string): Promise<T | null> =>
@@ -74,15 +78,16 @@ export const loadStoryAlts = () => (alts ??= get<Record<string, Record<StoryLang
 export const allStories = (x: StoriesIndex): StoryMeta[] => x.books.flatMap((b) => b.stories);
 
 export function useStories(locale: string, on = true): StoriesIndex | null | undefined {
+  const lang = storyLang(locale);
   const [x, set] = useState<StoriesIndex | null | undefined>(undefined);
   useEffect(() => {
     if (!on) return;
     let live = true;
-    loadStories(storyLang(locale)).then((v) => live && set(v));
+    loadStories(lang).then((v) => live && set(v));
     return () => {
       live = false;
     };
-  }, [on, locale]);
+  }, [on, lang]);
   return x;
 }
 

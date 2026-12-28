@@ -4,34 +4,40 @@
   "q": {
    "ru": "Кто семь лет разорял поля Израиля, пока не победил Гидон?",
    "en": "Who plundered Israel’s fields for seven years, until Gideon won?",
-   "de": "Wer plünderte sieben Jahre lang die Felder Israels, bis Gidon siegte?"
+   "de": "Wer plünderte sieben Jahre lang die Felder Israels, bis Gidon siegte?",
+   "uk": "Хто сім років розоряв поля Ізраїлю, поки не переміг Ґідон?"
   },
   "o": [
    {
     "ru": "Мидьяне",
     "en": "The Midianites",
-    "de": "Die Midjaniter"
+    "de": "Die Midjaniter",
+    "uk": "Мідьяни"
    },
    {
     "ru": "Пелиштимляне",
     "en": "The Philistines",
-    "de": "Die Philister"
+    "de": "Die Philister",
+    "uk": "Пеліштимляни"
    },
    {
     "ru": "Аммонитяне",
     "en": "The Ammonites",
-    "de": "Die Ammoniter"
+    "de": "Die Ammoniter",
+    "uk": "Аммонітяни"
    },
    {
     "ru": "Моавитяне",
     "en": "The Moabites",
-    "de": "Die Moabiter"
+    "de": "Die Moabiter",
+    "uk": "Моавітяни"
    }
   ],
   "e": {
    "ru": "Мидьяне приходили из-за Ярдена с шатрами и верблюдами, «многочисленные, как саранча».",
    "en": "The Midianites came from across the Jordan with tents and camels, “as many as locusts.”",
-   "de": "Die Midjaniter kamen von jenseits des Jarden mit Zelten und Kamelen, „so zahlreich wie Heuschrecken“."
+   "de": "Die Midjaniter kamen von jenseits des Jarden mit Zelten und Kamelen, „so zahlreich wie Heuschrecken“.",
+   "uk": "Мідьяни приходили з-за Ярдену з шатрами й верблюдами, «численні, мов сарана»."
   }
  },
  {
@@ -39,34 +45,40 @@
   "q": {
    "ru": "Где Гидон выбивал пшеницу, когда к нему пришёл ангел?",
    "en": "Where was Gideon beating out wheat when the angel came to him?",
-   "de": "Wo drosch Gidon den Weizen, als der Engel zu ihm kam?"
+   "de": "Wo drosch Gidon den Weizen, als der Engel zu ihm kam?",
+   "uk": "Де Ґідон молотив пшеницю, коли до нього прийшов ангел?"
   },
   "o": [
    {
     "ru": "В давильне для винограда",
     "en": "In a winepress",
-    "de": "In einer Weinkelter"
+    "de": "In einer Weinkelter",
+    "uk": "У давильні для винограду"
    },
    {
     "ru": "На крыше своего дома",
     "en": "On the roof of his house",
-    "de": "Auf dem Dach seines Hauses"
+    "de": "Auf dem Dach seines Hauses",
+    "uk": "На даху свого дому"
    },
    {
     "ru": "В пещере на горе Тавор",
     "en": "In a cave on Mount Tabor",
-    "de": "In einer Höhle am Berg Tawor"
+    "de": "In einer Höhle am Berg Tawor",
+    "uk": "У печері на горі Тавор"
    },
    {
     "ru": "У городских ворот",
     "en": "By the city gate",
-    "de": "Am Stadttor"
+    "de": "Am Stadttor",
+    "uk": "Біля міської брами"
    }
   ],
   "e": {
    "ru": "Гидон прятал зерно от мидьян в яме-давильне — и там услышал: «Г-сподь с тобою, храбрый воин!»",
    "en": "Gideon was hiding his grain from the Midianites — and there he heard: “The L-rd is with you, mighty warrior!”",
-   "de": "Gidon versteckte sein Getreide vor Midjan – und dort hörte er: „Der Ewige ist mit dir, starker Held!“"
+   "de": "Gidon versteckte sein Getreide vor Midjan – und dort hörte er: „Der Ewige ist mit dir, starker Held!“",
+   "uk": "Ґідон ховав зерно від мідьян у ямі-давильні — і там почув: «Г-сподь із тобою, хоробрий воїне!»"
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "За что, по словам мудрецов, Гидон был избран спасти Израиль?",
    "en": "Why, according to our Sages, was Gideon chosen to save Israel?",
-   "de": "Warum wurde Gidon nach den Worten unserer Weisen erwählt, Israel zu retten?"
+   "de": "Warum wurde Gidon nach den Worten unserer Weisen erwählt, Israel zu retten?",
+   "uk": "За що, за словами мудреців, Ґідона було обрано врятувати Ізраїль?"
   },
   "o": [
    {
     "ru": "Он заступился за свой народ",
     "en": "He stood up for his people",
-    "de": "Er trat für sein Volk ein"
+    "de": "Er trat für sein Volk ein",
+    "uk": "Він заступився за свій народ"
    },
    {
     "ru": "Он был самым сильным в колене",
     "en": "He was the strongest in his tribe",
-    "de": "Er war der Stärkste in seinem Stamm"
+    "de": "Er war der Stärkste in seinem Stamm",
+    "uk": "Він був найсильнішим у коліні"
    },
    {
     "ru": "Он был старшим сыном в семье",
     "en": "He was the eldest son in his family",
-    "de": "Er war der älteste Sohn der Familie"
+    "de": "Er war der älteste Sohn der Familie",
+    "uk": "Він був старшим сином у сім’ї"
    },
    {
     "ru": "Он уже победил в трёх войнах",
     "en": "He had already won three wars",
-    "de": "Er hatte schon drei Kriege gewonnen"
+    "de": "Er hatte schon drei Kriege gewonnen",
+    "uk": "Він уже переміг у трьох війнах"
    }
   ],
   "e": {
    "ru": "Гидон спросил: «Если Г-сподь с нами, то отчего постигло нас всё это?» — ему было больно за весь народ.",
    "en": "Gideon asked: “If the L-rd is with us, why has all this happened to us?” He felt the pain of the whole people.",
-   "de": "Gidon fragte: „Wenn der Ewige mit uns ist, warum hat uns dann das alles getroffen?“ Ihm tat das ganze Volk leid."
+   "de": "Gidon fragte: „Wenn der Ewige mit uns ist, warum hat uns dann das alles getroffen?“ Ihm tat das ganze Volk leid.",
+   "uk": "Ґідон спитав: «Якщо Г-сподь із нами, то чому спіткало нас усе це?» — йому боліло за весь народ."
   }
  },
  {
@@ -110,34 +128,40 @@
   "q": {
    "ru": "Со сколькими воинами Гидон окружил лагерь мидьян?",
    "en": "With how many men did Gideon surround the Midianite camp?",
-   "de": "Mit wie vielen Männern umstellte Gidon das Lager der Midjaniter?"
+   "de": "Mit wie vielen Männern umstellte Gidon das Lager der Midjaniter?",
+   "uk": "Зі скількома воїнами Ґідон оточив табір мідьян?"
   },
   "o": [
    {
     "ru": "С тремя сотнями",
     "en": "With three hundred",
-    "de": "Mit dreihundert"
+    "de": "Mit dreihundert",
+    "uk": "З трьомастами"
    },
    {
     "ru": "С шестью сотнями",
     "en": "With six hundred",
-    "de": "Mit sechshundert"
+    "de": "Mit sechshundert",
+    "uk": "З шістьмастами"
    },
    {
     "ru": "С тремя тысячами",
     "en": "With three thousand",
-    "de": "Mit dreitausend"
+    "de": "Mit dreitausend",
+    "uk": "З трьома тисячами"
    },
    {
     "ru": "С десятью тысячами",
     "en": "With ten thousand",
-    "de": "Mit zehntausend"
+    "de": "Mit zehntausend",
+    "uk": "З десятьма тисячами"
    }
   ],
   "e": {
    "ru": "Пришли тридцать две тысячи, но почти всех отпустили домой — чтобы Израиль не сказал: «Моя рука спасла меня».",
    "en": "Thirty-two thousand came, but almost all were sent home, so that Israel would not say: “My own hand saved me.”",
-   "de": "Zweiunddreißigtausend kamen, fast alle durften gehen – damit Israel nicht sagt: „Meine eigene Hand hat mich gerettet.“"
+   "de": "Zweiunddreißigtausend kamen, fast alle durften gehen – damit Israel nicht sagt: „Meine eigene Hand hat mich gerettet.“",
+   "uk": "Прийшли тридцять дві тисячі, та майже всіх відпустили додому — щоб Ізраїль не сказав: «Моя рука врятувала мене»."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Что ответил Гидон, когда народ предложил ему власть над Израилем?",
    "en": "What did Gideon answer when the people offered him power over Israel?",
-   "de": "Was antwortete Gidon, als das Volk ihm die Herrschaft über Israel anbot?"
+   "de": "Was antwortete Gidon, als das Volk ihm die Herrschaft über Israel anbot?",
+   "uk": "Що відповів Ґідон, коли народ запропонував йому владу над Ізраїлем?"
   },
   "o": [
    {
     "ru": "«Г-сподь будет владеть вами»",
     "en": "“The L-rd will rule over you”",
-    "de": "„Der Ewige soll über euch herrschen“"
+    "de": "„Der Ewige soll über euch herrschen“",
+    "uk": "«Г-сподь володітиме вами»"
    },
    {
     "ru": "«Пусть вами владеет мой сын»",
     "en": "“Let my son rule over you”",
-    "de": "„Mein Sohn soll über euch herrschen“"
+    "de": "„Mein Sohn soll über euch herrschen“",
+    "uk": "«Нехай вами володіє мій син»"
    },
    {
     "ru": "«Дайте мне подумать семь дней»",
     "en": "“Give me seven days to think”",
-    "de": "„Gebt mir sieben Tage Bedenkzeit“"
+    "de": "„Gebt mir sieben Tage Bedenkzeit“",
+    "uk": "«Дайте мені подумати сім днів»"
    },
    {
     "ru": "«Спросите старейшин Шхема»",
     "en": "“Ask the elders of Shechem”",
-    "de": "„Fragt die Ältesten von Schechem“"
+    "de": "„Fragt die Ältesten von Schechem“",
+    "uk": "«Спитайте старійшин Шхема»"
    }
   ],
   "e": {
    "ru": "Гидон отказался и за себя, и за сына: он помнил, Кто вывел его из ямы-давильни.",
    "en": "Gideon refused for himself and for his son too: he remembered Who had brought him out of the winepress.",
-   "de": "Gidon lehnte für sich und seinen Sohn ab: Er wusste noch, Wer ihn aus der Kelter geholt hatte."
+   "de": "Gidon lehnte für sich und seinen Sohn ab: Er wusste noch, Wer ihn aus der Kelter geholt hatte.",
+   "uk": "Ґідон відмовився і за себе, і за сина: він пам’ятав, Хто вивів його з ями-давильні."
   }
  }
 ]

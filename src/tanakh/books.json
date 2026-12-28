@@ -8,7 +8,8 @@
    "name": {
     "ru": "Йеґошуа",
     "en": "Joshua",
-    "de": "Jehoschua"
+    "de": "Jehoschua",
+    "uk": "Єгошуа"
    },
    "verses": [
     18,
@@ -45,7 +46,8 @@
    "name": {
     "ru": "Шофтим",
     "en": "Judges",
-    "de": "Schoftim"
+    "de": "Schoftim",
+    "uk": "Шофтім"
    },
    "verses": [
     36,
@@ -83,7 +85,8 @@
    "name": {
     "ru": "Шмуэль I",
     "en": "I Samuel",
-    "de": "Schmuel I"
+    "de": "Schmuel I",
+    "uk": "Шмуель I"
    },
    "verses": [
     28,
@@ -127,7 +130,8 @@
    "name": {
     "ru": "Шмуэль II",
     "en": "II Samuel",
-    "de": "Schmuel II"
+    "de": "Schmuel II",
+    "uk": "Шмуель II"
    },
    "verses": [
     27,
@@ -164,7 +168,8 @@
    "name": {
     "ru": "Млахим I",
     "en": "I Kings",
-    "de": "Melachim I"
+    "de": "Melachim I",
+    "uk": "Млахім I"
    },
    "verses": [
     53,
@@ -203,7 +208,8 @@
    "name": {
     "ru": "Млахим II",
     "en": "II Kings",
-    "de": "Melachim II"
+    "de": "Melachim II",
+    "uk": "Млахім II"
    },
    "verses": [
     18,
@@ -245,7 +251,8 @@
    "name": {
     "ru": "Йешаяґу",
     "en": "Isaiah",
-    "de": "Jeschajahu"
+    "de": "Jeschajahu",
+    "uk": "Єшаягу"
    },
    "verses": [
     31,
@@ -324,7 +331,8 @@
    "name": {
     "ru": "Йирмеяґу",
     "en": "Jeremiah",
-    "de": "Jirmejahu"
+    "de": "Jirmejahu",
+    "uk": "Їрмеягу"
    },
    "verses": [
     19,
@@ -389,7 +397,8 @@
    "name": {
     "ru": "Йехезкель",
     "en": "Ezekiel",
-    "de": "Jecheskel"
+    "de": "Jecheskel",
+    "uk": "Єхезкель"
    },
    "verses": [
     28,
@@ -450,7 +459,8 @@
    "name": {
     "ru": "Ґошеа",
     "en": "Hosea",
-    "de": "Hoschea"
+    "de": "Hoschea",
+    "uk": "Гошеа"
    },
    "verses": [
     9,
@@ -477,7 +487,8 @@
    "name": {
     "ru": "Йоэль",
     "en": "Joel",
-    "de": "Joel"
+    "de": "Joel",
+    "uk": "Йоель"
    },
    "verses": [
     20,
@@ -494,7 +505,8 @@
    "name": {
     "ru": "Амос",
     "en": "Amos",
-    "de": "Amos"
+    "de": "Amos",
+    "uk": "Амос"
    },
    "verses": [
     15,
@@ -516,7 +528,8 @@
    "name": {
     "ru": "Овадья",
     "en": "Obadiah",
-    "de": "Owadja"
+    "de": "Owadja",
+    "uk": "Овадья"
    },
    "verses": [
     21
@@ -530,7 +543,8 @@
    "name": {
     "ru": "Йона",
     "en": "Jonah",
-    "de": "Jona"
+    "de": "Jona",
+    "uk": "Йона"
    },
    "verses": [
     16,
@@ -547,7 +561,8 @@
    "name": {
     "ru": "Миха",
     "en": "Micah",
-    "de": "Micha"
+    "de": "Micha",
+    "uk": "Міха"
    },
    "verses": [
     16,
@@ -567,7 +582,8 @@
    "name": {
     "ru": "Нахум",
     "en": "Nahum",
-    "de": "Nachum"
+    "de": "Nachum",
+    "uk": "Нахум"
    },
    "verses": [
     14,
@@ -583,7 +599,8 @@
    "name": {
     "ru": "Хавакук",
     "en": "Habakkuk",
-    "de": "Chawakuk"
+    "de": "Chawakuk",
+    "uk": "Хавакук"
    },
    "verses": [
     17,
@@ -599,7 +616,8 @@
    "name": {
     "ru": "Цфанья",
     "en": "Zephaniah",
-    "de": "Zefanja"
+    "de": "Zefanja",
+    "uk": "Цфанья"
    },
    "verses": [
     18,
@@ -615,7 +633,8 @@
    "name": {
     "ru": "Хагай",
     "en": "Haggai",
-    "de": "Chaggai"
+    "de": "Chaggai",
+    "uk": "Хаґай"
    },
    "verses": [
     15,
@@ -630,7 +649,8 @@
    "name": {
     "ru": "Зхарья",
     "en": "Zechariah",
-    "de": "Secharja"
+    "de": "Secharja",
+    "uk": "Зхарья"
    },
    "verses": [
     17,
@@ -657,7 +677,8 @@
    "name": {
     "ru": "Малахи",
     "en": "Malachi",
-    "de": "Maleachi"
+    "de": "Maleachi",
+    "uk": "Малахі"
    },
    "verses": [
     14,
@@ -673,7 +694,8 @@
    "name": {
     "ru": "Теґилим",
     "en": "Tehillim",
-    "de": "Tehillim"
+    "de": "Tehillim",
+    "uk": "Тегілім"
    },
    "verses": [
     6,
@@ -841,7 +863,8 @@
    "name": {
     "ru": "Мишлей",
     "en": "Mishlei",
-    "de": "Mischle"
+    "de": "Mischle",
+    "uk": "Мішлей"
    },
    "verses": [
     33,
@@ -890,7 +913,8 @@
    "name": {
     "ru": "Иов",
     "en": "Job",
-    "de": "Ijow"
+    "de": "Ijow",
+    "uk": "Іов"
    },
    "verses": [
     22,
@@ -945,7 +969,8 @@
    "name": {
     "ru": "Шир ґа-Ширим",
     "en": "Song of Songs",
-    "de": "Schir HaSchirim"
+    "de": "Schir HaSchirim",
+    "uk": "Шир га-Ширім"
    },
    "verses": [
     17,
@@ -970,7 +995,8 @@
    "name": {
     "ru": "Рут",
     "en": "Ruth",
-    "de": "Rut"
+    "de": "Rut",
+    "uk": "Рут"
    },
    "verses": [
     22,
@@ -987,7 +1013,8 @@
    "name": {
     "ru": "Эйха",
     "en": "Eichah",
-    "de": "Echa"
+    "de": "Echa",
+    "uk": "Ейха"
    },
    "verses": [
     22,
@@ -1009,7 +1036,8 @@
    "name": {
     "ru": "Коґелет",
     "en": "Kohelet",
-    "de": "Kohelet"
+    "de": "Kohelet",
+    "uk": "Коелет"
    },
    "verses": [
     18,
@@ -1037,7 +1065,8 @@
    "name": {
     "ru": "Эстер",
     "en": "Esther",
-    "de": "Esther"
+    "de": "Esther",
+    "uk": "Естер"
    },
    "verses": [
     22,
@@ -1060,7 +1089,8 @@
    "name": {
     "ru": "Даниэль",
     "en": "Daniel",
-    "de": "Daniel"
+    "de": "Daniel",
+    "uk": "Даніель"
    },
    "verses": [
     21,
@@ -1085,7 +1115,8 @@
    "name": {
     "ru": "Эзра",
     "en": "Ezra",
-    "de": "Esra"
+    "de": "Esra",
+    "uk": "Езра"
    },
    "verses": [
     11,
@@ -1108,7 +1139,8 @@
    "name": {
     "ru": "Нехемья",
     "en": "Nehemiah",
-    "de": "Nechemja"
+    "de": "Nechemja",
+    "uk": "Нехемья"
    },
    "verses": [
     11,
@@ -1134,7 +1166,8 @@
    "name": {
     "ru": "Диврей ґа-ямим I",
     "en": "I Chronicles",
-    "de": "Diwre HaJamim I"
+    "de": "Diwre HaJamim I",
+    "uk": "Діврей га-ямім I"
    },
    "verses": [
     54,
@@ -1180,7 +1213,8 @@
    "name": {
     "ru": "Диврей ґа-ямим II",
     "en": "II Chronicles",
-    "de": "Diwre HaJamim II"
+    "de": "Diwre HaJamim II",
+    "uk": "Діврей га-ямім II"
    },
    "verses": [
     18,

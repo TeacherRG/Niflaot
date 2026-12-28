@@ -4,34 +4,40 @@
   "q": {
    "ru": "Кто прислал царю Шломо кедры с Ливана для Храма?",
    "en": "Who sent King Solomon cedars from Lebanon for the Holy Temple?",
-   "de": "Wer schickte König Schlomo Zedern vom Libanon für den Tempel?"
+   "de": "Wer schickte König Schlomo Zedern vom Libanon für den Tempel?",
+   "uk": "Хто прислав цареві Шломо кедри з Лівану для Храму?"
   },
   "o": [
    {
     "ru": "Хирам, царь Тира",
     "en": "Hiram, king of Tyre",
-    "de": "Chiram, der König von Zor"
+    "de": "Chiram, der König von Zor",
+    "uk": "Хірам, цар Цора"
    },
    {
     "ru": "Ахиш, царь Гата",
     "en": "Achish, king of Gath",
-    "de": "Achisch, der König von Gat"
+    "de": "Achisch, der König von Gat",
+    "uk": "Ахіш, цар Ґата"
    },
    {
     "ru": "Ханун, царь Амона",
     "en": "Hanun, king of Ammon",
-    "de": "Chanun, der König von Ammon"
+    "de": "Chanun, der König von Ammon",
+    "uk": "Ханун, цар Аммона"
    },
    {
     "ru": "Фараон, царь Египта",
     "en": "Pharaoh, king of Egypt",
-    "de": "Pharao, der König von Ägypten"
+    "de": "Pharao, der König von Ägypten",
+    "uk": "Фараон, цар Єгипту"
    }
   ],
   "e": {
    "ru": "Он был другом ещё Давида. Брёвна сплавляли по морю плотами.",
    "en": "He had already been a friend of David’s. The logs were floated by sea in rafts.",
-   "de": "Er war schon ein Freund Davids. Die Stämme brachte man als Flöße über das Meer."
+   "de": "Er war schon ein Freund Davids. Die Stämme brachte man als Flöße über das Meer.",
+   "uk": "Він був другом іще Давида. Колоди сплавляли плотами по морю."
   }
  },
  {
@@ -40,34 +46,40 @@
   "q": {
    "ru": "Почему на Храмовой горе не было слышно молотов, когда строили Храм Шломо?",
    "en": "Why were no hammers heard on the Temple Mount when Solomon’s Temple was built?",
-   "de": "Warum hörte man auf dem Tempelberg keine Hämmer, als Schlomos Tempel gebaut wurde?"
+   "de": "Warum hörte man auf dem Tempelberg keine Hämmer, als Schlomos Tempel gebaut wurde?",
+   "uk": "Чому на Храмовій горі не було чути молотів, коли будували Храм Шломо?"
   },
   "o": [
    {
     "ru": "Камни обтёсывали заранее в каменоломне",
     "en": "The stones were finished ahead of time at the quarry",
-    "de": "Die Steine wurden schon im Steinbruch behauen"
+    "de": "Die Steine wurden schon im Steinbruch behauen",
+    "uk": "Камені обтесували заздалегідь у каменоломні"
    },
    {
     "ru": "Храм сложили из одного дерева, без камня",
     "en": "The Temple was made of wood alone, without stone",
-    "de": "Der Tempel war nur aus Holz, ganz ohne Stein"
+    "de": "Der Tempel war nur aus Holz, ganz ohne Stein",
+    "uk": "Храм склали із самого дерева, без каменю"
    },
    {
     "ru": "Строили только ночью, когда все спали",
     "en": "They built only at night, when everyone slept",
-    "de": "Man baute nur nachts, wenn alle schliefen"
+    "de": "Man baute nur nachts, wenn alle schliefen",
+    "uk": "Будували тільки вночі, коли всі спали"
    },
    {
     "ru": "В те времена ещё не знали железа",
     "en": "In those days people did not yet know iron",
-    "de": "Damals kannte man noch kein Eisen"
+    "de": "Damals kannte man noch kein Eisen",
+    "uk": "У ті часи ще не знали заліза"
    }
   ],
   "e": {
    "ru": "Железо — металл меча, а Храм — дом мира: его строили в тишине.",
    "en": "Iron is the metal of the sword, and the Holy Temple is a house of peace: it was built in quiet.",
-   "de": "Eisen ist das Metall des Schwertes, der Tempel aber ist ein Haus des Friedens: Man baute ihn in Stille."
+   "de": "Eisen ist das Metall des Schwertes, der Tempel aber ist ein Haus des Friedens: Man baute ihn in Stille.",
+   "uk": "Залізо — метал меча, а Храм — дім миру: його будували в тиші."
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "Сколько лет царь Шломо строил Храм?",
    "en": "How many years did it take King Solomon to build the Holy Temple?",
-   "de": "Wie viele Jahre baute König Schlomo am Tempel?"
+   "de": "Wie viele Jahre baute König Schlomo am Tempel?",
+   "uk": "Скільки років цар Шломо будував Храм?"
   },
   "o": [
    {
     "ru": "Семь лет",
     "en": "Seven years",
-    "de": "Sieben Jahre"
+    "de": "Sieben Jahre",
+    "uk": "Сім років"
    },
    {
     "ru": "Три года",
     "en": "Three years",
-    "de": "Drei Jahre"
+    "de": "Drei Jahre",
+    "uk": "Три роки"
    },
    {
     "ru": "Двадцать лет",
     "en": "Twenty years",
-    "de": "Zwanzig Jahre"
+    "de": "Zwanzig Jahre",
+    "uk": "Двадцять років"
    },
    {
     "ru": "Сорок лет",
     "en": "Forty years",
-    "de": "Vierzig Jahre"
+    "de": "Vierzig Jahre",
+    "uk": "Сорок років"
    }
   ],
   "e": {
    "ru": "Начали в четвёртый год царствования Шломо, а простоял Храм четыреста десять лет.",
    "en": "They began in the fourth year of Solomon’s reign, and the Temple stood for four hundred and ten years.",
-   "de": "Man begann im vierten Jahr von Schlomos Regierung, und der Tempel stand vierhundertzehn Jahre."
+   "de": "Man begann im vierten Jahr von Schlomos Regierung, und der Tempel stand vierhundertzehn Jahre.",
+   "uk": "Почали на четвертий рік царювання Шломо, а простояв Храм чотириста десять років."
   }
  },
  {
@@ -110,34 +128,40 @@
   "q": {
    "ru": "Что наполнило Храм Шломо, когда коэны внесли Ковчег в Святая святых?",
    "en": "What filled Solomon’s Temple when the Kohanim had brought the Ark into the Holy of Holies?",
-   "de": "Was erfüllte Schlomos Tempel, als die Kohanim die Lade ins Allerheiligste gebracht hatten?"
+   "de": "Was erfüllte Schlomos Tempel, als die Kohanim die Lade ins Allerheiligste gebracht hatten?",
+   "uk": "Що наповнило Храм Шломо, коли коени внесли Ковчег до Святої Святих?"
   },
   "o": [
    {
     "ru": "Облако",
     "en": "A cloud",
-    "de": "Eine Wolke"
+    "de": "Eine Wolke",
+    "uk": "Хмара"
    },
    {
     "ru": "Сильный ветер",
     "en": "A strong wind",
-    "de": "Ein starker Wind"
+    "de": "Ein starker Wind",
+    "uk": "Сильний вітер"
    },
    {
     "ru": "Тёплый дождь",
     "en": "A warm rain",
-    "de": "Ein warmer Regen"
+    "de": "Ein warmer Regen",
+    "uk": "Теплий дощ"
    },
    {
     "ru": "Пение птиц",
     "en": "The singing of birds",
-    "de": "Der Gesang von Vögeln"
+    "de": "Der Gesang von Vögeln",
+    "uk": "Спів птахів"
    }
   ],
   "e": {
    "ru": "Коэны не могли даже стоять на служении: слава Г-сподня наполнила Дом.",
    "en": "The Kohanim could not even stand and serve: the glory of the L-rd had filled the House.",
-   "de": "Die Kohanim konnten nicht einmal ihren Dienst tun: Die Herrlichkeit des Ewigen erfüllte das Haus."
+   "de": "Die Kohanim konnten nicht einmal ihren Dienst tun: Die Herrlichkeit des Ewigen erfüllte das Haus.",
+   "uk": "Коени не могли навіть стояти на служінні: слава Г-сподня наповнила Дім."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Что сказал Шломо о Храме, когда освящал его?",
    "en": "What did Solomon say about the Holy Temple when he dedicated it?",
-   "de": "Was sagte Schlomo über den Tempel, als er ihn einweihte?"
+   "de": "Was sagte Schlomo über den Tempel, als er ihn einweihte?",
+   "uk": "Що сказав Шломо про Храм, коли освячував його?"
   },
   "o": [
    {
     "ru": "«Небеса не вмещают Тебя, тем менее этот Дом»",
     "en": "“The heavens cannot hold You, how much less this House”",
-    "de": "„Die Himmel fassen Dich nicht, wie viel weniger dieses Haus“"
+    "de": "„Die Himmel fassen Dich nicht, wie viel weniger dieses Haus“",
+    "uk": "«Небеса не вміщають Тебе, а тим паче цей Дім»"
    },
    {
     "ru": "«Нет на земле царя, который построил бы лучше»",
     "en": "“No king on earth could have built it better than I did”",
-    "de": "„Kein König auf der Erde hätte es besser bauen können als ich“"
+    "de": "„Kein König auf der Erde hätte es besser bauen können als ich“",
+    "uk": "«Немає на землі царя, який збудував би краще»"
    },
    {
     "ru": "«Пусть входят сюда только цари и вельможи»",
     "en": "“Let only kings and nobles come in here”",
-    "de": "„Hier dürfen nur Könige und Fürsten eintreten“"
+    "de": "„Hier dürfen nur Könige und Fürsten eintreten“",
+    "uk": "«Нехай входять сюди лише царі та вельможі»"
    },
    {
     "ru": "«Теперь нам не нужно молиться в других местах»",
     "en": "“Now we need not pray anywhere else”",
-    "de": "„Jetzt müssen wir nirgendwo anders mehr beten“"
+    "de": "„Jetzt müssen wir nirgendwo anders mehr beten“",
+    "uk": "«Тепер нам не треба молитися в інших місцях»"
    }
   ],
   "e": {
    "ru": "Дом нужен не Б-гу, а людям — чтобы каждому, и чужеземцу тоже, было куда обратить молитву.",
    "en": "G-d does not need the House; people do, so that everyone, even a foreigner, can turn there in prayer.",
-   "de": "Nicht G-tt braucht das Haus, sondern die Menschen: Jeder, auch ein Fremder, kann sich beim Beten dorthin wenden."
+   "de": "Nicht G-tt braucht das Haus, sondern die Menschen: Jeder, auch ein Fremder, kann sich beim Beten dorthin wenden.",
+   "uk": "Дім потрібен не Б-гу, а людям — щоб кожен, і чужинець теж, мав куди звернути молитву."
   }
  }
 ]

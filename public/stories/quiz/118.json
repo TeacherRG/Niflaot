@@ -4,34 +4,40 @@
   "q": {
    "ru": "У кого раненый царь Ахазья послал спросить, выздоровеет ли он?",
    "en": "Whom did the injured King Ahaziah send messengers to ask whether he would get well?",
-   "de": "Wen ließ der verletzte König Achasja fragen, ob er wieder gesund wird?"
+   "de": "Wen ließ der verletzte König Achasja fragen, ob er wieder gesund wird?",
+   "uk": "У кого поранений цар Ахазьягу послав запитати, чи він одужає?"
   },
   "o": [
    {
     "ru": "У идола города Экрон",
     "en": "The idol of the city of Ekron",
-    "de": "Den Götzen der Stadt Ekron"
+    "de": "Den Götzen der Stadt Ekron",
+    "uk": "В ідола міста Екрон"
    },
    {
     "ru": "У пророка Элияґу",
     "en": "The prophet Elijah",
-    "de": "Den Propheten Elijahu"
+    "de": "Den Propheten Elijahu",
+    "uk": "У пророка Еліягу"
    },
    {
     "ru": "У мудрецов Вавилона",
     "en": "The wise men of Babylon",
-    "de": "Die Weisen von Babylon"
+    "de": "Die Weisen von Babylon",
+    "uk": "У мудреців Вавилона"
    },
    {
     "ru": "У врачей царя Египта",
     "en": "The doctors of the king of Egypt",
-    "de": "Die Ärzte des Königs von Ägypten"
+    "de": "Die Ärzte des Königs von Ägypten",
+    "uk": "У лікарів царя Єгипту"
    }
   ],
   "e": {
    "ru": "Элияґу остановил гонцов: «Разве нет Б-га в Израиле?»",
    "en": "Elijah stopped the messengers: “Is there no G-d in Israel?”",
-   "de": "Elijahu hielt die Boten auf: „Gibt es denn keinen G-tt in Israel?“"
+   "de": "Elijahu hielt die Boten auf: „Gibt es denn keinen G-tt in Israel?“",
+   "uk": "Еліягу зупинив гінців: «Хіба немає Б-га в Ізраїлі?»"
   }
  },
  {
@@ -40,34 +46,40 @@
   "q": {
    "ru": "Почему третий начальник, посланный за пророком Элияґу, вернулся домой живым?",
    "en": "Why did the third captain sent for the prophet Elijah come home alive?",
-   "de": "Warum kehrte der dritte Hauptmann, der den Propheten Elijahu holen sollte, lebend nach Hause zurück?"
+   "de": "Warum kehrte der dritte Hauptmann, der den Propheten Elijahu holen sollte, lebend nach Hause zurück?",
+   "uk": "Чому третій начальник, посланий по пророка Еліягу, повернувся додому живим?"
   },
   "o": [
    {
     "ru": "Он просил с уважением и за себя, и за солдат",
     "en": "He asked with respect, for himself and for his soldiers",
-    "de": "Er bat voller Achtung für sich und für seine Soldaten"
+    "de": "Er bat voller Achtung für sich und für seine Soldaten",
+    "uk": "Він просив із повагою і за себе, і за солдатів"
    },
    {
     "ru": "Он привёл с собой вдвое больше воинов",
     "en": "He brought twice as many soldiers with him",
-    "de": "Er brachte doppelt so viele Soldaten mit"
+    "de": "Er brachte doppelt so viele Soldaten mit",
+    "uk": "Він привів із собою вдвічі більше воїнів"
    },
    {
     "ru": "Он принёс пророку серебро и дорогие одежды",
     "en": "He brought the prophet silver and fine clothes",
-    "de": "Er brachte dem Propheten Silber und kostbare Kleider"
+    "de": "Er brachte dem Propheten Silber und kostbare Kleider",
+    "uk": "Він приніс пророкові срібло й дорогий одяг"
    },
    {
     "ru": "Он обманул царя и не пошёл на гору",
     "en": "He tricked the king and never went up the hill",
-    "de": "Er täuschte den König und ging gar nicht auf den Berg"
+    "de": "Er täuschte den König und ging gar nicht auf den Berg",
+    "uk": "Він обдурив царя й не пішов на гору"
    }
   ],
   "e": {
    "ru": "Двое до него приказывали пророку: «Спустись!» А третий опустился на колени.",
    "en": "The two before him ordered the prophet, “Come down!” The third went down on his knees.",
-   "de": "Die zwei vor ihm befahlen dem Propheten: „Komm herunter!“ Der dritte kniete sich hin."
+   "de": "Die zwei vor ihm befahlen dem Propheten: „Komm herunter!“ Der dritte kniete sich hin.",
+   "uk": "Двоє до нього наказували пророкові: «Зійди!» А третій став на коліна."
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "Сколько лет женщина из Шунема прожила вдали от дома из-за голода?",
    "en": "How many years did the woman from Shunem live away from home because of the famine?",
-   "de": "Wie viele Jahre lebte die Frau aus Schunem wegen des Hungers fern von zu Hause?"
+   "de": "Wie viele Jahre lebte die Frau aus Schunem wegen des Hungers fern von zu Hause?",
+   "uk": "Скільки років жінка із Шунема прожила далеко від дому через голод?"
   },
   "o": [
    {
     "ru": "Семь",
     "en": "Seven",
-    "de": "Sieben"
+    "de": "Sieben",
+    "uk": "Сім"
    },
    {
     "ru": "Три",
     "en": "Three",
-    "de": "Drei"
+    "de": "Drei",
+    "uk": "Три"
    },
    {
     "ru": "Десять",
     "en": "Ten",
-    "de": "Zehn"
+    "de": "Zehn",
+    "uk": "Десять"
    },
    {
     "ru": "Сорок",
     "en": "Forty",
-    "de": "Vierzig"
+    "de": "Vierzig",
+    "uk": "Сорок"
    }
   ],
   "e": {
    "ru": "О голоде её предупредил пророк Элиша. Она поверила ему и ушла в землю пелиштимлян.",
    "en": "The prophet Elisha warned her about the famine. She believed him and went to the land of the Philistines.",
-   "de": "Der Prophet Elischa hatte sie gewarnt. Sie glaubte ihm und zog ins Land der Philister."
+   "de": "Der Prophet Elischa hatte sie gewarnt. Sie glaubte ihm und zog ins Land der Philister.",
+   "uk": "Про голод її попередив пророк Еліша. Вона повірила йому й пішла в землю пеліштимлян."
   }
  },
  {
@@ -110,34 +128,40 @@
   "q": {
    "ru": "Кто рассказывал царю о чудесах Элиши, когда вошла женщина из Шунема?",
    "en": "Who was telling the king about Elisha’s miracles when the woman from Shunem came in?",
-   "de": "Wer erzählte dem König gerade von Elischas Wundern, als die Frau aus Schunem hereinkam?"
+   "de": "Wer erzählte dem König gerade von Elischas Wundern, als die Frau aus Schunem hereinkam?",
+   "uk": "Хто розповідав цареві про чудеса Еліші, коли ввійшла жінка із Шунема?"
   },
   "o": [
    {
     "ru": "Гейхази, слуга Элиши",
     "en": "Gehazi, Elisha’s servant",
-    "de": "Gechasi, Elischas Diener"
+    "de": "Gechasi, Elischas Diener",
+    "uk": "Ґейхазі, слуга Еліші"
    },
    {
     "ru": "Нааман, военачальник Арама",
     "en": "Naaman, commander of Aram",
-    "de": "Naaman, der Heerführer von Aram"
+    "de": "Naaman, der Heerführer von Aram",
+    "uk": "Нааман, воєначальник Араму"
    },
    {
     "ru": "Йеґу, сын Йеґошафата",
     "en": "Jehu, son of Jehoshaphat",
-    "de": "Jehu, der Sohn Jehoschafats"
+    "de": "Jehu, der Sohn Jehoschafats",
+    "uk": "Єгу, син Єгошафата"
    },
    {
     "ru": "Хазаэль из Дамаска",
     "en": "Hazael of Damascus",
-    "de": "Chasael aus Damaskus"
+    "de": "Chasael aus Damaskus",
+    "uk": "Хазаель із Дамаска"
    }
   ],
   "e": {
    "ru": "Он как раз рассказывал об оживлённом мальчике, и вдруг вошли сам мальчик и его мать.",
    "en": "He was just telling about the boy brought back to life, when in came the boy himself and his mother.",
-   "de": "Er erzählte gerade von dem Jungen, der wieder lebendig wurde, da kamen der Junge und seine Mutter herein."
+   "de": "Er erzählte gerade von dem Jungen, der wieder lebendig wurde, da kamen der Junge und seine Mutter herein.",
+   "uk": "Він саме розповідав про оживленого хлопчика, і раптом увійшли сам хлопчик і його мати."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Почему пророк Элиша заплакал, глядя на Хазаэля из Дамаска?",
    "en": "Why did the prophet Elisha weep as he looked at Hazael of Damascus?",
-   "de": "Warum weinte der Prophet Elischa, als er Chasael aus Damaskus ansah?"
+   "de": "Warum weinte der Prophet Elischa, als er Chasael aus Damaskus ansah?",
+   "uk": "Чому пророк Еліша заплакав, дивлячись на Хазаеля з Дамаска?"
   },
   "o": [
    {
     "ru": "Он знал, какое зло тот причинит Израилю",
     "en": "He knew what evil Hazael would do to Israel",
-    "de": "Er wusste, wie viel Böses Chasael Israel antun würde"
+    "de": "Er wusste, wie viel Böses Chasael Israel antun würde",
+    "uk": "Він знав, яке зло той заподіє Ізраїлю"
    },
    {
     "ru": "Он вспомнил своего учителя Элияґу",
     "en": "He remembered his teacher Elijah",
-    "de": "Er dachte an seinen Lehrer Elijahu"
+    "de": "Er dachte an seinen Lehrer Elijahu",
+    "uk": "Він згадав свого вчителя Еліягу"
    },
    {
     "ru": "Он узнал о смерти царя Израиля",
     "en": "He heard that the king of Israel had died",
-    "de": "Er erfuhr vom Tod des Königs von Israel"
+    "de": "Er erfuhr vom Tod des Königs von Israel",
+    "uk": "Він дізнався про смерть царя Ізраїлю"
    },
    {
     "ru": "Он пожалел, что пришёл без подарка",
     "en": "He was sorry he had come without a gift",
-    "de": "Es tat ihm leid, dass er ohne Geschenk kam"
+    "de": "Es tat ihm leid, dass er ohne Geschenk kam",
+    "uk": "Він пошкодував, що прийшов без подарунка"
    }
   ],
   "e": {
    "ru": "Хазаэль не поверил, что способен на такое, а назавтра убил своего царя.",
    "en": "Hazael didn’t believe he could do such things, and the next day he killed his king.",
-   "de": "Chasael glaubte nicht, dass er zu so etwas fähig war. Am nächsten Tag tötete er seinen König."
+   "de": "Chasael glaubte nicht, dass er zu so etwas fähig war. Am nächsten Tag tötete er seinen König.",
+   "uk": "Хазаель не повірив, що здатен на таке, а назавтра вбив свого царя."
   }
  }
 ]

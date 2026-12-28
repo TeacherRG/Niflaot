@@ -4,34 +4,40 @@
   "q": {
    "ru": "Где пророчица Двора судила народ Израиля?",
    "en": "Where did the prophetess Deborah judge the people of Israel?",
-   "de": "Wo hielt die Prophetin Dewora Gericht über das Volk Israel?"
+   "de": "Wo hielt die Prophetin Dewora Gericht über das Volk Israel?",
+   "uk": "Де пророчиця Двора судила народ Ізраїлю?"
   },
   "o": [
    {
     "ru": "Под пальмой в горах Эфраима",
     "en": "Under a palm tree in the mountains of Ephraim",
-    "de": "Unter einer Palme im Gebirge Efrajim"
+    "de": "Unter einer Palme im Gebirge Efrajim",
+    "uk": "Під пальмою в горах Ефраїма"
    },
    {
     "ru": "У ворот Йерушалаима",
     "en": "At the gates of Jerusalem",
-    "de": "An den Toren von Jeruschalajim"
+    "de": "An den Toren von Jeruschalajim",
+    "uk": "Біля брами Єрушалаїма"
    },
    {
     "ru": "В шатре у потока Кишон",
     "en": "In a tent by the Kishon stream",
-    "de": "In einem Zelt am Bach Kischon"
+    "de": "In einem Zelt am Bach Kischon",
+    "uk": "У шатрі біля потоку Кішон"
    },
    {
     "ru": "На берегу моря, в Яффо",
     "en": "On the seashore, in Jaffa",
-    "de": "Am Meeresufer, in Jafo"
+    "de": "Am Meeresufer, in Jafo",
+    "uk": "На березі моря, у Яфо"
    }
   ],
   "e": {
    "ru": "Она судила на открытом месте, у всех на виду, и к ней поднимался весь Израиль.",
    "en": "She judged out in the open, in plain sight, and all Israel came up to her.",
-   "de": "Sie richtete im Freien, für alle sichtbar, und ganz Israel zog zu ihr hinauf."
+   "de": "Sie richtete im Freien, für alle sichtbar, und ganz Israel zog zu ihr hinauf.",
+   "uk": "Вона судила на відкритому місці, у всіх на видноті, і до неї піднімався весь Ізраїль."
   }
  },
  {
@@ -40,34 +46,40 @@
   "q": {
    "ru": "Что, по словам мудрецов, пророчица Двора готовила для святилища в Шило?",
    "en": "According to our Sages, what did the prophetess Deborah prepare for the Mishkan at Shiloh?",
-   "de": "Was machte die Prophetin Dewora für das Heiligtum in Schilo, wie unsere Weisen erzählen?"
+   "de": "Was machte die Prophetin Dewora für das Heiligtum in Schilo, wie unsere Weisen erzählen?",
+   "uk": "Що, за словами мудреців, пророчиця Двора готувала для святилища в Шило?"
   },
   "o": [
    {
     "ru": "Фитили для светильников",
     "en": "Wicks for the lamps",
-    "de": "Dochte für die Lichter"
+    "de": "Dochte für die Lichter",
+    "uk": "Ґноти для світильників"
    },
    {
     "ru": "Хлеб для золотого стола",
     "en": "Bread for the golden table",
-    "de": "Brot für den goldenen Tisch"
+    "de": "Brot für den goldenen Tisch",
+    "uk": "Хліб для золотого столу"
    },
    {
     "ru": "Одежды для коэнов",
     "en": "Garments for the Kohanim",
-    "de": "Gewänder für die Kohanim"
+    "de": "Gewänder für die Kohanim",
+    "uk": "Одяг для коенів"
    },
    {
     "ru": "Струны для арф",
     "en": "Strings for the harps",
-    "de": "Saiten für die Harfen"
+    "de": "Saiten für die Harfen",
+    "uk": "Струни для арф"
    }
   ],
   "e": {
    "ru": "Поэтому её и зовут «жена Лапидота»: «лапид» значит «факел».",
    "en": "That is why she is called “the wife of Lappidoth”: “lapid” means “torch.”",
-   "de": "Darum heißt sie „die Frau von Lapidot“: „Lapid“ bedeutet „Fackel“."
+   "de": "Darum heißt sie „die Frau von Lapidot“: „Lapid“ bedeutet „Fackel“.",
+   "uk": "Тому її і звуть «дружина Лапідота»: «лапід» означає «смолоскип»."
   }
  },
  {
@@ -76,34 +88,40 @@
   "q": {
    "ru": "На каком условии Барак согласился идти в бой против Сисры?",
    "en": "On what condition did Barak agree to go into battle against Sisera?",
-   "de": "Unter welcher Bedingung wollte Barak gegen Sisra in den Kampf ziehen?"
+   "de": "Unter welcher Bedingung wollte Barak gegen Sisra in den Kampf ziehen?",
+   "uk": "За якої умови Барак погодився йти в бій проти Сісри?"
   },
   "o": [
    {
     "ru": "Если с ним пойдёт Двора",
     "en": "If Deborah went with him",
-    "de": "Wenn Dewora mit ihm geht"
+    "de": "Wenn Dewora mit ihm geht",
+    "uk": "Якщо з ним піде Двора"
    },
    {
     "ru": "Если ему дадут колесницы",
     "en": "If he was given chariots",
-    "de": "Wenn er Kampfwagen bekommt"
+    "de": "Wenn er Kampfwagen bekommt",
+    "uk": "Якщо йому дадуть колісниці"
    },
    {
     "ru": "Если его сделают царём",
     "en": "If he was made king",
-    "de": "Wenn man ihn zum König macht"
+    "de": "Wenn man ihn zum König macht",
+    "uk": "Якщо його зроблять царем"
    },
    {
     "ru": "Если Сисра нападёт первым",
     "en": "If Sisera attacked first",
-    "de": "Wenn Sisra zuerst angreift"
+    "de": "Wenn Sisra zuerst angreift",
+    "uk": "Якщо Сісра нападе першим"
    }
   ],
   "e": {
    "ru": "Двора пошла, но сказала: слава победы достанется не Бараку, а женщине.",
    "en": "Deborah went, but she said that the glory of victory would go not to Barak but to a woman.",
-   "de": "Dewora ging mit, sagte aber: Den Ruhm des Sieges bekommt nicht Barak, sondern eine Frau."
+   "de": "Dewora ging mit, sagte aber: Den Ruhm des Sieges bekommt nicht Barak, sondern eine Frau.",
+   "uk": "Двора пішла, але сказала: слава перемоги дістанеться не Баракові, а жінці."
   }
  },
  {
@@ -111,34 +129,40 @@
   "q": {
    "ru": "Сколько железных колесниц было у военачальника Сисры?",
    "en": "How many iron chariots did the general Sisera have?",
-   "de": "Wie viele eiserne Kampfwagen hatte der Heerführer Sisra?"
+   "de": "Wie viele eiserne Kampfwagen hatte der Heerführer Sisra?",
+   "uk": "Скільки залізних колісниць мав воєначальник Сісра?"
   },
   "o": [
    {
     "ru": "Девятьсот",
     "en": "Nine hundred",
-    "de": "Neunhundert"
+    "de": "Neunhundert",
+    "uk": "Дев’ятсот"
    },
    {
     "ru": "Сорок",
     "en": "Forty",
-    "de": "Vierzig"
+    "de": "Vierzig",
+    "uk": "Сорок"
    },
    {
     "ru": "Сто двадцать",
     "en": "One hundred and twenty",
-    "de": "Hundertzwanzig"
+    "de": "Hundertzwanzig",
+    "uk": "Сто двадцять"
    },
    {
     "ru": "Триста",
     "en": "Three hundred",
-    "de": "Dreihundert"
+    "de": "Dreihundert",
+    "uk": "Триста"
    }
   ],
   "e": {
    "ru": "Но Г-сподь привёл войско Сисры в смятение, и поток Кишон унёс его.",
    "en": "But the L-rd threw Sisera’s army into confusion, and the Kishon stream swept it away.",
-   "de": "Aber der Ewige brachte Sisras Heer in Verwirrung, und der Bach Kischon riss es fort."
+   "de": "Aber der Ewige brachte Sisras Heer in Verwirrung, und der Bach Kischon riss es fort.",
+   "uk": "Але Г-сподь посіяв сум’яття у війську Сісри, і потік Кішон поніс його."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Кто победил Сисру, когда он сбежал с поля боя?",
    "en": "Who defeated Sisera after he had fled from the battlefield?",
-   "de": "Wer besiegte Sisra, nachdem er vom Schlachtfeld geflohen war?"
+   "de": "Wer besiegte Sisra, nachdem er vom Schlachtfeld geflohen war?",
+   "uk": "Хто переміг Сісру, коли він утік із поля бою?"
   },
   "o": [
    {
     "ru": "Яэль, жена Хевера",
     "en": "Jael, the wife of Heber",
-    "de": "Jael, die Frau von Chewer"
+    "de": "Jael, die Frau von Chewer",
+    "uk": "Яель, дружина Хевера"
    },
    {
     "ru": "Барак, сын Авиноама",
     "en": "Barak, the son of Abinoam",
-    "de": "Barak, der Sohn Awinoams"
+    "de": "Barak, der Sohn Awinoams",
+    "uk": "Барак, син Авіноама"
    },
    {
     "ru": "Шамгар, сын Аната",
     "en": "Shamgar, the son of Anath",
-    "de": "Schamgar, der Sohn Anats"
+    "de": "Schamgar, der Sohn Anats",
+    "uk": "Шамґар, син Аната"
    },
    {
     "ru": "Эґуд, сын Геры",
     "en": "Ehud, the son of Gera",
-    "de": "Ehud, der Sohn Geras"
+    "de": "Ehud, der Sohn Geras",
+    "uk": "Егуд, син Ґери"
    }
   ],
   "e": {
    "ru": "Он спрятался в её шатре — и исполнились слова Дворы: Сисру победила женщина.",
    "en": "He hid in her tent, and Deborah’s words came true: it was a woman who defeated Sisera.",
-   "de": "Er versteckte sich in ihrem Zelt, und Deworas Worte wurden wahr: Eine Frau besiegte Sisra."
+   "de": "Er versteckte sich in ihrem Zelt, und Deworas Worte wurden wahr: Eine Frau besiegte Sisra.",
+   "uk": "Він сховався в її шатрі — і здійснилися слова Двори: Сісру перемогла жінка."
   }
  }
 ]

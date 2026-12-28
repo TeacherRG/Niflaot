@@ -28,7 +28,7 @@ export function storyLessons(m: StoryMeta, days: CycleDay[], ready: (date: strin
   return out;
 }
 
-export const lessonLabel = (l: StoryLesson, lang: 'ru' | 'en' | 'de' | 'he') => rangeLabel(l.section, l.range, lang);
+export const lessonLabel = (l: StoryLesson, lang: 'ru' | 'en' | 'de' | 'uk' | 'he') => rangeLabel(l.section, l.range, lang);
 /** адрес первого стиха урока — для читателя с личным годовым планом, у которого другие дни */
 export const lessonVerse = (l: StoryLesson) => {
   const v = track(l.section)[l.range[0]];
@@ -45,7 +45,7 @@ export const hasBook = (m: StoryMeta, slug: string) => m.r.some((r) => r[0] === 
  * Место рассказа одной строкой — под названием (владелец, 28.12.2026: «у каждого рассказа вверху должно быть написано, какой
  * отрывок он рассказывает»): «Йеґошуа 5:13 – 6:27», «Теґилим 1; 8; 19»; целые главы — без стихов, книга — один раз.
  */
-export function storyPlace(m: StoryMeta, lang: 'ru' | 'en' | 'de'): string {
+export function storyPlace(m: StoryMeta, lang: 'ru' | 'en' | 'de' | 'uk'): string {
   const sep = lang === 'de' ? ',' : ':';
   const out: string[] = [];
   let book = '';

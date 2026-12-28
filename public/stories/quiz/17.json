@@ -4,34 +4,40 @@
   "q": {
    "ru": "Кого Миха с горы Эфраима нанял служить при своём домашнем идоле?",
    "en": "Whom did Micah from the hills of Ephraim hire to serve before his household idol?",
-   "de": "Wen stellte Micha vom Gebirge Efrajim als Diener für seinen Hausgötzen an?"
+   "de": "Wen stellte Micha vom Gebirge Efrajim als Diener für seinen Hausgötzen an?",
+   "uk": "Кого Міха з гори Ефраїма найняв служити при своєму домашньому ідолі?"
   },
   "o": [
    {
     "ru": "Молодого левита",
     "en": "A young Levite",
-    "de": "Einen jungen Lewiten"
+    "de": "Einen jungen Lewiten",
+    "uk": "Молодого левіта"
    },
    {
     "ru": "Старого судью",
     "en": "An old judge",
-    "de": "Einen alten Richter"
+    "de": "Einen alten Richter",
+    "uk": "Старого суддю"
    },
    {
     "ru": "Воина из колена Дана",
     "en": "A warrior of the tribe of Dan",
-    "de": "Einen Krieger aus dem Stamm Dan"
+    "de": "Einen Krieger aus dem Stamm Dan",
+    "uk": "Воїна з коліна Дана"
    },
    {
     "ru": "Пастуха из Гилада",
     "en": "A shepherd from Gilead",
-    "de": "Einen Hirten aus Gilad"
+    "de": "Einen Hirten aus Gilad",
+    "uk": "Пастуха з Ґіладу"
    }
   ],
   "e": {
    "ru": "Левит из Бейт-Лехема согласился за десять серебряных монет в год, одежду и еду.",
    "en": "The Levite from Bethlehem agreed for ten pieces of silver a year, clothes and food.",
-   "de": "Der Lewit aus Bet-Lechem sagte Ja – für zehn Silberstücke im Jahr, Kleidung und Essen."
+   "de": "Der Lewit aus Bet-Lechem sagte Ja – für zehn Silberstücke im Jahr, Kleidung und Essen.",
+   "uk": "Левіт із Бейт-Лехема погодився за десять срібних монет на рік, одяг і їжу."
   }
  },
  {
@@ -40,34 +46,40 @@
   "q": {
    "ru": "Чем воины Дана уговорили левита уйти из дома Михи?",
    "en": "How did the warriors of Dan persuade the Levite to leave Micah’s house?",
-   "de": "Womit überredeten die Krieger aus Dan den Lewiten, Michas Haus zu verlassen?"
+   "de": "Womit überredeten die Krieger aus Dan den Lewiten, Michas Haus zu verlassen?",
+   "uk": "Чим воїни Дана вмовили левіта піти з дому Міхи?"
   },
   "o": [
    {
     "ru": "Предложили служить целому колену",
     "en": "They offered him a whole tribe to serve",
-    "de": "Er sollte einem ganzen Stamm dienen"
+    "de": "Er sollte einem ganzen Stamm dienen",
+    "uk": "Запропонували служити цілому коліну"
    },
    {
     "ru": "Пообещали отвести его в Шило",
     "en": "They promised to take him to Shiloh",
-    "de": "Sie wollten ihn nach Schilo bringen"
+    "de": "Sie wollten ihn nach Schilo bringen",
+    "uk": "Пообіцяли відвести його до Шило"
    },
    {
     "ru": "Доказали ему, что идол бессилен",
     "en": "They proved to him that the idol was powerless",
-    "de": "Sie bewiesen ihm, dass der Götze machtlos ist"
+    "de": "Sie bewiesen ihm, dass der Götze machtlos ist",
+    "uk": "Довели йому, що ідол безсилий"
    },
    {
     "ru": "Напомнили ему о заповедях Торы",
     "en": "They reminded him of the commandments of the Torah",
-    "de": "Sie erinnerten ihn an die Gebote der Tora"
+    "de": "Sie erinnerten ihn an die Gebote der Tora",
+    "uk": "Нагадали йому про заповіді Тори"
    }
   ],
   "e": {
    "ru": "Левит с радостью пошёл к тем, у кого место выгоднее: служил он не Всевышнему, а собственной пользе.",
    "en": "The Levite went gladly to the better position: he was serving not the Almighty but his own benefit.",
-   "de": "Der Lewit ging gern dorthin, wo er mehr bekam: Er diente nicht dem Allmächtigen, sondern dem eigenen Vorteil."
+   "de": "Der Lewit ging gern dorthin, wo er mehr bekam: Er diente nicht dem Allmächtigen, sondern dem eigenen Vorteil.",
+   "uk": "Левіт радо пішов до тих, у кого місце вигідніше: служив він не Всевишньому, а власній користі."
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "Какое колено почти исчезло в войне между братьями в конце Книги Шофтим?",
    "en": "Which tribe almost disappeared in the war between brothers at the end of the Book of Judges?",
-   "de": "Welcher Stamm wurde im Bruderkrieg am Ende des Buches Schoftim fast ausgelöscht?"
+   "de": "Welcher Stamm wurde im Bruderkrieg am Ende des Buches Schoftim fast ausgelöscht?",
+   "uk": "Яке коліно майже зникло у війні між братами наприкінці Книги Шофтім?"
   },
   "o": [
    {
     "ru": "Биньямин",
     "en": "Benjamin",
-    "de": "Binjamin"
+    "de": "Binjamin",
+    "uk": "Біньямін"
    },
    {
     "ru": "Нафтали",
     "en": "Naftali",
-    "de": "Naftali"
+    "de": "Naftali",
+    "uk": "Нафталі"
    },
    {
     "ru": "Звулун",
     "en": "Zevulun",
-    "de": "Sewulun"
+    "de": "Sewulun",
+    "uk": "Звулун"
    },
    {
     "ru": "Реувен",
     "en": "Reuben",
-    "de": "Reuwen"
+    "de": "Reuwen",
+    "uk": "Реувен"
    }
   ],
   "e": {
    "ru": "Спаслись лишь шестьсот человек, и весь Израиль плакал и думал, как сохранить это колено.",
    "en": "Only six hundred men survived, and all Israel wept and thought how to save the tribe.",
-   "de": "Nur sechshundert Mann überlebten. Ganz Israel weinte und überlegte, wie der Stamm zu retten ist."
+   "de": "Nur sechshundert Mann überlebten. Ganz Israel weinte und überlegte, wie der Stamm zu retten ist.",
+   "uk": "Урятувалися лише шістсот чоловіків, і весь Ізраїль плакав і думав, як зберегти це коліно."
   }
  },
  {
@@ -111,34 +129,40 @@
   "q": {
    "ru": "Чего весь Израиль потребовал от колена Биньямина после злодеяния в Гиве?",
    "en": "What did all Israel demand of the tribe of Benjamin after the crime in Gibeah?",
-   "de": "Was verlangte ganz Israel nach dem Verbrechen in Giwa vom Stamm Binjamin?"
+   "de": "Was verlangte ganz Israel nach dem Verbrechen in Giwa vom Stamm Binjamin?",
+   "uk": "Чого весь Ізраїль зажадав від коліна Біньяміна після лиходійства в Ґіві?"
   },
   "o": [
    {
     "ru": "Выдать злодеев на суд",
     "en": "To hand over the evildoers for judgment",
-    "de": "Die Verbrecher vor Gericht zu bringen"
+    "de": "Die Verbrecher vor Gericht zu bringen",
+    "uk": "Видати лиходіїв на суд"
    },
    {
     "ru": "Уйти на другой берег Ярдена",
     "en": "To move across the Jordan",
-    "de": "Auf die andere Seite des Jarden zu ziehen"
+    "de": "Auf die andere Seite des Jarden zu ziehen",
+    "uk": "Піти на другий берег Ярдену"
    },
    {
     "ru": "Отдать Гиву колену Дана",
     "en": "To give Gibeah to the tribe of Dan",
-    "de": "Giwa dem Stamm Dan zu geben"
+    "de": "Giwa dem Stamm Dan zu geben",
+    "uk": "Віддати Ґіву коліну Дана"
    },
    {
     "ru": "Заплатить выкуп серебром",
     "en": "To pay a ransom in silver",
-    "de": "Ein Lösegeld in Silber zu zahlen"
+    "de": "Ein Lösegeld in Silber zu zahlen",
+    "uk": "Заплатити викуп сріблом"
    }
   ],
   "e": {
    "ru": "Биньямин отказался: он встал на защиту «своих», а не правды, — и началась война между братьями.",
    "en": "Benjamin refused. It stood up for “its own” and not for the truth — and a war between brothers began.",
-   "de": "Binjamin weigerte sich: Er verteidigte „die eigenen Leute“ statt das Recht. So begann ein Bruderkrieg."
+   "de": "Binjamin weigerte sich: Er verteidigte „die eigenen Leute“ statt das Recht. So begann ein Bruderkrieg.",
+   "uk": "Біньямін відмовився: він став на захист «своїх», а не правди, — і почалася війна між братами."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Как говорит Книга Шофтим о днях, когда «не было царя у Израиля»?",
    "en": "What does the Book of Judges say about the days when “there was no king in Israel”?",
-   "de": "Was sagt das Buch Schoftim über die Tage, als es „keinen König in Israel“ gab?"
+   "de": "Was sagt das Buch Schoftim über die Tage, als es „keinen König in Israel“ gab?",
+   "uk": "Як говорить Книга Шофтім про дні, коли «не було царя в Ізраїлю»?"
   },
   "o": [
    {
     "ru": "«Каждый делал то, что прямо в его глазах»",
     "en": "“Everyone did what was right in his own eyes”",
-    "de": "„Jeder tat, was in seinen Augen recht war“"
+    "de": "„Jeder tat, was in seinen Augen recht war“",
+    "uk": "«Кожен робив те, що здавалося правильним у його очах»"
    },
    {
     "ru": "«Каждый сидел под своей смоковницей»",
     "en": "“Everyone sat under his own fig tree”",
-    "de": "„Jeder saß unter seinem Feigenbaum“"
+    "de": "„Jeder saß unter seinem Feigenbaum“",
+    "uk": "«Кожен сидів під своєю смоковницею»"
    },
    {
     "ru": "«Каждый вышел на войну со своим мечом»",
     "en": "“Everyone went out to war with his own sword”",
-    "de": "„Jeder zog mit seinem Schwert in den Krieg“"
+    "de": "„Jeder zog mit seinem Schwert in den Krieg“",
+    "uk": "«Кожен вийшов на війну зі своїм мечем»"
    },
    {
     "ru": "«Каждый вернулся в город своих отцов»",
     "en": "“Everyone returned to the city of his fathers”",
-    "de": "„Jeder kehrte in die Stadt seiner Väter zurück“"
+    "de": "„Jeder kehrte in die Stadt seiner Väter zurück“",
+    "uk": "«Кожен повернувся до міста своїх батьків»"
    }
   ],
   "e": {
    "ru": "Этими словами книга и кончается: у каждого была своя правда, а общей меры — Торы — над собой не поставили.",
    "en": "The book ends with these words: each had his own truth, and no one placed a shared measure, the Torah, above himself.",
-   "de": "Mit diesen Worten endet das Buch: Jeder hatte seine eigene Wahrheit, aber die Tora stellten sie nicht über sich."
+   "de": "Mit diesen Worten endet das Buch: Jeder hatte seine eigene Wahrheit, aber die Tora stellten sie nicht über sich.",
+   "uk": "Цими словами книга й закінчується: кожен мав свою правду, а спільної міри — Тори — над собою не поставили."
   }
  }
 ]

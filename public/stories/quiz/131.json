@@ -4,34 +4,40 @@
   "q": {
    "ru": "Что одно могло помочь Давиду в пещере, по словам мудрецов, когда у входа стоял Шауль?",
    "en": "According to our Sages, what was the one thing that could help David in the cave with Saul at the entrance?",
-   "de": "Was allein konnte David nach den Worten unserer Weisen in der Höhle helfen, als Schaul am Eingang stand?"
+   "de": "Was allein konnte David nach den Worten unserer Weisen in der Höhle helfen, als Schaul am Eingang stand?",
+   "uk": "Що одне могло допомогти Давидові в печері, за словами мудреців, коли біля входу стояв Шауль?"
   },
   "o": [
    {
     "ru": "Молитва",
     "en": "Prayer",
-    "de": "Das Gebet"
+    "de": "Das Gebet",
+    "uk": "Молитва"
    },
    {
     "ru": "Сила его воинов",
     "en": "The strength of his men",
-    "de": "Die Kraft seiner Männer"
+    "de": "Die Kraft seiner Männer",
+    "uk": "Сила його воїнів"
    },
    {
     "ru": "Хитрый план",
     "en": "A clever plan",
-    "de": "Ein kluger Plan"
+    "de": "Ein kluger Plan",
+    "uk": "Хитрий план"
    },
    {
     "ru": "Большой выкуп",
     "en": "A large ransom",
-    "de": "Ein hohes Lösegeld"
+    "de": "Ein hohes Lösegeld",
+    "uk": "Великий викуп"
    }
   ],
   "e": {
    "ru": "Ни деньги, ни ум, ни сила не спасли бы его. Это Давид и понял.",
    "en": "Neither money, nor cleverness, nor strength would have saved him. That is what David understood.",
-   "de": "Weder Geld noch Klugheit noch Kraft hätten ihn gerettet. Das hatte David verstanden."
+   "de": "Weder Geld noch Klugheit noch Kraft hätten ihn gerettet. Das hatte David verstanden.",
+   "uk": "Ні гроші, ні розум, ні сила не врятували б його. Це Давид і зрозумів."
   }
  },
  {
@@ -40,34 +46,40 @@
   "q": {
    "ru": "Почему Давид в пещере дважды просит «Помилуй меня» — как объясняет Раши?",
    "en": "Why does David say “Have mercy on me” twice in the cave, as Rashi explains?",
-   "de": "Warum bittet David in der Höhle zweimal „Sei mir gnädig“, wie Raschi erklärt?"
+   "de": "Warum bittet David in der Höhle zweimal „Sei mir gnädig“, wie Raschi erklärt?",
+   "uk": "Чому Давид у печері двічі просить «Помилуй мене» — як пояснює Раші?"
   },
   "o": [
    {
     "ru": "Чтобы его не убили и чтобы он сам не убил",
     "en": "So that he will not be killed and will not kill",
-    "de": "Damit er nicht getötet wird und selbst nicht tötet"
+    "de": "Damit er nicht getötet wird und selbst nicht tötet",
+    "uk": "Щоб його не вбили і щоб він сам не вбив"
    },
    {
     "ru": "Чтобы спаслись и он, и все его братья",
     "en": "So that both he and all his brothers will be saved",
-    "de": "Damit er und auch alle seine Brüder gerettet werden"
+    "de": "Damit er und auch alle seine Brüder gerettet werden",
+    "uk": "Щоб урятувалися і він, і всі його брати"
    },
    {
     "ru": "Чтобы получить и царство, и богатство",
     "en": "So that he will receive both a kingdom and riches",
-    "de": "Damit er ein Königreich und auch Reichtum bekommt"
+    "de": "Damit er ein Königreich und auch Reichtum bekommt",
+    "uk": "Щоб отримати і царство, і багатство"
    },
    {
     "ru": "Чтобы его молитву услышали и воины",
     "en": "So that his soldiers will hear the prayer, too",
-    "de": "Damit auch seine Soldaten das Gebet hören"
+    "de": "Damit auch seine Soldaten das Gebet hören",
+    "uk": "Щоб його молитву почули й воїни"
    }
   ],
   "e": {
    "ru": "Давид боялся не только войска снаружи, но и самого себя.",
    "en": "David was afraid not only of the army outside but also of himself.",
-   "de": "David fürchtete nicht nur das Heer draußen, sondern auch sich selbst."
+   "de": "David fürchtete nicht nur das Heer draußen, sondern auch sich selbst.",
+   "uk": "Давид боявся не лише війська назовні, а й самого себе."
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "Без какой заповеди, по словам рабби Нехемьи, Шауль ходил целый час из-за отрезанного края плаща?",
    "en": "Which mitzvah, says Rabbi Nechemiah, did Saul go without for an hour because the edge of his cloak was cut off?",
-   "de": "Welche Mizwa fehlte Schaul nach Rabbi Nechemja eine Stunde lang, weil der Rand seines Mantels abgeschnitten war?"
+   "de": "Welche Mizwa fehlte Schaul nach Rabbi Nechemja eine Stunde lang, weil der Rand seines Mantels abgeschnitten war?",
+   "uk": "Без якої заповіді, за словами рабі Нехемьї, Шауль ходив цілу годину через відрізаний край плаща?"
   },
   "o": [
    {
     "ru": "Цицит",
     "en": "Tzitzit",
-    "de": "Zizit"
+    "de": "Zizit",
+    "uk": "Цицит"
    },
    {
     "ru": "Тфилин",
     "en": "Tefillin",
-    "de": "Tefillin"
+    "de": "Tefillin",
+    "uk": "Тфілін"
    },
    {
     "ru": "Мезуза",
     "en": "Mezuzah",
-    "de": "Mesusa"
+    "de": "Mesusa",
+    "uk": "Мезуза"
    },
    {
     "ru": "Лулав",
     "en": "Lulav",
-    "de": "Lulaw"
+    "de": "Lulaw",
+    "uk": "Лулав"
    }
   ],
   "e": {
    "ru": "Поэтому у Давида и сжалось сердце, хотя сам царь остался цел и невредим.",
    "en": "That is why David’s heart ached, even though the king himself was safe and sound.",
-   "de": "Darum zog sich Davids Herz zusammen, obwohl dem König selbst nichts geschehen war."
+   "de": "Darum zog sich Davids Herz zusammen, obwohl dem König selbst nichts geschehen war.",
+   "uk": "Тому в Давида й стислося серце, хоча сам цар лишився цілий і неушкоджений."
   }
  },
  {
@@ -110,34 +128,40 @@
   "q": {
    "ru": "Как в мидраше Авнер объяснил Шаулю, куда пропал край его плаща?",
    "en": "In the Midrash, how did Abner explain to Saul what had happened to the edge of his cloak?",
-   "de": "Wie erklärte Awner im Midrasch dem König Schaul, wo der Rand seines Mantels geblieben war?"
+   "de": "Wie erklärte Awner im Midrasch dem König Schaul, wo der Rand seines Mantels geblieben war?",
+   "uk": "Як у мідраші Авнер пояснив Шаулеві, куди зник край його плаща?"
   },
   "o": [
    {
     "ru": "Плащ зацепился за колючки",
     "en": "The cloak got caught on thorns",
-    "de": "Der Mantel blieb an Dornen hängen"
+    "de": "Der Mantel blieb an Dornen hängen",
+    "uk": "Плащ зачепився за колючки"
    },
    {
     "ru": "Плащ прогрызли мыши",
     "en": "Mice gnawed at the cloak",
-    "de": "Mäuse haben den Mantel angenagt"
+    "de": "Mäuse haben den Mantel angenagt",
+    "uk": "Плащ прогризли миші"
    },
    {
     "ru": "Плащ обгорел у костра",
     "en": "The cloak was burned by a campfire",
-    "de": "Der Mantel ist am Feuer angebrannt"
+    "de": "Der Mantel ist am Feuer angebrannt",
+    "uk": "Плащ обгорів біля багаття"
    },
    {
     "ru": "Плащ порвал верблюд",
     "en": "A camel tore the cloak",
-    "de": "Ein Kamel hat den Mantel zerrissen"
+    "de": "Ein Kamel hat den Mantel zerrissen",
+    "uk": "Плащ порвав верблюд"
    }
   ],
   "e": {
    "ru": "Потом Давид спросит: «А копьё с кувшином тоже зацепились?»",
    "en": "Later David would ask: “Did the spear and the jug get caught, too?”",
-   "de": "Später fragt David: „Sind der Speer und der Krug auch hängen geblieben?“"
+   "de": "Später fragt David: „Sind der Speer und der Krug auch hängen geblieben?“",
+   "uk": "Потім Давид спитає: «А спис із глеком теж зачепилися?»"
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "За что, по словам мудрецов, Всевышний упрекнул Давида, когда Шауль погиб?",
    "en": "According to our Sages, what did the Almighty reproach David for after Saul died?",
-   "de": "Was warf der Allmächtige David nach den Worten unserer Weisen vor, als Schaul gestorben war?"
+   "de": "Was warf der Allmächtige David nach den Worten unserer Weisen vor, als Schaul gestorben war?",
+   "uk": "За що, за словами мудреців, Всевишній дорікнув Давидові, коли Шауль загинув?"
   },
   "o": [
    {
     "ru": "Он пел о падении Шауля",
     "en": "He sang about Saul’s downfall",
-    "de": "Er sang über den Fall von Schaul"
+    "de": "Er sang über den Fall von Schaul",
+    "uk": "Він співав про падіння Шауля"
    },
    {
     "ru": "Он прогнал слуг Шауля",
     "en": "He drove Saul’s servants away",
-    "de": "Er jagte Schauls Diener fort"
+    "de": "Er jagte Schauls Diener fort",
+    "uk": "Він прогнав слуг Шауля"
    },
    {
     "ru": "Он утаил копьё Шауля",
     "en": "He kept Saul’s spear for himself",
-    "de": "Er behielt Schauls Speer für sich"
+    "de": "Er behielt Schauls Speer für sich",
+    "uk": "Він приховав спис Шауля"
    },
    {
     "ru": "Он поселился в доме Шауля",
     "en": "He moved into Saul’s house",
-    "de": "Er zog in das Haus von Schaul"
+    "de": "Er zog in das Haus von Schaul",
+    "uk": "Він оселився в домі Шауля"
    }
   ],
   "e": {
    "ru": "Давид не стал спорить: «Ошибки — кто их распознает?»",
    "en": "David did not argue: “Who can notice his own mistakes?”",
-   "de": "David widersprach nicht: „Irrtümer – wer erkennt sie?“"
+   "de": "David widersprach nicht: „Irrtümer – wer erkennt sie?“",
+   "uk": "Давид не став сперечатися: «Помилки — хто їх розпізнає?»"
   }
  }
 ]

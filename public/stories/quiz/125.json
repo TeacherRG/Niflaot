@@ -4,34 +4,40 @@
   "q": {
    "ru": "Из какого места был пророк Амос?",
    "en": "What place did the prophet Amos come from?",
-   "de": "Aus welchem Ort kam der Prophet Amos?"
+   "de": "Aus welchem Ort kam der Prophet Amos?",
+   "uk": "З якого місця був пророк Амос?"
   },
   "o": [
    {
     "ru": "Из Ткоа",
     "en": "Tekoa",
-    "de": "Aus Tekoa"
+    "de": "Aus Tekoa",
+    "uk": "Із Ткоа"
    },
    {
     "ru": "Из Яфо",
     "en": "Jaffa",
-    "de": "Aus Jafo"
+    "de": "Aus Jafo",
+    "uk": "З Яфо"
    },
    {
     "ru": "Из Йерихо",
     "en": "Jericho",
-    "de": "Aus Jericho"
+    "de": "Aus Jericho",
+    "uk": "З Єріхо"
    },
    {
     "ru": "Из Шомрона",
     "en": "Samaria",
-    "de": "Aus Schomron"
+    "de": "Aus Schomron",
+    "uk": "Із Шомрона"
    }
   ],
   "e": {
    "ru": "Он был из овцеводов Ткоа, а говорить его послали в северное царство.",
    "en": "He was one of the sheep herders of Tekoa, and he was sent to speak in the northern kingdom.",
-   "de": "Er war einer der Schafzüchter von Tekoa und wurde ins Nordreich geschickt, um dort zu sprechen."
+   "de": "Er war einer der Schafzüchter von Tekoa und wurde ins Nordreich geschickt, um dort zu sprechen.",
+   "uk": "Він був із вівчарів Ткоа, а говорити його послали в північне царство."
   }
  },
  {
@@ -39,34 +45,40 @@
   "q": {
    "ru": "За что в Израиле продавали бедняка, как обличал пророк Амос?",
    "en": "For what price were poor people being sold in Israel, as the prophet Amos charged?",
-   "de": "Wofür verkaufte man in Israel den Armen, wie der Prophet Amos anklagte?"
+   "de": "Wofür verkaufte man in Israel den Armen, wie der Prophet Amos anklagte?",
+   "uk": "За що в Ізраїлі продавали бідняка, як викривав пророк Амос?"
   },
   "o": [
    {
     "ru": "За пару сандалий",
     "en": "For a pair of sandals",
-    "de": "Für ein Paar Sandalen"
+    "de": "Für ein Paar Sandalen",
+    "uk": "За пару сандалів"
    },
    {
     "ru": "За кувшин масла",
     "en": "For a jug of oil",
-    "de": "Für einen Krug Öl"
+    "de": "Für einen Krug Öl",
+    "uk": "За глек олії"
    },
    {
     "ru": "За мешок ячменя",
     "en": "For a sack of barley",
-    "de": "Für einen Sack Gerste"
+    "de": "Für einen Sack Gerste",
+    "uk": "За мішок ячменю"
    },
    {
     "ru": "За старый плащ",
     "en": "For an old cloak",
-    "de": "Für einen alten Mantel"
+    "de": "Für einen alten Mantel",
+    "uk": "За старий плащ"
    }
   ],
   "e": {
    "ru": "Амос обвинил Израиль в том, как богатые обошлись с бедными.",
    "en": "Amos accused Israel of the way the rich treated the poor.",
-   "de": "Amos klagte Israel an, weil die Reichen die Armen so behandelten."
+   "de": "Amos klagte Israel an, weil die Reichen die Armen so behandelten.",
+   "uk": "Амос звинуватив Ізраїль у тому, як багаті повелися з бідними."
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "Почему Всевышний взыскивает с Израиля строже, по словам Амоса?",
    "en": "Why does the Almighty hold Israel more strictly to account, according to Amos?",
-   "de": "Warum zieht der Allmächtige Israel strenger zur Rechenschaft, wie Amos sagt?"
+   "de": "Warum zieht der Allmächtige Israel strenger zur Rechenschaft, wie Amos sagt?",
+   "uk": "Чому Всевишній питає з Ізраїлю суворіше, за словами Амоса?"
   },
   "o": [
    {
     "ru": "Потому что Он избрал и полюбил его",
     "en": "Because He chose and loved Israel",
-    "de": "Weil Er Israel erwählt und lieb gewonnen hat"
+    "de": "Weil Er Israel erwählt und lieb gewonnen hat",
+    "uk": "Бо Він обрав і полюбив його"
    },
    {
     "ru": "Потому что в нём больше всего людей",
     "en": "Because Israel has the most people",
-    "de": "Weil Israel die meisten Menschen hat"
+    "de": "Weil Israel die meisten Menschen hat",
+    "uk": "Бо в ньому найбільше людей"
    },
    {
     "ru": "Потому что он живёт ближе к морю",
     "en": "Because Israel lives nearer to the sea",
-    "de": "Weil Israel näher am Meer lebt"
+    "de": "Weil Israel näher am Meer lebt",
+    "uk": "Бо він живе ближче до моря"
    },
    {
     "ru": "Потому что он победил всех соседей",
     "en": "Because Israel defeated all its neighbors",
-    "de": "Weil Israel alle Nachbarn besiegt hat"
+    "de": "Weil Israel alle Nachbarn besiegt hat",
+    "uk": "Бо він переміг усіх сусідів"
    }
   ],
   "e": {
    "ru": "«Только вас узнал Я» — «узнал» значит «полюбил», объясняет Раши.",
    "en": "“Only you have I known” — “known” means “loved,” Rashi explains.",
-   "de": "„Nur euch habe Ich erkannt“ – „erkannt“ heißt „lieb gewonnen“, erklärt Raschi."
+   "de": "„Nur euch habe Ich erkannt“ – „erkannt“ heißt „lieb gewonnen“, erklärt Raschi.",
+   "uk": "«Тільки вас пізнав Я» — «пізнав» означає «полюбив», пояснює Раші."
   }
  },
  {
@@ -111,34 +129,40 @@
   "q": {
    "ru": "Что объяснял Амос словами «Лев зарычал — кто не испугается?»",
    "en": "What was Amos explaining with the words “The lion has roared — who will not be afraid?”",
-   "de": "Was erklärte Amos mit den Worten: „Der Löwe hat gebrüllt – wer fürchtet sich da nicht?“"
+   "de": "Was erklärte Amos mit den Worten: „Der Löwe hat gebrüllt – wer fürchtet sich da nicht?“",
+   "uk": "Що пояснював Амос словами «Лев загарчав — хто не злякається?»"
   },
   "o": [
    {
     "ru": "Почему он не может молчать",
     "en": "Why he cannot keep silent",
-    "de": "Warum er nicht schweigen kann"
+    "de": "Warum er nicht schweigen kann",
+    "uk": "Чому він не може мовчати"
    },
    {
     "ru": "Почему он ушёл от стада",
     "en": "Why he left his flock",
-    "de": "Warum er seine Herde verließ"
+    "de": "Warum er seine Herde verließ",
+    "uk": "Чому він пішов від отари"
    },
    {
     "ru": "Почему опасно ходить в лес",
     "en": "Why it is dangerous to go into the forest",
-    "de": "Warum es im Wald gefährlich ist"
+    "de": "Warum es im Wald gefährlich ist",
+    "uk": "Чому небезпечно ходити до лісу"
    },
    {
     "ru": "Почему опустели селения",
     "en": "Why the villages are empty",
-    "de": "Warum die Dörfer leer sind"
+    "de": "Warum die Dörfer leer sind",
+    "uk": "Чому спорожніли селища"
    }
   ],
   "e": {
    "ru": "Дальше сказано: «Г-сподь Б-г сказал — кто не станет пророчествовать?»",
    "en": "The verse goes on: “The L-rd G-d has spoken — who will not prophesy?”",
-   "de": "Weiter heißt es: „G-tt, der Ewige, hat gesprochen – wer wird da nicht zum Propheten?“"
+   "de": "Weiter heißt es: „G-tt, der Ewige, hat gesprochen – wer wird da nicht zum Propheten?“",
+   "uk": "Далі сказано: «Г-сподь Б-г сказав — хто не стане пророкувати?»"
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "К чему учат готовиться мудрецы из слов Амоса «Приготовься навстречу Б-гу твоему, Израиль»?",
    "en": "What do our Sages teach us to get ready for from Amos’s words “Prepare to meet your G-d, Israel”?",
-   "de": "Worauf soll man sich vorbereiten, wie unsere Weisen aus Amos’ Worten „Mach dich bereit, deinem G-tt zu begegnen“ lernen?"
+   "de": "Worauf soll man sich vorbereiten, wie unsere Weisen aus Amos’ Worten „Mach dich bereit, deinem G-tt zu begegnen“ lernen?",
+   "uk": "До чого вчать готуватися мудреці зі слів Амоса «Приготуйся назустріч Б-гові твоєму, Ізраїлю»?"
   },
   "o": [
    {
     "ru": "К молитве",
     "en": "Prayer",
-    "de": "Auf das Gebet"
+    "de": "Auf das Gebet",
+    "uk": "До молитви"
    },
    {
     "ru": "К жатве",
     "en": "The harvest",
-    "de": "Auf die Ernte"
+    "de": "Auf die Ernte",
+    "uk": "До жнив"
    },
    {
     "ru": "К дальней дороге",
     "en": "A long journey",
-    "de": "Auf eine weite Reise"
+    "de": "Auf eine weite Reise",
+    "uk": "До далекої дороги"
    },
    {
     "ru": "К войне с соседями",
     "en": "War with the neighbors",
-    "de": "Auf einen Krieg mit den Nachbarn"
+    "de": "Auf einen Krieg mit den Nachbarn",
+    "uk": "До війни із сусідами"
    }
   ],
   "e": {
    "ru": "Перед молитвой приводят в порядок одежду и собираются с мыслями: впереди встреча.",
    "en": "Before praying we straighten our clothes and collect our thoughts: we are on our way to a meeting.",
-   "de": "Vor dem Gebet ordnet man die Kleidung und sammelt die Gedanken: Es ist eine Begegnung."
+   "de": "Vor dem Gebet ordnet man die Kleidung und sammelt die Gedanken: Es ist eine Begegnung.",
+   "uk": "Перед молитвою дають лад одягу й збираються з думками: попереду зустріч."
   }
  }
 ]

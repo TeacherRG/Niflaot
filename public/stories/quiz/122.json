@@ -4,34 +4,40 @@
   "q": {
    "ru": "Что сделал Йехезкель вечером с узлом изгнанника на плече?",
    "en": "What did Ezekiel do one evening with an exile’s bundle on his shoulder?",
-   "de": "Was tat Jecheskel am Abend mit dem Bündel eines Verbannten auf der Schulter?"
+   "de": "Was tat Jecheskel am Abend mit dem Bündel eines Verbannten auf der Schulter?",
+   "uk": "Що зробив Єхезкель увечері з клунком вигнанця на плечі?"
   },
   "o": [
    {
     "ru": "Вышел в темноту через дыру в стене",
     "en": "He went out into the dark through a hole in the wall",
-    "de": "Er ging durch ein Loch in der Wand in die Dunkelheit"
+    "de": "Er ging durch ein Loch in der Wand in die Dunkelheit",
+    "uk": "Вийшов у темряву крізь діру в стіні"
    },
    {
     "ru": "Поднялся на башню и затрубил в шофар",
     "en": "He climbed a tower and blew a shofar",
-    "de": "Er stieg auf einen Turm und blies den Schofar"
+    "de": "Er stieg auf einen Turm und blies den Schofar",
+    "uk": "Піднявся на вежу й засурмив у шофар"
    },
    {
     "ru": "Сел в лодку и уплыл вниз по реке Кевар",
     "en": "He got into a boat and sailed away down the River Chebar",
-    "de": "Er stieg in ein Boot und fuhr den Fluss Kewar weit hinab"
+    "de": "Er stieg in ein Boot und fuhr den Fluss Kewar weit hinab",
+    "uk": "Сів у човен і поплив униз річкою Кевар"
    },
    {
     "ru": "Постучал в дома всех соседей",
     "en": "He knocked at all the neighbors’ doors",
-    "de": "Er klopfte an die Türen aller Nachbarn"
+    "de": "Er klopfte an die Türen aller Nachbarn",
+    "uk": "Постукав у доми всіх сусідів"
    }
   ],
   "e": {
    "ru": "Он показал людям то, чего они не хотели слышать: Йерушалаим ждёт изгнание.",
    "en": "He showed people what they didn’t want to hear: exile was coming to Jerusalem.",
-   "de": "Er zeigte den Menschen, was sie nicht hören wollten: Auf Jeruschalajim wartet die Verbannung."
+   "de": "Er zeigte den Menschen, was sie nicht hören wollten: Auf Jeruschalajim wartet die Verbannung.",
+   "uk": "Він показав людям те, чого вони не хотіли чути: на Єрушалаїм чекає вигнання."
   }
  },
  {
@@ -40,34 +46,40 @@
   "q": {
    "ru": "Как сбылись слова Йехезкеля, что царь придёт в Вавилон, но не увидит его?",
    "en": "How did Ezekiel’s words come true that the king would come to Babylon but not see it?",
-   "de": "Wie erfüllten sich Jecheskels Worte, der König werde nach Babylon kommen, es aber nicht sehen?"
+   "de": "Wie erfüllten sich Jecheskels Worte, der König werde nach Babylon kommen, es aber nicht sehen?",
+   "uk": "Як збулися слова Єхезкеля, що цар прийде до Вавилона, але не побачить його?"
   },
   "o": [
    {
     "ru": "Враги ослепили Цидкияґу и привели его туда",
     "en": "The enemy blinded Zedekiah and brought him there",
-    "de": "Die Feinde blendeten Zidkijahu und brachten ihn dorthin"
+    "de": "Die Feinde blendeten Zidkijahu und brachten ihn dorthin",
+    "uk": "Вороги осліпили Цідкіягу й привели його туди"
    },
    {
     "ru": "Цидкияґу вошёл в город ночью и сразу бежал",
     "en": "Zedekiah entered the city at night and fled at once",
-    "de": "Zidkijahu kam nachts in die Stadt und floh sofort"
+    "de": "Zidkijahu kam nachts in die Stadt und floh sofort",
+    "uk": "Цідкіягу ввійшов до міста вночі й одразу втік"
    },
    {
     "ru": "Вавилон разрушили, пока Цидкияґу был в пути",
     "en": "Babylon was destroyed while Zedekiah was on his way",
-    "de": "Babylon wurde zerstört, während Zidkijahu unterwegs war"
+    "de": "Babylon wurde zerstört, während Zidkijahu unterwegs war",
+    "uk": "Вавилон зруйнували, поки Цідкіягу був у дорозі"
    },
    {
     "ru": "Цидкияґу всю дорогу вёл слепой проводник",
     "en": "A blind guide led Zedekiah all the way",
-    "de": "Ein blinder Führer begleitete Zidkijahu den ganzen Weg"
+    "de": "Ein blinder Führer begleitete Zidkijahu den ganzen Weg",
+    "uk": "Цідкіягу всю дорогу вів сліпий провідник"
    }
   ],
   "e": {
    "ru": "Он бежал ночью через пролом, как показал пророк, и был схвачен.",
    "en": "He fled at night through a breach, just as the prophet had shown, and was caught.",
-   "de": "Er floh nachts durch eine Bresche, wie der Prophet es gezeigt hatte, und wurde gefasst."
+   "de": "Er floh nachts durch eine Bresche, wie der Prophet es gezeigt hatte, und wurde gefasst.",
+   "uk": "Він тікав уночі крізь пролом, як показав пророк, і його схопили."
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "Как люди отвечали на предупреждения Йехезкеля?",
    "en": "How did people answer Ezekiel’s warnings?",
-   "de": "Was sagten die Leute zu Jecheskels Warnungen?"
+   "de": "Was sagten die Leute zu Jecheskels Warnungen?",
+   "uk": "Як люди відповідали на попередження Єхезкеля?"
   },
   "o": [
    {
     "ru": "«Это о далёких временах»",
     "en": "“That is about far-off times”",
-    "de": "„Das gilt für ferne Zeiten“"
+    "de": "„Das gilt für ferne Zeiten“",
+    "uk": "«Це про далекі часи»"
    },
    {
     "ru": "«Мы сейчас же всё исправим»",
     "en": "“We will put everything right at once”",
-    "de": "„Wir ändern sofort alles“"
+    "de": "„Wir ändern sofort alles“",
+    "uk": "«Ми зараз же все виправимо»"
    },
    {
     "ru": "«Веди нас на войну»",
     "en": "“Lead us to war”",
-    "de": "„Führe uns in den Krieg“"
+    "de": "„Führe uns in den Krieg“",
+    "uk": "«Веди нас на війну»"
    },
    {
     "ru": "«Спроси об этом царя»",
     "en": "“Ask the king about it”",
-    "de": "„Frag den König danach“"
+    "de": "„Frag den König danach“",
+    "uk": "«Запитай про це царя»"
    }
   ],
   "e": {
    "ru": "Всевышний ответил: «Не будет больше отложено ни одно из слов Моих».",
    "en": "The Almighty answered that not one of His words would be put off any longer.",
-   "de": "Der Allmächtige antwortete: „Keines Meiner Worte wird länger aufgeschoben.“"
+   "de": "Der Allmächtige antwortete: „Keines Meiner Worte wird länger aufgeschoben.“",
+   "uk": "Всевишній відповів: «Не буде більше відкладено жодного зі слів Моїх»."
   }
  },
  {
@@ -110,34 +128,40 @@
   "q": {
    "ru": "С кем Йехезкель сравнил лжепророков, которые успокаивали людей?",
    "en": "To whom did Ezekiel compare the false prophets who soothed the people?",
-   "de": "Mit wem verglich Jecheskel die falschen Propheten, die die Menschen beruhigten?"
+   "de": "Mit wem verglich Jecheskel die falschen Propheten, die die Menschen beruhigten?",
+   "uk": "З ким Єхезкель порівняв лжепророків, які заспокоювали людей?"
   },
   "o": [
    {
     "ru": "С теми, кто белит шаткую стену",
     "en": "To people who whitewash a shaky wall",
-    "de": "Mit Leuten, die eine wacklige Mauer weiß anstreichen"
+    "de": "Mit Leuten, die eine wacklige Mauer weiß anstreichen",
+    "uk": "З тими, хто білить хистку стіну"
    },
    {
     "ru": "С теми, кто строит дом без крыши",
     "en": "To people who build a house without a roof",
-    "de": "Mit Leuten, die ein Haus ohne Dach bauen"
+    "de": "Mit Leuten, die ein Haus ohne Dach bauen",
+    "uk": "З тими, хто будує дім без даху"
    },
    {
     "ru": "С теми, кто сеет в бурю",
     "en": "To people who sow in a storm",
-    "de": "Mit Leuten, die im Sturm säen"
+    "de": "Mit Leuten, die im Sturm säen",
+    "uk": "З тими, хто сіє в бурю"
    },
    {
     "ru": "С теми, кто спит на башне",
     "en": "To people who sleep on a watchtower",
-    "de": "Mit Leuten, die auf dem Wachturm schlafen"
+    "de": "Mit Leuten, die auf dem Wachturm schlafen",
+    "uk": "З тими, хто спить на вежі"
    }
   ],
   "e": {
    "ru": "Красиво, трещин не видно — но в первую же бурю стена рухнет.",
    "en": "It looks nice and hides the cracks — but in the first storm the wall will fall.",
-   "de": "Es sieht schön aus, kein Riss ist zu sehen – aber beim ersten Sturm stürzt die Mauer ein."
+   "de": "Es sieht schön aus, kein Riss ist zu sehen – aber beim ersten Sturm stürzt die Mauer ein.",
+   "uk": "Гарно, тріщин не видно — але першої ж бурі стіна впаде."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Почему, по словам мудрецов, Йехезкель назвал вместе Ноаха, Даниэля и Иова?",
    "en": "Why, according to our Sages, did Ezekiel name Noach, Daniel and Job together?",
-   "de": "Warum nannte Jecheskel nach den Worten unserer Weisen gerade Noach, Daniel und Ijow zusammen?"
+   "de": "Warum nannte Jecheskel nach den Worten unserer Weisen gerade Noach, Daniel und Ijow zusammen?",
+   "uk": "Чому, за словами мудреців, Єхезкель назвав разом Ноаха, Даніеля та Іова?"
   },
   "o": [
    {
     "ru": "Каждый видел мир построенным, разрушенным и снова построенным",
     "en": "Each saw his world built, destroyed and built again",
-    "de": "Jeder sah seine Welt aufgebaut, zerstört und wieder aufgebaut"
+    "de": "Jeder sah seine Welt aufgebaut, zerstört und wieder aufgebaut",
+    "uk": "Кожен бачив світ збудованим, зруйнованим і знову збудованим"
    },
    {
     "ru": "Каждый из них был царём и пророком",
     "en": "Each of them was a king and a prophet",
-    "de": "Jeder von ihnen war König und Prophet"
+    "de": "Jeder von ihnen war König und Prophet",
+    "uk": "Кожен із них був царем і пророком"
    },
    {
     "ru": "Все трое жили в одном городе и вместе учились мудрости",
     "en": "All three lived in the same city and studied wisdom together",
-    "de": "Alle drei lebten in derselben Stadt und lernten dort zusammen die Weisheit"
+    "de": "Alle drei lebten in derselben Stadt und lernten dort zusammen die Weisheit",
+    "uk": "Усі троє жили в одному місті й разом навчалися мудрості"
    },
    {
     "ru": "Каждый из них построил ковчег",
     "en": "Each of them built an ark",
-    "de": "Jeder von ihnen baute eine Arche"
+    "de": "Jeder von ihnen baute eine Arche",
+    "uk": "Кожен із них збудував ковчег"
    }
   ],
   "e": {
    "ru": "В этом спрятано утешение: за разрушенным миром приходит отстроенный.",
    "en": "A comfort is hidden here: after a world destroyed comes a world rebuilt.",
-   "de": "Darin ist ein Trost versteckt: Auf die zerstörte Welt folgt eine wieder aufgebaute."
+   "de": "Darin ist ein Trost versteckt: Auf die zerstörte Welt folgt eine wieder aufgebaute.",
+   "uk": "У цьому сховано розраду: за зруйнованим світом приходить відбудований."
   }
  }
 ]

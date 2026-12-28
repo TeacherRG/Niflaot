@@ -5,34 +5,40 @@
   "q": {
    "ru": "О чём, по словам мудрецов, посланник Всевышнего напомнил Йеґошуа у стен Йерихо?",
    "en": "According to our Sages, what did the messenger of the Almighty remind Joshua of near Jericho?",
-   "de": "Woran erinnerte der Bote des Allmächtigen Jehoschua bei Jericho, wie unsere Weisen sagen?"
+   "de": "Woran erinnerte der Bote des Allmächtigen Jehoschua bei Jericho, wie unsere Weisen sagen?",
+   "uk": "Про що, за словами мудреців, посланець Всевишнього нагадав Єгошуа біля мурів Єріхо?"
   },
   "o": [
    {
     "ru": "И в дни войны нельзя оставлять изучение Торы",
     "en": "Even in days of war one must not leave off learning Torah",
-    "de": "Auch in Kriegstagen darf man das Lernen der Tora nicht aufgeben"
+    "de": "Auch in Kriegstagen darf man das Lernen der Tora nicht aufgeben",
+    "uk": "І в дні війни не можна полишати вивчення Тори"
    },
    {
     "ru": "Перед битвой нужно пересчитать всех воинов Израиля",
     "en": "Before a battle all the warriors of Israel must be counted",
-    "de": "Vor einer Schlacht muss man alle Krieger Israels zählen"
+    "de": "Vor einer Schlacht muss man alle Krieger Israels zählen",
+    "uk": "Перед битвою треба перелічити всіх воїнів Ізраїлю"
    },
    {
     "ru": "Пора поставить над народом Израиля царя",
     "en": "It is time to set a king over the people of Israel",
-    "de": "Es ist Zeit, einen König über das Volk Israel zu setzen"
+    "de": "Es ist Zeit, einen König über das Volk Israel zu setzen",
+    "uk": "Час поставити над народом Ізраїлю царя"
    },
    {
     "ru": "Нужно вернуться за Ярден и ждать весны",
     "en": "They must go back across the Jordan and wait for spring",
-    "de": "Sie müssen über den Jarden zurück und auf den Frühling warten"
+    "de": "Sie müssen über den Jarden zurück und auf den Frühling warten",
+    "uk": "Треба повернутися за Ярден і чекати весни"
    }
   ],
   "e": {
    "ru": "Меч защищает тело, а Тора — источник самой победы.",
    "en": "The sword protects the body, but the Torah is the very source of victory.",
-   "de": "Das Schwert schützt den Körper, aber die Tora ist die Quelle des Sieges."
+   "de": "Das Schwert schützt den Körper, aber die Tora ist die Quelle des Sieges.",
+   "uk": "Меч захищає тіло, а Тора — джерело самої перемоги."
   }
  },
  {
@@ -40,34 +46,40 @@
   "q": {
    "ru": "Что народ Израиля делал у стен Йерихо шесть дней подряд?",
    "en": "What did the people of Israel do at the walls of Jericho six days in a row?",
-   "de": "Was tat das Volk Israel sechs Tage hintereinander vor den Mauern von Jericho?"
+   "de": "Was tat das Volk Israel sechs Tage hintereinander vor den Mauern von Jericho?",
+   "uk": "Що народ Ізраїлю робив біля мурів Єріхо шість днів поспіль?"
   },
   "o": [
    {
     "ru": "Раз в день молча обходил город",
     "en": "Walked around the city once a day in silence",
-    "de": "Es ging einmal am Tag schweigend um die Stadt"
+    "de": "Es ging einmal am Tag schweigend um die Stadt",
+    "uk": "Раз на день мовчки обходив місто"
    },
    {
     "ru": "Строил тараны и высокие лестницы",
     "en": "Built battering rams and tall ladders",
-    "de": "Es baute Rammböcke und hohe Leitern"
+    "de": "Es baute Rammböcke und hohe Leitern",
+    "uk": "Будував тарани й високі драбини"
    },
    {
     "ru": "Копал под стеной тайный ход",
     "en": "Dug a secret tunnel under the wall",
-    "de": "Es grub einen geheimen Gang unter der Mauer"
+    "de": "Es grub einen geheimen Gang unter der Mauer",
+    "uk": "Копав під муром таємний хід"
    },
    {
     "ru": "Пускал через стену горящие стрелы",
     "en": "Shot burning arrows over the wall",
-    "de": "Es schoss brennende Pfeile über die Mauer"
+    "de": "Es schoss brennende Pfeile über die Mauer",
+    "uk": "Пускав через мур вогняні стріли"
    }
   ],
   "e": {
    "ru": "Слышны были только шаги и голос шофаров: кричать Йеґошуа запретил до особого знака.",
    "en": "Only footsteps and shofars were heard: Joshua forbade any shouting until he gave the word.",
-   "de": "Man hörte nur Schritte und Schofarot: Rufen durfte man erst, wenn Jehoschua es sagte."
+   "de": "Man hörte nur Schritte und Schofarot: Rufen durfte man erst, wenn Jehoschua es sagte.",
+   "uk": "Чути було тільки кроки й голос шофарів: кричати Єгошуа заборонив до особливого знаку."
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "Сколько раз народ Израиля обошёл Йерихо в тот день, когда рухнули стены?",
    "en": "How many times did the people of Israel walk around Jericho on the day the walls fell?",
-   "de": "Wie oft zog das Volk Israel an dem Tag um Jericho, an dem die Mauern einstürzten?"
+   "de": "Wie oft zog das Volk Israel an dem Tag um Jericho, an dem die Mauern einstürzten?",
+   "uk": "Скільки разів народ Ізраїлю обійшов Єріхо того дня, коли впали мури?"
   },
   "o": [
    {
     "ru": "Семь раз",
     "en": "Seven times",
-    "de": "Siebenmal"
+    "de": "Siebenmal",
+    "uk": "Сім разів"
    },
    {
     "ru": "Один раз",
     "en": "Once",
-    "de": "Einmal"
+    "de": "Einmal",
+    "uk": "Один раз"
    },
    {
     "ru": "Три раза",
     "en": "Three times",
-    "de": "Dreimal"
+    "de": "Dreimal",
+    "uk": "Три рази"
    },
    {
     "ru": "Двенадцать раз",
     "en": "Twelve times",
-    "de": "Zwölfmal"
+    "de": "Zwölfmal",
+    "uk": "Дванадцять разів"
    }
   ],
   "e": {
    "ru": "Это был седьмой день. После седьмого круга затрубили шофары, народ закричал — и стена пала.",
    "en": "It was the seventh day. After the seventh circle the shofars blew, the people shouted, and the wall fell.",
-   "de": "Es war der siebte Tag. Nach der siebten Runde ertönten die Schofarot, das Volk schrie, und die Mauer fiel."
+   "de": "Es war der siebte Tag. Nach der siebten Runde ertönten die Schofarot, das Volk schrie, und die Mauer fiel.",
+   "uk": "Це був сьомий день. Після сьомого кола засурмили шофари, народ закричав — і мур упав."
   }
  },
  {
@@ -110,34 +128,40 @@
   "q": {
    "ru": "Кого разведчики вывели из Йерихо, когда город пал?",
    "en": "Whom did the spies bring out of Jericho when the city fell?",
-   "de": "Wen führten die Kundschafter aus Jericho hinaus, als die Stadt fiel?"
+   "de": "Wen führten die Kundschafter aus Jericho hinaus, als die Stadt fiel?",
+   "uk": "Кого розвідники вивели з Єріхо, коли місто впало?"
   },
   "o": [
    {
     "ru": "Рахав и всю её родню",
     "en": "Rahab and all her relatives",
-    "de": "Rachaw und alle ihre Verwandten"
+    "de": "Rachaw und alle ihre Verwandten",
+    "uk": "Рахав і всю її рідню"
    },
    {
     "ru": "Царя Йерихо и его сыновей",
     "en": "The king of Jericho and his sons",
-    "de": "Den König von Jericho und seine Söhne"
+    "de": "Den König von Jericho und seine Söhne",
+    "uk": "Царя Єріхо та його синів"
    },
    {
     "ru": "Начальника городской стражи с семьёй",
     "en": "The captain of the city guard and his family",
-    "de": "Den Hauptmann der Stadtwache und seine Familie"
+    "de": "Den Hauptmann der Stadtwache und seine Familie",
+    "uk": "Начальника міської варти з родиною"
    },
    {
     "ru": "Купцов, пришедших из Египта",
     "en": "Merchants who had come from Egypt",
-    "de": "Händler, die aus Ägypten gekommen waren"
+    "de": "Händler, die aus Ägypten gekommen waren",
+    "uk": "Купців, що прийшли з Єгипту"
    }
   ],
   "e": {
    "ru": "Так Йеґошуа исполнил клятву, которую разведчики дали Рахав.",
    "en": "This is how Joshua kept the oath that the spies had sworn to Rahab.",
-   "de": "So hielt Jehoschua den Schwur, den die Kundschafter Rachaw gegeben hatten."
+   "de": "So hielt Jehoschua den Schwur, den die Kundschafter Rachaw gegeben hatten.",
+   "uk": "Так Єгошуа виконав клятву, яку розвідники дали Рахав."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Что полагалось сделать с серебром и золотом, найденным в Йерихо?",
    "en": "What was to be done with the silver and gold found in Jericho?",
-   "de": "Was sollte mit dem Silber und Gold geschehen, das man in Jericho fand?"
+   "de": "Was sollte mit dem Silber und Gold geschehen, das man in Jericho fand?",
+   "uk": "Що належало зробити зі сріблом і золотом, знайденим у Єріхо?"
   },
   "o": [
    {
     "ru": "Отдать в сокровищницу Г-спода",
     "en": "It was to go into the treasury of the L-rd",
-    "de": "Es sollte in die Schatzkammer des Ewigen kommen"
+    "de": "Es sollte in die Schatzkammer des Ewigen kommen",
+    "uk": "Віддати до скарбниці Г-спода"
    },
    {
     "ru": "Разделить поровну между воинами",
     "en": "It was to be shared equally among the warriors",
-    "de": "Es sollte gleichmäßig unter den Kriegern verteilt werden"
+    "de": "Es sollte gleichmäßig unter den Kriegern verteilt werden",
+    "uk": "Розділити порівну між воїнами"
    },
    {
     "ru": "Обменять на хлеб для всего народа",
     "en": "It was to be traded for bread for the whole people",
-    "de": "Es sollte gegen Brot für das ganze Volk getauscht werden"
+    "de": "Es sollte gegen Brot für das ganze Volk getauscht werden",
+    "uk": "Обміняти на хліб для всього народу"
    },
    {
     "ru": "Подарить Рахав за её смелость",
     "en": "It was to be given to Rahab for her courage",
-    "de": "Es sollte Rachaw für ihren Mut geschenkt werden"
+    "de": "Es sollte Rachaw für ihren Mut geschenkt werden",
+    "uk": "Подарувати Рахав за її сміливість"
    }
   ],
   "e": {
    "ru": "Йерихо был первым взятым городом страны, а первое посвящают Всевышнему.",
    "en": "Jericho was the first city of the land to be taken, and the first of everything is given to the Almighty.",
-   "de": "Jericho war die erste eroberte Stadt des Landes, und das Erste gibt man dem Allmächtigen."
+   "de": "Jericho war die erste eroberte Stadt des Landes, und das Erste gibt man dem Allmächtigen.",
+   "uk": "Єріхо було першим здобутим містом країни, а перше присвячують Всевишньому."
   }
  }
 ]

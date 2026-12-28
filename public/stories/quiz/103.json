@@ -5,34 +5,40 @@
   "q": {
    "ru": "О какой любви, по словам мудрецов, говорит Песнь Песней?",
    "en": "What love does the Song of Songs speak of, according to our Sages?",
-   "de": "Von welcher Liebe spricht Schir HaSchirim nach unseren Weisen?"
+   "de": "Von welcher Liebe spricht Schir HaSchirim nach unseren Weisen?",
+   "uk": "Про яку любов, за словами мудреців, говорить Пісня над піснями?"
   },
   "o": [
    {
     "ru": "О любви Всевышнего и народа Израиля",
     "en": "The love between the Almighty and Israel",
-    "de": "Von der Liebe zwischen dem Allmächtigen und Israel"
+    "de": "Von der Liebe zwischen dem Allmächtigen und Israel",
+    "uk": "Про любов Всевишнього і народу Ізраїлю"
    },
    {
     "ru": "О любви Яакова и Рахели",
     "en": "The love between Yaakov and Rachel",
-    "de": "Von der Liebe zwischen Jaakow und Rachel"
+    "de": "Von der Liebe zwischen Jaakow und Rachel",
+    "uk": "Про любов Яакова і Рахелі"
    },
    {
     "ru": "О дружбе Давида и Йонатана",
     "en": "The friendship of David and Jonathan",
-    "de": "Von der Freundschaft zwischen David und Jonatan"
+    "de": "Von der Freundschaft zwischen David und Jonatan",
+    "uk": "Про дружбу Давида і Йонатана"
    },
    {
     "ru": "О любви Шломо и царицы Шва",
     "en": "The love between Solomon and the Queen of Sheba",
-    "de": "Von der Liebe zwischen Schlomo und der Königin von Schwa"
+    "de": "Von der Liebe zwischen Schlomo und der Königin von Schwa",
+    "uk": "Про любов Шломо і цариці Шеви"
    }
   ],
   "e": {
    "ru": "Рабби Акива сказал: «Все Писания — святы, а Песнь Песней — святая святых».",
    "en": "Rabbi Akiva said: “All the Writings are holy, but the Song of Songs is the holy of holies.”",
-   "de": "Rabbi Akiwa sagte: „Alle Schriften sind heilig, doch Schir HaSchirim ist das Allerheiligste.“"
+   "de": "Rabbi Akiwa sagte: „Alle Schriften sind heilig, doch Schir HaSchirim ist das Allerheiligste.“",
+   "uk": "Рабі Аківа сказав: «Усі Писання — святі, а Пісня над піснями — свята святих»."
   }
  },
  {
@@ -40,34 +46,40 @@
   "q": {
    "ru": "В какой праздник читают Песнь Песней?",
    "en": "On which holiday do we read the Song of Songs?",
-   "de": "An welchem Fest liest man Schir HaSchirim?"
+   "de": "An welchem Fest liest man Schir HaSchirim?",
+   "uk": "На яке свято читають Пісню над піснями?"
   },
   "o": [
    {
     "ru": "В Песах",
     "en": "Pesach",
-    "de": "An Pessach"
+    "de": "An Pessach",
+    "uk": "На Песах"
    },
    {
     "ru": "В Шавуот",
     "en": "Shavuot",
-    "de": "An Schawuot"
+    "de": "An Schawuot",
+    "uk": "На Шавуот"
    },
    {
     "ru": "В Пурим",
     "en": "Purim",
-    "de": "An Purim"
+    "de": "An Purim",
+    "uk": "На Пурим"
    },
    {
     "ru": "В Суккот",
     "en": "Sukkot",
-    "de": "An Sukkot"
+    "de": "An Sukkot",
+    "uk": "На Суккот"
    }
   ],
   "e": {
    "ru": "«Зима прошла» — это о выходе из Египта: кончилось рабство, настало время песни.",
    "en": "“The winter is past” speaks of leaving Egypt: slavery is over, and it is time to sing.",
-   "de": "„Der Winter ist vorbei“ meint den Auszug aus Ägypten: Die Sklaverei ist zu Ende, jetzt wird gesungen."
+   "de": "„Der Winter ist vorbei“ meint den Auszug aus Ägypten: Die Sklaverei ist zu Ende, jetzt wird gesungen.",
+   "uk": "«Зима минула» — це про вихід із Єгипту: скінчилося рабство, настав час пісні."
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "Что, по словам Песни Песней, не могут погасить большие воды?",
    "en": "What can great waters not put out, according to the Song of Songs?",
-   "de": "Was können große Wasser laut Schir HaSchirim nicht löschen?"
+   "de": "Was können große Wasser laut Schir HaSchirim nicht löschen?",
+   "uk": "Чого, за словами Пісні над піснями, не можуть погасити великі води?"
   },
   "o": [
    {
     "ru": "Любовь",
     "en": "Love",
-    "de": "Die Liebe"
+    "de": "Die Liebe",
+    "uk": "Любові"
    },
    {
     "ru": "Светильник",
     "en": "A lamp",
-    "de": "Die Lampe"
+    "de": "Die Lampe",
+    "uk": "Світильника"
    },
    {
     "ru": "Солнце",
     "en": "The sun",
-    "de": "Die Sonne"
+    "de": "Die Sonne",
+    "uk": "Сонця"
    },
    {
     "ru": "Костёр",
     "en": "A campfire",
-    "de": "Das Lagerfeuer"
+    "de": "Das Lagerfeuer",
+    "uk": "Багаття"
    }
   ],
   "e": {
    "ru": "Большие воды — это все изгнания и беды: любовь народа к Всевышнему они не погасили.",
    "en": "The great waters are all the exiles and troubles. They never put out our people’s love for the Almighty.",
-   "de": "Die großen Wasser sind alle Verbannungen und Nöte. Die Liebe zum Allmächtigen löschten sie nicht."
+   "de": "Die großen Wasser sind alle Verbannungen und Nöte. Die Liebe zum Allmächtigen löschten sie nicht.",
+   "uk": "Великі води — це всі вигнання й біди: любові народу до Всевишнього вони не погасили."
   }
  },
  {
@@ -110,34 +128,40 @@
   "q": {
    "ru": "Какая нить, по словам Коґелета, не скоро порвётся?",
    "en": "Which cord is not quickly broken, according to Kohelet?",
-   "de": "Welche Schnur reißt laut Kohelet nicht so schnell?"
+   "de": "Welche Schnur reißt laut Kohelet nicht so schnell?",
+   "uk": "Яка нитка, за словами Коелета, не скоро порветься?"
   },
   "o": [
    {
     "ru": "Тройная",
     "en": "A threefold one",
-    "de": "Die dreifache"
+    "de": "Die dreifache",
+    "uk": "Потрійна"
    },
    {
     "ru": "Золотая",
     "en": "A golden one",
-    "de": "Die goldene"
+    "de": "Die goldene",
+    "uk": "Золота"
    },
    {
     "ru": "Шёлковая",
     "en": "A silken one",
-    "de": "Die seidene"
+    "de": "Die seidene",
+    "uk": "Шовкова"
    },
    {
     "ru": "Красная",
     "en": "A red one",
-    "de": "Die rote"
+    "de": "Die rote",
+    "uk": "Червона"
    }
   ],
   "e": {
    "ru": "Это о дружбе: «Двоим лучше, чем одному», а вместе люди ещё крепче.",
    "en": "It is about friendship: “Two are better than one”, and together people are stronger still.",
-   "de": "Es geht um Freundschaft: „Zwei haben es besser als einer“, und gemeinsam ist man noch stärker."
+   "de": "Es geht um Freundschaft: „Zwei haben es besser als einer“, und gemeinsam ist man noch stärker.",
+   "uk": "Це про дружбу: «Двом краще, ніж одному», а гуртом люди ще міцніші."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Когда, по словам мудрецов, Шломо написал книгу Коґелет?",
    "en": "When, according to our Sages, did Solomon write Kohelet?",
-   "de": "Wann schrieb Schlomo laut unseren Weisen das Buch Kohelet?"
+   "de": "Wann schrieb Schlomo laut unseren Weisen das Buch Kohelet?",
+   "uk": "Коли, за словами мудреців, Шломо написав книгу Коелет?"
   },
   "o": [
    {
     "ru": "В старости, подводя итог",
     "en": "In old age, summing it all up",
-    "de": "Im Alter, als er Bilanz zog"
+    "de": "Im Alter, als er Bilanz zog",
+    "uk": "На старості, підбиваючи підсумок"
    },
    {
     "ru": "В юности, когда пел о любви",
     "en": "In youth, when he sang of love",
-    "de": "In der Jugend, als er von Liebe sang"
+    "de": "In der Jugend, als er von Liebe sang",
+    "uk": "У юності, коли співав про любов"
    },
    {
     "ru": "В зрелости, когда учил правилам",
     "en": "In his middle years, when he taught rules",
-    "de": "Als Erwachsener, als er Regeln lehrte"
+    "de": "Als Erwachsener, als er Regeln lehrte",
+    "uk": "У зрілості, коли навчав правил"
    },
    {
     "ru": "В детстве, когда жил у Давида",
     "en": "In childhood, when he lived with David",
-    "de": "In der Kindheit, als er bei David lebte"
+    "de": "In der Kindheit, als er bei David lebte",
+    "uk": "У дитинстві, коли жив у Давида"
    }
   ],
   "e": {
    "ru": "В юности он написал Песнь Песней, в зрелости — Мишлей, а в старости — Коґелет.",
    "en": "He wrote the Song of Songs in his youth, Mishlei in his middle years, and Kohelet in his old age.",
-   "de": "Als junger Mann schrieb er Schir HaSchirim, als Erwachsener Mischle und im Alter Kohelet."
+   "de": "Als junger Mann schrieb er Schir HaSchirim, als Erwachsener Mischle und im Alter Kohelet.",
+   "uk": "У юності він написав Пісню над піснями, у зрілості — Мішлей, а на старості — Коелет."
   }
  }
 ]

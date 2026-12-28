@@ -4,34 +4,40 @@
   "q": {
    "ru": "Чьё имя стоит в заголовке девяностой главы Теґилим?",
    "en": "Whose name stands in the heading of chapter ninety of Tehillim?",
-   "de": "Wessen Name steht über Kapitel 90 der Tehillim?"
+   "de": "Wessen Name steht über Kapitel 90 der Tehillim?",
+   "uk": "Чиє ім’я стоїть у заголовку дев’яностої глави Тегілім?"
   },
   "o": [
    {
     "ru": "Моше",
     "en": "Moshe’s",
-    "de": "Der von Mosche"
+    "de": "Der von Mosche",
+    "uk": "Моше"
    },
    {
     "ru": "Шломо",
     "en": "Solomon’s",
-    "de": "Der von Schlomo"
+    "de": "Der von Schlomo",
+    "uk": "Шломо"
    },
    {
     "ru": "Асафа",
     "en": "Asaph’s",
-    "de": "Der von Assaf"
+    "de": "Der von Assaf",
+    "uk": "Асафа"
    },
    {
     "ru": "Авраґама",
     "en": "Avraham’s",
-    "de": "Der von Awraham"
+    "de": "Der von Awraham",
+    "uk": "Аврагама"
    }
   ],
   "e": {
    "ru": "«Молитва Моше, человека Б-жьего» — такой заголовок есть только у этой главы.",
    "en": "“A prayer of Moshe, the man of G-d.” No other chapter has such a heading.",
-   "de": "„Ein Gebet von Mosche, dem Mann G-ttes“: Diese Überschrift gibt es nur einmal."
+   "de": "„Ein Gebet von Mosche, dem Mann G-ttes“: Diese Überschrift gibt es nur einmal.",
+   "uk": "«Молитва Моше, чоловіка Б-жого» — такий заголовок має лише ця глава."
   }
  },
  {
@@ -40,34 +46,40 @@
   "q": {
    "ru": "О чём просит Моше словами «Научи нас счислять дни наши»?",
    "en": "What does Moshe ask for with the words “Teach us to count our days”?",
-   "de": "Worum bittet Mosche mit den Worten „Lehre uns, unsere Tage zu zählen“?"
+   "de": "Worum bittet Mosche mit den Worten „Lehre uns, unsere Tage zu zählen“?",
+   "uk": "Про що просить Моше словами «Навчи нас лічити дні наші»?"
   },
   "o": [
    {
     "ru": "О мудром сердце, чтобы не тратить время зря",
     "en": "A wise heart, so as not to waste time",
-    "de": "Um ein weises Herz, das keine Zeit vergeudet"
+    "de": "Um ein weises Herz, das keine Zeit vergeudet",
+    "uk": "Про мудре серце, щоб не марнувати час"
    },
    {
     "ru": "О долгой жизни, чтобы дожить до ста лет",
     "en": "A long life, so as to reach a hundred",
-    "de": "Um ein langes Leben von mindestens hundert Jahren"
+    "de": "Um ein langes Leben von mindestens hundert Jahren",
+    "uk": "Про довге життя, щоб дожити до ста років"
    },
    {
     "ru": "О хорошей памяти, чтобы не забыть праздники",
     "en": "A good memory, so as not to forget the holidays",
-    "de": "Um ein gutes Gedächtnis, das kein Fest vergisst"
+    "de": "Um ein gutes Gedächtnis, das kein Fest vergisst",
+    "uk": "Про добру пам’ять, щоб не забути свята"
    },
    {
     "ru": "О тайном знании, чтобы узнать будущее",
     "en": "Secret knowledge, so as to learn the future",
-    "de": "Um geheimes Wissen, das die Zukunft verrät"
+    "de": "Um geheimes Wissen, das die Zukunft verrät",
+    "uk": "Про таємне знання, щоб дізнатися майбутнє"
    }
   ],
   "e": {
    "ru": "Не «дай больше дней», а «научи считать те, что есть»: кто помнит о времени, не тратит его на обиды.",
    "en": "Not “give us more days”, but “teach us to count the ones we have”. Whoever remembers time doesn’t waste it on grudges.",
-   "de": "Nicht „gib uns mehr Tage“, sondern „lehre uns, die Tage zu zählen, die wir haben“. So vergeudet man sie nicht."
+   "de": "Nicht „gib uns mehr Tage“, sondern „lehre uns, die Tage zu zählen, die wir haben“. So vergeudet man sie nicht.",
+   "uk": "Не «дай більше днів», а «навчи лічити ті, що є»: хто пам’ятає про час, не марнує його на образи."
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "С какими деревьями сравнивает праведника «Песнь на день субботний»?",
    "en": "To which trees does the “Song for the day of Shabbat” compare the righteous?",
-   "de": "Mit welchen Bäumen vergleicht das „Lied für den Schabbattag“ den Gerechten?"
+   "de": "Mit welchen Bäumen vergleicht das „Lied für den Schabbattag“ den Gerechten?",
+   "uk": "З якими деревами порівнює праведника «Пісня на день Шабату»?"
   },
   "o": [
    {
     "ru": "С пальмой и кедром",
     "en": "The palm and the cedar",
-    "de": "Mit Palme und Zeder"
+    "de": "Mit Palme und Zeder",
+    "uk": "З пальмою і кедром"
    },
    {
     "ru": "С дубом и кипарисом",
     "en": "The oak and the cypress",
-    "de": "Mit Eiche und Zypresse"
+    "de": "Mit Eiche und Zypresse",
+    "uk": "З дубом і кипарисом"
    },
    {
     "ru": "С виноградом и гранатом",
     "en": "The vine and the pomegranate",
-    "de": "Mit Weinstock und Granatapfel"
+    "de": "Mit Weinstock und Granatapfel",
+    "uk": "З виноградом і гранатом"
    },
    {
     "ru": "С ивой и миртом",
     "en": "The willow and the myrtle",
-    "de": "Mit Weide und Myrte"
+    "de": "Mit Weide und Myrte",
+    "uk": "З вербою і миртом"
    }
   ],
   "e": {
    "ru": "Пальма растёт медленно и плодоносит долго: праведники «и в старости будут плодовиты».",
    "en": "A palm tree grows slowly and bears fruit for a long time: “Even in old age they will still bear fruit.”",
-   "de": "Eine Palme wächst langsam und trägt lange Früchte: „Noch im Alter tragen sie Frucht.“"
+   "de": "Eine Palme wächst langsam und trägt lange Früchte: „Noch im Alter tragen sie Frucht.“",
+   "uk": "Пальма росте повільно і плодоносить довго: праведники «і в старості будуть плідні»."
   }
  },
  {
@@ -110,34 +128,40 @@
   "q": {
    "ru": "Как, по словам сотой главы Теґилим, надо служить Г-споду?",
    "en": "How should we serve the L-rd, according to chapter one hundred of Tehillim?",
-   "de": "Wie soll man dem Ewigen laut Kapitel 100 der Tehillim dienen?"
+   "de": "Wie soll man dem Ewigen laut Kapitel 100 der Tehillim dienen?",
+   "uk": "Як, за словами сотої глави Тегілім, треба служити Г-споду?"
   },
   "o": [
    {
     "ru": "С радостью",
     "en": "With joy",
-    "de": "Mit Freude"
+    "de": "Mit Freude",
+    "uk": "З радістю"
    },
    {
     "ru": "В спешке",
     "en": "In a hurry",
-    "de": "In Eile"
+    "de": "In Eile",
+    "uk": "Поспіхом"
    },
    {
     "ru": "С печалью",
     "en": "With sadness",
-    "de": "Mit Trauer"
+    "de": "Mit Trauer",
+    "uk": "Зі смутком"
    },
    {
     "ru": "В одиночестве",
     "en": "All alone",
-    "de": "Ganz allein"
+    "de": "Ganz allein",
+    "uk": "На самоті"
    }
   ],
   "e": {
    "ru": "«Служите Г-споду в радости, приходите к Нему с песнопением!»",
    "en": "“Serve the L-rd with joy, come before Him with song!”",
-   "de": "„Dient dem Ewigen mit Freude, kommt vor Sein Angesicht mit Jubel!“"
+   "de": "„Dient dem Ewigen mit Freude, kommt vor Sein Angesicht mit Jubel!“",
+   "uk": "«Служіть Г-споду в радості, приходьте до Нього зі співом!»"
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Что значат слова Теґилим «Как далеко восток от запада, так удалил Он от нас преступления наши»?",
    "en": "What do these words of Tehillim mean: “As far as the east is from the west, so far has He taken our wrongs away from us”?",
-   "de": "Was bedeuten die Worte der Tehillim „So fern der Osten vom Westen ist, so fern hat Er unsere Vergehen von uns entfernt“?"
+   "de": "Was bedeuten die Worte der Tehillim „So fern der Osten vom Westen ist, so fern hat Er unsere Vergehen von uns entfernt“?",
+   "uk": "Що означають слова Тегілім «Як далеко схід від заходу, так віддалив Він від нас провини наші»?"
   },
   "o": [
    {
     "ru": "Всевышний прощает и не гневается вечно",
     "en": "The Almighty forgives and is not angry forever",
-    "de": "Der Allmächtige verzeiht und zürnt nicht ewig"
+    "de": "Der Allmächtige verzeiht und zürnt nicht ewig",
+    "uk": "Всевишній прощає і не гнівається вічно"
    },
    {
     "ru": "Виноватому надо уехать на край земли",
     "en": "A guilty person must move to the end of the earth",
-    "de": "Wer schuldig ist, muss ans Ende der Welt ziehen"
+    "de": "Wer schuldig ist, muss ans Ende der Welt ziehen",
+    "uk": "Винному треба поїхати на край землі"
    },
    {
     "ru": "Честные люди живут только на востоке",
     "en": "Honest people live only in the east",
-    "de": "Ehrliche Menschen wohnen nur im Osten"
+    "de": "Ehrliche Menschen wohnen nur im Osten",
+    "uk": "Чесні люди живуть тільки на сході"
    },
    {
     "ru": "Старые ошибки нельзя исправить никогда",
     "en": "Old mistakes can never be put right",
-    "de": "Alte Fehler kann man nie wiedergutmachen"
+    "de": "Alte Fehler kann man nie wiedergutmachen",
+    "uk": "Старі помилки ніколи не можна виправити"
    }
   ],
   "e": {
    "ru": "Там же сказано: «Как отец жалеет сынов, так пожалел Г-сподь боящихся Его».",
    "en": "The same chapter says: “As a father has mercy on his children, so the L-rd has mercy on those who fear Him.”",
-   "de": "Dort steht auch: „Wie ein Vater sich über die Kinder erbarmt, so erbarmt sich der Ewige über die, die Ihn fürchten.“"
+   "de": "Dort steht auch: „Wie ein Vater sich über die Kinder erbarmt, so erbarmt sich der Ewige über die, die Ihn fürchten.“",
+   "uk": "Там-таки сказано: «Як батько жаліє синів, так пожалів Г-сподь тих, хто боїться Його»."
   }
  }
 ]

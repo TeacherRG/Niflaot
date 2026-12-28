@@ -4,34 +4,40 @@
   "q": {
    "ru": "Что ответил Йирмеяґу, когда Всевышний назначил его пророком?",
    "en": "What did Jeremiah answer when the Almighty made him a prophet?",
-   "de": "Was antwortete Jirmejahu, als der Allmächtige ihn zum Propheten bestimmte?"
+   "de": "Was antwortete Jirmejahu, als der Allmächtige ihn zum Propheten bestimmte?",
+   "uk": "Що відповів Їрмеягу, коли Всевишній призначив його пророком?"
   },
   "o": [
    {
     "ru": "Я не умею говорить, я ещё отрок",
     "en": "I do not know how to speak, I am only a boy",
-    "de": "Ich kann nicht reden, ich bin noch ein Junge"
+    "de": "Ich kann nicht reden, ich bin noch ein Junge",
+    "uk": "Я не вмію говорити, я ще отрок"
    },
    {
     "ru": "Вот я, пошли меня к любому народу, какому захочешь",
     "en": "Here I am, send me to any nation You choose",
-    "de": "Hier bin ich, schicke mich zu jedem Volk, das Du willst"
+    "de": "Hier bin ich, schicke mich zu jedem Volk, das Du willst",
+    "uk": "Ось я, пошли мене до будь-якого народу, до якого захочеш"
    },
    {
     "ru": "Я пастух, пошли моего брата",
     "en": "I am a shepherd, send my brother",
-    "de": "Ich bin ein Hirte, schicke meinen Bruder"
+    "de": "Ich bin ein Hirte, schicke meinen Bruder",
+    "uk": "Я пастух, пошли мого брата"
    },
    {
     "ru": "Я пойду, если пойдёт царь",
     "en": "I will go if the king goes",
-    "de": "Ich gehe, wenn der König mitgeht"
+    "de": "Ich gehe, wenn der König mitgeht",
+    "uk": "Я піду, якщо піде цар"
    }
   ],
   "e": {
    "ru": "Он ответил почти как Моше у горящего куста, но Всевышний сказал: «Не говори: я отрок».",
    "en": "He answered almost like Moshe at the burning bush, but he was told: “Do not say, ‘I am only a boy.’”",
-   "de": "Er antwortete fast wie Mosche am brennenden Dornbusch, hörte aber: „Sag nicht: ‚Ich bin noch ein Junge.‘“"
+   "de": "Er antwortete fast wie Mosche am brennenden Dornbusch, hörte aber: „Sag nicht: ‚Ich bin noch ein Junge.‘“",
+   "uk": "Він відповів майже як Моше біля палаючого куща, але Всевишній сказав: «Не кажи: я отрок»."
   }
  },
  {
@@ -40,34 +46,40 @@
   "q": {
    "ru": "Почему Йирмеяґу увидел в первом видении именно ветку миндаля?",
    "en": "Why did Jeremiah see an almond branch, of all things, in his first vision?",
-   "de": "Warum sah Jirmejahu in seiner ersten Vision gerade einen Mandelzweig?"
+   "de": "Warum sah Jirmejahu in seiner ersten Vision gerade einen Mandelzweig?",
+   "uk": "Чому в першому видінні Їрмеягу побачив саме гілку мигдалю?"
   },
   "o": [
    {
     "ru": "Его название звучит похоже на слово «бодрствующий»",
     "en": "Its Hebrew name sounds like the word for “watchful”",
-    "de": "Sein hebräischer Name klingt wie das Wort „wachend“"
+    "de": "Sein hebräischer Name klingt wie das Wort „wachend“",
+    "uk": "Його назва звучить подібно до слова «той, хто пильнує»"
    },
    {
     "ru": "Из миндаля был сделан престол царя Давида",
     "en": "King David’s throne was made of almond wood",
-    "de": "Aus Mandelholz war der Thron von König David gemacht"
+    "de": "Aus Mandelholz war der Thron von König David gemacht",
+    "uk": "З мигдалю зробили престол царя Давида"
    },
    {
     "ru": "Миндаль плодоносит раз в семьдесят лет",
     "en": "The almond tree bears fruit once in seventy years",
-    "de": "Der Mandelbaum trägt nur alle siebzig Jahre Früchte"
+    "de": "Der Mandelbaum trägt nur alle siebzig Jahre Früchte",
+    "uk": "Мигдаль родить раз на сімдесят років"
    },
    {
     "ru": "Миндальная роща росла вокруг Храма",
     "en": "An almond grove grew all around the Temple",
-    "de": "Rings um den Tempel wuchs ein Mandelhain"
+    "de": "Rings um den Tempel wuchs ein Mandelhain",
+    "uk": "Мигдалевий гай ріс довкола Храму"
    }
   ],
   "e": {
    "ru": "Миндаль — «шакед», бодрствующий — «шокед»: Всевышний бодрствует над словом Своим, чтобы исполнить его.",
    "en": "Almond is “shaked,” watchful is “shoked”: the Almighty watches over His word to make it come true.",
-   "de": "Mandel heißt „schaked“, wachend „schoked“: Der Allmächtige wacht über Sein Wort, um es zu erfüllen."
+   "de": "Mandel heißt „schaked“, wachend „schoked“: Der Allmächtige wacht über Sein Wort, um es zu erfüllen.",
+   "uk": "Мигдаль — «шакед», той, хто пильнує, — «шокед»: Всевишній пильнує слово Своє, щоб здійснити його."
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "Что увидел Йирмеяґу во втором видении — о беде, которая придёт с севера?",
    "en": "What did Jeremiah see in his second vision, about the disaster coming from the north?",
-   "de": "Was sah Jirmejahu in seiner zweiten Vision über das Unheil aus dem Norden?"
+   "de": "Was sah Jirmejahu in seiner zweiten Vision über das Unheil aus dem Norden?",
+   "uk": "Що побачив Їрмеягу в другому видінні — про лихо, яке прийде з півночі?"
   },
   "o": [
    {
     "ru": "Кипящий котёл",
     "en": "A boiling pot",
-    "de": "Einen kochenden Topf"
+    "de": "Einen kochenden Topf",
+    "uk": "Киплячий казан"
    },
    {
     "ru": "Летящий свиток",
     "en": "A flying scroll",
-    "de": "Eine fliegende Schriftrolle"
+    "de": "Eine fliegende Schriftrolle",
+    "uk": "Сувій, що летить"
    },
    {
     "ru": "Стаю голодных волков",
     "en": "A pack of hungry wolves",
-    "de": "Ein Rudel hungriger Wölfe"
+    "de": "Ein Rudel hungriger Wölfe",
+    "uk": "Зграю голодних вовків"
    },
    {
     "ru": "Сломанный меч",
     "en": "A broken sword",
-    "de": "Ein zerbrochenes Schwert"
+    "de": "Ein zerbrochenes Schwert",
+    "uk": "Зламаний меч"
    }
   ],
   "e": {
    "ru": "Котёл был обращён с севера — оттуда приходило войско Вавилона.",
    "en": "The pot was tipping over from the north — the direction from which Babylon’s army came.",
-   "de": "Der Topf kippte von Norden her über – von dort kam das Heer Babylons."
+   "de": "Der Topf kippte von Norden her über – von dort kam das Heer Babylons.",
+   "uk": "Казан був обернений з півночі — звідти приходило військо Вавилона."
   }
  },
  {
@@ -111,34 +129,40 @@
   "q": {
    "ru": "Что сказал Йирмеяґу у ворот Храма людям, которые верили, что святые стены их защитят?",
    "en": "What did Jeremiah tell the people at the Temple gates who believed that its holy walls would protect them?",
-   "de": "Was sagte Jirmejahu am Tor des Tempels den Menschen, die glaubten, die heiligen Mauern würden sie schützen?"
+   "de": "Was sagte Jirmejahu am Tor des Tempels den Menschen, die glaubten, die heiligen Mauern würden sie schützen?",
+   "uk": "Що сказав Їрмеягу біля брами Храму людям, які вірили, що святі стіни їх захистять?"
   },
   "o": [
    {
     "ru": "Судите справедливо и защищайте слабых — тогда останетесь здесь",
     "en": "Judge fairly and protect the weak — then you will stay here",
-    "de": "Richtet gerecht und schützt die Schwachen – dann bleibt ihr hier"
+    "de": "Richtet gerecht und schützt die Schwachen – dann bleibt ihr hier",
+    "uk": "Судіть справедливо й захищайте слабких — тоді залишитеся тут"
    },
    {
     "ru": "Постройте вокруг Храма вторую стену, выше прежней",
     "en": "Build a second wall around the Temple, higher than the first",
-    "de": "Baut um den Tempel eine zweite Mauer, höher als die erste"
+    "de": "Baut um den Tempel eine zweite Mauer, höher als die erste",
+    "uk": "Збудуйте довкола Храму другий мур, вищий за перший"
    },
    {
     "ru": "Возьмите Ковчег из Храма и идите с ним на войну против Вавилона",
     "en": "Take the Ark out of the Temple and go to war against Babylon with it",
-    "de": "Nehmt die Lade aus dem Tempel und zieht mit ihr in den Krieg gegen Babylon"
+    "de": "Nehmt die Lade aus dem Tempel und zieht mit ihr in den Krieg gegen Babylon",
+    "uk": "Візьміть Ковчег із Храму та йдіть із ним на війну проти Вавилона"
    },
    {
     "ru": "Заприте ворота Храма, и никто не войдёт в город",
     "en": "Lock the Temple gates, and no one will enter the city",
-    "de": "Schließt die Tore des Tempels, dann kommt niemand in die Stadt"
+    "de": "Schließt die Tore des Tempels, dann kommt niemand in die Stadt",
+    "uk": "Замкніть браму Храму, і ніхто не ввійде до міста"
    }
   ],
   "e": {
    "ru": "Нельзя грешить всю неделю и прятаться за святыней: Храм — не талисман.",
    "en": "You can’t do wrong all week and hide behind a holy place: the Temple isn’t a lucky charm.",
-   "de": "Man kann nicht die ganze Woche Böses tun und sich hinter dem Heiligtum verstecken: Der Tempel ist kein Glücksbringer."
+   "de": "Man kann nicht die ganze Woche Böses tun und sich hinter dem Heiligtum verstecken: Der Tempel ist kein Glücksbringer.",
+   "uk": "Не можна грішити цілий тиждень і ховатися за святинею: Храм — не талісман."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Что сделал Йирмеяґу после того, как царь Йеґояким сжёг его свиток?",
    "en": "What did Jeremiah do after King Jehoiakim burned his scroll?",
-   "de": "Was tat Jirmejahu, nachdem König Jehojakim seine Schriftrolle verbrannt hatte?"
+   "de": "Was tat Jirmejahu, nachdem König Jehojakim seine Schriftrolle verbrannt hatte?",
+   "uk": "Що зробив Їрмеягу після того, як цар Єгояким спалив його сувій?"
   },
   "o": [
    {
     "ru": "Продиктовал писцу Баруху новый, длиннее прежнего",
     "en": "He dictated a new, longer one to the scribe Baruch",
-    "de": "Er diktierte dem Schreiber Baruch eine neue, längere"
+    "de": "Er diktierte dem Schreiber Baruch eine neue, längere",
+    "uk": "Продиктував писареві Баруху новий, довший за попередній"
    },
    {
     "ru": "Перестал записывать свои пророчества",
     "en": "He stopped writing his prophecies down",
-    "de": "Er schrieb seine Prophezeiungen nicht mehr auf"
+    "de": "Er schrieb seine Prophezeiungen nicht mehr auf",
+    "uk": "Перестав записувати свої пророцтва"
    },
    {
     "ru": "Высек те же слова на стене дворца",
     "en": "He carved the same words on the palace wall",
-    "de": "Er ritzte dieselben Worte in die Palastmauer"
+    "de": "Er ritzte dieselben Worte in die Palastmauer",
+    "uk": "Висік ті самі слова на стіні палацу"
    },
    {
     "ru": "Пошёл к царю и попросил у него прощения за резкие слова",
     "en": "He went to the king and asked him to forgive his harsh words",
-    "de": "Er ging zum König und bat ihn für die harten Worte um Verzeihung"
+    "de": "Er ging zum König und bat ihn für die harten Worte um Verzeihung",
+    "uk": "Пішов до царя й попросив у нього вибачення за різкі слова"
    }
   ],
   "e": {
    "ru": "Царь резал свиток ножом и бросал в огонь, но слово Б-жье не сгорает.",
    "en": "The king cut up the scroll with a knife and threw it into the fire, but the word of G-d does not burn.",
-   "de": "Der König zerschnitt die Rolle und warf sie ins Feuer, aber das Wort G-ttes verbrennt nicht."
+   "de": "Der König zerschnitt die Rolle und warf sie ins Feuer, aber das Wort G-ttes verbrennt nicht.",
+   "uk": "Цар різав сувій ножем і кидав у вогонь, але слово Б-же не згоряє."
   }
  }
 ]

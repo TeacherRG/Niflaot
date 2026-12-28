@@ -4,34 +4,40 @@
   "q": {
    "ru": "Куда шёл пророк Элияґу сорок дней и сорок ночей?",
    "en": "Where did the prophet Elijah walk for forty days and forty nights?",
-   "de": "Wohin ging der Prophet Elijahu vierzig Tage und vierzig Nächte lang?"
+   "de": "Wohin ging der Prophet Elijahu vierzig Tage und vierzig Nächte lang?",
+   "uk": "Куди йшов пророк Еліягу сорок днів і сорок ночей?"
   },
   "o": [
    {
     "ru": "К горе Хорев",
     "en": "To Mount Horeb",
-    "de": "Zum Berg Chorew"
+    "de": "Zum Berg Chorew",
+    "uk": "До гори Хорев"
    },
    {
     "ru": "К горе Кармель",
     "en": "To Mount Carmel",
-    "de": "Zum Berg Karmel"
+    "de": "Zum Berg Karmel",
+    "uk": "До гори Кармель"
    },
    {
     "ru": "К горе Тавор",
     "en": "To Mount Tabor",
-    "de": "Zum Berg Tawor"
+    "de": "Zum Berg Tawor",
+    "uk": "До гори Тавор"
    },
    {
     "ru": "К горе Гильбоа",
     "en": "To Mount Gilboa",
-    "de": "Zum Berg Gilboa"
+    "de": "Zum Berg Gilboa",
+    "uk": "До гори Ґільбоа"
    }
   ],
   "e": {
    "ru": "Хорев — это та самая гора Синай, где Моше получил Тору.",
    "en": "Horeb is the same Mount Sinai where Moshe received the Torah.",
-   "de": "Der Chorew ist der Berg Sinai, auf dem Mosche die Tora bekam."
+   "de": "Der Chorew ist der Berg Sinai, auf dem Mosche die Tora bekam.",
+   "uk": "Хорев — це та сама гора Синай, де Моше отримав Тору."
   }
  },
  {
@@ -39,34 +45,40 @@
   "q": {
    "ru": "В чём Г-сподь открылся пророку Элияґу на горе Хорев?",
    "en": "How did the L-rd reveal Himself to the prophet Elijah on Mount Horeb?",
-   "de": "Worin offenbarte Sich der Ewige dem Propheten Elijahu am Berg Chorew?"
+   "de": "Worin offenbarte Sich der Ewige dem Propheten Elijahu am Berg Chorew?",
+   "uk": "У чому Г-сподь відкрився пророкові Еліягу на горі Хорев?"
   },
   "o": [
    {
     "ru": "В тихом тонком голосе",
     "en": "In a still, soft voice",
-    "de": "In einer leisen, feinen Stimme"
+    "de": "In einer leisen, feinen Stimme",
+    "uk": "У тихому тонкому голосі"
    },
    {
     "ru": "В ветре, раздирающем горы",
     "en": "In a wind that tore mountains apart",
-    "de": "In einem Wind, der Berge zerriss"
+    "de": "In einem Wind, der Berge zerriss",
+    "uk": "У вітрі, що роздирає гори"
    },
    {
     "ru": "В сильном землетрясении",
     "en": "In a mighty earthquake",
-    "de": "In einem starken Erdbeben"
+    "de": "In einem starken Erdbeben",
+    "uk": "У сильному землетрусі"
    },
    {
     "ru": "В большом огне",
     "en": "In a great fire",
-    "de": "In einem großen Feuer"
+    "de": "In einem großen Feuer",
+    "uk": "У великому вогні"
    }
   ],
   "e": {
    "ru": "Были и ветер, и землетрясение, и огонь, но Г-сподь был не в них, а в голосе тонкой тишины.",
    "en": "There were wind, earthquake and fire, but the L-rd was not in them. He was in the voice of thin silence.",
-   "de": "Wind, Erdbeben und Feuer zogen vorüber, doch der Ewige war nicht in ihnen, sondern im Klang einer feinen Stille."
+   "de": "Wind, Erdbeben und Feuer zogen vorüber, doch der Ewige war nicht in ihnen, sondern im Klang einer feinen Stille.",
+   "uk": "Були й вітер, і землетрус, і вогонь, але Г-сподь був не в них, а в голосі тонкої тиші."
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "Почему Навот отказался отдать свой виноградник царю Ахаву?",
    "en": "Why did Naboth refuse to give his vineyard to King Ahab?",
-   "de": "Warum wollte Nawot seinen Weinberg nicht König Achaw geben?"
+   "de": "Warum wollte Nawot seinen Weinberg nicht König Achaw geben?",
+   "uk": "Чому Навот відмовився віддати свій виноградник цареві Ахавові?"
   },
   "o": [
    {
     "ru": "Это было наследие его отцов",
     "en": "It was the inheritance of his fathers",
-    "de": "Er war das Erbe seiner Väter"
+    "de": "Er war das Erbe seiner Väter",
+    "uk": "Це був спадок його батьків"
    },
    {
     "ru": "Он уже продал его соседу",
     "en": "He had already sold it to a neighbor",
-    "de": "Er hatte ihn schon einem Nachbarn verkauft"
+    "de": "Er hatte ihn schon einem Nachbarn verkauft",
+    "uk": "Він уже продав його сусідові"
    },
    {
     "ru": "Царь предложил слишком мало серебра",
     "en": "The king offered too little silver",
-    "de": "Der König bot zu wenig Silber"
+    "de": "Der König bot zu wenig Silber",
+    "uk": "Цар запропонував надто мало срібла"
    },
    {
     "ru": "Он обещал его пророку Элияґу",
     "en": "He had promised it to the prophet Elijah",
-    "de": "Er hatte ihn dem Propheten Elijahu versprochen"
+    "de": "Er hatte ihn dem Propheten Elijahu versprochen",
+    "uk": "Він обіцяв його пророкові Еліягу"
    }
   ],
   "e": {
    "ru": "Ахав предлагал виноградник получше или серебро, но земля предков для Навота была не товаром.",
    "en": "Ahab offered a better vineyard or silver, but to Naboth the land of his ancestors was not merchandise.",
-   "de": "Achaw bot einen besseren Weinberg oder Silber, doch für Nawot war das Land seiner Väter keine Ware."
+   "de": "Achaw bot einen besseren Weinberg oder Silber, doch für Nawot war das Land seiner Väter keine Ware.",
+   "uk": "Ахав пропонував кращий виноградник або срібло, але земля предків була для Навота не товаром."
   }
  },
  {
@@ -111,34 +129,40 @@
   "q": {
    "ru": "Что ответил Всевышний, когда царь Ахав смирился и стал поститься?",
    "en": "How did the Almighty respond when King Ahab humbled himself and fasted?",
-   "de": "Was antwortete der Allmächtige, als König Achaw sich beugte und fastete?"
+   "de": "Was antwortete der Allmächtige, als König Achaw sich beugte und fastete?",
+   "uk": "Що відповів Всевишній, коли цар Ахав упокорився й почав постити?"
   },
   "o": [
    {
     "ru": "Беда не придёт в дни Ахава",
     "en": "The disaster will not come in Ahab’s days",
-    "de": "Das Unheil kommt nicht in Achaws Tagen"
+    "de": "Das Unheil kommt nicht in Achaws Tagen",
+    "uk": "Біда не прийде за днів Ахава"
    },
    {
     "ru": "Ахав будет царствовать ещё сорок лет",
     "en": "Ahab will reign for forty more years",
-    "de": "Achaw wird noch vierzig Jahre regieren"
+    "de": "Achaw wird noch vierzig Jahre regieren",
+    "uk": "Ахав царюватиме ще сорок років"
    },
    {
     "ru": "Ахав получит и царство Йеґуды",
     "en": "Ahab will receive the kingdom of Judah too",
-    "de": "Achaw bekommt auch das Königreich Jehuda"
+    "de": "Achaw bekommt auch das Königreich Jehuda",
+    "uk": "Ахав отримає і царство Єгуди"
    },
    {
     "ru": "Виноградник Навота останется у Ахава",
     "en": "Naboth’s vineyard will remain Ahab’s",
-    "de": "Nawots Weinberg bleibt bei Achaw"
+    "de": "Nawots Weinberg bleibt bei Achaw",
+    "uk": "Виноградник Навота лишиться в Ахава"
    }
   ],
   "e": {
    "ru": "Даже после такого преступления искреннее смирение отсрочило приговор.",
    "en": "Even after such a crime, sincere humility put off the sentence.",
-   "de": "Selbst nach so einem Verbrechen schob ehrliche Demut das Urteil auf."
+   "de": "Selbst nach so einem Verbrechen schob ehrliche Demut das Urteil auf.",
+   "uk": "Навіть після такого злочину щира покора відтермінувала вирок."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Как погиб царь Ахав в битве за Рамот-Гилад?",
    "en": "How did King Ahab die in the battle for Ramoth-gilead?",
-   "de": "Wie kam König Achaw in der Schlacht um Ramot-Gilad um?"
+   "de": "Wie kam König Achaw in der Schlacht um Ramot-Gilad um?",
+   "uk": "Як загинув цар Ахав у битві за Рамот-Ґілад?"
   },
   "o": [
    {
     "ru": "В него попала стрела, пущенная наудачу",
     "en": "An arrow shot without aiming hit him",
-    "de": "Ihn traf ein Pfeil, der aufs Geratewohl geschossen war"
+    "de": "Ihn traf ein Pfeil, der aufs Geratewohl geschossen war",
+    "uk": "У нього влучила стріла, пущена навмання"
    },
    {
     "ru": "Он упал с коня и разбился",
     "en": "He fell from his horse and was crushed",
-    "de": "Er stürzte von seinem Pferd"
+    "de": "Er stürzte von seinem Pferd",
+    "uk": "Він упав з коня й розбився"
    },
    {
     "ru": "Он утонул, переправляясь через Ярден",
     "en": "He drowned while crossing the Jordan",
-    "de": "Er ertrank, als er den Jarden überquerte"
+    "de": "Er ertrank, als er den Jarden überquerte",
+    "uk": "Він утопився, переправляючись через Ярден"
    },
    {
     "ru": "Его победил в поединке царь Арама",
     "en": "The king of Aram defeated him in single combat",
-    "de": "Der König von Aram besiegte ihn im Zweikampf"
+    "de": "Der König von Aram besiegte ihn im Zweikampf",
+    "uk": "Його переміг у поєдинку цар Араму"
    }
   ],
   "e": {
    "ru": "Ахав переоделся простым воином, чтобы обмануть судьбу, но стрела попала между швами брони.",
    "en": "Ahab dressed as a simple soldier to cheat his fate, but the arrow struck between the plates of his armor.",
-   "de": "Achaw verkleidete sich als einfacher Soldat, doch der Pfeil traf ihn zwischen den Fugen der Rüstung."
+   "de": "Achaw verkleidete sich als einfacher Soldat, doch der Pfeil traf ihn zwischen den Fugen der Rüstung.",
+   "uk": "Ахав переодягся простим воїном, щоб обдурити долю, та стріла влучила між швами обладунку."
   }
  }
 ]

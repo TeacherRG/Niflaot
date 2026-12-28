@@ -4,34 +4,40 @@
   "q": {
    "ru": "По словам мудрецов, что сказала Истина, когда Всевышний решил создать человека?",
    "en": "According to our Sages, what did Truth say when the Almighty was about to create man?",
-   "de": "Was sagte laut unseren Weisen die Wahrheit, als der Allmächtige den Menschen erschaffen wollte?"
+   "de": "Was sagte laut unseren Weisen die Wahrheit, als der Allmächtige den Menschen erschaffen wollte?",
+   "uk": "За словами мудреців, що сказала Істина, коли Всевишній вирішив створити людину?"
   },
   "o": [
    {
     "ru": "Не создавать: он весь из лжи",
     "en": "Don’t create him: he is full of lies",
-    "de": "Nicht erschaffen: Er besteht nur aus Lügen"
+    "de": "Nicht erschaffen: Er besteht nur aus Lügen",
+    "uk": "Не створювати: вона вся з брехні"
    },
    {
     "ru": "Создать: он будет делать добро",
     "en": "Create him: he will do good",
-    "de": "Erschaffen: Er wird Gutes tun"
+    "de": "Erschaffen: Er wird Gutes tun",
+    "uk": "Створити: вона робитиме добро"
    },
    {
     "ru": "Не создавать: он будет только ссориться",
     "en": "Don’t create him: he will only quarrel",
-    "de": "Nicht erschaffen: Er wird nur streiten"
+    "de": "Nicht erschaffen: Er wird nur streiten",
+    "uk": "Не створювати: вона тільки сваритиметься"
    },
    {
     "ru": "Создать: он будет помогать бедным",
     "en": "Create him: he will help the poor",
-    "de": "Erschaffen: Er wird den Armen helfen"
+    "de": "Erschaffen: Er wird den Armen helfen",
+    "uk": "Створити: вона допомагатиме бідним"
    }
   ],
   "e": {
    "ru": "Милость и Справедливость были за человека, Истина и Мир — против.",
    "en": "Kindness and Justice were for man, Truth and Peace were against.",
-   "de": "Güte und Gerechtigkeit waren für den Menschen, Wahrheit und Frieden dagegen."
+   "de": "Güte und Gerechtigkeit waren für den Menschen, Wahrheit und Frieden dagegen.",
+   "uk": "Милість і Справедливість були за людину, Істина і Мир — проти."
   }
  },
  {
@@ -40,34 +46,40 @@
   "q": {
    "ru": "Как Раши объясняет слова о море в 77-й главе Теґилим: «Следы Твои не были узнаны»?",
    "en": "How does Rashi explain the words about the sea in Tehillim 77, “Your footprints were not known”?",
-   "de": "Wie erklärt Raschi die Worte über das Meer in Tehillim 77: „Deine Spuren wurden nicht erkannt“?"
+   "de": "Wie erklärt Raschi die Worte über das Meer in Tehillim 77: „Deine Spuren wurden nicht erkannt“?",
+   "uk": "Як Раші пояснює слова про море в 77-й главі Тегілім: «Слідів Твоїх не було впізнано»?"
   },
   "o": [
    {
     "ru": "На воде шагов не видно",
     "en": "Footsteps can’t be seen on water",
-    "de": "Auf dem Wasser sieht man keine Schritte"
+    "de": "Auf dem Wasser sieht man keine Schritte",
+    "uk": "На воді кроків не видно"
    },
    {
     "ru": "Была тёмная ночь без луны",
     "en": "It was a dark night with no moon",
-    "de": "Es war eine dunkle Nacht ohne Mond"
+    "de": "Es war eine dunkle Nacht ohne Mond",
+    "uk": "Була темна ніч без місяця"
    },
    {
     "ru": "Народ закрыл глаза от страха",
     "en": "The people closed their eyes in fear",
-    "de": "Das Volk schloss vor Angst die Augen"
+    "de": "Das Volk schloss vor Angst die Augen",
+    "uk": "Народ заплющив очі від страху"
    },
    {
     "ru": "Следы занесло песком пустыни",
     "en": "Desert sand covered the footprints",
-    "de": "Der Wüstensand hat die Spuren verweht"
+    "de": "Der Wüstensand hat die Spuren verweht",
+    "uk": "Сліди занесло піском пустелі"
    }
   ],
   "e": {
    "ru": "Следов на воде нет, но это не значит, что никто не прошёл.",
    "en": "Water keeps no footprints, but that doesn’t mean that no one has passed.",
-   "de": "Auf dem Wasser bleiben keine Spuren, aber das heißt nicht, dass niemand vorbeigegangen ist."
+   "de": "Auf dem Wasser bleiben keine Spuren, aber das heißt nicht, dass niemand vorbeigegangen ist.",
+   "uk": "Слідів на воді немає, але це не означає, що ніхто не пройшов."
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "В какой день недели левиты пели в Храме 82-ю главу Теґилим — о судьях?",
    "en": "On which day of the week did the Levites sing Tehillim 82, the chapter about judges, in the Temple?",
-   "de": "An welchem Wochentag sangen die Lewiten im Tempel Tehillim 82, das Kapitel über die Richter?"
+   "de": "An welchem Wochentag sangen die Lewiten im Tempel Tehillim 82, das Kapitel über die Richter?",
+   "uk": "Якого дня тижня левіти співали в Храмі 82-гу главу Тегілім — про суддів?"
   },
   "o": [
    {
     "ru": "Во вторник",
     "en": "On Tuesday",
-    "de": "Am Dienstag"
+    "de": "Am Dienstag",
+    "uk": "У вівторок"
    },
    {
     "ru": "В воскресенье",
     "en": "On Sunday",
-    "de": "Am Sonntag"
+    "de": "Am Sonntag",
+    "uk": "У неділю"
    },
    {
     "ru": "В пятницу",
     "en": "On Friday",
-    "de": "Am Freitag"
+    "de": "Am Freitag",
+    "uk": "У п’ятницю"
    },
    {
     "ru": "В Шабат",
     "en": "On Shabbat",
-    "de": "Am Schabbat"
+    "de": "Am Schabbat",
+    "uk": "У Шабат"
    }
   ],
   "e": {
    "ru": "Мы и сегодня говорим её по вторникам в утренней молитве.",
    "en": "We still say it on Tuesdays in the morning prayer.",
-   "de": "Auch heute sagen wir es dienstags im Morgengebet."
+   "de": "Auch heute sagen wir es dienstags im Morgengebet.",
+   "uk": "Ми й сьогодні промовляємо її у вівторок у ранковій молитві."
   }
  },
  {
@@ -110,34 +128,40 @@
   "q": {
    "ru": "Что, по словам мудрецов, делали левиты, когда враги вошли в Храм?",
    "en": "According to our Sages, what were the Levites doing when the enemy entered the Temple?",
-   "de": "Was taten die Lewiten laut unseren Weisen, als die Feinde in den Tempel eindrangen?"
+   "de": "Was taten die Lewiten laut unseren Weisen, als die Feinde in den Tempel eindrangen?",
+   "uk": "Що, за словами мудреців, робили левіти, коли вороги ввійшли до Храму?"
   },
   "o": [
    {
     "ru": "Пели на своём возвышении",
     "en": "They were singing on their platform",
-    "de": "Sie sangen auf ihrem Podest"
+    "de": "Sie sangen auf ihrem Podest",
+    "uk": "Співали на своєму підвищенні"
    },
    {
     "ru": "Зажигали Менору",
     "en": "They were lighting the Menorah",
-    "de": "Sie zündeten die Menora an"
+    "de": "Sie zündeten die Menora an",
+    "uk": "Запалювали Менору"
    },
    {
     "ru": "Несли Ковчег через Ярден",
     "en": "They were carrying the Ark across the Jordan",
-    "de": "Sie trugen die Lade durch den Jarden"
+    "de": "Sie trugen die Lade durch den Jarden",
+    "uk": "Несли Ковчег через Ярден"
    },
    {
     "ru": "Трубили в шофары на стенах",
     "en": "They were blowing shofars on the walls",
-    "de": "Sie bliesen Schofar auf den Mauern"
+    "de": "Sie bliesen Schofar auf den Mauern",
+    "uk": "Сурмили в шофари на стінах"
    }
   ],
   "e": {
    "ru": "Они пели конец 94-й главы Теґилим и не успели допеть последний стих.",
    "en": "They were singing the end of Tehillim 94 and had no time to finish the last verse.",
-   "de": "Sie sangen das Ende von Tehillim 94 und konnten den letzten Vers nicht mehr zu Ende singen."
+   "de": "Sie sangen das Ende von Tehillim 94 und konnten den letzten Vers nicht mehr zu Ende singen.",
+   "uk": "Вони співали кінець 94-ї глави Тегілім і не встигли доспівати останній вірш."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Всевышний и Израиль говорят друг другу: «Вернись первым!» Какой выход, по мидрашу, нашли сыны Кораха?",
    "en": "The Almighty and Israel tell each other, “You come back first!” What way out do the sons of Korach find in the Midrash?",
-   "de": "Der Allmächtige und Israel sagen zueinander: „Kehre du zuerst zurück!“ Welchen Ausweg finden im Midrasch die Söhne von Korach?"
+   "de": "Der Allmächtige und Israel sagen zueinander: „Kehre du zuerst zurück!“ Welchen Ausweg finden im Midrasch die Söhne von Korach?",
+   "uk": "Всевишній та Ізраїль кажуть одне одному: «Повернися перший!» Який вихід, за мідрашем, знайшли сини Кораха?"
   },
   "o": [
    {
     "ru": "Вернуться друг к другу вместе",
     "en": "To come back to each other together",
-    "de": "Zusammen zueinander zurückkehren"
+    "de": "Zusammen zueinander zurückkehren",
+    "uk": "Повернутися одне до одного разом"
    },
    {
     "ru": "Подождать до следующего праздника",
     "en": "To wait until the next festival",
-    "de": "Bis zum nächsten Feiertag warten"
+    "de": "Bis zum nächsten Feiertag warten",
+    "uk": "Почекати до наступного свята"
    },
    {
     "ru": "Спросить об этом ангелов",
     "en": "To ask the angels about it",
-    "de": "Die Engel danach fragen"
+    "de": "Die Engel danach fragen",
+    "uk": "Запитати про це ангелів"
    },
    {
     "ru": "Бросить жребий, кто будет первым",
     "en": "To cast lots for who goes first",
-    "de": "Losen, wer den Anfang macht"
+    "de": "Losen, wer den Anfang macht",
+    "uk": "Кинути жереб, хто буде перший"
    }
   ],
   "e": {
    "ru": "«Не Ты один и не мы одни» — так они поняли слова 85-й главы Теґилим «Верни нас».",
    "en": "“Not You alone, and not us alone”: that is how they understood “Return us” in Tehillim 85.",
-   "de": "„Nicht Du allein und nicht wir allein“ – so verstanden sie in Tehillim 85 die Worte „Bring uns zurück“."
+   "de": "„Nicht Du allein und nicht wir allein“ – so verstanden sie in Tehillim 85 die Worte „Bring uns zurück“.",
+   "uk": "«Не Ти один і не ми самі» — так вони зрозуміли слова 85-ї глави Тегілім «Поверни нас»."
   }
  }
 ]

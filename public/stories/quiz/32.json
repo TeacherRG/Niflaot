@@ -5,34 +5,40 @@
   "q": {
    "ru": "Какой главой вошла в Теґилим песнь, которую Давид сложил, когда Г-сподь избавил его от всех врагов?",
    "en": "Which chapter of Tehillim is the song David made when the L-rd had saved him from all his enemies?",
-   "de": "Welches Kapitel der Tehillim ist das Lied, das David sang, als der Ewige ihn vor allen Feinden gerettet hatte?"
+   "de": "Welches Kapitel der Tehillim ist das Lied, das David sang, als der Ewige ihn vor allen Feinden gerettet hatte?",
+   "uk": "Якою главою ввійшла до Тегілім пісня, яку Давид склав, коли Г-сподь визволив його від усіх ворогів?"
   },
   "o": [
    {
     "ru": "Восемнадцатой",
     "en": "Chapter 18",
-    "de": "Kapitel 18"
+    "de": "Kapitel 18",
+    "uk": "Вісімнадцятою"
    },
    {
     "ru": "Первой",
     "en": "Chapter 1",
-    "de": "Kapitel 1"
+    "de": "Kapitel 1",
+    "uk": "Першою"
    },
    {
     "ru": "Сотой",
     "en": "Chapter 100",
-    "de": "Kapitel 100"
+    "de": "Kapitel 100",
+    "uk": "Сотою"
    },
    {
     "ru": "Сто пятидесятой",
     "en": "Chapter 150",
-    "de": "Kapitel 150"
+    "de": "Kapitel 150",
+    "uk": "Сто п’ятдесятою"
    }
   ],
   "e": {
    "ru": "Она стоит и в Книге Шмуэля: «Г-сподь — скала моя и крепость моя».",
    "en": "It is also in the Book of Samuel: “The L-rd is my rock and my fortress.”",
-   "de": "Es steht auch im Buch Schmuel: „Der Ewige ist mein Fels und meine Festung.“"
+   "de": "Es steht auch im Buch Schmuel: „Der Ewige ist mein Fels und meine Festung.“",
+   "uk": "Вона є і в Книзі Шмуеля: «Г-сподь — скеля моя і твердиня моя»."
   }
  },
  {
@@ -40,34 +46,40 @@
   "q": {
    "ru": "Откуда трое храбрецов принесли воду царю Давиду?",
    "en": "Where did three brave men bring King David water from?",
-   "de": "Woher brachten drei tapfere Männer König David Wasser?"
+   "de": "Woher brachten drei tapfere Männer König David Wasser?",
+   "uk": "Звідки троє сміливців принесли воду цареві Давиду?"
   },
   "o": [
    {
     "ru": "Из колодца в Бейт-Лехеме",
     "en": "From the well in Bethlehem",
-    "de": "Aus dem Brunnen in Bet-Lechem"
+    "de": "Aus dem Brunnen in Bet-Lechem",
+    "uk": "З колодязя в Бейт-Лехемі"
    },
    {
     "ru": "Из источника Гихон",
     "en": "From the spring of Gihon",
-    "de": "Aus der Quelle Gichon"
+    "de": "Aus der Quelle Gichon",
+    "uk": "З джерела Ґіхон"
    },
    {
     "ru": "Из реки Ярден",
     "en": "From the river Jordan",
-    "de": "Aus dem Fluss Jarden"
+    "de": "Aus dem Fluss Jarden",
+    "uk": "З річки Ярден"
    },
    {
     "ru": "Из озера Кинерет",
     "en": "From Lake Kinneret",
-    "de": "Aus dem See Kinneret"
+    "de": "Aus dem See Kinneret",
+    "uk": "З озера Кінерет"
    }
   ],
   "e": {
    "ru": "Это был колодец его детства. Чтобы дойти до него, храбрецы пробились сквозь стан пелиштимлян.",
    "en": "It was the well of his childhood, and to reach it they broke through the Philistine camp.",
-   "de": "Es war der Brunnen seiner Kindheit. Um ihn zu erreichen, brachen sie durch das Lager der Philister."
+   "de": "Es war der Brunnen seiner Kindheit. Um ihn zu erreichen, brachen sie durch das Lager der Philister.",
+   "uk": "Це був колодязь його дитинства. Щоб дійти до нього, сміливці пробилися крізь табір пеліштимлян."
   }
  },
  {
@@ -76,34 +88,40 @@
   "q": {
    "ru": "Почему Давид не стал пить воду, которую принесли ему трое храбрецов?",
    "en": "Why did David not drink the water that the three brave men brought him?",
-   "de": "Warum trank David das Wasser nicht, das ihm die drei tapferen Männer brachten?"
+   "de": "Warum trank David das Wasser nicht, das ihm die drei tapferen Männer brachten?",
+   "uk": "Чому Давид не став пити воду, яку принесли йому троє сміливців?"
   },
   "o": [
    {
     "ru": "Ради неё рисковали жизнью",
     "en": "Lives had been risked for it",
-    "de": "Dafür wurden Leben aufs Spiel gesetzt"
+    "de": "Dafür wurden Leben aufs Spiel gesetzt",
+    "uk": "Заради неї ризикували життям"
    },
    {
     "ru": "Вода в пути стала горькой",
     "en": "The water had turned bitter on the way",
-    "de": "Das Wasser war unterwegs bitter geworden"
+    "de": "Das Wasser war unterwegs bitter geworden",
+    "uk": "Вода в дорозі стала гіркою"
    },
    {
     "ru": "В тот день он постился",
     "en": "He was fasting that day",
-    "de": "Er fastete an diesem Tag"
+    "de": "Er fastete an diesem Tag",
+    "uk": "Того дня він постив"
    },
    {
     "ru": "Он боялся, что она отравлена",
     "en": "He was afraid it was poisoned",
-    "de": "Er fürchtete, es sei vergiftet"
+    "de": "Er fürchtete, es sei vergiftet",
+    "uk": "Він боявся, що вона отруєна"
    }
   ],
   "e": {
    "ru": "Он вылил её перед Г-сподом: ничья самоотверженность не должна тратиться на прихоть.",
    "en": "He poured it out before the L-rd: no one’s devotion should be spent on a whim.",
-   "de": "Er goss es vor dem Ewigen aus: Niemand soll sein Leben für eine Laune des Königs wagen."
+   "de": "Er goss es vor dem Ewigen aus: Niemand soll sein Leben für eine Laune des Königs wagen.",
+   "uk": "Він вилив її перед Г-сподом: нічию самовідданість не можна витрачати на примху."
   }
  },
  {
@@ -111,34 +129,40 @@
   "q": {
    "ru": "Кто отговаривал царя Давида пересчитывать народ?",
    "en": "Who tried to talk King David out of counting the people?",
-   "de": "Wer wollte nicht, dass König David das Volk zählen lässt?"
+   "de": "Wer wollte nicht, dass König David das Volk zählen lässt?",
+   "uk": "Хто відмовляв царя Давида перелічувати народ?"
   },
   "o": [
    {
     "ru": "Йоав",
     "en": "Joab",
-    "de": "Joaw"
+    "de": "Joaw",
+    "uk": "Йоав"
    },
    {
     "ru": "Аравна",
     "en": "Araunah",
-    "de": "Arawna"
+    "de": "Arawna",
+    "uk": "Аравна"
    },
    {
     "ru": "Авшалом",
     "en": "Absalom",
-    "de": "Awschalom"
+    "de": "Awschalom",
+    "uk": "Авшалом"
    },
    {
     "ru": "Барзилай",
     "en": "Barzillai",
-    "de": "Barsillai"
+    "de": "Barsillai",
+    "uk": "Барзілай"
    }
   ],
   "e": {
    "ru": "Царь настоял на своём, но потом сказал: «Очень согрешил я в том, что сделал».",
    "en": "The king insisted, but later he said: “I have sinned greatly in what I have done.”",
-   "de": "Der König bestand darauf, sagte aber später: „Ich habe schwer gesündigt mit dem, was ich getan habe.“"
+   "de": "Der König bestand darauf, sagte aber später: „Ich habe schwer gesündigt mit dem, was ich getan habe.“",
+   "uk": "Цар наполіг на своєму, але потім сказав: «Дуже згрішив я тим, що зробив»."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "Что Давид купил у Аравны, чтобы построить там жертвенник?",
    "en": "What did David buy from Araunah in order to build an altar there?",
-   "de": "Was kaufte David von Arawna, um dort einen Altar zu bauen?"
+   "de": "Was kaufte David von Arawna, um dort einen Altar zu bauen?",
+   "uk": "Що Давид купив в Аравни, щоб збудувати там жертовник?"
   },
   "o": [
    {
     "ru": "Гумно",
     "en": "A threshing floor",
-    "de": "Eine Tenne"
+    "de": "Eine Tenne",
+    "uk": "Тік"
    },
    {
     "ru": "Виноградник",
     "en": "A vineyard",
-    "de": "Einen Weinberg"
+    "de": "Einen Weinberg",
+    "uk": "Виноградник"
    },
    {
     "ru": "Дом",
     "en": "A house",
-    "de": "Ein Haus"
+    "de": "Ein Haus",
+    "uk": "Дім"
    },
    {
     "ru": "Пещеру",
     "en": "A cave",
-    "de": "Eine Höhle"
+    "de": "Eine Höhle",
+    "uk": "Печеру"
    }
   ],
   "e": {
    "ru": "Аравна отдавал всё даром, но Давид заплатил. На этом месте Шломо построил Храм.",
    "en": "Araunah offered it all for free, but David paid. On this spot Solomon built the Holy Temple.",
-   "de": "Arawna wollte ihm alles schenken, aber David bezahlte. An dieser Stelle baute Schlomo den Tempel."
+   "de": "Arawna wollte ihm alles schenken, aber David bezahlte. An dieser Stelle baute Schlomo den Tempel.",
+   "uk": "Аравна віддавав усе задарма, але Давид заплатив. На цьому місці Шломо збудував Храм."
   }
  }
 ]

@@ -4,34 +4,40 @@
   "q": {
    "ru": "Что Всевышний пробуждает у пророка каждое утро, по словам Йешаяґу?",
    "en": "What does the Almighty wake in the prophet every morning, in Isaiah’s words?",
-   "de": "Was weckt der Allmächtige dem Propheten nach Jeschajahus Worten jeden Morgen?"
+   "de": "Was weckt der Allmächtige dem Propheten nach Jeschajahus Worten jeden Morgen?",
+   "uk": "Що Всевишній пробуджує в пророка щоранку, за словами Єшаягу?"
   },
   "o": [
    {
     "ru": "Ухо, чтобы слушать",
     "en": "His ear, to listen",
-    "de": "Das Ohr, um zuzuhören"
+    "de": "Das Ohr, um zuzuhören",
+    "uk": "Вухо, щоб слухати"
    },
    {
     "ru": "Руку, чтобы писать",
     "en": "His hand, to write",
-    "de": "Die Hand, um zu schreiben"
+    "de": "Die Hand, um zu schreiben",
+    "uk": "Руку, щоб писати"
    },
    {
     "ru": "Ноги, чтобы бежать",
     "en": "His feet, to run",
-    "de": "Die Füße, um zu laufen"
+    "de": "Die Füße, um zu laufen",
+    "uk": "Ноги, щоб бігти"
    },
    {
     "ru": "Глаз, чтобы считать звёзды",
     "en": "His eye, to count the stars",
-    "de": "Das Auge, um die Sterne zu zählen"
+    "de": "Das Auge, um die Sterne zu zählen",
+    "uk": "Око, щоб лічити зірки"
    }
   ],
   "e": {
    "ru": "«Чтобы я слушал, подобно ученикам»: сначала слушают, потом учат других.",
    "en": "“So that I will listen as students do”: first you listen, and then you teach others.",
-   "de": "„Damit ich zuhöre wie die Lernenden“: Erst hört man zu, dann lehrt man andere."
+   "de": "„Damit ich zuhöre wie die Lernenden“: Erst hört man zu, dann lehrt man andere.",
+   "uk": "«Щоб я слухав, як слухають учні»: спершу слухають, потім навчають інших."
   }
  },
  {
@@ -40,34 +46,40 @@
   "q": {
    "ru": "Для чего Всевышний дал пророку Йешаяґу «язык учеников»?",
    "en": "Why did the Almighty give the prophet Isaiah “the tongue of students”?",
-   "de": "Wozu gab der Allmächtige dem Propheten Jeschajahu die „Zunge von Lernenden“?"
+   "de": "Wozu gab der Allmächtige dem Propheten Jeschajahu die „Zunge von Lernenden“?",
+   "uk": "Для чого Всевишній дав пророкові Єшаягу «язик учнів»?"
   },
   "o": [
    {
     "ru": "Чтобы словом поддержать уставшего",
     "en": "To strengthen the weary with a word",
-    "de": "Um die Müden mit einem Wort zu stärken"
+    "de": "Um die Müden mit einem Wort zu stärken",
+    "uk": "Щоб словом підтримати втомленого"
    },
    {
     "ru": "Чтобы переспорить всех мудрецов царя",
     "en": "To win every argument with the king’s wise men",
-    "de": "Um alle Weisen des Königs im Streit zu besiegen"
+    "de": "Um alle Weisen des Königs im Streit zu besiegen",
+    "uk": "Щоб перемогти в суперечці всіх мудреців царя"
    },
    {
     "ru": "Чтобы выучить языки всех народов",
     "en": "To learn the languages of all the nations",
-    "de": "Um die Sprachen aller Völker zu lernen"
+    "de": "Um die Sprachen aller Völker zu lernen",
+    "uk": "Щоб вивчити мови всіх народів"
    },
    {
     "ru": "Чтобы командовать войском в бою",
     "en": "To command the army in battle",
-    "de": "Um das Heer im Kampf zu führen"
+    "de": "Um das Heer im Kampf zu führen",
+    "uk": "Щоб командувати військом у бою"
    }
   ],
   "e": {
    "ru": "Утешить может тот, кто сам умеет слушать, как ученик.",
    "en": "The one who can comfort is the one who knows how to listen like a student.",
-   "de": "Trösten kann, wer selbst zuhört wie ein Lernender."
+   "de": "Trösten kann, wer selbst zuhört wie ein Lernender.",
+   "uk": "Утішити може той, хто сам уміє слухати, як учень."
   }
  },
  {
@@ -75,34 +87,40 @@
   "q": {
    "ru": "На кого Йешаяґу велит смотреть, говоря о «скале, из которой вы высечены»?",
    "en": "Whom does Isaiah tell us to look at when he speaks of “the rock you were cut from”?",
-   "de": "Auf wen sollen wir schauen, wenn Jeschajahu vom „Felsen, aus dem ihr gehauen seid“ spricht?"
+   "de": "Auf wen sollen wir schauen, wenn Jeschajahu vom „Felsen, aus dem ihr gehauen seid“ spricht?",
+   "uk": "На кого Єшаягу велить дивитися, коли каже про «скелю, з якої вас витесано»?"
   },
   "o": [
    {
     "ru": "На Авраґама и Сару",
     "en": "Avraham and Sarah",
-    "de": "Auf Awraham und Sara"
+    "de": "Auf Awraham und Sara",
+    "uk": "На Аврагама і Сару"
    },
    {
     "ru": "На Моше и Аарона",
     "en": "Moshe and Aharon",
-    "de": "Auf Mosche und Aharon"
+    "de": "Auf Mosche und Aharon",
+    "uk": "На Моше й Агарона"
    },
    {
     "ru": "На Давида и Шломо",
     "en": "David and Solomon",
-    "de": "Auf David und Schlomo"
+    "de": "Auf David und Schlomo",
+    "uk": "На Давида і Шломо"
    },
    {
     "ru": "На Адама и Хаву",
     "en": "Adam and Chavah",
-    "de": "Auf Adam und Chawa"
+    "de": "Auf Adam und Chawa",
+    "uk": "На Адама і Хаву"
    }
   ],
   "e": {
    "ru": "Всё началось с одного человека, а вышел из него целый народ.",
    "en": "Everything began with one man, and a whole people came from him.",
-   "de": "Alles begann mit einem einzigen Menschen, und aus ihm wurde ein ganzes Volk."
+   "de": "Alles begann mit einem einzigen Menschen, und aus ihm wurde ein ganzes Volk.",
+   "uk": "Усе почалося з одного чоловіка, а вийшов із нього цілий народ."
   }
  },
  {
@@ -111,34 +129,40 @@
   "q": {
    "ru": "Почему, по словам Йешаяґу, не нужно бояться грозного человека?",
    "en": "Why, in Isaiah’s words, should you not fear a threatening person?",
-   "de": "Warum muss man sich nach Jeschajahus Worten vor einem drohenden Menschen nicht fürchten?"
+   "de": "Warum muss man sich nach Jeschajahus Worten vor einem drohenden Menschen nicht fürchten?",
+   "uk": "Чому, за словами Єшаягу, не треба боятися грізної людини?"
   },
   "o": [
    {
     "ru": "Он смертен и недолговечен, как трава",
     "en": "He is mortal, and will not last, like grass",
-    "de": "Er ist sterblich und vergeht wie Gras"
+    "de": "Er ist sterblich und vergeht wie Gras",
+    "uk": "Вона смертна й недовговічна, як трава"
    },
    {
     "ru": "Он живёт в далёкой стране за морем",
     "en": "He lives in a faraway land across the sea",
-    "de": "Er wohnt in einem fernen Land hinter dem Meer"
+    "de": "Er wohnt in einem fernen Land hinter dem Meer",
+    "uk": "Вона живе в далекій країні за морем"
    },
    {
     "ru": "Он скоро забудет, на что сердился",
     "en": "He will soon forget what he was angry about",
-    "de": "Er vergisst bald, warum er zornig war"
+    "de": "Er vergisst bald, warum er zornig war",
+    "uk": "Вона скоро забуде, на що сердилася"
    },
    {
     "ru": "Он сам боится темноты и грома",
     "en": "He himself is afraid of the dark and of thunder",
-    "de": "Er hat selbst Angst vor Dunkelheit und Donner"
+    "de": "Er hat selbst Angst vor Dunkelheit und Donner",
+    "uk": "Вона сама боїться темряви та грому"
    }
   ],
   "e": {
    "ru": "Помнить надо о Г-споде, Который сотворил и тебя, и небо, и землю.",
    "en": "Remember instead the L-rd, Who made you, the heavens and the earth.",
-   "de": "Denk lieber an den Ewigen, der dich, den Himmel und die Erde gemacht hat."
+   "de": "Denk lieber an den Ewigen, der dich, den Himmel und die Erde gemacht hat.",
+   "uk": "Пам’ятати треба про Г-спода, Який створив і тебе, і небо, і землю."
   }
  },
  {
@@ -146,34 +170,40 @@
   "q": {
    "ru": "С кем Йешаяґу сравнил страдальца, который молча терпел обиды?",
    "en": "What did Isaiah compare the one who suffered in silence to?",
-   "de": "Womit verglich Jeschajahu den Leidenden, der alles schweigend ertrug?"
+   "de": "Womit verglich Jeschajahu den Leidenden, der alles schweigend ertrug?",
+   "uk": "З ким Єшаягу порівняв страдника, який мовчки терпів кривди?"
   },
   "o": [
    {
     "ru": "С овцой перед стригущими",
     "en": "A sheep before its shearers",
-    "de": "Mit einem Schaf vor seinen Scherern"
+    "de": "Mit einem Schaf vor seinen Scherern",
+    "uk": "З вівцею перед стригалями"
    },
    {
     "ru": "С птицей в тесной клетке",
     "en": "A bird in a small cage",
-    "de": "Mit einem Vogel im engen Käfig"
+    "de": "Mit einem Vogel im engen Käfig",
+    "uk": "З птахом у тісній клітці"
    },
    {
     "ru": "С рыбой в сетях рыбака",
     "en": "A fish in a fisherman’s net",
-    "de": "Mit einem Fisch im Netz des Fischers"
+    "de": "Mit einem Fisch im Netz des Fischers",
+    "uk": "З рибою в сітях рибалки"
    },
    {
     "ru": "С ослом под тяжёлым мешком",
     "en": "A donkey under a heavy sack",
-    "de": "Mit einem Esel unter einem schweren Sack"
+    "de": "Mit einem Esel unter einem schweren Sack",
+    "uk": "З ослом під важким мішком"
    }
   ],
   "e": {
    "ru": "«И не открывал уст своих»: в конце песни молчавший оказывается среди великих.",
    "en": "“He did not open his mouth”: at the end of the song the silent one stands among the great.",
-   "de": "„Er öffnete seinen Mund nicht“: Am Ende des Liedes steht der Schweigende unter den Großen."
+   "de": "„Er öffnete seinen Mund nicht“: Am Ende des Liedes steht der Schweigende unter den Großen.",
+   "uk": "«І не відкривав уст своїх»: наприкінці пісні той, хто мовчав, опиняється серед великих."
   }
  }
 ]
