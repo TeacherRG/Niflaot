@@ -94,6 +94,7 @@ const RambamPage = page(() => import('./components/RambamPage'), 'RambamPage');
 const SoferPage = page(() => import('./components/SoferPage'), 'SoferPage');
 const PsukimPage = page(() => import('./components/PsukimPage'), 'PsukimPage');
 const SichaPage = page(() => import('./components/SichaPage'), 'SichaPage');
+const StoriesPage = page(() => import('./components/StoriesPage'), 'StoriesPage');
 const MaamarPage = page(() => import('./components/MaamarPage'), 'MaamarPage');
 const MashalPage = page(() => import('./components/MashalPage'), 'MashalPage');
 const MashalPrint = page(() => import('./components/MashalPrint'), 'MashalPrint');
@@ -329,6 +330,8 @@ function Site() {
             <PsukimPage key={route} n={view ? Number(view) : undefined} />
           ) : slug === 'sicha' && !variant && (!view || sichaById(view)) ? (
             <SichaPage key={route} id={view || undefined} />
+          ) : slug === 'stories' && (!view || (/^\d{1,3}$/.test(view) && Number(view) >= 1 && Number(view) <= 114)) && !variant ? (
+            <StoriesPage key={route} n={view ? Number(view) : undefined} />
           ) : slug === 'maamar' && (!view || maamarById(view)) && (!variant || /^\d{1,2}$/.test(variant)) ? (
             <MaamarPage key={route} id={view || undefined} day={variant ? Number(variant) : undefined} part={Number(route.split('/')[3]) || undefined} />
           ) : slug === 'mashal' && view === 'print' && (!variant || maamarById(variant)?.mashal?.length) && /^\d{0,2}$/.test(route.split('/')[3] ?? '') && !route.split('/')[4] ? (
