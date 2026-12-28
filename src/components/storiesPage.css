@@ -72,10 +72,29 @@
 .sto-page .sto-src{margin:16px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
 .sto-src a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--tchelet)}
 .sto-end .tk-done span,.sto-end .tk-pager{font-family:var(--f-body);text-align:start}
+/* уроки Танаха к рассказу */
+.sto-less{display:grid;gap:8px;margin-top:20px;font-family:var(--f-body)}
+.sto-less details{padding:0 14px;border:1px solid var(--warm-line);border-radius:16px;background:var(--surface)}
+.sto-less summary{display:flex;align-items:center;gap:8px;min-height:52px;padding:6px 0;font-size:17px;line-height:1.3;cursor:pointer;list-style:none}
+.sto-less summary::-webkit-details-marker{display:none}
+.sto-less summary small{margin-inline-start:auto;font-size:14px;color:var(--muted)}
+.sto-less summary::after{content:'▾';font-size:16px;color:var(--muted);transition:transform .15s}
+.sto-less details[open] summary::after{transform:rotate(180deg)}
+.sto-page .sto-less p{margin:0 0 8px;font-size:15px;line-height:1.45;color:var(--muted)}
+.sto-less ol{margin:0 0 8px;padding:0;list-style:none}
+.sto-less li{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line)}
+.sto-less li a{display:flex;align-items:center;gap:6px;flex:1;min-height:48px;font-size:17px;font-weight:700;color:var(--tchelet);text-decoration:none}
+.sto-less li svg{flex:none;color:var(--ok)}
+.sto-less li a.sto-less-q{flex:none;padding:0 4px;font-size:15px;font-weight:400;text-decoration:underline}
+.sto-less a:hover{text-decoration:underline}
+.sto-page .sto-less .sto-psalms{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.sto-psalms a{display:grid;place-items:center;min-width:48px;height:44px;border-radius:12px;background:var(--tchelet-soft);font-size:17px;font-weight:700;color:var(--tchelet);text-decoration:none}
+.sto-less-a,.sto-toc a.sto-less-a{display:flex;align-items:center;min-height:52px;padding:6px 14px;border:1px solid var(--warm-line);border-radius:16px;background:var(--surface);font-size:16px;font-weight:700;line-height:1.3;color:var(--tchelet);text-decoration:none}
+.sto-toc a.sto-less-a{margin-top:12px}
 /* голос: кнопка — на обложке, проигрыватель — на каждой странице */
 .sto-one .listen{margin:0 0 12px}
 .sto-voice .listen:not(.on){justify-content:center}
 .sto-voice.in .listen:not(.on){display:none}
 .sto-voice .listen-go{border:1px solid var(--line);background:var(--surface);color:var(--ink)}
 @media print{.sto-page[hidden]{display:block}.sto-page{border:0;padding:0;background:none}.sto-page p{font-size:11.5pt;line-height:1.45}.sto-lesson,.sto-think{break-inside:avoid}}
-@media (prefers-reduced-motion:reduce){.sto-book summary::after{transition:none}}
+@media (prefers-reduced-motion:reduce){.sto-book summary::after,.sto-less summary::after{transition:none}}

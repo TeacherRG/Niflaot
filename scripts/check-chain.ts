@@ -4,11 +4,15 @@
  * the tiles hold the chain and at most two strangers; the texts of the page exist in all languages.
  */
 import { readFileSync } from 'node:fs';
-import { CHAIN_GROUPS, CHAIN_LISTS, CHAIN_TR } from '../src/core/chainLists';
+import { CHAIN_GROUPS, CHAIN_LISTS, CHAIN_TR, chainList } from '../src/core/chainLists';
 import { chainDueParts, chainLearned, chainTiles, finishStep, startStep, type ChainStore } from '../src/core/chain';
 import { INTERVALS, bare, dayOf, firstKey, isName } from '../src/core/melt';
 import { chainTile } from '../src/core/zipReminder';
 import { decodeFamily, editIndex, encodeFamily, familyIndex, familyTiles, normFamily, putFamily } from '../src/core/chainFamily';
+import { PARSHA_CHAINS, PLACES, chainsOf, type ChainRef } from '../src/core/chainInvite';
+import { TORAH_BOOKS } from '../src/core/academy';
+import { BOOKS } from '../src/core/tanakhCycle';
+import timeline from '../src/tanakh/atlas/timeline.json';
 import ru from '../src/i18n/locales/ru';
 import en from '../src/i18n/locales/en';
 import de from '../src/i18n/locales/de';
@@ -143,6 +147,22 @@ if (tile.due !== 1 || tile.learned !== 1) fail(`chainTile: ${JSON.stringify(tile
     const t = familyTiles(f.n, step, 1);
     if (!f.n.slice(0, step).every((w) => t.includes(w)) || t.length !== Math.min(f.n.length, step >= 3 ? step + 2 : step)) fail(`family tiles step ${step}: ${t}`);
   }
+}
+
+// «А сейчас вы можете поиграть» (src/core/chainInvite.ts): the chains, the books and the chapters exist; every king stands where his chain is offered
+{
+  const refs = [...PLACES.map(([, , , l, p]) => [l, p] as ChainRef), ...Object.values(PARSHA_CHAINS).flat()];
+  for (const [l, p] of refs) if (!chainList(l)?.parts[p - 1]) fail(`invite: no chain ${l}/${p}`);
+  for (const [b, a, z] of PLACES) if (!(a >= 1 && z >= a && z <= (BOOKS.find((x) => x.slug === b)?.verses.length ?? 0))) fail(`invite: no place ${b} ${a}–${z}`);
+  for (const id of Object.keys(PARSHA_CHAINS)) if (!TORAH_BOOKS.some((b) => (b.parshiot as readonly string[]).includes(id))) fail(`invite: no portion ${id}`);
+  for (const lane of ['judah', 'israel'] as const) {
+    const kings = timeline.kings.filter((k) => k.lane === lane && k.y >= 2964);
+    kings.forEach((k, i) => {
+      const [b, c] = k.ref.split(':')[0].split(' ');
+      if (!PLACES.some(([book, a, z, l, p]) => book === b && a <= +c && +c <= z && l === `kings-${lane}` && p === (i < 10 ? 1 : 2))) fail(`invite: ${k.t.ru} (${k.ref}) — his chain is not offered`);
+    });
+  }
+  if (JSON.stringify(chainsOf([{ b: 'joshua', from: 13, to: 17 }])) !== '[["tribes",1]]' || chainsOf([{ b: 'jonah', from: 1, to: 4 }]).length || chainsOf([{ b: 'ii-chronicles', from: 1, to: 36 }]).length !== 2) fail('invite: chainsOf');
 }
 
 // the texts of the page

@@ -7,12 +7,20 @@ import { TopBar } from './TopBar';
 import { Colophon } from './Colophon';
 import { Icon } from './ui';
 import { AddCourse } from './AddCourse';
+import { ChainInvite } from './ChainInvite';
 import { ListenBar } from './ListenBar';
 import { partStart, storyKey, storyNarration, storySlug } from '../core/storyNarration';
 import { civilDate, jewishDate } from '../core/hebrewDate';
 import { localToday } from '../core/tanakh';
 import { setOtherPage } from '../core/assistant';
 import { STORIES_START, allStories, isRead, loadStory, nextStory, stepDay, storiesIn, storyLang, storyDay, storyOn, useStories, useStoriesDone, type StoriesIndex, type Story, type StoryBook, type StoryMeta } from '../core/stories';
+import { hasBook, lessonLabel, lessonVerse, storyLessons, storyPsalms } from '../core/storyLessons';
+import { CYCLE, readingPlan } from '../core/tanakh';
+import { useCourses } from '../core/courses';
+import { useMode } from '../core/mode';
+import { useDoneStore } from '../core/tanakhDone';
+import { isDone } from '../core/academy';
+import { quizReady } from '../core/quiz';
 import './storiesPage.css';
 
 /** «Рассказы пока только по-русски и по-немецки» — на английском и ивритском сайте (показаны русские) */
@@ -142,6 +150,75 @@ function StoriesList({ x }: { x: StoriesIndex }) {
         </section>
       ))}
     </>
+  );
+}
+
+/** Уроки Танаха к рассказу: готовые отрывки дня о том же месте; к Теґилим, Мишлей и Коґелет — ещё чтец, «Тающий стих» и квест. */
+function StoryLessons({ m }: { m: StoryMeta }) {
+  const { t, locale, ui } = useI18n();
+  const plan = readingPlan(useCourses(useMode()));
+  const done = useDoneStore();
+  const lessons = storyLessons(m, CYCLE, quizReady);
+  const psalms = storyPsalms(m);
+  const melt = hasBook(m, 'proverbs');
+  const koelet = hasBook(m, 'ecclesiastes');
+  if (!lessons.length && !psalms.length && !melt && !koelet) return null;
+  const lang = ui === 'he' ? 'he' : locale === 'de' || locale === 'en' ? locale : 'ru';
+  return (
+    <section className="sto-less no-print">
+      {lessons.length > 0 && (
+        <details open={lessons.length <= 7}>
+          <summary>
+            <b>{t('stories.lessons')}</b>
+            <small>{lessons.length}</small>
+          </summary>
+          <p>{t('stories.lessonsP')}</p>
+          <ol>
+            {lessons.map((l) => {
+              const was = !plan.annual && isDone(done, l.date, l.section);
+              const name = lessonLabel(l, lang);
+              return (
+                <li key={l.section + l.date}>
+                  <a href={plan.annual ? `#/verse/${lessonVerse(l)}` : `#/${l.section}/${l.date}`}>
+                    {was && <Icon name="check" size={18} />}
+                    {name}
+                    {was && <span className="sr-only"> · {t('stories.read')}</span>}
+                  </a>
+                  <a className="sto-less-q" href={`#/${l.section}/${l.date}/quiz`} aria-label={`${t('stories.lessonQuiz')}: ${name}`}>
+                    {t('stories.lessonQuiz')}
+                  </a>
+                </li>
+              );
+            })}
+          </ol>
+        </details>
+      )}
+      {psalms.length > 0 && (
+        <details open={psalms.length <= 9}>
+          <summary>
+            <b>{t('stories.psalms')}</b>
+            <small>{psalms.length}</small>
+          </summary>
+          <p className="sto-psalms">
+            {psalms.map((n) => (
+              <a key={n} href={`#/reading/${n}`} aria-label={t('reading.docChapter', { n })}>
+                {n}
+              </a>
+            ))}
+          </p>
+        </details>
+      )}
+      {melt && (
+        <a className="sto-less-a" href="#/melt">
+          {t('stories.melt')} →
+        </a>
+      )}
+      {koelet && (
+        <a className="sto-less-a" href="#/koelet">
+          {t('stories.koelet')} →
+        </a>
+      )}
+    </section>
   );
 }
 
@@ -292,6 +369,11 @@ function StoryView({ n, x, page }: { n: number; x: StoriesIndex; page: number })
               </li>
             ))}
           </ol>
+          {storyLessons(meta, CYCLE, quizReady).length > 0 && (
+            <a className="sto-less-a" href={to(last)}>
+              {t('stories.lessons')} →
+            </a>
+          )}
         </nav>
       </div>
       {s.parts.map((p, i) => (
@@ -329,6 +411,8 @@ function StoryView({ n, x, page }: { n: number; x: StoriesIndex; page: number })
             <span>{t('stories.done')}</span>
           </label>
         </div>
+        <StoryLessons m={meta} />
+        <ChainInvite refs={meta.r.map((r) => ({ b: r[0], from: r[1], to: r[3] }))} />
         <p className="sto-src">
           {t('stories.src', { src: s.src })}{' '}
           <a className="no-print" href={`#/verse/${first[0]}-${first[1]}-${first[2]}`}>

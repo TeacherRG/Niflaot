@@ -6949,3 +6949,14 @@ html:not([data-bg]):has(.memo-g) body { background: linear-gradient(180deg, colo
    (с 22.12.2026 плитка не шире своей колонки) */
 .bg-tile span:first-child{max-width:100%;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
 @media (max-width:440px){.bg-tile span:first-child{font-size:13.5px}}
+
+/* «А сейчас вы можете поиграть» — цепочки по месту урока (ChainInviteLinks.tsx) */
+.play-now{margin:16px 0;padding:14px 16px 6px;border:1px solid var(--line);border-radius:16px;background:var(--tchelet-soft);font-family:var(--f-body);text-align:start}
+section.play-now h2{margin:0 0 10px;font-family:var(--f-display);font-size:21px;line-height:1.25;text-align:start}
+.play-now ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.play-now li a{display:grid;gap:2px;min-height:52px;padding:8px 14px;align-content:center;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none}
+.play-now li a:hover{border-color:var(--gold)}
+.play-now li b{font-size:17px;line-height:1.3;color:var(--tchelet)}
+.play-now li small{font-size:14px;line-height:1.35;color:var(--muted)}
+.play-now .play-all{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:700;color:var(--tchelet);text-decoration:none}
+@media (min-width:641px){.play-now ul{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}}

@@ -82,7 +82,7 @@ export function useStories(locale: string, on = true): StoriesIndex | null | und
   return x;
 }
 
-const inRef = ([b, c1, v1, c2, v2]: StoryRef, v: { b: string; c: number | string; v: number | string }) => {
+export const inRef = ([b, c1, v1, c2, v2]: StoryRef, v: { b: string; c: number | string; v: number | string }) => {
   const c = Number(v.c);
   const n = Number(v.v);
   return b === v.b && (c > c1 || (c === c1 && n >= v1)) && (c < c2 || (c === c2 && n <= v2));
