@@ -930,10 +930,10 @@ function PastTile({ group: g }: { group: (typeof LESSON_GROUPS)[number] }) {
   );
 }
 
-/** «Рассказы Танаха» — the story of the day; before the plan starts or once it is read — the next one not read yet (src/core/stories.ts); first in the row of tiles, the texts are in Russian. */
+/** «Рассказы Танаха» — the story of the day; before the plan starts or once it is read — the next one not read yet (src/core/stories.ts); first in the row of tiles (Russian and German). */
 function StoryTile() {
-  const { t } = useI18n();
-  const x = useStories();
+  const { t, locale } = useI18n();
+  const x = useStories(locale);
   const [done] = useStoriesDone();
   const all = x ? allStories(x) : [];
   const now = localToday();

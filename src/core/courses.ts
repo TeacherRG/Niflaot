@@ -28,9 +28,9 @@ const ADMIN_ONLY: Course[] = [...(CHOCHMA_PUBLIC ? ['nigun'] : ['nigun', 'chochm
 /** The courses offered to choose */
 /** Tanya and «Мишне Тора» — Hebrew text without a translation: not offered to one who doesn't know the letters (src/core/hebrewOnly.ts) */
 const HEBREW_ONLY: Course[] = ['tanya', 'rambam', 'sofer'];
-/** «Рассказы Танаха» are in Russian: only on the Russian and the Ukrainian site */
-const ruSite = () => typeof document === 'undefined' || /^(ru|uk)/.test(document.documentElement.lang);
-const hiddenCourses = (level?: HebrewLevel): Course[] => [...(ruSite() ? [] : (['stories'] as Course[])), ...(isAdmin() ? [] : ADMIN_ONLY), ...(hebrewOnlyOk(level) ? [] : HEBREW_ONLY)];
+/** «Рассказы Танаха» are in Russian and German: not on the English and the Hebrew site */
+const storiesSite = () => typeof document === 'undefined' || /^(ru|uk|de)/.test(document.documentElement.lang);
+const hiddenCourses = (level?: HebrewLevel): Course[] => [...(storiesSite() ? [] : (['stories'] as Course[])), ...(isAdmin() ? [] : ADMIN_ONLY), ...(hebrewOnlyOk(level) ? [] : HEBREW_ONLY)];
 /** The courses offered to choose (`level` — the Hebrew level being chosen in the onboarding, not saved yet) */
 export const shownCourses = (level?: HebrewLevel): Course[] => {
   const hide = hiddenCourses(level);

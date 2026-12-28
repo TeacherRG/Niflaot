@@ -644,7 +644,7 @@ export function TanakhPage({ section, date }: { section: Section; date?: string 
   const prev = cycle[index - 1];
   const next = cycle[index + 1];
   const sec = content?.[section];
-  const stories = useStories(storiesIn(locale));
+  const stories = useStories(locale, storiesIn(locale));
   const story = useMemo(() => (stories && sec ? storyOfVerses(stories, sec.verses) : undefined), [stories, sec]);
   // из «Моих закладок»: к стиху, когда текст дня загрузился
   useEffect(() => {

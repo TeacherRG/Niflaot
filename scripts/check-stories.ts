@@ -4,6 +4,7 @@
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { STORIES_START, STORIES_TOTAL, allStories, nextStory, stepDay, storyDay, storyDayIndex, storyOfVerses, storyOn, type StoriesIndex, type Story } from '../src/core/stories';
+import { styleErrors } from './style-rules';
 import books from '../src/tanakh/books.json';
 
 const errors: string[] = [];
@@ -62,6 +63,44 @@ if (nextStory(all, {})?.n !== 1 || nextStory(all, { 1: 5, 7: 9 })?.n !== 8 || ne
 if (storyDay('2026-12-28') !== STORIES_START || storyDayIndex(STORIES_START) !== 0) errors.push('the plan does not start on its first day');
 if (storyDayIndex('2027-01-09') !== null || storyDay('2027-01-09') !== '2027-01-10' || stepDay('2027-01-08', 1) !== '2027-01-10' || stepDay(STORIES_START, -1) !== null) errors.push('the story of the day and Shabbat');
 for (let d: string = STORIES_START, k = 0; k < all.length + 2; k++, d = stepDay(d, 1)!) if (storyOn(all, d) !== all[k % all.length]) errors.push(`the story of ${d} is not number ${k + 1}`);
+
+/** Немецкий перевод (public/stories/de): то же число частей и абзацев, что в русском, стиль de.chabad.org; `check-stories.ts de 1-14` — только эти. */
+const only = process.argv[2] === 'de' ? (process.argv[3] ?? '1-999').split(',').flatMap((r) => { const [a, b = a] = r.split('-').map(Number); return all.filter((m) => m.n >= a && m.n <= b).map((m) => m.n); }) : null;
+if (only) errors.length = 0;
+const NO_DE: [RegExp, string][] = [
+  [/[А-Яа-яёґҐ]/, 'a Russian letter'],
+  [/\bHerr(n|en)? (der Heerscharen|G-tt|dein G-tt)|der HERR/, 'the Name: der Ewige'],
+  [/Jesaja|Jeremia\b|Hesekiel|Ezechiel|Josua|Samuel|Salomo|Elija\b|Elias?\b|Elisa\b|Nebukadnezar|Jerusalem|Könige [12I]|Sprüche|Prediger|Klagelieder|Hiskia|Joschija\b|Zedekia|Pascha|Satan|Prophetin Debora|Gideon|Simson|Jonatan |Goliath/, 'the Hebrew form of the name (docs/TRANSLATION-GUIDE.md)'],
+  [/Stiftshütte|Bundeslade|Sühneopfer|Jünger|Kirche|Heiland|Christ|Sohn G-ttes/, 'not the Jewish wording'],
+  [/[«»"]/, 'the quotes: „…“ and ‚…‘'],
+  [/ {2}|\s[,.!?;:](?!\.)|<|>|undefined|##/, 'a slip of the text'],
+];
+const deIndex = only ? null : json<StoriesIndex>('de/index.json');
+const deTitles = new Map(deIndex ? allStories(deIndex).map((m) => [m.n, m]) : []);
+if (deIndex && JSON.stringify(allStories(deIndex).map(({ n, m, r }) => [n, m, r])) !== JSON.stringify(all.map(({ n, m, r }) => [n, m, r]))) errors.push('de/index.json: not the same stories as index.json (python3 scripts/stories-de.py)');
+for (const n of only ?? all.map((m) => m.n)) {
+  const at = `de ${n}`;
+  const ru = json<Story>(`${n}.json`);
+  let de: Story;
+  try {
+    de = json<Story>(`de/${n}.json`);
+  } catch (e) {
+    errors.push(`${at}: ${(e as Error).message.slice(0, 90)}`);
+    continue;
+  }
+  if (de.n !== n || (deIndex && deTitles.get(n)?.t !== de.title)) errors.push(`${at}: the number or the title differs from the index`);
+  const shape = (s: Story) => JSON.stringify([s.lesson.split('\n').length, s.parts.map((p) => [!!p.h, p.p.map((q) => typeof q === 'string')])]);
+  if (shape(de) !== shape(ru)) errors.push(`${at}: not the same parts and paragraphs as the Russian story`);
+  const flat = (s: Story) => [s.title, s.intro, ...s.parts.flatMap((p) => [p.h, ...p.p.map((q) => (typeof q === 'string' ? q : q.q))]), s.lesson, s.question];
+  const [a, b] = [flat(ru), flat(de)];
+  b.forEach((p, i) => {
+    if (a[i] && (!p || (a[i].length > 80 && (p.length < a[i].length * 0.75 || p.length > a[i].length * 1.75)))) errors.push(`${at}: too short or too long: ${p.slice(0, 60)}`);
+    if (p.split('„').length !== p.split('“').length) errors.push(`${at}: „“ don't match: ${p.slice(0, 60)}`);
+    for (const [re, why] of NO_DE) if (re.test(p)) errors.push(`${at}: ${why}: ${p.match(re)![0]} — ${p.slice(Math.max(0, p.search(re) - 25), p.search(re) + 35)}`);
+    for (const e of styleErrors('de', p)) errors.push(`${at}: ${e}: ${p.slice(0, 50)}`);
+  });
+  if (!only && !de.src) errors.push(`${at}: no src`);
+}
 
 if (errors.length) {
   console.error(errors.join('\n'));
