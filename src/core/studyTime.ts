@@ -22,6 +22,8 @@ const localToday = () => {
 const SLIDE_MIN = 0.5;
 /** «Святой язык»: the day's goal (20 points) — two lessons of ≈ 3–4 minutes */
 const LASHON_MIN = 7;
+/** «Рассказы Танаха»: a story a day, 4–8 minutes */
+const STORY_MIN = 5;
 
 export type StudyMinutes = Partial<Record<Course, number>>;
 
@@ -60,7 +62,7 @@ export async function studyMinutes(choice: CourseChoice, locale: string, today: 
     has('tanya') ? tanyaMin(today).catch(() => undefined) : undefined,
     has('rambam') ? rambamMin(today).catch(() => undefined) : undefined,
   ]);
-  const all: StudyMinutes = { ...tk, tanya, rambam, lashon: LASHON_MIN };
+  const all: StudyMinutes = { ...tk, tanya, rambam, lashon: LASHON_MIN, stories: STORY_MIN };
   const out: StudyMinutes = {};
   for (const c of choice.c) if (all[c]) out[c] = all[c];
   return out;

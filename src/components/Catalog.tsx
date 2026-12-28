@@ -1,4 +1,5 @@
-import { allStories, nextStory, storiesIn, useStories, useStoriesDone } from '../core/stories';
+import { localToday } from '../core/tanakh';
+import { STORIES_START, allStories, isRead, nextStory, storiesIn, storyDay, storyOn, useStories, useStoriesDone } from '../core/stories';
 import { Fragment, Suspense, lazy, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { isAdmin } from '../admin/github';
 import { useI18n } from '../i18n';
@@ -929,17 +930,21 @@ function PastTile({ group: g }: { group: (typeof LESSON_GROUPS)[number] }) {
   );
 }
 
-/** «Рассказы Танаха» — the next story not read yet (src/core/stories.ts); first in the row of tiles, the texts are in Russian. */
+/** «Рассказы Танаха» — the story of the day; before the plan starts or once it is read — the next one not read yet (src/core/stories.ts); first in the row of tiles, the texts are in Russian. */
 function StoryTile() {
   const { t } = useI18n();
   const x = useStories();
   const [done] = useStoriesDone();
-  const next = x && nextStory(allStories(x), done);
+  const all = x ? allStories(x) : [];
+  const now = localToday();
+  const day = x && now >= STORIES_START ? storyOn(all, storyDay(now)) : undefined;
+  const today = !!day && !isRead(done, day.n);
+  const next = today ? day : x ? nextStory(all, done) : undefined;
   return (
     <a className="k-tile t-gold" href={next ? `#/stories/${next.n}` : '#/stories'}>
       <Cover he="סִפּוּרֵי תַּנַ״ךְ" />
       <span className="k-tile-body">
-        <span className="k-tile-k">{t('stories.title')}</span>
+        <span className="k-tile-k">{t(today ? 'stories.dayTitle' : 'stories.title')}</span>
         <span className="k-tile-title">{next?.t ?? t('stories.tile')}</span>
         <span className="k-tile-sub">{t('stories.menuSub')}</span>
       </span>

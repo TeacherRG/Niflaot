@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
-import { useI18n } from '../i18n';
+import { useI18n, uiLang } from '../i18n';
 import { TopBar } from './TopBar';
 import { Colophon } from './Colophon';
 import { Icon } from './ui';
+import { AddCourse } from './AddCourse';
+import { civilDate, jewishDate } from '../core/hebrewDate';
+import { localToday } from '../core/tanakh';
 import { setOtherPage } from '../core/assistant';
-import { allStories, isRead, loadStory, nextStory, storiesIn, useStories, useStoriesDone, type StoriesIndex, type Story, type StoryBook, type StoryMeta } from '../core/stories';
+import { STORIES_START, allStories, isRead, loadStory, nextStory, stepDay, storiesIn, storyDay, storyOn, useStories, useStoriesDone, type StoriesIndex, type Story, type StoryBook, type StoryMeta } from '../core/stories';
 import './storiesPage.css';
 
 /** «Рассказы пока только по-русски» — на английском, немецком и ивритском сайте */
@@ -13,17 +16,90 @@ function RuOnly() {
   return storiesIn(locale) ? null : <p className="tk-note">{t('stories.ruOnly')}</p>;
 }
 
+const shortDate = (iso: string, locale: string) =>
+  new Intl.DateTimeFormat(uiLang(locale), { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`));
+const weekdayName = (iso: string, locale: string) => {
+  const w = new Intl.DateTimeFormat(uiLang(locale), { weekday: 'long', timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`));
+  return w.charAt(0).toUpperCase() + w.slice(1);
+};
+
 /**
- * `#/stories` — «Рассказы Танаха»: 114 пересказов Пророков и Писаний (src/core/stories.ts). Одна главная кнопка — читать
- * дальше; ниже книги строками, рассказы книги — под ▾ (раскрыта та, которую читают).
+ * «Рассказ дня» — как отрывок дня Пророков и Писаний: полоса дат ‹ › по учебным дням и рассказ этого дня с одной кнопкой;
+ * под ним — «в своём темпе»: следующий непрочитанный.
+ */
+function DayStory({ x }: { x: StoriesIndex }) {
+  const { t, locale } = useI18n();
+  const [done] = useStoriesDone();
+  const all = allStories(x);
+  const today = localToday();
+  const now = storyDay(today);
+  const [day, setDay] = useState(now);
+  const s = storyOn(all, day)!;
+  const prev = stepDay(day, -1);
+  const next = stepDay(day, 1)!;
+  const own = nextStory(all, done);
+  const read = all.filter((m) => isRead(done, m.n)).length;
+  const step = (to: string | null, dir: 'prev' | 'next') =>
+    to ? (
+      <button type="button" className={`tk-step ${dir}`} onClick={() => setDay(to)} aria-label={`${t(dir === 'prev' ? 'tanakh.prevDay' : 'tanakh.nextDay')}: ${civilDate(to, locale)}`}>
+        <Icon name="chevron" size={20} />
+        <small>{shortDate(to, locale)}</small>
+      </button>
+    ) : (
+      <span className={`tk-step ${dir}`} aria-hidden="true" />
+    );
+  return (
+    <>
+      <nav className="tk-dates no-print" aria-label={t('stories.dayTitle')}>
+        {step(prev, 'prev')}
+        <div className="tk-date">
+          <b>{day === today ? t('tanakh.today') : day === STORIES_START && today < STORIES_START ? t('stories.begins') : weekdayName(day, locale)}</b>
+          <span>{civilDate(day, locale)}</span>
+          <span className="he" lang="he">
+            {jewishDate(day)}
+          </span>
+          {day !== now && (
+            <button type="button" className="sto-today" onClick={() => setDay(now)}>
+              {t('stories.toToday')}
+            </button>
+          )}
+        </div>
+        {step(next, 'next')}
+      </nav>
+      <section className="sto-next" aria-labelledby="sto-next">
+        <p className="sto-k">
+          {t('stories.dayTitle')} · {x.books.find((b) => b.stories.includes(s))?.title} · {t('stories.min', { n: s.m })}
+        </p>
+        <h2 id="sto-next">{s.t}</h2>
+        <a className="btn" href={`#/stories/${s.n}`}>
+          {isRead(done, s.n) ? `✓ ${t('stories.again')}` : t('stories.readDay')}
+        </a>
+        {own && own !== s && (
+          <a className="sto-own" href={`#/stories/${own.n}`}>
+            {t(read ? 'stories.own' : 'stories.ownStart')} <b>{own.t}</b> →
+          </a>
+        )}
+        <div className="sto-bar" role="img" aria-label={t('stories.stat', { n: read, total: all.length })}>
+          <i style={{ width: `${(100 * read) / all.length}%` }} />
+        </div>
+        <p className="sto-stat" aria-hidden="true">
+          {read === all.length ? t('stories.allRead') : t('stories.stat', { n: read, total: all.length })}
+        </p>
+      </section>
+    </>
+  );
+}
+
+/**
+ * `#/stories` — «Рассказы Танаха»: пересказы Пророков и Писаний (src/core/stories.ts). Сверху — рассказ дня; ниже книги
+ * строками, рассказы книги — под ▾ (раскрыта та, где рассказ дня).
  */
 function StoriesList({ x }: { x: StoriesIndex }) {
   const { t } = useI18n();
   const [done] = useStoriesDone();
   const all = allStories(x);
-  const read = all.filter((s) => isRead(done, s.n)).length;
-  const next = nextStory(all, done);
-  const book = next && x.books.find((b) => b.stories.includes(next));
+  const now = storyOn(all, storyDay(localToday()));
+  const book = x.books.find((b) => b.stories.includes(now!));
   const Book = ({ b }: { b: StoryBook }) => {
     const n = b.stories.filter((s) => isRead(done, s.n)).length;
     return (
@@ -36,7 +112,7 @@ function StoriesList({ x }: { x: StoriesIndex }) {
           {b.stories.map((s) => (
             <li key={s.n}>
               <a href={`#/stories/${s.n}`}>
-                <span className={`sto-n${isRead(done, s.n) ? ' done' : ''}`}>{isRead(done, s.n) ? <Icon name="check" size={16} /> : s.n}</span>
+                <span className={`sto-n${isRead(done, s.n) ? ' done' : ''}`}>{isRead(done, s.n) ? <Icon name="check" size={16} /> : all.indexOf(s) + 1}</span>
                 <span className="sto-t">
                   {s.t}
                   {isRead(done, s.n) && <span className="sr-only"> · {t('stories.read')}</span>}
@@ -51,27 +127,7 @@ function StoriesList({ x }: { x: StoriesIndex }) {
   };
   return (
     <>
-      <section className="sto-next" aria-labelledby="sto-next">
-        {next ? (
-          <>
-            <p className="sto-k">
-              {book?.title} · {t('stories.nOf', { n: next.n, total: all.length })} · {t('stories.min', { n: next.m })}
-            </p>
-            <h2 id="sto-next">{next.t}</h2>
-            <a className="btn" href={`#/stories/${next.n}`}>
-              {t(read ? 'stories.go' : 'stories.start')}
-            </a>
-          </>
-        ) : (
-          <h2 id="sto-next">{t('stories.allRead')}</h2>
-        )}
-        <div className="sto-bar" role="img" aria-label={t('stories.stat', { n: read, total: all.length })}>
-          <i style={{ width: `${(100 * read) / all.length}%` }} />
-        </div>
-        <p className="sto-stat" aria-hidden="true">
-          {t('stories.stat', { n: read, total: all.length })}
-        </p>
-      </section>
+      <DayStory x={x} />
       {(['neviim', 'ketuvim'] as const).map((s) => (
         <section key={s} className="sto-sec" aria-labelledby={`sto-${s}`}>
           <h2 id={`sto-${s}`}>{t(`tanakh.${s}`)}</h2>
@@ -132,7 +188,7 @@ function StoryView({ n, x }: { n: number; x: StoriesIndex }) {
       </a>
       <header className="tk-head">
         <p className="sto-k">
-          {book?.title} · {t('stories.nOf', { n, total: all.length })} · {t('stories.min', { n: meta.m })}
+          {book?.title} · {t('stories.nOf', { n: k + 1, total: all.length })} · {t('stories.min', { n: meta.m })}
         </p>
         <h1>{meta.t}</h1>
       </header>
@@ -182,7 +238,7 @@ function StoryView({ n, x }: { n: number; x: StoriesIndex }) {
 }
 
 export function StoriesPage({ n }: { n?: number }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const x = useStories();
   useEffect(() => {
     if (!n) document.title = `${t('stories.title')} · ${t('app.title')}`;
@@ -201,6 +257,7 @@ export function StoriesPage({ n }: { n?: number }) {
               </span>
             </h1>
             <p className="sto-lead">{t('stories.lead')}</p>
+            {storiesIn(locale) && <AddCourse course="stories" />}
           </header>
         )}
         <RuOnly />

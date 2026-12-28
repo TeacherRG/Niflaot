@@ -3,7 +3,7 @@
  * Танахе настоящие, Имена и написание проекта, нет следов разбора PDF.
  */
 import { readdirSync, readFileSync } from 'node:fs';
-import { allStories, nextStory, storyOfVerses, type StoriesIndex, type Story } from '../src/core/stories';
+import { STORIES_START, STORIES_TOTAL, allStories, nextStory, stepDay, storyDay, storyDayIndex, storyOfVerses, storyOn, type StoriesIndex, type Story } from '../src/core/stories';
 import books from '../src/tanakh/books.json';
 
 const errors: string[] = [];
@@ -11,7 +11,8 @@ const json = <T,>(f: string): T => JSON.parse(readFileSync(new URL(`../public/st
 const x = json<StoriesIndex>('index.json');
 const all = allStories(x);
 const verses = new Map(books.books.map((b) => [b.slug, b]));
-if (all.some((s, i) => s.n !== i + 1)) errors.push('index: the numbers are not 1…N in order');
+if ([...all].sort((a, b) => a.n - b.n).some((s, i) => s.n !== i + 1)) errors.push('index: the numbers are not 1…N, each once');
+if (all.length !== STORIES_TOTAL) errors.push(`STORIES_TOTAL is ${STORIES_TOTAL}, the index has ${all.length}`);
 const files = readdirSync(new URL('../public/stories/', import.meta.url)).filter((f) => /^\d+\.json$/.test(f));
 if (files.length !== all.length) errors.push(`${files.length} files, ${all.length} stories in the index`);
 
@@ -54,8 +55,13 @@ for (const m of all) {
 for (const b of x.books) for (const s of b.stories) if (s.r.some((r) => verses.get(r[0])?.section !== b.section) && s.n !== 71) errors.push(`story ${s.n}: a place of the other section`);
 // the story of a passage, what to read next
 const near = (b: string, c: number, v: number) => storyOfVerses(x, [{ b, c, v }])?.n;
-if (near('joshua', 6, 10) !== 3 || near('judges', 7, 5) !== 14 || near('jonah', 2, 1) !== 84) errors.push('storyOfVerses finds another story');
-if (nextStory(all, {})?.n !== 1 || nextStory(all, { 1: 5, 7: 9 })?.n !== 8 || nextStory(all, { 1: 5, 2: -9 })?.n !== 2 || nextStory(all, { [all.length]: 5 })?.n !== 1) errors.push('nextStory');
+if (near('joshua', 6, 10) !== 3 || near('judges', 7, 5) !== 14 || near('jonah', 2, 1) !== 84 || near('daniel', 2, 31) !== 115 || near('ezra', 8, 22) !== 117) errors.push('storyOfVerses finds another story');
+if (nextStory(all, {})?.n !== 1 || nextStory(all, { 1: 5, 7: 9 })?.n !== 8 || nextStory(all, { 1: 5, 2: -9 })?.n !== 2 || nextStory(all, { [all[all.length - 1].n]: 5 })?.n !== 1) errors.push('nextStory');
+
+// the story of the day: a story a study day, none skipped, over Shabbat and the holidays; after the last — the first again
+if (storyDay('2026-12-28') !== STORIES_START || storyDayIndex(STORIES_START) !== 0) errors.push('the plan does not start on its first day');
+if (storyDayIndex('2027-01-09') !== null || storyDay('2027-01-09') !== '2027-01-10' || stepDay('2027-01-08', 1) !== '2027-01-10' || stepDay(STORIES_START, -1) !== null) errors.push('the story of the day and Shabbat');
+for (let d: string = STORIES_START, k = 0; k < all.length + 2; k++, d = stepDay(d, 1)!) if (storyOn(all, d) !== all[k % all.length]) errors.push(`the story of ${d} is not number ${k + 1}`);
 
 if (errors.length) {
   console.error(errors.join('\n'));
