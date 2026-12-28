@@ -1338,7 +1338,7 @@
 כלל|whole, general (rule); (ein… klal — not at all)
 שעה|hour; time
 קבע|to fix, to set
-פרע|to pay, to repay (a debt)
+פרע|to pay, to repay (a debt); to uncover
 הקנה|to transfer ownership
 גדול|what grows (from what was sown); growth
 בצל|onion
@@ -1550,3 +1550,64 @@
 מנוח|Manoach, father of Samson
 גלגל|Gilgal, a place in the Land of Israel
 אדם|redness, the color red
+מחלל|desecrated
+טִמֵא|to make impure
+הִזָה|to sprinkle
+גבה|eyebrow
+חלוט|the definite status of a metzora
+ספירה|counting (of days)
+נצטרע|to contract tzara'at
+מחלט|definitely declared (a metzora)
+קרוש|coagulated
+שרה|to soak
+משרה|steeping
+סחט|to squeeze
+זוג|a pair; scissors
+התגלח|to be shaved
+השיר|to make (hair) fall out
+חפף|to wash, scrub the hair
+חכך|to scratch, rub
+סרק|to comb
+האהיל|to cover, pass over (a corpse)
+ביאה|entry, coming
+חטם|nose
+השתחויה|prostration
+נתגלח|to be shaved
+לסטים|robber
+תשלום|completion
+מעזיבה|the clay covering of a roof
+הזיה|sprinkling
+העריב|to wait until sunset
+נתאחר|to be delayed
+הרוג|a slain person
+משקע|sunk
+קרקעית|floor, bottom
+טמון|hidden
+החזק|to be presumed
+הקר|to cool
+נתקשר|to be connected
+נצל|flesh of a corpse that became putrid liquid
+רקב|the decomposed mass of a corpse
+הרקיב|to decompose
+הללו|these
+גוש|a clod
+נחרש|to be plowed
+פרעות|protrusions from a fence
+גולל|the stone covering a grave
+דופק|the stone supporting the grave's cover
+החלט|to be definitely declared (a metzora)
+הסגר|quarantine (to check tzara'at)
+זיבה|a zav emission
+הבדלה|Havdalah
+נרפא|to be healed
+הלא|is it not
+עשרון|an isaron, a tenth of an ephah (measure of flour)
+מזרחי|eastern
+דרומי|southern
+גלוח|shaving
+צמח|to grow
+איזה|which
+נסתפק|to be in doubt
+משכב|lying, laid
+הסיט|to move, shift
+פָרַשׁ|to separate, withdraw
