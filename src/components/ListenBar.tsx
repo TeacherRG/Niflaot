@@ -31,6 +31,7 @@ export function ListenBar({
   auto,
   onClose,
   doneKey,
+  onRead,
 }: {
   slug: string;
   lang: string;
@@ -50,7 +51,11 @@ export function ListenBar({
   onClose?: () => void;
   /** the words at the end (default — the lesson's) */
   doneKey?: MessageKey;
+  /** the element read now (`data-read`) changed — called before its word is lit (a story turns its page: StoriesPage.tsx) */
+  onRead?: (key: string) => void;
 }) {
+  const reading = useRef(onRead);
+  reading.current = onRead;
   const { t, ui } = useI18n();
   const [nar, setNar] = useState<Narration | null>(null);
   const [status, setStatus] = useState<Status>('off');
@@ -105,6 +110,7 @@ export function ListenBar({
     }
     let frame = 0;
     let last = '';
+    let key: string | undefined;
     const tick = () => {
       const i = playing.current;
       const tm = times.current.get(i);
@@ -113,6 +119,7 @@ export function ListenBar({
       const id = w ? `${w.k}#${w.j}` : '';
       if (id !== last) {
         last = id;
+        if (w && w.k !== key) reading.current?.((key = w.k));
         lightWord(w);
       }
       frame = requestAnimationFrame(tick);
