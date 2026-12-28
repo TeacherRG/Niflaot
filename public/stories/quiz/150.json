@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "По словам мудрецов, что сказала Истина, когда Всевышний решил создать человека?",
+   "en": "According to our Sages, what did Truth say when the Almighty was about to create man?",
+   "de": "Was sagte laut unseren Weisen die Wahrheit, als der Allmächtige den Menschen erschaffen wollte?"
+  },
+  "o": [
+   {
+    "ru": "Не создавать: он весь из лжи",
+    "en": "Don’t create him: he is full of lies",
+    "de": "Nicht erschaffen: Er besteht nur aus Lügen"
+   },
+   {
+    "ru": "Создать: он будет делать добро",
+    "en": "Create him: he will do good",
+    "de": "Erschaffen: Er wird Gutes tun"
+   },
+   {
+    "ru": "Не создавать: он будет только ссориться",
+    "en": "Don’t create him: he will only quarrel",
+    "de": "Nicht erschaffen: Er wird nur streiten"
+   },
+   {
+    "ru": "Создать: он будет помогать бедным",
+    "en": "Create him: he will help the poor",
+    "de": "Erschaffen: Er wird den Armen helfen"
+   }
+  ],
+  "e": {
+   "ru": "Милость и Справедливость были за человека, Истина и Мир — против.",
+   "en": "Kindness and Justice were for man, Truth and Peace were against.",
+   "de": "Güte und Gerechtigkeit waren für den Menschen, Wahrheit und Frieden dagegen."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Как Раши объясняет слова о море в 77-й главе Теґилим: «Следы Твои не были узнаны»?",
+   "en": "How does Rashi explain the words about the sea in Tehillim 77, “Your footprints were not known”?",
+   "de": "Wie erklärt Raschi die Worte über das Meer in Tehillim 77: „Deine Spuren wurden nicht erkannt“?"
+  },
+  "o": [
+   {
+    "ru": "На воде шагов не видно",
+    "en": "Footsteps can’t be seen on water",
+    "de": "Auf dem Wasser sieht man keine Schritte"
+   },
+   {
+    "ru": "Была тёмная ночь без луны",
+    "en": "It was a dark night with no moon",
+    "de": "Es war eine dunkle Nacht ohne Mond"
+   },
+   {
+    "ru": "Народ закрыл глаза от страха",
+    "en": "The people closed their eyes in fear",
+    "de": "Das Volk schloss vor Angst die Augen"
+   },
+   {
+    "ru": "Следы занесло песком пустыни",
+    "en": "Desert sand covered the footprints",
+    "de": "Der Wüstensand hat die Spuren verweht"
+   }
+  ],
+  "e": {
+   "ru": "Следов на воде нет, но это не значит, что никто не прошёл.",
+   "en": "Water keeps no footprints, but that doesn’t mean that no one has passed.",
+   "de": "Auf dem Wasser bleiben keine Spuren, aber das heißt nicht, dass niemand vorbeigegangen ist."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "В какой день недели левиты пели в Храме 82-ю главу Теґилим — о судьях?",
+   "en": "On which day of the week did the Levites sing Tehillim 82, the chapter about judges, in the Temple?",
+   "de": "An welchem Wochentag sangen die Lewiten im Tempel Tehillim 82, das Kapitel über die Richter?"
+  },
+  "o": [
+   {
+    "ru": "Во вторник",
+    "en": "On Tuesday",
+    "de": "Am Dienstag"
+   },
+   {
+    "ru": "В воскресенье",
+    "en": "On Sunday",
+    "de": "Am Sonntag"
+   },
+   {
+    "ru": "В пятницу",
+    "en": "On Friday",
+    "de": "Am Freitag"
+   },
+   {
+    "ru": "В Шабат",
+    "en": "On Shabbat",
+    "de": "Am Schabbat"
+   }
+  ],
+  "e": {
+   "ru": "Мы и сегодня говорим её по вторникам в утренней молитве.",
+   "en": "We still say it on Tuesdays in the morning prayer.",
+   "de": "Auch heute sagen wir es dienstags im Morgengebet."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Что, по словам мудрецов, делали левиты, когда враги вошли в Храм?",
+   "en": "According to our Sages, what were the Levites doing when the enemy entered the Temple?",
+   "de": "Was taten die Lewiten laut unseren Weisen, als die Feinde in den Tempel eindrangen?"
+  },
+  "o": [
+   {
+    "ru": "Пели на своём возвышении",
+    "en": "They were singing on their platform",
+    "de": "Sie sangen auf ihrem Podest"
+   },
+   {
+    "ru": "Зажигали Менору",
+    "en": "They were lighting the Menorah",
+    "de": "Sie zündeten die Menora an"
+   },
+   {
+    "ru": "Несли Ковчег через Ярден",
+    "en": "They were carrying the Ark across the Jordan",
+    "de": "Sie trugen die Lade durch den Jarden"
+   },
+   {
+    "ru": "Трубили в шофары на стенах",
+    "en": "They were blowing shofars on the walls",
+    "de": "Sie bliesen Schofar auf den Mauern"
+   }
+  ],
+  "e": {
+   "ru": "Они пели конец 94-й главы Теґилим и не успели допеть последний стих.",
+   "en": "They were singing the end of Tehillim 94 and had no time to finish the last verse.",
+   "de": "Sie sangen das Ende von Tehillim 94 und konnten den letzten Vers nicht mehr zu Ende singen."
+  }
+ },
+ {
+  "p": 5,
+  "h": 1,
+  "q": {
+   "ru": "Всевышний и Израиль говорят друг другу: «Вернись первым!» Какой выход, по мидрашу, нашли сыны Кораха?",
+   "en": "The Almighty and Israel tell each other, “You come back first!” What way out do the sons of Korach find in the Midrash?",
+   "de": "Der Allmächtige und Israel sagen zueinander: „Kehre du zuerst zurück!“ Welchen Ausweg finden im Midrasch die Söhne von Korach?"
+  },
+  "o": [
+   {
+    "ru": "Вернуться друг к другу вместе",
+    "en": "To come back to each other together",
+    "de": "Zusammen zueinander zurückkehren"
+   },
+   {
+    "ru": "Подождать до следующего праздника",
+    "en": "To wait until the next festival",
+    "de": "Bis zum nächsten Feiertag warten"
+   },
+   {
+    "ru": "Спросить об этом ангелов",
+    "en": "To ask the angels about it",
+    "de": "Die Engel danach fragen"
+   },
+   {
+    "ru": "Бросить жребий, кто будет первым",
+    "en": "To cast lots for who goes first",
+    "de": "Losen, wer den Anfang macht"
+   }
+  ],
+  "e": {
+   "ru": "«Не Ты один и не мы одни» — так они поняли слова 85-й главы Теґилим «Верни нас».",
+   "en": "“Not You alone, and not us alone”: that is how they understood “Return us” in Tehillim 85.",
+   "de": "„Nicht Du allein und nicht wir allein“ – so verstanden sie in Tehillim 85 die Worte „Bring uns zurück“."
+  }
+ }
+]

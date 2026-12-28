@@ -1,0 +1,179 @@
+[
+ {
+  "p": 2,
+  "q": {
+   "ru": "По словам мидраша, что лежало на полу у постели человека, который так и не узнал о своём чуде?",
+   "en": "In the Midrash, what lay on the floor by the bed of a man who never learned of his own miracle?",
+   "de": "Was lag laut dem Midrasch am Boden vor dem Bett des Mannes, der von seinem Wunder nie erfuhr?"
+  },
+  "o": [
+   {
+    "ru": "Змея",
+    "en": "A snake",
+    "de": "Eine Schlange"
+   },
+   {
+    "ru": "Скорпион",
+    "en": "A scorpion",
+    "de": "Ein Skorpion"
+   },
+   {
+    "ru": "Горящий уголь",
+    "en": "A burning coal",
+    "de": "Eine glühende Kohle"
+   },
+   {
+    "ru": "Острый меч",
+    "en": "A sharp sword",
+    "de": "Ein scharfes Schwert"
+   }
+  ],
+  "e": {
+   "ru": "Поэтому и сказано, что Всевышний «один» творит чудеса: часто только Он один о них и знает.",
+   "en": "That is why the Almighty is said to do wonders “alone”: often He alone knows about them.",
+   "de": "Darum heißt es, dass der Allmächtige „allein“ Wunder tut: Oft kennt nur Er allein sie."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Что объясняет притча рабби Пинхаса о корове, которая побежала за своим телёнком?",
+   "en": "What does Rabbi Pinchas’s parable of the cow that ran after her calf explain?",
+   "de": "Was erklärt Rabbi Pinchas mit dem Gleichnis von der Kuh, die ihrem Kalb nachlief?"
+  },
+  "o": [
+   {
+    "ru": "Как Яаков пришёл в Египет вслед за Йосефом",
+    "en": "How Yaakov came to Egypt after Yosef",
+    "de": "Wie Jaakow seinem Josef nach Ägypten folgte"
+   },
+   {
+    "ru": "Как Моше вёл народ через пустыню к горе Синай",
+    "en": "How Moshe led the people through the desert to Mount Sinai",
+    "de": "Wie Mosche das Volk durch die Wüste zum Berg Sinai führte"
+   },
+   {
+    "ru": "Как Авраґам ушёл из дома своего отца",
+    "en": "How Avraham left his father’s house",
+    "de": "Wie Awraham das Haus seines Vaters verließ"
+   },
+   {
+    "ru": "Как Давид пас овец у Бейт-Лехема",
+    "en": "How David tended sheep near Bethlehem",
+    "de": "Wie David bei Bet-Lechem Schafe hütete"
+   }
+  ],
+  "e": {
+   "ru": "Братья думали, что продали Йосефа, а он был послан вперёд, чтобы спасти семью от голода.",
+   "en": "The brothers thought they had sold Yosef, but he was sent ahead to save the family from hunger.",
+   "de": "Die Brüder meinten, sie hätten Josef verkauft, doch er wurde vorausgesandt, um die Familie vor dem Hunger zu retten."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Как, по словам мидраша, лягушка попадала в мраморные дома Египта?",
+   "en": "According to the Midrash, how did a frog get into the marble houses of Egypt?",
+   "de": "Wie kam laut dem Midrasch ein Frosch in die Marmorhäuser Ägyptens?"
+  },
+  "o": [
+   {
+    "ru": "Говорила, Кто её послал, и мрамор расступался",
+    "en": "It said Who had sent it, and the marble parted",
+    "de": "Er sagte, Wer ihn geschickt hat, und der Marmor öffnete sich"
+   },
+   {
+    "ru": "Пряталась в кувшинах с водой, которые несли слуги",
+    "en": "It hid in the water jugs the servants carried in",
+    "de": "Er versteckte sich in den Wasserkrügen der Diener"
+   },
+   {
+    "ru": "Ждала ночи и прыгала в открытое окно",
+    "en": "It waited for night and jumped in at an open window",
+    "de": "Er wartete auf die Nacht und sprang durchs offene Fenster"
+   },
+   {
+    "ru": "Рыла под стеной длинный подземный ход",
+    "en": "It dug a long tunnel under the wall",
+    "de": "Er grub einen langen Gang unter der Mauer"
+   }
+  ],
+  "e": {
+   "ru": "«Мягкое одолело твёрдое», — замечают мудрецы.",
+   "en": "“The soft overcame the hard,” our Sages remark.",
+   "de": "„Das Weiche hat das Harte besiegt“, bemerken unsere Weisen."
+  }
+ },
+ {
+  "p": 5,
+  "h": 1,
+  "q": {
+   "ru": "Что, по словам мидраша, ещё труднее, чем рассечь море?",
+   "en": "According to the Midrash, what is even harder than splitting the sea?",
+   "de": "Was ist laut dem Midrasch noch schwerer, als das Meer zu spalten?"
+  },
+  "o": [
+   {
+    "ru": "Дать пропитание",
+    "en": "Providing food",
+    "de": "Alle zu ernähren"
+   },
+   {
+    "ru": "Остановить солнце",
+    "en": "Stopping the sun",
+    "de": "Die Sonne anzuhalten"
+   },
+   {
+    "ru": "Сдвинуть горы",
+    "en": "Moving mountains",
+    "de": "Berge zu versetzen"
+   },
+   {
+    "ru": "Победить фараона",
+    "en": "Defeating Pharaoh",
+    "de": "Den Pharao zu besiegen"
+   }
+  ],
+  "e": {
+   "ru": "Поэтому в Великом Ґалеле рядом с морем стоят слова: «Кто даёт хлеб всякой плоти».",
+   "en": "That is why the Great Hallel, which sings of the sea, also says: “Who gives bread to all flesh.”",
+   "de": "Darum singt das Große Hallel vom Meer und auch von Ihm, „der allen Geschöpfen Brot gibt“."
+  }
+ },
+ {
+  "p": 6,
+  "q": {
+   "ru": "Сколько раз в сто тридцать шестой главе Теґилим повторяется припев «ведь навеки Его милость»?",
+   "en": "How many times does chapter 136 of Tehillim repeat the refrain “for His kindness is forever”?",
+   "de": "Wie oft kommt in Kapitel 136 der Tehillim der Refrain „denn ewig währt Seine Güte“ vor?"
+  },
+  "o": [
+   {
+    "ru": "26",
+    "en": "26",
+    "de": "26"
+   },
+   {
+    "ru": "10",
+    "en": "10",
+    "de": "10"
+   },
+   {
+    "ru": "22",
+    "en": "22",
+    "de": "22"
+   },
+   {
+    "ru": "40",
+    "en": "40",
+    "de": "40"
+   }
+  ],
+  "e": {
+   "ru": "По словам мудрецов, это число поколений, которые жили, пока не была дана Тора.",
+   "en": "Our Sages say: that is how many generations lived before the Torah was given.",
+   "de": "Unsere Weisen sagen: So viele Generationen lebten, bevor die Tora gegeben wurde."
+  }
+ }
+]

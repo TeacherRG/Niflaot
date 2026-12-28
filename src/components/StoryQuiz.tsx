@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
 import { optionOrder } from '../core/quiz';
-import { deckOfBook, loadStoryQuiz, useStoryQuiz, type StoryQuestion } from '../core/storyQuiz';
-import type { StoryLang } from '../core/stories';
+import { deckOfStory, loadStoryQuiz, useStoryQuiz, type StoryQuestion } from '../core/storyQuiz';
+import type { StoriesIndex, StoryLang } from '../core/stories';
 import { useMode } from '../core/mode';
 import { saveDuelSet } from '../core/liveDuel';
 import { feedback } from '../core/fx';
 
 /** «Проверьте себя» в конце рассказа: вопросы по одному, после ответа — почему; в конце — счёт и игры по этой книге. */
-export function StoryQuiz({ n, book, lang }: { n: number; book: number; lang: StoryLang }) {
+export function StoryQuiz({ n, x, lang }: { n: number; x: StoriesIndex; lang: StoryLang }) {
   const { t } = useI18n();
   const [qs, set] = useState<StoryQuestion[] | null>(null);
   useEffect(() => {
@@ -25,12 +25,12 @@ export function StoryQuiz({ n, book, lang }: { n: number; book: number; lang: St
         <b>{t('stories.quiz')}</b>
         <small>{t('stories.quizN')}</small>
       </summary>
-      <Questions key={n} n={n} qs={qs} book={book} lang={lang} />
+      <Questions key={n} n={n} qs={qs} x={x} lang={lang} />
     </details>
   );
 }
 
-function Questions({ n, qs, book, lang }: { n: number; qs: StoryQuestion[]; book: number; lang: StoryLang }) {
+function Questions({ n, qs, x, lang }: { n: number; qs: StoryQuestion[]; x: StoriesIndex; lang: StoryLang }) {
   const { t } = useI18n();
   const adults = useMode() === 'adults';
   const { r, answer, restart } = useStoryQuiz(n, qs.length);
@@ -43,7 +43,7 @@ function Questions({ n, qs, book, lang }: { n: number; qs: StoryQuestion[]; book
   }, [picked]);
   const right = r.p.filter((x) => x === 0).length;
   if (i >= qs.length) {
-    const deck = deckOfBook(book, adults);
+    const deck = deckOfStory(x, n, adults);
     return (
       <div className="qz-result ok" role="status">
         <p className="qz-score">{right === qs.length ? t('stories.quizAll') : t('quiz.score', { n: right, total: qs.length })}</p>

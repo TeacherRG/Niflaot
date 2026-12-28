@@ -420,7 +420,7 @@ function StoryView({ n, x, page }: { n: number; x: StoriesIndex; page: number })
           <h2 data-read={storyKey(ask)}>{t('stories.think')}</h2>
           <p data-read={storyKey(ask + 1)}>{s.question}</p>
         </section>
-        <StoryQuiz n={n} book={x.books.findIndex((b) => b.stories.includes(meta))} lang={lang} />
+        <StoryQuiz n={n} x={x} lang={lang} />
         <div className={`tk-done no-print${on ? ' on' : ''}`}>
           <label>
             <input type="checkbox" checked={on} onChange={(e) => mark(n, e.target.checked)} />

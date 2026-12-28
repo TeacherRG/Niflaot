@@ -1,0 +1,179 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Чем, как рассказывает мидраш, врачи собирались вылечить царя Персии?",
+   "en": "What, as the Midrash tells, did the doctors want to use to cure the king of Persia?",
+   "de": "Womit wollten die Ärzte, wie der Midrasch erzählt, den König von Persien heilen?"
+  },
+  "o": [
+   {
+    "ru": "Молоком львицы",
+    "en": "The milk of a lioness",
+    "de": "Mit der Milch einer Löwin"
+   },
+   {
+    "ru": "Мёдом диких пчёл",
+    "en": "The honey of wild bees",
+    "de": "Mit dem Honig wilder Bienen"
+   },
+   {
+    "ru": "Водой из Ярдена",
+    "en": "Water from the Jordan",
+    "de": "Mit Wasser aus dem Jarden"
+   },
+   {
+    "ru": "Корнем редкого дерева",
+    "en": "The root of a rare tree",
+    "de": "Mit der Wurzel eines seltenen Baumes"
+   }
+  ],
+  "e": {
+   "ru": "Один из врачей взял десять коз и много дней понемногу приучал к себе львицу.",
+   "en": "One of the doctors took ten goats and, day by day, got the lioness used to him.",
+   "de": "Einer der Ärzte nahm zehn Ziegen und gewöhnte die Löwin Tag für Tag an sich."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Кто в мидраше о молоке львицы заявил во сне остальным частям тела, что станет над ними царём?",
+   "en": "In the Midrash about the lioness’s milk, which part of the body said in the dream that it would be king over the rest?",
+   "de": "Welcher Körperteil sagte im Midrasch über die Löwenmilch im Traum, dass er über die anderen herrschen wird?"
+  },
+  "o": [
+   {
+    "ru": "Язык",
+    "en": "The tongue",
+    "de": "Die Zunge"
+   },
+   {
+    "ru": "Сердце",
+    "en": "The heart",
+    "de": "Das Herz"
+   },
+   {
+    "ru": "Руки",
+    "en": "The hands",
+    "de": "Die Hände"
+   },
+   {
+    "ru": "Глаза",
+    "en": "The eyes",
+    "de": "Die Augen"
+   }
+  ],
+  "e": {
+   "ru": "Над языком смеялись: сидит в темноте, и ни одной косточки. А он и погубил, и спас.",
+   "en": "They mocked the tongue: it sits in the dark without a single bone. Yet it destroyed, and it saved.",
+   "de": "Man verspottete die Zunge: Sie sitzt im Dunkeln und hat keinen Knochen. Doch sie verdarb und rettete."
+  }
+ },
+ {
+  "p": 4,
+  "h": 1,
+  "q": {
+   "ru": "Почему Давид, как объясняет Радак, не отвечал тем, кто говорил о нём злое?",
+   "en": "Why, as Radak explains, did David not answer those who spoke cruelly about him?",
+   "de": "Warum antwortete David, wie Radak erklärt, denen nicht, die Böses über ihn redeten?"
+  },
+  "o": [
+   {
+    "ru": "Надеялся на Всевышнего, а спорить считал бесполезным",
+    "en": "His hope was in the Almighty, and arguing seemed useless",
+    "de": "Er hoffte auf den Allmächtigen und hielt Streiten für nutzlos"
+   },
+   {
+    "ru": "Был глухим и не слышал ни одного их слова",
+    "en": "He was deaf and did not hear a single word of theirs",
+    "de": "Er war taub und hörte kein einziges Wort von ihnen"
+   },
+   {
+    "ru": "Ждал, пока соберётся войско и он сможет отомстить",
+    "en": "He was waiting for his army to gather so he could take revenge",
+    "de": "Er wartete, bis sein Heer versammelt war und er sich rächen konnte"
+   },
+   {
+    "ru": "Считал, что царю нельзя говорить с простыми людьми",
+    "en": "He thought that a king may not speak with ordinary people",
+    "de": "Er meinte, ein König dürfe nicht mit einfachen Leuten reden"
+   }
+  ],
+  "e": {
+   "ru": "«А я — как глухой: не слышу» — он всё слышал, но делал вид, что не слышит.",
+   "en": "“I am like a deaf man who does not hear”: he heard it all, but acted as if he didn’t.",
+   "de": "„Ich bin wie ein Tauber, der nicht hört“: Er hörte alles und tat nur so, als höre er nicht."
+  }
+ },
+ {
+  "p": 5,
+  "q": {
+   "ru": "Что ответил Давид, когда пророк Натан пришёл к нему из-за его ошибки?",
+   "en": "What did David answer when the prophet Nathan came to him about his mistake?",
+   "de": "Was antwortete David, als der Prophet Natan wegen seines Fehlers zu ihm kam?"
+  },
+  "o": [
+   {
+    "ru": "«Согрешил я перед Г-сподом»",
+    "en": "“I have done wrong before the L-rd”",
+    "de": "„Ich habe Unrecht getan vor dem Ewigen“"
+   },
+   {
+    "ru": "«Меня уговорили мои советники»",
+    "en": "“My advisers talked me into it”",
+    "de": "„Meine Berater haben mich überredet“"
+   },
+   {
+    "ru": "«Царь никому не должен отвечать»",
+    "en": "“A king does not have to answer to anyone”",
+    "de": "„Ein König muss niemandem antworten“"
+   },
+   {
+    "ru": "«Я подумаю об этом завтра утром»",
+    "en": "“I will think about it tomorrow morning”",
+    "de": "„Darüber denke ich morgen früh nach“"
+   }
+  ],
+  "e": {
+   "ru": "Давид не искал оправданий и сразу услышал от Натана, что прощён.",
+   "en": "David looked for no excuses and heard from Nathan at once that he was forgiven.",
+   "de": "David suchte keine Ausreden und hörte von Natan sofort, dass ihm vergeben ist."
+  }
+ },
+ {
+  "p": 5,
+  "h": 1,
+  "q": {
+   "ru": "Что в притче рабби Ицхака советуют человеку, чьи ноги увязли в реке?",
+   "en": "In Rabbi Yitzchak’s parable, what is a man whose feet have sunk in a river told to do?",
+   "de": "Was rät man im Gleichnis von Rabbi Jizchak einem Mann, dessen Füße im Fluss einsinken?"
+  },
+  "o": [
+   {
+    "ru": "Сбросить с себя тяжёлый груз",
+    "en": "To throw off his heavy load",
+    "de": "Die schwere Last abzuwerfen"
+   },
+   {
+    "ru": "Ждать, пока вода уйдёт",
+    "en": "To wait until the water goes down",
+    "de": "Zu warten, bis das Wasser sinkt"
+   },
+   {
+    "ru": "Громче звать на помощь людей",
+    "en": "To call more loudly for help",
+    "de": "Lauter um Hilfe zu rufen"
+   },
+   {
+    "ru": "Повернуть обратно к берегу",
+    "en": "To turn back to the shore",
+    "de": "Zum Ufer umzukehren"
+   }
+  ],
+  "e": {
+   "ru": "Груз — это плохие поступки: оставь их, и ты сможешь идти дальше.",
+   "en": "The load is a person’s wrong deeds: leave them behind, and you can walk on.",
+   "de": "Die Last sind die schlechten Taten: Lass sie los, und du kannst weitergehen."
+  }
+ }
+]

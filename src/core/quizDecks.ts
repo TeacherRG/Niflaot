@@ -23,8 +23,8 @@ import { allPassages, passageDate } from './hemshech';
 import { validDeck, type QuizDeck, type QuizQuestion } from './quizGame';
 import { JEWISH } from '../library/jewish';
 import { comparable, namesAuthor, programme, type LibBook } from './library';
-import { STORY_SETS, type StoryQuestion } from './storyQuiz';
-import { allStories, type StoriesIndex } from './stories';
+import { STORY_SETS, storiesOfSet, type StoryQuestion } from './storyQuiz';
+import type { StoriesIndex } from './stories';
 import { gematriaQuestions, kingQuestions, letterQuestions, wordQuestions, WORD_LEVELS } from './themeDecks';
 
 export type QuizLang = 'ru' | 'en' | 'de';
@@ -151,14 +151,15 @@ export function buildDecks(tanakh: Record<string, DayQuiz>, ui: Record<QuizLang,
 
   if (stories)
     for (const plus of [false, true])
-      for (const [set, nums] of STORY_SETS) {
-        const books = (lang: QuizLang) => nums.map((k) => stories.index[lang].books[k]);
+      for (const entry of STORY_SETS) {
+        const [set, nums, third] = entry;
+        const name = (lang: QuizLang) => nums.map((k) => stories.index[lang].books[k].title).join(', ') + (third === undefined ? '' : ` ${['I', 'II', 'III'][third]}`);
         add(
           `stories-${set}${plus ? '-plus' : ''}`,
           'stories',
-          (lang) => `${s(lang, 'stories.title')} · ${books(lang).map((b) => b.title).join(', ')}`,
+          (lang) => `${s(lang, 'stories.title')} · ${name(lang)}`,
           (lang) =>
-            allStories({ books: books(lang) }).flatMap((m) =>
+            storiesOfSet(stories.index[lang], entry).flatMap((m) =>
               stories.quiz[m.n].flatMap((x, k) => (x.h && !plus ? [] : [shuffled(x.q[lang], x.o.map((o) => o[lang]), `story:${m.n}:${k}`, x.e[lang], undefined, `stories/${m.n}/${x.p}`)])),
             ),
         );

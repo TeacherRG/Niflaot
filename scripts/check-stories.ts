@@ -13,6 +13,8 @@ const errors: string[] = [];
 const json = <T,>(f: string): T => JSON.parse(readFileSync(new URL(`../public/stories/${f}`, import.meta.url), 'utf8'));
 const x = json<StoriesIndex>('index.json');
 const all = allStories(x);
+/** `check-stories.ts ru 129-131` — только эти русские рассказы (как `de`, `en` ниже) */
+const ruOnly = process.argv[2] === 'ru' ? new Set(process.argv[3].split(',').flatMap((r) => { const [a, b = a] = r.split('-').map(Number); return Array.from({ length: b - a + 1 }, (_, i) => a + i); })) : null;
 const verses = new Map(books.books.map((b) => [b.slug, b]));
 if ([...all].sort((a, b) => a.n - b.n).some((s, i) => s.n !== i + 1)) errors.push('index: the numbers are not 1…N, each once');
 if (all.length !== STORIES_TOTAL) errors.push(`STORIES_TOTAL is ${STORIES_TOTAL}, the index has ${all.length}`);
@@ -34,9 +36,11 @@ const NO: [RegExp, string][] = [
   [/ {2}|\s[,.!?;:]|<|>|undefined|НЕТ —|\[|##/, 'a slip of the text'],
 ];
 for (const m of all) {
+  if (process.argv[2] === 'de' || process.argv[2] === 'en') break; // only a translation is asked for
+  if (ruOnly && !ruOnly.has(m.n)) continue;
   const s = json<Story>(`${m.n}.json`);
   const at = `story ${m.n}`;
-  if (s.n !== m.n || s.title !== m.t) errors.push(`${at}: the title differs from the index`);
+  if (s.n !== m.n || (!ruOnly && s.title !== m.t)) errors.push(`${at}: the title differs from the index`);
   for (const k of ['title', 'intro', 'lesson', 'question', 'src'] as const) if (!s[k]?.trim()) errors.push(`${at}: no ${k}`);
   if (!s.question.includes('?')) errors.push(`${at}: the question asks nothing`);
   if (s.parts.length < 2 || s.parts.some((p) => !p.p.length)) errors.push(`${at}: parts without text`);
@@ -54,6 +58,11 @@ for (const m of all) {
     const v = verses.get(b)?.verses;
     if (!v || !v[c1 - 1] || !v[c2 - 1] || v1 < 1 || v1 > v[c1 - 1] || v2 > v[c2 - 1] || c2 < c1 || (c1 === c2 && v2 < v1)) errors.push(`${at}: no such place ${b} ${c1}:${v1}–${c2}:${v2}`);
   }
+}
+if (ruOnly) {
+  const mine = errors.filter((e) => /^story \d+:/.test(e));
+  console.log(mine.join('\n') || `✓ stories ${process.argv[3]}`);
+  process.exit(mine.length ? 1 : 0);
 }
 for (const b of x.books) for (const s of b.stories) if (s.r.some((r) => verses.get(r[0])?.section !== b.section) && s.n !== 71) errors.push(`story ${s.n}: a place of the other section`);
 // the story of a passage, what to read next
@@ -112,7 +121,7 @@ const NO_TR: Record<Tr, [RegExp, string][]> = {
   en: [
     ...COMMON,
     [/\bLORD\b|\bGod\b|\bLord\b/, 'the Name: the L-rd, G-d'],
-    [/(?<!Rabbi )Yehoshua|Shmuel|Shlomo|Eliyahu|Yeshayahu|Yirmiyahu|Yechezkel|Yerushalayim|\bShaul\b|\bGaza\b|\bJesse\b|Mordecai|Phinehas|\bEsau\b|\bNoah\b|\bJoseph\b|\bSimeon\b|Balaam|\bKorah\b/, 'the spelling of the English site (Joshua, Samuel, Yishai, Mordechai, Azzah)'],
+    [/(?<!Rabbi )Yehoshua|(?<!Rabbi )Shmuel|Shlomo|Eliyahu|Yeshayahu|Yirmiyahu|Yechezkel|Yerushalayim|\bShaul\b|\bGaza\b|\bJesse\b|Mordecai|Phinehas|\bEsau\b|\bNoah\b|\bJoseph\b|\bSimeon\b|Balaam|\bKorah\b/, 'the spelling of the English site (Joshua, Samuel, Yishai, Mordechai, Azzah)'],
     [/\b[Pp]salm|\bProverbs\b|Lamentations|Ecclesiastes|Passover|Hanukkah/, 'Tehillim, Mishlei, Eichah, Kohelet, Pesach, Chanukah'],
     [/Tabernacle|\bSatan\b|Holy Spirit|Holy Ghost|\bdisciple|\bchurch|Christ|Son of G-d|\bsinners?\b|[Ss]acrific|\b[Tt]he priests?\b(?! of)/, 'not the Jewish wording'],
     [/[«»„"']/, 'the quotes: “…”, ‘…’, ’'],
