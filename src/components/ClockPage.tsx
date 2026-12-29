@@ -6,6 +6,7 @@ import type { MessageKey } from '../i18n/locales/ru';
 import { fastOf } from '../core/fastTimes';
 import { TopBar } from './TopBar';
 import { Icon, Sheet, useDismiss } from './ui';
+import { JewishCalendar } from './JewishCalendar';
 import { CityPicker } from './ShabbatCalendar';
 import { BigFace, COLOR, loadMarks, loadTziruf, MARKS_KEY, TZIRUF_KEY, type FaceEvent, type FaceId } from './ClockFace';
 import { KabbalahMiniDial, KabbalahWindow } from './KabbalahMiniDial';
@@ -172,7 +173,7 @@ function shabbatOf(now: Date, spot: Spot) {
   let fri = addDays(today, wd === 6 ? -1 : (5 - wd + 7) % 7);
   const span = (f: string) => {
     const { candles, end } = shabbatSpan(f, addDays(f, 1), spot);
-    return { fri: f, candles, havdalah: end };
+    return { fri: f, candles, havdalah: end && new Date(Math.ceil(end.getTime() / MIN) * MIN) };
   };
   let sh = span(fri);
   if (sh.havdalah && now >= sh.havdalah) sh = span((fri = addDays(fri, 7)));
@@ -187,7 +188,8 @@ function shabbatOf(now: Date, spot: Spot) {
  */
 type Panel = 'shabbat' | 'wake' | 'study' | 'times' | 'info' | 'city' | 'kabbalah' | 'compass' | null;
 
-export function ClockPage() {
+/** `calendar` — `#/clock/calendar`: the Jewish calendar over the clock (the date above the face and the date in the top bar open it) */
+export function ClockPage({ calendar = false }: { calendar?: boolean }) {
   const { t, locale, ui } = useI18n();
   const [now, setNow] = useState(() => new Date());
   const [panel, setPanel] = useState<Panel>(null);
@@ -324,9 +326,9 @@ export function ClockPage() {
             <span>{city || t('calendar.choose')}</span>
             <Icon name="chevron" size={14} />
           </button>
-          <p className="clk2-date">
+          <button type="button" className="clk2-date" onClick={() => (location.hash = '#/clock/calendar')} aria-haspopup="dialog" title={t('calendar.jTitle')}>
             <b className="clk2-hday">
-              <span className="clk2-hnum">{hd.day}</span> {hd.month} <small>{hd.year}</small>
+              <span className="clk2-hnum">{hd.day}</span> {hd.month} <small>{hd.year} ▾</small>
             </b>
             <span className="clk2-hsub">
               <span className="he" lang="he" dir="rtl">
@@ -334,7 +336,7 @@ export function ClockPage() {
               </span>{' '}
               · {fmt({ weekday: 'short', day: 'numeric', month: 'long' }).format(now)}
             </span>
-          </p>
+          </button>
           <button type="button" className="clk2-chip icon" onClick={() => setPanel('info')} aria-label={t('clock.info')} title={t('clock.info')}>
             <Icon name="info" size={18} />
           </button>
@@ -443,6 +445,10 @@ export function ClockPage() {
           {place && auto && <small> · {t('calendar.auto')}</small>}
         </p>
         <CityPicker auto={auto} onDone={() => setPanel(null)} />
+      </Sheet>
+
+      <Sheet open={calendar} onClose={() => location.replace('#/clock')} title={t('calendar.jTitle')} closeLabel={t('menu.close')}>
+        {calendar && <JewishCalendar today={hebIso} spot={spot} zone={zone} />}
       </Sheet>
 
       <Sheet open={panel === 'shabbat'} onClose={() => setPanel(null)} title={t('calendar.shabbat')} closeLabel={t('menu.close')}>

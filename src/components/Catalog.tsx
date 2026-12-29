@@ -1,5 +1,5 @@
 import { localToday } from '../core/tanakh';
-import { STORIES_START, allStories, isRead, nextStory, storyArt, storyDay, storyOn, useStories, useStoriesDone } from '../core/stories';
+import { allStories, isRead, nextStory, storyArt, storyDay, storyOn, useStories, useStoriesDone } from '../core/stories';
 import { Fragment, Suspense, lazy, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { isAdmin } from '../admin/github';
 import { useI18n } from '../i18n';
@@ -930,14 +930,13 @@ function PastTile({ group: g }: { group: (typeof LESSON_GROUPS)[number] }) {
   );
 }
 
-/** «Рассказы Танаха» — the story of the day; before the plan starts or once it is read — the next one not read yet (src/core/stories.ts); first in the row of tiles. */
+/** «Рассказы Танаха» — the story of the day; once it is read — the next one not read yet (src/core/stories.ts); first in the row of tiles. */
 function StoryTile() {
   const { t, locale } = useI18n();
   const x = useStories(locale);
   const [done] = useStoriesDone();
   const all = x ? allStories(x) : [];
-  const now = localToday();
-  const day = x && now >= STORIES_START ? storyOn(all, storyDay(now)) : undefined;
+  const day = x ? storyOn(all, storyDay(localToday())) : undefined;
   const today = !!day && !isRead(done, day.n);
   const next = today ? day : x ? nextStory(all, done) : undefined;
   return (

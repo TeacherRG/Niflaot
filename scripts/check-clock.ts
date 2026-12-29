@@ -1,6 +1,9 @@
 /**
  * «Часы» (src/core/clock.ts): the times of the day and the rules of the alarm — run by `npm run check`.
  */
+import { HDate, HebrewCalendar } from '@hebcal/core';
+import { calDay, candlesOf, eventName, monthOf, upcoming } from '../src/core/jewishCal';
+import { CAL_LANGS, PARSHA_NAMES } from '../src/core/jewishCalNames';
 import { addDays, cleanAlarm, cleanMarks, fracOf, halfOf, halfTimes, hourOf, TIME_IDS, dayKind, DEFAULT_ALARM, DEFAULT_STUDY, inIsrael, nextRing, restAt, shabbatSpan, shownDay, timesOf, candleMinutes, wallTime, type Alarm, type Spot } from '../src/core/clock';
 import { dayTimes, hebrewDayMonth, isErevPesach } from '../src/core/hebcal';
 import { HOUR_SIGNS, hourNames, NIGHT_TZIRUFIM, nameOfHour, TZIRUFIM, verseCode } from '../src/core/kabbalahHours';
@@ -201,8 +204,44 @@ for (const [name, s] of [['Vienna', vienna], ['Jerusalem', jerusalem]] as const)
   }
 }
 
+// the Jewish calendar (src/core/jewishCal.ts): festivals, fasts, special Shabbats and days of rest against @hebcal — twelve years, both customs
+{
+  const KEY: [RegExp, string][] = [
+    [/^Pesach (I|II|VII|VIII)$/, 'pesach'], [/^Pesach .*CH[’']+M/, 'chol_hamoed_pesach'], [/^Shavuot( I| II)?$/, 'shavuos'], [/^Rosh Hashana( \d+| II)?$/, 'rosh_hashana'],
+    [/^Yom Kippur$/, 'yom_kippur'], [/^Sukkot (I|II)$/, 'sukkot'], [/^Sukkot VII/, 'hoshana_rabba'], [/^Sukkot .*CH[’']+M/, 'chol_hamoed_sukkot'], [/^Shmini Atzeret$/, 'shemini_atzeret'],
+    [/^Simchat Torah$/, 'simchat_torah'], [/^Tzom Gedaliah$/, 'tzom_gedalya'], [/^Asara B'Tevet$/, 'teves_10'], [/^Ta'anit Esther$/, 'taanit_esther'], [/^Tzom Tammuz$/, 'tammuz_17'],
+    [/^Tish'a B'Av( \(observed\))?$/, 'tisha_beav'], [/^Purim$/, 'purim'], [/^Shushan Purim$/, 'shushan_purim'], [/^Purim Katan$/, 'purim_katan'], [/^Shushan Purim Katan$/, 'shushan_purim_katan'],
+    [/^Tu BiShvat$/, 'tu_bishvat'], [/^Tu B'Av$/, 'tu_beav'], [/^Pesach Sheni$/, 'pesach_sheni'], [/^Lag BaOmer$/, 'lag_baomer'], [/^Rosh Chodesh/, 'rosh_chodesh'],
+    [/^Shabbat Shekalim$/, 'special_SHKALIM'], [/^Shabbat Zachor$/, 'special_ZACHOR'], [/^Shabbat Parah$/, 'special_PARA'], [/^Shabbat HaChodesh$/, 'special_HACHODESH'], [/^Shabbat Shuva$/, 'special_SHUVA'],
+    [/^Shabbat Shirah$/, 'special_SHIRA'], [/^Shabbat HaGadol$/, 'special_HAGADOL'], [/^Shabbat Chazon$/, 'special_CHAZON'], [/^Shabbat Nachamu$/, 'special_NACHAMU'],
+  ];
+  const keys = new Set(KEY.map(([, k]) => k));
+  const bad: string[] = [];
+  let count = 0;
+  for (const il of [false, true])
+    for (let iso = '2026-09-12'; iso < '2038-10-01'; iso = addDays(iso, 1)) {
+      const d = calDay(iso, il);
+      const theirs = new Set((HebrewCalendar.getHolidaysOnDate(new HDate(new Date(`${iso}T12:00:00`)), il) ?? []).map((e) => KEY.find(([re]) => re.test(e.getDesc()))?.[1]).filter(Boolean));
+      const ours = new Set(d.events.map((e) => e.key as string).filter((k) => keys.has(k)));
+      if ([...theirs].sort().join() !== [...ours].sort().join()) bad.push(`${iso}${il ? ' il' : ''} ${d.day}.${d.month}: hebcal ${[...theirs]} — ours ${[...ours]}`);
+      const kind = dayKind(iso, il);
+      if (d.holy !== (kind === 'shabbat' || kind === 'chag')) bad.push(`${iso}: day of rest`);
+      for (const e of d.events) for (const l of CAL_LANGS) if (!eventName(e, l) || /undefined/.test(eventName(e, l))) bad.push(`${iso}: no name ${e.key} ${l}`);
+      if (d.day === 1) {
+        const m = monthOf(iso, il);
+        count++;
+        if (m.length < 29 || m.length > 30 || m.some((x, k) => x.day !== k + 1 || x.month !== d.month)) bad.push(`${iso}: the month`);
+      }
+    }
+  ok(!bad.length && count > 280, `the Jewish calendar and @hebcal differ: ${bad.length}\n${bad.slice(0, 12).join('\n')}`);
+  ok(PARSHA_NAMES.length === 54 && eventName(calDay('2027-01-02', false).events.find((e) => e.kind === 'parsha')!, 'ru') === 'Шмот', 'the weekly portion');
+  ok(candlesOf('2026-09-11', false) === 'before' && candlesOf('2026-09-12', false) === 'after' && candlesOf('2026-09-13', false) === null, 'Rosh Hashana 5787: candles before sunset, then after nightfall');
+  ok(calDay('2026-12-05', false).events.some((e) => e.kind === 'chanukah' && e.n === 1), 'Chanukah 5787');
+  ok(upcoming('2026-12-29', false).length === 8 && upcoming('2026-12-29', false)[0][1].key === 'chabad_24_teves', 'the coming dates');
+}
+
 if (failed) {
   console.error(`clock: ${failed} problem(s)`);
   process.exit(1);
 }
-console.log('✓ «Часы»: времена дня (Вена, Йерушалаим — каждый день года), половина суток на циферблате, еврейская дата числом, покой будильника в Шабат и праздники, следующий звонок');
+console.log('✓ «Часы»: времена дня (Вена, Йерушалаим — каждый день года), половина суток на циферблате, еврейская дата числом, еврейский календарь (12 лет), покой будильника в Шабат и праздники, следующий звонок');

@@ -68,6 +68,9 @@ export function currentLink(hash: string, ref: Ref, lang: string | undefined, is
   const route = hash.replace(/^#\/?/, '');
   // a page with its own page for search — that page (its preview picture); it has ru / en / de only
   if (SHARE_STATIC.includes(route as StaticPage) && (!lang || lang === 'ru' || lang === 'en' || lang === 'de')) return pageLink(route as StaticPage, lang ?? 'ru', ref);
+  // the whole story — its own page (`/stories/<n>/`): the browser offers its reading mode there
+  const story = route.match(/^stories\/(\d+)\/all$/);
+  if (story) return `${SITE_URL}/${!lang || lang === 'ru' ? '' : `${lang}/`}stories/${story[1]}/?ref=${ref}`;
   return isLesson(route) ? lessonLink(route, ref, lang) : routeLink(route, ref, lang);
 }
 

@@ -60,6 +60,8 @@ function detectLocale(): UiLocale {
     // the static pages of other languages: /en/mental-math/, /de/daily/
     const dir = parts[0];
     if (isLocale(dir)) return dir;
+    // the whole stories: /stories/<n>/, /uk/stories/<n>/ (src/core/stories.ts)
+    if (/^\/(?:uk\/)?stories\/\d/.test(location.pathname)) return dir === 'uk' ? 'uk' : 'ru';
     // …and their Russian versions at the root (/daily/, /letters/): hreflang promises Russian there
     if (dir && dir in STATIC_PAGES) return 'ru';
   } catch {}

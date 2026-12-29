@@ -32,6 +32,7 @@ export function ListenBar({
   onClose,
   doneKey,
   onRead,
+  from,
 }: {
   slug: string;
   lang: string;
@@ -53,6 +54,8 @@ export function ListenBar({
   doneKey?: MessageKey;
   /** the element read now (`data-read`) changed — called before its word is lit (a story turns its page: StoriesPage.tsx) */
   onRead?: (key: string) => void;
+  /** «Слушать» begins with this element (`data-read`) — the page of the story that is open; without it — with the first part */
+  from?: string;
 }) {
   const reading = useRef(onRead);
   reading.current = onRead;
@@ -154,7 +157,7 @@ export function ListenBar({
   };
 
   /** `auto` — the part before has just ended (the element is not paused by the listener) */
-  const play = async (i: number, auto = false) => {
+  const play = async (i: number, auto = false, key?: string) => {
     const a = (audio.current ??= new Audio());
     const me = ++run.current;
     setAt(i);
@@ -185,7 +188,20 @@ export function ListenBar({
         times.current.set(i, null);
         partTimes(parts[i], partBlob(url)).then((tm) => times.current.set(i, tm));
       }
+      // from the middle of a part: the word its element begins with, found in the recording
+      let seek = 0;
+      if (key) {
+        const tm = await partTimes(parts[i], partBlob(url));
+        if (run.current !== me) return;
+        const seg = parts[i].seg ?? [];
+        const k = seg.findIndex((s) => s.k === key);
+        if (k > 0) seek = Math.max(0, (tm?.starts[seg.slice(0, k).reduce((n, s) => n + s.n, 0)] ?? 0) - 0.15);
+      }
       a.src = url;
+      if (seek) {
+        a.currentTime = seek;
+        a.addEventListener('loadedmetadata', () => run.current === me && a.currentTime < seek && (a.currentTime = seek), { once: true });
+      }
       a.playbackRate = SPEEDS[speed];
       a.onended = () => {
         if (run.current !== me) return;
@@ -243,7 +259,9 @@ export function ListenBar({
     const s = silence();
     a.src = s;
     a.play().catch(() => {}).finally(() => URL.revokeObjectURL(s));
-    play(status === 'done' ? 0 : at);
+    const k = from && status === 'off' ? parts.findIndex((p) => p.seg?.some((s) => s.k === from)) : -1;
+    if (k >= 0) play(k, false, from);
+    else play(status === 'done' ? 0 : at);
   };
   startRef.current = start;
   const pause = () => {

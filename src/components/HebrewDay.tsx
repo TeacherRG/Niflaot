@@ -33,7 +33,8 @@ async function todayHebrewDay(): Promise<string | null> {
 
 /**
  * The top bar, left of the language (owner: the language in the very corner): today's Jewish day, just the number (owner, 28.10.2026; after sunset — the next one);
- * a tap opens «Часы» (#/clock) straight away — no window in between (owner, 07.12.2026: «зачем промежуточный экран?»).
+ * a tap opens the Jewish calendar over «Часы» (`#/clock/calendar`; owner, 29.12.2026: «при нажатии на дату вверху экрана должен появиться
+ * календарь»); closed — the clock is there.
  */
 export function HebrewDay() {
   const { t } = useI18n();
@@ -53,7 +54,7 @@ export function HebrewDay() {
   }, []);
   if (!day) return null;
   return (
-    <a className="hday" href="#/clock" aria-label={`${t('calendar.hebrewDay')}: ${day} · ${t('clock.title')}`} title={t('clock.title')}>
+    <a className="hday" href="#/clock/calendar" aria-label={`${t('calendar.hebrewDay')}: ${day} · ${t('calendar.jTitle')}`} title={t('calendar.jTitle')}>
       <Icon name="calendar" size={15} />
       <span>{day}</span>
     </a>
