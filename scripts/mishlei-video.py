@@ -203,6 +203,75 @@ def speak(text, out_wav, lang=None):
     return False
 
 
+def quiet_spans(pcm, rate):
+    """паузы диктора внутри записи: [(начало, конец)] в секундах, тишина от 0,2 с; края записи не в счёт"""
+    step = rate // 100
+    n = len(pcm) // step
+    if not n: return [], 0.0, 0.0
+    rms = np.sqrt((pcm[:n * step].astype(np.float64).reshape(n, step) ** 2).mean(axis=1))
+    loud = rms >= max(120.0, float(np.percentile(rms, 90)) * 0.06)
+    idx = np.flatnonzero(loud)
+    if not len(idx): return [], 0.0, 0.0
+    first, last = int(idx[0]), int(idx[-1]) + 1
+    out, start = [], None
+    for i in range(first, last):
+        if not loud[i] and start is None: start = i
+        elif loud[i] and start is not None:
+            if i - start >= 20: out.append((start / 100, i / 100))
+            start = None
+    return out, first / 100, last / 100
+
+
+def split_voice(pcm, rate, weights):
+    """одна запись нескольких стихов → границы стихов [(с, по)] или None, если уверенно разделить нельзя.
+    Граница — самая длинная пауза возле места, где стих должен кончиться по числу знаков; каждый кусок сверяется с ожидаемой длиной."""
+    spans, t0, t1 = quiet_spans(pcm, rate)
+    n = len(weights)
+    if n == 1: return [(t0, t1)]
+    quiet = sum(b - a for a, b in spans)
+    speech = (t1 - t0) - quiet
+    if speech <= 0: return None
+    share = [w / sum(weights) for w in weights]
+    cuts, used, said = [], -1, 0.0
+    for j in range(n - 1):
+        said += share[j] * speech
+        slack = 0.5 * min(share[j], share[j + 1]) * speech + 0.4
+        best = None
+        for k in range(used + 1, len(spans)):
+            a, b = spans[k]
+            before = (a - t0) - sum(y - x for x, y in spans[:k])     # сколько речи прозвучало до этой паузы
+            if abs(before - said) <= slack and (best is None or b - a > spans[best][1] - spans[best][0]): best = k
+        if best is None: return None
+        cuts.append(best); used = best
+    edges = [t0] + [t for k in cuts for t in spans[k]] + [t1]
+    parts = [(edges[2 * i], edges[2 * i + 1]) for i in range(n)]
+    for (a, b), sh in zip(parts, share):
+        inner = sum(min(y, b) - max(x, a) for x, y in spans if x >= a and y <= b)
+        if not 0.55 <= ((b - a) - inner) / (sh * speech) <= 1.8: return None
+    return parts
+
+
+def speak_many(texts, wavs, lang=None):
+    """несколько стихов — одним запросом к голосу (дневной лимит считает запросы): запись делится по паузам между стихами.
+    Не делится уверенно — каждый стих своим запросом, как раньше."""
+    if len(texts) > 1:
+        tmp = wavs[0] + '.all.wav'
+        body = '\n\n'.join(t if re.search(r'[.!?:;…]["»“)]*$', t.strip()) else t.strip() + '.' for t in texts)
+        if speak(body, tmp, lang):
+            with wave.open(tmp) as w:
+                rate, pcm = w.getframerate(), np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16)
+            parts = split_voice(pcm, rate, [len(re.sub(r'[^\w]', '', re.sub(r'[\u0591-\u05c7]', '', t))) + 4 for t in texts])
+            if parts:
+                for (a, b), out in zip(parts, wavs):
+                    cut = pcm[max(0, int((a - .06) * rate)):int((b + .12) * rate)]
+                    with wave.open(out, 'wb') as w:
+                        w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate); w.writeframes(cut.tobytes())
+                print(f'  голос: {len(texts)} стихов одним запросом ({", ".join(f"{b - a:.1f}" for a, b in parts)} с)')
+                return True
+            print('  голос: запись не делится по стихам уверенно — каждый стих отдельным запросом')
+    return all(speak(t, out, lang) for t, out in zip(texts, wavs))
+
+
 def wav_len(path):
     with wave.open(path) as w:
         return w.getnframes() / w.getframerate()
@@ -372,17 +441,22 @@ def make(refs, lang, verses, cache, out_dir, tts):
     work = os.path.join(out_dir, f'.work-{name}')
     os.makedirs(work, exist_ok=True)
     ui = UI[lang]
-    items = []
+    items, rows = [], []
     for i, ref in enumerate(refs):
-        words = he_words(verses[ref]['he'])
         raw = translation(ref, lang, verses, cache)
-        tr = names_written(raw, lang)
         # перевода нет — показан и звучит английский
-        tr_lang = 'en' if raw is verses[ref]['en'] else lang
-        he_wav, tr_wav = os.path.join(work, f'{i}-he.wav'), os.path.join(work, f'{i}-tr.wav')
-        voiced = tts == 'gemini' and speak(spoken_he(' '.join(words)), he_wav) and speak(names_spoken(tr), tr_wav, tr_lang)
-        if tts == 'gemini' and not voiced:
-            sys.exit(f'нет голоса для {ref[0]}:{ref[1]} — видео без голоса не выпускаю')
+        rows.append((he_words(verses[ref]['he']), names_written(raw, lang), 'en' if raw is verses[ref]['en'] else lang,
+                     os.path.join(work, f'{i}-he.wav'), os.path.join(work, f'{i}-tr.wav')))
+    voiced = False
+    if tts == 'gemini':
+        # весь иврит отрывка — одним запросом, весь перевод — другим (переводы на разных языках — каждый язык своим)
+        voiced = speak_many([spoken_he(' '.join(r[0])) for r in rows], [r[3] for r in rows])
+        for code in dict.fromkeys(r[2] for r in rows):
+            mine = [r for r in rows if r[2] == code]
+            voiced = voiced and speak_many([names_spoken(r[1]) for r in mine], [r[4] for r in mine], code)
+        if not voiced:
+            sys.exit(f'нет голоса для {refs[0][0]}:{refs[0][1]}–{refs[-1][1]} — видео без голоса не выпускаю')
+    for ref, (words, tr, tr_lang, he_wav, tr_wav) in zip(refs, rows):
         d_he = wav_len(he_wav) if voiced else max(3.5, .55 * len(words))
         d_tr = wav_len(tr_wav) if voiced else max(3.5, .07 * len(tr))
         items.append(dict(ref=ref, words=words, tr=tr, he=he_wav if voiced else None, trw=tr_wav if voiced else None, d_he=d_he, d_tr=d_tr))
@@ -467,6 +541,20 @@ def make(refs, lang, verses, cache, out_dir, tts):
     return out, items
 
 
+def publish_times(n, hours, now=None):
+    """когда выходит каждое видео дня (UTC): первое — сразу (None), дальше — через hours часов.
+    В пятницу всё выходит до 13:00 по Вене — до Шабата; позже 13:00 в пятницу — None: сегодня не публикуем."""
+    from zoneinfo import ZoneInfo
+    now = now or dt.datetime.now(dt.timezone.utc)
+    local = now.astimezone(ZoneInfo('Europe/Vienna'))
+    step = dt.timedelta(hours=hours)
+    if local.weekday() == 4:
+        last = local.replace(hour=13, minute=0, second=0, microsecond=0)
+        if local >= last: return None
+        if n > 1: step = min(step, (last - local) / (n - 1))
+    return [None] + [now + step * i for i in range(1, n)]
+
+
 # ---------- YouTube ----------
 
 def yt_token():
@@ -501,7 +589,7 @@ def yt_channel(tok):
     return url
 
 
-def yt_upload(path, items, lang, verses, privacy, playlist=None):
+def yt_upload(path, items, lang, verses, privacy, playlist=None, publish_at=None):
     ui = UI[lang]
     refs = [it['ref'] for it in items]
     c, a, b = refs[0][0], refs[0][1], refs[-1][1]
@@ -512,6 +600,8 @@ def yt_upload(path, items, lang, verses, privacy, playlist=None):
                         'description': f'{body}\n\n{ui["site"]}\nhttps://niflaot.app\n\n©niflaot.app {hebrew_year()}'[:4900],
                         'tags': ui['tags'], 'categoryId': '27', 'defaultLanguage': lang, 'defaultAudioLanguage': 'he'},
             'status': {'privacyStatus': privacy, 'selfDeclaredMadeForKids': False}}
+    if publish_at:  # YouTube сам откроет видео в это время: до тех пор оно закрытое
+        meta['status'].update(privacyStatus='private', publishAt=publish_at.strftime('%Y-%m-%dT%H:%M:%S.0Z'))
     tok = yt_token()
     yt_channel(tok)
     req = urllib.request.Request('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',
@@ -524,7 +614,7 @@ def yt_upload(path, items, lang, verses, privacy, playlist=None):
     put = urllib.request.Request(loc, data=data, method='PUT', headers={'Content-Type': 'video/mp4', 'Authorization': f'Bearer {tok}'})
     with urllib.request.urlopen(put, timeout=600) as r:
         vid = json.load(r)['id']
-    print(f'  YouTube: https://youtu.be/{vid} ({privacy})')
+    print(f'  YouTube: https://youtu.be/{vid} ({"выйдет " + publish_at.strftime("%H:%M UTC") if publish_at else privacy})')
     if playlist:
         pl = {'snippet': {'playlistId': playlist, 'resourceId': {'kind': 'youtube#video', 'videoId': vid}}}
         urllib.request.urlopen(urllib.request.Request('https://www.googleapis.com/youtube/v3/playlistItems?part=snippet',
@@ -537,7 +627,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--refs', help='3:6 · 3:1-12 · 3 · через запятую (длинное делится на видео до 3 минут)')
     ap.add_argument('--daily', type=int, help='сколько отрывков дня (по порядку с 1:1, от --start)')
-    ap.add_argument('--start', default='2026-12-06', help='дата, когда вышел отрывок с 1:1 (для --daily)')
+    ap.add_argument('--start', default='2026-12-30', help='день, когда выходят первые отрывки с 1:1 (для --daily)')
+    ap.add_argument('--spread', type=float, default=0, help='часов между публикациями: первое видео выходит сразу, остальные YouTube открывает сам')
     ap.add_argument('--each', action='store_true', help='каждый стих — своим видео')
     ap.add_argument('--plan', action='store_true', help='только показать деление Мишлей на отрывки')
     ap.add_argument('--lang', default='ru', choices=['ru', 'en', 'de'])
@@ -562,9 +653,11 @@ def main():
     if a.daily:
         start = dt.date.fromisoformat(a.start)
         day = (dt.date.today() - start).days
-        # отрывок в день, кроме Шабата (субботы): номер — по дням с даты старта
-        n = sum(1 for i in range(max(0, day)) if (start + dt.timedelta(i)).weekday() != 5)
-        videos = [plan[(n + i) % len(plan)] for i in range(a.daily)]
+        # --daily отрывков в день, кроме Шабата (субботы): номер — по дням с даты старта; книга пройдена — больше ничего не выходит
+        if day < 0: print(f'Мишлей начинается {a.start} — сегодня ничего'); return
+        n = sum(1 for i in range(day) if (start + dt.timedelta(i)).weekday() != 5)
+        videos = plan[n * a.daily:(n + 1) * a.daily]
+        if not videos: print('Мишлей пройден целиком — новых отрывков нет'); return
     elif a.refs:
         refs = parse_refs(a.refs, verses)
         videos = [[r] for r in refs] if a.each else portions(verses, refs)
@@ -573,11 +666,16 @@ def main():
     os.makedirs(a.out, exist_ok=True)
     cpath = os.path.join(ROOT, f'scripts/data/mishlei-{a.lang}.json')
     cache = json.load(open(cpath, encoding='utf-8')) if os.path.exists(cpath) else {}
-    for refs in videos:
+    times = publish_times(len(videos), a.spread) if a.upload and a.spread else [None] * len(videos)
+    if times is None: print('Пятница, поздно: до Шабата не успеть — сегодня ничего'); return
+    made = []
+    for refs in videos:  # сначала все видео, потом загрузка: не хватило голоса — на канал не уходит ничего, повтор безопасен
         print(f'Мишлей {refs[0][0]}:{refs[0][1]}–{refs[-1][1]}')
-        path, items = make(refs, a.lang, verses, cache, a.out, a.tts)
+        made.append(make(refs, a.lang, verses, cache, a.out, a.tts))
+    for (path, items), at in zip(made, times):
         if a.upload:
-            yt_upload(path, items, a.lang, verses, a.upload, a.playlist)
+            yt_upload(path, items, a.lang, verses, a.upload, a.playlist, at)
+            open(os.path.join(ROOT, '.mishlei-posted'), 'w').write(dt.date.today().isoformat())  # метка дня: повтор не загрузит дважды
 
 
 if __name__ == '__main__':
