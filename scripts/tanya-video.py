@@ -11,6 +11,7 @@
 today — урок этого дня (в день с двумя уроками — первый); нет его слайдов — ничего не делает. --max N — только урок до N секунд
 (по оценке): длиннее — пропускается до голоса, лимит не тратится. До 3 минут — Short (#Shorts в названии), дольше — обычное видео. --upload — на YouTube (секреты YOUTUBE_*,
 вход и канал — те же, что у scripts/mishlei-video.py; проверяется до сборки видео), --playlist — id плейлиста.
+--telegram — видео в русский канал Telegram (TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_RU — как у scripts/telegram-slides.ts).
 
 Голос — Gemini TTS (GEMINI_API_KEY, голос Charon — как «Слушать» на сайте), запрос на ≈ 1100 знаков: урок — 2–5 запросов.
 --tts none — без голоса (время блока — по числу знаков): проверить вид. Картинки — rambam-slides/tanya-<id>/pNN.webp.
@@ -304,6 +305,30 @@ def yt_upload(path, lesson, seconds, title, sub, privacy, playlist=None):
     return vid
 
 
+# ---------- Telegram ----------
+
+def tg_send(path, lesson, seconds, title, sub, day=None, youtube=None):
+    """видео — в русский канал (слайды и голос по-русски); подпись — урок и ссылка на день"""
+    token, chat = os.environ.get('TELEGRAM_BOT_TOKEN'), os.environ.get('TELEGRAM_CHAT_RU')
+    if not token or not chat: sys.exit('Telegram: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_RU не заданы')
+    slides = json.load(open(os.path.join(ROOT, f'public/tanya/slides/{lesson}/slides.json'), encoding='utf-8'))['slides']
+    names = [x['title'] for x in slides if x.get('title')]
+    esc = lambda t: t.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+    link = f'https://niflaot.app/?ref=channel#/tanya{"/" + day if day else ""}'
+    cap = [f'<b>{esc(title)}</b>' + (f' · {esc(sub)}' if sub else ''), *(f'— {esc(n)}' for n in names), '',
+           f'Весь урок — текст, перевод слов и слайды: {link}']
+    if youtube: cap.append(f'YouTube: https://youtu.be/{youtube}')
+    r = subprocess.run(['curl', '-sS', '--max-time', '600', f'https://api.telegram.org/bot{token}/sendVideo',
+                        '--form-string', f'chat_id={chat}', '--form-string', 'caption=' + '\n'.join(cap)[:1000],
+                        '--form-string', 'parse_mode=HTML', '--form-string', 'supports_streaming=true',
+                        '--form-string', f'width={W}', '--form-string', f'height={H}', '--form-string', f'duration={int(seconds)}',
+                        '-F', f'video=@{path};type=video/mp4'], capture_output=True, text=True)
+    try: ok = json.loads(r.stdout).get('ok')
+    except ValueError: ok = False
+    if not ok: sys.exit(f'Telegram: видео не отправлено: {r.stdout[:300] or r.stderr[:300]}')
+    print('  Telegram: видео отправлено')
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('lesson', nargs='?', help='урок: la-25-7 (папка public/tanya/slides/) или today — урок дня')
@@ -311,6 +336,7 @@ def main():
     ap.add_argument('--max', type=int, help='только урок до стольких секунд (по оценке); длиннее — пропустить')
     ap.add_argument('--upload', choices=['public', 'unlisted', 'private'], help='загрузить на YouTube')
     ap.add_argument('--playlist', help='id плейлиста YouTube')
+    ap.add_argument('--telegram', action='store_true', help='отправить видео в русский канал Telegram')
     ap.add_argument('--yt-check', action='store_true', help='только проверить вход в YouTube и показать канал')
     ap.add_argument('--tts', default='gemini', choices=['gemini', 'none'])
     ap.add_argument('--slides', help='только эти страницы: 1 · 1,2')
@@ -319,7 +345,9 @@ def main():
     if a.yt_check or a.upload:   # вход — до сборки: не тратить голос на видео, которое некуда загрузить
         m = mishlei(); m.yt_channel(m.yt_token())
         if a.yt_check: return
-    lesson = a.lesson
+    if a.telegram and not (os.environ.get('TELEGRAM_BOT_TOKEN') and os.environ.get('TELEGRAM_CHAT_RU')):
+        sys.exit('Telegram: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_RU не заданы')
+    lesson, day = a.lesson, None
     if not lesson: ap.error('нужен урок или today')
     if lesson == 'today':
         day = a.date or dt.date.today().isoformat()
@@ -331,7 +359,8 @@ def main():
         print(f'{lesson}: ≈ {estimate(units):.0f} с — длиннее {a.max} с, пропущен (--max)'); return
     os.makedirs(a.out, exist_ok=True)
     out, seconds, title, sub = make(lesson, a.tts, a.out, {int(x) for x in a.slides.split(',')} if a.slides else None, units)
-    if a.upload: yt_upload(out, lesson, seconds, title, sub, a.upload, a.playlist)
+    vid = yt_upload(out, lesson, seconds, title, sub, a.upload, a.playlist) if a.upload else None
+    if a.telegram: tg_send(out, lesson, seconds, title, sub, day, vid if a.upload == 'public' else None)
 
 
 if __name__ == '__main__':
