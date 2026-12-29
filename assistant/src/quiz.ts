@@ -29,7 +29,7 @@ import {
   type Room,
 } from '../../src/core/quizGame';
 
-const LANGS = ['ru', 'en', 'de'];
+const LANGS = ['ru', 'en', 'de', 'uk'];
 
 export interface QuizEnv {
   SITE_URL?: string;

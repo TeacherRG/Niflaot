@@ -10,7 +10,7 @@ import { routeLink, SITE_HOST } from '../core/site';
 import { GAME_SIZES, localQuizView, validCode, type QuizDeck, type View } from '../core/quizGame';
 import { loadDeck } from '../core/liveDuel';
 import { storyDeckFor } from '../core/storyQuiz';
-import { contentLang } from './DuelParts';
+import { deckLang } from './DuelParts';
 import type { DeckInfo, DeckKind, QuizLang } from '../core/quizDecks';
 import { createRoom, hostKey, loadDecks, playerId, quizAvailable, rememberName, useCountdown, useRoom } from '../core/liveQuiz';
 import { markStudied } from '../core/habit';
@@ -149,7 +149,7 @@ function KindIcon({ k }: { k: DeckKind }) {
 const minutes = (n: number) => Math.round((n * 45) / 60);
 
 function QuizHome() {
-  const { t, locale } = useI18n();
+  const { t, ui } = useI18n();
   const adults = useMode() === 'adults';
   const [decks, setDecks] = useState<DeckInfo[] | null>(null);
   const [deck, setDeck] = useState('');
@@ -159,7 +159,7 @@ function QuizHome() {
   const [join, setJoin] = useState('');
   const [hosting, setHosting] = useState(false);
   const setup = useRef<HTMLElement>(null);
-  const lang = (['ru', 'en', 'de'].includes(locale) ? locale : 'ru') as QuizLang;
+  const lang = deckLang(ui) as QuizLang;
 
   useEffect(() => {
     loadDecks().then(
@@ -276,7 +276,7 @@ function QuizHome() {
                       <label key={d.id} className={`quiz-deck k-${g.k}${deck === d.id ? ' on' : ''}`}>
                         <input type="radio" name="deck" checked={deck === d.id} onChange={() => setDeck(d.id)} />
                         {/* under the group's heading — without the group's name: «глава Лех леха», «18.10–23.10.2026» */}
-                        <span>{d.title[lang].split(' · ').slice(1).join(' · ') || d.title[lang]}</span>
+                        <span>{(d.title[lang] ?? d.title.ru).split(' · ').slice(1).join(' · ') || (d.title[lang] ?? d.title.ru)}</span>
                         <small>{t('lq.count', { n: d.n })}</small>
                       </label>
                     ))}
@@ -452,14 +452,14 @@ function Host({ code }: { code: string }) {
 }
 
 function Player({ code }: { code: string }) {
-  const { t, locale } = useI18n();
+  const { t, ui } = useI18n();
   const me = useMemo(() => playerId(code), [code]);
   const { me: account } = useAccount();
   const [name, setName] = useState(me.name || account?.user.nick || '');
   const [joined, setJoined] = useState(false);
   const { view: raw, status, error, send } = useRoom(code, `role=player&pid=${me.pid}`);
   // the host's screen may be in another language: on my phone — the question in mine (owner, 16.12.2026)
-  const lang = contentLang(locale);
+  const lang = deckLang(ui);
   const [deck, setDeck] = useState<QuizDeck | null>(null);
   const deckId = raw?.deck;
   const other = !!raw && raw.lang !== lang;
