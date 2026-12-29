@@ -1,3 +1,4 @@
+import { pageHash } from '../core/pageHash';
 import { useGame } from '../core/coins';
 import { useHebrewOnlyOk } from '../core/hebrewOnly';
 import { Fragment, Suspense, lazy, useEffect, useRef, useState, useSyncExternalStore } from 'react';
@@ -146,7 +147,7 @@ export function Panels() {
   // at one's own pace (src/core/courses.ts) — the first passage not read, on its own day
   const tk = (sec: 'neviim' | 'ketuvim') => (pace === 'own' && today ? `#/${sec}/${today[sec].date}` : `#/${sec}`);
   const close = () => open(null);
-  const hash = location.hash.split('?')[0];
+  const hash = pageHash().split('?')[0];
   // the page a menu link points to is open (#/<slug> or #/<slug>/memo, #/<slug>/cards)
   const isHere = (href: string) => hash === href;
   const starts = (...hs: string[]) => hs.some((h) => hash === h || hash.startsWith(`${h}/`));
@@ -277,7 +278,7 @@ export function Panels() {
     <>
       <Sheet variant="drawer" open={panel === 'menu'} onClose={close} title={t('app.title')} closeLabel={t('menu.close')}>
         <nav className="menu">
-          <a href="#/" onClick={close} className="menu-item" aria-current={!location.hash || location.hash === '#/' ? 'page' : undefined}>
+          <a href="#/" onClick={close} className="menu-item" aria-current={!pageHash() || location.hash === '#/' ? 'page' : undefined}>
             <Icon name="home" />
             <span>{t('menu.home')}</span>
           </a>

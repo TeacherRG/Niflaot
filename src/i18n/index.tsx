@@ -8,6 +8,7 @@ import uk from './locales/uk';
 import { STATIC_PAGES } from '../core/site';
 import { appSection, manifestHref } from '../core/sections';
 import { setUiLang } from './uiLang';
+import { storyPage } from '../core/pageHash';
 import { pushLanguage } from '../core/push';
 
 export { LOCALES, UI_LOCALES, FALLBACK_LOCALE, isLocale, isUiLocale, type Locale, type UiLocale };
@@ -110,6 +111,8 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     // page anew, without this browser's settings — and must get it in the same language
     try {
       const url = new URL(location.href);
+      // …but not on the page of a whole story: its path names the language, and its address must stay as it was (src/core/pageHash.ts)
+      if (storyPage() && ui === detectLocale()) return;
       if (url.searchParams.get('lang') !== ui) {
         url.searchParams.set('lang', ui);
         history.replaceState(history.state, '', url);

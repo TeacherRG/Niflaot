@@ -12,6 +12,7 @@
  */
 import { isAdmin } from '../admin/github';
 import { shabbatPreview } from './shabbat';
+import { pageHash } from './pageHash';
 import { addActiveMinute, installMinuteSender } from './activeTime';
 
 const ENDPOINT = 'https://niflaot.goatcounter.com/count';
@@ -29,8 +30,9 @@ declare global {
 
 /** The route as a path: from the hash, else the static `/<slug>/` page. */
 function currentPath(): string {
-  const route = location.hash
-    ? location.hash.replace(/^#\/?/, '').split('?')[0]
+  const hash = pageHash();
+  const route = hash
+    ? hash.replace(/^#\/?/, '').split('?')[0]
     : location.pathname.split('/').filter(Boolean).pop() ?? '';
   // «Викторина вместе»: one path for every room, not one per room code
   // «Моя семья» в «Цепочке»: имена — в самой ссылке, в счётчик они не идут
