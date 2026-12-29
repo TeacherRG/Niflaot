@@ -7,17 +7,19 @@ import { TopBar } from './TopBar';
 import { Colophon } from './Colophon';
 import { Icon } from './ui';
 import { AddCourse } from './AddCourse';
-import { ChainInvite } from './ChainInvite';
+import { ChainInvite, ParshaChainInvite } from './ChainInvite';
 import { ListenBar } from './ListenBar';
 import { StoryQuiz } from './StoryQuiz';
 import { partStart, storyKey, storyNarration, storySlug } from '../core/storyNarration';
 import { civilDate, jewishDate } from '../core/hebrewDate';
 import { localToday } from '../core/tanakh';
 import { ASSISTANT_URL, setOtherPage } from '../core/assistant';
-import { allStories, isRead, loadStory, loadStoryAlts, nextStory, stepDay, storyArt, storyLang, storyDay, storyNow, storyPath, storyOn, useStories, useStoriesDone, type StoriesIndex, type Story, type StoryBook, type StoryMeta } from '../core/stories';
+import { allStories, isRead, isStory, isTorahStory, loadStory, loadStoryAlts, nextStory, rowOf, stepDay, torahOn, storyArt, storyLang, storyDay, storyNow, storyPath, storyOn, useStories, useStoriesDone, type StoriesIndex, type Story, type StoryBook, type StoryMeta } from '../core/stories';
 import { hasBook, lessonLabel, lessonVerse, storyLessons, storyPlace, storyPsalms } from '../core/storyLessons';
 import { CYCLE, readingPlan } from '../core/tanakh';
 import { useCourses } from '../core/courses';
+import { useHebrewOnlyOk } from '../core/hebrewOnly';
+import { LESSON_GROUPS } from '../lessons';
 import { useMode } from '../core/mode';
 import { useDoneStore } from '../core/tanakhDone';
 import { isDone } from '../core/academy';
@@ -33,7 +35,7 @@ const weekdayName = (iso: string, locale: string) => {
 
 /**
  * «Рассказ дня» — как отрывок дня Пророков и Писаний: полоса дат ‹ › по учебным дням и рассказ этого дня с одной кнопкой;
- * под ним — «в своём темпе»: следующий непрочитанный.
+ * под ним — «в своём темпе»: следующий непрочитанный. Над ним — рассказ Торы на этот день, по недельной главе (владелец, 29.12.2026).
  */
 function DayStory({ x }: { x: StoriesIndex }) {
   const { t, locale } = useI18n();
@@ -43,10 +45,23 @@ function DayStory({ x }: { x: StoriesIndex }) {
   const now = storyDay(today);
   const [day, setDay] = useState(now);
   const s = storyOn(all, day)!;
+  const torah = torahOn(x, day);
   const prev = stepDay(day, -1);
   const next = stepDay(day, 1)!;
   const own = nextStory(all, done);
   const read = all.filter((m) => isRead(done, m.n)).length;
+  const Acts = ({ m }: { m: StoryMeta }) => (
+    <div className="sto-acts">
+      <a className="btn" href={`#/stories/${m.n}`}>
+        {isRead(done, m.n) ? `✓ ${t('stories.again')}` : t(m === torah ? 'stories.start' : 'stories.readDay')}
+      </a>
+      {ASSISTANT_URL && (
+        <a className="btn ghost" href={`#/stories/${m.n}/listen`} aria-label={`${t('stories.listen')}: ${m.t}`}>
+          🎧 {t('stories.hear')}
+        </a>
+      )}
+    </div>
+  );
   const step = (to: string | null, dir: 'prev' | 'next') =>
     to ? (
       <button type="button" className={`tk-step ${dir}`} onClick={() => setDay(to)} aria-label={`${t(dir === 'prev' ? 'tanakh.prevDay' : 'tanakh.nextDay')}: ${civilDate(to, locale)}`}>
@@ -74,22 +89,23 @@ function DayStory({ x }: { x: StoriesIndex }) {
         </div>
         {step(next, 'next')}
       </nav>
+      {torah && (
+        <section className="sto-next" aria-labelledby="sto-torah">
+          <img className="sto-art" src={storyArt(torah.n)} alt="" width={800} height={450} />
+          <p className="sto-k">
+            {t(day === today ? 'stories.torahToday' : 'stories.torahDay')} · {x.books.find((b) => b.stories.includes(torah))?.title} · {t('stories.min', { n: torah.m })}
+          </p>
+          <h2 id="sto-torah">{torah.t}</h2>
+          <Acts m={torah} />
+        </section>
+      )}
       <section className="sto-next" aria-labelledby="sto-next">
         <img className="sto-art" src={storyArt(s.n)} alt="" width={800} height={450} />
         <p className="sto-k">
           {t('stories.dayTitle')} · {x.books.find((b) => b.stories.includes(s))?.title} · {t('stories.min', { n: s.m })}
         </p>
         <h2 id="sto-next">{s.t}</h2>
-        <div className="sto-acts">
-          <a className="btn" href={`#/stories/${s.n}`}>
-            {isRead(done, s.n) ? `✓ ${t('stories.again')}` : t('stories.readDay')}
-          </a>
-          {ASSISTANT_URL && (
-            <a className="btn ghost" href={`#/stories/${s.n}/listen`} aria-label={`${t('stories.listen')}: ${s.t}`}>
-              🎧 {t('stories.hear')}
-            </a>
-          )}
-        </div>
+        <Acts m={s} />
         {own && own !== s && (
           <a className="sto-own" href={`#/stories/${own.n}`}>
             {t(read ? 'stories.own' : 'stories.ownStart')} <b>{own.t}</b> →
@@ -107,7 +123,7 @@ function DayStory({ x }: { x: StoriesIndex }) {
 }
 
 /**
- * `#/stories` — «Рассказы Танаха»: пересказы Пророков и Писаний (src/core/stories.ts). Сверху — рассказ дня; ниже книги
+ * `#/stories` — «Рассказы Танаха»: пересказы Торы, Пророков и Писаний (src/core/stories.ts). Сверху — рассказ дня; ниже книги
  * строками, рассказы книги — под ▾ (раскрыта та, где рассказ дня).
  */
 function StoriesList({ x }: { x: StoriesIndex }) {
@@ -115,11 +131,11 @@ function StoriesList({ x }: { x: StoriesIndex }) {
   const [done] = useStoriesDone();
   const all = allStories(x);
   const now = storyOn(all, storyDay(localToday()));
-  const book = x.books.find((b) => b.stories.includes(now!));
+  const torah = torahOn(x, localToday());
   const Book = ({ b }: { b: StoryBook }) => {
     const n = b.stories.filter((s) => isRead(done, s.n)).length;
     return (
-      <details className="sto-book" open={b === book}>
+      <details className="sto-book" open={b.stories.includes(torah ?? now!)}>
         <summary>
           <b>{b.title}</b>
           <small>{n === b.stories.length ? t('stories.bookDone') : t('stories.bookN', { n, total: b.stories.length })}</small>
@@ -130,7 +146,7 @@ function StoriesList({ x }: { x: StoriesIndex }) {
               <a href={`#/stories/${s.n}`}>
                 <span className="sto-th">
                   <img src={storyArt(s.n)} alt="" width={80} height={45} loading="lazy" />
-                  <span className={`sto-n${isRead(done, s.n) ? ' done' : ''}`}>{isRead(done, s.n) ? <Icon name="check" size={14} /> : all.indexOf(s) + 1}</span>
+                  <span className={`sto-n${isRead(done, s.n) ? ' done' : ''}`}>{isRead(done, s.n) ? <Icon name="check" size={14} /> : (b.section === 'torah' ? b.stories : all).indexOf(s) + 1}</span>
                 </span>
                 <span className="sto-t">
                   {s.t}
@@ -148,15 +164,33 @@ function StoriesList({ x }: { x: StoriesIndex }) {
   return (
     <>
       <DayStory x={x} />
-      {(['neviim', 'ketuvim'] as const).map((s) => (
+      {(['torah', 'neviim', 'ketuvim'] as const).map((s) => (
         <section key={s} className="sto-sec" aria-labelledby={`sto-${s}`}>
-          <h2 id={`sto-${s}`}>{t(`tanakh.${s}`)}</h2>
+          <h2 id={`sto-${s}`}>{t(s === 'torah' ? 'stories.torah' : `tanakh.${s}`)}</h2>
           {x.books.filter((b) => b.section === s).map((b) => (
             <Book key={b.title} b={b} />
           ))}
         </section>
       ))}
     </>
+  );
+}
+
+/** Уроки недельной главы — к рассказу Торы */
+function ParshaLessons({ parsha }: { parsha: string }) {
+  const { t, pick } = useI18n();
+  const g = LESSON_GROUPS.find((q) => q.id === parsha);
+  const lessons = g ? [...g.lessons, ...g.rebbe] : [];
+  if (!lessons.length) return null;
+  return (
+    <section className="sto-less no-print">
+      <h2>{t('stories.parshaLessons')}</h2>
+      {lessons.map((l) => (
+        <a key={l.slug} className="sto-less-a" href={`#/${l.slug}`}>
+          {pick(l.texts).value.title} →
+        </a>
+      ))}
+    </section>
   );
 }
 
@@ -253,7 +287,8 @@ function StoryView({ n, x, page, whole, listen }: { n: number; x: StoriesIndex; 
   const [s, setS] = useState<Story | null | undefined>(() => storyNow(n, lang));
   const [done, mark] = useStoriesDone();
   const [alt, setAlt] = useState('');
-  const all = allStories(x);
+  const heOk = useHebrewOnlyOk();
+  const all = rowOf(x, n);
   const k = all.findIndex((m) => m.n === n);
   const meta = all[k];
   const book = x.books.find((b) => b.stories.includes(meta));
@@ -300,6 +335,9 @@ function StoryView({ n, x, page, whole, listen }: { n: number; x: StoriesIndex; 
     );
   const on = isRead(done, n);
   const first = meta.r[0];
+  // сам отрывок: Пророки и Писания — страница стиха; Тора — Хумаш главы (только иврит — не тем, кто ещё не читает)
+  const source = !isTorahStory(n) ? `#/verse/${first[0]}-${first[1]}-${first[2]}` : heOk ? `#/reading/chumash/${book?.parsha}/all` : null;
+  const count = isTorahStory(n) ? book!.stories : all;
   const last = s.parts.length + 1;
   const at = Math.min(page, last);
   const end = partStart(s, s.parts.length);
@@ -363,7 +401,7 @@ function StoryView({ n, x, page, whole, listen }: { n: number; x: StoriesIndex; 
       </div>
       <div className="sto-page sto-cover" hidden={!whole && at !== 0}>
         <p className="sto-k">
-          {book?.title} · {t('stories.nOf', { n: k + 1, total: all.length })} · {t('stories.min', { n: meta.m })}
+          {book?.title} · {t('stories.nOf', { n: count.indexOf(meta) + 1, total: count.length })} · {t('stories.min', { n: meta.m })}
         </p>
         <img className="sto-art" src={storyArt(n)} alt={alt} width={800} height={450} />
         <h1>{meta.t}</h1>
@@ -371,9 +409,11 @@ function StoryView({ n, x, page, whole, listen }: { n: number; x: StoriesIndex; 
         <p className="sto-place">
           {t('stories.tells')}: <bdi>{storyPlace(meta, lang)}</bdi>
         </p>
-        <a className="btn ghost sto-tanakh no-print" href={`#/verse/${first[0]}-${first[1]}-${first[2]}`}>
-          <Icon name="book" size={18} /> {t('stories.open')} →
-        </a>
+        {source && (
+          <a className="btn ghost sto-tanakh no-print" href={source}>
+            <Icon name="book" size={18} /> {t('stories.open')} →
+          </a>
+        )}
         <p className="sto-intro" data-read={storyKey(0)}>
           {s.intro}
         </p>
@@ -448,13 +488,24 @@ function StoryView({ n, x, page, whole, listen }: { n: number; x: StoriesIndex; 
             <span>{t('stories.done')}</span>
           </label>
         </div>
-        <StoryLessons m={meta} />
-        <ChainInvite refs={meta.r.map((r) => ({ b: r[0], from: r[1], to: r[3] }))} />
+        {book?.parsha ? (
+          <>
+            <ParshaLessons parsha={book.parsha} />
+            <ParshaChainInvite parsha={book.parsha} />
+          </>
+        ) : (
+          <>
+            <StoryLessons m={meta} />
+            <ChainInvite refs={meta.r.map((r) => ({ b: r[0], from: r[1], to: r[3] }))} />
+          </>
+        )}
         <p className="sto-src">
           {t('stories.src', { src: s.src })}{' '}
-          <a className="no-print" href={`#/verse/${first[0]}-${first[1]}-${first[2]}`}>
-            {t('stories.open')} →
-          </a>
+          {source && (
+            <a className="no-print" href={source}>
+              {t('stories.open')} →
+            </a>
+          )}
         </p>
         <nav className="tk-pager no-print" aria-label={t('stories.title')}>
           {other(all[k - 1], 'prev')}
@@ -471,7 +522,7 @@ export function StoriesPage({ n, page = 0, whole, listen }: { n?: number; page?:
   useEffect(() => {
     if (!n) document.title = `${t('stories.title')} · ${t('app.title')}`;
   }, [n, t]);
-  const one = n && x ? allStories(x).some((s) => s.n === n) : false;
+  const one = n && x ? isStory(n) && rowOf(x, n).some((s) => s.n === n) : false;
   return (
     <>
       <TopBar title={t('stories.title')} />

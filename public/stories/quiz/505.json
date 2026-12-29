@@ -1,0 +1,209 @@
+[
+ {
+  "p": 2,
+  "q": {
+   "ru": "Что случалось, когда египтяне били лягушку, по рассказу мидраша Танхума?",
+   "en": "What happened when the Egyptians hit the frog, as Midrash Tanchuma tells it?",
+   "de": "Was geschah nach dem Midrasch Tanchuma, wenn die Ägypter auf den Frosch einschlugen?",
+   "uk": "Що ставалося, коли єгиптяни били жабу, за розповіддю мідраша Танхума?"
+  },
+  "o": [
+   {
+    "ru": "Из неё выскакивали новые лягушки",
+    "en": "New frogs jumped out of it",
+    "de": "Neue Frösche sprangen aus ihm heraus",
+    "uk": "З неї вискакували нові жаби"
+   },
+   {
+    "ru": "Она превращалась в змею",
+    "en": "It turned into a snake",
+    "de": "Er verwandelte sich in eine Schlange",
+    "uk": "Вона перетворювалася на змію"
+   },
+   {
+    "ru": "Она уходила обратно в реку",
+    "en": "It went back into the river",
+    "de": "Er hüpfte zurück in den Fluss",
+    "uk": "Вона поверталася в річку"
+   },
+   {
+    "ru": "Она становилась камнем",
+    "en": "It became a stone",
+    "de": "Er wurde zu Stein",
+    "uk": "Вона ставала каменем"
+   }
+  ],
+  "e": {
+   "ru": "Чем больше они злились и били, тем больше становилось лягушек.",
+   "en": "The more they raged and hit, the more frogs there were.",
+   "de": "Je mehr sie sich ärgerten und zuschlugen, desto mehr Frösche wurden es.",
+   "uk": "Що більше вони злилися й били, то більше ставало жаб."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Как лягушки, по словам мидраша, попадали в богатые дома с мраморным полом?",
+   "en": "How did the frogs get into rich houses with marble floors, according to the Midrash?",
+   "de": "Wie kamen die Frösche, sagt der Midrasch, in die reichen Häuser mit Marmorboden?",
+   "uk": "Як жаби, за словами мідраша, потрапляли до багатих домів із мармуровою підлогою?"
+  },
+  "o": [
+   {
+    "ru": "Просили мрамор раздвинуться, и он слушался",
+    "en": "They asked the marble to move apart, and it obeyed",
+    "de": "Sie baten den Marmor, Platz zu machen, und er gehorchte",
+    "uk": "Просили мармур розступитися, і він слухався"
+   },
+   {
+    "ru": "Пролезали в замочную скважину",
+    "en": "They crawled in through the keyhole",
+    "de": "Sie krochen durch das Schlüsselloch",
+    "uk": "Пролазили в замкову шпарину"
+   },
+   {
+    "ru": "Их приносили слуги",
+    "en": "Servants carried them in",
+    "de": "Die Diener trugen sie hinein",
+    "uk": "Їх приносили слуги"
+   },
+   {
+    "ru": "Прыгали с высокой крыши прямо в открытое окно",
+    "en": "They jumped from the roof through a window",
+    "de": "Sie sprangen vom Dach durch das Fenster",
+    "uk": "Стрибали з даху у вікно"
+   }
+  ],
+  "e": {
+   "ru": "Лягушка говорила: дай мне исполнить волю моего Создателя.",
+   "en": "The frog would say: let me do the will of my Creator.",
+   "de": "Der Frosch sagte: Lass mich den Willen meines Schöpfers tun.",
+   "uk": "Жаба казала: дай мені виконати волю мого Творця."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Как лягушки помирили Египет и страну Куш?",
+   "en": "How did the frogs make peace between Egypt and the land of Kush?",
+   "de": "Wie beendeten die Frösche den Streit zwischen Ägypten und dem Land Kusch?",
+   "uk": "Як жаби помирили Єгипет і країну Куш?"
+  },
+  "o": [
+   {
+    "ru": "Остановились точно на границе, и спор решился",
+    "en": "They stopped exactly at the border, and that settled it",
+    "de": "Sie blieben genau an der Grenze stehen",
+    "uk": "Зупинилися точно на кордоні, і суперечка скінчилася"
+   },
+   {
+    "ru": "Съели всё зерно на поле, из-за которого они спорили",
+    "en": "They ate up all the grain the two were fighting over",
+    "de": "Sie fraßen das Getreide auf, um das man stritt",
+    "uk": "З’їли все зерно, через яке сперечалися"
+   },
+   {
+    "ru": "Напугали обоих царей",
+    "en": "They frightened both kings",
+    "de": "Sie jagten beiden Königen Angst ein",
+    "uk": "Налякали обох царів"
+   },
+   {
+    "ru": "Вырыли между ними реку",
+    "en": "They dug a river between them",
+    "de": "Sie gruben einen Fluss zwischen den Ländern",
+    "uk": "Вирили між ними річку"
+   }
+  ],
+  "e": {
+   "ru": "Сказано было «все твои границы», и дальше земли Египта лягушки не пошли.",
+   "en": "Pharaoh was told “all your borders,” so the frogs went no farther than the land of Egypt.",
+   "de": "Es hieß „alle deine Grenzen“, und weiter als bis zum Ende Ägyptens gingen die Frösche nicht.",
+   "uk": "Було сказано «усі твої кордони», і далі землі Єгипту жаби не пішли."
+  }
+ },
+ {
+  "p": 5,
+  "h": 1,
+  "q": {
+   "ru": "У кого Хананья, Мишаэль и Азарья научились не бояться огненной печи?",
+   "en": "From whom did Hananiah, Mishael and Azariah learn not to fear the fiery furnace?",
+   "de": "Von wem lernten Chananja, Mischael und Asarja, sich nicht vor dem Feuerofen zu fürchten?",
+   "uk": "У кого Хананья, Мішаель та Азарья навчилися не боятися вогненної печі?"
+  },
+  "o": [
+   {
+    "ru": "У лягушек, которые прыгали в горячие печи Египта",
+    "en": "From the frogs that jumped into the hot ovens of Egypt",
+    "de": "Von den Fröschen, die in Ägypten in heiße Öfen sprangen",
+    "uk": "У жаб, які стрибали в гарячі печі Єгипту"
+   },
+   {
+    "ru": "У волшебников фараона",
+    "en": "From Pharaoh’s magicians",
+    "de": "Von den Zauberern des Pharaos",
+    "uk": "У чаклунів фараона"
+   },
+   {
+    "ru": "У царя Невухаднецара",
+    "en": "From King Nebuchadnezzar",
+    "de": "Von König Newuchadnezar",
+    "uk": "У царя Невухаднецара"
+   },
+   {
+    "ru": "У кузнецов Бавеля",
+    "en": "From the blacksmiths of Babylon",
+    "de": "Von den Schmieden in Babylon",
+    "uk": "У ковалів Вавилона"
+   }
+  ],
+  "e": {
+   "ru": "Лягушкам никто не давал заповедей, а они исполнили волю Всевышнего.",
+   "en": "Nobody gave the frogs any commandments, and still they did the will of G-d.",
+   "de": "Den Fröschen hatte keiner Gebote gegeben, und doch taten sie den Willen des Allmächtigen.",
+   "uk": "Жабам ніхто не давав заповідей, а вони виконали волю Всевишнього."
+  }
+ },
+ {
+  "p": 6,
+  "h": 1,
+  "q": {
+   "ru": "К какому дню фараон попросил убрать лягушек?",
+   "en": "For which day did Pharaoh ask to have the frogs taken away?",
+   "de": "Bis wann sollten die Frösche verschwinden, als der Pharao darum bat?",
+   "uk": "На який день фараон попросив забрати жаб?"
+  },
+  "o": [
+   {
+    "ru": "К завтрашнему",
+    "en": "For the next day",
+    "de": "Bis morgen",
+    "uk": "На завтра"
+   },
+   {
+    "ru": "К сегодняшнему вечеру",
+    "en": "For that same evening",
+    "de": "Bis heute Abend",
+    "uk": "На той самий вечір"
+   },
+   {
+    "ru": "К Шабату",
+    "en": "For Shabbat",
+    "de": "Bis Schabbat",
+    "uk": "На Шабат"
+   },
+   {
+    "ru": "К концу месяца",
+    "en": "For the end of the month",
+    "de": "Bis zum Ende des Monats",
+    "uk": "На кінець місяця"
+   }
+  ],
+  "e": {
+   "ru": "Моше стал молиться сразу, и назавтра лягушки умерли.",
+   "en": "Moshe began to pray at once, and the next day the frogs died.",
+   "de": "Mosche fing sofort an zu beten, und am nächsten Tag starben die Frösche.",
+   "uk": "Моше став молитися одразу, і назавтра жаби загинули."
+  }
+ }
+]
