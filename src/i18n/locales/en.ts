@@ -362,6 +362,8 @@ const en: Messages = {
   'tanya.notReady': "The portion of this day was not found.",
   'tanya.pdf': "Download the lesson’s slides — PDF",
   'tanya.slides': "Explanation of the portion",
+  'tanya.listen': "Listen to the slides (in Russian)",
+  'tanya.listened': "You have heard all the slides.",
   'tanya.para': "paragraph",
   'tanya.paraN': "Paragraph {n}: its slide",
   'tanya.credit': "Text — Tanya, Kehot Publication Society edition (© Kehot, CC BY-NC, via Sefaria); the division into days follows this edition. Word translations — the project's (parsing of Tanakh words: Open Scriptures, CC BY 4.0). Slides — the Niflaot project, public domain (CC0); quotations of the Kehot text on them stay under Kehot's licence.",

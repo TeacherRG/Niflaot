@@ -57,6 +57,8 @@ if (!id || !existsSync(file)) {
   process.exit(1);
 }
 const png = rest.includes('--png');
+/** --say — only what the voice reads and where it stands on the page (slides.json `say`); the pictures stay as they are */
+const sayOnly = rest.includes('--say');
 /** the Tanya — a book page (A4 upright, two columns); a maamar — lying down, three columns */
 const upright = !mm;
 const [PW, PH, COLS] = upright ? [1000, 1414, 2] : [1376, 768, 3];
@@ -372,6 +374,29 @@ const ks: { n: number; k: number }[] = await page.evaluate(`(() => {
   }
   return out;
 })()`);
+// what the voice reads, block by block, and where each block stands on the page (parts of its width and height): «Слушать слайды»
+// lights the block that is heard (src/core/slidesNarration.ts). The reading order is the page's: the title, the scheme, the columns, the quote
+const says: { t: string; b: number[] }[][] = await page.evaluate(`(() => {
+  const SAY = 'h2,.scheme>.bh,.side,.sp,.hm,.hi,tr,caption,.col h3,.col>p,.grp>p,.terms,.box,.sage,.chain,.quote,.main';
+  const hide = [...document.querySelectorAll('svg,.no,.ar,.dn')];
+  hide.forEach((e) => (e.style.display = 'none'));
+  // innerText gives capitals where the page sets them in capitals — the voice would spell them
+  const plainCase = document.head.appendChild(Object.assign(document.createElement('style'), { textContent: '*{text-transform:none!important}' }));
+  const text = (el) => el.innerText.replace(/\\u2060/g, '').replace(/[◆✓↓|]|\\p{Extended_Pictographic}|\\uFE0F/gu, ' ').split(/\\n+/)
+    .map((x) => x.replace(/\\t+/g, ' — ').replace(/\\s+/g, ' ').replace(/^\\? /, '').trim()).filter((x) => /\\p{L}/u.test(x))
+    .map((x) => (/[.!?…:]["»“”)]*$/.test(x) ? x : x + '.')).join(' ');
+  const pages = [...document.querySelectorAll('.page')].map((s) => {
+    const all = [...s.querySelectorAll(SAY)];
+    return all.filter((e) => !all.some((o) => o !== e && o.contains(e))).map((e) => ({ e, t: text(e) })).filter((x) => x.t);
+  });
+  hide.forEach((e) => (e.style.display = ''));
+  plainCase.remove();
+  const r4 = (x) => Math.round(x * 10000) / 10000;
+  return pages.map((us, i) => {
+    const P = document.querySelectorAll('.page')[i].getBoundingClientRect();
+    return us.map(({ e, t }) => { const r = e.getBoundingClientRect(); return { t, b: [r4((r.left - P.left) / P.width), r4((r.top - P.top) / P.height), r4(r.width / P.width), r4(r.height / P.height)] }; });
+  });
+})()`);
 const outDir = mm ? `${root}rambam-slides/maamar-${id}${lang === 'ru' ? '' : `-${lang}`}` : `${root}rambam-slides/tanya-${id}`;
 mkdirSync(outDir, { recursive: true });
 const pngs: string[] = [];
@@ -381,6 +406,25 @@ for (let i = 0; i < book.pages.length; i++) {
   pngs.push(p);
 }
 await browser.close();
+const jsonDir = mm ? `${root}public/maamarim/${mm[1]}/slides/${lang === 'ru' ? '' : `${lang}/`}${mm[2]}` : `${root}public/tanya/slides/${id}`;
+if (sayOnly) {
+  // the page drawn now must be the picture readers already have: otherwise the blocks would be lit in the wrong places
+  const cmp = spawnSync(
+    'python3',
+    ['-I', '-c', 'import sys;from PIL import Image,ImageChops,ImageStat\nfor p,o in zip(sys.argv[1::2],sys.argv[2::2]):\n a=Image.open(p).convert("L").resize((250,354));b=Image.open(o).convert("L").resize((250,354));print(round(ImageStat.Stat(ImageChops.difference(a,b)).mean[0],2))', ...pngs.flatMap((p, i) => [p, `${outDir}/${imgName(i)}`])],
+    { encoding: 'utf8' },
+  );
+  const diffs = cmp.stdout.trim().split('\n').map(Number);
+  if (cmp.status || diffs.length !== pngs.length || diffs.some((d) => !(d < 2))) {
+    console.error(`${id}: the page drawn now is not the stored picture (difference ${diffs.join(', ')}) — draw the pages again without --say`);
+    process.exit(1);
+  }
+  const old = JSON.parse(readFileSync(`${jsonDir}/slides.json`, 'utf8'));
+  old.slides.forEach((s: { say?: unknown }, i: number) => (s.say = says[i]));
+  writeFileSync(`${jsonDir}/slides.json`, `${JSON.stringify(old, null, 1)}\n`);
+  console.log(`${id}: say — ${says.map((x) => x.length).join(', ')} blocks`);
+  process.exit(0);
+}
 const conv = spawnSync(
   'python3',
   ['-I', '-c', 'import sys;from PIL import Image\nfor p,o in zip(sys.argv[1::2],sys.argv[2::2]): Image.open(p).convert("RGB").save(o,"WEBP",quality=82,method=4)', ...pngs.flatMap((p) => [p, `${outDir}/${imgName(Number(p.split('/').pop()!.slice(0, 2)) - 1)}`])],
@@ -388,9 +432,8 @@ const conv = spawnSync(
 );
 if (conv.status) process.exit(conv.status);
 
-const jsonDir = mm ? `${root}public/maamarim/${mm[1]}/slides/${lang === 'ru' ? '' : `${lang}/`}${mm[2]}` : `${root}public/tanya/slides/${id}`;
 mkdirSync(jsonDir, { recursive: true });
-const json = { slides: book.pages.map((p, i) => ({ img: imgName(i), w: PW, h: PH, hl: p.hl, title: plain(p.title), text: plain(p.text ?? pageText(p)) })) };
+const json = { slides: book.pages.map((p, i) => ({ img: imgName(i), w: PW, h: PH, hl: p.hl, title: plain(p.title), text: plain(p.text ?? pageText(p)), say: says[i] })) };
 writeFileSync(`${jsonDir}/slides.json`, `${JSON.stringify(json, null, 1)}\n`);
 for (const { n, k } of ks) console.log(`  page ${n}: type ${Math.round(k * 100)} %${k < 0.75 ? ' — too much text, shorten it' : k > 1.4 ? ' — little text' : ''}`);
 console.log(`${id}: ${pngs.length} pages → ${outDir.replace(root, '')}, slides.json${png ? `, png — ${cache.replace(root, '')}` : ''}`);

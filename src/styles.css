@@ -4424,6 +4424,13 @@ html:has(.clk2.day) body{background:linear-gradient(180deg,#CFE3F7 0%,#E9F1FA 45
 .rm-track::-webkit-scrollbar{display:none}
 .rm-slide{flex:0 0 100%;margin:0;scroll-snap-align:start}
 .rm-slide img{display:block;width:100%;height:auto}
+/* «Слушать слайды»: the block of the slide the voice reads now (TanyaPage.tsx; the boxes — `say` in slides.json) */
+.rm-shot{position:relative}
+.rm-said{position:absolute;border-radius:6px;background:rgba(255,205,70,.3);box-shadow:0 0 0 2px #c99a2e,0 0 0 6px rgba(201,154,46,.22);mix-blend-mode:multiply;pointer-events:none;transition:left .3s,top .3s,width .3s,height .3s}
+@media (prefers-reduced-motion:reduce){.rm-said{transition:none}}
+.rm-listen .listen{margin:0 0 10px}
+html.rm-focus .rm-listen .listen:not(.on){display:none}
+@media print{.rm-said{display:none}}
 .rm-ctl{display:flex;align-items:center;gap:8px;margin-top:6px}
 .rm-cap{flex:1;text-align:center;font-size:13.5px;color:var(--muted)}
 .rm-cap b{color:var(--ink)}

@@ -32,6 +32,7 @@ export function ListenBar({
   onClose,
   doneKey,
   onRead,
+  onIdle,
   from,
 }: {
   slug: string;
@@ -54,11 +55,15 @@ export function ListenBar({
   doneKey?: MessageKey;
   /** the element read now (`data-read`) changed — called before its word is lit (a story turns its page: StoriesPage.tsx) */
   onRead?: (key: string) => void;
+  /** the reading stopped or ended: nothing is read now */
+  onIdle?: () => void;
   /** «Слушать» begins with this element (`data-read`) — the page of the story that is open; without it — with the first part */
   from?: string;
 }) {
   const reading = useRef(onRead);
   reading.current = onRead;
+  const idle = useRef(onIdle);
+  idle.current = onIdle;
   const { t, ui } = useI18n();
   const [nar, setNar] = useState<Narration | null>(null);
   const [status, setStatus] = useState<Status>('off');
@@ -108,7 +113,10 @@ export function ListenBar({
   useEffect(() => {
     if (!follow || !nar) return;
     if (status !== 'playing') {
-      if (status !== 'paused' && status !== 'loading') lightWord(null);
+      if (status !== 'paused' && status !== 'loading') {
+        lightWord(null);
+        idle.current?.();
+      }
       return;
     }
     // woken at the next word's start, not every frame: a phone with Android has less to do while the sound plays — a busy page
