@@ -8,6 +8,10 @@
  * «Рассказ дня» (владелец, 28.12.2026: «в виде ежедневного изучения, как Танах обычный»): по рассказу в учебный день с
  * STORIES_START (без Шабата, праздников и 9 ава — restDays.ts), после последнего — снова с первого.
  *
+ * «Рассказы Торы» (владелец, 29.12.2026: «в том же стиле пересказать и Тору… опираться на мидраши… даже ежедневный рассказ») — в
+ * тех же файлах, но своим рядом: раздел `torah` в конце `index.json`, номера с TORAH_FIRST, шесть рассказов на недельную главу —
+ * с воскресенья по пятницу её недели (`sat` — Шабаты главы по годам). В «Рассказ дня» и в счёт «N из 153» они не входят.
+ *
  * «Я прочитал(а)» — `niflaot:stories-done` = { <номер>: время, с; снятая — со знаком минус }, синхронизируется (`mergeDone`).
  */
 import { useCallback, useEffect, useState } from 'react';
@@ -20,6 +24,13 @@ import { uiLang } from '../i18n/uiLang';
 export const STORIES_START = '2026-12-29';
 /** сколько рассказов всего (сверяет check-stories.ts) */
 export const STORIES_TOTAL = 153;
+/** «Рассказы Торы»: первый номер и сколько их */
+export const TORAH_FIRST = 501;
+export const TORAH_TOTAL = 7;
+export const isTorahStory = (n: number) => n >= TORAH_FIRST;
+/** все номера рассказов */
+export const STORY_NUMBERS = [...Array.from({ length: STORIES_TOTAL }, (_, i) => i + 1), ...Array.from({ length: TORAH_TOTAL }, (_, i) => TORAH_FIRST + i)];
+export const isStory = (n: number) => STORY_NUMBERS.includes(n);
 
 /** [книга, глава, стих, глава, стих] — место в Танахе, которое пересказывает рассказ */
 export type StoryRef = [string, number, number, number, number];
@@ -32,7 +43,10 @@ export interface StoryMeta {
 }
 export interface StoryBook {
   title: string;
-  section: 'neviim' | 'ketuvim';
+  section: 'neviim' | 'ketuvim' | 'torah';
+  /** недельная глава (id — как в src/lessons/parshiot.ts) и Шабаты, когда её читают */
+  parsha?: string;
+  sat?: string[];
   stories: StoryMeta[];
 }
 export interface StoriesIndex {
@@ -87,7 +101,7 @@ export const storyNow = (n: number, lang: StoryLang) => loaded.get(`${lang}/${n}
 export const storyPath = (n: number, lang: StoryLang) => `/${lang === 'ru' ? '' : `${lang}/`}stories/${n}/`;
 export const storyOfPath = (path: string): { n: number; lang: StoryLang } | null => {
   const m = path.match(/^\/(?:(de|en|uk)\/)?stories\/(\d{1,3})\/?$/);
-  return m && Number(m[2]) >= 1 && Number(m[2]) <= STORIES_TOTAL ? { n: Number(m[2]), lang: (m[1] as StoryLang) ?? 'ru' } : null;
+  return m && isStory(Number(m[2])) ? { n: Number(m[2]), lang: (m[1] as StoryLang) ?? 'ru' } : null;
 };
 
 /** рисунок к рассказу (SVG проекта; подписи — public/stories/art/alt.json) */
@@ -95,7 +109,12 @@ export const storyArt = (n: number) => `${root()}stories/art/${n}.svg`;
 let alts: Promise<Record<string, Record<StoryLang, string>> | null> | undefined;
 export const loadStoryAlts = () => (alts ??= get<Record<string, Record<StoryLang, string>>>('stories/art/alt.json'));
 
-export const allStories = (x: StoriesIndex): StoryMeta[] => x.books.flatMap((b) => b.stories);
+/** рассказы Пророков и Писаний */
+export const allStories = (x: StoriesIndex): StoryMeta[] => x.books.filter((b) => b.section !== 'torah').flatMap((b) => b.stories);
+/** рассказы Торы */
+export const torahStories = (x: StoriesIndex): StoryMeta[] => x.books.filter((b) => b.section === 'torah').flatMap((b) => b.stories);
+/** ряд, в котором стоит рассказ: свои «предыдущий» и «следующий» */
+export const rowOf = (x: StoriesIndex, n: number) => (isTorahStory(n) ? torahStories(x) : allStories(x));
 
 export function useStories(locale: string, on = true): StoriesIndex | null | undefined {
   const lang = storyLang(locale);
@@ -156,6 +175,28 @@ export const storyOn = (all: StoryMeta[], iso: string): StoryMeta | undefined =>
   return k === null ? undefined : all[k % all.length];
 };
 
+/* ───── рассказ Торы на сегодня ───── */
+
+/**
+ * Рассказ Торы ровно на этот день: воскресенье … пятница недели главы; у главы меньше шести рассказов — последний стоит до
+ * конца недели. Шабат, праздник, глава без рассказов — undefined.
+ */
+export function torahExact(x: StoriesIndex, iso: string): StoryMeta | undefined {
+  if (restReason(iso)) return undefined;
+  for (const b of x.books)
+    for (const sat of b.section === 'torah' && b.stories.length ? (b.sat ?? []) : []) {
+      const i = Math.round((Date.parse(iso) - Date.parse(sat)) / 86400000) + 6;
+      if (i >= 0 && i < 6) return b.stories[Math.min(i, b.stories.length - 1)];
+    }
+  return undefined;
+}
+/** …а в Шабат и праздник — последний рассказ перед ним */
+export function torahOn(x: StoriesIndex, iso: string): StoryMeta | undefined {
+  let d = iso;
+  while (restReason(d)) d = addDays(d, -1);
+  return torahExact(x, d);
+}
+
 /* ───── «Я прочитал(а)» ───── */
 
 export const STORIES_DONE_KEY = 'niflaot:stories-done';
@@ -195,7 +236,7 @@ export function useStoriesDone(): [Done, (n: number, on: boolean) => void] {
 }
 
 /** Сколько рассказов прочитано (для «Моих курсов») */
-export const storiesRead = () => Object.values(read()).filter((t) => t > 0).length;
+export const storiesRead = () => Object.entries(read()).filter(([n, t]) => t > 0 && !isTorahStory(Number(n))).length;
 
 /** Что читать дальше: следующий по порядку непрочитанный после последнего прочитанного, иначе первый непрочитанный; всё прочитано — undefined. */
 export function nextStory(all: StoryMeta[], done: Done): StoryMeta | undefined {

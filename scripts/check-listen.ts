@@ -10,7 +10,7 @@ import { partHash, softEdges } from '../src/core/speech';
 import { allPassages } from '../src/core/hemshech';
 import { hemshechNarration } from '../src/core/hemshechNarration';
 import { LABELS, aloud, partStart, storyNarration, storyTexts } from '../src/core/storyNarration';
-import { STORIES_TOTAL, type Story } from '../src/core/stories';
+import { STORY_NUMBERS, type Story } from '../src/core/stories';
 import ruMessages from '../src/i18n/locales/ru';
 import deMessages from '../src/i18n/locales/de';
 import enMessages from '../src/i18n/locales/en';
@@ -99,7 +99,7 @@ for (const { p } of allPassages())
 for (const [lang, m] of [['ru', ruMessages], ['de', deMessages], ['en', enMessages], ['uk', ukMessages]] as const)
   if (LABELS[lang][0] !== m['stories.lesson'] || LABELS[lang][1] !== m['stories.think']) fail(`LABELS ${lang}: not the page's headings`);
 for (const lang of ['ru', 'de', 'en', 'uk'] as const)
-  for (let k = 1; k <= STORIES_TOTAL; k++) {
+  for (const k of STORY_NUMBERS) {
     const s = JSON.parse(readFileSync(`public/stories/${lang === 'ru' ? '' : `${lang}/`}${k}.json`, 'utf8')) as Story;
     const texts = storyTexts(s, lang);
     if (texts[partStart(s, s.parts.length)] !== `${LABELS[lang][0]}.` || texts[partStart(s, 1)] !== (/[.!?…:]$/.test(s.parts[1].h) ? aloud(s.parts[1].h) : `${aloud(s.parts[1].h)}.`)) fail(`story ${k} ${lang}: the page and the voice are out of step`);

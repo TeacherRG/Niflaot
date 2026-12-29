@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Кто в Египте, по словам мудрецов, были помощницы при родах Шифра и Пуа?",
+   "en": "Who were Shifrah and Puah, the midwives in Egypt, according to our Sages?",
+   "de": "Wer waren in Ägypten nach den Worten unserer Weisen die Geburtshelferinnen Schifra und Pua?",
+   "uk": "Ким були в Єгипті, за словами мудреців, помічниці при пологах Шифра і Пуа?"
+  },
+  "o": [
+   {
+    "ru": "Йохевед и её дочка Мирьям",
+    "en": "Yocheved and her daughter Miriam",
+    "de": "Jochewed und ihre Tochter Mirjam",
+    "uk": "Йохевед та її донька Мір’ям"
+   },
+   {
+    "ru": "Сара и Ривка",
+    "en": "Sarah and Rivkah",
+    "de": "Sara und Riwka",
+    "uk": "Сара і Рівка"
+   },
+   {
+    "ru": "Две дочери фараона",
+    "en": "Two of Pharaoh’s daughters",
+    "de": "Zwei Töchter des Pharaos",
+    "uk": "Дві доньки фараона"
+   },
+   {
+    "ru": "Служанки во дворце",
+    "en": "Two maids from Pharaoh’s royal palace",
+    "de": "Zwei Dienerinnen aus dem Palast",
+    "uk": "Служниці в палаці"
+   }
+  ],
+  "e": {
+   "ru": "Мирьям было тогда лет пять, и она не побоялась возразить самому фараону.",
+   "en": "Miriam was about five at the time, and she wasn’t afraid to talk back to Pharaoh himself.",
+   "de": "Mirjam war damals etwa fünf Jahre alt und traute sich, sogar dem Pharao zu widersprechen.",
+   "uk": "Мір’ям було тоді років п’ять, і вона не побоялася заперечити самому фараонові."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Чем Мирьям переубедила своего отца Амрама, когда он ушёл от жены?",
+   "en": "How did Miriam change her father Amram’s mind when he left his wife?",
+   "de": "Womit überzeugte Mirjam ihren Vater Amram, als er sich von seiner Frau getrennt hatte?",
+   "uk": "Чим Мір’ям переконала свого батька Амрама, коли він пішов від дружини?"
+  },
+  "o": [
+   {
+    "ru": "Сказала, что его приказ хуже, чем у фараона",
+    "en": "She said that his order was worse than Pharaoh’s",
+    "de": "Sie sagte, sein Befehl sei schlimmer als der vom Pharao",
+    "uk": "Сказала, що його наказ гірший, ніж у фараона"
+   },
+   {
+    "ru": "Сказала, что фараон скоро умрёт",
+    "en": "She said that Pharaoh would soon die",
+    "de": "Sie sagte, der Pharao werde bald sterben",
+    "uk": "Сказала, що фараон скоро помре"
+   },
+   {
+    "ru": "Попросила его уйти из Египта ночью, пока все спят",
+    "en": "She asked him to leave Egypt by night",
+    "de": "Sie bat ihn, nachts aus Ägypten zu fliehen",
+    "uk": "Попросила втекти з Єгипту вночі"
+   },
+   {
+    "ru": "Пообещала спрятать всех младенцев",
+    "en": "She promised to hide all the babies",
+    "de": "Sie versprach, alle Babys zu verstecken",
+    "uk": "Пообіцяла сама сховати всіх немовлят від єгиптян"
+   }
+  ],
+  "e": {
+   "ru": "Фараон запретил жить только мальчикам, а Амрам, выходит, и мальчикам, и девочкам.",
+   "en": "Pharaoh only said that the boys mustn’t live, but Amram, it turned out, was saying it to the boys and the girls.",
+   "de": "Der Pharao gönnte nur den Jungen das Leben nicht, Amram aber weder Jungen noch Mädchen.",
+   "uk": "Фараон заборонив жити тільки хлопчикам, а Амрам, виходить, і хлопчикам, і дівчаткам."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Что сделала Мирьям, когда корзинка с маленьким братом осталась в камышах Нила?",
+   "en": "What did Miriam do when the basket with her baby brother was left among the reeds of the Nile?",
+   "de": "Was tat Mirjam, als das Körbchen mit ihrem kleinen Bruder im Schilf am Nil stand?",
+   "uk": "Що зробила Мір’ям, коли кошик із маленьким братом залишився в комишах Нілу?"
+  },
+  "o": [
+   {
+    "ru": "Встала поодаль и смотрела, что с ним будет",
+    "en": "She stood at a distance to see what would happen to him",
+    "de": "Sie blieb in der Nähe und schaute, was mit ihm geschieht",
+    "uk": "Стала віддалік і дивилася, що з ним буде"
+   },
+   {
+    "ru": "Побежала за отцом",
+    "en": "She ran to get her father",
+    "de": "Sie lief los, um den Vater zu holen",
+    "uk": "Побігла по батька"
+   },
+   {
+    "ru": "Вытащила корзинку и спрятала дома",
+    "en": "She pulled out the basket and hid it at home",
+    "de": "Sie zog das Körbchen heraus und versteckte es zu Hause",
+    "uk": "Витягла кошик і сховала вдома"
+   },
+   {
+    "ru": "Пошла во дворец просить помощи у самого фараона",
+    "en": "She went to ask Pharaoh for help",
+    "de": "Sie ging zum Pharao und bat ihn um Hilfe",
+    "uk": "Пішла просити допомоги у фараона"
+   }
+  ],
+  "e": {
+   "ru": "Помочь она не могла, но и не ушла.",
+   "en": "She couldn’t help him, but she didn’t walk away either.",
+   "de": "Helfen konnte sie nicht, aber sie ging auch nicht weg.",
+   "uk": "Допомогти вона не могла, але й не пішла."
+  }
+ },
+ {
+  "p": 6,
+  "h": 1,
+  "q": {
+   "ru": "Кого Мирьям привела к дочери фараона, чтобы кормить найденного младенца?",
+   "en": "Whom did Miriam bring to Pharaoh’s daughter to nurse the baby she had found?",
+   "de": "Wen brachte Mirjam zur Tochter des Pharaos, um das gefundene Baby zu stillen?",
+   "uk": "Кого Мір’ям привела до доньки фараона, щоб годувати знайдене немовля?"
+  },
+  "o": [
+   {
+    "ru": "Их собственную маму Йохевед",
+    "en": "Their own mother, Yocheved",
+    "de": "Ihre eigene Mama Jochewed",
+    "uk": "Їхню рідну маму Йохевед"
+   },
+   {
+    "ru": "Египетскую няню из дворца",
+    "en": "An Egyptian nurse from the palace",
+    "de": "Eine ägyptische Amme aus dem Palast",
+    "uk": "Єгипетську няню з палацу"
+   },
+   {
+    "ru": "Жену Аґарона",
+    "en": "Aharon’s wife",
+    "de": "Die Frau von Aharon",
+    "uk": "Дружину Агарона"
+   },
+   {
+    "ru": "Соседку из земли Гошен",
+    "en": "A neighbor from the land of Goshen",
+    "de": "Eine Nachbarin aus dem Land Goschen",
+    "uk": "Сусідку із землі Ґошен"
+   }
+  ],
+  "e": {
+   "ru": "Мама снова держала сына на руках, и ей за это ещё и платили.",
+   "en": "His mother held her son in her arms again, and she was even paid for it.",
+   "de": "So hielt die Mama ihren Sohn wieder im Arm und bekam dafür sogar noch Geld.",
+   "uk": "Мама знову тримала сина на руках, і їй за це ще й платили."
+  }
+ },
+ {
+  "p": 7,
+  "h": 1,
+  "q": {
+   "ru": "Почему весь народ семь дней ждал Мирьям в пустыне?",
+   "en": "Why did the whole people wait seven days for Miriam in the desert?",
+   "de": "Warum wartete das ganze Volk in der Wüste sieben Tage auf Mirjam?",
+   "uk": "Чому весь народ сім днів чекав на Мір’ям у пустелі?"
+  },
+  "o": [
+   {
+    "ru": "Потому что когда-то она ждала брата у реки",
+    "en": "Because she had once waited for her brother by the river",
+    "de": "Weil sie einmal am Fluss auf ihren Bruder gewartet hatte",
+    "uk": "Бо колись вона чекала біля річки, що буде з братом"
+   },
+   {
+    "ru": "Потому что только она знала дорогу",
+    "en": "Because she was the only one who knew the way",
+    "de": "Weil nur sie den Weg durch die große Wüste ins Land Israel kannte",
+    "uk": "Бо тільки вона знала дорогу"
+   },
+   {
+    "ru": "Потому что она несла воду для всех",
+    "en": "Because she was carrying water for everyone",
+    "de": "Weil sie das Wasser für alle trug",
+    "uk": "Бо вона несла воду для всіх"
+   },
+   {
+    "ru": "Потому что так велел фараон",
+    "en": "Because Pharaoh had ordered it",
+    "de": "Weil der Pharao es so befohlen hatte",
+    "uk": "Бо так звелів фараон"
+   }
+  ],
+  "e": {
+   "ru": "Час ожидания у Нила вернулся к ней семью днями, когда её ждал весь Израиль.",
+   "en": "Her one hour of waiting by the Nile came back to her as seven days when all of Israel waited for her.",
+   "de": "Eine Stunde hatte sie am Nil gewartet, und dafür wartete ganz Israel sieben Tage auf sie.",
+   "uk": "Година чекання біля Нілу повернулася до неї сімома днями, коли на неї чекав увесь Ізраїль."
+  }
+ }
+]

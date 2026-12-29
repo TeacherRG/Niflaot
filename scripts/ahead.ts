@@ -12,6 +12,7 @@ import { LESSONS, PARSHIOT } from '../src/lessons';
 import { rambamAhead, tanyaAhead, tanyaMissing } from './check-rambam';
 import { soferAhead } from './check-sofer';
 import { maamarAhead } from './check-maamar';
+import { torahExact, type StoriesIndex } from '../src/core/stories';
 
 /** две недели — 12 учебных дней (вс–пт) */
 const TARGET = 12;
@@ -98,6 +99,16 @@ for (const [name, until, how] of rows) {
   const ok = n >= TARGET;
   if (!ok) behind++;
   out.push(`  ${ok ? '✓' : '⚠'} ${name}: до ${until} — ${n} уч. дн. вперёд${ok ? '' : `  → готовить: ${how}`}`);
+}
+
+// «Рассказы Торы» — шесть рассказов на недельную главу (public/stories, раздел torah)
+{
+  const x = read<StoriesIndex>('public/stories/index.json');
+  const until = future.slice(0, future.findIndex((d) => !torahExact(x, d))).at(-1) ?? '—';
+  const n = until === '—' ? 0 : aheadOf(until);
+  const ok = n >= TARGET;
+  if (!ok) behind++;
+  out.push(`  ${ok ? '✓' : '⚠'} «Рассказы Торы»: до ${until} — ${n} уч. дн. вперёд${ok ? '' : '  → готовить: шесть рассказов к следующей главе (CLAUDE.md, «Рассказы Торы»)'}`);
 }
 
 // уроки недельной главы: последняя глава с уроком каждого учителя и её Шабат

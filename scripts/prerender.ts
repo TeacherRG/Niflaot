@@ -68,7 +68,7 @@ import { CHAPTERS, dailyPortion, stripTaamim, weekdayPortion } from '../src/core
 import { HEMSHECH, allPassages, passageDate } from '../src/core/hemshech';
 import { hemshechNarration, hemshechSlug } from '../src/core/hemshechNarration';
 import { storyNarration, storySlug } from '../src/core/storyNarration';
-import { STORIES_TOTAL, allStories, storyPath, type StoriesIndex, type Story, type StoryLang } from '../src/core/stories';
+import { STORY_NUMBERS, allStories, rowOf, torahStories, storyPath, type StoriesIndex, type Story, type StoryLang } from '../src/core/stories';
 import { storyPlace } from '../src/core/storyLessons';
 import { aliyahItems, chumashSlug, hebrewGroups, textHebrew, textSlug, textTranslation } from '../src/core/readingNarration';
 import { READING_TEXTS } from '../src/core/readingTexts';
@@ -1553,8 +1553,10 @@ const storyFile = <T,>(lang: StoryLang, f: string) => JSON.parse(readFileSync(`p
 const storyAlts = JSON.parse(readFileSync('public/stories/art/alt.json', 'utf8')) as Record<string, Record<StoryLang, string>>;
 const STORY_OUT: [string, Page][] = STORY_LANGS.flatMap((lang) => {
   const t = (k: string) => esc(String(STORY_UI[lang][k]));
-  const all = allStories(storyFile<StoriesIndex>(lang, 'index'));
-  return all.map((m, i): [string, Page] => {
+  const index = storyFile<StoriesIndex>(lang, 'index');
+  return [...allStories(index), ...torahStories(index)].map((m): [string, Page] => {
+    const all = rowOf(index, m.n);
+    const i = all.indexOf(m);
     const x = storyFile<Story>(lang, String(m.n));
     const path = storyPath(m.n, lang);
     const url = `${SITE_URL}${path}`;
@@ -1976,7 +1978,7 @@ for (const lang of ['ru', 'en', 'de'] as const) {
 /* ───── «Слушать рассказ»: «Рассказы Танаха» на всех языках рассказов (src/core/storyNarration.ts) ───── */
 mkdirSync(`${DIST}/tts/uk`, { recursive: true });
 for (const lang of ['ru', 'de', 'en', 'uk'] as const)
-  for (let k = 1; k <= STORIES_TOTAL; k++) {
+  for (const k of STORY_NUMBERS) {
     const s = JSON.parse(readFileSync(`public/stories/${lang === 'ru' ? '' : `${lang}/`}${k}.json`, 'utf8')) as Story;
     const n = await storyNarration(s, lang);
     writeFileSync(`${DIST}/tts/${lang}/${storySlug(k)}.json`, JSON.stringify(n));

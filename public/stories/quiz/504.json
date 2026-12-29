@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Зачем фараон рано утром тайком ходил к реке Нил?",
+   "en": "Why did Pharaoh secretly go down to the Nile early in the morning?",
+   "de": "Warum ging der Pharao früh am Morgen heimlich zum Nil?",
+   "uk": "Навіщо фараон рано-вранці потай ходив до ріки Ніл?"
+  },
+  "o": [
+   {
+    "ru": "Он скрывал, что ему нужно в туалет, как всем людям",
+    "en": "He was hiding that he had to go to the bathroom, like everyone else",
+    "de": "Keiner sollte merken, dass er auf die Toilette muss wie alle Menschen",
+    "uk": "Він приховував, що йому треба до туалету, як усім людям"
+   },
+   {
+    "ru": "Он ловил рыбу себе на завтрак",
+    "en": "He was catching fish for his breakfast",
+    "de": "Er fing sich dort Fische zum Frühstück",
+    "uk": "Він ловив рибу собі на сніданок"
+   },
+   {
+    "ru": "Он прятал там золото",
+    "en": "He was hiding gold there",
+    "de": "Er hatte dort Gold versteckt",
+    "uk": "Він ховав там золото"
+   },
+   {
+    "ru": "Он учился там плавать, чтобы переплыть реку раньше всех",
+    "en": "He was learning to swim",
+    "de": "Er lernte dort schwimmen",
+    "uk": "Він учився плавати"
+   }
+  ],
+  "e": {
+   "ru": "Фараон уверял всех, что он бог, и поэтому прятался.",
+   "en": "Pharaoh assured everyone that he was a god, and so he kept it secret.",
+   "de": "Der Pharao behauptete vor allen, er sei ein G-tt, und darum versteckte er sich.",
+   "uk": "Фараон запевняв усіх, що він бог, і тому ховався."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Почему казни Египта начались с реки Нил?",
+   "en": "Why did the plagues of Egypt begin with the river Nile?",
+   "de": "Warum begannen die Plagen in Ägypten mit dem Nil?",
+   "uk": "Чому кари Єгипту почалися з ріки Ніл?"
+  },
+  "o": [
+   {
+    "ru": "Египтяне кланялись ей как богу",
+    "en": "The Egyptians bowed down to it as a god",
+    "de": "Die Ägypter beteten den Fluss an",
+    "uk": "Єгиптяни кланялися їй як богові"
+   },
+   {
+    "ru": "В ней утонул корабль фараона",
+    "en": "Pharaoh’s ship had sunk in it",
+    "de": "Ein Schiff des Pharaos war darin gesunken",
+    "uk": "У ній потонув корабель фараона з золотом"
+   },
+   {
+    "ru": "Она высохла сама",
+    "en": "It had dried up by itself",
+    "de": "Der Fluss war von selbst ausgetrocknet",
+    "uk": "Вона висохла сама"
+   },
+   {
+    "ru": "Моше жил у её истока",
+    "en": "Moshe lived where the river begins, far away",
+    "de": "Mosche wohnte an seiner Quelle",
+    "uk": "Моше жив біля її витоку"
+   }
+  ],
+  "e": {
+   "ru": "Сначала досталось тому, во что верили, а потом и самим египтянам.",
+   "en": "First came the turn of what they believed in, and then of the Egyptians themselves.",
+   "de": "Zuerst traf es das, woran die Ägypter glaubten, und danach sie selbst.",
+   "uk": "Спершу дісталося тому, у що вірили, а потім і самим єгиптянам."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Почему по воде Нила ударил посохом Аґарон, а не Моше?",
+   "en": "Why was it Aharon, and not Moshe, who struck the water of the Nile with the staff?",
+   "de": "Warum schlug Aharon mit dem Stab auf das Wasser des Nil und nicht Mosche?",
+   "uk": "Чому по воді Нілу вдарив посохом Агарон, а не Моше?"
+  },
+  "o": [
+   {
+    "ru": "Вода хранила Моше, когда он лежал в корзинке",
+    "en": "The water had protected Moshe when he lay in the basket",
+    "de": "Das Wasser hatte Mosche beschützt, als er im Körbchen lag",
+    "uk": "Вода оберігала Моше, коли він лежав у кошику"
+   },
+   {
+    "ru": "Моше не умел держать посох",
+    "en": "Moshe didn’t know how to hold the staff",
+    "de": "Mosche konnte nicht mit einem Stab umgehen",
+    "uk": "Моше не вмів тримати посох"
+   },
+   {
+    "ru": "Моше был в это время далеко, в земле Мидьян",
+    "en": "Moshe was in Midian at the time",
+    "de": "Mosche war zu dieser Zeit gerade in Midjan",
+    "uk": "Моше був тоді в Мідьяні"
+   },
+   {
+    "ru": "Аґарон жил ближе к реке",
+    "en": "Aharon lived closer to the river",
+    "de": "Aharon wohnte näher am Fluss",
+    "uk": "Агарон жив ближче до річки"
+   }
+  ],
+  "e": {
+   "ru": "Всевышний научил Моше быть благодарным даже воде.",
+   "en": "G-d taught Moshe to be grateful even to water.",
+   "de": "Der Allmächtige lehrte Mosche, sogar dem Wasser dankbar zu sein.",
+   "uk": "Всевишній навчив Моше бути вдячним навіть воді."
+  }
+ },
+ {
+  "p": 5,
+  "q": {
+   "ru": "Что было, когда египтянин и еврей пили из одной миски во время казни кровью?",
+   "en": "What happened when an Egyptian and a Jew drank from one bowl during the plague of blood?",
+   "de": "Was geschah bei der Plage des Blutes, wenn ein Ägypter und ein Jude aus einer Schüssel tranken?",
+   "uk": "Що було, коли єгиптянин і єврей пили з однієї миски під час кари кров’ю?"
+  },
+  "o": [
+   {
+    "ru": "Один пил воду, другой кровь",
+    "en": "One drank water, the other blood",
+    "de": "Der eine trank Wasser, der andere Blut",
+    "uk": "Один пив воду, другий — кров"
+   },
+   {
+    "ru": "Оба пили кровь",
+    "en": "They both drank blood",
+    "de": "Beide tranken Blut",
+    "uk": "Обидва пили кров"
+   },
+   {
+    "ru": "Миска раскалывалась",
+    "en": "The bowl cracked down the middle",
+    "de": "Die Schüssel zerbrach in lauter kleine Stücke",
+    "uk": "Миска розколювалася"
+   },
+   {
+    "ru": "Вода сразу исчезала",
+    "en": "The water vanished at once",
+    "de": "Das Wasser war sofort verschwunden",
+    "uk": "Вода одразу зникала"
+   }
+  ],
+  "e": {
+   "ru": "А вот за деньги вода и у египтянина оставалась водой.",
+   "en": "But if he paid for it, the water stayed water even for the Egyptian.",
+   "de": "Wenn der Ägypter aber Geld dafür bezahlte, blieb das Wasser auch bei ihm Wasser.",
+   "uk": "А от за гроші вода і в єгиптянина лишалася водою."
+  }
+ },
+ {
+  "p": 6,
+  "h": 1,
+  "q": {
+   "ru": "Что сделал фараон, когда волшебники тоже сумели превратить воду в кровь?",
+   "en": "What did Pharaoh do when his magicians also managed to turn water into blood?",
+   "de": "Was tat der Pharao, als auch seine Zauberer Wasser in Blut verwandelten?",
+   "uk": "Що зробив фараон, коли чаклуни теж зуміли перетворити воду на кров?"
+  },
+  "o": [
+   {
+    "ru": "Успокоился и пошёл домой",
+    "en": "He calmed down and went home",
+    "de": "Er beruhigte sich und ging nach Hause",
+    "uk": "Заспокоївся й пішов додому"
+   },
+   {
+    "ru": "Стал рыть колодец сам",
+    "en": "He started digging a well himself",
+    "de": "Er grub selbst einen Brunnen",
+    "uk": "Став сам копати криницю"
+   },
+   {
+    "ru": "Попросил у Моше прощения",
+    "en": "He asked Moshe to forgive him",
+    "de": "Er bat Mosche um Verzeihung",
+    "uk": "Попросив у Моше пробачення"
+   },
+   {
+    "ru": "Уехал из Египта",
+    "en": "He left Egypt",
+    "de": "Er verließ Ägypten",
+    "uk": "Поїхав з Єгипту"
+   }
+  ],
+  "e": {
+   "ru": "Он решил, что это обычное колдовство, и не принял случившееся всерьёз.",
+   "en": "He decided that it was ordinary magic and didn’t take what had happened seriously.",
+   "de": "Er hielt es für gewöhnliche Zauberei und nahm die Sache nicht ernst.",
+   "uk": "Він вирішив, що це звичайні чари, і не взяв того, що сталося, до серця."
+  }
+ }
+]

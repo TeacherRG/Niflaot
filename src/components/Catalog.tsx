@@ -1,5 +1,5 @@
 import { localToday } from '../core/tanakh';
-import { allStories, isRead, nextStory, storyArt, storyDay, storyOn, useStories, useStoriesDone } from '../core/stories';
+import { allStories, isRead, nextStory, storyArt, storyDay, storyOn, torahOn, useStories, useStoriesDone } from '../core/stories';
 import { Fragment, Suspense, lazy, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { isAdmin } from '../admin/github';
 import { useI18n } from '../i18n';
@@ -951,6 +951,29 @@ function StoryTile() {
   );
 }
 
+/** «Рассказы Торы» — the story of the day from the weekly portion (src/core/stories.ts); no story for this week — no tile. */
+function TorahStoryTile() {
+  const { t, locale } = useI18n();
+  const x = useStories(locale);
+  const [done] = useStoriesDone();
+  const s = x ? torahOn(x, localToday()) : undefined;
+  // while the list loads — the tile without a story: one that comes later would push the row aside
+  if (x !== undefined && !s) return null;
+  return (
+    <a className="k-tile t-gold" href={s ? `#/stories/${s.n}` : '#/stories'}>
+      {s ? <img className="k-cover" src={storyArt(s.n)} alt="" width={800} height={450} /> : <Cover he="תּוֹרָה" />}
+      <span className="k-tile-body">
+        <span className="k-tile-k">
+          {s && isRead(done, s.n) && '✓ '}
+          {t('stories.torahToday')}
+        </span>
+        <span className="k-tile-title">{s?.t ?? t('stories.torah')}</span>
+        <span className="k-tile-sub">{s && x?.books.find((b) => b.stories.includes(s))?.title}</span>
+      </span>
+    </a>
+  );
+}
+
 /**
  * The children's and families' home (the design «Нифлаот — новая главная»): warm, with pictures. On top — the week's
  * portion and one big card: the lesson to start or continue, a real «▶ Начать» button and the path of its riddles up to
@@ -1036,6 +1059,7 @@ function KidsHome() {
         <section className="k-sec" aria-labelledby="k-more">
           <h2 id="k-more">{t('stories.more')}</h2>
           <div className="k-tiles">
+            <TorahStoryTile />
             <StoryTile />
             {others.map((l) => (
               <LessonTile key={l.slug} lesson={l} />

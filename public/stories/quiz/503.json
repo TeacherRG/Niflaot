@@ -1,0 +1,209 @@
+[
+ {
+  "p": 2,
+  "q": {
+   "ru": "Где фараон искал имя Всевышнего, когда Моше и Аґарон пришли к нему впервые?",
+   "en": "Where did Pharaoh look for G-d’s name when Moshe and Aharon first came to him?",
+   "de": "Wo suchte der Pharao den Namen des Ewigen, als Mosche und Aharon zum ersten Mal zu ihm kamen?",
+   "uk": "Де фараон шукав ім’я Всевишнього, коли Моше й Агарон прийшли до нього вперше?"
+  },
+  "o": [
+   {
+    "ru": "В книге со списком всех богов",
+    "en": "In a book that listed all the gods",
+    "de": "In einem Buch mit einer Liste aller Götzen",
+    "uk": "У книзі зі списком усіх богів"
+   },
+   {
+    "ru": "На стене своей пирамиды",
+    "en": "On the wall of his own great pyramid",
+    "de": "An der Wand seiner Pyramide",
+    "uk": "На стіні своєї піраміди"
+   },
+   {
+    "ru": "У звездочётов на крыше",
+    "en": "Among the stargazers on the roof",
+    "de": "Bei den Sterndeutern auf dem Dach",
+    "uk": "У звіздарів, які сиділи на даху палацу"
+   },
+   {
+    "ru": "В письме, которое прислал ему другой царь",
+    "en": "In a letter from another king",
+    "de": "In einem Brief von einem anderen König",
+    "uk": "У листі від іншого царя"
+   }
+  ],
+  "e": {
+   "ru": "В списке были только идолы, поэтому живого Б-га он там и не нашёл.",
+   "en": "There were only idols on the list, so he couldn’t find the living G-d there.",
+   "de": "Auf der Liste standen nur Götzen, darum fand er den lebendigen G-tt dort nicht.",
+   "uk": "У списку були тільки ідоли, тому живого Б-га він там і не знайшов."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Что сделал фараон, когда посох Аґарона превратился в змея?",
+   "en": "What did Pharaoh do when Aharon’s staff turned into a serpent?",
+   "de": "Was tat der Pharao, als der Stab von Aharon zu einer Schlange wurde?",
+   "uk": "Що зробив фараон, коли посох Агарона перетворився на змія?"
+  },
+  "o": [
+   {
+    "ru": "Рассмеялся и закудахтал, как курица",
+    "en": "He laughed and clucked like a hen",
+    "de": "Er lachte und gackerte wie ein Huhn",
+    "uk": "Зареготав і закудкудакав, мов курка"
+   },
+   {
+    "ru": "Упал в обморок",
+    "en": "He fainted",
+    "de": "Er fiel in Ohnmacht",
+    "uk": "Знепритомнів"
+   },
+   {
+    "ru": "Велел закрыть все ворота",
+    "en": "He ordered all the palace gates to be shut",
+    "de": "Er ließ alle Tore schließen",
+    "uk": "Звелів вартовим зачинити всі брами палацу"
+   },
+   {
+    "ru": "Сразу отпустил народ",
+    "en": "He let the people go at once",
+    "de": "Er ließ das Volk sofort ziehen",
+    "uk": "Одразу відпустив народ"
+   }
+  ],
+  "e": {
+   "ru": "Он решил, что это обычное колдовство: в Египте такое умели даже дети.",
+   "en": "He thought it was ordinary magic: in Egypt even children could do that.",
+   "de": "Er hielt es für gewöhnliche Zauberei: In Ägypten konnten das sogar Kinder.",
+   "uk": "Він вирішив, що це звичайні чари: у Єгипті таке вміли навіть діти."
+  }
+ },
+ {
+  "p": 4,
+  "h": 1,
+  "q": {
+   "ru": "Почему змей Аґарона снова стал посохом, прежде чем проглотил остальные посохи?",
+   "en": "Why did Aharon’s serpent turn back into a staff before it swallowed the other staffs?",
+   "de": "Warum wurde Aharons Schlange wieder zum Stab, bevor sie die anderen Stäbe verschluckte?",
+   "uk": "Чому змій Агарона знову став посохом, перш ніж проковтнути інші посохи?"
+  },
+  "o": [
+   {
+    "ru": "Змея глотает змею и без чуда, а палка нет",
+    "en": "A snake can eat snakes without any miracle, but a stick can’t",
+    "de": "Schlangen fressen Schlangen auch ohne Wunder, ein Stock aber nicht",
+    "uk": "Змія ковтає змію і без дива, а палиця — ні"
+   },
+   {
+    "ru": "Змей испугался фараона",
+    "en": "The serpent was afraid of Pharaoh",
+    "de": "Die Schlange bekam Angst vor dem Pharao",
+    "uk": "Змій злякався фараона"
+   },
+   {
+    "ru": "Так попросили волшебники",
+    "en": "The magicians asked for it",
+    "de": "Die Zauberer hatten darum gebeten",
+    "uk": "Так попросили чаклуни"
+   },
+   {
+    "ru": "Аґарон устал держать его в руках у всех на виду",
+    "en": "Aharon was tired of holding it",
+    "de": "Aharon wurde müde vom Festhalten",
+    "uk": "Агарон стомився його тримати"
+   }
+  ],
+  "e": {
+   "ru": "Чтобы никто не сказал: подумаешь, змеи всегда так делают.",
+   "en": "So that no one could say: big deal, snakes always do that.",
+   "de": "Keiner sollte sagen können: Na und, das machen Schlangen doch immer.",
+   "uk": "Щоб ніхто не сказав: велике діло, змії завжди так роблять."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Что стало с посохом Аґарона, когда он проглотил все посохи волшебников?",
+   "en": "What happened to Aharon’s staff after it swallowed all the magicians’ staffs?",
+   "de": "Was geschah mit Aharons Stab, als er alle Stäbe der Zauberer verschluckt hatte?",
+   "uk": "Що сталося з посохом Агарона, коли він проковтнув усі посохи чаклунів?"
+  },
+  "o": [
+   {
+    "ru": "Он остался таким же, каким был",
+    "en": "It stayed just as it was",
+    "de": "Er blieb genau so, wie er war",
+    "uk": "Він лишився таким самим, яким був"
+   },
+   {
+    "ru": "Он стал толстым и тяжёлым, как бревно",
+    "en": "It became as thick as a log",
+    "de": "Er wurde dick wie ein Baumstamm",
+    "uk": "Він став товстим, як колода"
+   },
+   {
+    "ru": "Он стал золотым",
+    "en": "It turned to gold",
+    "de": "Er wurde zu Gold",
+    "uk": "Він став золотим"
+   },
+   {
+    "ru": "Он сломался пополам",
+    "en": "It broke in two",
+    "de": "Er brach in der Mitte durch",
+    "uk": "Він зламався навпіл"
+   }
+  ],
+  "e": {
+   "ru": "Палок было больше десяти вязанок, а посох даже не потолстел.",
+   "en": "There were more than ten bundles of sticks, and the staff didn’t even get fat.",
+   "de": "Es waren mehr als zehn Bündel Stöcke, und der Stab wurde nicht einmal dicker.",
+   "uk": "Палиць було понад десять в’язанок, а посох навіть не погладшав."
+  }
+ },
+ {
+  "p": 5,
+  "h": 1,
+  "q": {
+   "ru": "Как вёл себя фараон, когда Моше выходил из дворца и когда входил снова?",
+   "en": "How did Pharaoh behave when Moshe left the palace, and when he came back in?",
+   "de": "Wie benahm sich der Pharao, wenn Mosche den Palast verließ und wenn er wieder hereinkam?",
+   "uk": "Як поводився фараон, коли Моше виходив із палацу і коли заходив знову?"
+  },
+  "o": [
+   {
+    "ru": "За спиной грозил, а при нём молчал",
+    "en": "Behind his back he made threats, but to his face he was silent",
+    "de": "Hinter seinem Rücken drohte er, vor ihm schwieg er",
+    "uk": "За спиною погрожував, а при ньому мовчав"
+   },
+   {
+    "ru": "За спиной хвалил, а при нём ругал",
+    "en": "Behind his back he praised him, but to his face he scolded him",
+    "de": "Hinter seinem Rücken lobte er ihn, vor ihm schimpfte er",
+    "uk": "За спиною хвалив, а при ньому лаяв"
+   },
+   {
+    "ru": "Каждый раз угощал его обедом",
+    "en": "He treated him to dinner each time",
+    "de": "Er lud ihn jedes Mal zum Essen ein",
+    "uk": "Щоразу частував його обідом"
+   },
+   {
+    "ru": "Каждый раз прятался под троном",
+    "en": "He hid under the throne each time",
+    "de": "Er versteckte sich jedes Mal unter dem Thron",
+    "uk": "Щоразу ховався під троном"
+   }
+  ],
+  "e": {
+   "ru": "При Моше, говорит мидраш, фараон сам становился как палка.",
+   "en": "When Moshe was there, says the Midrash, Pharaoh himself became like a stick.",
+   "de": "Vor Mosche, sagt der Midrasch, wurde der Pharao selbst wie ein Stock.",
+   "uk": "При Моше, каже мідраш, фараон сам ставав мов палиця."
+  }
+ }
+]
