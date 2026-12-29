@@ -14,7 +14,7 @@
  * public/maamarim/<maamar>/slides/<NN>/slides.json; its file names the lines of the page itself — "label" (the large «Глава №1»),
  * "sub" (beside it), "running" (top right), "footer" (bottom left), "year".
  *
- * What a page must be — the owner's prompt, docs/SLIDES-PROMPT.md: the Tanya — an infographic, 250–330 words a page
+ * What a page must be — the owner's prompt, docs/SLIDES-PROMPT.md: the Tanya — an infographic, 200–260 words a page
  * around one large scheme (29.12.2026); a maamar — a book-encyclopedia (24.12.2026).
  *
  * Fonts (once, not in package.json): npm i --no-save @fontsource/pt-serif @fontsource/pt-sans-narrow
