@@ -276,11 +276,30 @@ function render(p: Page): string {
   const lang = p.lang ?? 'ru';
   if (!hasBreadcrumbs && p.url !== homeUrl(lang))
     graph.push(crumbs(lang, p.title.replace(/ · (Нифлаот|Niflaot)$/, ''), p.url));
+  // «listen to this page» / reading mode: the page is a text in this language, and these parts are the text to read
+  // (schema.org SpeakableSpecification; the same selectors — src/core/pageMeta.ts)
+  const speakable = { '@type': 'SpeakableSpecification', cssSelector: ['article h1', 'article h2', 'article p'] };
+  const webPage = graph.find(
+    (entity) => !!entity && typeof entity === 'object' && ['WebPage', 'CollectionPage', 'Article'].includes(String((entity as Record<string, unknown>)['@type'])),
+  ) as Record<string, unknown> | undefined;
+  if (webPage) webPage.speakable ??= speakable;
+  else
+    graph.push({
+      '@type': 'WebPage',
+      '@id': `${p.url}#page`,
+      url: p.url,
+      name: p.title,
+      description: snippet(p.description),
+      inLanguage: lang,
+      isAccessibleForFree: true,
+      speakable,
+    });
   const ld = JSON.stringify({ '@context': data['@context'] ?? 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
   html = html.replace(
     '<meta charset="utf-8" />',
     `<meta charset="utf-8" />\n    <meta http-equiv="Content-Security-Policy" content="${CSP}" />${VERIFY}`,
   );
+  html = html.replace('<meta http-equiv="content-language" content="ru" />', `<meta http-equiv="content-language" content="${lang}" />`);
   // replacer functions: the texts may contain `$`
   html = html.replace('</head>', () => `  <script type="application/ld+json">${ld}</script>\n  </head>`);
   // Hebrew: lang="he" translate="no" — for the browser's translation, reading mode and «read aloud»
@@ -288,6 +307,8 @@ function render(p: Page): string {
   html = html.replace('<div id="root"></div>', () => `<div id="root"><div class="static">${body}</div></div>`);
   if (p.root !== './') html = html.replace(/(src|href)="\.\/assets\//g, `$1="${p.root}assets/`).replace('src="./look.js"', `src="${p.root}look.js"`);
   if (!html.includes(body)) throw new Error('index.html: no <div id="root"></div>');
+  // never switch off the browser's «listen to this page» (Chrome «Озвучить») or its reading mode
+  if (/nopagereadaloud/i.test(html)) throw new Error(`${p.url}: <meta name="google" content="nopagereadaloud"> turns off «listen to this page»`);
   return html;
 }
 
