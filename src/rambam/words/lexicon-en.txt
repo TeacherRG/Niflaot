@@ -1716,3 +1716,126 @@
 לשום|to evaluate
 חמש|a fifth (chomesh)
 גָבָה|to collect (a debt)
+נפנה|to turn aside, be free (for a matter)
+חפש|to search
+צבור|community, public
+בקי|expert
+הזקיק|to require, to oblige
+עלוי|raising of a price, higher bid
+נרקב|to rot
+אבד|to lose, to destroy
+הוריד|to lower, to bring down
+פרסם|to publicize
+הנהיג|to conduct, to lead
+חסידות|piety
+שטות|foolishness
+רחם|to have mercy
+בלה|to wear out, to destroy
+פזר|to distribute, to scatter
+חס|to spare, to have concern
+מסה|measure, means
+נכש|to weed
+עציץ|flowerpot
+עקרין|roots; medicinal roots
+הרכיב|to graft
+יחור|branch, shoot
+הרכבה|grafting
+זרעון|garden seed, sown plant
+שיפון|rye (shifon)
+אפונים|peas
+ארז|rice
+שמשום|sesame
+פרג|poppy
+ספיר|sapir (a kind of bean)
+לפת|turnip
+פשתן|flax
+כסבר|coriander
+מרור|maror, bitter herbs
+התערב|to become mixed
+מראית|appearance
+חשד|suspicion
+אסטיס|woad (a dye plant)
+תלתן|fenugreek
+זרוע|sown
+ל|to, for (a preposition)
+סדן|stump
+מגלה|revealed
+השרשה|taking root
+הפך|to turn over
+מחרשה|plow
+קרסם|to nibble away
+חמשה|five
+התקין|to ordain
+אפיל|late (of crops)
+הנץ|to bud
+חזרת|lettuce
+עלש|endive
+כרש|leek
+רמוצה|remutzah (a kind of squash)
+זונין|darnel
+פרקדן|purkedan (a legume)
+טפח|chickling (a legume)
+שעועית|kidney bean
+קשות|kishut (a kind of cucumber)
+מלפפון|cucumber
+תרובתור|terovtor (a kind of cabbage)
+לעון|sorrel (le'unim)
+נפוס|nafus (a kind of radish)
+לפסן|lafsan (wild mustard)
+חזרד|crabapple (chizrad)
+אפרסק|peach
+שזף|plum (shezaf)
+רימין|jujube fruit (rimin)
+אגס|pear
+קרוסטמלין|krustumelin (a small pear)
+עזרד|hawthorn (uzrad)
+גון|shade
+חָשַׁשׁ|to be concerned
+נזרע|to be sown
+ערבוביא|jumble
+הרחקה|distancing
+מרבע|square
+שורה|row
+גפה|stone fence
+חריץ|ditch
+מסך|overhanging
+השחתה|destruction
+נִרְאֶה|to be seen, to appear
+נבדל|to be separated
+משר|long row of crops
+הצר|to narrow
+קרחת|bald spot, bare plot
+חרבה|ruin
+מְעֹרָב|mixed
+הטה|to lean, to bend
+נטיה|leaning
+יניקה|drawing nurture (from the earth)
+מַפֹלֶת|throw; fall
+קנבוס|hemp
+לוף|luf (a plant with a bulb)
+עדר|to hoe
+קדש|to become sacred; to become forbidden
+כירים|range, stove
+סכך|to cover, to shade
+נתיאש|to despair
+פארה|branch
+סלק|to remove
+יָבַשׁ|to dry
+אביב|ripening grain
+נפץ|to crush
+עֲרָב|Arabia
+קיסוס|ivy
+שושנה|lily
+קנרס|artichoke
+צלף|caper bush
+מצמצם|exact
+שרש|to uproot
+הבריך|to extend a vine in the ground
+סילון|pipe
+הדלה|to drape a vine
+אפיפיר|trellis
+עריס|vine trellis
+דלית|raised vine
+משקלת|plumb line
+גמי|reed-grass, cord
+אִרוס|irus (a plant)
