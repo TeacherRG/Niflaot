@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Почему Моше, предупредив о саранче, сразу вышел от фараона?",
+   "en": "Why did Moshe walk out right after warning Pharaoh about the locusts?",
+   "de": "Warum ging Mosche sofort vom Pharao weg, nachdem er vor den Heuschrecken gewarnt hatte?",
+   "uk": "Чому Моше, попередивши про сарану, відразу вийшов від фараона?"
+  },
+  "o": [
+   {
+    "ru": "Чтобы царские слуги могли посоветоваться",
+    "en": "So that the king’s servants could talk it over",
+    "de": "Damit die Diener sich beraten konnten",
+    "uk": "Щоб царські слуги могли порадитися"
+   },
+   {
+    "ru": "Чтобы первым увидеть, как прилетит саранча",
+    "en": "So that he would be the first to see the locusts fly in",
+    "de": "Damit er die Heuschrecken als Erster sah",
+    "uk": "Щоб першим побачити, як прилетить сарана"
+   },
+   {
+    "ru": "Потому что его прогнала стража",
+    "en": "Because the guards chased him away",
+    "de": "Weil ihn die Wache hinauswarf",
+    "uk": "Бо його прогнала варта"
+   },
+   {
+    "ru": "Потому что уже пора было идти поднимать посох",
+    "en": "Because it was already time to raise his staff",
+    "de": "Weil es schon Zeit war, den Stab zu heben",
+    "uk": "Бо вже час було йти здіймати посох"
+   }
+  ],
+  "e": {
+   "ru": "Он заметил, что слуги переглядываются и начинают верить, и дал им подумать без него.",
+   "en": "He noticed the servants glancing at one another and starting to believe, and he let them think without him.",
+   "de": "Er merkte, dass die Diener einander anschauten und zu glauben anfingen. Er ließ sie ohne ihn nachdenken.",
+   "uk": "Він помітив, що слуги перезираються й починають вірити, і дав їм подумати без нього."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Что ответил Моше фараону, когда тот спросил: «Кто пойдёт?»",
+   "en": "What did Moshe answer when Pharaoh asked, “Who is going?”",
+   "de": "Was antwortete Mosche, als der Pharao fragte: „Wer geht mit?“",
+   "uk": "Що відповів Моше фараонові, коли той спитав: «Хто піде?»"
+  },
+  "o": [
+   {
+    "ru": "Пойдут все, от детей до стариков",
+    "en": "Everyone, young and old",
+    "de": "Alle, von den Kindern bis zu den Alten",
+    "uk": "Підуть усі, від дітей до старих"
+   },
+   {
+    "ru": "Пойдут только взрослые мужчины",
+    "en": "Only the grown-up men",
+    "de": "Nur die erwachsenen Männer",
+    "uk": "Підуть тільки дорослі чоловіки"
+   },
+   {
+    "ru": "Пойдут старейшины и левиты",
+    "en": "Only the elders and the Levites",
+    "de": "Die Ältesten und die Leviten, sonst niemand",
+    "uk": "Підуть старійшини й левіти"
+   },
+   {
+    "ru": "Пойдёт только он сам с братом",
+    "en": "Only he himself and his brother",
+    "de": "Nur er selbst und sein Bruder",
+    "uk": "Піде тільки він сам із братом"
+   }
+  ],
+  "e": {
+   "ru": "Моше сказал: «С молодыми и старыми пойдём, с сыновьями и дочерьми». Без детей праздник не праздник.",
+   "en": "Moshe said, “We will go with our young and our old, with our sons and our daughters.” Without children, a holiday isn’t a holiday.",
+   "de": "Mosche sagte: „Mit unseren Jungen und unseren Alten gehen wir, mit Söhnen und Töchtern.“ Ohne Kinder ist ein Fest kein Fest.",
+   "uk": "Моше сказав: «З молодими й старими підемо, із синами й доньками». Без дітей свято не свято."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Почему о саранче было сказано, что она придёт не сразу, а завтра?",
+   "en": "Why was Pharaoh told that the locusts would come tomorrow and not right away?",
+   "de": "Warum hieß es, dass die Heuschrecken nicht sofort kommen, sondern erst morgen?",
+   "uk": "Чому про сарану було сказано, що вона прийде не відразу, а завтра?"
+  },
+  "o": [
+   {
+    "ru": "Чтобы у людей был день одуматься",
+    "en": "To give people a day to think again",
+    "de": "Damit die Menschen nachdenken konnten",
+    "uk": "Щоб люди мали день схаменутися"
+   },
+   {
+    "ru": "Чтобы успеть спрятать урожай",
+    "en": "To give them time to hide the harvest",
+    "de": "Damit die Ägypter die Ernte noch verstecken konnten",
+    "uk": "Щоб устигнути сховати врожай"
+   },
+   {
+    "ru": "Потому что ветру нужно было три дня пути",
+    "en": "Because the wind needed three days to get there",
+    "de": "Weil der Wind drei Tage unterwegs war",
+    "uk": "Бо вітрові треба було три дні дороги"
+   },
+   {
+    "ru": "Потому что назавтра был праздник",
+    "en": "Because the next day was a holiday",
+    "de": "Weil am nächsten Tag ein Fest war",
+    "uk": "Бо назавтра було свято"
+   }
+  ],
+  "e": {
+   "ru": "Так объясняет мидраш: им оставили время передумать.",
+   "en": "That is how the Midrash explains it: they were left time to change their minds.",
+   "de": "So erklärt es der Midrasch: Man ließ ihnen Zeit, es sich anders zu überlegen.",
+   "uk": "Так пояснює мідраш: їм лишили час передумати."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "За что фараон отдельно просил прощения у Моше и Аґарона?",
+   "en": "After the locusts came, what did Pharaoh do wrong to Moshe and Aharon that he had to admit?",
+   "de": "Wofür entschuldigte sich der Pharao extra bei Mosche und Aharon?",
+   "uk": "За що фараон окремо просив пробачення в Моше й Агарона?"
+  },
+  "o": [
+   {
+    "ru": "За то, что выгнал их и хотел проклясть",
+    "en": "He had thrown them out and wanted to curse them",
+    "de": "Er hatte sie weggejagt und wollte sie verfluchen",
+    "uk": "За те, що вигнав їх і хотів проклясти"
+   },
+   {
+    "ru": "За то, что не дал им соломы",
+    "en": "He had refused to give them straw",
+    "de": "Er hatte ihnen kein Stroh gegeben",
+    "uk": "За те, що не дав їм соломи"
+   },
+   {
+    "ru": "За то, что назвал их посох игрушкой и сломал",
+    "en": "He had called their staff a toy and broken it",
+    "de": "Er hatte ihren Stab ein Spielzeug genannt und zerbrochen",
+    "uk": "За те, що назвав їхній посох іграшкою і зламав"
+   },
+   {
+    "ru": "За то, что не накормил их в дороге",
+    "en": "He had given them no food for the road",
+    "de": "Er hatte ihnen nichts zu essen mitgegeben",
+    "uk": "За те, що не нагодував їх у дорозі"
+   }
+  ],
+  "e": {
+   "ru": "Перед Всевышним он был виноват в одном, а перед двумя братьями ещё и в другом.",
+   "en": "He had wronged the Almighty in one way and the two brothers in another.",
+   "de": "Vor dem Allmächtigen war er für das eine schuldig, bei den beiden Brüdern noch für etwas anderes.",
+   "uk": "Перед Всевишнім він був винен в одному, а перед двома братами ще й в іншому."
+  }
+ },
+ {
+  "p": 5,
+  "h": 1,
+  "q": {
+   "ru": "Что случилось с саранчой, которую египтяне засолили в бочках?",
+   "en": "What happened to the locusts that the Egyptians had salted in barrels?",
+   "de": "Was geschah mit den Heuschrecken, die die Ägypter in Fässern eingesalzen hatten?",
+   "uk": "Що сталося із сараною, яку єгиптяни засолили в діжках?"
+  },
+  "o": [
+   {
+    "ru": "Она улетела вместе с остальной",
+    "en": "They flew away with the rest",
+    "de": "Sie flogen mit den anderen weg",
+    "uk": "Вона полетіла разом з усією іншою"
+   },
+   {
+    "ru": "Она превратилась в песок и засыпала дома",
+    "en": "They turned to sand and buried the houses",
+    "de": "Sie wurden zu Sand und schütteten die Häuser zu",
+    "uk": "Вона обернулася на пісок і засипала домівки"
+   },
+   {
+    "ru": "Её съели царские слуги",
+    "en": "The king’s servants ate them",
+    "de": "Die Diener des Königs aßen sie auf",
+    "uk": "Її з’їли царські слуги"
+   },
+   {
+    "ru": "Её хватило до следующей весны",
+    "en": "They lasted until the next spring",
+    "de": "Sie reichten bis zum nächsten Frühling",
+    "uk": "Її вистачило до наступної весни"
+   }
+  ],
+  "e": {
+   "ru": "Рабби Йоханан рассказывает: ветер унёс даже ту, что уже лежала в горшках и бочках.",
+   "en": "Rabbi Yochanan tells us that the wind carried off even the ones already lying in pots and barrels.",
+   "de": "Rabbi Jochanan erzählt: Der Wind trug sogar die fort, die schon in Töpfen und Fässern lagen.",
+   "uk": "Рабі Йоханан розповідає: вітер поніс навіть ту, що вже лежала в горщиках і діжках."
+  }
+ }
+]

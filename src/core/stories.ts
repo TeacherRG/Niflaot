@@ -26,7 +26,7 @@ export const STORIES_START = '2026-12-29';
 export const STORIES_TOTAL = 153;
 /** «Рассказы Торы»: первый номер и сколько их */
 export const TORAH_FIRST = 501;
-export const TORAH_TOTAL = 7;
+export const TORAH_TOTAL = 13;
 export const isTorahStory = (n: number) => n >= TORAH_FIRST;
 /** все номера рассказов */
 export const STORY_NUMBERS = [...Array.from({ length: STORIES_TOTAL }, (_, i) => i + 1), ...Array.from({ length: TORAH_TOTAL }, (_, i) => TORAH_FIRST + i)];

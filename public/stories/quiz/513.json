@@ -1,0 +1,209 @@
+[
+ {
+  "p": 2,
+  "q": {
+   "ru": "Почему народ нёс тесто и остатки мацы на плечах, хотя животных было много?",
+   "en": "When the people left Egypt, why did they carry the dough and the leftover matzah on their shoulders if they had so many animals?",
+   "de": "Warum trug das Volk den Teig und die übrige Mazza auf den Schultern, obwohl es viele Tiere gab?",
+   "uk": "Чому народ ніс тісто й залишки маци на плечах, хоча тварин було багато?"
+  },
+  "o": [
+   {
+    "ru": "Они любили заповедь и хотели нести её сами",
+    "en": "They loved the commandment and wanted to carry it themselves",
+    "de": "Sie liebten das Gebot und wollten es selbst tragen",
+    "uk": "Вони любили заповідь і хотіли нести її самі"
+   },
+   {
+    "ru": "Ослики отказались идти",
+    "en": "The donkeys refused to walk",
+    "de": "Die Esel wollten nicht laufen",
+    "uk": "Ослики вперлися й відмовилися йти далі разом з усіма"
+   },
+   {
+    "ru": "Тесто было слишком тяжёлым даже для осликов",
+    "en": "The dough was too heavy, even for the donkeys",
+    "de": "Der Teig war sogar für die stärksten Esel viel zu schwer",
+    "uk": "Тісто було надто важке навіть для осликів"
+   },
+   {
+    "ru": "Фараон забрал всех животных",
+    "en": "Pharaoh had taken away all their animals",
+    "de": "Der Pharao hatte alle Tiere behalten",
+    "uk": "Фараон забрав усіх тварин"
+   }
+  ],
+  "e": {
+   "ru": "Раши говорит: этим они показали, как дорога им заповедь.",
+   "en": "Rashi says: this showed how dear the commandment was to them.",
+   "de": "Raschi sagt: So zeigten sie, wie lieb ihnen das Gebot war.",
+   "uk": "Раші каже: так вони показали, яка дорога їм заповідь."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Чему учит то, что слова «мацот» и «мицвот» пишутся одинаково?",
+   "en": "In Hebrew, “matzot” and “mitzvot” are written with the same letters. What does that teach us?",
+   "de": "Was lernen wir daraus, dass man „Mazzot“ und „Mizwot“ mit denselben Buchstaben schreibt?",
+   "uk": "Чого вчить те, що слова «мацот» і «міцвот» пишуться однаково?"
+  },
+  "o": [
+   {
+    "ru": "С добрым делом нельзя медлить",
+    "en": "Don’t be slow to do a good deed",
+    "de": "Bei einer guten Tat soll man nicht trödeln",
+    "uk": "З доброю справою не можна зволікати"
+   },
+   {
+    "ru": "Каждую заповедь надо записывать на маце",
+    "en": "Every commandment should be written on matzah",
+    "de": "Man soll jedes Gebot auf eine Mazza schreiben",
+    "uk": "Кожну заповідь треба записувати на маці"
+   },
+   {
+    "ru": "Заповеди соблюдают только весной",
+    "en": "The commandments are kept only in spring",
+    "de": "Die Gebote gelten nur im Frühling",
+    "uk": "Заповідей дотримуються тільки навесні"
+   },
+   {
+    "ru": "Мацу можно есть круглый год",
+    "en": "Matzah may be eaten all year round",
+    "de": "Mazza darf man das ganze Jahr essen",
+    "uk": "Мацу можна їсти цілий рік"
+   }
+  ],
+  "e": {
+   "ru": "Промедлишь, и тесто закиснет. Так и с заповедью: пришла к тебе, сделай сразу.",
+   "en": "If you wait too long, the dough turns sour. It’s the same with a commandment: when it comes to you, do it right away.",
+   "de": "Trödelst du, wird der Teig sauer. So ist es auch mit einem Gebot: Kommt es zu dir, dann tu es gleich.",
+   "uk": "Забаришся, і тісто закисне. Так і із заповіддю: прийшла до тебе — зроби відразу."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "На сколько дней хватило лепёшек, которые испекли по дороге из Египта?",
+   "en": "How many days did the flat cakes last that were baked on the way out of Egypt?",
+   "de": "Wie viele Tage reichten die Fladen, die man auf dem Weg aus Ägypten backte?",
+   "uk": "На скільки днів вистачило коржів, які спекли дорогою з Єгипту?"
+  },
+  "o": [
+   {
+    "ru": "На тридцать",
+    "en": "Thirty",
+    "de": "Dreißig",
+    "uk": "На тридцять"
+   },
+   {
+    "ru": "На три",
+    "en": "Three",
+    "de": "Drei",
+    "uk": "На три"
+   },
+   {
+    "ru": "На семь",
+    "en": "Seven",
+    "de": "Sieben",
+    "uk": "На сім"
+   },
+   {
+    "ru": "На сорок",
+    "en": "Forty",
+    "de": "Vierzig",
+    "uk": "На сорок"
+   }
+  ],
+  "e": {
+   "ru": "Их ели, пока с неба не стал падать ман.",
+   "en": "People ate them until manna began to fall from the sky.",
+   "de": "Man aß sie, bis das Manna vom Himmel fiel.",
+   "uk": "Їх їли, поки з неба не почав падати ман."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "За что первенец осла получил особую заповедь в Торе?",
+   "en": "Why does the Torah have a special commandment about the firstborn of a donkey?",
+   "de": "Warum bekam der Erstgeborene des Esels ein eigenes Gebot in der Tora?",
+   "uk": "За що первісток осла отримав особливу заповідь у Торі?"
+  },
+  "o": [
+   {
+    "ru": "Ослики помогали Израилю при выходе из Египта",
+    "en": "Donkeys helped Israel when they left Egypt",
+    "de": "Die Esel halfen Israel beim Auszug",
+    "uk": "Ослики допомагали Ізраїлю під час виходу з Єгипту"
+   },
+   {
+    "ru": "Осёл умнее всех других животных",
+    "en": "The donkey is smarter than any other animal",
+    "de": "Der Esel ist klüger als alle anderen Tiere",
+    "uk": "Осел розумніший і витриваліший за всіх інших тварин"
+   },
+   {
+    "ru": "На осле ездил сам фараон",
+    "en": "Pharaoh himself rode on a donkey",
+    "de": "Der Pharao selbst ritt auf einem Esel",
+    "uk": "На ослі їздив сам фараон"
+   },
+   {
+    "ru": "Осёл первым вошёл в море",
+    "en": "A donkey was the first to walk into the sea",
+    "de": "Der Esel ging als Erster ins Meer",
+    "uk": "Осел першим увійшов у море"
+   }
+  ],
+  "e": {
+   "ru": "Они несли серебро и золото, говорит Талмуд. Поэтому первенца осла выкупают, отдав за него ягнёнка.",
+   "en": "They carried silver and gold, says the Talmud. That is why a donkey’s firstborn is redeemed by giving a lamb in its place.",
+   "de": "Sie trugen das Silber und Gold, sagt der Talmud. Darum löst man den Erstgeborenen des Esels aus und gibt ein Lamm für ihn.",
+   "uk": "Вони несли срібло й золото, каже Талмуд. Тому первістка осла викуповують, віддавши за нього ягня."
+  }
+ },
+ {
+  "p": 6,
+  "h": 1,
+  "q": {
+   "ru": "О каком «завтра» говорит Тора: «когда спросит тебя сын твой завтра»?",
+   "en": "The Torah says, “When your child asks you tomorrow.” Which “tomorrow” does it mean?",
+   "de": "Welches „Morgen“ meint die Tora mit den Worten: „Wenn dich morgen dein Sohn fragt“?",
+   "uk": "Про яке «завтра» говорить Тора: «коли спитає тебе син твій завтра»?"
+  },
+  "o": [
+   {
+    "ru": "О том, что наступит через много лет",
+    "en": "The one many years later",
+    "de": "Eines, das erst nach vielen Jahren kommt",
+    "uk": "Про те, що настане через багато років"
+   },
+   {
+    "ru": "О следующем утре после выхода",
+    "en": "The morning after they left Egypt",
+    "de": "Den nächsten Morgen gleich nach dem Auszug",
+    "uk": "Про наступний ранок після виходу"
+   },
+   {
+    "ru": "О дне, когда пришли к морю",
+    "en": "The day they came to the sea",
+    "de": "Den Tag, an dem sie ans Meer kamen",
+    "uk": "Про день, коли прийшли до моря"
+   },
+   {
+    "ru": "О последнем дне Песаха",
+    "en": "The last day of Pesach",
+    "de": "Den letzten Tag von Pessach",
+    "uk": "Про останній день Песаху"
+   }
+  ],
+  "e": {
+   "ru": "Раши объясняет: бывает завтра, которое наступит утром, а бывает завтра через много лет.",
+   "en": "Rashi explains: there is a tomorrow that is close by, and there is a tomorrow a long time from now.",
+   "de": "Raschi erklärt: Es gibt ein Morgen, das gleich kommt, und ein Morgen nach langer Zeit.",
+   "uk": "Раші пояснює: буває завтра, яке зараз, а буває завтра через довгий час."
+  }
+ }
+]

@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "Почему Моше сказал «около полуночи», хотя знал точное время?",
+   "en": "Why did Moshe say “around midnight” if he knew the exact time?",
+   "de": "Warum sagte Mosche „ungefähr um Mitternacht“, obwohl er die genaue Zeit kannte?",
+   "uk": "Чому Моше сказав «близько півночі», хоча знав точний час?"
+  },
+  "o": [
+   {
+    "ru": "Чтобы мудрецы фараона, ошибившись, не назвали его обманщиком",
+    "en": "So that Pharaoh’s wise men wouldn’t call him a liar",
+    "de": "Damit ihn keiner Lügner nennt, der sich verrechnet",
+    "uk": "Щоб його не назвали ошуканцем"
+   },
+   {
+    "ru": "Чтобы фараон не успел спрятаться",
+    "en": "So that Pharaoh wouldn’t have time to run away and hide",
+    "de": "Damit der Pharao sich nicht rechtzeitig verstecken konnte",
+    "uk": "Щоб фараон не встиг сховатися"
+   },
+   {
+    "ru": "Он сам забыл, во сколько это будет",
+    "en": "He himself had forgotten what time it would be",
+    "de": "Er hatte selbst vergessen, wann es passiert",
+    "uk": "Він сам забув, о котрій годині це буде"
+   },
+   {
+    "ru": "В Египте полночь наступает позже, чем в других странах",
+    "en": "Midnight in Egypt comes later than in other countries",
+    "de": "In Ägypten ist Mitternacht später als in anderen Ländern",
+    "uk": "В Єгипті північ настає пізніше, ніж в інших країнах"
+   }
+  ],
+  "e": {
+   "ru": "Они могли посчитать время неверно и решить, что Моше обманул.",
+   "en": "They might have counted the time wrong and decided that Moshe had lied.",
+   "de": "Die Weisen des Pharaos konnten die Zeit falsch berechnen und dann denken, dass Mosche gelogen hat.",
+   "uk": "Вони могли неправильно порахувати час і вирішити, що Моше обдурив."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Кто заступился за Батью, дочь фараона?",
+   "en": "Who spoke up for Batya, Pharaoh’s daughter, on the night the firstborn died?",
+   "de": "Wer setzte sich für Batja ein, die Tochter des Pharaos?",
+   "uk": "Хто заступився за Батью, доньку фараона?"
+  },
+  "o": [
+   {
+    "ru": "Моше, которого она спасла младенцем",
+    "en": "Moshe, whom she had saved",
+    "de": "Mosche, den sie als Baby gerettet hatte",
+    "uk": "Моше, якого вона врятувала немовлям"
+   },
+   {
+    "ru": "Царские мудрецы",
+    "en": "The king’s wise men",
+    "de": "Die Weisen des Königs",
+    "uk": "Царські мудреці, які любили її з дитинства"
+   },
+   {
+    "ru": "Её старший брат",
+    "en": "Her older brother",
+    "de": "Ihr älterer Bruder",
+    "uk": "Її старший брат"
+   },
+   {
+    "ru": "Аґарон, который был её соседом",
+    "en": "Aharon, who was her neighbor in Egypt",
+    "de": "Aharon, der gleich neben ihr gewohnt hatte",
+    "uk": "Агарон, який був її сусідом"
+   }
+  ],
+  "e": {
+   "ru": "Когда-то она вытащила из реки корзинку, и через восемьдесят лет это добро спасло её.",
+   "en": "Long ago she had pulled a basket out of the river, and eighty years later that good deed saved her.",
+   "de": "Sie hatte einmal ein Körbchen aus dem Fluss gezogen, und achtzig Jahre später rettete diese gute Tat sie selbst.",
+   "uk": "Колись вона витягла з річки кошик, і через вісімдесят років це добро врятувало її."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Что делал фараон в ту ночь?",
+   "en": "What was Pharaoh doing on the night before Israel left Egypt?",
+   "de": "Was machte der Pharao in jener Nacht?",
+   "uk": "Що робив фараон тієї ночі, коли померли первістки?"
+  },
+  "o": [
+   {
+    "ru": "Сам ходил по городу и искал Моше",
+    "en": "Going around the city, looking for Moshe",
+    "de": "Er suchte Mosche selbst in der Stadt",
+    "uk": "Сам ходив містом і шукав Моше"
+   },
+   {
+    "ru": "Спал до позднего утра",
+    "en": "Sleeping late into the morning",
+    "de": "Er schlief bis in den späten Morgen",
+    "uk": "Спав до пізнього ранку"
+   },
+   {
+    "ru": "Готовил войско к войне",
+    "en": "Getting his army ready for war",
+    "de": "Er machte seine Soldaten für den Krieg bereit",
+    "uk": "Готував своє військо до великої війни"
+   },
+   {
+    "ru": "Прятался в своём дворце",
+    "en": "Hiding in his palace",
+    "de": "Er versteckte sich in seinem Palast",
+    "uk": "Ховався у своєму палаці"
+   }
+  ],
+  "e": {
+   "ru": "Недавно он кричал: «Не показывайся мне на глаза», а теперь сам искал Моше.",
+   "en": "Not long before, he had shouted, “Don’t let me see your face again,” and now he was looking for Moshe himself.",
+   "de": "Vor Kurzem hatte er geschrien: „Komm mir nicht mehr unter die Augen!“ Jetzt suchte er selbst nach Mosche.",
+   "uk": "Недавно він кричав: «Не показуйся мені на очі», а тепер сам шукав Моше."
+  }
+ },
+ {
+  "p": 5,
+  "q": {
+   "ru": "Почему Моше не ушёл из Египта сразу, ночью?",
+   "en": "When Pharaoh begged Israel to leave Egypt in the middle of the night, why didn’t Moshe go right away?",
+   "de": "Warum ging Mosche nicht sofort in der Nacht aus Ägypten weg?",
+   "uk": "Чому Моше не пішов з Єгипту відразу, вночі?"
+  },
+  "o": [
+   {
+    "ru": "Они не воры и выйдут днём, у всех на глазах",
+    "en": "They were not thieves and would leave by day",
+    "de": "Sie sind keine Diebe und gehen am hellen Tag",
+    "uk": "Вони не злодії і вийдуть удень, у всіх на очах"
+   },
+   {
+    "ru": "Он ждал, пока поднимется и испечётся хлеб",
+    "en": "He was waiting for the bread to rise and bake",
+    "de": "Er wartete, bis der Teig aufging und das Brot fertig war",
+    "uk": "Він чекав, поки зійде й спечеться хліб"
+   },
+   {
+    "ru": "Он боялся диких зверей",
+    "en": "He was afraid of wild animals",
+    "de": "Er hatte Angst vor wilden Tieren",
+    "uk": "Він боявся диких звірів"
+   },
+   {
+    "ru": "Он искал свой посох",
+    "en": "He was looking for his staff",
+    "de": "Er suchte seinen Stab",
+    "uk": "Він шукав свій посох"
+   }
+  ],
+  "e": {
+   "ru": "И Всевышний велел до утра не выходить за дверь.",
+   "en": "And the Almighty had told them not to go out of the door until morning.",
+   "de": "Und der Allmächtige hatte gesagt, dass bis zum Morgen keiner vor die Tür gehen soll.",
+   "uk": "І Всевишній звелів до ранку не виходити за двері."
+  }
+ },
+ {
+  "p": 6,
+  "h": 1,
+  "q": {
+   "ru": "Какую награду получили собаки за то, что молчали в ночь выхода из Египта?",
+   "en": "What reward did the dogs get for keeping quiet on the night of leaving Egypt?",
+   "de": "Welchen Lohn bekamen die Hunde dafür, dass sie in der Nacht des Auszugs schwiegen?",
+   "uk": "Яку нагороду дістали собаки за те, що мовчали в ніч виходу з Єгипту?"
+  },
+  "o": [
+   {
+    "ru": "Им велено отдавать мясо, которое евреям нельзя",
+    "en": "They are given meat that Jews may not eat",
+    "de": "Sie bekommen Fleisch, das Juden nicht essen dürfen",
+    "uk": "Їм віддають м’ясо, якого євреям не можна"
+   },
+   {
+    "ru": "Их всех взяли с собой в пустыню и кормили маном",
+    "en": "They were all taken along into the desert",
+    "de": "Man nahm sie alle mit auf den langen Weg durch die Wüste",
+    "uk": "Їх усіх узяли із собою в пустелю й добре годували"
+   },
+   {
+    "ru": "Им разрешили жить во дворце",
+    "en": "They were allowed to live in the palace",
+    "de": "Sie durften im Palast wohnen",
+    "uk": "Їм дозволили жити в палаці"
+   },
+   {
+    "ru": "С тех пор им нельзя лаять по ночам",
+    "en": "Since then they may not bark at night",
+    "de": "Seitdem dürfen sie nachts nicht bellen",
+    "uk": "Відтоді їм не можна гавкати ночами"
+   }
+  ],
+  "e": {
+   "ru": "Тора говорит: «Бросьте псу». Всевышний не оставляет без награды ни одно создание.",
+   "en": "The Torah says, “Throw it to the dog.” The Almighty doesn’t leave any creature without its reward.",
+   "de": "Die Tora sagt: „Werft es dem Hund hin.“ Der Allmächtige lässt kein Geschöpf ohne Lohn.",
+   "uk": "Тора каже: «Киньте псові». Всевишній не лишає без нагороди жодного створіння."
+  }
+ }
+]
