@@ -362,6 +362,8 @@ const de: Messages = {
   'tanya.notReady': "Der Abschnitt dieses Tages wurde nicht gefunden.",
   'tanya.pdf': "Folien der Lektion herunterladen — PDF",
   'tanya.slides': "Erklärung des Abschnitts",
+  'tanya.listen': "Folien anhören (auf Russisch)",
+  'tanya.listened': "Du hast alle Folien gehört.",
   'tanya.para': "Absatz",
   'tanya.paraN': "Absatz {n}: seine Folie",
   'tanya.credit': "Text — Tanja, Ausgabe Kehot (© Kehot Publication Society, CC BY-NC, über Sefaria); die Einteilung in Tage folgt dieser Ausgabe. Wortübersetzungen — vom Projekt (Analyse der Tanach-Wörter: Open Scriptures, CC BY 4.0). Folien — Projekt Niflaot, gemeinfrei (CC0); Zitate des Kehot-Textes darauf bleiben unter der Lizenz von Kehot.",

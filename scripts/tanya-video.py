@@ -1,0 +1,265 @@
+#!/usr/bin/env python3
+"""«Тания — урок в день»: короткое видео из слайдов урока (владелец, 29.12.2026: «давай короткое видео по Тании попробуем»).
+
+Вертикальное видео 1080×1920: страница-слайд, диктор читает её блок за блоком, камера подходит к блоку, который звучит,
+и он обведён золотой рамкой — как «Слушать слайды» на сайте (те же слова: scripts/slides-say.ts, `say` в slides.json).
+
+  python3 scripts/tanya-video.py la-25-7 [--tts none] [--slides 1] [--out out/tanya-video]
+
+Голос — Gemini TTS (GEMINI_API_KEY, голос Charon — как «Слушать» на сайте), запрос на ≈ 1100 знаков: урок — 2–5 запросов.
+--tts none — без голоса (время блока — по числу знаков): проверить вид. Картинки — rambam-slides/tanya-<id>/pNN.webp.
+Время блока внутри записи — по числу знаков, граница сдвигается к ближайшей паузе диктора: примерно, ± слово.
+"""
+import argparse, base64, glob, io, json, math, os, re, subprocess, sys, time, urllib.error, urllib.request, wave
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+GEMINI = os.environ.get('GEMINI_BASE', 'https://generativelanguage.googleapis.com')
+MODEL = os.environ.get('TTS_MODEL', 'gemini-3.8-flash-tts')  # одна модель, как на сайте: «облегчённые» щёлкают
+VOICE = os.environ.get('TTS_VOICE', 'Charon')
+W, H, FPS = 1080, 1920, 25
+TOP, BOTTOM = 132, 112          # полосы над и под страницей
+VIEW = H - TOP - BOTTOM         # окно, в котором видна страница
+CHUNK = 1100                    # знаков в одном запросе к голосу
+PAPER, INK, GOLD, NIGHT = (250, 245, 232), (20, 26, 51), (201, 154, 46), (20, 26, 51)
+
+
+def find_font(names):
+    for n in names:
+        for d in (os.path.join(ROOT, 'scripts/data/fonts'), '/usr/share/fonts', os.path.expanduser('~/.fonts')):
+            hit = glob.glob(os.path.join(d, '**', n), recursive=True)
+            if hit: return hit[0]
+    sys.exit(f'нет шрифта: {names}')
+
+
+FONT = find_font(['NotoSerif-Bold.ttf', 'DejaVuSerif-Bold.ttf'])
+FONT_UI = find_font(['NotoSans-Regular.ttf', 'DejaVuSans.ttf'])
+
+
+# ---------- голос ----------
+
+def speak(text, out_wav):
+    key = os.environ.get('GEMINI_API_KEY')
+    if not key: sys.exit('нет GEMINI_API_KEY (или --tts none)')
+    body = {'contents': [{'parts': [{'text': text}]}],
+            'generationConfig': {'responseModalities': ['AUDIO'],
+                                 'speechConfig': {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': VOICE}}, 'languageCode': 'ru-RU'}}}
+    req = urllib.request.Request(f'{GEMINI}/v1beta/models/{MODEL}:generateContent', data=json.dumps(body).encode(),
+                                 headers={'Content-Type': 'application/json', 'x-goog-api-key': key})
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=240) as r:
+                part = json.load(r)['candidates'][0]['content']['parts'][0]['inlineData']
+            break
+        except urllib.error.HTTPError as e:
+            msg = e.read().decode(errors='replace')[:300]
+            if e.code == 429 and 'PerDay' not in msg and 'per day' not in msg and attempt < 2:
+                time.sleep(65); continue  # минутный лимит — подождать
+            sys.exit(f'голос: {e.code} {msg}')
+        except (KeyError, IndexError):
+            if attempt == 2: sys.exit('голос: ответ без звука')
+    raw = base64.b64decode(part['data'])
+    if raw[:4] == b'RIFF':
+        with wave.open(io.BytesIO(raw)) as w: rate, raw = w.getframerate(), w.readframes(w.getnframes())
+    else:
+        m = re.search(r'rate=(\d+)', part.get('mimeType', '')); rate = int(m[1]) if m else 24000
+    with wave.open(out_wav, 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate); w.writeframes(raw)
+
+
+def read_wav(path):
+    with wave.open(path) as w:
+        return np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16), w.getframerate()
+
+
+def pauses(pcm, rate):
+    """середины пауз диктора (тишина от 0,22 с), в секундах"""
+    step = rate // 50
+    n = len(pcm) // step
+    if not n: return []
+    rms = np.sqrt((pcm[:n * step].astype(np.float64).reshape(n, step) ** 2).mean(axis=1))
+    quiet = rms < max(120.0, float(np.percentile(rms, 90)) * 0.06)
+    out, start = [], None
+    for i, q in enumerate(list(quiet) + [False]):
+        if q and start is None: start = i
+        elif not q and start is not None:
+            if i - start >= 11: out.append((start + i) / 2 / 50)
+            start = None
+    return out
+
+
+def unit_times(texts, pcm, rate):
+    """начало каждого блока внутри записи: по числу знаков, со сдвигом к ближайшей паузе"""
+    total = len(pcm) / rate
+    weights = [len(t) + 12 for t in texts]
+    acc, starts = 0, []
+    ps = pauses(pcm, rate)
+    for w in weights:
+        t = total * acc / sum(weights)
+        near = min(ps, key=lambda p: abs(p - t), default=None)
+        if starts and near is not None and abs(near - t) < 1.6 and near > starts[-1] + 0.4: t = near
+        starts.append(t if starts else 0.0)
+        acc += w
+    return starts, total
+
+
+# ---------- картинка ----------
+
+def band(draw, text, y, f, fill, anchor='mm'):
+    draw.text((W // 2, y), text, font=f, fill=fill, anchor=anchor)
+
+
+def chrome(title, sub):
+    """рамка кадра: шапка и подвал"""
+    im = Image.new('RGB', (W, H), PAPER)
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, W, TOP], fill=NIGHT)
+    d.rectangle([0, H - BOTTOM, W, H], fill=NIGHT)
+    d.rectangle([0, TOP - 4, W, TOP], fill=GOLD)
+    d.rectangle([0, H - BOTTOM, W, H - BOTTOM + 4], fill=GOLD)
+    band(d, title, 50, ImageFont.truetype(FONT, 46), (255, 255, 255))
+    band(d, sub, 100, ImageFont.truetype(FONT_UI, 28), (226, 200, 130))
+    band(d, 'niflaot.app · Тания — урок в день', H - BOTTOM // 2 + 6, ImageFont.truetype(FONT_UI, 32), (255, 255, 255))
+    return im
+
+
+def lit(page, box):
+    """страница с обведённым блоком: остальное чуть темнее"""
+    if not box: return page
+    pw, ph = page.size
+    x0, y0 = int(box[0] * pw) - 10, int(box[1] * ph) - 8
+    x1, y1 = int((box[0] + box[2]) * pw) + 10, int((box[1] + box[3]) * ph) + 8
+    dark = Image.eval(page, lambda v: int(v * 0.72))
+    dark.paste(page.crop((max(0, x0), max(0, y0), min(pw, x1), min(ph, y1))), (max(0, x0), max(0, y0)))
+    ImageDraw.Draw(dark).rounded_rectangle([x0, y0, x1, y1], radius=14, outline=GOLD, width=7)
+    return dark
+
+
+def camera(box, pw, ph):
+    """куда смотрит камера: (центр x, центр y, во сколько раз страница шире кадра) в точках страницы"""
+    if not box: return pw / 2, ph / 2, 1.0
+    zoom = max(1.0, min(1.75, 0.94 / max(box[2], 0.3)))
+    vw, vh = pw / zoom, pw / zoom * VIEW / W
+    cx = min(max((box[0] + box[2] / 2) * pw, vw / 2), pw - vw / 2)
+    cy = ph / 2 if vh >= ph else min(max((box[1] + box[3] / 2) * ph, vh / 2), ph - vh / 2)
+    return cx, cy, zoom
+
+
+def shot(page, cam):
+    cx, cy, zoom = cam
+    pw, ph = page.size
+    vw, vh = pw / zoom, pw / zoom * VIEW / W
+    x0, y0 = int(cx - vw / 2), int(cy - vh / 2)
+    view = Image.new('RGB', (int(vw), int(vh)), PAPER)          # за краем страницы — бумага
+    view.paste(page, (-x0, -y0))
+    return view.resize((W, VIEW), Image.BILINEAR)
+
+
+def ease(a, b, t):
+    t = t * t * (3 - 2 * t)
+    return tuple(x + (y - x) * t for x, y in zip(a, b))
+
+
+# ---------- сборка ----------
+
+def chunks(units):
+    """блоки слайда — в запросы к голосу: подряд, не длиннее CHUNK"""
+    out, cur = [], []
+    for u in units:
+        if cur and sum(len(x['text']) for x in cur) + len(u['text']) > CHUNK: out.append(cur); cur = []
+        cur.append(u)
+    if cur: out.append(cur)
+    return out
+
+
+def make(lesson, tts, out_dir, only):
+    units = json.loads(subprocess.run(['npx', 'tsx', 'scripts/slides-say.ts', lesson], cwd=ROOT, check=True, capture_output=True, text=True).stdout)
+    meta_path = os.path.join(ROOT, f'src/tanya/pages/{lesson}.json')
+    meta = json.load(open(meta_path, encoding='utf-8')) if os.path.exists(meta_path) else {}
+    title = f"Тания · глава {meta['chapter']}" if meta.get('chapter') else 'Тания — урок в день'
+    sub = ' · '.join(x for x in (meta.get('part'), meta.get('date')) if x) or 'Алтер Ребе'
+    pages = sorted(glob.glob(os.path.join(ROOT, f'rambam-slides/tanya-{lesson}/p*.webp')))
+    if not pages: sys.exit(f'нет картинок: rambam-slides/tanya-{lesson}/')
+    work = os.path.join(out_dir, f'.{lesson}'); os.makedirs(work, exist_ok=True)
+    frame0 = chrome(title, sub)
+    timeline, audio, at = [], [], 0.0     # timeline: (с какого времени, страница, блок | None)
+    for k, path in enumerate(pages):
+        if only and k + 1 not in only: continue
+        mine = [u for u in units if u['slide'] == k]
+        if not mine: continue
+        timeline.append((at, k, None)); audio.append(np.zeros(int(24000 * 1.0), dtype=np.int16)); at += 1.0  # страница целиком
+        for n, group in enumerate(chunks(mine)):
+            texts = [u['text'] for u in group]
+            if tts == 'none':
+                starts, acc = [], 0.0
+                for t in texts: starts.append(acc); acc += len(t) / 15 + 0.35
+                pcm, rate, total = np.zeros(int(24000 * acc), dtype=np.int16), 24000, acc
+            else:
+                wav = os.path.join(work, f'{k:02d}-{n}.wav')
+                if not os.path.exists(wav): print(f'  голос: слайд {k + 1}, часть {n + 1} ({sum(map(len, texts))} знаков)'); speak('\n\n'.join(texts), wav)
+                pcm, rate = read_wav(wav)
+                if rate != 24000: sys.exit(f'частота записи {rate}')
+                starts, total = unit_times(texts, pcm, rate)
+            for u, s in zip(group, starts): timeline.append((at + s, k, u))
+            audio.append(pcm); at += total
+            audio.append(np.zeros(int(24000 * 0.45), dtype=np.int16)); at += 0.45
+    end = at
+    timeline.append((end, -1, None)); audio.append(np.zeros(24000 * 3, dtype=np.int16)); at += 3.0
+
+    wav_all = os.path.join(work, 'all.wav')
+    with wave.open(wav_all, 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(np.concatenate(audio).tobytes())
+    out = os.path.join(out_dir, f'tanya-{lesson}.mp4')
+    ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
+                           '-i', wav_all, '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '96k',
+                           '-movflags', '+faststart', '-shortest', out], stdin=subprocess.PIPE)
+    cache = {}                             # страница и её виды с рамкой
+    def page_of(k, u):
+        key = (k, u['block'] if u else None)
+        if key not in cache:
+            if k not in cache: cache.clear(); cache[k] = Image.open(pages[k]).convert('RGB')
+            cache[key] = lit(cache[k], u['box'] if u else None)
+        return cache[key]
+    card = frame0.copy(); d = ImageDraw.Draw(card)
+    band(d, 'Весь урок — с текстом', H // 2 - 120, ImageFont.truetype(FONT, 64), INK)
+    band(d, 'и переводом слов', H // 2 - 40, ImageFont.truetype(FONT, 64), INK)
+    band(d, 'niflaot.app', H // 2 + 90, ImageFont.truetype(FONT, 84), GOLD)
+    band(d, 'Тания — урок в день · бесплатно', H // 2 + 190, ImageFont.truetype(FONT_UI, 38), INK)
+    cams = []
+    for t, k, u in timeline:
+        if k < 0: cams.append(None); continue
+        pw, ph = Image.open(pages[k]).size
+        cams.append(camera(u['box'] if u else None, pw, ph))
+    i, MOVE = 0, 0.6
+    for f in range(int(at * FPS)):
+        t = f / FPS
+        while i + 1 < len(timeline) and timeline[i + 1][0] <= t: i += 1
+        t0, k, u = timeline[i]
+        if k < 0: ff.stdin.write(card.tobytes()); continue
+        cam = cams[i]
+        prev = cams[i - 1] if i and timeline[i - 1][1] == k else None
+        if prev and t - t0 < MOVE: cam = ease(prev, cam, (t - t0) / MOVE)
+        fr = frame0.copy(); fr.paste(shot(page_of(k, u), cam), (0, TOP))
+        d = ImageDraw.Draw(fr); d.rectangle([0, H - 8, int(W * t / end), H], fill=GOLD)   # сколько прошло
+        ff.stdin.write(fr.tobytes())
+    ff.stdin.close()
+    if ff.wait(): sys.exit('ffmpeg не собрал видео')
+    print(f'{out}: {at:.0f} с, блоков {sum(1 for x in timeline if x[2])}')
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('lesson', help='урок: la-25-7 (папка public/tanya/slides/)')
+    ap.add_argument('--tts', default='gemini', choices=['gemini', 'none'])
+    ap.add_argument('--slides', help='только эти страницы: 1 · 1,2')
+    ap.add_argument('--out', default=os.path.join(ROOT, 'out/tanya-video'))
+    a = ap.parse_args()
+    os.makedirs(a.out, exist_ok=True)
+    make(a.lesson, a.tts, a.out, {int(x) for x in a.slides.split(',')} if a.slides else None)
+
+
+if __name__ == '__main__':
+    main()

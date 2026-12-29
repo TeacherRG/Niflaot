@@ -9,6 +9,8 @@ import { pausesOf, wordAt, wordStarts } from '../src/core/listenFollow';
 import { partHash, softEdges } from '../src/core/speech';
 import { allPassages } from '../src/core/hemshech';
 import { hemshechNarration } from '../src/core/hemshechNarration';
+import { slideOfKey, slideUnits, slidesNarration } from '../src/core/slidesNarration';
+import { readdirSync } from 'node:fs';
 import { LABELS, aloud, partStart, storyNarration, storyTexts } from '../src/core/storyNarration';
 import { STORY_NUMBERS, type Story } from '../src/core/stories';
 import ruMessages from '../src/i18n/locales/ru';
@@ -94,6 +96,27 @@ for (const { p } of allPassages())
     }
     if (read.size !== p[lang].length) fail(`hemshech ${p.id} ${lang}: ${read.size} of ${p[lang].length} paragraphs read`);
   }
+
+// «Слушать слайды» Тании: every block of every slide is read once, in order; its box lies on the picture; one language, Names said in words
+for (const id of readdirSync('public/tanya/slides')) {
+  const { slides } = JSON.parse(readFileSync(`public/tanya/slides/${id}/slides.json`, 'utf8'));
+  const units = slideUnits(slides);
+  const n = await slidesNarration('Тания', slides);
+  const said = new Map<string, number>();
+  for (const p of n.parts) {
+    parts++;
+    const words = p.text.split(/\s+/).filter(Boolean).length;
+    if (words !== (p.seg ?? []).reduce((a, x) => a + x.n, 0) || p.text.length > 1200) fail(`tanya slides ${id}: a part of ${words} words, ${p.text.length} characters`);
+    if (/Б-г|Г-с|Б-ж|[\u0590-\u05FF]|[A-Za-z]{3}/.test(p.text)) fail(`tanya slides ${id}: not for a Russian voice: ${p.text.match(/.{0,20}(Б-г|Г-с|Б-ж|[\u0590-\u05FF]|[A-Za-z]{3}).{0,20}/)![0]}`);
+    for (const x of p.seg ?? []) if (x.k) said.set(x.k, (said.get(x.k) ?? 0) + x.n);
+  }
+  if (said.size !== units.length || units.some(([k, t]) => said.get(k) !== t.split(/\s+/).filter(Boolean).length)) fail(`tanya slides ${id}: ${said.size} of ${units.length} blocks read`);
+  for (const [k] of units) {
+    const [sl, u] = slideOfKey(k)!;
+    const b = slides[sl].say?.[u]?.b;
+    if (slides[sl].say && (!b || b.some((x: number) => !(x >= 0 && x <= 1)) || b[0] + b[2] > 1.001 || b[1] + b[3] > 1.001)) fail(`tanya slides ${id}: block ${k} has no place on the picture`);
+  }
+}
 
 // «Рассказы Танаха»: сегменты покрывают рассказ по порядку страницы, Имена сказаны словами
 for (const [lang, m] of [['ru', ruMessages], ['de', deMessages], ['en', enMessages], ['uk', ukMessages]] as const)

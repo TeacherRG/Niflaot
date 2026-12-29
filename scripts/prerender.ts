@@ -67,6 +67,7 @@ import { civilDate, hebrewNumber } from '../src/core/hebrewDate';
 import { CHAPTERS, dailyPortion, stripTaamim, weekdayPortion } from '../src/core/reading';
 import { HEMSHECH, allPassages, passageDate } from '../src/core/hemshech';
 import { hemshechNarration, hemshechSlug } from '../src/core/hemshechNarration';
+import { slidesNarration, tanyaSlidesSlug } from '../src/core/slidesNarration';
 import { storyNarration, storySlug } from '../src/core/storyNarration';
 import { STORY_NUMBERS, allStories, rowOf, torahStories, storyPath, type StoriesIndex, type Story, type StoryLang } from '../src/core/stories';
 import { storyPlace } from '../src/core/storyLessons';
@@ -1973,6 +1974,13 @@ for (const lang of ['ru', 'en', 'de'] as const) {
     writeFileSync(`${DIST}/tts/${lang}/${hemshechSlug(p.id)}.json`, JSON.stringify(n));
     narrated++;
   }
+}
+
+/* ───── «Слушать слайды» Тании: the slides of every portion, block by block (src/core/slidesNarration.ts) — in Russian, as the slides ───── */
+for (const id of readdirSync('public/tanya/slides')) {
+  const { slides } = JSON.parse(readFileSync(`public/tanya/slides/${id}/slides.json`, 'utf8'));
+  writeFileSync(`${DIST}/tts/ru/${tanyaSlidesSlug(id)}.json`, JSON.stringify(await slidesNarration('Тания', slides)));
+  narrated++;
 }
 
 /* ───── «Слушать рассказ»: «Рассказы Танаха» на всех языках рассказов (src/core/storyNarration.ts) ───── */
