@@ -6883,3 +6883,7 @@ html:not([data-bg]):has(.memo-g) body { background: linear-gradient(180deg, colo
 /* тексты плитки «Игры» не ловят нажатие — оно доходит до «Все игры»; ловит только название игры */
 .g-split > :not(.g-all){pointer-events:none}
 .g-split .g-name{pointer-events:auto}
+
+/* «Слушать»: while the sound plays, endless decorative animations stand still — on Android a busy page makes the sound crackle
+   (ListenBar sets html.listening; owner, 29.12.2026). The player's own spinner keeps turning. */
+html.listening *:not(.listen-spin),html.listening *::before,html.listening *::after{animation-play-state:paused!important}
