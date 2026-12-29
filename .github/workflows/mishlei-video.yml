@@ -32,7 +32,7 @@ jobs:
       YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
       YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
       YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-      YOUTUBE_PLAYLIST: ${{ vars.YOUTUBE_PLAYLIST_MISHLEI }}
+      YOUTUBE_PLAYLIST: ${{ vars.YOUTUBE_PLAYLIST_MISHLEI || secrets.YOUTUBE_PLAYLIST_MISHLEI }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: ffmpeg, шрифты Noto (иврит с огласовками), Pillow с libraqm
