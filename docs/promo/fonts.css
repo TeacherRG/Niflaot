@@ -1,0 +1,14 @@
+/* Шрифты сайта из node_modules — листы собираются без сети */
+@font-face{font-family:"Frank Ruhl Libre";font-weight:500;src:url(../../node_modules/@fontsource/frank-ruhl-libre/files/frank-ruhl-libre-hebrew-500-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+FB1D-FB4F}
+@font-face{font-family:"Frank Ruhl Libre";font-weight:700;src:url(../../node_modules/@fontsource/frank-ruhl-libre/files/frank-ruhl-libre-hebrew-700-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+FB1D-FB4F}
+@font-face{font-family:"Cormorant Garamond";font-weight:600;src:url(../../node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:700;src:url(../../node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-style:italic;src:url(../../node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-italic.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-weight:400;src:url(../../node_modules/@fontsource/manrope/files/manrope-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-weight:500;src:url(../../node_modules/@fontsource/manrope/files/manrope-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-weight:700;src:url(../../node_modules/@fontsource/manrope/files/manrope-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-weight:800;src:url(../../node_modules/@fontsource/manrope/files/manrope-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-weight:500;src:url(../../node_modules/@fontsource/manrope/files/manrope-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0400-04FF}
+*{box-sizing:border-box;margin:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+:root{--night:#141A33;--gold:#C9A24B;--gold-deep:#8A6A1F;--paper:#FBF6EA;--ink:#1B2140;--muted:#5A607A;--tchelet:#2F5D9E}
