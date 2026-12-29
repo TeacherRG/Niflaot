@@ -130,7 +130,7 @@ const ty = tanyaAhead(today);
 for (const [name, until, how] of [
   ['Тания — текст отрывков', ty.text, 'fetch-tanya.py text'],
   ['Тания — перевод слов', ty.words, 'src/tanya/words/*.txt → tanya-words.py build (что нет — tanya-words.py todo <с отрывка> <по отрывок>)'],
-  ['Тания — слайды (страницы «книги-энциклопедии»)', ty.slides, 'src/tanya/pages/<id>.json → tanya-make-pages.ts <id> (или PDF владельца → fetch-tanya.py slides)'],
+  ['Тания — слайды (инфографика, docs/SLIDES-PROMPT.md)', ty.slides, 'src/tanya/pages/<id>.json → tanya-make-pages.ts <id> (или PDF владельца → fetch-tanya.py slides)'],
 ] as const) {
   const n = until === '—' ? 0 : Math.round((Date.parse(until) - Date.parse(today)) / 864e5);
   const ok = n >= 13;

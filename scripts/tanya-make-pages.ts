@@ -14,7 +14,8 @@
  * public/maamarim/<maamar>/slides/<NN>/slides.json; its file names the lines of the page itself — "label" (the large «Глава №1»),
  * "sub" (beside it), "running" (top right), "footer" (bottom left), "year".
  *
- * What a page must be — the owner's prompt, docs/SLIDES-PROMPT.md (24.12.2026; for the Tanya and for the maamarim alike).
+ * What a page must be — the owner's prompt, docs/SLIDES-PROMPT.md: the Tanya — an infographic, 200–260 words a page
+ * around one large scheme (29.12.2026); a maamar — a book-encyclopedia (24.12.2026).
  *
  * Fonts (once, not in package.json): npm i --no-save @fontsource/pt-serif @fontsource/pt-sans-narrow
  *
@@ -30,7 +31,13 @@
  *   {"table": {"caption"?: "…", "head": ["…"], "rows": [["…"]]}}
  *   {"quote": Quote}                                    📜 Ключевая цитата in a column
  *   {"main": "…"}                                       🌟 Главная мысль главы
- * Quote = {"text": "…", "ref"?: "…", "means": "…", "why": "…", "apply": "…"}; the page's "quote" goes in the wide band below.
+ * An infographic page (the Tanya since 29.12.2026) has a "scheme" above the columns, the whole width — one of:
+ *   {"caption"?, "sides": [{"h", "pic"?: {"kind": "out|in|nest", "a", "b", "via"?, "la"?, "lb"?}, "items": ["…"]}]}   2–3 sides compared
+ *   {"caption"?, "ladder": [{"h", "b"?}]}   steps going down, each lower and narrower · "flow" — the same steps in a chain
+ *   {"caption"?, "hub": {"center", "items": [{"h", "b"?}]}}   a circle with 4–6 things around it
+ *   {"caption"?, "table": {"head", "rows"}}
+ * and a "quote" with "means" only; "text" may be left out.
+ * Quote = {"text": "…", "ref"?: "…", "means": "…", "why"?: "…", "apply"?: "…"}; the page's "quote" goes in the wide band below.
  * Text: **bold**, *italic*.
  */
 import { spawnSync } from 'node:child_process';
@@ -55,13 +62,20 @@ const upright = !mm;
 const [PW, PH, COLS] = upright ? [1000, 1414, 2] : [1376, 768, 3];
 const imgName = (i: number) => `${upright ? 'p' : ''}${String(i + 1).padStart(2, '0')}.webp`;
 
-type Quote = { text: string; ref?: string; means: string; why: string; apply: string };
+type Quote = { text: string; ref?: string; means: string; why?: string; apply?: string };
 type Block = {
   h?: string; p?: string; lead?: string; terms?: [string, string][]; why?: string; think?: string; try?: string;
   note?: { h: string; b: string }; sage?: { who: string; b: string }; chain?: { caption?: string; steps: string[] };
   table?: { caption?: string; head: string[]; rows: string[][] }; quote?: Quote; main?: string;
 };
-type Page = { hl: [number, number]; title: string; text: string; blocks: Block[]; quote?: Quote };
+type Step = { h: string; b?: string };
+/** a drawing: `out` — a leaves b behind · `in` — there is no outside (only light, no outline) · `nest` — b inside a */
+type Pic = { kind: 'out' | 'in' | 'nest'; a: string; b: string; via?: string; la?: string; lb?: string };
+type Side = { h: string; pic?: Pic; items: string[] };
+/** the large scheme of an infographic page: the whole width, above the columns — one of these */
+type Scheme = { caption?: string; sides?: Side[]; ladder?: Step[]; flow?: Step[]; hub?: { center: string; items: Step[] }; table?: { head: string[]; rows: string[][] } };
+/** a page with a scheme — an infographic; its text for slides.json is put together from the page unless written */
+type Page = { hl: [number, number]; title: string; text?: string; scheme?: Scheme; blocks: Block[]; quote?: Quote };
 type Book = { chapter: number; date: string; part: string; pages: Page[]; label?: string; sub?: string; running?: string; footer?: string; year?: string };
 const book: Book = JSON.parse(readFileSync(file, 'utf8'));
 const year = book.year ?? book.date?.match(/\d{4}/)?.[0] ?? '5787';
@@ -78,13 +92,13 @@ const L = {
 }[lang];
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 // Б-г, Г-сподь, G-tt do not break at the hyphen (U+2060, as joinNames on the site)
-const rich = (s = '') => esc(s).replace(/(^|[^А-Яа-яЁё])([БГ])-(?=[а-я])/g, '$1$2-\u2060').replace(/G-tt/g, 'G-\u2060tt').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>');
+const rich = (s = '') => esc(s).replace(/(^|[^А-Яа-яЁё])([БГ])-(?=[а-я])/g, '$1$2-\u2060').replace(/гл\. (?=\d)/g, 'гл.\u00a0').replace(/G-tt/g, 'G-\u2060tt').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>');
 const plain = (s = '') => s.replace(/\*\*?/g, '');
 
 function quoteHtml(q: Quote, wide = false) {
   return `<div class="quote${wide ? ' wide' : ''}"><div class="qh">📜 ${L.quote}</div>
     <div class="qt">${L.q[0]}${rich(lang === 'de' ? q.text.replace(/„/g, '‚').replace(/“/g, '‘') : q.text)}${L.q[1]}${q.ref ? ` <span class="ref">— ${rich(q.ref)}</span>` : ''}</div>
-    <div class="qx"><p><b>${L.means}</b> ${rich(q.means)}</p><p><b>${L.whyQ}</b> ${rich(q.why)}</p><p><b>${L.apply}</b> ${rich(q.apply)}</p></div></div>`;
+    <div class="qx"><p><b>${L.means}</b> ${rich(q.means)}</p>${q.why ? `<p><b>${L.whyQ}</b> ${rich(q.why)}</p>` : ''}${q.apply ? `<p><b>${L.apply}</b> ${rich(q.apply)}</p>` : ''}</div></div>`;
 }
 function block(b: Block) {
   if (b.h) return `<h3>${rich(b.h)}</h3>`;
@@ -111,10 +125,58 @@ function grouped(bs: Block[]) {
     out.push(bs[i].h && bs[i + 1] ? `<div class="grp">${block(bs[i])}${block(bs[++i])}</div>` : block(bs[i]));
   return out.join('');
 }
+let gl = 0;
+function picSvg(x: Pic) {
+  // a label of several words — a line each, in the middle of its circle
+  const t = (cx: number, cy: number, w: string, c: string) => {
+    const lines = w.split('|');
+    const step = c === 'big' ? 30 : 23;
+    return lines.map((l, i) => `<text x="${cx}" y="${cy + (i - (lines.length - 1) / 2) * step}" class="${c}">${rich(l)}</text>`).join('');
+  };
+  const light = () => `<defs><radialGradient id="gl${++gl}"><stop offset="0" stop-color="#f3cf74"/><stop offset=".55" stop-color="#f8e6b4"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><ellipse cx="220" cy="105" rx="220" ry="105" fill="url(#gl${gl})"/>`;
+  if (x.kind === 'out')
+    return `<svg viewBox="0 0 440 210"><circle cx="92" cy="96" r="74" class="c1"/>${t(92, 104, x.a, 'big')}
+       <path d="M176 96 H292" class="arr"/><path d="M286 84 L306 96 L286 108 Z" class="hd"/>${t(238, 76, x.via ?? '', 'sm')}
+       <circle cx="366" cy="96" r="54" class="c2"/>${t(366, 104, x.b, 'mid')}${t(366, 180, x.lb ?? '', 'sm')}${t(92, 196, x.la ?? '', 'sm')}</svg>`;
+  if (x.kind === 'in')
+    return `<svg viewBox="0 0 440 210">${light()}<circle cx="146" cy="92" r="62" class="c3"/>${t(146, 100, x.a, 'mid')}
+       <path d="M210 92 H246" class="arr"/><path d="M242 81 L260 92 L242 103 Z" class="hd"/><circle cx="312" cy="92" r="50" class="c2"/>${t(312, 100, x.b, 'mid')}${t(220, 190, x.via ?? '', 'sm')}</svg>`;
+  return `<svg viewBox="0 0 440 234"><ellipse cx="220" cy="100" rx="190" ry="96" class="c1"/>${t(220, 38, x.a, 'mid')}<ellipse cx="220" cy="118" rx="116" ry="54" class="c3"/>${t(220, 126, x.b, 'mid')}${t(220, 222, x.via ?? '', 'sm')}</svg>`;
+}
+const steps = (xs: Step[], kind: string) =>
+  `<div class="${kind}">${xs.map((x, i) => `<div class="sp" style="--i:${i}"><span class="no">${i + 1}</span><div><b>${rich(x.h)}</b>${x.b ? `<div>${rich(x.b)}</div>` : ''}</div></div>`).join('<div class="dn">↓</div>')}</div>`;
+function schemeHtml(s: Scheme) {
+  let b = '';
+  if (s.sides) b = `<div class="sides n${s.sides.length}">${s.sides.map((x, i) => `<div class="side s${i}"><div class="sh">${rich(x.h)}</div>${x.pic ? picSvg(x.pic) : ''}<ol>${x.items.map((y) => `<li><span>${rich(y)}</span></li>`).join('')}</ol></div>`).join('')}</div>`;
+  else if (s.ladder) b = steps(s.ladder, 'ladder');
+  else if (s.flow) b = steps(s.flow, 'flow');
+  else if (s.hub) {
+    const half = Math.ceil(s.hub.items.length / 2);
+    const col = (xs: Step[], c: string) => `<div class="hc ${c}">${xs.map((x) => `<div class="hi"><b>${rich(x.h)}</b>${x.b ? `<div>${rich(x.b)}</div>` : ''}</div>`).join('')}</div>`;
+    b = `<div class="hub">${col(s.hub.items.slice(0, half), 'l')}<div class="hm"><div>${rich(s.hub.center)}</div></div>${col(s.hub.items.slice(half), 'r')}</div>`;
+  } else if (s.table) b = `<table><thead><tr>${s.table.head.map((h) => `<th>${rich(h)}</th>`).join('')}</tr></thead><tbody>${s.table.rows.map((r) => `<tr>${r.map((c) => `<td>${rich(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  return `<div class="scheme">${s.caption ? `<div class="bh">${rich(s.caption)}</div>` : ''}${b}</div>`;
+}
+const dot = (x: string) => (/[.!?…]»?$/.test(x) ? x : `${x}.`);
+const step1 = (x: Step) => dot(x.b ? `${x.h}: ${x.b}` : x.h);
+/** the page in words — for the alt of the picture and the AI teacher */
+function pageText(p: Page) {
+  const s = p.scheme;
+  const out = [
+    s?.caption, ...(s?.sides ?? []).flatMap((x) => [`${x.h}: ${x.items.join('; ')}`]), ...[...(s?.ladder ?? []), ...(s?.flow ?? [])].map(step1),
+    ...(s?.hub ? [s.hub.center.replace(/\|/g, ' '), ...s.hub.items.map(step1)] : []), ...(s?.table?.rows ?? []).map((r) => r.join(' — ')),
+    ...p.blocks.flatMap((b) => [
+      b.lead, b.p, ...(b.terms ?? []).map(([t, d]) => `${t} — ${d}`), b.why, b.think, b.try, b.note && `${b.note.h}: ${b.note.b}`, b.sage && `${b.sage.who}: ${b.sage.b}`,
+      ...(b.chain?.steps ?? []), ...(b.table?.rows ?? []).map((r) => r.join(' — ')), b.main,
+    ]),
+    p.quote && `${L.q[0]}${p.quote.text}${L.q[1]} ${p.quote.means}`,
+  ];
+  return out.filter((x): x is string => !!x).map((x) => dot(plain(x))).join(' ');
+}
 function pageHtml(p: Page, n: number) {
-  return `<section class="page" data-n="${n}"><div class="in">
+  return `<section class="page${p.scheme ? ' info' : ''}" data-n="${n}"><div class="in">
     <header><div class="ch">${esc(label)}<span class="dt">${esc(subLine)}</span></div><div class="pt">${esc(running)}</div></header>
-    <h2>${rich(p.title)}</h2>
+    <h2>${rich(p.title)}</h2>${p.scheme ? schemeHtml(p.scheme) : ''}
     <div class="cols"><div class="pool">${grouped(p.blocks)}</div></div>
     ${p.quote ? quoteHtml(p.quote, true) : ''}
     <footer><span>${esc(footerLine)}</span><span class="c">© Niflaot.app ${year}</span><span>${L.page(n, book.pages.length)}</span></footer>
@@ -199,6 +261,33 @@ h2{font-size:calc(22px * var(--k));margin:6px 0 10px;padding-bottom:8px}
 .col+.col::before{left:-17px}
 .quote.wide{margin-top:.8em}
 footer{font-size:15px;margin-top:10px;padding-top:5px}
+.info h2{font-size:32px;font-style:normal;font-weight:700;line-height:1.15;margin:10px 0 16px;padding-bottom:14px;text-wrap:balance}
+.info p{text-align:left;hyphens:manual}.info .main p{text-align:center;text-wrap:balance}
+.scheme{--s:1;font-size:calc(21px * var(--s));line-height:1.3;margin-bottom:20px;flex:none}
+.scheme>.bh{text-align:center;font-size:1.19em;color:var(--ink2);margin-bottom:.4em}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:20px}.sides.n3{grid-template-columns:1fr 1fr 1fr;gap:14px}
+.side{border-radius:14px;padding:.65em .85em .45em;background:#fff;border:2px solid var(--blue)}.side.s1{border-color:var(--gold2)}.side.s2{border-color:var(--green)}
+.sh{font-family:'Narrow';font-weight:700;font-size:1.28em;line-height:1.12;text-align:center;color:var(--blue);padding-bottom:.3em;text-wrap:balance}.s1 .sh{color:var(--gold)}.s2 .sh{color:var(--green)}
+.side svg{display:block;width:100%;margin:2px 0 4px}
+.side text{font-family:'Narrow';font-weight:700;text-anchor:middle;fill:var(--ink)}
+.side .big{font-size:28px}.side .mid{font-size:22px}.side .sm{font-size:18px;font-weight:400;fill:var(--ink2)}
+.c1{fill:var(--blue2);stroke:var(--blue);stroke-width:2.5}.c2{fill:#fff;stroke:var(--ink2);stroke-width:2}.c3{fill:#fff8e4;stroke:var(--gold);stroke-width:2.5}
+.arr{stroke:var(--wine);stroke-width:4;fill:none}.hd{fill:var(--wine)}
+.side ol{list-style:none;counter-reset:n}.side li{counter-increment:n;display:flex;gap:.5em;align-items:center;padding:.3em 0;border-top:1px solid var(--gold3)}
+.side li::before,.no{content:counter(n);flex:none;width:1.35em;height:1.35em;border-radius:50%;background:var(--blue);color:#fff;font:700 .88em/1.35em 'Narrow';text-align:center}
+.s1 li::before{background:var(--gold)}.s2 li::before{background:var(--green)}
+.sp{display:flex;gap:.65em;align-items:center;background:#fff;border:2px solid var(--blue);border-radius:12px;padding:.42em .8em}
+.sp b,.hi b{font-family:'Narrow';font-size:1.16em;color:var(--blue)}.sp .no{font-size:1.1em}
+.sp:last-child{border-color:var(--gold2);background:#fff8e4}.sp:last-child b{color:var(--gold)}.sp:last-child .no{background:var(--gold)}
+.ladder .sp{margin:0 calc(var(--i) * 34px)}
+.dn{text-align:center;color:var(--wine);font-weight:700;line-height:1.15}
+.hub{display:grid;grid-template-columns:1fr 250px 1fr;gap:18px;align-items:center}
+.hc{display:flex;flex-direction:column;gap:14px}.hi{background:#fff;border:2px solid var(--blue);border-radius:12px;padding:.5em .75em;position:relative}
+.hi::after{content:'';position:absolute;top:50%;width:18px;border-top:3px solid var(--gold2)}.l .hi::after{right:-20px}.r .hi::after{left:-20px}
+.hm{width:250px;height:250px;border-radius:50%;background:radial-gradient(#fff3cf,#f6e3ae);border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Narrow';font-weight:700;font-size:1.3em;line-height:1.15;padding:14px}
+.scheme table{font-size:1em;line-height:1.3;margin:0;background:#fff;border:2px solid var(--gold2)}.scheme th{font-size:1.1em;padding:.4em .6em}.scheme td{padding:.42em .6em}.scheme td:first-child{font-weight:700;color:var(--blue)}
+.scheme td+td,.scheme th+th{border-left:1px solid var(--gold3)}
+.info .quote.wide .qx{display:block}
 ` : ''}`;
 
 const html = `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><style>${css}</style></head><body>${book.pages.map((p, i) => pageHtml(p, i + 1)).join('')}</body></html>`;
@@ -251,8 +340,15 @@ const ks: { n: number; k: number }[] = await page.evaluate(`(() => {
       return lo;
     };
     let lo = fit();
-    // the key terms may stand before any section: where the columns come out fullest (the pages in Russian stay as they were drawn)
-    const terms = document.documentElement.lang === 'ru' ? null : blocks.find((b) => b.matches('.terms'));
+    // an infographic: the scheme and the columns in type of about one size, as large as fits
+    const sc = s.querySelector('.scheme');
+    if (sc) for (let z = 1.3; z >= 0.8; z -= 0.03) {
+      sc.style.setProperty('--s', String(z));
+      lo = fit();
+      if (lo * 15 >= 21 * z * 0.94) break;
+    }
+    // the key terms may stand before any section: where the columns come out fullest (the pages in Russian drawn as a book stay as they were)
+    const terms = document.documentElement.lang === 'ru' && !sc ? null : blocks.find((b) => b.matches('.terms'));
     if (terms) {
       const others = blocks.filter((b) => b !== terms);
       let best = { score: fill + lo, order: blocks };
@@ -294,7 +390,7 @@ if (conv.status) process.exit(conv.status);
 
 const jsonDir = mm ? `${root}public/maamarim/${mm[1]}/slides/${lang === 'ru' ? '' : `${lang}/`}${mm[2]}` : `${root}public/tanya/slides/${id}`;
 mkdirSync(jsonDir, { recursive: true });
-const json = { slides: book.pages.map((p, i) => ({ img: imgName(i), w: PW, h: PH, hl: p.hl, title: plain(p.title), text: plain(p.text) })) };
+const json = { slides: book.pages.map((p, i) => ({ img: imgName(i), w: PW, h: PH, hl: p.hl, title: plain(p.title), text: plain(p.text ?? pageText(p)) })) };
 writeFileSync(`${jsonDir}/slides.json`, `${JSON.stringify(json, null, 1)}\n`);
-for (const { n, k } of ks) console.log(`  page ${n}: type ${Math.round(k * 100)} %${k < 0.75 ? ' — too much text, shorten it' : k > 1.4 ? ' — little text, add some' : ''}`);
+for (const { n, k } of ks) console.log(`  page ${n}: type ${Math.round(k * 100)} %${k < 0.75 ? ' — too much text, shorten it' : k > 1.4 ? ' — little text' : ''}`);
 console.log(`${id}: ${pngs.length} pages → ${outDir.replace(root, '')}, slides.json${png ? `, png — ${cache.replace(root, '')}` : ''}`);
