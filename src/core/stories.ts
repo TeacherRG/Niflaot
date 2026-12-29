@@ -81,7 +81,8 @@ export const storyNow = (n: number, lang: StoryLang) => loaded.get(`${lang}/${n}
 
 /**
  * Весь рассказ одной страницей — `/stories/<n>/` (`/de/…`, `/en/…`, `/uk/…`; пишет scripts/prerender.ts): настоящая страница
- * с полным текстом, поэтому браузер предлагает на ней режим чтения (владелец, 29.12.2026). Приложение открывает `#/stories/<n>/all`.
+ * с полным текстом, поэтому браузер предлагает на ней режим чтения (владелец, 29.12.2026). Приложение открывает
+ * на ней маршрут `stories/<n>/all`, не меняя адреса (src/core/pageHash.ts) — иначе Chrome не предложит «Прослушать эту страницу».
  */
 export const storyPath = (n: number, lang: StoryLang) => `/${lang === 'ru' ? '' : `${lang}/`}stories/${n}/`;
 export const storyOfPath = (path: string): { n: number; lang: StoryLang } | null => {

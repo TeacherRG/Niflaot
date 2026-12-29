@@ -1,3 +1,4 @@
+import { pageHash } from '../core/pageHash';
 import { useI18n } from '../i18n';
 import { SITE_URL } from '../core/site';
 import { useUI } from './ui';
@@ -9,7 +10,7 @@ import { useUI } from './ui';
 const NO_REVIEW = new Set(['', 'reviews', 'account', 'admin', 'mode', 'consent', 'privacy', 'terms', 'leaders', 'quiz', 'dreidel', 'coins', 'bookmarks', 'free', 'partners']);
 
 function reviewHere(): boolean {
-  const parts = window.location.hash.replace(/^#\/?/, '').split('?')[0].split('/');
+  const parts = pageHash().replace(/^#\/?/, '').split('?')[0].split('/');
   return !NO_REVIEW.has(parts[0] ?? '') && !parts.includes('print');
 }
 

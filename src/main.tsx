@@ -28,6 +28,7 @@ import { primeSensors } from './core/compass';
 import { installServiceWorker } from './core/appUpdate';
 import { isSearchBot } from './core/shabbat';
 import { loadStories, loadStory, storyOfPath } from './core/stories';
+import { storyPage } from './core/pageHash';
 import { takeMovedProgress } from './core/migrate';
 import './styles.css';
 
@@ -35,7 +36,9 @@ import './styles.css';
 // page as it is, without the app on top of it: the app would take the language from the crawler's browser (Googlebot —
 // English, so the Russian pages showed English text, duplicates of /en/…, and hreflang did not hold), put `?lang=` into
 // the address and replace the full retelling and the search title with the game's buttons.
-const crawlerPage = isSearchBot() && !location.hash && !!document.querySelector('#root > .static');
+// «Прослушать эту страницу» of Chrome: Google opens the page's address in its own browser and reads it — the whole story as it is
+const readsStory = /Google-Read-Aloud/i.test(navigator.userAgent) && storyPage();
+const crawlerPage = (isSearchBot() || readsStory) && !location.hash && !!document.querySelector('#root > .static');
 
 // public/look.js came back past the caches with `?fresh=` (an old copy of the page after a deploy) — out of the address
 if (new URLSearchParams(location.search).has('fresh')) {
@@ -89,7 +92,6 @@ if (crawlerPage) {
   // looks for a text to read (reading mode) while the page loads, and must not find «загружается» there
   const story = location.hash ? null : storyOfPath(location.pathname);
   if (story) {
-    history.replaceState(history.state, '', `${location.search}#/stories/${story.n}/all`);
     const ready = Promise.all([import('./components/StoriesPage'), loadStories(story.lang), loadStory(story.n, story.lang)]);
     // …and not before the page has loaded: at that moment the browser looks
     const seen = new Promise<void>((r) => (document.readyState === 'complete' ? r() : addEventListener('load', () => r(), { once: true }))).then(() => new Promise((r) => setTimeout(r, 200)));

@@ -11,6 +11,7 @@ import { track } from './analytics';
  * Registration is shown only when the server can send emails (`/account/config`).
  */
 import { useSyncExternalStore } from 'react';
+import { pageHash } from './pageHash';
 import { isSynced, mergeSnapshots, summarize, type Snapshot } from './sync';
 import { dailyNumber, loadResults, streak } from './daily';
 import type { Locale } from '../i18n';
@@ -134,7 +135,7 @@ const rnd = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => 
 
 export function startGoogle(lang: Locale) {
   if (!state.google) return;
-  const flow = { nonce: rnd(), state: rnd(), back: location.hash || '#/', lang };
+  const flow = { nonce: rnd(), state: rnd(), back: pageHash() || '#/', lang };
   try {
     sessionStorage.setItem(GOOGLE_FLOW, JSON.stringify(flow));
   } catch {

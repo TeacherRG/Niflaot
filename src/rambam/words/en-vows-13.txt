@@ -1,5 +1,5 @@
 # Mishneh Torah — chapter words (project translation, after the meaning in this chapter; English wording follows Rabbi E. Touger's translation). Line: word|translation
-מְקַיֵּם|accepts (upholds)
+מְקַיֵּם|upholds; maintains (a growth)
 הַהֲפָרָה|the nullification
 הַקִּיּוּם|the acceptance
 עֲקִירַת|uprooting of
@@ -61,7 +61,7 @@
 כְּשֶׁאֶנָּשֵׂא|when I marry
 כְּשֶׁאֶתְגָּרֵשׁ|when I am divorced
 וּכְשֶׁתִּתְגָּרֵשׁ|and when she is divorced
-הַמְקַיֵּם|one who upholds
+הַמְקַיֵּם|one who upholds; one who maintains (a growth)
 וְהַמֵּפֵר|and one who nullifies
 וּלְקַיֵּם|and uphold
 הַמּוֹצִיא|one who expresses (lit. "brings out")

@@ -8,6 +8,7 @@ import { Catalog } from './components/Catalog';
 import { ModePicker } from './components/ModePicker';
 import { SectionBar } from './components/SectionShortcut';
 import { isReader, savedMode, useSavedMode } from './core/mode';
+import { pageHash } from './core/pageHash';
 import { noticeDue } from './core/monthNotice';
 import { fastNoticeDue } from './core/fastDays';
 import { savedHebrewLevel } from './core/hebrewLevel';
@@ -148,7 +149,8 @@ const SIGNATURE = `\n\n${SITE_HOST}\n©niflaot.app`;
  * `#/reading` opens the Tehillim portion for today's Hebrew date; `#/reading/day/<day>` selects another date, `#/reading/<chapter>` opens one chapter, `#/reading/week[/<1–7>]` — Tehillim of the day of the week, `#/reading/mine` — «Мои главы» (chapters with names, this browser only), `#/reading/haazinu` opens Deuteronomy 32 («Песнь Аазину»), `#/reading/siddur/shacharit` opens the Shacharit siddur PDF, and `#/reading/shnayim[/<1–7>]` — «Шнаим микра ве-эхад таргум»: today's portion of the weekly parshah.
  */
 function readRoute() {
-  if (location.hash) return location.hash.replace(/^#\/?/, '').split('?')[0];
+  const hash = pageHash();
+  if (hash) return hash.replace(/^#\/?/, '').split('?')[0];
   const seg = location.pathname.split('/').filter(Boolean).pop() ?? '';
   if (seg in STATIC_PAGES) return STATIC_PAGES[seg as StaticPage];
   return findLesson(seg) ? seg : '';

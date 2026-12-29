@@ -303,7 +303,7 @@
 שֶׁשָּׁתָה|who drank
 הַדָּם|the blood
 שְׁתִיַּת|drinking of
-לָאו|negative commandment
+לָאו|a prohibition (lav); “if not”
 הָאֳכָלִין|the foods
 הָאֲסוּרִין|forbidden
 עֲלֵיהֶם|for them
@@ -327,7 +327,7 @@
 חַי|raw
 שֶׁעֵרֵב|who mixed
 מָרִים|bitter (herbs)
-רֹאשׁ|rosh (a bitter herb)
+רֹאשׁ|head, top; rosh (a bitter plant)
 וְלַעֲנָה|and wormwood
 קְדֵרָה|a pot
 וַאֲכָלָן|and ate them

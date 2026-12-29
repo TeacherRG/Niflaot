@@ -15,6 +15,15 @@
   try {
     if (/Android/i.test(navigator.userAgent) && matchMedia('(display-mode: browser)').matches) document.documentElement.classList.add('no-inset');
   } catch (e) {}
+  // The language goes into the address (?lang=) before the page is drawn, not after it (src/i18n/index.tsx did it later): Chrome
+  // checks half a second after the first paint whether the page can be listened to and remembers the answer for that exact address.
+  try {
+    var lang = localStorage.getItem('niflaot:lang'), u = new URL(location.href);
+    if (location.pathname === '/' && location.hash.indexOf('#/') === 0 && /^(ru|en|de|uk|he)$/.test(lang) && !u.searchParams.get('lang')) {
+      u.searchParams.set('lang', lang);
+      history.replaceState(history.state, '', u);
+    }
+  } catch (e) {}
   // An old copy of the page after a new version of the site (the browser or the CDN keeps the HTML up to 10 minutes;
   // GitHub Pages removes the old /assets/ files at once): the page asks for code that is no longer there and stays on
   // the static outline forever (16.12.2026: «Цепочка вдвоём» «hangs» on the home outline 10 minutes after a deploy).
