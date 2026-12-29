@@ -5,12 +5,18 @@
 и он обведён золотой рамкой — как «Слушать слайды» на сайте (те же слова: scripts/slides-say.ts, `say` в slides.json).
 
   python3 scripts/tanya-video.py la-25-7 [--tts none] [--slides 1] [--out out/tanya-video]
+  python3 scripts/tanya-video.py today [--date 2027-01-24] --max 300 --upload public   # урок дня — на YouTube
+  python3 scripts/tanya-video.py --yt-check                                          # только вход в YouTube и название канала
+
+today — урок этого дня (в день с двумя уроками — первый); нет его слайдов — ничего не делает. --max N — только урок до N секунд
+(по оценке): длиннее — пропускается до голоса, лимит не тратится. До 3 минут — Short (#Shorts в названии), дольше — обычное видео. --upload — на YouTube (секреты YOUTUBE_*,
+вход и канал — те же, что у scripts/mishlei-video.py; проверяется до сборки видео), --playlist — id плейлиста.
 
 Голос — Gemini TTS (GEMINI_API_KEY, голос Charon — как «Слушать» на сайте), запрос на ≈ 1100 знаков: урок — 2–5 запросов.
 --tts none — без голоса (время блока — по числу знаков): проверить вид. Картинки — rambam-slides/tanya-<id>/pNN.webp.
 Время блока внутри записи — по числу знаков, граница сдвигается к ближайшей паузе диктора: примерно, ± слово.
 """
-import argparse, base64, glob, io, json, math, os, re, subprocess, sys, time, urllib.error, urllib.request, wave
+import argparse, base64, datetime as dt, glob, importlib.util, io, json, math, os, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request, wave
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -174,8 +180,18 @@ def chunks(units):
     return out
 
 
-def make(lesson, tts, out_dir, only):
-    units = json.loads(subprocess.run(['npx', 'tsx', 'scripts/slides-say.ts', lesson], cwd=ROOT, check=True, capture_output=True, text=True).stdout)
+def say(*args):
+    return json.loads(subprocess.run(['npx', 'tsx', 'scripts/slides-say.ts', *args], cwd=ROOT, check=True, capture_output=True, text=True).stdout)
+
+
+def estimate(units):
+    """сколько секунд выйдет видео — до голоса, по числу знаков (диктор — ≈ 13 знаков в секунду)"""
+    pages = len({u['slide'] for u in units})
+    return sum(len(u['text']) / 13 + 0.35 for u in units) + pages * 1.5 + 3
+
+
+def make(lesson, tts, out_dir, only, units=None):
+    units = units or say(lesson)
     meta_path = os.path.join(ROOT, f'src/tanya/pages/{lesson}.json')
     meta = json.load(open(meta_path, encoding='utf-8')) if os.path.exists(meta_path) else {}
     title = f"Тания · глава {meta['chapter']}" if meta.get('chapter') else 'Тания — урок в день'
@@ -247,18 +263,75 @@ def make(lesson, tts, out_dir, only):
     ff.stdin.close()
     if ff.wait(): sys.exit('ffmpeg не собрал видео')
     print(f'{out}: {at:.0f} с, блоков {sum(1 for x in timeline if x[2])}')
-    return out
+    return out, at, title, sub
+
+
+# ---------- YouTube ----------
+
+def mishlei():
+    """вход в YouTube и канал — одни на все видео проекта: scripts/mishlei-video.py"""
+    spec = importlib.util.spec_from_file_location('mishlei_video', os.path.join(ROOT, 'scripts/mishlei-video.py'))
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    return m
+
+
+def yt_upload(path, lesson, seconds, title, sub, privacy, playlist=None):
+    m = mishlei()
+    slides = json.load(open(os.path.join(ROOT, f'public/tanya/slides/{lesson}/slides.json'), encoding='utf-8'))['slides']
+    names = [x['title'] for x in slides if x.get('title')]
+    head = f'{title}: {names[0]}' if names else title
+    short = seconds <= 180
+    body = '\n'.join([f'{title} · {sub}', *(f'— {n}' for n in names), '', 'Тания — урок в день: текст, перевод слов и слайды — бесплатно',
+                      'https://niflaot.app/tanya/', '', 'Слайды — общественное достояние (CC0 1.0).', f'©niflaot.app {m.hebrew_year()}'])
+    meta = {'snippet': {'title': (head[:90] + ' #Shorts') if short else head[:100], 'description': body[:4900],
+                        'tags': ['Тания', 'Хасидут', 'Хабад', 'Алтер Ребе', 'Нифлаот'], 'categoryId': '27',
+                        'defaultLanguage': 'ru', 'defaultAudioLanguage': 'ru'},
+            'status': {'privacyStatus': privacy, 'selfDeclaredMadeForKids': False}}
+    tok = m.yt_token()
+    req = urllib.request.Request('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',
+                                 data=json.dumps(meta).encode(), method='POST',
+                                 headers={'Authorization': f'Bearer {tok}', 'Content-Type': 'application/json; charset=UTF-8',
+                                          'X-Upload-Content-Type': 'video/mp4'})
+    with urllib.request.urlopen(req) as r: loc = r.headers['Location']
+    put = urllib.request.Request(loc, data=open(path, 'rb').read(), method='PUT', headers={'Content-Type': 'video/mp4', 'Authorization': f'Bearer {tok}'})
+    with urllib.request.urlopen(put, timeout=900) as r: vid = json.load(r)['id']
+    print(f'  YouTube: https://youtu.be/{vid} ({privacy}{", Short" if short else ""})')
+    if playlist:
+        pl = {'snippet': {'playlistId': playlist, 'resourceId': {'kind': 'youtube#video', 'videoId': vid}}}
+        urllib.request.urlopen(urllib.request.Request('https://www.googleapis.com/youtube/v3/playlistItems?part=snippet',
+                               data=json.dumps(pl).encode(), method='POST',
+                               headers={'Authorization': f'Bearer {tok}', 'Content-Type': 'application/json'}))
+    return vid
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('lesson', help='урок: la-25-7 (папка public/tanya/slides/)')
+    ap.add_argument('lesson', nargs='?', help='урок: la-25-7 (папка public/tanya/slides/) или today — урок дня')
+    ap.add_argument('--date', help='день для today: 2027-01-24 (иначе — сегодня)')
+    ap.add_argument('--max', type=int, help='только урок до стольких секунд (по оценке); длиннее — пропустить')
+    ap.add_argument('--upload', choices=['public', 'unlisted', 'private'], help='загрузить на YouTube')
+    ap.add_argument('--playlist', help='id плейлиста YouTube')
+    ap.add_argument('--yt-check', action='store_true', help='только проверить вход в YouTube и показать канал')
     ap.add_argument('--tts', default='gemini', choices=['gemini', 'none'])
     ap.add_argument('--slides', help='только эти страницы: 1 · 1,2')
     ap.add_argument('--out', default=os.path.join(ROOT, 'out/tanya-video'))
     a = ap.parse_args()
+    if a.yt_check or a.upload:   # вход — до сборки: не тратить голос на видео, которое некуда загрузить
+        m = mishlei(); m.yt_channel(m.yt_token())
+        if a.yt_check: return
+    lesson = a.lesson
+    if not lesson: ap.error('нужен урок или today')
+    if lesson == 'today':
+        day = a.date or dt.date.today().isoformat()
+        ids = say('--day', day)
+        if not ids: print(f'{day}: слайдов урока дня нет — видео не делается'); return
+        lesson = ids[0]; print(f'{day}: урок {lesson}')
+    units = say(lesson)
+    if a.max and estimate(units) > a.max:
+        print(f'{lesson}: ≈ {estimate(units):.0f} с — длиннее {a.max} с, пропущен (--max)'); return
     os.makedirs(a.out, exist_ok=True)
-    make(a.lesson, a.tts, a.out, {int(x) for x in a.slides.split(',')} if a.slides else None)
+    out, seconds, title, sub = make(lesson, a.tts, a.out, {int(x) for x in a.slides.split(',')} if a.slides else None, units)
+    if a.upload: yt_upload(out, lesson, seconds, title, sub, a.upload, a.playlist)
 
 
 if __name__ == '__main__':
