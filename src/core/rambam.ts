@@ -62,6 +62,8 @@ export interface Slide {
   hl: [number, number] | null;
   title: string;
   text: string;
+  /** the blocks of the slide, as the voice reads them, and where each stands on the picture (src/core/slidesNarration.ts) */
+  say?: { t: string; b: [number, number, number, number] }[];
 }
 /** {word key: [translation, base form?, id in the Tanakh dictionary («Мои слова»)?]} */
 /** слово текста → [перевод этой формы, основная форма, словарь (номер Стронга или h:<слово>), значение основной формы] */

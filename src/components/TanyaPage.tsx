@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { useI18n, uiLang } from '../i18n';
 import { TopBar } from './TopBar';
 import { Colophon } from './Colophon';
@@ -10,6 +10,8 @@ import { addDays, heNum, rmLang, slideSrc, type Slide } from '../core/rambam';
 import { loadTanyaSlides, loadTanyaText, loadTanyaWords, portionsOn, tanyaPdf, tanyaWord, tanyaWords, useTanyaDone, type TanyaText, type TanyaWords } from '../core/tanya';
 import { RambamWord } from './RambamWord';
 import { useFocus, useSlideSync } from './slideSync';
+import { ListenBar } from './ListenBar';
+import { slideKey, slideOfKey, tanyaSlidesSlug } from '../core/slidesNarration';
 
 const weekday = (iso: string, locale: string) => {
   const w = new Intl.DateTimeFormat(uiLang(locale), { weekday: 'long', timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`));
@@ -70,6 +72,28 @@ export function TanyaPage({ date: asked }: { date?: string }) {
   const focus = useFocus();
   const id = ids[0] ?? '';
   const { active, lit, textBox, track, aside, goSlide, onTrack, openUnit } = useSlideSync(slides, id);
+
+  // «Слушать слайды»: the block the voice reads now — [slide, block]; the slide with it comes into view by itself
+  const [said, setSaid] = useState<[number, number] | null>(null);
+  const shown = useRef(active);
+  shown.current = active;
+  const onRead = useCallback(
+    (key: string) => {
+      const at = slideOfKey(key);
+      setSaid(at);
+      if (at && at[0] !== shown.current) goSlide(at[0]);
+    },
+    [goSlide],
+  );
+  const onIdle = useCallback(() => setSaid(null), []);
+  useEffect(() => setSaid(null), [id]);
+  const saidBox = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    const el = saidBox.current;
+    if (!said || !el) return;
+    const r = el.getBoundingClientRect();
+    if (r.top < 70 || r.bottom > innerHeight - 90) el.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }, [said]);
 
   useEffect(() => {
     let live = true;
@@ -171,13 +195,25 @@ export function TanyaPage({ date: asked }: { date?: string }) {
                 <span aria-hidden="true">⟲</span> {t('rm.rotate')}
               </p>
             )}
+            {slides && (
+              <div className="rm-listen no-print">
+                <ListenBar key={id} slug={tanyaSlidesSlug(id)} lang="ru" title={t('tanya.slides')} btn="tanya.listen" doneKey="tanya.listened" follow onRead={onRead} onIdle={onIdle} from={slideKey(active, 0)} />
+              </div>
+            )}
             <div className={slides ? `rm-split${slides[0]?.h > slides[0]?.w ? ' rm-book' : ''}` : 'rm-split solo'} style={slides?.[0] ? ({ '--rm-ar': `${slides[0].w} / ${slides[0].h}` } as CSSProperties) : undefined}>
               {slides && (
                 <aside className="rm-slides" aria-label={t('tanya.slides')} ref={aside}>
                   <div className="rm-track" ref={track} onScroll={onTrack} dir="ltr">
                     {slides.map((s, k) => (
                       <figure key={s.img} className="rm-slide">
-                        <img src={imgOf(s.img)} width={s.w} height={s.h} alt={`${s.title}. ${s.text}`} loading={k < 2 ? 'eager' : 'lazy'} decoding="async" />
+                        <div className="rm-shot">
+                          <img src={imgOf(s.img)} width={s.w} height={s.h} alt={`${s.title}. ${s.text}`} loading={k < 2 ? 'eager' : 'lazy'} decoding="async" />
+                          {said?.[0] === k &&
+                            (() => {
+                              const b = s.say?.[said[1]]?.b ?? [0, 0, 1, 1];
+                              return <i className="rm-said" ref={saidBox} aria-hidden="true" style={{ left: `${b[0] * 100}%`, top: `${b[1] * 100}%`, width: `${b[2] * 100}%`, height: `${b[3] * 100}%` }} />;
+                            })()}
+                        </div>
                       </figure>
                     ))}
                   </div>
