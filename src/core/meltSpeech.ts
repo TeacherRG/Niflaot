@@ -7,7 +7,7 @@
  */
 import { useEffect, useReducer, useRef } from 'react';
 import { SOUND, partHash, softEdges } from './speech';
-import { heSpoken } from './tanakhNarration';
+import { heSpoken } from './heSpoken';
 import { speakHe, useHeVoice } from './heSpeech';
 import { softStop, steady } from './audioOut';
 

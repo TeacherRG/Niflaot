@@ -1,21 +1,17 @@
 /**
  * «Слушать»: records the parts ahead, so no listener waits — every part of the lessons (their parts are on the site,
- * `SITE_URL/tts/<lang>/<slug>.json`) and the passages of the Prophets / Writings from today for `--days` days (only days
- * translated into the language — src/core/tanakhNarration.ts, the same code as the page and the worker). A part that is
+ * `SITE_URL/tts/<lang>/<slug>.json`; the passages of the day are not read aloud any more — owner, 29.12.2026). A part that is
  * recorded already comes back at once; a new one is recorded by the worker (assistant/src/tts.ts) with Gemini TTS.
  * The worker lets 20 new recordings a minute from one address through (`LIMITER`), so the parts go one by one; Gemini's
  * per-minute limit — wait and go on, the daily limit of every model (the worker moves on to the next model itself) — stop (the
  * reason comes from the worker in `X-Quota`); a failure of Gemini (502, the reason — `X-Error`) is tried once more, and after two
  * failed parts in a row the rest of that lesson / day is left for the next run (failures spend the limit too).
  *
- *   npx tsx scripts/tts-prerecord.ts [--lang ru] [--days 14] [--lessons-only] [--dry]
+ *   npx tsx scripts/tts-prerecord.ts [--lang ru] [--dry]
  * Needs ASSISTANT_URL (the worker); the site — SITE_URL (default https://niflaot.app).
  * Run by .github/workflows/tts-prerecord.yml.
  */
-import { readFileSync, existsSync } from 'node:fs';
 import { LESSONS } from '../src/lessons';
-import { tanakhLang, tanakhNarration, tanakhSlug } from '../src/core/tanakhNarration';
-import { CYCLE, localToday } from '../src/core/tanakh';
 
 const arg = (name: string, def: string) => {
   const i = process.argv.indexOf(`--${name}`);
@@ -23,7 +19,6 @@ const arg = (name: string, def: string) => {
 };
 const flag = (name: string) => process.argv.includes(`--${name}`);
 const lang = arg('lang', 'ru') as 'ru' | 'en' | 'de';
-const days = Number(arg('days', '14'));
 const SITE = (process.env.SITE_URL ?? 'https://niflaot.app').replace(/\/$/, '');
 const WORKER = (process.env.ASSISTANT_URL ?? '').replace(/\/$/, '');
 if (!WORKER && !flag('dry')) throw new Error('ASSISTANT_URL is not set');
@@ -38,19 +33,6 @@ for (const l of LESSONS) {
   }
   const n = (await r.json()) as { parts: { h: string; label: string }[] };
   n.parts.forEach((p, k) => jobs.push({ slug: l.slug, label: `${l.slug} ${k + 1}/${n.parts.length}`, h: p.h }));
-}
-if (!flag('lessons-only')) {
-  const today = localToday();
-  for (const d of CYCLE.filter((x) => x.date >= today).slice(0, days)) {
-    const file = `public/tanakh/${d.date}.json`;
-    if (!existsSync(file)) continue;
-    const day = JSON.parse(readFileSync(file, 'utf8'));
-    if (tanakhLang(day, lang) !== lang) continue;
-    for (const s of ['neviim', 'ketuvim'] as const) {
-      const n = await tanakhNarration(day, s, lang);
-      n?.parts.forEach((p, k) => jobs.push({ slug: tanakhSlug(s, d.date), label: `${s} ${d.date} ${k + 1}/${n.parts.length}`, h: p.h }));
-    }
-  }
 }
 console.log(`${jobs.length} parts (${lang})`);
 if (flag('dry')) process.exit(0);

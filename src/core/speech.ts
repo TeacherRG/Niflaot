@@ -1,6 +1,6 @@
 /**
- * «Слушать»: what the lessons (src/core/narration.ts) and the passages of the Prophets and Writings
- * (src/core/tanakhNarration.ts) share — the text said aloud in parts (≤ MAX_PART: a part is recorded in one go by
+ * «Слушать»: what the lessons (src/core/narration.ts) and the texts of paragraphs
+ * (src/core/paraNarration.ts) share — the text said aloud in parts (≤ MAX_PART: a part is recorded in one go by
  * the worker assistant/src/tts.ts), the Names said as Chabad says them (`spoken`), never written out, and the address
  * of a part (`partHash`). No heavy imports: the worker bundles this module too.
  */
@@ -9,7 +9,7 @@ import { displayNames } from './names';
 export type NarrationLang = 'ru' | 'en' | 'de';
 /** and Ukrainian — so far only «Рассказы Танаха» are read in it (src/core/storyNarration.ts) */
 export type VoiceLang = NarrationLang | 'uk';
-/** a narration's language: also `he` — the Hebrew verses of a passage of the day (src/core/tanakhNarration.ts) */
+/** a narration's language: also `he` — Hebrew texts of «Святое чтение» and «Святой язык» */
 export type SpokenLang = NarrationLang | 'he';
 
 /** a new version records everything anew (the way the text is put together changed) */

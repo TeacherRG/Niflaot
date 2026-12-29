@@ -16,7 +16,7 @@ type Status = 'off' | 'loading' | 'playing' | 'paused' | 'error' | 'done';
  * part; the next part is asked for together with the one to play (nothing is recorded ahead — the owner, 27.10.2026: the
  * first press records them, two at a time, so the next one is ready when this one ends). The first listener of a part waits while it is recorded (the note
  * says so); everyone after gets it at once. Hidden when the lesson has no recording (no assistant / dev build).
- * `load` — the parts made on the page (a passage of the Prophets / Writings: src/core/tanakhNarration.ts); a lesson's
+ * `load` — the parts made on the page (a story, a text of «Святое чтение»); a lesson's
  * are loaded from the site.
  */
 export function ListenBar({

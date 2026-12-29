@@ -66,7 +66,6 @@ import { readingMinutes, type DayVerse } from '../src/core/tanakh';
 import { civilDate, hebrewNumber } from '../src/core/hebrewDate';
 import { CHAPTERS, dailyPortion, stripTaamim, weekdayPortion } from '../src/core/reading';
 import { HEMSHECH, allPassages, passageDate } from '../src/core/hemshech';
-import { hemshechNarration, hemshechSlug } from '../src/core/hemshechNarration';
 import { storyNarration, storySlug } from '../src/core/storyNarration';
 import { STORIES_TOTAL, allStories, storyPath, type StoriesIndex, type Story, type StoryLang } from '../src/core/stories';
 import { storyPlace } from '../src/core/storyLessons';
@@ -1962,16 +1961,6 @@ for (const l of LESSONS)
     writeFileSync(`${DIST}/tts/${lang}/${l.slug}.json`, JSON.stringify(n));
     narrated++;
   }
-
-/* ───── «Слушать» «Ґемшех»: every passage in parts, in each language of the page (src/core/hemshechNarration.ts) ───── */
-for (const lang of ['ru', 'en', 'de'] as const) {
-  mkdirSync(`${DIST}/tts/${lang}`, { recursive: true });
-  for (const { p } of allPassages()) {
-    const n = await hemshechNarration(p.title[lang], p[lang], lang);
-    writeFileSync(`${DIST}/tts/${lang}/${hemshechSlug(p.id)}.json`, JSON.stringify(n));
-    narrated++;
-  }
-}
 
 /* ───── «Слушать рассказ»: «Рассказы Танаха» на всех языках рассказов (src/core/storyNarration.ts) ───── */
 mkdirSync(`${DIST}/tts/uk`, { recursive: true });

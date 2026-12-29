@@ -1,7 +1,5 @@
 import type { MessageKey } from '../i18n/locales/ru';
-import { ListenBar } from './ListenBar';
 import { AddCourse } from './AddCourse';
-import { readKey, tanakhLang, tanakhNarration, tanakhSlug } from '../core/tanakhNarration';
 import { Fragment, useCallback, useEffect, useRef, useState, useMemo } from 'react';
 import { ChainInvite } from './ChainInvite';
 import { storyOfVerses, useStories } from '../core/stories';
@@ -242,7 +240,7 @@ const nb = (tr: Tr | null, x?: string) =>
  * translation in that language: Rashi — in English, marked; Metzudat David — in Hebrew, with a note (when only the
  * translation is shown, the Hebrew stands in).
  */
-function Comm({ c, by, he, tr, read }: { c: Commentary; by: string; he: boolean; tr: Tr | null; read?: (k: number) => string }) {
+function Comm({ c, by, he, tr }: { c: Commentary; by: string; he: boolean; tr: Tr | null }) {
   const { t } = useI18n();
   const own = tr ? c[tr] : undefined;
   const en = !own && tr && tr !== 'en' ? c.en : undefined;
@@ -250,8 +248,7 @@ function Comm({ c, by, he, tr, read }: { c: Commentary; by: string; he: boolean;
   const pending = !!tr && !own && !en && !!c.he;
   if (!showHe && !own && !en) return null;
   const heP = (x: string, k: number) => <p key={`h${k}`} className="he" lang="he" dir="rtl" dangerouslySetInnerHTML={{ __html: x }} />;
-  // `data-read` — «Слушать» lights the heard word here (Metzudat David's comments in the translation that is read)
-  const trP = (x: string, k: number) => <p key={`t${k}`} lang={own ? tr! : 'en'} data-read={own && read ? read(k) : undefined} dangerouslySetInnerHTML={{ __html: nb(own ? tr : 'en', x)! }} />;
+  const trP = (x: string, k: number) => <p key={`t${k}`} lang={own ? tr! : 'en'} dangerouslySetInnerHTML={{ __html: nb(own ? tr : 'en', x)! }} />;
   const trs = own ?? en;
   // side by side: comment by comment in rows — the translation on the left, the Hebrew on the right
   const pairs = showHe && trs;
@@ -356,7 +353,7 @@ function Verses({ verses, he, tr, md, rashi, parse, atlas, keys, living, notes }
                 />
               )}
               {he && (
-                <p className="tk-he he" lang="he" dir="rtl" data-read={notes ? readKey(v, 'he') : undefined}>
+                <p className="tk-he he" lang="he" dir="rtl">
                   <span className="tk-vn no-speak" aria-label={`${v.c}:${v.v}`} title={`${v.c}:${v.v}`}>
                     {hebrewNumber(Number(v.v)).replace(/[׳״]/g, '')}
                   </span>
@@ -364,13 +361,13 @@ function Verses({ verses, he, tr, md, rashi, parse, atlas, keys, living, notes }
                 </p>
               )}
               {text && (
-                <p className="tk-en" lang={tr!} data-read={notes ? readKey(v, 't') : undefined}>
+                <p className="tk-en" lang={tr!}>
                   {text}
                   {tr === 'en' && v.enFrom && <small className="fn"> ({v.enFrom})</small>}
                 </p>
               )}
               {vref && <VerseNoteBox key={`${key}-${editing === key}`} vref={vref} entry={store[key]} editing={editing === key} onDone={(edit) => setEditing(edit ? key : null)} />}
-              {md && v.md && <Comm c={v.md} by={t('tanakh.md')} he={he} tr={tr} read={notes ? (k) => readKey(v, `md${k}`) : undefined} />}
+              {md && v.md && <Comm c={v.md} by={t('tanakh.md')} he={he} tr={tr} />}
               {rashi && v.rashi && <Comm c={v.rashi} by={t('tanakh.rashi')} he={he} tr={tr} />}
             </section>
           </Fragment>
@@ -472,46 +469,7 @@ function PrintMenu({ other, both, setBoth }: { other: Section; both: boolean; se
   );
 }
 
-/** «Слушать отрывок»: на каком языке — одной кнопкой со списком (владелец, 16.12.2026: «всё в одну строчку») */
-function ListenLangMenu({ lang, setLang }: { lang: 'tr' | 'he'; setLang: (l: 'tr' | 'he') => void }) {
-  const { t } = useI18n();
-  const [open, setOpen] = useState(false);
-  const root = useRef<HTMLDivElement>(null);
-  const close = useCallback(() => setOpen(false), []);
-  useDismiss(open, root, close);
-  const name = (l: 'tr' | 'he') => (l === 'he' ? <span lang="he">עברית</span> : t('listen.langTr'));
-  return (
-    <div className="tk-print" ref={root}>
-      <button type="button" className="lang-btn tk-print-btn tk-listen-btn" aria-label={t('listen.langLabel')} title={t('listen.langLabel')} aria-haspopup="true" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-        <Icon name="globe" size={16} />
-        <span>{name(lang)}</span>
-        <span aria-hidden="true">▾</span>
-      </button>
-      {open && (
-        <ul className="lang-list tk-listen-list" role="listbox" aria-label={t('listen.langLabel')}>
-          {(['tr', 'he'] as const).map((l) => (
-            <li key={l}>
-              <button
-                type="button"
-                role="option"
-                aria-selected={lang === l}
-                className={lang === l ? 'on' : ''}
-                onClick={() => {
-                  setLang(l);
-                  close();
-                }}
-              >
-                {name(l)}
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
-}
-
-/** «ⓘ» рядом со «Слушать отрывок»: подсказки к тексту (слова на иврите, маячки) — вместо строк над стихами */
+/** «ⓘ» над стихами: подсказки к тексту (слова на иврите, маячки) — вместо строк над стихами */
 /**
  * `#/neviim[/<date>]`, `#/ketuvim[/<date>]` — «Пророки» / «Писания»: the passage of the day of the three-year cycle
  * (src/core/tanakhCycle.ts): the Hebrew verse, its translation and the commentaries — Metzudat David and Rashi.
@@ -536,20 +494,6 @@ export function TanakhPage({ section, date }: { section: Section; date?: string 
     setModeState(m);
     try {
       localStorage.setItem('niflaot:tanakh-mode', m);
-    } catch {}
-  };
-  // «Слушать»: the translation with Metzudat David, or the Hebrew verses (owner, 02.12.2026); remembered on the device
-  const [listenLang, setListenLangState] = useState<'tr' | 'he'>(() => {
-    try {
-      return localStorage.getItem('niflaot:listen-lang') === 'he' ? 'he' : 'tr';
-    } catch {
-      return 'tr';
-    }
-  });
-  const setListenLang = (l: 'tr' | 'he') => {
-    setListenLangState(l);
-    try {
-      localStorage.setItem('niflaot:listen-lang', l);
     } catch {}
   };
   const [printBoth, setPrintBoth] = usePrintBoth();
@@ -667,11 +611,8 @@ export function TanakhPage({ section, date }: { section: Section; date?: string 
   const want = trOf(view.text);
   const missing = want === 'ru' || want === 'de' ? soon[want] : false;
   const tr = missing ? 'en' : want;
-  // «Слушать» reads the translation shown on the page (owner, 02.12.2026: «выбрал немецкий — озвучка на русском»); only Hebrew
-  // shown — the site's language
-  const spoken = content ? tanakhLang(content, want ?? locale) : 'en';
   const isToday = day.date === today;
-  // подсказки к тексту — в кнопке «ⓘ» рядом со «Слушать отрывок» (владелец, 16.12.2026: «убери это в кнопку информация»)
+  // подсказки к тексту — в кнопке «ⓘ» над стихами (владелец, 16.12.2026: «убери это в кнопку информация»)
   // о трёхлетнем цикле — в «ⓘ» внизу, рядом с источниками (владелец, 22.12.2026)
   const cycleText = t(plan.annual ? 'tanakh.personalCycle' : 'tanakh.cycle', { start: civilDate(cycle[0].date, locale), end: civilDate(cycle[cycle.length - 1].date, locale), days: cycle.length });
   const hints: { key: MessageKey; dot?: boolean }[] =
@@ -760,25 +701,10 @@ export function TanakhPage({ section, date }: { section: Section; date?: string 
           </div>
           )}
           {missing && <p className="tk-note">{t(want === 'de' ? 'tanakh.deMissing' : 'tanakh.ruMissing')}</p>}
-          {/* «Слушать»: the translation and Metzudat David read aloud (src/core/tanakhNarration.ts) */}
-          {sec && content && mode !== 'grammar' && (
-            <>
-              <ListenBar
-                key={`${section}-${day.date}-${spoken}-${listenLang}`}
-                slug={tanakhSlug(section, day.date)}
-                lang={listenLang === 'he' ? 'he' : spoken}
-                title={title}
-                passage
-                follow
-                load={() => tanakhNarration(content, section, listenLang === 'he' ? 'he' : spoken)}
-                extra={
-                  <>
-                    <ListenLangMenu lang={listenLang} setLang={setListenLang} />
-                    {hints.length > 0 && <InfoMenu hints={hints} />}
-                  </>
-                }
-              />
-            </>
+          {sec && content && mode !== 'grammar' && hints.length > 0 && (
+            <div className="tk-info-row no-print">
+              <InfoMenu hints={hints} />
+            </div>
           )}
 
           {/* тот же отрывок простыми словами — «Рассказы Танаха» */}

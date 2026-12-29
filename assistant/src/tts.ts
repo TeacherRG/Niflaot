@@ -2,9 +2,9 @@
  * «Слушать» — the lessons and the passages of the day read aloud by a male voice of Gemini TTS (secret GEMINI_API_KEY).
  * Written anew 02.12.2026 (the owner: «не работает — удали модули озвучки и напиши заново»).
  *
- *   GET /tts/<lang>/<slug>/<hash>.wav — one part of a lesson (`SITE_URL/tts/<lang>/<slug>.json`, scripts/prerender.ts)
- *   or of a passage of the day (`<slug>` = `neviim-<date>` / `ketuvim-<date>`, built from `SITE_URL/tanakh/<date>.json`
- *   by src/core/tanakhNarration.ts — the same code as the page). The text never comes from the request: nobody can make
+ *   GET /tts/<lang>/<slug>/<hash>.wav — one part of a lesson or a story (`SITE_URL/tts/<lang>/<slug>.json`,
+ *   scripts/prerender.ts). The passages of the day of the Prophets / Writings and «Ґемшех» are not read aloud any more
+ *   (owner, 29.12.2026). The text never comes from the request: nobody can make
  *   the worker speak (and pay for) other texts, and a changed text has a new hash. One exception: «🔊 Прослушать страницу»
  *   (`POST /tts/<lang>/page`, slug `page`) — the page sends its own text, from the site's Origin, through the rate limit and
  *   with a daily budget of its own (PAGE_DAILY).
@@ -25,7 +25,6 @@
  *  - the 3.8 models answer a WAV file (`audio/wav`), the older ones raw 16-bit PCM (`audio/L16;rate=24000`): both are read.
  */
 import { DurableObject } from 'cloudflare:workers';
-import { parseTanakhSlug, tanakhLang, tanakhNarration, type SpokenDay } from '../../src/core/tanakhNarration';
 import { declick, dropouts, forVoice, healDropouts, MAX_DROPOUTS, MAX_PART, narrowBand, partHash, takesOf } from '../../src/core/speech';
 
 export interface TtsEnv {
@@ -322,16 +321,7 @@ export class Narrator extends DurableObject<TtsEnv> {
       if (!row) throw new NotFound();
       return row.text;
     }
-    const day = parseTanakhSlug(slug);
-    let parts: Part[] | undefined;
-    if (day) {
-      const content = await json<SpokenDay>(`/tanakh/${day.date}.json`);
-      // only in the language the page reads the day in (an untranslated day — English)
-      // the Hebrew verses (`he`), or the translation in the language the page reads the day in (an untranslated day — English)
-      const n =
-        content && (lang === 'he' || tanakhLang(content, lang) === lang) ? await tanakhNarration(content, day.section, lang as 'ru' | 'en' | 'de' | 'he') : null;
-      parts = n?.parts;
-    } else parts = (await json<{ parts?: Part[] }>(`/tts/${lang}/${slug}.json`))?.parts;
+    const parts = (await json<{ parts?: Part[] }>(`/tts/${lang}/${slug}.json`))?.parts;
     const part = parts?.find((p) => p.h === hash);
     if (!part || typeof part.text !== 'string' || !part.text.trim() || part.text.length > MAX_TEXT) throw new NotFound();
     return part.text;

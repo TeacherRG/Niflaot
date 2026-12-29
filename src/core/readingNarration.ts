@@ -7,8 +7,8 @@
  * (dist/tts/<lang>/<slug>.json — the worker reads the text from there), the same code, so the parts' addresses agree.
  */
 import { MAX_PART, NARRATION_VERSION, partHash, type Narration, type NarrationLang, type NarrationPart } from './speech';
-import { countWords, heSpoken } from './tanakhNarration';
-import { hemshechNarration } from './hemshechNarration';
+import { countWords, heSpoken } from './heSpoken';
+import { paraNarration } from './paraNarration';
 
 /** the worker's slug of a text of «Святое чтение»: `reading-ani-maamin`, `reading-ramban` */
 export const textSlug = (id: string) => `reading-${id}`;
@@ -78,7 +78,7 @@ const TITLES: Record<string, Record<NarrationLang, string>> = {
 
 /** a text in the project's translation (the Ramban's letter): the title, then the paragraphs; null — no translation in `lang` */
 export const textTranslation = (id: string, paras: string[] | undefined, lang: NarrationLang) =>
-  paras?.length && TITLES[id] ? hemshechNarration(TITLES[id][lang], paras, lang, textKey) : Promise.resolve(null);
+  paras?.length && TITLES[id] ? paraNarration(TITLES[id][lang], paras, lang, textKey) : Promise.resolve(null);
 
 /** one aliyah of the Chumash: its verses `[ref, he]` */
 export const aliyahItems = (book: string, verses: [string, string][]): HeItem[] => verses.map(([r, he]) => ({ key: verseKey(book, r), he }));

@@ -1,14 +1,9 @@
 /**
- * «Слушать» for a passage of «Ґемшех Самех-Вав» (HemshechPage.tsx; owner, 02.12.2026: «добавь слушать гемшех»): the title
- * and the passage's paragraphs in the language of the page (the Neirot English or the project's translation), in parts of
- * ≤ MAX_PART. scripts/prerender.ts writes them to dist/tts/<lang>/hemshech-<id>.json — the worker reads the text from there,
- * as a lesson's. Each part says which paragraph it reads (`seg`, `hs|<i>`): the word that is heard is lit.
+ * «Слушать» for a text of paragraphs (a story, a text of «Святое чтение»): the title and the paragraphs, in parts of ≤ MAX_PART.
+ * Each part says which paragraph it reads (`seg`): the word that is heard is lit.
  */
 import { MAX_PART, NARRATION_VERSION, paragraphs, partHash, sentence, spoken, type Narration, type VoiceLang, type NarrationPart } from './speech';
-import { countWords } from './tanakhNarration';
-
-export const hemshechSlug = (id: string) => `hemshech-${id}`;
-export const hsKey = (i: number) => `hs|${i}`;
+import { countWords } from './heSpoken';
 
 /** a long paragraph by sentences, so that no part is longer than MAX_PART */
 const pieces = (p: string): string[] => {
@@ -24,8 +19,8 @@ const pieces = (p: string): string[] => {
   return out;
 };
 
-/** `key` — the element a paragraph is read from (the Ramban's letter of «Святое чтение» uses its own: src/core/readingNarration.ts) */
-export async function hemshechNarration(title: string, paras: string[], lang: VoiceLang, key: (i: number) => string = hsKey): Promise<Narration> {
+/** `key` — the element of the page a paragraph is read from (its word is lit as it is heard) */
+export async function paraNarration(title: string, paras: string[], lang: VoiceLang, key: (i: number) => string): Promise<Narration> {
   const parts: Omit<NarrationPart, 'h'>[] = [];
   let text = spoken(sentence(title), lang);
   let seg: NonNullable<NarrationPart['seg']> = [{ n: countWords(text) }];

@@ -1,5 +1,5 @@
-# «Слушать»: records the parts ahead (scripts/tts-prerecord.ts) — every lesson and the passages of the Prophets / Writings
-# for the next days. Only by hand from the Actions tab (language, days): a part is recorded when a listener presses
+# «Слушать»: records the parts of every lesson ahead (scripts/tts-prerecord.ts). Only by hand from the Actions tab
+# (language): a part is recorded when a listener presses
 # «Слушать» (the owner, 27.10.2026: no recording ahead), so nothing runs after a deploy or in the morning any more.
 # Needs the variable ASSISTANT_URL; the worker records with Gemini TTS (secret GEMINI_API_KEY of the worker).
 name: Pre-record narration
@@ -10,9 +10,6 @@ on:
       lang:
         description: 'Language: ru, en or de'
         default: 'ru'
-      days:
-        description: 'Days of the Prophets / Writings from today'
-        default: '14'
 
 concurrency:
   group: tts-prerecord
@@ -29,6 +26,6 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx tsx scripts/tts-prerecord.ts --lang "${{ inputs.lang || 'ru' }}" --days "${{ inputs.days || '14' }}"
+      - run: npx tsx scripts/tts-prerecord.ts --lang "${{ inputs.lang || 'ru' }}"
         env:
           ASSISTANT_URL: ${{ vars.ASSISTANT_URL }}

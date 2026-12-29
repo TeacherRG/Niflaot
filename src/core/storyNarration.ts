@@ -4,7 +4,7 @@
  * сборка пишет в dist/tts/<язык>/story-<n>.json (scripts/prerender.ts) — сервер берёт текст оттуда, как у уроков.
  * `data-read="st|<i>"` — элемент страницы, который звучит (подсветка — src/core/listenFollow.ts).
  */
-import { hemshechNarration } from './hemshechNarration';
+import { paraNarration } from './paraNarration';
 import { sentence, type Narration } from './speech';
 import type { Story, StoryLang } from './stories';
 
@@ -38,4 +38,4 @@ export const storyTexts = (s: Story, lang: StoryLang): string[] => [
 /** номер заголовка части `i` в storyTexts */
 export const partStart = (s: Story, i: number) => 1 + s.parts.slice(0, i).reduce((a, p) => a + (p.h ? 1 : 0) + p.p.length, 0);
 
-export const storyNarration = (s: Story, lang: StoryLang): Promise<Narration> => hemshechNarration(aloud(s.title), storyTexts(s, lang), lang, storyKey);
+export const storyNarration = (s: Story, lang: StoryLang): Promise<Narration> => paraNarration(aloud(s.title), storyTexts(s, lang), lang, storyKey);

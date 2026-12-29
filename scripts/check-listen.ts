@@ -1,14 +1,12 @@
 /**
- * «Слушать» с подсветкой слова (src/core/listenFollow.ts) и чтение стихов на иврите (src/core/tanakhNarration.ts):
- * у каждой части каждого дня цикла сегменты покрывают её текст слово в слово; Имена в иврите — как при учёбе;
+ * «Слушать» с подсветкой слова (src/core/listenFollow.ts) и иврит вслух (src/core/heSpoken.ts):
+ * сегменты каждой части покрывают её текст слово в слово; Имена в иврите — как при учёбе;
  * слова раскладываются по паузам записи.
  */
 import { readFileSync, readdirSync } from 'node:fs';
-import { heSpoken, heWord, tanakhLang, tanakhNarration, type SpokenDay } from '../src/core/tanakhNarration';
+import { heSpoken, heWord } from '../src/core/heSpoken';
 import { pausesOf, wordAt, wordStarts } from '../src/core/listenFollow';
 import { partHash, softEdges } from '../src/core/speech';
-import { allPassages } from '../src/core/hemshech';
-import { hemshechNarration } from '../src/core/hemshechNarration';
 import { LABELS, aloud, partStart, storyNarration, storyTexts } from '../src/core/storyNarration';
 import { STORIES_TOTAL, type Story } from '../src/core/stories';
 import ruMessages from '../src/i18n/locales/ru';
@@ -52,49 +50,8 @@ for (const [w, want] of SAMPLES) {
 if (heSpoken('יְהוָה צְבָאוֹת') !== 'הַשֵּׁם צְבָקוֹת') fail(`צבאות after the Name: ${heSpoken('יְהוָה צְבָאוֹת')}`);
 if (heSpoken('שָׂרֵי צְבָאוֹת') !== 'שָׂרֵי צְבָאוֹת') fail('צבאות of an army is not a Name');
 
-// 2. every part of every day: the segments cover the text word for word; the Hebrew has no Name left
-const days = readdirSync('public/tanakh').filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f));
+// 2. the parts of the stories and of «Святое чтение» cover their text word for word
 let parts = 0;
-for (const f of days) {
-  const day = JSON.parse(readFileSync(`public/tanakh/${f}`, 'utf8')) as SpokenDay;
-  for (const section of ['neviim', 'ketuvim'] as const) {
-    for (const lang of ['ru', 'en', 'de', 'he'] as const) {
-      const l = lang === 'he' ? 'he' : tanakhLang(day, lang);
-      if (l !== lang) continue;
-      const n = await tanakhNarration(day, section, l);
-      for (const p of n?.parts ?? []) {
-        parts++;
-        const words = p.text.split(/\s+/).filter(Boolean).length;
-        const seg = (p.seg ?? []).reduce((a, s) => a + s.n, 0);
-        if (words !== seg) fail(`${f} ${section} ${lang}: «${p.label}» — ${words} words, segments ${seg}`);
-        if (lang === 'he')
-          // split first: the maqaf (U+05BE) is in the range of the marks
-          for (const w of p.text.split(/[\s־]+/).map((x) => x.replace(/[\u0591-\u05C7[\]().]/g, '')))
-            if (/יהוה|^[ובכלמה]{0,2}אלהי|^[ובכלמה]{0,2}אלהים$/.test(w)) fail(`${f} ${section}: a Name is said as written — ${w}`);
-      }
-    }
-  }
-}
-// «Ґемшех»: every passage in each language — the segments cover the text, a paragraph split between parts adds up whole
-for (const { p } of allPassages())
-  for (const lang of ['ru', 'en', 'de'] as const) {
-    const n = await hemshechNarration(p.title[lang], p[lang], lang);
-    const read = new Map<string, number>();
-    for (const part of n.parts) {
-      parts++;
-      const words = part.text.split(/\s+/).filter(Boolean).length;
-      const seg = (part.seg ?? []).reduce((a, x) => a + x.n, 0);
-      if (words !== seg) fail(`hemshech ${p.id} ${lang}: ${words} words, segments ${seg}`);
-      if (part.text.length > 1200) fail(`hemshech ${p.id} ${lang}: a part of ${part.text.length} characters`);
-      for (const x of part.seg ?? []) if (x.k) {
-        if ((x.o ?? 0) !== (read.get(x.k) ?? 0)) fail(`hemshech ${p.id} ${lang}: ${x.k} piece starts at ${x.o}`);
-        read.set(x.k, (read.get(x.k) ?? 0) + x.n);
-        if (x.t && read.get(x.k)! > x.t) fail(`hemshech ${p.id} ${lang}: ${x.k} longer than its paragraph`);
-      }
-    }
-    if (read.size !== p[lang].length) fail(`hemshech ${p.id} ${lang}: ${read.size} of ${p[lang].length} paragraphs read`);
-  }
-
 // «Рассказы Танаха»: сегменты покрывают рассказ по порядку страницы, Имена сказаны словами
 for (const [lang, m] of [['ru', ruMessages], ['de', deMessages], ['en', enMessages], ['uk', ukMessages]] as const)
   if (LABELS[lang][0] !== m['stories.lesson'] || LABELS[lang][1] !== m['stories.think']) fail(`LABELS ${lang}: not the page's headings`);
@@ -166,10 +123,11 @@ if (heReading('בְּרֵאשִׁ֖ית בָּרָ֣א אֱלֹהִ֑ים') !== 
     }
 }
 
-// the address of a part is its text alone: the Russian recordings made before stay theirs
-const d0 = JSON.parse(readFileSync(`public/tanakh/${days[0]}`, 'utf8')) as SpokenDay;
-const n0 = await tanakhNarration(d0, 'neviim', 'en');
-if (n0 && n0.parts[0].h !== (await partHash('en', n0.parts[0].text))) fail('the address of a part');
+// the address of a part is its text alone
+{
+  const n0 = await storyNarration(JSON.parse(readFileSync('public/stories/1.json', 'utf8')) as Story, 'ru');
+  if (n0.parts[0].h !== (await partHash('ru', n0.parts[0].text))) fail('the address of a part');
+}
 
 // 3. the words between the pauses: a second of silence in the middle — the word after it starts after it
 const rate = 24000;
@@ -222,4 +180,4 @@ if (failed) {
   console.error(`✗ «Слушать» с подсветкой: ${failed} problems`);
   process.exit(1);
 }
-console.log(`✓ «Слушать» с подсветкой: ${parts} parts of ${days.length} days (ru, en, de, he), the passages of «Ґемшех», the texts of «Святое чтение» and the Chumash — the segments cover the text; the Names in Hebrew; the words between the pauses`);
+console.log(`✓ «Слушать» с подсветкой: ${parts} parts — the stories, the texts of «Святое чтение» and the Chumash — the segments cover the text; the Names in Hebrew; the words between the pauses`);
