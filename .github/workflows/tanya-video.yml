@@ -1,0 +1,46 @@
+# «Тания — урок в день»: короткое видео из слайдов урока (слайд, голос, рамка звучащего блока) — scripts/tanya-video.py.
+# Голос — Gemini TTS (секрет GEMINI_API_KEY; урок — 2–5 запросов из дневного лимита «Слушать»). Видео — файлом во вкладке Actions.
+# Вручную (урок — папка public/tanya/slides/) или пушем scripts/data/tanya-video.txt с id урока. Никуда не публикует.
+name: Tanya video
+
+on:
+  workflow_dispatch:
+    inputs:
+      lesson:
+        description: 'Урок: la-23-4'
+        required: true
+  push:
+    branches: ['claude/**']
+    paths: ['scripts/data/tanya-video.txt']
+
+concurrency:
+  group: tanya-video
+  cancel-in-progress: false
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: ffmpeg, шрифты Noto, Pillow
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core
+          pip install --quiet pillow numpy
+      - name: Видео
+        env:
+          LESSON: ${{ inputs.lesson }}
+        run: python3 scripts/tanya-video.py "${LESSON:-$(head -1 scripts/data/tanya-video.txt | tr -cd 'a-z0-9-')}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: tanya-video
+          path: out/tanya-video/*.mp4
+          retention-days: 14
