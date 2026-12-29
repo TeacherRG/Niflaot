@@ -26,6 +26,7 @@ import { comparable, namesAuthor, programme, type LibBook } from './library';
 import { STORY_SETS, storiesOfSet, type StoryQuestion } from './storyQuiz';
 import type { StoriesIndex } from './stories';
 import { inLang, uk } from './deckUk';
+import aloneJson from '../quiz/alone.json';
 import { gematriaQuestions, kingQuestions, letterQuestions, wordQuestions, WORD_LEVELS } from './themeDecks';
 
 export type QuizLang = 'ru' | 'en' | 'de' | 'uk';
@@ -78,6 +79,19 @@ function shuffled(q: string, opts: string[], seed: string, ex?: string, d?: stri
   return { q, o: order.map((i) => opts[i]), a: order.indexOf(0), ...(ex ? { ex } : {}), ...(at ? { at } : {}), ...(d ? { d } : {}) };
 }
 
+/**
+ * Вопрос в игре стоит один: предыдущего шага урока, стиха и соседних вопросов на экране нет. Где без них не понять
+ * («Чьё имя равно этому числу?», «это обещание», «он»), — src/quiz/alone.json: `lead` — фраза перед вопросом
+ * («Гематрия: וארא («и явился Я») = 208.»), `q` — вопрос другими словами. Ключи: урок → `<загадка>.<шаг>` (с нуля), дата →
+ * `n<k>` / `k<k>` (Невиим / Ктувим), `hs` → `<отрывок>.<k>`. На страницах уроков и отрывков вопросы прежние.
+ */
+export const ALONE = aloneJson as Record<string, Record<string, Partial<Record<'lead' | 'q', Record<QuizLang, string>>>>>;
+export function alone(group: string, key: string, lang: QuizLang, q: () => string): string {
+  const x = ALONE[group]?.[key];
+  if (x?.q) return x.q[lang];
+  return x?.lead ? `${x.lead[lang]} ${q()}` : q();
+}
+
 /** `from(lesson, riddle?)` — откуда вопрос, понятной фразой: «Из урока «…» — загадка «…»» */
 function lessonQuestions(l: Lesson, lang: QuizLang, cardQ: string, from: (lesson: string, riddle?: string) => string): QuizQuestion[] {
   const tx = (lang === 'uk' ? undefined : l.texts[lang]) ?? l.texts.ru!;
@@ -97,7 +111,7 @@ function lessonQuestions(l: Lesson, lang: QuizLang, cardQ: string, from: (lesson
     r.steps.forEach((s, si) => {
       if (s.t !== 'ch' || s.opts.length > 4) return;
       const st = tx.riddles[ri].steps[si];
-      const question = T(st.q);
+      const question = alone(l.slug, `${ri}.${si}`, lang, () => T(st.q));
       const opts = s.opts.map((o, k) => displayNames(o.h) + (st.opts?.[k] ? ` — ${T(st.opts[k])}` : ''));
       const right = opts[s.c];
       const q = shuffled(question, [right, ...opts.filter((_, k) => k !== s.c)], `${l.slug}:r${ri}s${si}`, from(T(tx.title), T(tx.riddles[ri].title)), undefined, `${l.slug}/read/${ri + 1}`);
@@ -181,7 +195,8 @@ export function buildDecks(tanakh: Record<string, DayQuiz>, ui: Record<QuizLang,
         dates.flatMap((d) =>
           (['neviim', 'ketuvim'] as const).flatMap((sec) =>
             (tanakh[d][sec] ?? []).map((x, k) =>
-              shuffled(inLang(x.q, lang), x.o.map((o) => inLang(o, lang)), `${d}:${sec}:${k}`, bookName(x.ref, lang), d, `verse/${x.ref.replace(/[ :]/g, '-')}`),
+              // место — перед вопросом: в игре не видно, о каком стихе и главе речь
+              shuffled(`${bookName(x.ref, lang)}. ${alone(d, `${sec[0]}${k}`, lang, () => inLang(x.q, lang))}`, x.o.map((o) => inLang(o, lang)), `${d}:${sec}:${k}`, bookName(x.ref, lang), d, `verse/${x.ref.replace(/[ :]/g, '-')}`),
             ),
           ),
         ),
@@ -200,7 +215,7 @@ export function buildDecks(tanakh: Record<string, DayQuiz>, ui: Record<QuizLang,
       `hs-${sun}`,
       'hs',
       (lang) => `${s(lang, 'lq.deckHs')} · ${ps.length > 1 ? `${dm(ps[0].date)}–` : ''}${dm(last)}.${last.slice(0, 4)}`,
-      (lang) => ps.flatMap(({ p, date }) => p.questions.map((x, k) => shuffled(inLang(x.q, lang), x.o.map((o) => inLang(o, lang)), `${p.id}:${k}`, inLang(p.title, lang), date, `hemshech/${p.id}`))),
+      (lang) => ps.flatMap(({ p, date }) => p.questions.map((x, k) => shuffled(alone('hs', `${p.id}.${k}`, lang, () => inLang(x.q, lang)), x.o.map((o) => inLang(o, lang)), `${p.id}:${k}`, inLang(p.title, lang), date, `hemshech/${p.id}`))),
       ps[0].date,
     );
   }

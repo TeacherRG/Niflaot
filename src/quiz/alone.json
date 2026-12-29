@@ -1,0 +1,1394 @@
+{
+ "baal-haturim-bereshit": {
+  "0.1": {
+   "lead": {
+    "ru": "Гематрия: בראשית ברא («в начале сотворил») = 1116.",
+    "en": "Gematria: בראשית ברא (“in the beginning created”) = 1116.",
+    "de": "Gematria: בראשית ברא („am Anfang erschuf“) = 1116.",
+    "uk": "Гематрія: בראשית ברא («на початку створив») = 1116."
+   }
+  },
+  "1.1": {
+   "lead": {
+    "ru": "Гематрия: את האור («свет») = 613.",
+    "en": "Gematria: את האור (“the light”) = 613.",
+    "de": "Gematria: את האור („das Licht“) = 613.",
+    "uk": "Гематрія: את האור («світло») = 613."
+   }
+  },
+  "3.2": {
+   "lead": {
+    "ru": "Гематрия: עדי («мой свидетель») = 84.",
+    "en": "Gematria: עדי (“my witness”) = 84.",
+    "de": "Gematria: עדי („mein Zeuge“) = 84.",
+    "uk": "Гематрія: עדי («мій свідок») = 84."
+   }
+  }
+ },
+ "baal-haturim-noach": {
+  "0.4": {
+   "lead": {
+    "ru": "Гематрия: חמס («насилие») = 108.",
+    "en": "Gematria: חמס (“violence”) = 108.",
+    "de": "Gematria: חמס („Gewalttat“) = 108.",
+    "uk": "Гематрія: חמס («насильство») = 108."
+   }
+  },
+  "1.4": {
+   "lead": {
+    "ru": "Гематрия: צהר («цоґар, источник света в ковчеге») = 295.",
+    "en": "Gematria: צהר (“tzohar, the source of light in the ark”) = 295.",
+    "de": "Gematria: צהר („Zohar, die Lichtquelle in der Arche“) = 295.",
+    "uk": "Гематрія: צהר («цогар, джерело світла в ковчезі») = 295."
+   }
+  },
+  "2.1": {
+   "lead": {
+    "ru": "Гематрия: לשבעת הימים («через семь дней») = 907.",
+    "en": "Gematria: לשבעת הימים (“after the seven days”) = 907.",
+    "de": "Gematria: לשבעת הימים („nach den sieben Tagen“) = 907.",
+    "uk": "Гематрія: לשבעת הימים («через сім днів») = 907."
+   }
+  },
+  "2.3": {
+   "lead": {
+    "ru": "Гематрия: אך נח («лишь Ноах») = 79.",
+    "en": "Gematria: אך נח (“only Noach”) = 79.",
+    "de": "Gematria: אך נח („nur Noach“) = 79.",
+    "uk": "Гематрія: אך נח («лише Ноах») = 79."
+   }
+  },
+  "3.1": {
+   "lead": {
+    "ru": "Гематрия: היין («вино») = 75.",
+    "en": "Gematria: היין (“the wine”) = 75.",
+    "de": "Gematria: היין („der Wein“) = 75.",
+    "uk": "Гематрія: היין («вино») = 75."
+   }
+  },
+  "4.2": {
+   "lead": {
+    "ru": "Гематрия: שפה אחת («один язык») = 794, а с колелем (+ 1) — 795.",
+    "en": "Gematria: שפה אחת (“one language”) = 794, and with the kolel (+ 1) — 795.",
+    "de": "Gematria: שפה אחת („eine Sprache“) = 794, mit dem Kolel (+ 1) — 795.",
+    "uk": "Гематрія: שפה אחת («одна мова») = 794, а з колелем (+ 1) — 795."
+   }
+  },
+  "4.4": {
+   "lead": {
+    "ru": "Имя שרה (Сара) атбашем — בגצ, это 95.",
+    "en": "The name שרה (Sarah) in atbash is בגצ, which is 95.",
+    "de": "Der Name שרה (Sara) ist im Atbasch בגצ, das ist 95.",
+    "uk": "Ім’я שרה (Сара) атбашем — בגצ, це 95."
+   }
+  }
+ },
+ "baal-haturim-lech-lecha": {
+  "0.3": {
+   "lead": {
+    "ru": "Гематрия: אראך («покажу тебе») = 222.",
+    "en": "Gematria: אראך (“I will show you”) = 222.",
+    "de": "Gematria: אראך („Ich werde dir zeigen“) = 222.",
+    "uk": "Гематрія: אראך («покажу тобі») = 222."
+   }
+  },
+  "2.3": {
+   "lead": {
+    "ru": "Гематрия: יהיה («будет») = 30.",
+    "en": "Gematria: יהיה (“will be”) = 30.",
+    "de": "Gematria: יהיה („wird sein“) = 30.",
+    "uk": "Гематрія: יהיה («буде») = 30."
+   }
+  },
+  "4.2": {
+   "lead": {
+    "ru": "Гематрия: אב המון («отец множества») = 104. В главе эти слова сказаны дважды: 104 × 2 = 208.",
+    "en": "Gematria: אב המון (“father of a multitude”) = 104. The parshah says these words twice: 104 × 2 = 208.",
+    "de": "Gematria: אב המון („Vater einer Menge“) = 104. Im Abschnitt stehen diese Worte zweimal: 104 × 2 = 208.",
+    "uk": "Гематрія: אב המון («батько безлічі») = 104. У главі ці слова сказано двічі: 104 × 2 = 208."
+   }
+  },
+  "1.1": {
+   "q": {
+    "ru": "Авраам и Лот разошлись мирно. Бааль ґа-Турим: этот мир обещан и потомкам Лота — Израилю запрещено воевать с ними. Какой народ произошёл от Лота?",
+    "en": "Avraham and Lot parted in peace. The Baal HaTurim: this peace was promised to Lot’s descendants too — Israel may not make war on them. Which nation came from Lot?",
+    "de": "Awraham und Lot trennten sich in Frieden. Der Baal HaTurim: Dieser Frieden gilt auch für Lots Nachkommen — Israel darf keinen Krieg gegen sie führen. Welches Volk stammt von Lot ab?",
+    "uk": "Аврагам і Лот розійшлися мирно. Бааль га-Турім: цей мир обіцяний і нащадкам Лота — Ізраїлю заборонено воювати з ними. Який народ походить від Лота?"
+   }
+  }
+ },
+ "baal-haturim-vayera": {
+  "0.4": {
+   "lead": {
+    "ru": "Гематрия: והנה שלשה («и вот трое») = 701.",
+    "en": "Gematria: והנה שלשה (“and behold, three”) = 701.",
+    "de": "Gematria: והנה שלשה („und siehe, drei“) = 701.",
+    "uk": "Гематрія: והנה שלשה («і ось троє») = 701."
+   }
+  },
+  "2.1": {
+   "lead": {
+    "ru": "Гематрия: ויאמרו אליו («и сказали ему») = 310.",
+    "en": "Gematria: ויאמרו אליו (“and they said to him”) = 310.",
+    "de": "Gematria: ויאמרו אליו („und sie sagten zu ihm“) = 310.",
+    "uk": "Гематрія: ויאמרו אליו («і сказали йому») = 310."
+   }
+  },
+  "3.2": {
+   "lead": {
+    "ru": "Гематрия: אשר יצוה («что заповедует») = 612.",
+    "en": "Gematria: אשר יצוה (“that he will command”) = 612.",
+    "de": "Gematria: אשר יצוה („dass er befiehlt“) = 612.",
+    "uk": "Гематрія: אשר יצוה («що заповідає») = 612."
+   }
+  },
+  "3.4": {
+   "lead": {
+    "ru": "Гематрия: ואפר («и пепел») = 287.",
+    "en": "Gematria: ואפר (“and ashes”) = 287.",
+    "de": "Gematria: ואפר („und Asche“) = 287.",
+    "uk": "Гематрія: ואפר («і попіл») = 287."
+   }
+  },
+  "0.2": {
+   "lead": {
+    "ru": "Гематрия: וירא אליו («и явился ему») = 264, и ещё 2 — за два слова: 266.",
+    "en": "Gematria: וירא אליו (“and He appeared to him”) = 264, plus 2 for the two words: 266.",
+    "de": "Gematria: וירא אליו („und Er erschien ihm“) = 264, dazu 2 für die zwei Wörter: 266.",
+    "uk": "Гематрія: וירא אליו («і явився йому») = 264, і ще 2 — за два слова: 266."
+   }
+  }
+ },
+ "baal-haturim-chayei-sarah": {
+  "1.1": {
+   "lead": {
+    "ru": "Гематрия: עפרן («Эфрон, без ו») = 400.",
+    "en": "Gematria: עפרן (“Efron, without ו”) = 400.",
+    "de": "Gematria: עפרן („Efron, ohne ו“) = 400.",
+    "uk": "Гематрія: עפרן («Ефрон, без ו») = 400."
+   }
+  },
+  "2.1": {
+   "lead": {
+    "ru": "Гематрия: נא ידך («же руку твою») = 85.",
+    "en": "Gematria: נא ידך (“please, your hand”) = 85.",
+    "de": "Gematria: נא ידך („doch deine Hand“) = 85.",
+    "uk": "Гематрія: נא ידך («же руку твою») = 85."
+   }
+  },
+  "3.2": {
+   "lead": {
+    "ru": "Гематрия: היי («стань») = 25.",
+    "en": "Gematria: היי (“become”) = 25.",
+    "de": "Gematria: היי („werde“) = 25.",
+    "uk": "Гематрія: היי («стань») = 25."
+   }
+  }
+ },
+ "baal-haturim-toldot": {
+  "0.1": {
+   "lead": {
+    "ru": "Гематрия: הוליד («родил») = 55.",
+    "en": "Gematria: הוליד (“fathered”) = 55.",
+    "de": "Gematria: הוליד („zeugte“) = 55.",
+    "uk": "Гематрія: הוליד («породив») = 55."
+   }
+  },
+  "0.4": {
+   "lead": {
+    "ru": "Гематрия: אשתו («его жена») = 707.",
+    "en": "Gematria: אשתו (“his wife”) = 707.",
+    "de": "Gematria: אשתו („seine Frau“) = 707.",
+    "uk": "Гематрія: אשתו («його дружина») = 707."
+   }
+  },
+  "1.4": {
+   "lead": {
+    "ru": "Гематрия: יעקב («Яаков») = 182.",
+    "en": "Gematria: יעקב (“Yaakov”) = 182.",
+    "de": "Gematria: יעקב („Jaakow“) = 182.",
+    "uk": "Гематрія: יעקב («Яаков») = 182."
+   }
+  },
+  "3.3": {
+   "lead": {
+    "ru": "Гематрия: ריח («запах») = 218.",
+    "en": "Gematria: ריח (“scent”) = 218.",
+    "de": "Gematria: ריח („Duft“) = 218.",
+    "uk": "Гематрія: ריח («запах») = 218."
+   }
+  }
+ },
+ "baal-haturim-vayetze": {
+  "0.3": {
+   "lead": {
+    "ru": "Гематрия: וילך («и пошёл») = 66.",
+    "en": "Gematria: וילך (“and he went”) = 66.",
+    "de": "Gematria: וילך („und er ging“) = 66.",
+    "uk": "Гематрія: וילך («і пішов») = 66."
+   }
+  },
+  "1.2": {
+   "lead": {
+    "ru": "Гематрия: סלם («лестница») = 130.",
+    "en": "Gematria: סלם (“ladder”) = 130.",
+    "de": "Gematria: סלם („Leiter“) = 130.",
+    "uk": "Гематрія: סלם («драбина») = 130."
+   }
+  },
+  "1.4": {
+   "lead": {
+    "ru": "Гематрия: והנה סלם («и вот лестница») = 196.",
+    "en": "Gematria: והנה סלם (“and behold, a ladder”) = 196.",
+    "de": "Gematria: והנה סלם („und siehe, eine Leiter“) = 196.",
+    "uk": "Гематрія: והנה סלם («і ось драбина») = 196."
+   }
+  },
+  "2.2": {
+   "lead": {
+    "ru": "Гематрия: כי מן הבאר ההוא («ведь из того колодца») = 345.",
+    "en": "Gematria: כי מן הבאר ההוא (“for from that well”) = 345.",
+    "de": "Gematria: כי מן הבאר ההוא („denn aus diesem Brunnen“) = 345.",
+    "uk": "Гематрія: כי מן הבאר ההוא («адже з того колодязя») = 345."
+   }
+  },
+  "3.1": {
+   "lead": {
+    "ru": "Гематрия: דודאים («мандрагоры») = 65.",
+    "en": "Gematria: דודאים (“mandrakes”) = 65.",
+    "de": "Gematria: דודאים („Liebesäpfel“) = 65.",
+    "uk": "Гематрія: דודאים («мандрагори») = 65."
+   }
+  },
+  "3.4": {
+   "lead": {
+    "ru": "Гематрия: כי ברח («что бежал») = 240.",
+    "en": "Gematria: כי ברח (“that he had fled”) = 240.",
+    "de": "Gematria: כי ברח („dass er geflohen war“) = 240.",
+    "uk": "Гематрія: כי ברח («що втік») = 240."
+   }
+  }
+ },
+ "baal-haturim-vayishlach": {
+  "0.2": {
+   "lead": {
+    "ru": "Гематрия: שור («бык») = 506.",
+    "en": "Gematria: שור (“ox”) = 506.",
+    "de": "Gematria: שור („Ochse“) = 506.",
+    "uk": "Гематрія: שור («бик») = 506."
+   }
+  },
+  "0.4": {
+   "lead": {
+    "ru": "Гематрия: לי שור («у меня бык») = 546.",
+    "en": "Gematria: לי שור (“I have an ox”) = 546.",
+    "de": "Gematria: לי שור („ich habe einen Ochsen“) = 546.",
+    "uk": "Гематрія: לי שור («у мене бик») = 546."
+   }
+  },
+  "1.1": {
+   "lead": {
+    "ru": "Гематрия: במקלי («с моим посохом») = 182.",
+    "en": "Gematria: במקלי (“with my staff”) = 182.",
+    "de": "Gematria: במקלי („mit meinem Stab“) = 182.",
+    "uk": "Гематрія: במקלי («з моїм посохом») = 182."
+   }
+  },
+  "1.4": {
+   "lead": {
+    "ru": "Гематрия: מנחה («дар Эсаву») = 103.",
+    "en": "Gematria: מנחה (“a gift for Esav”) = 103.",
+    "de": "Gematria: מנחה („Geschenk für Esaw“) = 103.",
+    "uk": "Гематрія: מנחה («дар Есавові») = 103."
+   }
+  },
+  "2.1": {
+   "lead": {
+    "ru": "Гематрия: איש עמו («некто боролся с ним») = 427.",
+    "en": "Gematria: איש עמו (“a man wrestled with him”) = 427.",
+    "de": "Gematria: איש עמו („ein Mann rang mit ihm“) = 427.",
+    "uk": "Гематрія: איש עמו («хтось боровся з ним») = 427."
+   }
+  },
+  "2.4": {
+   "lead": {
+    "ru": "Гематрия: ברכתני («благословишь меня») = 682.",
+    "en": "Gematria: ברכתני (“you bless me”) = 682.",
+    "de": "Gematria: ברכתני („du segnest mich“) = 682.",
+    "uk": "Гематрія: ברכתני («благословиш мене») = 682."
+   }
+  },
+  "3.2": {
+   "lead": {
+    "ru": "Гематрия: וישקהו («и поцеловал его») = 427.",
+    "en": "Gematria: וישקהו (“and he kissed him”) = 427.",
+    "de": "Gematria: וישקהו („und er küsste ihn“) = 427.",
+    "uk": "Гематрія: וישקהו («і поцілував його») = 427."
+   }
+  },
+  "3.4": {
+   "lead": {
+    "ru": "Гематрия: אחי יהי לך אשר לך («брат мой, пусть будет у тебя то, что твоё») = 645.",
+    "en": "Gematria: אחי יהי לך אשר לך (“my brother, let what is yours be yours”) = 645.",
+    "de": "Gematria: אחי יהי לך אשר לך („mein Bruder, was dein ist, bleibe dein“) = 645.",
+    "uk": "Гематрія: אחי יהי לך אשר לך («брате мій, нехай буде в тебе те, що твоє») = 645."
+   }
+  }
+ },
+ "baal-haturim-vayeshev": {
+  "0.1": {
+   "lead": {
+    "ru": "Гематрия: מגורי אביו («где жил его отец») = 278.",
+    "en": "Gematria: מגורי אביו (“where his father had lived”) = 278.",
+    "de": "Gematria: מגורי אביו („wo sein Vater gewohnt hatte“) = 278.",
+    "uk": "Гематрія: מגורי אביו («де жив його батько») = 278."
+   }
+  },
+  "0.3": {
+   "lead": {
+    "ru": "Гематрия: דבתם («их злые речи») = 446.",
+    "en": "Gematria: דבתם (“their evil talk”) = 446.",
+    "de": "Gematria: דבתם („ihr böses Gerede“) = 446.",
+    "uk": "Гематрія: דבתם («їхні злі слова») = 446."
+   }
+  },
+  "1.2": {
+   "lead": {
+    "ru": "Гематрия: זקנים («старость») = 207.",
+    "en": "Gematria: זקנים (“old age”) = 207.",
+    "de": "Gematria: זקנים („Alter“) = 207.",
+    "uk": "Гематрія: זקנים («старість») = 207."
+   }
+  },
+  "2.4": {
+   "lead": {
+    "ru": "Гематрия: לשלם («мирно, без ו») = 400.",
+    "en": "Gematria: לשלם (“peaceably, without ו”) = 400.",
+    "de": "Gematria: לשלם („friedlich, ohne ו“) = 400.",
+    "uk": "Гематрія: לשלם («мирно, без ו») = 400."
+   }
+  },
+  "2.1": {
+   "lead": {
+    "ru": "Гематрия: פסים — слово о рубашке Йосефа — это 190.",
+    "en": "Gematria: פסים, the word about Yosef’s coat, is 190.",
+    "de": "Gematria: פסים, das Wort über Josefs Gewand, ist 190.",
+    "uk": "Гематрія: פסים — слово про сорочку Йосефа — це 190."
+   }
+  },
+  "3.1": {
+   "lead": {
+    "ru": "Последние буквы слов בפתח עינים אשר («у входа в Энаим, что») — это רמח, 248.",
+    "en": "The last letters of בפתח עינים אשר (“at the entrance of Einayim, which”) are רמח, 248.",
+    "de": "Die Endbuchstaben von בפתח עינים אשר („am Eingang von Enajim, der“) sind רמח, 248.",
+    "uk": "Останні літери слів בפתח עינים אשר («біля входу в Енаїм, що») — це רמח, 248."
+   }
+  },
+  "3.4": {
+   "lead": {
+    "ru": "Имя פרץ (Перец) атбашем — וגה, это 14.",
+    "en": "The name פרץ (Peretz) in atbash is וגה, which is 14.",
+    "de": "Der Name פרץ (Perez) ist im Atbasch וגה, das ist 14.",
+    "uk": "Ім’я פרץ (Перец) атбашем — וגה, це 14."
+   }
+  }
+ },
+ "baal-haturim-miketz": {
+  "1.1": {
+   "lead": {
+    "ru": "Гематрия: וישתחוו לו («и поклонились ему») = 772.",
+    "en": "Gematria: וישתחוו לו (“and they bowed down to him”) = 772.",
+    "de": "Gematria: וישתחוו לו („und sie verneigten sich vor ihm“) = 772.",
+    "uk": "Гематрія: וישתחוו לו («і вклонилися йому») = 772."
+   }
+  },
+  "1.3": {
+   "lead": {
+    "ru": "Гематрия: ויתנכר («и сделался чужим») = 686.",
+    "en": "Gematria: ויתנכר (“and he made himself a stranger”) = 686.",
+    "de": "Gematria: ויתנכר („und er stellte sich fremd“) = 686.",
+    "uk": "Гематрія: ויתנכר («і став чужим») = 686."
+   }
+  },
+  "2.2": {
+   "lead": {
+    "ru": "Гематрия: לא היו («не были») = 52.",
+    "en": "Gematria: לא היו (“were not”) = 52.",
+    "de": "Gematria: לא היו („waren nicht“) = 52.",
+    "uk": "Гематрія: לא היו («не були») = 52."
+   }
+  }
+ },
+ "baal-haturim-vayigash": {
+  "1.1": {
+   "lead": {
+    "ru": "Гематрия: אלהם אל תרגזו («им: не ссорьтесь») = 723.",
+    "en": "Gematria: אלהם אל תרגזו (“to them: do not quarrel”) = 723.",
+    "de": "Gematria: אלהם אל תרגזו („zu ihnen: streitet nicht“) = 723.",
+    "uk": "Гематрія: אלהם אל תרגזו («їм: не сваріться») = 723."
+   }
+  },
+  "2.2": {
+   "lead": {
+    "ru": "Гематрия: וירא את העגלות («и увидел повозки») = 1132.",
+    "en": "Gematria: וירא את העגלות (“and he saw the wagons”) = 1132.",
+    "de": "Gematria: וירא את העגלות („und er sah die Wagen“) = 1132.",
+    "uk": "Гематрія: וירא את העגלות («і побачив вози») = 1132."
+   }
+  },
+  "3.1": {
+   "lead": {
+    "ru": "Гематрия: במיטב הארץ («в лучшем месте земли») = 359.",
+    "en": "Gematria: במיטב הארץ (“in the best of the land”) = 359.",
+    "de": "Gematria: במיטב הארץ („im Besten des Landes“) = 359.",
+    "uk": "Гематрія: במיטב הארץ («у найкращому місці землі») = 359."
+   }
+  },
+  "0.2": {
+   "lead": {
+    "ru": "Гематрия: ויגש אליו יהודה («и подошёл к нему Йеґуда») = 396, а с колелем (+ 1) — 397.",
+    "en": "Gematria: ויגש אליו יהודה (“then Yehudah approached him”) = 396, and with the kolel (+ 1) — 397.",
+    "de": "Gematria: ויגש אליו יהודה („da trat Jehuda zu ihm hin“) = 396, mit dem Kolel (+ 1) — 397.",
+    "uk": "Гематрія: ויגש אליו יהודה («і підійшов до нього Єгуда») = 396, а з колелем (+ 1) — 397."
+   }
+  }
+ },
+ "baal-haturim-vayechi": {
+  "0.4": {
+   "lead": {
+    "ru": "Гематрия: נא ידך («прошу, руку твою») = 85.",
+    "en": "Gematria: נא ידך (“please, your hand”) = 85.",
+    "de": "Gematria: נא ידך („bitte, deine Hand“) = 85.",
+    "uk": "Гематрія: נא ידך («прошу, руку твою») = 85."
+   }
+  },
+  "1.1": {
+   "lead": {
+    "ru": "Гематрия: ראובן («Реувен») = 259.",
+    "en": "Gematria: ראובן (“Reuven”) = 259.",
+    "de": "Gematria: ראובן („Reuwen“) = 259.",
+    "uk": "Гематрія: ראובן («Реувен») = 259."
+   }
+  },
+  "1.3": {
+   "lead": {
+    "ru": "Гематрия: שכם אחד («долю одну») = 373.",
+    "en": "Gematria: שכם אחד (“one portion”) = 373.",
+    "de": "Gematria: שכם אחד („einen Anteil“) = 373.",
+    "uk": "Гематрія: שכם אחד («частку одну») = 373."
+   }
+  },
+  "2.1": {
+   "lead": {
+    "ru": "Гематрия: ושמעו בני יעקב ושמעו («и слушайте, сыновья Яакова, и слушайте») = 1088.",
+    "en": "Gematria: ושמעו בני יעקב ושמעו (“and listen, sons of Yaakov, and listen”) = 1088.",
+    "de": "Gematria: ושמעו בני יעקב ושמעו („und hört, Söhne Jaakows, und hört“) = 1088.",
+    "uk": "Гематрія: ושמעו בני יעקב ושמעו («і слухайте, сини Яакова, і слухайте») = 1088."
+   }
+  },
+  "2.3": {
+   "lead": {
+    "ru": "Гематрия: יבא שילה («придёт Шило») = 358.",
+    "en": "Gematria: יבא שילה (“Shiloh comes”) = 358.",
+    "de": "Gematria: יבא שילה („Schilo kommt“) = 358.",
+    "uk": "Гематрія: יבא שילה («прийде Шило») = 358."
+   }
+  },
+  "3.4": {
+   "lead": {
+    "ru": "Гематрия: אמרי שפר («прекрасные речи») = 831.",
+    "en": "Gematria: אמרי שפר (“beautiful words”) = 831.",
+    "de": "Gematria: אמרי שפר („schöne Worte“) = 831.",
+    "uk": "Гематрія: אמרי שפר («прекрасні слова») = 831."
+   }
+  },
+  "0.2": {
+   "lead": {
+    "ru": "Ицхак прожил 180 лет, Яаков — 147, на 33 года меньше.",
+    "en": "Yitzchak lived 180 years, Yaakov 147 — 33 years less.",
+    "de": "Jizchak lebte 180 Jahre, Jaakow 147 — 33 Jahre weniger.",
+    "uk": "Іцхак прожив 180 років, Яаков — 147, на 33 роки менше."
+   }
+  },
+  "3.2": {
+   "q": {
+    "ru": "Бааль ґа-Турим складывает буквы у имён колен и получает 365, а из последних букв благословений — 354, дни лунного года. Каким дням равно 365?",
+    "en": "The Baal HaTurim adds up letters next to the names of the tribes and gets 365, and from the last letters of the blessings — 354, the days of the moon’s year. Which days does 365 equal?",
+    "de": "Der Baal HaTurim zählt Buchstaben neben den Namen der Stämme zusammen und erhält 365, aus den Endbuchstaben der Segen 354 — die Tage des Mondjahres. Welchen Tagen entspricht 365?",
+    "uk": "Бааль га-Турім додає літери біля імен колін і отримує 365, а з останніх літер благословень — 354, дні місячного року. Яким дням дорівнює 365?"
+   }
+  }
+ },
+ "baal-haturim-shemot": {
+  "3.2": {
+   "lead": {
+    "ru": "Гематрия: אשר («которые») = 501.",
+    "en": "Gematria: אשר (“which”) = 501.",
+    "de": "Gematria: אשר („die“) = 501.",
+    "uk": "Гематрія: אשר («які») = 501."
+   }
+  },
+  "3.4": {
+   "lead": {
+    "ru": "Гематрия: נקרה («открылся») = 355.",
+    "en": "Gematria: נקרה (“has met”) = 355.",
+    "de": "Gematria: נקרה („ist begegnet“) = 355.",
+    "uk": "Гематрія: נקרה («відкрився») = 355."
+   }
+  },
+  "2.2": {
+   "q": {
+    "ru": "Бааль ґа-Турим: над словом טוב — «хорош», о младенце Моше, — пять маленьких корон. Это знак: он вырастет и получит на Синае то, чего тоже пять. Что это?",
+    "en": "The Baal HaTurim: above the word טוב — “good,” about baby Moshe — there are five little crowns. It is a sign: he will grow up and receive at Sinai something of which there are also five. What is it?",
+    "de": "Der Baal HaTurim: Über dem Wort טוב — „gut“, über das Baby Mosche — stehen fünf Krönchen. Ein Zeichen: Es wird groß und bekommt am Sinai etwas, wovon es auch fünf gibt. Was ist das?",
+    "uk": "Бааль га-Турім: над словом טוב — «гарний», про немовля Моше, — п’ять маленьких корон. Це знак: він виросте й отримає на Синаї те, чого теж п’ять. Що це?"
+   }
+  }
+ },
+ "baal-haturim-vaera": {
+  "0.1": {
+   "lead": {
+    "ru": "Гематрия: וארא («и явился Я») = 208.",
+    "en": "Gematria: וארא (“and I appeared”) = 208.",
+    "de": "Gematria: וארא („und Ich erschien“) = 208.",
+    "uk": "Гематрія: וארא («і явився Я») = 208."
+   }
+  },
+  "2.1": {
+   "lead": {
+    "ru": "Гематрия: עקש («упрямый») = 470.",
+    "en": "Gematria: עקש (“stubborn”) = 470.",
+    "de": "Gematria: עקש („stur“) = 470.",
+    "uk": "Гематрія: עקש («упертий») = 470."
+   }
+  },
+  "1.1": {
+   "lead": {
+    "ru": "Слово נאקת («стон») атбашем — טתדא, это 414.",
+    "en": "The word נאקת (“groaning”) in atbash is טתדא, which is 414.",
+    "de": "Das Wort נאקת („Stöhnen“) ist im Atbasch טתדא, das ist 414.",
+    "uk": "Слово נאקת («стогін») атбашем — טתדא, це 414."
+   }
+  },
+  "3.2": {
+   "q": {
+    "ru": "Перед казнью градом Моше сказал фараону: одного «больше не будет», а другое только «прекратится». Что лишь прекратится?",
+    "en": "At the plague of hail Moshe told Pharaoh: one thing “will be no more,” and another will only “cease.” What will only cease?",
+    "de": "Bei der Plage des Hagels sagte Mosche zu Pharao: Eines „wird nicht mehr sein“, das andere „wird aufhören“. Was hört nur auf?",
+    "uk": "Під час кари градом Моше сказав фараонові: одного «більше не буде», а інше лише «припиниться». Що тільки припиниться?"
+   }
+  },
+  "3.3": {
+   "q": {
+    "ru": "Во время казни градом гремели «голоса». Где народ снова услышит такие голоса?",
+    "en": "During the plague of hail there were “voices” — thunder. Where will the people hear such voices again?",
+    "de": "Bei der Plage des Hagels gab es „Stimmen“ — Donner. Wo wird das Volk solche Stimmen wieder hören?",
+    "uk": "Під час кари градом гриміли «голоси». Де народ знову почує такі голоси?"
+   }
+  }
+ },
+ "rebbe-noach": {
+  "0.1": {
+   "q": {
+    "ru": "Земля высохла, а Ноах не выходил из ковчега, пока Б-г не приказал. Что, по Мидрашу, сказал об этом Ноах?",
+    "en": "The land had dried, yet Noach did not leave the ark until G-d told him to. What did Noach say about it, according to the Midrash?",
+    "de": "Die Erde war trocken, aber Noach verließ die Arche erst, als G-tt es ihm befahl. Was sagte Noach dazu, nach dem Midrasch?",
+    "uk": "Земля висохла, а Ноах не виходив із ковчега, доки Б-г не наказав. Що, за Мідрашем, сказав про це Ноах?"
+   }
+  },
+  "0.2": {
+   "q": {
+    "ru": "По Раши, Б-г велел Ноаху «войди в ковчег», потому что Ноах не хотел входить. Когда же Ноах вошёл?",
+    "en": "According to Rashi, G-d told Noach “come into the ark” because Noach did not want to go in. So when did Noach go in?",
+    "de": "Nach Raschi sagte G-tt zu Noach „geh in die Arche“, weil Noach nicht hineingehen wollte. Wann ging Noach also hinein?",
+    "uk": "За Раші, Б-г велів Ноахові «увійди в ковчег», бо Ноах не хотів заходити. Коли ж Ноах увійшов?"
+   }
+  },
+  "1.3": {
+   "q": {
+    "ru": "Кто, по словам пророка Йешаяґу, во времена Машиаха будет водить волка, барса и льва?",
+    "en": "According to the prophet Yeshayahu, who will lead the wolf, the leopard and the lion in the days of Moshiach?",
+    "de": "Wer wird nach den Worten des Propheten Jeschajahu in den Tagen des Moschiach den Wolf, den Leoparden und den Löwen führen?",
+    "uk": "Хто, за словами пророка Єшаягу, за часів Машиаха водитиме вовка, барса й лева?"
+   }
+  },
+  "2.1": {
+   "q": {
+    "ru": "Почему хищникам особенно не хотелось выходить из ковчега Ноаха?",
+    "en": "Why did the predators especially not want to leave Noach’s ark?",
+    "de": "Warum wollten die Raubtiere Noachs Arche besonders ungern verlassen?",
+    "uk": "Чому хижакам особливо не хотілося виходити з ковчега Ноаха?"
+   }
+  }
+ },
+ "rebbe-lech-lecha": {
+  "0.3": {
+   "q": {
+    "ru": "Сарай стала Сарой, и буква י ушла из её имени. К чьему имени её в конце концов добавили?",
+    "en": "Sarai became Sarah, and the letter י left her name. To whose name was it finally added?",
+    "de": "Aus Sarai wurde Sara, und das י verschwand aus ihrem Namen. Zu wessen Namen fügte man es am Ende hinzu?",
+    "uk": "Сарай стала Сарою, і літера י пішла з її імені. До чийого імені її врешті-решт додали?"
+   }
+  },
+  "1.1": {
+   "q": {
+    "ru": "Раньше Аврам был «отцом для Арама», а Авраґам стал «отцом для всего мира». Как первое связано со вторым?",
+    "en": "First Avram was “a father to Aram”; as Avraham he became “a father to the whole world.” How is the first related to the second?",
+    "de": "Zuerst war Awram „Vater für Aram“, als Awraham wurde er „Vater für die ganze Welt“. Wie hängt das Erste mit dem Zweiten zusammen?",
+    "uk": "Спершу Аврам був «батьком для Арама», а Аврагам став «батьком для всього світу». Як перше пов’язане з другим?"
+   }
+  },
+  "2.1": {
+   "q": {
+    "ru": "Второй жертвенник Авраґам построил у города Ай. Раши: он предвидел, что там его потомки оступятся, — из-за чьего греха?",
+    "en": "Avraham built his second altar near the city of Ai. Rashi: he foresaw that his descendants would stumble there — because of whose sin?",
+    "de": "Den zweiten Altar baute Awraham bei der Stadt Ai. Raschi: Er sah voraus, dass seine Nachkommen dort straucheln würden — wegen wessen Sünde?",
+    "uk": "Другий жертовник Аврагам збудував біля міста Ай. Раші: він передбачив, що там його нащадки спіткнуться, — через чий гріх?"
+   }
+  },
+  "2.2": {
+   "q": {
+    "ru": "Мидраш: третий жертвенник Авраґам построил «за приобретение» земли. Но по простому смыслу Б-г сказал: «Встань, пройди по земле… ибо тебе Я дам её». Почему это не приобретение?",
+    "en": "The Midrash: Avraham built the third altar “for acquiring” the land. But by the plain meaning G-d said: “Arise, walk through the land… for to you I will give it.” Why is that not acquiring?",
+    "de": "Der Midrasch: Den dritten Altar baute Awraham „für den Erwerb“ des Landes. Aber nach dem einfachen Sinn sagte G-tt: „Steh auf, geh durch das Land … denn dir werde Ich es geben.“ Warum ist das kein Erwerb?",
+    "uk": "Мідраш: третій жертовник Аврагам збудував «за придбання» землі. Але за простим змістом Б-г сказав: «Устань, пройди по землі… бо тобі Я дам її». Чому це не придбання?"
+   }
+  },
+  "3.3": {
+   "q": {
+    "ru": "Авраґам построил три жертвенника. Первый — как Первый Храм, второй — как Второй. А третий?",
+    "en": "Avraham built three altars. The first is like the First Temple, the second like the Second. And the third?",
+    "de": "Awraham baute drei Altäre. Der erste ist wie der Erste Tempel, der zweite wie der Zweite. Und der dritte?",
+    "uk": "Аврагам збудував три жертовники. Перший — як Перший Храм, другий — як Другий. А третій?"
+   }
+  }
+ },
+ "rebbe-vayera": {
+  "0.0": {
+   "q": {
+    "ru": "Ицхак и Ишмаэль спорили, кто любимее. Ишмаэля обрезали в тринадцать лет. Как он объясняет, почему любимее он?",
+    "en": "Yitzchak and Yishmael argued over who was more beloved. Yishmael was circumcised at thirteen. How does he explain why he is the one?",
+    "de": "Jizchak und Jischmael stritten, wer beliebter ist. Jischmael wurde mit dreizehn Jahren beschnitten. Wie erklärt er, warum er es ist?",
+    "uk": "Іцхак та Ішмаель сперечалися, хто улюбленіший. Ішмаеля обрізали в тринадцять років. Як він пояснює, чому улюбленіший він?"
+   }
+  },
+  "0.1": {
+   "q": {
+    "ru": "Ицхака обрезали в восемь дней — младенец ничего не решал. Каким правилом комментаторы Мидраша объясняют его заслугу?",
+    "en": "Yitzchak was circumcised at eight days — a baby decides nothing. By which rule do the commentators on the Midrash explain his merit?",
+    "de": "Jizchak wurde mit acht Tagen beschnitten — ein Baby entscheidet nichts. Mit welcher Regel erklären die Erklärer des Midrasch sein Verdienst?",
+    "uk": "Іцхака обрізали у вісім днів — немовля нічого не вирішувало. Яким правилом коментатори Мідрашу пояснюють його заслугу?"
+   }
+  },
+  "2.1": {
+   "q": {
+    "ru": "Младенец ещё ничего не понимает. Когда, по Ребе, нужно делать милу?",
+    "en": "A baby does not understand anything yet. When, according to the Rebbe, should the brit milah be done?",
+    "de": "Ein Baby versteht noch nichts. Wann soll man die Brit Mila nach dem Rebben machen?",
+    "uk": "Немовля ще нічого не розуміє. Коли, за Ребе, потрібно робити мілу?"
+   }
+  }
+ },
+ "rebbe-chayei-sarah": {
+  "0.0": {
+   "q": {
+    "ru": "Кто в гафтаре главы Хаей Сара «состарился, вошёл в года», как Авраґам в самой главе?",
+    "en": "Who in the haftarah of Chayei Sarah is “old, advanced in days,” like Avraham in the parshah itself?",
+    "de": "Wer ist in der Haftara zu Chajej Sara „alt und hochbetagt“, so wie Awraham im Abschnitt selbst?",
+    "uk": "Хто в гафтарі глави Хаєй Сара «зістарівся, увійшов у літа», як Аврагам у самій главі?"
+   }
+  },
+  "0.2": {
+   "q": {
+    "ru": "Кто спорил с братом, сыном Авраґама: «Я больше тебя»?",
+    "en": "Who argued with his brother, also a son of Avraham: “I am greater than you”?",
+    "de": "Wer stritt mit seinem Bruder, auch einem Sohn Awrahams: „Ich bin größer als du“?",
+    "uk": "Хто сперечався з братом, сином Аврагама: «Я більший за тебе»?"
+   }
+  },
+  "0.5": {
+   "q": {
+    "ru": "Глава Хаей Сара рассказывает и о том, что было после смерти Авраґама: «Б-г благословил Ицхака». Гафтара — её зеркало. Что тогда ждёшь и в гафтаре — а его там нет?",
+    "en": "The parshah Chayei Sarah also tells what happened after Avraham’s death: “G-d blessed Yitzchak.” The haftarah is its mirror. What would you expect there too — but it is missing?",
+    "de": "Der Abschnitt Chajej Sara erzählt auch, was nach Awrahams Tod geschah: „G-tt segnete Jizchak.“ Die Haftara ist sein Spiegel. Was würdest du dann auch dort erwarten — aber es fehlt?",
+    "uk": "Глава Хаєй Сара розповідає і про те, що було після смерті Аврагама: «Б-г благословив Іцхака». Гафтара — її дзеркало. Чого тоді чекаєш і в гафтарі — а його там немає?"
+   }
+  },
+  "1.1": {
+   "q": {
+    "ru": "Почему Шломо помазали на царство, хотя он был сыном царя?",
+    "en": "Why was Shlomo anointed king, although he was the son of a king?",
+    "de": "Warum hat man Schlomo zum König gesalbt, obwohl er der Sohn eines Königs war?",
+    "uk": "Чому Шломо помазали на царство, хоча він був сином царя?"
+   }
+  },
+  "1.4": {
+   "q": {
+    "ru": "Каким стихом, по обычаю Рамбама, кончается гафтара главы Хаей Сара?",
+    "en": "With which verse does the haftarah of Chayei Sarah end, by the custom of the Rambam?",
+    "de": "Mit welchem Vers endet die Haftara zu Chajej Sara nach dem Brauch des Rambam?",
+    "uk": "Яким віршем, за звичаєм Рамбама, закінчується гафтара глави Хаєй Сара?"
+   }
+  },
+  "1.5": {
+   "q": {
+    "ru": "По Рамбаму гафтара главы Хаей Сара кончается раньше, а другие обычаи читают дальше — и о помазании Шломо. По чьему мнению?",
+    "en": "By the Rambam the haftarah of Chayei Sarah ends earlier; other customs read on — also about Shlomo’s anointing. Following whose view?",
+    "de": "Nach dem Rambam endet die Haftara zu Chajej Sara früher; andere Bräuche lesen weiter — auch von Schlomos Salbung. Nach wessen Meinung?",
+    "uk": "За Рамбамом гафтара глави Хаєй Сара закінчується раніше, а інші звичаї читають далі — і про помазання Шломо. За чиєю думкою?"
+   }
+  }
+ },
+ "rebbe-toldot": {
+  "2.2": {
+   "q": {
+    "ru": "Часть жертвы сгорает на жертвеннике. На что намекает пепел, который остаётся?",
+    "en": "Part of the offering burns on the altar. What do the ashes that remain hint at?",
+    "de": "Ein Teil des Opfers verbrennt auf dem Altar. Worauf weist die Asche hin, die übrig bleibt?",
+    "uk": "Частина жертви згоряє на жертовнику. На що натякає попіл, який залишається?"
+   }
+  },
+  "2.3": {
+   "q": {
+    "ru": "Пепел жертвы выносят «за стан — в чистое место». На какой путь служения Б-гу это намекает?",
+    "en": "The ashes of the offering are carried “outside the camp — to a clean place.” Which way of serving G-d does this hint at?",
+    "de": "Die Asche des Opfers trägt man „vor das Lager — an einen reinen Ort“. Auf welchen Weg, G-tt zu dienen, weist das hin?",
+    "uk": "Попіл жертви виносять «за стан — у чисте місце». На який шлях служіння Б-гові це натякає?"
+   }
+  },
+  "2.4": {
+   "q": {
+    "ru": "Пепел «трумат ґа-дешен» кладут «возле жертвенника». На какой путь служения Б-гу это намекает?",
+    "en": "The ashes of “terumat hadeshen” are put “beside the altar.” Which way of serving G-d does this hint at?",
+    "de": "Die Asche der „Terumat HaDeschen“ legt man „neben den Altar“. Auf welchen Weg, G-tt zu dienen, weist das hin?",
+    "uk": "Попіл «трумат га-дешен» кладуть «біля жертовника». На який шлях служіння Б-гові це натякає?"
+   }
+  }
+ },
+ "rebbe-vayetze": {
+  "0.5": {
+   "q": {
+    "ru": "Почему 10 кислева стих «Избавил с миром душу мою» каждый год читает каждый?",
+    "en": "Why does everyone say the verse “He redeemed my soul in peace” on 10 Kislev, every year?",
+    "de": "Warum sagt am 10. Kislew jeder den Vers „Er erlöste meine Seele in Frieden“, jedes Jahr?",
+    "uk": "Чому 10 кіслева вірш «Визволив у мирі душу мою» щороку читає кожен?"
+   }
+  },
+  "2.2": {
+   "q": {
+    "ru": "Где мир между Яаковом и Лаваном пришёл «снизу вверх» — от самого Лавана?",
+    "en": "Where did the peace between Yaakov and Lavan come “from below to above” — from Lavan himself?",
+    "de": "Wo kam der Frieden zwischen Jaakow und Lawan „von unten nach oben“ — von Lawan selbst?",
+    "uk": "Де мир між Яаковом і Лаваном прийшов «знизу вгору» — від самого Лавана?"
+   }
+  },
+  "3.5": {
+   "q": {
+    "ru": "Какой мир (шалом) создаёт бина — когда понятна каждая подробность?",
+    "en": "What kind of peace (shalom) does Binah create — when every detail is understood?",
+    "de": "Welchen Frieden (Schalom) macht die Bina — wenn jede Einzelheit verstanden ist?",
+    "uk": "Який мир (шалом) створює біна — коли зрозуміла кожна подробиця?"
+   }
+  }
+ },
+ "rebbe-vayishlach": {
+  "1.2": {
+   "q": {
+    "ru": "Когда Алтер Ребе сидел в тюрьме, на Небесах было обвинение. В чём?",
+    "en": "While the Alter Rebbe was in prison, there was an accusation in Heaven. What was it about?",
+    "de": "Als der Alte Rebbe im Gefängnis saß, gab es im Himmel eine Anklage. Worum ging es?",
+    "uk": "Коли Алтер Ребе сидів у в’язниці, на Небесах було обвинувачення. У чому?"
+   }
+  },
+  "1.5": {
+   "q": {
+    "ru": "Алтер Ребе пишет, что чудо 19 кислева было велико в глазах всех вельмож и народов. Зачем их упоминать — какая причина первой приходит на ум?",
+    "en": "The Alter Rebbe writes that the miracle of 19 Kislev was great in the eyes of all the ministers and nations. Why mention them — what reason comes to mind first?",
+    "de": "Der Alte Rebbe schreibt, dass das Wunder vom 19. Kislew groß war in den Augen aller Fürsten und Völker. Warum erwähnt er sie — welcher Grund fällt einem zuerst ein?",
+    "uk": "Алтер Ребе пише, що чудо 19 кіслева було велике в очах усіх вельмож і народів. Навіщо їх згадувати — яка причина спадає на думку першою?"
+   }
+  },
+  "3.5": {
+   "q": {
+    "ru": "Какая задача для каждого следует из освобождения 19 кислева?",
+    "en": "What task for everyone follows from the liberation of 19 Kislev?",
+    "de": "Welche Aufgabe folgt für jeden aus der Befreiung am 19. Kislew?",
+    "uk": "Яке завдання для кожного випливає зі звільнення 19 кіслева?"
+   }
+  }
+ },
+ "rebbe-miketz": {
+  "0.5": {
+   "q": {
+    "ru": "Раши: «Теперь вы ни в чём не нуждаетесь, кроме молитвы». Один из толкователей понимает: ничего другого и не нужно было, всё решает молитва. Какое слово Раши мешает такому объяснению?",
+    "en": "Rashi: “Now you lack nothing but prayer.” One commentator understands: nothing else was ever needed, only prayer decides. Which word of Rashi stands against that explanation?",
+    "de": "Raschi: „Jetzt fehlt euch nichts als das Gebet.“ Ein Erklärer versteht: Etwas anderes brauchte es gar nicht, nur das Gebet entscheidet. Welches Wort Raschis spricht gegen diese Erklärung?",
+    "uk": "Раші: «Тепер вам нічого не бракує, крім молитви». Один із тлумачів розуміє: нічого іншого й не треба було, усе вирішує молитва. Яке слово Раші заважає такому поясненню?"
+   }
+  },
+  "1.5": {
+   "q": {
+    "ru": "«И Б-г Всесильный да даст вам милосердие», — говорит Яаков сыновьям. На каком языке он говорит?",
+    "en": "“May G-d Almighty grant you mercy,” Yaakov says to his sons. In what language does he speak?",
+    "de": "„G-tt, der Allmächtige, gebe euch Erbarmen“, sagt Jaakow zu seinen Söhnen. In welcher Sprache spricht er?",
+    "uk": "«І Б-г Всесильний нехай дасть вам милосердя», — каже Яаков синам. Якою мовою він говорить?"
+   }
+  },
+  "2.0": {
+   "q": {
+    "ru": "Что братья Йосефа говорили друг другу в Египте, увидев беду?",
+    "en": "What did Yosef’s brothers say to one another in Egypt when they saw the trouble?",
+    "de": "Was sagten Josefs Brüder in Ägypten zueinander, als sie die Not sahen?",
+    "uk": "Що брати Йосефа казали один одному в Єгипті, побачивши біду?"
+   }
+  },
+  "2.2": {
+   "q": {
+    "ru": "Что Яаков велит сыновьям сделать перед новой встречей с суровым правителем Египта?",
+    "en": "What does Yaakov tell his sons to do before they meet the harsh ruler of Egypt again?",
+    "de": "Was sollen die Söhne nach Jaakow tun, bevor sie den strengen Herrscher Ägyptens wieder treffen?",
+    "uk": "Що Яаков велить синам зробити перед новою зустріччю із суворим правителем Єгипту?"
+   }
+  },
+  "2.4": {
+   "q": {
+    "ru": "Почему Яаков, отправляя сыновей в Египет, говорит о молитве языком благословения, а не молитвы?",
+    "en": "Why does Yaakov, sending his sons to Egypt, speak of prayer in the language of blessing, not of prayer?",
+    "de": "Warum spricht Jaakow, als er die Söhne nach Ägypten schickt, vom Gebet in der Sprache des Segens und nicht des Gebets?",
+    "uk": "Чому Яаков, відправляючи синів до Єгипту, говорить про молитву мовою благословення, а не молитви?"
+   }
+  },
+  "2.5": {
+   "q": {
+    "ru": "Почему Яаков, отправляя сыновей в Египет, молится сам, а не просит молиться их?",
+    "en": "Why does Yaakov, sending his sons to Egypt, pray himself instead of asking them to pray?",
+    "de": "Warum betet Jaakow, als er die Söhne nach Ägypten schickt, selbst, statt sie beten zu lassen?",
+    "uk": "Чому Яаков, відправляючи синів до Єгипту, молиться сам, а не просить молитися їх?"
+   }
+  },
+  "3.4": {
+   "q": {
+    "ru": "Чем на самом деле было спасение в дни Хануки?",
+    "en": "What was the rescue in the days of Chanukah in truth?",
+    "de": "Was war die Rettung in den Tagen von Chanukka in Wahrheit?",
+    "uk": "Чим насправді був порятунок у дні Хануки?"
+   }
+  },
+  "3.5": {
+   "q": {
+    "ru": "Яаков велел сыновьям сделать всё, что нужно, — и всё равно молился. Какой вывод для каждого человека?",
+    "en": "Yaakov told his sons to do all that was needed — and still he prayed. What is the lesson for every person?",
+    "de": "Jaakow ließ die Söhne alles tun, was nötig war — und betete trotzdem. Welche Lehre ergibt sich für jeden Menschen?",
+    "uk": "Яаков велів синам зробити все, що треба, — і все одно молився. Який висновок для кожної людини?"
+   }
+  }
+ },
+ "rebbe-vayigash": {
+  "0.0": {
+   "q": {
+    "ru": "Каким словом Йеґуда называет своё обещание вернуть Биньямина?",
+    "en": "What word does Yehudah use for his promise to bring Binyamin back?",
+    "de": "Mit welchem Wort nennt Jehuda sein Versprechen, Binjamin zurückzubringen?",
+    "uk": "Яким словом Єгуда називає свою обіцянку повернути Біньяміна?"
+   }
+  },
+  "0.1": {
+   "q": {
+    "ru": "Кому Йеґуда обещал вернуть Биньямина?",
+    "en": "To whom did Yehudah promise to bring Binyamin back?",
+    "de": "Wem hat Jehuda versprochen, Binjamin zurückzubringen?",
+    "uk": "Кому Єгуда обіцяв повернути Біньяміна?"
+   }
+  },
+  "0.3": {
+   "q": {
+    "ru": "Один мудрец учит закон поручителя из слов Йеґуды о Биньямине. Что возражает ему рав Хисда?",
+    "en": "One Sage learns the law of a guarantor from Yehudah’s words about Binyamin. What does Rav Chisda object?",
+    "de": "Ein Weiser lernt das Gesetz des Bürgen aus Jehudas Worten über Binjamin. Was wendet Raw Chisda ein?",
+    "uk": "Один мудрець учить закон поручителя зі слів Єгуди про Біньяміна. Що заперечує йому рав Хісда?"
+   }
+  },
+  "0.5": {
+   "q": {
+    "ru": "Закон денежного поручителя учат из слов Йеґуды о Биньямине. Что здесь непонятно?",
+    "en": "The law of a guarantor for money is learned from Yehudah’s words about Binyamin. What is puzzling here?",
+    "de": "Das Gesetz des Bürgen für Geld lernt man aus Jehudas Worten über Binjamin. Was ist daran unklar?",
+    "uk": "Закон грошового поручителя вчать зі слів Єгуди про Біньяміна. Що тут незрозуміло?"
+   }
+  },
+  "1.0": {
+   "q": {
+    "ru": "Поручителя можно понять двояко. По первому пониманию он лишь обязался заплатить чужие деньги. Чем он тогда связан?",
+    "en": "A guarantor can be understood in two ways. By the first, he only undertook to pay another’s money. What, then, binds him?",
+    "de": "Einen Bürgen kann man auf zwei Arten verstehen. Nach der ersten hat er nur versprochen, fremdes Geld zu zahlen. Woran ist er dann gebunden?",
+    "uk": "Поручителя можна розуміти двояко. За першим розумінням він лише зобов’язався заплатити чужі гроші. Чим він тоді пов’язаний?"
+   }
+  },
+  "1.1": {
+   "q": {
+    "ru": "Поручителя можно понять двояко. По второму пониманию личная обязанность заплатить переходит на него самого. Где он тогда стоит?",
+    "en": "A guarantor can be understood in two ways. By the second, the personal duty to pay passes to him. Where, then, does he stand?",
+    "de": "Einen Bürgen kann man auf zwei Arten verstehen. Nach der zweiten geht die persönliche Pflicht zu zahlen auf ihn über. Wo steht er dann?",
+    "uk": "Поручителя можна розуміти двояко. За другим розумінням особистий обов’язок заплатити переходить на нього самого. Де він тоді стоїть?"
+   }
+  },
+  "1.2": {
+   "q": {
+    "ru": "Кто считает, что поручитель — будто сам взял деньги в долг?",
+    "en": "Who holds that a guarantor is as if he borrowed the money himself?",
+    "de": "Wer meint, dass ein Bürge so ist, als hätte er das Geld selbst geliehen?",
+    "uk": "Хто вважає, що поручитель — ніби сам узяв гроші в борг?"
+   }
+  },
+  "1.5": {
+   "q": {
+    "ru": "Рабби Ицхак: обычный поручитель обязан только деньгами долга. Почему тогда Йеґуда, поручившийся за Биньямина, — не пример обычного поручителя?",
+    "en": "Rabbi Yitzchak: an ordinary guarantor is bound only by the money of the debt. Why, then, is Yehudah, who vouched for Binyamin, not an example of one?",
+    "de": "Rabbi Jizchak: Ein gewöhnlicher Bürge haftet nur mit dem Geld der Schuld. Warum ist Jehuda, der für Binjamin bürgte, dann kein Beispiel dafür?",
+    "uk": "Рабі Іцхак: звичайний поручитель зобов’язаний лише грошима боргу. Чому тоді Єгуда, який поручився за Біньяміна, — не приклад звичайного поручителя?"
+   }
+  },
+  "2.3": {
+   "q": {
+    "ru": "«Все Израиль — поручители друг за друга». О чём, по Ребе, спорят мудрецы?",
+    "en": "“All Israel are guarantors for one another.” What, according to the Rebbe, do the Sages debate?",
+    "de": "„Ganz Israel bürgt füreinander.“ Worum geht der Streit der Weisen nach dem Rebben?",
+    "uk": "«Усі Ізраїль — поручителі один за одного». Про що, за Ребе, сперечаються мудреці?"
+   }
+  },
+  "2.5": {
+   "q": {
+    "ru": "Весь Израиль — как одно тело. Какая ступень этого единства — высшая?",
+    "en": "All Israel are like one body. Which level of this unity is the highest?",
+    "de": "Ganz Israel ist wie ein Körper. Welche Stufe dieser Einheit ist die höchste?",
+    "uk": "Увесь Ізраїль — як одне тіло. Який ступінь цієї єдності — найвищий?"
+   }
+  }
+ },
+ "rebbe-vayechi": {
+  "0.4": {
+   "q": {
+    "ru": "«Биньямин — волк, терзающий: утром будет есть добычу, а вечером будет делить трофеи». К каким словам Раши всё-таки приводит перевод Онкелоса?",
+    "en": "“Binyamin is a wolf that tears: in the morning he eats prey, and in the evening he divides the spoil.” On which words does Rashi actually cite Onkelos’s translation?",
+    "de": "„Binjamin ist ein Wolf, der zerreißt: Am Morgen frisst er Beute, und am Abend teilt er die Kriegsbeute.“ Zu welchen Worten bringt Raschi die Übersetzung von Onkelos doch?",
+    "uk": "«Біньямін — вовк, що терзає: вранці їстиме здобич, а ввечері ділитиме трофеї». До яких слів Раші все-таки наводить переклад Онкелоса?"
+   }
+  },
+  "1.1": {
+   "q": {
+    "ru": "Почему, по Ребе, служба на жертвеннике в уделе Биньямина — не «терзание»?",
+    "en": "Why, according to the Rebbe, is the service on the altar in Binyamin’s portion not “tearing”?",
+    "de": "Warum ist der Dienst auf dem Altar im Gebiet Binjamins nach dem Rebben kein „Zerreißen“?",
+    "uk": "Чому, за Ребе, служба на жертовнику в уділі Біньяміна — не «терзання»?"
+   }
+  },
+  "1.2": {
+   "q": {
+    "ru": "«Биньямин — волк, терзающий», и Шауль — из колена Биньямина. Почему то, как он получил царство, — не «терзание»?",
+    "en": "“Binyamin is a wolf that tears,” and Shaul was of the tribe of Binyamin. Why is the way he received the kingship not “tearing”?",
+    "de": "„Binjamin ist ein Wolf, der zerreißt“, und Schaul war vom Stamm Binjamin. Warum ist die Art, wie er König wurde, kein „Zerreißen“?",
+    "uk": "«Біньямін — вовк, що терзає», і Шауль — із коліна Біньяміна. Чому те, як він отримав царство, — не «терзання»?"
+   }
+  },
+  "1.4": {
+   "q": {
+    "ru": "После истории в Гиве колено Биньямина было отлучено от Израиля. Кого оно «вырвало» из этого положения?",
+    "en": "After the story in Givah the tribe of Binyamin was cut off from Israel. Whom did it “tear free” from that state?",
+    "de": "Nach der Geschichte in Giwa war der Stamm Binjamin aus Israel ausgeschlossen. Wen hat er aus diesem Zustand „herausgerissen“?",
+    "uk": "Після історії в Гіві коліно Біньяміна було відлучене від Ізраїлю. Кого воно «вирвало» з цього становища?"
+   }
+  },
+  "2.1": {
+   "q": {
+    "ru": "О Шауле сказано: «И куда ни обращался — ירשיע». Что здесь значит это слово?",
+    "en": "It says about Shaul: “And wherever he turned — ירשיע.” What does this word mean here?",
+    "de": "Über Schaul heißt es: „Und wohin er sich auch wandte — ירשיע.“ Was bedeutet dieses Wort hier?",
+    "uk": "Про Шауля сказано: «І куди не звертався — ירשיע». Що тут означає це слово?"
+   }
+  },
+  "3.1": {
+   "q": {
+    "ru": "Служение Биньямина — «снизу вверх». На что похоже такое служение?",
+    "en": "Binyamin’s service is “from below upward.” What does such service resemble?",
+    "de": "Der Dienst Binjamins geht „von unten nach oben“. Wem ähnelt so ein Dienst?",
+    "uk": "Служіння Біньяміна — «знизу вгору». На що схоже таке служіння?"
+   }
+  }
+ },
+ "rebbe-shemot": {
+  "0.0": {
+   "q": {
+    "ru": "«Это Моё Имя навеки». Какой буквы не хватает в слове «навеки», написанном לעלם?",
+    "en": "“This is My Name forever.” Which letter is missing in the word “forever,” written לעלם?",
+    "de": "„Das ist Mein Name für immer.“ Welcher Buchstabe fehlt im Wort „für immer“, geschrieben לעלם?",
+    "uk": "«Це Моє Ім’я навіки». Якої літери бракує в слові «навіки», написаному לעלם?"
+   }
+  },
+  "0.1": {
+   "q": {
+    "ru": "«Это Моё Имя навеки»: в слове לעלם не хватает одной буквы. Как Раши читает его без неё?",
+    "en": "“This is My Name forever”: the word לעלם is written with one letter missing. How does Rashi read it without that letter?",
+    "de": "„Das ist Mein Name für immer“: Im Wort לעלם fehlt ein Buchstabe. Wie liest Raschi es ohne ihn?",
+    "uk": "«Це Моє Ім’я навіки»: у слові לעלם бракує однієї літери. Як Раші читає його без неї?"
+   }
+  },
+  "0.2": {
+   "q": {
+    "ru": "Раши об Имени Всевышнего: «скрой его». Что именно это значит?",
+    "en": "Rashi on the Name of G-d: “conceal it.” What exactly does this mean?",
+    "de": "Raschi über den Namen G-ttes: „Verbirg ihn.“ Was genau heißt das?",
+    "uk": "Раші про Ім’я Всевишнього: «сховай його». Що саме це означає?"
+   }
+  },
+  "0.4": {
+   "q": {
+    "ru": "Раши об Имени Всевышнего: «скрой его». Чьи слова он приводит в подтверждение?",
+    "en": "Rashi on the Name of G-d: “conceal it.” Whose words does he bring as proof?",
+    "de": "Raschi über den Namen G-ttes: „Verbirg ihn.“ Wessen Worte bringt er als Beweis?",
+    "uk": "Раші про Ім’я Всевишнього: «сховай його». Чиї слова він наводить на підтвердження?"
+   }
+  },
+  "1.4": {
+   "q": {
+    "ru": "Народ спросит Моше: «Как Его имя?» Можно объяснить: каким «именем» придёт избавление. Почему этого объяснения мало?",
+    "en": "The people will ask Moshe: “What is His name?” One can explain: with which “name” the redemption will come. Why is this explanation not enough?",
+    "de": "Das Volk wird Mosche fragen: „Wie ist Sein Name?“ Man kann erklären: mit welchem „Namen“ die Erlösung kommt. Warum reicht diese Erklärung nicht?",
+    "uk": "Народ спитає Моше: «Яке Його ім’я?» Можна пояснити: яким «іменем» прийде визволення. Чому цього пояснення замало?"
+   }
+  },
+  "3.2": {
+   "q": {
+    "ru": "В изгнании милосердие Всевышнего скрыто. Какая от него тогда польза — что отвечают слова «вот Моё упоминание»?",
+    "en": "In exile G-d’s mercy is concealed. What use is it then — what do the words “and this is My remembrance” answer?",
+    "de": "Im Exil ist G-ttes Barmherzigkeit verborgen. Was nützt sie dann — was antworten die Worte „und das ist Mein Gedenken“?",
+    "uk": "У вигнанні милосердя Всевишнього приховане. Яка тоді від нього користь — що відповідають слова «ось Моя згадка»?"
+   }
+  },
+  "3.3": {
+   "q": {
+    "ru": "Имя Всевышнего в изгнании скрыто, но его упоминают. Зачем Раши добавляет: «и так Давид говорит»?",
+    "en": "In exile the Name of G-d is concealed, yet it is mentioned. Why does Rashi add, “And so David says”?",
+    "de": "Im Exil ist der Name G-ttes verborgen, aber man erwähnt ihn. Warum fügt Raschi hinzu: „Und so sagt Dawid“?",
+    "uk": "Ім’я Всевишнього у вигнанні приховане, але його згадують. Навіщо Раші додає: «і так Давид говорить»?"
+   }
+  }
+ },
+ "2026-10-12": {
+  "n2": {
+   "q": {
+    "ru": "Кто из колен Реувена, Гада и половины Менаше оставался на восточном берегу Ярдена?",
+    "en": "Who from the tribes of Reuben, Gad and half of Manasseh stayed east of the Jordan?",
+    "de": "Wer aus den Stämmen Reuwen, Gad und halb Menasche blieb östlich des Jordan?",
+    "uk": "Хто з колін Реувена, Ґада й половини Менаше залишався на східному березі Ярдену?"
+   }
+  }
+ },
+ "2026-10-21": {
+  "n2": {
+   "q": {
+    "ru": "Что военачальник воинства Г-спода велел сделать Йеґошуа?",
+    "en": "What did the captain of the L-rd’s host tell Joshua to do?",
+    "de": "Was sollte Jehoschua tun, als der Anführer des Heeres des Ewigen zu ihm kam?",
+    "uk": "Що воєначальник воїнства Г-спода велів зробити Єгошуа?"
+   }
+  }
+ },
+ "2026-10-28": {
+  "n1": {
+   "q": {
+    "ru": "Что приказали сделать с городом Ай, когда его возьмут?",
+    "en": "What were they ordered to do with the city of Ai once taken?",
+    "de": "Was sollten sie mit der Stadt Ai tun, wenn sie eingenommen war?",
+    "uk": "Що наказали зробити з містом Ай, коли його візьмуть?"
+   }
+  }
+ },
+ "2026-10-30": {
+  "k1": {
+   "q": {
+    "ru": "Чего не делает языком человек, достойный жить в шатре Г-спода?",
+    "en": "What does the man worthy to dwell in the L-rd’s tent not do with his tongue?",
+    "de": "Was tut der Mensch, der im Zelt des Ewigen wohnen darf, nicht mit seiner Zunge?",
+    "uk": "Чого не робить язиком людина, гідна жити в шатрі Г-спода?"
+   }
+  },
+  "k2": {
+   "q": {
+    "ru": "Чего не делает со своим серебром человек, достойный жить в шатре Г-спода?",
+    "en": "What does the man worthy to dwell in the L-rd’s tent not do with his money?",
+    "de": "Was tut der Mensch, der im Zelt des Ewigen wohnen darf, nicht mit seinem Geld?",
+    "uk": "Чого не робить зі своїм сріблом людина, гідна жити в шатрі Г-спода?"
+   }
+  },
+  "k3": {
+   "q": {
+    "ru": "Что обещано тому, кто говорит правду, не злословит и не берёт взяток?",
+    "en": "What is promised to the one who speaks the truth, does not slander and takes no bribe?",
+    "de": "Was wird dem versprochen, der die Wahrheit sagt, nicht verleumdet und keine Bestechung nimmt?",
+    "uk": "Що обіцяно тому, хто говорить правду, не лихословить і не бере хабарів?"
+   }
+  }
+ },
+ "2026-11-22": {
+  "n1": {
+   "q": {
+    "ru": "Какой известный город назван среди городов Йеґуды на юге?",
+    "en": "Which well-known town is named among the towns of Judah in the south?",
+    "de": "Welche bekannte Stadt wird unter den Städten Jehudas im Süden genannt?",
+    "uk": "Яке відоме місто назване серед міст Єгуди на півдні?"
+   }
+  }
+ },
+ "2026-11-23": {
+  "n0": {
+   "q": {
+    "ru": "В какой части земли Йеґуды стоят Эштаоль и Цора?",
+    "en": "In which part of Judah’s land do Eshtaol and Zorah stand?",
+    "de": "In welchem Teil des Landes Jehudas liegen Eschtaol und Zora?",
+    "uk": "У якій частині землі Єгуди стоять Ештаоль і Цора?"
+   }
+  }
+ },
+ "2026-11-25": {
+  "n2": {
+   "q": {
+    "ru": "Почему, по Сифрей у Раши, йевусеев не изгнали из Йерушалаима?",
+    "en": "According to the Sifrei in Rashi, why were the Jebusites not driven out of Jerusalem?",
+    "de": "Warum wurden die Jewusiter nach dem Sifre bei Raschi nicht aus Jeruschalajim vertrieben?",
+    "uk": "Чому, за Сіфрей у Раші, євусеїв не вигнали з Єрушалаїма?"
+   }
+  }
+ },
+ "2026-12-15": {
+  "n2": {
+   "q": {
+    "ru": "Колена за Ярденом построили жертвенник. Почему, по Раши, сыны Израиля собрались пойти на них войной?",
+    "en": "The tribes beyond the Jordan built an altar. According to Rashi, why did the Israelites assemble to make war on them?",
+    "de": "Die Stämme jenseits des Jarden bauten einen Altar. Warum versammelten sich die Söhne Israels nach Raschi, um gegen sie in den Krieg zu ziehen?",
+    "uk": "Коліна за Ярденом збудували жертовник. Чому, за Раші, сини Ізраїлю зібралися піти на них війною?"
+   }
+  }
+ },
+ "2026-12-16": {
+  "n3": {
+   "q": {
+    "ru": "Почему, по их собственным словам, сыны Реувена и Гада построили жертвенник у Ярдена?",
+    "en": "By their own account, why did the Reubenites and Gadites build the altar by the Jordan?",
+    "de": "Warum haben die Söhne Reuwens und Gads nach ihren eigenen Worten den Altar am Jarden gebaut?",
+    "uk": "Чому, за їхніми власними словами, сини Реувена й Ґада збудували жертовник біля Ярдену?"
+   }
+  }
+ },
+ "2026-12-17": {
+  "n0": {
+   "q": {
+    "ru": "Для чего, по словам сынов Реувена и Гада, построен их жертвенник у Ярдена?",
+    "en": "According to the Reubenites and Gadites, what was their altar by the Jordan built for?",
+    "de": "Wozu wurde der Altar am Jarden gebaut, wie die Söhne Reuwens und Gads sagen?",
+    "uk": "Для чого, за словами синів Реувена й Ґада, збудовано їхній жертовник біля Ярдену?"
+   }
+  },
+  "n1": {
+   "q": {
+    "ru": "Что сказал Пинхас, услышав ответ сынов Реувена и Гада о жертвеннике?",
+    "en": "What did Phinehas say when he heard the Reubenites’ and Gadites’ answer about the altar?",
+    "de": "Was sagte Pinchas, als er die Antwort der Söhne Reuwens und Gads über den Altar hörte?",
+    "uk": "Що сказав Пінхас, почувши відповідь синів Реувена й Ґада про жертовник?"
+   }
+  }
+ },
+ "2027-01-01": {
+  "k1": {
+   "q": {
+    "ru": "Что было автору этой главы Теґилим хлебом днём и ночью?",
+    "en": "What was food day and night for the author of this chapter of Tehillim?",
+    "de": "Was war für den Dichter dieses Kapitels Tehillim das Brot bei Tag und bei Nacht?",
+    "uk": "Що було авторові цієї глави Тегілім хлібом удень і вночі?"
+   }
+  },
+  "k2": {
+   "q": {
+    "ru": "О чём вспоминает автор этой главы Теґилим, изливая душу?",
+    "en": "What does the author of this chapter of Tehillim recall as he pours out his soul?",
+    "de": "Woran denkt der Dichter dieses Kapitels Tehillim, wenn er seine Seele ausschüttet?",
+    "uk": "Про що згадує автор цієї глави Тегілім, виливаючи душу?"
+   }
+  },
+  "k3": {
+   "q": {
+    "ru": "Что автор этой главы Теґилим говорит своей душе?",
+    "en": "What does the author of this chapter of Tehillim say to his soul?",
+    "de": "Was sagt der Dichter dieses Kapitels Tehillim zu seiner Seele?",
+    "uk": "Що автор цієї глави Тегілім каже своїй душі?"
+   }
+  }
+ },
+ "2027-01-03": {
+  "k0": {
+   "q": {
+    "ru": "О чём просит Б-га автор этой главы Теґилим в её начале?",
+    "en": "What does the author of this chapter of Tehillim ask of G-d at its beginning?",
+    "de": "Worum bittet der Dichter dieses Kapitels Tehillim G-tt am Anfang?",
+    "uk": "Про що просить Б-га автор цієї глави Тегілім на її початку?"
+   }
+  },
+  "k1": {
+   "q": {
+    "ru": "Что, по просьбе автора этой главы Теґилим, приведёт его на святую гору?",
+    "en": "What, as the author of this chapter of Tehillim asks, will bring him to the holy mountain?",
+    "de": "Was soll den Dichter dieses Kapitels Tehillim zum heiligen Berg bringen?",
+    "uk": "Що, на прохання автора цієї глави Тегілім, приведе його на святу гору?"
+   }
+  },
+  "k2": {
+   "q": {
+    "ru": "На чём автор этой главы Теґилим будет благодарить Б-га, придя к жертвеннику?",
+    "en": "With what will the author of this chapter of Tehillim praise G-d when he comes to the altar?",
+    "de": "Womit wird der Dichter dieses Kapitels Tehillim G-tt danken, wenn er zum Altar kommt?",
+    "uk": "На чому автор цієї глави Тегілім дякуватиме Б-гові, прийшовши до жертовника?"
+   }
+  }
+ },
+ "2027-01-04": {
+  "k0": {
+   "q": {
+    "ru": "Кто рассказал сынам Кораха о том, что Б-г совершил в древние дни?",
+    "en": "Who told the sons of Korach what G-d did in days of old?",
+    "de": "Wer hat den Söhnen Korachs erzählt, was G-tt in den Tagen der Vorzeit getan hat?",
+    "uk": "Хто розповів синам Кораха про те, що Б-г учинив у давні дні?"
+   }
+  },
+  "k2": {
+   "q": {
+    "ru": "На что автор этой главы Теґилим не полагается?",
+    "en": "In what does the author of this chapter of Tehillim not trust?",
+    "de": "Worauf vertraut der Dichter dieses Kapitels Tehillim nicht?",
+    "uk": "На що автор цієї глави Тегілім не покладається?"
+   }
+  }
+ },
+ "2027-01-05": {
+  "k0": {
+   "q": {
+    "ru": "С кем эта глава Теґилим сравнивает народ, отданный врагам?",
+    "en": "To what does this chapter of Tehillim compare the people given over to its enemies?",
+    "de": "Womit vergleicht dieses Kapitel Tehillim das Volk, das den Feinden ausgeliefert ist?",
+    "uk": "З ким ця глава Тегілім порівнює народ, відданий ворогам?"
+   }
+  },
+  "k2": {
+   "q": {
+    "ru": "Что говорит эта глава Теґилим о народе, на который пришли все беды?",
+    "en": "What does this chapter of Tehillim say of the people upon whom all the troubles have come?",
+    "de": "Was sagt dieses Kapitel Tehillim über das Volk, über das alle Nöte gekommen sind?",
+    "uk": "Що каже ця глава Тегілім про народ, на який прийшли всі біди?"
+   }
+  }
+ },
+ "2027-01-06": {
+  "k1": {
+   "q": {
+    "ru": "О чём просит эта глава Теґилим после слов «Пробудись! Почему Ты спишь?»",
+    "en": "What does this chapter of Tehillim ask after the words “Rouse Yourself; why do You sleep?”",
+    "de": "Worum bittet dieses Kapitel Tehillim nach den Worten „Wach auf! Warum schläfst Du?“",
+    "uk": "Про що просить ця глава Тегілім після слів «Пробудися! Чому Ти спиш?»"
+   }
+  },
+  "k3": {
+   "q": {
+    "ru": "Ради чего эта глава Теґилим просит избавить народ?",
+    "en": "For the sake of what does this chapter of Tehillim ask that the people be redeemed?",
+    "de": "Um wessentwillen bittet dieses Kapitel Tehillim, das Volk zu erlösen?",
+    "uk": "Заради чого ця глава Тегілім просить визволити народ?"
+   }
+  }
+ },
+ "2027-01-12": {
+  "n0": {
+   "q": {
+    "ru": "Почему Гидон разрушил жертвенник Бааля ночью?",
+    "en": "Why did Gideon tear down the altar of Baal by night?",
+    "de": "Warum riss Gidon den Altar des Baal in der Nacht nieder?",
+    "uk": "Чому Ґідон зруйнував жертовник Бааля вночі?"
+   }
+  }
+ },
+ "2027-01-13": {
+  "k2": {
+   "q": {
+    "ru": "Глава велит обойти Цион и сосчитать его башни. Кому нужно будет об этом рассказать?",
+    "en": "The chapter says to walk around Zion and count its towers. To whom should it be recounted?",
+    "de": "Das Lied sagt, man soll um Zion herumgehen und seine Türme zählen. Wem soll man davon erzählen?",
+    "uk": "Глава велить обійти Ціон і порахувати його вежі. Кому треба буде про це розповісти?"
+   }
+  }
+ },
+ "2027-01-15": {
+  "n1": {
+   "q": {
+    "ru": "Что люди Гидона держали в левой руке, трубя в шофары?",
+    "en": "What did Gideon’s men hold in their left hands as they blew the horns?",
+    "de": "Was hielten Gidons Männer in der linken Hand, als sie die Schofarot bliesen?",
+    "uk": "Що люди Ґідона тримали в лівій руці, сурмлячи в шофари?"
+   }
+  }
+ },
+ "hs": {
+  "m4-3.1": {
+   "q": {
+    "ru": "Отчаяние бывает от величия света — и другое, когда человек думает: «как мне вообще приблизиться?» Отчего это второе?",
+    "en": "There is despair at the greatness of the light — and another, when a person thinks: “how can I come close at all?” What causes this second one?",
+    "de": "Es gibt eine Verzweiflung wegen der Größe des Lichts — und eine andere, wenn ein Mensch denkt: „Wie kann ich mich überhaupt nähern?“ Woher kommt diese zweite?",
+    "uk": "Відчай буває від величі світла — і інший, коли людина думає: «як мені взагалі наблизитися?» Від чого цей другий?"
+   }
+  },
+  "m6-4.3": {
+   "q": {
+    "ru": "Откуда в служении человека берётся «бег» (рацо) души к Б-гу?",
+    "en": "In a person’s service, where does the soul’s “running” (ratzo) to G-d come from?",
+    "de": "Woher kommt im Dienst des Menschen das „Laufen“ (Razo) der Seele zu G-tt?",
+    "uk": "Звідки в служінні людини береться «біг» (рацо) душі до Б-га?"
+   }
+  },
+  "m6-10.2": {
+   "q": {
+    "ru": "Кто говорит «Ва-йехулу» — как будто соучастник творения. Как совместить это со стихом «кто был со Мной?»",
+    "en": "Whoever says “Vayechulu” is like a partner in creation. How does this fit with the verse “who was with Me?”",
+    "de": "Wer „Wajechulu“ sagt, ist wie ein Partner der Schöpfung. Wie passt das zum Vers „wer war mit Mir?“",
+    "uk": "Хто каже «Ва-єхулу» — ніби співучасник творіння. Як узгодити це з віршем «хто був зі Мною?»"
+   }
+  },
+  "m7-2.0": {
+   "q": {
+    "ru": "Почему, по маамару, миры и сейчас, после сокращения, полностью отменены и едины со Всевышним?",
+    "en": "According to the maamar, why are the worlds, even now after the contraction, utterly nullified and unified with G-d?",
+    "de": "Warum sind die Welten laut dem Maamar auch jetzt, nach der Einschränkung, völlig aufgehoben und eins mit G-tt?",
+    "uk": "Чому, за маамаром, світи й тепер, після скорочення, цілком скасовані перед Всевишнім і єдині з Ним?"
+   }
+  },
+  "m7-4.1": {
+   "q": {
+    "ru": "Мир сотворён «писцом, книгой и рассказом». Что здесь означает «рассказ» (сипур)?",
+    "en": "The world was created with “a scribe, a book and a story.” What does the “story” (Sipur) refer to here?",
+    "de": "Die Welt wurde mit „Schreiber, Buch und Erzählung“ erschaffen. Was bedeutet hier die „Erzählung“ (Sipur)?",
+    "uk": "Світ створено «писарем, книгою і розповіддю». Що тут означає «розповідь» (сіпур)?"
+   }
+  },
+  "m7-6.1": {
+   "q": {
+    "ru": "Мера в заповедях не ограничивает сам свет. Что же она означает?",
+    "en": "The measure in the mitzvot does not limit the light itself. What, then, is it?",
+    "de": "Das Maß in den Mizwot begrenzt nicht das Licht selbst. Was bedeutet es dann?",
+    "uk": "Міра в заповідях не обмежує саме світло. Що ж вона означає?"
+   }
+  },
+  "m8-6.1": {
+   "q": {
+    "ru": "Как пробуждается связь души с Г-сподом — связь сына и отца?",
+    "en": "How is the bond of the soul with G-d — the bond of a child and a father — aroused?",
+    "de": "Wie erwacht die Verbindung der Seele mit G-tt — die Verbindung von Kind und Vater?",
+    "uk": "Як пробуджується зв’язок душі з Г-сподом — зв’язок сина й батька?"
+   }
+  }
+ }
+}
