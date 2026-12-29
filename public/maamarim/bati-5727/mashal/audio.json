@@ -1,0 +1,263 @@
+{
+ "v": 1,
+ "base": "https://files.niflaot.app/mashal-audio/bati-5727/",
+ "voice": "Charon",
+ "files": {
+  "00": {
+   "start": {
+    "f": "D00_START_VO-8f31826304.mp3",
+    "d": 15.4,
+    "t": "1027ubr",
+    "g": "8f31826304"
+   },
+   "s1": {
+    "f": "D00_STEP1_VO-8425785213.mp3",
+    "d": 4.8,
+    "t": "q68taz",
+    "g": "8425785213"
+   },
+   "s1v": {
+    "f": "D00_STEP1_VERSE_VO-2e422af1b9.mp3",
+    "d": 4.8,
+    "t": "1dmxjb5",
+    "g": "2e422af1b9"
+   },
+   "s2": {
+    "f": "D00_STEP2_VO-499e70f259.mp3",
+    "d": 3.3,
+    "t": "10k7d3w",
+    "g": "499e70f259"
+   },
+   "pairs": {
+    "f": "D00_PAIRS_VO-b433973b7a.mp3",
+    "d": 5.4,
+    "t": "11s025i",
+    "g": "b433973b7a"
+   },
+   "pairs-done": {
+    "f": "D00_PAIRS_DONE_VO-1682c4eb2f.mp3",
+    "d": 6.1,
+    "t": "dsnjck",
+    "g": "1682c4eb2f"
+   },
+   "q:limit": {
+    "f": "D00_QUESTION_LIMIT_VO-4ac0d91a0b.mp3",
+    "d": 10.5,
+    "t": "h5psq3",
+    "g": "4ac0d91a0b"
+   },
+   "q:said": {
+    "f": "D00_QUESTION_SAID_VO-46d9f1ec5a.mp3",
+    "d": 5.4,
+    "t": "1exm95k",
+    "g": "46d9f1ec5a"
+   },
+   "right": {
+    "f": "D00_FEEDBACK_RIGHT_VO-6b859a9496.mp3",
+    "d": 0.9,
+    "t": "1mtntan",
+    "g": "6b859a9496"
+   },
+   "right2": {
+    "f": "D00_FEEDBACK_RIGHT2_VO-c6c4c3c546.mp3",
+    "d": 1.1,
+    "t": "1t2hp5u",
+    "g": "c6c4c3c546"
+   },
+   "done": {
+    "f": "D00_DONE_VO-c79cc221a9.mp3",
+    "d": 2.1,
+    "t": "u4gfr9",
+    "g": "c79cc221a9"
+   }
+  },
+  "01": {
+   "intro": {
+    "f": "D01_INTRO_VO-ff2691c971.mp3",
+    "d": 10.8,
+    "t": "1d5m7fx",
+    "g": "ff2691c971"
+   },
+   "he": {
+    "f": "D01_MAAMAR_HE_VO-b9780e5e2c.mp3",
+    "d": 3.2,
+    "t": "1v4rhgy",
+    "g": "b9780e5e2c"
+   },
+   "tr": {
+    "f": "D01_TRANSLATION_VO-609bb0f6f1.mp3",
+    "d": 9.7,
+    "t": "1l1701q",
+    "g": "609bb0f6f1"
+   },
+   "parable": {
+    "f": "D01_PARABLE_VO-1a9782ccfc.mp3",
+    "d": 20.3,
+    "t": "m6gwz4",
+    "g": "1a9782ccfc"
+   },
+   "pro:dev": {
+    "f": "D01_PROFESSION_DEV_VO-73d38e1445.mp3",
+    "d": 42.9,
+    "t": "vj0fkv",
+    "g": "73d38e1445"
+   },
+   "pro:doctor": {
+    "f": "D01_PROFESSION_DOCTOR_VO-42e55f0596.mp3",
+    "d": 41.4,
+    "t": "7b1zwv",
+    "g": "42e55f0596"
+   },
+   "pro:teacher": {
+    "f": "D01_PROFESSION_TEACHER_VO-3312919fe5.mp3",
+    "d": 43.5,
+    "t": "1l2e2kl",
+    "g": "3312919fe5"
+   },
+   "pro:engineer": {
+    "f": "D01_PROFESSION_ENGINEER_VO-70cd993e3e.mp3",
+    "d": 33.8,
+    "t": "1c7bd2g",
+    "g": "70cd993e3e"
+   },
+   "pro:business": {
+    "f": "D01_PROFESSION_BUSINESS_VO-fe75d120f8.mp3",
+    "d": 42.6,
+    "t": "ympevc",
+    "g": "fe75d120f8"
+   },
+   "pro:home": {
+    "f": "D01_PROFESSION_HOME_VO-48e53f029c.mp3",
+    "d": 34.8,
+    "t": "1cdhhgk",
+    "g": "48e53f029c"
+   },
+   "opt:42dub3": {
+    "f": "D01_OPTION_A_VO-27a4f7fa69.mp3",
+    "d": 4.6,
+    "t": "42dub3",
+    "g": "27a4f7fa69"
+   },
+   "opt:ck07ua": {
+    "f": "D01_OPTION_B_VO-567f602b28.mp3",
+    "d": 7.5,
+    "t": "ck07ua",
+    "g": "567f602b28"
+   },
+   "opt:i4korr": {
+    "f": "D01_OPTION_C_VO-04e5a83021.mp3",
+    "d": 6,
+    "t": "i4korr",
+    "g": "04e5a83021"
+   },
+   "why": {
+    "f": "D01_FEEDBACK_VO-68e3bb5bbf.mp3",
+    "d": 12.1,
+    "t": "5921yj",
+    "g": "68e3bb5bbf"
+   },
+   "bhe": {
+    "f": "D01_FEEDBACK_HE_VO-4d2eaaadf9.mp3",
+    "d": 1.5,
+    "t": "yx5bbz",
+    "g": "4d2eaaadf9"
+   },
+   "btr": {
+    "f": "D01_FEEDBACK_TR_VO-9a602be65d.mp3",
+    "d": 5.3,
+    "t": "14zxpy4",
+    "g": "9a602be65d"
+   },
+   "idea": {
+    "f": "D01_THOUGHT_VO-562683d1af.mp3",
+    "d": 8.9,
+    "t": "1h1oow3",
+    "g": "562683d1af"
+   },
+   "life": {
+    "f": "D01_CONCLUSION_VO-15f68abb97.mp3",
+    "d": 21.4,
+    "t": "1m1zy01",
+    "g": "15f68abb97"
+   }
+  },
+  "02": {
+   "intro": {
+    "f": "D02_INTRO_VO-5ba9588650.mp3",
+    "d": 10.3,
+    "t": "xd6txh",
+    "g": "5ba9588650"
+   },
+   "tr": {
+    "f": "D02_TRANSLATION_VO-377d841cbc.mp3",
+    "d": 9.7,
+    "t": "zyold4",
+    "g": "377d841cbc"
+   },
+   "parable": {
+    "f": "D02_PARABLE_VO-7ec8f6225b.mp3",
+    "d": 20.3,
+    "t": "pvxjg0",
+    "g": "7ec8f6225b"
+   }
+  },
+  "04": {
+   "idea": {
+    "f": "D04_THOUGHT_VO-8f7104ef07.mp3",
+    "d": 11.5,
+    "t": "1x27ubb",
+    "g": "8f7104ef07"
+   },
+   "life": {
+    "f": "D04_CONCLUSION_VO-c2c9f23823.mp3",
+    "d": 18.9,
+    "t": "z1z3l7",
+    "g": "c2c9f23823"
+   }
+  },
+  "05": {
+   "he": {
+    "f": "D05_MAAMAR_HE_VO-7d00b44c69.mp3",
+    "d": 7.9,
+    "t": "1lgeym",
+    "g": "7d00b44c69"
+   },
+   "tr": {
+    "f": "D05_TRANSLATION_VO-31e09aee92.mp3",
+    "d": 6.9,
+    "t": "wjqxj8",
+    "g": "31e09aee92"
+   },
+   "parable": {
+    "f": "D05_PARABLE_VO-8018d7c033.mp3",
+    "d": 24.5,
+    "t": "gvk5n5",
+    "g": "8018d7c033"
+   },
+   "pro:dev": {
+    "f": "D05_PROFESSION_DEV_VO-b449a985d8.mp3",
+    "d": 41.6,
+    "t": "19i933",
+    "g": "b449a985d8"
+   },
+   "pro:teacher": {
+    "f": "D05_PROFESSION_TEACHER_VO-221b1b44c4.mp3",
+    "d": 33.7,
+    "t": "1cfj1hp",
+    "g": "221b1b44c4"
+   },
+   "pro:business": {
+    "f": "D05_PROFESSION_BUSINESS_VO-786307bb29.mp3",
+    "d": 37.9,
+    "t": "p7s1vz",
+    "g": "786307bb29"
+   },
+   "pro:home": {
+    "f": "D05_PROFESSION_HOME_VO-f26b104a1b.mp3",
+    "d": 31.9,
+    "t": "5bq6ii",
+    "g": "f26b104a1b"
+   }
+  }
+ }
+}

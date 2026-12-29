@@ -1,0 +1,115 @@
+# map 0 1 2
+@ engineer | Du bist nach einem Sturm einfach einer der Monteure | Dunkelheit
+Die Stadt ist ohne Strom. Die Leitung sagt knapp: „Dein Mast ist der neunzehnte. Geh.“ Du meinst, man müsste mit einem anderen anfangen.
+? Was tust du?
++ Ich gehe zum neunzehnten || Du kennst nicht den ganzen Plan. Aber es ist dein Mast, und du bist schon unterwegs.
+- Zuerst beweise ich, dass der zwanzigste wichtiger ist || Während du es bewiesen hast, ist am neunzehnten das zweite Kabel gerissen.
+- Ich gehe, wenn man mir erklärt, warum || Für Erklärungen ist keine Zeit. Die anderen Monteure sind schon oben.
+* Der Monteur, der den Auftrag annahm und losging
+Am Mast wartet eine versiegelte Kiste: ein äußerst seltenes Kabel, das beste von allen. Jahrelang hat man es für den wichtigsten Tag aufgehoben. Man vertraut es dir an, einem einfachen Monteur. Deine Hände zittern.
+? Was machst du mit diesem Zittern?
++ Ich fasse es behutsam an: Ich zittere, also verstehe ich, was ich halte || Das Zittern stört nicht. Es hält das Kabel fester als jeder Handschuh.
+- Ich sage: „Ein gewöhnliches Kabel“, und werfe es in den Sack || Gerade noch siehst du es: Im Schnee wäre es gerissen. Du hebst es mit beiden Händen auf.
+- Ich lehne ab: Das soll ein Wichtigerer nehmen || „Die Wichtigeren klettern nicht auf Masten“, sagt man dir. „Wir haben es dir gegeben.“
+* Das Zittern der Hände: Solchen Händen gibt man das Seltene
+Das Kabel ist montiert. Du kannst den Hebel umlegen.
+? Worauf wartest du?
++ Dass hinter jedem Fenster wieder gelebt wird || Der Hebel ist unten. Ein Fenster, ein zweites, die Straße, die ganze Stadt. Auch bei dir zu Hause brennt Licht.
+- Dass man meinen Namen aufschreibt || Nach dem Namen hat keiner gefragt. Aber das Licht haben alle gesehen.
+- Dass man mich schlafen lässt || Du gehst selbst nicht weg: Du stehst da und siehst auf die Fenster.
+* Das Licht wohnt wieder in jedem Haus
+@ doctor | Du arbeitest nachts als Pflegekraft auf einer Station | Kälte
+Der Arzt sagt: „Zimmer sieben. Bleib dort, geh nicht weg.“ Du meinst, im Operationssaal braucht man dich mehr.
+? Was tust du?
++ Ich setze mich in Zimmer sieben || Der Kranke schläft. Du weißt noch nicht, warum du hier bist — aber du bist hier.
+- Ich laufe zum Operationssaal, dort ist es spannender || Dort sind alle da. Es fehlt nur jemand in Zimmer sieben: du.
+- Ich setze mich hin, aber vorher streite ich || Fünf Minuten habt ihr gestritten. Genau die hätten dem Kranken gefehlt.
+* Wer den Auftrag annahm und blieb
+Um zwei bringt der Arzt eine Ampulle: die letzte im Land. „Du gibst sie ihm.“ Dir stockt der Atem.
+? Was tust du?
++ Ich prüfe dreimal und gebe sie: Ich habe Angst, und darum passe ich auf || Die Angst ist nicht weg. Sie ist eine Stille geworden, in der sich die Hand nicht irrt.
+- Ich tue so, als wäre es eine gewöhnliche Spritze || Fast hättest du die falsche Nadel genommen. Du hältst an und beginnst von vorn.
+- Ich bitte jemanden mit mehr Erfahrung || „Dir habe ich sie gegeben“, sagt der Arzt. „Du warst die ganze Nacht hier.“
+* Das Zittern der Hände: Solchen Händen gibt man das Seltene
+Es wird hell. Der Kranke öffnet die Augen.
+? Wofür hast du nicht geschlafen?
++ Damit dieses Haus wieder lebt || Im Flur trappelt es: Seine Kinder kommen gelaufen. Für einen Augenblick ist das Krankenhaus ein Zuhause.
+- Damit der Arzt mich lobt || Der Arzt ist auf dem Stuhl eingeschlafen. Aber der Kranke lächelt dich an.
+- Damit die Schicht zu Ende geht || Die Schicht war vor einer Stunde zu Ende. Du hast es nicht gemerkt.
+* Das Haus, in das das Leben zurückgekommen ist
+@ dev | Du bist neu im Team, das heute Dienst hat | Ausfall
+Die Leitung des Rettungsdienstes ist ausgefallen. Die Teamleitung schreibt: „Dein Teil: die Einträge prüfen, Zeile für Zeile.“ Du möchtest lieber Code schreiben.
+? Was tust du?
++ Ich prüfe die Einträge || Langweilig, langsam, nötig. Zeile für Zeile.
+- Ich schreibe lieber eine neue Version || Deine Version ist wunderbar. Und ein ungeprüfter Eintrag hat das System wieder lahmgelegt.
+- Ich prüfe die Hälfte: Der Rest ist klar || Der Fehler war in der anderen Hälfte.
+* Wer neu ist, die eigene Zeile annimmt und dabei bleibt
+Um alles zu starten, braucht man den Hauptschlüssel — das Wertvollste, was der Dienst hat. Plötzlich gibt man ihn dir. Deine Hände sind feucht.
+? Was tust du?
++ Ich schreibe jeden Schritt auf und lese ihn laut vor, bevor ich drücke || Das Team hört zu. Deine Angst hat dich zum genauesten Menschen im Raum gemacht.
+- Schnell drücken, bevor sie es sich anders überlegen || Der Finger ist über der Taste. Du siehst: Es ist der falsche Server. Du ziehst die Hand zurück.
+- Ich gebe den Schlüssel zurück: Ich bin doch neu || „Nur du hast jede Zeile geprüft“, schreibt die Teamleitung.
+* Das Zittern der Hände: Solchen Händen gibt man das Seltene
+Das System fährt hoch.
+? Worauf wartest du am Bildschirm?
++ Auf den ersten Anruf, der angenommen wird || „Hallo, wir hören Sie, Hilfe ist unterwegs.“ Jemand im Raum weint.
+- Auf meinen Namen in der Liste || Die Liste hast du gar nicht geöffnet. Du hörst dem Anruf zu.
+- Auf das grüne Häkchen || Das Häkchen ist da. Aber alle hören auf etwas anderes.
+* Die Leitung, in der wieder eine lebendige Stimme ist
+@ teacher | Du bist neu als Lehrer an einer Schule | Fremde
+Eine erfahrene Lehrerin sagt: „Deine Aufgabe: jeden an der Tür begrüßen. Mit Namen.“ Du hattest Vorträge vorbereitet.
+? Was tust du?
++ Ich stelle mich an die Tür und lerne die Namen || Bis Freitag sind es einunddreißig Namen. Und noch kein einziger Vortrag.
+- Ich fange mit dem Vortrag an: Dafür bin ich doch da || Es hören Kinder zu, die einander fremd sind. Niemand meldet sich.
+- Ich stelle mich nur zum Schein hin || Ein Junge geht vorbei und grüßt nicht. Du hast seinen Namen nicht gesagt.
+* Der Lehrer, der die Aufgabe annahm und sich an die Tür stellte
+Man gibt dir das Tagebuch des Gründers der Schule: Sonst lernen daraus nur die Allerbesten. „Lies ihnen heute vor.“ Dir versagt die Stimme.
+? Was tust du?
++ Ich lese leise, eine Seite, so wie man einen fremden Schatz in die Hand nimmt || Die Klasse wird still: Sie hören nicht nur die Worte, sondern auch, wie du sie hältst.
+- Ich erzähle es mit eigenen Worten, etwas lustiger || Beim zweiten Witz verstummst du. Mit dieser Seite geht das nicht. Du schlägst sie wieder auf.
+- Ich gebe es der Schulleitung: Für mich ist es zu früh || „Wer zittert, für den ist es Zeit“, ist die Antwort.
+* Das Zittern der Stimme: Solchen vertraut man das Seltene an
+Abend. Die Kinder gehen nicht nach Hause.
+? Was hast du dir von diesem Tag gewünscht?
++ Dass die Schule für sie ein Zuhause wird || Einer wischt die Tafel. Einer setzt Tee auf. Du bist nicht mehr fremd.
+- Dass man die Stunde als Vorbild aufzeichnet || Niemand zeichnet auf: Alle sind an der Tafel.
+- Dass sie sich die Seite merken || Sie haben sie sich gemerkt. Aber geblieben sind sie nicht ihretwegen.
+* Die Schule, die wieder ein Zuhause ist
+@ business | Du bist neu in einem heruntergekommenen Café | Leere
+Der Besitzer sagt: „Deine Arbeit: Brot, fertig um sechs Uhr früh. Jeden Tag.“ Du hast davon geträumt, Gerichte zu erfinden.
+? Was tust du?
++ Ich backe das Brot für sechs Uhr || Die erste Woche: Brot ist da, Gäste nicht. Du backst wieder.
+- Ich denke mir zuerst eine neue Karte aus || Die Karte ist schön. Um sechs kam der erste Gast — und es gab kein Brot.
+- Um sieben ist auch gut || Um sechs stand jemand an der Tür und ging wieder.
+* Wer die eigene Aufgabe annimmt und dabei bleibt
+Der Besitzer bringt den Sauerteig: Er ist hundertzwanzig Jahre alt, einen zweiten gibt es nicht. „Ab jetzt ist er bei dir.“ Du wagst kaum zu atmen.
+? Was tust du?
++ Ich hüte ihn mehr als mich selbst || Nachts stehst du für ihn auf wie für ein Kind. Darum hat man ihn dir gegeben.
+- Ich nehme etwas davon und probiere herum || Die Schüssel ist schon in deiner Hand. Du stellst sie zurück: Eine zweite wird es nicht geben.
+- Ich bitte den Besitzer, ihn selbst zu behalten || „Ich bin alt“, sagt er. „Und dir zittern die Hände. Also lässt du ihn nicht fallen.“
+* Das Zittern der Hände: Solchen Händen gibt man das Seltene
+Einen Monat später ist das Café voll. Du stehst in der Küchentür.
+? Worüber freust du dich?
++ Dass hier wieder Leben ist || Ein alter Mann liest Zeitung, Kinder teilen sich ein Brötchen. Der Besitzer sitzt an seinem früheren Tisch.
+- Über die Einnahmen || Einnahmen gibt es auch. Aber du siehst nicht zur Kasse.
+- Darüber, dass man mein Brot lobt || Das Brot wurde schweigend aufgegessen. Ein größeres Lob gibt es nicht.
+* Das Haus, in das man wieder kommt
+@ home | Du bist das jüngste Mitglied einer großen Familie | Zwist
+Die Familie trifft sich zum ersten Mal seit Jahren. Großmutter sagt zu dir: „Deine Aufgabe: die Stühle. Jeder soll einen haben.“ Du wolltest eine Rede halten.
+? Was tust du?
++ Ich kümmere mich um die Stühle || Dreiundzwanzig, und von den Nachbarn noch fünf. Während du sie trägst, kommen schon die Ersten.
+- Ich bereite zuerst die Rede vor || Die Rede ist fertig. Die Tante steht an der Wand: Sie hat keinen Platz.
+- Wer keinen bekommt, kann stehen || Gerade dieser Mensch wäre nach zehn Minuten nach Hause gegangen.
+* Wer eine einfache Aufgabe annahm
+Großmutter ruft dich und gibt dir Urgroßvaters Becher: Er kam nur an den größten Tagen auf den Tisch. „Trag du ihn.“ Du hast Angst zu stolpern.
+? Was tust du?
++ Ich trage ihn mit beiden Händen, Schritt für Schritt || Alle sind still und sehen zu. Zum ersten Mal seit Jahren sehen sie in dieselbe Richtung.
+- Ich trage ihn mit einer Hand, wie einen gewöhnlichen || Der Becher schwankt. Du greifst mit der zweiten Hand zu, und dir bleibt fast das Herz stehen.
+- Das soll jemand Älteres machen || „Die Älteren haben zwanzig Jahre gestritten, wer ihn trägt“, sagt Großmutter. „Trag du ihn.“
+* Das Zittern der Hände: Solchen Händen gibt man das Seltene
+Alle sitzen am Tisch. Es ist spät.
+? Wofür war dieser Abend?
++ Damit das Haus wieder ein Zuhause wird || Niemand geht. Jemand schläft schon im Sessel, zugedeckt mit einem fremden Mantel.
+- Damit ich endlich meine Rede halte || Du hast den Zettel in der Tasche gefühlt — und wolltest das Gespräch nicht stören.
+- Damit wir ein Foto machen || Das Foto ist verwackelt: Alle haben gelacht.
+* Das Haus, in dem man wieder zusammen lebt

@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Чьё войско разрушило Первый Храм в Йерушалаиме?",
+   "en": "Whose army destroyed the First Temple in Jerusalem?",
+   "de": "Wessen Heer zerstörte den Ersten Tempel in Jeruschalajim?",
+   "uk": "Чиє військо зруйнувало Перший Храм у Єрушалаїмі?"
+  },
+  "o": [
+   {
+    "ru": "Невухаднецара, царя Вавилона",
+    "en": "That of Nebuchadnezzar, king of Babylon",
+    "de": "Das von Newuchadnezar, dem König von Babylonien",
+    "uk": "Невухаднецара, царя Вавилону"
+   },
+   {
+    "ru": "Санхерива, царя Ассирии",
+    "en": "That of Sennacherib, king of Assyria",
+    "de": "Das von Sancheriw, dem König von Aschur",
+    "uk": "Санхеріва, царя Ассирії"
+   },
+   {
+    "ru": "Бен-Ґадада, царя Арама",
+    "en": "That of Ben-hadad, king of Aram",
+    "de": "Das von Ben-Hadad, dem König von Aram",
+    "uk": "Бен-Гадада, царя Арама"
+   },
+   {
+    "ru": "Кореша, царя Персии",
+    "en": "That of Cyrus, king of Persia",
+    "de": "Das von Koresch, dem König von Persien",
+    "uk": "Кореша, царя Персії"
+   }
+  ],
+  "e": {
+   "ru": "Храм, который построил Шломо, стоял четыреста десять лет.",
+   "en": "The Holy Temple that Solomon built had stood for four hundred and ten years.",
+   "de": "Der Tempel, den Schlomo gebaut hatte, stand vierhundertzehn Jahre.",
+   "uk": "Храм, який збудував Шломо, стояв чотириста десять років."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "В какой день мы сидим на полу и читаем книгу Эйха в память о разрушении Храма?",
+   "en": "On which day do we sit on the floor and read Eichah in memory of the destruction of the Holy Temple?",
+   "de": "An welchem Tag sitzen wir auf dem Boden und lesen Echa, weil der Tempel zerstört wurde?",
+   "uk": "Якого дня ми сидимо на підлозі й читаємо книгу Ейха в пам’ять про зруйнування Храму?"
+  },
+  "o": [
+   {
+    "ru": "Девятого ава",
+    "en": "On the Ninth of Av",
+    "de": "Am 9. Aw",
+    "uk": "Дев’ятого ава"
+   },
+   {
+    "ru": "Семнадцатого таммуза",
+    "en": "On the seventeenth of Tammuz",
+    "de": "Am 17. Tammus",
+    "uk": "Сімнадцятого тамуза"
+   },
+   {
+    "ru": "Десятого тевета",
+    "en": "On the tenth of Tevet",
+    "de": "Am 10. Tewet",
+    "uk": "Десятого тевета"
+   },
+   {
+    "ru": "Третьего тишрея",
+    "en": "On the third of Tishrei",
+    "de": "Am 3. Tischri",
+    "uk": "Третього тішрея"
+   }
+  ],
+  "e": {
+   "ru": "Это самый скорбный день еврейского календаря.",
+   "en": "It is the saddest day of the Jewish calendar.",
+   "de": "Es ist der traurigste Tag des jüdischen Kalenders.",
+   "uk": "Це найскорботніший день єврейського календаря."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Что, по словам мудрецов, разрушило Второй Храм?",
+   "en": "According to our Sages, what destroyed the Second Temple?",
+   "de": "Was zerstörte nach den Worten unserer Weisen den Zweiten Tempel?",
+   "uk": "Що, за словами мудреців, зруйнувало Другий Храм?"
+  },
+  "o": [
+   {
+    "ru": "Беспричинная вражда",
+    "en": "Baseless hatred",
+    "de": "Grundloser Hass",
+    "uk": "Безпричинна ворожнеча"
+   },
+   {
+    "ru": "Слабость городских стен",
+    "en": "The weakness of the city walls",
+    "de": "Die Schwäche der Stadtmauern",
+    "uk": "Слабкість міських мурів"
+   },
+   {
+    "ru": "Союз с царём Египта",
+    "en": "A treaty with the king of Egypt",
+    "de": "Das Bündnis mit dem König von Ägypten",
+    "uk": "Союз із царем Єгипту"
+   },
+   {
+    "ru": "Нехватка хлеба и воды",
+    "en": "A lack of bread and water",
+    "de": "Der Mangel an Brot und Wasser",
+    "uk": "Нестача хліба й води"
+   }
+  ],
+  "e": {
+   "ru": "Значит, отстроит его беспричинная любовь.",
+   "en": "So baseless love is what will rebuild it.",
+   "de": "Also wird grundlose Liebe ihn wieder aufbauen.",
+   "uk": "Отже, відбудує його безпричинна любов."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "В память о ком установлен пост на следующий день после Рош ґа-Шана?",
+   "en": "In whose memory do we fast on the day after Rosh Hashanah?",
+   "de": "Zur Erinnerung an wen fasten wir gleich nach Rosch Haschana?",
+   "uk": "У пам’ять про кого встановлено піст наступного дня після Рош га-Шана?"
+  },
+  "o": [
+   {
+    "ru": "О наместнике Гедалье",
+    "en": "The governor Gedaliah",
+    "de": "An den Statthalter Gedalja",
+    "uk": "Про намісника Ґедалью"
+   },
+   {
+    "ru": "О царе Йошияґу",
+    "en": "King Josiah",
+    "de": "An König Joschijahu",
+    "uk": "Про царя Йошіягу"
+   },
+   {
+    "ru": "О царе Цидкияґу",
+    "en": "King Zedekiah",
+    "de": "An König Zidkijahu",
+    "uk": "Про царя Цідкіягу"
+   },
+   {
+    "ru": "О пророке Йирмеяґу",
+    "en": "The prophet Jeremiah",
+    "de": "An den Propheten Jirmejahu",
+    "uk": "Про пророка Їрмеягу"
+   }
+  ],
+  "e": {
+   "ru": "Гедалью убил завистник, и последние жители в страхе ушли в Египет.",
+   "en": "Gedaliah was murdered by a jealous man, and the last people in the land fled to Egypt in fear.",
+   "de": "Ein Neider ermordete Gedalja, und die letzten Bewohner flohen voller Angst nach Ägypten.",
+   "uk": "Ґедалью вбив заздрісник, і останні мешканці у страху пішли до Єгипту."
+  }
+ },
+ {
+  "p": 4,
+  "h": 1,
+  "q": {
+   "ru": "Почему освобождение царя Йеґояхина в Вавилоне — такая важная весть в конце книги Млахим?",
+   "en": "Why is King Jehoiachin’s release in Babylon such important news at the end of the Book of Kings?",
+   "de": "Warum ist die Freilassung von König Jehojachin in Babylon am Ende des Buches Melachim so wichtig?",
+   "uk": "Чому звільнення царя Єгояхіна у Вавилоні — така важлива звістка наприкінці книги Млахім?"
+  },
+  "o": [
+   {
+    "ru": "Значит, дом Давида не прервался",
+    "en": "It means the house of David has not been cut off",
+    "de": "Das Haus Davids ist also nicht abgeschnitten",
+    "uk": "Отже, дім Давида не урвався"
+   },
+   {
+    "ru": "Значит, Храм уже отстроен заново",
+    "en": "It means the Holy Temple has already been rebuilt",
+    "de": "Der Tempel ist also schon wieder aufgebaut",
+    "uk": "Отже, Храм уже відбудовано"
+   },
+   {
+    "ru": "Значит, Вавилон покорился Йеґуде",
+    "en": "It means Babylonia has surrendered to Judah",
+    "de": "Babylonien hat sich also Jehuda ergeben",
+    "uk": "Отже, Вавилон скорився Єгуді"
+   },
+   {
+    "ru": "Значит, нашлись десять потерянных колен",
+    "en": "It means the ten lost tribes have been found",
+    "de": "Die zehn verlorenen Stämme sind also gefunden",
+    "uk": "Отже, знайшлися десять загублених колін"
+   }
+  ],
+  "e": {
+   "ru": "Из потомков Йеґояхина вышел Зерубавель, который повёл народ назад строить Второй Храм.",
+   "en": "Jehoiachin’s descendant Zerubbabel led the people back to build the Second Temple.",
+   "de": "Jehojachins Nachkomme Serubawel führte das Volk zurück, um den Zweiten Tempel zu bauen.",
+   "uk": "Серед нащадків Єгояхіна був Зерубавель, який повів народ назад будувати Другий Храм."
+  }
+ }
+]

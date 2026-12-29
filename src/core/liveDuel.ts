@@ -7,6 +7,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { again, answer, duelView, join, newDuel, react, ready, start, tick, type Duel, type DuelView } from './duel';
 import { validDeck, type QuizDeck } from './quizGame';
 import type { DeckInfo } from './quizDecks';
+import { storyDeckFor } from './storyQuiz';
 import { readJSON as read, writeJSON as write } from './storage';
 
 const BASE: string = (import.meta.env.VITE_ASSISTANT_URL ?? '').replace(/\/$/, '');
@@ -24,9 +25,9 @@ export async function loadDuelDecks(adults: boolean): Promise<DeckInfo[]> {
   const today = new Date().toLocaleDateString('sv');
   const books = (d: DeckInfo) => d.kind !== 'books' || (d.id === 'books-kids') === !adults;
   // the children: the Torah, their books, gematria and the words of all three levels
-  const kids = (d: DeckInfo) => ['torah', 'books', 'gematria', 'words'].includes(d.kind);
+  const kids = (d: DeckInfo) => ['torah', 'stories', 'books', 'gematria', 'words'].includes(d.kind);
   // no letters theme in «Правда или ложь» (owner, 16.12.2026: «убери буквы»; the deck stays for «Викторина вместе»)
-  return all.filter((d) => d.kind !== 'letters' && (adults || kids(d)) && books(d) && (!d.from || d.from <= today)).reverse();
+  return all.filter((d) => d.kind !== 'letters' && (adults || kids(d)) && books(d) && storyDeckFor(d, adults) && (!d.from || d.from <= today)).reverse();
 }
 
 /** Колода целиком — для игры на этом устройстве. */
@@ -123,6 +124,8 @@ export function useRoom<V extends { now: number }>(path: string, code: string, p
   return { view, status, error, send, offset };
 }
 
+/** вернулись от источника — столько ещё не листаем дальше сами */
+const BACK_MS = 20_000;
 export const LOCAL_PIDS = ['a', 'b'] as const;
 
 /**
@@ -131,6 +134,7 @@ export const LOCAL_PIDS = ['a', 'b'] as const;
  */
 export function useLocalDuel(deck: QuizDeck | null, names: string[], solo: boolean) {
   const duel = useRef<Duel | null>(null);
+  const hold = useRef(false);
   const [, setN] = useState(0);
   const bump = () => setN((n) => n + 1);
   useEffect(() => {
@@ -146,9 +150,22 @@ export function useLocalDuel(deck: QuizDeck | null, names: string[], solo: boole
   useEffect(() => {
     const t = setInterval(() => {
       const d = duel.current;
-      if (d && tick(d, Date.now())) bump();
+      if (!d) return;
+      const now = Date.now();
+      // the source is being read («ⓘ», the lesson in another tab) — the next statement waits
+      if (d.phase === 'reveal' && (hold.current || document.hidden)) d.deadline = Math.max(d.deadline, now + BACK_MS);
+      if (tick(d, now)) bump();
     }, 250);
-    return () => clearInterval(t);
+    // back from the lesson: the browser slows the timer of a hidden tab, so the time is given again here
+    const back = () => {
+      const d = duel.current;
+      if (d?.phase === 'reveal') d.deadline = Math.max(d.deadline, Date.now() + BACK_MS);
+    };
+    document.addEventListener('visibilitychange', back);
+    return () => {
+      clearInterval(t);
+      document.removeEventListener('visibilitychange', back);
+    };
   }, []);
   const act = useCallback((pid: string, m: { t: string; i?: number; v?: boolean; e?: number }) => {
     const d = duel.current;
@@ -159,5 +176,6 @@ export function useLocalDuel(deck: QuizDeck | null, names: string[], solo: boole
     if (ok) bump();
   }, []);
   const viewOf = (pid: string) => (duel.current ? duelView(duel.current, Date.now(), pid) : null);
-  return { viewOf, act, ready: !!duel.current };
+  const setHold = useCallback((on: boolean) => void (hold.current = on), []);
+  return { viewOf, act, hold: setHold, ready: !!duel.current };
 }

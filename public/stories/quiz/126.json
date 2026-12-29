@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Что значит слово «Эйха», с которого начинается свиток, читаемый девятого ава?",
+   "en": "What does “Eichah” mean, the first word of the scroll that is read on the Ninth of Av?",
+   "de": "Was bedeutet „Echa“, das erste Wort der Rolle, die man am 9. Aw liest?",
+   "uk": "Що означає слово «Ейха», з якого починається сувій, що його читають дев’ятого ава?"
+  },
+  "o": [
+   {
+    "ru": "«Как!»",
+    "en": "“How!”",
+    "de": "„Ach, wie …!“",
+    "uk": "«Як!»"
+   },
+   {
+    "ru": "«Слёзы»",
+    "en": "“Tears”",
+    "de": "„Tränen“",
+    "uk": "«Сльози»"
+   },
+   {
+    "ru": "«Вернись»",
+    "en": "“Come back”",
+    "de": "„Komm zurück“",
+    "uk": "«Повернися»"
+   },
+   {
+    "ru": "«Стена»",
+    "en": "“Wall”",
+    "de": "„Mauer“",
+    "uk": "«Мур»"
+   }
+  ],
+  "e": {
+   "ru": "«Как одиноко сидит город, некогда многолюдный!» — это даже не вопрос, а вздох.",
+   "en": "“How lonely sits the city that was once full of people!” It isn’t even a question, it’s a sigh.",
+   "de": "„Ach, wie einsam sitzt die Stadt, die einst voller Menschen war!“ Das ist keine Frage, sondern ein Seufzer.",
+   "uk": "«Як самотньо сидить місто, колись велелюдне!» — це навіть не запитання, а зітхання."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "В каком месте свитка Эйха стоят слова о милости Г-спода: «Новы они каждое утро»?",
+   "en": "Where in the scroll of Eichah do the words about the L-rd’s mercies stand, “They are new every morning”?",
+   "de": "Wo in der Rolle Echa stehen die Worte über das Erbarmen des Ewigen: „Neu ist es jeden Morgen“?",
+   "uk": "У якому місці сувою Ейха стоять слова про милості Г-спода: «Нові вони щоранку»?"
+  },
+  "o": [
+   {
+    "ru": "В середине, в третьей главе",
+    "en": "In the middle, in the third chapter",
+    "de": "In der Mitte, im dritten Kapitel",
+    "uk": "Усередині, у третій главі"
+   },
+   {
+    "ru": "В самом начале, в первом стихе",
+    "en": "At the very beginning, in the first verse",
+    "de": "Ganz am Anfang, im ersten Vers",
+    "uk": "На самому початку, у першому вірші"
+   },
+   {
+    "ru": "В самом конце, в последнем стихе",
+    "en": "At the very end, in the last verse",
+    "de": "Ganz am Ende, im letzten Vers",
+    "uk": "У самому кінці, в останньому вірші"
+   },
+   {
+    "ru": "Во второй главе, где плачут дети",
+    "en": "In the second chapter, where the children weep",
+    "de": "Im zweiten Kapitel, wo die Kinder weinen",
+    "uk": "У другій главі, де плачуть діти"
+   }
+  ],
+  "e": {
+   "ru": "Надежда появляется, когда ещё темно, — там она нужнее всего.",
+   "en": "Hope appears while it is still dark — that is where it is needed most.",
+   "de": "Die Hoffnung kommt, wenn es noch dunkel ist – dort braucht man sie am meisten.",
+   "uk": "Надія приходить, коли ще темно, — там вона найпотрібніша."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Какая утренняя молитва заканчивается словами из свитка Эйха «велика верность Твоя»?",
+   "en": "Which morning prayer ends with the words from Eichah, “Great is Your faithfulness”?",
+   "de": "Welches Morgengebet endet mit den Worten aus der Rolle Echa „Groß ist Deine Treue“?",
+   "uk": "Яка ранкова молитва закінчується словами із сувою Ейха «велика вірність Твоя»?"
+  },
+  "o": [
+   {
+    "ru": "«Модэ ани»",
+    "en": "“Modeh Ani”",
+    "de": "„Mode Ani“",
+    "uk": "«Моде ані»"
+   },
+   {
+    "ru": "«Шма Исраэль»",
+    "en": "“Shema Yisrael”",
+    "de": "„Schma Jisrael“",
+    "uk": "«Шма Ісраель»"
+   },
+   {
+    "ru": "«Адон олам»",
+    "en": "“Adon Olam”",
+    "de": "„Adon Olam“",
+    "uk": "«Адон олам»"
+   },
+   {
+    "ru": "«Ма тову»",
+    "en": "“Mah Tovu”",
+    "de": "„Ma Towu“",
+    "uk": "«Ма тову»"
+   }
+  ],
+  "e": {
+   "ru": "Её говорят, едва открыв глаза: каждое новое утро — подарок Всевышнего.",
+   "en": "We say it as soon as we open our eyes: every new morning is a gift from the Almighty.",
+   "de": "Man sagt es, sobald man die Augen öffnet: Jeder neue Morgen ist ein Geschenk des Allmächtigen.",
+   "uk": "Її кажуть, ледь розплющивши очі: кожен новий ранок — подарунок Всевишнього."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Какой зверь выбежал из руин Храма на глазах у рабби Акивы и других мудрецов?",
+   "en": "Which animal ran out of the ruins of the Holy Temple before the eyes of Rabbi Akiva and the other Sages?",
+   "de": "Welches Tier lief vor den Augen von Rabbi Akiwa und den anderen Weisen aus den Ruinen des Tempels?",
+   "uk": "Який звір вибіг із руїн Храму на очах у рабі Аківи та інших мудреців?"
+  },
+  "o": [
+   {
+    "ru": "Лисица",
+    "en": "A fox",
+    "de": "Ein Fuchs",
+    "uk": "Лисиця"
+   },
+   {
+    "ru": "Волк",
+    "en": "A wolf",
+    "de": "Ein Wolf",
+    "uk": "Вовк"
+   },
+   {
+    "ru": "Медведь",
+    "en": "A bear",
+    "de": "Ein Bär",
+    "uk": "Ведмідь"
+   },
+   {
+    "ru": "Олень",
+    "en": "A deer",
+    "de": "Ein Hirsch",
+    "uk": "Олень"
+   }
+  ],
+  "e": {
+   "ru": "Она вышла оттуда, где была Святая святых, — и мудрецы вспомнили стих Эйхи: «лисицы бродят по ней».",
+   "en": "It came from the place of the Holy of Holies, and the Sages remembered the verse in Eichah: “foxes walk about on it.”",
+   "de": "Er kam von der Stelle des Allerheiligsten, und die Weisen dachten an den Vers aus Echa: „Füchse laufen auf ihm umher.“",
+   "uk": "Вона вийшла звідти, де була Свята Святих, — і мудреці згадали вірш із Ейхи: «лисиці бродять нею»."
+  }
+ },
+ {
+  "p": 4,
+  "h": 1,
+  "q": {
+   "ru": "Почему рабби Акива засмеялся, когда другие мудрецы плакали у разрушенного Храма?",
+   "en": "Why did Rabbi Akiva laugh while the other Sages wept at the ruined Temple?",
+   "de": "Warum lachte Rabbi Akiwa, als die anderen Weisen am zerstörten Tempel weinten?",
+   "uk": "Чому рабі Аківа засміявся, коли інші мудреці плакали біля зруйнованого Храму?"
+  },
+  "o": [
+   {
+    "ru": "Раз сбылось пророчество о разрушении, сбудется и доброе",
+    "en": "Since the prophecy of ruin came true, the good one will, too",
+    "de": "Weil nach der Prophezeiung der Zerstörung auch die gute wahr wird",
+    "uk": "Раз справдилося пророцтво про зруйнування, справдиться і добре"
+   },
+   {
+    "ru": "Он увидел вдали строителей, идущих чинить стены Храма",
+    "en": "In the distance he saw builders coming to repair the Temple walls",
+    "de": "Weil er von fern Bauleute kommen sah, die den Tempel reparieren",
+    "uk": "Він побачив удалині будівничих, які йшли лагодити мури Храму"
+   },
+   {
+    "ru": "Ему сообщили, что римляне в тот день ушли из страны",
+    "en": "He had been told that the Romans had left the land that day",
+    "de": "Weil er hörte, dass die Römer an diesem Tag das Land verließen",
+    "uk": "Йому сказали, що римляни того дня пішли з країни"
+   },
+   {
+    "ru": "Он хотел, чтобы никто не заметил, как он испугался лисицы",
+    "en": "He did not want anyone to notice that the fox had scared him",
+    "de": "Weil niemand merken sollte, dass der Fuchs ihn erschreckt hatte",
+    "uk": "Він хотів, щоб ніхто не помітив, як він злякався лисиці"
+   }
+  ],
+  "e": {
+   "ru": "Зхарья обещал: старики и старушки ещё будут сидеть на улицах Йерушалаима. «Акива, ты утешил нас!»",
+   "en": "Zechariah promised that old men and women will yet sit in the streets of Jerusalem. “Akiva, you have comforted us!”",
+   "de": "Secharja versprach: Alte Männer und Frauen werden wieder in den Straßen von Jeruschalajim sitzen. „Akiwa, du hast uns getröstet!“",
+   "uk": "Зхарья обіцяв: старі діди й баби ще сидітимуть на вулицях Єрушалаїма. «Аківо, ти втішив нас!»"
+  }
+ }
+]

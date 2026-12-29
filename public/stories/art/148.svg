@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+<defs>
+<linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232C62"/><stop offset=".5" stop-color="#7A5C8E"/><stop offset="1" stop-color="#F2B98A"/></linearGradient>
+<linearGradient id="f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#56628F"/><stop offset="1" stop-color="#2B3566"/></linearGradient>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#58A27E"/><stop offset="1" stop-color="#27604F"/></linearGradient>
+<linearGradient id="d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7DE9E"/><stop offset="1" stop-color="#C08A4A"/></linearGradient>
+<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6D2" stop-opacity="0"/><stop offset="1" stop-color="#FFF1BE" stop-opacity=".85"/></linearGradient>
+<radialGradient id="h"><stop offset="0" stop-color="#FFF6D2"/><stop offset=".4" stop-color="#FFE9A8" stop-opacity=".7"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="800" height="450" fill="url(#s)"/>
+<g fill="#F7DE9E"><circle cx="330" cy="40" r="2.5"/><circle cx="470" cy="62" r="2.5"/><circle cx="290" cy="110" r="2"/><circle cx="520" cy="28" r="2"/></g>
+<g stroke="#1B2350" stroke-width="3" stroke-linejoin="round">
+<path d="M-40 400L60 170l34 34L160 34l54 96 24-18 48 128 26 12 46 148z" fill="url(#f)"/>
+<path d="M160 34l54 96-26-8-20 26-18-24-24 14z" fill="#FFF9EA"/>
+<path d="M60 170l34 34-22 4-16 18-14-14z" fill="#FFF9EA"/>
+<path d="M440 400l58-156 30 14 44-140 34 26 58-84 46 122 30-20 90 238z" fill="url(#g)"/>
+<path d="M664 60l46 122-24-12-20 22-20-26-22 10 24-66z" fill="#D9F0DC"/>
+</g>
+<path d="M160 34l-20 110 30 90-40 166M664 60l-20 120 26 90-30 130M94 204l10 80-30 90M572 118l-14 110 20 90" fill="none" stroke="#141A33" stroke-width="3" opacity=".35"/>
+<path d="M372 0h56l60 380H312z" fill="url(#b)"/>
+<circle cx="400" cy="288" r="170" fill="url(#h)"/>
+<path d="M0 384q190-34 400-20t400 4v82H0z" fill="#D9A866"/>
+<path d="M236 398q44-22 70-62 26-44 58-50 20-12 38-8 34-4 58 34 32 58 98 86z" fill="url(#d)" stroke="#94672F" stroke-width="4" stroke-linejoin="round"/>
+<path d="M330 330q18-6 26-26M388 300q-10 40-40 66M440 318q6 34 34 52M404 340q-4 24 6 40" fill="none" stroke="#94672F" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+<path d="M0 408q220-26 420-10t380-8v60H0z" fill="#B97F45"/>
+<path d="M60 428q60-12 120 0M300 424q70-12 130 0M560 420q60-10 130 2" fill="none" stroke="#8A5E36" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+<g fill="none" stroke="#2F7A54" stroke-width="4" stroke-linecap="round"><path d="M300 420v-22M300 412q-10-2-12-12M300 410q10-2 12-12M500 422v-24M500 412q-10-2-12-12M500 410q10-2 12-12"/></g>
+<circle cx="300" cy="394" r="7" fill="#D83B32"/><circle cx="500" cy="394" r="7" fill="#D83B32"/>
+</svg>

@@ -866,6 +866,9 @@ sup.fn a:hover,sup.fn a:focus-visible{background:var(--tchelet-soft);outline:non
 /* static outline for search engines (scripts/prerender.ts); the app replaces it on start, so it only shows if scripts are off or slow */
 .static{max-width:780px;margin:40px auto;opacity:0;animation:static-in .3s 1s forwards}
 /* search engines get the static page at once (src/main.tsx): no fade-in, never seen at opacity 0 */
+/* a whole story: its text is there at once — the browser looks for a text for its reading mode while the page loads */
+.static:has(>.story-read){opacity:1;animation:none;padding:0 16px;font-size:19px;line-height:1.7}
+.story-read img{display:block;width:100%;height:auto;border-radius:16px}
 html.crawler .static{opacity:1;animation:none;padding:0 16px}
 .static table{display:block;max-width:100%;overflow-x:auto}
 .static h1{font-family:var(--f-display);font-size:32px;line-height:1.15}
@@ -1165,7 +1168,8 @@ p.calc .he{font-family:var(--f-he);font-size:1.2em;font-weight:700;color:var(--i
 .memo-legend img{width:45px;height:60px;object-fit:cover;border-radius:4px;flex:none}
 .memo-legend b{display:block;font-size:14.5px}
 .mc-words{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:8px 6px;width:100%;height:100%;background:var(--gold-soft);text-align:center}
-.mc-verse{font-family:var(--f-he);font-weight:700;font-size:clamp(14px,3.8vw,20px);line-height:1.2;color:var(--ink);overflow-wrap:anywhere}
+/* слова карточки — с огласовками: строкам нужно место под знаки (24.12.2026) */
+.mc-verse{font-family:var(--f-he);font-weight:700;font-size:clamp(14px,3.8vw,20px);line-height:1.32;color:var(--ink);overflow-wrap:anywhere}
 .mc-tr{font-size:clamp(10px,2.6vw,12.5px);line-height:1.25;color:var(--ink-2)}
 .memo-end{text-align:center;display:grid;gap:10px;justify-items:center;padding:6px 0}
 .memo-bravo{font-family:var(--f-display);font-weight:700;font-size:clamp(38px,9vw,54px);color:var(--gold);line-height:1}
@@ -1262,12 +1266,16 @@ p.calc .he{font-family:var(--f-he);font-size:1.2em;font-weight:700;color:var(--i
 @media print{
   .sheet-paper.pm{font-size:10pt}
   .pm-head p{font-size:9.5pt}
-  .pp{font-size:8.6pt;line-height:1.33;padding-bottom:6px;margin-bottom:6px}
-  .sheet-paper .pp h3{font-size:11pt}
-  .pp-verse{font-size:11pt}
-  .pp-verse-tr,.pp-cap{font-size:8pt}
-  .pp-quote .he{font-size:10pt}
-  .pp-eq{font-size:9.3pt}
+  /* компактнее (владелец, 24.12.2026: у Ваехи объяснения не помещались на 2 страницы — третья почти пустая) */
+  .pp{font-size:8.2pt;line-height:1.27;padding-bottom:5px;margin-bottom:5px}
+  .pp p{margin-top:2px}
+  .pp-quote{margin-top:3px}
+  .pp-calc{margin-top:2px}
+  .sheet-paper .pp h3{font-size:10.5pt}
+  .pp-verse{font-size:10.5pt;line-height:1.25}
+  .pp-verse-tr,.pp-cap{font-size:7.8pt}
+  .pp-quote .he{font-size:9.5pt;line-height:1.35}
+  .pp-eq{font-size:8.8pt;line-height:1.3}
   .pp-note,.pp-kind,.pp-src{font-size:7.8pt}
   .pp-k{font-size:6.8pt}
   .pp-img{width:38px;height:51px}
@@ -1316,7 +1324,7 @@ p.calc .he{font-family:var(--f-he);font-size:1.2em;font-weight:700;color:var(--i
 .mc-expl{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:8px 6px;width:100%;height:100%;background:var(--tchelet-soft);text-align:center;font-size:clamp(10.5px,2.8vw,13px);line-height:1.28;color:var(--ink);overflow:hidden}
 .mc-expl-mark{color:var(--gold);font-size:14px;line-height:1}
 .rc-ls{margin:6px 0 0;font-size:13.5px;color:var(--muted);font-style:italic}
-.rc-review-he{flex:none;min-width:64px;max-width:40%;font-family:var(--f-he);font-weight:700;font-size:16px;line-height:1.2;text-align:center;direction:rtl}
+.rc-review-he{flex:none;min-width:64px;max-width:40%;font-family:var(--f-he);font-weight:700;font-size:16px;line-height:1.32;text-align:center;direction:rtl}
 .pm-expl-mark{font-size:14px}
 .pm-expl-t{font-size:14px;line-height:1.3;padding:0 6px}
 @media print{.pm-expl-t{font-size:12.5px}}
@@ -1350,21 +1358,18 @@ p.calc .he{font-family:var(--f-he);font-size:1.2em;font-weight:700;color:var(--i
 .site-foot-in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding-inline-end:clamp(0px,calc(76px - (100vw - 1212px) / 2),76px)}
 .site-foot .site-foot-brand{font-family:var(--f-display);font-weight:700;font-size:18px;color:#fff}
 .site-foot-brand .he{font-family:var(--f-he);font-size:15px;color:var(--gold-2);margin-inline-start:4px}
-.site-foot-year{font-size:12px}
-.site-foot-by{margin-inline-start:auto}
+.colophon .site-foot-id{display:flex;align-items:baseline;gap:6px;margin:0;margin-inline-end:auto;font-size:15px;white-space:nowrap}
 .site-foot a{color:var(--gold-2);font-weight:700;text-decoration:none}
 .site-foot button{background:none;border:0;padding:0;color:#fff;font-weight:600;font-size:13px}
 
 @media (max-width:899px){
   /* one line on a phone: the site, the year (about and donation are in the menu) */
   .site-foot .site-foot-more{display:none}
-  .site-foot-in{flex-wrap:nowrap;gap:10px}
+  .colophon .site-foot-id{margin-inline:auto}
+  .site-foot-in{padding:0}
   .site-foot .site-foot-brand{font-size:16px}
 }
 @media (max-width:899px){
-  .site-foot-in>*{white-space:nowrap}
-  .site-foot-brand .he{display:none}
-  .site-foot-by{margin-inline-start:auto}
 }
 /* ───── admin: text editor (#/admin) ───── */
 .admin{max-width:980px;margin:0 auto;padding:24px 16px 80px;display:grid;gap:16px}
@@ -1422,8 +1427,9 @@ a.partner:hover{border-color:var(--gold-line);box-shadow:0 8px 22px -14px rgba(2
 
 /* «Гематрия дня» */
 .daily-card{text-align:center;display:grid;gap:10px;justify-items:center}
-.daily-word{font-size:clamp(48px,14vw,76px);font-weight:700;line-height:1.1;color:var(--ink)}
-.daily-gloss{color:var(--muted);font-size:16px;margin-top:-6px}
+/* слово дня — с огласовками: строкам и переводу под ним нужно место под знаки (24.12.2026) */
+.daily-word{font-size:clamp(48px,14vw,76px);font-weight:700;line-height:1.22;color:var(--ink)}
+.daily-gloss{color:var(--muted);font-size:16px;margin-top:2px}
 .daily-tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
 .daily-tiles span{display:grid;justify-items:center;min-width:42px;padding:6px 8px;border:1px solid var(--gold-line);border-radius:8px;background:var(--gold-soft)}
 .daily-tiles b{font-family:var(--f-he);font-size:24px;font-weight:500;line-height:1.1}
@@ -2163,6 +2169,10 @@ p.ln-hint .he{font-family:var(--f-he);font-size:18px;color:var(--ink)}
 
 /* «Вопросы к отрывку» — a quiz on the passage of the day */
 .tk-quiz{margin:20px 0 4px;text-align:center}
+.tk-story{display:flex;align-items:center;gap:10px;min-height:44px;margin:12px 0;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-size:15px;line-height:1.35;text-decoration:none}
+.tk-story svg{flex:none}
+.tk-story>span:last-child{margin-inline-start:auto}
+.tk-story:hover{border-color:var(--gold)}
 .tk-done{margin:24px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-align:center}
 .tk-done label{display:inline-flex;align-items:center;gap:10px;font-size:17px;font-weight:700;cursor:pointer}
 .tk-done input{width:22px;height:22px;accent-color:var(--tchelet)}
@@ -2476,10 +2486,10 @@ button.quiz-opt:disabled{cursor:default}
 .quiz-deck input{position:absolute;opacity:0;pointer-events:none}
 .quiz-deck{position:relative}
 .quiz-deck:focus-within{outline:2px solid var(--ink);outline-offset:2px}
-.quiz-deck.k-torah{border-left-color:#B4461B}.quiz-deck.k-tanakh{border-left-color:#2B4F95}.quiz-deck.k-hs{border-left-color:#A47C2F}.quiz-deck.k-books{border-left-color:#5B3A7A}
+.quiz-deck.k-torah{border-left-color:#B4461B}.quiz-deck.k-tanakh{border-left-color:#2B4F95}.quiz-deck.k-hs{border-left-color:#A47C2F}.quiz-deck.k-books{border-left-color:#5B3A7A}.quiz-deck.k-stories{border-left-color:#2F7D57}
 .quiz-deck.on::after{content:'✓';position:absolute;top:6px;inset-inline-end:10px;font-weight:700;color:var(--gold)}
 .quiz-kind{width:26px;height:26px;flex:none}
-.quiz-kind.k-torah{color:#B4461B}.quiz-kind.k-tanakh{color:#2B4F95}.quiz-kind.k-hs{color:#A47C2F}.quiz-kind.k-books{color:#5B3A7A}
+.quiz-kind.k-torah{color:#B4461B}.quiz-kind.k-tanakh{color:#2B4F95}.quiz-kind.k-hs{color:#A47C2F}.quiz-kind.k-books{color:#5B3A7A}.quiz-kind.k-stories{color:#2F7D57}
 .quiz-sizes{display:flex;flex-wrap:wrap;gap:10px}
 .quiz-size{display:grid;justify-items:center;gap:2px;min-width:92px;padding:10px 14px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit}
 .quiz-size b{font-size:26px}
@@ -3133,6 +3143,10 @@ a.wd-sing{font-weight:800;text-decoration:none}
 .tk-hw:hover{background:var(--gold-soft)}
 .wp{position:absolute;z-index:60;width:min(300px,calc(100vw - 16px));padding:12px 14px;border-radius:14px;background:var(--surface,#fff);color:var(--ink);border:1px solid var(--line);box-shadow:0 12px 32px rgba(20,33,61,.18);font-size:14px;line-height:1.45}
 .wp p{margin:0}
+/* крестик в углу окна слова (владелец, 24.12.2026: «кнопка закрыть; при нажатии на Учу или Знаю — закрыть») */
+.wp .wp-x{position:absolute;top:-12px;inset-inline-end:-10px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--surface,#fff);color:var(--ink);font-size:20px;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 10px rgba(20,33,61,.18);padding:0;z-index:1}
+.wp .wp-x::before{content:"";position:absolute;inset:-6px}
+.wp .wp-x:hover{background:var(--warm,#f6efe1)}
 .wp-word{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px!important}
 .wp-label{display:block;flex-basis:100%;font-size:11px;line-height:1.3;font-weight:700;color:var(--muted)}
 .wp-main .wp-label{margin-top:4px}
@@ -4233,6 +4247,8 @@ html:has(.clk2) .top{flex:none}
 .clk2-chip:hover{border-color:var(--line)}
 .clk2-date{margin:0;min-width:0;display:grid;justify-items:center;text-align:center;font-size:13.5px;color:var(--ink-2);line-height:1.3}
 .clk2-date .he{font-family:var(--f-he);font-size:15px;color:var(--ink)}
+.clk2 button.clk2-date{min-height:44px;padding:2px 10px;border:0;border-radius:12px;background:none;font-family:inherit;cursor:pointer}
+.clk2 button.clk2-date:hover{background:color-mix(in srgb,var(--gold) 14%,transparent)}
 .clk2-date small{color:var(--muted);font-size:11px}
 /* the Jewish date large, the day as an ordinary number (owner, 17.11.2026) */
 .clk2-date .clk2-hday{display:block;font-size:20px;line-height:1.15;color:var(--gold-deep);font-weight:800;white-space:nowrap}
@@ -4576,22 +4592,52 @@ html.rm-focus .rm-split:not(.solo) .rm-tools>:not(.rm-focus-btn){display:none}
   html.rm-focus .rm-h p.he{font-size:19px;line-height:1.65}
 }
 
+/* Книжный слайд — лист A4 стоя (Рамбам и Тания; владелец, 27.12.2026): .rm-book.
+   Рядом с текстом — вся страница по высоте экрана; телефон вертикально — страница во всю ширину, не прилипает, текст под ней;
+   телефон боком — страница во всю ширину своей половины и прокручивается внутри. */
+.rm-book .rm-slides{position:static;scroll-margin-top:62px}
+html.rm-focus .rm-book .rm-slides{scroll-margin-top:0}
+.rm-book .rm-track{background:#fbf8f1}
+@media (min-width:900px),(orientation:landscape) and (min-width:560px){
+  .rm-split.rm-book:not(.solo){grid-template-columns:min(56vw,calc((100svh - 118px) * (var(--rm-ar)))) minmax(0,1fr)}
+}
+@media (min-width:900px) and (orientation:portrait){
+  .rm-split.rm-book:not(.solo){grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+}
+@media (orientation:landscape) and (min-width:560px) and (max-height:560px){
+  .rm-split.rm-book:not(.solo),html.rm-focus .rm-split.rm-book:not(.solo){grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+  .rm-book .rm-track{height:calc(100svh - 108px)}
+  html.rm-focus .rm-book .rm-track{height:calc(100svh - 52px - var(--sat))}
+  .rm-book .rm-slide{height:100%;overflow-y:auto}
+}
+/* печать страницы со слайдами: каждый слайд — на своём листе, потом текст */
+@media print{
+  .rm-split,.rm-split:not(.solo),.rm-split.rm-book:not(.solo){display:block;height:auto}
+  .rm-split .rm-slides{position:static;padding:0}
+  .rm-split .rm-ctl{display:none}
+  .rm-split .rm-track{display:block;height:auto;overflow:visible;border:0;border-radius:0;background:none}
+  .rm-split .rm-slide,.rm-book .rm-slide{height:auto;overflow:visible;break-inside:avoid;break-after:page}
+  .rm-split .rm-slide img{max-height:98vh;object-fit:contain}
+  .rm:has(.rm-split:not(.solo)) .rm-head,.rm:has(.rm-split:not(.solo)) .add-course,.rm-split .rm-done{display:none}
+  .rm-split:not(.solo) .rm-text{height:auto;overflow:visible;padding:0}
+}
+
 /* «Презентация главы» Мишне Торы (RambamDeck.tsx, #/rambam/<дата>/slides): все слайды перека; печать — слайд на страницу размером слайда */
-.rm-pdf{font-size:12px!important;font-weight:700}
+.rm-pdf{font-size:12px!important;font-weight:700;padding:0 8px}
 .rm-deck{max-width:1100px}
 .rm-deck-head h1{margin:0 0 4px;font-family:var(--f-he);font-size:26px}
 .rm-deck-note{margin:0 0 10px;color:var(--muted);font-size:14.5px}
 .rm-deck-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
-.rm-deck-list{display:grid;gap:14px;padding-bottom:30px}
+.rm-deck-list{max-width:760px;margin:0 auto;display:grid;gap:14px;padding-bottom:30px}
 .rm-deck-slide{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
 .rm-deck-slide img{display:block;width:100%;height:auto}
 @media print{
   html:has(.rm-deck) .tabbar,html:has(.rm-deck) .ai-fab,html:has(.rm-deck) .admin-fab,html:has(.rm-deck) .colophon{display:none!important}
   .wrap.rm-deck{max-width:none;margin:0;padding:0}
   .rm-deck-list{display:block;padding:0}
-  .rm-deck-slide{border:0;border-radius:0;width:100vw;height:100vh;break-after:page;page-break-after:always;display:flex;align-items:center;justify-content:center}
+  .rm-deck-slide{border:0;border-radius:0;break-inside:avoid;break-after:page;page-break-after:always}
   .rm-deck-slide:last-child{break-after:auto;page-break-after:auto}
-  .rm-deck-slide img{width:100%;height:100%;object-fit:contain}
+  .rm-deck-slide img{width:100%;height:auto;max-height:100vh;object-fit:contain}
 }
 
 
@@ -6707,6 +6753,12 @@ html.ln-roots-on{overflow:hidden}
 .clk-fast b{font-size:15px}
 .clk-fast time{font-weight:700;font-variant-numeric:tabular-nums}
 .fast-notice{display:grid;gap:10px}
+/* «Серия сохранена» (FreezeNotice.tsx) and the freezes in «Мой путь» */
+.frz-notice{display:grid;gap:10px}
+.frz-notice p{margin:0}
+.frz-notice .frz-streak{padding:14px;border-radius:14px;background:var(--tchelet-soft);text-align:center;font-size:24px;font-weight:700}
+.frz-notice .frz-left{font-size:14px;color:var(--ink-2)}
+.habit-ice{font-size:14px}
 .fast-times{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
 .fast-times div{padding:12px;border-radius:14px;background:color-mix(in srgb,var(--gold-deep) 12%,var(--surface));text-align:center}
 .fast-times dt{font-size:13px;color:var(--ink-2)}
@@ -6867,6 +6919,9 @@ html:not([data-bg]):has(.memo-g) body { background: linear-gradient(180deg, colo
 .all-games:hover{color:var(--tchelet)}
 .all-games + h1, .all-games + .memo-page-head, .all-games + header{margin-top:6px}
 .all-games-i{display:grid;place-items:center;text-decoration:none;font-size:17px;margin-inline-end:2px}
+/* 🎲 в шапке на телефоне — 36 px: область нажатия расширена до 44 px, как у ⚙ и ? рядом */
+.wd-hd .all-games-i{position:relative}
+.wd-hd .all-games-i::before{content:"";position:absolute;inset:-4px}
 
 /* Плитка «Игры» на главной: название — ссылка на игру, остальная плитка — «Все игры» (владелец, 22.12.2026) */
 .g-split{position:relative}
@@ -6887,3 +6942,26 @@ html:not([data-bg]):has(.memo-g) body { background: linear-gradient(180deg, colo
 /* «Слушать»: while the sound plays, endless decorative animations stand still — on Android a busy page makes the sound crackle
    (ListenBar sets html.listening; owner, 29.12.2026). The player's own spinner keeps turning. */
 html.listening *:not(.listen-spin),html.listening *::before,html.listening *::after{animation-play-state:paused!important}
+/* «Четвёрки»: «Слова · Книги» — два вида одной игры, на «Играх» у них одна плитка (владелец, 24.12.2026). Переключатель —
+   сразу под шапкой игры; во время партии слов он входит в колонку высотой с экран и не растягивается. */
+.seg.grp-modes{flex:none;align-self:center;margin:0 auto}
+.seg.grp-modes a{display:flex;align-items:center;justify-content:center;gap:5px;min-width:96px;min-height:44px;box-sizing:border-box;padding:4px 18px}
+.grp-mode-ok{font-weight:700;color:var(--ok-deep,#1f7a4d)}
+.seg.grp-modes a.on .grp-mode-ok{color:inherit}
+.grp-over .seg.grp-modes{margin:4px auto 10px}
+.bg .tk-head .seg.grp-modes{margin:12px 0 2px}
+/* «Четвёрки»: книги — длинное название («Йерусалимский», «Вавилонский») переносится по слогам, а не обрезается краем плитки
+   (с 22.12.2026 плитка не шире своей колонки) */
+.bg-tile span:first-child{max-width:100%;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
+@media (max-width:440px){.bg-tile span:first-child{font-size:13.5px}}
+
+/* «А сейчас вы можете поиграть» — цепочки по месту урока (ChainInviteLinks.tsx) */
+.play-now{margin:16px 0;padding:14px 16px 6px;border:1px solid var(--line);border-radius:16px;background:var(--tchelet-soft);font-family:var(--f-body);text-align:start}
+section.play-now h2{margin:0 0 10px;font-family:var(--f-display);font-size:21px;line-height:1.25;text-align:start}
+.play-now ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.play-now li a{display:grid;gap:2px;min-height:52px;padding:8px 14px;align-content:center;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none}
+.play-now li a:hover{border-color:var(--gold)}
+.play-now li b{font-size:17px;line-height:1.3;color:var(--tchelet)}
+.play-now li small{font-size:14px;line-height:1.35;color:var(--muted)}
+.play-now .play-all{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:700;color:var(--tchelet);text-decoration:none}
+@media (min-width:641px){.play-now ul{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}}

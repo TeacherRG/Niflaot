@@ -184,7 +184,7 @@ const de: LessonText = {
     },
     {
       title: 'Teschuwa, die zupackt',
-      cond: `<p>Der Vers „Binjamin ist ein Wolf, der zerreißt“ beginnt den sechsten Abschnitt von Wajechi. Und dieser Abschnitt endet mit den Worten von Josef an seine Brüder:</p><p class="verse" dir="rtl" lang="he">ואתם חשבתם עלי רעה אלקים חשבה לטובה</p><p>„Ihr habt Böses gegen mich gedacht, aber G-tt hat es zum Guten gedacht — um es so zu machen, wie es heute ist: ein großes Volk am Leben zu erhalten.“<sup data-src="gen-50-20"></sup> Was verbindet den Anfang und das Ende — und was bedeutet das für unsere Zeit?</p>`,
+      cond: `<p>Der Vers „Binjamin ist ein Wolf, der zerreißt“ beginnt den sechsten Abschnitt von Wajechi. Und dieser Abschnitt endet mit den Worten von Josef an seine Brüder:</p><p class="verse" dir="rtl" lang="he">ואתם חשבתם עלי רעה אלקים חשבה לטבה</p><p>„Ihr habt Böses gegen mich gedacht, aber G-tt hat es zum Guten gedacht — um es so zu machen, wie es heute ist: ein großes Volk am Leben zu erhalten.“<sup data-src="gen-50-20"></sup> Was verbindet den Anfang und das Ende — und was bedeutet das für unsere Zeit?</p>`,
       steps: [
         {
           q: 'Wie nennt die Chassidut Binjamin — im Gegensatz zu Josef, dem „oberen Zaddik“?',

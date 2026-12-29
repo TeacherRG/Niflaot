@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "О чём Яабец, чьё имя стоит среди родословных Диврей ґа-ямим, попросил Б-га?",
+   "en": "What did Jabez, whose name stands among the family lists of Chronicles, ask of G-d?",
+   "de": "Worum bat Jabez, dessen Name zwischen den Stammbäumen von Diwre HaJamim steht, G-tt?",
+   "uk": "Про що Яабец, чиє ім’я стоїть серед родоводів Діврей га-ямім, попросив Б-га?"
+  },
+  "o": [
+   {
+    "ru": "Расширить его пределы и сохранить от зла",
+    "en": "To widen his borders and keep him from harm",
+    "de": "Sein Gebiet weit zu machen und ihn vor Bösem zu bewahren",
+    "uk": "Розширити його межі й уберегти від зла"
+   },
+   {
+    "ru": "Дать ему победу над великаном",
+    "en": "To give him victory over a giant",
+    "de": "Ihm den Sieg über einen Riesen zu geben",
+    "uk": "Дати йому перемогу над велетнем"
+   },
+   {
+    "ru": "Сделать его царём над всеми коленами",
+    "en": "To make him king over all the tribes",
+    "de": "Ihn zum König über alle Stämme zu machen",
+    "uk": "Зробити його царем над усіма колінами"
+   },
+   {
+    "ru": "Послать дождь на его сухое поле",
+    "en": "To send rain on his dry field",
+    "de": "Regen auf sein trockenes Feld zu schicken",
+    "uk": "Послати дощ на його сухе поле"
+   }
+  ],
+  "e": {
+   "ru": "Б-г дал ему то, о чём он просил. Один стих, одна молитва — и человека помнят тысячи лет.",
+   "en": "G-d gave him what he asked for. One verse, one prayer — and a man is remembered for thousands of years.",
+   "de": "G-tt gab ihm, worum er bat. Ein Vers, ein Gebet – und ein Mensch bleibt Tausende Jahre unvergessen.",
+   "uk": "Б-г дав йому те, про що він просив. Один вірш, одна молитва — і людину пам’ятають тисячі років."
+  }
+ },
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "Чем помогли длинные списки имён тем, кто вернулся из Вавилона?",
+   "en": "How did the long lists of names help the people who came back from Babylonia?",
+   "de": "Wozu brauchten die Heimkehrer aus Babylonien die langen Namenslisten?",
+   "uk": "Чим допомогли довгі переліки імен тим, хто повернувся з Вавилона?"
+  },
+  "o": [
+   {
+    "ru": "По ним восстановили службу в Храме и наделы земли",
+    "en": "They helped restore the Temple service and the plots of land",
+    "de": "Um den Dienst im Tempel und die Anteile am Land neu zu ordnen",
+    "uk": "За ними відновили службу в Храмі й наділи землі"
+   },
+   {
+    "ru": "По ним выбрали нового царя из дома Давида",
+    "en": "They were used to choose a new king from the house of David",
+    "de": "Um einen neuen König aus dem Haus Davids zu wählen",
+    "uk": "За ними обрали нового царя з дому Давида"
+   },
+   {
+    "ru": "По ним раздавали хлеб из персидских амбаров",
+    "en": "They were used to hand out bread from the Persian storehouses",
+    "de": "Um Brot aus den persischen Speichern zu verteilen",
+    "uk": "За ними роздавали хліб із перських комор"
+   },
+   {
+    "ru": "По ним искали золото, спрятанное до изгнания",
+    "en": "They were used to find gold hidden before the exile",
+    "de": "Um Gold zu finden, das vor der Verbannung versteckt wurde",
+    "uk": "За ними шукали золото, сховане до вигнання"
+   }
+  ],
+  "e": {
+   "ru": "Каждый коэн знал свой род, каждый левит — свою службу. Имена стали фундаментом народа.",
+   "en": "Every Kohen knew his family, every Levite his task. Names became the foundation of a people.",
+   "de": "Jeder Kohen kannte sein Haus, jeder Lewit seinen Dienst. Namen wurden zum Fundament des Volkes.",
+   "uk": "Кожен коен знав свій рід, кожен левіт — свою службу. Імена стали фундаментом народу."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "О каком колене в Диврей ґа-ямим сказано, что его люди знают, что делать в каждое время?",
+   "en": "About which tribe does Chronicles say that its people know what to do at every time?",
+   "de": "Von welchem Stamm heißt es in Diwre HaJamim, dass seine Leute wissen, was zu jeder Zeit zu tun ist?",
+   "uk": "Про яке коліно в Діврей га-ямім сказано, що його люди знають, що робити кожного часу?"
+  },
+  "o": [
+   {
+    "ru": "О колене Иссахара",
+    "en": "The tribe of Yissachar",
+    "de": "Vom Stamm Jissachar",
+    "uk": "Про коліно Іссахара"
+   },
+   {
+    "ru": "О колене Гада",
+    "en": "The tribe of Gad",
+    "de": "Vom Stamm Gad",
+    "uk": "Про коліно Ґада"
+   },
+   {
+    "ru": "О колене Дана",
+    "en": "The tribe of Dan",
+    "de": "Vom Stamm Dan",
+    "uk": "Про коліно Дана"
+   },
+   {
+    "ru": "О колене Эфраима",
+    "en": "The tribe of Ephraim",
+    "de": "Vom Stamm Efrajim",
+    "uk": "Про коліно Ефраїма"
+   }
+  ],
+  "e": {
+   "ru": "У каждого колена своё дело: одни умеют натягивать лук, другие — дать верный совет.",
+   "en": "Every tribe has its own task: some can draw a bow, others can give the right advice.",
+   "de": "Jeder Stamm hat seine Aufgabe: Die einen spannen den Bogen, die anderen wissen Rat.",
+   "uk": "У кожного коліна своя справа: одні вміють натягати лук, інші — дати слушну пораду."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Откуда трое богатырей принесли воду Давиду, который скрывался в пещере?",
+   "en": "From where did three mighty men bring water to David when he was hiding in a cave?",
+   "de": "Woher brachten drei Helden David Wasser, als er sich in einer Höhle versteckte?",
+   "uk": "Звідки троє богатирів принесли воду Давидові, який переховувався в печері?"
+  },
+  "o": [
+   {
+    "ru": "Из колодца у ворот Бейт-Лехема",
+    "en": "From the well by the gate of Bethlehem",
+    "de": "Aus dem Brunnen am Tor von Bet-Lechem",
+    "uk": "Із криниці біля брами Бейт-Лехема"
+   },
+   {
+    "ru": "Из источника Эйн-Геди в пустыне",
+    "en": "From the spring of En-gedi in the desert",
+    "de": "Aus der Quelle Ejn-Gedi in der Wüste",
+    "uk": "Із джерела Ейн-Ґеді в пустелі"
+   },
+   {
+    "ru": "Из реки Ярден возле Йерихо",
+    "en": "From the Jordan near Jericho",
+    "de": "Aus dem Jarden bei Jericho",
+    "uk": "Із річки Ярден біля Єріхо"
+   },
+   {
+    "ru": "Из озера Кинерет на севере страны",
+    "en": "From Lake Kinneret in the north of the land",
+    "de": "Aus dem See Kinneret im Norden des Landes",
+    "uk": "З озера Кінерет на півночі країни"
+   }
+  ],
+  "e": {
+   "ru": "Бейт-Лехем был родным городом Давида, но в нём стояли враги, и богатыри пробились через их лагерь.",
+   "en": "Bethlehem was David’s hometown, but the enemy held it, and the mighty men broke through their camp.",
+   "de": "Bet-Lechem war Davids Heimatstadt, doch dort standen die Feinde, und die Helden schlugen sich durch ihr Lager.",
+   "uk": "Бейт-Лехем був рідним містом Давида, але в ньому стояли вороги, і богатирі пробилися крізь їхній табір."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Почему Давид не стал пить воду, которую ему принесли трое богатырей?",
+   "en": "Why did David not drink the water that the three mighty men had brought him?",
+   "de": "Warum trank David das Wasser nicht, das ihm die drei Helden gebracht hatten?",
+   "uk": "Чому Давид не став пити воду, яку йому принесли троє богатирів?"
+  },
+  "o": [
+   {
+    "ru": "Они рисковали ради неё жизнью",
+    "en": "They had risked their lives for it",
+    "de": "Sie hatten dafür ihr Leben gewagt",
+    "uk": "Вони ризикували заради неї життям"
+   },
+   {
+    "ru": "Она оказалась слишком солёной",
+    "en": "It turned out to be too salty",
+    "de": "Es war viel zu salzig",
+    "uk": "Вона виявилася надто солоною"
+   },
+   {
+    "ru": "Он дал обет поститься до победы",
+    "en": "He had vowed to fast until victory",
+    "de": "Er hatte gelobt, bis zum Sieg zu fasten",
+    "uk": "Він дав обітницю постити до перемоги"
+   },
+   {
+    "ru": "Он боялся, что её отравили враги",
+    "en": "He was afraid the enemy had poisoned it",
+    "de": "Er fürchtete, die Feinde hätten es vergiftet",
+    "uk": "Він боявся, що її отруїли вороги"
+   }
+  ],
+  "e": {
+   "ru": "Он вылил её во славу Г-спода: такая вода была для него дороже питья.",
+   "en": "He poured it out to the L-rd: water like this was too precious to him to drink.",
+   "de": "Er goss es für den Ewigen aus: Solches Wasser war ihm zu kostbar zum Trinken.",
+   "uk": "Він вилив її на славу Г-спода: така вода була для нього дорожча за питво."
+  }
+ }
+]

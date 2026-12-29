@@ -19,6 +19,7 @@ import { useToday } from '../core/useToday';
 import { isAdmin } from '../admin/github';
 import { todayChapter } from '../core/rambam';
 import { currentSicha } from '../sichot';
+import { currentMaamar, maamarTr, mashalIn } from '../maamarim';
 import { localToday } from '../core/tanakh';
 
 /** «Маахалот асурот 13» — today's chapter of the Rambam cycle, the menu line under «Мишне Тора» */
@@ -280,7 +281,7 @@ export function Panels() {
             <Icon name="home" />
             <span>{t('menu.home')}</span>
           </a>
-          {group(<Icon name="spark" />, t('menu.chassidut'), t('menu.chassidutSub'), inRebbe || starts('#/hemshech', '#/tanya', '#/sicha'), (
+          {group(<Icon name="spark" />, t('menu.chassidut'), t('menu.chassidutSub'), inRebbe || starts('#/hemshech', '#/tanya', '#/sicha', '#/maamar'), (
             <>
               {rebbeGroups.length > 0 && (
                 <details className="menu-group" open={inRebbe}>
@@ -294,13 +295,16 @@ export function Panels() {
                   <div className="menu-sub">{sichot}</div>
                 </details>
               )}
+              {!kids && (heOk || !!maamarTr(currentMaamar(), locale)) && link('#/maamar', num('ב', true), t('maamar.menu'), t('maamar.menuSub'))}
               {!kids && heOk && link('#/sicha', num('ש', true), t('sicha.menu'), currentSicha(localToday()).title.ru)}
               {link('#/hemshech', <Icon name="book" />, t('menu.hemshech'), today && 'title' in today.hs ? today.hs.title : t('hs.short'), !!today && 'title' in today.hs && today.hs.done)}
               {heOk && link('#/tanya', num('ת', true), t('tanya.menu'), t('tanya.menuSub'))}
             </>
           ))}
-          {group(<Icon name="book" />, t('menu.tanakh'), t('menu.tanakhSub'), inTorah || starts('#/neviim', '#/ketuvim', '#/atlas', '#/search', '#/reading/chumash'), (
+          {group(<Icon name="book" />, t('menu.tanakh'), t('menu.tanakhSub'), inTorah || starts('#/neviim', '#/ketuvim', '#/atlas', '#/search', '#/reading/chumash', '#/stories'), (
             <>
+              {/* рассказы Танаха: детям — первыми, взрослым — после отрывков дня (владелец, 28.12.2026) */}
+              {kids && link('#/stories', num('ס', true), t('stories.title'), t('stories.menuSub'))}
               {torahGroups.length > 0 && (
                 <details className="menu-group" open={inTorah}>
                   <summary className="menu-item">
@@ -316,6 +320,7 @@ export function Panels() {
               {heOk && link('#/reading/chumash', num('ח', true), t('chm.menu'), t('chm.menuSub'))}
               {link(tk('neviim'), num('נ', true), t('menu.neviim'), today?.neviim.range ?? t('tanakh.daySub'), today?.neviim.done)}
               {link(tk('ketuvim'), num('כ', true), t('menu.ketuvim'), today?.ketuvim.range ?? t('tanakh.daySub'), today?.ketuvim.done)}
+              {!kids && link('#/stories', num('ס', true), t('stories.title'), t('stories.menuSub'))}
               {link('#/search', <Icon name="search" />, t('search.menu'), t('search.menuSub'))}
               {link('#/atlas', num('מ', true), t('atlas.menu'), t('atlas.menuSub'))}
               {link('#/atlas/timeline', num('ז', true), t('atlas.timeline'), t('atlas.timelineSub'))}
@@ -386,7 +391,7 @@ export function Panels() {
           ))}
           {admin && link('#/nigun', <Icon name="music" />, t('nigun.title'), t('nigun.menuSub'))}
           {/* «Игры» — own section of the main menu (owner, 15.12.2026: «игры должны быть в главном меню», было в «Разном») */}
-          {group(<Icon name="grid" />, t('menu.games'), '', starts('#/games', '#/duel', '#/chain-duel', '#/count', '#/quiz', '#/daily', '#/zip', '#/patches', '#/groups', '#/book-groups', '#/word-day', '#/ladder', '#/melt', '#/chain', '#/dreidel'), (
+          {group(<Icon name="grid" />, t('menu.games'), '', starts('#/games', '#/duel', '#/chain-duel', '#/count', '#/quiz', '#/daily', '#/zip', '#/patches', '#/groups', '#/book-groups', '#/word-day', '#/ladder', '#/melt', '#/chain', '#/dreidel', '#/mashal'), (
             <>
               {link('#/games', <Icon name="grid" />, t('games.all'), t('games.allSub'))}
               {link('#/duel', num('✓✗'), t('duel.title'), t('duel.menuSub'))}
@@ -399,6 +404,8 @@ export function Panels() {
               {link('#/book-groups', num('ס', true), t('bg.title'), t('bg.menuSub'))}
               {link('#/ladder', num('ג', true), t('wl.title'), t('wl.menuSub'))}
               {link('#/melt', num('פ', true), t('ml.title'), t('ml.menuSub'))}
+              {/* «Профессиональная притча» — только среди игр, не в «Хасидуте» (владелец, 24.12.2026: «не надо смешивать»); как плитка «Игр» — взрослым и пока по-русски */}
+              {!kids && mashalIn(locale) && link('#/mashal', num('מ', true), t('pm.menu'), t('pm.menuSub'))}
               {link('#/dreidel', num('נ', true), t('dr.title'), t('dr.menuSub'))}
               {link('#/daily', <Icon name="hash" />, t('daily.title'), t('daily.menuSub'))}
               {link('#/quiz', <Icon name="phone" />, t('lq.title'), t('lq.menuSub'))}

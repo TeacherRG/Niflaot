@@ -1,0 +1,151 @@
+# map 0 1 2 3
+@ engineer | Du bist Ingenieur und kannst nicht nachgeben | Sturheit
+Du streitest mit einem Kollegen, wessen Berechnung besser ist. Er hat längst gesagt: unentschieden. Du beweist es die dritte Nacht, und das gemeinsame Projekt steht still.
+? Was tust du in der vierten Nacht?
++ Aufhören und es beim Namen nennen: Dummheit || Das Wort ist unangenehm, aber es stimmt. Du siehst: Was für eine Kraft — drei Nächte ohne Schlaf für nichts.
+- Zu Ende beweisen: Es fehlt nicht mehr viel || Bewiesen. Niemand hat es gebraucht. Und das Projekt ist noch einen Tag im Rückstand.
+- Dir sagen, dass es der Sache dient || Die Sache steht still. Du hast dich belogen, und du weißt es.
+* Die Sturheit, die Nächte für nichts verbraucht hat
+Ein Freund rät: „Reiß diese Sturheit mit der Wurzel aus.“ Du siehst auf deine Blätter: dieselben Formeln, dieselben Zahlen. Nur dienten sie dem Streit.
+? Was machst du mit dieser Sturheit?
++ Nichts wegwerfen: Sie der Arbeit zuwenden || Du ordnest dieselben Berechnungen anders — und siehst eine schwache Stelle an einer Brücke, die keiner bemerkt hat.
+- Ausreißen: Ich werde ruhig und nachgiebig || Zwei Tage stimmst du allen zu. Am dritten übersiehst du einen Fehler im Plan. Ohne diese Kraft kannst du nicht arbeiten.
+- Lassen, wie es ist: So bin ich eben || Morgen gibt es einen neuen Streit. Die Kraft geht denselben Weg.
+* Dieselben Berechnungen, nur der Arbeit zugewandt
+Eine Brücke in einem Bergdorf. Laut Auftrag ist die Arbeit fertig. Aber jeden Tag gehen Schulkinder darüber, und ein Pfeiler gefällt dir nicht.
+? Wie lange prüfst du ihn?
++ So viele Nächte, wie der Streit gedauert hat: mehr, als man muss || Die Leute lachen: „Er fängt schon wieder an.“ In der dritten Nacht findest du einen Riss.
+- So lange, wie im Auftrag steht || Im Auftrag steht null. Beim Streit hast du auch nicht nach dem Auftrag gefragt.
+- Jenen Kollegen bitten: Soll er es beweisen || Er zuckt mit den Schultern: „So stur wie du ist keiner.“
+* Nächte über das Maß hinaus — für andere
+Der Pfeiler ist verstärkt. Daneben kommt eine Tafel mit den Namen der Erbauer, und man fragt dich, was darauf stehen soll.
+? Was ist dir hier das Wichtigste?
++ Dass Kinder über die Brücke gehen und das Dorf nicht mehr abgeschnitten ist || Am Morgen läuft das erste Schulkind hinüber und winkt dir. Dafür wurde alles gebaut.
+- Mein Name: Ich hatte ja recht || Schon wieder ein Streit, diesmal mit einer Tafel. Du lächelst und streichst die Zeile.
+- Dass die Brücke schön ist || Schön ist sie. Aber eine leere Brücke braucht niemand.
+* Die Brücke, über die das Leben geht
+@ doctor | Du bist Arzt und verlierst nicht gern | Ehrgeiz
+Die Kollegen zählen mit: Wer untersucht in einer Schicht mehr Kranke? Du liegst vorn. Den Letzten hast du in zwei Minuten untersucht und nicht einmal nach seinem Namen gefragt.
+? Was tust du?
++ Anhalten: Hinter der Zahl in der Tabelle sehe ich den Menschen nicht || Du gehst zurück in den Flur und fragst nach dem Namen. Was für eine Kraft hat dich den ganzen Tag gejagt — und wofür!
+- Bis zum Rekord durchhalten, es fehlen noch zwei || Der Rekord gehört dir. Und jener Kranke ging mit dem, womit er gekommen war.
+- Sagen, dass das Krankenhaus so mehr Menschen hilft || Klingt gut. Aber du erinnerst dich nicht einmal an ihre Gesichter.
+* Der Ehrgeiz, der einer leeren Zahl nachjagte
+Man sagt dir: „Geh ins Archiv, da ist es ruhig, ganz ohne Ehrgeiz.“ Du denkst: dieselben Hände, dasselbe Tempo, derselbe Drang, der Erste zu sein.
+? Was machst du mit dem Ehrgeiz?
++ Ihn umdrehen: als Erster dort sein, wo es am schwersten ist || Dasselbe Rennen. Nur läufst du jetzt nicht zur Tabelle, sondern zum Kranken.
+- Ins Archiv gehen || Nach einer Woche wetteiferst du dort, wer die Ordner schneller einsortiert. Die Kraft ist nicht verschwunden.
+- Alles lassen, wie es ist: Das Zählen schadet ja keinem || Die Tabelle hat eine neue Spalte. Namen stehen immer noch nicht darin.
+* Dasselbe Rennen, nur zum Kranken hin
+Die Schicht ist zu Ende. Im letzten Zimmer liegt ein alter Mann: nichts Dringendes, er hat nur Angst vor der Nacht.
+? Wie lange bleibst du bei ihm?
++ So lange es nötig ist: Für den Rekord war eine Schicht auch zu kurz || Die Kollegen tippen sich an die Stirn: „Du hast seit einer Stunde frei!“ Der Alte erzählt von seinem Sohn und schläft ein.
+- Zwei Minuten, wie bei allen || Nach zwei Minuten stehst du an der Tür. Er sagt: „Natürlich, Herr Doktor.“ Du setzt dich wieder.
+- Ich lasse ihm ein Schlafmittel geben || Er fürchtet nicht die Schlaflosigkeit. Er fürchtet, allein zu sein.
+* Eine Stunde über die Schicht hinaus — für einen, der Angst hat
+Einen Monat später ist auf der Station etwas anders. Man fragt, wie man das messen kann.
+? Was antwortest du?
++ Die Kranken haben keine Angst mehr vor der Nacht: Hier ist jemand bei ihnen || Die Tabelle wurde abgenommen. An den Nagel hat jemand eine kleine Lampe gehängt.
+- Machen wir eine Tabelle der Güte, ich werde Erster || Du lachst als Erster. Nein, Tabellen gab es genug.
+- Gar nicht: Alles ist wie immer || Der alte Mann aus dem letzten Zimmer sieht das anders.
+* Die Station, auf der kein Kranker allein ist
+@ dev | Du programmierst und kannst dich nicht losreißen | Eifer
+Die vierte Nacht in Folge spielst du ein Spiel. Es fehlt das letzte Abzeichen, das gar nichts bringt. Bei der Arbeit schläfst du mit offenen Augen.
+? Was tust du?
++ Ausschalten und ehrlich sagen: Vier Nächte für ein Abzeichen || Der Bildschirm wird dunkel. Plötzlich siehst du, wie viel Geduld du hast — und wohin sie gegangen ist.
+- Das Abzeichen holen, und dann ist Schluss || Geholt. Es gibt ein neues Abzeichen.
+- Beschließen, dass das deine Erholung ist || Erholte Menschen sehen anders aus.
+* Der Eifer, der in ein leeres Abzeichen ging
+Du willst alles löschen und dich nie wieder für etwas begeistern. Aber dann merkst du: ein schweres Level schaffen und einen schweren Fehler finden — das ist dieselbe Fähigkeit.
+? Was tust du?
++ Die Fähigkeit behalten und das Ziel wechseln || Dieselben Tasten, dieselbe Nacht. Nur ist auf dem Bildschirm jetzt ein Programm für Blinde, um das sich seit zwei Jahren keiner kümmert.
+- Auch den Eifer löschen: Ich arbeite von neun bis sechs || Um sechs stehst du auf, mitten in der Zeile. Es ist dir egal, und das ist schlimmer als das Spiel.
+- Spielen, aber weniger || Weniger heißt wieder: bis zum Morgen.
+* Dieselbe Fähigkeit, nur ein anderes Ziel
+Das Programm ist fast fertig. Ein Fehler bleibt, bei einem einzigen Nutzer: Der Brief seiner Enkelin wird nicht vorgelesen.
+? Lohnt sich das für einen?
++ Ja: Das Abzeichen war ja auch vier Nächte wert || Freunde schreiben: „Du bist verrückt, für einen!“ Am Morgen wird der Brief vorgelesen.
+- Ein einziger Nutzer, das ist normal || Alles im Rahmen. Und der alte Mann hört den dritten Tag Stille.
+- Ich schreibe, dass wir es in der nächsten Version beheben || Du hast es geschrieben und dir selbst nicht geglaubt. Gelöscht, und dann gesucht.
+* Eine Nacht für einen Einzigen — über jedes Maß hinaus
+Eine Mail von ihm kommt: „Jetzt sind in meinem Haus wieder Stimmen zu hören.“
+? Was hast du gebaut?
++ Ein Haus, in dem man wieder Stimmen hört || Du liest die Mail noch einmal. Ein Abzeichen „geschafft“ gab es nicht, und du brauchst keines.
+- Ein Programm mit vierzigtausend Zeilen || Zeilen kann man zählen. Die Stimme der Enkelin nicht.
+- Mir einen Namen: Jetzt bemerkt man mich || Er kennt deinen Namen nicht. Er weiß, dass er hört.
+* Das Haus, in dem man wieder Stimmen hört
+@ teacher | Du bist Lehrer mit einer scharfen Zunge | Spott
+Ein Schüler hat etwas Falsches geantwortet. Du hast einen Witz gemacht, und die ganze Klasse lachte. Nur er lachte nicht.
+? Was tust du?
++ Es zugeben: Mein Wort hat ihn getroffen, nur für einen Lacher || Du siehst seine Ohren, rot bis zu den Spitzen. Wie genau dieser Witz saß — und wofür das gut war.
+- Er soll lernen, nicht beleidigt zu sein || Er hat etwas anderes gelernt: sich nicht mehr zu melden.
+- Noch einen Witz machen, etwas sanfter || Die Klasse lacht wieder. Er wieder nicht.
+* Der Spott, der für einen Lacher verletzte
+Du beschließt, nie wieder Witze zu machen. Dann fällt dir ein: Mit derselben scharfen Zunge kannst du das Schwerste erklären.
+? Was machst du mit deiner Zunge?
++ Dieselben Worte anders ordnen: Sie sollen nicht stechen, sondern öffnen || In der nächsten Stunde fällt derselbe Satz, von der anderen Seite — und plötzlich versteht er die Aufgabe.
+- Schweigen und aus dem Buch vorlesen || Am Ende der Woche schläft die Klasse. Die Schärfe ist noch da, der Unterricht ist weg.
+- Nur über die Besten Witze machen: Die halten das aus || Die Beste hat heute in der Garderobe geweint.
+* Dieselben Worte, nur anders geordnet
+Er hat immer noch Angst zu antworten. In der Pause setzt du einen Papierhut auf und antwortest an der Tafel für ihn — falsch und komisch.
+? Geht das nicht zu weit für einen Lehrer?
++ Sollen sie über mich lachen, wenn er nur keine Angst mehr hat || Kollegen schauen zur Tür herein und schütteln den Kopf. Und er geht an die Tafel und verbessert dich.
+- Doch: Ein Lehrer braucht Würde || Du nimmst den Hut ab. Er setzt sich und senkt den Kopf. Du setzt den Hut wieder auf.
+- Es reicht, dass ich keine Witze mehr über ihn mache || Nicht schlagen heißt noch nicht helfen.
+* Über sich selbst lachen lassen — für einen, der Angst hat
+Ende des Schuljahrs. In deiner Klasse melden sich alle. Man fragt dich, wie du das geschafft hast.
+? Was antwortest du?
++ Hier hat niemand Angst, einen Fehler zu machen || Er schreibt den Plan für morgen an die Tafel und malt einen Hut daneben.
+- Ich habe einen besonderen Humor || Der Humor ist derselbe wie vorher. Geändert hat sich, für wen er da ist.
+- Mit Strenge || Die Klasse lacht — diesmal mit dir.
+* Die Klasse, in der niemand Angst hat
+@ business | Du bist Händler und gewinnst jedes Feilschen | Schlauheit
+Du hast einem alten Handwerker einen Preis abgehandelt, der unter seinen Kosten liegt. Ein glänzendes Geschäft! Er ging und vergaß seine Mütze am Haken.
+? Was tust du?
++ Ihm nachlaufen: Das war kein Sieg, sondern Betrug || Draußen ist es kalt. Du trägst die Mütze und denkst: So viel Verstand, um einen alten Mann zu kränken.
+- Feiern: Handel ist Handel || Am Abend erzählst du die Geschichte. Komisch, niemand lacht.
+- Die Mütze per Boten schicken || Die Mütze hat er bekommen. Der Preis blieb derselbe.
+* Die Schlauheit, die einen alten Mann ausgenommen hat
+Dein Partner sagt: „Hör mit dem Handel auf, wenn du dich schämst.“ Und du verstehst: Überzeugen können ist immer dasselbe Können, wen man auch überzeugt.
+? Was machst du mit diesem Können?
++ Es umdrehen: für den Handwerker feilschen, nicht gegen ihn || Dieselben Argumente, dieselben Pausen — und ein großes Geschäft nimmt seine Arbeit zum dreifachen Preis.
+- Aufhören und in die Stille gehen || Einen Monat später muss seine Werkstatt schließen. Für sie einstehen konnte niemand außer dir.
+- Weiter feilschen, aber nicht so hart || Etwas höflicher ausgenommen. Umgedreht hat sich nichts.
+* Dieselben Argumente, nur in die andere Richtung
+In einem Krankenhaus für Arme wird die Heizung abgestellt. Zwanzig Menschen muss man überzeugen, Geld zu geben. Neunzehn haben schon abgelehnt.
+? Wie weiter?
++ Zum Zwanzigsten gehen und dann wieder zum Ersten: Für einen Rabatt hat es auch schon länger gedauert || „Sie sind nicht normal“, sagt der Erste und holt das Scheckheft. „Sie kommen zum vierten Mal!“
+- Neunzehn Absagen sind eine Antwort || Für zwei Prozent Rabatt würdest du jetzt nicht aufhören.
+- Selbst etwas geben und mich beruhigen || Das wärmt für einen Tag. Der Winter ist länger.
+* Zwanzig Türen — mehr, als vernünftig ist
+In den Zimmern ist es warm. Man fragt dich, was du daran verdient hast.
+? Was antwortest du?
++ Dort kann man jetzt leben || Der alte Handwerker bringt dir eine Mütze: selbst genäht, genau für deinen Kopf.
+- Einen guten Ruf: Der ist auch Geld wert || Man kann es ausrechnen. Aber in den Zimmern denkt keiner daran, da ist es einfach warm.
+- Nichts, nur Verluste || Du siehst die hellen Fenster. Nein, nicht nichts.
+* Das Haus, in dem es warm geworden ist
+@ home | In deiner Familie streitet keiner so gern wie du | Streitlust
+Beim Abendessen hast du wieder bewiesen, dass du recht hast: wer vergessen hat, das Licht auszumachen. Bewiesen mit Datum. Das Licht brennt, und am Tisch ist es dunkel.
+? Was tust du?
++ Es zugeben: Drei Stunden für einen Lichtschalter || Es wird komisch und bitter zugleich. So viel Gedächtnis, so viel Feuer — für eine Glühbirne.
+- Warten, bis alle zugeben, dass ich recht habe || Sie haben es zugegeben. Und sind in ihre Zimmer gegangen.
+- Erklären, dass Ordnung wichtiger ist als Stimmung || Alles in bester Ordnung. Nur ist niemand mehr da zum Reden.
+* Der Streit, der den Abend aufgefressen hat
+Du beschließt, ab jetzt zu schweigen. Aber dann fällt dir ein: Mit derselben Hartnäckigkeit hast du einmal ein krankes Kind gesund gepflegt — auch da wusstest du jedes Datum und jedes Grad.
+? Was machst du mit deiner Hartnäckigkeit?
++ Genauso viel behalten — aber das Gute || Du holst dasselbe Heft, in dem die Fehler der anderen stehen. Du drehst es um und schreibst von der anderen Seite, wofür du dankbar bist.
+- Schweigen: Das ist ruhiger || Am dritten Tag fragt man dich, ob du krank bist. Ohne deine Stimme ist das Zuhause kein Zuhause.
+- Streiten, aber nur um Wichtiges || Am Abend war das Wichtige ein Topfdeckel.
+* Dasselbe Heft, nur von der anderen Seite
+Dein Teenager hat die Tür zugeschlagen und kommt nicht heraus. Du setzt dich im Flur auf den Boden.
+? Wie lange bleibst du da sitzen?
++ So lange es nötig ist: Der Streit um den Lichtschalter dauerte drei Stunden || „Das ist ja schon komisch“, sagen die anderen und steigen über dich. In der dritten Stunde geht die Tür einen Spalt auf.
+- Fünf Minuten, dann ist es seine Sache || Nach fünf Minuten stehst du auf. Hinter der Tür ist es noch stiller. Du setzt dich wieder.
+- Durch die Tür beweisen, dass er unrecht hat || Bewiesen. Die Musik hinter der Tür ist lauter geworden.
+* Drei Stunden auf dem Boden — über jede Vernunft hinaus
+Einen Monat später hat wieder jemand vergessen, das Licht auszumachen.
+? Was siehst du?
++ Dass alle in der Küche sitzen und keiner gehen will || Das Licht brennt bis Mitternacht. Auch du hast es nicht eilig, es auszumachen.
+- Wessen Lampe das ist || Das Heft ist von der anderen Seite aufgeschlagen. Dort schreibt man so etwas nicht hinein.
+- Die Stromrechnung || Die Rechnung ist um einen Cent gestiegen. Das Zuhause um eine ganze Familie.
+* Die Küche, aus der niemand gehen will

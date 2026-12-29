@@ -11,7 +11,7 @@ import { HDate } from '@hebcal/core';
 import { root } from './tanakh';
 import { markStudied } from './habit';
 import { earn } from './coins';
-import type { Slide } from './rambam';
+import { slideSrc, vocKey, wordKey, type RambamLang, type Slide } from './rambam';
 
 export interface TanyaText {
   id: string;
@@ -55,6 +55,40 @@ export async function portionsOn(iso: string): Promise<string[]> {
 }
 export const loadTanyaText = (id: string) => get<TanyaText>(`tanya/text/${id}.json`);
 export const loadTanyaSlides = (id: string) => get<{ slides: Slide[] }>(`tanya/slides/${id}/slides.json`).then((x) => x?.slides ?? null);
+
+/**
+ * The words of the Tanya (scripts/tanya-words.py): {key: [translation in place, base form, id in «Мои слова» / «Слова ґалахи», prefixes,
+ * pronoun ending, meaning of the base form]} — empty ones are '', trailing ones are cut. No translation in place — the dictionary
+ * meaning only.
+ */
+export type TanyaWords = Record<string, string[]>;
+const words: Partial<Record<RambamLang, Promise<TanyaWords | null>>> = {};
+export const loadTanyaWords = (lang: RambamLang) =>
+  (words[lang] ??= get<TanyaWords>(`tanya/words/${lang}.json`).then((x) => (x || delete words[lang], x)));
+/** a word of the text → its key (as `tkey` in scripts/tanya-words.py): with vowels — vocKey, without (headings, ה׳) — the letters */
+export function tanyaKey(w: string) {
+  const x = w.replace(/\uFB20/g, 'ע');
+  return /[\u05B0-\u05BB\u05C7]/.test(x) ? vocKey(x) : wordKey(x);
+}
+/** a paragraph → its words and what stands between them (spaces, maqafs, punctuation) */
+export function tanyaWords(text: string): { w: boolean; s: string }[] {
+  return text
+    .split(/([\s־–—]+)/)
+    .flatMap((p) => {
+      const m = /^([^א-ת\uFB20]*)(.*?)([.,:;?!״\])}]*)$/su.exec(p);
+      return m && /[א-ת\uFB20]/.test(m[2]) ? [{ w: false, s: m[1] }, { w: true, s: m[2] }, { w: false, s: m[3] }] : [{ w: false, s: p }];
+    })
+    .filter((x) => x.s);
+}
+export function tanyaWord(dict: TanyaWords, word: string) {
+  const e = dict[tanyaKey(word)];
+  if (!e) return undefined;
+  const [tr = '', base, id, pre, suf, baseTr] = e;
+  return { tr, base, id: id || undefined, pre, suf, baseTr: baseTr || undefined };
+}
+
+/** слайды урока одним PDF, скачивается сразу (R2; .github/workflows/tanya-slides-pdf.yml собирает его из тех же слайдов) */
+export const tanyaPdf = (id: string) => slideSrc(`tanya-${id}`, 'slides.pdf');
 
 export const TANYA_DONE_KEY = 'niflaot:tanya-done';
 const DONE_EVENT = 'niflaot:tanya-done';

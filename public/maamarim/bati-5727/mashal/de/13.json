@@ -1,0 +1,38 @@
+{
+ "day": 13,
+ "idea": "Den Schatz gibt man jedem Soldaten. Wer bereit ist, den Dienst anzunehmen, wird zum Gefäß für die höchste Gabe.",
+ "mashal": {
+  "he": "ועל ידי אוצרות אלו מנצחים אנשי החיל את המלחמה",
+  "tr": "„Und durch diese Schätze gewinnen die Soldaten den Krieg“",
+  "text": "Der Maamar kehrt zum Anfang zurück. Die Höchste Schatzkammer, höher als alles, wovon die Rede war, gibt man jedem Einzelnen aus Israel: Jeder steht im Heer des Ewigen. Das Wesen eines Soldaten ist, das Joch auf sich zu nehmen, und die Ehrfurcht jedes Einzelnen ist das Gefäß für den Schatz. Mit diesen Schätzen gewinnen die Soldaten: Die Schechina wohnt wieder unten — in jedem und im Dritten Tempel.",
+  "part": 3
+ },
+ "pairs": [
+  {
+   "m": "Der Soldat: Sein Wesen ist, den Befehl anzunehmen",
+   "n": "Kabbalat Ol — das Wesen der Heerscharen des Ewigen"
+  },
+  {
+   "m": "Das Gefäß, in das man den Schatz legt",
+   "n": "Die Ehrfurcht jedes Einzelnen aus Israel — das Gefäß für die Höchste Schatzkammer"
+  },
+  {
+   "m": "Mit den Schätzen gewinnen die Soldaten den Krieg",
+   "n": "Die Schechina wohnt wieder unten — „Ich werde in ihnen wohnen“"
+  }
+ ],
+ "break": {
+  "kind": "said",
+  "right": "Den Schatz gibt man jedem Einzelnen aus Israel — weil jeder im Heer des Ewigen steht.",
+  "wrong": [
+   "Den Schatz bekommen nur die, die schon Ehrfurcht vor der Erhabenheit erreicht haben.",
+   "Den Schatz öffnet man nach dem Sieg — als Lohn für die Soldaten."
+  ],
+  "why": "Den Schatz gibt man nicht für Verdienste und nicht nach dem Krieg: Man gibt ihn den Soldaten, damit sie siegen. Und das Gefäß dafür ist die Ehrfurcht jedes Einzelnen, das einfache Annehmen des Jochs. Vom Schatz selbst sagt das Gleichnis aus dem Beruf nichts: Es zeigt nur, wem und wofür man ihn gibt.",
+  "he": "דאוצר העליון נותנים לכל או\"א מישראל להיותם צבאות ה'",
+  "tr": "„Die Höchste Schatzkammer gibt man jedem Einzelnen aus Israel, damit sie die Heerscharen des Ewigen sind“",
+  "part": 1
+ },
+ "life": "Der Maamar schließt mit Worten über den Dritten Tempel — „bald, in unseren Tagen“. Wähle eine Aufgabe dieser Woche und tu sie wie ein Soldat: ohne auf „ich will“ und „ich verstehe“ zu warten — weil es so geboten ist. Das ist das Gefäß.",
+ "pro": {}
+}

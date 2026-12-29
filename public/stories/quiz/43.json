@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "За что цари Йеґуды и Израиля получают оценку в книге Млахим?",
+   "en": "For what does the Book of Kings give the kings of Judah and Israel their “grade”?",
+   "de": "Wofür bekommen die Könige von Jehuda und Israel im Buch Melachim ihre „Note“?",
+   "uk": "За що царі Єгуди та Ізраїлю отримують оцінку в книзі Млахім?"
+  },
+  "o": [
+   {
+    "ru": "За то, угодны ли их дела Г-споду",
+    "en": "For whether their deeds were right in the eyes of the L-rd",
+    "de": "Dafür, ob ihre Taten recht waren in den Augen des Ewigen",
+    "uk": "За те, чи угодні їхні діла Г-споду"
+   },
+   {
+    "ru": "За число побед над соседними народами",
+    "en": "For how many victories they won over the nations around them",
+    "de": "Dafür, wie viele Siege sie über die Nachbarvölker errangen",
+    "uk": "За число перемог над сусідніми народами"
+   },
+   {
+    "ru": "За размер и красоту царского дворца",
+    "en": "For the size and beauty of the royal palace",
+    "de": "Dafür, wie groß und schön ihr Palast war",
+    "uk": "За розмір і красу царського палацу"
+   },
+   {
+    "ru": "За богатство царской сокровищницы",
+    "en": "For the riches of the royal treasury",
+    "de": "Dafür, wie voll ihre Schatzkammer war",
+    "uk": "За багатство царської скарбниці"
+   }
+  ],
+  "e": {
+   "ru": "Войны и стройки книга только упоминает, а главное о царе — одна строка: угодное или неугодное.",
+   "en": "Wars and buildings are only mentioned. The main thing about a king is one line: right or wrong.",
+   "de": "Kriege und Bauten werden nur erwähnt. Das Wichtigste über einen König ist eine Zeile: recht oder böse.",
+   "uk": "Війни й будови книга лише згадує, а головне про царя — один рядок: угодне чи невгодне."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Почему дом Давида устоял при царе Авияме, чьё сердце не было предано Г-споду?",
+   "en": "Why did the house of David stand firm under King Abijam, whose heart was not whole with the L-rd?",
+   "de": "Warum blieb das Haus Davids unter König Awijam bestehen, dessen Herz nicht ganz beim Ewigen war?",
+   "uk": "Чому дім Давида встояв за царя Авіяма, чиє серце не було віддане Г-споду?"
+  },
+  "o": [
+   {
+    "ru": "Ради заслуг Давида",
+    "en": "For David’s sake",
+    "de": "Um Davids willen",
+    "uk": "Заради заслуг Давида"
+   },
+   {
+    "ru": "Благодаря союзу с Египтом",
+    "en": "Because of a treaty with Egypt",
+    "de": "Wegen eines Bündnisses mit Ägypten",
+    "uk": "Завдяки союзу з Єгиптом"
+   },
+   {
+    "ru": "Из-за высоких стен Йерушалаима",
+    "en": "Because of Jerusalem’s high walls",
+    "de": "Wegen der hohen Mauern von Jeruschalajim",
+    "uk": "Через високі мури Єрушалаїма"
+   },
+   {
+    "ru": "Благодаря мудрости Авияма",
+    "en": "Because of Abijam’s wisdom",
+    "de": "Wegen Awijams Weisheit",
+    "uk": "Завдяки мудрості Авіяма"
+   }
+  ],
+  "e": {
+   "ru": "«Ради Давида дал ему Г-сподь светильник в Йерушалаиме» — сына, который поднялся после него.",
+   "en": "“For David’s sake the L-rd gave him a lamp in Jerusalem”: a son who rose up after him.",
+   "de": "„Um Davids willen gab ihm der Ewige eine Leuchte in Jeruschalajim“: einen Sohn, der ihm folgte.",
+   "uk": "«Заради Давида дав йому Г-сподь світильник в Єрушалаїмі» — сина, який піднявся після нього."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Что сделал царь Аса, когда его бабушка Мааха поставила идола?",
+   "en": "What did King Asa do when his grandmother Maacah made an idol?",
+   "de": "Was tat König Asa, als seine Großmutter Maacha ein Götzenbild machte?",
+   "uk": "Що зробив цар Аса, коли його бабуся Мааха поставила ідола?"
+  },
+  "o": [
+   {
+    "ru": "Лишил её звания царицы и сжёг идола",
+    "en": "He took away her title as queen and burned the idol",
+    "de": "Er nahm ihr den Titel der Königin und verbrannte das Bild",
+    "uk": "Позбавив її звання цариці й спалив ідола"
+   },
+   {
+    "ru": "Спрятал идола, чтобы никто не узнал",
+    "en": "He hid the idol so that no one would find out",
+    "de": "Er versteckte das Bild, damit es niemand sah",
+    "uk": "Сховав ідола, щоб ніхто не дізнався"
+   },
+   {
+    "ru": "Отослал её вместе с идолом в Египет",
+    "en": "He sent her to Egypt together with the idol",
+    "de": "Er schickte sie mitsamt dem Bild nach Ägypten",
+    "uk": "Відіслав її разом з ідолом до Єгипту"
+   },
+   {
+    "ru": "Попросил пророка поговорить с ней",
+    "en": "He asked a prophet to have a talk with her",
+    "de": "Er bat einen Propheten, mit ihr zu reden",
+    "uk": "Попросив пророка поговорити з нею"
+   }
+  ],
+  "e": {
+   "ru": "Аса сжёг истукана у потока Кидрон: любить родных — не значит покрывать их неправду.",
+   "en": "Asa burned the idol by the Kidron stream. Loving your family doesn’t mean covering up their wrongs.",
+   "de": "Asa verbrannte es am Bach Kidron. Verwandte zu lieben heißt nicht, ihr Unrecht zuzudecken.",
+   "uk": "Аса спалив ідола біля потоку Кідрон: любити рідних — не означає покривати їхню неправду."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Сколько времени царствовал в Израиле Зимри?",
+   "en": "How long did Zimri reign over Israel?",
+   "de": "Wie lange regierte Simri über Israel?",
+   "uk": "Скільки часу царював в Ізраїлі Зімрі?"
+  },
+  "o": [
+   {
+    "ru": "Семь дней",
+    "en": "Seven days",
+    "de": "Sieben Tage",
+    "uk": "Сім днів"
+   },
+   {
+    "ru": "Семь месяцев",
+    "en": "Seven months",
+    "de": "Sieben Monate",
+    "uk": "Сім місяців"
+   },
+   {
+    "ru": "Два года",
+    "en": "Two years",
+    "de": "Zwei Jahre",
+    "uk": "Два роки"
+   },
+   {
+    "ru": "Двенадцать лет",
+    "en": "Twelve years",
+    "de": "Zwölf Jahre",
+    "uk": "Дванадцять років"
+   }
+  ],
+  "e": {
+   "ru": "Зимри захватил трон мечом, а через неделю погиб в горящем дворце.",
+   "en": "Zimri seized the throne by the sword, and a week later he died in his burning palace.",
+   "de": "Simri holte sich den Thron mit dem Schwert und kam eine Woche später im brennenden Palast um.",
+   "uk": "Зімрі захопив трон мечем, а за тиждень загинув у палаючому палаці."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Как военачальник Омри стал царём Израиля?",
+   "en": "How did the army commander Omri become king of Israel?",
+   "de": "Wie wurde der Feldherr Omri König von Israel?",
+   "uk": "Як воєначальник Омрі став царем Ізраїлю?"
+  },
+  "o": [
+   {
+    "ru": "Его провозгласило царём войско",
+    "en": "The army declared him king",
+    "de": "Das Heer rief ihn zum König aus",
+    "uk": "Його проголосило царем військо"
+   },
+   {
+    "ru": "Его помазал пророк Элияґу",
+    "en": "The prophet Elijah anointed him",
+    "de": "Der Prophet Elijahu salbte ihn",
+    "uk": "Його помазав пророк Еліягу"
+   },
+   {
+    "ru": "Он получил трон от отца",
+    "en": "He received the throne from his father",
+    "de": "Er erbte den Thron von seinem Vater",
+    "uk": "Він отримав трон від батька"
+   },
+   {
+    "ru": "Его назначил царь Йеґуды",
+    "en": "The king of Judah appointed him",
+    "de": "Der König von Jehuda setzte ihn ein",
+    "uk": "Його призначив цар Єгуди"
+   }
+  ],
+  "e": {
+   "ru": "Войско узнало о перевороте Зимри и тут же выбрало Омри. Позже он построил Шомрон.",
+   "en": "The army heard of Zimri’s revolt and chose Omri at once. Later he built Samaria.",
+   "de": "Das Heer hörte von Simris Umsturz und wählte sofort Omri. Später baute er Schomron.",
+   "uk": "Військо дізналося про переворот Зімрі й одразу ж обрало Омрі. Пізніше він збудував Шомрон."
+  }
+ }
+]

@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "О ком, по словам мидраша, сложена азбучная сто двенадцатая глава Теґилим?",
+   "en": "According to the Midrash, who is the alphabet song in chapter 112 of Tehillim about?",
+   "de": "Von wem handelt laut dem Midrasch das Alphabet-Lied in Kapitel 112 der Tehillim?",
+   "uk": "Про кого, за словами мідраша, складено абеткову сто дванадцяту главу Тегілім?"
+  },
+  "o": [
+   {
+    "ru": "Об Авраґаме",
+    "en": "About Avraham",
+    "de": "Von Awraham",
+    "uk": "Про Аврагама"
+   },
+   {
+    "ru": "О Ноахе",
+    "en": "About Noach",
+    "de": "Von Noach",
+    "uk": "Про Ноаха"
+   },
+   {
+    "ru": "О Моше",
+    "en": "About Moshe",
+    "de": "Von Mosche",
+    "uk": "Про Моше"
+   },
+   {
+    "ru": "О Шломо",
+    "en": "About Solomon",
+    "de": "Von Schlomo",
+    "uk": "Про Шломо"
+   }
+  ],
+  "e": {
+   "ru": "Он исполнил Тору от алеф до тав, а у его жены Сары есть своя азбучная песня — «Эшет хаиль».",
+   "en": "He kept the Torah from alef to tav, and Sarah, his wife, has her own alphabet song, “Eshet Chayil.”",
+   "de": "Er erfüllte die Tora von Alef bis Taw, und seine Frau Sara hat ihr eigenes Alphabet-Lied: „Eschet Chajil“.",
+   "uk": "Він виконав Тору від алеф до тав, а його дружина Сара має свою абеткову пісню — «Ешет хаїль»."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Почему, по объяснению Радака, праведник иногда даёт бедному деньги в долг, а не дарит?",
+   "en": "According to Radak, why does a righteous person sometimes lend money to the poor instead of giving it?",
+   "de": "Warum leiht ein Gerechter laut Radak einem Armen manchmal Geld, statt es zu schenken?",
+   "uk": "Чому, за поясненням Радака, праведник іноді дає бідному гроші в борг, а не дарує?"
+  },
+  "o": [
+   {
+    "ru": "Бедный стесняется и подарка не примет",
+    "en": "The poor man is shy and won’t accept a gift",
+    "de": "Der Arme schämt sich und nimmt kein Geschenk an",
+    "uk": "Бідний соромиться і подарунка не візьме"
+   },
+   {
+    "ru": "Он надеется вернуть деньги с прибылью",
+    "en": "He hopes to get the money back with a profit",
+    "de": "Er hofft, das Geld mit Gewinn zurückzubekommen",
+    "uk": "Він сподівається повернути гроші з прибутком"
+   },
+   {
+    "ru": "Он хочет, чтобы бедный потом работал на него",
+    "en": "He wants the poor man to work for him later",
+    "de": "Er will, dass der Arme später für ihn arbeitet",
+    "uk": "Він хоче, щоб бідний потім працював на нього"
+   },
+   {
+    "ru": "Подарки разрешено делать только в праздники",
+    "en": "Gifts may be given only on holidays",
+    "de": "Geschenke darf man nur an Feiertagen machen",
+    "uk": "Подарунки дозволено робити лише на свята"
+   }
+  ],
+  "e": {
+   "ru": "Помочь — это ещё и сделать так, чтобы человеку не пришлось краснеть.",
+   "en": "Helping also means making sure the other person doesn’t have to blush.",
+   "de": "Helfen heißt auch: Der andere soll nicht rot werden müssen.",
+   "uk": "Допомогти — це ще й зробити так, щоб людині не довелося червоніти."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Кому, по словам мудреца Улы, сказаны сразу две похвалы: «счастлив ты» и «хорошо тебе»?",
+   "en": "According to the Sage Ulla, who gets two praises at once: “happy are you” and “it is good for you”?",
+   "de": "Wer bekommt laut dem Weisen Ula ein doppeltes Lob: „Glücklich bist du“ und „gut geht es dir“?",
+   "uk": "Кому, за словами мудреця Ули, сказано одразу дві похвали: «щасливий ти» і «добре тобі»?"
+  },
+  "o": [
+   {
+    "ru": "Тому, кто живёт своим трудом",
+    "en": "One who lives by his own work",
+    "de": "Wer von seiner eigenen Arbeit lebt",
+    "uk": "Тому, хто живе зі своєї праці"
+   },
+   {
+    "ru": "Тому, у кого большой дом и много скота",
+    "en": "One who has a big house and many cattle",
+    "de": "Wer ein großes Haus und viel Vieh hat",
+    "uk": "Тому, хто має великий дім і багато худоби"
+   },
+   {
+    "ru": "Тому, кто победил врагов на войне",
+    "en": "One who has defeated his enemies in war",
+    "de": "Wer im Krieg seine Feinde besiegt hat",
+    "uk": "Тому, хто переміг ворогів на війні"
+   },
+   {
+    "ru": "Тому, кто получает подарки от царя",
+    "en": "One who receives gifts from the king",
+    "de": "Wer vom König Geschenke bekommt",
+    "uk": "Тому, хто отримує подарунки від царя"
+   }
+  ],
+  "e": {
+   "ru": "«Счастлив ты» — в этом мире, «хорошо тебе» — в мире будущем.",
+   "en": "“Happy are you” — in this world; “it is good for you” — in the World to Come.",
+   "de": "„Glücklich bist du“ – in dieser Welt, „gut geht es dir“ – in der kommenden Welt.",
+   "uk": "«Щасливий ти» — у цьому світі, «добре тобі» — у світі прийдешньому."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "С чем сравнивает детей вокруг стола сто двадцать восьмая глава Теґилим?",
+   "en": "What does chapter 128 of Tehillim compare the children around the table to?",
+   "de": "Womit vergleicht Kapitel 128 der Tehillim die Kinder rings um den Tisch?",
+   "uk": "Із чим порівнює дітей довкола столу сто двадцять восьма глава Тегілім?"
+  },
+  "o": [
+   {
+    "ru": "С побегами маслин",
+    "en": "Young olive trees",
+    "de": "Mit jungen Olivenbäumen",
+    "uk": "З паростками маслин"
+   },
+   {
+    "ru": "С ягнятами в стаде",
+    "en": "Lambs in a flock",
+    "de": "Mit Lämmern in einer Herde",
+    "uk": "З ягнятами в отарі"
+   },
+   {
+    "ru": "Со звёздами на небе",
+    "en": "Stars in the sky",
+    "de": "Mit Sternen am Himmel",
+    "uk": "Із зорями на небі"
+   },
+   {
+    "ru": "С птенцами в гнезде",
+    "en": "Chicks in a nest",
+    "de": "Mit Küken in einem Nest",
+    "uk": "З пташенятами в гнізді"
+   }
+  ],
+  "e": {
+   "ru": "Радак объясняет: листья маслины свежие и зелёные круглый год.",
+   "en": "Radak explains: an olive tree’s leaves are fresh and green all year round.",
+   "de": "Radak erklärt: Die Blätter des Olivenbaums sind das ganze Jahr frisch und grün.",
+   "uk": "Радак пояснює: листя маслини свіже й зелене цілий рік."
+  }
+ },
+ {
+  "p": 5,
+  "q": {
+   "ru": "Почему, по словам Радака, цари уже не верили, что Давид станет царём?",
+   "en": "According to Radak, why did the kings no longer believe that David would be king?",
+   "de": "Warum glaubten die Könige laut Radak nicht mehr, dass David König wird?",
+   "uk": "Чому, за словами Радака, царі вже не вірили, що Давид стане царем?"
+  },
+  "o": [
+   {
+    "ru": "Он скитался, а Шауль гнался за ним",
+    "en": "He was wandering, and Saul was chasing him",
+    "de": "Er zog umher, und Schaul jagte ihm nach",
+    "uk": "Він блукав, а Шауль гнався за ним"
+   },
+   {
+    "ru": "Он сам отказался от короны",
+    "en": "He himself had refused the crown",
+    "de": "Er selbst hatte die Krone abgelehnt",
+    "uk": "Він сам відмовився від корони"
+   },
+   {
+    "ru": "Он был слишком стар для трона",
+    "en": "He was too old for the throne",
+    "de": "Er war zu alt für den Thron",
+    "uk": "Він був надто старий для трону"
+   },
+   {
+    "ru": "Он уехал жить за море",
+    "en": "He had gone to live across the sea",
+    "de": "Er war übers Meer fortgezogen",
+    "uk": "Він поїхав жити за море"
+   }
+  ],
+  "e": {
+   "ru": "Но обещание сбылось: «Высок Г-сподь, а смиренного видит».",
+   "en": "But the promise came true: “The L-rd is high, yet He sees the lowly.”",
+   "de": "Aber das Versprechen erfüllte sich: „Hoch ist der Ewige, doch den Niedrigen sieht Er.“",
+   "uk": "Але обіцянка збулася: «Високий Г-сподь, а смиренного бачить»."
+  }
+ }
+]

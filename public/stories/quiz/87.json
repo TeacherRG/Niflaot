@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Чем занимался Амос до того, как Всевышний послал его пророчествовать?",
+   "en": "What did Amos do before the Almighty sent him to prophesy?",
+   "de": "Was war Amos, bevor der Allmächtige ihn als Propheten aussandte?",
+   "uk": "Що робив Амос до того, як Всевишній послав його пророкувати?"
+  },
+  "o": [
+   {
+    "ru": "Пас стадо",
+    "en": "He was a herdsman",
+    "de": "Hirte",
+    "uk": "Пас отару"
+   },
+   {
+    "ru": "Ловил рыбу",
+    "en": "He was a fisherman",
+    "de": "Fischer",
+    "uk": "Ловив рибу"
+   },
+   {
+    "ru": "Служил в Храме",
+    "en": "He served in the Temple",
+    "de": "Diener im Tempel",
+    "uk": "Служив у Храмі"
+   },
+   {
+    "ru": "Ковал мечи",
+    "en": "He forged swords",
+    "de": "Schwertschmied",
+    "uk": "Кував мечі"
+   }
+  ],
+  "e": {
+   "ru": "Он сказал о себе: «Взял меня Г-сподь от стада».",
+   "en": "He said of himself: “The L-rd took me from behind the flock.”",
+   "de": "Er sagte über sich: „Der Ewige hat mich von der Herde weggeholt.“",
+   "uk": "Він сказав про себе: «Узяв мене Г-сподь від отари»."
+  }
+ },
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "Что должно литься, как вода, вместо шума пустых праздников, по словам Амоса?",
+   "en": "What should flow like water, instead of the noise of empty holidays, according to Amos?",
+   "de": "Was soll wie Wasser strömen, anstelle des Lärms leerer Feste, wie Amos sagt?",
+   "uk": "Що має литися, як вода, замість гамору порожніх свят, за словами Амоса?"
+  },
+  "o": [
+   {
+    "ru": "Правосудие",
+    "en": "Justice",
+    "de": "Das Recht",
+    "uk": "Правосуддя"
+   },
+   {
+    "ru": "Музыка",
+    "en": "Music",
+    "de": "Die Musik",
+    "uk": "Музика"
+   },
+   {
+    "ru": "Вино",
+    "en": "Wine",
+    "de": "Der Wein",
+    "uk": "Вино"
+   },
+   {
+    "ru": "Серебро",
+    "en": "Silver",
+    "de": "Das Silber",
+    "uk": "Срібло"
+   }
+  ],
+  "e": {
+   "ru": "Богачи Шомрона пели и пировали, но обижали бедных — такой праздник Всевышнему не нужен.",
+   "en": "The rich of Samaria sang and feasted but hurt the poor — the Almighty does not want such a holiday.",
+   "de": "Die Reichen von Schomron feierten und quälten die Armen – so ein Fest will der Allmächtige nicht.",
+   "uk": "Багатії Шомрона співали й бенкетували, але кривдили бідних — таке свято Всевишньому не потрібне."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Какой голод, по пророчеству Амоса, Всевышний пошлёт на землю?",
+   "en": "What kind of hunger will the Almighty send into the land, according to Amos’s prophecy?",
+   "de": "Welchen Hunger wird der Allmächtige nach der Prophezeiung von Amos ins Land schicken?",
+   "uk": "Який голод, за пророцтвом Амоса, Всевишній пошле на землю?"
+  },
+  "o": [
+   {
+    "ru": "Голод по словам Г-спода",
+    "en": "Hunger for the words of the L-rd",
+    "de": "Hunger nach den Worten des Ewigen",
+    "uk": "Голод за словами Г-спода"
+   },
+   {
+    "ru": "Голод по хлебу и мясу",
+    "en": "Hunger for bread and meat",
+    "de": "Hunger nach Brot und Fleisch",
+    "uk": "Голод за хлібом і м’ясом"
+   },
+   {
+    "ru": "Голод по новым землям",
+    "en": "Hunger for new lands",
+    "de": "Hunger nach neuen Ländern",
+    "uk": "Голод за новими землями"
+   },
+   {
+    "ru": "Голод по золоту и славе",
+    "en": "Hunger for gold and glory",
+    "de": "Hunger nach Gold und Ruhm",
+    "uk": "Голод за золотом і славою"
+   }
+  ],
+  "e": {
+   "ru": "Люди будут скитаться от моря до моря и искать слово Г-спода.",
+   "en": "People will wander from sea to sea, seeking the word of the L-rd.",
+   "de": "Die Menschen werden von Meer zu Meer irren und das Wort des Ewigen suchen.",
+   "uk": "Люди блукатимуть від моря до моря і шукатимуть слова Г-спода."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "К какому народу обращена книга Овадьи, самая короткая в Танахе?",
+   "en": "Which nation is the Book of Obadiah, the shortest in the Tanakh, addressed to?",
+   "de": "An welches Volk richtet sich das Buch Owadja, das kürzeste im Tanach?",
+   "uk": "До якого народу звернена книга Овадьї, найкоротша в Танаху?"
+  },
+  "o": [
+   {
+    "ru": "К Эдому",
+    "en": "Edom",
+    "de": "An Edom",
+    "uk": "До Едома"
+   },
+   {
+    "ru": "К Египту",
+    "en": "Egypt",
+    "de": "An Ägypten",
+    "uk": "До Єгипту"
+   },
+   {
+    "ru": "К Араму",
+    "en": "Aram",
+    "de": "An Aram",
+    "uk": "До Арама"
+   },
+   {
+    "ru": "К Мидьяну",
+    "en": "Midian",
+    "de": "An Midjan",
+    "uk": "До Мідьяну"
+   }
+  ],
+  "e": {
+   "ru": "Эдом — потомки Эсава, брата Яакова. В книге всего двадцать один стих.",
+   "en": "Edom are the descendants of Esav, Yaakov’s brother. The book has just twenty-one verses.",
+   "de": "Edom sind die Nachkommen Esaws, des Bruders von Jaakow. Das Buch hat nur einundzwanzig Verse.",
+   "uk": "Едом — нащадки Есава, брата Яакова. У книзі лише двадцять один вірш."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Что поставил пророк Овадья в вину Эдому в день падения Йерушалаима?",
+   "en": "What did the prophet Obadiah blame Edom for on the day Jerusalem fell?",
+   "de": "Was warf der Prophet Owadja Edom am Tag vor, als Jeruschalajim fiel?",
+   "uk": "Що закинув пророк Овадья Едому в день падіння Єрушалаїма?"
+  },
+  "o": [
+   {
+    "ru": "Он смотрел на беду брата и радовался",
+    "en": "He watched his brother’s trouble and rejoiced",
+    "de": "Es sah dem Unglück des Bruders zu und freute sich",
+    "uk": "Він дивився на біду брата й тішився"
+   },
+   {
+    "ru": "Он укрыл беглецов и просил за это плату",
+    "en": "He sheltered the refugees and asked to be paid",
+    "de": "Es versteckte Flüchtlinge und verlangte dafür Geld",
+    "uk": "Він сховав утікачів і просив за це плату"
+   },
+   {
+    "ru": "Он предупредил брата слишком поздно",
+    "en": "He warned his brother too late",
+    "de": "Es warnte den Bruder zu spät",
+    "uk": "Він застеріг брата надто пізно"
+   },
+   {
+    "ru": "Он уговорил врагов повернуть назад",
+    "en": "He talked the enemies into turning back",
+    "de": "Es überredete die Feinde zur Umkehr",
+    "uk": "Він умовив ворогів повернути назад"
+   }
+  ],
+  "e": {
+   "ru": "Сначала Эдом «просто смотрел», а потом стал как один из врагов.",
+   "en": "First Edom “just watched” — and then he became like one of the enemies.",
+   "de": "Erst hat Edom „nur zugeschaut“ – dann war es wie einer der Feinde.",
+   "uk": "Спершу Едом «просто дивився», а потім став як один із ворогів."
+  }
+ }
+]

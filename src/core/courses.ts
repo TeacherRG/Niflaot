@@ -17,8 +17,8 @@ import { isAdmin } from '../admin/github';
 import { hebrewOnlyOk } from './hebrewOnly';
 import type { HebrewLevel } from './hebrewLevel';
 
-export type Course = 'neviim' | 'ketuvim' | 'hemshech' | 'tanya' | 'rambam' | 'lashon' | 'nigun' | 'koelet' | 'library' | 'chochma' | 'sofer' | 'psukim';
-export const COURSES: Course[] = ['neviim', 'ketuvim', 'hemshech', 'tanya', 'rambam', 'lashon', 'nigun', 'koelet', 'library', 'chochma', 'sofer', 'psukim'];
+export type Course = 'neviim' | 'ketuvim' | 'stories' | 'hemshech' | 'tanya' | 'rambam' | 'lashon' | 'nigun' | 'koelet' | 'library' | 'chochma' | 'sofer' | 'psukim';
+export const COURSES: Course[] = ['neviim', 'ketuvim', 'stories', 'hemshech', 'tanya', 'rambam', 'lashon', 'nigun', 'koelet', 'library', 'chochma', 'sofer', 'psukim'];
 /** «Хохма плиа» — only in the admin's browser for now (owner, 11.12.2026: «слей хохма плиа, но только для админа»); true — for everyone */
 export const CHOCHMA_PUBLIC = false;
 /** courses only the admin sees: «Святая музыка» (owner, 01.11.2026) and, until it opens, «Хохма плиа» */
@@ -95,7 +95,7 @@ function readWithAcademy() {
 export const defaultCourses = (mode: Mode): CourseChoice =>
   mode === 'adults'
     ? { c: ['neviim', 'ketuvim', 'hemshech', 'lashon'], pace: readWithAcademy() ? 'cycle' : 'own', years: 3 }
-    : { c: ['lashon', 'nigun'], pace: 'own', years: 3 };
+    : { c: ['stories', 'lashon', 'nigun'], pace: 'own', years: 3 };
 
 export const coursesOf = (mode: Mode): CourseChoice => savedCourses() ?? defaultCourses(mode);
 

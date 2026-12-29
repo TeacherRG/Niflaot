@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Чем царица Шевы хотела испытать царя Шломо?",
+   "en": "How did the Queen of Sheba want to test King Solomon?",
+   "de": "Womit wollte die Königin von Schwa König Schlomo prüfen?",
+   "uk": "Чим цариця Шеви хотіла випробувати царя Шломо?"
+  },
+  "o": [
+   {
+    "ru": "Загадками",
+    "en": "With riddles",
+    "de": "Mit Rätseln",
+    "uk": "Загадками"
+   },
+   {
+    "ru": "Поединком",
+    "en": "With a duel",
+    "de": "Mit einem Zweikampf",
+    "uk": "Поєдинком"
+   },
+   {
+    "ru": "Стрельбой из лука",
+    "en": "With archery",
+    "de": "Mit Bogenschießen",
+    "uk": "Стрільбою з лука"
+   },
+   {
+    "ru": "Игрой на арфе",
+    "en": "With harp playing",
+    "de": "Mit Harfenspiel",
+    "uk": "Грою на арфі"
+   }
+  ],
+  "e": {
+   "ru": "Шломо ответил на всё: не было ничего, чего он не разъяснил бы ей.",
+   "en": "Solomon answered them all: there was nothing he could not explain to her.",
+   "de": "Schlomo beantwortete alles: Es gab nichts, was er ihr nicht erklären konnte.",
+   "uk": "Шломо відповів на все: не було нічого, чого б він їй не розтлумачив."
+  }
+ },
+ {
+  "p": 1,
+  "q": {
+   "ru": "Какие животные везли в Йерушалаим благовония и золото царицы Шевы?",
+   "en": "Which animals carried the Queen of Sheba’s spices and gold to Jerusalem?",
+   "de": "Welche Tiere trugen die Gewürze und das Gold der Königin von Schwa nach Jeruschalajim?",
+   "uk": "Які тварини везли до Єрушалаїма пахощі й золото цариці Шеви?"
+  },
+  "o": [
+   {
+    "ru": "Верблюды",
+    "en": "Camels",
+    "de": "Kamele",
+    "uk": "Верблюди"
+   },
+   {
+    "ru": "Слоны",
+    "en": "Elephants",
+    "de": "Elefanten",
+    "uk": "Слони"
+   },
+   {
+    "ru": "Волы",
+    "en": "Oxen",
+    "de": "Ochsen",
+    "uk": "Воли"
+   },
+   {
+    "ru": "Кони",
+    "en": "Horses",
+    "de": "Pferde",
+    "uk": "Коні"
+   }
+  ],
+  "e": {
+   "ru": "Путь царицы из далёкого южного царства лежал через пустыню.",
+   "en": "The queen’s road from her distant southern kingdom led through the desert.",
+   "de": "Der Weg der Königin aus ihrem fernen Reich im Süden führte durch die Wüste.",
+   "uk": "Шлях цариці з далекого південного царства лежав через пустелю."
+  }
+ },
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "Что сказала царица Шевы, увидев мудрость и царство Шломо?",
+   "en": "What did the Queen of Sheba say when she saw Solomon’s wisdom and kingdom?",
+   "de": "Was sagte die Königin von Schwa, als sie Schlomos Weisheit und sein Reich sah?",
+   "uk": "Що сказала цариця Шеви, побачивши мудрість і царство Шломо?"
+  },
+  "o": [
+   {
+    "ru": "«Мне и половины не рассказали!»",
+    "en": "“I was not told even half!”",
+    "de": "„Nicht einmal die Hälfte hat man mir erzählt!“",
+    "uk": "«Мені й половини не розповіли!»"
+   },
+   {
+    "ru": "«Мой дворец богаче твоего!»",
+    "en": "“My palace is richer than yours!”",
+    "de": "„Mein Palast ist reicher als deiner!“",
+    "uk": "«Мій палац багатший за твій!»"
+   },
+   {
+    "ru": "«Рассказы оказались выдумкой!»",
+    "en": "“The stories turned out to be made up!”",
+    "de": "„Die Geschichten waren nur erfunden!“",
+    "uk": "«Розповіді виявилися вигадкою!»"
+   },
+   {
+    "ru": "«Я останусь здесь навсегда!»",
+    "en": "“I will stay here forever!”",
+    "de": "„Ich bleibe für immer hier!“",
+    "uk": "«Я залишуся тут назавжди!»"
+   }
+  ],
+  "e": {
+   "ru": "А потом она благословила не Шломо, а Г-спода, Который дал Израилю такого царя.",
+   "en": "And then she blessed not Solomon, but the L-rd, Who had given Israel such a king.",
+   "de": "Und dann pries sie nicht Schlomo, sondern den Ewigen, der Israel einen solchen König gab.",
+   "uk": "А потім вона благословила не Шломо, а Г-спода, Який дав Ізраїлю такого царя."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Чего в Йерушалаиме при царе Шломо было так много, «как камней»?",
+   "en": "What was as common as stones in Jerusalem in King Solomon’s days?",
+   "de": "Wovon gab es in Jeruschalajim zur Zeit von König Schlomo so viel wie Steine?",
+   "uk": "Чого в Єрушалаїмі за царя Шломо було так багато, «як каміння»?"
+  },
+  "o": [
+   {
+    "ru": "Серебра",
+    "en": "Silver",
+    "de": "Von Silber",
+    "uk": "Срібла"
+   },
+   {
+    "ru": "Жемчуга",
+    "en": "Pearls",
+    "de": "Von Perlen",
+    "uk": "Перлів"
+   },
+   {
+    "ru": "Железа",
+    "en": "Iron",
+    "de": "Von Eisen",
+    "uk": "Заліза"
+   },
+   {
+    "ru": "Стекла",
+    "en": "Glass",
+    "de": "Von Glas",
+    "uk": "Скла"
+   }
+  ],
+  "e": {
+   "ru": "Но люди со всей земли приходили к Шломо не за богатством, а послушать его мудрость.",
+   "en": "But people came to Solomon from all over the earth not for riches, but to hear his wisdom.",
+   "de": "Aber die Menschen kamen aus aller Welt nicht wegen des Reichtums zu Schlomo, sondern um seine Weisheit zu hören.",
+   "uk": "Але люди з усієї землі приходили до Шломо не по багатство, а послухати його мудрість."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "С каким словом святого языка связано имя царя Шломо?",
+   "en": "Which word of the holy tongue is King Solomon’s Hebrew name connected with?",
+   "de": "Mit welchem Wort der heiligen Sprache hängt der Name von König Schlomo zusammen?",
+   "uk": "З яким словом святої мови пов’язане ім’я царя Шломо?"
+  },
+  "o": [
+   {
+    "ru": "«Шалом» — мир",
+    "en": "“Shalom” — peace",
+    "de": "„Schalom“ – Frieden",
+    "uk": "«Шалом» — мир"
+   },
+   {
+    "ru": "«Шемеш» — солнце",
+    "en": "“Shemesh” — sun",
+    "de": "„Schemesch“ – Sonne",
+    "uk": "«Шемеш» — сонце"
+   },
+   {
+    "ru": "«Шемен» — масло",
+    "en": "“Shemen” — oil",
+    "de": "„Schemen“ – Öl",
+    "uk": "«Шемен» — олія"
+   },
+   {
+    "ru": "«Шамаим» — небо",
+    "en": "“Shamayim” — heaven",
+    "de": "„Schamajim“ – Himmel",
+    "uk": "«Шамаїм» — небо"
+   }
+  ],
+  "e": {
+   "ru": "При нём Израиль жил спокойно, «каждый под виноградником своим и под смоковницей своею».",
+   "en": "In his days Israel lived in safety, “each person under his own grapevine and under his own fig tree.”",
+   "de": "Zu seiner Zeit lebte Israel in Sicherheit, „jeder unter seinem Weinstock und unter seinem Feigenbaum“.",
+   "uk": "За нього Ізраїль жив спокійно, «кожен під виноградником своїм і під смоковницею своєю»."
+  }
+ }
+]

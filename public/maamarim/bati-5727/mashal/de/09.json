@@ -1,0 +1,38 @@
+{
+ "day": 9,
+ "idea": "Die Höchste Schatzkammer wird für den Sieg geöffnet. Das Kapitel verbindet sie mit der Ehrfurcht vor dem Himmel.",
+ "mashal": {
+  "he": "לא נבראו רעמים אלא לפשוט עקמומית שבלב",
+  "tr": "„Donner wurde nur erschaffen, um das Krumme im Herzen gerade zu machen“",
+  "text": "Der Baal Schem Tow erklärt: Die Furcht vor dem Donner ist äußerlich, die niedrigste. Aber der Mensch soll von ihr weitergehen: Der Donner ist doch nur eine von den Kräften des Heiligen, gelobt sei Er. Wie sollte man da nicht vor Ihm selbst Ehrfurcht haben? Die höhere Ehrfurcht hat sich in den Donner „gekleidet“. So ist die Höchste Schatzkammer in die einfache Ehrfurcht vor dem Himmel gekleidet.",
+  "part": 5
+ },
+ "pairs": [
+  {
+   "m": "Der Donner",
+   "n": "Die äußere Furcht — die niedrigste Stufe"
+  },
+  {
+   "m": "Der Gedanke: „Der Donner ist nur eine von den Kräften des Heiligen, gelobt sei Er“",
+   "n": "Der Weg zur höheren Ehrfurcht — vor der Erhabenheit"
+  },
+  {
+   "m": "In den Donner ist die Ehrfurcht vor G-tt selbst gekleidet",
+   "n": "Die Höchste Schatzkammer ist in „die Schatzkammer des Heiligen, gelobt sei Er: die Ehrfurcht vor dem Himmel“ gekleidet"
+  }
+ ],
+ "break": {
+  "kind": "limit",
+  "right": "Bei der Arbeit ist das, was hinter dem Signal steht, größer als das Signal, aber man kann beides vergleichen. Von G-tt heißt es: Er ist „unvergleichlich“ höher als Donner und Strafen.",
+  "wrong": [
+   "Das Gleichnis endet früher: Die äußere Furcht braucht man gar nicht, die höhere genügt.",
+   "Die Furcht vor dem Donner ist schon die höhere Ehrfurcht: Weitergehen muss man nicht."
+  ],
+  "why": "Das Kapitel schafft die untere Furcht nicht ab: Wer die Erhabenheit nicht erfasst, in dem weckt man wenigstens sie. Aber das Ziel ist, weiterzugehen. Und hier endet das Gleichnis: Zwischen dem Donner und Ihm, der ihn erschaffen hat, gibt es keinen Vergleich.",
+  "he": "שהוא ית' שלא בערך מרומם ומנושא מרעמים ועונשים",
+  "tr": "„Er, gelobt sei Er, ist unvergleichlich höher und erhabener als Donner und Strafen“",
+  "part": 7
+ },
+ "life": "Wenn dich etwas erschreckt — ein Donner, eine schlimme Nachricht, eine Prüfung —, bleib nicht beim Schreck stehen. Frage, wie der Baal Schem Tow es lehrt: Wenn schon eine kleine Kraft so groß ist, wie groß ist dann Er, der hinter allen Kräften steht?",
+ "pro": {}
+}

@@ -1,0 +1,42 @@
+{
+ "day": 4,
+ "idea": "Der Krieg wird um des Sieges willen geführt. Die Schätze öffnet man und gibt sie denen, die kämpfen.",
+ "mashal": {
+  "he": "ועד שהמלך משליך חייו מנגד, ועל אחת כמה וכמה שמבזבז כל אוצרותיו",
+  "tr": "„Der König setzt sogar sein Leben aufs Spiel — und erst recht gibt er alle seine Schätze aus“",
+  "text": "Manchmal führt man Krieg um Beute. Dann gibt man mit Maß aus, und die Schätze der Väter rührt man nicht an und zeigt sie niemandem. Und manchmal will man den besiegen, der sich gegen den König auflehnt. Dann gibt es kein Maß: Der König gibt alle Schätze — über die Heerführer an die einfachen Soldaten, denn sie bringen den Sieg.",
+  "part": 5
+ },
+ "pairs": [
+  {
+   "m": "Der König",
+   "n": "Der Heilige, gelobt sei Er"
+  },
+  {
+   "m": "Der Krieg, um den Auflehnenden zu besiegen",
+   "n": "Die Torheit der Gegenseite in heilige Torheit umkehren"
+  },
+  {
+   "m": "Die Schätze der Väter, die man niemandem zeigt",
+   "n": "Die Schätze des Heiligen, gelobt sei Er — „das Verborgenste alles Verborgenen“"
+  },
+  {
+   "m": "Die einfachen Soldaten: Sie bringen den Sieg",
+   "n": "Israel — „die Heerscharen des Ewigen“. Die Grundlage des Heeres: das Joch auf sich nehmen"
+  }
+ ],
+ "break": {
+  "kind": "said",
+  "right": "Man gibt die Schätze den Heerführern, gemeint sind aber die einfachen Soldaten: Gerade sie bringen den Sieg.",
+  "wrong": [
+   "Nur die Heerführer bekommen die Schätze; die Soldaten führen bloß den Befehl aus.",
+   "Man öffnet die Schätze auch für Beute — wenn die Beute groß ist."
+  ],
+  "why": "Für Beute gibt man mit Maß aus und rührt die Schätze nicht an. Für den Sieg gibt es kein Maß — und die Schätze gehen an die, die im Heer stehen.",
+  "he": "והכוונה בזה הם אנשי החיל שהם דוקא העושים את הנצחון",
+  "tr": "„Gemeint sind die Soldaten, denn gerade sie bringen den Sieg“",
+  "part": 5
+ },
+ "life": "Sage am Morgen vor dem Gebet: „Ich nehme das Gebot auf mich: Liebe deinen Nächsten wie dich selbst.“ So beschreibt das Kapitel den Anfang des Tages. Und in einer schweren Minute denke daran: Den Schatz gibt man denen, die im Heer stehen.",
+ "pro": {}
+}

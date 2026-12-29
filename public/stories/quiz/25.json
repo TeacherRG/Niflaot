@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Что люди Давида делали в пустыне для богача Наваля?",
+   "en": "What did David’s men do in the wilderness for the rich man Nabal?",
+   "de": "Was taten Davids Leute in der Wüste für den reichen Nawal?",
+   "uk": "Що люди Давида робили в пустелі для багатія Наваля?"
+  },
+  "o": [
+   {
+    "ru": "Охраняли его стада и пастухов",
+    "en": "They protected his flocks and shepherds",
+    "de": "Sie beschützten seine Herden und Hirten",
+    "uk": "Охороняли його отари й пастухів"
+   },
+   {
+    "ru": "Строили ему новый дом",
+    "en": "They built him a new house",
+    "de": "Sie bauten ihm ein neues Haus",
+    "uk": "Будували йому новий дім"
+   },
+   {
+    "ru": "Стригли его овец",
+    "en": "They sheared his sheep",
+    "de": "Sie schoren im Frühjahr alle seine Schafe",
+    "uk": "Стригли його овець"
+   },
+   {
+    "ru": "Копали ему колодцы",
+    "en": "They dug wells for him",
+    "de": "Sie gruben ihm Brunnen",
+    "uk": "Копали йому колодязі"
+   }
+  ],
+  "e": {
+   "ru": "«Стеной были они вокруг нас и ночью и днём», — говорили пастухи. А Наваль отказал Давиду даже в хлебе.",
+   "en": "“They were a wall around us, by night and by day,” said the shepherds. Yet Nabal refused David even bread.",
+   "de": "„Eine Mauer waren sie um uns“, sagten die Hirten. Doch Nawal gab David nicht einmal Brot.",
+   "uk": "«Муром були вони навколо нас і вночі, і вдень», — казали пастухи. А Наваль відмовив Давидові навіть у хлібі."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Кто выехал навстречу Давиду и остановил его поход на Наваля?",
+   "en": "Who rode out to meet David and stopped his march against Nabal?",
+   "de": "Wer ritt David entgegen und hielt ihn auf dem Weg zu Nawal auf?",
+   "uk": "Хто виїхав назустріч Давидові й зупинив його похід на Наваля?"
+  },
+  "o": [
+   {
+    "ru": "Авигаиль, жена Наваля",
+    "en": "Abigail, Nabal’s wife",
+    "de": "Awigajil, Nawals Frau",
+    "uk": "Авіґаїль, дружина Наваля"
+   },
+   {
+    "ru": "Михаль, дочь Шауля",
+    "en": "Michal, Saul’s daughter",
+    "de": "Michal, Schauls Tochter",
+    "uk": "Міхаль, дочка Шауля"
+   },
+   {
+    "ru": "Йонатан, сын Шауля",
+    "en": "Jonathan, Saul’s son",
+    "de": "Jehonatan, Schauls Sohn",
+    "uk": "Йонатан, син Шауля"
+   },
+   {
+    "ru": "Авнер, военачальник Шауля",
+    "en": "Abner, Saul’s commander",
+    "de": "Awner, Schauls Heerführer",
+    "uk": "Авнер, воєначальник Шауля"
+   }
+  ],
+  "e": {
+   "ru": "Она привезла двести хлебов, вино и смоквы — и мудрое слово, которое оказалось сильнее четырёхсот мечей.",
+   "en": "She brought two hundred loaves, wine and figs — and a wise word that was stronger than four hundred swords.",
+   "de": "Sie brachte zweihundert Brote, Wein und Feigen – und ein kluges Wort, das stärker war als vierhundert Schwerter.",
+   "uk": "Вона привезла двісті хлібин, вино та інжир — і мудре слово, яке виявилося сильнішим за чотириста мечів."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Какой мыслью Авигаиль удержала Давида от мести Навалю?",
+   "en": "With what thought did Abigail keep David from taking revenge on Nabal?",
+   "de": "Mit welchem Gedanken brachte Awigajil David dazu, auf die Rache an Nawal zu verzichten?",
+   "uk": "Якою думкою Авіґаїль утримала Давида від помсти Навалеві?"
+  },
+  "o": [
+   {
+    "ru": "Будущему царю нельзя проливать кровь напрасно",
+    "en": "A future king must not shed blood for nothing",
+    "de": "Ein künftiger König soll nicht grundlos Blut vergießen",
+    "uk": "Майбутньому цареві не можна проливати кров даремно"
+   },
+   {
+    "ru": "У Наваля больше воинов, чем у Давида",
+    "en": "Nabal has more soldiers than David",
+    "de": "Nawal hat mehr Krieger als David",
+    "uk": "Наваль має більше воїнів, ніж Давид"
+   },
+   {
+    "ru": "Шауль уже близко и услышит шум битвы",
+    "en": "Saul is already near and will hear the battle",
+    "de": "Schaul ist schon nah und wird den Kampf hören",
+    "uk": "Шауль уже близько й почує шум битви"
+   },
+   {
+    "ru": "Наваль завтра сам привезёт всё нужное",
+    "en": "Nabal himself will bring everything tomorrow",
+    "de": "Nawal bringt morgen selbst alles, was nötig ist",
+    "uk": "Наваль завтра сам привезе все потрібне"
+   }
+  ],
+  "e": {
+   "ru": "Давид ответил ей: «Благословен разум твой, и благословенна ты, удержавшая меня от кровопролития!»",
+   "en": "David answered: “Blessed is your good sense, and blessed are you, who kept me from shedding blood!”",
+   "de": "David antwortete: „Gesegnet sei deine Klugheit, und gesegnet seist du!“ Und die Männer kehrten um.",
+   "uk": "Давид відповів їй: «Благословенний розум твій, і благословенна ти, що втримала мене від кровопролиття!»"
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Почему Шаулю пришлось переодеться, чтобы пойти к вызывательнице духов в Эйн-Дор?",
+   "en": "Why did Saul have to disguise himself to go to the woman in En-dor who called up spirits?",
+   "de": "Warum musste sich Schaul verkleiden, um zur Totenbeschwörerin nach Ejn-Dor zu gehen?",
+   "uk": "Чому Шаулеві довелося переодягтися, щоб піти до викликачки духів в Ейн-Дор?"
+  },
+  "o": [
+   {
+    "ru": "Он сам изгнал таких людей из страны",
+    "en": "He himself had driven such people out of the land",
+    "de": "Er selbst hatte solche Leute aus dem Land vertrieben",
+    "uk": "Він сам вигнав таких людей із країни"
+   },
+   {
+    "ru": "Он дал Шмуэлю обет не покидать Гиву",
+    "en": "He had made a vow to Samuel never to leave Gibeah",
+    "de": "Er hatte Schmuel gelobt, die Stadt Giwa nie zu verlassen",
+    "uk": "Він дав Шмуелеві обітницю не залишати Ґіву"
+   },
+   {
+    "ru": "Он проиграл этот город Давиду",
+    "en": "He had lost that town to David",
+    "de": "Er hatte diese Stadt an David verloren",
+    "uk": "Він програв це місто Давидові"
+   },
+   {
+    "ru": "Он боялся встретить там Йонатана",
+    "en": "He was afraid of meeting Jonathan there",
+    "de": "Er hatte Angst, dort Jehonatan zu treffen",
+    "uk": "Він боявся зустріти там Йонатана"
+   }
+  ],
+  "e": {
+   "ru": "Тора запрещает ворожбу, и Шауль сам следил за этим законом — пока страх не оказался сильнее.",
+   "en": "The Torah forbids fortune-telling, and Saul himself had enforced this law — until his fear was stronger.",
+   "de": "Die Tora verbietet Wahrsagerei. Schaul hatte selbst auf dieses Gesetz geachtet – bis die Angst stärker war.",
+   "uk": "Тора забороняє ворожбу, і Шауль сам стежив за цим законом — доки страх не виявився сильнішим."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Кто шёл всю ночь, чтобы с честью похоронить Шауля и его сыновей?",
+   "en": "Who walked all night to bury Saul and his sons with honor?",
+   "de": "Wer ging die ganze Nacht, um Schaul und seine Söhne in Ehren zu begraben?",
+   "uk": "Хто йшов усю ніч, щоб із честю поховати Шауля і його синів?"
+  },
+  "o": [
+   {
+    "ru": "Жители Явеш-Гилада",
+    "en": "The people of Jabesh-gilead",
+    "de": "Die Leute von Jawesch-Gilad",
+    "uk": "Мешканці Явеш-Ґіладу"
+   },
+   {
+    "ru": "Жители Бейт-Лехема",
+    "en": "The people of Bethlehem",
+    "de": "Die Leute von Bet-Lechem",
+    "uk": "Мешканці Бейт-Лехема"
+   },
+   {
+    "ru": "Жители Хеврона",
+    "en": "The people of Hebron",
+    "de": "Die Leute von Chewron",
+    "uk": "Мешканці Хеврона"
+   },
+   {
+    "ru": "Жители Шило",
+    "en": "The people of Shiloh",
+    "de": "Die Leute von Schilo",
+    "uk": "Мешканці Шило"
+   }
+  ],
+  "e": {
+   "ru": "Когда-то Шауль спас их город от аммонитян — и они помнили добро много лет.",
+   "en": "Saul had once saved their town from the Ammonites — and they remembered the good for many years.",
+   "de": "Schaul hatte einst ihre Stadt vor den Ammonitern gerettet. Das Gute vergaßen sie auch nach Jahren nicht.",
+   "uk": "Колись Шауль урятував їхнє місто від аммонітян — і вони пам’ятали добро багато років."
+  }
+ }
+]

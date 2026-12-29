@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Что увидел пророк Йехезкель в долине, куда привела его рука Г-спода?",
+   "en": "What did the prophet Ezekiel see in the valley where the hand of the L-rd had set him down?",
+   "de": "Was sah der Prophet Jecheskel in dem Tal, in das ihn die Hand des Ewigen brachte?",
+   "uk": "Що побачив пророк Єхезкель у долині, куди привела його рука Г-спода?"
+  },
+  "o": [
+   {
+    "ru": "Множество сухих костей",
+    "en": "A great many dry bones",
+    "de": "Sehr viele trockene Knochen",
+    "uk": "Безліч сухих кісток"
+   },
+   {
+    "ru": "Стадо овец без пастуха",
+    "en": "A flock of sheep without a shepherd",
+    "de": "Eine Schafherde ohne Hirten",
+    "uk": "Отару овець без пастуха"
+   },
+   {
+    "ru": "Высохшее русло реки",
+    "en": "The dried-up bed of a river",
+    "de": "Ein ausgetrocknetes Flussbett",
+    "uk": "Висохле русло річки"
+   },
+   {
+    "ru": "Заросший виноградник",
+    "en": "An overgrown vineyard",
+    "de": "Einen verwilderten Weinberg",
+    "uk": "Зарослий виноградник"
+   }
+  ],
+  "e": {
+   "ru": "Кости были очень сухие: казалось, что жизнь уже никогда не вернётся.",
+   "en": "The bones were very dry: it seemed that life could never come back.",
+   "de": "Die Knochen waren sehr trocken: Es schien, als könne das Leben nie zurückkommen.",
+   "uk": "Кістки були дуже сухі: здавалося, що життя вже ніколи не повернеться."
+  }
+ },
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "Как ответил Йехезкель, когда Всевышний спросил: «Оживут ли кости эти?»",
+   "en": "How did Ezekiel answer when the Almighty asked, “Can these bones live?”",
+   "de": "Was antwortete Jecheskel, als der Allmächtige fragte: „Können diese Knochen wieder leben?“",
+   "uk": "Як відповів Єхезкель, коли Всевишній запитав: «Чи оживуть ці кістки?»"
+  },
+  "o": [
+   {
+    "ru": "«Владыка Г-сподь, Ты знаешь»",
+    "en": "“L-rd G-d, You know”",
+    "de": "„Ewiger, mein Gebieter, Du weißt es“",
+    "uk": "«Владико Г-споди, Ти знаєш»"
+   },
+   {
+    "ru": "«Нет, они уже слишком сухие»",
+    "en": "“No, they are already too dry”",
+    "de": "„Nein, sie sind schon zu trocken“",
+    "uk": "«Ні, вони вже надто сухі»"
+   },
+   {
+    "ru": "«Да, если помолится весь народ»",
+    "en": "“Yes, if the whole people prays”",
+    "de": "„Ja, wenn das ganze Volk betet“",
+    "uk": "«Так, якщо помолиться весь народ»"
+   },
+   {
+    "ru": "«Только если вернётся царь»",
+    "en": "“Only if the king comes back”",
+    "de": "„Nur wenn der König zurückkehrt“",
+    "uk": "«Лише якщо повернеться цар»"
+   }
+  ],
+  "e": {
+   "ru": "Пророк не сказал ни «да», ни «нет»: для Всевышнего нет невозможного.",
+   "en": "The prophet said neither “yes” nor “no”: for the Almighty nothing is impossible.",
+   "de": "Der Prophet sagte weder Ja noch Nein: Für den Allmächtigen ist nichts unmöglich.",
+   "uk": "Пророк не сказав ні «так», ні «ні»: для Всевишнього немає неможливого."
+  }
+ },
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "Кого означают сухие кости в видении Йехезкеля, как объяснил Всевышний?",
+   "en": "Whom do the dry bones in Ezekiel’s vision stand for, as the Almighty explained?",
+   "de": "Wofür stehen die trockenen Knochen in Jecheskels Vision, wie der Allmächtige erklärte?",
+   "uk": "Кого означають сухі кістки у видінні Єхезкеля, як пояснив Всевишній?"
+  },
+  "o": [
+   {
+    "ru": "Весь дом Израиля, потерявший надежду",
+    "en": "The whole House of Israel, which had lost hope",
+    "de": "Für das ganze Haus Israel, das die Hoffnung verloren hat",
+    "uk": "Увесь дім Ізраїлю, який утратив надію"
+   },
+   {
+    "ru": "Войско фараона, утонувшее в море",
+    "en": "Pharaoh’s army, which drowned in the sea",
+    "de": "Für das Heer des Pharao, das im Meer ertrank",
+    "uk": "Військо фараона, що потонуло в морі"
+   },
+   {
+    "ru": "Царей Вавилона, забывших свой народ",
+    "en": "The kings of Babylon, who forgot their people",
+    "de": "Für die Könige Babyloniens, die ihr Volk vergaßen",
+    "uk": "Царів Вавилона, які забули свій народ"
+   },
+   {
+    "ru": "Жителей Цора, погибших в бурю",
+    "en": "The people of Tyre, who were lost in a storm",
+    "de": "Für die Leute von Zor, die im Sturm umkamen",
+    "uk": "Мешканців Цора, які загинули в бурю"
+   }
+  ],
+  "e": {
+   "ru": "Народ говорил: «Пропала надежда наша», а Всевышний обещал вернуть его в землю Израиля.",
+   "en": "The people said, “Our hope is lost,” and the Almighty promised to bring them back to the Land of Israel.",
+   "de": "Das Volk sagte: „Unsere Hoffnung ist verloren“, und der Allmächtige versprach, es ins Land Israel zurückzubringen.",
+   "uk": "Народ казав: «Пропала надія наша», а Всевишній обіцяв повернути його до землі Ізраїлю."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Чьи имена написал Йехезкель на двух кусках дерева, которые стали одним?",
+   "en": "Whose names did Ezekiel write on the two pieces of wood that became one?",
+   "de": "Wessen Namen schrieb Jecheskel auf die zwei Hölzer, die eins wurden?",
+   "uk": "Чиї імена написав Єхезкель на двох шматках дерева, які стали одним?"
+  },
+  "o": [
+   {
+    "ru": "Йеґуды и Йосефа",
+    "en": "Judah and Yosef",
+    "de": "Jehuda und Josef",
+    "uk": "Єгуди та Йосефа"
+   },
+   {
+    "ru": "Моше и Аарона",
+    "en": "Moshe and Aharon",
+    "de": "Mosche und Aharon",
+    "uk": "Моше та Агарона"
+   },
+   {
+    "ru": "Давида и Шломо",
+    "en": "David and Solomon",
+    "de": "David und Schlomo",
+    "uk": "Давида та Шломо"
+   },
+   {
+    "ru": "Ицхака и Яакова",
+    "en": "Yitzchak and Yaakov",
+    "de": "Jizchak und Jaakow",
+    "uk": "Іцхака та Яакова"
+   }
+  ],
+  "e": {
+   "ru": "Это знак, что южное и северное царства снова станут одним народом.",
+   "en": "It was a sign that the southern and northern kingdoms would again be one people.",
+   "de": "Das ist ein Zeichen: Südreich und Nordreich werden wieder ein Volk.",
+   "uk": "Це знак, що південне й північне царства знову стануть одним народом."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Как назван город будущего в последних словах книги Йехезкеля?",
+   "en": "What is the city of the future called in the last words of the Book of Ezekiel?",
+   "de": "Wie heißt die Stadt der Zukunft in den letzten Worten des Buches Jecheskel?",
+   "uk": "Як названо місто майбутнього в останніх словах книги Єхезкеля?"
+  },
+  "o": [
+   {
+    "ru": "«Г-сподь — там»",
+    "en": "“The L-rd is there”",
+    "de": "„Der Ewige ist dort“",
+    "uk": "«Г-сподь — там»"
+   },
+   {
+    "ru": "«Город мудрецов»",
+    "en": "“City of the wise”",
+    "de": "„Stadt der Weisen“",
+    "uk": "«Місто мудреців»"
+   },
+   {
+    "ru": "«Крепость царей»",
+    "en": "“Fortress of kings”",
+    "de": "„Festung der Könige“",
+    "uk": "«Фортеця царів»"
+   },
+   {
+    "ru": "«Дом пророков»",
+    "en": "“House of prophets”",
+    "de": "„Haus der Propheten“",
+    "uk": "«Дім пророків»"
+   }
+  ],
+  "e": {
+   "ru": "На святом языке это имя звучит «Ашем шама».",
+   "en": "In the Holy Tongue the name is “Hashem shamah.”",
+   "de": "In der heiligen Sprache lautet der Name „Haschem schama“.",
+   "uk": "Святою мовою це ім’я звучить «Гашем шама»."
+  }
+ }
+]

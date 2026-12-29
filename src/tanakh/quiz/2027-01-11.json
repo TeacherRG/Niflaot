@@ -1,0 +1,216 @@
+{
+ "neviim": [
+  {
+   "ref": "judges 6:19",
+   "q": {
+    "ru": "Что Гидон вынес ангелу под элу?",
+    "en": "What did Gideon bring out to the angel under the terebinth?",
+    "de": "Was brachte Gidon dem Engel unter die Ela hinaus?"
+   },
+   "o": [
+    {
+     "ru": "Козлёнка, мацу и отвар",
+     "en": "A kid, unleavened bread and broth",
+     "de": "Ein Ziegenböckchen, Mazzot und Brühe"
+    },
+    {
+     "ru": "Вино и виноград",
+     "en": "Wine and grapes",
+     "de": "Wein und Trauben"
+    },
+    {
+     "ru": "Молоко и мёд",
+     "en": "Milk and honey",
+     "de": "Milch und Honig"
+    },
+    {
+     "ru": "Рыбу и хлеб",
+     "en": "Fish and bread",
+     "de": "Fisch und Brot"
+    }
+   ]
+  },
+  {
+   "ref": "judges 6:21",
+   "q": {
+    "ru": "Откуда поднялся огонь?",
+    "en": "Where did the fire spring up from?",
+    "de": "Woher stieg das Feuer auf?"
+   },
+   "o": [
+    {
+     "ru": "Из скалы",
+     "en": "From the rock",
+     "de": "Aus dem Felsen"
+    },
+    {
+     "ru": "Из дерева",
+     "en": "From the tree",
+     "de": "Aus dem Baum"
+    },
+    {
+     "ru": "Из печи",
+     "en": "From the oven",
+     "de": "Aus dem Ofen"
+    },
+    {
+     "ru": "Из корзины",
+     "en": "From the basket",
+     "de": "Aus dem Korb"
+    }
+   ]
+  },
+  {
+   "ref": "judges 6:24",
+   "q": {
+    "ru": "Как Гидон назвал жертвенник?",
+    "en": "What did Gideon call the altar?",
+    "de": "Wie nannte Gidon den Altar?"
+   },
+   "o": [
+    {
+     "ru": "«Г-сподь — мир»",
+     "en": "“The L-rd is peace”",
+     "de": "„Der Ewige ist Friede“"
+    },
+    {
+     "ru": "«Г-сподь — свет»",
+     "en": "“The L-rd is light”",
+     "de": "„Der Ewige ist Licht“"
+    },
+    {
+     "ru": "«Г-сподь — царь»",
+     "en": "“The L-rd is king”",
+     "de": "„Der Ewige ist König“"
+    },
+    {
+     "ru": "«Г-сподь — судья»",
+     "en": "“The L-rd is judge”",
+     "de": "„Der Ewige ist Richter“"
+    }
+   ]
+  },
+  {
+   "ref": "judges 6:25",
+   "q": {
+    "ru": "Чей жертвенник Г-сподь велел разрушить?",
+    "en": "Whose altar did the L-rd tell Gideon to pull down?",
+    "de": "Wessen Altar sollte Gidon niederreißen?"
+   },
+   "o": [
+    {
+     "ru": "Баала",
+     "en": "Baal’s",
+     "de": "Den des Baal"
+    },
+    {
+     "ru": "Дагона",
+     "en": "Dagon’s",
+     "de": "Den des Dagon"
+    },
+    {
+     "ru": "Кемоша",
+     "en": "Chemosh’s",
+     "de": "Den des Kemosch"
+    },
+    {
+     "ru": "Золотого тельца",
+     "en": "The golden calf’s",
+     "de": "Den des goldenen Kalbes"
+    }
+   ]
+  }
+ ],
+ "ketuvim": [
+  {
+   "ref": "psalms 47:2",
+   "q": {
+    "ru": "Что песнь велит делать всем народам?",
+    "en": "What does the song tell all the peoples to do?",
+    "de": "Was sollen nach dem Lied alle Völker tun?"
+   },
+   "o": [
+    {
+     "ru": "Рукоплескать и восклицать Б-гу",
+     "en": "Clap their hands and shout for G-d",
+     "de": "In die Hände klatschen und G-tt zujubeln"
+    },
+    {
+     "ru": "Молчать и ждать",
+     "en": "Be silent and wait",
+     "de": "Schweigen und warten"
+    },
+    {
+     "ru": "Строить стены",
+     "en": "Build walls",
+     "de": "Mauern bauen"
+    },
+    {
+     "ru": "Плакать и поститься",
+     "en": "Weep and fast",
+     "de": "Weinen und fasten"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 47:6",
+   "q": {
+    "ru": "В чём «вознёсся Г-сподь»?",
+    "en": "To what sound does the L-rd ascend?",
+    "de": "Bei welchem Klang steigt der Ewige empor?"
+   },
+   "o": [
+    {
+     "ru": "В голосе шофара",
+     "en": "The blasts of the horn",
+     "de": "Beim Klang des Schofars"
+    },
+    {
+     "ru": "В громе и молнии",
+     "en": "Thunder and lightning",
+     "de": "Bei Donner und Blitz"
+    },
+    {
+     "ru": "В шуме моря",
+     "en": "The roar of the sea",
+     "de": "Beim Rauschen des Meeres"
+    },
+    {
+     "ru": "В песне птиц",
+     "en": "The song of birds",
+     "de": "Beim Gesang der Vögel"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 47:10",
+   "q": {
+    "ru": "Чьим народом названы собравшиеся?",
+    "en": "Whose G-d is named when the great of the peoples gather?",
+    "de": "Wessen Volk sind die Versammelten?"
+   },
+   "o": [
+    {
+     "ru": "Народом Б-га Авраґама",
+     "en": "The G-d of Avraham",
+     "de": "Das Volk des G-ttes Awrahams"
+    },
+    {
+     "ru": "Народом Б-га Моше",
+     "en": "The G-d of Moshe",
+     "de": "Das Volk des G-ttes Mosches"
+    },
+    {
+     "ru": "Народом Б-га Давида",
+     "en": "The G-d of David",
+     "de": "Das Volk des G-ttes Davids"
+    },
+    {
+     "ru": "Народом Б-га Ноаха",
+     "en": "The G-d of Noach",
+     "de": "Das Volk des G-ttes Noachs"
+    }
+   ]
+  }
+ ]
+}

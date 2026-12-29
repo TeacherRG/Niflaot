@@ -11,6 +11,7 @@ import { allPassages, passageDate } from '../src/core/hemshech';
 import { LESSONS, PARSHIOT } from '../src/lessons';
 import { rambamAhead, tanyaAhead, tanyaMissing } from './check-rambam';
 import { soferAhead } from './check-sofer';
+import { maamarAhead } from './check-maamar';
 
 /** две недели — 12 учебных дней (вс–пт) */
 const TARGET = 12;
@@ -128,7 +129,8 @@ for (const [name, until, how] of [
 const ty = tanyaAhead(today);
 for (const [name, until, how] of [
   ['Тания — текст отрывков', ty.text, 'fetch-tanya.py text'],
-  ['Тания — слайды (страницы «книги-энциклопедии»)', ty.slides, 'src/tanya/pages/<id>.json → tanya-make-pages.ts <id> (или PDF владельца → fetch-tanya.py slides)'],
+  ['Тания — перевод слов', ty.words, 'src/tanya/words/*.txt → tanya-words.py build (что нет — tanya-words.py todo <с отрывка> <по отрывок>)'],
+  ['Тания — слайды (инфографика, docs/SLIDES-PROMPT.md)', ty.slides, 'src/tanya/pages/<id>.json → tanya-make-pages.ts <id> (или PDF владельца → fetch-tanya.py slides)'],
 ] as const) {
   const n = until === '—' ? 0 : Math.round((Date.parse(until) - Date.parse(today)) / 864e5);
   const ok = n >= 13;
@@ -144,6 +146,13 @@ if (sf.text >= today) {
   const ok = n >= 13 || sf.slides >= sf.text;
   if (!ok) behind++;
   out.push(`  ${ok ? '✓' : '⚠'} Курс сойфера — слайды: до ${sf.slides} — ${n} дн. вперёд${ok ? '' : `  → готовить: src/sofer/decks/<симан>.json → rambam-make-slides.ts <симан> (${sf.missing.join(', ')})`}`);
+}
+// «Маамар — глава в день» (src/maamarim): дат у дней нет, поэтому слайды — у всех
+for (const mm of maamarAhead()) {
+  const ok = !mm.missing.length;
+  if (!ok) behind++;
+  out.push(`  ${ok ? '✓' : '⚠'} Маамар «${mm.id}» — слайды: ${ok ? `все дни (${mm.days})` : `нет у ${mm.missing.length} дн.  → готовить: src/maamarim/pages/${mm.id}-<NN>.json → tanya-make-pages.ts maamar:${mm.id}-<NN> (или PDF владельца → fetch-maamar.py slides)`}`);
+  if (!ok) out.push(`    без слайдов: ${mm.missing.slice(0, 6).join(', ')}${mm.missing.length > 6 ? '…' : ''}`);
 }
 if (lastShabbat < today) out.push(`  ⚠ В src/lessons/parshiot.ts нет главы этой недели — добавить следующую.`);
 out.push(behind ? `Отстаёт: ${behind}. Скажи владельцу и предложи подготовить (сначала то, что кончается раньше).` : 'Всё готово на 2 недели вперёд.');

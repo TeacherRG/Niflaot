@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Кто, по слову Всевышнего, должен был построить Храм вместо царя Давида?",
+   "en": "Who, by the word of the Almighty, was to build the Holy Temple instead of King David?",
+   "de": "Wer sollte nach dem Wort des Allmächtigen anstelle von König David den Tempel bauen?",
+   "uk": "Хто, за словом Всевишнього, мав збудувати Храм замість царя Давида?"
+  },
+  "o": [
+   {
+    "ru": "Сын Давида",
+    "en": "David’s son",
+    "de": "Davids Sohn",
+    "uk": "Син Давида"
+   },
+   {
+    "ru": "Пророк Натан",
+    "en": "The prophet Nathan",
+    "de": "Der Prophet Natan",
+    "uk": "Пророк Натан"
+   },
+   {
+    "ru": "Сын Йонатана",
+    "en": "Jonathan’s son",
+    "de": "Jehonatans Sohn",
+    "uk": "Син Йонатана"
+   },
+   {
+    "ru": "Царь Тира",
+    "en": "The king of Tyre",
+    "de": "Der König von Zor",
+    "uk": "Цар Цора"
+   }
+  ],
+  "e": {
+   "ru": "Храм — дом мира, и его построил Шломо, человек мира. А Давид всё для него подготовил.",
+   "en": "The Holy Temple is a house of peace, and Solomon, a man of peace, built it. David prepared everything for it.",
+   "de": "Der Tempel ist ein Haus des Friedens, und Schlomo, ein Mann des Friedens, baute ihn. David bereitete alles vor.",
+   "uk": "Храм — дім миру, і його збудував Шломо, людина миру. А Давид усе для нього підготував."
+  }
+ },
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "Что Всевышний пообещал Давиду, когда тот захотел построить Ему дом?",
+   "en": "What did the Almighty promise David when he wanted to build Him a house?",
+   "de": "Was versprach der Allmächtige David, als David Ihm ein Haus bauen wollte?",
+   "uk": "Що Всевишній пообіцяв Давидові, коли той захотів збудувати Йому дім?"
+  },
+  "o": [
+   {
+    "ru": "Царство его дома будет стоять вечно",
+    "en": "The kingdom of his house will stand forever",
+    "de": "Das Königtum seines Hauses wird ewig bestehen",
+    "uk": "Царство його дому стоятиме вічно"
+   },
+   {
+    "ru": "Храм будет готов ещё при его жизни",
+    "en": "The Holy Temple will be finished in his lifetime",
+    "de": "Der Tempel wird noch zu seinen Lebzeiten fertig",
+    "uk": "Храм буде готовий ще за його життя"
+   },
+   {
+    "ru": "Его царство дойдёт до края земли",
+    "en": "His kingdom will reach the ends of the earth",
+    "de": "Sein Reich wird bis ans Ende der Erde reichen",
+    "uk": "Його царство дійде до краю землі"
+   },
+   {
+    "ru": "Он будет царствовать сто двадцать лет",
+    "en": "He will reign for a hundred and twenty years",
+    "de": "Er wird hundertzwanzig Jahre lang regieren",
+    "uk": "Він царюватиме сто двадцять років"
+   }
+  ],
+  "e": {
+   "ru": "Из дома Давида вышли цари Йеґуды, и Машиах тоже будет из дома Давида.",
+   "en": "The kings of Judah came from the house of David, and Moshiach will be from the house of David too.",
+   "de": "Aus dem Haus Davids kamen die Könige von Jehuda, und auch der Moschiach wird aus dem Haus Davids sein.",
+   "uk": "З дому Давида вийшли царі Єгуди, і Машиах теж буде з дому Давида."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Чьим сыном был хромой Мефивошет, которого Давид посадил за свой стол?",
+   "en": "Whose son was the lame Mephibosheth, who always ate at David’s table?",
+   "de": "Wessen Sohn war der lahme Mefiboschet, der immer an Davids Tisch aß?",
+   "uk": "Чиїм сином був кульгавий Мефівошет, якого Давид посадив за свій стіл?"
+  },
+  "o": [
+   {
+    "ru": "Йонатана",
+    "en": "Jonathan’s",
+    "de": "Jehonatans",
+    "uk": "Йонатана"
+   },
+   {
+    "ru": "Авшалома",
+    "en": "Absalom’s",
+    "de": "Awschaloms",
+    "uk": "Авшалома"
+   },
+   {
+    "ru": "Авнера",
+    "en": "Abner’s",
+    "de": "Awners",
+    "uk": "Авнера"
+   },
+   {
+    "ru": "Йоава",
+    "en": "Joab’s",
+    "de": "Joaws",
+    "uk": "Йоава"
+   }
+  ],
+  "e": {
+   "ru": "Он был внуком царя Шауля, и Давид вернул ему все поля деда.",
+   "en": "He was King Saul’s grandson, and David gave him back all his grandfather’s fields.",
+   "de": "Er war der Enkel von König Schaul, und David gab ihm alle Felder seines Großvaters zurück.",
+   "uk": "Він був онуком царя Шауля, і Давид повернув йому всі поля діда."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Почему Мефивошет, сын Йонатана, был хромым?",
+   "en": "Why was Mephibosheth, Jonathan’s son, lame?",
+   "de": "Warum war Mefiboschet, der Sohn Jehonatans, lahm?",
+   "uk": "Чому Мефівошет, син Йонатана, був кульгавим?"
+  },
+  "o": [
+   {
+    "ru": "Няня в спешке уронила его",
+    "en": "His nurse dropped him as she fled",
+    "de": "Seine Amme ließ ihn auf der Flucht fallen",
+    "uk": "Нянька з поспіху впустила його"
+   },
+   {
+    "ru": "Он был ранен стрелой в бою",
+    "en": "He was hit by an arrow in battle",
+    "de": "Ihn traf in der Schlacht ein Pfeil",
+    "uk": "Його поранило стрілою в бою"
+   },
+   {
+    "ru": "Он упал с царской колесницы",
+    "en": "He fell from the king’s chariot",
+    "de": "Er fiel vom Wagen des Königs",
+    "uk": "Він упав із царської колісниці"
+   },
+   {
+    "ru": "Он с самого рождения не ходил",
+    "en": "He could not walk from birth",
+    "de": "Er konnte von Geburt an nicht gehen",
+    "uk": "Він від самого народження не ходив"
+   }
+  ],
+  "e": {
+   "ru": "Ему было пять лет, когда погибли его отец и дед и няня бежала с ним.",
+   "en": "He was five years old when his father and grandfather were killed and his nurse ran away with him.",
+   "de": "Er war fünf Jahre alt, als sein Vater und sein Großvater fielen und die Amme mit ihm floh.",
+   "uk": "Йому було п’ять років, коли загинули його батько й дід і нянька бігла з ним."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Почему Давид разыскивал потомка Шауля, чтобы сделать ему добро?",
+   "en": "Why did David search for a descendant of Saul in order to do good for him?",
+   "de": "Warum suchte David einen Nachkommen Schauls, um ihm Gutes zu tun?",
+   "uk": "Чому Давид розшукував нащадка Шауля, щоб зробити йому добро?"
+  },
+  "o": [
+   {
+    "ru": "Ради своей клятвы Йонатану",
+    "en": "Because of his oath to Jonathan",
+    "de": "Wegen seines Schwurs an Jehonatan",
+    "uk": "Заради своєї клятви Йонатанові"
+   },
+   {
+    "ru": "Чтобы получить поля Шауля",
+    "en": "To get hold of Saul’s fields",
+    "de": "Um Schauls Felder zu bekommen",
+    "uk": "Щоб отримати поля Шауля"
+   },
+   {
+    "ru": "Ему нужен был новый военачальник",
+    "en": "He needed a new army commander",
+    "de": "Er brauchte einen neuen Heerführer",
+    "uk": "Йому потрібен був новий воєначальник"
+   },
+   {
+    "ru": "Этого потребовало колено Биньямина",
+    "en": "The tribe of Benjamin demanded it",
+    "de": "Der Stamm Binjamin verlangte es",
+    "uk": "Цього зажадало коліно Біньяміна"
+   }
+  ],
+  "e": {
+   "ru": "Другие цари избавлялись от семьи прежнего царя, а Давид помнил друга и свою клятву.",
+   "en": "Other kings got rid of the last king’s family, but David remembered his friend and his oath.",
+   "de": "Andere Könige beseitigten die Familie ihres Vorgängers. David aber dachte an seinen Freund und an seinen Schwur.",
+   "uk": "Інші царі позбувалися родини попереднього царя, а Давид пам’ятав друга і свою клятву."
+  }
+ }
+]

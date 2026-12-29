@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "На чём Всевышний «начертал» Цион, чтобы не забыть его, по словам Йешаяґу?",
+   "en": "On what did the Almighty “engrave” Zion, so as never to forget her, in Isaiah’s words?",
+   "de": "Worin hat der Allmächtige Zion nach Jeschajahus Worten „eingezeichnet“, um es nie zu vergessen?",
+   "uk": "На чому Всевишній «накреслив» Ціон, щоб не забути його, за словами Єшаягу?"
+  },
+  "o": [
+   {
+    "ru": "На ладонях",
+    "en": "On His palms",
+    "de": "In Seine Handflächen",
+    "uk": "На долонях"
+   },
+   {
+    "ru": "На скрижалях",
+    "en": "On stone tablets",
+    "de": "In steinerne Tafeln",
+    "uk": "На скрижалях"
+   },
+   {
+    "ru": "На небесах",
+    "en": "On the heavens",
+    "de": "In den Himmel",
+    "uk": "На небесах"
+   },
+   {
+    "ru": "На скале",
+    "en": "On a rock",
+    "de": "In einen Felsen",
+    "uk": "На скелі"
+   }
+  ],
+  "e": {
+   "ru": "Ладони всегда перед глазами: так показывают, что дорогое не забыто.",
+   "en": "Palms are always before your eyes: it is a way of saying that what is dear is never forgotten.",
+   "de": "Die Handflächen hat man immer vor Augen: Was einem teuer ist, wird nie vergessen.",
+   "uk": "Долоні завжди перед очима: так показують, що дороге не забуто."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Что сдвинется скорее, чем отступит милость Всевышнего, по словам Йешаяґу?",
+   "en": "What will move sooner than the Almighty’s kindness will leave, in Isaiah’s words?",
+   "de": "Was weicht nach Jeschajahus Worten eher als die Güte des Allmächtigen?",
+   "uk": "Що зрушить швидше, ніж відступить милість Всевишнього, за словами Єшаягу?"
+  },
+  "o": [
+   {
+    "ru": "Горы",
+    "en": "The mountains",
+    "de": "Die Berge",
+    "uk": "Гори"
+   },
+   {
+    "ru": "Звёзды",
+    "en": "The stars",
+    "de": "Die Sterne",
+    "uk": "Зірки"
+   },
+   {
+    "ru": "Моря",
+    "en": "The seas",
+    "de": "Die Meere",
+    "uk": "Моря"
+   },
+   {
+    "ru": "Пески",
+    "en": "The sands",
+    "de": "Der Sand",
+    "uk": "Піски"
+   }
+  ],
+  "e": {
+   "ru": "Горы — самое неподвижное, что мы знаем, а милость Всевышнего ещё надёжнее.",
+   "en": "Mountains are the stillest things we know, and the Almighty’s kindness is steadier still.",
+   "de": "Berge sind das Unbeweglichste, was wir kennen, und Seine Güte ist noch fester.",
+   "uk": "Гори — найнерухоміше, що ми знаємо, а милість Всевишнього ще надійніша."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "О чём, по словам мудрецов, Йешаяґу говорит: «Все жаждущие, идите к воде»?",
+   "en": "What, according to our Sages, does Isaiah mean by “Everyone who is thirsty, come to the water”?",
+   "de": "Wovon spricht Jeschajahu nach den Worten unserer Weisen: „Alle Durstigen, kommt zum Wasser“?",
+   "uk": "Про що, за словами мудреців, Єшаягу каже: «Усі спраглі, ідіть до води»?"
+  },
+  "o": [
+   {
+    "ru": "О Торе",
+    "en": "The Torah",
+    "de": "Von der Tora",
+    "uk": "Про Тору"
+   },
+   {
+    "ru": "О роднике в Йерушалаиме",
+    "en": "A spring in Jerusalem",
+    "de": "Von einer Quelle in Jeruschalajim",
+    "uk": "Про джерело в Єрушалаїмі"
+   },
+   {
+    "ru": "О дожде после засухи",
+    "en": "Rain after a drought",
+    "de": "Vom Regen nach der Dürre",
+    "uk": "Про дощ після посухи"
+   },
+   {
+    "ru": "О реке Ярден",
+    "en": "The Jordan River",
+    "de": "Vom Fluss Jarden",
+    "uk": "Про ріку Ярден"
+   }
+  ],
+  "e": {
+   "ru": "Она нужна всем, как вода, и покупают её не за серебро, а желанием.",
+   "en": "Everyone needs it, like water, and it is bought not with silver but with wanting it.",
+   "de": "Jeder braucht sie wie Wasser, und man bezahlt nicht mit Silber, sondern mit dem eigenen Wollen.",
+   "uk": "Вона потрібна всім, як вода, і купують її не за срібло, а бажанням."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "С кем рядом, по словам Йешаяґу, обитает Всевышний, «Высокий и Вознесённый»?",
+   "en": "With whom, in Isaiah’s words, does the Almighty, “the High and Exalted One,” live?",
+   "de": "Bei wem wohnt der Allmächtige, „der Hohe und Erhabene“, nach Jeschajahus Worten?",
+   "uk": "З ким поруч, за словами Єшаягу, перебуває Всевишній, «Високий і Піднесений»?"
+  },
+  "o": [
+   {
+    "ru": "С теми, кто сокрушён и смирен духом",
+    "en": "With those who are crushed and humble in spirit",
+    "de": "Bei denen, die niedergeschlagen und bescheiden sind",
+    "uk": "З тими, хто розбитий і смиренний духом"
+   },
+   {
+    "ru": "С теми, кто победил всех своих врагов",
+    "en": "With those who have beaten all their enemies",
+    "de": "Bei denen, die alle ihre Feinde besiegt haben",
+    "uk": "З тими, хто переміг усіх своїх ворогів"
+   },
+   {
+    "ru": "С теми, кто построил самые большие дома",
+    "en": "With those who have built the biggest houses",
+    "de": "Bei denen, die die größten Häuser gebaut haben",
+    "uk": "З тими, хто збудував найбільші доми"
+   },
+   {
+    "ru": "С теми, кто живёт на самых высоких горах",
+    "en": "With those who live on the highest mountains",
+    "de": "Bei denen, die auf den höchsten Bergen wohnen",
+    "uk": "З тими, хто живе на найвищих горах"
+   }
+  ],
+  "e": {
+   "ru": "«Чтобы оживлять сердце сокрушённых»: Он близок к тому, кому тяжело.",
+   "en": "“To give new life to the hearts of the crushed”: He is near to anyone who is having a hard time.",
+   "de": "„Um das Herz der Niedergeschlagenen zu beleben“: Er ist dem nahe, der es schwer hat.",
+   "uk": "«Щоб оживляти серце розбитих»: Він близький до того, кому важко."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Сколько суббот после Девятого ава читают гафтарот утешения из Йешаяґу?",
+   "en": "On how many Shabbats after the Ninth of Av are Isaiah’s haftarot of comfort read?",
+   "de": "An wie vielen Schabbatot nach dem 9. Aw liest man die Trost-Haftarot aus Jeschajahu?",
+   "uk": "Скільки субот після Дев’ятого ава читають гафтарот розради з Єшаягу?"
+  },
+  "o": [
+   {
+    "ru": "Семь",
+    "en": "Seven",
+    "de": "An sieben",
+    "uk": "Сім"
+   },
+   {
+    "ru": "Три",
+    "en": "Three",
+    "de": "An drei",
+    "uk": "Три"
+   },
+   {
+    "ru": "Десять",
+    "en": "Ten",
+    "de": "An zehn",
+    "uk": "Десять"
+   },
+   {
+    "ru": "Двенадцать",
+    "en": "Twelve",
+    "de": "An zwölf",
+    "uk": "Дванадцять"
+   }
+  ],
+  "e": {
+   "ru": "Семь ступеней ведут от скорби к радости, до самого Рош ґа-Шана.",
+   "en": "Seven steps lead from sorrow to joy, all the way to Rosh Hashanah.",
+   "de": "Sieben Stufen führen von der Trauer zur Freude, bis Rosch Haschana.",
+   "uk": "Сім сходинок ведуть від скорботи до радості, до самого Рош га-Шана."
+  }
+ }
+]

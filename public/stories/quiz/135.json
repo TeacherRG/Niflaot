@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Кто, по словам рабби Йеґуды в мидраше, сложил сто тридцать девятую главу Теґилим?",
+   "en": "Who, according to Rabbi Yehuda in the Midrash, composed chapter 139 of Tehillim?",
+   "de": "Wer dichtete laut Rabbi Jehuda im Midrasch Tehillim 139?",
+   "uk": "Хто, за словами рабі Єгуди в мідраші, склав сто тридцять дев’яту главу Тегілім?"
+  },
+  "o": [
+   {
+    "ru": "Адам",
+    "en": "Adam",
+    "de": "Adam",
+    "uk": "Адам"
+   },
+   {
+    "ru": "Ноах",
+    "en": "Noach",
+    "de": "Noach",
+    "uk": "Ноах"
+   },
+   {
+    "ru": "Моше",
+    "en": "Moshe",
+    "de": "Mosche",
+    "uk": "Моше"
+   },
+   {
+    "ru": "Шломо",
+    "en": "Solomon",
+    "de": "Schlomo",
+    "uk": "Шломо"
+   }
+  ],
+  "e": {
+   "ru": "Адам первым на свете попробовал спрятаться от Всевышнего, между деревьями сада.",
+   "en": "Adam was the first in the world to try to hide from the Almighty, among the trees of the garden.",
+   "de": "Adam versuchte als Erster, sich vor dem Allmächtigen zu verstecken, zwischen den Bäumen des Gartens.",
+   "uk": "Адам перший на світі спробував сховатися від Всевишнього, між деревами саду."
+  }
+ },
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "Почему в Теґилим говорится о «крыльях зари», как объясняет Раши?",
+   "en": "Why does Tehillim speak of “the wings of dawn,” as Rashi explains?",
+   "de": "Warum ist in den Tehillim von „Flügeln der Morgenröte“ die Rede, wie Raschi erklärt?",
+   "uk": "Чому в Тегілім ідеться про «крила зорі», як пояснює Раші?"
+  },
+  "o": [
+   {
+    "ru": "Рассвет в один миг пробегает весь мир",
+    "en": "The dawn crosses the whole world in an instant",
+    "de": "Das Morgenlicht läuft in einem Augenblick um die Welt",
+    "uk": "Світанок за одну мить пробігає весь світ"
+   },
+   {
+    "ru": "На рассвете просыпаются и поют птицы",
+    "en": "At dawn the birds wake up and sing",
+    "de": "In der Morgenröte erwachen die Vögel und singen",
+    "uk": "На світанку прокидаються і співають птахи"
+   },
+   {
+    "ru": "Облака утром похожи на перья орла",
+    "en": "In the morning the clouds look like eagle feathers",
+    "de": "Am Morgen sehen die Wolken wie Adlerfedern aus",
+    "uk": "Хмари вранці схожі на пір’я орла"
+   },
+   {
+    "ru": "Утренний ветер поднимает волны моря",
+    "en": "The morning wind raises the waves of the sea",
+    "de": "Der Morgenwind lässt die Wellen des Meeres steigen",
+    "uk": "Ранковий вітер здіймає хвилі моря"
+   }
+  ],
+  "e": {
+   "ru": "Но даже с такими крыльями не улетишь туда, где нет Всевышнего.",
+   "en": "But even with such wings you cannot fly to a place where the Almighty is not.",
+   "de": "Doch selbst mit solchen Flügeln kommt man an keinen Ort, an dem der Allmächtige nicht ist.",
+   "uk": "Але навіть із такими крилами не полетиш туди, де немає Всевишнього."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Сколько лет, по рассказу мудрецов, рабби Шимон бар Йохай с сыном прятались в пещере?",
+   "en": "How many years, our Sages tell, did Rabbi Shimon bar Yochai and his son hide in the cave?",
+   "de": "Wie viele Jahre versteckte sich Rabbi Schimon bar Jochai laut unseren Weisen mit seinem Sohn in der Höhle?",
+   "uk": "Скільки років, за розповіддю мудреців, рабі Шимон бар Йохай із сином ховалися в печері?"
+  },
+  "o": [
+   {
+    "ru": "Тринадцать лет",
+    "en": "Thirteen years",
+    "de": "Dreizehn Jahre",
+    "uk": "Тринадцять років"
+   },
+   {
+    "ru": "Три года",
+    "en": "Three years",
+    "de": "Drei Jahre",
+    "uk": "Три роки"
+   },
+   {
+    "ru": "Семь лет",
+    "en": "Seven years",
+    "de": "Sieben Jahre",
+    "uk": "Сім років"
+   },
+   {
+    "ru": "Сорок лет",
+    "en": "Forty years",
+    "de": "Vierzig Jahre",
+    "uk": "Сорок років"
+   }
+  ],
+  "e": {
+   "ru": "Чудом для них выросло рожковое дерево и забил родник, а они учили Тору.",
+   "en": "By a miracle a carob tree grew for them and a spring flowed, and they studied Torah.",
+   "de": "Durch ein Wunder wuchs ihnen ein Johannisbrotbaum, eine Quelle sprudelte, und sie lernten Tora.",
+   "uk": "Дивом для них виросло ріжкове дерево й забило джерело, а вони вчили Тору."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Что понял рабби Шимон бар Йохай, когда, по мидрашу, увидел, как судят птиц?",
+   "en": "What did Rabbi Shimon bar Yochai understand when, as the Midrash tells, he saw birds being judged?",
+   "de": "Was verstand Rabbi Schimon bar Jochai laut dem Midrasch, als er sah, wie Vögel gerichtet wurden?",
+   "uk": "Що зрозумів рабі Шимон бар Йохай, коли, за мідрашем, побачив, як судять птахів?"
+  },
+  "o": [
+   {
+    "ru": "Без воли Небес не поймают и птицу",
+    "en": "Not even a bird is caught unless Heaven wills it",
+    "de": "Ohne den Willen des Himmels wird nicht einmal ein Vogel gefangen",
+    "uk": "Без волі Небес не впіймають і птаха"
+   },
+   {
+    "ru": "Римляне ушли из Земли Израиля навсегда",
+    "en": "The Romans had left the Land of Israel forever",
+    "de": "Die Römer hatten das Land Israel für immer verlassen",
+    "uk": "Римляни пішли із Землі Ізраїлю назавжди"
+   },
+   {
+    "ru": "Ему с сыном надо искать другую пещеру",
+    "en": "He and his son had to look for another cave",
+    "de": "Er und sein Sohn mussten eine andere Höhle suchen",
+    "uk": "Йому із сином треба шукати іншу печеру"
+   },
+   {
+    "ru": "Близится зима, и птицы улетают на юг",
+    "en": "Winter was near, and the birds were flying south",
+    "de": "Der Winter war nah, und die Vögel zogen nach Süden",
+    "uk": "Наближається зима, і птахи летять на південь"
+   }
+  ],
+  "e": {
+   "ru": "Эта мысль придала ему смелости, и он вышел из пещеры.",
+   "en": "This thought gave him courage, and he came out of the cave.",
+   "de": "Dieser Gedanke gab ihm Mut, und er kam aus der Höhle heraus.",
+   "uk": "Ця думка додала йому сміливості, і він вийшов із печери."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Кто стережёт зрачок глаза, как объясняет Раши слова «храни меня, как зрачок глаза»?",
+   "en": "What guards the pupil of the eye, as Rashi explains “Guard me like the pupil of an eye”?",
+   "de": "Was bewacht die Pupille, wie Raschi die Worte „Behüte mich wie den Augapfel“ erklärt?",
+   "uk": "Хто стереже зіницю ока, як пояснює Раші слова «бережи мене, як зіницю ока»?"
+  },
+  "o": [
+   {
+    "ru": "Ресницы",
+    "en": "The eyelashes",
+    "de": "Die Wimpern",
+    "uk": "Вії"
+   },
+   {
+    "ru": "Слёзы",
+    "en": "Tears",
+    "de": "Die Tränen",
+    "uk": "Сльози"
+   },
+   {
+    "ru": "Брови",
+    "en": "The eyebrows",
+    "de": "Die Augenbrauen",
+    "uk": "Брови"
+   },
+   {
+    "ru": "Ладони",
+    "en": "The palms of the hands",
+    "de": "Die Handflächen",
+    "uk": "Долоні"
+   }
+  ],
+  "e": {
+   "ru": "Они закрывают глаз раньше, чем человек успеет подумать.",
+   "en": "They cover the eye before a person has time to think.",
+   "de": "Sie decken das Auge, bevor der Mensch auch nur denken kann.",
+   "uk": "Вони заплющують око раніше, ніж людина встигне подумати."
+  }
+ }
+]

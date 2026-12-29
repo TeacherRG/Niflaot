@@ -1,0 +1,38 @@
+{
+ "day": 8,
+ "idea": "Zuerst das Wesen, dann ein einziger Wille, dann der Plan, in dem man die Einzelheiten unterscheiden kann.",
+ "mashal": {
+  "he": "כי אחד מורה על התאחדות של פרטים",
+  "tr": "„Denn das Wort ‚Echad‘ (eins) zeigt, dass sich Einzelheiten vereinen“",
+  "text": "Das Kapitel unterscheidet Worte. „Echad“, eins: Einzelheiten vereinen sich. Im Wort selbst sind Chet und Dalet die vielen Seiten, und das Alef vereint sie. „Jachid“, einzig, ist höher: Dort gibt es gar keine Teile. Und tiefer als beide ist „Kadmon“: Alles, was einmal wirklich werden soll, ist schon als Möglichkeit bemessen.",
+  "part": 4
+ },
+ "pairs": [
+  {
+   "m": "„Jachid“ — einzig: Es gibt gar keine Teile",
+   "n": "„Er“ — das Wesen des Lichts: „Er will Güte“, in Seinem Wesen"
+  },
+  {
+   "m": "„Echad“ — eins: Teile gibt es, aber vereint",
+   "n": "„Name“ — der Wille „Ich werde König sein“"
+  },
+  {
+   "m": "„Kadmon“ — uranfänglich: Alles ist als Möglichkeit bemessen",
+   "n": "„Namen“ — die zehn Sefirot, die in ihrem Ursprung verborgen sind"
+  }
+ ],
+ "break": {
+  "kind": "said",
+  "right": "Von der Stufe „Er“ kann man nicht einmal „eins“ sagen: „Eins“ heißt, dass sich Einzelheiten vereinen, und dort gibt es gar keine Teile.",
+  "wrong": [
+   "„Einzig“ und „eins“ sind zwei Namen für dieselbe Stufe.",
+   "Auf der Stufe „Er will Güte“ sind schon alle Teile der künftigen Welten da — nur vereint."
+  ],
+  "why": "„Er will Güte“ ist im Wesen, und das Wesen ist vollkommen einfach: Man kann nicht sagen, dass es dort vieles gibt, nicht einmal vereint. Das Gleichnis aus dem Beruf zeigt nur die Reihenfolge der drei Stufen. Vom Wesen selbst sagt es nichts.",
+  "he": "שאין שייך לומר עליו התואר אחד כי אם יחיד",
+  "tr": "„Man kann es nicht ‚eins‘ nennen, sondern nur ‚einzig‘“",
+  "part": 3
+ },
+ "life": "„Es ist die Natur des Guten, Gutes zu tun“, heißt es im Kapitel. Tu heute etwas Gutes, nicht nach Plan und nicht, „weil man muss“, sondern einfach, weil du es kannst.",
+ "pro": {}
+}

@@ -1,0 +1,246 @@
+{
+ "neviim": [
+  {
+   "ref": "judges 5:28",
+   "q": {
+    "ru": "Кто выглядывал в окно и ждал колесницу Сисры?",
+    "en": "Who peered through the window, waiting for Sisera’s chariot?",
+    "de": "Wer schaute durch das Fenster hinaus und wartete auf Sisras Wagen?"
+   },
+   "o": [
+    {
+     "ru": "Его мать",
+     "en": "His mother",
+     "de": "Seine Mutter"
+    },
+    {
+     "ru": "Его жена",
+     "en": "His wife",
+     "de": "Seine Frau"
+    },
+    {
+     "ru": "Его сестра",
+     "en": "His sister",
+     "de": "Seine Schwester"
+    },
+    {
+     "ru": "Его дочь",
+     "en": "His daughter",
+     "de": "Seine Tochter"
+    }
+   ]
+  },
+  {
+   "ref": "judges 5:31",
+   "q": {
+    "ru": "Сколько лет покоилась земля?",
+    "en": "For how many years was the land tranquil?",
+    "de": "Wie viele Jahre hatte das Land Ruhe?"
+   },
+   "o": [
+    {
+     "ru": "Сорок",
+     "en": "Forty",
+     "de": "Vierzig"
+    },
+    {
+     "ru": "Семь",
+     "en": "Seven",
+     "de": "Sieben"
+    },
+    {
+     "ru": "Двадцать",
+     "en": "Twenty",
+     "de": "Zwanzig"
+    },
+    {
+     "ru": "Восемьдесят",
+     "en": "Eighty",
+     "de": "Achtzig"
+    }
+   ]
+  },
+  {
+   "ref": "judges 6:1",
+   "q": {
+    "ru": "В чью руку Г-сподь отдал Израиль на семь лет?",
+    "en": "Into whose hands did the L-rd deliver Israel for seven years?",
+    "de": "In wessen Hand gab der Ewige Israel sieben Jahre lang?"
+   },
+   "o": [
+    {
+     "ru": "В руку Мидьяна",
+     "en": "The Midianites",
+     "de": "In die Hand Midjans"
+    },
+    {
+     "ru": "В руку Моава",
+     "en": "Moab",
+     "de": "In die Hand Moaws"
+    },
+    {
+     "ru": "В руку Амона",
+     "en": "Ammon",
+     "de": "In die Hand Ammons"
+    },
+    {
+     "ru": "В руку Цидона",
+     "en": "Sidon",
+     "de": "In die Hand Zidons"
+    }
+   ]
+  },
+  {
+   "ref": "judges 6:4",
+   "q": {
+    "ru": "До какого города враги губили урожай земли?",
+    "en": "As far as which town did the enemy destroy the produce of the land?",
+    "de": "Bis zu welcher Stadt vernichteten die Feinde den Ertrag des Landes?"
+   },
+   "o": [
+    {
+     "ru": "До Азы",
+     "en": "Azzah",
+     "de": "Bis nach Asa"
+    },
+    {
+     "ru": "До Йерихо",
+     "en": "Jericho",
+     "de": "Bis nach Jericho"
+    },
+    {
+     "ru": "До Хеврона",
+     "en": "Hebron",
+     "de": "Bis nach Chewron"
+    },
+    {
+     "ru": "До Цидона",
+     "en": "Sidon",
+     "de": "Bis nach Zidon"
+    }
+   ]
+  }
+ ],
+ "ketuvim": [
+  {
+   "ref": "psalms 45:11",
+   "q": {
+    "ru": "Что «дочери» сказано забыть?",
+    "en": "What is the “lass” told to forget?",
+    "de": "Was soll die „Tochter“ vergessen?"
+   },
+   "o": [
+    {
+     "ru": "Свой народ и дом своего отца",
+     "en": "Her people and her father’s house",
+     "de": "Ihr Volk und das Haus ihres Vaters"
+    },
+    {
+     "ru": "Своё имя и свой язык",
+     "en": "Her name and her language",
+     "de": "Ihren Namen und ihre Sprache"
+    },
+    {
+     "ru": "Свои песни и свои праздники",
+     "en": "Her songs and her festivals",
+     "de": "Ihre Lieder und ihre Feste"
+    },
+    {
+     "ru": "Свои сады и свои поля",
+     "en": "Her gardens and her fields",
+     "de": "Ihre Gärten und ihre Felder"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 45:13",
+   "q": {
+    "ru": "Дочь какого города названа в стихе?",
+    "en": "Of which city is the “lass” in this verse?",
+    "de": "Die Tochter welcher Stadt wird im Vers genannt?"
+   },
+   "o": [
+    {
+     "ru": "Цора",
+     "en": "Tyre",
+     "de": "Zor"
+    },
+    {
+     "ru": "Цидона",
+     "en": "Sidon",
+     "de": "Zidon"
+    },
+    {
+     "ru": "Азы",
+     "en": "Azzah",
+     "de": "Asa"
+    },
+    {
+     "ru": "Йерихо",
+     "en": "Jericho",
+     "de": "Jericho"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 45:14",
+   "q": {
+    "ru": "Из чего одежда дочери царя?",
+    "en": "With what is the royal princess’s dress embroidered?",
+    "de": "Woraus ist das Gewand der Königstochter?"
+   },
+   "o": [
+    {
+     "ru": "Из золотых оправ",
+     "en": "Golden mountings",
+     "de": "Aus Goldfassungen"
+    },
+    {
+     "ru": "Из серебряных нитей",
+     "en": "Silver threads",
+     "de": "Aus Silberfäden"
+    },
+    {
+     "ru": "Из морского жемчуга",
+     "en": "Pearls from the sea",
+     "de": "Aus Perlen vom Meer"
+    },
+    {
+     "ru": "Из голубой шерсти",
+     "en": "Blue wool",
+     "de": "Aus blauer Wolle"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 45:17",
+   "q": {
+    "ru": "Кем станут сыновья по всей земле?",
+    "en": "What will the sons be appointed throughout the land?",
+    "de": "Wozu werden die Söhne im ganzen Land eingesetzt?"
+   },
+   "o": [
+    {
+     "ru": "Князьями",
+     "en": "Princes",
+     "de": "Zu Fürsten"
+    },
+    {
+     "ru": "Пастухами",
+     "en": "Shepherds",
+     "de": "Zu Hirten"
+    },
+    {
+     "ru": "Певцами",
+     "en": "Singers",
+     "de": "Zu Sängern"
+    },
+    {
+     "ru": "Стражами ворот",
+     "en": "Gatekeepers",
+     "de": "Zu Torwächtern"
+    }
+   ]
+  }
+ ]
+}

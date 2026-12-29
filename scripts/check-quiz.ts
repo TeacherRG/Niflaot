@@ -6,10 +6,17 @@
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { QUESTION_MS, hostToday, opened, answer, cleanName, hostCommand, join, newRoom, pickQuestions, tick, validDeck, view, type QuizDeck } from '../src/core/quizGame';
-import { buildDecks, deckProblems, QUIZ_LANGS, type DayQuiz } from '../src/core/quizDecks';
+import { storyData } from './story-data';
+import { ALONE, buildDecks, deckProblems, QUIZ_LANGS, type DayQuiz } from '../src/core/quizDecks';
+import { LESSON_GROUPS } from '../src/lessons';
+import { allPassages } from '../src/core/hemshech';
+import { gematria } from '../src/core/gematria';
+import { styleErrors } from './style-rules';
+import { UK_NO } from './uk-rules';
 import ru from '../src/i18n/locales/ru';
 import en from '../src/i18n/locales/en';
 import de from '../src/i18n/locales/de';
+import uk from '../src/i18n/locales/uk';
 
 const errors: string[] = [];
 const err = (s: string) => errors.push(s);
@@ -66,7 +73,7 @@ if (hostToday('2026-10-25', at) !== '2026-10-19' || hostToday('x', at) !== '2026
 /* ───── the decks of the site ───── */
 const dir = 'src/tanakh/quiz';
 const tanakh = Object.fromEntries(readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => [f.slice(0, -5), JSON.parse(readFileSync(`${dir}/${f}`, 'utf8')) as DayQuiz]));
-const { index, decks } = buildDecks(tanakh, { ru, en, de });
+const { index, decks } = buildDecks(tanakh, { ru, en, de, uk: { ...ru, ...uk } }, storyData());
 for (const p of deckProblems(decks)) err(`quiz deck ${p}: the server would refuse it`);
 for (const info of index) {
   const per = QUIZ_LANGS.map((l) => decks[l].find((d) => d.id === info.id)!);
@@ -79,8 +86,37 @@ for (const info of index) {
 }
 if (!index.some((d) => d.kind === 'torah')) err('quiz: no Torah deck');
 
+/* ───── a question of a game stands alone (src/quiz/alone.json) ───── */
+const lessonOf = new Map(LESSON_GROUPS.flatMap((g) => [...g.lessons, ...g.rebbe]).map((l) => [l.slug, l]));
+const passages = new Map(allPassages().map(({ p }) => [p.id, p.questions.length]));
+for (const [group, items] of Object.entries(ALONE))
+  for (const [key, x] of Object.entries(items)) {
+    const where = `alone.json ${group} ${key}`;
+    const [a, b] = key.split('.');
+    const step = lessonOf.get(group)?.riddles[+a]?.steps[+b];
+    const day = tanakh[group]?.[key[0] === 'n' ? 'neviim' : 'ketuvim']?.[+key.slice(1)];
+    if (!(group === 'hs' ? +b < (passages.get(a) ?? 0) : step?.t === 'ch' || day)) err(`${where}: no such question`);
+    const texts = x.q ?? x.lead;
+    if (!texts || (x.q && x.lead) || Object.keys(x).length !== 1) { err(`${where}: «lead» or «q»`); continue; }
+    for (const l of QUIZ_LANGS) {
+      const s = texts[l];
+      if (!s || /\?[»”“]?$/.test(s) === !!x.lead) { err(`${where} ${l}: ${s ? 'the question mark' : 'no text'}`); continue; }
+      const bad = l === 'uk' ? UK_NO.filter(([re]) => re.test(s)).map(([, w]) => w) : l === 'ru' ? (/Бог|Господ|псал|[A-Za-z]/i.test(s) ? ['the Name / style'] : []) : styleErrors(l, s);
+      for (const w of bad) err(`${where} ${l}: ${w} — «${s}»`);
+      // «Гематрия: וארא (…) = 208.» — the sum of the letters
+      const g = /^(?:Гематрия|Gematria|Гематрія): ([\u05d0-\u05ea ]+?) \(.*?\) = (\d+)/.exec(s);
+      if (g && gematria(g[1]) !== +g[2]) err(`${where} ${l}: ${g[1]} = ${gematria(g[1])}, not ${g[2]}`);
+      if ((s.match(/\d+/g) ?? []).join() !== (texts.ru.match(/\d+/g) ?? []).join()) err(`${where} ${l}: numbers differ from the Russian`);
+    }
+  }
+// «этому числу», «та же гематрия», «этот стих» — the number / the place must be in the question itself
+for (const d of decks.ru)
+  if (d.id.startsWith('torah-'))
+    for (const q of d.questions)
+      if (/(равн|это) \S*\s?числ|этому числу|то же число|т(а|ой|у) же гематри/i.test(q.q) && !/\d/.test(q.q)) err(`quiz deck ${d.id}: «${q.q}» — the number is not in the question: add «lead» to src/quiz/alone.json`);
+
 if (errors.length) {
   console.error(errors.map((e) => '✗ ' + e).join('\n'));
   process.exit(1);
 }
-console.log(`✓ Викторина вместе: правила комнаты, ${index.length} колод (${index.map((d) => d.n).reduce((a, b) => a + b, 0)} вопросов) — на ru/en/de, сервер их примет`);
+console.log(`✓ Викторина вместе: правила комнаты, ${index.length} колод (${index.map((d) => d.n).reduce((a, b) => a + b, 0)} вопросов) — на ru/en/de/uk, сервер их примет`);

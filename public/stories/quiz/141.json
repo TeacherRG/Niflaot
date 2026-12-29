@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Где, по рассказу Талмуда, рабби Йеґошуа бен Леви нашёл Машиаха?",
+   "en": "Where, as the Talmud tells, did Rabbi Yehoshua ben Levi find Moshiach?",
+   "de": "Wo fand Rabbi Jehoschua ben Levi, wie der Talmud erzählt, den Moschiach?",
+   "uk": "Де, за розповіддю Талмуду, рабі Єгошуа бен Леві знайшов Машиаха?"
+  },
+  "o": [
+   {
+    "ru": "У ворот Рима, среди бедных и больных",
+    "en": "At the gates of Rome, among the poor and the sick",
+    "de": "Vor den Toren Roms, zwischen Armen und Kranken",
+    "uk": "Біля брами Рима, серед бідних і хворих"
+   },
+   {
+    "ru": "В царском дворце, среди князей и вельмож",
+    "en": "In a royal palace, among princes and nobles",
+    "de": "In einem Königspalast, zwischen Fürsten und Edlen",
+    "uk": "У царському палаці, серед князів і вельмож"
+   },
+   {
+    "ru": "На горе Кармель, среди учеников пророков",
+    "en": "On Mount Carmel, among the pupils of the prophets",
+    "de": "Auf dem Berg Karmel, zwischen den Schülern der Propheten",
+    "uk": "На горі Кармель, серед учнів пророків"
+   },
+   {
+    "ru": "На берегу Ярдена, среди пастухов",
+    "en": "On the bank of the Jordan, among shepherds",
+    "de": "Am Ufer des Jarden, zwischen Hirten",
+    "uk": "На березі Ярдену, серед пастухів"
+   }
+  ],
+  "e": {
+   "ru": "Там он снимал и завязывал повязки по одной, чтобы не задержаться, если его позовут.",
+   "en": "There he took off and tied his bandages one at a time, so as not to be delayed if he was called.",
+   "de": "Dort wechselte er seine Verbände einzeln, um sich nicht zu verspäten, wenn man ihn ruft.",
+   "uk": "Там він знімав і зав’язував пов’язки по одній, щоб не забаритися, якщо його покличуть."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Как пророк Элияґу объяснил рабби Йеґошуа бен Леви ответ Машиаха «Сегодня»?",
+   "en": "How did the prophet Elijah explain Moshiach’s answer “Today” to Rabbi Yehoshua ben Levi?",
+   "de": "Wie erklärte der Prophet Elijahu Rabbi Jehoschua ben Levi die Antwort des Moschiach: „Heute“?",
+   "uk": "Як пророк Еліягу пояснив рабі Єгошуа бен Леві відповідь Машиаха «Сьогодні»?"
+  },
+  "o": [
+   {
+    "ru": "Сегодня — если послушаетесь голоса Всевышнего",
+    "en": "Today — if you listen to the voice of the Almighty",
+    "de": "Heute – wenn ihr auf die Stimme des Allmächtigen hört",
+    "uk": "Сьогодні — якщо послухаєтеся голосу Всевишнього"
+   },
+   {
+    "ru": "Сегодня — это тысяча лет в глазах Всевышнего",
+    "en": "Today — meaning a thousand years in the eyes of the Almighty",
+    "de": "Heute – das sind tausend Jahre in den Augen des Allmächtigen",
+    "uk": "Сьогодні — це тисяча років в очах Всевишнього"
+   },
+   {
+    "ru": "Сегодня — но только в самом городе Риме",
+    "en": "Today — but only in the city of Rome itself",
+    "de": "Heute – aber nur in der Stadt Rom selbst",
+    "uk": "Сьогодні — але тільки в самому місті Римі"
+   },
+   {
+    "ru": "Сегодня — в тот же день через семь лет",
+    "en": "Today — on the same day seven years from now",
+    "de": "Heute – am selben Tag in sieben Jahren",
+    "uk": "Сьогодні — того самого дня через сім років"
+   }
+  ],
+  "e": {
+   "ru": "Это стих из главы Теґилим 95, с которой в пятницу вечером начинают встречать Шабат.",
+   "en": "It is a verse from Tehillim 95, with which we begin to welcome Shabbat on Friday night.",
+   "de": "Es ist ein Vers aus Tehillim 95, mit dem man am Freitagabend den Schabbat zu empfangen beginnt.",
+   "uk": "Це вірш із глави Тегілім 95, з якої в п’ятницю ввечері починають зустрічати Шабат."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Чем, как говорит глава Теґилим 33, были созданы небеса?",
+   "en": "By what, as Tehillim 33 says, were the heavens made?",
+   "de": "Wodurch wurden, wie Tehillim 33 sagt, die Himmel erschaffen?",
+   "uk": "Чим, як каже глава Тегілім 33, були створені небеса?"
+  },
+  "o": [
+   {
+    "ru": "Словом Г-спода",
+    "en": "By the word of the L-rd",
+    "de": "Durch das Wort des Ewigen",
+    "uk": "Словом Г-спода"
+   },
+   {
+    "ru": "Светом первого дня",
+    "en": "By the light of the first day",
+    "de": "Durch das Licht des ersten Tages",
+    "uk": "Світлом першого дня"
+   },
+   {
+    "ru": "Песней ангелов",
+    "en": "By the song of the angels",
+    "de": "Durch das Lied der Engel",
+    "uk": "Піснею ангелів"
+   },
+   {
+    "ru": "Водами великого моря",
+    "en": "By the waters of the great sea",
+    "de": "Durch die Wasser des großen Meeres",
+    "uk": "Водами великого моря"
+   }
+  ],
+  "e": {
+   "ru": "«Он сказал — и стало; Он повелел — и устояло».",
+   "en": "“He spoke, and it came to be; He commanded, and it stood firm.”",
+   "de": "„Er sprach, und es wurde; Er gebot, und es stand da.“",
+   "uk": "«Він сказав — і сталося; Він повелів — і встояло»."
+  }
+ },
+ {
+  "p": 5,
+  "h": 1,
+  "q": {
+   "ru": "Почему в рассказе рабби Александри двое врагов на дороге стали друзьями?",
+   "en": "Why, in Rabbi Alexandri’s story, did two enemies on the road become friends?",
+   "de": "Warum wurden in der Geschichte von Rabbi Alexandri zwei Feinde auf der Straße zu Freunden?",
+   "uk": "Чому в розповіді рабі Александрі двоє ворогів на дорозі стали друзями?"
+  },
+  "o": [
+   {
+    "ru": "Один помог другому с упавшим ослом",
+    "en": "One helped the other with his fallen donkey",
+    "de": "Einer half dem anderen mit dem zusammengebrochenen Esel",
+    "uk": "Один допоміг другому з віслюком, який упав"
+   },
+   {
+    "ru": "Один вернул другому потерянный кошелёк",
+    "en": "One returned a lost purse to the other",
+    "de": "Einer gab dem anderen einen verlorenen Geldbeutel zurück",
+    "uk": "Один повернув другому загублений гаманець"
+   },
+   {
+    "ru": "Они вместе прогнали разбойников",
+    "en": "Together they chased away robbers",
+    "de": "Sie verjagten zusammen Räuber",
+    "uk": "Вони разом прогнали розбійників"
+   },
+   {
+    "ru": "Их помирил судья в ближайшем городе",
+    "en": "A judge in the nearest town made peace between them",
+    "de": "Ein Richter in der nächsten Stadt versöhnte sie",
+    "uk": "Їх помирив суддя в найближчому місті"
+   }
+  ],
+  "e": {
+   "ru": "Он послушался Торы: увидел осла твоего врага под ношей — помоги.",
+   "en": "He listened to the Torah: if you see your enemy’s donkey lying under its load, help.",
+   "de": "Er hörte auf die Tora: Siehst du den Esel deines Feindes unter seiner Last liegen, dann hilf.",
+   "uk": "Він послухався Тори: побачив віслюка твого ворога під ношею — допоможи."
+  }
+ },
+ {
+  "p": 6,
+  "q": {
+   "ru": "Что значит, как объясняет Раши, что реки «рукоплещут»?",
+   "en": "What does it mean, as Rashi explains, that the rivers “clap their hands”?",
+   "de": "Was bedeutet es, wie Raschi erklärt, dass die Flüsse „in die Hände klatschen“?",
+   "uk": "Що означає, як пояснює Раші, що річки «плещуть у долоні»?"
+  },
+  "o": [
+   {
+    "ru": "Большую радость",
+    "en": "Great joy",
+    "de": "Große Freude",
+    "uk": "Велику радість"
+   },
+   {
+    "ru": "Сильную бурю",
+    "en": "A fierce storm",
+    "de": "Einen heftigen Sturm",
+    "uk": "Сильну бурю"
+   },
+   {
+    "ru": "Таяние снега в горах",
+    "en": "Snow melting in the mountains",
+    "de": "Dass in den Bergen der Schnee schmilzt",
+    "uk": "Танення снігу в горах"
+   },
+   {
+    "ru": "Страх перед войной",
+    "en": "Fear of war",
+    "de": "Angst vor dem Krieg",
+    "uk": "Страх перед війною"
+   }
+  ],
+  "e": {
+   "ru": "Пророки говорят так, чтобы нашему уху было понятно: рук у рек, конечно, нет.",
+   "en": "The prophets speak so that our ears can understand: of course, rivers have no hands.",
+   "de": "Die Propheten sprechen so, dass unser Ohr es versteht: Hände haben Flüsse natürlich nicht.",
+   "uk": "Пророки говорять так, щоб нашому вуху було зрозуміло: рук у річок, звісно, немає."
+  }
+ }
+]

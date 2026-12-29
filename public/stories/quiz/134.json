@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Что случилось, по рассказу мудрецов, когда Шломо хотел внести Ковчег в Святая святых?",
+   "en": "What happened, our Sages tell, when Solomon wanted to bring the Ark into the Holy of Holies?",
+   "de": "Was geschah laut unseren Weisen, als Schlomo die Lade ins Allerheiligste bringen wollte?",
+   "uk": "Що сталося, за розповіддю мудреців, коли Шломо хотів внести Ковчег до Святої Святих?"
+  },
+  "o": [
+   {
+    "ru": "Ворота сомкнулись и не открывались",
+    "en": "The gates locked together and would not open",
+    "de": "Die Tore pressten sich zusammen und gingen nicht auf",
+    "uk": "Брама зімкнулася й не відчинялася"
+   },
+   {
+    "ru": "Ковчег стал таким тяжёлым, что его не подняли",
+    "en": "The Ark became too heavy to lift",
+    "de": "Die Lade wurde so schwer, dass keiner sie heben konnte",
+    "uk": "Ковчег став такий важкий, що його не підняли"
+   },
+   {
+    "ru": "Погасли все светильники Меноры",
+    "en": "All the lamps of the Menorah went out",
+    "de": "Alle Lichter der Menora gingen aus",
+    "uk": "Погасли всі світильники Менори"
+   },
+   {
+    "ru": "Начался дождь, и народ разошёлся по домам",
+    "en": "It began to rain, and the people went home",
+    "de": "Es begann zu regnen, und das Volk ging nach Hause",
+    "uk": "Почався дощ, і народ розійшовся по домівках"
+   }
+  ],
+  "e": {
+   "ru": "Двадцать четыре раза молился Шломо, прежде чем нашёл верные слова.",
+   "en": "Solomon prayed twenty-four times before he found the right words.",
+   "de": "Vierundzwanzigmal betete Schlomo, bevor er die richtigen Worte fand.",
+   "uk": "Двадцять чотири рази молився Шломо, перш ніж знайшов потрібні слова."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Сколько правил для жизни собрал царь Давид в пятнадцатой главе Теґилим, по счёту рабби Симлая?",
+   "en": "How many rules for life did King David gather in Tehillim 15, as Rabbi Simlai counted?",
+   "de": "Wie viele Lebensregeln fasste König David laut Rabbi Simlai in Tehillim 15 zusammen?",
+   "uk": "Скільки правил для життя зібрав цар Давид у п’ятнадцятій главі Тегілім, за підрахунком рабі Сімлая?"
+  },
+  "o": [
+   {
+    "ru": "Одиннадцать",
+    "en": "Eleven",
+    "de": "Elf",
+    "uk": "Одинадцять"
+   },
+   {
+    "ru": "Семь",
+    "en": "Seven",
+    "de": "Sieben",
+    "uk": "Сім"
+   },
+   {
+    "ru": "Десять",
+    "en": "Ten",
+    "de": "Zehn",
+    "uk": "Десять"
+   },
+   {
+    "ru": "Сорок",
+    "en": "Forty",
+    "de": "Vierzig",
+    "uk": "Сорок"
+   }
+  ],
+  "e": {
+   "ru": "В этих одиннадцати правилах он собрал шестьсот тринадцать заповедей Торы.",
+   "en": "In these eleven rules he gathered the six hundred and thirteen mitzvot of the Torah.",
+   "de": "In diesen elf Regeln fasste er die sechshundertdreizehn Gebote der Tora zusammen.",
+   "uk": "У цих одинадцяти правилах він зібрав шістсот тринадцять заповідей Тори."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Почему рав Сафра отказался от большей цены, которую предложил покупатель?",
+   "en": "Why did Rav Safra turn down the higher price the buyer offered him?",
+   "de": "Warum lehnte Raw Safra den höheren Preis ab, den der Käufer ihm bot?",
+   "uk": "Чому рав Сафра відмовився від вищої ціни, яку запропонував покупець?"
+  },
+  "o": [
+   {
+    "ru": "В сердце он уже согласился на первую цену",
+    "en": "In his heart he had already agreed to the first price",
+    "de": "In seinem Herzen hatte er dem ersten Preis schon zugestimmt",
+    "uk": "У серці він уже погодився на першу ціну"
+   },
+   {
+    "ru": "Он обещал продать эту вещь своему соседу",
+    "en": "He had promised to sell the thing to his neighbor",
+    "de": "Er hatte die Ware schon seinem Nachbarn versprochen",
+    "uk": "Він обіцяв продати цю річ своєму сусідові"
+   },
+   {
+    "ru": "Он боялся, что у покупателя фальшивые монеты",
+    "en": "He was afraid the buyer’s coins were false",
+    "de": "Er fürchtete, die Münzen des Käufers seien falsch",
+    "uk": "Він боявся, що в покупця фальшиві монети"
+   },
+   {
+    "ru": "Он решил оставить эту вещь своим детям",
+    "en": "He decided to keep the thing for his children",
+    "de": "Er wollte die Ware für seine Kinder behalten",
+    "uk": "Він вирішив залишити цю річ своїм дітям"
+   }
+  ],
+  "e": {
+   "ru": "Он молчал только потому, что читал «Шма». Это и значит «говорит правду в сердце своём».",
+   "en": "He was silent only because he was saying the Shema. That is “speaks the truth in his heart.”",
+   "de": "Er schwieg nur, weil er das Schma sagte. Das heißt: „in seinem Herzen die Wahrheit sagen“.",
+   "uk": "Він мовчав лише тому, що читав «Шма». Це й означає «каже правду у своєму серці»."
+  }
+ },
+ {
+  "p": 4,
+  "h": 1,
+  "q": {
+   "ru": "Чем рабби Акива утешил рабана Гамлиэля, плакавшего над пятнадцатой главой Теґилим?",
+   "en": "How did Rabbi Akiva comfort Rabban Gamliel, who wept over Tehillim 15?",
+   "de": "Womit tröstete Rabbi Akiwa den Rabban Gamliel, der über Tehillim 15 weinte?",
+   "uk": "Чим рабі Аківа втішив рабана Ґамліеля, який плакав над п’ятнадцятою главою Тегілім?"
+  },
+  "o": [
+   {
+    "ru": "Исполнивший одно правило словно исполнил все",
+    "en": "Whoever keeps one rule is as if he kept them all",
+    "de": "Wer eine Regel erfüllt, hat gleichsam alle erfüllt",
+    "uk": "Хто виконав одне правило, той наче виконав усі"
+   },
+   {
+    "ru": "Эти правила написаны только для царей и коэнов",
+    "en": "These rules were written only for kings and Kohanim",
+    "de": "Diese Regeln gelten nur für Könige und Kohanim",
+    "uk": "Ці правила написані тільки для царів і коенів"
+   },
+   {
+    "ru": "Эти правила надо исполнять только в Храме",
+    "en": "These rules must be kept only in the Temple",
+    "de": "Diese Regeln gelten nur im Tempel",
+    "uk": "Ці правила треба виконувати тільки в Храмі"
+   },
+   {
+    "ru": "Исполнять их начнут лишь в дни Машиаха",
+    "en": "They will be kept only in the days of Moshiach",
+    "de": "Man erfüllt sie erst in den Tagen des Moschiach",
+    "uk": "Виконувати їх почнуть лише в дні Машиаха"
+   }
+  ],
+  "e": {
+   "ru": "«Ты утешил меня, Акива», — сказал рабан Гамлиэль.",
+   "en": "“You have comforted me, Akiva,” said Rabban Gamliel.",
+   "de": "„Du hast mich getröstet, Akiwa“, sagte Rabban Gamliel.",
+   "uk": "«Ти втішив мене, Аківо», — сказав рабан Ґамліель."
+  }
+ },
+ {
+  "p": 6,
+  "q": {
+   "ru": "Чьи добрые дела вспомнил Шломо, чтобы ворота Храма открылись, как рассказывает Талмуд?",
+   "en": "Whose good deeds did Solomon mention so that the Temple gates opened, as the Talmud tells?",
+   "de": "Wessen gute Taten nannte Schlomo, sodass sich die Tempeltore öffneten, wie der Talmud erzählt?",
+   "uk": "Чиї добрі справи згадав Шломо, щоб брама Храму відчинилася, як розповідає Талмуд?"
+  },
+  "o": [
+   {
+    "ru": "Своего отца Давида",
+    "en": "Those of his father David",
+    "de": "Die seines Vaters David",
+    "uk": "Свого батька Давида"
+   },
+   {
+    "ru": "Моше, учителя нашего",
+    "en": "Those of Moshe, our teacher",
+    "de": "Die von Mosche, unserem Lehrer",
+    "uk": "Моше, вчителя нашого"
+   },
+   {
+    "ru": "Праотца Авраґама",
+    "en": "Those of Avraham, our forefather",
+    "de": "Die unseres Vorvaters Awraham",
+    "uk": "Праотця Аврагама"
+   },
+   {
+    "ru": "Пророка Шмуэля",
+    "en": "Those of the prophet Samuel",
+    "de": "Die des Propheten Schmuel",
+    "uk": "Пророка Шмуеля"
+   }
+  ],
+  "e": {
+   "ru": "Так весь Израиль узнал, что Всевышний давно простил Давида.",
+   "en": "That is how all Israel learned that the Almighty had forgiven David long ago.",
+   "de": "So erfuhr ganz Israel, dass der Allmächtige David längst verziehen hatte.",
+   "uk": "Так увесь Ізраїль дізнався, що Всевишній давно простив Давидові."
+  }
+ }
+]

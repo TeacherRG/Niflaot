@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Как народ на стене Йерушалаима ответил ассирийскому послу Равшаке?",
+   "en": "How did the people on the wall of Jerusalem answer the Assyrian envoy, the Rabshakeh?",
+   "de": "Wie antwortete das Volk auf der Mauer von Jeruschalajim dem Gesandten Rawschake aus Aschur?",
+   "uk": "Як народ на мурі Єрушалаїма відповів ассирійському послові Равшаке?"
+  },
+  "o": [
+   {
+    "ru": "Молчанием",
+    "en": "With silence",
+    "de": "Mit Schweigen",
+    "uk": "Мовчанням"
+   },
+   {
+    "ru": "Криками",
+    "en": "With shouting",
+    "de": "Mit Geschrei",
+    "uk": "Криками"
+   },
+   {
+    "ru": "Стрелами",
+    "en": "With arrows",
+    "de": "Mit Pfeilen",
+    "uk": "Стрілами"
+   },
+   {
+    "ru": "Смехом",
+    "en": "With laughter",
+    "de": "Mit Gelächter",
+    "uk": "Сміхом"
+   }
+  ],
+  "e": {
+   "ru": "Так приказал царь Хизкияґу: «Не отвечайте ему».",
+   "en": "That was King Hezekiah’s order: “Do not answer him.”",
+   "de": "So hatte es König Chiskijahu befohlen: „Antwortet ihm nicht.“",
+   "uk": "Так наказав цар Хізкіягу: «Не відповідайте йому»."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Куда царь Хизкияґу понёс письмо Санхерива, полное угроз?",
+   "en": "Where did King Hezekiah take Sennacherib’s letter full of threats?",
+   "de": "Wohin brachte König Chiskijahu den Brief von Sancheriw, der voller Drohungen war?",
+   "uk": "Куди цар Хізкіягу поніс листа Санхеріва, повного погроз?"
+  },
+  "o": [
+   {
+    "ru": "В Храм — расстелить перед Всевышним",
+    "en": "To the Temple, to spread it out before the Almighty",
+    "de": "In den Tempel, um ihn vor dem Allmächtigen auszubreiten",
+    "uk": "До Храму — розстелити перед Всевишнім"
+   },
+   {
+    "ru": "На площадь — прочитать всему городу",
+    "en": "To the square, to read it to the whole city",
+    "de": "Auf den Platz, um ihn der ganzen Stadt vorzulesen",
+    "uk": "На майдан — прочитати всьому місту"
+   },
+   {
+    "ru": "К царю Египта — просить у него войско",
+    "en": "To the king of Egypt, to ask him for an army",
+    "de": "Zum König von Ägypten, um ihn um ein Heer zu bitten",
+    "uk": "До царя Єгипту — просити в нього військо"
+   },
+   {
+    "ru": "В казну — спрятать среди свитков",
+    "en": "To the treasury, to hide it among the scrolls",
+    "de": "In die Schatzkammer, um ihn unter den Rollen zu verstecken",
+    "uk": "До скарбниці — сховати серед сувоїв"
+   }
+  ],
+  "e": {
+   "ru": "Он принёс свой страх Всевышнему и помолился.",
+   "en": "He brought his fear to the Almighty and prayed.",
+   "de": "Er brachte seine Angst zum Allmächtigen und betete.",
+   "uk": "Він приніс свій страх Всевишньому й помолився."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Ради чего Хизкияґу просил Всевышнего спасти город от Санхерива?",
+   "en": "For what purpose did Hezekiah ask the Almighty to save the city from Sennacherib?",
+   "de": "Wozu sollte der Allmächtige die Stadt vor Sancheriw retten, wie Chiskijahu Ihn bat?",
+   "uk": "Заради чого Хізкіягу просив Всевишнього врятувати місто від Санхеріва?"
+  },
+  "o": [
+   {
+    "ru": "Чтобы все царства узнали, что Г-сподь один",
+    "en": "So that all the kingdoms would know that the L-rd is one",
+    "de": "Damit alle Königreiche wissen, dass der Ewige einer ist",
+    "uk": "Щоб усі царства дізналися, що Г-сподь один"
+   },
+   {
+    "ru": "Чтобы отомстить Ассирии за взятые города",
+    "en": "To take revenge on Assyria for the captured cities",
+    "de": "Um sich an Aschur für die eroberten Städte zu rächen",
+    "uk": "Щоб помститися Ассирії за захоплені міста"
+   },
+   {
+    "ru": "Чтобы сохранить дворец и царскую сокровищницу",
+    "en": "To save the palace and the royal treasury",
+    "de": "Um den Palast und die Schatzkammer zu retten",
+    "uk": "Щоб зберегти палац і царську скарбницю"
+   },
+   {
+    "ru": "Чтобы о победе царя сложили песню",
+    "en": "So that a song would be made about the king’s victory",
+    "de": "Damit man ein Lied über den Sieg des Königs singt",
+    "uk": "Щоб про перемогу царя склали пісню"
+   }
+  ],
+  "e": {
+   "ru": "Он просил не о своей славе — и услышал ответ через Йешаяґу.",
+   "en": "He did not ask for his own glory — and the answer came through Isaiah.",
+   "de": "Er bat nicht um eigenen Ruhm – und bekam durch Jeschajahu eine Antwort.",
+   "uk": "Він просив не про свою славу — і почув відповідь через Єшаягу."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Сколько лет жизни прибавил Всевышний больному Хизкияґу после его молитвы?",
+   "en": "How many years did the Almighty add to Hezekiah’s life after he prayed in his illness?",
+   "de": "Wie viele Lebensjahre schenkte der Allmächtige dem kranken Chiskijahu nach seinem Gebet?",
+   "uk": "Скільки років життя додав Всевишній хворому Хізкіягу після його молитви?"
+  },
+  "o": [
+   {
+    "ru": "Пятнадцать",
+    "en": "Fifteen",
+    "de": "Fünfzehn",
+    "uk": "П’ятнадцять"
+   },
+   {
+    "ru": "Семь",
+    "en": "Seven",
+    "de": "Sieben",
+    "uk": "Сім"
+   },
+   {
+    "ru": "Двадцать",
+    "en": "Twenty",
+    "de": "Zwanzig",
+    "uk": "Двадцять"
+   },
+   {
+    "ru": "Сорок",
+    "en": "Forty",
+    "de": "Vierzig",
+    "uk": "Сорок"
+   }
+  ],
+  "e": {
+   "ru": "«Я услышал молитву твою, увидел слёзы твои».",
+   "en": "“I have heard your prayer, I have seen your tears.”",
+   "de": "„Ich habe dein Gebet gehört, Ich habe deine Tränen gesehen.“",
+   "uk": "«Я почув молитву твою, побачив сльози твої»."
+  }
+ },
+ {
+  "p": 4,
+  "h": 1,
+  "q": {
+   "ru": "Что предсказал Йешаяґу, когда Хизкияґу показал сокровища послам Вавилона?",
+   "en": "What did Isaiah foretell after Hezekiah showed his treasures to the envoys of Babylon?",
+   "de": "Was sagte Jeschajahu voraus, als Chiskijahu den Gesandten aus Babylonien seine Schätze zeigte?",
+   "uk": "Що провістив Єшаягу, коли Хізкіягу показав скарби послам Вавилону?"
+  },
+  "o": [
+   {
+    "ru": "Всё это однажды унесут в Вавилон",
+    "en": "One day it will all be carried off to Babylon",
+    "de": "Eines Tages wird alles nach Babylonien weggetragen",
+    "uk": "Усе це одного дня винесуть до Вавилону"
+   },
+   {
+    "ru": "Послы вернутся с ещё большими дарами",
+    "en": "The envoys will come back with even bigger gifts",
+    "de": "Die Gesandten kommen mit noch größeren Geschenken",
+    "uk": "Посли повернуться зі ще більшими дарами"
+   },
+   {
+    "ru": "Вавилон станет верным другом Йеґуды",
+    "en": "Babylon will become a faithful friend of Judah",
+    "de": "Babylonien wird ein treuer Freund von Jehuda",
+    "uk": "Вавилон стане вірним другом Єгуди"
+   },
+   {
+    "ru": "Сокровища скоро украдут свои же слуги",
+    "en": "The king’s own servants will soon steal the treasures",
+    "de": "Die eigenen Diener stehlen die Schätze bald",
+    "uk": "Скарби скоро вкрадуть свої ж слуги"
+   }
+  ],
+  "e": {
+   "ru": "С этого хвастовства, говорит пророк, началась дорога к изгнанию.",
+   "en": "That is where the road to exile began: with showing off to guests.",
+   "de": "Mit dieser Prahlerei begann der Weg in die Verbannung.",
+   "uk": "Із цих хвастощів, каже пророк, почалася дорога до вигнання."
+  }
+ }
+]

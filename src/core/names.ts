@@ -46,4 +46,6 @@ export const hasVowels = (w: string) => /[\u05B0-\u05BC\u05C1\u05C2\u05C7]/.test
  * «וישתחו [וְיִשְׁתַּחֲווּ]», the written word (ктив) without vowel points and the read one (кери) in brackets.
  * Games and exercises show only the read word.
  */
-export const readForm = (he: string) => he.replace(/(^|[\s־])[א-ת]+\s+\[([^\]]+)\]/g, '$1$2');
+export const readForm = (he: string) =>
+  // one written word may be read as two: «מזה [מַה־] [זֶּה]» (Shemot 4:2) → «מַה־זֶּה»
+  he.replace(/(^|[\s־])[א-ת]+((?:\s+\[[^\]]+\])+)/g, (_m, pre: string, kri: string) => pre + kri.replace(/[[\]]/g, '').trim().replace(/\s+/g, ' ').replace(/־ /g, '־'));

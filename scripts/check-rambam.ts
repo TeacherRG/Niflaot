@@ -5,6 +5,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { HDate } from '@hebcal/core';
 import { SICHOT } from '../src/sichot';
+import { tanyaKey, tanyaWords, type TanyaText, type TanyaWords } from '../src/core/tanya';
 import { BOOKS, addDays, chapterOn, heNum, wordKey, type RambamText, type Slide } from '../src/core/rambam';
 
 const PUB = new URL('../public/rambam/', import.meta.url);
@@ -38,7 +39,16 @@ export function tanyaPortions(iso: string): string[] {
 }
 const tyHas = (d: string, what: 'text' | 'slides') =>
   tanyaPortions(d).every((id) => existsSync(new URL(what === 'text' ? `../tanya/text/${id}.json` : `../tanya/slides/${id}/slides.json`, PUB)));
-export const tanyaAhead = (today: string) => ({ text: upTo(today, (d) => tyHas(d, 'text')), slides: upTo(today, (d) => tyHas(d, 'slides')) });
+const TANYA_WORDS = Object.fromEntries(
+  (['ru', 'en'] as const).map((l) => [l, JSON.parse(readFileSync(new URL(`../tanya/words/${l}.json`, PUB), 'utf8'))]),
+) as Record<'ru' | 'en', TanyaWords>;
+const tanyaTokens = (id: string) => {
+  const x = JSON.parse(readFileSync(new URL(`../tanya/text/${id}.json`, PUB), 'utf8')) as TanyaText;
+  return x.sections.flatMap((s) => [s.title ?? '', ...s.paras]).flatMap((p) => tanyaWords(p.replace(/<[^>]*>/g, '')).filter((w) => w.w).map((w) => w.s));
+};
+/** the words of a portion that the window over a word knows nothing about */
+export const tanyaUnknown = (id: string) => tanyaTokens(id).filter((w) => !(tanyaKey(w) in TANYA_WORDS.ru));
+export const tanyaAhead = (today: string) => ({ words: upTo(today, (d) => tanyaPortions(d).every((id) => !tanyaUnknown(id).length)), text: upTo(today, (d) => tyHas(d, 'text')), slides: upTo(today, (d) => tyHas(d, 'slides')) });
 /** the days of the next `n` days whose Tanya portion has no slides yet — with the portion id */
 export const tanyaMissing = (today: string, n = 14) =>
   Array.from({ length: n }, (_, i) => addDays(today, i)).flatMap((d) => tanyaPortions(d).filter((id) => !tyHas(d, 'slides')).map((id) => `${d} ${id}`));
@@ -114,6 +124,7 @@ if (existsSync(new URL('slides/', PUB)))
     s.forEach((x, k) => {
       const at = `slides ${id} #${k + 1}`;
       if (!x.title || !x.text) errors.push(`${at}: no title / text (the alt of the image, the AI teacher)`);
+      if (x.h <= x.w) errors.push(`${at}: the slide lies down — a book page is A4 upright (npx tsx scripts/rambam-make-slides.ts ${id})`);
       if (!existsSync(new URL(`../../rambam-slides/${id}/${x.img}`, PUB))) errors.push(`${at}: no image rambam-slides/${id}/${x.img}`);
       if (!x.hl) return;
       const [a, b] = x.hl;
@@ -145,6 +156,28 @@ for (const { id } of SICHOT) {
   const missed = t.sections.map((_, i) => i + 1).filter((n) => !covered.has(n));
   if (missed.length) errors.push(`sicha ${id}: no slide for sections ${missed.join(', ')}`);
 }
+// the window over a word of the Tanya (scripts/tanya-words.py)
+{
+  const { ru, en } = TANYA_WORDS;
+  const tan = JSON.parse(readFileSync(new URL('../src/tanakh/words/ru.json', import.meta.url), 'utf8')) as Record<string, string>;
+  const lex = (read<Record<string, unknown>>('words/lexicon-ru.json') ?? {}) as Record<string, unknown>;
+  if (Object.keys(ru).length !== Object.keys(en).length) errors.push('tanya words: ru and en differ');
+  for (const [k, e] of Object.entries(ru)) {
+    const [tr, base, id, , , own] = e;
+    if (id && !(id.startsWith('h:') ? id.slice(2) in lex : id in tan)) errors.push(`tanya words: ${k} — no ${id} in the dictionaries`);
+    if (!tr && !own && !id) errors.push(`tanya words: ${k} — no meaning`);
+    if (base && /[а-яa-z]/i.test(base)) errors.push(`tanya words: ${k} — the base form is not Hebrew`);
+    if (/(^|[^а-яё-])(Бог|бог[а-я]*|Господ|[Бб]ожеств)/.test(`${tr} ${own ?? ''}`) || /\b(God|Lord|Psalm)\b/.test(en[k].join(' '))) errors.push(`tanya words: ${k} — Divine Names`);
+    if (/[а-яё]/i.test(`${en[k]?.[0]} ${en[k]?.[5] ?? ''}`)) errors.push(`tanya words: ${k} — Russian in English`);
+  }
+  // the page finds the words by the same keys as the script; the words of a homograph — by their vowels
+  for (const [w, want] of [['עוֹלָם', 'мир'], ['לִבְרָכָה:', 'благословенна'], ['פרק', 'глава'], ['יד', '14'], ['ה׳', 'Г-сподь']] as const)
+    if (!ru[tanyaKey(w)]?.[0].includes(want)) errors.push(`tanya words: ${w} — not «${want}»`);
+  const all = Object.values(tanyaIx.m).flatMap(tanyaTokens);
+  const known = all.filter((w) => tanyaKey(w) in ru).length / all.length;
+  if (known < 0.9) errors.push(`tanya words: only ${Math.round(known * 100)} % of the words are known`);
+}
+
 // «Тания — урок в день» (scripts/fetch-tanya.py): every day of both years has its portion, the slides fit the portion
 {
   const TY = new URL('../tanya/', PUB);
@@ -159,6 +192,7 @@ for (const { id } of SICHOT) {
     sl.forEach((x, k) => {
       const at = `tanya ${id} slide ${k + 1}`;
       if (!x.title || !x.text) errors.push(`${at}: no title / text`);
+      if (x.h <= x.w) errors.push(`${at}: the slide lies down — a book page is A4 upright (tanya-make-pages.ts ${id}, or rambam-make-slides.ts tanya-${id} for the owner's pictures)`);
       if (!existsSync(new URL(`../../rambam-slides/tanya-${id}/${x.img}`, PUB))) errors.push(`${at}: no image`);
       if (x.hl && !(x.hl[0] >= 1 && x.hl[1] >= x.hl[0] && x.hl[1] <= t.sections.length)) errors.push(`${at}: paragraphs ${x.hl.join('–')} outside the portion`);
     });

@@ -6,7 +6,7 @@
  */
 
 /** the synced localStorage keys: exact names, and `niflaot:lesson:<slug>` */
-export const SYNC_KEYS = ['niflaot:daily', 'niflaot:tanakh-quiz', 'niflaot:hemshech', 'niflaot:nigun', 'niflaot:hemshech-done', 'niflaot:tanakh-done', 'niflaot:turim-done', 'niflaot:rambam-done', 'niflaot:tanya-done', 'niflaot:sofer-done', 'niflaot:psukim-done', 'niflaot:words', 'niflaot:halacha-words', 'niflaot:notes', 'niflaot:torah-words', 'niflaot:torah-read', 'niflaot:lashon', 'niflaot:zip', 'niflaot:patches', 'niflaot:study-days', 'niflaot:coins', 'niflaot:library', 'niflaot:chochma', 'niflaot:chochma-games', 'niflaot:push-want', 'niflaot:mode', 'niflaot:courses', 'niflaot:hebrew', 'niflaot:lang', 'niflaot:math-level'];
+export const SYNC_KEYS = ['niflaot:daily', 'niflaot:tanakh-quiz', 'niflaot:hemshech', 'niflaot:nigun', 'niflaot:hemshech-done', 'niflaot:tanakh-done', 'niflaot:turim-done', 'niflaot:rambam-done', 'niflaot:tanya-done', 'niflaot:maamar-done', 'niflaot:mashal-done', 'niflaot:sofer-done', 'niflaot:psukim-done', 'niflaot:stories-done', 'niflaot:stories-quiz', 'niflaot:words', 'niflaot:halacha-words', 'niflaot:notes', 'niflaot:torah-words', 'niflaot:torah-read', 'niflaot:lashon', 'niflaot:zip', 'niflaot:patches', 'niflaot:study-days', 'niflaot:coins', 'niflaot:library', 'niflaot:chochma', 'niflaot:chochma-games', 'niflaot:push-want', 'niflaot:mode', 'niflaot:courses', 'niflaot:hebrew', 'niflaot:lang', 'niflaot:math-level'];
 export const LESSON_PREFIX = 'niflaot:lesson:';
 export const isSynced = (k: string) => SYNC_KEYS.includes(k) || k.startsWith(LESSON_PREFIX);
 
@@ -196,7 +196,7 @@ export function mergeSnapshots(local: Snapshot, remote: Snapshot): Snapshot {
     else if (b === undefined) out[k] = a;
     else if (k.startsWith(LESSON_PREFIX)) out[k] = mergeLesson(a, b);
     else if (k === 'niflaot:daily') out[k] = mergeDaily(a, b);
-    else if (k === 'niflaot:tanakh-quiz' || k === 'niflaot:hemshech' || k === 'niflaot:nigun') out[k] = mergeQuiz(a, b);
+    else if (k === 'niflaot:tanakh-quiz' || k === 'niflaot:stories-quiz' || k === 'niflaot:hemshech' || k === 'niflaot:nigun') out[k] = mergeQuiz(a, b);
     else if (k === 'niflaot:torah-read') out[k] = mergeRead(a, b);
     else if (k === 'niflaot:words' || k === 'niflaot:torah-words' || k === 'niflaot:halacha-words') out[k] = mergeWords(a, b);
     else if (k === 'niflaot:notes') out[k] = mergeNotes(a, b);
@@ -209,7 +209,7 @@ export function mergeSnapshots(local: Snapshot, remote: Snapshot): Snapshot {
     else if (k === 'niflaot:chochma') out[k] = JSON.stringify(mergeChochma(normChochma(parse(a)), normChochma(parse(b))));
     else if (k === 'niflaot:chochma-games') out[k] = JSON.stringify(mergePractice(normPractice(parse(a)), normPractice(parse(b))));
     else if (k === 'niflaot:push-want') out[k] = mergePushWant(a, b);
-    else if (k === 'niflaot:tanakh-done' || k === 'niflaot:hemshech-done' || k === 'niflaot:turim-done' || k === 'niflaot:rambam-done' || k === 'niflaot:tanya-done' || k === 'niflaot:sofer-done' || k === 'niflaot:psukim-done') out[k] = mergeDone(a, b);
+    else if (k === 'niflaot:tanakh-done' || k === 'niflaot:hemshech-done' || k === 'niflaot:turim-done' || k === 'niflaot:rambam-done' || k === 'niflaot:tanya-done' || k === 'niflaot:maamar-done' || k === 'niflaot:mashal-done' || k === 'niflaot:sofer-done' || k === 'niflaot:psukim-done' || k === 'niflaot:stories-done') out[k] = mergeDone(a, b);
     else out[k] = a;
   }
   return out;

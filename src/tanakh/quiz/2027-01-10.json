@@ -1,0 +1,216 @@
+{
+ "neviim": [
+  {
+   "ref": "judges 6:5",
+   "q": {
+    "ru": "С чем сравнено множество Мидьяна?",
+    "en": "To what are the hosts of Midian compared?",
+    "de": "Womit wird die Menge Midjans verglichen?"
+   },
+   "o": [
+    {
+     "ru": "С саранчой",
+     "en": "To locusts",
+     "de": "Mit Heuschrecken"
+    },
+    {
+     "ru": "С песком пустыни",
+     "en": "To the sand of the desert",
+     "de": "Mit dem Sand der Wüste"
+    },
+    {
+     "ru": "Со звёздами",
+     "en": "To the stars",
+     "de": "Mit den Sternen"
+    },
+    {
+     "ru": "С листьями дерева",
+     "en": "To the leaves of a tree",
+     "de": "Mit den Blättern eines Baumes"
+    }
+   ]
+  },
+  {
+   "ref": "judges 6:8",
+   "q": {
+    "ru": "Кого Г-сподь послал, когда Израиль закричал к Нему?",
+    "en": "Whom did the L-rd send when Israel cried out to Him?",
+    "de": "Wen schickte der Ewige, als Israel zu Ihm schrie?"
+   },
+   "o": [
+    {
+     "ru": "Пророка",
+     "en": "A prophet",
+     "de": "Einen Propheten"
+    },
+    {
+     "ru": "Царя",
+     "en": "A king",
+     "de": "Einen König"
+    },
+    {
+     "ru": "Коэна",
+     "en": "A priest",
+     "de": "Einen Kohen"
+    },
+    {
+     "ru": "Двух разведчиков",
+     "en": "Two spies",
+     "de": "Zwei Kundschafter"
+    }
+   ]
+  },
+  {
+   "ref": "judges 6:11",
+   "q": {
+    "ru": "Что делал Гидон в давильне?",
+    "en": "What was Gideon doing inside the winepress?",
+    "de": "Was tat Gidon in der Kelter?"
+   },
+   "o": [
+    {
+     "ru": "Молотил пшеницу",
+     "en": "Beating out wheat",
+     "de": "Er drosch Weizen"
+    },
+    {
+     "ru": "Давил виноград",
+     "en": "Treading grapes",
+     "de": "Er presste Trauben"
+    },
+    {
+     "ru": "Ковал меч",
+     "en": "Forging a sword",
+     "de": "Er schmiedete ein Schwert"
+    },
+    {
+     "ru": "Прятал оружие",
+     "en": "Hiding weapons",
+     "de": "Er versteckte Waffen"
+    }
+   ]
+  },
+  {
+   "ref": "judges 6:15",
+   "q": {
+    "ru": "Что Гидон сказал о себе?",
+    "en": "What did Gideon say about himself?",
+    "de": "Was sagte Gidon über sich selbst?"
+   },
+   "o": [
+    {
+     "ru": "Что он младший в доме отца",
+     "en": "That he was the youngest in his father’s household",
+     "de": "Dass er der Jüngste im Haus seines Vaters ist"
+    },
+    {
+     "ru": "Что он старший в доме отца",
+     "en": "That he was the eldest in his father’s household",
+     "de": "Dass er der Älteste im Haus seines Vaters ist"
+    },
+    {
+     "ru": "Что он стар и слаб",
+     "en": "That he was old and weak",
+     "de": "Dass er alt und schwach ist"
+    },
+    {
+     "ru": "Что он не из Израиля",
+     "en": "That he was not of Israel",
+     "de": "Dass er nicht aus Israel ist"
+    }
+   ]
+  }
+ ],
+ "ketuvim": [
+  {
+   "ref": "psalms 46:2",
+   "q": {
+    "ru": "Чем назван Б-г в начале песни?",
+    "en": "What is G-d called at the start of the song?",
+    "de": "Wie wird G-tt am Anfang des Liedes genannt?"
+   },
+   "o": [
+    {
+     "ru": "Убежищем и силой",
+     "en": "Refuge and stronghold",
+     "de": "Zuflucht und Stärke"
+    },
+    {
+     "ru": "Светом и солнцем",
+     "en": "Light and sun",
+     "de": "Licht und Sonne"
+    },
+    {
+     "ru": "Пастырем",
+     "en": "Shepherd",
+     "de": "Hirte"
+    },
+    {
+     "ru": "Щитом и копьём",
+     "en": "Shield and spear",
+     "de": "Schild und Speer"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 46:5",
+   "q": {
+    "ru": "Что радует город Б-га?",
+    "en": "What gladdens G-d’s city?",
+    "de": "Was erfreut die Stadt G-ttes?"
+   },
+   "o": [
+    {
+     "ru": "Потоки реки",
+     "en": "The streams of a river",
+     "de": "Die Bäche eines Stromes"
+    },
+    {
+     "ru": "Башни и стены",
+     "en": "Towers and walls",
+     "de": "Türme und Mauern"
+    },
+    {
+     "ru": "Песни царей",
+     "en": "The songs of kings",
+     "de": "Die Lieder der Könige"
+    },
+    {
+     "ru": "Корабли с золотом",
+     "en": "Ships laden with gold",
+     "de": "Schiffe voll Gold"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 46:10",
+   "q": {
+    "ru": "Что Г-сподь прекращает до края земли?",
+    "en": "To what does the L-rd put a stop throughout the earth?",
+    "de": "Womit macht der Ewige ein Ende bis ans Ende der Erde?"
+   },
+   "o": [
+    {
+     "ru": "Войны",
+     "en": "Wars",
+     "de": "Mit den Kriegen"
+    },
+    {
+     "ru": "Дожди",
+     "en": "Rains",
+     "de": "Mit dem Regen"
+    },
+    {
+     "ru": "Реки",
+     "en": "Rivers",
+     "de": "Mit den Strömen"
+    },
+    {
+     "ru": "Песни",
+     "en": "Songs",
+     "de": "Mit den Liedern"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "day": 10,
+ "idea": "Äußere Furcht kann das Kleid einer tieferen sein: Die Furcht vor der Strafe führt zur Furcht vor der Sünde.",
+ "mashal": {
+  "he": "מאב שהזהיר את בנו שלא ילך יחף פן תשב קוץ ברגליו",
+  "tr": "„Ein Vater warnte seinen Sohn: Geh nicht barfuß, sonst bohrt sich ein Dorn in deinen Fuß“",
+  "text": "Ein Gleichnis des Maggid. Der Sohn hörte nicht, ein Dorn bohrte sich in seinen Fuß. Der Vater hatte Angst, dass der Fuß anschwillt, und schnitt ihn heraus — das Kind schrie vor Schmerz. Der Vater fürchtet den Dorn, der Sohn den Schmerz beim Herausholen. Dem kleinen Sohn droht der Vater mit dem, was er versteht: mit dem Schmerz. Er möchte aber, dass der Sohn selbst den Dorn fürchtet.",
+  "part": 2
+ },
+ "pairs": [
+  {
+   "m": "Die Furcht des Vaters: Ein Dorn bohrt sich in den Fuß",
+   "n": "Die Furcht vor der Sünde: „Chet“ bedeutet „Mangel“"
+  },
+  {
+   "m": "Die Furcht des Sohnes: der Schmerz beim Herausholen",
+   "n": "Die Furcht vor der Strafe"
+  },
+  {
+   "m": "Der Vater droht dem kleinen Sohn mit dem Schmerz — mit dem, was er versteht",
+   "n": "In die Furcht vor der Strafe ist die Furcht vor der Sünde gekleidet"
+  },
+  {
+   "m": "Was der Vater möchte: dass der Sohn selbst den Dorn fürchtet",
+   "n": "„Den Ewigen fürchten“: Eure Furcht soll sein wie die Furcht des Heiligen, gelobt sei Er"
+  }
+ ],
+ "break": {
+  "kind": "limit",
+  "right": "Im Gleichnis ist der Dorn ein Schaden, der geschehen ist. Im Kapitel ist „Chet“ ein Mangel: Es gibt ihn überall, wo nicht die ganze Vollkommenheit ist — und die ist nur in Seinem Wesen.",
+  "wrong": [
+   "Das Gleichnis endet beim Vater: Oben warnt man nicht mit einer Strafe.",
+   "Die Furcht des Vaters und die Furcht des Sohnes sind im Grunde dieselbe Furcht."
+  ],
+  "why": "Das Kapitel geht weiter als das Gleichnis: Die Furcht vor der Sünde gibt es sogar vor dem Zimzum, auf allen Stufen von „Er und Sein Name“. Denn die Vollkommenheit ist nur in Seinem Wesen selbst. Im Gleichnis von Vater und Sohn kommt das nicht vor.",
+  "he": "שכל זמן שלא הגיע לידי תכלית השלימות שייך על זה לשון חטא",
+  "tr": "„Solange jemand nicht die ganze Vollkommenheit erreicht hat, passt dafür das Wort ‚Chet‘“",
+  "part": 5
+ },
+ "life": "Wenn du dich selbst oder ein Kind mit den Worten „sonst gibt es Ärger“ zurückhältst, denke daran: Das ist nur das Kleid. Frage heute einmal anders — nicht „Was bekomme ich dafür?“, sondern „Was wird mir danach fehlen?“.",
+ "pro": {}
+}

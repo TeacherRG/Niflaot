@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "О чём Йеґошуа напомнил старейшинам Израиля, когда состарился и прощался с народом?",
+   "en": "What did Joshua remind the elders of Israel of when he was old and saying goodbye to the people?",
+   "de": "Woran erinnerte Jehoschua die Ältesten Israels, als er alt war und vom Volk Abschied nahm?",
+   "uk": "Про що Єгошуа нагадав старійшинам Ізраїлю, коли постарів і прощався з народом?"
+  },
+  "o": [
+   {
+    "ru": "За Израиль сражался Сам Г-сподь",
+    "en": "The L-rd Himself fought for Israel",
+    "de": "Der Ewige selbst kämpfte für Israel",
+    "uk": "За Ізраїль бився Сам Г-сподь"
+   },
+   {
+    "ru": "Йеґошуа ни разу не проиграл битву",
+    "en": "Joshua had never lost a battle",
+    "de": "Jehoschua hatte nie eine Schlacht verloren",
+    "uk": "Єгошуа ні разу не програв битви"
+   },
+   {
+    "ru": "Израиль победил благодаря колесницам",
+    "en": "Israel had won thanks to its chariots",
+    "de": "Israel siegte dank seiner Kampfwagen",
+    "uk": "Ізраїль переміг завдяки колісницям"
+   },
+   {
+    "ru": "Народу пора возвращаться в пустыню",
+    "en": "It was time for the people to return to the desert",
+    "de": "Es war Zeit, in die Wüste zurückzukehren",
+    "uk": "Народові час повертатися в пустелю"
+   }
+  ],
+  "e": {
+   "ru": "О собственных подвигах Йеґошуа не сказал — только о том, что сделал Всевышний.",
+   "en": "Joshua did not speak of his own great deeds, only of what the Almighty had done.",
+   "de": "Von eigenen Heldentaten sprach Jehoschua nicht, nur von dem, was der Allmächtige getan hatte.",
+   "uk": "Про власні подвиги Єгошуа не сказав — лише про те, що вчинив Всевишній."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "В каком городе Йеґошуа собрал все колена, чтобы заключить с народом завет?",
+   "en": "In which city did Joshua gather all the tribes to make a covenant with the people?",
+   "de": "In welcher Stadt versammelte Jehoschua alle Stämme, um mit dem Volk einen Bund zu schließen?",
+   "uk": "У якому місті Єгошуа зібрав усі коліна, щоб укласти з народом завіт?"
+  },
+  "o": [
+   {
+    "ru": "В Шхеме",
+    "en": "In Shechem",
+    "de": "In Schechem",
+    "uk": "У Шхемі"
+   },
+   {
+    "ru": "В Йерихо",
+    "en": "In Jericho",
+    "de": "In Jericho",
+    "uk": "У Єріхо"
+   },
+   {
+    "ru": "В Гивоне",
+    "en": "In Gibeon",
+    "de": "In Giwon",
+    "uk": "У Ґівоні"
+   },
+   {
+    "ru": "В Хацоре",
+    "en": "In Hazor",
+    "de": "In Chazor",
+    "uk": "У Хацорі"
+   }
+  ],
+  "e": {
+   "ru": "В Шхеме Авраґам когда-то услышал: «Потомству твоему отдам Я эту землю».",
+   "en": "In Shechem Avraham had once heard: “To your descendants I will give this land.”",
+   "de": "In Schechem hatte Awraham einst gehört: „Deinen Nachkommen werde Ich dieses Land geben.“",
+   "uk": "У Шхемі Аврагам колись почув: «Нащадкам твоїм віддам Я цю землю»."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Что Йеґошуа сказал о себе и своём доме, когда предложил народу выбирать?",
+   "en": "What did Joshua say about himself and his household when he told the people to choose?",
+   "de": "Was sagte Jehoschua über sich und sein Haus, als er das Volk wählen ließ?",
+   "uk": "Що Єгошуа сказав про себе і свій дім, коли запропонував народові вибирати?"
+  },
+  "o": [
+   {
+    "ru": "«Будем служить Г-споду»",
+    "en": "“We will serve the L-rd”",
+    "de": "„Wir wollen dem Ewigen dienen“",
+    "uk": "«Служитимемо Г-споду»"
+   },
+   {
+    "ru": "«Подождём, что решите вы»",
+    "en": "“We will wait and see what you decide”",
+    "de": "„Wir warten ab, was ihr entscheidet“",
+    "uk": "«Почекаємо, що вирішите ви»"
+   },
+   {
+    "ru": "«Вернёмся в Гилгаль»",
+    "en": "“We will go back to Gilgal”",
+    "de": "„Wir kehren nach Gilgal zurück“",
+    "uk": "«Повернемося в Ґілґаль»"
+   },
+   {
+    "ru": "«Будем править вами всегда»",
+    "en": "“We will rule over you forever”",
+    "de": "„Wir wollen immer über euch herrschen“",
+    "uk": "«Правитимемо вами завжди»"
+   }
+  ],
+  "e": {
+   "ru": "Он не приказывал, а первым показал пример, и народ ответил: «И мы будем служить Г-споду!»",
+   "en": "He gave no order but set an example first, and the people answered: “We too will serve the L-rd!”",
+   "de": "Er befahl nicht, sondern ging voran, und das Volk antwortete: „Auch wir wollen dem Ewigen dienen!“",
+   "uk": "Він не наказував, а першим подав приклад, і народ відповів: «І ми служитимемо Г-споду!»"
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Что Йеґошуа поставил под дубом в Шхеме как свидетеля завета?",
+   "en": "What did Joshua set up under the oak at Shechem as a witness to the covenant?",
+   "de": "Was stellte Jehoschua unter der Eiche in Schechem als Zeugen des Bundes auf?",
+   "uk": "Що Єгошуа поставив під дубом у Шхемі як свідка завіту?"
+  },
+  "o": [
+   {
+    "ru": "Большой камень",
+    "en": "A great stone",
+    "de": "Einen großen Stein",
+    "uk": "Великий камінь"
+   },
+   {
+    "ru": "Медный щит",
+    "en": "A copper shield",
+    "de": "Einen kupfernen Schild",
+    "uk": "Мідний щит"
+   },
+   {
+    "ru": "Копьё, поднятое у Ая",
+    "en": "The spear he had raised at Ai",
+    "de": "Den Speer, den er bei Ai erhoben hatte",
+    "uk": "Спис, піднятий біля Ая"
+   },
+   {
+    "ru": "Золотой светильник",
+    "en": "A golden lamp",
+    "de": "Einen goldenen Leuchter",
+    "uk": "Золотий світильник"
+   }
+  ],
+  "e": {
+   "ru": "Йеґошуа сказал: «Он слышал все слова Г-спода, которые Он говорил с нами».",
+   "en": "Joshua said: “It has heard all the words that the L-rd spoke with us.”",
+   "de": "Jehoschua sagte: „Er hat alle Worte des Ewigen gehört, die Er mit uns gesprochen hat.“",
+   "uk": "Єгошуа сказав: «Він чув усі слова Г-спода, які Він говорив із нами»."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Чьи кости сыны Израиля принесли из Египта и похоронили в Шхеме?",
+   "en": "Whose bones did the children of Israel bring from Egypt and bury at Shechem?",
+   "de": "Wessen Gebeine brachten die Kinder Israels aus Ägypten mit und begruben sie in Schechem?",
+   "uk": "Чиї кості сини Ізраїлю принесли з Єгипту й поховали в Шхемі?"
+  },
+  "o": [
+   {
+    "ru": "Йосефа",
+    "en": "Yosef’s",
+    "de": "Die von Josef",
+    "uk": "Йосефа"
+   },
+   {
+    "ru": "Моше",
+    "en": "Moshe’s",
+    "de": "Die von Mosche",
+    "uk": "Моше"
+   },
+   {
+    "ru": "Аґарона",
+    "en": "Aharon’s",
+    "de": "Die von Aharon",
+    "uk": "Агарона"
+   },
+   {
+    "ru": "Ицхака",
+    "en": "Yitzchak’s",
+    "de": "Die von Jizchak",
+    "uk": "Іцхака"
+   }
+  ],
+  "e": {
+   "ru": "Перед смертью Йосеф взял с братьев клятву, и потомки исполнили её.",
+   "en": "Before he died Yosef made his brothers swear an oath, and their descendants kept it.",
+   "de": "Vor seinem Tod ließ Josef seine Brüder schwören, und ihre Nachkommen hielten den Schwur.",
+   "uk": "Перед смертю Йосеф узяв із братів клятву, і нащадки її виконали."
+  }
+ }
+]

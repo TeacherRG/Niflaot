@@ -7,6 +7,8 @@
  * - **Хасидут** (`hs-<воскресенье недели>`, взрослые): вопросы отрывков дня этой недели;
  * - **Еврейская библиотека** (`books-jewish`, `books-chabad` — взрослые, `books-kids` — дети): книги курса
  *   (src/library/jewish.ts) — «Кто написал?», «Какая это книга?» (по тому, о чём она), «Что написано раньше?».
+ * - **Рассказы Танаха** (`stories-<набор>` — дети, три лёгких вопроса к рассказу; `-plus` — взрослые, все пять): «Проверь
+ *   себя» к рассказам (public/stories/quiz, src/core/storyQuiz.ts).
  * Колоды недель показываются, когда неделя началась (`from`): вопросов к ещё не открытым отрывкам в игре нет.
  * Варианты — в постоянном перемешанном порядке (в данных верный — первый). Файлы `/quiz/<язык>/<id>.json` и список
  * `/quiz/index.json` пишет scripts/prerender.ts; сервер берёт колоду с сайта, не от ведущего.
@@ -21,11 +23,15 @@ import { allPassages, passageDate } from './hemshech';
 import { validDeck, type QuizDeck, type QuizQuestion } from './quizGame';
 import { JEWISH } from '../library/jewish';
 import { comparable, namesAuthor, programme, type LibBook } from './library';
+import { STORY_SETS, storiesOfSet, type StoryQuestion } from './storyQuiz';
+import type { StoriesIndex } from './stories';
+import { inLang, uk } from './deckUk';
+import aloneJson from '../quiz/alone.json';
 import { gematriaQuestions, kingQuestions, letterQuestions, wordQuestions, WORD_LEVELS } from './themeDecks';
 
-export type QuizLang = 'ru' | 'en' | 'de';
-export const QUIZ_LANGS: QuizLang[] = ['ru', 'en', 'de'];
-export type DeckKind = 'torah' | 'tanakh' | 'hs' | 'books' | 'words' | 'letters' | 'gematria' | 'kings';
+export type QuizLang = 'ru' | 'en' | 'de' | 'uk';
+export const QUIZ_LANGS: QuizLang[] = ['ru', 'en', 'de', 'uk'];
+export type DeckKind = 'torah' | 'stories' | 'tanakh' | 'hs' | 'books' | 'words' | 'letters' | 'gematria' | 'kings';
 
 export interface DeckInfo {
   id: string;
@@ -37,7 +43,7 @@ export interface DeckInfo {
   from?: string;
 }
 
-type T3 = Record<QuizLang, string>;
+type T3 = Record<'ru' | 'en' | 'de', string> & { uk?: string };
 /** «Вопросы к отрывку» одного дня: src/tanakh/quiz/<дата>.json */
 export type DayQuiz = Record<'neviim' | 'ketuvim', { ref: string; q: T3; o: T3[] }[]>;
 
@@ -68,21 +74,36 @@ function fixedOrder(n: number, seed: string): number[] {
 }
 
 /** Вопрос с верным вариантом первым → вопрос викторины с перемешанными вариантами. */
-function shuffled(q: string, opts: string[], seed: string, ex?: string, d?: string): QuizQuestion {
+function shuffled(q: string, opts: string[], seed: string, ex?: string, d?: string, at?: string): QuizQuestion {
   const order = fixedOrder(opts.length, seed);
-  return { q, o: order.map((i) => opts[i]), a: order.indexOf(0), ...(ex ? { ex } : {}), ...(d ? { d } : {}) };
+  return { q, o: order.map((i) => opts[i]), a: order.indexOf(0), ...(ex ? { ex } : {}), ...(at ? { at } : {}), ...(d ? { d } : {}) };
+}
+
+/**
+ * Вопрос в игре стоит один: предыдущего шага урока, стиха и соседних вопросов на экране нет. Где без них не понять
+ * («Чьё имя равно этому числу?», «это обещание», «он»), — src/quiz/alone.json: `lead` — фраза перед вопросом
+ * («Гематрия: וארא («и явился Я») = 208.»), `q` — вопрос другими словами. Ключи: урок → `<загадка>.<шаг>` (с нуля), дата →
+ * `n<k>` / `k<k>` (Невиим / Ктувим), `hs` → `<отрывок>.<k>`. На страницах уроков и отрывков вопросы прежние.
+ */
+export const ALONE = aloneJson as Record<string, Record<string, Partial<Record<'lead' | 'q', Record<QuizLang, string>>>>>;
+export function alone(group: string, key: string, lang: QuizLang, q: () => string): string {
+  const x = ALONE[group]?.[key];
+  if (x?.q) return x.q[lang];
+  return x?.lead ? `${x.lead[lang]} ${q()}` : q();
 }
 
 /** `from(lesson, riddle?)` — откуда вопрос, понятной фразой: «Из урока «…» — загадка «…»» */
 function lessonQuestions(l: Lesson, lang: QuizLang, cardQ: string, from: (lesson: string, riddle?: string) => string): QuizQuestion[] {
-  const tx = l.texts[lang] ?? l.texts.ru!;
+  const tx = (lang === 'uk' ? undefined : l.texts[lang]) ?? l.texts.ru!;
+  /** текст урока: по-украински — перевод русского (deckUk.ts) */
+  const T = (html: string) => (lang === 'uk' ? uk(plain(html)) : plain(html));
   const out: QuizQuestion[] = [];
   for (const rq of readQuestions(l)) {
     if (rq.card !== undefined) {
       const items = tx.cards?.items ?? [];
       const card = items[rq.card];
       if (!card) continue;
-      out.push({ q: `${cardQ} «${displayNames(card.card)}»`, o: rq.opts.map((k) => plain(items[k].verse)), a: rq.c, ex: from(plain(tx.title)) });
+      out.push({ q: `${cardQ} «${T(card.card)}»`, o: rq.opts.map((k) => T(items[k].verse)), a: rq.c, ex: from(T(tx.title)), at: `${l.slug}/read/cards` });
     }
   }
   // the choice steps of every riddle — also in a lesson with cards (its investigation)
@@ -90,9 +111,10 @@ function lessonQuestions(l: Lesson, lang: QuizLang, cardQ: string, from: (lesson
     r.steps.forEach((s, si) => {
       if (s.t !== 'ch' || s.opts.length > 4) return;
       const st = tx.riddles[ri].steps[si];
-      const opts = s.opts.map((o, k) => displayNames(o.h) + (st.opts?.[k] ? ` — ${plain(st.opts[k])}` : ''));
+      const question = alone(l.slug, `${ri}.${si}`, lang, () => T(st.q));
+      const opts = s.opts.map((o, k) => displayNames(o.h) + (st.opts?.[k] ? ` — ${T(st.opts[k])}` : ''));
       const right = opts[s.c];
-      const q = shuffled(plain(st.q), [right, ...opts.filter((_, k) => k !== s.c)], `${l.slug}:r${ri}s${si}`, from(plain(tx.title), plain(tx.riddles[ri].title)));
+      const q = shuffled(question, [right, ...opts.filter((_, k) => k !== s.c)], `${l.slug}:r${ri}s${si}`, from(T(tx.title), T(tx.riddles[ri].title)), undefined, `${l.slug}/read/${ri + 1}`);
       out.push(q);
     }),
   );
@@ -109,18 +131,24 @@ const dm = (iso: string) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}`;
 /** воскресенье недели даты */
 const weekOf = (iso: string) => addDays(iso, -weekday(iso));
 
+/** «Рассказы Танаха» для колод: список на каждом языке и вопросы по номеру рассказа (читает scripts/story-data.ts) */
+export interface StoryData {
+  index: Record<QuizLang, StoriesIndex>;
+  quiz: Record<number, StoryQuestion[]>;
+}
+
 /**
  * Все колоды на всех языках. `tanakh` — «Вопросы к отрывку» по датам; `ui` — тексты интерфейса (заголовки колод).
  */
-export function buildDecks(tanakh: Record<string, DayQuiz>, ui: Record<QuizLang, Record<string, unknown>>): { index: DeckInfo[]; decks: Record<QuizLang, QuizDeck[]> } {
-  const decks: Record<QuizLang, QuizDeck[]> = { ru: [], en: [], de: [] };
+export function buildDecks(tanakh: Record<string, DayQuiz>, ui: Record<QuizLang, Record<string, unknown>>, stories?: StoryData): { index: DeckInfo[]; decks: Record<QuizLang, QuizDeck[]> } {
+  const decks: Record<QuizLang, QuizDeck[]> = { ru: [], en: [], de: [], uk: [] };
   const index: DeckInfo[] = [];
   const s = (lang: QuizLang, k: string) => String(ui[lang][k]);
   const add = (id: string, kind: DeckKind, title: (lang: QuizLang) => string, qs: (lang: QuizLang) => QuizQuestion[], from?: string) => {
     const per = QUIZ_LANGS.map((lang) => ({ lang, deck: { id, title: title(lang), questions: qs(lang) } }));
     if (!per[0].deck.questions.length) return;
     for (const { lang, deck } of per) decks[lang].push(deck);
-    index.push({ id, kind, title: Object.fromEntries(per.map((p) => [p.lang, p.deck.title])) as T3, n: per[0].deck.questions.length, ...(from ? { from } : {}) });
+    index.push({ id, kind, title: Object.fromEntries(per.map((p) => [p.lang, p.deck.title])) as DeckInfo['title'], n: per[0].deck.questions.length, ...(from ? { from } : {}) });
   };
 
   for (const g of LESSON_GROUPS) {
@@ -129,7 +157,7 @@ export function buildDecks(tanakh: Record<string, DayQuiz>, ui: Record<QuizLang,
     add(
       `torah-${g.id}`,
       'torah',
-      (lang) => `${s(lang, 'lq.deckTorah')} ${name[lang]}`,
+      (lang) => `${s(lang, 'lq.deckTorah')} ${inLang(name, lang)}`,
       (lang) =>
         lessons.flatMap((l) =>
           lessonQuestions(l, lang, s(lang, 'rc.cardQ'), (lesson, riddle) =>
@@ -138,6 +166,22 @@ export function buildDecks(tanakh: Record<string, DayQuiz>, ui: Record<QuizLang,
         ),
     );
   }
+
+  if (stories)
+    for (const plus of [false, true])
+      for (const entry of STORY_SETS) {
+        const [set, nums, third] = entry;
+        const name = (lang: QuizLang) => nums.map((k) => stories.index[lang].books[k].title).join(', ') + (third === undefined ? '' : ` ${['I', 'II', 'III'][third]}`);
+        add(
+          `stories-${set}${plus ? '-plus' : ''}`,
+          'stories',
+          (lang) => `${s(lang, 'stories.title')} · ${name(lang)}`,
+          (lang) =>
+            storiesOfSet(stories.index[lang], entry).flatMap((m) =>
+              stories.quiz[m.n].flatMap((x, k) => (x.h && !plus ? [] : [shuffled(inLang(x.q, lang), x.o.map((o) => inLang(o, lang)), `story:${m.n}:${k}`, x.e[lang], undefined, `stories/${m.n}/${x.p}`)])),
+            ),
+        );
+      }
 
   const weeks = new Map<string, string[]>();
   for (const date of Object.keys(tanakh).sort()) weeks.set(weekOf(date), [...(weeks.get(weekOf(date)) ?? []), date]);
@@ -151,7 +195,8 @@ export function buildDecks(tanakh: Record<string, DayQuiz>, ui: Record<QuizLang,
         dates.flatMap((d) =>
           (['neviim', 'ketuvim'] as const).flatMap((sec) =>
             (tanakh[d][sec] ?? []).map((x, k) =>
-              shuffled(x.q[lang], x.o.map((o) => o[lang]), `${d}:${sec}:${k}`, bookName(x.ref, lang), d),
+              // место — перед вопросом: в игре не видно, о каком стихе и главе речь
+              shuffled(`${bookName(x.ref, lang)}. ${alone(d, `${sec[0]}${k}`, lang, () => inLang(x.q, lang))}`, x.o.map((o) => inLang(o, lang)), `${d}:${sec}:${k}`, bookName(x.ref, lang), d, `verse/${x.ref.replace(/[ :]/g, '-')}`),
             ),
           ),
         ),
@@ -170,7 +215,7 @@ export function buildDecks(tanakh: Record<string, DayQuiz>, ui: Record<QuizLang,
       `hs-${sun}`,
       'hs',
       (lang) => `${s(lang, 'lq.deckHs')} · ${ps.length > 1 ? `${dm(ps[0].date)}–` : ''}${dm(last)}.${last.slice(0, 4)}`,
-      (lang) => ps.flatMap(({ p, date }) => p.questions.map((x, k) => shuffled(x.q[lang], x.o.map((o) => o[lang]), `${p.id}:${k}`, p.title[lang], date))),
+      (lang) => ps.flatMap(({ p, date }) => p.questions.map((x, k) => shuffled(alone('hs', `${p.id}.${k}`, lang, () => inLang(x.q, lang)), x.o.map((o) => inLang(o, lang)), `${p.id}:${k}`, inLang(p.title, lang), date, `hemshech/${p.id}`))),
       ps[0].date,
     );
   }
@@ -224,12 +269,13 @@ export function bookQuestions(books: LibBook[], lang: QuizLang, ui: Record<strin
   const out: QuizQuestion[] = [];
   for (const b of books) {
     const ex = `${b.t[lang]} — ${b.a[lang]}`;
+    const at = `books/${b.shelf + 1}`;
     if (!namesAuthor(b)) {
       const others = othersOf(b, books.filter((x) => !namesAuthor(x)), opts - 1, (x) => x.a[lang] + '|' + x.ak, `a:${b.id}`);
-      if (others.length) out.push(shuffled(s('lib.q.author', { book: title(b) }), [b, ...others].map((x) => x.a[lang]), `a:${b.id}`, ex));
+      if (others.length) out.push(shuffled(s('lib.q.author', { book: title(b) }), [b, ...others].map((x) => x.a[lang]), `a:${b.id}`, ex, undefined, at));
     }
     const others = othersOf(b, books, opts - 1, (x) => x.t[lang], `s:${b.id}`);
-    out.push(shuffled(`${s('lib.q.about')} ${b.s[lang]}`, [b, ...others].map((x) => x.t[lang]), `s:${b.id}`, ex));
+    out.push(shuffled(`${s('lib.q.about')} ${b.s[lang]}`, [b, ...others].map((x) => x.t[lang]), `s:${b.id}`, ex, undefined, at));
   }
   // «Что раньше?»: пары, чьи времена не пересекаются, — по одной на книгу, через одну
   books.forEach((b, k) => {
@@ -237,7 +283,7 @@ export function bookQuestions(books: LibBook[], lang: QuizLang, ui: Record<strin
     const pair = othersOf(b, books.filter((x) => comparable(x, b)), 1, (x) => x.id, `e:${b.id}`)[0];
     if (!pair) return;
     const [early, late] = b.d.to < pair.d.from ? [b, pair] : [pair, b];
-    out.push(shuffled(s('lib.q.earlier'), [early.t[lang], late.t[lang]], `e:${b.id}`, `${early.t[lang]} — ${s('lq.booksBefore')} ${late.t[lang]}`));
+    out.push(shuffled(s('lib.q.earlier'), [early.t[lang], late.t[lang]], `e:${b.id}`, `${early.t[lang]} — ${s('lq.booksBefore')} ${late.t[lang]}`, undefined, `books/${b.shelf + 1}`));
   });
   return out;
 }

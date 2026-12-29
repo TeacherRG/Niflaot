@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Что Барзилай и его товарищи принесли Давиду, когда тот бежал от Авшалома?",
+   "en": "What did Barzillai and his companions bring David when he was fleeing from Absalom?",
+   "de": "Was brachten Barsillai und seine Gefährten David, als er vor Awschalom floh?",
+   "uk": "Що Барзілай і його товариші принесли Давидові, коли той тікав від Авшалома?"
+  },
+  "o": [
+   {
+    "ru": "Постели, посуду и еду",
+    "en": "Beds, dishes and food",
+    "de": "Betten, Geschirr und Essen",
+    "uk": "Постелі, посуд і їжу"
+   },
+   {
+    "ru": "Мечи, копья и щиты",
+    "en": "Swords, spears and shields",
+    "de": "Schwerter, Speere und Schilde",
+    "uk": "Мечі, списи й щити"
+   },
+   {
+    "ru": "Золото и серебро",
+    "en": "Gold and silver",
+    "de": "Gold und Silber",
+    "uk": "Золото і срібло"
+   },
+   {
+    "ru": "Коней и колесницы",
+    "en": "Horses and chariots",
+    "de": "Pferde und Wagen",
+    "uk": "Коней і колісниці"
+   }
+  ],
+  "e": {
+   "ru": "Барзилай подумал о том, что нужно людям, которые бежали из дома без всего.",
+   "en": "Barzillai thought about what people need when they have run away from home with nothing.",
+   "de": "Barsillai überlegte, was Menschen brauchen, die ohne alles von zu Hause geflohen sind.",
+   "uk": "Барзілай подумав про те, що потрібно людям, які втекли з дому без нічого."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Как восьмидесятилетний Барзилай объяснил, почему не пойдёт жить во дворец Давида?",
+   "en": "How did eighty-year-old Barzillai explain why he would not live in David’s palace?",
+   "de": "Wie erklärte der achtzigjährige Barsillai, warum er nicht in Davids Palast leben will?",
+   "uk": "Як вісімдесятирічний Барзілай пояснив, чому не піде жити до палацу Давида?"
+  },
+  "o": [
+   {
+    "ru": "Он стар и не хочет быть царю в тягость",
+    "en": "He is old and does not want to be a burden",
+    "de": "Er ist alt und will dem König nicht zur Last fallen",
+    "uk": "Він старий і не хоче бути цареві тягарем"
+   },
+   {
+    "ru": "Он обижен, что его не позвали раньше",
+    "en": "He is hurt that he was not invited sooner",
+    "de": "Er ist gekränkt, weil man ihn nicht früher einlud",
+    "uk": "Він ображений, що його не покликали раніше"
+   },
+   {
+    "ru": "Он боится нового восстания в Йерушалаиме",
+    "en": "He is afraid of another revolt in Jerusalem",
+    "de": "Er fürchtet einen neuen Aufstand in Jeruschalajim",
+    "uk": "Він боїться нового повстання в Єрушалаїмі"
+   },
+   {
+    "ru": "Он обещал служить царю Амона",
+    "en": "He has promised to serve the king of Ammon",
+    "de": "Er hat versprochen, dem König von Ammon zu dienen",
+    "uk": "Він обіцяв служити цареві Аммону"
+   }
+  ],
+  "e": {
+   "ru": "Он попросил отпустить его в родной город и уступил место у царя молодому Кимґаму.",
+   "en": "He asked to go back to his own town and gave his place with the king to young Chimham.",
+   "de": "Er bat, in seine Stadt zurückkehren zu dürfen, und überließ den Platz beim König dem jungen Kimham.",
+   "uk": "Він попросив відпустити його до рідного міста й поступився місцем біля царя молодому Кімгаму."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Кто спас уставшего в бою Давида от великана Ишби-Бенова?",
+   "en": "Who saved David from the giant Ishbi-benob when he grew tired in battle?",
+   "de": "Wer rettete David vor dem Riesen Ischbi-Benow, als er im Kampf müde wurde?",
+   "uk": "Хто врятував стомленого в бою Давида від велета Ішбі-Бенова?"
+  },
+  "o": [
+   {
+    "ru": "Авишай",
+    "en": "Abishai",
+    "de": "Awischai",
+    "uk": "Авішай"
+   },
+   {
+    "ru": "Барзилай",
+    "en": "Barzillai",
+    "de": "Barsillai",
+    "uk": "Барзілай"
+   },
+   {
+    "ru": "Хушай",
+    "en": "Hushai",
+    "de": "Chuschai",
+    "uk": "Хушай"
+   },
+   {
+    "ru": "Кимґам",
+    "en": "Chimham",
+    "de": "Kimham",
+    "uk": "Кімгам"
+   }
+  ],
+  "e": {
+   "ru": "Авишай, сын Цруи, был братом Йоава и племянником Давида.",
+   "en": "Abishai son of Zeruiah was Joab’s brother and David’s nephew.",
+   "de": "Awischai, der Sohn der Zeruja, war Joaws Bruder und Davids Neffe.",
+   "uk": "Авішай, син Цруї, був братом Йоава і племінником Давида."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Как люди Давида назвали его, когда просили больше не выходить с ними на войну?",
+   "en": "What did David’s men call him when they asked him not to go to war with them anymore?",
+   "de": "Wie nannten Davids Männer ihn, als sie ihn baten, nicht mehr mit ihnen in den Krieg zu ziehen?",
+   "uk": "Як люди Давида назвали його, коли просили більше не виходити з ними на війну?"
+  },
+  "o": [
+   {
+    "ru": "Светильник Израиля",
+    "en": "The lamp of Israel",
+    "de": "Die Leuchte Israels",
+    "uk": "Світильник Ізраїлю"
+   },
+   {
+    "ru": "Меч Израиля",
+    "en": "The sword of Israel",
+    "de": "Das Schwert Israels",
+    "uk": "Меч Ізраїлю"
+   },
+   {
+    "ru": "Лев Йеґуды",
+    "en": "The lion of Judah",
+    "de": "Der Löwe von Jehuda",
+    "uk": "Лев Єгуди"
+   },
+   {
+    "ru": "Стена Йерушалаима",
+    "en": "The wall of Jerusalem",
+    "de": "Die Mauer von Jeruschalajim",
+    "uk": "Мур Єрушалаїма"
+   }
+  ],
+  "e": {
+   "ru": "Они не сказали ему, что он ослабел. Они сказали: ты — свет, и мы будем тебя беречь.",
+   "en": "They did not tell him he had become weak. They said: you are the light, and we will take care of you.",
+   "de": "Sie sagten nicht, er sei schwach geworden. Sie sagten: Du bist das Licht, und wir passen auf dich auf.",
+   "uk": "Вони не сказали йому, що він ослаб. Вони сказали: ти — світло, і ми берегтимемо тебе."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Сколько пальцев на руках и ногах было у великана из Гата, которого победил племянник Давида?",
+   "en": "How many fingers and toes did the giant of Gath have whom David’s nephew defeated?",
+   "de": "Wie viele Finger und Zehen hatte der Riese aus Gat, den Davids Neffe besiegte?",
+   "uk": "Скільки пальців на руках і ногах мав велет із Ґата, якого переміг племінник Давида?"
+  },
+  "o": [
+   {
+    "ru": "Двадцать четыре",
+    "en": "Twenty-four",
+    "de": "Vierundzwanzig",
+    "uk": "Двадцять чотири"
+   },
+   {
+    "ru": "Двадцать",
+    "en": "Twenty",
+    "de": "Zwanzig",
+    "uk": "Двадцять"
+   },
+   {
+    "ru": "Двадцать восемь",
+    "en": "Twenty-eight",
+    "de": "Achtundzwanzig",
+    "uk": "Двадцять вісім"
+   },
+   {
+    "ru": "Шестнадцать",
+    "en": "Sixteen",
+    "de": "Sechzehn",
+    "uk": "Шістнадцять"
+   }
+  ],
+  "e": {
+   "ru": "По шесть на каждой руке и на каждой ноге. Он поносил Израиль, как когда-то Гольят.",
+   "en": "Six on each hand and six on each foot. He mocked Israel, as Goliath once had.",
+   "de": "Sechs an jeder Hand und sechs an jedem Fuß. Er verhöhnte Israel wie einst Goljat.",
+   "uk": "По шість на кожній руці й на кожній нозі. Він ганьбив Ізраїль, як колись Ґольят."
+  }
+ }
+]

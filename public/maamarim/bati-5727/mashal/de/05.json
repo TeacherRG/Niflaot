@@ -1,0 +1,38 @@
+{
+ "day": 5,
+ "idea": "Schon das Offenbare ist unermesslich groß. Die Schatzkammer ist höher: ein Licht, das auch für sich selbst nicht offenbar ist.",
+ "mashal": {
+  "he": "אור אין סוף למעלה עד אין קץ ולמטה עד אין תכלית",
+  "tr": "„Das Unendliche Licht — nach oben ohne Ende und nach unten ohne Grenze“",
+  "text": "Der Schatz des Königs ist, was verborgen ist. Wie das Oben ist, erklärt der Maamar mit den Worten der Tikkunej Sohar: Das Licht hat zwei Richtungen. „Nach unten ohne Grenze“ ist Offenbarung. „Nach oben ohne Ende“ ist die Schatzkammer. Und genauer: Beide Stufen gibt es schon vor dem Zimzum — was für sich selbst offenbar ist und was auch für sich selbst verborgen ist.",
+  "part": 2
+ },
+ "pairs": [
+  {
+   "m": "Was der König austeilt und offenbart",
+   "n": "Das Licht „nach unten ohne Grenze“ — Offenbarung"
+  },
+  {
+   "m": "Der Schatz, den man niemandem zeigt",
+   "n": "Das Licht „nach oben ohne Ende“ — die Schatzkammer"
+  },
+  {
+   "m": "Wie groß schon das Ausgeteilte ist — und wie viel größer der Schatz",
+   "n": "Die Schatzkammer ist höher als selbst die höchste Stufe des Offenbaren"
+  }
+ ],
+ "break": {
+  "kind": "limit",
+  "right": "Das Gleichnis zeigt nur das Verhältnis: offenbar und verborgen. Von der Schatzkammer Oben ist mehr gesagt: Sie ist „auch für sich selbst“ verschlossen und verborgen.",
+  "wrong": [
+   "Das Gleichnis endet dort, wo man den Schatz austeilt: Oben bringt man die Schatzkammer niemals herab.",
+   "Die Schatzkammer Oben ist die höchste Stufe des offenbaren Lichts."
+  ],
+  "why": "Bei jeder Arbeit ist das Verborgene vor den anderen verborgen, aber der, dem es gehört, kennt es. Das Kapitel spricht von einem Licht, das auch in seinem eigenen Wesen nicht Offenbarung ist. Das kann das Gleichnis nicht wiedergeben — es zeigt nur, dass das Verborgene höher ist als das Offenbare.",
+  "he": "שהוא סתום ונעלם גם לעצמו, וזהו ענין האוצר",
+  "tr": "„Es ist auch für sich selbst verschlossen und verborgen, und das ist die Schatzkammer“",
+  "part": 5
+ },
+ "life": "Was du beim Beten oder Lernen verstanden und gespürt hast, ist das „Offenbare“. Das Kapitel lehrt: Die Schatzkammer ist höher als das Verstandene. Erfülle heute eine Mizwa, ohne zu warten, bis du etwas „spürst“.",
+ "pro": {}
+}

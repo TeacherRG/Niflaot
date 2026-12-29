@@ -1,0 +1,151 @@
+# map 2 3 0 1
+@ engineer | Du bist für einen alten Staudamm verantwortlich | Wasser
+Nacht, der dritte Tag mit Starkregen. Ein Anruf vom Damm: Im Erdwall ist ein Loch ausgespült, das Wasser steigt. Unten schläft die Stadt. Du hast deine Leute und den üblichen Vorrat — Schotter und Platten, nach Vorschrift berechnet.
+? Womit fängst du an?
++ Alle an das Loch schicken und sofort rechnen, wie lange der Vorrat reicht || Das Loch wird gehalten. Aber ehrlich gerechnet reicht der Vorrat bis vier Uhr früh, und der Regen dauert bis Mittag.
+- Bis zum Morgen warten: Bei Licht sieht man mehr || Nach einer halben Stunde ist das Loch einen Meter breiter. Das Wasser wartet nicht auf den Morgen.
+- Material sparen: Vielleicht braucht man es für die nächste Reparatur || Der Schotter liegt trocken da, und der Wall rutscht weg. Es gibt nichts mehr, wofür man sparen könnte.
+* Das Wasser, das durch den Wall bricht
+Halb drei. Der Vorrat schmilzt dahin. Der Meister sagt: „Nach Vorschrift haben wir alles getan. Niemand macht uns einen Vorwurf. Bringen Sie die Leute weg.“ Keiner hat noch Kraft.
+? Was antwortest du?
++ Wir gehen nicht. Der Damm muss halten, und womit — das finden wir || Keiner weiß, woher du diese Worte hast. Mehr Kraft geben sie nicht, aber alle stehen wieder auf.
+- Die Vorschrift ist erfüllt, also ist unsere Arbeit getan || Die Leute treten zurück. Eine Minute später hört man, wie die Erde nachgibt. Du gehst als Erster zurück.
+- Das soll die Leitung entscheiden, ich schreibe einen Bericht || Im Bericht stimmt alles. Das Wasser liest ihn nicht. Die Leitung schweigt: Entscheiden musst du, hier.
+* Der Wille, nicht nachzugeben, wenn die Kraft zu Ende ist
+Unter dem Damm gibt es ein Lager hinter einer Stahltür. Vier Generationen von Ingenieuren haben es gefüllt: Spundwände, Pumpen, eine seltene Legierung. An der Tür ist ein Siegel. In der Liste steht nur ein Satz: „Niemandem zeigen.“ Den Schlüssel hast du.
+? Wofür brichst du das Siegel?
++ Um das Wasser aufzuhalten. Den Leuten alles geben, was da ist || Die Tür ist offen. Die Leute tragen heraus, was keiner von ihnen je gesehen hat. Die Pumpen ziehen, die Spundwand sitzt im Loch.
+- Um nachzusehen, was drin ist, und alles aufzulisten || Du stehst mit Lampe und Block da, und das Wasser steigt. Nicht für die Neugier wurde das hundert Jahre versteckt.
+- Um ein wenig zu nehmen und beim Einkauf zu sparen || Ein wenig rettet den Damm nicht. Und zum Sparen wurde es auch nicht gesammelt. Die Tür ist wieder zu, das Wasser steht am Rand.
+* Das versiegelte Lager: Niemand bekam es zu sehen
+Mittag. Der Regen hat aufgehört, der Damm steht. Eine Kommission kommt: „Was für ein Reichtum! Machen wir aus dem Lager eine Ausstellung und nehmen wir uns daraus, was wir im Alltag brauchen.“
+? Wie entscheidest du?
++ Das Lager auffüllen und wieder versiegeln — bis zum Tag, an dem es wieder etwas zu retten gibt || Das Siegel ist an seinem Platz. Die Stadt unten hat nicht einmal erfahren, was sie gerettet hat.
+- Eine Ausstellung machen: Alle sollen sehen, was wir haben || Bis zum Abend ist die Hälfte als Muster verteilt. Du holst alles zurück: Dieses Lager ist nicht zum Zeigen da.
+- Immer ein wenig nehmen: Warum soll es herumliegen || In einem Monat wäre das Lager leer, und dann kommt das Frühjahrshochwasser. Du stoppst die Ausgabe.
+* Das Lager wurde nur für den Sieg über das Wasser geöffnet
+@ doctor | Du leitest ein Krankenhaus | Krankheit
+Nachtdienst. Ein Junge wird gebracht, dann noch zwei: eine seltene, schwere Infektion. Die üblichen Medikamente sind da, aber sie wirken schwach.
+? Womit fängst du an?
++ Sofort behandeln und jede Stunde prüfen, ob es hilft || Die Behandlung läuft. Gegen Mitternacht ist klar: Sie bremst die Krankheit, aber sie hält sie nicht auf.
+- Auf die Besprechung am Morgen warten || Um zwei geht es dem Jungen schlechter. Die Krankheit wartet nicht auf Besprechungen.
+- Mit halber Kraft behandeln: Die Mittel sind teuer, der Vorrat ist endlich || Halbe Maßnahmen bemerkt die Krankheit nicht. Wenn der Kranke vor dir liegt, gibt es nichts, wofür man Medizin aufspart.
+* Die Krankheit, die das Leben nimmt
+Vier Uhr früh. Alles, was in den Leitlinien steht, ist versucht. Ein Kollege sagt leise: „Wir haben getan, was man tun muss.“ Im Zimmer brennt eine Lampe.
+? Was antwortest du?
++ Wir geben nicht auf. Er soll leben — wir suchen weiter || Du weißt selbst nicht, woher diese Stimme kommt. Aber die Schwester nimmt die Akte wieder in die Hand, der Kollege zieht den Mantel aus.
+- Die Leitlinie ist erfüllt, mehr liegt nicht bei uns || Du kommst bis zur Tür und hörst den Jungen atmen. Und gehst zurück.
+- In ein anderes Krankenhaus verlegen: Sollen die entscheiden || Den Weg übersteht er nicht. Entscheiden musst du, hier.
+* Der Wille, nicht nachzugeben, wenn alles versucht ist
+Im Keller steht ein versiegelter Schrank. Mehrere Generationen von Ärzten haben ihn gefüllt: ein äußerst seltenes Serum, das es sonst nirgends mehr gibt. Von dem Schrank weißt nur du. Darauf steht: „Niemandem zeigen.“
+? Wofür brichst du das Siegel?
++ Um die Krankheit zu besiegen. Das Serum denen geben, die am Bett stehen || Die Ampullen sind oben. Alle arbeiten schweigend. Gegen Morgen beginnt das Fieber zu sinken.
+- Um endlich zu erfahren, was da liegt || Du liest Etiketten, und oben vergeht die Zeit. Nicht für die Neugier wurde das aufbewahrt.
+- Um die Lücken im normalen Lager zu füllen || Für gewöhnliche Tage gibt es das gewöhnliche Lager. Dieser Schrank wurde nicht dafür gefüllt.
+* Der versiegelte Schrank: Niemand wusste davon
+Morgen. Die Kinder schlafen, die Gefahr ist vorbei. Die Verwaltung kommt: „Zeigen wir den Schrank den Spendern! Und das Serum geben wir auch bei Schnupfen.“
+? Wie entscheidest du?
++ Den Vorrat auffüllen und den Schrank wieder versiegeln — bis zur Stunde, in der man wieder retten muss || Das Siegel ist an seinem Platz. Der Junge wird nie erfahren, was ihn gerettet hat — und verlangt sein Frühstück.
+- Den Spendern zeigen: Das Krankenhaus braucht Geld || Die Führung blieb am Schrank stehen, und jemand griff nach einer Ampulle. Du schließt die Tür: Das ist nicht zum Zeigen da.
+- Nach und nach verteilen: Es soll allen helfen || Bei Schnupfen braucht man es nicht, und in einer Woche wäre für einen Schwerkranken nichts mehr da. Du sagst die Verteilung ab.
+* Der Schrank wurde nur für den Sieg über die Krankheit geöffnet
+@ dev | Du hast Bereitschaft für die IT eines großen Krankenhauses | Angriff
+Ein Uhr nachts. Ein Server des Krankenhauses nach dem anderen antwortet nicht mehr: Jemand verschlüsselt die Daten. Auf der Intensivstation werden Bildschirme schwarz. Du hast das Übliche: Virenschutz, die Kopie von gestern, eine Anleitung.
+? Womit fängst du an?
++ Die befallenen Server abtrennen und die Kopie von gestern einspielen || Die halbe Station ist wieder am Netz. Aber in der Kopie steckt derselbe Code: Er hat schon einen Monat darin gewartet.
+- Alles neu starten und sehen, was passiert || Der Neustart hat dem Angriff geholfen: Jetzt sitzt er auch auf dem Reserveserver.
+- Bis zum Morgen warten und eine Besprechung ansetzen || Bis zwei ist noch ein Zimmer dunkel. Angriffe warten nicht auf Besprechungen.
+* Der, der das System von innen auslöscht
+Drei Uhr. Es gibt keine Kopie, die Anleitung ist zu Ende. Im Chat steht: „Wir haben alles nach Plan gemacht. Zahlen ist einfacher.“ Allen fallen die Augen zu.
+? Was antwortest du?
++ Wir zahlen nicht und wir gehen nicht. Das System wird leben — wir suchen weiter || Einen Plan gibt es noch nicht. Aber im Chat leuchtet ein Name nach dem anderen wieder auf.
+- Der Plan ist erfüllt, der Rest ist nicht unsere Verantwortung || Du klappst den Laptop zu. Die Schwester ruft an: „Der Bildschirm ist aus.“ Du klappst ihn wieder auf.
+- Zahlen: Das geht schneller || Einen Schlüssel schickt man dir nicht. Man schickt eine neue Rechnung. Du löschst die Mail.
+* Der Wille, nicht nachzugeben, wenn der Plan zu Ende ist
+Es gibt einen Tresor ohne Netz. Darin liegen eine saubere Kopie des ganzen Systems und der Hauptschlüssel. Alle, die vor dir hier gearbeitet haben, haben dazu beigetragen. Zwei Menschen wissen davon. Auf dem Tresor steht: „Niemandem zeigen.“
+? Wofür öffnest du ihn?
++ Um den Angriff abzuwehren. Dem Team im Dienst den Schlüssel geben || Das Team hat den Schlüssel. Das System steht von Neuem auf, Zimmer für Zimmer. Der fremde Code findet keinen Eingang mehr.
+- Um zu sehen, wie das alte System gebaut war || Spannend, aber die Bildschirme gehen aus. Nicht dafür hat der Tresor so viele Jahre geschwiegen.
+- Um nicht jedes Mal das Passwort einzugeben: So ist es bequemer || Ein bequemer Schlüssel ist morgen bei dem, der gerade drin sitzt. Du schließt den Tresor.
+* Der Tresor ohne Netz: Nur zwei wussten davon
+Morgen. Alle Bildschirme leuchten. Eine Mail kommt: „Super Schlüssel! Wir legen ihn in den gemeinsamen Ordner, und über den Tresor halten wir einen Vortrag.“
+? Wie entscheidest du?
++ Den Schlüssel wechseln, eine saubere Kopie ablegen und den Tresor wieder schließen || Der Tresor ist zu. Das Krankenhaus arbeitet, und niemand hat gemerkt, was das für eine Nacht war.
+- Auf der Konferenz davon erzählen: Sollen alle lernen || Schon der Titel verrät, wo man den Tresor suchen muss. Du ziehst den Vortrag zurück.
+- In den gemeinsamen Ordner legen: Dann ist er zur Hand || In einer Stunde wurde er elfmal heruntergeladen. Du sperrst den Schlüssel und machst einen neuen.
+* Der Tresor wurde nur für den Sieg über den Angriff geöffnet
+@ teacher | Du unterrichtest eine sechste Klasse | Verzweiflung
+Dani gibt keine Arbeiten mehr ab. Auf dem letzten Blatt steht statt der Lösung ein Satz: „Ich bin dumm. Ich schaffe das nie.“ Du hast die üblichen Mittel: Noten, Zusatzaufgaben, ein Gespräch mit den Eltern.
+? Womit fängst du an?
++ Mit ihm reden und ihm eine Aufgabe geben, die er schafft || Er hat sie gelöst. Und gesagt: „Die war ja auch leicht.“ Verzweiflung kann sogar den Erfolg wegerklären.
+- Eine Fünf geben: Dann strengt er sich an || Er nickte, als hätte er darauf gewartet. Die Fünf hat seinen Satz bestätigt.
+- Abwarten: In dem Alter vergeht das von selbst || Eine Woche später sitzt er in der letzten Reihe und holt das Heft nicht mehr heraus.
+* Die Stimme, die sagt: „Du schaffst das nie“
+Ein Monat ist vergangen. In der Konferenz heißt es: „Sie haben alles getan. Er kommt nicht mit. Er muss die Klasse wechseln.“ Du bist müde und glaubst es fast selbst.
+? Was antwortest du?
++ Ich gebe ihn nicht auf. Geben Sie mir noch Zeit || Gründe hast du keine. Aber aus irgendeinem Grund widerspricht dir niemand.
+- Wenn alle das meinen, dann soll er wechseln || Du nimmst den Stift, um zu unterschreiben — und legst ihn wieder hin.
+- Das sollen die Eltern entscheiden || Die Mutter kommt und sagt: „Sie sind der Letzte, der an ihn glaubt.“ Entscheiden musst du.
+* Der Wille, nicht aufzugeben, wenn die Gründe zu Ende sind
+Zu Hause liegt ein Buch hinter Schloss und Riegel. Vier Generationen von Lehrern haben es weitergegeben und das Kostbarste hineingeschrieben: Worte, durch die auch der verlorenste Schüler wieder an sich glaubte. Auf dem Einband steht: „Niemandem zeigen.“
+? Wofür öffnest du es?
++ Um diese Stimme zu besiegen. Ich lese es mit Dani, von der ersten bis zur letzten Seite || Er liest, und sein Gesicht wird hell. „Gilt das alles auch für mich?“ — „Für dich.“ Und Dani holt sein Heft heraus.
+- Um die alte Handschrift zu bewundern || Eine schöne Schrift. Aber Dani sitzt noch immer in der letzten Reihe.
+- Um in der Konferenz einen Vortrag zu halten || Die Kollegen hätten geklatscht. Und Dani hätte kein Wort davon gehört. Du schließt das Buch.
+* Das Buch der Lehrer: Man zeigte es niemandem
+Mai. Dani geht von selbst an die Tafel. Ein Kollege hört von dem Buch: „Das ist ja ein Schatz! Hängen wir es in den Schaukasten, alle sollen es lesen.“
+? Wie entscheidest du?
++ Meine eigene Seite hineinschreiben und es wieder einschließen — bis wieder ein Kind gerettet werden muss || Das Schloss ist zu. Und Dani erklärt in der Pause seinem Nachbarn etwas.
+- In den Schaukasten hängen: Es soll alle ermutigen || Im Schaukasten ist es nur ein altes Buch. Du nimmst es wieder heraus: Es ist nicht zum Zeigen da.
+- In jeder Stunde herausholen, wenn es doch hilft || Beim dritten Mal würde keiner mehr hinsehen. Du legst es an seinen Platz.
+* Das Buch wurde nur für den Sieg über die Verzweiflung geöffnet
+@ business | Dir gehört eine Familienfabrik mit vierzig Leuten | Ruin
+Ein großer Konkurrent verkauft mit Verlust, damit du schließen musst. In einem Monat ist die Hälfte der Aufträge weg. Du hast die üblichen Mittel: Geld in der Kasse, Rabatte, Werbung.
+? Womit fängst du an?
++ Die wichtigsten Kunden halten und ausrechnen, wie lange das Geld reicht || Die wichtigsten Kunden sind geblieben. Aber die Rechnung ist klar: Das Geld reicht bis Monatsende.
+- Abwarten: Der Markt regelt das || In einer Woche sind drei weitere Kunden weg. Genau darauf hat der Konkurrent gehofft: dass du wartest.
+- An der Qualität sparen: Das ist billiger || Schon die erste Lieferung kam zurück. Fast hättest du dem Konkurrenten die Arbeit abgenommen.
+* Der, der die Fabrik schließen will
+Die letzte Woche. Der Buchhalter sagt: „Nach den Zahlen ist es vorbei. Verkaufen Sie, das versteht jeder.“ In der Halle brennt noch Licht.
+? Was antwortest du?
++ Wir verkaufen nicht. Die Fabrik wird laufen — wir finden einen Weg || Die Zahlen sind dieselben. Aber der Buchhalter klappt den Ordner „Verkauf“ zu und öffnet einen neuen.
+- Mit Zahlen kann man nicht streiten, wir verkaufen || Der Vertrag liegt auf dem Tisch. Vierzig Namen stehen auf der Liste der Mitarbeiter. Du unterschreibst nicht.
+- Das soll der Beirat entscheiden, mir ist alles recht || Der Beirat hat entschieden, dass du entscheidest.
+* Der Wille, sich gegen alle Zahlen nicht zu ergeben
+In Großvaters Büro steht ein Tresor. Drei Generationen haben das Beste von allem, was sie verdient hatten, hineingelegt und kein Wort davon gesagt. Im Testament steht ein Satz: „Niemandem zeigen.“ Die Nummer kennst nur du.
+? Wofür öffnest du ihn?
++ Um die Fabrik zu verteidigen. Alles in die Arbeit stecken, in die Halle || Eine neue Maschine, bezahltes Material, Lohn zur rechten Zeit. Die Leute stellen her, was der Konkurrent nicht hat.
+- Um zu erfahren, wie reich wir sind || Eine schöne Summe. Aber die Halle läuft davon nicht. Nicht dafür haben drei Generationen geschwiegen.
+- Für ein neues Auto: Partner achten auf so etwas || Ein gutes Auto. Nur gäbe es bald nichts mehr, wohin man damit fährt. Du schließt den Tresor.
+* Großvaters Tresor: Niemand wusste davon
+Ein Jahr ist vergangen. Der Konkurrent ist weg, die Fabrik steht. Dein jüngerer Bruder schlägt vor: „Erzählen wir in der Werbung von dem Tresor und nehmen wir uns daraus etwas für die Feste.“
+? Wie entscheidest du?
++ Den Tresor wieder füllen und schließen — für die, die einmal um die Fabrik kämpfen müssen || Der Tresor ist zu. Jetzt legst du hinein, und auch du sagst kein Wort.
+- In der Werbung erzählen: Die Geschichte ist schön || Einen Tag später würde jeder Lieferant nach dem Tresor fragen. Du ziehst die Werbung zurück.
+- Immer ein wenig nehmen: Geld soll Freude machen || Beim nächsten Unglück läge dort nur noch Großvaters Zettel. Du legst das Geld zurück.
+* Der Tresor wurde nur für den Sieg geöffnet
+@ home | Du bist es, der die Familie zusammenhält | Kränkung
+Zwei deiner erwachsenen Kinder haben sich zerstritten und reden nicht mehr miteinander. Am gemeinsamen Tisch bleiben zwei Stühle leer. Du hast die üblichen Mittel: Anrufe, gutes Zureden, Kuchen am Freitag.
+? Womit fängst du an?
++ Beide anrufen und zuhören, ohne jemanden zu beschuldigen || Beide redeten lange. Und beide hörten gleich auf: „Der andere soll zuerst anrufen.“
+- Entscheiden, wer schuld ist, und es ihm sagen || Jetzt sind beide gekränkt — auch von dir.
+- So tun, als wäre nichts || Am Tisch redet man über das Wetter. Die Stühle fehlen immer noch.
+* Die Kränkung, die die Familie zerreißt
+Ein halbes Jahr ist vergangen. Das Zureden ist am Ende. Man rät dir: „Sie sind erwachsen. Du hast alles getan. Leb in Ruhe.“ Und du bist sehr müde.
+? Was antwortest du?
++ Nein. Sie werden wieder an einem Tisch sitzen || Wie — das weißt du nicht. Aber am Freitag stellst du wieder alle Teller hin.
+- Vielleicht stimmt es. Wie lange denn noch || Du räumst zwei Teller in den Schrank. Und eine Minute später holst du sie wieder heraus.
+- Sollen sie das selbst regeln || Das tun sie: jeder in seiner Wohnung, jeder allein.
+* Der Wille, nicht aufzugeben, wenn alles Zureden zu Ende ist
+Im Schrank liegt das Kästchen deiner Urgroßmutter. Es geht von Generation zu Generation, und man zeigt es niemandem. Darin liegt das Kostbarste der Familie: Briefe, in denen die Urgroßeltern schreiben, wie sie einander lieben, ihre Kinder und alle, die noch geboren werden.
+? Wofür öffnest du es?
++ Um die Kränkung zu besiegen. Es beiden zu lesen geben || Sie lasen es jeder für sich. Am Abend klingelten zwei an der Tür: Sie hatten sich vor dem Haus getroffen.
+- Um zu sehen, ob etwas Wertvolles drin ist || Ein kleiner Ring und ein Knopf. Das Wertvollste hättest du fast ungelesen zurückgelegt.
+- Um den Nachbarn etwas erzählen zu können || Die Briefe sind wirklich wunderbar. Aber nicht dafür haben drei Generationen sie gehütet. Du schließt den Deckel.
+* Das Kästchen: Niemand bekam es zu sehen
+Freitag, alle Stühle sind besetzt. Der Enkel sagt: „Was für Briefe! Stellen wir sie ins Internet, das gibt tausend Likes.“
+? Wie entscheidest du?
++ Das Kästchen schließen und aufbewahren — bis man wieder versöhnen muss || Das Kästchen steht im Schrank. Und am Tisch streitet schon jemand, wer das letzte Stück bekommt.
+- Ins Internet stellen: Alle sollen sich freuen || Unter Urgroßvaters Brief würde ein Fremder etwas Spöttisches schreiben. Du gibst die Briefe nicht her.
+- Ins Regal stellen, wo es jeder sieht || In einem Monat lägen Batterien darin. Du bringst es zurück in den Schrank.
+* Das Kästchen wurde nur für den Sieg über die Kränkung geöffnet

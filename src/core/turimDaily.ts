@@ -2,7 +2,7 @@
  * «Бааль ґа-Турим на каждый день» — урок-комментарий, прочитанный за неделю главы, как отрывок дня Пророков и Писаний:
  * по два комментария в день с воскресенья по пятницу. У урока с `Lesson.daily` (Толдот и дальше) — его 12 пунктов с полными
  * комментариями и объяснениями; у прежних уроков — 12 пар Memo по порядку стихов (слова Бааль ґа-Турима из пары, её перевод,
- * объяснение и «Чему это учит?»), стих — `torah-<глава>-<стих>` (scripts/fetch-sources.py). День N (1 — воскресенье … 6 — пятница) —
+ * объяснение и «Чему это учит?»), стих — `torah-<глава>-<стих>`, с книги Шмот — `torah-ex-<глава>-<стих>` (scripts/fetch-sources.py). День N (1 — воскресенье … 6 — пятница) —
  * `#/<slug>/day/N`, сегодняшний — `#/turim`. Дата дня — от Шабата главы (`PARSHIOT[…].shabbat`): воскресенье = Шабат − 6.
  * «Я прочитал(а)» — `niflaot:turim-done` = { `<slug>:<N>`: время отметки, с (снятая — со знаком минус) },
  * синхронизируется с аккаунтом (src/core/sync.ts), день отметки — день серии учёбы (src/core/habit.ts).
@@ -13,6 +13,7 @@ import type { Lesson } from '../lessons/types';
 import { markStudied } from './habit';
 import { earn } from './coins';
 import { addDays } from './restDays';
+import { placeOfId, torahVerseId } from './torahPlace';
 
 export const TURIM_DAYS = 6;
 export const PER_DAY = 2;
@@ -41,8 +42,11 @@ export interface DayEntry {
   memo?: number;
 }
 
-/** chapter and verse of a Baal HaTurim source id: 'bht-24-60-1' → [24, 60] */
-const cv = (id: string) => id.split('-').slice(1, 3).map(Number) as [number, number];
+/** chapter and verse of a source id: 'bht-24-60-1' → [24, 60], 'torah-ex-3-18' → [3, 18] (src/core/torahPlace.ts) */
+const cv = (id: string): [number, number] => {
+  const p = placeOfId(id);
+  return p ? [p.c, p.v] : [NaN, NaN];
+};
 
 /** The 12 comments of a lesson, in order: its own `daily`, else its Memo pairs in the order of the verses. */
 export function dailyEntries(lesson: Lesson): DayEntry[] {
@@ -56,7 +60,7 @@ export function dailyEntries(lesson: Lesson): DayEntry[] {
   return lesson.memo.items
     .map((it, k) => ({ k, cv: cv(it.source) }))
     .sort((a, b) => a.cv[0] - b.cv[0] || a.cv[1] - b.cv[1] || a.k - b.k)
-    .map(({ k, cv: [c, v] }) => ({ verse: `torah-${c}-${v}`, ref: `${c}:${v}`, memo: k }));
+    .map(({ k, cv: [c, v] }) => ({ verse: torahVerseId(placeOfId(lesson.memo!.items[k].source)?.book ?? 'Genesis', c, v), ref: `${c}:${v}`, memo: k }));
 }
 
 /** The lesson is read day by day (a commentary lesson with its own `daily` or 12 Memo pairs). */

@@ -1,0 +1,503 @@
+{
+ "day": 4,
+ "map": [
+  1,
+  0,
+  2,
+  3
+ ],
+ "pro": {
+  "engineer": {
+   "role": "Du leitest eine Bergbahn",
+   "gauge": "Lawine",
+   "scenes": [
+    {
+     "t": "Eine Lawine hat den Tunnel verschüttet, drinnen steht ein Zug mit Menschen. Ein Brief der Eigentümer kommt: „Die Fracht im letzten Wagen ist teuer, rettet zuerst sie. Die Kosten dürfen nicht höher sein als der Wert der Fracht.“",
+     "q": "Wofür kämpfst du?",
+     "o": [
+      {
+       "x": "Für die Menschen. Die Lawine muss weichen, und den Preis zähle ich nicht",
+       "a": "Du zerreißt den Brief. Jetzt hat diese Arbeit keine Obergrenze mehr — nur noch ein Ziel."
+      },
+      {
+       "x": "Für die Fracht: Sie bezahlt die Arbeit",
+       "a": "Du rechnest: Die Fracht ist zwei Maschinen wert. Zwei Maschinen reichen nicht einmal für den Anfang. Aus dem Tunnel klopft es."
+      },
+      {
+       "x": "Dafür, im Budget zu bleiben",
+       "a": "Das Budget war nach zwei Metern Schnee zu Ende. Das Klopfen ist leiser geworden."
+      }
+     ],
+     "clue": "Ein Kampf nicht um Beute, sondern um die Lawine zu besiegen"
+    },
+    {
+     "t": "Der Hang bewegt sich noch, die Leute stehen am Rand und schauen auf dich. Keiner weiß, ob er noch einmal abgeht.",
+     "q": "Wo bist du?",
+     "o": [
+      {
+       "x": "Vorn, im Schnee: Von dort gebe ich die Anweisungen",
+       "a": "Du machst den ersten Schritt. Sofort hört man hinter dir die Schaufeln."
+      },
+      {
+       "x": "In der Zentrale: Wer leitet, muss in Sicherheit sein",
+       "a": "Vom Fenster siehst du, dass sich niemand gerührt hat. Du gehst zu ihnen hinaus."
+      },
+      {
+       "x": "Zu Hause am Telefon: Ich habe eine Vertretung",
+       "a": "Die Vertretung fragt: „Und wo sind Sie?“ Du setzt schon den Helm auf."
+      }
+     ],
+     "clue": "Wer für den Sieg auch sich selbst nicht schont"
+    },
+    {
+     "t": "Hinter dem Bahnhof steht eine Halle. Schon dein Vater und dein Großvater haben sie gefüllt: Schneemobile, Treibstoff, Bohrer. Niemand weiß, was darin ist. „Nehmen wir ein Drittel“, sagt der Lagerverwalter, „vielleicht braucht man den Rest noch.“",
+     "q": "Wie viel gibst du?",
+     "o": [
+      {
+       "x": "Alles, ohne zu zählen",
+       "a": "Die Tore stehen weit offen. Der Verwalter wollte eine Liste führen — und hat den Bleistift weggelegt."
+      },
+      {
+       "x": "Ein Drittel: der Rest für schlechte Zeiten",
+       "a": "Die schlechte Zeit ist heute. In einer Stunde ist das Drittel weg."
+      },
+      {
+       "x": "Einen Teil verkaufen und eine Firma beauftragen",
+       "a": "Die Firma kommt am Montag. Die Luft in den Wagen reicht bis zum Abend."
+      }
+     ],
+     "clue": "Die Halle der Väter, geöffnet ohne zu zählen"
+    },
+    {
+     "t": "Bohrer und Treibstoff sind da. Neben dir stehen die Abteilungsleiter und einfache Arbeiter mit Schaufeln.",
+     "q": "Wer bekommt das alles?",
+     "o": [
+      {
+       "x": "Die Arbeiter am Schnee — über die Leiter, aber noch heute und bis zum letzten Kanister",
+       "a": "Am Abend stößt der Jüngste den Bohrer durch. Aus dem Dunkel drückt ihm jemand die Hand."
+      },
+      {
+       "x": "Die Leiter: Sie verteilen es, wie sie es für richtig halten",
+       "a": "Die Maschinen stehen vor der Zentrale. Am Schnee gräbt man mit Schaufeln. Du fährst die erste selbst hinunter."
+      },
+      {
+       "x": "Die Erfahrensten, die anderen sollen sich ausruhen",
+       "a": "Erfahrene gibt es vier. Der Schnee braucht hundert."
+      }
+     ],
+     "clue": "Einfache Arbeiter am Schnee: Sie sind durchgekommen"
+    }
+   ]
+  },
+  "doctor": {
+   "role": "Du leitest die Medizin in einer Bergregion",
+   "gauge": "Seuche",
+   "scenes": [
+    {
+     "t": "In einem fernen Dorf ist eine Krankheit ausgebrochen. Eine Firma bietet an: „Fahren Sie hin und sammeln Sie Daten für unser Medikament. Wir zahlen genau so viel, wie es einbringt.“",
+     "q": "Wofür fährst du hin?",
+     "o": [
+      {
+       "x": "Damit die Krankheit aus dem Dorf verschwindet. Daten — wenn Zeit bleibt",
+       "a": "Du lehnst den Vertrag ab. Es ist weniger Geld da, aber niemand sagt dir „genug“."
+      },
+      {
+       "x": "Für die Daten: Sie helfen später anderen",
+       "a": "Laut Vertrag reist du am fünften Tag ab. Die Krankheit lebt nicht nach Vertrag."
+      },
+      {
+       "x": "Für den Bericht, dass wir reagiert haben",
+       "a": "Der Bericht ist vor der Abfahrt fertig. Im Dorf wird ihn niemand lesen."
+      }
+     ],
+     "clue": "Ein Kampf nicht um Gewinn, sondern um die Krankheit zu besiegen"
+    },
+    {
+     "t": "Die Straße ist gesperrt, das Dorf hat Angst, die Ärzte sehen einander an: Wer geht als Erster hinein?",
+     "q": "Was tust du?",
+     "o": [
+      {
+       "x": "Ich gehe vor allen anderen hinein, gleich ins erste Haus",
+       "a": "Hinter dir kommt eine Schwester, dann noch drei. Nach einer Stunde sind alle Fenster hell."
+      },
+      {
+       "x": "Ich leite alles am Telefon",
+       "a": "Die Verbindung steht. Aber die Kranken fragen: „Kommt denn auch jemand?“"
+      },
+      {
+       "x": "Ich schicke die Jungen: Sie brauchen Erfahrung",
+       "a": "Die Jüngste sieht dich an und wartet. Du nimmst die Tasche."
+      }
+     ],
+     "clue": "Wer für den Sieg auch sich selbst nicht schont"
+    },
+    {
+     "t": "Es gibt einen Vorrat der allerbesten Medikamente. Ärzte haben ihn über Jahre für dich gesammelt, Ampulle für Ampulle, und niemandem gezeigt. Der Verwalter bittet: „Nach Vorschrift, eine Dosis pro Familie.“",
+     "q": "Wie viel gibst du?",
+     "o": [
+      {
+       "x": "Alles, ohne Vorschrift",
+       "a": "Die Kisten stehen im Schnee direkt vor den Türen. Niemand verlangt eine Unterschrift."
+      },
+      {
+       "x": "Nach Vorschrift, das ist gerechter",
+       "a": "Gerecht und zu wenig. Am dritten Tag war die Vorschrift erfüllt und die Krankheit noch da."
+      },
+      {
+       "x": "Die Hälfte: Vielleicht beginnt es noch anderswo",
+       "a": "Es beginnt anderswo, wenn man es hier nicht aufhält."
+      }
+     ],
+     "clue": "Der Vorrat, gegeben ohne Vorschrift"
+    },
+    {
+     "t": "Die Medizin ist da. In der Zentrale sitzen die Teamleiter, von Haus zu Haus gehen einfache Pflegerinnen.",
+     "q": "Wer bekommt sie?",
+     "o": [
+      {
+       "x": "Die Pflegerinnen, die an den Betten stehen — über die Leiter, aber alles",
+       "a": "Die letzte Tür schließt eine Pflegerin, deren Namen du nicht kanntest. Die Krankheit ist fort."
+      },
+      {
+       "x": "Sie soll in der Zentrale bleiben: Ausgabe auf Antrag",
+       "a": "Am Morgen hast du vierzig Anträge und vierzig Häuser ohne Schlaf."
+      },
+      {
+       "x": "Nur die Ärzte: Andere können sich irren",
+       "a": "Ärzte gibt es fünf, Häuser zweihundert. Du verteilst die Kisten an die Pflegerinnen."
+      }
+     ],
+     "clue": "Einfache Pflegerinnen an den Betten: Sie haben gesiegt"
+    }
+   ]
+  },
+  "dev": {
+   "role": "Du leitest einen Dienst, der vermisste Menschen sucht",
+   "gauge": "Chaos",
+   "scenes": [
+    {
+     "t": "Ein Orkan, die Verbindungen reißen ab, Menschen suchen einander. Ein Investor schreibt: „Der beste Moment, um Nutzer zu gewinnen! Geben Sie für Server nicht mehr aus, als die Werbung bringt.“",
+     "q": "Wofür arbeitest du heute?",
+     "o": [
+      {
+       "x": "Dafür, dass jeder gefunden wird",
+       "a": "Du schaltest die Werbung ab. Mit ihr ist auch die Obergrenze verschwunden."
+      },
+      {
+       "x": "Für die Nutzer: Die können wir später brauchen",
+       "a": "Der Bildschirm bietet einer Mutter ein Abo an. Sie macht ihn zu."
+      },
+      {
+       "x": "Für das Budget: Wir müssen über den Monat kommen",
+       "a": "Das Budget ist heil. Die Suche fiel um Mitternacht aus."
+      }
+     ],
+     "clue": "Arbeit nicht für die Einnahmen, sondern um das Chaos zu besiegen"
+    },
+    {
+     "t": "Das Hauptsystem hält nicht bis zum Morgen. Zum Umschalten muss jemand das Risiko übernehmen und mit seinem Namen unterschreiben.",
+     "q": "Wer ist das?",
+     "o": [
+      {
+       "x": "Ich. Und ich bleibe hier, bei allen anderen",
+       "a": "Unter dem Befehl steht dein Name. Im Chat fragt keiner mehr „und wenn …?“, alle arbeiten."
+      },
+      {
+       "x": "Wer heute Dienst hat",
+       "a": "Der Mann im Dienst schweigt. Er ist zweiundzwanzig und hat Angst. Du setzt dich neben ihn und unterschreibst selbst."
+      },
+      {
+       "x": "Niemand: Wir warten, vielleicht hält es",
+       "a": "Es hat nicht gehalten. Jetzt ist das Umschalten doppelt so schwer."
+      }
+     ],
+     "clue": "Wer für den Sieg auch sich selbst riskiert"
+    },
+    {
+     "t": "Die Firma hat einen Schatz: die stärksten Server, die es gibt. Die früheren Besitzer haben sie zwanzig Jahre lang gesammelt und niemandem gezeigt. „Öffnen wir ein Zehntel“, rät der Buchhalter.",
+     "q": "Wie viel öffnest du?",
+     "o": [
+      {
+       "x": "Alles",
+       "a": "Der Buchhalter schaltet den Taschenrechner aus. Die Suche antwortet wieder in einer Sekunde."
+      },
+      {
+       "x": "Ein Zehntel: Für mehr gibt es keine Berechnung",
+       "a": "Das Zehntel hat für zwanzig Minuten gereicht."
+      },
+      {
+       "x": "Wir vermieten sie an andere Suchdienste",
+       "a": "Der Vertrag ist am Mittwoch fertig. Gesucht wird heute."
+      }
+     ],
+     "clue": "Die Server früherer Jahre, geöffnet ohne zu zählen"
+    },
+    {
+     "t": "Jetzt ist genug Leistung da. In der Leitung sind die Abteilungsleiter und tausend Freiwillige, die dasitzen und Namen vergleichen.",
+     "q": "Wem gibst du Zugang?",
+     "o": [
+      {
+       "x": "Den Freiwilligen — über die Leiter, aber jedem",
+       "a": "Um fünf Uhr früh findet ein Freiwilliger aus einer fernen Kleinstadt den letzten Jungen."
+      },
+      {
+       "x": "Den Leitern: Auf sie ist mehr Verlass",
+       "a": "Leiter gibt es acht. Namen gibt es neuntausend."
+      },
+      {
+       "x": "Den besten Analysten, die anderen stören",
+       "a": "Die Analysten berechnen Wahrscheinlichkeiten. Aber die Großmutter erkennt ein Freiwilliger an ihrem Tuch."
+      }
+     ],
+     "clue": "Einfache Freiwillige: Sie haben gefunden"
+    }
+   ]
+  },
+  "teacher": {
+   "role": "Du leitest eine Dorfschule",
+   "gauge": "Dunkelheit",
+   "scenes": [
+    {
+     "t": "Die Schule soll schließen, die Kinder blieben ohne Unterricht. Ein Spender bietet an: „Behalten wir eine Klasse, die begabteste, für die Werbung. Geld gebe ich genau für sie.“",
+     "q": "Wofür kämpfst du?",
+     "o": [
+      {
+       "x": "Dafür, dass alle lernen",
+       "a": "Der Spender geht. Dafür schreibt dir jetzt niemand mehr vor, für wie viele Kinder es reicht."
+      },
+      {
+       "x": "Für die eine Klasse: besser als nichts",
+       "a": "Du schlägst die Liste auf, um die anderen zu streichen. Die Hand will nicht."
+      },
+      {
+       "x": "Für das Gebäude: Es ist zu schade",
+       "a": "Das Gebäude steht. Drinnen ist es still, und das ist das Schlimmste."
+      }
+     ],
+     "clue": "Ein Kampf nicht um Gewinn, sondern um die Dunkelheit zu besiegen"
+    },
+    {
+     "t": "Winter, keine Heizung, die Lehrer warten ab: Kommt morgen überhaupt jemand zum Unterricht?",
+     "q": "Was tust du?",
+     "o": [
+      {
+       "x": "Ich komme vor allen anderen, heize den Ofen und fange an",
+       "a": "Um acht sind es zwei. Um neun ist die halbe Klasse da, und an der Tafel stehen zwei Lehrer."
+      },
+      {
+       "x": "Ich verschicke eine Anordnung, dass Unterricht ist",
+       "a": "Die Anordnung hängt. Darunter ist es kalt."
+      },
+      {
+       "x": "Ich warte auf eine Entscheidung von oben",
+       "a": "Von oben fällt nur Schnee."
+      }
+     ],
+     "clue": "Wer für den Sieg auch sich selbst nicht schont"
+    },
+    {
+     "t": "Frühere Direktoren haben hundert Jahre lang Bücher und Geräte gesammelt und eingeschlossen: „Schonen.“ Der Hausmeister bittet: „Geben wir ein Buch pro Klasse aus, sie machen sie ja doch kaputt.“",
+     "q": "Wie viel gibst du heraus?",
+     "o": [
+      {
+       "x": "Alles, bis zum letzten Regal",
+       "a": "Bis Mittag sind die Regale leer, und im Flur liest man gleich auf dem Boden."
+      },
+      {
+       "x": "Ein Buch pro Klasse",
+       "a": "Sie lesen der Reihe nach. Der Letzte ist im Frühling dran."
+      },
+      {
+       "x": "Hinter Glas ausstellen: Sie sollen sehen, wie reich wir sind",
+       "a": "Die Kinder drücken die Nase an das Glas. Du suchst den Schlüssel."
+      }
+     ],
+     "clue": "Gesammelt in hundert Jahren, gegeben ohne zu zählen"
+    },
+    {
+     "t": "Die Bücher sind da. In der Schule gibt es Stellvertreter, Fachleute für Methodik — und einfache Lehrer, die jeden Abend von Haus zu Haus gehen.",
+     "q": "Wer bekommt die Bücher?",
+     "o": [
+      {
+       "x": "Die Lehrer, die von Haus zu Haus gehen — über die Stellvertreter, aber alle Bücher",
+       "a": "Im März wird die Schule geprüft. Alle können lesen. Die Kommission klappt schweigend die Mappe zu."
+      },
+      {
+       "x": "Die Fachleute: Sie machen einen Plan",
+       "a": "Der Plan ist wunderbar, zwölf Seiten. Die Bücher liegen darunter."
+      },
+      {
+       "x": "Die besten Schüler: Sie wissen es zu schätzen",
+       "a": "Die Besten sind durch. Und am Abend geht der Lehrer zu dem, der nicht lesen kann — mit leeren Händen."
+      }
+     ],
+     "clue": "Einfache Lehrer: Sie haben gesiegt"
+    }
+   ]
+  },
+  "business": {
+   "role": "Dir gehört eine Bäckerei",
+   "gauge": "Hunger",
+   "scenes": [
+    {
+     "t": "Ein Schneesturm hat die Stadt abgeschnitten, Brot gibt es noch für einen Tag. Ein Händler schlägt vor: „Verdreifachen Sie den Preis und backen Sie genau so viel, wie sich lohnt.“",
+     "q": "Wofür heizt du die Öfen?",
+     "o": [
+      {
+       "x": "Damit niemand in der Stadt hungrig bleibt",
+       "a": "Du nimmst das Preisschild ab. Mit ihm verschwindet die Frage, wie viel man backen soll."
+      },
+      {
+       "x": "Für die Einnahmen: So eine Gelegenheit gibt es nur einmal",
+       "a": "Am Abend ist die Kasse voll, und in deiner Straße können hungrige Kinder nicht schlafen."
+      },
+      {
+       "x": "Um die Kosten zu decken",
+       "a": "Bis Mittag sind die Kosten gedeckt. Die Schlange reicht noch bis zur Ecke."
+      }
+     ],
+     "clue": "Backen nicht für Gewinn, sondern um den Hunger zu besiegen"
+    },
+    {
+     "t": "Das Mehl muss aus einem fernen Lager geholt werden, durch den Sturm. Die Fuhrleute stehen unschlüssig an der Tür.",
+     "q": "Wer fährt?",
+     "o": [
+      {
+       "x": "Ich fahre den ersten Schlitten",
+       "a": "Du bist noch nicht an der Brücke, da klingelt hinter dir schon der zweite."
+      },
+      {
+       "x": "Wem ich am meisten zahle",
+       "a": "Der Preis steigt, aber niemand steht auf."
+      },
+      {
+       "x": "Niemand: Wir warten ab",
+       "a": "Der Sturm kann warten. Der Hunger nicht."
+      }
+     ],
+     "clue": "Wer für den Sieg auch sich selbst nicht schont"
+    },
+    {
+     "t": "Unter der Bäckerei liegt ein Keller. Großvater und Vater haben dort Korn, Öl und Honig gelagert und niemandem davon erzählt. Zu Hause fragt man dich: „Behalten wir die Hälfte für uns?“",
+     "q": "Wie viel gibst du?",
+     "o": [
+      {
+       "x": "Alles",
+       "a": "Jemand nickt und nimmt das Schloss ab. Ein Sack nach dem anderen kommt herauf, keiner zählt sie."
+      },
+      {
+       "x": "Die Hälfte: Wir haben auch Kinder",
+       "a": "Am dritten Tag war die Hälfte zu Ende. Der Sturm nicht."
+      },
+      {
+       "x": "Auf Kredit, gegen Unterschrift",
+       "a": "Die Zettel sind nass vom Schnee. Man kann sie nicht mehr lesen."
+      }
+     ],
+     "clue": "Der Keller der Väter, geöffnet ohne zu zählen"
+    },
+    {
+     "t": "Das Brot ist fertig. Im Hof stehen Verwalter mit Papieren und Jungen mit Körben, die es austragen.",
+     "q": "Wem gibst du das Brot?",
+     "o": [
+      {
+       "x": "Den Jungen — über die Verwalter, aber alles und sofort",
+       "a": "Das letzte Brot trägt der Jüngste, bis zum Bauch im Schnee. In einem Fenster geht Licht an."
+      },
+      {
+       "x": "Den Verwaltern: Sie sollen Listen machen",
+       "a": "Die Listen sind genau. Das Brot wird kalt."
+      },
+      {
+       "x": "Wer kommt, bekommt",
+       "a": "Die Alten kommen nicht. Zu ihnen muss man hingehen."
+      }
+     ],
+     "clue": "Einfache Jungen mit Körben: Sie haben die Stadt satt gemacht"
+    }
+   ]
+  },
+  "home": {
+   "role": "In deiner Familie ist ein Unglück: Der jüngere Bruder ist unter Spieler geraten",
+   "gauge": "Sog",
+   "scenes": [
+    {
+     "t": "Der Onkel sagt: „Holen wir wenigstens zurück, was er verspielt hat. Dafür geben wir etwas aus, mehr nicht.“",
+     "q": "Wofür kämpfst du?",
+     "o": [
+      {
+       "x": "Für ihn selbst. Das Geld kommt ganz zuletzt",
+       "a": "Der Onkel faltet den Zettel mit der Summe zusammen. Eine Obergrenze gibt es nicht mehr — es gibt den Bruder."
+      },
+      {
+       "x": "Für das Geld: Das kann man wenigstens zählen",
+       "a": "Das Geld ist wieder da. Eine Woche später hat er es erneut verspielt."
+      },
+      {
+       "x": "Dafür, dass die Nachbarn nichts erfahren",
+       "a": "Sie haben nichts erfahren. Und er hat verstanden, dass man sich für ihn schämt."
+      }
+     ],
+     "clue": "Ein Kampf nicht um das Verlorene, sondern um das Unglück zu besiegen"
+    },
+    {
+     "t": "Er geht nicht ans Telefon. Man muss ihn nachts holen, an einem Ort, wo keiner hinwill.",
+     "q": "Wer fährt?",
+     "o": [
+      {
+       "x": "Ich. Jetzt",
+       "a": "An der Tür holt dich deine Schwester ein: „Ich komme mit.“ Dann springt auch das Auto des Onkels an."
+      },
+      {
+       "x": "Wir rufen morgen früh an",
+       "a": "Am Morgen meldete sich eine fremde Stimme."
+      },
+      {
+       "x": "Der Onkel soll fahren: Er ist streng",
+       "a": "Vor den Strengen hat er ja Angst. Du suchst schon die Schlüssel."
+      }
+     ],
+     "clue": "Wer für den Sieg auch sich selbst nicht schont"
+    },
+    {
+     "t": "Er ist zu Hause, aber allein schafft er es nicht. Es gibt den besten Psychologen: Von ihm ging bisher jeder gesund nach Hause. Er kostet so viel, wie in der Schatulle der Familie liegt. Schon Großvater und Urgroßvater haben sie gefüllt, nicht einmal die Nachbarn wissen davon.",
+     "q": "Wie viel gibst du?",
+     "o": [
+      {
+       "x": "Alles, bis zur letzten Münze. Für so einen Tag wurde gespart",
+       "a": "Die Schatulle ist leer, und Mama lächelt: „Großvater wäre glücklich.“ Am Morgen fährt der Bruder zum Besten."
+      },
+      {
+       "x": "Die Hälfte: Das reicht für einen einfacheren",
+       "a": "Der einfachere verspricht, es zu versuchen. Aber hier muss man nicht versuchen, sondern siegen."
+      },
+      {
+       "x": "Nichts: Die Schatulle wurde so viele Jahre gehütet",
+       "a": "Gehütet — wofür? Mama stellt sie schweigend auf den Tisch und öffnet sie."
+      }
+     ],
+     "clue": "Der Schatz der Familie, gegeben bis zur letzten Münze"
+    },
+    {
+     "t": "Der Psychologe sagt: „Wie man siegt, weiß ich. Aber siegen wird, wer jeden Tag bei ihm ist.“ Es gibt einen Cousin, der einfach mit ihm zur Arbeit geht.",
+     "q": "Wer braucht deine Hilfe und deine Kraft?",
+     "o": [
+      {
+       "x": "Der, der jeden Tag mit ihm geht. Der Psychologe zeigt ihm, wie, und wir geben ihm alles, was er braucht",
+       "a": "Ein Jahr später ist der Bruder gesund und nimmt selbst einen Jungen aus der Nachbarschaft mit zur Arbeit. Der Cousin geht einfach nebenher."
+      },
+      {
+       "x": "Nur der Psychologe, und wir halten uns heraus",
+       "a": "„Ich führe“, antwortet er. „Aber wer ist morgens bei ihm?“"
+      },
+      {
+       "x": "Die Verwandten, die Rat geben: Sie sind klüger",
+       "a": "Ratschläge gibt es ein ganzes Buch voll. Geweckt hat ihn am Morgen wieder der Cousin."
+      }
+     ],
+     "clue": "Der einfach jeden Tag da ist: Er hat gesiegt"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Какой город Йехезкель нарисовал на кирпиче и «осадил»?",
+   "en": "Which city did Ezekiel draw on a brick and “besiege”?",
+   "de": "Welche Stadt zeichnete Jecheskel auf einen Ziegel und „belagerte“ sie?",
+   "uk": "Яке місто Єхезкель намалював на цеглині й «обложив»?"
+  },
+  "o": [
+   {
+    "ru": "Йерушалаим",
+    "en": "Jerusalem",
+    "de": "Jeruschalajim",
+    "uk": "Єрушалаїм"
+   },
+   {
+    "ru": "Столицу Вавилона",
+    "en": "The city of Babylon",
+    "de": "Die Stadt Babylon",
+    "uk": "Столицю Вавилона"
+   },
+   {
+    "ru": "Ниневию",
+    "en": "Nineveh",
+    "de": "Ninive",
+    "uk": "Ніневію"
+   },
+   {
+    "ru": "Йерихо",
+    "en": "Jericho",
+    "de": "Jericho",
+    "uk": "Єріхо"
+   }
+  ],
+  "e": {
+   "ru": "Слова люди пропускали мимо ушей, а такое зрелище не забудешь.",
+   "en": "Words went right past people’s ears, but a sight like that is not forgotten.",
+   "de": "Worte ließen die Leute an sich vorbeirauschen, aber so einen Anblick vergisst man nicht.",
+   "uk": "Слова люди пропускали повз вуха, а такого видовища не забудеш."
+  }
+ },
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "Что показывал Йехезкель, когда ел хлеб по весу и пил воду мерой?",
+   "en": "What was Ezekiel showing when he ate bread by weight and drank water by measure?",
+   "de": "Was zeigte Jecheskel damit, dass er sein Brot abwog und Wasser nur nach Maß trank?",
+   "uk": "Що показував Єхезкель, коли їв хліб на вагу й пив воду мірою?"
+  },
+  "o": [
+   {
+    "ru": "Как будут жить люди в осаждённом Йерушалаиме",
+    "en": "How people would live in besieged Jerusalem",
+    "de": "Wie die Menschen im belagerten Jeruschalajim leben werden",
+    "uk": "Як житимуть люди в обложеному Єрушалаїмі"
+   },
+   {
+    "ru": "Как коэны должны готовиться к службе в Храме",
+    "en": "How Kohanim should prepare for the Temple service",
+    "de": "Wie sich Kohanim auf den Dienst im Tempel vorbereiten",
+    "uk": "Як коени мають готуватися до служби в Храмі"
+   },
+   {
+    "ru": "Как честно надо торговать на рынке",
+    "en": "How honestly one should trade in the market",
+    "de": "Wie ehrlich man auf dem Markt handeln soll",
+    "uk": "Як чесно треба торгувати на ринку"
+   },
+   {
+    "ru": "Как богато живут изгнанники в Вавилоне",
+    "en": "How richly the exiles live in Babylon",
+    "de": "Wie reich die Verbannten in Babylonien leben",
+    "uk": "Як заможно живуть вигнанці у Вавилоні"
+   }
+  ],
+  "e": {
+   "ru": "В осаде еду раздают не «сколько хочешь», а по граммам.",
+   "en": "Under siege, food is handed out gram by gram, not “as much as you want.”",
+   "de": "In einer Belagerung teilt man das Essen aufs Gramm genau ein, nicht „so viel du willst“.",
+   "uk": "В облозі їжу роздають не «скільки хочеш», а по грамах."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Что сделал Йехезкель с несколькими волосками из остриженных волос?",
+   "en": "What did Ezekiel do with a few of the hairs he had cut off?",
+   "de": "Was tat Jecheskel mit ein paar von seinen abgeschnittenen Haaren?",
+   "uk": "Що зробив Єхезкель із кількома волосинами з обстриженого волосся?"
+  },
+  "o": [
+   {
+    "ru": "Завязал их в край одежды",
+    "en": "He tied them into the edge of his garment",
+    "de": "Er band sie in den Saum seines Kleides",
+    "uk": "Зав’язав їх у край одежі"
+   },
+   {
+    "ru": "Послал их царю Цидкияґу",
+    "en": "He sent them to King Zedekiah",
+    "de": "Er schickte sie König Zidkijahu",
+    "uk": "Послав їх цареві Цідкіягу"
+   },
+   {
+    "ru": "Закопал их у реки Кевар",
+    "en": "He buried them by the River Chebar",
+    "de": "Er vergrub sie am Fluss Kewar",
+    "uk": "Закопав їх біля річки Кевар"
+   },
+   {
+    "ru": "Спрятал их в щели своего дома",
+    "en": "He hid them in a crack in the wall of his house",
+    "de": "Er versteckte sie in einem Spalt in der Hauswand",
+    "uk": "Сховав їх у щілині свого дому"
+   }
+  ],
+  "e": {
+   "ru": "Это знак «остатка»: даже в самом мрачном видении кто-то сохранён.",
+   "en": "They are a sign of the “remnant”: even in the darkest vision, some are kept safe.",
+   "de": "Sie sind ein Zeichen für den „Rest“: Sogar in der dunkelsten Vision bleibt jemand bewahrt.",
+   "uk": "Це знак «залишку»: навіть у найпохмурішому видінні когось збережено."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Как оправдывали себя старейшины, которых Йехезкель увидел в видении в потайной комнате?",
+   "en": "How did the elders whom Ezekiel saw in his vision, in a hidden room, excuse themselves?",
+   "de": "Wie rechtfertigten sich die Ältesten, die Jecheskel in seiner Vision in einer geheimen Kammer sah?",
+   "uk": "Як виправдовували себе старійшини, яких Єхезкель побачив у видінні в потаємній кімнаті?"
+  },
+  "o": [
+   {
+    "ru": "«Не видит нас Г-сподь»",
+    "en": "“The L-rd does not see us”",
+    "de": "„Der Ewige sieht uns nicht“",
+    "uk": "«Не бачить нас Г-сподь»"
+   },
+   {
+    "ru": "«Так велел нам царь»",
+    "en": "“The king told us to”",
+    "de": "„Der König hat es befohlen“",
+    "uk": "«Так звелів нам цар»"
+   },
+   {
+    "ru": "«Так делали наши отцы»",
+    "en": "“Our fathers did the same”",
+    "de": "„So haben es unsere Väter gemacht“",
+    "uk": "«Так робили наші батьки»"
+   },
+   {
+    "ru": "«Мы завтра всё исправим»",
+    "en": "“We will put it right tomorrow”",
+    "de": "„Morgen bringen wir es in Ordnung“",
+    "uk": "«Ми завтра все виправимо»"
+   }
+  ],
+  "e": {
+   "ru": "Они решили, что раз всё плохо, значит, Всевышний ушёл, — и обманули сами себя.",
+   "en": "They decided that since things were bad, the Almighty must have left — and they fooled themselves.",
+   "de": "Sie dachten: Wenn alles so schlecht ist, ist der Allmächtige wohl fort – und belogen sich selbst.",
+   "uk": "Вони вирішили, що раз усе погано, то Всевишній пішов, — і обманули самі себе."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Что мудрецы называют «малым святилищем», о котором говорит Йехезкель?",
+   "en": "What do our Sages say is the “little sanctuary” that Ezekiel speaks of?",
+   "de": "Was ist nach den Worten unserer Weisen das „kleine Heiligtum“, von dem Jecheskel spricht?",
+   "uk": "Що мудреці називають «малим святилищем», про яке говорить Єхезкель?"
+  },
+  "o": [
+   {
+    "ru": "Синагоги и дома учения",
+    "en": "Synagogues and houses of study",
+    "de": "Synagogen und Lehrhäuser",
+    "uk": "Синагоги й доми навчання"
+   },
+   {
+    "ru": "Царский дворец в Вавилоне",
+    "en": "The royal palace in Babylon",
+    "de": "Der Königspalast in Babylon",
+    "uk": "Царський палац у Вавилоні"
+   },
+   {
+    "ru": "Шатёр Авраґама",
+    "en": "Avraham’s tent",
+    "de": "Das Zelt Awrahams",
+    "uk": "Шатро Аврагама"
+   },
+   {
+    "ru": "Гробница Рахели",
+    "en": "Rachel’s Tomb",
+    "de": "Rachels Grab",
+    "uk": "Гробницю Рахелі"
+   }
+  ],
+  "e": {
+   "ru": "Большой Храм разрушили, а место, где молятся вместе, евреи строили везде, куда приходили.",
+   "en": "The great Temple was destroyed, but Jews built places to pray together wherever they came.",
+   "de": "Der große Tempel wurde zerstört, aber Orte zum gemeinsamen Beten bauten die Juden überall.",
+   "uk": "Великий Храм зруйнували, а місце, де моляться разом, євреї будували всюди, куди приходили."
+  }
+ }
+]

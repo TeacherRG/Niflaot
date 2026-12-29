@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "Чем просьба Цидкияґу о чуде отличалась от того, что сделал Хизкияґу во время нашествия Санхерива?",
+   "en": "How did Zedekiah’s request for a miracle differ from what Hezekiah did when Sennacherib invaded?",
+   "de": "Worin unterschied sich Zidkijahus Wunsch nach einem Wunder von Chiskijahus Verhalten bei Sancheriws Angriff?",
+   "uk": "Чим прохання Цідкіягу про чудо відрізнялося від того, що зробив Хізкіягу під час навали Санхеріва?"
+  },
+  "o": [
+   {
+    "ru": "Он хотел чуда, ничего не меняя",
+    "en": "He wanted a miracle without changing anything",
+    "de": "Er wollte ein Wunder, ohne etwas zu ändern",
+    "uk": "Він хотів чуда, нічого не змінюючи"
+   },
+   {
+    "ru": "Он раздал бедным всю царскую казну",
+    "en": "He gave the whole royal treasury away to the poor",
+    "de": "Er verteilte den ganzen Königsschatz an die Armen",
+    "uk": "Він роздав бідним усю царську скарбницю"
+   },
+   {
+    "ru": "Он сам пошёл молиться в Храм",
+    "en": "He went to the Temple to pray himself",
+    "de": "Er ging selbst zum Beten in den Tempel",
+    "uk": "Він сам пішов молитися до Храму"
+   },
+   {
+    "ru": "Он обещал отстроить стены города",
+    "en": "He promised to rebuild the city walls",
+    "de": "Er versprach, die Stadtmauern neu zu bauen",
+    "uk": "Він обіцяв відбудувати мури міста"
+   }
+  ],
+  "e": {
+   "ru": "Хизкияґу молился и возвращал народ к Торе, а Цидкияґу только надеялся: «Может быть, сделает Г-сподь…»",
+   "en": "Hezekiah prayed and brought the people back to the Torah; Zedekiah only hoped: “Perhaps the L-rd will…”",
+   "de": "Chiskijahu betete und führte das Volk zur Tora zurück; Zidkijahu hoffte nur: „Vielleicht handelt der Ewige …“",
+   "uk": "Хізкіягу молився й повертав народ до Тори, а Цідкіягу лише сподівався: «Може, вчинить Г-сподь…»"
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Почему вавилоняне на время сняли осаду Йерушалаима при царе Цидкияґу?",
+   "en": "Why did the Babylonians lift the siege of Jerusalem for a while in the days of King Zedekiah?",
+   "de": "Warum brachen die Babylonier unter König Zidkijahu die Belagerung von Jeruschalajim für eine Weile ab?",
+   "uk": "Чому вавилоняни на якийсь час зняли облогу Єрушалаїма за царя Цідкіягу?"
+  },
+  "o": [
+   {
+    "ru": "Из Египта вышло войско фараона",
+    "en": "Pharaoh’s army had marched out of Egypt",
+    "de": "Aus Ägypten rückte das Heer des Pharaos an",
+    "uk": "З Єгипту вийшло військо фараона"
+   },
+   {
+    "ru": "У них закончились хлеб и вода",
+    "en": "They ran out of bread, water and firewood",
+    "de": "Das Brot, das Wasser und das Holz gingen aus",
+    "uk": "У них скінчилися хліб і вода"
+   },
+   {
+    "ru": "Умер царь Невухаднецар",
+    "en": "King Nebuchadnezzar died",
+    "de": "König Newuchadnezar war gestorben",
+    "uk": "Помер цар Невухаднецар"
+   },
+   {
+    "ru": "Начался сильный снегопад",
+    "en": "Heavy snow began to fall",
+    "de": "Es begann heftig zu schneien",
+    "uk": "Почався сильний снігопад"
+   }
+  ],
+  "e": {
+   "ru": "Все радовались, а Йирмеяґу предупредил: вавилоняне вернутся. Так и вышло.",
+   "en": "Everyone rejoiced, but Jeremiah warned that the Babylonians would return. And they did.",
+   "de": "Alle freuten sich, aber Jirmejahu warnte: Die Babylonier kommen wieder. Und genau so geschah es.",
+   "uk": "Усі раділи, а Їрмеягу попередив: вавилоняни повернуться. Так і сталося."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "За кого принял Йирмеяґу начальник стражи, остановивший его у ворот Йерушалаима?",
+   "en": "What did the officer who stopped Jeremiah at the gate of Jerusalem take him for?",
+   "de": "Wofür hielt der Anführer der Wache Jirmejahu, als er ihn am Tor von Jeruschalajim aufhielt?",
+   "uk": "За кого вважав Їрмеягу начальник сторожі, який спинив його біля брами Єрушалаїма?"
+  },
+  "o": [
+   {
+    "ru": "За перебежчика к вавилонянам",
+    "en": "A deserter going over to the Babylonians",
+    "de": "Für einen Überläufer zu den Babyloniern",
+    "uk": "За перебіжчика до вавилонян"
+   },
+   {
+    "ru": "За беглого раба",
+    "en": "A runaway servant",
+    "de": "Für einen entlaufenen Sklaven",
+    "uk": "За раба-втікача"
+   },
+   {
+    "ru": "За посла фараона",
+    "en": "An envoy of Pharaoh",
+    "de": "Für einen Gesandten des Pharaos",
+    "uk": "За посланця фараона"
+   },
+   {
+    "ru": "За нищего из Моава",
+    "en": "A beggar from Moab",
+    "de": "Für einen Bettler aus Moaw",
+    "uk": "За жебрака з Моава"
+   }
+  ],
+  "e": {
+   "ru": "Это была ложь: пророк шёл в землю Биньямина. Но его избили и бросили в темницу.",
+   "en": "It was a lie: the prophet was going to the land of Benjamin. But he was beaten and thrown into prison.",
+   "de": "Das war falsch: Der Prophet wollte ins Land Binjamin. Doch man schlug ihn und warf ihn in den Kerker.",
+   "uk": "Це була неправда: пророк ішов до землі Біньяміна. Але його побили й кинули до темниці."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Что ответил Йирмеяґу из темницы, когда царь Цидкияґу тайно спросил: «Есть ли слово от Г-спода?»",
+   "en": "What did the imprisoned Jeremiah answer when King Zedekiah secretly asked: “Is there a word from the L-rd?”",
+   "de": "Was antwortete der gefangene Jirmejahu, als König Zidkijahu heimlich fragte: „Gibt es ein Wort vom Ewigen?“",
+   "uk": "Що відповів Їрмеягу з темниці, коли цар Цідкіягу потай запитав: «Чи є слово від Г-спода?»"
+  },
+  "o": [
+   {
+    "ru": "Есть: ты будешь отдан в руку царя Вавилона",
+    "en": "There is: you will be given into the hand of the king of Babylon",
+    "de": "Ja: Du wirst in die Hand des Königs von Babylon gegeben",
+    "uk": "Є: тебе буде віддано в руку царя Вавилона"
+   },
+   {
+    "ru": "Есть: враги испугались и никогда не вернутся к городу",
+    "en": "There is: the enemy is afraid and will never return to the walls of the city",
+    "de": "Ja: Die Feinde haben Angst und kommen nie mehr zur Stadt zurück",
+    "uk": "Є: вороги злякалися й ніколи не повернуться до міста"
+   },
+   {
+    "ru": "Нет: сначала отпусти меня на свободу",
+    "en": "There is not: first set me free",
+    "de": "Nein: Lass mich zuerst frei",
+    "uk": "Ні: спершу відпусти мене на волю"
+   },
+   {
+    "ru": "Нет: спроси у других пророков",
+    "en": "There is not: ask the other prophets",
+    "de": "Nein: Frag die anderen Propheten",
+    "uk": "Ні: запитай в інших пророків"
+   }
+  ],
+  "e": {
+   "ru": "Приятный ответ мог бы открыть двери темницы, но пророк снова сказал правду.",
+   "en": "A pleasant answer might have opened the prison door, but the prophet told the truth again.",
+   "de": "Eine nette Antwort hätte die Kerkertür öffnen können, doch der Prophet sagte wieder die Wahrheit.",
+   "uk": "Приємна відповідь могла б відчинити двері темниці, але пророк знову сказав правду."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Зачем Всевышний велел Йирмеяґу записать в книгу слова утешения?",
+   "en": "Why did the Almighty tell Jeremiah to write the words of comfort in a book?",
+   "de": "Wozu sollte Jirmejahu die Worte des Trostes in ein Buch schreiben?",
+   "uk": "Навіщо Всевишній звелів Їрмеягу записати в книгу слова розради?"
+  },
+  "o": [
+   {
+    "ru": "Настанут дни, и пленники народа вернутся домой",
+    "en": "Days will come when the captives of the people return home",
+    "de": "Es kommen Tage, da kehren die Gefangenen des Volkes heim",
+    "uk": "Настануть дні, і полонені народу повернуться додому"
+   },
+   {
+    "ru": "Царь Цидкияґу хотел послать эту книгу в подарок фараону",
+    "en": "King Zedekiah wanted to send this book to Pharaoh of Egypt as a gift",
+    "de": "König Zidkijahu wollte dieses Buch dem Pharao von Ägypten als Geschenk schicken",
+    "uk": "Цар Цідкіягу хотів послати цю книгу в дарунок фараонові"
+   },
+   {
+    "ru": "Йирмеяґу боялся забыть свои слова",
+    "en": "Jeremiah was afraid of forgetting his words",
+    "de": "Jirmejahu hatte Angst, seine Worte zu vergessen",
+    "uk": "Їрмеягу боявся забути свої слова"
+   },
+   {
+    "ru": "Книгу должны были положить в царскую казну",
+    "en": "The book was to be placed in the royal treasury",
+    "de": "Das Buch sollte in die königliche Schatzkammer kommen",
+    "uk": "Книгу мали покласти до царської скарбниці"
+   }
+  ],
+  "e": {
+   "ru": "Эти слова ждали людей в изгнании, как письмо: «Не бойся, раб Мой Яаков».",
+   "en": "These words waited for the people in exile like a letter: “Do not fear, My servant Yaakov.”",
+   "de": "Diese Worte warteten wie ein Brief auf die Menschen im Exil: „Hab keine Angst, Mein Diener Jaakow.“",
+   "uk": "Ці слова чекали на людей у вигнанні, мов лист: «Не бійся, рабе Мій Яакове»."
+  }
+ }
+]

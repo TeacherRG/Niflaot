@@ -1,0 +1,216 @@
+{
+ "neviim": [
+  {
+   "ref": "judges 4:19",
+   "q": {
+    "ru": "Чем Яэль напоила Сисру, когда он попросил воды?",
+    "en": "What did Jael give Sisera to drink when he asked for water?",
+    "de": "Was gab Jael Sisra zu trinken, als er um Wasser bat?"
+   },
+   "o": [
+    {
+     "ru": "Молоком",
+     "en": "Milk",
+     "de": "Milch"
+    },
+    {
+     "ru": "Водой из колодца",
+     "en": "Water from the well",
+     "de": "Wasser aus dem Brunnen"
+    },
+    {
+     "ru": "Вином",
+     "en": "Wine",
+     "de": "Wein"
+    },
+    {
+     "ru": "Ничем — воды не было",
+     "en": "Nothing — there was no water",
+     "de": "Nichts – es gab kein Wasser"
+    }
+   ]
+  },
+  {
+   "ref": "judges 4:21",
+   "q": {
+    "ru": "Чем Яэль убила Сисру?",
+    "en": "With what did Jael kill Sisera?",
+    "de": "Womit tötete Jael Sisra?"
+   },
+   "o": [
+    {
+     "ru": "Колом от шатра и молотом",
+     "en": "A tent pin and a mallet",
+     "de": "Mit einem Zeltpflock und einem Hammer"
+    },
+    {
+     "ru": "Мечом Барака",
+     "en": "Barak's sword",
+     "de": "Mit Baraks Schwert"
+    },
+    {
+     "ru": "Воловьим рожном",
+     "en": "An oxgoad",
+     "de": "Mit einem Ochsenstachel"
+    },
+    {
+     "ru": "Камнем из пращи",
+     "en": "A sling stone",
+     "de": "Mit einem Schleuderstein"
+    }
+   ]
+  },
+  {
+   "ref": "judges 4:22",
+   "q": {
+    "ru": "Что Яэль сказала Бараку, выйдя ему навстречу?",
+    "en": "What did Jael say to Barak when she went out to meet him?",
+    "de": "Was sagte Jael zu Barak, als sie ihm entgegenging?"
+   },
+   "o": [
+    {
+     "ru": "«Иди, я покажу тебе человека, которого ты ищешь»",
+     "en": "“Come, I will show you the man you are looking for”",
+     "de": "„Komm, ich zeige dir den Mann, den du suchst“"
+    },
+    {
+     "ru": "«Сисра бежал к Ярдену»",
+     "en": "“Sisera has fled to the Jordan”",
+     "de": "„Sisra ist zum Jarden geflohen“"
+    },
+    {
+     "ru": "«В шатре никого нет»",
+     "en": "“There is no one in the tent”",
+     "de": "„Im Zelt ist niemand“"
+    },
+    {
+     "ru": "«Возвращайся на гору Тавор»",
+     "en": "“Go back to Mount Tabor”",
+     "de": "„Kehr auf den Berg Tawor zurück“"
+    }
+   ]
+  },
+  {
+   "ref": "judges 5:1",
+   "q": {
+    "ru": "Кто воспел песнь в тот день?",
+    "en": "Who sang on that day?",
+    "de": "Wer sang an jenem Tag?"
+   },
+   "o": [
+    {
+     "ru": "Двора и Барак бен Авиноам",
+     "en": "Deborah and Barak son of Abinoam",
+     "de": "Dewora und Barak ben Awinoam"
+    },
+    {
+     "ru": "Яэль и Хевер-кейни",
+     "en": "Jael and Heber the Kenite",
+     "de": "Jael und Chewer, der Keniter"
+    },
+    {
+     "ru": "Явин и Сисра",
+     "en": "Jabin and Sisera",
+     "de": "Jawin und Sisra"
+    },
+    {
+     "ru": "Эґуд и Шамгар",
+     "en": "Ehud and Shamgar",
+     "de": "Ehud und Schamgar"
+    }
+   ]
+  }
+ ],
+ "ketuvim": [
+  {
+   "ref": "psalms 44:12",
+   "q": {
+    "ru": "С кем он сравнивает народ, отданный врагам?",
+    "en": "To what does he compare the people given over to its enemies?",
+    "de": "Womit vergleicht er das Volk, das den Feinden ausgeliefert ist?"
+   },
+   "o": [
+    {
+     "ru": "С овцами, отданными на съедение",
+     "en": "Sheep given over to be eaten",
+     "de": "Mit Schafen, die zum Fraß hingegeben sind"
+    },
+    {
+     "ru": "С птицами в сети",
+     "en": "Birds in a net",
+     "de": "Mit Vögeln im Netz"
+    },
+    {
+     "ru": "С рыбами в море",
+     "en": "Fish in the sea",
+     "de": "Mit Fischen im Meer"
+    },
+    {
+     "ru": "С травой на крыше",
+     "en": "Grass on a roof",
+     "de": "Mit Gras auf dem Dach"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 44:15",
+   "q": {
+    "ru": "Что делают племена, для которых мы стали притчей?",
+    "en": "What do the peoples do, among whom we have become a byword?",
+    "de": "Was tun die Nationen, unter denen wir zum Sprichwort geworden sind?"
+   },
+   "o": [
+    {
+     "ru": "Качают головой",
+     "en": "They shake their heads",
+     "de": "Sie schütteln den Kopf"
+    },
+    {
+     "ru": "Приносят дары",
+     "en": "They bring gifts",
+     "de": "Sie bringen Geschenke"
+    },
+    {
+     "ru": "Кланяются до земли",
+     "en": "They bow to the ground",
+     "de": "Sie verneigen sich bis zur Erde"
+    },
+    {
+     "ru": "Плачут вместе с нами",
+     "en": "They weep with us",
+     "de": "Sie weinen mit uns"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 44:18",
+   "q": {
+    "ru": "Что он говорит о народе, на который пришло всё это?",
+    "en": "What does he say of the people upon whom all this has come?",
+    "de": "Was sagt er über das Volk, über das all das gekommen ist?"
+   },
+   "o": [
+    {
+     "ru": "Мы не забыли Тебя и не изменили Твоему союзу",
+     "en": "We have not forgotten You or been false to Your covenant",
+     "de": "Wir haben Dich nicht vergessen und Deinen Bund nicht verraten"
+    },
+    {
+     "ru": "Мы забыли дорогу домой",
+     "en": "We have forgotten the way home",
+     "de": "Wir haben den Weg nach Hause vergessen"
+    },
+    {
+     "ru": "Мы перестали петь",
+     "en": "We have stopped singing",
+     "de": "Wir haben aufgehört zu singen"
+    },
+    {
+     "ru": "Мы ушли к другим народам",
+     "en": "We have gone over to other nations",
+     "de": "Wir sind zu anderen Völkern gegangen"
+    }
+   ]
+  }
+ ]
+}

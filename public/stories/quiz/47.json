@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Что, по словам мудрецов, показала проверка всей страны при царе Хизкияґу?",
+   "en": "According to our Sages, what did a check of the whole country show in King Hezekiah’s days?",
+   "de": "Was zeigte nach den Worten unserer Weisen eine Prüfung des ganzen Landes unter König Chiskijahu?",
+   "uk": "Що, за словами мудреців, показала перевірка всієї країни за царя Хізкіягу?"
+  },
+  "o": [
+   {
+    "ru": "Каждый ребёнок знал законы Торы",
+    "en": "Every child knew the laws of the Torah",
+    "de": "Jedes Kind kannte die Gesetze der Tora",
+    "uk": "Кожна дитина знала закони Тори"
+   },
+   {
+    "ru": "В каждом городе стояла крепость",
+    "en": "There was a fortress in every town",
+    "de": "In jeder Stadt stand eine Festung",
+    "uk": "У кожному місті стояла фортеця"
+   },
+   {
+    "ru": "У каждой семьи был виноградник",
+    "en": "Every family had a vineyard",
+    "de": "Jede Familie hatte einen Weinberg",
+    "uk": "Кожна родина мала виноградник"
+   },
+   {
+    "ru": "Каждый юноша умел сражаться",
+    "en": "Every young man knew how to fight",
+    "de": "Jeder junge Mann konnte kämpfen",
+    "uk": "Кожен юнак умів воювати"
+   }
+  ],
+  "e": {
+   "ru": "Проверяли от Дана до Беэр-Шевы — и мальчиков, и девочек.",
+   "en": "They checked from Dan to Beer-sheba, both boys and girls.",
+   "de": "Man prüfte von Dan bis Beer-Schewa, Jungen und Mädchen.",
+   "uk": "Перевіряли від Дана до Беер-Шеви — і хлопчиків, і дівчаток."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Что сделал царь Хизкияґу с письмом Санхерива, полным угроз?",
+   "en": "What did King Hezekiah do with Sennacherib’s threatening letter?",
+   "de": "Was tat König Chiskijahu mit Sancheriws Drohbrief?",
+   "uk": "Що зробив цар Хізкіягу з листом Санхеріва, повним погроз?"
+  },
+  "o": [
+   {
+    "ru": "Развернул его в Храме и молился",
+    "en": "He unrolled it in the Holy Temple and prayed",
+    "de": "Er breitete ihn im Tempel aus und betete",
+    "uk": "Розгорнув його в Храмі й молився"
+   },
+   {
+    "ru": "Сжёг его на городской стене",
+    "en": "He burned it on the city wall",
+    "de": "Er verbrannte ihn auf der Stadtmauer",
+    "uk": "Спалив його на міському мурі"
+   },
+   {
+    "ru": "Отослал его царю Египта",
+    "en": "He sent it to the king of Egypt",
+    "de": "Er schickte ihn an den König von Ägypten",
+    "uk": "Відіслав його цареві Єгипту"
+   },
+   {
+    "ru": "Спрятал его от народа",
+    "en": "He hid it from the people",
+    "de": "Er versteckte ihn vor dem Volk",
+    "uk": "Сховав його від народу"
+   }
+  ],
+  "e": {
+   "ru": "Он показал беду Всевышнему, как ребёнок показывает отцу обидную записку.",
+   "en": "He showed his trouble to the Almighty, the way a child shows his father a mean note.",
+   "de": "Er zeigte dem Allmächtigen seine Not, so wie ein Kind dem Vater einen gemeinen Zettel zeigt.",
+   "uk": "Він показав біду Всевишньому, як дитина показує батькові образливу записку."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Почему народ на стене Йерушалаима молчал в ответ на насмешки Равшаке?",
+   "en": "Why did the people on the wall of Jerusalem keep silent when Rabshakeh mocked them?",
+   "de": "Warum schwieg das Volk auf der Mauer Jeruschalajims, als Rawschake spottete?",
+   "uk": "Чому народ на мурі Єрушалаїма мовчав у відповідь на глузування Равшаке?"
+  },
+  "o": [
+   {
+    "ru": "Царь приказал ему не отвечать",
+    "en": "The king had ordered them not to answer him",
+    "de": "Der König hatte befohlen, ihm nicht zu antworten",
+    "uk": "Цар наказав йому не відповідати"
+   },
+   {
+    "ru": "Никто не понимал его языка",
+    "en": "No one understood his language",
+    "de": "Niemand verstand seine Sprache",
+    "uk": "Ніхто не розумів його мови"
+   },
+   {
+    "ru": "Все уже решили сдать город",
+    "en": "They had all decided to surrender the city",
+    "de": "Alle wollten die Stadt schon übergeben",
+    "uk": "Усі вже вирішили здати місто"
+   },
+   {
+    "ru": "Его слова заглушали трубы",
+    "en": "Trumpets drowned out his words",
+    "de": "Trompeten übertönten seine Worte",
+    "uk": "Його слова заглушували труби"
+   }
+  ],
+  "e": {
+   "ru": "Равшаке нарочно кричал по-иудейски, чтобы понял каждый. Ответом было молчание.",
+   "en": "Rabshakeh shouted in the language of Judah on purpose, so all would understand. Silence was the answer.",
+   "de": "Rawschake rief absichtlich auf Jehudisch, damit jeder ihn verstand. Schweigen war die Antwort.",
+   "uk": "Равшаке навмисне кричав мовою Єгуди, щоб зрозумів кожен. Відповіддю було мовчання."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "В ночь какого праздника, по словам мудрецов, пало войско Санхерива?",
+   "en": "According to our Sages, on the night of which holiday did Sennacherib’s army fall?",
+   "de": "In der Nacht welches Festes fiel nach den Worten unserer Weisen Sancheriws Heer?",
+   "uk": "У ніч якого свята, за словами мудреців, полягло військо Санхеріва?"
+  },
+  "o": [
+   {
+    "ru": "Песаха",
+    "en": "Pesach",
+    "de": "Pessach",
+    "uk": "Песаха"
+   },
+   {
+    "ru": "Шавуота",
+    "en": "Shavuot",
+    "de": "Schawuot",
+    "uk": "Шавуота"
+   },
+   {
+    "ru": "Суккота",
+    "en": "Sukkot",
+    "de": "Sukkot",
+    "uk": "Суккота"
+   },
+   {
+    "ru": "Рош ґа-Шана",
+    "en": "Rosh Hashanah",
+    "de": "Rosch Haschana",
+    "uk": "Рош га-Шана"
+   }
+  ],
+  "e": {
+   "ru": "Песах — ночь выхода из Египта. Она хранит Израиль испокон веков.",
+   "en": "Pesach is the night of the Exodus from Egypt. It has guarded Israel from the earliest times.",
+   "de": "Pessach ist die Nacht des Auszugs aus Ägypten. Sie behütet Israel seit jeher.",
+   "uk": "Песах — ніч виходу з Єгипту. Вона береже Ізраїль споконвіку."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Какой знак получил царь Хизкияґу, что Всевышний его исцелит?",
+   "en": "What sign was King Hezekiah given that the Almighty would heal him?",
+   "de": "Welches Zeichen bekam König Chiskijahu dafür, dass der Allmächtige ihn heilt?",
+   "uk": "Який знак отримав цар Хізкіягу, що Всевишній його зцілить?"
+  },
+  "o": [
+   {
+    "ru": "Тень солнца вернулась на десять ступеней",
+    "en": "The sun’s shadow moved back ten steps",
+    "de": "Der Schatten der Sonne ging zehn Stufen zurück",
+    "uk": "Тінь сонця повернулася на десять ступенів"
+   },
+   {
+    "ru": "Над Храмом засияла яркая радуга",
+    "en": "A bright rainbow shone over the Holy Temple",
+    "de": "Über dem Tempel leuchtete ein Regenbogen",
+    "uk": "Над Храмом засяяла яскрава веселка"
+   },
+   {
+    "ru": "На жертвенник сошёл огонь с неба",
+    "en": "Fire came down from heaven onto the altar",
+    "de": "Feuer fiel vom Himmel auf den Altar",
+    "uk": "На жертовник зійшов вогонь із неба"
+   },
+   {
+    "ru": "Из сухой скалы забил источник",
+    "en": "A spring burst out of a dry rock",
+    "de": "Aus einem trockenen Felsen brach eine Quelle hervor",
+    "uk": "Із сухої скелі забило джерело"
+   }
+  ],
+  "e": {
+   "ru": "Царь молился со слезами и получил ещё пятнадцать лет жизни.",
+   "en": "The king prayed in tears and was given fifteen more years of life.",
+   "de": "Der König betete unter Tränen und bekam noch fünfzehn Lebensjahre.",
+   "uk": "Цар молився зі сльозами й отримав іще п’ятнадцять років життя."
+  }
+ }
+]

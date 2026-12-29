@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "Чему учит совет Мишлей «Наставляй юношу согласно пути его»?",
+   "en": "What does Mishlei’s advice “Teach a child according to his own way” tell us to do?",
+   "de": "Was sollen wir nach dem Rat von Mischle „Erziehe den Jungen nach seinem Weg“ tun?",
+   "uk": "Чого вчить порада Мішлей «Наставляй юнака відповідно до шляху його»?"
+  },
+  "o": [
+   {
+    "ru": "Каждому ребёнку помогать идти его дорогой",
+    "en": "Help every child walk his own road",
+    "de": "Jedem Kind helfen, seinen Weg zu gehen",
+    "uk": "Кожній дитині допомагати йти її дорогою"
+   },
+   {
+    "ru": "Всех детей учить одному и тому же",
+    "en": "Teach all children exactly the same",
+    "de": "Allen Kindern genau dasselbe beibringen",
+    "uk": "Усіх дітей учити того самого"
+   },
+   {
+    "ru": "Каждому сыну передавать ремесло отца",
+    "en": "Pass the father’s trade on to every son",
+    "de": "Jedem Sohn den Beruf des Vaters geben",
+    "uk": "Кожному синові передавати ремесло батька"
+   },
+   {
+    "ru": "Учить детей только во время путешествий",
+    "en": "Teach children only while traveling",
+    "de": "Kinder nur auf Reisen unterrichten",
+    "uk": "Учити дітей лише під час подорожей"
+   }
+  ],
+  "e": {
+   "ru": "Одного надо подгонять, другого — придерживать; что дано «по его пути», остаётся на всю жизнь.",
+   "en": "One child has to be hurried along, another held back. What is taught “according to his way” stays for life.",
+   "de": "Das eine Kind muss man antreiben, das andere bremsen. Was zu seinem Weg passt, bleibt ein Leben lang.",
+   "uk": "Одного треба підганяти, іншого — притримувати; що дано «за його шляхом», залишається на все життя."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Что, по словам Мишлей, делает праведник, даже если упадёт семь раз?",
+   "en": "What does the righteous man do, according to Mishlei, even if he falls seven times?",
+   "de": "Was tut der Gerechte laut Mischle, auch wenn er siebenmal fällt?",
+   "uk": "Що, за словами Мішлей, робить праведник, навіть якщо впаде сім разів?"
+  },
+  "o": [
+   {
+    "ru": "Снова встаёт",
+    "en": "He gets up again",
+    "de": "Er steht wieder auf",
+    "uk": "Знову встає"
+   },
+   {
+    "ru": "Меняет дорогу",
+    "en": "He takes another road",
+    "de": "Er nimmt einen anderen Weg",
+    "uk": "Змінює дорогу"
+   },
+   {
+    "ru": "Ждёт утра",
+    "en": "He waits for morning",
+    "de": "Er wartet auf den Morgen",
+    "uk": "Чекає на ранок"
+   },
+   {
+    "ru": "Зовёт слуг",
+    "en": "He calls his servants",
+    "de": "Er ruft seine Diener",
+    "uk": "Кличе слуг"
+   }
+  ],
+  "e": {
+   "ru": "Праведник не тот, кто ни разу не упал, а тот, кто каждый раз поднимается.",
+   "en": "The righteous man isn’t the one who never fell, but the one who gets up every time.",
+   "de": "Gerecht ist nicht, wer nie gefallen ist, sondern wer jedes Mal wieder aufsteht.",
+   "uk": "Праведник не той, хто жодного разу не впав, а той, хто щоразу підводиться."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Кто из маленьких мудрецов земли, по словам Агура, ставит дом на скале?",
+   "en": "Which of the earth’s little sages make their homes in the rock, according to Agur?",
+   "de": "Welche kleinen Weisen der Erde bauen laut Agur ihr Haus im Felsen?",
+   "uk": "Хто з маленьких мудреців землі, за словами Аґура, ставить дім на скелі?"
+  },
+  "o": [
+   {
+    "ru": "Скальные барсуки",
+    "en": "The rock badgers",
+    "de": "Die Klippschliefer",
+    "uk": "Скельні борсуки"
+   },
+   {
+    "ru": "Муравьи",
+    "en": "The ants",
+    "de": "Die Ameisen",
+    "uk": "Мурахи"
+   },
+   {
+    "ru": "Саранча",
+    "en": "The locusts",
+    "de": "Die Heuschrecken",
+    "uk": "Сарана"
+   },
+   {
+    "ru": "Ящерица",
+    "en": "The lizard",
+    "de": "Die Eidechse",
+    "uk": "Ящірка"
+   }
+  ],
+  "e": {
+   "ru": "Барсуки — «народ немощный», зато выбирают надёжное основание.",
+   "en": "The rock badgers are “a people without might”, but they choose a firm foundation.",
+   "de": "Die Klippschliefer sind „kein mächtiges Volk“, aber sie suchen sich einen festen Grund.",
+   "uk": "Борсуки — «народ немічний», зате обирають надійну основу."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Почему Агур в книге Мишлей просит не давать ему ни нищеты, ни богатства?",
+   "en": "Why does Agur in Mishlei ask for neither poverty nor riches?",
+   "de": "Warum bittet Agur im Buch Mischle weder um Armut noch um Reichtum?",
+   "uk": "Чому Аґур у книзі Мішлей просить не давати йому ні злиднів, ні багатства?"
+  },
+  "o": [
+   {
+    "ru": "Чтобы не забыть Б-га от сытости или нужды",
+    "en": "So that neither plenty nor need makes him forget G-d",
+    "de": "Damit er G-tt nicht vergisst, weder satt noch in Not",
+    "uk": "Щоб не забути Б-га від ситості чи нужди"
+   },
+   {
+    "ru": "Чтобы не платить большую дань царю",
+    "en": "So that he won’t have to pay a large tax to the king",
+    "de": "Damit er dem König keine hohen Steuern zahlen muss",
+    "uk": "Щоб не платити великої данини цареві"
+   },
+   {
+    "ru": "Чтобы соседи не ходили к нему в гости",
+    "en": "So that the neighbors won’t come to visit him",
+    "de": "Damit die Nachbarn nicht zu Besuch kommen",
+    "uk": "Щоб сусіди не ходили до нього в гості"
+   },
+   {
+    "ru": "Чтобы легче было уйти в дальний путь",
+    "en": "So that it will be easier to set out on a long journey",
+    "de": "Damit er leichter auf eine lange Reise gehen kann",
+    "uk": "Щоб легше було піти в далеку дорогу"
+   }
+  ],
+  "e": {
+   "ru": "Он просит ровно столько хлеба, сколько ему нужно: и богатство, и бедность — испытание.",
+   "en": "He asks for just as much bread as he needs: both wealth and poverty are a test.",
+   "de": "Er bittet nur um so viel Brot, wie er braucht: Reichtum und Armut sind beide eine Prüfung.",
+   "uk": "Він просить рівно стільки хліба, скільки йому треба: і багатство, і бідність — випробування."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Кто учил царя Лемуэля: «Открывай уста твои за безгласного»?",
+   "en": "Who taught King Lemuel: “Open your mouth for the one who has no voice”?",
+   "de": "Wer lehrte König Lemuel: „Öffne deinen Mund für den Stummen“?",
+   "uk": "Хто навчав царя Лемуеля: «Відкривай уста твої за безголосого»?"
+  },
+  "o": [
+   {
+    "ru": "Его мать",
+    "en": "His mother",
+    "de": "Seine Mutter",
+    "uk": "Його мати"
+   },
+   {
+    "ru": "Его отец",
+    "en": "His father",
+    "de": "Sein Vater",
+    "uk": "Його батько"
+   },
+   {
+    "ru": "Его брат",
+    "en": "His brother",
+    "de": "Sein Bruder",
+    "uk": "Його брат"
+   },
+   {
+    "ru": "Его военачальник",
+    "en": "His army commander",
+    "de": "Sein Heerführer",
+    "uk": "Його воєначальник"
+   }
+  ],
+  "e": {
+   "ru": "Мудрецы говорят, что Лемуэль — это Шломо. Мать учила его защищать бедного и нищего.",
+   "en": "Our Sages say that Lemuel is Solomon. His mother taught him to stand up for the poor and the needy.",
+   "de": "Unsere Weisen sagen: Lemuel ist Schlomo. Seine Mutter lehrte ihn, für die Armen einzutreten.",
+   "uk": "Мудреці кажуть, що Лемуель — це Шломо. Мати вчила його захищати бідного й нужденного."
+  }
+ }
+]

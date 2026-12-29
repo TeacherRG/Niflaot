@@ -3,7 +3,8 @@
  * Собирается сама из уроков — с каждым новым уроком колода растёт:
  *  - пары Memo: слова Торы с карточки (`memo.items[k].verse`), их перевод и картинка пары (`memo/NN.png`);
  *  - слова с карточек загадок (`riddles[].words`): перевод — `glossary` урока, как читается — `translit`.
- * Одно и то же слово в двух уроках — один раз (у первого урока). Имена — как на сайте (`displayNames`).
+ * Одно и то же слово в двух уроках — один раз (у первого урока). Слова — с огласовками карточек урока (`cardHe`,
+ * src/core/cardNikud.ts), Имена — как на сайте; ключ слова (прогресс, словарь урока) — без огласовок, как в уроке.
  *
  * Игра: слово на иврите (и картинка) → выбрать перевод из четырёх; у слова со звёздочкой иногда наоборот — перевод →
  * выбрать слово на иврите. Верно — звёздочка (до 3), неверно — минус одна; 3 звёздочки — слово выучено.
@@ -16,6 +17,7 @@ import type { Lesson } from '../lessons/types';
 import { PARSHIOT, type ParshaId } from '../lessons/parshiot';
 import type { Certificate, Progress } from './academy';
 import { displayNames } from './names';
+import { cardHe } from './cardNikud';
 import { normWord, type WordEntry } from './sync';
 import { markStudied } from './habit';
 import { earn } from './coins';
@@ -23,8 +25,13 @@ import { earn } from './coins';
 export interface TorahWord {
   /** ключ — слово как в уроке (настоящее написание) */
   key: string;
-  /** как показывать (Имена — по правилам проекта) */
+  /** как показывать: с огласовками карточек урока (Имена — по правилам проекта) */
   he: string;
+  /**
+   * что произносит голос (src/core/heSpeech.ts): слово без огласовок, как до 24.12.2026, — записи слов остаются прежними
+   * (новый текст — новая запись каждого слова из дневного лимита иврита)
+   */
+  say: string;
   tr: string;
   /** как читается — у слов с карточек загадок */
   translit?: string;
@@ -56,11 +63,11 @@ export function torahWords(lessons: Lesson[], locale: Locale, images: (l: Lesson
     if (l.memo && text.memo) {
       const imgs = images(l);
       l.memo.items.forEach((m, k) =>
-        add({ key: m.verse, he: displayNames(m.verse), tr: text.memo!.items[k]?.verse ?? '', img: imgs[k], lesson: l.slug, parsha: l.parsha, href: `#/${l.slug}/memo/${k + 1}` }),
+        add({ key: m.verse, he: cardHe(l.slug, m.verse), say: displayNames(m.verse), tr: text.memo!.items[k]?.verse ?? '', img: imgs[k], lesson: l.slug, parsha: l.parsha, href: `#/${l.slug}/memo/${k + 1}` }),
       );
     }
     for (const w of new Set(l.riddles.flatMap((r) => r.words)))
-      add({ key: w, he: displayNames(w), tr: text.glossary[w] ?? '', translit: text.translit?.[w], lesson: l.slug, parsha: l.parsha, href: `#/${l.slug}` });
+      add({ key: w, he: cardHe(l.slug, w), say: displayNames(w), tr: text.glossary[w] ?? '', translit: text.translit?.[w], lesson: l.slug, parsha: l.parsha, href: `#/${l.slug}` });
   }
   return out;
 }

@@ -1,0 +1,151 @@
+# map 0 1 2 3
+@ engineer | Du hast lange Erfahrung an der Werkbank und einen Lehrling | Gefahr
+Der Lehrling hat den Schutz von der Maschine abgenommen: So geht es schneller. Ein Span steckt in seinem Finger. „Ist doch nichts“, sagt er und arbeitet weiter.
+? Was macht dir Sorgen?
++ Nicht die kleine Wunde, sondern dass er die Gefahr nicht sieht: eine Hand an der Maschine ohne Schutz || Er sieht auf den Finger. Du siehst auf die Maschine.
+- Dass die Maschine stillsteht || Die Maschine läuft ja. Genau das ist das Schlimme.
+- Nichts: Das heilt schon || In der Nacht träumst du von dieser Maschine. Doch, es macht dir Sorgen.
+* Die Angst des Meisters: eine Hand neben der offenen Maschine
+Der Span muss heraus, sonst schwillt der Finger an. Er ist blass: „Nicht anfassen, das tut weh!“
+? Was tust du?
++ Ich ziehe ihn heraus, auch wenn er schreit || Er schreit laut. Das Herausziehen tut weh — aber es ist schon das Heilen.
+- Ich warte, wenn es ihm nicht wehtut || Am Abend ist der Finger doppelt so dick. Jetzt tut es noch mehr weh.
+- Ich schicke ihn nach Hause || Den Span hätte er mit nach Hause genommen. Du nimmst die Pinzette.
+* Die Angst des Lehrlings: der Schmerz, wenn man den Span herauszieht
+Eine Woche später greift seine Hand wieder nach dem Schutz. Er ist jung und versteht die Gefahr noch nicht.
+? Womit hältst du ihn auf?
++ Mit dem, was er kennt: „Dann muss ich ihn wieder herausziehen!“ || Die Hand zuckt zurück. Noch hält ihn nur der Schmerz — aber der Finger ist heil.
+- Mit einem Vortrag über Unfallzahlen || Er nickt und hört nichts. Die Hand ist wieder am Schutz.
+- Ich sage nichts: Er ist erwachsen || Erwachsen ist, wer es schon verstanden hat. Er noch nicht.
+* Eine Warnung, die der Lehrling versteht: „Es wird wieder wehtun“
+Ein Jahr ist vergangen. Du fährst für einen Tag weg, er bleibt allein in der Werkstatt.
+? Was wünschst du dir am meisten?
++ Dass er den Schutz von selbst dranlässt — und nicht aus Angst vor mir || Am Abend siehst du: Er hat ihn nicht nur drangelassen, sondern auch beim Nachbarn gerichtet. Jetzt fürchtet er dasselbe wie du.
+- Dass er sich vor meiner Rückkehr fürchtet || Dann geht alles nur gut, solange du da bist. Und heute bist du nicht da.
+- Dass er mit allem fertig wird || Er ist fertig geworden. Aber zuerst hast du nach seinen Händen gefragt.
+* Der Lehrling fürchtet jetzt selbst, was der Meister fürchtete
+@ doctor | Du leitest eine Station und hast einen jungen Assistenten | Gefahr
+Der Assistent hat vergessen, zwischen zwei Kranken die Handschuhe zu wechseln. „Es ist doch nichts passiert“, sagt er.
+? Was macht dir Sorgen?
++ Dass er nicht sieht, was er vom einen zum anderen tragen konnte || Für ihn ist nichts passiert. Für dich ist schon fast alles passiert.
+- Dass die Kontrolle es sieht || Es gibt keine Kontrolle. Die Sorge gibt es.
+- Nichts: Das hat jeder schon vergessen || Du denkst an die, die es teuer bezahlt haben.
+* Die Angst des Arztes: unsichtbare Keime an den Händen
+Du nimmst ihn eine Woche von den Kranken weg. Er soll alles waschen und neu lernen. Er weint fast: „Wofür?“
+? Was tust du?
++ Es bleibt dabei: Das ist keine Rache, das ist Heilung || Es ist bitter für ihn. Aber gerade das holt die Gewohnheit aus ihm heraus.
+- Ich nehme es zurück: Er tut mir leid || Morgen vergisst er es wieder, und dann muss dir ein anderer leidtun.
+- Ich werfe ihn hinaus || Der Splitter bleibt in ihm, nur in einem anderen Krankenhaus.
+* Die Angst des Assistenten: die bittere Strafe
+Er ist zurück. Müdigkeit, Ende der Schicht, und die Hand geht wieder an den Handschuhen vorbei.
+? Was sagst du?
++ „Willst du wieder eine Woche den Boden wischen?“ || Er zuckt zusammen und nimmt Handschuhe. Noch hütet er sich vor der Strafe — aber der Kranke ist schon sicher.
+- Ich erzähle ihm von der Welt der Mikroben || Das hat er im ersten Studienjahr gehört. Ihm fallen die Augen zu.
+- Nichts: Es fällt ihm selbst ein || Es ist ihm nicht eingefallen. Du reichst ihm die Handschuhe.
+* Eine Warnung, die der Assistent versteht: „Es gibt wieder eine Strafe“
+Ein Jahr später hat er allein Nachtdienst. Niemand sieht ihn.
+? Was wünschst du dir?
++ Dass er selbst Angst hat, einem Kranken zu schaden || Am Morgen erzählt die Pflegerin: „Er hat sich sogar die Hände gewaschen, als er nur eine Decke zurechtziehen wollte.“
+- Dass er Angst vor mir hat || Du bist nicht dort. Der Kranke schon.
+- Dass es keine Beschwerden gibt || Keine Beschwerden hat auch, wer nichts bemerkt. Du willst mehr.
+* Der Assistent fürchtet jetzt selbst, was der Arzt fürchtete
+@ dev | Du leitest ein Team und hast einen Praktikanten | Gefahr
+Der Praktikant hat das Passwort der Datenbank in den offenen Code geschrieben. „Schon gelöscht!“, sagt er. „Keiner hat es gesehen.“
+? Was macht dir Sorgen?
++ Dass er es nicht versteht: Das Passwort ist schon draußen, und dahinter sind Daten von Menschen || Für ihn ist es vorbei. Du weißt: Es hat gerade erst angefangen.
+- Was die Leitung sagen wird || Die Leitung schläft. Sie ist es nicht, die dir Sorgen macht.
+- Nichts, es ist ja gelöscht || Der ganze Verlauf des Projekts erinnert sich daran. Und jemand da draußen auch.
+* Die Angst des Teamleiters: die offene Tür zu fremden Daten
+Alle Schlüssel müssen neu gemacht und der Fehler vor dem Team besprochen werden. Der Praktikant wird blass: „Nur nicht vor allen!“
+? Was tust du?
++ Wir besprechen es vor allen, ruhig und bis zum Ende || Er schämt sich fast zu Tränen. Aber genau so holt man den Fehler heraus.
+- Ich tausche die Schlüssel still aus, ohne ihn || Er hat nie erfahren, was danach passiert. Also macht er es wieder.
+- Wir verschieben es, er ist schon traurig genug || Während ihr verschoben habt, hat jemand an die Datenbank geklopft.
+* Die Angst des Praktikanten: die Scham vor dem Team
+Einen Monat später hat er es eilig und schreibt wieder ein Passwort direkt in den Code: „Nur vorläufig!“
+? Was sagst du ihm?
++ „Willst du es wieder vor allen besprechen?“ || Er löscht die Zeile, bevor du ausgeredet hast. Noch hält ihn die Scham, aber die Tür ist zu.
+- Ich schicke ihm vierzig Seiten über Sicherheit || Er setzt ein Herzchen darunter und schreibt das Passwort weiter.
+- Ich installiere ein Programm, das es verbietet || Gut, aber er sucht schon, wie man es umgeht.
+* Eine Warnung, die der Praktikant versteht: „Du wirst dich wieder schämen“
+Jetzt hat er ein eigenes Projekt, und niemand prüft seinen Code.
+? Was wünschst du dir?
++ Dass er selbst Angst um fremde Daten hat || Er schreibt dir nachts: „Ich habe eine Lücke gefunden. Keiner hat sie gesehen, aber ich schlafe nicht, bis sie zu ist.“
+- Dass er sich vor der Besprechung fürchtet || Besprechungen hat er keine mehr. Ein Projekt schon.
+- Dass er mich nicht blamiert || Um dich geht es nicht mehr.
+* Der Praktikant fürchtet jetzt selbst, was der Teamleiter fürchtete
+@ teacher | Du bist Lehrer | Gefahr
+Eine Schülerin hat einen Aufsatz abgeschrieben und eine Eins bekommen. „Das schadet doch keinem“, sagt sie.
+? Was macht dir Sorgen?
++ Dass sie den Schaden nicht sieht: Sie verlernt, selbst zu denken || Sie sieht auf die Eins. Du siehst auf sie.
+- Dass der Schnitt der Klasse leidet || Der Schnitt ist gerade wunderbar.
+- Nichts: Alle schreiben ab || Alle — vielleicht. Aber dieses Mädchen hat eine eigene Stimme, und um die tut es dir leid.
+* Die Angst des Lehrers: fremde Worte statt der eigenen
+Du bittest sie, den Aufsatz selbst zu schreiben, ohne die Eins, nach dem Unterricht. Sie weint: „Lieber eine Fünf!“
+? Was tust du?
++ Ich bleibe bei ihr, aber schreiben muss sie || Die ersten Zeilen kommen mit Tränen. So geht das Fremde heraus — mit Schmerz.
+- Ich gebe ihr die Fünf, und fertig || Mit der Fünf geht sie so, wie sie gekommen ist.
+- Ich verzeihe ihr: Sie hat es verstanden || Verstanden hat sie, dass Tränen helfen.
+* Die Angst der Schülerin: mühsam neu schreiben
+Einen Monat später — ein neuer Aufsatz. Sie hat schon einen fremden geöffnet.
+? Was sagst du?
++ „Bleiben wir wieder nach dem Unterricht?“ || Der Bildschirm wird dunkel. Noch hält sie nur das. Aber die Zeilen sind schon ihre eigenen.
+- Ich erkläre ihr, was eine Persönlichkeit ist || Sie hört höflich zu, und der Finger liegt auf „Kopieren“.
+- Nichts, sie soll selbst entscheiden || Zum Entscheiden fehlt ihr noch etwas. Dafür bist du da.
+* Eine Warnung, die sie versteht: „Wieder alles neu schreiben“
+Die Schule ist vorbei. Sie schreibt ihren ersten Artikel, und niemand erfährt es, wenn sie Fremdes nimmt.
+? Was wünschst du dir?
++ Dass sie selbst Angst hat, ihre Stimme zu verlieren || Ein Brief kommt: „Ein Satz klang wie von jemand anderem. Ich habe ihn gestrichen. Er hätte Sie gestört, und mich auch.“
+- Dass sie sich erinnert, wie ich schimpfe || Sie erinnert sich. Aber sie schreibt nicht mehr für dich.
+- Dass der Artikel gedruckt wird || Er wird gedruckt. Aber nicht darum bist du nach dem Unterricht geblieben.
+* Die Schülerin fürchtet jetzt selbst, was der Lehrer fürchtete
+@ business | Du führst einen Laden, und dein Sohn hilft dir | Gefahr
+Der Sohn hat die Schuld eines Kunden nicht aufgeschrieben und ihm dann eine Summe nach Gefühl genannt. „Das sind doch nur Cents!“, lacht er.
+? Was macht dir Sorgen?
++ Dass er den Schaden nicht sieht: So kommt die Unwahrheit in den Laden || Für ihn sind es Cents. Für dich ist es der erste Riss.
+- Dass wir Geld verloren haben || Du hast nachgerechnet: Ihr habt sogar gewonnen. Das macht es nur schlimmer.
+- Nichts: Er ist noch jung || Gerade solange er jung ist, kann man es noch herausholen.
+* Die Angst im Laden: Unwahrheit, die ins Geschäft gekommen ist
+Du schickst ihn zum Kunden: Er soll sich entschuldigen und das Zuviel zurückgeben. Er wird rot: „Bitte, nur das nicht!“
+? Was tust du?
++ Du gehst. Ich warte an der Tür || Er kam hochrot heraus. Es tut weh. Aber gerade wurde der Splitter aus ihm gezogen.
+- Ich gehe für ihn: Warum soll er sich schämen || Das Geld ist zurück. Der Splitter ist noch da.
+- Ich ziehe es vom Taschengeld ab || Er hat bezahlt und beschlossen, dass Unwahrheit eben Geld kostet.
+* Die Angst des Sohnes: hingehen und sich entschuldigen
+Eine Woche später will er die Summe wieder „ungefähr“ nennen.
+? Was sagst du?
++ „Willst du dich wieder entschuldigen gehen?“ || Er verzieht das Gesicht und schlägt das Heft auf. Noch hält ihn die Scham — aber die Summe stimmt.
+- Ich erzähle, wie wichtig ein guter Name ist || „Mhm“, sagt er. Das Heft ist zu.
+- Ich schreibe es für ihn auf || Es ist aufgeschrieben. Bei dir, nicht bei ihm.
+* Eine Warnung, die der Sohn versteht: „Du wirst dich wieder schämen“
+Jetzt hat er einen eigenen Laden in einer anderen Stadt. Du siehst keinen einzigen seiner Einträge.
+? Was wünschst du dir?
++ Dass er selbst Angst vor der Unwahrheit hat || Ein Reisender erzählt dir: „Ihr Sohn ist mir bis zum Bahnhof nachgelaufen. Ich hatte einen Cent zu viel bezahlt.“
+- Dass er fürchtet, ich könnte kommen || Du kommst einmal im Jahr. An den anderen Tagen ist er allein.
+- Dass das Geschäft läuft || Es läuft. Aber stolz erzählst du von jenem Cent.
+* Der Sohn fürchtet jetzt selbst, was du gefürchtet hast
+@ home | Du hast einen kleinen Sohn | Gefahr
+Er hat mit Streichhölzern gespielt. Ein Funke fiel auf den Teppich, du warst rechtzeitig da. Der Sohn lacht: „Wie ein Feuerwerk!“
+? Was macht dir Sorgen?
++ Dass er die Gefahr nicht sieht: Das ganze Haus hätte gebrannt || Er sieht auf den schwarzen Fleck. Du siehst auf sein Bett daneben.
+- Dass der Teppich verdorben ist || An den Teppich hast du erst nach einer Woche gedacht.
+- Nichts: Es ist ja gut gegangen || In der Nacht stehst du dreimal auf, um zu sehen, ob er schläft.
+* Die Angst der Eltern: ein Brand, den er nicht sieht
+An seinem Finger ist eine Blase. Man muss sie versorgen, und er versteckt die Hand: „Nein! Das brennt!“
+? Was tust du?
++ Ich versorge sie, auch wenn er weint || Er weint durch das ganze Haus. Es brennt — aber es ist schon das Heilen.
+- Ich will das Kind nicht quälen || Am Abend ist der Finger rot. Jetzt brennt es noch mehr.
+- Ich gebe ihm ein Bonbon und lenke ihn ab || Das Bonbon ist gegessen, die Hand ist noch immer hinter dem Rücken.
+* Die Angst des Kindes: Es wird brennen
+Am nächsten Tag sieht er wieder auf die Schachtel. Von einem Brand versteht er noch nichts.
+? Was sagst du?
++ „Weißt du noch, wie es gebrannt hat? Das kommt wieder!“ || Er zieht die Hand zurück. Noch fürchtet er nur das — und das Haus ist heil.
+- Ich erkläre ihm, wie sich Feuer ausbreitet || Er hört begeistert zu: noch spannender als ein Feuerwerk!
+- Ich verstecke einfach die Streichhölzer || Versteckt. Aber auf der Welt gibt es noch andere.
+* Eine Warnung, die das Kind versteht: „Es wird wieder brennen“
+Er ist neun. Zum ersten Mal bleibt er mit der kleinen Schwester allein zu Hause.
+? Was wünschst du dir?
++ Dass er selbst versteht, was Feuer im Haus bedeutet || Du kommst zurück. Er hat den Herd geprüft und die Streichhölzer höher gelegt: „Sie ist doch klein. Sie versteht das nicht.“
+- Dass er fürchtet, ich könnte böse werden || Du kommst in zwei Stunden. Dem Feuer reicht eine Minute.
+- Dass das Geschirr gespült ist || Das Geschirr kann warten. Du rufst an und fragst nach dem Herd.
+* Der Sohn fürchtet jetzt selbst, was die Eltern fürchteten

@@ -282,9 +282,20 @@ const blobOf = (c: HTMLCanvasElement, type: string, q?: number) =>
 /** «https://niflaot.app/?ref=share#/reading/23» → «niflaot.app/#/reading/23» */
 export const shortLink = (url: string) => url.replace(/^https?:\/\//, '').replace(/\?[^#]*/, '');
 
+/** страница PDF: готовый JPEG и его размер в точках картинки */
+export interface PdfPage {
+  jpeg: Uint8Array;
+  width: number;
+  height: number;
+}
+export const pageJpeg = async (c: HTMLCanvasElement): Promise<PdfPage> => ({ jpeg: new Uint8Array(await (await blobOf(c, 'image/jpeg', 0.9)).arrayBuffer()), width: c.width, height: c.height });
+
 /** PDF из страниц: каждая страница — JPEG во весь лист A4; `link` — нажимается вся полоса подписи внизу */
 export async function pagesToPdf(pages: HTMLCanvasElement[], link?: string): Promise<Blob> {
-  const jpegs = await Promise.all(pages.map(async (p) => new Uint8Array(await (await blobOf(p, 'image/jpeg', 0.9)).arrayBuffer())));
+  return jpegsToPdf(await Promise.all(pages.map(pageJpeg)), link);
+}
+/** то же из готовых JPEG: длинный документ собирают по листу, не держа в памяти холсты всех страниц (src/core/domPdf.ts) */
+export function jpegsToPdf(pages: PdfPage[], link?: string): Blob {
   const enc = new TextEncoder();
   const chunks: Uint8Array[] = [];
   const offsets: number[] = [];
@@ -316,8 +327,8 @@ export async function pagesToPdf(pages: HTMLCanvasElement[], link?: string): Pro
     obj(pg, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im0 ${pg + 2} 0 R >> >> /Contents ${pg + 1} 0 R${annot} >>`);
     obj(pg + 1, `<< /Length ${draw.length} >>\nstream\n${draw}\nendstream`);
     obj(pg + 2, () => {
-      push(`<< /Type /XObject /Subtype /Image /Width ${p.width} /Height ${p.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegs[i].length} >>\nstream\n`);
-      push(jpegs[i]);
+      push(`<< /Type /XObject /Subtype /Image /Width ${p.width} /Height ${p.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${p.jpeg.length} >>\nstream\n`);
+      push(p.jpeg);
       push('\nendstream');
     });
   });

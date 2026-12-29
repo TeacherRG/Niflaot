@@ -1,3 +1,4 @@
+import { mashalIn } from '../maamarim';
 import { READ_WORDS, wordsRead } from '../core/hebrewOnly';
 import { Component, useEffect, useState, type ReactNode } from 'react';
 import { useI18n } from '../i18n';
@@ -97,9 +98,10 @@ export function NotFound() {
 /**
  * A Hebrew-only section (src/core/hebrewOnly.ts) opened by one who said «Не знаю букв»: what is missing and the way there —
  * the course «Святой язык» (the words by syllables open it), or the level changed in the account.
+ * `game` — a maamar's chapter has the game «Профессиональная притча» (MashalPage.tsx), played in translation: the way in meanwhile.
  */
-export function HebrewOnlyGate() {
-  const { t } = useI18n();
+export function HebrewOnlyGate({ game }: { game?: string }) {
+  const { t, locale } = useI18n();
   const read = Math.min(wordsRead(), READ_WORDS);
   useEffect(() => {
     document.title = `${t('heOnly.title')} · ${t('app.title')}`;
@@ -115,6 +117,12 @@ export function HebrewOnlyGate() {
           {t('heOnly.learn')}
         </a>{' '}
         <a href="#/account">{t('heOnly.level')}</a>
+        {game && (
+          <p>
+            {t('pm.gate')}
+            {!mashalIn(locale) && ` ${t('pm.ruOnly')}`} <a href={game}>{t('pm.card.go')} →</a>
+          </p>
+        )}
       </main>
       <Colophon review={false} />
     </>

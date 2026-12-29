@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "Что, по словам мудрецов, было плохо в просьбе старейшин к Шмуэлю дать им царя?",
+   "en": "What, according to our Sages, was wrong with the elders’ request that Samuel give them a king?",
+   "de": "Was war nach den Worten unserer Weisen schlecht daran, dass die Ältesten Schmuel um einen König baten?",
+   "uk": "Що, за словами мудреців, було погано в проханні старійшин до Шмуеля дати їм царя?"
+  },
+  "o": [
+   {
+    "ru": "Они хотели царя «как у всех народов»",
+    "en": "They wanted a king “like all the nations”",
+    "de": "Sie wollten einen König „wie alle Völker“",
+    "uk": "Вони хотіли царя «як у всіх народів»"
+   },
+   {
+    "ru": "Тора запрещает Израилю иметь царя",
+    "en": "The Torah forbids Israel to have a king",
+    "de": "Die Tora verbietet Israel einen König",
+    "uk": "Тора забороняє Ізраїлю мати царя"
+   },
+   {
+    "ru": "У Израиля в то время уже был царь",
+    "en": "Israel already had a king at that time",
+    "de": "Israel hatte damals schon einen König",
+    "uk": "Ізраїль у той час уже мав царя"
+   },
+   {
+    "ru": "Они просили в цари чужеземца",
+    "en": "They asked for a foreigner as king",
+    "de": "Sie baten um einen König aus einem fremden Volk",
+    "uk": "Вони просили на царя чужинця"
+   }
+  ],
+  "e": {
+   "ru": "Царь Израиля — слуга Торы, а старейшины хотели просто сильного правителя с армией.",
+   "en": "A king of Israel is a servant of the Torah, but the elders simply wanted a strong ruler with an army.",
+   "de": "Ein König Israels dient der Tora. Die Ältesten aber wollten einfach einen starken Herrscher mit einer Armee.",
+   "uk": "Цар Ізраїлю — слуга Тори, а старійшини хотіли просто сильного правителя з військом."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Что искал Шауль, когда пришёл к пророку Шмуэлю?",
+   "en": "What was Saul looking for when he came to the prophet Samuel?",
+   "de": "Was suchte Schaul, als er zum Propheten Schmuel kam?",
+   "uk": "Що шукав Шауль, коли прийшов до пророка Шмуеля?"
+  },
+  "o": [
+   {
+    "ru": "Пропавших ослиц отца",
+    "en": "His father’s lost donkeys",
+    "de": "Die entlaufenen Eselinnen seines Vaters",
+    "uk": "Загублених ослиць батька"
+   },
+   {
+    "ru": "Пропавших овец брата",
+    "en": "His brother’s lost sheep",
+    "de": "Die gestohlenen Schafe seines älteren Bruders",
+    "uk": "Загублених овець брата"
+   },
+   {
+    "ru": "Дорогу в город Йерихо",
+    "en": "The way to the city of Jericho",
+    "de": "Den Weg in die Stadt Jericho",
+    "uk": "Дорогу до міста Єріхо"
+   },
+   {
+    "ru": "Работу при святилище",
+    "en": "Work at the sanctuary",
+    "de": "Arbeit im Heiligtum",
+    "uk": "Роботу при святилищі"
+   }
+  ],
+  "e": {
+   "ru": "Он три дня ходил по горам за ослицами, а вернулся домой помазанным в цари.",
+   "en": "For three days he walked the hills looking for donkeys — and he came home anointed as king.",
+   "de": "Drei Tage lang suchte er in den Bergen Eselinnen – und kam als gesalbter König nach Hause.",
+   "uk": "Він три дні ходив по горах за ослицями, а повернувся додому помазаним на царя."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Почему Шауль предложил слуге прекратить поиски и вернуться домой?",
+   "en": "Why did Saul suggest to his servant that they stop searching and go home?",
+   "de": "Warum wollte Schaul die Suche mit seinem Diener abbrechen und nach Hause gehen?",
+   "uk": "Чому Шауль запропонував слузі припинити пошуки й повернутися додому?"
+  },
+  "o": [
+   {
+    "ru": "Чтобы отец не тревожился о них",
+    "en": "So that his father would not worry about them",
+    "de": "Damit sein Vater sich keine Sorgen macht",
+    "uk": "Щоб батько не тривожився за них"
+   },
+   {
+    "ru": "Чтобы успеть домой до Шабата",
+    "en": "To be home in time for Shabbat",
+    "de": "Um noch vor Schabbat wieder zu Hause zu sein",
+    "uk": "Щоб устигнути додому до Шабату"
+   },
+   {
+    "ru": "Потому что пошёл сильный дождь",
+    "en": "Because it began to rain hard",
+    "de": "Weil es stark zu regnen begann",
+    "uk": "Тому що пішов сильний дощ"
+   },
+   {
+    "ru": "Потому что слуга сильно хромал",
+    "en": "Because the servant was limping badly",
+    "de": "Weil der Diener stark hinkte",
+    "uk": "Тому що слуга дуже кульгав"
+   }
+  ],
+  "e": {
+   "ru": "Посреди поисков Шауль думал не о находке, а о спокойствии отца — такое у него было сердце.",
+   "en": "In the middle of the search Saul was thinking not of the donkeys but of his father’s peace of mind.",
+   "de": "Mitten in der Suche dachte Schaul nicht ans Finden, sondern an seinen Vater. So ein Herz hatte er.",
+   "uk": "Посеред пошуків Шауль думав не про знахідку, а про спокій батька — таке він мав серце."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Где прятался Шауль, когда его искали, чтобы провозгласить царём?",
+   "en": "Where was Saul hiding when they looked for him to proclaim him king?",
+   "de": "Wo versteckte sich Schaul, als man ihn suchte, um ihn zum König auszurufen?",
+   "uk": "Де ховався Шауль, коли його шукали, щоб проголосити царем?"
+  },
+  "o": [
+   {
+    "ru": "В обозе, среди поклажи",
+    "en": "Among the baggage",
+    "de": "Beim Gepäck",
+    "uk": "В обозі, серед поклажі"
+   },
+   {
+    "ru": "В пещере у моря",
+    "en": "In a cave by the sea",
+    "de": "In einer Höhle am Meer",
+    "uk": "У печері біля моря"
+   },
+   {
+    "ru": "На крыше дома отца",
+    "en": "On the roof of his father’s house",
+    "de": "Auf dem Dach seines Elternhauses",
+    "uk": "На даху батькового дому"
+   },
+   {
+    "ru": "В винограднике соседа",
+    "en": "In a neighbor’s vineyard",
+    "de": "Im Weinberg eines Nachbarn",
+    "uk": "У винограднику сусіда"
+   }
+  ],
+  "e": {
+   "ru": "Он прятался не от врагов, а от почестей: мудрецы говорят, что за скромность его и избрали.",
+   "en": "He was hiding not from enemies but from honor. Our Sages say he was chosen for his modesty.",
+   "de": "Er versteckte sich nicht vor Feinden, sondern vor der Ehre. Unsere Weisen sagen: Dafür wurde er erwählt.",
+   "uk": "Він ховався не від ворогів, а від почестей: мудреці кажуть, що за скромність його й обрали."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Как Шауль ответил тем, кто ворчал о нём: «Этот ли спасёт нас?»",
+   "en": "How did Saul answer those who grumbled about him, “Is this the one who will save us?”",
+   "de": "Wie antwortete Schaul denen, die über ihn murrten: „Der soll uns retten?“",
+   "uk": "Як Шауль відповів тим, хто бурчав про нього: «Це він нас урятує?»"
+  },
+  "o": [
+   {
+    "ru": "Промолчал, будто не слышал",
+    "en": "He kept silent, as if he had not heard",
+    "de": "Er schwieg, als hätte er nichts gehört",
+    "uk": "Промовчав, ніби не чув"
+   },
+   {
+    "ru": "Изгнал их из страны",
+    "en": "He drove them out of the land",
+    "de": "Er vertrieb sie aus dem Land",
+    "uk": "Вигнав їх із країни"
+   },
+   {
+    "ru": "Потребовал от них дары",
+    "en": "He demanded gifts from them",
+    "de": "Er verlangte Geschenke von ihnen",
+    "uk": "Зажадав від них дарів"
+   },
+   {
+    "ru": "Вызвал их на поединок",
+    "en": "He challenged them to a fight",
+    "de": "Er forderte sie zum Zweikampf heraus",
+    "uk": "Викликав їх на поєдинок"
+   }
+  ],
+  "e": {
+   "ru": "Первый поступок первого царя Израиля — простить обидчиков.",
+   "en": "The first thing the first king of Israel did was to forgive those who insulted him.",
+   "de": "Die erste Tat des ersten Königs von Israel: Er verzieh denen, die ihn kränkten.",
+   "uk": "Перший учинок першого царя Ізраїлю — пробачити кривдникам."
+  }
+ }
+]

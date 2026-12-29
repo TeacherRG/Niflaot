@@ -1,4 +1,5 @@
 import { useEffect, useMemo } from 'react';
+import { ParshaChainInvite } from './ChainInvite';
 import { Html, useI18n } from '../i18n';
 import { withTerms } from '../i18n/glossary';
 import { letters } from '../core/gematria';
@@ -21,6 +22,7 @@ import { Colophon } from './Colophon';
 import { useMode } from '../core/mode';
 import { ChapterCheck, useChapterChecked } from './ReadCheck';
 import { ListenBar } from './ListenBar';
+import { withVerses } from '../core/cardNikud';
 
 /** A ready calculation from the step's coach data: every word spelled into letter values, every action with its result. */
 function Calc({ actions }: { actions: CoachAction[] }) {
@@ -148,7 +150,7 @@ function ReadRiddle({ lesson, text, ri, here }: { lesson: Lesson; text: LessonTe
   const rt = text.riddles[ri];
   const ids = r.sources ?? [];
   // the solution text is not shown on this page (except in «Нифлаот Ребе», which has its own read page)
-  const fn = footnotes([rt.cond, ...rt.lessons.map((l) => l.b)], ids, ri, t('sources.footnote'));
+  const fn = footnotes([withVerses(lesson.slug, rt.cond), ...rt.lessons.map((l) => l.b)], ids, ri, t('sources.footnote'));
   const [condHtml, ...lessonHtml] = fn.html;
 
   // the commentator's words: as the lesson data places them (`quotes`), else each passage where first cited
@@ -287,6 +289,7 @@ export function ReadPage({ lesson, at }: { lesson: Lesson; at?: number }) {
               </a>
             </section>
           )}
+          {!adults && <ParshaChainInvite parsha={lesson.parsha} />}
         </main>
       </div>
       <Colophon source={text.source} />

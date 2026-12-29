@@ -20,10 +20,15 @@ import { PEOPLES } from './groups';
 import { collectFacts } from './facts';
 import { displayNames } from './names';
 import { MAX_QUESTIONS, type QuizQuestion } from './quizGame';
+import { inLang, uk } from './deckUk';
 import type { Lesson } from '../lessons';
 
-type Lang = 'ru' | 'en' | 'de';
-const TR: Record<Lang, Record<string, string>> = { ru: TR_RU, en: TR_EN, de: TR_DE };
+type Lang = 'ru' | 'en' | 'de' | 'uk';
+type L3 = 'ru' | 'en' | 'de';
+const TR: Record<L3, Record<string, string>> = { ru: TR_RU, en: TR_EN, de: TR_DE };
+
+/** перевод слова: по-украински — с русского (deckUk.ts) */
+const wordTr = (id: string, lang: Lang) => (lang === 'uk' ? uk(TR.ru[id]) : TR[lang][id]);
 
 function seeded(seed: string) {
   let h = 2166136261;
@@ -35,9 +40,9 @@ function mixed<T>(xs: T[], seed: string): T[] {
   return xs.map((x) => [r(), x] as const).sort((a, b) => a[0] - b[0]).map(([, x]) => x);
 }
 /** вопрос с верным первым → варианты в постоянном перемешанном порядке */
-function q(text: string, opts: string[], seed: string, ex?: string): QuizQuestion {
+function q(text: string, opts: string[], seed: string, ex?: string, at?: string): QuizQuestion {
   const order = mixed(opts.map((_, i) => i), seed);
-  return { q: text, o: order.map((i) => opts[i]), a: order.indexOf(0), ...(ex ? { ex } : {}) };
+  return { q: text, o: order.map((i) => opts[i]), a: order.indexOf(0), ...(ex ? { ex } : {}), ...(at ? { at } : {}) };
 }
 const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ''));
 
@@ -50,7 +55,7 @@ export const WORD_LEVELS = [
 ] as const;
 
 /** a translation fit for an option: not a note («(указывает…)»), short, in all three languages */
-const usable = (id: string) => (['ru', 'en', 'de'] as Lang[]).every((l) => { const t = TR[l][id]; return !!t && !t.startsWith('(') && t.length <= 70; });
+const usable = (id: string) => (['ru', 'en', 'de'] as L3[]).every((l) => { const t = TR[l][id]; return !!t && !t.startsWith('(') && t.length <= 70; });
 /** the meaning words of a translation: no notes in brackets, no short or helper words */
 const STOP = new Set(['быть', 'того', 'тоже', 'very', 'make', 'have', 'sein', 'eine', 'einen', 'sich', 'machen', 'haben']);
 const meaningWords = (t: string) =>
@@ -80,7 +85,7 @@ export function wordQuestions(level: (typeof WORD_LEVELS)[number], lang: Lang, u
       if (x.id === w.id || x.pos !== w.pos || headOf(x) === headOf(w)) continue;
       // one root — one family of meanings (כַּעַס / כָּעַס), never side by side
       if (x.root && [w, ...others].some((y) => y.root === x.root)) continue;
-      if ((['ru', 'en', 'de'] as Lang[]).some((l) => [w, ...others].some((y) => alike(TR[l][y.id], TR[l][x.id])))) continue;
+      if ((['ru', 'en', 'de'] as L3[]).some((l) => [w, ...others].some((y) => alike(TR[l][y.id], TR[l][x.id])))) continue;
       others.push(x);
     }
     if (others.length < 3) return;
@@ -89,8 +94,8 @@ export function wordQuestions(level: (typeof WORD_LEVELS)[number], lang: Lang, u
     const back = level.id !== 'words-1' && k % 2 === 1;
     out.push(
       back
-        ? q(fill(String(ui['duel.q.wordHe']), { t: TR[lang][w.id] }), set.map(headOf), `${level.id}:${w.id}`)
-        : q(fill(String(ui['duel.q.word']), { w: headOf(w) }), set.map((x) => TR[lang][x.id]), `${level.id}:${w.id}`),
+        ? q(fill(String(ui['duel.q.wordHe']), { t: wordTr(w.id, lang) }), set.map(headOf), `${level.id}:${w.id}`, undefined, `words/${w.id}`)
+        : q(fill(String(ui['duel.q.word']), { w: headOf(w) }), set.map((x) => wordTr(x.id, lang)), `${level.id}:${w.id}`, undefined, `words/${w.id}`),
     );
   });
   return out;
@@ -103,8 +108,8 @@ export function letterQuestions(lang: Lang, ui: Record<string, unknown>): QuizQu
   const near = (k: number) => mixed(ALEPH_BET.filter((_, j) => j !== k), `l:${k}`).slice(0, 3);
   ALEPH_BET.forEach((c, k) => {
     const others = near(k);
-    out.push(q(fill(String(ui['duel.q.letterName']), { c }), [c, ...others].map((x) => letterName(x, lang)), `ln:${c}`));
-    out.push(q(fill(String(ui['duel.q.letterValue']), { c }), [c, ...others].map((x) => String(gematria(x))), `lv:${c}`));
+    out.push(q(fill(String(ui['duel.q.letterName']), { c }), [c, ...others].map((x) => (lang === 'uk' ? uk(letterName(x, 'ru')) : letterName(x, lang))), `ln:${c}`, undefined, 'letters'));
+    out.push(q(fill(String(ui['duel.q.letterValue']), { c }), [c, ...others].map((x) => String(gematria(x))), `lv:${c}`, undefined, 'letters'));
   });
   return out;
 }
@@ -119,15 +124,15 @@ export function gematriaQuestions(lessons: Lesson[], lang: Lang, ui: Record<stri
     if (f.kind !== 'eq' || f.kolel || seen.has(f.q) || gematria(f.q) !== f.v || f.v < 20 || displayNames(f.q) !== f.q) continue;
     seen.add(f.q);
     const wrong = mixed([f.v - 10, f.v + 10, f.v - 1, f.v + 1, f.v + 100, f.v - 100].filter((x) => x > 0), `g:${f.q}`).slice(0, 3);
-    const tx = f.lesson.texts[lang] ?? f.lesson.texts.ru!;
-    out.push(q(fill(String(ui['duel.q.gem']), { w: displayNames(f.q) }), [f.v, ...wrong].map(String), `g:${f.q}`, String(tx.title).replace(/<[^>]+>/g, '')));
+    const title = (l: L3) => String((f.lesson.texts[l] ?? f.lesson.texts.ru!).title).replace(/<[^>]+>/g, '');
+    out.push(q(fill(String(ui['duel.q.gem']), { w: displayNames(f.q) }), [f.v, ...wrong].map(String), `g:${f.q}`, lang === 'uk' ? uk(title('ru')) : title(lang), `facts/${f.id}`));
   }
   return mixed(out, 'gematria').slice(0, MAX_QUESTIONS);
 }
 
 /* ───── kings ───── */
 
-type King = { lane: string; he: string; t: Record<Lang, string>; r: Record<Lang, string> };
+type King = { lane: string; he: string; t: Record<L3, string>; r: Record<L3, string> };
 
 export function kingQuestions(lang: Lang, ui: Record<string, unknown>): QuizQuestion[] {
   const kings = (TIMELINE as unknown as { kings: King[] }).kings;
@@ -137,11 +142,11 @@ export function kingQuestions(lang: Lang, ui: Record<string, unknown>): QuizQues
   const twice = (k: King) => kings.filter((x) => x.t.ru === k.t.ru).length > 1;
   for (const k of kings) {
     if (!lanes[k.lane] || twice(k)) continue;
-    const name = `${k.t[lang]} (${k.he})`;
+    const name = `${inLang(k.t, lang)} (${k.he})`;
     const others = Object.keys(lanes).filter((l) => l !== k.lane);
-    out.push(q(fill(String(ui['duel.q.kingOf']), { k: name }), [k.lane, ...others].map((l) => lanes[l]), `kl:${k.he}`));
-    const years = mixed([...new Set(kings.map((x) => x.r[lang]))].filter((r) => r !== k.r[lang]), `ky:${k.he}`).slice(0, 3);
-    if (years.length === 3) out.push(q(fill(String(ui['duel.q.kingYears']), { k: name }), [k.r[lang], ...years], `ky:${k.he}`));
+    out.push(q(fill(String(ui['duel.q.kingOf']), { k: name }), [k.lane, ...others].map((l) => lanes[l]), `kl:${k.he}`, undefined, 'atlas/timeline'));
+    const years = mixed([...new Set(kings.map((x) => inLang(x.r, lang)))].filter((r) => r !== inLang(k.r, lang)), `ky:${k.he}`).slice(0, 3);
+    if (years.length === 3) out.push(q(fill(String(ui['duel.q.kingYears']), { k: name }), [inLang(k.r, lang), ...years], `ky:${k.he}`, undefined, 'atlas/timeline'));
   }
   return mixed(out, 'kings').slice(0, MAX_QUESTIONS);
 }

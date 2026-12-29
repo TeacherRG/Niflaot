@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Что ответил царь Давид насмешникам, которые кричали под его окнами: «Когда же построят Храм?»",
+   "en": "What did King David answer the scoffers who shouted under his windows: “When will the Temple be built?”",
+   "de": "Was antwortete König David den Spöttern, die unter seinen Fenstern riefen: „Wann wird endlich der Tempel gebaut?“",
+   "uk": "Що відповів цар Давид насмішникам, які кричали під його вікнами: «Коли ж збудують Храм?»"
+  },
+  "o": [
+   {
+    "ru": "Что он всё равно рад это слышать",
+    "en": "That he was happy to hear it all the same",
+    "de": "Dass er sich trotzdem darüber freut",
+    "uk": "Що він однаково радий це чути"
+   },
+   {
+    "ru": "Что прогонит их из города",
+    "en": "That he would chase them out of the city",
+    "de": "Dass er sie aus der Stadt jagen wird",
+    "uk": "Що прожене їх із міста"
+   },
+   {
+    "ru": "Что построит Храм через год",
+    "en": "That he would build the Temple within a year",
+    "de": "Dass er den Tempel in einem Jahr baut",
+    "uk": "Що збудує Храм за рік"
+   },
+   {
+    "ru": "Что им нечего делать в Храме",
+    "en": "That they had no business in the Temple",
+    "de": "Dass sie im Tempel nichts zu suchen haben",
+    "uk": "Що їм нічого робити в Храмі"
+   }
+  ],
+  "e": {
+   "ru": "Его хотели обидеть, а он услышал хорошее: люди мечтают идти в Дом Г-спода.",
+   "en": "They meant to hurt him, but he heard the good in it: people long to go to the House of the L-rd.",
+   "de": "Sie wollten ihn kränken, doch er hörte das Gute: Die Menschen wollen ins Haus des Ewigen gehen.",
+   "uk": "Його хотіли образити, а він почув добре: люди мріють іти в Дім Г-спода."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Сколько раз в год колена Израиля поднимались в Йерушалаим на праздник?",
+   "en": "How many times a year did the tribes of Israel go up to Jerusalem for a festival?",
+   "de": "Wie oft im Jahr zogen die Stämme Israels zum Fest nach Jeruschalajim hinauf?",
+   "uk": "Скільки разів на рік коліна Ізраїлю підіймалися до Єрушалаїма на свято?"
+  },
+  "o": [
+   {
+    "ru": "Три раза",
+    "en": "Three times",
+    "de": "Dreimal",
+    "uk": "Тричі"
+   },
+   {
+    "ru": "Один раз",
+    "en": "Once",
+    "de": "Einmal",
+    "uk": "Один раз"
+   },
+   {
+    "ru": "Семь раз",
+    "en": "Seven times",
+    "de": "Siebenmal",
+    "uk": "Сім разів"
+   },
+   {
+    "ru": "Двенадцать раз",
+    "en": "Twelve times",
+    "de": "Zwölfmal",
+    "uk": "Дванадцять разів"
+   }
+  ],
+  "e": {
+   "ru": "На Песах, Шавуот и Суккот — и места в городе хватало всем.",
+   "en": "On Pesach, Shavuot and Sukkot — and there was room in the city for everyone.",
+   "de": "Zu Pessach, Schawuot und Sukkot – und in der Stadt war Platz für alle.",
+   "uk": "На Песах, Шавуот і Суккот — і місця в місті вистачало всім."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Почему, по объяснению Радака, люди останавливались в воротах Йерушалаима, хотя уже пришли?",
+   "en": "Why, as Radak explains, did people stop in the gates of Jerusalem when they had already arrived?",
+   "de": "Warum blieben die Menschen, wie Radak erklärt, in den Toren Jeruschalajims stehen, obwohl sie schon da waren?",
+   "uk": "Чому, за поясненням Радака, люди зупинялися в брамі Єрушалаїма, хоча вже прийшли?"
+  },
+  "o": [
+   {
+    "ru": "Ждали тех, кто ещё в пути",
+    "en": "They waited for those still on the way",
+    "de": "Sie warteten auf die, die noch unterwegs waren",
+    "uk": "Чекали на тих, хто ще в дорозі"
+   },
+   {
+    "ru": "Искали, где переночевать",
+    "en": "They were looking for a place to sleep",
+    "de": "Sie suchten einen Platz zum Schlafen",
+    "uk": "Шукали, де переночувати"
+   },
+   {
+    "ru": "Не знали дороги к Храму",
+    "en": "They did not know the way to the Temple",
+    "de": "Sie kannten den Weg zum Tempel nicht",
+    "uk": "Не знали дороги до Храму"
+   },
+   {
+    "ru": "Ждали, когда выйдет царь",
+    "en": "They waited for the king to come out",
+    "de": "Sie warteten, bis der König herauskam",
+    "uk": "Чекали, коли вийде цар"
+   }
+  ],
+  "e": {
+   "ru": "Поэтому в главе Теґилим 122 сказано: «Стояли наши ноги в твоих воротах».",
+   "en": "That is why chapter 122 of Tehillim says: “Our feet stood in your gates.”",
+   "de": "Darum heißt es in Tehillim 122: „Unsere Füße standen in deinen Toren.“",
+   "uk": "Тому в главі Тегілім 122 сказано: «Стояли наші ноги у твоїй брамі»."
+  }
+ },
+ {
+  "p": 4,
+  "h": 1,
+  "q": {
+   "ru": "Кто, по объяснению Раши, «свет» и «истина» в словах главы Теґилим 43: «Пошли Твой свет и Твою истину»?",
+   "en": "Who, as Rashi explains, are the “light” and the “truth” in Tehillim 43: “Send Your light and Your truth”?",
+   "de": "Wer sind, wie Raschi erklärt, „Licht“ und „Wahrheit“ in Tehillim 43: „Schick Dein Licht und Deine Wahrheit“?",
+   "uk": "Хто, за поясненням Раші, «світло» та «істина» в словах глави Тегілім 43: «Пошли Твоє світло і Твою істину»?"
+  },
+  "o": [
+   {
+    "ru": "Машиах и пророк Элияґу",
+    "en": "Moshiach and the prophet Elijah",
+    "de": "Der Moschiach und der Prophet Elijahu",
+    "uk": "Машиах і пророк Еліягу"
+   },
+   {
+    "ru": "Давид и его сын Шломо",
+    "en": "David and his son Solomon",
+    "de": "David und sein Sohn Schlomo",
+    "uk": "Давид і його син Шломо"
+   },
+   {
+    "ru": "Авраґам и его сын Ицхак",
+    "en": "Avraham and his son Yitzchak",
+    "de": "Awraham und sein Sohn Jizchak",
+    "uk": "Аврагам і його син Іцхак"
+   },
+   {
+    "ru": "Пророки Шмуэль и Натан",
+    "en": "The prophets Samuel and Nathan",
+    "de": "Die Propheten Schmuel und Natan",
+    "uk": "Пророки Шмуель і Натан"
+   }
+  ],
+  "e": {
+   "ru": "Машиаха сравнивают со светильником, а Элияґу — пророк, которому можно верить.",
+   "en": "Moshiach is compared to a lamp, and Elijah is a prophet you can trust.",
+   "de": "Der Moschiach wird mit einer Lampe verglichen, und Elijahu ist ein Prophet, dem man vertrauen kann.",
+   "uk": "Машиаха порівнюють зі світильником, а Еліягу — пророк, якому можна вірити."
+  }
+ },
+ {
+  "p": 5,
+  "h": 1,
+  "q": {
+   "ru": "О ком, по объяснению Раши, Всевышний скажет: «Этот родился там» (Теґилим 87)?",
+   "en": "Of whom, as Rashi explains, will the Almighty say: “This one was born there” (Tehillim 87)?",
+   "de": "Von wem wird der Allmächtige, wie Raschi erklärt, sagen: „Dieser ist dort geboren“ (Tehillim 87)?",
+   "uk": "Про кого, за поясненням Раші, Всевишній скаже: «Цей народився там» (Тегілім 87)?"
+  },
+  "o": [
+   {
+    "ru": "О еврее, который затерялся среди народов",
+    "en": "Of a Jew who was lost among the nations",
+    "de": "Von einem Juden, der sich unter den Völkern verloren hat",
+    "uk": "Про єврея, який загубився серед народів"
+   },
+   {
+    "ru": "О царе, который построит новый дворец",
+    "en": "Of a king who will build a new palace",
+    "de": "Von einem König, der einen neuen Palast baut",
+    "uk": "Про царя, який збудує новий палац"
+   },
+   {
+    "ru": "О госте, который пришёл в Цион первым",
+    "en": "Of the guest who came to Zion first",
+    "de": "Von dem Gast, der als Erster nach Zion kam",
+    "uk": "Про гостя, який прийшов до Ціону першим"
+   },
+   {
+    "ru": "О воине, который защищал стены города",
+    "en": "Of a soldier who defended the city walls",
+    "de": "Von einem Krieger, der die Stadtmauern verteidigte",
+    "uk": "Про воїна, який захищав мури міста"
+   }
+  ],
+  "e": {
+   "ru": "Человек мог забыть, откуда он, но Всевышний помнит: его корень в Ционе.",
+   "en": "A person may have forgotten where he comes from, but the Almighty remembers: his root is in Zion.",
+   "de": "Ein Mensch kann vergessen haben, woher er kommt. Der Allmächtige weiß es: Seine Wurzel ist in Zion.",
+   "uk": "Людина могла забути, звідки вона, але Всевишній пам’ятає: її корінь у Ціоні."
+  }
+ }
+]

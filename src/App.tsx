@@ -31,6 +31,7 @@ import { AlarmRinger } from './components/AlarmRinger';
 import { ChochmaReturn } from './components/ChochmaReturn';
 import { Tour } from './components/Tour';
 import { MovedApp } from './components/MovedApp';
+import { FreezeNotice } from './components/FreezeNotice';
 import { TabBar } from './components/TabBar';
 import { HebrewOnlyGate, NotFound, PageBoundary, PageLoading } from './components/PageStates';
 import { isHebrewOnlyRoute, useHebrewOnlyOk } from './core/hebrewOnly';
@@ -38,6 +39,8 @@ import { useI18n } from './i18n';
 
 import { SITE_HOST, STATIC_PAGES, type StaticPage } from './core/site';
 import { sichaById } from './sichot';
+import { STORIES_TOTAL } from './core/stories';
+import { currentMaamar, maamarById, maamarTr } from './maamarim';
 
 /** Every page but the catalog loads on demand: the first screen gets only its own code. */
 const page = <K extends string, P>(load: () => Promise<Record<K, ComponentType<P>>>, name: K) =>
@@ -92,6 +95,10 @@ const RambamPage = page(() => import('./components/RambamPage'), 'RambamPage');
 const SoferPage = page(() => import('./components/SoferPage'), 'SoferPage');
 const PsukimPage = page(() => import('./components/PsukimPage'), 'PsukimPage');
 const SichaPage = page(() => import('./components/SichaPage'), 'SichaPage');
+const StoriesPage = page(() => import('./components/StoriesPage'), 'StoriesPage');
+const MaamarPage = page(() => import('./components/MaamarPage'), 'MaamarPage');
+const MashalPage = page(() => import('./components/MashalPage'), 'MashalPage');
+const MashalPrint = page(() => import('./components/MashalPrint'), 'MashalPrint');
 const RambamDeck = page(() => import('./components/RambamDeck'), 'RambamDeck');
 const DictionaryPage = page<'DictionaryPage', object>(() => import('./components/DictionaryPage'), 'DictionaryPage');
 const MezuzahPage = page(() => import('./components/MezuzahPage'), 'MezuzahPage');
@@ -223,7 +230,7 @@ export function App() {
 }
 
 function Site() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const route = useRoute();
   useCopySignature();
   useEffect(installFootnoteNavigation, []);
@@ -256,8 +263,10 @@ function Site() {
   useFirstVisitHelp(open, !!lesson && !gated);
   // who is learning: asked on the home page until chosen (not of machines), and at #/mode
   const mode = useSavedMode();
-  // Hebrew-only sections (Chumash, Rambam, Tanya, the sicha text) — after the letters are learned (src/core/hebrewOnly.ts)
+  // Hebrew-only sections (Chumash, Rambam, Tanya, the sicha text) — after the letters are learned (src/core/hebrewOnly.ts);
+  // a maamar translated into the reader's language is not one of them: its page opens in the translation
   const heOk = useHebrewOnlyOk();
+  const translated = slug === 'maamar' && !!maamarTr(maamarById(view) ?? currentMaamar(), locale);
   // the account brought progress from another device: the home page is drawn again from it
   const [pulled, setPulled] = useState(0);
   useEffect(() => onPulled(() => setPulled((n) => n + 1)), []);
@@ -268,7 +277,7 @@ function Site() {
   const ui = useMemo(() => ({ panel, open, lessonSlug: lesson?.slug }), [panel, lesson]);
   return (
     <UIContext.Provider value={ui}>
-      <PageBoundary key={route}>
+      <PageBoundary key={slug === 'stories' ? `stories/${view ?? ''}` : slug === 'clock' ? slug : route}>
         <Suspense fallback={<PageLoading />}>
           {gated ? (
             mail === null ? <PageLoading /> : <SignInPage />
@@ -304,8 +313,8 @@ function Site() {
             <LettersPage />
           ) : slug === 'math' && (!view || OPS.includes(view as Op)) ? (
             <MathPage op={(view as Op) || 'add'} />
-          ) : isHebrewOnlyRoute(slug, view) && !heOk ? (
-            <HebrewOnlyGate />
+          ) : isHebrewOnlyRoute(slug, view) && !heOk && !translated ? (
+            <HebrewOnlyGate game={slug === 'maamar' && (!view || maamarById(view)?.mashal?.length) ? `#/mashal${view ? `/${view}${/^\d{1,2}$/.test(variant ?? '') ? `/${variant}` : ''}` : ''}` : undefined} />
           ) : slug === 'tanya' && view === 'ka-6' && !variant ? (
             <TanyaKaPage />
           ) : slug === 'tanya' && (!view || /^\d{4}-\d{2}-\d{2}$/.test(view)) && !variant ? (
@@ -322,6 +331,14 @@ function Site() {
             <PsukimPage key={route} n={view ? Number(view) : undefined} />
           ) : slug === 'sicha' && !variant && (!view || sichaById(view)) ? (
             <SichaPage key={route} id={view || undefined} />
+          ) : slug === 'stories' && (!view || (/^\d{1,3}$/.test(view) && Number(view) >= 1 && Number(view) <= STORIES_TOTAL)) && (!variant || (view && /^(?:\d{1,2}|all|listen)$/.test(variant))) ? (
+            <StoriesPage key={`stories/${view ?? ''}`} n={view ? Number(view) : undefined} page={Number(variant) || 0} whole={variant === 'all'} listen={variant === 'listen'} />
+          ) : slug === 'maamar' && (!view || maamarById(view)) && (!variant || /^\d{1,2}$/.test(variant)) ? (
+            <MaamarPage key={route} id={view || undefined} day={variant ? Number(variant) : undefined} part={Number(route.split('/')[3]) || undefined} />
+          ) : slug === 'mashal' && view === 'print' && (!variant || maamarById(variant)?.mashal?.length) && /^\d{0,2}$/.test(route.split('/')[3] ?? '') && !route.split('/')[4] ? (
+            <MashalPrint key={route} id={variant || undefined} day={Number(route.split('/')[3]) || undefined} />
+          ) : slug === 'mashal' && (!view || maamarById(view)?.mashal?.length) && (!variant || /^\d{1,2}$/.test(variant)) ? (
+            <MashalPage key={route} id={view || undefined} day={variant ? Number(variant) : undefined} />
           ) : slug === 'dictionary' && !view ? (
             <DictionaryPage />
           ) : slug === 'mezuzah' && !view ? (
@@ -412,8 +429,8 @@ function Site() {
             <CoinsPage />
           ) : slug === 'kabbalah' && !view ? (
             <KabbalahPage />
-          ) : slug === 'clock' && !view ? (
-            <ClockPage />
+          ) : slug === 'clock' && (!view || view === 'calendar') && !variant ? (
+            <ClockPage calendar={view === 'calendar'} />
           ) : slug === 'koelet' ? (
             <KoeletPage />
           ) : slug === 'print' && !view ? (
@@ -497,6 +514,8 @@ function Site() {
           <FastNotice {...fastNotice} />
         </Suspense>
       )}
+      {/* «Серия сохранена»: the day after a missed day that a freeze covered; one window at a time; not over a game */}
+      <FreezeNotice off={isReader() || !!notice || !!fastNotice || gated || mode === null || view === 'print' || ['admin', 'mode', 'quiz', 'duel', 'chain-duel', 'count', 'dreidel', 'koelet', 'cheder'].includes(slug ?? '')} />
       {/* the tour after the onboarding: only on the home page, once the mode is chosen */}
       <Tour home={!slug && mode !== null && !gated} />
       {!gated && <SectionBar />}

@@ -60,6 +60,18 @@ export function dayGameTile(raw: string | null, today: string): { today: boolean
     return { today: false, won: false };
   }
 }
+/** «Четвёрки: книги» (src/core/bookGroups.ts) — второй вид той же игры: на «Играх» у них одна плитка */
+export const BOOK_GROUPS_TILE_KEY = 'niflaot:book-groups';
+/**
+ * Плитка «Четвёрки» — одна на оба вида игры, слова Танаха и книги (владелец, 24.12.2026: «соедини плитку „Четвёрки: книги“ в
+ * „Четвёрки“ — на странице будет снова 14 плиток»). Ведёт к виду, который сегодня ещё не сыгран, — сначала слова; тому, кто не
+ * знает букв, — всегда книги (они без иврита). `done` — сыграны оба.
+ */
+export function groupsTile(wordsRaw: string | null, booksRaw: string | null, today: string, noLetters: boolean) {
+  const words = dayGameTile(wordsRaw, today);
+  const books = dayGameTile(booksRaw, today);
+  return { words, books, href: noLetters || (words.today && !books.today) ? '#/book-groups' : '#/groups', done: words.today && books.today };
+}
 
 /** The «Игры» tile of «Тающий стих» (src/core/melt.ts; read here without the texts): verses to review today, learned, played today. */
 export const MELT_TILE_KEY = 'niflaot:melt';
@@ -85,6 +97,27 @@ export function chainTile(raw: string | null, today: string): { due: number; lea
   } catch {
     return { due: 0, learned: 0, today: false };
   }
+}
+
+/**
+ * «Профессиональная притча» (#/mashal) — the line of its tile: the first day of the maamar the reader hasn't played yet.
+ * `raw` — niflaot:mashal-done = {"<маамар>:<день>": время, с; снятая — со знаком минус}. Without `mashal.ts`: the tile
+ * sits on the home pages.
+ */
+export const MASHAL_TILE_KEY = 'niflaot:mashal-done';
+export function mashalTile(raw: string | null, today: string, id: string, days: number[]): { next: number | null; played: number; today: boolean } {
+  let x: Record<string, unknown> = {};
+  try {
+    const s = JSON.parse(raw ?? 'null');
+    if (s && typeof s === 'object') x = s;
+  } catch {}
+  const at = (d: number) => Number(x[`${id}:${d}`]) || 0;
+  const local = (sec: number) => {
+    const t = new Date(sec * 1000);
+    return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+  };
+  const done = days.filter((d) => at(d) > 0);
+  return { next: days.find((d) => at(d) <= 0) ?? null, played: done.length, today: done.some((d) => local(at(d)) === today) };
 }
 
 /**

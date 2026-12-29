@@ -248,11 +248,12 @@ const ANCHOR_LINE = {
 };
 // The first line — the hook (owner, 10.11.2026: «короткие мотивационные сообщения — учись каждый Б-жий день»):
 // studied today — praise and the streak; a streak still alive — «don't break it»; otherwise — a motto of the day, in turn.
-// The streak comes from src/core/push.ts (`study`: s — days in a row through the day d, keep — the last day that continues it).
+// The streak comes from src/core/push.ts (`study`: s — days in a row through the day d, keep — the last day that continues it,
+// ice — the same with the freezes in reserve: a missed day after `keep` was saved by one).
 const STREAK_LINE = {
-  ru: { done: '✓ Сегодня вы уже учились · серия {n} 🔥 Ещё минутку?', keep: '🔥 {n} дн. подряд — не прервите серию сегодня!', first: '🔥 Вчера начали — сегодня второй день серии!' },
-  en: { done: '✓ You already learned today · streak {n} 🔥 One more minute?', keep: '🔥 {n} days in a row — keep your streak today!', first: '🔥 You started yesterday — make today day two!' },
-  de: { done: '✓ Heute hast du schon gelernt · Serie {n} 🔥 Noch eine Minute?', keep: '🔥 {n} Tage am Stück — halte deine Serie heute!', first: '🔥 Gestern angefangen — heute ist Tag zwei!' },
+  ru: { done: '✓ Сегодня вы уже учились · серия {n} 🔥 Ещё минутку?', keep: '🔥 {n} дн. подряд — не прервите серию сегодня!', first: '🔥 Вчера начали — сегодня второй день серии!', ice: '❄️ Заморозка сохранила вашу серию ({n} дн.) — продолжите сегодня!' },
+  en: { done: '✓ You already learned today · streak {n} 🔥 One more minute?', keep: '🔥 {n} days in a row — keep your streak today!', first: '🔥 You started yesterday — make today day two!', ice: '❄️ A freeze saved your streak ({n}) — keep it going today!' },
+  de: { done: '✓ Heute hast du schon gelernt · Serie {n} 🔥 Noch eine Minute?', keep: '🔥 {n} Tage am Stück — halte deine Serie heute!', first: '🔥 Gestern angefangen — heute ist Tag zwei!', ice: '❄️ Ein Joker hat deine Serie gerettet ({n} T.) — mach heute weiter!' },
 };
 const MOTTO = {
   ru: [
@@ -307,6 +308,7 @@ function hookLine(lang, st, today, n) {
       if (st.s >= 2) return L.keep.replace('{n}', st.s);
       if (st.s === 1) return L.first;
     }
+    if (st.s > 0 && today > st.keep && today <= st.ice) return L.ice.replace('{n}', st.s);
   }
   const m = MOTTO[lang] || MOTTO.ru;
   return m[n % m.length];

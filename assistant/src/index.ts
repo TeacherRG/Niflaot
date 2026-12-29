@@ -16,6 +16,9 @@
  * «Викторина вместе» (src/quiz.ts, Durable Object QuizRoom — одна комната на код): POST /quiz/new {deck, lang, n}
  * → {code, key}; GET /quiz/ws/<CODE>?role=host&key=… | ?role=player&pid=… — WebSocket ведущего или игрока.
  *
+ * «Профессиональная притча» (src/mashal.ts): POST /mashal {maamar, day, lang, profession} → a parable for that profession,
+ * composed once from the day's card (taken from the site) and kept in Accounts for everyone who asks for the same one.
+ *
  * «Слушать» (src/tts.ts): GET /tts/<lang>/<slug>/<hash>.wav — a part of a lesson read aloud by Gemini TTS; generated
  * once (for the first listener, only from the site's pages and texts), then kept in the Durable Object Narrator.
  */
@@ -31,10 +34,12 @@ import { CountRoom, countRoute, type CountEnv } from './countDuel';
 import { GeminiGate, Narrator, ttsRoute, type TtsEnv } from './tts';
 import { analyticsRoute } from './analytics';
 import { communityRoute, minutesRoute } from './community';
+import { mashalRoute, siteCard, type MashalEnv } from './mashal';
+import { PARABLE_SCHEMA } from '../../src/core/mashalRules';
 
 export { PushHub, Accounts, QuizRoom, DreidelRoom, DuelRoom, ChainRoom, CountRoom, Narrator, GeminiGate };
 
-interface Env extends MailEnv, QuizEnv, DreidelEnv, DuelEnv, ChainEnv, CountEnv, TtsEnv {
+interface Env extends MailEnv, QuizEnv, DreidelEnv, DuelEnv, ChainEnv, CountEnv, TtsEnv, MashalEnv {
   ANTHROPIC_API_KEY: string;
   /** GoatCounter read-only API key; set as a Cloudflare Worker secret. */
   GOATCOUNTER_API_KEY?: string;
@@ -215,6 +220,59 @@ async function chat(env: Env, input: { messages: Turn[]; context: string }, writ
   return write({ done: true });
 }
 
+/**
+ * Does the model's key work? «Профессиональная притча» offers «Другая профессия» only when it does (GET /mashal):
+ * on 24.12.2026 the key of the repository turned out to be refused (401), and the page went on offering an input that
+ * could only fail. A list of models costs nothing; the answer is kept in this isolate for 10 minutes (a deploy starts
+ * new isolates, so a replaced key is seen at once). Anything but «the key is refused» counts as «works».
+ */
+let modelState: { ok: boolean; until: number } | null = null;
+const MODEL_STATE_MS = 10 * 60_000;
+const keyRefused = (e: unknown) => e instanceof Anthropic.AuthenticationError || e instanceof Anthropic.PermissionDeniedError;
+async function modelReady(env: Env): Promise<boolean> {
+  if (!env.ANTHROPIC_API_KEY) return false;
+  if (modelState && Date.now() < modelState.until) return modelState.ok;
+  try {
+    await new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 0, timeout: 8000 }).models.list({ limit: 1 });
+    modelState = { ok: true, until: Date.now() + MODEL_STATE_MS };
+  } catch (e) {
+    // the API being down for a moment is not «the key is refused»: ask again soon
+    modelState = keyRefused(e) ? { ok: false, until: Date.now() + MODEL_STATE_MS } : { ok: true, until: Date.now() + 60_000 };
+    if (!modelState.ok) console.warn('model key refused:', e instanceof Anthropic.APIError ? e.status : e);
+  }
+  return modelState.ok;
+}
+
+/**
+ * «Профессиональная притча» (mashal.ts): one answer of the model — the JSON text; null — it declined.
+ * Throws Error('busy') when the model is overloaded or rate-limited (the page then offers the ready parables),
+ * Error('off') when the key is refused.
+ */
+async function composeParable(env: Env, system: string, user: string): Promise<string | null> {
+  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 1, timeout: 45_000 });
+  try {
+    const msg = await client.beta.messages.create({
+      model: MODEL,
+      max_tokens: 2000,
+      betas: ['server-side-fallback-2026-07-01'],
+      fallbacks: 'default',
+      output_config: { effort: 'low', format: { type: 'json_schema', schema: PARABLE_SCHEMA } },
+      system,
+      messages: [{ role: 'user', content: user }],
+    });
+    if (msg.stop_reason === 'refusal') return null;
+    const block = msg.content.find((b) => b.type === 'text');
+    return block && block.type === 'text' ? block.text : '';
+  } catch (e) {
+    if (e instanceof Anthropic.RateLimitError || e instanceof Anthropic.InternalServerError || e instanceof Anthropic.APIConnectionError) throw new Error('busy');
+    if (keyRefused(e)) {
+      modelState = { ok: false, until: Date.now() + MODEL_STATE_MS };
+      throw new Error('off');
+    }
+    throw e;
+  }
+}
+
 export default {
   async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const headers = cors(req.headers.get('Origin'), env);
@@ -234,6 +292,29 @@ export default {
     if (path === '/community/minutes') {
       if (!originOk(req.headers.get('Origin'), env)) return new Response('Forbidden', { status: 403, headers });
       const r = await minutesRoute(req, env, (day, ip, m) => accounts(env).addMinutes(day, ip, m), await ipHash(req));
+      return new Response(r.body, { status: r.status, headers: { ...headers, ...Object.fromEntries(r.headers) } });
+    }
+    if (path === '/mashal') {
+      // a new parable costs a call to the model: only from the site's pages, through the rate limit
+      if (!originOk(req.headers.get('Origin'), env)) return new Response('Forbidden', { status: 403, headers });
+      // GET only says whether parables are composed now — the page asks it before it offers «Другая профессия»
+      if (env.LIMITER && req.method !== 'GET') {
+        const ip = req.headers.get('CF-Connecting-IP') ?? 'unknown';
+        if (!(await env.LIMITER.limit({ key: `mashal:${ip}` })).success)
+          return new Response('Too many requests', { status: 429, headers: { ...headers, 'Retry-After': '60' } });
+      }
+      const acc = accounts(env);
+      const r = await mashalRoute(req, env, {
+        ip: await ipHash(req),
+        card: (maamar, day) => siteCard(env, maamar, day),
+        ready: () => modelReady(env),
+        compose: (system, user) => composeParable(env, system, user),
+        store: {
+          get: (key) => acc.mashalGet(key),
+          put: async (key, profession, value) => void (await acc.mashalPut(key, profession, value)),
+          budget: (day, ip, limit, perIp) => acc.mashalBudget(day, ip, limit, perIp),
+        },
+      });
       return new Response(r.body, { status: r.status, headers: { ...headers, ...Object.fromEntries(r.headers) } });
     }
     if (path.startsWith('/push/')) return pushRoute(req, env, path.slice(5), headers);

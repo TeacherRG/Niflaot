@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Html, useI18n } from '../i18n';
 import type { Lesson, LessonText } from '../lessons/types';
 import { displayNames } from '../core/names';
+import { cardHe } from '../core/cardNikud';
 import { answerRead, readQuestions, readScore, readStore, subscribeRead, type ReadQuestion } from '../core/readCheck';
 import { HebrewRuns } from './Hebrew';
 
@@ -142,7 +143,7 @@ export function CardsCheck({ lesson, text }: { lesson: Lesson; text: LessonText 
               options={q.opts.map((o) => (
                 <>
                   <span className="he" lang="he">
-                    {displayNames(lesson.cards!.items[o].verse)}
+                    {cardHe(lesson.slug, lesson.cards!.items[o].verse)}
                   </span>
                   {items[o] && <> — {items[o].verse}</>}
                 </>

@@ -56,6 +56,11 @@ export interface LettersStep {
   take: 'first' | 'last' | 'all';
   /** the word to build */
   a: string;
+  /**
+   * the phrase is not the Torah's (words of the Sages or of the commentator: «שנים מקרא ואחד תרגום»): the step makes no card
+   * «В Торе …» of the feed «Знаете ли вы?» (src/core/facts.ts)
+   */
+  notTorah?: true;
 }
 
 /**

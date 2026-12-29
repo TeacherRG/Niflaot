@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "Чем, по первой главе Мишлей, приманивают юношу в плохую компанию?",
+   "en": "According to the first chapter of Mishlei, how is a young man lured into bad company?",
+   "de": "Womit lockt man im ersten Kapitel von Mischle einen Jungen in schlechte Gesellschaft?",
+   "uk": "Чим, за першою главою Мішлей, приманюють юнака в погану компанію?"
+  },
+  "o": [
+   {
+    "ru": "Обещанием: «Будешь свой, кошелёк один на всех»",
+    "en": "With a promise: “You’ll be one of us, we’ll share one purse”",
+    "de": "Mit einem Versprechen: „Du gehörst zu uns, wir haben einen Beutel“",
+    "uk": "Обіцянкою: «Будеш свій, гаманець один на всіх»"
+   },
+   {
+    "ru": "Угрозой: «Не пойдёшь — расскажем отцу»",
+    "en": "With a threat: “If you don’t come, we’ll tell your father”",
+    "de": "Mit einer Drohung: „Komm mit, sonst sagen wir es deinem Vater“",
+    "uk": "Погрозою: «Не підеш — розкажемо батькові»"
+   },
+   {
+    "ru": "Подарком: «Возьми коня и новый плащ»",
+    "en": "With a present: “Take a horse and a new cloak”",
+    "de": "Mit einem Geschenk: „Nimm ein Pferd und einen neuen Mantel“",
+    "uk": "Подарунком: «Візьми коня і новий плащ»"
+   },
+   {
+    "ru": "Хитростью: «Мы идём помогать бедным»",
+    "en": "With a trick: “We’re going out to help the poor”",
+    "de": "Mit einer List: „Wir gehen den Armen helfen“",
+    "uk": "Хитрістю: «Ми йдемо допомагати бідним»"
+   }
+  ],
+  "e": {
+   "ru": "Приманка — дружба. Поэтому отец говорит: «Удержи ногу твою от тропы их».",
+   "en": "The bait is friendship. That is why the father says: “Keep your foot off their path.”",
+   "de": "Der Köder ist Freundschaft. Darum sagt der Vater: „Halte deinen Fuß fern von ihrem Pfad.“",
+   "uk": "Приманка — дружба. Тому батько каже: «Утримай ногу свою від стежки їхньої»."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Как третья глава Мишлей называет мудрость для тех, кто за неё держится?",
+   "en": "What does the third chapter of Mishlei call wisdom, for those who hold on to her?",
+   "de": "Wie nennt das dritte Kapitel von Mischle die Weisheit für alle, die sich an ihr festhalten?",
+   "uk": "Як третя глава Мішлей називає мудрість для тих, хто за неї тримається?"
+  },
+  "o": [
+   {
+    "ru": "Дерево жизни",
+    "en": "A tree of life",
+    "de": "Einen Baum des Lebens",
+    "uk": "Дерево життя"
+   },
+   {
+    "ru": "Крепкая стена",
+    "en": "A strong wall",
+    "de": "Eine starke, hohe Mauer",
+    "uk": "Міцна стіна"
+   },
+   {
+    "ru": "Утренняя звезда",
+    "en": "A morning star",
+    "de": "Einen hellen Morgenstern",
+    "uk": "Вранішня зоря"
+   },
+   {
+    "ru": "Золотой мост",
+    "en": "A golden bridge",
+    "de": "Eine goldene Brücke",
+    "uk": "Золотий міст"
+   }
+  ],
+  "e": {
+   "ru": "Словами «Эц хаим ґи» мы провожаем свиток Торы в арон ґа-кодеш.",
+   "en": "With these words, “Etz chaim hi”, we see the Torah scroll back to the holy ark.",
+   "de": "Mit den Worten „Ez Chajim Hi“ begleiten wir die Torarolle zurück in den Toraschrein.",
+   "uk": "Словами «Ец хаїм гі» ми проводжаємо сувій Тори в арон га-кодеш."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Какими словами в Мишлей откладывают помощь ближнему, хотя могут дать сразу?",
+   "en": "With what words in Mishlei does a person put off helping his neighbor, though he could give at once?",
+   "de": "Mit welchen Worten schiebt man in Mischle die Hilfe für den Nächsten auf, obwohl man sofort geben könnte?",
+   "uk": "Якими словами в Мішлей відкладають допомогу ближньому, хоча можуть дати відразу?"
+  },
+  "o": [
+   {
+    "ru": "«Приди опять, завтра дам»",
+    "en": "“Come back again, tomorrow I will give”",
+    "de": "„Komm wieder, morgen gebe ich es dir“",
+    "uk": "«Прийди знову, завтра дам»"
+   },
+   {
+    "ru": "«Подожди, пока придёт праздник»",
+    "en": "“Wait until the holiday comes”",
+    "de": "„Warte bitte noch, bis das nächste Fest kommt“",
+    "uk": "«Почекай, поки настане свято»"
+   },
+   {
+    "ru": "«Попроси у богатого соседа»",
+    "en": "“Go and ask your rich neighbor”",
+    "de": "„Frag doch deinen reichen Nachbarn“",
+    "uk": "«Попроси в багатого сусіда»"
+   },
+   {
+    "ru": "«Сначала расскажи, зачем тебе»",
+    "en": "“First tell me what you need it for”",
+    "de": "„Sag mir erst, wozu du es brauchst“",
+    "uk": "«Спершу розкажи, навіщо тобі»"
+   }
+  ],
+  "e": {
+   "ru": "Мишлей учит так не говорить: «завтра» — самое частое слово, которым откладывают доброе дело.",
+   "en": "Mishlei teaches us not to talk like that. “Tomorrow” is the word people use most to put off a good deed.",
+   "de": "So sollst du nicht reden, lehrt Mischle. Mit „morgen“ verschiebt man gute Taten am häufigsten.",
+   "uk": "Мішлей учить так не казати: «завтра» — найчастіше слово, яким відкладають добру справу."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Сколько столбов вытесала Мудрость для своего дома в книге Мишлей?",
+   "en": "How many pillars did Wisdom carve for her house in Mishlei?",
+   "de": "Wie viele Säulen haute die Weisheit im Buch Mischle für ihr Haus?",
+   "uk": "Скільки стовпів витесала Мудрість для свого дому в книзі Мішлей?"
+  },
+  "o": [
+   {
+    "ru": "Семь",
+    "en": "Seven",
+    "de": "Sieben",
+    "uk": "Сім"
+   },
+   {
+    "ru": "Три",
+    "en": "Three",
+    "de": "Drei",
+    "uk": "Три"
+   },
+   {
+    "ru": "Десять",
+    "en": "Ten",
+    "de": "Zehn",
+    "uk": "Десять"
+   },
+   {
+    "ru": "Двенадцать",
+    "en": "Twelve",
+    "de": "Zwölf",
+    "uk": "Дванадцять"
+   }
+  ],
+  "e": {
+   "ru": "Потом она накрыла стол и послала звать всех: «Идите, ешьте хлеб мой!»",
+   "en": "Then she set the table and sent out to invite everyone: “Come, eat my bread!”",
+   "de": "Dann deckte sie den Tisch und ließ alle einladen: „Kommt, esst von meinem Brot!“",
+   "uk": "Потім вона накрила стіл і послала кликати всіх: «Ідіть, їжте хліб мій!»"
+  }
+ },
+ {
+  "p": 4,
+  "h": 1,
+  "q": {
+   "ru": "Мудрость в Мишлей говорит: «Когда Он устраивал небеса, я была там». О чём это, по словам мудрецов?",
+   "en": "In Mishlei Wisdom says: “When He set up the heavens, I was there.” What is this about, according to our Sages?",
+   "de": "Die Weisheit sagt in Mischle: „Als Er den Himmel befestigte, war ich da.“ Worum geht es nach unseren Weisen?",
+   "uk": "Мудрість у Мішлей каже: «Коли Він улаштовував небеса, я була там». Про що це, за словами мудреців?"
+  },
+  "o": [
+   {
+    "ru": "О Торе, по которой сотворён мир",
+    "en": "The Torah, from which the world was created",
+    "de": "Um die Tora, nach der die Welt erschaffen wurde",
+    "uk": "Про Тору, за якою створено світ"
+   },
+   {
+    "ru": "О солнце, которое светит всем",
+    "en": "The sun, which shines for everyone",
+    "de": "Um die Sonne, die für alle Menschen scheint",
+    "uk": "Про сонце, яке світить усім"
+   },
+   {
+    "ru": "Об ангеле, который учил Адама",
+    "en": "The angel who taught Adam",
+    "de": "Um den Engel, der den ersten Menschen unterrichtete",
+    "uk": "Про ангела, який навчав Адама"
+   },
+   {
+    "ru": "О радуге, которую увидел Ноах",
+    "en": "The rainbow that Noach saw",
+    "de": "Um den Regenbogen, den Noach sah",
+    "uk": "Про веселку, яку побачив Ноах"
+   }
+  ],
+  "e": {
+   "ru": "Тора — как чертёж мироздания: учить её — значит читать этот чертёж.",
+   "en": "The Torah is like the blueprint of the universe, and to learn it is to read that blueprint.",
+   "de": "Die Tora ist wie der Bauplan der Welt. Wer Tora lernt, liest diesen Plan.",
+   "uk": "Тора — як креслення світобудови: вчити її — означає читати це креслення."
+  }
+ }
+]

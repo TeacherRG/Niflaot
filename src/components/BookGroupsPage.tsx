@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { AllGamesLink } from './GamesList';
+import { AllGamesLink, GroupsModes } from './GamesList';
 import { useI18n } from '../i18n';
 import type { MessageKey } from '../i18n/locales/ru';
 import { TopBar } from './TopBar';
@@ -147,6 +147,7 @@ export function BookGroupsPage() {
               רְבִיעִיּוֹת סְפָרִים
             </span>
           </h1>
+          <GroupsModes now="books" />
           <p className="ws-lead">{t('bg.lead')}</p>
           <p className="grp-kinds-top">
             <span>{t('bg.kinds')}</span>
@@ -198,6 +199,7 @@ export function BookGroupsPage() {
         {played.done && (
           <section className="zip-win" aria-live="polite">
             <WinHero
+              game="groups"
               dare={() => share(true)}
               outcome={played.won ? (played.mistakes ? 'won' : 'perfect') : 'lost'}
               title={played.won ? t(played.mistakes ? 'grp.won' : 'grp.perfect') : t('grp.lostH')}

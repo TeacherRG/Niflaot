@@ -1,0 +1,388 @@
+{
+ "day": 5,
+ "map": [
+  0,
+  1,
+  2
+ ],
+ "pro": {
+  "engineer": {
+   "role": "Du ordnest das Archiv eines großen Brückenbauers",
+   "gauge": "Rätsel",
+   "scenes": [
+    {
+     "t": "Brücken, Tunnel, Tausende Zeichnungen, und zu jeder Schraube eine Erklärung. Er hat den Menschen so viel gegeben, dass du schon den dritten Monat liest.",
+     "q": "Was sagst du zu diesen Zeichnungen?",
+     "o": [
+      {
+       "x": "Das ist, was er gezeigt hat. Und schon das ist unermesslich",
+       "a": "Du folgst einem Faden von der ganzen Brücke bis zur letzten Mutter. Der Faden hört nicht auf."
+      },
+      {
+       "x": "Die Hälfte ist überflüssig: Wozu so viele Einzelheiten",
+       "a": "Eine „überflüssige“ Notiz hat gestern eine alte Brücke gerettet."
+      },
+      {
+       "x": "Jetzt weiß ich alles über ihn",
+       "a": "Auf der letzten Seite steht eine Fußnote: „Das Kostbarste — im blauen Heft.“ Ein blaues Heft gibt es im Archiv nicht."
+      }
+     ],
+     "clue": "Die Zeichnungen: was er allen gezeigt hat"
+    },
+    {
+     "t": "Die Tochter des Meisters zeigt dir ein blaues Heft mit einer goldenen Schließe. „Hier ist das Kostbarste, was er hatte. Wenn er es öffnete, strahlte er. Aber er hat es niemandem gezeigt, nicht einmal mir.“",
+     "q": "Was tust du?",
+     "o": [
+      {
+       "x": "Ich lasse es zu und schreibe: Das Kostbarste hat er nicht gezeigt",
+       "a": "Die Tochter lächelt: „Sie sind der Erste, der nicht nach der Schließe greift.“"
+      },
+      {
+       "x": "Ich öffne es: Die Wissenschaft geht vor",
+       "a": "Deine Hand liegt schon an der Schließe. Aber es ist sein Schatz, und dir hat er ihn nicht geöffnet. Du ziehst die Hand zurück."
+      },
+      {
+       "x": "Ich schreibe, dass darin wohl Skizzen sind",
+       "a": "Das weißt du nicht. Und du streichst es."
+      }
+     ],
+     "clue": "Das blaue Heft: das Kostbarste, und niemand hat es gesehen"
+    },
+    {
+     "t": "Das Vorwort für ein Buch über ihn ist zu schreiben: „Wer er war“.",
+     "q": "Wie fängst du an?",
+     "o": [
+      {
+       "x": "Alles, was Sie in diesem Buch sehen, ist gewaltig. Und alles das ist weniger als das, was er nicht gezeigt hat",
+       "a": "Der Verlag wollte kürzen. Dann las man es noch einmal — und ließ es stehen."
+      },
+      {
+       "x": "Hier sehen Sie den ganzen Meister",
+       "a": "Die Tochter liest es und schließt schweigend das Buch. Du fängst neu an."
+      },
+      {
+       "x": "Über ihn ist fast nichts bekannt",
+       "a": "Drei Monate lang hast du das Gegenteil gelesen."
+      }
+     ],
+     "clue": "Das Gezeigte ist gewaltig, und das Verborgene ist noch größer"
+    }
+   ]
+  },
+  "doctor": {
+   "role": "Du sammelst das Erbe eines berühmten Arztes",
+   "gauge": "Rätsel",
+   "scenes": [
+    {
+     "t": "Vierzig Bände Krankengeschichten, Vorträge, Briefe an Kranke. Er gab alles weiter, was er konnte, bis zum kleinsten Kniff.",
+     "q": "Was sagst du zu diesen Bänden?",
+     "o": [
+      {
+       "x": "Das ist, was er gezeigt hat, und es hat keinen Boden",
+       "a": "Du schlägst irgendeinen Band auf und lernst wieder etwas: wie man die Hände wärmt, bevor man einen Kranken berührt."
+      },
+      {
+       "x": "Veraltet",
+       "a": "Heute wurde ein Verband nach seinem Rat angelegt. Er hält besser als der neue."
+      },
+      {
+       "x": "Jetzt ist klar, wie er behandelt hat",
+       "a": "In einem Brief schreibt er: „Das Kostbarste habe ich nicht aufgeschrieben.“"
+      }
+     ],
+     "clue": "Vierzig Bände: was er allen gezeigt hat"
+    },
+    {
+     "t": "Eine alte Schwester erzählt: Jeden Morgen saß er eine Stunde allein hinter geschlossener Tür. „Und heraus kam er wie die Sonne. Ich habe einmal gefragt, was dort ist. ‚Das Kostbarste‘, sagte er und lächelte. Mehr nicht.“",
+     "q": "Was schreibst du auf?",
+     "o": [
+      {
+       "x": "Es gab eine Stunde, die ihm die kostbarste war. Von ihr hat er niemandem erzählt",
+       "a": "Mehr fügst du nicht hinzu. Die Schwester nickt."
+      },
+      {
+       "x": "Wahrscheinlich hat er sich ausgeruht",
+       "a": "Die Schwester sieht dich so an, dass du die Zeile löschst."
+      },
+      {
+       "x": "Ich frage alle, bis ich es weiß",
+       "a": "Alle antworten dasselbe: Er hat gelächelt."
+      }
+     ],
+     "clue": "Die Stunde hinter der geschlossenen Tür: die kostbarste, und niemand weiß davon"
+    },
+    {
+     "t": "Studenten bitten: „Sagen Sie in zwei Worten, wer er war.“",
+     "q": "Was antwortest du?",
+     "o": [
+      {
+       "x": "Lest die vierzig Bände. Und dann denkt an die geschlossene Tür",
+       "a": "Die Studenten gingen mit den Bänden. Einer kam zurück: „Jetzt verstehe ich, warum er gelächelt hat.“"
+      },
+      {
+       "x": "Er ist seine vierzig Bände",
+       "a": "Die Schwester in der Ecke schüttelt den Kopf."
+      },
+      {
+       "x": "Er war ein Rätsel, Lesen hilft da nicht",
+       "a": "Vierzig Bände sagen etwas anderes: Wie viel er gegeben hat!"
+      }
+     ],
+     "clue": "Das Gezeigte ist gewaltig, und das Verborgene ist noch größer"
+    }
+   ]
+  },
+  "dev": {
+   "role": "Du liest den Code eines legendären Programmierers",
+   "gauge": "Rätsel",
+   "scenes": [
+    {
+     "t": "Eine Million offene Zeilen, und zu jeder eine Erklärung. Die halbe Welt lernt daraus.",
+     "q": "Was sagst du zu diesem Code?",
+     "o": [
+      {
+       "x": "Das ist, was er geteilt hat, und es ist unerschöpflich",
+       "a": "Du gehst vom großen Entwurf bis zum letzten Komma. Jedes Mal findest du eine neue Tiefe."
+      },
+      {
+       "x": "Jetzt kann ich schreiben wie er",
+       "a": "Du hast es versucht. Es läuft. Aber das ist nicht er."
+      },
+      {
+       "x": "Zu viele Kommentare",
+       "a": "Einer davon hat dir gerade die Nacht gerettet."
+      }
+     ],
+     "clue": "Der offene Code: was er allen gezeigt hat"
+    },
+    {
+     "t": "Mitten im Herzen des Projekts liegt ein geschlossener Ordner. Niemand hat Zugang. Freunde wissen noch, wie er davon sprach: „Dort ist das Kostbarste, was ich gemacht habe“ — und seine Augen strahlten.",
+     "q": "Was tust du?",
+     "o": [
+      {
+       "x": "Ich breche nicht ein. Ich merke mir nur: Es gibt ihn",
+       "a": "Seltsam, aber der Code liest sich jetzt anders: Du weißt, dass dahinter etwas Größeres ist."
+      },
+      {
+       "x": "Ich knacke das Passwort",
+       "a": "Du schließt das Fenster. Einen Schatz holt man nicht durch Einbruch."
+      },
+      {
+       "x": "Ich nehme an, dass er leer ist",
+       "a": "Von einem leeren Ordner spricht man nicht mit strahlenden Augen."
+      }
+     ],
+     "clue": "Der geschlossene Ordner: das Kostbarste, und niemand hat es gesehen"
+    },
+    {
+     "t": "Man bittet dich um einen Artikel über ihn.",
+     "q": "Wie heißt die Überschrift?",
+     "o": [
+      {
+       "x": "„Eine Million Zeilen — und was er nicht gezeigt hat“",
+       "a": "Unter dem Artikel streitet niemand. Alle denken an jenen Ordner."
+      },
+      {
+       "x": "„Das volle Bild in einer Million Zeilen“",
+       "a": "Gleich der erste Kommentar: „Und der Ordner?“"
+      },
+      {
+       "x": "„Der Mensch, über den wir nichts wissen“",
+       "a": "Der zweite Kommentar: „Er hat mir alles beigebracht, was ich kann.“"
+      }
+     ],
+     "clue": "Das Gezeigte ist gewaltig, und das Verborgene ist noch größer"
+    }
+   ]
+  },
+  "teacher": {
+   "role": "Du schreibst über deinen Lehrer",
+   "gauge": "Rätsel",
+   "scenes": [
+    {
+     "t": "Tausende Schüler, Hunderte Stunden, Wort für Wort aufgeschrieben. Er konnte das Schwerste erklären — auch einem Dreijährigen.",
+     "q": "Was sagst du zu diesen Stunden?",
+     "o": [
+      {
+       "x": "Das ist, was er gezeigt hat, und seine Tiefe hört nicht auf",
+       "a": "Du liest eine Stunde, die du seit der Kindheit kennst, und findest wieder etwas Neues."
+      },
+      {
+       "x": "Für Dreijährige — das ist doch nicht ernst gemeint",
+       "a": "Du liest es noch einmal. Gerade dort steht das Tiefste in den einfachsten Worten."
+      },
+      {
+       "x": "Alles Wichtige hat er im Unterricht gesagt",
+       "a": "Auf dem letzten Band sagt er: „Über das Kostbarste schweige ich.“"
+      }
+     ],
+     "clue": "Die Stunden: was er allen gezeigt hat"
+    },
+    {
+     "t": "Sein Freund erzählt: „Manchmal wurde er mitten in der Stunde still, und sein Gesicht strahlte wie an einem Festtag. Wir fragten, woran er denkt. ‚An das Kostbarste‘, sagte er. Mehr nicht.“",
+     "q": "Was schreibst du über dieses Schweigen?",
+     "o": [
+      {
+       "x": "Nur, dass es da war — und dass er strahlte",
+       "a": "Eine Zeile. Sie trägt das ganze Kapitel."
+      },
+      {
+       "x": "Woran er wohl gedacht hat",
+       "a": "„Was du nicht weißt, schreib nicht“, sagt der Freund. Und er hat recht."
+      },
+      {
+       "x": "Ich lasse es weg: Leser brauchen Worte",
+       "a": "Ohne diese Zeile fällt das Kapitel auseinander. Du setzt sie wieder ein."
+      }
+     ],
+     "clue": "Das strahlende Schweigen: Vom Kostbarsten hat niemand erfahren"
+    },
+    {
+     "t": "Die letzte Seite.",
+     "q": "Womit schließt du?",
+     "o": [
+      {
+       "x": "Wir haben mehr von ihm bekommen, als wir fassen können. Und das ist der kleinere Teil",
+       "a": "Der Freund hält die Seite lange in den Händen."
+      },
+      {
+       "x": "Jetzt kennen Sie ihn, wie wir ihn kannten",
+       "a": "„Wir?“, fragt der Freund. Du streichst es."
+      },
+      {
+       "x": "Die Stunden vergisst man, das Geheimnis bleibt",
+       "a": "Nein, die Stunden vergisst man nicht: Du lebst ja selbst nach ihnen."
+      }
+     ],
+     "clue": "Das Gezeigte ist gewaltig, und das Verborgene ist noch größer"
+    }
+   ]
+  },
+  "business": {
+   "role": "Du schreibst die Geschichte eines alten Handelshauses",
+   "gauge": "Rätsel",
+   "scenes": [
+    {
+     "t": "Krankenhäuser, Schulen, Straßen — alles mit dem Geld des Gründers gebaut. Die Liste seiner Gaben füllt einen Schrank.",
+     "q": "Was sagst du zu dieser Liste?",
+     "o": [
+      {
+       "x": "Das ist, was er offen verteilt hat, und es ist gewaltig",
+       "a": "Du bist durch drei Städte gefahren und hast überall seine Bänke, Brunnen und Dächer gesehen."
+      },
+      {
+       "x": "Er hat alles verteilt, was er hatte",
+       "a": "Der Buchhalter schüttelt den Kopf: „Die Gaben haben ihn keinen Tag ärmer gemacht.“"
+      },
+      {
+       "x": "Übertrieben",
+       "a": "Du setzt dich auf eine Bank. Auf der Lehne steht sein Jahr."
+      }
+     ],
+     "clue": "Die Gaben: was er allen gezeigt hat"
+    },
+    {
+     "t": "Der Enkel führt dich zu einer Eichentür unter dem Haus. „Hier bewahrte er das Kostbarste auf. An Festtagen ging er hinein und kam glücklich heraus. Aber er hat es niemandem gezeigt, nicht einmal Großmutter.“",
+     "q": "Was tust du?",
+     "o": [
+      {
+       "x": "Ich lasse die Tür zu und schreibe, dass es einen Schatz gibt",
+       "a": "Der Enkel lächelt: „Großvater hätte sich gefreut.“"
+      },
+      {
+       "x": "Ich öffne sie und schätze den Wert",
+       "a": "Der Enkel stellt sich zwischen dich und die Tür. Er hat recht: Dafür gibt es keinen Preis."
+      },
+      {
+       "x": "Ich schreibe, dass das eine Legende ist",
+       "a": "Die Schwelle ist von seinen Schritten ausgetreten. Legenden sind nicht so."
+      }
+     ],
+     "clue": "Die Eichentür: Dahinter ist das Kostbarste, und niemand hat es gesehen"
+    },
+    {
+     "t": "Der Verlag will sein Vermögen in einer einzigen Zahl.",
+     "q": "Was antwortest du?",
+     "o": [
+      {
+       "x": "Was er verteilt hat, ist noch nicht gezählt. Und das Kostbarste hat er nicht gezeigt",
+       "a": "Der Verlag lässt den Platz für die Zahl leer. So wird es gedruckt."
+      },
+      {
+       "x": "Die Summe aus der Liste",
+       "a": "Der Enkel liest und lacht: „Das ist doch nur das, was er weggegeben hat!“"
+      },
+      {
+       "x": "Unbekannt",
+       "a": "Und die drei Städte mit seinen Bänken?"
+      }
+     ],
+     "clue": "Das Gezeigte ist gewaltig, und das Verborgene ist noch größer"
+    }
+   ]
+  },
+  "home": {
+   "role": "Du stellst ein Buch über deine Großmutter zusammen",
+   "gauge": "Rätsel",
+   "scenes": [
+    {
+     "t": "Hunderte Briefe, Rezepte, Ratschläge. Sie antwortete jedem: dem Minister und dem Nachbarsjungen, der nach seinem Kaninchen fragte.",
+     "q": "Was sagst du zu diesen Briefen?",
+     "o": [
+      {
+       "x": "Das ist, was sie geteilt hat, und es ist unerschöpflich",
+       "a": "Du liest über das Kaninchen und verstehst, wie man weiterlebt."
+      },
+      {
+       "x": "Das mit dem Kaninchen kann man weglassen",
+       "a": "Der Nachbarsjunge — er ist schon sechzig — bittet genau um diesen Brief."
+      },
+      {
+       "x": "Das ist sie, ganz, in diesen Briefen",
+       "a": "In einem steht am Rand: „Das Kostbarste passt in keinen Brief, mein Lieber.“"
+      }
+     ],
+     "clue": "Die Briefe: was sie allen gezeigt hat"
+    },
+    {
+     "t": "Mama erinnert sich: Jeden Freitag vor Sonnenuntergang stand Großmutter am Fenster und flüsterte etwas, und ihr Gesicht strahlte. „Ich habe gefragt. Sie nahm mich in den Arm: ‚Das ist mein Kostbarstes.‘ Mehr sagte sie nicht.“",
+     "q": "Was schreibst du auf?",
+     "o": [
+      {
+       "x": "Sie hatte einen Schatz, von dem sie niemandem erzählt hat",
+       "a": "Mama liest es noch einmal und lächelt: „Ja. Genau so war es. Sie strahlte.“"
+      },
+      {
+       "x": "Wahrscheinlich dachte sie an ihre Jugend",
+       "a": "„Das weißt du nicht“, sagt Mama leise. „Und ich weiß es auch nicht.“"
+      },
+      {
+       "x": "Ich frage alle Verwandten",
+       "a": "Die Verwandten erinnern sich an das Fenster. Und an sonst nichts."
+      }
+     ],
+     "clue": "Das Flüstern am Fenster: das Kostbarste, und niemand hat es gehört"
+    },
+    {
+     "t": "Es fehlt nur noch der Satz unter ihrem Bild.",
+     "q": "Was schreibst du?",
+     "o": [
+      {
+       "x": "Sie hat uns mehr gegeben, als wir nehmen konnten. Und noch mehr hat sie nicht gesagt",
+       "a": "Die ganze Familie liest das Buch laut. Bei diesem Satz werden alle still."
+      },
+      {
+       "x": "Das ist unsere ganze Großmutter",
+       "a": "Mama deckt die Zeile mit der Hand zu."
+      },
+      {
+       "x": "Eine geheimnisvolle Frau",
+       "a": "Geheimnisvoll — für wen? Sie schrieb doch sogar über das Kaninchen!"
+      }
+     ],
+     "clue": "Das Gezeigte ist gewaltig, und das Verborgene ist noch größer"
+    }
+   ]
+  }
+ }
+}

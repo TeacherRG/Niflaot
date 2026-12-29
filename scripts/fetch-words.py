@@ -27,7 +27,7 @@ k כ, l ל, m מ, s ש; номер `n` — имя собственное, `H` �
 Переводы слов — проекта: src/tanakh/words/<ru|en|de>.json (`{"1961": "быть, стать, случиться"}`).
 Имена Всевышнего в заглавной форме — как во всём проекте (אֱלֹקִים, אֵ-ל, אֲדֹ-נָי, שַׁ-דַּי).
 """
-import collections, json, re, sys, urllib.request
+import collections, json, re, sys, time, urllib.error, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -334,12 +334,26 @@ PLURAL_HEAD = {'430', '6440', '8064', '4325', '835', '5271', '7356', '8002', '66
 def unseg(x: str) -> str:
     return re.sub(r'<seg type="x-(?:large|small|suspended)">([^<]*)</seg>', r'\1', x)
 
+def download(url: str, to: Path):
+    """GitHub раздаёт файлы с перебоями (503 «Backend.max_conn reached», обрыв) — до пяти попыток"""
+    for wait in (3, 10, 20, 40, None):
+        try:
+            urllib.request.urlretrieve(url, to)
+            return
+        except (urllib.error.URLError, ConnectionError) as e:
+            lasting = isinstance(e, urllib.error.HTTPError) and e.code < 500 and e.code != 429
+            if wait is None or lasting:
+                raise
+            print(f'{url}: {e} — ещё раз через {wait} с')
+            time.sleep(wait)
+
+
 def cmd_fetch():
     (CACHE / 'wlc').mkdir(parents=True, exist_ok=True)
     for b in (*TORAH_BOOKS, *BOOKS):
-        urllib.request.urlretrieve(f'{RAW}/morphhb/master/wlc/{b}.xml', CACHE / 'wlc' / f'{b}.xml')
-    urllib.request.urlretrieve(f'{RAW}/HebrewLexicon/master/HebrewStrong.xml', CACHE / 'HebrewStrong.xml')
-    urllib.request.urlretrieve(f'{RAW}/HebrewLexicon/master/LexicalIndex.xml', CACHE / 'LexicalIndex.xml')
+        download(f'{RAW}/morphhb/master/wlc/{b}.xml', CACHE / 'wlc' / f'{b}.xml')
+    download(f'{RAW}/HebrewLexicon/master/HebrewStrong.xml', CACHE / 'HebrewStrong.xml')
+    download(f'{RAW}/HebrewLexicon/master/LexicalIndex.xml', CACHE / 'LexicalIndex.xml')
     print(f'saved to {CACHE}')
 
 

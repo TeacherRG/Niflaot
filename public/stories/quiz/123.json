@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Среди каких деревьев стоял всадник на рыжем коне в видении Зхарьи?",
+   "en": "Among what trees did the rider on the red horse stand in Zechariah’s vision?",
+   "de": "Zwischen welchen Bäumen stand der Reiter auf dem rotbraunen Pferd in Secharjas Vision?",
+   "uk": "Серед яких дерев стояв вершник на рудому коні у видінні Зхарьї?"
+  },
+  "o": [
+   {
+    "ru": "Среди миртов",
+    "en": "Myrtles",
+    "de": "Zwischen Myrten",
+    "uk": "Серед миртів"
+   },
+   {
+    "ru": "Среди кедров",
+    "en": "Cedars",
+    "de": "Zwischen Zedern",
+    "uk": "Серед кедрів"
+   },
+   {
+    "ru": "Среди пальм",
+    "en": "Palm trees",
+    "de": "Zwischen Palmen",
+    "uk": "Серед пальм"
+   },
+   {
+    "ru": "Среди гранатов",
+    "en": "Pomegranate trees",
+    "de": "Zwischen Granatapfelbäumen",
+    "uk": "Серед гранатів"
+   }
+  ],
+  "e": {
+   "ru": "Всадники обошли землю и доложили: она спокойна. А Йерушалаим всё ещё лежал в руинах.",
+   "en": "The riders went around the earth and reported: it is at peace. But Jerusalem still lay in ruins.",
+   "de": "Die Reiter zogen über die Erde und meldeten: Sie ist ruhig. Aber Jeruschalajim lag noch in Trümmern.",
+   "uk": "Вершники обійшли землю й доповіли: вона спокійна. А Єрушалаїм усе ще лежав у руїнах."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Какую стену обещал Всевышний вокруг Йерушалаима в видении Зхарьи?",
+   "en": "What kind of wall did the Almighty promise around Jerusalem in Zechariah’s vision?",
+   "de": "Was für eine Mauer versprach der Allmächtige rings um Jeruschalajim in Secharjas Vision?",
+   "uk": "Який мур обіцяв Всевишній довкола Єрушалаїма у видінні Зхарьї?"
+  },
+  "o": [
+   {
+    "ru": "Огненную",
+    "en": "A wall of fire",
+    "de": "Eine Mauer aus Feuer",
+    "uk": "Вогненний"
+   },
+   {
+    "ru": "Железную",
+    "en": "A wall of iron",
+    "de": "Eine Mauer aus Eisen",
+    "uk": "Залізний"
+   },
+   {
+    "ru": "Кедровую",
+    "en": "A wall of cedar",
+    "de": "Eine Mauer aus Zedernholz",
+    "uk": "Кедровий"
+   },
+   {
+    "ru": "Медную",
+    "en": "A wall of copper",
+    "de": "Eine Mauer aus Kupfer",
+    "uk": "Мідний"
+   }
+  ],
+  "e": {
+   "ru": "Сам Всевышний будет защитой города, а людей в нём станет так много, что стены его не вместят.",
+   "en": "The Almighty Himself will protect the city, and it will have too many people to fit inside walls.",
+   "de": "Der Allmächtige selbst schützt die Stadt, und sie wird zu viele Menschen haben für Mauern.",
+   "uk": "Сам Всевишній буде захистом міста, а людей у ньому стане так багато, що мури його не вмістять."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Что означало, когда с первосвященника Йеґошуа сняли грязную одежду в видении Зхарьи?",
+   "en": "What did it mean when the dirty clothes were taken off Joshua the High Priest in Zechariah’s vision?",
+   "de": "Was bedeutete es, als man dem Hohepriester Jehoschua in Secharjas Vision die schmutzigen Kleider auszog?",
+   "uk": "Що означало, коли з великого коена Єгошуа зняли брудний одяг у видінні Зхарьї?"
+  },
+  "o": [
+   {
+    "ru": "С него сняли вину",
+    "en": "His guilt was taken away",
+    "de": "Seine Schuld wurde von ihm genommen",
+    "uk": "З нього зняли провину"
+   },
+   {
+    "ru": "Он перестал быть первосвященником",
+    "en": "He was no longer High Priest",
+    "de": "Er war kein Hohepriester mehr",
+    "uk": "Він перестав бути великим коеном"
+   },
+   {
+    "ru": "Его отправили обратно в Вавилон",
+    "en": "He was sent back to Babylon",
+    "de": "Er wurde nach Babylonien zurückgeschickt",
+    "uk": "Його відіслали назад до Вавилона"
+   },
+   {
+    "ru": "Ему пора было идти на войну",
+    "en": "It was time for him to go to war",
+    "de": "Er musste in den Krieg ziehen",
+    "uk": "Йому час було йти на війну"
+   }
+  ],
+  "e": {
+   "ru": "Потом его одели в чистое и возложили на голову чистый венец.",
+   "en": "Then he was dressed in clean clothes, and a pure crown was placed on his head.",
+   "de": "Dann zog man ihm saubere Kleider an und setzte ihm einen reinen Kopfschmuck auf.",
+   "uk": "Потім його вдягли в чисте й поклали на голову чистий вінець."
+  }
+ },
+ {
+  "p": 4,
+  "h": 1,
+  "q": {
+   "ru": "В чей дом войдёт летящий свиток из видения Зхарьи?",
+   "en": "Whose house will the flying scroll in Zechariah’s vision enter?",
+   "de": "In wessen Haus kommt die fliegende Schriftrolle aus Secharjas Vision?",
+   "uk": "У чий дім увійде летючий сувій із видіння Зхарьї?"
+  },
+  "o": [
+   {
+    "ru": "В дом вора и того, кто клянётся ложно",
+    "en": "The thief’s and the false swearer’s",
+    "de": "In das des Diebes und dessen, der falsch schwört",
+    "uk": "У дім злодія і того, хто присягається неправдиво"
+   },
+   {
+    "ru": "В дом пастуха и того, кто пасёт чужой скот",
+    "en": "The shepherd’s and the hired herder’s",
+    "de": "In das des Hirten und dessen, der fremdes Vieh hütet",
+    "uk": "У дім пастуха і того, хто пасе чужу худобу"
+   },
+   {
+    "ru": "В дом строителя и того, кто возит камни",
+    "en": "The builder’s and the stone hauler’s",
+    "de": "In das des Baumeisters und dessen, der Steine fährt",
+    "uk": "У дім будівничого і того, хто возить каміння"
+   },
+   {
+    "ru": "В дом гостя и того, кто пришёл издалека",
+    "en": "The guest’s and the faraway traveler’s",
+    "de": "In das des Gastes und dessen, der von weit her kommt",
+    "uk": "У дім гостя і того, хто прийшов здалеку"
+   }
+  ],
+  "e": {
+   "ru": "Храм строят не только из камней: в домах вокруг тоже должна быть честность.",
+   "en": "A Temple is not built of stones alone: the houses around it must be honest too.",
+   "de": "Einen Tempel baut man nicht nur aus Steinen: Auch in den Häusern ringsum muss es ehrlich zugehen.",
+   "uk": "Храм будують не лише з каміння: у домах довкола теж має бути чесність."
+  }
+ },
+ {
+  "p": 5,
+  "q": {
+   "ru": "Что велел Всевышний Зхарье сделать из серебра и золота, принесённых из Вавилона?",
+   "en": "What was Zechariah told to make from the silver and gold brought from Babylonia?",
+   "de": "Was sollte Secharja aus dem Silber und Gold machen, das aus Babylonien kam?",
+   "uk": "Що велів Всевишній Зхарьї зробити зі срібла й золота, принесених із Вавилона?"
+  },
+  "o": [
+   {
+    "ru": "Венцы",
+    "en": "Crowns",
+    "de": "Kronen",
+    "uk": "Вінці"
+   },
+   {
+    "ru": "Трубы",
+    "en": "Trumpets",
+    "de": "Trompeten",
+    "uk": "Сурми"
+   },
+   {
+    "ru": "Щиты",
+    "en": "Shields",
+    "de": "Schilde",
+    "uk": "Щити"
+   },
+   {
+    "ru": "Чаши",
+    "en": "Bowls",
+    "de": "Schalen",
+    "uk": "Чаші"
+   }
+  ],
+  "e": {
+   "ru": "Венец возложили на голову первосвященника Йеґошуа.",
+   "en": "A crown was placed on the head of Joshua the High Priest.",
+   "de": "Eine Krone setzte man dem Hohepriester Jehoschua aufs Haupt.",
+   "uk": "Вінець поклали на голову великого коена Єгошуа."
+  }
+ }
+]

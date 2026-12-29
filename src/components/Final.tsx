@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { ParshaChainInvite } from './ChainInvite';
 import { useI18n } from '../i18n';
 import { copyText, formatTime } from '../core/format';
 import { SITE_HOST, lessonLink, type Ref } from '../core/site';
@@ -228,6 +229,7 @@ export function Final({
         </a>
       </section>
     )}
+    <ParshaChainInvite parsha={lesson.parsha} />
     <section className="memo-cta pop">
       <span aria-hidden="true">🎓</span>
       <p>{t('final.academy')}</p>

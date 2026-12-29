@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Чего Невухаднецар потребовал от мудрецов Вавилона, когда его встревожил сон?",
+   "en": "What did Nebuchadnezzar demand of the wise men of Babylon when a dream troubled him?",
+   "de": "Was verlangte Newuchadnezar von den Weisen Babylons, als ihn ein Traum beunruhigte?",
+   "uk": "Чого Невухаднецар зажадав від мудреців Вавилона, коли його стривожив сон?"
+  },
+  "o": [
+   {
+    "ru": "Рассказать ему и сон, и его толкование",
+    "en": "To tell him both the dream and its meaning",
+    "de": "Ihm den Traum und auch seine Deutung zu sagen",
+    "uk": "Розповісти йому і сон, і його тлумачення"
+   },
+   {
+    "ru": "Записать его сон золотыми буквами",
+    "en": "To write down his dream in letters of gold",
+    "de": "Seinen Traum mit goldenen Buchstaben aufzuschreiben",
+    "uk": "Записати його сон золотими літерами"
+   },
+   {
+    "ru": "Сделать так, чтобы сны больше не снились",
+    "en": "To make sure he never had dreams again",
+    "de": "Dafür zu sorgen, dass er nie wieder träumt",
+    "uk": "Зробити так, щоб сни більше не снилися"
+   },
+   {
+    "ru": "Сварить ему напиток для крепкого сна",
+    "en": "To brew him a drink for sound sleep",
+    "de": "Ihm einen Trank für tiefen Schlaf zu brauen",
+    "uk": "Зварити йому напій для міцного сну"
+   }
+  ],
+  "e": {
+   "ru": "Красивое объяснение придумает каждый, а назвать чужой сон — попробуй!",
+   "en": "Anyone can make up a pretty explanation, but try to name someone else’s dream!",
+   "de": "Eine schöne Erklärung denkt sich jeder aus – aber einen fremden Traum nennen, das versuch mal!",
+   "uk": "Гарне пояснення вигадає кожен, а назвати чужий сон — спробуй!"
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Что сделал Даниэль сразу после того, как ему открылась тайна сна Невухаднецара?",
+   "en": "What did Daniel do right after the secret of Nebuchadnezzar’s dream was revealed to him?",
+   "de": "Was tat Daniel, gleich nachdem ihm das Geheimnis von Newuchadnezars Traum offenbart worden war?",
+   "uk": "Що зробив Даніель одразу після того, як йому відкрилася таємниця сну Невухаднецара?"
+  },
+  "o": [
+   {
+    "ru": "Поблагодарил Б-га",
+    "en": "He gave thanks to G-d",
+    "de": "Er dankte G-tt",
+    "uk": "Подякував Б-гові"
+   },
+   {
+    "ru": "Побежал к царю во дворец",
+    "en": "He ran to the king’s palace",
+    "de": "Er lief zum König in den Palast",
+    "uk": "Побіг до царя в палац"
+   },
+   {
+    "ru": "Записал сон на глиняной табличке",
+    "en": "He wrote the dream on a clay tablet",
+    "de": "Er schrieb den Traum auf eine Tontafel",
+    "uk": "Записав сон на глиняній табличці"
+   },
+   {
+    "ru": "Попросил у царя награду",
+    "en": "He asked the king for a reward",
+    "de": "Er bat den König um eine Belohnung",
+    "uk": "Попросив у царя винагороду"
+   }
+  ],
+  "e": {
+   "ru": "Сначала — благодарность, и только потом — царский зал: Даниэль помнил, от Кого пришёл ответ.",
+   "en": "First thanks, and only then the royal hall: Daniel remembered from Whom the answer had come.",
+   "de": "Erst der Dank, dann der Thronsaal: Daniel wusste, von wem die Antwort kam.",
+   "uk": "Спершу — подяка, і лише потім — царська зала: Даніель пам’ятав, від Кого прийшла відповідь."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Из чего была голова истукана, которого Невухаднецар увидел во сне?",
+   "en": "What was the head of the statue made of in Nebuchadnezzar’s dream?",
+   "de": "Woraus war der Kopf des Standbilds, das Newuchadnezar im Traum sah?",
+   "uk": "Із чого була голова ідола, якого Невухаднецар побачив уві сні?"
+  },
+  "o": [
+   {
+    "ru": "Из чистого золота",
+    "en": "Of pure gold",
+    "de": "Aus reinem Gold",
+    "uk": "Зі щирого золота"
+   },
+   {
+    "ru": "Из блестящего серебра",
+    "en": "Of shining silver",
+    "de": "Aus glänzendem Silber",
+    "uk": "З блискучого срібла"
+   },
+   {
+    "ru": "Из крепкого железа",
+    "en": "Of strong iron",
+    "de": "Aus hartem Eisen",
+    "uk": "З міцного заліза"
+   },
+   {
+    "ru": "Из обожжённой глины",
+    "en": "Of baked clay",
+    "de": "Aus gebranntem Ton",
+    "uk": "З випаленої глини"
+   }
+  ],
+  "e": {
+   "ru": "Голова была золотой, а ступни — частью из глины. Поэтому истукан и рухнул от удара по ногам.",
+   "en": "The head was gold, but the feet were partly clay. That is why the statue fell when its feet were struck.",
+   "de": "Der Kopf war aus Gold, die Füße aber teils aus Ton. Darum stürzte das Standbild, als der Stein die Füße traf.",
+   "uk": "Голова була золота, а ступні — частково з глини. Тому ідол і впав від удару по ногах."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Чем стал камень, который разбил истукана во сне Невухаднецара?",
+   "en": "What did the stone that smashed the statue in Nebuchadnezzar’s dream turn into?",
+   "de": "Wozu wurde der Stein, der in Newuchadnezars Traum das Standbild zerschlug?",
+   "uk": "Чим став камінь, який розбив ідола уві сні Невухаднецара?"
+  },
+  "o": [
+   {
+    "ru": "Горой, заполнившей всю землю",
+    "en": "A mountain that filled the whole earth",
+    "de": "Zu einem Berg, der die ganze Erde füllte",
+    "uk": "Горою, що наповнила всю землю"
+   },
+   {
+    "ru": "Стеной вокруг города Вавилона",
+    "en": "A wall around the city of Babylon",
+    "de": "Zu einer Mauer rund um die Stadt Babylon",
+    "uk": "Муром навколо міста Вавилона"
+   },
+   {
+    "ru": "Колодцем с чистой водой",
+    "en": "A well of clear water",
+    "de": "Zu einem Brunnen mit klarem Wasser",
+    "uk": "Криницею з чистою водою"
+   },
+   {
+    "ru": "Новым троном для царя",
+    "en": "A new throne for the king",
+    "de": "Zu einem neuen Thron für den König",
+    "uk": "Новим троном для царя"
+   }
+  ],
+  "e": {
+   "ru": "А от золота, серебра, меди и железа не осталось и следа: их унёс ветер.",
+   "en": "And of the gold, silver, bronze and iron not a trace was left: the wind carried them away.",
+   "de": "Von Gold, Silber, Kupfer und Eisen aber blieb keine Spur: Der Wind trug sie fort.",
+   "uk": "А від золота, срібла, міді й заліза не лишилося й сліду: їх розвіяв вітер."
+  }
+ },
+ {
+  "p": 4,
+  "h": 1,
+  "q": {
+   "ru": "Камень из сна Невухаднецара сорвался с горы сам, «не руками». Что он означает, по словам Раши?",
+   "en": "The stone in Nebuchadnezzar’s dream broke off the mountain “not by hands.” What does it stand for, according to Rashi?",
+   "de": "Der Stein in Newuchadnezars Traum löste sich „nicht durch Hände“ vom Berg. Wofür steht er nach Raschi?",
+   "uk": "Камінь зі сну Невухаднецара зірвався з гори сам, «не руками». Що він означає, за словами Раші?"
+  },
+  "o": [
+   {
+    "ru": "Царство Машиаха",
+    "en": "The kingdom of Moshiach",
+    "de": "Für das Königreich des Moschiach",
+    "uk": "Царство Машиаха"
+   },
+   {
+    "ru": "Царство Греции",
+    "en": "The kingdom of Greece",
+    "de": "Für das Reich der Griechen",
+    "uk": "Царство Греції"
+   },
+   {
+    "ru": "Царство Персии и Мидии",
+    "en": "The kingdom of Persia and Media",
+    "de": "Für das Reich der Perser und Meder",
+    "uk": "Царство Персії та Мідії"
+   },
+   {
+    "ru": "Царство Рима",
+    "en": "The kingdom of Rome",
+    "de": "Für das Reich der Römer",
+    "uk": "Царство Риму"
+   }
+  ],
+  "e": {
+   "ru": "Части истукана — четыре империи, которые пройдут. А это царство не разрушится никогда.",
+   "en": "The parts of the statue are four empires that will pass away. But this kingdom will never be destroyed.",
+   "de": "Die Teile des Standbilds sind vier Weltreiche, die vergehen. Dieses Königreich aber wird nie zerstört.",
+   "uk": "Частини ідола — чотири імперії, які минуть. А це царство не зруйнується ніколи."
+  }
+ }
+]

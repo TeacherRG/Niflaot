@@ -1,0 +1,503 @@
+{
+ "day": 7,
+ "map": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "pro": {
+  "engineer": {
+   "role": "Du suchst den Erbauer eines Leuchtturms",
+   "gauge": "Geheimnis",
+   "scenes": [
+    {
+     "t": "Auf der Insel stehen ein Leuchtturm und daneben ein Wassertank. Jedes Schiff bekommt von hier Wasser, und am Abend ist der Tank leer.",
+     "q": "Was schreibst du über den Tank?",
+     "o": [
+      {
+       "x": "Er gibt — und verändert sich dabei: Vorher war mehr da, jetzt weniger",
+       "a": "Der Wärter klopft an den Tank. Es klingt dumpf und leer."
+      },
+      {
+       "x": "Er ist großzügig",
+       "a": "Ja. Aber morgen muss man ihn füllen, sonst hat er nichts zu geben."
+      },
+      {
+       "x": "Das Wasser geht nie zu Ende",
+       "a": "Am Abend war es zu Ende. Der Kapitän des letzten Schiffes wartet."
+      }
+     ],
+     "clue": "Der Wassertank: Er gibt — und wird leerer"
+    },
+    {
+     "t": "Es ist dunkel, der Leuchtturm brennt. Nebel, der Strahl verschwindet und kommt wieder. Du steigst zur Lampe hinauf.",
+     "q": "Was hat der Nebel an der Lampe selbst verändert?",
+     "o": [
+      {
+       "x": "Nichts. Es ändert sich der Strahl, nicht sie",
+       "a": "Hundert Schiffe fahren nach diesem Licht, und die Lampe ist dieselbe wie vor dem ersten."
+      },
+      {
+       "x": "Sie wird schwächer, wenn der Strahl verschwindet",
+       "a": "Du stehst neben ihr. Sie brennt gleichmäßig."
+      },
+      {
+       "x": "Sie verbraucht sich an jedem Schiff",
+       "a": "Ein Schiff ist vorbei. Das zweite. Das zehnte. Das Licht ist wie vorher."
+      }
+     ],
+     "clue": "Der Strahl: Er leuchtet — und die Lampe ändert sich nicht"
+    },
+    {
+     "t": "An der Wand steht der Name des Erbauers. Einer nennt ihn im Tagebuch gut, ein anderer erwähnt ihn nie.",
+     "q": "Was sagt dieser Name über ihn selbst?",
+     "o": [
+      {
+       "x": "Durch den Namen wurde er nicht mehr und nicht weniger. Der Name ist nur ein Schimmer",
+       "a": "Du fährst mit dem Finger über die Buchstaben. Er war derselbe, bevor man sie eingeritzt hat."
+      },
+      {
+       "x": "Am Namen sieht man, wie er war",
+       "a": "Sechs Buchstaben. Keine Stimme, kein Gesicht."
+      },
+      {
+       "x": "Wenn man den Namen vergisst, gibt es ihn nicht mehr",
+       "a": "Man hat ihn vergessen, und der Leuchtturm steht."
+      }
+     ],
+     "clue": "Der Name an der Wand: gerufen oder nicht — er ist derselbe"
+    },
+    {
+     "t": "Du willst den Bericht abschließen. Du hast den Tank, den Strahl, den Namen.",
+     "q": "Hast du ihn selbst gefunden?",
+     "o": [
+      {
+       "x": "Nein. Er selbst ist nicht der Strahl und nicht der Name",
+       "a": "In der letzten Zeile lässt du eine Stelle leer. Es ist die ehrlichste Zeile im Bericht."
+      },
+      {
+       "x": "Ja: Der Strahl, das ist er",
+       "a": "Der Strahl gleitet über deine Hand und verschwindet. Nein."
+      },
+      {
+       "x": "Ja: Hier steht doch der Name",
+       "a": "Du liest ihn laut. Niemand antwortet."
+      }
+     ],
+     "clue": "Der Erbauer selbst: nicht im Strahl und nicht im Namen"
+    }
+   ]
+  },
+  "doctor": {
+   "role": "Du suchst den Arzt, der deine Stadt gerettet hat",
+   "gauge": "Geheimnis",
+   "scenes": [
+    {
+     "t": "Im alten Krankenhaus erzählt man: Er gab den Kranken sein eigenes Blut. Danach lag er jedes Mal zwei Tage lang blass im Bett.",
+     "q": "Was schreibst du darüber?",
+     "o": [
+      {
+       "x": "Er gab — und er selbst hatte weniger",
+       "a": "Die Schwester zeigt dir die Liege, auf der er danach lag."
+      },
+      {
+       "x": "Ihm machte das nichts aus",
+       "a": "Doch: zwei Tassen süßer Tee und ein Tag ohne Kraft."
+      },
+      {
+       "x": "Ärzten geht das Blut nicht aus",
+       "a": "Es geht jedem aus."
+      }
+     ],
+     "clue": "Das Blut, das er gab: Er hatte danach weniger"
+    },
+    {
+     "t": "Die Kranken erzählen: Er kam herein, und es wurde leichter. Einfach, weil er da war.",
+     "q": "Was verlor er, wenn es durch ihn leichter wurde?",
+     "o": [
+      {
+       "x": "Nichts. Er kam zum Hundertsten genau so wie zum Ersten",
+       "a": "„Wie die Sonne“, sagt eine alte Frau. „Der geht ja auch nichts verloren.“"
+      },
+      {
+       "x": "Kraft, wie beim Blut",
+       "a": "Nach dem Blutgeben lag er. Hier aber ging er weiter und lächelte."
+      },
+      {
+       "x": "Er tat das mit Absicht",
+       "a": "Niemand kann sich erinnern, dass er etwas getan hätte."
+      }
+     ],
+     "clue": "Seine Wärme: Sie wärmte — und wurde nicht weniger"
+    },
+    {
+     "t": "An der Tür ist ein Schild mit seinem Namen. Die einen nannten ihn Professor, die anderen verwechselten den Namen.",
+     "q": "Was änderte sich dadurch an ihm?",
+     "o": [
+      {
+       "x": "Nichts: Den Namen brauchten wir, um ihn zu rufen",
+       "a": "Er drehte sich bei jedem um."
+      },
+      {
+       "x": "Er wurde wichtiger, wenn man Professor sagte",
+       "a": "Die Schwester lacht: „Wichtiger? Er hat den Boden gewischt.“"
+      },
+      {
+       "x": "Am Namen erkennt man, wie er war",
+       "a": "Du liest das Schild zum dritten Mal. Es schweigt."
+      }
+     ],
+     "clue": "Der Name an der Tür: gerufen oder nicht — er ist derselbe"
+    },
+    {
+     "t": "Die Stadt will ein Denkmal. Der Bildhauer wartet auf deine Worte: Wie war er?",
+     "q": "Was sagst du?",
+     "o": [
+      {
+       "x": "Ich kenne seine Wärme und seinen Namen. Ihn selbst nicht",
+       "a": "Der Bildhauer legt den Meißel hin. Dann meißelt er nur den Namen und eine Sonne."
+      },
+      {
+       "x": "Er war warm, das ist er",
+       "a": "Warm war es uns. Und er?"
+      },
+      {
+       "x": "Ich habe den Namen, das reicht",
+       "a": "In der Stadt heißen elf Leute so."
+      }
+     ],
+     "clue": "Der Arzt selbst: nicht in der Wärme und nicht im Namen"
+    }
+   ]
+  },
+  "dev": {
+   "role": "Du suchst, wer ein berühmtes Programm geschrieben hat",
+   "gauge": "Geheimnis",
+   "scenes": [
+    {
+     "t": "Er verschenkte seine Server an alle, die darum baten. Dann verschenkte er den letzten — und seine eigene Seite ging aus.",
+     "q": "Was schreibst du auf?",
+     "o": [
+      {
+       "x": "Er gab — und er hatte weniger",
+       "a": "Im Protokoll sieht man es: acht, sieben … null."
+      },
+      {
+       "x": "Einen echten Entwickler kostet das nichts",
+       "a": "Es hat ihn seine Seite gekostet."
+      },
+      {
+       "x": "Server hat er immer genug",
+       "a": "Der letzte Eintrag: null."
+      }
+     ],
+     "clue": "Die Server: gegeben — und weniger geworden"
+    },
+    {
+     "t": "Aber sein Code ist offen. Man hat ihn eine Million Mal heruntergeladen.",
+     "q": "Wie viel Code hat er noch?",
+     "o": [
+      {
+       "x": "Genauso viel: Von einer Million Kopien fehlt ihm keine Zeile",
+       "a": "Du lädst ihn zum einmillionundersten Mal herunter. Bei ihm ist alles wie zuvor."
+      },
+      {
+       "x": "Um eine Million Kopien weniger",
+       "a": "Du zählst die Zeilen im Original. Alle sind da."
+      },
+      {
+       "x": "Keinen mehr: Er gehört jetzt anderen",
+       "a": "Das Original liegt, wo es lag."
+      }
+     ],
+     "clue": "Sein Code: Er leuchtet allen — und wird nicht weniger"
+    },
+    {
+     "t": "Unter dem Code steht eine Unterschrift — ein kurzer Spitzname.",
+     "q": "Was hast du daraus über ihn erfahren?",
+     "o": [
+      {
+       "x": "Wie man ihn nennt. Über ihn selbst fast nichts",
+       "a": "Zwei Silben und eine Zahl."
+      },
+      {
+       "x": "Was für ein Mensch er ist",
+       "a": "Drei Leute mit demselben Spitznamen schreiben dir. Keiner davon ist er."
+      },
+      {
+       "x": "Dass es ihn ohne Unterschrift nicht gäbe",
+       "a": "In den ersten Versionen fehlt sie. Und ihn gab es."
+      }
+     ],
+     "clue": "Die Unterschrift: mit ihr oder ohne sie — er ist derselbe"
+    },
+    {
+     "t": "Du schreibst den Artikel „Wer ist er?“",
+     "q": "Wie endet er?",
+     "o": [
+      {
+       "x": "Hier ist sein Code, hier die Unterschrift. Er selbst ist dahinter, und wir haben ihn nicht gesehen",
+       "a": "Ein Kommentar ohne Namen: „Danke. Der genaueste Artikel.“"
+      },
+      {
+       "x": "Er ist sein Code",
+       "a": "Der Code ist ganz offen. Wo ist er denn darin?"
+      },
+      {
+       "x": "Er ist die Unterschrift",
+       "a": "Zwei Silben und eine Zahl. Nein."
+      }
+     ],
+     "clue": "Er selbst: nicht im Code und nicht in der Unterschrift"
+    }
+   ]
+  },
+  "teacher": {
+   "role": "Du suchst den Lehrer deiner Mutter",
+   "gauge": "Geheimnis",
+   "scenes": [
+    {
+     "t": "Er verschenkte seine Bücher an die Schüler. Im Alter waren seine Regale leer.",
+     "q": "Was schreibst du auf?",
+     "o": [
+      {
+       "x": "Er gab Bücher — und er hatte immer weniger",
+       "a": "Auf der Tapete sind helle Rechtecke, wo die Regale standen."
+      },
+      {
+       "x": "Er gab sie gern, also hat er nichts verloren",
+       "a": "Gern — ja. Aber die Regale sind leer."
+      },
+      {
+       "x": "Die Bücher kamen später zurück",
+       "a": "Mamas Buch steht bis heute bei euch."
+      }
+     ],
+     "clue": "Die Bücher: gegeben — und weniger geworden"
+    },
+    {
+     "t": "Und er unterrichtete: Vierzig Jahre erklärte er dasselbe, Hunderten von Kindern.",
+     "q": "Wie viel wusste er nach dem letzten Schüler?",
+     "o": [
+      {
+       "x": "Genauso viel: Wissen leuchtet und wird nicht weniger",
+       "a": "Mama lacht: „Er hat sich noch mehr gefreut als wir.“"
+      },
+      {
+       "x": "Weniger: Er hatte alles verteilt",
+       "a": "Der letzte Schüler sagt: „Er wusste alles so, als erklärte er es zum ersten Mal.“"
+      },
+      {
+       "x": "Er wurde müde und vergaß es",
+       "a": "Müde wurde er. Aber vergessen hat er nichts."
+      }
+     ],
+     "clue": "Seine Erklärung: Sie leuchtet allen — und wird nicht weniger"
+    },
+    {
+     "t": "Die Kinder riefen ihn beim Spitznamen, die Erwachsenen sagten „Herr Lehrer“.",
+     "q": "Wie war er in Wirklichkeit — wie der Spitzname oder wie der „Herr Lehrer“?",
+     "o": [
+      {
+       "x": "Weder noch: Er war derselbe, wie man ihn auch rief",
+       "a": "Er drehte sich bei beiden um."
+      },
+      {
+       "x": "Wie der „Herr Lehrer“: Das ist seriöser",
+       "a": "Die Kinder sehen das anders."
+      },
+      {
+       "x": "Wie der Spitzname: Kinder lügen nicht",
+       "a": "Die Erwachsenen erinnern sich an einen anderen. Und er ist einer."
+      }
+     ],
+     "clue": "Name und Spitzname: wie man auch ruft — er ist derselbe"
+    },
+    {
+     "t": "Mama fragt: „Und, habt ihr ihn gefunden?“",
+     "q": "Was antwortest du?",
+     "o": [
+      {
+       "x": "Wir haben sein Licht und seinen Namen gefunden. Ihn selbst nicht",
+       "a": "Mama nickt: „Mir geht es seit vierzig Jahren genauso.“"
+      },
+      {
+       "x": "Ja, hier ist ein Heft mit seinen Stunden",
+       "a": "Mama streicht über das Heft: „Das sind seine Stunden.“"
+      },
+      {
+       "x": "Ja, hier ist ein Foto mit Unterschrift",
+       "a": "Die Unterschrift ist da. Das Gesicht auf dem Bild kann man nicht erkennen."
+      }
+     ],
+     "clue": "Der Lehrer selbst: nicht in den Stunden und nicht im Namen"
+    }
+   ]
+  },
+  "business": {
+   "role": "Du suchst den Gründer eines alten Marktes",
+   "gauge": "Geheimnis",
+   "scenes": [
+    {
+     "t": "Man sagt, er lieh allen Geld aus seinem eigenen Beutel. Am Monatsende war der Beutel leer.",
+     "q": "Was schreibst du auf?",
+     "o": [
+      {
+       "x": "Er gab — und er hatte weniger",
+       "a": "Im Rechnungsbuch endet die Spalte mit einer Null."
+      },
+      {
+       "x": "Ein Reicher merkt das nicht",
+       "a": "Er hat jede Münze aufgeschrieben."
+      },
+      {
+       "x": "Schulden bekam er immer zurück",
+       "a": "Nicht immer, wenn man die Null ansieht."
+      }
+     ],
+     "clue": "Der Beutel: gegeben — und weniger geworden"
+    },
+    {
+     "t": "Und solange er da war, wurde auf dem Markt nicht betrogen. Er saß einfach am Tor.",
+     "q": "Was kostete ihn diese Ehrlichkeit ringsum?",
+     "o": [
+      {
+       "x": "Nichts: Sie ging von ihm aus wie Licht und wurde nicht weniger",
+       "a": "Ein alter Händler sagt: „Er saß am Tor — und die Hand legte von selbst das richtige Gewicht auf.“"
+      },
+      {
+       "x": "Kraft und Nerven",
+       "a": "„Welche Nerven?“, wundert sich der Händler. „Er trank Tee.“"
+      },
+      {
+       "x": "Geld für Wachleute",
+       "a": "Wachleute gab es nicht."
+      }
+     ],
+     "clue": "Seine Ehrlichkeit: Sie leuchtet allen — und wird nicht weniger"
+    },
+    {
+     "t": "Über dem Tor hängt ein Schild mit seinem Namen. Einmal nahm man es zur Reparatur ab.",
+     "q": "Was änderte sich an ihm, solange das Schild fehlte?",
+     "o": [
+      {
+       "x": "Nichts: Der Name ist für die, die den Weg suchen",
+       "a": "Er saß unter dem leeren Brett und trank denselben Tee."
+      },
+      {
+       "x": "Man achtete ihn nicht mehr",
+       "a": "Die Gewichte stimmten auch ohne Schild."
+      },
+      {
+       "x": "Er war niemand mehr",
+       "a": "Frag die, die vorbeigingen."
+      }
+     ],
+     "clue": "Das Schild mit dem Namen: da oder nicht — er ist derselbe"
+    },
+    {
+     "t": "Man bittet dich, Touristen zu erzählen, wer er war.",
+     "q": "Was sagst du?",
+     "o": [
+      {
+       "x": "Hier ist sein Tor, hier sein Name. Er selbst hat sich uns nicht gezeigt",
+       "a": "Die Touristen gehen leiser durch das Tor, als sie gekommen sind."
+      },
+      {
+       "x": "Er war die Ehrlichkeit",
+       "a": "Ehrlichkeit hast du auf den Waagen gesehen. Und ihn?"
+      },
+      {
+       "x": "Er war der auf dem Schild",
+       "a": "Auf dem Schild ist Farbe."
+      }
+     ],
+     "clue": "Der Gründer selbst: nicht in der Ehrlichkeit und nicht im Namen"
+    }
+   ]
+  },
+  "home": {
+   "role": "Du möchtest wissen, wie dein Urgroßvater war",
+   "gauge": "Geheimnis",
+   "scenes": [
+    {
+     "t": "Er gab seinen Mantel jedem, der fror. Den Winter verbrachte er im Pullover.",
+     "q": "Was schreibst du auf?",
+     "o": [
+      {
+       "x": "Er gab ihn weg — und hatte keinen mehr",
+       "a": "Urgroßmutter strickte damals einen zweiten Pullover."
+      },
+      {
+       "x": "Ihm war nicht kalt",
+       "a": "Doch. Er sagte es nur nicht."
+      },
+      {
+       "x": "Er hatte viele Mäntel",
+       "a": "Einen."
+      }
+     ],
+     "clue": "Der Mantel: gegeben — und nicht mehr da"
+    },
+    {
+     "t": "Und in sein Haus kam man, um sich zu wärmen, einfach so: um neben ihm zu sitzen.",
+     "q": "Wurde ihm davon kälter?",
+     "o": [
+      {
+       "x": "Nein: Seine Wärme reichte für alle, und er blieb derselbe",
+       "a": "„Wie von der Sonne“, sagt die Tante. „Für alle, und sie selbst wird nicht weniger.“"
+      },
+      {
+       "x": "Ja, Gäste machen müde",
+       "a": "Traurig war er nur, wenn niemand kam."
+      },
+      {
+       "x": "Er ertrug es aus Höflichkeit",
+       "a": "Die Tante lacht Tränen."
+      }
+     ],
+     "clue": "Seine Wärme: Sie wärmt alle — und wird nicht weniger"
+    },
+    {
+     "t": "In den Papieren ist sein Name auf drei Arten geschrieben.",
+     "q": "Welcher davon ist er?",
+     "o": [
+      {
+       "x": "Keiner: Er war bei allen dreien derselbe",
+       "a": "Er verwechselte sie selbst und machte sich nichts daraus."
+      },
+      {
+       "x": "Der im Pass",
+       "a": "Den Pass bekam er mit vierzig. Und davor?"
+      },
+      {
+       "x": "Wie Urgroßmutter ihn rief",
+       "a": "Urgroßmutter rief: „He, du!“"
+      }
+     ],
+     "clue": "Der Name in drei Papieren: wie man ihn auch schreibt — er ist derselbe"
+    },
+    {
+     "t": "Deine Tochter malt einen Stammbaum und lässt einen Kreis für ihn frei.",
+     "q": "Was soll in den Kreis?",
+     "o": [
+      {
+       "x": "Der Name und eine kleine Sonne daneben. Ihn selbst haben wir nicht gesehen",
+       "a": "Die Tochter überlegt und malt den Kreis noch einmal, etwas größer."
+      },
+      {
+       "x": "Ein Ofen: Von ihm kam Wärme",
+       "a": "Die Wärme kam von ihm. Aber er ist kein Ofen."
+      },
+      {
+       "x": "Nur der Name: Das genügt",
+       "a": "„Wie war er denn?“, fragt die Tochter. Der Name antwortet nicht."
+      }
+     ],
+     "clue": "Der Urgroßvater selbst: nicht in der Wärme und nicht im Namen"
+    }
+   ]
+  }
+ }
+}

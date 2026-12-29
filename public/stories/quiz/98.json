@@ -1,0 +1,209 @@
+[
+ {
+  "p": 2,
+  "q": {
+   "ru": "Что, по словам Мишлей, отвращает гнев?",
+   "en": "What turns away anger, according to Mishlei?",
+   "de": "Was wendet laut Mischle den Zorn ab?",
+   "uk": "Що, за словами Мішлей, відвертає гнів?"
+  },
+  "o": [
+   {
+    "ru": "Мягкий ответ",
+    "en": "A gentle answer",
+    "de": "Eine sanfte Antwort",
+    "uk": "Лагідна відповідь"
+   },
+   {
+    "ru": "Громкий крик",
+    "en": "A loud shout",
+    "de": "Ein lauter Schrei",
+    "uk": "Гучний крик"
+   },
+   {
+    "ru": "Долгий спор",
+    "en": "A long argument",
+    "de": "Ein langer Streit",
+    "uk": "Довга суперечка"
+   },
+   {
+    "ru": "Острая шутка",
+    "en": "A sharp joke",
+    "de": "Ein scharfer Witz",
+    "uk": "Гострий жарт"
+   }
+  ],
+  "e": {
+   "ru": "«…а обидное слово возбуждает ярость»: в любой ссоре можно ответить тихо.",
+   "en": "“…but a hurtful word stirs up rage.” In any quarrel there is a chance to answer quietly.",
+   "de": "„… doch ein kränkendes Wort entfacht die Wut“: In jedem Streit kann man leise antworten.",
+   "uk": "«…а образливе слово розпалює лють»: у кожній сварці можна відповісти тихо."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Чему учат слова Мишлей «Без дров огонь гаснет»?",
+   "en": "What do the words of Mishlei “Without wood a fire goes out” teach us?",
+   "de": "Was lehren uns die Worte aus Mischle „Ohne Holz erlischt das Feuer“?",
+   "uk": "Чого вчать слова Мішлей «Без дров вогонь гасне»?"
+  },
+  "o": [
+   {
+    "ru": "Без сплетен ссора утихает",
+    "en": "Without gossip a quarrel dies down",
+    "de": "Ohne Klatsch kommt ein Streit zur Ruhe",
+    "uk": "Без пліток сварка вщухає"
+   },
+   {
+    "ru": "Без работы дом беднеет",
+    "en": "Without work a home grows poor",
+    "de": "Ohne Arbeit wird ein Haus arm",
+    "uk": "Без роботи дім бідніє"
+   },
+   {
+    "ru": "Без учёбы ум слабеет",
+    "en": "Without study the mind grows weak",
+    "de": "Ohne Lernen wird der Verstand schwach",
+    "uk": "Без навчання розум слабне"
+   },
+   {
+    "ru": "Без друзей радость проходит",
+    "en": "Without friends joy passes away",
+    "de": "Ohne Freunde vergeht jede Freude",
+    "uk": "Без друзів радість минає"
+   }
+  ],
+  "e": {
+   "ru": "Ссора живёт ровно столько, сколько в неё подбрасывают слов.",
+   "en": "A quarrel lives exactly as long as people keep tossing words into it.",
+   "de": "Ein Streit lebt genau so lange, wie man Worte nachlegt.",
+   "uk": "Сварка живе рівно стільки, скільки в неї підкидають слів."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Каким зверем отговаривается ленивец в Мишлей, чтобы не выходить из дома?",
+   "en": "Which animal is the lazy man’s excuse in Mishlei for not going out?",
+   "de": "Welches Tier ist in Mischle die Ausrede des Faulen, um nicht hinauszugehen?",
+   "uk": "На якого звіра посилається ледар у Мішлей, щоб не виходити з дому?"
+  },
+  "o": [
+   {
+    "ru": "Львом",
+    "en": "A lion",
+    "de": "Ein Löwe",
+    "uk": "На лева"
+   },
+   {
+    "ru": "Медведем",
+    "en": "A bear",
+    "de": "Ein Bär",
+    "uk": "На ведмедя"
+   },
+   {
+    "ru": "Волком",
+    "en": "A wolf",
+    "de": "Ein Wolf",
+    "uk": "На вовка"
+   },
+   {
+    "ru": "Леопардом",
+    "en": "A leopard",
+    "de": "Ein Leopard",
+    "uk": "На леопарда"
+   }
+  ],
+  "e": {
+   "ru": "«Лев на дороге! Лев на площадях!» — отговорка у ленивца всегда найдётся.",
+   "en": "“There’s a lion on the road! A lion in the squares!” A lazy man always finds an excuse.",
+   "de": "„Ein Löwe ist auf dem Weg, ein Löwe auf den Plätzen!“ Der Faule findet immer eine Ausrede.",
+   "uk": "«Лев на дорозі! Лев на майданах!» — відмовка в ледаря завжди знайдеться."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "О чём, по словам мудрецов, человека спрашивают на небесном суде прежде всего?",
+   "en": "What, according to our Sages, is a person asked first of all in the heavenly court?",
+   "de": "Wonach wird der Mensch laut unseren Weisen vor dem himmlischen Gericht zuerst gefragt?",
+   "uk": "Про що, за словами мудреців, людину запитують на небесному суді насамперед?"
+  },
+  "o": [
+   {
+    "ru": "Честно ли он вёл свои дела",
+    "en": "Whether he was honest in business",
+    "de": "Ob er in Geschäften ehrlich war",
+    "uk": "Чи чесно вона вела свої справи"
+   },
+   {
+    "ru": "Много ли он нажил добра",
+    "en": "Whether he gathered great wealth",
+    "de": "Ob er großen Reichtum gesammelt hat",
+    "uk": "Чи багато вона нажила добра"
+   },
+   {
+    "ru": "Знатными ли были его предки",
+    "en": "Whether his ancestors were important",
+    "de": "Ob seine Vorfahren vornehm waren",
+    "uk": "Чи знатними були її предки"
+   },
+   {
+    "ru": "Далеко ли он путешествовал",
+    "en": "Whether he traveled to far places",
+    "de": "Ob er weit in der Welt gereist ist",
+    "uk": "Чи далеко вона подорожувала"
+   }
+  ],
+  "e": {
+   "ru": "Мишлей говорит о том же: «Неверные весы — мерзость пред Г-сподом».",
+   "en": "Mishlei says the same: “False scales are hateful to the L-rd.”",
+   "de": "Dasselbe sagt Mischle: „Eine falsche Waage ist dem Ewigen ein Gräuel.“",
+   "uk": "Мішлей говорить про те саме: «Неправильні терези — мерзота перед Г-сподом»."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Кто, по словам Мишлей, лучше завоевателя города?",
+   "en": "Who is better than the conqueror of a city, according to Mishlei?",
+   "de": "Wer ist laut Mischle besser als einer, der eine Stadt erobert?",
+   "uk": "Хто, за словами Мішлей, кращий за завойовника міста?"
+  },
+  "o": [
+   {
+    "ru": "Тот, кто владеет собой",
+    "en": "One who rules over himself",
+    "de": "Wer sich selbst beherrscht",
+    "uk": "Той, хто володіє собою"
+   },
+   {
+    "ru": "Тот, кто строит крепость",
+    "en": "One who builds a fortress",
+    "de": "Wer eine Festung baut",
+    "uk": "Той, хто будує фортецю"
+   },
+   {
+    "ru": "Тот, кто копит серебро",
+    "en": "One who saves up silver",
+    "de": "Wer viel Silber sammelt",
+    "uk": "Той, хто збирає срібло"
+   },
+   {
+    "ru": "Тот, кто любит спорить",
+    "en": "One who loves to argue",
+    "de": "Wer gern mit anderen streitet",
+    "uk": "Той, хто любить сперечатися"
+   }
+  ],
+  "e": {
+   "ru": "Самая трудная победа — не над крепостью, а над собственным гневом.",
+   "en": "The hardest victory isn’t over a fortress, but over your own anger.",
+   "de": "Der schwerste Sieg ist nicht der über eine Festung, sondern der über den eigenen Zorn.",
+   "uk": "Найважча перемога — не над фортецею, а над власним гнівом."
+  }
+ }
+]

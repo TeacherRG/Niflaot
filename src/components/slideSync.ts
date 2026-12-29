@@ -30,6 +30,8 @@ export function useSlideSync(slides: SyncSlide[] | null, key: string) {
     const box = textBox.current;
     return !!box && box.scrollHeight > box.clientHeight + 4;
   };
+  /** a book page (A4 upright) on a phone: it isn't stuck above the text — it is as tall as the screen; the text goes below it */
+  const apart = () => !ownColumn() && !!aside.current && getComputedStyle(aside.current).position === 'static';
   useEffect(() => {
     if (!lit) return;
     if (!opened.current) {
@@ -40,6 +42,7 @@ export function useSlideSync(slides: SyncSlide[] | null, key: string) {
       quietText.current = false;
       return;
     }
+    if (apart()) return; // the reader is looking at the slide: the page stays where it is
     const box = textBox.current;
     const el = box?.querySelector<HTMLElement>(`[data-h="${lit[0]}"]`);
     if (!box || !el) return;
@@ -58,7 +61,9 @@ export function useSlideSync(slides: SyncSlide[] | null, key: string) {
   const goSlide = useCallback((k: number, fromText = false) => {
     const el = track.current;
     if (!el) return;
-    const left = el.clientWidth * k * (document.dir === 'rtl' ? -1 : 1);
+    // by the strip's own direction, not the page's: the strip is always left to right (`dir="ltr"`), and on the Hebrew
+    // interface the page's «rtl» sent it to a negative place — the arrows, a tap on a part and the text turned nothing
+    const left = el.clientWidth * k * (getComputedStyle(el).direction === 'rtl' ? -1 : 1);
     if (Math.abs(el.scrollLeft - left) < 3) return;
     if (fromText) auto.current.slide = Date.now() + 2500;
     // a neighbour — smoothly; far away — at once (a smooth run over many snapped slides takes seconds)
@@ -85,7 +90,9 @@ export function useSlideSync(slides: SyncSlide[] | null, key: string) {
   /** a tap on a unit's number: its slide */
   const openUnit = (n: number) => {
     const k = slideOf(n);
-    if (k >= 0) goSlide(k, true);
+    if (k < 0) return;
+    goSlide(k, true);
+    if (apart()) aside.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
   // scrolling the text: once it stops, the first unit at the top of the reading place — its slide, if the slide in view isn't one of its
   useEffect(() => {
@@ -99,7 +106,9 @@ export function useSlideSync(slides: SyncSlide[] | null, key: string) {
         return;
       }
       if (Date.now() < auto.current.slide) return; // the strip is still turning
-      const top = ownColumn() ? box.getBoundingClientRect().top + 24 : (aside.current?.getBoundingClientRect().bottom ?? 60) + 24;
+      const low = aside.current?.getBoundingClientRect().bottom ?? 0;
+      if (apart() && low > 120) return; // the slide is still in view — it isn't turned under the reader's eyes
+      const top = apart() ? 84 : ownColumn() ? box.getBoundingClientRect().top + 24 : (aside.current?.getBoundingClientRect().bottom ?? 60) + 24;
       const first = [...box.querySelectorAll<HTMLElement>('[data-h]')].find((h) => h.getBoundingClientRect().bottom > top);
       if (!first) return;
       const n = Number(first.dataset.h);

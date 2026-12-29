@@ -1,0 +1,42 @@
+{
+ "day": 7,
+ "idea": "Licht und Name weisen auf eine Verbindung mit der Quelle hin, aber sie offenbaren ihr Wesen nicht.",
+ "mashal": {
+  "he": "דאין נפקא מינה להאדם אם קוראים אותו בשמו אם לאו",
+  "tr": "„Für den Menschen macht es keinen Unterschied, ob man ihn bei seinem Namen ruft oder nicht“",
+  "text": "Warum sagen die Kabbalisten „Licht“ und „Name“ und nicht „Strom“? Ein Strom verändert den, der gibt: Er hat danach weniger. Das Licht verändert die Lichtquelle nicht: Die Sonne wird nicht davon berührt, wenn sich ihr Strahl verändert. So ist auch der Name: Ob man einen Menschen ruft oder nicht — er ist derselbe. Der Name ist nur ein Schein.",
+  "part": 3
+ },
+ "pairs": [
+  {
+   "m": "Ein Strom von Wasser: Die Quelle gibt — und verändert sich",
+   "n": "Das Wort „Schefa“ (Strom), das die Kabbalisten nicht gewählt haben"
+  },
+  {
+   "m": "Das Licht der Sonne: Der Strahl verändert sich, die Sonne nicht",
+   "n": "„Licht“ — eine Offenbarung, die die Quelle nicht verändert"
+  },
+  {
+   "m": "Der Name eines Menschen: gerufen oder nicht — er ist derselbe",
+   "n": "„Sein Name“ — nur ein Schein: Offenbarung und Ausbreitung des Lichts"
+  },
+  {
+   "m": "Der Mensch selbst",
+   "n": "„Er“ — das Wesen des Lichts: verborgen, und auch im eigenen Wesen nicht Offenbarung"
+  }
+ ],
+ "break": {
+  "kind": "limit",
+  "right": "Gewöhnlich ist ein Name das, womit andere einen Menschen rufen. Das Kapitel spricht von einem „Namen“, den es schon im Wesen selbst gibt, als noch niemand rufen konnte: „Es waren nur Er und Sein Name.“",
+  "wrong": [
+   "Ein Name verändert den Menschen selbst, Oben aber nicht.",
+   "Das Licht der Sonne wird weniger, wenn sie scheint, das Licht Oben aber nicht."
+  ],
+  "why": "Das Kapitel sagt: „Name“ heißt es auch schon, solange es noch im Wesen selbst ist — vor jedem „anderen“. „Er“ und „Sein Name“ sind beide, bevor die Welt erschaffen wurde: ein Licht für sich selbst.",
+  "he": "נקרא 'שם' גם כמו שהוא נמצא עדיין בעצם האדם",
+  "tr": "„‚Name‘ heißt es auch schon, solange es noch im Wesen des Menschen ist“",
+  "part": 4
+ },
+ "life": "Was du bist, hängt nicht davon ab, wie man dich nennt und wie viel man über dich spricht. Das Kapitel lehrt, den „Namen“ vom „Selbst“ zu unterscheiden. Tu heute etwas Gutes, von dem niemand erfährt.",
+ "pro": {}
+}

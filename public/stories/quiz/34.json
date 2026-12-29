@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Кто после мятежа Авшалома затрубил в шофар и крикнул: «Нет нам доли в Давиде!»?",
+   "en": "Who blew the shofar after Absalom’s revolt and shouted, “We have no share in David!”?",
+   "de": "Wer blies nach Awschaloms Aufstand den Schofar und rief: „Wir haben keinen Anteil an David!“?",
+   "uk": "Хто після заколоту Авшалома засурмив у шофар і вигукнув: «Немає нам частки в Давиді!»?"
+  },
+  "o": [
+   {
+    "ru": "Шева бен Бихри",
+    "en": "Sheba son of Bichri",
+    "de": "Schewa ben Bichri",
+    "uk": "Шева бен Біхрі"
+   },
+   {
+    "ru": "Шими бен Гера",
+    "en": "Shimei son of Gera",
+    "de": "Schimi ben Gera",
+    "uk": "Шимі бен Ґера"
+   },
+   {
+    "ru": "Авнер бен Нер",
+    "en": "Abner son of Ner",
+    "de": "Awner ben Ner",
+    "uk": "Авнер бен Нер"
+   },
+   {
+    "ru": "Йоав бен Цруя",
+    "en": "Joab son of Zeruiah",
+    "de": "Joaw ben Zeruja",
+    "uk": "Йоав бен Цруя"
+   }
+  ],
+  "e": {
+   "ru": "Он был из колена Биньямина. Один крикун — и страна снова едва не раскололась.",
+   "en": "He was from the tribe of Benjamin. One loudmouth, and the country almost split again.",
+   "de": "Er war aus dem Stamm Binjamin. Ein einziger Schreihals, und das Land wäre fast wieder zerbrochen.",
+   "uk": "Він був із коліна Біньяміна. Один крикун — і країна знову мало не розкололася."
+  }
+ },
+ {
+  "p": 1,
+  "q": {
+   "ru": "Кто спас город Авель-Бейт-Мааха, который окружило войско Йоава?",
+   "en": "Who saved the city of Avel-beth-maacah when Joab’s army surrounded it?",
+   "de": "Wer rettete die Stadt Awel-Bet-Maacha, als Joaws Heer sie umzingelte?",
+   "uk": "Хто врятував місто Авель-Бейт-Мааха, яке оточило військо Йоава?"
+  },
+  "o": [
+   {
+    "ru": "Мудрая женщина",
+    "en": "A wise woman",
+    "de": "Eine kluge Frau",
+    "uk": "Мудра жінка"
+   },
+   {
+    "ru": "Старый пророк",
+    "en": "An old prophet",
+    "de": "Ein alter Prophet",
+    "uk": "Старий пророк"
+   },
+   {
+    "ru": "Храбрый юноша",
+    "en": "A brave young man",
+    "de": "Ein mutiger junger Mann",
+    "uk": "Хоробрий юнак"
+   },
+   {
+    "ru": "Отряд лучников",
+    "en": "A troop of archers",
+    "de": "Eine Schar Bogenschützen",
+    "uk": "Загін лучників"
+   }
+  ],
+  "e": {
+   "ru": "Она вышла поговорить с Йоавом и убедила горожан выдать мятежника. Имени её Танах не называет.",
+   "en": "She came out to talk to Joab and convinced the people to hand over the rebel. The Tanakh does not tell us her name.",
+   "de": "Sie redete mit Joaw und überzeugte die Bewohner, den Aufrührer auszuliefern. Ihren Namen nennt der Tanach nicht.",
+   "uk": "Вона вийшла поговорити з Йоавом і переконала городян видати заколотника. Її імені Танах не називає."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Почему в дни царя Давида три года был голод?",
+   "en": "Why was there a three-year famine in the days of King David?",
+   "de": "Warum gab es in den Tagen von König David drei Jahre lang Hunger?",
+   "uk": "Чому за днів царя Давида три роки був голод?"
+  },
+  "o": [
+   {
+    "ru": "Шауль губил гивонитян вопреки клятве",
+    "en": "Saul had killed Gibeonites despite the oath",
+    "de": "Schaul hatte trotz des Schwurs Giwoniter getötet",
+    "uk": "Шауль губив ґівонітян усупереч клятві"
+   },
+   {
+    "ru": "Пелиштимляне сожгли все поля Израиля",
+    "en": "The Philistines had burned all Israel’s fields",
+    "de": "Die Philister hatten alle Felder Israels verbrannt",
+    "uk": "Пеліштимляни спалили всі поля Ізраїлю"
+   },
+   {
+    "ru": "Цари Арама закрыли дороги для торговли",
+    "en": "The kings of Aram had closed the trade roads",
+    "de": "Die Könige von Aram hatten die Handelswege gesperrt",
+    "uk": "Царі Араму перекрили дороги для торгівлі"
+   },
+   {
+    "ru": "Авшалом увёз из страны запасы зерна",
+    "en": "Absalom had taken the grain out of the country",
+    "de": "Awschalom hatte die Getreidevorräte weggebracht",
+    "uk": "Авшалом вивіз із країни запаси зерна"
+   }
+  ],
+  "e": {
+   "ru": "Ещё Йеґошуа поклялся не причинять гивонитянам зла. Клятва остаётся клятвой и через века.",
+   "en": "Joshua had sworn not to harm the Gibeonites. An oath remains an oath even hundreds of years later.",
+   "de": "Schon Jehoschua hatte geschworen, den Giwonitern nichts anzutun. Ein Schwur gilt auch nach Jahrhunderten.",
+   "uk": "Ще Єгошуа поклявся не чинити ґівонітянам зла. Клятва лишається клятвою і через століття."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Верность какой матери напомнила Давиду, что кости Шауля и Йонатана лежат вдали от родной земли?",
+   "en": "Which mother’s faithfulness reminded David that the bones of Saul and Jonathan lay far from home?",
+   "de": "Die Treue welcher Mutter erinnerte David daran, dass die Gebeine von Schaul und Jehonatan fern der Heimat lagen?",
+   "uk": "Вірність якої матері нагадала Давидові, що кості Шауля та Йонатана лежать далеко від рідної землі?"
+  },
+  "o": [
+   {
+    "ru": "Рицпы",
+    "en": "Rizpah’s",
+    "de": "Rizpas",
+    "uk": "Ріцпи"
+   },
+   {
+    "ru": "Михаль",
+    "en": "Michal’s",
+    "de": "Michals",
+    "uk": "Міхаль"
+   },
+   {
+    "ru": "Авигаиль",
+    "en": "Abigail’s",
+    "de": "Awigajils",
+    "uk": "Авіґаїль"
+   },
+   {
+    "ru": "Бат-Шевы",
+    "en": "Bathsheba’s",
+    "de": "Batschewas",
+    "uk": "Бат-Шеви"
+   }
+  ],
+  "e": {
+   "ru": "От начала жатвы до первых дождей она одна сторожила на скале тела своих сыновей.",
+   "en": "From the beginning of the harvest until the first rains she watched alone over her sons on the rock.",
+   "de": "Vom Beginn der Ernte bis zum ersten Regen bewachte sie allein auf dem Felsen ihre toten Söhne.",
+   "uk": "Від початку жнив до перших дощів вона сама стерегла на скелі тіла своїх синів."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Где царь Давид похоронил кости Шауля и Йонатана?",
+   "en": "Where did King David bury the bones of Saul and Jonathan?",
+   "de": "Wo begrub König David die Gebeine von Schaul und Jehonatan?",
+   "uk": "Де цар Давид поховав кості Шауля та Йонатана?"
+  },
+  "o": [
+   {
+    "ru": "В гробнице отца Шауля",
+    "en": "In the tomb of Saul’s father",
+    "de": "Im Grab von Schauls Vater",
+    "uk": "У гробниці батька Шауля"
+   },
+   {
+    "ru": "В пещере в Хевроне",
+    "en": "In the cave in Hebron",
+    "de": "In der Höhle in Chewron",
+    "uk": "У печері в Хевроні"
+   },
+   {
+    "ru": "На горе Гильбоа",
+    "en": "On Mount Gilboa",
+    "de": "Auf dem Berg Gilboa",
+    "uk": "На горі Ґільбоа"
+   },
+   {
+    "ru": "В городе Давида",
+    "en": "In the City of David",
+    "de": "In der Stadt Davids",
+    "uk": "У місті Давида"
+   }
+  ],
+  "e": {
+   "ru": "Это было в земле Биньямина, на родине Шауля. Раньше их хранили жители Явеш-Гилада.",
+   "en": "It was in the land of Benjamin, Saul’s home. Before that, the people of Jabesh-gilead had kept them.",
+   "de": "Es lag im Land Binjamin, Schauls Heimat. Vorher hatten die Bewohner von Jawesch-Gilad sie bewahrt.",
+   "uk": "Це було в землі Біньяміна, на батьківщині Шауля. Доти їх зберігали мешканці Явеш-Ґіладу."
+  }
+ }
+]

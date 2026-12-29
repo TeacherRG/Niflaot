@@ -75,7 +75,7 @@ const en: LessonText = {
     'סלם': 'sulam',
     'והנה': 'vehineh',
     'הבאר': 'habe’er',
-    'ההוא': 'hahu',
+    'ההוא': 'hahi',
     'דודאים': 'duda’im',
     'לכן': 'lachen',
   },
@@ -200,7 +200,7 @@ const en: LessonText = {
       ],
       reveal: {
         h: 'Moshe’s well',
-        p: 'The last letters of “vayikatz Yaakov mishnato vayomer” spell “tzibbur”, “congregation”: a person’s prayer is heard best together with a congregation. And “ki min habe’er hahu”, “for from that well”, = 345 = “Moshe”: in the well where Yaakov met Rachel, the Baal HaTurim sees Moshe — he too would meet his wife at a well and water the flock.',
+        p: 'The last letters of “vayikatz Yaakov mishnato vayomer” spell “tzibbur”, “congregation”: a person’s prayer is heard best together with a congregation. And “ki min habe’er hahi”, “for from that well”, = 345 = “Moshe”: in the well where Yaakov met Rachel, the Baal HaTurim sees Moshe — he too would meet his wife at a well and water the flock.',
       },
       lessons: [
         {

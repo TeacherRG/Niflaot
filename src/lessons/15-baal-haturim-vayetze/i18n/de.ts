@@ -75,7 +75,7 @@ const de: LessonText = {
     'סלם': 'sulam',
     'והנה': 'wehine',
     'הבאר': 'habe’er',
-    'ההוא': 'hahu',
+    'ההוא': 'hahi',
     'דודאים': 'dudaim',
     'לכן': 'lachen',
   },
@@ -200,7 +200,7 @@ const de: LessonText = {
       ],
       reveal: {
         h: 'Der Brunnen Mosches',
-        p: 'Die letzten Buchstaben von „wajikaz Jaakow mischnato wajomer“ ergeben „zibur“, „Gemeinde“: Das Gebet eines Menschen wird am besten zusammen mit der Gemeinde gehört. Und „ki min habe’er hahu“, „denn aus diesem Brunnen“, = 345 = „Mosche“: In dem Brunnen, an dem Jaakow Rachel traf, sieht der Baal HaTurim Mosche — auch er wird seine Frau an einem Brunnen treffen und die Herde tränken.',
+        p: 'Die letzten Buchstaben von „wajikaz Jaakow mischnato wajomer“ ergeben „zibur“, „Gemeinde“: Das Gebet eines Menschen wird am besten zusammen mit der Gemeinde gehört. Und „ki min habe’er hahi“, „denn aus diesem Brunnen“, = 345 = „Mosche“: In dem Brunnen, an dem Jaakow Rachel traf, sieht der Baal HaTurim Mosche — auch er wird seine Frau an einem Brunnen treffen und die Herde tränken.',
       },
       lessons: [
         {

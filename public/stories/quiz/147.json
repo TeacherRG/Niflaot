@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Кто, как рассказывает мидраш, закрывает солнце, когда раскрывает крылья?",
+   "en": "Who, as the Midrash tells, covers the sun when it spreads its wings?",
+   "de": "Wer verdeckt, wie der Midrasch erzählt, die Sonne, wenn er seine Flügel ausbreitet?",
+   "uk": "Хто, як розповідає мідраш, затуляє сонце, коли розгортає крила?"
+  },
+  "o": [
+   {
+    "ru": "Птица зиз",
+    "en": "A bird called the ziz",
+    "de": "Der Vogel Sis",
+    "uk": "Птах зіз"
+   },
+   {
+    "ru": "Голубь Ноаха",
+    "en": "Noach’s dove",
+    "de": "Noachs Taube",
+    "uk": "Голуб Ноаха"
+   },
+   {
+    "ru": "Горный орёл",
+    "en": "A mountain eagle",
+    "de": "Ein Bergadler",
+    "uk": "Гірський орел"
+   },
+   {
+    "ru": "Чёрный ворон",
+    "en": "A black raven",
+    "de": "Ein schwarzer Rabe",
+    "uk": "Чорний ворон"
+   }
+  ],
+  "e": {
+   "ru": "Её вспоминает Радак, объясняя слова Теґилим 50: «Я знаю всех птиц».",
+   "en": "Radak recalls it when he explains the words of Tehillim 50: “I know all the birds.”",
+   "de": "Radak erwähnt ihn zu den Worten in Tehillim 50: „Ich kenne alle Vögel.“",
+   "uk": "Його згадує Радак, пояснюючи слова Тегілім 50: «Я знаю всіх птахів»."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Зачем, по объяснению Раши к главе Теґилим 50, Всевышний велел приносить жертвы, если Ему ничего не нужно?",
+   "en": "Why, as Rashi explains on Tehillim 50, did the Almighty command offerings if He needs nothing?",
+   "de": "Warum hat der Allmächtige, wie Raschi zu Tehillim 50 erklärt, Opfergaben geboten, wenn Er nichts braucht?",
+   "uk": "Навіщо, за поясненням Раші до глави Тегілім 50, Всевишній звелів приносити жертви, якщо Йому нічого не потрібно?"
+  },
+  "o": [
+   {
+    "ru": "Он рад, что сказал — и человек сделал",
+    "en": "He is glad that He spoke and people did it",
+    "de": "Er freut sich, dass Er es sagte und man es tat",
+    "uk": "Він радий, що сказав — і людина зробила"
+   },
+   {
+    "ru": "Он хочет, чтобы люди держали меньше скота",
+    "en": "He wants people to keep fewer animals",
+    "de": "Er will, dass die Menschen weniger Vieh halten",
+    "uk": "Він хоче, щоб люди тримали менше худоби"
+   },
+   {
+    "ru": "Он хочет увидеть, кто из людей богаче других",
+    "en": "He wants to see who is richer than the others",
+    "de": "Er will sehen, wer reicher ist als die anderen",
+    "uk": "Він хоче побачити, хто з людей багатший за інших"
+   },
+   {
+    "ru": "Он хочет, чтобы в Храме всегда было шумно",
+    "en": "He wants the Temple always to be noisy",
+    "de": "Er will, dass es im Tempel immer laut ist",
+    "uk": "Він хоче, щоб у Храмі завжди було гамірно"
+   }
+  ],
+  "e": {
+   "ru": "Как стакан воды для мамы: дело не в воде, а в том, что ты услышал и встал.",
+   "en": "Like a glass of water for your mother: what matters is that you heard her and got up.",
+   "de": "Wie ein Glas Wasser für Mama: Es zählt, dass du sie gehört hast und aufgestanden bist.",
+   "uk": "Як склянка води для мами: річ не у воді, а в тому, що ти почув і встав."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "В какой праздник, по словам мудрецов, Йосеф вышел из тюрьмы в Египте?",
+   "en": "On which holiday, according to our Sages, did Yosef come out of prison in Egypt?",
+   "de": "An welchem Feiertag kam Josef nach den Worten unserer Weisen in Ägypten aus dem Gefängnis?",
+   "uk": "На яке свято, за словами мудреців, Йосеф вийшов із в’язниці в Єгипті?"
+  },
+  "o": [
+   {
+    "ru": "В Рош ґа-Шана",
+    "en": "On Rosh Hashanah",
+    "de": "An Rosch Haschana",
+    "uk": "На Рош га-Шана"
+   },
+   {
+    "ru": "В Песах",
+    "en": "On Pesach",
+    "de": "An Pessach",
+    "uk": "На Песах"
+   },
+   {
+    "ru": "В Шавуот",
+    "en": "On Shavuot",
+    "de": "An Schawuot",
+    "uk": "На Шавуот"
+   },
+   {
+    "ru": "В Суккот",
+    "en": "On Sukkot",
+    "de": "An Sukkot",
+    "uk": "На Суккот"
+   }
+  ],
+  "e": {
+   "ru": "Поэтому в главе Теґилим 81 рядом стоят шофар и Йосеф.",
+   "en": "That is why the shofar and Yosef stand side by side in chapter 81 of Tehillim.",
+   "de": "Darum stehen in Tehillim 81 der Schofar und Josef nebeneinander.",
+   "uk": "Тому в главі Тегілім 81 поруч стоять шофар і Йосеф."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Чему мидраш учится у шофара о том, как Всевышний поступает с обвинителями Израиля?",
+   "en": "What does the Midrash learn from the shofar about how the Almighty treats those who accuse Israel?",
+   "de": "Was lernt der Midrasch vom Schofar darüber, wie der Allmächtige mit den Anklägern Israels umgeht?",
+   "uk": "Чого мідраш учиться в шофара про те, як Всевишній чинить з обвинувачами Ізраїлю?"
+  },
+  "o": [
+   {
+    "ru": "Слова входят с одной стороны, а выходят с другой",
+    "en": "The words go in at one end and out at the other",
+    "de": "Die Worte gehen auf der einen Seite hinein und auf der anderen hinaus",
+    "uk": "Слова входять з одного боку, а виходять з другого"
+   },
+   {
+    "ru": "Чем громче они кричат, тем больше им верят",
+    "en": "The louder they shout, the more they are believed",
+    "de": "Je lauter sie schreien, desto mehr glaubt man ihnen",
+    "uk": "Що гучніше вони кричать, то більше їм вірять"
+   },
+   {
+    "ru": "Слова звучат долго и никогда не забываются",
+    "en": "The words sound for a long time and are never forgotten",
+    "de": "Die Worte klingen lange nach und werden nie vergessen",
+    "uk": "Слова звучать довго й ніколи не забуваються"
+   },
+   {
+    "ru": "Их слушают только один раз в пятьдесят лет",
+    "en": "They are listened to only once in fifty years",
+    "de": "Man hört sie nur einmal in fünfzig Jahren an",
+    "uk": "Їх слухають лише один раз на п’ятдесят років"
+   }
+  ],
+  "e": {
+   "ru": "Но сначала нужно обновить и улучшить свои дела: это тоже спрятано в слове «шофар».",
+   "en": "But first you must make your deeds new and better: that too is hidden in the word shofar.",
+   "de": "Aber zuerst muss man seine Taten neu und besser machen: Auch das steckt im Wort Schofar.",
+   "uk": "Але спершу треба оновити й поліпшити свої справи: це теж сховано в слові «шофар»."
+  }
+ },
+ {
+  "p": 5,
+  "q": {
+   "ru": "Какой ключ забыли дать казначею из притчи Талмуда?",
+   "en": "Which key did they forget to give the treasurer in the Talmud’s parable?",
+   "de": "Welchen Schlüssel vergaß man dem Schatzmeister im Gleichnis des Talmud zu geben?",
+   "uk": "Який ключ забули дати скарбникові з притчі Талмуду?"
+  },
+  "o": [
+   {
+    "ru": "От наружной двери",
+    "en": "The key to the outer door",
+    "de": "Den zur äußeren Tür",
+    "uk": "Від зовнішніх дверей"
+   },
+   {
+    "ru": "От внутренней двери",
+    "en": "The key to the inner door",
+    "de": "Den zur inneren Tür",
+    "uk": "Від внутрішніх дверей"
+   },
+   {
+    "ru": "От сундука с золотом",
+    "en": "The key to the chest of gold",
+    "de": "Den zur Truhe mit dem Gold",
+    "uk": "Від скрині із золотом"
+   },
+   {
+    "ru": "От городских ворот",
+    "en": "The key to the city gates",
+    "de": "Den zum Stadttor",
+    "uk": "Від міської брами"
+   }
+  ],
+  "e": {
+   "ru": "Так и мудрость без трепета перед Всевышним: сокровища рядом, а войти нельзя.",
+   "en": "So it is with wisdom without awe of the Almighty: the treasures are near, but you cannot get in.",
+   "de": "So ist Weisheit ohne Ehrfurcht vor dem Allmächtigen: Die Schätze sind nah, aber man kommt nicht hinein.",
+   "uk": "Так і мудрість без трепету перед Всевишнім: скарби поруч, а ввійти не можна."
+  }
+ }
+]

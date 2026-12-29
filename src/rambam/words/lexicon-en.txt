@@ -1139,7 +1139,7 @@
 בכאן|here
 מרדד|flattened
 נגמם|to be cut off, to be lopped off
-חמר|stringency (kal va-chomer — all the more so)
+חמר|stringency (kal va-chomer — all the more so); chomer — a measure, 30 se’ah
 פרשה|branching (bone of the sacrum)
 נקדר|to be cut out in a circle
 נפשט|to be flayed; to spread
@@ -1338,7 +1338,7 @@
 כלל|whole, general (rule); (ein… klal — not at all)
 שעה|hour; time
 קבע|to fix, to set
-פרע|to pay, to repay (a debt)
+פרע|to pay, to repay (a debt); to uncover
 הקנה|to transfer ownership
 גדול|what grows (from what was sown); growth
 בצל|onion
@@ -1492,3 +1492,227 @@
 סיג|a fence (a safeguard)
 פרישות|restraint, abstinence
 הִרְבָה|to increase, to add
+אגג|Agag, king of Amalek
+אחר|to delay
+אלקנה|Elkanah, father of Samuel
+אבשלום|Avshalom, son of David
+אנדרוגינוס|androgynus: one with male and female signs
+אוהב|one who loves
+בוש|ashamed, embarrassed
+גלח|to shave
+דלילה|Delilah, wife of Samson
+דקדוק|particular, fine detail (of the law)
+דוד|David
+הזיר|to become a nazirite
+הכביד|to become heavy, to make heavy
+התאבל|to mourn
+העריך|to make a valuation (pledge a person's value to the Temple)
+זלזל|to treat lightly
+זג|grape peel
+חרות|freedom
+חנה|Chanah, mother of Samuel
+טבע|nature
+טעון|requiring (an act)
+טמטום|tumtum: one whose gender is not discernible
+כוי|ko'i: an animal that may be a domesticated or a wild one
+כלכל|to grow, to sustain
+כפרה|atonement
+כועס|angry
+מֶחֱצָה|half
+מנה|to count
+מועט|small, few
+נבנה|to be built
+נגזז|to be sheared, cut
+נכתב|to be written
+נקר|to gouge out
+נזיח|"naziach", a mispronounced "nazir"
+נזיק|"nazik", a mispronounced "nazir"
+נזר|to take a nazirite vow
+סלסל|to cultivate, to curl (the hair)
+סתר|to demolish; to invalidate (days counted)
+עֲשָׂרָה|ten
+עזה|Azzah, a city of the Philistines
+פקח|sighted; (elsewhere) hearing, of sound mind
+פזיח|"paziach", a mispronounced "nazir"
+קָנוי|acquired
+רוה|to give one's fill to drink
+רמתי|of Ramah
+שלשים|thirty
+שמונים|eighty
+שמואל|Samuel, the prophet
+שכר|to make drunk
+שכח|to make forget
+שמשון|Samson, judge of Israel
+שלם|to be completed
+תגלחת|the shaving of a nazirite when he brings his sacrifices
+תולדת|birth, inborn nature
+לוט|Lot, nephew of Avraham
+מנוח|Manoach, father of Samson
+גלגל|Gilgal, a place in the Land of Israel
+אדם|redness, the color red
+מחלל|desecrated
+טִמֵא|to make impure
+הִזָה|to sprinkle
+גבה|eyebrow
+חלוט|the definite status of a metzora
+ספירה|counting (of days)
+נצטרע|to contract tzara'at
+מחלט|definitely declared (a metzora)
+קרוש|coagulated
+שרה|to soak
+משרה|steeping
+סחט|to squeeze
+זוג|a pair; scissors
+התגלח|to be shaved
+השיר|to make (hair) fall out
+חפף|to wash, scrub the hair
+חכך|to scratch, rub
+סרק|to comb
+האהיל|to cover, pass over (a corpse)
+ביאה|entry, coming
+חטם|nose
+השתחויה|prostration
+נתגלח|to be shaved
+לסטים|robber
+תשלום|completion
+מעזיבה|the clay covering of a roof
+הזיה|sprinkling
+העריב|to wait until sunset
+נתאחר|to be delayed
+הרוג|a slain person
+משקע|sunk
+קרקעית|floor, bottom
+טמון|hidden
+החזק|to be presumed
+הקר|to cool
+נתקשר|to be connected
+נצל|flesh of a corpse that became putrid liquid
+רקב|the decomposed mass of a corpse
+הרקיב|to decompose
+הללו|these
+גוש|a clod
+נחרש|to be plowed
+פרעות|protrusions from a fence
+גולל|the stone covering a grave
+דופק|the stone supporting the grave's cover
+החלט|to be definitely declared (a metzora)
+הסגר|quarantine (to check tzara'at)
+זיבה|a zav emission
+הבדלה|Havdalah
+נרפא|to be healed
+הלא|is it not
+עשרון|an isaron, a tenth of an ephah (measure of flour)
+מזרחי|eastern
+דרומי|southern
+גלוח|shaving
+צמח|to grow
+איזה|which
+נסתפק|to be in doubt
+משכב|lying, laid
+הסיט|to move, shift
+פָרַשׁ|to separate, withdraw
+# Appraisals 1–7 (29.12.2026)
+הפליא|to utter clearly (a vow)
+לדה|birth
+גדם|one whose arm is cut off
+מוכן|prepared
+חזק|to strengthen
+עזרא|Ezra
+נחמיה|Nechemiah
+גנז|to store away
+פדיון|redemption
+עמידה|standing
+בעלים|owner
+לוקח|purchaser
+מפלג|exceeding
+עשירות|wealth
+מטבע|coin
+פחת|to be less, to give less
+מעה|me'ah (small silver coin, a sixth of a dinar)
+עורב|raven
+חשאי|secrecy; in secret
+התפרנס|to earn one's livelihood
+הספיק|to manage in time; to suffice
+העמדה|being made to stand (for evaluation)
+מך|poor
+העשיר|to become rich
+העני|to become poor
+השג|capacity; what one can afford
+עניות|poverty
+כרח|compulsion; against one's will
+משכון|pledge, security
+צבע|to dye
+סנדל|sandal
+מפץ|mat
+מזהב|golden, gilded
+אמנות|craft
+מעצד|adze
+חַמָר|donkey driver
+ספן|sailor
+מרגלית|pearl
+תגר|merchant
+אטלס|meat market
+רבה|to include, to add
+מוריש|testator
+זריעה|sowing
+פונדיון|pundiyon (a coin, half a me'ah)
+שלחני|moneychanger
+כור|kor (a measure, 30 se'ah)
+תשברת|area
+רבוע|square
+קרוב|approximation; approximately
+גרעון|reduction
+נקע|cleft, hollow
+עמוק|deep
+נמוך|low
+שוי|value
+טרש|rocky ground
+נטוע|planted
+הוצאה|taking out
+סים|to mark (boundaries); to complete
+מצר|boundary (of a field)
+הוריש|to bequeath
+נפדה|to be redeemed
+נערך|to be evaluated
+נגאל|to be redeemed
+גואל|redeemer, one who redeems
+נחלט|to become permanently acquired
+שרוע|with a limb too long
+קלוט|with uncloven hoofs
+הערכה|evaluation
+נתקדש|to become consecrated
+החרים|to designate as a dedication offering
+מחרם|designated as a dedication offering
+נתן|to be given
+הקיש|to equate (one law with another)
+עכוב|holding back
+אָמַד|to estimate
+פרנסה|livelihood
+התיאש|to despair (of recovering a loss)
+ממשכן|given as security
+השכיר|to rent out
+פקע|to lapse
+שכירות|rental
+שבוי|captive
+רְאָיָה|proof
+עשר|to tithe
+חמישית|a fifth
+רעיה|pasturing
+חלופה|exchange
+נתפס|to be affected (by holiness, by a vow)
+פדוי|redeemed
+חקירה|investigation
+הונה|to defraud in price
+אכסרה|by rough estimation
+טלית|cloak; tallit
+נתינה|giving
+משיכה|meshichah: acquiring a thing by drawing it to oneself
+הגבה|to let a claim be collected
+קנוניא|conspiracy
+ערמה|guile
+צואה|will
+לָךְ|to You
+מקים|validated (by a court)
+לשום|to evaluate
+חמש|a fifth (chomesh)
+גָבָה|to collect (a debt)

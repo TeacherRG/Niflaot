@@ -44,8 +44,9 @@ export function sayOf(item: Item): string | undefined {
   if (AB.has(item.key)) return AB.get(item.key);
   if (LETTER_HE[item.key]) return LETTER_HE[item.key];
   if (item.key.startsWith('nk:')) return item.examples?.[0];
-  if (/[׳\-…]/.test(item.he) || /יהוה|אלהים|אלקים/.test(item.he.replace(/[֑-ׇ]/g, ''))) return undefined;
-  return item.he;
+  const text = item.say ?? item.he;
+  if (/[׳\-…]/.test(text) || /יהוה|אלהים|אלקים/.test(text.replace(/[֑-ׇ]/g, ''))) return undefined;
+  return text;
 }
 
 /** файл записей, где лежит текст элемента (у сервера — один «диктор» на файл): буквы, чтение, слова по номеру, слова Торы */

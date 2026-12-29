@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Что сделал Иов, когда за один день потерял всё, что имел?",
+   "en": "What did Job do when he lost everything he had in one day?",
+   "de": "Was tat Ijow, als er an einem einzigen Tag alles verlor?",
+   "uk": "Що зробив Іов, коли за один день утратив усе, що мав?"
+  },
+  "o": [
+   {
+    "ru": "Поклонился и благословил имя Г-спода",
+    "en": "He bowed down and blessed the name of the L-rd",
+    "de": "Er verneigte sich und segnete den Namen des Ewigen",
+    "uk": "Уклонився і благословив ім’я Г-спода"
+   },
+   {
+    "ru": "Собрал людей и пустился в погоню",
+    "en": "He gathered his men and set out in pursuit",
+    "de": "Er sammelte seine Leute und nahm die Verfolgung auf",
+    "uk": "Зібрав людей і кинувся навздогін"
+   },
+   {
+    "ru": "Прогнал гонцов и запер двери дома",
+    "en": "He drove the messengers away and locked his doors",
+    "de": "Er jagte die Boten fort und schloss die Türen ab",
+    "uk": "Прогнав гінців і замкнув двері дому"
+   },
+   {
+    "ru": "Продал поля и ушёл в чужую землю",
+    "en": "He sold his fields and went to a foreign land",
+    "de": "Er verkaufte seine Felder und zog in ein fremdes Land",
+    "uk": "Продав поля і пішов у чужу землю"
+   }
+  ],
+  "e": {
+   "ru": "«Г-сподь дал — и Г-сподь взял; да будет имя Г-сподне благословенно!»",
+   "en": "“The L-rd gave, and the L-rd has taken; may the name of the L-rd be blessed!”",
+   "de": "„Der Ewige hat gegeben, und der Ewige hat genommen; der Name des Ewigen sei gesegnet!“",
+   "uk": "«Г-сподь дав — і Г-сподь узяв; нехай буде ім’я Г-споднє благословенне!»"
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Сколько дней друзья Иова молча сидели рядом с ним на земле?",
+   "en": "For how many days did Job’s friends sit silently beside him on the ground?",
+   "de": "Wie viele Tage saßen Ijows Freunde schweigend neben ihm auf der Erde?",
+   "uk": "Скільки днів друзі Іова мовчки сиділи поруч із ним на землі?"
+  },
+  "o": [
+   {
+    "ru": "Семь",
+    "en": "Seven",
+    "de": "Sieben",
+    "uk": "Сім"
+   },
+   {
+    "ru": "Три",
+    "en": "Three",
+    "de": "Drei",
+    "uk": "Три"
+   },
+   {
+    "ru": "Двенадцать",
+    "en": "Twelve",
+    "de": "Zwölf",
+    "uk": "Дванадцять"
+   },
+   {
+    "ru": "Сорок",
+    "en": "Forty",
+    "de": "Vierzig",
+    "uk": "Сорок"
+   }
+  ],
+  "e": {
+   "ru": "Они видели, «что страдание его очень велико», и это молчание было их лучшей помощью.",
+   "en": "They saw “that his pain was very great”, and this silence was the best help they gave.",
+   "de": "Sie sahen, „dass sein Schmerz sehr groß war“. Dieses Schweigen war ihre beste Hilfe.",
+   "uk": "Вони бачили, «що страждання його дуже велике», і це мовчання було їхньою найкращою допомогою."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Как по обычаю ведут себя те, кто приходит утешать скорбящего в дни «шивы», — как друзья Иова вначале?",
+   "en": "What is the custom for those who come to comfort a mourner during shivah, as Job’s friends did at first?",
+   "de": "Was tut man nach dem Brauch, wenn man einen Trauernden in der Schiwa besucht – wie zuerst Ijows Freunde?",
+   "uk": "Як за звичаєм поводяться ті, хто приходить утішати людину в дні «шиви», — як друзі Іова спочатку?"
+  },
+  "o": [
+   {
+    "ru": "Молчат, пока он не заговорит первым",
+    "en": "They keep silent until he speaks first",
+    "de": "Man schweigt, bis er selbst zu sprechen beginnt",
+    "uk": "Мовчать, поки вона не заговорить перша"
+   },
+   {
+    "ru": "Сразу объясняют, за что пришла беда",
+    "en": "They explain at once why the trouble came",
+    "de": "Man erklärt ihm sofort, warum das Unglück kam",
+    "uk": "Одразу пояснюють, за що прийшла біда"
+   },
+   {
+    "ru": "Весь вечер рассказывают весёлые истории",
+    "en": "They tell cheerful stories all evening",
+    "de": "Man erzählt den ganzen Abend lustige Geschichten",
+    "uk": "Увесь вечір розповідають веселі історії"
+   },
+   {
+    "ru": "Остаются за дверью и передают письмо",
+    "en": "They stay outside and hand in a letter",
+    "de": "Man bleibt vor der Tür und gibt einen Brief ab",
+    "uk": "Залишаються за дверима й передають листа"
+   }
+  ],
+  "e": {
+   "ru": "Утешать — не значит объяснять; часто это значит просто быть рядом.",
+   "en": "To comfort doesn’t mean to explain. Often it means simply being there.",
+   "de": "Trösten heißt nicht erklären. Oft heißt es einfach: da sein.",
+   "uk": "Утішати — не означає пояснювати; часто це означає просто бути поруч."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Что получил Иов в конце своей истории?",
+   "en": "What did Job receive at the end of his story?",
+   "de": "Was bekam Ijow am Ende seiner Geschichte?",
+   "uk": "Що отримав Іов наприкінці своєї історії?"
+  },
+  "o": [
+   {
+    "ru": "Вдвое больше, чем имел прежде",
+    "en": "Twice as much as he had before",
+    "de": "Doppelt so viel, wie er vorher hatte",
+    "uk": "Удвічі більше, ніж мав раніше"
+   },
+   {
+    "ru": "Царский венец и дворец",
+    "en": "A king’s crown and a palace",
+    "de": "Eine Königskrone und einen Palast",
+    "uk": "Царський вінець і палац"
+   },
+   {
+    "ru": "Половину того, что потерял",
+    "en": "Half of what he had lost",
+    "de": "Die Hälfte des Verlorenen",
+    "uk": "Половину того, що втратив"
+   },
+   {
+    "ru": "Корабль с золотом из Офира",
+    "en": "A ship full of gold from Ophir",
+    "de": "Ein Schiff voll Gold aus Ofir",
+    "uk": "Корабель із золотом з Офіра"
+   }
+  ],
+  "e": {
+   "ru": "У него снова родились дети, и он прожил ещё сто сорок лет.",
+   "en": "Children were born to him again, and he lived another hundred and forty years.",
+   "de": "Er bekam wieder Kinder und lebte noch hundertvierzig Jahre.",
+   "uk": "У нього знову народилися діти, і він прожив іще сто сорок років."
+  }
+ },
+ {
+  "p": 4,
+  "h": 1,
+  "q": {
+   "ru": "Чему история Иова учит о чужой беде?",
+   "en": "What does the story of Job teach us about other people’s troubles?",
+   "de": "Was lehrt uns Ijows Geschichte über das Unglück anderer?",
+   "uk": "Чого історія Іова вчить про чужу біду?"
+  },
+  "o": [
+   {
+    "ru": "Страдание — не всегда наказание",
+    "en": "Suffering is not always a punishment",
+    "de": "Leid ist nicht immer eine Strafe",
+    "uk": "Страждання — не завжди покарання"
+   },
+   {
+    "ru": "Кто страдает, тот сам виноват",
+    "en": "Whoever suffers is to blame for it",
+    "de": "Wer leidet, ist selbst schuld",
+    "uk": "Хто страждає, той сам винен"
+   },
+   {
+    "ru": "О беде нельзя спрашивать Небеса",
+    "en": "One may not ask Heaven about trouble",
+    "de": "Man darf den Himmel nicht fragen",
+    "uk": "Про біду не можна запитувати Небеса"
+   },
+   {
+    "ru": "Беды случаются только с бедными",
+    "en": "Trouble comes only to the poor",
+    "de": "Unglück trifft nur die Armen",
+    "uk": "Біди трапляються лише з бідними"
+   }
+  ],
+  "e": {
+   "ru": "Поэтому нельзя объяснять чужую боль чужими грехами: всей картины мы не видим.",
+   "en": "So never explain another person’s pain by his sins: we don’t see the whole picture.",
+   "de": "Darum darf man fremden Schmerz nicht mit Sünden erklären: Wir sehen nie das ganze Bild.",
+   "uk": "Тому не можна пояснювати чужий біль чужими гріхами: усієї картини ми не бачимо."
+  }
+ }
+]

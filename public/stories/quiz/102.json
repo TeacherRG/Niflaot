@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Почему молодой Элиґу долго молчал, пока Иов спорил с друзьями?",
+   "en": "Why did young Elihu keep silent for so long while Job argued with his friends?",
+   "de": "Warum schwieg der junge Elihu so lange, während Ijow mit seinen Freunden stritt?",
+   "uk": "Чому юний Елігу довго мовчав, поки Іов сперечався з друзями?"
+  },
+  "o": [
+   {
+    "ru": "Он уступал слово старшим",
+    "en": "He let the older ones speak first",
+    "de": "Er ließ die Älteren zuerst reden",
+    "uk": "Він поступався словом старшим"
+   },
+   {
+    "ru": "Он не понимал их языка",
+    "en": "He didn’t understand their language",
+    "de": "Er verstand ihre Sprache nicht",
+    "uk": "Він не розумів їхньої мови"
+   },
+   {
+    "ru": "Он пришёл позже всех",
+    "en": "He came later than everyone else",
+    "de": "Er kam später als alle anderen",
+    "uk": "Він прийшов пізніше за всіх"
+   },
+   {
+    "ru": "Он дал обет молчания",
+    "en": "He had taken a vow of silence",
+    "de": "Er hatte gelobt, nichts zu sagen",
+    "uk": "Він дав обітницю мовчання"
+   }
+  ],
+  "e": {
+   "ru": "«Пусть говорит возраст», — думал он. А потом сказал: «Не многолетние только мудры».",
+   "en": "“Let age speak,” he thought. And then he said: “It is not only the old who are wise.”",
+   "de": "„Das Alter soll sprechen“, dachte er. Und dann sagte er: „Nicht nur die Alten sind weise.“",
+   "uk": "«Хай говорить вік», — думав він. А потім сказав: «Не лише старі літами мудрі»."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Чем Всевышний ответил Иову из бури?",
+   "en": "How did the Almighty answer Job out of the storm?",
+   "de": "Womit antwortete der Allmächtige Ijow aus dem Sturm?",
+   "uk": "Чим Всевишній відповів Іову з бурі?"
+  },
+  "o": [
+   {
+    "ru": "Вопросами о мире",
+    "en": "With questions about the world",
+    "de": "Mit Fragen über die Welt",
+    "uk": "Запитаннями про світ"
+   },
+   {
+    "ru": "Списком его грехов",
+    "en": "With a list of his sins",
+    "de": "Mit einer Liste seiner Sünden",
+    "uk": "Переліком його гріхів"
+   },
+   {
+    "ru": "Рассказом о Ноахе",
+    "en": "With the story of Noach",
+    "de": "Mit der Geschichte von Noach",
+    "uk": "Розповіддю про Ноаха"
+   },
+   {
+    "ru": "Молчанием и дождём",
+    "en": "With silence and rain",
+    "de": "Mit Schweigen und Regen",
+    "uk": "Мовчанням і дощем"
+   }
+  ],
+  "e": {
+   "ru": "О снеге, о диких козах, о дожде в пустыне: мир огромен, а человек видит только свой уголок.",
+   "en": "About snow, wild goats and rain in the desert: the world is immense, and man sees only his own little corner.",
+   "de": "Über Schnee, Steinböcke und Regen in der Wüste: Die Welt ist riesig, und der Mensch sieht nur seine Ecke.",
+   "uk": "Про сніг, про диких кіз, про дощ у пустелі: світ величезний, а людина бачить лише свій куточок."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Кто такой левиафан, о котором Иов слышит из бури?",
+   "en": "What is Leviathan, which Job hears about from the storm?",
+   "de": "Was ist der Liwjatan, von dem Ijow aus dem Sturm hört?",
+   "uk": "Хто такий левіатан, про якого Іов чує з бурі?"
+  },
+  "o": [
+   {
+    "ru": "Морское чудовище",
+    "en": "A sea monster",
+    "de": "Ein Meeresungeheuer",
+    "uk": "Морське чудовисько"
+   },
+   {
+    "ru": "Горный козёл",
+    "en": "A mountain goat",
+    "de": "Ein Steinbock",
+    "uk": "Гірський козел"
+   },
+   {
+    "ru": "Пустынный лев",
+    "en": "A desert lion",
+    "de": "Ein Wüstenlöwe",
+    "uk": "Пустельний лев"
+   },
+   {
+    "ru": "Хищная птица",
+    "en": "A bird of prey",
+    "de": "Ein Raubvogel",
+    "uk": "Хижий птах"
+   }
+  ],
+  "e": {
+   "ru": "Его «не поймать удою»: в мире есть силы, которые человеку не подчинить.",
+   "en": "“No one can catch it with a hook”: there are powers in the world that man can’t tame.",
+   "de": "Man „fängt ihn nicht mit der Angel“: Es gibt Kräfte in der Welt, die der Mensch nicht bezwingt.",
+   "uk": "Його «не впіймати на вудку»: у світі є сили, яких людині не підкорити."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Что получил Иов вместо объяснения, за что он страдал?",
+   "en": "What did Job get instead of an explanation of why he suffered?",
+   "de": "Was bekam Ijow statt einer Erklärung, warum er litt?",
+   "uk": "Що отримав Іов замість пояснення, за що він страждав?"
+  },
+  "o": [
+   {
+    "ru": "Встречу: «Теперь глаз мой видит Тебя»",
+    "en": "A meeting: “Now my eye sees You”",
+    "de": "Eine Begegnung: „Jetzt hat mein Auge Dich gesehen“",
+    "uk": "Зустріч: «Тепер око моє бачить Тебе»"
+   },
+   {
+    "ru": "Приказ: «Уйди из земли твоей»",
+    "en": "A command: “Leave your land”",
+    "de": "Einen Befehl: „Geh fort aus deinem Land“",
+    "uk": "Наказ: «Піди із землі своєї»"
+   },
+   {
+    "ru": "Знак: радугу над своим домом",
+    "en": "A sign: a rainbow over his house",
+    "de": "Ein Zeichen: einen Regenbogen über seinem Haus",
+    "uk": "Знак: веселку над своїм домом"
+   },
+   {
+    "ru": "Письмо: «Друзья твои правы»",
+    "en": "A letter: “Your friends are right”",
+    "de": "Einen Brief: „Deine Freunde haben recht“",
+    "uk": "Лист: «Друзі твої мають рацію»"
+   }
+  ],
+  "e": {
+   "ru": "Боль осталась объяснимой не до конца, а вот одиночество кончилось.",
+   "en": "The pain was still not fully explained, but the loneliness was over.",
+   "de": "Der Schmerz ließ sich nicht ganz erklären, aber die Einsamkeit war vorbei.",
+   "uk": "Біль лишився поясненим не до кінця, зате самотність скінчилася."
+  }
+ },
+ {
+  "p": 4,
+  "h": 1,
+  "q": {
+   "ru": "Когда Г-сподь вернул Иову то, что он потерял?",
+   "en": "When did the L-rd give back what Job had lost?",
+   "de": "Wann gab der Ewige Ijow zurück, was er verloren hatte?",
+   "uk": "Коли Г-сподь повернув Іову те, що він утратив?"
+  },
+  "o": [
+   {
+    "ru": "Когда Иов помолился за друзей",
+    "en": "When Job prayed for his friends",
+    "de": "Als Ijow für seine Freunde betete",
+    "uk": "Коли Іов помолився за друзів"
+   },
+   {
+    "ru": "Когда Иов простился с друзьями",
+    "en": "When Job said goodbye to his friends",
+    "de": "Als Ijow sich von den Freunden verabschiedete",
+    "uk": "Коли Іов попрощався з друзями"
+   },
+   {
+    "ru": "Когда Иов победил врагов",
+    "en": "When Job defeated his enemies",
+    "de": "Als Ijow seine Feinde besiegte",
+    "uk": "Коли Іов переміг ворогів"
+   },
+   {
+    "ru": "Когда Иов построил новый дом",
+    "en": "When Job built a new house",
+    "de": "Als Ijow ein neues Haus baute",
+    "uk": "Коли Іов збудував новий дім"
+   }
+  ],
+  "e": {
+   "ru": "Мудрецы говорят: кто молится за друга, а сам нуждается в том же, тому отвечают первым.",
+   "en": "Our Sages say: if you pray for a friend and need the same thing yourself, you are answered first.",
+   "de": "Unsere Weisen sagen: Wer für einen Freund betet und selbst dasselbe braucht, dem wird zuerst geantwortet.",
+   "uk": "Мудреці кажуть: хто молиться за друга, а сам потребує того самого, тому відповідають першому."
+  }
+ }
+]

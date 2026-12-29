@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Какую поговорку изгнанников отменил Всевышний через Йехезкеля?",
+   "en": "Which saying of the exiles did the Almighty put an end to through Ezekiel?",
+   "de": "Welchen Spruch der Verbannten schaffte der Allmächtige durch Jecheskel ab?",
+   "uk": "Яке прислів’я вигнанців скасував Всевишній через Єхезкеля?"
+  },
+  "o": [
+   {
+    "ru": "Отцы ели кислый виноград, а у детей оскомина",
+    "en": "The fathers ate sour grapes, and the children’s teeth are set on edge",
+    "de": "Die Väter aßen saure Trauben, und den Kindern werden die Zähne stumpf",
+    "uk": "Батьки їли кислий виноград, а в дітей оскома"
+   },
+   {
+    "ru": "Что посеешь весной у чужой реки, то соберёшь осенью",
+    "en": "What you sow in spring by a foreign river you will have to gather in fall",
+    "de": "Was du im Frühling an einem fremden Fluss säst, das musst du im Herbst ernten",
+    "uk": "Що посієш навесні біля чужої річки, те збереш восени"
+   },
+   {
+    "ru": "У чужой реки и вода горькая",
+    "en": "By a foreign river even the water is bitter",
+    "de": "An einem fremden Fluss ist sogar das Wasser bitter",
+    "uk": "Біля чужої річки й вода гірка"
+   },
+   {
+    "ru": "Много пастухов — мало молока",
+    "en": "Many shepherds, little milk",
+    "de": "Viele Hirten, wenig Milch",
+    "uk": "Багато пастухів — мало молока"
+   }
+  ],
+  "e": {
+   "ru": "Каждый отвечает за себя, а не за грехи отцов.",
+   "en": "Each person answers for himself, not for the sins of his fathers.",
+   "de": "Jeder ist für sich selbst verantwortlich, nicht für die Sünden der Väter.",
+   "uk": "Кожен відповідає за себе, а не за гріхи батьків."
+  }
+ },
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "Что будет, по словам Йехезкеля, со злодеем, который обратится от своих грехов?",
+   "en": "What does Ezekiel say will happen to a wicked man who turns back from his sins?",
+   "de": "Was geschieht nach Jecheskels Worten mit einem Bösen, der von seinen Sünden umkehrt?",
+   "uk": "Що буде, за словами Єхезкеля, з лиходієм, який відвернеться від своїх гріхів?"
+  },
+  "o": [
+   {
+    "ru": "Он будет жить, и прежнее ему не припомнят",
+    "en": "He will live, and his past will not be held against him",
+    "de": "Er wird leben, und das Frühere wird ihm nicht angerechnet",
+    "uk": "Він житиме, і колишнього йому не згадають"
+   },
+   {
+    "ru": "Он всё равно понесёт наказание за каждый грех",
+    "en": "He will still be punished for every sin",
+    "de": "Er wird trotzdem für jede Sünde bestraft",
+    "uk": "Він однаково буде покараний за кожен гріх"
+   },
+   {
+    "ru": "Его простят, только если отец был праведником",
+    "en": "He will be forgiven only if his father was righteous",
+    "de": "Ihm wird nur vergeben, wenn sein Vater ein Gerechter war",
+    "uk": "Його простять, лише якщо батько був праведником"
+   },
+   {
+    "ru": "Он должен будет навсегда покинуть свой народ",
+    "en": "He will have to leave his people forever",
+    "de": "Er muss sein Volk für immer verlassen",
+    "uk": "Він муситиме назавжди покинути свій народ"
+   }
+  ],
+  "e": {
+   "ru": "«Обратитесь и живите!»: важно не то, кем ты был, а то, куда ты идёшь.",
+   "en": "“Turn back and live!” What counts is not who you were but where you are going.",
+   "de": "„Kehrt um und lebt!“ Es zählt nicht, wer du warst, sondern wohin du gehst.",
+   "uk": "«Поверніться і живіть!»: важливо не те, ким ти був, а те, куди ти йдеш."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "За что Йехезкель упрекал «пастухов Израиля» — вождей народа?",
+   "en": "For what did Ezekiel rebuke the “shepherds of Israel,” the leaders of the people?",
+   "de": "Was warf Jecheskel den „Hirten Israels“ vor, den Anführern des Volkes?",
+   "uk": "За що Єхезкель картав «пастухів Ізраїлю» — вождів народу?"
+  },
+  "o": [
+   {
+    "ru": "Они пасли самих себя, а не стадо",
+    "en": "They tended themselves and not the flock",
+    "de": "Sie weideten sich selbst und nicht die Herde",
+    "uk": "Вони пасли самих себе, а не отару"
+   },
+   {
+    "ru": "Они увели стадо в Египет",
+    "en": "They led the flock to Egypt",
+    "de": "Sie führten die Herde nach Ägypten",
+    "uk": "Вони відвели отару до Єгипту"
+   },
+   {
+    "ru": "Они кормили овец слишком хорошо",
+    "en": "They fed the sheep too well",
+    "de": "Sie fütterten die Schafe zu gut",
+    "uk": "Вони годували овець надто добре"
+   },
+   {
+    "ru": "Они продали стадо вавилонянам за серебро",
+    "en": "They sold the flock to the Babylonians for silver",
+    "de": "Sie verkauften die Herde für Silber an die Babylonier",
+    "uk": "Вони продали отару вавилонянам за срібло"
+   }
+  ],
+  "e": {
+   "ru": "Молоко пили, шерстью одевались, а слабых не укрепляли и потерянных не искали.",
+   "en": "They drank the milk and wore the wool, but did not strengthen the weak or look for the lost.",
+   "de": "Sie tranken die Milch und trugen die Wolle, aber Schwache stärkten sie nicht, Verlorene suchten sie nicht.",
+   "uk": "Молоко пили, вовною вдягалися, а слабких не зміцнювали й загублених не шукали."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Какое сердце Всевышний обещал через Йехезкеля дать вместо каменного?",
+   "en": "What kind of heart did the Almighty promise, through Ezekiel, in place of a heart of stone?",
+   "de": "Welches Herz versprach der Allmächtige durch Jecheskel anstelle des Herzens aus Stein?",
+   "uk": "Яке серце Всевишній обіцяв через Єхезкеля дати замість кам’яного?"
+  },
+  "o": [
+   {
+    "ru": "Живое, из плоти",
+    "en": "A living one, of flesh",
+    "de": "Ein lebendiges, aus Fleisch",
+    "uk": "Живе, з плоті"
+   },
+   {
+    "ru": "Золотое",
+    "en": "One of gold",
+    "de": "Eines aus Gold",
+    "uk": "Золоте"
+   },
+   {
+    "ru": "Железное",
+    "en": "One of iron",
+    "de": "Eines aus Eisen",
+    "uk": "Залізне"
+   },
+   {
+    "ru": "Львиное",
+    "en": "A lion’s heart",
+    "de": "Das Herz eines Löwen",
+    "uk": "Лев’яче"
+   }
+  ],
+  "e": {
+   "ru": "Каменное сердце не чувствует чужой боли, а живое чувствует.",
+   "en": "A heart of stone doesn’t feel another’s pain; a living one does.",
+   "de": "Ein Herz aus Stein spürt fremden Schmerz nicht, ein lebendiges schon.",
+   "uk": "Кам’яне серце не відчуває чужого болю, а живе відчуває."
+  }
+ },
+ {
+  "p": 4,
+  "h": 1,
+  "q": {
+   "ru": "Чему учат вместе три пророчества Йехезкеля — о винограде, о пастухах и о новом сердце?",
+   "en": "What do Ezekiel’s three prophecies — of the grapes, the shepherds and the new heart — teach together?",
+   "de": "Was lehren Jecheskels drei Prophezeiungen von den Trauben, den Hirten und dem neuen Herzen zusammen?",
+   "uk": "Чого навчають разом три пророцтва Єхезкеля — про виноград, про пастухів і про нове серце?"
+  },
+  "o": [
+   {
+    "ru": "Человек в ответе за свои дела, но никогда не безнадёжен",
+    "en": "A person must answer for his deeds but is never hopeless",
+    "de": "Der Mensch ist verantwortlich, aber nie ein hoffnungsloser Fall",
+    "uk": "Людина відповідає за свої вчинки, але ніколи не безнадійна"
+   },
+   {
+    "ru": "Человек не может изменить ни себя, ни то, что ему досталось в жизни",
+    "en": "A person cannot change himself or what he has been given in life",
+    "de": "Der Mensch kann weder sich selbst ändern noch das, was er mitbekommen hat",
+    "uk": "Людина не може змінити ні себе, ні те, що їй дісталося в житті"
+   },
+   {
+    "ru": "За народ отвечают только его вожди",
+    "en": "Only the leaders answer for the people",
+    "de": "Für das Volk sind nur seine Anführer verantwortlich",
+    "uk": "За народ відповідають лише його вожді"
+   },
+   {
+    "ru": "Лучше жить одному, вдали от людей",
+    "en": "It is better to live alone, far from people",
+    "de": "Man lebt besser allein, weit weg von den Menschen",
+    "uk": "Краще жити самому, далеко від людей"
+   }
+  ],
+  "e": {
+   "ru": "Йехезкель — пророк ответственности и надежды сразу: никакой камень не окончателен.",
+   "en": "Ezekiel is the prophet of responsibility and hope at once: no stone is final.",
+   "de": "Jecheskel ist der Prophet der Verantwortung und der Hoffnung: Kein Stein bleibt für immer Stein.",
+   "uk": "Єхезкель — пророк відповідальності й надії водночас: жоден камінь не остаточний."
+  }
+ }
+]

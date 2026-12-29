@@ -1,0 +1,223 @@
+/* «Профессиональная притча» (MashalPage.tsx): один шаг на экране, телефон — первым (docs/DESIGN-CODE.md).
+   Цвет со смыслом: золото — слова маамара, тхелет — притча из работы читателя. */
+.wrap.msh{max-width:680px;padding-bottom:8px}
+.msh-head{display:grid;gap:4px;margin:10px 0 12px}
+/* «← Все игры» и путь назад к главе — одной строкой (на 360 px — двумя) */
+.msh-nav{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}
+.msh-nav .all-games{margin:4px 0}
+.msh-back{justify-self:start;display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;color:var(--tchelet);text-decoration:none}
+.msh-back:hover{text-decoration:underline}
+.msh-kicker{margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.msh-head h1{margin:0;font-family:var(--f-display);font-size:clamp(28px,7.4vw,38px);line-height:1.05}
+.msh-sub{margin:4px 0 0;font-size:15px;line-height:1.45;color:var(--ink-2)}
+.msh-sub b{color:var(--warm-text)}
+/* «Одна мысль. Две притчи. Ваше открытие.» — только на первом экране */
+.msh-slogan{margin:2px 0 0;font-family:var(--f-display);font-size:clamp(19px,5.2vw,23px);font-weight:600;line-height:1.2;color:var(--tchelet)}
+.msh-chip{display:inline-block;margin-inline-start:8px;padding:1px 9px;border-radius:99px;background:var(--ok-soft);color:var(--ok);font-size:12.5px;font-weight:700;white-space:nowrap}
+.msh-note{margin:0;font-size:13px;line-height:1.45;color:var(--muted)}
+
+/* на каждом шаге: «назад», кружки шагов, «Шаг N из 5» и профессия со «сменить» */
+.msh-top{display:grid;grid-template-columns:44px 1fr;align-items:center;margin:-8px -8px -4px}
+.msh-prev{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:var(--tchelet);font:inherit;font-size:30px;line-height:1;cursor:pointer}
+.msh-prev span{display:grid;place-items:center;width:32px;height:32px;padding-bottom:4px;border:1px solid var(--tchelet-line);border-radius:50%;background:var(--tchelet-bg)}
+[dir="rtl"] .msh-prev span{transform:scaleX(-1)}
+.msh-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px;margin:-6px 0 -8px}
+.msh-stepn{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--warm-text);white-space:nowrap}
+.msh-prochip{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:0 6px;min-height:44px;max-width:100%;padding:0;border:0;background:none;font:inherit;font-size:14.5px;color:var(--tchelet);text-align:end;cursor:pointer}
+.msh-prochip b{overflow-wrap:anywhere}
+.msh-prochip u{font-weight:700;text-underline-offset:3px}
+.msh-lbl{color:var(--muted)}
+@media (max-width:479px){.msh-lbl{display:none}}
+.msh-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0;border:0;background:none;font:inherit;font-size:14.5px;font-weight:700;color:var(--tchelet);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* шаги 1–5: кружки, пройденные — с галочкой, к ним можно вернуться */
+.msh-steps{display:flex;margin:0;padding:0;list-style:none}
+.msh-steps li{flex:1;position:relative;display:grid;place-items:center}
+.msh-steps li+li::before{content:"";position:absolute;inset-inline-start:calc(-50% + 18px);inset-inline-end:calc(50% + 18px);top:50%;height:2px;background:var(--line)}
+.msh-dot{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;font:inherit;cursor:pointer;position:relative}
+.msh-dot:disabled{cursor:default}
+.msh-dot i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--muted);font-style:normal;font-weight:700;font-size:14px;font-family:var(--f-num)}
+.msh-dot.was i{border-color:var(--gold);color:var(--warm-text);background:var(--gold-soft)}
+.msh-dot.on i{border-color:var(--night);background:var(--night);color:#fff;box-shadow:0 0 0 3px var(--gold-soft)}
+
+/* карточка шага */
+.msh-card{display:grid;gap:12px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow);min-width:0}
+.msh-card h2{margin:0;font-family:var(--f-display);font-size:26px;line-height:1.12;outline:none}
+.msh-lead{margin:0;font-size:15px;line-height:1.5;color:var(--ink-2)}
+.msh-text{margin:0;font-size:17px;line-height:1.6;overflow-wrap:break-word}
+.msh-idea{margin:0;padding-inline-start:12px;border-inline-start:3px solid var(--gold);font-family:var(--f-display);font-size:21px;font-weight:600;line-height:1.3}
+.msh-h3{margin:4px 0 -4px;font-family:var(--f-display);font-size:21px;line-height:1.15}
+/* подпись над куском текста: чьи это слова (золото — маамар, тхелет — притча читателя) */
+.msh-cap{display:block;margin:0;font-family:inherit;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.3;color:var(--muted)}
+.msh-cap.gold{color:var(--warm-text)}
+.msh-cap.blue{color:var(--tchelet)}
+.msh-part{display:grid;gap:6px}
+.msh-task{margin:0;padding:10px 12px;border-radius:12px;background:var(--gold-soft);font-size:15px;line-height:1.45;color:var(--ink)}
+
+/* первый экран: пять шагов одной строкой */
+.msh-chain{display:flex;flex-wrap:wrap;gap:6px 4px;margin:0;padding:0;list-style:none;font-size:13.5px;font-weight:700;color:var(--ink-2)}
+.msh-chain li{display:inline-flex;align-items:center;gap:5px}
+.msh-chain li+li::before{content:"→";margin-inline-end:4px;color:var(--gold);font-weight:400}
+[dir="rtl"] .msh-chain li+li::before{content:"←"}
+.msh-chain i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--gold-soft);border:1px solid var(--gold-line);color:var(--warm-text);font-style:normal;font-family:var(--f-num);font-size:12px}
+.msh-intro .msh-text{font-size:16px;line-height:1.5}
+
+/* слова маамара — золото */
+.msh-quote{display:grid;gap:8px;margin:0;padding:12px 14px;border:1px solid var(--gold-line);border-radius:12px;background:var(--gold-soft)}
+.msh-quote blockquote,.msh-why blockquote{margin:0;font-family:var(--f-he);font-size:22px;line-height:1.55;color:var(--ink);text-align:right}
+.msh-quote figcaption{display:grid;gap:4px;padding-top:8px;border-top:1px solid var(--gold-line)}
+.msh-tr{font-size:16px;line-height:1.45;font-style:italic;color:var(--ink-2)}
+.msh-where,.msh-src{margin:0;font-size:13px;line-height:1.4;color:var(--muted)}
+.msh-where .he{font-size:15px}
+a.msh-where{display:inline-flex;align-items:center;gap:4px;justify-self:start;min-height:44px;margin-block:-8px -12px;font-weight:600;color:var(--tchelet);text-decoration:underline;text-underline-offset:3px}
+.msh-src{font-weight:700;color:var(--warm-text)}
+
+/* притча читателя — тхелет */
+/* история профессии: до трёх абзацев (тексты владельца, 24.12.2026) */
+.msh-yours{display:grid;gap:10px;padding:12px 14px;border:1px solid var(--tchelet-line);border-radius:12px;background:var(--tchelet-soft)}
+
+/* действие шага: одна главная кнопка во всю ширину — на телефоне она стоит у низа экрана, пока шаг читают; остальное — ссылками */
+.msh-act{display:grid}
+.msh-act .btn{width:100%;min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font-size:16px}
+.msh-alt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px;margin-block:-8px}
+.msh-more-link{display:inline-flex;align-items:center;min-height:44px;font-size:14.5px;font-weight:700;color:var(--tchelet);text-decoration:underline;text-underline-offset:3px}
+/* «глазами другой профессии» — после вывода */
+.msh-more{display:grid;gap:10px;padding-top:14px;border-top:1px solid var(--line)}
+.msh-more .msh-h3{margin:0}
+.msh-count{white-space:nowrap;font-weight:700;color:var(--tchelet)}
+@media (max-width:640px){
+  .msh-card{overflow:clip}
+  .msh-act{position:sticky;bottom:0;z-index:4;margin:0 -16px -16px;padding:10px 16px calc(10px + var(--sab));border-top:1px solid var(--line);background:var(--surface)}
+  html.tabbed .msh-act{bottom:calc(60px + var(--sab));padding-bottom:10px}
+}
+
+/* выбор профессии */
+.msh-pick{display:grid;gap:12px}
+.msh-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.msh-tile{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:6px 8px;border:1px solid var(--tchelet-line);border-radius:12px;background:var(--tchelet-bg);color:var(--ink);font:inherit;font-size:clamp(14px,4vw,15.5px);font-weight:700;line-height:1.2;cursor:pointer;overflow-wrap:break-word;min-width:0}
+.msh-seen{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ok-soft);color:var(--ok);font-size:12px}
+.msh-tile:hover{border-color:var(--tchelet)}
+.msh-tile[aria-pressed="true"]{border-color:var(--tchelet);background:var(--tchelet-soft);box-shadow:inset 0 0 0 1px var(--tchelet)}
+.msh-other{border:1px solid var(--line);border-radius:12px}
+.msh-other summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:0 14px;font-weight:700;cursor:pointer;list-style:none}
+.msh-other summary::-webkit-details-marker{display:none}
+.msh-other[open] summary span{transform:rotate(180deg)}
+.msh-other>:not(summary){margin:0 14px 12px}
+.msh-own{display:grid;gap:8px}
+.msh-own input{min-height:48px;padding:0 12px;border:1px solid var(--ring);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px;min-width:0}
+.msh-own input[aria-invalid="true"]{border-color:var(--bad)}
+.msh-own .btn{min-height:48px}
+.msh-err{margin:0;font-size:14.5px;line-height:1.45;color:var(--bad);font-weight:600}
+.msh-wait{display:flex;align-items:center;gap:10px;margin:0;min-height:72px;font-size:15px;color:var(--ink-2)}
+.msh-spin{flex:none;width:20px;height:20px;border-radius:50%;border:3px solid var(--tchelet-line);border-top-color:var(--tchelet);animation:msh-spin 1s linear infinite}
+@keyframes msh-spin{to{transform:rotate(360deg)}}
+
+/* «Соедините пары»: все мысли главы — списком (текущая подсвечена, у неё место для образа), под ними — образы притчи читателя */
+.msh-match{display:grid;gap:14px;min-width:0}
+.msh-col{display:grid;gap:8px;align-content:start;min-width:0}
+.msh-board{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.msh-board li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);min-width:0}
+.msh-bn{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:var(--surface);font-family:var(--f-num);font-size:14px;font-weight:700;color:var(--muted)}
+.msh-bb{display:grid;gap:6px;min-width:0}
+.msh-bs{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.3;color:var(--muted)}
+.msh-bt{margin:0;font-size:16.5px;line-height:1.4;font-weight:600;overflow-wrap:break-word}
+.msh-board li.now{border-color:var(--gold);background:var(--gold-soft);box-shadow:0 0 0 2px var(--gold-soft)}
+.msh-board li.now .msh-bn{border-color:var(--night);background:var(--night);color:#fff}
+.msh-board li.now .msh-bs{color:var(--warm-text)}
+.msh-board li.next{align-items:center;padding-block:6px;border-style:dashed}
+.msh-board li.next .msh-bt{font-size:14.5px;font-weight:400;line-height:1.35;color:var(--muted);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+/* низкий экран: ждущие мысли — по строке, чтобы образы были рядом */
+@media (max-height:780px){.msh-board li.next .msh-bt{-webkit-line-clamp:1}}
+.msh-board li.done{padding-block:8px}
+.msh-board li.done .msh-bn{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.msh-board li.done .msh-bt{font-size:15.5px}
+.msh-slot{margin:0;padding:7px 10px;border-radius:10px;font-size:15.5px;line-height:1.4;overflow-wrap:break-word}
+.msh-slot small{font-size:13px;font-weight:700}
+.msh-slot.wait{border:2px dashed var(--tchelet-line);background:var(--surface);color:var(--tchelet);font-size:14px;font-weight:600}
+.msh-slot.got{border:1px solid var(--ok);background:var(--ok-soft);position:relative;z-index:2}
+.msh-slot.got small{color:var(--ok)}
+/* «Напомнить притчу маамара» — над парами: притча была на шаге 1 */
+.msh-recall{border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.msh-recall summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 12px;font-size:15px;font-weight:700;color:var(--tchelet);cursor:pointer;list-style:none}
+.msh-recall summary::-webkit-details-marker{display:none}
+.msh-recall[open] summary span{transform:rotate(180deg)}
+.msh-recall .msh-text{margin:0 12px 12px;font-size:16px;line-height:1.5}
+.msh-opts{display:grid;gap:8px}
+.msh-opt{min-height:52px;padding:10px 14px;border:1px solid var(--tchelet-line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px;line-height:1.4;text-align:start;cursor:pointer;overflow-wrap:break-word}
+.msh-opt:hover{border-color:var(--tchelet)}
+.msh-opt.tried{border-style:dashed;background:var(--line-soft);color:var(--muted)}
+.msh-opt.yes{border-color:var(--ok);background:var(--ok-soft);font-weight:600}
+.msh-opt.off{opacity:.62}
+.msh-opt[aria-disabled="true"]{cursor:default}
+.msh-hint{margin:-2px 0 0;min-height:21px;font-size:14px;line-height:1.5;color:var(--warm-text);font-weight:600}
+.msh-hint.ok{color:var(--ok)}
+/* образы притчи читателя — карточки-кнопки: тхелет */
+.msh-cards .msh-opt{border-width:2px;background:var(--tchelet-bg);font-weight:600;box-shadow:0 2px 0 var(--tchelet-line)}
+.msh-cards .msh-opt:active{transform:translateY(2px);box-shadow:none}
+.msh-cards .msh-opt.tried{background:var(--line-soft);font-weight:400;box-shadow:none}
+.msh-ok{margin:0;font-size:15px;font-weight:700;color:var(--ok)}
+.msh-why{display:grid;gap:8px;padding:12px 14px;border:1px solid var(--gold-line);border-radius:12px;background:var(--gold-soft)}
+.msh-why p{margin:0;font-size:16px;line-height:1.55}
+.msh-why .msh-cap{margin-top:4px;padding-top:8px;border-top:1px solid var(--gold-line)}
+
+.msh-credit{margin:10px 2px 0;font-size:12.5px;line-height:1.45;color:var(--muted)}
+
+/* дни игры */
+.msh-days{margin:18px 0 0;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.msh-days summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:0 16px;font-weight:700;cursor:pointer;list-style:none}
+.msh-days summary::-webkit-details-marker{display:none}
+.msh-days[open] summary span{transform:rotate(180deg)}
+.msh-days ol{margin:0;padding:0 8px 8px;list-style:none}
+.msh-days li+li{border-top:1px solid var(--line)}
+.msh-days a{display:grid;grid-template-columns:34px 1fr;align-items:center;gap:10px;min-height:52px;padding:6px 8px;border-radius:10px;color:inherit;text-decoration:none}
+.msh-days a:hover{background:var(--tchelet-soft)}
+.msh-days a[aria-current]{background:var(--gold-soft)}
+.msh-dn{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--gold);color:var(--warm-text);font-weight:700;font-size:14px}
+.msh-dt{display:grid;gap:1px;min-width:0}
+.msh-dt b{font-size:16px;line-height:1.3}
+.msh-dt small{font-size:12.5px;color:var(--muted)}
+
+/* ——— аудиоквест: «Читать | Слушать» на первом экране, плеер шага, «Прослушать» у куска текста (только голос) ——— */
+.msh-mode{display:grid;gap:8px;justify-items:start}
+.msh-mode .msh-h3{margin:0}
+.msh-about{display:flex;align-items:center;gap:10px;margin:0;font-size:14.5px;font-weight:600;color:var(--tchelet)}
+/* плеер шага: ▶ / ❚❚, что звучит сейчас, «сначала» */
+/* остаётся под верхней панелью, пока шаг листают: пауза всегда под рукой */
+.msh-voice{position:sticky;top:calc(62px + var(--sat));z-index:3;display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:10px;padding:4px 6px 4px 4px;border:1px solid var(--tchelet-line);border-radius:999px;background:var(--tchelet-soft);box-shadow:0 2px 8px rgba(20,26,51,.08)}
+.msh-vplay,.msh-vagain{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;font:inherit;line-height:1;cursor:pointer}
+.msh-vplay{background:var(--night);color:#fff;font-size:15px}
+.msh-vplay span{transform:translateX(1px)}
+.msh-voice.on .msh-vplay{background:var(--tchelet-deep);font-size:12px;letter-spacing:1px}
+.msh-voice.on .msh-vplay span{transform:none}
+.msh-vagain{background:none;color:var(--tchelet);font-size:22px}
+.msh-vnow{margin:0;font-size:14px;line-height:1.3;color:var(--ink-2);min-width:0;overflow-wrap:break-word}
+.msh-vnow small{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.msh-vnow b{color:var(--ink)}
+/* «Прослушать» у подписи куска: маленький кружок, нажимается шире (44 px) */
+.msh-cap:has(.msh-say){display:flex;align-items:center;gap:8px}
+.msh-say{position:relative;flex:none;display:inline-grid;place-items:center;width:28px;height:28px;padding:0;border:1px solid var(--tchelet-line);border-radius:50%;background:var(--surface);color:var(--tchelet);font:inherit;font-size:12px;line-height:1;letter-spacing:0;cursor:pointer}
+.msh-say::before{content:"";position:absolute;inset:-8px;border-radius:50%}
+.msh-say span{transform:translateX(1px)}
+.msh-say.on{border-color:var(--night);background:var(--night);color:#fff;font-size:12px}
+.msh-say.on span{transform:scale(.8)}
+/* вступление аудиоквеста — слова рассказчика (текст проекта), не маамара */
+.msh-introline{margin:0;padding-inline-start:12px;border-inline-start:3px solid var(--tchelet);font-family:var(--f-display);font-size:19px;font-style:italic;line-height:1.4;color:var(--ink)}
+/* кусок текста, который голос читает сейчас */
+.msh-on{outline:2px solid var(--tchelet);outline-offset:4px;border-radius:8px}
+.msh-opt.msh-on{outline-offset:1px;border-radius:12px}
+@media (prefers-reduced-motion:no-preference){.msh-on{transition:outline-color .2s}}
+
+@media (min-width:700px){
+  .msh-card{padding:22px 24px;gap:14px}
+  .msh-tiles{grid-template-columns:repeat(3,1fr)}
+  /* компьютер: мысли слева, образы справа — рядом, без прокрутки */
+  .msh-match:not(.all){grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}
+  .msh-match:not(.all) .msh-cards{position:sticky;top:84px}
+  .msh-match.all .msh-board{grid-template-columns:1fr 1fr}
+  .msh-act{justify-items:center}
+  .msh-act .btn{width:auto;min-width:280px}
+  .msh-own{grid-template-columns:1fr auto}
+}
+@media (prefers-reduced-motion:reduce){.msh-spin{animation:none;border-top-color:var(--tchelet-line)}}
+@media print{.msh-top,.msh-bar,.msh-act,.msh-alt,.msh-days,.msh-link,.msh-more,.msh-back,.msh-chain,.msh-voice,.msh-say,.msh-mode{display:none!important}.msh-on{outline:0}}
+

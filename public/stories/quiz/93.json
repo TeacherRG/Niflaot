@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Кем был Асаф, чьей песней открывается третья книга Теґилим?",
+   "en": "Who was Asaph, whose song opens the third book of Tehillim?",
+   "de": "Wer war Assaf, mit dessen Lied das dritte Buch der Tehillim beginnt?",
+   "uk": "Ким був Асаф, чия пісня відкриває третю книгу Тегілім?"
+  },
+  "o": [
+   {
+    "ru": "Начальником певцов при Давиде",
+    "en": "The leader of the singers under David",
+    "de": "Der Leiter der Sänger unter David",
+    "uk": "Начальником співців за часів Давида"
+   },
+   {
+    "ru": "Военачальником царя Шауля",
+    "en": "The commander of King Saul’s army",
+    "de": "Der Heerführer von König Schaul",
+    "uk": "Воєначальником царя Шауля"
+   },
+   {
+    "ru": "Пророком, который помазал Давида",
+    "en": "The prophet who anointed David",
+    "de": "Der Prophet, der David salbte",
+    "uk": "Пророком, який помазав Давида"
+   },
+   {
+    "ru": "Коэном, который служил в Шило",
+    "en": "A Kohen who served in Shiloh",
+    "de": "Ein Kohen, der in Schilo diente",
+    "uk": "Коеном, який служив у Шило"
+   }
+  ],
+  "e": {
+   "ru": "Асаф был левитом и честно спрашивал о том, о чём другие боялись говорить вслух.",
+   "en": "Asaph was a Levite, and he asked honestly what others were afraid to say out loud.",
+   "de": "Assaf war ein Lewit und fragte ehrlich, was sich andere nicht laut zu fragen trauten.",
+   "uk": "Асаф був левітом і чесно запитував про те, про що інші боялися говорити вголос."
+  }
+ },
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "Когда Асаф перестал завидовать благополучию злодеев?",
+   "en": "When did Asaph stop envying the wicked for their good life?",
+   "de": "Wann hörte Assaf auf, die Bösen um ihr gutes Leben zu beneiden?",
+   "uk": "Коли Асаф перестав заздрити добробуту лиходіїв?"
+  },
+  "o": [
+   {
+    "ru": "Когда вошёл в святилище и понял их конец",
+    "en": "When he came into the holy place and understood their end",
+    "de": "Als er ins Heiligtum kam und ihr Ende verstand",
+    "uk": "Коли ввійшов у святилище і зрозумів їхній кінець"
+   },
+   {
+    "ru": "Когда разбогател сам и построил себе дом",
+    "en": "When he grew rich himself and built his own house",
+    "de": "Als er selbst reich wurde und sich ein Haus baute",
+    "uk": "Коли сам розбагатів і збудував собі дім"
+   },
+   {
+    "ru": "Когда злодеи пришли просить у него прощения",
+    "en": "When the wicked came to him to ask for forgiveness",
+    "de": "Als die Bösen zu ihm kamen und um Verzeihung baten",
+    "uk": "Коли лиходії прийшли просити в нього пробачення"
+   },
+   {
+    "ru": "Когда узнал, что злодеи завидуют ему",
+    "en": "When he found out that the wicked were envious of him",
+    "de": "Als er hörte, dass die Bösen auf ihn neidisch waren",
+    "uk": "Коли дізнався, що лиходії заздрять йому"
+   }
+  ],
+  "e": {
+   "ru": "Он увидел всю картину, а не кусок, и сказал: «Близость к Б-гу для меня благо».",
+   "en": "He saw the whole picture, not just a piece of it, and said: “Being close to G-d is what is good for me.”",
+   "de": "Er sah das ganze Bild statt nur ein Stück und sagte: „Mir aber ist die Nähe G-ttes gut.“",
+   "uk": "Він побачив усю картину, а не шматочок, і сказав: «Близькість до Б-га для мене благо»."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Зачем, по словам семьдесят восьмой главы Теґилим, рассказывать детям о чудесах Г-спода?",
+   "en": "Why, according to chapter seventy-eight of Tehillim, do we tell children about the L-rd’s wonders?",
+   "de": "Warum erzählen wir den Kindern laut Kapitel 78 der Tehillim von den Wundern des Ewigen?",
+   "uk": "Навіщо, за словами сімдесят восьмої глави Тегілім, розповідати дітям про чудеса Г-спода?"
+  },
+  "o": [
+   {
+    "ru": "Чтобы они рассказали своим детям",
+    "en": "So that they will tell their own children",
+    "de": "Damit sie es ihren Kindern erzählen",
+    "uk": "Щоб вони розповіли своїм дітям"
+   },
+   {
+    "ru": "Чтобы они поскорее уснули вечером",
+    "en": "So that they will fall asleep sooner",
+    "de": "Damit sie abends schneller einschlafen",
+    "uk": "Щоб вони швидше заснули ввечері"
+   },
+   {
+    "ru": "Чтобы они не задавали вопросов",
+    "en": "So that they will stop asking questions",
+    "de": "Damit sie keine Fragen mehr stellen",
+    "uk": "Щоб вони не ставили запитань"
+   },
+   {
+    "ru": "Чтобы они хвалились перед соседями",
+    "en": "So that they can boast to their neighbors",
+    "de": "Damit sie vor den Nachbarn prahlen können",
+    "uk": "Щоб вони хвалилися перед сусідами"
+   }
+  ],
+  "e": {
+   "ru": "Отцы — нам, мы — детям, дети — своим детям: этой цепочкой держится народ, как на седере в Песах.",
+   "en": "Fathers told us, we tell our children, and they tell theirs. This chain holds our people together, as at the Pesach Seder.",
+   "de": "Die Väter erzählten es uns, wir den Kindern, sie ihren Kindern: Diese Kette hält unser Volk zusammen, wie am Seder.",
+   "uk": "Батьки — нам, ми — дітям, діти — своїм дітям: цим ланцюжком тримається народ, як на седері в Песах."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Какая птица в восемьдесят четвёртой главе Теґилим свила гнездо у жертвенников Г-спода?",
+   "en": "Which bird in chapter eighty-four of Tehillim has a nest by the L-rd’s altars?",
+   "de": "Welcher Vogel hat in Kapitel 84 der Tehillim sein Nest bei den Altären des Ewigen?",
+   "uk": "Яка пташка у вісімдесят четвертій главі Тегілім звила гніздо біля жертовників Г-спода?"
+  },
+  "o": [
+   {
+    "ru": "Ласточка",
+    "en": "A swallow",
+    "de": "Die Schwalbe",
+    "uk": "Ластівка"
+   },
+   {
+    "ru": "Орёл",
+    "en": "An eagle",
+    "de": "Der Adler",
+    "uk": "Орел"
+   },
+   {
+    "ru": "Ворон",
+    "en": "A raven",
+    "de": "Der Rabe",
+    "uk": "Ворон"
+   },
+   {
+    "ru": "Аист",
+    "en": "A stork",
+    "de": "Der Storch",
+    "uk": "Лелека"
+   }
+  ],
+  "e": {
+   "ru": "Ласточка у жертвенника — образ того, как душа тоскует по дому Г-спода.",
+   "en": "The swallow by the altar is a picture of how the soul longs for the house of the L-rd.",
+   "de": "Die Schwalbe beim Altar zeigt, wie sehr sich die Seele nach dem Haus des Ewigen sehnt.",
+   "uk": "Ластівка біля жертовника — образ того, як душа тужить за домом Г-спода."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Чем, по словам восемьдесят девятой главы Теґилим, строится мир?",
+   "en": "With what is the world built, according to chapter eighty-nine of Tehillim?",
+   "de": "Woraus wird die Welt laut Kapitel 89 der Tehillim gebaut?",
+   "uk": "Чим, за словами вісімдесят дев’ятої глави Тегілім, будується світ?"
+  },
+  "o": [
+   {
+    "ru": "Милостью",
+    "en": "Kindness",
+    "de": "Aus Güte",
+    "uk": "Милістю"
+   },
+   {
+    "ru": "Силой",
+    "en": "Strength",
+    "de": "Aus Kraft",
+    "uk": "Силою"
+   },
+   {
+    "ru": "Богатством",
+    "en": "Riches",
+    "de": "Aus Reichtum",
+    "uk": "Багатством"
+   },
+   {
+    "ru": "Хитростью",
+    "en": "Cunning",
+    "de": "Aus Schlauheit",
+    "uk": "Хитрістю"
+   }
+  ],
+  "e": {
+   "ru": "«Олам хесед ибане» — мир строится добром, которое делают без обязанности.",
+   "en": "“Olam chesed yibaneh”: the world is built with the good that people do when they don’t have to.",
+   "de": "„Olam Chessed jibane“: Die Welt wird aus dem Guten gebaut, das Menschen tun, ohne dass sie müssen.",
+   "uk": "«Олам хесед їбане» — світ будується добром, яке роблять, хоч і не зобов’язані."
+  }
+ }
+]

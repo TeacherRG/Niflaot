@@ -1,0 +1,68 @@
+# «Тания — урок в день» и «Мишне Тора — глава в день»: слайды каждого дня одним PDF (scripts/slides-pdf.py) → Cloudflare R2,
+# <папка слайдов>/slides.pdf — кнопка «PDF» под слайдами (#/tanya, #/rambam). При пуше в main — уроки, чьи слайды изменились; изменился сам скрипт или этот файл —
+# все уроки; вручную — все. Те же secrets, что у rambam-slides.yml.
+name: Tanya and Rambam slides PDF → R2
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'rambam-slides/**'
+      - 'public/tanya/slides/**'
+      - 'public/rambam/slides/**'
+      - 'scripts/slides-pdf.py'
+      - '.github/workflows/tanya-slides-pdf.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tanya-slides-pdf
+  cancel-in-progress: false
+
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Build
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          pip install --quiet --break-system-packages pillow
+          names=""
+          if [ "$EVENT" = push ] && git cat-file -e "$BEFORE" 2>/dev/null \
+            && git diff --quiet "$BEFORE" HEAD -- scripts/slides-pdf.py .github/workflows/tanya-slides-pdf.yml; then
+            names=$(git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- rambam-slides public/tanya/slides public/rambam/slides \
+              | sed -E 's#^rambam-slides/([^/]+)/.*#\1#; s#^public/tanya/slides/([^/]+)/.*#tanya-\1#; s#^public/rambam/slides/([^/]+)/.*#\1#' | sort -u)
+            [ -n "$names" ] || { echo "nothing to build"; exit 0; }
+          fi
+          python3 scripts/slides-pdf.py pdf $names
+      - name: Upload to R2
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.R2_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          ls pdf/*.pdf >/dev/null 2>&1 || { echo "nothing to upload"; exit 0; }
+          npm i --no-save wrangler@4 >/dev/null
+          put() {
+            f=$1
+            name=$(basename "$f" .pdf)
+            for try in 1 2 3; do
+              npx wrangler r2 object put "niflaot-rambam/$name/slides.pdf" --file "$f" --content-type application/pdf \
+                --content-disposition "attachment; filename=\"niflaot-$name.pdf\"" \
+                --cache-control "public, max-age=3600" --remote >/dev/null && return 0
+              sleep 5
+            done
+            echo "::error::$name was not uploaded"
+            return 1
+          }
+          export -f put
+          ls pdf/*.pdf | xargs -P 6 -I{} bash -c 'put "$1"' _ {}

@@ -14,6 +14,7 @@ import { PrintMasthead } from './PrintBrand';
 import { quoteView, sectionQuotes } from '../core/quotes';
 import { letterName } from '../core/letterNames';
 import { displayNames } from '../core/names';
+import { cardHe, withVerses } from '../core/cardNikud';
 
 const TABLE = Object.entries(VALUES).filter(([c]) => !'ךםןףץ'.includes(c));
 const OPTS_KEY = 'niflaot:print-options';
@@ -165,13 +166,13 @@ export function PrintLesson({ lesson }: { lesson: Lesson }) {
             <section key={ri} className="p-riddle">
               <div className="p-eyebrow">{t('riddle.of', { n: ri + 1, total: lesson.riddles.length })}</div>
               <h2>{rt.title}</h2>
-              <Html as="div" className="p-cond" html={stripFootnotes(rt.cond)} />
+              <Html as="div" className="p-cond" html={stripFootnotes(withVerses(lesson.slug, rt.cond))} />
 
               {r.words.length > 0 && (
               <div className="p-words">
                 {r.words.map((w) => (
                   <div key={w} className="p-word">
-                    <div className="p-w he">{w}</div>
+                    <div className="p-w he">{cardHe(lesson.slug, w)}</div>
                     <div className="p-t">{text.glossary[w]}</div>
                     <div className="p-tiles" dir="rtl">
                       {letters(w).map((c, k) => (

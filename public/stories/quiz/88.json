@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Что, по словам пророка Михи, человек должен любить?",
+   "en": "What should a person love, according to the prophet Micah?",
+   "de": "Was soll der Mensch lieben, wie der Prophet Micha sagt?",
+   "uk": "Що, за словами пророка Міхи, людина має любити?"
+  },
+  "o": [
+   {
+    "ru": "Милосердие",
+    "en": "Kindness",
+    "de": "Güte",
+    "uk": "Милосердя"
+   },
+   {
+    "ru": "Богатство",
+    "en": "Wealth",
+    "de": "Reichtum",
+    "uk": "Багатство"
+   },
+   {
+    "ru": "Победу",
+    "en": "Victory",
+    "de": "Den Sieg",
+    "uk": "Перемогу"
+   },
+   {
+    "ru": "Славу",
+    "en": "Fame",
+    "de": "Ruhm",
+    "uk": "Славу"
+   }
+  ],
+  "e": {
+   "ru": "Три требования Михи: вершить правосудие, любить милосердие и скромно ходить перед Б-гом.",
+   "en": "Micah names three things: do justice, love kindness and walk humbly with G-d.",
+   "de": "Micha nennt drei Dinge: Recht tun, Güte lieben und bescheiden mit G-tt gehen.",
+   "uk": "Три вимоги Міхи: чинити правосуддя, любити милосердя і скромно ходити перед Б-гом."
+  }
+ },
+ {
+  "p": 1,
+  "q": {
+   "ru": "Куда Всевышний бросит грехи народа, по словам пророка Михи?",
+   "en": "Where will the Almighty throw the people’s sins, according to the prophet Micah?",
+   "de": "Wohin wirft der Allmächtige die Sünden des Volkes, wie der Prophet Micha sagt?",
+   "uk": "Куди Всевишній кине гріхи народу, за словами пророка Міхи?"
+  },
+  "o": [
+   {
+    "ru": "В глубины моря",
+    "en": "Into the depths of the sea",
+    "de": "In die Tiefen des Meeres",
+    "uk": "У глибини моря"
+   },
+   {
+    "ru": "В жаркую печь",
+    "en": "Into a hot furnace",
+    "de": "In einen heißen Ofen",
+    "uk": "У розпечену піч"
+   },
+   {
+    "ru": "За высокие горы",
+    "en": "Beyond the high mountains",
+    "de": "Hinter die hohen Berge",
+    "uk": "За високі гори"
+   },
+   {
+    "ru": "На дно колодца",
+    "en": "To the bottom of a very deep well",
+    "de": "Auf den Grund eines Brunnens",
+    "uk": "На дно колодязя"
+   }
+  ],
+  "e": {
+   "ru": "Эти стихи говорят у воды в Рош ґа-Шана, в «ташлих».",
+   "en": "These verses are said beside the water on Rosh Hashanah, at Tashlich.",
+   "de": "Diese Verse sagt man an Rosch Haschana am Wasser, beim „Taschlich“.",
+   "uk": "Ці вірші промовляють біля води в Рош га-Шана, у «ташліх»."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "О падении какого города говорит пророк Нахум?",
+   "en": "Which city’s fall does the prophet Nahum speak about?",
+   "de": "Vom Fall welcher Stadt spricht der Prophet Nachum?",
+   "uk": "Про падіння якого міста говорить пророк Нахум?"
+  },
+  "o": [
+   {
+    "ru": "Ниневии",
+    "en": "Nineveh",
+    "de": "Ninive",
+    "uk": "Ніневії"
+   },
+   {
+    "ru": "Дамаска",
+    "en": "Damascus",
+    "de": "Damaskus",
+    "uk": "Дамаска"
+   },
+   {
+    "ru": "Шомрона",
+    "en": "Samaria",
+    "de": "Schomron",
+    "uk": "Шомрона"
+   },
+   {
+    "ru": "Йерихо",
+    "en": "Jericho",
+    "de": "Jericho",
+    "uk": "Єріхо"
+   }
+  ],
+  "e": {
+   "ru": "Это была столица Ассирии, которая жестоко мучила другие народы.",
+   "en": "It was the capital of Assyria, which cruelly tormented other nations.",
+   "de": "Es war die Hauptstadt von Aschur, das andere Völker grausam quälte.",
+   "uk": "Це була столиця Ассирії, яка жорстоко мучила інші народи."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "О чём пророк Хавакук спросил Небеса?",
+   "en": "What did the prophet Habakkuk ask Heaven?",
+   "de": "Was fragte der Prophet Chawakuk den Himmel?",
+   "uk": "Про що пророк Хавакук спитав Небеса?"
+  },
+  "o": [
+   {
+    "ru": "Почему злодей одолевает праведного",
+    "en": "Why the wicked man overpowers the righteous",
+    "de": "Warum der Böse den Gerechten besiegt",
+    "uk": "Чому лиходій долає праведного"
+   },
+   {
+    "ru": "Когда закончится засуха в Йеґуде",
+    "en": "When the drought in Judah will end",
+    "de": "Wann die Dürre in Jehuda endet",
+    "uk": "Коли закінчиться посуха в Єгуді"
+   },
+   {
+    "ru": "Кто станет следующим царём Израиля",
+    "en": "Who will be the next king of Israel",
+    "de": "Wer der nächste König Israels wird",
+    "uk": "Хто стане наступним царем Ізраїлю"
+   },
+   {
+    "ru": "Как найти дорогу домой из Вавилона",
+    "en": "How to find the way home from Babylon",
+    "de": "Wie man den Weg von Babylonien nach Hause findet",
+    "uk": "Як знайти дорогу додому з Вавилона"
+   }
+  ],
+  "e": {
+   "ru": "Он ждал ответа и услышал: «Праведник верой своей жить будет».",
+   "en": "He waited for the answer and heard: “The righteous man will live by his faith.”",
+   "de": "Er wartete auf die Antwort und hörte: „Der Gerechte wird durch seinen Glauben leben.“",
+   "uk": "Він чекав на відповідь і почув: «Праведник вірою своєю житиме»."
+  }
+ },
+ {
+  "p": 4,
+  "h": 1,
+  "q": {
+   "ru": "Для чего Всевышний даст народам чистый язык, как обещал пророк Цфанья?",
+   "en": "Why will the Almighty give the nations a pure language, as the prophet Zephaniah promised?",
+   "de": "Wozu gibt der Allmächtige den Völkern eine reine Sprache, wie der Prophet Zefanja versprach?",
+   "uk": "Для чого Всевишній дасть народам чисту мову, як обіцяв пророк Цфанья?"
+  },
+  "o": [
+   {
+    "ru": "Чтобы все вместе служили Ему",
+    "en": "So that they will all serve Him together",
+    "de": "Damit alle Ihm gemeinsam dienen",
+    "uk": "Щоб усі разом служили Йому"
+   },
+   {
+    "ru": "Чтобы они легче торговали",
+    "en": "So that they can trade more easily",
+    "de": "Damit sie leichter handeln können",
+    "uk": "Щоб їм було легше торгувати"
+   },
+   {
+    "ru": "Чтобы они построили одну башню",
+    "en": "So that they will build one tower",
+    "de": "Damit sie einen Turm bauen",
+    "uk": "Щоб вони збудували одну вежу"
+   },
+   {
+    "ru": "Чтобы они забыли свои имена",
+    "en": "So that they will forget their names",
+    "de": "Damit sie ihre Namen vergessen",
+    "uk": "Щоб вони забули свої імена"
+   }
+  ],
+  "e": {
+   "ru": "Цфанья видел день, когда все народы будут призывать имя Г-спода «единодушно».",
+   "en": "Zephaniah saw a day when all nations will call upon the name of the L-rd “side by side.”",
+   "de": "Zefanja sah einen Tag, an dem alle Völker gemeinsam den Namen des Ewigen anrufen.",
+   "uk": "Цфанья бачив день, коли всі народи кликатимуть ім’я Г-спода «одностайно»."
+  }
+ }
+]

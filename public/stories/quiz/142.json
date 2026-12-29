@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Какими двумя стенами Всевышний, по словам Талмуда, окружил язык?",
+   "en": "According to the Talmud, with what two walls did the Almighty surround the tongue?",
+   "de": "Mit welchen zwei Mauern hat der Allmächtige laut Talmud die Zunge umgeben?",
+   "uk": "Якими двома мурами Всевишній, за словами Талмуду, оточив язик?"
+  },
+  "o": [
+   {
+    "ru": "Зубами и губами",
+    "en": "Teeth and lips",
+    "de": "Mit Zähnen und Lippen",
+    "uk": "Зубами й губами"
+   },
+   {
+    "ru": "Щеками и подбородком",
+    "en": "Cheeks and chin",
+    "de": "Mit Wangen und Kinn",
+    "uk": "Щоками й підборіддям"
+   },
+   {
+    "ru": "Рёбрами и ладонями",
+    "en": "Ribs and palms",
+    "de": "Mit Rippen und Handflächen",
+    "uk": "Ребрами й долонями"
+   },
+   {
+    "ru": "Ушами и веками",
+    "en": "Ears and eyelids",
+    "de": "Mit Ohren und Augenlidern",
+    "uk": "Вухами й повіками"
+   }
+  ],
+  "e": {
+   "ru": "Одна стена из кости, другая из плоти. Так язык учат: не спеши вырываться наружу.",
+   "en": "One wall is of bone and the other of flesh. That is how much guarding a small tongue needs.",
+   "de": "Die eine Mauer ist aus Knochen, die andere aus Fleisch. So viel Schutz braucht eine kleine Zunge.",
+   "uk": "Один мур із кістки, другий із плоті. Так язик учать: не поспішай вириватися назовні."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Что имел в виду Давид, по словам Радака, когда просил, чтобы его молитва о больных недругах вернулась к нему?",
+   "en": "According to Radak, what did David mean when he asked that his prayer for his sick enemies come back to him?",
+   "de": "Was meinte David laut Radak, als er bat, sein Gebet für seine kranken Feinde solle zu ihm zurückkommen?",
+   "uk": "Що мав на увазі Давид, за словами Радака, коли просив, щоб його молитва за хворих недругів повернулася до нього?"
+  },
+  "o": [
+   {
+    "ru": "Пусть и у меня будет то, чего я просил для них",
+    "en": "Let me too receive what I asked for them",
+    "de": "Auch ich soll bekommen, was ich für sie erbeten habe",
+    "uk": "Хай і в мене буде те, чого я просив для них"
+   },
+   {
+    "ru": "Пусть они теперь помолятся за меня",
+    "en": "Let them now pray for me in return",
+    "de": "Jetzt sollen sie einmal für mich beten",
+    "uk": "Хай вони тепер помоляться за мене"
+   },
+   {
+    "ru": "Пусть никто не узнает, что я за них молился",
+    "en": "Let no one find out that I prayed for them",
+    "de": "Niemand soll erfahren, dass ich für sie gebetet habe",
+    "uk": "Хай ніхто не дізнається, що я за них молився"
+   },
+   {
+    "ru": "Пусть моя прежняя молитва о них не исполнится",
+    "en": "Let my earlier prayer for them not be fulfilled",
+    "de": "Mein früheres Gebet für sie soll sich nicht erfüllen",
+    "uk": "Хай моя колишня молитва за них не справдиться"
+   }
+  ],
+  "e": {
+   "ru": "Так может сказать только тот, кто молился искренне и желал больным добра.",
+   "en": "Only someone who prayed sincerely and wished the sick well could say that.",
+   "de": "Das kann nur einer sagen, der ehrlich gebetet und den Kranken Gutes gewünscht hat.",
+   "uk": "Так може сказати лише той, хто молився щиро й бажав хворим добра."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Что Давид унёс ночью от изголовья спящего царя Шауля?",
+   "en": "What did David take away at night from beside the head of the sleeping King Saul?",
+   "de": "Was nahm David nachts neben dem Kopf des schlafenden Königs Schaul weg?",
+   "uk": "Що Давид забрав уночі від узголів’я сплячого царя Шауля?"
+  },
+  "o": [
+   {
+    "ru": "Копьё и кувшин с водой",
+    "en": "A spear and a jug of water",
+    "de": "Einen Speer und einen Wasserkrug",
+    "uk": "Спис і глечик із водою"
+   },
+   {
+    "ru": "Меч и медный щит",
+    "en": "A sword and a copper shield",
+    "de": "Ein Schwert und einen Kupferschild",
+    "uk": "Меч і мідний щит"
+   },
+   {
+    "ru": "Корону и царский плащ",
+    "en": "A crown and a royal cloak",
+    "de": "Eine Krone und einen Königsmantel",
+    "uk": "Корону й царський плащ"
+   },
+   {
+    "ru": "Лук и колчан со стрелами",
+    "en": "A bow and a quiver of arrows",
+    "de": "Einen Bogen und einen Köcher mit Pfeilen",
+    "uk": "Лук і сагайдак зі стрілами"
+   }
+  ],
+  "e": {
+   "ru": "Он показал: я был рядом и не причинил царю зла. Авнеру, начальнику войска, нечего было ответить.",
+   "en": "It showed: I was right there and did the king no harm. Abner, the commander, had nothing to answer.",
+   "de": "Damit zeigte er: Ich war ganz nah und tat dem König nichts. Awner, der Feldherr, wusste keine Antwort.",
+   "uk": "Він показав: я був поруч і не заподіяв цареві зла. Авнерові, начальникові війська, нічого було відповісти."
+  }
+ },
+ {
+  "p": 5,
+  "q": {
+   "ru": "Как, по словам мидраша, вельможи объяснили царю Дарьявешу, что львы не тронули Даниэля?",
+   "en": "According to the Midrash, how did the great men explain to King Darius why the lions had not touched Daniel?",
+   "de": "Wie erklärten die Beamten laut Midrasch dem König Darjawesch, dass die Löwen Daniel nichts getan hatten?",
+   "uk": "Як, за словами мідраша, вельможі пояснили цареві Дар’явешу, що леви не зачепили Даніеля?"
+  },
+  "o": [
+   {
+    "ru": "Львы были сыты",
+    "en": "The lions weren’t hungry",
+    "de": "Die Löwen waren satt",
+    "uk": "Леви були ситі"
+   },
+   {
+    "ru": "Львы были слишком стары",
+    "en": "The lions were too old",
+    "de": "Die Löwen waren zu alt",
+    "uk": "Леви були надто старі"
+   },
+   {
+    "ru": "Даниэль спрятался за камнем",
+    "en": "Daniel hid behind a stone",
+    "de": "Daniel versteckte sich hinter einem Stein",
+    "uk": "Даніель сховався за каменем"
+   },
+   {
+    "ru": "Львы всю ночь проспали",
+    "en": "The lions slept all night",
+    "de": "Die Löwen schliefen die ganze Nacht",
+    "uk": "Леви всю ніч проспали"
+   }
+  ],
+  "e": {
+   "ru": "«Тогда переночуйте там сами!» — ответил царь. Львы оказались голодными.",
+   "en": "“Then spend the night there yourselves!” answered the king. The lions turned out to be hungry.",
+   "de": "„Dann übernachtet selbst dort!“, antwortete der König. Die Löwen waren doch hungrig.",
+   "uk": "«Тоді переночуйте там самі!» — відповів цар. Леви виявилися голодними."
+  }
+ },
+ {
+  "p": 6,
+  "h": 1,
+  "q": {
+   "ru": "Почему, по объяснению Радака, губы человека похожи на дверь?",
+   "en": "According to Radak, why are a person’s lips like a door?",
+   "de": "Warum sind die Lippen eines Menschen laut Radak wie eine Tür?",
+   "uk": "Чому, за поясненням Радака, губи людини схожі на двері?"
+  },
+  "o": [
+   {
+    "ru": "Их открывают и закрывают, когда нужно",
+    "en": "They are opened and closed when needed",
+    "de": "Man öffnet und schließt sie, wenn es nötig ist",
+    "uk": "Їх відчиняють і зачиняють, коли треба"
+   },
+   {
+    "ru": "Их лучше всегда держать закрытыми",
+    "en": "It is best to keep them closed at all times",
+    "de": "Man hält sie am besten immer geschlossen",
+    "uk": "Їх краще завжди тримати зачиненими"
+   },
+   {
+    "ru": "Они должны быть твёрдыми, как дерево",
+    "en": "They should be as hard as wood",
+    "de": "Sie sollen so hart sein wie Holz",
+    "uk": "Вони мають бути тверді, як дерево"
+   },
+   {
+    "ru": "За ними человек прячет свои тайны",
+    "en": "A person hides his secrets behind them",
+    "de": "Dahinter versteckt der Mensch seine Geheimnisse",
+    "uk": "За ними людина ховає свої таємниці"
+   }
+  ],
+  "e": {
+   "ru": "Давид просит: «Охраняй дверь моих губ». Доброму слову дверь открывают, злому — нет.",
+   "en": "David asks: “Watch over the door of my lips.” The door opens for a good word and stays shut for a bad one.",
+   "de": "David bittet: „Behüte die Tür meiner Lippen.“ Für ein gutes Wort geht sie auf, für ein böses bleibt sie zu.",
+   "uk": "Давид просить: «Охороняй двері моїх губ». Доброму слову двері відчиняють, злому — ні."
+  }
+ }
+]

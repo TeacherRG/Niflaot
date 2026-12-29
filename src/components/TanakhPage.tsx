@@ -2,7 +2,9 @@ import type { MessageKey } from '../i18n/locales/ru';
 import { ListenBar } from './ListenBar';
 import { AddCourse } from './AddCourse';
 import { readKey, tanakhLang, tanakhNarration, tanakhSlug } from '../core/tanakhNarration';
-import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useRef, useState, useMemo } from 'react';
+import { ChainInvite } from './ChainInvite';
+import { storyOfVerses, useStories } from '../core/stories';
 import { Icon, useDismiss } from './ui';
 import { useI18n, uiLang } from '../i18n';
 import { useMode } from '../core/mode';
@@ -643,6 +645,8 @@ export function TanakhPage({ section, date }: { section: Section; date?: string 
   const prev = cycle[index - 1];
   const next = cycle[index + 1];
   const sec = content?.[section];
+  const stories = useStories(locale);
+  const story = useMemo(() => (stories && sec ? storyOfVerses(stories, sec.verses) : undefined), [stories, sec]);
   // из «Моих закладок»: к стиху, когда текст дня загрузился
   useEffect(() => {
     if (!sec) return;
@@ -777,6 +781,17 @@ export function TanakhPage({ section, date }: { section: Section; date?: string 
             </>
           )}
 
+          {/* тот же отрывок простыми словами — «Рассказы Танаха» */}
+          {story && mode !== 'grammar' && (
+            <a className="tk-story no-print" href={`#/stories/${story.n}`}>
+              <Icon name="book" size={18} />
+              <span>
+                {t('stories.ofDay')} <b>{locale === 'en' ? `“${story.t.replace(/[“”]/g, (q) => (q === '“' ? '‘' : '’'))}”` : locale === 'de' ? `„${story.t.replace(/[„“]/g, (q) => (q === '„' ? '‚' : '‘'))}“` : `«${story.t.replace(/[«»]/g, (q) => (q === '«' ? '„' : '“'))}»`}</b>
+              </span>
+              <span aria-hidden="true">→</span>
+            </a>
+          )}
+
           {content === undefined ? (
             <p className="tk-note">{t('tanakh.loading')}</p>
           ) : !sec ? (
@@ -793,6 +808,7 @@ export function TanakhPage({ section, date }: { section: Section; date?: string 
           )}
 
           {sec && <DoneCheck section={section} date={day.date} today={today} plan={plan} />}
+          {sec && mode !== 'grammar' && <ChainInvite refs={[...new Set(sec.verses.map((v) => `${v.b} ${v.c}`))].map((x) => ({ b: x.split(' ')[0], from: +x.split(' ')[1], to: +x.split(' ')[1] }))} />}
           {/* под отрывком — блоки, которые раскрываются по нажатию: граф раскрыт, остальное свёрнуто (выбор помнится) */}
           {sec && !plan.annual && mode !== 'grammar' && (
             <div className="tk-folds">

@@ -1,3 +1,5 @@
+import { localToday } from '../core/tanakh';
+import { allStories, isRead, nextStory, storyArt, storyDay, storyOn, useStories, useStoriesDone } from '../core/stories';
 import { Fragment, Suspense, lazy, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { isAdmin } from '../admin/github';
 import { useI18n } from '../i18n';
@@ -18,14 +20,14 @@ import { lessonArt } from '../core/art';
 import { useMode } from '../core/mode';
 import { CoursesCard } from './CoursesCard';
 import { MiniMenorah, StreakPill, useGames } from './GamesList';
-import { useHabit } from '../core/habit';
+import { FREEZE_MAX, useHabit } from '../core/habit';
 import { Dedication } from './Dedication';
 import { countryName, flag, formatHours, loadCommunity, MIN_HOURS_SHOWN, savedCommunity, type Community } from '../core/community';
 
 /** «Наше сообщество» — the window from the button in the feed; its code (and the world map) is loaded when the button is pressed */
 const CommunitySheet = lazy(() => import('./CommunitySheet'));
 import { NUMS, collectFacts, factQ, type Fact } from '../core/facts';
-import { displayNames } from '../core/names';
+import { vocSide } from '../core/factNikud';
 import { headOf, loadDict, nextWords, today, unlearnedWords, useWordStore, type Dict, type WordLang } from '../core/words';
 import { certName, hebFinals, hebGuess, hebOnly, readMyName, saveMyName, SEFARIA_BOOKS, versesFor, type MyName, type MyVerses, type Verse } from '../core/myVerse';
 
@@ -113,7 +115,10 @@ function StreakTile() {
   const title = h.today ? `✓ ${t('home.ktToday')}` : h.streak > 0 ? `🔥 ${t('habit.streak', { n: h.streak })}` : t('home.ktStart');
   return (
     <div className={`a-tile kt kt-fire${h.today ? ' kt-done' : ''}`}>
-      <span className="a-tile-k">{t('home.ktStreak')}</span>
+      <span className="a-tile-k">
+        {t('home.ktStreak')}
+        {h.freezes > 0 && <span title={t('habit.frzHave', { n: h.freezes, max: FREEZE_MAX })}> · ❄️ {h.freezes}</span>}
+      </span>
       <a className="a-tile-t kt-main" href={h.today ? '#/account' : '#/daily'}>
         {title}
       </a>
@@ -793,7 +798,7 @@ function GematriaTicker({ head }: { head: ReactNode }) {
             {[factQ(f), ...f.rest].map((p, i) => (
               <Fragment key={i}>
                 {i > 0 && <span className="a-tick-eq"> = </span>}
-                {NUMS.test(p) ? <b className="a-tick-n">{p}</b> : <span className="he">{displayNames(p)}</span>}
+                {NUMS.test(p) ? <b className="a-tick-n">{p}</b> : <span className="he">{vocSide(p)}</span>}
               </Fragment>
             ))}
           </span>
@@ -925,6 +930,27 @@ function PastTile({ group: g }: { group: (typeof LESSON_GROUPS)[number] }) {
   );
 }
 
+/** «Рассказы Танаха» — the story of the day; once it is read — the next one not read yet (src/core/stories.ts); first in the row of tiles. */
+function StoryTile() {
+  const { t, locale } = useI18n();
+  const x = useStories(locale);
+  const [done] = useStoriesDone();
+  const all = x ? allStories(x) : [];
+  const day = x ? storyOn(all, storyDay(localToday())) : undefined;
+  const today = !!day && !isRead(done, day.n);
+  const next = today ? day : x ? nextStory(all, done) : undefined;
+  return (
+    <a className="k-tile t-gold" href={next ? `#/stories/${next.n}` : '#/stories'}>
+      {next ? <img className="k-cover" src={storyArt(next.n)} alt="" width={800} height={450} /> : <Cover he="סִפּוּרֵי תַּנַ״ךְ" />}
+      <span className="k-tile-body">
+        <span className="k-tile-k">{t(today ? 'stories.dayTitle' : 'stories.title')}</span>
+        <span className="k-tile-title">{next?.t ?? t('stories.tile')}</span>
+        <span className="k-tile-sub">{t('stories.menuSub')}</span>
+      </span>
+    </a>
+  );
+}
+
 /**
  * The children's and families' home (the design «Нифлаот — новая главная»): warm, with pictures. On top — the week's
  * portion and one big card: the lesson to start or continue, a real «▶ Начать» button and the path of its riddles up to
@@ -1007,19 +1033,18 @@ function KidsHome() {
         </div>
 
         {/* one row of tiles: the week's other lessons, then the earlier portions (each tile says «Прошлая глава») */}
-        {others.length + past.length > 0 && (
-          <section className="k-sec" aria-labelledby="k-more">
-            <h2 id="k-more">{t(others.length ? 'home.moreWeek' : 'home.past')}</h2>
-            <div className="k-tiles">
-              {others.map((l) => (
-                <LessonTile key={l.slug} lesson={l} />
-              ))}
-              {past.map((g) => (
-                <PastTile key={g.id} group={g} />
-              ))}
-            </div>
-          </section>
-        )}
+        <section className="k-sec" aria-labelledby="k-more">
+          <h2 id="k-more">{t('stories.more')}</h2>
+          <div className="k-tiles">
+            <StoryTile />
+            {others.map((l) => (
+              <LessonTile key={l.slug} lesson={l} />
+            ))}
+            {past.map((g) => (
+              <PastTile key={g.id} group={g} />
+            ))}
+          </div>
+        </section>
         <Dedication />
       </main>
       <Colophon />

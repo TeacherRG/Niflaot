@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "В каком городе поставили Мишкан после долгой стоянки в Гилгале?",
+   "en": "In which city was the Mishkan set up after its long stay at Gilgal?",
+   "de": "In welcher Stadt stellte man den Mischkan nach der langen Zeit in Gilgal auf?",
+   "uk": "У якому місті поставили Мішкан після довгої стоянки в Ґілґалі?"
+  },
+  "o": [
+   {
+    "ru": "В Шило",
+    "en": "In Shiloh",
+    "de": "In Schilo",
+    "uk": "У Шило"
+   },
+   {
+    "ru": "В Хевроне",
+    "en": "In Hebron",
+    "de": "In Chewron",
+    "uk": "У Хевроні"
+   },
+   {
+    "ru": "В Йерихо",
+    "en": "In Jericho",
+    "de": "In Jericho",
+    "uk": "У Єріхо"
+   },
+   {
+    "ru": "В Беэр-Шеве",
+    "en": "In Beersheba",
+    "de": "In Beerschewa",
+    "uk": "У Беер-Шеві"
+   }
+  ],
+  "e": {
+   "ru": "По словам мудрецов, в Шило Мишкан простоял триста шестьдесят девять лет.",
+   "en": "Our Sages say that the Mishkan stood at Shiloh for three hundred and sixty-nine years.",
+   "de": "Unsere Weisen sagen: In Schilo stand der Mischkan dreihundertneunundsechzig Jahre.",
+   "uk": "За словами мудреців, у Шило Мішкан простояв триста шістдесят дев’ять років."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Когда свой надел в Земле Израиля получил сам Йеґошуа?",
+   "en": "When did Joshua himself receive his portion in the Land of Israel?",
+   "de": "Wann bekam Jehoschua selbst seinen Anteil im Land Israel?",
+   "uk": "Коли свій наділ у Землі Ізраїлю отримав сам Єгошуа?"
+  },
+  "o": [
+   {
+    "ru": "Последним, после всех колен",
+    "en": "Last of all, after all the tribes",
+    "de": "Als Letzter, nach allen Stämmen",
+    "uk": "Останнім, після всіх колін"
+   },
+   {
+    "ru": "Первым, ещё до жребия",
+    "en": "First of all, before the lots were cast",
+    "de": "Als Erster, noch vor dem Los",
+    "uk": "Першим, ще до жеребу"
+   },
+   {
+    "ru": "Сразу после победы у Йерихо",
+    "en": "Right after the victory at Jericho",
+    "de": "Gleich nach dem Sieg bei Jericho",
+    "uk": "Одразу після перемоги біля Єріхо"
+   },
+   {
+    "ru": "Ещё при жизни Моше",
+    "en": "While Moshe was still alive",
+    "de": "Noch zu Mosches Lebzeiten",
+    "uk": "Ще за життя Моше"
+   }
+  ],
+  "e": {
+   "ru": "Йеґошуа попросил город Тимнат-Серах на горе Эфраима, отстроил его и поселился там.",
+   "en": "Joshua asked for the city of Timnath-serah on Mount Ephraim, built it up and lived there.",
+   "de": "Jehoschua bat um die Stadt Timnat-Serach im Gebirge Efrajim, baute sie auf und wohnte dort.",
+   "uk": "Єгошуа попросив місто Тімнат-Серах на горі Ефраїма, відбудував його й оселився там."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Кто мог найти защиту в городах-убежищах?",
+   "en": "Who could find protection in the cities of refuge?",
+   "de": "Wer konnte in den Zufluchtsstädten Schutz finden?",
+   "uk": "Хто міг знайти захист у містах-притулках?"
+  },
+  "o": [
+   {
+    "ru": "Тот, кто убил человека нечаянно",
+    "en": "Someone who had killed a person by accident",
+    "de": "Wer aus Versehen einen Menschen getötet hatte",
+    "uk": "Той, хто вбив людину ненавмисно"
+   },
+   {
+    "ru": "Тот, кто не хотел возвращать долг",
+    "en": "Someone who did not want to pay back a debt",
+    "de": "Wer seine Schulden nicht zurückzahlen wollte",
+    "uk": "Той, хто не хотів повертати борг"
+   },
+   {
+    "ru": "Воин, который сбежал с поля битвы",
+    "en": "A warrior who had run away from battle",
+    "de": "Ein Krieger, der aus der Schlacht geflohen war",
+    "uk": "Воїн, який утік із поля битви"
+   },
+   {
+    "ru": "Царь, потерявший своё царство",
+    "en": "A king who had lost his kingdom",
+    "de": "Ein König, der sein Reich verloren hatte",
+    "uk": "Цар, що втратив своє царство"
+   }
+  ],
+  "e": {
+   "ru": "Там его никто не смел тронуть, пока суд честно не разберёт дело.",
+   "en": "Nobody was allowed to touch him there until a court had looked into the case honestly.",
+   "de": "Dort durfte ihn niemand anrühren, bis das Gericht den Fall ehrlich geprüft hatte.",
+   "uk": "Там його ніхто не смів торкнутися, доки суд чесно не розгляне справу."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Что, по словам мудрецов, ставили на перекрёстках дорог к городам-убежищам?",
+   "en": "According to our Sages, what was put up at the crossroads on the way to the cities of refuge?",
+   "de": "Was stand an den Wegkreuzungen zu den Zufluchtsstädten, wie unsere Weisen erzählen?",
+   "uk": "Що, за словами мудреців, ставили на перехрестях доріг до міст-притулків?"
+  },
+  "o": [
+   {
+    "ru": "Указатели со словом «миклат» — «убежище»",
+    "en": "Signs with the word “miklat,” “refuge”",
+    "de": "Wegweiser mit dem Wort „Miklat“, „Zuflucht“",
+    "uk": "Покажчики зі словом «міклат» — «притулок»"
+   },
+   {
+    "ru": "Сторожевые башни с вооружённой охраной",
+    "en": "Watchtowers with armed guards",
+    "de": "Wachtürme mit bewaffneten Wachen",
+    "uk": "Сторожові вежі з озброєною охороною"
+   },
+   {
+    "ru": "Высокие ворота, которые запирали на ночь",
+    "en": "High gates that were locked at night",
+    "de": "Hohe Tore, die man nachts verschloss",
+    "uk": "Високу браму, яку замикали на ніч"
+   },
+   {
+    "ru": "Большие камни с именами двенадцати колен",
+    "en": "Large stones with the names of the twelve tribes",
+    "de": "Große Steine mit den Namen der zwölf Stämme",
+    "uk": "Великі камені з іменами дванадцяти колін"
+   }
+  ],
+  "e": {
+   "ru": "А сами дороги делали широкими и ровными, чтобы бегущий добрался быстро.",
+   "en": "And the roads themselves were made wide and level, so that a person could get there quickly.",
+   "de": "Und die Straßen baute man breit und eben, damit der Fliehende schnell ankommt.",
+   "uk": "А самі дороги робили широкими й рівними, щоб утікач дістався швидко."
+  }
+ },
+ {
+  "p": 4,
+  "h": 1,
+  "q": {
+   "ru": "Сколько городов получили левиты в наделах других колен?",
+   "en": "How many cities did the Levites receive within the portions of the other tribes?",
+   "de": "Wie viele Städte bekamen die Lewiten in den Gebieten der anderen Stämme?",
+   "uk": "Скільки міст отримали левіти в наділах інших колін?"
+  },
+  "o": [
+   {
+    "ru": "Сорок восемь",
+    "en": "Forty-eight",
+    "de": "Achtundvierzig",
+    "uk": "Сорок вісім"
+   },
+   {
+    "ru": "Двенадцать",
+    "en": "Twelve",
+    "de": "Zwölf",
+    "uk": "Дванадцять"
+   },
+   {
+    "ru": "Двадцать четыре",
+    "en": "Twenty-four",
+    "de": "Vierundzwanzig",
+    "uk": "Двадцять чотири"
+   },
+   {
+    "ru": "Семьдесят",
+    "en": "Seventy",
+    "de": "Siebzig",
+    "uk": "Сімдесят"
+   }
+  ],
+  "e": {
+   "ru": "Так в каждом краю страны жили учителя Торы — было у кого спросить и поучиться.",
+   "en": "So teachers of Torah lived in every part of the country, and there was always someone to ask and learn from.",
+   "de": "So lebten in jeder Gegend Lehrer der Tora, und man hatte immer jemanden zum Fragen und Lernen.",
+   "uk": "Так у кожному краї країни жили вчителі Тори — було в кого спитати й повчитися."
+  }
+ }
+]

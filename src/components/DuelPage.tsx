@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { AllGamesLink } from './GamesList';
 import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
+import { Sheet } from './ui';
 import { HebrewRuns } from './Hebrew';
 import { useMode } from '../core/mode';
 import { useAccount } from '../core/account';
@@ -16,7 +17,7 @@ import { lessonArt } from '../core/art';
 import { memoHasColor, memoImages } from '../core/memo';
 import type { DeckInfo, DeckKind } from '../core/quizDecks';
 import { createDuel, duelOnline, duelPlayer, duelSet, loadDeck, loadDuelDecks, LOCAL_PIDS, rememberDuelName, saveDuelSet, useDuelRoom, useLocalDuel } from '../core/liveDuel';
-import { Bubble, Clock, contentLang, Invite, Lobby, KEYS_LEFT, KEYS_RIGHT, type Keys, SoundToggle, useKeys, useNow, useRunning, watchSides } from './DuelParts';
+import { Bubble, Clock, deckLang, Invite, Lobby, KEYS_LEFT, KEYS_RIGHT, type Keys, SoundToggle, useKeys, useNow, useRunning, watchSides } from './DuelParts';
 import './duelPage.css';
 
 /**
@@ -54,8 +55,8 @@ export function DuelPage({ view, variant }: { view?: string; variant?: string })
 
 
 /** the themes in their order on the start page (owner, 15.12.2026: «выбор темы — чтобы знали, о чём будет речь») */
-const THEMES: DeckKind[] = ['torah', 'words', 'gematria', 'books', 'kings', 'tanakh', 'hs'];
-const THEME_ICON: Partial<Record<DeckKind, string>> = { torah: '📜', words: '🔤', gematria: '🔢', books: '📚', kings: '👑', tanakh: '📖', hs: '🕯️' };
+const THEMES: DeckKind[] = ['torah', 'stories', 'words', 'gematria', 'books', 'kings', 'tanakh', 'hs'];
+const THEME_ICON: Partial<Record<DeckKind, string>> = { torah: '📜', stories: '📗', words: '🔤', gematria: '🔢', books: '📚', kings: '👑', tanakh: '📖', hs: '🕯️' };
 /** the deck title without its theme — the theme is the group's label: «Слова Танаха: лёгкие (1–300)» → «Лёгкие (1–300)» */
 const short = (title: string) => {
   const m = /^[^:·]+?(?::| ·) (.+)$/.exec(title);
@@ -82,7 +83,7 @@ const initial = (name: string) => [...name.trim()][0]?.toUpperCase() ?? '?';
 /* ───────── the start page: questions and the way to play ───────── */
 
 function DuelHome() {
-  const { t, locale } = useI18n();
+  const { t, ui } = useI18n();
   const adults = useMode() === 'adults';
   const [decks, setDecks] = useState<DeckInfo[] | null>(null);
   const [deck, setDeck] = useState(duelSet().deck ?? '');
@@ -101,9 +102,13 @@ function DuelHome() {
     );
   }, [adults, t]);
   const groups = useMemo(() => {
-    return THEMES.map((k) => ({ k, decks: (decks ?? []).filter((d) => d.kind === k).sort((x, y) => (k === 'words' ? x.id.localeCompare(y.id) : 0)) })).filter((g) => g.decks.length);
+    return THEMES.map((k) => {
+      const of = (decks ?? []).filter((d) => d.kind === k);
+      // the list comes newest first; the stories go in the order of the Tanakh
+      return { k, decks: k === 'words' ? of.sort((x, y) => x.id.localeCompare(y.id)) : k === 'stories' ? of.reverse() : of };
+    }).filter((g) => g.decks.length);
   }, [decks]);
-  const lang = contentLang(locale);
+  const lang = deckLang(ui);
   const theme = decks?.find((d) => d.id === deck)?.kind;
   const pick = (id: string) => {
     setDeck(id);
@@ -229,11 +234,13 @@ interface HalfProps {
   flip?: boolean;
   /** this half makes the sounds (on one phone — only one of the two, not twice) */
   sound?: boolean;
+  /** the game waits while the source is being read (on this device; online the room keeps its own time) */
+  hold?: (on: boolean) => void;
   /** keys of this player at a computer */
   keys?: Keys;
 }
 
-function Half({ v, offset, act, local, flip, sound = true, keys }: HalfProps) {
+function Half({ v, offset, act, local, flip, sound = true, keys, hold }: HalfProps) {
   const { t } = useI18n();
   const live = v.phase === 'question' || v.phase === 'reveal';
   const now = useNow(live) + offset;
@@ -321,6 +328,8 @@ function Half({ v, offset, act, local, flip, sound = true, keys }: HalfProps) {
   });
 
   const reveal = v.phase === 'reveal';
+  // a long claim is set smaller — the card is seen whole on a phone
+  const long = !!st && st.q.length + st.o.length + (st.among?.join(' · ').length ?? 0) > 120;
   const pic = art.length ? art[v.i % art.length] : undefined;
   const asking = (v.phase === 'question' && !before) || reveal;
   return (
@@ -367,7 +376,7 @@ function Half({ v, offset, act, local, flip, sound = true, keys }: HalfProps) {
             <b key={count} className="num">{count}</b>
           </div>
         ) : (
-          <div ref={card} key={`${v.game}:${v.i}`} className={'duel-card in dg-card' + (reveal ? (mine === undefined ? ' late' : mine === truth ? ' ok' : ' bad') : '') + (v.phase === 'question' && secs <= 5 && !me.done ? ' hurry' : '')}>
+          <div ref={card} key={`${v.game}:${v.i}`} className={'duel-card in dg-card' + (long ? ' long' : '') + (reveal ? (mine === undefined ? ' late' : mine === truth ? ' ok' : ' bad') : '') + (v.phase === 'question' && secs <= 5 && !me.done ? ' hurry' : '')}>
             {pic && (
               <div className={'dg-art' + (pic.framed ? ' framed' : '')}>
                 <img src={pic.src} alt="" loading="lazy" decoding="async" />
@@ -409,14 +418,55 @@ function Half({ v, offset, act, local, flip, sound = true, keys }: HalfProps) {
           {v.phase === 'question' && mine !== undefined && <p className="duel-wait">{local || !v.them ? t('duel.answeredMe') : t('duel.waitThem')}</p>}
         </div>
       )}
-      {reveal && v.reveal && <Reveal v={v} act={act} me={me} />}
+      {reveal && v.reveal && <Reveal key={`r${v.game}:${v.i}`} v={v} act={act} me={me} hold={hold} />}
       {v.phase === 'final' && <Final v={v} act={act} local={local} sound={sound} best={best} />}
       {keys && v.phase !== 'final' && <p className="duel-keys">{t('duel.keys', { t: keys.label[0], f: keys.label[1], n: keys.label[2] })}</p>}
     </section>
   );
 }
 
-function Reveal({ v, act, me }: { v: DuelView; act: HalfProps['act']; me: SeatView }) {
+/**
+ * «ⓘ» — откуда вопрос: урок и загадка (стих, книга, отрывок) и ссылка на это место (владелец, 27.12.2026: «эти слова — в
+ * кнопку i, и там ссылка»). Ссылка — в новой вкладке: игра одному живёт в памяти страницы и иначе началась бы заново.
+ */
+function Source({ q, right, ex, at, hold }: { q: string; right: string; ex?: string; at?: string; hold?: (on: boolean) => void }) {
+  const { t } = useI18n();
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    hold?.(true);
+    history.pushState({ duelSrc: 1 }, '');
+    const back = () => setOpen(false);
+    addEventListener('popstate', back);
+    return () => {
+      hold?.(false);
+      removeEventListener('popstate', back);
+      if (history.state?.duelSrc) history.back();
+    };
+  }, [open, hold]);
+  if (!ex && !at) return null;
+  return (
+    <>
+      <button type="button" className="dg-info" aria-label={t('duel.source')} title={t('duel.source')} aria-haspopup="dialog" onClick={() => setOpen(true)}>
+        <span aria-hidden="true">i</span>
+      </button>
+      <Sheet open={open} onClose={() => setOpen(false)} title={t('duel.source')} closeLabel={t('ct.whyClose')}>
+        <div className="dg-src">
+          <p className="dg-src-q"><Text s={q} /></p>
+          <p className="dg-src-a"><Text s={right} /></p>
+          {ex && <p className="dg-src-ex"><Text s={ex} /></p>}
+          {at && (
+            <a className="btn" href={`#/${at}`} target="_blank" rel="noopener">
+              {t('duel.sourceOpen')} ↗
+            </a>
+          )}
+        </div>
+      </Sheet>
+    </>
+  );
+}
+
+function Reveal({ v, act, me, hold }: { v: DuelView; act: HalfProps['act']; me: SeatView; hold?: HalfProps['hold'] }) {
   const { t } = useI18n();
   const r = v.reveal!;
   const late = me.pick === undefined;
@@ -427,16 +477,12 @@ function Reveal({ v, act, me }: { v: DuelView; act: HalfProps['act']; me: SeatVi
         <span className="dg-v-i" aria-hidden="true">{late ? '⏱' : right ? '★' : '💡'}</span>
         <b>{late ? t('duel.late') : right ? t('duel.right') : t('duel.wrong')}</b>
         {right && !!me.got && <span className="dg-pts num">+{me.got}</span>}
+        {v.st && <Source q={v.st.q} right={r.right} ex={r.ex} at={r.at} hold={hold} />}
         {!right && <small>{t('duel.encourage')}</small>}
       </p>
       {!r.t && (
         <p className="duel-truth">
           {t('duel.rightAns')} <b><Text s={r.right} /></b>
-        </p>
-      )}
-      {r.ex && (
-        <p className="duel-ex">
-          <Text s={r.ex} />
         </p>
       )}
       <button type="button" className="btn dg-next" disabled={me.ready} onClick={() => act({ t: 'next', i: v.i })}>
@@ -579,6 +625,7 @@ function Final({ v, act, local, sound, best }: { v: DuelView; act: HalfProps['ac
                             {t('duel.rightAns')} <b><Text s={x.right} /></b>
                           </span>
                         )}
+                        <Source q={x.q} right={x.right} ex={x.ex} at={x.at} />
                         {v.others.map((o, j) => (
                           <span key={j} className="dg-log-o">
                             {o.name} {x.oth[j] === undefined ? '–' : x.oth[j] === x.t ? '✓' : '✗'}
@@ -600,13 +647,13 @@ function Final({ v, act, local, sound, best }: { v: DuelView; act: HalfProps['ac
 /* ───────── on this device: alone or two on one device ───────── */
 
 function LocalGame({ deckId, solo }: { deckId: string; solo: boolean }) {
-  const { t, locale } = useI18n();
+  const { t, ui } = useI18n();
   const { me: account } = useAccount();
   const [deck, setDeck] = useState<QuizDeck | null>(null);
   const [err, setErr] = useState(false);
   useEffect(() => {
-    loadDeck(deckId, contentLang(locale)).then(setDeck, () => setErr(true));
-  }, [deckId, locale]);
+    loadDeck(deckId, deckLang(ui)).then(setDeck, () => setErr(true));
+  }, [deckId, ui]);
   const saved = duelSet().names ?? ['', ''];
   const names = solo ? [account?.user.nick || t('duel.you')] : [saved[0].trim() || t('duel.player', { n: 1 }), saved[1].trim() || t('duel.player', { n: 2 })];
   const game = useLocalDuel(deck, names, solo);
@@ -619,15 +666,15 @@ function LocalGame({ deckId, solo }: { deckId: string; solo: boolean }) {
     return (
       <div className="duel-board solo">
         <SoundToggle />
-        <Half v={a} offset={0} act={(m) => game.act('a', m)} keys={KEYS_RIGHT} />
+        <Half v={a} offset={0} act={(m) => game.act('a', m)} hold={game.hold} keys={KEYS_RIGHT} />
       </div>
     );
   const b = game.viewOf(LOCAL_PIDS[1])!;
   return (
     <div className="duel-board two" ref={(el) => watchSides(el, setBLeft)}>
       <SoundToggle />
-      <Half v={b} offset={0} act={(m) => game.act('b', m)} local flip sound={false} keys={bLeft ? KEYS_LEFT : KEYS_RIGHT} />
-      <Half v={a} offset={0} act={(m) => game.act('a', m)} local keys={bLeft ? KEYS_RIGHT : KEYS_LEFT} />
+      <Half v={b} offset={0} act={(m) => game.act('b', m)} hold={game.hold} local flip sound={false} keys={bLeft ? KEYS_LEFT : KEYS_RIGHT} />
+      <Half v={a} offset={0} act={(m) => game.act('a', m)} hold={game.hold} local keys={bLeft ? KEYS_RIGHT : KEYS_LEFT} />
     </div>
   );
 }
@@ -635,16 +682,16 @@ function LocalGame({ deckId, solo }: { deckId: string; solo: boolean }) {
 /* ───────── online: the friend's live half above, mine below ───────── */
 
 function OnlineGame({ code }: { code: string }) {
-  const { t, locale } = useI18n();
+  const { t, ui } = useI18n();
   const { me: account } = useAccount();
   const [{ pid, name: was }] = useState(() => duelPlayer(code));
   const { view: raw, status, error, send, offset } = useDuelRoom(code, pid);
-  // the friend's site may be in another language: the statements — from the deck in mine
-  const lang = contentLang(locale);
+  // the friend's site may be in another language: the statements (and the links to their source) — from the deck in mine
+  const lang = deckLang(ui);
   const deckId = raw?.deck;
   const [deck, setDeck] = useState<QuizDeck | null>(null);
   useEffect(() => {
-    if (!deckId || !raw || raw.lang === lang) return setDeck(null);
+    if (!deckId || !raw) return setDeck(null);
     let live = true;
     loadDeck(deckId, lang).then((d) => live && setDeck(d), () => {});
     return () => {

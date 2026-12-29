@@ -88,7 +88,7 @@ const de: LessonText = {
     'היין': 'hajajin',
     'יהיה': 'jihje',
     'שפה': 'safa',
-    'אחת': 'achat',
+    'אחת': 'echat',
     'שרה': 'Sara',
   },
   riddles: [
@@ -348,7 +348,7 @@ const de: LessonText = {
       ],
       reveal: {
         h: 'Die heilige Sprache und Sara, die Prophetin',
-        p: '»Safa achat« ist 794, und mit dem Kolel 795, wie »Laschon ha-Kodesch«, die heilige Sprache: Vor dem Turm sprachen alle die heilige Sprache. Der Name »Sara« wird im Atbasch zu »bgz« — 95, wie »Jiska«: Die Weisen sagen, dass Jiska Sara ist.',
+        p: '»Safa echat« ist 794, und mit dem Kolel 795, wie »Laschon ha-Kodesch«, die heilige Sprache: Vor dem Turm sprachen alle die heilige Sprache. Der Name »Sara« wird im Atbasch zu »bgz« — 95, wie »Jiska«: Die Weisen sagen, dass Jiska Sara ist.',
       },
       lessons: [
         {

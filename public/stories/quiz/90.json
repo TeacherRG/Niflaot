@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Сколько глав в книге Теґилим?",
+   "en": "How many chapters are there in the book of Tehillim?",
+   "de": "Wie viele Kapitel hat das Buch Tehillim?",
+   "uk": "Скільки глав у книзі Тегілім?"
+  },
+  "o": [
+   {
+    "ru": "Сто пятьдесят",
+    "en": "One hundred and fifty",
+    "de": "Hundertfünfzig",
+    "uk": "Сто п’ятдесят"
+   },
+   {
+    "ru": "Сто двадцать",
+    "en": "One hundred and twenty",
+    "de": "Hundertzwanzig",
+    "uk": "Сто двадцять"
+   },
+   {
+    "ru": "Сто",
+    "en": "One hundred",
+    "de": "Hundert",
+    "uk": "Сто"
+   },
+   {
+    "ru": "Двести",
+    "en": "Two hundred",
+    "de": "Zweihundert",
+    "uk": "Двісті"
+   }
+  ],
+  "e": {
+   "ru": "Самая длинная из них — сто девятнадцатая.",
+   "en": "The longest of them is the hundred and nineteenth.",
+   "de": "Das längste ist das hundertneunzehnte.",
+   "uk": "Найдовша з них — сто дев’ятнадцята."
+  }
+ },
+ {
+  "p": 1,
+  "q": {
+   "ru": "Что будило царя Давида в полночь, как рассказывают мудрецы?",
+   "en": "What woke King David at midnight, as our Sages tell?",
+   "de": "Was weckte König David um Mitternacht, wie unsere Weisen erzählen?",
+   "uk": "Що будило царя Давида опівночі, як розповідають мудреці?"
+  },
+  "o": [
+   {
+    "ru": "Арфа, на которой играл ветер",
+    "en": "A harp played by the wind",
+    "de": "Eine Harfe, auf der der Wind spielte",
+    "uk": "Арфа, на якій грав вітер"
+   },
+   {
+    "ru": "Голос стражника на башне",
+    "en": "The voice of a guard on the tower",
+    "de": "Die Stimme eines Wächters auf dem Turm",
+    "uk": "Голос вартового на вежі"
+   },
+   {
+    "ru": "Звук шофара из Шатра",
+    "en": "The sound of a shofar from the Tent",
+    "de": "Der Klang eines Schofars aus dem Zelt",
+    "uk": "Звук шофара з Шатра"
+   },
+   {
+    "ru": "Блеяние овец под окном",
+    "en": "The bleating of sheep under the window",
+    "de": "Das Blöken der Schafe vor dem Fenster",
+    "uk": "Мекання овець під вікном"
+   }
+  ],
+  "e": {
+   "ru": "Арфа висела над постелью. Давид вставал и до зари слагал песни и учил Тору.",
+   "en": "The harp hung above his bed. David got up, and until dawn he composed songs and studied Torah.",
+   "de": "Die Harfe hing über seinem Bett. David stand auf, dichtete bis zum Morgengrauen Lieder und lernte Tora.",
+   "uk": "Арфа висіла над ложем. Давид уставав і до світанку складав пісні та вчив Тору."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Почему Давид не страшится зла в долине тени смертной, как сказано в главе Теґилим 23?",
+   "en": "Why does David fear no evil in the valley of the shadow of death, as Tehillim 23 says?",
+   "de": "Warum fürchtet David im Tal tiefster Finsternis kein Unglück, wie es in Tehillim 23 heißt?",
+   "uk": "Чому Давид не лякається зла в долині тіні смертної, як сказано в главі 23 Тегілім?"
+  },
+  "o": [
+   {
+    "ru": "«Ибо Ты со мною»",
+    "en": "“For You are with me”",
+    "de": "„Denn Du bist bei mir“",
+    "uk": "«Бо Ти зі мною»"
+   },
+   {
+    "ru": "«Ибо меч мой остёр»",
+    "en": "“For my sword is sharp”",
+    "de": "„Denn mein Schwert ist scharf“",
+    "uk": "«Бо меч мій гострий»"
+   },
+   {
+    "ru": "«Ибо войско моё велико»",
+    "en": "“For my army is great”",
+    "de": "„Denn mein Heer ist groß“",
+    "uk": "«Бо військо моє велике»"
+   },
+   {
+    "ru": "«Ибо путь мой короток»",
+    "en": "“For my way is short”",
+    "de": "„Denn mein Weg ist kurz“",
+    "uk": "«Бо шлях мій короткий»"
+   }
+  ],
+  "e": {
+   "ru": "Бывший пастух знал: теперь он сам — овечка у Великого Пастыря.",
+   "en": "The former shepherd knew: now he himself was a lamb of the Great Shepherd.",
+   "de": "Der frühere Hirte wusste: Jetzt ist er selbst ein Schäfchen beim Großen Hirten.",
+   "uk": "Колишній пастух знав: тепер він сам — овечка у Великого Пастиря."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Где левиты пели «Песни ступеней» из книги Теґилим?",
+   "en": "Where did the Levites sing the “Songs of the Steps” from Tehillim?",
+   "de": "Wo sangen die Lewiten die „Stufenlieder“ aus Tehillim?",
+   "uk": "Де левіти співали «Пісні сходинок» із книги Тегілім?"
+  },
+  "o": [
+   {
+    "ru": "На пятнадцати ступенях Храма",
+    "en": "On the fifteen steps of the Temple",
+    "de": "Auf den fünfzehn Stufen des Tempels",
+    "uk": "На п’ятнадцяти сходинах Храму"
+   },
+   {
+    "ru": "На стенах города Йерихо",
+    "en": "On the walls of the city of Jericho",
+    "de": "Auf den Mauern der Stadt Jericho",
+    "uk": "На мурах міста Єріхо"
+   },
+   {
+    "ru": "На палубе царского корабля",
+    "en": "On the deck of the king’s ship",
+    "de": "Auf dem Deck des Königsschiffes",
+    "uk": "На палубі царського корабля"
+   },
+   {
+    "ru": "У подножия горы Синай",
+    "en": "At the foot of Mount Sinai",
+    "de": "Am Fuß des Berges Sinai",
+    "uk": "Біля підніжжя гори Синай"
+   }
+  ],
+  "e": {
+   "ru": "Таких песен в Теґилим тоже пятнадцать — по числу ступеней.",
+   "en": "Tehillim has fifteen such songs — one for each step.",
+   "de": "In Tehillim gibt es fünfzehn solche Lieder – so viele wie Stufen.",
+   "uk": "Таких пісень у Тегілім теж п’ятнадцять — за числом сходин."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Чему учит стих Теґилим «Сеявшие в слезах — жать будут с песней»?",
+   "en": "What does the verse of Tehillim “Those who sow in tears will reap with song” teach?",
+   "de": "Was lehrt der Tehillim-Vers „Die mit Tränen säen, werden mit Jubel ernten“?",
+   "uk": "Чого вчить вірш Тегілім «Ті, що сіяли в сльозах, — жатимуть із піснею»?"
+  },
+  "o": [
+   {
+    "ru": "Трудная работа принесёт радость",
+    "en": "Hard work will bring joy",
+    "de": "Schwere Arbeit bringt Freude",
+    "uk": "Важка праця принесе радість"
+   },
+   {
+    "ru": "Сеять нужно только в дождь",
+    "en": "You should sow only in the rain",
+    "de": "Säen soll man nur bei Regen",
+    "uk": "Сіяти треба тільки в дощ"
+   },
+   {
+    "ru": "Петь можно лишь после жатвы",
+    "en": "You may sing only after the harvest",
+    "de": "Singen darf man erst nach der Ernte",
+    "uk": "Співати можна лише після жнив"
+   },
+   {
+    "ru": "Хороший урожай бывает раз в жизни",
+    "en": "A good harvest comes once in a lifetime",
+    "de": "Eine gute Ernte gibt es nur einmal im Leben",
+    "uk": "Добрий урожай буває раз у житті"
+   }
+  ],
+  "e": {
+   "ru": "Эту песню поют в Шабат перед благословением после еды.",
+   "en": "This song is sung on Shabbat before the Grace After Meals.",
+   "de": "Dieses Lied singt man am Schabbat vor dem Tischsegen.",
+   "uk": "Цю пісню співають у Шабат перед благословенням після їжі."
+  }
+ }
+]

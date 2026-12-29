@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Что книга Мишлей называет началом познания?",
+   "en": "What does Mishlei call the beginning of knowledge?",
+   "de": "Was nennt das Buch Mischle den Anfang der Erkenntnis?",
+   "uk": "Що книга Мішлей називає початком пізнання?"
+  },
+  "o": [
+   {
+    "ru": "Страх Г-сподень",
+    "en": "Fear of the L-rd",
+    "de": "Die Ehrfurcht vor dem Ewigen",
+    "uk": "Страх Г-сподній"
+   },
+   {
+    "ru": "Знание языков",
+    "en": "Knowing many languages",
+    "de": "Das Lernen vieler Sprachen",
+    "uk": "Знання мов"
+   },
+   {
+    "ru": "Далёкие странствия",
+    "en": "Traveling far away",
+    "de": "Das Reisen in ferne Länder",
+    "uk": "Далекі мандри"
+   },
+   {
+    "ru": "Красивую речь",
+    "en": "Speaking beautifully",
+    "de": "Das Halten schöner Reden",
+    "uk": "Гарну мову"
+   }
+  ],
+  "e": {
+   "ru": "Умник без совести — просто опасный хитрец, поэтому мудрость начинается с благоговения.",
+   "en": "A clever person without a conscience is just a dangerous trickster, so wisdom begins with reverence.",
+   "de": "Ein Kluger ohne Gewissen ist nur ein gefährlicher Schlaukopf. Darum beginnt Weisheit mit Ehrfurcht.",
+   "uk": "Розумник без совісті — просто небезпечний хитрун, тому мудрість починається з благоговіння."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "К кому Мишлей посылает учиться ленивца?",
+   "en": "To whom does Mishlei send the lazy man to learn?",
+   "de": "Zu wem schickt Mischle den Faulen, damit er etwas lernt?",
+   "uk": "До кого Мішлей посилає вчитися ледаря?"
+  },
+  "o": [
+   {
+    "ru": "К муравью",
+    "en": "To the ant",
+    "de": "Zur Ameise",
+    "uk": "До мурахи"
+   },
+   {
+    "ru": "К голубю",
+    "en": "To the dove",
+    "de": "Zur Taube",
+    "uk": "До голуба"
+   },
+   {
+    "ru": "К верблюду",
+    "en": "To the camel",
+    "de": "Zum Kamel",
+    "uk": "До верблюда"
+   },
+   {
+    "ru": "К ласточке",
+    "en": "To the swallow",
+    "de": "Zur Schwalbe",
+    "uk": "До ластівки"
+   }
+  ],
+  "e": {
+   "ru": "У муравья нет ни начальника, ни надсмотрщика, а он летом заготавливает себе пищу.",
+   "en": "The ant has no chief and no overseer, yet she prepares her food in the summer.",
+   "de": "Die Ameise hat keinen Anführer und keinen Aufseher, und doch sammelt sie im Sommer ihre Nahrung.",
+   "uk": "Мураха не має ні начальника, ні наглядача, а влітку заготовляє собі поживу."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "С чем Мишлей сравнивает ленивца, который ворочается в постели?",
+   "en": "What does Mishlei compare a lazy man to, as he turns over in bed?",
+   "de": "Womit vergleicht Mischle den Faulen, der sich im Bett herumdreht?",
+   "uk": "Із чим Мішлей порівнює ледаря, який перевертається в постелі?"
+  },
+  "o": [
+   {
+    "ru": "С дверью на петлях",
+    "en": "A door on its hinges",
+    "de": "Mit einer Tür in ihrer Angel",
+    "uk": "З дверима на завісах"
+   },
+   {
+    "ru": "С кораблём на волнах",
+    "en": "A ship on the waves",
+    "de": "Mit einem Schiff auf den Wellen",
+    "uk": "З кораблем на хвилях"
+   },
+   {
+    "ru": "С колесом на дороге",
+    "en": "A wheel on the road",
+    "de": "Mit einem Rad auf der Straße",
+    "uk": "З колесом на дорозі"
+   },
+   {
+    "ru": "С листом на ветру",
+    "en": "A leaf in the wind",
+    "de": "Mit einem Blatt im Wind",
+    "uk": "З листком на вітрі"
+   }
+  ],
+  "e": {
+   "ru": "Дверь всё время движется — а с места не сходит!",
+   "en": "The door keeps moving, but it never goes anywhere!",
+   "de": "Die Tür bewegt sich dauernd – und kommt doch nicht vom Fleck!",
+   "uk": "Двері весь час рухаються — а з місця не сходять!"
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Когда, по словам Мишлей, узнаёшь настоящего друга и брата?",
+   "en": "When, according to Mishlei, do you find out who is a true friend and brother?",
+   "de": "Wann erkennt man laut Mischle einen echten Freund und Bruder?",
+   "uk": "Коли, за словами Мішлей, пізнаєш справжнього друга і брата?"
+  },
+  "o": [
+   {
+    "ru": "Когда случилась беда",
+    "en": "When trouble comes",
+    "de": "Wenn man in Not ist",
+    "uk": "Коли сталася біда"
+   },
+   {
+    "ru": "Когда накрыт праздничный стол",
+    "en": "When the holiday table is set",
+    "de": "Wenn der Festtisch gedeckt ist",
+    "uk": "Коли накрито святковий стіл"
+   },
+   {
+    "ru": "Когда делят наследство",
+    "en": "When an inheritance is divided",
+    "de": "Wenn ein Erbe verteilt wird",
+    "uk": "Коли ділять спадщину"
+   },
+   {
+    "ru": "Когда ты победил в споре",
+    "en": "When you have won an argument",
+    "de": "Wenn man einen Streit gewonnen hat",
+    "uk": "Коли ти переміг у суперечці"
+   }
+  ],
+  "e": {
+   "ru": "«Во всякое время любит друг, и брат рождается для беды»: дружба проверяется не праздником.",
+   "en": "“A friend loves at all times, and a brother is born for times of trouble.” A party doesn’t test a friendship.",
+   "de": "„Ein Freund liebt zu jeder Zeit, und ein Bruder wird für die Not geboren“ – nicht für das Fest.",
+   "uk": "«Повсякчас любить друг, і брат народжується для біди»: дружбу перевіряє не свято."
+  }
+ },
+ {
+  "p": 4,
+  "h": 1,
+  "q": {
+   "ru": "Почему в песне «Эшет хаиль» ровно двадцать два стиха?",
+   "en": "Why does the song “Eshet Chayil” have exactly twenty-two verses?",
+   "de": "Warum hat das Lied „Eschet Chajil“ genau zweiundzwanzig Verse?",
+   "uk": "Чому в пісні «Ешет хаїль» рівно двадцять два вірші?"
+  },
+  "o": [
+   {
+    "ru": "Каждый стих начинается со своей буквы алфавита",
+    "en": "Each verse begins with its own letter of the alphabet",
+    "de": "Jeder Vers beginnt mit einem anderen Buchstaben des Alphabets",
+    "uk": "Кожен вірш починається зі своєї літери абетки"
+   },
+   {
+    "ru": "Каждый стих говорит об одной из праматерей",
+    "en": "Each verse speaks about one of the Matriarchs",
+    "de": "Jeder Vers handelt von einer der Stammmütter",
+    "uk": "Кожен вірш говорить про одну з праматерів"
+   },
+   {
+    "ru": "Каждый стих назван по одной из книг Танаха",
+    "en": "Each verse is named after a book of the Tanakh",
+    "de": "Jeder Vers ist nach einem Buch des Tanach benannt",
+    "uk": "Кожен вірш названо за однією з книг Танаха"
+   },
+   {
+    "ru": "Каждый стих сложил один из царей Йеґуды",
+    "en": "Each verse was composed by a different king of Judah",
+    "de": "Jeden Vers dichtete ein anderer König von Jehuda",
+    "uk": "Кожен вірш склав один із царів Єгуди"
+   }
+  ],
+  "e": {
+   "ru": "От «алеф» до «тав»: достоинств доблестной женщины хватает на весь алфавит.",
+   "en": "From alef to tav: the virtues of a woman of valor fill the whole alphabet.",
+   "de": "Von Alef bis Taw: Die guten Seiten einer tüchtigen Frau reichen für das ganze Alphabet.",
+   "uk": "Від «алеф» до «тав»: чеснот доблесної жінки вистачає на всю абетку."
+  }
+ }
+]

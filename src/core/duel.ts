@@ -27,6 +27,8 @@ export interface Statement {
   right: string;
   /** пояснение колоды: глава, стих, книга */
   ex?: string;
+  /** страница сайта, откуда вопрос (маршрут без `#/`) */
+  at?: string;
   /** вопрос без своих вариантов ничего не значит («Что написано раньше?») — варианты, из которых выбирают */
   among?: string[];
   /** номер вопроса в колоде и номер утверждаемого варианта — по ним каждый экран показывает утверждение на своём языке
@@ -63,7 +65,7 @@ export function statementsOf(qs: QuizQuestion[], n = DUEL_SIZE, rnd = Math.rando
     const t = truth[k] || !wrong.length;
     const n = t ? q.a : wrong[Math.floor(rnd() * wrong.length)];
     const o = q.o[n];
-    return { q: q.q, o, t, right: q.o[q.a], k: qs.indexOf(q), n, ...(q.ex ? { ex: q.ex } : {}), ...((seen.get(q.q) ?? 0) > 1 ? { among: q.o } : {}) };
+    return { q: q.q, o, t, right: q.o[q.a], k: qs.indexOf(q), n, ...(q.ex ? { ex: q.ex } : {}), ...(q.at ? { at: q.at } : {}), ...((seen.get(q.q) ?? 0) > 1 ? { among: q.o } : {}) };
   });
 }
 
@@ -249,7 +251,7 @@ export interface DuelView {
   game: number;
   st?: { q: string; o: string; among?: string[]; k?: number; n?: number; shown: number; deadline: number };
   /** после ответов: правда ли, верный ответ, пояснение */
-  reveal?: { t: boolean; right: string; ex?: string; deadline: number };
+  reveal?: { t: boolean; right: string; ex?: string; at?: string; deadline: number };
   me?: SeatView;
   /** первый из друзей (вдвоём — другой); все друзья по порядку — `others` */
   them?: SeatView;
@@ -257,7 +259,7 @@ export interface DuelView {
   /** я — первый за столом: «Начать» */
   host: boolean;
   /** в конце — все утверждения, мой ответ, ответ первого друга и ответы всех друзей (по порядку `others`) */
-  log?: { q: string; o: string; t: boolean; right: string; k?: number; n?: number; me?: boolean; them?: boolean; oth: (boolean | undefined)[] }[];
+  log?: { q: string; o: string; t: boolean; right: string; ex?: string; at?: string; k?: number; n?: number; me?: boolean; them?: boolean; oth: (boolean | undefined)[] }[];
   now: number;
 }
 
@@ -286,9 +288,9 @@ export function duelView(d: Duel, now: number, pid?: string): DuelView {
   if (other) v.them = v.others[0];
   const st = d.st[d.i];
   if ((d.phase === 'question' || open) && st) v.st = { q: st.q, o: st.o, ...(st.among ? { among: st.among } : {}), ...(st.k !== undefined ? { k: st.k, n: st.n } : {}), shown: d.shown, deadline: d.deadline };
-  if (open && st) v.reveal = { t: st.t, right: st.right, ...(st.ex ? { ex: st.ex } : {}), deadline: d.deadline };
+  if (open && st) v.reveal = { t: st.t, right: st.right, ...(st.ex ? { ex: st.ex } : {}), ...(st.at ? { at: st.at } : {}), deadline: d.deadline };
   if (d.phase === 'final')
-    v.log = d.st.map((x, k) => ({ q: x.q, o: x.o, t: x.t, right: x.right, ...(x.k !== undefined ? { k: x.k, n: x.n } : {}), me: mine?.ans[k]?.[0], them: other?.ans[k]?.[0], oth: others.map((s) => s.ans[k]?.[0]) }));
+    v.log = d.st.map((x, k) => ({ q: x.q, o: x.o, t: x.t, right: x.right, ...(x.ex ? { ex: x.ex } : {}), ...(x.at ? { at: x.at } : {}), ...(x.k !== undefined ? { k: x.k, n: x.n } : {}), me: mine?.ans[k]?.[0], them: other?.ans[k]?.[0], oth: others.map((s) => s.ans[k]?.[0]) }));
   return v;
 }
 
@@ -302,12 +304,12 @@ export function localView(v: DuelView, deck: { title: string; questions: QuizQue
   const sq = v.st && at(v.st.k, v.st.n);
   if (v.st && sq) {
     out.st = { ...v.st, q: sq.q, o: sq.o[v.st.n!], ...(v.st.among ? { among: sq.o } : {}) };
-    if (v.reveal) out.reveal = { ...v.reveal, right: sq.o[sq.a], ex: sq.ex };
+    if (v.reveal) out.reveal = { ...v.reveal, right: sq.o[sq.a], ex: sq.ex, at: sq.at };
   }
   if (v.log)
     out.log = v.log.map((x) => {
       const q = at(x.k, x.n);
-      return q ? { ...x, q: q.q, o: q.o[x.n!], right: q.o[q.a] } : x;
+      return q ? { ...x, q: q.q, o: q.o[x.n!], right: q.o[q.a], ex: q.ex, at: q.at } : x;
     });
   return out;
 }

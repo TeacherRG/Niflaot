@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Что призывал народ сделать пророк Хагай?",
+   "en": "What did the prophet Haggai call on the people to do?",
+   "de": "Wozu rief der Prophet Chaggai das Volk auf?",
+   "uk": "Що закликав зробити народ пророк Хаґай?"
+  },
+  "o": [
+   {
+    "ru": "Продолжить строить Храм",
+    "en": "To go on building the Temple",
+    "de": "Den Tempel weiterzubauen",
+    "uk": "Далі будувати Храм"
+   },
+   {
+    "ru": "Вернуться в Вавилон",
+    "en": "To go back to Babylon",
+    "de": "Nach Babylonien zurückzukehren",
+    "uk": "Повернутися до Вавилона"
+   },
+   {
+    "ru": "Объявить войну Персии",
+    "en": "To declare war on Persia",
+    "de": "Persien den Krieg zu erklären",
+    "uk": "Оголосити війну Персії"
+   },
+   {
+    "ru": "Выбрать себе нового судью",
+    "en": "To choose a new judge",
+    "de": "Einen neuen Richter zu wählen",
+    "uk": "Обрати собі нового суддю"
+   }
+  ],
+  "e": {
+   "ru": "Стройка стояла восемнадцать лет, а через двадцать три дня после слов Хагая работа закипела.",
+   "en": "Work had stopped for eighteen years; twenty-three days after Haggai spoke, it was in full swing.",
+   "de": "Achtzehn Jahre ruhte der Bau; dreiundzwanzig Tage nach Chaggais Rede wurde wieder gearbeitet.",
+   "uk": "Будівництво стояло вісімнадцять років, а через двадцять три дні після слів Хаґая робота закипіла."
+  }
+ },
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "Почему люди зарабатывали «в дырявый кошелёк», как объяснил им пророк Хагай?",
+   "en": "Why did people earn wages “for a purse full of holes,” as the prophet Haggai explained to them?",
+   "de": "Warum verdienten die Leute „für einen Geldbeutel mit Löchern“, wie Chaggai ihnen erklärte?",
+   "uk": "Чому люди заробляли «в дірявий гаманець», як пояснив їм пророк Хаґай?"
+  },
+  "o": [
+   {
+    "ru": "Они забыли о строительстве Храма",
+    "en": "They had neglected the building of the Temple",
+    "de": "Sie hatten den Bau des Tempels vergessen",
+    "uk": "Вони забули про будівництво Храму"
+   },
+   {
+    "ru": "Они слишком много давали бедным",
+    "en": "They gave too much to the poor",
+    "de": "Sie gaben den Armen zu viel",
+    "uk": "Вони надто багато давали бідним"
+   },
+   {
+    "ru": "Они разучились считать монеты",
+    "en": "They had forgotten how to count coins",
+    "de": "Sie konnten keine Münzen mehr zählen",
+    "uk": "Вони розучилися лічити монети"
+   },
+   {
+    "ru": "Они продавали зерно слишком дёшево",
+    "en": "They sold their grain too cheaply",
+    "de": "Sie verkauften ihr Getreide zu billig",
+    "uk": "Вони продавали зерно надто дешево"
+   }
+  ],
+  "e": {
+   "ru": "Дом Всевышнего стоял в запустении, а каждый спешил к своему дому, — и благословения не было.",
+   "en": "The House of the Almighty lay in ruins while each hurried to his own house — and there was no blessing.",
+   "de": "Das Haus des Ewigen lag in Trümmern, jeder lief zu seinem eigenen Haus – und der Segen blieb aus.",
+   "uk": "Дім Всевишнього стояв у запустінні, а кожен поспішав до свого дому, — і благословення не було."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "На ком приедет в Йерушалаим царь-Машиах, по пророчеству Зхарьи?",
+   "en": "What will King Moshiach ride into Jerusalem on, according to Zechariah’s prophecy?",
+   "de": "Worauf reitet der König Moschiach nach Jeruschalajim, wie Secharja prophezeit?",
+   "uk": "На кому приїде до Єрушалаїма цар-Машиах, за пророцтвом Зхарьї?"
+  },
+  "o": [
+   {
+    "ru": "На осле",
+    "en": "A donkey",
+    "de": "Auf einem Esel",
+    "uk": "На віслюку"
+   },
+   {
+    "ru": "На боевом коне",
+    "en": "A warhorse",
+    "de": "Auf einem Schlachtross",
+    "uk": "На бойовому коні"
+   },
+   {
+    "ru": "На верблюде",
+    "en": "A camel",
+    "de": "Auf einem Kamel",
+    "uk": "На верблюді"
+   },
+   {
+    "ru": "На слоне",
+    "en": "An elephant",
+    "de": "Auf einem Elefanten",
+    "uk": "На слоні"
+   }
+  ],
+  "e": {
+   "ru": "Сказано: «смиренный и сидящий на осле». Его царство — царство смирения.",
+   "en": "It says: “humble and riding on a donkey.” His kingdom is a kingdom of humility.",
+   "de": "Es heißt: „demütig und auf einem Esel reitend“. Sein Königreich ist ein Reich der Bescheidenheit.",
+   "uk": "Сказано: «смиренний, сидячи на віслюку». Його царство — царство смирення."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "В чём Всевышний разрешил испытать Его, по словам пророка Малахи?",
+   "en": "In what does the Almighty invite people to test Him, according to the prophet Malachi?",
+   "de": "Womit darf man den Allmächtigen prüfen, wie der Prophet Maleachi sagt?",
+   "uk": "У чому Всевишній дозволив випробувати Його, за словами пророка Малахі?"
+  },
+  "o": [
+   {
+    "ru": "В честной десятине",
+    "en": "In giving an honest tithe",
+    "de": "Mit dem ehrlichen Zehnten",
+    "uk": "У чесній десятині"
+   },
+   {
+    "ru": "В долгом посте",
+    "en": "In a long fast",
+    "de": "Mit einem langen Fasten",
+    "uk": "У довгому пості"
+   },
+   {
+    "ru": "В победе на войне",
+    "en": "In winning a war",
+    "de": "Mit einem Sieg im Krieg",
+    "uk": "У перемозі на війні"
+   },
+   {
+    "ru": "В строительстве города",
+    "en": "In building a city",
+    "de": "Mit dem Bau einer Stadt",
+    "uk": "У будівництві міста"
+   }
+  ],
+  "e": {
+   "ru": "«Не открою ли Я вам окошки небесные?» — так сказано о десятине.",
+   "en": "“See if I do not open for you the windows of heaven” — so it is said about the tithe.",
+   "de": "„Öffne Ich euch nicht die Fenster des Himmels?“ – so heißt es über den Zehnten.",
+   "uk": "«Чи не відчиню Я вам віконця небесні?» — так сказано про десятину."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Кого обещал прислать Всевышний в последних словах книги Малахи?",
+   "en": "Whom does the Almighty promise to send in the last words of the Book of Malachi?",
+   "de": "Wen verspricht der Allmächtige in den letzten Worten des Buches Maleachi zu schicken?",
+   "uk": "Кого обіцяв послати Всевишній в останніх словах книги Малахі?"
+  },
+  "o": [
+   {
+    "ru": "Пророка Элияґу",
+    "en": "Elijah the prophet",
+    "de": "Den Propheten Elijahu",
+    "uk": "Пророка Еліягу"
+   },
+   {
+    "ru": "Пророка Шмуэля",
+    "en": "Samuel the prophet",
+    "de": "Den Propheten Schmuel",
+    "uk": "Пророка Шмуеля"
+   },
+   {
+    "ru": "Царя Шломо",
+    "en": "King Solomon",
+    "de": "König Schlomo",
+    "uk": "Царя Шломо"
+   },
+   {
+    "ru": "Йеґошуа бин Нуна",
+    "en": "Joshua son of Nun",
+    "de": "Jehoschua bin Nun",
+    "uk": "Єгошуа бін Нуна"
+   }
+  ],
+  "e": {
+   "ru": "Он «возвратит сердце отцов к детям, и сердце детей к отцам их».",
+   "en": "He will “turn the hearts of fathers back to their children, and the hearts of children back to their fathers.”",
+   "de": "Er wird „das Herz der Väter zu den Kindern zurückbringen und das Herz der Kinder zu ihren Vätern“.",
+   "uk": "Він «поверне серце батьків до дітей, і серце дітей до батьків їхніх»."
+  }
+ }
+]

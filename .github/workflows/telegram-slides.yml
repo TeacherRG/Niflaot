@@ -1,0 +1,85 @@
+name: Слайды Тании и Рамбама в Telegram
+
+# Every morning — the day's slides of the Tanya and of the Mishneh Torah as two PDFs in the Russian channel
+# (scripts/telegram-slides.ts), from 7:00 Vienna time on. On the eve of Shabbat and holidays — the slides of those days too.
+# As telegram-tanakh.yml: GitHub runs the schedule late and drops attempts, so there are several; one that comes early waits,
+# the first that posts leaves a mark in the Actions cache (slides-posted-<date>), the later ones stop.
+# Manual run: right away, unless today is already done; «force» — post again anyway.
+on:
+  schedule:
+    - cron: '27 1 * * 0-5'
+    - cron: '57 2 * * 0-5'
+    - cron: '33 4 * * 0-5'
+    - cron: '9 5 * * 0-5'
+    - cron: '41 5 * * 0-5'
+    - cron: '21 7 * * 0-5'
+    - cron: '51 9 * * 0-5'
+    - cron: '39 12 * * 0-4'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Отправить, даже если сегодня уже отправлено'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: telegram-slides
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_RU: ${{ vars.TELEGRAM_CHAT_RU || secrets.TELEGRAM_CHAT_RU }}
+      SLIDES_POSTED_FILE: .slides-posted
+    steps:
+      - name: Today
+        id: day
+        run: |
+          echo "date=$(TZ=Europe/Vienna date +%F)" >> "$GITHUB_OUTPUT"
+          hour=$(TZ=Europe/Vienna date +%-H)
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$hour" -ge 21 ]; then echo "late=true" >> "$GITHUB_OUTPUT"; echo "В Вене $hour ч — поздно, не публикуем."; fi
+      - name: Already done today?
+        id: posted
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: .slides-posted
+          key: slides-posted-${{ steps.day.outputs.date }}
+          lookup-only: true
+      - name: Go?
+        id: go
+        env:
+          LATE: ${{ steps.day.outputs.late }}
+          DONE: ${{ steps.posted.outputs.cache-hit }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          if [ "$LATE" != true ] && { [ "$DONE" != true ] || [ "$FORCE" = true ]; }; then echo "go=true" >> "$GITHUB_OUTPUT"; else echo "Сегодня уже отправлено или поздно — эта попытка ничего не делает."; fi
+      - name: Wait for 7:00 Vienna
+        if: steps.go.outputs.go == 'true' && github.event_name == 'schedule'
+        run: |
+          now=$(date +%s); at=$(TZ=Europe/Vienna date -d "today 7:00" +%s)
+          if [ "$now" -lt "$at" ]; then w=$((at - now)); echo "Ждём до 7:00 ($((w / 60)) мин)."; sleep "$w"; fi
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        if: steps.go.outputs.go == 'true'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        if: steps.go.outputs.go == 'true'
+        with:
+          node-version: 22
+          cache: npm
+      - name: Post
+        if: steps.go.outputs.go == 'true'
+        run: |
+          npm ci
+          pip install --quiet --break-system-packages pillow
+          npx tsx scripts/telegram-slides.ts
+      - name: Remember today
+        if: always() && hashFiles('.slides-posted') != '' && steps.posted.outputs.cache-hit != 'true'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: .slides-posted
+          key: slides-posted-${{ steps.day.outputs.date }}

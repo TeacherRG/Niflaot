@@ -6,6 +6,8 @@
  * **Восполнить пропуск** (как ташлумин — восполнение пропущенной молитвы): один пропущенный учебный день за последнюю
  * неделю раз в 30 дней можно восполнить — игрок нажимает «Восполнить», и следующее его дело (вчерашний
  * отрывок, «Слова Торы»…) засчитывается за пропущенный день; серия продолжается.
+ * **Заморозка** (владелец, 28.12.2026): за каждые 7 дней серии — одна, в запасе не больше двух; пропущенный учебный день
+ * тратит её сам, без нажатий, и на следующий день сайт говорит об этом окном (FreezeNotice.tsx). «Восполнить» — когда заморозок нет.
  *
  * localStorage `niflaot:study-days` = { "YYYY-MM-DD": 1 — учился, 2 — восполнен } (по дате устройства), синхронизируется с аккаунтом
  * (src/core/sync.ts, слияние — все дни обеих копий). Дни до появления журнала берутся из отметок с временем
@@ -25,6 +27,10 @@ export const DAILY_START = '2026-10-11';
 
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 export const todayIso = () => iso(new Date());
+/** Заморозка: одна за столько дней серии, столько в запасе; пропуски до этого дня (до неё) серию прерывали */
+export const FREEZE_EVERY = 7;
+export const FREEZE_MAX = 2;
+export const FREEZE_START = '2026-12-28';
 /** «Восполнить» нажато: { day — пропущенный, on — когда нажато }; только на этом устройстве, до конца дня */
 const REPAIR_KEY = 'niflaot:study-repair';
 
@@ -92,7 +98,7 @@ export function studyDates(): Set<string> {
     const n = Number(s);
     if (n > 0) out.add(iso(new Date(n * 1000)));
   };
-  for (const k of ['niflaot:tanakh-done', 'niflaot:hemshech-done', 'niflaot:turim-done']) Object.values(parse(k) ?? {}).forEach(at);
+  for (const k of ['niflaot:tanakh-done', 'niflaot:hemshech-done', 'niflaot:turim-done', 'niflaot:stories-done']) Object.values(parse(k) ?? {}).forEach(at);
   for (const k of ['niflaot:words', 'niflaot:torah-words'])
     for (const v of Object.values<any>(parse(k) ?? {})) at(Array.isArray(v) ? v[0] : v);
   for (const [n, r] of Object.entries<any>(parse('niflaot:daily') ?? {})) if (r?.done) out.add(addDays(DAILY_START, Number(n) - 1));
@@ -118,35 +124,66 @@ export interface Habit {
   back: boolean;
   /** один пропуск можно восполнить: пропущенный день и серия, которая тогда продолжится */
   repair?: { day: string; streak: number };
+  /** заморозок в запасе (0…FREEZE_MAX) */
+  freezes: number;
+  /** дни этой серии, которые сохранила заморозка */
+  frozen: string[];
 }
 
-/** Последний пропущенный учебный день (за неделю), если перед ним была серия и это единственный пропуск после неё. */
-function missedDay(dates: Set<string>, today: string): string | null {
-  let d = addDays(today, -1);
-  while (d >= addDays(today, -7) && (dates.has(d) || isRest(d))) d = addDays(d, -1);
-  if (d < addDays(today, -7)) return null;
-  for (let p = addDays(d, -1); p >= addDays(d, -7); p = addDays(p, -1)) {
-    if (dates.has(p)) return d;
-    if (!isRest(p)) return null;
-  }
-  return null;
-}
-
-/** Серия: учебный день без учёбы рвёт её, день отдыха — нет. */
+/**
+ * Серия: учебный день без учёбы рвёт её, день отдыха — нет, **заморозка** — тоже нет (замороженный день к серии не прибавляется).
+ * Всё считается из журнала дней: ничего отдельно не хранится, поэтому на всех устройствах аккаунта — одно и то же.
+ */
 export function habitStats(dates: Set<string>, today = todayIso(), repairs = 0): Habit {
   const days = [...dates].filter((d) => d <= today).sort();
   const studied = dates.has(today);
   let best = 0;
   let run = 0;
+  let freezes = 0;
+  let frozen: string[] = [];
+  // день, на котором серия прервалась, если после него других таких нет: его одного хватит, чтобы её вернуть
+  let miss: string | null = null;
   if (days.length)
     for (let d = days[0]; d <= today; d = addDays(d, 1)) {
-      if (dates.has(d)) best = Math.max(best, ++run);
-      else if (d !== today && !isRest(d)) run = 0;
+      if (dates.has(d)) {
+        best = Math.max(best, ++run);
+        if (run % FREEZE_EVERY === 0) freezes = Math.min(FREEZE_MAX, freezes + 1);
+      } else if (d !== today && !isRest(d)) {
+        if (run > 0 && freezes > 0 && d >= FREEZE_START) {
+          freezes--;
+          frozen.push(d);
+        } else {
+          miss = run > 0 ? d : null;
+          run = 0;
+          freezes = 0;
+          frozen = [];
+        }
+      }
     }
   // `run` — серия, дошедшая до сегодня (сегодня без учёбы её ещё не рвёт)
-  const miss = repairs ? null : missedDay(dates, today);
+  if (repairs || (miss && miss < addDays(today, -7))) miss = null;
   const repair = miss ? { day: miss, streak: habitStats(new Set([...dates, miss]), today, 1).streak } : undefined;
-  return { today: studied, streak: run, best, total: days.length, back: !studied && run === 0 && days.length > 0 && !repair, repair };
+  return { today: studied, streak: run, best, total: days.length, back: !studied && run === 0 && days.length > 0 && !repair, repair, freezes, frozen };
+}
+
+/** «Серия сохранена»: до какого замороженного дня окно уже показано (только на этом устройстве). */
+export const FREEZE_SEEN = 'niflaot:freeze-seen';
+/** Замороженные дни последней недели, о которых ещё не сказано, — для окна FreezeNotice; нет таких — null. */
+export function freezeDue(today = todayIso(), dates = studyDates()): { days: string[]; streak: number; left: number; today: boolean } | null {
+  const h = habitStats(dates, today);
+  let seen = '';
+  try {
+    seen = localStorage.getItem(FREEZE_SEEN) ?? '';
+  } catch {
+    return null; // без хранилища окно открывалось бы каждый раз
+  }
+  const days = h.frozen.filter((d) => d > seen && d >= addDays(today, -7));
+  return days.length ? { days, streak: h.streak, left: h.freezes, today: h.today } : null;
+}
+export function freezeSeen(day: string) {
+  try {
+    localStorage.setItem(FREEZE_SEEN, day);
+  } catch {}
 }
 
 /** Серия и ✓ дня — и обновление, когда игрок что-то сделал (эта вкладка) или прогресс пришёл из аккаунта. */
@@ -172,14 +209,21 @@ export function useHabit(): Habit & { pending: string | null } {
 /**
  * For the daily reminder (src/core/push.ts → public/sw.js, which can't read localStorage nor the rest days): the streak
  * through the last day of study `d`, and `keep` — the last day on which studying still continues it (the first ordinary
- * day after `d`: Shabbat and holidays between don't break it). Nothing studied yet — null.
+ * day after `d`: Shabbat and holidays between don't break it), `ice` — the same with the freezes in reserve.
+ * Nothing studied yet — null.
  */
-export function streakForReminder(today = todayIso()): { s: number; d: string; keep: string } | null {
+export function streakForReminder(today = todayIso()): { s: number; d: string; keep: string; ice: string } | null {
   const dates = studyDates();
   const days = [...dates].filter((x) => x <= today).sort();
   const d = days[days.length - 1];
   if (!d) return null;
   let keep = addDays(d, 1);
   while (isRest(keep)) keep = addDays(keep, 1);
-  return { s: habitStats(dates, d).streak, d, keep };
+  const h = habitStats(dates, d);
+  let ice = keep;
+  for (let n = h.freezes; n > 0 && ice >= FREEZE_START; n--) {
+    ice = addDays(ice, 1);
+    while (isRest(ice)) ice = addDays(ice, 1);
+  }
+  return { s: h.streak, d, keep, ice };
 }

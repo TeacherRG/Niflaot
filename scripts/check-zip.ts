@@ -67,9 +67,9 @@ for (const z of pool) {
   }
 }
 
-// no verse is left out of the game for want of vowel points: every verse of Genesis in the sources has them
+// no verse is left out of the game for want of vowel points: every verse of the Torah in the sources has them
 for (const [id, src] of Object.entries(SOURCES))
-  if (src.kind.en === 'Torah' && /^Genesis /.test(src.ref)) src.he.forEach((he, i) => voweled(zipWords(he)) || err(`${id}, строка ${i + 1}: стих без огласовок — в игру не попадёт (python3 scripts/vocalize-sources.py)`));
+  if (src.kind.en === 'Torah' && /^(?:Genesis|Exodus|Leviticus|Numbers|Deuteronomy) /.test(src.ref)) src.he.forEach((he, i) => voweled(zipWords(he)) || err(`${id}, строка ${i + 1}: стих без огласовок — в игру не попадёт (python3 scripts/vocalize-sources.py)`));
 // the written word goes, the read one stays; the Names — as in the lessons
 if (zipWords('עַמִּים וישתחו [וְיִשְׁתַּחֲווּ] לְךָ וַיהוָה אֱלֹהֵי אָבִי׃').join(' ') !== 'עַמִּים וְיִשְׁתַּחֲווּ לְךָ וַה׳ אֱלֹקֵי אָבִי׃') err('слова стиха: кери и Имена');
 

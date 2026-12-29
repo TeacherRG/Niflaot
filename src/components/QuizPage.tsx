@@ -9,7 +9,8 @@ import { useMode } from '../core/mode';
 import { routeLink, SITE_HOST } from '../core/site';
 import { GAME_SIZES, localQuizView, validCode, type QuizDeck, type View } from '../core/quizGame';
 import { loadDeck } from '../core/liveDuel';
-import { contentLang } from './DuelParts';
+import { storyDeckFor } from '../core/storyQuiz';
+import { deckLang } from './DuelParts';
 import type { DeckInfo, DeckKind, QuizLang } from '../core/quizDecks';
 import { createRoom, hostKey, loadDecks, playerId, quizAvailable, rememberName, useCountdown, useRoom } from '../core/liveQuiz';
 import { markStudied } from '../core/habit';
@@ -132,7 +133,7 @@ function KindIcon({ k }: { k: DeckKind }) {
           <rect x="12" y="9" width="6" height="18" rx="1" fill="#fff" stroke="currentColor" strokeWidth="1.5" />
           <rect x="20" y="5" width="7" height="22" rx="1" fill="currentColor" transform="rotate(8 23 16)" />
         </>
-      ) : k === 'tanakh' ? (
+      ) : k === 'tanakh' || k === 'stories' ? (
         <>
           <path d="M3 8c4-2 9-2 13 1v17c-4-3-9-3-13-1z" fill="#fff" stroke="currentColor" strokeWidth="1.8" />
           <path d="M29 8c-4-2-9-2-13 1v17c4-3 9-3 13-1z" fill="currentColor" />
@@ -148,7 +149,7 @@ function KindIcon({ k }: { k: DeckKind }) {
 const minutes = (n: number) => Math.round((n * 45) / 60);
 
 function QuizHome() {
-  const { t, locale } = useI18n();
+  const { t, ui } = useI18n();
   const adults = useMode() === 'adults';
   const [decks, setDecks] = useState<DeckInfo[] | null>(null);
   const [deck, setDeck] = useState('');
@@ -158,16 +159,16 @@ function QuizHome() {
   const [join, setJoin] = useState('');
   const [hosting, setHosting] = useState(false);
   const setup = useRef<HTMLElement>(null);
-  const lang = (['ru', 'en', 'de'].includes(locale) ? locale : 'ru') as QuizLang;
+  const lang = deckLang(ui) as QuizLang;
 
   useEffect(() => {
     loadDecks().then(
       (all) => {
-        // the children — the Torah only; a week's deck once the week has begun; the newest chapter / week first
+        // the children — the Torah and the stories of the Tanakh; a week's deck once the week has begun; the newest chapter / week first
         const today = new Date().toLocaleDateString('sv');
         // «Еврейская библиотека»: детям — своя колода, взрослым — две свои
         const books = (d: DeckInfo) => d.kind !== 'books' || (d.id === 'books-kids') === !adults;
-        const shown = all.filter((d) => (adults || d.kind === 'torah' || d.kind === 'books') && books(d) && (!d.from || d.from <= today)).reverse();
+        const shown = all.filter((d) => (adults || d.kind === 'torah' || d.kind === 'stories' || d.kind === 'books') && books(d) && storyDeckFor(d, adults) && (!d.from || d.from <= today)).reverse();
         setDecks(shown);
         setDeck((shown.find((d) => d.kind === 'torah') ?? shown[0])?.id ?? '');
       },
@@ -181,8 +182,8 @@ function QuizHome() {
   }, [hosting]);
 
   const groups = useMemo(() => {
-    const kinds: DeckKind[] = ['torah', 'books', 'tanakh', 'hs'];
-    return kinds.map((k) => ({ k, decks: (decks ?? []).filter((d) => d.kind === k) })).filter((g) => g.decks.length);
+    const kinds: DeckKind[] = ['torah', 'stories', 'books', 'tanakh', 'hs'];
+    return kinds.map((k) => ({ k, decks: k === 'stories' ? (decks ?? []).filter((d) => d.kind === k).reverse() : (decks ?? []).filter((d) => d.kind === k) })).filter((g) => g.decks.length);
   }, [decks]);
 
   const create = async () => {
@@ -275,7 +276,7 @@ function QuizHome() {
                       <label key={d.id} className={`quiz-deck k-${g.k}${deck === d.id ? ' on' : ''}`}>
                         <input type="radio" name="deck" checked={deck === d.id} onChange={() => setDeck(d.id)} />
                         {/* under the group's heading — without the group's name: «глава Лех леха», «18.10–23.10.2026» */}
-                        <span>{d.title[lang].split(' · ').slice(1).join(' · ') || d.title[lang]}</span>
+                        <span>{(d.title[lang] ?? d.title.ru).split(' · ').slice(1).join(' · ') || (d.title[lang] ?? d.title.ru)}</span>
                         <small>{t('lq.count', { n: d.n })}</small>
                       </label>
                     ))}
@@ -451,14 +452,14 @@ function Host({ code }: { code: string }) {
 }
 
 function Player({ code }: { code: string }) {
-  const { t, locale } = useI18n();
+  const { t, ui } = useI18n();
   const me = useMemo(() => playerId(code), [code]);
   const { me: account } = useAccount();
   const [name, setName] = useState(me.name || account?.user.nick || '');
   const [joined, setJoined] = useState(false);
   const { view: raw, status, error, send } = useRoom(code, `role=player&pid=${me.pid}`);
   // the host's screen may be in another language: on my phone — the question in mine (owner, 16.12.2026)
-  const lang = contentLang(locale);
+  const lang = deckLang(ui);
   const [deck, setDeck] = useState<QuizDeck | null>(null);
   const deckId = raw?.deck;
   const other = !!raw && raw.lang !== lang;

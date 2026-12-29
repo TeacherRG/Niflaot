@@ -3,7 +3,8 @@
  *  - src/tanakh/quiz/<дата>.json: дата — учебный день цикла; у каждого раздела 3–4 вопроса; вопрос — на стих этого
  *    раздела этого дня (`ref`: «joshua 2:18»); 3–4 варианта, верный — первый, варианты разные; тексты на ru, en, de;
  *    Имена — Б-г, Г-сподь, G-d, L-rd, G-tt; английский и немецкий — по docs/TRANSLATION-GUIDE.md (scripts/style-rules.ts);
- *  - главы Торы (src/lessons/parshiot.ts) — из списка TORAH_BOOKS (src/core/academy.ts), у каждой — книга;
+ *  - главы Торы (src/lessons/parshiot.ts) — из списка TORAH_BOOKS (src/core/academy.ts), у каждой — книга; первые стихи
+ *    глав (PARSHA_START, src/core/torahPlace.ts) — те же главы, начало каждой — как в @hebcal/leyning;
  *  - правила сертификатов: PASS, книга открывается последней главой, результат дня считается лучшим; Пророки и
  *    Писания — 100 % прочитанных отрывков («Я прочитал(а)»), с баллами — если ещё и тесты ≥ PASS;
  *  - «Проверь себя» на страницах чтения (src/core/readCheck.ts): у каждого урока со страницей чтения ≥ 3 вопроса,
@@ -28,6 +29,9 @@ import {
 } from '../src/core/academy';
 import { styleErrors } from './style-rules';
 import { readQuestions, readScore, type ReadStore } from '../src/core/readCheck';
+import { parshiot as HEBCAL_PARSHIOT } from '@hebcal/core';
+import { getLeyningForParsha } from '@hebcal/leyning';
+import { PARSHA_START, TORAH, bookOfParshaId, placeOfId } from '../src/core/torahPlace';
 import { mergeSnapshots } from '../src/core/sync';
 import { bookRoadmap, pctMilestones, stepCount, tanakhBookMilestones } from '../src/core/milestones';
 import cycleJson from '../src/tanakh/cycle.json';
@@ -92,6 +96,17 @@ if (known.length !== 54) err(`academy: в TORAH_BOOKS ${known.length} глав, 
 if (new Set(known).size !== known.length) err('academy: главы в TORAH_BOOKS повторяются');
 for (const id of Object.keys(PARSHIOT)) if (!bookOfParsha(id)) err(`academy: глава «${id}» не из списка TORAH_BOOKS (src/core/academy.ts)`);
 if (bookOfParsha('vayakhel-pekudei') !== 'shemot' || bookOfParsha('noach') !== 'bereshit') err('academy: книга главы считается неверно');
+// первые стихи глав (src/core/torahPlace.ts — по ним лента «Знаете ли вы?» и «Бааль ґа-Турим по дням» узнают главу и книгу стиха):
+// те же главы и в том же порядке, что TORAH_BOOKS; начало каждой — как в календаре чтений (@hebcal/leyning)
+TORAH.forEach((b, i) => {
+  if (PARSHA_START[b].map(([p]) => p).join() !== (TORAH_BOOKS[i].parshiot as readonly string[]).join()) err(`torahPlace: главы книги ${b} в PARSHA_START — не те или не в том порядке, что в TORAH_BOOKS`);
+});
+TORAH.flatMap((b) => PARSHA_START[b].map(([p, c, v]) => ({ b, p, c, v }))).forEach((x, i) => {
+  const first = getLeyningForParsha(HEBCAL_PARSHIOT[i]).fullkriyah['1'];
+  if (first.k !== x.b || first.b !== `${x.c}:${x.v}`) err(`torahPlace: глава «${x.p}» начинается с ${first.k} ${first.b} (${HEBCAL_PARSHIOT[i]}), а в PARSHA_START — ${x.b} ${x.c}:${x.v}`);
+});
+if (bookOfParshaId('shemot') !== 'Exodus' || bookOfParshaId('vayakhel-pekudei') !== 'Exodus' || bookOfParshaId('nope')) err('torahPlace: книга главы считается неверно');
+if (placeOfId('bht-ex-1-10-1')?.book !== 'Exodus' || placeOfId('bht-6-11-2')?.book !== 'Genesis' || placeOfId('torah-ex-3-18')?.v !== 18 || placeOfId('rashi-ex-2-2')?.kind !== 'rashi' || placeOfId('berakhot-8a-30')) err('torahPlace: место источника по id считается неверно');
 if (torahBookComplete('bereshit', ['bereshit', 'noach']) || !torahBookComplete('bereshit', ['vayigash', 'vayechi'])) err('academy: книга открывается не последней главой');
 if (!torahBookComplete('shemot', ['vayakhel-pekudei'])) err('academy: сдвоенная последняя глава не открывает книгу');
 

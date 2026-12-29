@@ -3,6 +3,7 @@ import { useI18n } from '../i18n';
 import type { Lesson, MemoData, MemoItem, MemoItemText, MemoText } from '../lessons/types';
 import { gematriaLines, lettersLine, memoImages } from '../core/memo';
 import { displayNames } from '../core/names';
+import { cardHe } from '../core/cardNikud';
 import { formatTime } from '../core/format';
 import { SOURCES, sourceLabel } from '../sources';
 import { HebrewRuns } from './Hebrew';
@@ -35,6 +36,8 @@ export function MemoInfo({ item, text, n, img, here, lesson }: { item: MemoItem;
   const { t, locale, pick } = useI18n();
   const src = SOURCES[item.source];
   const lessonTitle = pick(lesson.texts).value.title;
+  // слова Торы пары и стороны её равенств — с огласовками урока; слова комментатора (цитата) — как в издании
+  const he = (s: string) => cardHe(lesson.slug, s);
   return (
     <div className={`mi${here ? ' here' : ''}`} id={here !== undefined ? `memo-pair-${n}` : undefined}>
       <div className="mi-top">
@@ -42,7 +45,7 @@ export function MemoInfo({ item, text, n, img, here, lesson }: { item: MemoItem;
         <div className="mi-head">
           <span className="mi-n num">{n}</span>
           <h3>{text.title}</h3>
-          <div className="mi-verse he">{displayNames(item.verse)}</div>
+          <div className="mi-verse he">{he(item.verse)}</div>
           <div className="mi-verse-tr">{text.verse}</div>
         </div>
       </div>
@@ -70,7 +73,7 @@ export function MemoInfo({ item, text, n, img, here, lesson }: { item: MemoItem;
           <p className="mi-how">{t('memo.gematriaHow')}</p>
           {item.gematria.map((g, k) => (
             <div key={k} className="mi-eq">
-              {gematriaLines(g).map((l, j) => (
+              {gematriaLines(g, he).map((l, j) => (
                 <div key={j}>
                   <HebrewRuns text={l} />
                 </div>
@@ -93,7 +96,7 @@ export function MemoInfo({ item, text, n, img, here, lesson }: { item: MemoItem;
                 <HebrewRuns text={t(`memo.kind.${l.kind}`)} />
               </span>
               <span>
-                <HebrewRuns text={lettersLine(l)} />
+                <HebrewRuns text={lettersLine(l, he)} />
               </span>
             </div>
           ))}
@@ -108,12 +111,12 @@ export function MemoInfo({ item, text, n, img, here, lesson }: { item: MemoItem;
 }
 
 /** The face of a card: the picture alone, or the Torah words with a translation. */
-function Face({ card, item, text, img }: { card: Card; item: MemoItem; text: MemoItemText; img?: string }) {
+function Face({ card, item, text, img, slug }: { card: Card; item: MemoItem; text: MemoItemText; img?: string; slug: string }) {
   return card.a ? (
     <span className="mc-pic">{img && <img src={img} alt="" draggable={false} />}</span>
   ) : (
     <span className="mc-words">
-      <span className="mc-verse he">{displayNames(item.verse)}</span>
+      <span className="mc-verse he">{cardHe(slug, item.verse)}</span>
       <span className="mc-tr">{text.verse}</span>
     </span>
   );
@@ -124,6 +127,7 @@ function MemoCard({
   item,
   text,
   img,
+  slug,
   open,
   found,
   onClick,
@@ -132,6 +136,7 @@ function MemoCard({
   item: MemoItem;
   text: MemoItemText;
   img?: string;
+  slug: string;
   open: boolean;
   found: boolean;
   onClick: () => void;
@@ -146,7 +151,7 @@ function MemoCard({
         open
           ? card.a
             ? t('memo.cardPic', { caption: text.caption })
-            : t('memo.cardWords', { words: `${displayNames(item.verse)} — ${text.verse}` })
+            : t('memo.cardWords', { words: `${cardHe(slug, item.verse)} — ${text.verse}` })
           : t('memo.closed')
       }
     >
@@ -155,7 +160,7 @@ function MemoCard({
           <span>✦</span>
         </span>
         <span className="mc-face" aria-hidden="true">
-          <Face card={card} item={item} text={text} img={img} />
+          <Face card={card} item={item} text={text} img={img} slug={slug} />
         </span>
       </span>
     </button>
@@ -191,7 +196,7 @@ export function Memo({ lesson, memo, text, at }: { lesson: Lesson; memo: MemoDat
             <span key={String(pic)} className="mc mc-sample">
               <span className="mc-in">
                 <span className="mc-face">
-                  <Face card={{ p: example, a: pic }} item={memo.items[example]} text={text.items[example]} img={images[example]} />
+                  <Face card={{ p: example, a: pic }} item={memo.items[example]} text={text.items[example]} img={images[example]} slug={lesson.slug} />
                 </span>
               </span>
             </span>
@@ -298,6 +303,7 @@ export function Memo({ lesson, memo, text, at }: { lesson: Lesson; memo: MemoDat
                 item={memo.items[c.p]}
                 text={text.items[c.p]}
                 img={images[c.p]}
+                slug={lesson.slug}
                 open={open.includes(i) || found.includes(c.p)}
                 found={found.includes(c.p)}
                 onClick={() => flip(i)}

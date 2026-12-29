@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Зачем Давид послал слуг к Хануну, новому царю Амона?",
+   "en": "Why did David send servants to Hanun, the new king of Ammon?",
+   "de": "Wozu schickte David Diener zu Chanun, dem neuen König von Ammon?",
+   "uk": "Навіщо Давид послав слуг до Хануна, нового царя Аммона?"
+  },
+  "o": [
+   {
+    "ru": "Утешить его в скорби об отце",
+    "en": "To comfort him in his grief for his father",
+    "de": "Um ihn nach dem Tod seines Vaters zu trösten",
+    "uk": "Утішити його в скорботі за батьком"
+   },
+   {
+    "ru": "Разведать, как взять его город",
+    "en": "To spy out how to take his city",
+    "de": "Um auszukundschaften, wie man seine Stadt einnimmt",
+    "uk": "Розвідати, як узяти його місто"
+   },
+   {
+    "ru": "Потребовать у него дань золотом",
+    "en": "To demand tribute in gold from him",
+    "de": "Um von ihm Gold als Tribut zu fordern",
+    "uk": "Зажадати від нього данину золотом"
+   },
+   {
+    "ru": "Позвать его на войну с Арамом",
+    "en": "To call him to war against Aram",
+    "de": "Um ihn zum Krieg gegen Aram zu rufen",
+    "uk": "Покликати його на війну з Арамом"
+   }
+  ],
+  "e": {
+   "ru": "Вельможи нашептали Хануну, что это разведчики, — и он поверил шёпоту, а не доброму делу.",
+   "en": "His nobles whispered that they were spies, and he believed the whisper, not the good deed.",
+   "de": "Seine Fürsten flüsterten, es seien Kundschafter, und er glaubte dem Geflüster, nicht der guten Tat.",
+   "uk": "Вельможі нашептали Ханунові, що це розвідники, — і він повірив шепотові, а не добрій справі."
+  }
+ },
+ {
+  "p": 1,
+  "q": {
+   "ru": "Как Ханун, царь Амона, опозорил послов Давида?",
+   "en": "How did Hanun, king of Ammon, shame David’s messengers?",
+   "de": "Wie beschämte Chanun, der König von Ammon, Davids Boten?",
+   "uk": "Як Ханун, цар Аммона, зганьбив послів Давида?"
+  },
+  "o": [
+   {
+    "ru": "Обрил им половину бороды",
+    "en": "He shaved off half of their beards",
+    "de": "Er schor ihnen den halben Bart ab",
+    "uk": "Поголив їм половину бороди"
+   },
+   {
+    "ru": "Заставил их чистить конюшни",
+    "en": "He made them clean the stables",
+    "de": "Er ließ sie die Ställe putzen",
+    "uk": "Змусив їх чистити стайні"
+   },
+   {
+    "ru": "Посадил их задом на ослов",
+    "en": "He sat them backward on donkeys",
+    "de": "Er setzte sie verkehrt herum auf Esel",
+    "uk": "Посадив їх задом наперед на ослів"
+   },
+   {
+    "ru": "Вымазал им лица сажей",
+    "en": "He smeared their faces with soot",
+    "de": "Er beschmierte ihre Gesichter mit Ruß",
+    "uk": "Вимазав їм обличчя сажею"
+   }
+  ],
+  "e": {
+   "ru": "Ещё он обрезал им одежды. Из-за одного глупого приказа началась большая война.",
+   "en": "He also cut their clothes short. Because of one foolish order a great war began.",
+   "de": "Er schnitt auch ihre Kleider ab. Wegen eines dummen Befehls begann ein großer Krieg.",
+   "uk": "Ще він обрізав їм одяг. Через один дурний наказ почалася велика війна."
+  }
+ },
+ {
+  "p": 1,
+  "q": {
+   "ru": "В каком городе послы Давида ждали, пока у них отрастут бороды?",
+   "en": "In which city did David’s messengers wait until their beards grew back?",
+   "de": "In welcher Stadt warteten Davids Boten, bis ihre Bärte nachgewachsen waren?",
+   "uk": "У якому місті посли Давида чекали, поки в них відростуть бороди?"
+  },
+  "o": [
+   {
+    "ru": "В Йерихо",
+    "en": "In Jericho",
+    "de": "In Jericho",
+    "uk": "В Єріхо"
+   },
+   {
+    "ru": "В Хевроне",
+    "en": "In Hebron",
+    "de": "In Chewron",
+    "uk": "У Хевроні"
+   },
+   {
+    "ru": "В Шхеме",
+    "en": "In Shechem",
+    "de": "In Schechem",
+    "uk": "У Шхемі"
+   },
+   {
+    "ru": "В Бейт-Лехеме",
+    "en": "In Bethlehem",
+    "de": "In Bet-Lechem",
+    "uk": "У Бейт-Лехемі"
+   }
+  ],
+  "e": {
+   "ru": "Так велел Давид: он думал о том, каково им будет смотреть людям в глаза.",
+   "en": "David told them to: he was thinking how they would feel when they had to look people in the eye.",
+   "de": "David wollte es so: Er dachte daran, wie sie sich fühlen, wenn sie anderen in die Augen schauen müssen.",
+   "uk": "Так велів Давид: він думав про те, як їм буде дивитися людям в очі."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Сколько времени Авшалом не говорил с Амноном «ни худого, ни хорошего»?",
+   "en": "How long did Absalom speak to Amnon “neither bad nor good”?",
+   "de": "Wie lange redete Awschalom mit Amnon „weder Böses noch Gutes“?",
+   "uk": "Скільки часу Авшалом не говорив з Амноном «ні лихого, ні доброго»?"
+  },
+  "o": [
+   {
+    "ru": "Два года",
+    "en": "Two years",
+    "de": "Zwei Jahre",
+    "uk": "Два роки"
+   },
+   {
+    "ru": "Семь дней",
+    "en": "Seven days",
+    "de": "Sieben Tage",
+    "uk": "Сім днів"
+   },
+   {
+    "ru": "Один месяц",
+    "en": "One month",
+    "de": "Einen Monat",
+    "uk": "Один місяць"
+   },
+   {
+    "ru": "Десять лет",
+    "en": "Ten years",
+    "de": "Zehn Jahre",
+    "uk": "Десять років"
+   }
+  ],
+  "e": {
+   "ru": "Он не ссорился и не мирился, а копил обиду — и она кончилась бедой.",
+   "en": "He did not quarrel or make peace, but stored up his anger, and it ended in disaster.",
+   "de": "Er stritt nicht und versöhnte sich nicht, sondern sammelte seinen Groll, und es endete im Unglück.",
+   "uk": "Він не сварився й не мирився, а накопичував образу — і вона скінчилася бідою."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Что велит Тора тому, кто обижен на ближнего?",
+   "en": "What does the Torah tell a person to do when he is hurt by his fellow?",
+   "de": "Was sagt die Tora dem, der von seinem Nächsten gekränkt wurde?",
+   "uk": "Що велить Тора тому, хто ображений на ближнього?"
+  },
+  "o": [
+   {
+    "ru": "Сказать ему об этом, а не враждовать в сердце",
+    "en": "To speak to him, and not hate him in his heart",
+    "de": "Mit ihm reden und ihn nicht im Herzen hassen",
+    "uk": "Сказати йому про це, а не ворогувати в серці"
+   },
+   {
+    "ru": "Молчать и ждать, пока обида пройдёт сама",
+    "en": "To keep silent until the hurt goes away by itself",
+    "de": "Schweigen, bis die Kränkung von selbst vergeht",
+    "uk": "Мовчати й чекати, поки образа мине сама"
+   },
+   {
+    "ru": "Не разговаривать с ним до конца года",
+    "en": "Not to talk to him until the end of the year",
+    "de": "Bis zum Ende des Jahres nicht mit ihm sprechen",
+    "uk": "Не розмовляти з ним до кінця року"
+   },
+   {
+    "ru": "Рассказать об обиде всем его соседям",
+    "en": "To tell all his neighbors about the hurt",
+    "de": "Allen seinen Nachbarn von der Kränkung erzählen",
+    "uk": "Розповісти про образу всім його сусідам"
+   }
+  ],
+  "e": {
+   "ru": "«Не враждуй на брата твоего в сердце твоём» — сказано в книге Ваикра (19:17).",
+   "en": "“Do not hate your brother in your heart,” says the book of Vayikra (19:17).",
+   "de": "„Hasse deinen Bruder nicht in deinem Herzen“, steht im Buch Wajikra (19,17).",
+   "uk": "«Не ворогуй на брата твого в серці твоєму» — сказано в книзі Ваїкра (19:17)."
+  }
+ }
+]

@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "Что говорит Йирмеяґу о Моаве, враждебном соседе Израиля?",
+   "en": "What does Jeremiah say about Moab, Israel’s hostile neighbor?",
+   "de": "Was sagt Jirmejahu über Moaw, Israels feindlichen Nachbarn?",
+   "uk": "Що каже Їрмеягу про Моав, ворожого сусіда Ізраїлю?"
+  },
+  "o": [
+   {
+    "ru": "Сердце стонет о нём, как свирель",
+    "en": "The heart moans for it like a flute",
+    "de": "Das Herz klagt um es wie eine Flöte",
+    "uk": "Серце стогне за ним, наче сопілка"
+   },
+   {
+    "ru": "Радуйтесь его падению и пойте",
+    "en": "Rejoice over its fall and sing",
+    "de": "Freut euch über seinen Fall und singt",
+    "uk": "Радійте його падінню і співайте"
+   },
+   {
+    "ru": "Заключите с ним союз против Вавилона",
+    "en": "Make an alliance with it against Babylon",
+    "de": "Schließt mit ihm ein Bündnis gegen Babylon",
+    "uk": "Укладіть із ним союз проти Вавилона"
+   },
+   {
+    "ru": "Его земля достанется пелиштимлянам",
+    "en": "Its land will go to the Philistines",
+    "de": "Sein Land fällt an die Philister",
+    "uk": "Його земля дістанеться пеліштимлянам"
+   }
+  ],
+  "e": {
+   "ru": "Пророк не злорадствует: Танах учит ненавидеть зло, а не людей.",
+   "en": "The prophet does not gloat: the Tanakh teaches us to hate evil, not people.",
+   "de": "Der Prophet ist nicht schadenfroh: Der Tanach lehrt, das Böse zu hassen und nicht die Menschen.",
+   "uk": "Пророк не зловтішається: Танах учить ненавидіти зло, а не людей."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Какую страну или город Йирмеяґу назвал «молотом всей земли»?",
+   "en": "Which land or city did Jeremiah call “the hammer of the whole earth”?",
+   "de": "Welches Land oder welche Stadt nannte Jirmejahu den „Hammer der ganzen Erde“?",
+   "uk": "Яку країну чи місто Їрмеягу назвав «молотом усієї землі»?"
+  },
+  "o": [
+   {
+    "ru": "Вавилон",
+    "en": "Babylon",
+    "de": "Babylon",
+    "uk": "Вавилон"
+   },
+   {
+    "ru": "Египет",
+    "en": "Egypt",
+    "de": "Ägypten",
+    "uk": "Єгипет"
+   },
+   {
+    "ru": "Дамаск",
+    "en": "Damascus",
+    "de": "Damaskus",
+    "uk": "Дамаск"
+   },
+   {
+    "ru": "Эдом",
+    "en": "Edom",
+    "de": "Edom",
+    "uk": "Едом"
+   }
+  ],
+  "e": {
+   "ru": "Он крушил всех, а потом был разбит сам.",
+   "en": "It smashed everyone, and then it was shattered itself.",
+   "de": "Es zerschlug alle, und dann wurde es selbst zerschlagen.",
+   "uk": "Він трощив усіх, а потім був розбитий сам."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "В чём Йирмеяґу обвинил Вавилон, хотя тот исполнил то, что ему было назначено?",
+   "en": "Of what did Jeremiah accuse Babylon, even though it had carried out its task?",
+   "de": "Was warf Jirmejahu Babylon vor, obwohl es doch seine Aufgabe erfüllt hatte?",
+   "uk": "У чому Їрмеягу звинуватив Вавилон, хоча той виконав те, що йому було призначено?"
+  },
+  "o": [
+   {
+    "ru": "Он возгордился и радовался чужой беде",
+    "en": "It was arrogant and rejoiced over others’ trouble",
+    "de": "Es war überheblich und freute sich über fremdes Unglück",
+    "uk": "Він запишався і радів чужій біді"
+   },
+   {
+    "ru": "Он слишком рано отпустил пленных домой",
+    "en": "It let the captives go home much too soon after the war",
+    "de": "Es ließ die Gefangenen nach dem Krieg viel zu früh wieder nach Hause",
+    "uk": "Він надто рано відпустив полонених додому"
+   },
+   {
+    "ru": "Он не достроил свои стены и башни",
+    "en": "It did not finish its walls and towers",
+    "de": "Es baute seine Mauern und Türme nicht zu Ende",
+    "uk": "Він не добудував своїх мурів і веж"
+   },
+   {
+    "ru": "Он побоялся воевать с Египтом",
+    "en": "It was afraid to fight Egypt",
+    "de": "Es hatte Angst, gegen Ägypten zu kämpfen",
+    "uk": "Він побоявся воювати з Єгиптом"
+   }
+  ],
+  "e": {
+   "ru": "«Ты радовалась, ты торжествовала, расхитительница наследия Моего».",
+   "en": "“You were glad, you rejoiced, you who plundered My inheritance.”",
+   "de": "„Du hast dich gefreut, du hast gejubelt, als du Mein Erbe geplündert hast.“",
+   "uk": "«Ти раділа, ти тріумфувала, грабіжнице спадку Мого»."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Что Йирмеяґу велел Серае сделать со свитком после того, как тот прочитает его в Вавилоне?",
+   "en": "What was Seraiah told to do with Jeremiah’s scroll after reading it aloud in Babylon?",
+   "de": "Was sollte Seraja mit Jirmejahus Schriftrolle tun, nachdem er sie in Babylon vorgelesen hatte?",
+   "uk": "Що Їрмеягу звелів Сераї зробити із сувоєм після того, як той прочитає його у Вавилоні?"
+  },
+  "o": [
+   {
+    "ru": "Привязать к нему камень и бросить его в реку Прат",
+    "en": "Tie a stone to it and throw it into the Euphrates",
+    "de": "Einen Stein daran binden und sie in den Fluss Prat werfen",
+    "uk": "Прив’язати до нього камінь і кинути його в річку Прат"
+   },
+   {
+    "ru": "Отдать его царю Вавилона в подарок",
+    "en": "Give it to the king of Babylon as a gift",
+    "de": "Sie dem König von Babylon schenken",
+    "uk": "Віддати його цареві Вавилона в дарунок"
+   },
+   {
+    "ru": "Спрятать его в глиняный сосуд и закопать у городской стены",
+    "en": "Hide it in a clay jar and bury it beside the city wall",
+    "de": "Sie in einem Tongefäß verstecken und an der Stadtmauer vergraben",
+    "uk": "Сховати його в глиняну посудину й закопати біля міського муру"
+   },
+   {
+    "ru": "Сжечь его на площади города",
+    "en": "Burn it in the city square",
+    "de": "Sie auf dem Stadtplatz verbrennen",
+    "uk": "Спалити його на майдані міста"
+   }
+  ],
+  "e": {
+   "ru": "«Так погрузится Вавилон и не встанет» — и слово сбылось.",
+   "en": "“So will Babylon sink, and it will not rise” — and the word came true.",
+   "de": "„So wird Babylon versinken und nicht wieder aufstehen“ – und das Wort traf ein.",
+   "uk": "«Отак потоне Вавилон і не підведеться» — і слово збулося."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Чем кончается книга Йирмеяґу?",
+   "en": "How does the book of Jeremiah end?",
+   "de": "Wie endet das Buch Jirmejahu?",
+   "uk": "Чим закінчується книга Їрмеягу?"
+  },
+  "o": [
+   {
+    "ru": "Пленного царя Йеґояхина выводят из темницы",
+    "en": "The captive king Jehoiachin is brought out of prison",
+    "de": "Der gefangene König Jehojachin wird aus dem Kerker geholt",
+    "uk": "Полоненого царя Єгояхіна виводять із темниці"
+   },
+   {
+    "ru": "Йирмеяґу возвращается в Анатот и сеет поле",
+    "en": "Jeremiah returns to Anathoth and sows his field",
+    "de": "Jirmejahu kehrt nach Anatot zurück und bestellt sein Feld",
+    "uk": "Їрмеягу повертається в Анатот і засіває поле"
+   },
+   {
+    "ru": "Царь Кореш разрешает строить Храм",
+    "en": "King Cyrus allows the Temple to be built",
+    "de": "König Koresch erlaubt, den Tempel zu bauen",
+    "uk": "Цар Кореш дозволяє будувати Храм"
+   },
+   {
+    "ru": "Цидкияґу снова садится на престол",
+    "en": "Zedekiah sits on the throne again",
+    "de": "Zidkijahu sitzt wieder auf dem Thron",
+    "uk": "Цідкіягу знову сідає на престол"
+   }
+  ],
+  "e": {
+   "ru": "После тридцати семи лет плена царь из дома Давида ест за царским столом: род Давида жив.",
+   "en": "After thirty-seven years in captivity a king of the House of David eats at the royal table: the family lives on.",
+   "de": "Nach siebenunddreißig Jahren isst ein König aus dem Haus Davids am Tisch des Königs: Davids Familie lebt.",
+   "uk": "Після тридцяти семи років полону цар із дому Давида їсть за царським столом: рід Давида живий."
+  }
+ }
+]

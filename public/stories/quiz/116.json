@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Что стояло посреди земли в том сне, о котором Невухаднецар написал всем народам?",
+   "en": "What stood in the middle of the earth in the dream that Nebuchadnezzar wrote about to all the peoples?",
+   "de": "Was stand mitten auf der Erde in dem Traum, von dem Newuchadnezar allen Völkern schrieb?",
+   "uk": "Що стояло посеред землі в тому сні, про який Невухаднецар написав усім народам?"
+  },
+  "o": [
+   {
+    "ru": "Дерево до самых небес",
+    "en": "A tree that reached the sky",
+    "de": "Ein Baum, der bis zum Himmel reichte",
+    "uk": "Дерево до самих небес"
+   },
+   {
+    "ru": "Лестница до самых небес",
+    "en": "A ladder that reached the sky",
+    "de": "Eine Leiter, die bis zum Himmel reichte",
+    "uk": "Драбина до самих небес"
+   },
+   {
+    "ru": "Башня из красного кирпича",
+    "en": "A tower of red brick",
+    "de": "Ein Turm aus roten Ziegeln",
+    "uk": "Вежа з червоної цегли"
+   },
+   {
+    "ru": "Гора, покрытая снегом",
+    "en": "A mountain covered with snow",
+    "de": "Ein Berg, der mit Schnee bedeckt war",
+    "uk": "Гора, вкрита снігом"
+   }
+  ],
+  "e": {
+   "ru": "Дерево — это сам царь: в тени его ветвей жили звери и птицы, но с неба прозвучало: «Срубите его!»",
+   "en": "The tree was the king himself: animals and birds lived in its shade, but a voice from heaven called, “Cut it down!”",
+   "de": "Der Baum war der König selbst: In seinem Schatten lebten Tiere und Vögel, doch vom Himmel hieß es: „Fällt ihn!“",
+   "uk": "Дерево — це сам цар: у затінку його гілля жили звірі й птахи, але з неба пролунало: «Зрубайте його!»"
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Почему во сне Невухаднецара от срубленного дерева оставили пень с корнями?",
+   "en": "Why, in Nebuchadnezzar’s dream, was the stump of the tree left with its roots?",
+   "de": "Warum blieb in Newuchadnezars Traum vom gefällten Baum der Stumpf mit den Wurzeln stehen?",
+   "uk": "Чому уві сні Невухаднецара від зрубаного дерева залишили пень із корінням?"
+  },
+  "o": [
+   {
+    "ru": "Царство вернётся к царю, когда он поймёт, Кто правит миром",
+    "en": "The king will get his kingdom back when he understands Who rules the world",
+    "de": "Der König bekommt sein Reich zurück, wenn er begreift, wer die Welt regiert",
+    "uk": "Царство повернеться до царя, коли він зрозуміє, Хто править світом"
+   },
+   {
+    "ru": "Сын царя посадит на том же месте новый сад для всего народа",
+    "en": "The king’s son will plant a new garden for all the people in the same place",
+    "de": "Der Sohn des Königs wird dort einen neuen Garten für das ganze Volk pflanzen",
+    "uk": "Син царя посадить на тому ж місці новий сад для всього народу"
+   },
+   {
+    "ru": "Вавилон сгорит, но его построят заново из того же дерева",
+    "en": "Babylon will burn down but will be rebuilt from the same wood",
+    "de": "Babylon wird abbrennen, aber aus demselben Holz neu gebaut werden",
+    "uk": "Вавилон згорить, але його збудують наново з того ж дерева"
+   },
+   {
+    "ru": "Враги не смогут войти в город, пока корни держат стену",
+    "en": "Enemies cannot enter the city as long as the roots hold up the wall",
+    "de": "Feinde kommen nicht in die Stadt, solange die Wurzeln die Mauer halten",
+    "uk": "Вороги не зможуть увійти до міста, поки коріння тримає мур"
+   }
+  ],
+  "e": {
+   "ru": "Так и вышло: царь поднял глаза к небу — и разум, и царство вернулись к нему.",
+   "en": "And so it was: the king raised his eyes to heaven, and his mind and his kingdom came back to him.",
+   "de": "Und so kam es: Der König hob die Augen zum Himmel, und Verstand und Reich kehrten zu ihm zurück.",
+   "uk": "Так і сталося: цар підвів очі до неба — і розум, і царство повернулися до нього."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Какой совет Даниэль дал Невухаднецару, когда объяснил ему сон о срубленном дереве?",
+   "en": "What advice did Daniel give Nebuchadnezzar after explaining his dream about the tree that was cut down?",
+   "de": "Welchen Rat gab Daniel Newuchadnezar, als er ihm den Traum vom gefällten Baum gedeutet hatte?",
+   "uk": "Яку пораду Даніель дав Невухаднецарові, коли пояснив йому сон про зрубане дерево?"
+  },
+  "o": [
+   {
+    "ru": "Давать цдаку и помогать бедным",
+    "en": "To give tzedakah and help the poor",
+    "de": "Zedaka zu geben und den Armen zu helfen",
+    "uk": "Давати цдаку й допомагати бідним"
+   },
+   {
+    "ru": "Построить вокруг города вторую стену",
+    "en": "To build a second wall around the city",
+    "de": "Eine zweite Mauer um die Stadt zu bauen",
+    "uk": "Збудувати навколо міста другий мур"
+   },
+   {
+    "ru": "Уехать на семь лет в другую страну",
+    "en": "To go away to another country for seven years",
+    "de": "Für sieben Jahre in ein anderes Land zu gehen",
+    "uk": "Поїхати на сім років до іншої країни"
+   },
+   {
+    "ru": "Никому не рассказывать о своём сне",
+    "en": "To tell no one about his dream",
+    "de": "Niemandem von seinem Traum zu erzählen",
+    "uk": "Нікому не розповідати про свій сон"
+   }
+  ],
+  "e": {
+   "ru": "Мудрецы рассказывают: царь послушался и кормил бедных — и приговор отложили на целый год.",
+   "en": "Our Sages tell us that the king listened and fed the poor — and the sentence was put off for a whole year.",
+   "de": "Unsere Weisen erzählen: Der König gab den Armen zu essen – und das Urteil wurde um ein ganzes Jahr aufgeschoben.",
+   "uk": "Мудреці розповідають: цар послухався й годував бідних — і вирок відклали на цілий рік."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Чем питался Невухаднецар, когда потерял рассудок и жил среди зверей?",
+   "en": "What did Nebuchadnezzar eat when he lost his mind and lived among the animals?",
+   "de": "Wovon lebte Newuchadnezar, als er den Verstand verloren hatte und bei den Tieren war?",
+   "uk": "Що їв Невухаднецар, коли втратив розум і жив серед звірів?"
+  },
+  "o": [
+   {
+    "ru": "Травой, как быки",
+    "en": "Grass, like the oxen",
+    "de": "Von Gras, wie die Ochsen",
+    "uk": "Траву, як воли"
+   },
+   {
+    "ru": "Мёдом, как медведи",
+    "en": "Honey, like the bears",
+    "de": "Von Honig, wie die Bären",
+    "uk": "Мед, як ведмеді"
+   },
+   {
+    "ru": "Зерном, как птицы",
+    "en": "Grain, like the birds",
+    "de": "Von Körnern, wie die Vögel",
+    "uk": "Зерно, як птахи"
+   },
+   {
+    "ru": "Рыбой, как цапли",
+    "en": "Fish, like the herons",
+    "de": "Von Fischen, wie die Reiher",
+    "uk": "Рибу, як чаплі"
+   }
+  ],
+  "e": {
+   "ru": "Только что он хвалился: «Не это ли великий Вавилон, который построил я!» — и в тот же час потерял всё.",
+   "en": "He had just boasted, “Is this not great Babylon, which I have built?” — and in that same hour he lost everything.",
+   "de": "Eben noch prahlte er: „Ist das nicht das große Babylon, das ich gebaut habe?“ – und in derselben Stunde verlor er alles.",
+   "uk": "Щойно він вихвалявся: «Чи не це великий Вавилон, який збудував я!» — і тієї ж години втратив усе."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Что сделал Невухаднецар, прежде чем к нему вернулся разум?",
+   "en": "What did Nebuchadnezzar do just before his mind came back to him?",
+   "de": "Was tat Newuchadnezar, bevor sein Verstand zu ihm zurückkehrte?",
+   "uk": "Що зробив Невухаднецар, перш ніж до нього повернувся розум?"
+  },
+  "o": [
+   {
+    "ru": "Поднял глаза к небу",
+    "en": "He raised his eyes to heaven",
+    "de": "Er hob die Augen zum Himmel",
+    "uk": "Підвів очі до неба"
+   },
+   {
+    "ru": "Выпил целебный отвар",
+    "en": "He drank a healing potion",
+    "de": "Er trank einen heilenden Trank",
+    "uk": "Випив цілющий відвар"
+   },
+   {
+    "ru": "Вернулся в свой дворец",
+    "en": "He went back to his palace",
+    "de": "Er ging in seinen Palast zurück",
+    "uk": "Повернувся до свого палацу"
+   },
+   {
+    "ru": "Искупался в реке Прат",
+    "en": "He bathed in the Euphrates",
+    "de": "Er badete im Euphrat",
+    "uk": "Скупався в річці Прат"
+   }
+  ],
+  "e": {
+   "ru": "Потом он благословил Всевышнего и написал всему миру: «Ходящих в гордости Он может смирить».",
+   "en": "Then he blessed the Almighty and wrote to the whole world: “Those who walk in pride He is able to humble.”",
+   "de": "Dann segnete er den Allmächtigen und schrieb der ganzen Welt: „Wer voller Hochmut geht, den kann Er demütigen.“",
+   "uk": "Потім він благословив Всевишнього й написав усьому світові: «Тих, хто ходить у гордощах, Він може впокорити»."
+  }
+ }
+]

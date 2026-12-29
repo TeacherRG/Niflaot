@@ -1,10 +1,12 @@
 /**
  * Sections that are Hebrew text without a translation — «Хумаш с Раши» (`#/reading/chumash`), «Мишне Тора» (`#/rambam`),
- * Tanya (`#/tanya`) and the sicha text (`#/sicha`): the slides are there, but the text itself is only Hebrew. A player who
+ * Tanya (`#/tanya`), the sicha text (`#/sicha`) and the maamar by days (`#/maamar`): the slides are there, but the text itself is only Hebrew. A player who
  * said «Не знаю букв» (src/core/hebrewLevel.ts) does not see them — nor in the menu, nor among the courses (owner, 12.12.2026:
  * «если человек отметил, что он не знает букв, убрать всё, что только на иврите без переводов»); they appear by themselves
  * once he learned to read words in «Святой язык» — the part «Чтение», words by syllables (`rw:` items, 24 in 4 units):
  * `READ_WORDS` of them met in the course — or when he changes the level.
+ * A maamar that has a translation in the reader's language (`maamarTr`, src/maamarim/index.ts — owner, 24.12.2026) is not
+ * Hebrew-only for him: the callers (App.tsx, Panels.tsx, MashalPage.tsx) open it to everyone, and the page starts on the translation.
  * Kept light: no course data, just the stored store (`niflaot:lashon`, src/core/lashonStore.ts).
  */
 import { useEffect, useState } from 'react';
@@ -30,7 +32,7 @@ export const hebrewOnlyOk = (level: HebrewLevel = hebrewLevel()): boolean => lev
 
 /** routes of the Hebrew-only sections (`#/tanya/ka-6` — an article in translation — is not one of them) */
 export const isHebrewOnlyRoute = (slug?: string, view?: string): boolean =>
-  slug === 'rambam' || slug === 'sofer' || slug === 'sicha' || (slug === 'tanya' && view !== 'ka-6') || (slug === 'reading' && view === 'chumash');
+  slug === 'rambam' || slug === 'sofer' || slug === 'sicha' || slug === 'maamar' || (slug === 'tanya' && view !== 'ka-6') || (slug === 'reading' && view === 'chumash');
 
 export function useHebrewOnlyOk(): boolean {
   const [ok, set] = useState(hebrewOnlyOk);

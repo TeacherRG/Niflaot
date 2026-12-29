@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Что евреи сберегли в египетском рабстве, как рассказывает мидраш?",
+   "en": "What did the Jewish people keep safe while they were slaves in Egypt, as the Midrash tells?",
+   "de": "Was bewahrten die Juden in der Sklaverei in Ägypten, wie der Midrasch erzählt?",
+   "uk": "Що євреї зберегли в єгипетському рабстві, як розповідає мідраш?"
+  },
+  "o": [
+   {
+    "ru": "Свои имена и свой язык",
+    "en": "Their names and their language",
+    "de": "Ihre Namen und ihre Sprache",
+    "uk": "Свої імена і свою мову"
+   },
+   {
+    "ru": "Свои стада и свои шатры",
+    "en": "Their flocks and their tents",
+    "de": "Ihre Herden und ihre Zelte",
+    "uk": "Свої стада і свої шатра"
+   },
+   {
+    "ru": "Своё серебро и своё золото",
+    "en": "Their silver and their gold",
+    "de": "Ihr Silber und ihr Gold",
+    "uk": "Своє срібло і своє золото"
+   },
+   {
+    "ru": "Свои поля и свои колодцы",
+    "en": "Their fields and their wells",
+    "de": "Ihre Felder und ihre Brunnen",
+    "uk": "Свої поля і свої колодязі"
+   }
+  ],
+  "e": {
+   "ru": "А ещё они двенадцать месяцев хранили тайну о том, как будут уходить.",
+   "en": "And for twelve months they kept the secret of what they would do before leaving.",
+   "de": "Und zwölf Monate lang bewahrten sie das Geheimnis, was sie vor dem Auszug tun werden.",
+   "uk": "А ще вони дванадцять місяців зберігали таємницю про те, як будуть відходити."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Кто, по словам мудрецов, прыгнул в волны, когда море ещё не расступилось?",
+   "en": "Who, according to our Sages, jumped into the waves when the sea had not yet split?",
+   "de": "Wer sprang, wie unsere Weisen erzählen, in die Wellen, als sich das Meer noch nicht geteilt hatte?",
+   "uk": "Хто, за словами мудреців, стрибнув у хвилі, коли море ще не розступилося?"
+  },
+  "o": [
+   {
+    "ru": "Нахшон, сын Аминадава",
+    "en": "Nahshon the son of Amminadab",
+    "de": "Nachschon, der Sohn Aminadaws",
+    "uk": "Нахшон, син Амінадава"
+   },
+   {
+    "ru": "Калев, сын Йефуне",
+    "en": "Caleb the son of Jephunneh",
+    "de": "Kalew, der Sohn Jefunnes",
+    "uk": "Калев, син Єфуне"
+   },
+   {
+    "ru": "Йеґошуа, сын Нуна",
+    "en": "Joshua the son of Nun",
+    "de": "Jehoschua, der Sohn Nuns",
+    "uk": "Єгошуа, син Нуна"
+   },
+   {
+    "ru": "Пинхас, сын Элазара",
+    "en": "Pinchas the son of Elazar",
+    "de": "Pinchas, der Sohn Elasars",
+    "uk": "Пінхас, син Елазара"
+   }
+  ],
+  "e": {
+   "ru": "Он был из колена Йеґуды и сказал: «Я войду первым!»",
+   "en": "He was from the tribe of Judah, and he said, “I will go in first!”",
+   "de": "Er war aus dem Stamm Jehuda und sagte: „Ich gehe als Erster hinein!“",
+   "uk": "Він був із коліна Єгуди і сказав: «Я ввійду перший!»"
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Почему, по одному из ответов мидраша, море побежало именно перед гробом Йосефа?",
+   "en": "Why, in one of the Midrash’s answers, did the sea run from the coffin of Yosef?",
+   "de": "Warum floh das Meer, nach einer Antwort im Midrasch, gerade vor dem Sarg von Josef?",
+   "uk": "Чому, за однією з відповідей мідраша, море побігло саме перед труною Йосефа?"
+  },
+  "o": [
+   {
+    "ru": "Йосеф сам когда-то убежал от греха",
+    "en": "Yosef himself had once run away from sin",
+    "de": "Josef war selbst einmal vor der Sünde weggelaufen",
+    "uk": "Йосеф сам колись утік від гріха"
+   },
+   {
+    "ru": "Йосеф правил Египтом и его реками",
+    "en": "Yosef had ruled over Egypt and its rivers",
+    "de": "Josef hatte über Ägypten und seine Flüsse geherrscht",
+    "uk": "Йосеф правив Єгиптом і його річками"
+   },
+   {
+    "ru": "Йосеф видел это море в своём сне",
+    "en": "Yosef had seen this sea in his dream",
+    "de": "Josef hatte dieses Meer in seinem Traum gesehen",
+    "uk": "Йосеф бачив це море у своєму сні"
+   },
+   {
+    "ru": "Йосеф спас Египет от голода",
+    "en": "Yosef had saved Egypt from famine",
+    "de": "Josef hatte Ägypten vor dem Hunger gerettet",
+    "uk": "Йосеф урятував Єгипет від голоду"
+   }
+  ],
+  "e": {
+   "ru": "В Египте Йосефа уговаривали поступить плохо, а он вырвался и убежал.",
+   "en": "In Egypt someone tried to talk Yosef into doing wrong, but he broke loose and ran away.",
+   "de": "In Ägypten wollte man Josef zu etwas Schlechtem überreden, aber er riss sich los und lief weg.",
+   "uk": "В Єгипті Йосефа вмовляли вчинити погано, а він вирвався і втік."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Какая река, как сказано в Теґилим, повернула назад, когда побежало море?",
+   "en": "Which river turned back when the sea ran, as it says in Tehillim?",
+   "de": "Welcher Fluss kehrte um, als das Meer floh, wie es in Tehillim steht?",
+   "uk": "Яка річка, як сказано в Тегілім, повернула назад, коли побігло море?"
+  },
+  "o": [
+   {
+    "ru": "Ярден",
+    "en": "The Jordan",
+    "de": "Der Jarden",
+    "uk": "Ярден"
+   },
+   {
+    "ru": "Нил",
+    "en": "The Nile",
+    "de": "Der Nil",
+    "uk": "Ніл"
+   },
+   {
+    "ru": "Прат",
+    "en": "The Euphrates",
+    "de": "Der Euphrat",
+    "uk": "Прат"
+   },
+   {
+    "ru": "Кишон",
+    "en": "The Kishon",
+    "de": "Der Kischon",
+    "uk": "Кішон"
+   }
+  ],
+  "e": {
+   "ru": "Мидраш говорит: убежал главный мастер — разбежалась вся мастерская.",
+   "en": "The Midrash says: when the master craftsman runs, the whole workshop runs.",
+   "de": "Der Midrasch sagt: Läuft der Meister weg, dann läuft die ganze Werkstatt weg.",
+   "uk": "Мідраш каже: утік головний майстер — розбіглася вся майстерня."
+  }
+ },
+ {
+  "p": 5,
+  "h": 1,
+  "q": {
+   "ru": "От Кого бежит море, как оно само отвечает Моше в мидраше?",
+   "en": "Before Whom is the sea running, as it answers Moshe in the Midrash?",
+   "de": "Vor Wem flieht das Meer, wie es Mosche im Midrasch antwortet?",
+   "uk": "Перед Ким біжить море, як воно саме відповідає Моше в мідраші?"
+  },
+  "o": [
+   {
+    "ru": "Перед Б-гом Яакова, Владыкой земли",
+    "en": "Before the G-d of Yaakov, Master of the earth",
+    "de": "Vor dem G-tt Jaakows, dem Gebieter der Erde",
+    "uk": "Перед Б-гом Яакова, Владикою землі"
+   },
+   {
+    "ru": "Перед Моше, потому что он старше",
+    "en": "Before Moshe, because he is older",
+    "de": "Vor Mosche, weil er älter ist",
+    "uk": "Перед Моше, бо він старший"
+   },
+   {
+    "ru": "Перед фараоном и его колесницами",
+    "en": "Before Pharaoh and his chariots",
+    "de": "Vor dem Pharao und seinen Streitwagen",
+    "uk": "Перед фараоном і його колісницями"
+   },
+   {
+    "ru": "Перед коленом Биньямина",
+    "en": "Before the tribe of Benjamin",
+    "de": "Vor dem Stamm Binjamin",
+    "uk": "Перед коліном Біньяміна"
+   }
+  ],
+  "e": {
+   "ru": "Море говорит, что оно старше человека: его сотворили в третий день, а человека — в шестой.",
+   "en": "The sea says it is older than man: it was created on the third day, and man on the sixth.",
+   "de": "Das Meer sagt, dass es älter ist als der Mensch: Es wurde am dritten Tag erschaffen, er am sechsten.",
+   "uk": "Море каже, що воно старше за людину: його створено третього дня, а людину — шостого."
+  }
+ }
+]

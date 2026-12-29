@@ -1,0 +1,209 @@
+[
+ {
+  "p": 2,
+  "q": {
+   "ru": "Что воины Реувена, Гада и половины колена Менаше построили у Ярдена по дороге домой?",
+   "en": "What did the warriors of Reuben, Gad and half of Manasseh build by the Jordan on their way home?",
+   "de": "Was bauten die Krieger von Reuwen, Gad und dem halben Stamm Menasche auf dem Heimweg am Jarden?",
+   "uk": "Що воїни Реувена, Ґада й половини коліна Менаше збудували біля Ярдену дорогою додому?"
+  },
+  "o": [
+   {
+    "ru": "Большой жертвенник",
+    "en": "A great altar",
+    "de": "Einen großen Altar",
+    "uk": "Великий жертовник"
+   },
+   {
+    "ru": "Каменный мост",
+    "en": "A stone bridge",
+    "de": "Eine steinerne Brücke",
+    "uk": "Кам’яний міст"
+   },
+   {
+    "ru": "Крепость с башнями",
+    "en": "A fortress with towers",
+    "de": "Eine Festung mit Türmen",
+    "uk": "Фортецю з вежами"
+   },
+   {
+    "ru": "Дворец для Йеґошуа",
+    "en": "A palace for Joshua",
+    "de": "Einen Palast für Jehoschua",
+    "uk": "Палац для Єгошуа"
+   }
+  ],
+  "e": {
+   "ru": "Жертвенник был виден издалека, и по стране сразу полетел тревожный слух.",
+   "en": "The altar could be seen from far away, and an alarming rumor flew through the country at once.",
+   "de": "Der Altar war weithin sichtbar, und sofort flog ein beunruhigendes Gerücht durchs Land.",
+   "uk": "Жертовник було видно здалеку, і країною одразу полетіла тривожна чутка."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Почему Израиль собрался на войну с коленами, жившими за Ярденом?",
+   "en": "Why did Israel gather for war against the tribes that lived across the Jordan?",
+   "de": "Warum sammelte sich Israel zum Krieg gegen die Stämme jenseits des Jarden?",
+   "uk": "Чому Ізраїль зібрався на війну з колінами, що жили за Ярденом?"
+  },
+  "o": [
+   {
+    "ru": "Решил, что они отвернулись от Г-спода",
+    "en": "They thought those tribes had turned away from the L-rd",
+    "de": "Man glaubte, sie hätten sich vom Ewigen abgewandt",
+    "uk": "Вирішив, що вони відвернулися від Г-спода"
+   },
+   {
+    "ru": "Узнал, что они выбрали себе царя",
+    "en": "They heard that those tribes had chosen a king",
+    "de": "Man hörte, sie hätten sich einen König gewählt",
+    "uk": "Дізнався, що вони обрали собі царя"
+   },
+   {
+    "ru": "Хотел забрать себе их пастбища",
+    "en": "They wanted to take their pastures",
+    "de": "Man wollte ihre Weiden für sich haben",
+    "uk": "Хотів забрати собі їхні пасовища"
+   },
+   {
+    "ru": "Рассердился, что они ушли без спроса",
+    "en": "They were angry that those tribes had left without asking",
+    "de": "Man war böse, weil sie ohne Erlaubnis gegangen waren",
+    "uk": "Розсердився, що вони пішли без дозволу"
+   }
+  ],
+  "e": {
+   "ru": "Помня беду из-за Ахана, народ боялся, что вина немногих ляжет на всех.",
+   "en": "Remembering the trouble with Achan, the people feared that the guilt of a few would fall on everyone.",
+   "de": "Das Volk dachte an das Unglück mit Achan und fürchtete, dass die Schuld weniger alle trifft.",
+   "uk": "Пам’ятаючи лихо через Ахана, народ боявся, що провина небагатьох ляже на всіх."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Кого Израиль послал поговорить с заречными коленами, прежде чем начать войну?",
+   "en": "Whom did Israel send to talk to the tribes across the Jordan before starting a war?",
+   "de": "Wen schickte Israel zu den Stämmen jenseits des Jarden, um vor einem Krieg erst zu reden?",
+   "uk": "Кого Ізраїль послав поговорити із зарічними колінами, перш ніж почати війну?"
+  },
+  "o": [
+   {
+    "ru": "Пинхаса-коэна и десять глав колен",
+    "en": "Pinchas the Kohen and ten tribal leaders",
+    "de": "Den Kohen Pinchas und zehn Oberhäupter",
+    "uk": "Пінхаса-коена й десятьох голів колін"
+   },
+   {
+    "ru": "Калева и двух разведчиков, бывших в Йерихо",
+    "en": "Caleb and the two spies who had been in Jericho",
+    "de": "Kalew und die zwei Kundschafter, die in Jericho waren",
+    "uk": "Калева й двох розвідників, що були в Єріхо"
+   },
+   {
+    "ru": "Двору и Барака",
+    "en": "Deborah and Barak",
+    "de": "Dewora und Barak",
+    "uk": "Двору й Барака"
+   },
+   {
+    "ru": "Старейшин города Гивона",
+    "en": "The elders of the city of Gibeon",
+    "de": "Die Ältesten der Stadt Giwon",
+    "uk": "Старійшин міста Ґівона"
+   }
+  ],
+  "e": {
+   "ru": "Сначала спросили и выслушали — и один честный разговор предотвратил войну.",
+   "en": "First they asked and listened, and one honest talk prevented a war.",
+   "de": "Erst fragte man und hörte zu, und ein ehrliches Gespräch verhinderte den Krieg.",
+   "uk": "Спершу спитали й вислухали — і одна чесна розмова відвернула війну."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Чего боялись заречные колена, когда строили жертвенник у Ярдена?",
+   "en": "What were the tribes across the Jordan afraid of when they built the altar by the river?",
+   "de": "Wovor hatten die Stämme jenseits des Jarden Angst, als sie den Altar am Fluss bauten?",
+   "uk": "Чого боялися зарічні коліна, коли будували жертовник біля Ярдену?"
+  },
+  "o": [
+   {
+    "ru": "Что их детям скажут: «Нет вам доли в Г-споде»",
+    "en": "That their children would be told, “You have no share in the L-rd”",
+    "de": "Dass man ihren Kindern sagt: „Ihr habt keinen Anteil am Ewigen“",
+    "uk": "Що їхнім дітям скажуть: «Немає вам частки в Г-споді»"
+   },
+   {
+    "ru": "Что река разольётся и смоет их дома вместе со стадами",
+    "en": "That the river would flood and wash away their homes and flocks",
+    "de": "Dass der Fluss über die Ufer tritt und ihre Häuser und Herden fortreißt",
+    "uk": "Що річка розіллється й змиє їхні домівки разом з отарами"
+   },
+   {
+    "ru": "Что Йеґошуа отдаст их землю другим коленам",
+    "en": "That Joshua would give their land to other tribes",
+    "de": "Dass Jehoschua ihr Land anderen Stämmen gibt",
+    "uk": "Що Єгошуа віддасть їхню землю іншим колінам"
+   },
+   {
+    "ru": "Что враги захватят Мишкан в Шило",
+    "en": "That enemies would capture the Mishkan at Shiloh",
+    "de": "Dass Feinde den Mischkan in Schilo erobern",
+    "uk": "Що вороги захоплять Мішкан у Шило"
+   }
+  ],
+  "e": {
+   "ru": "Жертвенник был не для жертв, а для памяти: по обе стороны реки живёт один народ.",
+   "en": "The altar was not for offerings but for memory: one people lives on both sides of the river.",
+   "de": "Der Altar war nicht für Opfergaben, sondern zur Erinnerung: Auf beiden Seiten des Flusses lebt ein Volk.",
+   "uk": "Жертовник був не для жертв, а для пам’яті: по обидва боки річки живе один народ."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Что значит «Эд» — имя жертвенника, который заречные колена построили у Ярдена?",
+   "en": "What does “Ed” mean, the name of the altar that the tribes across the Jordan built by the river?",
+   "de": "Was bedeutet „Ed“, der Name des Altars, den die Stämme jenseits des Jarden am Fluss bauten?",
+   "uk": "Що означає «Ед» — ім’я жертовника, який зарічні коліна збудували біля Ярдену?"
+  },
+  "o": [
+   {
+    "ru": "Свидетель",
+    "en": "Witness",
+    "de": "Zeuge",
+    "uk": "Свідок"
+   },
+   {
+    "ru": "Победа",
+    "en": "Victory",
+    "de": "Sieg",
+    "uk": "Перемога"
+   },
+   {
+    "ru": "Граница",
+    "en": "Border",
+    "de": "Grenze",
+    "uk": "Кордон"
+   },
+   {
+    "ru": "Подарок",
+    "en": "Gift",
+    "de": "Geschenk",
+    "uk": "Подарунок"
+   }
+  ],
+  "e": {
+   "ru": "Он свидетельствовал для будущих поколений, что Г-сподь — Б-г и тех, кто живёт за рекой.",
+   "en": "It was to testify to later generations that the L-rd is also the G-d of those across the river.",
+   "de": "Er bezeugte für spätere Generationen, dass der Ewige auch der G-tt derer jenseits des Flusses ist.",
+   "uk": "Він свідчив майбутнім поколінням, що Г-сподь — Б-г і тих, хто живе за річкою."
+  }
+ }
+]

@@ -38,8 +38,10 @@ import {
   type ZipState,
   type ZipVerse,
 } from '../core/zip';
+import { torahBookName, type TorahBook } from '../core/torahPlace';
 
-const BOOK = { ru: 'Берешит', en: 'Genesis', de: 'Bereschit' } as const;
+/** the book in the title of the verse: in English — as Sefaria and the translation name it («Genesis 1:1») */
+const bookTitle = (book: TorahBook, locale: string) => (locale === 'ru' || locale === 'de' ? torahBookName(book, locale) : book);
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
 /**
@@ -112,7 +114,7 @@ export function ZipPage() {
 
   const n = board.n;
   const reached = reachedCount(board, line);
-  const title = `${BOOK[locale as keyof typeof BOOK] ?? BOOK.en} ${verse.ch}${locale === 'de' ? ',' : ':'}${verse.v}`;
+  const title = `${bookTitle(verse.book, locale)} ${verse.ch}${locale === 'de' ? ',' : ':'}${verse.v}`;
   const solvedCount = pool.filter((z) => state.d[z.ref]).length;
 
   const update = (next: Cell[], used = hints) => {

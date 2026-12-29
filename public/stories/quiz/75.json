@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "С каких слов начал Йирмеяґу, когда спросил Всевышнего, почему злодеям хорошо?",
+   "en": "With what words did Jeremiah begin when he asked the Almighty why the wicked do well?",
+   "de": "Mit welchen Worten begann Jirmejahu, als er den Allmächtigen fragte, warum es den Bösen gut geht?",
+   "uk": "З яких слів почав Їрмеягу, коли запитав Всевишнього, чому лиходіям добре?"
+  },
+  "o": [
+   {
+    "ru": "Прав Ты, Г-споди",
+    "en": "You are right, L-rd",
+    "de": "Du bist im Recht, Ewiger",
+    "uk": "Правий Ти, Г-споди"
+   },
+   {
+    "ru": "Я устал ждать ответа",
+    "en": "I am tired of waiting for an answer",
+    "de": "Ich bin es müde, auf Antwort zu warten",
+    "uk": "Я втомився чекати на відповідь"
+   },
+   {
+    "ru": "Накажи моих врагов сегодня",
+    "en": "Punish my enemies today",
+    "de": "Bestrafe meine Feinde noch heute",
+    "uk": "Покарай моїх ворогів сьогодні"
+   },
+   {
+    "ru": "Я больше не буду пророком",
+    "en": "I will not be a prophet anymore",
+    "de": "Ich will kein Prophet mehr sein",
+    "uk": "Я більше не буду пророком"
+   }
+  ],
+  "e": {
+   "ru": "Сначала «Ты прав», потом «и всё же»: так спорит не бунтарь, а сын.",
+   "en": "First “You are right,” then “and still”: that is how a son argues, not a rebel.",
+   "de": "Erst „Du bist im Recht“, dann „und doch“: So streitet kein Rebell, sondern ein Sohn.",
+   "uk": "Спершу «Ти правий», потім «і все ж»: так сперечається не бунтар, а син."
+  }
+ },
+ {
+  "p": 1,
+  "q": {
+   "ru": "Кто сговорился против Йирмеяґу, чтобы заставить его молчать?",
+   "en": "Who plotted against Jeremiah to make him keep silent?",
+   "de": "Wer verschwor sich gegen Jirmejahu, damit er schweigt?",
+   "uk": "Хто змовився проти Їрмеягу, щоб змусити його мовчати?"
+  },
+  "o": [
+   {
+    "ru": "Его земляки из Анатота",
+    "en": "His own townsmen from Anathoth",
+    "de": "Seine Landsleute aus Anatot",
+    "uk": "Його земляки з Анатота"
+   },
+   {
+    "ru": "Купцы из Цора",
+    "en": "Merchants from Tyre",
+    "de": "Kaufleute aus Zor",
+    "uk": "Купці з Цора"
+   },
+   {
+    "ru": "Послы египетского царя",
+    "en": "Envoys sent by the king of Egypt",
+    "de": "Gesandte des Königs von Ägypten",
+    "uk": "Посли єгипетського царя"
+   },
+   {
+    "ru": "Пастухи из Моава",
+    "en": "Shepherds from Moab",
+    "de": "Hirten aus Moaw",
+    "uk": "Пастухи з Моава"
+   }
+  ],
+  "e": {
+   "ru": "Труднее всего говорить правду своим: против пророка были соседи и родня.",
+   "en": "It is hardest to tell the truth to your own: neighbors and relatives were against the prophet.",
+   "de": "Am schwersten sagt man den eigenen Leuten die Wahrheit: Nachbarn und Verwandte waren gegen ihn.",
+   "uk": "Найважче казати правду своїм: проти пророка були сусіди й рідня."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Как мудрецы понимают слова, сказанные Йирмеяґу: «извлечь драгоценное из ничтожного»?",
+   "en": "How do our Sages understand the words told to Jeremiah: “bring out what is precious from what is worthless”?",
+   "de": "Wie verstehen unsere Weisen die Worte an Jirmejahu, „Kostbares aus Wertlosem herauszuholen“?",
+   "uk": "Як мудреці розуміють слова, сказані Їрмеягу: «видобути коштовне з нікчемного»?"
+  },
+  "o": [
+   {
+    "ru": "Помочь плохому человеку стать хорошим",
+    "en": "To help a bad person become good",
+    "de": "Einem schlechten Menschen helfen, gut zu werden",
+    "uk": "Допомогти поганій людині стати доброю"
+   },
+   {
+    "ru": "Найти золото в пустой породе",
+    "en": "To find gold in worthless rock",
+    "de": "Gold in wertlosem Gestein finden",
+    "uk": "Знайти золото в порожній породі"
+   },
+   {
+    "ru": "Продать старые вещи дороже новых",
+    "en": "To sell old things for more than new ones",
+    "de": "Alte Dinge teurer verkaufen als neue",
+    "uk": "Продати старі речі дорожче за нові"
+   },
+   {
+    "ru": "Уйти от плохих людей и жить одному",
+    "en": "To leave bad people and live alone",
+    "de": "Schlechte Menschen verlassen und allein leben",
+    "uk": "Піти від поганих людей і жити самому"
+   }
+  ],
+  "e": {
+   "ru": "Кто открывает в другом доброе, тот становится «как уста» Всевышнего.",
+   "en": "Whoever draws out the good in another becomes “like the mouth” of the Almighty.",
+   "de": "Wer in einem anderen das Gute ans Licht holt, wird „wie der Mund“ des Allmächtigen.",
+   "uk": "Хто відкриває в іншому добре, той стає «наче уста» Всевишнього."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Что Всевышний запретил Йирмеяґу, чтобы сама его жизнь стала знаком для народа?",
+   "en": "What did the Almighty forbid Jeremiah, so that his very life would be a sign to the people?",
+   "de": "Was verbot der Allmächtige Jirmejahu, damit sein Leben selbst ein Zeichen für das Volk ist?",
+   "uk": "Що Всевишній заборонив Їрмеягу, щоб саме його життя стало знаком для народу?"
+  },
+  "o": [
+   {
+    "ru": "Заводить семью и ходить на пиры",
+    "en": "To start a family and go to feasts",
+    "de": "Eine Familie zu gründen und auf Feste zu gehen",
+    "uk": "Створювати родину й ходити на бенкети"
+   },
+   {
+    "ru": "Есть хлеб и пить воду",
+    "en": "To eat bread and drink water",
+    "de": "Brot zu essen und Wasser zu trinken",
+    "uk": "Їсти хліб і пити воду"
+   },
+   {
+    "ru": "Записывать свои пророчества",
+    "en": "To write down his prophecies",
+    "de": "Seine Prophezeiungen aufzuschreiben",
+    "uk": "Записувати свої пророцтва"
+   },
+   {
+    "ru": "Входить в Йерушалаим через ворота",
+    "en": "To enter Jerusalem through the gates",
+    "de": "Jeruschalajim durch die Tore zu betreten",
+    "uk": "Входити до Єрушалаїма крізь браму"
+   }
+  ],
+  "e": {
+   "ru": "Он заранее жил так, как скоро будут жить все: без свадеб и праздников.",
+   "en": "He lived ahead of time as everyone would soon live: without weddings or celebrations.",
+   "de": "Er lebte schon im Voraus so, wie bald alle leben würden: ohne Hochzeiten und Feste.",
+   "uk": "Він заздалегідь жив так, як скоро житимуть усі: без весіль і свят."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "О чём молился Йирмеяґу во время страшной засухи?",
+   "en": "What did Jeremiah pray for during the terrible drought?",
+   "de": "Worum betete Jirmejahu während der schrecklichen Dürre?",
+   "uk": "Про що молився Їрмеягу під час страшної посухи?"
+  },
+  "o": [
+   {
+    "ru": "О помощи народу, который сам обличал",
+    "en": "Help for the people he himself had rebuked",
+    "de": "Um Hilfe für das Volk, das er selbst getadelt hatte",
+    "uk": "Про допомогу народові, який сам картав"
+   },
+   {
+    "ru": "О спокойном доме для себя в какой-нибудь другой стране",
+    "en": "A quiet house for himself in some other land far away",
+    "de": "Um ein ruhiges Haus für sich selbst in irgendeinem anderen Land",
+    "uk": "Про спокійний дім для себе в якійсь іншій країні"
+   },
+   {
+    "ru": "О богатом урожае для себя одного",
+    "en": "A rich harvest for himself alone",
+    "de": "Um eine reiche Ernte für sich allein",
+    "uk": "Про багатий урожай для себе самого"
+   },
+   {
+    "ru": "О победе над войском Египта",
+    "en": "Victory over the army of Egypt",
+    "de": "Um den Sieg über das Heer Ägyptens",
+    "uk": "Про перемогу над військом Єгипту"
+   }
+  ],
+  "e": {
+   "ru": "Ворчун жалуется на людей, а пророк молится за них.",
+   "en": "A grumbler complains about people; a prophet prays for them.",
+   "de": "Ein Nörgler beklagt sich über die Menschen, ein Prophet betet für sie.",
+   "uk": "Буркотун скаржиться на людей, а пророк молиться за них."
+  }
+ }
+]

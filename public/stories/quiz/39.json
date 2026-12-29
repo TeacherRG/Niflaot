@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "Чего Тора запрещает царю Израиля умножать сверх меры?",
+   "en": "What does the Torah forbid a king of Israel to pile up too much of?",
+   "de": "Wovon darf ein König von Israel laut der Tora nicht zu viel anhäufen?",
+   "uk": "Чого Тора забороняє цареві Ізраїлю множити понад міру?"
+  },
+  "o": [
+   {
+    "ru": "Коней, серебра и золота",
+    "en": "Horses, silver and gold",
+    "de": "Von Pferden, Silber und Gold",
+    "uk": "Коней, срібла й золота"
+   },
+   {
+    "ru": "Книг, свитков и перьев",
+    "en": "Books, scrolls and pens",
+    "de": "Von Büchern, Rollen und Federn",
+    "uk": "Книг, сувоїв і пер"
+   },
+   {
+    "ru": "Полей, садов и колодцев",
+    "en": "Fields, gardens and wells",
+    "de": "Von Feldern, Gärten und Brunnen",
+    "uk": "Полів, садів і колодязів"
+   },
+   {
+    "ru": "Песен, арф и флейт",
+    "en": "Songs, harps and flutes",
+    "de": "Von Liedern, Harfen und Flöten",
+    "uk": "Пісень, арф і флейт"
+   }
+  ],
+  "e": {
+   "ru": "Есть и третий запрет — не умножать жён. Всё это — «чтобы не отвратилось сердце его».",
+   "en": "There is a third rule, too: not to take too many wives — “so that his heart does not turn away.”",
+   "de": "Es gibt noch ein drittes Verbot: nicht zu viele Frauen zu nehmen, „damit sein Herz nicht abweicht“.",
+   "uk": "Є й третя заборона — не множити дружин. Усе це — «щоб не відвернулося серце його»."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Кто разорвал свой новый плащ на двенадцать кусков?",
+   "en": "Who tore his new cloak into twelve pieces?",
+   "de": "Wer zerriss seinen neuen Mantel in zwölf Stücke?",
+   "uk": "Хто розірвав свій новий плащ на дванадцять шматків?"
+  },
+  "o": [
+   {
+    "ru": "Пророк Ахия",
+    "en": "The prophet Ahijah",
+    "de": "Der Prophet Achija",
+    "uk": "Пророк Ахія"
+   },
+   {
+    "ru": "Пророк Элияґу",
+    "en": "The prophet Elijah",
+    "de": "Der Prophet Elijahu",
+    "uk": "Пророк Еліягу"
+   },
+   {
+    "ru": "Царь Рехавам",
+    "en": "King Rehoboam",
+    "de": "König Rechawam",
+    "uk": "Цар Рехавам"
+   },
+   {
+    "ru": "Царь Шломо",
+    "en": "King Solomon",
+    "de": "König Schlomo",
+    "uk": "Цар Шломо"
+   }
+  ],
+  "e": {
+   "ru": "Десять кусков он отдал Йероваму: десять колен отойдут от дома Давида.",
+   "en": "He gave ten pieces to Jeroboam: ten tribes would break away from the house of David.",
+   "de": "Zehn Stücke gab er Jarowam: Zehn Stämme werden sich vom Haus David trennen.",
+   "uk": "Десять шматків він віддав Єровамові: десять колін відійдуть від дому Давида."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Какой сын Шломо стал царём после него?",
+   "en": "Which son of Solomon became king after him?",
+   "de": "Welcher Sohn Schlomos wurde nach ihm König?",
+   "uk": "Який син Шломо став царем після нього?"
+  },
+  "o": [
+   {
+    "ru": "Рехавам",
+    "en": "Rehoboam",
+    "de": "Rechawam",
+    "uk": "Рехавам"
+   },
+   {
+    "ru": "Йеровам",
+    "en": "Jeroboam",
+    "de": "Jarowam",
+    "uk": "Єровам"
+   },
+   {
+    "ru": "Адония",
+    "en": "Adonijah",
+    "de": "Adonijahu",
+    "uk": "Адонія"
+   },
+   {
+    "ru": "Йеґошафат",
+    "en": "Jehoshaphat",
+    "de": "Jehoschafat",
+    "uk": "Єгошафат"
+   }
+  ],
+  "e": {
+   "ru": "Он ответил народу грубо, и от дома Давида ушли десять колен.",
+   "en": "He answered the people harshly, and ten tribes left the house of David.",
+   "de": "Er antwortete dem Volk grob, und zehn Stämme verließen das Haus David.",
+   "uk": "Він відповів народові грубо, і від дому Давида пішли десять колін."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Что старцы посоветовали царю Рехаваму?",
+   "en": "What did the elders advise King Rehoboam to do?",
+   "de": "Was rieten die Ältesten König Rechawam?",
+   "uk": "Що старці порадили цареві Рехавамові?"
+  },
+  "o": [
+   {
+    "ru": "Служить народу и говорить с ним по-доброму",
+    "en": "To serve the people and speak to them kindly",
+    "de": "Dem Volk zu dienen und freundlich mit ihm zu reden",
+    "uk": "Служити народові й говорити з ним по-доброму"
+   },
+   {
+    "ru": "Напугать народ и добавить ему тяжёлых работ",
+    "en": "To frighten the people and give them harder work",
+    "de": "Das Volk zu erschrecken und ihm mehr Arbeit zu geben",
+    "uk": "Налякати народ і додати йому тяжких робіт"
+   },
+   {
+    "ru": "Разделить царство на двенадцать частей",
+    "en": "To divide the kingdom into twelve parts",
+    "de": "Das Reich in zwölf Teile zu teilen",
+    "uk": "Поділити царство на дванадцять частин"
+   },
+   {
+    "ru": "Уйти из Шхема и молча вернуться домой",
+    "en": "To leave Shechem and go home without a word",
+    "de": "Schechem zu verlassen und schweigend heimzukehren",
+    "uk": "Піти зі Шхема й мовчки повернутися додому"
+   }
+  ],
+  "e": {
+   "ru": "«…они будут тебе рабами на все дни». Но царь послушал ровесников и потерял десять колен.",
+   "en": "“They will be your servants forever.” But the king listened to the young men and lost ten tribes.",
+   "de": "„Dann werden sie dir immer dienen.“ Aber der König hörte auf die jungen Männer und verlor zehn Stämme.",
+   "uk": "«…вони будуть тобі рабами по всі дні». Та цар послухав ровесників і втратив десять колін."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Что царь Йеровам поставил в Бейт-Эле и в Дане?",
+   "en": "What did King Jeroboam set up in Bethel and Dan?",
+   "de": "Was stellte König Jarowam in Bet-El und in Dan auf?",
+   "uk": "Що цар Єровам поставив у Бейт-Елі та в Дані?"
+  },
+  "o": [
+   {
+    "ru": "Золотых тельцов",
+    "en": "Golden calves",
+    "de": "Goldene Kälber",
+    "uk": "Золотих тельців"
+   },
+   {
+    "ru": "Медных змеев",
+    "en": "Copper snakes",
+    "de": "Kupferne Schlangen",
+    "uk": "Мідних зміїв"
+   },
+   {
+    "ru": "Каменных львов",
+    "en": "Stone lions",
+    "de": "Steinerne Löwen",
+    "uk": "Кам’яних левів"
+   },
+   {
+    "ru": "Серебряных орлов",
+    "en": "Silver eagles",
+    "de": "Silberne Adler",
+    "uk": "Срібних орлів"
+   }
+  ],
+  "e": {
+   "ru": "Он боялся, что народ, приходя в Храм в Йерушалаим, вернётся к царю из дома Давида.",
+   "en": "He feared that if the people went to the Holy Temple in Jerusalem, they would return to the king from David’s house.",
+   "de": "Er fürchtete, das Volk würde im Tempel in Jeruschalajim zum König aus dem Haus David zurückkehren.",
+   "uk": "Він боявся, що народ, приходячи до Храму в Єрушалаїм, повернеться до царя з дому Давида."
+  }
+ }
+]

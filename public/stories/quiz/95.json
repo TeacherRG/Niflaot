@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Какое благословение говорит в синагоге тот, кто вернулся из дальней дороги или выздоровел?",
+   "en": "Which blessing does a person say in the synagogue after a long journey or an illness?",
+   "de": "Welchen Segen spricht man in der Synagoge nach einer weiten Reise oder wenn man wieder gesund ist?",
+   "uk": "Яке благословення промовляє в синагозі той, хто повернувся з далекої дороги або одужав?"
+  },
+  "o": [
+   {
+    "ru": "«Ґа-Гомель»",
+    "en": "HaGomel",
+    "de": "HaGomel",
+    "uk": "«Га-Ґомель»"
+   },
+   {
+    "ru": "«Ґа-Моци»",
+    "en": "HaMotzi",
+    "de": "HaMozi",
+    "uk": "«Га-Моці»"
+   },
+   {
+    "ru": "«Ґа-Гафен»",
+    "en": "HaGafen",
+    "de": "HaGafen",
+    "uk": "«Га-Ґафен»"
+   },
+   {
+    "ru": "«Ґа-Эц»",
+    "en": "HaEtz",
+    "de": "HaEz",
+    "uk": "«Га-Ец»"
+   }
+  ],
+  "e": {
+   "ru": "Оно выросло из сто седьмой главы Теґилим: четверо спасённых говорят спасибо вслух.",
+   "en": "It grew out of chapter one hundred and seven of Tehillim, where four who were saved say thank you out loud.",
+   "de": "Er kommt aus Kapitel 107 der Tehillim: Vier, die gerettet wurden, sagen laut Danke.",
+   "uk": "Воно виросло зі сто сьомої глави Тегілім: четверо врятованих дякують уголос."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Почему стих «Камень, отвергнутый строителями, стал главою угла» подходит к Давиду?",
+   "en": "Why does the verse “The stone the builders cast aside has become the cornerstone” fit David?",
+   "de": "Warum passt der Vers „Der Stein, den die Bauleute verschmähten, ist zum Eckstein geworden“ zu David?",
+   "uk": "Чому вірш «Камінь, який відкинули будівничі, став наріжним» підходить Давидові?"
+  },
+  "o": [
+   {
+    "ru": "Братья не считали его за царя, а он стал царём",
+    "en": "His brothers never thought of him as king, yet he became king",
+    "de": "Seine Brüder hielten ihn nicht für einen König, doch er wurde es",
+    "uk": "Брати не мали його за царя, а він став царем"
+   },
+   {
+    "ru": "Он был каменотёсом, прежде чем стал царём",
+    "en": "He worked as a stonecutter before he became king",
+    "de": "Er war Steinmetz, bevor er König wurde",
+    "uk": "Він був каменярем, перш ніж став царем"
+   },
+   {
+    "ru": "Он спал на камне, когда бежал от Шауля",
+    "en": "He slept on a stone when he was fleeing from Saul",
+    "de": "Er schlief auf einem Stein, als er vor Schaul floh",
+    "uk": "Він спав на камені, коли тікав від Шауля"
+   },
+   {
+    "ru": "Он нашёл этот камень на горе Синай",
+    "en": "He found that very stone on top of Mount Sinai",
+    "de": "Er fand diesen Stein oben auf dem Berg Sinai",
+    "uk": "Він знайшов цей камінь на горі Синай"
+   }
+  ],
+  "e": {
+   "ru": "Этот стих Ґалеля — и о каждом, кого недооценили: не списывай со счетов того, кого не выбрали первым.",
+   "en": "This verse from Hallel is about everyone who was underestimated: never count out the one who wasn’t picked first.",
+   "de": "Dieser Vers aus dem Hallel gilt für jeden, den man unterschätzt hat.",
+   "uk": "Цей вірш Галеля — і про кожного, кого недооцінили: не списуй із рахунку того, кого не обрали першим."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Сколько стихов в самой длинной главе Танаха — сто девятнадцатой главе Теґилим?",
+   "en": "How many verses are there in the longest chapter of the Tanakh, chapter one hundred and nineteen of Tehillim?",
+   "de": "Wie viele Verse hat das längste Kapitel des Tanach, Kapitel 119 der Tehillim?",
+   "uk": "Скільки віршів у найдовшій главі Танаха — сто дев’ятнадцятій главі Тегілім?"
+  },
+  "o": [
+   {
+    "ru": "176",
+    "en": "176",
+    "de": "176",
+    "uk": "176"
+   },
+   {
+    "ru": "119",
+    "en": "119",
+    "de": "119",
+    "uk": "119"
+   },
+   {
+    "ru": "150",
+    "en": "150",
+    "de": "150",
+    "uk": "150"
+   },
+   {
+    "ru": "248",
+    "en": "248",
+    "de": "248",
+    "uk": "248"
+   }
+  ],
+  "e": {
+   "ru": "По восемь стихов на каждую из двадцати двух букв, и почти в каждом — слово о Торе.",
+   "en": "Eight verses for each of the twenty-two letters, and almost every one has a word for the Torah.",
+   "de": "Acht Verse für jeden der zweiundzwanzig Buchstaben, und in fast jedem steht ein Wort für die Tora.",
+   "uk": "По вісім віршів на кожну з двадцяти двох літер, і майже в кожному — слово про Тору."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Что делают на еврейской свадьбе в память о разрушенном Храме?",
+   "en": "What is done at a Jewish wedding in memory of the destroyed Temple?",
+   "de": "Was tut man auf einer jüdischen Hochzeit zur Erinnerung an den zerstörten Tempel?",
+   "uk": "Що роблять на єврейському весіллі на згадку про зруйнований Храм?"
+  },
+  "o": [
+   {
+    "ru": "Разбивают стакан",
+    "en": "A glass is broken",
+    "de": "Man zerbricht ein Glas",
+    "uk": "Розбивають склянку"
+   },
+   {
+    "ru": "Гасят все свечи в доме",
+    "en": "All the candles in the hall are put out",
+    "de": "Man löscht alle Kerzen im Saal",
+    "uk": "Гасять усі свічки в домі"
+   },
+   {
+    "ru": "Трубят в шофар",
+    "en": "The shofar is blown",
+    "de": "Man bläst den Schofar",
+    "uk": "Сурмлять у шофар"
+   },
+   {
+    "ru": "Рассыпают зерно",
+    "en": "Grain is scattered",
+    "de": "Man streut Körner aus",
+    "uk": "Розсипають зерно"
+   }
+  ],
+  "e": {
+   "ru": "При этом говорят слова Теґилим: «Если забуду тебя, Йерушалаим…»",
+   "en": "The words of Tehillim are said with it: “If I forget you, Jerusalem…”",
+   "de": "Dazu spricht man die Worte der Tehillim: „Wenn ich dich vergesse, Jeruschalajim …“",
+   "uk": "При цьому промовляють слова Тегілім: «Якщо забуду тебе, Єрушалаїме…»"
+  }
+ },
+ {
+  "p": 4,
+  "h": 1,
+  "q": {
+   "ru": "Чему учит последняя строка книги Теґилим — «Всякая душа да хвалит Г-спода»?",
+   "en": "What does the last line of Tehillim, “Let every soul praise the L-rd”, teach us?",
+   "de": "Was lehrt uns die letzte Zeile der Tehillim: „Jede Seele lobe den Ewigen“?",
+   "uk": "Чого вчить останній рядок книги Тегілім — «Усяка душа нехай хвалить Г-спода»?"
+  },
+  "o": [
+   {
+    "ru": "Хвалить Всевышнего может каждый, с любым голосом",
+    "en": "Everyone can praise the Almighty, whatever voice they have",
+    "de": "Den Allmächtigen kann jeder loben, egal mit welcher Stimme",
+    "uk": "Хвалити Всевишнього може кожен, з будь-яким голосом"
+   },
+   {
+    "ru": "Хвалить Всевышнего надо только под звуки арфы",
+    "en": "The Almighty is to be praised only to the sound of a harp",
+    "de": "Den Allmächtigen lobt man nur zum Klang der Harfe",
+    "uk": "Хвалити Всевишнього треба лише під звуки арфи"
+   },
+   {
+    "ru": "Хвалить Всевышнего могут только цари и мудрецы",
+    "en": "Only kings and wise men can praise the Almighty",
+    "de": "Den Allmächtigen dürfen nur Könige und Weise loben",
+    "uk": "Хвалити Всевишнього можуть лише царі й мудреці"
+   },
+   {
+    "ru": "Хвалить Всевышнего надо только по праздникам",
+    "en": "The Almighty is to be praised only on holidays",
+    "de": "Den Allmächtigen lobt man nur an Feiertagen",
+    "uk": "Хвалити Всевишнього треба лише на свята"
+   }
+  ],
+  "e": {
+   "ru": "«Всякая душа» — значит, и твоя; музыкальный слух для этого не нужен.",
+   "en": "“Every soul” means yours, too. You don’t need an ear for music.",
+   "de": "„Jede Seele“ – also auch deine. Musikalisch musst du dafür nicht sein.",
+   "uk": "«Усяка душа» — отже, і твоя; музичного слуху для цього не потрібно."
+  }
+ }
+]

@@ -12,6 +12,7 @@ import { SOURCES, translation } from '../sources';
 import { lessonsByNearness } from '../lessons';
 import type { Locale } from '../i18n';
 import { hasVowels, lessonNames, readForm } from './names';
+import { TORAH, type TorahBook } from './torahPlace';
 
 import { ZIP_KEY } from './zipReminder';
 export { ZIP_KEY };
@@ -32,9 +33,10 @@ export const LEVELS: { n: number; k: number }[] = [
 export const MAX_LEVEL = LEVELS.length;
 
 export interface ZipVerse {
-  /** 'Genesis 1:1' */
+  /** 'Genesis 1:1', 'Exodus 3:20' */
   ref: string;
-  /** chapter and verse, for the title in the reader's language */
+  /** the book, chapter and verse, for the title in the reader's language */
+  book: TorahBook;
   ch: number;
   v: number;
   /** the source in sefaria.json and the line of the verse in it */
@@ -47,7 +49,9 @@ export interface ZipVerse {
   words: string[];
 }
 
-const RANGE = /^Genesis (\d+):(\d+)(?:-(\d+))?$/;
+const RANGE = new RegExp(`^(${TORAH.join('|')}) (\\d+):(\\d+)(?:-(\\d+))?$`);
+/** the verse a Baal HaTurim comment is on: «Kitzur Ba'al HaTurim on Exodus 3:20:1» */
+const COMMENT_ON = new RegExp(`(${TORAH.join('|')}) (\\d+):(\\d+)`);
 
 /**
  * The words of a verse as the game shows them — always with vowel points (owner, 22.12.2026: «все стихи Торы должны быть
@@ -61,16 +65,16 @@ export const voweled = (words: string[]) => words.every((w) => hasVowels(w) || !
 
 /** All verses with Baal HaTurim in the lessons, the portion of the week first. */
 export function zipPool(): ZipVerse[] {
-  // the Torah verses we have the text of: 'Genesis 1:4' → [source, line]; a source of one verse wins over a range.
+  // the Torah verses we have the text of: 'Genesis 1:4', 'Exodus 3:20' → [source, line]; a source of one verse wins over a range.
   // Only a verse with vowel points is a verse of the game: one without them is not taken (scripts/check-zip.ts — none is).
   const text = new Map<string, [string, number, boolean]>();
   for (const [id, s] of Object.entries(SOURCES)) {
     const m = s.kind.en === 'Torah' ? RANGE.exec(s.ref) : null;
     if (!m) continue;
-    const [ch, a, b] = [Number(m[1]), Number(m[2]), Number(m[3] || m[2])];
+    const [ch, a, b] = [Number(m[2]), Number(m[3]), Number(m[4] || m[3])];
     if (s.he.length !== b - a + 1) continue;
     for (let v = a; v <= b; v++) {
-      const key = `Genesis ${ch}:${v}`;
+      const key = `${m[1]} ${ch}:${v}`;
       const single = a === b;
       if (!voweled(zipWords(s.he[v - a]))) continue;
       if (!text.has(key) || (single && !text.get(key)![2])) text.set(key, [id, v - a, single]);
@@ -82,9 +86,9 @@ export function zipPool(): ZipVerse[] {
     lesson.riddles.forEach((r, i) => {
       const ids = [...(r.sources ?? []), ...(r.quotes ?? []).flat().map((q) => q.split(':')[0])];
       for (const id of ids) {
-        const m = id.startsWith('bht-') ? /Genesis (\d+):(\d+)/.exec(SOURCES[id]?.ref ?? '') : null;
+        const m = id.startsWith('bht-') ? COMMENT_ON.exec(SOURCES[id]?.ref ?? '') : null;
         if (!m) continue;
-        const ref = `Genesis ${m[1]}:${m[2]}`;
+        const ref = `${m[1]} ${m[2]}:${m[3]}`;
         const t = text.get(ref);
         if (!t) continue;
         const words = zipWords(SOURCES[t[0]].he[t[1]]);
@@ -95,7 +99,7 @@ export function zipPool(): ZipVerse[] {
           if (!have.bht.includes(id)) have.bht.push(id);
           continue;
         }
-        out.set(ref, { ref, ch: Number(m[1]), v: Number(m[2]), src: t[0], line: t[1], bht: [id], link: `#/${lesson.slug}/read/${i + 1}`, words });
+        out.set(ref, { ref, book: m[1] as TorahBook, ch: Number(m[2]), v: Number(m[3]), src: t[0], line: t[1], bht: [id], link: `#/${lesson.slug}/read/${i + 1}`, words });
       }
     });
   }

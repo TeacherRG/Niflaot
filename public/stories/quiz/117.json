@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "К каким трём делам и в каком порядке Эзра приготовил своё сердце?",
+   "en": "For which three things, and in what order, did Ezra prepare his heart?",
+   "de": "Auf welche drei Dinge richtete Esra sein Herz, und in welcher Reihenfolge?",
+   "uk": "До яких трьох справ і в якому порядку Езра приготував своє серце?"
+  },
+  "o": [
+   {
+    "ru": "Изучать Тору, исполнять её, учить других",
+    "en": "To study the Torah, to do it, to teach others",
+    "de": "Die Tora lernen, sie tun, andere lehren",
+    "uk": "Вивчати Тору, виконувати її, навчати інших"
+   },
+   {
+    "ru": "Учить других, изучать Тору, исполнять её",
+    "en": "To teach others, to study the Torah, to do it",
+    "de": "Andere lehren, die Tora lernen, sie tun",
+    "uk": "Навчати інших, вивчати Тору, виконувати її"
+   },
+   {
+    "ru": "Исполнять Тору, учить других, изучать её",
+    "en": "To do the Torah, to teach others, to study it",
+    "de": "Die Tora tun, andere lehren, sie lernen",
+    "uk": "Виконувати Тору, навчати інших, вивчати її"
+   },
+   {
+    "ru": "Изучать Тору, учить других, исполнять её",
+    "en": "To study the Torah, to teach others, to do it",
+    "de": "Die Tora lernen, andere lehren, sie tun",
+    "uk": "Вивчати Тору, навчати інших, виконувати її"
+   }
+  ],
+  "e": {
+   "ru": "Сначала узнай сам, потом живи так — и только потом учи: такому учителю верят.",
+   "en": "First learn it yourself, then live that way, and only then teach: people believe a teacher like that.",
+   "de": "Erst selbst lernen, dann danach leben, erst dann lehren: So einem Lehrer glaubt man.",
+   "uk": "Спершу дізнайся сам, потім живи так — і лише потім навчай: такому вчителеві вірять."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Кого Эзра не нашёл в караване, когда осмотрел всех у реки Аґава?",
+   "en": "Who was missing from the caravan when Ezra looked everyone over by the river Ahava?",
+   "de": "Wer fehlte in der Karawane, als Esra am Fluss Ahawa alle anschaute?",
+   "uk": "Кого Езра не знайшов у каравані, коли оглянув усіх біля річки Агава?"
+  },
+  "o": [
+   {
+    "ru": "Левитов",
+    "en": "Levites",
+    "de": "Lewiten",
+    "uk": "Левітів"
+   },
+   {
+    "ru": "Коэнов",
+    "en": "Kohanim",
+    "de": "Kohanim",
+    "uk": "Коенів"
+   },
+   {
+    "ru": "Женщин",
+    "en": "Women",
+    "de": "Frauen",
+    "uk": "Жінок"
+   },
+   {
+    "ru": "Детей",
+    "en": "Children",
+    "de": "Kinder",
+    "uk": "Дітей"
+   }
+  ],
+  "e": {
+   "ru": "Левиты служили и пели в Храме. Эзра остановил караван, послал за ними и дождался их.",
+   "en": "Levites served and sang in the Holy Temple. Ezra stopped the caravan, sent for them and waited until they came.",
+   "de": "Lewiten dienten und sangen im Tempel. Esra hielt die Karawane an, ließ sie holen und wartete auf sie.",
+   "uk": "Левіти служили й співали в Храмі. Езра зупинив караван, послав по них і дочекався їх."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Сколько месяцев продолжался путь Эзры из Вавилона в Йерушалаим?",
+   "en": "How many months did Ezra’s journey from Babylonia to Jerusalem take?",
+   "de": "Wie viele Monate dauerte Esras Weg von Babylonien nach Jeruschalajim?",
+   "uk": "Скільки місяців тривав шлях Езри з Вавилона до Єрушалаїма?"
+  },
+  "o": [
+   {
+    "ru": "Четыре",
+    "en": "Four",
+    "de": "Vier",
+    "uk": "Чотири"
+   },
+   {
+    "ru": "Один",
+    "en": "One",
+    "de": "Einen",
+    "uk": "Один"
+   },
+   {
+    "ru": "Девять",
+    "en": "Nine",
+    "de": "Neun",
+    "uk": "Дев’ять"
+   },
+   {
+    "ru": "Двенадцать",
+    "en": "Twelve",
+    "de": "Zwölf",
+    "uk": "Дванадцять"
+   }
+  ],
+  "e": {
+   "ru": "Он вышел в нисане, а в первый день ава был уже в Йерушалаиме.",
+   "en": "He set out in Nisan, and on the first day of Av he was already in Jerusalem.",
+   "de": "Er brach im Nissan auf, und am ersten Tag des Aw war er schon in Jeruschalajim.",
+   "uk": "Він вирушив у нісані, а першого дня ава вже був у Єрушалаїмі."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Почему Эзра постеснялся просить у персидского царя всадников для охраны каравана?",
+   "en": "Why was Ezra ashamed to ask the king of Persia for horsemen to guard the caravan?",
+   "de": "Warum schämte sich Esra, den König von Persien um Reiter zum Schutz der Karawane zu bitten?",
+   "uk": "Чому Езра посоромився просити в перського царя вершників для охорони каравану?"
+  },
+  "o": [
+   {
+    "ru": "Он уже сказал царю, что Б-г хранит ищущих Его",
+    "en": "He had already told the king that G-d is good to all who seek Him",
+    "de": "Er hatte dem König schon gesagt, dass G-tt denen hilft, die Ihn suchen",
+    "uk": "Він уже сказав цареві, що Б-г береже тих, хто шукає Його"
+   },
+   {
+    "ru": "Он уже получил от царя слишком много золота",
+    "en": "He had already received too much gold from the king",
+    "de": "Er hatte vom König schon zu viel Gold bekommen",
+    "uk": "Він уже дістав від царя забагато золота"
+   },
+   {
+    "ru": "Он слышал, что всадники сами грабят караваны",
+    "en": "He had heard that the horsemen robbed caravans themselves",
+    "de": "Er hatte gehört, dass die Reiter selbst Karawanen ausrauben",
+    "uk": "Він чув, що вершники самі грабують каравани"
+   },
+   {
+    "ru": "Он знал, что у царя не осталось свободных коней",
+    "en": "He knew that the king had no horses to spare",
+    "de": "Er wusste, dass der König keine Pferde mehr übrig hatte",
+    "uk": "Він знав, що в царя не лишилося вільних коней"
+   }
+  ],
+  "e": {
+   "ru": "Он хотел, чтобы слова не расходились с делом, — и вместо охраны объявил пост и молитву.",
+   "en": "He wanted his deeds to match his words — so instead of guards he called for fasting and prayer.",
+   "de": "Seine Taten sollten zu seinen Worten passen – statt einer Wache rief er Fasten und Gebet aus.",
+   "uk": "Він хотів, щоб слова не розходилися з ділом, — і замість охорони оголосив піст і молитву."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "В какие будние дни, по словам мудрецов, Эзра установил читать Тору?",
+   "en": "On which weekdays, according to our Sages, did Ezra establish the reading of the Torah?",
+   "de": "An welchen Wochentagen soll man nach den Worten unserer Weisen seit Esra aus der Tora lesen?",
+   "uk": "У які будні дні, за словами мудреців, Езра встановив читати Тору?"
+  },
+  "o": [
+   {
+    "ru": "По понедельникам и четвергам",
+    "en": "On Mondays and Thursdays",
+    "de": "Montags und donnerstags",
+    "uk": "У понеділок і четвер"
+   },
+   {
+    "ru": "По воскресеньям и средам",
+    "en": "On Sundays and Wednesdays",
+    "de": "Sonntags und mittwochs",
+    "uk": "У неділю й середу"
+   },
+   {
+    "ru": "По вторникам и пятницам",
+    "en": "On Tuesdays and Fridays",
+    "de": "Dienstags und freitags",
+    "uk": "У вівторок і п’ятницю"
+   },
+   {
+    "ru": "По воскресеньям и вторникам",
+    "en": "On Sundays and Tuesdays",
+    "de": "Sonntags und dienstags",
+    "uk": "У неділю й вівторок"
+   }
+  ],
+  "e": {
+   "ru": "Так никто не остаётся без Торы дольше трёх дней — и мы читаем её в эти дни до сих пор.",
+   "en": "This way no one goes without Torah for more than three days — and we still read it on these days.",
+   "de": "So bleibt niemand länger als drei Tage ohne Tora – und an diesen Tagen lesen wir sie bis heute.",
+   "uk": "Так ніхто не лишається без Тори довше трьох днів — і ми читаємо її в ці дні й досі."
+  }
+ }
+]

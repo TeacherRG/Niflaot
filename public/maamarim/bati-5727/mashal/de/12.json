@@ -1,0 +1,38 @@
+{
+ "day": 12,
+ "idea": "Am Licht erkennt man etwas von dem, was leuchtet. Der Name weist auf eine Verbindung hin, aber er offenbart das Wesen nicht.",
+ "mashal": {
+  "he": "שיש כמה בני אדם שנקראים בשם אחד",
+  "tr": "„Mehrere Menschen heißen mit demselben Namen“",
+  "text": "Der Rebbe Raschab unterscheidet Licht und Name. Am Licht erkennen wir wenigstens, was leuchtet: eine Kerze, der Tag oder die Sonne. Am Namen nichts: Verschiedene Menschen heißen gleich und sind einander gar nicht ähnlich. Darum heißt es „Sein Name“ und nicht „Licht“: Vor dem Wesen sind auch die höchsten Offenbarungen nur ein Name.",
+  "part": 3
+ },
+ "pairs": [
+  {
+   "m": "Das Licht der Kerze, des Tages, der Sonne: Daran erkennt man, was leuchtet",
+   "n": "„Licht“: Daran erkennt man, dass es die Quelle gibt"
+  },
+  {
+   "m": "Ein Name bei verschiedenen Menschen",
+   "n": "„Name“: Aus ihm erfährt man das Wesen überhaupt nicht"
+  },
+  {
+   "m": "Der Name ist mit dem Menschen verborgen verbunden — man sieht die Verbindung nicht",
+   "n": "Vor dem Wesen sind alle Offenbarungen, auch die höchsten, nur ein „Name“"
+  }
+ ],
+ "break": {
+  "kind": "limit",
+  "right": "Bei der Arbeit kann man etwas, das man nur dem Namen nach kennt, später öffnen und ansehen. Vom Wesen heißt es: Offenbar wird nur, was nach dem Willen des Wesens offenbar sein soll.",
+  "wrong": [
+   "Der Name sagt über den Menschen mehr als das Licht über die Lichtquelle.",
+   "Vor dem Wesen heißen die höchsten Offenbarungen „Licht“ und nicht „Name“."
+  ],
+  "why": "Der Abstand zwischen dem Wesen und den Offenbarungen ist größer als der zwischen der Lichtquelle und ihrem Licht. Darum erfährt man auch durch das „Licht“ nicht, was das Wesen ist. Das Gleichnis zeigt nur das Verhältnis: Der Name offenbart den nicht, dem er gehört.",
+  "he": "ומה שנתגלה על ידי האור הוא רק מה שרצון העצמות שיהיה בגילוי",
+  "tr": "„Was durch das Licht offenbar wurde, ist nur das, was nach dem Willen des Wesens offenbar sein soll“",
+  "part": 5
+ },
+ "life": "Beurteile einen Menschen nicht nach dem „Namen“ — nach Stellung, Titel oder dem, was man über ihn sagt: Der Name offenbart nicht, wer er ist. Frage dich heute bei einem Menschen, den du „dem Namen nach“ kennst: Was weiß ich über ihn selbst?",
+ "pro": {}
+}

@@ -11,6 +11,7 @@ import { useLetterHelp } from './letterHelp';
 import { letterName } from '../core/letterNames';
 import { GematriaSolution } from './GematriaSolution';
 import { DailyReminder } from './DailyReminder';
+import { vocSide } from '../core/factNikud';
 
 /** time until the next local midnight */
 function useUntilMidnight() {
@@ -108,8 +109,9 @@ export function DailyCard() {
       <div className="eyebrow">
         {t('daily.title')} · {t('daily.no', { n })}
       </div>
+      {/* слово дня — как в ленте «Знаете ли вы?», с огласовками; считают буквы — они на плитках ниже */}
       <div className="daily-word he" lang="he">
-        {w.he}
+        {vocSide(w.he)}
       </div>
       <div className="daily-gloss">{text.glossary[w.he]}</div>
       <div className="daily-tiles" dir="rtl">

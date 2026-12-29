@@ -5,6 +5,7 @@ import { PARSHIOT } from '../lessons';
 import { factQ, hebrewParts } from '../core/facts';
 import { allEqFacts, gemLine, gemThought, phraseRange, sameNumber, type EqFact } from '../core/turimGems';
 import { BeaconButton } from './WordPop';
+import { voc } from '../core/factNikud';
 
 /** a verse of the day with the words of its equalities underlined and a beacon before them (src/core/turimGems.ts) */
 export function GemVerse({ text, marks }: { text: string; marks: { f: EqFact; range: [number, number] }[] }) {
@@ -54,7 +55,7 @@ export function GemRow({ facts }: { facts: EqFact[] }) {
         <span key={f.id} className="gp-chip">
           <BeaconButton g k={f.id} label={`${t('gem.title')}: ${factQ(f)} = ${f.v}`} />
           <span className="he tk-key" lang="he" data-g={f.id}>
-            {f.q.split(' + ')[0]}
+            {voc(f.q.split(' + ')[0])}
           </span>
         </span>
       ))}
@@ -99,7 +100,7 @@ export function GemPop() {
           {gloss.map(([w, g]) => (
             <li key={w}>
               <span className="he" lang="he">
-                {w}
+                {voc(w)}
               </span>{' '}
               — {g}
             </li>

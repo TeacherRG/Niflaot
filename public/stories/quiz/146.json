@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Что царь Давид поклялся найти и не ложиться спать, пока не найдёт?",
+   "en": "What did King David vow to find before he would go to sleep?",
+   "de": "Was schwor König David zu finden, bevor er sich schlafen legt?",
+   "uk": "Що цар Давид поклявся знайти і не лягати спати, поки не знайде?"
+  },
+  "o": [
+   {
+    "ru": "Место для Храма",
+    "en": "The place for the Temple",
+    "de": "Den Ort für den Tempel",
+    "uk": "Місце для Храму"
+   },
+   {
+    "ru": "Потерянную корону",
+    "en": "A lost crown",
+    "de": "Eine verlorene Krone",
+    "uk": "Загублену корону"
+   },
+   {
+    "ru": "Дорогу в Эфрат",
+    "en": "The road to Ephrath",
+    "de": "Den Weg nach Efrat",
+    "uk": "Дорогу до Ефрата"
+   },
+   {
+    "ru": "Источник с водой",
+    "en": "A spring of water",
+    "de": "Eine Wasserquelle",
+    "uk": "Джерело з водою"
+   }
+  ],
+  "e": {
+   "ru": "Ему не давало покоя, что он живёт во дворце, а Ковчег стоит в шатре.",
+   "en": "It gave him no rest that he lived in a palace while the Ark stood in a tent.",
+   "de": "Es ließ ihm keine Ruhe, dass er in einem Palast wohnte und die Lade in einem Zelt stand.",
+   "uk": "Йому не давало спокою, що він живе в палаці, а Ковчег стоїть у шатрі."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Что было на том месте, которое Давид нашёл для Храма?",
+   "en": "What was on the spot that David found for the Temple?",
+   "de": "Was befand sich an dem Ort, den David für den Tempel fand?",
+   "uk": "Що було на тому місці, яке Давид знайшов для Храму?"
+  },
+  "o": [
+   {
+    "ru": "Гумно, где молотили пшеницу",
+    "en": "A threshing floor for wheat",
+    "de": "Eine Tenne, auf der man Weizen drosch",
+    "uk": "Тік, де молотили пшеницю"
+   },
+   {
+    "ru": "Виноградник старого пастуха",
+    "en": "An old shepherd’s vineyard",
+    "de": "Der Weinberg eines alten Hirten",
+    "uk": "Виноградник старого пастуха"
+   },
+   {
+    "ru": "Заброшенная крепость на скале",
+    "en": "A deserted fortress on a rock",
+    "de": "Eine verlassene Festung auf einem Felsen",
+    "uk": "Покинута фортеця на скелі"
+   },
+   {
+    "ru": "Дворец прежнего царя",
+    "en": "The palace of an earlier king",
+    "de": "Der Palast eines früheren Königs",
+    "uk": "Палац попереднього царя"
+   }
+  ],
+  "e": {
+   "ru": "Гумно принадлежало Аравне-йевусею; на жертвенник Давида там сошёл огонь с неба.",
+   "en": "It belonged to Araunah the Jebusite; fire from heaven came down on David’s altar there.",
+   "de": "Sie gehörte Arawna, dem Jewusiter; dort fiel Feuer vom Himmel auf Davids Altar.",
+   "uk": "Тік належав Аравні-євусею; на жертовник Давида там зійшов вогонь із неба."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Какое объяснение названию «Песнь ступеней» даёт рассказ Талмуда о Давиде и бездне?",
+   "en": "How does the Talmud’s story of David and the deep explain the name “A Song of the Steps”?",
+   "de": "Wie erklärt die Geschichte des Talmud von David und der Tiefe den Namen „Stufenlied“?",
+   "uk": "Яке пояснення назви «Пісня сходинок» дає розповідь Талмуду про Давида і безодню?"
+  },
+  "o": [
+   {
+    "ru": "С каждой песней вода поднималась выше",
+    "en": "With each song the water rose higher",
+    "de": "Mit jedem Lied stieg das Wasser höher",
+    "uk": "З кожною піснею вода піднімалася вище"
+   },
+   {
+    "ru": "Давид пел их на ступенях трона",
+    "en": "David sang them on the steps of his throne",
+    "de": "David sang sie auf den Stufen seines Throns",
+    "uk": "Давид співав їх на сходинках трону"
+   },
+   {
+    "ru": "Каждая песня длиннее предыдущей",
+    "en": "Each song is longer than the one before",
+    "de": "Jedes Lied ist länger als das davor",
+    "uk": "Кожна пісня довша за попередню"
+   },
+   {
+    "ru": "Давид учил с сыном по песне в день",
+    "en": "David taught his son one song a day",
+    "de": "David lernte mit seinem Sohn jeden Tag ein Lied",
+    "uk": "Давид учив із сином по пісні на день"
+   }
+  ],
+  "e": {
+   "ru": "Пятнадцать песен подняли воду на пятнадцать тысяч локтей — чтобы земля не высохла.",
+   "en": "Fifteen songs raised the water by fifteen thousand cubits, so that the ground would not dry out.",
+   "de": "Fünfzehn Lieder hoben das Wasser um fünfzehntausend Ellen, damit die Erde nicht austrocknet.",
+   "uk": "П’ятнадцять пісень підняли воду на п’ятнадцять тисяч ліктів — щоб земля не висохла."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "С кем царь Давид сравнивает свою душу в главе Теґилим 131?",
+   "en": "To whom does King David compare his soul in chapter 131 of Tehillim?",
+   "de": "Womit vergleicht König David seine Seele in Tehillim 131?",
+   "uk": "Із ким цар Давид порівнює свою душу в главі Тегілім 131?"
+  },
+  "o": [
+   {
+    "ru": "С малышом возле мамы",
+    "en": "To a little child with its mother",
+    "de": "Mit einem kleinen Kind bei seiner Mutter",
+    "uk": "З малюком біля мами"
+   },
+   {
+    "ru": "С орлом высоко над скалами",
+    "en": "To an eagle high above the rocks",
+    "de": "Mit einem Adler hoch über den Felsen",
+    "uk": "З орлом високо над скелями"
+   },
+   {
+    "ru": "С воином после победы",
+    "en": "To a soldier after a victory",
+    "de": "Mit einem Krieger nach dem Sieg",
+    "uk": "З воїном після перемоги"
+   },
+   {
+    "ru": "С пастухом среди овец",
+    "en": "To a shepherd among his sheep",
+    "de": "Mit einem Hirten bei seinen Schafen",
+    "uk": "З пастухом серед овець"
+   }
+  ],
+  "e": {
+   "ru": "Радак представляет малыша, который учится ходить и держится за маму.",
+   "en": "Radak pictures a little one who is learning to walk and leans on his mother.",
+   "de": "Radak denkt an ein Kleines, das laufen lernt und von der Mutter gehalten wird.",
+   "uk": "Радак уявляє малюка, який учиться ходити і тримається за маму."
+  }
+ },
+ {
+  "p": 5,
+  "h": 1,
+  "q": {
+   "ru": "Почему, по словам мудрецов, песня на освящение Храма названа именем Давида, хотя Храм построил Шломо?",
+   "en": "Why, according to our Sages, is the song for the dedication of the Temple called David’s, though Solomon built it?",
+   "de": "Warum trägt das Lied zur Einweihung des Tempels nach den Worten unserer Weisen Davids Namen, obwohl Schlomo ihn baute?",
+   "uk": "Чому, за словами мудреців, пісню на освячення Храму названо ім’ям Давида, хоча Храм збудував Шломо?"
+  },
+  "o": [
+   {
+    "ru": "Давид очень хотел его построить",
+    "en": "David longed to build it",
+    "de": "David wollte ihn unbedingt bauen",
+    "uk": "Давид дуже хотів його збудувати"
+   },
+   {
+    "ru": "Давид сам открыл его ворота",
+    "en": "David himself opened its gates",
+    "de": "David öffnete selbst seine Tore",
+    "uk": "Давид сам відчинив його ворота"
+   },
+   {
+    "ru": "Шломо не умел сочинять песни",
+    "en": "Solomon could not write songs",
+    "de": "Schlomo konnte keine Lieder dichten",
+    "uk": "Шломо не вмів складати пісні"
+   },
+   {
+    "ru": "Так решил народ после спора",
+    "en": "The people decided so after a quarrel",
+    "de": "Das Volk beschloss es nach einem Streit",
+    "uk": "Так вирішив народ після суперечки"
+   }
+  ],
+  "e": {
+   "ru": "Кто задумал доброе дело, а ему помешали, тому оно засчитано, как сделанное.",
+   "en": "When someone plans a good deed and is prevented, it is counted as if he had done it.",
+   "de": "Wer eine gute Tat plant und gehindert wird, dem wird sie angerechnet, als hätte er sie getan.",
+   "uk": "Хто задумав добру справу, а йому завадили, тому її зараховано, ніби він її зробив."
+  }
+ }
+]

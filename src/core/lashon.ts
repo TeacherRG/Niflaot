@@ -42,6 +42,8 @@ import { readForm } from './names';
 export interface Item {
   key: string;
   he: string;
+  /** что произносит голос, если не само `he` (слова Торы детей: без огласовок — записи прежние; src/core/heSpeech.ts) */
+  say?: string;
   tr: string;
   translit?: string;
   img?: string;
@@ -207,11 +209,12 @@ export function abcUnits(locale: Locale): Unit[] {
  * verses (`torahVerses`): each goes to a word of the unit that stands in it (the longest first), for «Составьте стих».
  */
 export function torahUnits(words: TorahWord[], verses: Map<string, Verse[]> = new Map()): Unit[] {
-  const items = words.map((w): Item & { parsha: string } => ({ key: w.key, he: w.he, tr: w.tr, translit: w.translit, img: w.img, parsha: w.parsha }));
+  const items = words.map((w): Item & { parsha: string } => ({ key: w.key, he: w.he, say: w.say, tr: w.tr, translit: w.translit, img: w.img, parsha: w.parsha }));
   return [...new Set(items.map((w) => w.parsha))].map((p, i) => {
     const ws = items.filter((w) => w.parsha === p);
-    // the verse has vowel points, the word of the lesson has none: they are compared by letters; a word joined to another
-    // by a maqaf stands in their common tile (`form` — the word itself, as the verse has it)
+    // the word of the lesson and the verse are compared by letters (a single word of a card has the dot of its first
+    // letter back, the verse may not); a word joined to another by a maqaf stands in their common tile (`form` — the
+    // word itself, as the verse has it)
     const place = (it: Item, v: Verse) => {
       const want = it.he.split(' ').map(letters);
       const flat = v.words.flatMap((w, tile) => w.split('־').filter(Boolean).map((part) => ({ tile, part })));
@@ -219,7 +222,7 @@ export function torahUnits(words: TorahWord[], verses: Map<string, Verse[]> = ne
       return null;
     };
     for (const v of verses.get(p) ?? []) {
-      const it = [...ws].sort((a, b) => b.he.length - a.he.length).find((x) => !x.verse && place(x, v));
+      const it = [...ws].sort((a, b) => letters(b.he).length - letters(a.he).length).find((x) => !x.verse && place(x, v));
       const at = it && place(it, v);
       // a phrase of several words has no tile of its own (`at` −1), as before
       if (it && at) it.verse = at.length === 1 ? { ...v, at: at[0].tile, form: at[0].part } : { ...v, at: -1 };
