@@ -68,7 +68,8 @@ import { CHAPTERS, dailyPortion, stripTaamim, weekdayPortion } from '../src/core
 import { HEMSHECH, allPassages, passageDate } from '../src/core/hemshech';
 import { hemshechNarration, hemshechSlug } from '../src/core/hemshechNarration';
 import { storyNarration, storySlug } from '../src/core/storyNarration';
-import { STORIES_TOTAL, type Story } from '../src/core/stories';
+import { STORIES_TOTAL, allStories, storyPath, type StoriesIndex, type Story, type StoryLang } from '../src/core/stories';
+import { storyPlace } from '../src/core/storyLessons';
 import { aliyahItems, chumashSlug, hebrewGroups, textHebrew, textSlug, textTranslation } from '../src/core/readingNarration';
 import { READING_TEXTS } from '../src/core/readingTexts';
 import { PARSHA_COUNT, parshaInfo } from '../src/core/chumash';
@@ -215,7 +216,7 @@ interface Page {
   /** path from the page to dist root */
   root: string;
   /** page language (default ru) and the same page in other languages */
-  lang?: 'ru' | 'en' | 'de';
+  lang?: 'ru' | 'en' | 'de' | 'uk';
   alternates?: { lang: string; url: string }[];
   /** the day the page's content last changed (sitemap) */
   lastmod?: string;
@@ -248,10 +249,10 @@ function render(p: Page): string {
   html = setMeta(html, 'name', 'twitter:image:alt', p.imageAlt);
   if (p.lang && p.lang !== 'ru') {
     html = html.replace('<html lang="ru">', `<html lang="${p.lang}">`);
-    html = html.replace('href="/manifest.webmanifest"', `href="/manifest-${p.lang}.webmanifest"`);
-    html = setMeta(html, 'property', 'og:locale', p.lang === 'en' ? 'en_US' : 'de_DE');
+    if (p.lang !== 'uk') html = html.replace('href="/manifest.webmanifest"', `href="/manifest-${p.lang}.webmanifest"`);
+    html = setMeta(html, 'property', 'og:locale', { en: 'en_US', de: 'de_DE', uk: 'uk_UA' }[p.lang]);
   }
-  const locale = { ru: 'ru_RU', en: 'en_US', de: 'de_DE' } as const;
+  const locale = { ru: 'ru_RU', en: 'en_US', de: 'de_DE', uk: 'uk_UA' } as const;
   for (const alternate of p.alternates ?? []) {
     if (alternate.lang !== p.lang && alternate.lang in locale)
       html = html.replace(
@@ -280,7 +281,7 @@ function render(p: Page): string {
     (entity) => !!entity && typeof entity === 'object' && !Array.isArray(entity) && (entity as Record<string, unknown>)['@type'] === 'BreadcrumbList',
   );
   const lang = p.lang ?? 'ru';
-  if (!hasBreadcrumbs && p.url !== homeUrl(lang))
+  if (!hasBreadcrumbs && lang !== 'uk' && p.url !== homeUrl(lang))
     graph.push(crumbs(lang, p.title.replace(/ · (Нифлаот|Niflaot)$/, ''), p.url));
   const ld = JSON.stringify({ '@context': data['@context'] ?? 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
   html = html.replace(
@@ -1523,6 +1524,47 @@ const STATIC_OUT: [string, Page][] = LANGS.flatMap(({ lang, ui }) => [
   [staticPath('groups', lang), gamePage('groups', GROUPS_SEO, 'רְבִיעִיּוֹת', lang, ui)] as [string, Page],
   [staticPath('zip', lang), gamePage('zip', ZIP_SEO, 'פָּסוּק', lang, ui)] as [string, Page],
 ]);
+
+/* ───── «Рассказы Танаха»: every story whole on its own page, in every language it has — the browser's reading mode, search ───── */
+const STORY_LANGS = ['ru', 'en', 'de', 'uk'] as const;
+const STORY_UI: Record<StoryLang, Record<string, unknown>> = { ru, en, de, uk: { ...ru, ...ukUi } };
+const storyFile = <T,>(lang: StoryLang, f: string) => JSON.parse(readFileSync(`public/stories/${lang === 'ru' ? '' : `${lang}/`}${f}.json`, 'utf8')) as T;
+const storyAlts = JSON.parse(readFileSync('public/stories/art/alt.json', 'utf8')) as Record<string, Record<StoryLang, string>>;
+const STORY_OUT: [string, Page][] = STORY_LANGS.flatMap((lang) => {
+  const t = (k: string) => esc(String(STORY_UI[lang][k]));
+  const all = allStories(storyFile<StoriesIndex>(lang, 'index'));
+  return all.map((m, i): [string, Page] => {
+    const x = storyFile<Story>(lang, String(m.n));
+    const path = storyPath(m.n, lang);
+    const url = `${SITE_URL}${path}`;
+    const near = (o: typeof m | undefined, k: string) => (o ? `<p><a href="${storyPath(o.n, lang)}">${t(k)}: ${esc(o.t)}</a></p>` : '');
+    return [
+      path,
+      {
+        title: `${x.title} — ${storyPlace(m, lang)} · ${STORY_UI[lang]['app.title']}`,
+        description: x.intro,
+        url,
+        type: 'article',
+        root: lang === 'ru' ? '../../' : '../../../',
+        lang,
+        alternates: STORY_LANGS.map((l) => ({ lang: l, url: `${SITE_URL}${storyPath(m.n, l)}` })),
+        image: 'site',
+        imageAlt: x.title,
+        lastmod: changed('public/stories'),
+        jsonLd: { '@context': 'https://schema.org', '@type': 'Article', headline: x.title, description: x.intro, url, inLanguage: lang, isAccessibleForFree: true, publisher: PUBLISHER, ...RIGHTS, isPartOf: SITE },
+        body: `<article class="story-read" lang="${lang}"><h1>${esc(x.title)}</h1>
+<p>${t('stories.tells')}: ${esc(storyPlace(m, lang))}</p>
+<img src="/stories/art/${m.n}.svg" alt="${esc(storyAlts[m.n]?.[lang] ?? '')}" width="800" height="450" />
+<p>${esc(x.intro)}</p>
+${x.parts.map((p) => `<section>${p.h ? `<h2>${esc(p.h)}</h2>` : ''}${p.p.map((q) => (typeof q === 'string' ? `<p>${esc(q)}</p>` : `<blockquote><p>${esc(q.q)}</p></blockquote>`)).join('\n')}</section>`).join('\n')}
+<section><h2>${t('stories.lesson')}</h2>${x.lesson.split('\n').map((p) => `<p>${esc(p)}</p>`).join('')}</section>
+<section><h2>${t('stories.think')}</h2><p>${esc(x.question)}</p></section>
+</article>
+${near(all[i - 1], 'stories.prev')}${near(all[i + 1], 'stories.next')}`,
+      },
+    ];
+  });
+});
 // lastmod: pages that change every day (the passage of the day, the opened passages, the quiz sets of the week) — today;
 // the facts — from the lessons; the rest — when their texts or this script changed
 const DAILY_PAGES = ['daily', 'neviim', 'ketuvim', 'hemshech', 'quiz', 'dreidel', 'tanya', 'rambam'];
@@ -1549,7 +1591,7 @@ for (const { l, lang, page } of LESSON_OUT) {
   writeFileSync(`${dir}/index.html`, render(page));
 }
 
-for (const [path, page] of STATIC_OUT) {
+for (const [path, page] of [...STATIC_OUT, ...STORY_OUT]) {
   mkdirSync(`${DIST}${path}`, { recursive: true });
   writeFileSync(`${DIST}${path}index.html`, render(page));
 }
@@ -1558,7 +1600,7 @@ writeFileSync(
   `${DIST}/sitemap.xml`,
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${[...HOMES, ...LESSON_OUT.map((x) => x.page), ...STATIC_OUT.map(([, p]) => p)]
+${[...HOMES, ...LESSON_OUT.map((x) => x.page), ...[...STATIC_OUT, ...STORY_OUT].map(([, p]) => p)]
   .map(
     (p) =>
       `  <url><loc>${p.url}</loc><lastmod>${p.lastmod ?? today}</lastmod>${(p.alternates ?? [])
@@ -2112,7 +2154,7 @@ Disallow: /
 Sitemap: ${SITE_URL}/sitemap.xml
 `,
 );
-console.log(`prerender: index + ${LESSON_OUT.length} lesson pages (ru/en/de) + ${STATIC_OUT.length} math / daily / facts / letters / prophets / writings / words pages, sitemap.xml, robots.txt, llms.txt, ${FEEDS.length} feeds, ${podcastFeeds} podcast feeds, ${LANGS.length} manifests, sw.js (${precache.length} files offline), daily messages for ${Object.keys(days).length} days, ${quiz.index.length} quiz decks, ${narrated} lessons to listen to`);
+console.log(`prerender: index + ${LESSON_OUT.length} lesson pages (ru/en/de) + ${STATIC_OUT.length} math / daily / facts / letters / prophets / writings / words pages + ${STORY_OUT.length} whole stories, sitemap.xml, robots.txt, llms.txt, ${FEEDS.length} feeds, ${podcastFeeds} podcast feeds, ${LANGS.length} manifests, sw.js (${precache.length} files offline), daily messages for ${Object.keys(days).length} days, ${quiz.index.length} quiz decks, ${narrated} lessons to listen to`);
 
 /* ───── SEO output checks ─────
  * Keep the crawl entry points explicit and fail a build that would publish a broken sitemap.

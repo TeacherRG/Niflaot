@@ -13,8 +13,8 @@ import { StoryQuiz } from './StoryQuiz';
 import { partStart, storyKey, storyNarration, storySlug } from '../core/storyNarration';
 import { civilDate, jewishDate } from '../core/hebrewDate';
 import { localToday } from '../core/tanakh';
-import { setOtherPage } from '../core/assistant';
-import { STORIES_START, allStories, isRead, loadStory, loadStoryAlts, nextStory, stepDay, storyArt, storyLang, storyDay, storyOn, useStories, useStoriesDone, type StoriesIndex, type Story, type StoryBook, type StoryMeta } from '../core/stories';
+import { ASSISTANT_URL, setOtherPage } from '../core/assistant';
+import { allStories, isRead, loadStory, loadStoryAlts, nextStory, stepDay, storyArt, storyLang, storyDay, storyNow, storyPath, storyOn, useStories, useStoriesDone, type StoriesIndex, type Story, type StoryBook, type StoryMeta } from '../core/stories';
 import { hasBook, lessonLabel, lessonVerse, storyLessons, storyPlace, storyPsalms } from '../core/storyLessons';
 import { CYCLE, readingPlan } from '../core/tanakh';
 import { useCourses } from '../core/courses';
@@ -61,7 +61,7 @@ function DayStory({ x }: { x: StoriesIndex }) {
       <nav className="tk-dates no-print" aria-label={t('stories.dayTitle')}>
         {step(prev, 'prev')}
         <div className="tk-date">
-          <b>{day === today ? t('tanakh.today') : day === STORIES_START && today < STORIES_START ? t('stories.begins') : weekdayName(day, locale)}</b>
+          <b>{day === today ? t('tanakh.today') : weekdayName(day, locale)}</b>
           <span>{civilDate(day, locale)}</span>
           <span className="he" lang="he">
             {jewishDate(day)}
@@ -80,9 +80,16 @@ function DayStory({ x }: { x: StoriesIndex }) {
           {t('stories.dayTitle')} · {x.books.find((b) => b.stories.includes(s))?.title} · {t('stories.min', { n: s.m })}
         </p>
         <h2 id="sto-next">{s.t}</h2>
-        <a className="btn" href={`#/stories/${s.n}`}>
-          {isRead(done, s.n) ? `✓ ${t('stories.again')}` : t('stories.readDay')}
-        </a>
+        <div className="sto-acts">
+          <a className="btn" href={`#/stories/${s.n}`}>
+            {isRead(done, s.n) ? `✓ ${t('stories.again')}` : t('stories.readDay')}
+          </a>
+          {ASSISTANT_URL && (
+            <a className="btn ghost" href={`#/stories/${s.n}/listen`} aria-label={`${t('stories.listen')}: ${s.t}`}>
+              🎧 {t('stories.hear')}
+            </a>
+          )}
+        </div>
         {own && own !== s && (
           <a className="sto-own" href={`#/stories/${own.n}`}>
             {t(read ? 'stories.own' : 'stories.ownStart')} <b>{own.t}</b> →
@@ -237,12 +244,13 @@ const Ornament = () => (
  * `#/stories/<n>[/<страница>]` — рассказ книжкой, а не одним длинным листом (владелец, 28.12.2026: «должен быть френдли для
  * ребёнка… содержание… немножко орнаментов»): 0 — обложка (вступление и «Содержание»), 1…N — по главе на странице, последняя —
  * «Чему учит», «Подумайте», «Я прочитал(а)» и следующий рассказ. Все страницы стоят в документе (`hidden`): голос находит своё
- * место и сам перелистывает, печать выводит весь рассказ.
+ * место и сам перелистывает, печать выводит весь рассказ. `whole` (`/all`, страница `/stories/<n>/`) — всё подряд, без страниц:
+ * на ней браузер предлагает режим чтения (владелец, 29.12.2026). `listen` — голос начинает сразу («Слушать» у рассказа дня).
  */
-function StoryView({ n, x, page }: { n: number; x: StoriesIndex; page: number }) {
-  const { t, locale } = useI18n();
+function StoryView({ n, x, page, whole, listen }: { n: number; x: StoriesIndex; page: number; whole?: boolean; listen?: boolean }) {
+  const { t, locale, ui } = useI18n();
   const lang = storyLang(locale);
-  const [s, setS] = useState<Story | null | undefined>(undefined);
+  const [s, setS] = useState<Story | null | undefined>(() => storyNow(n, lang));
   const [done, mark] = useStoriesDone();
   const [alt, setAlt] = useState('');
   const all = allStories(x);
@@ -309,7 +317,7 @@ function StoryView({ n, x, page }: { n: number; x: StoriesIndex; page: number })
   };
   const turn = (key: string) => {
     const q = pageOf(key);
-    if (q !== at) location.replace(to(q));
+    if (!whole && q !== at) location.replace(to(q));
   };
   const other = (m: StoryMeta | undefined, dir: 'prev' | 'next') =>
     m ? (
@@ -333,9 +341,9 @@ function StoryView({ n, x, page }: { n: number; x: StoriesIndex; page: number })
     </nav>
   );
   return (
-    <article className="sto-one" lang={lang}>
+    <article className={whole ? 'sto-one whole' : 'sto-one'} lang={lang}>
       {back}
-      {at > 0 && (
+      {!whole && at > 0 && (
         <header className="sto-run no-print">
           <a href={to(0)}>{meta.t}</a>
           <ol aria-label={t('stories.contents')}>
@@ -350,10 +358,10 @@ function StoryView({ n, x, page }: { n: number; x: StoriesIndex; page: number })
         </header>
       )}
       {/* голос читает весь рассказ, звучащее слово светится, страницы перелистываются сами (src/core/storyNarration.ts) */}
-      <div className={at ? 'sto-voice in' : 'sto-voice'}>
-        <ListenBar slug={storySlug(n)} lang={lang} title={s.title} load={() => storyNarration(s, lang)} btn="stories.listen" doneKey="stories.listened" follow onRead={turn} />
+      <div className="sto-voice">
+        <ListenBar key={lang} slug={storySlug(n)} lang={lang} title={s.title} load={() => storyNarration(s, lang)} btn="stories.listen" doneKey="stories.listened" follow auto={listen} onRead={turn} from={!whole && at ? storyKey(at === last ? end : partStart(s, at - 1)) : undefined} />
       </div>
-      <div className="sto-page sto-cover" hidden={at !== 0}>
+      <div className="sto-page sto-cover" hidden={!whole && at !== 0}>
         <p className="sto-k">
           {book?.title} · {t('stories.nOf', { n: k + 1, total: all.length })} · {t('stories.min', { n: meta.m })}
         </p>
@@ -369,10 +377,23 @@ function StoryView({ n, x, page }: { n: number; x: StoriesIndex; page: number })
         <p className="sto-intro" data-read={storyKey(0)}>
           {s.intro}
         </p>
-        <a className="btn no-print" href={to(1)}>
-          {t('stories.start')} →
-        </a>
-        <nav className="sto-toc no-print" aria-labelledby="sto-toc">
+        {whole ? (
+          <a className="sto-own no-print" href={to(0)}>
+            {t('stories.byParts')} →
+          </a>
+        ) : (
+          <>
+            <a className="btn no-print" href={to(1)}>
+              {t('stories.start')} →
+            </a>
+            {/* настоящий переход на страницу, а не #…: режим чтения браузер ищет, когда страница загружается */}
+            <a className="sto-whole no-print" href={`${storyPath(n, lang)}?lang=${ui}`}>
+              <b>{t('stories.whole')} →</b>
+              <small>{t('stories.wholeP')}</small>
+            </a>
+          </>
+        )}
+        <nav hidden={whole} className="sto-toc no-print" aria-labelledby="sto-toc">
           <h2 id="sto-toc">{t('stories.contents')}</h2>
           <ol>
             {Array.from({ length: last }, (_, i) => (
@@ -392,7 +413,7 @@ function StoryView({ n, x, page }: { n: number; x: StoriesIndex; page: number })
         </nav>
       </div>
       {s.parts.map((p, i) => (
-        <section key={i} className="sto-page sto-ch" hidden={at !== i + 1}>
+        <section key={i} className="sto-page sto-ch" hidden={!whole && at !== i + 1}>
           <p className="sto-num" aria-hidden="true">
             {i + 1}
           </p>
@@ -403,10 +424,10 @@ function StoryView({ n, x, page }: { n: number; x: StoriesIndex; page: number })
               {typeof q === 'string' ? q : q.q}
             </p>
           ))}
-          {foot(i + 1)}
+          {!whole && foot(i + 1)}
         </section>
       ))}
-      <div className="sto-page sto-end" hidden={at !== last}>
+      <div className="sto-page sto-end" hidden={!whole && at !== last}>
         <section className="sto-lesson">
           <h2 data-read={storyKey(end)}>{t('stories.lesson')}</h2>
           <Ornament />
@@ -444,7 +465,7 @@ function StoryView({ n, x, page }: { n: number; x: StoriesIndex; page: number })
   );
 }
 
-export function StoriesPage({ n, page = 0 }: { n?: number; page?: number }) {
+export function StoriesPage({ n, page = 0, whole, listen }: { n?: number; page?: number; whole?: boolean; listen?: boolean }) {
   const { t, locale } = useI18n();
   const x = useStories(locale);
   useEffect(() => {
@@ -467,7 +488,7 @@ export function StoriesPage({ n, page = 0 }: { n?: number; page?: number }) {
             <AddCourse course="stories" />
           </header>
         )}
-        {x === undefined ? <p className="tk-note">{t('tanakh.loading')}</p> : x === null ? <p className="tk-note">{t('stories.fail')}</p> : one ? <StoryView key={n} n={n!} x={x} page={page} /> : <StoriesList x={x} />}
+        {x === undefined ? <p className="tk-note">{t('tanakh.loading')}</p> : x === null ? <p className="tk-note">{t('stories.fail')}</p> : one ? <StoryView key={n} n={n!} x={x} page={page} whole={whole} listen={listen} /> : <StoriesList x={x} />}
       </main>
       <Colophon />
     </>

@@ -40,16 +40,16 @@ export function Colophon({ source, review }: { source?: string; review?: boolean
       {source && <p className="colophon-source">{source}</p>}
       <div className="site-foot">
         <div className="site-foot-in">
-          <a className="site-foot-brand" href={SITE_URL}>
-            {t('app.title')}{' '}
-            <span className="he" lang="he">
-              נפלאות
-            </span>
-          </a>
-          <span className="num site-foot-year">
-            5787
-          </span>
-          <span className="site-foot-by">© 2026</span>
+          {/* the name, the year and © — one line together (owner, 29.12.2026: they stood at different ends) */}
+          <p className="site-foot-id">
+            <a className="site-foot-brand" href={SITE_URL}>
+              {t('app.title')}{' '}
+              <span className="he" lang="he">
+                נפלאות
+              </span>
+            </a>
+            <span>· 5787 · © 2026</span>
+          </p>
           <button type="button" className="site-foot-more" onClick={() => open('about')}>
             {t('about.title')}
           </button>

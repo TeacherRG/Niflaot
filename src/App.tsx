@@ -277,7 +277,7 @@ function Site() {
   const ui = useMemo(() => ({ panel, open, lessonSlug: lesson?.slug }), [panel, lesson]);
   return (
     <UIContext.Provider value={ui}>
-      <PageBoundary key={slug === 'stories' ? `stories/${view ?? ''}` : route}>
+      <PageBoundary key={slug === 'stories' ? `stories/${view ?? ''}` : slug === 'clock' ? slug : route}>
         <Suspense fallback={<PageLoading />}>
           {gated ? (
             mail === null ? <PageLoading /> : <SignInPage />
@@ -331,8 +331,8 @@ function Site() {
             <PsukimPage key={route} n={view ? Number(view) : undefined} />
           ) : slug === 'sicha' && !variant && (!view || sichaById(view)) ? (
             <SichaPage key={route} id={view || undefined} />
-          ) : slug === 'stories' && (!view || (/^\d{1,3}$/.test(view) && Number(view) >= 1 && Number(view) <= STORIES_TOTAL)) && (!variant || (view && /^\d{1,2}$/.test(variant))) ? (
-            <StoriesPage key={`stories/${view ?? ''}`} n={view ? Number(view) : undefined} page={variant ? Number(variant) : 0} />
+          ) : slug === 'stories' && (!view || (/^\d{1,3}$/.test(view) && Number(view) >= 1 && Number(view) <= STORIES_TOTAL)) && (!variant || (view && /^(?:\d{1,2}|all|listen)$/.test(variant))) ? (
+            <StoriesPage key={`stories/${view ?? ''}`} n={view ? Number(view) : undefined} page={Number(variant) || 0} whole={variant === 'all'} listen={variant === 'listen'} />
           ) : slug === 'maamar' && (!view || maamarById(view)) && (!variant || /^\d{1,2}$/.test(variant)) ? (
             <MaamarPage key={route} id={view || undefined} day={variant ? Number(variant) : undefined} part={Number(route.split('/')[3]) || undefined} />
           ) : slug === 'mashal' && view === 'print' && (!variant || maamarById(variant)?.mashal?.length) && /^\d{0,2}$/.test(route.split('/')[3] ?? '') && !route.split('/')[4] ? (
@@ -429,8 +429,8 @@ function Site() {
             <CoinsPage />
           ) : slug === 'kabbalah' && !view ? (
             <KabbalahPage />
-          ) : slug === 'clock' && !view ? (
-            <ClockPage />
+          ) : slug === 'clock' && (!view || view === 'calendar') && !variant ? (
+            <ClockPage calendar={view === 'calendar'} />
           ) : slug === 'koelet' ? (
             <KoeletPage />
           ) : slug === 'print' && !view ? (

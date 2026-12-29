@@ -17,7 +17,7 @@ import { earn } from './coins';
 import { addDays, restReason } from './restDays';
 import { uiLang } from '../i18n/uiLang';
 
-export const STORIES_START = '2027-01-03';
+export const STORIES_START = '2026-12-29';
 /** сколько рассказов всего (сверяет check-stories.ts) */
 export const STORIES_TOTAL = 153;
 
@@ -62,13 +62,32 @@ const get = <T,>(path: string): Promise<T | null> =>
     (r) => (r.ok ? r.json().catch(() => null) : null),
     () => null,
   );
+const indexNow: Partial<Record<StoryLang, StoriesIndex>> = {};
 const index: Partial<Record<StoryLang, Promise<StoriesIndex | null>>> = {};
 export const loadStories = (lang: StoryLang) =>
   (index[lang] ??= get<StoriesIndex>(`${dir(lang)}index.json`).then((x) => {
-    if (!x) delete index[lang]; // без сети — попробуем ещё раз при следующем заходе
+    if (x) indexNow[lang] = x;
+    else delete index[lang]; // без сети — попробуем ещё раз при следующем заходе
     return x;
   }));
-export const loadStory = (n: number, lang: StoryLang) => get<Story>(`${dir(lang)}${n}.json`);
+const loaded = new Map<string, Story>();
+export const loadStory = (n: number, lang: StoryLang) =>
+  get<Story>(`${dir(lang)}${n}.json`).then((s) => {
+    if (s) loaded.set(`${lang}/${n}`, s);
+    return s;
+  });
+/** рассказ, который уже загружен, — сразу, без «загружается» */
+export const storyNow = (n: number, lang: StoryLang) => loaded.get(`${lang}/${n}`);
+
+/**
+ * Весь рассказ одной страницей — `/stories/<n>/` (`/de/…`, `/en/…`, `/uk/…`; пишет scripts/prerender.ts): настоящая страница
+ * с полным текстом, поэтому браузер предлагает на ней режим чтения (владелец, 29.12.2026). Приложение открывает `#/stories/<n>/all`.
+ */
+export const storyPath = (n: number, lang: StoryLang) => `/${lang === 'ru' ? '' : `${lang}/`}stories/${n}/`;
+export const storyOfPath = (path: string): { n: number; lang: StoryLang } | null => {
+  const m = path.match(/^\/(?:(de|en|uk)\/)?stories\/(\d{1,3})\/?$/);
+  return m && Number(m[2]) >= 1 && Number(m[2]) <= STORIES_TOTAL ? { n: Number(m[2]), lang: (m[1] as StoryLang) ?? 'ru' } : null;
+};
 
 /** рисунок к рассказу (SVG проекта; подписи — public/stories/art/alt.json) */
 export const storyArt = (n: number) => `${root()}stories/art/${n}.svg`;
@@ -79,7 +98,7 @@ export const allStories = (x: StoriesIndex): StoryMeta[] => x.books.flatMap((b) 
 
 export function useStories(locale: string, on = true): StoriesIndex | null | undefined {
   const lang = storyLang(locale);
-  const [x, set] = useState<StoriesIndex | null | undefined>(undefined);
+  const [x, set] = useState<StoriesIndex | null | undefined>(() => (on ? indexNow[lang] : undefined));
   useEffect(() => {
     if (!on) return;
     let live = true;

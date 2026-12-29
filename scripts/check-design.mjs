@@ -36,6 +36,8 @@ const ROUTES = [
   ['#/stories/3', 'kids', {}],
   ['#/stories/3/2', 'kids', {}],
   ['#/stories/3/5', 'kids', {}],
+  ['#/stories/3/all', 'kids', {}],
+  ['#/clock/calendar', 'adults', {}],
   ['#/stories/91/99', 'kids', {}],
   ['#/maamar', 'adults', {}],
   ['#/maamar/bati-5727/3', 'adults', {}],

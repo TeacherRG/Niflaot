@@ -27,6 +27,7 @@ import { initTelegram } from './core/telegram';
 import { primeSensors } from './core/compass';
 import { installServiceWorker } from './core/appUpdate';
 import { isSearchBot } from './core/shabbat';
+import { loadStories, loadStory, storyOfPath } from './core/stories';
 import { takeMovedProgress } from './core/migrate';
 import './styles.css';
 
@@ -76,11 +77,22 @@ if (crawlerPage) {
     if (mine.start && mine.s.length) history.replaceState(history.state, '', '#/my');
   }
 
-  createRoot(document.getElementById('root')!).render(
-    <StrictMode>
-      <I18nProvider>
-        <App />
-      </I18nProvider>
-    </StrictMode>,
-  );
+  const show = () =>
+    createRoot(document.getElementById('root')!).render(
+      <StrictMode>
+        <I18nProvider>
+          <App />
+        </I18nProvider>
+      </StrictMode>,
+    );
+  // the whole story on its own page (`/stories/<n>/`): its text stays on the screen until the app has it too — the browser
+  // looks for a text to read (reading mode) while the page loads, and must not find «загружается» there
+  const story = location.hash ? null : storyOfPath(location.pathname);
+  if (story) {
+    history.replaceState(history.state, '', `${location.search}#/stories/${story.n}/all`);
+    const ready = Promise.all([import('./components/StoriesPage'), loadStories(story.lang), loadStory(story.n, story.lang)]);
+    // …and not before the page has loaded: at that moment the browser looks
+    const seen = new Promise<void>((r) => (document.readyState === 'complete' ? r() : addEventListener('load', () => r(), { once: true }))).then(() => new Promise((r) => setTimeout(r, 200)));
+    Promise.race([Promise.all([ready, seen]), new Promise((r) => setTimeout(r, 5000))]).then(show, show);
+  } else show();
 }
