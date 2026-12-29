@@ -224,6 +224,7 @@ const noise = `url("data:image/svg+xml;utf8,${encodeURIComponent(
 )}")`;
 const css = `${fonts}
 *{box-sizing:border-box;margin:0;padding:0}
+h1,.lead,.box,.concl{text-wrap:balance}
 body{background:#777}
 :root{--ink:#2e241b;--ink2:#5a4632;--line:#8a7050;--gold:#a8832f;--gold2:#c9a75c;--gold3:#e8d6a6;--heb:#6b4a14;
   --cell:#fcf8ee;--cell2:#f5ecd8;--head1:#efe2c2;--head2:#e0cd9f;--ok:#3e7d36;--okbg:#e7efd9;--no:#ad3a2c;--nobg:#f5e1da}
