@@ -122,6 +122,7 @@ const NAME = 'listen-word';
 type HighlightApi = { highlights?: Map<string, unknown> };
 const api = () => (typeof CSS !== 'undefined' ? (CSS as unknown as HighlightApi).highlights : undefined);
 let shown: Element | null = null;
+let rangesOf: { el: Element; words: Range[] } | null = null;
 let userScroll = 0;
 if (typeof window !== 'undefined')
   for (const e of ['wheel', 'touchmove', 'keydown'] as const) window.addEventListener(e, () => (userScroll = Date.now()), { passive: true });
@@ -166,7 +167,9 @@ export function lightWord(at: { k: string; j: number; n: number } | null) {
     if (Date.now() - userScroll > 4000 && (r.top < 80 || r.bottom > innerHeight - 140)) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
   }
   if (!hs || typeof Highlight === 'undefined') return;
-  const words = wordRanges(el, el.classList.contains('he') || el.getAttribute('lang') === 'he');
+  // the element's words are found once, not at every word
+  if (rangesOf?.el !== el) rangesOf = { el, words: wordRanges(el, el.classList.contains('he') || el.getAttribute('lang') === 'he') };
+  const words = rangesOf.words;
   if (!words.length) return;
   const idx = Math.min(words.length - 1, Math.floor((at.j * words.length) / Math.max(1, at.n)));
   hs.set(NAME, new Highlight(words[idx]));

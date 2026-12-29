@@ -111,25 +111,40 @@ export function ListenBar({
       if (status !== 'paused' && status !== 'loading') lightWord(null);
       return;
     }
-    let frame = 0;
+    // woken at the next word's start, not every frame: a phone with Android has less to do while the sound plays — a busy page
+    // makes its sound crackle (owner, 29.12.2026: «в чате щелчков нет, в приложении есть»)
+    let timer = 0;
     let last = '';
     let key: string | undefined;
     const tick = () => {
       const i = playing.current;
       const tm = times.current.get(i);
       const a = audio.current;
-      const w = tm && a ? wordAt(nar.parts[i], tm, a.currentTime) : null;
+      const now = a?.currentTime ?? 0;
+      const w = tm && a ? wordAt(nar.parts[i], tm, now) : null;
       const id = w ? `${w.k}#${w.j}` : '';
       if (id !== last) {
         last = id;
         if (w && w.k !== key) reading.current?.((key = w.k));
         lightWord(w);
       }
-      frame = requestAnimationFrame(tick);
+      const next = tm?.starts.find((s) => s > now + 0.01);
+      const rate = a?.playbackRate || 1;
+      const wait = next === undefined ? 400 : ((next - now) / rate) * 1000;
+      timer = window.setTimeout(tick, Math.max(40, Math.min(400, wait)));
     };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
+    tick();
+    return () => clearTimeout(timer);
   }, [follow, nar, status]);
+
+  // while the sound plays, the page's endless animations (beacons, the streak flame) stand still: on Android they keep the phone busy
+  // and the sound crackles (src/styles.css, «html.listening»)
+  useEffect(() => {
+    if (status !== 'playing' && status !== 'loading') return;
+    const html = document.documentElement;
+    html.classList.add('listening');
+    return () => html.classList.remove('listening');
+  }, [status]);
 
   // the player opened by a tap: plays as soon as the parts are known
   const autoRef = useRef(auto);

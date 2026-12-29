@@ -48,9 +48,12 @@ export interface TtsEnv {
 /**
  * The models in the order they are asked. Each has its own daily limit, so when one is spent the next one records.
  * Only models whose sound is clean: the 2.5 models clicked every few words (25.10.2026), gemini-3.1-flash-tts-preview —
- * clicks too (06.12.2026: the one part of six that clicked was its; see `narrowBand`). Neither is ever used.
+ * clicks too (06.12.2026: the one part of six that clicked was its; see `narrowBand`), and so does gemini-3.8-flash-lite-tts
+ * (29.12.2026: «первая часть без щелчков, а вторая — немножко другой голос и щелчки»: the main model's daily limit was spent after
+ * the first part, the lite one recorded the rest, band-limited like 3.1). None of them is ever used: when the day's limit of the
+ * main model is spent, «Слушать» says when the part will be recorded — a crackling part would be kept for good.
  */
-const MODELS = ['gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts'];
+const MODELS = ['gemini-3.8-flash-tts'];
 const DEFAULT_VOICE = 'Charon';
 const MAX_TEXT = 4000;
 /** a value of SQLite storage is at most 2 MB: a file is kept in pieces of 1 MB */
@@ -192,6 +195,8 @@ export class Narrator extends DurableObject<TtsEnv> {
     this.sql.exec('CREATE TABLE IF NOT EXISTS checked (key TEXT PRIMARY KEY)');
     // recordings known not to be gemini-3.1-flash-tts-preview's (recorded after it was dropped, or checked by `narrowBand`)
     this.sql.exec('CREATE TABLE IF NOT EXISTS wide (key TEXT PRIMARY KEY)');
+    // the same, checked again with the bound that also catches gemini-3.8-flash-lite-tts (29.12.2026): every stored file once more
+    this.sql.exec('CREATE TABLE IF NOT EXISTS full (key TEXT PRIMARY KEY)');
     // recordings whose mouth clicks were taken out (`declick`): a file stored before 10.12.2026 is cleaned once and saved back
     this.sql.exec('CREATE TABLE IF NOT EXISTS clean (key TEXT PRIMARY KEY)');
     // «Прослушать страницу» (only in the object `<lang>/page`): the texts the pages sent, by their address
@@ -213,6 +218,7 @@ export class Narrator extends DurableObject<TtsEnv> {
       for (let n = 0; n * CHUNK < file.length; n++) this.sql.exec('INSERT INTO audio (key, n, data) VALUES (?, ?, ?)', key, n, file.slice(n * CHUNK, (n + 1) * CHUNK));
       this.sql.exec('INSERT OR REPLACE INTO checked (key) VALUES (?)', key);
       this.sql.exec('INSERT OR REPLACE INTO wide (key) VALUES (?)', key);
+      this.sql.exec('INSERT OR REPLACE INTO full (key) VALUES (?)', key);
       this.sql.exec('INSERT OR REPLACE INTO clean (key) VALUES (?)', key);
     });
   }
@@ -237,15 +243,16 @@ export class Narrator extends DurableObject<TtsEnv> {
   private stored(key: string): Uint8Array | null {
     const file = this.load(key);
     if (!file) return null;
-    // recorded by gemini-3.1-flash-tts-preview (it clicks): dropped once, recorded anew by a model of MODELS
-    if (!this.sql.exec('SELECT 1 FROM wide WHERE key = ?', key).toArray().length) {
+    // recorded by gemini-3.1-flash-tts-preview or gemini-3.8-flash-lite-tts (they click): dropped once, recorded anew by the main model
+    if (!this.sql.exec('SELECT 1 FROM full WHERE key = ?', key).toArray().length) {
       if (narrowBand(...readWav(file))) {
-        console.error('tts', key, 'stored file is gemini-3.1-flash-tts-preview\'s — recorded again');
+        console.error('tts', key, 'stored file is band-limited (not the main model) — recorded again');
         this.sql.exec('DELETE FROM audio WHERE key = ?', key);
         this.sql.exec('DELETE FROM checked WHERE key = ?', key);
+        this.sql.exec('DELETE FROM clean WHERE key = ?', key);
         return null;
       }
-      this.sql.exec('INSERT OR REPLACE INTO wide (key) VALUES (?)', key);
+      this.sql.exec('INSERT OR REPLACE INTO full (key) VALUES (?)', key);
     }
     if (this.sql.exec('SELECT 1 FROM checked WHERE key = ?', key).toArray().length) return this.cleaned(key, file);
     const holes = dropouts(...readWav(file));
