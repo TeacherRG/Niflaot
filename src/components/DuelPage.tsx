@@ -17,7 +17,7 @@ import { lessonArt } from '../core/art';
 import { memoHasColor, memoImages } from '../core/memo';
 import type { DeckInfo, DeckKind } from '../core/quizDecks';
 import { createDuel, duelOnline, duelPlayer, duelSet, loadDeck, loadDuelDecks, LOCAL_PIDS, rememberDuelName, saveDuelSet, useDuelRoom, useLocalDuel } from '../core/liveDuel';
-import { Bubble, Clock, contentLang, Invite, Lobby, KEYS_LEFT, KEYS_RIGHT, type Keys, SoundToggle, useKeys, useNow, useRunning, watchSides } from './DuelParts';
+import { Bubble, Clock, deckLang, Invite, Lobby, KEYS_LEFT, KEYS_RIGHT, type Keys, SoundToggle, useKeys, useNow, useRunning, watchSides } from './DuelParts';
 import './duelPage.css';
 
 /**
@@ -83,7 +83,7 @@ const initial = (name: string) => [...name.trim()][0]?.toUpperCase() ?? '?';
 /* ───────── the start page: questions and the way to play ───────── */
 
 function DuelHome() {
-  const { t, locale } = useI18n();
+  const { t, ui } = useI18n();
   const adults = useMode() === 'adults';
   const [decks, setDecks] = useState<DeckInfo[] | null>(null);
   const [deck, setDeck] = useState(duelSet().deck ?? '');
@@ -108,7 +108,7 @@ function DuelHome() {
       return { k, decks: k === 'words' ? of.sort((x, y) => x.id.localeCompare(y.id)) : k === 'stories' ? of.reverse() : of };
     }).filter((g) => g.decks.length);
   }, [decks]);
-  const lang = contentLang(locale);
+  const lang = deckLang(ui);
   const theme = decks?.find((d) => d.id === deck)?.kind;
   const pick = (id: string) => {
     setDeck(id);
@@ -647,13 +647,13 @@ function Final({ v, act, local, sound, best }: { v: DuelView; act: HalfProps['ac
 /* ───────── on this device: alone or two on one device ───────── */
 
 function LocalGame({ deckId, solo }: { deckId: string; solo: boolean }) {
-  const { t, locale } = useI18n();
+  const { t, ui } = useI18n();
   const { me: account } = useAccount();
   const [deck, setDeck] = useState<QuizDeck | null>(null);
   const [err, setErr] = useState(false);
   useEffect(() => {
-    loadDeck(deckId, contentLang(locale)).then(setDeck, () => setErr(true));
-  }, [deckId, locale]);
+    loadDeck(deckId, deckLang(ui)).then(setDeck, () => setErr(true));
+  }, [deckId, ui]);
   const saved = duelSet().names ?? ['', ''];
   const names = solo ? [account?.user.nick || t('duel.you')] : [saved[0].trim() || t('duel.player', { n: 1 }), saved[1].trim() || t('duel.player', { n: 2 })];
   const game = useLocalDuel(deck, names, solo);
@@ -682,12 +682,12 @@ function LocalGame({ deckId, solo }: { deckId: string; solo: boolean }) {
 /* ───────── online: the friend's live half above, mine below ───────── */
 
 function OnlineGame({ code }: { code: string }) {
-  const { t, locale } = useI18n();
+  const { t, ui } = useI18n();
   const { me: account } = useAccount();
   const [{ pid, name: was }] = useState(() => duelPlayer(code));
   const { view: raw, status, error, send, offset } = useDuelRoom(code, pid);
   // the friend's site may be in another language: the statements (and the links to their source) — from the deck in mine
-  const lang = contentLang(locale);
+  const lang = deckLang(ui);
   const deckId = raw?.deck;
   const [deck, setDeck] = useState<QuizDeck | null>(null);
   useEffect(() => {

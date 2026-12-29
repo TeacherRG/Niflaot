@@ -29,7 +29,7 @@ import {
   type Duel,
 } from '../../src/core/duel';
 
-const LANGS = ['ru', 'en', 'de'];
+const LANGS = ['ru', 'en', 'de', 'uk'];
 
 export interface DuelEnv {
   SITE_URL?: string;

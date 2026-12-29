@@ -9,6 +9,8 @@ import { REACTIONS } from '../core/duel';
 
 /** Общее для игр вдвоём — «Правда или ложь» (DuelPage.tsx) и «Цепочка вдвоём» (ChainDuelPage.tsx). */
 
+// the language of the question decks — the interface's one (src/core/quizDecks.ts has Ukrainian too); Hebrew — English
+export const deckLang = (ui: string) => (['ru', 'en', 'de', 'uk'].includes(ui) ? ui : 'en');
 // the content language: Ukrainian — Russian, Hebrew — English (as everywhere on the site)
 export const contentLang = (locale: string) => (['ru', 'en', 'de'].includes(locale) ? locale : locale === 'uk' ? 'ru' : 'en');
 /* ───────── the clock ───────── */

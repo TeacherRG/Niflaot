@@ -11,6 +11,7 @@ import { buildDecks, deckProblems, QUIZ_LANGS, type DayQuiz } from '../src/core/
 import ru from '../src/i18n/locales/ru';
 import en from '../src/i18n/locales/en';
 import de from '../src/i18n/locales/de';
+import uk from '../src/i18n/locales/uk';
 
 const errors: string[] = [];
 const err = (s: string) => errors.push(s);
@@ -67,7 +68,7 @@ if (hostToday('2026-10-25', at) !== '2026-10-19' || hostToday('x', at) !== '2026
 /* ───── the decks of the site ───── */
 const dir = 'src/tanakh/quiz';
 const tanakh = Object.fromEntries(readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => [f.slice(0, -5), JSON.parse(readFileSync(`${dir}/${f}`, 'utf8')) as DayQuiz]));
-const { index, decks } = buildDecks(tanakh, { ru, en, de }, storyData());
+const { index, decks } = buildDecks(tanakh, { ru, en, de, uk: { ...ru, ...uk } }, storyData());
 for (const p of deckProblems(decks)) err(`quiz deck ${p}: the server would refuse it`);
 for (const info of index) {
   const per = QUIZ_LANGS.map((l) => decks[l].find((d) => d.id === info.id)!);
@@ -84,4 +85,4 @@ if (errors.length) {
   console.error(errors.map((e) => '✗ ' + e).join('\n'));
   process.exit(1);
 }
-console.log(`✓ Викторина вместе: правила комнаты, ${index.length} колод (${index.map((d) => d.n).reduce((a, b) => a + b, 0)} вопросов) — на ru/en/de, сервер их примет`);
+console.log(`✓ Викторина вместе: правила комнаты, ${index.length} колод (${index.map((d) => d.n).reduce((a, b) => a + b, 0)} вопросов) — на ru/en/de/uk, сервер их примет`);
