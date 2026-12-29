@@ -239,16 +239,6 @@ async function main() {
     x = await get(9);
     ok(x.r.status === 200 && x.calls.join() === 'gemini-3.8-flash-tts,gemini-3.8-flash-tts' && x.langs[0] === 'ru-RU' && x.langs[1] === undefined, 'a model that refuses the language code is asked again without it — «Слушать» does not stop');
 
-    plan['gemini-3.8-flash-tts'] = ['day'];
-    plan['gemini-3.8-flash-lite-tts'] = ['pcm'];
-    x = await get(3);
-    ok(x.r.status === 200 && x.calls.join() === 'gemini-3.8-flash-tts,gemini-3.8-flash-lite-tts', 'daily limit of one model: the next model records (raw PCM read)');
-    ok(x.langs[0] === undefined && x.langs[1] === 'ru-RU', 'the model that refused the code is not sent it again today; the next model is');
-
-    x = await get(4);
-    ok(x.r.status === 200 && x.calls.join() === 'gemini-3.8-flash-lite-tts', 'a spent model is not asked again');
-    ok(!x.calls.includes('gemini-3.1-flash-tts-preview'), 'gemini-3.1-flash-tts-preview is never asked (its parts clicked, 06.12.2026)');
-
     // «🔊 Прослушать страницу»: the page sends its own text, from the site's Origin only
     const pageText = 'Установка мезузы. Где нужна мезуза и на какую сторону двери её ставят.';
     const post = (body: unknown, origin = true) =>
@@ -262,13 +252,14 @@ async function main() {
     const pw = await fetch(`http://127.0.0.1:${WORKER}/tts/ru/page/${ph}.wav`, { headers: { Origin: ORIGIN } });
     ok(pw.status === 200 && texts.some((t) => t.includes('мезуз')), 'the page part is recorded from the text the page sent');
 
-    plan['gemini-3.8-flash-lite-tts'] = ['day'];
+    plan['gemini-3.8-flash-tts'] = ['day'];
     x = await get(5);
-    ok(x.r.status === 503 && x.body.toString() === 'quota', 'all models spent: 503 «quota»');
+    ok(x.r.status === 503 && x.body.toString() === 'quota' && x.calls.join() === 'gemini-3.8-flash-tts', 'the main model spent: 503 «quota», no other model records');
+    ok(!x.calls.some((c) => /lite|3\.1/.test(c)), 'gemini-3.8-flash-lite-tts and 3.1-preview are never asked (their parts clicked)');
     ok(Number(x.r.headers.get('Retry-After')) > 0 && /Retry-After/.test(x.r.headers.get('Access-Control-Expose-Headers') ?? ''), 'Retry-After — readable by the page');
 
     x = await get(6);
-    ok(x.r.status === 503 && x.calls.length === 0, 'when all are spent — no request to Gemini at all');
+    ok(x.r.status === 503 && x.calls.length === 0, 'when it is spent — no request to Gemini at all');
 
     ok(spoken.length === 0, `only the part's text goes to Gemini, no instruction to be read aloud${spoken.length ? `: «${spoken[0].slice(0, 60)}»` : ''}`);
   } finally {
