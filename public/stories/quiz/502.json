@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Чему, как рассказывает мидраш, рабы в Египте радовались каждый Шабат?",
+   "en": "What made the slaves in Egypt happy every Shabbat, as the Midrash tells us?",
+   "de": "Worüber freuten sich die Sklaven in Ägypten, wie der Midrasch erzählt, an jedem Schabbat?",
+   "uk": "Чому, як розповідає мідраш, раби в Єгипті раділи щошабату?"
+  },
+  "o": [
+   {
+    "ru": "Свиткам, где говорилось об освобождении",
+    "en": "Scrolls about being set free",
+    "de": "Über Schriftrollen, in denen von der Befreiung stand",
+    "uk": "Сувоям, де йшлося про визволення"
+   },
+   {
+    "ru": "Подаркам от надсмотрщиков",
+    "en": "Presents from the Egyptian overseers",
+    "de": "Über Geschenke, die sie von den ägyptischen Antreibern bekamen",
+    "uk": "Подарункам від наглядачів"
+   },
+   {
+    "ru": "Новой соломе, которую привозили для кирпичей",
+    "en": "Fresh straw for the bricks",
+    "de": "Über frisches Stroh für die Ziegel",
+    "uk": "Новій соломі, яку привозили для цегли"
+   },
+   {
+    "ru": "Песням египетских музыкантов",
+    "en": "Songs of Egyptian musicians",
+    "de": "Über die Lieder der ägyptischen Musikanten",
+    "uk": "Пісням єгипетських музикантів"
+   }
+  ],
+  "e": {
+   "ru": "Они отдыхали, читали и помнили, что Всевышний их освободит.",
+   "en": "They rested, read and remembered that G-d would set them free.",
+   "de": "Sie ruhten aus, lasen und dachten daran, dass der Allmächtige sie befreien wird.",
+   "uk": "Вони відпочивали, читали й пам’ятали, що Всевишній їх визволить."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Почему египтяне били старших, поставленных над рабами из сынов Израиля?",
+   "en": "Why did the Egyptians beat the Israelite foremen who were in charge of the slaves?",
+   "de": "Warum schlugen die Ägypter die Vorarbeiter, die aus den Kindern Israels kamen?",
+   "uk": "Чому єгиптяни били старших, поставлених над рабами із синів Ізраїлю?"
+  },
+  "o": [
+   {
+    "ru": "Они не подгоняли своих уставших братьев",
+    "en": "They didn’t push their tired brothers to work faster",
+    "de": "Sie trieben ihre müden Brüder nicht an",
+    "uk": "Вони не підганяли своїх стомлених братів"
+   },
+   {
+    "ru": "Они прятали солому у себя дома",
+    "en": "They hid straw at home instead of handing it out to the workers",
+    "de": "Sie versteckten Stroh bei sich zu Hause",
+    "uk": "Вони ховали солому в себе вдома"
+   },
+   {
+    "ru": "Они убежали с работы",
+    "en": "They ran away from work",
+    "de": "Sie liefen von der Arbeit weg",
+    "uk": "Вони втекли з роботи"
+   },
+   {
+    "ru": "Они отказались идти вместе с Моше во дворец фараона",
+    "en": "They refused to speak to Pharaoh",
+    "de": "Sie weigerten sich, mit dem Pharao zu reden",
+    "uk": "Вони відмовилися йти на розмову з фараоном"
+   }
+  ],
+  "e": {
+   "ru": "За это их потом выбрали в число семидесяти мудрецов.",
+   "en": "Because of this, they were later chosen to be among the seventy elders.",
+   "de": "Dafür wählte man sie später unter die siebzig Weisen.",
+   "uk": "За це їх потім обрали до сімдесяти мудреців."
+  }
+ },
+ {
+  "p": 4,
+  "h": 1,
+  "q": {
+   "ru": "Что общего у Авраґама, Ицхака и Яакова, о которых Всевышний рассказал Моше?",
+   "en": "What did Avraham, Yitzchak and Yaakov have in common, as G-d told Moshe?",
+   "de": "Was haben Awraham, Jizchak und Jaakow gemeinsam, von denen der Allmächtige Mosche erzählte?",
+   "uk": "Що спільного в Аврагама, Іцхака та Яакова, про яких Всевишній розповів Моше?"
+  },
+  "o": [
+   {
+    "ru": "Им обещали землю, а они не спросили, почему её всё нет",
+    "en": "They were promised a land and never asked why they still didn’t have it",
+    "de": "Das Land war ihnen versprochen, und sie fragten nicht, warum es dauert",
+    "uk": "Їм обіцяли землю, а вони не запитали, чому її досі немає"
+   },
+   {
+    "ru": "Все трое жили в Египте",
+    "en": "All three lived in Egypt",
+    "de": "Alle drei waren in Ägypten geboren",
+    "uk": "Усі троє жили в Єгипті"
+   },
+   {
+    "ru": "Все трое были рабами у фараона",
+    "en": "All three were Pharaoh’s slaves",
+    "de": "Alle drei waren Sklaven des Pharaos",
+    "uk": "Усі троє були рабами у фараона"
+   },
+   {
+    "ru": "Все трое построили себе города",
+    "en": "All three built cities for themselves",
+    "de": "Alle drei bauten sich große Städte",
+    "uk": "Усі троє збудували собі міста"
+   }
+  ],
+  "e": {
+   "ru": "Авраґам покупал поле, Ицхак искал воду, Яаков платил за место для шатра.",
+   "en": "Avraham had to buy a field, Yitzchak had to search for water, and Yaakov had to pay for a place to pitch his tent.",
+   "de": "Awraham kaufte ein Feld, Jizchak suchte Wasser, Jaakow bezahlte den Platz für sein Zelt.",
+   "uk": "Аврагам купував поле, Іцхак шукав воду, Яаков платив за місце для намету."
+  }
+ },
+ {
+  "p": 5,
+  "q": {
+   "ru": "О чём напоминают четыре бокала на пасхальном Седере?",
+   "en": "What do the four cups at the Pesach Seder remind us of?",
+   "de": "Woran erinnern die vier Becher am Sederabend an Pessach?",
+   "uk": "Про що нагадують чотири келихи на Седері в Песах?"
+  },
+  "o": [
+   {
+    "ru": "О четырёх обещаниях: выведу, избавлю, спасу, возьму",
+    "en": "Four promises: to bring out, rescue, redeem and take",
+    "de": "An vier Versprechen: herausführen, retten, erlösen, nehmen",
+    "uk": "Про чотири обіцянки: виведу, визволю, врятую, візьму"
+   },
+   {
+    "ru": "О четырёх сторонах света",
+    "en": "The four corners of the earth",
+    "de": "An die vier Himmelsrichtungen",
+    "uk": "Про чотири сторони світу"
+   },
+   {
+    "ru": "О четырёх праматерях",
+    "en": "The four Matriarchs",
+    "de": "An die vier Stammmütter",
+    "uk": "Про чотирьох праматерів"
+   },
+   {
+    "ru": "О четырёх казнях в Египте",
+    "en": "Four of the plagues in Egypt",
+    "de": "An vier Plagen in Ägypten",
+    "uk": "Про чотири кари в Єгипті"
+   }
+  ],
+  "e": {
+   "ru": "Эти четыре слова Всевышний велел Моше передать народу.",
+   "en": "G-d told Moshe to pass these four words on to the people.",
+   "de": "Diese vier Worte sollte Mosche dem Volk vom Allmächtigen ausrichten.",
+   "uk": "Ці чотири слова Всевишній звелів Моше передати народові."
+  }
+ },
+ {
+  "p": 6,
+  "h": 1,
+  "q": {
+   "ru": "Как Раши объясняет, почему народ в Египте не услышал добрую весть Моше?",
+   "en": "How does Rashi explain why the people in Egypt didn’t take in Moshe’s good news?",
+   "de": "Wie erklärt Raschi, warum das Volk in Ägypten die gute Nachricht von Mosche nicht hören konnte?",
+   "uk": "Як Раші пояснює, чому народ у Єгипті не почув доброї звістки Моше?"
+  },
+  "o": [
+   {
+    "ru": "Кому плохо, тот дышит коротко и не может вдохнуть глубоко",
+    "en": "A person in distress breathes in short gasps and can’t take a deep breath",
+    "de": "Wem es schlecht geht, der atmet kurz und kann nicht tief Luft holen",
+    "uk": "Кому погано, той дихає коротко й не може вдихнути глибоко"
+   },
+   {
+    "ru": "Моше говорил слишком тихо",
+    "en": "Moshe spoke too quietly",
+    "de": "Mosche sprach zu leise",
+    "uk": "Моше говорив надто тихо"
+   },
+   {
+    "ru": "Люди за долгие годы в Египте забыли свой родной язык",
+    "en": "The people had forgotten their language",
+    "de": "Die Menschen hatten ihre Sprache vergessen",
+    "uk": "Люди забули свою мову"
+   },
+   {
+    "ru": "Они хотели остаться в Египте",
+    "en": "They wanted to stay in Egypt",
+    "de": "Sie wollten lieber in Ägypten bleiben",
+    "uk": "Вони хотіли залишитися в Єгипті"
+   }
+  ],
+  "e": {
+   "ru": "Поэтому Всевышний велел говорить с народом мягко и терпеливо.",
+   "en": "That is why G-d said to speak to the people gently and patiently.",
+   "de": "Darum sollte man mit dem Volk sanft und geduldig sprechen.",
+   "uk": "Тому Всевишній звелів говорити з народом лагідно й терпляче."
+  }
+ }
+]

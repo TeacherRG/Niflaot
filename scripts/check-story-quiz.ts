@@ -3,7 +3,7 @@
  * вопрос понятен сам по себе. `check-story-quiz.ts 1-13,120` — только эти рассказы.
  */
 import { readFileSync } from 'node:fs';
-import { STORIES_TOTAL, type Story } from '../src/core/stories';
+import { STORY_NUMBERS, type Story } from '../src/core/stories';
 import { styleErrors } from './style-rules';
 import { UK_NO } from './uk-rules';
 
@@ -11,7 +11,7 @@ type T3 = Record<'ru' | 'en' | 'de' | 'uk', string>;
 const json = <T,>(f: string): T => JSON.parse(readFileSync(new URL(`../public/stories/${f}`, import.meta.url), 'utf8'));
 const errors: string[] = [];
 const arg = process.argv[2];
-const numbers = (arg ?? `1-${STORIES_TOTAL}`).split(',').flatMap((r) => { const [a, b = a] = r.split('-').map(Number); return Array.from({ length: b - a + 1 }, (_, i) => a + i); });
+const numbers = !arg ? STORY_NUMBERS : arg.split(',').flatMap((r) => { const [a, b = a] = r.split('-').map(Number); return Array.from({ length: b - a + 1 }, (_, i) => a + i); });
 const NO: Record<keyof T3, [RegExp, string][]> = {
   ru: [
     [/(^|[^А-Яа-яёґҐ-])Бог(а|у|ом|е)?(?![а-яё])|Господ([ьаи](?!н)|ом|у)(?![а-яё])/, 'the Name: Б-г, Г-сподь'],

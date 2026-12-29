@@ -5,6 +5,7 @@
  */
 import { BOOKS, rangeLabel, track, type CycleDay, type Section } from './tanakhCycle';
 import { inRef, type StoryMeta } from './stories';
+import { TORAH_CHAPTERS } from './torahBooks';
 
 export interface StoryLesson {
   date: string;
@@ -50,7 +51,7 @@ export function storyPlace(m: StoryMeta, lang: 'ru' | 'en' | 'de' | 'uk'): strin
   const out: string[] = [];
   let book = '';
   for (const [slug, c1, v1, c2, v2] of m.r) {
-    const b = BOOKS.find((x) => x.slug === slug)!;
+    const b = [...BOOKS, ...TORAH_CHAPTERS].find((x) => x.slug === slug)!;
     const whole = v1 === 1 && v2 === b.verses[c2 - 1];
     const text = whole
       ? c1 === c2 ? `${c1}` : `${c1}–${c2}`

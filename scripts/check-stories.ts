@@ -3,24 +3,31 @@
  * Танахе настоящие, Имена и написание проекта, нет следов разбора PDF.
  */
 import { readdirSync, readFileSync } from 'node:fs';
-import { STORIES_START, STORIES_TOTAL, allStories, nextStory, stepDay, storyDay, storyDayIndex, storyOfVerses, storyOn, type StoriesIndex, type Story } from '../src/core/stories';
+import { STORIES_START, STORIES_TOTAL, TORAH_FIRST, TORAH_TOTAL, allStories, nextStory, stepDay, storyDay, storyDayIndex, storyOfVerses, storyOn, torahExact, torahOn, torahStories, type StoriesIndex, type Story } from '../src/core/stories';
 import { styleErrors } from './style-rules';
 import { UK_NO } from './uk-rules';
 import { lessonLabel, storyLessons, storyPlace, storyPsalms } from '../src/core/storyLessons';
+import { TORAH_CHAPTERS } from '../src/core/torahBooks';
+import { deckOfStory } from '../src/core/storyQuiz';
 import cycleJson from '../src/tanakh/cycle.json';
 import books from '../src/tanakh/books.json';
+import { PARSHIOT } from '../src/lessons/parshiot';
 
 const errors: string[] = [];
 const json = <T,>(f: string): T => JSON.parse(readFileSync(new URL(`../public/stories/${f}`, import.meta.url), 'utf8'));
 const x = json<StoriesIndex>('index.json');
 const all = allStories(x);
+const torah = torahStories(x);
+/** оба ряда: Пророки и Писания, Тора */
+const every = [...all, ...torah];
 /** `check-stories.ts ru 129-131` — только эти русские рассказы (как `de`, `en` ниже) */
 const ruOnly = process.argv[2] === 'ru' ? new Set(process.argv[3].split(',').flatMap((r) => { const [a, b = a] = r.split('-').map(Number); return Array.from({ length: b - a + 1 }, (_, i) => a + i); })) : null;
-const verses = new Map(books.books.map((b) => [b.slug, b]));
+const verses = new Map<string, { section: string; verses: number[] }>([...books.books.map((b) => [b.slug, b] as const), ...TORAH_CHAPTERS.map((b) => [b.slug, { ...b, section: 'torah' }] as const)]);
 if ([...all].sort((a, b) => a.n - b.n).some((s, i) => s.n !== i + 1)) errors.push('index: the numbers are not 1…N, each once');
 if (all.length !== STORIES_TOTAL) errors.push(`STORIES_TOTAL is ${STORIES_TOTAL}, the index has ${all.length}`);
 const files = readdirSync(new URL('../public/stories/', import.meta.url)).filter((f) => /^\d+\.json$/.test(f));
-if (files.length !== all.length) errors.push(`${files.length} files, ${all.length} stories in the index`);
+if (torah.length !== TORAH_TOTAL || [...torah].sort((a, b) => a.n - b.n).some((s, i) => s.n !== TORAH_FIRST + i)) errors.push(`the stories of the Torah: ${torah.length} in the index, TORAH_TOTAL is ${TORAH_TOTAL}`);
+if (files.length !== every.length) errors.push(`${files.length} files, ${every.length} stories in the index`);
 
 /** что в тексте для детей быть не может: [что, почему] */
 const NO: [RegExp, string][] = [
@@ -36,7 +43,7 @@ const NO: [RegExp, string][] = [
   [/(^|\s)[ВАИКСОУ]\s[А-Яа-яё]*$/, 'a torn line'],
   [/ {2}|\s[,.!?;:]|<|>|undefined|НЕТ —|\[|##/, 'a slip of the text'],
 ];
-for (const m of all) {
+for (const m of every) {
   if (['de', 'en', 'uk'].includes(process.argv[2])) break; // only a translation is asked for
   if (ruOnly && !ruOnly.has(m.n)) continue;
   const s = json<Story>(`${m.n}.json`);
@@ -73,7 +80,7 @@ if (nextStory(all, {})?.n !== 1 || nextStory(all, { 1: 5, 7: 9 })?.n !== 8 || ne
 
 // the pictures: one to each story, plain SVG — no text, scripts or links out — and what is drawn, for a blind reader
 const alts = json<Record<string, Record<'ru' | 'en' | 'de' | 'uk', string>>>('art/alt.json');
-for (const m of all) {
+for (const m of every) {
   let svg = '';
   try {
     svg = readFileSync(new URL(`../public/stories/art/${m.n}.svg`, import.meta.url), 'utf8');
@@ -101,10 +108,23 @@ if (storyDay('2026-12-28') !== STORIES_START || storyDayIndex(STORIES_START) !==
 if (storyDayIndex('2027-01-09') !== null || storyDay('2027-01-09') !== '2027-01-10' || stepDay('2027-01-08', 1) !== '2027-01-10' || stepDay(STORIES_START, -1) !== null) errors.push('the story of the day and Shabbat');
 for (let d: string = STORIES_START, k = 0; k < all.length + 2; k++, d = stepDay(d, 1)!) if (storyOn(all, d) !== all[k % all.length]) errors.push(`the story of ${d} is not number ${k + 1}`);
 
+// the story of the Torah for today: six a portion, Sunday to Friday; on Shabbat — Friday's; verse counts as in the text of the Torah
+for (const b of TORAH_CHAPTERS) {
+  const text = JSON.parse(readFileSync(new URL(`../public/reading/torah/text/${b.slug[0].toUpperCase()}${b.slug.slice(1)}.json`, import.meta.url), 'utf8')) as Record<string, unknown>;
+  if (Object.keys(text).length !== b.verses.reduce((a, v) => a + v, 0) || b.verses.some((v, i) => !text[`${i + 1}:${v}`])) errors.push(`TORAH_CHAPTERS: ${b.slug}`);
+}
+for (const b of x.books.filter((q) => q.section === 'torah')) {
+  const id = PARSHIOT[b.parsha as keyof typeof PARSHIOT];
+  if (!id || id.name.ru !== b.title || !b.sat?.includes(id.shabbat)) errors.push(`${b.title}: the portion or its Shabbat is not as in src/lessons/parshiot.ts`);
+  for (const sat of b.sat ?? []) if (new Date(`${sat}T12:00:00Z`).getUTCDay() !== 6) errors.push(`${b.title}: ${sat} is not a Shabbat`);
+}
+for (const m of torah) for (const adults of [true, false]) if (!deckOfStory(x, m.n, adults)) errors.push(`story ${m.n}: in no deck (STORY_SETS)`);
+if (torahExact(x, '2027-01-03')?.n !== 502 || torahExact(x, '2027-01-08')?.n !== 507 || torahOn(x, '2027-01-09')?.n !== 507 || torahOn(x, '2026-12-29')?.n !== 501 || torahOn(x, '2026-12-20')) errors.push('the Torah story of the day');
+
 /** Переводы (public/stories/de, en, uk): то же число частей и абзацев, что в русском, стиль de.chabad.org и chabad.org; `check-stories.ts de 1-14` — только эти. */
 type Tr = 'de' | 'en' | 'uk';
 const oneLang = (['de', 'en', 'uk'] as const).find((l) => l === process.argv[2]);
-const only = oneLang ? (process.argv[3] ?? '1-999').split(',').flatMap((r) => { const [a, b = a] = r.split('-').map(Number); return all.filter((m) => m.n >= a && m.n <= b).map((m) => m.n); }) : null;
+const only = oneLang ? (process.argv[3] ?? '1-999').split(',').flatMap((r) => { const [a, b = a] = r.split('-').map(Number); return every.filter((m) => m.n >= a && m.n <= b).map((m) => m.n); }) : null;
 if (only) errors.length = 0;
 const COMMON: [RegExp, string][] = [
   [/[А-Яа-яёґҐ]/, 'a Russian letter'],
@@ -133,9 +153,9 @@ const NO_TR: Record<Tr, [RegExp, string][]> = {
 const QUOTES: Record<Tr, [string, string]> = { de: ['„', '“'], en: ['“', '”'], uk: ['«', '»'] };
 for (const lang of oneLang ? [oneLang] : (['de', 'en', 'uk'] as const)) {
   const trIndex = only ? null : json<StoriesIndex>(`${lang}/index.json`);
-  const titles = new Map(trIndex ? allStories(trIndex).map((m) => [m.n, m]) : []);
-  if (trIndex && JSON.stringify(allStories(trIndex).map(({ n, m, r }) => [n, m, r])) !== JSON.stringify(all.map(({ n, m, r }) => [n, m, r]))) errors.push(`${lang}/index.json: not the same stories as index.json (python3 scripts/stories-tr.py)`);
-  for (const n of only ?? all.map((m) => m.n)) {
+  const titles = new Map(trIndex ? [...allStories(trIndex), ...torahStories(trIndex)].map((m) => [m.n, m]) : []);
+  if (trIndex && JSON.stringify([...allStories(trIndex), ...torahStories(trIndex)].map(({ n, m, r }) => [n, m, r])) !== JSON.stringify(every.map(({ n, m, r }) => [n, m, r]))) errors.push(`${lang}/index.json: not the same stories as index.json (python3 scripts/stories-tr.py)`);
+  for (const n of only ?? every.map((m) => m.n)) {
     const at = `${lang} ${n}`;
     const ru = json<Story>(`${n}.json`);
     let tr: Story;
@@ -165,4 +185,4 @@ if (errors.length) {
   console.error(`✗ stories: ${errors.length}`);
   process.exit(1);
 }
-console.log(`✓ stories: ${all.length} retellings of the Prophets and the Writings`);
+console.log(`✓ stories: ${all.length} retellings of the Prophets and the Writings, ${torah.length} of the Torah`);

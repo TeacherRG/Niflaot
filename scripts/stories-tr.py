@@ -11,19 +11,19 @@ BOOKS = {
         'Йеґошуа': 'Jehoschua', 'Шофтим': 'Schoftim', 'Шмуэль I': 'Schmuel I', 'Шмуэль II': 'Schmuel II', 'Млахим I': 'Melachim I', 'Млахим II': 'Melachim II',
         'Йешаяґу': 'Jeschajahu', 'Йирмеяґу': 'Jirmejahu', 'Йехезкель': 'Jecheskel', 'Трей-Асар': 'Trej Assar (die Zwölf)', 'Теґилим': 'Tehillim', 'Мишлей': 'Mischle',
         'Иов': 'Ijow', 'Шир ґа-Ширим и Коґелет': 'Schir HaSchirim und Kohelet', 'Рут': 'Rut', 'Эстер': 'Esther', 'Даниэль': 'Daniel', 'Эзра и Нехемья': 'Esra und Nechemja',
-        'Эйха и Диврей ґа-ямим': 'Echa und Diwre HaJamim',
+        'Эйха и Диврей ґа-ямим': 'Echa und Diwre HaJamim', 'Шмот': 'Schemot', 'Ваэра': 'Waera',
     },
     'uk': {
         'Йеґошуа': 'Єгошуа', 'Шофтим': 'Шофтім', 'Шмуэль I': 'Шмуель I', 'Шмуэль II': 'Шмуель II', 'Млахим I': 'Млахім I', 'Млахим II': 'Млахім II',
         'Йешаяґу': 'Єшаягу', 'Йирмеяґу': 'Їрмеягу', 'Йехезкель': 'Єхезкель', 'Трей-Асар': 'Трей-Асар', 'Теґилим': 'Тегілім', 'Мишлей': 'Мішлей',
         'Иов': 'Іов', 'Шир ґа-Ширим и Коґелет': 'Шир га-Ширім і Коелет', 'Рут': 'Рут', 'Эстер': 'Естер', 'Даниэль': 'Даніель', 'Эзра и Нехемья': 'Езра і Нехемья',
-        'Эйха и Диврей ґа-ямим': 'Ейха і Діврей га-ямім',
+        'Эйха и Диврей ґа-ямим': 'Ейха і Діврей га-ямім', 'Шмот': 'Шмот', 'Ваэра': 'Ваера',
     },
     'en': {
         'Йеґошуа': 'Joshua', 'Шофтим': 'Judges', 'Шмуэль I': 'I Samuel', 'Шмуэль II': 'II Samuel', 'Млахим I': 'I Kings', 'Млахим II': 'II Kings',
         'Йешаяґу': 'Isaiah', 'Йирмеяґу': 'Jeremiah', 'Йехезкель': 'Ezekiel', 'Трей-Асар': 'Trei Asar (the Twelve)', 'Теґилим': 'Tehillim', 'Мишлей': 'Mishlei',
         'Иов': 'Job', 'Шир ґа-Ширим и Коґелет': 'Song of Songs and Kohelet', 'Рут': 'Ruth', 'Эстер': 'Esther', 'Даниэль': 'Daniel', 'Эзра и Нехемья': 'Ezra and Nehemiah',
-        'Эйха и Диврей ґа-ямим': 'Eichah and Chronicles',
+        'Эйха и Диврей ґа-ямим': 'Eichah and Chronicles', 'Шмот': 'Shemot', 'Ваэра': 'Va’era',
     },
 }
 
@@ -44,6 +44,7 @@ for lang, books in BOOKS.items():
             f = DIR / f"{lang}/{s['n']}.json"
             d = json.loads(f.read_text())
             s['t'] = d['title']
-            d['src'] = ' · '.join(place(r) for r in s['r'])
+            if b['section'] != 'torah':  # у «Рассказов Торы» — мидраши, их пишет переводчик
+                d['src'] = ' · '.join(place(r) for r in s['r'])
             f.write_text(json.dumps(d, ensure_ascii=False, indent=1))
     (DIR / f'{lang}/index.json').write_text(json.dumps(index, ensure_ascii=False, separators=(',', ':')))

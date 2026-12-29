@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Что удивительного было в горсти сажи, которую Моше подбросил к небу?",
+   "en": "What was amazing about the handful of soot that Moshe threw up to the sky?",
+   "de": "Was war so erstaunlich an der Handvoll Ruß, die Mosche zum Himmel warf?",
+   "uk": "Що дивовижного було в жмені сажі, яку Моше підкинув до неба?"
+  },
+  "o": [
+   {
+    "ru": "В одну ладонь вошло всё, что набрали двое",
+    "en": "One palm held all that two people had scooped up",
+    "de": "In eine Hand passte, was zwei Männer gesammelt hatten",
+    "uk": "В одну долоню ввійшло все, що набрали двоє"
+   },
+   {
+    "ru": "Она была белой, как снег",
+    "en": "It was as white as snow",
+    "de": "Der Ruß war weiß wie Schnee",
+    "uk": "Вона була біла, як сніг"
+   },
+   {
+    "ru": "Она превратилась в птиц",
+    "en": "It turned into birds",
+    "de": "Der Ruß verwandelte sich in Vögel",
+    "uk": "Вона перетворилася на птахів"
+   },
+   {
+    "ru": "Она не рассыпалась и упала обратно в печь",
+    "en": "It fell back into the furnace",
+    "de": "Der Ruß fiel zurück in den Ofen",
+    "uk": "Вона впала назад у піч"
+   }
+  ],
+  "e": {
+   "ru": "И разлетелась эта горсть над всем Египтом.",
+   "en": "And that handful flew out over the whole of Egypt.",
+   "de": "Und diese Handvoll flog über ganz Ägypten.",
+   "uk": "І розлетілася ця жменя над усім Єгиптом."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Как Моше показал фараону, когда начнётся град?",
+   "en": "How did Moshe show Pharaoh when the hail would begin?",
+   "de": "Wie zeigte Mosche dem Pharao, wann der Hagel beginnt?",
+   "uk": "Як Моше показав фараонові, коли почнеться град?"
+  },
+  "o": [
+   {
+    "ru": "Провёл на стене черту: солнце дойдёт сюда",
+    "en": "He drew a line on the wall for the sun to reach",
+    "de": "Mit einem Strich an der Wand, bis zu dem die Sonne kommt",
+    "uk": "Провів на стіні риску: сонце дійде сюди"
+   },
+   {
+    "ru": "Зажёг свечу в окне",
+    "en": "He lit a candle in the window",
+    "de": "Mit einer Kerze im Fenster",
+    "uk": "Засвітив свічку: догорить, і почнеться град"
+   },
+   {
+    "ru": "Повесил колокол у ворот",
+    "en": "He hung a bell at the gate",
+    "de": "Mit einer Glocke am Tor",
+    "uk": "Повісив дзвін біля брами"
+   },
+   {
+    "ru": "Насыпал в чашу песок и велел считать песчинки",
+    "en": "He poured sand into a bowl",
+    "de": "Mit Sand, der langsam aus einer Schale auf den Boden rieselt",
+    "uk": "Насипав піску в чашу"
+   }
+  ],
+  "e": {
+   "ru": "И сразу объяснил, как спастись: увести людей и скот в дома.",
+   "en": "And he explained at once how to be saved: bring the people and the livestock indoors.",
+   "de": "Und er sagte gleich dazu, wie man sich rettet: Menschen und Vieh in die Häuser bringen.",
+   "uk": "І одразу пояснив, як урятуватися: завести людей і худобу в доми."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Что спасло некоторых слуг фараона и их стада от града?",
+   "en": "What saved some of Pharaoh’s servants and their herds from the hail?",
+   "de": "Was rettete einige Diener des Pharaos und ihre Herden vor dem Hagel?",
+   "uk": "Що врятувало деяких слуг фараона та їхні стада від граду?"
+  },
+  "o": [
+   {
+    "ru": "Они поверили Моше и всех завели в дома",
+    "en": "They believed Moshe and brought everyone indoors",
+    "de": "Sie glaubten Mosche und holten alle ins Haus",
+    "uk": "Вони повірили Моше й усіх завели в доми"
+   },
+   {
+    "ru": "Они убежали в пустыню",
+    "en": "They fled to the desert",
+    "de": "Sie flohen in die Wüste",
+    "uk": "Вони втекли в пустелю"
+   },
+   {
+    "ru": "Они заплатили волшебникам много золота",
+    "en": "They paid the magicians",
+    "de": "Sie gaben den Zauberern viel Geld für ihren Schutz",
+    "uk": "Вони заплатили чаклунам, щоб ті спинили град"
+   },
+   {
+    "ru": "Они спрятались под деревьями",
+    "en": "They hid under the trees",
+    "de": "Sie versteckten sich unter den Bäumen",
+    "uk": "Вони сховалися під деревами"
+   }
+  ],
+  "e": {
+   "ru": "Нужны были не сила и не деньги, а только поверить и закрыть дверь.",
+   "en": "It didn’t take strength or money. They only had to believe and close the door.",
+   "de": "Man brauchte weder Kraft noch Geld, sondern musste nur glauben und die Tür zumachen.",
+   "uk": "Потрібні були не сила й не гроші, а тільки повірити й зачинити двері."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "С чем мидраш сравнивает огонь и лёд в граде, который шёл в Египте?",
+   "en": "What does the Midrash compare the fire and ice in the hail of Egypt to?",
+   "de": "Womit vergleicht der Midrasch das Feuer und das Eis im Hagel über Ägypten?",
+   "uk": "З чим мідраш порівнює вогонь і лід у граді, який ішов у Єгипті?"
+  },
+  "o": [
+   {
+    "ru": "С двумя полками, которых помирил царь",
+    "en": "Two regiments that a king brought to peace",
+    "de": "Mit zwei Regimentern, die ein König versöhnte",
+    "uk": "Із двома полками, яких помирив цар"
+   },
+   {
+    "ru": "С двумя братьями на базаре",
+    "en": "Two brothers who met at the market in Egypt",
+    "de": "Mit zwei Brüdern auf dem Markt",
+    "uk": "Із двома братами на базарі"
+   },
+   {
+    "ru": "С солнцем и луной",
+    "en": "The sun and the moon",
+    "de": "Mit Sonne und Mond",
+    "uk": "Із сонцем і місяцем"
+   },
+   {
+    "ru": "С морем и сушей",
+    "en": "The sea and the dry land",
+    "de": "Mit Meer und Land",
+    "uk": "Із морем і суходолом"
+   }
+  ],
+  "e": {
+   "ru": "Они ссорились, а на царскую войну вышли вместе.",
+   "en": "They used to quarrel, but they marched out together to fight for the king.",
+   "de": "Sie stritten sich ständig, aber in den Krieg für den König zogen sie gemeinsam.",
+   "uk": "Вони сварилися, а на цареву війну вирушили разом."
+  }
+ },
+ {
+  "p": 5,
+  "h": 1,
+  "q": {
+   "ru": "Куда делись градины, которые ещё летели, когда Моше помолился?",
+   "en": "What happened to the hailstones that were still falling when Moshe prayed?",
+   "de": "Was geschah mit den Hagelkörnern, die noch in der Luft waren, als Mosche betete?",
+   "uk": "Куди поділися градини, які ще летіли, коли Моше помолився?"
+  },
+  "o": [
+   {
+    "ru": "Повисли в воздухе и упали в дни Йеґошуа",
+    "en": "They hung in the air and fell in the days of Joshua",
+    "de": "Sie blieben hängen und fielen erst zur Zeit von Jehoschua",
+    "uk": "Зависли в повітрі й упали за днів Єгошуа"
+   },
+   {
+    "ru": "Растаяли от солнца высоко над рекой Нил",
+    "en": "They melted in mid-air and came down on the Nile as rain",
+    "de": "Sie schmolzen über dem Nil",
+    "uk": "Розтанули над рікою Ніл"
+   },
+   {
+    "ru": "Превратились в пшеницу",
+    "en": "They turned into wheat",
+    "de": "Sie wurden zu Weizenkörnern",
+    "uk": "Перетворилися на пшеницю"
+   },
+   {
+    "ru": "Улетели в страну Куш",
+    "en": "They flew off to the land of Kush",
+    "de": "Sie flogen ins Land Kusch",
+    "uk": "Полетіли в країну Куш"
+   }
+  ],
+  "e": {
+   "ru": "Часть из них ждала сорок лет и упала во время битвы за землю Израиля.",
+   "en": "Some of them waited forty years and fell during a battle for the Land of Israel.",
+   "de": "Ein Teil von ihnen wartete vierzig Jahre und fiel im Kampf um das Land Israel vom Himmel.",
+   "uk": "Частина з них чекала сорок років і впала під час битви за землю Ізраїлю."
+  }
+ }
+]
