@@ -16,6 +16,8 @@ import { readFileSync, existsSync } from 'node:fs';
 import { LESSONS } from '../src/lessons';
 import { tanakhLang, tanakhNarration, tanakhSlug } from '../src/core/tanakhNarration';
 import { CYCLE, localToday } from '../src/core/tanakh';
+import { allStories, type StoriesIndex } from '../src/core/stories';
+import { storySlug } from '../src/core/storyNarration';
 
 const arg = (name: string, def: string) => {
   const i = process.argv.indexOf(`--${name}`);
@@ -29,7 +31,20 @@ const WORKER = (process.env.ASSISTANT_URL ?? '').replace(/\/$/, '');
 if (!WORKER && !flag('dry')) throw new Error('ASSISTANT_URL is not set');
 
 const jobs: { slug: string; label: string; h: string }[] = [];
-for (const l of LESSONS) {
+// --stories: only the «Рассказы Танаха» in reading order (for their podcast); --budget N — at most N new recordings, and the
+// day's limit of Gemini being spent is then no failure: the run takes what is left of the day
+const storiesOnly = flag('stories');
+const budget = Number(arg('budget', '0'));
+if (storiesOnly) {
+  const index = JSON.parse(readFileSync(`public/stories/${lang === 'ru' ? '' : `${lang}/`}index.json`, 'utf8')) as StoriesIndex;
+  for (const m of allStories(index)) {
+    const r = await fetch(`${SITE}/tts/${lang}/${storySlug(m.n)}.json`);
+    if (!r.ok) continue;
+    const n = (await r.json()) as { parts: { h: string }[] };
+    n.parts.forEach((p, k) => jobs.push({ slug: storySlug(m.n), label: `story ${m.n} ${k + 1}/${n.parts.length}`, h: p.h }));
+  }
+}
+for (const l of storiesOnly ? [] : LESSONS) {
   if (!l.texts[lang]) continue;
   const r = await fetch(`${SITE}/tts/${lang}/${l.slug}.json`);
   if (!r.ok) {
@@ -39,7 +54,7 @@ for (const l of LESSONS) {
   const n = (await r.json()) as { parts: { h: string; label: string }[] };
   n.parts.forEach((p, k) => jobs.push({ slug: l.slug, label: `${l.slug} ${k + 1}/${n.parts.length}`, h: p.h }));
 }
-if (!flag('lessons-only')) {
+if (!flag('lessons-only') && !storiesOnly) {
   const today = localToday();
   for (const d of CYCLE.filter((x) => x.date >= today).slice(0, days)) {
     const file = `public/tanakh/${d.date}.json`;
@@ -61,7 +76,10 @@ let fresh = 0, ready = 0, failed = 0, streak = 0;
 // (25.10.2026 «Ноах» failed in every part and took the day's limit) — after two failed parts in a row the rest of it waits
 const failing = new Map<string, number>();
 const skipped = new Set<string>();
+let stopped = '';
 for (const j of jobs) {
+  if (stopped) break;
+  if (budget && fresh >= budget) { stopped = `budget of ${budget} new recordings`; break; }
   if ((failing.get(j.slug) ?? 0) >= 2) {
     skipped.add(j.slug);
     continue;
@@ -87,6 +105,7 @@ for (const j of jobs) {
       const why = r.headers.get('X-Quota') ?? '';
       const wait = Number(r.headers.get('Retry-After') ?? 60);
       console.log(`quota at ${j.label}: ${why || '?'} (retry after ${wait} s)`);
+      if (budget && (/PerDay/i.test(why) || wait > 600)) { stopped = `the day's limit of Gemini is spent (${why || '?'})`; break; }
       if (/PerDay/i.test(why) || wait > 600 || attempt >= 5) throw new Error(`the quota of Gemini is spent — stopped at ${j.label}; recorded ${fresh}, ready ${ready}`);
       await sleep(Math.max(wait, 30) * 1000);
       continue;
@@ -115,6 +134,7 @@ for (const j of jobs) {
     break;
   }
 }
+if (stopped) console.log(`stopped at ${stopped}`);
 console.log(`done: recorded ${fresh}, already there ${ready}, failed ${failed}`);
 if (skipped.size) console.log(`skipped after failures (the next run tries again): ${[...skipped].join(', ')}`);
 if (failed) process.exit(1);

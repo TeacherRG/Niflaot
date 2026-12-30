@@ -25,6 +25,8 @@ concurrency:
 jobs:
   episodes:
     runs-on: ubuntu-latest
+    env:
+      YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -39,6 +41,19 @@ jobs:
         env:
           ASSISTANT_URL: ${{ vars.ASSISTANT_URL }}
           GH_TOKEN: ${{ github.token }}
+      # «Рассказы Танаха» на YouTube — подкаст с заставкой (scripts/story-video.py): до двух выпусков в день по порядку, не в Шабат
+      - name: Stories to YouTube
+        if: env.YOUTUBE_REFRESH_TOKEN != ''
+        continue-on-error: true
+        run: |
+          pip install --quiet --break-system-packages cairosvg pillow
+          python3 scripts/story-video.py --lang ru --max 2 --spread 4 --upload public
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_PLAYLIST: ${{ vars.YOUTUBE_PLAYLIST_STORIES || secrets.YOUTUBE_PLAYLIST_STORIES }}
       # a push with GITHUB_TOKEN starts no workflows, a workflow_dispatch does
       - if: steps.build.outputs.changed == 'true'
         run: gh workflow run deploy.yml --ref main
