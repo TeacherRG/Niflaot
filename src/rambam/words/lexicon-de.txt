@@ -753,88 +753,88 @@
 אזמל|Lanzette, kleines Messer
 אבוקה|Fackel
 שבור|gebrochen
-מיכן|auf dieser Seite
-נשתבר|zerbrechen
+מיכן|on this side
+נשתבר|to break, to shatter
 נשבר|zerbrechen
 מול|gegenüber
-חליה|Wirbel
-תקוע|eingesteckt, eingefügt
+חליה|vertebra
+תקוע|inserted, stuck in
 נשמט|herausgleiten, ausgerenkt werden
-נתאכל|zerfallen, zerfressen werden
-ניב|Vorsprung (des Gelenkbandes)
+נתאכל|to decay, to wear away
+ניב|projection (of a joint's ligament)
 סלע|Sela (Münze); Fels, Stein
-נחבס|eingedrückt werden, zerquetscht werden
+נחבס|to be pressed in, to be crushed
 הקף|Umfang
 אוז|Gans
-נגף|gestoßen werden, geschlagen werden
-מצנן|erkältet
-מנוי|aufgezählt, ernannt
-נפרט|einzeln aufgezählt werden
-נתמסמס|weich werden, sich auflösen
+נגף|to be struck
+מצנן|chilled (with a cold)
+מנוי|enumerated, appointed
+נפרט|to be enumerated separately
+נתמסמס|to soften, to dissolve
 נהפך|umgedreht werden, sich verwandeln
 עבי|Dicke
-המסס|Blättermagen (Teil des Wiederkäuermagens)
-נאטם|verstopft werden, dicht werden
+המסס|omasum (part of a ruminant's stomach)
+נאטם|to become blocked, to become dense
 הותיר|übrig lassen
-נסרך|(durch eine Verwachsung) anhaften
+נסרך|to adhere (by an adhesion)
 סדר|Ordnung, Reihe
-לצמק|schrumpfen, eintrocknen
-כוליא|Niere
-הקטין|verkleinern, kleiner werden
-נמרך|weich werden
-נפילה|Fall, Sturz
-נדלדל|lose herabhängen, sich verschieben, sich ablösen
-נתרוצץ|zerschmettert werden
-איבר|Organ, Glied
-טחול|Milz
-ארע|geschehen, sich ereignen
-למנות|zählen, aufzählen
-הסכים|zustimmen
+לצמק|to shrivel, to dry up
+כוליא|kidney
+הקטין|to shrink, to make smaller
+נמרך|to soften
+נפילה|fall
+נדלדל|to hang loose, to shift, to come off
+נתרוצץ|to be shattered
+איבר|organ, limb
+טחול|spleen
+ארע|to happen, to occur
+למנות|to count, to enumerate
+הסכים|to agree
 רפואה|Heilung, Heilkunst
 המית|töten, hinrichten
-כשרות|Kaschrut, Tauglichkeit; Zuverlässigkeit
+כשרות|kashrut, fitness; reliability
 נאמן|glaubwürdig, treu
-בחוצה|außerhalb (be-chuza la-arez — außerhalb des Landes Israel)
-מתחת|von unten
+בחוצה|outside (be-chutzah la-aretz — outside the Land of Israel)
+מתחת|from beneath
 אבדה|verlorener Gegenstand
 נולד|geboren werden, entstehen
-נדרס|(von einem Raubtier) geschlagen werden
-האדים|rot werden
-טעינה|Schichtung (wörtl. „Last“)
+נדרס|to be mauled (by a predator)
+האדים|to become red
+טעינה|layering (lit. "load")
 נכרי|Nichtjude, Fremder
-גף|Flügel
-נתרצץ|zerschmettert werden
+גף|wing
+נתרצץ|to be shattered
 נזרק|geworfen werden
 חלל|Hohlraum
-סרכא|Verwachsung (Sircha)
+סרכא|adhesion (sirchah)
 תלוי|aufgehängt, hängend
 דפן|Wand, Seite
-טרפש|Haut (tarpasch ha-kawed — Zwerchfell)
-נתבעבע|Blasen werfen, blasig werden
+טרפש|membrane (tarpash ha-kaved — diaphragm)
+נתבעבע|to bubble, to become blistered
 גמרא|Gemara
-מנהג|Brauch
-פשוט|einfach; verbreitet
-רביצה|Liegen, Lagern
-חזה|Brust
-לאיזה|zu welchem auch immer
+מנהג|custom
+פשוט|simple; widespread
+רביצה|lying down
+חזה|breast
+לאיזה|to whichever
 נמשך|sich hinziehen, andauern
-משוך|gezogen, gedehnt
-ורדא|Warda („Rose“ — kleiner Lungenlappen)
-אבא|Vater
-מרי|mein Lehrer
-נדבק|anhaften, anwachsen
-ספרד|Spanien (Sefarad)
-מערב|Westen
+משוך|drawn out
+ורדא|varda ("rose" — small lobe of the lung)
+אבא|father
+מרי|my teacher
+נדבק|to stick, to adhere
+ספרד|Spain (Sefarad)
+מערב|west
 החזיק|als feststehend ansehen, vermuten; halten
-נטרף|Trefa werden; zerrissen werden
-כשם|so wie
+נטרף|to become terefah; to be torn
+כשם|just as
 שדרה|Wirbelsäule, Rückenmark
-פִשׁוט|Verbreitung, Einfachheit
-מדלדל|herabhängend
-הפסד|Verlust
-אבוד|Verlust, Vernichtung
-צרפת|Frankreich (Zarfat)
-נשמע|gehört werden
+פִשׁוט|prevalence, simplicity
+מדלדל|dangling
+הפסד|loss
+אבוד|loss, destruction
+צרפת|France (Tzarfat)
+נשמע|to be heard
 אתו|„ihn“
 נחר|erstechen (nicht durch Schechita)
 פרה|Kuh
@@ -1005,167 +1005,167 @@
 נחירה|Erstechen (ohne Schechita)
 הרחיב|weiten, verbreitern
 כתוב|geschrieben; die Schrift
-הווה|das Übliche, Gegenwart
-ארי|Löwe
+הווה|usual occurrence, present
+ארי|lion
 נחשב|gelten, angesehen werden
-שמונה|acht
+שמונה|eight
 סיני|Sinai
-דרוסה|Drussa (von einem Raubtier geschlagen)
-נטול|entfernt, (eines Organs) beraubt
-פסוק|durchtrennt (Pessuka)
-קרוע|zerrissen (Kerua)
-נפול|gefallen (Nefula)
+דרוסה|derusah (mauled by a predator)
+נטול|removed, lacking (an organ)
+פסוק|severed (pesukah)
+קרוע|torn (kerua)
+נפול|fallen (nefulah)
 פרוש|Erklärung; ausdrücklich
 הסתפק|im Zweifel sein; sich begnügen
-דריסה|Drissa (Angriff eines Raubtiers)
-מַעְלָה|Oben (le-maala — oben, aufwärts)
-חתול|Katze
-נמיה|Marder
-דורס|Raubtier (das Beute schlägt)
-טורף|Raubtier
+דריסה|derisah (a predator's attack)
+מַעְלָה|top (le-ma'lah — above, upward)
+חתול|cat
+נמיה|marten
+דורס|predator (attacking prey)
+טורף|predator
 אֵבָר|Organ, Glied
-נקיבה|Durchlöcherung, Loch
-נשתקע|einsinken, eindringen
+נקיבה|perforation, hole
+נשתקע|to sink in, to penetrate
 נהרג|getötet werden
-קדקד|Scheitel
-רשם|Zeichen, Spur
-נמק|verfaulen, sich zersetzen
-רופא|Arzt
-נתחכך|sich reiben an
-קרקר|gackern, schreien
-נהימה|Knurren
-קטע|abschneiden, abbeißen
-נח|sich beruhigen, nachlassen
-לכאן|hierher
-נטף|tropfen
-נזק|verletzt werden, geschädigt werden
+קדקד|crown of the head
+רשם|mark, sign
+נמק|to rot, to decompose
+רופא|physician
+נתחכך|to rub against
+קרקר|to cluck, to cry out
+נהימה|growling
+קטע|to cut off, to bite off
+נח|to calm down, to subside
+לכאן|here, hither
+נטף|to drip
+נזק|to be injured, to be harmed
 סמוך|angrenzend; nahe
-פולין|Pulin (Höhlungen an der Schädelbasis)
-נתמעך|zerquetscht werden
-נשפך|verschüttet werden, ausfließen
-נסתם|verschlossen werden, verstopft werden
-נזיה|Knöchelchen, Steinchen
-גרעין|Kern, Körnchen
-תמרה|Dattel (Frucht)
-גרעינה|Kern, Samen
-להגליד|Schorf bilden
-מחט|Nadel
-חִתוךְ|Schnitt, Teilung
-סמפון|Röhre, Bronchie (Simpon)
-התליע|wurmig werden
-מחצה|Trennwand; Zwerchfell
-נשימה|Atmen
-להגן|schützen
-הלעיט|stopfen, zum Schlucken zwingen
-קרט|Körnchen, kleines Stück
-חלתית|Asant (scharfe Pflanze)
+פולין|pulin (hollows at the base of the skull)
+נתמעך|to be crushed
+נשפך|to spill
+נסתם|to become closed, to become blocked
+נזיה|small bone, pebble
+גרעין|pit, seed
+תמרה|date (fruit)
+גרעינה|pit, seed
+להגליד|to form a scab
+מחט|needle
+חִתוךְ|cut, division
+סמפון|duct, bronchus (simpon)
+התליע|to become wormy
+מחצה|partition; diaphragm
+נשימה|breathing
+להגן|to protect
+הלעיט|to force-feed, to make swallow
+קרט|small bit, grain
+חלתית|asafetida (pungent plant)
 פסלת|Abfall
-מלפף|umwickelt
-מקף|umgeben
-מזו|von der anderen
-עגול|Kreis, Ring
-נכרך|sich winden, umwickelt werden
-הדרא|Windungen (aram.)
-דכנתה|des Gewundenen (hadra de-kanta — Windungen des Dünndarms)
-סתימה|Verschluss, Sperre
+מלפף|wrapped around
+מקף|surrounded
+מזו|from the other
+עגול|circle, ring
+נכרך|to coil, to become wound
+הדרא|coils (Aram.)
+דכנתה|of the serpentine (hadra de-kanta — coils of the small intestine)
+סתימה|closing, barrier
 כמותו|wie er
-למשמש|betasten, abtasten
-לזה|mit diesem
-נתהפך|sich umdrehen
-עקום|Krümmung, Windung
-רעי|Kot
-דבוק|anhaftend, angewachsen
-חלחלת|Mastdarm
-קרקבן|Muskelmagen
-נמתח|gedehnt werden
+למשמש|to feel, to palpate
+לזה|with this
+נתהפך|to turn over
+עקום|bend, twist
+רעי|excrement
+דבוק|attached, adhering
+חלחלת|rectum
+קרקבן|gizzard
+נמתח|to be stretched
 האריך|verlängern, ausdehnen
-עבה|dick
-מכאן|von hier; von dieser Seite (פָּחוֹת מִכָּאן — weniger als das)
-נברא|erschaffen werden, geboren werden
-מאותו|von jenem
+עבה|thick
+מכאן|from here; on this side (pachot mi-kan — less than this)
+נברא|to be created, to be born
+מאותו|from that
 מבדל|getrennt, abgesondert
-נגלד|sich abschälen, sich ablösen
-אום|Lungengewebe
-נסמך|angrenzen, sich stützen auf
-פֵרֵק|trennen, zerlegen
-נפרק|sich trennen, zerlegt werden
-אטום|verstopft, dicht
-נפיחה|Aufblasen, Blähung
-נתנדנד|sich bewegen, locker werden
-הברה|Laut, Silbe
-הושיב|setzen, hinsetzen
-פושר|lauwarm
-בקבק|sprudeln, Blasen werfen
-נהג|sich verhalten, gehen; einen Brauch halten
-אבעבועה|Blase, Bläschen
-לזו|zur anderen
-תולעת|Wurm
-ירק|Grünzeug, Gemüse
-כשות|Hopfen
-חלמון|Eigelb
-חריע|Saflor
-חריה|Palmwedel, Blatt
-מרס|zerdrücken, zerreiben
-כָחֹל|Kohl (blaue Schminke)
-טלאי|Fleck; Flicken
-הוריק|grün werden, erbleichen
-שליקה|Abbrühen, leichtes Kochen
-מריסה|Zerdrücken
-נחמר|versengt werden, (beim Brennen) hart werden
-ורד|Rose
-הורדא|Warda („Rose“)
-נתחלף|vertauscht werden, ersetzt werden
-נתוסף|hinzugefügt werden
-עֻמָה|gegenüber (le-umat)
-חברה|benachbart, Gefährtin
-להכיר|erkennen, bemerken
-נפרך|zerbröckeln
-נפוח|geschwollen
+נגלד|to peel off, to come off
+אום|lung tissue
+נסמך|to adjoin, to lean on
+פֵרֵק|to separate, to take apart
+נפרק|to separate, to be taken apart
+אטום|blocked, dense
+נפיחה|inflation, swelling
+נתנדנד|to move, to become loose
+הברה|sound, syllable
+הושיב|to seat, to place
+פושר|lukewarm
+בקבק|to bubble
+נהג|to behave, to go; to keep a custom
+אבעבועה|bubble, blister
+לזו|to the other
+תולעת|worm
+ירק|greens, vegetables
+כשות|hops
+חלמון|egg yolk
+חריע|safflower
+חריה|palm frond, leaf
+מרס|to crush, to mash
+כָחֹל|kohl (blue dye)
+טלאי|spot; patch
+הוריק|to turn green, to turn pale
+שליקה|scalding, light boiling
+מריסה|mashing
+נחמר|to be scorched, to harden (in firing)
+ורד|rose
+הורדא|varda ("rose")
+נתחלף|to be exchanged, to be replaced
+נתוסף|to be added
+עֻמָה|opposite (le-umat)
+חברה|neighboring, companion
+להכיר|to recognize, to notice
+נפרך|to crumble
+נפוח|swollen
 תוספת|Hinzufügung, Zusatz
-משנה|ungewöhnlich, verändert
-חסרון|Mangel, Fehlen
-זק|Blitz, Funke
-קר|Kälte
-נתמצה|heraussickern, ausfließen
-צנן|abkühlen
-ארכבה|Knie, Kniegelenk
-צמת|Knotenpunkt, Knoten
-סר|weichen, sich entfernen
-התאדם|rot werden
-התרכך|weich werden
-עשרה|-zehn (in den Zahlen 11–19)
-מערה|angewachsen
-מפזר|verstreut
-בכאן|hier
-מרדד|flachgeschlagen
-נגמם|abgeschnitten werden, abgehauen werden
+משנה|unusual, altered
+חסרון|deficiency, lack
+זק|lightning, spark
+קר|cold
+נתמצה|to seep, to ooze out
+צנן|to cool down
+ארכבה|knee, knee joint
+צמת|junction, knot
+סר|to depart, to move away
+התאדם|to become red
+התרכך|to soften
+עשרה|-teen (in the numbers 11–19)
+מערה|attached
+מפזר|scattered
+בכאן|here
+מרדד|flattened
+נגמם|to be cut off, to be lopped off
 חמר|Erschwerung (kal wa-chomer — erst recht); Chomer — ein Maß, 30 Sea
 פרשה|Verzweigung (Knochen des Kreuzbeins)
-נקדר|kreisförmig ausgeschnitten werden
-נפשט|abgehäutet werden; sich ausbreiten
-גלוד|Gluda (Tier, dem die Haut abgezogen ist)
-מעל|von … herab
+נקדר|to be cut out in a circle
+נפשט|to be flayed; to spread
+גלוד|gludah (animal with its hide stripped off)
+מעל|from upon
 גבוה|hoch
-נתרסק|zerschmettert werden
-רסוק|Zerschmetterung
-נפסד|verderben, verloren gehen
-רצץ|zerquetschen
-גרר|schleifen, ziehen
+נתרסק|to be shattered
+רסוק|shattering
+נפסד|to spoil, to be lost
+רצץ|to crush
+גרר|to drag
 דיר|Pferch (für Vieh)
-השלכה|Werfen, Wegwerfen
-התחזק|stark werden, sich halten
-כלפי|in Richtung auf, gegenüber
-נחבט|geschlagen werden
+השלכה|throwing, casting away
+התחזק|to hold firm, to hold on
+כלפי|toward
+נחבט|to be struck
 כרי|Haufen
-קפה|Kiste, Korb
-כפול|gefaltet, doppelt
-התחבט|um sich schlagen
-נאחז|ergriffen werden, haften bleiben
-שט|schwimmen, segeln
+קפה|box, basket
+כפול|folded, double
+התחבט|to thrash about
+נאחז|to be grasped, to stick
+שט|to float, to sail
 הלך|gehen
-מעך|zerdrücken, zerquetschen
-נתקפל|sich zusammenfalten, zerknittern
-נתפרק|auseinanderfallen, zerfallen
+מעך|to crush, to squash
+נתקפל|to fold up, to crumple
+נתפרק|to come apart, to disintegrate
 גלה|offenbaren, zeigen
 נמנע|sich weigern, sich enthalten
 סרהב|bitten, drängen
@@ -1546,7 +1546,7 @@
 שלם|vollendet werden
 תגלחת|das Scheren eines Nasir, wenn er seine Opfergaben bringt
 תולדת|Geburt, angeborene Natur
-לוט|Lot, Neffe von Awraham
+לוט|Lot, nephew of Avraham
 מנוח|Manoach, Vater von Schimschon
 גלגל|Gilgal, ein Ort im Land Israel
 אדם|Röte, rote Farbe
@@ -1733,108 +1733,108 @@
 פזר|verteilen, verstreuen
 חס|schonen, Mitleid haben
 מסה|Maß, Mittel (nach Vermögen)
-נכש|jäten
-עציץ|Blumentopf
-עקרין|Wurzeln; Heilwurzeln
-הרכיב|pfropfen
-יחור|Zweig, Schössling
-הרכבה|Pfropfen (von Bäumen)
-זרעון|Gartensamen, Saatpflanze
-שיפון|Roggen (Schifon)
-אפונים|Erbsen
-ארז|Reis
-שמשום|Sesam
-פרג|Mohn
-ספיר|Sapir (eine Bohnenart)
-לפת|Rübe
-פשתן|Flachs
-כסבר|Koriander
-מרור|Maror, Bitterkraut
-התערב|sich vermischen
-מראית|Anschein
-חשד|Verdacht
-אסטיס|Waid (eine Färberpflanze)
-תלתן|Bockshornklee
-זרוע|besät
-ל|zu, für (Präposition)
-סדן|Baumstumpf
-מגלה|offenbar, sichtbar
-השרשה|Wurzelschlagen
-הפך|umwenden
-מחרשה|Pflug
-קרסם|abknabbern
-חמשה|fünf
-התקין|anordnen
-אפיל|spät (von Saaten)
-הנץ|knospen
-חזרת|Lattich
-עלש|Endivie
-כרש|Lauch
-רמוצה|Remuza (eine Kürbisart)
-זונין|Lolch
-פרקדן|Purkedan (eine Hülsenfrucht)
-טפח|Platterbse (eine Hülsenfrucht)
-שעועית|Gartenbohne
-קשות|Kischut (eine Gurkenart)
-מלפפון|Gurke
-תרובתור|Terowtor (eine Kohlart)
-לעון|Sauerampfer (Leunim)
-נפוס|Nafus (eine Rettichart)
-לפסן|Lafsan (wilder Senf)
-חזרד|Holzapfel (Chisrad)
-אפרסק|Pfirsich
-שזף|Pflaume (Schesaf)
-רימין|Jujube (Rimin)
-אגס|Birne
-קרוסטמלין|Krustumelin (eine kleine Birne)
-עזרד|Weißdorn (Usrad)
-גון|Farbton
-חָשַׁשׁ|befürchten, Bedenken haben
-נזרע|gesät werden
-ערבוביא|Durcheinander
-הרחקה|Entfernung, Abstand
-מרבע|viereckig, quadratisch
-שורה|Reihe
-גפה|Steinzaun
-חריץ|Graben
-מסך|überhängend
-השחתה|Vernichtung, Verderben
-נִרְאֶה|gesehen werden, erscheinen
-נבדל|abgesondert werden
-משר|langes Saatbeet
-הצר|verengen
-קרחת|kahle Stelle, kahles Beet
-חרבה|Ruine
-מְעֹרָב|vermischt
-הטה|neigen, biegen
-נטיה|Neigung
-יניקה|Saugen (Nahrung aus der Erde)
-מַפֹלֶת|Wurf; Einsturz
-קנבוס|Hanf
-לוף|Luf (eine Knollenpflanze)
-עדר|hacken
-קדש|heilig werden; verboten werden
-כירים|Herd
-סכך|bedecken, beschatten
-נתיאש|verzweifeln, die Hoffnung aufgeben
-פארה|Zweig
-סלק|wegräumen, entfernen
-יָבַשׁ|trocknen
-אביב|reifendes Getreide
-נפץ|zerschlagen, zerstoßen
-עֲרָב|Arabien
-קיסוס|Efeu
-שושנה|Lilie
-קנרס|Artischocke
-צלף|Kapernstrauch
-מצמצם|genau
-שרש|entwurzeln
-הבריך|eine Rebe im Boden absenken
-סילון|Rohr
-הדלה|eine Rebe hochziehen
-אפיפיר|Spalier
-עריס|Rebspalier
-דלית|hochgezogene Rebe
-משקלת|Senkblei
-גמי|Binse, Schnur
+נכש|to weed
+עציץ|flowerpot
+עקרין|roots; medicinal roots
+הרכיב|to graft
+יחור|branch, shoot
+הרכבה|grafting
+זרעון|garden seed, sown plant
+שיפון|rye (shifon)
+אפונים|peas
+ארז|rice
+שמשום|sesame
+פרג|poppy
+ספיר|sapir (a kind of bean)
+לפת|turnip
+פשתן|flax
+כסבר|coriander
+מרור|maror, bitter herbs
+התערב|to become mixed
+מראית|appearance
+חשד|suspicion
+אסטיס|woad (a dye plant)
+תלתן|fenugreek
+זרוע|sown
+ל|to, for (a preposition)
+סדן|stump
+מגלה|revealed
+השרשה|taking root
+הפך|to turn over
+מחרשה|plow
+קרסם|to nibble away
+חמשה|five
+התקין|to ordain
+אפיל|late (of crops)
+הנץ|to bud
+חזרת|lettuce
+עלש|endive
+כרש|leek
+רמוצה|remutzah (a kind of squash)
+זונין|darnel
+פרקדן|purkedan (a legume)
+טפח|chickling (a legume)
+שעועית|kidney bean
+קשות|kishut (a kind of cucumber)
+מלפפון|cucumber
+תרובתור|terovtor (a kind of cabbage)
+לעון|sorrel (le'unim)
+נפוס|nafus (a kind of radish)
+לפסן|lafsan (wild mustard)
+חזרד|crabapple (chizrad)
+אפרסק|peach
+שזף|plum (shezaf)
+רימין|jujube fruit (rimin)
+אגס|pear
+קרוסטמלין|krustumelin (a small pear)
+עזרד|hawthorn (uzrad)
+גון|shade
+חָשַׁשׁ|to be concerned
+נזרע|to be sown
+ערבוביא|jumble
+הרחקה|distancing
+מרבע|square
+שורה|row
+גפה|stone fence
+חריץ|ditch
+מסך|overhanging
+השחתה|destruction
+נִרְאֶה|to be seen, to appear
+נבדל|to be separated
+משר|long row of crops
+הצר|to narrow
+קרחת|bald spot, bare plot
+חרבה|ruin
+מְעֹרָב|mixed
+הטה|to lean, to bend
+נטיה|leaning
+יניקה|drawing nurture (from the earth)
+מַפֹלֶת|throw; fall
+קנבוס|hemp
+לוף|luf (a plant with a bulb)
+עדר|to hoe
+קדש|to become sacred; to become forbidden
+כירים|range, stove
+סכך|to cover, to shade
+נתיאש|to despair
+פארה|branch
+סלק|to remove
+יָבַשׁ|to dry
+אביב|ripening grain
+נפץ|to crush
+עֲרָב|Arabia
+קיסוס|ivy
+שושנה|lily
+קנרס|artichoke
+צלף|caper bush
+מצמצם|exact
+שרש|to uproot
+הבריך|to extend a vine in the ground
+סילון|pipe
+הדלה|to drape a vine
+אפיפיר|trellis
+עריס|vine trellis
+דלית|raised vine
+משקלת|plumb line
+גמי|reed-grass, cord
 אִרוס|Irus (eine Pflanze)
