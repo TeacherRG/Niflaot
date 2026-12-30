@@ -164,7 +164,6 @@ export function RambamWord({ dict, box, find }: { dict?: RambamDict | null; box:
           </p>
         )}
         {!entry && <p className="wp-meta">{ready ? t('rm.noWord') : t('rm.loading')}</p>}
-        {entry && locale === 'de' && !own && <p className="wp-meta">{t('rm.onlyRu')}</p>}
         {term && (
           <p className="rm-term">
             <b>{term[0]}</b> — {term[1]}

@@ -119,7 +119,6 @@ export function DictionaryPage() {
             <InTanakh /> {t('dict.inTanakh')} · <span className="dict-mt">{t('dict.mt')}</span> {t('dict.mtLegend')} · <span className="dict-mt dict-root">√</span>{' '}
             {t('dict.rootsLegend')}
           </p>
-          {lang === 'de' && <p className="tk-note">{t('dict.onlyRu')}</p>}
         </header>
         {!data ? (
           <p className="tk-note">{t('rm.loading')}</p>

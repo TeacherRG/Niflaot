@@ -17,8 +17,8 @@ export type Lexicon = Record<string, [string, string, (0 | 1)?, string?]>;
 /** the dictionary form: a verb — its infinitive with ל (as `headOf` of the Tanakh dictionary) */
 export const lexHead = (e: Lexicon[string]) => e[3] ?? e[0];
 const lex: Record<string, Promise<Lexicon>> = {};
-/** «Слова ґалахи» in Russian or English (`rmLang` of src/core/rambam.ts) */
-export const loadLexicon = (lang: 'ru' | 'en' = 'ru') =>
+/** «Слова ґалахи» in Russian, English or German (`rmLang` of src/core/rambam.ts) */
+export const loadLexicon = (lang: 'ru' | 'en' | 'de' = 'ru') =>
   (lex[lang] ??= fetch(`${root()}rambam/words/lexicon-${lang}.json`)
     .then((r) => (r.ok ? (r.json() as Promise<Lexicon>) : {}))
     .catch(() => ({})));

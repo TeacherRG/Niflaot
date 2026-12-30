@@ -105,6 +105,22 @@ for (const [w, k] of Object.entries(terms.w)) if (!terms.t[k] || !(w in dict)) e
   for (const k of Object.keys(terms.t)) if (!termsEn.t[k]?.[1] || /[\u0400-\u04FF]/.test(termsEn.t[k][1])) errors.push(`terms-en.json ${k}: no English line`);
   if (en['וידרס'] && en['וידרס'][0] === en['וידרס'][3]) errors.push('en.json וידרס: the translation of the form is the dictionary meaning again');
 }
+// the German dictionary (owner, 30.12.2026: «давай и Мишне Тора тоже»): the same words, bases and links, German text in the style of de.chabad.org
+{
+  const de: Record<string, string[]> = read('words/de.json') ?? {};
+  const lexDe: Record<string, string[]> = read('words/lexicon-de.json') ?? {};
+  const termsDe: { t: Record<string, [string, string]> } = read('words/terms-de.json') ?? { t: {} };
+  const bad = (s: string | undefined) => (!s ? 'empty' : /[\u0400-\u04FF]/.test(s) ? 'Cyrillic' : styleErrors('de', s)[0]);
+  if (Object.keys(de).length !== Object.keys(d).length) errors.push(`de.json: ${Object.keys(de).length} words, ru.json ${Object.keys(d).length}`);
+  for (const [k, e] of Object.entries(d)) {
+    const x = de[k];
+    if (!x || x[1] !== e[1] || x[2] !== e[2]) errors.push(`de.json ${k}: not the base and link of ru.json`);
+    else if (bad(x[0]) || (x.length > 3 && bad(x[3]))) errors.push(`de.json ${k}: «${x[0]}» / «${x[3]}» — ${bad(x[0]) ?? bad(x[3])}`);
+  }
+  for (const [k, e] of Object.entries(lexicon)) if (!lexDe[k] || lexDe[k][0] !== e[0] || bad(lexDe[k][1])) errors.push(`lexicon-de.json ${k}: no German meaning (${bad(lexDe[k]?.[1])})`);
+  for (const [k, e] of Object.entries(lexicon)) if (lexDe[k] && (lexDe[k][2] ?? 0) !== (e[2] ?? 0)) errors.push(`lexicon-de.json ${k}: the «in Tanakh» mark is not that of lexicon-ru.json`);
+  for (const k of Object.keys(terms.t)) if (bad(termsDe.t[k]?.[1]) || bad(termsDe.t[k]?.[0])) errors.push(`terms-de.json ${k}: no German line`);
+}
 if (BOOKS.reduce((a, b) => a + b.ch, 0) !== 1017) errors.push('the cycle is not 1017 days');
 // 13–14 Kislev 5787 — chapters 13 and 14 of Forbidden Foods (as chabad.org, hebcal)
 if (chapterOn('2026-11-23').id !== 'forbidden-foods-13' || chapterOn('2026-11-24').id !== 'forbidden-foods-14') errors.push('the cycle: 23.11.2026 must be Forbidden Foods 13');

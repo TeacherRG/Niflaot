@@ -85,8 +85,8 @@ function load<T>(path: string): Promise<T | null> {
 export const loadText = (id: string) => load<RambamText>(`rambam/text/${id}.json`);
 export const loadSlides = (id: string) => load<{ slides: Slide[] }>(`rambam/slides/${id}/slides.json`).then((x) => x?.slides ?? null);
 /** the language of the word dictionary: Russian, or English (owner, 02.12.2026: «давай английский»; German — not yet) */
-export type RambamLang = 'ru' | 'en';
-export const rmLang = (locale: string): RambamLang => (locale === 'ru' ? 'ru' : 'en');
+export type RambamLang = 'ru' | 'en' | 'de';
+export const rmLang = (locale: string): RambamLang => (locale === 'ru' || locale === 'de' ? locale : 'en');
 export const loadDict = (lang: RambamLang = 'ru') => load<RambamDict>(`rambam/words/${lang}.json`);
 /** terms of halachah, one short line each: t — {term key: [name, what it means]}, w — {word key: term key} */
 export type RambamTerms = { t: Record<string, [string, string]>; w: Record<string, string> };
