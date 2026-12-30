@@ -715,8 +715,8 @@
 בָּם | с ними | with them | mit ihnen | з ними
 בְּכָל | по всякому | through every | durch jede | по кожному
 עִיר | городу | city | Stadt | місту
-וּבְכָל | и по всякой | and through every | und durch jedes | і по кожній
-מְדִינָה, | стране | land | Land | країні
+וּבְכָל | и по всякой | and through every | und durch jede | і по кожному
+מְדִינָה, | области | region | Gegend | краю
 וְהֶאֱפִיל | и омрачил | and he darkened | und verdunkelte | і затьмарив
 בָּם | ими | with them | mit ihnen | ними
 לִבּוֹת | сердца | the hearts | die Herzen | серця
@@ -4417,33 +4417,33 @@
 אֲפִילּוּ | даже | even | selbst | навіть
 הָיוּ | если бы были | if there were | wenn es gäbe | якби були
 שְׁתֵּי | два | two | zwei | два
-מְדִינוֹת | города | cities | Städte | міста
-מִיִּשְׂרָאֵל, | из Израиля | of Israel | von Israel | з Ізраїлю
-אַחַת | один | one | eine | одне
+מְדִינוֹת | места | places | Orte | місця
+מִיִּשְׂרָאֵל, | с еврейскими общинами | with Jewish communities | mit jüdischen Gemeinden | з єврейськими громадами
+אַחַת | одно | one | einer | одне
 מֵהֶם | из них | of them | von ihnen | з них
 יוֹתֵר | более | more | mehr | більш
-טוֹבָה | хорош | good | gut | добре
+טוֹבָה | хорошо | good | gut | добре
 בְּמַעֲשֵׂיהֶם | делами своими | in their deeds | in ihren Taten | ділами своїми
 וּבְמִנְהֲגוֹתֵיהֶם | и обычаями своими | and in their customs | und in ihren Bräuchen | і звичаями своїми
 וְיוֹתֵר | и более | and more | und mehr | і більш
-מְדַקְדֶּקֶת | тщательна | meticulous | genau | ретельна
+מְדַקְדֶּקֶת | тщательно | meticulous | genau | ретельне
 וְנִכְנָעִים | и покорны | and submissive | und ergeben | і покірні
 לַמִּצְוֹת | заповедям | to the commandments | den Geboten | заповідям
 מִן | чем | than | als | ніж
-הָאַחֶרֶת, | другая | the other | die andere | інша
+הָאַחֶרֶת, | другое | the other | der andere | інше
 שֶׁחַיָּיב | то обязан | then obligated is | so ist verpflichtet | то зобов'язаний
 יְרֵא | боящийся | one who fears | wer fürchtet | той, хто боїться
 ה׳ | Г-спода | the L-rd | den Ewigen | Г-спода
 לָצֵאת | выйти | to leave | auszuziehen | вийти
-מֵאוֹתָהּ | из той | from the one | aus jener | з тієї
+מֵאוֹתָהּ | из того | from the one | aus jenem | з того
 שֶׁמַּעֲשִׂים | где дела | where the deeds | wo die Taten | де вчинки
 אֵינָם | не | are not | nicht | не
 כָּל | столь | so | so | такі
 כָּךְ | – | – | – | –
 נְכוֹנִים | правильны | proper | richtig sind | правильні
-לְאוֹתָהּ | в ту | to that | in jenes | до тієї
-מְדִינָה | страну | land | Land | країни
-טוֹבָה. | хорошую | good | gute | доброї
+לְאוֹתָהּ | в то | to that | an jenen | до того
+מְדִינָה | место | place | Ort | місця
+טוֹבָה. | хорошее | good | guten | доброго
 וּכְבָר | и уже | and already | und bereits | і вже
 הִזְהִירוּנוּ | предостерегли нас | warned us | warnten uns | застерегли нас
 רַבּוֹתֵינוּ | наши учителя | our Sages | unsere Lehrer | наші вчителі
@@ -4452,9 +4452,9 @@
 אַל | пусть не | let not | nicht | хай не
 יָדוּר | живёт | dwell | wohne | живе
 אָדָם | человек | a person | ein Mensch | людина
-בִּמְדִינָה | в стране | in a land | in einem Land | у країні
+בִּמְדִינָה | в месте | in a place | an einem Ort | у місці
 שֶׁאֵין | где нет | where there are not | wo es nicht gibt | де немає
-בָּהּ | в ней | in it | in ihm | в ній
+בָּהּ | в нём | in it | an ihm | у ньому
 עֲשָׂרָה | десяти | ten | zehn | десяти
 חֲסִידִים. | благочестивых | pious men | Fromme | благочестивих
 וְהֵבִיאוּ | и привели | and they brought | und sie brachten | і навели
@@ -4475,10 +4475,10 @@
 # 79
 וְכָל | и всё | and all | und all | і все
 זֶה | это | this | dies | це
-כְּשֶׁיִּהְיוּ | когда будут | when there are | wenn es sind | коли будуть
-שְׁנֵי | две | two | zwei | дві
-מְדִינוֹת | страны | lands | Länder | країни
-יִשְׂרָאֵל. | Израиля | of Israel | Israels | Ізраїлю
+כְּשֶׁיִּהְיוּ | когда | when | wenn | коли
+שְׁנֵי | оба | both | beide | обидва
+מְדִינוֹת | места | places | Orte | місця
+יִשְׂרָאֵל. | с еврейскими общинами | have Jewish communities | jüdische Gemeinden haben | з єврейськими громадами
 אֲבָל | но | but | aber | але
 אִם | если | if | wenn | якщо
 הָיָה | было | was | war | було
