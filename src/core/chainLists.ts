@@ -425,6 +425,104 @@ export const CHAIN_LISTS: ChainList[] = [
     ],
   },
   {
+    // владелец, 30.12.2026: «от Моше до Моше» — 40 звеньев передачи Торы по введению Рамбама к «Мишне Тора» (от Моше-рабейну до рав Аши)
+    // и дальше до самого Рамбама: гаоны, Кайруан, Испания. Последняя часть — не «учитель — ученик», а центры Торы и линии преемственности;
+    // установленная цепочка учителей — Риф → Ибн Мигаш → рабби Маймон → Рамбам (Рамбам родился в 1138, Ибн Мигаш умер в 1141).
+    // У Рамбама три «рабан Шимон» и два «рабан Гамлиэль» — в звеньях они названы так, чтобы их различать.
+    id: 'moshe',
+    g: 'more',
+    title: {
+      ru: 'От Моше до Моше',
+      en: 'From Moshe to Moshe',
+      de: 'Von Mosche bis Mosche',
+    },
+    he: 'מִמֹּשֶׁה עַד מֹשֶׁה',
+    note: {
+      ru: '«От Моше до Моше не было подобного Моше»: 40 звеньев передачи Торы от Синая до рав Аши — по введению Рамбама к «Мишне Тора», и дальше — до самого Рамбама',
+      en: '“From Moshe to Moshe there arose none like Moshe”: the 40 links of the transmission of the Torah from Sinai to Rav Ashi — by the Rambam’s introduction to Mishneh Torah, and on — to the Rambam himself',
+      de: '„Von Mosche bis Mosche stand keiner auf wie Mosche“: die 40 Glieder der Weitergabe der Tora vom Sinai bis Raw Aschi — nach der Einleitung des Rambam zur Mischne Tora, und weiter — bis zum Rambam selbst',
+    },
+    parts: [
+      {
+        t: { ru: 'От Синая до пророков', en: 'From Sinai to the prophets', de: 'Vom Sinai bis zu den Propheten' },
+        items: [
+          ['מֹשֶׁה רַבֵּנוּ', 'Моше-рабейну — получил Тору на Синае', 'Moshe Rabbeinu — received the Torah at Sinai', 'Mosche Rabbeinu — empfing die Tora am Sinai'],
+          ['יְהוֹשֻׁעַ בִּן נוּן', 'Йеґошуа бин Нун — ученик Моше', 'Yehoshua bin Nun — the disciple of Moshe', 'Jehoschua bin Nun — der Schüler Mosches'],
+          ['פִּינְחָס', 'Пинхас, сын Элазара', 'Pinchas, son of Elazar', 'Pinchas, Sohn Elasars'],
+          ['עֵלִי הַכֹּהֵן', 'Эли-коэн', 'Eli the Kohen', 'Eli der Kohen'],
+          ['שְׁמוּאֵל הַנָּבִיא', 'Пророк Шмуэль', 'The prophet Shmuel', 'Der Prophet Schmuel'],
+          ['דָּוִד הַמֶּלֶךְ', 'Царь Давид', 'King David', 'König David'],
+          ['אֲחִיָּה הַשִּׁילֹנִי', 'Ахия из Шило', 'Achiyah of Shiloh', 'Achija aus Schilo'],
+          ['אֵלִיָּהוּ הַנָּבִיא', 'Пророк Элияґу', 'The prophet Eliyahu', 'Der Prophet Elijahu'],
+          ['אֱלִישָׁע', 'Элиша — ученик Элияґу', 'Elisha — the disciple of Eliyahu', 'Elischa — der Schüler Elijahus'],
+          ['יְהוֹיָדָע הַכֹּהֵן', 'Йеґояда-коэн', 'Yehoyada the Kohen', 'Jehojada der Kohen'],
+        ],
+      },
+      {
+        t: { ru: 'Пророки — до Эзры', en: 'The prophets — to Ezra', de: 'Die Propheten — bis Esra' },
+        items: [
+          ['זְכַרְיָה', 'Зхарья, сын Йеґояды', 'Zechariah, son of Yehoyada', 'Secharja, Sohn Jehojadas'],
+          ['הוֹשֵׁעַ', 'Ґошеа', 'Hoshea', 'Hoschea'],
+          ['עָמוֹס', 'Амос', 'Amos', 'Amos'],
+          ['יְשַׁעְיָהוּ', 'Йешаяґу', 'Yeshayahu', 'Jeschajahu'],
+          ['מִיכָה', 'Миха', 'Michah', 'Micha'],
+          ['יוֹאֵל', 'Йоэль', 'Yoel', 'Joel'],
+          ['נַחוּם', 'Нахум', 'Nachum', 'Nachum'],
+          ['חֲבַקּוּק', 'Хавакук', 'Chavakuk', 'Chawakuk'],
+          ['צְפַנְיָה', 'Цфанья', 'Tzefaniah', 'Zefanja'],
+          ['יִרְמְיָהוּ', 'Ирмеяґу', 'Yirmeyahu', 'Jirmejahu'],
+          ['בָּרוּךְ בֶּן נֵרִיָּה', 'Барух бен Нерия — ученик Ирмеяґу', 'Baruch ben Neriah — the disciple of Yirmeyahu', 'Baruch ben Nerija — der Schüler Jirmejahus'],
+          ['עֶזְרָא הַסּוֹפֵר', 'Эзра-книжник и его суд — мужи Великого собрания', 'Ezra the Scribe and his court — the Men of the Great Assembly', 'Esra der Schreiber und sein Gericht — die Männer der Großen Versammlung'],
+        ],
+      },
+      {
+        t: { ru: 'Второй Храм: пары мудрецов', en: 'The Second Temple: the pairs of sages', de: 'Der Zweite Tempel: die Paare der Weisen' },
+        items: [
+          ['שִׁמְעוֹן הַצַּדִּיק', 'Шимон ґа-Цадик — из последних мужей Великого собрания', 'Shimon HaTzaddik — of the last of the Men of the Great Assembly', 'Schimon Hazaddik — einer der letzten Männer der Großen Versammlung'],
+          ['אַנְטִיגְנוֹס אִישׁ סוֹכוֹ', 'Антигнос из Сохо', 'Antignos of Socho', 'Antignos aus Socho'],
+          ['יוֹסֵי בֶּן יוֹעֶזֶר וְיוֹסֵי בֶּן יוֹחָנָן', 'Йосе бен Йоэзер и Йосе бен Йоханан', 'Yose ben Yoezer and Yose ben Yochanan', 'Jose ben Joeser und Jose ben Jochanan'],
+          ['יְהוֹשֻׁעַ בֶּן פְּרַחְיָה וְנִתַּאי הָאַרְבֵּלִי', 'Йеґошуа бен Перахья и Нитай из Арбеля', 'Yehoshua ben Perachyah and Nittai of Arbel', 'Jehoschua ben Perachja und Nittai aus Arbel'],
+          ['יְהוּדָה בֶּן טַבַּאי וְשִׁמְעוֹן בֶּן שָׁטַח', 'Йеґуда бен Табай и Шимон бен Шатах', 'Yehudah ben Tabbai and Shimon ben Shatach', 'Jehuda ben Tabbai und Schimon ben Schatach'],
+          ['שְׁמַעְיָה וְאַבְטַלְיוֹן', 'Шмая и Автальон', 'Shemayah and Avtalyon', 'Schemaja und Awtaljon'],
+          ['הִלֵּל וְשַׁמַּאי', 'Ґилель и Шамай', 'Hillel and Shammai', 'Hillel und Schammai'],
+        ],
+      },
+      {
+        t: { ru: 'Дом Ґилеля, Мишна и Талмуд', en: 'The house of Hillel, the Mishnah and the Talmud', de: 'Das Haus Hillels, Mischna und Talmud' },
+        items: [
+          ['רַבָּן שִׁמְעוֹן בֶּן הִלֵּל', 'Рабан Шимон, сын Ґилеля', 'Rabban Shimon, son of Hillel', 'Rabban Schimon, Sohn Hillels'],
+          ['רַבָּן גַּמְלִיאֵל הַזָּקֵן', 'Рабан Гамлиэль ґа-Закен — его сын', 'Rabban Gamliel the Elder — his son', 'Rabban Gamliel der Ältere — sein Sohn'],
+          ['רַבָּן שִׁמְעוֹן בֶּן גַּמְלִיאֵל הָרִאשׁוֹן', 'Рабан Шимон бен Гамлиэль Первый — его сын, при разрушении Храма', 'Rabban Shimon ben Gamliel the First — his son, at the destruction of the Temple', 'Rabban Schimon ben Gamliel der Erste — sein Sohn, bei der Zerstörung des Tempels'],
+          ['רַבָּן גַּמְלִיאֵל דְּיַבְנֶה', 'Рабан Гамлиэль из Явне — его сын', 'Rabban Gamliel of Yavneh — his son', 'Rabban Gamliel von Jawne — sein Sohn'],
+          ['רַבָּן שִׁמְעוֹן בֶּן גַּמְלִיאֵל הַשֵּׁנִי', 'Рабан Шимон бен Гамлиэль Второй — его сын, отец Раби', 'Rabban Shimon ben Gamliel the Second — his son, the father of Rabbi', 'Rabban Schimon ben Gamliel der Zweite — sein Sohn, der Vater Rabbis'],
+          ['רַבִּי יְהוּדָה הַנָּשִׂיא', 'Рабби Йеґуда ґа-Наси — Рабейну ґа-Кадош, составил Мишну', 'Rabbi Yehudah HaNasi — Rabbeinu HaKadosh, compiled the Mishnah', 'Rabbi Jehuda Hanassi — Rabbenu Hakadosch, verfasste die Mischna'],
+          ['רַבִּי יוֹחָנָן רַב וּשְׁמוּאֵל', 'Рабби Йоханан, Рав и Шмуэль', 'Rabbi Yochanan, Rav and Shmuel', 'Rabbi Jochanan, Raw und Schmuel'],
+          ['רַב הוּנָא', 'Рав Ґуна', 'Rav Huna', 'Raw Huna'],
+          ['רַבָּה', 'Раба', 'Rabbah', 'Rabba'],
+          ['רָבָא', 'Рава', 'Rava', 'Rawa'],
+          ['רַב אַשִׁי', 'Рав Аши — составил Вавилонский Талмуд', 'Rav Ashi — compiled the Babylonian Talmud', 'Raw Aschi — verfasste den Babylonischen Talmud'],
+        ],
+      },
+      {
+        t: { ru: 'От рав Аши до Рамбама', en: 'From Rav Ashi to the Rambam', de: 'Von Raw Aschi bis zum Rambam' },
+        items: [
+          ['רָבִינָא', 'Равина — завершение эпохи амораев', 'Ravina — the close of the era of the Amoraim', 'Rawina — der Abschluss der Zeit der Amoräer'],
+          ['רַבָּנָן סָבוֹרָאֵי', 'Савораи — последняя редакция Талмуда', 'The Savoraim — the final editing of the Talmud', 'Die Saboräer — die letzte Redaktion des Talmuds'],
+          ['גְּאוֹנֵי סוּרָא וּפוּמְבְּדִיתָא', 'Гаоны Суры и Пумбедиты — главы ешив Бавеля', 'The Geonim of Sura and Pumbedita — the heads of the yeshivot of Bavel', 'Die Geonim von Sura und Pumbedita — die Häupter der Jeschiwot von Bawel'],
+          ['רַב סְעַדְיָה גָּאוֹן', 'Рав Саадья-гаон · 882–942', 'Rav Saadiah Gaon · 882–942', 'Raw Saadja Gaon · 882–942'],
+          ['רַב שְׁרִירָא גָּאוֹן', 'Рав Шрира-гаон — письмо об истории передачи Торы · ≈ 906–1006', 'Rav Sherira Gaon — the letter on the history of the transmission of the Torah · c. 906–1006', 'Raw Scherira Gaon — der Brief über die Geschichte der Weitergabe der Tora · um 906–1006'],
+          ['רַב הַאי גָּאוֹן', 'Рав Ґай-гаон — его сын, из последних гаонов · 939–1038', 'Rav Hai Gaon — his son, of the last of the Geonim · 939–1038', 'Raw Hai Gaon — sein Sohn, einer der letzten Geonim · 939–1038'],
+          ['רַבֵּנוּ נִסִּים גָּאוֹן', 'Рабейну Нисим-гаон — Кайруан · ≈ 990–1062', 'Rabbeinu Nissim Gaon — Kairouan · c. 990–1062', 'Rabbenu Nissim Gaon — Kairouan · um 990–1062'],
+          ['רַבֵּנוּ חֲנַנְאֵל', 'Рабейну Хананэль — комментарий к Талмуду, Кайруан · ≈ 990–1053', 'Rabbeinu Chananel — a commentary on the Talmud, Kairouan · c. 990–1053', 'Rabbenu Chananel — ein Kommentar zum Talmud, Kairouan · um 990–1053'],
+          ['רַבִּי יִצְחָק אַלְפָסִי', 'Риф — рабби Ицхак Альфаси · 1013–1103', 'The Rif — Rabbi Yitzchak Alfasi · 1013–1103', 'Der Rif — Rabbi Jizchak Alfasi · 1013–1103'],
+          ['רַבִּי יוֹסֵף אִבְּן מִיגַאשׁ', 'Рабби Йосеф Ибн Мигаш — ученик Рифа, Лусена · 1077–1141', 'Rabbi Yosef ibn Migash — the disciple of the Rif, Lucena · 1077–1141', 'Rabbi Josef ibn Migasch — der Schüler des Rif, Lucena · 1077–1141'],
+          ['רַבִּי מַיְמוֹן הַדַּיָּן', 'Рабби Маймон-даян — ученик Ибн Мигаша, отец и учитель Рамбама', 'Rabbi Maimon the Dayan — the disciple of Ibn Migash, the father and teacher of the Rambam', 'Rabbi Maimon der Dajan — der Schüler Ibn Migaschs, Vater und Lehrer des Rambam'],
+          ['רַבִּי מֹשֶׁה בֶּן מַיְמוֹן', 'Рамбам — рабби Моше бен Маймон · 1138–1204', 'The Rambam — Rabbi Moshe ben Maimon · 1138–1204', 'Der Rambam — Rabbi Mosche ben Maimon · 1138–1204'],
+        ],
+      },
+    ],
+  },
+  {
     // владелец, 21.12.2026: «цепочка — история Ребеим Хабада, с Бааль Шем Това; у 7-го Ребе — не годы жизни, а с 1951 и до сегодня»
     id: 'rebbeim',
     g: 'more',
