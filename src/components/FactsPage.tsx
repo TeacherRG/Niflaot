@@ -313,7 +313,7 @@ function FactCard({ f, here, torah, inline }: { f: Fact; here?: boolean; torah?:
       const res = await shareOrSave(
         blob,
         `niflaot-${f.id}.png`,
-        [said, meaning.title, moralLabel && `${moralLabel} ${plain(meaning.moral)}`, `${t('facts.shareText')} 👉 ${routeLink(`facts/${f.id}`, 'card', locale)}`]
+        [place ? `${text.title}${place}` : undefined, said, meaning.title, moralLabel && `${moralLabel} ${plain(meaning.moral)}`, `${t('facts.shareText')} 👉 ${routeLink(`facts/${f.id}`, 'card', locale)}`]
           .filter(Boolean)
           .join('\n'),
       );

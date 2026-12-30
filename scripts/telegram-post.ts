@@ -23,8 +23,9 @@
  * факт главы по очереди; `--card` — ещё и нарисовать карточки в `telegram-card-<язык>.png`; `PDF_SITE=http://localhost:5173`
  * — локальная копия сайта, `CHROMIUM_PATH` — свой браузер).
  */
+import { readFileSync } from 'node:fs';
 import { LESSONS } from '../src/lessons';
-import { NUMS, collectFacts, factMeaning, factQ, type Fact } from '../src/core/facts';
+import { NUMS, collectFacts, factMeaning, factQ, factVerse, lessonBook, type Fact } from '../src/core/facts';
 import { parshaOf } from '../src/core/dailyMessage';
 import { PARSHIOT } from '../src/lessons/parshiot';
 import { displayNames } from '../src/core/names';
@@ -98,6 +99,9 @@ function post(f: Fact, loc: Loc): string {
   const from = f.kind !== 'eq' && !meaning.text?.includes(f.from) ? `${t(loc, `facts.from.${f.take}`)} ${plain(f.from)}` : undefined;
   const who = t(loc, `teacher.${teacherOf(f.lesson)}.short`);
   const source = text.title.includes(who) ? text.title : `${who} · ${text.title}`;
+  // where in the Torah: «(Шмот 2:5)» — as on the card (owner, 30.12.2026: «должна быть ссылка на недельную главу, откуда это взято»)
+  const at = factVerse(f, JSON.parse(readFileSync(new URL(`../public/reading/torah/text/${lessonBook(f.lesson)}.json`, import.meta.url), 'utf8')));
+  const place = at ? ` (${PARSHIOT[at.parsha].name[loc] ?? PARSHIOT[at.parsha].name.ru} ${at.c}${loc === 'de' ? ',' : ':'}${at.v})` : '';
   return [
     `✨ ${answer}`,
     from && html(from),
@@ -106,7 +110,7 @@ function post(f: Fact, loc: Loc): string {
     meaning.moral && `\n<b>${html(meaning.moralLabel ?? t(loc, 'memo.learn'))}</b> ${html(plain(meaning.moral))}`,
     '',
     `📖 ${html(t(loc, 'facts.cardLesson'))} 👉 ${html(routeLink(`facts/${f.id}`, 'channel', loc))}`,
-    `<i>${html(source)}</i>`,
+    `<i>${html(source + place)}</i>`,
   ]
     .filter((x) => x !== undefined)
     .join('\n');
