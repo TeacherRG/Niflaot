@@ -80,6 +80,7 @@ for (const [id, n] of [
   ['months', 12],
   ['plagues', 10],
   ['sefirot', 10],
+  ['moshe', 52],
 ] as const)
   if (count(id) !== n) fail(`${id}: ${count(id)} links, not ${n}`);
 
