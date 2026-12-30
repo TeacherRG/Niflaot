@@ -305,7 +305,9 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
   }, [glossWanted, sections, toks, glossData, ownGloss, view.glossLang]);
   const glOn = !!gls;
   // два столбца (владелец, 16.12.2026): слева транслит / перевод, справа иврит — когда на экране есть и иврит, и что-то к нему
-  const colsOn = view.cols && view.tr !== 'tr' && (view.tr === 'duo' || glOn);
+  // только перевод — обычным текстом, без иврита и транслита (владелец, 30.12.2026)
+  const onlyGl = glOn && view.glOnly;
+  const colsOn = !onlyGl && view.cols && view.tr !== 'tr' && (view.tr === 'duo' || glOn);
   /** two columns: a long word joined by maqaf may break after it, else it is wider than its column (owner, 17.12.2026) */
   const maqafBreaks = (w: ReactNode) =>
     typeof w === 'string' && w.includes('־')
@@ -1109,6 +1111,8 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
             className={
               colsOn
                 ? 'rd-text rd-cols-on'
+                : onlyGl
+                ? 'rd-text rd-tr rd-tr-tr rd-only-gl'
                 : glOn
                 ? `rd-text rd-tr rd-tr-duo rd-gl rd-gl-${view.tr}${view.trBig === 'he' && view.tr !== 'tr' ? ' rd-hebig' : ''}`
                 : trOn
@@ -1116,7 +1120,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
                   : 'rd-text he'
             }
             lang={trOn || glOn ? locale : 'he'}
-            dir={colsOn ? 'ltr' : trOn || glOn ? view.trDir : 'rtl'}
+            dir={colsOn || onlyGl ? 'ltr' : trOn || glOn ? view.trDir : 'rtl'}
             ref={textRef}
           >
             {sections?.map((section, si) => {
@@ -1237,7 +1241,9 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
                                 className={`rd-w${!light ? '' : i === active ? ' rd-on' : active > i ? ' rd-past' : ''}${x.w ? '' : ' rd-paseq'}${cmd.has(i) ? ` rd-cmd${cmd.get(i)!.first ? ' rd-cmd-first' : ''}` : ''}`}
                                 onClick={() => light && x.w && seekAudioToWord(i)}
                               >
-                                {glOn ? (
+                                {onlyGl ? (
+                                  gls?.[i] ?? ''
+                                ) : glOn ? (
                                   <>
                                     {view.tr !== 'he' && <span className="rd-tr-w">{trs[i]}</span>}
                                     {x.w > 0 && (

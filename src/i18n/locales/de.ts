@@ -694,6 +694,8 @@ const de: Messages = {
   'reading.cols.no.d': "Wort für Wort: Umschrift oder Übersetzung direkt über / unter jedem hebräischen Wort",
   'reading.cols.yes': "Zwei Spalten",
   'reading.cols.yes.d': "links Umschrift oder Übersetzung, rechts Hebräisch — Zeile für Zeile",
+  'reading.cols.only': "Nur Übersetzung",
+  'reading.cols.only.d': "die Übersetzung als Fließtext, ohne Hebräisch und Umschrift",
   'reading.trDir': "Richtung der Zeilen",
   'reading.trDir.rtl': "Von rechts nach links",
   'reading.trDir.rtl.d': "wie das hebräische Original — für alle, die schon Hebräisch lesen",

@@ -694,6 +694,8 @@ const en: Messages = {
   'reading.cols.no.d': "interlinear: transliteration or translation right above / below each Hebrew word",
   'reading.cols.yes': "Two columns",
   'reading.cols.yes.d': "transliteration or translation on the left, Hebrew on the right — line by line",
+  'reading.cols.only': "Translation only",
+  'reading.cols.only.d': "the translation as plain text, without Hebrew or transliteration",
   'reading.trDir': "Line direction",
   'reading.trDir.rtl': "Right to left",
   'reading.trDir.rtl.d': "like the Hebrew original — for those who already read Hebrew",

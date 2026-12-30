@@ -22,6 +22,8 @@ const he: Partial<Messages> = {
   'reading.cols.no.d': "תרגום בין השורות: תעתיק או תרגום מעל / מתחת לכל מילה",
   'reading.cols.yes': "שני טורים",
   'reading.cols.yes.d': "משמאל תעתיק או תרגום, מימין עברית — שורה מול שורה",
+  'reading.cols.only': "תרגום בלבד",
+  'reading.cols.only.d': "התרגום כטקסט רגיל, בלי עברית ותעתיק",
   'reading.trDir': "כיוון השורות",
   'reading.trDir.rtl': "מימין לשמאל",
   'reading.trDir.rtl.d': "כמו במקור — למי שכבר קורא עברית",
